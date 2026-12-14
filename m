@@ -1,82 +1,71 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.218.44
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=44.202.169.35
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797265000;
-	b=YmtdVKgxwIn1Iuj9XxmeEZWW78OzM72tIGRr34WFpxd/8ojRbpfNxQm5su5gA8HZ6Fiy
-	 cS6Y4AokCRwq719dXR1hW3kCozlwj8khHZ4/07AObYCDxjLbxSICFYGafqj9iLwvgw0kj
-	 Gh3YoOY4adJ+jplDxH/99D9UIBMSJU1dEa2zwfWbK3UfWcr09MkhjS2gjyFvuYZcnnWc2
-	 NOeMleU8wDEj7GB+qZa59asR6J7BmOAx0uVJOnLhgcDwTEYdhBf+abecaRK6hPXrwhVxp
-	 slh5xx6ZzJCZ0UUm+KoXXKevgl4NOeS5FA+QVfVFofGRHyNrLdOxpcFf8nwrTG8BQXg==
+	t=1797265016;
+	b=y/hl9UAuFaTB4/hvGnjNKxOqpiaQzFlcxE6srbiTagq6cvAKC6AGOgZ3koBelrLEoqaL
+	 weY6/f+m7paYoRqhBWAi6aBRGwVCtYrIyCM0A7fH0J2Z18qZQaTKNx+UNxl6rKavvAia8
+	 q09iDuLnhc59zAf5FAILIcAp6509gxLzGOUMGzXw8t6Nx4rU3ogu7IKHzPyNrle5Tfh2l
+	 SXnfBSWI98qANRcfXRteAqopb2EPqD2BzRU122/YC61T0SHity3/i2LysV4E8U7XQfOZy
+	 hZRlCgDolp8Fold/AmwjWh+SHrGOW08qKAPZ20bjjggkrSKiy5glq1ghKZkvBEQ4NbQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797265000;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Mime-Version:Content-Transfer-Encoding:Content-Type:Date:Message-Id:
-	 Cc:Subject:From:To:X-Mailer:References:In-Reply-To;
-	bh=IY2RZzrwUtuXCMstIMXSa7mR1T8n6WI0FjnZd7BWD5A=;
-	b=emrkw3dyuOBpZPcicNMjUyi1nIkGJVXw9MmPIGkLk9+N659lI0bP7fHA2gVvM8yHds3X
-	 R5hmnCsO5SuPW0jYZxxB3ajKgGHNuJ0XgiRBagq8KxmuVNyTWqMY2gS4ZzP4vFiP3sLud
-	 71Xz2hqB4CgU/rmy2Bp0gjFFIrA+WRdfs/ZTX+3Qvff/hGRW6ogGPDkIN9dn8EFa5fOU6
-	 MD8i7v7RF6Z3Ws3Eqe8LMXIVFKRP+8rFeWsvV5bBb+2GmZ+3EVfpgkODktt5VzQescLC0
-	 UOZ5HjxeR+iIQQb/ftyZl5Glwp20jSx4aMIauhCU3iHdnWykQrI+hOrs7Vz0ug2qhrg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797265016;
+	h=DMARC-Filter:Received:Received:X-Authority-Analysis:DKIM-Signature:
+	 Received:Message-ID:Date:MIME-Version:User-Agent:Subject:To:Cc:
+	 References:Content-Language:From:Autocrypt:In-Reply-To:Content-Type:
+	 Content-Transfer-Encoding:X-AntiAbuse:X-AntiAbuse:X-AntiAbuse:
+	 X-AntiAbuse:X-AntiAbuse:X-BWhitelist:X-Source-IP:X-Source-L:X-Exim-ID:
+	 X-Source:X-Source-Args:X-Source-Dir:X-Source-Sender:X-Source-Auth:
+	 X-Email-Count:X-Org:X-Source-Cap:X-Local-Domain:X-CMAE-Envelope;
+	bh=nYJrr9omca2UwtqND3O/HWVDQ2O1oWY1Y5TuLkeDsCQ=;
+	b=KeX/yz1q+btPZKf+cSzaqeIfHJA6Wk8i8eMm0HsYvlnuQ9OJSZQoR2EMazi2kyRq2jXg
+	 RM+tG1yUP3Z7vTfFSHJzRhHQ1sE39cJiYqq0LiGOG/lPjd0rRmUKdB5oEc2O2JcmBEUb4
+	 jkdj5lZv77Tc4R/H5LemnNm/w/kYNk925cZXf7GMsRfyE1LPUEwq5PXaowKjRe/YIF84Z
+	 Tid/k2If+F7TmfeuAnAusH3mF5ZrrpLOJFMIniOiGRfhv9n1P8JHV0DZHPQHxoK/CedAU
+	 OsatswUcPZ7QKxPPPfyM51pJ7puZyvH6Z5iFFZ67HDsy6gs1QWaQ5myt7mdb28egn6A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=fairphone.com;
-	spf=pass smtp.mailfrom=fairphone.com;
-	arc=none smtp.remote-ip=209.85.218.44
-Received: from mail-ej1-f44.google.com (mail-ej1-f44.google.com [209.85.218.44])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dmarc=none header.from=roeck-us.net;
+	spf=fail smtp.mailfrom=roeck-us.net;
+	dkim=pass header.d=roeck-us.net header.i=@roeck-us.net header.a=rsa-sha256 header.s=default header.b="s/4ku0C8";
+	arc=none smtp.remote-ip=44.202.169.35
+Received: from omta036.useast.a.cloudfilter.net (omta036.useast.a.cloudfilter.net [44.202.169.35])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 08F27606A329
-	for <linux-kernel@vger.kernel.org>; Mon, 14 Dec 2026 16:16:34 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 08F27606A329
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=fairphone.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=fairphone.com
-Received: by mail-ej1-f44.google.com with SMTP id a640c23a62f3a-c55ca0025c1so646553866b.0
-        for <linux-kernel@vger.kernel.org>; Mon, 14 Dec 2026 08:16:34 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=fairphone.com; s=fair; t=1797264993; x=1797869793; darn=vger.kernel.org;
-        h=in-reply-to:references:to:from:subject:cc:message-id:date
-         :content-type:content-transfer-encoding:mime-version:from:to:cc
-         :subject:date:message-id:reply-to:content-type;
-        bh=IY2RZzrwUtuXCMstIMXSa7mR1T8n6WI0FjnZd7BWD5A=;
-        b=Ir5BgR9AWqbwa7zroxrcSkLnq3P2Wf1PBMFqBJGqFQqvf9VjqFXziNHG5alP7vBy9X
-         88q5vm8DfYnEt9QbQLdhBLuWWN9MqjWBrsu19ver1PNpJz9qP9vkcPyMcV7VDFCh+EkM
-         bRNk+gTIY8yc1y0a0SlRQZq/NycXZ/HAqgWgHwHN/L87yDBK8NhdckVcAircYtL7XfzN
-         bKL7vqV377uhljCfQ4kuKAf51dCeGJUz808VZEWJ7b5drLUi5A6QSdsGeVVb5ayknB3B
-         XnuhYNBWXJiBfNovvPyESTQ9NJ5o3mBIdiqsyLj/lCFDEWwSlIRmkyzVuFzA9PNjXYJv
-         0oBA==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797264993; x=1797869793;
-        h=in-reply-to:references:to:from:subject:cc:message-id:date
-         :content-type:content-transfer-encoding:mime-version:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=IY2RZzrwUtuXCMstIMXSa7mR1T8n6WI0FjnZd7BWD5A=;
-        b=M79yHKyjBwH883MxdcemUadIcNBjqU8Je1plvFZ1e3qVxw7mWBMtvjrBH8sJwcFqa7
-         2DVikopoghRfafIcYHAYJYVLoiYVDoejsuN/b3Q0NnzxMOJZkj3+lcS/a+1dkBV+m9Qe
-         mcxNqkd8LUtZbK/ppzYCmtZg+TRElGsfEkmUKmie9Up4K1wAC3KCN6mJgW0WDJ6KKpQg
-         o9fZv+5KadHBzX2dHOjJPW6l4ViSMTSAWUECpQexREv0+IC2P69hRW+mj6Xx8Yyu49u7
-         y9VbBDDSUQOSm95QDImcwJDABElNqH2hUFL3XN4XKn9wNq9MWpQS5gJsHrxrSO/q0lHi
-         TiZg==
-X-Forwarded-Encrypted: i=1; AL+hErGf6lWDd4eKAci1bgbT56/9RgBuB3p4GZZORRBqC3epFH0sblcdA6oB77UX2P6mkIK/wyegGcwJR20QGGc=@vger.kernel.org
-X-Gm-Message-State: APuU4Z8OubqowxS3aTQGpVK/guULvPlHk084ussI916wSwa6Cuc1h9Jx
-	MjFquR8ZdZufAi4ZBzuyf3p1GKsomSNn08AsaGdYjYyC2SRYoDoIQQmzsq0FDXrCjMg=
-X-Gm-Gg: AZFdTZcgIw5LXy6NCYE9WsyKGoQCrR6I5Wyx6DhW+QgihZ+fw/8CJLXWBI3nDVBIRHa
-	DPtGjdpq3K/neWzzL/1WQlPmrZa3KizzvyRDuCc2xKvxiaYHThAvtBygHh4A6Qfve/lEZ1lX7C+
-	IpXdmJow9UDk0SkWHHzM6AkbZEy6xZgjZlg6Rmm1T9qn4Q+cRZ5da2P9bHjRHMFKYRPOd5ozt+J
-	7r23JTwWisut/gwfzrqyRJomZ+6nAH752Emsm72GI3rUOzCHnOhBdkglbBIbi5gbV1omwP0tOsj
-	USgbqEbX6cLJNytWjmsnwLsSaxcLpqAgcRjWqJmF3gMhBMuuohtd6ZInvZcAxfQt6mzbSoCw7pj
-	9rnpVYAvI7Tp0j4cuIWsGqzjDaemtre8uXQmlry+fTBK/3bTYbGW4tvZyoGfOT6kA1/vrK920v5
-	Cir771mAhNmJPTb1DV59UHO13Z3h5Ccs37zO4KVTI6+4/rlUPT1XRUx1eBG4AYUPI37tc9zoTrj
-	IAP4WACZLfj8bv6+kzXzjD+enyra231WmWH1ClrLe0xAoy3rN79/V78HJVVZhMVG9GHwgraOF1P
-	fVONd6JKrilVMOa6kVRNWVk1+YfT0afudr5/qiwKmTgCs3dPsHEobaF5sLlTUUim8TqIhapz6op
-	mSWEE/hC/i5yXs3y0Mq4=
-X-Received: by 2002:a17:907:1c84:b0:c55:410f:73a8 with SMTP id a640c23a62f3a-c55f38642cfmr433787166b.13.1797264993302;
-        Mon, 14 Dec 2026 08:16:33 -0800 (PST)
-Received: from localhost (144-178-202-138.static.ef-service.nl. [144.178.202.138])
-        by smtp.gmail.com with ESMTPSA id a640c23a62f3a-c56017fcf6dsm198621166b.72.2026.12.14.08.16.32
-        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
-        Mon, 14 Dec 2026 08:16:32 -0800 (PST)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BC5ED606A32D
+	for <linux-kernel@vger.kernel.org>; Mon, 14 Dec 2026 16:16:55 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org BC5ED606A32D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=roeck-us.net
+Authentication-Results: smtp.subspace.kernel.org; spf=fail smtp.mailfrom=roeck-us.net
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=roeck-us.net header.i=@roeck-us.net header.a=rsa-sha256 header.s=default header.b=s/4ku0C8
+Received: from eig-obgw-5006b.ext.cloudfilter.net ([10.0.29.217])
+	by cmsmtp with ESMTPS
+	id d8dBxmMfN4vCDd8jPx0hC9; Mon, 14 Dec 2026 16:16:55 +0000
+Received: from 162-215-252-36.unifiedlayer.com ([208.91.199.152])
+	by cmsmtp with ESMTPS
+	id d8jOx85DdZHbud8jOxOvdt; Mon, 14 Dec 2026 16:16:54 +0000
+X-Authority-Analysis: v=2.4 cv=ML1gmNZl c=1 sm=1 tr=0 ts=6b201676
+ a=QNED+QcLUkoL9qulTODnwA==:117 a=2cfIYNtKkjgZNaOwnGXpGw==:17
+ a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10 a=M0FbrtG7MMAA:10
+ a=HVm2C9QoVLMNsZF-8bcA:9 a=QEXdDO2ut3YA:10 a=KPbNTLLc3YvdawN95zVk:22
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
+	d=roeck-us.net; s=default; h=Content-Transfer-Encoding:Content-Type:
+	In-Reply-To:From:References:Cc:To:Subject:MIME-Version:Date:Message-ID:Sender
+	:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
+	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Id:List-Help:
+	List-Unsubscribe:List-Unsubscribe-Post:List-Subscribe:List-Post:List-Owner:
+	List-Archive; bh=nYJrr9omca2UwtqND3O/HWVDQ2O1oWY1Y5TuLkeDsCQ=; b=s/4ku0C8pEO3
+	pC7LqEGhJ4/40vhoaoPPklL+/k2aXSWjmnN06+K6zmA0VhxVUnkdL+sLA+S392/dj6UowerPBmF/g
+	I+Zq+jUmiBh1Vh7+2YGWyj9EqSSFZSMqH2fxeyGh4+mkCV7pFswxTKrFZMcJhDxskBjrU+VRiY+Xa
+	0gjG1CiO/EKu8s495XwsL704ioIuLClexH3cM26yaEMtzg5PMqrpqCwBeQUAc/LENOk5AFuz88Ug2
+	MGTSylflEKwFzQPj3dT/pynWOKEwhqfnj3iuvTYpNl/YG2nredzLOTLocrjxNMmmpn9NsI5sOtMQ/
+	HLRYtxOaDeBvjE/xDwnMDg==;
+Received: from 108-223-40-66.lightspeed.sntcca.sbcglobal.net ([108.223.40.66]:49276)
+	by bh-25.webhostbox.net with esmtpsa  (TLS1.2) tls TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384
+	(Exim 4.100.3)
+	(envelope-from <linux@roeck-us.net>)
+	id 1xd8jO-00000002Eyr-0uJK;
+	Mon, 14 Dec 2026 21:46:54 +0530
+Message-ID: <694671de-1cda-49e2-9809-abd17dbf594b@roeck-us.net>
+Date: Mon, 14 Dec 2026 08:16:53 -0800
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -85,92 +74,97 @@ List-Subscribe: <mailto:linux-kernel+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
-Mime-Version: 1.0
-Content-Transfer-Encoding: quoted-printable
-Content-Type: text/plain; charset=UTF-8
-Date: Mon, 14 Dec 2026 17:16:32 +0100
-Message-Id: <DNKL9N72PJ8H.1NHBYD5SQGLCA@fairphone.com>
-Cc: <linux-arm-msm@vger.kernel.org>, <iommu@lists.linux.dev>,
- <devicetree@vger.kernel.org>, <linux-kernel@vger.kernel.org>,
- <linux-arm-kernel@lists.infradead.org>
-Subject: Re: [PATCH 00/12] iommu: qcom_iommu: implement support for
- instances on MSM8974
-From: "Luca Weiss" <luca.weiss@fairphone.com>
-To: =?utf-8?q?Micha=C5=82_Szczepaniak?= <m.szczepaniak.000@gmail.com>,
- "Dmitry Baryshkov" <dmitry.baryshkov@oss.qualcomm.com>, "Joerg Roedel
- (AMD)" <joro@8bytes.org>, "Will Deacon" <will@kernel.org>, "Robin Murphy"
- <robin.murphy@arm.com>, "Rob Herring" <robh@kernel.org>, "Krzysztof
- Kozlowski" <krzk+dt@kernel.org>, "Conor Dooley" <conor+dt@kernel.org>,
- "Konrad Dybcio" <konradybcio@kernel.org>, "Rob Clark"
- <robin.clark@oss.qualcomm.com>, "Bjorn Andersson" <andersson@kernel.org>,
- "Luca Weiss" <luca.weiss@fairphone.com>
-X-Mailer: aerc 0.22.0-0-gc2f86b7abde3-dirty
-References: <20260809-msm8974-iommu-upstream-v1-0-87f5cd492560@oss.qualcomm.com> <1a469aa9-e4c2-4d13-b544-104f4065a14a@gmail.com>
-In-Reply-To: <1a469aa9-e4c2-4d13-b544-104f4065a14a@gmail.com>
+MIME-Version: 1.0
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH] watchdog: keembay: init wdd before requesting the IRQs
+To: Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>,
+ Wim Van Sebroeck <wim@linux-watchdog.org>, linux-watchdog@vger.kernel.org
+Cc: linux-kernel@vger.kernel.org, stable@vger.kernel.org
+References: <20261214082859.2496930-1-yuanfuxie@stu.pku.edu.cn>
+Content-Language: en-US
+From: Guenter Roeck <linux@roeck-us.net>
+Autocrypt: addr=linux@roeck-us.net; keydata=
+ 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
+ np3900V20aS7eD9K8GTU0TGC1pyz6IVJwIE=
+In-Reply-To: <20261214082859.2496930-1-yuanfuxie@stu.pku.edu.cn>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 7bit
+X-AntiAbuse: This header was added to track abuse, please include it with any abuse report
+X-AntiAbuse: Primary Hostname - bh-25.webhostbox.net
+X-AntiAbuse: Original Domain - vger.kernel.org
+X-AntiAbuse: Originator/Caller UID/GID - [47 12] / [47 12]
+X-AntiAbuse: Sender Address Domain - roeck-us.net
+X-BWhitelist: no
+X-Source-IP: 108.223.40.66
+X-Source-L: No
+X-Exim-ID: 1xd8jO-00000002Eyr-0uJK
+X-Source: 
+X-Source-Args: 
+X-Source-Dir: 
+X-Source-Sender: 108-223-40-66.lightspeed.sntcca.sbcglobal.net [108.223.40.66]:49276
+X-Source-Auth: guenter@roeck-us.net
+X-Email-Count: 24
+X-Org: HG=direseller_whb_net_legacy;ORG=directi;
+X-Source-Cap: cm9lY2s7YWN0aXZzdG07YmgtMjUud2ViaG9zdGJveC5uZXQ=
+X-Local-Domain: yes
+X-CMAE-Envelope: MS4xfK5/xgUpCQrmOtQErKEcpEdPevUyMn/Ji3KHfOPAs7CilKr2HIksHRPOk5CLyY263j3+5wGz4P0ygv4P6rEi2YQBZQaevSD/dMEa5abeaARpjuk8Qy8G
+ T5ExSqWe8dDEBrSwkRnCoSyNAn/oiWvfPYgcZuia9bDgb6A4JJOeli2C+ZKkZPwhNyeFQZcdzTbaFNjXtufNYhfReyjRjiHxGJDum5BRoPT1UMifgCxR+Zv1
 
-On Thu Oct 15, 2026 at 9:59 PM CEST, Micha=C5=82 Szczepaniak wrote:
-> On 09/08/2026 22:15, Dmitry Baryshkov wrote:
->
->> Qualcomm MSM8974 platform has five SMMU instances, used by display, GPU,
->> Venus, VFE (camera) and JPEG encoder. Each of them follows ARM SMMU v1
->
-> Hi Dmitry,
->
-> sorry to barge in but I just wanted to let you know that I=C2=A0
-> gave this series a try on the Motorola Moto X 2014 (victara,
-> MSM8974PRO-AC, PM8941 + PM8841) on top of v7.3-rc7 with the
-> msm8974-mainline patches and "clk: qcom: mmcc-msm8974: add
-> GENPD_FLAG_NO_STAY_ON".
->
-> Display (command mode panel) works through the MDP IOMMU. The GPU
-> works too: the Sailfish OS compositor renders on freedreno (Mesa
-> 25.1.8) through the GPU IOMMU, and I don't see the reboot reported
-> on FP2. I tried 3D acceleration, and it works without issues.
+On 12/14/26 00:28, Yuanfu Xie wrote:
+> keembay_wdt_probe() installs keembay_wdt_th_isr() and
+> keembay_wdt_to_isr() with devm_request_irq() before
+> watchdog_set_drvdata() and the wdt->wdd field setup, so a threshold
+> interrupt left pending by the bootloader reaches the handler with an
+> all-zero watchdog_device.  The handler calls
+> keembay_wdt_set_pretimeout(), which gets NULL from
+> watchdog_get_drvdata() and dereferences wdt->base through
+> keembay_wdt_writel().
+> 
+The interrupts indicate a watchdog timeout. If the watchdog timeout
+ever happens before the driver is able to register itself, there is
+a much more severe problem. I'd suggest to leave this driver alone
+unless you have the hardware to test any changes.
 
-Could you please share your kernel branch, .config and kernel cmdline?
-
-Even trying on exactly v7.3-rc7 with the changes I hit the same issue
-
-[   63.961164] msm_mdp fd900100.display-controller: [drm:adreno_request_fw =
-[msm]] loaded qcom/a330_pm4.fw from new location
-[   63.963249] msm_mdp fd900100.display-controller: [drm:adreno_request_fw =
-[msm]] loaded qcom/a330_pfp.fw from new location
-[   64.963997] [drm:adreno_idle [msm]] *ERROR* 03030002: timeout waiting to=
- drain ringbuffer 0 rptr/wptr =3D 20/12
-(and then many many kernel errors on screen, but USB is already dead
-apparently)
-
-I'm essentially on a branch with these commits:
-
-
-* ARM: dts: qcom: msm8974: add MDSS reset
-* clk: qcom: mmcc-msm8974: add GENPD_FLAG_NO_STAY_ON
-
-* dt-bindings: iommu: qcom,iommu: document the MSM8974 IOMMUs
-* iommu: arm-smmu: add global register definitions used by the QSMMU
-* iommu: qcom_iommu: extract context bank programming into a helper
-* iommu: qcom_iommu: support the short-descriptor pagetable format
-* iommu: qcom_iommu: handle the SMMU global register space
-* iommu: qcom_iommu: support non-TZ-managed instances
-* iommu: qcom_iommu: restore context bank state after power collapse
-* iommu: qcom_iommu: halt the micro-MMU while programming context banks
-* iommu: qcom_iommu: allow faulting transactions to terminate
-* iommu: qcom_iommu: program BFP (prefetch) settings
-* iommu: qcom_iommu: add the MSM8974 instances
-* ARM: dts: qcom: msm8974: add the IOMMUs
-
-Kernel cmdline being "cma=3D256m console=3Dtty0"
-
-@Dmitry: I still need to try your suggestion... didn't have much time
-for this platform lately :(
-
-Regards
-Luca
-
->
-> Hope that helps!
->
-> Thanks,
-> Micha=C5=82
-
+Thanks,
+Guenter
 
