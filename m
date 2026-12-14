@@ -1,84 +1,88 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=198.175.65.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.42
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797262136;
-	b=RlfjB4S4OUUxbSF5mmpSyhy/y8+oya0aJupBa+Sv9EDQXCLDz6OmCwuieFSu1FvKnZD5
-	 lmdd3qkQkGkm9OuF9tHDEs3NPYiI0k+2h9ho4spYVxsRDDUltbhGf7Sx/YXr/Y7KS/VK7
-	 /Oez8iFaWvtnIKd0J+q3ouclmAcnJIoMR884ZGjJHN5henbY/e4EyLvRQCBdnGsIWL5cJ
-	 iKjqk5/kpDpr85z//j2thy8i9wBqMPS9AdghdnZ4fx3nBRl4FJmwuHclaxg48HRqkUf81
-	 wCwogv8ux4itJOCXS+/MygKBDM9tQez5nIhTuAMUWBkwnH5H4E0J3ZQiPNK0Cw8psIQ==
+	t=1797262146;
+	b=0NB/ucBWqYx2YfsnLBoLlveIgz9xf5mM3NVMwAqg9LTSCM+Os1/VZ960SJphO6SasCc2
+	 U6tRByFKHIUUxGfrtOHUemMgNFNt7T5aSO8gTtK9lTBFpA0H5IbmxKEGpiMxoD0liyw3K
+	 hd/FwRaDERRiWpDnYfCPDW8fmG7yNWcGRpq1E134GA0IV9LS6UD/0aQQjVJrk6qy7nmTE
+	 nBmmq44nyLBqIRAILYQFy+nE6aKzBiYEYTigP7iwKZB2SUKFN3Z/huRGw1geU/7IiXb9t
+	 u+RjRIH7SXu1MdLRJ/T6o+J3LkCH6mPi/6SaLJ8ehiUauBs0zma5d5W2ihCrTiwN8KA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797262136;
-	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
-	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
-	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Date:From:To:Cc:
-	 Subject:Message-ID:References:MIME-Version:Content-Type:
-	 Content-Disposition:Content-Transfer-Encoding:In-Reply-To:
-	 Organization;
-	bh=IUo/yXWFA6aWm36eOLDqXVP1AijB/ErdVUdWpuCwy7c=;
-	b=dF3qNYUSY3jjVoxSO0STIdbS2uOK9oN5m6KPdD8f5p6rbSWmZ6cC6AoL9nO+sU4VwxjV
-	 e0LgYUtm9ZWc1dVNkRx/UoMIuU0Ujs2+pEC9x9v57LxW5L2OpZiB7aEfB6u59CiWUqG80
-	 QAVlofw1ZlUhAvvmdsSJYsQBNHNgkq+deUqihXoo0Oriqq4bkzIwn8moM0RNLJ6Z2Mj2u
-	 Hi/5Kna9KRsikoaxN+g+V/CE0n4ARdzAG7zbXmBnT8xMNjlovP0DPRVdjOzgwE632QSED
-	 2q+ySPHmDVatBofkRztxhi0lqZ2aES7FIIixQiCbDE/dQ658SV7gueL1AtnkhaAvHkg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797262146;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 Message-ID:Date:MIME-Version:User-Agent:Subject:To:Cc:References:
+	 Content-Language:From:In-Reply-To:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=G16HYiXiy13xRhEsLkxNl3cZyAxDm4VoDJBoRNbBl6Y=;
+	b=HWUynZD9CDZUshUOt3SV12du9aIQFm5HH0G/X4O8YzKy2c3sr38QOWSi/9quW98CrOVL
+	 wXq8w78A2ja5Q//RbjliJrKDbJXf6t9LGiKLeAERu2133Pme2SPIFp+xEikSf0bjgxu4U
+	 fI85QD6p9sr2GkNPiA87jLUsW2YQ6gwhNLchpX4sHUQ1nRsqrT+4QoVCbomYRTghb72gG
+	 H2lzI8N+AP4fED8u0WhqbnxHD7x1hf7+yYqAKqRsmoAqdJjSNe2yD4U/FW/3+7rCyu+al
+	 pmFDVX0oBucU194kcz+DobZq90XvbDcKfoPOETLU8hnwEUlVhaRpLrkoYtPjKPp+yaQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=intel.com;
-	spf=pass smtp.mailfrom=intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=BBcetOvz;
-	arc=none smtp.remote-ip=198.175.65.18
-Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.18])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=sxQcnuFE;
+	arc=none smtp.remote-ip=209.85.221.42
+Received: from mail-wr1-f42.google.com (mail-wr1-f42.google.com [209.85.221.42])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A6FBA606A327;
-	Mon, 14 Dec 2026 15:28:55 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A6FBA606A327
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 794B9606A327
+	for <linux-kernel@vger.kernel.org>; Mon, 14 Dec 2026 15:29:06 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 794B9606A327
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=BBcetOvz
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=sxQcnuFE
+Received: by mail-wr1-f42.google.com with SMTP id ffacd0b85a97d-48e09aa5264so1954401f8f.2
+        for <linux-kernel@vger.kernel.org>; Mon, 14 Dec 2026 07:29:06 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1797262135; x=1828798135;
-  h=date:from:to:cc:subject:message-id:references:
-   mime-version:content-transfer-encoding:in-reply-to;
-  bh=IUo/yXWFA6aWm36eOLDqXVP1AijB/ErdVUdWpuCwy7c=;
-  b=BBcetOvzrsvpKCg2RYmVmY1jN9XY/5JEI8tuzcXjNCCqHFooR4FTO2ZF
-   kySoEapeqZNdNhdWqdZSkIPQsWCH6Bb90IHFeJ4IElDzTbMxXhPnMl7VH
-   QP0k+axtG2F0WBId8BObN9/tKCV43LawkI62wRzVlo0SyLCpJ/KlR5fmd
-   ACdMEM378PPbvr17sati995Bz+W9Et59HprKnb+JOH/3voBSebPnKEwl5
-   EfE+SkNd+xPVV8gNeO0qsOIvrBQ6uFcK+sOpvGVL3N7S8sL/e9OjSea5v
-   lp14TwHygW18xDq0u55LvodRpx445e++zNMjYcU2s3cmfsX9xWMTbyV0j
-   w==;
-X-CSE-ConnectionGUID: IhCJZZ5nTayfiPsTwD5iJw==
-X-CSE-MsgGUID: tMdC0frEQqGaO463kplfSQ==
-X-IronPort-AV: E=McAfee;i="6800,10657,11996"; a="6311729"
-X-IronPort-AV: E=Sophos;i="6.29,100,1794902400"; 
-   d="scan'208";a="6311729"
-Received: from fmviesa009.fm.intel.com ([10.60.135.149])
-  by orvoesa110.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 14 Dec 2026 07:28:55 -0800
-X-CSE-ConnectionGUID: k8w8XPccRbm8erRrgN9iFA==
-X-CSE-MsgGUID: E2s6blbbTWezz3zknIazYQ==
-X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="6.29,100,1794902400"; 
-   d="scan'208";a="16878825"
-Received: from conormcd-mobl2.ger.corp.intel.com (HELO localhost) ([10.245.245.206])
-  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 14 Dec 2026 07:28:52 -0800
-Date: Mon, 14 Dec 2026 17:28:50 +0200
-From: Andy Shevchenko <andriy.shevchenko@intel.com>
-To: Ashmit Kumar <work.ashmitkumar@gmail.com>
-Cc: Jonathan Cameron <jic23@kernel.org>,
-	Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
-	Nuno =?iso-8859-1?Q?S=E1?= <nuno.sa@analog.com>,
-	Michael Hennerich <Michael.Hennerich@analog.com>,
-	David Lechner <dlechner@baylibre.com>,
-	Andy Shevchenko <andy@kernel.org>, linux@analog.com,
-	linux-iio@vger.kernel.org, linux-staging@lists.linux.dev,
-	linux-kernel@vger.kernel.org
-Subject: Re: [PATCH] staging: iio: addac: adt7316-spi: Fix DMA-unsafe stack
- buffers in SPI transfers
-Message-ID: <ayALMunRgiV-kpcb@ashevche-desk.local>
-References: <20261212120144.6836-1-work.ashmitkumar@gmail.com>
- <ax23xaxI3gyR3EDr@ashevche-desk.local>
- <CAPDQrT_L4ipO14A5G1W+t1tqmdC0xd23YhOZzV4hDL7etmiJjw@mail.gmail.com>
+        d=gmail.com; s=20260707; t=1797262145; x=1797866945; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:in-reply-to:from
+         :content-language:references:cc:to:subject:user-agent:mime-version
+         :date:message-id:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=G16HYiXiy13xRhEsLkxNl3cZyAxDm4VoDJBoRNbBl6Y=;
+        b=sxQcnuFE2KNWU6sfQ7o5VCUNZwEwn3Mf4g7Vgm/yVmrErSzoLk2qNuj0f6EvXSxJSY
+         DX5l3tnpY25dfPfmRdYnr3Kz+fwemS/gGeRiG6Wg3w8jyaWw504RoVsbEt0sfDiBJjQi
+         0opcL/3pCVR10Jl0D23UhnjjRHCnWWH7S91FztXdLqHPqcO++x6Ym8PbxcIxEHQ9aNz9
+         WAyh5vIKlntl1j8XrYiiG80h071dMsw5TXMfartgS4KGT3p//Td0Ssj3iDJ1PpmPejig
+         3MdUWhcyzLM7f983SxDh088YcShDqXc8yCFoJb6fkmquHyk02M9f21LOD1O8URdx7jWc
+         G7mA==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797262145; x=1797866945;
+        h=content-transfer-encoding:content-type:in-reply-to:from
+         :content-language:references:cc:to:subject:user-agent:mime-version
+         :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=G16HYiXiy13xRhEsLkxNl3cZyAxDm4VoDJBoRNbBl6Y=;
+        b=DEbSnYN9zrlrKxJIBSK6/NsMshwkgZLAhtBIzoBoaUWXXsIEbgSNLc/xBT4uZlPzW0
+         t1CQUR85oS7Io9Bsd4Bf8krIRQd2eQi/RUJovshFQv7hx0GHuVG6XZd1oFtPnNVuR5kw
+         ZNcwmbfsSVvQRG3Qex1HbBGXeg0B/87mJa2EVuUnFUdu85rAgur3FNjsmcaj0ZzWt5AV
+         TSVg2whxYN94Q7Mpc7dV6c1Uc/kwW1PVHfAiaJfiI6D5qa5fo4Q/JwibofbIgrQs8ItE
+         no3PcigvCK80EtOG/PsIMCcQvAKA1Lhhf1aXmmGKYyc6qC7DPbjTELR+eS0Wpq/EMonr
+         0xsA==
+X-Forwarded-Encrypted: i=1; AL+hErEevKvMXsOSpJERnGq4YLfCwLa0E8cRc5VqQmiQdYNfDE1x7aGPwoP66E5KJiTuV57ps2IFB6E9HeSeINo=@vger.kernel.org
+X-Gm-Message-State: AB4q+uH7IsNOYrcoxzb06KBdQKuFVb2H1MtQK44NuMoZMvXZL74frB48
+	K8ImfiMENezWrUVLIDMnRzsPI1MbY3FdOPtt3CemS6vG5LtvT3mJH4B1
+X-Gm-Gg: AZFdTZcGBuJTOHc5mdDlzBWhHBiJSDUIqj8IhPk3xL+CXReyLneUnYDb6aoCc24D6lB
+	WOZz6SFahSDhBHHsBbKYeud2xNuAlh4AzyyB9tSPKFfcsmopsq1v+QgKNdp9ehO5Ce5MQfT1WGF
+	CAcpZNpFOaC9lgOrKYdZi/G7a8dv11Lqv6ppyAsiqRjp6ZhIfs3KrxK5+9CYvrgacqEIys3pjEH
+	tvB8Eoshf58iO19d1/Tqu0WECTp/6anQvdwVDLKFzpZlidI5uhxyL043I63in6P6DHD1EudJc/F
+	O7I/nPTuO0Jqgc1AjkaqADN2KIl8WMrUhJjh5FycLeDK1SkEa92t04Jj5ztpDraPxMB3q8cR/48
+	NA+ybiKfZ4tNQhqcZaRCcgGmf+6ltWgaJmvZUUGpqFCr8mWtbr23Q1Nu9feko9A2PCW/qjDC176
+	teh85ArgylYkOS/xciayom0k/F57fRkxtNPKW2NxLbA71jfKHCy8gzbfuhDPxvDWTtxpHRpSrJ9
+	nT2xlsPrXUgdCdNrEVr/8qJ1P4/+xMVufs2yBAlR7wAHDJykONg5wTzwOI8ZITbtKgzBNgYOoB1
+	jM9KW4hFC4I64A7m2vF2/lo1V+n6OpZ1nvFoZXLYaG0gRaUHOMwgvKS2e6NB
+X-Received: by 2002:a05:6000:288a:b0:498:bc2a:8f31 with SMTP id ffacd0b85a97d-4e557c7fbd5mr11186944f8f.19.1797262144772;
+        Mon, 14 Dec 2026 07:29:04 -0800 (PST)
+Received: from [10.25.77.218] ([74.221.138.96])
+        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4e64a152790sm11085183f8f.5.2026.12.14.07.29.03
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Mon, 14 Dec 2026 07:29:04 -0800 (PST)
+Message-ID: <b0a0bb16-e6d7-4916-a958-757ca2bc7d52@gmail.com>
+Date: Mon, 14 Dec 2026 17:29:02 +0200
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -88,60 +92,62 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
-Content-Disposition: inline
-Content-Transfer-Encoding: 8bit
-In-Reply-To: <CAPDQrT_L4ipO14A5G1W+t1tqmdC0xd23YhOZzV4hDL7etmiJjw@mail.gmail.com>
-Organization: Intel Finland Oy - BIC 0357606-4 - c/o Alberga Business Park, 6
- krs, Bertel Jungin Aukio 5, 02600 Espoo
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH v2 2/2] ASoC: wm8962: add GPIO interrupt controller
+ support
+To: Mark Brown <broonie@kernel.org>,
+ Charles Keepax <ckeepax@opensource.cirrus.com>
+Cc: Liam Girdwood <lgirdwood@gmail.com>, Linus Walleij <linusw@kernel.org>,
+ Bartosz Golaszewski <brgl@kernel.org>,
+ Sebastian Krzyszkowiak <sebastian.krzyszkowiak@puri.sm>, elena.popa@nxp.com,
+ cosmin.stoica@nxp.com, patches@opensource.cirrus.com,
+ linux-sound@vger.kernel.org, linux-kernel@vger.kernel.org,
+ linux-gpio@vger.kernel.org
+References: <20261210135627.1031-1-laurentiumihalcea111@gmail.com>
+ <20261210135627.1031-3-laurentiumihalcea111@gmail.com>
+ <ayAB3ZP2qu7jsiwW@opensource.cirrus.com>
+ <1fe88db1-d9ec-4806-91d9-ddd9ef3b5419@sirena.org.uk>
+Content-Language: en-US
+From: Laurentiu Mihalcea <laurentiumihalcea111@gmail.com>
+In-Reply-To: <1fe88db1-d9ec-4806-91d9-ddd9ef3b5419@sirena.org.uk>
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 7bit
 
-On Mon, Dec 14, 2026 at 07:38:29PM +0530, Ashmit Kumar wrote:
-> On Sat, Dec 12, 2026, Andy Shevchenko wrote:
-> > But is it just about memory? The new call is asynchronous, right? It doesn't
-> > fill the buffer while sending data.
+
+
+On 12/14/2026 5:10 PM, Mark Brown wrote:
+> On Mon, Dec 14, 2026 at 02:49:01PM +0000, Charles Keepax wrote:
+>> On Thu, Dec 10, 2026 at 03:56:27PM +0200, Laurentiu Mihalcea wrote:
+>>> From: Laurentiu Mihalcea <laurentiu.mihalcea@nxp.com>
 > 
-> Both spi_write() and spi_write_then_read() are synchronous: spi_write() calls
-> spi_sync_transfer(), and spi_write_then_read() copies txbuf into its internal
-> DMA-safe local_buf via memcpy() and then calls spi_sync() before returning.
+>>> +config SND_SOC_WM8962_IRQ
+>>> +	bool "GPIO interrupt support for WM8962"
+>>> +	depends on SND_SOC_WM8962 && GPIOLIB
+>>> +	select GPIOLIB_IRQCHIP
+>>> +	help
+>>> +	  Say yes to enable GPIO interrupt support for the WM8962 codec.
 > 
-> > Alternatively we can guarantee the buffer to be from a heap, then no problem
-> > with spi_write(), right?
+>> Apologies appreciate this is probably mostly my fault but I think
+>> it's probably ok to not have an extra Kconfig here. I think the
+>> other changes mean this is now basically a no-op if no one
+>> requests an IRQ. And probably better to build a couple extra bits
+>> in than have to worry about maintaining the driver with and
+>> without the IRQ support.
 > 
-> Yes, using a heap-allocated (or DMA-aligned) buffer with spi_write() would also
-> be DMA-safe. I used spi_write_then_read(..., NULL, 0) because
-> adt7316_spi_multi_read() already uses spi_write_then_read(), and it avoids
-> extra kmalloc/kfree boilerplate for small transfers (<= SPI_BUFSIZ).
-> 
-> If you and Jonathan prefer switching to a heap-allocated buffer for spi_write()
-> instead, I am happy to send a v2.
+> Yes, that's probably sensible - I've already applied this based on your
+> previous review, if someone could send a change to drop this that'd be
+> good.  Not the end of the world if it stays.
 
-If there is a private data structure that is allocated on per-device basis,
-it makes sense to use part of that to be used as a buffer. There is a twist
-with spi_write_then_read(). It's a single operations for *all* devices in
-the system. It doesn't scale, it will have a local lock contention. So, its
-preferred not to use that API.
+I think we need the Kconfig though
 
-> On Sun, Dec 13, 2026 at 2:38 AM Andy Shevchenko
-> <andriy.shevchenko@intel.com> wrote:
-> >
-> > On Sat, Dec 12, 2026 at 12:01:43PM +0000, Ashmit Kumar wrote:
-> > > In adt7316_spi_multi_read() and adt7316_spi_multi_write(), stack-allocated
-> > > buffers (cmd and buf) are passed directly to spi_write(). Because SPI
-> > > controllers may perform DMA directly on spi_write() buffers, passing stack
-> > > memory is not DMA-safe and can trigger DMA-API warnings or corrupt memory
-> > > when CONFIG_VMAP_STACK is enabled.
-> > >
-> > > Replace both spi_write() calls with spi_write_then_read(), which uses an
-> > > internal DMA-safe bounce buffer.
-> >
-> > But is it just about memory? The new call is asynchronous, right? It doesn't
-> > fill the buffer while sending data.
-> >
-> > Alternatively we can guarantee the buffer to be from a heap, then no problem
-> > with spi_write(), right?
+the reason why I added it was because we need to guard the GPIO IRQ code
+for the scenario in which GPIOLIB_IRQCHIP is disabled. If we don't then the
+driver won't compile (because struct gpio_chip doesn't define the "irq" field).
 
--- 
-With Best Regards,
-Andy Shevchenko
+What I've done initially was use GPIOLIB_IRQCHIP for the guard but then I realized
+GPIOLIB_IRQCHIP is not user selectable so the WM8962 IRQ feature would never be
+enabled unless some other driver would select GPIOLIB_IRQCHIP for us.
 
-
+Another option was to make SND_SOC_WM8962 select it and drop the guard idea but
+since we didn't do this for the GPIO support I wasn't sure we'd want to go down
+that road
