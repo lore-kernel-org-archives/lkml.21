@@ -1,93 +1,58 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=139.138.61.252
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=113.46.200.219
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797211216;
-	b=norVaznIuU8XFTmIunLi1cz/1pedak75tfJjKjN1Snmx1Iu914fnjbSGELstQBsVep2c
-	 9E9fhQ7TkBcp813LU8CzHSXQ+FgnVu8bTc2I4jhRPM7N+q4MHaPELun9UrHnTdt6ncQDV
-	 Q509OsCXcHWdnP0b4VZWNEkonNgzPp0KlOEyLVpKbpjhAamxlz7eXlqMQyUdvOGIIdCG2
-	 G5IViG4bYUZ+KGBocjZLSTLs208MvTosahXTDDzdeXmXYe07BX0w7oZDT2nqOz96x0C/0
-	 V77jgUpdwId08rxyO5THxRaI4WdgSc4KoHvxqreDT1LhgvNEXHHU76uH+en7D49Y8tg==
+	t=1797211242;
+	b=YeCZWQvQocq0Ve24RWSyGhV3gsj/9zKSq+xyk39fArtxksAJykOKRFirJK7GzFsyjv2u
+	 4BNTknatCgMQWqZoLG1eSEI/sp9zkHIIop1W4ich+bBZfRcxrQUE5UpFd20er2RUK181j
+	 iLb2f5YeELI8l6EHe/aVDrHYNMKUMbIYrq2IpXIMByhzW/zc7mfRVYW2e1TncnSdi5rLA
+	 W0oX/kGVfgzoaGUaTAwlohzsF67RfOCYcYo8zNIGnjrf9QxGbayTgRqs7YEROv7jT9rA3
+	 MpEUfb+3aI/yAtPtCeY+UMVzVORhy8dUlOM5NRxNP/ujhR+npl83I5OsQWxrgYJgrzA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797211216;
-	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
-	 X-IronPort-AV:X-IronPort-AV:Received:Received:Received:Received:Date:
-	 From:To:Cc:Subject:Message-ID:References:MIME-Version:Content-Type:
-	 Content-Disposition:In-Reply-To;
-	bh=yaJgBrpUrLI1QAHwcmrMo6nwJx7kNpmjOkxorGVm0EQ=;
-	b=QpXXJzZrD99Ueb3GaiotxlC3avW2fAqXhFjGyY+W8RcCOnNmgLcdghqVDIxeA+PXt6A/
-	 CCM/SbNeKgTUFAgSC648m1fKakUhi39H/rTW7g6KxDAFxSlFygFCzSwuIqeHNMFVRGxH6
-	 aWa3Wnoo8nKFpz7kFrp3I1kbmd2QzppxC7Pfr3OVawkJB+dFHLk0ctkktr2N9LPpsSBT/
-	 FLWO6jrp81PLngIyKTSJEPU+P0Bh3I5rla/dokkBuQ74yotzd7I2YTo4YaViZl/3m+sjH
-	 SkGt9AEMDDki3Mfc9xgaDZf5qYKWbo1v0wT011lK1mmKEjs/0NoQA9J4DU/Tbpf+MSQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797211242;
+	h=DMARC-Filter:dkim-signature:Received:Received:Received:Message-ID:
+	 Date:MIME-Version:User-Agent:Subject:To:References:From:In-Reply-To:
+	 Content-Type:Content-Transfer-Encoding:X-Originating-IP:
+	 X-ClientProxiedBy;
+	bh=w42n5tgHya7bcNPQ6V4bs1IbNY8rYx+2aGqleqsCKV0=;
+	b=bOh7Bq+2bbJIyQ4sNmLQ0EbTd5ZwF7q+Kbp/0k3n7u7zukrAkTxiOGktP9lsl2eUPaDs
+	 rxGyGIeD8EN2ahB+J50Z+6Dq9DB5pfSZJ2tlNZjnOavYFrF6hZexNRmHSsNiTkLSGlP93
+	 b9b/ddKphEBEIzpGv/v5MuYVtfIHkHEEONAGc6FxMuZA2yZziKbF4iloZblBXYIv2i7TE
+	 GvM9xdpOEX9qUXIGrWzfRSa5V3VnSUJy3JdgRq2iSGXL254QPSic2y6YxiFYIr/UGw+d/
+	 JovNAxfZEOCUPNaW797pQhIwp46AaSU8SOYdibXd5+I04Bo6yi8WaE6d79IUHxOvixg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=fujitsu.com;
-	spf=pass smtp.mailfrom=fujitsu.com;
-	dkim=pass header.d=fujitsu.com header.i=@fujitsu.com header.a=rsa-sha256 header.s=fj2 header.b=LCAGLB7l;
-	arc=none smtp.remote-ip=139.138.61.252
-Received: from esa7.hc1455-7.c3s2.iphmx.com (esa7.hc1455-7.c3s2.iphmx.com [139.138.61.252])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+	dmarc=pass header.from=huawei.com;
+	spf=pass smtp.mailfrom=huawei.com;
+	dkim=pass header.d=huawei.com header.i=@huawei.com header.a=rsa-sha256 header.s=dkim header.b=yf8ZBYUk;
+	arc=none smtp.remote-ip=113.46.200.219
+Received: from canpmsgout04.his.huawei.com (canpmsgout04.his.huawei.com [113.46.200.219])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D177E606A327;
-	Mon, 14 Dec 2026 01:20:15 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D177E606A327
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=fujitsu.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=fujitsu.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F3E13606A31D
+	for <linux-kernel@vger.kernel.org>; Mon, 14 Dec 2026 01:20:39 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org F3E13606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=huawei.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=huawei.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=fujitsu.com header.i=@fujitsu.com header.a=rsa-sha256 header.s=fj2 header.b=LCAGLB7l
-DKIM-Signature: v=1; a=rsa-sha256; c=simple/simple;
-  d=fujitsu.com; i=@fujitsu.com; q=dns/txt; s=fj2;
-  t=1797211225; x=1828747225;
-  h=date:from:to:cc:subject:message-id:references:
-   mime-version:in-reply-to;
-  bh=kDDs/V4gwwkQ4PEf1CQ6+Lsvme4z2i1BZsEUmb8Yhxk=;
-  b=LCAGLB7lVn78bU9AcLdP0LqemUQIpQGgkiigDbvnHF2jiSTZXxL8qv8U
-   S/6O/Qdlzb9S6RWolYWm/59Q1m53/hm0ReiCUgsOwZexgPPoJP0WInqV9
-   yKBqrg3EcpQj5zRhEjr35EFulnfmJi1VZrrfx8HsB+QXC2s3AYhFUVV8n
-   hSod2J+slLxBDA8QYtIv3OFRmihXg7jfvCNYShe5A32WvMb/m7ITNWxHV
-   6ksmhLfKfLT+Mk6Kdvk8+3ghGx/CjKNnPQEJt/6n94rp5tKIV5C0G1Vm3
-   DyBCPIyECImWoHv2wJI4WywDXcAwMJeNYdhz7Z7JJsizEeZcpjUKiwE2u
-   w==;
-X-CSE-ConnectionGUID: Tubt3wrXRVmmiZeiqrlFGA==
-X-CSE-MsgGUID: wl1bcJcYRO+XKBILei3sLA==
-X-IronPort-AV: E=McAfee;i="6800,10657,11995"; a="244174249"
-X-IronPort-AV: E=Sophos;i="6.29,98,1794841200"; 
-   d="scan'208";a="244174249"
-Received: from gmgwuk01.global.fujitsu.com ([172.187.114.235])
-  by esa7.hc1455-7.c3s2.iphmx.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 14 Dec 2026 10:20:17 +0900
-Received: from az2uksmgm4.o.css.fujitsu.com (unknown [10.151.22.201])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
-	(No client certificate requested)
-	by gmgwuk01.global.fujitsu.com (Postfix) with ESMTPS id 46208820707;
-	Mon, 14 Dec 2026 01:20:08 +0000 (UTC)
-Received: from az2uksmom4.o.css.fujitsu.com (unknown [10.151.22.204])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
-	(No client certificate requested)
-	by az2uksmgm4.o.css.fujitsu.com (Postfix) with ESMTPS id EE888140038F;
-	Mon, 14 Dec 2026 01:20:07 +0000 (UTC)
-Received: from FCCLS0092175.localdomain (unknown [10.8.5.68])
-	by az2uksmom4.o.css.fujitsu.com (Postfix) with SMTP id 3E8D840432F;
-	Mon, 14 Dec 2026 01:20:00 +0000 (UTC)
-Date: Mon, 14 Dec 2026 10:20:00 +0900
-From: Kohei Enju <enju.kohei@fujitsu.com>
-To: Steven Price <steven.price@arm.com>
-Cc: kvm@vger.kernel.org, kvmarm@lists.linux.dev, 
-	Catalin Marinas <catalin.marinas@arm.com>, Marc Zyngier <maz@kernel.org>, Will Deacon <will@kernel.org>, 
-	James Morse <james.morse@arm.com>, Oliver Upton <oliver.upton@linux.dev>, 
-	Suzuki K Poulose <suzuki.poulose@arm.com>, Zenghui Yu <yuzenghui@huawei.com>, 
-	linux-arm-kernel@lists.infradead.org, linux-kernel@vger.kernel.org, Joey Gouly <joey.gouly@arm.com>, 
-	Alexandru Elisei <alexandru.elisei@arm.com>, Christoffer Dall <christoffer.dall@arm.com>, 
-	Fuad Tabba <tabba@google.com>, linux-coco@lists.linux.dev, 
-	Ganapatrao Kulkarni <gankulkarni@os.amperecomputing.com>, Gavin Shan <gshan@redhat.com>, 
-	Shanker Donthineni <sdonthineni@nvidia.com>, Alper Gun <alpergun@google.com>, 
-	"Aneesh Kumar K . V" <aneesh.kumar@kernel.org>, Emi Kisanuki <fj0570is@fujitsu.com>, 
-	Vishal Annapurve <vannapurve@google.com>, WeiLin.Chang@arm.com, Lorenzo Pieralisi <lpieralisi@kernel.org>, 
-	Fuad Tabba <fuad.tabba@linux.dev>
-Subject: Re: [PATCH v7 09/11] KVM: arm64: Select protected VM behaviour by VM
- flavour
-Message-ID: <ax9EKn4DaFH1Rh_u@FCCLS0092175.localdomain>
-References: <20261210110722.31693-1-steven.price@arm.com>
- <20261210110722.31693-10-steven.price@arm.com>
+	dkim=pass (1024-bit key, unprotected) header.d=huawei.com header.i=@huawei.com header.a=rsa-sha256 header.s=dkim header.b=yf8ZBYUk
+dkim-signature: v=1; a=rsa-sha256; d=huawei.com; s=dkim;
+	c=relaxed/relaxed; q=dns/txt;
+	h=From;
+	bh=w42n5tgHya7bcNPQ6V4bs1IbNY8rYx+2aGqleqsCKV0=;
+	b=yf8ZBYUk5ryei37/RFMb4t0+INgdlVRulOgD1g/75YvcjmudHjOeBqQ14RNZRLvBRMxYWFH9z
+	LX1w4SsG/mAaM0jJujp4z6Nz0r6wFcMuqMhMyw4jfeG1v5uVpu37Dggs81MAcm1IofuKN3Yi4mW
+	axQSQD+uvUR5aNcqlUFa2l0=
+Received: from mail.maildlp.com (unknown [172.19.162.197])
+	by canpmsgout04.his.huawei.com (SkyGuard) with ESMTPS id 4jnj4g378Mz1prQK
+	for <linux-kernel@vger.kernel.org>; Mon, 14 Dec 2026 09:18:59 +0800 (CST)
+Received: from kwepemk200008.china.huawei.com (unknown [7.202.194.74])
+	by mail.maildlp.com (Postfix) with ESMTPS id 65F9340579
+	for <linux-kernel@vger.kernel.org>; Mon, 14 Dec 2026 09:20:30 +0800 (CST)
+Received: from [10.67.110.68] (10.67.110.68) by kwepemk200008.china.huawei.com
+ (7.202.194.74) with Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.2.2562.56; Mon, 14 Dec
+ 2026 09:20:29 +0800
+Message-ID: <40cdf25c-8990-4530-b018-7678f77674e7@huawei.com>
+Date: Mon, 14 Dec 2026 09:20:29 +0800
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -97,32 +62,53 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
-Content-Disposition: inline
-In-Reply-To: <20261210110722.31693-10-steven.price@arm.com>
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH v2] arm64: sdei: add sdei_nmi.disabled= to keep the GIC
+ NMI path reachable
+To: <linux-kernel@vger.kernel.org>
+References: <20261125080812.1225194-1-ruanjinjie@huawei.com>
+ <ax79IVtfs9Mt3UR8@willie-the-truck>
+From: Jinjie Ruan <ruanjinjie@huawei.com>
+In-Reply-To: <ax79IVtfs9Mt3UR8@willie-the-truck>
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: 8bit
+X-ClientProxiedBy: kwepems200001.china.huawei.com (7.221.188.67) To
+ kwepemk200008.china.huawei.com (7.202.194.74)
 
-On 12/10 11:07, Steven Price wrote:
-> Use the VM flavour when choosing the stage-2 fault lock, fault memory
-> cache, pre-fault policy and ptdump visibility. This prepares these paths
-> for Realm VMs, whose stage-2 tables are managed outside the host.
-> 
-> Move the VM flavour helper outside the nVHE guard so the shared
-> fault-lock helpers can use it.
-> 
-> Signed-off-by: Steven Price <steven.price@arm.com>
-> Reviewed-by: Fuad Tabba <fuad.tabba@linux.dev>
-> Reviewed-by: Suzuki K Poulose <suzuki.poulose@arm.com>
+Hi Will,
 
-Reviewed-by: Kohei Enju <enju.kohei@fujitsu.com>
+在 2026/12/14 4:16, Will Deacon 写道:
+> On Wed, Nov 25, 2026 at 04:08:12PM +0800, Jinjie Ruan wrote:
+>> While the SDEI cross-CPU NMI provider is active it claims every
+>> cross-CPU backtrace, so on a platform whose firmware exposes SDEI
+>> event 0 the irqchip NMI path can never be used.  There is no way to
+>> opt out.
+>>
+>> Add a boot parameter "sdei_nmi.disabled".
+> 
+> Do we have to have a cmdline option for this?
+> 
+> The previous discussion that happened before we merged the SDEI backtrace
+> support [1] indicated that FEAT_NMI is the better option here. So if we
+
+I think so too.
+
+> have FEAT_NMI, we should prefer that without relying on a cmdline option.
+> 
+> If you want a cmdline option, it would be about forcing SDEI backtracing
+> even when FEAT_NMI is available.
+
+There is no intention to forcibly enable SDEI NMI when FEAT_NMI is
+available. The cmdline in this patch is used to work around unknown
+issues with cross-CPU SDEI, such as below.
+
+https://lore.kernel.org/all/20261124194707.1030653-1-kas@kernel.org/
+
+Thanks,
+Jinjie
 
 > 
-> ---
-> Changes since v5:
-> - New patch: select the fault lock, cache, pre-fault policy and
->   stage-2 debugfs visibility by VM flavour.
-> ---
->  arch/arm64/include/asm/kvm_host.h | 4 ++--
->  arch/arm64/include/asm/kvm_mmu.h  | 4 ++--
->  arch/arm64/kvm/mmu.c              | 4 ++--
->  arch/arm64/kvm/ptdump.c           | 4 ++--
->  4 files changed, 8 insertions(+), 8 deletions(-)
+> Will
+> 
+> [1] https://lore.kernel.org/all/amiDoZdszC1pB6Z2@willie-the-truck/
+
