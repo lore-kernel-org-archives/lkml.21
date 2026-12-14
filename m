@@ -1,49 +1,57 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=217.140.110.172
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797275691;
-	b=cu+D38WqHGYV/UA6o7gj/+jNxZ61Clc7NEwmp6Ba37y+xPVH6iIZ0Xs3aOSWkTXcQkLT
-	 vCzj51VFs0FAvyle40RuQkCvLj4/xc5ww5A1L4sQTVqrdUvrhfgsDH5Amk7WZQplBkim9
-	 4jCG4QjmmWATjNTdjmIDtGMiL6sesZ4I82rsbc07LkmKLoQqgHESyZrSLrxXumybNbOC2
-	 1FM6nvtFW4K7tprUmU3ZacJNSlAMYCEmz5lIDa0C4FPTv+d7aE2HhM/ZUzNObjMw2Qr+C
-	 iu34rPz43efHgJK0zHznmT5QvrzKqgCBPZqGqAil8C8A2OaUwolf1A6uCOP75Pj/hMQ==
+	t=1797275703;
+	b=cqzOuvpoPgkN2czAAy5I3AJbhAon432e+6hYk5O+2IaVtf9dMyiLBD7MPyLbjMg3yVHc
+	 FFahcxIUIsyjqCm7dDKv4qZe/Rxf5QHLVy13DpVPiTBPXFM4W77ON5DbwmVY4ZhKI28aT
+	 Jqm+JSuZDBL5ArFYOh3xZ5+CjB46pjnEmavVYywKffj7wRiO1/WjnZwYCdIfcbNduh9nE
+	 ea9Wotl56guK+dDVaMCAkJ1yd1PXzr/yqlV4kpGLaiec6NGDCuM0Vg5M3E1/CmJqsU3vo
+	 fXqGqZDWvaEqONP4GorqjdGLO5czxzYSaYg8WE5gUCbmHs5YaVrWYht1tXLVQp3UywA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797275691;
-	h=DMARC-Filter:Received:Received:DKIM-Signature:Message-ID:Date:
-	 MIME-Version:User-Agent:Subject:Content-Language:To:Cc:References:
-	 From:In-Reply-To:Content-Type:Content-Transfer-Encoding;
-	bh=I2Qg8nbhFBe7/I72/Up/4CY+8exoZTUSK8lL40lrNBQ=;
-	b=Wjv1s+2+7a5eSAIEYJAStzt9O5FD7GJpgHgSp+F7l00dMhHLYD9sh/NZQJ4XKyE2WkoP
-	 ck0KPXtHxd5cqpjyfkTOG0fJvCXZ68Z/HlgSkTo97fYLOHRnEh2svdZH7JGn6ZxhOsaPu
-	 D5fRwZW7nENE1LJXBd3a0wWFSI1FTGgLeBKSk2lWqoZDnPyLo0cxyAYUbZkpLiZNjK0MT
-	 QmqPofTvv8I06/4NqhzrzwBSpJWXbIP89hY8epHCCZ038rESHXHKEzNA35DEJuwXWZwzK
-	 /DPEm9aqLRqazj+61WUs6PSdbaDbiCCvtP3eqVd0FpygCnoM473zxgnoMd1kr2a9g4Q==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797275703;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
+	 MIME-Version:Date;
+	bh=os4yf5n1rTF4ALBgN6ZkA2GCAtXVWoJRLAb7GN8FT5k=;
+	b=HECSgj5+HHSJcwZxbreADKFO1SAAgwFSR4HC5eejOsuf+JCrhwMj3Qipc2pAizdKjDwQ
+	 JgVGwmXDWh0dMNptYZMXAGP0Se9OAWabR+fph3N7+hvfHr1k8g8h20/2aAMbFbJ7KJSzn
+	 7apOElIR8WLjqwpByFCwSnguSysEd5xwtHPh4QYHK3Ziesna3lMPHFeCSTpCgYP9F0vlT
+	 dZfXlkmhrleBhZSed/zIsCCfNxRg9YvFR8SEjR6oSnuA72MWV7pejFP6nGCJ/5aShgI+1
+	 yYll9SGn3oYy70s5E4tTvGXIVeW0r8XwVZXAJqtNaLBNNuYqnzFo9cERTEFYOhUTKbw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=arm.com;
-	spf=pass smtp.mailfrom=arm.com;
-	dkim=pass header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=seO5veTs;
-	arc=none smtp.remote-ip=217.140.110.172
-Received: from foss.arm.com (foss.arm.com [217.140.110.172])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id A5FB2606A31D;
-	Mon, 14 Dec 2026 19:14:49 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A5FB2606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=arm.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=arm.com
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ExNgmIev;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	(No client certificate requested)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id ADF3F606A321;
+	Mon, 14 Dec 2026 19:15:03 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=seO5veTs
-Received: from usa-sjc-imap-foss1.foss.arm.com (unknown [10.121.207.14])
-	by usa-sjc-mx-foss1.foss.arm.com (Postfix) with ESMTP id CCFEC1476;
-	Mon, 14 Dec 2026 11:14:45 -0800 (PST)
-Received: from [10.57.35.112] (unknown [10.57.35.112])
-	by usa-sjc-imap-foss1.foss.arm.com (Postfix) with ESMTPSA id D7F863F632;
-	Mon, 14 Dec 2026 11:14:44 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=simple/simple; d=arm.com; s=foss;
-	t=1797275688; bh=hpzHrLE3TJtfTVu1nX3BpXtGmkYXhbPAwDWo2AA+o+w=;
-	h=Date:Subject:To:Cc:References:From:In-Reply-To:From;
-	b=seO5veTs3Aa3A9l9+r+4as4nB8qU/MGgDPVKaT3qpo7S7H6KWUP1zL4NU5+fwbUX4
-	 FRXiwqyAMXycLIIr/4/53CwejpvIBqrlayA609/PhsZSuMzECflD7giBiowse7HIX2
-	 Dgrenll2mPOBXH1kYoZqtXA7kGNxIbyJb/GK8Blc=
-Message-ID: <0d775e01-43fc-412b-ad35-43a6a8267301@arm.com>
-Date: Mon, 14 Dec 2026 19:14:43 +0000
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ExNgmIev
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id DE1331F01565;
+	Mon, 14 Dec 2026 19:15:02 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797275703;
+	bh=os4yf5n1rTF4ALBgN6ZkA2GCAtXVWoJRLAb7GN8FT5k=;
+	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+	b=ExNgmIevw+9QrjO2RWXbv0YQSl6P+jaceCR7rXuZ1IW+a8Y15pr/11jL2VDmbvYe4
+	 L6fkQgCTA44wQ2KM4DvtGoVCg+kIvyaN8GNZnqGb7bKR/4saEjmd4d2c7taXZIEl3Z
+	 0uFcSW2STrigXeHaRT0vu3ql9xLvlmVkLnah7rHeoPbRrHr7WBa+5QmvhNfN6uisXH
+	 myEfAC7RR3n4dXVwz0TQLTlkLWP/O/st0hw299hcLOBYCjszuQ5XzohpJf+3WXbdgL
+	 HuayFf5u1XFkiHYivAbWFF7r1N5I4B5s296RS81VqQjknuupuOPaTcVMRgud09OY1J
+	 I2w3fkkkQKhjQ==
+Message-ID: <sashiko-outbox-269335@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH v3 04/16] dmaengine: qcom: bam_dma: add a runtime
+ configuration API
+Reply-To: sashiko-reviews@lists.linux.dev
+To: "Nickolay Goppen" <setotau@mainlining.org>
+Cc: dmaengine@vger.kernel.org, devicetree@vger.kernel.org, linux-rt-devel@lists.linux.dev, robh@kernel.org, conor+dt@kernel.org, vkoul@kernel.org, Frank.Li@kernel.org, linux-kernel@vger.kernel.org
+In-Reply-To: <20261213-qcom-ipa2-support-v3-4-1f3397d83fa1@mainlining.org>
+References: <20261213-qcom-ipa2-support-v3-0-1f3397d83fa1@mainlining.org>
+ <20261213-qcom-ipa2-support-v3-4-1f3397d83fa1@mainlining.org>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -53,71 +61,157 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v7 11/11] KVM: arm64: CCA: Add Realm stage-2 MMU
- operations
-Content-Language: en-GB
-To: Steven Price <steven.price@arm.com>, Fuad Tabba <fuad.tabba@linux.dev>
-Cc: kvm@vger.kernel.org, kvmarm@lists.linux.dev,
- linux-arm-kernel@lists.infradead.org, linux-kernel@vger.kernel.org,
- linux-coco@lists.linux.dev, Catalin Marinas <catalin.marinas@arm.com>,
- Marc Zyngier <maz@kernel.org>, Will Deacon <will@kernel.org>,
- Oliver Upton <oliver.upton@linux.dev>, James Morse <james.morse@arm.com>,
- Zenghui Yu <yuzenghui@huawei.com>, Joey Gouly <joey.gouly@arm.com>,
- Alexandru Elisei <alexandru.elisei@arm.com>,
- Christoffer Dall <christoffer.dall@arm.com>, Fuad Tabba <tabba@google.com>,
- Ganapatrao Kulkarni <gankulkarni@os.amperecomputing.com>,
- Gavin Shan <gshan@redhat.com>, Shanker Donthineni <sdonthineni@nvidia.com>,
- Alper Gun <alpergun@google.com>, "Aneesh Kumar K . V"
- <aneesh.kumar@kernel.org>, Emi Kisanuki <fj0570is@fujitsu.com>,
- Vishal Annapurve <vannapurve@google.com>, WeiLin.Chang@arm.com,
- Lorenzo Pieralisi <lpieralisi@kernel.org>,
- Kohei Enju <enju.kohei@fujitsu.com>,
- Jonathan Cameron <jonathan.cameron@oss.qualcomm.com>
-References: <20261210110722.31693-1-steven.price@arm.com>
- <20261210110722.31693-12-steven.price@arm.com>
- <20261214085807.3421539-1-fuad.tabba@linux.dev>
- <021eb1ea-12cd-4f55-8706-dad231bd58a0@arm.com>
-From: Suzuki K Poulose <suzuki.poulose@arm.com>
-In-Reply-To: <021eb1ea-12cd-4f55-8706-dad231bd58a0@arm.com>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 7bit
+Date: Mon, 14 Dec 2026 19:15:02 +0000
 
-On 14/12/2026 13:52, Steven Price wrote:
-> On 14/12/2026 08:58, Fuad Tabba wrote:
->> Hi Steven, Suzuki,
->>
->> On Thu, 10 Dec 2026 11:07:21 +0000, Steven Price <steven.price@arm.com> wrote:
->> [...]
->>> diff --git a/arch/arm64/kvm/mmu.c b/arch/arm64/kvm/mmu.c
->> [...]
->>> @@ -2753,6 +2786,10 @@ int kvm_handle_guest_abort(struct kvm_vcpu *vcpu)
->>>   	VM_BUG_ON(ipa >= kvm_phys_size(mmu));
->>>
->>>   	if (esr_fsc_is_access_flag_fault(esr)) {
->>> +		if (WARN_ON_ONCE(kvm_vm_is_realm(kvm))) {
->>> +			ret = -EINVAL;
->>> +			goto out_unlock;
->>> +		}
->>>   		handle_access_fault(vcpu, fault_ipa);
->>>   		ret = 1;
->>>   		goto out_unlock;
->>
->> Could you check kvm_vm_is_protected(kvm) here instead? Protected guests
->> in pKVM don't take stage-2 access-flag faults either, and
->> pkvm_pgtable_stage2_mkyoung() only warns while kvm_handle_guest_abort()
->> still returns 1.
-> 
-> Ack. I wasn't entirely sure whether pKVM could in theory handle
-> access-flag faults. But I'm happy to change it.
-> 
+Thank you for your contribution! Sashiko AI review found 4 potential
+issues to consider:
+- [Medium] dmaengine: bam_dma: bam_dma_set_config() export breaks =3Dy/=3Dm
+  and scoping
+- [Medium] dmaengine: bam_dma: bam_dma_set_config() ignores remote
+  control/power modes
+- [Medium] dmaengine: qcom: bam_dma: use IS_REACHABLE() for
+  bam_dma_set_config()
+- [Low] dmaengine: qcom: bam_dma: missing BAM_CNFG_BITS macros in public
+  header
+--
 
-Please could we keep this as a preparatory patch on its own ?
+commit 5bf8248db9d2620ecf9e52b8303da26a32c3043f
+Author: Nickolay Goppen <setotau@mainlining.org>
 
-Cheers
-Suzuki
+dmaengine: qcom: bam_dma: add a runtime configuration API
 
-> Thanks,
-> Steve
-> 
+This commit adds bam_dma_set_config() so DMA clients can override BAM global
+workaround bits, descriptor and event thresholds, and RX interrupt
+descriptor flags at runtime.
 
+> diff --git a/drivers/dma/qcom/bam_dma.c b/drivers/dma/qcom/bam_dma.c
+> index d3db2c0978a87..851b8ea7a6d67 100644
+> --- a/drivers/dma/qcom/bam_dma.c
+> +++ b/drivers/dma/qcom/bam_dma.c
+
+[ ... ]
+
+> @@ -486,6 +492,49 @@ static void bam_reset(struct bam_device *bdev)
+>  	writel_relaxed(BAM_IRQ_MSK, bam_addr(bdev, 0, BAM_IRQ_SRCS_MSK_EE));
+>  }
+> =20
+> +/**
+> + * bam_dma_set_config() - configure a BAM instance at runtime
+> + * @dma_dev:	the dma_device of the BAM instance to configure
+> + * @config:	configuration values; zero fields keep the defaults
+> + *
+> + * A DMA client that needs a non-default hardware configuration calls th=
+is
+> + * before queuing transfers.  The engine programs the registers as given
+> + * and stays agnostic of which client it serves.  It is safe to call aft=
+er
+> + * the instance has already been reset; the values are re-applied.
+> + */
+> +int bam_dma_set_config(struct dma_device *dma_dev,
+> +		       const struct bam_dma_config *config)
+> +{
+> +	struct bam_device *bdev =3D container_of(dma_dev, struct bam_device,
+> +					       common);
+
+[Severity: Medium]
+Should this configuration go through dmaengine_slave_config()
+peripheral_config instead of exporting a direct symbol?
+
+Exporting bam_dma_set_config() breaks the CONFIG_QCOM_IPA=3Dy and
+CONFIG_QCOM_BAM_DMA=3Dm build (undefined reference to bam_dma_set_config),
+and even an IS_REACHABLE() stub would silently return -EOPNOTSUPP at
+runtime and break IPA v2.x probe.  It also relies on an unchecked
+container_of() on struct dma_device and stores per-pipe settings
+(event_threshold and rx_int_desc) in controller-global bdev->config with
+no per-channel scoping or teardown.
+
+Sibling Qualcomm DMA drivers (gpi.c and qcom_adm.c) pass vendor settings
+via peripheral_config/peripheral_size, which dispatches through
+dmaengine_slave_config() across all =3Dy/=3Dm combinations.
+
+[ ... ]
+
+> +	ret =3D pm_runtime_resume_and_get(bdev->dev);
+> +	if (ret < 0)
+> +		return ret;
+> +
+> +	bdev->config =3D *config;
+> +
+> +	val =3D readl_relaxed(bam_addr(bdev, 0, BAM_CTRL));
+> +	val &=3D ~bdev->config.ctrl_clr;
+> +	writel_relaxed(val, bam_addr(bdev, 0, BAM_CTRL));
+> +
+> +	writel_relaxed(bdev->config.desc_threshold ?: DEFAULT_CNT_THRSHLD,
+> +		       bam_addr(bdev, 0, BAM_DESC_CNT_TRSHLD));
+> +	writel_relaxed(bdev->config.cnfg_bits ?: BAM_CNFG_BITS_DEFAULT,
+> +		       bam_addr(bdev, 0, BAM_CNFG_BITS));
+
+[Severity: Medium]
+Can bam_dma_set_config() touch global registers on remotely controlled or
+remotely powered BAM instances?
+
+When bdev->controlled_remotely is set, global registers (BAM_CTRL,
+BAM_DESC_CNT_TRSHLD, BAM_CNFG_BITS) are owned by a remote execution
+environment and writing them can trigger an xPU fault or corrupt remote
+configuration.  When bdev->powered_remotely is set, bdev->bamclk is
+optional so pm_runtime_resume_and_get() does not power the hardware, and
+calling this before active_channels > 0 accesses unpowered MMIO, risking a
+bus stall or SError.
+
+[ ... ]
+
+> diff --git a/include/linux/dma/qcom_bam_dma.h b/include/linux/dma/qcom_ba=
+m_dma.h
+> index 97e136a8d59a4..e07fdece9258c 100644
+> --- a/include/linux/dma/qcom_bam_dma.h
+> +++ b/include/linux/dma/qcom_bam_dma.h
+> @@ -10,6 +10,47 @@
+>  #include <linux/bits.h>
+>  #include <linux/dmaengine.h>
+
+[ ... ]
+
+> +struct bam_dma_config {
+> +	u32 ctrl_clr;		/* bits to clear from BAM_CTRL workaround field */
+> +	u32 cnfg_bits;		/* BAM_CNFG_BITS value (0 =3D engine default) */
+> +	u32 desc_threshold;	/* BAM_DESC_CNT_TRSHLD (0 =3D engine default) */
+> +	u32 event_threshold;	/* per-pipe BAM_P_EVNT_GEN_TRSHLD (0 =3D hw defaul=
+t) */
+> +	bool rx_int_desc;	/* RX pipes use interrupt descriptors, not EOT */
+> +};
+
+[Severity: Low]
+Should the BAM_CNFG_BITS bit definitions also be exported in this header?
+
+ctrl_clr has BAM_DMA_CTRL_* macros defined right above, but all
+BAM_CNFG_BITS macros remain private in drivers/dma/qcom/bam_dma.c, forcing
+clients to pass raw magic bitmasks for cnfg_bits.
+
+> +
+> +#if IS_ENABLED(CONFIG_QCOM_BAM_DMA)
+> +int bam_dma_set_config(struct dma_device *dma_dev,
+> +		       const struct bam_dma_config *config);
+> +#else
+> +/*
+> + * The engine is not built: provide stubs so that clients treating BAM
+> + * as an optional transport still compile and link.
+> + */
+> +static inline int bam_dma_set_config(struct dma_device *dma_dev,
+> +				     const struct bam_dma_config *config)
+> +{
+> +	return -EOPNOTSUPP;
+> +}
+> +#endif
+
+[Severity: Medium]
+Should this guard use IS_REACHABLE(CONFIG_QCOM_BAM_DMA) instead of
+IS_ENABLED()?
+
+IS_ENABLED(CONFIG_QCOM_BAM_DMA) is true when CONFIG_QCOM_BAM_DMA=3Dm, so a
+built-in client such as CONFIG_QCOM_IPA=3Dy sees the extern declaration
+instead of the inline stub and fails to link vmlinux with an undefined
+reference to bam_dma_set_config.
+
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261213-qcom-ipa2-=
+support-v3-0-1f3397d83fa1@mainlining.org?part=3D4
