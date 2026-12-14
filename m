@@ -1,102 +1,101 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=198.37.111.173
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797273840;
-	b=eVKjgbGC59HDDzFpOA9P4CQSf9xAWxfrOSznu8wH2vTcKJXu+aM/kFuojqMw2CscUZOw
-	 1hH7B+RwtpFSw7OzHgwcfuVgyrZ15NfgTloAUxU6ebJp1O3npQV7CQz1IAN9NpcKCU8DG
-	 zPJR1ivzVh76Wzp0GXVZDbYOuJ+vb2neoZwSWOFHBBXL7x2uOLzQ8huttmQ/hxc2O3n79
-	 rIrxaHue9zgm9kGJTOgC6j9pqB2vmlxterVGR8TzGpVsxv2+vJUePoVj9RAvt+TlAjIpz
-	 2n4SBzNN/2gx/97tUN/wXb7lpu3GqHcyja+QtpwA/WrnSFDuuZZ/jKJnMAQrVk5r6Xg==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797273840;
-	h=DMARC-Filter:DKIM-Signature:Received:Message-ID:Subject:From:To:Cc:
-	 Date:In-Reply-To:References:Autocrypt:Content-Type:
-	 Content-Transfer-Encoding:User-Agent:MIME-Version;
-	bh=FEjMrZIulvOu1rsD/tQYl7+CpguABYbD2lKgEg+VXVQ=;
-	b=XrIWBDRVXJuBqXbWmFiY4WCaCexPe0EHtGz+MeHWuJm5Kh6Rr6TjOMasG7Lbi/MCaxrm
-	 qtk6QCwE5//cX3thQwQQ/tyx5jh6MjI6WQtbjXJqQHqif8vwnIZ/cB1B3/16u1J6XzgC6
-	 rApbflTAVq8pYsuGQxVwMdxjDxwNTPnxaprcnC3A2FgjfOJebDqBKYlP7UbyKmtd5QxeG
-	 PTIkjGvLnapqhkkeKhcahLV/r/xP1qhO2TsxXOsyxDrRtE7g5Dxs8LoXmc9o3CxU6sESp
-	 K27kzzgAPgPObnYXa+Y71KadvgD7PqIlDFTmb2M2wPJuBlzogbPA/Ao5B8kLqr8GaIA==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=HansenPartnership.com;
-	spf=pass smtp.mailfrom=HansenPartnership.com;
-	dkim=pass header.d=hansenpartnership.com header.i=@hansenpartnership.com header.a=rsa-sha256 header.s=20151216 header.b=v6tg9dUp;
-	arc=none smtp.remote-ip=198.37.111.173
-Received: from lamorak.hansenpartnership.com (lamorak.hansenpartnership.com [198.37.111.173])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.219.50
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1797273851;
+	b=29ugzJI7odjW0hl1kQTaVNy0nnQa1N5LoUL5xxqlW4ZX9K0thgxVVAIEdPKNl3OZQUCh
+	 LGEgSk/Ilivbk+wVzeydyen2Z3w380HI8droMUfbplW7imeaM89xwUsHFK98B5C1x0Z4F
+	 S2OBDOaQfQMzXvQ3guGlCiIpWqEaDsx7RTqjrz1NnSgH/b3KyMWtkUnBdtjgLZ3Z2oW+Y
+	 xJ5bk3prXEaBRZcqKC21moQUwRiBtIOKiLsSGtDkwKHm8C2dZIqRJd4DaBC0JEHbQYLIU
+	 VdCV4D0bRQyIDGGDSxsZTMzkgAT6JuRJTurJZavDzzNdo6xdq3Iz7/HlWjIeqyZX8aQ==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797273851;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
+	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
+	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
+	bh=tcEzo0znlrTV2NO+y2ZMQwKosNV8DOxrRzNJss776Xk=;
+	b=DxHsOsNato5RavJQJ2CW0KAmMbI7cNmAtdalSPmoFw5aqDyNDp6SM+2EMJxCGjYxyWGw
+	 Q89Jws3YRj4J7P6PQGSLrZUbfwz/Y4eggkbwbmkkN8p6btpbK6Ct2HjQ5JuiJ9H/m5ZCy
+	 +UE0bBK6g3p3/z6UmL6dvHR/5WpGBc8j9de/FLSHSToNcpooWBJRbLFVgMfXTk/Zu8Wb0
+	 7lyZxNZEDhwmIT2rDONc5yE4GSOPMHlvQBVYAFyYHAF/bN9d02ekUq3uiBMUd7wcJ3x1l
+	 VUvDHHoFpMA4R6YY8nqIxs57ZUG/AHCM+jlqjG12OyHOANaYh3yRBgoXr1862BSJswQ==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=nl9Z+qET;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.219.50
+Received: from mail-qv1-f50.google.com (mail-qv1-f50.google.com [209.85.219.50])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 60A04606A321;
-	Mon, 14 Dec 2026 18:43:59 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 60A04606A321
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=HansenPartnership.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=HansenPartnership.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6950D606A31F
+	for <linux-kernel@vger.kernel.org>; Mon, 14 Dec 2026 18:44:11 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6950D606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=hansenpartnership.com header.i=@hansenpartnership.com header.a=rsa-sha256 header.s=20151216 header.b=v6tg9dUp
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple;
-	d=hansenpartnership.com; s=20151216; t=1797273838;
-	bh=0ehfQxAkyWnuFHtgP29KTR2MdOEvl8l+nc3sZB/G4iM=;
-	h=Message-ID:Subject:From:To:Date:In-Reply-To:References:From;
-	b=v6tg9dUpBaAY3RNe8859no36YhON6T2ZRxCGVKHpuChKL3NpXhKwhAoK/W6U5xuIv
-	 XDT8zuYIP13IzY952pMoW6hlpZweUogVwHh06830y9Mj9xYwSYJSEupF394keYAINp
-	 EKxQIo6yiJs0pCTCN7nnEk1TyuJrLsJ18ac6WZtw=
-Received: from lingrow.int.hansenpartnership.com (unknown [IPv6:2601:5c4:4300:d341::8309])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519MLKEM768 server-signature RSA-PSS (2048 bits) server-digest SHA256)
-	(No client certificate requested)
-	by lamorak.hansenpartnership.com (Postfix) with ESMTPSA id 5E5C81C033B;
-	Mon, 14 Dec 2026 13:43:57 -0500 (EST)
-Message-ID: <f93c6958f38149d82a46a205e94842cd69209dac.camel@HansenPartnership.com>
-Subject: Re: [PATCH v2 29/32] KEYS: trusted: Support TPMKey PolicyOR branches
-From: James Bottomley <James.Bottomley@HansenPartnership.com>
-To: Jarkko Sakkinen <jarkko@kernel.org>, keyrings@vger.kernel.org
-Cc: linux-doc@vger.kernel.org, linux-integrity@vger.kernel.org, 
-	linux-kernel@vger.kernel.org, linux-security-module@vger.kernel.org, Alec
- Brown	 <alec.r.brown@oracle.com>, Ard Biesheuvel <ardb@kernel.org>, "Daniel
- P. Smith"	 <dpsmith@apertussolutions.com>, David Howells
- <dhowells@redhat.com>, Dmitry Kasatkin <dmitry.kasatkin@gmail.com>, Eric
- Snowberg <eric.snowberg@oracle.com>, James Morris	 <jmorris@namei.org>,
- Jason Gunthorpe <jgg@ziepe.ca>, Jonathan Corbet	 <corbet@lwn.net>, Jonathan
- McDowell <noodles@meta.com>, Justin Stitt	 <justinstitt@google.com>, Mimi
- Zohar <zohar@linux.ibm.com>, Paul Moore	 <paul@paul-moore.com>, Peter Huewe
- <peterhuewe@gmx.de>, Randy Dunlap	 <rdunlap@infradead.org>, Roberto Sassu
- <roberto.sassu@huawei.com>, Ross Philipson <ross.philipson@gmail.com>,
- "Serge E. Hallyn" <serge@hallyn.com>, Shuah Khan	
- <skhan@linuxfoundation.org>
-Date: Mon, 14 Dec 2026 13:43:56 -0500
-In-Reply-To: <20261214021420.1799762-30-jarkko@kernel.org>
-References: <20261214021420.1799762-1-jarkko@kernel.org>
-	 <20261214021420.1799762-30-jarkko@kernel.org>
-Autocrypt: addr=James.Bottomley@HansenPartnership.com;
- keydata=mQENBE58FlABCADPM714lRLxGmba4JFjkocqpj1/6/Cx+IXezcS22azZetzCXDpm2MfNE
- lecY3qkFjfnoffQiw5rrOO0/oRSATOh8+2fmJ6el7naRbDuh+i8lVESfdlkoqX57H5R8h/UTIp6gn
- 1mpNlxjQv6QSZbl551zQ1nmkSVRbA5TbEp4br5GZeJ58esmYDCBwxuFTsSsdzbOBNthLcudWpJZHU
- RfMc0ew24By1nldL9F37AktNcCipKpC2U0NtGlJjYPNSVXrCd1izxKmO7te7BLP+7B4DNj1VRnaf8
- X9+VIApCi/l4Kdx+ZR3aLTqSuNsIMmXUJ3T8JRl+ag7kby/KBp+0OpotABEBAAG0N0phbWVzIEJvd
- HRvbWxleSA8SmFtZXMuQm90dG9tbGV5QEhhbnNlblBhcnRuZXJzaGlwLmNvbT6JAVgEEwEIAEICGw
- MGCwkIBwMCBhUIAgkKCwQWAgMBAh4BAheAAhkBFiEE1WBuc8i0YnG+rZrfgUrkfCFIVNYFAml2ZBI
- FCS3GUMIACgkQgUrkfCFIVNZKjQf/deRzlXZClKxTC/Ee2yEPqqS7mm/INUA49KdQQ5oIhSxkUBy0
- 9J4qjMIo5F8ZFkFTqikBqeL35LKu7O7rn8WETfX8Bxvos3HUsl3jHo34DES4MUFIpoQPgtiLRGwLb
- K0cVCAArR2u2qj4ABmTRrs1I1kvdjEw6gatOuXtEe/j5O2fvfzTq9GBr0Q3n2IAsFXi4hLlx6VPE8
- tyWUZ8BWJKtih3JAeUiXFvASL3McV0rV9RnU0VbjEQEhSE7PMYhWpnDC9AyBb0lXJllQRvC3NSkUB
- 8KVQgNNxRPss0WE/nBoZ4dFA42jTyzTz8lNylxZoAWV7WJb3QxVg4oCodRVrxxrQhSmFtZXMgQm90
- dG9tbGV5IDxqZWpiQGtlcm5lbC5vcmc+iQFVBBMBCAA/AhsDBgsJCAcDAgYVCAIJCgsEFgIDAQIeA
- QIXgBYhBNVgbnPItGJxvq2a34FK5HwhSFTWBQJgS5mYBQkbNYS9AAoJEIFK5HwhSFTWBpwIAL5Bk3
- 5FB34U6iHmDzzgdCbxLTs43T/YQyJpcGIvopBvnI/fDY8oSG6Df64/O6B+1R+A8TDp6ZG5ysUWnCC
- 6GuIaEHemBYkitMPglR6+sGCMQY7O0mlsPvdssvKK1KI9Bno4VU6ogaF2qVzefSqg1Djmf/DcsxWP
- rI/jdJ8FB5AYR2rjIdDFc+zRdAJuavo1/anyY2wgpFh/3R8IOYAEfWV9nGgYkf9+tA4EIn1sxE0I3
- L5oW2N3mbyRrkzuBwO8ztMCwqEPk7moWzhokcZqMXiAIahaZdkashJC+s2X2RZSGCy+g+pvY5NN4B
- BVG5XwLgVBqbHMTcxE0fbmPqz+q6O0LEphbWVzIEJvdHRvbWxleSA8amVqYkBoYW5zZW5wYXJ0bmV
- yc2hpcC5jb20+iQFXBBMBCABBFiEE1WBuc8i0YnG+rZrfgUrkfCFIVNYFAmODZ5ACGwMFCRs1hL0F
- CwkIBwICIgIGFQoJCAsCBBYCAwECHgcCF4AACgkQgUrkfCFIVNZu0Af/TzvL2/NdgAcw9uN3x60H8
- jc4QUq14VpxcFEFEMpcj1morkX/G93V+56HBBaXZj+yK8PhxIA/SIz+sU7C/0YvKuvzakP8ZX/7WJ
- e32SOUtjfr/VTaqjIBzNj6OxLvZpmNbBw7s6DwhhNpHOWqJ/1ml+PtDRDV71IB58yVqQjp1xlNKVl
- ZppcJ5908EJzsFnRIVjiQiDSKoppqB2BCibBbrWcln7CiWMyOC/cco6SIn6twH+f7+aivJ3xGcOE2
- a9gBKF5rNi9TBoX9oyPmshv/TDmnohsVrH7AYXlGYfZTk15SWEiROh1QX8/uD9wl/gcIv5EDUpT/F
- L2jzOsA5663bw==
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
-User-Agent: Evolution 3.56.2 
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=nl9Z+qET
+Received: by mail-qv1-f50.google.com with SMTP id 6a1803df08f44-92123971d1bso30772686d6.1
+        for <linux-kernel@vger.kernel.org>; Mon, 14 Dec 2026 10:44:11 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1797273850; cv=none;
+        d=google.com; s=arc-20260327;
+        b=ZeSKbUMA3pEwdgfW/PWfRHzgi5mMdAuzC/yGz76QXVeEaUIJfGK/yItIZ2rlLKwZHM
+         baorqH7vrDneRTIp3yprj8pWZzpXgbGHoo7o8wfNBMOCBIUfHwCuYtVJDFFn/gcFW1eU
+         QGQd2cmvFm/jz1bQCie/OSdPKzVtN1zkE5T85PBb7qyMgd6ddfOGrzZ9rrhMhLoEJMQP
+         6MzCSCByPXtSRMahZyMbItTD5pOSZuHfrEFAkTlt22wbFdcmPzFAbflzQnAwd8HqQKET
+         Jjy0TXza7cnURPupTtn4Lm0cHAIy5PcABVqQr9vdBD3zv5AdsQjWRKcFxeUVXB4zH38m
+         YdVQ==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=content-transfer-encoding:cc:to:subject:message-id:date:from
+         :in-reply-to:references:mime-version:dkim-signature;
+        bh=tcEzo0znlrTV2NO+y2ZMQwKosNV8DOxrRzNJss776Xk=;
+        fh=kh+dahDnhiYhvSLYhLyfvKKdwHvjjCfNuJTe+dWc1wY=;
+        b=NBj4dzKwhyXn0engM8GyVIW4Ti7ei/3+S1Ta4A13tE1Og/NCdGNZvj0ZsvviNUMFIF
+         eTAxtDenaCzT0gkD+v/d6OcQtVhcvy6uSz/H36+yKaab53vmi8wu3KBZgQTo8M1I2yvV
+         rOn0C3bZSnP4hoNZIQQTqqcLSjNLQKRW3Hgu0PX9TCxo/hirc6UjM9a7F6R9nBCH/rMS
+         QtTlPr2EcLLiHPwPsGkVs/Ml/tWz05hPyU1ZIRVLu2IhHJwx8UAf9iiWf5rI2AEQVJAQ
+         TiOZkzC+pzSSJ7jgqQSUo514ETtMZufx0efCkYYKKK7vtfFe9BXPGSN+4JMXuRZjI8Sx
+         Qf5g==;
+        darn=vger.kernel.org
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1797273850; x=1797878650; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=tcEzo0znlrTV2NO+y2ZMQwKosNV8DOxrRzNJss776Xk=;
+        b=nl9Z+qETYBWoU5XagXoF0PeqTWLDm9dw05LbUHtG28owgICt0caJD6esYo+z2O7woy
+         pdqQvq/tZQWqoUwAD0DMv0tU9Ak0zKhJJPSHhBPdY5j+4Pilqmi9gipu7xpuBzpnFgDa
+         tOEfeXyTv/pO/4pS9fxwtSQEkRcmsXfThrYQ35ysZxXgzuqFQ9OneyyYYSsoAgbtOfn3
+         hcqNlUDvA8M35KobPuk4YpVBE0MPlz+zQ3oMeMYHio8amGWcG8NoPJnXl+oQ36zu1QUR
+         SPIDVhbEylogAuxbM2VtcJ0j5ABdirzA82qZvRJ1Lu5L+GIy6F85kx9Y6Mw/jMdSkH5L
+         7INw==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797273850; x=1797878650;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=tcEzo0znlrTV2NO+y2ZMQwKosNV8DOxrRzNJss776Xk=;
+        b=IZHdj9k9DDk+b77UO5lm9tExLlGH7x1hAqUmH5fUjgEk2ubBYmPIEFEhb3gxlqgPc6
+         iy7gzrS9a1I4ehGAlpcDDwQ75is8Sl/a2ZmU7RFuCje4M4Lsqx7aO6nM5o0kIe8hx+QC
+         epygywATb0ifNCpMFKqEICO2woi/VPJ3+7L1k5DCWWmrmVWZkOkeKQzXadroY/teRLm7
+         fTUzesP7oIANokTxN5VNlES7puJ0Cbc6GTqe7fpxH/cjrDo+R9u5/xiwr7vMqmlfIvqK
+         WZI0VIRH6erpFFpXbdj5f3f455oQzPXvw6xxBk1/t53Je99jN77Vuok0rzzYntykDI5c
+         rDQw==
+X-Forwarded-Encrypted: i=1; AL+hErEv3PSzDah0tK0DUiC7qhqxc+MHE4L6xRbuuPBK9AIfUAh8RWC9xKHBoRMmWtF42ITqYzBFsBteRqSaaSU=@vger.kernel.org
+X-Gm-Message-State: APuU4Z9IdzX8Ba6rqg6QYJgl64rrsTANO7VMYSoYmGJ4UAxHgxdFa4lu
+	8tuKgkYF1dFhVxBD62zwT294DHVAb9paGe7By5bhvgPjFP9OG8CLtseslO3/5/vkrv25MIazv0H
+	JSwAQYQDSkmUgPO2C1YwOGoYzZUZWX3s=
+X-Gm-Gg: AZFdTZcjl99KoGjhpYj0IgskwKu73vqywomIz8H8JNNewf96u17BCI9RAQLrQbHTOqH
+	Me07lWN7PIGOEHzf+jixfrTQsxcx15z/NRNtEAH7L6ZhoqhXcotUM4duCrj3s1db+9E+UE/Kg2D
+	8ghgDKMWAFyu77nGQt8H6NE+zF9vdIz201RE35G9H8H+RJEutNHdnsxVi+7594VaNNtEgorelzP
+	I25kD/3BC9zA97qGF2W5j/K4UFs/CJVx0sosshNUzDr9EkaaCIVjP1lYmsWtro6G5dhW/+UJeLC
+	hEgTv2RxdxJVPwBqjnGGejwc7vMbXJ6zmXyJKdrfRH5pTK5oE87d2QIJoZ6QWNBJXQ5xfxEHuz4
+	rShRgoZ7G52fF4sNffSHQ4aFWEwCE83W5FdJ9YEW1b4arODnrWQy7vFFix5+MIIeL7bPDRZahLH
+	5Rhjzl02ux1nACZINWbjSKOIEEDG7TvNwOlFX8y4k/n2c7mOc9QcMLBoQ=
+X-Received: by 2002:a05:620a:410d:b0:94a:8bf:19af with SMTP id
+ af79cd13be357-94afde89ab7mr1388550685a.30.1797273850367; Mon, 14 Dec 2026
+ 10:44:10 -0800 (PST)
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -106,54 +105,28 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+References: <20261207171941.O8nx8vgR-lkp@intel.com> <20261211161348.GA26527@lst.de>
+In-Reply-To: <20261211161348.GA26527@lst.de>
+From: Max Filippov <jcmvbkbc@gmail.com>
+Date: Mon, 14 Dec 2026 10:43:59 -0800
+X-Gm-Features: Aa3M54orAVExA-PWEC0HkrR9o_6JpMucdqNatwHHI4344pOAnIwke4S7WrPiRnQ
+Message-ID: <CAMo8BfJTWqbF3+xe=+38A4HQF2fHo-BP977vUWsMo02F4wqGHw@mail.gmail.com>
+Subject: Re: WARNING: modpost: vmlinux: section mismatch in reference: 0x711c
+ (section: .init.literal) -> ikheaders_cleanup (section: .exit.text)
+To: Christoph Hellwig <hch@lst.de>
+Cc: kernel test robot <lkp@intel.com>, Scott Mayhew <smayhew@redhat.com>, oe-kbuild-all@lists.linux.dev, 
+	linux-kernel@vger.kernel.org, Anna Schumaker <anna.schumaker@hammerspace.com>, 
+	linux-kbuild@vger.kernel.org, Chris Zankel <chris@zankel.net>
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
 
-On Mon, 2026-12-14 at 04:14 +0200, Jarkko Sakkinen wrote:
-> A PolicyOR digest alone does not tell the kernel which assertions to
-> execute. Follow the tpm2-library policy compiler: each branch starts
-> with PolicyRestart and the closing PolicyOR supplies the ordered list
-> of branch digests.
->=20
-> Verify each branch before replay and hash the concatenated digests
-> without their wire lengths. Skip the remaining alternatives after a
-> successful branch and try the next one only on an assertion mismatch.
-> Also accept a single path whose digest is in a PolicyOR list.
->=20
-> Allocate the branch stack for the root and at most one branch per
-> command. Keeping the digests on the kernel stack exceeds the default
-> frame size limit on i386 with Clang.
+On Fri, Dec 11, 2026 at 8:13=E2=80=AFAM Christoph Hellwig <hch@lst.de> wrot=
+e:
+> I have no idea what this even means.  Adding the kbuild list and the
+> xtensa maintainers to see if someone understand the warning.
 
-The current ASN.1 spec has no PolicyOR statement, largely because it
-already contains Signed policy, which is effectively a mutable
-implementation of PolicyOR ... and you can make it immutable simply by
-shredding the key if that was the desire.  The reason is it's simply
-easier to add single policy strands to existing keys one at a time to
-make up the complete OR policy ... which can't be done with the true
-policyOR because it has to be created all at once because of the lack
-of mutability.
+I'm looking at it.
 
-However, if PolicyOR were to be implement, it would be implemented
-identically to how signed policy works using the authPolicy sequence.
-
-https://www.hansenpartnership.com/draft-bottomley-tpm2-keys.html#section-5
-
-except that the prefix in=20
-
-https://www.hansenpartnership.com/draft-bottomley-tpm2-keys.html#section-5.=
-1.2
-
-would allow for the PolicyOR as well as PolicyAuthorize (and the prefix
-would become mandatory).  That way the same mechanisms would easily
-work for both.
-
-You can see how this works (for PolicyAuthorize) in the original policy
-patch posting:
-
-https://lore.kernel.org/linux-integrity/20240524130459.21510-7-James.Bottom=
-ley@HansenPartnership.com/
-
-Where most of the added complexity is processing the signatures and
-looping over the policy strands is quite easy.
-
-Regards,
-
-James
+--=20
+Thanks.
+-- Max
