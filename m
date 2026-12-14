@@ -1,87 +1,49 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=198.175.65.19
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=5.135.90.178
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797255422;
-	b=i/EMUSCoEfoKdJI3cq0QU+7WwIKUZ0rrKDEj/li/OuiwUvqtGbT2r/ENK+iiqYP+0X0d
-	 bDcVKswFdt3A6iBlWWmxaqdSL/KU2sv4Nc2Lmk2JT/b/HDHogDXlzLiw3b72bi98J8gfb
-	 zQCYznEtku9+poYzM04Iyg2G3FRRBGhRyIm8Rjf3ywJyMW0D4PdYHRxWH1FG6TLDxWDlj
-	 KwQmDwwq7H86LjdDuXODlORNz+Nn34n87Cpyxj4pAwQsiz7nk7tq9tD5prwRZzZfW6Ozu
-	 umD/A72Zw6WJgl24WFyYDWGgFIuKwBTtjivacZsZarhm3XScvonP7jRG8wI4AwKSZIg==
+	t=1797255419;
+	b=rRZTG9B+unJ+lssJxFWV/vsPLjTLiDLTsZNRDuPBXOFmpgU88bzYNr3/dfyMchvvffyl
+	 Lvm44sZ2n/jTS2BTxWJIdholn56OGkwM7MSPt8ByVF4zL4YYqyeaZBzsVQNxZW7ULG1FB
+	 imr/e/o1HMgMgYxs8p9P34LMUUiOMUXpeNzSPdfiBd5C+oOjRfMybAdQabkMp9g5wNHkz
+	 saRflbjTkMGilF20IRANJgzTyRG/L6qYLdoOd0aj8sjjVxR5bqyMT2CXdBTLi4aAT0RFA
+	 GBVLtojcFLjRB05jRUSuEg+Y9H7wLHojw3Vm1xd+3Q7RlY3XRXEDTIv2Fj1BPE1O1Ew==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797255422;
-	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
-	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
-	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Received:Date:From:To:
-	 Cc:Subject:Message-ID:References:MIME-Version:Content-Type:
-	 Content-Disposition:In-Reply-To;
-	bh=0y8opWsuJ58vX4TqFIpzKPwq9zZE9CEzQZESpNpkAHw=;
-	b=vdk9L9ftmndDOlooSBhDkDlxHNDcPuCg7E2rP91PpDxZMIM0mEdvBPaCzY6V68OV7pik
-	 IlHN8oTZC38YVr5ukNvs+rDF4A5Upy+c+z5tZOBRBUJldcd1oE3izKL1pEBUQcl4ft4Xc
-	 mcJuLUpcr968oWfG9dldoebv4kgmnGtDpQ5nhoSPnsDKS58xMZfp6qqnxLiVZIuUgL8yF
-	 xpymyXlmX5nw+V7FclMW9v+CA+6yVjSZ1d/UUS0EbKUAC4TWvba/JF2V8gm2YIdpbIR66
-	 7XTfre8fu54MRydKVgGmyokzBqXgOIIsXlxQ27rRSQDuhAIrkgYr/m1ybxi+hKETdRw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797255419;
+	h=DMARC-Filter:Received:Received:Message-ID:Date:MIME-Version:
+	 User-Agent:From:Subject:To:CC:References:Content-Language:In-Reply-To:
+	 Content-Type:Content-Transfer-Encoding:X-Originating-IP:
+	 X-ClientProxiedBy:X-OVH-CORPLIMIT-SKIP:x-ovh-tracer-id:X-VR-SPAMSTATE:
+	 X-VR-SPAMSCORE:X-VR-SPAMCAUSE:DKIM-Signature;
+	bh=lyQKntaMuWZKGPPfcuFoWYPzucK6GT4+GJt72Tfp5xg=;
+	b=oDrE6iAd1v5UOzc69RC9pmSnpZJ5OYiuh02invmrkMIWCTIGBM0/M1sSs8jPVSlXxDH0
+	 qEHl6ixu5Vo6vBWrO3VN4O7kOhKNkuPTl40gW7+SIU1+V7vxM7KN51kaVhP9WnrH6O6sA
+	 Hz8oPHQO8xghbgpr9Y+A2Sh4ZJXCvlqGlu9Zz95YCP+u7pL6A65bisVDSEHeWZTrbHgnP
+	 zRzTDwtOqeUIrFtL0ZxlabyMHJ9fMd3Dg5DZVpYHicZgr2tCR123l7VMD1nqZRzSiVE+2
+	 C+OH9ux3efnuMCCcjXHDrK1dc8tHDWRIahS9wXcM5mgTthFjeAMxR3CNjoyel7k5A9A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=intel.com;
-	spf=pass smtp.mailfrom=intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=h4OgbPyR;
-	arc=none smtp.remote-ip=198.175.65.19
-Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.19])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+	dmarc=pass header.from=ovhcloud.com;
+	spf=pass smtp.mailfrom=ovhcloud.com;
+	dkim=pass header.d=ovhcloud.com header.i=@ovhcloud.com header.a=rsa-sha256 header.s=mailout header.b=m3+2LwJF;
+	arc=none smtp.remote-ip=5.135.90.178
+Received: from 1.mo15.mail-out.ovh.net (1.mo15.mail-out.ovh.net [5.135.90.178])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 46A74606A330;
-	Mon, 14 Dec 2026 13:37:01 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 46A74606A330
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BDEE8606A327
+	for <linux-kernel@vger.kernel.org>; Mon, 14 Dec 2026 13:36:57 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org BDEE8606A327
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=ovhcloud.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=ovhcloud.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=h4OgbPyR
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1797255422; x=1828791422;
-  h=date:from:to:cc:subject:message-id:references:
-   mime-version:in-reply-to;
-  bh=0y8opWsuJ58vX4TqFIpzKPwq9zZE9CEzQZESpNpkAHw=;
-  b=h4OgbPyRtrNdYRnjerJk/xz8LzQ6l9MRNKKRZvTK7RZ3XpE2xc7UrW6U
-   dLWAOM0VVjcNIzzQ8Qjq4SlbswFkvEvZljE9qt5U1TR3Gl3wnuk0PQoV+
-   LMPchqsBrNq65jhRQXeP35TPrOGxhXxnofJ3M04u1rboVu9pDFfSOVGG0
-   W1rURdPXKlKs3mDVammI4J79D6hsxJPUsq9jdu8f7Ri5uI1ZxxAdJyr/B
-   8hc+NVORiesSr3q+7+eSZ+eXpP74mFllnwky7Mk0kXEqsRrGrbfHXqJzP
-   tvJ1TsBwXSB4SNO2OT4666ey6M2balP70RpmtCItL30cN/Y+NjHrZBHr+
-   A==;
-X-CSE-ConnectionGUID: c4OpxoCuSGWFMstYbgguig==
-X-CSE-MsgGUID: 8rjRGPFKQr6wm7ZITDBZZA==
-X-IronPort-AV: E=McAfee;i="6800,10657,11996"; a="6350795"
-X-IronPort-AV: E=Sophos;i="6.29,100,1794902400"; 
-   d="scan'208";a="6350795"
-Received: from orviesa005.jf.intel.com ([10.64.159.145])
-  by orvoesa111.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 14 Dec 2026 05:36:36 -0800
-X-CSE-ConnectionGUID: s1bYfN1UR8eQKaGSerKmEQ==
-X-CSE-MsgGUID: Fgvy05n9SIqGqOSwNCik/Q==
-X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="6.29,100,1794902400"; 
-   d="scan'208";a="16431712"
-Received: from lkp-server01.sh.intel.com (HELO 3622045badba) ([10.239.97.150])
-  by orviesa005.jf.intel.com with ESMTP; 14 Dec 2026 05:36:29 -0800
-Received: from kbuild by 3622045badba with local (Exim 4.98.2)
-	(envelope-from <lkp@intel.com>)
-	id 1xd6E6-00000000GqR-2qjI;
-	Mon, 14 Dec 2026 13:36:26 +0000
-Date: Mon, 14 Dec 2026 21:36:22 +0800
-From: kernel test robot <lkp@intel.com>
-To: Tristram.Ha@microchip.com, Woojung Huh <woojung.huh@microchip.com>,
-	Dipinder Chhabra <dipinder_chhabra@dell.com>,
-	Andrew Lunn <andrew@lunn.ch>, Vladimir Oltean <olteanv@gmail.com>
-Cc: llvm@lists.linux.dev, oe-kbuild-all@lists.linux.dev,
-	Eric Dumazet <edumazet@kernel.org>,
-	Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>,
-	UNGLinuxDriver@microchip.com, netdev@vger.kernel.org,
-	linux-kernel@vger.kernel.org, Rob Herring <robh@kernel.org>,
-	Krzysztof Kozlowski <krzk@kernel.org>,
-	Conor Dooley <conor+dt@kernel.org>, devicetree@vger.kernel.org,
-	Tristram Ha <tristram.ha@microchip.com>
-Subject: Re: [PATCH net-next 04/11] net: dsa: microchip: add KSZ9897 IBA
- transport
-Message-ID: <20261214212622.1AjOoOZB-lkp@intel.com>
-References: <20261211024928.12686-5-Tristram.Ha@microchip.com>
+	dkim=pass (1024-bit key) header.d=ovhcloud.com header.i=@ovhcloud.com header.a=rsa-sha256 header.s=mailout header.b=m3+2LwJF
+Received: from DAGFR12EX1.OVH.local (unknown [10.109.231.40])
+	by mo15.mail-out.ovh.net (Postfix) with ESMTPS id 4jp1S14d4Dz3wm1;
+	Mon, 14 Dec 2026 13:36:49 +0000 (UTC)
+Received: from [10.46.228.166] (109.190.254.25) by DAGFR12EX1.OVH.local
+ (172.16.2.121) with Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.2.2562.58; Mon, 14 Dec
+ 2026 14:36:48 +0100
+Message-ID: <b4a74f64-d010-4465-a0ef-981d0f88fbb9@ovhcloud.com>
+Date: Mon, 14 Dec 2026 14:35:54 +0100
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -91,148 +53,137 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261211024928.12686-5-Tristram.Ha@microchip.com>
+User-Agent: Mozilla Thunderbird
+From: Dejan Sanader <dejan.sanader@ovhcloud.com>
+Subject: Re: [PATCH] virtio_console: add console port to list before
+ hvc_alloc()
+To: <muratseker@meta.com>
+CC: <amit@kernel.org>, <arnd@arndb.de>, <gregkh@linuxfoundation.org>,
+	<linux-kernel@vger.kernel.org>, <rusty@rustcorp.com.au>,
+	<virtualization@lists.linux.dev>
+References: <20261101025955.3870851-1-muratseker@meta.com>
+Content-Language: en-US
+In-Reply-To: <20261101025955.3870851-1-muratseker@meta.com>
+Content-Type: text/plain; charset="UTF-8"; format=flowed
+Content-Transfer-Encoding: 7bit
+X-ClientProxiedBy: CAS4.OVH.local (172.16.1.4) To DAGFR12EX1.OVH.local
+ (172.16.2.121)
+X-OVH-CORPLIMIT-SKIP: true
+x-ovh-tracer-id: 17361939517378558064
+X-VR-SPAMSTATE: OK
+X-VR-SPAMSCORE: 0
+X-VR-SPAMCAUSE: dmFkZTFs18Luh8ECMlb7AQyO6MgNRRqgs3RpBF15awA2k30HpeXGFzLldubSR14TnGJURdX0B83V0MRN0/bAKoDyPIvPBCiQtC7IlJzCZnarwX7iC1SKy1/PcxRDQimLOgbrxXu6znjBXzufyyYB1DZW87bghln4DWNTRCUdnz+G1glWB6wO7ZlL1acE/m0CYaLh2wRcb6DJC/DEce5Cne4g4K/tQcP6LvHH6Qe5F3BBVxIupb0QoaPJKEbLdnZXu98nh7QHU1F5mE3FdjPnIAAN101XEDeO6N3Awzx9lzYc5ZjZM+eBObUeher/jFqEBPIO3rz2j4KrXzAF1oGpYgrUN7a5HYmYe4LXsMKSUlAYsNzifc/nszzsUDJrVK71AWGq0SlwtqdLE4BieG2ZYvrKZMcX1AwesCUA9iuvnLcuLewm6wjkKJXADM2NWalUzlHfTq6DUhfMX+cgw1cVPUIjt5naVae66s2DNp/ELtr8+lsKb6z38cefTM1yUs8QT9KSmWZyrMdf4aJ28cr31fBYgW7FQZveCilWiiJrYKBie7db0+XvAAhc/CQ3p7mE1knEwKISjSxDpmsFmy+Fg+2dJy2ZIHMHCZ/DyqqaK/3oaHQrojZNeUtIp3jdErlv3CbCGQAMLjdPjss1T8oWHk3Z3dEvBxNsCarzMpfxb3ac8sPu3g
+DKIM-Signature: a=rsa-sha256; bh=lyQKntaMuWZKGPPfcuFoWYPzucK6GT4+GJt72Tfp5xg=;
+ c=relaxed/relaxed; d=ovhcloud.com; h=From; s=mailout; t=1797255410; v=1;
+ b=m3+2LwJFaichwNg3glr6AKpg9mA8Ke+y//fQMS/64k6JjoKYS+DX6/qJ5VvuAOTxVqBlNfQw
+ YUxXJQ53IVFuKb0CW0hGFt5ESD7M78JHf79lMRBIDWMgdFcGr1rxyC3ksXN/Z31JDTBVyf/TWHp
+ k87rzyD9DkYeijYqBs/NBBg0=
 
-Hi,
+Hi Murat,
 
-kernel test robot noticed the following build warnings:
+I ran into the same lost-replay problem independently (logged hvc0 as
+the only boot console for guests) and ended up with an equivalent change
+made by my little AI companion.
 
-[auto build test WARNING on net-next/main]
+Since I really don't have a clue at what I am doing I don't feel
+confident in spitting out its proposal which seems to be working in the
+race rightfully reported by Sashiko.
 
-url:    https://github.com/intel-lab-lkp/linux/commits/Tristram-Ha-microchip-com/dt-bindings-net-dsa-add-Microchip-KSZ-IBA-transport/20261210-184918
-base:   net-next/main
-patch link:    https://lore.kernel.org/r/20261211024928.12686-5-Tristram.Ha%40microchip.com
-patch subject: [PATCH net-next 04/11] net: dsa: microchip: add KSZ9897 IBA transport
-config: sparc64-allmodconfig (https://download.01.org/0day-ci/archive/20261214/20261214212622.1AjOoOZB-lkp@intel.com/config)
-compiler: clang version 24.0.0git (https://github.com/llvm/llvm-project 432a0c601f9dbe23e4409593f687fb4d472f7c53)
-reproduce (this is a W=1 build): (https://download.01.org/0day-ci/archive/20261214/20261214212622.1AjOoOZB-lkp@intel.com/reproduce)
+Setup: x86_64 guest under QEMU/KVM (libvirt, OVMF), 4 vCPUs,
+virtio-serial with max_ports=1 (so no VIRTIO_CONSOLE_F_MULTIPORT, the
+add_port() -> init_port_console() path during probe), virtconsole on
+port 0, console=hvc0 loglevel=7 initcall_debug. Mainline at v7.4-rc6
+plus current fixes, x86_64_defconfig + kvm_guest.config:
 
-If you fix the issue in a separate patch/commit (i.e. not just a new version of
-the same patch/commit), kindly add following tags
-| Reported-by: kernel test robot <lkp@intel.com>
-| Closes: https://lore.kernel.org/oe-kbuild-all/20261214212622.1AjOoOZB-lkp@intel.com/
+   unpatched:             5/5 boots lose the replay (log starts ~0.55s),
+                          no hang
+   with your patch:       11/20 boots hang in the middle of the replay
+                          (hvc0 output stops after 11..271 lines, all at
+                          [    0.0...]), the other 9 boot with the full log
+   with the change below: 20/20 boots with the full log from
+                          [    0.000000], no hang
 
-All warnings (new ones prefixed by >>):
+With a MULTIPORT device (libvirt's default virtio-serial controller)
+your patch works fine, as the port is already on portdev->ports when
+the CONSOLE_PORT control message triggers init_port_console().
 
->> drivers/net/dsa/microchip/ksz_iba.c:201:5: warning: no previous prototype for function 'ksz_iba_encode' [-Wmissing-prototypes]
-     201 | u32 ksz_iba_encode(unsigned int width, u32 reg, u32 value)
-         |     ^
-   drivers/net/dsa/microchip/ksz_iba.c:201:1: note: declare 'static' if the function is not intended to be used outside of this translation unit
-     201 | u32 ksz_iba_encode(unsigned int width, u32 reg, u32 value)
-         | ^
-         | static 
->> drivers/net/dsa/microchip/ksz_iba.c:218:5: warning: no previous prototype for function 'ksz_iba_decode' [-Wmissing-prototypes]
-     218 | u32 ksz_iba_decode(unsigned int width, u32 reg, u32 value)
-         |     ^
-   drivers/net/dsa/microchip/ksz_iba.c:218:1: note: declare 'static' if the function is not intended to be used outside of this translation unit
-     218 | u32 ksz_iba_decode(unsigned int width, u32 reg, u32 value)
-         | ^
-         | static 
->> drivers/net/dsa/microchip/ksz_iba.c:234:5: warning: no previous prototype for function 'ksz_iba_command' [-Wmissing-prototypes]
-     234 | u32 ksz_iba_command(unsigned int operation, unsigned int width, u32 reg)
-         |     ^
-   drivers/net/dsa/microchip/ksz_iba.c:234:1: note: declare 'static' if the function is not intended to be used outside of this translation unit
-     234 | u32 ksz_iba_command(unsigned int operation, unsigned int width, u32 reg)
-         | ^
-         | static 
->> drivers/net/dsa/microchip/ksz_iba.c:242:14: warning: no previous prototype for function 'ksz_iba_attempts' [-Wmissing-prototypes]
-     242 | unsigned int ksz_iba_attempts(unsigned int operation)
-         |              ^
-   drivers/net/dsa/microchip/ksz_iba.c:242:1: note: declare 'static' if the function is not intended to be used outside of this translation unit
-     242 | unsigned int ksz_iba_attempts(unsigned int operation)
-         | ^
-         | static 
->> drivers/net/dsa/microchip/ksz_iba.c:249:5: warning: no previous prototype for function 'ksz_iba_validate_control' [-Wmissing-prototypes]
-     249 | int ksz_iba_validate_control(u32 control, unsigned int cpu_port)
-         |     ^
-   drivers/net/dsa/microchip/ksz_iba.c:249:1: note: declare 'static' if the function is not intended to be used outside of this translation unit
-     249 | int ksz_iba_validate_control(u32 control, unsigned int cpu_port)
-         | ^
-         | static 
->> drivers/net/dsa/microchip/ksz_iba.c:442:6: warning: no previous prototype for function 'ksz_iba_response_matches' [-Wmissing-prototypes]
-     442 | bool ksz_iba_response_matches(const u8 *frame, size_t frame_len,
-         |      ^
-   drivers/net/dsa/microchip/ksz_iba.c:442:1: note: declare 'static' if the function is not intended to be used outside of this translation unit
-     442 | bool ksz_iba_response_matches(const u8 *frame, size_t frame_len,
-         | ^
-         | static 
->> drivers/net/dsa/microchip/ksz_iba.c:752:6: warning: no previous prototype for function 'ksz_iba_supplier_unbinding' [-Wmissing-prototypes]
-     752 | bool ksz_iba_supplier_unbinding(enum dl_dev_state state)
-         |      ^
-   drivers/net/dsa/microchip/ksz_iba.c:752:1: note: declare 'static' if the function is not intended to be used outside of this translation unit
-     752 | bool ksz_iba_supplier_unbinding(enum dl_dev_state state)
-         | ^
-         | static 
-   7 warnings generated.
+The change below, on top of your patch, makes the port visible on
+portdev->ports before init_port_console() in the non-multiport case,
+so out_intr() finds it and never flushes out_vq behind
+__send_to_port()'s back. As find_port_by_vq() takes a reference, the
+new error path drops the port with kref_put() instead of kfree(). That
+error path (hvc_alloc() or ida failure) is untested.
 
+It also closes the (much smaller) window that already exists without
+your patch, between init_port_console() returning and the port being
+added to portdev->ports, if another CPU prints in between.
 
-vim +/ksz_iba_encode +201 drivers/net/dsa/microchip/ksz_iba.c
+Feel free to fold it into a v2.
 
-   199	
-   200	VISIBLE_IF_KUNIT
- > 201	u32 ksz_iba_encode(unsigned int width, u32 reg, u32 value)
-   202	{
-   203		switch (width) {
-   204		case 8:
-   205			return (value & 0xff) << ((3 - (reg & 3)) * 8);
-   206		case 16:
-   207			value &= 0xffff;
-   208			if (!(reg & 2))
-   209				value <<= (reg & 1) ? 8 : 16;
-   210			return value;
-   211		default:
-   212			return value;
-   213		}
-   214	}
-   215	EXPORT_SYMBOL_IF_KUNIT(ksz_iba_encode);
-   216	
-   217	VISIBLE_IF_KUNIT
- > 218	u32 ksz_iba_decode(unsigned int width, u32 reg, u32 value)
-   219	{
-   220		switch (width) {
-   221		case 8:
-   222			return (value >> ((3 - (reg & 3)) * 8)) & 0xff;
-   223		case 16:
-   224			if (!(reg & 2))
-   225				value >>= (reg & 1) ? 8 : 16;
-   226			return value & 0xffff;
-   227		default:
-   228			return value;
-   229		}
-   230	}
-   231	EXPORT_SYMBOL_IF_KUNIT(ksz_iba_decode);
-   232	
-   233	VISIBLE_IF_KUNIT
- > 234	u32 ksz_iba_command(unsigned int operation, unsigned int width, u32 reg)
-   235	{
-   236		return (operation << KSZ_IBA_CMD_SHIFT) |
-   237		       ksz_iba_size(width, reg) | (reg & KSZ_IBA_ADDR_MASK);
-   238	}
-   239	EXPORT_SYMBOL_IF_KUNIT(ksz_iba_command);
-   240	
-   241	VISIBLE_IF_KUNIT
- > 242	unsigned int ksz_iba_attempts(unsigned int operation)
-   243	{
-   244		return operation == KSZ_IBA_CMD_READ ? KSZ_IBA_RETRIES : 1;
-   245	}
-   246	EXPORT_SYMBOL_IF_KUNIT(ksz_iba_attempts);
-   247	
-   248	VISIBLE_IF_KUNIT
- > 249	int ksz_iba_validate_control(u32 control, unsigned int cpu_port)
-   250	{
-   251		if (!(control & SW_IBA_ENABLE))
-   252			return -ENODEV;
-   253	
-   254		if (((control >> SW_IBA_PORT_S) & SW_IBA_PORT_M) != cpu_port)
-   255			return -EINVAL;
-   256	
-   257		return 0;
-   258	}
-   259	EXPORT_SYMBOL_IF_KUNIT(ksz_iba_validate_control);
-   260	
+The race analysis and the change were done with the help of an AI
+coding assistant (Claude); I ran the tests above myself.
+
+diff --git a/drivers/char/virtio_console.c b/drivers/char/virtio_console.c
+index 52bef63b6..0404324a1 100644
+--- a/drivers/char/virtio_console.c
++++ b/drivers/char/virtio_console.c
+@@ -1461,20 +1461,29 @@ static int add_port(struct ports_device 
+*portdev, u32 id)
+  		 * the generic port implementation.
+  		 */
+  		port->host_connected = true;
+-	else if (!use_multiport(port->portdev)) {
++
++	/*
++	 * Make the port visible to the virtqueue callbacks before it can
++	 * become a console: init_port_console() may register the hvc
++	 * console, which then writes to out_vq right away.  If out_intr()
++	 * could not find the port, it would flush out_vq without holding
++	 * outvq_lock, racing with __send_to_port().
++	 */
++	spin_lock_irq(&portdev->ports_lock);
++	list_add_tail(&port->list, &port->portdev->ports);
++	spin_unlock_irq(&portdev->ports_lock);
++
++	if (!is_rproc_serial(port->portdev->vdev) &&
++	    !use_multiport(port->portdev)) {
+  		/*
+  		 * If we're not using multiport support,
+  		 * this has to be a console port.
+  		 */
+  		err = init_port_console(port);
+  		if (err)
+-			goto free_inbufs;
++			goto unlist_port;
+  	}
+
+-	spin_lock_irq(&portdev->ports_lock);
+-	list_add_tail(&port->list, &port->portdev->ports);
+-	spin_unlock_irq(&portdev->ports_lock);
+-
+  	/*
+  	 * Tell the Host we're set so that it can send us various
+  	 * configuration parameters for this port (eg, port name,
+@@ -1491,7 +1500,15 @@ static int add_port(struct ports_device *portdev, 
+u32 id)
+  						 port, &port_debugfs_fops);
+  	return 0;
+
+-free_inbufs:
++unlist_port:
++	spin_lock_irq(&portdev->ports_lock);
++	list_del(&port->list);
++	spin_unlock_irq(&portdev->ports_lock);
++	device_destroy(&port_class, port->dev->devt);
++	cdev_del(port->cdev);
++	/* A virtqueue callback may still hold a reference to the port. */
++	kref_put(&port->kref, remove_port);
++	goto fail;
+  free_device:
+  	device_destroy(&port_class, port->dev->devt);
+  free_cdev:
+
 
 -- 
-0-DAY CI Kernel Test Service
-https://github.com/intel/lkp-tests/wiki
+Dejan
+
