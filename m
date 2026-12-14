@@ -1,61 +1,64 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=117.135.210.2
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=220.197.31.3
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797254837;
-	b=XShHlkPuOO4zrKYZ8qWwsJzf3yyZZnrbUMvQDmzkWgSOTJ9bPp1j2a7GWRmaamj6JJks
-	 PL35iry9l0J6IQL8VBpMu/CJZtiNDZfBJiTvx40Wb97E33dR6ODknfDMXE+50dFO1IhH0
-	 qQNWB9Wn+95ysfrBNyvxHT5agLdiXkmB/DBqfasjpIOXTYAY6LzrC5UyekRdIIR3+kOyl
-	 diHP8wqH+IGfZ0XF5M77U3YP0p3VprM5YwsOzywB9r0INOv+dAN0/qBAlvqUlz1BdNLms
-	 n5g2sQ5tFe25ldn6kQyQCUZpQad2Hms26vr2XOUOBdZ3w2t9/v0qm47jfvkaG711e4g==
+	t=1797254871;
+	b=xBOD8m4ZB8Eb/RDm8+KaDOcC0XOE9xN1GhYsKO5lVvWYHj/ZvvGglgt9oDYfh7KOD3v4
+	 /Nlo8O9b0HF3xsEHq9+N4QZmF0R97ulFEgWVZJ5qM7vZ283reQDzQBpTWoEMtxCnEyOl4
+	 IIDj1UTUMNKpPjw2I7sCWcu0vXo3A2Nnx9NYNPoY9PC6p/X1WdoEojNUzEdDgQUGEqzl8
+	 OSQs6cexq56NZCv/LjqTZnXRF4mfAfJke8/EjCUCuPZSJY8FHIsOXHYNm54wZF85vunkt
+	 7dt+5LbbCpyJFPRWdEfaE3BZEyLXQ+3r/kE2oPzLcqiQsu0tzPSJ07KRksickWFbsXw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797254837;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797254871;
 	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
 	 Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding:
 	 X-CM-TRANSID:X-Coremail-Antispam:X-CM-SenderInfo;
-	bh=QqCLwlFYpuNb1lIg0U88LLkIEKesjHOhMKWKyfJLLXc=;
-	b=Z1fRbO+yfFpbUbe7q3NWpB+IL0OsQ2qkM3m8LzkLv8CFtxuJ92iZ7QOolYdUpeSoYnFV
-	 vYQqjCMTkl2brYKP2yK6zohq/S44fHkHtHkE4d34NgcvyPUByHR/9sV01hJKdYly4L3+B
-	 MQ893Qa9KnEAYhwfF7UEtNj7HFeg/7e950UqOmUS4U26GjrGxbXcGEyjjCGomtXhHU73U
-	 P7Ita27JtCHqnPIvdokTUSaaMAt1wu1QIpLVcgyxL17clNgp/so1KWd3Fzz5GCOAp4X+N
-	 KWB6WR3SZKdMS84wMV2gMNs6qMpaRJ2akHNC1S0IQqtqV+3Vpl+O56xc3ub6IsYVHag==
+	bh=W1mkk38MEP3WIwplCoe65K9rWekAXtFTdsXbSt3aybI=;
+	b=pWM1AFs3sdaxOKbsID/0nV+qwsT1bRa5Can42cz2g5H3K5ulOl2Mdc8NNR+XBF8rouEY
+	 2mLClhYVoD7UfFOegD9lUBTFhRViK1SeJu+kbQrEcEIXIx2uogdLuZ1F6hdPPFveZTj+N
+	 JG9C11aHy2cYzocExOQtgmGmYm5e2irhQaBWjj8MPU6Ne34blW7lMFuxoRTV1kuJ0s9Dk
+	 4cCQ3D7e3SYKF4bhTKP7HPNwO7VbVGFewBZof+vYwViXGgX3g/Bw1uVIA3HObAWZJDv2J
+	 TIoYyORvWxewlqFC1nc/nN1vyvtRPgpIwnx/4OHJwL7msRVrmGpR5zzjiLaAXqM2fkw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=163.com;
 	spf=pass smtp.mailfrom=163.com;
-	dkim=pass header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=JXtD1IsS;
-	arc=none smtp.remote-ip=117.135.210.2
-Received: from m16.mail.163.com (m16.mail.163.com [117.135.210.2])
+	dkim=pass header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b="PWmhZ0/6";
+	arc=none smtp.remote-ip=220.197.31.3
+Received: from m16.mail.163.com (m16.mail.163.com [220.197.31.3])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E6B36606A31D;
-	Mon, 14 Dec 2026 13:27:15 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E6B36606A31D
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 28D8A606A31D;
+	Mon, 14 Dec 2026 13:27:49 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 28D8A606A31D
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=163.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=163.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=JXtD1IsS
+	dkim=pass (1024-bit key) header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=PWmhZ0/6
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=163.com;
-	s=s110527; h=From:To:Subject:Date:Message-ID:MIME-Version; bh=Qq
-	CLwlFYpuNb1lIg0U88LLkIEKesjHOhMKWKyfJLLXc=; b=JXtD1IsSfIMCrtDz2l
-	oZYWQ/r1edHBoihKkJejPPQ/tw7p9BYs49u43WqAMPoHcEP4C0JXHTEbXPXaxipr
-	OxEGEt6pEsSZMS5AyDufp2/r8/EQ8GJoQsE5Wk+ns6TH9O5f3Uh3s3d7a23V9bgU
-	DUQyRyRA6lWx8bVH2RHO72wEE=
+	s=s110527; h=From:To:Subject:Date:Message-ID:MIME-Version; bh=W1
+	mkk38MEP3WIwplCoe65K9rWekAXtFTdsXbSt3aybI=; b=PWmhZ0/6Ppc2VoufDf
+	6CXalSLSLf+FnkB0TbaDsX3S0NlFhLa3jUmdzHHzIwcHEqz7GmRbBxSwKqFXeKdR
+	LerZfhROQYRMH5DptI0JyWTXmO98sxmG3biMmZK8JFzMTH7UA9ITCUZOMUo8SDpo
+	TS8HAd0bXSI14dcUpv93Robcg=
 Received: from user-VMware-Virtual-Platform.localdomain (unknown [])
-	by gzga-smtp-mtada-g0-1 (Coremail) with SMTP id _____wC3lhJ97h9riGGlOg--.8191S2;
-	Mon, 14 Dec 2026 21:26:22 +0800 (CST)
+	by gzga-smtp-mtada-g1-1 (Coremail) with SMTP id _____wDXv7+z7h9rAmSWOA--.30893S2;
+	Mon, 14 Dec 2026 21:27:15 +0800 (CST)
 From: Ziheng Wei <zihengw03@163.com>
-To: Tony Nguyen <anthony.l.nguyen@intel.com>,
-	Przemek Kitszel <przemyslaw.kitszel@intel.com>,
-	Andrew Lunn <andrew+netdev@lunn.ch>,
-	"David S. Miller" <davem@davemloft.net>,
-	Eric Dumazet <edumazet@kernel.org>,
-	Jakub Kicinski <kuba@kernel.org>,
-	Paolo Abeni <pabeni@redhat.com>
-Cc: intel-wired-lan@lists.osuosl.org,
-	netdev@vger.kernel.org,
-	linux-kernel@vger.kernel.org
-Subject: [PATCH net] e1000e: clear buffer_info on ring setup failure and guard ring free
-Date: Mon, 14 Dec 2026 21:26:21 +0800
-Message-ID: <20261214132621.227871-1-zihengw03@163.com>
+To: Inki Dae <inki.dae@samsung.com>,
+	Seung-Woo Kim <sw0312.kim@samsung.com>,
+	Kyungmin Park <kyungmin.park@samsung.com>,
+	David Airlie <airlied@gmail.com>,
+	Simona Vetter <simona@ffwll.ch>,
+	Krzysztof Kozlowski <krzk@kernel.org>,
+	Peter Griffin <peter.griffin@linaro.org>
+Cc: Alim Akhtar <alim.akhtar@samsung.com>,
+	dri-devel@lists.freedesktop.org,
+	linux-arm-kernel@lists.infradead.org,
+	linux-samsung-soc@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	stable@vger.kernel.org
+Subject: [PATCH] drm/exynos: mixer: do not free devm-allocated ctx in mixer_bind()
+Date: Mon, 14 Dec 2026 21:27:15 +0800
+Message-ID: <20261214132715.227905-1-zihengw03@163.com>
 X-Mailer: git-send-email 2.43.0
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
@@ -67,110 +70,58 @@ List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-X-CM-TRANSID:_____wC3lhJ97h9riGGlOg--.8191S2
-X-Coremail-Antispam: 1Uf129KBjvJXoWxWr1xWw4Dur43GF1rKF43Awb_yoW5ury7pr
-	WFgrWUJw10vrnrGrsrGFWrAFn5Aa15A3s5WFy2ywna9rWfAFy0qFyDAryj9ryUurn7W348
-	tr15Zw1xCFyDWwUanT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
-	9KBjDUYxBIdaVFxhVjvjDU0xZFpf9x07jGhFxUUUUU=
-X-CM-SenderInfo: p2lkv0ljzqjqqrwthudrp/xtbC7h59zWsf7n6GOgAA3Y
+X-CM-TRANSID:_____wDXv7+z7h9rAmSWOA--.30893S2
+X-Coremail-Antispam: 1Uf129KBjvJXoW7WrW3tw1DCr45Cw18Jr15XFb_yoW8AF13pr
+	WxCFW5C3y0q3y0qFyjy3WIyFy3J3WxCFZ2g3s3C3s3ur1Yvr1Yyw1FkFy2v3W5Cr97Xr17
+	AF4kJry3Aw15CF7anT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
+	9KBjDUYxBIdaVFxhVjvjDU0xZFpf9x07jG38nUUUUU=
+X-CM-SenderInfo: p2lkv0ljzqjqqrwthudrp/xtbC7RSL22sf7rQbQwAA3f
 
-In e1000e_setup_tx_resources() and e1000e_setup_rx_resources(), the
-err path vfree()s ring->buffer_info without clearing the pointer to NULL.
-The ethtool offline self-test calls e1000e_open() without checking its
-return value and later calls e1000e_close(), which invokes
-e1000e_free_tx_resources() and e1000e_free_rx_resources(), causing
-use-after-free accesses and a double vfree() on buffer_info (or NULL
-dereference if guarded without checking buffer_info/desc).
+In mixer_bind(), ctx->planes[] are registered with the DRM device via
+exynos_plane_init() before exynos_drm_crtc_create() is called. When
+exynos_drm_crtc_create() fails, mixer_bind() jumps to free_ctx and calls
+devm_kfree(dev, ctx).
 
-Set buffer_info to NULL after vfree() in both setup error paths, and
-guard buffer_info and desc cleanup in e1000e_free_tx_resources() and
-e1000e_free_rx_resources().
+However, ctx is allocated in mixer_probe() and stored as driver data,
+while ctx->planes[].base remain linked into drm_dev->mode_config.plane_list
+until drm_mode_config_cleanup() runs during bind unwind, causing
+use-after-free in drm_mode_config_cleanup().
+
+Match sibling Exynos drivers (such as exynos_drm_vidi.c) by dropping the
+devm_kfree(dev, ctx) error block and returning PTR_ERR(ctx->crtc) directly.
 
 Compile-tested only on x86_64.
 
-Fixes: bc7f75fa9788 ("[E1000E]: New pci-express e1000 driver (currently for ICH9 devices only)")
+Fixes: 93bca243ec96 ("drm/exynos: remove struct exynos_drm_manager")
+Cc: stable@vger.kernel.org
 Signed-off-by: Ziheng Wei <zihengw03@163.com>
 ---
- drivers/net/ethernet/intel/e1000e/netdev.c | 39 ++++++++++++++++++------------
- 1 file changed, 24 insertions(+), 15 deletions(-)
+ drivers/gpu/drm/exynos/exynos_mixer.c | 7 +------
+ 1 file changed, 1 insertion(+), 6 deletions(-)
 
-diff --git a/drivers/net/ethernet/intel/e1000e/netdev.c b/drivers/net/ethernet/intel/e1000e/netdev.c
-index 6f85dab5c55c..36714aea8f6b 100644
---- a/drivers/net/ethernet/intel/e1000e/netdev.c
-+++ b/drivers/net/ethernet/intel/e1000e/netdev.c
-@@ -2370,6 +2370,7 @@ int e1000e_setup_tx_resources(struct e1000_ring *tx_ring)
- 	return 0;
- err:
- 	vfree(tx_ring->buffer_info);
-+	tx_ring->buffer_info = NULL;
- 	e_err("Unable to allocate memory for the transmit descriptor ring\n");
- 	return err;
- }
-@@ -2422,6 +2423,7 @@ err_pages:
+diff --git a/drivers/gpu/drm/exynos/exynos_mixer.c b/drivers/gpu/drm/exynos/exynos_mixer.c
+index 9b210ff7449f..7c59de2c887a 100644
+--- a/drivers/gpu/drm/exynos/exynos_mixer.c
++++ b/drivers/gpu/drm/exynos/exynos_mixer.c
+@@ -1201,15 +1201,10 @@ static int mixer_bind(struct device *dev, struct device *manager, void *data)
+ 			EXYNOS_DISPLAY_TYPE_HDMI, &mixer_crtc_ops, ctx);
+ 	if (IS_ERR(ctx->crtc)) {
+ 		mixer_ctx_remove(ctx);
+-		ret = PTR_ERR(ctx->crtc);
+-		goto free_ctx;
++		return PTR_ERR(ctx->crtc);
  	}
- err:
- 	vfree(rx_ring->buffer_info);
-+	rx_ring->buffer_info = NULL;
- 	e_err("Unable to allocate memory for the receive descriptor ring\n");
- 	return err;
- }
-@@ -2463,14 +2465,17 @@ void e1000e_free_tx_resources(struct e1000_ring *tx_ring)
- 	struct e1000_adapter *adapter = tx_ring->adapter;
- 	struct pci_dev *pdev = adapter->pdev;
  
--	e1000_clean_tx_ring(tx_ring);
+ 	return 0;
 -
--	vfree(tx_ring->buffer_info);
--	tx_ring->buffer_info = NULL;
-+	if (tx_ring->buffer_info) {
-+		e1000_clean_tx_ring(tx_ring);
-+		vfree(tx_ring->buffer_info);
-+		tx_ring->buffer_info = NULL;
-+	}
- 
--	dma_free_coherent(&pdev->dev, tx_ring->size, tx_ring->desc,
--			  tx_ring->dma);
--	tx_ring->desc = NULL;
-+	if (tx_ring->desc) {
-+		dma_free_coherent(&pdev->dev, tx_ring->size, tx_ring->desc,
-+				  tx_ring->dma);
-+		tx_ring->desc = NULL;
-+	}
+-free_ctx:
+-	devm_kfree(dev, ctx);
+-	return ret;
  }
  
- /**
-@@ -2485,17 +2490,21 @@ void e1000e_free_rx_resources(struct e1000_ring *rx_ring)
- 	struct pci_dev *pdev = adapter->pdev;
- 	int i;
- 
--	e1000_clean_rx_ring(rx_ring);
-+	if (rx_ring->buffer_info) {
-+		e1000_clean_rx_ring(rx_ring);
- 
--	for (i = 0; i < rx_ring->count; i++)
--		kfree(rx_ring->buffer_info[i].ps_pages);
-+		for (i = 0; i < rx_ring->count; i++)
-+			kfree(rx_ring->buffer_info[i].ps_pages);
- 
--	vfree(rx_ring->buffer_info);
--	rx_ring->buffer_info = NULL;
-+		vfree(rx_ring->buffer_info);
-+		rx_ring->buffer_info = NULL;
-+	}
- 
--	dma_free_coherent(&pdev->dev, rx_ring->size, rx_ring->desc,
--			  rx_ring->dma);
--	rx_ring->desc = NULL;
-+	if (rx_ring->desc) {
-+		dma_free_coherent(&pdev->dev, rx_ring->size, rx_ring->desc,
-+				  rx_ring->dma);
-+		rx_ring->desc = NULL;
-+	}
- }
- 
- /**
+ static void mixer_unbind(struct device *dev, struct device *master, void *data)
 -- 
 2.43.0
 
-base-commit: 45bacdddb52a72fa32f4e46eb00b5f4219c46d97
+base-commit: 0c2bc7e77f8a46125d6da37a048612fe7dd4be24
 
