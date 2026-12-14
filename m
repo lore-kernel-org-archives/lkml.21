@@ -1,76 +1,49 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.198.163.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=217.140.110.172
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797249279;
-	b=Mq7n8++r1zjTQkwVdN5qi9Kxbs9jIl1sWxmwMFHebWZ4ghtx0kQB/KBVua4h5lNFyhW8
-	 wwGIVvDDfrSGz5cie1odUHpKM5uoPhyW408hQB47NIkDdpgN8xGSgs8+e36KZfNDCQVmW
-	 AFcwMJuodrVYFcxUBq2u38xd0j9rK3u43YcKNKe6WvKvC3dOScZvcUYbgxN7hlp2GH2iM
-	 Yb6JS6VFFT7X/VQ7n8GF+WWBoCpYDOtFFp9QNMQadYwDjYLksaaFzC2ML1GGQxI7iC4MR
-	 gLQxpW9DwzbuEIkctHC/XqwpqS4vW1rQPtebeXgJqKLBASmUdcwENhG9YSO29rVxVQQ==
+	t=1797249327;
+	b=roX0r0Xk2XOALdcs6ufSeh1rWxtKLZXumMGmU7sqZOI3GT+ExLNVkn9kyBrtAfkqO6au
+	 Quiy4s84gaGaj1kaLkcN1UDGAYPFktN3NyliFkGs4SqDcbWxQaMIA+8pqQmVDRPDAi6Vx
+	 rqRxY5YR9aXmCCveAEXYbtJ+pjfNj6Mbvf+qIoAkR1hkphcQRWWSJIUcynwkkrlGTuEyO
+	 +AdtDjXwKvoiQOwp6+V3xqthbeJFZS846BjqMRuTOI1nHAiyUyK66VPjlQ4tjVrno2frP
+	 J2de7zdCwfQaMY0sENyh5W23f3WYfO12OPbSS6qQ19AdQO01w711Gu2NiCDEUXgxuAA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797249279;
-	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
-	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
-	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Date:From:To:Cc:
-	 Subject:Message-ID:References:MIME-Version:Content-Type:
-	 Content-Disposition:In-Reply-To:Organization;
-	bh=Er2WsWpRJGtyt2DrkzrCLcWtozxs+Kjw9Fe95Vraviw=;
-	b=xPpmuvsFTmohDquS1UM+2Ugw4b5FvxGP9rJcnKCSGUfOLvjXrc3zCj3AQFYfqDadKdqO
-	 9ILLuRgApQ5SQ07euiJnyhlUkUj/axu4Do5kjAZLBWCTQdK5scZMZQFPaljVB2EsBdm40
-	 vlCm6l62c7nyMUnIdURtMrXIvSLlgertfbhvfuhqh2/2AL/WBibL9quj8ccND5bt0bpZB
-	 7ImlfBaPyOdTQiveSX2xf+pKas+4XuYgWlJ4TzIHIoF4GfHpseUmeLQRfAx3dbC/ssPdc
-	 RRBL+1cXW9Y2sMJH0/nbb+hkoNOXxuxuhJRDzzXxT1Vj8mUK3YldFMAhZVDXRWGxfbA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797249327;
+	h=DMARC-Filter:Received:Received:DKIM-Signature:Message-ID:Date:
+	 MIME-Version:User-Agent:Subject:To:Cc:References:Content-Language:
+	 From:In-Reply-To:Content-Type:Content-Transfer-Encoding;
+	bh=ILcYe14l5yyBzaYqgXcz5oNi8DJ9LSlHuKzuImhvgfA=;
+	b=Gju3grS+inEJXVxI45m6zVCXDOwi0QRCslHS0LeS/ieTBTpEmXtzDjohwipCc1694tCQ
+	 FSypv1+n8lmxcOEaNb6KM4iWOxTRJMW2TQnIHXe45ry/YyzjV7oXxJVWJtvd1hImPwqQB
+	 Jm5/AGZxx+wlD45bj1/PSWR0XtoSWTDQj8f+r785P8ZJNh7mDf7TydD3jIdenTwwspPNN
+	 HEOXBxrf1CuWy3d5wjw3rOMR+IiLN3jSMB2qR9UG8YilE8lA7oJJwCLWe7q0SQYgtjPuw
+	 j6X8mUgqBemIKRhmA/5BXbHkVGoNjOgzl/vSVg51/XNQu8JeJomdsb+y5WS/Z9DTlNQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=intel.com;
-	spf=pass smtp.mailfrom=intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=JUN+7jfW;
-	arc=none smtp.remote-ip=192.198.163.18
-Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.18])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
-	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 56DA5606A31D;
-	Mon, 14 Dec 2026 11:54:38 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 56DA5606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
+	dmarc=pass header.from=arm.com;
+	spf=pass smtp.mailfrom=arm.com;
+	dkim=pass header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b="ioK/5fld";
+	arc=none smtp.remote-ip=217.140.110.172
+Received: from foss.arm.com (foss.arm.com [217.140.110.172])
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 8157D606A31D
+	for <linux-kernel@vger.kernel.org>; Mon, 14 Dec 2026 11:55:26 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8157D606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=arm.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=arm.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=JUN+7jfW
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1797249278; x=1828785278;
-  h=date:from:to:cc:subject:message-id:references:
-   mime-version:in-reply-to;
-  bh=Er2WsWpRJGtyt2DrkzrCLcWtozxs+Kjw9Fe95Vraviw=;
-  b=JUN+7jfWxBSke4qIZz6lU3dhdQ7PdkIPcXJ/TJ4f+JS9ilr3p901DOpG
-   XEVFi7ipx6r/Job8U7sOAyxWFIL6c5N5lRW5tVXXYX4JXW5ucK77I1z5+
-   LrKJpo0BIes5qkay/hiAUsOw4NvqzmVpeCKuqnCQXw3OD719RGFhd6ZSo
-   4hs/TcUgqToMhE6S3wop6bMnJJRMfBqezn9ap3PsiE8RisOQiRdORsZfU
-   sLSXLDTg7WHMUHygrP2AXTYxJuK/fihwzWdQ04CcRbMoLNbnozy7Wm21t
-   Rc8FYaatn4U28Y6D0v/CtcinqjrAYBqzboP9Ubj9gdWspY+CdGiF2UiP0
-   A==;
-X-CSE-ConnectionGUID: QJV2CmLPT92M4V1e9G+0lA==
-X-CSE-MsgGUID: 5qAGThm4Q0my4PMBLP76+A==
-X-IronPort-AV: E=McAfee;i="6800,10657,11995"; a="6262396"
-X-IronPort-AV: E=Sophos;i="6.29,100,1794902400"; 
-   d="scan'208";a="6262396"
-Received: from fmviesa004.fm.intel.com ([10.60.135.144])
-  by fmvoesa112.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 14 Dec 2026 03:54:37 -0800
-X-CSE-ConnectionGUID: nDY6hICbRhWfVKnHeRPI9w==
-X-CSE-MsgGUID: YQtRr4TmTTOIXLJzfdiHBA==
-X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="6.29,100,1794902400"; 
-   d="scan'208";a="16526465"
-Received: from conormcd-mobl2.ger.corp.intel.com (HELO localhost) ([10.245.245.206])
-  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 14 Dec 2026 03:54:36 -0800
-Date: Mon, 14 Dec 2026 13:54:33 +0200
-From: Andy Shevchenko <andriy.shevchenko@intel.com>
-To: Nikhil Gautam <nikhilgtr@gmail.com>
-Cc: linux-iio@vger.kernel.org, linux-kernel@vger.kernel.org,
-	jic23@kernel.org, dlechner@baylibre.com, nuno.sa@analog.com,
-	andy@kernel.org
-Subject: Re: [PATCH v7] iio: chemical: ccs811: Make sampling frequency
- configurable
-Message-ID: <ax_Y-ab6ei0-GvbJ@ashevche-desk.local>
-References: <20261214113251.15956-1-nikhilgtr@gmail.com>
+	dkim=pass (1024-bit key) header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=ioK/5fld
+Received: from usa-sjc-imap-foss1.foss.arm.com (unknown [10.121.207.14])
+	by usa-sjc-mx-foss1.foss.arm.com (Postfix) with ESMTP id F12A1143D;
+	Mon, 14 Dec 2026 03:55:22 -0800 (PST)
+Received: from [10.211.55.3] (unknown [10.57.92.49])
+	by usa-sjc-imap-foss1.foss.arm.com (Postfix) with ESMTPSA id D73323F632;
+	Mon, 14 Dec 2026 03:55:23 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=simple/simple; d=arm.com; s=foss;
+	t=1797249325; bh=blEMxjt2p70qJ2d7EZM9gwcmzncDDJGI16foOQAgmkc=;
+	h=Date:Subject:To:Cc:References:From:In-Reply-To:From;
+	b=ioK/5fld6H7NW08Nf/fKg2VtKQmGukZEC9Tf4Vlgndn3auAyHicnp2W0Ia77P8m7T
+	 VMBwH44YKeBd8pFpim7MKc68BxdA9xPPkRGKgKmjFvdJ+kupEPqDGmfcCY71TTLKxA
+	 Don4M18QFSX19Nxai7CE2alBjilLkx6yMtfggaVo=
+Message-ID: <7370fe25-b780-4468-996c-d5ba7aa2c5a5@arm.com>
+Date: Mon, 14 Dec 2026 11:55:21 +0000
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -80,90 +53,137 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261214113251.15956-1-nikhilgtr@gmail.com>
-Organization: Intel Finland Oy - BIC 0357606-4 - c/o Alberga Business Park, 6
- krs, Bertel Jungin Aukio 5, 02600 Espoo
+User-Agent: Thunderbird Daily
+Subject: Re: arm_mpam: memory-side bandwidth QoS questions
+To: leeonion.muyu@gmail.com, James Morse <james.morse@arm.com>
+Cc: Reinette Chatre <reinette.chatre@intel.com>,
+ Fenghua Yu <fenghuay@nvidia.com>, linux-kernel@vger.kernel.org,
+ linux-arm-kernel@lists.infradead.org
+References: <20261209113209.2440430-1-leeonion.muyu@gmail.com>
+Content-Language: en-US
+From: Ben Horgan <ben.horgan@arm.com>
+In-Reply-To: <20261209113209.2440430-1-leeonion.muyu@gmail.com>
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 7bit
 
-On Mon, Dec 14, 2026 at 05:02:51PM +0530, Nikhil Gautam wrote:
-> Allow userspace to configure the CCS811 IAQ measurement rate through
-> the IIO sampling_frequency attribute.
+Hi Ping,
+
+On 09/12/2026 11:32, leeonion.muyu@gmail.com wrote:
+> From: Ping Li <leeonion.muyu@gmail.com>
 > 
-> Support the three IAQ measurement modes with sampling frequencies of
-> 1 Hz, 0.1 Hz, and approximately 0.016667 Hz, corresponding to
-> measurement intervals of 1, 10, and 60 seconds.
+> Hi Ben, Hi James,
 > 
-> The drive mode in MEAS_MODE sets the measurement interval of the whole
-> device. ALG_RESULT_DATA and RAW_DATA are both updated at that interval,
-> so it applies to all four channels, and it also sets the data-ready
-> trigger rate. Hence expose it as the device-wide sampling_frequency and
-> sampling_frequency_available attributes via info_mask_shared_by_all,
-> set on every channel so in-kernel consumers can also query it on any
-> of them.
+> Four questions about resctrl's memory bandwidth interfaces and
+> tooling, from a platform we are bringing up with five DSU clusters
+> (each with its own L3) and ten DDR-side QoS MSCs (memory-side).
+> The real DRAM bandwidth is around 600GB/s; each DDR MSC sits on an
+> interconnect port whose theoretical maximum is 512GB/s, and traffic
+> spreads roughly evenly across the ten ports.
 > 
-> Preserve unrelated bits in the MEAS_MODE register when updating the
-> drive mode, and cache the selected mode after a successful register
-> write.
+> 1. MBA granularity through resctrl
 > 
-> Scale the time ccs811_get_measurement() waits for new data with the
-> selected measurement period instead of the hardcoded 1 second, which
-> would otherwise make direct reads fail in the 10 and 60 second modes.
+> MPAM's MBW_MAX is a 16-bit fraction of the bandwidth at the MSC's
+> location, but resctrl's MBA schema is a percentage, so the finest
+> step userspace can express is 1%. On our platform this is coarse in
+> absolute terms: one schemata step fans out to all ten MSCs and
+> represents 1% of each port's theoretical maximum, i.e.
+> 512GB/s * 1% * 10 = 51.2GB/s - about a twelfth of the real
+> bandwidth budget.
+> 
+> We understand the percentage ABI is x86 heritage, and on x86 mba_sc
+> gives userspace an absolute MB/s target by steering the same
+> percentage knob underneath - the driver does not enable it for MPAM
+> today. Is finer granularity, or an absolute bandwidth target, for
+> memory-side resources something that has been discussed or planned?
 
-...
+Finer granularity, yes. Reinette's Generic Schemata Changes[1] introduce a native control mode where the precision is
+that of the hardware. For MPAM the native MB_L3_MAX control will be a more precise version of MB.
 
-> -static int ccs811_setup(struct i2c_client *client)
-> +static int ccs811_setup(struct ccs811_data *data)
->  {
->  	int ret;
->  
-> -	ret = ccs811_start_sensor_application(client);
-> +	ret = ccs811_start_sensor_application(data->client);
->  	if (ret < 0)
->  		return ret;
->  
-> -	return i2c_smbus_write_byte_data(client, CCS811_MEAS_MODE,
-> -					 CCS811_MODE_IAQ_1SEC);
-> +	ret = i2c_smbus_write_byte_data(data->client, CCS811_MEAS_MODE,
-> +					CCS811_MODE_IAQ_1SEC);
-> +	if (ret < 0)
+For absolute bandwidth there's a series[2] but not sure if this is useful enough to justify inclusion yet. Please let me
+know if you have view.
 
-Why ' < 0' here?
+> 
+> 2. The MBM overflow worker period
+> 
+> Our monitors are 44-bit. A 31-bit monitor at 10GB/s wraps well
+> within the 1s period, so the worker is clearly needed there. For
+> 44-bit the wrap interval depends on the traffic rate: about 29
+> minutes at 10GB/s, but only ~34s at the 512GB/s port maximum, so
+> the largest safe period has to be derived from the worst case
+> rather than the expected rate - for our hardware that would be
+> ~10s, a 10x improvement rather than 30 minutes. For 63-bit
+> counters, 2^63 bytes is about 200 days even at the port maximum,
+> so the overflow worker cannot serve any purpose. Since the sticky
+> OFLOW_STATUS bit only reports "at least one overflow since the last
+> clear", whatever period is chosen has to stay a safe fraction of
+> the worst-case wrap interval for the counter width.
+> 
+> Is making the overflow worker's period depend on the counter width
+> something you would consider - a longer period for 44-bit monitors,
+> and no worker at all for 63-bit ones?
 
-> +		return ret;
-> +
-> +	data->mode_idx = CCS811_MODE_IAQ_1SEC_IDX;
-> +
-> +	return 0;
->  }
+Hmmm, I'd certainly consider having them off for 63bit monitors. I'm not keen on an automatic lengthening on the period
+for 44-bit monitors although maybe some way of having the user configure the period would be ok. I'm also happy to have
+support for overflow interrupts in the driver with the overflow handler off.
 
-...
+> 
+> 3. User-space tooling
+> 
+> On x86, intel-cmt-cat's pqos provides a friendly interface over
+> resctrl: monitoring views per core and per process, and allocation
+> control. 
 
->  static int ccs811_get_measurement(struct ccs811_data *data)
->  {
-> -	int ret, tries = 11;
-> +	unsigned int period_ms = ccs811_meas_period_ms[data->mode_idx];
-> +	int ret, tries = period_ms / 100 + 1;
+What's stopping this work on arm64?
 
-Instead of + 1 the correct approach is to use do {} while which will guarantee
-a cycle even on tries be 0. Also, why is 'tries' kept signed? And why on the
-same line with semantically different variable?
+On arm64 we are not aware of an equivalent - today we
+> read the mon_data files with scripts. The kernel's resctrl
+> selftests have grown some architecture guards but still assume
+> CLFLUSH and CPUID in places, so they do not run on arm64 as-is
+> either. 
 
->  	ccs811_set_wakeup(data, true);
->  
-> -	/* Maximum waiting time: 1s, as measurements are made every second */
-> +	/* Wait for up to one measurement period of the selected drive mode */
->  	while (tries-- > 0) {
->  		ret = i2c_smbus_read_byte_data(data->client, CCS811_STATUS);
->  		if (ret < 0)
+Richard has been doing some work to stop requiring the CLFLUSH and CPUID e.g [3].
 
->  	return ret;
->  }
+Are there plans for user-space tooling for MPAM systems,
+> whether porting the existing tests and tools or something new?
 
-I think you wanna first to convert to do {} while () in a separate patch.
+I'm not aware of any non-test tooling plans. It would be good to improve the testing. I intend to do some work in that
+direction but mainly on the kunittest side. There's a lot to do so any help is appreciated. One particular gap in the
+resctrl selftests is testing for the mbm assignment interface.
 
--- 
-With Best Regards,
-Andy Shevchenko
+> 
+> 4. Multiple DSUs and multiple DDR MSCs
+> 
+> We currently run a single-DSU, single-DDR-MSC bring-up
+> configuration, which works. From reading the code, as far as we
+> can tell the full topology is not supported today:
+> topology_matches_l3() requires each of a class's components to
+> have the same CPU mask as the corresponding L3, and
+> traffic_matches_l3() requires exactly one L3 for a
+> MPAM_CLASS_MEMORY ("There is more than one L3"). Neither
+> mpam_resctrl_pick_mba() nor mpam_resctrl_pick_counters() then
+> selects the DDR class, so neither the bandwidth limits nor the
+> monitoring would be exposed. We plan to verify this on hardware.
+> 
+> Is a multi-L3 system with memory-side MSCs within the intended
+> scope of MPAM's resctrl support?
 
+Yes but not quite yet. This will come from Fenghua's numa node support [4] which relies on Reinette's generic schemata
+changes[1].
+
+
+[1] https://lore.kernel.org/all/b06e1fc2-87f1-4004-8102-c8cc8928345c@intel.com/
+[2] https://lore.kernel.org/all/20261130032447.3400694-1-ruanjinjie@huawei.com/
+[3] https://lore.kernel.org/all/20261114140108.36954-1-icheng@nvidia.com/
+[4] https://lore.kernel.org/all/20261109212427.1409204-1-fenghuay@nvidia.com/
+
+Thanks,
+
+Ben
+
+> 
+> Our understanding of MPAM and resctrl here is still incomplete - if
+> there are holes in the above, please point them out.
+> 
+> Thanks,
+> Ping
 
