@@ -1,68 +1,79 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=90.155.50.34
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=198.175.65.14
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797246243;
-	b=DPWdSv7sRsWS9d1z1RwIwrrkvK6VWqbNFce7IyO6uZfLa8o5VYixtk/QZHdH0j8O+21l
-	 fkfHEyVpDhprpPWJVTa4g4TtnHepD2YtdE4TpcPNS0S7c5VD+g0Y/npnEbVnR76h6d1Rw
-	 MjeMhhwlfhhbzi67gabBuLwQ/rX4dlwp+/PugGrLu8INKXtlWMi0tdnZv6irooOpOtnA3
-	 8izmm/mBE2fmtmQSO33HM6hik12kie0+Mfu4WpQFYB9sKLnOALrunw1FTf5NFz+cj9wk1
-	 KGwSegpMRipvwcHMii5AGqDMEQZWVcaBlRPeR8TpiKYrj0rDZlJXxMkeabqRvNjEPlQ==
+	t=1797246307;
+	b=oJc0luaHiWHhk4/CWY9fpNL0I2+1dX2TpUEgqU2zVaD92+eh6vMb/NNeHev73s4CrQF7
+	 lZh41xnNdEWoPMdZcpZcMaJWlZA4uG5OvwtERJa8TGVcu+TijdcB75OICsEvx5zTzgiuW
+	 o0mlBZukdz52R4fKPVX3hr9creh/LZydVBTl2p13qRx5Ox7ftntToGWRsXak8aW9SlwY5
+	 y6vjmhp46caZ0AJSjnOyKDy13+SS/HcnJ/W8OPfC6Bis7/ja9/YTe/MVw8jT9rmDRTrqM
+	 Wz279lEJKzK2k7eik5KgmWa/wkVq270k1bSw6zsb6bUzvmbOUoHgsWdD4xVyKKM0Llg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797246243;
-	h=DMARC-Filter:DKIM-Signature:Received:Received:Date:From:To:Cc:
+	a=rsa-sha256; c=relaxed/relaxed; t=1797246307;
+	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
+	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
+	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Date:From:To:Cc:
 	 Subject:Message-ID:References:MIME-Version:Content-Type:
-	 Content-Disposition:In-Reply-To;
-	bh=UuotFGwG3yxP2L+C/gvaCQy8rNRYnH4Ac/tg1rBPDcg=;
-	b=LgLAMJIQnyiQLdY9AHFT/pTcDuwkmw72TiV6cmarhg6xCXLlS1CsVNT9cxntOL3XYrxR
-	 OLw71QqIJX+szPIHbdIRWQABpVkd7qdlpAoQzjhlGBmdmPKM3sw0xHlkahLQ80f3nbze4
-	 hlqGxcZWKINQ4GrhMthwsgMGtb5tfiAZpFaGez9V6LQXb7+AvyKwyh5yG/TSF2ToCmMjl
-	 CdsGiog7H5iobZT4fu14t+q/iK/LKYjGIdgZVsvcoXIPVWGPr7YzhXKJ3cgPWU+lhJX2y
-	 q708cSWKkoPsEZKTLnji5QxzSSlBaZUV05ENk4XVKIhfxwUzlsomiIO11HMq8hWyHLA==
+	 Content-Disposition:In-Reply-To:Organization;
+	bh=LTKwmhJEHXGrNWsuuw1j+HEraPjEEsSmlGq2WJ6TrDY=;
+	b=rp94n2BQtIAV78ePTsy1Ycsj5FiPXlBCYKMeHG2xLbEbWBTRtjGebnw0a32q7nb+BHet
+	 1iEOK6L4YD8qrYYzansMQDwnzJ8gW4ZpA7xNti66bcoaqrDvXHL8rygq9dBEW9auPiqmZ
+	 gLAaRa9ECgOYc/3nsQ5NFb7HozGRdD7a5bq9Sr/PoJwy5OrI2VH8g5dNl1HvEmOGmDVrC
+	 oyn1zy/TYbCvBC13aoLslAlo8LP3MnvXg6f77zE7NP8lHngdXAZVVTQXpEhxZxupnmXCt
+	 yGKBjFhUT7nC/MvBu5Rh6+jiVRP9j17ST5OHtE/rY6ltTL4vY6zZE3Va47JcvYCZqbw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=infradead.org;
-	spf=pass smtp.mailfrom=infradead.org;
-	dkim=pass header.d=infradead.org header.i=@infradead.org header.a=rsa-sha256 header.s=casper.20170209 header.b=hT55s5xq;
-	arc=none smtp.remote-ip=90.155.50.34
-Received: from casper.infradead.org (casper.infradead.org [90.155.50.34])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dmarc=pass header.from=intel.com;
+	spf=pass smtp.mailfrom=intel.com;
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=fDHqOBEi;
+	arc=none smtp.remote-ip=198.175.65.14
+Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.14])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 224DD606A31D;
-	Mon, 14 Dec 2026 11:04:02 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 224DD606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=infradead.org
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=infradead.org
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0334C606A31D;
+	Mon, 14 Dec 2026 11:05:06 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0334C606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=infradead.org header.i=@infradead.org header.a=rsa-sha256 header.s=casper.20170209 header.b=hT55s5xq
-DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
-	d=infradead.org; s=casper.20170209; h=In-Reply-To:Content-Type:MIME-Version:
-	References:Message-ID:Subject:Cc:To:From:Date:Sender:Reply-To:
-	Content-Transfer-Encoding:Content-ID:Content-Description;
-	bh=UuotFGwG3yxP2L+C/gvaCQy8rNRYnH4Ac/tg1rBPDcg=; b=hT55s5xqmcLswruoHsB6/xYMr0
-	5+k8cp0/GFW0yTgem5gVSbhn66hp0A6YFVfrZC7kUBtRaHzCo6QARekwhr1n4bXpv6UZGbkx9T+9c
-	2WbaUwdCErNEA0cpf9iDvY7mKgR1MGcrIRGbIfw189MohwzES1dvbvYJXapGoRFmGcJpHI5AeZQjV
-	phHc+hvJnHjT3cmf+yjbHmz+GTyO78+/usAel1kC1gfWvda2qwLhVLPknI8wjfKVuy9875zDEaGhj
-	ERr0wUotw9MhlPLKHYtyz1d5Qw49mG4rZiYE9UBJt4Z8Zn3ZX+uDX3IMwNuU15pW4FrOfvGpglA5e
-	rh0Vp5EA==;
-Received: from 77-249-17-252.cable.dynamic.v4.ziggo.nl ([77.249.17.252] helo=noisy.programming.kicks-ass.net)
-	by casper.infradead.org with esmtpsa (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xd3qT-0000000Fo8V-3umr;
-	Mon, 14 Dec 2026 11:03:54 +0000
-Received: by noisy.programming.kicks-ass.net (Postfix, from userid 1000)
-	id 12E02300454; Mon, 14 Dec 2026 12:03:53 +0100 (CET)
-Date: Mon, 14 Dec 2026 12:03:53 +0100
-From: Peter Zijlstra <peterz@infradead.org>
-To: Nathan Chancellor <nathan@kernel.org>
-Cc: Martin Leitner-Ankerl <martin.ankerl@gmail.com>, x86@kernel.org,
-	tglx@kernel.org, mingo@redhat.com, bp@alien8.de,
-	dave.hansen@linux.intel.com, hpa@zytor.com, ak@linux.intel.com,
-	ndesaulniers@google.com, morbo@google.com, justinstitt@google.com,
-	joe@dama.to, youling.tang@linux.dev, llvm@lists.linux.dev,
-	linux-kernel@vger.kernel.org, Youling Tang <tangyouling@kylinos.cn>,
-	Nikolay Borisov <nik.borisov@suse.com>
-Subject: Re: [PATCH v2] x86/cpu: Use prefetcht0 for prefetch() on 64-bit
-Message-ID: <20261214110353.GO2668804@noisy.programming.kicks-ass.net>
-References: <20261213065042.1586041-1-martin.ankerl@gmail.com>
- <20261214042528.GA5430@ax162>
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=fDHqOBEi
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
+  t=1797246307; x=1828782307;
+  h=date:from:to:cc:subject:message-id:references:
+   mime-version:in-reply-to;
+  bh=LTKwmhJEHXGrNWsuuw1j+HEraPjEEsSmlGq2WJ6TrDY=;
+  b=fDHqOBEiJcfmTvCCSvNHT1eliItJO0swCEQhJhBBLEiUsfKwTMBgLhlp
+   oZioQwIiTdQHsMhFWu/JAbRzziFM3EWjIS6AT4nqE9y6p6qutxNMoe1MX
+   yJvymGKuhDFjs6vi5cUTp6FaZPh9Ed//mfSlRHEB6Fz5cfVc98L95Q/2V
+   HWFthIG9IUNCXF5z1OCztGj5JBvHjcJzHkTj+UVhXemTVTW18zSAqbNK9
+   UdzFSj9WEUHPQ9CsdmqT9k7zbKo6iCYWBrfWSOmU9IZR12Lrt4q2bt2xE
+   l4VArLf60Sq2akmY7rzTpQXU4mvZitSnlvlYyNcuCFYgTFghyDw5ZVrG3
+   w==;
+X-CSE-ConnectionGUID: O2+VWeO4QtCoyRSLqvWBWA==
+X-CSE-MsgGUID: jLglYwCtQFCkpSHAqEQl2Q==
+X-IronPort-AV: E=McAfee;i="6800,10657,11995"; a="6191100"
+X-IronPort-AV: E=Sophos;i="6.29,98,1794902400"; 
+   d="scan'208";a="6191100"
+Received: from orviesa004.jf.intel.com ([10.64.159.144])
+  by orvoesa106.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 14 Dec 2026 03:05:07 -0800
+X-CSE-ConnectionGUID: XrRWP1gOQsWK7yHeg+i1ig==
+X-CSE-MsgGUID: 6uJLUfqIQru5M0pLNczRZQ==
+X-ExtLoop1: 1
+X-IronPort-AV: E=Sophos;i="6.29,98,1794902400"; 
+   d="scan'208";a="16417162"
+Received: from conormcd-mobl2.ger.corp.intel.com (HELO localhost) ([10.245.245.206])
+  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 14 Dec 2026 03:05:04 -0800
+Date: Mon, 14 Dec 2026 13:05:01 +0200
+From: Andy Shevchenko <andriy.shevchenko@intel.com>
+To: jimmie.lin@gmail.com
+Cc: Jonathan Cameron <jic23@kernel.org>,
+	David Lechner <dlechner@baylibre.com>,
+	Nuno =?iso-8859-1?Q?S=E1?= <nuno.sa@analog.com>,
+	Andy Shevchenko <andy@kernel.org>, Rob Herring <robh@kernel.org>,
+	Krzysztof Kozlowski <krzk+dt@kernel.org>,
+	Conor Dooley <conor+dt@kernel.org>, linux-iio@vger.kernel.org,
+	devicetree@vger.kernel.org, linux-kernel@vger.kernel.org
+Subject: Re: [PATCH 0/2] iio: accel: Add Bosch BMA530 and BMA580 support
+Message-ID: <ax_NXTnmzUnV3o9g@ashevche-desk.local>
+References: <20261213-b4-bma530-v1-0-4fc743693cef@gmail.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -74,30 +85,20 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-In-Reply-To: <20261214042528.GA5430@ax162>
+In-Reply-To: <20261213-b4-bma530-v1-0-4fc743693cef@gmail.com>
+Organization: Intel Finland Oy - BIC 0357606-4 - c/o Alberga Business Park, 6
+ krs, Bertel Jungin Aukio 5, 02600 Espoo
 
-On Sun, Dec 13, 2026 at 09:25:28PM -0700, Nathan Chancellor wrote:
+On Sun, Dec 13, 2026 at 10:13:27PM -0500, Haipeng Lin via B4 Relay wrote:
+> Add a devicetree binding and an I2C IIO driver for Bosch BMA530/BMA580
+> accelerometer. The driver currently supports acceleration, temperature,
+> a mount matrix, and selectable range and output data rate via direct
+> reads.
 
-> It might looks cleaner to combine these if blocks.
-> 
->   #define ARCH_HAS_PREFETCH
->   #define ARCH_HAS_PREFETCHW
-> 
->   #ifdef CONFIG_X86_64
->   # define BASE_PREFETCH       "prefetcht0 %1"
-> 
->   #if defined(CONFIG_CC_IS_CLANG) && CONFIG_CLANG_VERSION < 240000
->   /*
->    * The kernel builds with -mno-sse, and clang before 24 then drops
->    * __builtin_prefetch() without a warning. Every x86-64 CPU has prefetcht0.
->    */
->   static inline void prefetch(const void *x)
->   {
->     asm("prefetcht0 %0" : : "m" (*(const char *)x));
->   }
->   #else
->   # define prefetch(x) __builtin_prefetch(x)
->   #endif
+Why a brand new driver?
 
-At this point, why bother with __builtin_prefetch()? Just
-unconditionally do the asm thing.
+-- 
+With Best Regards,
+Andy Shevchenko
+
+
