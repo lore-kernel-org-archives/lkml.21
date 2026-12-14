@@ -1,59 +1,79 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797269169;
-	b=hU4ujD2oSHpkTMmaUD9dLIDKcARMMV4HaBKjJWHNLZkasaHZd1VKDOtzwuuy1F/pdOkq
-	 ZekGbfnpzIP+gEgvj8qq2uRZM3Jp22M34fGUAKEEmFQlvyhnykS5rmdexmrZnGhmOpwTL
-	 +D14KdeQKmrBbRjT6vn1ZVeuMrWK5AHzrfkEqck0OL8CNiJHJTyJK6NV0H6FmwDZXoVHD
-	 WPVYbMXn6znnVjC39zU2cjbWWxCAJfYN3R5oS3k+/4aBTbBVjnP7odgEnObKHeW0sQzeG
-	 2vodK0NvGg8PlfKFm0VMHMATlMeloHTlxfOwyIq+JIFNOeGu9pREs1CcLVDhIucVc6A==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797269169;
-	h=Received:DKIM-Signature:From:To:Cc:In-Reply-To:References:Subject:
-	 Message-Id:Date:MIME-Version:Content-Type:Content-Transfer-Encoding:
-	 X-Mailer:X-Developer-Signature:X-Developer-Key;
-	bh=rZjwyO+Ng+jxXo4N5SD++iNcSnpWZA0TW9wp4L2V46U=;
-	b=Rh9xekSYgTGiEWCDkLbHncrRzrM1U4YwcDaab31rJ2r7bUxniGbsSghVv1IoRo2Pw07z
-	 waOsXMga7rKhbciD73krFTdAKdBzzJ+xrt3c8L34bMUvKFzofo2pw6RyIfrdu7zBjNI0V
-	 Lx9gCNOzuIG5tuoEmZJxgZOfX+iX97QGBMVOtZOV8jhBG5kzWmTcUjQ9Ws4fU0iujlTiJ
-	 pfR7EfuOBZq5DGTwF8LCy2Ou4hL6JRcvzNZ+//tEoJHnO6w3qJkwDDmAO4p+NoxRGoIsL
-	 X8BRXAwjfZj/YHJTanpbRUbVCq7Rc7lJoG3Q8qVCkKWb52qQPd7ovBT+8orXFnouX4w==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=DsnMyO5Y;
-	arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1797269165;
+	b=Izl0WsKJPhawxIBvr2+ngDX46sJgMgyZMU5VGmrAkTuohijnAAi5S+2GXKMnN3LBt0IB
+	 fo+hFCiez9nQ3WIVJbVg9i4BPCu9hVAMRn/eU++ZjphwUXff2JqjF+kwkofJ94tc4Vd4p
+	 f8j1Z5LwLYv1MarPYqzNC4JazP7p/ixYO+K9dTqxlE+feSrHSTjT9oZvr3jjXivnCKbhi
+	 gd4mDBseh8DIBytvcoiNe1CpiTWU7f0FlMy72Jj4bUlDjqWYqZBgVBxvnZgw4vhVEwyBr
+	 hUFLMPjnbLxizIGkmYxLN+3J1dOMO9iTVxuMzpijbYtdDimAmdczSsr/WRsK8igTw3g==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797269165;
+	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
+	 Content-Type:Content-Transfer-Encoding:Message-Id:References:
+	 In-Reply-To:To:Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:
+	 X-Endpoint-Received:X-Original-From:Reply-To;
+	bh=R9+0vgWP5NwmC0xfClqmmyWrbr88V74e1rqCY1Lz6SY=;
+	b=FZATmM1jyu0FuPZ/PhDWPuZGCq7fUuPS+VoT+GlGStPaYNHJM3042FfZLYBVkruBKOXu
+	 FhKEKqiKqfHNhZwSYnB15qZEAZUUGKGfOBN16uUcYskn9n71Lwyz4s7+3MzEGA9fMhdOZ
+	 mBvIsLEWSCC7iBY/eD1keE781h1CZumz3Zc6C3gKtH+wxV0OfeW7WVDYbMduTJgydLHIt
+	 Dn1Hsv4MdTDy3jE4UHlBRIaewv5DzUL1JwrB3yI63W6XmnmOn8r1tCR1dYmvRmvbRo1wM
+	 Lgso0LV9lZra4NzIEeqqmDqov49v+v8APkCP8a4N7dOo9bKofp6In8oARh46nuoI7Sw==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=YKoqQ233;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CDBF7606A680;
-	Mon, 14 Dec 2026 17:26:09 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3186F606A68E;
+	Mon, 14 Dec 2026 17:26:05 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=DsnMyO5Y
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 129591F01564;
-	Mon, 14 Dec 2026 17:26:06 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=YKoqQ233
+Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
+ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
+	t=1797269165;
+	b=rQkzg/UTGlY2zIF5zf6KfhqCLG6bNot+5foGJmz66PmlKNcVG063IyQxQEjArSuH/6oq
+	 mOjl9HI6L7BlDEsvLrPa28QMntGsHX4wpj16/CwTW1BaEkvhWIpsnsGk+T/frjpyTuton
+	 FgrS0GPL2ayFUeAZmUZleJ1AFJUvR/DDZ7dRab6oYmIspos9n5eeXvZnf6gpJX6+PXFHx
+	 gLR7Iz+p7o2A6fP0OHmRIXV+p3UmSxpXLw02l++NrgHW0gx/vq3RUy/Y94keUAH6xeVcM
+	 pJ6wNQqpd1iqIzKLMszqiVL5fXG/6+egLaYf7aOMLzRYo0mqwNPlyTyPMbGqDuMarEA==
+ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
+	c=relaxed/relaxed; t=1797269165;
+	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding:Message-Id:References:In-Reply-To:To:Cc:
+	 X-Mailer:X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To;
+	bh=R9+0vgWP5NwmC0xfClqmmyWrbr88V74e1rqCY1Lz6SY=;
+	b=nrLYnFx0IxZNS3Kwws6UhuSLfPG3seSttpEb+EW3OWN9h7z8kD6NBu3vLp90f6he5noe
+	 0HBfG0DJ4y4NulkruX5iDDSxSo1I24VOdRgJvG4cUWUP+hDQf0LXHuvwhS3ghohNBLqsQ
+	 rM/XvYzjBMeuvdx6H5eGwjpgyC5iCx3wsnNMds6hTTBGBIt/PCSzgDaflu747eU+tPkgI
+	 F1I3u5vsc495BWCmzuQSiXh0D+z+qPjf4WbQ5KKkqx5GA1s+YdvERfzmdBjhu09/X92JT
+	 Eimn9fqxEb2xe1bxOVkUlwK9qQ6LTqGwJWJkjqXr8k3DCx04G1FVL00oGXIVybfq+8g==
+ARC-Authentication-Results: i=1; smtp.kernel.org; 
+	arc=none smtp.remote-ip=100.80.115.77
+Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	(No client certificate requested)
+	by smtp.kernel.org (Postfix) with ESMTPS id 4998A1F01567;
+	Mon, 14 Dec 2026 17:26:04 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797269169;
-	bh=rZjwyO+Ng+jxXo4N5SD++iNcSnpWZA0TW9wp4L2V46U=;
-	h=From:To:Cc:In-Reply-To:References:Subject:Date;
-	b=DsnMyO5YSobAPNN6h/9hu5shCyapSDLY2BnnaqeM8RIpkYkxfCjQRrobc8nXqviK0
-	 bptRJ0iQN0wmB6rzjKJLz4LeFLnSsHDVyxqMqTdmXPKAgELqzr+1yR1Y2TqeLC2Rsw
-	 2M/CrIO2VVNu51N0w5YThfEFKe3593pggAJvuIHufVu0B51qcoEJc6QRPQGAmQ/+f4
-	 0eDD5Fh0XM3+qqJ33Kah7vmdZxiu8P+ww3ABZ59qzx32MoZv2es0mbqG1j9IolsP6+
-	 iHJ3Q1XFp2+7Q3pE5C6exZAbJMsuU2rNraFyzNcNGUcNj3C7sB+o2Q4spsSb3xih+N
-	 QOu8xx7GETBYQ==
-From: Mark Brown <broonie@kernel.org>
-To: Claudiu Beznea <claudiu.beznea@tuxon.dev>, 
- Andrei Simion <andrei.simion@microchip.com>, 
- Liam Girdwood <lgirdwood@gmail.com>, Jaroslav Kysela <perex@perex.cz>, 
- Takashi Iwai <tiwai@suse.com>, Nicolas Ferre <nicolas.ferre@microchip.com>, 
- Alexandre Belloni <alexandre.belloni@bootlin.com>, 
- Christophe JAILLET <christophe.jaillet@wanadoo.fr>
-Cc: linux-kernel@vger.kernel.org, kernel-janitors@vger.kernel.org, 
- linux-sound@vger.kernel.org, linux-arm-kernel@lists.infradead.org
-In-Reply-To: <8ea5bf4f9d7c5866877d820590b311541f37776b.1797008569.git.christophe.jaillet@wanadoo.fr>
-References: <8ea5bf4f9d7c5866877d820590b311541f37776b.1797008569.git.christophe.jaillet@wanadoo.fr>
-Subject: Re: [PATCH] ASoC: atmel: Constify struct snd_kcontrol_new
-Message-Id: <179725652122.34690.11982327347567359814.b4-ty@b4>
-Date: Mon, 14 Dec 2026 13:55:21 +0000
+	s=k20260515; t=1797269164;
+	bh=R9+0vgWP5NwmC0xfClqmmyWrbr88V74e1rqCY1Lz6SY=;
+	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
+	b=YKoqQ2332YL5p6SBROFPQpNw2919ANg7EYaZxZfSR/47PpjSQIYQl+3ALidPou+qt
+	 Hs257bXELABjLmktPEOOIFIz/5KctyqdIn40K7WJpT/Bw7wPcg2e2KC5IuKoggNKSf
+	 BrN83M5ONXE00EcUPuMEypNcWBWHgDs6DFLqgwJbzX23Yw8k6/V7m2AzJHZdPCXhCL
+	 cqsx5mnUlm71J592jwQIPte6jWSRqt8H7bbV/dbIqJsrHbdbIMJmNk8orWctOmKqk3
+	 hnONm4uZRPprFlrDRaFrfWHIsQvigGJ94b16XFwF8BMLkZTafftvpbR1rnQR0NdfYy
+	 yclHBZjPIyEPQ==
+Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
+	by lkml.kernel.org (Postfix) with ESMTP id C6DF253C95;
+	Mon, 14 Dec 2026 17:26:03 +0000 (UTC)
+From: Suyuan Wang via B4 Relay <devnull+shyckless.gmail.com@kernel.org>
+Date: Mon, 14 Dec 2026 17:26:03 +0000
+Subject: [PATCH wpan v2 3/3] mac802154: Hold the RTNL while the scan worker
+ restarts the device
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -65,44 +85,135 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-X-Mailer: b4 0.17-dev
-X-Developer-Signature: v=1; a=openpgp-sha256; l=1114; i=broonie@kernel.org;
- h=from:subject:message-id; bh=YFe8aYny6S1INg2xwhyq8TzwXACzmMoFfW65JqF1JRM=;
- b=owGbwMvMwCWm/754w+YLFp2Mp9WSGLIV1NaGfBYS2LBHQWXfR4+G7elFv9aL7bA8+HfWrqkrE
- 8uFThpXdpSyMIhxMciKKbLEZXG/rC95vYbv4MI2mDmsTCBDGLg4BWAiea0Mf3gmp89Wlm84KnEy
- TuDVdGZDNZZ5ZwRPnW+wjmM+NT8yLp3hf7zY+6vTLJv5LmU0Hb/h/Hqn32Wfds7lfLd5H8/qL7h
- ynBcA
-X-Developer-Key: i=broonie@kernel.org; a=openpgp;
- fpr=3F2568AAC26998F9E813A1C5C3F436CA30F5D8EB
+Message-Id: <20261214-wpan-v2-3-c4688fefa57a@gmail.com>
+References: <20261214-wpan-v2-0-c4688fefa57a@gmail.com>
+In-Reply-To: <20261214-wpan-v2-0-c4688fefa57a@gmail.com>
+To: alex.aring@gmail.com, miquel.raynal@bootlin.com
+Cc: linux-wpan@vger.kernel.org, pabeni@redhat.com, edumazet@kernel.org, 
+ andrew+netdev@lunn.ch, davem@davemloft.net, linux-kernel@vger.kernel.org, 
+ michael.hennerich@analog.com, horms@kernel.org, netdev@vger.kernel.org, 
+ kuba@kernel.org
+X-Mailer: b4 0.15.2
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1797269161; l=3834;
+ i=shyckless@gmail.com; s=default; h=from:subject:message-id;
+ bh=deo33XrQwZSzMc+mjbvspEBBsgGxoG2lU4H7QSxfQxg=;
+ b=XCRs+R6pGjoTvvYhy8IfWvucnigktcAoKAP8kcW+aNsxnItkhcPsKrRatT/tkg0HkdS2tdvQL
+ /R6MGnPmdM5C4SKue0WaHnnmOSdBqQbSMTEINEbY8Z0FuK+c/GaBzll
+X-Developer-Key: i=shyckless@gmail.com; a=ed25519;
+ pk=pMtccVGiWES3bV+7YBFuBclkvq2n2HBHQ5azaBrK2lY=
+X-Endpoint-Received: by B4 Relay for shyckless@gmail.com/default with
+ auth_id=1498
+X-Original-From: Suyuan Wang <shyckless@gmail.com>
+Reply-To: shyckless@gmail.com
 
-On Fri, 11 Dec 2026 18:03:30 +0100, Christophe JAILLET wrote:
-> ASoC: atmel: Constify struct snd_kcontrol_new
+From: Suyuan Wang <stevewong@hust.edu.cn>
 
-Applied to
+mac802154_scan_worker() stops the device without the RTNL, and then
+takes the RTNL separately to set the channel and to start the device.
+Aborting a scan runs mac802154_scan_cleanup_locked() under the RTNL.
+That function does not wait for a running worker, and it also stops and
+starts the device. The two can mix in several ways:
 
-   https://git.kernel.org/pub/scm/linux/kernel/git/broonie/sound.git for-7.5
+ - Both call drv_stop() at the same time, so a driver that disables its
+   interrupt in stop() disables it twice.
 
-Thanks!
+ - The cleanup starts the device after the worker has stopped it, and
+   the worker then starts it again.
 
-[1/1] ASoC: atmel: Constify struct snd_kcontrol_new
-      https://git.kernel.org/broonie/sound/c/f5373683dbd9
+ - The worker runs once more after the cleanup has started the device.
+   It stops the device, finds that there is no scan request and
+   returns. The interface is up, but the device stays stopped.
 
-All being well this means that it will be integrated into the linux-next
-tree (usually sometime in the next 24 hours) and sent to Linus during
-the next merge window (or sooner if it is a bug fix), however if
-problems are discovered then the patch may be dropped or reverted.
+Take the RTNL before stopping the device and release it after starting
+it again. Return before drv_stop() if the scan was aborted in the
+meantime.
 
-You may get further e-mails resulting from automated or manual testing
-and review of the tree, please engage with people reporting problems and
-send followup patches addressing any issues that are reported if needed.
+The only place that waits for this work is ieee802154_unregister_hw(),
+which does not hold the RTNL at that point.
 
-If any updates are required or you are submitting further changes they
-should be sent as incremental updates against current git, existing
-patches will not be replaced.
+Fixes: 57588c71177f ("mac802154: Handle passive scanning")
+Cc: stable@vger.kernel.org
+Co-developed-by: Kaixuan Li <kaixuan.li@ntu.edu.sg>
+Signed-off-by: Kaixuan Li <kaixuan.li@ntu.edu.sg>
+Signed-off-by: Suyuan Wang <stevewong@hust.edu.cn>
+---
+ net/mac802154/scan.c | 19 ++++++++++++++-----
+ 1 file changed, 14 insertions(+), 5 deletions(-)
 
-Please add any relevant lists and maintainers to the CCs when replying
-to this mail.
+diff --git a/net/mac802154/scan.c b/net/mac802154/scan.c
+index b590cfb70dac..12a2e96304e5 100644
+--- a/net/mac802154/scan.c
++++ b/net/mac802154/scan.c
+@@ -181,6 +181,17 @@ void mac802154_scan_worker(struct work_struct *work)
+ 	u8 page, channel;
+ 	int ret;
+ 
++	/* Keep the rtnl until the device is started again, so that aborting the
++	 * scan cannot stop and start the device in between.
++	 */
++	rtnl_lock();
++
++	/* The scan was aborted and the device is already restarted */
++	if (!mac802154_is_scanning(local)) {
++		rtnl_unlock();
++		return;
++	}
++
+ 	/* Ensure the device receiver is turned off when changing channels
+ 	 * because there is no atomic way to change the channel and know on
+ 	 * which one a beacon might have been received.
+@@ -193,6 +204,7 @@ void mac802154_scan_worker(struct work_struct *work)
+ 	scan_req = rcu_dereference(local->scan_req);
+ 	if (unlikely(!scan_req)) {
+ 		rcu_read_unlock();
++		rtnl_unlock();
+ 		return;
+ 	}
+ 
+@@ -201,6 +213,7 @@ void mac802154_scan_worker(struct work_struct *work)
+ 	/* Wait an arbitrary amount of time in case we cannot use the device */
+ 	if (local->suspended || !ieee802154_sdata_running(sdata)) {
+ 		rcu_read_unlock();
++		rtnl_unlock();
+ 		queue_delayed_work(local->mac_wq, &local->scan_work,
+ 				   msecs_to_jiffies(1000));
+ 		return;
+@@ -232,9 +245,7 @@ void mac802154_scan_worker(struct work_struct *work)
+ 	rcu_read_unlock();
+ 
+ 	/* Bypass the stack on purpose when changing the channel */
+-	rtnl_lock();
+ 	ret = drv_set_channel(local, page, channel);
+-	rtnl_unlock();
+ 	if (ret) {
+ 		dev_err(&sdata->dev->dev,
+ 			"Channel change failure during scan, aborting (%d)\n", ret);
+@@ -244,14 +255,13 @@ void mac802154_scan_worker(struct work_struct *work)
+ 	local->scan_page = page;
+ 	local->scan_channel = channel;
+ 
+-	rtnl_lock();
+ 	ret = drv_start(local, IEEE802154_FILTERING_3_SCAN, &local->addr_filt);
+-	rtnl_unlock();
+ 	if (ret) {
+ 		dev_err(&sdata->dev->dev,
+ 			"Restarting failure after channel change, aborting (%d)\n", ret);
+ 		goto end_scan;
+ 	}
++	rtnl_unlock();
+ 
+ 	if (scan_req_type == NL802154_SCAN_ACTIVE) {
+ 		ret = mac802154_transmit_beacon_req(local, sdata);
+@@ -271,7 +281,6 @@ void mac802154_scan_worker(struct work_struct *work)
+ 	return;
+ 
+ end_scan:
+-	rtnl_lock();
+ 	mac802154_scan_cleanup_locked(local, sdata, false);
+ 	rtnl_unlock();
+ 	netdev_put(sdata->dev, &dev_tracker);
 
-Thanks,
-Mark
+-- 
+2.34.1
+
 
