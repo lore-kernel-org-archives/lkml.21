@@ -1,101 +1,130 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.210.177
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797275074;
-	b=jda5nCQ4prqD/3qvl7s97QrKki+suo+M2NF3CFPonv7oRGq5+NGCw5hyBHNrDR6uxgTR
-	 fndsYxPo/FQZ7A0O0w3EsuOfe80GdQ9lx1uKNQVuum23ktZJBCrUpI8A7QirhJ5zrJMDR
-	 39mzfLT/372TH/Wuu3wZH/UlM6A78KJ6ZOEtEgZQXAfsyMWCUOSWCl8MYjYkaw1JD6YTV
-	 rdXpqEdDqlZHtYdYlI/YHqfGq9+6Oyr5S4GsT4BevQFqtc8j5RL3F6PwVgk1DeiswWa8U
-	 D3XR3VGTgk5y/WK+MJlW2IqjQ/3X527zYVKvLRnxwj+Q4Aimmuyqe/AFA2N3e1lzUTg==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797275074;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=170.10.133.124
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1797275092;
+	b=Z3l+DgFnoJkgrz/kLqe5sSOjBupAqNWolKFL6kDLtqBdVxtTBBYaEyALBzxifwdWYhRv
+	 nn57xwxNJh0tS1Y/c8V368+V3LwKc+eV4nnE3dIhpzEixlf2Maxkvj/NJExD36FsTQ2gO
+	 L3Ks2zc5fUpvwVRrah0H6HtNAZw+whw/zwFTx1BtRCmBsRYwxKYozYGWaBOy7HTe7RLo7
+	 q5wMS5tApme0J0k1D8NJnYP0cVPJouH5uKe7GGvQBn82slxNuJF0ReoY8N+Tz5R4Vge4x
+	 rmDOKuT/NGMVnL+xNspje9Sx1CLb0znogBgahxu5I4MSHjU/aO2qKUcsJuMrImL7d5w==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797275092;
+	h=DMARC-Filter:DKIM-Signature:Received:X-MC-Unique:
+	 X-Mimecast-MFC-AGG-ID:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
-	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
-	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
-	bh=tFtiG3sBPze0tshvXNy6ufL59HZCRrgvqzgK3cnf5IY=;
-	b=u1Ytq0G3RbQBH0dAzMN5d+Js3oDJgVy7tWf25J4q5G9oTYXtsVtr3vzDB11h4LJXdL60
-	 JVnV1vjxX1L50mHfxEUXOxRSYBLn1+yo3Xdl3Q2P9v4K2uSYyDzeKhQeRYY8fud4LdIn0
-	 FxrQYkIBOPYhIJopHThQUkhTECVS8ENYI1S638usT0l4c6EEoxPMOhPraHllMSW5ViQi2
-	 rjeTxzvqOL+uNabhwpZfYqHJQ0fuifLjOEuS0IzST6JhHYAQBQoqGlGjnAMwJ2vucKZCe
-	 Fv4+mNhEk+cuGkXYCiwTaQuL3EG8o8bSs0aXavTfk9C+QVgTqv7SS2Fn9mvRqPpsZyQ==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b="E/mjHYV2";
-	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.210.177
-Received: from mail-pf1-f177.google.com (mail-pf1-f177.google.com [209.85.210.177])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 X-Received:Received:Message-ID:Subject:From:To:Cc:Date:In-Reply-To:
+	 References:Content-Type:Content-Transfer-Encoding:User-Agent:
+	 MIME-Version;
+	bh=zjWkeu5EvvlaTctRjHNVYiHsUz1TYCtAYyeK/M4ok2Y=;
+	b=wxvQDtI8KqTQLJUx0A+Joy2TL5qnS421bFx1eyT5HEd22cxxdoK+ChVsBQpPHFw042j0
+	 tjfEYW9iL4W+d5rjAPIidwcmWo0D4h/zbwHB7rPNNF2JK4nAFetryFVWXXHbyGsSdhrc8
+	 KjL8wRfbIGrUs5vd9tuw9k8OEvMQm/S5b0HqXXMN5GgpZEahq9xNHS+jADCKlItYnAZjQ
+	 YXx2Ebe4h9wjRl2uxHDRB+Tte5T8TZ6RU8iJbXP/iuDiB1D0JGpuSFFPFwjEhvRnspbS6
+	 zw3e03etGV8G2c1Z4FvI4iNxeTvrsxuYFeFTRV4Z6G+4G6GRZyPaIl20pAMT+bqqpFQ==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=redhat.com;
+	spf=pass smtp.mailfrom=redhat.com;
+	dkim=pass header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b="VdsgY/9R";
+	dkim=pass header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=google header.b=fkkSYzgN;
+	arc=none smtp.remote-ip=170.10.133.124
+Received: from us-smtp-delivery-124.mimecast.com (us-smtp-delivery-124.mimecast.com [170.10.133.124])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DE2BA606A31D
-	for <linux-kernel@vger.kernel.org>; Mon, 14 Dec 2026 19:04:33 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org DE2BA606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 69235606A321
+	for <linux-kernel@vger.kernel.org>; Mon, 14 Dec 2026 19:04:52 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 69235606A321
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=redhat.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=redhat.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=E/mjHYV2
-Received: by mail-pf1-f177.google.com with SMTP id d2e1a72fcca58-8e1cd45e26dso2267415b3a.0
-        for <linux-kernel@vger.kernel.org>; Mon, 14 Dec 2026 11:04:33 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1797275073; cv=none;
-        d=google.com; s=arc-20260327;
-        b=IvHDB8VUIJyf9f9MX0GmQF1KUAYoZnCKZAX9oQpqUyHudQuXBg/NJliG6Elc0M6ULp
-         kZo2Tt9AnyC5rrp+q5p6vNM8yOQyOXbiz7n542qQ1FqfzaHdqdYqs78sUtORwMdqkWne
-         Jlrldkdd3HmHlgZ2FYo70f9GT+eUvKgaEKPJUjj62upy5blomWRdJbRYiC84uYVfWM74
-         6gkUHH5QvgOaZ/C2Fau6Q0FNO2dbFscrpd49RyBsuRMiAjI+vpfQQV4m8M3vnrGifsF7
-         P9k1Y0hLzLc+yQmPms05LXD1TWHBCnVAc21ZmhiUIWnPWDFmIAZ6mBUQHOkPEtiWFzkJ
-         CHgQ==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=content-transfer-encoding:cc:to:subject:message-id:date:from
-         :in-reply-to:references:mime-version:dkim-signature;
-        bh=tFtiG3sBPze0tshvXNy6ufL59HZCRrgvqzgK3cnf5IY=;
-        fh=1h3zkoAJqTy2UFNhDOt6moC+wbfPGvZpCRknzHdvI3o=;
-        b=Xmbm9peOTmW1Wt0TRAxNS6KM7BsXr4tiAH15LsT/4YrMwRq8hq6IUcwGWZhDiAJasf
-         GL8s7VZpZY3BsZkFpUaSVKiSgIcWyvuic6A4VubIkvvO/2SrTKXz2OEAQq+7Qp9t7ysM
-         1cdwlzl0QycVRe9/0NBoiV8oZrzHCfLx6qUFsXw1R8DhzjjK6ziHIu5bbA4cUPKYiLWq
-         BffgiQ5s3b3pqecrK3mMFhof6zjxrBDthlPF3vs2WBhHATMtMUfuRjNfBWb3Vwoz1h4t
-         qs3MgLJ6ZGs2+jmkS1hj4jEi6+8oiDuMMMwKkA0QwrWDm5X4hGAF/gyfeH/W1ne0p3Qg
-         F3VA==;
-        darn=vger.kernel.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
+	dkim=pass (1024-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=VdsgY/9R;
+	dkim=pass (2048-bit key, unprotected) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=google header.b=fkkSYzgN
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=redhat.com;
+	s=mimecast20190719; t=1797275091;
+	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
+	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
+	 content-transfer-encoding:content-transfer-encoding:
+	 in-reply-to:in-reply-to:references:references;
+	bh=zjWkeu5EvvlaTctRjHNVYiHsUz1TYCtAYyeK/M4ok2Y=;
+	b=VdsgY/9Rs+zj++zIKd7RUL+ABpCwKZNfPfD9OEuwLOH7nrnwDrGWkIqLpT4JvhvbD9PLQz
+	34Dc8WZp4tqagf5iOZgKh3dNnIGfybpl5XXzQOYD6Xmm63zt4gVGcnj2H1A/QkurfsydZM
+	1rhYVrGbyagH6SSxCis93PSu0dBxxAM=
+Received: from mail-dy1-f200.google.com (mail-dy1-f200.google.com
+ [74.125.82.200]) by relay.mimecast.com with ESMTP with STARTTLS
+ (version=TLSv1.3, cipher=TLS_AES_256_GCM_SHA384) id
+ us-mta-356-rIlR417BPjSSxw2pHPB6mA-1; Mon, 14 Dec 2026 19:04:48 +0000
+X-MC-Unique: rIlR417BPjSSxw2pHPB6mA-1
+X-Mimecast-MFC-AGG-ID: rIlR417BPjSSxw2pHPB6mA_1797275087
+Received: by mail-dy1-f200.google.com with SMTP id 5a478bee46e88-386a65fca25so5305649eec.0
+        for <linux-kernel@vger.kernel.org>; Mon, 14 Dec 2026 11:04:47 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797275073; x=1797879873; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=tFtiG3sBPze0tshvXNy6ufL59HZCRrgvqzgK3cnf5IY=;
-        b=E/mjHYV2lS2kYFxHqILHpSiGAdhLipfMLed7jdh+fENVVCmf3qoJ9VMjkc6YEzQBJd
-         5OKpIRGkhUQSjWrE5RhgzO4veqk2ZgeLd1aWEcDW3M/opoEhtQw/qflD/je6m9KbjFy9
-         2GqgEjjFZgqxHthKXMCBtiuSY1ncCBSd+9NPTbOv+Fd+S/+0i8G3v2REluUnzcQrQnat
-         cFsYQTJia86Vu+6pqOYnhwtHHZQaaSiOTErWWP2nZjRkWOE/vPq0yaeGabFfcipuYaqe
-         KeDTpAJuvfWA9wCVVLjVtXmSdVYS2AQTyVZx5ZBPfsdSutpg+tHlo09j8KThpLBO9qhl
-         9dQQ==
+        d=redhat.com; s=google; t=1797275087; x=1797879887; darn=vger.kernel.org;
+        h=mime-version:user-agent:content-transfer-encoding:content-type
+         :references:in-reply-to:date:cc:to:from:subject:message-id:from:to
+         :cc:subject:date:message-id:reply-to:content-type;
+        bh=zjWkeu5EvvlaTctRjHNVYiHsUz1TYCtAYyeK/M4ok2Y=;
+        b=fkkSYzgNj38XA7XeNLBtQlTfrsqjTsSHijuMfAKATjFDnYtnK0wBWheupbpw6qczfG
+         OAS0IvXhr4fH10pPyUwzXfaagyU+XyElDQfsR+bT3KhHgCF5vAfI45sA+JgsqWwaO3Eo
+         zM0a11NE7pc8pxEqFwhBqydlg+NdUq2uo4C0mLro39GnzNDvSugmJ4Pj2pJ/p9koLr41
+         r1cjgJycZ+uO+SVLIA7jjZCTa8BRjhKSb8vPQ1PINvbvn0B4TiZa5DdeP3Mm/VoOQ0Jk
+         T1/HGAW04Jz8sMXjIsgjlDnZsBPejwMUZNkE+dMslisDt/MBXkgixQzmVNShSlC0QCPZ
+         2ciQ==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797275073; x=1797879873;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:x-gm-gg
+        d=1e100.net; s=20260707; t=1797275087; x=1797879887;
+        h=mime-version:user-agent:content-transfer-encoding:content-type
+         :references:in-reply-to:date:cc:to:from:subject:message-id:x-gm-gg
          :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=tFtiG3sBPze0tshvXNy6ufL59HZCRrgvqzgK3cnf5IY=;
-        b=woeVfNEGforDy1M6GBiXQbm7ABCCKmoPs2QJC9DZkxogFxxYirHzX4jSIQPeWkz9RV
-         R6RoyMtTW8WY3nDjoNdmVF50CVU8Mw4JVt7zEt0XgKoAKKTa3nGAGdfhjH78/yz3hdei
-         v8b19756e+6b9CO93o7EWj8tVNfbD7AyM7KCUavrV4uBDJptNK1LkCfGc0BVCFFFtmIY
-         wiOan2dm6C1aHn5x7zvnzZEvkb2T/g+jzKjh6tDYutZTAr97eIjDFB4nKo5XQrWVSUyd
-         OpBDBUyIhRNHJNuH1vbWjIjcmEkDbKmF728CHCysTawXuoFssmP0Dacy+FX0zHOuhB4n
-         wNKQ==
-X-Forwarded-Encrypted: i=1; AL+hErEV9S4RuizIDTBN+oQtGQH8rApgxcHQ7Fl0+1f8B0YHGu6no22p+A9ko/89fkIqdrooUrt//therCOPOWE=@vger.kernel.org
-X-Gm-Message-State: AB4q+uEsGgrXdqW4mtErrG0NVNzX+o7IYjqos6uYikZ7SwD1vo8lCmdd
-	JSUXoqKFZfYibgtwEntbjTJ3Rdmhv6X/+rO/JeEo1/h13dw4GA642to68nN2KuxeGYFljZmmD5L
-	zDgJSWFA/w+Yp2ynxxig3dMNen6LKtnwB9Hn2NowTxY35
-X-Gm-Gg: AZFdTZdMgkElETZqwaLXTHDz1GG+uFx4wXKq91IEt1FeL0mr/cImhGh3bA5AXJ9MDf8
-	ViFq//k6Giug/cJyk1uryB7Q62bob3u+ifeeZjf4+wJxt6t2iGXEI9lMKzgRKuCnbXXxVCBM04J
-	/ykDM4WYNFQKtfsGJ/t/sHzTWenmRJmWGuFujH1447vDtIZIYkV3KXB6yd6OIcNNcxvs/uJZ9xO
-	8cHf4qlFUSiRTW+dDJRNNooknPu8f1Rzjz0FdDNpOZmqR0O7VuvrX9VTe9Jpk/7pryIh0UsTVRC
-	HQtIe24z30aQQlegYfBs570F9C8+4rPQ5QXfAn0vMaqfa6S7iGpxhM0n0ifgMQc7zTvvBEl7r1/
-	X3mZoUxMjn2zsKIegcS4je9DOT0mlgeDVIOIPw82Fyjt5XqUKMvEOta1bf0/G7BFr+cPXBgT0V1
-	ahsilx/DivWVC4Os8=
-X-Received: by 2002:a05:6a00:4f91:b0:892:e080:4edb with SMTP id
- d2e1a72fcca58-8e9eaac264dmr5154988b3a.60.1797275072885; Mon, 14 Dec 2026
- 11:04:32 -0800 (PST)
+        bh=zjWkeu5EvvlaTctRjHNVYiHsUz1TYCtAYyeK/M4ok2Y=;
+        b=cpsCILho9XkMktFH5X3I2RRQ0hz654BEaJpMyNFVZTVjngBsNQVgGpKyt73+FBK02b
+         Qzi3j3ToOKf9wWuuuIe39mTRdFy+WUi+nDLJx7Y7FcZ1cJy2BRsZ2Fx8OWWUd0KKOrUH
+         T0PlmSNe6GtkQsg/uMrEUTVqj/CEQXglmLe8KxhlOcM/TzqIlHlduY7GpjUPe6YhA8QU
+         4mSYM41bwcRWYU9vsL2byn2/LEOVlM4PSnn7NP72xRusqBsgNqz4X4t/GCb2lo2QHKUa
+         jXvUU0j2WPVhsvcVMMe9l0yPfLBDgdXuA62H9yYzQ+mrP5KUuzMbMSEWggxvdDqprmbl
+         8a3Q==
+X-Forwarded-Encrypted: i=1; AL+hErEEWTHnQ9YAUPf9BH8hc3mfWLL6d2w9iwKTO/28iiucyDNi78WZ9WrAXfobie9VBTgEQcpECtEP6BedVNA=@vger.kernel.org
+X-Gm-Message-State: APuU4Z/q9XfSu4Pz/b/TeqMJK22P+IkJHF+Rk/T0QGDLveHJTGRK8a0S
+	KKP/l/Bd4twD4D9XR6Mvdgbo1eA+OXc/PpE2FkdEilRA6MsDAmRGQ9EUKFH9Cnm3ZKUgO0S4eoP
+	LIEK+3EB0NQhnhxqCt7tsIGcArLATVJBYRLb8hr6lZMSVperCcgkHA0GzOh3ZCsyRCw==
+X-Gm-Gg: AZFdTZeXwgwUQ3rL8q09G8Wi4x14+SWFr3uLzd/xqsgFoYqkQS9iutfVMvE/rFRgrw9
+	dlPZ+Y0+fzO4HJdlzNZzmvXZB+16w6aQwvj0GBRSqXSG8I36qAzhftOflVxYCC1p7w+hxfYLY6K
+	6oYy0CulRsxweKmC++ZXdr4TOSNKNTQ8ubwme8vtmmDJiHtP9wEd/jxRutLKr/IW9A+E3HN73hV
+	xYeLf01a0Zqs8pg//aHlbhG18V1dZXluBXSPWabduvXdAZsSwAhqgCwH4aAT4yX1o3pMeJlFRfy
+	l29fpMURjkqUKWsmZ2fdmQ6zHL26n9QZBHXQO1k7N2Uhrj1m2lXaM6vAEGMxEQs3bPAkLUuaXPA
+	IBzBQcm6JrY11ejLHjFv7HnXdtlzdA8pyXHssqfduP0ph911ISVzraQ6y2l+Ky//KoeJCfxsIIY
+	MgTMA7WUV+BMPlkw/WOm99x7JX6ygq46ERvIE+8jwBVlwIf25UuoI85V07/5k4SNkpDMXa+KIbf
+	4Nj4S6qew==
+X-Received: by 2002:a05:7300:6da8:b0:386:b26b:d67a with SMTP id 5a478bee46e88-389fc90ad5dmr7520043eec.12.1797275086491;
+        Mon, 14 Dec 2026 11:04:46 -0800 (PST)
+X-Received: by 2002:a05:7300:6da8:b0:386:b26b:d67a with SMTP id 5a478bee46e88-389fc90ad5dmr7520008eec.12.1797275085742;
+        Mon, 14 Dec 2026 11:04:45 -0800 (PST)
+Received: from loberman-thinkpadp16gen3.rmtusma.csb ([2600:6c65:2440:d8c:aa2b:ddff:fe88:da74])
+        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-389f76d76efsm30280495eec.17.2026.12.14.11.04.42
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Mon, 14 Dec 2026 11:04:45 -0800 (PST)
+Message-ID: <691caaea93878178f90805465a34c10e5f0d9538.camel@redhat.com>
+Subject: Re: [PATCH v4] iommu/vt-d: Disable superpages on Haswell when
+ integrated graphics is enabled
+From: Laurence Oberman <loberman@redhat.com>
+To: =?UTF-8?Q?=C5=81ukasz?= Sobala <lsobala1@gmail.com>, Tobias Laas
+	 <tobias.laas@posteo.de>, Baolu Lu <baolu.lu@linux.dev>
+Cc: linux-block@vger.kernel.org, linux-ide@vger.kernel.org, 
+	iommu@lists.linux.dev, linux-kernel@vger.kernel.org, 
+	sashiko-reviews@lists.linux.dev, Johnathan Chan
+ <johnathanc@novasilicon.dev>,  =?UTF-8?Q?=C5=A0imon_Posp=C3=ADchal?=	
+ <70sp@protonmail.com>, Thorsten Leemhuis <regressions@leemhuis.info>, Bart
+ Van Assche <bvanassche@acm.org>, Lu Baolu <baolu.lu@linux.intel.com>, Jason
+ Gunthorpe <jgg@ziepe.ca>,  Joerg Roedel <joro@8bytes.org>, Damien Le Moal
+ <dlemoal@kernel.org>, Jens Axboe <axboe@kernel.dk>, David Woodhouse
+ <dwmw2@infradead.org>, Will Deacon <will@kernel.org>, Niklas Cassel
+ <cassel@kernel.org>,  Aigeus <info@aigeus.net>, regressions@lists.linux.dev
+Date: Mon, 14 Dec 2026 14:04:41 -0500
+In-Reply-To: <CAMmVqTFKC57F0bqvw8G6WmPAyU6m0j_MV3qgFV86XnWMB6MFtg@mail.gmail.com>
+References: <52E424E0-407D-40B8-BEB7-B1EBBF504C55@posteo.de>
+	 <20261211230317.809355-1-lsobala1@gmail.com>
+	 <CAMmVqTFKC57F0bqvw8G6WmPAyU6m0j_MV3qgFV86XnWMB6MFtg@mail.gmail.com>
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
+User-Agent: Evolution 3.60.2 (3.60.2-3.fc44) 
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -105,90 +134,82 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <20261211073611.3162162-1-ridong.chen@linux.dev>
-In-Reply-To: <20261211073611.3162162-1-ridong.chen@linux.dev>
-From: Kairui Song <ryncsn@gmail.com>
-Date: Tue, 15 Dec 2026 03:03:55 +0800
-X-Gm-Features: Aa3M54oL8v4kKITOVEUECDuCAKWSK8C92U2Uwv6rtw8OliucO4NKPVc7eNBEP-g
-Message-ID: <CAMgjq7CDbiFoVxCmrg0ek1Gf5yh9z=-+XCZYPRLb-uAcFg0-hQ@mail.gmail.com>
-Subject: Re: [PATCH] mm/mglru: account refaults regardless of the evicting memcg
-To: Ridong Chen <ridong.chen@linux.dev>
-Cc: Andrew Morton <akpm@linux-foundation.org>, Johannes Weiner <hannes@cmpxchg.org>, 
-	Barry Song <baohua@kernel.org>, Michal Hocko <mhocko@kernel.org>, 
-	David Hildenbrand <david@kernel.org>, Lorenzo Stoakes <ljs@kernel.org>, Shakeel Butt <shakeel.butt@linux.dev>, 
-	Qi Zheng <qi.zheng@linux.dev>, Axel Rasmussen <axelrasmussen@google.com>, 
-	Yuanchu Xie <yuanchu@google.com>, Wei Xu <weixugc@google.com>, 
-	Baoquan He <baoquan.he@linux.dev>, Baolin Wang <baolin.wang@linux.alibaba.com>, 
-	Yu Zhao <yuzhao@google.com>, Kalesh Singh <kaleshsingh@google.com>, 
-	Suren Baghdasaryan <surenb@google.com>, Charan Teja Kalla <quic_charante@quicinc.com>, linux-mm@kvack.org, 
-	linux-kernel@vger.kernel.org, Ridong Chen <chenridong@xiaomi.com>
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
 
-On Fri, Dec 11, 2026 at 3:36=E2=80=AFPM Ridong Chen <ridong.chen@linux.dev>=
- wrote:
->
-> From: Ridong Chen <chenridong@xiaomi.com>
->
-> lru_gen_refault() only counts WORKINGSET_REFAULT when the lruvec
-> decoded from the shadow entry matches the lruvec of the refaulting
-> folio.  When a folio is evicted from one memcg and faulted back in from
-> another, the refault is dropped from the statistics entirely.  This
-> happens whenever file pages are shared between memcgs, and also when
-> the evicting memcg has been removed in the meantime: its private ID is
-> gone, so the shadow resolves to the root lruvec.
->
-> The classic LRU accounts the refault to the memcg that owns the folio
-> now and only uses the shadow's memcg for the activation decision.
-> Reading a 200M file in memcg A, reclaiming it, then reading it again
-> from a sibling memcg B gives:
->
->                               workingset_refault_file
->                            classic   MGLRU   MGLRU, patched
->   A kept                    +48648      +0          +48643
->   A removed                 +48648      +0          +48643
->   read back in A            +48648  +48643          +48643
->
-> Userspace that watches refaults to detect thrashing, such as Android's
-> LMKD, does not see these refaults.
->
-> Account the refault to the folio's lruvec before looking at the shadow,
-> like workingset_refault() does.  The per-tier refault stats and the
-> workingset handling still require the lruvec the folio was evicted
-> from, since they feed that lruvec's PID controller together with its
-> eviction stats.
->
-> Fixes: 3af0191a594d ("Multi-gen LRU: fix workingset accounting")
-> Signed-off-by: Ridong Chen <chenridong@xiaomi.com>
-> ---
->  mm/workingset.c | 4 ++--
->  1 file changed, 2 insertions(+), 2 deletions(-)
->
-> diff --git a/mm/workingset.c b/mm/workingset.c
-> index 1504f91cdca5..475b390977f2 100644
-> --- a/mm/workingset.c
-> +++ b/mm/workingset.c
-> @@ -302,12 +302,12 @@ static void lru_gen_refault(struct folio *folio, vo=
-id *shadow)
->
->         rcu_read_lock();
->
-> +       mod_lruvec_state(folio_lruvec(folio), WORKINGSET_REFAULT_BASE + t=
-ype, delta);
-> +
->         recent =3D lru_gen_test_recent(shadow, &lruvec, &token, &workings=
-et, type);
->         if (lruvec !=3D folio_lruvec(folio))
->                 goto unlock;
->
-> -       mod_lruvec_state(lruvec, WORKINGSET_REFAULT_BASE + type, delta);
-> -
->         if (!recent)
->                 goto unlock;
->
-> --
-> 2.34.1
+On Mon, 2026-12-14 at 19:20 +0100, =C5=81ukasz Sobala wrote:
+> Subject: Re: [PATCH v4] iommu/vt-d: Disable superpages on Haswell
+> when
+> integrated graphics is enabled
+>=20
+> Hi Tobias, Baolu,
+>=20
+> (This refers to Baolu's suggestion:
+> https://lore.kernel.org/all/c42933be-35b5-4621-9981-a32dcb544230@linux.in=
+tel.com/
+> )
+>=20
+> Since the early return is being reworked for v5, one more case could
+> go into it. Some Haswell CPUs have integrated graphics but VT-d fused
+> off (e.g. i7-4700MQ). There the quirk has no effect, but as far as I
+> can
+> tell it would still log "Disabling IOMMU superpages". The same goes
+> for intel_iommu=3Doff.
+>=20
+> iommu_detected is set before PCI enumeration, and only if there is a
+> DMAR table and remapping is enabled, so this might do:
+>=20
+> if (!iommu_detected || !intel_iommu_superpage)
+> return;
+>=20
+> This is from reading the code (with help from an AI assistant,
+> Claude); I haven't tested it on such a machine yet (but I can).
+> It is only cosmetic, so feel free to skip it.
+>=20
+> Best,
+> =C5=81ukasz
+>=20
+> On Sat, 12 Dec 2026 at 00:03, =C5=81ukasz Sobala <lsobala1@gmail.com>
+> wrote:
+> >=20
+> > On Thu, 10 Dec 2026 08:00:14 +0000, Tobias Laas wrote:
+> > > Since booting with intel_iommu=3Don,sp_off avoids the problem,
+> > > disable
+> > > superpages early during boot with a PCI class fixup when a
+> > > Haswell
+> > > integrated graphics device is present
+> >=20
+> > Tested on a Lenovo G50-80 (Core i3-4030U, Haswell-ULT GT2
+> > 8086:0a16,
+> > Intel 8 Series AHCI 8086:9c03, Crucial MX500 SSD) with v7.4-rc6
+> > plus
+> > this patch, booted without sp_off. This is the AHCI case I reported
+> > in
+> > https://lore.kernel.org/all/CAMmVqTEg=3DiT5-MqKZpr3iKepk3RZH2qAUQJjB6ih=
+buFLbxAJBQ@mail.gmail.com/
+> >=20
+> > The quirk triggers ("pci 0000:00:02.0: DMAR: Disabling IOMMU
+> > superpages"). There were no DMAR faults or ATA errors using the fio
+> > reproducer (30 s, 12 GiB read at 411 MiB/s, err=3D0) or with a 4 GB
+> > write in 4 MiB blocks (dd bs=3D4M conv=3Dfsync). Before, large writes
+> > on
+> > this machine caused fault reason 0x0c on 00:1f.2, ATA link resets
+> > and
+> > ext4 corruption.
+> >=20
+> > Tested-by: =C5=81ukasz Sobala <lsobala1@gmail.com>
+> >=20
+> > Best,
+> > =C5=81ukasz
 
-Looks good, thanks!
+Hi =C5=81ukasz, Tobias,
 
-Acked-by: Kairui Song <kasong@tencent.com>
++1 to the iommu_detected check. On distributions that ship with VT-d
+off by default (CONFIG_INTEL_IOMMU_DEFAULT_ON=3Dn, e.g. RHEL), the
+message would otherwise be logged on every Haswell system with the
+iGPU enabled even though the IOMMU is not in use, which could be
+misleading when triaging unrelated issues. From detect_intel_iommu(),
+iommu_detected is only set when dmar_required() is true, so the check
+covers the default-off, intel_iommu=3Doff and fused-off cases.
+
+Regards,
+Laurence
+
