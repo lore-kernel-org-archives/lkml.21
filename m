@@ -1,121 +1,113 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=205.220.168.131
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797253287;
-	b=Fr3sU8QS7qvGacjrOzSaAftfZi6zqcc/gUiq8oKxEdvFeaxkzI6qxwi+r3WsHfVIuKK+
-	 s7cTNfFbm4uS9xpnmlUGOb1RG2bce29K4Ci2DRI66e/sigiq3YDF36r1z521JVJJ2tSdq
-	 3Y4ihAiiu7edd+JSxMiDzAPY0IZpPdj58gYj2v9oZUzxH6sTHWR62vh22wGO0KERpLaNZ
-	 pLxa0TukbyFJVAaD1rMmbAJemQ3p9AdMslhKm6urK9/Cw6s1aGTttRCL1ZdVOt2QD5EQX
-	 Ri+QonhrnxBOF39DMM/GBCFjZHaa70KFHYaT63ADg7D4xmAmmB3BhUSuohE03Bcp5/A==
+	t=1797253324;
+	b=sEdNC8FolaWp0kDMQ8beAll6EjMn1MQoiHer1Aj2e7MurAN+Jxkk911IrdieETWM65lM
+	 letZuE5V8EfiAwcD7etyx4JRtfArVc5W3ZNv778EFUQYWBT4MQHOsLz/6G9NyHfnQ2dZU
+	 qbXOxJ4tcxyR1FYzeHhvwMSAmtMTHmnyJUu8XYdNsR4xahYHNsS2HK40ryUNH0ozmJKcQ
+	 6wM0LKufpSTo1HmyWf6Lv+2Z6CxglGqHMWoYsSvbVJOXx3ysVdxfkhXfSO22gDDPCY8OU
+	 UxQy0GVfFXQ02nezd9dc1rK/FL3v6J5b9CPwtvwBbENlNUwkzVc5Q4lfCDB7b6WSAig==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797253287;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797253324;
 	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:
 	 DKIM-Signature:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:X-Received:Received:Date:From:
-	 To:Cc:Subject:Message-ID:References:MIME-Version:Content-Type:
-	 Content-Disposition:In-Reply-To:X-Proofpoint-Spam-Details-Enc:
-	 X-Proofpoint-GUID:X-Proofpoint-ORIG-GUID:X-Authority-Analysis:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:X-Received:Received:Message-ID:
+	 Date:MIME-Version:User-Agent:Subject:To:Cc:References:
+	 Content-Language:From:In-Reply-To:Content-Type:
+	 Content-Transfer-Encoding:X-Authority-Analysis:X-Proofpoint-GUID:
+	 X-Proofpoint-Spam-Details-Enc:X-Proofpoint-ORIG-GUID:
 	 X-Proofpoint-Spam-Info:X-Proofpoint-Virus-Version:
 	 X-Proofpoint-Spam-Details;
-	bh=XTAJHy/O2WZ97w2OfqZ8YHH4sWvI+us5zvNDKe5p58k=;
-	b=mG1r6UltEB1Z1JWOD8rVq9WcppIsqOpox62XiSIoq9ZKV2B5SWCqXnFCrYeqhesKGJvc
-	 AIZCXLRwxl0iqFhstB6xrd8pOFXOnHxhRlcR305WsjWXOxms+FS/GCWfI2/T3c6F5A5/x
-	 ecj6JBPL3ZRoxMboHFkEC/dlTY8ZpAk4XuH1nSo17w4adJI/RtckD/88vsIMXLIUpQmr+
-	 zVuQL2JXoLAgbltX319voLursb4MQ132MEYpnsQlHWlw5lsrhLw+YYxzLXGzO25yIkG23
-	 Q9RscvhHCwbcoPzv6BzOJ2hl/IfZQLK1XXwBBCeqO5k8koXKfa0dOxYTQciP1b7MaDw==
+	bh=u/1lSZM5eAhK0VSqt8bexWz7hJuk76HAJibJ6ZUWNaw=;
+	b=Hbhdd+bn5ewFj94ItwKzCQ33olG+FNEV/5WOnN1slkiYN3ud8bg5sZ4NB6vY/4+GxlzT
+	 Y63d4YYTgW1xse8M5ELpyW4OUS1YrtzvLy9n2mvMTIlNXNHFPBTU9oY06WiTShg9JaQlS
+	 cyXjnGeOK0xTaEp7rA4c1aiBXl3pTh1aBqoOOjnfBOkYuR1s4zhhp9Q1LAGITfZvGGUrY
+	 gF2fy90GrlW7GBorvSR5vqfwMB7MnkznBHOR4nleqI2x4Ss2N7AcK7CCmBV8lUOrtf0wC
+	 AeZyuA7wf2Wv/HRkQn+lvRfplwcobPuD61YEgRH6knLoOGw+mKlDxd+khi18znXlpgw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=oss.qualcomm.com;
 	spf=pass smtp.mailfrom=oss.qualcomm.com;
-	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=n03gkNM9;
-	dkim=pass header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b="Ck0wwUh/";
+	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=cBFMs1Om;
+	dkim=pass header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=kVqrt1cF;
 	arc=none smtp.remote-ip=205.220.168.131
 Received: from mx0a-0031df01.pphosted.com (mx0a-0031df01.pphosted.com [205.220.168.131])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E3E01606A31D
-	for <linux-kernel@vger.kernel.org>; Mon, 14 Dec 2026 13:01:26 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E3E01606A31D
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1FEFC606A329
+	for <linux-kernel@vger.kernel.org>; Mon, 14 Dec 2026 13:02:03 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 1FEFC606A329
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.qualcomm.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oss.qualcomm.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=n03gkNM9;
-	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=Ck0wwUh/
-Received: from pps.filterd (m0279863.ppops.net [127.0.0.1])
-	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BEBHE7F1078980
-	for <linux-kernel@vger.kernel.org>; Mon, 14 Dec 2026 13:01:26 GMT
+	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=cBFMs1Om;
+	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=kVqrt1cF
+Received: from pps.filterd (m0279864.ppops.net [127.0.0.1])
+	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BEBHLk83307680
+	for <linux-kernel@vger.kernel.org>; Mon, 14 Dec 2026 13:02:03 GMT
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
-	cc:content-type:date:from:in-reply-to:message-id:mime-version
-	:references:subject:to; s=qcppdkim1; bh=XTAJHy/O2WZ97w2OfqZ8YHH4
-	sWvI+us5zvNDKe5p58k=; b=n03gkNM9jJ+RN2MxJQguVed1o5tEKwJws0vXFAo/
-	+A+2yBHaWgOMc7ppqLAy7jSD6yG5P7vfdXcnhC+mRqRV/fG51yf1Q4AumWldzW9j
-	/WN/AhT++ZAdSMoU9igWivcQ9Rp4fw9mgwcGQcyGJPPLsTWDo1h5scttLQOXCHj1
-	xrhekGLL64gaL0Yet5UQe8dHNWQyMOHdy7Tqmiltpu/jcsEMZtRLwXuaLWkW65yA
-	uCLEKwXX4EMxsDryk9Y/j02zcF7clJHUT4vMUbkkbEkMqM20B3jpD/1lMpdUZ6dp
-	xvCh0a74gBJSDuPL9+lWF6EONyl8HpXUtH6bn1L7LG4+ug==
-Received: from mail-ua1-f71.google.com (mail-ua1-f71.google.com [209.85.222.71])
-	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jjf8grcqc-1
+	cc:content-transfer-encoding:content-type:date:from:in-reply-to
+	:message-id:mime-version:references:subject:to; s=qcppdkim1; bh=
+	u/1lSZM5eAhK0VSqt8bexWz7hJuk76HAJibJ6ZUWNaw=; b=cBFMs1Om/eyhyXYs
+	ZmsAWotPEUT9ARxjmAn4Wp0Q4R9AKrDm7VpkeRRHEwxNAaFTRB2Ex2sr/4XUQhcL
+	L9/OdAL4jU6rd1XebcAnnEgmTCbRkAexI8nruqLZZ1mnpgeJ7ZU+/hCJaP1QxHIe
+	JfWwkUhKxnawJV0GqdYwzoVHqqQx8wJYJrLAoIKj77DiO2/NHgTrItGCTMBzwF4P
+	xFw++RCCrNF0/nFmrX7kOR7VFIsLOpyh75jlPjDYKjJs5APEa7m4Iw3eAbIhBvot
+	jZbNrgcLOVXHl6NGcTtmw5vEA1OEhNBYxAFV4mf8TNUx0IQJ3AdTqUsUzSsQSst5
+	7q4nYw==
+Received: from mail-pg1-f197.google.com (mail-pg1-f197.google.com [209.85.215.197])
+	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jjdd98vub-1
 	(version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
-	for <linux-kernel@vger.kernel.org>; Mon, 14 Dec 2026 13:01:26 +0000 (GMT)
-Received: by mail-ua1-f71.google.com with SMTP id a1e0cc1a2514c-99e0b2d9ba4so3058256241.0
-        for <linux-kernel@vger.kernel.org>; Mon, 14 Dec 2026 05:01:26 -0800 (PST)
+	for <linux-kernel@vger.kernel.org>; Mon, 14 Dec 2026 13:02:03 +0000 (GMT)
+Received: by mail-pg1-f197.google.com with SMTP id 41be03b00d2f7-cdd97f89731so1568035a12.1
+        for <linux-kernel@vger.kernel.org>; Mon, 14 Dec 2026 05:02:03 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=oss.qualcomm.com; s=google; t=1797253285; x=1797858085; darn=vger.kernel.org;
-        h=in-reply-to:content-disposition:content-type:mime-version
-         :references:message-id:subject:cc:to:from:date:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=XTAJHy/O2WZ97w2OfqZ8YHH4sWvI+us5zvNDKe5p58k=;
-        b=Ck0wwUh/DbmtaO90bU4SQbmhCi5cSNSIszRYnrR6wZbduK7O0+S8yDkPyCKmqAidA0
-         7ifdDH/eUjPq/ARrkEJPj0/y8k6JlyvlnGDSVt/oUDZcgx37BFRuAvngtn1VEFT+gDMo
-         paFiWEXyDOG3uo/XwOcMijbZjTX9HDxHta6lhQPjuqdRp19uxHhwzWQlUe7OOXgMpdLf
-         4bHQ4uRs+ixD4PLvS0rGwZfP6cDGlo0YeFvvzOYlNquFIi0ylMqdBVCTeaOeC78z8sR5
-         tqSn3qAKrUnR7Plv6F35OUltUIZ0Tj5dS3RU+jaZHOuarEPOxxVph4Ks7dShK9XUj5V/
-         ZVCA==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797253285; x=1797858085;
-        h=in-reply-to:content-disposition:content-type:mime-version
-         :references:message-id:subject:cc:to:from:date:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+        d=oss.qualcomm.com; s=google; t=1797253323; x=1797858123; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:in-reply-to:from
+         :content-language:references:cc:to:subject:user-agent:mime-version
+         :date:message-id:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=XTAJHy/O2WZ97w2OfqZ8YHH4sWvI+us5zvNDKe5p58k=;
-        b=uaBMftoDBlX+QEs9FMHM3/q3+wsNu9dz9NLUQqlxDZSpdeW7caqFDAzObX33PiZHvc
-         4/hGhm3w+w9uwrVpYKPyikrpOWo/rMTsu8DbUznmNfsmEUsTs8ygMiEES1WQH9FuHxDe
-         +WAIhoqRWwVdHsC+/UPkXgLfZKuBy+GNIG2bbjlqnsd1O1VqRNFFDsBGVGmdn6jFKuYU
-         PqAbSbtTPSsdcokSzJEVxNkXuFC97IoJGctrUUTIzQyD4TL+bFEW7fFTluvZV1XwHM1P
-         gTX3f47EiY0IMI2aeAl3z2oL0B3gGQnn+rsZXMvYhbzcN92kCtxpc5hy/TRmtwQrbIJM
-         OGkg==
-X-Forwarded-Encrypted: i=1; AL+hErF7cLFd9Ia/8afj9aWRM/+yyg1DMw0r5VO8CCBbcoMdgEQVgmAh13pNwodm4eIUqfQ93PqFBucU/QG8F2A=@vger.kernel.org
-X-Gm-Message-State: AB4q+uHo81+aFgMfGmHvu0ryuLWI+uD3dkzSS0a6DvowAvbUsP+fCJ7J
-	cgsd6+yvvjsSmdDeCEOYXTuMaX6UWHuKqy+cZSmnEwzk28Zbm1oj1MBu/DbpCIIqGJEKf7UxSej
-	cxviA1MLKVoCLhNkFiiWq6hy687dTFNneBJy5dWqZhxSLnaZ+RgKaIWyhkSYIP1PpZs4=
-X-Gm-Gg: AZFdTZcrzNaMnRB3qPF4w2KeGKhgJK6QcgmPNn/5r6EgsBEdPes6U6zcgGno/SMOQsK
-	rd9HIxS1wY8i8xFkKj/YcRtn3B1VXM2V8aQW4OCfPtHD5Y4lFug3HUXfR38nKJwSpSPtXIHw9JZ
-	TiivuZRAzrhVeAJTbGcMiO8HghaWGT0FPlZtgCQrTlORZN6XYksqwRqmyB7L7f6didL+KRyEF+A
-	uQWMXtWweOf/bbXhYnp5POmmL5XABKC3CWMcX/abXwV/qCm6pQRnN9qax4gOHNLP3q9APhxyJJX
-	2287C7v9wABvCQTwSiTCJSsB6AmoFRlgB9fCj0nTUJOhK4RqtlwiLpR8QPMtecH299vIBJByK/A
-	YC+pylzbNxuFctkrspn2BmTlMl6S6vORpnpdofkDSE036+X6pf2UGflI6G15r5dUYPAGw25lW
-X-Received: by 2002:a05:6102:6c7:b0:7cc:226a:f977 with SMTP id ada2fe7eead31-7db8e1b9cd6mr3280311137.36.1797253285104;
-        Mon, 14 Dec 2026 05:01:25 -0800 (PST)
-X-Received: by 2002:a05:6102:6c7:b0:7cc:226a:f977 with SMTP id ada2fe7eead31-7db8e1b9cd6mr3280236137.36.1797253284539;
-        Mon, 14 Dec 2026 05:01:24 -0800 (PST)
-Received: from oss.qualcomm.com ([82.77.161.26])
-        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bc2a4a86fcsm260469425e9.10.2026.12.14.05.01.22
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Mon, 14 Dec 2026 05:01:23 -0800 (PST)
-Date: Mon, 14 Dec 2026 15:01:21 +0200
-From: Abel Vesa <abel.vesa@oss.qualcomm.com>
-To: Yuanjie Yang <yuanjie.yang@oss.qualcomm.com>
-Cc: dianders@chromium.org, neil.armstrong@linaro.org, jesszhan0024@gmail.com,
-        maarten.lankhorst@linux.intel.com, mripard@kernel.org,
-        tzimmermann@suse.de, airlied@gmail.com, simona@ffwll.ch,
-        andersson@kernel.org, konradybcio@kernel.org, abelvesa@kernel.org,
-        robh@kernel.org, krzk+dt@kernel.org, conor+dt@kernel.org,
-        dri-devel@lists.freedesktop.org, linux-arm-msm@vger.kernel.org,
-        devicetree@vger.kernel.org, linux-kernel@vger.kernel.org,
-        tingwei.zhang@oss.qualcomm.com
-Subject: Re: [PATCH 1/2] drm/panel-edp: Add Chrontel CH7513
-Message-ID: <vctyaxifdnqnk6tm5jhepvi4nny3a2n6hofkrdm5nhiyajv2v5@dehtvxw5m2hb>
-References: <20261214-hamoa_come_edp-v1-0-a1e60279ce19@oss.qualcomm.com>
- <20261214-hamoa_come_edp-v1-1-a1e60279ce19@oss.qualcomm.com>
+        bh=u/1lSZM5eAhK0VSqt8bexWz7hJuk76HAJibJ6ZUWNaw=;
+        b=kVqrt1cFWyaJN99oDJ0f12Zf9V6r83Yy1pOKUmS6hMgj15KbheykWjVzh7ovOO2T5D
+         aCJcYwN2mDh5bKk6R6f3YWpgNjAT/Hh2S0LMDvAbQohDLBRhQSJ2JNn14PdPCuPt+72L
+         gjRv1ziu5RKG1yrUDQJqd+edE4kXwpHsb7lLHK0F9H2+tFLP+reyGuZribs9tvOQ6mAC
+         BdUnxY4oXaCCaJLff5KIeWsto78A9QsloYw3ghw56yx/EEIQZMVOaahVrX2VdAH6JU5l
+         vkI5T7dAanWCHP1/tk/lziSw4HCkvwJwWsi3jkb+CCcGu6TIEUbC6SSNpf2q6sheLpcu
+         jHjA==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797253323; x=1797858123;
+        h=content-transfer-encoding:content-type:in-reply-to:from
+         :content-language:references:cc:to:subject:user-agent:mime-version
+         :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=u/1lSZM5eAhK0VSqt8bexWz7hJuk76HAJibJ6ZUWNaw=;
+        b=taMbWQgVzqSEcza+cIhKPf5sPCDdpJS4tzQMYJWHERrNjpQndossuvWg4TSEV8Of1q
+         J6tYnbBIh2AlAF3FvlWk4LW0F5OD38kF3oUB8OOTm7O5JffjCcrpM4QfguIiUE6allwn
+         +cOmvts9aW8eiWleS+UR0BbLr5pW6FOCNtWUMeAG91oDDgnH339bckOtxj+XUSae7adY
+         I7SEqxxODCLBB0/DiUPrjoNYiwi8fSI9dLxI+3SEeTpGNttjW1yXXvgTvOzDhVsIkBtE
+         PNxFlcCByekM4TpV+p71NKSQl7h9P4Yt4YdZxHoo6Etyais409xMzX0im/QWqJ3AQBX+
+         E52g==
+X-Forwarded-Encrypted: i=1; AL+hErFvptC5Q2OEzn+M8SfDRBk6wT77xr+tjWb3JIRRc4GaOBsyib+HuJ37XJOJqCauPuzpEgzar6n3W1LcCmQ=@vger.kernel.org
+X-Gm-Message-State: AB4q+uFtH6Gp1KdCTqzTzIp9sTWc3APPjPuRTuL0heMU9oUHMFUyEOSN
+	Da+gDUUbQB0yUqz+ix3Dd7yf2ULXsmXsyzdT536l8ouU2BuEvyT6NyZLv+OBrd4khU+lVKcsVOI
+	KeSPWWY/FVz1rLfefkFmq+0y7e+n+JQXQOJ6BEj/ZkGY/5sFEzmyIMnECGL++iAh7gVzzhke0F8
+	Q=
+X-Gm-Gg: AZFdTZeg5Cfc43Zfj1P/ek2tdoHRIrL4dfwPauw6d2d5bfmRTl53b+zrji9mG6vp0gI
+	No/NUOQ8+7et3nIi02JI5p/c7gidjkqtvAVPnLPRW/DHc6OVhx9NvCJaI/CU1mHxIAWi5qdnqR4
+	Yb8b69bBuzImb2NulYodhPfdD9aqMf5rMBdaSFzdwQb+XgTcVjc4zFpiyH/+tRXs2bTVB2Fze3O
+	L1/8rjFIpLENqR9/kEA27WyOiCgClTfEl44SEhHVF+4Eq4Uo5AbDqISilh77Ael/mbNyN4dO3ZJ
+	YsATEvOc51GomOE7K+S8TlGTMjauK6+S5ln9PGDqdp0wI+cN+HDNyTAgnENCjyP7VOOMSRTOsM2
+	sEnCJzgilT2glx1My+CHfd7m+NbHq0GIsJfryZGuYJk/pwm6RCJD54QbxTRiX2ysNb1q13GtNlc
+	qnWN/BgVErH3soTj1S6G1siPw1Z9UgxBY=
+X-Received: by 2002:a17:90b:4c8f:b0:3b5:2790:e0ee with SMTP id 98e67ed59e1d1-3b8dd499788mr4314793a91.51.1797253322335;
+        Mon, 14 Dec 2026 05:02:02 -0800 (PST)
+X-Received: by 2002:a17:90b:4c8f:b0:3b5:2790:e0ee with SMTP id 98e67ed59e1d1-3b8dd499788mr4314718a91.51.1797253321642;
+        Mon, 14 Dec 2026 05:02:01 -0800 (PST)
+Received: from [10.133.33.45] (tpe-colo-wan-fw-bordernet.qualcomm.com. [103.229.16.4])
+        by smtp.gmail.com with ESMTPSA id 41be03b00d2f7-ce1bbbf116bsm3798865a12.23.2026.12.14.05.01.58
+        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+        Mon, 14 Dec 2026 05:02:01 -0800 (PST)
+Message-ID: <3c628151-b794-4077-9ff5-20f9f121b611@oss.qualcomm.com>
+Date: Mon, 14 Dec 2026 21:01:56 +0800
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -125,42 +117,279 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261214-hamoa_come_edp-v1-1-a1e60279ce19@oss.qualcomm.com>
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjE0MDA1MSBTYWx0ZWRfX8mYTwaiJz4SI
- f3FUg+6tSVY5JOZ39PEupp15Lr2Bf3v9HdpRTHBC7plZ6GLgmWpJz54VJhI4tdKM4QWj0XCiWBb
- 5wrFjcpoXqBHqGP4jc43el0ZeY72IYY+WNt8io1hZPAUCM5f5PAlCNT/UP6NiYKKKRUfLB+gGtU
- qp8bYiHnPa16INSnBx19IQEe4omNTRCUxemxhOrDW75IGmpQpWvDttoZyZwUDvT6/SxnmjpAjuM
- 7pUyVYvkHYQodLW7yujpo5PI0T5skOrjNn7dab/UQ9Na6zqYNnxJgn/+tR7l+siKe11Hiyvm2At
- j3srwMlT/5vhSRZwidIasfdQJiBHO+km+N0qPp6TW9+m8kWrCZqJJ7VsFgizU4UtYzt9L8Qlzb9
- jMue3yoOKT11fXBOqSOZkPCG0knyq1aIOJO8lQSFcTh2zVx4GbDG1hhbigfVciLcFg2g5mL604G
- ahFVotQCDmI6nR9nBBQ==
-X-Proofpoint-GUID: rBgmFa8U-0GAM1wdp6cii1TrUSTMzhid
-X-Proofpoint-ORIG-GUID: rBgmFa8U-0GAM1wdp6cii1TrUSTMzhid
-X-Authority-Analysis: v=2.4 cv=L6eI0OT8 c=1 sm=1 tr=0 ts=6b1fe8a6 cx=c_pps
- a=KB4UBwrhAZV1kjiGHFQexw==:117 a=SpMlU7X97J/MInrigadoqw==:17
- a=kj9zAlcOel0A:10 a=pUM-KoujPXoA:10 a=s4-Qcg_JpJYA:10
- a=VkNPw1HP01LnGYTKEx00:22 a=u7WPNUs3qKkmUXheDGA7:22 a=yOCtJkima9RkubShWh1s:22
- a=EUspDBNiAAAA:8 a=FgQED-ao8xzG4Paq8bEA:9 a=CjuIK1q_8ugA:10 a=7jBqKnKQzRwA:10
- a=o1xkdb1NAhiiM49bd1HK:22
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjE0MDA1MSBTYWx0ZWRfX9n9qZIWPRLjJ
- MpuNLG5r0VffA65ndvs30Zb+14UhpElWtuBmnlBFGw1oAJI/p+gehVtdU32NpvkHrmZPHNxG0TA
- 0xLQkG3oKGf24LklgCe46Rn2lMa6rwI=
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH v2 1/3] opp: Use the first clock for multi-clock frequency
+ lookup
+To: Chuan Liu <chuan.liu@amlogic.com>, Viresh Kumar <vireshk@kernel.org>,
+        Nishanth Menon <nm@ti.com>, Stephen Boyd <sboyd@kernel.org>,
+        "Rafael J. Wysocki" <rafael@kernel.org>,
+        Viresh Kumar <viresh.kumar@linaro.org>
+Cc: linux-pm@vger.kernel.org, linux-kernel@vger.kernel.org,
+        Martin Blumenstingl <martin.blumenstingl@googlemail.com>,
+        Zhongqiu Han <zhongqiu.han@oss.qualcomm.com>
+References: <20261210-opp_core-v2-0-ee08f482ac24@amlogic.com>
+ <20261210-opp_core-v2-1-ee08f482ac24@amlogic.com>
+ <def3cb80-7bfc-4011-96ac-ea1bf2239582@oss.qualcomm.com>
+ <f6b8951e-3629-4a5a-9141-91b2a7a67c3c@amlogic.com>
+ <dabaa604-5375-43a5-add4-3f66c2d5b6ee@oss.qualcomm.com>
+ <c80baa1b-362d-4617-8a23-1e39204c7430@amlogic.com>
+Content-Language: en-US
+From: Zhongqiu Han <zhongqiu.han@oss.qualcomm.com>
+In-Reply-To: <c80baa1b-362d-4617-8a23-1e39204c7430@amlogic.com>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 8bit
+X-Authority-Analysis: v=2.4 cv=ApN7T+9P c=1 sm=1 tr=0 ts=6b1fe8cb cx=c_pps
+ a=rz3CxIlbcmazkYymdCej/Q==:117 a=nuhDOHQX5FNHPW3J6Bj6AA==:17
+ a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10 a=s4-Qcg_JpJYA:10
+ a=VkNPw1HP01LnGYTKEx00:22 a=u7WPNUs3qKkmUXheDGA7:22 a=DJpcGTmdVt4CTyJn9g5Z:22
+ a=_EeEMxcBAAAA:8 a=VwQbUJbxAAAA:8 a=EUspDBNiAAAA:8 a=BY5PBP3jAAAA:8
+ a=g6vCjoi3sCm5fcvPCnkA:9 a=PRpDppDLrCsA:10 a=3ZKOabzyN94A:10
+ a=QEXdDO2ut3YA:10 a=bFCP_H2QrGi7Okbo017w:22 a=gQW0MTutLl7eKD3OLfcZ:22
+X-Proofpoint-GUID: PoeQ2YQjBYBIFf_e32Ufz8VkI-1ikhTA
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjE0MDA1MSBTYWx0ZWRfXxrLMEXzYGzvU
+ 6IvJt2AKTn9U2oCOSw055Q0q/P0QCOxl7Wd1c4cAaUEQBiwiZRpBU+qmK6ItCJ+j+9vlSCH7EI5
+ bTuDOb4MNzRV/daFoig4ACpXOwmOYUz2H0wlDOMitkmfVHX5A/e2wQqXjF85vUzWWxjBxaMFJwf
+ VKiGTDU9iNAR4Oy/8svKnKOPX1RBQe6wdj+xL56Or/wIGxKU2fcveGhYrRSSil4pj2mvTndvXzV
+ onScOtnqsbj0Fpose6Rdb6shqcJXkhbOUcakjDPa1kkJR6ajh8HZOzwQA0hXJl2H0tF5YLlxTSc
+ D4oxrH3c0312K65+DCF7XIMPT2fDyo+HRB1a094z10AfCXTTG/i6dkR5/DPxBPpILMuBrYwYWQQ
+ Nmg5NczVbTHCE0xWGwNshGwvbujoC70xG0c0+iJ7eCG5pwZ2AU585ml3vUgXmEfbaGvhBy74wd3
+ TZ+yWp+NMqVXDnfVBmw==
+X-Proofpoint-ORIG-GUID: PoeQ2YQjBYBIFf_e32Ufz8VkI-1ikhTA
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjE0MDA1MSBTYWx0ZWRfX4TeOQragnlJA
+ XkLoxl0P+NBJkb65bj59vREFJws/4uR3irMvJ+jOw7AAaregubZzBv2nfd7/Te/uVVILsP5efYJ
+ rrn5DhoD76aQ/aubfDjH/zqLgjcaYVc=
 X-Proofpoint-Virus-Version: vendor=baseguard
  engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
  definitions=2026-12-14_03,2026-12-12_02,2025-10-01_01
 X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
- phishscore=0 bulkscore=0 priorityscore=1501 spamscore=0 malwarescore=0
- impostorscore=0 suspectscore=0 adultscore=0 clxscore=1015 lowpriorityscore=0
+ malwarescore=0 clxscore=1015 priorityscore=1501 phishscore=0 impostorscore=0
+ lowpriorityscore=0 adultscore=0 suspectscore=0 bulkscore=0 spamscore=0
  classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
  reason=mlx scancount=1 engine=8.22.0-2612040000 definitions=main-2612140051
 
-On 26-12-14 15:17:06, Yuanjie Yang wrote:
-> Add the Chrontel CH7513 eDP-to-LVDS bridge, which identifies itself
-> with the panel ID CHR 0x408c, to the list of known eDP panels so that it
-> gets the generic delays instead of the conservative defaults.
+On 12/11/2026 5:16 PM, Chuan Liu wrote:
+> Hi Zhongqiu,
 > 
-> Signed-off-by: Yuanjie Yang <yuanjie.yang@oss.qualcomm.com>
+> On 12/11/2026 4:48 PM, Zhongqiu Han wrote:
+>> [ EXTERNAL EMAIL ]
+>>
+>> On 12/11/2026 4:27 PM, Chuan Liu wrote:
+>>> Hi Zhongqiu,
+>>>
+>>> On 12/11/2026 3:34 PM, Zhongqiu Han wrote:
+>>>> [你通常不会收到来自 zhongqiu.han@oss.qualcomm.com 的电子邮件。请访问
+>>>> https://aka.ms/LearnAboutSenderIdentification，以了解这一点为什么很 
+>>>> 重要]
+>>>>
+>>>> [ EXTERNAL EMAIL ]
+>>>>
+>>>> Hi Chuan,
+>>>>
+>>>> On 12/10/2026 11:00 PM, Chuan Liu via B4 Relay wrote:
+>>>>> From: Chuan Liu <chuan.liu@amlogic.com>
+>>>>>
+>>>>> The OPP core supports configuring multiple clocks through the
+>>>>> config_clks callback. However, frequency-based OPP lookup and
+>>>>> initial current OPP detection still assume a single clock in
+>>>>> some paths.
+>>>>>
+>>>>> For multi-clock OPP tables, use the first clock as the primary
+>>>>> clock for frequency-based OPP lookup. Keep the single-clock-specific
+>>>>> helpers unchanged, and use indexed lookup for initial current OPP
+>>>>> detection.
+>>>>>
+>>>>> Also allow dev_pm_opp_find_freq_ceil() to use clock index 0.
+>>>>> This is needed by users such as CPUFreq table initialization
+>>>>> and Energy Model registration, which use this API without an
+>>>>> explicit clock index.
+>>>>>
+>>>>> The primary clock is used only to identify the target OPP.
+>>>>> The OPP configuration callback remains responsible for applying
+>>>>> all clocks associated with the selected OPP.
+>>>>>
+>>>>> Signed-off-by: Chuan Liu <chuan.liu@amlogic.com>
+>>>>> ---
+>>>>>   drivers/opp/core.c | 18 +++++++++++++++---
+>>>>>   drivers/opp/opp.h  |  3 ++-
+>>>>>   2 files changed, 17 insertions(+), 4 deletions(-)
+>>>>>
+>>>>> diff --git a/drivers/opp/core.c b/drivers/opp/core.c
+>>>>> index 4ccce7b6afcb..69a872522da4 100644
+>>>>> --- a/drivers/opp/core.c
+>>>>> +++ b/drivers/opp/core.c
+>>>>> @@ -769,13 +769,22 @@ static noinline struct dev_pm_opp
+>>>>> *_find_freq_ceil(struct opp_table *opp_table,
+>>>>>                                       assert_single_clk);
+>>>>>   }
+>>>>>
+>>>>> +static noinline struct dev_pm_opp *
+>>>>> +_find_freq_ceil_indexed(struct opp_table *opp_table, unsigned long
+>>>>> *freq,
+>>>>> +                     u32 index)
+>>>>> +{
+>>>>> +     return _opp_table_find_key_ceil(opp_table, freq, index, true,
+>>>>> _read_freq,
+>>>>> +                                     assert_clk_index);
+>>>>> +}
+>>>>> +
+>>>>>   /**
+>>>>>    * dev_pm_opp_find_freq_ceil() - Search for an rounded ceil freq
+>>>>>    * @dev:    device for which we do this operation
+>>>>>    * @freq:   Start frequency
+>>>>>    *
+>>>>>    * Search for the matching ceil *available* OPP from a starting freq
+>>>>> - * for a device.
+>>>>> + * for a device. For multi-clock OPP tables, the primary clock is 
+>>>>> used
+>>>>> + * for frequency-based lookup.
+>>>>>    *
+>>>>>    * Return: matching *opp and refreshes *freq accordingly, else 
+>>>>> returns
+>>>>>    * ERR_PTR in case of error and should be handled using IS_ERR.
+>>>>> Error return
+>>>>> @@ -790,7 +799,7 @@ static noinline struct dev_pm_opp
+>>>>> *_find_freq_ceil(struct opp_table *opp_table,
+>>>>>   struct dev_pm_opp *dev_pm_opp_find_freq_ceil(struct device *dev,
+>>>>>                                            unsigned long *freq)
+>>>>>   {
+>>>>> -     return _find_key_ceil(dev, freq, 0, true, _read_freq,
+>>>>> assert_single_clk);
+>>>>> +     return _find_key_ceil(dev, freq, 0, true, _read_freq,
+>>>>> assert_clk_index);
+>>>>
+>>>> With only this patch applied, a platform that sets up a multi-clock CPU
+>>>> table via dev_pm_opp_set_config() now gets past cpufreq-dt probe, but
+>>>> set_target() still calls dev_pm_opp_set_rate(), which passes ERR_PTR(
+>>>> ENODEV) to clk_round_rate() and then oops, until patch 3/3 switches
+>>>> set_target() to dev_pm_opp_set_opp() for such tables.
+>>>
+>>> Are you suggesting that replacing assert_single_clk() with
+>>> assert_clk_index() could trigger the oops related to clk_round_rate()?
+>>
+>> Yes, but only if this patch is applied first, alone. Probe would
+>> succeed, but the existing set_target() -> dev_pm_opp_set_rate() path
+>> would then oops until patch 3/3 is applied, right?
+> 
+> Not exactly. The oops is not caused by replacing assert_single_clk() 
+> with assert_clk_index().
+> 
+> Even without this patch, calling set_target() -> dev_pm_opp_set_rate() 
+> for a multi-clock OPP table would hit the same issue. The root cause is 
+> that opp_table->clk is not initialized for multi-clock tables; their 
+> clock handles are stored in opp_table->clks instead. However, 
+> dev_pm_opp_set_rate() still relies on opp_table->clk and eventually 
+> passes the error pointer to clk_round_rate().
+> 
 
-Append the EDID to the commit message, like the latest commits.
+Agreed, the root cause is in dev_pm_opp_set_rate(): it passes
+opp_table->clk to clk_round_rate() before its own assert_single_clk()
+check in _find_freq_ceil().
+
+But without this patch that path can't be reached, because cpufreq-dt
+fails cleanly in probe (dev_pm_opp_init_cpufreq_table() ->
+dev_pm_opp_find_freq_ceil() -> assert_single_clk()), right?
+
+So how about reordering the series so that this patch comes last,
+i.e. the current 2/3 becomes 1/3, 3/3 becomes 2/3, and this patch
+becomes 3/3?
+
+
+>>
+>>>
+>>> I don't think these two are related. In fact, the oops you mentioned is
+>>> one of the issues I am trying to address with this series. When cpufreq-
+>>> dt is extended to support multi-clock OPP tables, registering the Energy
+>>> Model can hit the existing single-clock restriction in this lookup path.
+>>> This change allows the lookup to use clock index 0, which is the primary
+>>> clock, and avoids that failure.
+>>>
+>>> Viresh also reviewed this change earlier and considered the risk
+>>> relatively low [1] (PS: If my understanding is correct).
+
+OK, makes sense. Just FYI, floor() and exact() still WARN on multi-clock
+tables, while ceil() now works. Not sure if they should be converted
+too.
+
+>>>
+>>> As mentioned in the cover-letter, I was not particularly keen on
+>>> modifying this part of the OPP core either. However, without this
+>>> change, cpufreq cannot register the Energy Model for multi-clock OPP
+>>> tables. I therefore decided to make this targeted change rather than let
+>>> the issue spread into more places in the OPP core.
+>>>
+>>> [1] https://lore.kernel.org/all/awgLGFpH73_fcnbC@vireshk-B250M-D3H/
+>>>
+>>>>
+>>>> Documentation/process/submitting-patches.rst asks that "the kernel
+>>>> builds and runs properly after each patch in the series".
+>>>
+>>> Thanks for the reminder.
+>>>
+>>>>
+>>>>
+>>>>>   }
+>>>>>   EXPORT_SYMBOL_GPL(dev_pm_opp_find_freq_ceil);
+>>>>>
+>>>>> @@ -1242,7 +1251,10 @@ static void _find_current_opp(struct device
+>>>>> *dev, struct opp_table *opp_table)
+>>>>>       struct dev_pm_opp *opp = ERR_PTR(-ENODEV);
+>>>>>       unsigned long freq;
+>>>>>
+>>>>> -     if (!IS_ERR(opp_table->clk)) {
+>>>>> +     if (opp_table->clk_count > 1) {
+>>>>> +             freq = clk_get_rate(opp_table->clks[0]);
+>>>>> +             opp = _find_freq_ceil_indexed(opp_table, &freq, 0);
+>>>>> +     } else if (!IS_ERR(opp_table->clk)) {
+>>>>>               freq = clk_get_rate(opp_table->clk);
+>>>>>               opp = _find_freq_ceil(opp_table, &freq);
+>>>>>       }
+
+Without the _find_current_opp() change, the initial OPP of a
+multi-clock table is always taken as the lowest one, so the first
+switch down is treated as scaling up and the voltage is lowered
+before the clocks. The device then briefly runs at a high frequency
+with a low voltage, which may cause random crashes or data
+corruption.
+
+Maybe it should be a separate patch.
+
+>>>>> diff --git a/drivers/opp/opp.h b/drivers/opp/opp.h
+>>>>> index 9eba63e01a9e..59f6df40e2de 100644
+>>>>> --- a/drivers/opp/opp.h
+>>>>> +++ b/drivers/opp/opp.h
+>>>>> @@ -182,7 +182,8 @@ enum opp_table_access {
+>>>>>    * @supported_hw_count: Number of elements in supported_hw array.
+>>>>>    * @prop_name: A name to postfix to many DT properties, while
+>>>>> parsing them.
+>>>>>    * @config_clks: Platform specific config_clks() callback.
+>>>>> - * @clks: Device's clock handles, for multiple clocks.
+>>>>> + * @clks: Device's clock handles, for multiple clocks. The first
+>>>>> clock is
+>>>>> + *        used as the primary clock for frequency-based OPP lookup
+
+Nit: maybe explain "primary clock" as "the first clock (index 0)",
+since it isn't defined in the OPP core. Also a missing period here.
+
+
+>>>>>    * @clk: Device's clock handle, for single clock.
+>>>>>    * @clk_count: Number of clocks.
+>>>>>    * @config_regulators: Platform specific config_regulators() 
+>>>>> callback.
+>>>>>
+>>>>
+>>>>
+>>>> -- 
+>>>> Thx and BRs,
+>>>> Zhongqiu Han
+>>>
+>>
+>>
+>> -- 
+>> Thx and BRs,
+>> Zhongqiu Han
+> 
+
+
+-- 
+Thx and BRs,
+Zhongqiu Han
