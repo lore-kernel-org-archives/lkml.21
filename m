@@ -1,93 +1,65 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=95.215.58.73
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=95.215.58.77
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797213744;
-	b=vIjaivqaWDQrAnbKip6WQI7I4CPFgq6oRPhNXztRbZY0jbnMhNe0/f0mPLTHlCmq9Sgr
-	 EBTNNosGCXjyduKaqgVUkiRemDvuUPokYBPqSNeybtXyQY3N0cMAAaqhkjv2A1hVHZxO4
-	 RPL/AUnabVIFE8gVhV3jGJ3gKCmNqSpF56LVUhP3v19RS9vbNeqRQAQob7u6WgXyC1rLo
-	 00dwIJOYVUrKczK2l+zjq2kNM+yu+hGuh1GjhUwggqsdSq/wOJDy8+dU9Rnbay8WTC9XV
-	 vkluZ9V3dlgF41fGkCBpvg8dGeyDx2ZsGXztIiFWKkz/nx1OLPjcstfG1i2VObTvEHQ==
+	t=1797213753;
+	b=xUSJ/ay1uUFWNwiYMGFviScKt+lqxg5Ha0rgl8QGcTZf5jN4Xp9pTt7Xgs/tyWhcoTVt
+	 0ux5i+8JC5sLvEXHkdHgtbozVrAot2WLSIGVpsm1gt91h3XlUu7jOcwUS0SVfe83UGwy9
+	 P5mY2r2JMHMxYVoc1+0HVRP6e7s5zGfFfFZuzYUic5AbM7ERTp+FrV8oy4vVG42cQTvoE
+	 /FXg6GhpPHbKwvxntXXUAnONzMPJHLsc/OacT9Dml7xAahpUGOOFNXQrYjKS9r95Yda4j
+	 PI8uvMA+aMYsMPEVT1MMsRmRnxtaGVbi3+gdPLlXl1IZKEkT1YRYgRRf4D4CDccULIg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797213744;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797213753;
 	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
-	 X-Mizu-Trace-ID:X-Migadu-Flow:From:To:Cc:Subject:Date:Message-ID:
-	 X-Mailer:MIME-Version:Content-Transfer-Encoding;
-	bh=rvWvB425bll8LxgRqLd2wJiHaiCMOZ++G3djFdoJ2jM=;
-	b=PAMbesfXgQCricN+FuDfINVcKYItkQOWNM5VCPpyuofFBmOlmPU1r1Zxg6K2kj8Lew74
-	 d+FLGPXpAqB9x0OTmOFAiKgWMDcHAixSyTTHGbU6x51yY9LXL6XPTSsIvMPSsgbncAaO5
-	 4ypsunHVVKwV5sFe9Wrc5JzKYc12xRw/bUd3yH4fE2AWeIVGEH7LQgdq5HL4nOLhVYVST
-	 XPmjpTvSu/pgiAjn+uCLeuS/D/wYuuQPnMjAhgm/b3kZHwyoR805F3rBXTAC3DYIuX7iM
-	 mlTgSek8kHhMvsLPpLMDNZLj4xcpU62gkpUUP4wOK56kuT6RC2DBKHlTqm4cLk5iMVw==
+	 X-Mizu-Trace-ID:X-Migadu-Flow:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=3FU2Oh1nMSodPLTbeNlwOc1jRcaxPUq2s7CJTRYU/Gg=;
+	b=0VGA8oJIOy9fQ7rihrc3pCmhAC8DNcF/dtImpo8YadoFDU9yAu3QJM3PuczjA53nAlyW
+	 rEEoVZDuESz8S4N9mexXF6Ho2xCGmK7J8R5WBtJjwZ2gRR9HNBut2rkulWGVdDSYnjryX
+	 ciSI7ZC5ZyqpaOnIJELfMRYoO/r3ZDSwswuvOy/FQTV3bcxumjI0kCUn8mMCiKgnnnhJI
+	 4E34jmXOQd7tGrLJ0OsMWGunLhptJvLM57pP8nxaEkmJPVA9dx/KaobOJKq6zHDSHWWWp
+	 5H7HpnxQLWk73FlhN4hgrW0HGvjayzLp3iLYv0n4rFw3cTd/IX2J0VZDyj1eUujR1MA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=linux.dev;
 	spf=pass smtp.mailfrom=linux.dev;
-	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=W2aA0RqG;
-	arc=none smtp.remote-ip=95.215.58.73
-Received: from mta1.migadu.com (out-73.mta1.migadu.com [95.215.58.73])
+	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=bWKXlp7J;
+	arc=none smtp.remote-ip=95.215.58.77
+Received: from mta1.migadu.com (out-77.mta1.migadu.com [95.215.58.77])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B9D89606A32C
-	for <linux-kernel@vger.kernel.org>; Mon, 14 Dec 2026 02:02:22 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B9D89606A32C
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D57DC606A32D
+	for <linux-kernel@vger.kernel.org>; Mon, 14 Dec 2026 02:02:32 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D57DC606A32D
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=W2aA0RqG
+	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=bWKXlp7J
 X-Envelope-To: linux-kernel@vger.kernel.org
-DKIM-Signature: a=rsa-sha256; bh=H4fV5prBW4flYJKuUoGb87Zw2kPFJBnlOsi8+qmlgVY=;
+DKIM-Signature: a=rsa-sha256; bh=kwAzKZ3JieD4eiSFaYtOdQIHuu48mfmVxKEoxAarzlo=;
  c=simple/simple; d=linux.dev;
  h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
- t=1797213740; v=1; x=1797818540;
- b=W2aA0RqGUOJHCanmc+qNHVSAS6JR8s3ld/JHDYLOXRw0WxcZoVRaA1lCpiJLOSikel2sW3cx
- jOEJlHcuHSpy2n8l42kfSmiRkHGMKiDbw4dpsxwc23hJ6vo1bgYpycBuSCj4bRJFi1sKblUUZrL
- zM0zG97Y7W3U3AsZZRJYDYWk=
+ t=1797213749; v=1; x=1797818549;
+ b=bWKXlp7JiTEBM8OzLT8uGDW+OW63iizn9Hh/drGCoHoZ3uYkq2Nvgu2y6WNWlpvmvzVUKpHe
+ Vcg/VFhTZJSg4EgTR/jRpyZWhd0q4LEiTriHz74ZQoQ4gUjtyh2JvdL0aY4be/5PwlM+VysjuLZ
+ HH9iuE3kkcbJZL9ZywV1Rd8A=
 X-Envelope-To: linux-kernel@vger.kernel.org
-Received: by smtp.migadu.com with ESMTPS id e2e2d4ae04c0b63e;
-	Mon, 14 Dec 2026 02:02:20 +0000
-X-Mizu-Trace-ID: e2e2d4ae04c0b63e
+Received: by mta11.migadu.com with ESMTPS id 3f6f354c67aa7df2;
+	Mon, 14 Dec 2026 02:02:29 +0000
+X-Mizu-Trace-ID: 3f6f354c67aa7df2
 X-Migadu-Flow: FLOW_OUT
-From: Xuanqiang Luo <xuanqiang.luo@linux.dev>
-To: netdev@vger.kernel.org,
-	Simon Horman <horms@kernel.org>,
-	David Laight <david.laight.linux@gmail.com>,
-	Gang Yan <gang.yan@linux.dev>
-Cc: "David S . Miller" <davem@davemloft.net>,
-	Eric Dumazet <edumazet@kernel.org>,
-	Jakub Kicinski <kuba@kernel.org>,
-	Paolo Abeni <pabeni@redhat.com>,
-	Alexei Starovoitov <ast@kernel.org>,
-	Daniel Borkmann <daniel@iogearbox.net>,
-	John Fastabend <john.fastabend@gmail.com>,
-	Andrii Nakryiko <andrii@kernel.org>,
-	Eduard Zingerman <eddyz87@gmail.com>,
-	Kumar Kartikeya Dwivedi <memxor@gmail.com>,
-	Martin KaFai Lau <martin.lau@linux.dev>,
-	Song Liu <song@kernel.org>,
-	Yonghong Song <yonghong.song@linux.dev>,
-	Jiri Olsa <jolsa@kernel.org>,
-	Emil Tsalapatis <emil@etsalapatis.com>,
-	Ihor Solodrai <ihor.solodrai@linux.dev>,
-	Matthieu Baerts <matttbe@kernel.org>,
-	Mat Martineau <martineau@kernel.org>,
-	Geliang Tang <geliang@kernel.org>,
-	David Ahern <dsahern@kernel.org>,
-	Ido Schimmel <idosch@nvidia.com>,
-	Stanislav Fomichev <sdf@fomichev.me>,
-	Neal Cardwell <ncardwell@google.com>,
-	Kuniyuki Iwashima <kuniyu@google.com>,
-	Pablo Neira Ayuso <pablo@netfilter.org>,
-	Florian Westphal <fw@strlen.de>,
-	Phil Sutter <phil@nwl.cc>,
-	bpf@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
-	mptcp@lists.linux.dev,
-	netfilter-devel@vger.kernel.org,
-	coreteam@netfilter.org,
-	Xuanqiang Luo <luoxuanqiang@kylinos.cn>
-Subject: [PATCH net-next v2 0/6] net: avoid stack canaries in TCP/IPv4 fast paths
-Date: Mon, 14 Dec 2026 11:01:37 +0900
-Message-ID: <20261214020143.1677305-1-xuanqiang.luo@linux.dev>
-X-Mailer: git-send-email 2.43.0
+Date: Mon, 14 Dec 2026 10:02:26 +0800
+From: Baoquan He <baoquan.he@linux.dev>
+To: "Barry Song (Xiaomi)" <baohua@kernel.org>
+Cc: akpm@linux-foundation.org, kasong@tencent.com, david@kernel.org,
+	hannes@cmpxchg.org, mhocko@kernel.org, qi.zheng@linux.dev,
+	shakeel.butt@linux.dev, axelrasmussen@google.com,
+	yuanchu@google.com, weixugc@google.com,
+	baolin.wang@linux.alibaba.com, yuzhao@google.com,
+	kaleshsingh@google.com, mason@kernel.org, stable@vger.kernel.org,
+	linux-mm@kvack.org, linux-kernel@vger.kernel.org
+Subject: Re: [PATCH] mm/mglru: reset the Bloom filter under mm_list->lock to
+ avoid a memory leak
+Message-ID: <ax9OJTwVmc21Gg4-@fedora>
+References: <20261212091933.58467-1-baohua@kernel.org>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -97,106 +69,80 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261212091933.58467-1-baohua@kernel.org>
 
-From: Xuanqiang Luo <luoxuanqiang@kylinos.cn>
+On 12/12/26 at 05:19pm, Barry Song (Xiaomi) wrote:
+> From: Chris Mason <mason@kernel.org>
+> 
+> reset_bloom_filter() leaks a Bloom filter if two page table walkers race
+> to allocate it for the same lruvec.
+> 
+> iterate_mm_list() picks the first walker of an iteration under
+> mm_list->lock, but that walker calls reset_bloom_filter() after dropping
+> the lock. lru_gen_del_mm() can move mm_state->head back to &mm_list->fifo
+> in between, which makes the next walker the first one too:
 
-With CONFIG_STACKPROTECTOR_STRONG=y, a function that has a local array or
-passes the address of one of its locals to another function needs a stack
-canary. The canary is set up and checked on every call, also when the
-local is only used on a path that almost never runs.
+The gap is really tiny, while does exist.
 
-This series removes the canary from functions of the TCP/IPv4 fast paths,
-by returning results by value, by using storage that is not on the stack,
-or by not calling a function that has nothing to do.
+> 
+>     walker 1                          walker 2
+>     ========                          ========
+>     iterate_mm_list()
+>       spin_lock(&mm_list->lock)
+>       first = true
+>       spin_unlock(&mm_list->lock)
+>       reset_bloom_filter()
+>         filters[gen] == NULL
+>                                       iterate_mm_list()
+>                                         first = true
+>                                         reset_bloom_filter()
+>                                           filters[gen] == NULL
+>                                           filters[gen] = bitmap_zalloc()
+>         filters[gen] = bitmap_zalloc()
+> 
+> Nothing points to walker 2's filter after that, so it is never freed.
+> 
+> The fix used here is to call reset_bloom_filter() before dropping
+> mm_list->lock.
+> 
+> Fixes: 7f63cf2d9b9b ("mm: Multi-gen LRU: remove wait_event_killable()")
+> Cc: stable@vger.kernel.org
+> Signed-off-by: Chris Mason <mason@kernel.org>
+> Signed-off-by: David Hildenbrand (Arm) <david@kernel.org>
+> [Barry: Clarify the patch title to highlight the memory leak]
+> Signed-off-by: Barry Song (Xiaomi) <baohua@kernel.org>
+> ---
+>  The patch was originally proposed by Chris and passed on to
+>  Kairui and Barry by David.
+> 
+>  mm/vmscan.c | 4 ++--
+>  1 file changed, 2 insertions(+), 2 deletions(-)
 
-Patch 1 returns the two mptcp_space() values in a structure, so that
-__tcp_select_window() no longer needs a canary.
+LGTM,
 
-Patch 2 changes ip_neigh_gw4() to take a pointer to the address, like
-ip_neigh_gw6(), so that ip_finish_output2() no longer needs a canary.
+Reviewed-by: Baoquan He <baoquan.he@linux.dev>
 
-Patch 3 uses pskb_may_pull() in icmp_filter(), so that
-raw_local_deliver() no longer needs a canary.
-
-Patch 4 turns skb_try_coalesce() into an inline wrapper over a function
-returning its results by value, so that its callers no longer need a
-canary because of it.
-
-Patch 5 returns the result of the TCP receive coalescing by value, so
-that tcp_rcv_established() and tcp_data_queue() no longer need a canary.
-
-Patch 6 calls bpf_skops_write_hdr_opt(), which needs a canary, only if a
-BPF program reserved room for TCP options.
-
-The bloat-o-meter numbers are from gcc 16.2 on x86_64. The functions
-named in patches 1 to 5 also lose their canary with clang 23.1.6 on
-x86_64, with and without ThinLTO, and on arm64.
-
-On v1 (x86_64, gcc 12.3, CONFIG_STACKPROTECTOR_STRONG=y), single-CPU
-loopback 1-byte TCP_RR showed -151.8 instructions:k/tx (-0.45%, CV 0.01%)
-and -23.5 branches:k/tx (-0.31%), with bpf_skops_write_hdr_opt() dropping
-from 0.04-0.12% to 0.00% in perf profiles; wall-clock tps/cycles (~0.5%)
-were within code-alignment noise (details in the v1 thread).
-
----
-Changes:
-v2:
-  - Rebase onto latest net-next and refresh bloat-o-meter numbers.
-  - Collect Reviewed-by from Simon Horman for the series.
-  - Summarize the v1 runtime perf measurements in the cover letter.
-    (Gang Yan)
-
-  Patch 1:
-  - Document the ABI trade-off on architectures that return 8-byte
-    structures via a hidden stack return slot instead of registers.
-    (David Laight)
-
-  Patch 2:
-  - Pass a static const __be32 holding INADDR_ANY to the new
-    ip_neigh_gw4() call in bpf_out_neigh_v4() introduced by commit
-    c1b5decc7314 ("bpf: Take a neighbour of the L3 master in
-    bpf_redirect_neigh()"), and note static storage in the commit
-    message.
-
-  Patch 3:
-  - Move const struct iphdr *iph into the sk_for_each_rcu() loop scope
-    in raw_v4_input() to preserve reverse Christmas tree ordering.
-    (Simon Horman)
-
-  Patch 4:
-  - Adapt __skb_try_coalesce() to commit c4c0e59c6b75 ("net: skbuff:
-    limit folio refcount when rearranging skb frags").
-  - Document the ABI trade-off on architectures that return 8-byte
-    structures via a hidden stack return slot instead of registers.
-    (David Laight)
-
-v1: https://lore.kernel.org/all/20261124130631.1886963-1-xuanqiang.luo@linux.dev/
-
-Xuanqiang Luo (6):
-  tcp: avoid a stack canary in __tcp_select_window()
-  ipv4: avoid a stack canary in ip_finish_output2()
-  ipv4: raw: do not use skb_header_pointer() in icmp_filter()
-  net: avoid stack canaries in skb_try_coalesce() callers
-  tcp: avoid a stack canary in tcp_rcv_established()
-  tcp: do not call bpf_skops_write_hdr_opt() unless needed
-
- include/linux/filter.h           |  2 +-
- include/linux/skbuff.h           | 35 ++++++++++-
- include/net/mptcp.h              | 13 ++++-
- include/net/route.h              | 16 +++---
- net/core/filter.c                |  6 +-
- net/core/skbuff.c                | 52 +++++++++--------
- net/ipv4/raw.c                   | 25 ++++----
- net/ipv4/route.c                 | 15 +++--
- net/ipv4/tcp_input.c             | 99 +++++++++++++++++---------------
- net/ipv4/tcp_output.c            | 25 ++++----
- net/mptcp/subflow.c              |  9 ++-
- net/netfilter/nf_flow_table_ip.c |  4 +-
- 12 files changed, 182 insertions(+), 119 deletions(-)
-
-
-base-commit: a53bed0517b24acc34c90244e81c675f9afa6056
--- 
-2.43.0
-
+> 
+> diff --git a/mm/vmscan.c b/mm/vmscan.c
+> index 5f95176f7969..73ec56bdc4eb 100644
+> --- a/mm/vmscan.c
+> +++ b/mm/vmscan.c
+> @@ -3428,11 +3428,11 @@ static bool iterate_mm_list(struct lru_gen_mm_walk *walk, struct mm_struct **ite
+>  	if (*iter || last)
+>  		reset_mm_stats(walk, last);
+>  
+> -	spin_unlock(&mm_list->lock);
+> -
+>  	if (mm && first)
+>  		reset_bloom_filter(mm_state, walk->seq + 1);
+>  
+> +	spin_unlock(&mm_list->lock);
+> +
+>  	if (*iter)
+>  		mmdrop(*iter);
+>  
+> -- 
+> 2.39.3 (Apple Git-146)
+> 
