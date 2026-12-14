@@ -1,94 +1,100 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.65.8
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797265762;
-	b=IEnNRpHmoe7+l0JXbmfZfKWNhtzKdN6HdOZuwAp1DmlTSTs6iX0ThsNmjInAutgz2sJP
-	 LMmYptL3I8eWiPrUC4WwxO7J3c9VAuATUX/MBgj73AfjZr+zGB0Nnqvd8NIXnGj9ZjaZz
-	 HiWVtwHlYcC5X2QBBwGodrE4z66kWKTHTEwaWfjGOPze6M5qzg9k85VUIkTFsdhz7qaZk
-	 y1640k1CrdBofUmY74H5eMMlbhTSuvqMW+Sib5rtQHJh9zOeXmXxtBoPxphs6Eq3kRwrm
-	 BA9RZpVhE5iGkAkFY/DiwwX6Ciba4H+QHpfVPicc5/XIcbE4/7hYx9YCSO/degs2Tww==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797265762;
-	h=DMARC-Filter:DKIM-Signature:Received:Received:Date:From:To:Cc:
-	 Subject:Message-ID:References:Content-Type:Content-Disposition:
-	 In-Reply-To:X-ClientProxiedBy:MIME-Version:X-MS-TrafficTypeDiagnostic:
-	 X-MS-PublicTrafficType:client-request-id:request-id:
-	 X-MS-Office365-Filtering-Correlation-Id:X-MS-Exchange-SenderADCheck:
-	 X-MS-Exchange-AntiSpam-Relay:X-Microsoft-Antispam:
-	 X-Microsoft-Antispam-Message-Info:X-Forefront-Antispam-Report:
-	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
-	 X-MS-Exchange-AntiSpam-MessageData-0:X-OriginatorOrg:
-	 X-MS-Exchange-CrossTenant-Network-Message-Id:
-	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
-	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
-	 X-MS-Exchange-CrossTenant-FromEntityHeader:
-	 X-MS-Exchange-CrossTenant-Id:X-MS-Exchange-CrossTenant-MailboxType:
-	 X-MS-Exchange-CrossTenant-UserPrincipalName:
-	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
-	bh=znS+XcZALKgqlfdreirVhiZu8XZY7XjDM4P1wju/PPA=;
-	b=FuOYCus1uRpCRBWBXgjzKMBHbKI00TVNL258pqpjqOhc3EhEoiS8nIuzprfGFD7XCQaJ
-	 bF/j7cb9LWjV0hq6nbsMSfa8CGmAN8CCEXxMy8l+QRC56SFvRomccGuu296C2Fyurnn7D
-	 JDtmAcPoG+rWmBA8Ib44NGoZFpB0W5MosMZUbkMLR8x8hikgdDJuFOvRr061IbZQEb+j2
-	 4HjO6nwys7yTcKbliUTmV/A5JXfYLQ7XLf76SD2h15hjnXq8cSRKqHWSUhJgYWJ7Q1eHF
-	 JopyHk+6SFPH57ZRPi1IC0mJ1KBnun/8hzX66B430aE4jog8G/V45vDOz2Hm+18JTng==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=oss.nxp.com;
-	spf=pass smtp.mailfrom=oss.nxp.com;
-	dkim=pass header.d=NXP1.onmicrosoft.com header.i=@NXP1.onmicrosoft.com header.a=rsa-sha256 header.s=selector1-NXP1-onmicrosoft-com header.b=r3b2Szm8;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.65.8
-Received: from DU2PR03CU002.outbound.protection.outlook.com (mail-northeuropeazon11011008.outbound.protection.outlook.com [52.101.65.8])
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=193.142.43.55
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1797265768;
+	b=ED36WomMzq+x936NpgtOqtt1H0qAOshhvrnki5CxN+ZzQDQtFuB+P9WJ59ekS5zRMkhc
+	 j0kU2ZhEdi9+AXPx6aEk+m2dkYJpX1nMtxyI40EY9xE8FjWWojbgp+EpRDk1/Z9lAWIEs
+	 +ziJHcCtD0EiW5yFAIJRVmVH7nakZLxq6uJErcemghYEKsVq+E5t2wUBqY6ER7eiWB8q/
+	 jpGp+/h3rlSU5kbUuT7yMvVzQY0Z+jBS9Hxh0JGGHqQ8sPyXba3Ju0kwE18nKXw9JIMVI
+	 x3Api1Qc2WRSxrnyJmYbd2YTs7svNZC4CWaNWEBfwVRdv5YDDTh2MuDDcidcBBzdpww==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797265768;
+	h=DMARC-Filter:From:DKIM-Signature:DKIM-Signature:To:Cc:Subject:Date:
+	 Message-ID:MIME-Version:Content-Type:X-Change-ID:
+	 Content-Transfer-Encoding;
+	bh=4kv1npMCxy26wic2yiOPTjt6hIgn12y1EJUJitEUIWc=;
+	b=mKLrvokKlVtgf8KkZ3403HZJC0kiiIOKNBAhD8GjnduENZbEvsxD2Ta63VM16SZy+yo6
+	 7IKFiiuoxZqJBIvte40mXJyOZJRzRiV9e2ceBCB64/b5CKYJ7jtTll9CcUv4oU/6Yi+oz
+	 UV836nIFDM9r7S52bdapK/RVvPz4f/zC/tiP/6G5RUHX89YWb1s8Fr9ZiZPb/FX6+uEnB
+	 B/ZbZ7hogc0xQIveJB3nwPeQ0H9Cj9jh1QtpKjhQ61v1elNC6uooxp75gHW48xuqgYMNX
+	 pk1tgtSU5YpNG4VAWW4noxr8kmaL1aN2YbjCO3bNHXVKpqoj9puU+oj9k4zbHlf+lNw==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=linutronix.de;
+	spf=pass smtp.mailfrom=linutronix.de;
+	dkim=pass header.d=linutronix.de header.i=@linutronix.de header.a=rsa-sha256 header.s=2020 header.b="vAqF3Z/0";
+	dkim=pass header.d=linutronix.de header.i=@linutronix.de header.a=ed25519-sha256 header.s=2020e header.b=dsYA08+R;
+	arc=none smtp.remote-ip=193.142.43.55
+Received: from galois.linutronix.de (Galois.linutronix.de [193.142.43.55])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 22AE2606A327;
-	Mon, 14 Dec 2026 16:29:21 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 22AE2606A327
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.nxp.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oss.nxp.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4E0AB606A32C;
+	Mon, 14 Dec 2026 16:29:28 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4E0AB606A32C
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linutronix.de
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linutronix.de
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=NXP1.onmicrosoft.com header.i=@NXP1.onmicrosoft.com header.a=rsa-sha256 header.s=selector1-NXP1-onmicrosoft-com header.b=r3b2Szm8
-ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=FGXDJ1JcjV60w5sxY1NwLHBlFhjUX74WFeUuAN7pqnMXSvUSEqEb87AJuD5yW0ynQ55bNX/bi7ROiUo1phW/oHQHz+7MvhU9PN0nGjgs2E/RCg0swvpIfICbQmFhVmLYqe7tjMlU/LV5NrJ6pjAqLt/Jj3pZ3PHK532Kd070a6H+ox9dKoJ3BL/95szf6u+uxfIFzQMSWqmdstSGYKp55Qkhk3znbgJZCNKyP2I4uyxn+ZgBXXdibEJq32+nOUWQje1CQaLPvR5/MlyaJc8QqHb4rJ6yM/l2STAKTLdyHCMipC+irBDQmOIfoj0k1rGt4NtymK16DMIXgoAgH1z77Q==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
- s=arcselector10001;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=znS+XcZALKgqlfdreirVhiZu8XZY7XjDM4P1wju/PPA=;
- b=Gsg77nrrLhQEC8Yt9LTWOCDOKkA/3Ox+BCNmgFinbERavqy9JA1hFuuCJCjSmaUTbOtRfWD7bT808v+nyB+L+waeRcH5jB22n4qSGm1WqWuOmPIz+lWZBIunmGiExvQrZIkFQCbV+6W1clCvtKoozMS6Br+PoH+Q7zYeNSlzWJPtat3Ub6vBy2q+SWIH/aa5+TTrNYFmzDSSuXWaHBtfikviaxsAVei4VxnYQmyfb7anCbPFz2CI/NR2rSCCxLQMXsedWTMgs/gDvabDBkYyvzQM8BFHq9/BJxwAdU0RuHmLG9j0TLMvJYx0NARTY7YXzd74a3yWoqVHQPysh9bMaQ==
-ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
- smtp.mailfrom=oss.nxp.com; dmarc=pass action=none header.from=oss.nxp.com;
- dkim=pass header.d=oss.nxp.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=NXP1.onmicrosoft.com;
- s=selector1-NXP1-onmicrosoft-com;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=znS+XcZALKgqlfdreirVhiZu8XZY7XjDM4P1wju/PPA=;
- b=r3b2Szm8CEqLDNJz6xsljtY3axfL7g9DwazOTszhF2UN1AI/HVqMwPrp1xjXRt69f5GUR0FuNU99iW0R6TOM5EoITLMm0NbZvCKrgcGx8Uh/zxJt6W003RHkWTM9hWpbwrGBBpf3xk9DBRbbwUHAhUzgQ+ARWyxE2eBTT27V7uoicsay1dKoQmOqVQV9gY7WMelA5xEHjw3pI/jsdf/V6TZw21cUqyquPHCe8N68AE6an4gC5oCPw8ims9tAf/xQwfbaa7xVJR89z6r3pjOqOnXVT2o3Na3IB1Ow+PpoI7kxDqdchuFkqVMO1xatzaF6hA5xrdALADvXbXI5qF6puA==
-Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
- header.d=none;dmarc=none action=none header.from=oss.nxp.com;
-Received: from MI3PR04MB12438.eurprd04.prod.outlook.com (2603:10a6:290:76::14)
- by GV1PR04MB517044.eurprd04.prod.outlook.com with HTTP via P2P; Mon, 14 Dec
- 2026 16:29:19 +0000
-Received: from MI3PR04MB12438.eurprd04.prod.outlook.com
- ([fe80::c715:c32:8bb1:b70b]) by MI3PR04MB12438.eurprd04.prod.outlook.com
- ([fe80::c715:c32:8bb1:b70b%4]) with mapi id 15.21.0709.014; Mon, 14 Dec 2026
- 16:29:19 +0000
-Date: Mon, 14 Dec 2026 10:29:10 -0600
-From: Frank Li <Frank.li@oss.nxp.com>
-To: Jelly Jia <jelly.jia@cixtech.com>
-Cc: vkoul@kernel.org, Frank.Li@kernel.org, robh@kernel.org,
-	krzk+dt@kernel.org, conor+dt@kernel.org, robin.murphy@arm.com,
-	devicetree@vger.kernel.org, cix-kernel-upstream@cixtech.com,
-	dmaengine@vger.kernel.org, linux-arm-kernel@lists.infradead.org,
-	linux-kernel@vger.kernel.org
-Subject: Re: [PATCH v8 11/15] dmaengine: arm-dma350: Configure peripheral
- transfers
-Message-ID: <ayAZVtU-oNzAv6k3@SMW015318>
-References: <20261214105632.1938335-1-jelly.jia@cixtech.com>
- <20261214105632.1938335-12-jelly.jia@cixtech.com>
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261214105632.1938335-12-jelly.jia@cixtech.com>
-X-ClientProxiedBy: PH7P220CA0036.NAMP220.PROD.OUTLOOK.COM
- (2603:10b6:510:32b::35) To MI3PR04MB12438.eurprd04.prod.outlook.com
- (2603:10a6:290:76::14)
+	dkim=pass (2048-bit key) header.d=linutronix.de header.i=@linutronix.de header.a=rsa-sha256 header.s=2020 header.b=vAqF3Z/0;
+	dkim=pass header.d=linutronix.de header.i=@linutronix.de header.a=ed25519-sha256 header.s=2020e header.b=dsYA08+R
+From: Sebastian Andrzej Siewior <bigeasy@linutronix.de>
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linutronix.de;
+	s=2020; t=1797265765;
+	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
+	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
+	 content-transfer-encoding:content-transfer-encoding;
+	bh=4kv1npMCxy26wic2yiOPTjt6hIgn12y1EJUJitEUIWc=;
+	b=vAqF3Z/07v1uDaggdXhOH76zNOFD+6CCfQeVFKFoEceLkMSFbF1/sYWysi18iPHTKHrb6y
+	+MC6n6KUN+A3fqqKB4sDTCl4QKQqp+WpEd1LjOBItR3Dq/RmG27Yq3Jqfx0gDrRjwAf1KN
+	m8OhdtNwSI3ICip2YVHP9nhY1vMnBV4cpv8c8aa4QO4DJoe/OQW3hfPb0iHgdDoJkbmySj
+	KWsFaEIvEO+Ts4dO/C2fQpj7joEyeuoo5gB202cWq9qY5ltnFo6EqviIGZSL4JzzPlGAqn
+	MRi5pv59GuCK7nG6XrV5f8BK5UOF0dyn1yHb80FbMt9j1ATJJ11TBdOHcDoo8g==
+DKIM-Signature: v=1; a=ed25519-sha256; c=relaxed/relaxed; d=linutronix.de;
+	s=2020e; t=1797265765;
+	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
+	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
+	 content-transfer-encoding:content-transfer-encoding;
+	bh=4kv1npMCxy26wic2yiOPTjt6hIgn12y1EJUJitEUIWc=;
+	b=dsYA08+RkIe8BkygtYeRlg64Yh+gx69B4r2CuNJRdZgla+GySwIIQzcyvPfmG6MCCIxeR2
+	I+0Ptqst3+s9JODg==
+To: linux-kernel@vger.kernel.org,
+	cgroups@vger.kernel.org,
+	rcu@vger.kernel.org,
+	linux-doc@vger.kernel.org
+Cc: Sebastian Andrzej Siewior <bigeasy@linutronix.de>,
+	Jonathan Corbet <corbet@lwn.net>,
+	Shuah Khan <skhan@linuxfoundation.org>,
+	Randy Dunlap <rdunlap@infradead.org>,
+	Ingo Molnar <mingo@redhat.com>,
+	Peter Zijlstra <peterz@infradead.org>,
+	Juri Lelli <juri.lelli@redhat.com>,
+	Vincent Guittot <vincent.guittot@linaro.org>,
+	Dietmar Eggemann <dietmar.eggemann@arm.com>,
+	Steven Rostedt <rostedt@goodmis.org>,
+	Ben Segall <bsegall@google.com>,
+	Mel Gorman <mgorman@suse.de>,
+	Valentin Schneider <vschneid@redhat.com>,
+	K Prateek Nayak <kprateek.nayak@amd.com>,
+	luca abeni <luca.abeni@santannapisa.it>,
+	Yuri Andriaccio <yurand2000@gmail.com>,
+	Yuri Andriaccio <yuri.andriaccio@santannapisa.it>,
+	"Paul E. McKenney" <paulmck@kernel.org>,
+	Frederic Weisbecker <frederic@kernel.org>,
+	Neeraj Upadhyay <neeraj.upadhyay@kernel.org>,
+	Joel Fernandes <joelagnelf@nvidia.com>,
+	Josh Triplett <josh@joshtriplett.org>,
+	Boqun Feng <boqun@kernel.org>,
+	Uladzislau Rezki <urezki@gmail.com>,
+	Mathieu Desnoyers <mathieu.desnoyers@efficios.com>,
+	Lai Jiangshan <jiangshanlai@gmail.com>,
+	Zqiang <qiang.zhang@linux.dev>,
+	Davidlohr Bueso <dave@stgolabs.net>,
+	Tejun Heo <tj@kernel.org>,
+	Johannes Weiner <hannes@cmpxchg.org>,
+	=?utf-8?q?Michal_Koutn=C3=BD?= <mkoutny@suse.com>,
+	Qais Yousef <qyousef@layalina.io>,
+	John Ogness <john.ogness@linutronix.de>
+Subject: [PATCH v7 0/7] sched: RT throttling cleanup and a bit of documentation
+Date: Mon, 14 Dec 2026 17:29:14 +0100
+Message-ID: <20261214-sched_dl-v7-0-7f8335bb9521@linutronix.de>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -98,125 +104,177 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-X-MS-TrafficTypeDiagnostic: MI3PR04MB12438:EE_|GV1PR04MB517044:EE_
-X-MS-PublicTrafficType: Email
-client-request-id: 43f489bd-3257-4150-bda5-6214ff24532e
-request-id: 10e72f85-20ec-421a-7cf6-08df59ff66de
-X-MS-Office365-Filtering-Correlation-Id: 10e72f85-20ec-421a-7cf6-08df59ff66de
-X-MS-Exchange-SenderADCheck: 1
-X-MS-Exchange-AntiSpam-Relay: 0
-X-Microsoft-Antispam:
-	BCL:0;ARA:13230040|376014|1800799024|7416014|19092799006|23010399003|366016|11063799006|5023799004|4143699003|56012099006|261009223027099003|6133799003|22082099003|18002099003|261022105027099003|261102123227099003|261026140227099003|261021121427099003|261022075727099003|261028144727099003|10067099003;
-X-Microsoft-Antispam-Message-Info:
-	X5uL+LcdezvZjz/cmRle3T1/jPpcjo7hVJMs1+GjvOp9YaHr7kWsg86c99XA9PNWZ1OmlBspUvTMgkXQVe+Q1fvbBxp+f7qBU/fMThtKOKpXqDJmcy4yYqKbHOKiMDV9pCw0q3xgPun0gUG31enJcElSkmbGEVTs+7xfK6OasVp9qY++eaMyrr9SZGkYyOFmA2HUcRUdAP3RQSvPi3Hwu/XW+/51bc0aF9QYYruZDOsUzqi8O0fiibxDKaRtXwvbTtZS0SsVKASBy8+DxqnBcdT3tDdac2T99YXE1mkR3hHVOXrKFATV3paokZVvKvrizLeVQk151uXOFSKetexTe8HJlA/9INa5PXTcbcHdafxdlD0cbyoYaJNMXN25sjo3mmm3OoUMp1J3QTltei496CeXZgkZ8jIfivT+zkYXqAu9/jz9iEqojXppEFQZXQoCS9x+IQMbvVLloGEAbMaSqncp9is3spuw2V9dM/KLFiXS6UnmO5KXaqvIbH9a4/WJCJ3Wy6oHw7BZ245TkhkLbUHTTUkO8pg+UQyBVBRyH/3gK/7zEtbPrdVtzKZzLwKHCqopwj+882gegXCfMf+KO/A5bi3r/j4QJZKJD2D7fSiwaljD7E7dlnkzaXVO9VWA
-X-Forefront-Antispam-Report:
-	CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:;PTR:;CAT:NONE;SFS:(13230040)(376014)(1800799024)(7416014)(19092799006)(23010399003)(366016)(11063799006)(5023799004)(4143699003)(56012099006)(261009223027099003)(6133799003)(22082099003)(18002099003)(261022105027099003)(261102123227099003)(261026140227099003)(261021121427099003)(261022075727099003)(261028144727099003)(10067099003);DIR:OUT;SFP:1101;
-X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
-X-MS-Exchange-AntiSpam-MessageData-0:
-	=?us-ascii?Q?FJB30m08a1xuygPkH7ZG1nwSSPffv9klaeUZ8eR3bVRF6QqpN65DqC7sy6oY?=
- =?us-ascii?Q?ZEDkb/Mwpvha1EnqhEWiC77bAEk+qY3S8Rw8n3IT3pMo1UIPEMT897cz5qWm?=
- =?us-ascii?Q?QVl7aTyRife5bELeKK2EbsGLNenRqkOtbh6m9mz8+qhuZ3EnC05x1jEqfM49?=
- =?us-ascii?Q?uacu/nc/4c8mp3EWKqO601xwD4/5BU8GPOLJIpTKrL9LkE3KX1VTbOBzljpz?=
- =?us-ascii?Q?csM2ylLoMAzAaXOj6bRzQ5twssJ3DnhBZ49rrbUiAhbkC8naDGnwVaYhcfDr?=
- =?us-ascii?Q?1xm74qyEVVkOK4aWuMCxGHqZYb3haBB582bcKPVnqX0xgE+vVdjv0wFVO3V2?=
- =?us-ascii?Q?63KZ6vOMnYZk5km72YSafdwTcXOOIGQqIfsu4WayqjZM7GCcrmn9kND7cDwb?=
- =?us-ascii?Q?xMR0aRfDkg5kCYjNtv3oKPchiRuq5+z4y1U307zYYmZtlBwGV4/7HfAax2JL?=
- =?us-ascii?Q?AqPJwa3uBh3ahQedqT2TSY17V6jZ47Pvjp3Ccqgg1/REOEgAetZJYU7k9mV+?=
- =?us-ascii?Q?MnULY8Zd6bO8jQkhTsdNMpFZv+WOD9LnihGVHr8XmLIUddFavTgmlE0yvD3j?=
- =?us-ascii?Q?0Fq5Uex5oIa98+e9ktDGuceTQczcxPiU8YaSsiHO2F/5bFVcPepyotgLaODs?=
- =?us-ascii?Q?P/UVTrY/HN8z0wkTlpEQm4DNzwbgk6v+RGLR8RsNVA412pyRKJZjnmfcmxkQ?=
- =?us-ascii?Q?kl0sKBl/yt0LoJCYfUXMm6Zr4a/fkI0nfMx5wwX8HJ82nIHnctfHvNi8BBp+?=
- =?us-ascii?Q?7wLQAm26uw77ZA5YEDs0frMQ/UaYEHfXl8r0+OxJh3F716jXj23bWmw6B9kZ?=
- =?us-ascii?Q?ch8vBOdKiHaYs4Qg32E/eazD6D4YL99MDmEJyDsiyLSIuU1C5RWLvlA2n77Z?=
- =?us-ascii?Q?z1GGFvcxFnArpjt6F+EsvgkXIXTtCEU6mfsdNz6CaHVWOEJGbTeKnhfPaFSx?=
- =?us-ascii?Q?p3Dx9XE4uycXfSBw1BBqprVVJss98x4DpdsWqcCX9GO3E8jtV5OO/A6xyCeA?=
- =?us-ascii?Q?8uh1KZeBohD0Fdyu2PC/cNDcVSa/FBJ9Y/VdXPud8VQcEQbYkN6FSd2h8uaM?=
- =?us-ascii?Q?hdQRien75snhn2oJXiv8V85OYCj74JlHUI8mwS8cGUTqICXCgy0Aal/4gwHA?=
- =?us-ascii?Q?6C7eejdb1t5pDJNexZCW3QQlHxuotqh1tbzAo3uN3FxPzww7lboDb0zt0SzV?=
- =?us-ascii?Q?zjnM3CNWIK2XGbriQVZ13KLCZTGwdB05htaMdbBztJtSSR3LTdptLcWFWe7H?=
- =?us-ascii?Q?wdhO8dNhrZd3fHyNPgPxL+xC8VxqcnUKRjBwr4nTjU+6xKN4AnesTNr2E5xk?=
- =?us-ascii?Q?W5/+Mfoz6id0bDhDGuKq9watvBPW5aI9xNBDHs+Ip65O6xvrz/+8wGDXfOGz?=
- =?us-ascii?Q?6X90Dwwb9E+cnlwEt9ReCuC5IcELREv4WP8blVv6habwL39gVvNgAGUMZEXZ?=
- =?us-ascii?Q?w4kdJ5BIoQJGlG8ad3qUBR7NinFovVABxM6UXLSP5ImXKtZCJf5DflErr+DQ?=
- =?us-ascii?Q?eHHvXQHmMpv2IolYMhwji8CGtOw5LO3s8ID6fbmPutv8LUfdhYG5PXqK8EGZ?=
- =?us-ascii?Q?a/SCQyXMAXjL+0XNmCp/6py8To4MFcZeejRLB6scHjcqDt6vAFK5SWubI3LB?=
- =?us-ascii?Q?5/4PkQ177VDMfkN3L5ksya7MjP3Y99hwjwwIQHc1EzDnSG9JwRXkJ1oL3PKW?=
- =?us-ascii?Q?H9rtQjrthp5IRYoMoVJpLpW1/Glem+r83CgpdCp+S/KYf+bYM+m5zwuyyqAt?=
- =?us-ascii?Q?J4ZP2mgSjiHt3uZ1JEwEcf31tXIc+LuGFCWhUr8olyLoYsu5taFE?=
-X-OriginatorOrg: oss.nxp.com
-X-MS-Exchange-CrossTenant-Network-Message-Id: 10e72f85-20ec-421a-7cf6-08df59ff66de
-X-MS-Exchange-CrossTenant-AuthSource: MI3PR04MB12438.eurprd04.prod.outlook.com
-X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 14 Dec 2026 16:29:18.9446
- (UTC)
-X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
-X-MS-Exchange-CrossTenant-Id: 686ea1d3-bc2b-4c6f-a92c-d99c5c301635
-X-MS-Exchange-CrossTenant-MailboxType: HOSTED
-X-MS-Exchange-CrossTenant-UserPrincipalName: brKyKhb/MxThkTv/3weZqYiGYw//3eNi4thRcKqO1cEfkoc7PEhK6um7Cgd7aJU5Fk+Hhnaz3CVcwSTWWrbjky71Gz2hjptffpER5yEvsIHSyO2l3gBp2Auv8idLTAvg
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: GV1PR04MB517044
+Content-Type: text/plain; charset="utf-8"
+X-Change-ID: 20261110-sched_dl-a9727787112f
+Content-Transfer-Encoding: quoted-printable
 
-On Mon, Dec 14, 2026 at 06:56:28PM +0800, Jelly Jia wrote:
-> From: Jelly Jia <Jelly.Jia@cixtech.com>
->
-> DMA-350 channels differ in trigger and bus-width support. Validate slave
-> configuration against each channel and register an OF request-line
-> translator which considers only registered, trigger-capable channels.
->
-> Map peripheral resource addresses during device_config(), not on each
-> preparation. Retain the physical-to-DMA resource translation and keep a
-> reference to each mapped configuration while prepared descriptors use
-> it, so reconfiguration cannot invalidate their addresses.
->
-> Reject zero burst lengths for configured directions. Release mappings
-> on the last configuration reference, including failed setup and channel
-> release. Slave transfer callbacks are added in the following changes.
->
-> Link: https://lore.kernel.org/axMZG43wX_tu2Qu7@SMW015318/
-> Signed-off-by: Jelly Jia <Jelly.Jia@cixtech.com>
-> ---
->  drivers/dma/arm-dma350.c | 208 +++++++++++++++++++++++++++++++++++++++
->  1 file changed, 208 insertions(+)
->
-> diff --git a/drivers/dma/arm-dma350.c b/drivers/dma/arm-dma350.c
-> index 0144b6ed8f8d..67a101bed236 100644
-> --- a/drivers/dma/arm-dma350.c
-> +++ b/drivers/dma/arm-dma350.c
-> @@ -12,9 +12,14 @@
->  #include <linux/dmapool.h>
->  #include <linux/io.h>
->  #include <linux/iopoll.h>
-> +#include <linux/kref.h>
-> +#include <linux/limits.h>
->  #include <linux/module.h>
->  #include <linux/of.h>
-> +#include <linux/of_dma.h>
-> +#include <linux/overflow.h>
->  #include <linux/platform_device.h>
-> +#include <linux/scatterlist.h>
->  #include <linux/slab.h>
->
->  #include "dmaengine.h"
-> @@ -202,12 +207,21 @@ struct d350_hw_cmd {
->  	dma_addr_t dma;
->  };
->
-> +struct d350_peripheral_config {
-> +	struct kref ref;
-> +	struct device *dev;
-> +	struct dma_slave_config slave;
-> +	dma_addr_t src_dma;
-> +	dma_addr_t dst_dma;
-> +};
-> +
->  struct d350_desc {
->  	struct virt_dma_desc vd;
->  	union {
->  		u32 command[16];
->  		struct d350_slave_cmd slave;
->  	};
-> +	struct d350_peripheral_config *config;
+People used to disable the RT throttling mechanism by writing -1 to
+/proc/sys/kernel/sched_rt_runtime_us. Since v6.12 they can still do this
+but they don't disable RT throttling anymore. Instead this throttling
+mechanism has been taken over by the fair_server which can be configured
+via debugfs.
+This is not really documented but a hint appeared a few cycles later in
+Documentation/scheduler/sched-rt-group.rst. This can be found once you
+know what you are looking for because this document describes the RT
+group scheduling (CONFIG_RT_GROUP_SCHED). The fair_server is used even
+without it.
+The then there is global DL resource control which also shares this
+file proc file (which is stuck if CONFIG_RT_GROUP_SCHED is enabled).
 
-why not direct embedded config here or d350_chan (if config is the same
-as for all desc)
+This little series:
+- Marks CONFIG_RT_GROUP_SCHED as broken because I was not allowed to
+  remove it.
 
-Frank
+- Moved DL usage of sched_rt_runtime_us to
+    /sys/kernel/sched/dl_period_us
+    /sys/kernel/sched/dl_runtime_us
+
+  This keeps the _us semantic that we used to have /proc. It _could_ be
+  changed to ns instead.
+  The updates to the proc interface are mirrored to the /sys interface
+  and back. A write to proc will produce a warning without
+  CONFIG_RT_GROUP_SCHED enabled.
+
+- rcutorture is not touched anymore. Joel Fernandes is working on it.
+  The rcutorture can be fixed independently since the sysctl variables
+  are no longer removed.
+
+- Adds sysfs interface under /sys/kernel/sched/cpuX to represent the
+  runqueues. The only knob for now is fair_server_{period|runtime}_ns
+  representing the fair_server parameters. If all goes well, debugfs
+  could be removed. The ext server could be moved, too.
+
+- I tried to correct/ update documentation while at it. I added the -doc
+  folks on Cc so they are aware. I can drop them in the next posting, I
+  expect that this gets routed via the sched/-tip.
+
+v6=E2=80=A6v7: https://patch.msgid.link/20261211-sched_dl-v6-0-0ccc98cd8c98=
+@linutronix.de
+  - #2 admission control
+    - sashiko keeps complaining about the skipped the RT check for the
+      sysfs interface and the rollback. I don't like it either. It was
+      meant to separate them (GROUP_RT and DL) but we decided to keep
+      the compatibility between those two. Now I redit the part and
+      GROUP_RT check is also performed from sysfs.
+      sched_rt_global_validate() has been changed to validate passed
+      arguments instead of global.
+    - The value 0 was not possible for runtime, now it is.
+  - Docs slightly updated as suggested by Juri.
+
+v5=E2=80=A6v6: https://patch.msgid.link/20261209-sched_dl-v5-0-2a3fa8558f35=
+@linutronix.de
+  - #2 admission control
+   - The sysfs parameters (period+runtime) are saved as int instead u64.
+     This simplifies much. Including unlocked reads and so on.
+   - sched_dl_try_boundary() uses a pointer as parameter so it can be
+     distiguished between an paramter which is updated and omitted.
+   - sysfs init is skipped for !CONFIG_SYSFS. Sashiko complains that the
+     kobj are allocated on per-CPU and added to rq and not allocated
+     at runtime and miss a release callback. Given that the rq is never
+     released I don't see why the kobj should be allocated at runtime.
+     The kobj adds 64bytes per-runqueue. If we don't want to increase
+     size of runqueue, I could make a separate structure but I don't
+     think that this changes much. Also I don't think that it makes
+     sense to relase it during CPU shutdown.
+   - Sashiko complains that the sysfs interface does not verify RT_GROUP
+     budget (which is marked broken). Do want that? It also complains
+     about the rollback in the RT_GROUP case which I am not to worried
+     about because we want to remove it=E2=80=A6
+   - The proc parsing is using a temp struct ctl_table to make everyone
+     happy again.
+  - Fair server sysfs
+   - Sashiko complains about 64bit variables (runtime+period) read
+     lockless which can be updated at the same time. I see this less of
+     a problem because those values are written to sysfs only and the
+     user issued the update. So it is not an unexpected update leading
+     to this. If this is considered imporant, I could add a seqcount to
+     cover this on 32bit.
+  - The docs were updated a bit.
+
+v4=E2=80=A6v5: https://patch.msgid.link/20261123-sched_dl-v4-0-d523e4d960d3=
+@linutronix.de
+  - Rewrite the warning in case the old proc interface is still used
+  - The proc and sysfs values are now the same.
+  - The section numbers have been removed and the reference to those
+    numbers has been replaced with reference macros.
+  - Add Documentation/ABI/testing/sysfs-kernel-sched for newly added
+    sysfs files.
+  - Rebased on top of tip/sched/core
+
+v3=E2=80=A6v4: https://patch.msgid.link/20261113-sched_dl-v3-0-a76ffa1cdeee=
+@linutronix.de
+  - Drop the cpu_active() verification for DL admission control updates.
+    Mathieu is working on getting it to work so I preserve it and don't
+    touch it.
+
+  - Drop the RCU-torture changes. Joel is reworking it so it no longer
+    needs to disable the RT-throttling (or the fair_server now).
+
+  - The proc/ sysctl knobs are not removed. Update to the sysctl
+    interface are mirror to the sysfs admission control but not the
+    other way around. An update to the sysctl interface without
+    CONFIG_RT_GROUP_SCHED enabled will print a warning.
+    LTP was complaining about the removal. On the other hand it was just
+    complaining that writting -2 to runtime resulted in EBADF instead
+    EINVAL. So=E2=80=A6
+
+v2=E2=80=A6v3: https://patch.msgid.link/20261110-sched_dl-v2-0-cc9399f7aeb1=
+@linutronix.de
+  - Corrected in wording sched-rt-group.rst (Pointed out by Randy)
+  - RCU-torture now disables the fair_server from its boost-thread. The
+    code expects the CPU to be active which is after the CPU-hotplug
+    notifier is run. An alternative would be to not start the
+    fair_server (in the RCU-torture built-in case).
+  - sched_dl_try_boundary() has now a private mutex to perform the
+    update. sashiko complains that the values are read outside of
+    sched_domains_mutex and written back while it is held, making it
+    possible to write stale period/ runtime values back.
+  - proper u64 casting for NSEC_PER_USEC multiplication.
+  - sysfs_dl_runtime is not static and accessed in
+    dl_bandwidth_enabled(). This was missed earlier.
+    The remaining sysctl_sched_rt_{runtime|period} are now also hidden
+    behind CONFIG_RT_GROUP_SCHED.
+
+v1=E2=80=A6v2: https://lore.kernel.org/all/20261105164724.yxONBd03@linutron=
+ix.de/
+  - Tejun and PeterZ asked for marking CONFIG_RT_GROUP_SCHED broken
+    first.
+  - Everything after patch #1 that got queued up.
+
+RFC=E2=80=A6v1: https://lore.kernel.org/all/20261023161348.t3lpPLQZ@linutro=
+nix.de/
+  - Try to remove RT-GROUP-sched after figuring out that it is useless.
+
+Signed-off-by: Sebastian Andrzej Siewior <bigeasy@linutronix.de>
+
+---
+Sebastian Andrzej Siewior (7):
+      sched: Mark RT_GROUP_SCHED broken
+      sched: Move DL's admission control to sysfs
+      sched: Add sysfs files for the per-CPU fair_server knobs
+      sched: Issue a warning for sysctl sched_rt_{period|runtime}_us on !RT=
+_GROUP_SCHED
+      Documentation/sched: Drop the section enumeration in sched-deadline
+      Documentation/sched: Add fairserver to sched-deadline
+      Documentation/ABI: Add sysfs-kernel-sched
+
+ Documentation/ABI/testing/sysfs-kernel-sched  |  42 ++++
+ Documentation/arch/arm64/asymmetric-32bit.rst |   2 +-
+ Documentation/scheduler/sched-deadline.rst    | 203 +++++++++-------
+ Documentation/scheduler/sched-rt-group.rst    |   7 +-
+ init/Kconfig                                  |   2 +-
+ kernel/sched/deadline.c                       | 338 ++++++++++++++++++++++=
+++--
+ kernel/sched/debug.c                          |  65 +----
+ kernel/sched/features.h                       |   2 +
+ kernel/sched/rt.c                             | 156 ++++++------
+ kernel/sched/sched.h                          |  84 +++++--
+ 10 files changed, 631 insertions(+), 270 deletions(-)
+---
+base-commit: af472be82873f9e0f184a44ec22aabb3a88c9577
+change-id: 20261110-sched_dl-a9727787112f
+
+Best regards,
+--=20=20
+Sebastian Andrzej Siewior <bigeasy@linutronix.de>
+
