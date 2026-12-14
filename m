@@ -1,143 +1,78 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.72.22
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797214619;
-	b=JcTQ5V7kH0KXu3saNDdK6pWTqlE9B9Y9VVzbm0zzMnhSqqGjh0O7+R7wNCvROguLdWiP
-	 UxFkJ2rOApSoJgs+UtRdfapY01Mvcydo/C1aQlPi/roFtUrqQuMVJbex4NTURxMcY/qGu
-	 0IeSiOrB320jpOn0E0+la0XCmn/Hl3hul4vV80nrqSPHJeIIu3qpIwx3PkqcoZYKTapwn
-	 5dYhrPsaDqQuFSSaoQjf+6zAjSTLSgVbH+FtG4jgpeorncCQViRzbkLVu0VyMYJZLw9o2
-	 lakUMp9o5OrMn1Ghi/b51qF/Ix5eLymwCmjtRrTF1XFgiQ9DthJjix8QyFOTK60UFvQ==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797214619;
-	h=DMARC-Filter:DKIM-Signature:Received:Received:From:To:CC:Subject:
-	 Thread-Topic:Thread-Index:Date:Message-ID:References:In-Reply-To:
-	 Accept-Language:Content-Language:X-MS-Has-Attach:X-MS-TNEF-Correlator:
-	 msip_labels:x-ms-traffictypediagnostic:x-ms-publictraffictype:
-	 client-request-id:request-id:x-ms-office365-filtering-correlation-id:
-	 x-ms-exchange-senderadcheck:x-ms-exchange-antispam-relay:
-	 x-microsoft-antispam:x-microsoft-antispam-message-info:
-	 x-forefront-antispam-report:
-	 x-ms-exchange-antispam-messagedata-chunkcount:
-	 x-ms-exchange-antispam-messagedata-0:Content-Type:
-	 Content-Transfer-Encoding:MIME-Version:X-OriginatorOrg:
-	 X-MS-Exchange-CrossTenant-AuthAs:X-MS-Exchange-CrossTenant-AuthSource:
-	 X-MS-Exchange-CrossTenant-Network-Message-Id:
-	 X-MS-Exchange-CrossTenant-originalarrivaltime:
-	 X-MS-Exchange-CrossTenant-fromentityheader:
-	 X-MS-Exchange-CrossTenant-id:X-MS-Exchange-CrossTenant-mailboxtype:
-	 X-MS-Exchange-CrossTenant-userprincipalname:
-	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
-	bh=sjW+kyD+ltAMlhnPPM2XsClfrs0Uu82g/tOMh7lsHXk=;
-	b=EM9eheLlznzwVFlonTQibQptCx0txefM3kTXBhm3yboE02nmy1P+szgasAG5LLHr1SYz
-	 6OvrzDvhPWMr97vaY10E1xA0Xjh6mVaaNpllZyl5MG2qsLGd9AUjocOCHUNkLeLw8A2lg
-	 IOt72O4y/MMA05zgzw/HzAV71HXvlf2fH5rVPzOLNNqBzskaZiHqv674jtAqQInBKyQDB
-	 2dAndmPPEnYVpMGOLimuuUe3EuMyNg088cghcAZqpCPVIpNCcgyCvjmq3D4jJC0Vi5afC
-	 KiguO8qtYvKJ9bLLHgesyal2mbn+2E532H5Z12o/Pe22Byqj1zqTasaBQTvghL3dTzA==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=nxp.com;
-	spf=pass smtp.mailfrom=nxp.com;
-	dkim=pass header.d=nxp.com header.i=@nxp.com header.a=rsa-sha256 header.s=selector1 header.b=bwfgr3LJ;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.72.22
-Received: from AM0PR02CU008.outbound.protection.outlook.com (mail-westeuropeazon11013022.outbound.protection.outlook.com [52.101.72.22])
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1797214620;
+	b=VvTbbYQ2xqtMYUVv0c0IBpXPwYm9+jSMjNz95vF2n2reWy6KKoIzOPyi5/e0GzeuANvp
+	 cxyjK/ejAjZCfcgu56jUqD4prSEHasAcq+Np3sxTQm/5OSaA7ce9cqvxfSE2tesxlPBK2
+	 SCF19fI+mvYbG1mD7ravdiB2d/TneFrHynwEwjrGUrrOUwCQpBbkiWbu1J5WgogZnLrv5
+	 iGV4lOaJ2dWn6XJvDq5zXLrsGCSVfoKAHU3YOXGxD9RivdttOL58vNcMsu7ihu2Exd2C0
+	 d4SI4LtYA3HxaP0EMfi3OhV+9SrMOkVi7+63DFhp8RFfleHvimXYdkq60PMhzayMIhw==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797214620;
+	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
+	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
+	bh=D6LxsbC1w9x/qGb0n5S9I4tMB1tgsJWTD/cb4/ZlFeM=;
+	b=PDt3IoOU27i1aIEY9Nln0gNhIR2e7RaJZxj1zpB7RdiBfXS3fA5NA3wfIe4A7RP0+z1p
+	 M7LV6aR+I+dDbakd+ud5KWEOluBPaJYCAMW6ATOOx1wxxydqmGrtqzC5NaVIv7WGZSX7x
+	 SI4YXOl0HFqPf58PeaXAydMaFmdkpbnSAE2c4i7bli7q9jiv6hbEIFsRZ2pRD+13WfUPJ
+	 eaq+xfyfx7ilkvDzeqEjsap9ijrx0Z2dMSh9obU+SaRHbq0o8QfKCT2CyT10VSAT/Xxz/
+	 +vjO5WxThPbgKKcx3AXpWttxBwCIH+/r5AJxHzqiIesL95gsDtsnhJD9SaCCPoiq0Bg==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="l231hSd/";
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 03997606A685;
-	Mon, 14 Dec 2026 02:16:58 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 03997606A685
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=nxp.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=nxp.com
+	by smtp.subspace.kernel.org (Postfix) with UTF8SMTPS id 636CB606A31D;
+	Mon, 14 Dec 2026 02:17:00 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=nxp.com header.i=@nxp.com header.a=rsa-sha256 header.s=selector1 header.b=bwfgr3LJ
-ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=SHOkCil0QrtWftw1mghfb8BS74/ZGQUcYXlyN0cXdLSgqivbkHVqi4FxpfRbHfqJXz6mS1/1jXBQdhozCbutkl62HKvfH8P9F34QnAIhFXfgtBFMdD3z1XU7QYd4DBisuzZmmPpMkKej2bnSBvI+VDWgNUcSagAG1Z23xDOThbyB5NcKJdNnFCm+/yrPG38V0FbCxgPaBu/yiF4H0dtT5+RCpt8uJSWLPv+w4dBIJRPTieql5wJHsdh4ctPytD7/1I6+BCRGgBPv5+srWiCh9piuPQfG9y1j+mBUTVgxflYeopN/vxO9ruOVvXJpG+/9Ekha+rPRL+r6tW0k/5Spxw==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
- s=arcselector10001;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=sjW+kyD+ltAMlhnPPM2XsClfrs0Uu82g/tOMh7lsHXk=;
- b=vgc9FCCt+0PHkHxueTXmdidJgA0QIFmxs5roRQFiQO8GmonaLY0oMSymA7shflOcvn53PspemNq6TYWCsIDsGO0qzKbN0hfREXPVuPylEpFbWQn1sHoXGpiH6BeIHEDgdWfPzFNETESiZ1Xt2kbeMhGdNQA/pTw63ky0YM37bkoswhq4QdyNWH9DG9fQ2pp+f9MPcv10BsYCgU4gF6DGtP7tEdnv5DVp8nVbaqcp/lKgd5BNxXAMUANxr6ZiCz/WsQft/2Tki8icE2A97Wz0szQqDixbS5+b5HRm9hQAVPauK3M4uzDFQac+coJAbs7JN6g2wKbn18ZWrykoo/D4Fw==
-ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
- smtp.mailfrom=nxp.com; dmarc=pass action=none header.from=nxp.com; dkim=pass
- header.d=nxp.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=nxp.com; s=selector1;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=sjW+kyD+ltAMlhnPPM2XsClfrs0Uu82g/tOMh7lsHXk=;
- b=bwfgr3LJHFPXeFsK79JJypcFLZ02EK4DfMXeSq1SvNTqDTw0QbL1jn//e3pNzElvweRWMcuUtUBKNUDVKVDVwVAs6sgwhNui2S8yvebmN0bypB814zYJqZ5af48c9SlOQ7yUObyw/R6R/I5g4PmAIbKxT8LE+vIsMtDY0IViuZqHcwPTLMXETyMdy9MP/0fOg/FgCXWhY5DcvT2RDuOi9EK/gUF1NXvWHnhvPc+ExgPKG0UQr39N7hNIyJUn4yBxscJj5Jd4+3S9Ht+XrxPq6bGdK8Lxv4ZokFR3IkjlmLIKG/ZhgGmvGCwZvDXE8Kug/e9va+VQnzZmg4aFPd+CXA==
-Received: from AS4PR04MB9338.eurprd04.prod.outlook.com (2603:10a6:20b:4e6::17)
- by AMBPR04MB879831.eurprd04.prod.outlook.com with HTTP via P2P; Mon, 14 Dec
- 2026 02:16:56 +0000
-Received: from AS4PR04MB9338.eurprd04.prod.outlook.com
- ([fe80::7c4c:9c56:8552:f680]) by AS4PR04MB9338.eurprd04.prod.outlook.com
- ([fe80::7c4c:9c56:8552:f680%7]) with mapi id 15.21.0709.014; Mon, 14 Dec 2026
- 02:16:55 +0000
-From: Wei Fang <wei.fang@nxp.com>
-To: Alex Guo <alexguo1023@gmail.com>, Clark Wang <xiaoning.wang@nxp.com>,
-	Andrew Lunn <andrew@lunn.ch>, Vladimir Oltean <olteanv@gmail.com>, "David S.
- Miller" <davem@davemloft.net>, Eric Dumazet <edumazet@kernel.org>, Jakub
- Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>
-CC: "imx@lists.linux.dev" <imx@lists.linux.dev>, "netdev@vger.kernel.org"
-	<netdev@vger.kernel.org>, "linux-kernel@vger.kernel.org"
-	<linux-kernel@vger.kernel.org>
-Subject: RE: [PATCH net] net: dsa: netc: Hide multicast entries from FDB dump
-Thread-Topic: [PATCH net] net: dsa: netc: Hide multicast entries from FDB dump
-Thread-Index: AQHdijVLgxRrewi3E02y/y3sxSr3brdbzanw
-Date: Mon, 14 Dec 2026 02:16:55 +0000
-Message-ID:
- <AS4PR04MB9338FDC218BE07686DFE9DB588502@AS4PR04MB9338.eurprd04.prod.outlook.com>
-References: <179707892888.2591688.1855358136182186576@gmail.com>
-In-Reply-To: <179707892888.2591688.1855358136182186576@gmail.com>
-Accept-Language: en-US
-Content-Language: en-US
-X-MS-Has-Attach:
-X-MS-TNEF-Correlator:
-msip_labels:
-authentication-results: mx.microsoft.com 1; dkim=none (message not signed)
- header.d=none;dmarc=none action=none header.from=nxp.com;
-x-ms-traffictypediagnostic: AS4PR04MB9338:EE_|AMBPR04MB879831:EE_
-x-ms-publictraffictype: Email
-client-request-id: 61d8a879-d167-44d4-93aa-18059665fe1a
-request-id: be198025-f3cc-45ea-cdc8-08df59885348
-x-ms-office365-filtering-correlation-id: be198025-f3cc-45ea-cdc8-08df59885348
-x-ms-exchange-senderadcheck: 1
-x-ms-exchange-antispam-relay: 0
-x-microsoft-antispam:
- BCL:0;ARA:13230040|366016|23010399003|1800799024|19092799006|7416014|376014|18002099003|22082099003|38070700021|10067099003|261022075727099003|261021123027099003|261021135927099003|261021121427099003|261026140227099003|261026121527099003|261102123227099003|261028144727099003|261022105027099003|261009223027099003|6133799003|56012099006|11063799006|3023799007;
-x-microsoft-antispam-message-info:
- Al2s6o7Z4NAkBJlsxgOs8h8hUi6KZV/8Y4SoJ6IzjK0ZJbffeUdEshD0KsbB4dDsd24VmmoWf527OocajIKFJnv+xj6UIxp8JSKZ/FgfFK2ZaIYzn2y8RK93rEp991o+HjSpgY6OFJjxbHDnSNZ6w1C2Lv6H9bJINZRav2hSxNcXRg01EeAy33xGTHyZJrWOBEcT3Bgsy5uAHkbneWbn9QMuu/DuSp5ZEp5/fyD5MPB1pW7/JPy6hMh+NemqYhfCLDOHv91Fna7EE4lbREcR1ENvLZOAcJ2j3t1T6a1vED3BtR8TaOZkm5AUQZRARsp920AEAI7o5bl2i03cZvy8/SawjH27YSwZCGUGCq4Lg5IJ4Aft4MmuDTqSL41isVz163j5Nl1U2XWtTGGjxKJf/Q1IuxQSMBho+XztmOX3UELiigzn8J2lC5qnJb54yo4KurjU+axCKhoAGmJLya4IKVlwLm9u4eMQqtiExLPYoYUCQXdyHgN95ZvKr5/2xu7+czQ4chZ3egwQNawQdG5MoOoq9xwPKFVuXEk7UEip39yJ3S/+2hKRr3i2NtnaVakBu254HlgzY+Owzzq33I9qi+Z95qiqvqavW1MeDjZuqnhFiR3L2CjGNdaFg6aPKXooUIzgzbyjG7boVoPaBkXnz2bVQ/zoZmjMtYwwAJp6JueWySmqTeebJkUD9fKiDglLW4JO6F2WQCfExPqpTVDm3Ww3TmHcbH5KH/CDcRKWY2U=
-x-forefront-antispam-report:
- CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:;PTR:;CAT:NONE;SFS:(13230040)(366016)(23010399003)(1800799024)(19092799006)(7416014)(376014)(18002099003)(22082099003)(38070700021)(10067099003)(261022075727099003)(261021123027099003)(261021135927099003)(261021121427099003)(261026140227099003)(261026121527099003)(261102123227099003)(261028144727099003)(261022105027099003)(261009223027099003)(6133799003)(56012099006)(11063799006)(3023799007);DIR:OUT;SFP:1101;
-x-ms-exchange-antispam-messagedata-chunkcount: 1
-x-ms-exchange-antispam-messagedata-0:
- =?us-ascii?Q?esAxbGh8l457/XTdtos+I0sZCp+CpGH4GLtdusCrljtHjh0hIUDXHq2UeDVX?=
- =?us-ascii?Q?JdHAGtKZNi7WfYrVi1AGt8nPmdIa//f9G77dKx1eATrUGqh6ZasMkOvJwR15?=
- =?us-ascii?Q?AB9jtVuUxJIO/CgbanBQH4D9C9GVj9YA9z0/L32JX/SOvLCkguafHZAAoLUA?=
- =?us-ascii?Q?eU8MCzEhBaTWlbiebCXJ5dQORMuXc9jdVU/iOjA903uiJkyt7e8qdgMKpmqg?=
- =?us-ascii?Q?fkskeP5LTUreDKN2HRLzz75YQ9CouI0f4xIO9n+UOmlxlcFrrjjzDDi5K+9a?=
- =?us-ascii?Q?xIHH6JT2p6pBn4A1EMbjQlnGImj9C8VQj7CrWUEQRGhSO6FWQLMzw98f4dO0?=
- =?us-ascii?Q?9CWCapKbfxEhC0ND563MiAzkQrXQkRcV/PYzcnGUU/Xl06Li5gVDCu/nTYOD?=
- =?us-ascii?Q?xOeoNxHGeI6XyyESL8Wb72yIIHsN4FHHJH2TPmlXR69phJ1lA97y01pdSx3u?=
- =?us-ascii?Q?gmbS4TYxkoaQ5MW441pVDJok2EbZA8XVzC/2CsIh8Z05cWcv2KyvK77Czwgp?=
- =?us-ascii?Q?hessN2gfGipt5tHQCOZ49Ojbj5CHglmXWnYYApLeSibw8jEOcG4FOCtT9WYR?=
- =?us-ascii?Q?29KnuI/sG48Jw+aEshZrbdKeXkVlwjoqa+FHrXn08fQZJUnnuM8X4iLphxGM?=
- =?us-ascii?Q?p81KJ9JyATIxghP47FGXjQUnvdtcQu1VGWvIy6kaeHh+bd9BmzoWwJ9t32UA?=
- =?us-ascii?Q?EzfuVK0EyFb2/57WSp/Wukhxp65qUs5bQBTg9vE40GY92KFcEK4kIs73k/MT?=
- =?us-ascii?Q?330Sh4Xqp13SMfmbJnyD05whKupSB6pnX9FnhFxaX+Ume39OOrSGF4lDSEoQ?=
- =?us-ascii?Q?+ipCtgFdcwq4FXCIrO/Qe8dvHwvX0Sp47J1ZF3hr+tW/KhWp9cHnN5fcZ7QE?=
- =?us-ascii?Q?5cOm9pyC89HSLdjqrw/IO9rWKjT7N2njxWJkwUWXJLNjpsbHqqV8IpJD9eOU?=
- =?us-ascii?Q?dM38jKfa9AQ5oFyJyuVroO3ygQy8dQcNwHB0nQK373CYKAYqUP4Ggsobqs8I?=
- =?us-ascii?Q?D8ym4FIhtC27uoe788Pj22hLZnTDfeTTrtyIgTyu6Dn2Hl5b9xtppdN9gUzc?=
- =?us-ascii?Q?t3UL98oDdC8NFC8+cFxlcxfVaAIZ0bHJwOn7bcYEM5acEEfHeWGhs+xeYl6A?=
- =?us-ascii?Q?rYyoqAxwvdZdiyiq/Ni+UjE7V3IJ9XV3CmXQpPM5FesPdaG9DSxizWwszYD9?=
- =?us-ascii?Q?RP42JktBm0TYD7A+ODo/snJ6Yx6jICgGIPeEFVlbX4Nw1CEQWwniUPJESJPL?=
- =?us-ascii?Q?sVFjmHJBsYZu6rfV4hgKwHPM70wynzvTfwXfZp5G+0jaeW9ODF4dsExg0gPO?=
- =?us-ascii?Q?zSVxu7w8c2QLRFxqTAwg0SViiKFHqwWZHh6ogLUv843o+tKYfCwSerUg+3Qn?=
- =?us-ascii?Q?FhhU+7aK9ZlnH50Hec7Z3xJQhEHZJyIh+6a/xnlhYZEWxPFxO9xrjdlcO7tR?=
- =?us-ascii?Q?sXJ2sK4VB2l34b1FitaIwT+beExNgWe5SR+Sbbkdb481BOI4Zn1aMb2V5h1M?=
- =?us-ascii?Q?ugdg2qj23CDZvG452ol1SCceKqufCW+UzNwZGX0Sn2iqAi1W5oIaNTfWClML?=
- =?us-ascii?Q?Z9fq6QoqiaDovbPsgtFhKI3bkzr9H0Eq8+b/aRFKDUAnqPAuzSXMbf1mj4xi?=
- =?us-ascii?Q?wYlWHXxjO4DVPaF+znL6/0ixzmpnRzlvgl5wX5BcP4dm6iGfTX2FY6kkHhHW?=
- =?us-ascii?Q?dLuNsBgCO1e2OlpqIUIgd5mXWjtFlZs+KBzmjkTsnF1MPPou?=
-Content-Type: text/plain; charset="us-ascii"
-Content-Transfer-Encoding: quoted-printable
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=l231hSd/
+Received: by smtp.kernel.org (Postfix) with UTF8SMTPSA id 64F6D1F01563;
+	Mon, 14 Dec 2026 02:16:59 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797214620;
+	bh=D6LxsbC1w9x/qGb0n5S9I4tMB1tgsJWTD/cb4/ZlFeM=;
+	h=From:To:Cc:Subject:Date:In-Reply-To:References;
+	b=l231hSd/bTv6oNF2XwiLbfSu+efHhq0gcFVHck08ae3Qphy97nvoW7EMlvi/dCwZ5
+	 xgG1tgp9wKyhNtCW5p/e8hzRWyvRC3IUkaOJ1Re5g311Hu2v2bCsOUFJMcfkiP9pYg
+	 CIhrX61fKKlQaTeFuobA42mxPjeHApce4rmrTksbij/8u0O0AsTO+dZkDjlz9sn1jQ
+	 2JM3L/MgwDs8Ft8Ed5fKvCyZ99guUTDMKeLEYpdmnOU3O0ju/HYCc1ccO656HpZs8v
+	 D2+43YSGGkrHpFBGRKyDmQcHSxxvQwgtrH6rVz/3C0jLWZTyM1+KcR0vcLxNeEGxUk
+	 W7r+WqfuzCIsw==
+From: Jarkko Sakkinen <jarkko@kernel.org>
+To: keyrings@vger.kernel.org
+Cc: Jarkko Sakkinen <jarkko@kernel.org>,
+	linux-doc@vger.kernel.org,
+	linux-integrity@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	linux-security-module@vger.kernel.org,
+	Alec Brown <alec.r.brown@oracle.com>,
+	Ard Biesheuvel <ardb@kernel.org>,
+	"Daniel P. Smith" <dpsmith@apertussolutions.com>,
+	David Howells <dhowells@redhat.com>,
+	Dmitry Kasatkin <dmitry.kasatkin@gmail.com>,
+	Eric Snowberg <eric.snowberg@oracle.com>,
+	James Bottomley <James.Bottomley@HansenPartnership.com>,
+	James Morris <jmorris@namei.org>,
+	Jason Gunthorpe <jgg@ziepe.ca>,
+	Jonathan Corbet <corbet@lwn.net>,
+	Jonathan McDowell <noodles@meta.com>,
+	Justin Stitt <justinstitt@google.com>,
+	Mimi Zohar <zohar@linux.ibm.com>,
+	Paul Moore <paul@paul-moore.com>,
+	Peter Huewe <peterhuewe@gmx.de>,
+	Randy Dunlap <rdunlap@infradead.org>,
+	Roberto Sassu <roberto.sassu@huawei.com>,
+	Ross Philipson <ross.philipson@gmail.com>,
+	"Serge E. Hallyn" <serge@hallyn.com>,
+	Shuah Khan <skhan@linuxfoundation.org>,
+	Jonathan McDowell <noodles@earth.li>
+Subject: [PATCH v2 07/32] KEYS: trusted: Open code tpm2_buf_append_auth()
+Date: Mon, 14 Dec 2026 04:13:54 +0200
+Message-ID: <20261214021420.1799762-8-jarkko@kernel.org>
+X-Mailer: git-send-email 2.47.3
+In-Reply-To: <20261214021420.1799762-1-jarkko@kernel.org>
+References: <20261214021420.1799762-1-jarkko@kernel.org>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -147,104 +82,76 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-X-OriginatorOrg: nxp.com
-X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-AuthSource: AS4PR04MB9338.eurprd04.prod.outlook.com
-X-MS-Exchange-CrossTenant-Network-Message-Id: be198025-f3cc-45ea-cdc8-08df59885348
-X-MS-Exchange-CrossTenant-originalarrivaltime: 14 Dec 2026 02:16:55.7268
- (UTC)
-X-MS-Exchange-CrossTenant-fromentityheader: Hosted
-X-MS-Exchange-CrossTenant-id: 686ea1d3-bc2b-4c6f-a92c-d99c5c301635
-X-MS-Exchange-CrossTenant-mailboxtype: HOSTED
-X-MS-Exchange-CrossTenant-userprincipalname: JxBw241INB0d9EFVA29GhbJaBpna4DWZH0Fo9w48myHzCCl71qeREDbJIH5iPw5aFJir268yJd1yW//IQsX2Rw==
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: AMBPR04MB879831
+Content-Transfer-Encoding: 8bit
 
-> The NETC switch keeps FDB and MDB entries in the same hardware FDB
-> table: netc_port_mdb_add() simply calls netc_port_fdb_add().
-> netc_port_fdb_dump() walks the table for the port and reports every
-> entry it finds to the DSA dump callback, so groups added with "bridge
-> mdb add" (or by snooping) show up in "bridge fdb show" as static FDB
-> entries of the port.
->=20
-> Skip multicast addresses in the dump, as done for sja1105 and in commit
-> d42bce414d1c ("net: dsa: b53: skip multicast entries for fdb_dump()").
-> The skipped entries still count against the loop limit.
->=20
-> Fixes: 46d6407692c8 ("net: dsa: netc: add FDB, STP, MTU, port setup and
-> host flooding support")
-> Signed-off-by: Alex Guo <alexguo1023@gmail.com>
-> ---
->=20
->     Evidence that the bug can trigger:
->     - "bridge fdb show" -> dsa_user_fdb_dump() net/dsa/user.c:560 ->
->       .port_fdb_dump (drivers/net/dsa/netc/netc_main.c:2412) ->
->       netc_port_fdb_dump() :1642 -> ntmp_fdbt_search_port_entry() :1665 -=
->
->       cb() :1676 for every hit, with no address class check.
->     - "bridge mdb add" -> .port_mdb_add netc_port_mdb_add() :1693-1697 ->
->       netc_port_fdb_add() -> netc_port_set_fdb_entry() stores the group i=
-n the
->       same table with port bitmap BIT(port) (:644, :693-694).
->     - The search matches the port bitmap
-> (drivers/net/ethernet/freescale/enetc/
->       ntmp.c:790-792), so a group with this port as member is returned an=
-d
->       reported. Normal user (CAP_NET_ADMIN) action, wrong output.
->     - The check is written as "if (!multicast) { cb(); }" instead of
->       "continue" so the loop guard counter (++cnt) still runs for every e=
-ntry.
->=20
->     Similar fixes:
->     - 02c652f54650 net: dsa: sja1105: hide all multicast addresses from "=
-bridge
->       fdb show" - the seed; same shared FDB/MDB table, same fix.
->     - d42bce414d1c net: dsa: b53: skip multicast entries for fdb_dump() -=
- same
->       fix with is_multicast_ether_addr() before the callback.
->=20
->     How it was found: by an LLM-based static analysis tool that starts fr=
-om
->     existing bug fixes and looks for other code with a similar bug patter=
-n,
->     then confirmed by reading the code. It has not been reproduced at
->     runtime. Compile-tested only (x86_64 allmodconfig); not tested on rea=
-l
->     hardware.
->=20
->  drivers/net/dsa/netc/netc_main.c | 11 ++++++++---
->  1 file changed, 8 insertions(+), 3 deletions(-)
->=20
-> diff --git a/drivers/net/dsa/netc/netc_main.c
-> b/drivers/net/dsa/netc/netc_main.c
-> index 1225ff8153d4..6097a6ec2193 100644
-> --- a/drivers/net/dsa/netc/netc_main.c
-> +++ b/drivers/net/dsa/netc/netc_main.c
-> @@ -1673,9 +1673,14 @@ static int netc_port_fdb_dump(struct dsa_switch
-> *ds, int port,
->  		if (vid >=3D NETC_VLAN_UNAWARE_PVID(ds-
-> >max_num_bridges))
->  			vid =3D 0;
->=20
-> -		err =3D cb(keye->mac_addr, vid, is_static, data);
-> -		if (err)
-> -			break;
-> +		/* The FDB table is shared by FDB and MDB entries, but
-> +		 * "bridge fdb show" only wants to see unicast addresses.
-> +		 */
-> +		if (!is_multicast_ether_addr(keye->mac_addr)) {
-> +			err =3D cb(keye->mac_addr, vid, is_static, data);
-> +			if (err)
-> +				break;
-> +		}
->=20
->  		/* To prevent hardware malfunctions from causing an
->  		 * infinite loop.
-> --
-> 2.43.0
+tpm2_buf_append_auth() has a single call site and most of its parameters
+are redundant. Open code it to the call site so that less cross-referencing
+is required while browsing the source code.
 
-Thanks!
+Reviewed-by: Jonathan McDowell <noodles@earth.li>
+Signed-off-by: Jarkko Sakkinen <jarkko@kernel.org>
+---
+ security/keys/trusted-keys/trusted_tpm2.c | 40 ++++-------------------
+ 1 file changed, 7 insertions(+), 33 deletions(-)
 
-Reviewed-by: Wei Fang <wei.fang@nxp.com>
-
-
+diff --git a/security/keys/trusted-keys/trusted_tpm2.c b/security/keys/trusted-keys/trusted_tpm2.c
+index f08f7eac39ab..fcac4ab80fa3 100644
+--- a/security/keys/trusted-keys/trusted_tpm2.c
++++ b/security/keys/trusted-keys/trusted_tpm2.c
+@@ -197,36 +197,6 @@ int tpm2_key_priv(void *context, size_t hdrlen,
+ 	return 0;
+ }
+ 
+-/**
+- * tpm2_buf_append_auth() - append TPMS_AUTH_COMMAND to the buffer.
+- *
+- * @buf: an allocated tpm_buf instance
+- * @session_handle: session handle
+- * @nonce: the session nonce, may be NULL if not used
+- * @nonce_len: the session nonce length, may be 0 if not used
+- * @attributes: the session attributes
+- * @hmac: the session HMAC or password, may be NULL if not used
+- * @hmac_len: the session HMAC or password length, maybe 0 if not used
+- */
+-static void tpm2_buf_append_auth(struct tpm_buf *buf, u32 session_handle,
+-				 const u8 *nonce, u16 nonce_len,
+-				 u8 attributes,
+-				 const u8 *hmac, u16 hmac_len)
+-{
+-	tpm_buf_append_u32(buf, 9 + nonce_len + hmac_len);
+-	tpm_buf_append_u32(buf, session_handle);
+-	tpm_buf_append_u16(buf, nonce_len);
+-
+-	if (nonce && nonce_len)
+-		tpm_buf_append(buf, nonce, nonce_len);
+-
+-	tpm_buf_append_u8(buf, attributes);
+-	tpm_buf_append_u16(buf, hmac_len);
+-
+-	if (hmac && hmac_len)
+-		tpm_buf_append(buf, hmac, hmac_len);
+-}
+-
+ /**
+  * tpm2_seal_trusted() - seal the payload of a trusted key
+  *
+@@ -540,9 +510,13 @@ static int tpm2_unseal_cmd(struct tpm_chip *chip,
+ 		 * could repeat our actions with the exfiltrated
+ 		 * password.
+ 		 */
+-		tpm2_buf_append_auth(buf, private->policyhandle,
+-				     NULL /* nonce */, 0, 0,
+-				     private->blobauth, private->blobauth_len);
++		tpm_buf_append_u32(buf, 9 + private->blobauth_len);
++		tpm_buf_append_u32(buf, private->policyhandle);
++		tpm_buf_append_u16(buf, 0);
++		tpm_buf_append_u8(buf, 0);
++		tpm_buf_append_u16(buf, private->blobauth_len);
++		tpm_buf_append(buf, private->blobauth, private->blobauth_len);
++
+ 		if (tpm2_chip_auth(chip)) {
+ 			tpm_buf_append_hmac_session(chip, buf, TPM2_SA_ENCRYPT,
+ 						    NULL, 0);
+-- 
+2.47.3
 
