@@ -1,51 +1,63 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797246157;
-	b=ofozrEDeliUhkkn2squaLU9oEupy7uGb8plu3kDDTrDEnsCwub2k/FGLiWLnqk0s3b/c
-	 8V2e9GUpqhVwnu07PZXh9dRniZYs0hgIi6kLwSkUQ+GRNS0XSeXdTf+OCxQPbRskiDHL/
-	 3+ndHGhYR+auCRSabZEcDg3zY4bdRytktUKpx1ugpb3Vr4fGeA5GbCv9xZJDRBG7T8XHZ
-	 b5BctP1VmgNlg5sAy8YLb8zpaFWxlGWwVpYTCbbL8YnS1UZA75CQyyWjKEkPap7VbSeGP
-	 I4S88h2l9YPvMQp+eQ9dVIz34Cah4qVAGb5BCB1Z8ebp141GO0U6/PAPjCg5Wlf6itw==
+	t=1797246179;
+	b=eRj/c0nIAiHVflGxRqFDSDQeZ4yMxUh6FM9Ki3ErKeRAQtCeY4dnP5wYHntjCoSm4OvF
+	 IXXfHZrKKts7JgVvSqzZG/K6A6D2sVwZ9tqC12gQmpFx/Gu8yKeyw2mdsiUhRALUnBaTi
+	 D3hNQ5l2xA/3dvOrM+7bvD4Pay9uKS2mb3TkJ8ajCTL0xfZ8BIqWIwC9OoNYQSEP0ApIi
+	 qcxmZZd7eVjkZZ0MQgMuDupZNa7bB0vE8rCHC7yokxSrYad6S2zy1XdF2k6zhQk2/njJH
+	 JNe9OMLfkTWi3Yx8dRsRhsS0WSlYHFz9qFi2cl9LWIUVmzwZ3i7JAixf0cT3ajaCamQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797246157;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797246179;
 	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
 	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=EPH6zAFEnXG9jaMgUJFZ1TDWjKWQjgZHsMWRczhP7Bo=;
-	b=zxrWI/ZKCMO9TgK6q4nzjfTwe5b6NKmbhiWd787tZZaCu5cfwKX0Ccfl8G+/YrkkVipb
-	 lWLwpV1NZA4RMR2paa9x9cMKIpGy5m1IPAHfNGV8PmpruIWYXbw481QGG68a6lq/XwaDk
-	 Hsi0YspXwo8qUWkAoXmEPlD4QZCbpa6ciIBZlD5tXXUDeUhE1b2XFL4zUVL7pU2EvVlhU
-	 AyV2nR6/dIsuXPYYQT4fy1vo0KGP6QOOD0amL4LOGIfTJ7L5TYmkmL2Fnh0GJwsVcs1RS
-	 BWNr2u6h2LRBISHQ+yP5EPeFdJufICIJ0hdvzA9a50LJLsDfYiyxJhWeDiztQW8gVhg==
+	bh=1J/vMEWUFs4BpgsqPeeSbUmd6M5u9IT375gnZR+VLyo=;
+	b=0qaXUDQZubVDFJacsMstZn/LBAMwCxa0ZoKmtDOUou/duFibyq2QGTpK5Q6pYB4nbUA/
+	 wELpPjITKxvz21DPIykhEAR+e/DuT+2kbyncdK0B56okOwj3wWSoUyA4OdqZd6bPS4y90
+	 p2LbGI7F+k1Ecy9KrARFwCo/h2D+R6LpvaAY/ke2aUYN5zkzO7TRjB9tQ4CFeN/Uz9reO
+	 wekWlgXq+QjTVd3EYH+Hy+sTpI6MsgycctxZSt5+W44O4fW5gqEjOGDtQsc6e2VRtpsKw
+	 kCbaYPmjOQCjy6YFznpiz+94PVOjMPkzDGteuOkddDRcWYcL5ge06wtDQcXNF9S8IEA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ICKFFxtG;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=EUbrfAiG;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E42CB606A31D
-	for <linux-kernel@vger.kernel.org>; Mon, 14 Dec 2026 11:02:36 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4A5B9606A327;
+	Mon, 14 Dec 2026 11:02:59 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ICKFFxtG
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 5C0B31F00936;
-	Mon, 14 Dec 2026 11:02:35 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=EUbrfAiG
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 134CD1F01563;
+	Mon, 14 Dec 2026 11:02:55 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797246156;
-	bh=EPH6zAFEnXG9jaMgUJFZ1TDWjKWQjgZHsMWRczhP7Bo=;
+	s=k20260515; t=1797246178;
+	bh=1J/vMEWUFs4BpgsqPeeSbUmd6M5u9IT375gnZR+VLyo=;
 	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=ICKFFxtGjtHnwF+rc7Te7X1UXqlC3h4Kz/EhPAxGuLtIIF9mCkwAVyJVFPPFdGojl
-	 C8gG6cV46EX+Bo/aBSKRYgW7E/mrSO4UrbCevUaRYEJ3Nfj+7cJGMX38KWA4bg0rdX
-	 47S/t/8Pc3vXeKVnrNtpVWWOPtRcw3gUBhr/7LRdokCoPeEP7GNCnPfZ7MJGo3+x7z
-	 I9G7wHQOlxNp2Ama+moGPDtF4R4yJ/DAVilJypqjWVzKQLfG3GbLHwYDjCSHtwbsc4
-	 VqqGG7CLvkg0aco0LZ0AYlkVJUuPmI7srM64tVUBqxgTvAvehZqTUN57gSoF4RpxO2
-	 veTcIDFajHP/g==
-Date: Mon, 14 Dec 2026 12:02:31 +0100
-From: Thorsten Blum <blum@kernel.org>
-To: Francisco Maestre <francisco@maestretorreblanca.com>
-Cc: linuxppc-dev@lists.ozlabs.org, linux-kernel@vger.kernel.org
-Subject: Re: [PATCH v2] macintosh: windfarm_ad7417: fix coding style issues
-Message-ID: <ax_Mx--R-BnumkLa@kernel.org>
-References: <20260503005723.68888-1-francisco@maestretorreblanca.com>
+	b=EUbrfAiGJKb1bGtBTlIjWBE9CsGTFEZe4YMUJaNQg6/BqiRo8kbCZWD3Ak4dJs9XM
+	 hbidVJn2OPibYuKxzc6ON95g6RHMA5JkZh4MP/tuL5WVPdclTYVlLEVmzo2Y6zIg0G
+	 M1qmrUXx6KI2HWTJJU92VSklfW6zfhWHch7c62djW4hi0hKDHgne/9rfH2JSnG+Q9V
+	 NED5Ae6qfN9kvBBI7Rlm19AGy2jwQXK4an7kYMqvzcAtmBSbt3U3vyobyj4PVCXfLJ
+	 ZNvrhtnSbYgRmOJrae+EvhAm0uHQz7jUNgI+LsiGXcLaNWqLT1VVbx8tAWxhapidsN
+	 AOb7cKyOrnaFA==
+Date: Mon, 14 Dec 2026 11:02:52 +0000
+From: Will Deacon <will@kernel.org>
+To: Josh Poimboeuf <jpoimboe@kernel.org>
+Cc: x86@kernel.org, linux-kernel@vger.kernel.org,
+	live-patching@vger.kernel.org,
+	Peter Zijlstra <peterz@infradead.org>,
+	Joe Lawrence <joe.lawrence@redhat.com>, Song Liu <song@kernel.org>,
+	Catalin Marinas <catalin.marinas@arm.com>,
+	linux-arm-kernel@lists.infradead.org,
+	Mark Rutland <mark.rutland@arm.com>,
+	Nathan Chancellor <nathan@kernel.org>,
+	Nicolas Schier <nsc@kernel.org>,
+	Herbert Xu <herbert@gondor.apana.org.au>,
+	Miroslav Benes <mbenes@suse.cz>, Petr Mladek <pmladek@suse.com>,
+	ardb@kernel.org
+Subject: Re: [PATCH v5 09/22] crypto: arm64: Move data to .rodata
+Message-ID: <ax_M3Ienu9ewumSO@willie-the-truck>
+References: <cover.1797232818.git.jpoimboe@kernel.org>
+ <3485a8b7230a5d23eb51d1c3884085161be1be80.1797232818.git.jpoimboe@kernel.org>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -57,48 +69,24 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-In-Reply-To: <20260503005723.68888-1-francisco@maestretorreblanca.com>
+In-Reply-To: <3485a8b7230a5d23eb51d1c3884085161be1be80.1797232818.git.jpoimboe@kernel.org>
 
-Hi Francisco,
+On Sun, Dec 13, 2026 at 11:28:01PM -0800, Josh Poimboeuf wrote:
+> Data embedded in .text pollutes i-cache and confuses objtool and other
+> tools that try to disassemble it.  Move it to .rodata.
 
-On Sat, May 02, 2026 at 07:57:23PM -0500, Francisco Maestre wrote:
-> Fix several coding style issues detected by checkpatch.pl:
+Sounds like an objtool problem to me... Can it handle compiler-generated
+literal pools? What about kcfi hashes?
+
+Which tools apart from objtool get "confused"? What actually goes wrong?
+
 > 
-> - Add missing space before open parenthesis in switch statement
-> - Fix duplicated word 'a' in two comments ('a a' -> 'a')
-> - Replace bare -1 return values with proper -EIO error code
-> - Fix alignment of dev_dbg() argument continuation line
-> - Use !ptr instead of ptr == NULL for NULL pointer check
-> 
-> Signed-off-by: Francisco Maestre <francisco@maestretorreblanca.com>
+> Signed-off-by: Josh Poimboeuf <jpoimboe@kernel.org>
 > ---
-> v2: Resend as individual patch, not part of an unrelated series.
->  drivers/macintosh/windfarm_ad7417_sensor.c | 14 +++++++-------
->  1 file changed, 7 insertions(+), 7 deletions(-)
+>  lib/crypto/arm64/sha2-armv8.pl | 18 ++++++++++++------
+>  1 file changed, 12 insertions(+), 6 deletions(-)
 
-[...]
+Worth noting that this perl script is inherited from openssl, so it
+would be nice to avoid changing if it possible.
 
-> @@ -63,7 +63,7 @@ static int wf_ad7417_temp_get(struct wf_sensor *sr, s32 *value)
->  
->  error:
->  	mutex_unlock(&pv->lock);
-> -	return -1;
-> +	return -EIO;
-
-Please separate the cleanup from the errno changes since those reach
-userspace. A failed sysfs sensor read would change from EPERM to EIO.
-
-> @@ -141,12 +141,12 @@ static int wf_ad7417_adc_get(struct wf_sensor *sr, s32 *value)
->  
->  	error:
->  		dev_dbg(&pv->i2c->dev,
-> -			  "Error reading ADC, try %d...\n", i);
-> +			"Error reading ADC, try %d...\n", i);
-
-This would fit easily on a single line.
-
-checkpatch.pl shows a few more warnings, some of which would fit well
-into your cleanup.
-
-Thanks,
-Thorsten
+Will
