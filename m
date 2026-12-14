@@ -1,99 +1,69 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=74.125.82.182
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797263181;
-	b=Qv4n/pYrQWku+FHyK1tOMS5B6264nnCj9bgfTZ1nwUlxc87AzrNztbv91BQ3qJPtI/0w
-	 pHEwxIcaWYdIev5qyPYTODW/LqwT1vToLuVia7ozpZfCsPAhxIFZO2N3c2zw3Spp740FU
-	 2ZtsnEs9PyJO0bbW8HP/2ow+jg4jCYsPmLDDsyut4ArpuqMBpT2nmALvFIPxHixThMowL
-	 FlOMSr8iqi8mwcO8trAZ0furqalLEQ1yENeWHaHmFZ0NxPnPLn6iJfcec/sMGIr4ssE1L
-	 Ef/74TTHsZMvByLD+i1BM4eFk8P8LYQ68Y18deoLQr50gnUKwIEhsxkmgcGGdfTLQSQ==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797263181;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
-	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
-	 Message-ID:Subject:To:Cc:Content-Type;
-	bh=oO7PeGpZBjCY2DwWVGkT0SCf1tueZ178irWddqtVUVg=;
-	b=W+lP3uZkNvC3f1iOEHh9ur9EH9yg98PLZdE/IklLti7QqEadJ7AEO+Y3tPT02gS6beYp
-	 1KaHav8DWb5vOHtwu56USK7GrkdEfUPwTZVteddH76RU8DkZ5LkvnvahgzKK4+rX/DHul
-	 7Wyn8EEshs/Za194K4zFDt5dYbUqjWt0/vWdgq+hyJa68jdE71IjZBnv/dJjYI5mk3Ci4
-	 3VVKiHKcIThp2XTx7Oi/UHBWsf/J/fRukpsu6yzt3yrFhs/FsjHOajW5mPOCyZuxqcNv9
-	 xpiPfPobPyIhftoEIGkScRsZT57RGHiuK//58OmH14eS7Hog/VopQrJ6fOyElCccraw==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=ycLVaOZZ;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=74.125.82.182
-Received: from mail-dy1-f182.google.com (mail-dy1-f182.google.com [74.125.82.182])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1797263218;
+	b=NH5052DClbo1IeRdhaabro+JIaaenrv6iLpK1YFugFgCub9QIIzYQp/ekECKu+iVincm
+	 rpG9t/x7BGLMkaxoEeRCyxiWvSDsL065S93vKK4wUoj+v/6oVkfwU9ONqafYas+XGsjvL
+	 aogW9D1W9+Ayj4Nshb0/Kyk8X6yvYAFPZ6gx9BD2ErWmHXM9M/2UvDUh/Hrdhxk6uroNH
+	 vfYf29acI+IpF0yfbj3MzseBxVfiQwzYYYgahrbyK2RkP4gFQ8s/8jRw/F+bvzRZEti4C
+	 /inki5l3EieaP0nnVzi6ohCBtVoSlmJHPteC3Y77nKiugMI4I+r4qgWFsZCovsGd1xA==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797263218;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=1L2iA7fhiAxVm+4UPssCwN/rkW57gVo8lXOfovfF5A0=;
+	b=zs9P9h6lJ2ONGl4FOv5y7I1n1okv9AI+vVTo1YkEKSHJN1LYaWF9lAdKoIqdb/R800hV
+	 H6BqDHKzSCPfmleCPASMURxDSgm6YshHtC/RfQVjS2dJbEpn01dQAn6ue5H3TxW5upQCo
+	 Y7WqeNzz/fXI5pVKZRseuxZLZaQlHJoiwn0nnWTzrXC4Al/AnAW309cf05sMyuu4Tj/uJ
+	 QhrIfEr4EFc7KPez3eD7np8FXP0Y0zOI1rEfnbtLekfKEBr1WtAh9SquEgRFmJRAwgKDp
+	 Kg0Ec1MA2kvrosKOygbgJMs7/ypIc64+XTyRSsBxRYM+aSET6UsWkS0UO5EoSOeaWoQ==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=RsH378Oo;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7E429606A33E
-	for <linux-kernel@vger.kernel.org>; Mon, 14 Dec 2026 15:46:21 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7E429606A33E
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 52503606A31D;
+	Mon, 14 Dec 2026 15:46:58 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=ycLVaOZZ
-Received: by mail-dy1-f182.google.com with SMTP id 5a478bee46e88-38a1c3c51bfso1754778eec.1
-        for <linux-kernel@vger.kernel.org>; Mon, 14 Dec 2026 07:46:21 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1797263181; cv=none;
-        d=google.com; s=arc-20260327;
-        b=giOrqElUQSXi3XE48iu7l6BXXUlzoESqKVFnz/s1ci2K4gBlE33gHxeUpcX+8RyMl9
-         XmwUvZCbFI5RPiuZw4hGphFBMSmGlXEHOKSntKLMRLI/Y8ZBu4yiw+hiHfXCLaTzmqlL
-         Ezw8SfTcWCDqKMaLUCHkjp42RvYJaah5XrBhikTNFyfcBE3dLo259JFCoC1eWGJkviUG
-         lqN6sud/ocS6uAvr+fHWMQd3hMMwRatiplC+FuRMqa/uBEXuSh6bsaGuBYZNxH3Tnf8A
-         /G4ysO+4i1Z5dto5+cC2yDCWf38K7U5Wv0blQhI/Iz/WbcP+FVQ5yT3kQfmBtQD8pRNl
-         CINA==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=cc:to:subject:message-id:date:from:in-reply-to:references
-         :mime-version:dkim-signature;
-        bh=oO7PeGpZBjCY2DwWVGkT0SCf1tueZ178irWddqtVUVg=;
-        fh=/9eKh9RzqaxMRAH1nTEuspGEHPeHl+04Gi9AeiyijPs=;
-        b=ECXgD3QPm0HNFsVsKbtD/TSR0uMkaVg5ctuaLVEQGso2taTSFh7qe+MUnViWxqy0Zz
-         x04m4AF4YiTaibBDG+5oBm3kNjv6Ij6mP9dYb7JlrAfwFYVhj8IfhfY3lcNFOKwD8c6d
-         CBIRtaV9eZ78DIvOP4qMEmbf+cRopVe5J1F2a6hMkF3hzjg3EBma2G811W80S2D1CZau
-         q9/j2vn7bKBJjm8rU0pAZkMnRAWWJyF8hSw9vLMH55pTwYfO36J9G05Tlf7j3dSMPldo
-         SYokuVuPl/fJDRPWKc+MfIr9iCUy4cHOjtGF8ZaY6E2yGjEcMPRCXqjCttWGs6CerlKa
-         D79Q==;
-        darn=vger.kernel.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797263181; x=1797867981; darn=vger.kernel.org;
-        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
-         :references:mime-version:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=oO7PeGpZBjCY2DwWVGkT0SCf1tueZ178irWddqtVUVg=;
-        b=ycLVaOZZP3eWkSryEdmhU7WtvjRf/wO+05fRdkBF140uic2q83orSPiAuP6uHHML92
-         F0AedCb86Ngn1P1NzCF1Qhy+3j/vBi+uWMLNq1R7w64Tsdkb27lKuyY4QFBtvMKgZuyT
-         4XzCvdf/Bi45ik4vosLviw0UrA/K2yCbOhPrk5NakXg6ep+xrlsAjeHfOoSzjyYxOWJh
-         r/utIQqmSW7dE/0x8oYGGQHoT2KkQbHW3A1SYCTUq6GY1YID4jB3TUCmQrGAcs2PJETF
-         117bybNoS8N0bEUbLia718yrnksq8HIYRHABtT1FXNsTC1PjZZJNeWRUBENMDx/MXgpi
-         3iTg==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797263181; x=1797867981;
-        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
-         :references:mime-version:x-gm-gg:x-gm-message-state:from:to:cc
-         :subject:date:message-id:reply-to:content-type;
-        bh=oO7PeGpZBjCY2DwWVGkT0SCf1tueZ178irWddqtVUVg=;
-        b=XZ3aKDEqMF86CUXM/suMch/ivhQ+4GXpQSodTQh9vbeKZaN1+vR7gAgF9F6jbtnTW7
-         CnzzDH3JlHlXYSwYlmsXOtQZR5DHTJtkwS+f8UDQSzGnk0o+R0gRDcHDJGvpKxkSGNNq
-         WL0wXqXNby+xhPHaKO5DzGI/hMeJfK9cBs7eAVFy5YcarApTzvstT81HMIidwCpt+Ftl
-         kg2vVS/ysRJX9c4v2AeS8S7aVCT4B6Dhg3WwbuaprvIJQZ5pJnhjC3SLsmSzJ7P+Mo4b
-         0nX7b29F+pRMEuWe8LZg30nH/at7JXT4i/sx6M2fVV229dAnT1nFALXw6hZ8dhcAJwSN
-         +7Og==
-X-Forwarded-Encrypted: i=1; AL+hErG5WfhSHvGxGc48cBm8ZwXi7edZeHMP4wJ5oqOUkE4jwbP5eRz1a+JrJ0VZZfz6Idy7GrlYbJZT7nSefAY=@vger.kernel.org
-X-Gm-Message-State: AB4q+uE+T+18MzLcdt0EIf8Cv36CCBytqnQXDcHdHwDEWzU2FHBxM/UH
-	zA0KR3xGkOrpzWnlvvzw0GFO9Ckv9PLAQdZ6sxwBufAg+IM3HQBmjcPzZV0YxHLNJ7DT1F79aZI
-	PrhfNEHKeW1egHibo/Pn29bXsMM21EKBYNEdAUazZYg==
-X-Gm-Gg: AZFdTZdi0BwqLDU7hjvjJ4GsSoV/tb4EWcD+5Nzy3xYJ9wl3Jvbs7fp0+yDQPKEudsT
-	hBLy1nRkBJQW8GUPJjiY2abcVNaii+3CSxMUANaEgV/mgpsw/Fo9lirtXy8djjiARO9yntGXMjw
-	CT1kv1RkOIxVCe+UndlVVDOPn1uibCbdOIIkd+UKRZNpN7tvFYjNmHn2P3PsOS6gA66OUXxZZai
-	ujyI8guVzGqnqSwxtgLoW1ACyRPkt9MPVgakg1Aab3y5tGV5AO0LngUbAfLYmjaB+bUB6ZjXPLz
-	Pn3NrFfhLUuJg6UOW4/HiKIAVJkhEdPH5C7d918IO5ISqRfkMC3crzD6kGtxkRCguVCeQvpQbNQ
-	AECm6KX7qXyGkZGuHXfVZXyjjTwN0BgksfLrS
-X-Received: by 2002:a05:7301:650c:b0:389:eacf:dc26 with SMTP id
- 5a478bee46e88-389fc99a7a8mr8094131eec.36.1797263180357; Mon, 14 Dec 2026
- 07:46:20 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=RsH378Oo
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 2ABA91F00936;
+	Mon, 14 Dec 2026 15:46:49 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797263218;
+	bh=1L2iA7fhiAxVm+4UPssCwN/rkW57gVo8lXOfovfF5A0=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=RsH378Oor/xn7ONbn+m5IY5P9oL0+L1N+Plumg9n9v8qftR5jxOOirxkqvzQ5RmDQ
+	 qY4Bnx3QJ2VKQB/0KP7g5tb22TjP8N3R4TJSVn4Lx4IwnLvTp5ZsUd9R73aMF20GHE
+	 9fJ35hMT+zsl6Cht50V4v6y8vN9PacDEFIeFaTtPIVJTpoQum6xFozAuDz/d7gwjQO
+	 C5Gh129+FVfSZzonJK/XALyaeN5A++Y1XHxpJIqMg5NeraO4AgFwbCdU576PFmyKBT
+	 0uiJ8Mm+fGiQMPGZxSuWzKxwbd0pDutYnglujz3QDfUNugAHrY2xE4bWLDNtdL+TKy
+	 d2kdZ05qkvLew==
+Date: Mon, 14 Dec 2026 15:46:47 +0000
+From: "Lorenzo Stoakes (ARM)" <ljs@kernel.org>
+To: Geert Uytterhoeven <geert@linux-m68k.org>
+Cc: linux-kbuild@vger.kernel.org, linux-kernel@vger.kernel.org, 
+	llvm@lists.linux.dev, linux-m68k@lists.linux-m68k.org, linux-modules@vger.kernel.org, 
+	rust-for-linux@vger.kernel.org, linux-pm@vger.kernel.org, 
+	Linus Torvalds <torvalds@linux-foundation.org>, Nathan Chancellor <nathan@kernel.org>, 
+	Nicolas Schier <nsc@kernel.org>, Nick Desaulniers <ndesaulniers@google.com>, 
+	Bill Wendling <morbo@google.com>, Justin Stitt <justinstitt@google.com>, 
+	Luis Chamberlain <mcgrof@kernel.org>, Petr Pavlu <petr.pavlu@suse.com>, 
+	Daniel Gomez <da.gomez@kernel.org>, Sami Tolvanen <samitolvanen@google.com>, 
+	Aaron Tomlin <atomlin@atomlin.com>, Josh Poimboeuf <jpoimboe@kernel.org>, 
+	Peter Zijlstra <peterz@infradead.org>, Miguel Ojeda <ojeda@kernel.org>, Boqun Feng <boqun@kernel.org>, 
+	Gary Guo <gary@garyguo.net>, =?utf-8?B?QmrDtnJu?= Roy Baron <bjorn3_gh@protonmail.com>, 
+	Benno Lossin <lossin@kernel.org>, Andreas Hindborg <a.hindborg@kernel.org>, 
+	Alice Ryhl <aliceryhl@google.com>, Trevor Gross <tmgross@umich.edu>, 
+	Danilo Krummrich <dakr@kernel.org>, Daniel Almeida <daniel.almeida@collabora.com>, 
+	Tamir Duberstein <tamird@kernel.org>, Alexandre Courbot <acourbot@nvidia.com>, 
+	Onur =?utf-8?B?w5Z6a2Fu?= <work@onurozkan.dev>, Nicolas Schier <n.schier@fritz.com>, Kees Cook <kees@kernel.org>, 
+	Thomas Renninger <trenn@suse.com>, Shuah Khan <shuah@kernel.org>, 
+	"John B. Wyatt IV" <jwyatt@redhat.com>, John Kacur <jkacur@redhat.com>
+Subject: Re: [PATCH v8 0/7] kbuild: significantly speed up kernel builds
+Message-ID: <ayAOvkPr6bOMI4iA@gremlin>
+References: <20261214-build-speedup-v8-0-166975741d62@kernel.org>
+ <b73d3c30-d059-47b6-a282-4b007edae9aa@app.fastmail.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -103,27 +73,91 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <20261213063656.1523948-2-oss.patchbox@gmail.com> <h3bb5squuu3r5ohcxuphyngzw2mh3e3c6xogs4msjacibilrrp@qqfjef4qceer>
-In-Reply-To: <h3bb5squuu3r5ohcxuphyngzw2mh3e3c6xogs4msjacibilrrp@qqfjef4qceer>
-From: Yuho Choi <oss.patchbox@gmail.com>
-Date: Mon, 14 Dec 2026 10:46:08 -0500
-X-Gm-Features: Aa3M54pmaTQNnU-1d-stpE8k68KojYtb7YnFLAaLi_Bd1mmzoCG6v89H_BfeFJw
-Message-ID: <CAGG=RgAF0Fhwf=7383fO7YUSmAKHuBcax8r5Ju8nUAVjTyg2xA@mail.gmail.com>
-Subject: Re: [PATCH] gpio: virtio: use the virtqueue passed to the event callback
-To: Bartosz Golaszewski <brgl@kernel.org>
-Cc: "Enrico Weigelt, metux IT consult" <info@metux.net>, Viresh Kumar <vireshk@kernel.org>, 
-	Linus Walleij <linusw@kernel.org>, linux-gpio@vger.kernel.org, 
-	virtualization@lists.linux.dev, linux-kernel@vger.kernel.org
-Content-Type: text/plain; charset="UTF-8"
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <b73d3c30-d059-47b6-a282-4b007edae9aa@app.fastmail.com>
 
-On Mon, 14 Dec 2026 at 04:21, Bartosz Golaszewski <brgl@kernel.org> wrote:
-> What are these dependencies? You don't mention them at all in this
-> email. They are in other subsystems. You need to make sure there's
-> an immutable branch containing them I can pull or resend your patch once
-> they're upstream.
+On Mon, Dec 14, 2026 at 04:35:53PM +0100, Geert Uytterhoeven wrote:
+> Hi Lorenzo,
 >
-> In general: please always describe dependencies of your patches.
+> Thanks for the update!
 
-Sorry, that was my bad. There are no dependencies. I made the patch
-from a local branch that had unrelated fixes and git format-patch --base
-listed them. This patch does not need any of them.
+No worries!
+
+>
+> On Mon, Dec 14, 2026, at 15:43, Lorenzo Stoakes (ARM) wrote:
+> > A typical kernel build consists of a frustratingly large amount of time
+> > spent stuck in single-threaded bottlenecks.
+> >
+> > It turns out that there's a lot we can do about this and doing so
+> > significantly impacts kernel build times.
+> >
+> > This series makes allmodconfig builds up to 36% faster, incremental builds
+> > up to ~70% faster, and noop builds up to ~90% faster.
+> >
+> > Builds are faster across the board on every device I tested.
+> >
+> > Machines used for perf testing:
+> >
+> > * Threadripper -   x86, AMD Threadripper 9980X, 64 cores, 128 threads
+> > * EPYC         -   x86, 2 socket EPYC 9754, 256 cores, 512 threads
+> > * M2           - arm64, 2022 M2 macbook pro, 8 cores, 8 threads
+> >                         (4 perf, 4 efficiency)
+> >
+> > Cutting to the chase:
+> >
+> > 		== IMPORTANT NOTE on dependencies/build configuration ==
+> >
+> > Performance numbers are based on a build which:
+> >
+> > * Is based on v7.4-rc1, which contains the first 11 patches of v4 (see
+> >   the Patches section).
+>
+> This is getting hard to apply, as some patches of your v6 have
+> been applied already:
+
+Yeah sorry, there's a mismatch I think maybe in how mm typically does series
+(respins resend everything) vs. perhaps what other subsystems do where a respin
+might subtract already applied patches, + I'm rather used to the former.
+
+In general I wanted to keep all of the 'not yet upstream' stuff in one series so
+somebody without it could apply all of it in one go.
+
+If it makes people's lives easier, future revisions can just do the incremental
+bits + I can say that in the cover letter? Nathan - what do you think?
+
+>
+> > Lorenzo Stoakes (ARM) (7):
+> >       kbuild: calculate list, composite object state per object
+>
+> commit d3c49492f644acdc ("kbuild: calculate list, composite object state per object") in kbuild/kbuild-for-next?
+>
+> >       kbuild: implement and use depcheck to check dependency timestamps
+> >       modpost: cache section relocation mismatch state
+>
+> commit db57178ff6ff4c4c ("modpost: cache section relocation mismatch state") in kbuild/kbuild-for-next?
+>
+> >       modpost: emit module descriptors as assembly
+>
+> commit 4894ced3e513ef5d ("modpost: emit module descriptors as assembly") in kbuild/kbuild-for-next?
+>
+> >       kbuild: batch module finalisation
+>
+> commit 81593e2e2eb2dd0e ("kbuild: batch module finalisation") in kbuild/kbuild-for-next?
+>
+> >       rust: make exports.o depend on the headers generated for it
+> >       kbuild: build rust crates in parallel with the rest of the build
+>
+> Gr{oetje,eeting}s,
+>
+>                                                 Geert
+>
+> --
+> Geert Uytterhoeven -- There's lots of Linux beyond ia32 -- geert@linux-m68k.org
+>
+> In personal conversations with technical people, I call myself a hacker. But
+> when I'm talking to journalists I just say "programmer" or something like that.
+>                                                             -- Linus Torvalds
+
+--
+Cheers, Lorenzo
