@@ -1,54 +1,108 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=95.215.58.166
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.49
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797256418;
-	b=CSoOuKDFL88gGwlh/2lOL94p89PJIm+LKm9xPykPCfFwFVkxvRGy6i/3EdHUOM3jbEQA
-	 FEPfSk+VzzwtC0kICjm2idroO//+ZYi64mLKgOpHdm7aufxDg1W94PMHs/dm/u71FfW3i
-	 sl3V/WSzOlG3QubzV44zD3gvOLq5f0i51GKjHG+aKswbjK4rPN4G8Rh9xtxEnCI/edSPs
-	 HbdMSRSGidzEYnM8dHBqkrmwWqI/4yK9CfzqCkXwb9le1OlK+378166IebejRv8JGA1KE
-	 BP7C4QUphl2yfMN8eU00mzXqm7Nc8dpP31allnIdqkk6OtokD6JYPNwmDnN3sqEQDFg==
+	t=1797256423;
+	b=wdWSEZtcR+YPN3rqePxFRdDGoIKGjNwSpTnvOJz+ZyAzI/MxwLZ9DlrNaaGLBU0SACV7
+	 4djRSzLBx/rMS/slJHU7XZpJFOpu58HmW2npS7ANbgEMTU2aEPRSFy5Z9XNKK8JBMWaqF
+	 A9NJKi9QqIbkttJotBAKi2bnYI1nvdJ+vtrNy/+dh9obJmkQvL3cOt/vnLJ3wpJbrKlU1
+	 6IWnbpl1PHctkFBzySUBPZJ7LXgqT6lefV1x50FxDZNzkbQRjBPq7+U7lQ/hRsqI73C+q
+	 ylQdcsL8NHiX01HG/2yZCgGFBvSVQvUD05tJwORywtuFKzgLIX7ITO0Fit3w+bqSjzw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797256418;
-	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
-	 X-Mizu-Trace-ID:X-Migadu-Flow:Message-ID:Date:MIME-Version:User-Agent:
-	 Subject:To:Cc:References:Content-Language:From:In-Reply-To:
-	 Content-Type:Content-Transfer-Encoding;
-	bh=Xc5sIa2wxDee2tN0cXNp1dvAvcThmVAW/lRSjPGzVcE=;
-	b=wlfDsUgQKnla43nFALOTLSqa7ckTmLiPFkj3Fn0iNyWs324CRfWtANRylglT2qr2sEJL
-	 aT8dZZLik6Tday0dt4roqRM/eNP1N8PNdoNe3C/HD+AxloLr5xpCueCcO3Bbfzn7jiTwu
-	 tFVU3VzZffr69Tsb8B8yNL2l+Ugal+6xYgihIGy4dZHecScFipZUqYs8EnnaFr8nZ50di
-	 HaGFyL0PXEbjIR2x0zgrW/2mJEHJRoDuRYERkvx0JLVlluWjKvJtpqlJ0066Of0uqcrrw
-	 z4Mbv6Qqki0YqFE80Q6+i2pWwcSjImS47R/gA72J4lj7RK18EU2Rs4mA2nF400xYN+Q==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797256423;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:In-Reply-To:References:
+	 Content-Type:Content-Transfer-Encoding:MIME-Version;
+	bh=jWXEjI4m/QNdjctR3ZAzxgAjlbgx0EURl1tHD9ZSaWo=;
+	b=1iQDStx2BKyC9MUgyHCWfY3v+l+SDRSEjFlvApdRerhMs/JcVskRs2cPgNBzKJwj2DjU
+	 DkjYrCaSNqlGM+7bA0LZTxqFBKD7Y9IPJ4AGkQGCYs7bdkNCf/5u5aAZGqYsy1sm4Iw4y
+	 vW6V4lSXRZrAW7UzqnYn8We0QNr+vB1gicmqXDgLSw/ECutohGmWRKJ4ijNZiiXBuqMty
+	 +Kbj+uw4rPtiWMnEuwHIXFqPC+hmkWoRd/9AaeONW/gb8SQI5qmEmXp5eNJXWe1EoaxTW
+	 TkUntqx5HsU851IOOXTBVkQt+6HGB0bihALv9i4qeCARH7cpBaAKvOCyok7Q9F3A69g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.dev;
-	spf=pass smtp.mailfrom=linux.dev;
-	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=wjJUhjDI;
-	arc=none smtp.remote-ip=95.215.58.166
-Received: from mta1.migadu.com (out-166.mta1.migadu.com [95.215.58.166])
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Ripla2jX;
+	arc=none smtp.remote-ip=209.85.221.49
+Received: from mail-wr1-f49.google.com (mail-wr1-f49.google.com [209.85.221.49])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EE0A5606A327
-	for <linux-kernel@vger.kernel.org>; Mon, 14 Dec 2026 13:53:36 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org EE0A5606A327
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 84D7C606A327
+	for <linux-kernel@vger.kernel.org>; Mon, 14 Dec 2026 13:53:43 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 84D7C606A327
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=wjJUhjDI
-X-Envelope-To: linux-kernel@vger.kernel.org
-DKIM-Signature: a=rsa-sha256; bh=VrOxyY2B7WhgpXiObvzw1d72W6irtGCWVNLOxuWd4yY=;
- c=simple/simple; d=linux.dev;
- h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
- t=1797256415; v=1; x=1797861215;
- b=wjJUhjDIOq33z0VzpyrOt+4S4ZhdqYHhtZB1RU/HSsnK0ukwE3Lp7Uiergpq+xWwIiBehXwR
- aWqPITM6fkaJIdS9OnR96UGRWspFQtf2GjSqgUV0UfTkeYwj985NRbMzRGq+A+7Jt70FpfiCHZG
- ShoiFZohiYmnezK5gWcTkeBU=
-X-Envelope-To: linux-kernel@vger.kernel.org
-Received: by smtp.migadu.com with ESMTPS id 5402331b5605297d;
-	Mon, 14 Dec 2026 13:53:34 +0000
-X-Mizu-Trace-ID: 5402331b5605297d
-X-Migadu-Flow: FLOW_OUT
-Message-ID: <49ede6c0-3969-4d62-9d71-e7bee27e572b@linux.dev>
-Date: Mon, 14 Dec 2026 13:53:33 +0000
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Ripla2jX
+Received: by mail-wr1-f49.google.com with SMTP id ffacd0b85a97d-492f0a1b685so2455206f8f.0
+        for <linux-kernel@vger.kernel.org>; Mon, 14 Dec 2026 05:53:43 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1797256422; x=1797861222; darn=vger.kernel.org;
+        h=mime-version:content-transfer-encoding:content-type:references
+         :in-reply-to:message-id:date:subject:cc:to:from:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=jWXEjI4m/QNdjctR3ZAzxgAjlbgx0EURl1tHD9ZSaWo=;
+        b=Ripla2jXr7osNn/w/8qrRoMPH5YoHfDSyVmeenrNemjT1wM9YZ8gNmmIxMxW5bjOxs
+         +QUpGiykU0gxZ2uxDaw0azu2mtKafaZpswA+Kf582cP88qMNdHbWu1OD/8qQ2ToGEUns
+         A3PufmHlSUMGGabgI7xrILBkRr9DbD+UKu01mPVvyrL/Y8AqQgB3CXb9tATAtOQh8akA
+         NOujTsrInth3BinZn4wbXe9hCh4vo2hPH4bxT1M9k3JMX72e42eZcboE8gFXfW/rlmuo
+         YliBC14Ch44wBiLiCBVx+MlgkywhgAvo3ILAFDObIhSkUJT4H4XFI2ZYea4RwyMux0Ch
+         a2ag==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797256422; x=1797861222;
+        h=mime-version:content-transfer-encoding:content-type:references
+         :in-reply-to:message-id:date:subject:cc:to:from:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=jWXEjI4m/QNdjctR3ZAzxgAjlbgx0EURl1tHD9ZSaWo=;
+        b=CjGEg+QCLRzNQStc6rc20l7h2E5nwC82kv9EHKNz/8xPxXxJJoIRL8Vc6NIulAb/id
+         MCqWqc/8buBMc4v0WhJcPOQLpZdGvpmXMPxQXWWQm22EIl1VJhRrRpNnTUVlz2juay+V
+         a5O1dojXUmbUlsrXFJbRwwGCmPTkdD+wYoZQGGZ0z9ikEC2GvsdeE101A0G1xihogjCf
+         riGFkYQc59A4so82++2sZk5dRLuMsnCYfuC6NFz+RezXH3XyxxSzinXFLtB0jKjNB8OQ
+         vvvMnvw8uVo9uM9Yr8MTlStvmXhKd/vNc+lbc3z3eSk/hVGZVGOTvgiDsM7PZyrqxqBh
+         BFNA==
+X-Forwarded-Encrypted: i=1; AL+hErG2fRhzsC1ujHXB7b8rD0TUzRoDlqwV02kUZGA3MA/uTgENxmM3Y9o1Femu+5gzd/m44RQXYL1oukkFhgM=@vger.kernel.org
+X-Gm-Message-State: AB4q+uHbeArAhXtdiWC4vFIiH5MTWYz+3p1aG0fEIOOIi8m+tdc/SFmG
+	UjMnSYl0I+dgjoLatCDMIsnVQYbHckcQYHg5jaXJGlVNFBdy2bGYBr0o
+X-Gm-Gg: AZFdTZcxOybnNbi1u/j46bquRFSAFRuTKERZ9DHCczUHbUoRSWH2c/em1+P6k5X2aly
+	72k5HJ87mEkBYziyJ8G1tHrt8xEglD4WDQ2EppdFvTrUHMWhs3Z/xcJuhLsVczTEMveOp+hgKWY
+	cs5492hIuBEoJzNCSFS9su+EnDC03414suPSkN1eRhGrGeS5xdXj34BMRY0RZMF0vSKkoxxbjsO
+	41XZzJEx6vcerA3Pi5mfgpsUVDJsbN+6ZqV6pCrW1gwGy48sPOgXreeeuZc5fyLkW9+RjkIx22B
+	qPBc/EUBCq+seDW8gJ3fL7K9vk1XxsSE5R6tMuqSdTEzQheMUf48LxZHO724ATf2lNLMntne2uu
+	MjWO2dcI/voEPlnkBUSf0fq+wnnNMai5HO+CSEIpGHSKxQs4ly2hyhWBpNe23kSrJe52VKfA4jk
+	cj7fADfzxKB0yDppMIMpsxZUJPQoPa5IB8NmbKtnd10q/3YTMdX2XnIZ5vqTBd5d9vkVmY9zzCw
+	uuLR/U5EAHureRar9EaFPDP8m7ajk7VuCd2gbGOgHyXuocA/0/nFkrk0FpGN1f0Jd/AReiOOekP
+	obPpaH6kObh9/5k3XM0rhLy/abQMs0jAVaT3ka+xQ2YqYKBC
+X-Received: by 2002:a05:6000:4b04:b0:4ab:97ca:c110 with SMTP id ffacd0b85a97d-4e4e5b4776amr11568236f8f.27.1797256421691;
+        Mon, 14 Dec 2026 05:53:41 -0800 (PST)
+Received: from [169.254.83.107] ([46.2.218.167])
+        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4e64cc9cbc9sm10229901f8f.37.2026.12.14.05.53.39
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Mon, 14 Dec 2026 05:53:41 -0800 (PST)
+From: Kerem KIRMACI <kerem300yt@gmail.com>
+To: Miguel Ojeda <miguel.ojeda.sandonis@gmail.com>,
+ Ritvik Gupta <ritvikfoss@gmail.com>
+Cc: Miguel Ojeda <ojeda@kernel.org>, Thomas Gleixner <tglx@kernel.org>,
+ Peter Zijlstra <peterz@infradead.org>, Boqun Feng <boqun@kernel.org>,
+ Gary Guo <gary@garyguo.net>,
+ =?utf-8?q?Bj=C3=B6rn?= Roy Baron <bjorn3_gh@protonmail.com>,
+ Benno Lossin <lossin@kernel.org>, Andreas Hindborg <a.hindborg@kernel.org>,
+ Alice Ryhl <aliceryhl@google.com>, Trevor Gross <tmgross@umich.edu>,
+ Danilo Krummrich <dakr@kernel.org>,
+ Daniel Almeida <daniel.almeida@collabora.com>,
+ Tamir Duberstein <tamird@kernel.org>, Alexandre Courbot <acourbot@nvidia.com>
+ =?utf-8?q?=2C?= Onur =?utf-8?q?=C3=96zkan?= <work@onurozkan.dev>,
+ rust-for-linux@vger.kernel.org, linux-kernel@vger.kernel.org,
+ Viresh Kumar <vireshk@kernel.org>
+Subject: Re: [PATCH] rust: cpu: use unsafe_precondition_assert!() in CpuId
+Date: Mon, 14 Dec 2026 16:53:37 +0300
+Message-ID: <179725641716.46408.14492651010178060718@gmail.com>
+In-Reply-To:
+ <CANiq72mFThdPxutM64Ga+=u7nkMKCQbCk732pR4m-yhJwrB83g@mail.gmail.com>
+References: <20261213155501.1014-1-kerem300yt@gmail.com>
+ <CANiq72mFThdPxutM64Ga+=u7nkMKCQbCk732pR4m-yhJwrB83g@mail.gmail.com>
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -58,116 +112,33 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH net-next v3] ptp: ocp: add support for the ADVA TimeCard
- X2
-To: Sagi Maimon <maimon.sagi@gmail.com>, netdev@vger.kernel.org
-Cc: richardcochran@gmail.com, jiri@resnulli.us, andrew+netdev@lunn.ch,
- davem@davemloft.net, edumazet@kernel.org, kuba@kernel.org,
- pabeni@redhat.com, horms@kernel.org, willemb@google.com, corbet@lwn.net,
- skhan@linuxfoundation.org, rdunlap@infradead.org, linux-doc@vger.kernel.org,
- linux-kernel@vger.kernel.org
-References: <20261210145804.58126-1-maimon.sagi@gmail.com>
-Content-Language: en-US
-From: Vadim Fedorenko <vadim.fedorenko@linux.dev>
-In-Reply-To: <20261210145804.58126-1-maimon.sagi@gmail.com>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 7bit
 
-On 10/12/2026 14:58, Sagi Maimon wrote:
-> The ADVA TimeCard X2 (PCI ID ad5a:0420) keeps the PPS timestamper, the
-> I2C controller with the board EEPROMs and the TAP CPLD of the X1, and
-> adds an NMEA serial port.  It has no signal generators or frequency
-> counters, its firmware rather than the host keeps the clock's time of
-> day on GNSS, its FPGA image is not updated from the host, and its two
-> SMA connectors are internal to the card, out of the user's reach.
-> 
-> Add a resource table for it on top of ptp_ocp_adva_board_init(), with:
-> 
->   - no TOD block, since the firmware sets the time of day;
->   - no SMA op, since there are no connectors to configure;
->   - no SPI flash, since there is no FPGA image to write;
->   - a reduced attribute group: serial number, GNSS sync and CPLD status;
->   - has_cpld set, so the CPLD is identified and can be flashed through
->     devlink as on the X1.
->   - osa_version set: the image version register follows the layout of
->     the card's OSA software instead of the X1's - bit 31 marks the
->     loader and bits 15:0 hold the build - and devlink reports it as
->     4.<build>, the fixed tag 4 marking the new board.
-> 
-> The X2 is the first board whose init path calls ptp_ocp_tod_init()
-> without a TOD block, and the first without SMA ops or an SPI flash, so
-> allow all three to be absent.  ptp_ocp_tod_init() dereferenced bp->tod
-> unconditionally; it now returns early when there is no TOD block.  When
-> sma_op is unset, ptp_ocp_adva_board_init() sets up no PTP pins and no
-> SMA state, probe registers the dpll device without pins, and the
-> debugfs summary neither prints SMA lines nor decodes the PPS1 source:
-> the X2 maps the gpio_reg window only for the CPLD I2C bus handshake.
-> 
-> ptp_ocp_adva_board_init() also derives the signal and frequency
-> capabilities from signals_nr and freq_in_nr instead of setting them
-> unconditionally, and a board without signal generators registers its
-> PTP clock with no periodic outputs, so the X2 advertises neither.
-> 
-> When there is no SPI flash, a devlink flash update without a component
-> fails with -EOPNOTSUPP, rather than letting ptp_ocp_find_flash() walk
-> the children of an invalid pointer derived from the NULL spi_flash.
-> The same check covers existing boards whose probe was granted too few
-> interrupt vectors to register the SPI controller, which crashed the
-> same way.  The CPLD component is unaffected.  Boards that have a TOD
-> block, SMA ops and an SPI flash behave as before.
-> 
-> Update the documentation to match: the CPLD versions, the fw.cpld
-> component and the cpld_status attribute now apply to the X2 as well, a
-> flash update without a component is not supported there, and the fw
-> version is 4.<build>.
-> 
-> The card also carries an AXI Ethernet MAC, which is added separately.
-> 
-> Tested on an ADVA TimeCard X2 with FPGA image 136.1089: the card
-> probes, devlink reports the board, firmware and CPLD versions, read
-> from the EEPROMs and the CPLD, and phc2sys tracks its PTP clock.
-> 
-> Assisted-by: LLM sparse
-> Signed-off-by: Sagi Maimon <maimon.sagi@gmail.com>
-> ---
-> 
-> Notes:
->      The hardware test in the commit message was run on v1; the v2 and v3
->      changes are build-tested only (W=1). A retest on the X2 will follow.
->      
->      v3:
->       - Commit message: the NMEA port is new on the X2 (the X1 has none);
->         the X2 is the first board to reach ptp_ocp_tod_init() without a TOD
->         block (ART has none but never calls it); the missing-SPI-flash check
->         also covers existing boards whose SPI controller was skipped for
->         lack of interrupt vectors. (Sashiko)
->       - Use a neutral extack, "No FPGA flash to update", since it also
->         applies to boards that have a flash but did not register it.
->         (Sashiko)
->       - Register the PTP clock with no periodic outputs on boards without
->         signal generators. (Sashiko)
->       - Decode the PPS1 source in the debugfs summary only on boards with
->         SMA ops; the X2 maps the gpio_reg window only for the CPLD bus
->         handshake. (Sashiko)
->       - Update the stale X1-only CPLD comments and the cpld_status ABI
->         entry to cover the X2. (Sashiko)
->       - Rebased on net-next.
->      
->      v2: https://lore.kernel.org/netdev/20261203122416.425770-1-maimon.sagi@gmail.com/
->       - Keep fw_tag static: 4 for the X2, so devlink reports 4.<build>.
->         (Vadim)
->       - Advertise OCP_CAP_SIGNAL and OCP_CAP_FREQ only when the board has
->         signal generators and frequency inputs. (Vadim)
->       - Check sma_op once before the SMA loops, and move the dpll pin
->         registration into ptp_ocp_dpll_pins_register(). (Vadim)
->      
->      v1: https://lore.kernel.org/netdev/20261130143150.326311-1-maimon.sagi@gmail.com/
-> 
->   Documentation/ABI/testing/sysfs-timecard     |   4 +-
->   Documentation/networking/devlink/ptp_ocp.rst |  30 ++-
->   drivers/ptp/ptp_ocp.c                        | 264 +++++++++++++++----
->   3 files changed, 232 insertions(+), 66 deletions(-)
+On Sun, Dec 13, 2026 at 09:59:11PM +0100, Miguel Ojeda wrote:
+> On Sun, Dec 13, 2026 at 4:55 PM Kerem KIRMACI <kerem300yt@gmail.com> wrote:
+> >
+> >          // Ensure the `id` fits in an [`i32`] as it's also representable=
+ that way.
+> > -        debug_assert!(id <=3D i32::MAX as u32);
+> > +        unsafe_precondition_assert!(id <=3D i32::MAX as u32);
+>
+> Thanks for the patch! This one I quote above isn't a precondition (it
+> is a sanity check, really), so I wouldn't convert it.
 
+Agreed, that makes sense -- `id <=3D i32::MAX as u32` is an internal
+sanity check rather than a caller precondition, so it should remain
+`debug_assert!()`.
 
-Reviewed-by: Vadim Fedorenko <vadim.fedorenko@linux.dev>
+> By the way, Ritvik (Cc'd) sent essentially the same change some months
+> ago, waiting for feedback:
+>
+>   https://lore.kernel.org/rust-for-linux/20260518230125.476165-1-ritvikfoss=
+@gmail.com/
+>
+> Ritvik: are you still planning to send a v3?
+
+Sorry for missing Ritvik's earlier series -- I only checked the GitHub
+issue before posting. I am happy to defer to Ritvik if he plans to
+send a v3, or I can send a v2 keeping `debug_assert!()` there if not.
+
+Thanks,
+Kerem
