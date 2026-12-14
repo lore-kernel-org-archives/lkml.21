@@ -1,53 +1,53 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797239281;
-	b=MMWNsViMtB734ztPWxby9gpyh29xPzog3tmHz/5h+Yx0LAwK/DRMexnaxXEmJ3JKrR7k
-	 y87MX93H5vGJsdJKHADKr+gm8O5WCW8BWsDXB4HYqD5qjBv6y+zvA2Pcp1KD2wjtEooCq
-	 fF8Vxp3D+5K0LJRWaRMiVA6V4BhLvzJ2OtIOM3kRq0lWURevkGN+f7n0SVaN1YQZRlrmn
-	 VCe9sh/2N/vsM30v54hJpTBxSvrHkl9yNZx2gfSc47psG4WuJtUGqba9XONF3Hp2/iMCa
-	 AbrOvzXEeXktopzCaLcQ5bBtH4b4xkOU01wb1+3RnpYB3NZXg374LZxYMEx2viUuMhA==
+	t=1797239277;
+	b=fMQJ829X4E3grRKf5awrA9SOPFd20jSGZOwwC+hEzzd4lq751SbIPCcMn9W+4Fy2ASGn
+	 0rw6NuZP93Lp+uav2L03WOvJ8MEHWIWH/WVv0Vs0jHtqfuEi7ctqfpTLWNRXLtH9Wymc/
+	 a2FTcgHf08x4/1wcJ9G/IIrFjU7kt/K8QRBnflnxAhYsxX/+Kq1Lt1hsavMJPbOre6OS/
+	 +St2utjCe2UyBiQ5FMwNLQ+EOUcKaAy8CHtQAjaCyXtiuC1dzrDxeTvFRDBSV1aeUkIOE
+	 8IvpFZckyJYZsHW/SVWybWHZlWVGyTMoAQU60UIOX+y17gDO6ez0ARayy+5hdKEnpiw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797239281;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797239277;
 	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
 	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=qRcLmSqcI0gmvIudnOIwmbVHKbotEGG6LtK3EOGg7tk=;
-	b=jXhn1vL+u7tbZ5e0yHJA0fRn3hzrhdrAuQ6jPBqNQpYp1tWP+mT/2YA3w7TXyaYDhUnL
-	 vjsJY+gOs7D31ICPGaEsA+MCJxCcee/ok3j67QRMFG2M+0VeFOaDceI+XuNtOBSA264qF
-	 o8bLZGpjRO6/9JxzSEJSycoHQUXv0vuQUDEcia2KaliwJOXXnDqMwr04qfXmjkT/hkDdk
-	 JsvhHrEfH8cpny/3hdkAr1ZmtMPM7DaLUu4Du5TIy1P1QID8JNxIRTP5RyVsC0RHAQ6Ee
-	 Ggrd0w9sNZZPPcagPfGORVlhiPS6+AdAuNshIwI8P9z1QXXG9jTki0uXq6pIpXWoBaw==
+	bh=N+UJTZGXzz9U5mJEdgPpB/szcRgxXcpiidyweBeKbxU=;
+	b=ipEW23gOKsDhcWDviNVVw4l6calhfPQq/gEwLB9JGpIfrwva7+AhvtpZ+O2mNL+V8H/2
+	 AQUGXdxCjpg6dmRKb9Ivh+GY11GYNPmoe8l3bXPkocP+tVv7tTf0eLgmUzZzBIm3daspr
+	 WqRt4HM2u+WF4fWIgQaciCKlpXl1nWxl5P1pGqnFM8hk41smzUHg7ctA7bRLIyeiTPG2P
+	 NmhuaIg4n9FWibnAbJc36/qlekWnnfyXEvt/44eG+z02CJR9QHlEakqOe4YfFRcg2oiC9
+	 ZkMCiXmfUio2pVHdJ0qMGl+uz04w72tI2yMX9EF8T3oorxvkNw41uPZe3aSJIPolOwA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Pg2vlION;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=BcciwZvS;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 26EFA607041A;
-	Mon, 14 Dec 2026 09:08:01 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9A25D606C83D;
+	Mon, 14 Dec 2026 09:07:57 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Pg2vlION
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 04C261F02829;
-	Mon, 14 Dec 2026 09:07:59 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=BcciwZvS
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id D894D1F0156D;
+	Mon, 14 Dec 2026 09:07:56 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797239280;
-	bh=qRcLmSqcI0gmvIudnOIwmbVHKbotEGG6LtK3EOGg7tk=;
+	s=k20260515; t=1797239277;
+	bh=N+UJTZGXzz9U5mJEdgPpB/szcRgxXcpiidyweBeKbxU=;
 	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=Pg2vlIONXw7YaSj0KlyOFI5+gKvArQAYJnPepLqvBGgNGHJRk8wPKW1HxtZkEpmEZ
-	 UTIuRZPzQZRYQW2YP9CIh9BASdRDsUuX5sKUBOQItcrxH4LA935EfT+En+5cyTfer9
-	 J9BjimdcBgzTIziKgcf7W/X86NkoPlpsiBsN3Cxfp0/mMGnqZMarNu9LtzDboSPd8F
-	 niIYtuMlGbwSzA05ipNdyED2Ez+X0qE9ikD5BuybBZY00qxDyBBayyjTdNzSkWYQOE
-	 JL77KTkiwgXibmrNGiCi8K4csLe5t8cOm0EHjmpmgl3BLaZQJnpOY0g6CJDwr80lAN
-	 j1lLekKXkCrNA==
-Date: Mon, 14 Dec 2026 10:07:58 +0100
+	b=BcciwZvSOluDwKZUxdbKy7qNwXA6wlze8gu2FuHV8B6/eSmsKc1HR+E8M9vGGIyFi
+	 oYVrNshKk+BAIGcdtxGhxtpkUGdSFJ6osk1s11vGmrlHp27/JtbH9XjnoaQ++a57VC
+	 QNcWVw6AwrQpnuhyroHYjJJkvAswZr26HkhwD9QYN7jHeGdsNVtHOIt3g7bwjVm7zD
+	 get+KcipZRN8injL1uc5CPPiYK1qJ1e5SCPnU3pDCGrY/ZFBOIKRcS0ooVN86r3gDe
+	 gBw1tlakDYEV+a9nSwqVPzynZxbMs1jda2VIsevDYHih0VIzzZCaG5Oi5tQKU5vZBb
+	 fTd/VbX/xsBlg==
+Date: Mon, 14 Dec 2026 10:07:54 +0100
 From: Krzysztof Kozlowski <krzk@kernel.org>
-To: Hao Jiang <haojiang@stu.pku.edu.cn>
-Cc: Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>, linux-kernel@vger.kernel.org, 
-	platform-driver-x86@vger.kernel.org, Ilpo =?utf-8?B?SsOkcnZpbmVu?= <ilpo.jarvinen@linux.intel.com>, 
-	Hans de Goede <hansg@kernel.org>, Stuart Hayes <stuart.w.hayes@gmail.com>
-Subject: Re: [PATCH] platform/x86: dcdbas: free SMI buffer in dcdbas_remove()
-Message-ID: <20261214-prehistoric-puzzling-flounder-edbf31@quoll>
-References: <20261212093141.2754741-1-haojiang@stu.pku.edu.cn>
+To: Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>
+Cc: linux-usb@vger.kernel.org, Kees Cook <kees@kernel.org>, 
+	stable@vger.kernel.org, Greg Kroah-Hartman <gregkh@linuxfoundation.org>, 
+	linux-kernel@vger.kernel.org, "Jiangong . Han" <jiangong.han@windriver.com>
+Subject: Re: [PATCH] USB: usbmon: initialize mon_bus0 before cdev_add()
+Message-ID: <20261214-uncovered-aggressive-flounder-ef1142@quoll>
+References: <20261211145241.1633984-1-yuanfuxie@stu.pku.edu.cn>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -59,63 +59,68 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset=utf-8
 Content-Disposition: inline
-In-Reply-To: <20261212093141.2754741-1-haojiang@stu.pku.edu.cn>
+In-Reply-To: <20261211145241.1633984-1-yuanfuxie@stu.pku.edu.cn>
 
 
-On Sat, 12 Dec 2026 17:31:41 +0800, Hao Jiang wrote:
-> dcdbas_exit() frees the SMI data buffer with smi_data_buf_free() before
-> platform_device_unregister() removes the driver's sysfs attributes.  The
-> sysfs store callbacks can still be running at that point, so a write to
-> "smi_request" that is in flight while the module is being removed keeps
-> using the freed SMI data buffer.  smi_request_store() takes smi_buf.virt
-> and then reads smi_cmd->magic from it through dcdbas_smi_request(), which
-> is a use-after-free read of the coherent buffer.
+On Fri, 11 Dec 2026 22:52:40 +0800, Yuanfu Xie wrote:
+> mon_init() publishes the usbmon character device before it initializes
+> mon_bus0.  mon_bin_init() registers the device region with cdev_add()
+> (drivers/usb/mon/mon_bin.c:1425), and minor 0 becomes openable there,
+> while kref_init(), spin_lock_init() and INIT_LIST_HEAD() for mon_bus0
+> run in mon_bus0_init() (mon_main.c:305, the three calls at :309-311),
+> which mon_init() calls at :350, after mon_bin_init() at :347.
 > 
-> The window is small (the pointer load and the magic read are a few
-> instructions apart), but it is reachable.  The report was reproduced on
-> Linux 7.4-rc6 (292ac9b693fa) with the unmodified dcdbas module, and the
-> same report appears on current mainline (07aa4b02beee), where dcdbas.c
-> is unchanged.  A KASAN report in smi_request_store() is included below.
+> An open() of minor 0 in that window goes mon_bin_open()
+> (mon_bin.c:678) -> mon_bus_lookup(), which returns &mon_bus0 for 0
+> (mon_main.c:330) -> mon_reader_add(), which takes mon_bus0.lock (:41),
+> links into mon_bus0.r_list (:54) and takes mon_bus0.ref (:57).
+> mon_bus0 is a static object (:28) that is still all zero: the lock has
+> magic 0, and list_add_tail() adds to a head whose prev is NULL, so
+> __list_add() stores through a NULL pointer.
 > 
-> Free the SMI data buffer from dcdbas_remove() instead, right after
-> sysfs_remove_group().  sysfs_remove_group() drains the in-flight sysfs
-> callbacks before it returns and the platform device is still alive
-> there, so the buffer can be released safely.  The comment in
-> dcdbas_exit() that claims the buffer can only be freed from the module
-> exit function is therefore obsolete: sysfs_remove_group() now waits
-> for running callbacks and removes the attributes before the buffer is
-> released.  dcdbas_exit() no longer frees the buffer and no longer
-> dereferences dcdbas_pdev after platform_device_unregister().
+> Observed on a v7.3 test kernel with CONFIG_DEBUG_SPINLOCK and the
+> unmodified usbmon module, with an open() of minor 0 in that window:
 > 
-> Fixes: 435a80f610b2 ("[PATCH] dcdbas: dcdbas_pdev referenced after platform_device_unregister on exit")
-> Reported-by: Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>
-> Signed-off-by: Hao Jiang <haojiang@stu.pku.edu.cn>
+>  BUG: spinlock bad magic on CPU#1, dd/87
+>   lock: mon_bus0+0x10/0xe0 [usbmon], .magic: 00000000, .owner: <none>/-1, .owner_cpu: 0
+>  CPU: 1 UID: 0 PID: 87 Comm: dd Tainted: G           O        7.3.0 #1 PREEMPT(lazy)
+>  Call Trace:
+>   <TASK>
+>   do_raw_spin_lock+0x160/0x1b0
+>   _raw_spin_lock_irqsave+0x48/0x60
+>   mon_reader_add+0x29/0x1c0 [usbmon]
+>   mon_bin_open+0x1d0/0x270 [usbmon]
+>   chrdev_open+0x159/0x370
+>   path_openat+0x96d/0xe40
+>   __x64_sys_openat+0xd0/0x140
+>   do_syscall_64+0x116/0x5f0
+>   entry_SYSCALL_64_after_hwframe+0x77/0x7f
+> 
+> Move the three initializations to the top of mon_init(), before the
+> first call that can expose anything.  They take no resources, so the
+> failure paths below them are unchanged.
+> 
+> Fixes: ecb658d387dc ("usbmon: bus zero")
+> Cc: stable@vger.kernel.org
+> Signed-off-by: Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>
 > ---
-> Tested in QEMU on Linux 7.4-rc6 (292ac9b693fa) with CONFIG_KASAN=y,
-> CONFIG_KASAN_GENERIC=y, CONFIG_DEBUG_SHIRQ=y and CONFIG_PROVE_LOCKING=y.
-> With the unmodified module an in-flight write to smi_request reports the
-> use-after-free below in 5 of 5 runs (one without the window widened by a
-> probe module); with the patch applied the same write in the same window
-> reports no use-after-free and no warning in 4 of 4 runs.  A reproducer is
-> available privately on request.
+>  drivers/usb/mon/mon_main.c | 8 ++++----
+>  1 file changed, 4 insertions(+), 4 deletions(-)
 > 
-> [    9.938655] BUG: KASAN: use-after-free in smi_request_store+0xa1/0x120 [dcdbas]
-> [    9.938663] Read of size 4 at addr ffff88800c880000 by task sh/94
-> [    9.938672] CPU: 1 UID: 0 PID: 94 Comm: sh Tainted: G           O        7.4.0-rc6 #2 PREEMPT(lazy)
-> [    9.938682] Call Trace:
-> [    9.938684]  <TASK>
-> [    9.938733]  kasan_check_range+0x39/0x1c0
-> [    9.938738]  smi_request_store+0xa1/0x120 [dcdbas]
-> [    9.938744]  kernfs_fop_write_iter+0x1ee/0x2a0
-> [    9.938753]  vfs_write+0x5f8/0x7c0
-> [    9.938768]  ksys_write+0xc4/0x160
-> [    9.938789]  do_syscall_64+0x11a/0x610
-> [    9.938795]  entry_SYSCALL_64_after_hwframe+0x77/0x7f
-> [    9.938826] The buggy address belongs to the physical page:
-> [    9.938828] page: refcount:0 mapcount:0 mapping:0000000000000000 index:0x0 pfn:0xc880
+> Tested in a QEMU guest on a v7.3 kernel (c03c1a14507d) with KASAN,
+> lockdep, DEBUG_SPINLOCK, DEBUG_LIST and BUG_ON_DATA_CORRUPTION, usbmon
+> built as a module from the unmodified v7.3 source.  A test module with a
+> kretprobe on cdev_add() held the insmod thread for 2 s after that call
+> returned, and opening minor 0 from the other CPU then reported "BUG:
+> spinlock bad magic" for mon_bus0+0x10, "list_add corruption. prev is
+> NULL." and "kernel BUG at lib/list_debug.c:25", with mon_reader_add()
+> and mon_bin_open() in the stack, in 3/3 runs.  With this patch applied
+> the same trigger opened minor 0 with no report, in 2/2 runs.
+> checkpatch --strict is clean, and the patch applies to master
+> 07aa4b02beee, where the order is unchanged.
 > 
->  drivers/platform/x86/dell/dcdbas.c |   10 ++--------
->  1 file changed, 2 insertions(+), 8 deletions(-)
+> A reproducer is available privately on request.
+> 
 
 You sent multiple independent patches, to multiple independent
 subsystems. The amount of these patches clearly suggest this was
