@@ -1,92 +1,48 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=91.218.175.121
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797269075;
-	b=oLt8T7E/iaWnwfAWLpiBkL6nsiOgz+pdUsHOZet4D7aKkhOLjiWHI7SHCt6N/YKS2ZTy
-	 SA2rqwu+d3w8Bdsg2TY8PuKGXx/IzRV7EispqU73Ttue8jBlF7PZHvW6IbRtAZSDzgG5O
-	 uvnnj0gPr5JiBoqpboQ1yrf0MXVpi05CgPk+O0gKfEzyc2g8pftDPd+Y6YqqpacnOfu9g
-	 PaHpV82kdB2CrjNrMXEPkCR9FleB4CT/Fw8YNXgwOBSNhp30gk2XGgNSTetUf6KmF3N0w
-	 r3ZKDwTG7jVys+hv7kQBfVeq44o9aB8QUiqgF6OcVjqYZMTwG5kcOb15nnF5bNNMcqg==
+	t=1797269107;
+	b=k/+iyzd29MIKAyS1QG/eq29homl1Ym4Zgfnxi7bnmytWgn17Q/orZPF2DC9uk2yViKXv
+	 9pQkqRALuMfw/KQhYcZ1mpeBdJFLaV7vinl9AKFBe6RxU/XEqssedMoXMqt/7qqFl4SpT
+	 Kif8LxlJTf2fi2yu8/H48afY0BYVNB3JDNl9YAbUIOpVTtHmEOayBtANxfAUb2WeyIDvx
+	 rbL8xHiBAZ9WU+hP5ZHrmZtpJMV3ijGMeBzF8ZJDICiba3gxCl+7DA+eti6t8/sGtLgrO
+	 7ThopCINoE8kGpRaRtrIXz2j2eKqX0xOCZQDW2oqPsWopOxX+yS1IouaIrajtWkUWZA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797269075;
-	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
-	 X-Mizu-Trace-ID:X-Migadu-Flow:From:To:Cc:Subject:Date:Message-ID:
-	 X-Mailer:In-Reply-To:References:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=k6hD60hyaGUel/OGx/f93r9IrvK7/XpMmDBxsbBiEi8=;
-	b=gNduf0FTeme6qMdnOxk5e4hATJFxrj0jv3k2dhTIQZw+ChZqS4skBZ+J36BweKNnBDnX
-	 kQQKvJDT5FCbliLTd9+DYJ1ti4AXYSwk8kuT2h9V6ktSXhzVDfedK8Wipx6C8bBJflKji
-	 JxJfNIR8BOWsgOb0DLiHtJiz18znqUNZQpya+YoHUaEm0N7hJoxunkjYHvqufmrl5ETDO
-	 4jGOtm6y8PJpC+2TnNG7Q+CMtGE1eh5kuNmPvOQGI1jCDcch2F/gDHK8ZrPihFHX3muXz
-	 z/drbzcZTbN/jH30gy1GevUcgDDbAHnpd3TdvpNuJuU1XpsAoJPoO3s+K44HV2lYhIA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797269107;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=DM+8VM/WPnh59YFENtoC7Wx4Q2n895OB93HSDs+2fwA=;
+	b=VXH8px9MdsvAEPPps/K5RDahIotfFRnRiIyhuy9A/3NK9mGdwmgo1IN9QTx1YwCMJjLi
+	 VXRskj3Rq23uygO/Dn0NdP8R0kAHeNnczvLn2ixRhHS/EhiPyEzCpOQPerWipSfXm8Q7V
+	 F8i55a8wKwIqIHLpvlo1XvjG9OOKlh76TwRAwqjw2PJftzSBXp75xGkYJlZQKi3Oxwk4w
+	 cUFV0C+mypjGy6z8ElUNIsuSJ6zIUxICfh7lxlbchzc/QzJ9S6W0cOMk3INcgnzXgOXrO
+	 PDkvPczfZEGHpDW/uXDWp+DBNPoGZ/2wK7yBvC9CrKkM/lx7jl7EwgvnG2cHvvXLhJw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.dev;
-	spf=pass smtp.mailfrom=linux.dev;
-	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=TCELKFaM;
-	arc=none smtp.remote-ip=91.218.175.121
-Received: from mta0.migadu.com (out-121.mta0.migadu.com [91.218.175.121])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=hIgxACmA;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4F33D606A33A
-	for <linux-kernel@vger.kernel.org>; Mon, 14 Dec 2026 17:24:33 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4F33D606A33A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CCA2D606A31D
+	for <linux-kernel@vger.kernel.org>; Mon, 14 Dec 2026 17:25:07 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=TCELKFaM
-X-Envelope-To: linux-kernel@vger.kernel.org
-DKIM-Signature: a=rsa-sha256; bh=193YffVgyPsqIEcvuUNAuzYhnfVMQwVe/nLJypnsWAM=;
- c=simple/simple; d=linux.dev;
- h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
- t=1797269072; v=1; x=1797873872;
- b=TCELKFaMJ55M3saSgmY07XsKKvlRUa3eIZNLwhogzUMAXdHCZKEPAhLXxzra10RkKwQYNQqU
- LQDk6Gzfhd97qTgthE06DZwfbRegxtXbc3gtUUVXsdIugLzsoVJ5WRaM0wqr3sYFaRxQUsz0ojv
- qj3tmf4SMnQ+7QagXUrLyIkQ=
-X-Envelope-To: linux-kernel@vger.kernel.org
-Received: by mta11.migadu.com with ESMTPS id cc3d2c5e66faeb94;
-	Mon, 14 Dec 2026 17:24:32 +0000
-X-Mizu-Trace-ID: cc3d2c5e66faeb94
-X-Migadu-Flow: FLOW_OUT
-From: Usama Arif <usama.arif@linux.dev>
-To: Usama Arif <usama.arif@linux.dev>
-Cc: Andrew Morton <akpm@linux-foundation.org>,
-	david@kernel.org,
-	chrisl@kernel.org,
-	kasong@tencent.com,
-	ljs@kernel.org,
-	ziy@nvidia.com,
-	linux-mm@kvack.org,
-	chenhuacai@kernel.org,
-	ying.huang@linux.alibaba.com,
-	Baoquan He <baoquan.he@linux.dev>,
-	willy@infradead.org,
-	youngjun.park@lge.com,
-	hannes@cmpxchg.org,
-	riel@surriel.com,
-	shakeel.butt@linux.dev,
-	alex@ghiti.fr,
-	kas@kernel.org,
-	baohua@kernel.org,
-	dev.jain@arm.com,
-	baolin.wang@linux.alibaba.com,
-	Nico Pache <nico.pache@linux.dev>,
-	"Liam R . Howlett" <liam@infradead.org>,
-	ryan.roberts@arm.com,
-	Vlastimil Babka <vbabka@kernel.org>,
-	lance.yang@linux.dev,
-	linux-kernel@vger.kernel.org,
-	nphamcs@gmail.com,
-	shikemeng@huaweicloud.com,
-	yosry@kernel.org,
-	qi.zheng@linux.dev,
-	luizcap@redhat.com,
-	kernel-team@meta.com
-Subject: Re: [PATCH v9 00/32] mm: PMD-level swap entries for anonymous THPs
-Date: Mon, 14 Dec 2026 09:24:24 -0800
-Message-ID: <20261214172425.3716147-1-usama.arif@linux.dev>
-X-Mailer: git-send-email 2.53.1
-In-Reply-To: <20261105183940.2236717-1-usama.arif@linux.dev>
-References: 
+	dkim=pass (1024-bit key, unprotected) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=hIgxACmA
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 153B01F01564;
+	Mon, 14 Dec 2026 17:25:06 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
+	s=korg; t=1797269107;
+	bh=DM+8VM/WPnh59YFENtoC7Wx4Q2n895OB93HSDs+2fwA=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=hIgxACmAIGRHnjP5z/kLZmlBSUdyay3nOz31i+daMK5+xEPQCmpTpfLLFKGSUzpEq
+	 tATe+Ml1ZQLp36pOEI8nccySXb2HetTHqx1ley/5TpvF7ymEx3f4nZDv/9u/xXcAxz
+	 DdY04n9b4NbB9/id4LbLQqm7NYbHSjXdbx0CeLbA=
+Date: Mon, 14 Dec 2026 18:14:24 +0100
+From: Greg KH <gregkh@linuxfoundation.org>
+To: Dinh Nguyen <dinguyen@kernel.org>
+Cc: linux-kernel@vger.kernel.org
+Subject: Re: [GIT PULL] SoCFPGA firmware updates for v7.5
+Message-ID: <2026121415-payphone-feminism-d4cb@gregkh>
+References: <20261214150454.860384-1-dinguyen@kernel.org>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -96,27 +52,29 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261214150454.860384-1-dinguyen@kernel.org>
 
-On Thu,  5 Nov 2026 10:38:44 -0800 Usama Arif <usama.arif@linux.dev> wrote:
-
-> When reclaim swaps out a PMD-mapped anonymous THP today, the PMD is
-> split into HPAGE_PMD_NR PTE-level swap entries via TTU_SPLIT_HUGE_PMD
-> before unmap. This series introduces a PMD-level swap entry so the
-> huge mapping can survive the swap round-trip and do_huge_pmd_swap_page()
-> can restore the PMD mapping directly on swap-in, without waiting for
-> khugepaged to collapse the range later.
+On Mon, Dec 14, 2026 at 09:04:54AM -0600, Dinh Nguyen wrote:
+> Hi Greg,
 > 
+> Please pull these commits for v7.5. For reference, the 3 patches that enables
+> FCS functionality of the SoCFPGA SDM throught the service layer firmware went
+> through 9 review cycles.
+> 
+> Thanks,
+> Dinh
+> 
+> 
+> The following changes since commit 6628e7d4c6b25c8d18f1345e3a20d21829aae7e4:
+> 
+>   Linux 7.4-rc1 (2026-11-01 13:26:31 -0800)
+> 
+> are available in the Git repository at:
+> 
+>   git://git.kernel.org/pub/scm/linux/kernel/git/dinguyen/linux.git tags/socfpga_firmware_updates_for_v7.5
 
-Hello!
+Pulled and pushed out, thanks.
 
-The fixes from this series are now merged in the respective trees.
-
-Are there any objections to me rebasing and sending this series next week
-(with sashiko feedback addressed) when the merge window opens?
-
-I know we have been in firefighting mode with all the bug fixes but I do
-hope we can target this for next release.
-
-Thanks!
-Usama
+greg k-h
