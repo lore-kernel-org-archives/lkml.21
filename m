@@ -1,70 +1,82 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=148.251.105.195
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.198.163.9
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797255436;
-	b=0HXgQY9MIUc1s3W+0k1oyUKiW0+iPTPgda+MLa6EZWgdBo1SuVcOpn7q3KWz0hufpSX9
-	 4VDeiNAeMBLvU1WWP1KZGZWv9qHpLvSnGJSsvjy7xIbD1ceGofxBwCLR3hqqQCduwZEK6
-	 MeUDdHe7P0mmVZDRNXM8l9fYLvbFuG5XoBYxCRPF1i9TJJKgtSxw2lJmycSphjbDczPRy
-	 OGMwtf8CUuyk7SSfT+v28SaLMUB6QL77ZgDM3oXFRoYZNFgBBAavLggBIexTioKBl6Zu/
-	 +9CKTXxxMjHN5B1Fk8G4NrpeUhlfeyuYUqJqWzWSh9KPIF2xDU/a32mjTOyOWght31g==
+	t=1797255444;
+	b=a69e2RrKMfwhsHzl+9Fd4mGjHOpal7uv1OIuEr1/MJypSkxO/EZUHTfAApWgcIGHHYz3
+	 JoiWSQDJAWfcz7xoKTgp5jIMxuR8cJme8Ot7d0KnBYcksQFewBqgJ0mbhSJtEjSUMv/RY
+	 cOYzN99tMjbyoYVs616eapR1qbl/gCmCz3w+tQL3vLBm3136GiFGcDh2ctnAvh04NqJ4t
+	 XdULuhL6JwdPclfwuP/R5o9SZRkIQGPM1uNiaAl+wECR+PQdRT7eriTQwjyA4eKshgs2h
+	 u9cfdXlPmfb/V1W3f+3MLRnKQjBGKzMXyd4qMI6J2007kD6arPoCDEWknXiYGYcK02g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797255436;
-	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
-	 Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding;
-	bh=T+pv5SxddygZXTooBJ4Os4SyCoZ0nP0J9QhGCHEAkDg=;
-	b=eiLJb1Y5tIfVQ4/5hcqbc+3FbMbXfhtf8Z6un9kziziIfGzBUkJBDdU1CkcOSWgJnqye
-	 FYS82kEB5G4MaZgUHkg3dn9MX/qCJuoaqYxHlc+q1GbPUDypIVQ0bMU0Oud3+QdVs9r9a
-	 6YzVxwkMengibXlykNzCr1KoGqfv79IKPtWK1ZX9H8VfIz0+QbqpuYL0oN6Z96UmmGmOi
-	 1ewJo4CBQsJZc9pxBW2ktqtIaQUVvBB1wOqHILY32Vy3Z+RzHu61JwJTe6atnqgCQOwdd
-	 79zuQBJMzzJa0p/IyrxX5hUrHZsYzyzqEqvRL+k11iCyom2IjZrndrZn4uUTySxNOFg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797255444;
+	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
+	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
+	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Received:Date:From:To:
+	 Cc:Subject:Message-ID:References:MIME-Version:Content-Type:
+	 Content-Disposition:Content-Transfer-Encoding:In-Reply-To;
+	bh=O2PnmsfrGG9H6GZB0IGtehF76XAnXSOeJYGVZlosC14=;
+	b=G5T9in5QzTugwr4Kp1nud2mWKPHPy4J4wFFThmxj6m7lsx69rPImEQ9V6UT/2usQXHkQ
+	 RwsdN0Bv7onAc9aNXjh1aC+C+RxNVlIned1XqKqcsqDWUEkrvWFJ/wjgFQ7YxaT/PH6M7
+	 38WQhYD82Poshdzd4flYADcRcxfWH6LE31iXgDkLjTlweUUWDiEsNQt81hjJ6xK46UDdU
+	 PbIYd/JHw9Xe9UC1bvfmtVggcePIhUkg8FOp40m1aTUCkiLV9eFnJzcBADJSuvc4LXnOs
+	 K+rGKJRnS8hOWi4f1SttS6ORXdj8KHx+oPLlSYQ2bLU4bAklL83BgENdw5mR+A5wC8A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=collabora.com;
-	spf=pass smtp.mailfrom=collabora.com;
-	dkim=pass header.d=collabora.com header.i=@collabora.com header.a=rsa-sha256 header.s=mail header.b=WjZ7ur0z;
-	arc=none smtp.remote-ip=148.251.105.195
-Received: from bali.collaboradmins.com (bali.collaboradmins.com [148.251.105.195])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=linux.intel.com;
+	spf=pass smtp.mailfrom=linux.intel.com;
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b="CmrfuQy/";
+	arc=none smtp.remote-ip=192.198.163.9
+Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.9])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E56F5606A31D;
-	Mon, 14 Dec 2026 13:37:15 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E56F5606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=collabora.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=collabora.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 99C10606A336;
+	Mon, 14 Dec 2026 13:37:23 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 99C10606A336
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.intel.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.intel.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=collabora.com header.i=@collabora.com header.a=rsa-sha256 header.s=mail header.b=WjZ7ur0z
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=collabora.com;
-	s=mail; t=1797255434;
-	bh=G6797o3TI6IthFLlIunmGzXeeb3hLG61Kz4vxLNepUs=;
-	h=From:To:Cc:Subject:Date:From;
-	b=WjZ7ur0z/OKVqHPwDPjfCgjsM0jKNFucXOjHnV4GIVEpcnzJSKEk9mxPz+eii9M92
-	 9yB5y9NmwjH9pMsCyyuK1d+y/VhpOrSjIl9R6T6FOEU0oSvXg8WgGc0wFnnyOll008
-	 msAVjQh+gbwt7ZSF1CBvpYC4ExNBuWzdyctsZcqMH9ZJb4Hf2GEN56oCE4a0tSEj9+
-	 TqjOHD/BNwYeN7HIBUsYtVv8jjemE5mIe2cOx2A9YtWECaWtyTwNM3DJeGIwmFsEEW
-	 9O09rQYKK/pQ6z20/BA4YfLIJdcSBJw6FUII1qK26DzWSFZdjavJnq8wX6NQojq1Ll
-	 nrHu9aYMzD52Q==
-Received: from IcarusMOD.eternityproject.eu (unknown [100.64.1.21])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange x25519 server-signature RSA-PSS (4096 bits) server-digest SHA256)
-	(No client certificate requested)
-	(Authenticated sender: kholk11)
-	by bali.collaboradmins.com (Postfix) with ESMTPSA id B3C5917E03CA;
-	Mon, 14 Dec 2026 14:37:13 +0100 (CET)
-From: AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>
-To: lgirdwood@gmail.com
-Cc: broonie@kernel.org,
-	robh@kernel.org,
-	krzk+dt@kernel.org,
-	conor+dt@kernel.org,
-	matthias.bgg@gmail.com,
-	angelogioacchino.delregno@collabora.com,
-	linux-kernel@vger.kernel.org,
-	devicetree@vger.kernel.org,
-	linux-arm-kernel@lists.infradead.org,
-	linux-mediatek@lists.infradead.org
-Subject: [PATCH v14 0/2] Add support for MediaTek MT6373 SPMI PMIC regulators
-Date: Mon, 14 Dec 2026 14:37:08 +0100
-Message-ID: <20261214133710.2161662-1-angelogioacchino.delregno@collabora.com>
-X-Mailer: git-send-email 2.56.1
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=CmrfuQy/
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
+  t=1797255443; x=1828791443;
+  h=date:from:to:cc:subject:message-id:references:
+   mime-version:content-transfer-encoding:in-reply-to;
+  bh=O2PnmsfrGG9H6GZB0IGtehF76XAnXSOeJYGVZlosC14=;
+  b=CmrfuQy/kQ8+vN/q7pvDjSU43I103gVL9vS4neTNZqCDnrJZIUafd7IK
+   NlN69P00T8qIZlD0gugCaWnr65OF9V2iT9dF39E4l5TuNNjWXy0KZ5IHK
+   eid4wNDbPi712AGUlMUj3Pm9xSy2L75QUmpS7GmWBK8njpWFub0jWxFdo
+   2jrQWl44qOHO/EqGvRnTsyjV2n5TrbMVS0M4H/TcLwlVnoKTOKjjxq4jF
+   mSgSlVJ1MVL0NI5ckb054XSBzKWu91aP05jPeguN/IMAmrpX31mT4uofx
+   WDjz+g9fMlju4o+CPq5hG2r2Bl8jzqmStY4k+qwHGVcq7EFrzBb2nU19j
+   w==;
+X-CSE-ConnectionGUID: 2oWYhN+dQZCsJBNF75HcyA==
+X-CSE-MsgGUID: FhVKV3WIQ+u9YInwJsksbQ==
+X-IronPort-AV: E=McAfee;i="6800,10657,11996"; a="6156493"
+X-IronPort-AV: E=Sophos;i="6.29,100,1794902400"; 
+   d="scan'208";a="6156493"
+Received: from fmviesa009.fm.intel.com ([10.60.135.149])
+  by fmvoesa103.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 14 Dec 2026 05:37:23 -0800
+X-CSE-ConnectionGUID: G3pirWRcRD6qfeZjgNkrGQ==
+X-CSE-MsgGUID: Ow0TqcbGT/m8wRI4kPBHMQ==
+X-ExtLoop1: 1
+X-IronPort-AV: E=Sophos;i="6.29,100,1794902400"; 
+   d="scan'208";a="16850998"
+Received: from black.igk.intel.com ([10.91.253.5])
+  by fmviesa009.fm.intel.com with ESMTP; 14 Dec 2026 05:37:21 -0800
+Received: by black.igk.intel.com (Postfix, from userid 1008)
+	id 6228C9B; Mon, 14 Dec 2026 14:37:20 +0100 (CET)
+Date: Mon, 14 Dec 2026 14:37:20 +0100
+From: Heikki Krogerus <heikki.krogerus@linux.intel.com>
+To: =?iso-8859-1?Q?Iv=E1n?= Ezequiel Rodriguez <ivanrwcm25@gmail.com>,
+	Fan Wu <fanwu01@zju.edu.cn>
+Cc: linux-usb@vger.kernel.org,
+	Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
+	Huang Wei <huangwei@kylinos.cn>, linux-kernel@vger.kernel.org,
+	stable@vger.kernel.org
+Subject: Re: [PATCH v5 1/1] usb: typec: ucsi: acpi: fix use-after-free on
+ remove
+Message-ID: <ax_xEHWVyUjWEI7t@black.igk.intel.com>
+References: <20261209021812.1453332-1-ivanrwcm25@gmail.com>
+ <20261211150705.2915536-1-ivanrwcm25@gmail.com>
+ <20261211150705.2915536-2-ivanrwcm25@gmail.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -74,70 +86,142 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+Content-Type: text/plain; charset=iso-8859-1
+Content-Disposition: inline
 Content-Transfer-Encoding: 8bit
+In-Reply-To: <20261211150705.2915536-2-ivanrwcm25@gmail.com>
 
-Changes in v14:
- - Removed unused variable leftover
- - Fixed VMCH EINT polarity disguised as pulldown (after rechecking,
-   that was not controlling regulator pulldown, but only polarity of
-   the eint)
- - Added missing MODULE_DEVICE_TABLE (oops..)
- - Removed ULP mode support from both driver and binding (not enough
-   info to actually implement that, and it actually was a development
-   leftover)
- - Added missing IRQ_DOMAIN selection in Kconfig for REGULATOR_MT6373
- - Fixed set_ocp rejection error value, now using -EOPNOTSUPP
+Hi,
 
-Changes in v13:
- - Fixed minor typos in various descriptions in the binding
- - Added vrf18-aif, vrfio18-aif to vs1-ldo1-supply description text
- - Migrated to use the (finally) newly introduced SPMI subdev helpers
- - Fixed the commit description to indicate the correct number of LDOs
- - Reworked the VMCH EINT regulator handling to avoid race conditions
-   during enablement or disablement and to handle pulldown/pullup
- - Added locking for operations requiring unlocking/relocking with an
-   unlock key
- - Fixed error path for mt6373_irq_remove devm action, as it would
-   previously call irq_dispose_mapping() twice
- - Rewritten overcurrent interrupt handling to use the API provided
-   regulator_irq_helper with REGULATOR_OVER_CURRENT, which allowed to
-   also remove the custom interrupt handling and delayed_work (which
-   needed fixes anyway, but then now the helper resolved that in a
-   nifty and simple way)
- - Fixed regmap_bulk_write() call to explicitly use the number of 
-   registers to write to instead of a sizeof(buf).
+On Fri, Dec 11, 2026 at 12:07:05PM -0300, Iván Ezequiel Rodriguez wrote:
+> ucsi_acpi_remove() frees the UCSI instance before the ACPI notify
+> handler is gone, so a late notify uses freed memory. Removing the
+> handler first does not work: ucsi_unregister() waits for command
+> completions that only the handler signals.
+> 
+> ucsi->ntfy cannot gate that. ucsi_unregister() waits for ucsi_init()
+> via cancel_delayed_work_sync(), and ucsi_init() assigns ucsi->ntfy
+> before the wait returns, so a cleared connector-change bit comes
+> back. quiescing is private to this driver. init does not write it.
+> 
+> remove() sets the flag under notify_lock and drops the lock before
+> ucsi_unregister(). The handler stays up: completions still run, and
+> the connector number is masked off so ucsi_connector_change() is not
+> reached. The handler is removed next, which flushes kacpi_notify_wq,
+> and only then is the instance destroyed.
+> 
+> notify_lock publishes the flag to a handler already running. Holding
+> it across ucsi_unregister() deadlocks: that wait is completed by the
+> handler.
 
-This adds support for the regulators found in the MediaTek MT6373
-SPMI PMIC, used in board designs featuring the MediaTek MT8196
-Chromebook platform, MT6991 Dimensity 9400 Smartphone platforms,
-and the MT8894 Genio Pro 5100 AIoT platforms.
+I think this commit message needs improvement. The whole message is a
+bit confusing to me. You are for example first referring to
+"quiescing" without explaining what it is, and then you are talking
+about a "flag" instead of it. You also use "remove()" and "init"
+instead of the full function names. Etc.
 
-This series was split from the previous one that was sent (way too
-many) months ago as
+Maybe LLM would help here. Perhaps also use some other name for the
+"quiescing" flag?
 
-[PATCH PARTIAL-RESEND v12 0/5] Add support MT6316/6363/MT6373 PMICs regulators and MFD
-https://lore.kernel.org/all/20260511101355.122478-1-angelogioacchino.delregno@collabora.com/
+> Fixes: 8243edf44152 ("usb: typec: ucsi: Add ACPI driver")
+> Cc: stable@vger.kernel.org
+> Reported-by: Fan Wu <fanwu01@zju.edu.cn>
+> Link: https://lore.kernel.org/all/20260718021142.3146566-1-fanwu01@zju.edu.cn/
 
-...and hence getting versioned as "v13".
+Fan, do you have time to look at this patch?
 
-For the history between v1 and v12, please look at the cover letter
-of the previous submission, which included both the MFD driver and
-the regulator driver for MT6373 regulators.
+> Signed-off-by: Iván Ezequiel Rodriguez <ivanrwcm25@gmail.com>
+> ---
+> Changes in v5:
+>   - Correct the Fixes: tag. 8243edf44152 introduced the remove order.
+>     f56de278e8ec kept it.
+> 
+> v4: https://lore.kernel.org/linux-usb/20261209014542.1358377-1-ivanrwcm25@gmail.com/
 
-AngeloGioacchino Del Regno (2):
-  dt-bindings: regulator: Document MediaTek MT6373 PMIC Regulators
-  regulator: Add support for MediaTek MT6373 SPMI PMIC Regulators
+Side note. This comment under the commit message is enough IMO. You
+don't usually need a cover letter for a single patch.
 
- .../regulator/mediatek,mt6373-regulator.yaml  | 130 +++
- drivers/regulator/Kconfig                     |  11 +
- drivers/regulator/Makefile                    |   1 +
- drivers/regulator/mt6373-regulator.c          | 762 ++++++++++++++++++
- include/linux/regulator/mt6373-regulator.h    | 155 ++++
- 5 files changed, 1059 insertions(+)
- create mode 100644 Documentation/devicetree/bindings/regulator/mediatek,mt6373-regulator.yaml
- create mode 100644 drivers/regulator/mt6373-regulator.c
- create mode 100644 include/linux/regulator/mt6373-regulator.h
+Thanks,
+
+>  drivers/usb/typec/ucsi/ucsi_acpi.c | 27 +++++++++++++++++++++++++--
+>  1 file changed, 25 insertions(+), 2 deletions(-)
+> 
+> diff --git a/drivers/usb/typec/ucsi/ucsi_acpi.c b/drivers/usb/typec/ucsi/ucsi_acpi.c
+> index 9c14f93a9340..9529613d1389 100644
+> --- a/drivers/usb/typec/ucsi/ucsi_acpi.c
+> +++ b/drivers/usb/typec/ucsi/ucsi_acpi.c
+> @@ -10,6 +10,7 @@
+>  #include <linux/module.h>
+>  #include <linux/acpi.h>
+>  #include <linux/dmi.h>
+> +#include <linux/mutex.h>
+>  
+>  #include "ucsi.h"
+>  
+> @@ -24,6 +25,14 @@ struct ucsi_acpi {
+>  	bool check_bogus_event;
+>  	guid_t guid;
+>  	u64 cmd;
+> +	/*
+> +	 * notify_lock publishes @quiescing to a handler already in progress.
+> +	 * Do not hold it across ucsi_unregister(): that waits for completions
+> +	 * this handler signals. @quiescing itself has to stay set afterwards:
+> +	 * ucsi_init() assigns ucsi->ntfy while that wait runs.
+> +	 */
+> +	struct mutex notify_lock;
+> +	bool quiescing;
+>  };
+>  
+>  static int ucsi_acpi_dsm(struct ucsi_acpi *ua, int func)
+> @@ -289,10 +298,20 @@ static void ucsi_acpi_notify(acpi_handle handle, u32 event, void *data)
+>  	u32 cci;
+>  	int ret;
+>  
+> +	guard(mutex)(&ua->notify_lock);
+> +
+>  	ret = ua->ucsi->ops->read_cci(ua->ucsi, &cci);
+>  	if (ret)
+>  		return;
+>  
+> +	/*
+> +	 * Keep command completions. Drop the connector number so
+> +	 * ucsi_connector_change() is not reached.
+> +	 */
+> +	if (ua->quiescing)
+> +		cci &= UCSI_CCI_BUSY | UCSI_CCI_ACK_COMPLETE |
+> +		       UCSI_CCI_COMMAND_COMPLETE;
+> +
+>  	ucsi_notify_common(ua->ucsi, cci);
+>  }
+>  
+> @@ -328,6 +347,7 @@ static int ucsi_acpi_probe(struct platform_device *pdev)
+>  		return ret;
+>  
+>  	ua->dev = &pdev->dev;
+> +	mutex_init(&ua->notify_lock);
+>  
+>  	id = dmi_first_match(ucsi_acpi_quirks);
+>  	if (id)
+> @@ -366,11 +386,14 @@ static void ucsi_acpi_remove(struct platform_device *pdev)
+>  {
+>  	struct ucsi_acpi *ua = platform_get_drvdata(pdev);
+>  
+> -	ucsi_unregister(ua->ucsi);
+> -	ucsi_destroy(ua->ucsi);
+> +	/* Leave the handler installed: unregister waits for its completions. */
+> +	scoped_guard(mutex, &ua->notify_lock)
+> +		ua->quiescing = true;
+>  
+> +	ucsi_unregister(ua->ucsi);
+>  	acpi_remove_notify_handler(ACPI_HANDLE(&pdev->dev), ACPI_DEVICE_NOTIFY,
+>  				   ucsi_acpi_notify);
+> +	ucsi_destroy(ua->ucsi);
+>  }
+>  
+>  static int ucsi_acpi_suspend(struct device *dev)
+> -- 
+> 2.43.0
+> 
 
 -- 
-2.56.1
-
+heikki
