@@ -1,58 +1,66 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=113.46.200.224
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
 	t=1797233364;
-	b=Cog62UGIktqak/Xyo5Ufl4pLd8HKNWP8c7kuPKqjs852c5BSMYPWZBoxF4Cnge0HVBTN
-	 pByzmUg2qLLyhydAqCITjdsipBWuRzq/FFQMQYV1EfhBuEwrLQaMm1rgHzMXr1Oa/ivit
-	 V6eRX8aqTyMeTSygL2CHmcpdguF6Q1O1tflkCVUjXvNbxRGNk14Wxk4nPPKwrOqj4lwTC
-	 fVs3pjDTw/bcfhD1MHonvZzJQnhsJyHsKh/tx9KEjfFYhwTnIU5+iYPM6UGOjCN32RMbU
-	 KqjmgnCxB8ePVJgHgQaCOpGeCVAPyqaSUNYbo7ra4eh5xW+xk+iXtRQT9IZCUGAgomw==
+	b=WcgqSS7Syc/ut9/EM5PbhlWl6B7jQe2BzeR9K8HbOAxrfdRU37K8kHMuW/eMc16cScw3
+	 cRu5Z3U5ldBpD1kq1NHo9sdGPZRTT3gWOGWALd7z+ZzvqK3bi20AvWhOt6qDVd6qMYsn8
+	 3KpZLMAIznuN8ZywR04rLspSyLFwpUeD2k/L2zHCqakICtXS4XtrL/pgQvH34Na7vZ5iJ
+	 CGj/EJdtu5h90HYG6OTlEku8Uu6t8+5gYwgQEzlov+SvZijUBpTAZ3MH4jXBKJ8jcbzHo
+	 redhpUzuFLT17DUxrQMvsRfMnBDfJJkOtVXwhJivbwx+KJ8E7u2HS015AsGbS0J782g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
 	a=rsa-sha256; c=relaxed/relaxed; t=1797233364;
-	h=DMARC-Filter:dkim-signature:Received:Received:Received:Message-ID:
-	 Date:MIME-Version:User-Agent:Subject:To:CC:References:From:
-	 In-Reply-To:Content-Type:Content-Transfer-Encoding:X-Originating-IP:
-	 X-ClientProxiedBy;
-	bh=kXbASzy6yunatSBxfGqf2RwEZy9ROLJXi5tumaNyNHM=;
-	b=JARvb244Tsod6Fw65CFmbs454WNZpE/8O/Y8fesWv20xYWpBlf8I3ofLwZZcqlEJFtY5
-	 BtCX8KZE1MkavDd4t8WoOImVYY6+N7+Gyo+nCgtOYCvQHyBOB919koJwAxxscL1724Qbk
-	 /gP4kITJguLPrGDKZAEQARcNWcaMAMztiWLsp6RdfX801P5QGKHmlDuu8b3HzjbUUZAd7
-	 dRxWaZ3BdfLmC/Y+4t3yr1ze57i09ShiCayDS2p1VgbgIiXuznzLiV14n0ybJQl8bhz83
-	 8/a9LKTRRAJ1WuBvMYI8Ez8FidokVebfRprK8pGmRfDlAe0vm7c69CQ9IN6VOFs/0Bw==
+	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
+	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
+	bh=I8Sc3XIMOnHe/biVQX0GMpqF35G3ytiEE3r7miTMZv8=;
+	b=x+chZ59kZuv/Xcx9HtN/yyjXRfZrkYpDvDaRHRNx4g5BtMDzlnau2NrEYbJtRo0V0p4q
+	 EvqurWHYM41rnco7khRmupOIfedXjxo3IsQyRMPucy5zJsb0ZMVCKNKaJiF2vsn0gmAI6
+	 pXl8yMEQacuVAgahbpMFo4QeLwwxGQpfBckVPa+Bbh8KaUjQ+wqYeWDIG6Ba9ikp64t7s
+	 tqdGUcNzz8kHQzxwJwQHALkdibTiFCy5CXTnfpzx0ojYgIYrOO97ePp8u0mWruSGIRNq6
+	 eQoqBkSLy8t3IEZmv1Xf78qQHpHoTDk3KYp9hqLBKJZcUfHbS7beOjuzq8fZ2wTBrgg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=huawei.com;
-	spf=pass smtp.mailfrom=huawei.com;
-	dkim=pass header.d=huawei.com header.i=@huawei.com header.a=rsa-sha256 header.s=dkim header.b=1FvtBnUO;
-	arc=none smtp.remote-ip=113.46.200.224
-Received: from canpmsgout09.his.huawei.com (canpmsgout09.his.huawei.com [113.46.200.224])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=aHtTM87F;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C12E8606D307;
-	Mon, 14 Dec 2026 07:29:23 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C12E8606D307
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=huawei.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=huawei.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A57BC606D31B;
+	Mon, 14 Dec 2026 07:29:24 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=huawei.com header.i=@huawei.com header.a=rsa-sha256 header.s=dkim header.b=1FvtBnUO
-dkim-signature: v=1; a=rsa-sha256; d=huawei.com; s=dkim;
-	c=relaxed/relaxed; q=dns/txt;
-	h=From;
-	bh=kXbASzy6yunatSBxfGqf2RwEZy9ROLJXi5tumaNyNHM=;
-	b=1FvtBnUODoC1L8B6wMMUtt9ii4UXV78XrExR5+ceQsxRU3rG7vF5ipbOM3OxuRYGfLK/AUl0Z
-	X3mxoXP2pYiQJAXwDxIRskRdcwSpgwJYbK5svTzNJ6xVY3bY7qs3iv1jYRiDVfwEkXZqzkStzdx
-	J/Ti2dIz+jkOgFfOqdqhb0U=
-Received: from mail.maildlp.com (unknown [172.19.163.127])
-	by canpmsgout09.his.huawei.com (SkyGuard) with ESMTPS id 4jnsFy2RWqz1cyr8;
-	Mon, 14 Dec 2026 15:27:34 +0800 (CST)
-Received: from kwepemk200008.china.huawei.com (unknown [7.202.194.74])
-	by mail.maildlp.com (Postfix) with ESMTPS id C24FC40561;
-	Mon, 14 Dec 2026 15:29:11 +0800 (CST)
-Received: from [10.67.110.68] (10.67.110.68) by kwepemk200008.china.huawei.com
- (7.202.194.74) with Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.2.2562.56; Mon, 14 Dec
- 2026 15:29:09 +0800
-Message-ID: <7ab293da-88f5-4b14-ae80-ded83765c7d0@huawei.com>
-Date: Mon, 14 Dec 2026 15:29:09 +0800
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=aHtTM87F
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id C6B591F01568;
+	Mon, 14 Dec 2026 07:29:23 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797233364;
+	bh=I8Sc3XIMOnHe/biVQX0GMpqF35G3ytiEE3r7miTMZv8=;
+	h=From:To:Cc:Subject:Date:In-Reply-To:References;
+	b=aHtTM87F80LBATuWvbPz+J3Hy+jwrVPM69msuyaX/NsHAEQFYWR9wbrknpHCd7cgD
+	 ZFB7CRID05R26JvZ6zoE+IF681qzBngVSWBF+na4tQiLc/aVlike6mOIhMnr9REtKd
+	 rslCrs6C6N1gab2dxPVjkSxcOz5OB5NsC7w5rxpwyC5Vs9eRASDBEt7D3KAj5ocxqG
+	 3x3mfosGfx9xesEitG/LugiTuutoampZQWEm+Li7uqrOm2vKfG6f6RLp4pv4zWkPSQ
+	 w+6hnJcj3OZnoT9DIPdBY+weFfd89QPKx6Uk3VIZ+KypBkqo365aJdTjRjjGEwzMus
+	 CnToxP6SpTbtA==
+From: Josh Poimboeuf <jpoimboe@kernel.org>
+To: x86@kernel.org
+Cc: linux-kernel@vger.kernel.org,
+	live-patching@vger.kernel.org,
+	Peter Zijlstra <peterz@infradead.org>,
+	Joe Lawrence <joe.lawrence@redhat.com>,
+	Song Liu <song@kernel.org>,
+	Catalin Marinas <catalin.marinas@arm.com>,
+	Will Deacon <will@kernel.org>,
+	linux-arm-kernel@lists.infradead.org,
+	Mark Rutland <mark.rutland@arm.com>,
+	Nathan Chancellor <nathan@kernel.org>,
+	Nicolas Schier <nsc@kernel.org>,
+	Herbert Xu <herbert@gondor.apana.org.au>,
+	Miroslav Benes <mbenes@suse.cz>,
+	Petr Mladek <pmladek@suse.com>
+Subject: [PATCH v5 20/22] objtool/klp: Introduce objtool for arm64
+Date: Sun, 13 Dec 2026 23:28:35 -0800
+Message-ID: <c493962ac97a361fb48bf1cfa700b6f9bf02c1c8.1797232818.git.jpoimboe@kernel.org>
+X-Mailer: git-send-email 2.56.1
+In-Reply-To: <cover.1797232818.git.jpoimboe@kernel.org>
+References: <cover.1797232818.git.jpoimboe@kernel.org>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -62,152 +70,354 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v9 07/11] powerpc: kexec_file: Use the common segment
- helpers
-To: Mike Rapoport <rppt@kernel.org>
-CC: <catalin.marinas@arm.com>, <will@kernel.org>, <mark.rutland@arm.com>,
-	<chenhuacai@kernel.org>, <kernel@xen0n.name>, <maddy@linux.ibm.com>,
-	<mpe@ellerman.id.au>, <npiggin@gmail.com>, <chleroy@kernel.org>,
-	<ritesh.list@gmail.com>, <sshegde@linux.ibm.com>, <pjw@kernel.org>,
-	<palmer@dabbelt.com>, <aou@eecs.berkeley.edu>, <alex@ghiti.fr>,
-	<tglx@kernel.org>, <mingo@redhat.com>, <bp@alien8.de>,
-	<dave.hansen@linux.intel.com>, <hpa@zytor.com>, <robh@kernel.org>,
-	<saravanak@kernel.org>, <akpm@linux-foundation.org>, <baoquan.he@linux.dev>,
-	<pasha.tatashin@soleen.com>, <pratyush@kernel.org>, <ben@cressey.dev>,
-	<leitao@debian.org>, <mpilaniy@redhat.com>, <yeoreum.yun@arm.com>,
-	<coiby.xu@gmail.com>, <Yeking@Red54.com>, <prudo@redhat.com>,
-	<bradley.morgan@linux.dev>, <sourabhjain@linux.ibm.com>, <blum@kernel.org>,
-	<hbathini@linux.ibm.com>, <qirui.001@bytedance.com>,
-	<hui.wang@canonical.com>, <sohammetha01@gmail.com>, <guoren@kernel.org>,
-	<gaohan@iscas.ac.cn>, <ionut.nechita@windriver.com>,
-	<vishal.l.verma@intel.com>, <seanjc@google.com>, <ardb@kernel.org>,
-	<arnd@arndb.de>, <tzimmermann@suse.de>, <kas@kernel.org>,
-	<rick.p.edgecombe@intel.com>, <mhklinux@outlook.com>, <piliu@redhat.com>,
-	<shradhagupta@linux.microsoft.com>, <thuth@redhat.com>,
-	<ebiggers@kernel.org>, <me@linux.beauty>, <mclapinski@google.com>,
-	<graf@amazon.com>, <tangyouling@kylinos.cn>, <x86@kernel.org>,
-	<linux-arm-kernel@lists.infradead.org>, <loongarch@lists.linux.dev>,
-	<linuxppc-dev@lists.ozlabs.org>, <linux-riscv@lists.infradead.org>,
-	<linux-kernel@vger.kernel.org>, <devicetree@vger.kernel.org>,
-	<kexec@lists.infradead.org>
-References: <20261127100925.3019877-1-ruanjinjie@huawei.com>
- <20261127100925.3019877-8-ruanjinjie@huawei.com>
- <179717188471.3624414.7555114513021755089.b4-review@b4>
-From: Jinjie Ruan <ruanjinjie@huawei.com>
-In-Reply-To: <179717188471.3624414.7555114513021755089.b4-review@b4>
-Content-Type: text/plain; charset="UTF-8"
 Content-Transfer-Encoding: 8bit
-X-ClientProxiedBy: kwepems500002.china.huawei.com (7.221.188.17) To
- kwepemk200008.china.huawei.com (7.202.194.74)
+Message-ID: <20261214072835.rWMZtxH5jEYgHUWNm3riy38nx3u0ycgfIgaZfmZAOqk@z>
 
+Add basic support for arm64 on objtool.  Only "objtool klp" subcommands
+are currently supported.
 
+Acked-by: Song Liu <song@kernel.org>
+Signed-off-by: Josh Poimboeuf <jpoimboe@kernel.org>
+---
+ arch/arm64/Kconfig                            |   2 +
+ tools/objtool/Makefile                        |   4 +
+ tools/objtool/arch/arm64/Build                |   2 +
+ tools/objtool/arch/arm64/decode.c             | 177 ++++++++++++++++++
+ .../arch/arm64/include/arch/cfi_regs.h        |  11 ++
+ tools/objtool/arch/arm64/include/arch/elf.h   |  15 ++
+ .../objtool/arch/arm64/include/arch/special.h |  21 +++
+ tools/objtool/arch/arm64/special.c            |  30 +++
+ 8 files changed, 262 insertions(+)
+ create mode 100644 tools/objtool/arch/arm64/Build
+ create mode 100644 tools/objtool/arch/arm64/decode.c
+ create mode 100644 tools/objtool/arch/arm64/include/arch/cfi_regs.h
+ create mode 100644 tools/objtool/arch/arm64/include/arch/elf.h
+ create mode 100644 tools/objtool/arch/arm64/include/arch/special.h
+ create mode 100644 tools/objtool/arch/arm64/special.c
 
-在 2026/12/13 22:24, Mike Rapoport 写道:
-> Hi Jinjie,
-
-Hi Mike,
-
-> 
->> load_elfcorehdr_segment() builds the elf core header from the powerpc
->> crash memory ranges and places it as a segment.  The header needs
->> powerpc specific post processing, so keep building it here, but use
->> kexec_add_elf_core_header() to place it.
->>
->> elf64_load() also loads the initrd by hand, use kexec_add_initrd()
->> for it.
->>
->> Cc: Michael Ellerman <mpe@ellerman.id.au>
->> Cc: Nicholas Piggin <npiggin@gmail.com>
->> Cc: Christophe Leroy <chleroy@kernel.org>
->> Cc: Andrew Morton <akpm@linux-foundation.org>
->> Cc: Baoquan He <baoquan.he@linux.dev>
->> Cc: Mike Rapoport <rppt@kernel.org>
->> Signed-off-by: Jinjie Ruan <ruanjinjie@huawei.com>
->> ---
->>  arch/powerpc/kexec/elf_64.c       |  9 ++-------
->>  arch/powerpc/kexec/file_load_64.c | 14 ++++----------
->>  2 files changed, 6 insertions(+), 17 deletions(-)
->>
->> diff --git a/arch/powerpc/kexec/elf_64.c b/arch/powerpc/kexec/elf_64.c
->> index d9a466cd602e9..1ef4444946411 100644
->> --- a/arch/powerpc/kexec/elf_64.c
->> +++ b/arch/powerpc/kexec/elf_64.c
->> @@ -96,18 +96,13 @@ static void *elf64_load(struct kimage *image, char *kernel_buf,
->>  
->>  	kexec_dprintk("Command line: %s", cmdline ? cmdline : "");
->>  
->> -	if (initrd != NULL) {
->> -		kbuf.buffer = initrd;
->> -		kbuf.bufsz = kbuf.memsz = initrd_len;
->> +	if (initrd) {
->>  		kbuf.buf_align = PAGE_SIZE;
->>  		kbuf.top_down = false;
->> -		kbuf.mem = KEXEC_BUF_MEM_UNKNOWN;
->> -		ret = kexec_add_buffer(&kbuf);
->> +		ret = kexec_add_initrd(image, &kbuf);
->>  		if (ret)
->>  			goto out;
->>  		initrd_load_addr = kbuf.mem;
->> -
->> -		kexec_dprintk("Loaded initrd at 0x%lx\n", initrd_load_addr);
->>  	}
->>  
->>  	ret = get_reserved_memory_ranges(&rmem);
->> diff --git a/arch/powerpc/kexec/file_load_64.c b/arch/powerpc/kexec/file_load_64.c
->> index 0cf03cee35a7e..77652db7d1caa 100644
->> --- a/arch/powerpc/kexec/file_load_64.c
->> +++ b/arch/powerpc/kexec/file_load_64.c
->> @@ -416,9 +416,8 @@ static int load_elfcorehdr_segment(struct kimage *image, struct kexec_buf *kbuf)
->>  	/* Fix the offset for backup region in the ELF header */
->>  	sync_backup_region_phdr(image, headers, false);
->>  
->> -	kbuf->buffer = headers;
->> -	kbuf->mem = KEXEC_BUF_MEM_UNKNOWN;
->> -	kbuf->bufsz = headers_sz;
->> +	image->elf_headers = headers;
->> +	image->elf_headers_sz = headers_sz;
->>  
->>  	/*
->>  	 * Account for extra space required to accommodate additional memory
->> @@ -427,13 +426,9 @@ static int load_elfcorehdr_segment(struct kimage *image, struct kexec_buf *kbuf)
->>  	kbuf->memsz = headers_sz + kdump_extra_elfcorehdr_size(cmem);
->>  	kbuf->top_down = false;
->>  
->> -	ret = kexec_add_buffer(kbuf);
->> -	if (ret) {
->> -		vfree(headers);
->> +	ret = kexec_add_elf_core_header(image, kbuf);
->> +	if (ret)
->>  		goto out;
->> -	}
->> -
->> -	image->elf_load_addr = kbuf->mem;
->>  
->>  	/*
->>  	 * If CONFIG_CRASH_HOTPLUG is enabled, the elfcorehdr kexec segment
->> @@ -442,7 +437,6 @@ static int load_elfcorehdr_segment(struct kimage *image, struct kexec_buf *kbuf)
->>  	 * memory in the FDT prepared for kdump.
->>  	 */
->>  	image->elf_headers_sz = kbuf->memsz;
-> 
-> kexec_add_elf_core_header() already sets elf_headers_sz to kbuf->memsz
-> when it is larger, so this assignment is redundant now.
-
-v9 do not set elf_headers_sz to kbuf->memsz in
-kexec_add_elf_core_header(),  becaude we have already agreed in the
-discussion of v8 to keep the elf core header reservation of crash
-hotplug in x86 and powerpc.
-
-v8: https://lore.kernel.org/all/awgmlnibFRpjgG2a@kernel.org/
-
-> 
-> The helper also sets elfcorehdr_index on powerpc with CRASH_HOTPLUG and
-> MEMORY_HOTPLUG, where it used to be found by the ELFMAG scan in
-> crash_handle_hotplug_event(). That also excludes the segment from the
-> purgatory digest. It's harmless since powerpc purgatory does not verify
-> the digest, but it's a behaviour change that should be spelled out (or
-> avoided if the index assignment stays in arch code as suggested on
-> patch 2).
-> 
+diff --git a/arch/arm64/Kconfig b/arch/arm64/Kconfig
+index dc4292f29a7fb..8e1e9ce8a2260 100644
+--- a/arch/arm64/Kconfig
++++ b/arch/arm64/Kconfig
+@@ -211,9 +211,11 @@ config ARM64
+ 	select HAVE_HW_BREAKPOINT if PERF_EVENTS
+ 	select HAVE_IOREMAP_PROT
+ 	select HAVE_IRQ_TIME_ACCOUNTING
++	select HAVE_KLP_BUILD
+ 	select HAVE_LIVEPATCH
+ 	select HAVE_MOD_ARCH_SPECIFIC
+ 	select HAVE_NMI
++	select HAVE_OBJTOOL
+ 	select HAVE_PERF_EVENTS
+ 	select HAVE_PERF_EVENTS_NMI if ARM64_PSEUDO_NMI
+ 	select HAVE_PERF_REGS
+diff --git a/tools/objtool/Makefile b/tools/objtool/Makefile
+index db99c4759b2c3..59bb8a3a05109 100644
+--- a/tools/objtool/Makefile
++++ b/tools/objtool/Makefile
+@@ -11,6 +11,10 @@ ifeq ($(SRCARCH),loongarch)
+ 	BUILD_ORC	   := y
+ endif
+ 
++ifeq ($(SRCARCH),arm64)
++	ARCH_HAS_KLP := y
++endif
++
+ ifeq ($(ARCH_HAS_KLP),y)
+ 	HAVE_XXHASH = $(shell printf "$(pound)include <xxhash.h>\nXXH3_state_t *state;int main() {}" | \
+ 		      $(HOSTCC) $(HOSTCFLAGS) -xc - -o /dev/null -lxxhash 2> /dev/null && echo y || echo n)
+diff --git a/tools/objtool/arch/arm64/Build b/tools/objtool/arch/arm64/Build
+new file mode 100644
+index 0000000000000..d24d5636a5b84
+--- /dev/null
++++ b/tools/objtool/arch/arm64/Build
+@@ -0,0 +1,2 @@
++objtool-y += decode.o
++objtool-y += special.o
+diff --git a/tools/objtool/arch/arm64/decode.c b/tools/objtool/arch/arm64/decode.c
+new file mode 100644
+index 0000000000000..47658c76e1af0
+--- /dev/null
++++ b/tools/objtool/arch/arm64/decode.c
+@@ -0,0 +1,177 @@
++// SPDX-License-Identifier: GPL-2.0-or-later
++
++#include <stdio.h>
++#include <stdlib.h>
++#include <objtool/check.h>
++#include <objtool/disas.h>
++#include <objtool/elf.h>
++#include <objtool/arch.h>
++#include <objtool/warn.h>
++#include <objtool/builtin.h>
++
++const char *arch_reg_name[CFI_NUM_REGS] = {};
++
++int arch_ftrace_match(const char *name)
++{
++	return 0;
++}
++
++s64 arch_insn_adjusted_addend(struct instruction *insn, struct reloc *reloc)
++{
++	return reloc_addend(reloc);
++}
++
++bool arch_callee_saved_reg(unsigned char reg)
++{
++	return false;
++}
++
++int arch_decode_hint_reg(u8 sp_reg, int *base)
++{
++	exit(-1);
++}
++
++const char *arch_nop_insn(int len)
++{
++	exit(-1);
++}
++
++const char *arch_ret_insn(int len)
++{
++	exit(-1);
++}
++
++int arch_decode_instruction(struct objtool_file *file, const struct section *sec,
++			    unsigned long offset, unsigned int maxlen,
++			    struct instruction *insn)
++{
++	u32 ins;
++
++	if (maxlen < 4) {
++		ERROR_INSN(insn, "can't decode instruction");
++		return -1;
++	}
++
++	/* arm64 instructions are always LE, thus no bswap_if_needed() */
++	ins = le32toh(*(u32 *)(sec->data->d_buf + offset));
++
++	/*
++	 * These are the bare minimum needed for static branch detection and
++	 * checksum calculations.
++	 */
++	if (ins == 0xd503201f) {
++		/* NOP: static branch */
++		insn->type = INSN_NOP;
++	} else if ((ins & 0xfc000000) == 0x14000000) {
++		/* B: static branch, intra-TU sibling call */
++		insn->type = INSN_JUMP_UNCONDITIONAL;
++		insn->immediate = sign_extend64(ins & 0x03ffffff, 25);
++	} else if ((ins & 0xfc000000) == 0x94000000) {
++		/* BL: intra-TU call */
++		insn->type = INSN_CALL;
++		insn->immediate = sign_extend64(ins & 0x03ffffff, 25);
++	} else if ((ins & 0xff000000) == 0x54000000) {
++		/* B.cond: intra-TU sibling call */
++		insn->type = INSN_JUMP_CONDITIONAL;
++		insn->immediate = sign_extend64((ins >> 5) & 0x7ffff, 18);
++	} else if ((ins & 0x7e000000) == 0x34000000) {
++		/* CBZ/CBNZ: intra-TU sibling call */
++		insn->type = INSN_JUMP_CONDITIONAL;
++		insn->immediate = sign_extend64((ins >> 5) & 0x7ffff, 18);
++	} else if ((ins & 0x7e000000) == 0x36000000) {
++		/* TBZ/TBNZ: intra-TU sibling call */
++		insn->type = INSN_JUMP_CONDITIONAL;
++		insn->immediate = sign_extend64((ins >> 5) & 0x3fff, 13);
++	} else {
++		insn->type = INSN_OTHER;
++	}
++
++	insn->len = 4;
++	return 0;
++}
++
++size_t arch_jump_opcode_bytes(struct objtool_file *file, struct instruction *insn,
++			      unsigned char *buf)
++{
++	u32 ins;
++
++	ins = le32toh(*(u32 *)(insn->sec->data->d_buf + insn->offset));
++
++	switch (insn->type) {
++	case INSN_JUMP_UNCONDITIONAL:
++	case INSN_CALL:
++		ins &= ~0x03ffffff;
++		break;
++	case INSN_JUMP_CONDITIONAL:
++		if ((ins & 0xff000000) == 0x54000000)
++			ins &= ~0x00ffffe0;		   /* B.cond */
++		else if ((ins & 0x7e000000) == 0x34000000)
++			ins &= ~0x00ffffe0;		   /* CBZ/CBNZ */
++		else
++			ins &= ~0x0007ffe0;		   /* TBZ/TBNZ */
++		break;
++	default:
++		break;
++	}
++
++	ins = htole32(ins);
++	memcpy(buf, &ins, 4);
++	return 4;
++}
++
++u64 arch_adjusted_addend(struct reloc *reloc)
++{
++	return reloc_addend(reloc);
++}
++
++unsigned long arch_jump_destination(struct instruction *insn)
++{
++	return insn->offset + (insn->immediate << 2);
++}
++
++bool arch_pc_relative_reloc(struct reloc *reloc)
++{
++	switch (reloc_type(reloc)) {
++	case R_AARCH64_PREL64:
++	case R_AARCH64_PREL32:
++	case R_AARCH64_PREL16:
++	case R_AARCH64_LD_PREL_LO19:
++	case R_AARCH64_ADR_PREL_LO21:
++	case R_AARCH64_ADR_PREL_PG_HI21:
++	case R_AARCH64_ADR_PREL_PG_HI21_NC:
++	case R_AARCH64_JUMP26:
++	case R_AARCH64_CALL26:
++	case R_AARCH64_CONDBR19:
++	case R_AARCH64_TSTBR14:
++		return true;
++	default:
++		return false;
++	}
++}
++
++void arch_initial_func_cfi_state(struct cfi_init_state *state)
++{
++	state->cfa.base = CFI_UNDEFINED;
++}
++
++unsigned int arch_reloc_size(struct reloc *reloc)
++{
++	switch (reloc_type(reloc)) {
++	case R_AARCH64_ABS64:
++	case R_AARCH64_PREL64:
++		return 8;
++	case R_AARCH64_PREL16:
++		return 2;
++	default:
++		return 4;
++	}
++}
++
++#ifdef DISAS
++int arch_disas_info_init(struct disassemble_info *dinfo)
++{
++	return disas_info_init(dinfo, bfd_arch_aarch64,
++			       bfd_mach_arm_unknown, bfd_mach_aarch64,
++			       NULL);
++}
++#endif /* DISAS */
+diff --git a/tools/objtool/arch/arm64/include/arch/cfi_regs.h b/tools/objtool/arch/arm64/include/arch/cfi_regs.h
+new file mode 100644
+index 0000000000000..49c81cbb6646d
+--- /dev/null
++++ b/tools/objtool/arch/arm64/include/arch/cfi_regs.h
+@@ -0,0 +1,11 @@
++/* SPDX-License-Identifier: GPL-2.0-or-later */
++#ifndef _OBJTOOL_ARCH_CFI_REGS_H
++#define _OBJTOOL_ARCH_CFI_REGS_H
++
++/* These aren't actually used for arm64 */
++#define CFI_BP 0
++#define CFI_SP 0
++#define CFI_RA 0
++#define CFI_NUM_REGS 2
++
++#endif /* _OBJTOOL_ARCH_CFI_REGS_H */
+diff --git a/tools/objtool/arch/arm64/include/arch/elf.h b/tools/objtool/arch/arm64/include/arch/elf.h
+new file mode 100644
+index 0000000000000..418b90885c501
+--- /dev/null
++++ b/tools/objtool/arch/arm64/include/arch/elf.h
+@@ -0,0 +1,15 @@
++/* SPDX-License-Identifier: GPL-2.0-or-later */
++#ifndef _OBJTOOL_ARCH_ELF_H
++#define _OBJTOOL_ARCH_ELF_H
++
++#define R_NONE		R_AARCH64_NONE
++#define R_ABS64		R_AARCH64_ABS64
++#define R_ABS32		R_AARCH64_ABS32
++#define R_DATA32	R_AARCH64_PREL32
++#define R_DATA64	R_AARCH64_PREL64
++#define R_TEXT32	R_AARCH64_PREL32
++#define R_TEXT64	R_AARCH64_PREL64
++
++#define ARCH_HAS_INLINE_ALTS 1
++
++#endif /* _OBJTOOL_ARCH_ELF_H */
+diff --git a/tools/objtool/arch/arm64/include/arch/special.h b/tools/objtool/arch/arm64/include/arch/special.h
+new file mode 100644
+index 0000000000000..8ae804a83ea49
+--- /dev/null
++++ b/tools/objtool/arch/arm64/include/arch/special.h
+@@ -0,0 +1,21 @@
++/* SPDX-License-Identifier: GPL-2.0-or-later */
++#ifndef _OBJTOOL_ARCH_SPECIAL_H
++#define _OBJTOOL_ARCH_SPECIAL_H
++
++#define EX_ENTRY_SIZE 12
++#define EX_ORIG_OFFSET 0
++#define EX_NEW_OFFSET 4
++
++#define JUMP_ENTRY_SIZE 16
++#define JUMP_ORIG_OFFSET 0
++#define JUMP_NEW_OFFSET 4
++#define JUMP_KEY_OFFSET 8
++
++#define ALT_ENTRY_SIZE 12
++#define ALT_ORIG_OFFSET 0
++#define ALT_NEW_OFFSET 4
++#define ALT_FEATURE_OFFSET 8
++#define ALT_ORIG_LEN_OFFSET 10
++#define ALT_NEW_LEN_OFFSET 11
++
++#endif /* _OBJTOOL_ARCH_SPECIAL_H */
+diff --git a/tools/objtool/arch/arm64/special.c b/tools/objtool/arch/arm64/special.c
+new file mode 100644
+index 0000000000000..5a6424a59e1c5
+--- /dev/null
++++ b/tools/objtool/arch/arm64/special.c
+@@ -0,0 +1,30 @@
++// SPDX-License-Identifier: GPL-2.0-or-later
++#include <objtool/special.h>
++
++/*
++ * On arm64 a zero-length replacement means the alternative has a callback,
++ * whose address is stored in the replacement offset.  It must be preserved.
++ */
++bool arch_alt_ignore_new_reloc(struct section *sec, unsigned long offset)
++{
++	return false;
++}
++
++bool arch_support_alt_relocation(struct special_alt *special_alt,
++				 struct instruction *insn,
++				 struct reloc *reloc)
++{
++	return true;
++}
++
++struct reloc *arch_find_switch_table(struct objtool_file *file,
++				     struct instruction *insn,
++				     unsigned long *table_size)
++{
++	return NULL;
++}
++
++const char *arch_cpu_feature_name(int feature_number)
++{
++	return NULL;
++}
+-- 
+2.56.1
 
