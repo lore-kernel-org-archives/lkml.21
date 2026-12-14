@@ -1,66 +1,97 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.208.181
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797280777;
-	b=1qISIm8gWbAmQ+38UBguuZiwEFYOIoEbtGrp+A7o5Tk9AKgWJ3d9RDpHPYHusaqsdU34
-	 YYQBJ03+uYn5MugKG0yvRv0/BvDVEa1j1lLjILWKbMnrWFXdLrRFOMysVLOXByP0m6dYh
-	 CGsF5z9DWNgPiyMGxwZdUZTidcoenUFJuerLrJIlK79GbeFh+7U3KtowBxgR1/ZKl2uVA
-	 OOVb9nnihiHiBUhZ8blxEA3id13id406YE6NmFqvP3H627X8kxbX9CEdT6yOT0ZSlP1P2
-	 Zt9wmtt9zxRNwsIvF9dwsp5rVghNvPeWQI6bnNkzwgPd6anAwxaDqkTOjU/mHRqFIHg==
+	t=1797280786;
+	b=z1gmfN9cCMXVxFbGX2jXzVJdkMr/34e2GnKZ/MR7cPjxWCUe9ZKGHq7Dxdf8+jBkeCXj
+	 W/L3AJ0hyvyUlVGILnQFK2pFJ73ef0fZEZxde5fWEuU94v902shuReQOCJ6k5QNgiEQvE
+	 j/DZriE96Wkz5U7wL9+gRhlFcWu6qNjyAB8VtiTANZAiUWvuC1fuOEQ9lLcNoKTGoyHwa
+	 TmZXlAyYKXGDtcax4YaLNZkkTDXO9os5qUCItXR0YlfrjOBIkUM+KaaGsy4gKpO02xMSk
+	 afGhEt8M26Fr9u+CyIT4U07HyhXU5wC+gyxwgtzGLtNAl/nMbnKdNXgz0kUlLGkO9iQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797280777;
-	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
-	 In-Reply-To:References:MIME-Version:Content-Type:
+	a=rsa-sha256; c=relaxed/relaxed; t=1797280786;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
 	 Content-Transfer-Encoding;
-	bh=v1vdWXOcvHFAbLlVhNly/jXu1X41WxV9XjkRT9ddUso=;
-	b=fCmk0zSbcrNp6vZMrvO5Y0tegVRNa3T2hGkcrmLMJBFVnusCHcVSRfCzkrymB6Sa8tDH
-	 bW3wSqStgp00jo8Tdz5bvFad6krONwUDBXhIRxRiyMCV9ExBmZh4vMriSvt+Pwr2A/AEp
-	 5niIxIPavcWKhwEaHZUZoP/N80gVt0zkXYnLRSA7TCm4b7tHcizQn+04K8wRTzyXIT7lc
-	 kD6xgwZny4H6uXGeliY/R1CTM9ZeCvpoR8I63+OW2Oj7vBchD+GGEdq7O85LBTyOLPn9B
-	 IRW4wYMGrbO98Ifc+bgRe2kS59TZlzQIBAjw2IIdetQL6T/sQHvhKMpN+jUS9OJkpjQ==
+	bh=OJeyIXV9a/KiTjaC3YA/raXJh/0aJaW6YCST5rFFthU=;
+	b=jVpftliCVQM8MfcD2l3TRn8qivvhXQlW+tv74SDDc0mPNYmVmmx6b7ABed4MXSOIOo5N
+	 sDy9SvKDcW+zRM8EgNoglRYu91kDY97h7yb6vGAVkEogvQuPVrvt0YMQAedk0FtAfcMwM
+	 RpNuukLRgg6YGiS1ZZlane+8FUo0NOPM5+QfmVeBLZ/fHFwzIbPQFpq3MKdF6BiuRci0n
+	 Gn9WNkrKrxBiNK1JZr+7XXxzuLQV/klVOf/hC9ef33GGqlWbMq1oZVPIaMglWH0w15Q7B
+	 olg5JDIP+nJbJ0X+iyyaCM7fp2MRmUpX6EVKmkb3Pp0+x5YZCVVzPycvVMqbiIJN/2Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=glBiJ44f;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=WUFIU1T9;
+	arc=none smtp.remote-ip=209.85.208.181
+Received: from mail-lj1-f181.google.com (mail-lj1-f181.google.com [209.85.208.181])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6A39F606A324;
-	Mon, 14 Dec 2026 20:39:37 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D8B8C606A31D
+	for <linux-kernel@vger.kernel.org>; Mon, 14 Dec 2026 20:39:45 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D8B8C606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=glBiJ44f
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 97C771F01568;
-	Mon, 14 Dec 2026 20:39:35 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797280777;
-	bh=v1vdWXOcvHFAbLlVhNly/jXu1X41WxV9XjkRT9ddUso=;
-	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=glBiJ44fnRCYhbsiGrMcdfcE/mQbjmGbvVkjySTMXch6B/uF5uR1rlLPKzGO7UAjH
-	 8fkAD1t9McWNQRizBBH+I7Z4E1cSiMsc73VMDFRXQSybq6GQnK7PZLzBKXcQ+V6F0S
-	 8wYXEcWhnOAoPY66Czd1MCYTzxTgqYaGxVBu3oBJl678T18d/pvb7SYuX3Z7B4ulYl
-	 vJJWg2P1kbGfAAFzAygkpHsuD53xkJUFUl448LBUTgL5bnxpfUgARxqN7Bt84FHuzc
-	 izfG+pVkuKarR8WFOQA3T/8uhSwsOaHn7tGJQKXmAtt1I+yKe3nPD1zjIQTXfSxRtK
-	 /xNbuxf+fUJNw==
-From: Sasha Levin <sashal@kernel.org>
-To: Namhyung Kim <namhyung@kernel.org>
-Cc: Sasha Levin <sashal@kernel.org>,
-	Arnaldo Carvalho de Melo <acme@kernel.org>,
-	Ian Rogers <irogers@google.com>,
-	Peter Zijlstra <peterz@infradead.org>,
-	Ingo Molnar <mingo@redhat.com>,
-	Mark Rutland <mark.rutland@arm.com>,
-	Alexander Shishkin <alexander.shishkin@linux.intel.com>,
-	Jiri Olsa <jolsa@kernel.org>,
-	Adrian Hunter <adrian.hunter@intel.com>,
-	James Clark <james.clark@linaro.org>,
-	linux-perf-users@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
-	regressions@lists.linux.dev
-Subject: Re: [PATCH] perf build: Do not use the mypy cache
-Date: Mon, 14 Dec 2026 15:39:34 -0500
-Message-ID: <20261214203934.2469454-1-sashal@kernel.org>
-X-Mailer: git-send-email 2.53.0
-In-Reply-To: <179654151587.3099664.17751006330912880418.b4-ty@b4>
-References: <20261204164752.853673-1-sashal@kernel.org> <179654151587.3099664.17751006330912880418.b4-ty@b4>
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=WUFIU1T9
+Received: by mail-lj1-f181.google.com with SMTP id 38308e7fff4ca-3afe9073bc3so636171fa.0
+        for <linux-kernel@vger.kernel.org>; Mon, 14 Dec 2026 12:39:45 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1797280784; x=1797885584; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=OJeyIXV9a/KiTjaC3YA/raXJh/0aJaW6YCST5rFFthU=;
+        b=WUFIU1T9Ia1dg4Vhq5BrUHQ27UuyhUesdDhrHsp85mldGsXme31fj0buEsOAWI18WS
+         TMwxHp9vf5jNF2TPOKnksJd7XSbQCa6ikFTL5wCoAbkq0++6qinrpSj2/FGZMxRLyfH1
+         0+Ehjfc7BgXQLo/pH9Ec2NFmsAd/RHmNU05JufH6mHh3cruNH0Wa1SS9lMQOh+fgO1YK
+         ziabcu9ec8QeWXLQ/c+FauntJyl37p/36vphZbq91apugpEcNo7PyIqdCUOei6KfP9wM
+         xSkDDmTWmTBDH6cEiaHEvLoOquDxOK94zyhKdJMUU9saYZ0BPzbfwia/R2zxwC49rA5e
+         zjLQ==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797280784; x=1797885584;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=OJeyIXV9a/KiTjaC3YA/raXJh/0aJaW6YCST5rFFthU=;
+        b=zyyhj4Lq7rKDLjfH54kWgJLcNvG6Kf59hS5Sf+ulc7aqaufqkZvylWuMwxKgv+axOY
+         8Pmez2X0TxynOhp5XbFaPev5abDXdqQ58jjZdHmg7I+G99BkBpTC25wdy+60Kd6AI/9T
+         xiYXaHcuNv2j2jYqjn0346tZq5sP/z751y9jGEY1AzejQdx4llZZmRppCVNhHf1Kr9OB
+         VrlPFxxXmFtaTiM4BGl9wI3VV4CTn22gFWiS/jU2THn9ga4cgWF0GOcs993A1UJbEXBF
+         PUejXbXVLNy8RFrAZDVYonPI3mhHXFztYDBSAumtLaMUv/Pz/WZ5iZzpsYle/B7/DJm5
+         +UWQ==
+X-Forwarded-Encrypted: i=1; AL+hErFDMNOhdOvqDsmPaqZzk9ktLSqsoluG0rjBEZc+iwnLcZpYVOyw+WGgU7purPZ046awXWUj1DfYMjtgWOs=@vger.kernel.org
+X-Gm-Message-State: AB4q+uHJxM5L2aDPOv3Xehn8x1lPB1sRqtphJ8zuhkiXTfn62fgxq8dC
+	MyiJXBr7HkGpmWkagYBoosxm8SoPkVjRvA0ixz1BXG3PdPPVai3iMFZ7
+X-Gm-Gg: AZFdTZeT1tqd9Hkaoc9MlxQ83XVyQNJY8rO06YCGVBhhfbCxrIeX9THYq/clJa68UWl
+	ppN2OSXVGepMgLoQWYrbAJ0YFS8CfH2B7wdXW4fcqJI8Vq5xzR9BeQ/9r4eiAVUzhZ9KeFc1kyR
+	x36GIABt5P5FCV/Q9KO2T7WtgNjKsILkF1PGoYjwTmLodFR57A8achxsi4PY0Hp8ABwtWqPRdDi
+	1jhWjj/iYpO+AzT3y2OeddX5EiVkOTZ9G/LzKsiONodecdwuf/fqY/9l7j6Nme9IcbvO0onI7/D
+	1O78xrOM3PQEUVobfsEv6pnIMITajhjG9evZCierod8ywFIqsbmXBO9lGamEC0UD4xARMh36KRy
+	YFzgFyGuzgQGv/n8C4zdWxgotBN7Pfv6/y1KvIB4N6Z4+QICscAybI5oVP178yY/Qtfk2tzQmd/
+	hzL6/DlA0+ef+D7iET2XEA2QgkK6CE7YyYVf8XCtmXk5EhT5+gq+LqfxwMB2rZKy3vYPaHM9giM
+	V5/gQFN4fJElBuw1NcFCvcpJsW2ciW6BZJuFNaHtcAwTkUuRuS3fJ9wODp0zOPZYKiwi6Ymt8Zk
+	Y/ia+5wasHQjaKrGKDkUr/kX43b6R6pnIMyH4AQaE8IZAI8AqoWG7pPikF8F6O+WEyAcQ/YH+aR
+	E
+X-Received: by 2002:a05:6512:3991:b0:5bf:f2ec:452a with SMTP id 2adb3069b0e04-5c518921e7dmr1788847e87.33.1797280783830;
+        Mon, 14 Dec 2026 12:39:43 -0800 (PST)
+Received: from localhost.localdomain (nat-239-161.ksat.no. [192.146.239.161])
+        by smtp.gmail.com with ESMTPSA id 38308e7fff4ca-3b5bff4c6d7sm14305611fa.40.2026.12.14.12.39.41
+        (version=TLS1_3 cipher=TLS_CHACHA20_POLY1305_SHA256 bits=256/256);
+        Mon, 14 Dec 2026 12:39:42 -0800 (PST)
+From: Odin Bjerke <od.bjerke@gmail.com>
+To: Catalin Marinas <catalin.marinas@arm.com>,
+	Will Deacon <will@kernel.org>,
+	Masami Hiramatsu <mhiramat@kernel.org>,
+	Oleg Nesterov <oleg@redhat.com>,
+	Peter Zijlstra <peterz@infradead.org>
+Cc: Mark Rutland <mark.rutland@arm.com>,
+	linux-arm-kernel@lists.infradead.org,
+	linux-trace-kernel@vger.kernel.org,
+	linux-kernel@vger.kernel.org
+Subject: [BUG] arm64: uprobes: a probe between LDXR and STXR makes the STXR fail
+Date: Mon, 14 Dec 2026 21:39:37 +0100
+Message-ID: <20261214203940.36943-1-od.bjerke@gmail.com>
+X-Mailer: git-send-email 2.50.1
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -70,22 +101,167 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-On Sat, Dec 05, 2026 at 11:18:35PM -0800, Namhyung Kim wrote:
-> Applied to perf-tools-next, thanks!
+Hi,
 
-Thanks! Could it go in through perf-tools for 7.4 instead?
+On arm64, a uprobe on an instruction between a load-exclusive and its
+store-exclusive makes the store-exclusive fail every time the probe is
+hit. A retry loop around the sequence, as compilers emit for atomics
+when targeting Armv8.0, never completes while the probe is set, and a
+single attempt, as in a weak compare-and-swap or a trylock, always
+fails. This has been the case since uprobe support for arm64, in v4.10,
+and reproduces on v7.4-rc7.
 
-b3e9c396d0ac ("perf build: Make mypy build test opt-out (NO_MYPY=1)")
-is new in 7.4-rc1, so without this 7.4 ships with a perf build that
-fails at random where a recent mypy is installed (2.4.1 in KernelCI).
-Their arm64 perf build of mainline has failed this way in 21 of 29
-builds since December 5, the last one on Sunday:
+aarch64_insn_is_steppable() rejects the exclusives themselves, for
+kprobes and uprobes alike:
 
-https://files.kernelci.org/kbuild-gcc-14-arm64-perf-6b1ed5201849c4b8720d6d9e/build.log.gz
+    Instructions doing an exclusive load/store are not going to
+    complete successfully when single-step exception handling happens
+    in the middle of the sequence.
 
--- 
-Thanks,
-Sasha
+kprobes also rejects the instructions in between, with
+is_probed_address_atomic(), since commit 2dd0e8d2d2a1 ("arm64: Kprobes
+with single stepping support"). arch_uprobe_analyze_insn(), since
+commit 9842ceae9fa8 ("arm64: Add uprobe support"), has no such check.
+It has only the probed instruction's bytes, so it would need to read
+the ones before it as well. Without kallsyms to bound the scan, it
+could only err towards refusing too much. I can test a patch.
+
+The reproducer probes the ADD in
+
+    ldxr    x1, [x0]
+    add     x1, x1, #1      // probed
+    stxr    w2, x1, [x0]
+
+in a single attempt, try_inc(), and in a retry loop, inc(), and for
+comparison, the instruction after each STXR. It needs root,
+CONFIG_UPROBE_EVENTS, a C compiler and objdump.
+
+$ cat llsc.c
+/*
+ *   ./llsc try N   N attempts with try_inc(): prints how many failed
+ *   ./llsc loop N  N increments with inc(): prints the counter
+ */
+#include <stdint.h>
+#include <stdio.h>
+#include <stdlib.h>
+#include <string.h>
+
+uint32_t try_inc(uint64_t *p);
+void inc(uint64_t *p);
+
+__asm__(
+	"	.text\n"
+	"	.globl	try_inc\n"
+	"	.type	try_inc, %function\n"
+	"try_inc:\n"
+	"	ldxr	x1, [x0]\n"
+	"try_inc_in:\n"
+	"	add	x1, x1, #1\n"
+	"	stxr	w2, x1, [x0]\n"
+	"try_inc_out:\n"
+	"	mov	w0, w2\n"
+	"	ret\n"
+	"	.size	try_inc, . - try_inc\n"
+	"	.globl	inc\n"
+	"	.type	inc, %function\n"
+	"inc:\n"
+	"	ldxr	x1, [x0]\n"
+	"inc_in:\n"
+	"	add	x1, x1, #1\n"
+	"	stxr	w2, x1, [x0]\n"
+	"inc_out:\n"
+	"	cbnz	w2, inc\n"
+	"	ret\n"
+	"	.size	inc, . - inc\n");
+
+static uint64_t counter;
+
+int main(int argc, char **argv)
+{
+	int n = argc > 2 ? atoi(argv[2]) : 3;
+	int failed = 0;
+
+	if (argc > 1 && !strcmp(argv[1], "try")) {
+		for (int i = 0; i < n; i++)
+			failed += try_inc(&counter) != 0;
+		printf("%d of %d store-exclusives failed\n", failed, n);
+	} else {
+		for (int i = 0; i < n; i++)
+			inc(&counter);
+		printf("counter: %lu\n", (unsigned long)counter);
+	}
+	return 0;
+}
+$ cat repro.sh
+#!/bin/sh
+# Runs ./llsc without a uprobe, with one after each store-exclusive, then with
+# one between each load- and store-exclusive. Run as root.
+set -eu
+cd "$(dirname "$0")"
+cc -O2 -o llsc llsc.c
+offset() {
+	objdump -dF llsc |
+		sed -n "s/^[0-9a-f]* <$1> (File Offset: \(0x[0-9a-f]*\)):\$/\1/p"
+}
+
+t=/sys/kernel/tracing
+[ -e $t/uprobe_events ] || mount -t tracefs nodev $t
+
+# Runs the command with a uprobe on the label $1, for at most 5 seconds.
+probed() {
+	label=$1
+	shift
+	echo "with a probe on $label, at file offset $(offset "$label"):"
+	echo "p:llsc_$label $PWD/llsc:$(offset "$label")" >> $t/uprobe_events
+	echo 1 > $t/events/uprobes/llsc_$label/enable
+	status=0
+	timeout 5 "$@" || status=$?
+	echo 0 > $t/events/uprobes/llsc_$label/enable
+	hits=$(awk -v e="llsc_$label" '$2 == e { print $3 }' $t/uprobe_profile)
+	echo "exit status $status, $hits hits"
+	echo "-:llsc_$label" >> $t/uprobe_events
+}
+
+echo "without a probe:"
+./llsc try 1000
+./llsc loop 3
+probed try_inc_out ./llsc try 1000
+probed inc_out ./llsc loop 3
+probed try_inc_in ./llsc try 1000
+probed inc_in ./llsc loop 3
+$ sudo ./repro.sh
+without a probe:
+0 of 1000 store-exclusives failed
+counter: 3
+with a probe on try_inc_out, at file offset 0x86c:
+0 of 1000 store-exclusives failed
+exit status 0, 1000 hits
+with a probe on inc_out, at file offset 0x880:
+counter: 3
+exit status 0, 3 hits
+with a probe on try_inc_in, at file offset 0x864:
+1000 of 1000 store-exclusives failed
+exit status 0, 1000 hits
+with a probe on inc_in, at file offset 0x878:
+Terminated
+exit status 143, 7447176 hits
+
+With the probe on its ADD, inc() hit it about 1.5 million times a
+second without completing, until timeout killed it. The kernel logs
+nothing.
+
+The output above is from mainline v7.4-rc7, arm64 defconfig plus FTRACE
+and UPROBE_EVENTS, not tainted, in QEMU 11.1.3 (-accel hvf -cpu host)
+on an Apple M3 Pro, which has LSE:
+
+    $ cat /proc/version
+    Linux version 7.4.0-rc7 (root@619d2a380482) (gcc (Debian 14.2.0-19) 14.2.0, GNU ld (GNU Binutils for Debian) 2.44) #1 SMP PREEMPT_DYNAMIC Mon Dec 14 17:57:21 UTC 2026
+    $ uname -mi
+    aarch64 unknown
+
+It also reproduces on the same machine, in Docker Desktop's VM
+(7.0.14-linuxkit).
+
+Thanks
