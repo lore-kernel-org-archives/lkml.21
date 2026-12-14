@@ -1,80 +1,79 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
 	t=1797286061;
-	b=Bc2+R7jHFolN7h4XQ/u/hYrgsDG+/apNO45ODDl7NoG7zFE0QPYqMO3cWg1rKKM2qz3a
-	 5QQdiWniI7niQH/MRUSLO2VtI45y7hClCbpbnpiqDjx9+te33iuWSCh2ZJKoyPSelDl08
-	 vYArtR3SPk0DNM7XAUFr8XNsdYiYlhvHjA/8GgAug92VjcUTyj2L+baQU/tO3NLYHkhCV
-	 4tLngxAtenSL9QNkoDXI+z6a6XWrzh6SWsF0yjJofpZ+wamAmUFIktGIvdF/uqm6W85GT
-	 Gt0XV+34hyMALqv8ZAjjxBj39GeMh5mcvWVUzMlUzwo1slsSNjJdkSeG+gnRg+dEzGA==
+	b=ppbS0hytysXU8W7zrw3c4MPajsAo+44Y4F5lzzvYoAfW6874l2rIxUqhKB6uIQFSN1kY
+	 ++TLZkGmV6y4FENs6gCJgQb/l4gPbTD1n//MxykVsIObIZ7bIHk7mXEUbBDVXP7DTtqjo
+	 ZUDo3mDcNkMDAi63+G3W9IP87mT3V8owTyJ8ZHY0uv7e/1mErEJtjXsfSEPAIoRMpaNAo
+	 we3AT6N3ABWtPMQiLGcqP4dVQUy5Lpaeyun/OMeZmEQ7YSTTcmXgRVDiKXngL6GWUDDu3
+	 AvuHC/YzpeT4/HL8kp/Md6P3EvF3HxBc6JgpjTGOHVDO3r+Cbuj1OKl0YtjBzKkjpaw==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
 	a=rsa-sha256; c=relaxed/relaxed; t=1797286061;
-	h=Received:DKIM-Signature:Received:From:Subject:Date:Message-Id:
-	 MIME-Version:Content-Type:Content-Transfer-Encoding:X-B4-Tracking:
-	 X-Change-ID:To:Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:
-	 X-Endpoint-Received:X-Original-From:Reply-To;
-	bh=AlAbBC98zqQz4O0vldnRNFedcWEbnGDzk5shphuJCOY=;
-	b=M3wYPpdX/LfOTi8AbP+GmEOe1gYon1X8/rBPxoAwy1e4k6osZQHti9RBqyNXpJhK/jxq
-	 dvW1B+d3pfyZAjwIXavYAtUmNxn+AppVcS5jtRTv8l/4tsigUTGaH22AzuCvaZhfJrq1K
-	 AIF/nqCWGut5+eFre0aqbyMhvqzpPu0NxDcPvorvuMFxW/ptIfN8/CUDvKD4IeNuC97Ci
-	 OVqSaBULcZWKpoy+PG1Z2/r+UwFc5XxvQz4ynzbk8gSCetDCosBuxOVzgh8BNJjUID+oR
-	 FB+QGvZtKBbXEchDtjzac1RcF4g/HxBb89SmxnkwpaRjwJ4uBrszCzXgRNdd2jKs2oQ==
+	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
+	 Content-Type:Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=aeIXG2fqOiG9o+rJz+4K7bnz6cJp2544uDKQjguKmUw=;
+	b=4NgqSaNDxilkkDrbD6r/qqiKbET6WLAo4v2BsVIdKua9ONsCN/mpG9ZZ2n8NYmPe8xca
+	 OA/iDfhZEdQ1mqarejpUs05rIDCtRHw/34hnDxXsx1b8OOPzc3UIlGFQv+QE8tJOJalyK
+	 KlG+2xPGgWdWSffxGIqOxg2+fSSb2+QdEjQ/c3b9BRePaLuhlPEKmkXYqv/Hz6bc2mjOe
+	 k8je5vdRqZdfZ1su9TC/lj5eKicc0/VbEZrPnjJIxn0MXkJlnn3+VIlBnL3AAFczedHzf
+	 /sx0/JZ5wBgk0Bd18YKkzXihgxBQ59H4UeqeMjt8aj7J5lVVGZmn8Vep7aOOO4roVkA==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=hLk7IbYo;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="LSn76/1L";
 	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E284D606A31D;
-	Mon, 14 Dec 2026 22:07:40 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AD6DD606A332;
+	Mon, 14 Dec 2026 22:07:41 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=hLk7IbYo
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=LSn76/1L
 Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
 ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1797286060;
-	b=JO9fixuwWuGkhcNH1o+7SEIzaOgb/To8TxbA2Sb/LYew5pPfU+nfHTqfFR8EymrWEJ21
-	 yvrs2WCLDzYWLg3ijo5M9vtQ5BqqdjGn6mzpLsHAVmd1uKgbWQqHIReOdIqWeDFdpwlQ9
-	 EHj8wsdhC4sa1y3M+Ohcc/AE418wfu6UTSqE/38N0UnH8CtKTC8hVJbi0SducQfRcTHtB
-	 LqlsdaP7Av0cbplFMkIeB0Wq3ZO8dtxikbj82bnfvq+uFHGrAcjBw0vlPQOcCE2GqG9sW
-	 yFvCZysYW5cWDmYjc5IaMilNbkWSLqmxUIYIZyPynCG3WpkPkgnG5ZUC0/9geLlUZpw==
+	t=1797286061;
+	b=gt8Zkh8WhCOh9tWvRQ0QWVgYock4R3+BOoMsDY+MHvkNKBnpqgrz0905XNHXA8xVKZKw
+	 AgjQJhBzsW1RC2POJ7xhn9t+DakbSFjcsxTnGnS8AWux8ZkyohIw41G6tuWtIAmhYjdoS
+	 6R4NHIEgkRwEGfgYV+aDC1y0mnoxOr5OdS2A659lP8OVpQYMesF7Ohzz7Ua8m2ldKOdam
+	 OSUFi2KM+CyTIUkMQcmZLwcsDe7awgSjtmkgLcyFyCCOsFOrcDh3TgnxVNegOZkrRnScd
+	 nOpyAMI0WDS5xjFs5ffYqHKhJAl/u2sDePBd/lzKRpsy4Q1hYO72mqQaQwXw3XaqbEQ==
 ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1797286060;
-	h=DKIM-Signature:Received:From:Subject:Date:Message-Id:MIME-Version:
-	 Content-Type:Content-Transfer-Encoding:X-B4-Tracking:X-Change-ID:To:
-	 Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To;
-	bh=AlAbBC98zqQz4O0vldnRNFedcWEbnGDzk5shphuJCOY=;
-	b=GTTnS5TymemQ42b8RiIn3pfie6cQnciBrIVQ5T55PM/dLok/G0X60HC5IjrQtKcZ/vqa
-	 bDNyVRuFb0k4bkOWZZDUX2MlcU0GPL2jbhalCnshCuWLLSYWJrbY5Bb7bB2sEjxxa8v9r
-	 I2jL54gOeAYwRK9bRtw+xzhWbW5ltZpsSRB12sEy4Xq4FmpamWAwGBk0v/FpnsUkCjDgf
-	 qTLumatxpDdevB2aCzMKFmKan/4z7nbl/j/tcDsfhXXKR0iWybcQIIDG75leR4f6a2H8w
-	 lxUnKosNpialQiW5Zmom0HWBywYada0kNZJPGST1OeL5zzpH/gA7qyvgB/qbs2Yp5IA==
+	c=relaxed/relaxed; t=1797286061;
+	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
+	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=aeIXG2fqOiG9o+rJz+4K7bnz6cJp2544uDKQjguKmUw=;
+	b=Ro7lGyGYQFS8eGfnH7wb7bGgSADa58txSw29WzN+SfJh1uGiBMDePGBlkke+3pLecwIQ
+	 6uCQmX0BZcUVUePRCKXRdDf3jUof+BcBJYrqL9qld5iBXkGId22mODXVx63qUD6j02ZX9
+	 TeoN387uva6hYuhqxatgZVYjQIPmSeGVuUTP0V6hQjeTuEgy3+bHcX4Olgl79mOHvyt0s
+	 a8NDkE9YGjnp4Fe7mC6/FaJN+fRf+cN/PBeKevNaRxKylPNoe6igwwSCn8g/0wTbGZQvw
+	 a92t5o17iyBPzxsMdVAIpUNTiDLSdV62qjzw+9OQ0lS3QmgAxK+mlO7eIfECfJ7+nUA==
 ARC-Authentication-Results: i=1; smtp.kernel.org; 
 	arc=none smtp.remote-ip=100.80.115.77
 Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id 135791F01564;
+	by smtp.kernel.org (Postfix) with ESMTPS id E80F21F01566;
 	Mon, 14 Dec 2026 22:07:40 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797286060;
-	bh=AlAbBC98zqQz4O0vldnRNFedcWEbnGDzk5shphuJCOY=;
-	h=From:Subject:Date:To:Cc:Reply-To;
-	b=hLk7IbYo6nnnYEKJub7OGmcLhJ0upvG9LCUVwq/eE/TsqrIgn0Nfyo6VcTnN0fx9F
-	 DPtcWX3bhB0jT/zoLFHAQef41Odczi5zzCgCN9fRtP1WFBMYSFPbVIOUj6ouFdnr3K
-	 PTG7lUQcxJvJVhgZdnYIGI5TCqURK8XqITDQpYXe/y8859B438aLwKWJrs0BkBE/rH
-	 S2hY/05QTdhv54AmQeTSeoYZ7SxPWYJis5i6XTWDr7BhoECpPLTZM8mschg4WcFVu6
-	 NMp38U3DG5O00RwfTvwAXyiu9vPlOszDfk9jk9fOqV9FulURZKNbx/lCxYBAhGfXmT
-	 37oCfV1P8iY4Q==
+	s=k20260515; t=1797286061;
+	bh=aeIXG2fqOiG9o+rJz+4K7bnz6cJp2544uDKQjguKmUw=;
+	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
+	b=LSn76/1LvfGAbA37Cl8UEl0rmFXCdNoQ0qjqegLBFckxtPAEKXpFrbgehE6dDYrX+
+	 xuVUUvaW4hCn45Uv0sRhGxa+CoPXMO9iZEP6Csd/AzndOSTWlkL9n7LukyM4ydSY8k
+	 Z7OncqBbWdFxPTsvGXtFlJZxfcYu0ZoCWwXxgjhTtXTx7tvKLT7vyJrOoqI8uILYH5
+	 Uit3k4tsiFz2fw61lr7SbnqGNWF88YKH4DB2QxTBsfUKjpuSsHlQ+Q4722fVjojI7r
+	 KxT/O9eBl39Z+QhL7XkppjhX1WVkJqP1+HiQ3Dg6B0mfx0B+73d+gkou3ZMmke6hwD
+	 KP2iza4YwKUqg==
 Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id 6176B53D6D;
-	Mon, 14 Dec 2026 22:07:39 +0000 (UTC)
+	by lkml.kernel.org (Postfix) with ESMTP id 70E8553D7F;
+	Mon, 14 Dec 2026 22:07:40 +0000 (UTC)
 From: Robert Ijtsma via B4 Relay <devnull+robertijtsma.gmail.com@kernel.org>
-Subject: [PATCH v5 0/4] drm/msm/dp: fix AUX reset and HPD_REFTIMER handling
- without internal HPD
-Date: Mon, 14 Dec 2026 23:05:18 +0100
-Message-Id: <20261214-drm-msm-dp-aux-resume-v5-0-335e447a02e4@gmail.com>
+Date: Mon, 14 Dec 2026 23:05:21 +0100
+Subject: [PATCH v5 3/4] drm/msm/dp: allow AUX reset when internal HPD is
+ not used
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -85,13 +84,9 @@ List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-X-B4-Tracking: v=1; b=H4sIAAAAAAAC/4XOzarCMBAF4FeRrB1Jpvmxru57XFwkzVQjxkpii
- yJ9d1Pv4hahyKwOzHxnnixTCpTZbvVkiYaQQ3cpQa1XrDnay4Eg+JIZctRCoAKfIsQcwV/B9nd
- IlPtIUG/r1qGrjdeKldtrojbc3+7v/i/n3p2ouU3YtHEM+dalx7t4ENPet45BQBnTKiu5q60WP
- 4dow3nTdJFNHQPOFb2kYFGqCqVE7rQx/FOp5opZUqqioHdCCU+Nte5Tkf8K8sVfJHDwypORkrY
- k1VwZx/EFjfkY4p4BAAA=
-X-Change-ID: 20261125-drm-msm-dp-aux-resume-989fb2b97d65
+Message-Id: <20261214-drm-msm-dp-aux-resume-v5-3-335e447a02e4@gmail.com>
+References: <20261214-drm-msm-dp-aux-resume-v5-0-335e447a02e4@gmail.com>
+In-Reply-To: <20261214-drm-msm-dp-aux-resume-v5-0-335e447a02e4@gmail.com>
 To: Rob Clark <robin.clark@oss.qualcomm.com>, 
  Dmitry Baryshkov <lumag@kernel.org>, 
  Dmitry Baryshkov <dmitry.baryshkov@oss.qualcomm.com>, 
@@ -103,100 +98,89 @@ Cc: linux-arm-msm@vger.kernel.org, dri-devel@lists.freedesktop.org,
  freedreno@lists.freedesktop.org, linux-kernel@vger.kernel.org, 
  Robert Ijtsma <robertijtsma@gmail.com>
 X-Mailer: b4 0.15.2
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1797286058; l=4167;
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1797286058; l=2724;
  i=robertijtsma@gmail.com; s=20261122; h=from:subject:message-id;
- bh=jdKIBwuy8oUuEgEBiqPjkQqgCWlNgQB+x0WB4cL+jX0=;
- b=PgVsM6xFGaRN49MFZ2Kv+NyBFk7m1k3+9PYl+5zLeU0Yw0S/8vBlJoBAU2q1iBNG04sc2YnQc
- LgOrvciUnfeAhWcm3sWnnsEuUA4gb+B797Ad9THa5yLbKDSaZMljocW
+ bh=h3UrH4HyiORW0YZpowRs5Wmyx5j8n6mcSQdv7kS6OTc=;
+ b=K6jnwSyVyafj+7mPKj+IBFaDR0gWVG9LjjBh0Z4D1sZ8D/O8GbSyxTlqJ1mA4eIR/IPx79y2i
+ bfbFZaD5YNRBAIeTgkceJeHmVm1kpdr1phQeOF8gkB58SFaOAmMV/vB
 X-Developer-Key: i=robertijtsma@gmail.com; a=ed25519;
  pk=qiDyKVqFicxFIR5sB5m+p9SWPKL2/+mMoiQnUx0C9P0=
 X-Endpoint-Received: by B4 Relay for robertijtsma@gmail.com/20261122 with
  auth_id=1604
 X-Original-From: Robert Ijtsma <robertijtsma@gmail.com>
 Reply-To: robertijtsma@gmail.com
+Content-Transfer-Encoding: 7bit
 
-On boards using an external HPD bridge (such as Microsoft Surface Pro X /
-SC8180X) or eDP without internal HPD wired, internal HPD_CTRL is never
-enabled via msm_dp_aux_hpd_enable(). Across runtime PM or s2idle
-suspend/resume power collapse, four distinct AUX controller issues prevent
-clean timeout recovery and link re-training:
+From: Robert Ijtsma <robertijtsma@gmail.com>
 
-1. msm_dp_aux_reset() pulses DP_AUX_CTRL_RESET without clearing
-   REG_DP_AUX_TRANS_CTRL first, leaving stale transaction control state
-   latched across controller reset.
-2. DP_DP_HPD_REFTIMER_ENABLE (the 1us reference timer used by AUX
-   transaction timeouts as well as HPD) is tied to
-   msm_dp_aux_hpd_enable()/disable() instead of
-   msm_dp_aux_enable()/disable(), leaving the timer disabled when internal
-   HPD is unused and turning it off prematurely during HPD teardown while
-   AUX is still active.
-3. msm_dp_aux_transfer() gates msm_dp_aux_reset() on
-   msm_dp_aux_is_link_connected(), which reads internal HPD status and
-   always returns false when internal HPD_CTRL is not enabled.
-4. Hardware-reported DP_AUX_ERR_TOUT completions return 0 from
-   msm_dp_aux_cmd_fifo_tx() and bypass the error path in
-   msm_dp_aux_transfer(), so the AUX controller is never reset after a
-   hardware timeout.
+msm_dp_aux_transfer() only resets the AUX controller after a failed
+transfer when msm_dp_aux_is_link_connected() returns true. However,
+msm_dp_aux_is_link_connected() inspects REG_DP_DP_HPD_INT_STATUS, which
+always reports disconnected on eDP panels without internal HPD wired and on
+DP ports driven via an external HPD bridge (drm_bridge_hpd_notify()).
 
-Split the fixes into four single-issue patches with exact Fixes tags.
+Introduce msm_dp_aux_should_reset() to allow resetting the AUX controller
+on eDP unconditionally, check msm_dp_aux_is_link_connected() when internal
+HPD_CTRL is enabled, and otherwise fall back to aux->enable_xfers.
 
-Fixes 1-3 have been in daily use on a Microsoft Surface Pro X SQ2
-(SC8180X) across s2idle suspend and resume; fix 4 comes from code
-inspection.
-
+Fixes: 0b324564ff74 ("drm/msm/dp: reset aux controller after dp_aux_cmd_fifo_tx() failed.")
+Fixes: 542b37efc20e ("drm/msm/dp: Implement hpd_notify()")
+Signed-off-by: Robert Ijtsma <robertijtsma@gmail.com>
 ---
-Changes in v5:
-- Patch 2/4: drop the Fixes tag for cd198caddea7; dp_display_config_hpd()
-  and dp_pm_resume() still enabled the reference timer unconditionally
-  there, a8e981ac2d0e introduced the regression (Sashiko).
-- Patch 3/4: use READ_ONCE()/WRITE_ONCE() for aux->enable_xfers, which is
-  written under dp->plugged_lock and read under aux->mutex (Sashiko).
-- Patch 4/4: reset the AUX controller from the DP_AUX_ERR_TOUT case
-  instead of routing hardware timeouts through the phy_calibrate() path,
-  which could calibrate an already exited PHY; this also removes the
-  unreachable switch case. Retitled and Fixes trimmed to 0b324564ff74
-  (Sashiko).
-- Link to v4: https://patch.msgid.link/20261206-drm-msm-dp-aux-resume-v4-0-d5de744e8e45@gmail.com
+ drivers/gpu/drm/msm/dp/dp_aux.c | 17 ++++++++++++++---
+ 1 file changed, 14 insertions(+), 3 deletions(-)
 
-Changes in v4:
-- Split the single patch into four single-issue patches with exact
-  individual Fixes tags (Dmitry Baryshkov).
-- Move DP_DP_HPD_REFTIMER_ENABLE setup from msm_dp_aux_hpd_enable() into
-  msm_dp_aux_enable() as well so REFTIMER is managed solely across
-  msm_dp_aux_enable()/disable().
-- Link to v3: https://lore.kernel.org/r/20261127-drm-msm-dp-aux-resume-v3-1-2db151decaab@gmail.com
+diff --git a/drivers/gpu/drm/msm/dp/dp_aux.c b/drivers/gpu/drm/msm/dp/dp_aux.c
+index f16717fb328c..41586c634b82 100644
+--- a/drivers/gpu/drm/msm/dp/dp_aux.c
++++ b/drivers/gpu/drm/msm/dp/dp_aux.c
+@@ -118,6 +118,17 @@ static void msm_dp_aux_disable(struct msm_dp_aux_private *aux)
+ 	msm_dp_write_aux(aux, REG_DP_DP_HPD_REFTIMER, reftimer);
+ }
+ 
++static bool msm_dp_aux_should_reset(struct msm_dp_aux_private *aux)
++{
++	if (aux->is_edp)
++		return true;
++
++	if (msm_dp_read_aux(aux, REG_DP_DP_HPD_CTRL) & DP_DP_HPD_CTRL_HPD_EN)
++		return msm_dp_aux_is_link_connected(&aux->msm_dp_aux);
++
++	return READ_ONCE(aux->enable_xfers);
++}
++
+ static int msm_dp_aux_wait_for_hpd_connect_state(struct msm_dp_aux_private *aux,
+ 					     unsigned long wait_us)
+ {
+@@ -395,7 +406,7 @@ static ssize_t msm_dp_aux_transfer(struct drm_dp_aux *msm_dp_aux,
+ 	 * can end up with long timeouts if someone tries to access the DP AUX
+ 	 * character device when no DP device is connected.
+ 	 */
+-	if (!aux->is_edp && !aux->enable_xfers) {
++	if (!aux->is_edp && !READ_ONCE(aux->enable_xfers)) {
+ 		ret = -ENXIO;
+ 		goto exit;
+ 	}
+@@ -422,7 +433,7 @@ static ssize_t msm_dp_aux_transfer(struct drm_dp_aux *msm_dp_aux,
+ 				phy_calibrate(aux->phy);
+ 		}
+ 		/* reset aux if link is in connected state */
+-		if (msm_dp_aux_is_link_connected(msm_dp_aux))
++		if (msm_dp_aux_should_reset(aux))
+ 			msm_dp_aux_reset(aux);
+ 	} else {
+ 		aux->retry_cnt = 0;
+@@ -514,7 +525,7 @@ void msm_dp_aux_enable_xfers(struct drm_dp_aux *msm_dp_aux, bool enabled)
+ 	struct msm_dp_aux_private *aux;
+ 
+ 	aux = container_of(msm_dp_aux, struct msm_dp_aux_private, msm_dp_aux);
+-	aux->enable_xfers = enabled;
++	WRITE_ONCE(aux->enable_xfers, enabled);
+ }
+ 
+ void msm_dp_aux_reconfig(struct drm_dp_aux *msm_dp_aux)
 
-Changes in v3:
-- Check aux->is_edp before DP_DP_HPD_CTRL_HPD_EN in msm_dp_aux_should_reset()
-  so eDP boards without internal HPD wired still reset AUX on errors.
-- Route hardware DP_AUX_ERR_TOUT timeouts through the ret < 0 retry and
-  phy_calibrate() path alongside msm_dp_aux_reset().
-- Link to v2: https://lore.kernel.org/r/20261126-drm-msm-dp-aux-resume-v2-1-3324420b6770@gmail.com
-
-Changes in v2:
-- Move DP_DP_HPD_REFTIMER_ENABLE teardown from msm_dp_aux_hpd_disable() to
-  msm_dp_aux_disable() so HPD teardown during suspend does not disable the
-  1us timer while AUX transfers are still active.
-- Reset the AUX controller on both transfer failures and DP_AUX_ERR_TOUT
-  timeouts, falling back to aux->is_edp || aux->enable_xfers when internal
-  HPD_CTRL is disabled.
-- Link to v1: https://lore.kernel.org/r/20261125-drm-msm-dp-aux-resume-v1-1-17f5a40b9a61@gmail.com
-
----
-Robert Ijtsma (4):
-      drm/msm/dp: clear REG_DP_AUX_TRANS_CTRL in msm_dp_aux_reset()
-      drm/msm/dp: manage HPD_REFTIMER across AUX enable and disable
-      drm/msm/dp: allow AUX reset when internal HPD is not used
-      drm/msm/dp: reset AUX controller on hardware DP_AUX_ERR_TOUT
-
- drivers/gpu/drm/msm/dp/dp_aux.c | 45 ++++++++++++++++++++++++++---------------
- 1 file changed, 29 insertions(+), 16 deletions(-)
----
-base-commit: 4843f6873f7c4835e62f2c73ba0fd538e57a2f22
-change-id: 20261125-drm-msm-dp-aux-resume-989fb2b97d65
-
-Best regards,
---  
-Robert Ijtsma <robertijtsma@gmail.com>
+-- 
+2.56.1
 
 
