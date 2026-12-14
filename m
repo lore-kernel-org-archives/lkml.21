@@ -1,99 +1,112 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.208.44
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.208.46
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797244906;
-	b=yS8GhUJxrmeUvWT9PuzuVw4pVZCWuMcfyoO4nownC+I/FrEIUz//kfbjqC62CGVhUlJA
-	 nTqE+NdCO1mCIpyllXfIZ2iBc6hSuPaBRxjVAFUWcBf/e3IYbyL4DYUiB34Gq2JdfC10n
-	 LCqjlrvPibW4o1X20iCH7vJIvCHzoD7IdeuXtBeeeK2B5QM5W7Hc+9y41UiP0HPbpM5Ss
-	 iAbkE09//CyaL1Tiyz/Ju6Z03TY8E+K+/uphq974SfNG2mwigGc73vrRHC2/fDnxd4/mw
-	 J1yxj0YaBRWrag9Pfe1GV2JtvK06tnaDzhPX2SecbJr9OCxVJkY/5utbq0B8WKWxe5Q==
+	t=1797244911;
+	b=WIUhUZOoWZaUk5vaEvY9NI2yyVVhThQEAjGuExCi9x5jbVz9bEINKKf+hDAu3ENqFfz3
+	 5Mpn5T3z+z3UaxUEQLESxA5IJmru6semAapab7sTOag1xmApbksc4gjnO3cg4Tg4QykWU
+	 3Fa1YD2GBQyFGN03D6jj4p2EetR4zf66MIN8xMCDZKqHnWK02qdOl7DB325pXnamlBI3T
+	 gN6TSWzZauXoehVDcmPQisyqnyhTAJmGRoTA2VjEBHgYrb+rqJipwHVuXlvjkRW2ZRJi2
+	 xQoDVP19la6KuF5/L1WFXZQiysW3BgPRnSpyI/2m3ZTlNNzk7utfJQ+qSghgUUpDRUA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797244906;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797244911;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
 	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=lodiSmeWtVl2D5W2Ai6JoIPwpf+byvIKuOd5REdWLpM=;
-	b=4mCpt66OuJXRLeW8fXsukechi1WPHfpSvjzMcwKyw7UvbkqzagHUqIPu8CN5h24IGw+p
-	 tRK5Ip+d0pe3g4y/SZqaEewH7nyY9mL4YYNxbZ1A/gGHK7tF9MNj6BhaLc4KcPDJSDEkH
-	 840+dhGGQR2CvvYwOpShfPhmIKg2xTrAwi4ghUWl2k3CibtGEX1qrgtOQrmeZmankb3rI
-	 aGAWcmmjC1DtlPIhrH97Mft9xWkxTwcq7+GnSxNw4wIpDNE8nE68YClqkwrjtKUUEWA3p
-	 wfunmj6nCzxoNzUKw1IJPn5R8IE++v4t7percTrOCJv1x6uXV6WJxaUvSpSP0Q/I7Pw==
+	 MIME-Version:Content-Type:Content-Transfer-Encoding;
+	bh=RQakMLyq1JcndsgfnT98vWEPYdxaD1tx8fYTzRi6pvU=;
+	b=Lp+1BWwzjWfDQwBBDaPcT8WpE59TLVzeRLUmKba+IPBXqYB2eiliu+cxW1k7KpW+NcrL
+	 BcltL05mpdHkxqznJgx9Qlce3OCz9n3RbAvXYvXPJ8XA4OEi+0WsqFgE74JB2L6hRnllM
+	 I9VYcCoIcdXiKGrGlKai1gYYvAa8FSUv6YnzGAqwi0SJ0pG+zJUlVd+r+hYxRGYGzcNZy
+	 ZvhUb3gJNx3vUzEQ0li1ZzFjRwX1obPqUW5iohjggH8KwxtNT9tTLV2TvhkHTiMqj/dcR
+	 emYltambjLqVF6WjdakXNkl2noj2h9aSiE5X8sXl9bh9LgZw+rn4oL4HGDYwNz5aR5Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Pw1yIZwS;
-	arc=none smtp.remote-ip=209.85.208.44
-Received: from mail-ed1-f44.google.com (mail-ed1-f44.google.com [209.85.208.44])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b="Z1Hxnk/O";
+	arc=none smtp.remote-ip=209.85.208.46
+Received: from mail-ed1-f46.google.com (mail-ed1-f46.google.com [209.85.208.46])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9E157606A329
-	for <linux-kernel@vger.kernel.org>; Mon, 14 Dec 2026 10:41:45 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9E157606A329
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 616C6606A330
+	for <linux-kernel@vger.kernel.org>; Mon, 14 Dec 2026 10:41:51 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 616C6606A330
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Pw1yIZwS
-Received: by mail-ed1-f44.google.com with SMTP id 4fb4d7f45d1cf-6b167ffd132so5283474a12.1
-        for <linux-kernel@vger.kernel.org>; Mon, 14 Dec 2026 02:41:45 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Z1Hxnk/O
+Received: by mail-ed1-f46.google.com with SMTP id 4fb4d7f45d1cf-6c2a323e1f1so2671120a12.1
+        for <linux-kernel@vger.kernel.org>; Mon, 14 Dec 2026 02:41:51 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797244904; x=1797849704; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=lodiSmeWtVl2D5W2Ai6JoIPwpf+byvIKuOd5REdWLpM=;
-        b=Pw1yIZwSSeFNhIo1bAAQu0rD1GfBtWG70gcmm2XvUgNzWyDrneCb5cnJNQ4eQSJpYQ
-         nBgJNQf9BRNMwSMM9WDaFUyJ6Wb3Ojqlbvem+WVZIryRcklfXybQOd7JnK6aspV9tmXr
-         2VkhWPj6OC8usad/yjFR7jzYY+r9wxgq4Xn1JLj4IX2I6SfmHWLW++CWWPUd2wnc/4yD
-         xn3MlvDWmDujMA1cCM5Rz40Cfk10WdMnNSgXDsC9niqqR2FCwMs7PwRd2Pw+Jicg0+cz
-         rKqbhayi3sKynNrOeeLpBVIEnkwi71shGiGQq7jXpK7qbgeumBpOUAOai+BPWI5u34EF
-         y/wQ==
+        d=gmail.com; s=20260707; t=1797244910; x=1797849710; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:mime-version:references
+         :in-reply-to:message-id:date:subject:cc:to:from:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=RQakMLyq1JcndsgfnT98vWEPYdxaD1tx8fYTzRi6pvU=;
+        b=Z1Hxnk/O5bpF7K+rpRtZyxjXBQxI9pRcIkObgp6ZrWZB6y8JqtKiTtgX2jK/2FUq/U
+         sUPzlEMfNDyHiconRuzztUcdOzq+B3qHh9ncqJ5Io5QD5gMbqimjEtSuwOTPI2ENYic6
+         NE6o/nx+0hIdXi6J+1qMcYuXgD14DBdg7+TK1IxIWtQJ5k6FpK9gEpteGAnFqWNoIGe+
+         5r8WGDlMPa+Rpk2tYWdrlX6BeWzRsfn8bIaKA5v8toVbt90ZEVdbmo0tuq4f/LclgP2D
+         unzJ9e/LaOx2ujsY8wwKnkwC+3I/mwlGRk+ULP9MR1PwibwvUbH90jmneqgik34TChCW
+         BC7Q==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797244904; x=1797849704;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=lodiSmeWtVl2D5W2Ai6JoIPwpf+byvIKuOd5REdWLpM=;
-        b=dNWCgxjJ1y1PNOdWigpup8TEHZKgfIW/l2Bi0w05Wp6vbaV6LVwRuOZyFOW7U+vk/E
-         eiHQcWeuok97yiOdJL5smHAJQzV8+72idDv7z7jb9uSX7726G7yOCDKrJj6gZc2dEuSv
-         b/3F0tPyjJie6Y0OpuZPUqCKUTGv/CIyonLkDOD+IqAUkMvqgJj2FiOgl/vb6CLbeJGC
-         Kbt8NoVkazuCnCfY++ogxIiACITrlFlQCLS12s/monhwt+PozdAjSReQR+XtlHBoB+fd
-         rIqABZWtlNdAVJWVq/bDiFheW9aZIEzZ6RHqx0jaXeeKDDWaVnWrvC5ewt2C05smroY6
-         0Cwg==
-X-Forwarded-Encrypted: i=1; AL+hErFvawF2AUIs3jWhk/vYGTTZ6fKKT9uQ3U6fpVIGArHGYh7EfH+vEDjM0kh9IueSZgnY1T/fo1ACaOBr/go=@vger.kernel.org
-X-Gm-Message-State: AB4q+uG8Nn3EAOWpgIQSYV9+KDTh2KKTcmaqn2/C4+2PBh5+m8aFVrGv
-	CjCBS+5wD58wfFHYnp13L4020C1HryWbOX4ZbSmjM11exAiuDnINdssQ
-X-Gm-Gg: AZFdTZfVegj8rsBaMwLNR4LnRDAEFOFePnaDjJ6uZNqdK1rrNaUEgQLlEE3FJDNLfHt
-	ebR5PmZxQPYgIiaqQtlUi6Z9QZBPDTjz0F1gdifdnaUwI+oDiFrda6Ih+LhNq8qQWgROBOvnlD+
-	8DMN8mL5qsIUhLfac+Wtj7ieabMF0WFhd39EPpeWFzhG7+bRfjpyTaC5WJ0GTTUvQFZfPm3cBDA
-	60s88XqYwDOiR/e/TD8zVSSkwQqEaYbgQAJHbdnI/Nryn1at3i+nkiBk/jrpblGqHZvbHVV35iy
-	9WplbY4TbVkyBoVeiB3WqGrUDqxfPkvd8hJWeeL+VW9vIjbui2fijOZq67uM/uefODruSTK+24h
-	qQiSiiSsPwWuLzfO2hGFpzCCtW/XRf7yzHGTAQM0ZMx2wj9celx4U1dra679bMptK5jgw/9mZkt
-	m3y4lJ2RlznNeuQ1z46YvSHAyvzUxS79f3VVx/FdWuFi318MbMUoqFHTm6BOHuSi69shyh388xl
-	LzfTH5JdTGMjMrWpSSh5IczKTrwbHyn2U29KZtPf86qD+DWjKlnJN9CsUUFq8yV1El+f6TwkITJ
-	65XPEibBTWUHw/CUq8txUa7b0We7fvnUx1iErm3asRDwUhc9D1oSL7b8/89ac03zslzAAYi8FA=
-	=
-X-Received: by 2002:a17:907:d2a:b0:c55:5ff7:b065 with SMTP id a640c23a62f3a-c55edd7602fmr387993666b.13.1797244903711;
-        Mon, 14 Dec 2026 02:41:43 -0800 (PST)
-Received: from localhost.localdomain (173.242.112.181.16clouds.com. [173.242.112.181])
-        by smtp.gmail.com with ESMTPSA id a640c23a62f3a-c5601788f61sm162985166b.18.2026.12.14.02.41.40
+        d=1e100.net; s=20260707; t=1797244910; x=1797849710;
+        h=content-transfer-encoding:content-type:mime-version:references
+         :in-reply-to:message-id:date:subject:cc:to:from:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=RQakMLyq1JcndsgfnT98vWEPYdxaD1tx8fYTzRi6pvU=;
+        b=1k5Ipf75wBln237SqT0z1/xeBXDGRxblaBLRNqVLNdcVp8/jrFDYsrnCGrKExqp6Ip
+         0lclt4eNr8bB8ASliVchoDDdtqg+nXEP2728jERdldvRb8Sw094Nr+LM8dN8kFrEpzOX
+         VgqfQ8a4KoQz3GFR77iQHZ9dMK9piBrZRtjmSGswx2XXz8TrMgELSTX8NEazGFdUWrl9
+         9BiFQcDHwWVT9b34xj2UNlNCXHTH4eTfz5/R6B3gMX8l/XtSokR0+1I+NNcmG1uHeOZY
+         vLs2gxB069EhvHGkZNixiLsWR5WnFMKZs9AkHakADbB9hipoY/IRp5ZGlMy9nxbQZHlK
+         m4gw==
+X-Forwarded-Encrypted: i=1; AL+hErHm9R754uJlSTk0Xm8lIWQ2Nj8i7ODOLBTR4KrKzODNzyUx22l/EAdwUgNGGn0xmmbFyI+pge/Svls+ddg=@vger.kernel.org
+X-Gm-Message-State: AB4q+uFciHvNE6J4c0LU1X0polart5clAT5g56HZsgHeKZjOAD6B5s/b
+	fLSuFKJUBwehhblILBHw+ACW5kcCHcOJhO9yDx73knyutKYSOy1AX7yQ
+X-Gm-Gg: AZFdTZe1Hs6uUiPkDOqyKGxKMEFX53JMXdywhw1ncedN3EjQHrIr6PYy2AuAl/NGPVw
+	5lUWUsdJmOXgktdcXnd8l5izlSqvYwkdZHEuNAceL28UUHRQOVhoMuBXjG9OoP53QXQWQh83vPP
+	jrcE2OT3eMtDgEeDBN4cqBSfCioVApZlpnzG5g/LuCtUY8Aatr5fkXSzdQWsRdye8XTjUa81EXS
+	Jy74ts/19gtTG9Xq7lJ+vDLGcH0a84p1fjDbNZ++cE/l2kl9k6yph266tleuM2869Z3/k+SSPrF
+	//lQ+VHMgvZKNWsmIjBU45FmgKBJJcv5a5I1RPN5hpl1TkkndLZY/vCrJ5EMrwdADEgLXCPIO3D
+	A5yNHJPqDWuISYhBgpQMa6Ma5hHDc/urPXrAOdAQYYqHayoY/RqNGW+4wt0NEecG+pIf5Nkz89y
+	hTXuin76cywVWa3cJjG6Fe/yll9ZQlo9UjwqMu48CX18xmeiq/qomM/t0hQBtneOvCIkXHnZfIE
+	QGxisjDasZOpz1vAyvA1AOhGox1SZ8z3xiuJ5mlKxB1UYGUc79/jRebmwV6NTyK+fe20HB3kMbp
+	L6YYDFQ3QIXGdO437aLGroHXKfa4rUL26aSNFQugAHOE568jrQ==
+X-Received: by 2002:a05:6402:d0b:b0:6b7:9ced:824 with SMTP id 4fb4d7f45d1cf-6c3c5ed295fmr2814000a12.26.1797244909291;
+        Mon, 14 Dec 2026 02:41:49 -0800 (PST)
+Received: from localhost ([2a02:8071:50c4:c600:bfe9:2afd:b7e0:2df])
+        by smtp.gmail.com with ESMTPSA id 4fb4d7f45d1cf-6c71ce25a8fsm87805a12.37.2026.12.14.02.41.48
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Mon, 14 Dec 2026 02:41:43 -0800 (PST)
-From: VeroFess <coderzeng@gmail.com>
-To: Trond Myklebust <trondmy@kernel.org>,
-	Anna Schumaker <anna@kernel.org>
-Cc: Christoph Hellwig <hch@lst.de>,
-	Piyus Kedia <piyus@iiitd.ac.in>,
-	Kapil Vaswani <kapil@presceralabs.ai>,
-	Werner Kasselman <werner@verivus.com>,
-	linux-nfs@vger.kernel.org,
-	linux-kernel@vger.kernel.org
-Subject: [PATCH 3/4] pnfs/blocklayout: Enforce topological volume ordering and non-empty concat
-Date: Mon, 14 Dec 2026 18:40:58 +0800
-Message-ID: <20261214104059.215469-3-coderzeng@gmail.com>
-X-Mailer: git-send-email 2.43.0
-In-Reply-To: <20261214104059.215469-1-coderzeng@gmail.com>
-References: <20261214104059.215469-1-coderzeng@gmail.com>
+        Mon, 14 Dec 2026 02:41:48 -0800 (PST)
+From: Wadim Mueller <wafgo01@gmail.com>
+To: Alessio Ferri <alessio.ferri@mythread.it>
+Cc: Jie Feng <hjf3108@gmail.com>,
+	anand.gore@broadcom.com,
+	arend.vanspriel@broadcom.com,
+	bcm-kernel-feedback-list@broadcom.com,
+	brcm80211-dev-list.pdl@broadcom.com,
+	brcm80211@lists.linux.dev,
+	conor+dt@kernel.org,
+	devicetree@vger.kernel.org,
+	florian.fainelli@broadcom.com,
+	johannes@sipsolutions.net,
+	krzk+dt@kernel.org,
+	kursad.oney@broadcom.com,
+	linux-arm-kernel@lists.infradead.org,
+	linux-kernel@vger.kernel.org,
+	linux-pm@vger.kernel.org,
+	linux-wireless@vger.kernel.org,
+	robh@kernel.org,
+	ulfh@kernel.org,
+	william.zhang@broadcom.com,
+	zajec5@gmail.com
+Subject: Re: [RFC PATCH 00/25] wifi: brcmax: Add driver for the BCM47622 802.11ax MAC
+Date: Mon, 14 Dec 2026 11:41:48 +0100
+Message-ID: <20261214104148.2958113-1-wafgo01@gmail.com>
+X-Mailer: git-send-email 2.56.1
+In-Reply-To: <20261214091328.22ab859c@DELL-MOBILE03.ad.smart.it>
+References: <20261213113411.2139181-1-wafgo01@gmail.com> <20261213165920.492db17b@fedora> <20261214072724.2754410-1-wafgo01@gmail.com> <20261214091328.22ab859c@DELL-MOBILE03.ad.smart.it>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -103,148 +116,62 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-From: Haibo Zeng <coderzeng@gmail.com>
+Hi Alessio,
 
-RFC 5663 Section 2.2.2 and RFC 8154 Section 2.3.2 require compound
-volumes (slice, concat, stripe) in a device address to reference lower
-indices in the volume array. bl_parse_slice(), bl_parse_concat(), and
-bl_parse_stripe() pass decoded child indices directly to
-bl_parse_deviceid() without bounds or ordering checks, which permits
-out-of-bounds reads on volumes[] and cyclic recursion.
-bl_parse_concat() also accepts volumes_count == 0 and allocates
-ZERO_SIZE_PTR for d->children.
+(Cc Jie, see the b67 question at the end.)
 
-Change idx to u32, check that every child index is strictly less than
-idx before recursing, and reject empty concat volume lists before
-allocating d->children.
+On Mon, 14 Dec 2026 09:13:28 +0100, Alessio Ferri wrote:
+> From insmod wl to wl up with bss out, some rounds of perical, and wl
+> down.
 
-Found by static analysis (Invar Verifier).
+Ok.
 
-Fixes: 5c83746a0cf2 ("pnfs/blocklayout: in-kernel GETDEVICEINFO XDR parsing")
-Cc: stable@vger.kernel.org
-Signed-off-by: Haibo Zeng <coderzeng@gmail.com>
----
-Follows up on Piyus Kedia and Kapil Vaswani's Dec 7 bounds-check patch
-(https://lore.kernel.org/linux-nfs/20261207170716.2905979-1-piyus@iiitd.ac.in/),
-which noted that cyclic self-references still needed a separate check.
+> https://github.com/aleferri/b43-next-trace-tools/tree/main/device/wl-mmio-trap
+>
+> Probably need some adapting for kernel 4.1, because I did it for kernel
+> 4.4, but I can help you.
 
-Verification summary:
-  Entry:    bl_parse_slice() (:490), bl_parse_concat() (:513), bl_parse_stripe() (:548)
-  Property: 0 <= child_idx < idx < nr_volumes and v->concat.volumes_count > 0
-  Path:     unchecked XDR child index -> bl_parse_deviceid() -> volumes[idx] (:573)
+Thanks, I will try the ARM build. What I see in the vendor 4.1 config
+for this SoC: no LPAE, KALLSYMS=y but no KALLSYMS_ALL, no MODVERSIONS,
+no module signing, and STRICT_DEVMEM=y. So I can not read do_DataAbort
+through /dev/mem, but the module can read it from the kernel itself
+and find fsr_info and init_mm there. The CPU is a Cortex-A7, so the
+A32 emulator should fit. The d11 cores are not behind PCI, both slices
+sit on an embedded backplane, so I will use win_phys= with the two
+slice windows. I will report back when the self-test passes.
 
-Tested on 7.4.0-rc6 in QEMU (CONFIG_KASAN=y): out-of-bounds child
-indices in slice/concat/stripe, forward references
-(vol[2]->vol[0]->vol[1]), self-cycles (vol[1]->vol[1]), and empty
-concat volumes all return -EINVAL.
+> Not enough, I need to recreate a virtual chip that wl can drive.
 
- fs/nfs/blocklayout/dev.c | 36 +++++++++++++++++++++++++++---------
- 1 file changed, 27 insertions(+), 9 deletions(-)
+Understood. Your QEMU boards are all PCI(e) today. Here wl drives the
+cores directly on the SoC (BCM6755, kernel 4.1, wl with core rev 130
+ucode). Would you model the SoC like your bcm4708 machine, or put the
+cores behind a fake PCI device? And does the PSM interpreter already
+handle the rev 130 ucode?
 
-diff --git a/fs/nfs/blocklayout/dev.c b/fs/nfs/blocklayout/dev.c
-index b966186bd..f5b257cb8 100644
---- a/fs/nfs/blocklayout/dev.c
-+++ b/fs/nfs/blocklayout/dev.c
-@@ -301,7 +301,7 @@ static bool bl_map_stripe(struct pnfs_block_dev *dev, u64 offset,
- 
- static int
- bl_parse_deviceid(struct nfs_server *server, struct pnfs_block_dev *d,
--		struct pnfs_block_volume *volumes, int idx, gfp_t gfp_mask);
-+		  struct pnfs_block_volume *volumes, u32 idx, gfp_t gfp_mask);
- 
- #ifdef CONFIG_PNFS_BLOCK_LAYOUT
- static int
-@@ -482,11 +482,14 @@ bl_parse_scsi(struct nfs_server *server, struct pnfs_block_dev *d,
- 
- static int
- bl_parse_slice(struct nfs_server *server, struct pnfs_block_dev *d,
--		struct pnfs_block_volume *volumes, int idx, gfp_t gfp_mask)
-+	       struct pnfs_block_volume *volumes, u32 idx, gfp_t gfp_mask)
- {
- 	struct pnfs_block_volume *v = &volumes[idx];
- 	int ret;
- 
-+	if (v->slice.volume >= idx)
-+		return -EINVAL;
-+
- 	ret = bl_parse_deviceid(server, d, volumes, v->slice.volume, gfp_mask);
- 	if (ret)
- 		return ret;
-@@ -498,11 +501,19 @@ bl_parse_slice(struct nfs_server *server, struct pnfs_block_dev *d,
- 
- static int
- bl_parse_concat(struct nfs_server *server, struct pnfs_block_dev *d,
--		struct pnfs_block_volume *volumes, int idx, gfp_t gfp_mask)
-+		struct pnfs_block_volume *volumes, u32 idx, gfp_t gfp_mask)
- {
- 	struct pnfs_block_volume *v = &volumes[idx];
- 	u64 len = 0;
--	int ret, i;
-+	u32 i;
-+	int ret;
-+
-+	if (!v->concat.volumes_count)
-+		return -EINVAL;
-+	for (i = 0; i < v->concat.volumes_count; i++) {
-+		if (v->concat.volumes[i] >= idx)
-+			return -EINVAL;
-+	}
- 
- 	d->children = kzalloc_objs(struct pnfs_block_dev,
- 				   v->concat.volumes_count, gfp_mask);
-@@ -511,7 +522,8 @@ bl_parse_concat(struct nfs_server *server, struct pnfs_block_dev *d,
- 
- 	for (i = 0; i < v->concat.volumes_count; i++) {
- 		ret = bl_parse_deviceid(server, &d->children[i],
--				volumes, v->concat.volumes[i], gfp_mask);
-+					volumes, v->concat.volumes[i],
-+					gfp_mask);
- 		if (ret) {
- 			bl_free_device(&d->children[i]);
- 			bl_free_device(d);
-@@ -530,14 +542,19 @@ bl_parse_concat(struct nfs_server *server, struct pnfs_block_dev *d,
- 
- static int
- bl_parse_stripe(struct nfs_server *server, struct pnfs_block_dev *d,
--		struct pnfs_block_volume *volumes, int idx, gfp_t gfp_mask)
-+		struct pnfs_block_volume *volumes, u32 idx, gfp_t gfp_mask)
- {
- 	struct pnfs_block_volume *v = &volumes[idx];
- 	u64 len = 0;
--	int ret, i;
-+	u32 i;
-+	int ret;
- 
- 	if (!v->stripe.chunk_size || !v->stripe.volumes_count)
- 		return -EINVAL;
-+	for (i = 0; i < v->stripe.volumes_count; i++) {
-+		if (v->stripe.volumes[i] >= idx)
-+			return -EINVAL;
-+	}
- 
- 	d->children = kzalloc_objs(struct pnfs_block_dev,
- 				   v->stripe.volumes_count, gfp_mask);
-@@ -546,7 +563,8 @@ bl_parse_stripe(struct nfs_server *server, struct pnfs_block_dev *d,
- 
- 	for (i = 0; i < v->stripe.volumes_count; i++) {
- 		ret = bl_parse_deviceid(server, &d->children[i],
--				volumes, v->stripe.volumes[i], gfp_mask);
-+					volumes, v->stripe.volumes[i],
-+					gfp_mask);
- 		if (ret) {
- 			bl_free_device(&d->children[i]);
- 			bl_free_device(d);
-@@ -568,7 +586,7 @@ bl_parse_stripe(struct nfs_server *server, struct pnfs_block_dev *d,
- 
- static int
- bl_parse_deviceid(struct nfs_server *server, struct pnfs_block_dev *d,
--		struct pnfs_block_volume *volumes, int idx, gfp_t gfp_mask)
-+		  struct pnfs_block_volume *volumes, u32 idx, gfp_t gfp_mask)
- {
- 	d->type = volumes[idx].type;
- 
--- 
-2.43.0
+> Which kind of secrets your nvram contains? I plant all values on the
+> fake router board for wl to read them.
 
+MAC addresses, the WPS PIN, the admin password and the old SSIDs with
+passphrases. I will replace these with dummy values and send you the
+rest as it is, off-list.
+
+> Fixed LP, N rev16, HT, added LCN, LCN40, AC rev1. Jie Feng added
+> initial AX support, using some of the tools I described.
+
+I saw b67-next in your b43-next repo, added by Jie on Dec 13. It is for
+the same chip (BCM63178/BCM6755, d11 rev 130, radio 20704) and has
+much more than mine (OFDMA, VASIP, radar). Jie, is this the "something
+similar" you wrote about? On which board did you test it, and how does
+it work today?
+
+Upstream will not take two drivers for the same core, and I do not
+want to compete with you. I would prefer to work on one driver
+together. I can test b67 on my RT-AX56U and compare with brcmax, if
+you tell me where the b67-bcma tree is. Then we can see what to keep
+from each.
+
+Thanks,
+Wadim
