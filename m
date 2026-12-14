@@ -1,54 +1,57 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797239281;
-	b=4YZCF7NG0bFY442iv6g8ZaNRHZEHtSOenQQrCvmeVDG6V7kh2Q92rlsPTqdl+HolgX6r
-	 9N4Fm6BRpotK5SDaWAdA5E4uMNp9/zF91f5g0CISBvBmIlUnSO786FA64rtFleLykm2tG
-	 s5KIZ/rWPVio6kzGWE61FZznHN7FkSrSQE0C+WQ8/7wYE/og1jVd6jKo5w1az3Yw1O2Te
-	 G+LsJ13YA8n3TIunCukFm9Q6V6QxfJ4ZRPD+x/RZmchSjl1KSMIHpms/pJcH/7RbIAKVx
-	 PWr4RTjALNGIiaZBlXRc3SqwI9cIkf2OQkad/IBQHlhDcvLmmSVSdMqgI99tiUSSDrg==
+	t=1797239284;
+	b=ChgL54J+3eJIWq7ryycihxUr26xzIMt1xt1bQpwW6rv+4iDhTbexXd9ZPOhljknQ9ER2
+	 wYKZyAhMhnbsUtvtfl1nQ50TO3KY3sy6p6iFaFklyr1NvCYVbYttMpaUUO8L5+A5j0J1j
+	 FpNlu+1Xc7RhnfYytAgUgfVfdqvHdcyiRwEddXZCV1jrzz0pL/Dq66grbLerXAL9QYjfA
+	 0X1jk/+HipGDSgR1i5WMt1RO8vBH53lNXE/JQjo+XiNNu2d8iI5siApjJb9McO3U15Nvo
+	 O2vLmHxkMbF/NrwWHtCUAilgGxqccXsuB//iklAjYuJio6diNoZviiPCJRyi5ls4Msg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797239281;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797239284;
 	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
 	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=48c0p92cXEOzIQtOzLiCCfsaFBL+dMMH4rBvUEBlbmU=;
-	b=RI9Hdjl+7OddEyHRo6wfDM+8mNZ2DVf5URgJ08XTPd1WhedGlJcZBCyRHyTKhWq1o6hE
-	 0+l7QLDDcFmFEL1Y8WJsXwRf9puW5HBe0JM2bJMQR6enztcIprcmliZJkwcZQSQ+VM05N
-	 P8Mr8WtCnJVZ+W+1vU2Ni1iGO97YT+wLexqOkGr+u4AMEt6C+0NYviAXJk5P1UTuaS2fE
-	 cp4vt+5z2D+/SrX5g1Kiu5rJwhImTBvAZYk9L7z9HcGClY3P68brRj9AEcBWpWg6KCV/j
-	 ShegbGpT9mLI5Ajik73QhMGkLhJEh3UXfhNZYkMk61RtI4Hm5F/q6nzosCB5hLpYpMQ==
+	bh=toDvj/GY0GQr/crsnN+6p5fIx60LnscmkxoeISq2lJ0=;
+	b=JYeKkhY9m3Sl6hHdmup9LOn2ySxaJ2KKfU2ko4B5wPasF+eu8t6FTIMzJhs8HBBK2NVB
+	 C0UpWW+VlMu0NZHJkse1f4ZDAljWya0Wy3uOcsijKepCr8E9lSrufBrITnw76YwsPs3R9
+	 92deFtCjmIy7XqD+1QDJq6eHCDy/T8UgjXvLO6UixzlxWXdJoLHYE9Di5zbqeoxWo1gdA
+	 y744qH6eCdOWBT1uY3VAXOUzKQ2pxxK/bJYhikdgzQVDLj+6oIGH26cWWLIpsK0pOqrhz
+	 bQIrcKpfef7rTr0MRkza0f6vebkthRP5uXajPhA46jzWx2DJq9jwS9wjgpe1KrAkRFQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=GrtSVYbK;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=VUAbXbNq;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C73A66070DA6;
-	Mon, 14 Dec 2026 09:08:01 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DC13D6074048;
+	Mon, 14 Dec 2026 09:08:04 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=GrtSVYbK
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 02F7E1F02828;
-	Mon, 14 Dec 2026 09:08:00 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=VUAbXbNq
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 1D8631F0156A;
+	Mon, 14 Dec 2026 09:08:03 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797239281;
-	bh=48c0p92cXEOzIQtOzLiCCfsaFBL+dMMH4rBvUEBlbmU=;
+	s=k20260515; t=1797239284;
+	bh=toDvj/GY0GQr/crsnN+6p5fIx60LnscmkxoeISq2lJ0=;
 	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=GrtSVYbKg/5qKTMPWRpPfHgaGxA7mwCcKz6wY8DHZD1AC/QTSDMQ/sOaIn5hrY99x
-	 y16OVeSoQfuTI1dYn/TsJSlkSKwvlTp07xmw9dcwrqzqwRSJmfzUnY4QB6x9bz0ab3
-	 yIWoWa60teEiFaz0lSdu1hJEPBxit83EDGmc5cgBGLhDWjIw6v7eFc+KLx4aW5qqWT
-	 0GotSfmJQFSSZhvl47YFnW43OGPMpS/4ItjZnSKWCqpRtKvgefEbxD6FTzuS3BlIk9
-	 sGPpbB5y1Wc+73Ztev6VKsv+nbetv+EAalPlz8IS3yXBRHRCuuzshkwWhVs2N6LXzk
-	 o8AaXTl5pb7zA==
-Date: Mon, 14 Dec 2026 10:07:59 +0100
+	b=VUAbXbNqCx6//mrF1Bj8G9B55JCP716+BawU33Nk8gtZD2yfFNJekSeHslnZY2jtr
+	 /t6mAhHtcTic2RhriEjY8DCwPC7Dka7swo8aYxEuqKLUhJ/pRVeZNXcqkh7bPS2tW/
+	 z2m0DN/GedSFeL4V+j5MlHKeQGI2OmNeTyNvSu2adz15zADUoXhWYtpqmf6r8zUEgR
+	 1DPZ0FEK17n/FZJd4Djm1wHqNEH4y8WVHFcSYL7RwtllUJXZMwJUsfIKucaLGh0xnU
+	 EQEM/zwzDHtUH8BsZ624xYdoqdM9omUzmPak/gm13Rv7lb6gldLVjL+rEzexTcoUi/
+	 6UmRTCM70OtBg==
+Date: Mon, 14 Dec 2026 10:08:02 +0100
 From: Krzysztof Kozlowski <krzk@kernel.org>
-To: Hao Jiang <haojiang@stu.pku.edu.cn>
-Cc: Mauro Carvalho Chehab <mchehab@kernel.org>, 
-	Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>, linux-media@vger.kernel.org, Sean Young <sean@mess.org>, 
-	linux-kernel@vger.kernel.org
-Subject: Re: [PATCH] media: ir-hix5hd2: disable the IRQ before removing the
- device
-Message-ID: <20261214-stylish-fantastic-dog-cccdc8@quoll>
-References: <20261212092806.2752778-1-haojiang@stu.pku.edu.cn>
+To: Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>
+Cc: Maxime Coquelin <mcoquelin.stm32@gmail.com>, 
+	Takashi Iwai <tiwai@suse.com>, linux-stm32@st-md-mailman.stormreply.com, 
+	linux-sound@vger.kernel.org, Alexandre Torgue <alexandre.torgue@foss.st.com>, 
+	Olivier Moysan <olivier.moysan@foss.st.com>, linux-kernel@vger.kernel.org, Jaroslav Kysela <perex@perex.cz>, 
+	linux-arm-kernel@lists.infradead.org, stable@vger.kernel.org, 
+	Arnaud Pouliquen <arnaud.pouliquen@foss.st.com>, Liam Girdwood <lgirdwood@gmail.com>, 
+	Mark Brown <broonie@kernel.org>
+Subject: Re: [PATCH] ASoC: stm32: i2s: register mclk after the regmap
+Message-ID: <20261214-enchanted-electric-robin-f41e36@quoll>
+References: <20261212030004.2796758-1-yuanfuxie@stu.pku.edu.cn>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -60,71 +63,89 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset=utf-8
 Content-Disposition: inline
-In-Reply-To: <20261212092806.2752778-1-haojiang@stu.pku.edu.cn>
+In-Reply-To: <20261212030004.2796758-1-yuanfuxie@stu.pku.edu.cn>
 
 
-On Sat, 12 Dec 2026 17:28:06 +0800, Hao Jiang wrote:
-> hix5hd2_ir_remove() tears the device down while its interrupt handler can
-> still run.  hix5hd2_ir_probe() registers hix5hd2_ir_rx_interrupt() with
-> devm_request_irq(), so the action is only dropped by devres_release_all(),
-> which the driver core calls after remove() returns.  remove() itself calls
-> rc_free_device(), which drops the last reference to struct rc_dev and frees
-> it.  Until devres_release_all() runs, the handler can still be invoked and
-> ends in ir_raw_event_handle(priv->rdev) (ir-hix5hd2.c:239), which
-> dereferences rc_dev->raw and so reads freed memory.
+On Sat, 12 Dec 2026 11:00:03 +0800, Yuanfu Xie wrote:
+> stm32_i2s_parse_dt() registers the master clock provider as soon as the
+> device tree node has a #clock-cells property:
 > 
-> A KASAN report in ir_raw_event_handle is included below.  It was reproduced
-> on 7.4.0-rc6 with the unmodified driver bound to a fake platform device that
-> provides the MMIO window, the IRQ and the clock, then unbound while a real
-> hardirq was delivered in the removal window.  The read is at rc_dev + 0x608,
-> which is struct rc_dev.raw, and the driver frame is
-> hix5hd2_ir_rx_interrupt+0x19d, the call to ir_raw_event_handle() at the end
-> of the ISR.
+>   /* Register mclk provider if requested */
+>   if (of_property_present(np, "#clock-cells")) {
+>       ret = stm32_i2s_add_mclk_provider(i2s);
+>       if (ret < 0)
+>           return ret;
+>   }
 > 
-> Fix this by stopping the interrupt first.  At the top of remove(), before
-> the clock is disabled and before rc_free_device(), disable the IRQ that
-> probe requested with devm_request_irq(), using the IRQ number probe stored
-> in priv->irq.  The driver keeps using devm_request_irq(), so the action is
-> still released by devres_release_all() after remove() returns.
-> disable_irq() keeps hix5hd2_ir_rx_interrupt() from being invoked in the
-> meantime and, when it actually disables the line, waits for a handler that
-> is already running (it calls synchronize_irq() internally), so no handler
-> can reach ir_raw_event_handle() after rc_free_device() frees struct rc_dev.
-> No separate synchronize_irq() or free_irq() call is needed, and the change
-> adds no new locking.
+> stm32_i2s_add_mclk_provider() calls devm_clk_hw_register() and then
+> devm_of_clk_add_hw_provider(), which links the provider into the global
+> of_clk_providers list under of_clk_mutex and returns with that lock
+> released. From that point on any clock consumer can look the mclk up and
+> enable it. i2s->regmap is only assigned later in stm32_i2s_probe() by
+> devm_regmap_init_mmio_clk(), and stm32_i2s_data comes from a zeroing
+> allocator, so regmap is NULL while the provider is already visible.
 > 
-> Fixes: dccc0c3ddf8f ("media: rc: fix race between unregister and urb/irq callbacks")
-> Reported-by: Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>
-> Signed-off-by: Hao Jiang <haojiang@stu.pku.edu.cn>
+> stm32_i2smclk_enable() and stm32_i2smclk_disable() use i2s->regmap
+> directly:
+> 
+>   return regmap_update_bits(i2s->regmap, STM32_I2S_CGFR_REG,
+>                             I2S_CGFR_MCKOE, I2S_CGFR_MCKOE);
+> 
+> A consumer that calls clk_prepare_enable() on the mclk before probe
+> reaches the regmap assignment therefore dereferences a NULL regmap in
+> regmap_update_bits_base(). The trace below is from a 7.4-rc6 KASAN test
+> kernel with the unmodified driver module; a test module held probe at the
+> provider registration for 1.5 s and a kernel thread called
+> clk_prepare_enable() on the mclk in that window, as a device tree
+> consumer would:
+> 
+>   BUG: KASAN: null-ptr-deref in regmap_update_bits_base+0x45/0xf0
+>   Read of size 8 at addr 0000000000000090 by task repro/86
+>   Call Trace:
+>   <TASK>
+>   regmap_update_bits_base+0x45/0xf0
+>   stm32_i2smclk_enable+0x43/0x50 [snd_soc_stm32_i2s]
+>   clk_core_enable+0x110/0x340
+>   clk_enable+0x30/0x50
+>   </TASK>
+>   BUG: kernel NULL pointer dereference, address: 0000000000000090
+> 
+> 0x90 is the offset of lock in struct regmap. The consumer runs on another
+> CPU, and probe holds only the per-device device_lock() while the clock
+> core takes its own prepare_lock and enable_lock, so nothing serializes
+> the two.
+> 
+> Move the provider registration out of stm32_i2s_parse_dt() to the point in
+> stm32_i2s_probe() right after devm_regmap_init_mmio_clk() has succeeded,
+> so the mclk never becomes visible to consumers before the regmap it needs
+> exists. The registration is still devres managed: a failure there returns
+> before probe registers anything else, and the resources taken so far are
+> released by devres as before.
+> 
+> Fixes: 8a262e614ef8 ("ASoC: stm32: i2s: add master clock provider")
+> Cc: stable@vger.kernel.org
+> Signed-off-by: Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>
 > ---
-> Tested in QEMU on 7.4.0-rc6 (x86_64, CONFIG_KASAN=y, CONFIG_DEBUG_SHIRQ=y)
-> with a fake platform device standing in for the HiSilicon IR block.  The
-> unmodified module was bound, then unbound while a real hardirq was delivered
-> in the removal window: 4 out of 4 runs report the KASAN splat below.  With
-> this version applied, the same sequence reports no KASAN report in 1 out of
-> 1 run and the log completes cleanly; the removal window was still widened
-> with a kretprobe and a fake interrupt was still injected into it, but the
-> IRQ is disabled so the handler does not run.  A reproducer is available
-> privately on request.
+>  sound/soc/stm/stm32_i2s.c | 14 +++++++-------
+>  1 file changed, 7 insertions(+), 7 deletions(-)
 > 
-> [    8.828755] BUG: KASAN: slab-use-after-free in ir_raw_event_handle+0x14/0x40
-> [    8.828775] Read of size 8 at addr ffff88800bbfe608 by task repro/86
-> [    8.828842]  <IRQ>
-> [    8.828990]  hix5hd2_ir_rx_interrupt+0x19d/0x290 [ir_hix5hd2]
-> [    8.829046]  __handle_irq_event_percpu+0x110/0x430
-> [    8.829067]  handle_irq_event+0x54/0xc0
-> [    8.829081]  handle_simple_irq+0xda/0x100
-> [    8.829617] Allocated by task 87:
-> [    8.829671]  rc_allocate_device+0x2c/0x200
-> [    8.829681]  hix5hd2_ir_probe+0xed/0x440 [ir_hix5hd2]
-> [    8.829874] Freed by task 98:
-> [    8.829925]  kfree+0x31f/0x500
-> [    8.829961]  rc_free_device+0x68/0x80
-> [    8.829970]  device_release_driver_internal+0x21b/0x2e0
-> [    8.829983]  unbind_store+0xac/0xb0
+> Tested in a QEMU guest on a 7.4-rc6 KASAN + lockdep kernel, with the
+> stm32_i2s module built from unmodified v7.3 source: a test module
+> registered a platform device whose node has #clock-cells, held probe at
+> devm_of_clk_add_hw_provider() for 1.5 s with a kretprobe, and called
+> clk_prepare_enable() on the mclk from a kernel thread on the other CPU in
+> that window. The report above appeared in 4/4 runs; with the same change
+> applied to the v7.3 source the test gave no report in 2/2 runs and
+> clk_prepare_enable() returned 0.
+> The patched module built with no new warnings and checkpatch --strict is
+> clean. On master b3b75d4f18c4 only git am and checkpatch were run, not a
+> build or a boot: the hunk context was adjusted there because 1b207c85551f
+> moved the IRQ request out of stm32_i2s_parse_dt(). The 0x90 in the trace
+> is the offset of lock in struct regmap in that kernel's layout; it moves
+> with the config, for example with DEBUG_LOCK_ALLOC.
+> A reproducer is available privately on request.
 > 
->  drivers/media/rc/ir-hix5hd2.c |    3 +++
->  1 file changed, 3 insertions(+)
+> 
 
 You sent multiple independent patches, to multiple independent
 subsystems. The amount of these patches clearly suggest this was
