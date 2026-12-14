@@ -1,96 +1,51 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=91.218.175.184
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=114.242.206.163
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797213792;
-	b=JPkZ5nXUHkDj5K3+CREIO34ndPOl1hq3Y3pcIgzMQTcPcd/a6d9Ybf1CdZlFz0sAsMbn
-	 ZDfBtK8+rAFflu+pbl6wgjzEtJjQZ1ZOVnOreYiZticoFmvnYRCujJ0tOgilSRLSORsxK
-	 zOzil0cgd1ZkwbL4crQGfIfYv/uBN1wa2PYdkf89imtj1aSVlY7OQN6yixID1bOu6HTsE
-	 TfHq9g5LQ+iYRqDC/qDBOlViKaPtnvh8Y+AiDMCvmzNSPt0bh4S6vl9UlWbksVQJFQUBo
-	 l7/LxfdkKcGRTpWDu0cY711sXIXOqD7NuBI5CYKjn0hg0oPLC+gYu6QZH9wQYmTBiUg==
+	t=1797213802;
+	b=BmjSXaDS6r+KVN04py7anFmpdNeqL5QvgsHPNk/TwLZDEqXOtiX+RYPqGGoKs3/K0P5E
+	 FkSSiyJrheqyZVqZDK1rOropqW9aQ28louNAF0GkWLJQ98CegvjVdETdNDWXsmD/1JrAM
+	 c3IEt03bGXXJEpJS308ZzpnEUqJUhtqH013tvIqpdbWLExB2G6Kt2a06oOqabgymdjDv4
+	 yU2nVcj9LoYtbkT5/0K0mXLW79+8sEE44F3H0qEQU9ZiZ3MG6fQk2Nbbkvz+G+bBtXmNm
+	 0XDNVV+8s61plIdH/eHq+7u2imzw5aPoPLF1lO+kFbRXgz1AuIYX6AfYxSj0+VhhkxQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797213792;
-	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
-	 X-Mizu-Trace-ID:X-Migadu-Flow:From:To:Cc:Subject:Date:Message-ID:
-	 X-Mailer:In-Reply-To:References:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=qTUT+5jdsvg+cTcD+zqnw+gL6i0hPNG5twHpu2oTFZM=;
-	b=VGV7l0qz9y25enjLAmzKExCDiUaJMrG/gByzVotnHrBO5JKDUnuF/uj9mkYN3tWw/YF0
-	 JvCoNEYFrh5Hm3o8uG4JDMuv4CnhT/HCfxq9298teSdNlV3FjZUdn27Pfv49H5/+I8roA
-	 WK0yiExMDQlN7D3/mRFW5JWjy5cSUOCIg5hNfW21UGJ5SDFI0P5ByPtobbLyCTjX0o4lZ
-	 mx61xU3adl9fJhB61N/2E+zDl4AEsgWvuv/w0R1PilP/QvxZGwD+zuIiz5xp3aAHH41l8
-	 80oqswbj6Mdkq3L3WN/r+7iorZhDzZf6JueYVJ36SPipvNyDR8Ld2CTFr0kL2FvszqQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797213802;
+	h=DMARC-Filter:Received:Received:Subject:To:Cc:References:From:
+	 Message-ID:Date:User-Agent:MIME-Version:In-Reply-To:Content-Type:
+	 Content-Language:Content-Transfer-Encoding:X-CM-TRANSID:
+	 X-CM-SenderInfo:X-Coremail-Antispam;
+	bh=FbchK//tuZlY04QDi7eERm2dP1MZrnM4qOMiYHJpLjQ=;
+	b=WgR4TatZ2q7NgiIvYMAWuYC0cXBTlhWHZ3KY0aWUGN/oo6JKS3KGeQzy57doDO1tTjqS
+	 5jmIzLCPIYkqu8TKfVuR9aMiE2ohDXTxuuETvRbuufpF1Kcxwo4KvvcL3T0zcox2JApJh
+	 JhuxPd68h+E8DDPD/6HpvdfXOfbJHp+dV/eVhHve/EtPJQTALHJ3DT73YgFqWt6eGTL1u
+	 UIOSZP/a2WTX2DmWHO5MVGY+E9Dpqr2y0u4MMTfq+oG+4Qkcp2yhU/Myt6JBe3D+MnPZq
+	 CTvRnIn+62WoE5UCzVLBSQ4nVjhA31FMsB4VmLU6HO71R1pFAbhtRpZQscQcTjOdaqQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.dev;
-	spf=pass smtp.mailfrom=linux.dev;
-	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b="e/AW7t0I";
-	arc=none smtp.remote-ip=91.218.175.184
-Received: from mta0.migadu.com (out-184.mta0.migadu.com [91.218.175.184])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
-	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 26109606A32D
-	for <linux-kernel@vger.kernel.org>; Mon, 14 Dec 2026 02:03:10 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 26109606A32D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=e/AW7t0I
-X-Envelope-To: linux-kernel@vger.kernel.org
-DKIM-Signature: a=rsa-sha256; bh=FnDOWb9l/AfOx3FURVZbafKjgfueXDxcRm7dRu9852E=;
- c=simple/simple; d=linux.dev;
- h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
- t=1797213789; v=1; x=1797818589;
- b=e/AW7t0I8LQwRPqPEYrCHyTXNtY6MXi4rumjf2p6kcBld0jY5ZhJwrJt9ymSOuvDGdf+rtb0
- IvwM/FZQPjBHsnh8VD+c7Zilx0LQCCG2PnxQ1/typa4CgsmUSqlqkZhEUmmr2P66f1WgPFtbyL8
- 469/JJBnYOnw1W/gt93Eo1p0=
-X-Envelope-To: linux-kernel@vger.kernel.org
-Received: by smtp.migadu.com with ESMTPS id b51e25b32a3cf08f;
-	Mon, 14 Dec 2026 02:03:08 +0000
-X-Mizu-Trace-ID: b51e25b32a3cf08f
-X-Migadu-Flow: FLOW_OUT
-From: Xuanqiang Luo <xuanqiang.luo@linux.dev>
-To: netdev@vger.kernel.org,
-	Simon Horman <horms@kernel.org>,
-	David Laight <david.laight.linux@gmail.com>,
-	Gang Yan <gang.yan@linux.dev>
-Cc: "David S . Miller" <davem@davemloft.net>,
-	Eric Dumazet <edumazet@kernel.org>,
-	Jakub Kicinski <kuba@kernel.org>,
-	Paolo Abeni <pabeni@redhat.com>,
-	Alexei Starovoitov <ast@kernel.org>,
-	Daniel Borkmann <daniel@iogearbox.net>,
-	John Fastabend <john.fastabend@gmail.com>,
-	Andrii Nakryiko <andrii@kernel.org>,
-	Eduard Zingerman <eddyz87@gmail.com>,
-	Kumar Kartikeya Dwivedi <memxor@gmail.com>,
-	Martin KaFai Lau <martin.lau@linux.dev>,
-	Song Liu <song@kernel.org>,
-	Yonghong Song <yonghong.song@linux.dev>,
-	Jiri Olsa <jolsa@kernel.org>,
-	Emil Tsalapatis <emil@etsalapatis.com>,
-	Ihor Solodrai <ihor.solodrai@linux.dev>,
-	Matthieu Baerts <matttbe@kernel.org>,
-	Mat Martineau <martineau@kernel.org>,
-	Geliang Tang <geliang@kernel.org>,
-	David Ahern <dsahern@kernel.org>,
-	Ido Schimmel <idosch@nvidia.com>,
-	Stanislav Fomichev <sdf@fomichev.me>,
-	Neal Cardwell <ncardwell@google.com>,
-	Kuniyuki Iwashima <kuniyu@google.com>,
-	Pablo Neira Ayuso <pablo@netfilter.org>,
-	Florian Westphal <fw@strlen.de>,
-	Phil Sutter <phil@nwl.cc>,
-	bpf@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
-	mptcp@lists.linux.dev,
-	netfilter-devel@vger.kernel.org,
-	coreteam@netfilter.org,
-	Xuanqiang Luo <luoxuanqiang@kylinos.cn>
-Subject: [PATCH net-next v2 2/6] ipv4: avoid a stack canary in ip_finish_output2()
-Date: Mon, 14 Dec 2026 11:01:39 +0900
-Message-ID: <20261214020143.1677305-3-xuanqiang.luo@linux.dev>
-X-Mailer: git-send-email 2.43.0
-In-Reply-To: <20261214020143.1677305-1-xuanqiang.luo@linux.dev>
-References: <20261214020143.1677305-1-xuanqiang.luo@linux.dev>
+	dmarc=none header.from=loongson.cn;
+	spf=pass smtp.mailfrom=loongson.cn;
+	arc=none smtp.remote-ip=114.242.206.163
+Received: from mail.loongson.cn (mail.loongson.cn [114.242.206.163])
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 1A964606A327;
+	Mon, 14 Dec 2026 02:03:20 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 1A964606A327
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=loongson.cn
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=loongson.cn
+Received: from loongson.cn (unknown [10.20.42.62])
+	by gateway (Coremail) with SMTP id _____8BxLNJnTh9ruEQoAA--.45664S3;
+	Mon, 14 Dec 2026 10:03:19 +0800 (CST)
+Received: from [127.0.0.1] (unknown [127.0.0.1])
+	by front1 (Coremail) with SMTP id qMiowJAx2c1lTh9rvYo8AA--.52933S2;
+	Mon, 14 Dec 2026 10:03:19 +0800 (CST)
+Subject: Re: [PATCH] LoongArch: KVM: Add a vCPU check block condition
+To: Xianglai Li <lixianglai@loongson.cn>, loongarch@lists.linux.dev,
+ linux-kernel@vger.kernel.org, kvm@vger.kernel.org
+Cc: Tianrui Zhao <zhaotianrui@loongson.cn>,
+ Huacai Chen <chenhuacai@kernel.org>, WANG Xuerui <kernel@xen0n.name>
+References: <20261210090206.3696467-1-lixianglai@loongson.cn>
+ <20261210090206.3696467-2-lixianglai@loongson.cn>
+From: Bibo Mao <maobibo@loongson.cn>
+Message-ID: <27380d63-96a8-7500-545b-c75ec191ca3f@loongson.cn>
+Date: Mon, 14 Dec 2026 10:04:22 +0800
+User-Agent: Mozilla/5.0 (X11; Linux loongarch64; rv:68.0) Gecko/20100101
+ Thunderbird/68.7.0
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -100,179 +55,74 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+In-Reply-To: <20261210090206.3696467-2-lixianglai@loongson.cn>
+Content-Type: text/plain; charset=utf-8; format=flowed
+Content-Language: en-US
 Content-Transfer-Encoding: 8bit
+X-CM-TRANSID:qMiowJAx2c1lTh9rvYo8AA--.52933S2
+X-CM-SenderInfo: xpdruxter6z05rqj20fqof0/
+X-Coremail-Antispam: 1Uk129KBj93XoW7ZrW3Gr4fJFyrCry5Aw17XFc_yoW8WFy7pF
+	WkC3Wq9w48Kry7Gw12qa4j9rs8Z3ykGr1xuFZ2y34FkF1qqr1Fqr48K39FyFy5G34rta1I
+	vF4Yk3WY9a1UA3cCm3ZEXasCq-sJn29KB7ZKAUJUUUU5529EdanIXcx71UUUUU7KY7ZEXa
+	sCq-sGcSsGvfJ3Ic02F40EFcxC0VAKzVAqx4xG6I80ebIjqfuFe4nvWSU5nxnvy29KBjDU
+	0xBIdaVrnRJUUUv0b4IE77IF4wAFF20E14v26r1j6r4UM7CY07I20VC2zVCF04k26cxKx2
+	IYs7xG6rWj6s0DM7CIcVAFz4kK6r1Y6r17M28lY4IEw2IIxxk0rwA2F7IY1VAKz4vEj48v
+	e4kI8wA2z4x0Y4vE2Ix0cI8IcVAFwI0_JFI_Gr1l84ACjcxK6xIIjxv20xvEc7CjxVAFwI
+	0_Gr0_Cr1l84ACjcxK6I8E87Iv67AKxVW8JVWxJwA2z4x0Y4vEx4A2jsIEc7CjxVAFwI0_
+	Gr0_Gr1UM2AIxVAIcxkEcVAq07x20xvEncxIr21l57IF6xkI12xvs2x26I8E6xACxx1l5I
+	8CrVACY4xI64kE6c02F40Ex7xfMcIj6xIIjxv20xvE14v26r126r1DMcIj6I8E87Iv67AK
+	xVWUJVW8JwAm72CE4IkC6x0Yz7v_Jr0_Gr1lF7xvr2IY64vIr41lc7I2V7IY0VAS07AlzV
+	AYIcxG8wCF04k20xvY0x0EwIxGrwCFx2IqxVCFs4IE7xkEbVWUJVW8JwC20s026c02F40E
+	14v26r1j6r18MI8I3I0E7480Y4vE14v26r106r1rMI8E67AF67kF1VAFwI0_JF0_Jw1lIx
+	kGc2Ij64vIr41lIxAIcVC0I7IYx2IY67AKxVWUJVWUCwCI42IY6xIIjxv20xvEc7CjxVAF
+	wI0_Jr0_Gr1lIxAIcVCF04k26cxKx2IYs7xG6r1j6r1xMIIF0xvEx4A2jsIE14v26r1j6r
+	4UMIIF0xvEx4A2jsIEc7CjxVAFwI0_Jr0_GrUvcSsGvfC2KfnxnUUI43ZEXa7IU82g43UU
+	UUU==
 
-From: Xuanqiang Luo <luoxuanqiang@kylinos.cn>
 
-ip_neigh_gw4() passes the address of its by-value @daddr argument to
-__neigh_create() when the lockless lookup finds no neighbour.
 
-Once inlined, this forces a stack canary (CONFIG_STACKPROTECTOR_STRONG=y)
-into its callers, ip_finish_output2() being the one in the transmit path
-of every IPv4 packet, although creating a neighbour is rare compared to
-finding one.
-
-Change ip_neigh_gw4() to take a pointer to the address, like
-ip_neigh_gw6(). All callers have the address in the route, in the packet,
-in static storage or in another object that is not on their stack.
-
-Call it only once in ip_neigh_for_gw() and ipv4_dst_neigh_lookup(), so
-that the lookup and the creation are no longer inlined twice there.
-
-Change the type of ipv4_nh in struct bpf_nh_params to __be32, since its
-address is now given to ip_neigh_gw4().
-
-Note that skb_do_redirect() and nf_flow_offload_ip_hook() still need a
-canary for other reasons.
-
-$ scripts/bloat-o-meter -t vmlinux.old vmlinux.new
-add/remove: 0/0 grow/shrink: 1/5 up/down: 3/-769 (-766)
-Function                                     old     new   delta
-nf_flow_offload_ip_hook                     2065    2068      +3
-ip_do_fragment                              1441    1425     -16
-skb_do_redirect                             4529    4446     -83
-ipv4_dst_neigh_lookup                        684     587     -97
-vrf_finish_output                           1614    1345    -269
-ip_finish_output2                           1775    1471    -304
-Total: Before=24077656, After=24076890, chg -0.00%
-
-Reviewed-by: Simon Horman <horms@kernel.org>
-Signed-off-by: Xuanqiang Luo <luoxuanqiang@kylinos.cn>
----
- include/linux/filter.h           |  2 +-
- include/net/route.h              | 16 ++++++++--------
- net/core/filter.c                |  6 ++++--
- net/ipv4/route.c                 | 15 +++++++--------
- net/netfilter/nf_flow_table_ip.c |  4 +++-
- 5 files changed, 23 insertions(+), 20 deletions(-)
-
-diff --git a/include/linux/filter.h b/include/linux/filter.h
-index 84d770aea722..71002d80b91d 100644
---- a/include/linux/filter.h
-+++ b/include/linux/filter.h
-@@ -871,7 +871,7 @@ struct bpf_skb_data_end {
- struct bpf_nh_params {
- 	u32 nh_family;
- 	union {
--		u32 ipv4_nh;
-+		__be32 ipv4_nh;
- 		struct in6_addr ipv6_nh;
- 	};
- };
-diff --git a/include/net/route.h b/include/net/route.h
-index 3fccd31eb74d..1571e1c6082c 100644
---- a/include/net/route.h
-+++ b/include/net/route.h
-@@ -406,15 +406,15 @@ static inline int ip4_dst_hoplimit(const struct dst_entry *dst)
- }
- 
- static inline struct neighbour *ip_neigh_gw4(struct net_device *dev,
--					     __be32 daddr)
-+					     const __be32 *daddr)
- {
- 	struct neighbour *neigh;
- 
--	neigh = __ipv4_neigh_lookup_noref(dev, (__force u32)daddr);
-+	neigh = __ipv4_neigh_lookup_noref(dev, (__force u32)*daddr);
- 	if (unlikely(!neigh)) {
- 		struct neigh_table *tbl = arp_table(dev_net(dev));
- 
--		neigh = __neigh_create(tbl, &daddr, dev, false);
-+		neigh = __neigh_create(tbl, daddr, dev, false);
- 	}
- 
- 	return neigh;
-@@ -425,17 +425,17 @@ static inline struct neighbour *ip_neigh_for_gw(struct rtable *rt,
- 						bool *is_v6gw)
- {
- 	struct net_device *dev = rt->dst.dev;
--	struct neighbour *neigh;
-+	const __be32 *daddr;
- 
- 	if (likely(rt->rt_gw_family == AF_INET)) {
--		neigh = ip_neigh_gw4(dev, rt->rt_gw4);
-+		daddr = &rt->rt_gw4;
- 	} else if (rt->rt_gw_family == AF_INET6) {
--		neigh = ip_neigh_gw6(dev, &rt->rt_gw6);
- 		*is_v6gw = true;
-+		return ip_neigh_gw6(dev, &rt->rt_gw6);
- 	} else {
--		neigh = ip_neigh_gw4(dev, ip_hdr(skb)->daddr);
-+		daddr = &ip_hdr(skb)->daddr;
- 	}
--	return neigh;
-+	return ip_neigh_gw4(dev, daddr);
- }
- 
- #endif	/* _ROUTE_H */
-diff --git a/net/core/filter.c b/net/core/filter.c
-index 0b53d44f6f26..6490c8ba12e7 100644
---- a/net/core/filter.c
-+++ b/net/core/filter.c
-@@ -2368,9 +2368,11 @@ static int bpf_out_neigh_v4(struct net *net, struct sk_buff *skb,
- 
- 	rcu_read_lock();
- 	if (!nh && netif_is_l3_master(dev)) {
-+		static const __be32 inaddr_any = htonl(INADDR_ANY);
-+
- 		/* The route leads to another device, this one looks it up again */
- 		skb_dst_drop(skb);
--		neigh = ip_neigh_gw4(dev, htonl(INADDR_ANY));
-+		neigh = ip_neigh_gw4(dev, &inaddr_any);
- 	} else if (!nh) {
- 		struct rtable *rt = skb_rtable(skb);
- 
-@@ -2383,7 +2385,7 @@ static int bpf_out_neigh_v4(struct net *net, struct sk_buff *skb,
- 		neigh = ip_neigh_gw6(dev, &nh->ipv6_nh);
- 		is_v6gw = true;
- 	} else if (nh->nh_family == AF_INET) {
--		neigh = ip_neigh_gw4(dev, nh->ipv4_nh);
-+		neigh = ip_neigh_gw4(dev, &nh->ipv4_nh);
- 	} else {
- 		rcu_read_unlock();
- 		goto out_drop;
-diff --git a/net/ipv4/route.c b/net/ipv4/route.c
-index 02f043e67b71..9f9857a33d2e 100644
---- a/net/ipv4/route.c
-+++ b/net/ipv4/route.c
-@@ -419,15 +419,14 @@ static struct neighbour *ipv4_dst_neigh_lookup(const struct dst_entry *dst,
- 
- 	rcu_read_lock();
- 	dev = dst_dev_rcu(dst);
--	if (likely(rt->rt_gw_family == AF_INET)) {
--		n = ip_neigh_gw4(dev, rt->rt_gw4);
--	} else if (rt->rt_gw_family == AF_INET6) {
-+	if (unlikely(rt->rt_gw_family == AF_INET6)) {
- 		n = ip_neigh_gw6(dev, &rt->rt_gw6);
--        } else {
--		__be32 pkey;
--
--		pkey = skb ? ip_hdr(skb)->daddr : *((__be32 *) daddr);
--		n = ip_neigh_gw4(dev, pkey);
-+	} else {
-+		if (likely(rt->rt_gw_family == AF_INET))
-+			daddr = &rt->rt_gw4;
-+		else if (skb)
-+			daddr = &ip_hdr(skb)->daddr;
-+		n = ip_neigh_gw4(dev, daddr);
- 	}
- 
- 	if (!IS_ERR(n) && !refcount_inc_not_zero(&n->refcnt))
-diff --git a/net/netfilter/nf_flow_table_ip.c b/net/netfilter/nf_flow_table_ip.c
-index 78bba416dd5b..19f62005b517 100644
---- a/net/netfilter/nf_flow_table_ip.c
-+++ b/net/netfilter/nf_flow_table_ip.c
-@@ -872,7 +872,9 @@ static int nf_flow_queue_xmit4(struct sk_buff *skb,
- 			flow_offload_teardown(flow);
- 			return NF_DROP;
- 		}
--		neigh = ip_neigh_gw4(rt->dst.dev, rt_nexthop(rt, ip_addr->ip));
-+		neigh = ip_neigh_gw4(rt->dst.dev,
-+				     rt->rt_gw_family == AF_INET ?
-+				     &rt->rt_gw4 : &ip_addr->ip);
- 		if (IS_ERR(neigh)) {
- 			flow_offload_teardown(flow);
- 			return NF_DROP;
--- 
-2.43.0
+On 2026/12/10 下午5:02, Xianglai Li wrote:
+> When a vCPU still has unhandled interrupts, it should not enter the block
+> state. The following describes an abnormal case fixed by this patch:
+> 
+> When an IPI interrupt is asserted, the vCPU should not enter the idle state
+> otherwise, the secondary core will fail to start.
+> 
+> Signed-off-by: Xianglai Li <lixianglai@loongson.cn>
+> ---
+> Cc: Tianrui Zhao <zhaotianrui@loongson.cn>
+> Cc: Bibo Mao <maobibo@loongson.cn>
+> Cc: Huacai Chen <chenhuacai@kernel.org>
+> Cc: WANG Xuerui <kernel@xen0n.name>
+> 
+>   arch/loongarch/kvm/vcpu.c | 12 ++++++++++--
+>   1 file changed, 10 insertions(+), 2 deletions(-)
+> 
+> diff --git a/arch/loongarch/kvm/vcpu.c b/arch/loongarch/kvm/vcpu.c
+> index 76afd386abd2..ab48ec22b3af 100644
+> --- a/arch/loongarch/kvm/vcpu.c
+> +++ b/arch/loongarch/kvm/vcpu.c
+> @@ -373,10 +373,18 @@ static int kvm_handle_exit(struct kvm_run *run, struct kvm_vcpu *vcpu)
+>   	return RESUME_GUEST;
+>   }
+>   
+> +static inline bool kvm_vcpu_has_pending_interrupts(struct kvm_vcpu *vcpu)
+> +{
+> +	unsigned long estat = kvm_read_hw_gcsr(LOONGARCH_CSR_ESTAT);
+> +
+> +	estat &= CSR_ESTAT_IS;
+> +	return !!vcpu->arch.irq_pending || !!estat;
+> +}
+> +
+>   int kvm_arch_vcpu_runnable(struct kvm_vcpu *vcpu)
+>   {
+> -	return !!(vcpu->arch.irq_pending) &&
+> -		vcpu->arch.mp_state.mp_state == KVM_MP_STATE_RUNNABLE;
+> +	return kvm_vcpu_has_pending_interrupts(vcpu) &&
+> +		(vcpu->arch.mp_state.mp_state == KVM_MP_STATE_RUNNABLE);
+>   }
+>   
+>   bool kvm_arch_vcpu_in_kernel(struct kvm_vcpu *vcpu)
+> 
+Reviewed-by: Bibo Mao <maobibo@loongson.cn>
 
