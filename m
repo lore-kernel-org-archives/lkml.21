@@ -1,55 +1,55 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
 	t=1797239275;
-	b=NZMg5G6u8L8qU7JQzTHzG85dEJhhikD01pKfemQB93Q37KQ8OcUL9Lw0FzZJoYvfE7w3
-	 e7EJdLHCtZ3CvG87kmZzxQK8mAlPPMDyhuMmfpFoopFilxFTXigQ+KxNyf3GBQoYdxkHK
-	 vtRRokOSaON8uI0Wb+yA26ZaLFjKc5LfsWTBkhiqU/SiaEjRYVbP/IgCXnBC1uqx0COIe
-	 WlO0zuYUO5hF8uIBcy1sH4RH3D3pt5jTdvXyiXUCYUUAFAHBIE8o4eR52KxI5W4RgiLEX
-	 Sv3LkI8sxTxVDPMo21ZRbLGazJFZHyAc2iU/4d25HjvFp8q/J2bNB6LPd14+M4eeObQ==
+	b=XaFI9CGJJwnkydhbxdtdRmJslvnumROxNymH+YoRSQuLUQW2PhxSeuRn3Ono8DKc1WNW
+	 8/OKeNVjc1mLe83gBLvBEJNPTwO7+IO7up6fuKifNWrabv+sEGa84luj05t27FdN9ASqr
+	 Bhj0Y2g3z5HYVDov/UwjQJukNal8WJSkKpAmAteAqXEBBZzIM9zzqBl6w0V1ob981dRZ0
+	 9bvZ+jYjSKUULEPZ8OBU11rcfhMxvaUUujy/rJPY4Q8gcypPFKH2PUXrpW0wH4QN/WhgV
+	 YI7oifs9cpV3adJkscHt45vMutHsK6hYvFRepCXbBUAjznKTmRCa5o68vnL+bvNKIZQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
 	a=rsa-sha256; c=relaxed/relaxed; t=1797239275;
 	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
 	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=w7+VkYPo1SRvzKZPMlfRJ/HDrpO29Ybv756EupmWEvM=;
-	b=QvGMGKmiR/325qDqkXMWKkCUXUww8kHwATxKo0XVUau+0z0pfyoLbP48gsuPPXEBdZRz
-	 k/kSWzxB4ddd50ElzwY6Ml4KiyYhgo8JU8qzuWzuBmdYzcEKJYeRIvs+k8mO/AzneldjM
-	 nY3DazFIuWUjn/5yvRmOFN//K/NL26WRSUSs3MJGdbTsumFVUEq2IyMlf2zxrjFycKGWC
-	 LeWM1BOmpXTvNqgfYvptLY/TE0nKWZtZV9P3CEfvA2LCwbltNEXGDAvXtZYWYNeGOfPYR
-	 Rs6eS31yyeVkXyRHuHpJkxUXdffYVsEmMOGknAT0wQ5eUkwLWTouHUfqtKWQU/i5eHA==
+	bh=fT+ik6os6vshrYwRypElw6sh/+s/Mv/7++5Zwm7INKQ=;
+	b=eyQJZcpSM4AuwDPJYyukLCFEV/J8sA5r9ISsSLucUX1gGRpflgClsv3JAefD4ljcrl4W
+	 6gdyz1m0jHGGDI1UXii9r3ZhadUq6SVr5+4/ZzhSnEpvfPthSLcoL9YqTGzSwB9NXLtLv
+	 m6EHpwJK6nINAFxkxFERiSmUwRTYyqGEXeY1T5uCFykHUkX+VuZROjWdfXePSQts9oSQz
+	 YmaPuGOYK/3KCYM1Iqrqlc2/iGfkXYStMYpgoJd9avs2VuYhjwAJn2W6ikkKuhGReWHma
+	 LzuwxT0g0u2uTEky1mxWi6PljnctLcCjdLTWhEBYR0MyXAfIP4CbcXnZRclgWJ8m7fA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=n2YllOhQ;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=M3Xqae+U;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D58CE606B588;
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DDEF8606B58E;
 	Mon, 14 Dec 2026 09:07:55 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=n2YllOhQ
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 11DCE1F01D5E;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=M3Xqae+U
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 1B2E01F01D63;
 	Mon, 14 Dec 2026 09:07:54 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
 	s=k20260515; t=1797239275;
-	bh=w7+VkYPo1SRvzKZPMlfRJ/HDrpO29Ybv756EupmWEvM=;
+	bh=fT+ik6os6vshrYwRypElw6sh/+s/Mv/7++5Zwm7INKQ=;
 	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=n2YllOhQCJaN1s1AddH8aFg2mMAuIqCxHVwT910g1sU1GGqgSuaoAvc/ixGQZK8y5
-	 /d688jzfCC9am95UhRP3TGDbfs0PbP60XYBvJBoTFS6mhpLXffBv0NdJpxJ+RcTPFu
-	 zAntOG0SKHPXXAWQvqBeXXNsQZ2xThffRviWb9C9t7quQSj/YU0jVAEHYyMKkbOnrW
-	 0fPZZT0efqNLZGE8pz6eF6gJdaifz6Vupw0pVoMWaKVpLA/0hdnrdGAMQosVpmOhJo
-	 PL4cRyc5L1L0v7o9hO3FyDIxtr6heP1NXSWZeLRM2w+vpqhIgBB234smm6Qy/yXbMw
-	 nAdeKiI3pnaLA==
+	b=M3Xqae+UhTs6gUahVi0E/QYb8FUaPlN2FC+9F+7Rt6DpvFX5dbHS0u/UFJfr3Qxo0
+	 Aead05CkzDRXgQj/Ag3R1VcT8Wj3MidqVABEYwQgElOgTGC9PscMO4jiyRu39QDBJT
+	 3I2nqmDxugtBVAeLQCn5rogY5f6nRJD4sVV7l1HQnLKy7MIJJDHq6z1pWrJhA2h4SG
+	 Yl+sX3OKXjfTvBLTUY3m74A8upRSqWYpnLLzfneTjXT8saTe2Ol8UNEe5JBXTNGK6f
+	 rOnWoaroRDNC0wfo4bc88OydqV/8BlwYMf8Tx1dx6xxVovJ8hkxTnFFvnxDSqEKfZG
+	 Yq5wvurCZKIoQ==
 Date: Mon, 14 Dec 2026 10:07:53 +0100
 From: Krzysztof Kozlowski <krzk@kernel.org>
 To: Hao Jiang <haojiang@stu.pku.edu.cn>
-Cc: Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>, linux-media@vger.kernel.org, 
-	Niklas =?utf-8?Q?S=C3=B6derlund?= <niklas.soderlund@ragnatech.se>, linux-renesas-soc@vger.kernel.org, linux-kernel@vger.kernel.org, 
-	Magnus Damm <magnus.damm@gmail.com>, Mauro Carvalho Chehab <mchehab@kernel.org>, 
-	Geert Uytterhoeven <geert+renesas@glider.be>
-Subject: Re: [PATCH] media: rcar-isp: free the core IRQ before removing the
- core
-Message-ID: <20261214-mysterious-arboreal-kangaroo-7a41d6@quoll>
-References: <20261211092006.2081917-1-haojiang@stu.pku.edu.cn>
+Cc: Niklas =?utf-8?Q?S=C3=B6derlund?= <niklas.soderlund@ragnatech.se>, 
+	Magnus Damm <magnus.damm@gmail.com>, Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>, 
+	linux-media@vger.kernel.org, linux-kernel@vger.kernel.org, linux-renesas-soc@vger.kernel.org, 
+	Geert Uytterhoeven <geert+renesas@glider.be>, Mauro Carvalho Chehab <mchehab@kernel.org>
+Subject: Re: [PATCH v2] media: rcar-isp: manage the RPP lifetime with devres
+Message-ID: <20261214-inquisitive-independent-manticore-f64712@quoll>
+References: <20261211173654.GD2981378@ragnatech.se>
+ <20261212100757.2779447-1-haojiang@stu.pku.edu.cn>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -61,72 +61,95 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset=utf-8
 Content-Disposition: inline
-In-Reply-To: <20261211092006.2081917-1-haojiang@stu.pku.edu.cn>
+In-Reply-To: <20261212100757.2779447-1-haojiang@stu.pku.edu.cn>
 
 
-On Fri, 11 Dec 2026 17:20:06 +0800, Hao Jiang wrote:
-> risp_remove() destroys the ISP core while its interrupt handler is
-> still registered.  risp_core_probe_resources() requests risp_core_irq() for
-> the "core" interrupt with devm_request_irq() and IRQF_SHARED
-> (core.c:801-806), so the action stays live until devres_release_all() runs
-> after risp_remove() returns.  The first thing risp_remove() does is call
-> risp_core_remove(), which frees struct rppx1 through rppx1_destroy()
-> (core.c:914, rppx1.c:144-148), while risp_core_irq() passes core->rpp to
-> rppx1_interrupt() without checking it (core.c:690).  The IRQ is neither
-> disabled nor synchronized in between, and the remove path shares no lock
-> with the hardirq handler, so a "core" interrupt delivered in that window
-> runs rppx1_interrupt() on the freed object.
+On Sat, 12 Dec 2026 18:07:57 +0800, Hao Jiang wrote:
+> risp_remove() destroys the ISP core while its interrupt handler is still
+> registered.  risp_core_probe_resources() requests risp_core_irq() for the
+> "core" interrupt with devm_request_irq() and IRQF_SHARED, so the action
+> stays live until devres_release_all() runs after risp_remove() returns.
+> risp_remove() first calls risp_core_remove(), which frees struct rppx1
+> through rppx1_destroy(), while risp_core_irq() passes core->rpp to
+> rppx1_interrupt() without checking it.  An interrupt delivered in that
+> window, from another device sharing the IRQ line or from the
+> CONFIG_DEBUG_SHIRQ call in free_irq(), runs rppx1_interrupt() on the
+> freed object.
 > 
-> The report below was reproduced on Linux 7.4-rc6 (292ac9b693fa) with the
-> unmodified rcar-isp module.  A KASAN report in rppx1_interrupt() is
-> included below.
-> 
-> Fix this by freeing the IRQ before risp_core_remove(), both in
-> risp_remove() and in the risp_probe() error_core path, and by using
-> platform_get_irq_byname(pdev, "core") to match the IRQ that probe
-> requested.  devm_free_irq() drops the action synchronously and removes the
-> devres entry, so once it returns the handler can no longer reach
-> core->rpp and devres_release_all() will not free the IRQ a second time.
-> The driver also supports devices without an ISP core (risp_probe() treats
-> -ENODEV from risp_core_probe() as valid, csisp.c:693-701); in that case
-> risp_core_probe_resources() returns before devm_request_irq() and no IRQ
-> exists, so risp_remove() frees the IRQ only when isp->core.base is set.
+> Manage the RPP lifetime with devres instead of freeing the devm IRQ by
+> hand: create core->rpp before requesting the IRQ, register rppx1_destroy()
+> and put_device() with devm_add_action_or_reset(), then request the IRQ
+> last.  Devres actions run in reverse order, so free_irq() runs before
+> rppx1_destroy() and the handler cannot reach the freed RPP.  The manual
+> rppx1_destroy()/put_device() calls in risp_core_remove() and in the probe
+> error paths are dropped; devm_add_action_or_reset() also releases them if
+> probe fails after they have been set up.  The -ENODEV paths for devices
+> without an ISP core return before any devres action or IRQ is registered.
 > 
 > Fixes: af1ffd628adf ("media: rcar-isp: Add Renesas R-Car Image Signal Processor driver")
 > Reported-by: Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>
 > Signed-off-by: Hao Jiang <haojiang@stu.pku.edu.cn>
 > ---
-> Tested in QEMU on Linux 7.4-rc6 (292ac9b693fa) with a fake R-Car ISP
-> platform device, CONFIG_KASAN=y and CONFIG_DEBUG_SHIRQ=y.  Without the
-> patch the KASAN report below reproduces in 3/3 runs on 7.4-rc6; the same
-> report also reproduces on current mainline (07aa4b02beee).  With the
-> patch applied it does not appear in 2/2 runs on 7.4-rc6.
-> A reproducer is available privately on request.
+> Changes in v2:
+> - Keep devm_request_irq() and manage the RPP lifetime with devres instead
+>   of calling devm_free_irq() manually: rppx1_create() now runs before the
+>   IRQ is requested and rppx1_destroy()/put_device() are registered with
+>   devm_add_action_or_reset(), so the IRQ action is released before the RPP.
+> - Drop the manual rppx1_destroy()/put_device() calls from
+>   risp_core_remove() and the probe error paths.
+> 
+> On the review questions:
+> - No interrupt was injected: the report is triggered on a plain rmmod by
+>   CONFIG_DEBUG_SHIRQ invoking the shared handler during free_irq().
+>   Because the IRQ is registered with IRQF_SHARED, masking the ISP hardware
+>   interrupt cannot stop another device on the shared line (or DEBUG_SHIRQ)
+>   from invoking risp_core_irq(), and disable_irq() would mask the line for
+>   other devices as well.
+> - The goal is not to remove devm_ for interrupts; the issue was mixing a
+>   devm-managed IRQ with manual teardown of core->rpp.  v2 keeps
+>   devm_request_irq() and moves the RPP cleanup into devres so the lifetime
+>   order is handled automatically.
+> 
+> Test notes:
+> - QEMU, Linux 7.4.0-rc6, CONFIG_KASAN=y and CONFIG_DEBUG_SHIRQ=y, with a
+>   fake R-Car ISP platform device and the unmodified rcar-isp driver.
+> - The report is reproduced by a plain rmmod: when free_irq() releases the
+>   IRQF_SHARED action, the IRQ core invokes the handler once more, after
+>   risp_core_remove() has freed core->rpp.  No interrupt is injected.
+> - Without the patch the report appears in 3 of 3 runs.  With this version
+>   no KASAN report and no warning appears in 2 of 2 runs; unbind completes
+>   and the module unloads normally.
+> - The probe error paths and the -ENODEV path for devices without an ISP
+>   core have been reviewed; those return before any devres action or IRQ is
+>   registered.
 > 
 > [   10.940934] BUG: KASAN: slab-use-after-free in rppx1_interrupt+0x1e/0xf0 [dct_rpp_x1]
 > [   10.940952] Read of size 8 at addr ffff88800c52a008 by task rmmod/91
+> [   10.940961] CPU: 0 UID: 0 PID: 91 Comm: rmmod Tainted: G           O        7.4.0-rc6 #2 PREEMPT(lazy)
 > [   10.940974] Call Trace:
 > [   10.940977]  <TASK>
 > [   10.941048]  rppx1_interrupt+0x1e/0xf0 [dct_rpp_x1]
 > [   10.941060]  risp_core_irq+0xf4/0x260 [rcar_isp]
 > [   10.941102]  free_irq+0x34b/0x4c0
+> [   10.941109]  release_nodes+0x55/0x90
 > [   10.941116]  devres_release_all+0xe7/0x130
 > [   10.941141]  device_release_driver_internal+0x255/0x2e0
-> [   10.941156]  __do_sys_delete_module+0x25e/0x3a0
-> ...
+> 
+> [   10.941240] Allocated by task 82:
+> [   10.941253]  __kmalloc_cache_noprof+0x235/0x5e0
+> [   10.941258]  rppx1_create+0x31/0x690 [dct_rpp_x1]
+> [   10.941269]  risp_core_probe+0x2d8/0x590 [rcar_isp]
+> [   10.941276]  risp_probe+0x4c4/0x590 [rcar_isp]
+> 
 > [   10.941362] Freed by task 91:
 > [   10.941378]  kfree+0x31f/0x500
 > [   10.941381]  risp_core_remove+0x93/0xc0 [rcar_isp]
 > [   10.941388]  risp_remove+0x32/0x70 [rcar_isp]
-> [   10.941395]  device_release_driver_internal+0x21b/0x2e0
-> [   10.941406]  __do_sys_delete_module+0x25e/0x3a0
-> [   10.941418] The buggy address belongs to the object at ffff88800c52a000
 > [   10.941418]  which belongs to the cache kmalloc-2k of size 2048
-> [   10.941421] The buggy address is located 8 bytes inside of
 > [   10.941421]  freed 2048-byte region [ffff88800c52a000, ffff88800c52a800)
 > 
->  drivers/media/platform/renesas/rcar-isp/csisp.c | 5 +++++
->  1 file changed, 5 insertions(+)
+>  drivers/media/platform/renesas/rcar-isp/core.c |   54 ++++++++++++++++--------
+>  1 file changed, 35 insertions(+), 19 deletions(-)
 > 
 
 You sent multiple independent patches, to multiple independent
