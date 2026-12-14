@@ -1,110 +1,64 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.210.172
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=95.215.58.102
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797224172;
-	b=1k5kT4DXpQY02bhKpETfWjc8VVx446hW+mo7oVXRfaDJr1j7IEzNINVrOgQ7ZbX/IZCR
-	 kkqq+mUcRF0uS+mrEptdEVcR1vTwY63E+8qypNBZ9vpR6BaAhwbUK5LIP+siErN/TfEaZ
-	 2ev4qXF4X0NjuozYHrum3YNvo6l0K5y/cuzwv5ZBs6w9Cfgu/Clt/ad+yRiBqHHyQO+mQ
-	 b496+Jw+2hzfxLb9Z6I/CV4w3ymfl9GSDZiZgbhHwOOkUEjpeOT/9C4PDBpI5pMc9Ba9d
-	 7nLFSp1+92t1QIxvC+/SiSGcZt5O0B8tYaPkTiWj/S2TNCVxlUGNt5xe6PsKakmYpPA==
+	t=1797224267;
+	b=NgieJtmu7AO0e/YJ+GvHrhwgUvLW4uflFpLf09Dkh3AIzxVF3gweUYRcLD/PvieKMoPw
+	 xX0TmZvMSp2TPPRV7kEPDQUK5iJI4UGNcFrKMb5EpagmN5KxMhsh0R8haVakm5g2TAIdB
+	 TUBFmbhvHkoxJ7sJ8H2DOllLrtHsYd2Q1LSL1JklR6t7H3xv0lSXt2e3RG16kDIOsYQz6
+	 pRA912t0XOJBJoro1xsvMDqWEgHXqH68Vc2f7XLW6xqq2UKKLtL4pQzaK+MZlahL2dgIv
+	 79AoIrvUgO3ypDDfyaxU25F3NOyidXll4eqbIsAgh9MMrljF6QC5BVVHf6wvg95p/bQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797224172;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Date:From:To:Cc:Subject:Message-ID:References:MIME-Version:
-	 Content-Type:Content-Disposition:Content-Transfer-Encoding:
-	 In-Reply-To;
-	bh=PazrnyAwyGavsPSSzx2j0EzNXjJEmpIVoB3W6/6WCIs=;
-	b=UIaesl/tMKA/gbsWfcxQJZwetMNGjazoZvXlIrbjeEXuYcc/xJOK79zAFGHwT2iXhQqT
-	 +wp7Roh8HJ2KkbpcFcgSr1zDw0lRXy+oOqDdLnZvmL+/CdqtsCo76okbvkCStUipWhSID
-	 oeuS94e9Bju9KCcE22rmkBySNVlvxCsdYhrA9ZEHEGna/t+TpfT5LaPoFRUVDZfxVCn55
-	 zSH7eZDxkFd2iioZebOeH1o9MCUaTfPC9pnLN8ugS6Ebhqfi7oAAVb7ZCJErxyPGdAy31
-	 m17fYzQhIyegZJBrzE0YC4sZTngqLGQx9cZlfYx4JRQ8VvsuBshzx58vSfsJIClDU1A==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797224267;
+	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
+	 X-Mizu-Trace-ID:X-Migadu-Flow:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=33zBTni1WwzuxPgDSyJso9bPK5Fk1O7/3weacTqbt30=;
+	b=32MfKmDvrku7GSuETSZriOlD/VcP9gBAJrNVK6e1dNM3ouTKm/LJ82M5GINKYayQEYMo
+	 rE5+CtOLA49yycGEyB2+xgrWgCN+brJSPpsOD/MOXHwx3zHoJMaV0c1jdKIIk3ROfqzJi
+	 yuJyFFm8yUyHqOr6+LW8rSV8XyVnbWQ+8bPEAB3FDe1A+CDWox7yIdYuZogr+sde8MpzV
+	 V0N5MGPr6CiVHZb2QQdAu9CDIoavrjYqA67QZExKo18JuNpwMBw5vka6VUvJmx63254iy
+	 vpC+4xNTTe0TmrEHgJNxp7mOvFG6sy0s0pNx8Vx7VtzNEc7mORWar7xHjiN9loi/1pA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linaro.org;
-	spf=pass smtp.mailfrom=linaro.org;
-	dkim=pass header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=x4h+tPoZ;
-	arc=none smtp.remote-ip=209.85.210.172
-Received: from mail-pf1-f172.google.com (mail-pf1-f172.google.com [209.85.210.172])
+	dmarc=pass header.from=wyuan.org;
+	spf=pass smtp.mailfrom=wyuan.org;
+	dkim=pass header.d=wyuan.org header.i=@wyuan.org header.a=rsa-sha256 header.s=key1 header.b=hfO7I+UL;
+	arc=none smtp.remote-ip=95.215.58.102
+Received: from mta1.migadu.com (out-102.mta1.migadu.com [95.215.58.102])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7954D606A31D
-	for <linux-kernel@vger.kernel.org>; Mon, 14 Dec 2026 04:56:11 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7954D606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linaro.org
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linaro.org
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C40B8606A31D
+	for <linux-kernel@vger.kernel.org>; Mon, 14 Dec 2026 04:57:45 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C40B8606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=wyuan.org
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=wyuan.org
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=x4h+tPoZ
-Received: by mail-pf1-f172.google.com with SMTP id d2e1a72fcca58-8d9a1df134eso1249454b3a.2
-        for <linux-kernel@vger.kernel.org>; Sun, 13 Dec 2026 20:56:11 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=linaro.org; s=google; t=1797224171; x=1797828971; darn=vger.kernel.org;
-        h=in-reply-to:content-transfer-encoding:content-disposition
-         :content-type:mime-version:references:message-id:subject:cc:to:from
-         :date:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=PazrnyAwyGavsPSSzx2j0EzNXjJEmpIVoB3W6/6WCIs=;
-        b=x4h+tPoZboARoowO1Ez2cG7PpRuuUSVfXxqx6ilJvPanpb8qNVs43h8Tr+V124KsNp
-         kkdgKjgZDn2jWbdl8TVs5f8TK7BlpQ+zLmwzxq0eKr/uAmeqhEdcMP13cmgT2b9Yp37R
-         uWesJwe73YpcZXAYVyxhKKX9LrYlxKTZcMeEj2OFN8N2lI4l7Rc7iVAiliCqb/8TAZ/p
-         RtyqT7VhOT9zSqLAFf94KbZQ5Wd6aobIrhXy9WE+8GvgqbJFsQKMehWb0xQiBowgCvrI
-         ZZ+VjR6qvvbbgM0/Oqdd4hl7pwfr4aVgz74lZIZGbbCUvXHwGO8QHA3hQj1tQi0+V9OY
-         PIcw==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797224171; x=1797828971;
-        h=in-reply-to:content-transfer-encoding:content-disposition
-         :content-type:mime-version:references:message-id:subject:cc:to:from
-         :date:x-gm-gg:x-gm-message-state:from:to:cc:subject:date:message-id
-         :reply-to:content-type;
-        bh=PazrnyAwyGavsPSSzx2j0EzNXjJEmpIVoB3W6/6WCIs=;
-        b=aCO6RN87jwRy1rwHQyAeqQ3x8HhCnrAJ6OS/L/ex61jiBB4WHklMcwCBrBVDNpUOnB
-         r6MnIhW3YEqlsCzQVQddmQB6mgLrZQsI44KZ896dMSokAfB6tLipmad250jJ4agg4ry4
-         7aVMLoRgsenna5IRfOYxadmbi4mOZrmRDlPVBLs8gOsardhVZoJZkUQwkQsw4em+wfm5
-         pLeFXtY5KAPoCiBfYxOBIAP3q0SGZ30+hM3qVxGMBpyPjsT7deNRAsEtywFJxotqld1o
-         PJRV9GMe4uA634+q7LIaNaWDrGln81uvEBrM4uheja+1qshY68ChzMdvOAYfthZpostk
-         zI6w==
-X-Forwarded-Encrypted: i=1; AL+hErHlo3Wonb+YIiUMeeW5O7WaLpl1fq0W7eMtf3sFhUZ+63biBf7tMfu1SCIxw5zXHevvHWtw86ECAIPkbkQ=@vger.kernel.org
-X-Gm-Message-State: AB4q+uEEhHuKCzbzqkuBgmBGM39SJstTFa20jlBBzWRzowlVMvurHcTP
-	GkJTJYF4HIzyqZMYAhcC3TMtGI3+HsTaNL96UemsaHQUvPoTf/yyBtK82NHjySzW6wA=
-X-Gm-Gg: AZFdTZfl+ecvaFKC3K5bOmavNTyayee0hwtCVct5tWG9NUcB8RJWpxhypUni9F/0xAR
-	slx9lPJY7LVX1s7nvZko/NkPX8PpG7HEgepsjB1n89gpLQ4W7nYe/GmaHOQzT49ZCQpu6V5/70l
-	lgArupm4+0WPK5ArfntHKLvdDx1w5NDdOrw0OX+jIhBZtH8iacwzCoEeYjGo+D/RtJuOFo4ztAn
-	/e8kh7nFlCK/63x8GviABu2D1OmmZoie7Pa10YIKO0rDPWVfUSJDeQu/v5tQIEDkw4y0/wvnxAK
-	7XQE987zeIaNvPZ7aRkcTw45yAIgVeJp+67s2+r/cKpM5nFUq1z4I3bzv+yiUL5I3OAgxhaIBe3
-	0YOOqLaUXC6QMMSZPrRp9okyMw9iZy2ScD1Wmle/MCWISZeNhjyPGeIORweaRyMbFp1O090qsYl
-	49uyVP3D07eoPY8NLtBVttUV2EUcon6g7Oc0wV3bztQcsTWvRks+eJQSpkxov2q37kzDxm5gn/0
-	SCc8hc/blXTzONxfUH/DDRDplauUP3jNu2n8HGrX2SbFa0gpK8NnfJ2kC9Ur5N1XD92bOzffTM5
-	nA29qqt+VQpqBlBkXe7Q4jHhg9e5uQ==
-X-Received: by 2002:a05:6a00:1802:b0:8e3:a91:c217 with SMTP id d2e1a72fcca58-8e983e33111mr3612346b3a.30.1797224170537;
-        Sun, 13 Dec 2026 20:56:10 -0800 (PST)
-Received: from localhost ([122.172.83.31])
-        by smtp.gmail.com with ESMTPSA id d2e1a72fcca58-8ea44c9e413sm2487974b3a.22.2026.12.13.20.56.09
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sun, 13 Dec 2026 20:56:09 -0800 (PST)
-Date: Mon, 14 Dec 2026 10:26:07 +0530
-From: Viresh Kumar <viresh.kumar@linaro.org>
-To: Miguel Ojeda <miguel.ojeda.sandonis@gmail.com>
-Cc: Andreas Hindborg <a.hindborg@kernel.org>,
-	Miguel Ojeda <ojeda@kernel.org>, Boqun Feng <boqun@kernel.org>,
-	Gary Guo <gary@garyguo.net>,
-	=?iso-8859-1?Q?Bj=F6rn?= Roy Baron <bjorn3_gh@protonmail.com>,
-	Benno Lossin <lossin@kernel.org>, Alice Ryhl <aliceryhl@google.com>,
-	Trevor Gross <tmgross@umich.edu>,
-	Danilo Krummrich <dakr@kernel.org>,
-	Daniel Almeida <daniel.almeida@collabora.com>,
-	Tamir Duberstein <tamird@kernel.org>,
-	Alexandre Courbot <acourbot@nvidia.com>,
-	Onur =?iso-8859-1?Q?=D6zkan?= <work@onurozkan.dev>,
-	Thomas Gleixner <tglx@kernel.org>,
-	Peter Zijlstra <peterz@infradead.org>,
-	Yury Norov <yury.norov@gmail.com>,
-	Dirk Behme <dirk.behme@de.bosch.com>,
-	Yury Norov <ynorov@nvidia.com>, linux-kernel@vger.kernel.org,
-	rust-for-linux@vger.kernel.org
-Subject: Re: [PATCH v4] rust: add a wrapper for the `num_possible_cpus` C
- function
-Message-ID: <ax9250MtCDKBY9ij@vireshk-B250M-D3H>
-References: <20261030-num-cpus-v4-1-6b59d5470da2@kernel.org>
- <CANiq72nY0jXfbQUH5d1jTTxMSmavwB=nkG4P+h6PLZZwFV7tSA@mail.gmail.com>
+	dkim=pass (2048-bit key, unprotected) header.d=wyuan.org header.i=@wyuan.org header.a=rsa-sha256 header.s=key1 header.b=hfO7I+UL
+X-Envelope-To: linux-kernel@vger.kernel.org
+DKIM-Signature: a=rsa-sha256; bh=fAAEyGPMY10Qs6Z4UDDs1Q1BOXW7GyV21XGuoammpBk=;
+ c=simple/simple; d=wyuan.org;
+ h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
+ t=1797224263; v=1; x=1797829063;
+ b=hfO7I+ULJq6YXtIez3SX0AgVUdP7uUWi0vcPYEmb0nEKodGIgsxKe2WS3KVUiBCUND9B+LaA
+ gkufA/XSYQgTqHiX+43pxyV2+ilGghC0MHtfSCelI9Pu2zayFO/lJrsswfgXFN1z9yPLQeLvv/5
+ ipzH6bUcUQUAykQp9eUv7fDt0cK+OHYXCLL/5rlZnZF7nAvp0n06+qA7EW+yz9WGy7oFdHYL6Fm
+ ake3a8eq378WrNimLH4YXpUzIDPtA+Hr7Z+y3P0cXj58veKcszwhebGV7K6YhvAmlWyndc1zGm2
+ 1n1z3vJcVro1t9CJcG89T5Qt8fdZKQD+Yd4qTgwCFoP3g==
+X-Envelope-To: linux-kernel@vger.kernel.org
+Received: by smtp.migadu.com with ESMTPS id 743551d9e13678bf;
+	Mon, 14 Dec 2026 04:57:43 +0000
+X-Mizu-Trace-ID: 743551d9e13678bf
+X-Migadu-Flow: FLOW_OUT
+Date: Mon, 14 Dec 2026 12:57:33 +0800
+From: Weijie Yuan <wy@wyuan.org>
+To: Chen-Yu Yeh <chenyou910331@gmail.com>
+Cc: alexs@kernel.org, corbet@lwn.net, dzm91@hust.edu.cn,
+	si.yanteng@linux.dev, linux-doc@vger.kernel.org,
+	linux-kernel@vger.kernel.org
+Subject: Re: [PATCH v2 00/13] docs/zh_TW: process: add translations of 13
+ documents
+Message-ID: <ax93PbuIcWfS9Y0C@wyuan.org>
+References: <20261123110637.172045-1-chenyou910331@gmail.com>
+ <axFX9FWlnpyuoXUd@wyuan.org>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -114,29 +68,71 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
+Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-Content-Transfer-Encoding: 8bit
-In-Reply-To: <CANiq72nY0jXfbQUH5d1jTTxMSmavwB=nkG4P+h6PLZZwFV7tSA@mail.gmail.com>
+In-Reply-To: <axFX9FWlnpyuoXUd@wyuan.org>
 
-On 11-12-26, 14:03, Miguel Ojeda wrote:
-> On Fri, Oct 30, 2026 at 5:08 PM Andreas Hindborg <a.hindborg@kernel.org> wrote:
-> >
-> > This function returns the maximum number of CPUs that can be online.
-> >
-> > Reviewed-by: Alice Ryhl <aliceryhl@google.com>
-> > Reviewed-by: Gary Guo <gary@garyguo.net>
-> > Assisted-by: LLM
-> > Signed-off-by: Andreas Hindborg <a.hindborg@kernel.org>
+On Thu, Dec 03, 2026 at 07:52:25PM +0800, Weijie Yuan wrote:
+> On Mon, Nov 23, 2026 at 07:06:23PM +0800, Chen-Yu Yeh wrote:
+> > I previously promised Jon that if no contributors stepped forward
+> > within two months, the maintainers would have to produce some results
+> > ourselves.
+> > 
+> > This series adds zh_TW translations for 13 process/ documents that had
+> > no Traditional Chinese version, and moves each one from the TODOList
+> > into the toctree of process/index.rst.
+> > 
+> > It is independent of the "resync translations with the English
+> > originals" series sent alongside it, and applies on its own.
+> > 
+> > Terminology follows the decisions in that series; whole-file
+> > terminology unification and the glossary.rst update will follow
+> > separately.
+> > 
+> > The series is based on the docs-next branch of
+> > https://github.com/kernel-zh/linux-zh_TW.
+> > 
+> > Changes in v2:
+> >  - Drop the seven labels that nothing refers to (Dongliang)
+> >  - handling-regressions.rst: display the zh_TW path in the :ref:s that
+> >    point at zh_TW labels, so the text matches where the link goes
+> >    (Weijie)
+> >  - maintainer-handbooks.rst: link to the zh_TW development-process.rst
+> >    instead of the English one
+> >  - Collect Weijie's Reviewed-by on 01, 03, 04 and 13
+> > 
+> > v1: https://lore.kernel.org/all/20261106113545.708896-1-chenyou910331@gmail.com/
+> > 
+> > Chen-Yu Yeh (13):
+> >   docs/zh_TW: process: add researcher-guidelines.rst translation
+> >   docs/zh_TW: process: add cve.rst translation
+> >   docs/zh_TW: process: add applying-patches.rst translation
+> >   docs/zh_TW: process: add maintainer-pgp-guide.rst translation
+> >   docs/zh_TW: process: add changes.rst translation
+> >   docs/zh_TW: process: add handling-regressions.rst translation
+> >   docs/zh_TW: process: add deprecated.rst translation
+> >   docs/zh_TW: process: add kernel-docs.rst translation
+> >   docs/zh_TW: process: add maintainer-handbooks.rst translation
+> >   docs/zh_TW: process: add contribution-maturity-model.rst translation
+> >   docs/zh_TW: process: add conclave.rst translation
+> >   docs/zh_TW: process: add threat-model.rst translation
+> >   docs/zh_TW: process: add maintainers.rst translation
 > 
-> Applied to `rust-next` -- thanks everyone!
+> To avoid excessive noise, I just leave my Review-by for the whole
+> series here,
 > 
-> Viresh: I am not sure if you wanted me to pick this up given the
-> Acked-by (normally you commit these, I believe), but I thought perhaps
-> it was due to this coming from a bigger series in earlier versions (?)
-> -- please let me know if you prefer that I drop it, thanks!
+> Reviewed-by: Weijie Yuan <wy@wyuan.org>
+> 
+> And a few comments (nitpicks) later in each patch.
+> 
+> By the way, I'm planning to combine this series with the previous one
+> [*] for Jon to bring into 7.4-final, so I will also manually add my
+> trailer.
 
-Thanks Miguel. Please take it via your tree.
+If nothing else happens, I will send the merged version of these two
+series to Jon by Wednesday at the latest, to avoid getting too close to
+the merge window.
 
--- 
-viresh
+> Thanks.
+> 
+> [*] https://lore.kernel.org/all/20261123110637.172045-1-chenyou910331@gmail.com/
