@@ -1,76 +1,78 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=198.175.65.21
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797246894;
-	b=IPX0pNR7sHyEtkp8TTpT59uDMyG5b4cMVkgMFcble+rqkcGyPeQC3SEcDYZXJ4dPvSCQ
-	 KeJ+g+sIuYVFNRg3P483UfaHOQk+Js9h6YXZ6j6RX3atTL40bDZzMbgUQ8K8nXZo/5iAO
-	 nb6Z5AKI3gsN2v2x+0+6gZX7KQoSERWy24gBOU1UhrzcCK93k2aXHfTNUhITs3x7Kc9J8
-	 4tCAhb7tzT85pf2cd7jvqcwUUl/yrUjlQTeh82p6s+OyO4wIUFz9G1jzWs92L6D2iAIX+
-	 Wd4+nSb7iws6IDzPBx4616c9gj1j1OT0I8+0twwJE0mJeWopzRnNBQlZCkUVQQ7Wqtg==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797246894;
-	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
-	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
-	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:From:To:Cc:
-	 In-Reply-To:References:Subject:Message-Id:Date:MIME-Version:
-	 Content-Type:Content-Transfer-Encoding:X-Mailer;
-	bh=NVEbASC7xG58vO7wnvz07sRPRGUiMjQPWNP5LqHFyuM=;
-	b=OFzl83C496M0nxE6K7TJhOnzwDvVhBCGD/1IvU55MaWK6gv4444oLZtVEgt7YLuq6Eu6
-	 gZspm4e4mRH4q/c4aEYtX/MJHsE1OtgwVvOUFU0YX4oZHVKIq+tyARJ4Sc2hiZbEPRu/W
-	 He7NHqc9m0FuRNqm7CiHpFASwzY7HaD+gwi2eYgWGEuNQDv4M24vV+QsLRRffVlPYmzkK
-	 wPfA94H3W+7MsHQxPLtOWWmp7AK0i7Wvy8gb5leEELSiDalc8kn7Zi5tSTqaJFengo8e4
-	 5K+I8QPKbpxU9+lF3IWZidHetXoKBPaC5rRApcN/z2rj+mqCU5oPL5R/2ycF0o6BTBw==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.intel.com;
-	spf=pass smtp.mailfrom=linux.intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=XqzzD546;
-	arc=none smtp.remote-ip=198.175.65.21
-Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.21])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1797246909;
+	b=Q68jWitNFD4bPkntYX9oYge9h8RC07tuugKVdClNqY+KPs3iH6nlU2ocOe6+hIOJ/ZU3
+	 5xlrM1thsDfwYGpRgu+THBh/Ti2mZ7fvSakwrLfW8j6rLu7ydrQ7bMI82ZpgLfBtUr8dQ
+	 lgQy8wrmsNlIRnHMbKBqkbkwui2E48ayiLYDlRERuX/8J0T7GrXHVdfvq5+IUgini7j9/
+	 4NmnIVQA0X/153I91ynmO+K58q2ugneoEuDY8A+5Rske88At/qTkpmbk4H6cDYLaAjeLb
+	 AnSszUS10wz4FymlievKzjbNapq+Tpz1nKf8lVyHwN5k6kJ4rFatyiRGWzj404SOpWA==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797246909;
+	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
+	 Content-Type:Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=X/kTLzslxVuTMBuc5uljmQsmDjRq+HZCOMYghLfIr60=;
+	b=Dtp+XZBvPV69PbBw5N0FvbA7vOMs71WNyl5C3U2HSseQieYjnoBJKU2+lKtb3Y+ckMST
+	 E6jdqH9Fg+3hQ8mE5K63FUuE0cqzUAOe7HNpHyBY066L8m4hp0RDR65NhjPQCgK7XU6Sy
+	 VvcpvwGGzuCaQkT5BgofAC+cbcO6SR9M9U1dB9XUuo0TjdZ0L1feihiww7wpJ/S2zrb7P
+	 kH95suDGxovBtmIg78CtS6bKBfXJmd7LLNf1eSS8z3MbhZBZUG4IPZDx2eUaE+Z8xF5rc
+	 YT24Hzy5jB3e7OhI4sp9zf0yiA0yhowweYPcxYdHNXG46ksQb/cXnuOJ+IXhc5aA6Cw==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=BCfuvDuo;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A28A6606A6A5;
-	Mon, 14 Dec 2026 11:14:53 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A28A6606A6A5
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.intel.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.intel.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 79083606A6AC;
+	Mon, 14 Dec 2026 11:15:09 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=XqzzD546
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1797246894; x=1828782894;
-  h=from:to:cc:in-reply-to:references:subject:message-id:
-   date:mime-version:content-transfer-encoding;
-  bh=NVEbASC7xG58vO7wnvz07sRPRGUiMjQPWNP5LqHFyuM=;
-  b=XqzzD546U0Tbjwql7SxWTNn3k36re2B/1rLwvjO365b8SnmWjZJw5qTU
-   M6ditNqaxz8xeWGkye0kjwWLxj945LOYKIPxruN2k+vL8il+gOmtav+79
-   TZa3ywstDqqcrj5zaoFrCBdLjVKJxWBPzqwjS1jto49khlX5tRyMHq3eI
-   F9xLGYaKPSFOwETvcZV7xpT8I0xYAheVtoEGYPtvpxjqgaNOWcgF3b/nq
-   VKBaIh5OLho2huABjsuqxo44StQVuDdEOZ2waDD+mSn2bSWn72/CHe933
-   LTKdwijsxvFU9CGU3Z6Uc+IlZGBsKR9j2s5LglXeyQCbnAdt9rfEcAsi8
-   w==;
-X-CSE-ConnectionGUID: sBkv6hU6Qe+69CMXz1lUbQ==
-X-CSE-MsgGUID: 36kHhUd8T4mjMtVmCulM4Q==
-X-IronPort-AV: E=McAfee;i="6800,10657,11995"; a="6381406"
-X-IronPort-AV: E=Sophos;i="6.29,100,1794902400"; 
-   d="scan'208";a="6381406"
-Received: from orviesa002.jf.intel.com ([10.64.159.142])
-  by orvoesa113.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 14 Dec 2026 03:14:53 -0800
-X-CSE-ConnectionGUID: nHSWronxRBy/eiNjcPyGKw==
-X-CSE-MsgGUID: VQgNPoHGSo6ZNB86afbybg==
-X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="6.29,100,1794902400"; 
-   d="scan'208";a="16629105"
-Received: from ijarvine-mobl1.ger.corp.intel.com (HELO localhost) ([10.245.245.177])
-  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 14 Dec 2026 03:14:50 -0800
-From: =?UTF-8?q?Ilpo=20J=C3=A4rvinen?= <ilpo.jarvinen@linux.intel.com>
-To: Hans de Goede <hansg@kernel.org>, David Melikidze <mezigore@gmail.com>
-Cc: Jelle van der Waa <jelle@vdwaa.nl>, Armin Wolf <W_Armin@gmx.de>, 
- platform-driver-x86@vger.kernel.org, linux-kernel@vger.kernel.org
-In-Reply-To: <20261212135513.55822-1-mezigore@gmail.com>
-References: <20261212135513.55822-1-mezigore@gmail.com>
-Subject: Re: [PATCH] platform/x86: acer-wmi-battery: Enable health mode on
- Predator PA08-I51
-Message-Id: <179724688567.10153.14911846902095085217.b4-ty@b4>
-Date: Mon, 14 Dec 2026 13:14:45 +0200
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=BCfuvDuo
+Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
+ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
+	t=1797246909;
+	b=HbKHwecO13Fg1HReEct5RXEklOCMCn44ar1JBXm6yOVT6JdhoBgizj1zzFguV6H9hKU9
+	 WI6W9UsW8Re0pKJf+Klo3uWz6pBUZ380WObHPnxT9s5gGO/ksGVX65Xq8O3zP4RWiZla3
+	 jDp2v9GUzgX91PuEsPnsTvpxfqfaR+1EGisNLDBWciWKyE6ZpCi7mT90Sn+49sXgEr3ms
+	 Cx/yl7uj/Arz+uk7C2NYqeelFKOuqHTzz96oeQomqwZ1eCuoE+m0ocDHaPRtdxJ3c2UO8
+	 BYtGL7xQU34JuWB6XZOh1wFjU0UWxETibc6zqUm1vp21qpVwXa/r+nj6sBIyBCDExRQ==
+ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
+	c=relaxed/relaxed; t=1797246909;
+	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
+	 Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=X/kTLzslxVuTMBuc5uljmQsmDjRq+HZCOMYghLfIr60=;
+	b=j0DbFm5woUEGvjQw6EnaCfEaKX14sv5R8Y2J/1G9EnlzSg1ub2xrH/jnCJLiFSmQjrwa
+	 D0YVbBXlFcR3wim6c1+BHeduymmQcjWVczEv3Ns1xoY657UgGPXp+zawIOMGh7DP/faPy
+	 bChCvfTc+Hkcw7ToXE2TwD3dM4QJ9+bLb0kIvMNUiHfz1qY7SBHhlB5AozarCCBdqWY50
+	 lyEAaLVZVNOAWXH9jtKjbKJjNya5GbGSyGxUH3eW7I8GJ+4xxxE7vTOqWZDfDQhfreQOY
+	 LgWZwevRR3tw8DUr3ZYbRHpmXWcxoBc/m0TCOj5ZpoSoIClVPl48Fqp5lMnNHUj/T/w==
+ARC-Authentication-Results: i=1; smtp.kernel.org; 
+	arc=none smtp.remote-ip=100.80.115.77
+Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	(No client certificate requested)
+	by smtp.kernel.org (Postfix) with ESMTPS id 535141F00936;
+	Mon, 14 Dec 2026 11:15:08 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797246909;
+	bh=X/kTLzslxVuTMBuc5uljmQsmDjRq+HZCOMYghLfIr60=;
+	h=From:Date:Subject:To:Cc:Reply-To;
+	b=BCfuvDuobZBKpbiVppiZeFanplslVou8FsA8el9OExDi1i+MWlAeYybj1utAj/r+7
+	 9uxCxhj43S3QnmYIUzgSR9TseTQiYV0sb2q+DyMXcvEH4FYPMSKcUzkGEn8vqFCjGh
+	 eO5RJ4q4rdiOrheasOs9TYfUWASrqRiLiF6CmZ5Ea59NEgsc2JTM9bhOU/QgLCHuWO
+	 BY5Y0yT9NS/Qu6L6dWJo0ZV8KCISY7BgUSt7YL6RZg56LLQVZEFW/wWxJEid6efJ4v
+	 9v+5bzLRrHBbp16EJhnsdFFkls12i4e0eALZ3cxHimv5f6DqRh5rCMISY78cAPnrCw
+	 45BFEdo3LkA2g==
+Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
+	by lkml.kernel.org (Postfix) with ESMTP id D443853B10;
+	Mon, 14 Dec 2026 11:15:07 +0000 (UTC)
+From: Xiubo Li via B4 Relay <devnull+xiubo.li.clyso.com@kernel.org>
+Date: Mon, 14 Dec 2026 12:15:00 +0100
+Subject: [PATCH] ceph: continue a retried netfs read from where it stopped
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -81,36 +83,231 @@ List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
+Message-Id: <20261214-ceph-netfs-retry-transferred-v1-1-d254a4a71bbc@clyso.com>
+X-B4-Tracking: v=1; b=H4sIAAAAAAAC/yXMQQ6CMBAF0KuQWTsJbYAGr2JcYPsrdVHJTDUQw
+ t2tunybt5NCEpTOzU6Cd9L0zBXm1JCfp3wHp1BNtrWDsaZjj2XmjBKVBUU2LjJljRBB4C60Yz8
+ 443o3Ui0WQUzrr79c/9bX7QFfvicdxwfTmUW+gAAAAA==
+X-Change-ID: 20261214-ceph-netfs-retry-transferred-4d0956717579
+To: Ilya Dryomov <idryomov@gmail.com>, Alex Markuze <amarkuze@redhat.com>, 
+ Viacheslav Dubeyko <slava@dubeyko.com>
+Cc: David Howells <dhowells@redhat.com>, ceph-devel@vger.kernel.org, 
+ netfs@lists.linux.dev, linux-kernel@vger.kernel.org, 
+ Xiubo Li <xiubo.li@clyso.com>
 X-Mailer: b4 0.15.2
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1797246906; l=8358;
+ i=xiubo.li@clyso.com; s=20260625; h=from:subject:message-id;
+ bh=zVQG2/6k5x++MThhPJVC/zwPXH1BUevz11U2mGU5AY4=;
+ b=umaAe8/lIHfYg55+/efOQcawwQHQnRe1LZsA7zOCKwCIeSrzpN2w2wU0X5AdEyeSORR1A8FgK
+ Toqf/tUf0doCdy4ULOf4jVY63LW+LMm+ayqTYmkd6AIDHbU9pYSW1qe
+X-Developer-Key: i=xiubo.li@clyso.com; a=ed25519;
+ pk=V3NGr0AgAopiUhaLY51ipBkLN5LlcLhjOEfLEq1RoZ8=
+X-Endpoint-Received: by B4 Relay for xiubo.li@clyso.com/20260625 with
+ auth_id=840
+X-Original-From: Xiubo Li <xiubo.li@clyso.com>
+Reply-To: xiubo.li@clyso.com
+Content-Transfer-Encoding: 7bit
 
-On Sat, 12 Dec 2026 13:55:13 +0000, David Melikidze wrote:
+From: Xiubo Li <xiubo.li@clyso.com>
 
-> The Acer Predator Atlas 8 handheld (PA08-I51) supports the battery
-> health mode. Add it to the DMI table so the charge limit can be set
-> without the force module parameter.
-> 
-> Tested on a PA08-I51 (BIOS V1.05) with the charger connected at 87%:
-> selecting Long_Life in charge_types stops charging (status "Not
-> charging", current 0 A); selecting Standard resumes charging at about
-> 3.35 A.
-> 
-> [...]
+When netfslib retries a read subrequest that made partial progress, it
+keeps ->start and ->len, sets up ->io_iter for the remaining part only,
+and expects the filesystem to read from ->start + ->transferred.  CephFS
+ignores ->transferred:
 
-Thank you for your contribution, it has been applied to my local
-review-ilpo-next branch. Note it will show up in the public
-platform-drivers-x86/review-ilpo-next branch only once I've pushed my
-local branch there, which might take a while.
+ - ceph_netfs_issue_read() asks the OSD for ->len bytes at ->start.  The
+   reply is larger than the iterator, so libceph drops it ("get_reply ...
+   data 65536 > preallocated 32768, skipping") and the read never
+   completes.
 
-FYI [if applicable to your patch], as per Linus' policy change, also
-fixes are mostly routed through for-next unless the fix is for a
-commit introduced in the most recent cycle or is clearly a regression
-fix.
+ - ceph_netfs_prepare_read() computes the object boundary from ->start,
+   so when netfslib merges several subrequests into one retry, the retry
+   can cross an object boundary.  The OSD request is then cut short at the
+   boundary and the rest of the range is cleared to zeros.
 
-The list of commits applied:
-[1/1] platform/x86: acer-wmi-battery: Enable health mode on Predator PA08-I51
-      commit: 39575ba6de87f7781a31c797f68e36f3a0cea0b0
+ - finish_netfs_read() sets ->transferred instead of adding to it, and
+   compares the result with ->len instead of what was left to read.
 
---
- i.
+The OSD path itself never asks for a retry, as it always sets
+NETFS_SREQ_CLEAR_TAIL.  But a read from the cache that fails is marked
+NETFS_SREQ_NEED_RETRY by netfslib and reissued to the server with
+->transferred kept, so a cache read that fails after partial progress
+reaches these paths.
+
+Use ->start + ->transferred and ->len - ->transferred throughout.
+An encrypted read can only continue on an fscrypt block boundary, so
+fail it if ->transferred is not block-aligned.
+
+Tested with a test-only module parameter in finish_netfs_read() that
+makes the first read of a readahead subrequest return half of its data
+without NETFS_SREQ_CLEAR_TAIL, so that netfslib retries the rest
+("short"), or that does so only for the last subrequest
+of a 4MiB object and makes the first subrequest of the next object
+retry without progress, so that netfslib merges both into one retry
+across the object boundary ("merge").  7.4.0-rc2 with ceph-client
+testing 27102e1331bc, vstart cluster with 3 OSDs, rsize=65536, files of
+16MiB+5, 64MiB and 64MiB+4097, 3 rounds (9 reads), each compared with
+the written data:
+
+  case          retries   without this patch    with this patch
+  short         3888      read hangs (*)        9/9 OK
+  merge         60        -                     9/9 OK
+  merge, no     60        -                     3/9 OK (**)
+   prepare_read
+   change
+  short, fsc    1296      -                     9/9 OK
+
+  (*)  16 OSD requests stuck, "data 65536 > preallocated 32768"
+  (**) 32KiB of zeros at the retried object boundaries (4MiB, 12MiB,
+       20MiB, ...) of the two files that are not a multiple of 4MiB
+
+Signed-off-by: Xiubo Li <xiubo.li@clyso.com>
+---
+CephFS ignores subreq->transferred when netfslib retries a read
+subrequest that made partial progress: the OSD read is reissued for the
+whole subrequest into an iterator that only covers the rest, libceph
+drops the reply and the read hangs.  The object boundary is also
+computed from the original start, so a merged retry can cross it and
+leave zeros behind.
+
+The OSD path never asks for such a retry by itself, so this was found
+and tested with a test-only injection (described in the commit
+message).  It can be reached for real when a cache read fails after
+partial progress and netfslib retries it from the server.
+
+The patch applies to vfs-7.5.netfs (David's bvecq series) as well.
+---
+ fs/ceph/addr.c | 43 ++++++++++++++++++++++++++++++-------------
+ 1 file changed, 30 insertions(+), 13 deletions(-)
+
+diff --git a/fs/ceph/addr.c b/fs/ceph/addr.c
+index 66aeb41d0a73..67e400134ccc 100644
+--- a/fs/ceph/addr.c
++++ b/fs/ceph/addr.c
+@@ -467,6 +467,8 @@ static void finish_netfs_read(struct ceph_osd_request *req)
+ 	struct ceph_osd_req_op *op = &req->r_ops[0];
+ 	int err = req->r_result;
+ 	bool sparse = (op->op == CEPH_OSD_OP_SPARSE_READ);
++	/* A retried subrequest has already got the data up to ->transferred */
++	size_t remain = subreq->len - subreq->transferred;
+ 
+ 	ceph_update_read_metrics(&fsc->mdsc->metric, req->r_start_latency,
+ 				 req->r_end_latency, op->extent.length, err);
+@@ -486,17 +488,18 @@ static void finish_netfs_read(struct ceph_osd_request *req)
+ 	if (err >= 0) {
+ 		if (sparse && err > 0)
+ 			err = ceph_sparse_ext_map_end(op);
+-		if (err < subreq->len &&
++		if (err < remain &&
+ 		    subreq->rreq->origin != NETFS_UNBUFFERED_READ &&
+ 		    subreq->rreq->origin != NETFS_DIO_READ)
+ 			__set_bit(NETFS_SREQ_CLEAR_TAIL, &subreq->flags);
+ 		if (IS_ENCRYPTED(inode) && err > 0) {
+ 			err = ceph_fscrypt_decrypt_extents(inode,
+-					osd_data->pages, subreq->start,
++					osd_data->pages,
++					subreq->start + subreq->transferred,
+ 					op->extent.sparse_ext,
+ 					op->extent.sparse_ext_cnt);
+-			if (err > subreq->len)
+-				err = subreq->len;
++			if (err > remain)
++				err = remain;
+ 		}
+ 		if (err > 0)
+ 			__set_bit(NETFS_SREQ_CLEAR_TAIL, &subreq->flags);
+@@ -515,7 +518,7 @@ static void finish_netfs_read(struct ceph_osd_request *req)
+ 						 false, err,
+ 						 req->r_start_latency,
+ 						 req->r_end_latency);
+-		subreq->transferred = err;
++		subreq->transferred += err;
+ 		err = 0;
+ 	}
+ 	subreq->error = err;
+@@ -536,6 +539,7 @@ static bool ceph_netfs_issue_op_inline(struct netfs_io_subrequest *subreq)
+ 	struct ceph_mds_client *mdsc = ceph_sb_to_mdsc(inode->i_sb);
+ 	ssize_t err = 0;
+ 	size_t len;
++	u64 pos;
+ 	int mode;
+ 
+ 	if (rreq->origin != NETFS_UNBUFFERED_READ &&
+@@ -543,7 +547,7 @@ static bool ceph_netfs_issue_op_inline(struct netfs_io_subrequest *subreq)
+ 		__set_bit(NETFS_SREQ_CLEAR_TAIL, &subreq->flags);
+ 	__clear_bit(NETFS_SREQ_COPY_TO_CACHE, &subreq->flags);
+ 
+-	if (subreq->start >= inode->i_size)
++	if (subreq->start + subreq->transferred >= inode->i_size)
+ 		goto out;
+ 
+ 	/* We need to fetch the inline data. */
+@@ -572,14 +576,16 @@ static bool ceph_netfs_issue_op_inline(struct netfs_io_subrequest *subreq)
+ 		return false;
+ 	}
+ 
+-	if (subreq->start >= iinfo->inline_len) {
++	pos = subreq->start + subreq->transferred;
++	if (pos >= iinfo->inline_len) {
+ 		ceph_mdsc_put_request(req);
+ 		err = -ENODATA;
+ 		goto out;
+ 	}
+ 
+-	len = min_t(size_t, iinfo->inline_len - subreq->start, subreq->len);
+-	err = copy_to_iter(iinfo->inline_data + subreq->start, len, &subreq->io_iter);
++	len = min_t(size_t, iinfo->inline_len - pos,
++		    subreq->len - subreq->transferred);
++	err = copy_to_iter(iinfo->inline_data + pos, len, &subreq->io_iter);
+ 	if (err == 0) {
+ 		err = -EFAULT;
+ 	} else {
+@@ -610,8 +616,13 @@ static int ceph_netfs_prepare_read(struct netfs_io_subrequest *subreq)
+ 	u64 objno, objoff;
+ 	u32 xlen;
+ 
+-	/* Truncate the extent at the end of the current block */
+-	ceph_calc_file_object_mapping(&ci->i_layout, subreq->start, subreq->len,
++	/*
++	 * Truncate the extent at the end of the current block.  A retry keeps
++	 * ->start and ->len and continues from ->start + ->transferred.
++	 */
++	ceph_calc_file_object_mapping(&ci->i_layout,
++				      subreq->start + subreq->transferred,
++				      subreq->len - subreq->transferred,
+ 				      &objno, &objoff, &xlen);
+ 	rreq->io_streams[0].sreq_max_len = umin(xlen, fsc->mount_options->rsize);
+ 	return 0;
+@@ -629,7 +640,8 @@ static void ceph_netfs_issue_read(struct netfs_io_subrequest *subreq)
+ 	int err = 0;
+ 	u64 len;
+ 	bool sparse = IS_ENCRYPTED(inode) || ceph_test_mount_opt(fsc, SPARSEREAD);
+-	u64 off = subreq->start;
++	/* A retry continues from where the previous attempt stopped. */
++	u64 off = subreq->start + subreq->transferred;
+ 	int extent_cnt;
+ 
+ 	if (ceph_inode_is_shutdown(inode)) {
+@@ -645,7 +657,12 @@ static void ceph_netfs_issue_read(struct netfs_io_subrequest *subreq)
+ 	// PAGE_SIZE and fscrypt blocks are at most PAGE_SIZE.  What needs to
+ 	// happen is for the fscrypt driving to be moved into netfslib and the
+ 	// data in the cache also to be stored encrypted.
+-	len = subreq->len;
++	len = subreq->len - subreq->transferred;
++	if (IS_ENCRYPTED(inode) &&
++	    WARN_ON_ONCE(!IS_ALIGNED(subreq->transferred, CEPH_FSCRYPT_BLOCK_SIZE))) {
++		err = -EIO;
++		goto out;
++	}
+ 	ceph_fscrypt_adjust_off_and_len(inode, &off, &len);
+ 
+ 	req = ceph_osdc_new_request(&fsc->client->osdc, &ci->i_layout, vino,
+
+---
+base-commit: 27102e1331bc102fb241ecd79091024b605a566d
+change-id: 20261214-ceph-netfs-retry-transferred-4d0956717579
+
+Best regards,
+--  
+Xiubo Li <xiubo.li@clyso.com>
+
 
