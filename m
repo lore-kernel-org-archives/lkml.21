@@ -1,55 +1,63 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797239286;
-	b=VSL+/41dGlRAE2DewH7xSsYnjZSORahgtP/4qHW/Whe03GrVgypLiOpHWeFvEPVkScKL
-	 h31PH29SisWtZu/hrEnCA5DNfLmtq0wB5/cHD2ksanju9M8phj7Hy5D8E0DDY8JWRYuSH
-	 1PzaN7eN/al4cLV0cfUD63QpwFVUmBnjhOwJBLlZYBUJ1dKhooNET1YOA71cYNshtPuQh
-	 LFxfJX6wNYzYQFOoRAeg72kiQ+4/1CRPHNgEpCQ/SfQuKXtB48gBz2u3AH9MDt/G9AlYY
-	 aMHavu9Dv/5JSwINQGe6jmqwbKyebbUdpvE5av17vl0PxMSsG79oVr+cu0a6Ry37Ymw==
+	t=1797239318;
+	b=2RFTFWwlXF1pNFvomhLkzrdsjwyO1PrDKO8TZq7FZ18xxI8fM6nUTv3p7y0OwmBkYIiH
+	 WoE/yI6cXVqMlB5IOSDjVxM7qumJ5xHIZ4TR/yi9Feyb+WP31hvWK3M5jh1ou5jcAgUN1
+	 kfFOrdS7iBsYh0eAvJp2lUlEGHKgu70LPQrQuT02tjAVt1mVVVVeAPGGZ5Nc48BHmCFyP
+	 MeiSOkAE8FD/WJNrWQ9Zlm8y47feLdmIPWZ6ndpmGqNHyvgtgH+4axr5g21EbTOxJotrD
+	 8Kj4Su3roLsd5BEDJfU3f+4AnG+ROE9YtSD1QqnzYBVwogJzpqivigHA3hyb94WdvdA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797239286;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797239318;
 	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=22NgxZ/ZPkZRBB6Kp+KkAi3CrycQml0wVEgV2NR9bVg=;
-	b=AQsEpgRrBII1F4QBRztMHsl93QIQCdY7Yxhf63xz6ne32B4yLy3eKebm/3ZRlTiu0EUr
-	 qYAPnbkKi7pVJoHuFEHqZ9xoWe/MGtsWzfpcs1ir8xRYzjeXEDfBR3qvLCaQZsO1fx8Vz
-	 B28fwUPC7qaeak2+Ye3m1eqvyutIPt8mA7N8exex5lbHMakFNLcZbcU7Dq3++8uClpADW
-	 axaqV7qwRuJC78luPmglAwQrg4XDo/8LoHaRf3zCNr1hy7Jiqn/kbOnhUr2VycZJg4eid
-	 mqdhj29eVT9L2wTxx41QmD8KdtwMPFXb172sE071QyjcjgFsvbgXDxjp9928mBGkDSg==
+	 References:MIME-Version:Content-Type:Content-Disposition:
+	 Content-Transfer-Encoding:In-Reply-To;
+	bh=ExgWu8L5sTtfv9OtPYmiY5tkBTJ/F9Cyp46i5jNuyoQ=;
+	b=ZD8/WzH09TXHbH9XRX62HvA70HDJp2jnao04jVUDw+HkPoo3aRfHmnDv+voWoaP9izbI
+	 JqwEG4gjHtzluum4jDMFi9mKByxVKnOPIR6GnMh3hX5jzdQgFWDCLRhBvLBU9nYIY/7K4
+	 8DP7D25EThv/x2OHbk+ntZOfHkWItuBgY8DLrRETVIHjCDboMsWlM4GepQJeJ1nBQtyhl
+	 RZ+upgiPOyjt4tiRRJXYM3B99E6O+b/3gIX8LqEubi9ksBYp50CQ3u+8mBc8EeYGr7kor
+	 1v3TejigDCA9byVpLrdOeanUixgsmSCeikCB8UNLN+KTGAZo7Jqil4hkyoXvpMNaR+g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="KLw/02XN";
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=CGyFIFXB;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3B27C6074A99;
-	Mon, 14 Dec 2026 09:08:06 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 36F3B60884FC
+	for <linux-kernel@vger.kernel.org>; Mon, 14 Dec 2026 09:08:37 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=KLw/02XN
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 704B71F01D68;
-	Mon, 14 Dec 2026 09:08:05 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=CGyFIFXB
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 80C741F01563;
+	Mon, 14 Dec 2026 09:08:33 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797239286;
-	bh=22NgxZ/ZPkZRBB6Kp+KkAi3CrycQml0wVEgV2NR9bVg=;
+	s=k20260515; t=1797239317;
+	bh=ExgWu8L5sTtfv9OtPYmiY5tkBTJ/F9Cyp46i5jNuyoQ=;
 	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=KLw/02XNwZ9IC5Y6hhmIIuVhlA02JEcK/VP4W3uzNA+0weWpQPcQo52QfhFjH+mHd
-	 hl2uiJOovXGoBJROCsqACU7vIqWCajeNzE3VtQJLCmtjqO6y7gYkkXjF+JwHgz+TN5
-	 +UMPzl4AkfsaWDdBPkdFOnbM4KN844KOwifoio//9GlzZ/49kM1QFDV+5fJNGkYQus
-	 hY4B5YO0dU8BIn2+NghLNCCm/UPvxV5a6EGnqkT/qqCE77yRolQ0BkDVuXvTxmFYIS
-	 dd/Apt02juY6Uj6Csp7RHcaS7vOrdnaFJBLeC1djqroDp8Di8hB8BSId55t3UTDgsS
-	 uieKDfvxSj6ag==
-Date: Mon, 14 Dec 2026 10:08:03 +0100
-From: Krzysztof Kozlowski <krzk@kernel.org>
-To: Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>
-Cc: linux-kernel@vger.kernel.org, andriy.shevchenko@linux.intel.com, 
-	stable@vger.kernel.org, jakub.turek@elsta.tech, soren.brinkmann@xilinx.com, 
-	kees+treewide@kernel.org, jirislaby@kernel.org, michal.simek@amd.com, 
-	linux-serial@vger.kernel.org, linux-arm-kernel@lists.infradead.org, gregkh@linuxfoundation.org
-Subject: Re: [PATCH] serial: xilinx_uartps: register clk notifier after port
- setup
-Message-ID: <20261214-bird-of-strange-imagination-0a7f2b@quoll>
-References: <20261211145343.1637616-1-yuanfuxie@stu.pku.edu.cn>
+	b=CGyFIFXBSJ4memNEf5DzV64lE4SoEfwqPqvCE2y/pxbDJm/mj1go+L7pRRWflj3IA
+	 34UbiYDjLcsYyuiJ7xGxWs0ENUknD/ex8mbZj+NcfT+HzMq5W001QbH9j6eRhOnNgt
+	 TVUFOZAO7eXYJ6hfhc9k8D943MaI3MWVtXYn5E4XUWsl0aNG5ZU0QtbmXiWfgBlGD3
+	 PYVLtzXyyXN2togQYnlCQj6JRQmsSxA9NB00LfZMESGZsNXGPN0TxGiR2BrAIFRxss
+	 Dv9meNMmpsPY7B8uXmwuyABMYWj4jNzzVYxLFpRZ23NyWiEhus8pyboTCfZ2uiBy/s
+	 Y9hZjzERV7OWw==
+Date: Mon, 14 Dec 2026 11:08:30 +0200
+From: Mike Rapoport <rppt@kernel.org>
+To: Mukesh Pilaniya <mpilaniy@redhat.com>
+Cc: Catalin Marinas <catalin.marinas@arm.com>,
+	Will Deacon <will@kernel.org>, Mark Rutland <mark.rutland@arm.com>,
+	Andrew Morton <akpm@linux-foundation.org>,
+	Baoquan He <baoquan.he@linux.dev>,
+	Pasha Tatashin <tatashin@kernel.org>,
+	Pratyush Yadav <pratyush@kernel.org>,
+	Nick Terrell <terrelln@fb.com>, David Sterba <dsterba@suse.com>,
+	linux-arm-kernel@lists.infradead.org, linux-kernel@vger.kernel.org,
+	kexec@lists.infradead.org
+Subject: Re: [PATCH 1/3] arm64: kexec_file: add EFI zboot image loader
+Message-ID: <ax-yDleLBTnNRTEJ@kernel.org>
+References: <20261209-zboot-loader-v1-0-a2965470b6f1@redhat.com>
+ <20261209-zboot-loader-v1-1-a2965470b6f1@redhat.com>
+ <axrcNEq3lshrMbOR@kernel.org>
+ <21d3e5f8-55c3-4c81-9df5-acfb5d21b239@redhat.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -61,101 +69,56 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset=utf-8
 Content-Disposition: inline
-In-Reply-To: <20261211145343.1637616-1-yuanfuxie@stu.pku.edu.cn>
+Content-Transfer-Encoding: 8bit
+In-Reply-To: <21d3e5f8-55c3-4c81-9df5-acfb5d21b239@redhat.com>
 
-
-On Fri, 11 Dec 2026 22:53:42 +0800, Yuanfu Xie wrote:
-> cdns_uart_probe() publishes the clock rate-change callback before the
-> port pointer it uses exists: clk_notifier_register() is called at
-> drivers/tty/serial/xilinx_uartps.c:1754, while
-> 	cdns_uart_data->port = port;
-> only happens at :1784 (master 07aa4b02beee).  The callback resolves the
-> driver data with to_cdns_uart(nb) and dereferences the port at once, so
-> a rate change on uartclk delivered in that window runs with
-> cdns_uart->port == NULL.
+On Mon, Dec 14, 2026 at 01:00:06PM +0530, Mukesh Pilaniya wrote:
+> Hi Mike,
+> Thanks for reviewing, please check inline comments.
 > 
-> cdns_uart_clk_notifier_cb() reads port->suspended before it handles the
-> event; that load faults as a NULL pointer dereference at offset 0x1c4
-> (offsetof(struct uart_port, suspended)) and kills the task running the
-> notifier chain.
+> On 10/12/26 10:37 pm, Mike Rapoport wrote:
+> > Hu Mukesh,
+> > 
+> >> diff --git a/kernel/Kconfig.kexec b/kernel/Kconfig.kexec
+> >> index b7e29e4d4ad0..5b08d6785ec4 100644
+> >> --- a/kernel/Kconfig.kexec
+> >> +++ b/kernel/Kconfig.kexec
+> >> @@ -111,6 +111,21 @@ config KEXEC_IMAGE_VERIFY_SIG
+> >>  config ARCH_SUPPORTS_KEXEC_BZIMAGE_VERIFY_SIG
+> >>  	bool
+> >>  
+> >> +config KEXEC_ZBOOT
+> >> +	bool "Enable loading EFI zboot images with kexec_file_load() (ARM)"
+> > 
+> > Does it have to be user visible option at all?
+> > 
+> > And if yes, can you move it so it won't be between two bzimage
+> > configurations.
 > 
-> Observed on a v7.4-rc6 test kernel with KASAN, with the driver bound to a
-> stub clock whose rate is changed in that window:
 > 
->  BUG: KASAN: null-ptr-deref in cdns_uart_clk_notifier_cb+0x97/0x760 [xilinx_uartps]
->  Read of size 1 at addr 00000000000001c4 by task repro/83
->  CPU: 1 UID: 0 PID: 83 Comm: repro Tainted: G           O        7.4.0-rc6 #2 PREEMPT(lazy)
->  Call Trace:
->   <TASK>
->   cdns_uart_clk_notifier_cb+0x97/0x760 [xilinx_uartps]
->   notifier_call_chain+0x5d/0x1e0
->   __clk_notify+0xe4/0x140
->   clk_propagate_rate_change+0xf9/0x110
->   clk_set_rate+0x48/0xa0
->   kthread+0x1dc/0x220
->   ret_from_fork+0x3ca/0x530
->   </TASK>
->  BUG: kernel NULL pointer dereference, address: 00000000000001c4
->  Oops: Oops: 0000 [#1] SMP KASAN NOPTI
-> 
-> Move the clk_notifier_register() call after uart_add_one_port() has
-> succeeded, so the callback cannot run before cdns_uart->port is set.
-> The registration only warns and continues on failure, so no later
-> failure path needs to unregister; the err_out_clk_notifier label and
-> its clk_notifier_unregister() are removed, and the two failure exits
-> that previously jumped there now go straight to err_out_clk_disable.
-> 
-> Fixes: c4b0510cc157 ("tty: xuartps: Dynamically adjust to input frequency changes")
-> Cc: stable@vger.kernel.org
-> Signed-off-by: Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>
-> ---
-> Tested in a QEMU guest on a v7.4-rc6 kernel with KASAN and lockdep
-> (CONFIG_COMMON_CLK=y), with the xilinx_uartps module built from the
-> unmodified source bound to a stub clock and platform device from a
-> test module; a kretprobe test module holds the probe thread after
-> clk_notifier_register() and the stub module's thread calls
-> clk_set_rate() on the stub clock inside that window: the NULL
-> dereference in cdns_uart_clk_notifier_cb() reproduced in 3/3 runs;
-> with this patch applied, no NULL dereference in 1/1 run (that run
-> still hits a separate bug introduced by the same commit, a division
-> by zero in cdns_uart_calc_baud_divs() with cdns_uart->baud == 0,
-> left for a separate fix).  checkpatch --strict: no errors or
-> warnings, one CHECK on the alignment of the moved block, left
-> unchanged.  The patch applies to master 07aa4b02beee.
-> 
-> A reproducer is available privately on request.
-> 
->  drivers/tty/serial/xilinx_uartps.c | 24 ++++++++++--------------
->  1 file changed, 10 insertions(+), 14 deletions(-)
-> 
+> Placement fixed in v2 — KEXEC_ZBOOT is now after the
+> KEXEC_BZIMAGE_VERIFY_SIG
+> pair (kernel/Kconfig.kexec:123), no longer between
+> ARCH_SUPPORTS_KEXEC_BZIMAGE_VERIFY_SIG and KEXEC_BZIMAGE_VERIFY_SIG.
 
-You sent multiple independent patches, to multiple independent
-subsystems. The amount of these patches clearly suggest this was
-AI generated and most likely not tested.
+Thanks!
+ 
+> On visibility: I kept it as a prompted bool default y to match
+> KEXEC_IMAGE_VERIFY_SIG/KEXEC_BZIMAGE_VERIFY_SIG and to allow opt-out
+> of the decompressor selects. If you prefer it hidden, I can make it a
+> hidden bool with default y and have arch select it — please let me know
+> your preference and I'll respin.
 
-More importantly, you sent all this work without properly organizing
-relevant patches into patchsets. This makes reviewing difficult
-and might cause multiple reviewers to address the same issue.
-Replying to the entire set is impossible and requires handling each
-patch independently, instead of applying or discarding the set.
-Maintainers also won't see the bigger picture of your work. Quite
-worrying.
+I don't mind it visible, the question was rather why user would want to
+enable/disable this option and how much expertise they'd need to decide?
+ 
+> Link to v2:
+> https://patch.msgid.link/20261209-zboot-loader-v1-0-a2965470b6f1@redhat.com
 
-Please read kernel documentation BEFORE posting more work. It will
-explain you how to identify subsystems, how to organize your work per
-subsystem (so a patchset grouping multiple patches with a short cover
-letter), how to document the issue discovery method and what was
-or was not tested.
+Heh, this loops back here :)
 
-It looks like you are doing the same approach as infamous last try from vulab.
-To remind: some maintainers marked everything from vulab as spam. Lesson to
-learn for you (my expectation was that you should NOT repeat known and obvious
-mistakes, but clearly doing any homework before posting thousands of emails is
-too much to ask).
+But I see it in my inbox, just haven't got to it yet.
 
-Best regards,
-Krzysztof
-
-
-
-
+-- 
+Sincerely yours,
+Mike.
