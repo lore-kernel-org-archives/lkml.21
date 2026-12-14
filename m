@@ -1,98 +1,97 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.45
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.48
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797280719;
-	b=1PDY0tvy+ibCGEDrvdBF/Mlnvbbq8qsItcj7OTmlBJTjEPF0XDe8X1JE7WFMk0qH7Yzw
-	 dNXteBekXRSzKOjhd7SZfjcNw63PzBJe0XgqWJbS/+kVVpxXXpS4tNz/g55us7fXH/sHH
-	 FCDClu0c2z70CPQunEjD5CIGRSB1ewr7pvOIlqyeIJRs+h1bTVByn8s2JuH8HlQs/j/qh
-	 wRSXHPDxYxRH01uzxJxiGQYgEr8butL1r5fKDu1O9BxpzIGR3xJW4l+IaDaql6qfcY/7b
-	 DQNjjeurltM8tPHl2b2ezqKL+jF0SFfnTKpP5Uv/QGnZs2vg6OyTkTPw+vj1D1tzgSg==
+	t=1797280729;
+	b=qomoKOaS1Ugsx6c4IQq9InpycwTllQv2fNUaOpIKYkHCD6C9vAylkQ/UfqLEnAjWk278
+	 QgtQfJJRl1op6dxQColdn0iRfoPRg3ImYncP+0fC0h64k/J6ChITo8pFQ8CWtfb0ECe/4
+	 +ApcoduuyNZSkhHeXIisBd1wQ/EVwcKOJ+z21A4N7ZhDpXCy7pyg91cfq7R/wNIdLtrCk
+	 TMgSwfxnLp4Br1NC+1h1riRHThl0mpzZUcArpYaJzJQC2CRg8BLgcLWsezDIz4OiRAqH0
+	 3lCoJcGWO1TrdjtfEeA7T3rZWtlUJNYQ64pLTW29VeuZQg5Vb8WO3Nj5bC3N+wKYZ9g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797280719;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797280729;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Date:From:To:Cc:Subject:Message-ID:References:MIME-Version:
-	 Content-Type:Content-Disposition:In-Reply-To;
-	bh=UW/njZVu46DIxKTwbHlvj2nfQ6I/QD2NkZMkikLuUVs=;
-	b=gfPQlGYGbk3jhqNLLYPHNSsPRn7SZsM4DNAG1N6boGBnuN1LHBzNbtJMqaf1TyfNZ2h3
-	 B4c5VGi+yX8SnHCDNM+BwgkqXj/iTS3ychJRHnvptTtr01Ug5b/oJWc8Z6jd8hEYGV9T1
-	 Id373bgs9CHurFg45dvmC07IVYjEwlzPBinr/evs6TUY/tuPrJTClBajCJvT6E3MpDKmu
-	 49HIRqvHcXh3XMTXeVa+96TEuk3DfYD1ECrBvM5RMr35G0OHwWFz9RjJD1edllIGpNiOn
-	 jA5V4K243xIR+a6ghumDcszct8lFkxhJ9I/SYv3uj7LW9UG5C9eau+0QHkkNL86Fhiw==
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
+	 MIME-Version:Content-Transfer-Encoding;
+	bh=uKKzoioia91b75MzRukFDLUAeXHIx3FeGbJ2vzoL4vw=;
+	b=knPzlR3R3NsKs8fY2qFEfG5eLyHeiGpomKSfsNHmb53VENru+jwTP11jwqwzqf2Yufuj
+	 bCiMduf0hXeez/d0IeDsqHyza9QTXlNR+TBW0IS/CFORQ5z2WcM61/zDb/Jle/jb4/jrq
+	 1T2FHObWLJl/Z/Mvy/QqDmPge4/0YLXyeqTrTTzHiYxaFQcVlua1mNXqy+LinAiUyUBUp
+	 ax/pqD8u2UqSsHkLjVT09u/mBAyVTXd48/1xAI/L7O3WCDQj9zrjHwPDDXnvZR8zjn1ZM
+	 P3cYEZ5PKl8d+LIuQCcv4OLXfwrVq1/7a19xAZ0gtZg0thwdrZORk0cDZ+7ReQ9xNCw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=baylibre.com;
-	spf=pass smtp.mailfrom=baylibre.com;
-	dkim=pass header.d=baylibre.com header.i=@baylibre.com header.a=rsa-sha256 header.s=google header.b=eP9hFpcD;
-	arc=none smtp.remote-ip=209.85.128.45
-Received: from mail-wm1-f45.google.com (mail-wm1-f45.google.com [209.85.128.45])
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b="pL+aR/W1";
+	arc=none smtp.remote-ip=209.85.128.48
+Received: from mail-wm1-f48.google.com (mail-wm1-f48.google.com [209.85.128.48])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 12DD0606A31F
-	for <linux-kernel@vger.kernel.org>; Mon, 14 Dec 2026 20:38:38 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 12DD0606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=baylibre.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=baylibre.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DACBD606A31D
+	for <linux-kernel@vger.kernel.org>; Mon, 14 Dec 2026 20:38:48 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org DACBD606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=baylibre.com header.i=@baylibre.com header.a=rsa-sha256 header.s=google header.b=eP9hFpcD
-Received: by mail-wm1-f45.google.com with SMTP id 5b1f17b1804b1-4bc1c346855so530095e9.1
-        for <linux-kernel@vger.kernel.org>; Mon, 14 Dec 2026 12:38:38 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=pL+aR/W1
+Received: by mail-wm1-f48.google.com with SMTP id 5b1f17b1804b1-4bc2532ec42so635435e9.1
+        for <linux-kernel@vger.kernel.org>; Mon, 14 Dec 2026 12:38:48 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=baylibre.com; s=google; t=1797280717; x=1797885517; darn=vger.kernel.org;
-        h=in-reply-to:content-disposition:content-type:mime-version
-         :references:message-id:subject:cc:to:from:date:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=UW/njZVu46DIxKTwbHlvj2nfQ6I/QD2NkZMkikLuUVs=;
-        b=eP9hFpcD31NcAlJSTorEVIvOOZslNLt3Koc08Vtuycld8yjp7ih1taKzjWa8oMNLH6
-         Aydpgd0YSEDAT9PUnmXYkbXHbhmJkA72bTpG6ULN5jwrm+YMEpknS0w5Wm9dIg0/a9b7
-         xVaVHG/ZvzcZj8iQyZaD7ANzePbkesW+jV8wEDAzmyVbvXPKekhN8d9cikkJiWmVC8Kz
-         gPRzGN0f1iFy0oogGVLs38Z+Xdip69p1h4BkEStMYlrtke3/wAnad2YbVf43VK6MdY1q
-         lOMOPBywoW4LtG1mIceY2bS10Z6UEwidf9/5Xay1FrqFAiipnyBRxBRJex8NRAhi/bCX
-         Ma5A==
+        d=gmail.com; s=20260707; t=1797280727; x=1797885527; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=uKKzoioia91b75MzRukFDLUAeXHIx3FeGbJ2vzoL4vw=;
+        b=pL+aR/W1yir5/IQXIWPLTKmYDkAqADuUTlWCmkDK2ZCYsKjiPLF6tQIvPuqjTjdO1j
+         7hifQ4kxfhB0pqxG7pON9BZo2WFQH/9WkN7kKwj2xopp8mgeNysrfRB/EihWRwrjyEbb
+         iMfuMWHmv7z/01Mprrlts+a9kc3ttNEImAD00W5I39pCVfveSm4RQFO93X8SKOnTbSrK
+         +V5sVbVV94tPjrAvluUe7E+1+iCWgNlfl6rRmc2E804/G9Gic8ZXiZU9Tj4qdQH1ypGH
+         5u1f5uBwknzWzhlNYIU/LikdOCV+v/6QYPVgMrHdpJFe0TUIjhKRShvpHgpDkub0Bg0z
+         lPow==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797280717; x=1797885517;
-        h=in-reply-to:content-disposition:content-type:mime-version
-         :references:message-id:subject:cc:to:from:date:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=UW/njZVu46DIxKTwbHlvj2nfQ6I/QD2NkZMkikLuUVs=;
-        b=wpM/0BEtbGqKd+rpAqNUohe2sV8fT8ZP8pqWLG3UtwCXbB5OOCPKrJPutCQIW4OXQ2
-         BlPBnMEuPtcQqriRis3+sqB/aw1Gd/NeKpitSn+V4pBoYhzKYFHaGjE45ESt/p1HKiAF
-         2BDqi5cnsxk0pfs8OIAtHvp6vCV4L6b2GtqEK+Qt/OnMVO0nKWCPDHXEXe/JbpH75yyH
-         6JEIhUo3OdJ7Q4iyECJdIdKgfroNvI9sBUFbGbiqWDdH0kaulLo+hgZ1DnPu57sT/4s8
-         KRmVw+R41sVmi7jyyOWOePqFI8GvKYDm+GGp82AaWUI5oW/Zl/dJk5o9t0Pj0lVJ8RpC
-         nBsg==
-X-Forwarded-Encrypted: i=1; AL+hErFX4K8e5Uus2omAC9w1RDPr9ByIyEE/rMj/mI9utKsU5/ROH4tDMUAbm+CEhldVddcxYZJ7gQeGxVQ2lbI=@vger.kernel.org
-X-Gm-Message-State: APuU4Z/oDAHDo5AvfEYVlf6hl0LSnE26RIVZrPfdgETHRRmD6WKCi9mK
-	t8a13Yn8xnvDesuPMwUVxHppVrTAnT1LKCJyRE/l4O9OztN2r7XJRSNZ/dBD92h/HpI=
-X-Gm-Gg: AZFdTZeyTdltxF5B2geXt1prlo/8Gq7zTrOz9IWbH8a3JW6PGgxyr+IM4bX8qHdhs9B
-	0TR3rkQvdUteUYbbrgmtBKR+y/g0SDCz9sqnyHKsQ87U8uK6XREWrfItjVCDAHiJj4mXMfINmhS
-	W0vTzPcWUV0t3iNtSIMXGfZwRikgRokKZmZRIvWwBpI2gkujbM+zPQET4ezHGy8QS1+tDttvFAd
-	m6QryEea4rPxvDLjAlzJc5+UHOXFpFmVVSx3bPndRcU5KPEY0LuVN5g50OTRlGgLslkdxTbHlB8
-	pPqPtbr/P22Hn7+WwWXFBDqDzlbWRhTtxQsW/lIDAJTTiHNWO6u7xllVo3+6DeFothrWWKXxDwo
-	MfIwPORLqTM3QxAtZQHRohKZynsh+ysfjbJx5uONPWyKEvnWS1qX17linhAn3Sb7ZgdY+O0rN/Y
-	w40VId4FxMqREFMe4CFnYYC8HEzmMo2Z1AML90nb7aV0jbm1Mv4P8D2ELQIzUBfwEZpshpFiALv
-	LR9xrkFCmYOnshpIxppEY/Q+8bsOTt+V4IFfQN0aGNtJ3oPpBxmAJ5mUHORlPOhJ3NY+Vrji+yE
-	3gjuJvwUUqaKlBgd0zTwFwSLJo33EpRr7RhOxT736LyRx3fmIQc0LtE=
-X-Received: by 2002:a05:600c:620a:b0:4bb:7757:fe6d with SMTP id 5b1f17b1804b1-4bc36878633mr129091945e9.11.1797280717468;
-        Mon, 14 Dec 2026 12:38:37 -0800 (PST)
-Received: from localhost ([2a02:8071:6e30:8500:1d24:d58d:2b65:c291])
-        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bc393c6576sm100244185e9.0.2026.12.14.12.38.34
+        d=1e100.net; s=20260707; t=1797280727; x=1797885527;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=uKKzoioia91b75MzRukFDLUAeXHIx3FeGbJ2vzoL4vw=;
+        b=uFsZW1dN5/oy47JMGd3kuhayNMXVPUOVUupvrzSwlcth0T3m+s2YHexAaCACHb03hK
+         SfSvdEze0OkZAKRaq9R2QZ380zAJZB5AA+YRChPSiJVxH63ygupGeoBtZxzB4WMdvS42
+         bUSA+5k20N+hdIZ/4h428ZFefwYdpnt5hPoC0TKsL9EJCh9ZdnRp9x/m7oNWEugBue2M
+         qJAD+ubE4i/+wL7Fm25Y/ZJwFx4DRAaGPvSpWoGe30H4Gnl7lK2ynLmfCwVYav4RB7v7
+         7G0Bj8cJ/TGDVNf+ditQGOg32Euz2rC0YUFfcK46sz7esy7Mtg15TUT8S0QgADn9WthD
+         wlgg==
+X-Forwarded-Encrypted: i=1; AL+hErG98bIPYFZaVndFz+/z2lUcv0tGrlUWt1iIL0L8lROL+vCxnKX+qw7UVZq4hXPsOfnjfvcsAnoZnSuAQ48=@vger.kernel.org
+X-Gm-Message-State: APuU4Z8363dDzi+KVkVInkCFD9LNhiGa5/IKU/VRlhDJORtP89ItfIpz
+	rqmb6QaPOZRwFAHVA0B8UV6+Irq8UMbq/HXo0T/++IR0c2gRyHWBJlJz
+X-Gm-Gg: AZFdTZeTKp3I0SEXn5PJ39mZGDFL7+KH2dV2DBatnf+eqtXSjLtiIQhnyS6Mc843INu
+	cVeLJG9jLuINjCGdbh3fdi05czRY2QlVGDo7RKdHr2TDbmlH22QQVZhPvUCffl9OXA1FfsBqPrs
+	Mkg1JNmVCvMEXzNZh+E3rHpmF9IDdvYCbgZVSKB21XzblB5RO+E/Pp1igrhuGkkUo4KLdC/aBHj
+	mI4VEEhnsuFCoqJLJQlQz39bBW7eO9PY3zf328nnj0VJkHtXajMTNX6FPYpNzLSpFc/SEQ1kRhL
+	6DD01P8nA4Pcj4ELQRY15tBzq/OODONvte1vGVwAQ9fctPKyY0njcbwrO9dse2tx7g5YQJkEOuq
+	ydPzx1UISRzUi1qpZxN9/Sv3ydQG7EdfHcL5vpwmH9CsloneZN38HxpQzMlFNEw29TGmaPnZ9Jo
+	JjiSh2qOJTl2ZBLioAmv5oxtL8MV4zm3iDDhO/ky2UcCNOtCLOCughYKdGQQ35JsF2H8cejzmMO
+	6a0RVfgReYqONOXiZ526n6nN6oae4MTCFUCV6rYiJh4/7UxnbXAGhtNRV2wjIE8r6SK7tBhYjQ/
+	j06dBXkcgRGCICOxKUJEb+QC6VhEgcnp+Sc=
+X-Received: by 2002:a05:600c:3b9c:b0:49f:e772:6ddf with SMTP id 5b1f17b1804b1-4bc368b2c7cmr154040075e9.32.1797280727079;
+        Mon, 14 Dec 2026 12:38:47 -0800 (PST)
+Received: from gmail.com ([2a00:1bb8:11c:be97:e717:f228:b901:d540])
+        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bd89790d6esm23552045e9.8.2026.12.14.12.38.45
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Mon, 14 Dec 2026 12:38:35 -0800 (PST)
-Date: Mon, 14 Dec 2026 21:38:32 +0100
-From: Uwe =?utf-8?Q?Kleine-K=C3=B6nig?= <u.kleine-koenig@baylibre.com>
-To: Luis Felipe =?utf-8?Q?Dom=C3=ADnguez?= Vega <ldominguezvega@gmail.com>
-Cc: Hans de Goede <hansg@kernel.org>, 
-	Ilpo =?utf-8?B?SsOkcnZpbmVu?= <ilpo.jarvinen@linux.intel.com>, Guenter Roeck <linux@roeck-us.net>, 
-	platform-driver-x86@vger.kernel.org, linux-hwmon@vger.kernel.org, Jonathan Corbet <corbet@lwn.net>, 
-	Shuah Khan <skhan@linuxfoundation.org>, Randy Dunlap <rdunlap@infradead.org>, linux-doc@vger.kernel.org, 
+        Mon, 14 Dec 2026 12:38:46 -0800 (PST)
+From: Stjepan Poljak <stjepan.poljak@gmail.com>
+To: "Michael S. Tsirkin" <mst@redhat.com>,
+	JiaJia <physicalmtea@gmail.com>
+Cc: Amit Shah <amit@kernel.org>,
+	Arnd Bergmann <arnd@arndb.de>,
+	Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
+	virtualization@lists.linux.dev,
 	linux-kernel@vger.kernel.org
-Subject: Re: [PATCH v4 2/2] hwmon: Add Bitland EC fan driver for Lenovo
- ThinkBook 16p Gen 2
-Message-ID: <ayBTBmvj9kaD476z@monoceros>
-References: <20261213145730.1770845-1-ldominguezvega@gmail.com>
- <cover.1797215076.git.ldominguezvega@gmail.com>
- <148ea82940cfbdbedb064eb32b60956c75c26bcb.1797215076.git.ldominguezvega@gmail.com>
+Subject: Re: [PATCH] virtio: console: fix use-after-free after failed restore
+Date: Mon, 14 Dec 2026 21:38:39 +0100
+Message-ID: <20261214203840.863456-1-stjepan.poljak@gmail.com>
+X-Mailer: git-send-email 2.53.0
+In-Reply-To: <20261209094722-mutt-send-email-mst@kernel.org>
+References: <20260416233753.134082-1-physicalmtea@gmail.com> <20261209094722-mutt-send-email-mst@kernel.org>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -102,54 +101,85 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: multipart/signed; micalg=pgp-sha512;
-	protocol="application/pgp-signature"; boundary="2mgnnbza62ay37vn"
-Content-Disposition: inline
-In-Reply-To: <148ea82940cfbdbedb064eb32b60956c75c26bcb.1797215076.git.ldominguezvega@gmail.com>
-
-
---2mgnnbza62ay37vn
-Content-Type: text/plain; protected-headers=v1; charset=iso-8859-1
-Content-Disposition: inline
 Content-Transfer-Encoding: quoted-printable
-Subject: Re: [PATCH v4 2/2] hwmon: Add Bitland EC fan driver for Lenovo
- ThinkBook 16p Gen 2
-MIME-Version: 1.0
 
-Hello,
-
-On Sun, Dec 13, 2026 at 11:25:21PM -0300, Luis Felipe Dom=EDnguez Vega wrot=
-e:
-> +#include <linux/array_size.h>
-> +#include <linux/auxiliary_bus.h>
-> +#include <linux/cleanup.h>
-> +#include <linux/device.h>
-> +#include <linux/err.h>
-> +#include <linux/errno.h>
-> +#include <linux/hwmon.h>
-> +#include <linux/minmax.h>
-> +#include <linux/mod_devicetable.h>
-
-auxiliary_device_id is already provided by <linux/auxiliary_bus.h> and
-<linux/mod_devicetable.h> adds several *_device_id more that result in
-unneeded build dependencies. So please drop <linux/mod_devicetable.h>.
-
-Best regards
-Uwe
-
---2mgnnbza62ay37vn
-Content-Type: application/pgp-signature; name="signature.asc"
-
------BEGIN PGP SIGNATURE-----
-
-iQEzBAABCgAdFiEEP4GsaTp6HlmJrf7Tj4D7WH0S/k4FAmsgU8UACgkQj4D7WH0S
-/k73VQgAlhoOpoOxIqythogyGI+KhmXRypkBHXvZQZcOb/sm0nKhiCZeNP3nkDou
-KhZrDp3mEs+95hlMgYLC2w8KQLlr+RvYzInZDBvCkzJD2FUUujLTQlJcJFlhlOVV
-QBBjr6asvojz3qhXTdbaN6PgLm6K2yU4Z2UchMUtCSskBWPsYztMo6Piabrn1Ffb
-0zN8dZTPbJTZCcjlbgriOM2LTsK/8/x8cHXF63QLALTcradTo3UBfRAJY0Y9eg63
-rbkUwOLPf/AL9td5H7YwLu0dXNqTAIa/RKfapzJ8qkCz0NR3xdDcGNP0MmCuvG81
-cMuPzrYDeLOEo48yvL2HotzAIckjWA==
-=ZCBN
------END PGP SIGNATURE-----
-
---2mgnnbza62ay37vn--
+On Tue, Dec 09, 2026 at 09:47:55AM -0500, Michael S. Tsirkin wrote:=0D
+> Seems way too intrusive. No simpler way to handle this?=0D
+=0D
+FWIW the same stale port->out_vq is reachable from a simpler trigger=0D
+than a failed restore, with no fault injection: unbind virtio_console=0D
+(or hot-unplug the device) while a port fd is held open, then splice()=0D
+to that fd. virtcons_remove() -> remove_vqs() frees the vqs; the open=0D
+fd keeps struct port alive through its kref, but port->out_vq is left=0D
+dangling, and port_fops_splice_write() dereferences it in=0D
+is_rproc_serial(port->out_vq->vdev).=0D
+=0D
+KASAN, v7.4-rc1, x86-64, CONFIG_REMOTEPROC=3Dy (without it=0D
+is_rproc_serial() short-circuits before the deref). The reproducer=0D
+opens a port, unbinds the driver with the fd held open, then splices=0D
+to it:=0D
+=0D
+  BUG: KASAN: slab-use-after-free in port_fops_splice_write+0x431/0x480=0D
+  Read of size 8 at addr ffff8880028c8220 by task repro/70=0D
+=0D
+  Call Trace:=0D
+   port_fops_splice_write+0x431/0x480=0D
+   do_splice+0x8b8/0x1e90=0D
+   __x64_sys_splice+0x146/0x200=0D
+   do_syscall_64+0xda/0x4b0=0D
+=0D
+  Allocated by task 1:=0D
+   __vring_new_virtqueue_split ... setup_vq ... init_vqs=0D
+   virtcons_probe=0D
+=0D
+  Freed by task 70:=0D
+   kfree ... vp_del_vqs ... remove_vqs=0D
+   virtcons_remove=0D
+   virtio_dev_remove=0D
+   device_release_driver_internal=0D
+   unbind_store=0D
+=0D
+remove_vqs() is the common teardown for both your restore path=0D
+(virtcons_freeze -> remove_vqs) and this unplug path (virtcons_remove=0D
+-> remove_vqs), so nulling the vq pointers there, as you do, covers=0D
+this case too.=0D
+=0D
+On "simpler": you have already made wait_port_writable() the gate, with=0D
+=0D
+	if (!port->guest_connected || !port->out_vq)=0D
+		return -ENODEV;=0D
+=0D
+and both the write and splice paths call it. The only reason=0D
+splice_write still needs its own=0D
+=0D
+	if (!port->portdev || !port->out_vq)=0D
+		return -ENODEV;=0D
+=0D
+is that it dereferences port->out_vq in is_rproc_serial() at the top of=0D
+the function, before it calls wait_port_writable(). Moving that=0D
+is_rproc_serial() check down to after wait_port_writable() -- where the=0D
+write path already sits -- makes the dedicated splice guard redundant,=0D
+and it can go.=0D
+=0D
+That is just the one guard, though. splice_write is the only caller=0D
+that touches a queue before calling wait_port_writable(); the read,=0D
+control and hvc-console paths don't go through it.=0D
+=0D
+Conversely, one part of the nulling earns its keep beyond guarding=0D
+reads: NULLing portdev->in_vqs/out_vqs also closes a latent=0D
+double-free. On a failed restore init_vqs() frees those arrays in its=0D
+error path, and a later unbind frees them again in remove_vqs();=0D
+today neither path clears the pointer, so the second kfree() is a=0D
+double-free.=0D
+=0D
+Having reviewed the whole patch in detail, my own view is that this=0D
+breadth is necessary rather than excessive: it is one fix against a=0D
+wide, staged teardown surface, not several changes bundled, so I would=0D
+not hold it up as too intrusive. Also, any attempt to simplify, like by=0D
+using a single flag, simply ended up being more complicated.=0D
+=0D
+I can post the full reproducer (a ~40-line program + initramfs) and=0D
+test whatever shape you settle on.=0D
+=0D
+Thanks,=0D
+Stjepan=0D
