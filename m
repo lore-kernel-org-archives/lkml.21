@@ -1,47 +1,72 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.197
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797285278;
-	b=4i4InwTcFaGQr2Zq2mLqPCmmEGGBqQ2ovCiXaNHa2py8HHZaQ0z8plHktXiKluhe4vuY
-	 OX8eZcGrX4d4Hr1nP6f/3OhwU3Pv6DwuA0e7rQoLTNz9bfqeiv5ohYVWsURdIrDF8Fy4l
-	 Du8Q7q7HFDOiEWLjGsEzMO2eEYBF2ivh2WTR3TBVdSJZy6GbS5gxLqDuPqFo6RV6yFjTb
-	 gjTrYSMmYXtsTmG7CQT6OucLqIycLgbsA8SxCaV+pKcfTuu0R4WJ5HomzHXI76tZNg2MJ
-	 DsdFabAlxTZXPjDYP21EGELHAo9OImUEkrzKyqpu3y3rdUAk7PK3fzamKe3Ay2yTLFA==
+	t=1797285291;
+	b=avrTsUX9VvY3OWhRNr2oMFekf6/tzizlw9zCLerE6WEo13XkLWlxgYmarQtbEe6zJ6pL
+	 uUK+08IkWSCoc1Qp5B/7ajXhZfxvhvSaVDtWvoaS6uEByPZVFCukkk6yJU2opAgt9eMG5
+	 nw3Vc0+lxvSzjn53TNAUqX5O8sp73Am88Ib3oGMLZUdO09SITi7pCDANzXnuaaCRW0pLa
+	 v1UbBhY4KPzF2Cc2UWn7oyOUvgt0V7viCU3jrW2Peh7MQtTLPXdqg866m2pzTKBkTQPmL
+	 y9UWp6UxLxbesU9AbPqm1XRNifQHldj33nfzKFgSnHKkDhQFkI8k7AeWyBHc5GRl26w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797285278;
-	h=Received:DKIM-Signature:Message-ID:Date:MIME-Version:User-Agent:
-	 Subject:To:Cc:References:From:Content-Language:Autocrypt:In-Reply-To:
-	 Content-Type:Content-Transfer-Encoding;
-	bh=rzT+4KmKkSxYu01pZ99f7mPnfYhERRY7UNPU4knFG5g=;
-	b=b/R8psG8vZBJvkw8VlGl2CCYnkM3D+x/dm+Pj6roo67Df+8/pvFM8/rH7Nq9v0TUztYy
-	 YAZyFYkR+/4NcpskjHBP3YceqABuDKqWowLYdT/uSbrt3dYDGcn1iKaKZYwfwTB/n2W7C
-	 fcN0YUKHkCh7/WLPioFqEfWfV8AzTTJfMwGa76ACyLUlAm10TzoJd/Rk2txIyQV5wSj96
-	 bj3DfpImMUSviP/D7abABVLU9tHUWr0/N54m24nsk6jLUFuyCULjFus5BBVcgBu/grRT1
-	 Z5Jxzv4iVciinUp4+/AdxxfeOJae50p6m9f0iZr7ypZcnZHBhvPHCCTFu6gN1VFKz+w==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797285291;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Received:Date:Mime-Version:
+	 X-Mailer:Message-ID:Subject:From:To:Cc:Content-Type;
+	bh=bQtdtRYOaCplSlCRbGIT8g7Y3BX/NrM7vlcNG0G2JLA=;
+	b=TMK0YKalcOW2F0xpeXTrggSzE60YEREJ8uuCgdmxVnH8k4Qfk2X5G7VpLDD6LnqiQfVL
+	 im+7qoJvxVV9DZWTCk8c8Ml7Cgz9RshgG1jjm5IUkrgUrNLgr502Q6ex+jHxW1qktI6v/
+	 23ijDRQGF2PujCw0aQFag8qLxQWKlEGvh2wv9TsQx7FvtEkbd+pKHgcETpKEKkBBer1yN
+	 ZLmClO+OTz/z+7fNFOECMA2AMtds3U8f1TzIZsLTOdpEf0330hKp9ROK+q4JFM6avxICl
+	 h619qD3Kxsadts1jFbmoYky7xiDZyi8ThWlHBK8FyTl5dRwJ2PORMbYWSA0YcNE1fzg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=DaBeJcmm;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=google.com;
+	spf=pass smtp.mailfrom=flex--irogers.bounces.google.com;
+	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=gres4yKO;
+	arc=none smtp.remote-ip=74.125.82.197
+Received: from mail-dy1-f197.google.com (mail-dy1-f197.google.com [74.125.82.197])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 42841606A31D;
-	Mon, 14 Dec 2026 21:54:38 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C2BBB606A324
+	for <linux-kernel@vger.kernel.org>; Mon, 14 Dec 2026 21:54:50 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C2BBB606A324
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=flex--irogers.bounces.google.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=DaBeJcmm
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id BDA061F00936;
-	Mon, 14 Dec 2026 21:54:31 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797285278;
-	bh=rzT+4KmKkSxYu01pZ99f7mPnfYhERRY7UNPU4knFG5g=;
-	h=Date:Subject:To:Cc:References:From:In-Reply-To;
-	b=DaBeJcmmVYDTzDmvQkzv4osgFbgSePY3nZVFukjoY/y1d5GQNXDj6BCNKvnnuMggD
-	 J9eR161v0c2W8u/XLMj3SmGAugUa/p+i228Wa6Qi+WlzzIIzYDvnraW9moonpjlEcC
-	 /Xkqh3XVUh1eJJuXfec+EysEtRPGGUwsLSiz5J9YarCMWFiCeZnTt0efnYsxVBCmZs
-	 eg4IGIWzfiKxyyZfRdKH8vbfNbygLkA/00DixioRsogruGEeBt31BvyV6DoF4119sF
-	 qFuITnj5OGBhYHnxdyy4wwI6XChRej8zRP4eBcXMznTANNEv2CREAm06hYFdCnqN/A
-	 UQorsAyq14EfQ==
-Message-ID: <5992ea98-c733-4b0f-86dc-9e5adaf60866@kernel.org>
-Date: Mon, 14 Dec 2026 22:54:28 +0100
+	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=gres4yKO
+Received: by mail-dy1-f197.google.com with SMTP id 5a478bee46e88-33c35f5ca6cso13497eec.1
+        for <linux-kernel@vger.kernel.org>; Mon, 14 Dec 2026 13:54:50 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=google.com; s=20260707; t=1797285290; x=1797890090; darn=vger.kernel.org;
+        h=content-type:cc:to:from:subject:message-id:mime-version:date:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=bQtdtRYOaCplSlCRbGIT8g7Y3BX/NrM7vlcNG0G2JLA=;
+        b=gres4yKOeMYG6pPVAbJkHVcvkJpvb29hXcacbgtBiEIAj4OZj7UWeMJ3wRyuUS2BEf
+         uQKkFdo0eLUTytntw+NgcCXUx063wJXuQtzPF31DY6Vp687bcoJDTq+M/1+p99PfHJDR
+         o3j8MssYDY/wsLChGpwPzn6hY/MPzKb8TAKILOhoqj/3psc/1g4tLJ0WawvejpNrueIY
+         s+yFSo13X/G0DKvZcpbu49ucCOeJz6CNqhzEhLoguAvWQczmG6lOuEjQqd9hqwczJZ1D
+         bcneBBAB7yeGqU/zPwa0rcKBIBfeA7vD0drJsvI8XzWi06Iohn5VFJx2GMNxZmDG8QPX
+         Q7Mg==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797285290; x=1797890090;
+        h=content-type:cc:to:from:subject:message-id:mime-version:date
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=bQtdtRYOaCplSlCRbGIT8g7Y3BX/NrM7vlcNG0G2JLA=;
+        b=uUqRxAvm6RSTQWr64DtRUzYneKr8N5Ee1kp3+49QZOUXoe7jC9j/Hjkt3VX7VyTpDl
+         n3qIoa0HjlTLfFfDO/UiCftPfkmAdxh0iddHZVKlGJkXUmLdueUxOk6fmQbcpEzjabPw
+         lbsvaz+fc5tpBXcqVn0wrRF6mBkBorOu1I0ug62jypzbF3dd/m7Kk3+ebHt2Jdpl/i14
+         UEsXg3BpwG6+r3ITOt9djIItBmzQtS3afbMRiuIarFDvweHpZrXEvrUrP19fd9xMoGQM
+         fpr9ncGaZt4uk2Av8zt287CPKH0VaGUzz+oEOfS9YpxuMNNsW5R3OSIOsHkxkNQdV9ea
+         D/rg==
+X-Forwarded-Encrypted: i=1; AL+hErEYoCbl1/i1On3ev2a8Rt2PjTGR1w9JWIBYNW4SHuz1sj1DfJIun2mKzb1Cna7SaOikso7tMAsAWBZp64c=@vger.kernel.org
+X-Gm-Message-State: AB4q+uHx7efmfehE+jrUQy/TpHJbNbPJen0xZ8b8fHpb+xmoJcBcb1MH
+	MjYFDGbrTU3YxIMCzZ4I6ncC+XJ7ckusJ7659+WcGBgapMyoG7gPaKn12QTq3QIqnFcttb73HhE
+	QWmEu4bxnRg==
+X-Received: from dybpn10.prod.google.com ([2002:a05:7301:438a:b0:369:fbca:f649])
+ (user=irogers job=prod-delivery.src-stubby-dispatcher) by 2002:a05:7300:a144:b0:386:e571:4bb4
+ with SMTP id 5a478bee46e88-38a40b2cc54mr45920eec.13.1797285289433; Mon, 14
+ Dec 2026 13:54:49 -0800 (PST)
+Date: Mon, 14 Dec 2026 13:54:42 -0800
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -50,306 +75,201 @@ List-Subscribe: <mailto:linux-kernel+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH] mm/gup: check write access in memfd_pin_folios()
-To: Ding Feng <dingf3ng@gmail.com>, Andrew Morton
- <akpm@linux-foundation.org>, Jason Gunthorpe <jgg@nvidia.com>
-Cc: Yiming Qian <yimingqian591@gmail.com>,
- Keenan Dong <keenanat2000@gmail.com>, John Hubbard <jhubbard@nvidia.com>,
- Peter Xu <peterx@redhat.com>, "Liam R . Howlett" <liam@infradead.org>,
- Vlastimil Babka <vbabka@kernel.org>, Mike Rapoport <rppt@kernel.org>,
- Michal Hocko <mhocko@suse.com>, Gerd Hoffmann <kraxel@redhat.com>,
- Vivek Kasireddy <vivek.kasireddy@intel.com>,
- Sumit Semwal <sumit.semwal@linaro.org>,
- =?UTF-8?Q?Christian_K=C3=B6nig?= <christian.koenig@amd.com>,
- Philipp Stanner <phasta@kernel.org>, Kevin Tian <kevin.tian@intel.com>,
- Joerg Roedel <joro@8bytes.org>, Will Deacon <will@kernel.org>,
- Robin Murphy <robin.murphy@arm.com>, linux-mm@kvack.org,
- iommu@lists.linux.dev, dri-devel@lists.freedesktop.org,
- linux-media@vger.kernel.org, linaro-mm-sig@lists.linaro.org,
- linux-kernel@vger.kernel.org
-References: <20261213005548.9685-1-dingf3ng@gmail.com>
-From: "David Hildenbrand (Arm)" <david@kernel.org>
-Content-Language: en-US
-Autocrypt: addr=david@kernel.org; keydata=
- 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
- qIws/H2t
-In-Reply-To: <20261213005548.9685-1-dingf3ng@gmail.com>
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 7bit
+Mime-Version: 1.0
+X-Mailer: git-send-email 2.56.1.987.g2ec0ab4260-goog
+Message-ID: <20261214215445.1896086-1-irogers@google.com>
+Subject: [PATCH v4 0/3] perf pmu: Add tool-provided NVMe PMU
+From: Ian Rogers <irogers@google.com>
+To: Peter Zijlstra <peterz@infradead.org>, Ingo Molnar <mingo@redhat.com>, 
+	Arnaldo Carvalho de Melo <acme@kernel.org>, Namhyung Kim <namhyung@kernel.org>, Jiri Olsa <jolsa@kernel.org>, 
+	Ian Rogers <irogers@google.com>
+Cc: Christoph Hellwig <hch@infradead.org>, Daniel Wagner <dwagner@suse.de>, Yuzhuo Jing <yuzhuo@google.com>, 
+	Adrian Hunter <adrian.hunter@intel.com>, James Clark <james.clark@linaro.org>, 
+	Tomas Glozar <tglozar@redhat.com>, Michael Jeanson <mjeanson@efficios.com>, 
+	Dmitrii Dolgov <9erthalion6@gmail.com>, Alexandre Chartre <alexandre.chartre@oracle.com>, 
+	Leo Yan <leo.yan@arm.com>, German Gomez <german.gomez@arm.com>, 
+	Anubhav Shelat <ashelat@redhat.com>, linux-perf-users@vger.kernel.org, 
+	linux-nvme@lists.infradead.org, linux-kernel@vger.kernel.org
+Content-Type: text/plain; charset="UTF-8"
 
-Hi,
+This series adds a tool-provided PMU for NVMe controllers using libnvme,
+following the same pattern as the existing tool, hwmon, and drm PMUs.
+Each discovered controller is exposed as an 'nvme_<ctrl>' PMU (with
+alias '<ctrl>', e.g. 'nvme_nvme0' and 'nvme0') providing events from
+standard NVMe log pages: SMART / Health Information, Endurance Group
+Information, Flexible Data Placement (FDP) Statistics, Error
+Information, and Zoned Namespaces (ZNS) Changed Zones.
 
-On 12/13/26 01:55, Ding Feng wrote:
-> memfd_pin_folios() pins the folios of a shmem or hugetlbfs file, but does not
-> know whether its caller is going to write to them. udmabuf does, and so does
-> iommufd for a writable IOMMU_IOAS_MAP_FILE. Neither of them checks that the
-> file is open for writing, and iommufd does not check the write seals.
+v3 received no further reviewer comments and appeared ready to merge
+aside from a few Sashiko review items and minor context drift in
+tools/perf/tests/Build; v4 rebases cleanly onto perf-tools-next and
+folds in those minor fixes.
 
-Do both of these interfaces allow for passing in a read-only file?
+Motivation / Use Cases
+======================
+While standalone tools such as nvme-cli can dump individual log pages on
+demand, exposing NVMe controller log metrics as a perf tool PMU allows
+storage metrics (host/media bytes written, write amplification and FDP
+efficiency, read/write command counts, controller busy time, error
+counters, and device temperature) to be sampled on a unified timeline
+alongside CPU hardware counters, kernel/block events, uncore counters,
+and hwmon/drm sensors in 'perf stat' (including interval mode '-I', CSV
+'-x', JSON '-j', and perf metric formulas), without custom wrapper
+scripts. Discovery and log-page probing are gated behind
+PERF_TOOL_PMU_TYPE_NVME_MASK so commands that do not request NVMe events
+incur zero overhead.
 
-> 
-> Add a flag, MEMFD_PIN_WRITE, for callers that write. With it, the rules of a
-> new shared writable mapping apply: the call fails with EACCES if the file is
-> not open for writing, and with EPERM if it is sealed against writing.
+Example Output
+==============
+Listing available NVMe events (unsupported log pages on the controller
+are marked deprecated and hidden from default 'perf list'):
 
-I don't quite like the WRITE indication, because it gives users the opportunity
-to mess up :)
+ $ perf list nvme
 
-Ideally we'd just not support read-only pinning ...
+ List of pre-defined events (to be used in -e or -M):
 
-> 
-> Raising i_mmap_writable during the call keeps F_SEAL_WRITE from being added
-> before the folios are pinned. After that, memfd_add_seals() sees the pins.
-> 
-> Both users now refuse a file that is open read-only. iommufd still accepts
-> one for a mapping that is only readable.
-> 
-> Yiming Qian and Keenan Dong reported this for iommufd and sent a fix there.
-> In that thread Jason Gunthorpe asked for the check to be in
-> memfd_pin_folios(), and David Hildenbrand suggested a flag for it.
+ nvme:
+   smart_crit_comp_time
+        [Critical composite temperature time. Unit: nvme_nvme0]
+   smart_ctrl_busy_time
+        [Controller busy time. Unit: nvme_nvme0]
+   smart_data_units_read
+        [Data units read (in 1000s of 512-byte units). Unit: nvme_nvme0]
+   smart_data_units_written
+        [Data units written (in 1000s of 512-byte units). Unit: nvme_nvme0]
+   smart_host_read_commands
+        [Host read commands. Unit: nvme_nvme0]
+   smart_host_write_commands
+        [Host write commands. Unit: nvme_nvme0]
+   smart_media_errors
+        [Media errors. Unit: nvme_nvme0]
+   smart_num_err_log_entries
+        [Number of error log entries. Unit: nvme_nvme0]
+   smart_power_cycles
+        [Power cycles. Unit: nvme_nvme0]
+   smart_power_on_hours
+        [Power on hours. Unit: nvme_nvme0]
+   smart_temperature
+        [Temperature. Unit: nvme_nvme0]
+   smart_unsafe_shutdowns
+        [Unsafe shutdowns. Unit: nvme_nvme0]
+   smart_warning_temp_time
+        [Warning temperature time. Unit: nvme_nvme0]
 
-Yes, that makes sense. But ideally read-only pinning just wouldn't exist. A man
-may dream ... :)
+ $ perf list --details nvme_nvme0/smart_temperature/
 
-> 
-> The udmabuf part was found with the AI coding assistant Claude. Claude was
-> also used to write the patch and this text.
-> 
-> Fixes: fbb0de795078 ("Add udmabuf misc device")
-> Fixes: f4986a72d6e4 ("iommufd: Add IOMMU_IOAS_MAP_FILE")
-> Reported-by: Yiming Qian <yimingqian591@gmail.com>
-> Closes: https://ratatoskr.run/linux-iommu/2026/06/17098367/t
-> Reported-by: Keenan Dong <keenanat2000@gmail.com>
-> Closes: https://ratatoskr.run/linux-iommu/2026/06/17098367/t
-> Suggested-by: Jason Gunthorpe <jgg@nvidia.com>
-> Suggested-by: David Hildenbrand <david@kernel.org>
-> Cc: stable@vger.kernel.org
-> Signed-off-by: Ding Feng <dingf3ng@gmail.com>
-> ---
-> Yiming, Keenan, are you still working on this? I did not find a v2. If you
-> have one, please ignore this patch.
-> 
-> Based on next-20261211. Tested in QEMU with the udmabuf and iommufd
-> selftests. The results are the same with and without the patch: udmabuf
-> passes tests 1 to 5 and then stops in the hugetlb test, and iommufd passes
-> 236 tests, including all that map a file, and fails 5 (area_auto_iova in
-> four variants and reserved_overflow).
-> 
-> I also have a test case for each of the two, which check that a read-only
-> file is refused with EACCES. Both pass with the patch. I can send them to the
-> maintainers privately. The check for write seals in iommufd is not tested.
-> 
-> The check runs when the folios are pinned. From reading the code, an
-> IOMMU_IOAS_MAP_FILE on an IOAS without a domain still succeeds for a
-> read-only file, and the error comes when a domain is attached. If you prefer
-> the error in the ioctl, iommufd needs a check of its own as well.
-> 
-> Kernels before v6.11 have no memfd_pin_folios(), so udmabuf needs a
-> different patch there.
-> 
->  drivers/dma-buf/udmabuf.c     |  3 ++-
->  drivers/iommu/iommufd/pages.c |  6 +++++-
+ List of pre-defined events (to be used in -e or -M):
 
-I assume memfd_luo_preserve_folios() doesn't need care (read-only)? Worth
-spelling that out.
+ nvme:
+   smart_temperature
+        [Temperature. Unit: nvme_nvme0]
+     nvme_nvme0/config=0x20001/
 
+Interval 'perf stat' output (captured with mocked libnvme SMART log
+responses on /dev/nvme0):
 
->  include/linux/mm.h            |  6 +++++-
->  mm/gup.c                      | 34 ++++++++++++++++++++++++++++++----
->  4 files changed, 42 insertions(+), 7 deletions(-)
-> 
-> diff --git a/drivers/dma-buf/udmabuf.c b/drivers/dma-buf/udmabuf.c
-> index 0189374..b77ad3c 100644
-> --- a/drivers/dma-buf/udmabuf.c
-> +++ b/drivers/dma-buf/udmabuf.c
-> @@ -320,7 +320,8 @@ static long udmabuf_pin_folios(struct udmabuf *ubuf, struct file *memfd,
->  
->  	pgcnt = size >> PAGE_SHIFT;
->  	end = start + (pgcnt << PAGE_SHIFT) - 1;
-> -	nr_folios = memfd_pin_folios(memfd, start, end, folios, pgcnt, &pgoff);
-> +	nr_folios = memfd_pin_folios(memfd, start, end, folios, pgcnt, &pgoff,
-> +				     MEMFD_PIN_WRITE);
->  	if (nr_folios <= 0)
->  		return nr_folios ? nr_folios : -EINVAL;
->  
-> diff --git a/drivers/iommu/iommufd/pages.c b/drivers/iommu/iommufd/pages.c
-> index 7187a3f..096fc54 100644
-> --- a/drivers/iommu/iommufd/pages.c
-> +++ b/drivers/iommu/iommufd/pages.c
-> @@ -836,6 +836,10 @@ static long pin_memfd_pages(struct pfn_reader_user *user, unsigned long start,
->  	struct page **upages = user->upages;
->  	unsigned long end = start + (npages << PAGE_SHIFT) - 1;
->  	long nfolios = user->ufolios_len / sizeof(*user->ufolios);
-> +	unsigned int pin_flags = 0;
-> +
-> +	if (user->gup_flags & FOLL_WRITE)
-> +		pin_flags |= MEMFD_PIN_WRITE;
->  
->  	/*
->  	 * todo: memfd_pin_folios should return the last pinned offset so
-> @@ -843,7 +847,7 @@ static long pin_memfd_pages(struct pfn_reader_user *user, unsigned long start,
->  	 * if upages == NULL.
->  	 */
->  	nfolios = memfd_pin_folios(user->file, start, end, user->ufolios,
-> -				   nfolios, &offset);
-> +				   nfolios, &offset, pin_flags);
->  	if (nfolios <= 0)
->  		return nfolios;
->  
-> diff --git a/include/linux/mm.h b/include/linux/mm.h
-> index f5c9519..b4323c8 100644
-> --- a/include/linux/mm.h
-> +++ b/include/linux/mm.h
-> @@ -3637,9 +3637,13 @@ long get_user_pages_unlocked(unsigned long start, unsigned long nr_pages,
->  		    struct page **pages, unsigned int gup_flags);
->  long pin_user_pages_unlocked(unsigned long start, unsigned long nr_pages,
->  		    struct page **pages, unsigned int gup_flags);
-> +
-> +/* memfd_pin_folios(): the folios will be written to through the pins */
+ $ perf stat -a -I 500 -e smart_temperature,smart_data_units_read,\
+   smart_data_units_written,smart_host_read_commands,\
+   smart_host_write_commands -- sleep 1
+ #           time             counts unit events
+      0.500432960                311 K    smart_temperature
+      0.500432960         36,864,000 B    smart_data_units_read
+      0.500432960         12,288,000 B    smart_data_units_written
+      0.500432960                900      smart_host_read_commands
+      0.500432960                270      smart_host_write_commands
+      1.001068028                311 K    smart_temperature
+      1.001068028         36,864,000 B    smart_data_units_read
+      1.001068028         12,288,000 B    smart_data_units_written
+      1.001068028                900      smart_host_read_commands
+      1.001068028                270      smart_host_write_commands
 
-s/will/may/ ?
+Changes in v4:
+- Rebase cleanly onto perf-tools-next (resolving context drift in
+  tools/perf/tests/Build).
+- Address Sashiko feedback on v3:
+  - Handle evsel__is_nvme() in evsel__enable*()/evsel__disable*() so
+    PERF_EVENT_IOC_ENABLE/DISABLE ioctls are not issued on /dev/nvmeX
+    fds, and avoid treating NVMe fds as perf_event_open group leaders or
+    setting PERF_FORMAT_GROUP on non-NVMe members in mixed groups.
+  - Preserve errno across all error paths in evsel__nvme_pmu_open() and
+    avoid setting threads->err_thread on controller-wide errors.
+  - Provide TEST_CASE_REASON("not compiled in") / TEST_SKIP stub test
+    cases when built without libnvme, and add unit test coverage for
+    open error handling, enable/disable, and mixed groups.
 
-But also, why do we have to specify that only this flag is for memfd_pin_folios?
+Changes in v3:
+https://lore.kernel.org/linux-perf-users/20261113191234.2509964-1-irogers@google.com/
+- Remove accidental internal tracking tags from commit messages
+  (Christoph Hellwig).
+- Document use cases and include actual 'perf list' and 'perf stat'
+  example output in the cover letter and Patch 2 commit message, and
+  document NVMe events in Documentation/perf-list.txt (Christoph
+  Hellwig, Namhyung Kim).
+- Rely on $(FEATURE_CHECK_LDFLAGS-libnvme) from pkg-config when building
+  test-libnvme.bin instead of hardcoding -lnvme, and add test-libnvme.bin
+  to FILES in tools/build/feature/Makefile.
+- Report smart_temperature in native Kelvins ('1K') to avoid unsigned
+  uint64_t underflow on sub-zero Celsius or 0 K readings; metrics can
+  convert Kelvin to Celsius.
+- Support advertised 'config=0x...' raw encodings, 'event=<name>', and
+  standard event qualifiers ('name=', 'metric-id=', 'cpu='), and guard
+  NULL term->config when formatting parse errors.
+- Check xyarray__new() allocation failure (-ENOMEM), propagate initial
+  log read errors (-EPERM / -EOPNOTSUPP) in evsel__nvme_pmu_open(), and
+  bound incremental open error unwind by start_cpu_map_idx.
+- Use an aligned union of NVMe log structures in nvme_pmu__read_val(),
+  use valid Endurance Group ID 1 (0 is reserved in NVMe) for Endurance
+  Group and FDP logs, fix Endurance Group data/media unit scaling to
+  billions of bytes ('1000000000B') per NVMe Base Spec, wire up
+  perf_pmus__find_by_type() for NVMe PMU types, and propagate
+  nvme_pmu__check_alias() errors in perf_pmu__check_alias().
+- Expand unit tests to cover alias PMUs, 'event=', 'config=0x...',
+  'name=' qualifiers, unit/scale checks, and invalid term rejection.
 
-> +#define MEMFD_PIN_WRITE		0x1
+Changes in v2:
+https://lore.kernel.org/linux-perf-users/20260609165726.786694-1-irogers@google.com/
+- Include test-libnvme.c in test-all.c and add libnvme to
+  FEATURE_PKG_CONFIG.
+- Use get_unaligned_le*() helpers when reading NVMe log fields.
+- Move baseline initial_values xyarray from tool-owned evsel->priv into
+  struct evsel's tool union (evsel->nvme.initial_values) and free it in
+  evsel__exit().
 
-We should probably have a dedicated __bitwise type for that. See fop_flags_t as
-an example.
+v1:
+https://lore.kernel.org/linux-perf-users/20260609070348.541964-1-irogers@google.com/
 
+Ian Rogers (3):
+  perf build: Add libnvme feature detection
+  perf pmu: Implement tool-provided NVMe PMU
+  perf tests: Add NVMe PMU event parsing test
 
-> +
->  long memfd_pin_folios(struct file *memfd, loff_t start, loff_t end,
->  		      struct folio **folios, unsigned int max_folios,
-> -		      pgoff_t *offset);
-> +		      pgoff_t *offset, unsigned int pin_flags);
->  bool file_is_memfd_compatible(struct file *file);
->  int folio_add_pins(struct folio *folio, unsigned int pins);
->  
-> diff --git a/mm/gup.c b/mm/gup.c
-> index ace9e68..2b73e8e 100644
-> --- a/mm/gup.c
-> +++ b/mm/gup.c
-> @@ -3606,6 +3606,7 @@ EXPORT_SYMBOL_GPL(file_is_memfd_compatible);
->   * @folios:     array that receives pointers to the folios pinned
->   * @max_folios: maximum number of entries in @folios
->   * @offset:     the offset into the first folio
-> + * @pin_flags:  MEMFD_PIN_WRITE if the folios will be written to, or 0
->   *
->   * Attempt to pin folios associated with a memfd in the contiguous range
->   * [start, end]. Given that a memfd is either backed by shmem or hugetlb,
-> @@ -3620,13 +3621,17 @@ EXPORT_SYMBOL_GPL(file_is_memfd_compatible);
->   * would be controlled by the userspace. This behavior is effectively the
->   * same as using FOLL_LONGTERM with other GUP APIs.
->   *
-> + * With MEMFD_PIN_WRITE, the rules of a new shared writable mapping apply:
-> + * @memfd must be open for writing (-EACCES) and must not be sealed against
-> + * writing (-EPERM).
-> + *
->   * Returns number of folios pinned, which could be less than @max_folios
->   * as it depends on the folio sizes that cover the range [start, end].
->   * If no folios were pinned, it returns -errno.
->   */
->  long memfd_pin_folios(struct file *memfd, loff_t start, loff_t end,
->  		      struct folio **folios, unsigned int max_folios,
-> -		      pgoff_t *offset)
-> +		      pgoff_t *offset, unsigned int pin_flags)
->  {
->  	unsigned int flags, nr_folios, nr_found;
->  	unsigned int i, pgshift = PAGE_SHIFT;
-> @@ -3648,6 +3653,23 @@ long memfd_pin_folios(struct file *memfd, loff_t start, loff_t end,
->  	if (end >= i_size_read(file_inode(memfd)))
->  		return -EINVAL;
->  
-> +	if (pin_flags & MEMFD_PIN_WRITE) {
-> +		int seals = memfd_get_seals(memfd);
-> +
-> +		if (!(memfd->f_mode & FMODE_WRITE))
-> +			return -EACCES;
-> +		if (seals > 0 && (seals & F_SEAL_FUTURE_WRITE))
-> +			return -EPERM;
-> +		/*
-> +		 * Fails if F_SEAL_WRITE is set, and keeps it from being added
-> +		 * until the folios are pinned. From then on memfd_add_seals()
-> +		 * sees the pins.
-> +		 */
-> +		ret = mapping_map_writable(memfd->f_mapping);
-> +		if (ret)
-> +			return ret;
-> +	}
-> +
-
-This function is getting ever longer and uglier :(
-
-Any chance we can move that into a helper?
-
->  	if (is_file_hugepages(memfd)) {
->  		h = hstate_file(memfd);
->  		pgshift = huge_page_shift(h);
-> @@ -3745,11 +3767,15 @@ long memfd_pin_folios(struct file *memfd, loff_t start, loff_t end,
->  		ret = check_and_migrate_movable_folios(nr_folios, folios);
->  	} while (ret == -EAGAIN);
->  
-> -	memalloc_pin_restore(flags);
-> -	return ret ? ret : nr_folios;
-> +	if (!ret)
-> +		ret = nr_folios;
-> +	goto out;
->  err:
-> -	memalloc_pin_restore(flags);
->  	unpin_folios(folios, nr_folios);
-> +out:
-> +	memalloc_pin_restore(flags);
-> +	if (pin_flags & MEMFD_PIN_WRITE)
-> +		mapping_unmap_writable(memfd->f_mapping);
->  
->  	return ret;
->  }
-
+ tools/build/Makefile.feature           |   5 +-
+ tools/build/feature/Makefile           |   4 +
+ tools/build/feature/test-all.c         |   5 +
+ tools/build/feature/test-libnvme.c     |  11 +
+ tools/perf/Documentation/perf-list.txt |  10 +-
+ tools/perf/Makefile.config             |  12 +
+ tools/perf/builtin-stat.c              |   6 +-
+ tools/perf/tests/Build                 |   1 +
+ tools/perf/tests/builtin-test.c        |   1 +
+ tools/perf/tests/nvme_pmu.c            | 444 ++++++++++++++++
+ tools/perf/tests/tests.h               |   1 +
+ tools/perf/util/Build                  |   1 +
+ tools/perf/util/evsel.c                |  34 +-
+ tools/perf/util/evsel.h                |   4 +
+ tools/perf/util/nvme_pmu.c             | 693 +++++++++++++++++++++++++
+ tools/perf/util/nvme_pmu.h             | 146 ++++++
+ tools/perf/util/parse-events.c         |  10 +-
+ tools/perf/util/pmu.c                  |  17 +
+ tools/perf/util/pmu.h                  |   8 +-
+ tools/perf/util/pmus.c                 |  24 +
+ tools/perf/util/pmus.h                 |   1 +
+ 21 files changed, 1423 insertions(+), 15 deletions(-)
+ create mode 100644 tools/build/feature/test-libnvme.c
+ create mode 100644 tools/perf/tests/nvme_pmu.c
+ create mode 100644 tools/perf/util/nvme_pmu.c
+ create mode 100644 tools/perf/util/nvme_pmu.h
 
 -- 
-Cheers,
+2.56.1.987.g2ec0ab4260-goog
 
-David
