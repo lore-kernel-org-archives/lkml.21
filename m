@@ -1,99 +1,83 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=fail smtp.remote-ip=209.85.208.52
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=fail;
-	t=1797231987;
-	b=K528oVyvd9Yh3RY7hkVz+eo7YIzch2m17piQwGHhnxOA2UvdOfpR2L0I4uKdU/YsVY5j
-	 O70hqljp0HhtNzRxXKyMvK1hzdwRXZZrfQBRYLDmyhIlb62vqxVIf9cTf1+NB7AFBfxky
-	 10dpM20HCmWyi0OwdkC3Zqtti6D0gdVC7a8uIQaQK5NpUXAnN+aZ5UNoF9YZdexdpnT/q
-	 CsfEWDFBV3iMVZbHCj36IkI1iQ6dSoG9kDQKh97GqGNaHxvyyry3NRzyyfYHYMmJfEeY7
-	 uq0KBG268IeY7XxWa86SXx/SF5X8JjO2k5bdquS1IQVTPtI98l2BIsYl9/DFu23hyFQ==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797231987;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
-	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
-	 Message-ID:Subject:To:Cc:Content-Type;
-	bh=RGgNyEPDDzEm1A1+k5C4KA196+LSGbIbY3rCgynnZKs=;
-	b=iEISbMvvhtRRo7uq/yaVLNKZ06U6eOAifok2IqwZEOxLE2MrNC33CkUCfoRwLx9jUAeW
-	 ZjSrBwilQj+te7EWD4A2Vh+IRFu0dgsU0UtdAhwNWhhq3z+ce2hXXtU683H+WWalDbGx4
-	 wvzvb2FculY14U4QL78T/VWZ4HL4/1aODzIVmMIZ4qihz+l2ApeeZO/N4w2RiKFBorn9g
-	 YoK+lVhnjT4aLhzCr8eXKHs1E4J5UFrvgB9WU2/O1Bqy9O0S8ox5kPQjEJ4IPDXXLFFuf
-	 LAFDHO9ezxKmxjeFd44sxMqs8RMPYOHwbcSy3SrYgx4Ea4waTHzifUGGb6FplWYTTeg==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=iuWkcIG8;
-	arc=fail smtp.remote-ip=209.85.208.52
-Received: from mail-ed1-f52.google.com (mail-ed1-f52.google.com [209.85.208.52])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=198.175.65.15
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1797232026;
+	b=QpUvrHwRd2SH42qP53FK/PNLb4MlyOLxZI8UBA+7jGJnhGPjA0DwrbXaDM9ipYx8P5eM
+	 hdnlR+ZNgk/rxnZMcqclHG48lTkS7Z8NjASeaDjaKYyHVGj9kOW9WKAn9teoYSl8kC4Ku
+	 sWxkyaBA8n5Oc4k169WIaSKBSYlD2ERCXwENP8qG5309rE4zLTrgupXyam4k1XdBeclr7
+	 25djYoi2sjfFhrt2IbE6aa7cQGSwteQPzU7lpMbbdyiUQJWhNVSIWu2S5WBAfbOQBnZHV
+	 ULAP/LdOpHUCF5nN/P/83jpG0mxo/R3LKy1zsJ9ygTYGqTicaS3eMzyOxCQ98SYqZzQ==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797232026;
+	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
+	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
+	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Received:Date:From:To:
+	 Cc:Subject:Message-ID:References:MIME-Version:Content-Type:
+	 Content-Disposition:In-Reply-To;
+	bh=rcXkcQEivX9zKxjbkCK+LjPPLtFbj12iJgZ5Go8gbCM=;
+	b=Ip9476ttNXnnxQJg/CHeWFQgE/WKqM+PASbM1g8fuNAPfEI83uNeo9hUCn2Hx0U52Am+
+	 iSfmBPCU6Wyl2LwZIA5STHy+bBJWTCZi8PfHtxQlY3RLQ1uxPkAKKGQkVjcDJRGEVzyRp
+	 syrHCbQriquNgZaOAJ9bmE9cZ6Z5p1PTEoE1ic88CjhhuzNi/9BMHKwzHGzBlQwltHL8q
+	 wOqlj4wJWXU0+LuNzQj/REcJvzQJ8Qm3XJHIz/u26n5mBgKQBOg+a7YgI7eH190ZiTvGj
+	 WiUJ2g903H3prQGCvezhhTnZasu9BTrrB5f3o9B63FcqIYsoBR8/+P6QWehmg5rNAsA==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=intel.com;
+	spf=pass smtp.mailfrom=intel.com;
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=R+rJgEIw;
+	arc=none smtp.remote-ip=198.175.65.15
+Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.15])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 71619606A331
-	for <linux-kernel@vger.kernel.org>; Mon, 14 Dec 2026 07:06:27 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 71619606A331
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E3F02606A327;
+	Mon, 14 Dec 2026 07:07:04 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E3F02606A327
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=iuWkcIG8
-Received: by mail-ed1-f52.google.com with SMTP id 4fb4d7f45d1cf-6c2a323e1f1so2433510a12.1
-        for <linux-kernel@vger.kernel.org>; Sun, 13 Dec 2026 23:06:27 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1797231986; cv=none;
-        d=google.com; s=arc-20260327;
-        b=Y4f3fmqpV4PW2QxRvouplyts3gn7xLErB+k0Igt6PgPvzTqAvfHGATLmRze+grwtjN
-         JB3Se5Rcs5eDTy/GFtQhQFgJm/r70IHEzNr6kd8hVMOGAAiR3HDLk31fOHRKSaOJvX0a
-         +Te4UmyRJ3K3L5K5iZhMXOa/zH+PVKht7+t4wSxDQYeIFhIGmIdISgqlGLxA4WEpcUcn
-         FLlgurrxzL+CnOAXie17aiOxX1cXjDyljrHI+rlw5Ff4sla5t2uUE1kmMd4h37Tc64kc
-         KG4zEX9ila+E4UGxBSuO+UxXqAAMh9uYJaTkZX2ym02ozC9MYPi2/2RzTN94vDBxZcht
-         jfXg==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=cc:to:subject:message-id:date:from:in-reply-to:references
-         :mime-version:dkim-signature;
-        bh=RGgNyEPDDzEm1A1+k5C4KA196+LSGbIbY3rCgynnZKs=;
-        fh=GL+WfgqyFLGINHjvYo9Z4ZHfT4vJsexi3ihFKgRtQqk=;
-        b=Vf0TCYNr/sEKGSH7llkDMwPrdCBPgqKBIU2JrQP36GYXtGU4ZIpCLPPc3FIeSyle9V
-         OFfhTspxoygkoBbiFFwJgsG7+R5nI+6/P5QkYxaPN3V3FAQX3fiEKyU8E33y4L4Elf1t
-         89qlxCj5jKR0yd+iWkCY/4QpH02Rcl5GalA3yKJCIJtnwZhQxGw4mDXmqNmTmHyaU5p4
-         PPCl5GWV8hInV7LBuz+rkXbWlLYIHlAx9DGrHGC42ZypPldRdffK7xdej5PzKdIZUbl2
-         vFiBPYvzKkFmqMkyLvlZU1BXQReDuzxoBBlZKQ3xsYjv+y2y9DQQ4UTL77WCVgGUkJQR
-         9PRw==;
-        darn=vger.kernel.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
+	dkim=pass (2048-bit key, unprotected) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=R+rJgEIw
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797231986; x=1797836786; darn=vger.kernel.org;
-        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
-         :references:mime-version:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=RGgNyEPDDzEm1A1+k5C4KA196+LSGbIbY3rCgynnZKs=;
-        b=iuWkcIG8sjAORZ1uM1MG4KGQctqTz2DRzKceq9iQKVvYc4ifgiYvkBoOYFqN+4tOJr
-         jW5F6aSeDNa4YH+kqC+/KIOW4C4iWYZEk23ugYaxhPr6ha1rfJkFr3pFr4V1OznUs7jw
-         k6ukw8jJmLjCvwMBLdbhWkRODIDI28uBA7/seZs2XtZN1/IPsoXFQVzXCUD+D1HbItu/
-         xcEU5zsQ4kl1XLis58xQm+/dEmuub5St5/+jXct3KRLIPCu1nR9YioV/uuHYnH4scZiy
-         u5Z/F0/pJDEWJzAk0CFkjZsS95eJF8Bi9+A218/5C+518n8XQxmxp3T5vDPfJTA5QNX9
-         jsUg==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797231986; x=1797836786;
-        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
-         :references:mime-version:x-gm-gg:x-gm-message-state:from:to:cc
-         :subject:date:message-id:reply-to:content-type;
-        bh=RGgNyEPDDzEm1A1+k5C4KA196+LSGbIbY3rCgynnZKs=;
-        b=IMP9x1vKdStbz0zRrZmQ/LrDTdJu8gRkUI6RxUcAK3Cigp9TMtoy3O4y26ezTPObwC
-         jPl6FMVcPoY2ATfpnCTrCOd5xRYNuDqXEzeidK8DakJvhcpzmo5BaSIv1jhQV6/5NeEx
-         1HC6KVbQb18lHP24BlqSdyGMkFppguIEnT9Sz1ddYAuldHpKbAEAxH+b8BpfZ6dka38b
-         UWKiMu7lKOZuEveXNMhn0EaaxNvAluVAgsJAiRxrf2k7QbNnc/GwcZrjkFfRLSW8xiff
-         1T6iB6R3EdE2lelfYDWmzOm/05JJ9LJNWCX95+6b9L1S+YD126X0ftnwBmYsb/0aZLzi
-         1bOQ==
-X-Forwarded-Encrypted: i=1; AL+hErHhrHb2eT1Yzjlck/ixY2vy/flR3eBm9kTK0PWCn5M2jHZW8Hw1TuPoILEjB4lmNWbq+8R1F5YKencTqjo=@vger.kernel.org
-X-Gm-Message-State: AB4q+uGY/nQCdceBdYi6Z1VJTsKwPWoFg2CptiC8FIQb48wCmQuqiRjb
-	gVGZgI+SqMrlafshMNJjjTgQzimjc5QBMvH+COv9adR4wcS1V+helSbE0oYWX/bekSSpYmQKcg+
-	MtbdkLAFURe63jXsYru+vH5ZThy77gPo=
-X-Gm-Gg: AZFdTZcs0XungtL2z1teUk8BB4syARR5kSgTzkQaQDE4hUmutRkjVwnrOna/CoOru0J
-	Z6y7GkpxjDizK1m2pRChUhahMsZwL86JaSHwBXiopy73uSGmD18H8DGqEGOKny48TSA0eb0+1bl
-	bNdWwmFtbPDqWlKi0jxO65NHmR756cgFDamINWDbDDLmo1OSFJKVpdY2rctuNd6AFSJdZfX1M/Y
-	QWYzneKD76/5EM+IzrMM69mhLWJlLclkMJcQoOPIdiZMQ9Yp5h8JRugXtOH31b9MHJ84XGVRDeH
-	yVJ6cF+BO8Lp4rOS0ti6kuDn5TkUhpdt8yeOGXbYsz00/QzkcELSipqYjQt7SFf+bhB5N65D+/r
-	DEN3jTqXGiQ020c3smSLZEWi34t8U9x0J01o7
-X-Received: by 2002:a05:6402:c714:20b0:6c4:faf0:111c with SMTP id
- 4fb4d7f45d1cf-6c4faf01372mr950832a12.25.1797231985573; Sun, 13 Dec 2026
- 23:06:25 -0800 (PST)
+  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
+  t=1797232025; x=1828768025;
+  h=date:from:to:cc:subject:message-id:references:
+   mime-version:in-reply-to;
+  bh=rcXkcQEivX9zKxjbkCK+LjPPLtFbj12iJgZ5Go8gbCM=;
+  b=R+rJgEIwH9VT/vdzgKM+y7VnMpUOIt4tBdKreY0mbTIe+OoA7fZko11p
+   CzRSx3pQuMLXxLnIuGPKWsogvLMdK0Hk5ujN5ApXJeHqzJMlM+eTlOS4h
+   wQp814GH84vsB9DiAhT4Vl2aZbsn6DwcCs8gCIZy3GnRHRgyHWKhgxojs
+   KU1SWsp99ab2/qLoGbu/vPpDKUgkBT3CCY+ZC4Y7hGcp0iR68MQj2w5gm
+   VTHWEvAD1WyzJYkIBw4SuKTit2p2xdF6zEmOt62OwlkKyENAnp9M9szTg
+   WihCfYIOrUxRBV7++n27+fme0iGAqXcEVsJT8Aj38YgEJVfDLKlwqWBO4
+   A==;
+X-CSE-ConnectionGUID: A8yqMFjOQjWvF1m13gvSvw==
+X-CSE-MsgGUID: Hs3FT77nRWeLGYmxbBMz8A==
+X-IronPort-AV: E=McAfee;i="6800,10657,11995"; a="6256830"
+X-IronPort-AV: E=Sophos;i="6.29,98,1794902400"; 
+   d="scan'208";a="6256830"
+Received: from fmviesa013.fm.intel.com ([10.60.135.153])
+  by orvoesa107.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 13 Dec 2026 23:07:04 -0800
+X-CSE-ConnectionGUID: hNsZRBr9S36pqp5Tseoa1g==
+X-CSE-MsgGUID: qgjGSJ7oTmOFfbbu55I1Aw==
+X-ExtLoop1: 1
+X-IronPort-AV: E=Sophos;i="6.29,98,1794902400"; 
+   d="scan'208";a="18530149"
+Received: from lkp-server01.sh.intel.com (HELO 3622045badba) ([10.239.97.150])
+  by fmviesa013.fm.intel.com with ESMTP; 13 Dec 2026 23:07:02 -0800
+Received: from kbuild by 3622045badba with local (Exim 4.98.2)
+	(envelope-from <lkp@intel.com>)
+	id 1xd09D-00000000GCV-1SkX;
+	Mon, 14 Dec 2026 07:06:59 +0000
+Date: Mon, 14 Dec 2026 15:06:35 +0800
+From: kernel test robot <lkp@intel.com>
+To: Kamal Dasu <kamal.dasu@broadcom.com>, linux-mmc@vger.kernel.org,
+	Ulf Hansson <ulfh@kernel.org>
+Cc: oe-kbuild-all@lists.linux.dev, Kamal Dasu <kamal.dasu@broadcom.com>,
+	Adrian Hunter <adrian.hunter@intel.com>,
+	Florian Fainelli <florian.fainelli@broadcom.com>,
+	Kees Cook <kees@kernel.org>, Tony Luck <tony.luck@intel.com>,
+	"Guilherme G . Piccoli" <gpiccoli@igalia.com>,
+	linux-kernel@vger.kernel.org
+Subject: Re: [PATCH v6 4/4] mmc: core: Add MMC pstore backend driver
+Message-ID: <20261214145602.QBgNgbvw-lkp@intel.com>
+References: <fd67a93e58b61e8e3129d5e7d743e7b471918290.1796941054.git.kamal.dasu@broadcom.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -103,25 +87,44 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <20261210-kbug-l033-v2-1-e3d4fa4c8310@gmail.com> <CAOJNxRL9ZmyHx9ABp7quWqVM9sPy5eTiL5vboohiVUzWhd0cNQ@mail.gmail.com>
-In-Reply-To: <CAOJNxRL9ZmyHx9ABp7quWqVM9sPy5eTiL5vboohiVUzWhd0cNQ@mail.gmail.com>
-From: Anh Nguyen Hoang <anhnh.4work@gmail.com>
-Date: Mon, 14 Dec 2026 14:06:13 +0700
-X-Gm-Features: Aa3M54o1e9-TE_jw24NgXK8A6SMf2iTsuKgzO-Fm3LLKwMQplGBBCCUJgkmtI2U
-Message-ID: <CABjBT5UymmOGD+d=3h3C2A6_MuRmornNvmTQQr30m3kAk_YKUQ@mail.gmail.com>
-Subject: Re: [PATCH v2] ceph: do not copy unset bytes into snapshot file handles
-To: Xiubo Li <xiubo.li@clyso.com>
-Cc: Ilya Dryomov <idryomov@gmail.com>, Alex Markuze <amarkuze@redhat.com>, 
-	Viacheslav Dubeyko <slava@dubeyko.com>, "Yan, Zheng" <zyan@redhat.com>, ceph-devel@vger.kernel.org, 
-	linux-kernel@vger.kernel.org, stable@vger.kernel.org
-Content-Type: text/plain; charset="UTF-8"
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <fd67a93e58b61e8e3129d5e7d743e7b471918290.1796941054.git.kamal.dasu@broadcom.com>
 
-On Mon, 14 Dec 2026 07:19:22 +0100, Xiubo Li wrote:
-> So what reaches user space is mostly a kernel pointer; it may be
-> worth saying so in the changelog.
+Hi Kamal,
 
-Thanks for testing. That should be in the changelog, and since the code
-wouldn't change, it can be added when applying. I'll send a v3 with
-that sentence and your tags only if you want one.
+kernel test robot noticed the following build errors:
 
-Anh
+[auto build test ERROR on linus/master]
+[also build test ERROR on v7.4-rc7 next-20261211]
+[If your patch is applied to the wrong git tree, kindly drop us a note.
+And when submitting patch, we suggest to use '--base' as documented in
+https://git-scm.com/docs/git-format-patch#_base_tree_information]
+
+url:    https://github.com/intel-lab-lkp/linux/commits/Kamal-Dasu/mmc-core-Add-panic-context-host-operations-for-pstore-backends/20261210-180454
+base:   linus/master
+patch link:    https://lore.kernel.org/r/fd67a93e58b61e8e3129d5e7d743e7b471918290.1796941054.git.kamal.dasu%40broadcom.com
+patch subject: [PATCH v6 4/4] mmc: core: Add MMC pstore backend driver
+config: sh-allyesconfig (https://download.01.org/0day-ci/archive/20261214/20261214145602.QBgNgbvw-lkp@intel.com/config)
+compiler: sh4-linux-gcc (GCC) 16.2.0
+reproduce (this is a W=1 build): (https://download.01.org/0day-ci/archive/20261214/20261214145602.QBgNgbvw-lkp@intel.com/reproduce)
+
+If you fix the issue in a separate patch/commit (i.e. not just a new version of
+the same patch/commit), kindly add following tags
+| Reported-by: kernel test robot <lkp@intel.com>
+| Closes: https://lore.kernel.org/oe-kbuild-all/20261214145602.QBgNgbvw-lkp@intel.com/
+
+All errors (new ones prefixed by >>):
+
+   sh4-linux-ld: drivers/media/i2c/tc358746.o: in function `tc358746_probe':
+   tc358746.c:(.text+0x1d2c): undefined reference to `devm_clk_hw_register'
+   sh4-linux-ld: tc358746.c:(.text+0x1d38): undefined reference to `devm_of_clk_add_hw_provider'
+   sh4-linux-ld: tc358746.c:(.text+0x1d3c): undefined reference to `of_clk_hw_simple_get'
+   sh4-linux-ld: drivers/mmc/core/mmcpstore.o: in function `mmcpstore_rw.constprop.0':
+>> mmcpstore.c:(.text+0xa94): undefined reference to `__moddi3'
+   sh4-linux-ld: drivers/mmc/core/mmcpstore.o: in function `mmcpstore_register.isra.0':
+>> mmcpstore.c:(.text+0x1038): undefined reference to `__umoddi3'
+
+-- 
+0-DAY CI Kernel Test Service
+https://github.com/intel/lkp-tests/wiki
