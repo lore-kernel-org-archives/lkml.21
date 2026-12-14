@@ -1,55 +1,87 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.222.172
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797279972;
-	b=mui/ISMNfcD6ept3K2djp3e+Yts4Uwa3egke6WY6QFBUReYK3BlgWN7tnc0owrrlhyCc
-	 uQoqK5hQNFMj+LEVxlC4Sbrrdkq+mVp2mjlhNjpB0txutDN/GmKVsQB7hD+qN3REB/Tg5
-	 R97l7MV05LS09W0cUVYUb+T16hj0L7Rfk+U72AZnQEOImi+OQpzk8BUgZC3aifa0+whrI
-	 ym9TzWJrVTMUhzBe8HNk14b4sFo4XN56A04JS6Hg0tlOgcBlopPeh2CkDouhr6XqSa9X4
-	 3WSQHVH85cwrJZuWZjE7Wl8i6K1Lp/XQaQUnhfg+w//Y97iT3u/+Nn3kjQv4Tt5e7rg==
+	t=1797280040;
+	b=IC+r4ardtOAPlDHV/+T+MyXohGKRs0Z4/IdOwZxH6Ujm0ih76coYhsLYxbcCfoUQZenR
+	 65P2avVEHMOtNFrsqYEMihNNnDtSp6Of1Ziq+59xMKvrW8bCRlc5lEml2Kxyzh22kwdZX
+	 aV+nbSrbdASa0o0haHYPX3wMl21mrYoTqigAwVIm6JdsDogbuR0yriL5NkAd4HjTGqWNc
+	 B4nqEuvNdMm/nRIodWs+cBW5sX0w4TfZiW82OC+WOJzya5rBriYPCGzVepJU/+FSa2KZF
+	 DrCNTnEPFYY6pEvq477YfAYVRKsgUC5Pq+sWJ/656RrRtcTWXCayfKSj23rAYvjmh/Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797279972;
-	h=Received:DKIM-Signature:Received:X-Forwarded-Encrypted:
-	 X-Gm-Message-State:X-Received:MIME-Version:References:In-Reply-To:
-	 From:Date:X-Gmail-Original-Message-ID:X-Gm-Features:Message-ID:
-	 Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
-	bh=C/Fk4aofYd1O4y9O0QbkMfo6RxoU08DSi6bDwsfhWRM=;
-	b=FTt+Wj6B/sOksiv/0p3bwW8bcM8oSwSFbTfpGhrHbTVueygdX/f+8qF/LIvkXXdfvp8j
-	 AKekVHrJ7HfRwCGGMW2NxJ3+OgPEdsgM41bhp66WkD8IKYgFNxUg64ay3eNFF7j5CfW9x
-	 iaevea9TQlLqUD1UdTTQGAznXZlh3YY4oIYxw9TwnpFhzcALZ2nhdLwEstDq5uUXG/Q0V
-	 h7kfiPokC0aDS0wBHoIfOqy8RSOjyyZMNu6a9PFV+2aEY/F8Qe8+4FSg+Suq0O8crneAl
-	 Wf8efWl1VFkoOzlzov+v4hAR/ACEr14XBQyw32WqU7fuvHOXgTY/rxe5QKuLb41WKtw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797280040;
+	h=DMARC-Filter:Received:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
+	 Date:Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding;
+	bh=suTTR33ZJRqY/fzIptNfP4tIsxqcdH5vO/eQNGB6txY=;
+	b=rqQBe2mWGjTQOZWa2YYuxZTSCsRvDSLLQC6LGOQibXSjjMiyfFOLCti/z7ErdZ0xnd2R
+	 kJwIKMlzMbnFzsqkqwv2hbUZ1HOTlFSaoUm191K7NSNU4B5PXMwDwwhTyIRsVL8Tw2gaF
+	 uL/W39EiGSP0byh1+pU6vZLW2qMLzHXVkZG+S4vLNtNdqoka04z153o6De1KwlkxWd69X
+	 uysqe51gMQd/TEj9uxjUsUiVXWFwnHj2YBgdyy4tIREw0kwMU4JgTKZf/aoxqsx9/O4rm
+	 V0Mh0ajdtOA7BmvKs8fvoH73OaRfbTdMlahJLJC3O3jIwV2D2PdAhycE0Chrgyk3yNA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=nKdotlku;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=fail header.from=debian.org;
+	spf=pass smtp.mailfrom=gmail.com;
+	arc=none smtp.remote-ip=209.85.222.172
+Received: from mail-qk1-f172.google.com (mail-qk1-f172.google.com [209.85.222.172])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 24B81606A31F
-	for <linux-kernel@vger.kernel.org>; Mon, 14 Dec 2026 20:26:12 +0000 (UTC)
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=nKdotlku
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id E9ABA1F0156B
-	for <linux-kernel@vger.kernel.org>; Mon, 14 Dec 2026 20:26:11 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797279971;
-	bh=C/Fk4aofYd1O4y9O0QbkMfo6RxoU08DSi6bDwsfhWRM=;
-	h=References:In-Reply-To:From:Date:Subject:To:Cc;
-	b=nKdotlku1naEuSfRo7VTt7UDAmNgUZQdsOlsBimoUHuMrUZa7XWAZA045CpRu0Kts
-	 w4mE9nxztfgrRnNFFHPhhJaqPC4xZDW+INWFMngkerYxtfO5cFdUkcTv11KCHqslbE
-	 Iqu9JIwSYIHJ2rKYH8GKvwn/pEPDFKv8OLxvyuMwf4hrsqu96U4bYh5ONR5bvextpU
-	 jXRtukbnuAM7g0SmX3bCKrv0W8shBP4rodA1x+1wCvaO/yJdAH4fIGwVOy9MlkplAP
-	 R+RmXKyGcG9StcMwQNzcgnaZmiBokw0LEYrAfxg3z8AQpzfHvNtQ/JY/cWgVE20x3b
-	 h8W63QujIRs3A==
-Received: by mail-lf1-f52.google.com with SMTP id 2adb3069b0e04-5c50f64df7fso2413630e87.3
-        for <linux-kernel@vger.kernel.org>; Mon, 14 Dec 2026 12:26:11 -0800 (PST)
-X-Forwarded-Encrypted: i=1; AL+hErGJ6z9fP3mACcgJoCu/XiaDQublUeIcOTQd8xIXCulQsiz2nituu487Y/McdihyDQaqzmWTljJmzUkJzz8=@vger.kernel.org
-X-Gm-Message-State: AB4q+uEIhQfx3wxsK8d8XSPfYqDbm332Cxdp9vGU/acRneWM6/NYMqNZ
-	blHbJPEM2PBdwWCy36EYT/IAyAkplb0ZRVcofc3aUP/5YCXrRd5pHU8WHWUSzlxhW4KXHYV7tr3
-	iiFKs1Xs+4LxHsMGhNCe7c40ReAf2e2s=
-X-Received: by 2002:a05:6512:124a:b0:5c3:94a3:883c with SMTP id
- 2adb3069b0e04-5c51836048bmr2052237e87.4.1797279970722; Mon, 14 Dec 2026
- 12:26:10 -0800 (PST)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 39CD8606A31D
+	for <linux-kernel@vger.kernel.org>; Mon, 14 Dec 2026 20:27:20 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 39CD8606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=fail (p=none dis=none) header.from=debian.org
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+Received: by mail-qk1-f172.google.com with SMTP id af79cd13be357-94961ed97bcso4234285a.1
+        for <linux-kernel@vger.kernel.org>; Mon, 14 Dec 2026 12:27:20 -0800 (PST)
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797280039; x=1797884839;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=suTTR33ZJRqY/fzIptNfP4tIsxqcdH5vO/eQNGB6txY=;
+        b=XsE6Q98RxoUIVbZH3kw4olWM1JqwG5rOSAal+U7reDlft95uwEsNnUHyuc5x2ZIyM5
+         6wPTZpbzzlly4ZUoSJOVh11gX6tF4kht2d20dv4k2VntWgTKFLH0bjomroGEoWFYO4KZ
+         KIvPloIfZ4kwmzeVrkmkic40IjW60gs25w+jhVWce7wh0pCW6PYg39YOmrmykEBQpG3Q
+         P2EUWUbThimfR7QMPx14TQ8ORANengn+YEKL7ld1nCtIFgrGrywNcNRYHaoownoasoi/
+         kdQwiK++NDapC7TWyVdFTOYxiQsUJVE43ly03nQHIm35Pl+sqLmwfRBXuiPuEsMPZ7el
+         Q9sg==
+X-Forwarded-Encrypted: i=1; AL+hErFccuLqR1paa06P3Y6RQk7IUcMCCzXvXsAk4/cn35+QhfmyK2hkyg2iFLRxDoshI1qIIRxTtCZKVoDY36c=@vger.kernel.org
+X-Gm-Message-State: APuU4Z+DhAZ+Z/T3jgJ+PjWv0e32Mu6AefW2+bTFBTj+RqzxX3Wd1B/T
+	7cwF4xo/gAyvr3bnc9nTqTU89T8E120+vldi2r069G0qIdwBLtJ/sqG6
+X-Gm-Gg: AZFdTZcS1LIWPgyJ/jEX4nBlJQySdBSGkIXJHiSpGmqx0NUFstngpxTuzsNPmvLTGzL
+	TSKEyV4o2eNTyUJ4UZ08gfI6+I3LIpSNrfJWb5ScwHiA/9wGPUpklOnJGAvRJxYN33O6WgrS1Ok
+	JdZyayLvK/cur7BNfggMc0iMfbcuEu4/LPCKpURDxpA2tRtNXtx9NtdZwtQ13qVbPOi9RwY9D4/
+	j1qYJWVIAzXwj5yOHULdB4wIgJ+2Td7NvjHjoqfGCgKeCRE3wzI8TLr8hieqEB5lpMwGhEocVRM
+	biy497GnQhuAGVFy3h3YxpJdE3KmaZMFiFRVzNiVD0AWR0nBTarZFjN/trs2fMN8T5hHmK8KIzv
+	kd60c6QqaZpHR9IMggzF5KqO2uqIiDSFnT1JCW5weZMlMQ4UDtlVc+vgObBx1aVW+a7j/R2dwLk
+	ZMmyJohm0W1Y7wYK+3VBrhXAZxPQokbBf49hJa0ZPH6lYArWGqhZv8WwAox4vuSnPQgRF1g5GFL
+	uvrMUGHkxz0hG2/a83+iBpHeCRTesvPNofbzhuKja1YpyvJNEBEcFOWZLOVQE8Wahv0PPoMdicu
+	E90RHXQhViSJDQpn3w7jeT+57Y1eF9MwpojiTHXU/kww64BAIatPJEDX1BjgXFY=
+X-Received: by 2002:a05:620a:414d:b0:94a:73ca:671f with SMTP id af79cd13be357-94afdecae63mr1569045085a.38.1797280039048;
+        Mon, 14 Dec 2026 12:27:19 -0800 (PST)
+Received: from 0f775ce96558 ([2601:183:4602:fe4d:519c:99cf:e2cd:daf3])
+        by smtp.gmail.com with ESMTPSA id af79cd13be357-94cad72bcd0sm8281385a.17.2026.12.14.12.27.17
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Mon, 14 Dec 2026 12:27:18 -0800 (PST)
+From: Dominique Belhachemi <domibel@debian.org>
+To: Andy Yan <andyshrk@163.com>,
+	Neil Armstrong <neil.armstrong@linaro.org>,
+	Dmitry Baryshkov <lumag@kernel.org>,
+	Luca Ceresoli <luca.ceresoli@bootlin.com>,
+	Robert Foss <rfoss@kernel.org>
+Cc: Laurent Pinchart <Laurent.pinchart@ideasonboard.com>,
+	Jernej Skrabec <jernej.skrabec@gmail.com>,
+	Maarten Lankhorst <maarten.lankhorst@linux.intel.com>,
+	Maxime Ripard <mripard@kernel.org>,
+	Thomas Zimmermann <tzimmermann@suse.de>,
+	David Airlie <airlied@gmail.com>,
+	Simona Vetter <simona@ffwll.ch>,
+	Michal Wilczynski <m.wilczynski@samsung.com>,
+	dri-devel@lists.freedesktop.org,
+	linux-kernel@vger.kernel.org
+Subject: [PATCH v2] drm/bridge: inno-hdmi: reset DDC segment pointer per I2C transfer
+Date: Mon, 14 Dec 2026 20:26:52 +0000
+Message-ID: <20261214202652.12746-1-domibel@debian.org>
+X-Mailer: git-send-email 2.55.0
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -59,46 +91,42 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <20261210182619.377618-1-pmazzini@gmail.com> <CAD++jL=C5ygECzaQ=VK8OTpnDt+dtjvw=FnzpOP0YuzDn6jvTw@mail.gmail.com>
- <20261213173918.1574091-1-sashal@kernel.org>
-In-Reply-To: <20261213173918.1574091-1-sashal@kernel.org>
-From: Linus Walleij <linusw@kernel.org>
-Date: Mon, 14 Dec 2026 21:25:58 +0100
-X-Gmail-Original-Message-ID: <CAD++jLmFT6A6RybmaD-ogR4=3GfKQETrNRiYj3=ivYch45M+2w@mail.gmail.com>
-X-Gm-Features: Aa3M54pL6mtZd5kbhpq1xxwhhSwt5JqGtflS5RvFM_qj55bRC36T-EsFWG5Y_rc
-Message-ID: <CAD++jLmFT6A6RybmaD-ogR4=3GfKQETrNRiYj3=ivYch45M+2w@mail.gmail.com>
-Subject: Re: [PATCH RESEND v5 0/3] pinctrl: sunxi: number the IRQ banks from
- the first one that has IRQs
-To: Sasha Levin <sashal@kernel.org>
-Cc: Pablo Mazzini <pmazzini@gmail.com>, Han Gao <gaohan@iscas.ac.cn>, 
-	Chen-Yu Tsai <wens@kernel.org>, Jernej Skrabec <jernej.skrabec@gmail.com>, 
-	Samuel Holland <samuel@sholland.org>, Andre Przywara <andre.przywara@arm.com>, 
-	"Alastair D'Silva" <alastair@d-silva.org>, Norman Herms <dockseed@proton.me>, Rob Herring <robh@kernel.org>, 
-	Krzysztof Kozlowski <krzk+dt@kernel.org>, Conor Dooley <conor+dt@kernel.org>, 
-	Mark Brown <broonie@kernel.org>, devicetree@vger.kernel.org, 
-	linux-arm-kernel@lists.infradead.org, linux-gpio@vger.kernel.org, 
-	linux-kernel@vger.kernel.org, linux-sunxi@lists.linux.dev, 
-	linux-next@vger.kernel.org
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
+Content-Transfer-Encoding: 8bit
 
-On Sun, Dec 13, 2026 at 6:39=E2=80=AFPM Sasha Levin <sashal@kernel.org> wro=
-te:
+The segment_addr and ddc_addr fields need to be reset per I2C transfer
+to avoid stale values. The reset wasn't required on simple displays with
+only one segment, but modern displays with two or more segments end up
+with corrupt EDIDs.
 
-> 88af039582e5 ("Merge branch 'devel' into for-next") resolves the
-> conflict between this and 42d8300b7057 ("pinctrl: sunxi: allow a
-> per-controller IRQ register base") in sunxi_irq_base_reg() like this:
->
->         return (pctl->desc->irq_reg_base ?: IRQ_REGS_OFFSET) +
->                 IRQ_REGS_OFFSET + hw_bank * IRQ_MEM_SIZE;
->
-> That adds IRQ_REGS_OFFSET twice, so on everything but the A733 layout
-> the IRQ registers end up 0x200 too high. It should be:
->
->         return (pctl->desc->irq_reg_base ?: IRQ_REGS_OFFSET) +
->                hw_bank * IRQ_MEM_SIZE;
+This was found on a StarFive VisionFive 2 SBC.
 
-Ooops, fixed it up.
+Signed-off-by: Dominique Belhachemi <domibel@debian.org>
+Reviewed-by: Michal Wilczynski <m.wilczynski@samsung.com>
+---
+Changes in v2:
+- Updated the recipient list
+- Link to v1: https://lore.kernel.org/all/20260528184145.384114-1-domibel@debian.org/
 
-Yours,
-Linus Walleij
+ drivers/gpu/drm/bridge/inno-hdmi.c | 4 ++++
+ 1 file changed, 4 insertions(+)
+
+diff --git a/drivers/gpu/drm/bridge/inno-hdmi.c b/drivers/gpu/drm/bridge/inno-hdmi.c
+index 9470d51418aa..a47e92010abf 100644
+--- a/drivers/gpu/drm/bridge/inno-hdmi.c
++++ b/drivers/gpu/drm/bridge/inno-hdmi.c
+@@ -987,6 +987,10 @@ static int inno_hdmi_i2c_xfer(struct i2c_adapter *adap,
+ 
+ 	mutex_lock(&i2c->lock);
+ 
++	/* Reset segment_addr and ddc_addr at the start of every I2C transfer */
++	i2c->ddc_addr = 0;
++	i2c->segment_addr = 0;
++
+ 	/* Clear the EDID interrupt flag and unmute the interrupt */
+ 	hdmi_writeb(hdmi, HDMI_INTERRUPT_MASK1, m_INT_EDID_READY);
+ 	hdmi_writeb(hdmi, HDMI_INTERRUPT_STATUS1, m_INT_EDID_READY);
+
+base-commit: 76b6d7efd758d08a06cd942306c89077dbd46928
+-- 
+2.55.0
+
