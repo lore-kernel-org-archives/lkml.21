@@ -1,66 +1,61 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797245845;
-	b=SMXTLs19mojPRdKvTTnuM784k/O4gL6trCfxJOTFXIxS8HcKWB5QqhyUJNNk1okqhw6n
-	 7oYaY3JQ+7zo5X1xsFGZIVrH7yuidqU5TXDuIycI5JxP3mfyqJQ+8RH/oqtMOlfUYjF3b
-	 DqjxQeGLeYUvEwaJK4KLdwL3uKQeE1BwlNyESpC8p+cwCV5Z1ZnGdv7n5+sxykdZs+jfs
-	 kyt9iWOR9Mgzw+1Xj7hqY9Bv1x1ICwF08RaNlCa7DjsgeR4RspL8Y5Rt4ra+a686Der9Y
-	 he5GqCD9DylCvrzDl5TyPyatfULRfgbaoCzQVUDcd7O8uGF1L5qNlemj0RNW9+iyc1A==
+	t=1797245904;
+	b=A9/egczl/SLv0gsB3JfTWQ3UB2tgz73fvwfqEzAUoDeSr/MW49z/cKv0oFH3sbIYbPDy
+	 g8Nl92Eg16BIJes8cmtxW4loWbwg863XjvXpjOaKVNFFmORoLtfLP1HcgMtcF1YEa9/Ae
+	 MOS+/vSPoq0FvYN1vBmsr+iNEu7DLRAGP+4pf8TNcJWurs/1Om9Twy811WvCXah1FRDln
+	 e4Drya1LVUzDDtzQzV8v5dD5nLreTv9XogPqDyr/HuvbABJbUtIYPWmOwyNwx4n0DCEXa
+	 znGAODWM5EILsttCBQweVb0S200Aos8Ocq6834PYL1mLeZRgcA8LeNseuOG9em2DOsg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797245845;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797245904;
 	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:
-	 Content-Transfer-Encoding:In-Reply-To;
-	bh=b2fycIcmO8SU2H0OTToLagtyX3+2NjfHYpv+Nn2CcOc=;
-	b=ZLrCW1njo9l/eZmIig3sVcHPpZkAqq9rynjWPC+R9d25dKnrA5YSgJ0/TUfok6E9lDRz
-	 eoGWtkZHV2kwcR4zIxeaZ+El1EascMRzWQLizEUkMVyVWBYcqy+n3TKb95mP/G4gqQnb0
-	 MLpv3/x0YQbJW6zOwZSY+uiz4wvmSRkRw/L8PCHaMAGHmPQ6nf33n6Hx9KROgU/7ANDeq
-	 30z8hwUJU3ndJTqAr5BadAVZ6PRp9OEqc4no3Y9OVSEd8+wc8Og7qIRXGYMx0hBOz8z1v
-	 CbRZatLXPD8QHIC13K5Ti+3kqrJDtbye5Z5mup0OdysIt0pQ4CT5SfVVQxa4YT379iA==
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=80WiByFl8fxsqdo/BSqsMohR0/BnEaFP3f+naJnif4c=;
+	b=tguSA5gTAMoyRoTE2M3A8SWKB8PqF5U3S+mSiMIXRy0gu79/CMRlGMqE3UIYW/Bea5gx
+	 ldXezpvCfEI1ck4QZ/M5Il/yr1fWBiiXSQqQ+IELkCQBxRhz/UE4vASPiMslra5uw2q1A
+	 r4zB9H/FMoNtCj/NXEhUTUQ3UxdodQQcCpxXkWfznUJao72SQLJBPjG/llMd3FMgycPWJ
+	 AbT9hXrcgr4QBwDPQ+TrDU4G+21A+LJQ9Ptb3vl7TbkU3jTvkExt/JrwOc+J6yQEBE/lI
+	 97BbXwNfhU4xHgRJfmnNEW9EhfOr9m5VVG29Z2wljWl4aPpF984HPqLsCEQZxbAB1aw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=REyKWH48;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=CRVcLCml;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EA6DA606A31D;
-	Mon, 14 Dec 2026 10:57:24 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id ADD8A606A329;
+	Mon, 14 Dec 2026 10:58:24 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=REyKWH48
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id DFA111F01563;
-	Mon, 14 Dec 2026 10:57:20 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=CRVcLCml
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id C57011F00936;
+	Mon, 14 Dec 2026 10:58:21 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797245844;
-	bh=b2fycIcmO8SU2H0OTToLagtyX3+2NjfHYpv+Nn2CcOc=;
+	s=k20260515; t=1797245904;
+	bh=80WiByFl8fxsqdo/BSqsMohR0/BnEaFP3f+naJnif4c=;
 	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=REyKWH48QD7bJros8vImqRdekW6ELNCMrN8ldVl5gGH1GPTaL3xv4b0OucHY8lTGk
-	 aOJcvWZh3KN5gs4k+GMROcjwMIcUOpPklVzi22N2IdqnY4SDAVq2wi6XtgwhQUjatJ
-	 5Rb+ugZd8HhUwA3IJr73ivDnrMsQgZGqFVciyezFFp7YXzG8v1D4JwOKnlkCk+qvv4
-	 fVHwqsMfS02k8jo2zyoPRi8dx98mpMffa9Zg/z+yXU6T9ppTdEODUn2m0TvMJz6YUm
-	 br/VHUHfNQDPrAfjkaI0rQ2JOla4VngOLuljHGSNoeBcXfryiScIIgexgr8cVy71cr
-	 jltyBTaLsJ9rw==
-Date: Mon, 14 Dec 2026 10:57:18 +0000
-From: Lee Jones <lee@kernel.org>
-To: ShanShanZhang <shanshanzhang711@gmail.com>
-Cc: Linus Walleij <linusw@kernel.org>, linux-kernel@vger.kernel.org,
-	Sebastian Andrzej Siewior <bigeasy@linutronix.de>,
-	Clark Williams <clrkwllms@kernel.org>,
-	Steven Rostedt <rostedt@goodms.org>,
-	Mikhail Kshevetskiy <mikhail.kshevetskiy@iopsys.eu>,
-	Christian Marangi <ansuelsmth@gmail.com>,
-	Lorenzo Bianconi <lorenzo@kernel.org>,
-	Benjamin Larsson <benjamin.larsson@genexis.eu>,
-	AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>,
-	Uwe =?iso-8859-1?Q?Kleine-K=F6nig?= <u.kleine-koenig@baylibre.com>,
-	stable@vger.kernel.org, mfd@lists.linux.dev,
-	linux-gpio@vger.kernel.org, linux-rt-devel@lists.linux.dev,
-	baijiaju1990@gmail.com
-Subject: Re: [PATCH v3] soc: airoha: Add EN7581 GPIO system controller
- provider
-Message-ID: <20261214105718.GH4353@kernel.org>
-References: <20261210074442.386124-1-shanshanzhang711@gmail.com>
- <20261211051729.542007-1-shanshanzhang711@gmail.com>
+	b=CRVcLCmllsBuIq1KAwhHwlKz42BnaL/Rk6TFuHOKpiUEUmBjldfVXqSd1ITB9+DrU
+	 /OgnXU0XLSd9TZ2YxTx5xFq0vmxFGfFVKvGeLJEOsLGUdv5Htyf/HCrraQux94qMzy
+	 3lvQZ8wS4hlPQDIl1T+MVj9Wh7AwaT/goQDN1mk2DQWdOPKdS42XgPX40D0BJOXVjL
+	 VBs9Q7K/0EyIQPoFmAyYZKKE3lLPlsQG+YvMwau1AhOoAfop1YTq7XPgfWIaSzoPE7
+	 S/6v70Wl6e0VsBJmKvhDsIB5YZsLesd83SYTffp7G/4JN/Dr5aaBtLrcEZI5nGS/U1
+	 R0Nd4ij20g8EA==
+Date: Mon, 14 Dec 2026 10:58:17 +0000
+From: Will Deacon <will@kernel.org>
+To: Josh Poimboeuf <jpoimboe@kernel.org>
+Cc: x86@kernel.org, linux-kernel@vger.kernel.org,
+	live-patching@vger.kernel.org,
+	Peter Zijlstra <peterz@infradead.org>,
+	Joe Lawrence <joe.lawrence@redhat.com>, Song Liu <song@kernel.org>,
+	Catalin Marinas <catalin.marinas@arm.com>,
+	linux-arm-kernel@lists.infradead.org,
+	Mark Rutland <mark.rutland@arm.com>,
+	Nathan Chancellor <nathan@kernel.org>,
+	Nicolas Schier <nsc@kernel.org>,
+	Herbert Xu <herbert@gondor.apana.org.au>,
+	Miroslav Benes <mbenes@suse.cz>, Petr Mladek <pmladek@suse.com>
+Subject: Re: [PATCH v5 00/22] objtool/klp: Port klp-build to arm64
+Message-ID: <ax_LyYftvekbzc5t@willie-the-truck>
+References: <cover.1797232818.git.jpoimboe@kernel.org>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -70,76 +65,22 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=iso-8859-1
+Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-Content-Transfer-Encoding: 8bit
-In-Reply-To: <20261211051729.542007-1-shanshanzhang711@gmail.com>
+In-Reply-To: <cover.1797232818.git.jpoimboe@kernel.org>
 
-On Fri, 11 Dec 2026, ShanShanZhang wrote:
+On Sun, Dec 13, 2026 at 11:27:52PM -0800, Josh Poimboeuf wrote:
+> This is basically just a rebase of v4.  I hope to merge this set soon if
+> there are no objections.
 
-> The EN7581 GPIO system controller is described as a generic syscon.
-> The pinctrl and PWM children fetch their shared regmap from the parent
-> DT node. Child probe order therefore determines which driver creates
-> the regmap.
-> 
-> The pinctrl driver calls device_node_to_regmap() on its parent node.
-> The IRQ core holds the raw interrupt descriptor lock and then calls
-> the GPIO irq_chip callbacks. Those callbacks use regmap update, clear
-> and write helpers, so the access path is:
-> 
->   raw desc->lock
->     -> airoha_irq_unmask()/airoha_irq_mask()/airoha_irq_ack()
->       -> regmap helpers
->         -> generic syscon regmap lock
-> 
-> The pinctrl GPIO IRQ callbacks run in atomic context, but the generic
-> syscon regmap uses a sleeping lock under PREEMPT_RT. Creating the raw
-> regmap only in the pinctrl probe is not robust: any child can create
-> the generic regmap first, in which case
-> of_syscon_register_regmap() fails with -EEXIST.
-> 
-> Add a dedicated SoC provider driver and register a raw-spinlock regmap
-> before the pinctrl and PWM platform drivers probe. Force its probe to
-> be synchronous and select it from the EN7581 pinctrl so disabling the
-> provider cannot silently restore the broken generic map. Restrict the
-> driver to ARM64 Airoha platforms to avoid enabling it for unrelated
-> 32-bit Airoha SoCs.
-> 
-> Keep the generic syscon DT ABI by accepting any reg window of at least
-> one 32-bit register and deriving max_register from its actual size
-> instead of requiring exactly 0xc0 bytes.
-> 
-> Cc: stable@vger.kernel.org
-> Fixes: 1c8ace2d0725 ("pinctrl: airoha: Add support for EN7581 SoC")
-> Suggested-by: Uwe Kleine-König <u.kleine-koenig@baylibre.com>
-> Signed-off-by: ShanShanZhang <shanshanzhang711@gmail.com>
-> ---
-> Changes in v3:
-> - Accept DT reg windows other than 0xc0 bytes and derive max_register
->   from the actual resource size.
-> - Move the regmap-only provider to drivers/soc/airoha/.
-> - Add HAS_IOMEM to the selected EN7581 pinctrl dependency.
-> - Include linux/ioport.h directly.
-> 
-> Link: https://lore.kernel.org/all/20261210074442.386124-1-shanshanzhang711@gmail.com/
-> Link: https://lore.kernel.org/all/sashiko-outbox-260471@kernel.org/
-> ---
->  drivers/pinctrl/airoha/Kconfig                |  2 +
->  drivers/soc/Kconfig                           |  1 +
->  drivers/soc/Makefile                          |  1 +
->  drivers/soc/airoha/Kconfig                    | 13 +++
->  drivers/soc/airoha/Makefile                   |  3 +
->  .../soc/airoha/airoha-en7581-gpio-sysctl.c    | 87 +++++++++++++++++++
->  6 files changed, 107 insertions(+)
->  create mode 100644 drivers/soc/airoha/Kconfig
->  create mode 100644 drivers/soc/airoha/Makefile
->  create mode 100644 drivers/soc/airoha/airoha-en7581-gpio-sysctl.c
+No, that's not how this works. Lack of objections just means nobody has
+had a chance to look at this, or they don't care enough to review it
+ahead of everything else.
 
-Firstly, please do not send subsequent versions in reply to older ones.
-They get real confusing, real fast!
+The most likely reviewer for this would be Ard, but you didn't even cc
+him.
 
-Also, this is a complete pivot in strategy, so shouldn't really have
-been treated as a whole new submission in its own right.
+The arm64 stuff needs to be reviewed before it gets merged, at which
+point it will go via the arm64 tree.
 
--- 
-Lee Jones
+Will
