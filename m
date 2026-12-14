@@ -1,126 +1,69 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=205.220.180.131
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=198.175.65.12
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797279368;
-	b=pjpzVlTFeANtKa3ynCBx5SZYpaAva86EarXD+9DuS49+wIFcG0q/fQneUvDyz5ZWXWd7
-	 115seHV4wgUCrOe2eIlGbbcduEe1LZHIczEOFKc/DDi4SjxKRHTLrHPtnGJ0PdFmo1Mrj
-	 x7/zPI1B3HTeI9bxgO+9pRyJo+7H5ApUmTW1kdtezJo1G6pV4SBAPNwefmRlStOIfojhD
-	 0LvfGoIi9S1eGD730R5zQTYvgm+6hpk3YCCDzjhv67b6rIvykvQ5btun++ueiqpIWSkiO
-	 hRc9qliD3D1fwmXszCXzGWzj1oXp6lkXuiCo4asxmF6qsDQfqAFUfeZSXapseOBcELw==
+	t=1797279447;
+	b=LF+lrTGwzqLtTuMygzmC0CzZGq5gKi5ZgXMfPvyEvRI8c5SFx3W/qr5mvBa6w0m8yAOO
+	 EDzvAtEPQqsb7KU5JWrZTqB9numz8fLDz01UOJST9KEpIMrH+yPpG5TxunGI79u9KBE0S
+	 3hpTF0GqatFrhcvuixeSgVoyrHeGG24GyIqdKyTsu6U7v4WwHpgqpbPVGmpJKMm4KSJB1
+	 Pnwe+sI6p8U4EmoBPSbuKNStLqd14s2RHDBu3brSD0s2Nb2RfvgbfCSQbc6HhfcKfUMQz
+	 gUF7IQ72PeRtYIQwdryWjK0UnqGD9Tgoi1qj1Yt/CaNBtUpFKZR2neTf+GujW+gDA3A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797279368;
-	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:
-	 DKIM-Signature:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:X-Received:Received:From:To:Cc:
-	 Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
-	 Content-Transfer-Encoding:X-Proofpoint-Spam-Details-Enc:
-	 X-Authority-Analysis:X-Proofpoint-ORIG-GUID:X-Proofpoint-Spam-Info:
-	 X-Proofpoint-GUID:X-Proofpoint-Virus-Version:
-	 X-Proofpoint-Spam-Details;
-	bh=ZI3SSpL2ztNUvWhgb4rAZEgOlBoOsLewkCeJHqG8Sus=;
-	b=nak7rS8stiCEwhWsLu7ml4QmIVg8v3cnCyasufMrvWZlprjhcYmW1abYMiaau0txlw/X
-	 XIo+KG/6qbraKJF9UfOkXNEiMO9tiHFaoDTw6X30ZjevtWtc7FgZxRk9clhelICf4TBlX
-	 Ux1artJnZCebJssyCXVnCBavBaSgmedMGKEwtLRXG+/hB7oNBZvo4IpkT2DVeV6AxMflq
-	 ss/O0Y2xlf6TkIGbIex1EEh9qEYBabqmgv5364n5y3d+jGin7NstxdWFng8o0+8qkmJLK
-	 c0OcLI0UlZukDwjZAh5svi/Ux7hfWkJlGtVEYQ0qkVNI7iNVFwKfs7UVGvz1bauCNyA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797279447;
+	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
+	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
+	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Message-ID:Date:
+	 MIME-Version:User-Agent:Subject:To:Cc:References:From:
+	 Content-Language:Autocrypt:In-Reply-To:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=IXM7AbelIzO1YA/G8yEVwXpVTU81EP/PcORom6hwYkE=;
+	b=mqO9NilB0pahrwqgT49EOqglPJChsxL6RdFsgewJFlyjQKXVV+NqTO6xuzDndXo6Jw1l
+	 EMOgsRHQQPnt8klRmG+kL6H2xg16NfmhNKpfckLR5xrMsP8dwy+hVGm5owEB13mR7l+MS
+	 5vJit7960U7Zyck/Dq6nyFNsq6e/+7/kWWAyFPykUNVLOsqxkAsT9WIWws8G9LCsxyaVh
+	 LCaNefRDE/E27Ievjfv8hE/7ck5Agao1fJMvUkRnkjuDWNyeNnPVEqNZdUb/6WLFesWbX
+	 PNDBFZIeO9LtwgvkU+pNn4NLKNhSZKCjgWL2aXqeNxb+yq6mxz5DzqINjXermG9SjoQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=oss.qualcomm.com;
-	spf=pass smtp.mailfrom=oss.qualcomm.com;
-	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=UbaNG3jN;
-	dkim=pass header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=Q9Wr0ujg;
-	arc=none smtp.remote-ip=205.220.180.131
-Received: from mx0b-0031df01.pphosted.com (mx0b-0031df01.pphosted.com [205.220.180.131])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dmarc=pass header.from=intel.com;
+	spf=pass smtp.mailfrom=intel.com;
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=iS13Sni4;
+	arc=none smtp.remote-ip=198.175.65.12
+Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.12])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 98552606A699
-	for <linux-kernel@vger.kernel.org>; Mon, 14 Dec 2026 20:16:07 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 98552606A699
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.qualcomm.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oss.qualcomm.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 77E67606A31D
+	for <linux-kernel@vger.kernel.org>; Mon, 14 Dec 2026 20:17:26 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 77E67606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=UbaNG3jN;
-	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=Q9Wr0ujg
-Received: from pps.filterd (m0279869.ppops.net [127.0.0.1])
-	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BEK9dZn3172512
-	for <linux-kernel@vger.kernel.org>; Mon, 14 Dec 2026 20:16:06 GMT
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
-	cc:content-transfer-encoding:date:from:in-reply-to:message-id
-	:mime-version:references:subject:to; s=qcppdkim1; bh=ZI3SSpL2ztN
-	UvWhgb4rAZEgOlBoOsLewkCeJHqG8Sus=; b=UbaNG3jNYf73JwSRMZu6PGxkAic
-	+03isvMAOPLg/KNHctzAWDmRheUWQwNtHyRyNLHZttKy8ErXAudDttQen23EE1Ny
-	tua/+zlKOhcfNCYpotTJI7atrF811SM4qUEL6OhNT1Tor0Il30ZyViJVu3O5aAoG
-	EJttYEPl0oJof3mDxaSuO8GV3IDf2zqk3lEKucJM9iBT4QPh5TiFnLTLd4SIeSeZ
-	eQdXALQcKpWzTXAxiOY++NpPunRIrXSmt5AyAIpjQPk+73v6eyy38DTmx/qQXMKy
-	NZFQ/2m4KW+PFRUwEIQFTM7Jo6n3Jr+WPS7BT+XcRmQVCoKRoPJt7qMz0VQ==
-Received: from mail-pg1-f198.google.com (mail-pg1-f198.google.com [209.85.215.198])
-	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jjdnuapuk-1
-	(version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
-	for <linux-kernel@vger.kernel.org>; Mon, 14 Dec 2026 20:16:06 +0000 (GMT)
-Received: by mail-pg1-f198.google.com with SMTP id 41be03b00d2f7-cd0cf3b1c70so2326323a12.3
-        for <linux-kernel@vger.kernel.org>; Mon, 14 Dec 2026 12:16:06 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=iS13Sni4
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=oss.qualcomm.com; s=google; t=1797279365; x=1797884165; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=ZI3SSpL2ztNUvWhgb4rAZEgOlBoOsLewkCeJHqG8Sus=;
-        b=Q9Wr0ujgIIOh+fppnWimm2djXP8jVaQhDeESHeigJ2ET089SjfnkuxJOVucSMymrdl
-         8haKX2sWoaiHlT3Y98Agqu08ra4wMYMHl6ZmQvmMI+LCGETznhtgOUbAkR3tF37yYgYm
-         2VrDYfmQcdux0x0i80mv4gB8QDhtoDt27Yh/MM/v+r4aHKT6xlqv0qvnHdKPWkrDaN5p
-         IaCXkqDS0kBbuFPcLbef0T0RHHmDpOpeM5rkIsU/xByfEkneCgXZNc28ScS38T4Kl1k6
-         11Xrugi7atFoFIyI0i/9QT5XfUVOjwPWtgalWPga0IwuLTP00KCLMCoiwm8zW2XCGlxr
-         FJbw==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797279365; x=1797884165;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=ZI3SSpL2ztNUvWhgb4rAZEgOlBoOsLewkCeJHqG8Sus=;
-        b=DdsfreVz9zd8HDzY/syW47CpMayeWAq4+Ur8IZ1Nq9Rhvkz+GtN1JedpTY5dBLJO1W
-         1BhrKFjo7smlWdiESmJfCr1piUuI4faE+u0QNctutwitBiSFP/g1G1qGNOm++57T5OcT
-         JCJwGz1F200dwniCNd3+FbR29hm022LUeCEQH888mdqnk/qKO36zLkpu/uQXLrS/ZN6L
-         M/sgsqOVaFXk9HbemKTjet4NDuxDJ0PZD+Wu1VYV+GQbwkgQSzep/kiZ4F9NaFOTZ7oU
-         ionr5kaC0KBZInh02FYh1IfjV4pI6exf0FpRyqiPzxhdSUjZwf2R9O/72runUOPx9H2J
-         o2Gg==
-X-Forwarded-Encrypted: i=1; AL+hErEZThFEhTKUKua/Nlp9Hz0cK1sHpN346iyObGPvZ7+o77gEgEw82w8ekExsxXTXuuGWKGr+hsV/EdfJQWw=@vger.kernel.org
-X-Gm-Message-State: APuU4Z/taKrmNv2exBi0euOo5s1teELEbbA3Xb+nyP5yd2/8mG4eU8+l
-	viOqkSUW6Jfc9RRF5REg+C3UrYuqHPfhrY5styGuxzdeVnQnHWUVDPcXc/Po83YIs198wkhb1RF
-	RSj21lRlx98Ohijyp2heSQXqUy72RnKCMRPmE/8OwAsnFopbU898TGGY8h5yqLV7zRcw=
-X-Gm-Gg: AZFdTZfkAjYTSqfwY/dBRvpJXll3ozEEq1cAHJWNJt/ji2nCWYtflG8O8094qq6mWw6
-	hPksIDtA/4xHcQfr1zox57x64ybcDB4gnrpgPSmMjFlzSCL0nuxm+4XAFD22lCp+xPypkyvZJxA
-	RQaKrJ/HxEvY71zhRsHOUOSlOKHkKd4SlClUhXKylqZLCvnG0UyBzz/NMaNQ9F34m2Yo+lqUHFX
-	lakgueei1W3dfEVFvX6CzoHuGxyUfRY5ikXY1Gnk/Hkewn2nirxgSE3cMTaByDVKLwmKxZikrm3
-	UefSUBdMbX+WUQpig+Lnfh4KMGOLfw7jcPxXWFtRymRYx5BcKJgLAvrs1wV8rNGNJuw+HkMGx7/
-	yvbt7DyOL+I6y5X4T0gQcyd/4DjgXUzCMNSglb62i1VI3YDPMknSGs0kRCp5fFSV8AKdiH97x+q
-	rykVzBVWZOTxuNEQLlVGJopIpdkcry41sVuVlsoYKVOxspgMPjNYE7r/MgkMZG0Q==
-X-Received: by 2002:a05:6a20:94c8:b0:423:25d:dc3e with SMTP id adf61e73a8af0-423428fbdd8mr6340156637.71.1797279365318;
-        Mon, 14 Dec 2026 12:16:05 -0800 (PST)
-X-Received: by 2002:a05:6a20:94c8:b0:423:25d:dc3e with SMTP id adf61e73a8af0-423428fbdd8mr6340122637.71.1797279364639;
-        Mon, 14 Dec 2026 12:16:04 -0800 (PST)
-Received: from localhost (c-67-168-198-145.hsd1.or.comcast.net. [67.168.198.145])
-        by smtp.gmail.com with ESMTPSA id 41be03b00d2f7-ce1bbbcda97sm4519604a12.10.2026.12.14.12.16.04
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Mon, 14 Dec 2026 12:16:04 -0800 (PST)
-From: Rob Clark <robin.clark@oss.qualcomm.com>
-To: dri-devel@lists.freedesktop.org
-Cc: freedreno@lists.freedesktop.org, linux-arm-msm@vger.kernel.org,
-        Rob Clark <robin.clark@oss.qualcomm.com>,
-        Maarten Lankhorst <maarten.lankhorst@linux.intel.com>,
-        Maxime Ripard <mripard@kernel.org>,
-        Thomas Zimmermann <tzimmermann@suse.de>,
-        David Airlie <airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>,
-        Sumit Semwal <sumit.semwal@linaro.org>,
-        =?UTF-8?q?Christian=20K=C3=B6nig?= <christian.koenig@amd.com>,
-        Philipp Stanner <phasta@kernel.org>,
-        linux-kernel@vger.kernel.org (open list),
-        linux-media@vger.kernel.org (open list:DMA BUFFER SHARING FRAMEWORK:Keyword:\bdma_(?:buf|fence|resv)\b),
-        linaro-mm-sig@lists.linaro.org (moderated list:DMA BUFFER SHARING FRAMEWORK:Keyword:\bdma_(?:buf|fence|resv)\b)
-Subject: [PATCH v4 7/7] drm/prime: drm_gem_prime_fd_to_handle() cleanup
-Date: Mon, 14 Dec 2026 12:15:42 -0800
-Message-ID: <20261214201546.1569466-8-robin.clark@oss.qualcomm.com>
-X-Mailer: git-send-email 2.56.1
-In-Reply-To: <20261214201546.1569466-1-robin.clark@oss.qualcomm.com>
-References: <20261214201546.1569466-1-robin.clark@oss.qualcomm.com>
+  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
+  t=1797279446; x=1828815446;
+  h=message-id:date:mime-version:subject:to:cc:references:
+   from:in-reply-to:content-transfer-encoding;
+  bh=IXM7AbelIzO1YA/G8yEVwXpVTU81EP/PcORom6hwYkE=;
+  b=iS13Sni4h/5jsRKeAa2l/RNUD578PaG/g+I6aDU7Jkvgo9bLQUqFRCk/
+   qT2aY1HN1qbFfR7epmrN9Ei5uVFCk2ykuOVExHNGyg8KNawjDsieoM2UV
+   omDEmnGx8wkIDy02EtiPaX7W4jTpPj0fmEPt2wtsuTF8r5RqaLC9fG5Nt
+   oW3QnuvnfrmKTxblRSuv5kKB3FYk9kT5V/5EvJmeLYpZZKfoO5vttP2KL
+   Zjgyvf3qTQhnpbMVdLrF+txYnyk6vUAMdpDqVw77MNq4WIkmW6jZpFguJ
+   JRksuTpf2wivnJQ4o0lixWjP2SeKFU6y2bGbQBTuJOj8rjMEtY1oeUCVb
+   g==;
+X-CSE-ConnectionGUID: t0qfib7aRG23Q1EVNahbsQ==
+X-CSE-MsgGUID: vSPquXPFRHWXl7sbZKnz1w==
+X-IronPort-AV: E=McAfee;i="6800,10657,11996"; a="6239022"
+X-IronPort-AV: E=Sophos;i="6.29,101,1794902400"; 
+   d="scan'208";a="6239022"
+Received: from orviesa006.jf.intel.com ([10.64.159.146])
+  by orvoesa104.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 14 Dec 2026 12:17:25 -0800
+X-CSE-ConnectionGUID: p8PBj/jzQZ+fXzuwlGKCng==
+X-CSE-MsgGUID: XRnJ2KGcTKWpU2PvGOIfcw==
+X-ExtLoop1: 1
+X-IronPort-AV: E=Sophos;i="6.29,101,1794902400"; 
+   d="scan'208";a="16677980"
+Received: from sghuge-mobl2.amr.corp.intel.com (HELO [10.125.109.235]) ([10.125.109.235])
+  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 14 Dec 2026 12:17:25 -0800
+Message-ID: <a6a5a192-684f-4ccf-9e68-cfd0dc0c51c4@intel.com>
+Date: Mon, 14 Dec 2026 12:17:24 -0800
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -130,167 +73,81 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjE0MDA4MCBTYWx0ZWRfX5a0JpJLVf1P6
- Sek4KKZaJKGqi3ZIlLLaPVFQCGWble82QAlY2iIhaVIpYTX/1Iuij654gDkVnoVr+pIN1fYziSc
- AA4K8WTIK8sLcembV3bbDlEsakZ0ZxturX2RK6EXOtHnOk85KVnZ/6WzuxTUlgfTpu5BfAYPTfb
- dvxaGPfU5f0DnxusK6OzRD5AR66BO1+ChsmOrctefKMsgs/xNm2EiXhcN7PNsdZc3tgpbNI+2P0
- taDOp9ibRnat1aF6I6OPOb+sU5tbcLnItxOgHDTSyZmXlR9wWo+hPAqZMBTX6dxJt5D+FSnPkcI
- IN80f6oCQSv5UCQw4cRjk/ZtCVaz0hHjOo5QDkz2spjbbp8sPK8KE+16KUfM5/rpl0yskl+R7TW
- f65AjtYIg6OdCDzaMYcuWtgTKNUI3+C4T542EECsLRKheW58hYH7dDbxFBhuXaZcy7B7tzq6QEZ
- KvxmQODHU2oshgrBl3g==
-X-Authority-Analysis: v=2.4 cv=KqzYSmWN c=1 sm=1 tr=0 ts=6b204e86 cx=c_pps
- a=Qgeoaf8Lrialg5Z894R3/Q==:117 a=6Rn/7xRx7Ub4NEhlm8k1cw==:17
- a=pUM-KoujPXoA:10 a=s4-Qcg_JpJYA:10 a=VkNPw1HP01LnGYTKEx00:22
- a=u7WPNUs3qKkmUXheDGA7:22 a=_glEPmIy2e8OvE2BGh3C:22 a=EUspDBNiAAAA:8
- a=KtM-uv2R25YzZJn933kA:9 a=x9snwWr2DeNwDh03kgHS:22
-X-Proofpoint-ORIG-GUID: GKUE8hpgNDVrH1vqiiJs3GVKg5Z8m6mS
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjE0MDA4MCBTYWx0ZWRfXzx/JNH+HIOs+
- zIKYmwMu4loeXobUP0rGdwrJuR/6Jfdd7D+2Lm3oa3hk3zliRrIEBPnyDXw7PKCsbu/LdJODo8W
- NhNnVmHBLcxTE3AiwT7lLtAAC2z9lNs=
-X-Proofpoint-GUID: GKUE8hpgNDVrH1vqiiJs3GVKg5Z8m6mS
-X-Proofpoint-Virus-Version: vendor=baseguard
- engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
- definitions=2026-12-14_05,2026-12-14_01,2025-10-01_01
-X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
- spamscore=0 suspectscore=0 phishscore=0 impostorscore=0 priorityscore=1501
- bulkscore=0 lowpriorityscore=0 clxscore=1015 malwarescore=0 adultscore=0
- classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
- reason=mlx scancount=1 engine=8.22.0-2612040000 definitions=main-2612140080
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH v2] x86/cpu: Use prefetcht0 for prefetch() on 64-bit
+To: Joe Damato <joe@dama.to>, Martin Leitner-Ankerl <martin.ankerl@gmail.com>
+Cc: x86@kernel.org, tglx@kernel.org, mingo@redhat.com, bp@alien8.de,
+ dave.hansen@linux.intel.com, hpa@zytor.com, peterz@infradead.org,
+ ak@linux.intel.com, nathan@kernel.org, ndesaulniers@google.com,
+ morbo@google.com, justinstitt@google.com, youling.tang@linux.dev,
+ llvm@lists.linux.dev, linux-kernel@vger.kernel.org,
+ Youling Tang <tangyouling@kylinos.cn>, Nikolay Borisov <nik.borisov@suse.com>
+References: <20261213065042.1586041-1-martin.ankerl@gmail.com>
+ <ayBFhiUSG79b8XE3@MacBook-Air-4.local>
+From: Dave Hansen <dave.hansen@intel.com>
+Content-Language: en-US
+Autocrypt: addr=dave.hansen@intel.com; keydata=
+ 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
+In-Reply-To: <ayBFhiUSG79b8XE3@MacBook-Air-4.local>
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 7bit
 
-Re-work drm_gem_prime_fd_to_handle() to utilize cleanup helpers.  Part
-of the function is split out into a helper called under scoped_guard of
-the prime.lock to keep things tidy.
+On 12/14/26 11:37, Joe Damato wrote:
+> Nathan's version is great. Here's my attempt, which addresses Peter's question
+> on builtins:
+> 
+>   Prior to clang 24 [1], building the kernel with clang causes the prefetch
+>   instruction to be compiled out due to the build flag mno-sse. This is a
+>   significant performance regression on real hardware (see below).
 
-Signed-off-by: Rob Clark <robin.clark@oss.qualcomm.com>
----
- drivers/gpu/drm/drm_prime.c | 95 +++++++++++++++++--------------------
- 1 file changed, 44 insertions(+), 51 deletions(-)
+This is pointed in the right direction, but it's still insufficiently
+independent.
 
-diff --git a/drivers/gpu/drm/drm_prime.c b/drivers/gpu/drm/drm_prime.c
-index aee587c78ce2..2ef041129337 100644
---- a/drivers/gpu/drm/drm_prime.c
-+++ b/drivers/gpu/drm/drm_prime.c
-@@ -275,6 +275,34 @@ void drm_gem_dmabuf_release(struct dma_buf *dma_buf)
- }
- EXPORT_SYMBOL(drm_gem_dmabuf_release);
- 
-+static int dmabuf_to_handle_locked(struct drm_device *dev, struct drm_file *file_priv,
-+				   struct dma_buf *dma_buf, uint32_t *handle)
-+{
-+	struct drm_gem_object *obj __free(drm_gem_put) = NULL;
-+
-+	WARN_ON(!mutex_is_locked(&file_priv->prime.lock));
-+
-+	mutex_lock(&dev->object_name_lock);
-+	if (dev->driver->gem_prime_import)
-+		obj = dev->driver->gem_prime_import(dev, dma_buf);
-+	else
-+		obj = drm_gem_prime_import(dev, dma_buf);
-+	if (IS_ERR(obj)) {
-+		mutex_unlock(&dev->object_name_lock);
-+		return PTR_ERR(obj);
-+	}
-+
-+	if (obj->dma_buf) {
-+		WARN_ON(obj->dma_buf != dma_buf);
-+	} else {
-+		obj->dma_buf = dma_buf;
-+		get_dma_buf(dma_buf);
-+	}
-+
-+	/* _handle_create_tail unconditionally unlocks dev->object_name_lock. */
-+	return drm_gem_handle_create_tail(file_priv, obj, handle);
-+}
-+
- /**
-  * drm_gem_prime_fd_to_handle - PRIME import function for GEM drivers
-  * @dev: drm_device to import into
-@@ -293,68 +321,33 @@ int drm_gem_prime_fd_to_handle(struct drm_device *dev,
- 			       struct drm_file *file_priv, int prime_fd,
- 			       uint32_t *handle)
- {
--	struct dma_buf *dma_buf;
--	struct drm_gem_object *obj;
- 	int ret;
- 
--	dma_buf = dma_buf_get(prime_fd);
-+	struct dma_buf *dma_buf __free(dma_buf) = dma_buf_get(prime_fd);
- 	if (IS_ERR(dma_buf))
- 		return PTR_ERR(dma_buf);
- 
--	mutex_lock(&file_priv->prime.lock);
-+	scoped_guard(mutex, &file_priv->prime.lock) {
-+		ret = drm_prime_lookup_buf_handle(&file_priv->prime,
-+						  dma_buf, handle);
-+		if (ret == 0)
-+			return ret;
- 
--	ret = drm_prime_lookup_buf_handle(&file_priv->prime,
--			dma_buf, handle);
--	if (ret == 0)
--		goto out_put;
-+		/* never seen this one, need to import */
-+		ret = dmabuf_to_handle_locked(dev, file_priv, dma_buf, handle);
-+		if (ret)
-+			return ret;
- 
--	/* never seen this one, need to import */
--	mutex_lock(&dev->object_name_lock);
--	if (dev->driver->gem_prime_import)
--		obj = dev->driver->gem_prime_import(dev, dma_buf);
--	else
--		obj = drm_gem_prime_import(dev, dma_buf);
--	if (IS_ERR(obj)) {
--		ret = PTR_ERR(obj);
--		goto out_unlock;
-+		ret = drm_prime_add_buf_handle(&file_priv->prime, dma_buf, *handle);
- 	}
- 
--	if (obj->dma_buf) {
--		WARN_ON(obj->dma_buf != dma_buf);
--	} else {
--		obj->dma_buf = dma_buf;
--		get_dma_buf(dma_buf);
-+	if (ret) {
-+		/* hmm, if driver attached, we are relying on the free-object path
-+		 * to detach.. which seems ok..
-+		 */
-+		drm_gem_handle_delete(file_priv, *handle);
- 	}
- 
--	/* _handle_create_tail unconditionally unlocks dev->object_name_lock. */
--	ret = drm_gem_handle_create_tail(file_priv, obj, handle);
--	drm_gem_object_put(obj);
--	if (ret)
--		goto out_put;
--
--	ret = drm_prime_add_buf_handle(&file_priv->prime,
--			dma_buf, *handle);
--	mutex_unlock(&file_priv->prime.lock);
--	if (ret)
--		goto fail;
--
--	dma_buf_put(dma_buf);
--
--	return 0;
--
--fail:
--	/* hmm, if driver attached, we are relying on the free-object path
--	 * to detach.. which seems ok..
--	 */
--	drm_gem_handle_delete(file_priv, *handle);
--	dma_buf_put(dma_buf);
--	return ret;
--
--out_unlock:
--	mutex_unlock(&dev->object_name_lock);
--out_put:
--	mutex_unlock(&file_priv->prime.lock);
--	dma_buf_put(dma_buf);
- 	return ret;
- }
- EXPORT_SYMBOL(drm_gem_prime_fd_to_handle);
--- 
-2.56.1
+First, the subject needs to be something along the lines of:
+
+	x86/cpu: Work around missing prefetch on old clangs
+
+You also need to mention why this only affects 64-bit. The comment
+mentions this, but the changelog needs it too.
 
