@@ -1,69 +1,79 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.198.163.6
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797284156;
-	b=04HbRWc27TelQx1v5ALufZ0/a5w6NS9Uhd7Pzyh0AKZJ929uyqN+nFAm1yB6LNWCIoX1
-	 9af7LDbh9/p5TJCRpYdj6fUta4izLQkomrme0+MzSQ10imrRweQWs72SNp0Rkx6TWPiFn
-	 24OQgSRqqkuwJLgkiTKR/b8T7a3z+8DE+KK+utp3rU1r66QlIxK5bzWztzlVy6Yw4ILAE
-	 Al0rlnhfQmqTSi5sVg/2SgH3C2+VDExePEzTAtok6U+IIZ7iF3gg4eBzsDY4z5HNibS7i
-	 SwHKFiURT4BsB0NFWYlnD5rdn7ueemt5/r0r9UHil9xusTui5r+2+IShEJ7NIZnajpA==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797284156;
-	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
-	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
-	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Message-ID:Date:
-	 MIME-Version:User-Agent:Subject:To:Cc:References:From:
-	 Content-Language:Autocrypt:In-Reply-To:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=sULGvQNUQyyTbkBIckhGUSNAqKZPD6F2YuYcSXAqB8c=;
-	b=lYqofMuMAxmt0cDneJpIrybLRashDsHXWDnmgCXrfyal82dtTBRixcViLA4fSGBdA091
-	 I7B+oZGtBhpPEYy5TEZ6/vnaIffeKvwdYrastYhBHvVkWe/018USPJZWwlMQJgvy4eNYQ
-	 uw/DD7/4sarZ07tXqCo7cwkSrHgTsA1BUfUmhnHdumNyNuOnuJRJt61GJT59GxK++ASBI
-	 eFpGGFSGHgN6tMe4C2FBHxntTmUUzYAWkjEohySLPRSSRPwZdefLt33Chlx+4hExI8bnS
-	 mFqLCPK9dVD+z9AUTbqQjDc2lKrJKvM+NKMkmPFbjQRXWqWFwS5XYWTLj27o6QR1q7g==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=intel.com;
-	spf=pass smtp.mailfrom=intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=L4Alku4U;
-	arc=none smtp.remote-ip=192.198.163.6
-Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.6])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1797284150;
+	b=yMnB3OBAzCZeb1kqsNg+EO0U5GhjRql6rlyUrw3uwaQI7z4XFIQUTio99JIhC0iOx715
+	 S2o2uVeazDwNcIWg02Fbon4pJKsrKlnIwOx4yvuwcJAkISg0ucynp86ypWvoz+zPYqGYV
+	 Mk/rM3bWLhBgZRR2f0Gv9s16andOvLjpx7L0MS9oah9Q2uBfVgBt4R4fyp3ENXmyTOv6A
+	 xJRgYEnOBXbazWMJGZiaq/ZpFthFstxxkw5E1v3P/pG2wkTUCcCorLigXA1/Uvx49tEKQ
+	 Y41kdJU0AEOFPlG1mTzqLl6v/gC9hrK2/Rh2CIBpcKsjFYu8KdlaKo0bxHWC8kO9JVA==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797284150;
+	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
+	 Content-Type:Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=AUj06TvDXH+QUuCZ8XM3gM1d0pbt8peHz3vh00OXp1o=;
+	b=246jfCn5U6u9aCSERzpvFkvTwq+etsTjMU7ulyZ1OBH7sNR1wjL7NVG5AKkMeNGHjfdv
+	 WDtabiYqjrKbqLWpSzZZ/hnfhIFxEMaYqqxevpwBzRaaLovrJvF9DXIMVxgmK3eNjAW54
+	 71KHgClieX8kaoistK664qHz2vnEsN6bO0DwhpimVeTMymeRaJjDA5A+LtasrzHMnt1Nl
+	 4izQZq8agi1pl3EofejKH5joBK6OQ9H0wwBGZkW6PUabPCBOOccYsP50YkiUH6uUJD6Hk
+	 gJ0pDyC7Mv+rZAanQtmD0jFUL5Gqz1EZHj1MHLM15CKf3Tt+G8csYTSnV1G6krCvXHQ==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=E50BGBJX;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AC2D8606A686
-	for <linux-kernel@vger.kernel.org>; Mon, 14 Dec 2026 21:35:54 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org AC2D8606A686
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 445CA606A6B9;
+	Mon, 14 Dec 2026 21:35:50 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=L4Alku4U
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple;
-  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1797284155; x=1828820155;
-  h=message-id:date:mime-version:subject:to:cc:references:
-   from:in-reply-to:content-transfer-encoding;
-  bh=GO0BWQyLowD5upGRnD953i3s+uI32cjn+uVjdjIJuEU=;
-  b=L4Alku4UhXUgPyAzPh7zfeYIrsezk6z2ud3OZzAc479bzttE6Sjx9w5p
-   J0pgBrJ/L+Qwk3nu3N4xDMQcn1xtwWgL7/VW2Rr5vdGOIVO9tPUYQU5XH
-   8oLnZ9LhZblpV3FhHThDMPjvlCSskhc6ZqTS2HoPcvbK2kbs5lky2GJXe
-   S3S1ZMOdVESBLAXPm2SGSB9JuFrqEpAqzdhwOz9vBpTlEjXtXVLCHQWQg
-   8Y01Yw85+ic2WD2tC6olbu5uKqNjCF9pAzZ1itAy3KZUD+WpnPy+/lSAZ
-   LN/u5CCO6xXB5yjIfwWp2av6HcCt9ZWUnsZUX37s+05n1i1wwm0dCpvCc
-   Q==;
-X-CSE-ConnectionGUID: CBbewV6hSCur5mnfX14s4A==
-X-CSE-MsgGUID: rJaZ2I4XTJOWPv+YeELOjw==
-X-IronPort-AV: E=McAfee;i="6800,10657,11996"; a="135763"
-X-IronPort-AV: E=Sophos;i="6.29,101,1794902400"; 
-   d="scan'208";a="135763"
-Received: from orviesa010.jf.intel.com ([10.64.159.150])
-  by fmvoesa116.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 14 Dec 2026 13:35:54 -0800
-X-CSE-ConnectionGUID: bhDxjtEfSYOqzpwXf9H59g==
-X-CSE-MsgGUID: LlOC5Ck+Tn6KTMbj8Vb4ZA==
-X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="6.29,101,1794902400"; 
-   d="scan'208";a="8278391"
-Received: from sghuge-mobl2.amr.corp.intel.com (HELO [10.125.109.235]) ([10.125.109.235])
-  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 14 Dec 2026 13:35:53 -0800
-Message-ID: <8a78c325-41c7-4c05-87e3-3e8997a67b59@intel.com>
-Date: Mon, 14 Dec 2026 13:35:53 -0800
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=E50BGBJX
+Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
+ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
+	t=1797284150;
+	b=uik0ePyF6KQwSdufnagYLv5oGSSZ5pGwluFkQcb95+QVNgtpk/t++nwpNS2DsDPeaAen
+	 BYNZM1B/fkvKCXlj3MuBDsDW8S1lHnXQfh7iahseDTTYF0rZkXdpK91Yupx73FiRTLSsC
+	 4Iqvmn9NBUDWCFQWYSnZJnYD9oYyHPhnCkaKhbSQSXLBVVeOJgRLBOGs+bqzhi9gXOdta
+	 Co6B/PD8HSMI8ok5BiVLVqig3xnNXNlBKvNusDkAHPzoBnMtmSCS4qIi78xjHSIaZhXKq
+	 ZzRRhuYxbscH6INnb48knoqu2OgKrvZxZGjTdkTsM6O9gcM019VttTUd/+mUKMga9/Q==
+ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
+	c=relaxed/relaxed; t=1797284150;
+	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
+	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=AUj06TvDXH+QUuCZ8XM3gM1d0pbt8peHz3vh00OXp1o=;
+	b=QHZHkmxLpa3noUi0FKAUfr9rXcYGaAe+PMy2MxGyS6Jh6tX1yBX10SgiWYrWiDTZpzsH
+	 Mut/t1t7HTJAODFSv7lnWM9fJt6sVYGzw+N9UpJUkG2omUFk9axIFBsKJVzThpx0IVK3r
+	 hqbCGxUlK/XQKJxpCqE7FLd71oVH7vrcIauIA2bj3WnuUGQU0ywYY45OBHQNZqOshoCry
+	 levaVaBc+jHjuD5SNrIeglXuX6IcIqN0puunnd099n+RIBAEANzSk203qirIsQe6SIvhR
+	 9J5Wd000Z3+46kP8ISSy5dZfec/PSz0nvdj2zXprkk0DfTUBHUcKsNiFf5Zc9w7bZHg==
+ARC-Authentication-Results: i=1; smtp.kernel.org; 
+	arc=none smtp.remote-ip=100.80.115.77
+Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	(No client certificate requested)
+	by smtp.kernel.org (Postfix) with ESMTPS id DF45B1F01566;
+	Mon, 14 Dec 2026 21:35:48 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797284150;
+	bh=AUj06TvDXH+QUuCZ8XM3gM1d0pbt8peHz3vh00OXp1o=;
+	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
+	b=E50BGBJXJYlL7W8VQUZfYP9ovFkoN6I/H7TvOWZ2O38myB44McdcmBEok+Offk06N
+	 YpVXlKIl+Q3Hn4tMxa6LQHXjTbxvd6pIuz+g2hrkJcdV7Ji20+EH6u/MOA4EdVBfu9
+	 9TOS9VyHIgctPXbi36XOndHGgy6hT36afR6Rsp62ZqISMQX8ea9IBkU29vgbl+5fik
+	 zcLZraFyxCYKRbeeEoTMuVr2ycaDHPKoQrtMhL32X1VvCSTi7FMdHo3vkR7QPKfhM+
+	 awmWfNt4AkiIySoin/YcQ8P/C0tMgd9Ui5l8oRwhGgX6R1zml4pytiwYft56bk4TVI
+	 Nn5bqYp6tWzqg==
+Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
+	by lkml.kernel.org (Postfix) with ESMTP id 6D61B53D56;
+	Mon, 14 Dec 2026 21:35:48 +0000 (UTC)
+From: Robert Ijtsma via B4 Relay <devnull+robertijtsma.gmail.com@kernel.org>
+Date: Mon, 14 Dec 2026 22:35:48 +0100
+Subject: [PATCH net-next v2 5/5] net: ipa: clean up IPA v4.1 register
+ definition formatting
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -73,72 +83,196 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH] x86/microcode/intel: Add Broadwell-X to the old_microcode
- defines
-To: Magnus Leatti <magnusleatti@kernelriot.com>
-Cc: Borislav Petkov <bp@alien8.de>, Thomas Gleixner <tglx@kernel.org>,
- Ingo Molnar <mingo@redhat.com>, Dave Hansen <dave.hansen@linux.intel.com>,
- x86@kernel.org, "H. Peter Anvin" <hpa@zytor.com>,
- Sohil Mehta <sohil.mehta@intel.com>, linux-kernel@vger.kernel.org
-References: <20261209193104.1251538-1-magnusleatti@kernelriot.com>
- <3b699431-5233-4144-834b-4054cdd1a32b@intel.com>
- <20261214212939.793944-1-magnusleatti@kernelriot.com>
-From: Dave Hansen <dave.hansen@intel.com>
-Content-Language: en-US
-Autocrypt: addr=dave.hansen@intel.com; keydata=
- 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
-In-Reply-To: <20261214212939.793944-1-magnusleatti@kernelriot.com>
-Content-Type: text/plain; charset=UTF-8
+Content-Type: text/plain; charset="utf-8"
+Message-Id: <20261214-qcom-ipa-sc8180x-qsb-v2-5-7d2f24402a73@gmail.com>
+References: <20261214-qcom-ipa-sc8180x-qsb-v2-0-7d2f24402a73@gmail.com>
+In-Reply-To: <20261214-qcom-ipa-sc8180x-qsb-v2-0-7d2f24402a73@gmail.com>
+To: Alex Elder <elder@kernel.org>, Andrew Lunn <andrew+netdev@lunn.ch>, 
+ "David S. Miller" <davem@davemloft.net>, Eric Dumazet <edumazet@kernel.org>, 
+ Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>
+Cc: Willem de Bruijn <willemb@google.com>, Simon Horman <horms@kernel.org>, 
+ Konrad Dybcio <konrad.dybcio@oss.qualcomm.com>, netdev@vger.kernel.org, 
+ linux-arm-msm@vger.kernel.org, linux-kernel@vger.kernel.org, 
+ Robert Ijtsma <robertijtsma@gmail.com>
+X-Mailer: b4 0.15.2
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1797284146; l=6304;
+ i=robertijtsma@gmail.com; s=20261122; h=from:subject:message-id;
+ bh=q6vPRiO4UwcA6GrN+/+2MnHuozh+cwcZspsnTKq3wew=;
+ b=mkMXl9e4l480OtOlvH1km6IzKWEYkwp3DQAkeYqmsH5fLW2Q0IV0TRu84AWqQFOuq3/8kPrDj
+ DqEFImtjMUnB0uC1p/ftHZqU/5mqkhN3KHpdvzlgKpaKO7KVZriz6dy
+X-Developer-Key: i=robertijtsma@gmail.com; a=ed25519;
+ pk=qiDyKVqFicxFIR5sB5m+p9SWPKL2/+mMoiQnUx0C9P0=
+X-Endpoint-Received: by B4 Relay for robertijtsma@gmail.com/20261122 with
+ auth_id=1604
+X-Original-From: Robert Ijtsma <robertijtsma@gmail.com>
+Reply-To: robertijtsma@gmail.com
 Content-Transfer-Encoding: 7bit
 
-On 12/14/26 13:30, Magnus Leatti wrote:
-> Thanks for taking it, and for cleaning up the changelog XD~
-> 
-> Do you want me to do the script patch? Hmm... I am afraid plain
-> recursion would pick up the README, license, and the
-> linux-kernel-patches directory in Intel's repo... so I'd only take
-> files named like microcode images (06-4f-01 and so on).
+From: Robert Ijtsma <robertijtsma@gmail.com>
 
-That would be appreciated. It doesn't need to be fancy.
+Align ipa_reg-v4.1.c with the formatting conventions used in the other
+IPA register definition files:
+- Update the file copyright header.
+- Align TIMER_BASE_VALUE and ENDP_RSRC_GRP field definitions and add
+  their tick-count and reserved-bits comments.
+- Place ENDP_INIT_CTRL (0x00000800) and ENDP_FILTER_ROUTER_HSH_CFG
+  (0x0000085c) in register-offset order and remove the stray blank line
+  in reg_array[].
+
+No functional change.
+
+Suggested-by: Alex Elder <elder@kernel.org>
+Signed-off-by: Robert Ijtsma <robertijtsma@gmail.com>
+---
+ drivers/net/ipa/reg/ipa_reg-v4.1.c | 77 ++++++++++++++++++++------------------
+ 1 file changed, 41 insertions(+), 36 deletions(-)
+
+diff --git a/drivers/net/ipa/reg/ipa_reg-v4.1.c b/drivers/net/ipa/reg/ipa_reg-v4.1.c
+index 5a80c4a5dc68..f112646d9ba2 100644
+--- a/drivers/net/ipa/reg/ipa_reg-v4.1.c
++++ b/drivers/net/ipa/reg/ipa_reg-v4.1.c
+@@ -1,6 +1,8 @@
+ // SPDX-License-Identifier: GPL-2.0
+ 
+-/* Copyright (C) 2022 Linaro Ltd. */
++/* Copyright (C) 2022-2024 Linaro Ltd.
++ * Copyright (C) 2026 Robert Ijtsma
++ */
+ 
+ #include <linux/array_size.h>
+ #include <linux/bits.h>
+@@ -234,6 +236,14 @@ static const u32 reg_dst_rsrc_grp_23_rsrc_type_fmask[] = {
+ REG_STRIDE_FIELDS(DST_RSRC_GRP_23_RSRC_TYPE, dst_rsrc_grp_23_rsrc_type,
+ 		  0x00000504, 0x0020);
+ 
++static const u32 reg_endp_init_ctrl_fmask[] = {
++						/* Bit 0 reserved */
++	[ENDP_DELAY]					= BIT(1),
++						/* Bits 2-31 reserved */
++};
++
++REG_STRIDE_FIELDS(ENDP_INIT_CTRL, endp_init_ctrl, 0x00000800, 0x0070);
++
+ static const u32 reg_endp_init_cfg_fmask[] = {
+ 	[FRAG_OFFLOAD_EN]				= BIT(0),
+ 	[CS_OFFLOAD_EN]					= GENMASK(2, 1),
+@@ -319,8 +329,9 @@ static const u32 reg_endp_init_hol_block_en_fmask[] = {
+ REG_STRIDE_FIELDS(ENDP_INIT_HOL_BLOCK_EN, endp_init_hol_block_en,
+ 		  0x0000082c, 0x0070);
+ 
++/* Entire register is a tick count */
+ static const u32 reg_endp_init_hol_block_timer_fmask[] = {
+-	[TIMER_BASE_VALUE] = GENMASK(31, 0),
++	[TIMER_BASE_VALUE]				= GENMASK(31, 0),
+ };
+ 
+ REG_STRIDE_FIELDS(ENDP_INIT_HOL_BLOCK_TIMER, endp_init_hol_block_timer,
+@@ -339,7 +350,8 @@ static const u32 reg_endp_init_deaggr_fmask[] = {
+ REG_STRIDE_FIELDS(ENDP_INIT_DEAGGR, endp_init_deaggr, 0x00000834, 0x0070);
+ 
+ static const u32 reg_endp_init_rsrc_grp_fmask[] = {
+-	[ENDP_RSRC_GRP] = GENMASK(1, 0),
++	[ENDP_RSRC_GRP]					= GENMASK(1, 0),
++						/* Bits 2-31 reserved */
+ };
+ 
+ REG_STRIDE_FIELDS(ENDP_INIT_RSRC_GRP, endp_init_rsrc_grp, 0x00000838, 0x0070);
+@@ -363,6 +375,30 @@ static const u32 reg_endp_status_fmask[] = {
+ 
+ REG_STRIDE_FIELDS(ENDP_STATUS, endp_status, 0x00000840, 0x0070);
+ 
++static const u32 reg_endp_filter_router_hsh_cfg_fmask[] = {
++	[FILTER_HASH_MSK_SRC_ID]			= BIT(0),
++	[FILTER_HASH_MSK_SRC_IP]			= BIT(1),
++	[FILTER_HASH_MSK_DST_IP]			= BIT(2),
++	[FILTER_HASH_MSK_SRC_PORT]			= BIT(3),
++	[FILTER_HASH_MSK_DST_PORT]			= BIT(4),
++	[FILTER_HASH_MSK_PROTOCOL]			= BIT(5),
++	[FILTER_HASH_MSK_METADATA]			= BIT(6),
++	[FILTER_HASH_MSK_ALL]				= GENMASK(6, 0),
++						/* Bits 7-15 reserved */
++	[ROUTER_HASH_MSK_SRC_ID]			= BIT(16),
++	[ROUTER_HASH_MSK_SRC_IP]			= BIT(17),
++	[ROUTER_HASH_MSK_DST_IP]			= BIT(18),
++	[ROUTER_HASH_MSK_SRC_PORT]			= BIT(19),
++	[ROUTER_HASH_MSK_DST_PORT]			= BIT(20),
++	[ROUTER_HASH_MSK_PROTOCOL]			= BIT(21),
++	[ROUTER_HASH_MSK_METADATA]			= BIT(22),
++	[ROUTER_HASH_MSK_ALL]				= GENMASK(22, 16),
++						/* Bits 23-31 reserved */
++};
++
++REG_STRIDE_FIELDS(ENDP_FILTER_ROUTER_HSH_CFG, endp_filter_router_hsh_cfg,
++		  0x0000085c, 0x0070);
++
+ /* Valid bits defined by enum ipa_irq_id; only used for GSI_EE_AP */
+ REG(IPA_IRQ_STTS, ipa_irq_stts, 0x00003008 + 0x1000 * GSI_EE_AP);
+ 
+@@ -391,46 +427,13 @@ REG_STRIDE(IRQ_SUSPEND_EN, irq_suspend_en,
+ REG_STRIDE(IRQ_SUSPEND_CLR, irq_suspend_clr,
+ 	   0x00003038 + 0x1000 * GSI_EE_AP, 0x0004);
+ 
+-static const u32 reg_endp_init_ctrl_fmask[] = {
+-	[ENDP_DELAY]					= BIT(1),
+-};
+-
+-REG_STRIDE_FIELDS(ENDP_INIT_CTRL, endp_init_ctrl, 0x800, 0x70);
+-
+-static const u32 reg_endp_filter_router_hsh_cfg_fmask[] = {
+-	[FILTER_HASH_MSK_SRC_ID]			= BIT(0),
+-	[FILTER_HASH_MSK_SRC_IP]			= BIT(1),
+-	[FILTER_HASH_MSK_DST_IP]			= BIT(2),
+-	[FILTER_HASH_MSK_SRC_PORT]			= BIT(3),
+-	[FILTER_HASH_MSK_DST_PORT]			= BIT(4),
+-	[FILTER_HASH_MSK_PROTOCOL]			= BIT(5),
+-	[FILTER_HASH_MSK_METADATA]			= BIT(6),
+-	[FILTER_HASH_MSK_ALL]				= GENMASK(6, 0),
+-						/* Bits 7-15 reserved */
+-	[ROUTER_HASH_MSK_SRC_ID]			= BIT(16),
+-	[ROUTER_HASH_MSK_SRC_IP]			= BIT(17),
+-	[ROUTER_HASH_MSK_DST_IP]			= BIT(18),
+-	[ROUTER_HASH_MSK_SRC_PORT]			= BIT(19),
+-	[ROUTER_HASH_MSK_DST_PORT]			= BIT(20),
+-	[ROUTER_HASH_MSK_PROTOCOL]			= BIT(21),
+-	[ROUTER_HASH_MSK_METADATA]			= BIT(22),
+-	[ROUTER_HASH_MSK_ALL]				= GENMASK(22, 16),
+-						/* Bits 23-31 reserved */
+-};
+-
+-REG_STRIDE_FIELDS(ENDP_FILTER_ROUTER_HSH_CFG, endp_filter_router_hsh_cfg,
+-		  0x0000085c, 0x0070);
+-
+ static const struct reg *reg_array[] = {
+-	[ENDP_INIT_CTRL] = &reg_endp_init_ctrl,
+-	[ENDP_FILTER_ROUTER_HSH_CFG] = &reg_endp_filter_router_hsh_cfg,
+ 	[COMP_CFG]			= &reg_comp_cfg,
+ 	[CLKON_CFG]			= &reg_clkon_cfg,
+ 	[ROUTE]				= &reg_route,
+ 	[SHARED_MEM_SIZE]		= &reg_shared_mem_size,
+ 	[QSB_MAX_WRITES]		= &reg_qsb_max_writes,
+ 	[QSB_MAX_READS]			= &reg_qsb_max_reads,
+-
+ 	[FILT_ROUT_HASH_FLUSH]		= &reg_filt_rout_hash_flush,
+ 	[STATE_AGGR_ACTIVE]		= &reg_state_aggr_active,
+ 	[IPA_BCR]			= &reg_ipa_bcr,
+@@ -444,6 +447,7 @@ static const struct reg *reg_array[] = {
+ 	[SRC_RSRC_GRP_23_RSRC_TYPE]	= &reg_src_rsrc_grp_23_rsrc_type,
+ 	[DST_RSRC_GRP_01_RSRC_TYPE]	= &reg_dst_rsrc_grp_01_rsrc_type,
+ 	[DST_RSRC_GRP_23_RSRC_TYPE]	= &reg_dst_rsrc_grp_23_rsrc_type,
++	[ENDP_INIT_CTRL]		= &reg_endp_init_ctrl,
+ 	[ENDP_INIT_CFG]			= &reg_endp_init_cfg,
+ 	[ENDP_INIT_NAT]			= &reg_endp_init_nat,
+ 	[ENDP_INIT_HDR]			= &reg_endp_init_hdr,
+@@ -457,6 +461,7 @@ static const struct reg *reg_array[] = {
+ 	[ENDP_INIT_RSRC_GRP]		= &reg_endp_init_rsrc_grp,
+ 	[ENDP_INIT_SEQ]			= &reg_endp_init_seq,
+ 	[ENDP_STATUS]			= &reg_endp_status,
++	[ENDP_FILTER_ROUTER_HSH_CFG]	= &reg_endp_filter_router_hsh_cfg,
+ 	[IPA_IRQ_STTS]			= &reg_ipa_irq_stts,
+ 	[IPA_IRQ_EN]			= &reg_ipa_irq_en,
+ 	[IPA_IRQ_CLR]			= &reg_ipa_irq_clr,
+
+-- 
+2.56.1
+
+
