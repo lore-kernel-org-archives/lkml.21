@@ -1,54 +1,65 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.231.139
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=202.38.64.46
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797209025;
-	b=2pajy0p+m9GAnO3K8jfJSmKkVkZ8f+3X1Ib1lHZtIjAwC5Mpa2j9jWsPWbbEqUFABY2p
-	 M0TzkKlRgjpbFh9df4KRs+/OCeVkwjI72/+LRh9QCLJG2sxPiFPNleEK1IwKc/wffTMD0
-	 //D09sW7rD4TIGIATEDbO5uIAKsBDiExdglXEf6OBPL90JI3Kv3GbplJIY8PUUdaebn8Y
-	 fEGq6L8cqSc5g5XXDoZshqefHZqe7Ik0V2yolBbZvi1LCn4E9R99GWFgcYLtsGF1Qa44M
-	 1pLjrs+d3XHm9V2g55DWuNjB3iLBEHzutbcFFYS+k6fJemXRd1+IUDaZz5L0rFNkA6g==
+	t=1797209098;
+	b=zItZDmWN5eisVIN9nKujLL6pz3jSh1bcGe1ACutXy2nJxn7MCjbJ6OHzeNYokFdfl0Eh
+	 aWwAopTAER02xA1aHpzo+tgRHuWCwGHcgJtVSFI0BjFWKWQn+R8jAfls2/yJeORaGehb2
+	 CA0hdmsbUuI83Pc4OEYrf7fVb0B4ByUfGd4B38YTj3CVf+zfaLBnUgxZImv/vrgb4l1qT
+	 bTmjY86cYEpZfusjdYJLHgD3xcxWOn5uLafDOyW4vEq8CW+BJCpKLzv1PRPjc3JIHTCy3
+	 Teh05hRDUTZ9wjb9qdN/7sfoR4a5rhMFFJ3NBwtHo1abFqxtfleuUklNb6hfxtTXQ0w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797209025;
-	h=DMARC-Filter:Received:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
-	 X-Gm-Message-State:MIME-Version:X-Received:Date:
-	 X-Google-Appengine-App-Id:X-Google-Appengine-App-Id-Alias:Message-ID:
-	 Subject:From:To:Content-Type;
-	bh=Jl6IoivLeI4YBbFeJKU969wMVukd0P9bQzMLHRZemUg=;
-	b=YhlzSbUHXCmf/5EPT940etYhCVSipzUu1jN1vstEwnPcYeYdBQra3tkW9SjnIgswY1gX
-	 ryPOvgsNknH5BmgIKVzr/2pziOMm+mx09BtcsXF9zN3P72sV1XkYJh/0RySrQGsTcL44Y
-	 YT1lW+A7kvokjPJFIsqp/9L4tyr2g+qvJrz6K1ZN1t+GvwJqkTFKg+jIkbC11py/Li3Gq
-	 SVv7O/M2DUtHd/B+Q0pfJUS43U8ghOtQ4z/z0ioOCud3x6j0s4cHJB1wwNplmLW8SjW/9
-	 4Etp1PIcIIVnmXK5FngNDj8t6BYUefqrWizCPLjaVMc+SbpAWnR9iBjXyh20Hb6XRcg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797209098;
+	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
+	 Message-ID:In-Reply-To:References:Content-Type:
+	 Content-Transfer-Encoding:MIME-Version:X-CM-TRANSID:
+	 X-Coremail-Antispam:X-CM-SenderInfo;
+	bh=km5k7FEwMl9+3fkqpUOGETU3qGZuZqIZu7bN1Oj2W8M=;
+	b=jTdWlxXFzDAkdkd8hQnYnFkRboIQxnsw1gWtUdQrtJYjfMqytKRte1HmtfmzrPV1CsyY
+	 puaai5Ww2H1eq+op5Fjm9w0enE37EfueF1wDr1hoNT9v2B7qlJWRcCMKsu2Y3Z2ucNkZo
+	 CmqvMTrlMpdhOeQQeIqXWro79sJNGP2GO0m9EGKJdaSRS1agV0bVplUUGw07FwGPwN2S1
+	 OH4xy1pnY5R4p176sTrL6l23LIjLKEmXWWlKcCO+b9B39TaT/WQ2xgi47lLePwZBnUNTq
+	 Rr8Bq7uX/sz+x3COxTOGnzRqjmfSBcWa3S1MufaMn1dy/iBv+YbMiMroAnEOV3ss4Uw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=fail header.from=syzkaller.appspotmail.com;
-	spf=pass smtp.mailfrom=M3KW2WVRGUFZ5GODRSRYTGD7.apphosting.bounces.google.com;
-	arc=none smtp.remote-ip=74.125.231.139
-Received: from mail-oo2-f11.google.com (mail-oo2-f11.google.com [74.125.231.139])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
-	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1A9B5606A327
-	for <linux-kernel@vger.kernel.org>; Mon, 14 Dec 2026 00:43:44 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 1A9B5606A327
-Authentication-Results: smtp.subspace.kernel.org; dmarc=fail (p=none dis=none) header.from=syzkaller.appspotmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=M3KW2WVRGUFZ5GODRSRYTGD7.apphosting.bounces.google.com
-Received: by mail-oo2-f11.google.com with SMTP id 006d021491bc7-71b9fb2b4beso1018544eaf.1
-        for <linux-kernel@vger.kernel.org>; Sun, 13 Dec 2026 16:43:44 -0800 (PST)
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797209024; x=1797813824;
-        h=content-type:to:from:subject:message-id:date:mime-version
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=Jl6IoivLeI4YBbFeJKU969wMVukd0P9bQzMLHRZemUg=;
-        b=atY4dFb6C3eGB/ACi7jATYQ9Upu8zCl+lW+ZTE2clVPjmT6FwAkxbRioHTE5Tk46YP
-         1uVzgZ6WlRbYTs2iVncT0Vuum+mJF8bWlmDIpFm4YBj9Jv8UL69SR4q/UeHlIfPND+4P
-         j9TGtgIjNuFrsjP36qL3E1z8KGJ9jjBfC9AbWs4kDorEQYptgN0zV7BhdkQEgjYuDnO4
-         QKWEfRcwkXnIXDw4uPq2O2RcgVHaYib0uTjNP31ndK6Y69ARxb4dKvDPmAES7ZyNvKY8
-         qRLDhi/yovVu+YmbP1aBB/rdmztMGzIHlhDSwkLFcCfxteozmFLx0VyJ7BOzDOFjZwYJ
-         I5tw==
-X-Forwarded-Encrypted: i=1; AL+hErFzUQR2QApZE93B0hRursVTEEaH6XRpMjEz+SfUts1vHKWfO2mzU0X2012dZ/D4y2k5yuVxlT2M0Cm4GxY=@vger.kernel.org
-X-Gm-Message-State: APuU4Z+t3HbjqbEK1o5zF5x8RslW4eejzZbQ/y+AontvK67vTjmrGBOf
-	lVkOuXhmXOHEL55D/DSkpvK2wU70ZB0VEi0esOg3SSVAxkpxBsSMnOlBY1vIZBU5zJ8Ei8yuxkp
-	y8aeAiIMgs2/ZIuw+7AdxstDmwjd1s/ZOkwUXmtPD7ShwDuWcOwzCVbftZBs=
+	dmarc=pass header.from=mail.ustc.edu.cn;
+	spf=pass smtp.mailfrom=mail.ustc.edu.cn;
+	dkim=pass header.d=mail.ustc.edu.cn header.i=@mail.ustc.edu.cn header.a=rsa-sha256 header.s=dkim header.b=SyVRVWte;
+	arc=none smtp.remote-ip=202.38.64.46
+Received: from ustc.edu.cn (smtp.ustc.edu.cn [202.38.64.46])
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id D7608606A31D;
+	Mon, 14 Dec 2026 00:44:54 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D7608606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=mail.ustc.edu.cn
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=mail.ustc.edu.cn
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (1024-bit key, unprotected) header.d=mail.ustc.edu.cn header.i=@mail.ustc.edu.cn header.a=rsa-sha256 header.s=dkim header.b=SyVRVWte
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+	d=mail.ustc.edu.cn; s=dkim; h=Received:From:To:Cc:Subject:Date:
+	Message-ID:In-Reply-To:References:Content-Type:
+	Content-Transfer-Encoding:MIME-Version; bh=km5k7FEwMl9+3fkqpUOGE
+	TU3qGZuZqIZu7bN1Oj2W8M=; b=SyVRVWteVhyVCFjN7IC9cbI5WvT63vkvTbxUL
+	kNTO2McQjTNBPH3NSEmzqnJ/MBfH72MIyl+qLe50ruD2wSHSlJVmCO4+3r17bJve
+	B3OnxdhRnbDTFdBU4pLxVUuCNwCFZ4GijtTsRdWWkjEV6Wp40rr3aicFWtcU/7W6
+	BjhxiE=
+Received: from [127.0.1.1] (unknown [114.214.176.8])
+	by mailimap2024 (Coremail) with SMTP id 3pYKCgBHtyv4Ox9rvstdAQ--.3737S2;
+	Mon, 14 Dec 2026 08:44:40 +0800 (CST)
+From: Qianhui Xu <xiaqinghuan@mail.ustc.edu.cn>
+To: Bryan O'Donoghue <bryan.odonoghue@linaro.org>, linux-media@vger.kernel.org
+Cc: Mauro Carvalho Chehab <mchehab@kernel.org>,
+ Loic Poulain <loic.poulain@oss.qualcomm.com>,
+ Vladimir Zapolskiy <vladimir.zapolskiy@linaro.org>,
+ linux-arm-msm@vger.kernel.org, linux-kernel@vger.kernel.org
+Subject: Re: [PATCH v2 2/2] media: camss: video: factor pipeline stream on/off
+ into a helper
+Date: Mon, 14 Dec 2026 08:44:40 +0800
+Message-ID: <179720908085.67379.6290945544189264945@mail.ustc.edu.cn>
+In-Reply-To:
+ <CAFEp6-2PjOg6wJ5SotsdGkkOvqeDHLbZo8w9s746LgfJTnpfvw@mail.gmail.com>
+References: <20261031041154.308030-1-xiaqinghuan@mail.ustc.edu.cn>    
+ <20261031041154.308030-3-xiaqinghuan@mail.ustc.edu.cn>    
+ <CAFEp6-2PjOg6wJ5SotsdGkkOvqeDHLbZo8w9s746LgfJTnpfvw@mail.gmail.com>    
+ <179630866936.3175234.9569113122711398222@mail.ustc.edu.cn>
+Content-Type: text/plain; charset="us-ascii"
+Content-Transfer-Encoding: 7bit
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -58,147 +69,44 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-X-Received: by 2002:a05:6820:188a:b0:715:453:c6e2 with SMTP id
- 006d021491bc7-71c623b4865mr4975957eaf.33.1797209024109; Sun, 13 Dec 2026
- 16:43:44 -0800 (PST)
-Date: Sun, 13 Dec 2026 16:43:44 -0800
-X-Google-Appengine-App-Id: s~syzkaller
-X-Google-Appengine-App-Id-Alias: syzkaller
-Message-ID: <6b1f3bc0.a1cee5ca.f58e.01d5.GAE@google.com>
-Subject: [syzbot] [kernel?] KCSAN: data-race in desc_read / prb_reserve_in_last
-From: syzbot <syzbot+47fe5759330eb5583183@syzkaller.appspotmail.com>
-To: adilger.kernel@dilger.ca, jack@suse.cz, libaokun@linux.alibaba.com, 
-	linux-ext4@vger.kernel.org, linux-kernel@vger.kernel.org, 
-	ojaswin@linux.ibm.com, ritesh.list@gmail.com, syzkaller-bugs@googlegroups.com, 
-	tytso@mit.edu, yi.zhang@huawei.com
-Content-Type: text/plain; charset="UTF-8"
+X-CM-TRANSID:3pYKCgBHtyv4Ox9rvstdAQ--.3737S2
+X-Coremail-Antispam: 1UD129KBjvdXoWruF1xAr15Kr1DJw1rKr13CFg_yoWfAFgEkr
+	WqyryDGw40grs2q3W3urWUWFWjqayvkry5Arn8Ar12yry5AF48GF4qkryfAF1xta45JFsY
+	ga4kX3yjk3Wa9jkaLaAFLSUrUUUUjb8apTn2vfkv8UJUUUU8Yxn0WfASr-VFAUDa7-sFnT
+	9fnUUIcSsGvfJTRUUUb28YjsxI4VWDJwAYFVCjjxCrM7AC8VAFwI0_Gr0_Xr1l1xkIjI8I
+	6I8E6xAIw20EY4v20xvaj40_Wr0E3s1l1IIY67AEw4v_Jr0_Jr4l8cAvFVAK0II2c7xJM2
+	8CjxkF64kEwVA0rcxSw2x7M28EF7xvwVC0I7IYx2IY67AKxVW7JVWDJwA2z4x0Y4vE2Ix0
+	cI8IcVCY1x0267AKxVWxJVW8Jr1l84ACjcxK6I8E87Iv67AKxVWxJr0_GcWl84ACjcxK6I
+	8E87Iv6xkF7I0E14v26rxl6s0DM2AIxVAIcxkEcVAq07x20xvEncxIr21l5I8CrVACY4xI
+	64kE6c02F40Ex7xfMcIj6xIIjxv20xvE14v26r1j6r18McIj6I8E87Iv67AKxVWUJVW8Jw
+	Am72CE4IkC6x0Yz7v_Jr0_Gr1lF7xvr2IY64vIr41lc7CjxVAaw2AFwI0_JF0_Jw1l42xK
+	82IYc2Ij64vIr41l4I8I3I0E4IkC6x0Yz7v_Jr0_Gr1lx2IqxVAqx4xG67AKxVWUJVWUGw
+	C20s026x8GjcxK67AKxVWUGVWUWwC2zVAF1VAY17CE14v26r126r1DMIIYrxkI7VAKI48J
+	MIIF0xvE2Ix0cI8IcVAFwI0_Jr0_JF4lIxAIcVC0I7IYx2IY6xkF7I0E14v26r1j6r4UMI
+	IF0xvE42xK8VAvwI8IcIk0rVWUJVWUCwCI42IY6I8E87Iv67AKxVWUJVW8JwCI42IY6I8E
+	87Iv6xkF7I0E14v26r1j6r4UYxBIdaVFxhVjvjDU0xZFpf9x07jeT5dUUUUU=
+X-CM-SenderInfo: 50ld1x5qjk3t3q6ptxnoox23vfohv3gofq/1tbiAREAB2sd2SQZSgA7s0
 
-Hello,
+Adding Mauro, who maintains this area and was missing from my
+original posting -- apologies for the incomplete Cc.
 
-syzbot found the following issue on:
+Hi Loic, Bryan,
 
-HEAD commit:    b3b75d4f18c4 Merge tag 'kbuild-fixes-7.4-3' of git://git.k..
-git tree:       upstream
-console output: https://syzkaller.appspot.com/x/log.txt?x=15fdbd9b580000
-kernel config:  https://syzkaller.appspot.com/x/.config?x=56904b035e217f5a
-dashboard link: https://syzkaller.appspot.com/bug?extid=47fe5759330eb5583183
-compiler:       Debian clang version 22.1.8 (1~deb13u5), Debian LLD 22.1.8
+A short follow-up on my reply from Dec 3: the four points are answered there
+(walk shape taken as is; -ENOTUNIQ silently ends the walk at
+camss-video.c:284-285; two enabled source links belongs to the pixel-path
+series; v3 would be three lines at 284 if you want the error handled now).
 
-Unfortunately, I don't have any reproducer for this issue yet.
+Nothing has changed on my side since then, and v2 still applies to current
+master.  What I would like to know is simply whether the direction is
+acceptable: either "v2 as is is fine, it is queued" or "wait for the
+pixel-path series" is an answer I can act on.  If you would rather I fold the
+-ENOTUNIQ handling in now, I will send a v3 with that one hunk changed and
+nothing else.
 
-Downloadable assets:
-disk image: https://storage.googleapis.com/syzbot-assets/513855350936/disk-b3b75d4f.raw.xz
-vmlinux: https://storage.googleapis.com/syzbot-assets/4eeeaac5233e/vmlinux-b3b75d4f.xz
-kernel image: https://storage.googleapis.com/syzbot-assets/b2e90a57bad8/bzImage-b3b75d4f.xz
+(AI-assisted; I reviewed the patches, built them, and ran the camera pipeline
+on the hardware.)
 
-AI-generated root cause summary:
-In kernel/printk/printk_ringbuffer.c, desc_read() locklessly copies struct
-prb_data_blk_lpos (desc->text_blk_lpos) via plain memcpy() whenever the initial
-descriptor state check (desc_read:A) sees a non-reserved state such as
-desc_committed. Concurrently, another CPU in prb_reserve_in_last() can reopen
-that desc_committed descriptor via desc_reopen_last() (transitioning state_var
-back to desc_reserved with the same descriptor ID) and modify
-d->text_blk_lpos.next via a plain write in data_realloc() (or both begin and
-next in data_alloc()). In addition to the unannotated concurrent accesses
-triggering KCSAN, if the writer finalizes the reopened descriptor via
-prb_final_commit() before desc_read() re-reads state_var at desc_read:E,
-desc_read() sees desc_finalized with the unchanged ID and fails to detect that
-text_blk_lpos was modified in between, returning stale or torn block positions.
+Thanks,
+Qianhui
 
-full analysis:  https://syzkaller.appspot.com/x/ai_root_cause?x=47fe5759330eb5583183
-
-IMPORTANT: if you fix the issue, please add the following tag to the commit:
-Reported-by: syzbot+47fe5759330eb5583183@syzkaller.appspotmail.com
-
-==================================================================
-BUG: KCSAN: data-race in desc_read / prb_reserve_in_last
-
-write to 0xffffffff87091ea0 of 8 bytes by interrupt on cpu 0:
- data_realloc kernel/printk/printk_ringbuffer.c:1227 [inline]
- prb_reserve_in_last+0xa0b/0xb50 kernel/printk/printk_ringbuffer.c:1494
- vprintk_store+0x45b/0x910 kernel/printk/printk.c:2328
- vprintk_emit+0x1a4/0x580 kernel/printk/printk.c:2455
- vprintk_default+0x26/0x30 kernel/printk/printk.c:2494
- vprintk+0x1d/0x30 kernel/printk/printk_safe.c:82
- _printk+0x79/0xa0 kernel/printk/printk.c:2504
- print_daily_error_info+0x28a/0x300 fs/ext4/super.c:3829
- call_timer_fn+0x36/0x280 kernel/time/timer.c:1749
- expire_timers kernel/time/timer.c:1800 [inline]
- __run_timers kernel/time/timer.c:2375 [inline]
- __run_timer_base+0x40c/0x610 kernel/time/timer.c:2387
- run_timer_base kernel/time/timer.c:2396 [inline]
- run_timer_softirq+0x31/0x70 kernel/time/timer.c:2406
- handle_softirqs+0x109/0x310 kernel/softirq.c:669
- __do_softirq kernel/softirq.c:703 [inline]
- invoke_softirq kernel/softirq.c:542 [inline]
- __irq_exit_rcu+0x40/0xf0 kernel/softirq.c:786
- instr_sysvec_apic_timer_interrupt arch/x86/kernel/apic/apic.c:1062 [inline]
- sysvec_apic_timer_interrupt+0x74/0x80 arch/x86/kernel/apic/apic.c:1062
- asm_sysvec_apic_timer_interrupt+0x1a/0x20 arch/x86/include/asm/idtentry.h:674
- __sanitizer_cov_trace_pc+0x5e/0x80 kernel/kcov.c:228
- xas_find+0x3de/0x3f0 lib/xarray.c:1435
- find_get_entry mm/filemap.c:2114 [inline]
- find_lock_entries+0xd4/0x5d0 mm/filemap.c:2218
- shmem_undo_range+0x1dd/0xd10 mm/shmem.c:1382
- shmem_truncate_range mm/shmem.c:1536 [inline]
- shmem_evict_inode+0x140/0x500 mm/shmem.c:1680
- evict+0x301/0x570 fs/inode.c:829
- iput_final fs/inode.c:2036 [inline]
- iput+0x44f/0x5d0 fs/inode.c:2085
- dentry_unlink_inode+0x29a/0x2b0 fs/dcache.c:510
- dentry_kill+0x135/0x4f0 fs/dcache.c:857
- finish_dput+0x16/0x1d0 fs/dcache.c:1032
- dput+0x43/0x50 fs/dcache.c:1073
- __fput+0x45c/0x660 fs/file_table.c:520
- fput_close_sync+0xd5/0x1d0 fs/file_table.c:618
- filp_close_sync fs/open.c:1574 [inline]
- __do_sys_close fs/open.c:1597 [inline]
- __se_sys_close fs/open.c:1584 [inline]
- __x64_sys_close+0x55/0xf0 fs/open.c:1584
- x64_sys_call+0x812/0x2550 arch/x86/include/generated/asm/syscalls_64.h:4
- do_syscall_x64 arch/x86/entry/syscall_64.c:61 [inline]
- do_syscall_64+0x11e/0x3a0 arch/x86/entry/syscall_64.c:89
- entry_SYSCALL_64_after_hwframe+0x77/0x7f
-
-read to 0xffffffff87091e98 of 16 bytes by task 3001 on cpu 1:
- desc_read+0xfe/0x220 kernel/printk/printk_ringbuffer.c:495
- desc_read_finalized_seq kernel/printk/printk_ringbuffer.c:1930 [inline]
- prb_read kernel/printk/printk_ringbuffer.c:1978 [inline]
- _prb_read_valid+0x125/0x610 kernel/printk/printk_ringbuffer.c:2168
- prb_read_valid+0x3c/0x60 kernel/printk/printk_ringbuffer.c:2240
- syslog_print+0x104/0x550 kernel/printk/printk.c:1612
- do_syslog+0x52b/0x7f0 kernel/printk/printk.c:1763
- __do_sys_syslog kernel/printk/printk.c:1855 [inline]
- __se_sys_syslog kernel/printk/printk.c:1853 [inline]
- __x64_sys_syslog+0x41/0x50 kernel/printk/printk.c:1853
- x64_sys_call+0x1d36/0x2550 arch/x86/include/generated/asm/syscalls_64.h:104
- do_syscall_x64 arch/x86/entry/syscall_64.c:61 [inline]
- do_syscall_64+0x11e/0x3a0 arch/x86/entry/syscall_64.c:89
- entry_SYSCALL_64_after_hwframe+0x77/0x7f
-
-Reported by Kernel Concurrency Sanitizer on:
-CPU: 1 UID: 0 PID: 3001 Comm: klogd Not tainted syzkaller #0 PREEMPT(lazy) 
-Hardware name: Google Google Compute Engine/Google Compute Engine, BIOS Google 11/25/2026
-==================================================================
-
-
----
-This report is generated by a bot. It may contain errors.
-See https://goo.gl/tpsmEJ for more information about syzbot.
-syzbot engineers can be reached at syzkaller@googlegroups.com.
-
-syzbot will keep track of this issue. See:
-https://goo.gl/tpsmEJ#status for how to communicate with syzbot.
-
-If the report is already addressed, let syzbot know by replying with:
-#syz fix: exact-commit-title
-
-If you want to overwrite report's subsystems, reply with:
-#syz set subsystems: new-subsystem
-(See the list of subsystem names on the web dashboard)
-
-If the report is a duplicate of another one, reply with:
-#syz dup: exact-subject-of-another-report
-
-If you want to undo deduplication, reply with:
-#syz undup
