@@ -1,74 +1,49 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=216.40.44.15
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=217.140.110.172
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797257043;
-	b=ZHd9+yyEynoiRVfoyf2wq3Gjb1r5653DzU9gjf+oB3nW3VrJVupdWWxDc4DxUxgPK0S7
-	 +uJC+X9uPZ7bfbtCPP23hPYoWXVBjab/HeUvGTGWZredSLP0yxdorw4tZk3BTIeXR34CK
-	 j2Nbqhy246HwjQWw0F9iI09LVp40G6iu8YnrPVKlvBLYrCg5A4dsMEnIYnFXaaFlwe1cD
-	 aBkvqfWj0LsGa3Sw76xucFCahcygj3as/otNrCAtOrFHlPE4656kFv9QRetlB6kQlkuak
-	 +0/lzhOHBhLDBvMJZPK5feF6w399jgNTcI0we0+SmINNiU4hWA1E716S8+3mIfZlSgQ==
+	t=1797257064;
+	b=owwR8ZjuVqqWjpmz9p5ZqRRn4srwUY3dR7la4CJbcrMFR3nakekwx+15/8r1px8kyANK
+	 PCY5srx1ajjgynm+auibWF25tAAOwz6W1jNcfTd/EMdsRST9F1mjL0sDcbq4imVw6upCp
+	 KxLzhK8Vyh4xbGRIaVZb1eP1PRRPR+zqjj8YQR5WKeAeeiVHOfvGohH+U7nM5u0snc5vI
+	 oonVk0+XG5GvcA51OGnLHUETJLNKrLeKlYdwKwuRdBYdKbfPoyNbC/xfNivOdbCu8u6bB
+	 J//km//vYoNWLj+KNTXTh4IHh2JwRQMAr6DeknWh4AQVPqeE5HGRM8UqJAp6gZpVeZw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797257043;
-	h=DMARC-Filter:Received:Received:Date:From:To:Cc:Subject:Message-ID:
-	 In-Reply-To:References:X-Mailer:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding:X-Rspamd-Queue-Id:X-Stat-Signature:
-	 X-Spam-Status:X-Rspamd-Server:X-Session-Marker:X-Session-ID:
-	 DKIM-Signature:X-HE-Tag:X-HE-Meta;
-	bh=E2ogpMpDghb5KN+DVB8cSKkG6jI4VR6CwexzzZkUVfs=;
-	b=BuTjnu+i4/VWY90Cwj2gQxa3xuK5quMe1DCNjrF3IKO+PSwI1HVsmjc8CnFMO9ybnIWH
-	 t2wZVNDGBu7JT7rUDh7cH0aBUJNwPP6wBjniYcwHzb9hAoWMcb0YVx76IG5x/mOxt0FIp
-	 0/UmYdF7+XGmKwaM7crz72FvWSeCpj2FX3+4lzCcKq9p85XtWY5jUWvqmekNdbTVuMqNg
-	 KlM2Fs0B077GmohDfDGjVK1fpa2u26bHuu1zugS14me/QsuOPZGHN6W1eyn2fsxrzrGkA
-	 Pp42/OYL3gl9fGbzbnAm7PoB5I/RLhWDUilEZmubuiiBD5szNw5EcY2yMlgOuaWZcQQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797257064;
+	h=DMARC-Filter:Received:Received:DKIM-Signature:Message-ID:Date:
+	 MIME-Version:User-Agent:Subject:To:Cc:References:Content-Language:
+	 From:In-Reply-To:Content-Type:Content-Transfer-Encoding;
+	bh=NwS4vZPzOoYIx8AvoCluN8PL6V6Ncb+FZpwU1LCZP2c=;
+	b=TfsO32lY76JR9MdHP7Q871LIcXdAlPHjmYn/xrty3GNY6aUtHzL1I5yhgmXMEVI4Ag/J
+	 0HbptYA0lZGrr5XR70B3BXPQcALcF0Pj37Xww7joUbBXaoSXUQPi+LPW8VckuXdPZEoTz
+	 MpJuwCvpFsNivcMWDfjvFPVnhdooM6s+3dHoKWUN8d4JPMAz2+VzyzOOzYz1eZ+cAWkHX
+	 y6YVkYjp2eje6Vmf49vfa6FKfNunFZQJEb8cfUXUvOeDFtmTknkqP2+beqGXfj129ltJX
+	 ZGU4Dnv0EG/wFSy1EWdK2I5EFwWIOYP9ymrPqisM1Y/cBvHpMc82qiIpmZe9COC4F8A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=goodmis.org;
-	spf=pass smtp.mailfrom=goodmis.org;
-	dkim=pass header.d=goodmis.org header.i=@goodmis.org header.a=rsa-sha256 header.s=dkim1 header.b=tq3oupg8;
-	arc=none smtp.remote-ip=216.40.44.15
-Received: from relay.hostedemail.com (smtprelay0015.hostedemail.com [216.40.44.15])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
-	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CF0E9606A31D;
-	Mon, 14 Dec 2026 14:04:02 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org CF0E9606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=goodmis.org
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=goodmis.org
+	dmarc=pass header.from=arm.com;
+	spf=pass smtp.mailfrom=arm.com;
+	dkim=pass header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=Jq4fLAlx;
+	arc=none smtp.remote-ip=217.140.110.172
+Received: from foss.arm.com (foss.arm.com [217.140.110.172])
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 4DD13606A31D
+	for <linux-kernel@vger.kernel.org>; Mon, 14 Dec 2026 14:04:24 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4DD13606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=arm.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=arm.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=goodmis.org header.i=@goodmis.org header.a=rsa-sha256 header.s=dkim1 header.b=tq3oupg8
-Received: from omf14.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay01.hostedemail.com (Postfix) with ESMTP id B5CC01C1D90;
-	Mon, 14 Dec 2026 14:03:52 +0000 (UTC)
-Received: from [HIDDEN] (Authenticated sender: rostedt@goodmis.org) by omf14.hostedemail.com (Postfix) with ESMTPA id 114B43C;
-	Mon, 14 Dec 2026 14:03:46 +0000 (UTC)
-Date: Mon, 14 Dec 2026 09:03:40 -0500
-From: Steven Rostedt <rostedt@goodmis.org>
-To: Oleg Nesterov <oleg@redhat.com>
-Cc: "Masami Hiramatsu (Google)" <mhiramat@kernel.org>, ZHANG Zhengyi
- <zhang.zhengyi.b1@s.mail.nagoya-u.ac.jp>, David Laight
- <david.laight.linux@gmail.com>, Peter Zijlstra <peterz@infradead.org>,
- Thomas Gleixner <tglx@kernel.org>, Ingo Molnar <mingo@redhat.com>, Borislav
- Petkov <bp@alien8.de>, Dave Hansen <dave.hansen@linux.intel.com>,
- "x86@kernel.org" <x86@kernel.org>, "H. Peter Anvin" <hpa@zytor.com>, Alexei
- Starovoitov <ast@kernel.org>, Daniel Borkmann <daniel@iogearbox.net>,
- Andrii Nakryiko <andrii@kernel.org>, Eduard Zingerman <eddyz87@gmail.com>,
- Kumar Kartikeya Dwivedi <memxor@gmail.com>, Martin KaFai Lau
- <martin.lau@linux.dev>, Song Liu <song@kernel.org>, Yonghong Song
- <yonghong.song@linux.dev>, Jiri Olsa <jolsa@kernel.org>, Emil Tsalapatis
- <emil@etsalapatis.com>, Ihor Solodrai <ihor.solodrai@linux.dev>, Shuah Khan
- <shuah@kernel.org>, "linux-kernel@vger.kernel.org"
- <linux-kernel@vger.kernel.org>, "linux-trace-kernel@vger.kernel.org"
- <linux-trace-kernel@vger.kernel.org>, "bpf@vger.kernel.org"
- <bpf@vger.kernel.org>, "linux-kselftest@vger.kernel.org"
- <linux-kselftest@vger.kernel.org>
-Subject: Re: [PATCH 0/2] uprobes/x86: Emulate ENDBR as NOP
-Message-ID: <20261214090340.10fe8f2a@gandalf.local.home>
-In-Reply-To: <ax70Xfpy41pA5Iom@redhat.com>
-References: <20261213-uprobe-endbr-v1-0-fc7927b91c41@s.mail.nagoya-u.ac.jp>
-	<20261213102315.73cf36b3@pumpkin>
-	<OS7P286MB7762220945023E9A2207F47D98512@OS7P286MB7762.JPNP286.PROD.OUTLOOK.COM>
-	<undine-1797178572571097212-cb9a69d0d3916ce4@undined.local>
-	<ax70Xfpy41pA5Iom@redhat.com>
-X-Mailer: Claws Mail 3.20.0git84 (GTK+ 2.24.33; x86_64-pc-linux-gnu)
+	dkim=pass (1024-bit key) header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=Jq4fLAlx
+Received: from usa-sjc-imap-foss1.foss.arm.com (unknown [10.121.207.14])
+	by usa-sjc-mx-foss1.foss.arm.com (Postfix) with ESMTP id 03B26143D;
+	Mon, 14 Dec 2026 06:04:21 -0800 (PST)
+Received: from [10.0.154.42] (e121487-lin.cambridge.arm.com [10.0.154.42])
+	by usa-sjc-imap-foss1.foss.arm.com (Postfix) with ESMTPSA id 34B9E3F628;
+	Mon, 14 Dec 2026 06:04:21 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=simple/simple; d=arm.com; s=foss;
+	t=1797257063; bh=k72xPuupzlwwi7XE1Rtz6j+NmsuZ5g+WLdqPnOcvA10=;
+	h=Date:Subject:To:Cc:References:From:In-Reply-To:From;
+	b=Jq4fLAlxx6gP+39RdGOKBysRgZ7ls3teW/Fm4x2vgskUny4oOJDllyfKimJqmm9Jv
+	 CPRDDmACDCj7cvaqLJxCP9qgINFJwf9bgR+4EONvrdyg/iaDzhBMDvxRAyZG4RK8xy
+	 TpnDBIouzyeIZBFOJPjfZ9biZxhrrV3HpIzMMe90=
+Message-ID: <47108a8e-f5db-478a-bcaa-051485db7d3e@arm.com>
+Date: Mon, 14 Dec 2026 14:04:19 +0000
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -78,33 +53,135 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=US-ASCII
+User-Agent: Mozilla Thunderbird
+Subject: Re: [RFC PATCH v1 1/2] genirq: Add migratable NMI registration mode
+To: Thomas Gleixner <tglx@kernel.org>, Ashok Raj
+ <ashok.raj@oss.qualcomm.com>,
+ Linux ARM Kernel <linux-arm-kernel@lists.infradead.org>
+Cc: Linux Kernel Mailing List <linux-kernel@vger.kernel.org>,
+ Catalin Marinas <catalin.marinas@arm.com>, Will Deacon <will@kernel.org>,
+ Mark Rutland <mark.rutland@arm.com>,
+ Lorenzo Pieralisi <lpieralisi@kernel.org>,
+ Jinjie Ruan <ruanjinjie@huawei.com>, Liaochang <liaochang1@huawei.com>,
+ Marc Zyngier <maz@kernel.org>, Radu Rendec <radu@rendec.net>,
+ Jonathan Cameron <jonathan.cameron@oss.qualcomm.com>,
+ Sathvika Vasireddy <sathvika.vasireddy@oss.qualcomm.com>
+References: <20261114234946.818072-1-ashok.raj@oss.qualcomm.com>
+ <20261114234946.818072-2-ashok.raj@oss.qualcomm.com> <87fqw8kaq2.ffs@fw13>
+Content-Language: en-GB
+From: Vladimir Murzin <vladimir.murzin@arm.com>
+In-Reply-To: <87fqw8kaq2.ffs@fw13>
+Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 7bit
-X-Rspamd-Queue-Id: 114B43C
-X-Stat-Signature: aaus1htje383rpodba78gk4ww85kc86h
-X-Rspamd-Server: rspamout03
-X-Session-Marker: 726F737465647440676F6F646D69732E6F7267
-X-Session-ID: U2FsdGVkX18vNZxVLRt3zkgtInbdeMouBHHrrhJYRA4=
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=goodmis.org; h=date:from:to:cc:subject:message-id:in-reply-to:references:mime-version:content-type:content-transfer-encoding; s=dkim1; bh=E2ogpMpDghb5KN+DVB8cSKkG6jI4VR6CwexzzZkUVfs=; b=tq3oupg8k7PI5TuYfvk6a6J6BTp3+xpjobgPw8dUtQcv5l8LrLJc5fQf9uLLZmOKNsU3OoZs7r2AlLdjN5TkwGuwIYDMPDrihfvlWOkv1QIIzEZQmijc27xMeX99cMiax8LuquMNIm7qfTj95vwe338alobaECwFsY7XS5zF/W4=
-X-HE-Tag: 1797257026-194651
-X-HE-Meta: U2FsdGVkX1902zb29LObxMgb8JVb7H1gKYVmq6M5wm/0awKpxncVq6fBHa/8SwpA05pBci6k9SjADI8FNmG2tKyE+UqrdeHJ9Oxi73bw9UzepaXQdtFCkhRdaLD0waPyq2YzhOIvuKs7TA4G9dsFH6rM993NVXfvM6JShuaSK3Vz6lTOnsxasEKds7Om0jBuUjFMKuVVXkbaAQXPYg5X6jWF02jAQarkZQKTxOPHse0vw7Vf7zJ4dBPkfn6OoKNSZwtxe6ANcWtMNvK1ST+7HBBSV9UO+vscOPHOq6OoHv1RSyLPOWDTJcVxkCc7QExMiF30NVIaE38ZtnvGk5KwuZOldRuzzc0I
 
-On Sun, 13 Dec 2026 20:39:09 +0100
-Oleg Nesterov <oleg@redhat.com> wrote:
+Hi Thomas,
 
-> On 12/14, Masami Hiramatsu (Google) wrote:
-> >
-> > We can just reject probing on ENDBR, and improve userspace tools to point
-> > it to the next instruction. That is another way. Note that the reason why
-> > I made kprobes to move the probe address automatically, is that the kernel
-> > already knows the function boundary. In uprobes, we don't know actual
-> > function boundary in the kernel, this means we are not sure where is the
-> > actual next instruction. So it seems better here to make the user-space
-> > analysis tools smarter.  
+Few silly questions if you do not mind...
+
+On 12/7/26 22:05, Thomas Gleixner wrote:
+> On Sat, Nov 14 2026 at 15:49, Ashok Raj wrote:
+>> diff --git a/include/linux/interrupt.h b/include/linux/interrupt.h
+>> index ee2dd5349697..58c917ce7655 100644
+>> --- a/include/linux/interrupt.h
+>> +++ b/include/linux/interrupt.h
+>> @@ -46,6 +46,7 @@
+>>   * IRQF_TIMER - Flag to mark this interrupt as timer interrupt
+>>   * IRQF_PERCPU - Interrupt is per cpu
+>>   * IRQF_NOBALANCING - Flag to exclude this interrupt from irq balancing
+>> + * IRQF_NMI_MIGRATABLE - NMI source can be migrated during CPU hotplug
+> What has this to do with CPU hotplug. If affinity can be set for an NMI,
+> then obviously hotplug can migrate it. So restricting this to hotplug
+> migration makes no sense at all. All of this is a big misnomer.
 > 
-> IMO, this seems like the only sane option.
+>>   * IRQF_IRQPOLL - Interrupt is used for polling (only the interrupt that is
+>>   *                registered first in a shared interrupt is considered for
+>>   *                performance reasons)
+>> @@ -86,6 +87,7 @@
+>>  #define IRQF_NO_AUTOEN		0x00080000
+>>  #define IRQF_NO_DEBUG		0x00100000
+>>  #define IRQF_COND_ONESHOT	0x00200000
+>> +#define IRQF_NMI_MIGRATABLE	0x00400000
+>>  
+>>  #define IRQF_TIMER		(__IRQF_TIMER | IRQF_NO_SUSPEND | IRQF_NO_THREAD)
+>>  
+>> diff --git a/kernel/irq/irq_test.c b/kernel/irq/irq_test.c
+> Please don't mix functional code changes and tests. They need to be seperate.
+> 
+>> +#ifdef CONFIG_SMP
+>> +static bool irq_is_migratable_nmi(struct irq_desc *desc)
+>> +{
+>> +	return irq_is_nmi(desc) && desc->action &&
+>> +	       (desc->action->flags & IRQF_NMI_MIGRATABLE) &&
+>> +	       desc->irq_data.chip->irq_set_affinity;
+>> +}
+>> +#endif
+> Just distinguishing this via the existance of the set_affinity() callback is
+> as wrong as it gets. The underlying chip has to indicate that it can
+> support affinity changes of NMIs. The chip can have the SUPPORTS_NMI
+> flag set and provide a set_affinity() callback but relies on the core code
+> to prevent invoking it. You cannot assume that this just works because
+> it did not explode in your face right away.
 > 
 
-Ack
+Do I understand correctly that an example would be an chip that
+defers an NMI affinity change until the next delivery, but would
+then need to run the migration code from NMI context?
 
--- Steve
+>> @@ -2299,7 +2312,9 @@ int request_nmi(unsigned int irq, irq_handler_t handler,
+>>  	if (irqflags & (IRQF_SHARED | IRQF_COND_SUSPEND | IRQF_IRQPOLL))
+>>  		return -EINVAL;
+>>  
+>> -	if (!(irqflags & IRQF_PERCPU))
+>> +	/* Exactly one NMI topology must be specified. */
+>> +	if (!!(irqflags & IRQF_PERCPU) ==
+>> +	    !!(irqflags & IRQF_NMI_MIGRATABLE))
+>>  		return -EINVAL;
+>>  	if (!handler)
+>> @@ -2311,7 +2326,11 @@ int request_nmi(unsigned int irq, irq_handler_t handler,
+>>  	    !(irqflags & IRQF_NO_AUTOEN)) ||
+>>  	    !irq_settings_can_request(desc) ||
+>>  	    WARN_ON(irq_settings_is_per_cpu_devid(desc)) ||
+>> -	    !irq_supports_nmi(desc))
+>> +	    !irq_supports_nmi(desc) ||
+>> +	    ((irqflags & IRQF_NMI_MIGRATABLE) &&
+>> +	     (irqd_is_per_cpu(&desc->irq_data) ||
+>> +	      irq_settings_is_per_cpu(desc) ||
+>> +	      !desc->irq_data.chip->irq_set_affinity)))
+>>  		return -EINVAL;
+> Bah. This really needs to be seperated so that it's entirely clear what
+> this is about.
+> 
+> request_nmi() want's to be renamed to request_percpu_nmi() and then
+> request_nmi() can be used for these magic mushroom NMIs.
+> 
+
+request_percpu_nmi() already exists for per-CPU NMIs. AFAICS the Arm
+PMU driver appears to be the only request_nmi() caller that explicitly
+pins the NMI to a specific CPU. The other callers appear to be
+mushroom NMIs that pass IRQF_PERCPU to satisfy the request_nmi()
+check.
+
+> That also requires to have a dedicated flow handler function. Just
+> because the GIC happens to work for you does not mean it's actually
+> bullet proof given the amount of broken GIC implementations out
+> there. Aside of that this just opens a door for other architectures to
+> provide "NMI" support that way.
+> 
+> The flow handler must provide some basic re-entrancy protection which
+> prevents that the thing is executed on two CPUs in parallel. If that's
+> detected it needs to warn and ignore the NMI. That might result in the
+> originating device becoming stale due to a non-handled NMI, but that's
+> better than dying from silent data corruption in a non-debuggable way.
+> 
+
+Do I understand correctly that flow handler would bail out as early as
+possible, without even issuing an (optional) EOI for that NMI?
+
+Thanks
+Vladimir
+
+> Thanks,
+> 
+>         tglx
+> 
+
