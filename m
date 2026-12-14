@@ -1,83 +1,56 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.198.163.17
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797245506;
-	b=FcHs3RMbm0Qsdc80tYmrWSpcyp2ErGSlnDctp5bPlzf8OSaDeWz6ZSZo5kHbQmJYXoH4
-	 /2ZnSC3m2bvTrEJL2hXmrN4KzMH0hF8gVUY4cUJeWoQhxYlNtPYRC1iewK7zsYRiVm75C
-	 4rhIHeeheZG/gssfhM9wwH6ILY+YNRCbGzeVJuKZtBITchadv+0Ckgz3pjJcY/btnOr/3
-	 lZCpvAlyDM808YvDcfWbknasYSlEqpEP/q/3nLUICZ680ICc2OJNm0SxIiImMjfbHIsjT
-	 jmUW17zp6vIPTCfg+zuW9cKgjBbXQvARwXMQH3aRf3pKwg/VS9nXh2nKNMZmNuU2MOQ==
+	t=1797245563;
+	b=lurKORn+wpOy5lDJrW4SytT5SmLoockajHv9JaRHaVMaluFLq1czi+mXHvGPwqrrmenD
+	 9VOtXil1jYtZmZVZZht6Ogl0jTy61V0+zSu4wldH4DUbs4SrbbfomCcej72SVKYIMvH1S
+	 2aPe1bybt+JJ2BGiJa/5HgQq1CT8JuBvabxbaVReOf4PWkNZX3mQPmpYZlqKMRAfO9zRV
+	 GWO0PIfTKScwdyOS2WiDaDEJDo6DX9/An4X9Vs0Ma9sWi3GDmsaYIrtZDPBeP5FSa7Poh
+	 vzJaCt0iRpFESn2xPqLjg4in9X25VIKYFLB0DE/nXtdcMsHSMFIp4JFYLLx+5kuof2A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797245506;
-	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
-	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
-	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Received:Date:From:To:
-	 Cc:Subject:Message-ID:References:MIME-Version:Content-Type:
-	 Content-Disposition:In-Reply-To;
-	bh=mISS0ZX979XsXGhPDADy3sKuHzlkw3yKxfaWxtxjqpM=;
-	b=TUFzZX44t6V3VvV+5q2HJDYFLydtVFjHAgS8ZlDRmDP+4m9IR3Ii3iGx9MP6F22Y32q0
-	 2gtN9s4k2AwvtLWafXPm8iQhVAulCgLaIXX96nPayOFDd+P8eYmvNKNaNPepm7A4xVGpT
-	 hxwglzg7H3weTxdMpnpQh+3Z8ax8ap7pHeoJqPGnjap3neGqiGoJL3LoDD7W+DWYDrpjU
-	 9P6U49PwkPsREEk8+OMrTlQ8mlgCXnlWi9CIZ59rXe8vhKyFos44owtN9mhjTc2kHpPlK
-	 Ds0JEFxN/MPmq8fmEQ8OrJdDM/aL0ZzNEb/rlKxJXwdoj+V3g14UPSFqB2bB64TlZ5w==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797245563;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=pCGND7/+wTml2lbenhGjFkvwr4Ad0+PwKVimHlcHZUU=;
+	b=e1tQDmInutPwW8IYeAM2lAcVECmXXv39ib9Jv/ziffzzUirdM5niiz03jrw40KjwdstY
+	 LZD/rHBKALyiatHBeNwqmS2/aJKgE0IPYOmvr83dnmB+SLr4UzJ07hRU3xNfQntzgh0uW
+	 WWqNI/nvNvBf719hUh6cP7gk1PYA8QvWWVM1okXHJshz5MTDMGs4rLuN3OkOtZHqcXQn8
+	 idQcMVN9jA0Ux9tgzxFPNZ49z1IelaCA6TpPyOteCt2RzB/j72GSzzUnxJ2hctISK8y/V
+	 qlXeJE7TLuuQlQ6vITCeA7cMqlHhUUy5GqvFwNwu7errdqbhNisKeB8N3UTAupZ1Uiw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.intel.com;
-	spf=pass smtp.mailfrom=linux.intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b="cN/n09fJ";
-	arc=none smtp.remote-ip=192.198.163.17
-Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.17])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=iY3tG0Zi;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4F1F8606A31D;
-	Mon, 14 Dec 2026 10:51:46 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4F1F8606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.intel.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.intel.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D9D88606A31D;
+	Mon, 14 Dec 2026 10:52:43 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=cN/n09fJ
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1797245507; x=1828781507;
-  h=date:from:to:cc:subject:message-id:references:
-   mime-version:in-reply-to;
-  bh=mISS0ZX979XsXGhPDADy3sKuHzlkw3yKxfaWxtxjqpM=;
-  b=cN/n09fJ8NzhodwR+lFNZA+P959qaG5GJvBPVSJEKo3Lt3pxCMXTS/1h
-   m24Dx2VBIFe2qebTyv0DApllwjSv9W5Q8KNtHvOe7c01Xn/PJz4VnGX/j
-   QpCkJWLv8eUpQSUT7NcO4/i25Tmw1HmlQawXfJjOgeM721EU8Q+AuTiss
-   K/mRnYXihlDdjCQLoQexQ9/QNj9nZgzDpyK0LLWs1BKQavPfQq8UrKO8x
-   ctYWmGJC8LyidTlILvB2/guX44mURdYEFb7Dh7LhjEplc3I4JUmm+OEtH
-   eHV9ImKfUBTmn2GYxclPwwCO+65X6EfHMyehHM8gZ5vjJii+ssN4zIXmM
-   Q==;
-X-CSE-ConnectionGUID: f6LUDp8OS6+8Cd+xnYLPrg==
-X-CSE-MsgGUID: LtgRH4l/SN6PYBOR95kP4g==
-X-IronPort-AV: E=McAfee;i="6800,10657,11995"; a="6279836"
-X-IronPort-AV: E=Sophos;i="6.29,98,1794902400"; 
-   d="scan'208";a="6279836"
-Received: from orviesa008.jf.intel.com ([10.64.159.148])
-  by fmvoesa111.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 14 Dec 2026 02:51:46 -0800
-X-CSE-ConnectionGUID: 7hXZb7nlSb2rOrjQaxLsQA==
-X-CSE-MsgGUID: FqJpBnTBQVupEDtB1VsMDw==
-X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="6.29,98,1794902400"; 
-   d="scan'208";a="16359866"
-Received: from black.igk.intel.com ([10.91.253.5])
-  by orviesa008.jf.intel.com with ESMTP; 14 Dec 2026 02:51:44 -0800
-Received: by black.igk.intel.com (Postfix, from userid 1008)
-	id 91ECC9B; Mon, 14 Dec 2026 11:51:42 +0100 (CET)
-Date: Mon, 14 Dec 2026 11:51:42 +0100
-From: Heikki Krogerus <heikki.krogerus@linux.intel.com>
-To: Kyle Tso <kyletso@google.com>
-Cc: Max Andreev <drunkbatya.js@gmail.com>,
-	Badhri Jagan Sridharan <badhri@google.com>,
-	Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
-	stable@vger.kernel.org, linux-usb@vger.kernel.org,
-	linux-kernel@vger.kernel.org, RD Babiera <rdbabiera@google.com>
-Subject: Re: [PATCH v2] usb: typec: tcpm: fix missed frs_sourcing_vbus() call
- during FRS
-Message-ID: <ax_KPiE4od1pkQaM@black.igk.intel.com>
-References: <2026112206-lapped-unvalued-8696@gregkh>
- <20261122115639.2912666-1-drunkbatya.js@gmail.com>
- <awaqAnBF94n5t3sC@black.igk.intel.com>
- <CAGZ6i=1_uR-_vFWDJx0iPe_QdWSHbACx0Ec4F5KVkbrncaf=fA@mail.gmail.com>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=iY3tG0Zi
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 0391A1F00936;
+	Mon, 14 Dec 2026 10:52:41 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797245563;
+	bh=pCGND7/+wTml2lbenhGjFkvwr4Ad0+PwKVimHlcHZUU=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=iY3tG0ZiKhx9V/6ngFawq/wXLMw2A2W6mEdvvavAVdGqehRPOrEZMusIUnGk0wl+9
+	 GQKhKtySIIB1MEfFkeGzT32n1x6dvmlZL3VpApA1zI1wJ2Bnb73TZhUM1/8xp9xKAw
+	 /2Or9jv/H3F72uC8MGEnAwqEqU4RMzUPjLdxMGhOHz2hFhGujNrLFMvIzfPNhWIEiq
+	 hsl9T3V1U3ic2rwPhuuJUSRnEa58M63zt1V8QD697lm/moknVMR9njq6hArewWd0W/
+	 U6nxDFnsapgIgS96THh3eWfSaS8wQrQcLAFSooVUMELNkWxuCHfuMa0/NCtjzYv3BB
+	 s7H0n/JNYGdZw==
+Date: Mon, 14 Dec 2026 10:52:39 +0000
+From: Lee Jones <lee@kernel.org>
+To: Damien Le Moal <dlemoal@kernel.org>
+Cc: linux-kernel@vger.kernel.org, stable@vger.kernel.org,
+	Niklas Cassel <cassel@kernel.org>, ATI Inc <hyu@ati.com>,
+	Jeff Garzik <jeff@garzik.org>, linux-ide@vger.kernel.org
+Subject: Re: [PATCH 6/9] ata: pata_atiixp: Compare PIO mode index against
+ wanted_pio
+Message-ID: <20261214105239.GF4353@kernel.org>
+References: <20261211114020.3542807-1-lee@kernel.org>
+ <20261211114020.3542807-7-lee@kernel.org>
+ <258fec29-ee45-4a02-b57a-4ec9e554aaa4@kernel.org>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -89,28 +62,52 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-In-Reply-To: <CAGZ6i=1_uR-_vFWDJx0iPe_QdWSHbACx0Ec4F5KVkbrncaf=fA@mail.gmail.com>
+In-Reply-To: <258fec29-ee45-4a02-b57a-4ec9e554aaa4@kernel.org>
 
-On Tue, Dec 08, 2026 at 10:33:20PM +0800, Kyle Tso wrote:
-> On Sun, Nov 22, 2026 at 11:56:38AM +0000, Max Andreev wrote:
-> > Since commit 0908c5aca31e ("usb: typec: tcpm: AMS and Collision
-> > Avoidance") the TCPC reports sourcing vbus while the port is still in
-> > AMS_START with FR_SWAP_SEND as the upcoming state. Because of
-> > _tcpm_pd_vbus_on() ignores this state, frs_sourcing_vbus() is never called
-> > during FRS.
+On Mon, 14 Dec 2026, Damien Le Moal wrote:
+
+> On 12/11/26 20:40, Lee Jones wrote:
+> > In atiixp_set_dmamode(), wanted_pio is a raw PIO mode index (0, 3, or
+> > 4), whereas adev->pio_mode stores an XFER_PIO_* constant offset by
+> > XFER_PIO_0.  Comparing them directly is always true and needlessly
+> > reprograms PIO timings on every DMA setup.
+> > 
+> > Subtract XFER_PIO_0 from adev->pio_mode before comparing with
+> > wanted_pio, matching atiixp_set_piomode().
+> > 
+> > Fixes: 669a5db411d8 ("[libata] Add a bunch of PATA drivers.")
+> > Closes: https://sashiko.dev/#/bug/linux-a0c20819-a4f9-42af-a06f-e7d4e643779b
+> > Cc: stable@vger.kernel.org
+> > Signed-off-by: Lee Jones <lee@kernel.org>
+> > ---
+> > Cc: Damien Le Moal <dlemoal@kernel.org>
+> > Cc: Niklas Cassel <cassel@kernel.org>
+> > Cc: ATI Inc <hyu@ati.com>
+> > Cc: Jeff Garzik <jeff@garzik.org>
+> > Cc: linux-ide@vger.kernel.org
+> > 
+> >  drivers/ata/pata_atiixp.c | 2 +-
+> >  1 file changed, 1 insertion(+), 1 deletion(-)
+> > 
+> > diff --git a/drivers/ata/pata_atiixp.c b/drivers/ata/pata_atiixp.c
+> > index 4c612f9543f6..a9eda86aa3e6 100644
+> > --- a/drivers/ata/pata_atiixp.c
+> > +++ b/drivers/ata/pata_atiixp.c
+> > @@ -193,7 +193,7 @@ static void atiixp_set_dmamode(struct ata_port *ap, struct ata_device *adev)
+> >  		wanted_pio = 0;
+> >  	else BUG();
+> >  
+> > -	if (adev->pio_mode != wanted_pio)
+> > +	if (adev->pio_mode - XFER_PIO_0 != wanted_pio)
 > 
-> Nit: "Because of _tcpm_pd_vbus_on() ignores" -> "Because _tcpm_pd_vbus_on()
-> ignores".
+> I would prefer:
 > 
-> Otherwise looks good to me.
+> 	if (adev->pio_mode != XFER_PIO_0 + wanted_pio)
 > 
-> Reviewed-by: Kyle Tso <kyletso@google.com>
+> As that matchees the description of pio_mode being a value starting from
+> XFER_PIO_0. Any objection?
 
-Thanks Kyle. With that fixed:
-
-Reviewed-by: Heikki Krogerus <heikki.krogerus@linux.intel.com>
-
-Thanks,
+Thank you.  I will look into both of your suggestions.
 
 -- 
-heikki
+Lee Jones
