@@ -1,74 +1,72 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.215.200
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.72
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797271952;
-	b=CBfBe4DqWyL8Z3bWWs2lmGEM46JUMG6Ae2LJg1H+c10zBPOGrWOysMvHAUHlK4sBX261
-	 kKUum8JD2fT9tPdI4thIT0yRYHDaw2PN4v/ruTKnaVRE/ZWWO7Df/Be5KGM6VOERjX/tc
-	 mrdUldBCthZAgXdgFvHbXgRDadF5RhteaUizo997tUaptWd2wKqVrkjJTxGUexHqb66/F
-	 R9WQT4LjG5m77JumFwc+k/1YLZdS9TYVODh30cyPP48w2tCGG8E/SPq8PZmjiCPN4ejg4
-	 dvEzthE/xbWia6+JyDHgQHSX4zax9tS/gycFRLKEXIGb+uHn2GEfMIEDR7MCV6i9A8Q==
+	t=1797271960;
+	b=aHaT1mVUUi37ostAzEN7KRaRfJx8Wrlv4XL7JPkn48XxRmrfw7JeMMOee/jnzi+meVPi
+	 0iv8wqvxMoacRBhRMTHkf32ObJlAfsdi2JyNx35UriyIlD5hK8oX9m2gw4j7d1EUoIL6g
+	 F4r8vLaD5gcU0kAcBZyUDot2o7+4UVhO+B4BE0joZER+Mdb1U6OcsgiKPZLoGU9RksZkv
+	 oOuXL5voXNrYU/Fjf8IVGrcObvz2Ge0fAnPol/LMa3nKEWnoLqPdGQd4yZ42uGP7rcUrU
+	 cA8Kk+6eXNapS1o++CXwrElC/yICzCFyBwoJQWrSMuVeIorelUG8NLa4f+PzGedsd7w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797271952;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797271960;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Received:Date:In-Reply-To:
-	 Mime-Version:References:Message-ID:Subject:From:To:Cc:Content-Type;
-	bh=16I/Ux0pbm6Jehuz9UE9aTk8nGBm1TDV99yR7mrV5mg=;
-	b=ewBnM+TcQMqia09fSFrt0EW3INgk9IHsMB2VJ59+hDbzhyXbxHpNGKOZ5dy6ragLAj8k
-	 XGPFtkt0kAZb72TXTIp8ShhOJ8zvD4KwORP9qJtHM9z8eYiryGSXdBKEVNAYtN5CF90Bo
-	 UfHMkKNQwIycx4JxFEKIt9ZH4H2sCIXFyvmYXd89Tni6WesZBrIzk6a9LfCbOVv4kgkGC
-	 V79oZ9nDKz8te2UlSKu3X9MafRyiH5lpGrgc3t0TCxv6s7E+WSX8YknaW0QewdejX88jZ
-	 rkjmy278LZPg1YMkQIboCkRE11BWn/YUF6n0hYzxsGs53jhsmv5CwxNb27yxD2Or8tg==
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Received:Date:Mime-Version:
+	 X-Mailer:Message-ID:Subject:From:To:Cc:Content-Type;
+	bh=JkKfeMbVWztqMm/wwe3AR6GrWFHxYUcByRJbHVuH8Ek=;
+	b=ApwQYtSVaLYX0oJ8Tc6wO4k9eZ0rMZkRsSGv/jn7/eVgPumFoKupsqhuXZMBNNyOoP6Y
+	 Z7hIvx3MGJ52y/vXXwJlWInv4SokFWvMwI5OVRD6E+Q3IoNAqhon6yH/nYEXhpOYUM4xP
+	 DER2uBoinQUxjOIljnfmfz1tFqCKNayn37octt8Nglxs0AFuB59Dz2kTMYTEsJmvv5/bt
+	 lI9tnbq2tAWbJWcBxlVv8TP0xu6INq/EHTzrWzj9cvWMx0ebhUkWYwZdSLvdxHgKUv4bD
+	 zuQCxHOVNu9n40kGWMXHhVehrWFpogEc5uQRvFcaiJtdDXuvTfK8jtPjwAqefnMw0Zg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=google.com;
-	spf=pass smtp.mailfrom=flex--seanjc.bounces.google.com;
-	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=LRU97cIk;
-	arc=none smtp.remote-ip=209.85.215.200
-Received: from mail-pg1-f200.google.com (mail-pg1-f200.google.com [209.85.215.200])
+	spf=pass smtp.mailfrom=flex--irogers.bounces.google.com;
+	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b="KGk3/ctk";
+	arc=none smtp.remote-ip=74.125.82.72
+Received: from mail-dl1-f72.google.com (mail-dl1-f72.google.com [74.125.82.72])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 74A24606A321
-	for <linux-kernel@vger.kernel.org>; Mon, 14 Dec 2026 18:12:32 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 74A24606A321
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A874F606A68A
+	for <linux-kernel@vger.kernel.org>; Mon, 14 Dec 2026 18:12:39 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A874F606A68A
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=flex--seanjc.bounces.google.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=flex--irogers.bounces.google.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=LRU97cIk
-Received: by mail-pg1-f200.google.com with SMTP id 41be03b00d2f7-cdebc913d7cso2159818a12.1
-        for <linux-kernel@vger.kernel.org>; Mon, 14 Dec 2026 10:12:32 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=KGk3/ctk
+Received: by mail-dl1-f72.google.com with SMTP id a92af1059eb24-1b5d5e0a8cdso1777639c88.0
+        for <linux-kernel@vger.kernel.org>; Mon, 14 Dec 2026 10:12:39 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=google.com; s=20260707; t=1797271952; x=1797876752; darn=vger.kernel.org;
-        h=content-type:cc:to:from:subject:message-id:references:mime-version
-         :in-reply-to:date:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=16I/Ux0pbm6Jehuz9UE9aTk8nGBm1TDV99yR7mrV5mg=;
-        b=LRU97cIk8W9lp2EXUSJ69XqaFT3JPtbu2dsb+3IaPLsVMLk+2jt/pr7Ihu0sJdyCro
-         Hx8T2LoGyfD4tZOvCjmBD5xZxphJC4YpPCl3cwuhlldlAPvTumFj4e7tEsxahAz19tFP
-         7Upqbzo5vS8Zy//JYku1ftlO1bi3ZEboqGa6Ld67vQtm29CGYV+A+o0juIwmSMw4a7QX
-         k12amZH0sgs32w1aKypYCGSS4FPJk/PLUnJS9HzJvbnTWxFGL5wXvd5FfggRHtMda5i0
-         ZslllIoyE5j4UawVOwCL3AO9wlNZmpmY4orUiGWtsVk8Me1bX1W4v0adqf2BcX/qbSTd
-         R1cw==
+        d=google.com; s=20260707; t=1797271959; x=1797876759; darn=vger.kernel.org;
+        h=content-type:cc:to:from:subject:message-id:mime-version:date:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=JkKfeMbVWztqMm/wwe3AR6GrWFHxYUcByRJbHVuH8Ek=;
+        b=KGk3/ctkAZsB0d+fB9OGVjjOq54DBN7Fdiwz5YYwVEcB2gcOSEWMaZGjsu0ePxBvgv
+         aRPV9spvlpJ7sL9MdzuAWDKXRS/onfHZ3Qb2XwgrFOj415SYqR3g6PyVz5Rg9C+4Mr6D
+         LL+1k3sSfboGP+Ez2v8ug+Lp6Bf8NfyzMkc5l0IMQ1H47irhIPKDkYPq1MJ4fp9wCkxN
+         Y8+TVo3/v3db2+qlFiY0uvSCxbLgp6Urhr6vJ4nZCZdHcZM/pB/yCeJDwRfRITcjIPSL
+         pCCtY2WcF2Zjtnf2AePpPLIRkWl76d7ygu7bM8nWQT/MGRobvIE9y4/oBqD9g5reOx52
+         2pdw==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797271952; x=1797876752;
-        h=content-type:cc:to:from:subject:message-id:references:mime-version
-         :in-reply-to:date:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=16I/Ux0pbm6Jehuz9UE9aTk8nGBm1TDV99yR7mrV5mg=;
-        b=KtWhBA5IlJHNtXFr/+qETBpiAUMOj6fpuY9T12wHUx5DjfwY8zfJBOyfm520dPcw0h
-         q72BksQ/f3JEH+XROUR3JUuibuZt+mmEfdDQi7kNwBOpLr+imBWG54OMMD2MxLTZbpUX
-         W8lKcindBiCfd1ZJsA8C+uzY8m6CXivrgCwsg1/EjX9DYfI+P05M9JaAfACslcZ3z48D
-         nMf1G5D4VeXIwMVS3UUA5OBfQDaFFALI79K4i2GVuKbxQsauSBeLz9EofxQHd+hobBK+
-         SoRS9z67khNzBZXRsUinSSEKoJa58Yy4LTSviXZY0lJab3c31fp9UQ/vgn9M0eDa32hL
-         mVMQ==
-X-Forwarded-Encrypted: i=1; AL+hErFgBqTPDGBq/FszBJ45nz/h6E3hAHvnPvm2AA5Z9mxmGYKVLr0JQZCxhj2NO4wWqcrUSHuzwETvLzvqhHY=@vger.kernel.org
-X-Gm-Message-State: APuU4Z8y7TYoSefMvx23PxNQL+TT2Q6Suw1xqT+SZQylAe7MDbbfZ5Yz
-	FfWLer1dR2+1cR0rd/UB+HKiqUlcoopSG6unB6lIYd5CA4XRcKOJ6iQwMlA6vHrKvYYnMrM2Ccw
-	Syx6z+Q==
-X-Received: from pgby6-n2.prod.google.com ([2002:a05:6a02:6506:20b0:ce1:5aba:2380])
- (user=seanjc job=prod-delivery.src-stubby-dispatcher) by 2002:a05:6a21:6116:b0:424:7898:4828
- with SMTP id adf61e73a8af0-42478986a99mr4219165637.23.1797271951613; Mon, 14
- Dec 2026 10:12:31 -0800 (PST)
-Date: Mon, 14 Dec 2026 10:12:30 -0800
-In-Reply-To: <20261214081221.34097-1-kartikey406@gmail.com>
+        d=1e100.net; s=20260707; t=1797271959; x=1797876759;
+        h=content-type:cc:to:from:subject:message-id:mime-version:date
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=JkKfeMbVWztqMm/wwe3AR6GrWFHxYUcByRJbHVuH8Ek=;
+        b=Z/FpqUfjdIMx6+MSmYhV+BhnEcnoa2JN3Az54bdZrUb04E/kRcxu55MaJxlNcqBno4
+         wTujgNf4FbOV3KzcNyCFVptW5mr4A9UvzFsQmKZ5jRsgyMXNrhD4usDzHo+LgknmPive
+         6jCx/qxXxPNXI1+PaSbzJzPdTh/oLXXg9CUfD1/jfOCNjYLrqsanJMzuhCPBELGUir0R
+         gGtKs97RNy5JbpBw/je623DDiKUrrqnsi/Cywy6w8IPC7ihua+UjKEwmWJlSObvU0X9c
+         LDiDADimD6NhVEi826XS0A1iyTFSh7woXTY6X336G8ysLGWY/B2OfppRMloxwaCAx6RA
+         xm+A==
+X-Forwarded-Encrypted: i=1; AL+hErEP6B9mJ8PKlEbJe69KCVtUhMLmwoFevUZlWquijHiA69+74C0JJ/4/d67drd2J9mNU+i75lBs0tCLh+aA=@vger.kernel.org
+X-Gm-Message-State: APuU4Z8RG17afHfM6ZjMtQ+mRz2/OPwglw+fREi/TFKysM8UTGL4B08y
+	hxC3bzIIEN6sc1pxOGwpFIRhLPbdYWcCLlXdrj7SNLuERxB5cK5rVT/YjK1uTbj23TAiBE0FJQ5
+	bVIZ+LoM7yA==
+X-Received: from dldz7-n2.prod.google.com ([2002:a05:701b:4187:20b0:1b7:7981:1790])
+ (user=irogers job=prod-delivery.src-stubby-dispatcher) by 2002:a05:701b:458e:10b0:1b2:6eef:3f32
+ with SMTP id a92af1059eb24-1b6252ecdecmr4934917c88.37.1797271958604; Mon, 14
+ Dec 2026 10:12:38 -0800 (PST)
+Date: Mon, 14 Dec 2026 10:12:36 -0800
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -78,38 +76,82 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 Mime-Version: 1.0
-References: <20261214081221.34097-1-kartikey406@gmail.com>
-Message-ID: <ayAxjk9s6dCtVQwK@seanjc-mac.roam.internal>
-Subject: Re: [PATCH] KVM: x86/xen: Fix IRQs left disabled in runstate update
- on PREEMPT_RT
-From: Sean Christopherson <seanjc@google.com>
-To: Deepanshu Kartikey <kartikey406@gmail.com>
-Cc: dwmw2@infradead.org, paul@xen.org, pbonzini@redhat.com, tglx@kernel.org, 
-	mingo@redhat.com, bp@alien8.de, dave.hansen@linux.intel.com, x86@kernel.org, 
-	hpa@zytor.com, bigeasy@linutronix.de, clrkwllms@kernel.org, 
-	rostedt@goodmis.org, kvm@vger.kernel.org, linux-kernel@vger.kernel.org, 
-	linux-rt-devel@lists.linux.dev, 
-	syzbot+9163f51a35c2f0823135@syzkaller.appspotmail.com
-Content-Type: text/plain; charset="us-ascii"
+X-Mailer: git-send-email 2.56.1.987.g2ec0ab4260-goog
+Message-ID: <20261214181236.526590-1-irogers@google.com>
+Subject: [PATCH] i2c: mlxbf: Avoid out-of-bounds read in mlxbf_i2c_smbus_write_data()
+From: Ian Rogers <irogers@google.com>
+To: Khalil Blaiech <kblaiech@nvidia.com>, Asmaa Mnebhi <asmaa@nvidia.com>, 
+	Andi Shyti <andi.shyti@kernel.org>
+Cc: linux-i2c@vger.kernel.org, linux-kernel@vger.kernel.org, 
+	Ian Rogers <irogers@google.com>, stable@vger.kernel.org
+Content-Type: text/plain; charset="UTF-8"
 
-On Mon, Dec 14, 2026, Deepanshu Kartikey wrote:
-> kvm_xen_update_runstate_guest() takes the GPC locks with a manual
-> local_irq_save() + read_trylock() when called from an atomic context,
-> but releases them with read_unlock_irqrestore().
-> 
-> On PREEMPT_RT, rwlock_t is a sleeping lock and the _irqsave/_irqrestore
-> variants do not touch the IRQ state, so read_unlock_irqrestore() ignores
-> @flags. IRQs disabled by local_irq_save() are then never re-enabled and
-> the syscall returns to userspace with IRQs off:
-> 
->   WARNING: syscall 16 left IRQs disabled
-> 
-> Add kvm_xen_gpc_read_unlock(), which releases the lock with
-> read_unlock() + local_irq_restore() on the atomic path, matching how it
-> was acquired, and keeps read_unlock_irqrestore() on the non-atomic path.
-> Use it on all exits that previously called read_unlock_irqrestore().
+mlxbf_i2c_smbus_write_data() rounds `length` up to a 4-byte boundary and
+dereferences `*(u32 *)(data + offset)` directly. In
+mlxbf_i2c_smbus_start_transaction(), the read path calls:
 
-Please dedup against lore.kernel.org before posting.  This is a long-known
-issue, and is being addressed by switching away from rwlocks entirely.
+    mlxbf_i2c_smbus_write_data(priv, (const u8 *)&addr, 1,
+                               MLXBF_I2C_MASTER_DATA_DESC_ADDR, true);
 
-https://lore.kernel.org/all/20261105020104.2507083-9-dwmw2@infradead.org
+where `addr` is a 1-byte stack variable (`u8 addr`). Dereferencing it as
+a `u32 *` performs a 3-byte out-of-bounds stack read (and an unaligned
+32-bit load) and leaks 3 adjacent stack bytes into the hardware data
+descriptor register.
+
+Zero-initialize `data32` and copy `min_t(size_t, sizeof(data32),
+length - offset)` bytes per iteration with memcpy() instead, preserving
+the exact byte layout passed to iowrite32be() on both little-endian and
+big-endian hosts while zero-padding trailing bytes.
+
+Fixes: b5b5b32081cd ("i2c: mlxbf: I2C SMBus driver for Mellanox BlueField SoC")
+Cc: stable@vger.kernel.org
+Signed-off-by: Ian Rogers <irogers@google.com>
+---
+Found by GCC 15.2 (-Warray-bounds=2) on an x86_64 allyesconfig build;
+Gemini helped audit the warning and draft the patch.
+
+Verified in QEMU (x86_64 + KASAN/UBSAN) via a temporary KUnit test
+calling mlxbf_i2c_smbus_write_data() with length=1 against a RAM-backed
+MMIO buffer: before the patch, KASAN reported a slab-out-of-bounds Read
+of size 4 on a 1-byte buffer and the descriptor register received 3
+adjacent bytes past the end of the input; after the patch, only the 1
+input byte is written zero-padded to 32 bits with zero KASAN/UBSAN
+errors.
+
+ drivers/i2c/busses/i2c-mlxbf.c | 11 +++++------
+ 1 file changed, 5 insertions(+), 6 deletions(-)
+
+diff --git a/drivers/i2c/busses/i2c-mlxbf.c b/drivers/i2c/busses/i2c-mlxbf.c
+index 432d9588f32d..9ed2a9a876b1 100644
+--- a/drivers/i2c/busses/i2c-mlxbf.c
++++ b/drivers/i2c/busses/i2c-mlxbf.c
+@@ -571,21 +571,20 @@ static void mlxbf_i2c_smbus_write_data(struct mlxbf_i2c_priv *priv,
+ 				       const u8 *data, u8 length, u32 addr,
+ 				       bool is_master)
+ {
+-	u8 offset, aligned_length;
++	unsigned int offset;
+ 	u32 data32;
+ 
+-	aligned_length = round_up(length, 4);
+-
+ 	/*
+-	 * Copy data bytes from 4-byte aligned source buffer.
+ 	 * Data copied to the Master GW Data Descriptor MUST be shifted
+ 	 * left so the data starts at the MSB of the descriptor registers
+ 	 * as required by the underlying hardware. Enable byte swapping
+ 	 * when writing data bytes to the 32 * 32-bit HW Data registers
+ 	 * a.k.a Master GW Data Descriptor.
+ 	 */
+-	for (offset = 0; offset < aligned_length; offset += sizeof(u32)) {
+-		data32 = *((u32 *)(data + offset));
++	for (offset = 0; offset < length; offset += sizeof(u32)) {
++		data32 = 0;
++		memcpy(&data32, data + offset,
++		       min_t(size_t, sizeof(data32), length - offset));
+ 		if (is_master)
+ 			iowrite32be(data32, priv->mst->io + addr + offset);
+ 		else
+-- 
+2.56.1.987.g2ec0ab4260-goog
+
