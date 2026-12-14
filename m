@@ -1,54 +1,99 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797274109;
-	b=Rb74L+Vb2caJ7ec3tAJ8/ccQ0imsHtOuVhJ2JcR0CRx01iheP4Ek83JtzHEgmynSWys+
-	 4zRE4W1sLT9slfTC+4xzPsWZCEUbA/sH+itdcuolvXiw+Dp31o35Y5Qk9YllC6FLioI55
-	 qxjmUGz2QCskltcwmxh6YeQHfR/WUre62vx95t+/ZTQbVJEMrRpqf6I9G1Zix1sfvqT3+
-	 ke3l66hxA4BLLH58Cp14L0+pwlxV4df4wqHu1mPLc0C3e+ksYDkt6sxuvLDtcussf1Re6
-	 I+/iullpCvU5eVVvMrGNP7nHguTbDGlt22a0CBel6lGr027b1l1pVoHqMeccjeW2S2g==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797274109;
-	h=Received:DKIM-Signature:Received:X-Gm-Message-State:X-Received:
-	 MIME-Version:References:In-Reply-To:From:Date:
-	 X-Gmail-Original-Message-ID:X-Gm-Features:Message-ID:Subject:To:Cc:
-	 Content-Type:Content-Transfer-Encoding;
-	bh=D5S/UeaOWwdAJeC3+Ib1QHXQ92ugkIZdM6m+WU9NnDM=;
-	b=viKdBHHZaXeDeDjyRhEdWccu8KfqUp18bWVhpnekSnjo0JXIT+rJPq5Je8YnO0GjkEq6
-	 74/F4a5rE1oP9GwlA8Leu5PFBkx4rAtVbGo2UWpnvheQI9YmZBHMZt6ggr8nk2qfbX/6h
-	 rQgto6u9StNzTDSmpFGeK1BQw9a8iSa1mAuKGQUhUGKbKSR7D8yZSTUqBQENPDYhYC6iB
-	 7ESsdjCOHO3n7McZuC9m/ZqKPc029ZpNZoPNh/X2PD1DN7ZyL7S+000r5QI7B0mPyyn9O
-	 VDrnuiz3LTwW551CfK0Yyn7peiFWwIBCCXD9G2QLS6MJWiMEdT8ZTW/Km4/VKnJvWZw==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=CCjU9r9H;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=40.107.201.1
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1797274117;
+	b=4sv/ajgIGrUcDWxxI06yhc3gV/4seEDyZ0DbB34sPEtVsxLRgo+DPmuDvny/J6ALtlj/
+	 oaFwlZs7uZ4IgcMJVP2b0jutkwzaVeva3t3sBIrT/DHd6eQMR9xSEH8XCVJhfNWfR5kqo
+	 T4hTyIuqta/upT4ZDK/JoG3u25MAQWSOnlyebsCopiNT/pT5gmtSGq4PC9ENJrY8PIF1J
+	 rZDciSIs8FOHoiGJ6nCbZcCPfgBT9+H+4gf4l3DbPI/X97NkcAwUiNoQLzbqIJI+PlYyu
+	 QtopiuXTwQkJ3QexKGol3vbeE2CPyhH3xWJW5jlZnIxosSIqE+raDgHn5yvDT7NrT1g==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797274117;
+	h=DMARC-Filter:DKIM-Signature:Received:Received:Message-ID:Date:
+	 User-Agent:Subject:To:Cc:References:Content-Language:From:In-Reply-To:
+	 Content-Type:Content-Transfer-Encoding:X-ClientProxiedBy:MIME-Version:
+	 X-MS-PublicTrafficType:X-MS-TrafficTypeDiagnostic:
+	 X-MS-Office365-Filtering-Correlation-Id:X-MS-Exchange-SenderADCheck:
+	 X-MS-Exchange-AntiSpam-Relay:X-Microsoft-Antispam:
+	 X-Microsoft-Antispam-Message-Info:X-Forefront-Antispam-Report:
+	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
+	 X-MS-Exchange-AntiSpam-MessageData-0:X-OriginatorOrg:
+	 X-MS-Exchange-CrossTenant-Network-Message-Id:
+	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
+	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
+	 X-MS-Exchange-CrossTenant-FromEntityHeader:
+	 X-MS-Exchange-CrossTenant-Id:X-MS-Exchange-CrossTenant-MailboxType:
+	 X-MS-Exchange-CrossTenant-UserPrincipalName:
+	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
+	bh=jIbLszR0nNuFkLFiPxTm0kMQ/gx6hqHobr6zzsD14X8=;
+	b=2IN/pr43l6aLk9BWxLqvFiVLEQD78PLCR+7tbYzfH2R54T1FJsx/CvQJXldafCAy5zcu
+	 zkR+tRO6pOISp0T8cQoW4ubNx/QIQM38lAs/ObU1d8OILR5kFUBJ3U3Y/Ke9uIxThtTgv
+	 09D0C+4gpdk/E9jPYOUy1MAnI/GQASakxKOSDcBoolAv2jNVqdNev01Mr4YGmUsGveEDE
+	 MJ/HJxBlepaiCKk9xJW6NwIvNTHVceYg33p2haDLNNcpbrQALL6VYage46Uzrm3ojBHoR
+	 oScs+Lzvuj+71jPU7+9LWOjB/fSBzwgKl4UH7gQOi15gr5a3Apj3DNFxRv9/XIhrr8g==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=amd.com;
+	spf=fail smtp.mailfrom=amd.com;
+	dkim=pass header.d=amd.com header.i=@amd.com header.a=rsa-sha256 header.s=selector1 header.b=4lHNo8wr;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=40.107.201.1
+Received: from CH4PR04CU002.outbound.protection.outlook.com (mail-northcentralusazon11013001.outbound.protection.outlook.com [40.107.201.1])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4F071606A685
-	for <linux-kernel@vger.kernel.org>; Mon, 14 Dec 2026 18:48:29 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 892BA606A321
+	for <linux-kernel@vger.kernel.org>; Mon, 14 Dec 2026 18:48:36 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 892BA606A321
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=amd.com
+Authentication-Results: smtp.subspace.kernel.org; spf=fail smtp.mailfrom=amd.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=CCjU9r9H
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 245781F0156D
-	for <linux-kernel@vger.kernel.org>; Mon, 14 Dec 2026 18:48:29 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797274109;
-	bh=D5S/UeaOWwdAJeC3+Ib1QHXQ92ugkIZdM6m+WU9NnDM=;
-	h=References:In-Reply-To:From:Date:Subject:To:Cc;
-	b=CCjU9r9HWUlgoAcWQWBQkY6dc2qsaCODsDOngI57kllvo/dZ7Rcbd6uaNo45Ootjx
-	 oEqnmKOeQ0k4uq8sWGBjlRX5RgQzxTgMxcnnj/+6fLzIhIGOjsadKHoIusfD9qk5LD
-	 6vlNfCZBcESWxV5YDqwrnVQ99KyYBTp/bO7W4a/1q2h17ZcyH/0be3W+dPSyHfK1UP
-	 bIyVocxdAJW+COskXB6DlEGFbdSnb+S+1tk6Y1DP9DwQZ1+KxWsmw3vzSTNjyw9Dh0
-	 5etPWKsA9yi3oNkU/N0RpZf8X4b+4fOjfCye47Nm/H2aqjn5UZdT0ArRw0Q2j6YVyZ
-	 rogpsybvGhq3Q==
-Received: by mail-qk1-f177.google.com with SMTP id af79cd13be357-93f22a8515eso305216085a.2
-        for <linux-kernel@vger.kernel.org>; Mon, 14 Dec 2026 10:48:29 -0800 (PST)
-X-Gm-Message-State: APuU4Z+/JveS0mNAouldVp3wWSWlfz8Z20muomLs+v/EywXpkQ+CDWe4
-	EmWIG/S4DOhb4S6AfRoyTZkE/MP/lPQtepQVuB4ZVdgbU9U4nP41ncSnf2gdLZKtADjlVXNPy2w
-	TzwzT2jx+KyhydmHtMaKuQzKcwobSLEY=
-X-Received: by 2002:a05:620a:470d:b0:944:dbd:8253 with SMTP id
- af79cd13be357-94afdeb2f9dmr1534340785a.59.1797274107442; Mon, 14 Dec 2026
- 10:48:27 -0800 (PST)
+	dkim=pass (1024-bit key, unprotected) header.d=amd.com header.i=@amd.com header.a=rsa-sha256 header.s=selector1 header.b=4lHNo8wr
+ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
+ b=vMGjRs5odQlSm+XbtOZOJW/28DHrRxbbPvUf8y+1CuzU7wqehnGRKvKBL7DwnVeCYnor/6IhYEdoFOpP/6HN6kyU1H7XY29U1fwvjHYuzAss3r9JakDtLx3F5J5n6R1PSyIDE0kg9u/ZbwNsKmv2PSQE+8NMjY4QOoj5aT3RKmkCW4m4rZUC0XBpHE76kBxt9lwcflFfQOVcG2ifX1wRfiRUTxF5uZJh+wJOA55DDeXinUam9LbEgI0wpvxpwHVCgbgiY3bSokplBtnDg8N4H1VtxOnEOw4j19rw+RJrzjvQ8NnB8jZfzZsmWhUNIuWmXUBfifQW6egNx1rF3uGSMA==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
+ s=arcselector10001;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
+ bh=jIbLszR0nNuFkLFiPxTm0kMQ/gx6hqHobr6zzsD14X8=;
+ b=eCjC2m61VTY8NPor1DrqUHk4ZrqDZNMr0QhW0DoI9zaa+1Sz1nIb/eyEDzCFdZBeEPeTKHD2qBRWywEuVazaEPxnur6Z/j5q3aHhIpfJvBeMq1U0w3hL2qLPELgrR0B/AD6eDpi0LRedZIQWAg6uZa+zJ91Y5Qm+GeqXfJojlm3Dx5VrUL7E91n1J9XmjdMWfP+ftZ9pnOtbZdOO+/fW+QJhbIgPYeG0aMe0UKMQg0kOXddvVrNv2+oUDASEs9M/642lmN6HvF+fCyMOCA0JxBCKJjMgb+6tBGLa7NjqDC8Q2DoX7oHQB+0Z7WtNr9E2brkV10LMlN2yfaWkjlLDlQ==
+ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
+ smtp.mailfrom=amd.com; dmarc=pass action=none header.from=amd.com; dkim=pass
+ header.d=amd.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=amd.com; s=selector1;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
+ bh=jIbLszR0nNuFkLFiPxTm0kMQ/gx6hqHobr6zzsD14X8=;
+ b=4lHNo8wrQHKjABe9C7juryFN3SjK4np/1MYVU26+KMsAHQLchXBAYpToTBuNGS77NVjHQDrUnhXm6q1dA9u89p8h09GK4rxz76oVV3r5bbRohfN0S4k1LzjQ3sKdr3Wl9wceBOl7Is1vrIHWWdM7URGXpqZpMUdY68fJ0NdKHMM=
+Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
+ header.d=none;dmarc=none action=none header.from=amd.com;
+Received: from PH7PR12MB5685.namprd12.prod.outlook.com (2603:10b6:510:13c::22)
+ by SJ2PR12MB9137.namprd12.prod.outlook.com (2603:10b6:a03:562::13) with
+ Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.709.15; Mon, 14 Dec
+ 2026 18:48:30 +0000
+Received: from PH7PR12MB5685.namprd12.prod.outlook.com
+ ([fe80::ce69:cfae:774d:a65c]) by PH7PR12MB5685.namprd12.prod.outlook.com
+ ([fe80::ce69:cfae:774d:a65c%5]) with mapi id 15.21.0688.015; Mon, 14 Dec 2026
+ 18:48:30 +0000
+Message-ID: <c29076b6-0375-4c03-a361-45d4d4078956@amd.com>
+Date: Mon, 14 Dec 2026 19:48:24 +0100
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH v4 2/3] drm/amdgpu: don't read VRAM for the devcoredump
+ during a reset
+To: Matt Turner <mattst88@gmail.com>, Alex Deucher
+ <alexander.deucher@amd.com>, David Airlie <airlied@gmail.com>,
+ Simona Vetter <simona@ffwll.ch>,
+ Pierre-Eric Pelloux-Prayer <pierre-eric.pelloux-prayer@amd.com>,
+ Le Ma <le.ma@amd.com>, Lijo Lazar <lijo.lazar@amd.com>,
+ Hawking Zhang <Hawking.Zhang@amd.com>, Jack Xiao <Jack.Xiao@amd.com>
+Cc: amd-gfx@lists.freedesktop.org, dri-devel@lists.freedesktop.org,
+ linux-kernel@vger.kernel.org
+References: <20261214-amdgpu-devcoredump-fixes-v4-0-e9f6e2f55a06@gmail.com>
+ <20261214-amdgpu-devcoredump-fixes-v4-2-e9f6e2f55a06@gmail.com>
+Content-Language: en-US
+From: =?UTF-8?Q?Christian_K=C3=B6nig?= <christian.koenig@amd.com>
+In-Reply-To: <20261214-amdgpu-devcoredump-fixes-v4-2-e9f6e2f55a06@gmail.com>
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 7bit
+X-ClientProxiedBy: FR3P281CA0189.DEUP281.PROD.OUTLOOK.COM
+ (2603:10a6:d10:a4::12) To PH7PR12MB5685.namprd12.prod.outlook.com
+ (2603:10b6:510:13c::22)
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -58,61 +103,187 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <20261208212023.2149318-1-song@kernel.org> <CAPhsuW6FLmAtYBzUWWJ71UeqPR1wn4jHF88cUOvPisU++74GzA@mail.gmail.com>
-In-Reply-To: <CAPhsuW6FLmAtYBzUWWJ71UeqPR1wn4jHF88cUOvPisU++74GzA@mail.gmail.com>
-From: Song Liu <song@kernel.org>
-Date: Mon, 14 Dec 2026 10:48:15 -0800
-X-Gmail-Original-Message-ID: <CAPhsuW6G_AH7ShP5Q+M9p=-9vHAU0pTSkVOM4rv02sXVbDo8uQ@mail.gmail.com>
-X-Gm-Features: Aa3M54ox9IkJoEbD2MuokoXFheEUfWjK0Ri2gVGrjvuR0lQMuXEWo_VUAoc42pM
-Message-ID: <CAPhsuW6G_AH7ShP5Q+M9p=-9vHAU0pTSkVOM4rv02sXVbDo8uQ@mail.gmail.com>
-Subject: Re: [PATCH v4 00/31] Move notrace from inline to __always_inline
-To: linux-kernel@vger.kernel.org, linux-trace-kernel@vger.kernel.org, 
-	linux-arch@vger.kernel.org, live-patching@vger.kernel.org, 
-	mhiramat@kernel.org, rostedt@goodmis.org
-Cc: mark.rutland@arm.com, peterz@infradead.org, ojeda@kernel.org, 
-	david.laight.linux@gmail.com, kernel-team@meta.com, 
-	Thomas Gleixner <tglx@kernel.org>, Ingo Molnar <mingo@redhat.com>, Borislav Petkov <bp@alien8.de>, 
-	Dave Hansen <dave.hansen@linux.intel.com>, "H. Peter Anvin" <hpa@zytor.com>, x86@kernel.org, 
-	Juergen Gross <jgross@suse.com>, Alexei Starovoitov <ast@kernel.org>, Daniel Borkmann <daniel@iogearbox.net>, 
-	Andrii Nakryiko <andrii@kernel.org>, bpf@vger.kernel.org, 
-	"Paul E. McKenney" <paulmck@kernel.org>, Frederic Weisbecker <frederic@kernel.org>, rcu@vger.kernel.org, 
-	Tejun Heo <tj@kernel.org>, Dennis Zhou <dennis@kernel.org>, Will Deacon <will@kernel.org>, 
-	Boqun Feng <boqun@kernel.org>, Catalin Marinas <catalin.marinas@arm.com>, 
-	linux-arm-kernel@lists.infradead.org, 
-	Madhavan Srinivasan <maddy@linux.ibm.com>, Michael Ellerman <mpe@ellerman.id.au>, 
-	Nicholas Piggin <npiggin@gmail.com>, Christophe Leroy <chleroy@kernel.org>, linuxppc-dev@lists.ozlabs.org, 
-	Huacai Chen <chenhuacai@kernel.org>, WANG Xuerui <kernel@xen0n.name>, loongarch@lists.linux.dev, 
-	Russell King <linux@armlinux.org.uk>, Thomas Bogendoerfer <tsbogend@alpha.franken.de>, 
-	linux-mips@vger.kernel.org, Yoshinori Sato <ysato@users.sourceforge.jp>, 
-	Rich Felker <dalias@libc.org>, John Paul Adrian Glaubitz <glaubitz@physik.fu-berlin.de>, linux-sh@vger.kernel.org, 
-	Arnd Bergmann <arnd@arndb.de>, Guo Ren <guoren@kernel.org>, linux-csky@vger.kernel.org, 
-	Michal Simek <monstr@monstr.eu>, 
-	"James E.J. Bottomley" <James.Bottomley@hansenpartnership.com>, Helge Deller <deller@gmx.de>, 
-	linux-parisc@vger.kernel.org, Paul Walmsley <pjw@kernel.org>, 
-	Palmer Dabbelt <palmer@dabbelt.com>, Albert Ou <aou@eecs.berkeley.edu>, 
-	Alexandre Ghiti <alex@ghiti.fr>, linux-riscv@lists.infradead.org, 
-	Chris Zankel <chris@zankel.net>, Max Filippov <jcmvbkbc@gmail.com>, 
-	David Hildenbrand <david@kernel.org>, linux-mm@kvack.org, Marc Zyngier <maz@kernel.org>, 
-	Anup Patel <anup@brainfault.org>, linux-pm@vger.kernel.org
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
+X-MS-PublicTrafficType: Email
+X-MS-TrafficTypeDiagnostic: PH7PR12MB5685:EE_|SJ2PR12MB9137:EE_
+X-MS-Office365-Filtering-Correlation-Id: e59605af-f14a-4d84-c983-08df5a12d8ba
+X-MS-Exchange-SenderADCheck: 1
+X-MS-Exchange-AntiSpam-Relay: 0
+X-Microsoft-Antispam:
+	BCL:0;ARA:13230040|366016|23010399003|1800799024|376014|18002099003|22082099003|10067099003|261102123227099003|261021121427099003|261021123027099003|261009223027099003|261026121527099003|261022075727099003|261026140227099003|261028144727099003|261022105027099003|6133799003|4143699003|11063799006|56012099006|5023799004;
+X-Microsoft-Antispam-Message-Info:
+	AX4frnbKTcE+lcvxInMnYaxiTLGhWYwB7n0rgApvf1keyEGAJt88K0sxRVVVVNQf9yMW3c8gfZbhQarCvCDJMjMOhMdCBQXYVC5AUv+YeiSSZJw/WAJtd81xKCb7uvmdSVdv4IPhKhcosMdGRx8aejRqel4U5RHqvvXqe1sRUbJ7pMBSclcI7O40UGHg2MPBAyRkUAPuk2hdlfvwq4cmbhPgZL0qhI1CBDbr+Zoz8pEPfqH1E1LYjDT+2lU+PFaMPW1I2/FEbMEyAg/H3o5mVAwBvYH+G/1lVEcWzuwHrHfXsEj/lr5JGfZQ34mLAHYt34sYoNa+8jS4tyMWiyfS9VIOoVzdxCJWaLlDdUNWKD2vRUQh3UKFYq7vl+REeiRz6fDFRnHn0oOn/D3AfHUycDz0jgL3uVYnT1t89/nwE1m5zYB3BDXryOIwu33b3IEIjTbKJnqCzPWb4maTw8dpaGmSoThybY22VIFLTJF2fMC4jzrVCMM1c6/WhdVpqIGbdXsjyq4EoC1EVjswGEEnfPctJcWKQNY0E07X6788D0MQqdMGOrcVIwj+HyBZlRXlX49wIqpP8W1xPEeWJVWvVNpSNLp0L7vmIHAJCRf29mtctxbbiLgOU1soiPMQerBfOjL7pFzFsitsOeIsvncqsP/pD3n3bID0ZEwtg3jVKP0=
+X-Forefront-Antispam-Report:
+	CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:PH7PR12MB5685.namprd12.prod.outlook.com;PTR:;CAT:NONE;SFS:(13230040)(366016)(23010399003)(1800799024)(376014)(18002099003)(22082099003)(10067099003)(261102123227099003)(261021121427099003)(261021123027099003)(261009223027099003)(261026121527099003)(261022075727099003)(261026140227099003)(261028144727099003)(261022105027099003)(6133799003)(4143699003)(11063799006)(56012099006)(5023799004);DIR:OUT;SFP:1101;
+X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
+X-MS-Exchange-AntiSpam-MessageData-0:
+	=?utf-8?B?a0VvRzNzWS9xdDc3ZURvNXQ4ekRoRVVJanRGQ25LYW9EaG1QTUF1UXk2OU1X?=
+ =?utf-8?B?OEk3Tmd3cnBQYllCa2lZVkJzU2V3TWpGTVcwcHdxZkh1eWZMdXRMYjY5Z0Fu?=
+ =?utf-8?B?M0Q5cEVvT0FXZEpGTkFZLzBQNFpJejdzb2hhT0lZRWNqcHVQdmlTVFdROTVn?=
+ =?utf-8?B?UTZlOGpncVVnejAzOWRPYjFsMU8zUFMzN0J1NFh2WnRWcGEvQjQzS0pqakIx?=
+ =?utf-8?B?c3BiMkFuVlVGY1hGMXk1NW9ZNU1HTmdZbGU5S1kvclQyZ0RZQWdac21sU0Jq?=
+ =?utf-8?B?QW9kNGhiZ2hYQndYQlJzMFREYkxFdkNVRzFHTUF3SCs4RU9HdG1WWVFqaE5E?=
+ =?utf-8?B?SFIzT24ydEJlK25ZekhYU1NQZlRYcGlLcmcvQUdqeVM5Y1VLNUZSUXgvY0or?=
+ =?utf-8?B?ZnZGdmp3cTVxaWVaeWw3dzV2WVV5Q1BxMStRL1VKZy9kSXVCZHdqd1gyT0ZS?=
+ =?utf-8?B?dVlxWEU4Z2lDZFRkcCs3UGZuYUNickpGWWFPcFRJUTFJaG05MFAzY0pCNUZr?=
+ =?utf-8?B?QWxIY295eVRBdngwUjdvbmtyV0NqR1kvZXF1SXJuUlhSTHMrZ3pXdDJLdTNQ?=
+ =?utf-8?B?RXdFdlJ4anp2WllKbEF6ZDA0VUhGVndMZUdJUkFmVm14N2h4SGdHN3k1RHox?=
+ =?utf-8?B?QmE3T1IyNGZJcDVpd1BLU0RGWTlvVks2VkZYaVkwQlFDOWc0SzFOdjAxOXYw?=
+ =?utf-8?B?Sm5lRjNoN25uRnlBeTZsa0xueU1kajlrSFFLRmlqUjRwSDZzbDVUZDdPNGZT?=
+ =?utf-8?B?ZEtPWHU4UXU1WHpHWnk4U3A3cW1JSU85RkxzT3FRcFJDWXhUaEpKM2RUN2Mx?=
+ =?utf-8?B?QVVKY0NiVTRsc3V0SHd6Y201ZDhWaU1KUWEyMllQOUZkeEJLelZuT1RHSFI0?=
+ =?utf-8?B?akNJOWhGUjRHbld4d2dsaUxMekI3eG00SVdqTFkrRTgvczZZZ2JDb2dvMUZV?=
+ =?utf-8?B?bElPaUNVL1Rvb1NHUlEyU3ZtSDVSaUVGRnpxd0lPdTBqVERIYlBUR29TNTM3?=
+ =?utf-8?B?QVZGcjN4eEV4VGc4UWIvMEtsMmlOZHVZMUVKZFBTV2xGTmd3Ly9sZHRZbVpU?=
+ =?utf-8?B?Ym9iVUsxRWdWQTBsVnlheTRZOSt2ajVkeDFsZzlNUy9mK3kvZjlqZWgyakZU?=
+ =?utf-8?B?SVl5YU9sa1JsZkJIUXRocGl0cDJQZ3EvbXlxeUNoaUtkZzNWVUhhVmxvSzBH?=
+ =?utf-8?B?ck9UUFdZeFNMSTFreU5tRG5NUS94T29lZll0YVl4OVBQaWFuOHZhUm91ZHNw?=
+ =?utf-8?B?YktSODFTUm1nNk1wUmpHVGFDTUlBS1BFZkpzdGdmbXZsMVdJc0VlQmJySmRB?=
+ =?utf-8?B?U0ExWTcxamQ4VUxMY1ZXY1lQSmdkQWRUeWN0L1BMVGpIaTdmWEhVRjlIalNn?=
+ =?utf-8?B?eWZuaVVtOEZscGl1bjJiNm9lWlZFMmJBNis5c1paajQxeENUMjhXQ0dWM0JP?=
+ =?utf-8?B?V0thQS91KzVTOVhSUUFoZytHWVdLRmRKbjFOVXVpTDVQRHB6OE5CRk5wTW03?=
+ =?utf-8?B?NmxkK3FvSjhJWkNLbEx6eEVteDVKNjkrd2JKMmlJcndYUWZoR3E0eFVlaHBy?=
+ =?utf-8?B?Z3Nvc1g0anRLV0tPVE5tQ0RJZzNObGluUGFrbmEzMS9kRUhVc1N4ckZTY0Vl?=
+ =?utf-8?B?b3NPa25senRMeURhdi9tMER0VzFteGRuelQwcFRUcS9FQVNjaWhXVHVGZVhu?=
+ =?utf-8?B?OGJ4aE9lTUtrdklVcGlrQTZEVWQ1cGdtOVIxbllHUVFpeFdEUUxkOE9mUHJq?=
+ =?utf-8?B?Q0h6cVFrc0dqRi9xWFFuMmUzRmxKcml5Ukw3UDl3a3JyWkpraHB0UE8xMll0?=
+ =?utf-8?B?enhBT0NvZktwa0JGMVh3OERIQTF6NXpuR2pCSHN4WkRQOGN2UGVnNVJZWUV5?=
+ =?utf-8?B?WjFGbFZNeEtoZ2QxUXBEVE1UMWJ2WDFQZElIcjduK2NrUzZhOVA1SFBubTM0?=
+ =?utf-8?B?QTRuWjUxQzZTZmxoT3VSc0ZxS2ZUejNFYU5MS0Q5ZDZDY0ZSQlFkeElxZStM?=
+ =?utf-8?B?eGtJYWxScnRBS0VSa0JJb0UraDlKa1NXeExXWS85L2hTNWIxcXNiMmlJVW56?=
+ =?utf-8?B?UlFxZStzVlJ5NElpL1R5VjRKSXNwdG1RaGtTTFBBMXQ1UU9oV3dVYUV1S0Mx?=
+ =?utf-8?B?Q2MvUi9ZMkFIWU9ESWMvSWcvV2xWZWtwRVdObWdyaGx2bVliMWRueU9OZ1JZ?=
+ =?utf-8?B?UmRBQVllSXErMnh6UGp2S2c5b0pVZ0hsNTJuWEt1MUJHUnE3Qnc4VXlkOUhH?=
+ =?utf-8?B?TXJaL2xraklEejVGTEhKMFNLV1laNmV4bWQ5c0xibWFaRXlMbTgvTlZ2Yitr?=
+ =?utf-8?Q?mRmgViXRIjaNdl8xY+?=
+X-OriginatorOrg: amd.com
+X-MS-Exchange-CrossTenant-Network-Message-Id: e59605af-f14a-4d84-c983-08df5a12d8ba
+X-MS-Exchange-CrossTenant-AuthSource: PH7PR12MB5685.namprd12.prod.outlook.com
+X-MS-Exchange-CrossTenant-AuthAs: Internal
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 14 Dec 2026 18:48:30.3994
+ (UTC)
+X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
+X-MS-Exchange-CrossTenant-Id: 3dd8961f-e488-4e60-8e11-a82d994e183d
+X-MS-Exchange-CrossTenant-MailboxType: HOSTED
+X-MS-Exchange-CrossTenant-UserPrincipalName: 7XUsqb+BaqjX3p/P/Sj9oErHEmB6/eyXJydhERlmE88X3rS7oAPD5DJ9YmnE43wW
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: SJ2PR12MB9137
 
-On Wed, Dec 9, 2026 at 11:24=E2=80=AFAM Song Liu <song@kernel.org> wrote:
->
-> Hi Masami,
->
-> Could you please review this version?
->
-> Hi Steven,
->
-> How should we proceed from here? We are already at 7.4-rc6. Shall
-> we add this to linux-next soon?
 
-Hi Steven and Masami,
 
-Could you please share your thoughts on the plan for this work? If we
-decide to delay the set, maybe we should land some of these
-s/inline/__always_inline/ changes soon?
+On 12/14/26 18:05, Matt Turner wrote:
+> amdgpu_coredump() queues the coredump worker right before
+> amdgpu_device_gpu_recover() takes the reset domain lock, so the worker
+> reads the IBs from VRAM while the GPU is being reset. Through the CPU
+> visible aperture that reads the BAR, and writes the HDP invalidate
+> register, in the middle of the reset, and through MM_INDEX/MM_DATA it
+> programs registers of a GPU that is being reset. Both trip the lockdep
+> assertion in amdgpu_device_skip_hw_access(), and a reset that loses
+> VRAM leaves nothing worth dumping anyway.
+> 
+> Wait for the reset to finish before reading. This has to happen before
+> the reservations of the VM and the IB BOs are taken, since the reset
+> can need those, so take and drop the reset domain lock first, and then
+> only trylock it around the VRAM read, skipping the read if another
+> reset has started since. Skip it as well if a reset lost VRAM since the
+> hang, which the VRAM lost counter recorded in amdgpu_coredump() tells.
+> 
+> Fixes: 7b15fc2d1f1a ("drm/amdgpu: dump job ibs in the devcoredump")
+> ---
+>  drivers/gpu/drm/amd/amdgpu/amdgpu_dev_coredump.c | 35 ++++++++++++++++++++++--
+>  drivers/gpu/drm/amd/amdgpu/amdgpu_dev_coredump.h |  1 +
+>  2 files changed, 34 insertions(+), 2 deletions(-)
+> 
+> diff --git a/drivers/gpu/drm/amd/amdgpu/amdgpu_dev_coredump.c b/drivers/gpu/drm/amd/amdgpu/amdgpu_dev_coredump.c
+> index ae8cc076b635..02e1b6e2ea6f 100644
+> --- a/drivers/gpu/drm/amd/amdgpu/amdgpu_dev_coredump.c
+> +++ b/drivers/gpu/drm/amd/amdgpu/amdgpu_dev_coredump.c
+> @@ -254,6 +254,15 @@ amdgpu_devcoredump_print_ibs(struct drm_printer *p,
+>  		return;
+>  	}
+>  
+> +	/*
+> +	 * amdgpu_coredump() queues this worker right before the recovery from
+> +	 * the hang starts, so wait for the reset to finish before reading the
+> +	 * GPU. Do it before locking anything, since the reset can need the
+> +	 * reservation locks taken below.
+> +	 */
+> +	down_read(&adev->reset_domain->sem);
+> +	up_read(&adev->reset_domain->sem);
+> +
 
-Thanks,
-Song
+Clear NAK to such an approach.
+
+First of all the worker must only be sheduled after the reset is completed, if that isn't done then that is clearly a bug.
+
+Then it is correct that we should hold the read lock, but we shouldn't drop that until all VRAM reads are done.
+
+Otherwise it is possible that a new reset starts while we are still trying to dump VRAM.
+
+Regards,
+Christian.
+
+>  	/*
+>  	 * Lock the VM root PD and every IB BO together in a single drm_exec
+>  	 * ticket. Reserving the IB BOs one by one while the root PD is held
+> @@ -323,10 +332,30 @@ amdgpu_devcoredump_print_ibs(struct drm_printer *p,
+>  			struct amdgpu_res_cursor cursor;
+>  			int idx;
+>  
+> -			/* The aperture path doesn't check for unplug itself. */
+> -			if (!drm_dev_enter(adev_to_drm(bo_adev), &idx))
+> +			/*
+> +			 * Don't wait for a reset that started since, as it can
+> +			 * need the reservations held here.
+> +			 */
+> +			if (!down_read_trylock(&bo_adev->reset_domain->sem))
+>  				break;
+>  
+> +			/*
+> +			 * The IB is gone if a reset lost VRAM since the hang.
+> +			 * The devices of an XGMI hive are reset together, so
+> +			 * this covers the VRAM of a peer as well.
+> +			 */
+> +			if (atomic_read(&adev->vram_lost_counter) !=
+> +			    coredump->vram_lost_counter) {
+> +				up_read(&bo_adev->reset_domain->sem);
+> +				break;
+> +			}
+> +
+> +			/* The aperture path doesn't check for unplug itself. */
+> +			if (!drm_dev_enter(adev_to_drm(bo_adev), &idx)) {
+> +				up_read(&bo_adev->reset_domain->sem);
+> +				break;
+> +			}
+> +
+>  			off = 0;
+>  			amdgpu_res_first(abo->tbo.resource, offset, size,
+>  					 &cursor);
+> @@ -346,6 +375,7 @@ amdgpu_devcoredump_print_ibs(struct drm_printer *p,
+>  				cond_resched();
+>  			}
+>  			drm_dev_exit(idx);
+> +			up_read(&bo_adev->reset_domain->sem);
+>  			emit_content = true;
+>  			break;
+>  		}
+> @@ -632,6 +662,7 @@ void amdgpu_coredump(struct amdgpu_device *adev, bool skip_vram_check,
+>  
+>  	coredump->skip_vram_check = skip_vram_check;
+>  	coredump->reset_vram_lost = vram_lost;
+> +	coredump->vram_lost_counter = atomic_read(&adev->vram_lost_counter);
+>  
+>  	if (job && job->pasid) {
+>  		struct amdgpu_task_info *ti;
+> diff --git a/drivers/gpu/drm/amd/amdgpu/amdgpu_dev_coredump.h b/drivers/gpu/drm/amd/amdgpu/amdgpu_dev_coredump.h
+> index cb874d8c3394..93271434d301 100644
+> --- a/drivers/gpu/drm/amd/amdgpu/amdgpu_dev_coredump.h
+> +++ b/drivers/gpu/drm/amd/amdgpu/amdgpu_dev_coredump.h
+> @@ -50,6 +50,7 @@ struct amdgpu_coredump_info {
+>  
+>  	bool                            skip_vram_check;
+>  	bool                            reset_vram_lost;
+> +	int				vram_lost_counter;
+>  	struct amdgpu_ring              *ring;
+>  
+>  	struct amdgpu_coredump_ring	*rings;
+> 
+
