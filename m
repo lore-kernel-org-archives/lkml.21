@@ -1,67 +1,72 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.198.163.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797234514;
-	b=UBtaDk1Ek4R/wYoJlTwebVwn6MOMONrkEjf52ZVYiidM7kDp/FOAYsgHug6m1F+eZVTG
-	 pjBl8OWdv1OiG3ScoIFW4rOBJonzp4Jpk9p+Z9Lp/DpD1tFSds6y4ZV6VWL/x789wSbWM
-	 FuLQa1tsj55J9fXy1Srp8M2YK8W86tAzdO7FW3HMvcT7GXXudxnUijhIeJqoPyargwQao
-	 LxAOTZpIBtwE4ETTeYaX15Ae43DaBs/mOIuUnPkU44IecOO6ZOjAalgctzGGvRT5NuxF+
-	 UA2hCc4Vt5VpAvH89EAdYCHZrvuVl7874oT8DHaUm+8cQWGVB1Ez8vNQNRqKw6R47iQ==
+	t=1797234525;
+	b=HoeA6xwPYYaMsfUHcVnKGIzOkW0Yf5gGqHno6dl0giiZveJlQBmayPC0surpnbG6PWzz
+	 Xv9E1vWlz27qVEKFetauHp5yH6XTYKj6nW0NsNpZPL1Txanz4mo4GrMlOLTsaqzks8cNG
+	 6S9YD1wL3A4jyqT6Kdv1HXBRvditf5hxwvut5K0djrpk2wj/rl7pdUpbYVkQZ9E5MjlBE
+	 H429zAcycI2AIPBfZI+YOHANKzCaEommlUOr+7NHyGoVY7yl92f/sQfJe2Zzu18bkQKLa
+	 R2M+NMmChoh1oRPsh/6wBn/DwgqpmTmIGy7MnIGh7ptJJ77oAL0scBxUPNNmV/WqlIw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797234514;
-	h=Received:DKIM-Signature:Received:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=DTUzMmnualhVatB2sGjVJ2AbNDt8lCJsl4ycNfwqJbk=;
-	b=e5Xf+2CsF66NsUl04jG5U2Hmobqv2bZVSyTrgkLgEAht3XEb0y8EvXTVdH2dIeQf+7Su
-	 bvHekgQxQNz7mdXaVLpxOKcGzKLuIRnIQLevqnA4IRwsYK6OIGbKgax48edqz8Jqd2lbK
-	 BI4QJeK7HQp0lYDK0++xm+YzZhAdN49OJApPKMA8pM4HbYhnPWrYSPZ3d+FdPhM/er4/m
-	 UvQe6zKRZanUef8o/ljyTHvqPj08iR44jGlX5W4s3REhVvNj34wcUy5V5r7XlUGaLiyNZ
-	 dWXfOSef24amDulxYptaZHWTOxRFGZb90QfvK3/FodfJBrKXJjUA6dm33Esoq+SVoOA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797234525;
+	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
+	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
+	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Received:Message-ID:
+	 Date:MIME-Version:User-Agent:Subject:To:Cc:References:
+	 Content-Language:From:In-Reply-To:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=mwhGZAMx309bpVYslsu7ydKmGFyD2IvFSabV860zJTQ=;
+	b=qrMwP+3ba5Vub0zHftWFHjm1E3mwL1HDhy1HWSBZ6ek6k9lvgPZGSCCx3ydX3Ov51K6b
+	 6+9UkH6f11aPr2ny6lzj/T4anTH4tjFNYH8o2mUBc9YzNI3XRHB2uovRf/uoCO6zdSq8x
+	 wOtX7YTRFa714dvaphuwGxTmxh/hP11FB6ZuB7RrRAzGRSdH9zDwOAvUERXYfZTMG2Dib
+	 Qm1Q1KJHpNtcLccBFGwuA7hF69RV3Byi3xPmem1CgkGIdb7YpCP7D/ZKJ1fTHparXRSBS
+	 YWFfBotte1AVinN3X1cGDlK5819wa2qNe71kUbCdg/KGrBUMM+9Ik8P/UnQoPal2FXQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=jtera2PG;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=linux.intel.com;
+	spf=pass smtp.mailfrom=linux.intel.com;
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=iV3ZZ3xt;
+	arc=none smtp.remote-ip=192.198.163.18
+Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.18])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 06727606A33C;
-	Mon, 14 Dec 2026 07:48:33 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EA3C4606A327;
+	Mon, 14 Dec 2026 07:48:44 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org EA3C4606A327
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.intel.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.intel.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=jtera2PG
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 914781F01567;
-	Mon, 14 Dec 2026 07:48:33 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797234513;
-	bh=DTUzMmnualhVatB2sGjVJ2AbNDt8lCJsl4ycNfwqJbk=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=jtera2PGuM1XYES5sSKjGvFpFRIJjMhovskBlfJF6Syl5Iped/i/Ykzw3DDgHVok5
-	 m/iK5hu2UKdfa5jeFnMiOzyxVpbCCzmwvo46ZlSTw+kwJcjHUG3lBdIIOUgze0Y4aN
-	 RX3wj2nNpklQYmbNSscxyZwUquO5KwMgmIKXDfk+GFWKsqgRvk/jXDivyUW+I4ilef
-	 5ljGrmE/75+2kAFEwbQ9Smhj61s9kBXeYtNsNHTVyOBpnSl9A8P07byeqEB24xeh41
-	 KHcn5J3qpuGVyB49VzOxYUzwM6Fbx0jNWgmw5nhfZHBf8HMYjMqORtZqBGx9C/n6Q6
-	 H+QjB8tTsXGMA==
-Received: from johan by xi.lan with local (Exim 4.100.2)
-	(envelope-from <johan@kernel.org>)
-	id 1xd0nO-0000000AAhr-3kAy;
-	Mon, 14 Dec 2026 08:48:30 +0100
-Date: Mon, 14 Dec 2026 08:48:30 +0100
-From: Johan Hovold <johan@kernel.org>
-To: Danilo Krummrich <dakr@kernel.org>
-Cc: Tzung-Bi Shih <tzungbi@kernel.org>,
-	Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
-	"Rafael J. Wysocki" <rafael@kernel.org>,
-	Jonathan Corbet <corbet@lwn.net>,
-	Shuah Khan <skhan@linuxfoundation.org>,
-	Randy Dunlap <rdunlap@infradead.org>,
-	Bartosz Golaszewski <brgl@kernel.org>,
-	Linus Walleij <linusw@kernel.org>,
-	Philipp Zabel <p.zabel@pengutronix.de>, driver-core@lists.linux.dev,
-	linux-kernel@vger.kernel.org, linux-gpio@vger.kernel.org,
-	Laurent Pinchart <laurent.pinchart@ideasonboard.com>,
-	Jason Gunthorpe <jgg@nvidia.com>
-Subject: Re: [PATCH v17 0/4] drivers/base: Introduce revocable
-Message-ID: <ax-fTqnkq-EmLz3d@hovoldconsulting.com>
-References: <20261207033612.161242-1-tzungbi@kernel.org>
- <DNJX5S13KZMP.14QF81CT8YGMG@kernel.org>
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=iV3ZZ3xt
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
+  t=1797234526; x=1828770526;
+  h=message-id:date:mime-version:subject:to:cc:references:
+   from:in-reply-to:content-transfer-encoding;
+  bh=mwhGZAMx309bpVYslsu7ydKmGFyD2IvFSabV860zJTQ=;
+  b=iV3ZZ3xtNlZ0vAA0c9CcgiIMGPkt1BQnPUj8oZkCrzyC4Jl0pt+7pSIU
+   waS4XO/YVGqGOzL2cgEyaSTp6HCLnf3j5xnDs972y18cTZcs/d0Zmy0cU
+   6gPnp94dmXpy5w6mPlF4CQQ7vJe16XGaf9AisTGlakFkeq/SjEQFR+Xpa
+   fi9kGT8aUXxXeDWvGozzcAQ37xhzFeQylNeZ5geOl5J3CiunLXAFVfUPu
+   1qQU8w7t+MWJXIqKOAfbZzapVLb43r03ditAC+Fd/HfnvU+1mDfoqvf59
+   jVx0s445ZAkFbIXgQSX5MfNxV2Sb/OaU9v8XJ1RYNzURuV/mi9cmyP+Xa
+   Q==;
+X-CSE-ConnectionGUID: FsKdrUZLS32Aoz4fEJxk7A==
+X-CSE-MsgGUID: z9nAufG7TZ2AaskvzlJARQ==
+X-IronPort-AV: E=McAfee;i="6800,10657,11995"; a="6240401"
+X-IronPort-AV: E=Sophos;i="6.29,98,1794902400"; 
+   d="scan'208";a="6240401"
+Received: from fmviesa007.fm.intel.com ([10.60.135.147])
+  by fmvoesa112.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 13 Dec 2026 23:48:45 -0800
+X-CSE-ConnectionGUID: TU1MH6lqRCmdQI00uk8jkQ==
+X-CSE-MsgGUID: SpYN4mjTT3220rQZb7UsPA==
+X-ExtLoop1: 1
+X-IronPort-AV: E=Sophos;i="6.29,98,1794902400"; 
+   d="scan'208";a="16717291"
+Received: from linux.intel.com ([10.54.29.200])
+  by fmviesa007.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 13 Dec 2026 23:48:44 -0800
+Received: from [10.245.97.97] (unknown [10.245.97.97])
+	by linux.intel.com (Postfix) with ESMTP id D7F0520B8CD1;
+	Sun, 13 Dec 2026 23:48:39 -0800 (PST)
+Message-ID: <ca2801f7-7335-436d-a9e5-f3b53d8b2229@linux.intel.com>
+Date: Mon, 14 Dec 2026 08:48:38 +0100
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -71,33 +76,63 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <DNJX5S13KZMP.14QF81CT8YGMG@kernel.org>
+User-Agent: Mozilla Thunderbird
+Subject: =?UTF-8?B?UmU6IOWbnuimhjogW1BBVENIIHYzIDAxLzEwXSBkdC1iaW5kaW5nczog?=
+ =?UTF-8?Q?i3c=3A_Document_generic_bus_timing_properties?=
+To: Frank Li <Frank.li@oss.nxp.com>, Billy Tsai <billy_tsai@aspeedtech.com>
+Cc: Alexandre Belloni <alexandre.belloni@bootlin.com>,
+ Frank Li <Frank.Li@nxp.com>, Rob Herring <robh@kernel.org>,
+ Krzysztof Kozlowski <krzk+dt@kernel.org>, Conor Dooley
+ <conor+dt@kernel.org>, Joel Stanley <joel@jms.id.au>,
+ Andrew Jeffery <andrew@codeconstruct.com.au>,
+ Philipp Zabel <p.zabel@pengutronix.de>,
+ Miquel Raynal <miquel.raynal@bootlin.com>,
+ Ryan Chen <ryan_chen@aspeedtech.com>, "tbevis@amazon.com"
+ <tbevis@amazon.com>,
+ "linux-i3c@lists.infradead.org" <linux-i3c@lists.infradead.org>,
+ "devicetree@vger.kernel.org" <devicetree@vger.kernel.org>,
+ "linux-arm-kernel@lists.infradead.org"
+ <linux-arm-kernel@lists.infradead.org>,
+ "linux-aspeed@lists.ozlabs.org" <linux-aspeed@lists.ozlabs.org>,
+ "linux-kernel@vger.kernel.org" <linux-kernel@vger.kernel.org>
+References: <20261203-b4-i3c-hci-ast2700-v3-0-e8b9553560ed@aspeedtech.com>
+ <20261203-b4-i3c-hci-ast2700-v3-1-e8b9553560ed@aspeedtech.com>
+ <c8c02595-f61b-419d-8f71-3f540e3299ee@linux.intel.com>
+ <OSQPR06MB7252AC140445A0B26107E9DF8B532@OSQPR06MB7252.apcprd06.prod.outlook.com>
+ <axxQKtm2ZI6FIpPs@lizhi-Precision-Tower-5810>
+Content-Language: en-US
+From: "Shulzhenko, Oleksandr" <oleksandr.shulzhenko@linux.intel.com>
+In-Reply-To: <axxQKtm2ZI6FIpPs@lizhi-Precision-Tower-5810>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 7bit
 
-[ +CC: Laurent and Jason ]
-
-On Sun, Dec 13, 2026 at 10:23:02PM +0100, Danilo Krummrich wrote:
-> On Mon Dec 7, 2026 at 4:36 AM CET, Tzung-Bi Shih wrote:
-> > Tzung-Bi Shih (4):
-> >   revocable: Revocable resource management
-> >   revocable: Add KUnit test cases
-> >   gpio: Leverage revocable for accessing struct gpio_chip
-> >   reset: Leverage revocable for accessing struct reset_controller_dev
+On 12/11/2026 8:34 PM, Frank Li wrote:
+> On Fri, Dec 11, 2026 at 10:45:24AM +0000, Billy Tsai wrote:
+>> On 12/11/2026, Shulzhenko, Oleksandr wrote:
+>>> Hi, would you mind submitting this binding separately?
+>>
+>> Sure. I'll post it on its own, with Frank's Reviewed-by and the
+>> description style fix he asked for, and Cc you. The AST2700 series will
+>> then depend on it.
 > 
-> I'd like to pick this for this cycle, Bartosz, Philipp I assume gpio and reset
-> can go next cycle?
+> Needn't post it single one if not other person depend on that.
+> 
+> Frank
+> 
 
-I don't think this is ready yet. The interface and implementation does
-not have any Reviewed-by tags and the macros that change control flow
-stand out a mile.
+Hi Frank,
 
-My concerns were mostly with the API and implementation, but I haven't
-had time to look at the reworked interface since the revert.
+I would like to submit the patchset for implementing the same properties 
+in the DW master driver. Since this particular binding was reviewed, and 
+HCI submission may take more time I asked Billy to submit the binding 
+separately.
 
-Others had more fundamental issues with the idea, not sure if anything
-has changed on that front since the updated interface. If the impression
-was that this is not going to go anywhere, that may explain why people
-haven't really paid attention to this yet.
+Would you prefer that the binding remain part of the original HCI 
+patchset, or is submitting it separately appropriate in this case?
 
-Johan
+Thanks.
+
+>>
+>> Thanks
+>> Billy Tsai
+
