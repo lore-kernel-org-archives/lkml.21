@@ -1,59 +1,55 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797239280;
-	b=4GKs8j/OfMIm3YEeisD7swMfrN236edt5S/b8xvsKjsHRA5zzq5QY6c3oaPM0pjuiOqv
-	 thZuEiUAGUKbJZ67UtMRQTle+r/O3gHN1xQcm4xokM8Up1oP0AZBscyYvYeRFz/8ew5+9
-	 ylBT7h2F6Rtr1bXrQbrzoAXxXZdzlc7sD9TdcmHEh/32iprXkXOqbnG6YWnVr8+WqUGky
-	 yM6pOMRTwyYUu21lVDb5JYTi/si5//aqX9crqFl0Ah73AGb4pJylz0O9UzsBXKX44sWAW
-	 p7YtVaGFIFovjtAyaZUGVZdiU7Us1aoePHeulNCR6HOrBEIyLtM42sRkikCbl8hHj8w==
+	t=1797239279;
+	b=ScWBBBSAdU/6aPmbAag1dweUC5klmoo9cEAiUyN/ADGWtEmOZ6dxfNR2oG7LkOB8yISd
+	 PeuIK//Eub6eudhEGEG9y666mQDJASvpVqfrrFeNtu3zqrPX4HxVV3XNSDFGcquOpIgQQ
+	 GVOUkypbnSMwE4HLbjmI3VBn5SMpFE6aaTsYb+WM/fiYGq9jsbrwdndhNWycnjUb1Xnst
+	 fzqIjUsIZ/LYHnYyQNuB4pv4eN1BWVaNlrWAr4IFQXp76/GgjbOO+0Dvb0bIGJ3/hd6UM
+	 1QhsM6CefKJOi3sqoIem/29//QtgQQHhe2recO9Js3z39D7UtMWZfh+RnotB4H9s5Ng==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797239280;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797239279;
 	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
 	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=8Zu37hep6L7PiqJ/4Fbwd7VYxsB18ynYhWlsdnkkvpE=;
-	b=LcBfqMVUKUOoDFb/ZBhdPVYRQ6Plpx1+SSytJBeDzW2s9qJFxkEaD412elFTJuqtcdRn
-	 eqpWse3ZxtrowLWnXbZ4cYu2n216LLpA81sQkaeiwaLZD0V/DMBySAYNDKIRnRT4xFTe1
-	 IctjsZ5TfTSxIbIjPV5vNjDk9OLI0g7UV0B0zubB6qK68FtLS9EV03JFHhAyG5+HQQhEo
-	 JFB5CUzGbLyUvlc4ua4we7//D+ojFqPfRLJwnd2NAbyZHhos12WXTHiR9rSdf70NN0WIk
-	 RjCizbM8Ly/OCZ5CM8i83hpovih0m/GeeSs+i6agKOX7ZNP1pdAHayYcaEdN5RfE42w==
+	bh=FabkAYaLw+ATq6099YhlEuaIjHHvAP1DRkYL61rrhXE=;
+	b=C03JjthssDNt3vHY27Ft/8ufqgTB0pj7ZLF19EsghBGL6PKRPr5ud09AWerz5kEQGzkJ
+	 OsXQi/9ur4omXzq5CfA0N4EZV1TEPhwYQfjSw9b7sz5VNG5qynnljBQymtSlsQ6+s8YAm
+	 6//r2dA9iDWhhHLqtLgPBx27OnAfsAhr5sXpJ58LZ3SFTa8szC849KWZLXKV076TGECLe
+	 QCltKh9U5Qf0Haf9wODqenwuaJuLKs45NYRG4ntjTPtNkrOBuND5qUVHWeolfnTvhqkoo
+	 VzUZDeOZko0uqfC1E7uAzCG7t1r7hUvjhG1MUWgdCp8JaP+/ePweV18J3hSda5bvdOA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=FhPxFsuY;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=OscgLwSA;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A31B2606FA31;
-	Mon, 14 Dec 2026 09:08:00 +0000 (UTC)
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=FhPxFsuY
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id A80331F0180E;
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 07EEE606DDAB;
 	Mon, 14 Dec 2026 09:07:59 +0000 (UTC)
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=OscgLwSA
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 1DA9C1F01565;
+	Mon, 14 Dec 2026 09:07:57 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797239280;
-	bh=8Zu37hep6L7PiqJ/4Fbwd7VYxsB18ynYhWlsdnkkvpE=;
+	s=k20260515; t=1797239278;
+	bh=FabkAYaLw+ATq6099YhlEuaIjHHvAP1DRkYL61rrhXE=;
 	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=FhPxFsuYCOJlzl6SirJeiUw9Uo4PbptCMAH4z9VA92GNmKGXltm1GGJmqg+ffvA2M
-	 G0R19LgVEB94ur+AgzVyALd7SasYXfDblh9M8MPJM1xusel9+kyn+kLiWzElYeew+d
-	 i4BcFCmgwUut38xDU6H8V7s8XIe73gKlxGHXp/o5M7eW8//6eety54El8jqDqNrrAm
-	 5Ig+qE37a/YuhsqOzp+bTgFxNhES7U7nX6T+63B1cdtvyzTrOTDLipzz7Gk/dEGWa1
-	 HSo9HNV7c5Zi6Q/6B4nWpkBao+4NljY6IfuTT2VPOBbLTo6b5+tHsw357mROXVpBLQ
-	 pPa9O+LGfc/rA==
-Date: Mon, 14 Dec 2026 10:07:57 +0100
+	b=OscgLwSAHxNljtZzqreE310pUiyF/ayAQbldHNgaIxFdnkQftpHW0EDTYVKVs1zNB
+	 cAIP4zzwRM9RZNNv9xDTDJvPmqJRNLFBmunLk1UB3gy2GG07RgEOsIxAMZM3dDlVYP
+	 nvVo6eGf1P4auKthGnzY/upcf81zN5qEX1rrZ+vc/vSMpa9P9pW5GtLD9mdTvJqkgk
+	 JBifJwN8nRxiOCK5pDAbkrfwp13MVO7RYdbMgQVggVcd2Tdj7rSD3iiOFPwjWyek8W
+	 z2cfE7gTKJt71zbiiNY9xjE59vBH6U3j9zDKmy/WSNBpuKad0KSkhsEm3vK9y3zMRS
+	 h1Z8G+GRaSJiQ==
+Date: Mon, 14 Dec 2026 10:07:55 +0100
 From: Krzysztof Kozlowski <krzk@kernel.org>
-To: Hao Jiang <haojiang@stu.pku.edu.cn>
-Cc: linuxppc-dev@lists.ozlabs.org, Frank Li <Frank.Li@nxp.com>, 
-	Pengutronix Kernel Team <kernel@pengutronix.de>, Mark Brown <broonie@kernel.org>, 
-	Sascha Hauer <s.hauer@pengutronix.de>, linux-arm-kernel@lists.infradead.org, 
-	Shengjiu Wang <shengjiu.wang@gmail.com>, linux-kernel@vger.kernel.org, Xiubo Li <Xiubo.Lee@gmail.com>, 
-	Fabio Estevam <festevam@gmail.com>, Nicolin Chen <nicoleotsuka@gmail.com>, imx@lists.linux.dev, 
-	linux-sound@vger.kernel.org, Jaroslav Kysela <perex@perex.cz>, 
-	Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>, Liam Girdwood <lgirdwood@gmail.com>, 
-	Takashi Iwai <tiwai@suse.com>
-Subject: Re: [PATCH] ASoC: imx-pcm-rpmsg: fix workqueue use-after-free on
- unbind
-Message-ID: <20261214-mellow-hypersonic-oarfish-c02cdc@quoll>
-References: <20261212092952.2753714-1-haojiang@stu.pku.edu.cn>
+To: Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>
+Cc: Maarten Lankhorst <maarten.lankhorst@linux.intel.com>, 
+	Thomas Zimmermann <tzimmermann@suse.de>, David Airlie <airlied@gmail.com>, linux-kernel@vger.kernel.org, 
+	Ruben Wauters <ruben.wauters@linux.dev>, Simona Vetter <simona@ffwll.ch>, dri-devel@lists.freedesktop.org, 
+	stable@vger.kernel.org, Maxime Ripard <mripard@kernel.org>
+Subject: Re: [PATCH] drm/gud: initialize backlight pointer before it can be
+ used
+Message-ID: <20261214-pretty-solid-rhino-ab5ca3@quoll>
+References: <20261212144413.3789915-1-yuanfuxie@stu.pku.edu.cn>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -65,69 +61,50 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset=utf-8
 Content-Disposition: inline
-In-Reply-To: <20261212092952.2753714-1-haojiang@stu.pku.edu.cn>
+In-Reply-To: <20261212144413.3789915-1-yuanfuxie@stu.pku.edu.cn>
 
 
-On Sat, 12 Dec 2026 17:29:52 +0800, Hao Jiang wrote:
-> imx_rpmsg_pcm_remove() destroys the workqueue that probe() allocated while
-> the ASoC component registered by devm_snd_soc_register_component() is still
-> registered.  The component is only unregistered by devres after remove()
-> returns, and that unregistration leads to snd_soc_unbind_card() and then
-> snd_card_disconnect_sync(), which waits until all open PCM file descriptors
-> are closed.  If userspace closes the PCM descriptor in that window,
-> imx_rpmsg_pcm_hw_free() calls flush_workqueue() on the workqueue that
-> remove() has already destroyed, so the freed workqueue structure is read
-> again; the flush then continues and dereferences it once more in
-> flush_workqueue_prep_pwqs().
+On Sat, 12 Dec 2026 22:44:12 +0800, Yuanfu Xie wrote:
+> gud_connector_backlight_register() registers the backlight device with
+> backlight_device_register(). That call creates the
+> /sys/class/backlight/cardN-<connector>-backlight device and sets
+> bd->ops before it returns, so the brightness attribute is writable
+> before gconn->backlight is assigned.
 > 
-> The problem reproduces on 7.4-rc6 (292ac9b693fa) with CONFIG_KASAN=y: the
-> report below was printed on 3 of 3 boots while the platform device was
-> unbound with a PCM descriptor held open.  The allocation stack shows
-> __alloc_workqueue() called from imx_rpmsg_pcm_probe(), and the object is
-> freed through the pool_workqueue release worker of destroy_workqueue(),
-> which is the only destruction path of that workqueue.
+> A write in that window reaches gud_connector_backlight_update_status(),
+> which queues gud_connector_backlight_update_status_work(). The worker
+> reads gconn->backlight->props.brightness while gconn->backlight is
+> still NULL and dereferences address 0.
 > 
-> Unregister the component before destroying the workqueue.  With
-> snd_soc_unregister_component(&pdev->dev) the component is removed from the
-> card while rpmsg_wq is still alive, so any hw_free() that the card teardown
-> has to wait for flushes a live workqueue, and destroy_workqueue() runs
-> afterwards.  The devres action installed by
-> devm_snd_soc_register_component() still runs later, but the component is no
-> longer found then and the call becomes a no-op, so the component is not
-> unregistered twice.  The probe failure path needs no change because no
-> component has been registered there.
+> Store the backlight pointer from the update_status() callback argument
+> before queueing the work. It is the same pointer that is assigned after
+> registration, so the callback and the work always agree.
 > 
-> Fixes: 3c00eceb2a53 ("ASoC: imx-pcm-rpmsg: Add platform driver for audio base on rpmsg")
-> Reported-by: Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>
-> Signed-off-by: Hao Jiang <haojiang@stu.pku.edu.cn>
+>  BUG: KASAN: null-ptr-deref in gud_connector_backlight_update_status_work+0x173/0x250 [gud]
+> Read of size 4 at addr 0000000000000000 by task kworker/1:2/31
+> Workqueue: events_long gud_connector_backlight_update_status_work
+> Call Trace:
+>  gud_connector_backlight_update_status_work+0x173/0x250 [gud]
+>  process_one_work+0x59e/0xd00
+>  worker_thread+0x2d0/0x6c0
+>  kthread+0x1a8/0x1f0
+>  ret_from_fork+0x3f/0x70
+> 
+> Fixes: 40e1a70b4aedf2859a1829991b48ef0ebe650bf2 ("drm: Add GUD USB Display driver")
+> Cc: stable@vger.kernel.org
+> Signed-off-by: Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>
 > ---
-> Tested in QEMU on 7.4.0-rc6 (CONFIG_KASAN=y, CONFIG_DEBUG_SHIRQ=y,
-> CONFIG_DEBUG_OBJECTS_WORK=y, CONFIG_LOCKDEP=y).  Without this change the
-> KASAN report appears in 3/3 boots; with this change the same steps complete
-> with no KASAN report in 2/2 boots and the guest shuts down normally.
-> A reproducer is available privately on request.
+>  drivers/gpu/drm/gud/gud_connector.c | 2 ++
+>  1 file changed, 2 insertions(+)
 > 
-> [   14.930786] BUG: KASAN: slab-use-after-free in touch_wq_lockdep_map+0x1a/0xd0
-> [   14.930825] Read of size 8 at addr ffff88800c21e170 by task reproducer/91
-> [   14.930888] Call Trace:
-> [   14.931016]  touch_wq_lockdep_map+0x1a/0xd0
-> [   14.931032]  __flush_workqueue+0xdc/0x860
-> [   14.931158]  imx_rpmsg_pcm_hw_free+0x3a/0x50 [imx_pcm_rpmsg]
-> [   14.931179]  snd_soc_pcm_component_hw_free+0xd7/0x150
-> [   14.931217]  soc_pcm_hw_clean+0x186/0x2a0
-> [   14.931248]  snd_pcm_release_substream.part.0+0x15d/0x180
-> [   14.931288]  __fput+0x1f1/0x4b0
-> [   14.931351]  __x64_sys_close+0x50/0x90
-> [   14.931491] Allocated by task 82:
-> [   14.931545]  __alloc_workqueue+0x78/0xb40
-> [   14.931569]  imx_rpmsg_pcm_probe+0x86/0x2d0 [imx_pcm_rpmsg]
-> [   14.931817] Freed by task 0:
-> [   14.931868]  kfree+0x31f/0x500
-> [   14.931879]  rcu_core+0x3f8/0xdc0
-> [   14.931991]  pwq_release_workfn+0x444/0x610
+> Tested on Linux 7.3 (c03c1a14507d, KASAN + LOCKDEP debug kernel) with
+> the unmodified gud module: writing the backlight brightness attribute
+> while backlight_device_register() was returning produced the KASAN
+> report above 3/3 times; with this patch applied the same trigger
+> produced no report 1/1. Builds with W=1 and the default options add no
+> new warnings. On master this patch was only applied and checked with
+> checkpatch --strict.
 > 
->  sound/soc/fsl/imx-pcm-rpmsg.c | 1 +
->  1 file changed, 1 insertion(+)
 
 You sent multiple independent patches, to multiple independent
 subsystems. The amount of these patches clearly suggest this was
