@@ -1,47 +1,58 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797238324;
-	b=dGz8xLUMdur/by9a5XQgx6Q2vOKoI3FPV6+nemiSbp0E2lGKXIpcT/SsSiSUFoheQK53
-	 JHRiHLNwgfvug4cnHNlcGg6yAH2/5mkdhJbSHI16qhgXh7+lyeHNZAHApRmh8P0PaUCTB
-	 KNJ7k+KfiJ0tPBMOQyvYtyFQ1bn2VqHZsnpg+JhMg82X4riPxu8M/BmVoa5nsm7nzhHYY
-	 bTsRRfd8z0MNdfbZeNW5wrykcZJzGls3EotXweHdo14WEBXH7nTkTB74kC0kPuFEdhCdp
-	 WUbFR0CxfZFmGCYZraEBsKlF3w7PfFp+OSg75iHkU3eRm/XvsFOLS0sKaGXAJO1e8Nw==
+	t=1797238341;
+	b=Yqp+cocYNNHk7uTpmeDR776DinNLFFWqJWiecUSz5RZ9LEeiASMd8euhNuKh+XkPmWle
+	 HvESQ+bQo/963IU41faxeY3iq8hvuMiMljnhiGLDD5PhKlRXP9YY6jslj8Md8CfTfmAiw
+	 Fntnh6wPTEGVOKNuaswLo9Re5csPVNJh2vDjOUNHkcNkaiH7QSrI2sS0Eax/9A/ye/gYb
+	 SMdpxxY272eQUcJhxxBHjUPUg0xHajKOl+j/Ksj1vYb+N+osMCkrtFGuURl7RLPZQJ6jG
+	 WAj8we2zb7JrlWS7jtHJQBd/WW2Ec1csqOrjLHTCkGa10IPAzOdxwvcPLv9SKWc8eMw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797238324;
-	h=Received:DKIM-Signature:Message-ID:Date:MIME-Version:User-Agent:
-	 Subject:To:Cc:References:From:Content-Language:Autocrypt:In-Reply-To:
-	 Content-Type:Content-Transfer-Encoding;
-	bh=koXDUj4Gi9n1JVqimfVLWuSm37rZK9qIWih0wSQyf4Q=;
-	b=Zitwm32YdWbAPntBYd6KgP19WQP5QbqCdRyAxFOcC+rpv1vejwGXUCgViPkqaCuRAfi2
-	 kxi7FTgPrfuj1YX4rwhFbfGU211jJGtxSKwTd/Hhog0sTe15GGl4DgeN+SQ7Lz70xo0LT
-	 Vej0kfufaVNOr087qHj7HGC6hwuCcmiMdAGOsYtnyVGr/tJqv5KHmQNp9WBy2drEwLww2
-	 a37rTjv1fm9076Eeh+mVooznKxjzqViX7K0Npr9SlIVT8W3LyevbW5jwscY/+Jsslbh5p
-	 Y0cVQrVMyociCxybf7OuqOlAaUv+vYaTPVAbuh/m5rYRLldggbbA2OenEO5DVS4LSMA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797238341;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=j0rCrVZe+xMNhsd6yJgzaOmGHyoNXFpvdnC1J56IT3M=;
+	b=jogEXxPu7xidPpLE3LLJUaNoYdFcaeC2h/rctRQfdi/DOFMBTiRZUQ3AjZ5tzwQzXzHU
+	 KdcHVpgsprVtCycXjfk2G5I6qA+mwXmyNAJiym8dDQ1kh+B+vrId+Zupoi3POUEvibO1A
+	 +GXZ5jDOgvNXUmRcSSn7X6dv90jqsOYsVHe7sQLbZz0n4ouwBcG0O0enQrfwpR+2Ffqbt
+	 mfJG3Kc09ZQ8c6fPlrmZwUa2s78/TX+wqO00WTkDBINPOb7A3A0NgWN964r+z5GH7d3xJ
+	 s8ZJWtYfSEHSuXN6t5Vb/fcDcInJxRyWSvY+RdaWOucOLi0Z9Glfk8uty9SWH/gZ7aw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ARD231w5;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=apRrrPa4;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9F5E7606A33C;
-	Mon, 14 Dec 2026 08:52:04 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3AF00606A331;
+	Mon, 14 Dec 2026 08:52:20 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ARD231w5
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id D84841F01567;
-	Mon, 14 Dec 2026 08:51:57 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=apRrrPa4
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 52E331F01563;
+	Mon, 14 Dec 2026 08:52:17 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797238324;
-	bh=koXDUj4Gi9n1JVqimfVLWuSm37rZK9qIWih0wSQyf4Q=;
-	h=Date:Subject:To:Cc:References:From:In-Reply-To;
-	b=ARD231w5VSu1/eYefZ68awWR5Sf45DWIxKLlbusPW59VJ5ztKfjEtmR3gLfQH2ITw
-	 75Pyr1NAjonzpG/PatAXJ4xrDqGboRyMHmvxj67U8KVwYbhi6zDzpQUHRutyzPZOIG
-	 s5JaHew77hnYlOwubQNMLlGpu1UanOSTFXHahGIYtxPZxKhAoQW5yS76h+kbEGSuKv
-	 z4RM0yM4qUL8ARCw+LSKJOr5ePbFAxFcjyPHaJqq5zuYbJDU+mFr937saibBCZDjtG
-	 aZpmh/tQTF03nmnEubHZbcYXKyC+BIzhuREdoSHNleMJ1uxt0ESAr3yhGrOktVo/Hr
-	 nQIUAGMLKsgBw==
-Message-ID: <c115e689-f39a-4a7c-951a-37a8906b2726@kernel.org>
-Date: Mon, 14 Dec 2026 09:51:55 +0100
+	s=k20260515; t=1797238340;
+	bh=j0rCrVZe+xMNhsd6yJgzaOmGHyoNXFpvdnC1J56IT3M=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=apRrrPa4KjZJOU5kBjIMw0eFk/QUKv9QKX3bkRl5OxnWr6u4WFNp1DygCM9cOpLeQ
+	 zXuA/rRvftrdp2QVvfDU6cTCWVtvSl7PPuMVtx4SD3V3OQNNMA0YjOIP9T8rkZoscZ
+	 NhSVCFbORpXy8GV9l2lf8jrIpBLbJQt6UHBiRVWxNRYhxCvzTL8IX959SEpZaC/r/1
+	 0p0pDZwQjA66wWrLNbxFECQuaaFqR+VEyYY4bpyaRwUnHC7Ikagf5luHTrnI0MVC+B
+	 oaiFex6HxtnL19AZjLJY3mebaN8q1pAU0omsoavW8RFbGxQfpayKIKDKzX0XKQcpWf
+	 y6swzWI/yxomw==
+Date: Mon, 14 Dec 2026 10:52:14 +0200
+From: Mike Rapoport <rppt@kernel.org>
+To: "longwei (I)" <longwei27@huawei.com>
+Cc: pasha.tatashin@soleen.com, pratyush@kernel.org, shuah@kernel.org,
+	akpm@linux-foundation.org, linux-mm@kvack.org,
+	kexec@lists.infradead.org, linux-kernel@vger.kernel.org,
+	linux-kselftest@vger.kernel.org, hewenliang4@huawei.com
+Subject: Re: [PATCH v2 1/2] mm: memfd_luo: pick up seals added after preserve
+ at freeze
+Message-ID: <ax-uPmVcmqiNYUeP@kernel.org>
+References: <20261130023247.2728481-1-longwei27@huawei.com>
+ <20261130023247.2728481-2-longwei27@huawei.com>
+ <179716038181.3624414.4279812146678345240.b4-review@b4>
+ <268789a4-4305-445a-991f-33c36ec09c1f@huawei.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -51,96 +62,27 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v5 0/2] drm/msm/dsi: reparent the DISPCC link clocks at
- runtime
-To: Yong Zhang <zy349931@163.com>, robin.clark@oss.qualcomm.com,
- lumag@kernel.org, andersson@kernel.org, konradybcio@kernel.org
-Cc: dmitry.baryshkov@oss.qualcomm.com, abhinav.kumar@linux.dev,
- jesszhan0024@gmail.com, sean@poorly.run, marijn.suijten@somainline.org,
- airlied@gmail.com, simona@ffwll.ch, robh@kernel.org, krzk+dt@kernel.org,
- conor+dt@kernel.org, linux-arm-msm@vger.kernel.org,
- dri-devel@lists.freedesktop.org, freedreno@lists.freedesktop.org,
- devicetree@vger.kernel.org, linux-kernel@vger.kernel.org
-References: <20261213232043.9933-1-zy349931@163.com>
-From: Krzysztof Kozlowski <krzk@kernel.org>
-Content-Language: en-US
-Autocrypt: addr=krzk@kernel.org; keydata=
- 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
-In-Reply-To: <20261213232043.9933-1-zy349931@163.com>
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 7bit
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <268789a4-4305-445a-991f-33c36ec09c1f@huawei.com>
 
-On 14/12/2026 00:20, Yong Zhang wrote:
-> This series makes the DISPCC byte and pixel RCGs reparent to the DSI PHY
-> PLLs at runtime instead of through assigned-clock-parents, which are
-> applied at probe time while the PLLs are not running.
+On Mon, Dec 14, 2026 at 02:37:35PM +0800, longwei (I) wrote:
+> Hi Mike,
 > 
-> Patch 1 moves the reparenting into the DSI driver, after the PHY has been
-> enabled.  The link clocks are not enabled yet at that point, so the
-> driver prepares the PLLs around the mux update and the rate changes and
-> drops the reference afterwards; the link clock enable takes its own
-> reference.  Patch 2 drops assigned-clock-parents from the DTS and passes
-> the PLL and RCG clocks to the DSI hosts; a bonded slave takes the master
-> PHY PLL clocks.
+> Thanks for the review. I agree with your points below and will address
+> them if we keep the freeze-time re-sampling approach.
 > 
-> The clocks are fetched optionally, so platforms that still assign the
-> parents in DT are not affected.  The new DT requires a kernel with the
-> runtime reparenting; the DTB and the kernel are shipped together.
-> 
-> The dsi-controller binding update that allows the additional clocks was
-> posted separately.
-> 
-> Tested on the Xiaomi Pad 6S Pro (sm8550): the display and its clock tree
-> work, and no RCG update or PLL lock failure is logged.
-> 
-> Yong Zhang (2):
->   drm/msm/dsi: reparent the DISPCC link clocks at runtime
->   arm64: dts: qcom: reparent the DSI link clocks at runtime
+> However, Pasha suggested a different direction: disallow altering a memfd
+> (including F_ADD_SEALS) once it is preserved, which would make the
+> freeze-time re-sampling unnecessary and remove this class of corner cases
+> altogether. I've replied to him separately to clarify the exact scope and
+> errno. If we go that way, this patch would be replaced, and the points
+> below about the freeze path would no longer apply. I'll wait for your and
+> Pasha's input before respinning.
 
-NAK to all patches from you till you slow down and read the docs or
-tutorials how to submit patches upstream.
+I agree with the direction Pasha suggested, let's continue the discussion
+on that subthread.
 
-Best regards,
-Krzysztof
+-- 
+Sincerely yours,
+Mike.
