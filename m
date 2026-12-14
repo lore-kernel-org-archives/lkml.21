@@ -1,100 +1,81 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.177
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=111.22.67.137
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797236734;
-	b=5dx5IVrVmSBYfmlHQX5IX8ovjLYi2/YyIfrjBemDLYlzWuux0Dtb+xbvwelEPcDbQPcZ
-	 S0n2VeBUpCoR+14tgY8gIiPQ+B7+t0YgcCdDcD4wBQNibZLyYCARsV8XFu+lzd0Ncmf7G
-	 SLdChV48+SjmKpAG8kqt3OTESY5N8BqC25nP5royiDv/jNYGiD6rDk8/qtAxfdJRIS1JH
-	 tmWosB3/QMOL67w8FjTwjzfOiqcSuPaUKRXcdqnCrycc0tPshx0EciOrzuXldVP5fx9LX
-	 wSs2qMSfqWuEiIMw6Pz+ZO8iN4v3xj8tRmXyt7H+3xMoyp4JT5wJDh2hfRq5lW0KOPg==
+	t=1797236774;
+	b=S8lcPCkuXM4IogcvpalnZS9KV0zfjQzVrQsQCTSMG1/MREykyPvV9CPRWjV64NkfdO3K
+	 J5yjoMJ9G29pz2399aDpFj6Ji/GrZIR9CDWtJslNRhOCVAKki1cAE68gFc4H4LAMex5Qx
+	 f3QMD+GXRUtPERczZdgHMKjuWorej1t7ZTpO8kYcRZ1665KcoagZ0u7eoF3hp5b/NRGDJ
+	 Vl2VYIYT8LoaxnSjfODzMbTMt9IKFIjzTXGvXev1dm8K3Iywi1Sy+Mlqy2tp3Zi07D4u7
+	 drRy8pyO5nF9F/UH7KY7J2wFlChinpxvU+RWDxmkQUJ0awJnsy0sj1lrOAbsCeaJrqQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797236734;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:In-Reply-To:References:
-	 MIME-Version:Content-Type;
-	bh=AZYQHm+yXWDfdxqdaVmWczncm5bYtlOl4+11C90md3g=;
-	b=ckmKvuJJTApgYkj1EQBelhtVeUBO0IErTYDyoszkLEOoIyWIAlh8yX7YloARIgtSepWV
-	 csFtcMoZVoiOTXqXi8Z6YXlNcC4cn9Gnn0NFRXVOgHuP+9G4PAC8LgtaQSXkF8jC7Hsch
-	 yYBD8pF8i7VrBTCq290jlMbjOcQttAYLGVSr+5je31suqCv/o1oozGNa2ipfR2N2qqpcU
-	 /eFkEH7dllsRDx3L4tbdC3jna4KvprW1C0nm3g5TvSutBrs45atJ1LweSkKHDrZoXKln2
-	 azeEJPomox4ydZ9XC4trH7tMnA5QN/Aj6S2HD7822B0xywx4szDo+Vg+G3lBLLBpJlQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797236774;
+	h=DMARC-Filter:DKIM-Signature:X-RM-TagInfo:X-RM-SPAM-FLAG:Received:
+	 X-RM-TRANSID:X-RM-TagInfo:X-RM-SPAM-FLAG:Received:X-RM-TRANSID:From:
+	 To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
+	 MIME-Version:Content-Type:Content-Transfer-Encoding;
+	bh=vafonTT8hpdqRT89RJChyCAoqx80v6X3tD91HidICac=;
+	b=dnS62NFDTGaOYzlpUpQqCHBJZW1NVOOT6APEbeI6ZcCbAf4grzTRqYSF9Fw4qMVYvJzj
+	 SyLr8hlt58hYM6Az0bwiQXswAdlMaP5NrGvVTsl2QnN1DrXNv+ce+JOtKZRxEqgZHgeVd
+	 o4dHvlXwRa+omW6oJVv+aqX5U2WyFqTq3ai82tDNZyu3U0oXxPWao3YMctLq/bd+6lj0n
+	 9uFOguRJQHGZPfXTEalW6N/xTzr7myhmuhmECEUCuxuOR36hrQ4owctGFuVShr9fqGCzn
+	 I+6VSAjC73vEBqQkRlihDbd0/wCynS6rl/jO5YSWOuo+esk7W7X+SA+j0I2ky6xXccQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=IVV8MRdn;
-	arc=none smtp.remote-ip=74.125.82.177
-Received: from mail-dy1-f177.google.com (mail-dy1-f177.google.com [74.125.82.177])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
-	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 39240606A327
-	for <linux-kernel@vger.kernel.org>; Mon, 14 Dec 2026 08:25:34 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 39240606A327
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	dmarc=pass header.from=cmss.chinamobile.com;
+	spf=pass smtp.mailfrom=cmss.chinamobile.com;
+	dkim=pass header.d=cmss.chinamobile.com header.i=@cmss.chinamobile.com header.a=rsa-sha256 header.s=default header.b="nYvwT9/a";
+	arc=none smtp.remote-ip=111.22.67.137
+Received: from cmccmta4.chinamobile.com (cmccmta4.chinamobile.com [111.22.67.137])
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 51C17606A31D;
+	Mon, 14 Dec 2026 08:26:12 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 51C17606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=cmss.chinamobile.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=cmss.chinamobile.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=IVV8MRdn
-Received: by mail-dy1-f177.google.com with SMTP id 5a478bee46e88-3874cf7625cso3408673eec.0
-        for <linux-kernel@vger.kernel.org>; Mon, 14 Dec 2026 00:25:34 -0800 (PST)
+	dkim=pass (1024-bit key) header.d=cmss.chinamobile.com header.i=@cmss.chinamobile.com header.a=rsa-sha256 header.s=default header.b=nYvwT9/a
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797236733; x=1797841533; darn=vger.kernel.org;
-        h=content-type:mime-version:references:in-reply-to:message-id:date
-         :subject:cc:to:from:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=AZYQHm+yXWDfdxqdaVmWczncm5bYtlOl4+11C90md3g=;
-        b=IVV8MRdnXLQlsWR+IjoDKkmaxgw7zt5reITaZNTwqio5/7JwyT9cc4bAHBwpLvWSCB
-         271+lU99DqqwekF+ePAJXvkjCfvqlRyESYFjjq/wLa4LtsRBjeR1ne4ctGNe2/dx+uSA
-         B6ZuPKyf+SZRn3M5UFV/SHipQdHSFWx6sJlluR4aXeWu/uDG997c/61o4yrXy+oFCTVV
-         V9hXHXt8eoYfdXiQwhXf1dX6j+9uuhMcZdmAYF6sjDzvj/q0ljliW3UqsDxVAIA0uSWz
-         3j1ZZapqqpRH5VwTcDrHxnh7CIsI8lHCsvsPMRAP8HrWMjAiQzGrcpvxko5CxfL7/0cM
-         iIig==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797236733; x=1797841533;
-        h=content-type:mime-version:references:in-reply-to:message-id:date
-         :subject:cc:to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=AZYQHm+yXWDfdxqdaVmWczncm5bYtlOl4+11C90md3g=;
-        b=jBgQWfX93rvfb+COXS4MAxjT+RLjwEwSUOi9F8bnEDuzJZz2XFGL4MR0ynxVa5o2ml
-         0z8iJwdJTBSp+dnrYgBL3WDAMpKhSpYagnEPbepickHbdZ0JVff9ygj3+GCcQO3kwvju
-         FC2sCLDZJQ/SkBURkBwWd5TQsWy13b1HDh9WmSO1H5feoDCcd/+NlmRyYDOUXI5Q+L9F
-         RK2jR+x6taJWfqAYJ7biUTIZENxkIGfEDmdeXWWmVLLz0IiEd+yPBucXvO3WSVaIQKvL
-         0H+d96+FKUxZSo3CbXh90tsq7vT+cXe1xor6Ab4pNS37Xw8IwgtJJ27TwbnwJXHcJ/p/
-         mPkQ==
-X-Forwarded-Encrypted: i=1; AL+hErGTxCo+m+10wKZYl0DlQtDn6NzA43EhuwJQUn9Vs8dqMnkmi7a+pMnEZNlBqqFRtWLor37+HxQuniRK9TI=@vger.kernel.org
-X-Gm-Message-State: AB4q+uEHPWJo4GzG+bhy4l/+tH72iSJu8+9EZ10MXz5cHpEQ61Lp8s2b
-	INSuAzmBRtrDXC5nJAqy7GiYhE86oaStN50So4IycOr0HXYTd26zPfhj
-X-Gm-Gg: AZFdTZfbEQjek7SAWXeDKsqKyDbv/oXPPE1JqSW8QihxS/EeKG4IAFKsRokr+gZlhhi
-	Dr4Fg8un8pM20fVBcGrYqIyZ2b3JBRxoon1krluNZ20qwXej9EviQzQUn0Ch9r9aW1Ju2HKaN/+
-	zBJnUjgVOMUXpB86qwg5IVHBsxDsnf+Xsl9lnRFjoF+08tLA7EATpL94A68jojj8Kmmk6bWs1D9
-	lZsqgpB5NpHBaXegncQ0rONcim8/JiTKA7MmUq/93lzCGr7bQgOuDpiCvexkZt8AG+H+A8RkcC3
-	T9bOEnjffvHOWGnumZmBixG1Z/l6XQVqrIhzweH46e9LmGnmrq5WS5fLkXvwBaoxtSb5ybF8ybP
-	Rvw0mfv+QtGk7j59MGk+KdMpd3kjQEnao9lTxiprrgJciMA8U5wmIx49YdzY567Gyy42QQakeMJ
-	F2Whk+obZ0M8Pji6R6b1u+gLgpL5J+zTaNjJBMJSPqlkW6q0viNysb+g4EXr8x45t75Ov8VPYtt
-	BESkwy8inJYJSMPto+xGdzuwO38GfAb063Ar2GA9tZY9+jy81qIL6YMrjdr9iBSWoE93JXztlea
-	dqCeZLRe3I++qrWlabO7F7Hh+CqK8Yv37VltYdfr
-X-Received: by 2002:a05:7300:3b0c:b0:389:cc57:b225 with SMTP id 5a478bee46e88-389fc9222admr7336090eec.10.1797236732794;
-        Mon, 14 Dec 2026 00:25:32 -0800 (PST)
-Received: from strix.localnet ([197.250.59.118])
-        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-389f76daffdsm30014999eec.19.2026.12.14.00.25.24
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Mon, 14 Dec 2026 00:25:32 -0800 (PST)
-From: Stefan =?UTF-8?B?RMO2c2luZ2Vy?= <stefandoesinger@gmail.com>
-To: Navid Ghahremani <ghahramani.navid@gmail.com>
-Cc: linux-arm-kernel@lists.infradead.org, arnd@arndb.de, krzk@kernel.org,
- Stephen Boyd <sboyd@kernel.org>, Brian Masney <bmasney+clk@redhat.com>,
- Jerome Brunet <jbrunet+clk@baylibre.com>, Rob Herring <robh@kernel.org>,
- Krzysztof Kozlowski <krzk+dt@kernel.org>, Conor Dooley <conor+dt@kernel.org>,
- linux-clk@vger.kernel.org, devicetree@vger.kernel.org,
- linux-kernel@vger.kernel.org
-Subject:
- Re: [PATCH v2 04/24] dt-bindings: clock: Add ZTE ZX279128S CRM clock bindings
-Date: Mon, 14 Dec 2026 11:24:38 +0300
-Message-ID: <nSura5MsSLGCgD7f9h5mUA@gmail.com>
-In-Reply-To: <20261214074654.1277033-1-ghahramani.navid@gmail.com>
-References:
- <20261014072109.1759502-1-ghahramani.navid@gmail.com>
- <P2sItgLkRqGZa4OOeZAnJw@gmail.com>
- <20261214074654.1277033-1-ghahramani.navid@gmail.com>
+	d=cmss.chinamobile.com; s=default; l=0;
+	h=from:subject:message-id:to:cc:mime-version;
+	bh=47DEQpj8HBSa+/TImW+5JCeuQeRkm5NMpJWZG3hSuFU=;
+	b=nYvwT9/aJM38xITC0F+jPIpNutGTWEq5tDhvRnTVDzVsidYiqRUuLc5X1yswjXP0VUzJRR/lfdi16
+	 kaJVEbKEX9bsS+vXQpK5hR3SrulMx1KDtOX4Lc15EOH1ol6VRFYWE9qsOUbxpbupSPa3Lc60HrE0Xx
+	 SkGWfkJaRTsDIOdI=
+X-RM-TagInfo: emlType=0                                       
+X-RM-SPAM-FLAG:00000000
+Received:from spf.mail.chinamobile.com (unknown[10.188.0.87])
+	by rmmx-syy-dmz-app08-12008 (RichMail) with SMTP id 2ee86b1fa778e3b-9b452;
+	Mon, 14 Dec 2026 16:23:21 +0800 (CST)
+X-RM-TRANSID:2ee86b1fa778e3b-9b452
+X-RM-TagInfo: emlType=0                                       
+X-RM-SPAM-FLAG:00000000
+Received:from  (unknown[8.153.199.75])
+	by rmsmtp-syy-appsvr04-12004 (RichMail) with SMTP id 2ee46b1fa772188-d70e1;
+	Mon, 14 Dec 2026 16:23:21 +0800 (CST)
+X-RM-TRANSID:2ee46b1fa772188-d70e1
+From: Haishuang Yan <yanhaishuang@cmss.chinamobile.com>
+To: netdev@vger.kernel.org
+Cc: "Michael S. Tsirkin" <mst@redhat.com>,
+	Jason Wang <jasowangio@gmail.com>,
+	=?UTF-8?q?Eugenio=20P=C3=A9rez?= <eperezma@redhat.com>,
+	Xuan Zhuo <xuanzhuo@linux.alibaba.com>,
+	Andrew Lunn <andrew+netdev@lunn.ch>,
+	"David S. Miller" <davem@davemloft.net>,
+	Eric Dumazet <edumazet@kernel.org>,
+	Jakub Kicinski <kuba@kernel.org>,
+	Paolo Abeni <pabeni@redhat.com>,
+	Alexei Starovoitov <ast@kernel.org>,
+	Daniel Borkmann <daniel@iogearbox.net>,
+	Jesper Dangaard Brouer <hawk@kernel.org>,
+	John Fastabend <john.fastabend@gmail.com>,
+	Stanislav Fomichev <sdf@fomichev.me>,
+	virtualization@lists.linux.dev,
+	bpf@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	stable@vger.kernel.org
+Subject: [PATCH net v3 1/3] virtio_net: restore the MAC address on resume
+Date: Mon, 14 Dec 2026 00:23:09 -0800
+Message-ID: <20261214082314.15115-2-yanhaishuang@cmss.chinamobile.com>
+X-Mailer: git-send-email 2.43.0
+In-Reply-To: <20261214082314.15115-1-yanhaishuang@cmss.chinamobile.com>
+References: <20261214082314.15115-1-yanhaishuang@cmss.chinamobile.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -104,100 +85,135 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: multipart/signed; boundary="nextPart5BOR2kdqRNSGWFtnIS0dJQ";
- micalg="pgp-sha256"; protocol="application/pgp-signature"
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
 
---nextPart5BOR2kdqRNSGWFtnIS0dJQ
-Content-Transfer-Encoding: 7Bit
-Content-Type: text/plain; charset="utf-8"; protected-headers="v1"
-From: Stefan =?UTF-8?B?RMO2c2luZ2Vy?= <stefandoesinger@gmail.com>
-To: Navid Ghahremani <ghahramani.navid@gmail.com>
-Date: Mon, 14 Dec 2026 11:24:38 +0300
-Message-ID: <nSura5MsSLGCgD7f9h5mUA@gmail.com>
-In-Reply-To: <20261214074654.1277033-1-ghahramani.navid@gmail.com>
-MIME-Version: 1.0
+Suspend resets the device, which puts its MAC address back to the
+default. virtnet_restore() doesn't send the user's address again, so
+the device drops unicast packets for the interface. Since commit
+123470748205 ("virtio_net: atomically disable rx mode work") this shows
+up right after resume; before, QEMU's device stayed promiscuous until
+the next rx mode update and hid it.
 
-Hi Navid,
+Send the address again before the queues are enabled, using a helper
+split out of virtnet_set_mac_address().
 
-Thanks for looking into this. The SoC support will be better in the end :-)
+Found by code review and reproduced in QEMU: after setting a new MAC
+and an s2idle cycle, unicast ARP requests got no reply. With the fix
+all are answered, also with S3, hibernation and legacy devices with and
+without VIRTIO_NET_F_CTRL_MAC_ADDR. The virtio_net selftest passes.
 
-Am Montag, 14. Dezember 2026, 10:46:54 Ostafrikanische Zeit schrieb Navid 
-Ghahremani:
+Fixes: 0741bcb5584f ("virtio: net: Add freeze, restore handlers to support S4")
+Cc: stable@vger.kernel.org
+Acked-by: Eugenio Pérez <eperezma@redhat.com>
+Signed-off-by: Haishuang Yan <yanhaishuang@cmss.chinamobile.com>
+---
+ drivers/net/virtio_net.c | 63 +++++++++++++++++++++++-----------------
+ 1 file changed, 37 insertions(+), 26 deletions(-)
 
-> Clearing bit 3 at LSP0 offset 0x0c reset the register side: control
-> went back to 0 and load to 0xffffffff.
-
-For clarity: What happens when you set bit 3 again? Does it stay at 
-0/0xffffffff, or does it show the 0x22 and 0x12345678 values again?
-
-If it stays at the cleared values, you are dealing with a reset. If your 
-loaded values show up again after setting the bit, you have a register access 
-clock (called pclk in my bindings).
-
-> Then I started the timer and
-> cleared bit 4. Control, load and enable kept their values, but the
-> counter went to 0xffffffff and stayed there until bit 4 was set again.
-
-I guess you mean when you set bit 4 it started counting down from 0xffffffff? 
-Rather than revert to the pre-reset value?
-
-> For comparison, clearing the timer work-clock gate, bit 1, froze the
-> current count and resumed from that count when re-enabled. It did not
-> reset it to 0xffffffff.
-
-What does bit 0 do?
-
-> So bits 3 and 4 look like two resets, one for
-> the registers and one for the counter, and not like two more clock
-> gates. All changed words were restored after the experiment.
-
-That matches the zx297520v3 hardware. It differs between peripherals, but as a 
-rule of thumb there is one reset for each clock line. So one reset equivalent 
-to wclk, which resets the working state - current counter in a timer for 
-example. And one reset equivalent to pclk, which resets registers that control 
-how the peripheral talks to the reset of the system - e.g. IRQ and DMA enable. 
-
-In my reset bindings and driver I expose only one reset. The driver then 
-clears / sets both bits when that reset is asserted / deasserted. That has two 
-practical reasons:
-
-1) The exact split between the two resets is fuzzy. In e.g. timers the two 
-resets have a somewhat clear separation of responsibilities, but in other 
-devices they don't. In some devices the pclk-linked reset merely acts as a bus 
-isolation bit and doesn't reset anything (so it is functionally 
-indistinguishable from pclk). In other devices, asserting one reset will reset 
-the entire device. In some devices, both resets need to be asserted to reset 
-the device and asserting just one will do nothing.
-
-2) Existing bindings for most peripherals expect one reset for the entire 
-device, e.g. dwc2, dwmac, dw-mshc.
-
-Cheers,
-Stefan
---nextPart5BOR2kdqRNSGWFtnIS0dJQ
-Content-Type: application/pgp-signature; name="signature.asc"
-Content-Description: This is a digitally signed message part.
-Content-Transfer-Encoding: 7Bit
-
------BEGIN PGP SIGNATURE-----
-
-iQJPBAABCAA5FiEEQxb0tqoFWyeVMl1sPRO8yFRPGiIFAmsfp8YbFIAAAAAABAAO
-bWFudTIsMi41KzEuMTIsMiwyAAoJED0TvMhUTxoiASoQAKktPFfKlh+mwbzwbti+
-rwzumYykwaXj2JH+dCNyBFjQH10yCOGroOrY9C7YmQ0unfHliLcYFt1xFAhAAHx5
-YzOxHr5zAJ4dru8hpbRAcH0mzWRTaZIL5W2zSkI3dyyIeEfnxDJPatnmuuqJcNxm
-Fr2zgw3A3SJ0xNpfYgTcA7g9rdWTrH2N0L14h3WHQ8QOAkErjUH7TYADRq8+so1a
-O05AU+chHWVUvXREMTog98QKmk3aYEWaHpYjC91eWUSPNbd/log3wYONRavgH5hU
-EMgPvN2e5MzGrCOZOjwWfyVUdibpWcCQZb9T9OS9AWKk66ceQAK0vmAbQGcG+kXc
-tlzFtS8rcfmYBi+iCQy64WGm4TL/YghTCkbe8+PFAnUmVdQh7U/JTnk2Xhd/ipSG
-2mv/9bDqLoqgQD0LDt5La/5Cm+E26n9QcGf2yJ/R+zcsnpFMsk+4Akfi4R+LlY8K
-jIa2A64fBPniDj2RB8vpPcRtEFJqqoajly36VhLuThO5dNnYTRyhurkHTMl/6e/d
-wKvnvMQTB2+rdICDuqmVBk4HowFqPrT7Wbf36ImYxcB5E40Lb71Ki+Jnwl1L7DXS
-t8OZ5JQXIv2EnVVBmrVAsVAe+DBzc3F7p8hswlA0d+hfWcKxa5BrMkxUB+CYA8Pj
-ohl+JmWkkBRtEOiYbpJIGYSB
-=c0r5
------END PGP SIGNATURE-----
-
---nextPart5BOR2kdqRNSGWFtnIS0dJQ--
+diff --git a/drivers/net/virtio_net.c b/drivers/net/virtio_net.c
+index 1cd64f9e12e7..cb336f9cc5b3 100644
+--- a/drivers/net/virtio_net.c
++++ b/drivers/net/virtio_net.c
+@@ -3667,45 +3667,54 @@ static bool virtnet_send_command(struct virtnet_info *vi, u8 class, u8 cmd,
+ 	return virtnet_send_command_reply(vi, class, cmd, out, NULL);
+ }
+ 
+-static int virtnet_set_mac_address(struct net_device *dev, void *p)
++static int virtnet_send_mac_address(struct virtnet_info *vi, const u8 *addr)
+ {
+-	struct virtnet_info *vi = netdev_priv(dev);
+ 	struct virtio_device *vdev = vi->vdev;
+-	int ret;
+-	struct sockaddr *addr;
+ 	struct scatterlist sg;
+ 
+-	if (virtio_has_feature(vi->vdev, VIRTIO_NET_F_STANDBY))
+-		return -EOPNOTSUPP;
+-
+-	addr = kmemdup(p, sizeof(*addr), GFP_KERNEL);
+-	if (!addr)
+-		return -ENOMEM;
+-
+-	ret = eth_prepare_mac_addr_change(dev, addr);
+-	if (ret)
+-		goto out;
+-
+ 	if (virtio_has_feature(vdev, VIRTIO_NET_F_CTRL_MAC_ADDR)) {
+-		sg_init_one(&sg, addr->sa_data, dev->addr_len);
++		sg_init_one(&sg, addr, ETH_ALEN);
+ 		if (!virtnet_send_command(vi, VIRTIO_NET_CTRL_MAC,
+ 					  VIRTIO_NET_CTRL_MAC_ADDR_SET, &sg)) {
+ 			dev_warn(&vdev->dev,
+ 				 "Failed to set mac address by vq command.\n");
+-			ret = -EINVAL;
+-			goto out;
++			return -EINVAL;
+ 		}
+ 	} else if (virtio_has_feature(vdev, VIRTIO_NET_F_MAC) &&
+ 		   !virtio_has_feature(vdev, VIRTIO_F_VERSION_1)) {
+ 		unsigned int i;
+ 
+ 		/* Naturally, this has an atomicity problem. */
+-		for (i = 0; i < dev->addr_len; i++)
++		for (i = 0; i < ETH_ALEN; i++)
+ 			virtio_cwrite8(vdev,
+ 				       offsetof(struct virtio_net_config, mac) +
+-				       i, addr->sa_data[i]);
++				       i, addr[i]);
+ 	}
+ 
++	return 0;
++}
++
++static int virtnet_set_mac_address(struct net_device *dev, void *p)
++{
++	struct virtnet_info *vi = netdev_priv(dev);
++	int ret;
++	struct sockaddr *addr;
++
++	if (virtio_has_feature(vi->vdev, VIRTIO_NET_F_STANDBY))
++		return -EOPNOTSUPP;
++
++	addr = kmemdup(p, sizeof(*addr), GFP_KERNEL);
++	if (!addr)
++		return -ENOMEM;
++
++	ret = eth_prepare_mac_addr_change(dev, addr);
++	if (ret)
++		goto out;
++
++	ret = virtnet_send_mac_address(vi, addr->sa_data);
++	if (ret)
++		goto out;
++
+ 	eth_commit_mac_addr_change(dev, p);
+ 	ret = 0;
+ 
+@@ -5813,13 +5822,15 @@ static int virtnet_restore_up(struct virtio_device *vdev)
+ 
+ 	virtio_device_ready(vdev);
+ 
+-	if (netif_running(vi->dev)) {
+-		rtnl_lock();
++	rtnl_lock();
++
++	virtnet_send_mac_address(vi, vi->dev->dev_addr);
++
++	if (netif_running(vi->dev))
+ 		err = virtnet_open(vi->dev);
+-		rtnl_unlock();
+-		if (err)
+-			goto err_destroy_pools;
+-	}
++	rtnl_unlock();
++	if (err)
++		goto err_destroy_pools;
+ 
+ 	netif_tx_lock_bh(vi->dev);
+ 	netif_device_attach(vi->dev);
+-- 
+2.43.0
 
 
 
