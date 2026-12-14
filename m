@@ -1,63 +1,68 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797266470;
-	b=ZOq2/ynOmtBSkx7CqQ0Q74QkEAWZ2Qz+2f6jD4qj/Pn9lbkdwqoV3DOZ4VWT4gRqnHXS
-	 kHSOruu0puUORMACnbBbXGdhrDjAMBXlgg5LIviZX6Xy27hRvGwCejQvi6Gbhex4V4bgQ
-	 K/NHWnhnzuhtZ5xAHLxGtPFhSs/qc7EceaAgEcav3gwK61sW8K9jcBlRk9pBRhxbe1d/9
-	 2cdHQmbZAPhLS0hbbEDhFljqlM0WsyeomkJ/RA+dZLe2WUF6vT8Wd8jE7lSUF6+FCB+qi
-	 QXUuMYleIpjzOXZUSEW3x6r5liQw+c7DAotjA2Ih72c6+/ks9R/YooNO3Sk8KpfdcAg==
+	t=1797266498;
+	b=1CnCOupjiG8N4OeML+yJXftOLdKUMyZQBMmXasz5BniAMQnvhiKDkwKJCrdis3ksyo1C
+	 p+HCRpGD1twRCQFP6ebJsMAvwQttwTo0gnnKqyyx1ppPJwLkQmWQor/iG+X0eIX09jMUR
+	 K8iTf6y9zNEw4B3ht43nTPEa/wD+Hf56C8rFwfRo63e3uKmIBGSS97XxgLtjuuJNmge+z
+	 o0MWFR3dYgAidAXORA2xDnmM94fRkH7MbN35JmzTDuK8ClsOQhl4yIjlIMeQZdppFj7ZM
+	 q1meUg443hKSJZQh5MC1mF8e1kSndh9jOetD5YZO4GPZ3f3N4y4BfwSVNEFocscr6vQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797266470;
-	h=Received:DKIM-Signature:Received:From:To:Cc:Subject:Date:Message-ID:
-	 X-Mailer:In-Reply-To:References:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=z0FsXfFrmRWZPsyNVH3o7dxT6dybKqrvF396emRNqxk=;
-	b=yGN0+zaGKJvHGYa+8Niqc3Z4ikvl0uFZ+vBKwBQxRKY8kednVYzGgmHlbuub6hoTDcqy
-	 7CF8KhwDypje5Olrk0ZREybUqbJEr1iwmynhSFo+ruIG4sHIBvWg94N++gh6eNtcpADlf
-	 ptMuQRZqryTrOOkSp1Pb5MEouj2J+3fN1MKIYT4pc/3SG7+4Dz3EpLM8BJZmMNckphOF0
-	 N+dcT8pnRmGWUzc2yEbMv+DRqxSyZfButrK37EzoNZmOrgsKjusV07ZDuSiiAedigYJ0l
-	 zxkdSaqdwsx+VUey5cw4JzTUKZbv3+0eNiSiGw6xybu5Tb8Z/XV5ipBxd/HX53JkMhQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797266498;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=JsGw0DTIRbXASDOPlFRzcxooE3qUeAtYedirewLrsVI=;
+	b=QXrYK/0Iq5rpvzpS195g+jtt75hS8+4lu/zhC4ZYr4QKJkieFZBlXOCap/wZp25E68Iz
+	 7nqdQbaoqM7E0wJQcyDTi7XthpT9e+wCQGuOcXIZcDGhd+C+KHAS4mGjiGcXsMxX96bjq
+	 qXaFKZa52Ls9qoLzAu9XTRl87lmE4bbMftriebJE09WvNbHJmTbl6vCpqGd0RdJhYjIJ6
+	 jX07JYhO66kjqaZcbRjW+JACqtUAaDyTUj8OBlojmjAxGzilFtM9q0PK2HLvhupntBo9z
+	 9tKKS+VpaZJAd/CorK31miuIs4XyLVyvs+S0R07qiav4XuIeRtidWSuo273Z4TDaRqA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=TkEpkhKt;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=dn0Am1dv;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E1023606A33B;
-	Mon, 14 Dec 2026 16:41:09 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 04005606A327;
+	Mon, 14 Dec 2026 16:41:38 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=TkEpkhKt
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 96A1B1F00936;
-	Mon, 14 Dec 2026 16:41:09 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=dn0Am1dv
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id DDD8D1F01564;
+	Mon, 14 Dec 2026 16:41:32 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797266469;
-	bh=z0FsXfFrmRWZPsyNVH3o7dxT6dybKqrvF396emRNqxk=;
-	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=TkEpkhKtuC7XdFTcJQldgLgV3GhDsU4JT+xMI4rwGQSNO1E7FghLwQmZbZWdLvQUQ
-	 x1QkI3rvNraQNJS6pIO49bBX0xPbhmhGPSghMmWEnOSdQscDJPzxkmelCC27C+uRdf
-	 2VxLUoTPwggmmP2YIiMG0M7nBHDHa05RjGznOGhD5feAlChNK/34fRl0mwCxDl2yOi
-	 hS005MJgjl/qGDwZuPRHqorf6F+yz/yzOk4llExlargrK/4ZPo0avz6AJttPfu9Ute
-	 upzkvTHt3LdMHoUbPkE8b9INrhdS4qKTOYG4Df/pE1GFubCOK7scCTy4pRX0ClTjmb
-	 WLgCkwVf/asbQ==
-Received: from johan by xi.lan with local (Exim 4.100.2)
-	(envelope-from <johan@kernel.org>)
-	id 1xd96o-0000000Brqw-3aWR;
-	Mon, 14 Dec 2026 17:41:06 +0100
-From: Johan Hovold <johan@kernel.org>
-To: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
-	Jiri Slaby <jirislaby@kernel.org>
-Cc: Johan Hovold <johan@kernel.org>,
-	linux-serial@vger.kernel.org,
-	linux-usb@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
-	stable@vger.kernel.org
-Subject: [PATCH 2/2] tty: tty_port: fix console hangup with blocked open
-Date: Mon, 14 Dec 2026 17:38:41 +0100
-Message-ID: <20261214163841.2828495-3-johan@kernel.org>
-X-Mailer: git-send-email 2.56.1
-In-Reply-To: <20261214163841.2828495-1-johan@kernel.org>
-References: <20261214163841.2828495-1-johan@kernel.org>
+	s=k20260515; t=1797266497;
+	bh=JsGw0DTIRbXASDOPlFRzcxooE3qUeAtYedirewLrsVI=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=dn0Am1dvIJUy07J9QT65BN5YNgNR9McddOEG72Oq9/Xcxiq1lc9mDosvSuqonY5xH
+	 7aQGUwTxvUnt0R45FHhcjbxFXk7xaLs/+ATLCYOOClLwC/jDJGP6nGAw8+Cohlte93
+	 C+fGO/Gys8OsUQY5rxg3weWajmoDdr7TA+sp4cEAOzfNURK0FwTtuQuD4znx3C6Ipd
+	 IykXjox+s+KUSMNMGK5dWsTspQhHoigIOABJe8cYHde5f5o8XmZfUjnOQVOaOGdR2/
+	 ycfzVmo370nH/x+Ftz0dFxE42xqwnwRxPpYwTRwmKnjC5S6L9k7k10Vz66TJRNUFid
+	 skd07YiSDKWcA==
+Date: Mon, 14 Dec 2026 16:41:30 +0000
+From: "Lorenzo Stoakes (ARM)" <ljs@kernel.org>
+To: Justin He <Justin.He@arm.com>
+Cc: Marc Zyngier <maz@kernel.org>, Wei Lin Chang <WeiLin.Chang@arm.com>, 
+	Oliver Upton <oupton@kernel.org>, Fuad Tabba <fuad.tabba@linux.dev>, nd <nd@arm.com>, 
+	Joey Gouly <Joey.Gouly@arm.com>, Steffen Eiden <seiden@linux.ibm.com>, 
+	Suzuki Poulose <Suzuki.Poulose@arm.com>, Zenghui Yu <yuzenghui@huawei.com>, 
+	Catalin Marinas <Catalin.Marinas@arm.com>, Will Deacon <will@kernel.org>, 
+	Mark Rutland <Mark.Rutland@arm.com>, Paolo Bonzini <pbonzini@redhat.com>, 
+	Sean Christopherson <seanjc@google.com>, Shuah Khan <shuah@kernel.org>, 
+	Sascha Bischoff <Sascha.Bischoff@arm.com>, Dan Carpenter <dan@pereq.eu>, 
+	Yao Yuan <yaoyuan@linux.alibaba.com>, 
+	"linux-arm-kernel@lists.infradead.org" <linux-arm-kernel@lists.infradead.org>, "kvmarm@lists.linux.dev" <kvmarm@lists.linux.dev>, 
+	"linux-kernel@vger.kernel.org" <linux-kernel@vger.kernel.org>, "kvm@vger.kernel.org" <kvm@vger.kernel.org>, 
+	"linux-kselftest@vger.kernel.org" <linux-kselftest@vger.kernel.org>
+Subject: Re: [PATCH v3 1/2] KVM: arm64: Don't load hardware vCPU state before
+ first run
+Message-ID: <ayAYgHuVsXnyriMG@gremlin>
+References: <20261206031105.497206-1-justin.he@arm.com>
+ <20261206031105.497206-2-justin.he@arm.com>
+ <oqqh3xwyszpkern4hrpvrl6ydcl2c7sncito4p3c27smv5wvis@547m3aowjrbi>
+ <AS2PR08MB97865C5B146B6474A85C7CD4F7572@AS2PR08MB9786.eurprd08.prod.outlook.com>
+ <86jyllwlgf.wl-maz@kernel.org>
+ <AS2PR08MB97864AE538CB541EA839D458F7572@AS2PR08MB9786.eurprd08.prod.outlook.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -67,222 +72,82 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <AS2PR08MB97864AE538CB541EA839D458F7572@AS2PR08MB9786.eurprd08.prod.outlook.com>
 
-When hanging up a tty that is used as a console, close() is called once
-for each not-yet-hung-up non-console file handle to balance the port
-count.
+On Mon, Dec 07, 2026 at 09:57:35AM +0000, Justin He wrote:
+>
+>
+> > -----Original Message-----
+> [...]
+> > > I agree, the split between kvm_running_vcpu and __hyp_running_vcpu on
+> > > VHE isn't graceful. I couldn't find a cleaner option either without
+> > > changing the generic KVM_PRE_FAULT_MEMORY path or breaking userspace
+> > > setup ordering - as you noted, finalizing early can fail and would
+> > > also block configuring ID regs, vGIC, PMU, or SVE after pre-faulting
+> > > and before the first KVM_RUN.
+> >
+> > On the other hand, we have a unique opportunity to avoid the papering
+> > over the issue:
+> >
+> > - pre-faulting is brand new, and we can still break in as much as we
+> >   want (we can even take as long as we want to fix it if I disable it
+> >   upstream right now)
+> >
+> > - injecting an event is not something that makes sense much sense
+> >   without having the state configured. Even if an SError can be
+> >   injected in the non-NV case, an SEA absolutely depends on having
+> >   VBAR and such configured.
+> >
+> > Given that, pre-faulting and event injection before having defined the
+> > state is pretty stupid. So I'd really like to explore what it takes to
+> > get these two suckers to do an early init rather than making
+> > everything else even more fragile.
+> >
+> Agreed. Performing the one-time initialization before vcpu_load() in both
+> ioctls avoids partial loading altogether. It also ensures that
+> KVM_SET_VCPU_EVENTS evaluates exception routing against properly
+> initialized state.
 
-This can lead to the port being partially shut down while still in use
-and the port count becoming unbalanced when there are processes waiting
-in tty_port_block_til_ready() as those files are not included in the
-port count:
+OK so I see that this is something of a mess then, right now, ugh. Thanks
+for looking into this.
 
-	ttyS ttyS0: tty_port_close_start: bad port count (-1)
+So kvm_arch_pre_fault_allowed() already checks kvm_vcpu_initialized() and
+kvm_arch_vcpu_run_pid_change() (which establishes state that we need) runs
+afterwards at first KVM_RUN.
 
-Fix this by adding a new hangup_console() callback that should be used
-to reset the port count when hanging up a port that is used as a
-console, and wire it up for the three drivers that need it.
+I remember (I think, maybe :P) looking at this when working on the series -
+the concern was that if we do perform the initialisation there on
+pre-fault, that could be out of order for the user who maybe wants to setup
+other stuff (register settings, etc.) _after_ a pre-fault.
 
-This issue was flagged by an LLM.
+OTOH - Marc, am I understanding you correctly that you think that'd be a
+silly thing for the user to do anyway, so it makes sense to do this
+regardless?
 
-Fixes: 1da177e4c3f4 ("Linux-2.6.12-rc2")
-Cc: stable@vger.kernel.org
-Signed-off-by: Johan Hovold <johan@kernel.org>
----
- drivers/tty/amiserial.c          |  8 ++++++++
- drivers/tty/serial/serial_core.c |  9 +++++++++
- drivers/tty/tty_io.c             | 10 ++++++++--
- drivers/tty/tty_port.c           | 16 ++++++++++++++++
- drivers/usb/serial/usb-serial.c  | 10 ++++++++++
- include/linux/tty_driver.h       |  8 ++++++++
- include/linux/tty_port.h         |  1 +
- 7 files changed, 60 insertions(+), 2 deletions(-)
+I think you'd definitely need to update the documentation to explain that's
+what's happening (in the KVM_PRE_FAULT_MEMORY section of
+Documentation/virt/kvm/api.rst).
 
-diff --git a/drivers/tty/amiserial.c b/drivers/tty/amiserial.c
-index 60f6060b893d..c6d8fed1ec77 100644
---- a/drivers/tty/amiserial.c
-+++ b/drivers/tty/amiserial.c
-@@ -1331,6 +1331,13 @@ static void rs_hangup(struct tty_struct *tty)
- 	wake_up_interruptible(&info->tport.open_wait);
- }
- 
-+static void rs_hangup_console(struct tty_struct *tty, int num_consoles)
-+{
-+	struct serial_state *info = tty->driver_data;
-+
-+	return tty_port_hangup_console(&info->tport, num_consoles);
-+}
-+
- /*
-  * This routine is called whenever a serial port is opened.  It
-  * enables interrupts for a serial port, linking in its async structure into
-@@ -1440,6 +1447,7 @@ static const struct tty_operations serial_ops = {
- 	.stop = rs_stop,
- 	.start = rs_start,
- 	.hangup = rs_hangup,
-+	.hangup_console = rs_hangup_console,
- 	.break_ctl = rs_break,
- 	.send_xchar = rs_send_xchar,
- 	.wait_until_sent = rs_wait_until_sent,
-diff --git a/drivers/tty/serial/serial_core.c b/drivers/tty/serial/serial_core.c
-index b06d2649be34..051167850bd1 100644
---- a/drivers/tty/serial/serial_core.c
-+++ b/drivers/tty/serial/serial_core.c
-@@ -1872,6 +1872,14 @@ static void uart_hangup(struct tty_struct *tty)
- 	}
- }
- 
-+static void uart_hangup_console(struct tty_struct *tty, int num_consoles)
-+{
-+	struct uart_state *state = tty->driver_data;
-+	struct tty_port *port = &state->port;
-+
-+	return tty_port_hangup_console(port, num_consoles);
-+}
-+
- /* uport == NULL if uart_port has already been removed */
- static void uart_port_shutdown(struct tty_port *port)
- {
-@@ -2755,6 +2763,7 @@ static const struct tty_operations uart_ops = {
- 	.stop		= uart_stop,
- 	.start		= uart_start,
- 	.hangup		= uart_hangup,
-+	.hangup_console	= uart_hangup_console,
- 	.break_ctl	= uart_break_ctl,
- 	.wait_until_sent= uart_wait_until_sent,
- #ifdef CONFIG_PROC_FS
-diff --git a/drivers/tty/tty_io.c b/drivers/tty/tty_io.c
-index 150052f6d9db..6e5f4896940c 100644
---- a/drivers/tty/tty_io.c
-+++ b/drivers/tty/tty_io.c
-@@ -571,6 +571,7 @@ static void __tty_hangup(struct tty_struct *tty, int exit_session)
- 	struct file *filp, *f;
- 	struct tty_file_private *priv;
- 	int    closecount = 0, n;
-+	int num_consoles = 0;
- 	int refs;
- 
- 	if (!tty)
-@@ -603,8 +604,10 @@ static void __tty_hangup(struct tty_struct *tty, int exit_session)
- 	/* This breaks for file handles being sent over AF_UNIX sockets ? */
- 	list_for_each_entry(priv, &tty->tty_files, list) {
- 		filp = priv->file;
--		if (filp->f_op->write_iter == redirected_tty_write)
-+		if (filp->f_op->write_iter == redirected_tty_write) {
-+			num_consoles++;
- 			cons_filp = filp;
-+		}
- 		if (filp->f_op->write_iter != tty_write)
- 			continue;
- 		closecount++;
-@@ -639,9 +642,12 @@ static void __tty_hangup(struct tty_struct *tty, int exit_session)
- 	 * So we just call close() the right number of times.
- 	 */
- 	if (cons_filp) {
--		if (tty->ops->close)
-+		if (tty->ops->hangup_console) {
-+			tty->ops->hangup_console(tty, num_consoles);
-+		} else if (tty->ops->close) {
- 			for (n = 0; n < closecount; n++)
- 				tty->ops->close(tty, cons_filp);
-+		}
- 	} else if (tty->ops->hangup)
- 		tty->ops->hangup(tty);
- 	/*
-diff --git a/drivers/tty/tty_port.c b/drivers/tty/tty_port.c
-index 61d5f201cacf..dc2a83a8320f 100644
---- a/drivers/tty/tty_port.c
-+++ b/drivers/tty/tty_port.c
-@@ -410,6 +410,22 @@ void tty_port_hangup(struct tty_port *port)
- }
- EXPORT_SYMBOL(tty_port_hangup);
- 
-+/**
-+ * tty_port_hangup_console - hangup helper for consoles
-+ * @port: tty port
-+ * @num_consoles: number of open consoles
-+ *
-+ * Drop all tty references but for the open consoles.
-+ *
-+ * Caller holds tty lock.
-+ */
-+void tty_port_hangup_console(struct tty_port *port, int num_consoles)
-+{
-+	guard(spinlock_irq)(&port->lock);
-+	port->count = num_consoles;
-+}
-+EXPORT_SYMBOL(tty_port_hangup_console);
-+
- /**
-  * tty_port_tty_hangup - helper to hang up a tty asynchronously
-  * @port: tty port
-diff --git a/drivers/usb/serial/usb-serial.c b/drivers/usb/serial/usb-serial.c
-index 4a19621f08ba..773fd807c428 100644
---- a/drivers/usb/serial/usb-serial.c
-+++ b/drivers/usb/serial/usb-serial.c
-@@ -317,6 +317,15 @@ static void serial_hangup(struct tty_struct *tty)
- 	tty_port_hangup(&port->port);
- }
- 
-+static void serial_hangup_console(struct tty_struct *tty, int num_consoles)
-+{
-+	struct usb_serial_port *port = tty->driver_data;
-+
-+	dev_dbg(&port->dev, "%s - %d\n", __func__, num_consoles);
-+
-+	return tty_port_hangup_console(&port->port, num_consoles);
-+}
-+
- static void serial_close(struct tty_struct *tty, struct file *filp)
- {
- 	struct usb_serial_port *port = tty->driver_data;
-@@ -1346,6 +1355,7 @@ static const struct tty_operations serial_ops = {
- 	.close =		serial_close,
- 	.write =		serial_write,
- 	.hangup =		serial_hangup,
-+	.hangup_console =	serial_hangup_console,
- 	.write_room =		serial_write_room,
- 	.ioctl =		serial_ioctl,
- 	.set_termios =		serial_set_termios,
-diff --git a/include/linux/tty_driver.h b/include/linux/tty_driver.h
-index 40ae3bb13e11..7af3fae47de1 100644
---- a/include/linux/tty_driver.h
-+++ b/include/linux/tty_driver.h
-@@ -312,6 +312,13 @@ enum tty_driver_subtype {
-  *
-  *	Optional. Called with tty lock held.
-  *
-+ * @hangup_console: ``void ()(struct tty_struct *tty, int num_consoles)``
-+ *
-+ *	This routine notifies the @tty driver that it should hang up the @tty
-+ *	device when it is used as a console.
-+ *
-+ *	Optional. Called with tty lock held.
-+ *
-  * @break_ctl: ``int ()(struct tty_struct *tty, int state)``
-  *
-  *	This optional routine requests the @tty driver to turn on or off BREAK
-@@ -474,6 +481,7 @@ struct tty_operations {
- 	void (*stop)(struct tty_struct *tty);
- 	void (*start)(struct tty_struct *tty);
- 	void (*hangup)(struct tty_struct *tty);
-+	void (*hangup_console)(struct tty_struct *tty, int num_consoles);
- 	int (*break_ctl)(struct tty_struct *tty, int state);
- 	void (*flush_buffer)(struct tty_struct *tty);
- 	int (*ldisc_ok)(struct tty_struct *tty, int ldisc);
-diff --git a/include/linux/tty_port.h b/include/linux/tty_port.h
-index 8d22c59c6f15..ea5cdb9f2fb1 100644
---- a/include/linux/tty_port.h
-+++ b/include/linux/tty_port.h
-@@ -245,6 +245,7 @@ bool tty_port_carrier_raised(struct tty_port *port);
- void tty_port_raise_dtr_rts(struct tty_port *port);
- void tty_port_lower_dtr_rts(struct tty_port *port);
- void tty_port_hangup(struct tty_port *port);
-+void tty_port_hangup_console(struct tty_port *port, int num_consoles);
- void tty_port_tty_hangup(struct tty_port *port, bool check_clocal);
- void tty_port_tty_vhangup(struct tty_port *port);
- void tty_port_tty_wakeup(struct tty_port *port);
--- 
-2.56.1
+I agree that injecting a fault _then_ wanting to change how the VM is
+configured is a pretty braindead thing to try... :)
 
+But for KVM_SET_VCPU_EVENTS, isn't doing something similar there quite
+dangerous? VMMs are presumably running that whenever, and locking the
+configuration at that point could therefore be problematic?
+
+>
+> I'll rework the series along these lines, separating the one-time
+> initialization tracking from vcpu->pid, and send v4 after testing.
+
+Thanks!
+
+>
+> ___
+> Best Regards,
+> Jia He (Justin)
+>
+
+--
+Cheers, Lorenzo
