@@ -1,94 +1,101 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.53
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797212273;
-	b=ZDt5gB5MdzlSN/RX9rn2nCYs2BDhGCqPQVQQUxud1ib6m67RgEolHWAb3VwvbDu/SymN
-	 OTfFZXApge6jahCZv0hY769aLMe0rWsxewTEJsSv6ABbHzie/1OHdLbGL5ACPktLhOFEn
-	 h3eM433QmX9Evdb5kXv+HPqRNtp7sEZ9IQSHQWf2UViC0udbMwJwp53yzCZw1HWFqsbgQ
-	 3iNrARCOUfz0BdDI3e8hlF2f4Ej/oTxLcebdEkav8YU3p4ckTgueEp+r8q1L52xMZL6lc
-	 w3xux1gxnDCCnmCL4PwnxfzVNHpcV6lob/Ipj/P/LiiuT59A6fvxUFAghYsCTKfGwug==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797212273;
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.160.171
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1797212299;
+	b=uKsssL0fHvCkXPDO4Rt+ySFcGO7hMaa3LSg5KUVTyLxk1N6/83QLC6ejv+JXbPc5usax
+	 uBawnQesxRbuAgDNtrUz2xSo9V2tOvz4NwD37LOZ3BX45wMoZ9WjnUoG8bxMljmN+kJLJ
+	 7Te/uqx7jnM59SZhiiGs9UI1zuqe+fOKZsFmaBMyouUqyMXMwEcikx7F+87gpPi55VH5s
+	 O/edHHuj6+RBu/u3nk9kAX3S/ZN+061iGsbTFb0InUpOkhIjiClLjs/MddU4jdmvnqoPu
+	 6Tr0Br/Svj2K0P5fWopWCaSESYZCdybzSFl1LCUkjkAZg7Fq3iugV2lYhAjA7ywz6zw==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797212299;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Date:From:To:Cc:Subject:Message-ID:References:MIME-Version:
-	 Content-Type:Content-Disposition:In-Reply-To;
-	bh=Xo+LiqqxB23tFvOt8Y1ruCND5AW+Rr2fVlsQNO2YNYk=;
-	b=WpK1OqwVjmfbkRNOebawdUPTa2b5Y9llIKyXUM+9G+NTlROtuksokgOBPMrNCyvYEV7i
-	 3w7Idvxz4kxRXK4mmPbJmLEAvNyYgPdakUr3H8MTWyMxbS+18yh8ngKlNKMP29zcVkJC8
-	 aCw9M8mwmhE0KhcfIbCQkVU3GxY/QwvRO9E3uCdibnadPMRScVUXBVQxeFWShNPRezw1Q
-	 a8LcnyZgscja8227YifafONoHH3wa74KOoL9AtZLA1IKjHQ0AnajSfHw6QJlR9GpTr1X1
-	 4f13/nzl2XwDVWEFuk+Vi5Oj8IzeUMYHfJU7GUAZmO8N9z9xfuzEFyyWkQduIkVSL5w==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=CSjSHDok;
-	arc=none smtp.remote-ip=74.125.82.53
-Received: from mail-dl1-f53.google.com (mail-dl1-f53.google.com [74.125.82.53])
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
+	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
+	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
+	bh=99t1PJQXsUEIDvNYlu+9dLeOV7kcbrp8gr1DjYwvj9I=;
+	b=EzKqVvrcgcA25HfC5d/vvZrY0cOzO8AyT5f8IT1Bhv+D+B2MQKyoQfgOIU18kp1X8jxZ
+	 yGVX9xBStr2/169m7YzKs6UnAkxY7k+w3b/ZtPaPeKbNev8VUCRhRy55UatLy5Ui4eM0W
+	 hN/VwYj7sLIdYwYmkGFQ7hg6g1UR2qUlLko9AcVDZPAy3POHK1qvD37T/AqfUeLm7lI9I
+	 9WOxnOpf0S1dRO7aMXVGfkCogr/JLJkJMemUdMgki79fya24ahJUkp2/TTmW0sK3Hegi1
+	 h/atkqP5w5UzwS57fT/2sESGgMjBvP4SzK7IkqtmnJastfjVxwLuREJzNZqMv/m5KWA==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=google.com;
+	spf=pass smtp.mailfrom=google.com;
+	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=cUEW+j8z;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.160.171
+Received: from mail-qt1-f171.google.com (mail-qt1-f171.google.com [209.85.160.171])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F2A8B606A31D
-	for <linux-kernel@vger.kernel.org>; Mon, 14 Dec 2026 01:37:52 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org F2A8B606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DA277606A31D
+	for <linux-kernel@vger.kernel.org>; Mon, 14 Dec 2026 01:38:18 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org DA277606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=google.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=CSjSHDok
-Received: by mail-dl1-f53.google.com with SMTP id a92af1059eb24-1aefd1bf74aso1825883c88.1
-        for <linux-kernel@vger.kernel.org>; Sun, 13 Dec 2026 17:37:52 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=cUEW+j8z
+Received: by mail-qt1-f171.google.com with SMTP id d75a77b69052e-55df91cf1e0so236821cf.0
+        for <linux-kernel@vger.kernel.org>; Sun, 13 Dec 2026 17:38:18 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1797212298; cv=none;
+        d=google.com; s=arc-20260327;
+        b=O4kTEC8rlP0WsOcYspUkFK3biTD7CEcHuqgmip2SRgwvaICopvsM6b+7l+9+z68xZl
+         i9W5+PdHPwmGh49GRlQfMmTecZDi6N1RGPt7cRIHcrwpenI+Jy6NfPaqwrcevrkjjAw1
+         3eC+qBKbYeVkoveop+IRw84bTs2xtsXP/lCkmEnWhiI5qvoEIpX6hKOI5f6jL8lqtRdc
+         s2c7ttEhYn8fCSNwnM7P+i2/a9TsEPKXvlspKA8Seg2wdj3MSPbW7RobPvSl4sRCRKlg
+         DOhNu/zmDs8EpjF9R80agLYWktxR626tuWg864eVdhcX13+MULesrvgyZmPBUtPamTg0
+         kRZw==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=content-transfer-encoding:cc:to:subject:message-id:date:from
+         :in-reply-to:references:mime-version:dkim-signature;
+        bh=99t1PJQXsUEIDvNYlu+9dLeOV7kcbrp8gr1DjYwvj9I=;
+        fh=X7zC1qWgfo+K9MaSfjq9p8xZb5RQbCGtSbllW9so6z0=;
+        b=Rd+arNukjzkEO3nD4ZJivrcktsDIBn/7AQ2XKKOCSwWk8zInHCioUVwp5ZsZgfy44M
+         eGrota0uBg+BZFZm6/AACr6EoaOAa1PN29q6XLH/WxnfRepsOdUb/A8ixcDVOeS1y+f0
+         dTpk/OR4VjOJIG9mEL5QbzkuArDsJnUaGsRVcPbdEFsEoaOVUpQJnlYrFAncwxrMEuw4
+         Gng5t8Kp++1X6kzV3jGRXhwG0WKqLELRuJWqzPyPx3JicCa8uvqyPWOdPV0ii/1ElLES
+         F3Y80P7jbmWdj9t7SsOEz2T8fP4aeqgoeJ09wU6jFgmzsosB3gnVPq50y7vPxMWu8FWy
+         Hk7A==;
+        darn=vger.kernel.org
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797212272; x=1797817072; darn=vger.kernel.org;
-        h=in-reply-to:content-disposition:content-type:mime-version
-         :references:message-id:subject:cc:to:from:date:from:to:cc:subject
+        d=google.com; s=20260707; t=1797212298; x=1797817098; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
          :date:message-id:reply-to:content-type;
-        bh=Xo+LiqqxB23tFvOt8Y1ruCND5AW+Rr2fVlsQNO2YNYk=;
-        b=CSjSHDokmzb1mxat2OGfgaFTIq5HaIGImUxJ5QhIugNF8+tAsYgymhznB3quh+V0tB
-         XRIGk7r25M5b7KmwjiSU9ZY+i4E1+JzdX0t6XsAa+/N8vOZbF/JCbiskB1BKwPsRFIy7
-         i9ZyFdShJ7klUCscOmXKcKoZENMYHflkZ8I7GfCD9+uLF2Gujjp4mm6vAzlIOsPv+HgV
-         YB8YwpUeVL12kj4AzfK+UK6B+D4HAUUneEXEay34iQGDh+he7v6M0fS0DIT3fwjPb2mR
-         nkUq+lYqAlPIvtT1bZQ/hpIuqUT/CCgmMHpxZMNcO0OaExaKx3byL+eVNlrRg23dafe+
-         UkNw==
+        bh=99t1PJQXsUEIDvNYlu+9dLeOV7kcbrp8gr1DjYwvj9I=;
+        b=cUEW+j8zgvPiURkTKCIuzDqdmrTq3J9qRm89kVZkRcgxxX4/4OlXIItidDhZ7yLIeW
+         DxQn0atbc1t0yRtXtMvr9FOZ4+QiNnM5Z0YsHUo0djUNfJhZyYEndhB3AJJvMMmAMLAO
+         mZ1vUxVt1TXULMEzY05siYxeT5LsbXZHnclW1x9Qgbqv8XmoLubakERmIjvUs8kvgDbB
+         FSnqStr5yJTsxt/qRXjiorTeiFS3ZnterclqClFuGWjHue6FOcNlmTGbeZdQqLKVUG3z
+         uk1nYZgdTuVvwi2FkV0ewYrwKpGznt5ynLkei6Zt8w7bnOYa1dvhDPpOyspgiAiLrdFL
+         Qftg==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797212272; x=1797817072;
-        h=in-reply-to:content-disposition:content-type:mime-version
-         :references:message-id:subject:cc:to:from:date:x-gm-gg
+        d=1e100.net; s=20260707; t=1797212298; x=1797817098;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:x-gm-gg
          :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=Xo+LiqqxB23tFvOt8Y1ruCND5AW+Rr2fVlsQNO2YNYk=;
-        b=tCGlR4R+f3gZ3KxArv0yyU+Bq0lfRjwFaf0UPcMhEH/QFUlf+UDSRgAiHA9OEqTKin
-         GY+WGEjW9sIJX/isC/925gatZmrtmqHnRqZ7/qIvwEoHufLv0Lb2if4o2LO4vwQpRTnu
-         tiefSV6f7fiWoqAC6bmcgmYkpSn7+IyXsR8L2CBRtU78cSAlc7Uc2V9LS6SR9Z1P2G0j
-         ofe/JrlKUpjEo8TvhFYPmfRuVKfFd0L9PI/D3nvLjEGJlcB+0hoaY9Nc7sj+52lbUN5N
-         K7qYGPp6U3UmKpb60qv7rBqjfvFlRT1TWf4HxO17B5XdvPjZqUsacdTyUuWfzjtD+CNa
-         kO0w==
-X-Forwarded-Encrypted: i=1; AL+hErHBtPmORu1Aje/mUTAXwGv2VQOLPdDObZzjeQlaHBqe10Hs/KzwmXLVv8EMKFtLfHFiWRWLAO3wfCw8L/g=@vger.kernel.org
-X-Gm-Message-State: APuU4Z8jIXmZStKG5pGHT5oiAm2LMT6M8xnG8OY105a0b2elrQh/wUop
-	n8Xd4VdjTv3JYNFRBKYEaVJ9Str7g3afCjG/Oi2mTXAt2Ft7HfraT5Dr
-X-Gm-Gg: AZFdTZenr0vVAj9ZXB5G2KIHa2FtutiopNixF+qZSXbmWP45xTkpp/4/C1XBPGux3S6
-	QDIHNgeviDNV6bBNk3fVaWVpojwJXDfNjOgP6gCfd7o09uyuXv9jxSlNf11fPA82ok+7LFh4ypk
-	M7B3dEkWgd2hSjXdXv7iBqI2X6gHa4XgKd5BQvWK6uO3myvSCBf3In95htL6X408JZ0oP5AT11T
-	4noEqEyuzLzlIqxpF/LoMX0XL4iW44a3hg8+yuiVNs2NVXDZbCU/jNyq3tEAof0COvObnr2Gbr1
-	VrqM4L8tQ3RoYk5vzbLZfe/I0JsDl19B7DEJrN9gff47J17bsrB0oT6dCZMOtQVFHI3huSRe+Mw
-	9mxqh3+wzPKtiKHTTrHxAWsSrslcHg6aAWZz2XiAJZ170XrVwr+H4s4oAv3PxesipA09QFtRwLe
-	B0/3htirC8EWxY11xKhISiXfY8FjVX4eCdffwRqeoHOKjRYReHMq5NHqH199wo0ZOv+2Rp7xmjW
-	EdjaUA51dEa6QTCiYjK8ItmBxEp4B+XHAGdJ9z9fxd6BcS0y3kJqzlVaTpjqKj56i7ha1SzQAZ7
-	UxPaKwMEwwnv1m4o11GO2rRhZwfi27kBRsq4qPGHYsXXCqIaSW5nyWJq854/QV3uWv0oj9at09I
-	YRriX0UjVxhKL0lA=
-X-Received: by 2002:a05:701a:cc41:10b0:13c:f65c:d5b5 with SMTP id a92af1059eb24-1b6210e8464mr4465045c88.3.1797212271998;
-        Sun, 13 Dec 2026 17:37:51 -0800 (PST)
-Received: from google.com ([2a00:79e0:2ebe:8:e33:288b:2849:11bf])
-        by smtp.gmail.com with ESMTPSA id a92af1059eb24-1b7755ce247sm1877229c88.12.2026.12.13.17.37.50
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sun, 13 Dec 2026 17:37:50 -0800 (PST)
-Date: Sun, 13 Dec 2026 17:37:48 -0800
-From: Dmitry Torokhov <dmitry.torokhov@gmail.com>
-To: Ian Rogers <irogers@google.com>
-Cc: linux-input@vger.kernel.org, linux-kernel@vger.kernel.org, 
-	llvm@lists.linux.dev, Elkin Cruz <elkin@google.com>
-Subject: Re: [PATCH] Input: ff-memless - fix 180-degree force inversion from
- s16 negation overflow
-Message-ID: <ax9ISnDluovJ_0Vv@google.com>
-References: <20261119170443.1513294-1-irogers@google.com>
+        bh=99t1PJQXsUEIDvNYlu+9dLeOV7kcbrp8gr1DjYwvj9I=;
+        b=wTSWANqgr4KzyMsqtUlv/FHJ5LexHiIMoOO0ai75E5Y7inDKALHbTGLcIdKH16IfLS
+         GImjkN4xcEnqAKezyWOODsCKr6uTulYjnRh5/wXJVTkq66v8U6ImvbLc2zhOci0WRfKX
+         qG3jvvkjcYdhRvIxu7b/YmkmWX2p1uGSo/VimzFcUa7j4OEo59d7pDVKSUL/+8dH/5/a
+         JsBAd6dnkCpUGryDKg+OTiNHeapHxhx+6pMRfg3Y1uM2AeMWBG7pjBdr6ePz/TOBI7Lo
+         XOzWIRaVepVzxztD9iUy3W51VNnX1Fx3WHYAk2ZyzF7+TB3/IyvadOI/Rcx94oG4lzAw
+         sCOw==
+X-Forwarded-Encrypted: i=1; AL+hErE2kJEF14iEob71hNgarrW8vKU+tgAzMBTwQvisPRnfo6TE8xCOvwyWXDsaq4dYKZe2/IvlyW/Mrktq0mU=@vger.kernel.org
+X-Gm-Message-State: APuU4Z94CASX+vFkIvzaoBqU8t8hi+SjlwB+KFtQyNQ667qn/y/Y/gzO
+	AyMfLD3PAQv7mprznH7h38dtJWyR+V9ZlSBqzaxJHZtxxwD0Y/lcoOWcuLUmFF4PoERYzmo7lwl
+	mlz5ryBt1HuppQN0Pt+1GrORIs+7LEj8kTyTVsyxw
+X-Gm-Gg: AZFdTZeaq3mfs3w8vQKsN692irh5L2f/x1cWFn9CPiiQ3Wdm3iim6NXm4fJxW8kvmww
+	13oEnr5flRVaJwOiV+B03G5chLYA3kGhGaKYdO7at5XqBwK82sklLas5ZZFXyUTTu6b6S4K6JvD
+	5+sEiIewJPJAj90TrelP/PAoBRNIVx1VS/fVnHULqacwx+xiLkuWX0Ae3fMmSKqp5A2suV54H7U
+	JHHZ214UbWVmn3uFX7pmRCLchumaFWU2uRjtfYQMkHUI4Ko3Z6scyOagfVxj0J+5JibZ1WjcM8M
+	1tz8Clp8xpBO4ZS6fugfzi+q1guH8RNP/vvtLqd/PT4Is6BOB5YABCpKreXvzCq57a+H2E4Q6Ij
+	xS072iq2Jeyz+0x+GRJgunFqgjR8outMLMCPopyeaAkGiCreyh3sYOeb8sKNVU6CEwDA51CT5w/
+	N6cvQ=
+X-Received: by 2002:a05:622a:1b24:b0:55e:36f3:8152 with SMTP id
+ d75a77b69052e-55ea6d32195mr13386251cf.24.1797212297340; Sun, 13 Dec 2026
+ 17:38:17 -0800 (PST)
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -98,35 +105,58 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261119170443.1513294-1-irogers@google.com>
+References: <20261109080126.417161-1-irogers@google.com>
+In-Reply-To: <20261109080126.417161-1-irogers@google.com>
+From: Ian Rogers <irogers@google.com>
+Date: Sun, 13 Dec 2026 17:38:06 -0800
+X-Gm-Features: Aa3M54p_3x2lLWLch5P5DUE4ObeCzw6LOUMj0Iq51DSTQfguks3dA9Jbq2q7gG0
+Message-ID: <CAP-5=fU8BcGXVUW3J-t+XSR8Yes9TOSopgxiHwnxQKABQgeH6A@mail.gmail.com>
+Subject: Re: [PATCH v19 0/3] perf: Add Raspberry Pi AXI PMU driver
+To: Will Deacon <will@kernel.org>, Mark Rutland <mark.rutland@arm.com>, 
+	Florian Fainelli <florian.fainelli@broadcom.com>
+Cc: Dom Cobley <popcornmix@gmail.com>, Uwe Kleine-Koenig <u.kleine-koenig@baylibre.com>, 
+	Rob Herring <robh@kernel.org>, Conor Dooley <conor+dt@kernel.org>, Jonathan Corbet <corbet@lwn.net>, 
+	Krzysztof Kozlowski <krzk+dt@kernel.org>, bcm-kernel-feedback-list@broadcom.com, 
+	Shuah Khan <skhan@linuxfoundation.org>, Randy Dunlap <rdunlap@infradead.org>, 
+	devicetree@vger.kernel.org, linux-perf-users@vger.kernel.org, 
+	linux-arm-kernel@lists.infradead.org, linux-rpi-kernel@lists.infradead.org, 
+	linux-doc@vger.kernel.org, linux-kernel@vger.kernel.org
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
 
-On Thu, Nov 19, 2026 at 09:04:43AM -0800, Ian Rogers wrote:
-> In ml_combine_effects(), constant-force Y component calculation negates
-> fixp_cos16(i) and passes it to fixp_mult(s16 a, s16 b):
-> 
->   y = fixp_mult(-fixp_cos16(i), level) * gain / 0xffff;
-> 
-> At i = 180 degrees (direction ~ 0x8000), fixp_cos32(180) is -0x7fffffff,
-> and arithmetic right shift by 16 in fixp_cos16(180) produces -0x8000
-> (-32768). Negating -32768 in 32-bit int yields +32768, which overflows
-> fixp_mult()'s s16 parameter a back to -32768, inverting the Y force from
-> full positive (+127) to full negative (-127) right at 180 degrees.
-> 
-> Widen fixp_mult()'s parameters and return type from s16 to int so
-> +32768 scales cleanly to +0x100 without truncation overflow.
-> 
-> Found by enabling Clang's -Wimplicit-int-conversion-on-negation on an
-> x86_64 allyesconfig build, with AI coding assistant help to audit the
-> warning and prepare the fix. Verified with a standalone C test sweeping
-> 0..360 degrees and Clang build; not runtime-tested on force-feedback
-> hardware.
-> 
-> Fixes: 559addc25b00 ("[media] fixp-arith: replace sin/cos table by a better precision one")
-> Signed-off-by: Ian Rogers <irogers@google.com>
+On Mon, Nov 9, 2026 at 12:01=E2=80=AFAM Ian Rogers <irogers@google.com> wro=
+te:
+>
+> Motivation & Background
+> =3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D
+> Currently, Linux lacks a standard perf-API compatible driver for the
+> Broadcom AXI bus-watcher performance monitor blocks on Raspberry Pi
+> platforms (BCM2835, BCM2711, and BCM2712). Prior out-of-tree vendor
+> solutions relied on custom debugfs nodes and ad-hoc kthreads, preventing
+> integration with standard Linux perf tooling (`perf stat`, `perf list`,
+> etc.).
 
-Applied, thank you.
+Hi,
 
--- 
-Dmitry
+Friendly ping on this v19 series after five weeks:
+https://lore.kernel.org/linux-perf-users/20261109080126.417161-1-irogers@go=
+ogle.com/
+
+Current status:
+- Patch 1 (dt-bindings) has Rob Herring's Reviewed-by.
+- All three patches passed Sashiko review with no issues.
+- Dom Cobley tested v19 across BCM2837 (Pi 3B+), BCM2711 (Pi 4),
+  BCM2712 C0 (Pi 5), and BCM2712 D0 (Pi 500) on the Raspberry Pi PR,
+  and another contributor independently reproduced the v18 multiplexing
+  timer starvation on BCM2712 D0 and verified the v19 fix restores the
+  100 ms polling cadence:
+  https://github.com/raspberrypi/linux/pull/7671
+
+One note: looking at the list archives, Patch 2/3 (145 KB) did not make
+it through linux-arm-kernel (likely due to lists.infradead.org's 100 KB
+message limit), though it is archived on linux-perf-users/devicetree:
+https://lore.kernel.org/linux-perf-users/20261109080126.417161-3-irogers@go=
+ogle.com/
+
+Thanks,
+Ian
