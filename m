@@ -1,58 +1,84 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.246.84.56
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=198.175.65.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797262117;
-	b=IryTFcZ8tfeHeDfj6gZtT+03V3GsqC3hq1Z+Ig2RNMmFKYBrztlkS79LrWPjIaUnc6XM
-	 /dwXT7solnhcutuSM6mToRrat8+iitU7IY7xrZt4wKbb8akwrEJ0QpeS20r8RKcga9z7X
-	 J0re96wkeVVai9JkYLkjQ16W09pXioIivHozaUg1C9J02KZzc/CWpkxsZmxKRQdGyR6+Y
-	 1oxjeKa3Vykr05MV2RRegeP5NbohjGC0qpwBZpo24iJg1en+g2psWU29gJgyg8Nba+rFU
-	 uC9j0DUaciciiE0wAoeEV7ROOBJcH4IDthGrdaq9u1ZezOYTVSpn/pen6BWYmpsTCFA==
+	t=1797262136;
+	b=RlfjB4S4OUUxbSF5mmpSyhy/y8+oya0aJupBa+Sv9EDQXCLDz6OmCwuieFSu1FvKnZD5
+	 lmdd3qkQkGkm9OuF9tHDEs3NPYiI0k+2h9ho4spYVxsRDDUltbhGf7Sx/YXr/Y7KS/VK7
+	 /Oez8iFaWvtnIKd0J+q3ouclmAcnJIoMR884ZGjJHN5henbY/e4EyLvRQCBdnGsIWL5cJ
+	 iKjqk5/kpDpr85z//j2thy8i9wBqMPS9AdghdnZ4fx3nBRl4FJmwuHclaxg48HRqkUf81
+	 wCwogv8ux4itJOCXS+/MygKBDM9tQez5nIhTuAMUWBkwnH5H4E0J3ZQiPNK0Cw8psIQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797262117;
-	h=DMARC-Filter:Received:Received:Received:DKIM-Signature:Message-ID:
-	 Date:MIME-Version:User-Agent:Subject:To:Cc:References:From:
-	 Content-Language:In-Reply-To:Content-Type:Content-Transfer-Encoding:
-	 X-Last-TLS-Session-Version;
-	bh=FTxf/oLcjmntMTRzwtF46Mu73TdcVJLzDfAYbzTCNEE=;
-	b=E8w7f3JSH5z2jUGq7A402QF98xmuOeOWf5FiAHozt/Ae2VnKahwuFaKI2qKYQcgyuZPA
-	 yJ38MOJvrNCGQgWIRQh1eKqq+pS8QN1a7xfB3Dv/3qLgJWt9rXUIuQ9binR1zFGREKKJP
-	 s6HtXYskRriupJQiGsWVsQrpASXlUT07H9tIKcSLGw5F1aE+uGCfMx5uHry0PuZVX/Gbp
-	 ZZsfVH5IeLjBVJ+GdZ6XRar2s4Jn6QiMJJuhv/zaZX+3SzbFM5VhkCCgmf1rBcs87PA3q
-	 Q38e6pmW0IYK5hRQy9AmoaE22+y/K8N4afrqGLljOhCPKdjaC1CVaHM3EYsTaS5BelA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797262136;
+	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
+	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
+	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Date:From:To:Cc:
+	 Subject:Message-ID:References:MIME-Version:Content-Type:
+	 Content-Disposition:Content-Transfer-Encoding:In-Reply-To:
+	 Organization;
+	bh=IUo/yXWFA6aWm36eOLDqXVP1AijB/ErdVUdWpuCwy7c=;
+	b=dF3qNYUSY3jjVoxSO0STIdbS2uOK9oN5m6KPdD8f5p6rbSWmZ6cC6AoL9nO+sU4VwxjV
+	 e0LgYUtm9ZWc1dVNkRx/UoMIuU0Ujs2+pEC9x9v57LxW5L2OpZiB7aEfB6u59CiWUqG80
+	 QAVlofw1ZlUhAvvmdsSJYsQBNHNgkq+deUqihXoo0Oriqq4bkzIwn8moM0RNLJ6Z2Mj2u
+	 Hi/5Kna9KRsikoaxN+g+V/CE0n4ARdzAG7zbXmBnT8xMNjlovP0DPRVdjOzgwE632QSED
+	 2q+ySPHmDVatBofkRztxhi0lqZ2aES7FIIixQiCbDE/dQ658SV7gueL1AtnkhaAvHkg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=bootlin.com;
-	spf=pass smtp.mailfrom=bootlin.com;
-	dkim=pass header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=NBtrbJb7;
-	arc=none smtp.remote-ip=185.246.84.56
-Received: from smtpout-02.galae.net (smtpout-02.galae.net [185.246.84.56])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dmarc=pass header.from=intel.com;
+	spf=pass smtp.mailfrom=intel.com;
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=BBcetOvz;
+	arc=none smtp.remote-ip=198.175.65.18
+Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.18])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7B2E0606A31D;
-	Mon, 14 Dec 2026 15:28:35 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7B2E0606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=bootlin.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=bootlin.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A6FBA606A327;
+	Mon, 14 Dec 2026 15:28:55 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A6FBA606A327
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=NBtrbJb7
-Received: from smtpout-01.galae.net (smtpout-01.galae.net [212.83.139.233])
-	by smtpout-02.galae.net (Postfix) with ESMTPS id A824C1A1A3B;
-	Mon, 14 Dec 2026 15:28:28 +0000 (UTC)
-Received: from mail.galae.net (mail.galae.net [212.83.136.155])
-	by smtpout-01.galae.net (Postfix) with ESMTPS id 7C7D360223;
-	Mon, 14 Dec 2026 15:28:28 +0000 (UTC)
-Received: from [127.0.0.1] (localhost [127.0.0.1]) by localhost (Mailerdaemon) with ESMTPSA id 2897E103C1BA5;
-	Mon, 14 Dec 2026 16:28:19 +0100 (CET)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=bootlin.com; s=dkim;
-	t=1797262103; h=from:subject:date:message-id:to:cc:mime-version:content-type:
-	 content-transfer-encoding:content-language:in-reply-to:references;
-	bh=FTxf/oLcjmntMTRzwtF46Mu73TdcVJLzDfAYbzTCNEE=;
-	b=NBtrbJb7xlgb2lKFcHPpfrhGn0Sm+kpZ7k82U1+Wad+fIks7SwLdN9AybMVFLKl8bIwMUj
-	0FZ5AaQIg9TyqX0ca7hpG8kHLQcWX7zPNPtw+CbZzI9GkJH321u2v+qaw5MVlO1xTe0oO+
-	7+4JbzHPKufZ++ZXyGHUzV5RqPaXaCDR4gWBz4CJLkHvDh3R0IL8/CeF6Zyd8btV3GFsis
-	3J+RRGoB2INyT8oZJ/9bIlc+xF8p6d2vksRieXJlnreB197S6qqwIt/E4PUI7g+1Ysj08w
-	91yQuxth/0eEGdpChRyctiuyjg8xejgdt9FgZ5VOg11ri80pBEopG7Rbwjxwwg==
-Message-ID: <7bd285a2-3779-46af-9ef3-7ccc60eea79c@bootlin.com>
-Date: Mon, 14 Dec 2026 16:28:19 +0100
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=BBcetOvz
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
+  t=1797262135; x=1828798135;
+  h=date:from:to:cc:subject:message-id:references:
+   mime-version:content-transfer-encoding:in-reply-to;
+  bh=IUo/yXWFA6aWm36eOLDqXVP1AijB/ErdVUdWpuCwy7c=;
+  b=BBcetOvzrsvpKCg2RYmVmY1jN9XY/5JEI8tuzcXjNCCqHFooR4FTO2ZF
+   kySoEapeqZNdNhdWqdZSkIPQsWCH6Bb90IHFeJ4IElDzTbMxXhPnMl7VH
+   QP0k+axtG2F0WBId8BObN9/tKCV43LawkI62wRzVlo0SyLCpJ/KlR5fmd
+   ACdMEM378PPbvr17sati995Bz+W9Et59HprKnb+JOH/3voBSebPnKEwl5
+   EfE+SkNd+xPVV8gNeO0qsOIvrBQ6uFcK+sOpvGVL3N7S8sL/e9OjSea5v
+   lp14TwHygW18xDq0u55LvodRpx445e++zNMjYcU2s3cmfsX9xWMTbyV0j
+   w==;
+X-CSE-ConnectionGUID: IhCJZZ5nTayfiPsTwD5iJw==
+X-CSE-MsgGUID: tMdC0frEQqGaO463kplfSQ==
+X-IronPort-AV: E=McAfee;i="6800,10657,11996"; a="6311729"
+X-IronPort-AV: E=Sophos;i="6.29,100,1794902400"; 
+   d="scan'208";a="6311729"
+Received: from fmviesa009.fm.intel.com ([10.60.135.149])
+  by orvoesa110.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 14 Dec 2026 07:28:55 -0800
+X-CSE-ConnectionGUID: k8w8XPccRbm8erRrgN9iFA==
+X-CSE-MsgGUID: E2s6blbbTWezz3zknIazYQ==
+X-ExtLoop1: 1
+X-IronPort-AV: E=Sophos;i="6.29,100,1794902400"; 
+   d="scan'208";a="16878825"
+Received: from conormcd-mobl2.ger.corp.intel.com (HELO localhost) ([10.245.245.206])
+  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 14 Dec 2026 07:28:52 -0800
+Date: Mon, 14 Dec 2026 17:28:50 +0200
+From: Andy Shevchenko <andriy.shevchenko@intel.com>
+To: Ashmit Kumar <work.ashmitkumar@gmail.com>
+Cc: Jonathan Cameron <jic23@kernel.org>,
+	Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
+	Nuno =?iso-8859-1?Q?S=E1?= <nuno.sa@analog.com>,
+	Michael Hennerich <Michael.Hennerich@analog.com>,
+	David Lechner <dlechner@baylibre.com>,
+	Andy Shevchenko <andy@kernel.org>, linux@analog.com,
+	linux-iio@vger.kernel.org, linux-staging@lists.linux.dev,
+	linux-kernel@vger.kernel.org
+Subject: Re: [PATCH] staging: iio: addac: adt7316-spi: Fix DMA-unsafe stack
+ buffers in SPI transfers
+Message-ID: <ayALMunRgiV-kpcb@ashevche-desk.local>
+References: <20261212120144.6836-1-work.ashmitkumar@gmail.com>
+ <ax23xaxI3gyR3EDr@ashevche-desk.local>
+ <CAPDQrT_L4ipO14A5G1W+t1tqmdC0xd23YhOZzV4hDL7etmiJjw@mail.gmail.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -62,46 +88,60 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Betterbird (Linux)
-Subject: Re: [PATCH net-next v7 2/2] net: pse-pd: add LED triggers for each PI
-To: Carlo Szelinsky <github@szelinsky.de>
-Cc: Oleksij Rempel <o.rempel@pengutronix.de>,
- Andrew Lunn <andrew+netdev@lunn.ch>, "David S . Miller"
- <davem@davemloft.net>, Eric Dumazet <edumazet@kernel.org>,
- Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>,
- netdev@vger.kernel.org, linux-kernel@vger.kernel.org
-References: <1a13f9df-8bef-45c5-8d46-bb5f7ec3d7a4@bootlin.com>
- <20261212211806.2715670-1-github@szelinsky.de>
-From: Kory Maincent <kory.maincent@bootlin.com>
-Content-Language: en-US
-In-Reply-To: <20261212211806.2715670-1-github@szelinsky.de>
-Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Type: text/plain; charset=utf-8
+Content-Disposition: inline
 Content-Transfer-Encoding: 8bit
-X-Last-TLS-Session-Version: TLSv1.3
+In-Reply-To: <CAPDQrT_L4ipO14A5G1W+t1tqmdC0xd23YhOZzV4hDL7etmiJjw@mail.gmail.com>
+Organization: Intel Finland Oy - BIC 0357606-4 - c/o Alberga Business Park, 6
+ krs, Bertel Jungin Aukio 5, 02600 Espoo
 
+On Mon, Dec 14, 2026 at 07:38:29PM +0530, Ashmit Kumar wrote:
+> On Sat, Dec 12, 2026, Andy Shevchenko wrote:
+> > But is it just about memory? The new call is asynchronous, right? It doesn't
+> > fill the buffer while sending data.
+> 
+> Both spi_write() and spi_write_then_read() are synchronous: spi_write() calls
+> spi_sync_transfer(), and spi_write_then_read() copies txbuf into its internal
+> DMA-safe local_buf via memcpy() and then calls spi_sync() before returning.
+> 
+> > Alternatively we can guarantee the buffer to be from a heap, then no problem
+> > with spi_write(), right?
+> 
+> Yes, using a heap-allocated (or DMA-aligned) buffer with spi_write() would also
+> be DMA-safe. I used spi_write_then_read(..., NULL, 0) because
+> adt7316_spi_multi_read() already uses spi_write_then_read(), and it avoids
+> extra kmalloc/kfree boilerplate for small transfers (<= SPI_BUFSIZ).
+> 
+> If you and Jonathan prefer switching to a heap-allocated buffer for spi_write()
+> instead, I am happy to send a v2.
 
+If there is a private data structure that is allocated on per-device basis,
+it makes sense to use part of that to be used as a buffer. There is a twist
+with spi_write_then_read(). It's a single operations for *all* devices in
+the system. It doesn't scale, it will have a local lock contention. So, its
+preferred not to use that API.
 
-On 12/12/26 22:18, Carlo Szelinsky wrote:
-> On 12/10/26 11:09, Kory Maincent wrote:
->> Ok, I will try to find time to test these both fixes when they land.
-> 
-> Thanks! Both are out now:
-> 
-> net (lock and firmware state fixes):
-> https://lore.kernel.org/r/20261212203813.2704048-1-github@szelinsky.de
-> 
-> net-next (log a firmware problem only once):
-> https://lore.kernel.org/r/20261212204117.2705444-1-github@szelinsky.de
-> 
-> I am also happy to get your feedback on this series. For patch 2, I am
-> still waiting for Lee and Pavel to say which trigger design they want.
-
-I have taken a quick look, this series seems good.
-I will test it and add my R-by tag for next version as it seems you have 
-to change a few little things following sashiko review.
+> On Sun, Dec 13, 2026 at 2:38 AM Andy Shevchenko
+> <andriy.shevchenko@intel.com> wrote:
+> >
+> > On Sat, Dec 12, 2026 at 12:01:43PM +0000, Ashmit Kumar wrote:
+> > > In adt7316_spi_multi_read() and adt7316_spi_multi_write(), stack-allocated
+> > > buffers (cmd and buf) are passed directly to spi_write(). Because SPI
+> > > controllers may perform DMA directly on spi_write() buffers, passing stack
+> > > memory is not DMA-safe and can trigger DMA-API warnings or corrupt memory
+> > > when CONFIG_VMAP_STACK is enabled.
+> > >
+> > > Replace both spi_write() calls with spi_write_then_read(), which uses an
+> > > internal DMA-safe bounce buffer.
+> >
+> > But is it just about memory? The new call is asynchronous, right? It doesn't
+> > fill the buffer while sending data.
+> >
+> > Alternatively we can guarantee the buffer to be from a heap, then no problem
+> > with spi_write(), right?
 
 -- 
-Köry Maincent, Bootlin
-Embedded Linux and kernel engineering
-https://bootlin.com
+With Best Regards,
+Andy Shevchenko
+
 
