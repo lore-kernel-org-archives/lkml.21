@@ -1,105 +1,102 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.51
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=210.61.82.184
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797234435;
-	b=2eb9MXx6gg/btO8sq4VGmY9NyRpj5uKETH8bllSx5ZYMrRxviMspHvyme5F9B9c5a2fs
-	 ZDNY7Uto34sVqOxGerG9N4/vAM9QrIJFl6IJ264r3lylbVXR+/WnOm+HoT48QtqPhrsN3
-	 Tj1TE+QDgX4nzGqJ4T7mMs4LI7llcWvk0kkaGU9j5Iur34gUTRXBglRCud035pr59e1Gy
-	 iYs1+Oek+c9PaWMCl/3ry4AxG1epC3dlAXDBduInjW8vVo4js9lu51uIqn7Yju7oKEWB/
-	 V1ycLSsPGGi+xIUdByLVW2nXqUmfRVQxw9z9nUWgnaMFU5ZBiQLtwAoi/JWJiVSwuZA==
+	t=1797234467;
+	b=dF8zu8RtMbYN91BqvvyKRpWkWHZEeVcPXlU/chXiPG3U2Ip5fS0F1tawzCmFYGRzf4sH
+	 1C9kobGr4PHijePmCp3Qez6uv735LiogJtZhoecjFReXK750CZmF/Hom1TXJL23yW9Kdp
+	 OrCVZFnQX7bKXPiHbQcie5FiI88eZMWW/pTgYlUt/kQx/4lMpCsR35pkgUlq1EmUFt2b/
+	 6Lz8lJ6XcRFGVIWGsBJbJqUqvxxTMq3vEg2k6cBF8XRTD1JvAUg08DAviC2fLdHUtspZ5
+	 1tlL6dvNDXp31sX0HSWZWNX+dBmPQc23nDcXLfALhIKZWfEV8Ob+e5XCzo3P0YO1gtg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797234435;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=pfGEgRAXd8iZ9u7eAFDn4506lKNxvTfPPtVdXoanVA0=;
-	b=V1hpZEcPAKlwSTUD5kw3uEhD6rXWHVD/z3pr06Fp1XG6wzPijG3J94W3FiEkFmB5VwV0
-	 bix+r5ikHPCZBwvgoAkKvGwW1Uz5cWKVigHpY+zvKHX3ZXsPOqyFBm3tOp9CLUn91Cdu+
-	 /zWsIMiUB6/+aGkp0fFlLB1VBERX8AQwBLZbqRTFqk0vjDrxwq6bKesfmHrOcuzCNICUr
-	 k0Vi/Ben/tEb7E5zvyInv8u9a6j/Yo0wUDGTpE9k7+G6a6pvJ2XVU5ks/8F9IzZqczM/j
-	 vVS4rLDCF+2mwoC4oeQa4k7s8hHGTTakgU7C3ILIOx71DztjfH9hjgt0pGby7jqX/jg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797234467;
+	h=DMARC-Filter:X-UUID:DKIM-Signature:X-CID-P-RULE:X-CID-O-INFO:
+	 X-CID-META:X-CID-BVR:X-CID-BAS:X-CID-FACTOR:X-CID-RHF:X-UUID:Received:
+	 Received:Received:Message-ID:Subject:From:To:CC:Date:In-Reply-To:
+	 References:Content-Type:Content-Transfer-Encoding:User-Agent:
+	 MIME-Version:X-MTK;
+	bh=BUH5eY+56ODFJEnJocPqZh/VlyI6xA06FCgrtQXzkSE=;
+	b=MXlBGJkaBXsEMNTcOocLQI3LrmrBi9HOf3AD0ksjRVf3clFHL24IxqL3INbDH9a6s68W
+	 8vBBZoe8Zg8QzVnLm2WzpB8JbD79iaeILAh0HhncehWZ6vDNnoooUt62hPUsgD6KJIZTr
+	 AFICgv7/oKSGteNzuZjMGO0Rlo1ImwVwHmJIozXeLEwgAaNNSULwn58Qef+5u2e3FlQOB
+	 kHFAQC71YURL4WsjwH6sQkgQU73OBjM9UkM7EdSROFdcDYM9hFC7CWlLLdRDvEUQZT7sm
+	 qY8euJ/V87ncgE+bALi8+u1poAogdF6wiYQOuGenrdKcJWL3Uror0DR0xxu3Ny4e3UA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=MNMP2jgC;
-	arc=none smtp.remote-ip=209.85.128.51
-Received: from mail-wm1-f51.google.com (mail-wm1-f51.google.com [209.85.128.51])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	dmarc=pass header.from=mediatek.com;
+	spf=pass smtp.mailfrom=mediatek.com;
+	dkim=pass header.d=mediatek.com header.i=@mediatek.com header.a=rsa-sha256 header.s=dk header.b="q/QtNexx";
+	arc=none smtp.remote-ip=210.61.82.184
+Received: from mailgw02.mediatek.com (unknown [210.61.82.184])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3D3D2606A339
-	for <linux-kernel@vger.kernel.org>; Mon, 14 Dec 2026 07:47:15 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3D3D2606A339
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0F6FE606A31D;
+	Mon, 14 Dec 2026 07:47:45 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0F6FE606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=mediatek.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=mediatek.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=MNMP2jgC
-Received: by mail-wm1-f51.google.com with SMTP id 5b1f17b1804b1-4bc1c346855so36742325e9.1
-        for <linux-kernel@vger.kernel.org>; Sun, 13 Dec 2026 23:47:15 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797234434; x=1797839234; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=pfGEgRAXd8iZ9u7eAFDn4506lKNxvTfPPtVdXoanVA0=;
-        b=MNMP2jgCbq9f1xwcEw/Giij2TTe+gF9Rd0Yah2Ts77q3s364Re/ifndLCxrqGyEKrI
-         OsOVgIH3B3xjUUivI0236gnfcUjFST66KVM5uwO89nDi4OgjELR6BTDJ4JrPoePnWg0b
-         2O0BLEeMMRh5UkOOjNhJx0NkfDUTjqSA7j924Y8PoTIkdUrDXZzv9evj6C4zC9IRDoKd
-         MUauNo+hQdE4y2tV4YUGfD8XACc/1IJQCm3zQxHv1ZFpErljspG2oyuewIE8u6/IkROF
-         4g89qqCzrXaCIutwilQNT1zcbeI6K45VOOVM6IFR/Y/b2i4YS7u3bTEByIz77sB4lAR5
-         Y6NA==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797234434; x=1797839234;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=pfGEgRAXd8iZ9u7eAFDn4506lKNxvTfPPtVdXoanVA0=;
-        b=U0I8J7ZkEcySspzZsjmwbINjUhG8QNnvbeY2kDS5WpZZeDm5T9ayQjigrJL6eWb+HD
-         YzKuJ/av11m8i+wb/lpp0hv5TSo0p848ItGfM0vuMO0/5TvTINU+5gc177IX305naOFj
-         oNYyPGTGSbzHEgRnUHA1QoVuXPtRYuGNGVnEKhJHFJkHc6kFD3NPQQOle4qGbRvIWEy5
-         EZjcW40+FAjYVx7uGr+Z5VbeB1RyMFysLkUmNSBWHsEw6bgSiv1HnPJhVkNW2Cs/ZPPg
-         szf8cVxPbqSsSrmcke3MxFz2ebAcGGuzfvTpqbu/jWY0czIWuh8Ho+1Y4Vm9Sb5PJL5T
-         0+EQ==
-X-Forwarded-Encrypted: i=1; AL+hErHEOVmcZHhKyleawhi8XfgYsmNMOYj8ifkSkPuUEAg3+ZpWpNfHOLwWQ0HquSS7VS/VIFylZ5uqXgHXwSY=@vger.kernel.org
-X-Gm-Message-State: APuU4Z9Ax4KHf8iK+o5EkdHqmV1FHBL+kqiLGGQiN/RmZClWTL/vYfig
-	2a0G1/qz58E7g28VlApxcbg7vcJDfwSPaeVpZ7gfcWm4aKzLzMIzX/G5EC1lFFpmZms=
-X-Gm-Gg: AZFdTZcqkURNpQd4h0CRy1fAZvFJQ8pH6mTEkiRpGIAPP0pBW6ond7bQ8fAgAqgxD8E
-	nDdTsmam7sVgvg8xJw/hV6+HnOxWzahijtBvbDTqtyFYmFJz3rC7II/SpK0PiVB0mSirc6RbC6O
-	Unqcr0OHr7nrMG7O+/DRwXOOXYYudJ0p0abRAgF+DOXsEjMFA8AirQYwOQKODDfenkDkbQnoiRC
-	CYa8fgRJVOaCpnsShhytfIPLSdGd5d2YwuykKeKIFS09/SvSXHDSX17kGvHAgGCfvkJztJf6i3v
-	Uv9X0+s9NmHBvJUMfF8FSzdq3ScI1ytB05FwVlLOh7OSkvXicOqX7SBYQmYfU07JoaXSM3n7ov0
-	+WuJPwznAZWaEq6N5Ukc5eNklj5umEcW1014wgD3ed/QcCrnAN6nM/ug1eLAGc9I/wSxkpsVV57
-	eJO3jIVzi0I5SgZMqinTSPL9bLqCAht+tWzfWshOHUZCFlTLuEoa4Bj9l8aIITruRT63QoyoTOu
-	fDn/EGo7myqugPAnBiRLIjNYgRnzUdZQw5jtcnwyaE5S7N3ysvG1A0quzPER/tnydCDna5waNcz
-	oMdLoI6HUh4GGVFJoxoCViMNgKovPZsta0YUWf+5L/B/FL8rWNy9zbxvLufMVVvHJKbWycyUbGC
-	WJbByns006HBsxIWuHWpO0DRVF2PpFi5euedMlBjpwL44jJ0ZVtFc6sPdERZFObAlMa4/zcMNyQ
-	ik3pTGxxStJH8Ouh0Y
-X-Received: by 2002:a05:600c:4f83:b0:4bc:1aec:987e with SMTP id 5b1f17b1804b1-4bc368b45f7mr82879145e9.20.1797234433644;
-        Sun, 13 Dec 2026 23:47:13 -0800 (PST)
-Received: from navid-pc ([2a01:4b00:a856:6220::a10])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4e64c2091ecsm8644186f8f.9.2026.12.13.23.47.13
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sun, 13 Dec 2026 23:47:13 -0800 (PST)
-From: Navid Ghahremani <ghahramani.navid@gmail.com>
-To: Andrew Lunn <andrew@lunn.ch>
-Cc: linux-arm-kernel@lists.infradead.org,
-	arnd@arndb.de,
-	stefandoesinger@gmail.com,
-	krzk@kernel.org,
-	Heiner Kallweit <hkallweit1@gmail.com>,
-	Russell King <linux@armlinux.org.uk>,
-	"David S. Miller" <davem@davemloft.net>,
-	Eric Dumazet <edumazet@kernel.org>,
-	Jakub Kicinski <kuba@kernel.org>,
-	Paolo Abeni <pabeni@redhat.com>,
-	linux-kernel@vger.kernel.org,
-	netdev@vger.kernel.org
-Subject: Re: [PATCH v2 15/24] net: mdio: Add ZTE ZX279128S MDIO controller
-Date: Mon, 14 Dec 2026 07:47:12 +0000
-Message-ID: <20261214074712.1277898-1-ghahramani.navid@gmail.com>
-X-Mailer: git-send-email 2.56.1
-In-Reply-To: <595371a9-6b7b-4ad9-985e-66f0e659f4a1@lunn.ch>
-References: <20261014072109.1759502-1-ghahramani.navid@gmail.com> <20261014072109.1759502-16-ghahramani.navid@gmail.com> <595371a9-6b7b-4ad9-985e-66f0e659f4a1@lunn.ch>
+	dkim=pass (1024-bit key) header.d=mediatek.com header.i=@mediatek.com header.a=rsa-sha256 header.s=dk header.b=q/QtNexx
+X-UUID: a3a1d396f79211f1a7aecdb2598be72c-20261214
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed; d=mediatek.com; s=dk;
+	h=MIME-Version:Content-Transfer-Encoding:Content-Type:References:In-Reply-To:Date:CC:To:From:Subject:Message-ID; bh=BUH5eY+56ODFJEnJocPqZh/VlyI6xA06FCgrtQXzkSE=;
+	b=q/QtNexxXZSWbX5Uowa2cg6j8WzNK7kcisnvI9MvXZpXOczTBQntqhDKlhZNbywL3sPZtCR/em4IYV7rtKSo7kcrlNvjGloickykz4zYqZI3BcAnJp0ZK/HypNh9PNyJLT4ciQPmAZPTsGcz2LpkwDMw190/G5uq+Mf9WHcnS2o=;
+X-CID-P-RULE: Release_Ham
+X-CID-O-INFO: VERSION:1.3.22,REQID:02f35516-021b-4825-9809-32822b2b03f1,IP:0,U
+	RL:0,TC:0,Content:0,EDM:0,RT:0,SF:0,FILE:0,BULK:0,RULE:Release_Ham,ACTION:
+	release,TS:0
+X-CID-META: VersionHash:d36851b,CLOUDID:92d3c5cc-f14d-4915-b97a-72e083d17f88,B
+	ulkID:nil,BulkQuantity:0,SF:80|81|82|83|102|160|836|865|888|898,TC:-5,Cont
+	ent:0|15|50|99,EDM:-3,IP:nil,URL:0,File:130|132|133,RT:0,Bulk:nil,QS:nil,B
+	EC:nil,COL:0,OSI:0,OSA:0,AV:0,LES:1,SPR:NO,DKR:0,DKP:0,BRR:0,BRE:0,ARC:0
+X-CID-BVR: 2,SSN|SDN
+X-CID-BAS: 2,SSN|SDN,0,_
+X-CID-FACTOR: TF_CID_SPAM_SNR
+X-CID-RHF: D41D8CD98F00B204E9800998ECF8427E
+X-UUID: a3a1d396f79211f1a7aecdb2598be72c-20261214
+Received: from mtkmbs10n1.mediatek.inc [(172.21.101.34)] by mailgw02.mediatek.com
+	(envelope-from <peter.wang@mediatek.com>)
+	(Generic MTA with TLSv1.2 ECDHE-RSA-AES256-GCM-SHA384 256/256)
+	with ESMTP id 1972405136; Mon, 14 Dec 2026 15:47:40 +0800
+Received: from mtkmbs11n2.mediatek.inc (172.21.101.187) by
+ mtkmbs11n1.mediatek.inc (172.21.101.185) with Microsoft SMTP Server
+ (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
+ 15.2.2562.56; Mon, 14 Dec 2026 15:47:39 +0800
+Received: from [10.233.130.16] (10.233.130.16) by mtkmbs11n2.mediatek.inc
+ (172.21.101.73) with Microsoft SMTP Server id 15.2.2562.56 via Frontend
+ Transport; Mon, 14 Dec 2026 15:47:39 +0800
+Message-ID: <f52dcc63abb3497de3097c8cd2bd676cd15481fb.camel@mediatek.com>
+Subject: Re: [PATCH v13 01/15] ufs: core: Return a negative errno from WLUN
+ suspend/resume
+From: Peter Wang <peter.wang@mediatek.com>
+To: Larisa Grigore <larisa.grigore@oss.nxp.com>, Alim Akhtar
+	<alim.akhtar@samsung.com>, Bart Van Assche <bvanassche@acm.org>, Bean Huo
+	<beanhuo@micron.com>, Stanley Jhu <stanleyjhu@google.com>, "James E.J.
+ Bottomley" <James.Bottomley@HansenPartnership.com>, "Martin K. Petersen"
+	<mkp@kernel.org>, Adrian Hunter <adrian.hunter@intel.com>, Asutosh Das
+	<quic_asutoshd@quicinc.com>, Can Guo <quic_cang@quicinc.com>, Pedro Sousa
+	<pedrom.sousa@synopsys.com>, Sai Krishna Potthuri
+	<sai.krishna.potthuri@amd.com>, Ajay Neeli <ajay.neeli@amd.com>, "Manivannan
+ Sadhasivam" <mani@kernel.org>, Peter Griffin <peter.griffin@linaro.org>,
+	Krzysztof Kozlowski <krzk@kernel.org>, Chaotian Jing
+	<chaotian.jing@mediatek.com>, Stanley Jhu <chu.stanley@gmail.com>, Yoshihiro
+ Shimoda <yoshihiro.shimoda.uh@renesas.com>, Heiko Stuebner <heiko@sntech.de>,
+	Orson Zhai <orsonzhai@gmail.com>, Baolin Wang
+	<baolin.wang@linux.alibaba.com>, Chunyan Zhang <zhang.lyra@gmail.com>,
+	Matthias Brugger <matthias.bgg@gmail.com>, AngeloGioacchino Del Regno
+	<angelogioacchino.delregno@collabora.com>, NXP S32 Linux Team <s32@nxp.com>,
+	Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>,
+	Conor Dooley <conor+dt@kernel.org>
+CC: <linux-scsi@vger.kernel.org>, <linux-kernel@vger.kernel.org>,
+	<linux-arm-msm@vger.kernel.org>, <linux-samsung-soc@vger.kernel.org>,
+	<linux-arm-kernel@lists.infradead.org>, <linux-mediatek@lists.infradead.org>,
+	<linux-renesas-soc@vger.kernel.org>, <linux-rockchip@lists.infradead.org>,
+	<imx@lists.linux.dev>, <devicetree@vger.kernel.org>, <eballetb@redhat.com>
+Date: Mon, 14 Dec 2026 15:47:39 +0800
+In-Reply-To: <20261211-b4-ufs-s32n7-v13-1-9c196a0a00a8@oss.nxp.com>
+References: <20261211-b4-ufs-s32n7-v13-0-9c196a0a00a8@oss.nxp.com>
+	 <20261211-b4-ufs-s32n7-v13-1-9c196a0a00a8@oss.nxp.com>
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
+User-Agent: Evolution 3.52.3-0ubuntu1.1 
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -109,32 +106,30 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+X-MTK: N
 
-Hi Andrew,
+On Fri, 2026-12-11 at 10:41 +0100, Larisa Grigore wrote:
+> __ufshcd_wl_suspend() and __ufshcd_wl_resume() may return a positive
+> result
+> code, e.g. from ufshcd_link_startup() when DME link startup fails
+> while
+> restoring the link.
+>=20
+> The runtime PM core treats any non-zero value as a failure of the
+> WLUN,
+> but rpm_get_suppliers() only checks for a negative value. The LUs
+> consuming the WLUN are thus reported as resumed and receive I/O while
+> the WLUN is still suspended.
+>=20
+> Convert positive values to -EIO, as ufshcd_init() already does.
+> Do the same in __ufshcd_wl_suspend() for consistency, so that callers
+> always get a negative errno.
+>=20
+> Fixes: b294ff3e3449 ("scsi: ufs: core: Enable power management for
+> wlun")
+> Signed-off-by: Larisa Grigore <larisa.grigore@oss.nxp.com>
+> Reviewed-by: Bart Van Assche <bvanassche@acm.org>
+> ---
 
-A follow-up on the MDC clock. I measured what I could, but I have not
-looked at MDC on the wire yet.
+Reviewed-by: Peter Wang <peter.wang@mediatek.com>
 
-The 100 MHz work clock really is four times the 25 MHz one. With the
-UART divisor left alone, switching the UART clock mux from 25 to
-100 MHz moved the baud rate that decodes cleanly from 115200 to 460800.
-
-For MDIO I held the bus lock and read register 2 of the PHY at address
-8 in batches of 1000, polling the start and done bits directly. With
-the LSP1 divider field at 39, the median read took 29.484 microseconds
-with command bit 12 clear and 29.486 with it set. With the divider at
-79 both took 58.722 microseconds. The PHY ID 0x84b9 read back the same
-every time. The driver itself is a bit slower, because it polls every
-10 microseconds. Afterwards I put the divider and command registers
-back and unloaded the test module.
-
-So doubling the divider doubles the read time, and bit 12 makes no
-difference. The old comment that calls bit 12 an MDC divider looks
-wrong. 100 MHz divided by 40 would give 2.5 MHz, but the read time
-alone does not prove that, because I do not know how much of it is the
-frame and how much is the controller. I will say that in the driver
-and measure MDC on the wire before I send the networking series again.
-
-Best regards,
-Navid
