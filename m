@@ -1,56 +1,54 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797239280;
-	b=r354sMdbYZHVoSLSX/PHhYxg0ioRv8N7qW7vM7InQl6Qkpx1CeoVMV8/5FTz9CXaBL+2
-	 5obJSeD6Fst+pJ/dS81RSI++vuBe8IOVvfJwNw8PfRNm0ctIqU/UWY18Tq5cdElSl6xQ/
-	 i6YMaG0UA7d+dPz4uObrXaXzdtiKA3Sg2lF+gRQtuCpkqcoPDvKxXKtO4zVz5tlUSyQyX
-	 4/OgkyR/ye4Q14arXTzbZuRioc6/n3YVprgedkcU62VdibPln5RdBvzM5c4hNhBJMY5+J
-	 UFYIScPVKgzolnvJLvi2bWBavXcKmKT5SVl9EzFnqUrytPXlFCe2idZ6rT8bjgm2ecA==
+	t=1797239281;
+	b=4YZCF7NG0bFY442iv6g8ZaNRHZEHtSOenQQrCvmeVDG6V7kh2Q92rlsPTqdl+HolgX6r
+	 9N4Fm6BRpotK5SDaWAdA5E4uMNp9/zF91f5g0CISBvBmIlUnSO786FA64rtFleLykm2tG
+	 s5KIZ/rWPVio6kzGWE61FZznHN7FkSrSQE0C+WQ8/7wYE/og1jVd6jKo5w1az3Yw1O2Te
+	 G+LsJ13YA8n3TIunCukFm9Q6V6QxfJ4ZRPD+x/RZmchSjl1KSMIHpms/pJcH/7RbIAKVx
+	 PWr4RTjALNGIiaZBlXRc3SqwI9cIkf2OQkad/IBQHlhDcvLmmSVSdMqgI99tiUSSDrg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797239280;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797239281;
 	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
 	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=L83Ghq5FTgyXrqQquBLVrzwUCDjWrVNn47D8S/MYDMc=;
-	b=Eo5Z/Kpvj09HLC3J2cv4iy43TWikfQBn1rlxSJC6SmUipFaTK8aP4MFSUDccLPSut0DM
-	 veXt9El4vNPCNe82uCctUrLBrSquOFcJyhFxyubdTn43Z+pxCxsadtukZTdKTDxdbNjwj
-	 MQHgM24z0r22GmRwfh3B5xVxFSt736XnEDcqXXx4d5rOeoHnHPR3hWIAVqYjUyroK6QD/
-	 mnZy9Ei5dNT5TAiYEgkShBp+huSKS8owVssDt8QRz7ZejxTTvnJ/JGGFXWfT5Ye2Mmakq
-	 Tk0BFFHf7is7pJsNY6dG8NfITnCCOtxmT7ORKSpBtKlMNhJAuJkVbObpHL1kCeY4u8g==
+	bh=48c0p92cXEOzIQtOzLiCCfsaFBL+dMMH4rBvUEBlbmU=;
+	b=RI9Hdjl+7OddEyHRo6wfDM+8mNZ2DVf5URgJ08XTPd1WhedGlJcZBCyRHyTKhWq1o6hE
+	 0+l7QLDDcFmFEL1Y8WJsXwRf9puW5HBe0JM2bJMQR6enztcIprcmliZJkwcZQSQ+VM05N
+	 P8Mr8WtCnJVZ+W+1vU2Ni1iGO97YT+wLexqOkGr+u4AMEt6C+0NYviAXJk5P1UTuaS2fE
+	 cp4vt+5z2D+/SrX5g1Kiu5rJwhImTBvAZYk9L7z9HcGClY3P68brRj9AEcBWpWg6KCV/j
+	 ShegbGpT9mLI5Ajik73QhMGkLhJEh3UXfhNZYkMk61RtI4Hm5F/q6nzosCB5hLpYpMQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=d8SOHRRp;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=GrtSVYbK;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 746F4606FA1D;
-	Mon, 14 Dec 2026 09:08:00 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C73A66070DA6;
+	Mon, 14 Dec 2026 09:08:01 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=d8SOHRRp
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 97B191F02811;
-	Mon, 14 Dec 2026 09:07:59 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=GrtSVYbK
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 02F7E1F02828;
+	Mon, 14 Dec 2026 09:08:00 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797239280;
-	bh=L83Ghq5FTgyXrqQquBLVrzwUCDjWrVNn47D8S/MYDMc=;
+	s=k20260515; t=1797239281;
+	bh=48c0p92cXEOzIQtOzLiCCfsaFBL+dMMH4rBvUEBlbmU=;
 	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=d8SOHRRp/IjVbU+mWc1yJD00raOjngZWgGogf5G6SwcoXxdYSlfmrKZoSm0TVRQGv
-	 2MP842RGDXvqvnw4u+KRTMVHZWTHpu7YBEO3Wk0KgW+YKgTzKu4VUS65Qo2OIulXos
-	 Ip/Als7JpQejoNVkWvnD56338bXoVfZVu3DkiNpRm9vCAkBLhMC5/4/9irIms9VNE7
-	 R7X9rReDXlqFZEskjDkqQoHsSP2tvtR+9gMtXN3bdjmaacgFWnXtQWByMSmwupv2+f
-	 FfnoayminMOEOAYuTS0GYkYV3vjbkTDff5TLQQeeQxbD4adXNEiUMCsKZ8L9HkmLad
-	 JrzAM7UactSVw==
-Date: Mon, 14 Dec 2026 10:07:57 +0100
+	b=GrtSVYbKg/5qKTMPWRpPfHgaGxA7mwCcKz6wY8DHZD1AC/QTSDMQ/sOaIn5hrY99x
+	 y16OVeSoQfuTI1dYn/TsJSlkSKwvlTp07xmw9dcwrqzqwRSJmfzUnY4QB6x9bz0ab3
+	 yIWoWa60teEiFaz0lSdu1hJEPBxit83EDGmc5cgBGLhDWjIw6v7eFc+KLx4aW5qqWT
+	 0GotSfmJQFSSZhvl47YFnW43OGPMpS/4ItjZnSKWCqpRtKvgefEbxD6FTzuS3BlIk9
+	 sGPpbB5y1Wc+73Ztev6VKsv+nbetv+EAalPlz8IS3yXBRHRCuuzshkwWhVs2N6LXzk
+	 o8AaXTl5pb7zA==
+Date: Mon, 14 Dec 2026 10:07:59 +0100
 From: Krzysztof Kozlowski <krzk@kernel.org>
 To: Hao Jiang <haojiang@stu.pku.edu.cn>
-Cc: Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>, 
-	Hans de Goede <hansg@kernel.org>, Denis Benato <denis.benato@linux.dev>, 
-	Ahmed Yaseen <yaseen@ghoul.dev>, platform-driver-x86@vger.kernel.org, 
-	"Luke D. Jones" <luke@ljones.dev>, Corentin Chary <corentin.chary@gmail.com>, 
-	Ilpo =?utf-8?B?SsOkcnZpbmVu?= <ilpo.jarvinen@linux.intel.com>, linux-kernel@vger.kernel.org
-Subject: Re: [PATCH] platform/x86: asus-laptop: drain sysfs before destroying
- rfkill
-Message-ID: <20261214-brawny-augmented-tanuki-3ff8f1@quoll>
-References: <20261212093135.2754670-1-haojiang@stu.pku.edu.cn>
+Cc: Mauro Carvalho Chehab <mchehab@kernel.org>, 
+	Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>, linux-media@vger.kernel.org, Sean Young <sean@mess.org>, 
+	linux-kernel@vger.kernel.org
+Subject: Re: [PATCH] media: ir-hix5hd2: disable the IRQ before removing the
+ device
+Message-ID: <20261214-stylish-fantastic-dog-cccdc8@quoll>
+References: <20261212092806.2752778-1-haojiang@stu.pku.edu.cn>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -62,75 +60,71 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset=utf-8
 Content-Disposition: inline
-In-Reply-To: <20261212093135.2754670-1-haojiang@stu.pku.edu.cn>
+In-Reply-To: <20261212092806.2752778-1-haojiang@stu.pku.edu.cn>
 
 
-On Sat, 12 Dec 2026 17:31:35 +0800, Hao Jiang wrote:
-> asus_acpi_remove() frees the gps rfkill before it removes the sysfs
-> attribute group.  asus_platform_init() creates the driver's platform
-> device and its attribute group, which makes the "gps" attribute visible;
-> gps_store() calls rfkill_set_sw_state(asus->gps.rfkill) after the ACPI
-> switch.  In asus_acpi_remove() asus_rfkill_exit() runs before
-> asus_platform_exit(), so rfkill_destroy() drops the last reference to the
-> gps rfkill and frees the struct rfkill, and only later does
-> sysfs_remove_group() remove the attributes and wait for store handlers
-> that are already running.  A write to "gps" that is in flight at that
-> point reaches rfkill_set_sw_state() with the freed rfkill.  The window in
-> the driver is a few instructions long, which is why it has not been seen
-> without widening it in the test environment.
+On Sat, 12 Dec 2026 17:28:06 +0800, Hao Jiang wrote:
+> hix5hd2_ir_remove() tears the device down while its interrupt handler can
+> still run.  hix5hd2_ir_probe() registers hix5hd2_ir_rx_interrupt() with
+> devm_request_irq(), so the action is only dropped by devres_release_all(),
+> which the driver core calls after remove() returns.  remove() itself calls
+> rc_free_device(), which drops the last reference to struct rc_dev and frees
+> it.  Until devres_release_all() runs, the handler can still be invoked and
+> ends in ir_raw_event_handle(priv->rdev) (ir-hix5hd2.c:239), which
+> dereferences rc_dev->raw and so reads freed memory.
 > 
-> The report below was reproduced on Linux 7.4-rc6 (292ac9b693fa) with the
-> unmodified asus-laptop module, and on current mainline (07aa4b02beee),
-> where asus-laptop.c is unchanged.  It is a use-after-free read in
-> gps_store(): rfkill_set_sw_state() takes the lock of the rfkill that
-> rfkill_destroy() freed, and the allocation and free stacks point at
-> rfkill_alloc() from asus_acpi_probe() and asus_rfkill_exit() from
-> asus_acpi_remove().
+> A KASAN report in ir_raw_event_handle is included below.  It was reproduced
+> on 7.4.0-rc6 with the unmodified driver bound to a fake platform device that
+> provides the MMIO window, the IRQ and the clock, then unbound while a real
+> hardirq was delivered in the removal window.  The read is at rc_dev + 0x608,
+> which is struct rc_dev.raw, and the driver frame is
+> hix5hd2_ir_rx_interrupt+0x19d, the call to ir_raw_event_handle() at the end
+> of the ISR.
 > 
-> Fix the ordering by calling asus_platform_exit() before asus_rfkill_exit()
-> and the other exit helpers in asus_acpi_remove().  sysfs_remove_group()
-> deactivates the attribute nodes and drains the store handlers that are
-> already running, so after it returns a new write to "gps" gets -ENODEV and
-> cannot enter gps_store(), and the rfkill can be destroyed safely.  The
-> platform device is unregistered at the same time; it is the parent of the
-> rfkill, backlight and input devices, and each child holds a reference on
-> its parent until it is released, so unregistering it before the children
-> are torn down does not free anything they still use.  The attribute group
-> is removed at the same point relative to the platform device as before, so
-> no other ordering changes.
+> Fix this by stopping the interrupt first.  At the top of remove(), before
+> the clock is disabled and before rc_free_device(), disable the IRQ that
+> probe requested with devm_request_irq(), using the IRQ number probe stored
+> in priv->irq.  The driver keeps using devm_request_irq(), so the action is
+> still released by devres_release_all() after remove() returns.
+> disable_irq() keeps hix5hd2_ir_rx_interrupt() from being invoked in the
+> meantime and, when it actually disables the line, waits for a handler that
+> is already running (it calls synchronize_irq() internally), so no handler
+> can reach ir_raw_event_handle() after rc_free_device() frees struct rc_dev.
+> No separate synchronize_irq() or free_irq() call is needed, and the change
+> adds no new locking.
 > 
-> Fixes: 18e1311ee71a ("asus-laptop: add gps rfkill")
+> Fixes: dccc0c3ddf8f ("media: rc: fix race between unregister and urb/irq callbacks")
 > Reported-by: Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>
 > Signed-off-by: Hao Jiang <haojiang@stu.pku.edu.cn>
 > ---
-> Tested in QEMU on Linux 7.4-rc6 (292ac9b693fa) with CONFIG_KASAN=y,
-> CONFIG_KASAN_GENERIC=y, CONFIG_DEBUG_SHIRQ=y and CONFIG_PROVE_LOCKING=y.
-> The machine has no ASUS ACPI device, so the test environment provides a
-> fake platform device and ACPI return values; the asus-laptop module under
-> test is unmodified, and the short window was widened with a probe module
-> in the test environment only.  With the unmodified module an in-flight
-> write to "gps" during unbind produces the report below in 3 of 3 runs;
-> with the patch applied the same write in the same window returns -ENODEV
-> and produces no KASAN report and no warning in 2 of 2 runs.  A reproducer
-> is available privately on request.
+> Tested in QEMU on 7.4.0-rc6 (x86_64, CONFIG_KASAN=y, CONFIG_DEBUG_SHIRQ=y)
+> with a fake platform device standing in for the HiSilicon IR block.  The
+> unmodified module was bound, then unbound while a real hardirq was delivered
+> in the removal window: 4 out of 4 runs report the KASAN splat below.  With
+> this version applied, the same sequence reports no KASAN report in 1 out of
+> 1 run and the log completes cleanly; the removal window was still widened
+> with a kretprobe and a fake interrupt was still injected into it, but the
+> IRQ is disabled so the handler does not run.  A reproducer is available
+> privately on request.
 > 
-> [   10.909967] BUG: KASAN: slab-use-after-free in _raw_spin_lock_irqsave+0x3b/0x60
-> [   10.909988] Read of size 1 at addr ffff88800c804018 by task repro/79
-> [   10.910259]  _raw_spin_lock_irqsave+0x3b/0x60
-> [   10.910272]  ? rfkill_set_sw_state+0x2a/0x150
-> [   10.910286]  rfkill_set_sw_state+0x2a/0x150
-> [   10.910316]  gps_store+0x139/0x1a0 [asus_laptop]
-> [   10.910416]  kernfs_fop_write_iter+0x1ee/0x2a0
-> [   10.910782] Allocated by task 83:
-> [   10.910835]  rfkill_alloc+0x71/0x190
-> [   10.910844]  asus_acpi_probe+0x1587/0x1bc0 [asus_laptop]
-> [   10.911064] Freed by task 101:
-> [   10.911126]  device_release+0x70/0x100
-> [   10.911152]  asus_rfkill_exit+0x10e/0x130 [asus_laptop]
-> [   10.911173]  asus_acpi_remove+0x6c/0x120 [asus_laptop]
+> [    8.828755] BUG: KASAN: slab-use-after-free in ir_raw_event_handle+0x14/0x40
+> [    8.828775] Read of size 8 at addr ffff88800bbfe608 by task repro/86
+> [    8.828842]  <IRQ>
+> [    8.828990]  hix5hd2_ir_rx_interrupt+0x19d/0x290 [ir_hix5hd2]
+> [    8.829046]  __handle_irq_event_percpu+0x110/0x430
+> [    8.829067]  handle_irq_event+0x54/0xc0
+> [    8.829081]  handle_simple_irq+0xda/0x100
+> [    8.829617] Allocated by task 87:
+> [    8.829671]  rc_allocate_device+0x2c/0x200
+> [    8.829681]  hix5hd2_ir_probe+0xed/0x440 [ir_hix5hd2]
+> [    8.829874] Freed by task 98:
+> [    8.829925]  kfree+0x31f/0x500
+> [    8.829961]  rc_free_device+0x68/0x80
+> [    8.829970]  device_release_driver_internal+0x21b/0x2e0
+> [    8.829983]  unbind_store+0xac/0xb0
 > 
->  drivers/platform/x86/asus-laptop.c | 2 +-
->  1 file changed, 1 insertion(+), 1 deletion(-)
+>  drivers/media/rc/ir-hix5hd2.c |    3 +++
+>  1 file changed, 3 insertions(+)
 
 You sent multiple independent patches, to multiple independent
 subsystems. The amount of these patches clearly suggest this was
