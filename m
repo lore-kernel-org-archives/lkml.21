@@ -1,88 +1,88 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=85.215.255.83
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=81.169.146.168
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
 	t=1797259943;
-	b=aFJr/O/VwaKVvYzZh9YnzNHTcMOcTRJIyqT++nrC8BDLp/wANT08DgUaSh+BRfJcoQDd
-	 LSYyhQPcRn2y/Q37wJeqSyn8jh82vlBoZw+xH6qC6WvpDMJev8qDL0ED/MkL41bFT3ZKu
-	 nSuvJA6Pg4/M5mOUB+L64KuClWlRuIasfrLlTglAOdyZZojiGUvfXq6SjePclzv9s3Vy+
-	 dKUVLb5hBLg3wWZLjMnL8OoIFCUF/BhcaaCsjXV/ULPEjjoxHbtCDJDznBed8LjH+zTaz
-	 bZL/iWQtUalMSVdzLEyAxObFAdsSqWySHTVKNUyXe8AFsON1R9EBJ8LHa96Vd6GSmew==
+	b=K15fYoFrNSCwcDraLT1MOINSte5VtXvlcH0m8uIu0ccY0wt+ZKvb4t/7IM10SGFBzK0S
+	 fmcgNWsE9og5y9cE4/ttslZWZVwImpJCywghGLVm8lHYbZQ94bhHS+qe+Dk638LfALTfT
+	 7J9urCHSIn9wOho3wmGCXpX75xKSDRlXy2Tk52oy/zt22Pcz3drNTPYavIYCCT+1GoLhY
+	 /RU2Uj5MvgGlSE5+EjjpdVXKs/aeM8bCpQWWB7yNdGmi/1Oxtg/MurVoVjQHlSwrOLg/+
+	 Qe+E0oNyaEKHpuqfWGho3ms/dzlZiTc38sLIvHdpEXiqND1W+3eB2Px+Wt1B491haTA==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
 	a=rsa-sha256; c=relaxed/relaxed; t=1797259943;
 	h=DMARC-Filter:X-RZG-CLASS-ID:DKIM-Signature:DKIM-Signature:X-RZG-AUTH:
 	 Received:From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:
 	 References:MIME-Version:Content-Transfer-Encoding:Content-Type;
-	bh=6TklVzQrL/eHRqqWZdRKEufs8vlDdDk9WnEab06uokw=;
-	b=dyfYOiWmPne3CtYMsbTomJ7FOK8mq0NBFsacMi3EgmvG/ZvNzdtv3D8QvECs0RHll+xK
-	 GfppB4TyaJb/WVCR03PDmYs0c6wxFy4CZ85XsMQGLjR7HLYwMJJRQYsfaaNZ+oaxUoSCE
-	 bg74jPGgbFIcnZpZifXp0CYRXpP7DcmTL72d+yAEz6XyASC+l036FYekADBUHzci44wAC
-	 JUea+IEfHYWIH6RgG+gMwLMaKUULbLspVdqVDi2IsGLmQnuxdWsJmEIlN4xGIYoJ3TlQl
-	 YdkjkwLBmDbznxqzp0Madn3UQFHGFTvxulron3Cnu5RviCM4N4jZfQZ4Oej0HGeEB/A==
+	bh=JFOveC5dsaDqPH98tRlJqYys54k533eLrRz6Gnq8gv0=;
+	b=EOmNXqXJWTiSnxnmFiFiwwhezTfTHl8c1BUyU886whvvrG1Ml0B7Vw6O5Tu12mS/vrDz
+	 NwJN1h8ucxs3b5M/+my36+ED3fBfR36dKNoS3l+IMq2JPTLwNW+LsrJlmh6xeOEQ6Tij0
+	 5tEVKcjMgyXbHxqdI0/OYHD0a6/pwzwTWC8w7kkoAEdfgReH1QWfu3Jn3/dVm1/XpSkPV
+	 PAf0NXJchRjrz/G+f4anx26sTW+YSEeIQM8YwpFuiinFTnozsmBBQ6OgZ/TFW8iBPE9JW
+	 8mBS3Fw9XciRysofhYMjYh2P3sE4tDA8WP7/AnwNjR1KhNSQzfhoXN8BudHyC2eTvIA==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
 	dmarc=none header.from=ommer.net;
 	spf=fail smtp.mailfrom=ommer.net;
-	dkim=pass header.d=ommer.net header.i=@ommer.net header.a=rsa-sha256 header.s=strato-dkim-0002 header.b=j6PBwdEI;
-	dkim=pass header.d=ommer.net header.i=@ommer.net header.a=ed25519-sha256 header.s=strato-dkim-0003 header.b=tIDT3sjU;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=85.215.255.83
-Received: from mo4-p02-ob.smtp.rzone.de (mo4-p02-ob.smtp.rzone.de [85.215.255.83])
+	dkim=pass header.d=ommer.net header.i=@ommer.net header.a=rsa-sha256 header.s=strato-dkim-0002 header.b="LkgL+H/e";
+	dkim=pass header.d=ommer.net header.i=@ommer.net header.a=ed25519-sha256 header.s=strato-dkim-0003 header.b="/0JgnLqQ";
+	arc=pass header.oldest-pass=0 smtp.remote-ip=81.169.146.168
+Received: from mo4-p02-ob.smtp.rzone.de (mo4-p02-ob.smtp.rzone.de [81.169.146.168])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 16D98606AD97;
-	Mon, 14 Dec 2026 14:52:21 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 16D98606AD97
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B1A7B606ADA4;
+	Mon, 14 Dec 2026 14:52:22 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B1A7B606ADA4
 Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=ommer.net
 Authentication-Results: smtp.subspace.kernel.org; spf=fail smtp.mailfrom=ommer.net
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=ommer.net header.i=@ommer.net header.a=rsa-sha256 header.s=strato-dkim-0002 header.b=j6PBwdEI;
-	dkim=pass header.d=ommer.net header.i=@ommer.net header.a=ed25519-sha256 header.s=strato-dkim-0003 header.b=tIDT3sjU
-ARC-Seal: i=1; a=rsa-sha256; t=1797259934; cv=none;
+	dkim=pass (2048-bit key) header.d=ommer.net header.i=@ommer.net header.a=rsa-sha256 header.s=strato-dkim-0002 header.b=LkgL+H/e;
+	dkim=pass header.d=ommer.net header.i=@ommer.net header.a=ed25519-sha256 header.s=strato-dkim-0003 header.b=/0JgnLqQ
+ARC-Seal: i=1; a=rsa-sha256; t=1797259935; cv=none;
     d=strato.com; s=strato-dkim-0002;
-    b=j+U1m25dJN1yDqgQtZqS9OkDwpuCPDNj8MDVzJMw0S4RhCB60Wrc+QQvQFKvVrfw1X
-    bJ+mpJk9iNN/qFvtPY9uSxPMgGLUuui+TzhygtD/WsiQY76LXhfRRIlM6XiP2eOyMybD
-    momLrdwadPGy6sJhBjPSCWY/RHdrjQHl9y/CAlZr9egiKV7POOrjcahInazNpG6JZb7S
-    qXJLQhbn2dARv2jelZo3KvfcNSYaEm2fP5pjv8LtnVgqbeUx+MS3rC97HGmbbrsS/ZzF
-    z0RZNkUvfp5PioGYuh9mdmOf3DNemnHLNyvfiZMkGARiMh6almZxbkzmgMs+L4APrXbe
-    TwyQ==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; t=1797259934;
+    b=dT7bfkmX5MmGyeX2cH4VO6mrIoq5bp/EUP5mGzUjZPbOYFx2W7Yn7Hm28b1m/3Ltrq
+    1auVYCQWbPY2lIsNl1IQKLqDIDqCqQKHaT3CcqxcawKaS9DPrxULi/EKJvGWCNAMr7+A
+    SalTeiJhibbd2hZL1kWLJDZcQilqeS4J8bpy7yvD7TnSrXFkS/fCEsvadGzceerE75Fr
+    ClxTt1zQNGq5P7zCpe1JZxuCCBmipdKpkAwqiS89qV/06Qe4UQHxkCoZxeo3EwhZdun2
+    YkrlFHwDemxggnUUodbS4OaK4o64RKKwcqeAEVApYQOoZEcDWn3007RuYuhOIKgpN5aX
+    fRSg==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; t=1797259935;
     s=strato-dkim-0002; d=strato.com;
     h=References:In-Reply-To:Message-ID:Date:Subject:Cc:To:From:Cc:Date:
     From:Subject:Sender;
-    bh=6TklVzQrL/eHRqqWZdRKEufs8vlDdDk9WnEab06uokw=;
-    b=eMvhWMuKh11grLeTJDpMtVxg5eFIGYYiZrEb1jMz5Pl44Oyptnenou/XPeQ40iUyb8
-    3U77TRCsFr8u14I9DN6FSTrx6i/R5mDRYByQtRdl/kLBeFwGijT4NT9UJiJ2OmNpFoFu
-    /NlEFTDBYJrwotCORS33l78sAqqGQZu4ntSs4XwD5DNEQUsXK0dkeWAQMepW3Jq8zs9P
-    DuMeLpkW+3tyeC6lIaB6TvpPalwwwm1Htt28r8m4Mzd+d6ieUtKgJY3uJq2EtqbAAFMw
-    s7tgEExOgd+wAF4aH0LeDuPWzG9B9QPUeO7YkbAIE/yHeKn5KCt3QNPe7y3PuCQnj8By
-    5lfg==
+    bh=JFOveC5dsaDqPH98tRlJqYys54k533eLrRz6Gnq8gv0=;
+    b=PnE1I9pC60fvQG3WuLHiTKkmhskPHxVtZ4wA9FqnLCnK0ywZqIo3O2f4AUKtIlD6Yy
+    jTO2HD4xZgttrFrKFQ6AKXyRj5afgItIXtYEvUqGBRzD/8msDwpbYx+Kizzkl1RbDcdG
+    +obb6/i6To9evi4ocmjV396ZpRNzx3VNeFcegHlXbosk5UZ52Xzl2DJC1pNXuxdu/dev
+    OYPL/J6SZ7EBRP7YD8BY1lB6eJ7hJajF4QLLBlp7hmjKPMquozV5pSHVoXTYfxja2ubm
+    R2VpRcC265iDwLKyEquMPyRUCbU0eW7YGKAlf4wuj9CWILZdeuvQGYI+cpcJ0AGgKON0
+    dCyA==
 ARC-Authentication-Results: i=1; strato.com;
     arc=none;
     dkim=none
 X-RZG-CLASS-ID: mo02
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; t=1797259934;
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; t=1797259935;
     s=strato-dkim-0002; d=ommer.net;
     h=References:In-Reply-To:Message-ID:Date:Subject:Cc:To:From:Cc:Date:
     From:Subject:Sender;
-    bh=6TklVzQrL/eHRqqWZdRKEufs8vlDdDk9WnEab06uokw=;
-    b=j6PBwdEI1MT2fpN2HQisGSvXR6LQ41x08nQHKuEabgImVosJHkPADSkOy/EhFg2zFC
-    FIjT5zoxgXBIo7X14NiFHBli+cScaDk1OKPO9UOGsfCOUtm938LaauG3THFLtUy9URRu
-    lSXnlE7CDrdI9+Q5d+zA4YsIbMpEAzvZRwnDAqC+KJ0vDMQwfSEIuibYbRgqc2gJ4P9N
-    oMpkq3sy07/kuJto+y20kaOyOxNoQOPALuOngwb3Oo+Tht/ylHTQmzjmia4XRDzN0zy4
-    vTinzvT7ELLOKEF6hng8ecxZursQlzPZpxSuvVsf1mJbuXc3PE9cn3X+nfYPdZOLMeV8
-    0taw==
-DKIM-Signature: v=1; a=ed25519-sha256; c=relaxed/relaxed; t=1797259934;
+    bh=JFOveC5dsaDqPH98tRlJqYys54k533eLrRz6Gnq8gv0=;
+    b=LkgL+H/eLI6EoxXhQaWgvrfvlc+k8WfPjyL/GL547hE+Ik57T7uERKEna2n7l5iKA7
+    AdAQDAzCtF1s2mVTf2ewqqANN+rOpmGmzn5CSy5b+kuhKCEmMl+Nja2/sX3ce2QJmqs7
+    o5urSBO2Vn05mBQDyAY+7vT2eUnaqu+5D+Rq0Sl+hjvHb9Rj4vPKJj1D8WVe4oJ8psS2
+    Kjo8ZSFfQX4DIWx2ojn0gA8sG3OgjPMRWNv1/MsuGrJk86yBdJB6A+pokZh8A2Qx5ZG2
+    WBKw07wqL6Vfsp7qBZuf/Ru9HUZN7OBNKapl/OYdhrqjtDNYrFm74CbwM5zlOrV0/Sm6
+    /1Xg==
+DKIM-Signature: v=1; a=ed25519-sha256; c=relaxed/relaxed; t=1797259935;
     s=strato-dkim-0003; d=ommer.net;
     h=References:In-Reply-To:Message-ID:Date:Subject:Cc:To:From:Cc:Date:
     From:Subject:Sender;
-    bh=6TklVzQrL/eHRqqWZdRKEufs8vlDdDk9WnEab06uokw=;
-    b=tIDT3sjUKWLeEGI76Vqy3QHuM/2yI3bj/Gi0YjEVSxtXSxsKmHiH+Dvl3HIOdgp/W2
-    KpBdJjcKZrsfrIcQOjBw==
+    bh=JFOveC5dsaDqPH98tRlJqYys54k533eLrRz6Gnq8gv0=;
+    b=/0JgnLqQJT9c+I0sbz5Ipet5dndZksCWJhHpum39mbVQmbec4bGE+jH5Z6IeR+/y/5
+    c2cDAfAbiUt1R7679XBA==
 X-RZG-AUTH: ":JGkKZ0mIdPJLfj3rk5MOrv6kH/tvwFubxUqMvsWOyVXJkOABZnPqvKUss3I8QV91KLjBa47ZlsRjeCgMjo/lM7i3mRhdRA=="
 Received: from localhost.localdomain
     by smtp.strato.de (RZmta 55.6.3 AUTH)
-    with ESMTPSA id n2f42d2BEEqEPyC
+    with ESMTPSA id n2f42d2BEEqFPyD
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256 bits))
 	(Client did not present a certificate);
-    Mon, 14 Dec 2026 15:52:14 +0100 (CET)
+    Mon, 14 Dec 2026 15:52:15 +0100 (CET)
 From: Henri Ommer <henri@ommer.net>
 To: dmitry.torokhov@gmail.com,
 	job@noorman.info
@@ -95,9 +95,9 @@ Cc: Frank.Li@nxp.com,
 	linux-kernel@vger.kernel.org,
 	devicetree@vger.kernel.org,
 	Henri Ommer <henri@ommer.net>
-Subject: [PATCH v4 2/3] input: himax_hx83112b: Make reset optional
-Date: Mon, 14 Dec 2026 15:52:06 +0100
-Message-ID: <20261214145207.7626-3-henri@ommer.net>
+Subject: [PATCH v4 3/3] input: himax_hx83112b: Add hx83102d support
+Date: Mon, 14 Dec 2026 15:52:07 +0100
+Message-ID: <20261214145207.7626-4-henri@ommer.net>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261214145207.7626-1-henri@ommer.net>
 References: <20261214145207.7626-1-henri@ommer.net>
@@ -113,38 +113,49 @@ MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 Content-Type: text/plain; charset="us-ascii"
 
-Some versions of Himax touchscreen chips do not have a reset GPIO. The
-vendor driver only resets these chips for firmware flashes (which aren't
-implemented in this driver) so resets can be skipped.
+The hx83102d is software-compatible with the hx83112b but it needs its
+own compatible for the model ID check.
+
+Tested on: Samsung Galaxy A20e (SM-A202F)
 
 Signed-off-by: Henri Ommer <henri@ommer.net>
 ---
- drivers/input/touchscreen/himax_hx83112b.c | 5 ++++-
- 1 file changed, 4 insertions(+), 1 deletion(-)
+ drivers/input/touchscreen/himax_hx83112b.c | 8 ++++++++
+ 1 file changed, 8 insertions(+)
 
 diff --git a/drivers/input/touchscreen/himax_hx83112b.c b/drivers/input/touchscreen/himax_hx83112b.c
-index 345ece27fe74..edf651976f2e 100644
+index edf651976f2e..102a15b46805 100644
 --- a/drivers/input/touchscreen/himax_hx83112b.c
 +++ b/drivers/input/touchscreen/himax_hx83112b.c
-@@ -132,6 +132,9 @@ static int himax_bus_read(struct himax_ts_data *ts, u32 address, void *dst,
+@@ -402,6 +402,12 @@ static const struct himax_chip hx83100a_chip = {
+ 	.read_events = hx83100a_read_events,
+ };
  
- static void himax_reset(struct himax_ts_data *ts)
- {
-+	if (!ts->gpiod_rst)
-+		return;
++static const struct himax_chip hx83102d_chip = {
++	.id = 0x83102d,
++	.check_id = himax_check_product_id,
++	.read_events = himax_read_events,
++};
 +
- 	gpiod_set_value_cansleep(ts->gpiod_rst, 1);
+ static const struct himax_chip hx83112b_chip = {
+ 	.id = 0x83112b,
+ 	.check_id = himax_check_product_id,
+@@ -410,6 +416,7 @@ static const struct himax_chip hx83112b_chip = {
  
- 	/* Delay copied from downstream driver */
-@@ -349,7 +352,7 @@ static int himax_probe(struct i2c_client *client)
- 		return error;
- 	}
- 
--	ts->gpiod_rst = devm_gpiod_get(dev, "reset", GPIOD_OUT_HIGH);
-+	ts->gpiod_rst = devm_gpiod_get_optional(dev, "reset", GPIOD_OUT_HIGH);
- 	error = PTR_ERR_OR_ZERO(ts->gpiod_rst);
- 	if (error) {
- 		dev_err(dev, "Failed to get reset GPIO: %d\n", error);
+ static const struct i2c_device_id himax_ts_id[] = {
+ 	{ .name = "hx83100a", .driver_data = (kernel_ulong_t)&hx83100a_chip },
++	{ .name = "hx83102d", .driver_data = (kernel_ulong_t)&hx83102d_chip },
+ 	{ .name = "hx83112b", .driver_data = (kernel_ulong_t)&hx83112b_chip },
+ 	{ /* sentinel */ }
+ };
+@@ -418,6 +425,7 @@ MODULE_DEVICE_TABLE(i2c, himax_ts_id);
+ #ifdef CONFIG_OF
+ static const struct of_device_id himax_of_match[] = {
+ 	{ .compatible = "himax,hx83100a", .data = &hx83100a_chip },
++	{ .compatible = "himax,hx83102d", .data = &hx83102d_chip },
+ 	{ .compatible = "himax,hx83112b", .data = &hx83112b_chip },
+ 	{ /* sentinel */ }
+ };
 -- 
 2.56.1
 
