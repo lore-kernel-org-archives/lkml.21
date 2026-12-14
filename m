@@ -1,56 +1,54 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797239285;
-	b=qVOA0XalwCTLX4FG0j7xhUxu+pQkKMUAR9kZWhb0FO76YtUIxIWjjIeKgRggdTaQnxbz
-	 5QTEjssva8Ef+HGEYQig4DBWsk8YqetJeQYa+fQzd++pEqP99yozhxp4KwGKXQjW5Fm9C
-	 BaT66SPdk6+CscpMsBWZCaTNSagQ82yPvCbYgW+CJY+KZke6h6tR2j9BzkhVvw2h8Vi4/
-	 CBUfbO3u5SRZvwM7syQ72poE62MgsCDTQvkle6L+DoCuNpX4EfU/DSA14tN0pDh9h27el
-	 Rwn+/z2zUaZcoKYE5D8Vdyl9mO+XjzxUvtT7nV3cV5gQwl6vEfBGJmgfM6OeH9vdCwA==
+	t=1797239284;
+	b=SqlVfQRGgIqU7kSZgCfB/LFhffzLuuuHy+749OaKMzLMs+CoPZ13H29uhrJypIQ8ARl5
+	 v2+Gkt8psf5BlmcoFiWcLSCgx0Zs7wcwI7tvj3a9gHT+83pOWLvp6/iVTnNUo4zAcMAkb
+	 aBJMFrublRHr6fQATbCpB53eWs5OuFJOvzl8/3Xn7Ln6uQvyfEcQPWkCEwwRI8Oz4gGxX
+	 A9YAGwAqDVMisSAwF9jdzOZBR3uhpI8vBsse2kGw2k4AjU2GgaLVWYSWQ5q0DpENfMOCx
+	 eLIk7A+8tHWM4cxvsVxxPOk/JRdhzXbD7XvAyqii97kytaszyNbl4MU3RvgbgSgHu8w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797239285;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797239284;
 	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
 	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=xbrHkZoPS5ZR66WgkJ7NJkMHkHNdmauwzDnsMaq8mFI=;
-	b=RBa9Ba/aRO1VxpvD5BnG79c21r+1BxCWY6WstJ+5q5Q3uLW2fiAyLjc3l3TfAtb7PQkB
-	 bCnLey0pa81M0nVdNiUgdSMIlMPA8u6c2adeBDAoW65FOvee9ovTPf0bTgPNrUyV/azPQ
-	 UjlIBK1/N9/fVmAmAcBqwtLch9TD/cepu3gZ/ZnKwGjAan99oGZzlYPYfQN+njQgNYGR7
-	 NulBLtCvn90jHH8hWih1rGundj47UAwlrgY7P0dknJU9Jz8+bOMJgIjHcH9xZ5WoYWpBo
-	 svZcS9/ZnS+0rbcXnF6psLzkmJT+I1Ip3HYMItadCy0/i65pkRvozxLiwGJntld8LGw==
+	bh=8StKfBIfQ3omUWwSOnA+OrGFsEV+dDLTs/uLpz/ypLg=;
+	b=4XJpB2PmtyfFtP1R3UTMaTdI90T9T533zJnFZjOLXl2rvfs2mtjxl7QWJblqGosp/E+q
+	 5il+B+/AySoHDu2QbvQ1u1BeP6RPWTsoVyl8Qzg1uSeszzJ0lOTwlDKBQ55Po/nLg2Rn1
+	 B2wuAOOwOIhc3EsuVHc3oX5xQ9xZC2pcqLTTpfSh3whEMM5r9ff8RGYgJ6IIQOanYKkAk
+	 ga0korFCiwHBQbiEBamjZLhOdd+VAoY/l+zgQPqK5qnfiJ0qpztyaW137D4UywY4Rb0t/
+	 M3YGdtIAfaJVvMO1BHusKKWv1SYpH+uxtGA9qKXfNIs3Dr7ulVygrw9IxvoeMiAvpCA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=i5tM2D2I;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=RoEVF5TG;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D171A60A3810;
-	Mon, 14 Dec 2026 09:08:05 +0000 (UTC)
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=i5tM2D2I
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 1CAD91F01566;
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5F5C96073958;
 	Mon, 14 Dec 2026 09:08:04 +0000 (UTC)
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=RoEVF5TG
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 3DB021F01824;
+	Mon, 14 Dec 2026 09:08:03 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797239285;
-	bh=xbrHkZoPS5ZR66WgkJ7NJkMHkHNdmauwzDnsMaq8mFI=;
+	s=k20260515; t=1797239283;
+	bh=8StKfBIfQ3omUWwSOnA+OrGFsEV+dDLTs/uLpz/ypLg=;
 	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=i5tM2D2IChjosk6CSyJ5JpuU5ex3nlf4GmOo82B1ce7wVmloZ+dvMoRjPccOWy4KB
-	 D1Y5berzEU9k0ZZ5hcqCBK7K+QxpZmG051XYgz93ueFnyAsq8Jcue9QMuQNOPqQZ/y
-	 XHAvg/zWIcT90CQyjgj3QGALVC4Lm4wSStuCyYarHa0m6gHtzRic6d34/3Pv0iyfaQ
-	 I1M538nTvJsNOxxMtb7+ajcVsVFqfE6pVSjQTt3HQmwTQx8rnQq0AhWHSTsNYhRJnb
-	 iHmS5tA3HHTM4WePE8KapUgTleLP60mMHHph1dMV1IyDl4uS9hie6CrfHApXBdjKVU
-	 mHpHdDZ5b6odQ==
-Date: Mon, 14 Dec 2026 10:08:03 +0100
+	b=RoEVF5TGmftQi9C/sJClArOVMzD972dl5GyAnHinSjByc9er+qQ7JlCqeF0IBKN4d
+	 W/v+IA0yz1ZSx76HcT59pTSeloBxinngG78niyqHd9lf/wCrkl+jgwR5JL1X8fxJtB
+	 KpCysCo0CBBZWi3vrS7n1njWoyS3dBYEZuY+tcPYhPPsIJpnyy6ymI/18w8CIKd4Hp
+	 p/KZIxWRG1YgDm+sl+W7cb5kRPXPVI0T+O2SS3T7bcvwTJgT9ldlYR1tiVPitvWNkN
+	 6pV0fbEvJGfYDX17+PGBxZyr5IpjGJLyvDv19oQbQ8p7iemt4MzRxPhgHzhYH8T0zF
+	 UoFfERVqqIUrg==
+Date: Mon, 14 Dec 2026 10:08:01 +0100
 From: Krzysztof Kozlowski <krzk@kernel.org>
 To: Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>
-Cc: linux-arm-kernel@lists.infradead.org, stable@vger.kernel.org, 
-	MD Danish Anwar <danishanwar@ti.com>, Andrew Lunn <andrew+netdev@lunn.ch>, 
-	linux-kernel@vger.kernel.org, "David S. Miller" <davem@davemloft.net>, 
-	Eric Dumazet <edumazet@kernel.org>, Paolo Abeni <pabeni@redhat.com>, 
-	Jakub Kicinski <kuba@kernel.org>, Roger Quadros <rogerq@kernel.org>, netdev@vger.kernel.org
-Subject: Re: [PATCH net] net: ti: icss-iep: fix NULL plat_data dereference in
- the cap_cmp IRQ
-Message-ID: <20261214-rugged-primitive-crow-3fe2ae@quoll>
-References: <20261211152343.1716509-1-yuanfuxie@stu.pku.edu.cn>
+Cc: stable@vger.kernel.org, abhinav.kumar@linux.dev, 
+	linux-arm-msm@vger.kernel.org, linux-kernel@vger.kernel.org, mchehab@kernel.org, 
+	dikshita.agarwal@oss.qualcomm.com, linux-media@vger.kernel.org, vikash.garodia@oss.qualcomm.com
+Subject: Re: [PATCH] media: iris: set drvdata before registering the video
+ device
+Message-ID: <20261214-crab-of-splendid-honeydew-6e0ae0@quoll>
+References: <20261212043748.2932141-1-yuanfuxie@stu.pku.edu.cn>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -62,50 +60,65 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset=utf-8
 Content-Disposition: inline
-In-Reply-To: <20261211152343.1716509-1-yuanfuxie@stu.pku.edu.cn>
+In-Reply-To: <20261212043748.2932141-1-yuanfuxie@stu.pku.edu.cn>
 
 
-On Fri, 11 Dec 2026 23:23:42 +0800, Yuanfu Xie wrote:
-> icss_iep_probe() requests the "iep_cap_cmp" interrupt before it sets
-> iep->plat_data from device_get_match_data().  The interrupt is level
-> triggered and request_irq() enables it, so if the IEP block has a pending
-> compare or capture event, icss_iep_cap_cmp_irq() runs while iep->plat_data
-> is still NULL and dereferences it:
+On Sat, 12 Dec 2026 12:37:47 +0800, Yuanfu Xie wrote:
+> iris_register_video_device() calls video_register_device() before
+> video_set_drvdata().  video_register_device() fully exposes the device
+> before it returns: the char device is added with cdev_add(), the device
+> is registered with device_register() (which emits KOBJ_ADD and creates
+> the /dev/videoN node), and V4L2_FL_REGISTERED is set, so a process with
+> access to the node can open it at that point.  The driver private data,
+> however, is only attached two statements later.
 > 
->     BUG: KASAN: null-ptr-deref in icss_iep_cap_cmp_irq+0x3e/0x100 [icss_iep]
->     Read of size 4 at addr 000000000000003c by task insmod/79
->     Call Trace:
->      <IRQ>
->      icss_iep_cap_cmp_irq+0x3e/0x100 [icss_iep]
->      __handle_irq_event_percpu+0x115/0x430
->      handle_irq_event+0x59/0xc0
->      handle_fasteoi_irq+0x15f/0x3d0
->      common_interrupt+0x79/0x90
->      </IRQ>
->     BUG: kernel NULL pointer dereference, address: 000000000000003c
->     Oops: Oops: 0000 [#1] SMP KASAN NOPTI
+> An open() arriving inside this window reaches iris_open(), which
+> immediately does video_drvdata(filp); the returned pointer is NULL
+> because video_device_alloc() zero-initializes the video_device and
+> nothing else writes driver_data.  iris_open() has no check for this and
+> passes core->dev to pm_runtime_resume_and_get(), dereferencing NULL.
+> Opening the node inside that window gives:
 > 
-> Assign iep->plat_data before requesting the interrupt.
+>  BUG: KASAN: null-ptr-deref in iris_open+0x80/0x780 [qcom_iris]
+>  Read of size 8 at addr 0000000000000000 by task cat/90
 > 
-> Found by static analysis of probe() ordering and validated by injecting
-> the interrupt on a QEMU guest with the unmodified driver.
+>  Call Trace:
+>   <TASK>
+>   kasan_report+0x96/0xd0
+>   ? iris_open+0x80/0x780 [qcom_iris]
+>   iris_open+0x80/0x780 [qcom_iris]
+>   v4l2_open+0x11a/0x250
+>   chrdev_open+0x159/0x370
+>   do_dentry_open+0x253/0x850
+>   vfs_open+0x5a/0x1b0
+>   path_openat+0x96d/0xe40
+>   do_file_open+0x17c/0x2a0
+>   </TASK>
 > 
-> Fixes: f18ad402cd8b ("net: ti: icss-iep: Enable compare events")
+> Move video_set_drvdata() before video_register_device().  The statement
+> only depends on the local vdev and core, both already valid at that
+> point.  If video_register_device() fails, the device is released through
+> err_vdev_release without ever being usable, so the earlier drvdata
+> assignment cannot be observed on that path.
+> 
+> Fixes: 38506cb7e8d2 ("media: iris: add platform driver for iris video device")
 > Cc: stable@vger.kernel.org
 > Signed-off-by: Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>
 > ---
-> Tested on v7.4-rc6 (292ac9b693fa) with KASAN + lockdep on QEMU, with
-> icss_iep built as an out-of-tree module from the tree's unmodified
-> source: with a pending compare event and the interrupt delivered while
-> probe() runs, the unpatched driver crashes with the KASAN report above in
-> 4 of 4 boots; with this change the same interrupt is delivered to the
-> handler and no crash occurs in 2 of 2 runs.  Compile-tested with W=1 and
-> default options on v7.3 (c03c1a14507d) and v7.4-rc6; checkpatch clean.
-> Reproducer available on request.
+> Tested on a 7.3-based x86_64 debug kernel (KASAN + LOCKDEP) with the
+> unmodified driver built out-of-tree.  The race window was widened to
+> 3 seconds by holding probe right after video_register_device() returns
+> (kprobe), and the platform device was created by a helper module since
+> the test kernel has no device tree; the driver code itself is untouched.
+> An open("/dev/video0") inside the widened window hits "BUG: KASAN:
+> null-ptr-deref in iris_open+0x80/0x780 [qcom_iris]" (3/3 runs); with
+> only this patch applied, the same run produces no BUG, Oops or WARNING
+> (1/1 run).  Applied to torvalds/master b83b037f934e and checkpatch.pl
+> --strict is clean; no runtime test was done on master.  A reproducer is
+> available privately on request.
 > 
-> ---
->  drivers/net/ethernet/ti/icssg/icss_iep.c | 8 ++++----
->  1 file changed, 4 insertions(+), 4 deletions(-)
+>  drivers/media/platform/qcom/iris/iris_probe.c | 4 ++--
+>  1 file changed, 2 insertions(+), 2 deletions(-)
 > 
 
 You sent multiple independent patches, to multiple independent
