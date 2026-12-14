@@ -1,113 +1,95 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=205.220.180.131
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=148.163.158.5
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797245167;
-	b=Kaa1DC0Tp2GWTpUQKRwibfPDKPVK8n7x/1xLaouaBQ1nY+lnJRlKSxgrx1UsrYtBNRBD
-	 ZQ3kqECVpohbdpUYXSciNkMORzHKHDYcMZjjXKqC3LeA+tsX2UaloG+qHmFg8p9xdvMEe
-	 T9gEmDk2jvWxhtGO+xPq2lm5tzFqnZb9YJU+/B6XYZRDM7jK/D/Kfp0tlS4VVi71xJV6J
-	 v5A+Suj1v0noeB6v9BKqNGe7540qk6/kt4qccZbVt/TT7XH1JC7i3fHS3Whg/OXvuv1wm
-	 HKTj5lqCjEhcTrBkRS+TRNYLt4eRejd4fEfjpikaa5a8NGS/JHyZraJ2j6U4LIVC0Yg==
+	t=1797245171;
+	b=qiWFQToyiK8236mAzBGr1UjSs4QobDTZGZsuLtDqQz3T5hoyti+8gTwG9qi50Gae2CZa
+	 xl0vol7SGRWS8uX5J8zuCING65Ubw+nw/TdczAJWmCDM86+UBbSrUi3tRUdfBAuUXPCwh
+	 lw601Qj8peQ6vV6vcQmXkjzP+hQqHcfqDV15RUop+z07cjZxXurqfQW+ncpLAAMqnLs9z
+	 7NvFJgg5ZeBAMQcpbThISYC1u3bKBPvYU9P8iokw2VpV/vV7PZzxBYuA1QyC0PC5DCarZ
+	 CF1PB1Tvo/t1bGU7NusNiwY2vs8l+7+mpJl1HDfGE5w12BgOpwL+z3vOEXs5PEId0LQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797245167;
-	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:
-	 DKIM-Signature:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:X-Received:Received:From:Date:
-	 Subject:MIME-Version:Content-Type:Content-Transfer-Encoding:
-	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Proofpoint-Spam-Details-Enc:
-	 X-Proofpoint-Spam-Info:X-Proofpoint-ORIG-GUID:X-Authority-Analysis:
+	a=rsa-sha256; c=relaxed/relaxed; t=1797245171;
+	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:Received:
+	 Received:Received:Received:Received:From:To:Cc:Subject:Date:
+	 Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
+	 Content-Transfer-Encoding:X-TM-AS-GCONF:X-Proofpoint-Reinject:
+	 X-Proofpoint-ORIG-GUID:X-Authority-Analysis:
+	 X-Proofpoint-Spam-Details-Enc:X-Proofpoint-Spam-Info:
 	 X-Proofpoint-GUID:X-Proofpoint-Virus-Version:
 	 X-Proofpoint-Spam-Details;
-	bh=wc2h96TyIfkd1W4LBtTXgqFo613V0S0wYut3G+LQfUo=;
-	b=f35zRZVzvDz8pB85p4SYT1TvxL7Kxh6VB9ST3E9/sdx+8kgfN9CPWwWw0TDKxE4BaMvK
-	 DuyIHwGeX4KV5u+i7eec4JFermoSr0JtsVTdp2MxUjyZpwH2qhUfRShTs8W2VVa17QZv0
-	 mDO5hhN/bSbJVMUHt4I6QtQMpDBkEm2Qrc/p3jquhkeh4IOtHGK1+K6GQDbXY3NK9oNND
-	 UnFk7o+omQvWMkVJPPYrHxZuQtBt5UaZPOeFBz4vqC6M3bp6VBR6Zxrd2yguVUFivlEHC
-	 hX1QkslXkd0kD45/UTKgyBoj7CYGTL9AIb8RrZG5CBtcwJsiJ06r36IemnSo61pQFTQ==
+	bh=Hd2rJY4RdF/odjnxk3zV9Y62JOQpfY7bUaHk0cWElI0=;
+	b=v0MIy+a2tlUBt/ZZEqFD0ijSiyJW7jUuM0E9I38og93lYuIAX0MFXkP5jdbQnJi15EIi
+	 fFDbTdRiABihJB8HUkv15kp4SD6LTSkkH9HlBKhqIlOS3OjMrchOBvUKox1MTJh29/3N1
+	 wUZx9Q3C0dfZX0iv+9GSchmXgXuGnB3gfZGonpeiWlqNCd9Hl/ZZkNE48S6EtBFQwYl7n
+	 ikl1RjF6jIXDFPaBgx5KNKmsiB/M9ikg/gYpO6hH2wLf3/okY0T7e/QvbwEGJ3cTb5WzJ
+	 xpDHXGDxeuXJPXKdJM2N4YGNxi5x6w1U26qQTJbW5qpvqSzD8byGD54wjSojIKmZTqQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=oss.qualcomm.com;
-	spf=pass smtp.mailfrom=oss.qualcomm.com;
-	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=e0g7uozt;
-	dkim=pass header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=R6TBwKLU;
-	arc=none smtp.remote-ip=205.220.180.131
-Received: from mx0b-0031df01.pphosted.com (mx0b-0031df01.pphosted.com [205.220.180.131])
+	dmarc=pass header.from=linux.ibm.com;
+	spf=pass smtp.mailfrom=linux.ibm.com;
+	dkim=pass header.d=ibm.com header.i=@ibm.com header.a=rsa-sha256 header.s=pp1 header.b=OA1PkysD;
+	arc=none smtp.remote-ip=148.163.158.5
+Received: from mx0b-001b2d01.pphosted.com (mx0b-001b2d01.pphosted.com [148.163.158.5])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6DD98606A33C
-	for <linux-kernel@vger.kernel.org>; Mon, 14 Dec 2026 10:46:07 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6DD98606A33C
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.qualcomm.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oss.qualcomm.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9D3A2606A336
+	for <linux-kernel@vger.kernel.org>; Mon, 14 Dec 2026 10:46:10 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9D3A2606A336
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.ibm.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.ibm.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=e0g7uozt;
-	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=R6TBwKLU
-Received: from pps.filterd (m0279871.ppops.net [127.0.0.1])
-	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BEAhCXH2706996
-	for <linux-kernel@vger.kernel.org>; Mon, 14 Dec 2026 10:46:06 GMT
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
-	cc:content-transfer-encoding:content-type:date:from:in-reply-to
-	:message-id:mime-version:references:subject:to; s=qcppdkim1; bh=
-	wc2h96TyIfkd1W4LBtTXgqFo613V0S0wYut3G+LQfUo=; b=e0g7uoztLRL3N+zU
-	i5ZJPWgmlQENdcwRsRJxHVDiWOy8DYIorEr57v2WCya+GusR2YbEpBau/XBysDvA
-	kJkU0dPeA782E4wFFQ+r0U/sF2MiKlPIXEkUWEW73Ry03aqfIe+RNh4MMmO1fANX
-	N1+cqJUuBvjX2CAcT63P/lirMmynynKvc12U+baQEj8/KpWuyGAn/CZ+WSktBc1p
-	4DR6vWQ36N0CBQizbxim7mdDIGhyDRCOzRErfPXoOZwpekf1Tn26aT7mLaC7hrQN
-	gSpd968bRHoRmL4nWbNH3Kn7ZhvBvZ0XtEeeODpA4bSHSCEpKFlZVs/ZhhN5gmkO
-	b6GzQQ==
-Received: from mail-pg1-f198.google.com (mail-pg1-f198.google.com [209.85.215.198])
-	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jja1gs57p-1
-	(version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
-	for <linux-kernel@vger.kernel.org>; Mon, 14 Dec 2026 10:46:06 +0000 (GMT)
-Received: by mail-pg1-f198.google.com with SMTP id 41be03b00d2f7-ce1655b89d2so1781245a12.0
-        for <linux-kernel@vger.kernel.org>; Mon, 14 Dec 2026 02:46:06 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=oss.qualcomm.com; s=google; t=1797245165; x=1797849965; darn=vger.kernel.org;
-        h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
-         :content-type:mime-version:subject:date:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=wc2h96TyIfkd1W4LBtTXgqFo613V0S0wYut3G+LQfUo=;
-        b=R6TBwKLUEFv0qrbeOFM/AudxnmDw+zrRCPGTfVyPMlJ8Ic8+1glAKDwZQnIrRPnsfo
-         hknGuX4NJc0xbRTissFQj4cor24qHlFPsMzVeVdLKMa588nSQCV3sKPARSV5PjgCblmP
-         Mm4zmvdHC6ojsGYNcRULs16vbeGs1NfTxnmZMSdj3WKOpTxp8z9JIKYm1OawF9EjDDK4
-         JJuIUGB+PpiYEGMlv/5nEvsx722iBArrS/W8+4e40EWAppjrOsVowqwgs7syHe5ryXNY
-         hAc8iw3/aROxTquFg4bCkLPOn+ptbIjOcwiLlLtfm4DbR6vMwVp3+dqCVd4O17hNsQTh
-         j+iQ==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797245165; x=1797849965;
-        h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
-         :content-type:mime-version:subject:date:from:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=wc2h96TyIfkd1W4LBtTXgqFo613V0S0wYut3G+LQfUo=;
-        b=cxO+v9zHpV6qpDeZi73IQYCNmEt0Wc9bG/gm9OzTqJrRcynclJjPDgjCkqv2G4GygV
-         n+pDYwrHJwYfqDkJ9mk6EH1R+yMcQ6nOhIA0CIu5FAxKuYbSX/BOCl49XasRVGwq6wJ0
-         w4wDgdFKrjcJLKupBwGHilSi2WNnWxAFnT23Y+rhwrcf7e2lBO2FtForlmoLtzH1FpsV
-         9qX/3JXcomayzYYSym8tpFN1ifFlPCtQRhRu3W+SmKEZeQnvnBhnjLWmJZOC1QmdK7XC
-         4IQUZQ2SGE99qxsxSfi+/Grxjz4ZsKzadGd37RwWCmz9COZ7OlSqtPgPsIKoDoLk8c/r
-         M5kg==
-X-Forwarded-Encrypted: i=1; AL+hErFvFaN4MGyue6QcYopDnUIElTTtLurrcWUNxgxuL5XTZGvomW3RtIpod9lNiUUlENgWMe0W69aEzk50v6Y=@vger.kernel.org
-X-Gm-Message-State: APuU4Z+rQOMhGP53QwNHXvfkCUphFHjFt0FUDH++DHZkYCYbOkv/m73u
-	/8XnGEFmeQfNFzYXVRbqyV/3QJQOtkCQaHJa9sMyhVM/ijvU/9cIiuyYTL3wYb5Z9+llmbYD0de
-	aRkoJFt29hKbK0qNVs+1PkFQPuZq0Rfry5myjAAeqYC5JYIxY0lu0OV71XSNGI7BCfLA=
-X-Gm-Gg: AZFdTZfa5BrC/luzaOMEXWJhBfNPzUXzTEKXCzSTF1CAw19gdVYUwEXO8n9za8hpVOF
-	gMKLxFH301rmfhATnrcbGOvpMqtsNgOI3CHT8NJVCBRzXUy3L3wVinFK/yNBl86GSmuH8nGW16u
-	TqEjiZvnO0Yu7MZ5ruJ2jNecb4j+lvnlYBXDFBZc4R+usvPwxjoPYufYO39uDRcot/SiR7KVo+t
-	OW9dttVHrBIW/va4rsA3xDitFbDpoPtgXlenRSdVc6HYDzV1hqA5gzIJYWYawZfOaRK7vbVX4cJ
-	dZcuFlE9C7CvFu5mW7AjujfZMObo6JT7Mq326JQ6KCgxu+oWq0z5X5/BtWmtfzeXCH9s6yejzE0
-	rIM2zWtCgK6zbWWyCmynhc2FEvbK8dejNNng3mJ0a4L5EDX9UkDCoY43Eij6xt5+JhfWlnF+9Pk
-	7YSpY61HpGfZJjipFRAE3JENHBOPgYcsa+ggv8OI2OaLG2S40OkQ==
-X-Received: by 2002:a05:6a20:10f5:b0:424:e38e:b872 with SMTP id adf61e73a8af0-424e38ebc99mr2341051637.12.1797245165134;
-        Mon, 14 Dec 2026 02:46:05 -0800 (PST)
-X-Received: by 2002:a05:6a20:10f5:b0:424:e38e:b872 with SMTP id adf61e73a8af0-424e38ebc99mr2341021637.12.1797245164602;
-        Mon, 14 Dec 2026 02:46:04 -0800 (PST)
-Received: from jiegan-gv.ap.qualcomm.com (tpe-colo-wan-fw-bordernet.qualcomm.com. [103.229.16.4])
-        by smtp.gmail.com with ESMTPSA id 41be03b00d2f7-ce1bbbcd84fsm3237735a12.7.2026.12.14.02.45.59
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Mon, 14 Dec 2026 02:46:04 -0800 (PST)
-From: Jie Gan <jie.gan@oss.qualcomm.com>
-Date: Mon, 14 Dec 2026 18:45:29 +0800
-Subject: [PATCH v25 3/8] coresight: tmc: add a function to switch the ETR
- to a free etr_buf
+	dkim=pass (2048-bit key) header.d=ibm.com header.i=@ibm.com header.a=rsa-sha256 header.s=pp1 header.b=OA1PkysD
+Received: from pps.filterd (m0360072.ppops.net [127.0.0.1])
+	by mx0a-001b2d01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BE7Uq70905419;
+	Mon, 14 Dec 2026 10:45:42 GMT
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=ibm.com; h=cc
+	:content-transfer-encoding:date:from:in-reply-to:message-id
+	:mime-version:references:subject:to; s=pp1; bh=Hd2rJY4RdF/odjnxk
+	3zV9Y62JOQpfY7bUaHk0cWElI0=; b=OA1PkysDsJ/0uj+h5TQPKkWFr7D5RGAqy
+	For6t6FaOCI1/L5gppunsNMiosqldLM1DkIS5uGGsQ4NwMCr6VzheMwxGpa57wN0
+	lreATBJjOsYoZ6oV1kldII5D0pWtS/32SQ7qHyFVakGb92kdcz11Kjce/CeKGnmQ
+	Ka4oR7kiiS1Rs4W8u8NVvaWUxSsNZtnZjm/4OFa3sefIBRVKMAiPNCwc+J/HJO0R
+	MiWmWwNOMo3F9GyxCT+1cvUWtFS0uyAqbdCVeOkWuGHUk5QIW2hkDZ3PwSvumKpn
+	lEES+yeAxXK+UNr7UrgZgL2/24Aa77jYLzOFXBMQgXA23HUI/pLrg==
+Received: from ppma21.wdc07v.mail.ibm.com (5b.69.3da9.ip4.static.sl-reverse.com [169.61.105.91])
+	by mx0a-001b2d01.pphosted.com (PPS) with ESMTPS id 4jgyjb8c3g-1
+	(version=TLSv1.3 cipher=TLS_AES_256_GCM_SHA384 bits=256 verify=NOT);
+	Mon, 14 Dec 2026 10:45:41 +0000 (GMT)
+Received: from pps.filterd (ppma21.wdc07v.mail.ibm.com [127.0.0.1])
+	by ppma21.wdc07v.mail.ibm.com (8.18.1.11/8.18.1.11) with ESMTP id 6BE7YHKG2009344;
+	Mon, 14 Dec 2026 10:45:41 GMT
+Received: from smtprelay04.wdc07v.mail.ibm.com ([172.16.1.71])
+	by ppma21.wdc07v.mail.ibm.com (PPS) with ESMTPS id 4jhhkjmjf1-1
+	(version=TLSv1.2 cipher=ECDHE-RSA-AES256-GCM-SHA384 bits=256 verify=NOT);
+	Mon, 14 Dec 2026 10:45:41 +0000 (GMT)
+Received: from smtpav01.wdc07v.mail.ibm.com (smtpav01.wdc07v.mail.ibm.com [10.39.53.228])
+	by smtprelay04.wdc07v.mail.ibm.com (8.14.9/8.14.9/NCO v10.0) with ESMTP id 6BEAjdgT38208108
+	(version=TLSv1/SSLv3 cipher=DHE-RSA-AES256-GCM-SHA384 bits=256 verify=OK);
+	Mon, 14 Dec 2026 10:45:39 GMT
+Received: from smtpav01.wdc07v.mail.ibm.com (unknown [127.0.0.1])
+	by IMSVA (Postfix) with ESMTP id A788A58067;
+	Mon, 14 Dec 2026 10:45:39 +0000 (GMT)
+Received: from smtpav01.wdc07v.mail.ibm.com (unknown [127.0.0.1])
+	by IMSVA (Postfix) with ESMTP id EC15258068;
+	Mon, 14 Dec 2026 10:45:28 +0000 (GMT)
+Received: from li-7bb28a4c-2dab-11b2-a85c-887b5c60d769.ibm.com.com (unknown [9.39.28.127])
+	by smtpav01.wdc07v.mail.ibm.com (Postfix) with ESMTP;
+	Mon, 14 Dec 2026 10:45:28 +0000 (GMT)
+From: Shrikanth Hegde <sshegde@linux.ibm.com>
+To: maddy@linux.ibm.com, linuxppc-dev@lists.ozlabs.org,
+        linux-kernel@vger.kernel.org, gregkh@linuxfoundation.org,
+        rafael@kernel.org, dakr@kernel.org, johan@kernel.org,
+        driver-core@lists.linux.dev, mingo@kernel.org, peterz@infradead.org,
+        tglx@kernel.org, sudeep.holla@kernel.org
+Cc: sshegde@linux.ibm.com, christophe.leroy@csgroup.eu, kprateek.nayak@amd.com,
+        srikar@linux.ibm.com, tim.c.chen@linux.intel.com, yu.c.chen@intel.com,
+        ritesh.list@gmail.com, jhladky@redhat.com, blum@kernel.org,
+        mattst88@gmail.com, venkat88@linux.ibm.com, samir@linux.ibm.com
+Subject: [PATCH v4 8/9] powerpc/cacheinfo: Move to generic cacheinfo
+Date: Mon, 14 Dec 2026 16:13:52 +0530
+Message-ID: <20261214104354.200832-9-sshegde@linux.ibm.com>
+X-Mailer: git-send-email 2.54.0
+In-Reply-To: <20261214104354.200832-1-sshegde@linux.ibm.com>
+References: <20261214104354.200832-1-sshegde@linux.ibm.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -117,191 +99,1270 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-Message-Id: <20261214-enable-byte-cntr-for-ctcu-v25-3-3b2a3b132149@oss.qualcomm.com>
-References: <20261214-enable-byte-cntr-for-ctcu-v25-0-3b2a3b132149@oss.qualcomm.com>
-In-Reply-To: <20261214-enable-byte-cntr-for-ctcu-v25-0-3b2a3b132149@oss.qualcomm.com>
-To: Suzuki K Poulose <suzuki.poulose@arm.com>, Mike Leach <mike.leach@arm.com>,
-        James Clark <james.clark@linaro.org>, Leo Yan <leo.yan@arm.com>,
-        Alexander Shishkin <alexander.shishkin@linux.intel.com>,
-        Rob Herring <robh@kernel.org>,
-        Krzysztof Kozlowski <krzk+dt@kernel.org>,
-        Conor Dooley <conor+dt@kernel.org>,
-        Tingwei Zhang <tingwei.zhang@oss.qualcomm.com>,
-        Jie Gan <jie.gan@oss.qualcomm.com>,
-        Bjorn Andersson <andersson@kernel.org>,
-        Konrad Dybcio <konradybcio@kernel.org>,
-        Mao Jinlong <jinlong.mao@oss.qualcomm.com>,
-        Abel Vesa <abelvesa@kernel.org>,
-        Yuanfang Zhang <yuanfang.zhang@oss.qualcomm.com>
-Cc: coresight@lists.linaro.org, linux-arm-kernel@lists.infradead.org,
-        linux-kernel@vger.kernel.org, linux-arm-msm@vger.kernel.org,
-        devicetree@vger.kernel.org, linux-stm32@st-md-mailman.stormreply.com
-X-Mailer: b4 0.14.0
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1797245140; l=4932;
- i=jie.gan@oss.qualcomm.com; s=20250909; h=from:subject:message-id;
- bh=Yge28cDKPCPFpH8kU1rZDRIi/+dHGzJj9r+15dZ1FZc=;
- b=07djllTGCYSqEUc7C6JhyL4JtCoGYX81UH2hFwQgtVj4BGI3vOKunqMZYAGQmErP+dsntd/L2
- 8VBaKFCFLpNCeSasHt0X0g6AfImVEIwJbjNJ0Gtwvov9pH5jYUB0QuJ
-X-Developer-Key: i=jie.gan@oss.qualcomm.com; a=ed25519;
- pk=3LxxUZRPCNkvPDlWOvXfJNqNO4SfGdy3eghMb8puHuk=
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjE0MDA0MiBTYWx0ZWRfX8r7qWYgmfTe3
- l2VcwGynQnNXKWptqR1X3fZquc55jFbXLFIh0cKcVkfcZ748Za4WmHeRMSPFyFZE0ImAMfl0JoO
- ZIQ937t+bVpHPGKQkqOnWMNnFM+wNbRwtEGq/PaIEDunpYjTNqWbKZPj8YwuTU0ZpVyXKgK5PAW
- nYDLsXX3ZA81SxNquCQ98rCmL20gmPuwAMjoST/GNlisqJcm7gfeNwHYcR1WNw4cOzU8zHI0ZkZ
- 55S3Q1mYu4QuTaMIlrr41UdIcGyE55LeieFy/2Sooet4W4+vUjnrtFRr8p/WgLdAjt/kQ9pfvr7
- 8oq4YGqfd6y/Cf5cOOz0FFukcr9nF9uZvHLLvYo2VBI/CLGCrz7cx6knXn7FX5mzikwq9tq/Jbt
- yFSKP4a9ILMY0+nORFHVOPaXd+yOird2Q4NYe2bZtOhyn095RELE+Pc25Uadvzmv+HqCey88Fg0
- yotM6abNSs4JKh2cGtA==
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjE0MDA0MiBTYWx0ZWRfXzFQwvyN1nBPj
- GNfxZyPaqZGlwQVXqefrcQvBVmfgMLK6skmkydvu+NndfzO0eMWVpAjp1kLaaM7cfwb7m7fQYHu
- 7dA0GBlOvEMjd27wNjHhmEwHK00UoCk=
-X-Proofpoint-ORIG-GUID: HEUrjCLT7PE1Lr68kEc2DSjNnqv_eSIY
-X-Authority-Analysis: v=2.4 cv=Z4h5j3RA c=1 sm=1 tr=0 ts=6b1fc8ee cx=c_pps
- a=Qgeoaf8Lrialg5Z894R3/Q==:117 a=nuhDOHQX5FNHPW3J6Bj6AA==:17
- a=XrOnqjNa2oMXnLqE:21 a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10 a=s4-Qcg_JpJYA:10
- a=VkNPw1HP01LnGYTKEx00:22 a=u7WPNUs3qKkmUXheDGA7:22 a=3WHJM1ZQz_JShphwDgj5:22
- a=EUspDBNiAAAA:8 a=z-iXM9TJyjA7tvrExkUA:9 a=QEXdDO2ut3YA:10
- a=x9snwWr2DeNwDh03kgHS:22
-X-Proofpoint-GUID: HEUrjCLT7PE1Lr68kEc2DSjNnqv_eSIY
+Content-Transfer-Encoding: 8bit
+X-TM-AS-GCONF: 00
+X-Proofpoint-Reinject: loops=2 maxloops=12
+X-Proofpoint-ORIG-GUID: 0Fr403KnpHy8hIvDNaDbitsU4BbJknK7
+X-Authority-Analysis: v=2.4 cv=aJZlOr9m c=1 sm=1 tr=0 ts=6b1fc8d6 cx=c_pps
+ a=GFwsV6G8L6GxiO2Y/PsHdQ==:117 a=GFwsV6G8L6GxiO2Y/PsHdQ==:17
+ a=pUM-KoujPXoA:10 a=VkNPw1HP01LnGYTKEx00:22 a=RnoormkPH1_aCDwRdu11:22
+ a=RzCfie-kr_QcCd8fBx8p:22 a=VnNF1IyMAAAA:8 a=GbHrzYhiSvYNpYCFDwkA:9
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjE0MDA0MSBTYWx0ZWRfX1UPd1gjeEzFb
+ 17I9usvS2047Bhk1n8+ySEsjLee5DWLiCp0hKn8wwpYOBunGHXPjE7lbZrD+DbOfkoMrGiZOGmM
+ sCs1VRJz4UfSxY8uSmIrrl5bjolrBKairwq3djJ+VVJz/ns2ac0xGHnWNEqTQypjoPyq6JLShFy
+ 0s7w1dPFSWDO1xUt0RsEEeGvHGpjU7Ov/Qzvx7dE4vLpyE8JeHNC6ch2z9MK+QfiQBbt0q2ktL4
+ elR6ephX4zudT3dUHs6dd4YvGWKkweZvpSSs8LFF94B53J1s6rDUmUngpJJx9ZoYzA5qQvs/H5g
+ YjVghASaRt7T0L9b23acMFK64kbjghC+eO+8Zs8nPhKc2/S//1vMm/MSmc3jmzkLy6DVud+yhyr
+ 7LcHTHLi3Z+JP7YEl01L48iCDw4t/9Si9YJV31/IUtVa/5cndXCS5tN3zFkBFJhsYBlzkdmQDnj
+ SAIcdWrZ9PY6qTtM3iQ==
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjE0MDA0MSBTYWx0ZWRfX0muPq0i3n+Xq
+ G97Q65QMRQAleoBQ1O2swCF1hW2hsR41mhxN+v9kVA8fufWK7FA2AG+TTZoODgO7WzSWLdBjZ8n
+ of8h3u5DzSLiuWgFrbbNnduJJG1YUB8=
+X-Proofpoint-GUID: KL3Vm9ulgJlMNoS-mWaZjM7laZG8SQwG
 X-Proofpoint-Virus-Version: vendor=baseguard
  engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
  definitions=2026-12-14_02,2026-12-12_02,2025-10-01_01
 X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
- adultscore=0 malwarescore=0 spamscore=0 impostorscore=0 phishscore=0
- priorityscore=1501 lowpriorityscore=0 suspectscore=0 clxscore=1015
- bulkscore=0 classifier=typeunknown authscore=0 authtc= authcc= route=outbound
- adjust=0 reason=mlx scancount=1 engine=8.22.0-2612040000
- definitions=main-2612140042
+ suspectscore=0 clxscore=1015 lowpriorityscore=0 adultscore=0 phishscore=0
+ priorityscore=1501 malwarescore=0 spamscore=0 impostorscore=0 bulkscore=0
+ classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
+ reason=mlx scancount=1 engine=8.22.0-2612040000 definitions=main-2612140041
 
-Add tmc_etr_switch_buf_node() to switch the ETR to a free etr_buf of the
-etr_buf_list without disabling the sink. It returns the node of the
-switched out etr_buf, so its synced data can be read while the ETR keeps
-tracing into the new one.
+PowerPC maintains an architecture-specific implementation of the CPU cache
+sysfs interface. Replace it with the generic cacheinfo infrastructure.
 
-Stopping the ETR, swapping the etr_buf and restarting the ETR have to be
-done in one critical section. Otherwise tmc_disable_etr_sink() can run
-in between and leave drvdata->etr_buf out of sync with the hardware.
-Provide the sequence as a TMC helper, so callers don't need to know
-about the locking of the ETR state.
+On Power11, one firmware CPU node can describe eight threads and refer to
+one L2 and L3 cache-node chain. The ibm,thread-groups property divides
+those threads into two cache-sharing groups, for example:
 
-Signed-off-by: Jie Gan <jie.gan@oss.qualcomm.com>
+  0,2,4,6
+  1,3,5,7
+
+The firmware cache node alone cannot distinguish these hardware cache
+instances. Implement cacheinfo_get_arch_id() using the PowerPC thread-group
+masks and use the first CPU in each mask as the cache ID.
+
+Initialize generic cache leaves by walking the firmware cache chain.
+Nodes with (cache-unified | cache-size) produce one unified leaf.
+Other nodes produce separate data and instruction leaves.
+Generic cacheinfo then populates size, line size, number of sets,
+associativity, firmware token and shared CPU map.
+
+Generic cacheinfo normally retains leaves across ordinary CPU offline and
+online operations. Preserve that behavior for normal hotplug.
+PowerPC DLPAR can detach and replace firmware nodes referenced by
+retained leaves, so invalidate the leaves after CPUHP teardown and
+before node detachment.
+
+During pSeries mobility, take the cpu_read_lock across full cacheinfo
+teardown and cacheinfo rebuild to reflect new firmware nodes.
+
+The existing PowerPC cache sysfs attributes retain their values.
+Generic cacheinfo additionally exposes the cache id and uevent.
+On PowerNV it also adds ways_of_associativity=0 at few index where
+value isn't available. That is a acceptable behaviour.
+
+Worthwhile to note:
+
+- CPU Online will fail if cacheinfo api's fail. Earlier powerpc
+implementation used to ignore the error. It is probably the better
+behaviour.
+
+Assisted-by: LLM
+Signed-off-by: Shrikanth Hegde <sshegde@linux.ibm.com>
 ---
- drivers/hwtracing/coresight/coresight-tmc-etr.c | 71 +++++++++++++++++++++++++
- drivers/hwtracing/coresight/coresight-tmc.h     |  4 ++
- 2 files changed, 75 insertions(+)
+ arch/powerpc/kernel/cacheinfo.c              | 993 ++-----------------
+ arch/powerpc/kernel/cacheinfo.h              |  13 -
+ arch/powerpc/kernel/sysfs.c                  |   3 -
+ arch/powerpc/platforms/pseries/hotplug-cpu.c |   6 +
+ arch/powerpc/platforms/pseries/mobility.c    |  10 +-
+ 5 files changed, 108 insertions(+), 917 deletions(-)
+ delete mode 100644 arch/powerpc/kernel/cacheinfo.h
 
-diff --git a/drivers/hwtracing/coresight/coresight-tmc-etr.c b/drivers/hwtracing/coresight/coresight-tmc-etr.c
-index 03eead4176d2..774f02898545 100644
---- a/drivers/hwtracing/coresight/coresight-tmc-etr.c
-+++ b/drivers/hwtracing/coresight/coresight-tmc-etr.c
-@@ -1224,6 +1224,77 @@ static void __tmc_etr_disable_hw(struct tmc_drvdata *drvdata)
+diff --git a/arch/powerpc/kernel/cacheinfo.c b/arch/powerpc/kernel/cacheinfo.c
+index cb0933061006..27ad0e47e8cf 100644
+--- a/arch/powerpc/kernel/cacheinfo.c
++++ b/arch/powerpc/kernel/cacheinfo.c
+@@ -1,955 +1,156 @@
+ // SPDX-License-Identifier: GPL-2.0-only
+ /*
+- * Processor cache information made available to userspace via sysfs;
+- * intended to be compatible with x86 intel_cacheinfo implementation.
++ * PowerPC cacheinfo support using generic cacheinfo
++ *
++ * Copyright 2008,2026 IBM Corporation
+  *
+- * Copyright 2008 IBM Corporation
+  * Author: Nathan Lynch
++ * Author: Shrikanth Hegde
+  */
  
+-#define pr_fmt(fmt) "cacheinfo: " fmt
+-
+-#include <linux/cpu.h>
++#include <linux/cacheinfo.h>
+ #include <linux/cpumask.h>
+-#include <linux/kernel.h>
+-#include <linux/kobject.h>
+-#include <linux/list.h>
+-#include <linux/notifier.h>
++#include <linux/errno.h>
+ #include <linux/of.h>
+ #include <linux/percpu.h>
+-#include <linux/slab.h>
+-#include <linux/sysfs.h>
++
+ #include <asm/cputhreads.h>
+ #include <asm/smp.h>
+ 
+-#include "cacheinfo.h"
+-
+-/* per-cpu object for tracking:
+- * - a "cache" kobject for the top-level directory
+- * - a list of "index" objects representing the cpu's local cache hierarchy
+- */
+-struct cache_dir {
+-	struct kobject *kobj; /* bare (not embedded) kobject for cache
+-			       * directory */
+-	struct cache_index_dir *index; /* list of index objects */
+-};
+-
+-/* "index" object: each cpu's cache directory has an index
+- * subdirectory corresponding to a cache object associated with the
+- * cpu.  This object's lifetime is managed via the embedded kobject.
+- */
+-struct cache_index_dir {
+-	struct kobject kobj;
+-	struct cache_index_dir *next; /* next index in parent directory */
+-	struct cache *cache;
+-};
+-
+-/* Template for determining which OF properties to query for a given
+- * cache type */
+-struct cache_type_info {
+-	const char *name;
+-	const char *size_prop;
+-
+-	/* Allow for both [di]-cache-line-size and
+-	 * [di]-cache-block-size properties.  According to the PowerPC
+-	 * Processor binding, -line-size should be provided if it
+-	 * differs from the cache block size (that which is operated
+-	 * on by cache instructions), so we look for -line-size first.
+-	 * See cache_get_line_size(). */
+-
+-	const char *line_size_props[2];
+-	const char *nr_sets_prop;
+-};
+-
+-/* These are used to index the cache_type_info array. */
+-#define CACHE_TYPE_UNIFIED     0 /* cache-size, cache-block-size, etc. */
+-#define CACHE_TYPE_UNIFIED_D   1 /* d-cache-size, d-cache-block-size, etc */
+-#define CACHE_TYPE_INSTRUCTION 2
+-#define CACHE_TYPE_DATA        3
+-
+-static const struct cache_type_info cache_type_info[] = {
+-	{
+-		/* Embedded systems that use cache-size, cache-block-size,
+-		 * etc. for the Unified (typically L2) cache. */
+-		.name            = "Unified",
+-		.size_prop       = "cache-size",
+-		.line_size_props = { "cache-line-size",
+-				     "cache-block-size", },
+-		.nr_sets_prop    = "cache-sets",
+-	},
+-	{
+-		/* PowerPC Processor binding says the [di]-cache-*
+-		 * must be equal on unified caches, so just use
+-		 * d-cache properties. */
+-		.name            = "Unified",
+-		.size_prop       = "d-cache-size",
+-		.line_size_props = { "d-cache-line-size",
+-				     "d-cache-block-size", },
+-		.nr_sets_prop    = "d-cache-sets",
+-	},
+-	{
+-		.name            = "Instruction",
+-		.size_prop       = "i-cache-size",
+-		.line_size_props = { "i-cache-line-size",
+-				     "i-cache-block-size", },
+-		.nr_sets_prop    = "i-cache-sets",
+-	},
+-	{
+-		.name            = "Data",
+-		.size_prop       = "d-cache-size",
+-		.line_size_props = { "d-cache-line-size",
+-				     "d-cache-block-size", },
+-		.nr_sets_prop    = "d-cache-sets",
+-	},
+-};
+-
+-/* Cache object: each instance of this corresponds to a distinct cache
+- * in the system.  There are separate objects for Harvard caches: one
+- * each for instruction and data, and each refers to the same OF node.
+- * The refcount of the OF node is elevated for the lifetime of the
+- * cache object.  A cache object is released when its shared_cpu_map
+- * is cleared (see cache_cpu_clear).
+- *
+- * A cache object is on two lists: an unsorted global list
+- * (cache_list) of cache objects; and a singly-linked list
+- * representing the local cache hierarchy, which is ordered by level
+- * (e.g. L1d -> L1i -> L2 -> L3).
+- */
+-struct cache {
+-	struct device_node *ofnode;    /* OF node for this cache, may be cpu */
+-	struct cpumask shared_cpu_map; /* online CPUs using this cache */
+-	int type;                      /* split cache disambiguation */
+-	int level;                     /* level not explicit in device tree */
+-	int group_id;                  /* id of the group of threads that share this cache */
+-	struct list_head list;         /* global list of cache objects */
+-	struct cache *next_local;      /* next cache of >= level */
+-};
+-
+-static DEFINE_PER_CPU(struct cache_dir *, cache_dir_pcpu);
+-
+-/* traversal/modification of this list occurs only at cpu hotplug time;
+- * access is serialized by cpu hotplug locking
++/*
++ * A firmware CPU node can represent multiple hardware cache groups.
++ * Use the first logical CPU in the corresponding thread-group mask as
++ * the identifier of that cache instance.
+  */
+-static LIST_HEAD(cache_list);
+-
+-static struct cache_index_dir *kobj_to_cache_index_dir(struct kobject *k)
+-{
+-	return container_of(k, struct cache_index_dir, kobj);
+-}
+-
+-static const char *cache_type_string(const struct cache *cache)
+-{
+-	return cache_type_info[cache->type].name;
+-}
+-
+-static void cache_init(struct cache *cache, int type, int level,
+-		       struct device_node *ofnode, int group_id)
+-{
+-	cache->type = type;
+-	cache->level = level;
+-	cache->ofnode = of_node_get(ofnode);
+-	cache->group_id = group_id;
+-	INIT_LIST_HEAD(&cache->list);
+-	list_add(&cache->list, &cache_list);
+-}
+-
+-static struct cache *new_cache(int type, int level,
+-			       struct device_node *ofnode, int group_id)
+-{
+-	struct cache *cache;
+-
+-	cache = kzalloc_obj(*cache);
+-	if (cache)
+-		cache_init(cache, type, level, ofnode, group_id);
+-
+-	return cache;
+-}
+-
+-static void release_cache_debugcheck(struct cache *cache)
+-{
+-	struct cache *iter;
+-
+-	list_for_each_entry(iter, &cache_list, list)
+-		WARN_ONCE(iter->next_local == cache,
+-			  "cache for %pOFP(%s) refers to cache for %pOFP(%s)\n",
+-			  iter->ofnode,
+-			  cache_type_string(iter),
+-			  cache->ofnode,
+-			  cache_type_string(cache));
+-}
+-
+-static void release_cache(struct cache *cache)
+-{
+-	if (!cache)
+-		return;
+-
+-	pr_debug("freeing L%d %s cache for %pOFP\n", cache->level,
+-		 cache_type_string(cache), cache->ofnode);
+-
+-	release_cache_debugcheck(cache);
+-	list_del(&cache->list);
+-	of_node_put(cache->ofnode);
+-	kfree(cache);
+-}
+-
+-static void cache_cpu_set(struct cache *cache, int cpu)
+-{
+-	struct cache *next = cache;
+-
+-	while (next) {
+-		WARN_ONCE(cpumask_test_cpu(cpu, &next->shared_cpu_map),
+-			  "CPU %i already accounted in %pOFP(%s)\n",
+-			  cpu, next->ofnode,
+-			  cache_type_string(next));
+-		cpumask_set_cpu(cpu, &next->shared_cpu_map);
+-		next = next->next_local;
+-	}
+-}
+-
+-static int cache_size(const struct cache *cache, unsigned int *ret)
+-{
+-	const char *propname;
+-	const __be32 *cache_size;
+-
+-	propname = cache_type_info[cache->type].size_prop;
+-
+-	cache_size = of_get_property(cache->ofnode, propname, NULL);
+-	if (!cache_size)
+-		return -ENODEV;
+-
+-	*ret = of_read_number(cache_size, 1);
+-	return 0;
+-}
+-
+-static int cache_size_kb(const struct cache *cache, unsigned int *ret)
+-{
+-	unsigned int size;
+-
+-	if (cache_size(cache, &size))
+-		return -ENODEV;
+-
+-	*ret = size / 1024;
+-	return 0;
+-}
+-
+-/* not cache_line_size() because that's a macro in include/linux/cache.h */
+-static int cache_get_line_size(const struct cache *cache, unsigned int *ret)
+-{
+-	const __be32 *line_size;
+-	int i, lim;
+-
+-	lim = ARRAY_SIZE(cache_type_info[cache->type].line_size_props);
+-
+-	for (i = 0; i < lim; i++) {
+-		const char *propname;
+-
+-		propname = cache_type_info[cache->type].line_size_props[i];
+-		line_size = of_get_property(cache->ofnode, propname, NULL);
+-		if (line_size)
+-			break;
+-	}
+-
+-	if (!line_size)
+-		return -ENODEV;
+-
+-	*ret = of_read_number(line_size, 1);
+-	return 0;
+-}
+-
+-static int cache_nr_sets(const struct cache *cache, unsigned int *ret)
+-{
+-	const char *propname;
+-	const __be32 *nr_sets;
+-
+-	propname = cache_type_info[cache->type].nr_sets_prop;
+-
+-	nr_sets = of_get_property(cache->ofnode, propname, NULL);
+-	if (!nr_sets)
+-		return -ENODEV;
+-
+-	*ret = of_read_number(nr_sets, 1);
+-	return 0;
+-}
+-
+-static int cache_associativity(const struct cache *cache, unsigned int *ret)
++int cacheinfo_get_arch_id(unsigned int cpu, unsigned int level,
++			  unsigned int *id)
+ {
+-	unsigned int line_size;
+-	unsigned int nr_sets;
+-	unsigned int size;
++	const struct cpumask *mask = NULL;
+ 
+-	if (cache_nr_sets(cache, &nr_sets))
+-		goto err;
+-
+-	/* If the cache is fully associative, there is no need to
+-	 * check the other properties.
+-	 */
+-	if (nr_sets == 1) {
+-		*ret = 0;
+-		return 0;
+-	}
++	if (has_big_cores && level == 1)
++		mask = per_cpu(thread_group_l1_cache_map, cpu);
++	else if (thread_group_shares_l2 && level == 2)
++		mask = per_cpu(thread_group_l2_cache_map, cpu);
++	else if (thread_group_shares_l3 && level == 3)
++		mask = per_cpu(thread_group_l3_cache_map, cpu);
+ 
+-	if (cache_get_line_size(cache, &line_size))
+-		goto err;
+-	if (cache_size(cache, &size))
+-		goto err;
++	if (!mask || cpumask_empty(mask))
++		return -ENOENT;
+ 
+-	if (!(nr_sets > 0 && size > 0 && line_size > 0))
+-		goto err;
++	*id = cpumask_first(mask);
++	if (*id >= nr_cpu_ids)
++		return -ENOENT;
+ 
+-	*ret = (size / nr_sets) / line_size;
+ 	return 0;
+-err:
+-	return -ENODEV;
+-}
+-
+-/* helper for dealing with split caches */
+-static struct cache *cache_find_first_sibling(struct cache *cache)
+-{
+-	struct cache *iter;
+-
+-	if (cache->type == CACHE_TYPE_UNIFIED ||
+-	    cache->type == CACHE_TYPE_UNIFIED_D)
+-		return cache;
+-
+-	list_for_each_entry(iter, &cache_list, list)
+-		if (iter->ofnode == cache->ofnode &&
+-		    iter->group_id == cache->group_id &&
+-		    iter->next_local == cache)
+-			return iter;
+-
+-	return cache;
+-}
+-
+-/* return the first cache on a local list matching node and thread-group id */
+-static struct cache *cache_lookup_by_node_group(const struct device_node *node,
+-						int group_id)
+-{
+-	struct cache *cache = NULL;
+-	struct cache *iter;
+-
+-	list_for_each_entry(iter, &cache_list, list) {
+-		if (iter->ofnode != node ||
+-		    iter->group_id != group_id)
+-			continue;
+-		cache = cache_find_first_sibling(iter);
+-		break;
+-	}
+-
+-	return cache;
  }
  
-+/**
-+ * tmc_etr_switch_buf_node - switch the ETR to a free buffer of the etr_buf_list.
-+ * @drvdata:	drvdata of the TMC device.
-+ *
-+ * Stop the ETR, hand over the current buffer for reading, switch to a free
-+ * buffer and restart the ETR. All of this is done with @drvdata->spinlock held,
-+ * so it can't race with the sink disable path.
-+ *
-+ * Return: the node of the switched out buffer, or NULL if the sink isn't in
-+ * sysfs mode, there is no free buffer, a buffer is of the CATU mode, or the ETR
-+ * fails to restart. The ETR is left untouched in the first three cases. If the
-+ * ETR fails to restart, the switched out buffer is kept as the current one.
-+ */
-+struct etr_buf_node *tmc_etr_switch_buf_node(struct tmc_drvdata *drvdata)
-+{
-+	struct etr_buf_node *nd, *curr_node = NULL, *picked_node = NULL;
-+	unsigned long flags;
-+
-+	raw_spin_lock_irqsave(&drvdata->spinlock, flags);
-+	if (coresight_get_mode(drvdata->csdev) != CS_MODE_SYSFS)
-+		goto out;
-+
-+	list_for_each_entry(nd, &drvdata->etr_buf_list, link) {
-+		if (nd->sysfs_buf == drvdata->sysfs_buf)
-+			curr_node = nd;
-+		else if (!picked_node && nd->free && !nd->reading)
-+			picked_node = nd;
-+	}
-+
-+	/*
-+	 * The CATU is only programmed with the etr_buf of the CATU mode when the
-+	 * path is enabled, so the ETR can't be switched to another one.
-+	 */
-+	if (!curr_node || !picked_node ||
-+	    curr_node->sysfs_buf->mode == ETR_MODE_CATU ||
-+	    picked_node->sysfs_buf->mode == ETR_MODE_CATU) {
-+		curr_node = NULL;
-+		goto out;
-+	}
-+
-+	__tmc_etr_disable_hw(drvdata);
-+
-+	/* The switched out buffer is free again once it has been read */
-+	curr_node->free = true;
-+	curr_node->pos = 0;
-+	curr_node->reading = true;
-+	picked_node->free = false;
-+	drvdata->sysfs_buf = picked_node->sysfs_buf;
-+	drvdata->etr_buf = picked_node->sysfs_buf;
-+
-+	if (__tmc_etr_enable_hw(drvdata)) {
-+		dev_err(&drvdata->csdev->dev, "Failed to restart the ETR\n");
-+		/*
-+		 * The ETR is not programmed with the picked buffer, and it may
-+		 * retain the pointers of the switched out one. Keep using the
-+		 * switched out buffer, so a later sync matches the hardware.
-+		 */
-+		picked_node->free = true;
-+		curr_node->free = false;
-+		curr_node->reading = false;
-+		drvdata->sysfs_buf = curr_node->sysfs_buf;
-+		drvdata->etr_buf = curr_node->sysfs_buf;
-+		curr_node = NULL;
-+	}
-+out:
-+	raw_spin_unlock_irqrestore(&drvdata->spinlock, flags);
-+
-+	return curr_node;
-+}
-+EXPORT_SYMBOL_GPL(tmc_etr_switch_buf_node);
-+
- void tmc_etr_disable_hw(struct tmc_drvdata *drvdata)
+-static bool cache_node_is_unified(const struct device_node *np)
++static void powerpc_cache_leaf_init(struct cacheinfo *leaf,
++				    unsigned int level,
++				    enum cache_type type)
  {
- 	__tmc_etr_disable_hw(drvdata);
-diff --git a/drivers/hwtracing/coresight/coresight-tmc.h b/drivers/hwtracing/coresight/coresight-tmc.h
-index ff2dbd85415e..917f88ccc00c 100644
---- a/drivers/hwtracing/coresight/coresight-tmc.h
-+++ b/drivers/hwtracing/coresight/coresight-tmc.h
-@@ -212,12 +212,15 @@ struct tmc_resrv_buf {
-  * struct etr_buf_node - node of the etr_buf_list
-  * @sysfs_buf:	Allocated sysfs_buf.
-  * @free:	Indicates whether the buffer is free to choose.
-+ * @reading:	Indicates the buffer attached to the node is being read by
-+ *		the user.
-  * @pos:	Offset to the start of the buffer.
-  * @link:	list_head of the node.
-  */
- struct etr_buf_node {
- 	struct etr_buf		*sysfs_buf;
- 	bool			free;
-+	bool			reading;
- 	loff_t			pos;
- 	struct list_head	link;
- };
-@@ -467,5 +470,6 @@ struct etr_buf *tmc_etr_get_buffer(struct coresight_device *csdev,
- extern const struct attribute_group coresight_etr_group;
- void tmc_clean_etr_buf_list(struct tmc_drvdata *drvdata);
- int tmc_create_etr_buf_list(struct tmc_drvdata *drvdata, int num_nodes);
-+struct etr_buf_node *tmc_etr_switch_buf_node(struct tmc_drvdata *drvdata);
+-	return of_get_property(np, "cache-unified", NULL);
++	leaf->level = level;
++	leaf->type = type;
+ }
  
+ /*
+- * Unified caches can have two different sets of tags.  Most embedded
+- * use cache-size, etc. for the unified cache size, but open firmware systems
+- * use d-cache-size, etc.   Check on initialization for which type we have, and
+- * return the appropriate structure type.  Assume it's embedded if it isn't
+- * open firmware.  If it's yet a 3rd type, then there will be missing entries
+- * in /sys/devices/system/cpu/cpu0/cache/index2/, and this code will need
+- * to be extended further.
++ * A node carrying cache-unified represents one unified cache leaf.
++ * Other nodes represent separate data and instruction cache leaves.
++ *
++ * Few older powerpc implementation may have unified cache without
++ * explicit cache-unified and only specify cache-size.
+  */
+-static int cache_is_unified_d(const struct device_node *np)
++static bool powerpc_cache_is_unified(struct device_node *np)
+ {
+-	return of_get_property(np,
+-		cache_type_info[CACHE_TYPE_UNIFIED_D].size_prop, NULL) ?
+-		CACHE_TYPE_UNIFIED_D : CACHE_TYPE_UNIFIED;
++	return of_property_read_bool(np, "cache-unified") ||
++	       of_property_present(np, "cache-size");
+ }
+ 
+-static struct cache *cache_do_one_devnode_unified(struct device_node *node, int group_id,
+-						  int level)
++static unsigned int powerpc_cache_leaves(struct device_node *np)
+ {
+-	pr_debug("creating L%d ucache for %pOFP\n", level, node);
+-
+-	return new_cache(cache_is_unified_d(node), level, node, group_id);
++	return powerpc_cache_is_unified(np) ? 1 : 2;
+ }
+ 
+-static struct cache *cache_do_one_devnode_split(struct device_node *node, int group_id,
+-						int level)
++int init_cache_level(unsigned int cpu)
+ {
+-	struct cache *dcache, *icache;
+-
+-	pr_debug("creating L%d dcache and icache for %pOFP\n", level,
+-		 node);
++	struct cpu_cacheinfo *ci = get_cpu_cacheinfo(cpu);
++	struct device_node *next;
++	struct device_node *np;
++	unsigned int leaves = 0;
++	unsigned int levels = 0;
+ 
+-	dcache = new_cache(CACHE_TYPE_DATA, level, node, group_id);
+-	icache = new_cache(CACHE_TYPE_INSTRUCTION, level, node, group_id);
++	np = of_cpu_device_node_get(cpu);
++	if (!np)
++		return -ENOENT;
+ 
+-	if (!dcache || !icache)
+-		goto err;
++	for (;;) {
++		leaves += powerpc_cache_leaves(np);
++		levels++;
+ 
+-	dcache->next_local = icache;
+-
+-	return dcache;
+-err:
+-	release_cache(dcache);
+-	release_cache(icache);
+-	return NULL;
+-}
+-
+-static struct cache *cache_do_one_devnode(struct device_node *node, int group_id, int level)
+-{
+-	struct cache *cache;
++		next = of_find_next_cache_node(np);
++		of_node_put(np);
++		np = next;
+ 
+-	if (cache_node_is_unified(node))
+-		cache = cache_do_one_devnode_unified(node, group_id, level);
+-	else
+-		cache = cache_do_one_devnode_split(node, group_id, level);
+-
+-	return cache;
+-}
+-
+-static struct cache *cache_lookup_or_instantiate(struct device_node *node,
+-						 int group_id,
+-						 int level)
+-{
+-	struct cache *cache;
+-
+-	cache = cache_lookup_by_node_group(node, group_id);
+-
+-	WARN_ONCE(cache && cache->level != level,
+-		  "cache level mismatch on lookup (got %d, expected %d)\n",
+-		  cache->level, level);
+-
+-	if (!cache)
+-		cache = cache_do_one_devnode(node, group_id, level);
+-
+-	return cache;
+-}
+-
+-static void link_cache_lists(struct cache *smaller, struct cache *bigger)
+-{
+-	while (smaller->next_local) {
+-		if (smaller->next_local == bigger)
+-			return; /* already linked */
+-		smaller = smaller->next_local;
+-	}
+-
+-	smaller->next_local = bigger;
+-
+-	/*
+-	 * The cache->next_local list sorts by level ascending:
+-	 * L1d -> L1i -> L2 -> L3 ...
+-	 */
+-	WARN_ONCE((smaller->level == 1 && bigger->level > 2) ||
+-		  (smaller->level > 1 && bigger->level != smaller->level + 1),
+-		  "linking L%i cache %pOFP to L%i cache %pOFP; skipped a level?\n",
+-		  smaller->level, smaller->ofnode, bigger->level, bigger->ofnode);
+-}
+-
+-static void do_subsidiary_caches_debugcheck(struct cache *cache)
+-{
+-	WARN_ONCE(cache->level != 1,
+-		  "instantiating cache chain from L%d %s cache for "
+-		  "%pOFP instead of an L1\n", cache->level,
+-		  cache_type_string(cache), cache->ofnode);
+-	WARN_ONCE(!of_node_is_type(cache->ofnode, "cpu"),
+-		  "instantiating cache chain from node %pOFP of type '%s' "
+-		  "instead of a cpu node\n", cache->ofnode,
+-		  of_node_get_device_type(cache->ofnode));
+-}
+-
+-/*
+- * If sub-groups of threads in a core containing @cpu_id share the
+- * L@level-cache (information obtained via "ibm,thread-groups"
+- * device-tree property), then we identify the group by the first
+- * thread-sibling in the group. We define this to be the group-id.
+- *
+- * In the absence of any thread-group information for L@level-cache,
+- * this function returns -1.
+- */
+-static int get_group_id(unsigned int cpu_id, int level)
+-{
+-	if (has_big_cores && level == 1)
+-		return cpumask_first(per_cpu(thread_group_l1_cache_map,
+-					     cpu_id));
+-	else if (thread_group_shares_l2 && level == 2)
+-		return cpumask_first(per_cpu(thread_group_l2_cache_map,
+-					     cpu_id));
+-	else if (thread_group_shares_l3 && level == 3)
+-		return cpumask_first(per_cpu(thread_group_l3_cache_map,
+-					     cpu_id));
+-	return -1;
+-}
+-
+-static void do_subsidiary_caches(struct cache *cache, unsigned int cpu_id)
+-{
+-	struct device_node *subcache_node;
+-	int level = cache->level;
+-
+-	do_subsidiary_caches_debugcheck(cache);
+-
+-	while ((subcache_node = of_find_next_cache_node(cache->ofnode))) {
+-		struct cache *subcache;
+-		int group_id;
+-
+-		level++;
+-		group_id = get_group_id(cpu_id, level);
+-		subcache = cache_lookup_or_instantiate(subcache_node, group_id, level);
+-		of_node_put(subcache_node);
+-		if (!subcache)
++		if (!np)
+ 			break;
+-
+-		link_cache_lists(cache, subcache);
+-		cache = subcache;
+ 	}
+-}
+-
+-static struct cache *cache_chain_instantiate(unsigned int cpu_id)
+-{
+-	struct device_node *cpu_node;
+-	struct cache *cpu_cache = NULL;
+-	int group_id;
+-
+-	pr_debug("creating cache object(s) for CPU %i\n", cpu_id);
+-
+-	cpu_node = of_get_cpu_node(cpu_id, NULL);
+-	WARN_ONCE(!cpu_node, "no OF node found for CPU %i\n", cpu_id);
+-	if (!cpu_node)
+-		goto out;
+-
+-	group_id = get_group_id(cpu_id, 1);
+-
+-	cpu_cache = cache_lookup_or_instantiate(cpu_node, group_id, 1);
+-	if (!cpu_cache)
+-		goto out;
+-
+-	do_subsidiary_caches(cpu_cache, cpu_id);
+-
+-	cache_cpu_set(cpu_cache, cpu_id);
+-out:
+-	of_node_put(cpu_node);
+-
+-	return cpu_cache;
+-}
+-
+-static struct cache_dir *cacheinfo_create_cache_dir(unsigned int cpu_id)
+-{
+-	struct cache_dir *cache_dir;
+-	struct device *dev;
+-	struct kobject *kobj = NULL;
+-
+-	dev = get_cpu_device(cpu_id);
+-	WARN_ONCE(!dev, "no dev for CPU %i\n", cpu_id);
+-	if (!dev)
+-		goto err;
+-
+-	kobj = kobject_create_and_add("cache", &dev->kobj);
+-	if (!kobj)
+-		goto err;
+-
+-	cache_dir = kzalloc_obj(*cache_dir);
+-	if (!cache_dir)
+-		goto err;
+-
+-	cache_dir->kobj = kobj;
+-
+-	WARN_ON_ONCE(per_cpu(cache_dir_pcpu, cpu_id) != NULL);
+-
+-	per_cpu(cache_dir_pcpu, cpu_id) = cache_dir;
+-
+-	return cache_dir;
+-err:
+-	kobject_put(kobj);
+-	return NULL;
+-}
+-
+-static void cache_index_release(struct kobject *kobj)
+-{
+-	struct cache_index_dir *index;
+-
+-	index = kobj_to_cache_index_dir(kobj);
+-
+-	pr_debug("freeing index directory for L%d %s cache\n",
+-		 index->cache->level, cache_type_string(index->cache));
+-
+-	kfree(index);
+-}
+-
+-static ssize_t cache_index_show(struct kobject *k, struct attribute *attr, char *buf)
+-{
+-	struct kobj_attribute *kobj_attr;
+-
+-	kobj_attr = container_of(attr, struct kobj_attribute, attr);
+ 
+-	return kobj_attr->show(k, kobj_attr, buf);
+-}
+-
+-static struct cache *index_kobj_to_cache(struct kobject *k)
+-{
+-	struct cache_index_dir *index;
+-
+-	index = kobj_to_cache_index_dir(k);
+-
+-	return index->cache;
+-}
+-
+-static ssize_t size_show(struct kobject *k, struct kobj_attribute *attr, char *buf)
+-{
+-	unsigned int size_kb;
+-	struct cache *cache;
+-
+-	cache = index_kobj_to_cache(k);
+-
+-	if (cache_size_kb(cache, &size_kb))
+-		return -ENODEV;
++	if (!leaves)
++		return -ENOENT;
+ 
+-	return sysfs_emit(buf, "%uK\n", size_kb);
+-}
+-
+-static struct kobj_attribute cache_size_attr =
+-	__ATTR(size, 0444, size_show, NULL);
+-
+-
+-static ssize_t line_size_show(struct kobject *k, struct kobj_attribute *attr, char *buf)
+-{
+-	unsigned int line_size;
+-	struct cache *cache;
+-
+-	cache = index_kobj_to_cache(k);
+-
+-	if (cache_get_line_size(cache, &line_size))
+-		return -ENODEV;
+-
+-	return sysfs_emit(buf, "%u\n", line_size);
+-}
++	ci->num_levels = levels;
++	ci->num_leaves = leaves;
+ 
+-static struct kobj_attribute cache_line_size_attr =
+-	__ATTR(coherency_line_size, 0444, line_size_show, NULL);
+-
+-static ssize_t nr_sets_show(struct kobject *k, struct kobj_attribute *attr, char *buf)
+-{
+-	unsigned int nr_sets;
+-	struct cache *cache;
+-
+-	cache = index_kobj_to_cache(k);
+-
+-	if (cache_nr_sets(cache, &nr_sets))
+-		return -ENODEV;
+-
+-	return sysfs_emit(buf, "%u\n", nr_sets);
+-}
+-
+-static struct kobj_attribute cache_nr_sets_attr =
+-	__ATTR(number_of_sets, 0444, nr_sets_show, NULL);
+-
+-static ssize_t associativity_show(struct kobject *k, struct kobj_attribute *attr, char *buf)
+-{
+-	unsigned int associativity;
+-	struct cache *cache;
+-
+-	cache = index_kobj_to_cache(k);
+-
+-	if (cache_associativity(cache, &associativity))
+-		return -ENODEV;
+-
+-	return sysfs_emit(buf, "%u\n", associativity);
+-}
+-
+-static struct kobj_attribute cache_assoc_attr =
+-	__ATTR(ways_of_associativity, 0444, associativity_show, NULL);
+-
+-static ssize_t type_show(struct kobject *k, struct kobj_attribute *attr, char *buf)
+-{
+-	struct cache *cache;
+-
+-	cache = index_kobj_to_cache(k);
+-
+-	return sysfs_emit(buf, "%s\n", cache_type_string(cache));
+-}
+-
+-static struct kobj_attribute cache_type_attr =
+-	__ATTR(type, 0444, type_show, NULL);
+-
+-static ssize_t level_show(struct kobject *k, struct kobj_attribute *attr, char *buf)
+-{
+-	struct cache_index_dir *index;
+-	struct cache *cache;
+-
+-	index = kobj_to_cache_index_dir(k);
+-	cache = index->cache;
+-
+-	return sysfs_emit(buf, "%d\n", cache->level);
+-}
+-
+-static struct kobj_attribute cache_level_attr =
+-	__ATTR(level, 0444, level_show, NULL);
+-
+-static ssize_t
+-show_shared_cpumap(struct kobject *k, struct kobj_attribute *attr, char *buf, bool list)
+-{
+-	struct cache_index_dir *index;
+-	struct cache *cache;
+-	const struct cpumask *mask;
+-
+-	index = kobj_to_cache_index_dir(k);
+-	cache = index->cache;
+-
+-	mask = &cache->shared_cpu_map;
+-
+-	return sysfs_emit(buf, list ? "%*pbl\n" : "%*pb\n",
+-			  cpumask_pr_args(mask));
+-}
+-
+-static ssize_t shared_cpu_map_show(struct kobject *k, struct kobj_attribute *attr, char *buf)
+-{
+-	return show_shared_cpumap(k, attr, buf, false);
+-}
+-
+-static ssize_t shared_cpu_list_show(struct kobject *k, struct kobj_attribute *attr, char *buf)
+-{
+-	return show_shared_cpumap(k, attr, buf, true);
++	return 0;
+ }
+ 
+-static struct kobj_attribute cache_shared_cpu_map_attr =
+-	__ATTR(shared_cpu_map, 0444, shared_cpu_map_show, NULL);
+-
+-static struct kobj_attribute cache_shared_cpu_list_attr =
+-	__ATTR(shared_cpu_list, 0444, shared_cpu_list_show, NULL);
+-
+-/* Attributes which should always be created -- the kobject/sysfs core
+- * does this automatically via kobj_type->default_groups.  This is the
+- * minimum data required to uniquely identify a cache.
+- */
+-static struct attribute *cache_index_default_attrs[] = {
+-	&cache_type_attr.attr,
+-	&cache_level_attr.attr,
+-	&cache_shared_cpu_map_attr.attr,
+-	&cache_shared_cpu_list_attr.attr,
+-	NULL,
+-};
+-ATTRIBUTE_GROUPS(cache_index_default);
+-
+-/* Attributes which should be created if the cache device node has the
+- * right properties -- see cacheinfo_create_index_opt_attrs
+- */
+-static struct kobj_attribute *cache_index_opt_attrs[] = {
+-	&cache_size_attr,
+-	&cache_line_size_attr,
+-	&cache_nr_sets_attr,
+-	&cache_assoc_attr,
+-};
+-
+-static const struct sysfs_ops cache_index_ops = {
+-	.show = cache_index_show,
+-};
+-
+-static const struct kobj_type cache_index_type = {
+-	.release = cache_index_release,
+-	.sysfs_ops = &cache_index_ops,
+-	.default_groups = cache_index_default_groups,
+-};
+-
+-static void cacheinfo_create_index_opt_attrs(struct cache_index_dir *dir)
++int populate_cache_leaves(unsigned int cpu)
+ {
+-	const char *cache_type;
+-	struct cache *cache;
+-	char *buf;
+-	int i;
++	struct cpu_cacheinfo *ci = get_cpu_cacheinfo(cpu);
++	struct cacheinfo *leaf = ci->info_list;
++	struct device_node *next;
++	struct device_node *np;
++	unsigned int index = 0;
++	unsigned int level = 1;
+ 
+-	buf = kmalloc(PAGE_SIZE, GFP_KERNEL);
+-	if (!buf)
+-		return;
++	np = of_cpu_device_node_get(cpu);
++	if (!np)
++		return -ENOENT;
+ 
+-	cache = dir->cache;
+-	cache_type = cache_type_string(cache);
++	for (;;) {
++		bool unified = powerpc_cache_is_unified(np);
+ 
+-	/* We don't want to create an attribute that can't provide a
+-	 * meaningful value.  Check the return value of each optional
+-	 * attribute's ->show method before registering the
+-	 * attribute.
+-	 */
+-	for (i = 0; i < ARRAY_SIZE(cache_index_opt_attrs); i++) {
+-		struct kobj_attribute *attr;
+-		ssize_t rc;
++		if (unified) {
++			if (index >= ci->num_leaves)
++				goto err;
+ 
+-		attr = cache_index_opt_attrs[i];
++			powerpc_cache_leaf_init(&leaf[index++], level,
++						CACHE_TYPE_UNIFIED);
++		} else {
++			if (index + 1 >= ci->num_leaves)
++				goto err;
+ 
+-		rc = attr->show(&dir->kobj, attr, buf);
+-		if (rc <= 0) {
+-			pr_debug("not creating %s attribute for "
+-				 "%pOFP(%s) (rc = %zd)\n",
+-				 attr->attr.name, cache->ofnode,
+-				 cache_type, rc);
+-			continue;
++			powerpc_cache_leaf_init(&leaf[index++], level,
++						CACHE_TYPE_DATA);
++			powerpc_cache_leaf_init(&leaf[index++], level,
++						CACHE_TYPE_INST);
+ 		}
+-		if (sysfs_create_file(&dir->kobj, &attr->attr))
+-			pr_debug("could not create %s attribute for %pOFP(%s)\n",
+-				 attr->attr.name, cache->ofnode, cache_type);
+-	}
+-
+-	kfree(buf);
+-}
+-
+-static void cacheinfo_create_index_dir(struct cache *cache, int index,
+-				       struct cache_dir *cache_dir)
+-{
+-	struct cache_index_dir *index_dir;
+-	int rc;
+-
+-	index_dir = kzalloc_obj(*index_dir);
+-	if (!index_dir)
+-		return;
+-
+-	index_dir->cache = cache;
+-
+-	rc = kobject_init_and_add(&index_dir->kobj, &cache_index_type,
+-				  cache_dir->kobj, "index%d", index);
+-	if (rc) {
+-		kobject_put(&index_dir->kobj);
+-		return;
+-	}
+-
+-	index_dir->next = cache_dir->index;
+-	cache_dir->index = index_dir;
+ 
+-	cacheinfo_create_index_opt_attrs(index_dir);
+-}
+-
+-static void cacheinfo_sysfs_populate(unsigned int cpu_id,
+-				     struct cache *cache_list)
+-{
+-	struct cache_dir *cache_dir;
+-	struct cache *cache;
+-	int index = 0;
+-
+-	cache_dir = cacheinfo_create_cache_dir(cpu_id);
+-	if (!cache_dir)
+-		return;
+-
+-	cache = cache_list;
+-	while (cache) {
+-		cacheinfo_create_index_dir(cache, index, cache_dir);
+-		index++;
+-		cache = cache->next_local;
+-	}
+-}
+-
+-void cacheinfo_cpu_online(unsigned int cpu_id)
+-{
+-	struct cache *cache;
+-
+-	cache = cache_chain_instantiate(cpu_id);
+-	if (!cache)
+-		return;
++		next = of_find_next_cache_node(np);
++		of_node_put(np);
++		np = next;
+ 
+-	cacheinfo_sysfs_populate(cpu_id, cache);
+-}
+-
+-/* functions needed to remove cache entry for cpu offline or suspend/resume */
+-
+-#if (defined(CONFIG_PPC_PSERIES) && defined(CONFIG_SUSPEND)) || \
+-    defined(CONFIG_HOTPLUG_CPU)
+-
+-static struct cache *cache_lookup_by_cpu(unsigned int cpu_id)
+-{
+-	struct device_node *cpu_node;
+-	struct cache *cache;
+-	int group_id;
+-
+-	cpu_node = of_get_cpu_node(cpu_id, NULL);
+-	WARN_ONCE(!cpu_node, "no OF node found for CPU %i\n", cpu_id);
+-	if (!cpu_node)
+-		return NULL;
+-
+-	group_id = get_group_id(cpu_id, 1);
+-	cache = cache_lookup_by_node_group(cpu_node, group_id);
+-	of_node_put(cpu_node);
+-
+-	return cache;
+-}
+-
+-static void remove_index_dirs(struct cache_dir *cache_dir)
+-{
+-	struct cache_index_dir *index;
+-
+-	index = cache_dir->index;
+-
+-	while (index) {
+-		struct cache_index_dir *next;
+-
+-		next = index->next;
+-		kobject_put(&index->kobj);
+-		index = next;
+-	}
+-}
+-
+-static void remove_cache_dir(struct cache_dir *cache_dir)
+-{
+-	remove_index_dirs(cache_dir);
+-
+-	/* Remove cache dir from sysfs */
+-	kobject_del(cache_dir->kobj);
+-
+-	kobject_put(cache_dir->kobj);
+-
+-	kfree(cache_dir);
+-}
+-
+-static void cache_cpu_clear(struct cache *cache, int cpu)
+-{
+-	while (cache) {
+-		struct cache *next = cache->next_local;
+-
+-		WARN_ONCE(!cpumask_test_cpu(cpu, &cache->shared_cpu_map),
+-			  "CPU %i not accounted in %pOFP(%s)\n",
+-			  cpu, cache->ofnode,
+-			  cache_type_string(cache));
+-
+-		cpumask_clear_cpu(cpu, &cache->shared_cpu_map);
+-
+-		/* Release the cache object if all the cpus using it
+-		 * are offline */
+-		if (cpumask_empty(&cache->shared_cpu_map))
+-			release_cache(cache);
++		if (!np)
++			break;
+ 
+-		cache = next;
++		level++;
+ 	}
+-}
+-
+-void cacheinfo_cpu_offline(unsigned int cpu_id)
+-{
+-	struct cache_dir *cache_dir;
+-	struct cache *cache;
+-
+-	/* Prevent userspace from seeing inconsistent state - remove
+-	 * the sysfs hierarchy first */
+-	cache_dir = per_cpu(cache_dir_pcpu, cpu_id);
+-
+-	/* careful, sysfs population may have failed */
+-	if (cache_dir)
+-		remove_cache_dir(cache_dir);
+-
+-	per_cpu(cache_dir_pcpu, cpu_id) = NULL;
+-
+-	/* clear the CPU's bit in its cache chain, possibly freeing
+-	 * cache objects */
+-	cache = cache_lookup_by_cpu(cpu_id);
+-	if (cache)
+-		cache_cpu_clear(cache, cpu_id);
+-}
+ 
+-void cacheinfo_teardown(void)
+-{
+-	unsigned int cpu;
+-
+-	lockdep_assert_cpus_held();
++	if (index != ci->num_leaves)
++		return -EINVAL;
+ 
+-	for_each_online_cpu(cpu)
+-		cacheinfo_cpu_offline(cpu);
+-}
+-
+-void cacheinfo_rebuild(void)
+-{
+-	unsigned int cpu;
+-
+-	lockdep_assert_cpus_held();
++	return 0;
+ 
+-	for_each_online_cpu(cpu)
+-		cacheinfo_cpu_online(cpu);
++err:
++	of_node_put(np);
++	return -EINVAL;
+ }
+-
+-#endif /* (CONFIG_PPC_PSERIES && CONFIG_SUSPEND) || CONFIG_HOTPLUG_CPU */
+diff --git a/arch/powerpc/kernel/cacheinfo.h b/arch/powerpc/kernel/cacheinfo.h
+deleted file mode 100644
+index 52bd3fc6642d..000000000000
+--- a/arch/powerpc/kernel/cacheinfo.h
++++ /dev/null
+@@ -1,13 +0,0 @@
+-/* SPDX-License-Identifier: GPL-2.0 */
+-#ifndef _PPC_CACHEINFO_H
+-#define _PPC_CACHEINFO_H
+-
+-/* These are just hooks for sysfs.c to use. */
+-extern void cacheinfo_cpu_online(unsigned int cpu_id);
+-extern void cacheinfo_cpu_offline(unsigned int cpu_id);
+-
+-/* Allow migration/suspend to tear down and rebuild the hierarchy. */
+-extern void cacheinfo_teardown(void);
+-extern void cacheinfo_rebuild(void);
+-
+-#endif /* _PPC_CACHEINFO_H */
+diff --git a/arch/powerpc/kernel/sysfs.c b/arch/powerpc/kernel/sysfs.c
+index c49b5a5a3412..908d43545625 100644
+--- a/arch/powerpc/kernel/sysfs.c
++++ b/arch/powerpc/kernel/sysfs.c
+@@ -24,7 +24,6 @@
+ #include <asm/idle.h>
+ #include <asm/svm.h>
+ 
+-#include "cacheinfo.h"
+ #include "setup.h"
+ 
+ #ifdef CONFIG_PPC64
+@@ -950,7 +949,6 @@ static int register_cpu_online(unsigned int cpu)
+ 		device_create_file(s, &dev_attr_altivec_idle_wait_time);
+ 	}
  #endif
-
+-	cacheinfo_cpu_online(cpu);
+ 	return 0;
+ }
+ 
+@@ -1046,7 +1044,6 @@ static int unregister_cpu_online(unsigned int cpu)
+ 		device_remove_file(s, &dev_attr_altivec_idle_wait_time);
+ 	}
+ #endif
+-	cacheinfo_cpu_offline(cpu);
+ 	return 0;
+ }
+ #else /* !CONFIG_HOTPLUG_CPU */
+diff --git a/arch/powerpc/platforms/pseries/hotplug-cpu.c b/arch/powerpc/platforms/pseries/hotplug-cpu.c
+index 27b0e9c19704..c93445d5a5c1 100644
+--- a/arch/powerpc/platforms/pseries/hotplug-cpu.c
++++ b/arch/powerpc/platforms/pseries/hotplug-cpu.c
+@@ -16,6 +16,8 @@
+ 
+ #define pr_fmt(fmt)     "pseries-hotplug-cpu: " fmt
+ 
++#include <linux/cacheinfo.h>
++#include <linux/cpuhplock.h>
+ #include <linux/kernel.h>
+ #include <linux/interrupt.h>
+ #include <linux/delay.h>
+@@ -338,6 +340,8 @@ static void dlpar_clear_node_state(struct device_node *dn)
+ 
+ 	nthreads = len / sizeof(u32);
+ 
++	guard(cpus_read_lock)();
++
+ 	for (i = 0; i < nthreads; i++) {
+ 		thread = be32_to_cpu(intserv[i]);
+ 
+@@ -348,6 +352,8 @@ static void dlpar_clear_node_state(struct device_node *dn)
+ 			if (WARN_ON_ONCE(cpu_online(cpu)))
+ 				break;
+ 
++			cacheinfo_invalidate_cpu(cpu);
++
+ 			/*
+ 			 * CPUs already offline before DLPAR removal may
+ 			 * retain the OF-node reference acquired at boot.
+diff --git a/arch/powerpc/platforms/pseries/mobility.c b/arch/powerpc/platforms/pseries/mobility.c
+index b5c2abd12432..2495c1e0214a 100644
+--- a/arch/powerpc/platforms/pseries/mobility.c
++++ b/arch/powerpc/platforms/pseries/mobility.c
+@@ -6,10 +6,11 @@
+  * Copyright (C) 2010 IBM Corporation
+  */
+ 
+-
+ #define pr_fmt(fmt) "mobility: " fmt
+ 
++#include <linux/cacheinfo.h>
+ #include <linux/cpu.h>
++#include <linux/cpuhplock.h>
+ #include <linux/kernel.h>
+ #include <linux/kobject.h>
+ #include <linux/nmi.h>
+@@ -29,7 +30,6 @@
+ #include "pseries.h"
+ #include "vas.h"	/* vas_migration_handler() */
+ #include "papr-hvpipe.h"	/* hvpipe_migration_handler() */
+-#include "../../kernel/cacheinfo.h"
+ 
+ static struct kobject *mobility_kobj;
+ 
+@@ -367,20 +367,20 @@ void post_mobility_fixup(void)
+ 	 * We don't want CPUs to go online/offline while the device
+ 	 * tree is being updated.
+ 	 */
+-	cpus_read_lock();
+ 
++	cpus_read_lock();
+ 	/*
+ 	 * It's common for the destination firmware to replace cache
+ 	 * nodes.  Release all of the cacheinfo hierarchy's references
+ 	 * before updating the device tree.
+ 	 */
+-	cacheinfo_teardown();
++	cacheinfo_teardown_all();
+ 
+ 	rc = pseries_devicetree_update(MIGRATION_SCOPE);
+ 	if (rc)
+ 		pr_err("device tree update failed: %d\n", rc);
+ 
+-	cacheinfo_rebuild();
++	cacheinfo_rebuild_all();
+ 
+ 	cpus_read_unlock();
+ 
 -- 
-2.34.1
+2.52.0
 
