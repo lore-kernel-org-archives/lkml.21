@@ -1,78 +1,104 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797246909;
-	b=Q68jWitNFD4bPkntYX9oYge9h8RC07tuugKVdClNqY+KPs3iH6nlU2ocOe6+hIOJ/ZU3
-	 5xlrM1thsDfwYGpRgu+THBh/Ti2mZ7fvSakwrLfW8j6rLu7ydrQ7bMI82ZpgLfBtUr8dQ
-	 lgQy8wrmsNlIRnHMbKBqkbkwui2E48ayiLYDlRERuX/8J0T7GrXHVdfvq5+IUgini7j9/
-	 4NmnIVQA0X/153I91ynmO+K58q2ugneoEuDY8A+5Rske88At/qTkpmbk4H6cDYLaAjeLb
-	 AnSszUS10wz4FymlievKzjbNapq+Tpz1nKf8lVyHwN5k6kJ4rFatyiRGWzj404SOpWA==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797246909;
-	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
-	 Content-Type:Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=X/kTLzslxVuTMBuc5uljmQsmDjRq+HZCOMYghLfIr60=;
-	b=Dtp+XZBvPV69PbBw5N0FvbA7vOMs71WNyl5C3U2HSseQieYjnoBJKU2+lKtb3Y+ckMST
-	 E6jdqH9Fg+3hQ8mE5K63FUuE0cqzUAOe7HNpHyBY066L8m4hp0RDR65NhjPQCgK7XU6Sy
-	 VvcpvwGGzuCaQkT5BgofAC+cbcO6SR9M9U1dB9XUuo0TjdZ0L1feihiww7wpJ/S2zrb7P
-	 kH95suDGxovBtmIg78CtS6bKBfXJmd7LLNf1eSS8z3MbhZBZUG4IPZDx2eUaE+Z8xF5rc
-	 YT24Hzy5jB3e7OhI4sp9zf0yiA0yhowweYPcxYdHNXG46ksQb/cXnuOJ+IXhc5aA6Cw==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=BCfuvDuo;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
-	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 79083606A6AC;
-	Mon, 14 Dec 2026 11:15:09 +0000 (UTC)
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=BCfuvDuo
-Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
-ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1797246909;
-	b=HbKHwecO13Fg1HReEct5RXEklOCMCn44ar1JBXm6yOVT6JdhoBgizj1zzFguV6H9hKU9
-	 WI6W9UsW8Re0pKJf+Klo3uWz6pBUZ380WObHPnxT9s5gGO/ksGVX65Xq8O3zP4RWiZla3
-	 jDp2v9GUzgX91PuEsPnsTvpxfqfaR+1EGisNLDBWciWKyE6ZpCi7mT90Sn+49sXgEr3ms
-	 Cx/yl7uj/Arz+uk7C2NYqeelFKOuqHTzz96oeQomqwZ1eCuoE+m0ocDHaPRtdxJ3c2UO8
-	 BYtGL7xQU34JuWB6XZOh1wFjU0UWxETibc6zqUm1vp21qpVwXa/r+nj6sBIyBCDExRQ==
-ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1797246909;
-	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
-	 Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=X/kTLzslxVuTMBuc5uljmQsmDjRq+HZCOMYghLfIr60=;
-	b=j0DbFm5woUEGvjQw6EnaCfEaKX14sv5R8Y2J/1G9EnlzSg1ub2xrH/jnCJLiFSmQjrwa
-	 D0YVbBXlFcR3wim6c1+BHeduymmQcjWVczEv3Ns1xoY657UgGPXp+zawIOMGh7DP/faPy
-	 bChCvfTc+Hkcw7ToXE2TwD3dM4QJ9+bLb0kIvMNUiHfz1qY7SBHhlB5AozarCCBdqWY50
-	 lyEAaLVZVNOAWXH9jtKjbKJjNya5GbGSyGxUH3eW7I8GJ+4xxxE7vTOqWZDfDQhfreQOY
-	 LgWZwevRR3tw8DUr3ZYbRHpmXWcxoBc/m0TCOj5ZpoSoIClVPl48Fqp5lMnNHUj/T/w==
-ARC-Authentication-Results: i=1; smtp.kernel.org; 
-	arc=none smtp.remote-ip=100.80.115.77
-Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=195.135.223.130
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1797246924;
+	b=3lb4ROMO0j9++ii0iTF+pF4z9MH9H+8Dhq41Y2nvJlEseUxBPoldIhGERS7t/SpsGwzZ
+	 /fUb1JEwq5GBr6TuWP9XwYl4lDN4+oivEGbAuIdpBU+o3vtvZwdJsdZUr0cyRk3aCBdcr
+	 mO82PZ8B3SUCKd5iKpgK142HzNJ4RuN2oN3epJu4cr2IeasUWMBw2R/Vvopbirg2c8hdd
+	 bFMeq1OisWqAAmJS5v/gTBZhmNe0zJN4eLcpDEJbdCbGyBSExb5AI/oK7ISBk65l3yOJR
+	 YIm2/7EbFsSGmbSmkXQksHC/Ps1JwqgYk123NS7OdlUlBxrIboDdwuh8ZwWQ+NS0Liw==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797246924;
+	h=DMARC-Filter:Received:DKIM-Signature:DKIM-Signature:DKIM-Signature:
+	 DKIM-Signature:Received:Received:Message-ID:Date:MIME-Version:
+	 User-Agent:Subject:To:Cc:References:Content-Language:From:In-Reply-To:
+	 Content-Type:Content-Transfer-Encoding:X-Spamd-Result:X-Rspamd-Action:
+	 X-Rspamd-Server:X-Spam-Score:X-Spam-Level:X-Rspamd-Queue-Id:
+	 X-Spam-Flag;
+	bh=OP6htixiz9h8o/mVysCJ2l08XbS7Sx2ZvQGs2EMZKG0=;
+	b=VPfqgPc4AzN3f39A7QEyy2P1sja6yEbPg+LhPyOuTlLRsoyoH5fWLGfe7byCi9FCstUs
+	 OtJbb455FnIMK7SD/ELxYU5rudBG6wPxw4a5vgqfyiN8rlRbpCNcfC2oC/+SpMw86tjxF
+	 B+BdhqXgbzpY0oCKhNDQSBcp4wDG1jE8Pz3OPP9JXo0wajXmHkXkyBNaS0RnYD2hLYaJl
+	 BGvoytJofEM9xEcQGyR/LqDHr+hJ1i86Ij4XyslXrxs8/QLFYOjhUKmTSb59dOUqRin9J
+	 f2UdbEflLYSMkVBu4KLkVEgKHEo7pRorXYcxCkdu9Cm6e1kyeu5Iheyi2GeWmXOH7qQ==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=suse.de;
+	spf=pass smtp.mailfrom=suse.de;
+	dkim=pass header.d=suse.de header.i=@suse.de header.a=rsa-sha256 header.s=susede2_rsa header.b=oY2Mi+uM;
+	dkim=pass header.d=suse.de header.i=@suse.de header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=dqK1Rm1G;
+	dkim=pass header.d=suse.de header.i=@suse.de header.a=rsa-sha256 header.s=susede2_rsa header.b=oY2Mi+uM;
+	dkim=neutral header.d=suse.de header.i=@suse.de header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=dqK1Rm1G;
+	arc=none smtp.remote-ip=195.135.223.130
+Received: from smtp-out1.suse.de (smtp-out1.suse.de [195.135.223.130])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id 535141F00936;
-	Mon, 14 Dec 2026 11:15:08 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797246909;
-	bh=X/kTLzslxVuTMBuc5uljmQsmDjRq+HZCOMYghLfIr60=;
-	h=From:Date:Subject:To:Cc:Reply-To;
-	b=BCfuvDuobZBKpbiVppiZeFanplslVou8FsA8el9OExDi1i+MWlAeYybj1utAj/r+7
-	 9uxCxhj43S3QnmYIUzgSR9TseTQiYV0sb2q+DyMXcvEH4FYPMSKcUzkGEn8vqFCjGh
-	 eO5RJ4q4rdiOrheasOs9TYfUWASrqRiLiF6CmZ5Ea59NEgsc2JTM9bhOU/QgLCHuWO
-	 BY5Y0yT9NS/Qu6L6dWJo0ZV8KCISY7BgUSt7YL6RZg56LLQVZEFW/wWxJEid6efJ4v
-	 9v+5bzLRrHBbp16EJhnsdFFkls12i4e0eALZ3cxHimv5f6DqRh5rCMISY78cAPnrCw
-	 45BFEdo3LkA2g==
-Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id D443853B10;
-	Mon, 14 Dec 2026 11:15:07 +0000 (UTC)
-From: Xiubo Li via B4 Relay <devnull+xiubo.li.clyso.com@kernel.org>
-Date: Mon, 14 Dec 2026 12:15:00 +0100
-Subject: [PATCH] ceph: continue a retried netfs read from where it stopped
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 978A9606A685
+	for <linux-kernel@vger.kernel.org>; Mon, 14 Dec 2026 11:15:20 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 978A9606A685
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=suse.de
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=suse.de
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (1024-bit key) header.d=suse.de header.i=@suse.de header.a=rsa-sha256 header.s=susede2_rsa header.b=oY2Mi+uM;
+	dkim=pass header.d=suse.de header.i=@suse.de header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=dqK1Rm1G;
+	dkim=pass (1024-bit key) header.d=suse.de header.i=@suse.de header.a=rsa-sha256 header.s=susede2_rsa header.b=oY2Mi+uM;
+	dkim=neutral header.d=suse.de header.i=@suse.de header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=dqK1Rm1G
+Received: from imap1.dmz-prg2.suse.org (imap1.dmz-prg2.suse.org [IPv6:2a07:de40:b281:104:10:150:64:97])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature RSA-PSS (4096 bits) server-digest SHA256)
+	(No client certificate requested)
+	by smtp-out1.suse.de (Postfix) with ESMTPS id 473AF220B7;
+	Mon, 14 Dec 2026 11:15:13 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=suse.de; s=susede2_rsa;
+	t=1797246913; h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
+	 mime-version:mime-version:content-type:content-type:
+	 content-transfer-encoding:content-transfer-encoding:
+	 in-reply-to:in-reply-to:references:references;
+	bh=OP6htixiz9h8o/mVysCJ2l08XbS7Sx2ZvQGs2EMZKG0=;
+	b=oY2Mi+uMXcZRdy4KiCiyg9NsScMs+GI3RZErhalzlxzXSzQGSADmXA8aPRGw0/6wFgyMkb
+	gOjH4kB56g7eskUCrVkSSkcl5MfO7Vng+y8CLdZXfIhJJ2USUQX5GNKLLI0u4fdeVfiNTb
+	KdztAr25WsBrnY/VQgF6aOEy8bjdQtI=
+DKIM-Signature: v=1; a=ed25519-sha256; c=relaxed/relaxed; d=suse.de;
+	s=susede2_ed25519; t=1797246913;
+	h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
+	 mime-version:mime-version:content-type:content-type:
+	 content-transfer-encoding:content-transfer-encoding:
+	 in-reply-to:in-reply-to:references:references;
+	bh=OP6htixiz9h8o/mVysCJ2l08XbS7Sx2ZvQGs2EMZKG0=;
+	b=dqK1Rm1GpCuxI3jnYbx6HNiV88556rb6oATLxDkJymQYIaelAEyAbV2xKQoKXkVpApZKLe
+	EknmUnedxzZNEHAQ==
+Authentication-Results: smtp-out1.suse.de;
+	dkim=pass header.d=suse.de header.s=susede2_rsa header.b=oY2Mi+uM;
+	dkim=pass header.d=suse.de header.s=susede2_ed25519 header.b=dqK1Rm1G
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=suse.de; s=susede2_rsa;
+	t=1797246913; h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
+	 mime-version:mime-version:content-type:content-type:
+	 content-transfer-encoding:content-transfer-encoding:
+	 in-reply-to:in-reply-to:references:references;
+	bh=OP6htixiz9h8o/mVysCJ2l08XbS7Sx2ZvQGs2EMZKG0=;
+	b=oY2Mi+uMXcZRdy4KiCiyg9NsScMs+GI3RZErhalzlxzXSzQGSADmXA8aPRGw0/6wFgyMkb
+	gOjH4kB56g7eskUCrVkSSkcl5MfO7Vng+y8CLdZXfIhJJ2USUQX5GNKLLI0u4fdeVfiNTb
+	KdztAr25WsBrnY/VQgF6aOEy8bjdQtI=
+DKIM-Signature: v=1; a=ed25519-sha256; c=relaxed/relaxed; d=suse.de;
+	s=susede2_ed25519; t=1797246913;
+	h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
+	 mime-version:mime-version:content-type:content-type:
+	 content-transfer-encoding:content-transfer-encoding:
+	 in-reply-to:in-reply-to:references:references;
+	bh=OP6htixiz9h8o/mVysCJ2l08XbS7Sx2ZvQGs2EMZKG0=;
+	b=dqK1Rm1GpCuxI3jnYbx6HNiV88556rb6oATLxDkJymQYIaelAEyAbV2xKQoKXkVpApZKLe
+	EknmUnedxzZNEHAQ==
+Received: from imap1.dmz-prg2.suse.org (localhost [127.0.0.1])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature RSA-PSS (4096 bits) server-digest SHA256)
+	(No client certificate requested)
+	by imap1.dmz-prg2.suse.org (Postfix) with ESMTPS id 90A9713353;
+	Mon, 14 Dec 2026 11:15:11 +0000 (UTC)
+Received: from dovecot-director2.suse.de ([2a07:de40:b281:106:10:150:64:167])
+	by imap1.dmz-prg2.suse.org with ESMTPSA
+	id RxCcGr/PH2uWaQAAD6G6ig
+	(envelope-from <hare@suse.de>); Mon, 14 Dec 2026 11:15:11 +0000
+Message-ID: <8a75a732-d890-42b6-bf47-f6069fa02d3b@suse.de>
+Date: Mon, 14 Dec 2026 12:15:11 +0100
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -82,232 +108,90 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261214-ceph-netfs-retry-transferred-v1-1-d254a4a71bbc@clyso.com>
-X-B4-Tracking: v=1; b=H4sIAAAAAAAC/yXMQQ6CMBAF0KuQWTsJbYAGr2JcYPsrdVHJTDUQw
- t2tunybt5NCEpTOzU6Cd9L0zBXm1JCfp3wHp1BNtrWDsaZjj2XmjBKVBUU2LjJljRBB4C60Yz8
- 443o3Ui0WQUzrr79c/9bX7QFfvicdxwfTmUW+gAAAAA==
-X-Change-ID: 20261214-ceph-netfs-retry-transferred-4d0956717579
-To: Ilya Dryomov <idryomov@gmail.com>, Alex Markuze <amarkuze@redhat.com>, 
- Viacheslav Dubeyko <slava@dubeyko.com>
-Cc: David Howells <dhowells@redhat.com>, ceph-devel@vger.kernel.org, 
- netfs@lists.linux.dev, linux-kernel@vger.kernel.org, 
- Xiubo Li <xiubo.li@clyso.com>
-X-Mailer: b4 0.15.2
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1797246906; l=8358;
- i=xiubo.li@clyso.com; s=20260625; h=from:subject:message-id;
- bh=zVQG2/6k5x++MThhPJVC/zwPXH1BUevz11U2mGU5AY4=;
- b=umaAe8/lIHfYg55+/efOQcawwQHQnRe1LZsA7zOCKwCIeSrzpN2w2wU0X5AdEyeSORR1A8FgK
- Toqf/tUf0doCdy4ULOf4jVY63LW+LMm+ayqTYmkd6AIDHbU9pYSW1qe
-X-Developer-Key: i=xiubo.li@clyso.com; a=ed25519;
- pk=V3NGr0AgAopiUhaLY51ipBkLN5LlcLhjOEfLEq1RoZ8=
-X-Endpoint-Received: by B4 Relay for xiubo.li@clyso.com/20260625 with
- auth_id=840
-X-Original-From: Xiubo Li <xiubo.li@clyso.com>
-Reply-To: xiubo.li@clyso.com
-Content-Transfer-Encoding: 7bit
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH 2/3] nvme-tcp: don't splice the header of a PDU with data
+To: Chris Mason <mason@kernel.org>
+Cc: Keith Busch <kbusch@kernel.org>, Sagi Grimberg <sagi@grimberg.me>,
+ Christoph Hellwig <hch@lst.de>, Jens Axboe <axboe@kernel.dk>,
+ linux-nvme@lists.infradead.org, David Hildenbrand <david@kernel.org>,
+ Josef Bacik <josef@bacik.io>, Hannes Reinecke <hare@kernel.org>,
+ linux-kernel@vger.kernel.org
+References: <20261210192717.31744-1-mason@kernel.org>
+ <20261210192717.31744-3-mason@kernel.org>
+ <4025a21a-c22c-4146-9dc8-e8f9e3e4dcf0@suse.de>
+ <1796989184.1.8630.0@kernel.org> <1797007693.1.15706.0@kernel.org>
+Content-Language: en-US
+From: Hannes Reinecke <hare@suse.de>
+In-Reply-To: <1797007693.1.15706.0@kernel.org>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 8bit
+X-Spamd-Result: default: False [-13.50 / 50.00];
+	SUSE_INTERNAL_BYPASS(-9.00)[];
+	BAYES_HAM(-3.00)[100.00%];
+	NEURAL_HAM_LONG(-1.00)[-1.000];
+	R_DKIM_ALLOW(-0.20)[suse.de:s=susede2_rsa,suse.de:s=susede2_ed25519];
+	NEURAL_HAM_SHORT(-0.20)[-1.000];
+	MIME_GOOD(-0.10)[text/plain];
+	MX_GOOD(-0.01)[];
+	XM_UA_NO_VERSION(0.01)[];
+	TO_MATCH_ENVRCPT_ALL(0.00)[];
+	DKIM_SIGNED(0.00)[suse.de:s=susede2_rsa,suse.de:s=susede2_ed25519];
+	ARC_NA(0.00)[];
+	RBL_SPAMHAUS_BLOCKED_OPENRESOLVER(0.00)[2a07:de40:b281:104:10:150:64:97:from];
+	MIME_TRACE(0.00)[0:+];
+	RCVD_TLS_ALL(0.00)[];
+	FROM_HAS_DN(0.00)[];
+	TO_DN_SOME(0.00)[];
+	DNSWL_BLOCKED(0.00)[2a07:de40:b281:104:10:150:64:97:from];
+	RCVD_COUNT_TWO(0.00)[2];
+	FROM_EQ_ENVFROM(0.00)[];
+	DKIM_TRACE(0.00)[suse.de:+];
+	MID_RHS_MATCH_FROM(0.00)[];
+	RECEIVED_SPAMHAUS_BLOCKED_OPENRESOLVER(0.00)[2a07:de40:b281:106:10:150:64:167:received];
+	RCPT_COUNT_SEVEN(0.00)[10];
+	RCVD_VIA_SMTP_AUTH(0.00)[];
+	DWL_DNSWL_BLOCKED(0.00)[suse.de:dkim];
+	DBL_BLOCKED_OPENRESOLVER(0.00)[suse.de:dkim,suse.de:email,imap1.dmz-prg2.suse.org:helo,imap1.dmz-prg2.suse.org:rdns]
+X-Rspamd-Action: no action
+X-Rspamd-Server: rspamd2.dmz-prg2.suse.org
+X-Spam-Score: -13.50
+X-Spam-Level: 
+X-Rspamd-Queue-Id: 473AF220B7
+X-Spam-Flag: NO
 
-From: Xiubo Li <xiubo.li@clyso.com>
+On 12/11/26 6:44 PM, Chris Mason wrote:
+> On Fri, Dec 11, 2026, at 10:06 AM, Chris Mason wrote:
+>> Only the header gets copied.  The data goes out from
+>> nvme_tcp_try_send_data() with its own msghdr, and that's still spliced.
+>>
+>> I don't love this part, I can send claude back to Christoph's idea and
+>> see if it can come up with a better patch.
+> 
+> The bots tried two versions that only kick in after a failure, and it
+> looks like the copy is still better.
+> 
+> Leaving the request for error recovery does get the socket uncorked
+> first.  But the header still got overwritten when packets were delayed,
+> and if the controller is connecting or being deleted, the request sits
+> there until it times out.
+> 
+> Swapping in a spare pdu does keep the header intact, but it's more code
+> and a page per queue.  It also only helps when the send itself fails.
+> If a reset cancels an inline write, its header can get overwritten the
+> same way, and the copy covers that too.
+> 
+> The copy is at most 76 bytes per pdu, and we already do it for every
+> H2CData header except the last one.
+> 
+Okay then.
 
-When netfslib retries a read subrequest that made partial progress, it
-keeps ->start and ->len, sets up ->io_iter for the remaining part only,
-and expects the filesystem to read from ->start + ->transferred.  CephFS
-ignores ->transferred:
+Reviewed-by: Hannes Reinecke <hare@kernel.org>
 
- - ceph_netfs_issue_read() asks the OSD for ->len bytes at ->start.  The
-   reply is larger than the iterator, so libceph drops it ("get_reply ...
-   data 65536 > preallocated 32768, skipping") and the read never
-   completes.
+Cheers,
 
- - ceph_netfs_prepare_read() computes the object boundary from ->start,
-   so when netfslib merges several subrequests into one retry, the retry
-   can cross an object boundary.  The OSD request is then cut short at the
-   boundary and the rest of the range is cleared to zeros.
-
- - finish_netfs_read() sets ->transferred instead of adding to it, and
-   compares the result with ->len instead of what was left to read.
-
-The OSD path itself never asks for a retry, as it always sets
-NETFS_SREQ_CLEAR_TAIL.  But a read from the cache that fails is marked
-NETFS_SREQ_NEED_RETRY by netfslib and reissued to the server with
-->transferred kept, so a cache read that fails after partial progress
-reaches these paths.
-
-Use ->start + ->transferred and ->len - ->transferred throughout.
-An encrypted read can only continue on an fscrypt block boundary, so
-fail it if ->transferred is not block-aligned.
-
-Tested with a test-only module parameter in finish_netfs_read() that
-makes the first read of a readahead subrequest return half of its data
-without NETFS_SREQ_CLEAR_TAIL, so that netfslib retries the rest
-("short"), or that does so only for the last subrequest
-of a 4MiB object and makes the first subrequest of the next object
-retry without progress, so that netfslib merges both into one retry
-across the object boundary ("merge").  7.4.0-rc2 with ceph-client
-testing 27102e1331bc, vstart cluster with 3 OSDs, rsize=65536, files of
-16MiB+5, 64MiB and 64MiB+4097, 3 rounds (9 reads), each compared with
-the written data:
-
-  case          retries   without this patch    with this patch
-  short         3888      read hangs (*)        9/9 OK
-  merge         60        -                     9/9 OK
-  merge, no     60        -                     3/9 OK (**)
-   prepare_read
-   change
-  short, fsc    1296      -                     9/9 OK
-
-  (*)  16 OSD requests stuck, "data 65536 > preallocated 32768"
-  (**) 32KiB of zeros at the retried object boundaries (4MiB, 12MiB,
-       20MiB, ...) of the two files that are not a multiple of 4MiB
-
-Signed-off-by: Xiubo Li <xiubo.li@clyso.com>
----
-CephFS ignores subreq->transferred when netfslib retries a read
-subrequest that made partial progress: the OSD read is reissued for the
-whole subrequest into an iterator that only covers the rest, libceph
-drops the reply and the read hangs.  The object boundary is also
-computed from the original start, so a merged retry can cross it and
-leave zeros behind.
-
-The OSD path never asks for such a retry by itself, so this was found
-and tested with a test-only injection (described in the commit
-message).  It can be reached for real when a cache read fails after
-partial progress and netfslib retries it from the server.
-
-The patch applies to vfs-7.5.netfs (David's bvecq series) as well.
----
- fs/ceph/addr.c | 43 ++++++++++++++++++++++++++++++-------------
- 1 file changed, 30 insertions(+), 13 deletions(-)
-
-diff --git a/fs/ceph/addr.c b/fs/ceph/addr.c
-index 66aeb41d0a73..67e400134ccc 100644
---- a/fs/ceph/addr.c
-+++ b/fs/ceph/addr.c
-@@ -467,6 +467,8 @@ static void finish_netfs_read(struct ceph_osd_request *req)
- 	struct ceph_osd_req_op *op = &req->r_ops[0];
- 	int err = req->r_result;
- 	bool sparse = (op->op == CEPH_OSD_OP_SPARSE_READ);
-+	/* A retried subrequest has already got the data up to ->transferred */
-+	size_t remain = subreq->len - subreq->transferred;
- 
- 	ceph_update_read_metrics(&fsc->mdsc->metric, req->r_start_latency,
- 				 req->r_end_latency, op->extent.length, err);
-@@ -486,17 +488,18 @@ static void finish_netfs_read(struct ceph_osd_request *req)
- 	if (err >= 0) {
- 		if (sparse && err > 0)
- 			err = ceph_sparse_ext_map_end(op);
--		if (err < subreq->len &&
-+		if (err < remain &&
- 		    subreq->rreq->origin != NETFS_UNBUFFERED_READ &&
- 		    subreq->rreq->origin != NETFS_DIO_READ)
- 			__set_bit(NETFS_SREQ_CLEAR_TAIL, &subreq->flags);
- 		if (IS_ENCRYPTED(inode) && err > 0) {
- 			err = ceph_fscrypt_decrypt_extents(inode,
--					osd_data->pages, subreq->start,
-+					osd_data->pages,
-+					subreq->start + subreq->transferred,
- 					op->extent.sparse_ext,
- 					op->extent.sparse_ext_cnt);
--			if (err > subreq->len)
--				err = subreq->len;
-+			if (err > remain)
-+				err = remain;
- 		}
- 		if (err > 0)
- 			__set_bit(NETFS_SREQ_CLEAR_TAIL, &subreq->flags);
-@@ -515,7 +518,7 @@ static void finish_netfs_read(struct ceph_osd_request *req)
- 						 false, err,
- 						 req->r_start_latency,
- 						 req->r_end_latency);
--		subreq->transferred = err;
-+		subreq->transferred += err;
- 		err = 0;
- 	}
- 	subreq->error = err;
-@@ -536,6 +539,7 @@ static bool ceph_netfs_issue_op_inline(struct netfs_io_subrequest *subreq)
- 	struct ceph_mds_client *mdsc = ceph_sb_to_mdsc(inode->i_sb);
- 	ssize_t err = 0;
- 	size_t len;
-+	u64 pos;
- 	int mode;
- 
- 	if (rreq->origin != NETFS_UNBUFFERED_READ &&
-@@ -543,7 +547,7 @@ static bool ceph_netfs_issue_op_inline(struct netfs_io_subrequest *subreq)
- 		__set_bit(NETFS_SREQ_CLEAR_TAIL, &subreq->flags);
- 	__clear_bit(NETFS_SREQ_COPY_TO_CACHE, &subreq->flags);
- 
--	if (subreq->start >= inode->i_size)
-+	if (subreq->start + subreq->transferred >= inode->i_size)
- 		goto out;
- 
- 	/* We need to fetch the inline data. */
-@@ -572,14 +576,16 @@ static bool ceph_netfs_issue_op_inline(struct netfs_io_subrequest *subreq)
- 		return false;
- 	}
- 
--	if (subreq->start >= iinfo->inline_len) {
-+	pos = subreq->start + subreq->transferred;
-+	if (pos >= iinfo->inline_len) {
- 		ceph_mdsc_put_request(req);
- 		err = -ENODATA;
- 		goto out;
- 	}
- 
--	len = min_t(size_t, iinfo->inline_len - subreq->start, subreq->len);
--	err = copy_to_iter(iinfo->inline_data + subreq->start, len, &subreq->io_iter);
-+	len = min_t(size_t, iinfo->inline_len - pos,
-+		    subreq->len - subreq->transferred);
-+	err = copy_to_iter(iinfo->inline_data + pos, len, &subreq->io_iter);
- 	if (err == 0) {
- 		err = -EFAULT;
- 	} else {
-@@ -610,8 +616,13 @@ static int ceph_netfs_prepare_read(struct netfs_io_subrequest *subreq)
- 	u64 objno, objoff;
- 	u32 xlen;
- 
--	/* Truncate the extent at the end of the current block */
--	ceph_calc_file_object_mapping(&ci->i_layout, subreq->start, subreq->len,
-+	/*
-+	 * Truncate the extent at the end of the current block.  A retry keeps
-+	 * ->start and ->len and continues from ->start + ->transferred.
-+	 */
-+	ceph_calc_file_object_mapping(&ci->i_layout,
-+				      subreq->start + subreq->transferred,
-+				      subreq->len - subreq->transferred,
- 				      &objno, &objoff, &xlen);
- 	rreq->io_streams[0].sreq_max_len = umin(xlen, fsc->mount_options->rsize);
- 	return 0;
-@@ -629,7 +640,8 @@ static void ceph_netfs_issue_read(struct netfs_io_subrequest *subreq)
- 	int err = 0;
- 	u64 len;
- 	bool sparse = IS_ENCRYPTED(inode) || ceph_test_mount_opt(fsc, SPARSEREAD);
--	u64 off = subreq->start;
-+	/* A retry continues from where the previous attempt stopped. */
-+	u64 off = subreq->start + subreq->transferred;
- 	int extent_cnt;
- 
- 	if (ceph_inode_is_shutdown(inode)) {
-@@ -645,7 +657,12 @@ static void ceph_netfs_issue_read(struct netfs_io_subrequest *subreq)
- 	// PAGE_SIZE and fscrypt blocks are at most PAGE_SIZE.  What needs to
- 	// happen is for the fscrypt driving to be moved into netfslib and the
- 	// data in the cache also to be stored encrypted.
--	len = subreq->len;
-+	len = subreq->len - subreq->transferred;
-+	if (IS_ENCRYPTED(inode) &&
-+	    WARN_ON_ONCE(!IS_ALIGNED(subreq->transferred, CEPH_FSCRYPT_BLOCK_SIZE))) {
-+		err = -EIO;
-+		goto out;
-+	}
- 	ceph_fscrypt_adjust_off_and_len(inode, &off, &len);
- 
- 	req = ceph_osdc_new_request(&fsc->client->osdc, &ci->i_layout, vino,
-
----
-base-commit: 27102e1331bc102fb241ecd79091024b605a566d
-change-id: 20261214-ceph-netfs-retry-transferred-4d0956717579
-
-Best regards,
---  
-Xiubo Li <xiubo.li@clyso.com>
-
-
+Hannes
+-- 
+Dr. Hannes Reinecke                  Kernel Storage Architect
+hare@suse.de                                +49 911 74053 688
+SUSE Software Solutions GmbH, Frankenstr. 146, 90461 Nürnberg
+HRB 36809 (AG Nürnberg), GF: I. Totev, A. McDonald, W. Knoblich
