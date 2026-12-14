@@ -1,52 +1,59 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=91.218.175.220
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797236883;
-	b=n6RSFfRM2M2M61LVGYkFSlUBhxRnpnHJ1ppi4xOxCB4npyy53OeoFJkwmLieSMZpj9kg
-	 8jar7InAYG3ayElRLO1TKFT/AJ2GeE2FYDUsFezKXdKL5ulmkxP8hheDOwzCpg7WL+Ykx
-	 aTYgHt0oe/M8/HHqBVznYWnHR7HoJ++zvJZUddULGUGB3XfZvBouw8l3xLuy8SPrJCf+3
-	 UqrSxKAJlSIWGpq5hEtH4Leu1zWEOGGRtvPLbnoRb5i6WDMAjElOtjzAq6S3KrTa3oSJ8
-	 OmZe15uPQQK/+sYgMFBBWjBSAA4eMjAwIba6Diug31r4sg3nRAouGX0lM2y9HQ2wgKg==
+	t=1797236887;
+	b=Lp9tmaM69kvMqJNVSqBUWK4QZ8LDZqt2qxh9+5RjZxJjM18hoCnTvj5OXwTo7c7HsZ2J
+	 nrcmhp3+YSNXJOeLx0A0QF5cXgzxDWbQpxEsFEZcTC/hWT59BpYAD7PH0aIIL/4yEKJZB
+	 k5fkbO2dvNMh4zjqg58i1oyI9FC7r2qLPEQQzFv9VRNh5Hvnx4SxZfl9FMMy7iqhk3OYB
+	 0FJ4l2yRBsMwgdL/yvndHe0jFdD/KWHA093s+Q+q6QoougPdXdkJ1gHhxH6devm0+QVSj
+	 1xpaJcTVmp9/tfn1JN6M/zPXWds3K0SGfWIePN6mqBrDWG0eHhpnXwOWW2H+YTSLQSQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797236883;
-	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
-	 X-Mizu-Trace-ID:X-Migadu-Flow:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding:Subject:From:To:Cc:In-Reply-To:References:
-	 Date:Message-Id:X-Mailer:X-Developer-Signature:X-Developer-Key;
-	bh=nzV/kh1IgKgkrpni8iKsC4RvzZaCIBCs/p0xOV6Ni5k=;
-	b=0jJpni199rdUA7Y+cag1lgPALDLs8utjnOBdLSWV6Uob4tulluSNBklmNpxRlzXf/Cf0
-	 4yzbToKr87rEn6grH3HZRXHVDZMmtd41dy8v7qniuwvawMuStY3gUJHd54eCyZAJh9BMt
-	 +BACXyBk+KcZ2QQ5Z3E8fHbdARL1w1drTjsOmTzo5nmWPb2TkhWK/PlThtcoYI+GGpui0
-	 BRGb5IlcvR/0o6n29g4B6QUwhORB4Bzm5UXwWNqvL7M71eVajOU0LhzTjiK1cvKFgAl4a
-	 QsUZ0HgZNSI8v6aIHgyOeyPTwkYf9lCWt2vwYz8mJi92QSByf8y/rY43zZvRaG9zZiA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797236887;
+	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:
+	 In-Reply-To:References:Auto-Submitted:Content-Type:
+	 Content-Transfer-Encoding:MIME-Version;
+	bh=oj2zs7YpNjut+Fle9NDI2/nVbuq1xcuWOh/20pAlrQ0=;
+	b=1ldj9eWaTQB5fPSrpHJtsvhOsnzHLeA3DfI+MbR1B8sndPn+68glaTXhitTCYzZ3Aj5L
+	 q20XBViyX4i/nAMla5EIbk8jXyeAY/9OMQjZTrch+USuP1GUzllYf8w9S4X1dY6iuFQ8a
+	 7JAGwclk3eMcJWqk9DfhXjqZQ8qx0ycDYHjcu0/uqhLY7N7WAHu4WDbxXtODntiuoK5Fj
+	 YFnF3I9RNjBIWWTlaex+Q/Ry23x2fzsIhVn5UqT5BpGBUWlLNK8+fncf+JiqoWWgv1A9L
+	 aIKrtOvs4OYhhuzVepFVGhE7H8HdeTXMdX2hIYmJ0zGOy5EDvm5VOyclof5uES/el5g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.dev;
-	spf=pass smtp.mailfrom=linux.dev;
-	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=swNXp41m;
-	arc=none smtp.remote-ip=91.218.175.220
-Received: from mta0.migadu.com (out-220.mta0.migadu.com [91.218.175.220])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=C0F05SDg;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4D485606A327
-	for <linux-kernel@vger.kernel.org>; Mon, 14 Dec 2026 08:28:03 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4D485606A327
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 45C8E606A327;
+	Mon, 14 Dec 2026 08:28:07 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=swNXp41m
-X-Envelope-To: linux-kernel@vger.kernel.org
-DKIM-Signature: a=rsa-sha256; bh=oS8hf9DMMWAIlpy/i5hsAXWrPpbk8CAPDxBEXbRLFKE=;
- c=simple/simple; d=linux.dev;
- h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
- t=1797236881; v=1; x=1797841681;
- b=swNXp41mPEKzfTEkSDeIArlfMPYTWFV0P2BNt5SZy2UnZc9/Us//fO/v0IHsAE5uSD8yAxkp
- l4gDNjjKdAp6idC+uZbqxeq3hZGvc5oblUHvmstQWZILVVZ+K8n/54wCJcJRHlSvBuPFVsE3X47
- lcOKnwO7TElz6j0tgDajaNhg=
-X-Envelope-To: linux-kernel@vger.kernel.org
-Received: by smtp.migadu.com with ESMTPS id ce9481106faeeb11;
-	Mon, 14 Dec 2026 08:28:01 +0000
-X-Mizu-Trace-ID: ce9481106faeeb11
-X-Migadu-Flow: FLOW_OUT
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=C0F05SDg
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 71DEA1F00936;
+	Mon, 14 Dec 2026 08:28:06 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797236887;
+	bh=oj2zs7YpNjut+Fle9NDI2/nVbuq1xcuWOh/20pAlrQ0=;
+	h=From:To:Cc:Subject:Date:In-Reply-To:References;
+	b=C0F05SDgcaJTi972jL74iR6pa7tf4JYw7Fo33VvBBLfAdYL12J3eYQU28MjZJ2VcN
+	 MtwLxQTbWUnT7gfCiJtFDaFWt6QNn4XSRjk2pXiH8I2z7KJ/rK4+kvznzWmUN2Zptv
+	 POviTw3ESzIm18NLVwQ3X4ydl+xPkd9vpy+VSZ8k+vx4WC0z9uemrs48JyRkiOqaqg
+	 4ARcw4/Drhpu0DY4Dx//ebu+NdfvXgJbJtOxkKMkxEcg0HmEayBzfzY2zu/IDlUURr
+	 8q+NAvJ3VAFLOb/xPrUMOikxe7/74WDH6eDWwb7cpofwMfFqwc1rtx0L+xBqS9iZHt
+	 vKy829NlvQqig==
+From: netdev-bot+sinfo@kernel.org
+To: javen <javen_xu@realsil.com.cn>
+Cc: hkallweit1@gmail.com, nic_swsd@realtek.com, andrew+netdev@lunn.ch,
+ davem@davemloft.net, edumazet@google.com, kuba@kernel.org, pabeni@redhat.com,
+ horms@kernel.org, netdev@vger.kernel.org, linux-kernel@vger.kernel.org
+Subject: 
+ Re: [PATCH net v2] r8169: use new Tx descriptor format for TSO on RTL8127A
+Date: Mon, 14 Dec 2026 08:28:06 +0000
+Message-ID: <179723688600.3294.655654275163673935@kernel.org>
+In-Reply-To: <20261214082344.1762-1-javen_xu@realsil.com.cn>
+References: <20261214082344.1762-1-javen_xu@realsil.com.cn>
+Auto-Submitted: auto-generated
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -56,65 +63,26 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-Subject: Re: [PATCH 2/2] iio: accel: add a driver for the Bosch BMA530 and
- BMA580
-From: Siratul Islam <siratul.islam@linux.dev>
-To: Siratul Islam <siratul.islam@linux.dev>
-Cc: Haipeng Lin <jimmie.lin@gmail.com>, Jonathan Cameron <jic23@kernel.org>, 
- David Lechner <dlechner@baylibre.com>, 
- =?utf-8?q?Nuno_S=C3=A1?= <nuno.sa@analog.com>, 
- Andy Shevchenko <andy@kernel.org>, Rob Herring <robh@kernel.org>, 
- Krzysztof Kozlowski <krzk+dt@kernel.org>, 
- Conor Dooley <conor+dt@kernel.org>, linux-iio@vger.kernel.org, 
- devicetree@vger.kernel.org, linux-kernel@vger.kernel.org
-In-Reply-To: <179723614277.1816.13837966147431726003.b4-review@b4>
-References: <20261213-b4-bma530-v1-0-4fc743693cef@gmail.com>
- <20261213-b4-bma530-v1-2-4fc743693cef@gmail.com>
- <179723614277.1816.13837966147431726003.b4-review@b4>
-Date: Mon, 14 Dec 2026 14:27:55 +0600
-Message-Id: <179723687568.15002.9963691466804287467.b4-reply@b4>
-X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=openssh-sha256; t=1797236877; l=1085;
- i=siratul.islam@linux.dev; h=from:subject:message-id;
- bh=oS8hf9DMMWAIlpy/i5hsAXWrPpbk8CAPDxBEXbRLFKE=;
- b=U1NIU0lHAAAAAQAAADMAAAALc3NoLWVkMjU1MTkAAAAg+/WbDJbmZCHSQKMbMrWYNr61BdGVW
- 3NQdfyhdtvQb5IAAAAGcGF0YXR0AAAAAAAAAAZzaGE1MTIAAABTAAAAC3NzaC1lZDI1NTE5AAAA
- QJV++5gc1BUmGQThPqAXqmWsEaS8N4RzYyYBdTu4OUDIEPab0cz7LmC2qg+FctRrgdjfVKDbc6F
- xLpgALZvzggU=
-X-Developer-Key: i=siratul.islam@linux.dev; a=openssh;
- fpr=SHA256:4URYBhQs9vb0OrhRK81uLHzlUhHomCc1AVj7iJwN1OE
 
-On 2026-12-14 14:15:42+06:00, Siratul Islam wrote:
-> > Add a basic I2C driver for the BMA5 family of accelerometers with raw
-> > acceleration and temperature read on demand with selectable range and
-> > output data rate in continuous mode, and a mount matrix.
-> > 
-> > Feature engine and FIFO are not implemented and left unused.
-> > 
-> > Add MAINTAINERS entry for the driver and dt binding.
-> 
-> Remove it from this commit
-By it I meant the binding entry**
-> 
-> > Register layout based on datasheets.
-> > +	switch (val) {
-> > +	case BMA530_CHIP_ID_XT2575:
-> > +	case BMA530_CHIP_ID:
-> > +		indio_dev->name = "bma530";
-> > +		break;
-> > +	case BMA580_CHIP_ID:
-> > +		indio_dev->name = "bma580";
-> > +		break;
-> > +	default:
-> > +		return dev_err_probe(dev, -ENODEV,
-> > +				     "unexpected chip ID 0x%02x\n", val);
-> 
-> Don't fail here. Since the register mapping is the same, we don't need
-> to confirm which one it is. Just continue with a dev_info().
-> Or you cant just use client->name.
-Sorry for the typo. I meant you can just use client->name.
-> 
+Hi!
 
+This is an automated message. This series looks like a fix, but its
+commit messages seem to be missing some information:
 
+ - How the issue was discovered, e.g. hit in production, hit during
+   development, syzbot report, manual code inspection, LLM or static
+   analysis tool scan.
+
+ - Whether the issue was actually triggered, or is only theoretical
+   (e.g. found by LLM and not proven at runtime). If it was triggered
+   please include the symptoms, like the stack trace or kernel messages.
+
+Please do not repost the series just to address the above. Instead,
+reply to this email with the missing information, so that reviewers
+can take it into account.
+
+*IMPORTANT*: If you do repost (for other reasons) - please include
+the relevant info in the cover letter or commit messages.
+-- 
+The evaluation is done by an LLM so it may be wrong, if you think
+that is the case please reply and explain.
