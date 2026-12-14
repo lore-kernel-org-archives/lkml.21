@@ -1,73 +1,55 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797281192;
-	b=PC3c6WxfxECxJoE0UoRUetWN+ad6Y4HWdFhIkNRZc5wGGp5msvHxtvlGzuGdQoT9fm3k
-	 EOE6cCuiqnOuXTnTICTB893SUSvCLErMEDXCwOrtIyk1aU+5pDBjhl6g+6Zv9GERjb3dt
-	 P5eTrtMHPlkbX0VlB2JwoeVS7fGDuEcUrisNcoc9jTFYJoQRG9XvsczH1ef3rcJmXqJ+k
-	 6OiZRTphI8dqMRwOc1/Ack4f2elMYZwXIWGv7uysAKbrmAgbjcPYOxunDFo9hROdF03lQ
-	 d3koCWUJ0Z37SJaFJX6V3A8nx1w322JpnR4ABV9MxZ6nyN8PHbQa0P4XukLnDgwvXoA==
+	t=1797281297;
+	b=FLq1cUcxAExci0HcyguQ2uoeWqE9//JHA6Q9NHbHGhT60HA4T3WYXoJE4E/Gcx+98B5Q
+	 0eRZ959S8Bpnt72CrgxImZXUtsjr7XOrXSoXbWQ3OhjKJuEzu+FfqWZ0Ii7Ia9l1x0GW9
+	 GGymh2LpFOK5RfLz3poQa2dzO/LX8Gg8Al17qLeZidBUJXuvY+7wnbPyE4xa/S/+aD/l8
+	 8Igm4WBVCY/ZF/LnsovwlwC0LrmNsRBtzzMBvkGimpuncDZZRA7zvP+Wo8Pj6Q8GX8kvm
+	 2fvDI+DfWcBi1BSwBsk7vfFm1CUY2CSr9Fw75fBbMhTtjtBCixyF2fKiASaU1QUR81g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797281192;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=jCl8KaDECNoFlA3wKg/Q8jM30T+7Z58laVEf5Kf6ZnA=;
-	b=nIFRpG19SAnObfrh33IrMjhcZxznKniUmyyngQh4mFR7V8bqUKS0Xy/PNJ1s9jt7cX+d
-	 TBciloNdbp0XGjrMSUySiOmygu6Rs2+4kVRvfkm9SBAPXT/rbkxQPJ0cu8y2K8EG7e4gi
-	 K78/c4Aa5RlxHhaI6T2DxAySVi9eCMbNLBxXG5t5gQd0IGG9hMegMwP5gwaMeMfz+OPpT
-	 UUdxbnnICnesIT3M1EntxLxcoljLpyVFvaem5HB2E7s18Liam1eacGbI013y/h29nM6PX
-	 ATe2wK+sP8zIYj1nTZkhZ+3sp6+Vcygef5fVVIAUroYIZbp4COZu6q6hIx0t2tfvHZQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797281297;
+	h=Received:DKIM-Signature:Received:X-Forwarded-Encrypted:
+	 X-Gm-Message-State:X-Received:MIME-Version:References:In-Reply-To:
+	 From:Date:X-Gmail-Original-Message-ID:X-Gm-Features:Message-ID:
+	 Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
+	bh=4YKCJtI0Gkm43ixam/yNSk8ptMd0E93lJxhXM5kzWbc=;
+	b=u/IFnRW1Bwi7caOuxKgkbGhk6I1VWZ45Q+gEk4JXUdbq+h6SccQMl0EkKkd3nzfNZOJP
+	 LitDJbYi7cewdWiZIBOijb2mNqJF2O06qCIF0u0Y1I5q9YgODkspZHEoURu0eoEpGgGIR
+	 BnfPKfXRXtKTxQti4rwF2VTE8M0iByCZTq9lIauBXHBYpoD5KvVyWgw+ShdN5QJXegqUD
+	 xzIaaf2kMB937gmuvQaCTHGNgMOmvKm3qpCT493ajtrZX4mFZpH6kEAP4yHolHAEaBZOn
+	 PnqQSYY/N6cZZUwLIImCNIcAqXPvhOBXM6ZT/c4X38KQQ6gf1Gz48M6Ax2QwkqSOS+w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=evz01w+a;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=TYao1fGy;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with UTF8SMTPS id 3FFF3606A336;
-	Mon, 14 Dec 2026 20:46:31 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CC509606A693
+	for <linux-kernel@vger.kernel.org>; Mon, 14 Dec 2026 20:48:17 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=evz01w+a
-Received: by smtp.kernel.org (Postfix) with UTF8SMTPSA id 4E44D1F00936;
-	Mon, 14 Dec 2026 20:46:31 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=TYao1fGy
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 709DC1F0156A
+	for <linux-kernel@vger.kernel.org>; Mon, 14 Dec 2026 20:48:17 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797281191;
-	bh=jCl8KaDECNoFlA3wKg/Q8jM30T+7Z58laVEf5Kf6ZnA=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=evz01w+ajHQ5+9sMHZvsx+LLh8qLY3Pba6Hr+kTovGrfXvNXzWfLXndeLyYma5QQu
-	 fUnNKf7hUOEVJtF6IVWu3FcFqL9xbg6CYSv8Kl1hf3fVi0R9WmxCo142QJ1v/lrkQo
-	 0CvmwNm/4Pj5clEal6P+EcF2102vD6g1DEXcbRr2QFfilZtyvaA4zjOwx2dBweHFUm
-	 XGWDarJZArLayHCyY0coRPjIAnEQZRbKMR+DUypMRDqNVTEoomXjUylKsD2RIu5ghC
-	 ns8NP89DM+8uDePVOiRClepFg6ZdqCW7SrS5T0xq2/zcLy0E3Bk2lzCx8TVIivunY/
-	 OUEF/xCt0TpfQ==
-Date: Mon, 14 Dec 2026 22:46:28 +0200
-From: Jarkko Sakkinen <jarkko@kernel.org>
-To: James Bottomley <James.Bottomley@hansenpartnership.com>
-Cc: keyrings@vger.kernel.org, linux-doc@vger.kernel.org,
-	linux-integrity@vger.kernel.org, linux-kernel@vger.kernel.org,
-	linux-security-module@vger.kernel.org,
-	Alec Brown <alec.r.brown@oracle.com>,
-	Ard Biesheuvel <ardb@kernel.org>,
-	"Daniel P. Smith" <dpsmith@apertussolutions.com>,
-	David Howells <dhowells@redhat.com>,
-	Dmitry Kasatkin <dmitry.kasatkin@gmail.com>,
-	Eric Snowberg <eric.snowberg@oracle.com>,
-	James Morris <jmorris@namei.org>, Jason Gunthorpe <jgg@ziepe.ca>,
-	Jonathan Corbet <corbet@lwn.net>,
-	Jonathan McDowell <noodles@meta.com>,
-	Justin Stitt <justinstitt@google.com>,
-	Mimi Zohar <zohar@linux.ibm.com>, Paul Moore <paul@paul-moore.com>,
-	Peter Huewe <peterhuewe@gmx.de>,
-	Randy Dunlap <rdunlap@infradead.org>,
-	Roberto Sassu <roberto.sassu@huawei.com>,
-	Ross Philipson <ross.philipson@gmail.com>,
-	"Serge E. Hallyn" <serge@hallyn.com>,
-	Shuah Khan <skhan@linuxfoundation.org>
-Subject: Re: [PATCH v2 29/32] KEYS: trusted: Support TPMKey PolicyOR branches
-Message-ID: <ayBVpJ7BogKMC5m_@kernel.org>
-References: <20261214021420.1799762-1-jarkko@kernel.org>
- <20261214021420.1799762-30-jarkko@kernel.org>
- <f93c6958f38149d82a46a205e94842cd69209dac.camel@HansenPartnership.com>
- <ayBT319uW3J5ajJR@kernel.org>
+	s=k20260515; t=1797281297;
+	bh=4YKCJtI0Gkm43ixam/yNSk8ptMd0E93lJxhXM5kzWbc=;
+	h=References:In-Reply-To:From:Date:Subject:To:Cc;
+	b=TYao1fGyDDhXxj94SF6XQES2xp+Ah3HPWlHU5PBYUIPKET8mWtkLNNIkemiWtX9Qk
+	 3H0fZnLR1wpSycRYtcl5DvqlNWygpRfBk1fTVYfLgVBlQwnvn3mOMkwLk62lvi12Uu
+	 VTW8T55dnRztLBuIYSufSNlIaELzeWnacldyCDxjhrWj1QFLc1Jb9F8e9bx86xT4v5
+	 Wqdby1m0zBlw82LIb72ZkicyG84J4audlzaELUG4nSN5LBHMMgoLB7+3ajcArqku+E
+	 fDAVWMZCQuEm8v8xG3745J0bLFNQEiseCLwGMc4nB1wRWcbUbMRkiDyiW/bcmOxjSo
+	 rHZo8dEIb/VEg==
+Received: by mail-lf1-f41.google.com with SMTP id 2adb3069b0e04-5c3a0d969c4so2911477e87.0
+        for <linux-kernel@vger.kernel.org>; Mon, 14 Dec 2026 12:48:17 -0800 (PST)
+X-Forwarded-Encrypted: i=1; AL+hErHvhgsKE0aZjxbTx8V3MLhXpWPJ2mI0fYUEgjsPGRmTkHhJ8AHJNAe6kLfqcEpghPLmwYek/vMlKm9i4MQ=@vger.kernel.org
+X-Gm-Message-State: AB4q+uEaxP1fwV3CdJlLchuwd38GLXlM9wBKvmFi711UP9Fmd6RyBNYQ
+	duYL7uoTxbtZDaUcLv07t9Zw+FxAgjrFgXg0t5Eyj2MSB/sDQbWC8YxbrRsjPMoftdj33NCnMnc
+	c0Kw2EAcOUoM23S4SkPF/+fuqPqqnDc8=
+X-Received: by 2002:a05:6512:10d2:b0:5bf:b144:fcbd with SMTP id
+ 2adb3069b0e04-5c518968a4cmr2314424e87.42.1797281296260; Mon, 14 Dec 2026
+ 12:48:16 -0800 (PST)
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -77,65 +59,44 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <ayBT319uW3J5ajJR@kernel.org>
+References: <20261213-cs75xx-gpio-parent-irq-v1-0-3df4e9476594@gmail.com> <20261213-cs75xx-gpio-parent-irq-v1-1-3df4e9476594@gmail.com>
+In-Reply-To: <20261213-cs75xx-gpio-parent-irq-v1-1-3df4e9476594@gmail.com>
+From: Linus Walleij <linusw@kernel.org>
+Date: Mon, 14 Dec 2026 21:48:01 +0100
+X-Gmail-Original-Message-ID: <CAD++jLmgt+Eh+rsN8U2O37vZHDK=ppfsrb9L6VzHOram4nM+jw@mail.gmail.com>
+X-Gm-Features: Aa3M54qixfFgPOSkGyEGcNJfcp4wyxUDbjxnCUu2Z9pvsT38cTCLxMt__ZOKS4g
+Message-ID: <CAD++jLmgt+Eh+rsN8U2O37vZHDK=ppfsrb9L6VzHOram4nM+jw@mail.gmail.com>
+Subject: Re: [PATCH RFC 1/2] gpio: Allow gpiolib to request a dedicated
+ cascade IRQ
+To: filipp.dunsky@gmail.com
+Cc: Bartosz Golaszewski <brgl@kernel.org>, linux-gpio@vger.kernel.org, 
+	Thomas Gleixner <tglx@kernel.org>, Jonathan Corbet <corbet@lwn.net>, Shuah Khan <skhan@linuxfoundation.org>, 
+	Randy Dunlap <rdunlap@infradead.org>, linux-doc@vger.kernel.org, 
+	linux-kernel@vger.kernel.org
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
 
-On Mon, Dec 14, 2026 at 10:38:59PM +0200, Jarkko Sakkinen wrote:
-> On Mon, Dec 14, 2026 at 01:43:56PM -0500, James Bottomley wrote:
-> > On Mon, 2026-12-14 at 04:14 +0200, Jarkko Sakkinen wrote:
-> > > A PolicyOR digest alone does not tell the kernel which assertions to
-> > > execute. Follow the tpm2-library policy compiler: each branch starts
-> > > with PolicyRestart and the closing PolicyOR supplies the ordered list
-> > > of branch digests.
-> > > 
-> > > Verify each branch before replay and hash the concatenated digests
-> > > without their wire lengths. Skip the remaining alternatives after a
-> > > successful branch and try the next one only on an assertion mismatch.
-> > > Also accept a single path whose digest is in a PolicyOR list.
-> > > 
-> > > Allocate the branch stack for the root and at most one branch per
-> > > command. Keeping the digests on the kernel stack exceeds the default
-> > > frame size limit on i386 with Clang.
-> > 
-> > The current ASN.1 spec has no PolicyOR statement, largely because it
-> > already contains Signed policy, which is effectively a mutable
-> > implementation of PolicyOR ... and you can make it immutable simply by
-> > shredding the key if that was the desire.  The reason is it's simply
-> > easier to add single policy strands to existing keys one at a time to
-> > make up the complete OR policy ... which can't be done with the true
-> > policyOR because it has to be created all at once because of the lack
-> > of mutability.
-> > 
-> > However, if PolicyOR were to be implement, it would be implemented
-> > identically to how signed policy works using the authPolicy sequence.
-> > 
-> > https://www.hansenpartnership.com/draft-bottomley-tpm2-keys.html#section-5
-> > 
-> > except that the prefix in 
-> > 
-> > https://www.hansenpartnership.com/draft-bottomley-tpm2-keys.html#section-5.1.2
-> > 
-> > would allow for the PolicyOR as well as PolicyAuthorize (and the prefix
-> > would become mandatory).  That way the same mechanisms would easily
-> > work for both.
-> > 
-> > You can see how this works (for PolicyAuthorize) in the original policy
-> > patch posting:
-> > 
-> > https://lore.kernel.org/linux-integrity/20240524130459.21510-7-James.Bottomley@HansenPartnership.com/
-> > 
-> > Where most of the added complexity is processing the signatures and
-> > looping over the policy strands is quite easy.
-> 
-> I'll extend to PolicyAuthorize as it does not require a lot and is
-> important, and retain Or.
+Hi Fil,
 
-This came up also at work where the infrastructure would be used for
-school laptop provisioning (for upper secondary / high schools at 
-Germany and Finland), and PolicyAuthorize is required.
+thanks for your patch!
 
-So yeah, let's do both, and give robustness to choose for each use
-case.
+On Sun, Dec 13, 2026 at 8:42=E2=80=AFPM Fil Dunsky via B4 Relay
+<devnull+filipp.dunsky.gmail.com@kernel.org> wrote:
 
-Br, Jarkko
+> +       if (gc->can_sleep || girq->threaded || girq->parent_handler ||
+> +           girq->per_parent_data || girq->parent_handler_data ||
+> +           girq->num_parents !=3D 1 || !girq->parents || !girq->parents[=
+0] ||
+> +           girq->first || gpiochip_hierarchy_is_hierarchical(gc) ||
+> +           !(girq->chip->flags & IRQCHIP_IMMUTABLE))
+> +               return ERR_PTR(-EINVAL);
+
+All other things aside this if-clause is completely unreadable, create a st=
+atic
+bool helper function that check all conditions one at a time, with
+explanations about each bail-out criteria.
+
+This code is supposed to be read by humans and this isn't human-readable.
+
+Yours,
+Linus Walleij
