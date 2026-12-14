@@ -1,74 +1,101 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.134.164.104
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.219.43
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797266574;
-	b=cNe+7JRguUwbSYEyyON2QA6DSAJ42rL6WNis+V+MVoMmvDN3ZVN0T+OfapLBWjWmKYcA
-	 KZc3zvcWsfTbfHpfdEEF4hK2UTmlZ8gg1IH9jitKVzKJWgakxxDIOGn2wKk2X7S53EUaT
-	 qV8x3UrHmX2mfQcMCmxdk5RYaf/bof91C+azHCir6j/nFxMHs/fHKfzHbfleaThkhcHU6
-	 L1s85Hpzlf5MfnfurA7Ohm1o/AHGm1sNUNIfZhyWwU9MK/BDE3vfgszJ0X8aUzecHVtyi
-	 Bo3kJHgDSRw1yRmBSIufQRmx9bdiwGxu+bCzgLfItARDeQcQVOhZgkYWl9n16xuFTqg==
+	t=1797266658;
+	b=SbNztDNG01KlbwbS2pBUi34/b0pGXH4c+3raFe6NWrNWkvwL6RBKJYRVEFjw2dhmlJ6G
+	 D4EWVdK8e8YCX0sv45KcQj3qk+QD886c4eQR8Mng7iyPov7UqOE0m3ESJHTdGeBWdcDA0
+	 SL+XgvrYo4NZT9Gr6wj7wAvEi8p4cjTJN0X2Bu9+08uAsvBpOLriajsyVQSlgzZAxWNmx
+	 CHlyYcCFtKShQL/dIN1vtGlVqL0S/elhySRByfLQPI8XNGZYiOSbFdlc/dbh502iLi33F
+	 EW/AsGCaseStp+04KqRAFopTHLPTBU15YjtghPVruqvR2yeB2/uHLauxpqrmvjjWidQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797266574;
-	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
-	 X-IronPort-AV:Received:From:To:Cc:Subject:Date:Message-Id:X-Mailer:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=ux19dI6VkD9HK5TqSjrlazusYu4pHSjZSiQ0MYgjGTg=;
-	b=PPLAhUn9EMBxYRofNZYLrkj0g/9/x1EK8a+ZWi0WMw/Cs9UIOuf5SezhOMwNCMYdCLFr
-	 eoMiLGZFyRh4ux6QmYfiq4qjisdeGjaQpFJkBHg86dSYJaT1qZUzBTLBdjSHzOmmCi+kB
-	 6KWsYIdLhcjpxD2hG80R+Ygna5hvYt7lu/68fdp+wSPIMCrdmsCqjDuVJlZeVLrhe2DW2
-	 cJrjcMLmfUk89njTvVGzNvKpfB8QixD5EKcJkOmN4gsg5GUZK8EBRcw6ZiiUv4S7qZ5qf
-	 uRMES2BRXN/HEE+PSUEKDfBVZUmCIXce5fD+CREmqQM707eYZLDZu9GTAicG7Nnxf6g==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797266658;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 Date:From:To:Cc:Subject:Message-ID:References:MIME-Version:
+	 Content-Type:Content-Disposition:In-Reply-To;
+	bh=I3qI+RK7UaPZhFB1/HMoloALSGBVZA7vV/4Fjfm1YPI=;
+	b=UN9K1qxFKoDn36bou5Uzwg/zczkdmCGpIE1WuJ7T8x3a2gUQcVuyBA14fOn/WKleo71y
+	 FQgdJhVDzO+73NP0Kyv7tiWdd7LFd0w8i5bWiLxG4+j7CYXAWy3tZvEVMhD/fxj3sWUan
+	 PuCHEyOd7D0TyF+rj6qfnctuO1f5Y13Xf8YdR8WW22B9Jpkn4DwID313BchqbGYlVF8/i
+	 jhvmpKw9w5XIH2MkZk1jnBUEro43MT4nIHzKvmZ57tX2dyYftGLlEMr299yr2oBEFV+G3
+	 F/o2VQ/ppiFf0AcM1urXpmv36T+gECFkU38+69thy9uNjhGDkYqGAnOEFp55wYC2ZXA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=inria.fr;
-	spf=pass smtp.mailfrom=inria.fr;
-	dkim=pass header.d=inria.fr header.i=@inria.fr header.a=rsa-sha256 header.s=dc header.b=i9favMzE;
-	arc=none smtp.remote-ip=192.134.164.104
-Received: from mail3-relais-sop.national.inria.fr (mail3-relais-sop.national.inria.fr [192.134.164.104])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+	dmarc=pass header.from=rowland.harvard.edu;
+	spf=fail smtp.mailfrom=g.harvard.edu;
+	dkim=pass header.d=rowland.harvard.edu header.i=@rowland.harvard.edu header.a=rsa-sha256 header.s=google header.b=RXpC5bUO;
+	arc=none smtp.remote-ip=209.85.219.43
+Received: from mail-qv1-f43.google.com (mail-qv1-f43.google.com [209.85.219.43])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AE66C606A6A2
-	for <linux-kernel@vger.kernel.org>; Mon, 14 Dec 2026 16:42:52 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org AE66C606A6A2
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=inria.fr
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=inria.fr
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9F67B606A327
+	for <linux-kernel@vger.kernel.org>; Mon, 14 Dec 2026 16:44:17 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9F67B606A327
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=rowland.harvard.edu
+Authentication-Results: smtp.subspace.kernel.org; spf=fail smtp.mailfrom=g.harvard.edu
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=inria.fr header.i=@inria.fr header.a=rsa-sha256 header.s=dc header.b=i9favMzE
+	dkim=pass (2048-bit key) header.d=rowland.harvard.edu header.i=@rowland.harvard.edu header.a=rsa-sha256 header.s=google header.b=RXpC5bUO
+Received: by mail-qv1-f43.google.com with SMTP id 6a1803df08f44-92123971d1bso29635286d6.1
+        for <linux-kernel@vger.kernel.org>; Mon, 14 Dec 2026 08:44:17 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-  d=inria.fr; s=dc;
-  h=from:to:cc:subject:date:message-id:mime-version:
-   content-transfer-encoding;
-  bh=ux19dI6VkD9HK5TqSjrlazusYu4pHSjZSiQ0MYgjGTg=;
-  b=i9favMzEa/a+bTpLj9X0K3yngBR02sgDVNQr/gEaucMO+rZAMILsrw8M
-   Muxp3L+nTbyCzRiZ3yLDSoEbHw93T+Jl3ueIXdnjIzDSg+l+b9N3I6u0F
-   0l2YeMhqvGixeFxWO0BSSXe+SUPpj5lh84O9KPKwlWbG0KHJ38mlPc1bV
-   M=;
-X-CSE-ConnectionGUID: 6tKwsQ75R0aQ7H0zl6VFDQ==
-X-CSE-MsgGUID: fqK85XovTFOtq4a/NXv8Jw==
-Authentication-Results: mail3-relais-sop.national.inria.fr; dkim=none (message not signed) header.i=none; spf=SoftFail smtp.mailfrom=keisuke.nishimura@inria.fr; dmarc=fail (p=none dis=none) d=inria.fr
-X-IronPort-AV: E=Sophos;i="6.29,100,1794870000"; 
-   d="scan'208";a="165647251"
-Received: from nr-lil-536.grid5000.fr (HELO gros-106.nancy.grid5000.fr) ([194.254.60.35])
-  by mail3-relais-sop.national.inria.fr with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 14 Dec 2026 17:42:50 +0100
-From: Keisuke Nishimura <keisuke.nishimura@inria.fr>
-To: Ingo Molnar <mingo@redhat.com>,
-	Peter Zijlstra <peterz@infradead.org>,
-	Juri Lelli <juri.lelli@redhat.com>,
-	Vincent Guittot <vincent.guittot@linaro.org>,
-	Dietmar Eggemann <dietmar.eggemann@arm.com>,
-	Steven Rostedt <rostedt@goodmis.org>,
-	Ben Segall <bsegall@google.com>,
-	Mel Gorman <mgorman@suse.de>,
-	Valentin Schneider <vschneid@redhat.com>,
-	K Prateek Nayak <kprateek.nayak@amd.com>,
-	"Gautham R. Shenoy" <gautham.shenoy@amd.com>,
-	Yicong Yang <yangyicong@hisilicon.com>,
-	Barry Song <baohua@kernel.org>,
+        d=rowland.harvard.edu; s=google; t=1797266656; x=1797871456; darn=vger.kernel.org;
+        h=in-reply-to:content-disposition:content-type:mime-version
+         :references:message-id:subject:cc:to:from:date:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=I3qI+RK7UaPZhFB1/HMoloALSGBVZA7vV/4Fjfm1YPI=;
+        b=RXpC5bUOdaXUPkj0QZDbOWuYcWwiAnrS03pzR6Ob1imxAHRLmep4/+9/W/V91GYcQX
+         9y7XIAC3mh5qFwEMWvKU/ZlAD9pJV88dBLH0+enq34nYix+N68xciKYBcMEOuUlIaklR
+         ZUakAX+TnjZGkvlz76AVa2VlQwrl76+PM9+cumqn9JStMOarWYE1zXyD9YZ06Nr/qOzL
+         XrHWsQJhB2pC9Cdm68PLT1Bf9dDaQHmbm4kpzB9tA8y657OOM+AcQRJD/DC2nqb59OgN
+         S4sZHTjLvba/o89CfLK8UGPqUnlhP9xt3IFwMDSxXEIT2g1qyj8f3n+45Jm/GvqzDpbB
+         QJbg==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797266656; x=1797871456;
+        h=in-reply-to:content-disposition:content-type:mime-version
+         :references:message-id:subject:cc:to:from:date:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=I3qI+RK7UaPZhFB1/HMoloALSGBVZA7vV/4Fjfm1YPI=;
+        b=xh809znmMMzJZWYOzeJOZv2EPAZT2uoGVuYon7pcSPt+nkpKD7wZvGXfJm0/TRQ99D
+         r7LosAy/tQEXy+Dmj5ArsxlhKPEQShA4epfLaN5IdLUCx3ZZ/n2SssXDdx138iNjLcCg
+         XpOZrp5oktHrECAWT6fepUfYKpgL/X80/kwCRXzyoD1Ct6zIQlbI2ViNPQMM/n+OEziT
+         gcj4CtfGzb4I/jg727YxqjLejWsJJSBa9tlcOwWtp+g2oIWOf0WVVqlKndvUNsgIqj0T
+         8/rxcuaJ1i44Qz8OoGF/7u3bCC0D5Q9305J7rg+hoUrj0xGBLL7Qjb78ueEBONput1Lu
+         SQSw==
+X-Forwarded-Encrypted: i=1; AL+hErE5JdyY7Wfcsp8nlTAIMad/dbymK/d/dmOfr5OylriWouCEzA7sfasNPkBSNMxoNaDYnDR8TY6fDk8nFrA=@vger.kernel.org
+X-Gm-Message-State: AB4q+uGdYoa7Y7/VjJUgkWI6VHmHToh9mMzCtwzMKVWgu9UDc6cV+3ay
+	4xW8FqD+jCJzHYpj72XBUjy2QEwjtuCegisMHpDonfA8PqGXr8fHm4DvmmMl78SiAEVNDBesiBa
+	Abrw=
+X-Gm-Gg: AZFdTZfB6RuJivTma1k/dyL7XxZjls1K5imqiLlq83QpbXDWYAvNqrZQhdJTm5GXuWD
+	WBrwhPawPXczjqz3aa4cN7I7DTXThqKzFxqZLLgSthlHJHtwA/4EwnSpX7V+qFDN7E8MyEg2sJr
+	X3dZeUqy6QAST1rBt/C+Hv/LYIt7YdNhiNzYljxKSTnT12Su5uYH7UR7VFVdLr9YDHX5SQYqDaJ
+	HyOc5pJX3p5SsFvaPDdb2PJ4XYCsg/AM29Sfnye7GiMcWrIpi6zK6LAjgPG4R2FSDqTCsg6sbmn
+	Q9nnseEDZrprvFgB2kK5/uqrv/XVCo2Iy5KS4rfvPs+nziAgIasqapmmLruS1L/7Mct0TTMpSmv
+	A19RJgcDEsIEvDtgZ6EhJtnzeHQOPzJbmL7qCNofRFfjGht8n+9GxGXcVlyGKaJzJUf/U4XMaoS
+	jg/ywNQASdpT6RKGDPcXoWtkSfZG3fvPIRWX7nWZTjfec/wk2VZfOcD1Uo5Qn6qSw1egNY8342c
+	ERES743xYe1chR2pXAwYhTLB7ix0NDfYdCCxQxEgvNKAidzR3y1fMqywaH4Xe+XShRcidVT/kFc
+	I0OHulV/knqfv2zKh/VRW52BRzjLBF8EH5dpZCBmz9/41P29uKmO1qdM0CUcGpNLOP5o
+X-Received: by 2002:a05:6214:328b:b0:921:e107:72b with SMTP id 6a1803df08f44-923f5e70ecemr138363266d6.47.1797266656305;
+        Mon, 14 Dec 2026 08:44:16 -0800 (PST)
+Received: from rowland.harvard.edu ([140.247.181.15])
+        by smtp.gmail.com with ESMTPSA id 6a1803df08f44-92407b9543dsm38949986d6.14.2026.12.14.08.44.15
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Mon, 14 Dec 2026 08:44:15 -0800 (PST)
+Date: Mon, 14 Dec 2026 11:44:13 -0500
+From: Alan Stern <stern@rowland.harvard.edu>
+To: Mateusz Sikora <ms1qaz@gmail.com>
+Cc: Michal Pecio <michal.pecio@gmail.com>, Johan Hovold <johan@kernel.org>,
+	Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
+	Oliver Neukum <oneukum@suse.com>, linux-usb@vger.kernel.org,
 	linux-kernel@vger.kernel.org
-Cc: Keisuke Nishimura <keisuke.nishimura@inria.fr>,
-	Tim Chen <tim.c.chen@linux.intel.com>
-Subject: [PATCH v3] sched/topology: Fix sd_share_id of CPUs without a cluster domain
-Date: Mon, 14 Dec 2026 17:42:21 +0100
-Message-Id: <20261214164220.533352-1-keisuke.nishimura@inria.fr>
-X-Mailer: git-send-email 2.34.1
+Subject: Re: [PATCH v4 2/6] USB: core: add helpers to kill and poison several
+ urbs at once
+Message-ID: <45962665-37f5-46de-9b45-7344da75962e@rowland.harvard.edu>
+References: <20261211163351.63686-1-ms1qaz@gmail.com>
+ <20261211163351.63686-3-ms1qaz@gmail.com>
+ <20261214105409.60cc0af2.michal.pecio@gmail.com>
+ <CAJVRaEV82EAg_=aTBWv1r9g3wTzxB-wWpRfj9BMv8oNPA67CCg@mail.gmail.com>
+ <27f4072c-cd93-48da-88ba-ebfa3281f8cb@rowland.harvard.edu>
+ <CAJVRaEUc0dVvgOXzK_DhYedUOrQKmpO2vCTvaQPbpMxU3toopg@mail.gmail.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -78,128 +105,45 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <CAJVRaEUc0dVvgOXzK_DhYedUOrQKmpO2vCTvaQPbpMxU3toopg@mail.gmail.com>
 
-When two CPUs have the same sd_share_id, the CPUs should share their
-resources. If a CPU has no cluster domain, the id falls back to the
-first CPU in the LLC. This id is only used by cpus_share_resources(),
-whose callers check sched_cluster_active first. The current
-implementation has two issues.
+On Mon, Dec 14, 2026 at 05:20:56PM +0100, Mateusz Sikora wrote:
+> On Mon, Dec 14, 2026 at 10:46:09AM -0500, Alan Stern wrote:
+> > Actually, I'd really like to have the unlinks done in reverse order
+> > starting from the last URB submitted (which means adding that extra
+> > argument).  Anything else just doesn't make any sense.
+> 
+> Before I add it: usbcore already knows the order, as
+> usb_hcd_link_urb_to_ep() appends each urb to urb->ep->urb_list, and
+> once all the urbs are blocked that list can only get shorter. A small
+> helper in hcd.c could take the order of the array's urbs from that list
+> under hcd_urb_list_lock, and usb_kill_urbs() would then unlink them
+> from the last one submitted to the first.
 
-First, if a CPU has no cluster domain but there are clusters in the
-same LLC, the id may be the same as that of one of those clusters.
-Consider the situation (CPU 7 is isolated/offline):
+Things get a little more complicated when the URBs don't all go to the 
+same endpoint.  But that's all right; there's no guaranteed order of 
+delivery relating URBs sent to different endpoints.
 
-  CPU                    0   1   2   3   4   5   6   7
-  L2 (hardware)         [------][------][------][------]
-  cluster domain        [------][------][------]
-  LLC domain            [--------------------------]
-  sd_share_id (current)  0   0   2   2   4   4   0
-  sd_share_id (patch)    0   0   2   2   4   4   6
+Also, note that you must not hold hcd_urb_list_lock while unlinking an 
+URB.  And while you don't hold the spinlock, list entries can disappear.
 
-Second, if the L2 cache of a CPU is shared only by SMT siblings, the CPU
-uses the first CPU in the LLC as sd_share_id, because the cluster domain
-degenerates into the SMT domain. Then, cpus_share_resources() returns
-true for two CPUs that do not share an L2.
-Consider the situation (e.g., Alder Lake):
+>  That would be exact for any
+> submission order, including after a throttle, where both drivers
+> resubmit the free urbs in array order, and the callers would not need
+> to track anything. xen-hcd and oxu210hp-hcd do not put urbs on that
+> list; for those the remaining urbs would be unlinked in reverse array
+> order.
 
-  CPU                    0   1   2   3   4   5   6   7
-  L2 (hardware)         [------][------][--------------]
-  SMT domain            [------][------]
-  cluster domain                        [--------------]
-  LLC domain            [------------------------------]
-  sd_share_id (current)  0   0   0   0   4   4   4   4
-  sd_share_id (patch)    0   0   2   2   4   4   4   4
+Okay.  If those two drivers don't call usb_hcd_link_urb_to_ep() and 
+usb_hcd_unlink_urb_from_ep() then they already contain bugs.
 
-Fix the two issues by using:
- - the first CPU in the cluster, if available,
- - the first CPU in the SMT, if available,
- - its own CPU ID.
+> Would that be acceptable, or do you prefer the extra argument? With
+> the argument I'd also make both drivers resubmit after a throttle
+> starting from the urb after the last one submitted, so that it stays
+> right.
 
-The ids on non-cluster machines change too, but should not change the
-behavior. This is because cpus_share_resources() is not called there.
+Either way would be acceptable, if you can make it work properly.
 
-This issue was found through random testing on QEMU. I used coding
-agents to help write this patch.
-
-Fixes: b95303e0aeaf ("sched: Add cpus_share_resources API")
-Suggested-by: Tim Chen <tim.c.chen@linux.intel.com>
-Signed-off-by: Keisuke Nishimura <keisuke.nishimura@inria.fr>
----
-For the second issue, this change may affect performance because the
-result of select_idle_sibling() changes. However, I don't have access to
-high-performance machines such as Alder Lake, so I have not tested the
-performance on them.
-
-v2:
-- Use the SMT sibling mask for the fallback, as suggested by Tim.
-
-v3:
-- Document why the SMT fallback is limited to the base domain's span.
----
- kernel/sched/core.c     |  4 ++--
- kernel/sched/topology.c | 20 +++++++++++++-------
- 2 files changed, 15 insertions(+), 9 deletions(-)
-
-diff --git a/kernel/sched/core.c b/kernel/sched/core.c
-index ea89471d4743..8eaa79ff6bda 100644
---- a/kernel/sched/core.c
-+++ b/kernel/sched/core.c
-@@ -4098,8 +4098,8 @@ bool cpus_share_cache(int this_cpu, int that_cpu)
- }
- 
- /*
-- * Whether CPUs are share cache resources, which means LLC on non-cluster
-- * machines and LLC tag or L2 on machines with clusters.
-+ * Whether CPUs are in the same cluster or, without a cluster domain, the
-+ * same SMT core.
-  */
- bool cpus_share_resources(int this_cpu, int that_cpu)
- {
-diff --git a/kernel/sched/topology.c b/kernel/sched/topology.c
-index 528897a58aff..7f5f2fdd392f 100644
---- a/kernel/sched/topology.c
-+++ b/kernel/sched/topology.c
-@@ -702,12 +702,11 @@ static void update_top_cache_domain(int cpu)
- {
- 	struct sched_domain_shared *sds = NULL;
- 	struct sched_domain *sd;
--	int id = cpu;
- 	int size = 1;
-+	int id;
- 
- 	sd = highest_flag_domain(cpu, SD_SHARE_LLC);
- 	if (sd) {
--		id = cpumask_first(sched_domain_span(sd));
- 		size = cpumask_weight(sched_domain_span(sd));
- 
- 		/* If sd_llc exists, sd_llc_shared should exist too. */
-@@ -720,13 +719,20 @@ static void update_top_cache_domain(int cpu)
- 	rcu_assign_pointer(per_cpu(sd_llc_shared, cpu), sds);
- 
- 	sd = lowest_flag_domain(cpu, SD_CLUSTER);
--	if (sd)
-+	if (sd) {
- 		id = cpumask_first(sched_domain_span(sd));
--
-+	} else {
-+		sd = rcu_dereference_sched_domain(cpu_rq(cpu)->sd);
-+		/*
-+		 * Use the span of the base domain (rq->sd) to keep the
-+		 * fallback ID within this CPU's sched domain partition
-+		 * when SMT siblings are split across partitions.
-+		 */
-+		id = sd ? cpumask_first_and(cpu_smt_mask(cpu), sched_domain_span(sd)) : cpu;
-+	}
- 	/*
--	 * This assignment should be placed after the sd_llc_id as
--	 * we want this id equals to cluster id on cluster machines
--	 * but equals to LLC id on non-Cluster machines.
-+	 * The first CPU of the cluster domain, or of the SMT domain
-+	 * without one, or the CPU itself.
- 	 */
- 	per_cpu(sd_share_id, cpu) = id;
- 
--- 
-2.34.1
-
+Alan Stern
