@@ -1,77 +1,59 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.171.202.116
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797249690;
-	b=Afy8UxH9g07yObw4IxwgK1Aik6xg9AOszJjDZg8T6hZCKtZnaohPTdcRxRvE8jrysulu
-	 YJflBwoxtV4ZYa2xu9pfs12zvhwO61nORhVxzMmEzki2k7z5ipQsSeAJ4gXAeiraX9jq4
-	 aYZwjMjp4DzXLo16ENn1wQusl0KcJRVicrn5EwynnjKKFRYqmgN2UU4mleuuTWGj1c2aH
-	 UHDNAVg+T627Dr1R0YSvkd7FFC+fVLMLAnzLYV+9uMuhmn0FZGmwZwh00XWQ3T2TL0Y+K
-	 1bv6kvYhRg1qfiS4P9GdzysCHICPzkdX33uOW8cAhIzPR4kZQfrdmb+6g+KRaBrLiHA==
+	t=1797249778;
+	b=jKRbEBhl5QRpqMxRmGKU/AE2LlfIEvOsbIAXpZiXsSISLi64RL2w9LGK7bzUhC5piJi7
+	 zhfirl32kA6cPzXFcxhWKEoBoXbWO2shvPLB7oVxJl3EP2cUQQJ+Bo3DE0IndaOF0Ht/n
+	 lJ6v7UCCa6VjkCW7TgMqt8JbYMFU5nhQ/wqp2roie/CVaIvSo71RPoga3F+epwL/WSRtS
+	 +w00pfDXJrKyXt+0VSjsDfx9qaUg+UhnfIer3iKBox7p4xqXenx02ItxidcIxW4qYmQLa
+	 DexK7XIC2hR8z5VNxHgLezjHGV/kc+HdVP4HholT3MHkki/6hu/x8vy4YJhIkPIaPXA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797249690;
-	h=DMARC-Filter:Received:Received:Received:DKIM-Signature:From:To:Cc:
-	 In-Reply-To:References:Subject:Message-Id:Date:MIME-Version:
-	 Content-Type:Content-Transfer-Encoding:X-Mailer:
-	 X-Last-TLS-Session-Version;
-	bh=mVFxd1AuthozrXj0PrhP65Sx6UUVAHbTfBS96yOBtm0=;
-	b=RRhwY+FiC9IqZqwzHDFoAIpEfH63N13WhFao+CPBSTIJRzS06DUUQ0n99aBC0IEXiUV6
-	 6Dj8HOv+alDqlGQjgHHwk6d83cbSAUhEhGlfcwwVYNw/3PXh/QcUvmtML3YThb8DYXRkS
-	 NfaxRAuBJWWlO2lMAUsU2CbOXPODVdtfaPoFvAxR64RXT1e2vFhY6ksAo7eG37UCtRWM7
-	 Blm4MhEnUJ2inyosM8XRlS3e2YyMyMFJ2H5FKHC6Qrb3JBjzOb4xCIZIOs8yuEBuHgZLU
-	 c48ZcAuRm2p6qQJAoi0PksedMjukc66SsEtIE5cZHxRKlv6LGvEn4WsW3AalSTgQUKg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797249778;
+	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
+	 In-Reply-To:References:X-sashiko-severity:Content-Type:
+	 Content-Transfer-Encoding:MIME-Version;
+	bh=gekhJDhrd2F6eIW1mJXUN3+3YIAnVZDfVQiryNVylHo=;
+	b=uFqz1wWyJiaiaIty10YKjv/mM+f6C3U/vitA6hgRWRWM6n9JrD1fowQnIWoTObjfs5m7
+	 9hp/xGajD570w8dKTjXvcNky1F+j4GNcu21AwyudQ+DF8ZFZBmaUUKfakumxbfgcodRiB
+	 Spz2La0ukUV2lgdF+UxY3fmGuNzhKPUE4JwX1BYjjLUBHwe5qK2TmeGbZo+C1frM+lXb4
+	 lbQgTijETdV6difgHbsbUen/yWieHI+5rPA80fS7AvsVlYjwsorf6o8XREvmXFfMhiQd+
+	 4YKk0kQRHw78j1ha/Kpvf5enR1B6A/3uM00jaC34mU0hcTgPwBiSyndhtRwWuHKbHiQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=bootlin.com;
-	spf=pass smtp.mailfrom=bootlin.com;
-	dkim=pass header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=UKQ2WSmf;
-	arc=none smtp.remote-ip=185.171.202.116
-Received: from smtpout-04.galae.net (smtpout-04.galae.net [185.171.202.116])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="Dwr/GqFs";
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8599B606A31D
-	for <linux-kernel@vger.kernel.org>; Mon, 14 Dec 2026 12:01:29 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8599B606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=bootlin.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=bootlin.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 86A47606A31D;
+	Mon, 14 Dec 2026 12:02:58 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=UKQ2WSmf
-Received: from smtpout-01.galae.net (smtpout-01.galae.net [212.83.139.233])
-	by smtpout-04.galae.net (Postfix) with ESMTPS id 9081DC0A2B4;
-	Mon, 14 Dec 2026 12:01:41 +0000 (UTC)
-Received: from mail.galae.net (mail.galae.net [212.83.136.155])
-	by smtpout-01.galae.net (Postfix) with ESMTPS id 1B37560223;
-	Mon, 14 Dec 2026 12:01:25 +0000 (UTC)
-Received: from [127.0.0.1] (localhost [127.0.0.1]) by localhost (Mailerdaemon) with ESMTPSA id 8FB3311ED037D;
-	Mon, 14 Dec 2026 13:01:12 +0100 (CET)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=bootlin.com; s=dkim;
-	t=1797249679; h=from:subject:date:message-id:to:cc:mime-version:content-type:
-	 content-transfer-encoding:in-reply-to:references;
-	bh=mVFxd1AuthozrXj0PrhP65Sx6UUVAHbTfBS96yOBtm0=;
-	b=UKQ2WSmfjy8B4DjbbbNESolfqVBOcQTfJz1Vp6WTEkyhNizAKwUVWWwXIZhwmh4P31pNsy
-	nATzOh1dKzu2eN7wl8+eMqI1VBMT+NH2cusZyfGMNnBdnL5TyR1TCpeC/bBdO/CmkeGG5t
-	csL9XDYkOkmvi+sEMuw9G+NGEEw4xkebwT3b/ICgO1+BtWIiyfj3YhK5Zuu7vBY1AnVWhk
-	L9lg9XPmiZCsarOJALNAZwbpNhsCZb5ohVyfM5Wp+Olsm27rmQt0GZnYywt2VWmrH6E4cO
-	5+qXUEv8hKpANbjwQsWXNVUop2O9M+WEc7mA0Or2UALxa47wHFFxMIRifYJCBA==
-From: Luca Ceresoli <luca.ceresoli@bootlin.com>
-To: Phong LE <ple@baylibre.com>, Neil Armstrong <neil.armstrong@linaro.org>, 
- Andrzej Hajda <andrzej.hajda@intel.com>, Robert Foss <rfoss@kernel.org>, 
- Laurent Pinchart <Laurent.pinchart@ideasonboard.com>, 
- Jonas Karlman <jonas@kwiboo.se>, Jernej Skrabec <jernej.skrabec@gmail.com>, 
- Maarten Lankhorst <maarten.lankhorst@linux.intel.com>, 
- Maxime Ripard <mripard@kernel.org>, Thomas Zimmermann <tzimmermann@suse.de>, 
- David Airlie <airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>, 
- Javier Martinez Canillas <javierm@redhat.com>, 
- Julien Chauveau <chauveau.julien@gmail.com>, 
- Luca Ceresoli <luca.ceresoli@bootlin.com>
-Cc: Paul Cercueil <paul.cercueil@bootlin.com>, Nishanth Menon <nm@ti.com>, 
- Thomas Petazzoni <thomas.petazzoni@bootlin.com>, 
- dri-devel@lists.freedesktop.org, linux-kernel@vger.kernel.org, 
- stable@vger.kernel.org
-In-Reply-To: <20261105-drm-ite-it66121-fix-reset-v2-1-02039d66af29@bootlin.com>
-References: <20261105-drm-ite-it66121-fix-reset-v2-1-02039d66af29@bootlin.com>
-Subject: Re: [PATCH v2] drm/bridge: ite-it66121: fix silent probe
- regression due to reset timing
-Message-Id: <179724967233.103646.17187286516430141972.b4-ty@b4>
-Date: Mon, 14 Dec 2026 13:01:12 +0100
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Dwr/GqFs
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id C5D541F01563;
+	Mon, 14 Dec 2026 12:02:57 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797249778;
+	bh=gekhJDhrd2F6eIW1mJXUN3+3YIAnVZDfVQiryNVylHo=;
+	h=Subject:From:To:Cc:Date:In-Reply-To:References;
+	b=Dwr/GqFsNChyRmgTefRnbtBvBCFtcm04ilPs36SWmsSq4frsFHED8t/HsCJ25xrIM
+	 zmyfP2v3NemJbuCOn61RNROt+r4OFoNEYhtqoEFCG5oVTqjptJ+Mqf1zpV+0wVtVjU
+	 by6A9DGywdpsuu90E1SltrgZmkigP6ZOjc4TrtNZeS+3R66gNwFiQI2vZM9s7IXjDw
+	 40y5UY9U3oTY2IALDZd6Lg9H7X9ppJp9U9dSxUdoevtQJUlc+rsfehHwVqDSJaImlb
+	 +fyi6l5Igrv10nkXbwQpdmkR99NWfYbaNMn9zV6cfbmxGLj231sAkR5W1ROqJ9ycKx
+	 e9nbfE4AWYjBA==
+Subject: Re: [PATCH net-next v3] ip_tunnel: handle a tunnel MTU below
+ IPV6_MIN_MTU like sit
+From: netdev-bot+sashiko@kernel.org
+To: james@jamessawyer.co.uk
+Cc: dsahern@kernel.org, idosch@nvidia.com, davem@davemloft.net,
+ edumazet@kernel.org, kuba@kernel.org, pabeni@redhat.com, horms@kernel.org,
+ netdev@vger.kernel.org, linux-kernel@vger.kernel.org, willemb@google.com
+Date: Mon, 14 Dec 2026 12:02:57 +0000
+Message-ID: <179724977732.3136.1282112388760079825@kernel.org>
+In-Reply-To: <20261210-ip-tunnel-ipv6-min-mtu-df-v3-1-86f86eed3a00@jamessawyer.co.uk>
+References: <20261210-ip-tunnel-ipv6-min-mtu-df-v3-1-86f86eed3a00@jamessawyer.co.uk>
+X-sashiko-severity: Medium
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 8bit
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -81,32 +63,153 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-X-Mailer: b4 0.16.0
-X-Last-TLS-Session-Version: TLSv1.3
 
+Thank you for your contribution! Sashiko AI review found 2 potential
+issue(s) to consider.
 
-On Thu, 05 Nov 2026 09:52:46 +0100, Luca Ceresoli wrote:
-> Commit e02b5262fd28 ("drm/bridge: it66121: acquire reset GPIO in probe")
-> rightfully added code to make the reset pin really work instead of being a
-> no-op, but that change introduced a regression making probe fail most of
-> the times, at least on some hardware.
-> 
-> On a BeagleBone Black rev.D the IT66122 silently fails probing >90% of the
-> times. This is because:
-> 
-> [...]
+Critical: 0 · High: 0 · Medium: 1 · Low: 1
 
-Applied, thanks!
+If you believe none of the issues are legitimate, please reply to each
+issue of Medium severity or higher and explain why the AI is wrong.
+If any of them are legitimate and you plan to respin, please let patchwork
+know by including "pw-bot: cr" as a separate line at the end of your reply
+(one such reply per series is enough).
 
-[1/1] drm/bridge: ite-it66121: fix silent probe regression due to reset timing
-      commit: 91c6675cf1b62b61fcdf3f9c245857e1dbb7a135
+- [Medium] The patch forces mtu = IPV6_MIN_MTU (1280) whenever the outer
+  path MTU leaves less than 1280.
+- [Low] The commit message says that for underlay PMTU values below 552
+  the route is "stored locked and iptunnel_xmit() already clears DF…
 
-Best regards,
+--
+
+ip_tunnel: handle a tunnel MTU below IPV6_MIN_MTU like sit
+
+On non-collect-md tunnels carrying IPv6, this patch changes
+tnl_update_pmtu() so that when the outer path MTU leaves less than
+IPV6_MIN_MTU, the computed MTU is raised to 1280 and the outer DF bit is
+cleared. This copies what ipip6_tunnel_xmit() does in sit.
+tnl_update_pmtu() now takes df by reference, so the callers see the
+cleared bit.
+
+> diff --git a/net/ipv4/ip_tunnel.c b/net/ipv4/ip_tunnel.c
+> index c73a53df07dce..e247bcd152543 100644
+> --- a/net/ipv4/ip_tunnel.c
+> +++ b/net/ipv4/ip_tunnel.c
+
+[ ... ]
+
+> @@ -537,9 +537,14 @@ static int tnl_update_pmtu(struct net_device *dev, struct sk_buff *skb,
+>  	pkt_size = skb->len - tunnel_hlen;
+>  	pkt_size -= dev->type == ARPHRD_ETHER ? dev->hard_header_len : 0;
+>  
+> -	if (df) {
+> +	if (*df) {
+>  		mtu = dst_mtu(&rt->dst) - (sizeof(struct iphdr) + tunnel_hlen);
+>  		mtu -= dev->type == ARPHRD_ETHER ? dev->hard_header_len : 0;
+> +		if (!md && skb->protocol == htons(ETH_P_IPV6) &&
+> +		    mtu < IPV6_MIN_MTU) {
+> +			mtu = IPV6_MIN_MTU;
+> +			*df = 0;
+> +		}
+
+[Severity: Low]
+
+The commit message says:
+
+  values below 552 are stored locked and iptunnel_xmit() already clears
+  DF then.
+
+Does this clamp change behaviour in that locked case too? There is no
+ip_mtu_locked() check here. Suppose __ip_rt_update_pmtu() has stored the
+552 floor as locked, or an admin has set a locked route mtu below 1304.
+For plain GRE, mtu is then 528, and this clamp raises it to 1280.
+
+Before this patch, with mtu at 528, __ip6_rt_update_pmtu() ignored it and
+the Packet Too Big branch was skipped. iptunnel_xmit() then cleared DF:
+
+net/ipv4/ip_tunnel_core.c:iptunnel_xmit() {
+    ...
+	iph->frag_off	=	ip_mtu_locked(&rt->dst) ? 0 : df;
+    ...
+}
+
+So IPv6 packets up to dev->mtu were delivered, with the outer packet
+fragmented.
+
+With mtu now at 1280, this later branch in tnl_update_pmtu() is reached:
+
+	if (!skb_is_gso(skb) && mtu >= IPV6_MIN_MTU &&
+				mtu < pkt_size) {
+		icmpv6_ndo_send(skb, ICMPV6_PKT_TOOBIG, 0, mtu);
+		return -E2BIG;
+	}
+
+Non-GSO IPv6 packets from 1281 bytes up to dev->mtu, which used to be
+delivered, are now dropped with a PTB(1280).
+
+This matches ipip6_tunnel_xmit() in sit, so the new behaviour may be
+intended. Could the commit message say that the locked case changes as
+well, instead of describing it as already handled?
+
+[Severity: Medium]
+
+With mtu raised to 1280 here, does the rt6 metric write further down in
+tnl_update_pmtu() now run for underlay PMTUs from 552 to 1303?
+
+	if (rt6 && mtu < dst_mtu(skb_dst(skb)) &&
+		   mtu >= IPV6_MIN_MTU) {
+		if ((daddr && !ipv4_is_multicast(daddr)) ||
+		    rt6->rt6i_dst.plen == 128) {
+			rt6->rt6i_flags |= RTF_MODIFIED;
+			dst_metric_set(skb_dst(skb), RTAX_MTU, mtu);
+		}
+	}
+
+Before this patch, the mtu >= IPV6_MIN_MTU check kept this from running in
+that range. Now, for point-to-point tunnels or /128 inner routes, it
+writes RTAX_MTU=1280 into the metrics of the skb's inner rt6_info. That is
+the per-cpu copy of the forwarding route, and the metric does not expire.
+
+Once the underlay PMTU recovers after ip_rt_mtu_expires,
+tnl_update_pmtu() computes a larger mtu again, for example 1476.
+__ip6_rt_update_pmtu() then returns early:
+
+	if (mtu >= dst6_mtu(dst))
+		return;
+
+The rt6 block above is skipped as well, because
+mtu < dst_mtu(skb_dst(skb)) is false.
+
+Would the inner IPv6 route on that CPU then stay at 1280 until a fib6
+change, with "ip -6 route flush cache" unable to clear it?
+
+The commit message says "the existing paths behave as in sit". However,
+ipip6_tunnel_xmit() only calls skb_dst_update_pmtu_no_confirm(), which
+creates an exception that expires, and it never writes RTAX_MTU:
+
+net/ipv6/sit.c:ipip6_tunnel_xmit() {
+    ...
+		if (mtu < IPV6_MIN_MTU) {
+			mtu = IPV6_MIN_MTU;
+			df = 0;
+		}
+
+		if (parms->iph.daddr)
+			skb_dst_update_pmtu_no_confirm(skb, mtu);
+    ...
+}
+
+The notes below the cut line acknowledge the metric write and plan a
+follow-up to remove it, as Ido suggested. This patch widens the range in
+which a sticky 1280 can be stored. Could the metric write be removed first
+or in the same series? Failing that, could the commit log describe this
+side effect?
+
+>  	} else {
+>  		mtu = skb_valid_dst(skb) ? dst_mtu(skb_dst(skb)) : dev->mtu;
+>  	}
+
+[ ... ]
+
 -- 
-Luca Ceresoli, Bootlin
-Embedded Linux and Kernel engineering
-https://bootlin.com
-
-
+Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261210-ip-tunnel-ipv6-min-mtu-df-v3-1-86f86eed3a00%40jamessawyer.co.uk
