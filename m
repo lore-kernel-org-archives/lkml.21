@@ -1,84 +1,98 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797261487;
-	b=ewR2Zch6cabDDVZZFxAGTeIQUn+7P9t0UgMyvc2vOcOkOm4Q4183RgpOq6fydjthDN7u
-	 hvnTtK5SE3o6mz3n3/W8WviPnWbcdpMbxqL372UJmksEFlbOZYNGiD43zDkJEBGwF7xgh
-	 c2ajA2knyC5EYG6LnO/9eJ2LLgTl3Ttnhzq4v+Zs6gVeMrYS3jBIfPGfWKl5efIRqRTmC
-	 LqrQng8hbrjOeZd7zO629bv8kYKUnlDFjKpdEUHkH3eZHXSuRhrTb48wswVM7E3aVwUjT
-	 XreA4eMWtLYcghPZAlNBq+gS8xK3fHeqwmEG3R6Uahpsc3lNPkoA/nNEy1MSzZCp00Q==
+	t=1797261499;
+	b=NMF99UCF1nNz5CivMi+3UXsX2DOLcBBaJevI1bHXsWe0vJ79IqL4VmuozcGq+4zd9FAC
+	 KLngpYXVAPE5/+g07I2qY/jl4EPXjhkanDsQ66erFTcngjYkj+oQ+UptsaaMu8+ORLOBt
+	 37vnx45GTr5jXnbn6J9dwSsYGZ9xtMxnBUU1G+neiRRvaJSqz1s/kEh8vNaASCOlynbeY
+	 kruxmM1VRlzKXN57DHtr/kh80prXw/Sl6j5DlApjsUhXeEEhwEOfz13XbXb6CSvpi95iA
+	 BjpCR7PW/zT4Gkxk3TIPui7famxhAZXCzzBhGktmS7jKXdCLKfx2rNjZchu5Suv3Uqw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797261487;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797261499;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:Content-Type:
 	 Content-Transfer-Encoding;
-	bh=kkqTvs/Ib0RC3o74H9oEXnC9Pjjv/VmjSFhvLAT8vZI=;
-	b=R2A6LAhxLT3R141kMVaW5URsvHlDkIlXJW55b3p8B89HJi9bxgYdbdvZxM8hVF6wmWr7
-	 KhEHIjQrd6xLRpbtplTfpr5EuSJK1Dn6xem81sdzYGYBffFl+f7gI85hwQ9PwhcgJ5rT6
-	 fheyc0mJS2jj//fdvVzfaahJdQ13JUlU50Fg2mQwycIAcgoMNtJWEKJpPqCUAu4EZ0LdL
-	 oqgdeMORX/O7Mu153H1DQkWRciSN5ooEqr+P0P6biqyIievB12Zuc1eSv8jFcnQ600X9d
-	 p0NZtDSsm5pFJ4zNubj4voBL9yju+VtmzncWp13JcDtfQLZGMHaDyHwlu4Y1mXtpx3Q==
+	bh=OjbrA4pPW0HuC3lVKEH9nWre+ULdu7fy2w8zwvwuJfU=;
+	b=MLcuzT9ivv8OrkoiJsNOG6fwcgekpHSSAzRLnsf0KizaJdS+iYiMs0zJelf5HBiE9OGx
+	 QeWDKkb6RnEWrqHOdbeCpCVf8/ZSZd3F4HbCfwRIpUsBqa2Cv51MWaskucC5vIJlOafJ0
+	 705LOuxpfmHAdDWWGWDN0J1QKhwCXWP/sToRcaG1OTms6EH75wyQhOcff7nCno8C4agzl
+	 S3StOKGNTTTUM25wuP7k7cgbetrNGnYECrybVY7x6E4O9F+RSVgmfJyYvL4DwMLKzL8x3
+	 xYKghjAkKYo9L5naWxr9ZAeCEloRG9mnPX+HCouh7i2Y5NLJDXlJmeWsZcqZexymb2Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=YHi7uZvi;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=h92FrpHY;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D0F33606A31D;
-	Mon, 14 Dec 2026 15:18:07 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 76098606A329;
+	Mon, 14 Dec 2026 15:18:19 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=YHi7uZvi
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 9823D1F00936;
-	Mon, 14 Dec 2026 15:18:01 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=h92FrpHY
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id F3D981F01568;
+	Mon, 14 Dec 2026 15:18:10 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797261487;
-	bh=kkqTvs/Ib0RC3o74H9oEXnC9Pjjv/VmjSFhvLAT8vZI=;
+	s=k20260515; t=1797261499;
+	bh=OjbrA4pPW0HuC3lVKEH9nWre+ULdu7fy2w8zwvwuJfU=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=YHi7uZvia4dYN6nLjHoFjBtTapAS7LdDLbMW7iiSbxoiqm5Me02kzG3udT8c8iQKn
-	 Wbftl22hlpnLpkRhcwLeSrxgtllfxQxuya6XQm7EeMMMAiQwZUks7OMhCoAH08o/jw
-	 Z6dceJ1tuMIaLXLsHBALGWYQ6ahZD5Dphh1agSlC0Vnyh59rZcoAIJw30mWgzP7Vmy
-	 KbppzWnRF9K3tqfKDtQtcgWrTJai1tlazb/pP6IetSnsE1aP5rKJ11E5MtyILkZjGZ
-	 3YudIXCvHMmbKUnaXDtLVsMqcZ9QMbODmrL7pZR/RlNVL6i5gPdzun6gQIfkXoEgal
-	 udsKjNm8iJqrw==
+	b=h92FrpHYb5wozgenWyAau7oSqxa4nbXJbgD89bCaFRJek+53aoaCGMiZXX6Yaw7Hh
+	 03e/3MNeL2yYKBKUc+F54d9lIHwfF5t4BRNDnRU4vvbILSeIPDcW5l28xRIY7kT0Wx
+	 /2WxduulXlraKakI6dv9oIuaW/FtkQYySH1bkplsRR3985z3yjvE/kVxqmkLNnk1fd
+	 g8OuCJNWj1U7wrgbCIb5RbfiLZGLrKbfbLzT7JSXP3Qb40qzy8Sz3H5pdFVqwEdBAd
+	 1Bu6of58Y9mWYydLHbsTvalM86z1dhnxEdZnV4Q9mtu49bf6eTdh+EuWZkSAfy62PT
+	 OWNpGZg6v6cug==
 From: Will Deacon <will@kernel.org>
-To: Bjorn Andersson <andersson@kernel.org>,
-	Konrad Dybcio <konradybcio@kernel.org>,
-	Abel Vesa <abelvesa@kernel.org>,
+To: "Joerg Roedel (AMD)" <joro@8bytes.org>,
+	Robin Murphy <robin.murphy@arm.com>,
 	Rob Herring <robh@kernel.org>,
 	Krzysztof Kozlowski <krzk+dt@kernel.org>,
 	Conor Dooley <conor+dt@kernel.org>,
-	Thomas Gleixner <tglx@kernel.org>,
-	Radu Rendec <radu@rendec.net>,
-	Robin Murphy <robin.murphy@arm.com>,
-	"Joerg Roedel (AMD)" <joro@8bytes.org>,
-	Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
-	Wesley Cheng <wesley.cheng@oss.qualcomm.com>,
-	Vinod Koul <vkoul@kernel.org>,
-	Neil Armstrong <neil.armstrong@linaro.org>,
+	Konrad Dybcio <konradybcio@kernel.org>,
+	Bjorn Andersson <andersson@kernel.org>,
+	Jassi Brar <jassisinghbrar@gmail.com>,
+	Abel Vesa <abelvesa@kernel.org>,
+	Stephen Boyd <sboyd@kernel.org>,
+	Brian Masney <bmasney+clk@redhat.com>,
+	Jerome Brunet <jbrunet+clk@baylibre.com>,
+	Rob Clark <robin.clark@oss.qualcomm.com>,
+	Dmitry Baryshkov <lumag@kernel.org>,
+	Abhinav Kumar <abhinav.kumar@linux.dev>,
+	Jessica Zhang <jesszhan0024@gmail.com>,
+	Sean Paul <sean@poorly.run>,
+	Marijn Suijten <marijn.suijten@somainline.org>,
+	David Airlie <airlied@gmail.com>,
+	Simona Vetter <simona@ffwll.ch>,
+	Maarten Lankhorst <maarten.lankhorst@linux.intel.com>,
+	Maxime Ripard <mripard@kernel.org>,
+	Thomas Zimmermann <tzimmermann@suse.de>,
+	Krishna Manikandan <quic_mkrishn@quicinc.com>,
+	Mathieu Poirier <mathieu.poirier@linaro.org>,
 	Manivannan Sadhasivam <mani@kernel.org>,
-	Herbert Xu <herbert@gondor.apana.org.au>,
-	"David S. Miller" <davem@davemloft.net>,
-	Stanislav Aleksandrov <lightofmysoul@gmail.com>
+	Kees Cook <kees@kernel.org>,
+	Tony Luck <tony.luck@intel.com>,
+	"Guilherme G. Piccoli" <gpiccoli@igalia.com>,
+	Muzaffer Kadir <muzafferkadir@mainlining.org>
 Cc: catalin.marinas@arm.com,
 	mark.rutland@arm.com,
 	kernel-team@android.com,
 	Will Deacon <will@kernel.org>,
+	David Heidelberg <david@ixit.cz>,
+	phone-devel@vger.kernel.org,
 	linux-arm-msm@vger.kernel.org,
+	iommu@lists.linux.dev,
 	devicetree@vger.kernel.org,
 	linux-kernel@vger.kernel.org,
-	linux-arm-kernel@lists.infradead.org,
-	iommu@lists.linux.dev,
-	linux-usb@vger.kernel.org,
-	linux-phy@lists.infradead.org,
-	linux-crypto@vger.kernel.org,
+	linux-clk@vger.kernel.org,
+	dri-devel@lists.freedesktop.org,
+	freedreno@lists.freedesktop.org,
+	linux-remoteproc@vger.kernel.org,
 	Krzysztof Kozlowski <krzysztof.kozlowski@oss.qualcomm.com>,
 	Konrad Dybcio <konrad.dybcio@oss.qualcomm.com>
-Subject: Re: [PATCH v5 00/10] Add initial support for Qualcomm Halliday and Samsung Galaxy XR
-Date: Mon, 14 Dec 2026 15:16:59 +0000
-Message-ID: <179725588170.445748.6282745945605361189.b4-ty@kernel.org>
+Subject: Re: [PATCH v9 0/8] Add Initial Support For MSM8952, Add General Mobile Shamrock
+Date: Mon, 14 Dec 2026 15:17:01 +0000
+Message-ID: <179725631004.450057.15251488135242131470.b4-ty@kernel.org>
 X-Mailer: git-send-email 2.47.3
-In-Reply-To: <20261210-halliday-dts-v5-0-43cdd5b695dd@gmail.com>
-References: <20261210-halliday-dts-v5-0-43cdd5b695dd@gmail.com>
+In-Reply-To: <20261201-msm8952-initial-support-v9-0-06eea7c97f69@mainlining.org>
+References: <20261201-msm8952-initial-support-v9-0-06eea7c97f69@mainlining.org>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -91,20 +105,21 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 8bit
 
-On Thu, 10 Dec 2026 14:20:40 +0000, Stanislav Aleksandrov wrote:
-> This series introduces initial Devicetree support for the Qualcomm Halliday
-> (SXR2250P / Snapdragon XR2+ Gen 2) and the Samsung Galaxy XR headset
-> (board compatibles "samsung,xrvst2-rev22" and "samsung,xrvst2-rev25").
+On Tue, 01 Dec 2026 22:43:42 +0300, Muzaffer Kadir wrote:
+> MSM8952 is a SoC with 8 core cpu and Adreno 405 gpu.
 > 
-> With this DT and the driver series, the headset boots to an initramfs
-> with a shell over USB NCM.
+> Ported without uart connection. ramoops and usb
+> mainly used to debug.
+> USB is not enabled in this series because it
+> depends on the not yet upstreamed (and not developed by me)
+> pmi8950_smbcharger.
 > 
 > [...]
 
 Applied SMMU bindings change to iommu (arm/smmu/bindings), thanks!
 
-[02/10] dt-bindings: arm-smmu: Add Halliday SMMU
-        https://git.kernel.org/iommu/c/38f890edea54
+[1/8] dt-bindings: iommu: qcom,iommu: Add MSM8952 IOMMU to SMMUv2 compatibles
+      https://git.kernel.org/iommu/c/d543f9a0e17d
 
 Cheers,
 -- 
