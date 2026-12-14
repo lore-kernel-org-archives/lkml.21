@@ -1,60 +1,60 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.70.43.96
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=79.135.106.105
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797278636;
-	b=AOUxwcPsXK39a/5xw9Iu5jyG3pm++H371SWFCtDDg1USKs+Cv5kGyQrIZHqo3925073O
-	 GBt9xaP4ejw9xeck0k2e+AmtrrmDPL/SdqXphSBvP2Ri6FRq45Nl7POqk6FSxZazkEVvA
-	 u7eSaxlq+IXfFMqNM7hpaLsvSYbbhXM3qDy6SuDwZYVDG+RwLNl4E0CJwFvuEGFgsH9RQ
-	 7GiCnXiToZ1nHo6hmoQUrCmaZKihd329N/ZPgsscFieFAjzgoHirZ8DMu29ZH5Gk42KEA
-	 cb2gR+rpdE6XiGx4/KZn2XEPdrutjPRXwAqdli/yHkLCE3RJR7+8C/IWXJ4gNLo8RsQ==
+	t=1797278646;
+	b=ixx1tyxeLAaq1u9di9335Wep8MvDhV68rV9qIZlE704oa9h3bk/D95vBC25umogP/78v
+	 l+ZhFRkxWbNx0kbtOIhCRfJITdg7aaP6CTf3VY5CQIzozl5MvkI0fg0k5R2kZLOrf2aoL
+	 Ts9T8JCWcoRA+QeYt3SJFeZ+aC5+c9v09KgPQv5MooznstkX85MBeuISVf2UOUvLy1/+W
+	 XeA7dD0e842t37qaP4QwPTIChjdy8pwxQYedZeFY2h8KXQuYIaonO2agvjzi7DfS1XoPV
+	 mGMiKAoe8DmJk0fOD2lzNR0AdzFVhzWvoQMfatmaENkTxsgSJRKdQa03OXdWAo1BAuQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797278636;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797278646;
 	h=DMARC-Filter:DKIM-Signature:Date:To:From:Cc:Subject:Message-ID:
 	 In-Reply-To:References:Feedback-ID:X-Pm-Message-ID:MIME-Version:
 	 Content-Type:Content-Transfer-Encoding;
-	bh=E6v161wZj9PQP3zzJHZX6c5ZApI1v5Oh+a/yyjHPUkU=;
-	b=DksZS4dnEnkPC8V3q+p77CMs93g8B0WXGey82gscS1UzbL1UGzUGsxDZbVT+PE18sApD
-	 gbeEnOgCeGYuIn1KMWJlvorT+zwHrHJ8p3/43ffd5mbqGWG3/oYhYVHY06J8iDBIrjiwR
-	 jDWvfo/o9ayRubmdB08EkATm2unctIzIJxG8xE2Kl3qsTiyqTuUSLbehZ6d3ARv/sSoCv
-	 Wp6723pVR2tMaki8qJUgFBK1+2zxg7ze3Kz0RG9PGMNq9SkEM54EN1ysgSTSaSf6uiJLv
-	 rBk124x8k7dwEHhwpaxRX83mfXt3FKz+VFgimSQf14sjQLT+s3EzmKI/+pLRsvdenvA==
+	bh=q3PESaTdi+fe4tr8t4DYRfudcW5sWH66l+UuMr9J1BA=;
+	b=V6K+WByp3LaJv6MnDMO39m+ssuB1zE6TLc7CEdRMl/aaw5QY5/B9FSFneXURXJeRi4E0
+	 BCLtQY5SFsTvWnwnVve39mvlNI+ITZAi6VH1tH+Bw/VgqSk8xIU1f93MFfwRIbh3ovFuO
+	 NPu74TXyEWSqtZJMwkludBkMXQ6ogiURNTA1a66NnYll3ekl6RqrYVxDDDkPFICqBoBOg
+	 yINhEJvTK74EY5QZeA/sNdKQTLVVMTzw9ulvmKOMKgy1R2Xej3LcLthvAEhpH0bHjik2w
+	 hs90zGKhLEv0q7VktW2CAi2K0s783rxvCXYU9UFgXud8FjcXZaPvXSKxMXMA2ygZIDw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=empyreal.works;
 	spf=pass smtp.mailfrom=empyreal.works;
-	dkim=pass header.d=empyreal.works header.i=@empyreal.works header.a=rsa-sha256 header.s=protonmail2 header.b="Bez5a/cH";
-	arc=none smtp.remote-ip=185.70.43.96
-Received: from mail-4396.protonmail.ch (mail-4396.protonmail.ch [185.70.43.96])
+	dkim=pass header.d=empyreal.works header.i=@empyreal.works header.a=rsa-sha256 header.s=protonmail2 header.b=PvgbA+yL;
+	arc=none smtp.remote-ip=79.135.106.105
+Received: from mail-106105.protonmail.ch (mail-106105.protonmail.ch [79.135.106.105])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E2676606A31D
-	for <linux-kernel@vger.kernel.org>; Mon, 14 Dec 2026 20:03:55 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E2676606A31D
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 05B2D606A31D
+	for <linux-kernel@vger.kernel.org>; Mon, 14 Dec 2026 20:04:05 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 05B2D606A31D
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=empyreal.works
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=empyreal.works
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=empyreal.works header.i=@empyreal.works header.a=rsa-sha256 header.s=protonmail2 header.b=Bez5a/cH
+	dkim=pass (2048-bit key, unprotected) header.d=empyreal.works header.i=@empyreal.works header.a=rsa-sha256 header.s=protonmail2 header.b=PvgbA+yL
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=empyreal.works;
-	s=protonmail2; t=1797278623; x=1797537823;
-	bh=E6v161wZj9PQP3zzJHZX6c5ZApI1v5Oh+a/yyjHPUkU=;
+	s=protonmail2; t=1797278634; x=1797537834;
+	bh=q3PESaTdi+fe4tr8t4DYRfudcW5sWH66l+UuMr9J1BA=;
 	h=Date:To:From:Cc:Subject:Message-ID:In-Reply-To:References:
 	 Feedback-ID:From:To:Cc:Date:Subject:Reply-To:Feedback-ID:
 	 Message-ID:BIMI-Selector;
-	b=Bez5a/cHc4AY2V5qVO7ytJC+5pTMDYtIndWvH8scCoSRgdJRBH+ZAbHnmJjcDQaJb
-	 uegsBtotb0JuqHxNrz+9pHM2H5UQaAMQVwXX3BPrTQcmrvj69lO57iSLTf6IWZAJQ6
-	 R3njObH78E20dvPXfMEi/WuYq9Mkj3ZiqCHMWXoaORreDVEOhhVnc7d3LMWkpn0bms
-	 3wjAZLFvVTI/IKCJggHzs2ZKkjyLIdwX/7vwZ6/SAnmcZ3lLA53cMHf+v3Y5LXbp81
-	 f9tbd/v2qBL8CFphvetFhBbiD5DV7/nYc8utM9HkRoPPpqjxagufskITgYLDqRLJZI
-	 4RneH1XhieQqQ==
-Date: Mon, 14 Dec 2026 20:03:39 +0000
+	b=PvgbA+yL3eSg+TfpdtYiBQOGba7AykcrhJShSA7BR/0u+1VE0p9Ssv7xNYg68H6iT
+	 WtVhgBU1mFPk11A79rfFw9yKj8ST5nRXMvk51xPRQFDqRtiJGDgJ0CQXo0aeuhQPlU
+	 kFYRAzWDdCL4hImUIPKJtaqAIvUi8NQtd5BszjhtPEGRVNXpDte/tKAcLq+FhAcwIy
+	 UMgRWAbd3dDmTb8eiqckU3T1CbNmJHguV6+yewN323MzBMgjisEDAxqBIktLRefOqW
+	 OmEEKwd/3RqRCrbL+6dAcbk0mv9l1RosbRkZDLg9cCrKZd4CcI5I701yO72hIx9+KS
+	 qmJyMhDH8LkTw==
+Date: Mon, 14 Dec 2026 20:03:47 +0000
 To: Harry Wentland <harry.wentland@amd.com>, Leo Li <sunpeng.li@amd.com>, Rodrigo Siqueira <siqueira@igalia.com>, Alex Deucher <alexander.deucher@amd.com>, =?utf-8?Q?Christian_K=C3=B6nig?= <christian.koenig@amd.com>
 From: Andrei Rusu de Castro <arc@empyreal.works>
 Cc: Fangzhi Zuo <jerry.zuo@amd.com>, Ivan Lipski <ivan.lipski@amd.com>, Mario Limonciello <mario.limonciello@amd.com>, amd-gfx@lists.freedesktop.org, dri-devel@lists.freedesktop.org, linux-kernel@vger.kernel.org
-Subject: [PATCH 1/2] drm/amd/display: only cap USB4 DSC at 8 bpp when tunnels share a port
-Message-ID: <20261214-amdgpu-usb4-dsc-1-5b92e310@empyreal.works>
+Subject: [PATCH 2/2] drm/amd/display: bound SST DP DSC by EDID HDMI FRL ceiling
+Message-ID: <20261214-amdgpu-usb4-dsc-2-5b92e310@empyreal.works>
 In-Reply-To: <20261214-amdgpu-usb4-dsc-cover-5b92e310@empyreal.works>
 References: <20261214-amdgpu-usb4-dsc-cover-5b92e310@empyreal.works>
 Feedback-ID: 182420409:user:proton
-X-Pm-Message-ID: 14ba160d41360cfd3f655e6c847f7d01cbe5cd8c
+X-Pm-Message-ID: 97a9ca2473be1b2b44c7976a76653d4c3f5dc7ee
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -67,375 +67,90 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 
-Commit 0d7ee3341609 ("drm/amd/display: Cap DSC bpp for USB4 DP tunnels")
-forces max_target_bpp to 8 bpp on every USB4 DPIA SST and MST stream
-when USB4 DP bandwidth allocation is unavailable, because multiple DP
-tunnels sharing one USB4 host router and root port are each sized
-against their native DP link bandwidth.
+Several USB-C and DisplayPort-to-HDMI 2.1 protocol converters clear
+DOWNSTREAMPORT_PRESENT in their DPCD receiver capabilities, causing DC
+to classify them as native SST DisplayPort sinks (DISPLAY_DONGLE_NONE)
+while they forward the downstream HDMI display's EDID verbatim and pass
+compressed DSC slices through to HDMI FRL.
 
-When only one DPIA link has an active stream on a given USB4 host router
-and root port, no other DP tunnel contends for that 40 Gbps link (and
-multiple MST streams behind that single DPIA link are already budgeted
-within one DP link's PBN by drm_dp_mst_atomic_check()). Unconditionally
-capping at 8 bpp degrades single-monitor USB4 setups and multi-monitor
-setups plugged into separate USB4 ports/controllers from 14 bpp to
-8 bpp.
+When the DP link bandwidth (e.g. 25.92 Gbps HBR3) exceeds the HDMI
+sink's advertised DSC_Max_FRL_Rate (e.g. FRL3 at 24 Gbps raw /
+21.33 Gbps 16b/18b payload), sizing DSC against the full DP link picks
+a target bpp (such as 14 bpp at 4K165) that overflows the downstream
+HDMI FRL link and produces no picture. Native DisplayPort panels do not
+carry an HDMI Forum VSDB, so edid_caps.frl_dsc_support is only set when
+the sink EDID is HDMI.
 
-Keep the full DSC range when no other active DPIA link shares the same
-USB4 host router (usb4_driver_id) and root port (usb4_topology_id[0]),
-and trigger a modeset in either direction when enabling or disabling a
-second tunnel on the same USB4 port flips a surviving stream's shared
-8 bpp cap.
+When dongle_type is DISPLAY_DONGLE_NONE and the sink EDID advertises
+frl_dsc_max_frl_rate, clamp the DSC target bandwidth to the 16b/18b FRL
+payload over the active horizontal line fraction so passthrough DSC fits
+the downstream HDMI link without per-dongle quirks.
 
-Fixes: 0d7ee3341609 ("drm/amd/display: Cap DSC bpp for USB4 DP tunnels")
 Signed-off-by: Andrei Rusu de Castro <arc@empyreal.works>
 ---
- .../gpu/drm/amd/display/amdgpu_dm/amdgpu_dm.c |  79 +++++++++++++
- .../gpu/drm/amd/display/amdgpu_dm/amdgpu_dm.h |  11 ++
- .../display/amdgpu_dm/amdgpu_dm_connector.c   | 109 +++++++++++++++++-
- .../amd/display/amdgpu_dm/amdgpu_dm_crtc.c    |   1 +
- .../display/amdgpu_dm/amdgpu_dm_mst_types.c   |  21 +++-
- 5 files changed, 214 insertions(+), 7 deletions(-)
+ .../display/amdgpu_dm/amdgpu_dm_connector.c   | 33 ++++++++++++++++++-
+ 1 file changed, 32 insertions(+), 1 deletion(-)
 
-diff --git a/drivers/gpu/drm/amd/display/amdgpu_dm/amdgpu_dm.c b/drivers/gp=
-u/drm/amd/display/amdgpu_dm/amdgpu_dm.c
-index 604d458dd2da..2c8a28156b65 100644
---- a/drivers/gpu/drm/amd/display/amdgpu_dm/amdgpu_dm.c
-+++ b/drivers/gpu/drm/amd/display/amdgpu_dm/amdgpu_dm.c
-@@ -5911,6 +5911,13 @@ STATIC_IFN_KUNIT int dm_update_crtc_state(struct amd=
-gpu_display_manager *dm,
- =09=09 * TODO: Check VSDB bits to decide whether this should
- =09=09 * be enabled or not.
- =09=09 */
-+=09=09dm_new_crtc_state->dpia_dsc_capped =3D
-+=09=09=09new_stream->link &&
-+=09=09=09new_stream->link->ep_type =3D=3D DISPLAY_ENDPOINT_USB4_DPIA &&
-+=09=09=09!new_stream->link->dpia_bw_alloc_config.bw_alloc_enabled &&
-+=09=09=09amdgpu_dm_dpia_port_shared_active(adev_to_drm(adev), state,
-+=09=09=09=09=09=09=09  new_stream->link);
-+
- =09=09new_stream->triggered_crtc_reset.enabled =3D
- =09=09=09dm->force_timing_sync;
-=20
-@@ -6544,6 +6551,71 @@ STATIC_IFN_KUNIT int add_affected_mst_dsc_crtcs(stru=
-ct drm_atomic_commit *state,
- }
- EXPORT_IF_KUNIT(add_affected_mst_dsc_crtcs);
-=20
-+/*
-+ * Without USB4 bandwidth allocation, a USB4 DPIA link keeps its full DSC =
-range
-+ * unless another active DPIA link shares the same USB4 host router and ro=
-ot
-+ * port. When a modeset changes which tunnels are active, lock all CRTCs s=
-o
-+ * active-tunnel checks are serialized and force a modeset on any survivin=
-g
-+ * DPIA stream whose shared-cap state flips in either direction.
-+ */
-+static int dm_update_dpia_dsc_streams(struct drm_atomic_commit *state)
-+{
-+=09struct drm_crtc_state *new_crtc_state;
-+=09struct drm_crtc *crtc;
-+=09bool modeset =3D false;
-+=09int i, ret;
-+
-+=09for_each_new_crtc_in_state(state, crtc, new_crtc_state, i) {
-+=09=09if (drm_atomic_crtc_needs_modeset(new_crtc_state)) {
-+=09=09=09modeset =3D true;
-+=09=09=09break;
-+=09=09}
-+=09}
-+
-+=09if (!modeset)
-+=09=09return 0;
-+
-+=09drm_for_each_crtc(crtc, state->dev) {
-+=09=09ret =3D drm_modeset_lock(&crtc->mutex, state->acquire_ctx);
-+=09=09if (ret)
-+=09=09=09return ret;
-+=09}
-+
-+=09drm_for_each_crtc(crtc, state->dev) {
-+=09=09const struct drm_crtc_state *cur_state;
-+=09=09const struct dc_link *link;
-+=09=09bool shared;
-+
-+=09=09new_crtc_state =3D drm_atomic_get_new_crtc_state(state, crtc);
-+=09=09if (new_crtc_state && drm_atomic_crtc_needs_modeset(new_crtc_state))
-+=09=09=09continue;
-+
-+=09=09cur_state =3D new_crtc_state ? new_crtc_state : crtc->state;
-+=09=09link =3D amdgpu_dm_crtc_active_link(state, crtc, cur_state);
-+=09=09if (!link || link->ep_type !=3D DISPLAY_ENDPOINT_USB4_DPIA ||
-+=09=09    link->dpia_bw_alloc_config.bw_alloc_enabled)
-+=09=09=09continue;
-+
-+=09=09shared =3D amdgpu_dm_dpia_port_shared_active(state->dev, state,
-+=09=09=09=09=09=09=09   link);
-+=09=09if (to_dm_crtc_state(cur_state)->dpia_dsc_capped =3D=3D shared)
-+=09=09=09continue;
-+
-+=09=09new_crtc_state =3D drm_atomic_get_crtc_state(state, crtc);
-+=09=09if (IS_ERR(new_crtc_state))
-+=09=09=09return PTR_ERR(new_crtc_state);
-+
-+=09=09new_crtc_state->mode_changed =3D true;
-+=09=09to_dm_crtc_state(new_crtc_state)->mode_changed_independent_from_dsc =
-=3D true;
-+
-+=09=09ret =3D add_affected_mst_dsc_crtcs(state, crtc);
-+=09=09if (ret)
-+=09=09=09return ret;
-+=09}
-+
-+=09return 0;
-+}
-+
- STATIC_IFN_KUNIT bool amdgpu_dm_crtc_mem_type_changed(struct drm_device *d=
-ev,
- =09=09=09=09=09=09      struct drm_atomic_commit *state,
- =09=09=09=09=09=09      struct drm_crtc_state *crtc_state)
-@@ -6670,6 +6742,13 @@ STATIC_IFN_KUNIT int amdgpu_dm_atomic_check(struct d=
-rm_device *dev,
- =09=09=09=09}
- =09=09=09}
- =09=09}
-+
-+=09=09ret =3D dm_update_dpia_dsc_streams(state);
-+=09=09if (ret) {
-+=09=09=09drm_dbg_atomic(dev, "dm_update_dpia_dsc_streams() failed: %pe\n",
-+=09=09=09=09       ERR_PTR(ret));
-+=09=09=09goto fail;
-+=09=09}
- =09}
- =09for_each_oldnew_crtc_in_state(state, crtc, old_crtc_state, new_crtc_sta=
-te, i) {
- =09=09dm_old_crtc_state =3D to_dm_crtc_state(old_crtc_state);
-diff --git a/drivers/gpu/drm/amd/display/amdgpu_dm/amdgpu_dm.h b/drivers/gp=
-u/drm/amd/display/amdgpu_dm/amdgpu_dm.h
-index c34185641695..52450576512d 100644
---- a/drivers/gpu/drm/amd/display/amdgpu_dm/amdgpu_dm.h
-+++ b/drivers/gpu/drm/amd/display/amdgpu_dm/amdgpu_dm.h
-@@ -1130,6 +1130,7 @@ struct dm_crtc_state {
- =09bool freesync_vrr_info_changed;
-=20
- =09bool mode_changed_independent_from_dsc;
-+=09bool dpia_dsc_capped;
- =09bool dsc_force_changed;
- =09bool vrr_supported;
- =09struct mod_freesync_config freesync_config;
-@@ -1444,4 +1445,14 @@ int fill_dc_plane_attributes(struct amdgpu_device *a=
-dev, struct dc_plane_state *
- =09=09=09     struct drm_crtc_state *crtc_state);
- #endif
-=20
-+bool amdgpu_dm_dpia_links_share_usb4_port(const struct dc_link *a,
-+=09=09=09=09=09  const struct dc_link *b);
-+const struct dc_link *
-+amdgpu_dm_crtc_active_link(struct drm_atomic_commit *state,
-+=09=09=09   struct drm_crtc *crtc,
-+=09=09=09   const struct drm_crtc_state *crtc_state);
-+bool amdgpu_dm_dpia_port_shared_active(struct drm_device *dev,
-+=09=09=09=09       struct drm_atomic_commit *state,
-+=09=09=09=09       const struct dc_link *link);
-+
- #endif /* __AMDGPU_DM_H__ */
 diff --git a/drivers/gpu/drm/amd/display/amdgpu_dm/amdgpu_dm_connector.c b/=
 drivers/gpu/drm/amd/display/amdgpu_dm/amdgpu_dm_connector.c
-index 9cbc0d8ce21d..c0c225c9ad43 100644
+index c0c225c9ad43..1cecba11617a 100644
 --- a/drivers/gpu/drm/amd/display/amdgpu_dm/amdgpu_dm_connector.c
 +++ b/drivers/gpu/drm/amd/display/amdgpu_dm/amdgpu_dm_connector.c
-@@ -1270,9 +1270,99 @@ static void apply_dsc_policy_for_edp(struct amdgpu_d=
-m_connector *aconnector,
- =09}
+@@ -1358,6 +1358,23 @@ bool amdgpu_dm_dpia_port_shared_active(struct drm_de=
+vice *dev,
+ =09return false;
  }
 =20
-+/*
-+ * Two USB4 DPIA links contend for tunnel bandwidth only when they belong =
-to
-+ * the same USB4 host router (usb4_driver_id) and, when router topology ID=
-s
-+ * are populated, the same root downstream port (usb4_topology_id[0]).
-+ */
-+bool amdgpu_dm_dpia_links_share_usb4_port(const struct dc_link *a,
-+=09=09=09=09=09  const struct dc_link *b)
++static u32 amdgpu_dm_edid_frl_dsc_bw_kbps(const struct dc *dc,
++=09=09=09=09=09  const struct dc_sink *sink,
++=09=09=09=09=09  const struct dc_crtc_timing *timing)
 +{
-+=09const struct dpcd_usb4_dp_tunneling_info *ta, *tb;
++=09u8 rate =3D sink->edid_caps.frl_dsc_max_frl_rate;
++=09u64 payload_kbps;
++=09u32 raw_kbps;
 +
-+=09if (!a || !b || a =3D=3D b ||
-+=09    a->ep_type !=3D DISPLAY_ENDPOINT_USB4_DPIA ||
-+=09    b->ep_type !=3D DISPLAY_ENDPOINT_USB4_DPIA)
-+=09=09return false;
++=09if (!sink->edid_caps.frl_dsc_support || !rate || !timing->h_total)
++=09=09return 0;
 +
-+=09ta =3D &a->dpcd_caps.usb4_dp_tun_info;
-+=09tb =3D &b->dpcd_caps.usb4_dp_tun_info;
-+=09if (ta->usb4_driver_id !=3D tb->usb4_driver_id)
-+=09=09return false;
++=09raw_kbps =3D dc_link_bw_kbps_from_raw_frl_link_rate_data(dc, rate);
++=09payload_kbps =3D div_u64((u64)raw_kbps * 8, 9);
 +
-+=09if (ta->usb4_topology_id[0] && tb->usb4_topology_id[0] &&
-+=09    ta->usb4_topology_id[0] !=3D tb->usb4_topology_id[0])
-+=09=09return false;
-+
-+=09return true;
-+}
-+
-+const struct dc_link *
-+amdgpu_dm_crtc_active_link(struct drm_atomic_commit *state,
-+=09=09=09   struct drm_crtc *crtc,
-+=09=09=09   const struct drm_crtc_state *crtc_state)
-+{
-+=09const struct dc_stream_state *stream;
-+
-+=09if (!crtc_state || !crtc_state->enable || !crtc_state->active)
-+=09=09return NULL;
-+
-+=09if (state) {
-+=09=09struct drm_connector *conn;
-+=09=09struct drm_connector_state *conn_state;
-+=09=09int i;
-+
-+=09=09for_each_new_connector_in_state(state, conn, conn_state, i) {
-+=09=09=09struct amdgpu_dm_connector *aconn;
-+
-+=09=09=09if (conn_state->crtc !=3D crtc ||
-+=09=09=09    conn->connector_type =3D=3D DRM_MODE_CONNECTOR_WRITEBACK)
-+=09=09=09=09continue;
-+
-+=09=09=09aconn =3D to_amdgpu_dm_connector(conn);
-+=09=09=09return aconn->mst_root ?
-+=09=09=09=09aconn->mst_root->dc_link : aconn->dc_link;
-+=09=09}
-+=09}
-+
-+=09stream =3D to_dm_crtc_state(crtc_state)->stream;
-+=09if (!stream && crtc->state)
-+=09=09stream =3D to_dm_crtc_state(crtc->state)->stream;
-+
-+=09return stream ? stream->link : NULL;
-+}
-+
-+bool amdgpu_dm_dpia_port_shared_active(struct drm_device *dev,
-+=09=09=09=09       struct drm_atomic_commit *state,
-+=09=09=09=09       const struct dc_link *link)
-+{
-+=09struct drm_crtc *crtc;
-+
-+=09if (!dev || !state || !link ||
-+=09    link->ep_type !=3D DISPLAY_ENDPOINT_USB4_DPIA)
-+=09=09return false;
-+
-+=09drm_for_each_crtc(crtc, dev) {
-+=09=09const struct drm_crtc_state *crtc_state;
-+=09=09const struct dc_link *other;
-+
-+=09=09crtc_state =3D drm_atomic_get_new_crtc_state(state, crtc);
-+=09=09if (!crtc_state)
-+=09=09=09crtc_state =3D crtc->state;
-+
-+=09=09other =3D amdgpu_dm_crtc_active_link(state, crtc, crtc_state);
-+=09=09if (amdgpu_dm_dpia_links_share_usb4_port(link, other))
-+=09=09=09return true;
-+=09}
-+
-+=09return false;
++=09return div_u64(payload_kbps * timing->h_addressable, timing->h_total);
 +}
 +
  static void apply_dsc_policy_for_stream(struct amdgpu_dm_connector *aconne=
 ctor,
--=09=09=09=09=09struct dc_sink *sink, struct dc_stream_state *stream,
--=09=09=09=09=09struct dsc_dec_dpcd_caps *dsc_caps)
-+=09=09=09=09=09struct dc_sink *sink,
-+=09=09=09=09=09struct dc_stream_state *stream,
-+=09=09=09=09=09struct dsc_dec_dpcd_caps *dsc_caps,
-+=09=09=09=09=09struct drm_atomic_commit *state)
- {
- =09struct drm_connector *drm_connector =3D &aconnector->base;
- =09u32 link_bandwidth_kbps;
-@@ -1297,8 +1387,16 @@ static void apply_dsc_policy_for_stream(struct amdgp=
-u_dm_connector *aconnector,
- =09=09=09=09=09=09=09dc_link_get_link_cap(aconnector->dc_link));
+ =09=09=09=09=09struct dc_sink *sink,
+ =09=09=09=09=09struct dc_stream_state *stream,
+@@ -1412,10 +1429,24 @@ static void apply_dsc_policy_for_stream(struct amdg=
+pu_dm_connector *aconnector,
 =20
- =09if (aconnector->dc_link->ep_type =3D=3D DISPLAY_ENDPOINT_USB4_DPIA) {
--=09=09dsc_options.max_target_bpp_limit_override_x16 =3D 8 * 16;
--=09=09if (aconnector->dc_link->dpia_bw_alloc_config.bw_alloc_enabled)
-+=09=09bool bw_alloc =3D aconnector->dc_link->dpia_bw_alloc_config.bw_alloc=
-_enabled;
+ =09} else if (sink->sink_signal =3D=3D SIGNAL_TYPE_DISPLAY_PORT) {
+ =09=09if (sink->link->dpcd_caps.dongle_type =3D=3D DISPLAY_DONGLE_NONE) {
++=09=09=09u32 target_bw_kbps =3D link_bandwidth_kbps;
++=09=09=09u32 frl_dsc_kbps =3D
++=09=09=09=09amdgpu_dm_edid_frl_dsc_bw_kbps(dc, sink,
++=09=09=09=09=09=09=09       &stream->timing);
 +
-+=09=09if (bw_alloc ||
-+=09=09    amdgpu_dm_dpia_port_shared_active(drm_connector->dev, state,
-+=09=09=09=09=09=09      aconnector->dc_link)) {
-+=09=09=09if (!dsc_options.max_target_bpp_limit_override_x16 ||
-+=09=09=09    dsc_options.max_target_bpp_limit_override_x16 > 8 * 16)
-+=09=09=09=09dsc_options.max_target_bpp_limit_override_x16 =3D 8 * 16;
-+=09=09}
-+=09=09if (bw_alloc)
- =09=09=09dsc_options.force_dsc_when_not_needed =3D true;
- =09}
-=20
-@@ -1670,7 +1768,8 @@ create_stream_for_sink(struct drm_connector *connecto=
-r,
- =09/* SST DSC determination policy */
- =09update_dsc_caps(aconnector, sink, stream, &dsc_caps);
- =09if (aconnector->dsc_settings.dsc_force_enable !=3D DSC_CLK_FORCE_DISABL=
-E && dsc_caps.is_dsc_supported)
--=09=09apply_dsc_policy_for_stream(aconnector, sink, stream, &dsc_caps);
-+=09=09apply_dsc_policy_for_stream(aconnector, sink, stream, &dsc_caps,
-+=09=09=09=09=09    dm_state ? dm_state->base.state : NULL);
- #endif
-=20
- =09amdgpu_dm_update_stream_scaling_settings(dev, &mode, dm_state, stream);
-diff --git a/drivers/gpu/drm/amd/display/amdgpu_dm/amdgpu_dm_crtc.c b/drive=
-rs/gpu/drm/amd/display/amdgpu_dm/amdgpu_dm_crtc.c
-index 914b0ecc2033..64a5fcbf1b26 100644
---- a/drivers/gpu/drm/amd/display/amdgpu_dm/amdgpu_dm_crtc.c
-+++ b/drivers/gpu/drm/amd/display/amdgpu_dm/amdgpu_dm_crtc.c
-@@ -541,6 +541,7 @@ STATIC_IFN_KUNIT struct drm_crtc_state *amdgpu_dm_crtc_=
-duplicate_state(struct dr
- =09state->crc_skip_count =3D cur->crc_skip_count;
- =09state->mpo_requested =3D cur->mpo_requested;
- =09state->cursor_mode =3D cur->cursor_mode;
-+=09state->dpia_dsc_capped =3D cur->dpia_dsc_capped;
- =09/* TODO Duplicate dc_stream after objects are stream object is flattene=
-d */
-=20
- =09return &state->base;
-diff --git a/drivers/gpu/drm/amd/display/amdgpu_dm/amdgpu_dm_mst_types.c b/=
-drivers/gpu/drm/amd/display/amdgpu_dm/amdgpu_dm_mst_types.c
-index f50e40ae0274..15149dfd7473 100644
---- a/drivers/gpu/drm/amd/display/amdgpu_dm/amdgpu_dm_mst_types.c
-+++ b/drivers/gpu/drm/amd/display/amdgpu_dm/amdgpu_dm_mst_types.c
-@@ -1395,9 +1395,26 @@ static int compute_mst_dsc_configs_for_link(struct d=
-rm_atomic_commit *state,
- =09=09min_target_bpp_x16 =3D dsc_policy.min_target_bpp * 16;
- =09=09max_target_bpp_x16 =3D dsc_policy.max_target_bpp * 16;
- =09=09if (dc_link->ep_type =3D=3D DISPLAY_ENDPOINT_USB4_DPIA) {
--=09=09=09max_target_bpp_x16 =3D min_t(u32, max_target_bpp_x16, 8 * 16);
--=09=09=09if (dc_link->dpia_bw_alloc_config.bw_alloc_enabled)
-+=09=09=09bool bw_alloc =3D dc_link->dpia_bw_alloc_config.bw_alloc_enabled;
-+=09=09=09bool shared =3D !bw_alloc &&
-+=09=09=09=09amdgpu_dm_dpia_port_shared_active(state->dev,
-+=09=09=09=09=09=09=09=09  state,
-+=09=09=09=09=09=09=09=09  dc_link);
++=09=09=09/*
++=09=09=09 * Converters that clear DOWNSTREAMPORT_PRESENT appear
++=09=09=09 * as SST DP sinks while forwarding the HDMI sink's
++=09=09=09 * HF-VSDB; bound DSC to that FRL ceiling.
++=09=09=09 */
++=09=09=09if (frl_dsc_kbps)
++=09=09=09=09target_bw_kbps =3D min(target_bw_kbps,
++=09=09=09=09=09=09     frl_dsc_kbps);
 +
-+=09=09=09if (bw_alloc || shared)
-+=09=09=09=09max_target_bpp_x16 =3D min_t(u32, max_target_bpp_x16,
-+=09=09=09=09=09=09=09   8 * 16);
-+=09=09=09if (bw_alloc)
- =09=09=09=09max_target_bpp_x16 =3D min_target_bpp_x16;
-+
-+=09=09=09if (new_conn_state->crtc) {
-+=09=09=09=09struct drm_crtc_state *crtc_state =3D
-+=09=09=09=09=09drm_atomic_get_new_crtc_state(state,
-+=09=09=09=09=09=09=09=09      new_conn_state->crtc);
-+
-+=09=09=09=09if (crtc_state)
-+=09=09=09=09=09to_dm_crtc_state(crtc_state)->dpia_dsc_capped =3D shared;
-+=09=09=09}
- =09=09}
- =09=09is_frl_endpoint_present =3D get_conv_frl_bw(aconnector, &frl_conv_bw=
-_in_kbps, &frl_conv_dsc_bw_in_kbps);
- =09=09if (stream->sink->dsc_caps.dsc_dec_caps.is_dsc_supported &&
+ =09=09=09if (dc_dsc_compute_config(aconnector->dc_link->ctx->dc->res_pool-=
+>dscs[0],
+ =09=09=09=09=09=09dsc_caps,
+ =09=09=09=09=09=09&dsc_options,
+-=09=09=09=09=09=09link_bandwidth_kbps,
++=09=09=09=09=09=09target_bw_kbps,
+ =09=09=09=09=09=09&stream->timing,
+ =09=09=09=09=09=09dc_link_get_highest_encoding_format(aconnector->dc_link)=
+,
+ =09=09=09=09=09=09&stream->timing.dsc_cfg)) {
 --=20
 2.56.0
 
