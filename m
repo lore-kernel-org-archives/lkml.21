@@ -1,44 +1,44 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797206664;
-	b=XPPhOTPosCcIaWk9bflol3rcCIKKl+zjTK39ZKVSNBA/jgNEEoadqJdQexmgrwEg/Hb8
-	 4GXuw7MhnBOagBEdyHQ908hef24eREu7avU98MhPbofR2+/UgoD5Nl2uZOaUh3R1/QoSQ
-	 I9ldtsWbf3gycxCyf52QO9s1gsS3JMCuGmtu2M5fwh0uCCBCU+wNWaGe1OI1gpmVnWZuq
-	 sd6PW5EjrtLoct25fs+msDZgltEQt7ARo3cOb+M/MtDnUYekVq+PEbQv/S/mEe2M15F6a
-	 H8bO/G4+O3+XUXoh+gveM+XLlr43FShuzusDkQlmYxpeyFVVWNgl7mo3s4138ksaa2w==
+	t=1797206666;
+	b=dxVI0bUY6NvSoM9WWWOoWFOx7+Kjs3aos/A7X+8FC0/t1uf/Hc56dTXnfXMDL5JqunlN
+	 wwbDtM/SQUmbgOYfbM6xdCxaAFH1dE42CJG2sL5cOP2aOpLjzLuamhfb35Tjv6UmK70S9
+	 2GZ2YLXgFvfAJJ8IZTQiP11Ao6HWWGeBqmiE33EA9rEbkld7foF69qLkKFJP0QgUQXKrS
+	 KTEgzVm1EFgv+JZkeTGzZfkCOm4OSgNnJONPnvD5M+NbdIn+nYwum2X6HP+SgiwHaZ+IS
+	 afMotI1bd8I2avFUhWDsMv2gSpH65TjYXhqoVJxZejVEy/FT8P8fpl9jcm/9uHrhgGA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797206664;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797206666;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=DaFrFlC77Us046xNmfgt6zuPfhH2YmMMntYb6A7achI=;
-	b=NXz24AVyFUI09KDwNh5RAwY4iZCNQf2Afgj2V8MaQWYGrPVSUTGiDbEASMqf/SeLP/Yt
-	 2UykQc7rKcfSOrqWlctD76SwTKSwJtQlq7I2EJY5F6ETdupAh+/hUO/cYB97WHX13nWNL
-	 uEj/IkjUQg6U45Hd/OF7PRg7VH2lGF97q+7dySUch8Qn+BPoA0qXzUdv3Ciuqo/DDgnlt
-	 /dY0YLxRU11WmDjx0JIzW5Rj7vX+28q9C90SnC3w4cCx86IXtlc57BniAw0QmaP4wcCt6
-	 uXG9JF96o6wmw3NJsT/mwZquPgiZYA7WdKCdybScvnPiAwlzMB4S8o/iAOP6EgoaLbg==
+	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
+	bh=2YTkEZPCgOA3esch1rnl+zQf+P8fjdWDzJ44YqbXGEo=;
+	b=ka9nWGEGsCJAiwspEaD5qyWPco7yjLSaDUjGACqIZuEZsantPZOkUw6qUVVml7oT8kr5
+	 GUygFGISUzPfAYvp6xv8sRrLzlH1qPR43m/jG8dvlFO8+MDoNGfLj+cJFb8Cbv+U5+jPE
+	 ErSafZsaRo65pzPnILRdaA3GMkyLasPxeY6LswqsXdrlwIkydWmzqJEHqBOyrbiCY0GPZ
+	 +YFEIOsL3CMLpl10NPTaIO3nW+KZsYoIxhzyNNBC/OJbNLqfbrY5wFq/ez0NydWhF8DAj
+	 xZhS2gqj8HoZmDWECiSXIAcRB7sj/pe0/yY2WI7OW8BFYNApK4e9WDi4Wer0mdVQ+/A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=E1DY2ovG;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=bZ988+u8;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BE7A4606A31D;
-	Mon, 14 Dec 2026 00:04:24 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 27B8C606A334;
+	Mon, 14 Dec 2026 00:04:26 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=E1DY2ovG
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 03DDF1F00936;
-	Mon, 14 Dec 2026 00:04:22 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=bZ988+u8
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 9AEA81F01564;
+	Mon, 14 Dec 2026 00:04:24 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797206664;
-	bh=DaFrFlC77Us046xNmfgt6zuPfhH2YmMMntYb6A7achI=;
-	h=From:To:Cc:Subject:Date;
-	b=E1DY2ovG+AuPxI2m0xW/rX0J2unQTAiWXH+RCaVl7HqVm7YPNdYErfdXYMWITfxes
-	 8aiuual73iXe4GV9DkefJi0izpjnrRFmD6WTKMu7fMgJ14KoyDAHskWZCras8GLhJl
-	 48fO4FrVNzY6TeFdqo9Hq19gikL2ksgz5r/IythTMRN5/1MTtFVh2ilQafsGjGxkni
-	 3d5tIlDrpqG3ysw0vjzhu1TrQmoMf62mssxtXYMemtGCLHSc1uWg4HzWTTJ09WzUmt
-	 IrK7Hx3192E0JWWS6mXMhT6qEvfHcczk81eYAaHceEGdL9lf0hdUqWdEqmuFkDSByc
-	 PNyaMmu6ZNHgw==
+	s=k20260515; t=1797206666;
+	bh=2YTkEZPCgOA3esch1rnl+zQf+P8fjdWDzJ44YqbXGEo=;
+	h=From:To:Cc:Subject:Date:In-Reply-To:References;
+	b=bZ988+u8pP/1HuRM5fx/9HlWnF61o4l6DBKf5/cary6pGRS+BLowSYEQ6lLk74Ix2
+	 bKk5KrF7PiH3WdrrWjhYrpydk89d+d6DFxNM+tpZLRe4Bp52RsirvryODl798VVwcI
+	 ZBFIOBeZ0E55xHTLFPa9a2+wa2m9NQhpnzLo2+q9+H1YeZOK3mpPNZxMtMcG0g3HAe
+	 BUZKFf83LLXqGxQgwHmdrh25RgL9VgKn2c77J+7tpZJFQVsI2thLljx2ELNWAOMJsh
+	 6E7DAMnztAJ545hDG3gvumuZWWKSB2nlPks4OuSvcSJHwKQkuTQ+6w9p8AxEvfnZzt
+	 cdtect6HrwmPg==
 From: Namhyung Kim <namhyung@kernel.org>
 To: Arnaldo Carvalho de Melo <acme@kernel.org>
 Cc: Ian Rogers <irogers@google.com>,
@@ -50,10 +50,12 @@ Cc: Ian Rogers <irogers@google.com>,
 	LKML <linux-kernel@vger.kernel.org>,
 	linux-perf-users@vger.kernel.org,
 	Alireza Haghdoost <haghdoost@uber.com>
-Subject: [PATCH v4 00/26] perf dso: Per-binary-type DSO data cache for lazy symbols
-Date: Sun, 13 Dec 2026 16:03:54 -0800
-Message-ID: <20261214000421.407395-1-namhyung@kernel.org>
+Subject: [PATCH v4 01/26] perf dso: Add lockless fast path in dso__find_binary_type()
+Date: Sun, 13 Dec 2026 16:03:55 -0800
+Message-ID: <20261214000421.407395-2-namhyung@kernel.org>
 X-Mailer: git-send-email 2.56.1.987.g2ec0ab4260-goog
+In-Reply-To: <20261214000421.407395-1-namhyung@kernel.org>
+References: <20261214000421.407395-1-namhyung@kernel.org>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -65,148 +67,195 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-Hello,
+dso__find_binary_type() unconditionally acquires dso__data_open_lock and
+dso__lock(dso) before checking whether dso__bintype_searched(dso) is
+already set.  It also marks bintype_searched before the search loop and
+updates dso->binary_type in place during each candidate check, which
+along with sharing the non-atomic bitfield word prevents a lockless
+check from being race-free.
 
-The DSO data cache currently keeps a single file descriptor, page cache,
-file size, and error state per DSO, assuming all reads target the same
-binary type.  In practice, a DSO may need cached access to more than one
-backing file -- for example, the runtime binary for annotation or trace
-decoding alongside a separate debuginfo/symtab file for lazy symbol name
-loading.
+Move binary_type (as u8) and bintype_searched out of the bitfield block
+in struct dso, defer setting them until the binary type search
+completes, and use acquire/release ordering on bintype_searched with
+relaxed atomic accesses on binary_type so dso__find_binary_type() can
+return locklessly without racing with post-search dso__load() writes.
+Also pass is_kallsyms=false to __dso__build_id_filename() for build-id
+cache lookups so deferring binary_type does not fall back to kallsyms
+for unloaded kernel DSOs, and guard the EMFILE fallback so it does not
+clobber a concurrently set binary_type.
 
-To avoid interfering with the cached runtime binary, lazy symbol loading
-previously reopened, read, and closed the symbol table file on every
-lookup.
+Signed-off-by: Namhyung Kim <namhyung@kernel.org>
+---
+ tools/perf/util/dso.c | 36 ++++++++++++++++++++++--------------
+ tools/perf/util/dso.h | 12 ++++++------
+ 2 files changed, 28 insertions(+), 20 deletions(-)
 
-This series generalizes the DSO data cache to track independent state
-per binary type and switches lazy symbol loading to use it:
-
-1. Lockless type lookup and lighter cache locking (patches 1-4):
-   Make binary-type lookups lockless once resolved, switch DSO data
-   locking to a reader-writer lock to reduce contention, and include
-   related prep fixes.
-
-2. Data cache state encapsulation (patches 5-9):
-   Hide DSO data status, size, and open state behind helper interfaces
-   so callers do not reach into internal fields directly.
-
-3. Per-binary-type data cache (patches 10-18):
-   Split cached descriptors, pages, sizes, and error states by binary
-   type, thread the type through the data cache APIs, add multi-type
-   cache tests, and reuse resolved binary types in existing callers.
-
-4. Lazy symbol loading over the DSO data cache (patches 19-26):
-   Handle standalone DSOs and transient fd exhaustion cleanly, establish
-   a single lock order between the DSO lock and the global open-file
-   lock (avoiding an extra per-DSO mutex), reuse the cached symbol table
-   file for lazy lookups, release its cached pages once all names are
-   loaded, and add corresponding tests.
-
-Changes in v4:
-
-* Addressed Sashiko v3 feedback: propagated entry allocation failure when
-  recording preset DSO sizes, added a single-lock read fast path for
-  cache hits, simplified DSO opening to reuse the locked open path under
-  canonical lock ordering (avoiding duplicate opens, repeated retries,
-  and stale retry snapshots), retried debuglink filename resolution on
-  EMFILE, and avoided permanently caching an unresolved binary type on
-  transient EMFILE races.
-
-* Intentionally left two previously reported items in patch 24 unchanged
-  for this series: cached symbol-table pages remaining live until DSO
-  deletion on single-symbol lookup paths that do not transition through
-  dso__named_symbols(), and the corner case where a host and container
-  binary sharing a build-ID overwrites dso->nsinfo.
-
-v3: https://lore.kernel.org/r/20261212051736.195902-1-namhyung@kernel.org
-
-* Addressed Sashiko v2 review feedback: tightened lockless binary-type
-  and fallback handling, simplified DSO opening to a single mount
-  namespace cycle per attempt with bounded EMFILE retries and proper
-  error propagation, cleaned up a redundant retry check, resolved
-  uninitialized-variable warnings with gcc, and updated commit metadata.
-* Applied Reviewed-by and Tested-by tags from Alireza Haghdoost.
-
-v2: https://lore.kernel.org/r/20261210074926.84472-1-namhyung@kernel.org
-
-* Addressed Sashiko v1 feedback by adding a lockless binary-type lookup
-  path, moving DSO data locking to a reader-writer lock, fixing fd
-  self-eviction and errno handling, avoiding 64-bit atomics, and
-  tightening the new tests.
-* Addressed mailing list feedback from Ian Rogers and Alireza Haghdoost
-  by removing the extra per-DSO lazy lock via consistent lock ordering,
-  reading the symtab type once per batch, and freeing cached symtab
-  pages after full name loading.
-
-v1: https://lore.kernel.org/r/20261206224731.3306351-1-namhyung@kernel.org
-
-Testing:
-* checkpatch.pl: 0 errors (two pre-existing conditional-indent warnings
-  around HAVE_LIBBPF_SUPPORT in dso.c).
-* Builds: clang (WARN_CONTEXT_ANALYSIS=1), gcc, and NO_LIBELF=1.
-* perf test: "DSO data", "lazy", "Namespace", and "dwarf unwind" passed
-  (3 main tests, 17 subtests, 0 failed/skipped).
-
-AI assistance disclosure:
-Developed and revised with Gemini under my direction (refactoring,
-addressing review feedback, updating tests, and drafting commit
-messages and this cover letter).  I reviewed the changes and ran the
-builds and tests above.
-
-Thanks,
-Namhyung
-
-
-Namhyung Kim (26):
-  perf dso: Add lockless fast path in dso__find_binary_type()
-  perf intel-pt: Defer auxtrace cache allocation until cache add
-  perf dso: Save errno before pr_debug() in do_open()
-  perf dso: Use rw_semaphore for dso_data locking
-  perf dso: Add dso__data_status() helper
-  perf auxtrace: Use dso__data_size() in addr_filter__entire_dso()
-  perf dso: Make dso__data_file_size() static
-  perf dso: Add dso__data_set_file_size() helper
-  perf dso: Add dso__data_is_open() helper
-  perf dso: Pass binary type to internal dso data helpers
-  perf dso: Maintain separate fd and cache per binary type
-  perf dso: Pass binary type to dso__data_get_fd()
-  perf dso: Pass binary type to dso__data_size()
-  perf dso: Pass binary type to dso__data_read_offset()
-  perf dso: Pass binary type to dso__data_read_addr()
-  perf dso: Pass binary type to dso__data_write_cache_*()
-  perf test: Add tests for multiple binary types in DSO data cache
-  perf dso: Reuse resolved binary_type in unwind and intel-pt
-  perf dso: Allow standalone DSOs in dso__list_add()
-  perf dso: Do not mark permanent error on EMFILE
-  perf dso: Order dso__lock() before dso__data_open_lock
-  perf dso: Add locked variants of dso__data_size() and
-    dso__data_read_offset()
-  perf test: Lower RLIMIT_NOFILE before first lookup in lazy open_failed
-    test
-  perf symbols: Use dso data cache in dso__load_symbol_names()
-  perf dso: Free symtab data cache in dso__named_symbols()
-  perf test: Add lazy symbol DSO data cache test
-
- tools/perf/builtin-script.c        |   6 +-
- tools/perf/tests/code-reading.c    |   1 +
- tools/perf/tests/dso-data.c        | 439 +++++++++++++-
- tools/perf/tests/namespaces.c      |   3 +-
- tools/perf/tests/symbol-lazy.c     | 120 +++-
- tools/perf/util/auxtrace.c         |   6 +-
- tools/perf/util/cs-etm.c           |   5 +-
- tools/perf/util/disasm.c           |   7 +-
- tools/perf/util/dlfilter.c         |   4 +-
- tools/perf/util/dso.c              | 929 ++++++++++++++++++++---------
- tools/perf/util/dso.h              |  65 +-
- tools/perf/util/intel-pt.c         |  40 +-
- tools/perf/util/machine.c          |   6 +-
- tools/perf/util/symbol-elf.c       |  79 ++-
- tools/perf/util/symbol.c           |   1 +
- tools/perf/util/thread.c           |   7 +-
- tools/perf/util/unwind-libdw.c     |   4 +-
- tools/perf/util/unwind-libunwind.c |  30 +-
- 18 files changed, 1361 insertions(+), 391 deletions(-)
-
+diff --git a/tools/perf/util/dso.c b/tools/perf/util/dso.c
+index 5a549c7feca6b4cf..c9e946d0061f8466 100644
+--- a/tools/perf/util/dso.c
++++ b/tools/perf/util/dso.c
+@@ -165,12 +165,14 @@ int dso__read_binary_type_filename(const struct dso *dso,
+ 		break;
+ 	}
+ 	case DSO_BINARY_TYPE__BUILD_ID_CACHE:
+-		if (dso__build_id_filename(dso, filename, size, false) == NULL)
++		if (__dso__build_id_filename(dso, filename, size, false,
++					     /*is_kallsyms=*/false) == NULL)
+ 			ret = -1;
+ 		break;
+ 
+ 	case DSO_BINARY_TYPE__BUILD_ID_CACHE_DEBUGINFO:
+-		if (dso__build_id_filename(dso, filename, size, true) == NULL)
++		if (__dso__build_id_filename(dso, filename, size, true,
++					     /*is_kallsyms=*/false) == NULL)
+ 			ret = -1;
+ 		break;
+ 
+@@ -855,6 +857,7 @@ static int dso__find_binary_type_locked(struct dso *dso)
+ 		dso__symtab_type(dso),
+ 		DSO_BINARY_TYPE__NOT_FOUND,
+ 	};
++	enum dso_binary_type type;
+ 	int i = 0;
+ 	char *path;
+ 	bool found = false;
+@@ -863,9 +866,9 @@ static int dso__find_binary_type_locked(struct dso *dso)
+ 
+ 	if (dso__bintype_searched(dso))
+ 		return dso__binary_type(dso);
+-	dso__set_bintype_searched(dso);
+ 
+-	switch (dso__binary_type(dso)) {
++	type = dso__binary_type(dso);
++	switch (type) {
+ 	case DSO_BINARY_TYPE__KALLSYMS:
+ 	case DSO_BINARY_TYPE__GUEST_KALLSYMS:
+ 	case DSO_BINARY_TYPE__VMLINUX:
+@@ -874,13 +877,13 @@ static int dso__find_binary_type_locked(struct dso *dso)
+ 	case DSO_BINARY_TYPE__GUEST_KCORE:
+ 		/* Nothing to do with kernel images */
+ 		WARN_ON(!dso__kernel(dso));
+-		return dso__binary_type(dso);
++		goto out;
+ 	case DSO_BINARY_TYPE__BPF_PROG_INFO:
+ 	case DSO_BINARY_TYPE__BPF_IMAGE:
+ 	case DSO_BINARY_TYPE__OOL:
+ 	case DSO_BINARY_TYPE__JAVA_JIT:
+ 		/* Same for the special DSOs */
+-		return dso__binary_type(dso);
++		goto out;
+ 	case DSO_BINARY_TYPE__GUEST_KMODULE:
+ 	case DSO_BINARY_TYPE__GUEST_KMODULE_COMP:
+ 	case DSO_BINARY_TYPE__SYSTEM_PATH_KMODULE:
+@@ -906,10 +909,9 @@ static int dso__find_binary_type_locked(struct dso *dso)
+ 
+ 	do {
+ 		struct nscookie nsc;
+-		enum dso_binary_type type = binary_type_data[i++];
+ 		bool nsenter = false;
+ 
+-		dso__set_binary_type(dso, type);
++		type = binary_type_data[i++];
+ 
+ 		errno = 0;
+ 		path = __dso__get_filename(dso, "", &decomp, type, &nsc, &nsenter);
+@@ -928,18 +930,19 @@ static int dso__find_binary_type_locked(struct dso *dso)
+ 			nsinfo__mountns_exit(&nsc);
+ 
+ 		if (found)
+-			return type;
++			break;
+ 		else if (saved_errno == EMFILE)
+ 			goto open_err;
+ 
+-	} while (dso__binary_type(dso) != DSO_BINARY_TYPE__NOT_FOUND);
++	} while (type != DSO_BINARY_TYPE__NOT_FOUND);
+ 
+-	return dso__binary_type(dso);
++	dso__set_binary_type(dso, type);
++out:
++	dso__set_bintype_searched(dso);
++	return type;
+ 
+ open_err:
+ 	/* Too many open files.  Allow retry after closing one. */
+-	RC_CHK_ACCESS(dso)->bintype_searched = 0;
+-	dso__set_binary_type(dso, DSO_BINARY_TYPE__NOT_FOUND);
+ 	return -1;
+ }
+ 
+@@ -964,8 +967,10 @@ static int __dso__find_binary_type(struct dso *dso)
+ 
+ 	if (ret == -1) {
+ 		mutex_lock(dso__lock(dso));
++		if (!dso__bintype_searched(dso) &&
++		    dso__binary_type(dso) == DSO_BINARY_TYPE__NOT_FOUND)
++			dso__set_bintype_searched(dso);
+ 		ret = dso__binary_type(dso);
+-		dso__set_bintype_searched(dso);
+ 		mutex_unlock(dso__lock(dso));
+ 	}
+ 
+@@ -977,6 +982,9 @@ enum dso_binary_type dso__find_binary_type(struct dso *dso)
+ {
+ 	int ret;
+ 
++	if (dso__bintype_searched(dso))
++		return dso__binary_type(dso);
++
+ 	mutex_lock(&dso__data_open_lock);
+ 	ret = __dso__find_binary_type(dso);
+ 	mutex_unlock(&dso__data_open_lock);
+diff --git a/tools/perf/util/dso.h b/tools/perf/util/dso.h
+index 75483598e093fb1b..1423a7348ae79993 100644
+--- a/tools/perf/util/dso.h
++++ b/tools/perf/util/dso.h
+@@ -369,7 +369,6 @@ DECLARE_RC_STRUCT(dso) {
+ 	 * the binary or the debug file.  Let's separate them.
+ 	 */
+ 	enum dso_binary_type	symtab_type:8;
+-	enum dso_binary_type	binary_type:8;
+ 	enum dso_binary_type	dbginfo_type:8;
+ 	enum dso_space_type	kernel:2;
+ 	enum dso_swap_type	needs_swap:2;
+@@ -384,8 +383,9 @@ DECLARE_RC_STRUCT(dso) {
+ 	u8		 short_name_allocated:1;
+ 	u8		 long_name_allocated:1;
+ 	u8		 is_64_bit:1;
+-	u8		 bintype_searched:1;
+ 	u8		 debuginfo_searched:1;
++	u8		 binary_type;
++	bool		 bintype_searched;
+ 	bool		 loaded;
+ 	/* Under the DSO lock. */
+ 	enum dso_lazy_names lazy_names;
+@@ -979,22 +979,22 @@ enum dso_binary_type dso__find_binary_type(struct dso *dso);
+ 
+ static inline enum dso_binary_type dso__binary_type(const struct dso *dso)
+ {
+-	return RC_CHK_ACCESS(dso)->binary_type;
++	return __atomic_load_n(&RC_CHK_ACCESS(dso)->binary_type, __ATOMIC_RELAXED);
+ }
+ 
+ static inline void dso__set_binary_type(struct dso *dso, enum dso_binary_type bt)
+ {
+-	RC_CHK_ACCESS(dso)->binary_type = bt;
++	__atomic_store_n(&RC_CHK_ACCESS(dso)->binary_type, (u8)bt, __ATOMIC_RELAXED);
+ }
+ 
+ static inline bool dso__bintype_searched(const struct dso *dso)
+ {
+-	return RC_CHK_ACCESS(dso)->bintype_searched;
++	return __atomic_load_n(&RC_CHK_ACCESS(dso)->bintype_searched, __ATOMIC_ACQUIRE);
+ }
+ 
+ static inline void dso__set_bintype_searched(struct dso *dso)
+ {
+-	RC_CHK_ACCESS(dso)->bintype_searched = 1;
++	__atomic_store_n(&RC_CHK_ACCESS(dso)->bintype_searched, true, __ATOMIC_RELEASE);
+ }
+ 
+ static inline bool dso__is_vmlinux(const struct dso *dso)
 -- 
 2.56.1.987.g2ec0ab4260-goog
 
