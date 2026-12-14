@@ -1,49 +1,102 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=217.140.110.172
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=195.135.223.130
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797256338;
-	b=kMO6frRL/QoD3m8x70LSkOM9DrH2L/9cczZQLtsxabO7bcdbSj7tzghlCpukk0WjIZAn
-	 CmDwuNE4/OwQ/CKK8PDiZtY/lLCxzN99b+0GtpvzduHcCvnpIVrYzE9/EZpUyqYocUkMs
-	 mgXq4UNghhCNk7VMNqcY+Cf8GtM+95NqCKiYsVjrIX6stMnuqUVsOx7XSA255yNdQC8iJ
-	 UBNmgxK03kUgS7f3ktd2csnvHPCsQsZ9FaOWKFczrDuNU7OfdUrPThcWJytArKkAf8daB
-	 n6Ir01y1Aa9N4Bpf52LCGl7mEi2dEt2UcUUXJnuFONUAuC4JGpWrGyBFF/JohxAd3bA==
+	t=1797256382;
+	b=5EYaGd/rUJZ6WEQBY9QxEks2nzLtxv6UGF2gJ00w7j28eYX4gaUieJ2Ab1Lqcoe3oASc
+	 TK4ZztJs1ixh7IUvb1kPGMYA/Zq+p/idIV7nhL3+3sYUC/EWrU9EApwRULAVe1e61tbNa
+	 wMI0VzF7CBUiQr+1OlIseH9I6GPPVGfpDm80fCtCv6Kt9Po1HXTDCrVcuvnHG3fP1VQ0G
+	 rDzVvkCLWHKrWGimMwACwOzFvqiLD1qjowMkiw/jROLtWKGFveUq+GbDHowj18l93nyJK
+	 ETH9SkKxVnEOo9fj3GvZibMwIYFVmmFlZ5fEnrXKHRLL3Ij7vVsCLP/1dS0uIe+Hc5Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797256338;
-	h=DMARC-Filter:Received:Received:DKIM-Signature:Message-ID:Date:
-	 MIME-Version:User-Agent:Subject:To:Cc:References:From:
-	 Content-Language:In-Reply-To:Content-Type:Content-Transfer-Encoding;
-	bh=QX72XCMlz3KIUvdaiCAy3PUsTAc64Ze3lOtEA9XNxfk=;
-	b=oDfJSK4DNVzte9UjY4x+jVSLBz9yCHdQdpxt++1Wm24aMYOoJEUtRvZ31BUYNo1cXJjk
-	 cyINYKyfpVfdnROTScwK55ntKg/GsxDLHGmNk0NuEALL6LoUpghBNq/kEppnxjOIVXxu5
-	 actDlhNLb2od+mQwPDwckMivRcjr/+h1s9Mwse1UeMeSLWWuXRwbY8/s8wcpudkj91QHv
-	 jsc3CJR2XkRveq2BdO1C4+5T3ZmECP+Lfkoqc9XX+B3rWjBA3isrBCGAHa6Wk+0hfUjb3
-	 s8STSOTFKkvPwJQnoUmcRc0d47CQHXRVIiBdib4ZHEnIwo6SL1JvIkqaUlC0FbdgB7A==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797256382;
+	h=DMARC-Filter:Received:DKIM-Signature:DKIM-Signature:DKIM-Signature:
+	 DKIM-Signature:Received:Received:Message-ID:Date:MIME-Version:
+	 User-Agent:Subject:To:Cc:References:Content-Language:From:In-Reply-To:
+	 Content-Type:Content-Transfer-Encoding:X-Spam-Flag:X-Spam-Score:
+	 X-Spamd-Result:X-Spam-Level;
+	bh=8vmRyynC4mNjxWCbn6rqaRaV1YDAIeqwe8Xx/iuxf/U=;
+	b=QCrwzL1PwhIjBAj/WZTT2QdAWhc6vjrvURagvwS4iWopbJJIeIqoNa0RGVSML/RmS7ll
+	 YJQF7nismgNGA8T5twI2CUcX50pTk5BXzoaUDnEV5gpfZOc/68Z2H0KClEnWXXbcsj/uq
+	 vNL+R1UbCd9Yo3sMQHYDvbmsy6udRQcMRCRxWfQhzFbOXlSrifQ7l0Zn1aW5xRIGPDiPY
+	 RQdU3G+nANn/PlHxLPx9KEq47mz0AyrU2mXshQKaHawBXTNcfpA8BIFvDJ7AYHQFX/NWs
+	 uOIgcFfrgUfUZI9oKQo0wJWmMNaGrt7c08YQaovrnWS/dtFb74nNmlkOzgkdjo5Ifrw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=arm.com;
-	spf=pass smtp.mailfrom=arm.com;
-	dkim=pass header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=PqhyHvD3;
-	arc=none smtp.remote-ip=217.140.110.172
-Received: from foss.arm.com (foss.arm.com [217.140.110.172])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 15233606A329;
-	Mon, 14 Dec 2026 13:52:18 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 15233606A329
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=arm.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=arm.com
+	dmarc=pass header.from=suse.de;
+	spf=pass smtp.mailfrom=suse.de;
+	dkim=pass header.d=suse.de header.i=@suse.de header.a=rsa-sha256 header.s=susede2_rsa header.b=KcW7UPAL;
+	dkim=pass header.d=suse.de header.i=@suse.de header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=BpPtSqEc;
+	dkim=pass header.d=suse.de header.i=@suse.de header.a=rsa-sha256 header.s=susede2_rsa header.b=sAybNGUl;
+	dkim=neutral header.d=suse.de header.i=@suse.de header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=myyvppGc;
+	arc=none smtp.remote-ip=195.135.223.130
+Received: from smtp-out1.suse.de (smtp-out1.suse.de [195.135.223.130])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	(No client certificate requested)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 55BB2606A31D
+	for <linux-kernel@vger.kernel.org>; Mon, 14 Dec 2026 13:53:02 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 55BB2606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=suse.de
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=suse.de
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=PqhyHvD3
-Received: from usa-sjc-imap-foss1.foss.arm.com (unknown [10.121.207.14])
-	by usa-sjc-mx-foss1.foss.arm.com (Postfix) with ESMTP id E3A441476;
-	Mon, 14 Dec 2026 05:52:14 -0800 (PST)
-Received: from [10.57.34.193] (unknown [10.57.34.193])
-	by usa-sjc-imap-foss1.foss.arm.com (Postfix) with ESMTPSA id 5D7183F632;
-	Mon, 14 Dec 2026 05:52:09 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=simple/simple; d=arm.com; s=foss;
-	t=1797256337; bh=mJZvhNr15kNj17cBYCTw0UL1SS08Pa7Ac321lZ2Ht/E=;
-	h=Date:Subject:To:Cc:References:From:In-Reply-To:From;
-	b=PqhyHvD3vcmiJ8DaXdCjtj+yJd8oPmCyBw1Fyqw84PVHoRoYP1uD6dj0pBEOY27fZ
-	 CXNwY9v6t9MGyldzfdkZgvch9d2DmwKHcq7XhG1kApTS7VaFSqeF0cLh+KfepiOji0
-	 WZt+A5ceAy06sYZRP09NybYL9Fb0wJn2tLwUrNFI=
-Message-ID: <021eb1ea-12cd-4f55-8706-dad231bd58a0@arm.com>
-Date: Mon, 14 Dec 2026 13:52:07 +0000
+	dkim=pass (1024-bit key) header.d=suse.de header.i=@suse.de header.a=rsa-sha256 header.s=susede2_rsa header.b=KcW7UPAL;
+	dkim=pass header.d=suse.de header.i=@suse.de header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=BpPtSqEc;
+	dkim=pass (1024-bit key) header.d=suse.de header.i=@suse.de header.a=rsa-sha256 header.s=susede2_rsa header.b=sAybNGUl;
+	dkim=neutral header.d=suse.de header.i=@suse.de header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=myyvppGc
+Received: from imap1.dmz-prg2.suse.org (unknown [10.150.64.97])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature RSA-PSS (4096 bits) server-digest SHA256)
+	(No client certificate requested)
+	by smtp-out1.suse.de (Postfix) with ESMTPS id 789862272A;
+	Mon, 14 Dec 2026 13:52:57 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=suse.de; s=susede2_rsa;
+	t=1797256380; h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
+	 mime-version:mime-version:content-type:content-type:
+	 content-transfer-encoding:content-transfer-encoding:
+	 in-reply-to:in-reply-to:references:references;
+	bh=8vmRyynC4mNjxWCbn6rqaRaV1YDAIeqwe8Xx/iuxf/U=;
+	b=KcW7UPALk1DDIrB0KIjzko90hNyOC2uivj3whdSe//Y8ROw+GwRbqkeE1fA7m/cwxg7nFD
+	M7tqP/znEs1DKao4ZcInVBqMeOZbsI5YHi9kpiQxMs0nsT3I80e2Y8HNKt3l5TdQgU+qP8
+	RdCCWZasTLDHgDM+7wSjbB/SuGf6AtM=
+DKIM-Signature: v=1; a=ed25519-sha256; c=relaxed/relaxed; d=suse.de;
+	s=susede2_ed25519; t=1797256380;
+	h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
+	 mime-version:mime-version:content-type:content-type:
+	 content-transfer-encoding:content-transfer-encoding:
+	 in-reply-to:in-reply-to:references:references;
+	bh=8vmRyynC4mNjxWCbn6rqaRaV1YDAIeqwe8Xx/iuxf/U=;
+	b=BpPtSqEctktywpqQSzpNzHIa6GlVQqvqBiNaSZcvzSKac43sA/Iuh3Ks+e/i77wUZ61c8s
+	NBrSfxZqGdNDU5BA==
+Authentication-Results: smtp-out1.suse.de;
+	none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=suse.de; s=susede2_rsa;
+	t=1797256377; h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
+	 mime-version:mime-version:content-type:content-type:
+	 content-transfer-encoding:content-transfer-encoding:
+	 in-reply-to:in-reply-to:references:references;
+	bh=8vmRyynC4mNjxWCbn6rqaRaV1YDAIeqwe8Xx/iuxf/U=;
+	b=sAybNGUlm/jshi/IrHOd897X+t39b0KzJg2huVaJ7HTfCpW9W+eF3sQ/S/VzC2g4HGneAL
+	k2XK0oWYiX+BmQWr/jUtensHQ2p9Nj0VYfq1TuAyPlkFW6EdKWCowZ/nkrXl9sabTx+oQ/
+	b6K5ig3lyABQslGGKX7McKMNPQjgVss=
+DKIM-Signature: v=1; a=ed25519-sha256; c=relaxed/relaxed; d=suse.de;
+	s=susede2_ed25519; t=1797256377;
+	h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
+	 mime-version:mime-version:content-type:content-type:
+	 content-transfer-encoding:content-transfer-encoding:
+	 in-reply-to:in-reply-to:references:references;
+	bh=8vmRyynC4mNjxWCbn6rqaRaV1YDAIeqwe8Xx/iuxf/U=;
+	b=myyvppGcBi4uVZXOHfap5zc6nbJTyXuiATbepJMqF36nTaVrMuUrWSEcEK3hyvcniXGyai
+	MzeJRRcBXCm5uHDQ==
+Received: from imap1.dmz-prg2.suse.org (localhost [127.0.0.1])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature RSA-PSS (4096 bits) server-digest SHA256)
+	(No client certificate requested)
+	by imap1.dmz-prg2.suse.org (Postfix) with ESMTPS id 37FFE1344F;
+	Mon, 14 Dec 2026 13:52:57 +0000 (UTC)
+Received: from dovecot-director2.suse.de ([2a07:de40:b281:106:10:150:64:167])
+	by imap1.dmz-prg2.suse.org with ESMTPSA
+	id 3WGEBLn0H2tzFQAAD6G6ig
+	(envelope-from <hare@suse.de>); Mon, 14 Dec 2026 13:52:57 +0000
+Message-ID: <20e95ba7-ff3a-4fa2-bb8b-d47dc8964c7b@suse.de>
+Date: Mon, 14 Dec 2026 14:52:56 +0100
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -54,62 +107,103 @@ List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v7 11/11] KVM: arm64: CCA: Add Realm stage-2 MMU
- operations
-To: Fuad Tabba <fuad.tabba@linux.dev>,
- Suzuki K Poulose <suzuki.poulose@arm.com>
-Cc: kvm@vger.kernel.org, kvmarm@lists.linux.dev,
- linux-arm-kernel@lists.infradead.org, linux-kernel@vger.kernel.org,
- linux-coco@lists.linux.dev, Catalin Marinas <catalin.marinas@arm.com>,
- Marc Zyngier <maz@kernel.org>, Will Deacon <will@kernel.org>,
- Oliver Upton <oliver.upton@linux.dev>, James Morse <james.morse@arm.com>,
- Zenghui Yu <yuzenghui@huawei.com>, Joey Gouly <joey.gouly@arm.com>,
- Alexandru Elisei <alexandru.elisei@arm.com>,
- Christoffer Dall <christoffer.dall@arm.com>, Fuad Tabba <tabba@google.com>,
- Ganapatrao Kulkarni <gankulkarni@os.amperecomputing.com>,
- Gavin Shan <gshan@redhat.com>, Shanker Donthineni <sdonthineni@nvidia.com>,
- Alper Gun <alpergun@google.com>, "Aneesh Kumar K . V"
- <aneesh.kumar@kernel.org>, Emi Kisanuki <fj0570is@fujitsu.com>,
- Vishal Annapurve <vannapurve@google.com>, WeiLin.Chang@arm.com,
- Lorenzo Pieralisi <lpieralisi@kernel.org>,
- Kohei Enju <enju.kohei@fujitsu.com>,
- Jonathan Cameron <jonathan.cameron@oss.qualcomm.com>
-References: <20261210110722.31693-1-steven.price@arm.com>
- <20261210110722.31693-12-steven.price@arm.com>
- <20261214085807.3421539-1-fuad.tabba@linux.dev>
-From: Steven Price <steven.price@arm.com>
-Content-Language: en-GB
-In-Reply-To: <20261214085807.3421539-1-fuad.tabba@linux.dev>
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 7bit
+Subject: Re: [PATCH] nvmet-auth: keep PSK inputs until AUTH_Success2
+To: Andrew Stellman <bugs@stellman-greene.com>, Christoph Hellwig
+ <hch@lst.de>, Sagi Grimberg <sagi@grimberg.me>,
+ Chaitanya Kulkarni <kch@nvidia.com>
+Cc: Keith Busch <kbusch@kernel.org>, linux-nvme@lists.infradead.org,
+ linux-kernel@vger.kernel.org
+References: <20261211184452.74067-1-bugs@stellman-greene.com>
+Content-Language: en-US
+From: Hannes Reinecke <hare@suse.de>
+In-Reply-To: <20261211184452.74067-1-bugs@stellman-greene.com>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 8bit
+X-Spam-Flag: NO
+X-Spam-Score: -13.29
+X-Spamd-Result: default: False [-13.29 / 50.00];
+	SUSE_INTERNAL_BYPASS(-9.00)[];
+	BAYES_HAM(-3.00)[100.00%];
+	NEURAL_HAM_LONG(-1.00)[-0.999];
+	NEURAL_HAM_SHORT(-0.20)[-1.000];
+	MIME_GOOD(-0.10)[text/plain];
+	XM_UA_NO_VERSION(0.01)[];
+	MIME_TRACE(0.00)[0:+];
+	ARC_NA(0.00)[];
+	RCPT_COUNT_SEVEN(0.00)[7];
+	RCVD_VIA_SMTP_AUTH(0.00)[];
+	MID_RHS_MATCH_FROM(0.00)[];
+	RCVD_TLS_ALL(0.00)[];
+	DKIM_SIGNED(0.00)[suse.de:s=susede2_rsa,suse.de:s=susede2_ed25519];
+	FROM_HAS_DN(0.00)[];
+	TO_DN_SOME(0.00)[];
+	FROM_EQ_ENVFROM(0.00)[];
+	TO_MATCH_ENVRCPT_ALL(0.00)[];
+	RCVD_COUNT_TWO(0.00)[2];
+	DBL_BLOCKED_OPENRESOLVER(0.00)[imap1.dmz-prg2.suse.org:helo,suse.de:email]
+X-Spam-Level: 
 
-On 14/12/2026 08:58, Fuad Tabba wrote:
-> Hi Steven, Suzuki,
+On 12/11/26 7:44 PM, Andrew Stellman wrote:
+> From: Andrew Stellman <astellman@stellman-greene.com>
 > 
-> On Thu, 10 Dec 2026 11:07:21 +0000, Steven Price <steven.price@arm.com> wrote:
-> [...]
->> diff --git a/arch/arm64/kvm/mmu.c b/arch/arm64/kvm/mmu.c
-> [...]
->> @@ -2753,6 +2786,10 @@ int kvm_handle_guest_abort(struct kvm_vcpu *vcpu)
->>  	VM_BUG_ON(ipa >= kvm_phys_size(mmu));
->>
->>  	if (esr_fsc_is_access_flag_fault(esr)) {
->> +		if (WARN_ON_ONCE(kvm_vm_is_realm(kvm))) {
->> +			ret = -EINVAL;
->> +			goto out_unlock;
->> +		}
->>  		handle_access_fault(vcpu, fault_ipa);
->>  		ret = 1;
->>  		goto out_unlock;
+> nvmet_execute_auth_receive() frees C1, C2 and the session key after
+> AUTH_Success1, so nvmet_auth_insert_psk() fails with -EINVAL and no TLS
+> PSK is generated when a host requests secure channel concatenation with
+> bidirectional authentication. Keep them until AUTH_Success2 and free
+> them in nvmet_auth_expired_work() if the transaction expires.
 > 
-> Could you check kvm_vm_is_protected(kvm) here instead? Protected guests
-> in pKVM don't take stage-2 access-flag faults either, and
-> pkvm_pgtable_stage2_mkyoung() only warns while kvm_handle_guest_abort()
-> still returns 1.
+> The issue was found by Claude Opus 5.5 and Claude Sonnet 5.5 running
+> Quality Playbook, an LLM-driven code review tool:
+> https://github.com/andrewstellman/quality-playbook
+> The fix was drafted with OpenAI GPT-6 (Codex), and this changelog with
+> OpenAI GPT-6 (Codex) and Claude Sonnet 5.5; I reviewed both of them.
+> 
+> Fixes: fa2e0f8bbc68 ("nvmet-tcp: support secure channel concatenation")
+> Signed-off-by: Andrew Stellman <astellman@stellman-greene.com>
+> ---
+> Tested with a host patched to request bidirectional concat: the
+> -EINVAL is gone with the fix, but no TLS connection was completed.
+> 
+> A reproducer is available on request.
+> 
+>   drivers/nvme/target/fabrics-cmd-auth.c | 4 +++-
+>   1 file changed, 3 insertions(+), 1 deletion(-)
+> 
+> diff --git a/drivers/nvme/target/fabrics-cmd-auth.c b/drivers/nvme/target/fabrics-cmd-auth.c
+> index 34c2e14d0bd9..5a212463b65f 100644
+> --- a/drivers/nvme/target/fabrics-cmd-auth.c
+> +++ b/drivers/nvme/target/fabrics-cmd-auth.c
+> @@ -29,6 +29,7 @@ static void nvmet_auth_expired_work(struct work_struct *work)
+>   		 __func__, sq->ctrl->cntlid, sq->qid, sq->dhchap_tid);
+>   	sq->dhchap_step = NVME_AUTH_DHCHAP_MESSAGE_NEGOTIATE;
+>   	sq->dhchap_tid = -1;
+> +	nvmet_auth_sq_free(sq);
+>   out_unlock:
+>   	mutex_unlock(&sq->auth_lock);
+>   }
+> @@ -647,7 +648,8 @@ void nvmet_execute_auth_receive(struct nvmet_req *req)
+>   	status = nvmet_copy_to_sgl(req, 0, d, al);
+>   	kfree(d);
+>   done:
+> -	if (req->sq->dhchap_step == NVME_AUTH_DHCHAP_MESSAGE_SUCCESS2)
+> +	if (req->sq->dhchap_step == NVME_AUTH_DHCHAP_MESSAGE_SUCCESS2 &&
+> +	    !(ctrl->concat && req->sq->dhchap_s2))
+>   		nvmet_auth_sq_free(req->sq);
+>   	else if (req->sq->dhchap_step == NVME_AUTH_DHCHAP_MESSAGE_FAILURE1) {
+>   		nvmet_auth_sq_free(req->sq);
 
-Ack. I wasn't entirely sure whether pKVM could in theory handle
-access-flag faults. But I'm happy to change it.
+Ah, _that_ was the problem.
+I had wondered ...
 
-Thanks,
-Steve
+Thanks for the fix!
 
+Reviewed-by: Hannes Reinecke <hare@kernel.org>
+
+Cheers,
+
+Hannes
+-- 
+Dr. Hannes Reinecke                  Kernel Storage Architect
+hare@suse.de                                +49 911 74053 688
+SUSE Software Solutions GmbH, Frankenstr. 146, 90461 Nürnberg
+HRB 36809 (AG Nürnberg), GF: I. Totev, A. McDonald, W. Knoblich
