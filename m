@@ -1,58 +1,55 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797239278;
-	b=d3xbbxTYmzA5SwXHgNYg/w63wYZ6y0N0tuz17SbHQUOGiF0K2KgpmNQ2xKZO9pzfij9g
-	 j3PoBTytC0ZhEK4fYaZBsSITfxInfychKUEvhHRl6TWTGqk3LbmF46UJWYAEZPUD7MXxZ
-	 uX+kdrGy8d6PL6WcU5iPn57WrFZYMEABStOGOBaaLyUjAUb2TNYAPNyuXBc6cE22d/WRo
-	 zmh+xty3rl7FxByx93j2aJCtdBsmQzpHbL8lvh1G1tcKHHhuV5+txMr40nTEazAT9+EUi
-	 mPVyaXhra0lg4iCpRlw15IT3YNrr0TDUdd0GICsO+yq1pxHjR/hQtXWm68nsFs+Dm/w==
+	t=1797239277;
+	b=hUJmmKdFwGf1Q2ChHGp4BvYFwZVcxV26QJceaPiiLSkjZAqM4q090kc63vEppTPeSNZL
+	 I/O0lY0SA2sYfi/c2YlehRjfm10xQBft8HQ2SJ1AvD1+FB5oyRdHcqPmHOi4WL+MIYMTK
+	 BWL/57APnJQOORhtJGf307qX13qpcp8dcLtDRalWOUTarMgVBpIcgq/7/sv1DGlgngPzS
+	 qNRRla0acYcHP2yEbgHcQA7Pm8tGwNt3V8kCie3EN+t1gtyzjBuspb0nzY4OwUq+XxvCW
+	 ODYzcoX1jqStWD3Pgf+DJokvN0uUJf50UdWxtS0Xy750jRi9ZovoiLOAjqm6bQUs5uA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797239278;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797239277;
 	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
 	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=5gZMoq5BZHNpdMFiqBtgONzpdT9omBJ3ucXrV45XMg8=;
-	b=Cq9eq2u1jOV2a8V6JXn6z+nUoMvYJ9rPoO5knm5sxjbXZJRAmnTRWZPeYt4HsO3Ppu20
-	 uUMOiJrYnGMGVXELQVsw0CzsgOzrcw7s3/Skbo439ZwYFII2aZuqIlZT6ii8TkivNOm3O
-	 64M/+lFX+fFa4WyeWo/erABNegQi2nLNQgoX7DidVukEHH28Kh0EaKqqYo0y3eLf4A46v
-	 dnKkOb1dWhixJpCtvOWJkMNwAJP/XxvvxGssuX+xf4pxGHUURZwCn4lxg6iFsTtKCKieV
-	 qA2w3cuvOHfLRTOQMLnmZ3I9hZ3PM8zX4TzP+GQiKVltFzrfSq454YUr4x5gZps52CQ==
+	bh=Fil2uKrzja4K4UQZzrE41jximdiYnvD3CVOnPAP6klM=;
+	b=tbSy+mxyBhpH3phY9p4DpmFZERx0i3W77ENyht1fCJI3UXYCs65HMv9R4gl++GTaqyDl
+	 LPNVEZN3W5rWy2ckgGp8D7GxTC90rB86ZtjTgMsIUx5h2ryre62q/0ZGPb4Ii5DTQEBcx
+	 xtIjnfyuuqdDlEtIf4t8+eO1S9q5cB0aUxL8jdo63cnzAH45Me2kk8Saa2ycqGidudO37
+	 IbkXodkjt8/BPRbKulBk0LpEN55dAVFdupx3rHt1bPpwIluUVKyh3mEE+wSKXTy5AqH2S
+	 R+mRqnFitbz4Hu2YaJmIlXBwXT4+7ckzB+s9m8j5WqoZmGF2Ehub+ed8gmxQK9/CntQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=SVYXwrN7;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=hZknfCl0;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E6AE0606D21A
-	for <linux-kernel@vger.kernel.org>; Mon, 14 Dec 2026 09:07:57 +0000 (UTC)
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=SVYXwrN7
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 326C21F01823;
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E946E606BF6B;
 	Mon, 14 Dec 2026 09:07:56 +0000 (UTC)
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=hZknfCl0
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 2C54E1F01D62;
+	Mon, 14 Dec 2026 09:07:55 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797239277;
-	bh=5gZMoq5BZHNpdMFiqBtgONzpdT9omBJ3ucXrV45XMg8=;
+	s=k20260515; t=1797239276;
+	bh=Fil2uKrzja4K4UQZzrE41jximdiYnvD3CVOnPAP6klM=;
 	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=SVYXwrN7Aj+ymkylpYz/TZMhtW00glgQH6Ix/VmUf+a0Gl4mESaYoQ1xhkIAzpbNs
-	 GIQb+nWBdE7Y56T+ZKnbm+8KPsxRIxodabiQ++Fp/BOgcb3Hhy0irpHAnZatpRtbjL
-	 S9SU6JJiBBfIVy8cQaiaVjbsC4bd+w843lxWgvSE250V7XXK7js13ThHLeC7x9oIdo
-	 XXdPKGbVSLgtQyPaIMCJ6OzA2BhE4oHKDxZ1ucslO27JWM+6du2Lc+hkUFllCFU+6Y
-	 1y8ysmO1QV5S3Q9Rd05eTM2g/0YlufHLxcdqXPr3o6f6oVmPPEmVWgQaO6uzs4KUMs
-	 Aw05btaFXZa9A==
-Date: Mon, 14 Dec 2026 10:07:55 +0100
+	b=hZknfCl0We4ohQ7oz8A0HeW209orumge94LOoitf08475m7gGRuOx5lqspo5fTRPW
+	 Thp7/vL0nhbrCcaEW9WNLwYmrtrWG0hKUfT0W5jNg8oOraU48gkNJJs771PqjtTnBr
+	 JLwyKIcjJTjMGABAM2SR3HiaPReB41q1cw7SVjggp6QYHtcyS/zu/485MF/AHpN2bf
+	 s/Pi8beHFbONfzvSdMMuDzGuKlbkXELBJ6ggxWQer/KLBubHBGDa9Xvj4e3OBAwb0r
+	 VfP4UoivVrMY24KvLeDyPqhDTOrYOOYfEVOfsKPGlExCW3e3+8DwYRxoEK22xn1+xu
+	 oj/FgC0qLVKMw==
+Date: Mon, 14 Dec 2026 10:07:54 +0100
 From: Krzysztof Kozlowski <krzk@kernel.org>
 To: Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>
-Cc: Maxime Ripard <mripard@kernel.org>, 
-	Neil Armstrong <neil.armstrong@linaro.org>, linux-amlogic@lists.infradead.org, 
-	linux-arm-kernel@lists.infradead.org, linux-kernel@vger.kernel.org, 
-	Thomas Zimmermann <tzimmermann@suse.de>, David Airlie <airlied@gmail.com>, 
-	Kevin Hilman <khilman@baylibre.com>, dri-devel@lists.freedesktop.org, 
-	Jerome Brunet <jbrunet@baylibre.com>, Martin Blumenstingl <martin.blumenstingl@googlemail.com>, 
-	Simona Vetter <simona@ffwll.ch>, Maarten Lankhorst <maarten.lankhorst@linux.intel.com>
-Subject: Re: [PATCH] drm/meson: encoder_cvbs: assign priv before
- drm_bridge_add()
-Message-ID: <20261214-powerful-axolotl-of-energy-2bab08@quoll>
-References: <20261212150541.3853719-1-yuanfuxie@stu.pku.edu.cn>
+Cc: stable@vger.kernel.org, Jonathan Cameron <jic23@kernel.org>, 
+	linux-iio@vger.kernel.org, linux-kernel@vger.kernel.org, 
+	David Lechner <dlechner@baylibre.com>, Nuno =?utf-8?B?U8Oh?= <nuno.sa@analog.com>, 
+	Andy Shevchenko <andy@kernel.org>
+Subject: Re: [PATCH] iio: adc: berlin2-adc: init waitqueue before requesting
+ IRQs
+Message-ID: <20261214-elite-fluffy-leopard-f0ac33@quoll>
+References: <20261212034811.2883448-1-yuanfuxie@stu.pku.edu.cn>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -64,75 +61,69 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset=utf-8
 Content-Disposition: inline
-In-Reply-To: <20261212150541.3853719-1-yuanfuxie@stu.pku.edu.cn>
+In-Reply-To: <20261212034811.2883448-1-yuanfuxie@stu.pku.edu.cn>
 
 
-On Sat, 12 Dec 2026 23:05:41 +0800, Yuanfu Xie wrote:
-> meson_encoder_cvbs_probe() publishes the CVBS bridge before storing the
-> driver private data: drm_bridge_add() runs at
-> drivers/gpu/drm/meson/meson_encoder_cvbs.c:255 and the assignment
-> "meson_encoder_cvbs->priv = priv" follows at :257 on v7.3 (both are at
-> :259 and :261 on master b3b75d4f18c4).  The bridge comes from
-> devm_drm_bridge_alloc(), which zero-initializes the whole container, so
-> ->priv is NULL until the assignment.
+On Sat, 12 Dec 2026 11:48:10 +0800, Yuanfu Xie wrote:
+> berlin2_adc_probe() requests the ADC and temperature-sensor handlers at
+> drivers/iio/adc/berlin2-adc.c:319 and :324 but initializes priv->wq only
+> at :329.  __setup_irq() publishes the new action with *old_ptr = new at
+> kernel/irq/manage.c:1796 and releases desc->lock and request_mutex before
+> it returns (kernel/irq/manage.c:1814 and :1816), so the ADC handler can run
+> as soon as the request at :319 returns, with probe still anywhere between
+> :319 and :329, including the remaining steps up to the second request at
+> :324.
 > 
-> drm_bridge_add() links the bridge into the global bridge_list and
-> releases bridge_lock before it returns, so from that point a concurrent
-> of_drm_find_and_get_bridge() can obtain the bridge and call its ops.
-> meson_encoder_cvbs_get_modes() loads ->priv and then dereferences
-> priv->drm with no check in between; an atomic_disable() would likewise
-> read priv->compat.  A callback that runs while ->priv is still NULL
-> reads NULL + 56 (offsetof(struct meson_drm, drm)) and the calling task
-> dies in the oops.
+> priv comes from the zeroed allocation in iio_device_alloc()
+> (drivers/iio/industrialio-core.c:1755), so during that window
+> wq.head.next is NULL and wq.lock has no lockdep class.  If the handler
+> sees DATA_RDY set, berlin2_adc_irq() calls wake_up_interruptible() at
+> :254, __wake_up_common() (kernel/sched/wait.c:97) walks wq.head at :105
+> and dereferences the NULL list entry.  With lockdep enabled the zeroed
+> spinlock is reported first as "trying to register non-static key"
+> (kernel/locking/lockdep.c:1024); the dereference itself is reported as
+> a null-ptr-deref in __wake_up_common().
 > 
-> A v7.3 KASAN kernel with the unmodified driver, with a test module
-> looking the bridge up from another CPU and calling get_modes() inside
-> the window held open by a kretprobe for 1000 ms:
+> The report from a KASAN and lockdep kernel with an unmodified module:
 > 
->  BUG: KASAN: null-ptr-deref in meson_encoder_cvbs_get_modes+0x32/0xb0 [meson_drm]
->  Read of size 8 at addr 0000000000000038 by task repro/81
->  CPU: 1 UID: 0 PID: 81 Comm: repro Tainted: G           O        7.3.0 #1 PREEMPT(lazy)
+>  BUG: KASAN: null-ptr-deref in __wake_up_common+0x5f/0x140
+>  Read of size 8 at addr 0000000000000000 by task repro/90
 >  Call Trace:
->   <TASK>
->   meson_encoder_cvbs_get_modes+0x32/0xb0 [meson_drm]
->   b84_kicker_thread+0x13d/0x1c0 [b84_kick]
->   kthread+0x1dc/0x220
->   ret_from_fork+0x3ca/0x530
->   ret_from_fork_asm+0x1a/0x30
->   </TASK>
->  BUG: kernel NULL pointer dereference, address: 0000000000000038
->  Oops: Oops: 0000 [#1] SMP KASAN NOPTI
+>   __wake_up_common+0x5f/0x140
+>   __wake_up+0x36/0x60
+>   berlin2_adc_irq+0x14d/0x160 [berlin2_adc]
+>   __handle_irq_event_percpu+0x115/0x430
+>   handle_irq_event+0x59/0xc0
+>  BUG: kernel NULL pointer dereference, address: 0000000000000000
+>  RIP: 0010:__wake_up_common+0x5f/0x140
+>  CR2: 0000000000000000
 > 
-> No in-tree caller reaches this bridge inside the window: the CVBS
-> bridge's consumers are created later in the same probe
-> (drm_bridge_attach() and drm_bridge_connector_init()), and the bridge
-> becomes reachable through atomic commit paths only after
-> drm_dev_register().  The window itself is two statements of probe
-> time; the report above was produced by an out-of-tree, root-loadable
-> test module that looks the bridge up and calls get_modes(), with a
-> kretprobe widening the window for testing.
+> Move init_waitqueue_head() to just after iio_priv(), before the
+> interrupts are requested.  It only writes priv->wq, needs nothing that is
+> set up later in probe, and allocates no resource, so no error path
+> changes.
 > 
-> Assign ->priv before drm_bridge_add() so that the bridge is only
-> published once its private pointer is set.
-> 
-> Fixes: 318ba02cd8a8 ("drm/meson: encoder_cvbs: switch to bridge with ATTACH_NO_CONNECTOR")
+> Fixes: 70f1937911ca ("iio: adc: add support for Berlin")
+> Cc: stable@vger.kernel.org
 > Signed-off-by: Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>
 > ---
-> Tested in a QEMU guest on a v7.3 kernel with KASAN and lockdep, with
-> the meson modules built from the unmodified v7.3 sources and bound to
-> stub platform devices (no Meson hardware in the guest): a test module
-> looked the bridge up with of_drm_find_and_get_bridge() from another CPU
-> and called .get_modes inside the window held open by a kretprobe for
-> 1000 ms after drm_bridge_add(), producing the report above in 3/3
-> runs.  With this patch applied, the same flow gave no report in 1/1
-> run and the callback returned normally.  The probe order is the same
-> on master b3b75d4f18c4, where this patch applies; checkpatch --strict
-> is clean once the submitter's Signed-off-by line is added.
+>  drivers/iio/adc/berlin2-adc.c | 2 +-
+>  1 file changed, 1 insertion(+), 1 deletion(-)
+> 
+> Tested on a 7.4-rc6 kernel with KASAN and lockdep in QEMU, with the
+> berlin2-adc module built from unmodified source and the probe held for
+> 1000 ms right after the first devm_request_irq() (the ADC handler at
+> :319) returned, while an ADC interrupt was raised on the other CPU: the
+> "trying to register non-static key" report and the null-ptr-deref in
+> __wake_up_common() appeared in 3/3 runs.  With this change applied the
+> same test gave no report in 1/1 run and probe completed.  The system used
+> lacks a Berlin2 SoC, so the syscon regmap, the two interrupts and the
+> interrupt source come from a test module; only the environment is
+> replaced.  checkpatch --strict reports no style problems (the sign-off
+> is added before sending), and the change applies to master
+> b3b75d4f18c4.
 > 
 > A reproducer is available privately on request.
-> 
->  drivers/gpu/drm/meson/meson_encoder_cvbs.c | 4 ++--
->  1 file changed, 2 insertions(+), 2 deletions(-)
 > 
 
 You sent multiple independent patches, to multiple independent
