@@ -1,61 +1,102 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=166.125.252.92
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797234898;
-	b=BicUcu5U2Lq1Ft4JtV7ja3j/YtMP8Ntoc6qQJThCWnELAS5drvJQn87m0mTxKhU5UcIR
-	 UBtjdVSpAGesZb2n7Nj8byYuOQV5X2Wy7z4t9VJ5zBK1RnTtBhSu8tKN95z4rM0BFeAA2
-	 4mCd5yw5/3BHmt9tHQ80ba/QSY8wW+dt/xFjALQ0/EhiOzbxL4iKNMDYRdMXd4zK5W+va
-	 2qpZYsr06TNg7J8wHbAF5F/tOhv1mCaMQH/g9PBDZoLcIAE8RmuMX7HEEaaDVuhtfcrvf
-	 VVdDbo4F7I6t/DBitmKhKu1QCxGy/44L+4qirzlxv1igsQx19KUBpgLTT1fZKBY0ASA==
+	t=1797234909;
+	b=aOTV8cnkeDL5nnv8pKH3GsRhsNLo74GymI0P5hBmkQ2Qjj+owzJ9HbkkEZzsAqMK2uwz
+	 9I2nrRvleSzSgDzdklJVV76+uF9gC6yBvmc/m/iONEij5rc+lCWJftrrJwMe0GnlLnIar
+	 nWy6GV5zyKCB6APKGULCeoo38pImfiI7mE3Fmy/biHCtUgarpDUUJBK+KZK/TKYtCaSYF
+	 Fiy2hEP9hb9fdrMkyoFrxXOrlixvPGGL6MZ6Rb6VK1z+05YmavBAC2IB2bxQbFhVQeSrg
+	 J1AjkTnYBTtTm6SqmqdW5RgXqw+vvlrm2daOTnevirsh6vaPAmuO3KUPnoTgHO3jhRQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797234898;
-	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
-	 In-Reply-To:References:X-sashiko-severity:Content-Type:
-	 Content-Transfer-Encoding:MIME-Version;
-	bh=LieLIWZ0vIIHdFOQc+UTInogGSQfoFXqtpu5vfRGvq4=;
-	b=SS3+gCJOjvNx+HUOxKoVntyN3tuNdXtQ+G/gulFi/1IgM6zDnraGlhmcre660NGpawD0
-	 W9dL+r6ij+sASdKbSYOVKrd+LLQz3mUQjXC49TcDtG3BW+3M28uWj0gf5JK1t5GlxG1k9
-	 2oTWiNj/zWNPzJGGg9V/NwrycGOBAhlHnuqUW1PwR+2O49sBnmeRXu4waJDCveXhmdwSp
-	 2akITg5JsMqCmosNdbn5q0Sd+eqGovrNgMPFdLgCnfDZa0TyN96hQgZjTDU+y5FAoDWOO
-	 3E9i63UjiqZQGAQR9Y24WpmH3BhWshtp94SqNGWGB4clR+5c8jAv25z7q3mwRpAgdVw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797234909;
+	h=DMARC-Filter:DKIM-Signature:X-AuditID:Date:From:To:Cc:Subject:
+	 Message-ID:References:MIME-Version:Content-Type:Content-Disposition:
+	 In-Reply-To:User-Agent:X-Brightmail-Tracker:X-Brightmail-Tracker:
+	 X-CFilter-Loop;
+	bh=dxbMy6LVypFMbdaq+zKEYjIBzrm+mG/cMsc5L5mD1W0=;
+	b=ZK86U5Q0FqsKaUAilosk3QKTYNwleQaOtL/sifUTlKSkDFVx2EAyvQD9oVG3BP9zZesV
+	 VGpNyfpkKjUb7Y7VQWUIHj7GGO1f0y5OehQaCHwHco060qwU/bxejUFKVynRaEArPqekT
+	 pJAMry3g9FUvkPROSOTimyNhshQJV493jREirZsKj45jm1/nqFUQZa1phebeBVeqqgdf0
+	 pt+7oGj+8qLVJ0ovjSuMxPRuJenT7hxVNZLnI17hREqByvVMf9sCUfTuwdBhVz+F0Pjg0
+	 DTVoP0bktnidIjHWWbALQ3uKgEf4+mTBKNh6CYYWi9fkpPD37zx3wxFH1EdWY6sFT3Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=hXoJnEq4;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
-	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 69ADA606A32F;
-	Mon, 14 Dec 2026 07:54:58 +0000 (UTC)
+	dmarc=pass header.from=sk.com;
+	spf=pass smtp.mailfrom=sk.com;
+	dkim=pass header.d=sk.com header.i=@sk.com header.a=rsa-sha256 header.s=skhy1 header.b=RpwRXF5a;
+	arc=none smtp.remote-ip=166.125.252.92
+Received: from invmail4.hynix.com (exvmail4.skhynix.com [166.125.252.92])
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 225BC606A334
+	for <linux-kernel@vger.kernel.org>; Mon, 14 Dec 2026 07:55:04 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 225BC606A334
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=sk.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=sk.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=hXoJnEq4
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 5A4641F01572;
-	Mon, 14 Dec 2026 07:54:57 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797234898;
-	bh=LieLIWZ0vIIHdFOQc+UTInogGSQfoFXqtpu5vfRGvq4=;
-	h=Subject:From:To:Cc:Date:In-Reply-To:References;
-	b=hXoJnEq4KkjuIeqxJfoQ+tK87ikreLfnJHQxkEM629VrScss7lbCjb9KPsvamSfLy
-	 M8AKDg2aoO2l34Dt2R7Ll/PChXovCpNrKIeJ40nwOzXo4KRQdvGnrGz7pmhi6+vXg4
-	 3/9P/ORpaIZT+AipNLgVV8Jz2YkwCgKZis13Ak1Vn0v5UE+kkpOCT4iU1G/9jBM/B8
-	 rr3iwMz9B15DW3VJIJSkbCPF+SQ42FWIJNtxe4OXolQhqq5/SJHm5nPuTmp7P9/GvU
-	 GFusjrBzrPaD97Z71MC2GhPxy6uE137hn+e4Z8GsSa+7vQVBY9bYv914e2CK7Jo8Yu
-	 ZI2MoL6W0oH1g==
-Subject: Re: [PATCH net v2 2/2] af_packet: Fix wrong timestamps in tcpdump
-From: netdev-bot+sashiko@kernel.org
-To: khai.wen.tan@linux.intel.com
-Cc: davem@davemloft.net, edumazet@kernel.org, kuba@kernel.org,
- pabeni@redhat.com, willemb@google.com, horms@kernel.org, kuniyu@google.com,
- gerhard@engleder-embedded.com, richardcochran@gmail.com,
- netdev@vger.kernel.org, linux-kernel@vger.kernel.org, stable@vger.kernel.org,
- vinicius.gomes@intel.com, yoong.siang.song@intel.com, hong.aun.looi@intel.com,
- khai.wen.tan@intel.com
-Date: Mon, 14 Dec 2026 07:54:56 +0000
-Message-ID: <179723489695.3136.2814158415167313369@kernel.org>
-In-Reply-To: <20261210072314.3450417-3-khai.wen.tan@linux.intel.com>
-References: <20261210072314.3450417-3-khai.wen.tan@linux.intel.com>
-X-sashiko-severity: High
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 8bit
+	dkim=pass (2048-bit key, unprotected) header.d=sk.com header.i=@sk.com header.a=rsa-sha256 header.s=skhy1 header.b=RpwRXF5a
+DKIM-Signature: v=1; a=rsa-sha256; d=sk.com; s=skhy1; c=relaxed/relaxed;
+	q=dns/txt; i=@sk.com; t=1797234903; x=1799826903;
+	h=From:Sender:Reply-To:Subject:Date:Message-ID:To:Cc:MIME-Version:Content-Type:
+	Content-Transfer-Encoding:Content-ID:Content-Description:Resent-Date:Resent-From:
+	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:In-Reply-To:References:List-Id:
+	List-Help:List-Unsubscribe:List-Subscribe:List-Post:List-Owner:List-Archive;
+	bh=dxbMy6LVypFMbdaq+zKEYjIBzrm+mG/cMsc5L5mD1W0=;
+	b=RpwRXF5a8gvpnO/E1tAlrpS5UKz/4qVxJEDi8qqATVG3KXyOFjgIm0lYdfIMkVZK
+	rR17G0iS7h62m1MIpC9PYrZz91QPOWjzXX90PcCkpchLu9XQGXCjsnZUSSQJUTt8
+	vE/cL3FxAjRLHFbSSrSqxGG40+cHH/Moa+kGy8PpWz9rMjBA1d7KY6m72Bs8GoXC
+	F3oLygck06cjvBYsGAlHlQoowqbwoCOFDnrVo6XbTCSup2idcrC9mfSMo5pXespq
+	R8VP5/QB5/+xaEmaH/G2v4r7sQA5uZ8xjsYA9C8712IewPZ6LU56iv7DXjfpO+tY
+	qt/zbaNPlNubMkowKXb8Rg==;
+X-AuditID: a67dfc5b-403ff70000009fae-c7-6b1fa0d728b1
+Date: Mon, 14 Dec 2026 16:55:02 +0900
+From: Byungchul Park <byungchul@sk.com>
+To: "Lorenzo Stoakes (ARM)" <ljs@kernel.org>
+Cc: Andrew Morton <akpm@linux-foundation.org>,
+	Miaohe Lin <linmiaohe@huawei.com>,
+	Naoya Horiguchi <nao.horiguchi@gmail.com>,
+	Mike Rapoport <rppt@kernel.org>,
+	Pasha Tatashin <pasha.tatashin@soleen.com>,
+	Pratyush Yadav <pratyush@kernel.org>,
+	Alexander Graf <graf@amazon.com>,
+	David Hildenbrand <david@kernel.org>,
+	John Hubbard <jhubbard@nvidia.com>, Peter Xu <peterx@redhat.com>,
+	Xu Xin <xu.xin@linux.dev>,
+	Chengming Zhou <chengming.zhou@linux.dev>,
+	Kairui Song <kasong@tencent.com>, Barry Song <baohua@kernel.org>,
+	Qi Zheng <qi.zheng@linux.dev>,
+	Shakeel Butt <shakeel.butt@linux.dev>,
+	Axel Rasmussen <axelrasmussen@google.com>,
+	Yuanchu Xie <yuanchu@google.com>, Wei Xu <weixugc@google.com>,
+	Baoquan He <baoquan.he@linux.dev>,
+	Baolin Wang <baolin.wang@linux.alibaba.com>,
+	Zi Yan <ziy@nvidia.com>, Matthew Brost <matthew.brost@intel.com>,
+	Joshua Hahn <joshua.hahnjy@gmail.com>,
+	Gregory Price <gourry@gourry.net>,
+	Ying Huang <ying.huang@linux.alibaba.com>,
+	Alistair Popple <apopple@nvidia.com>,
+	Michal Hocko <mhocko@kernel.org>,
+	David Rientjes <rientjes@google.com>,
+	Vlastimil Babka <vbabka@kernel.org>, Harry Yoo <harry@kernel.org>,
+	Hao Li <hao.li@linux.dev>, Christoph Lameter <cl@gentwo.org>,
+	Roman Gushchin <roman.gushchin@linux.dev>,
+	Chris Li <chrisl@kernel.org>,
+	Kemeng Shi <shikemeng@huaweicloud.com>,
+	Nhat Pham <nphamcs@gmail.com>,
+	Youngjun Park <youngjun.park@lge.com>,
+	"Liam R. Howlett" <liam@infradead.org>,
+	Nico Pache <nico.pache@linux.dev>,
+	Ryan Roberts <ryan.roberts@arm.com>, Dev Jain <dev.jain@arm.com>,
+	Lance Yang <lance.yang@linux.dev>,
+	Usama Arif <usama.arif@linux.dev>, Kiryl Shutsemau <kas@kernel.org>,
+	Dennis Zhou <dennis@kernel.org>, Tejun Heo <tj@kernel.org>,
+	Johannes Weiner <hannes@cmpxchg.org>,
+	Yosry Ahmed <yosry@kernel.org>, Muchun Song <muchun.song@linux.dev>,
+	Suren Baghdasaryan <surenb@google.com>,
+	Pedro Falcato <pfalcato@suse.de>, Jann Horn <jannh@google.com>,
+	Rik van Riel <riel@surriel.com>, Jason Gunthorpe <jgg@ziepe.ca>,
+	linux-mm@kvack.org, linux-kernel@vger.kernel.org,
+	kernel_team@skhynix.com
+Subject: Re: [PATCH 05/17] MAINTAINERS: remove inactive migration reviewers
+Message-ID: <20261214075502.GA21347@system.software.com>
+References: <20261201-cleanup-inactive-mm-maintainers-v1-0-a20c7610600e@kernel.org>
+ <20261201-cleanup-inactive-mm-maintainers-v1-5-a20c7610600e@kernel.org>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -65,224 +106,78 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261201-cleanup-inactive-mm-maintainers-v1-5-a20c7610600e@kernel.org>
+User-Agent: Mutt/1.9.4 (2018-02-28)
+X-Brightmail-Tracker: H4sIAAAAAAAAA02SX0yTZxjF837/3q9Nm73rcLzIJq7GzLCpOLx45gzZlmz7lmXJFrzSC22k
+	kVJoXREUtwUmS4GiILgN6QpWwbZCo1AKXZmAtnaAM46psx2zuE4JsEGYhGCqC87WLPPul3NO
+	znMuHpFVfSGsFHWGfVqTQVOoFuScfE5xcn3YnqHPMl+lYDvnFqA/sg0Gbzzk4W7gCAuPBn5A
+	UFcdE6D7ygIPh37/gwGnrYWBqd4HCAZchwT4qmqCgXh0GEPVzxEWOj0fwol2L4Lw+BkE10bX
+	Q/PxEQTdk6cwDPe2YrD1VGCYPOXFEI2FMZy9HBCg5v5pDq732wSYcD/iYfbOu7BUlw5/LTlY
+	cPhjHHS03mKh606EB9+tJgyX45+Bd2gJw7TThmG8JspA00+DPNz09PJgbu9moMG9Ai6d8zFw
+	+PuvEUxZH0+erzvPwLFrdgEeOEMIlmvqMVTP3OZg/uY9DPbxIA+d7nyYqmwQ4HDlMQGG4i4E
+	34Ym8JtbJNeYhZfcrW4kBWfnWWkoaJL81iiW7J4SqdZ8HUtfXprjpUV/PZJ6XJlS2/kZRvJ0
+	1AiSZ6ERS5a5G4w0cvwhJ/ljr3+Utl2+NU9bqCvVmjbm7JLnL5z18ntrZQfa+iJMBarCFiSK
+	lGymQwOfWpAsiZ3Tt3GCObKWRit/5BMskJdpJBJnE5xCXqW/Wr5hLEgusiREqHNukEsYz5EP
+	6GDYlwwpCdDmsRMowSrSgmhb1/4n+rN0tPluMs+STBpZnmESG1iSTp3LYkKWkW00eM+R3LCC
+	rKEX+oaTtyjpkVHvL7X8k6Fp9KIrwh1FxPpUrfWpWuv/tXbEdiCVzlBapNEVbt6QX2bQHdiw
+	21jkQY8f0/H5Pzu+QwtjuQFERKRWKEfqV+lVvKa0uKwogKjIqlOUfc9n6FXKPE3ZQa3JuNNU
+	UqgtDqB0kVOnKl9b2p+nIns0+7R6rXav1vSfy4iylRUotWT1jLf8THZ5c268pOuFC2wPuqgw
+	bmqJnTanFYznZfwtrsv6ZGeUe/Gdl57ZsVGvyylIPZKaYsmurp01Lk4Q//spTd4Q2n1wtc+1
+	drtjUXf0vay3fOY3yrfa8Svtk7t0WDH6W/90w5RBbvx4S6P3zwJFMDQWfjt7VaMxV7yfM6/m
+	ivM1mzJZU7HmX+2J5v+UAwAA
+X-Brightmail-Tracker: H4sIAAAAAAAAA02Sb1DLcRzH7/v7387ufqb4qQfOHO52Fc6/Dzl6xO9u58+5HvGAnX6nWQ2b
+	IodLc60mkUSbVaO0rEnNKqFik/74E63TdC0mSUfX6YhC03KOZ697//nc+8GHwSX9ZDijVB8S
+	NGpFopQSEaItMbqobss81dIHs8B8007BHW8cNHb9IOGd6wwOgYZHCHIy/RRUPxklIf3NWwys
+	5kIMBmsmEDSUp1NwQd+HwbivhQb9Cy8OFY7NUFzqRNDdcx1BZ1sUGAtaEVQPXKWhpaaIBvOt
+	NBoGrjppcBe2keDzd9NQ2e6iIOvbNQI8d8wU9NkDJHzq3whjORHwcawMh7J6PwG2ol4cqvq9
+	JNT1XqKhffwYOJvGaPhgNdPQk+XD4FJHIwkvHTUkZJRWY5BrD4OHN+swyL6bj2DQNLV7JOce
+	BnmdFgomrM0IJrPO0pA59JqAkZefabD0uEmosCfAoC6XgmxdHgVN4+UILjf30bExfPlzA8nb
+	i+yId38awfkmt4avN/lo3uJI5k9neGj+1MNhkv9Sfxbxt8plfMm9IYx32LIo3jF6nuYNw10Y
+	31rwg+Dr/Wu2he8QrYsXEpUpgmbJ+t2ihNFKJ3ngdMiRklovlob0tAGFMBy7gqv48HqaCXYh
+	59M9JoNMsYs5r3ccD3IoG8m9MlzEDEjE4Gwzy1mHG4mgMYuVc43dddMhMQuc8XkxCrKELURc
+	SdXhP/pMrs34bjqPszLOOzk0dYiZ4gjOOskE5RA2jnN/LpveEMYu4O7XtmDnkNj0X9v0X9v0
+	r21BuA2FKtUpSQpl4sporSohVa08Er1nf5IDTb1e2fGfubfRF88mF2IZJJ0hjt0SppKQihRt
+	apILcQwuDRXXzp6nkojjFalHBc3+XZrkREHrQhEMIZ0jNidP7pOwexWHBJUgHBA0f12MCQlP
+	Q2tXP7Od2NARp+4MJVpXBeSxS4zFJ3J2uAI31qiqfKceHaxcv/xNpHrC2Vf661WDbrTkwdDi
+	Yzfe5n+/Ij+570XMhh5Pe3q8MaYAkz9WRef1RsXPZ/YuihwosCPZ9vxk/c6tXuJuwzfZ+6+D
+	fl22Z6ZxbkXmioB4rCijw1b6VN8llxLaBMUyGa7RKn4D8g9tenYDAAA=
+X-CFilter-Loop: Reflected
 
-Thank you for your contribution! Sashiko AI review found 2 potential
-issue(s) to consider.
+On Tue, Dec 01, 2026 at 06:58:57PM +0000, Lorenzo Stoakes (ARM) wrote:
+> Over the past 12 months 282 series touched the migration entry, drawing
+> 1,328 replies (182 series, 772 replies over the past 6 months).
+> 
+> Byungchul Park - no replies.
+> Joshua Hahn - 5 replies.
+> Matthew Brost - 23 replies, 3 over the past 6 months.
+> 
+> Remove all three as reviewers.
 
-Critical: 0 · High: 1 (2) · Medium: 0 · Low: 1
+Ack.  No time for that work.  Thanks.
 
-If you believe none of the issues are legitimate, please reply to each
-issue of Medium severity or higher and explain why the AI is wrong.
-If any of them are legitimate and you plan to respin, please let patchwork
-know by including "pw-bot: cr" as a separate line at the end of your reply
-(one such reply per series is enough).
+	Byungchul
 
-- [High] The kernel pointer leak can still reach userspace after this
-  patch.
-- [Low] The commit message describes the bug as "wrong receive
-  timestamps" in tcpdump.
-
-Pre-existing issues:
-- [High] The patch dereferences igc's netdev_data in a new place, and in
-  two igc RX modes that pointer refers to memory the skb does not own.
-- [High] pskb_expand_head() (net/core/skbuff.c, the shinfo memcpy up to
-  frags[nr_frags]) copies tx_flags, including SKBTX_HW_TSTAMP_NETDEV,…
-
---
-
-af_packet: Fix wrong timestamps in tcpdump
-
-This patch changes tpacket_get_timestamp() to resolve raw hardware
-timestamps through skb_get_hwtstamp(). Drivers that use .ndo_get_tstamp(),
-such as igc, then report correct receive timestamps on mmap'ed AF_PACKET
-sockets. SOF_TIMESTAMPING_BIND_PHC is still unsupported on that path.
-
-> The problem was noticed with the igc driver, which uses
-> .ndo_get_tstamp() since commit 069b142f5819 ("igc: Add support for PTP
-> .getcyclesx64()"): tcpdump showed wrong receive timestamps.
-
-[Severity: Low]
-Does "wrong receive timestamps" fully describe the old behavior? When igc
-sets SKBTX_HW_TSTAMP_NETDEV, it stores ctx->rx_ts in the
-skb_shared_hwtstamps union. That value is a pointer into the RX page:
-
-drivers/net/ethernet/intel/igc/igc_main.c:igc_construct_skb() {
-    ...
-	skb_shinfo(skb)->tx_flags |= SKBTX_HW_TSTAMP_NETDEV;
-	skb_hwtstamps(skb)->netdev_data = ctx->rx_ts;
-    ...
-}
-
-The old tpacket_get_timestamp() passed shhwtstamps->hwtstamp (that pointer)
-to ktime_to_timespec64_cond(). __packet_set_timestamp() then wrote it into
-tp_sec/tp_nsec of the mmap ring, tagged TP_STATUS_TS_RAW_HARDWARE.
-
-Any CAP_NET_RAW process that set PACKET_TIMESTAMP with
-SOF_TIMESTAMPING_RAW_HARDWARE could rebuild the kernel address from
-tp_sec and tp_nsec. The preceding helper commit only mentions the
-pointer leak for failed device lookups.
-
-Since this is Cc: stable, could the commit message say that it also closes
-a kernel address disclosure?
-
-> diff --git a/net/packet/af_packet.c b/net/packet/af_packet.c
-> index c93a7ff7bd89b..75ef31e11bcf7 100644
-> --- a/net/packet/af_packet.c
-> +++ b/net/packet/af_packet.c
-> @@ -461,10 +461,13 @@ static __u32 tpacket_get_timestamp(struct sk_buff *skb, struct timespec64 *ts,
->  {
->  	struct skb_shared_hwtstamps *shhwtstamps = skb_hwtstamps(skb);
->  
-> -	if (shhwtstamps &&
-> -	    (flags & SOF_TIMESTAMPING_RAW_HARDWARE) &&
-> -	    ktime_to_timespec64_cond(shhwtstamps->hwtstamp, ts))
-> -		return TP_STATUS_TS_RAW_HARDWARE;
-> +	if (shhwtstamps && shhwtstamps->hwtstamp &&
-> +	    (flags & SOF_TIMESTAMPING_RAW_HARDWARE)) {
-> +		ktime_t tstamp = skb_get_hwtstamp(skb, 0, NULL);
-> +
-> +		if (ktime_to_timespec64_cond(tstamp, ts))
-> +			return TP_STATUS_TS_RAW_HARDWARE;
-
-[Severity: High]
-Can a kernel pointer still reach the mmap ring through this branch?
-
-skb_get_hwtstamp() assumes that the device returned by dev_get_by_napi_id()
-is the driver that stored netdev_data:
-
-net/core/skbuff.c:skb_get_hwtstamp() {
-    ...
-	orig_dev = dev_get_by_napi_id(skb_napi_id(skb));
-	if (orig_dev) {
-		...
-		hwtstamp = netdev_get_tstamp(orig_dev, shhwtstamps, cycles);
-    ...
-}
-
-If that device has no .ndo_get_tstamp, netdev_get_tstamp() returns the raw
-union value:
-
-include/linux/netdevice.h:netdev_get_tstamp() {
-    ...
-	if (ops->ndo_get_tstamp)
-		return ops->ndo_get_tstamp(dev, hwtstamps, cycles);
-
-	return hwtstamps->hwtstamp;
-}
-
-This looks reachable when an igc skb with SKBTX_HW_TSTAMP_NETDEV is
-bridged or routed to a veth. skb_scrub_packet() and ____dev_forward_skb()
-leave tx_flags and hwtstamps alone. On transmit, netdev_core_pick_tx()
-overwrites the igc napi_id through the sender_cpu union:
-
-net/core/dev.c:netdev_core_pick_tx() {
-    ...
-	u32 sender_cpu = skb->sender_cpu - 1;
-
-	if (sender_cpu >= (u32)NR_CPUS)
-		skb->sender_cpu = raw_smp_processor_id() + 1;
-    ...
-}
-
-On the receiving veth with GRO enabled, the path is
-veth_xdp_rcv()->napi_gro_receive()->__skb_mark_napi_id(). It stores the
-veth NAPI ID, because the current value is not a valid NAPI ID.
-
-dev_get_by_napi_id() then returns the veth. The veth has no
-.ndo_get_tstamp, so the igc netdev_data pointer comes back as the
-timestamp. The pointer is non-zero, so ktime_to_timespec64_cond() accepts
-it, and tpacket_rcv() writes it into tp_sec/tp_nsec.
-
-A container with CAP_NET_ADMIN and CAP_NET_RAW in its own netns could
-enable GRO on its veth and read this. The recvmsg path through
-__sock_recv_timestamp() uses the same helper and looks affected in the
-same way.
-
-Would it be better to fix this in skb_get_hwtstamp()? It could return 0
-unless the resolved device really provides .ndo_get_tstamp. Another option
-is to clear SKBTX_HW_TSTAMP_NETDEV when the skb is scrubbed or forwarded.
-
-[Severity: High]
-This is a pre-existing issue, but this call adds a new consumer of igc's
-netdev_data. In two igc RX modes, that pointer refers to memory the skb
-does not own. The recvmsg path through __sock_recv_timestamp() has hit
-the same problem since 97dc7cd92ac6.
-
-In legacy-rx mode, igc_construct_skb() points netdev_data into the RX
-page. For frames up to IGC_RX_HDR_LEN, the data is copied into the skb and
-the page is not attached:
-
-drivers/net/ethernet/intel/igc/igc_main.c:igc_construct_skb() {
-    ...
-	skb_hwtstamps(skb)->netdev_data = ctx->rx_ts;
-    ...
-	} else {
-		rx_buffer->pagecnt_bias++;
-	}
-    ...
-}
-
-igc_clean_rx_irq() calls igc_put_rx_buffer() before napi_gro_receive().
-If dev_page_is_reusable() is false (a pfmemalloc or remote-node page), the
-page is freed there:
-
-drivers/net/ethernet/intel/igc/igc_main.c:igc_put_rx_buffer() {
-    ...
-	dma_unmap_page_attrs(...);
-	__page_frag_cache_drain(rx_buffer->page,
-				rx_buffer->pagecnt_bias);
-    ...
-}
-
-Later, tpacket_rcv()->tpacket_get_timestamp()->skb_get_hwtstamp()->
-igc_get_tstamp() reads tstamp->timer0 from the freed page and puts the
-result in the mmap ring. If the page is reused instead, it goes back to
-the NIC, and the read can return another frame's timestamp.
-
-In AF_XDP zero-copy XDP_PASS mode, igc_clean_rx_irq_zc() sets
-ctx->rx_ts = bi->xdp->data, which points into the UMEM frame. It then calls
-xsk_buff_free(bi->xdp) right after igc_dispatch_skb_zc().
-
-The comment there says the hardware timestamp was copied into a local
-variable, but nothing seems to copy it. Hardware or userspace can rewrite
-that frame before the skb reaches tpacket_rcv().
-
-Should igc copy timer0/timer1 into storage the skb owns, instead of
-keeping a pointer into the RX buffer?
-
-[Severity: High]
-This is a pre-existing issue, but can netdev_data also be left dangling
-after pskb_expand_head()? The recvmsg path has used the same stale
-pointer since 97dc7cd92ac6, and this patch adds the mmap ring as another
-consumer.
-
-pskb_expand_head() copies shinfo into the new head, including tx_flags
-and the hwtstamps/netdev_data union, and then releases the old head:
-
-	memcpy((struct skb_shared_info *)(data + size),
-	       skb_shinfo(skb),
-	       offsetof(struct skb_shared_info, frags[skb_shinfo(skb)->nr_frags]));
-
-In igc's default build_skb mode, and in tsnep, netdev_data points into the
-old head.
-
-Suppose a generic XDP program without xdp.frags is attached to igc.
-netif_receive_generic_xdp() sees headroom < XDP_PACKET_HEADROOM and calls
-netif_skb_check_for_xdp(). For such programs, skb_cow_data_for_xdp()
-always fails:
-
-	if (!prog->aux->xdp_has_frags)
-		return -EINVAL;
-
-The code then falls back to pskb_expand_head() before the ptype_all taps
-run. napi_id still resolves to igc, so
-tpacket_rcv()->skb_get_hwtstamp()->igc_get_tstamp() reads timer0 from the
-released buffer.
-
-Usually igc has already recycled that half page to the NIC, so the
-timestamp is stale. If the page was not reusable, skb_free_head() returns
-it to the allocator. The read is then a use-after-free, and its result
-reaches userspace.
-
--- 
-Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261210072314.3450417-1-khai.wen.tan%40linux.intel.com
+> Signed-off-by: Lorenzo Stoakes (ARM) <ljs@kernel.org>
+> ---
+>  MAINTAINERS | 3 ---
+>  1 file changed, 3 deletions(-)
+> 
+> diff --git a/MAINTAINERS b/MAINTAINERS
+> index e5163bfcc858..64d95ecca4a0 100644
+> --- a/MAINTAINERS
+> +++ b/MAINTAINERS
+> @@ -17644,9 +17644,6 @@ F:      mm/workingset.c
+>  MEMORY MANAGEMENT - MIGRATION
+>  M:     David Hildenbrand <david@kernel.org>
+>  R:     Zi Yan <ziy@nvidia.com>
+> -R:     Matthew Brost <matthew.brost@intel.com>
+> -R:     Joshua Hahn <joshua.hahnjy@gmail.com>
+> -R:     Byungchul Park <byungchul@sk.com>
+>  R:     Gregory Price <gourry@gourry.net>
+>  R:     Ying Huang <ying.huang@linux.alibaba.com>
+>  R:     Alistair Popple <apopple@nvidia.com>
+> 
+> --
+> 2.56.1
