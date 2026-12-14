@@ -1,59 +1,81 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=68.232.153.233
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797264238;
-	b=nApmtEUjdxzNDJrIa5lWemY7baGJFmTJgeN6C7kHhD0ns4GEwpO++6uaBUvy8uTUdyU1
-	 MSm6cCiwoTLKpESh23GpJDFe5VK5Et6ElFuW/Tgll5eW+0tbeR1C6Hp774J+WQKMtdbVZ
-	 1DOkZNCOboMdsUdm83DSwybypxRu5dNU6z2NptJtbQwi8pqucabQ5TtfR+KleLlzAlRER
-	 qqn7d/fq8d63YAwUkx0Y9mQlKtTqBVbJL3ymKo+pVHGnTkZzY2C/a0pt5QnMlHyhyS+hx
-	 et5mV47f88h5RwHlBbaa4dwO5S3FAv7e16i65r9hb77XJ4oDNemJterhxvcGGIaBGZA==
+	t=1797264251;
+	b=ogY5uFjl4H2nXfq3SAdqOTjrp2lhfcXtCaMNOr3xX8t73FHFBJQ5VoS4icDUxEiGE/gI
+	 6gRTi6vApTvIougR3RgUZl4QYhuR9Soilt4K6pk1ytWuA6yFlta0rQJuX33DfS00Pj52i
+	 eJtlD9OoLSMh4eGP3ltZsLx2cBINJL+1fURZDq8HtXqUgPv5MN3cxwMtZQ3O3KriuNW74
+	 ALfphJCdyigFQDN3K6Iw/Swd/SgOOnMqBOgC/FDQrr6AhBHE16Zv2Ae62vhqabqMZcsel
+	 9tvLsj2zaLCi3rTIpBUbUL3GPjdvB26aGBXK/DFBXdLjeiZiSjgCBQJz5hzgDNKdihA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797264238;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=+TnBO4VOd8BNryFotho/xWPjjU01ctzd4fhTIKzq0cw=;
-	b=yRuriIzLJ0SYh6yWDS52jGoDflaMNPKKOGMHiMBYbir4Wjj8H0nCcq6tWcRJHYJOpP8G
-	 p8PX8qXPPfSDlv1cRFcf13TX8KIJ/pMvQxDXjnzho0ZPX3ZVyGm7ej2LZCqzpo2mIhlQS
-	 Fi3451MLwSBG8Fl0uHQx20nqjb6g+Nog15AiBTUT3b01VBBxaQN9oNukHhrqJtQ1dQAAh
-	 TT1zEU6jCAwJCar0BXxqFXROfznjlm8rhAV32QkOeshLsO7R6Y7+i6MjHhI++2aZix/XF
-	 kYy2fIGP4949qUciXzFFWg9uuutfJG+MG8tz9BJg6eFk1DavjhiZg0IqvyfMsIs5qSg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797264251;
+	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
+	 X-IronPort-AV:X-Amp-Result:Received:Received:Received:Date:From:To:CC:
+	 Subject:Message-ID:References:MIME-Version:Content-Type:
+	 Content-Disposition:In-Reply-To;
+	bh=yEeUoMiMaopQKJKa1A60aMrgvb48laJdWQzLg/NmZiE=;
+	b=D98jWgIDthkuGyZ7Ju2mh9EOFypiIwKuQAiKQXCURKXlNjKaATxnYcGRj/ytd9NtnRWR
+	 jIndmic4uWnscuL4yRbTkr2ZAsUrczfh3S9Jtpn1+19Icm4Av9RoLnLJnkHXn17X9q4AD
+	 BD3BebX/wPxKPUTWt4tF5qn7f6yH9MBl+73snDfKGgy0uEN79DdHS36/x5lR5mJJjhTry
+	 lsncvKPRmuf9rY+h7323OuO3YJ0IOBy4oNoC5GB+mi/62UVkirPcNDa9iikdMLMMHypRy
+	 OY7MlKoflh7m+SkxZkLl6hafgaNZZU0dlJHyM2EpJxpDiRpcaXmWQDmNAAjRC2BjRQQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="Eh/RRyY7";
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=microchip.com;
+	spf=pass smtp.mailfrom=microchip.com;
+	dkim=pass header.d=microchip.com header.i=@microchip.com header.a=rsa-sha256 header.s=mchp header.b=qEiCJwnC;
+	arc=none smtp.remote-ip=68.232.153.233
+Received: from esa.microchip.iphmx.com (esa.microchip.iphmx.com [68.232.153.233])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with UTF8SMTPS id BEE0D606A31D;
-	Mon, 14 Dec 2026 16:03:58 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A359E606A31D;
+	Mon, 14 Dec 2026 16:04:10 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A359E606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=microchip.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=microchip.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Eh/RRyY7
-Received: by smtp.kernel.org (Postfix) with UTF8SMTPSA id AF7521F01564;
-	Mon, 14 Dec 2026 16:03:57 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797264238;
-	bh=+TnBO4VOd8BNryFotho/xWPjjU01ctzd4fhTIKzq0cw=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=Eh/RRyY7/Fggzuwyt80JjjH/WmkOtNFimGaoEOnxHzv0sP36n9jvDFuwPTyDFZU75
-	 6gWHwziNEdJMttKo1H/UOLyXMtTab2xs6ImWYEoACbu7pH6cDyrhBBcXO2I7g3Oo+x
-	 GDZMZ004044G3+DkYmEXTkmPoXAKdDo4L/TDtnaZFFcrGAD9lpZetmGATHCtZbDxqG
-	 MpUvAjRx3Q5EPqftwhO7/XGIK6Guc3o1dD2GpdVLFjeN7VrOolBYuMrb+eS3ki2SB5
-	 SsOxfuyczIBRdxx2oGBRa6530pck3DfuAk8pN3EcJgmT6VCxzSaqKeHOIqPycOFbUk
-	 sg6K5h76p2OSA==
-Date: Mon, 14 Dec 2026 17:03:55 +0100
-From: Bartosz Golaszewski <brgl@kernel.org>
-To: Andy Shevchenko <andriy.shevchenko@linux.intel.com>
-Cc: Lee Jones <lee@kernel.org>, Mika Westerberg <westeri@kernel.org>, 
-	Linus Walleij <linusw@kernel.org>, Mathias Nyman <mathias.nyman@linux.intel.com>, 
-	linux-gpio@vger.kernel.org, linux-acpi@vger.kernel.org, linux-kernel@vger.kernel.org, 
-	stable@vger.kernel.org
-Subject: Re: [PATCH v3 2/9] gpiolib: acpi: Hold gpio_device reference in
- acpi_dev_gpio_irq_wake_get_by()
-Message-ID: <he5fhhsv5z52aim3rlobdw5hgysgoqxikwj4jl76zzc5c3vrvk@fwrpy5jlanug>
-References: <20261213164134.3360665-1-lee@kernel.org>
- <20261213164134.3360665-3-lee@kernel.org>
- <ax_HK_ojbaaqByW8@ashevche-desk.local>
- <20261214104739.GC4353@kernel.org>
- <ax_NvN8KPaMSS1lQ@ashevche-desk.local>
+	dkim=pass (2048-bit key) header.d=microchip.com header.i=@microchip.com header.a=rsa-sha256 header.s=mchp header.b=qEiCJwnC
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple;
+  d=microchip.com; i=@microchip.com; q=dns/txt; s=mchp;
+  t=1797264251; x=1828800251;
+  h=date:from:to:cc:subject:message-id:references:
+   mime-version:in-reply-to;
+  bh=sgUApfSl23lOjbfK0PAdEiw4HB/1BqZXivEBxtbp6t4=;
+  b=qEiCJwnCst3FxaBzk1kn35G+Wkxr8cnDrYATtLxL662UooYItJwx15la
+   Ursy07xh2TiDJp78jWoaLZ8ZTUEV+zWbHB/+P2SfD+IykTRgGGbXkhUHL
+   nXkDeirRCUStNoRI63O0UIA65WDXw6JArkXA3cN9N3SuGdTTG9/R+AHTe
+   TQk4p5fhtQAH2OCvYpL1z+n/rIHqVeO6zjj8QYd7CGaM9lzsGinQ2yE82
+   9MT806pjBxsDyJNY1Gua/Hk4SPnOYL54mqCYNOC+2nUgFvju6eVhJCFDe
+   WDfzIFtRfecR7Ig8TPKp5j+VdY1OMKPUOo1tcMz5BStxinO7gnfIiU7t9
+   g==;
+X-CSE-ConnectionGUID: XUkrVOaXS8Gx2uQ1VTM2+w==
+X-CSE-MsgGUID: ieXS+8ArROyf6/ZsaCJzpA==
+X-IronPort-AV: E=Sophos;i="6.29,100,1794898800"; 
+   d="scan'208";a="299302272"
+X-Amp-Result: SKIPPED(no attachment in message)
+Received: from unknown (HELO email.microchip.com) ([170.129.1.10])
+  by esa5.microchip.iphmx.com with ESMTP/TLS/ECDHE-RSA-AES128-GCM-SHA256; 14 Dec 2026 09:04:10 -0700
+Received: from chn-vm-ex01.mchp-main.com (10.10.85.143) by
+ chn-vm-ex02.mchp-main.com (10.10.85.144) with Microsoft SMTP Server
+ (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_128_GCM_SHA256) id
+ 15.1.2507.58; Mon, 14 Dec 2026 09:04:09 -0700
+Received: from MON-LT-C78453.mchp-main.com (10.10.85.11) by
+ chn-vm-ex01.mchp-main.com (10.10.85.143) with Microsoft SMTP Server
+ (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_128_GCM_SHA256) id
+ 15.1.2507.58 via Frontend Transport; Mon, 14 Dec 2026 09:04:08 -0700
+Date: Mon, 14 Dec 2026 11:04:05 -0500
+From: Charles Perry <charles.perry@microchip.com>
+To: Thomas Gleixner <tglx@kernel.org>
+CC: Charles Perry <charles.perry@microchip.com>, Radu Rendec
+	<radu@rendec.net>, Rob Herring <robh@kernel.org>, Krzysztof Kozlowski
+	<krzk+dt@kernel.org>, Conor Dooley <conor+dt@kernel.org>, Romain Caritey
+	<romain.caritey@microchip.com>, <linux-kernel@vger.kernel.org>,
+	<devicetree@vger.kernel.org>
+Subject: Re: [PATCH 2/2] irqchip: Add Microchip PIC64-HPSC/HX NVM interrupt
+ controller
+Message-ID: <ayATdSkfZEMcJjrb@MON-LT-C78453.mchp-main.com>
+References: <20261201-linux-7-4-rc4-pic64hpsc-nvm-intc-v1-0-e87ed786dc1b@microchip.com>
+ <20261201-linux-7-4-rc4-pic64hpsc-nvm-intc-v1-2-e87ed786dc1b@microchip.com>
+ <87tsktmhu4.ffs@fw13>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -63,40 +85,27 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
+Content-Type: text/plain; charset="us-ascii"
 Content-Disposition: inline
-In-Reply-To: <ax_NvN8KPaMSS1lQ@ashevche-desk.local>
+In-Reply-To: <87tsktmhu4.ffs@fw13>
 
-On Mon, Dec 14, 2026 at 01:06:36PM +0200, Andy Shevchenko wrote:
-> On Mon, Dec 14, 2026 at 10:47:39AM +0000, Lee Jones wrote:
-> > On Mon, 14 Dec 2026, Andy Shevchenko wrote:
-> > > On Sun, Dec 13, 2026 at 04:40:29PM +0000, Lee Jones wrote:
-> > > > acpi_dev_gpio_irq_wake_get_by() obtains a descriptor from
-> > > > __acpi_find_gpio() without holding gpio_devices_srcu or acquiring a
-> > > > reference to desc->gdev.  Because acpi_get_gpiod() releases its
-> > > > gpio_device reference before returning, a concurrent GPIO controller
-> > > > unbind can free gdev and gdev->descs before gpiod_to_irq() and the
-> > > > subsequent descriptor configuration helpers run.
-> > > > 
-> > > > Expose gpio_devices_srcu internally within gpiolib, guard the
-> > > > __acpi_find_gpio() lookup with gpio_devices_srcu, and acquire a scoped
-> > > > gpio_device reference via gpio_device_get() before leaving the SRCU
-> > > > read-side critical section.
-> > > 
-> > > Hadn't I given a tag?
-> > 
-> > Yes, you had.  Sorry Andy, I missed it.
-> > 
-> > Would you be kind enough to add it again, so b4 can pick it up please?
+On Fri, Dec 04, 2026 at 12:00:03PM +0100, Thomas Gleixner wrote:
+> On Tue, Dec 01 2026 at 11:06, Charles Perry wrote:
+> > All source interrupts in a subsystem share a single APLIC line, so their
+> > affinity cannot be set individually. The driver therefore registers a
+> > regular IRQ handler rather than a chained handler. This lets userspace set
+> > the affinity of the parent NVM interrupt, which then applies to all the
+> > sources behind it.
 > 
-> `b4` is able to pick from previous series, no need to repeat, but
-> Reviewed-by: Andy Shevchenko <andriy.shevchenko@linux.intel.com>
-> for everybody's convenience.
+> I just read this again when answering and noticed that I forgot to
+> comment on this in the initial review.
 > 
-> OTOH, if Bart gives his tag, I can supply it via my tree.
->
+> You might have a look at generic_handle_demux_domain_irq(), which allows
+> you to set the affinity of the demultiplexed interrupts individually.
+> 
 
-I think it's better if I queue all the fixes from the series directly
-for v7.4?
+Ok, thanks. I'll add that in V3.
 
-Bart
+-- 
+Thanks,
+Charles
