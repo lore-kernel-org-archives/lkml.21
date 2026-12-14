@@ -1,109 +1,134 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.66.20
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797241193;
-	b=UmWeoYvSnnktTnVGwCklqRqxAUcViqCXcE0X6CH+nbu4UiOZpTm0AeccDIDQ918ci0Mi
-	 mnCzYMyKYkSgnRpMEVpR72Snjzg5TFUWOBj4UVD/Mr4sGmKQweAUCDqOWxB5pABbM7UcO
-	 0+wylN4nGuJBlDhB/YQKtB/zWCV3ZHfaMpRiA7o0R49Mk3BBF/jeGeQMMcHcY5psiJ5dP
-	 zuThd2vu5lmbJSmyrJuoTohLxGKtegaFPOgx1+epZAIadXTud+jkMIlrGNV9nESaA/M0R
-	 0XhDjm7xEDYXRorb1SskaueDnPn9LjZo7JhZSRoyLuZmfnQHyfCmogdfEteP93sbAtQ==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797241193;
-	h=DMARC-Filter:DKIM-Signature:Received:Received:
-	 X-MS-Exchange-Authentication-Results:Received-SPF:Received:Received:
-	 Received:Received:Received:Received:From:Subject:Date:Message-ID:
-	 MIME-Version:Content-Type:Content-Transfer-Encoding:X-B4-Tracking:
-	 X-Change-ID:To:CC:X-Mailer:X-EOPAttributedMessage:
-	 X-MS-PublicTrafficType:X-MS-TrafficTypeDiagnostic:
-	 X-MS-Office365-Filtering-Correlation-Id:X-MS-Exchange-SenderADCheck:
-	 X-MS-Exchange-AntiSpam-Relay:X-Microsoft-Antispam:
-	 X-Microsoft-Antispam-Message-Info:X-Forefront-Antispam-Report:
-	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
-	 X-MS-Exchange-AntiSpam-MessageData-0:X-OriginatorOrg:
-	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
-	 X-MS-Exchange-CrossTenant-Network-Message-Id:
-	 X-MS-Exchange-CrossTenant-Id:
-	 X-MS-Exchange-CrossTenant-OriginalAttributedTenantConnectingIp:
-	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
-	 X-MS-Exchange-CrossTenant-FromEntityHeader:
-	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
-	bh=d8JibLoraBpNjFZksza+dfeL0GeIfgnz0hyuLNaaGXs=;
-	b=Ojs65+IM2Rg7zrqv3snS8Nj3AhIpHdWGfrihtfSzXR8kmgl0UVFnshVEUnxjm1cN3Llc
-	 ieQYvs+GpjuhyZOhLTYJRkUoRzW0UbqcM8j4s5WRSU0W4QJ2U9S75LMF7lD5hkq9EwOzB
-	 nw8hWRIZGitFr1xH+jTVynLuAd2UM9JYZLuhq6OwBR3WA218hwJQ5+qtcBwbw+ozSzHMY
-	 4LbYsQiffAuKfgNDXtq2GhVcHphp53a2qnwBxd94U5ucfnujTJRIHQ5iN0rHBCBubOi0c
-	 5+uFV3k87cjDYSE4WeX74PvZ5EjG0iLekRCbtm1UQu5ZZtEyumTlEPa0HsH31E8UJ4g==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=axis.com;
-	spf=pass smtp.mailfrom=axis.com;
-	dkim=pass header.d=axis.com header.i=@axis.com header.a=rsa-sha256 header.s=selector1 header.b=O3XPGWOX;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.66.20
-Received: from DUZPR83CU001.outbound.protection.outlook.com (mail-northeuropeazon11012020.outbound.protection.outlook.com [52.101.66.20])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.47
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1797241217;
+	b=2JN5vgJpHDTTsr+Im4pSr8/OuO3UabC3YpIKYN+Rk7y6DwfAyHQHdT333QASbAeyXZU7
+	 EmHnQU+i5eG+TVxx+78RdW4X7OR0pdbI8UP11bcYaf8Vvm1unqbY7Ab8yq7l+/hbqAz09
+	 tt+m8hcpW818wQzB+ozvyHe2IGflwP5sxiwFAUp1fTlAWP+5MsuF8e3orIr7eekcrp2lg
+	 PbTA6u6e4wloroeqrbj5KiF30lvTeZjOA91C/zl2J4dxFUYKRQ1KQm1qdB4fPjofRDAgW
+	 tANF5QgIb0E+bfqoYno8DHMNi+N4gHXPVIAUhRUKKL8QOViMh7pu9LREP0w7iAnzAlw==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797241217;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:X-Google-Original-From:Date:To:Cc:Subject:Message-ID:References:
+	 MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=3vLBYcY7ojIJYjWsY1IZuPmHkzjQHXyv3vShLSTsO5s=;
+	b=Tp25u0gMPWaXHU9xJgb7FUFsuqhp99TEQf4ebVtrLRbRJ5osfVBkKvcPCs46EjPRjcc8
+	 i8CB6iviT8PYsQKrXGCZ6OloUu17+szEjlrTLYt026RKzOOFb7LADkJr1WoTUq1utUuuB
+	 d4276pddJ0Ag2hUhG67FBzsMmKgAJJRQUKA72ZpzcKfq8HPXohyl7UoIFHjHmDry1Mss4
+	 9lmsq6bgSrzuxLYYyKtAWgDgnFehIU8V+ud8sjFwWtyyWeJ8bJTRlu4eLlbZTImU8bfP0
+	 HcVTwripRcdlNWfFfgKOzxvC1m5zvpuVW+ts4PU9zunoxdYdw7X6UqBAPgwk9AhnOCQ==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b="bro/h44Q";
+	arc=none smtp.remote-ip=209.85.221.47
+Received: from mail-wr1-f47.google.com (mail-wr1-f47.google.com [209.85.221.47])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 65824606A334;
-	Mon, 14 Dec 2026 09:39:53 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 65824606A334
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=axis.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=axis.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 546F1606A32C
+	for <linux-kernel@vger.kernel.org>; Mon, 14 Dec 2026 09:40:17 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 546F1606A32C
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=axis.com header.i=@axis.com header.a=rsa-sha256 header.s=selector1 header.b=O3XPGWOX
-ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=cZqNEWgHHtFocsnXwz6BSkPjVB/tRdNp+BZ/7uW6l4dzMTtFNoNxrcHwFAiaXzdlkda1ki5hzq+hQdWale1sAAJplvEvlCjVGj+KSUks7GVOOWLOpb8Mj9owdo59MUsQzmG0ygdXDBmzgQSDBZRchBWvaepKfXD/J3yQ01aElOHfmRnbvuycK+1NgEtI6CZmF4UMiMlogvPCsK+o+4D8aXwsUPRt3JI1B8V0sKs2ZvBh0mBpL+ftbeuFuOsjNkcOkkSP/LGTz+9aTaCh5uo0M7AoADqR/fd492KhD2SlOjS5ZSydg38yvoALcVwk5IFQYVRXehuCPqKPFgYi9wcwcA==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
- s=arcselector10001;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=d8JibLoraBpNjFZksza+dfeL0GeIfgnz0hyuLNaaGXs=;
- b=uUj29U54H6HlAwIcl5WBMHqEocC5xMX/xNs4kw5cKvf08wMuckSdqAt0CTzKxASIj3qH4OiYnstnIY5Pk2/iqcFgSBosg/ZTzq3QEXWFPq9PlIqC3uzOKs9Wc4AYKzNJTBpzC5QA4+F+URUOcPfs3Um61epXL5cqWlg/ISE8GnOcN3xQzDvtQxGVJCR+mS9SFTDnepnKjJcOxrMwTmLZLWiNgvevDDprVlItLUGMgs3iIZQp3tf7X9vk3wJzmU0ZSxDpzy1UKTXF/TEupcXl1iz8rBq7xkaDfM3vCFMr5m3XeO0Xu368BH3c6Q4IKes5W0HUmdkXUz58joIhT54MQw==
-ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass (sender ip is
- 195.60.68.100) smtp.rcpttodomain=gmail.com smtp.mailfrom=axis.com; dmarc=pass
- (p=none sp=none pct=100) action=none header.from=axis.com; dkim=none (message
- not signed); arc=none (0)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=axis.com; s=selector1;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=d8JibLoraBpNjFZksza+dfeL0GeIfgnz0hyuLNaaGXs=;
- b=O3XPGWOXfbpx+8bnKYmpAuJI8I+yiY1CtdZYI+X8ww2h6DVw4/5Zx6eLk2DXkbmB5zSs04XlsXY9cu8Mnntss0o15PN+g2Teu1yMvV9/FGG2YQ+xREeia/KOSJF5IoGeSzm6GN26ome1hlTJhVSsJlrriLdae2znNJDbAjMEm50=
-Received: from DU2PR04CA0156.eurprd04.prod.outlook.com (2603:10a6:10:2b0::11)
- by AM7PR02MB6148.eurprd02.prod.outlook.com (2603:10a6:20b:1ad::14) with
- Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.709.15; Mon, 14 Dec
- 2026 09:39:49 +0000
-Received: from DB1PEPF000509EA.eurprd03.prod.outlook.com
- (2603:10a6:10:2b0:cafe::7f) by DU2PR04CA0156.outlook.office365.com
- (2603:10a6:10:2b0::11) with Microsoft SMTP Server (version=TLS1_3,
- cipher=TLS_AES_256_GCM_SHA384) id 15.21.709.11 via Frontend Transport; Mon,
- 14 Dec 2026 09:39:49 +0000
-X-MS-Exchange-Authentication-Results: mx.microsoft.com 1; spf=pass (sender IP
- is 195.60.68.100) smtp.mailfrom=axis.com; dkim=none (message not signed)
- header.d=none;dmarc=pass action=none header.from=axis.com;
-Received-SPF: Pass (protection.outlook.com: domain of axis.com designates
- 195.60.68.100 as permitted sender) receiver=protection.outlook.com;
- client-ip=195.60.68.100; helo=mail.axis.com; pr=C
-Received: from mail.axis.com (195.60.68.100) by
- DB1PEPF000509EA.mail.protection.outlook.com (10.167.242.68) with Microsoft
- SMTP Server (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.21.709.6 via Frontend Transport; Mon, 14 Dec 2026 09:39:49 +0000
-Received: from SE-MAILARCH01W.axis.com (10.20.40.15) by se-mail10w.axis.com
- (10.20.40.10) with Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_128_GCM_SHA256) id 15.2.1748.39; Mon, 14 Dec
- 2026 10:39:36 +0100
-Received: from se-mail11w.axis.com (10.20.40.11) by SE-MAILARCH01W.axis.com
- (10.20.40.15) with Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_128_GCM_SHA256) id 15.1.2507.61; Mon, 14 Dec
- 2026 10:39:35 +0100
-Received: from se-intmail01x.se.axis.com (10.4.0.28) by se-mail11w.axis.com
- (10.20.40.11) with Microsoft SMTP Server id 15.2.1748.39 via Frontend
- Transport; Mon, 14 Dec 2026 10:39:35 +0100
-Received: from pc63130-2524.se.axis.com (pc63130-2524.se.axis.com [10.92.173.61])
-	by se-intmail01x.se.axis.com (Postfix) with ESMTP id D607D2749;
-	Mon, 14 Dec 2026 10:39:35 +0100 (CET)
-Received: by pc63130-2524.se.axis.com (Postfix, from userid 18369)
-	id D0391613A9B6; Mon, 14 Dec 2026 10:39:35 +0100 (CET)
-From: Tobias Johansson <tobias.johansson@axis.com>
-Subject: [PATCH v3 0/3] leds: lp50xx: Fix component bounds checks and read
- default-intensity
-Date: Mon, 14 Dec 2026 10:39:21 +0100
-Message-ID: <20261214-b4-leds-lp50xx-default-intensity-v3-0-714b24cdf117@axis.com>
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=bro/h44Q
+Received: by mail-wr1-f47.google.com with SMTP id ffacd0b85a97d-49412eb1474so1711509f8f.3
+        for <linux-kernel@vger.kernel.org>; Mon, 14 Dec 2026 01:40:17 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1797241216; x=1797846016; darn=vger.kernel.org;
+        h=in-reply-to:content-disposition:content-type:mime-version
+         :references:message-id:subject:cc:to:date:from:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=3vLBYcY7ojIJYjWsY1IZuPmHkzjQHXyv3vShLSTsO5s=;
+        b=bro/h44Q7nOn81u+8e2cYFNHK3pBxq/9PKM7O/HDjLXIGzkj0G+ufO8ZUlK4MVD/nl
+         Z2tbTJ7vc9DprN+mmZxzYhxwqX7YOg52q9Avu9pK3m4SaeuoujOZTlU+MIvIlqrDsbsx
+         mCCe1sequKkM9KAILzAprsSr+K5EK941BVEeU1K8f9Ma152G0glDvzRGQvBqBVV6OKHK
+         M+gcBCk5YRReu75mSAxWZTXiFRl5RaCRfgVDgkEpzBiYf5MwSBowFxJwE6q5PMPA67oy
+         ZIR6e96h3+MEIjSCP4c9pMfz0meyNDtN+RwnDgtk6R2gtWXWkyL1YRlGL/RhRX4SUTrb
+         H0Ww==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797241216; x=1797846016;
+        h=in-reply-to:content-disposition:content-type:mime-version
+         :references:message-id:subject:cc:to:date:from:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=3vLBYcY7ojIJYjWsY1IZuPmHkzjQHXyv3vShLSTsO5s=;
+        b=ntXBbbULqE6rNzoW1vB4QFlUpcaLEGm0aXyWtfyQJxr0w0DUKmVUn+NCR4EXwP8xHU
+         qInu+epUdxNVpQk8nrI1QeeN4P4kYgOdpaFYxpJg1eQ4rxe7GX8pbLnkGRS5rgH0KHH+
+         JBEJ025ZQ4sQibu+vI3XMUGcf7fra96/j7qrKeeBvvrSDxp9ZsIRBeUvD0Jf7RtJzLEq
+         0da3a6jaWRvMIcf+xnO1z6XLDyPklBmfj4LykUhF9Y9BGl2Wdr6311cNlmsU4eVl2usX
+         juIfKf+AxhO9+NJvNGJRbchaqm1XyxC5zVwVoFKs0j38TtqIxhYkra7vg8wrpe5NwrMw
+         7XZA==
+X-Forwarded-Encrypted: i=1; AL+hErHXtKgpWDYTadlvklSGW/iSwdCR+++4KrFrzg3QnqJSnLZGfqG5h5ajetNBY2UGh34NmCKgYq9MiCXXDGY=@vger.kernel.org
+X-Gm-Message-State: AB4q+uGtDrBhBS5mVDNHFG1nE0Vnn6LvaEPlSANZxKrXfpElKWwK1BVL
+	GdAVnM8Pt/apc92mdnOmigXfrF8Xqb5v0pMOOuCIjDGNgbOHN8s1pRHx
+X-Gm-Gg: AZFdTZfa4Am+WoyX2kvXWUo967lHUp/DGCBY2PoYv/OLP+/FSnA7wUja+F9Ua6a8gBw
+	bS2WL16QBGMc3Vv3/7PBWhmANv9en/gjcqSgroBzr0uvzjjf+4K8KzqyZ7PJ0vHVwRe5TMOab3C
+	EyoaqUc5CP2mTqDM2sCJstkVW+kAheg3kXfOuvXMqKSEt3Q9AqwRF7KLCYNzemJGdllpIIBu/M6
+	31DQoNZfOsqlNfhqth6G1YOeQ8NB/rkdzxlbWmmla2uLbVQztplfAk9apkxHTeppZ7+bAVEn9D5
+	lEbMFUfv6eEhOu32SQ3f//lkfzMUIuX9w4TTohEycl3YD9dDbWD8a3uBUV4v6CEdf9uiH98tX90
+	vB2Go/YYgmuwwR7xlbfoLqwTMMaWBtLAza9JrRj3HGoz0nJwb+aWBFc7s5MVQ1bh5iX3C58OhmU
+	pG8X/vkH+6JCDlv51kV6ThEu3rUoCZSv084DeL8V3QEU/klwdQUtIgqo4qJM4n73+o61Rgu1klI
+	4vFA0AMcKouQoplwHpL4/2BdMCfq9HSJkl12AEJUsGLVOUIuAyXzlrFFbg6Rc6cMmHs3IJbw2tH
+	+A==
+X-Received: by 2002:a5d:5c81:0:b0:492:20e0:f200 with SMTP id ffacd0b85a97d-4e4e472a57fmr9512794f8f.14.1797241215436;
+        Mon, 14 Dec 2026 01:40:15 -0800 (PST)
+Received: from krava ([2a02:8308:a00c:e200::25dc])
+        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4e64d261772sm9237747f8f.51.2026.12.14.01.40.12
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Mon, 14 Dec 2026 01:40:15 -0800 (PST)
+From: Jiri Olsa <olsajiri@gmail.com>
+X-Google-Original-From: Jiri Olsa <jolsa@kernel.org>
+Date: Mon, 14 Dec 2026 10:40:11 +0100
+To: "Lorenzo Stoakes (ARM)" <ljs@kernel.org>
+Cc: Chris Down <chris@chrisdown.name>,
+	Andrew Morton <akpm@linux-foundation.org>,
+	"Liam R. Howlett" <liam@infradead.org>, Jeff Xu <jeffxu@google.com>,
+	David Hildenbrand <david@kernel.org>,
+	Vlastimil Babka <vbabka@kernel.org>, Jann Horn <jannh@google.com>,
+	Pedro Falcato <pfalcato@suse.de>, Mike Rapoport <rppt@kernel.org>,
+	Suren Baghdasaryan <surenb@google.com>,
+	Michal Hocko <mhocko@suse.com>, Kees Cook <kees@kernel.org>,
+	Andrey Vagin <avagin@gmail.com>,
+	Alexander Mikhalitsyn <alexander@mihalicyn.com>,
+	Shuah Khan <shuah@kernel.org>, Oleg Nesterov <oleg@redhat.com>,
+	Masami Hiramatsu <mhiramat@kernel.org>,
+	Peter Zijlstra <peterz@infradead.org>,
+	Thomas Gleixner <tglx@kernel.org>, Ingo Molnar <mingo@redhat.com>,
+	Borislav Petkov <bp@alien8.de>,
+	Dave Hansen <dave.hansen@linux.intel.com>,
+	"H. Peter Anvin" <hpa@zytor.com>, Andy Lutomirski <luto@kernel.org>,
+	Catalin Marinas <catalin.marinas@arm.com>,
+	Will Deacon <will@kernel.org>, Mark Rutland <mark.rutland@arm.com>,
+	Huacai Chen <chenhuacai@kernel.org>,
+	WANG Xuerui <kernel@xen0n.name>, Paul Walmsley <pjw@kernel.org>,
+	Palmer Dabbelt <palmer@dabbelt.com>,
+	Albert Ou <aou@eecs.berkeley.edu>, Alexandre Ghiti <alex@ghiti.fr>,
+	Heiko Carstens <hca@linux.ibm.com>,
+	Vasily Gorbik <gor@linux.ibm.com>,
+	Alexander Gordeev <agordeev@linux.ibm.com>,
+	Christian Borntraeger <borntraeger@linux.ibm.com>,
+	Sven Schnelle <svens@linux.ibm.com>,
+	Vincenzo Frascino <vincenzo.frascino@arm.com>,
+	Paul Moore <paul@paul-moore.com>, James Morris <jmorris@namei.org>,
+	"Serge E. Hallyn" <serge@hallyn.com>,
+	Jonathan Corbet <corbet@lwn.net>,
+	Randy Dunlap <rdunlap@infradead.org>, linux-mm@kvack.org,
+	linux-hardening@vger.kernel.org, linux-kselftest@vger.kernel.org,
+	linux-doc@vger.kernel.org, linux-security-module@vger.kernel.org,
+	linux-trace-kernel@vger.kernel.org, x86@kernel.org,
+	linux-arm-kernel@lists.infradead.org, loongarch@lists.linux.dev,
+	linux-riscv@lists.infradead.org, linux-s390@vger.kernel.org,
+	linux-kernel@vger.kernel.org, kernel-team@meta.com,
+	sashiko-bot@kernel.org, Jiri Olsa <olsajiri@gmail.com>
+Subject: Re: [PATCH v4 1/4] uprobes/x86: Don't warn if the new trampoline
+ can't be unmapped
+Message-ID: <ax-5e60hEViZVZSn@krava>
+References: <cover.1796862702.git.chris@chrisdown.name>
+ <f6373a87b56071441bcae1febb9649f9a96c5da0.1796862702.git.chris@chrisdown.name>
+ <axrwVvcMM0ROzTFG@gremlin>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -113,87 +138,74 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-X-B4-Tracking: v=1; b=H4sIAEm5H2sC/42Ou27DMAwAfyXQXAbUw06cKf9RdNCDqgW4ciAph
- oLA/17ZHdKtXQgcQN7xyTKlQJldDk+WaAk5zLGBfDswO+r4SRBcYyZQ9DhwBUbBRC7DdOuwVnD
- k9X0qEGKhmEN5gFSdU9aeUBjFmuaWyIe6J94/GhudCUzS0Y6b2M/pRxiplm1/DLnM6bF/tPDta
- o9zjsPf8YUDB9SotOykdL6/6hry0c5fbGsv4uVr4x8+AQinc+8HgyQHOv/yrev6DSFrF3A/AQA
- A
-X-Change-ID: 20260914-b4-leds-lp50xx-default-intensity-345d4cc702b4
-To: Lee Jones <lee@kernel.org>, Pavel Machek <pavel@kernel.org>, "Jacek
- Anaszewski" <jacek.anaszewski@gmail.com>, Johan Adolfsson
-	<johan.adolfsson@axis.com>, Dan Murphy <dmurphy@ti.com>
-CC: <linux-leds@vger.kernel.org>, <linux-kernel@vger.kernel.org>, Pavel Machek
-	<pavel@ucw.cz>, <kernel@axis.com>, Tobias Johansson
-	<tobias.johansson@axis.com>, Sashiko <sashiko-bot@kernel.org>
-X-Mailer: b4 0.14.3
-X-EOPAttributedMessage: 0
-X-MS-PublicTrafficType: Email
-X-MS-TrafficTypeDiagnostic: DB1PEPF000509EA:EE_|AM7PR02MB6148:EE_
-X-MS-Office365-Filtering-Correlation-Id: 89f397f9-6949-439b-86ff-08df59c63269
-X-MS-Exchange-SenderADCheck: 1
-X-MS-Exchange-AntiSpam-Relay: 0
-X-Microsoft-Antispam:
-	BCL:0;ARA:13230040|36860700016|82310400026|23010399003|376014|1800799024|11063799006|56012099006|261009223027099003|13003099007|18002099003|261022075727099003|261102123227099003|261021121427099003|261021123027099003|10067099003;
-X-Microsoft-Antispam-Message-Info:
-	8SfrVBFqVzYBfX2lnbdXU1Fk3FhzYKrR40YnOVoI8oPa4TvMCG9UsCxPVIb5D0iWgQ4yW0EEeNteQWstaDKZRvwho5eHROsegIn/wVTgSuB4I7kesJ9YJUEUF+qqTCw5RYVfQSIojg50KLSUMXsfEhk3+/a1H3oIcMdXRDC6LSjxhzvIOsjzSb63OM3IH60nOyNwGYBpni19u4fVH1mAiX7XNvhD0Z/bs9+8zUa+mwdwwLz/tM9CgapoGClLeVU2S3+uXFKUEDjnMvoeP2AeCDS9izMEPReRlityGqpE6bqjBNHrMvDHCrC/lsUMxpC9uQuHpqjq/bwnjdKcty9BOJA/EEXQdiXisu+IgaTLuNbUwDBkZPgP0ztek6fZRoiZlk8bSpT45vthCQccfavY4Fc9GBQcuj4Hn1k2IGRq99sbuf/ZAhoceYWXyW2gld93imDR6iJR5Z5fm6hnQrGB55cc8gUBuDRGfDFUhF3okYCaBEBYDQHakfoXm4ANq3LMwUqAermFw+z20DTtyTK+rHJvNriIvadJ9gxJNwBDM4dVcgkd7zWAxSfFcAW4IEoYQ24jO9DB6ngl01Fxnbqc6Qok/8mLk+yJbBoXNpiimxtr1xA21Z3Hagf/Vrw5PmXEs9m6TO7gTRmo7lEhe2N7QA==
-X-Forefront-Antispam-Report:
-	CIP:195.60.68.100;CTRY:SE;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:mail.axis.com;PTR:InfoDomainNonexistent;CAT:NONE;SFS:(13230040)(36860700016)(82310400026)(23010399003)(376014)(1800799024)(11063799006)(56012099006)(261009223027099003)(13003099007)(18002099003)(261022075727099003)(261102123227099003)(261021121427099003)(261021123027099003)(10067099003);DIR:OUT;SFP:1101;
-X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
-X-MS-Exchange-AntiSpam-MessageData-0:
-	TDxC6dTk3DRQBXop9+0Q+DPXavmG19BS1lDCZCnUycQ5zrTqs2loOejVc8SQm2sicdVGhb/CvA50pV0p3Q72nRP15OPUmZKSQGb8/kRYAKFNOYozyNypA6M23QKhInyB32PmclBHeAbbGLJjPZ+1vN6ZG8GyXoYGL94D+dEJx++zUvDWEWIdyZNYv20YgGDAK4At3iW1N4WiKgPdMLvsgiU+qXqYfPwXQpPPCQQC7I2RTwe51Mf0tne4Hfpd2XgjJuA46H2vy4yGyyXU53W2dnjz5wsCyDhtkaLOTm5g7DVg5P70QgT0SsAEyhjhMq3+RuBOlsThT4KWI1ZEzjlPNrrCI8mGYABHAFDFhXk2Yl0LmtPhQ3wwwr5UxgupG8IpakIb1U5WhYaPnZAR6gZAq30YizNgsNT/Oly2bOsvZys33TuZVk+T6I/HSCrq+OIQ
-X-OriginatorOrg: axis.com
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 14 Dec 2026 09:39:49.3569
- (UTC)
-X-MS-Exchange-CrossTenant-Network-Message-Id: 89f397f9-6949-439b-86ff-08df59c63269
-X-MS-Exchange-CrossTenant-Id: 78703d3c-b907-432f-b066-88f7af9ca3af
-X-MS-Exchange-CrossTenant-OriginalAttributedTenantConnectingIp: TenantId=78703d3c-b907-432f-b066-88f7af9ca3af;Ip=[195.60.68.100];Helo=[mail.axis.com]
-X-MS-Exchange-CrossTenant-AuthSource:
-	DB1PEPF000509EA.eurprd03.prod.outlook.com
-X-MS-Exchange-CrossTenant-AuthAs: Anonymous
-X-MS-Exchange-CrossTenant-FromEntityHeader: HybridOnPrem
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: AM7PR02MB6148
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <axrwVvcMM0ROzTFG@gremlin>
 
-This series fixes two pre-existing bounds-check issues in the LP50xx
-devicetree parsing path and adds support for reading the
-default-intensity property for multicolor components.
+On Thu, Dec 10, 2026 at 06:39:47PM +0000, Lorenzo Stoakes (ARM) wrote:
+> On Wed, Dec 09, 2026 at 07:32:54PM -0500, Chris Down wrote:
+> > If swbp_optimize() fails, __arch_uprobe_optimize() unmaps the
+> > trampoline it has just created. The next patch seals all special
+> > mappings when CONFIG_MSEAL_SYSTEM_MAPPINGS is enabled, which includes
+> > uprobe trampolines, and then this do_munmap() would fail with -EPERM
+> > and warn a second time.
+> >
+> > Nothing is really leaked if the trampoline stays mapped, since
+> 
+> Really? The commit that established the WARN_ON_ONCE() is commit 07c308eb2bcf
+> ("uprobes/x86: Do not leak trampoline vma mapping on optimization failure")
+> whose whole raison d'etre was to eliminate a leak.
+> 
+> And this seems contradictory to the documented requirement of mseal sysmap (even
+> though it's already incorrect in practice) that you're not allowed to remap or
+> unmap special mappings over their lifetime, but here you now are in fact doing
+> that and just hiding the error?
+> 
+> That seems broken?
+> 
+> > get_uprobe_trampoline() reuses any existing trampoline which is in
+> > reach of the probe. The failed optimisation has already warned as
+> > well, so let's just drop the warning on do_munmap().
+> 
+> But the warning is now a direct product of this not being sealed?
+> 
+> This feels like a lazy fix - honestly I think the series must actually establish
+> the invariant that mseal sysmaps was supposed to have, i.e. figure out a way not
+> to unmap if you really want something sealed, or if it's sensible to unmap, then
+> don't seal.
 
-The first patch makes the component index unsigned so that firmware reg
-values with the high bit set cannot bypass the upper-bound check.
+ok, I think it's better to keep unmapping the trampoline when the
+optimization fails.. is there a way we could seal the mapping only
+after the optimization succeeds? from that point on it needs to
+stay mapped anyway
 
-The second patch rejects more than three component child nodes, preventing
-num_colors from exceeding the allocation used by the brightness and
-multicolor sysfs paths even when component reg values are repeated.
+jirka
 
-The third patch reads the optional default-intensity property for each
-component so configured RGB intensities are applied when brightness is
-set, without requiring userspace to write multi_intensity first.
 
----
-Changes in v3:
-- Patch 2: Use dev_err_probe() when rejecting excessive sub-LED counts.
-- Link to v2: https://lore.kernel.org/r/20261202-b4-leds-lp50xx-default-intensity-v2-0-786f9b0e39e8@axis.com
-
-Changes in v2:
-- Merged the two pre-existing bounds-check fixes into this series ahead of
-  the default-intensity patch as requested during review.
-- Link to v1 (default-intensity): https://lore.kernel.org/r/20261109-b4-leds-lp50xx-default-intensity-v1-1-0a04a3533df6@axis.com
-- Link to v1 (bounds-fixes): https://lore.kernel.org/r/20261127-leds-lp50xx-bounds-fixes-v1-0-b9f0399d747e@axis.com
-
----
-Tobias Johansson (3):
-      leds: lp50xx: Use an unsigned component index
-      leds: lp50xx: Reject excessive component counts
-      leds: lp50xx: Read default intensity from devicetree
-
- drivers/leds/leds-lp50xx.c | 9 +++++++--
- 1 file changed, 7 insertions(+), 2 deletions(-)
----
-base-commit: 05b4738b0078f7d6f154f68068a11c8a0635e9df
-change-id: 20260914-b4-leds-lp50xx-default-intensity-345d4cc702b4
-
-Best regards,
--- 
-Tobias Johansson <tobias.johansson@axis.com>
-
+> 
+> >
+> > Reviewed-by: Jeff Xu <jeffxu@google.com>
+> > Signed-off-by: Chris Down <chris@chrisdown.name>
+> > ---
+> >  arch/x86/kernel/uprobes.c | 2 +-
+> >  1 file changed, 1 insertion(+), 1 deletion(-)
+> >
+> > diff --git a/arch/x86/kernel/uprobes.c b/arch/x86/kernel/uprobes.c
+> > index fc07bcd0f462..f3e99ec2c635 100644
+> > --- a/arch/x86/kernel/uprobes.c
+> > +++ b/arch/x86/kernel/uprobes.c
+> > @@ -1184,7 +1184,7 @@ static int __arch_uprobe_optimize(struct arch_uprobe *auprobe, struct mm_struct
+> >  		return PTR_ERR(tramp);
+> >  	ret = swbp_optimize(auprobe, vma, vaddr, tramp->vm_start);
+> >  	if (WARN_ON_ONCE(ret) && new_mapping)
+> > -		WARN_ON_ONCE(do_munmap(mm, tramp->vm_start, PAGE_SIZE, NULL));
+> > +		do_munmap(mm, tramp->vm_start, PAGE_SIZE, NULL);
+> >  	return ret;
+> >  }
+> >
+> > --
+> > 2.56.1
+> >
+> 
+> --
+> Cheers, Lorenzo
