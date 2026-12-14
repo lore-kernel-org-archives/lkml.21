@@ -1,97 +1,60 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.47
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=115.124.28.99
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
 	t=1797236604;
-	b=XqisyOEA+7N+U+nRgb8LLrQEqNYirdU7emiD/yZHJn0Vi4LDHGiqgK76Cq/Ng1z1mpIb
-	 nADPWE4SOQMCZ0RmyI/6qewKTbsy32Vrm5LFPpcW1iOC9vovyZU8XVwfrc11l2iISv+1m
-	 fSH/S6xxU1wcMRoHo9n03jOwdmaddjfBaggkxMVZrDChp3MYOQRCHdLSlpd/u6YnroRGB
-	 hbLX5E9Z+jh/AD9wBYdMe5CMvRlIPZsYgzduNynlUruIIzXfE/maMt7VSOuqiuxcvmAIS
-	 Am0MvJ6Lps+U/q+VCxC7NsnNUXcRkp9pptJFoGTLei605sEMKMrcHEhKKII4P6Vxn5Q==
+	b=isBW+ZveITG4BdfwVWpcOn+h5vmPbDPAlr2cXzOGly7bEmZAyOc2/bW8zTTPxL/NfBNe
+	 EebBlmS7FISmi7bnG+JyMMWigkAubEJek55QSToSmb333QorTD14Kfxvj9UL6cNCE6ZDi
+	 agT7dJcAAwrbKSrnbOl5lSgIxnnqiYys2ntbeKv+sg5d9jicmcVgrkQ2a8D4OL6F/LzfW
+	 9bLjdaGafFJ7hlpwQb0LpwxB4sYDCm4eAIXXTaOr7nVFKVEniUYbV3ZunERdQPcOIf2AM
+	 TN6E5HX+P2w1jW+mDCqB4at+Auzzm7gjFa+Hm4OFrb7gJ0adWnFEmvEeVi+CB/aunmw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
 	a=rsa-sha256; c=relaxed/relaxed; t=1797236604;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Date:From:To:Cc:Subject:Message-ID:References:MIME-Version:
-	 Content-Type:Content-Disposition:In-Reply-To;
-	bh=YdKo8wdybWtEPHEX8dgx6FPj33la61e4GbwJgOl9Ob0=;
-	b=F/HexwISm+CLE31+bYVncNSSJjVUhON4ihws136pQCP79+eIlBPAQPEkqcedbL0oYNQJ
-	 VPH1D7aJT0TOutlQKeLhT9q3+fUfdAj7SaFk62s0MHX0plbEcrU2SANgygzxKncSdWDMP
-	 MAqbojfNBESztSeXqm1/rv146mpw5x/gxzocDsSs7yNeWoLU55ib4LdF8PBq6FOtkXUWe
-	 Vx/cLBBjyneMYaHgJ7jc3MFFDDTZ0pmzgGLk8wf0/IX8W5KyOpigynx+6c0wpoe6P47jA
-	 tYrzh3FPXmc5taORD1E51uvKZSqsGXOhG7cxzTgALTwFq5rWFtbf2IFOjBUEP4O8j5Q==
+	h=DMARC-Filter:DKIM-Signature:X-Alimail-AntiSpam:Received:From:To:Cc:
+	 Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=wiInuE5k+M8dUMa7wdCQlze6b5fhv3jvit4mIWApzmQ=;
+	b=IQVA4u+tuKwsa8vffqsZ4QsbwTDYVkAbUV3cZxAWt9bJ/H+3998ex9cILnAKW55voJAq
+	 Gw/UE0ww8Tm/6TpRoSWKGgWF7YuPkxW+C/EFwXQ76NmJ55sgeWU+E4zRT72/eeunHs8cI
+	 OuwzxUtDsTYOwdJCoo6JDYM3gvg+PPvgaY+CO2vzictNVkHDebLQ2tbolbTqpX6PlmI0Q
+	 WRm5nbBVRqku25Dx6mMVInvDoO5yJHo5ahySCd90oo1rCl+UAl2AJvHvHoJgCXvtdgMy0
+	 mzGYEQXoFvN1/ejxIl9Jk7waiQd2gaMtug8tmO4WX18aFDhaH/aolHThT3FfdGamVXQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=baylibre.com;
-	spf=pass smtp.mailfrom=baylibre.com;
-	dkim=pass header.d=baylibre.com header.i=@baylibre.com header.a=rsa-sha256 header.s=google header.b=TORIaju5;
-	arc=none smtp.remote-ip=209.85.128.47
-Received: from mail-wm1-f47.google.com (mail-wm1-f47.google.com [209.85.128.47])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	dmarc=none header.from=xiaopeng.com;
+	spf=pass smtp.mailfrom=xiaopeng.com;
+	dkim=pass header.d=xiaopeng.com header.i=@xiaopeng.com header.a=rsa-sha256 header.s=default header.b=TEiF7mH5;
+	arc=none smtp.remote-ip=115.124.28.99
+Received: from out28-99.mail.aliyun.com (out28-99.mail.aliyun.com [115.124.28.99])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A1C32606A32F
-	for <linux-kernel@vger.kernel.org>; Mon, 14 Dec 2026 08:23:23 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A1C32606A32F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=baylibre.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=baylibre.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B3602606A31D;
+	Mon, 14 Dec 2026 08:23:22 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B3602606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=xiaopeng.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=xiaopeng.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=baylibre.com header.i=@baylibre.com header.a=rsa-sha256 header.s=google header.b=TORIaju5
-Received: by mail-wm1-f47.google.com with SMTP id 5b1f17b1804b1-4bd882d75dcso499245e9.0
-        for <linux-kernel@vger.kernel.org>; Mon, 14 Dec 2026 00:23:23 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=baylibre.com; s=google; t=1797236602; x=1797841402; darn=vger.kernel.org;
-        h=in-reply-to:content-disposition:content-type:mime-version
-         :references:message-id:subject:cc:to:from:date:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=YdKo8wdybWtEPHEX8dgx6FPj33la61e4GbwJgOl9Ob0=;
-        b=TORIaju5fHwhZQ8h1Bga86rKNYWFUY1vv15poO6q+0qtomCnR3QV9vr1BvAizjmVv6
-         4zJJ3DAnBGHhmnXC7pziIb+5mzD1bmIekXstkBtmiMiF0FUveKoSnKbSxNNZSWAXn5AL
-         v9dtb/FJKv9u6Ss8MR1aOGK18K+CPxgQMmCN47SmIcNCh16xFbLkPMMqWBqkAQLGVpEo
-         GKYmvTkBt5hDJVmUhId99zigFC5OlOpp2ScqMPFu2D9qjvRw7Ip9Yr3K114peNYGFaYO
-         itiHwlpkUhBA19V9pBlp9r7nFFpowoP6ttCWHEaq8kerD5NKQUfxxwNH+nheFyAzSS3M
-         /zyQ==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797236602; x=1797841402;
-        h=in-reply-to:content-disposition:content-type:mime-version
-         :references:message-id:subject:cc:to:from:date:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=YdKo8wdybWtEPHEX8dgx6FPj33la61e4GbwJgOl9Ob0=;
-        b=i3ffAQ/BGFcNuUuwTL+wOWLAqX8ub8h3bQEgn48vuvmTvEDXFWogTgz2Zs0Q8pSWIv
-         MQuqXYyL6Abb+OHRBK/TP1JuoEQxEytOrS3PTp8ST0jeth+rhYL/gY+gjcf0b3Hud8KW
-         j86iI3VsamylSwVmYjktLOzkLQdrUDJQ3eBodJ8tLBZiZJqFevGyWNB1WzqAFCE1Zc+I
-         vkVKlZGb3wwDQ8UFpD5mfTp7+OWyInz0psduyP1XpsnFnRfnV2GpU1zxxaR3lOj47Qos
-         fOX4LPps7wvi0BsXt8oaB+RnLwhfTpj+plpeF0mYt2ZBw646N5cMJcUC0r1VTKGUX4IP
-         ncMA==
-X-Forwarded-Encrypted: i=1; AL+hErEy/efv7mnubtnPnSrmCg04GAIn9eZfwhR+mdr+GHLYouGHFC0AidtRvOAid9NEWnTyk+G5FsshVWruHE8=@vger.kernel.org
-X-Gm-Message-State: APuU4Z/tYiT02ClT684sRPV0IVG+aEzZ7k85iRrZw7MiYIeUXa+IWdQh
-	P5rpIw/3a2P3LM7Jd0Vq1cuQC4LmlzMLzSlrqWdqPRojaxMEAdP1x6x/8eTFLEDSnUE=
-X-Gm-Gg: AZFdTZcAVh4DFDaEDNf0uLCVLsPhuqo3nHxGVL0QsrrGZ22oY8RGLL1ay3N5d98GgOp
-	XFICOsBZD0SINXDWTe0qvlFzJdcYX0CgSzRSGyjk4lezwFUvN0jTLIKHJ+dQj8mQ248sXoZ8C6Y
-	rmG/oM0Oyydr+09yN0995tPF90I2LdjYFDtfJ5/tFfni8r9DcEO3bo5QOMt1VvSXrV22li+pKPd
-	WFoP+KO5wm98rr9jZ7bauvTQDdYgQQT/l53XR5Ph38qYcYWYNnBhfB/fQmTDKG79hXOZysJvoIm
-	uChikk3kD9QoOJ245+2rpKv6Scorf9uMZIkd97rhFQKbdWLmHX6Jf0Ty0+Hi3oqedKk4XcfYRgM
-	oXsB5pr/OqhtdTemMoQZSZWJJ5M1Q+V5By4TF4XE7yNiLUDpwGHhDGv1tsitdnz3xarzp4VXVqJ
-	LFp3xlLXJDDYlVNKUehtqNuFUhxeqouxk2KHBlYJ9yy6kitdyk6pmuJlGbSbNnAd7WGk+Twd5eY
-	xeQcwPL6X2ShfUTaPxtMdKnNywsTng6Wr7mmvP5ZG+Ri1CKUqL3y3pcH8mGKfoCTIKNp8cl6thd
-	m/WCP0WV3Fcj5EDKRxwM0d+4zlJ6wKD3WUHOlvEDYrKAidnms7etrp86Aaf5ydBlp/gLPqDUjaV
-	3zKr8s55DI7lS8qDfFcqQZC662DKHva343SvP6PkUpUqIL6D4mOeDp5myQ2M=
-X-Received: by 2002:a05:600d:8650:20b0:4bb:ab2c:67f7 with SMTP id 5b1f17b1804b1-4bc31c2569amr90567455e9.8.1797236601990;
-        Mon, 14 Dec 2026 00:23:21 -0800 (PST)
-Received: from localhost (p200300f65f125a0831d83aaa8f12df2e.dip0.t-ipconnect.de. [2003:f6:5f12:5a08:31d8:3aaa:8f12:df2e])
-        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bd83e8c221sm45050085e9.11.2026.12.14.00.23.21
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Mon, 14 Dec 2026 00:23:21 -0800 (PST)
-Date: Mon, 14 Dec 2026 09:23:19 +0100
-From: Uwe =?utf-8?Q?Kleine-K=C3=B6nig?= <u.kleine-koenig@baylibre.com>
-To: Angelo Compagnucci <angelo.compagnucci@gmail.com>
-Cc: Mark Brown <broonie@kernel.org>, Rob Herring <robh@kernel.org>, 
-	Krzysztof Kozlowski <krzk+dt@kernel.org>, Conor Dooley <conor+dt@kernel.org>, 
-	Daniel Palmer <daniel@thingy.jp>, Romain Perier <romain.perier@gmail.com>, 
-	linux-spi@vger.kernel.org, devicetree@vger.kernel.org, linux-arm-kernel@lists.infradead.org, 
-	linux-kernel@vger.kernel.org
-Subject: Re: [PATCH 2/2] spi: Add MStar/SigmaStar SPI flash controller driver
-Message-ID: <ax-nRwr9AtbbxmXT@monoceros>
-References: <20261211204902.2497797-1-angelo.compagnucci@gmail.com>
- <20261211204902.2497797-3-angelo.compagnucci@gmail.com>
+	dkim=pass (1024-bit key) header.d=xiaopeng.com header.i=@xiaopeng.com header.a=rsa-sha256 header.s=default header.b=TEiF7mH5
+DKIM-Signature:v=1; a=rsa-sha256; c=relaxed/relaxed;
+	d=xiaopeng.com; s=default;
+	t=1797236594; h=From:To:Subject:Date:Message-ID:MIME-Version;
+	bh=wiInuE5k+M8dUMa7wdCQlze6b5fhv3jvit4mIWApzmQ=;
+	b=TEiF7mH51zuFcwnMXQmywmXLkTlirjCc2PvTp7sbYk9fWdlHkmiA4+/aY0lBVn8CpMmWjp58GYFsdr77ewtAqj+Kzyk5abfY+XOXMmQz2ZlfIr6wrM+DzuqEhWxSBBDQjN5mfjL3OKOy2hBIxlRHKPC/Tu9a4pPR4jhJ87W5RCU=
+X-Alimail-AntiSpam:AC=CONTINUE;BC=0.07719088|-1;CH=green;DM=|CONTINUE|false|;DS=CONTINUE|ham_alarm|0.0061563-0.00101026-0.992833;FP=4573061992634992290|0|0|0|0|-1|-1|-1;HT=maildocker-contentspam033071069091;MF=guozh23@xiaopeng.com;NM=1;PH=DS;RN=6;RT=6;SR=0;TI=SMTPD_---.kNLEjkd_1797236593;
+Received: from localhost(mailfrom:guozh23@xiaopeng.com fp:SMTPD_---.kNLEjkd_1797236593 cluster:ay29)
+          by smtp.aliyun-inc.com;
+          Mon, 14 Dec 2026 16:23:14 +0800
+From: Guo Zihao <guozh23@xiaopeng.com>
+To: Linus Walleij <linusw@kernel.org>,
+	Bartosz Golaszewski <brgl@kernel.org>
+Cc: Andreas Larsson <andreas@gaisler.com>,
+	linux-gpio@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	stable@vger.kernel.org
+Subject: [PATCH 2/2] gpio: grgpio: reject irqmap values outside the uirqs array
+Date: Mon, 14 Dec 2026 16:23:12 +0800
+Message-ID: <20261214082312.3537528-2-guozh23@xiaopeng.com>
+X-Mailer: git-send-email 2.50.1
+In-Reply-To: <20261214082312.3537528-1-guozh23@xiaopeng.com>
+References: <20261214082312.3537528-1-guozh23@xiaopeng.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -101,44 +64,85 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: multipart/signed; micalg=pgp-sha512;
-	protocol="application/pgp-signature"; boundary="wd5dpfhk65r4ak5g"
-Content-Disposition: inline
-In-Reply-To: <20261211204902.2497797-3-angelo.compagnucci@gmail.com>
+Content-Transfer-Encoding: 8bit
 
+grgpio_probe() takes the index of the underlying irq that serves a line
+from the irqmap property and stores it in lirq->index, which is used to
+index priv->uirqs[].  The previous patch made sure that the property is
+long enough to be read; this one bounds the values themselves.
 
---wd5dpfhk65r4ak5g
-Content-Type: text/plain; protected-headers=v1; charset=us-ascii
-Content-Disposition: inline
-Subject: Re: [PATCH 2/2] spi: Add MStar/SigmaStar SPI flash controller driver
-MIME-Version: 1.0
+	for (i = 0; i < gc->ngpio; i++) {
+		lirq = &priv->lirqs[i];
+		lirq->index = irqmap[i];
 
-Hello again,
+		if (lirq->index < 0)
+			continue;
 
-On Fri, Dec 11, 2026 at 09:49:02PM +0100, Angelo Compagnucci wrote:
-> +#include <linux/mod_devicetable.h>
-> +#include <linux/module.h>
-> +#include <linux/platform_device.h>
+		ret = platform_get_irq(ofdev, lirq->index);
+		if (ret <= 0)
+			continue;
 
-Please drop <linux/mod_devicetable.h>. You shouldn't need it in the
-presence of <linux/platform_device.h> (for a platform driver).
+		priv->uirqs[lirq->index].uirq = ret;
+		atomic_set(&priv->uirqs[lirq->index].refcnt, 0);
+	}
 
-Best regards
-Uwe
+uirqs[] holds GRGPIO_MAX_NGPIO (32) entries and the property value is
+not bounded.  A value between 32 and 127 passes the "no irq" test and
+both assignments write past the end of the array.  grgpio_irq_map(),
+which a consumer reaches through gpiod_to_irq(), takes the address of
+priv->uirqs[index] as well, so such a value hands it a pointer outside
+the array.
 
---wd5dpfhk65r4ak5g
-Content-Type: application/pgp-signature; name="signature.asc"
+A value of 0x100 fails in a different way: lirq->index is an s8, so the
+store truncates it to 0 and the line silently moves to the first
+underlying irq.
 
------BEGIN PGP SIGNATURE-----
+Ignore the values that do not name one of the underlying irqs, and leave
+those lines without an irq.
 
-iQEzBAABCgAdFiEEP4GsaTp6HlmJrf7Tj4D7WH0S/k4FAmsfp3QACgkQj4D7WH0S
-/k7fegf+Jmw349YATMkwJy+CSTjYO4wUmW+KSgb19XhL+ITxLb/roBzwCAcsvq4C
-VaDgYFuUDwCllL/6so/gqTLLdVUU/b88WIZQJrMUQP24EWyCa+PJlVqXzpRVBFbe
-bqFfTXQNC7Qiqj563n6FWmCUAnpM8PpZhFxv8W+f2W/xhhIqqaKeLWIzejDeemjc
-/Ar8LhFutRloF+lyPfcNfVzvMM6RejHZq4ACMnnRpvR5jmICmJh432sTELjm35kf
-nUb/9RKnlXqQv4vSSfKfIxCjqKiJ4joqkhAsnO0EDDBWR+Zl4wiUGW7mIPOrTs2s
-ezwm4B0aW2IC5KqODK4X1hKgUrsm0A==
-=svBL
------END PGP SIGNATURE-----
+A userspace copy of the probe, given irqmap = <100> for a chip with 32
+lines and a platform with interrupt entries to match, is reported by
+AddressSanitizer:
 
---wd5dpfhk65r4ak5g--
+  ERROR: AddressSanitizer: heap-buffer-overflow
+  WRITE of size 1
+
+uirqs[100] sits 800 bytes into the 256-byte array, and the same input
+makes no access outside it once the values are checked.
+
+Fixes: 08ffb2229faf ("gpio: grgpio: Add irq support")
+Cc: stable@vger.kernel.org
+Reviewed-by: Lin Qiaojie <linqj@xiaopeng.com>
+Signed-off-by: Guo Zihao <guozh23@xiaopeng.com>
+---
+ drivers/gpio/gpio-grgpio.c | 10 +++++++---
+ 1 file changed, 7 insertions(+), 3 deletions(-)
+
+diff --git a/drivers/gpio/gpio-grgpio.c b/drivers/gpio/gpio-grgpio.c
+index 82d9c70fd563..b9d308ccd83d 100644
+--- a/drivers/gpio/gpio-grgpio.c
++++ b/drivers/gpio/gpio-grgpio.c
+@@ -408,13 +408,17 @@ static int grgpio_probe(struct platform_device *ofdev)
+ 
+ 		for (i = 0; i < gc->ngpio; i++) {
+ 			struct grgpio_lirq *lirq;
++			int index;
+ 			int ret;
+ 
+ 			lirq = &priv->lirqs[i];
+-			lirq->index = irqmap[i];
+-
+-			if (lirq->index < 0)
++			index = irqmap[i];
++			if (index < 0 || index >= GRGPIO_MAX_NGPIO) {
++				lirq->index = -1;
+ 				continue;
++			}
++
++			lirq->index = index;
+ 
+ 			ret = platform_get_irq(ofdev, lirq->index);
+ 			if (ret <= 0) {
+-- 
+2.50.1
+
