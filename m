@@ -1,92 +1,79 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=52.103.66.27
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797241888;
-	b=QQzKX+JAGdlOJbbj/TC4OHJ4Ms+vuPCOYkyoaOtUHSOUmpMrPjajXqBCRq2od2kFyIYP
-	 xUDbm5ijLzjdXtX/QfmRv0QBfJmktNmfmjBkZVBWDXXM1zpvpS8rfn3JAjSptQQP13uBg
-	 nDvaFMDjmpvMSz6E6qFsm0Z5Lv9kJwQM8mTPduOsgRy+Fd1k3XZbzEmeOeW/gJgkXUn1/
-	 S6OwdujZXfC06xVUKVQweOeETpi+G1UCHEyC6JYlaS/87Bog6ftgP07ZATJG8lvVt45tm
-	 R27F1Ohwy8Ra0Uwo3yhdoXPS4KGkEGnpWmoH3bcwDE7O7je7MqdegpWx57mr2M5AL6A==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797241888;
-	h=DMARC-Filter:DKIM-Signature:Received:Received:From:Subject:
-	 Message-ID:To:Cc:In-Reply-To:References:Date:Content-Type:
-	 Content-Transfer-Encoding:X-ClientProxiedBy:
-	 X-Microsoft-Original-Message-ID:MIME-Version:
-	 X-MS-Exchange-MessageSentRepresentingType:X-MS-PublicTrafficType:
-	 X-MS-TrafficTypeDiagnostic:X-MS-Office365-Filtering-Correlation-Id:
-	 X-Microsoft-Antispam:X-Microsoft-Antispam-Message-Info:
-	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
-	 X-MS-Exchange-AntiSpam-MessageData-0:X-OriginatorOrg:
-	 X-MS-Exchange-CrossTenant-Network-Message-Id:
-	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
-	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
-	 X-MS-Exchange-CrossTenant-FromEntityHeader:
-	 X-MS-Exchange-CrossTenant-Id:
-	 X-MS-Exchange-CrossTenant-RMS-PersistedConsumerOrg:
-	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
-	bh=mnXNWR/08qtWB0eQIUaWH9GHVOQgCFX2uEwoovFZqfo=;
-	b=jLPj3kGRovKjFgdNRo/kQ++qBJufPkRM2nUlpce7HriQ1mA10+nzJMwDmJ3xWTyYOqFq
-	 e0pL+gtxKncfwZ/Riwsy1eZb4i77Ghc+c2eMIhuOzEjL4ZOVfJyGm0K2cxM5wqjE5I4wE
-	 jI6zTDeLFDJuCmIG85whN5yVA2Q0XZtDz10bgGCOTH/SowtBOgYuJ8OvSp1tXap7GDO5x
-	 ao/UGbNTx3PR6qkT1JYqNp2elO/fKDfI0TsKIaDgG5738yoXkg6eZFr9hXulpLJOPtcRt
-	 A9FQHQFtHaiNsB47QFFmnomamMJT+0f4yZb55w6MmrEhN8fZUbWY+zn9e0Iw/VU9uLA==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=hotmail.com;
-	spf=pass smtp.mailfrom=hotmail.com;
-	dkim=pass header.d=hotmail.com header.i=@hotmail.com header.a=rsa-sha256 header.s=selector1 header.b=l3dbeLV6;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=52.103.66.27
-Received: from OS0P286CU010.outbound.protection.outlook.com (mail-japanwestazolkn19011027.outbound.protection.outlook.com [52.103.66.27])
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=103.168.172.143
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1797242014;
+	b=ZEItFoACm0VG+PfEnKiW5w1OByHyOLcv1cVZw9kQgVOmZOt2uPOr3i3vDV+bkBuqSZJ2
+	 N++z0o5a3NwaAWnUzbvyUNige8AyDQtP7hmvjkgEpD+tnWYBtZKwUNVpceNmdsq1RAs0C
+	 it1rAJaJYf0aQDigjnAZ2kyhP2LTik0Ge1BBzbNynuXr7ZqBKUVTx0YYNzIY7YdRyTI2g
+	 r3XpXwzvez/1UHNGGTMi3fWUoe68rTASzqF16OOV/KxgLQ9kLSey2BzuZww07bgOhd5QO
+	 JiqPxe6V7Kr7gpmMYYQ8oDuwi11S2icnWFnaO3DgwbkeTOrn1CgArgzPakM2jTRaSYA==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797242014;
+	h=DMARC-Filter:Received:Received:DKIM-Signature:X-ME-Sender:
+	 X-ME-Proxy-Cause:X-ME-Proxy:Feedback-ID:Received:X-Mailer:
+	 MIME-Version:X-ThreadId:Date:From:To:Cc:Message-Id:In-Reply-To:
+	 References:Subject:Content-Type:Content-Transfer-Encoding;
+	bh=xtkmffydtUP7NgGMcrpQyFB3oMZSeYvsLpZ3Ea8v+JE=;
+	b=ZiZDe9tSoOrEwoDL8pw+pqQ25EsC3rEwtAzTMn4TbRMWIaP+LSw0tv5GJpcK8+IV3ZKl
+	 D2MMw7MnJSzNGyddGoChvv7fU+xo9YNVkTikRRUHLAMS0B42Aut9vHkDSIrdgFa3HQu3F
+	 IoNcjBL9O750kLFg6V3kt3FVOwyTPmbci042KmjBmVrz7fbXNdgfmi9a0E0ZdpZAQvSy5
+	 Aed7xyjs5PPkJpPDYxnBhCi1sdAErN/touWhqFUUoZxYow7KifI7ePO7OUNTEaK8rQEvF
+	 ZPRM8nswVIvav4aSA9Yuu/9SG45zKmYA8ny58aEJQldXDUqZyrTsUGcvCAgF62eKM4Q==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=fail header.from=linux-m68k.org;
+	spf=none smtp.mailfrom=linux-m68k.org;
+	dkim=pass header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=EdvPHQfA;
+	arc=none smtp.remote-ip=103.168.172.143
+Received: from flow-a8-smtp.messagingengine.com (flow-a8-smtp.messagingengine.com [103.168.172.143])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7D851606A31D;
-	Mon, 14 Dec 2026 09:51:27 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7D851606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=hotmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=hotmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B8C52606A327
+	for <linux-kernel@vger.kernel.org>; Mon, 14 Dec 2026 09:53:33 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B8C52606A327
+Authentication-Results: smtp.subspace.kernel.org; dmarc=fail (p=none dis=none) header.from=linux-m68k.org
+Authentication-Results: smtp.subspace.kernel.org; spf=none smtp.mailfrom=linux-m68k.org
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=hotmail.com header.i=@hotmail.com header.a=rsa-sha256 header.s=selector1 header.b=l3dbeLV6
-ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=YQZUXu6Men5pGdqLgq1b01voQYmszOpwhEHMMmYnp/eJFvg9TcnrtsZPfFH8wOszhI8YHMNfGG8oYWCVSUE2p2Z5ATl04WVAafOJuuvfZ95y82ilzTjFIC8r/mQk/3jCaSoodyliylkwmxfQwtw0VKTzgN53OQl1tm4ppUFxUYDfIpD58xocxJ7TMzRXb5fNZKQXz/fj4BRYhgJAy4QzXAxsREDSFixBAxXmHBn51GnRCx/sAwVRAfr7muu8gMLnEY/1UIbWxjtOCLRJcRoEBhbyEpI8sCpCSvgPm542sGLRh9oYF4ADdCCqaQQgSwfVL+jve1/Nk77Fd9Xb/u3pQg==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
- s=arcselector10001;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=mnXNWR/08qtWB0eQIUaWH9GHVOQgCFX2uEwoovFZqfo=;
- b=R3n4+bGhD3B6bYnoMDvGojEBDD+bn3KQzUvE0Qd3IN3DSqQ1FDr/JDvyjNmdYwOBPim9Z00IVlrE7vr3rDlSa9vwS5wsKIoVjZE6NNg5VnZK+Z2DZuP5kX7ijBrID26Z+fzfQpDT2ny6aA+w5DoOv7HIwN+DO56qkhtF6Ar7FY4mSDp9O3grPW94ZuaLYA8ItXOGCFLCIqbGv2WlFGSro7iB9GCjur4rcLuHHR2thzIYp7SiHssMOluXbbjb2GaMhWMFzfyLsoGc2L1wTx4hIuKfuXtl79Z8Kwuv2Vp5QUGdnF3Lb+M/duwSLhYXYl6M+HG9IPjEZeBV1DHZOx6ZmQ==
-ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=none; dmarc=none;
- dkim=none; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=hotmail.com;
- s=selector1;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=mnXNWR/08qtWB0eQIUaWH9GHVOQgCFX2uEwoovFZqfo=;
- b=l3dbeLV6ed6NTXYaYpOzf0BobQSG3Y6tT2/7oeqjMz3eQBYDJtHwdaZrtKNKHSV5WEhV03QPopNS6eEechkfhLOTv7nKJvdurVyyZGt1RrqKQCmBrCtP9vb3fihXTxNIfsse9G0mZcpgPKW51GHxnRLs+tyUIzjvRFPZeeKMV0I/eiIDEIJo73APU04lNrYVaxp+NQfiTN4YAmm+vvhWHPDNr42jSHKeicbJfz9tadu8Hdzqyb4PJyQDJWAw48dVlvDe+aJghiwaCaTRO2xib7RozSzaPqScWm/OalXn8Ci/9tEUY4+ZJT3cgT2I5B2U8Px64u5LWXJwlXQWmyqqzA==
-Received: from OS3PR01MB10251.jpnprd01.prod.outlook.com (2603:1096:604:1e1::9)
- by TY4PR01MB17125.jpnprd01.prod.outlook.com (2603:1096:405:368::15) with
- Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.688.15; Mon, 14 Dec
- 2026 09:51:23 +0000
-Received: from OS3PR01MB10251.jpnprd01.prod.outlook.com
- ([fe80::7edc:2a40:7b8f:56f9]) by OS3PR01MB10251.jpnprd01.prod.outlook.com
- ([fe80::7edc:2a40:7b8f:56f9%3]) with mapi id 15.21.0709.005; Mon, 14 Dec 2026
- 09:51:23 +0000
-From: "Jiaming Fan" <fan.jiaming@hotmail.com>
-Subject: Re: [PATCH] gpio: virtio: use the virtqueue passed to the event callback
-Message-ID:
- <OS3PR01MB10251B2CB4EC9FE72F8BA62F7E7502@OS3PR01MB10251.jpnprd01.prod.outlook.com>
-To: <oss.patchbox@gmail.com>
-Cc: <info@metux.net>, <vireshk@kernel.org>, 
-	<linusw@kernel.org>, <brgl@kernel.org>, 
-	<linux-gpio@vger.kernel.org>, <virtualization@lists.linux.dev>, 
-	<linux-kernel@vger.kernel.org>, <viresh.kumar@linaro.org>
-In-Reply-To: <20261213063656.1523948-2-oss.patchbox@gmail.com>
-References: <20261213063656.1523948-2-oss.patchbox@gmail.com>
-Date: Mon, 14 Dec 2026 09:51:17 +0000
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: quoted-printable
-X-ClientProxiedBy: TP0P295CA0003.TWNP295.PROD.OUTLOOK.COM (2603:1096:910:2::9)
- To OS3PR01MB10251.jpnprd01.prod.outlook.com (2603:1096:604:1e1::9)
-X-Microsoft-Original-Message-ID:
- <0519f31e-5441-49bf-a6e3-b4a7aef56133@milk.local>
+	dkim=pass (2048-bit key, unprotected) header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=EdvPHQfA
+Received: from ams-compute-02.internal (ams-compute-02.internal [10.64.2.62])
+	by mailflow.phl.internal (Postfix) with ESMTP id 6E98513801B0;
+	Mon, 14 Dec 2026 04:53:32 -0500 (EST)
+Received: from ams-imap-13 ([10.64.2.33])
+  by ams-compute-02.internal (MEProxy); Mon, 14 Dec 2026 04:53:32 -0500
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=
+	messagingengine.com; h=cc:cc:content-transfer-encoding
+	:content-type:content-type:date:date:feedback-id:feedback-id
+	:from:from:in-reply-to:in-reply-to:message-id:mime-version
+	:references:reply-to:subject:subject:to:to:x-me-proxy
+	:x-me-sender:x-me-sender:x-sasl-enc; s=fm1; t=1797242012; x=
+	1797245612; bh=xtkmffydtUP7NgGMcrpQyFB3oMZSeYvsLpZ3Ea8v+JE=; b=E
+	dvPHQfA2iBV3/exVHh2f+gbn9a37M5+JYvGHKkBBAXr/WNyLCrQZxDdSLnvoHywZ
+	g4bXDrj9h1Gz9KWhXbME4HTnD4KiPzrofqxGXrC0ySi8eMgz4FOO1nucupsQczR9
+	m0Ht8BlJn1/8XggNvVw+6PvADtmNnnK71eIxNFDEhXS0sHwT2rM6EWwRAUADZsTz
+	i4ZzXUSCHEoyEPq4WmdKWy/GD4WHPeR64z/+z5idwY20wwrBfjqRZEB8UIBYCT0T
+	Zt0kAAQ9RxW5CcwlHLpcB9CRH9xfjLrhTR5dkFHKTB9ozMMPiOFsltaeIWZ5axvp
+	5QIIA8e+TBM/YdUl/+WYw==
+X-ME-Sender: <xms:mbwfa5UE4oJT9Gk8INqSBLYm1nr3ydjT9OKGPl2jJGGfZk6FqH6bxQ>
+    <xme:mbwfa0alRBXjqhN5dtZe7p07RGsC4JKAe3aJBIA9s7VP7d_zRMfjZ0lpEIiDye1ZU
+    vXxHBpdBkDy6iNkBi76ngGmo4d8h56B4D6GoENUjBPcHcPTMTDUdpad>
+X-ME-Proxy-Cause: dmFkZTEUQpAvMT5cqvnpn5K9EqDr60DZK3CgSux6kYB2ghYa1SkttlfOnGhhaIg6r8i0OG
+    q4x/EOMVdoovnCA9qaRLrdGNyVzdLVl8l8A5xQxkgo1U/Gt88vrRVtdExwOO+9g5ybfloy
+    8bWpQ0tcNEzMDTCae9U7KAM3X7J4x74pxPWHOxL2J6dAr89e4U1Asyl3o8YvJDqEggmq3S
+    9wtTX2H1a+6I0+P18tFHB8mMLBMWsbe9MhaIVfp3MvDPIQejhwx9LLxF0eu/lVnS8XYdnh
+    FU3QImJwSqeoI6O1LAyN4kyJCPZUJVtrjxDS+nJcDhSPoHK2efJDGb1JiA8CiIVkDx0zio
+    LaL2XC11B8TreTmn1/GPh25xEl2L/cow08MgfRmzSKMsqaC965wbhj+835H5wlFeqdDek5
+    z81NRqGZzJeu05uLp9/fvtaW2yz/xVjeAVlj3tvb2cX2YznsT+npFZEfEfq+IFh0ZRxf3/
+    BrOSIntKEngnmD26KPcOO+3IK4vAh6TOiUY0lClWrDlokIlRiVyHK+YICrekaPDizblPrG
+    eC6RkuJ2WjBPPqyod7p18TvIQXpDIJ3nfwkkXCSmiu5Q3FAOhh5GPneXr7/NvGxyJRx2VO
+    OqOqfsnBwiT2AzWZt6rigP2CugynL6CdRdfgEq2BEgLQael41Lj6s8oer9RQ
+X-ME-Proxy: <xmx:mrwfa9hQiRqapbSJ6dI5MIH-ze8hOMlstnfgrxHTSqPvCathfKAnig>
+    <xmx:mrwfa6_VNYZ_SJYRBYuNbvIvwferlAsvWEsfHoamYWSaFWQH0R79dQ>
+    <xmx:mrwfa4p9dJgNPwrrFbe2pkvlQ50Rrw0u0y83fmxbww_1xq9-jdmPhQ>
+    <xmx:mrwfayWxDPHxNb_1vW5_N3mPU2UL-E4jw51xhbxEugNz9vCpgswZYg>
+    <xmx:m7wfa0OvPx11KOeVSyYPzIQgQ5ZbMks9CeI8qMYOhnjmV0aMz7INOUJ_>
+Feedback-ID: i59e84a84:Fastmail
+Received: by mailuser.ams.internal (Postfix, from userid 501)
+	id 6926CF8009E; Mon, 14 Dec 2026 04:53:29 -0500 (EST)
+X-Mailer: MessagingEngine.com Webmail Interface
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -96,132 +83,56 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-X-MS-Exchange-MessageSentRepresentingType: 1
-X-MS-PublicTrafficType: Email
-X-MS-TrafficTypeDiagnostic: OS3PR01MB10251:EE_|TY4PR01MB17125:EE_
-X-MS-Office365-Filtering-Correlation-Id: 8acada5c-727d-4835-8553-08df59c7cf34
-X-Microsoft-Antispam:
-	BCL:0;ARA:14566002|41001999006|24021099003|6090799003|23021999003|55001999006|15080799012|5072599009|24121999003|25031999004|22091999003|25010399006|8022599003|8060799015|19110799012|3412199025|440099028|19061999003|3071699003;
-X-Microsoft-Antispam-Message-Info:
-	=?utf-8?B?RlpaR3BMSFFUZFduM0lmMVZEdmxiNEd3czI0ZGwzdEw2MW5KZ3pJQkFkaU9Y?=
- =?utf-8?B?MG82dys2WHZwRHVlWXBKUXZTTjV0ZTJ3NG8zaHh2SmthNE9GMTc2ZVE3NlFo?=
- =?utf-8?B?OS9IWXVjcXh2aDVMOG53VUZabWlSVjl3VEdGZFJLbDFmT1dxM0xwZDdDWVhu?=
- =?utf-8?B?ellNeS9BVGJqUWFmV3pKOFlSd09Oemo3Um5oNGsxMjZ5aEhwYmxkY1lpYnBI?=
- =?utf-8?B?UThOL3YzaW8xZEJHMU10V05uQXpGYS9hcUVMVHRIaGN2bVpwRjk0MUx4OEp6?=
- =?utf-8?B?d3NYVlBLS2Vvd1RxVGNLZnFpYmQxZDRsbFUwNWJRRExTZHZsdmtGRGdzcURo?=
- =?utf-8?B?d052ektQV1FQZTVENjZVU0hSUDREejlDdWJJakhlOXZqUmE3SGx1K0ZFUkNF?=
- =?utf-8?B?Nkw3NDN0N0ljSExmbllKVVlYNThZZkJydEF0cnNzdncxSUtoSm0yakFVTE8y?=
- =?utf-8?B?T2RPZTdjZVgzZmNXWHdQaEkvM01wSUpMdWZNd2FUN2xlL1oreEdGRW9va0dz?=
- =?utf-8?B?alNWdlh5b1I1SE9nZ3BUTTlkN0lEajJEcFRVc1BEVWtqL0FnckN5emM3MjBj?=
- =?utf-8?B?djhjZS9RV05FNkZHbHNWd0lqWEIzc3lMalI5U2ZzODJaZndRRE9QaUVOVmlt?=
- =?utf-8?B?eit4a3lGZGw4WVRodU4xVUYycU15TzZSWnVsRkhnSHpubzgwcWs1dmlzUkZr?=
- =?utf-8?B?TmJ0NXZ5Ull6R21DT0lNa0xqa2d6SW90QkNYTytRNld4RGJJSzBuMGRaNWtC?=
- =?utf-8?B?OER2RmVOaW0yZlZPb08yci9HbWkwWjJ3bkhIaHRGVUwyZkVXVWhtOWRtU1h5?=
- =?utf-8?B?NkRYblpkSUVrSGV2bFZielFFaVh1M21Na2YyMnJuaUpYS1NhT0lBUjZuUWVr?=
- =?utf-8?B?SlFmaEIrbWpZSnVYRE5ONjVEYnNXZ0xqL1Ayb0s1d1FOLzdxcDhmc0VxQkFB?=
- =?utf-8?B?S3BMcTdWaEE1aHdsVUQ4WUxRREsyRW5qOUFIRFJ1Z0ZpamFrdlBOTWJCZVhT?=
- =?utf-8?B?ZjMwb3o4cHF4ZWRIRjNLUlA2T3MzWlhXeHRVNmFGWnNHZVdkOTEyZnlTTUMz?=
- =?utf-8?B?VDh3OGMxREhIU2lXRS9LRG82eE9Cd3VGa2hBSUNLajRPdnZHbXBvTlkzUnlk?=
- =?utf-8?B?cmpiMEFkRFk0UlRrSmN4NlBOajByQzRnWmpYRTJFQnFJdkZ4eFQwUUNOVWhw?=
- =?utf-8?B?TTB1eVBKcGlWVGNuRmhRZHIwRDVady9iRW40cEVnU2ROdkwwK3d6WFRPTG1X?=
- =?utf-8?B?ekgzM0F0VU52UjRwd3VsQWdibW02RjZta3ZGZ25aZzJjYnBYR0duaUYvemFl?=
- =?utf-8?B?bUg1MVpEck82R29Sd0F0OEpiVUJQRzlTZ3RCemw1Tnl3L2tReTV1QnQ3ZmVh?=
- =?utf-8?B?QW41SnNrUGRvVSs1UjdkaDNHNDd4WEVyMzc5ZVlWYUpyanJ6SWVsOU9YMHpj?=
- =?utf-8?B?am9qZThGTTNjUHBGc3ZyNzZiYm5iLytYR0VWbjVqY3p4Uy9GUUdTOHFPaHow?=
- =?utf-8?B?Ky9aekVKbTVZTml1Y3N6N0Fja21WUUVTNG1ReEJGZlNxd3FOQWE0WmxMV1ZS?=
- =?utf-8?B?cWliUT09?=
-X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
-X-MS-Exchange-AntiSpam-MessageData-0:
-	=?utf-8?B?N0RKUElLdmY5d3FBNGlnalJwOVdXUTdKUGhhdzFFaXVCSXFaOU9seEVBVXU2?=
- =?utf-8?B?djB5azRydDc0QWprdnUyTDB2d0FxZzEzZkVzNmFocnJ1YjBHVTBSdDA5aGtI?=
- =?utf-8?B?eitDc1hFUDkvU3JuaWZLTG90YnNsRi8xbjBIU1BOd1N6UDNEWTZVNnd6dHBV?=
- =?utf-8?B?WEcxZmRpMmp2bE03L3k1VjFqT2o0b1V5UmlJTkNNeGY0TG81UHNWbjZvWWJy?=
- =?utf-8?B?OEdqdjN3bW56ZHErQUdhdVZKVUZlclB4elZuV0owVUZUcytnSkxNRTF3Umw0?=
- =?utf-8?B?UER2OW92NTJ4a2FiK0laeS9kQ2dTTGlvSW9MYmhYT1VQNlpmRlFjYnQvcjN4?=
- =?utf-8?B?RnJuWXNUMDNqUG9aZFliRkdGNmtCZlM1bHJJK0N4QWNUblNDNFNEY0huYWZO?=
- =?utf-8?B?RnFpcUU4QnN5SS9mVjEvR1BKbFdMNTNHb3ErWXl6UjhNVGpPbmNlNGlvTWph?=
- =?utf-8?B?NXo4SFhQRDhRaDc0U3hYcE5wZG1yL2dVcnMyR1pSWnJuc2lDRWg5ajJ3OGZs?=
- =?utf-8?B?SnZUdGNlN2orcHRrdVNlK3JDREZjWTgvVWJzdTlCLzMrRFk1SnR5VXZyMTJO?=
- =?utf-8?B?RnJCRnN0RkZhVmFOeHMrUStGVFhiQ3o5a2QxVmFneElONG9yTTRVRTNzS2hx?=
- =?utf-8?B?WHdsV1dRUkFlNDU4SmszSVI5QzdRby94MmJGZURNek5GVXR5SjlJdDNnRjJS?=
- =?utf-8?B?VkhQYWJhaHU2bkQ5ZU40WUg5Nm5YM2ZzYTVNOFpYYmRRR2MvRFlDeUowMUN0?=
- =?utf-8?B?bFlPUk5lN1ErYjVqdXh5UnZ5MWNVSEp5K2dYZXk4TVk0U2JrcmF6VHFJcFhh?=
- =?utf-8?B?MWZMUzhUR3hMdmM0NTFtR2RjMjZHMmFDT1R0YnljMHlMWTdoV2RrSGNkb0Fa?=
- =?utf-8?B?UHZOVlhOLzg3WEhPRUswUFppU2Ewc3Q3SEluYjF3WEI0TFMwNk5xUUt1SGVy?=
- =?utf-8?B?NnhzZnZZWmg4NWxwSGl5Y3NFSjA3d2pjaTVhcTM1WW02NlA2ZEc4aEhKb0tY?=
- =?utf-8?B?MEdaa1E0WHNvNGlnVmN2Nm1kamhWSVZEbkNqcDNDc1hjUXlldW5IL0dQSkpZ?=
- =?utf-8?B?VDVzSGEvd3I1YVovNldFVFMvUDN0SnNON2p4enFuc3lBQmhWZ2Q1bW9TZkNK?=
- =?utf-8?B?d2twTmd5MU9xZytMc2ZsbVNhUGtuTVozdkdJT3ZQN0g3aEk3S2RyZE1PQXRv?=
- =?utf-8?B?UTNQeVhubGtyQXVleGZ4RXhBRkl4Z3BuRFh5azlxN3ZKQjBGS0FnMi9Xajli?=
- =?utf-8?B?b21xYjMyUkpEUktlRks1S0ZJMnVWVzJPQW8wK1pNTlk3YXJXek9MZkRPQm9M?=
- =?utf-8?B?Z3o5K1NFQ0RIOWpUYUx0RWI0bW1zN0xRb2MwWVlUSVNBNFdPamM4dHJGc2I1?=
- =?utf-8?B?N2FhNlI5bHVUVkNuVmRQVXpGbTRjTGFlalFuOFFOdmIvTXllTmdtYyt1NUdu?=
- =?utf-8?B?VHhzT0FWcVoxUTE3L0ZxdFhWdGxPU3FMRFp1Sk1UN2l3L3ZWTEo4ZkxpUmJ1?=
- =?utf-8?B?TXdpb1ROWk5iL2dKd0FLZTJGNHA0bTFVTWpwdUxWdmVTb2lPbkcvcmFneFRu?=
- =?utf-8?B?d1p5cDBZWDJ4WEdQNHpWNXo2RjhGdDIxcWJOZkVweGFMQkJ4SmYvSWhjTitC?=
- =?utf-8?B?aW5USlJOSUkwRnQwVWRrNmQrUjlpOGtnZUZ4S0FCQktYWCtjNVc1cEhNOGFi?=
- =?utf-8?B?YmNOaGhqdk1tSUVyTjZlT25HcEliT3JjUGFXd0lBQW9sLzdRT1RCQVVTTktT?=
- =?utf-8?B?WGlqdlhHZndWc29EVmNPMzVNanJkdXd3c0lGL3lsZEI5T2pqUXFad3RFYkl0?=
- =?utf-8?B?RTNyZ3B5blFWRkhPSXlPQ1R5RHZIaEhYZnd4aEZKanhPMHhTK1kvZHM2WXcv?=
- =?utf-8?B?aXhUc2dsM3Nua3hMckpMd0Mwd1gyUkdKZnM1SFV1SjFkUmc9PQ==?=
-X-OriginatorOrg: sct-15-20-9412-3-msonline-outlook-b83fc.templateTenant
-X-MS-Exchange-CrossTenant-Network-Message-Id: 8acada5c-727d-4835-8553-08df59c7cf34
-X-MS-Exchange-CrossTenant-AuthSource: OS3PR01MB10251.jpnprd01.prod.outlook.com
-X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 14 Dec 2026 09:51:23.1912
- (UTC)
-X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
-X-MS-Exchange-CrossTenant-Id: 84df9e7f-e9f6-40af-b435-aaaaaaaaaaaa
-X-MS-Exchange-CrossTenant-RMS-PersistedConsumerOrg:
-	00000000-0000-0000-0000-000000000000
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: TY4PR01MB17125
+X-ThreadId: A_lPiuIvb9hN
+Date: Mon, 14 Dec 2026 10:53:09 +0100
+From: "Geert Uytterhoeven" <geert@linux-m68k.org>
+To: "Daniel Palmer" <daniel@0x0f.com>
+Cc: "Greg Ungerer" <gerg@linux-m68k.org>, linux-m68k@lists.linux-m68k.org,
+ linux-kernel@vger.kernel.org, "Paolo Pisati" <p.pisati@gmail.com>
+Message-Id: <2476b6cd-34f9-448d-8d50-470ece63ddbe@app.fastmail.com>
+In-Reply-To: <20261210102644.3643649-2-daniel@0x0f.com>
+References: <20261210102644.3643649-1-daniel@0x0f.com>
+ <20261210102644.3643649-2-daniel@0x0f.com>
+Subject: Re: [PATCH v2 1/4] m68k: Add and use wrapper for FPU inline asm
+Content-Type: text/plain
+Content-Transfer-Encoding: 7bit
 
-> virtio_gpio_event_vq() takes the virtqueue from vgpio->event_vq, which
-> virtio_gpio_alloc_vqs() sets only after virtio_find_vqs() returns, while
-> vdev->priv is already set.  A device that sends a used notification that
-> early (the spec forbids it before DRIVER_OK) makes the callback pass NULL
-> to virtqueue_get_buf() and crash the guest.
+On Thu, Dec 10, 2026, at 11:26, Daniel Palmer wrote:
+> The assembler will refuse to assemble instructions that aren't
+> supported on the current "chip". This includes the FPU instructions.
 >
-> Use the virtqueue the callback is given, as virtio_gpio_request_vq() does=
-.
+> For inline asm blocks that need to use chip specific instructions
+> we manually set chip to the one needed to get the assembler to take
+> the instructions and since chip propagates to all of the following
+> inline asm blocks in the same source file we set it to generic "68k"
+> after the instructions.
 >
-> Fixes: eff5cdd745a6 ("gpio: virtio: Add IRQ support")
-> Signed-off-by: Yuho Choi <oss.patchbox@gmail.com>
-> ---
-> An LLM helped me write and run this reproduction test.
+> The problem with this is that in a kernel built for only the 68040 or
+> 68060 "68k" doesn't allow for the FPU instructions. Currently if the
+> above pattern happens earlier in the same file (maybe via an include)
+> chip will be set to 68k and FPU instructions will fail to assemble.
 >
-> Compile-tested only (W=3D1). QEMU has no virtio-gpio device of its own, a=
-nd
-> with vhost-user-gpio the backend gets the rings only at DRIVER_OK, after
-> this window. The same problem in virtio-rng and 9p crashed the guest when
-> a test-only QEMU change sent a used notification before DRIVER_OK.
+> FPU instructions are a bit of pain because we also need to consider
+> coldfire. Coldfire doesn't want the same chip as classic m68k.
 >
->  drivers/gpio/gpio-virtio.c | 2 +-
->  1 file changed, 1 insertion(+), 1 deletion(-)
+> Add FPU_ASM() to wrap FPU instruction inline asm and do the right
+> chip dance for classic m68k and coldfire, and use it in signal.c
+> where the fsave/frestore were duplicated for coldfire.
 >
-> diff --git a/drivers/gpio/gpio-virtio.c b/drivers/gpio/gpio-virtio.c
-> index 759d5cd0f62a..7a6b8f89d78f 100644
-> --- a/drivers/gpio/gpio-virtio.c
-> +++ b/drivers/gpio/gpio-virtio.c
-> @@ -400,7 +400,7 @@ static void virtio_gpio_event_vq(struct virtqueue *vq=
-)
->  	unsigned int len;
->=20
->  	while (true) {
-> -		irq_line =3D virtqueue_get_buf(vgpio->event_vq, &len);
-> +		irq_line =3D virtqueue_get_buf(vq, &len);
-This patch contains only one actual line of modification.
+> Reviewed-by: Greg Ungerer <gerg@linux-m68k.org>
+> Reviewed-by: Geert Uytterhoeven <geert@linux-m68k.org>
+> Tested-by: Paolo Pisati <p.pisati@gmail.com>
+> Signed-off-by: Daniel Palmer <daniel@0x0f.com>
 
-Why does it depend on the first three patches?
->  		if (!irq_line)
->  			break;
->=20
->
-> base-commit: 09a36f3815fa2b8b490d085bd52abe1817fe9b25
-> prerequisite-patch-id: 640a8ecb80e9f0b97e932e872245fe9c16bbfc40
-> prerequisite-patch-id: 016f14204e4b6b3f4aaa0d3f4085e271ad7c133d
-> prerequisite-patch-id: 139db41572727219f1a4125ee6e454da0865b04a
-> --
-> 2.56.1
->
->
+Thanks, will queue in the m68k tree for v7.5.
+
+Gr{oetje,eeting}s,
+
+                                                Geert
+
+--
+Geert Uytterhoeven -- There's lots of Linux beyond ia32 -- geert@linux-m68k.org
+
+In personal conversations with technical people, I call myself a hacker. But
+when I'm talking to journalists I just say "programmer" or something like that.
+                                                            -- Linus Torvalds
