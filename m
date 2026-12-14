@@ -1,57 +1,59 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.70.43.167
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=117.135.210.3
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797254887;
-	b=i5u3zKzSJRpRXzCznkbAnKk8um3uLIRwvVewJdFUqXzu6tzw1h4MW1POeti4ZXdcwfuH
-	 qUhuRLMA29klXDeMBuwkaDPMFfx/PnWFP3qnLxt9mRtZP4/A0bXVAbOZJU7hCb5yBcugO
-	 F0MLYS89ttrVGSRD3FBwnC9qq4taaNUHd8fxXd5BRBCOoMQEN9be3aY1lGojeCx2slBOn
-	 +IVCh8QjsZtFZugswedLNPKE4w2OA5FdEAoeCIkIqhqlWmcukjgCQ14RfHJm7ZdLtpsra
-	 MJ3IvJkc58WZV96F/Y/YIT7OPzLJO6zdQM4OEBqRxVKFGGDyBMBC2/gNv0wZ86EEOcQ==
+	t=1797254911;
+	b=uvEm5ddmgPAcegw0tZwXxQC4uXjmP2ytHw3AUyWPXfJPZXWC8zPt1DAqeyr8O05xwQjx
+	 csohL69pZaWjYpEXuzqLS2JhbSZH1mGCjSkx0LaWhy9co7Avy26S3JMYLC9yn08OCs4+H
+	 qLss+SZ99TFb1kzqy7i2Hfp6hIY72cxUraRufvuDpRGKdjn/ivbKAYMfdWuPOQpDwbXVI
+	 kyE7ruKOgfIxSM+/kuE/PE92chrDYm1K4kEiVtQ1iD3LoH4xWUuFhWy94U9zTYqzU08rf
+	 iuUuyhtD6PD8MleUwh/CsSdY+Z7tCmeS/n6fPPc7DK3W6JEDJZ69eAn6AeyvcG5ijGQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797254887;
-	h=DMARC-Filter:DKIM-Signature:Date:To:From:Cc:Subject:Message-ID:
-	 Feedback-ID:X-Pm-Message-ID:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=XlG/wKqqTVG7leGgA6r80CagSpd90pYOSxinKXy2pQI=;
-	b=Fzbra0Awyi0ytxzUPARZB89wEPxpxp+9e6EV+3g6bH0qmVfLWty9HR+Fb6CoWqTTgzkP
-	 s5/LRsAd6SOqy+aoSuAfbeX+FC2Rvf76ufYboe/rnf2rzGBY+sIbMioYKGvUNO4emkFd8
-	 h7F3Gbn1QawIdmciZh3bEih2gWdKLlbwS3Kty+qEUGYLHInIAVDVY19JrADbh6uTDsBSX
-	 R/+wEmzBMMT9KE19xiP/1W4Bc7GVzgUykdACi/vZ9y4hgb8zZsoXyJws7RYzg45EXpJ8i
-	 viNMRiSlLSpxGNOkLBWmD4JHtzfen1aBbzEFkTogOmvzi02VvQ/P3EfF313OQKO0R5g==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797254911;
+	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
+	 Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding:
+	 X-CM-TRANSID:X-Coremail-Antispam:X-CM-SenderInfo;
+	bh=UIBkIiG1vK/WEpn1poYfilt0MtOauLegXOLliLVuIOo=;
+	b=Adxq+oZVKs74C7e7DV0SN9tLwpaQhffq2368Ebe+4bxrdfjuj8mOnd8HPcrvME8UbTqH
+	 Y3kJxE/QvpsDmEclDyXSSi7YldRR/SvmAwwg6Lc6ZX5rZXn0RLCuMX9PYbPmjSTIzy8LT
+	 BmKGDAwlHBTqqORFXsznFhnX6VQtj/jfc1yO+izOXDHcOytVmUWMJEAeWwph+1uxPnrV2
+	 0zq+FZutQM4HJcdh0OZhYOgGScbj+ztLTnffmZ5c/B81juHb32lKYixv5wW70UY558pPo
+	 I1RSJq1Vb/7dRwyugcbc5xI2AwYbU+RuCYPNQn/ygLfcu71rQICj7Z2gFkEow7vKzkg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=proton.me;
-	spf=pass smtp.mailfrom=proton.me;
-	dkim=pass header.d=proton.me header.i=@proton.me header.a=rsa-sha256 header.s=5zqdj7dwlnfjlku5jhrba3mdru.protonmail2 header.b=uQbagq9B;
-	arc=none smtp.remote-ip=185.70.43.167
-Received: from mail-43167.protonmail.ch (mail-43167.protonmail.ch [185.70.43.167])
+	dmarc=pass header.from=163.com;
+	spf=pass smtp.mailfrom=163.com;
+	dkim=pass header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=VDKxqP+1;
+	arc=none smtp.remote-ip=117.135.210.3
+Received: from m16.mail.163.com (m16.mail.163.com [117.135.210.3])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AC212606A32C
-	for <linux-kernel@vger.kernel.org>; Mon, 14 Dec 2026 13:28:05 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org AC212606A32C
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=proton.me
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=proton.me
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 572D1606A31D;
+	Mon, 14 Dec 2026 13:28:28 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 572D1606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=163.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=163.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=proton.me header.i=@proton.me header.a=rsa-sha256 header.s=5zqdj7dwlnfjlku5jhrba3mdru.protonmail2 header.b=uQbagq9B
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=proton.me;
-	s=5zqdj7dwlnfjlku5jhrba3mdru.protonmail2; t=1797254883;
-	x=1797514083; bh=XlG/wKqqTVG7leGgA6r80CagSpd90pYOSxinKXy2pQI=;
-	h=Date:To:From:Cc:Subject:Message-ID:Feedback-ID:From:To:Cc:Date:
-	 Subject:Reply-To:Feedback-ID:Message-ID:BIMI-Selector;
-	b=uQbagq9BQiNq0TDH9Nt7+k6Q7msLkQAZJ/32E5+HyN+BauV83w+yDyVLH5+OLy7u2
-	 c3XuA1LlOv4EVzjXOvnxIvPB8owfO8HZUTVrmoQb6ur4IuQK9EQJrj7MUabWXog4l+
-	 3C7Zjk1BuLRdGKTPPiB8x/gk/DzJfMkwOUF2JVmNREyeySm3pRfRJ3Sp1pIkjpZImg
-	 7X6ndkD7hYcKqGyY6ur2ehOmoYJe4eJ4ad21usliOuZTiex47Tzlk7BD7vcRwMnGfz
-	 6FRAyMHt2TcUOGregS4SAPe887dcJSlJSelZPQHO5taw+bccqr34b6Bq1PMgAdg0zK
-	 ++sgsK/+FfGOA==
-Date: Mon, 14 Dec 2026 13:27:58 +0000
-To: "ilpo.jarvinen@linux.intel.com" <ilpo.jarvinen@linux.intel.com>
-From: contectforbusiness@proton.me
-Cc: "wbg@kernel.org" <wbg@kernel.org>, "linux-iio@vger.kernel.org" <linux-iio@vger.kernel.org>, "linux-kernel@vger.kernel.org" <linux-kernel@vger.kernel.org>
-Subject: [PATCH] counter: intel-qep: reject non-memory BAR 0 in probe
-Message-ID: <8oFXYsSVzQsW55G_cQk82UdHJMMjSisJhYI5SsJkSk6K7I87rzc1K3zFvCpG9ntnP2sVWruczWzovF1WxnjLTwFSm0dac2lF20GWIEEclgM=@proton.me>
-Feedback-ID: 147676893:user:proton
-X-Pm-Message-ID: 37f1f63b410efb38c1643b3b15722332f4ff1693
+	dkim=pass (1024-bit key) header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=VDKxqP+1
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=163.com;
+	s=s110527; h=From:To:Subject:Date:Message-ID:MIME-Version; bh=UI
+	BkIiG1vK/WEpn1poYfilt0MtOauLegXOLliLVuIOo=; b=VDKxqP+1mjJp7Ygh/n
+	nT/OlC1JQl+DQKNvhLwIC1ybx7w2e1DeFxu/Kpe1S7gE5/XYFpoMJToxo7/g5OrG
+	OZIV3JvfN79eg+qU314NZZE96JFDzLQplDkdQmy8+y50Zx0FFszC7HedPn6agBMw
+	mdFG7Czt9eLhdgOrOiy+zXprQ=
+Received: from user-VMware-Virtual-Platform.localdomain (unknown [])
+	by gzga-smtp-mtada-g1-1 (Coremail) with SMTP id _____wCnj7_o7h9ry4aWOA--.17136S2;
+	Mon, 14 Dec 2026 21:28:08 +0800 (CST)
+From: Ziheng Wei <zihengw03@163.com>
+To: Ilya Dryomov <idryomov@gmail.com>,
+	Alex Markuze <amarkuze@redhat.com>,
+	Xiubo Li <xiubo.li@clyso.com>
+Cc: Viacheslav Dubeyko <slava@dubeyko.com>,
+	ceph-devel@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	stable@vger.kernel.org
+Subject: [PATCH] ceph: fix xattr leak on decode error in __build_xattrs()
+Date: Mon, 14 Dec 2026 21:28:07 +0800
+Message-ID: <20261214132807.227939-1-zihengw03@163.com>
+X-Mailer: git-send-email 2.43.0
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -61,61 +63,62 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+Content-Transfer-Encoding: 8bit
+X-CM-TRANSID:_____wCnj7_o7h9ry4aWOA--.17136S2
+X-Coremail-Antispam: 1Uf129KBjvJXoW7ur1kAr4rtF1fKw4xKF4UJwb_yoW8Gw13pF
+	W5Wws5Aan5ZF1UCry3ta48Aa45C3yDtFs8GF47Cr12vrZ5X3WIqrWj9rya9ry8Xry8XrWq
+	vFZ0yFs5ZrWrAaDanT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
+	9KBjDUYxBIdaVFxhVjvjDU0xZFpf9x07ji4SrUUUUU=
+X-CM-SenderInfo: p2lkv0ljzqjqqrwthudrp/xtbC7QmY6Gsf7ukg8QAA32
 
-intel_qep_probe() maps BAR 0 with pcim_iomap_region(pci, 0, ...)and then un=
-conditionally calls intel_qep_init(), whose first
-access is a readl() of QEPCON (offset 0x00) on the resulting
-cookie. If BAR 0 is an I/O-port BAR, pci_iomap() returns a port
-cookie rather than an MMIO mapping, and readl() dereferences
-that tiny cookie instead of issuing port I/O, faulting in
-probe.
+In __build_xattrs(), the decode loop starts with while (numattr--) and
+passes &xattrs[numattr] to __set_xattr(). When decoding fails or
+__set_xattr() returns an error after the decrement, control jumps to
+bad:, which only frees xattrs[0 .. numattr - 1] and leaks the current
+entry (xattrs[numattr]) along with any other unconsumed entries when
+decoding fails partway through.
 
-Normal PCI ID matching never binds this driver to such a
-device, but driver_override can force it: probe ignores the
-device id, so the dummy override id does not stop it.
+Loop with while (numattr), index &xattrs[numattr - 1], and decrement
+numattr only after __set_xattr() succeeds so bad: frees every unconsumed
+xattrs entry without touching entries already moved into the rb-tree.
 
-Reject the device with -ENODEV unless BAR 0 is IORESOURCE_MEM,
-checked after pcim_enable_device() and before the BAR is
-mapped (and before pci_set_master()). This mirrors the
-existing validation in xillybus_pcie and the analogous ioat
-fix, which place the same check between enabling the device
-and mapping its BAR.
+Compile-tested only on x86_64.
 
-No Fixes tag: this driver never validated the BAR type, and
-no introducing commit is claimed. No syzbot report exists for
-this driver; this is a proactive fix for the same pattern.
-
-Testing: reproduced in QEMU (GitHub Actions run
-https://github.com/thisisforlearn/kproof/actions/runs/48394127917):
-force-binding intel-qep via driver_override to the piix3-ide
-function 0000:00:01.1 (I/O-port BAR 0 at port 0x1f0) page-faults
-in intel_qep_probe (readl on the port cookie;
-CR2=3D0x101f0 =3D 0x1f0 + PIO_OFFSET 0x10000 + QEPCON 0x00); with
-this patch the probe rejects the device with -ENODEV and no
-fault. checkpatch --strict: 0 errors; git apply --check clean.
-Harness: https://github.com/thisisforlearn/kproof
-
-Signed-off-by: Vaibhav Agarwal <contectforbusiness@proton.me>
+Fixes: 355da1eb7a1f ("ceph: inode operations")
+Cc: stable@vger.kernel.org
+Signed-off-by: Ziheng Wei <zihengw03@163.com>
 ---
-=C2=A0drivers/counter/intel-qep.c | 5 +++++
-=C2=A01 file changed, 5 insertions(+)
+ fs/ceph/xattr.c | 5 +++--
+ 1 file changed, 3 insertions(+), 2 deletions(-)
 
-diff --git a/drivers/counter/intel-qep.c b/drivers/counter/intel-qep.c
-index 3181da4..d7c4c3d 100644
---- a/drivers/counter/intel-qep.c
-+++ b/drivers/counter/intel-qep.c
-@@ -392,6 +392,11 @@ static int intel_qep_probe(struct pci_dev *pci, const =
-struct pci_device_id *id)
-=C2=A0 if (ret)
-=C2=A0 return ret;
+diff --git a/fs/ceph/xattr.c b/fs/ceph/xattr.c
+index 84790b560b37..60d43d039820 100644
+--- a/fs/ceph/xattr.c
++++ b/fs/ceph/xattr.c
+@@ -843,7 +843,7 @@ start:
+ 			goto start;
+ 		}
+ 		err = -EIO;
+-		while (numattr--) {
++		while (numattr) {
+ 			int names_size, vals_size;
+ 
+ 			ceph_decode_32_safe(&p, end, len, bad);
+@@ -863,10 +863,11 @@ start:
+ 				goto bad;
+ 
+ 			err = __set_xattr(ci, name, namelen, val, len,
+-					  0, 0, &xattrs[numattr]);
++					  0, 0, &xattrs[numattr - 1]);
+ 
+ 			if (err < 0)
+ 				goto bad;
++			numattr--;
+ 		}
+ 		kfree(xattrs);
+ 	}
+-- 
+2.43.0
 
-+ if (!(pci_resource_flags(pci, 0) & IORESOURCE_MEM)) {
-+ dev_err(dev, "BAR 0 is not IORESOURCE_MEM\n");
-+ return -ENODEV;
-+ }
-+
-=C2=A0 pci_set_master(pci);
+base-commit: 0c2bc7e77f8a46125d6da37a048612fe7dd4be24
 
-=C2=A0 regs =3D pcim_iomap_region(pci, 0, pci_name(pci));
