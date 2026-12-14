@@ -1,73 +1,73 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.160.71
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.210.70
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
 	t=1797291409;
-	b=KoE08TKyz5/4UrAvuJ4CF5L87+9iBLB3v6drbRwMbR4L3wtXeGONFSEQb8AX/FZqzqX1
-	 gIyh1pdODrNOKouL+oAAuRXC/uAC7DIcQ4eiiA6jTIX1cRGQcX1yU+qJISEFW+7SNOP8I
-	 7HxHMxtsrReKwcmkkwcGxdritLXj8kxtTji7/p3xghPRY2LCantTPQ0+iFemMchJ1QpZO
-	 JAEFxMoh88OhTcQGBUQoDLsMBvR0uw4M02wSEbCkoKGML+y6K+/V1mz7iSRmlfenISH3D
-	 RN78EV26G431FfHXC4pqTRs0V2/Ncct48uq+dczfSNFvJcLtuDEvvOjacQ3xtkvOF1g==
+	b=nNsMC+j5TVi23ThFsQ4OgkmNNFmR62wEGkjr3g/VCrGOfKoBJpTDg4GcqgLg50qzXNR6
+	 XYiDzJ6lwNZBD75BBrRYniXyHuGJy2J8f4hTAkQpF6J3BxrbFSzqMZse/4EArHcthF1K9
+	 x2jedK8D75Pbodqh1C8XBm1QygXMKqUh9M1MbUHgTveJMIELNHLviLrfhHxbPSAvh/nSg
+	 zXK/aSPKo7Tof6W1+CJBCUFqP+z7KSYawwOggmr2i+6nvXuCDDbandV7LJquxWDDBIp14
+	 k0JVhrffBcQ3ZryG5Px46fhRl5jrJ2G45m49wSon4AM5LMPXJlPOKmBVJb6g1byGZBg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
 	a=rsa-sha256; c=relaxed/relaxed; t=1797291409;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Gm-Message-State:X-Received:Date:In-Reply-To:Mime-Version:
 	 References:X-Mailer:Message-ID:Subject:From:To:Cc:Content-Type;
-	bh=wju6O+wdHbd/KcGFFSwdwpJrnsZkZhzsDsbgUH4yLTA=;
-	b=SqExtoCCbjN0aNlkZ0sWQVpb7iyvfY4B96qj96rGzYSytaXdR2FVHWbgmj2gK81GqfPS
-	 IEs8/YVYwBeHkueRYZ2jq1APruisbW+1LE2+OztrWbdWAfIFS+7WuQZoNQa7Kcg43Gslp
-	 PIfjFraMqMkP6dXEW9VtYJ74MWcgMw4U0wHUvqz0AIei26dmYinvtdFgu56Fzub8wUlUP
-	 jsopwFngSydzRgzqOBxNN1kKZ7bN3uEyMMg9H10eV+BJNOCT4FXJNiOt2BdFp9hn35+S7
-	 F8dgtHHz6FJWJuR4Id6IeyPIrOlg+RuYnL76SqlfCcbsxfquO86VoZev/fyPQDwGinw==
+	bh=cEbLwLmQ6G/uSq9UT4/DBEF12BSn1IrsDUwX4gyBTMM=;
+	b=IJ+BN5Q1OWOrsTZGkP/8JRsl4WR0YON4H4Fop7c7xn9W/4eVGzYzpzROYjwar83Sku08
+	 RhC+0I9zWMMmoRO1DjCebovAyY9eD6dvzd5INB+qV+6hYE8pUR/iYYcVQMkOJ5+Pi7iOr
+	 rH7ywzNvZG+DriYv+E3somPK/DiMQlR3SV9RcrDWs5ptP4n7Mv9B42DfxI5O227dwaqxQ
+	 jsVokbxxXvG1tWsy8ExpE3LLXyTMjKYg5mPe7NGrhj3a6XlJewtH27dNDKGV1k69RSUvU
+	 zY0wzWnTvE8lbB7mIZeWnOaiNA7bl/mo7cXrUPs/MPIiBFcdA/XAfs2bSYS0mU3eMBQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=google.com;
 	spf=pass smtp.mailfrom=flex--irogers.bounces.google.com;
-	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=XO4YglY8;
-	arc=none smtp.remote-ip=209.85.160.71
-Received: from mail-oa1-f71.google.com (mail-oa1-f71.google.com [209.85.160.71])
+	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=BEI+gMpc;
+	arc=none smtp.remote-ip=209.85.210.70
+Received: from mail-ot1-f70.google.com (mail-ot1-f70.google.com [209.85.210.70])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A4D72606A684
-	for <linux-kernel@vger.kernel.org>; Mon, 14 Dec 2026 23:36:43 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A4D72606A684
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 89544606A33C
+	for <linux-kernel@vger.kernel.org>; Mon, 14 Dec 2026 23:36:47 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 89544606A33C
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=flex--irogers.bounces.google.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=XO4YglY8
-Received: by mail-oa1-f71.google.com with SMTP id 586e51a60fabf-4cf8e45c10fso80426fac.3
-        for <linux-kernel@vger.kernel.org>; Mon, 14 Dec 2026 15:36:43 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=BEI+gMpc
+Received: by mail-ot1-f70.google.com with SMTP id 46e09a7af769-8644ca62919so91784a34.1
+        for <linux-kernel@vger.kernel.org>; Mon, 14 Dec 2026 15:36:47 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=google.com; s=20260707; t=1797291403; x=1797896203; darn=vger.kernel.org;
+        d=google.com; s=20260707; t=1797291406; x=1797896206; darn=vger.kernel.org;
         h=content-type:cc:to:from:subject:message-id:references:mime-version
          :in-reply-to:date:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=wju6O+wdHbd/KcGFFSwdwpJrnsZkZhzsDsbgUH4yLTA=;
-        b=XO4YglY8CDp1EV+hcFtKmyj8GmHELXP/vh2iVYFsKCdM1W07243wFlqIsL2RkxO0wX
-         tkf3TFeVhbyFqLDZGNA0YYmqb0U5UAGQBZD2gtxvp0WH66CNJ4mutGiDCGHy7uf2HfCK
-         sS12k3wL6O2K7oskMTi5rIQ/jXWn/C8WA+vmzaaoqEC9zTC7hExdF7Tf241/Yjenl7w9
-         jUm88sfs4t57NuaXPXhSzc0AzyJC0KsxbHWOQ3srckZIYhwoOT4DVZDHwWW9pIsP6DrY
-         TRIziul7bPWiBdUzVx6M5pEpjYGj1vWPbKxDYW5kWcKWprF46DSQ4xV25ioSZsu166tI
-         IO3A==
+        bh=cEbLwLmQ6G/uSq9UT4/DBEF12BSn1IrsDUwX4gyBTMM=;
+        b=BEI+gMpc1XCR2LGM55rRkucWA/1xpBS1bYKWiU50FWPwIv3BF+8dS8svb5jkfLoT+z
+         XzWh5Ie7xbTIpwZfNrRH5w0WqmwA0w4wgTKUe9o7SimoYzELpMnjio+jF56GJkHmCD99
+         BynF9qOWycSdG9QfPrBpcxYEMjAfIHSJlVd8GSByhCP+VbTRE7SyDCjHJF8BtHEufiNo
+         Fj8+TRsRVj4+eQ7pefAfe7TT+ca173R5K5TV16tobSiSQzk4bMnyjuMjVUshSJekGzCe
+         BLggs16k8f08r/pDYN9Vhszqjpc3LS+UZbEmDGYlI7+BbUkG4bTSjOZBvZrlDYacH9ZG
+         3Bxg==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797291403; x=1797896203;
+        d=1e100.net; s=20260707; t=1797291406; x=1797896206;
         h=content-type:cc:to:from:subject:message-id:references:mime-version
          :in-reply-to:date:x-gm-message-state:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=wju6O+wdHbd/KcGFFSwdwpJrnsZkZhzsDsbgUH4yLTA=;
-        b=1ZaAzmNwfkZCA09JxnTtqGYOf2SsM+goCa53F2bRGu0az/EZ64Ik1tLJdmUNqWmXIC
-         XuwZ8T118p5MO5uU1lmSqGrliE8AHYB/unoD/xou+ZbSk1c7kpxUiORSmUxpFUTw3LVi
-         oufg7F7A6jxS87pmg+x61pGdn45AaCNPKew5qVxVnIX7DQ7p+ELOXv4Bwjw/CE5y2+3q
-         g/rVewtacSaoa0m6t8/mHVOXrc/s+rrg81HwTmOh8oKx2dsRbDCEHqS8bhJ+p0o7wxFn
-         1ktwt1oynMcU9333sCSUJd5qTQkXB7cfSPxXFLYwbO9f4wqbjAWvt/vUo0nb6Yo4TlW9
-         97qQ==
-X-Gm-Message-State: AB4q+uEA85cgEQSSduV8hiO+OBDmsoABp9faT+HsNJBRcVzor+bUSSUk
-	qv1fMpPLupOAizrSXoz6AjT/ABiKD3BUrohwMUq3b6FJxbsP3Ci9Z/cbN47t2XVEtfwyhSiit55
-	jgevyr8eIv+c0F6eSN3To1Hn3cOTwY7X4GGkXjQp78oXE/iir4OolsT9ZqlTLXCZ2XR+ejk1Uou
-	ttyIBKuYX7Ko+lqeHOzyUsXX+2FaIqRWNLGr2gttm51h76LsTmgw==
-X-Received: from oaciz9.prod.google.com ([2002:a05:6871:2d89:b0:49e:5a8:3cb6])
- (user=irogers job=prod-delivery.src-stubby-dispatcher) by 2002:a05:6871:5312:b0:4ad:5e62:4a16
- with SMTP id 586e51a60fabf-4fef3ff2216mr7698105fac.28.1797291401939; Mon, 14
- Dec 2026 15:36:41 -0800 (PST)
-Date: Mon, 14 Dec 2026 15:36:14 -0800
+        bh=cEbLwLmQ6G/uSq9UT4/DBEF12BSn1IrsDUwX4gyBTMM=;
+        b=op7kk5bceBH1W7W9RDUpj7QzVKPePUk4myIZjVJQzGFiD1J2HlayYWm58wPUgGwi+a
+         DLIg/wnARq4SyMw/RbiVpfxH86cIQRNt8rhGVms6KwJ/f9LPo1CLxjAScStkm1mQ+5Cu
+         Hg9YnN1mMNp0oSjy+HxA2Ya6ZbT/dB5OHW2pQ88UBSMJKhVsJKshvX8ABEjg/WUn5hkM
+         oQdheO4cmFNYrCiDpAp0MP6cWjef8fJtFbwMQWhhtWHrl23UO0NOdMbpvC9IomFmuC6V
+         kd02gLWAUBngRx4pMKMMlo2BKUuvrQWa94I+FQAHMhqK/w0S6aBpZ4B+B+/F3brhYYBZ
+         uycA==
+X-Gm-Message-State: APuU4Z/UMtulDmDx9Ccbw7r6raHPF0EpHPvvRpXkmQuNndvon52KPMaG
+	L5GKaCjKC3nLwivZ24/sJwMUd9GjsIf6nZUBmRmFtmBolNNKeMZmBSEEU2tq6il2zrZZR/Ins68
+	DS+VMPZQh7OMyTvnWgysoWXEfsED72qv5vIwZzkNX1OJrFYIxoDus9A+Mqa72PRkWWwPNpyGMR6
+	oB6y1ZkQOgn8qxYgkLZzUZ/frMNEjK1d8hNguKX45B1SBrnXBkBA==
+X-Received: from otqa10.prod.google.com ([2002:a05:6830:12ca:b0:862:3761:6494])
+ (user=irogers job=prod-delivery.src-stubby-dispatcher) by 2002:a05:6830:25cc:b0:862:9deb:85c1
+ with SMTP id 46e09a7af769-86474f8b259mr8403775a34.14.1797291406163; Mon, 14
+ Dec 2026 15:36:46 -0800 (PST)
+Date: Mon, 14 Dec 2026 15:36:16 -0800
 In-Reply-To: <20261214233628.2800829-1-irogers@google.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
@@ -80,8 +80,9 @@ Precedence: list
 Mime-Version: 1.0
 References: <20261214233628.2800829-1-irogers@google.com>
 X-Mailer: git-send-email 2.56.1.987.g2ec0ab4260-goog
-Message-ID: <20261214233628.2800829-2-irogers@google.com>
-Subject: [RFC PATCH v4 01/15] unwind: Add Minimal DWARF CFI bytecode interpreter
+Message-ID: <20261214233628.2800829-4-irogers@google.com>
+Subject: [RFC PATCH v4 03/15] unwind_user: Support Minimal DWARF CFI
+ user-space unwinding
 From: Ian Rogers <irogers@google.com>
 To: linux-kernel@vger.kernel.org, linux-trace-kernel@vger.kernel.org, 
 	jremus@linux.ibm.com, acme@kernel.org, namhyung@kernel.org, 
@@ -99,2513 +100,1469 @@ Cc: jpoimboe@kernel.org, rostedt@goodmis.org, peterz@infradead.org,
 	Ian Rogers <irogers@google.com>
 Content-Type: text/plain; charset="UTF-8"
 
-Add a strictly bounded DWARF Call Frame Information (.eh_frame /
-.eh_frame_hdr) interpreter (CONFIG_UNWIND_DWARF_CFI) matching SFrame's
-stack-unwinding state model and security properties, without requiring
-new toolchain sections or duplicating user-space unwind metadata.
+Frame-pointer user-space unwinding fails whenever executables or shared
+libraries are built with -fomit-frame-pointer, which remains the default
+across most Linux distributions and prebuilt user-space binaries.
+Meanwhile, virtually all ELF binaries already ship .eh_frame and
+PT_GNU_EH_FRAME tables required by the platform ABI and C++ exception
+handling.
 
-Instead of implementing a general DWARF expression virtual machine or
-tracking arbitrary architectural register arrays, struct dwarf_cfi_row
-tracks only:
- - CFA (cfa_rule / cfa_reg / cfa_off): (SP | FP | prologue scratch reg)
-   + cfa_off, or fixed-pattern indirect CFA *(FP + off) (DRAP stack
-   realignment) / *(SP + off) (signal trampolines)
- - Stack pointer save rule (SAME, VAL_OFFSET with optional arch->sp_off
-   default such as -160 on s390, *(CFA + off) / *(SP + off) for signal
-   frames, or REGISTER)
- - Frame pointer save rule (SAME, *(CFA + off), *(FP + off), *(SP + off),
-   or REGISTER)
- - Return address save rule (SAME in link register, *(CFA + off),
-   *(SP + off), REGISTER including non-default CIE return columns, or
-   UNDEFINED for bottom-of-stack termination), plus AArch64 PAC-RET
-   signing state (DW_CFA_AARCH64_negate_ra_state)
+Extend the generic user-space unwinder (kernel/unwind/user.c) with
+UNWIND_USER_TYPE_CFI (CONFIG_HAVE_UNWIND_USER_CFI), resolving ELF
+PT_GNU_EH_FRAME headers across executable VMAs in kernel/unwind/user_cfi.c.
 
-Callee-saved general-purpose register spill/restore opcodes are decoded
-and ignored in O(1) space. General DW_OP_* expressions, DW_CFA_set_loc
-backward PC jumps, non-SP DW_CFA_val_offset* rules, and CIE return
-columns aliasing SP or FP are rejected with -EINVAL; DW_EH_PE_indirect
-and zero-base DW_EH_PE_datarel encodings are rejected whenever an
-encoded address is evaluated (while unused 'P'/'L' CIE augmentation
-fields, including DW_EH_PE_omit, are skipped by encoded width without
-dereferencing). CIEs (<= 128 B), FDEs (<= 4096 B), LEB128 operands
-(<= 5 B), and DW_CFA_remember_state nesting (<= 4 entries) execute in a
-single forward pass with zero dynamic memory allocations, zero locks,
-native-endian always-inlined loads (guarded with #ifndef so host tools
-can override target byte order), DISABLE_BRANCH_PROFILING, noinstr
-kernel-memory entry points (keeping kmsan_unpoison_memory() strictly on
-non-noinstr paths), and Spectre v1 / v1.1 nospec hardening (zeroing
-unused user stream window tails, array_index_nospec(), and
-barrier_nospec()).
-
-Expose dwarf_cfi_parse_user_eh_frame_hdr() and
-dwarf_cfi_unwind_user_table() so user-space unwinders can cache parsed
-.eh_frame_hdr search tables across frames and run the O(log N) binary
-search (plus optional next-entry exact signal-trampoline matching)
-within a single user_read_access_begin() / unsafe_get_user() window.
+Key design details:
+ - Replace the boolean flags in struct unwind_user_frame with explicit
+   enum unwind_user_cfa_rule and enum unwind_user_reg_rule fields
+   ({cfa|sp|fp|ra}_rule, _off) aligned with struct dwarf_cfi_row, update
+   the existing x86 ARCH_INIT_USER_FP_* initializers, degrade FP
+   DW_CFA_register rules to fp = 0 instead of truncating the walk, guard
+   CFA alignment with !signal for interrupted signal frames, allow an
+   unchanged SP whenever the link register is valid (topmost or signal
+   frames, e.g. prologues/epilogues on link-register architectures), and
+   check signed offset wraparound against the task address width.
+ - Resolve the executable VMA and its file-offset-0 ELF base mapping
+   locklessly under RCU speculation (mmap_lock_speculate_try_begin()/
+   retry()) using a single VMA_ITERATOR maple-tree walk (mas_walk() +
+   vma_prev()), falling back to mmap_read_lock_killable() only when a
+   concurrent mmap writer is active, and perform all faultable user copies
+   outside any MM lock.
+ - Cache up to 16 executable VMA -> pre-parsed struct dwarf_cfi_user_hdr
+   entries (including negative entries for non-ELF/JIT VMAs, never
+   caching -EFAULT) in the existing per-task 4 KiB struct unwind_cache,
+   validated across samples by mm, current->self_exec_id, mm->mm_lock_seq,
+   and word size to eliminate cross-sample mmap_lock contention and
+   redundant ELF / .eh_frame_hdr re-parsing.
+ - Batch ELF program header reads (8 phdrs per copy_from_user()) with an
+   early exit once both the executable (PF_X) PT_LOAD segment with
+   non-zero p_filesz covering vma_off and PT_GNU_EH_FRAME are found (so
+   load_bias stays accurate even when ld.lld or 64 KiB MAXPAGESIZE ELFs
+   map both the RO and RX segments with vm_pgoff == 0), and check
+   exact-start signal trampolines lacking a leading NOP within the single
+   .eh_frame_hdr binary search (retrying VMA lookup only on page
+   boundaries).
+ - Provide an overridable unwind_user_cfi_plt_frame() hook invoked when
+   .eh_frame_hdr lookup returns -ENOENT inside a mapped ELF VMA at a
+   topmost or signal-interrupted frame, allowing architectures to recover
+   frames inside linker-generated .plt / .plt.got / .plt.sec stubs that
+   lack synthesized FDEs (e.g. binaries linked with ld.lld or GNU ld
+   --no-ld-generated-unwind-info).
+ - Track stack-pointer validity (state->sp_valid and
+   unwind_user_fp_sets_sp()) across mixed CFI -> FP -> CFI walks, support
+   VAL_OFFSET and *(CFA + sp_off) / *(SP + sp_off) SP recovery, provide
+   overridable unwind_user_frame_pointer(), unwind_user_fp_sets_sp(),
+   unwind_user_sigreturn(), unwind_user_link_register(), and
+   unwind_user_strip_pac() hooks, allow up to UNWIND_USER_MAX_SIGNALS
+   signal frames per walk (SA_ONSTACK), and honor state->done from
+   unwind_user_sigreturn().
 
 Signed-off-by: Ian Rogers <irogers@google.com>
 ---
- arch/Kconfig                     |    3 +
- include/linux/unwind_dwarf_cfi.h |  218 +++
- kernel/unwind/Makefile           |   12 +-
- kernel/unwind/dwarf_cfi.c        | 2193 ++++++++++++++++++++++++++++++
- 4 files changed, 2425 insertions(+), 1 deletion(-)
- create mode 100644 include/linux/unwind_dwarf_cfi.h
- create mode 100644 kernel/unwind/dwarf_cfi.c
+ arch/Kconfig                          |   5 +
+ arch/x86/include/asm/unwind_user.h    |  13 +-
+ include/linux/unwind_deferred_types.h |   4 +
+ include/linux/unwind_user.h           | 133 ++++++
+ include/linux/unwind_user_types.h     | 149 ++++++-
+ kernel/unwind/Makefile                |   1 +
+ kernel/unwind/user.c                  | 283 +++++++++++--
+ kernel/unwind/user_cfi.c              | 586 ++++++++++++++++++++++++++
+ 8 files changed, 1136 insertions(+), 38 deletions(-)
+ create mode 100644 kernel/unwind/user_cfi.c
 
 diff --git a/arch/Kconfig b/arch/Kconfig
-index 1163736de1f9..04bddb58b581 100644
+index f0e74e3e954a..1e800f81b065 100644
 --- a/arch/Kconfig
 +++ b/arch/Kconfig
-@@ -500,6 +500,9 @@ config HAVE_HARDLOCKUP_DETECTOR_ARCH
- 	  It uses the same command line parameters, and sysctl interface,
- 	  as the generic hardlockup detectors.
- 
-+config UNWIND_DWARF_CFI
-+	bool
-+
- config UNWIND_USER
+@@ -522,6 +522,11 @@ config HAVE_UNWIND_USER_FP
  	bool
+ 	select UNWIND_USER
  
-diff --git a/include/linux/unwind_dwarf_cfi.h b/include/linux/unwind_dwarf_cfi.h
-new file mode 100644
-index 000000000000..3f341286c44c
---- /dev/null
-+++ b/include/linux/unwind_dwarf_cfi.h
-@@ -0,0 +1,218 @@
-+/* SPDX-License-Identifier: GPL-2.0-only OR MIT */
-+#ifndef _LINUX_UNWIND_DWARF_CFI_H
-+#define _LINUX_UNWIND_DWARF_CFI_H
++config HAVE_UNWIND_USER_CFI
++	bool
++	select UNWIND_USER
++	select UNWIND_DWARF_CFI
 +
+ config HAVE_PERF_REGS
+ 	bool
+ 	help
+diff --git a/arch/x86/include/asm/unwind_user.h b/arch/x86/include/asm/unwind_user.h
+index 6e469044e4de..165f5e250168 100644
+--- a/arch/x86/include/asm/unwind_user.h
++++ b/arch/x86/include/asm/unwind_user.h
+@@ -20,16 +20,21 @@ static inline int unwind_user_word_size(struct pt_regs *regs)
+ #ifdef CONFIG_HAVE_UNWIND_USER_FP
+ 
+ #define ARCH_INIT_USER_FP_FRAME(ws)			\
++	.cfa_rule	= UNWIND_USER_CFA_FP,		\
+ 	.cfa_off	=  2*(ws),			\
++	.sp_rule	= UNWIND_USER_REG_SAME,		\
++	.ra_rule	= UNWIND_USER_REG_OFFSET,	\
+ 	.ra_off		= -1*(ws),			\
+-	.fp_off		= -2*(ws),			\
+-	.use_fp		= true,
++	.fp_rule	= UNWIND_USER_REG_OFFSET,	\
++	.fp_off		= -2*(ws),
+ 
+ #define ARCH_INIT_USER_FP_ENTRY_FRAME(ws)		\
++	.cfa_rule	= UNWIND_USER_CFA_SP,		\
+ 	.cfa_off	=  1*(ws),			\
++	.sp_rule	= UNWIND_USER_REG_SAME,		\
++	.ra_rule	= UNWIND_USER_REG_OFFSET,	\
+ 	.ra_off		= -1*(ws),			\
+-	.fp_off		= 0,				\
+-	.use_fp		= false,
++	.fp_rule	= UNWIND_USER_REG_SAME,
+ 
+ static inline bool unwind_user_at_function_start(struct pt_regs *regs)
+ {
+diff --git a/include/linux/unwind_deferred_types.h b/include/linux/unwind_deferred_types.h
+index 18fa3932f61c..741856d91029 100644
+--- a/include/linux/unwind_deferred_types.h
++++ b/include/linux/unwind_deferred_types.h
+@@ -4,10 +4,14 @@
+ 
+ #include <linux/types.h>
+ #include <linux/atomic.h>
++#include <linux/unwind_user_types.h>
+ 
+ struct unwind_cache {
+ 	unsigned long		unwind_completed;
+ 	unsigned int		nr_entries;
++#ifdef CONFIG_HAVE_UNWIND_USER_CFI
++	struct unwind_user_cfi_table cfi_cache;
++#endif
+ 	unsigned long		entries[];
+ };
+ 
+diff --git a/include/linux/unwind_user.h b/include/linux/unwind_user.h
+index 64618618febd..677c6048f891 100644
+--- a/include/linux/unwind_user.h
++++ b/include/linux/unwind_user.h
+@@ -2,6 +2,8 @@
+ #ifndef _LINUX_UNWIND_USER_H
+ #define _LINUX_UNWIND_USER_H
+ 
 +#include <linux/errno.h>
-+#include <linux/types.h>
-+
-+/*
-+ * Minimal DWARF Call Frame Information (CFI) unwinder subset.
++#include <linux/ptrace.h>
+ #include <linux/unwind_user_types.h>
+ #include <asm/unwind_user.h>
+ 
+@@ -16,6 +18,12 @@
+ #endif
+ 
+ #ifndef unwind_user_at_function_start
++/**
++ * unwind_user_at_function_start() - Default stub for function-entry detection
++ * @regs: User-mode register state.
 + *
-+ * Evaluates a strictly bounded, non-Turing-complete subset of .eh_frame and
-+ * .eh_frame_hdr tables matching SFrame's stack-unwinding state model (plus
-+ * fixed-pattern DRAP stack-realignment and signal-frame expressions):
-+ *  - Advances PC monotonically through a single FDE (no backward jumps)
-+ *  - Tracks CFA = (SP | FP | scratch) + cfa_off or *(FP/SP + cfa_off)
-+ *  - Tracks stack save offsets, CFA-relative SP value offsets, and register
-+ *    moves for SP, FP, and RA (ignoring callee-saved GPR spills)
-+ *  - Rejects general DWARF expressions and DW_EH_PE_indirect FDE/table pointer
-+ *    encodings (skipping CIE personality and LSDA fields without dereferencing).
++ * Return: false when the architecture does not override entry detection.
 + */
+ static inline bool unwind_user_at_function_start(struct pt_regs *regs)
+ {
+ 	return false;
+@@ -23,6 +31,131 @@ static inline bool unwind_user_at_function_start(struct pt_regs *regs)
+ #define unwind_user_at_function_start unwind_user_at_function_start
+ #endif
+ 
++#ifndef unwind_user_frame_pointer
++/**
++ * unwind_user_frame_pointer() - Default helper returning @regs's frame pointer
++ * @regs: User-mode register state.
++ *
++ * Return: Architectural user frame pointer from frame_pointer(@regs) when
++ * CONFIG_HAVE_UNWIND_USER_FP is enabled, or 0 otherwise.
++ */
++static inline unsigned long unwind_user_frame_pointer(struct pt_regs *regs)
++{
++#ifdef CONFIG_HAVE_UNWIND_USER_FP
++	return frame_pointer(regs);
++#else
++	return 0;
++#endif
++}
 +
-+/* Hard safety bounds enforced on CIE/FDE lengths, offsets, and state stack */
-+#define DWARF_CFI_MAX_CIE_LEN		128U
-+#define DWARF_CFI_MAX_FDE_LEN		4096U
-+#define DWARF_CFI_MAX_CIE_DELTA		(64U * 1024U * 1024U)
-+#define DWARF_CFI_MAX_FDE_COUNT		(4U * 1024U * 1024U)
-+#define DWARF_CFI_MAX_STATE_STACK	4U
++#define unwind_user_frame_pointer unwind_user_frame_pointer
++#endif
++
++#ifndef unwind_user_fp_sets_sp
++/**
++ * unwind_user_fp_sets_sp() - Whether FP unwinding recovers exact caller SP
++ *
++ * Return: true on architectures where the frame record resides at a fixed
++ * offset from the caller's stack pointer (e.g. x86 and RISC-V), or false when
++ * it resides at the bottom of the callee's frame (e.g. ARM64).
++ */
++static inline bool unwind_user_fp_sets_sp(void)
++{
++	return true;
++}
++
++#define unwind_user_fp_sets_sp unwind_user_fp_sets_sp
++#endif
++
++#ifndef unwind_user_link_register
++/**
++ * unwind_user_link_register() - Default stub for architectures without an LR
++ * @regs: User-mode register state.
++ * @ra: Unused output link register pointer.
++ *
++ * Return: false on architectures where calls push the return address on stack.
++ */
++static inline bool unwind_user_link_register(struct pt_regs *regs,
++					     unsigned long *ra)
++{
++	return false;
++}
++
++#define unwind_user_link_register unwind_user_link_register
++#endif
++
++#ifndef unwind_user_strip_pac
++/**
++ * unwind_user_strip_pac() - Default no-op PAC stripping helper
++ * @ip: Recovered user instruction pointer.
++ * @ra_signed: Whether CFI marked the return address as PAC-signed.
++ *
++ * Return: @ip unchanged on architectures without pointer authentication.
++ */
++static inline unsigned long unwind_user_strip_pac(unsigned long ip,
++						  bool ra_signed)
++{
++	return ip;
++}
++
++#define unwind_user_strip_pac unwind_user_strip_pac
++#endif
++
++#ifndef unwind_user_sigreturn
++/**
++ * unwind_user_sigreturn() - Default stub for arch signal-trampoline unwinding
++ * @state: Current user unwind state.
++ *
++ * Return: false on architectures whose signal trampolines unwind via CFI/FP.
++ */
++static inline bool unwind_user_sigreturn(struct unwind_user_state *state)
++{
++	return false;
++}
++
++#define unwind_user_sigreturn unwind_user_sigreturn
++#endif
++
++#ifndef unwind_user_cfi_plt_frame
++/**
++ * unwind_user_cfi_plt_frame() - Recover frame rules for a PLT stub lacking CFI
++ * @state: Current user unwind state (topmost or signal-interrupted).
++ * @vma_start: Start address of the executable ELF VMA containing @state->ip.
++ * @vma_end: End address (exclusive) of the executable ELF VMA.
++ * @out_frame: Output frame recovery rule for unwind_user_next_common().
++ *
++ * Linkers such as ld.lld (or GNU ld with --no-ld-generated-unwind-info) do
++ * not emit .eh_frame FDEs for .plt / .plt.got / .plt.sec stubs. When CFI
++ * table lookup returns -ENOENT inside a mapped ELF binary at a topmost or
++ * signal-interrupted frame, architectures may override this hook to match
++ * canonical PLT instruction sequences at @state->ip and populate @out_frame.
++ *
++ * Return: 0 if @state->ip matched a PLT stub and @out_frame was populated,
++ * or a negative errno (such as -ENOENT) otherwise.
++ */
++static inline int unwind_user_cfi_plt_frame(struct unwind_user_state *state,
++					    unsigned long vma_start,
++					    unsigned long vma_end,
++					    struct unwind_user_frame *out_frame)
++{
++	return -ENOENT;
++}
++
++#define unwind_user_cfi_plt_frame unwind_user_cfi_plt_frame
++#endif
++
++#ifdef CONFIG_HAVE_UNWIND_USER_CFI
++int unwind_user_next_cfi(struct unwind_user_state *state,
++			 struct unwind_user_frame *out_frame, bool *out_signal);
++#else
++static inline int unwind_user_next_cfi(struct unwind_user_state *state,
++				       struct unwind_user_frame *out_frame,
++				       bool *out_signal)
++{
++	return -EINVAL;
++}
++#endif
++
+ int unwind_user(struct unwind_stacktrace *trace, unsigned int max_entries);
+ 
+ #endif /* _LINUX_UNWIND_USER_H */
+diff --git a/include/linux/unwind_user_types.h b/include/linux/unwind_user_types.h
+index 412729a269bc..efd431b12901 100644
+--- a/include/linux/unwind_user_types.h
++++ b/include/linux/unwind_user_types.h
+@@ -2,43 +2,178 @@
+ #ifndef _LINUX_UNWIND_USER_TYPES_H
+ #define _LINUX_UNWIND_USER_TYPES_H
+ 
++#include <linux/bits.h>
+ #include <linux/types.h>
++#include <linux/unwind_dwarf_cfi.h>
+ 
+-/*
+- * Unwind types, listed in priority order: lower numbers are attempted first if
+- * available.
++struct mm_struct;
 +
 +/**
-+ * enum dwarf_cfi_cfa_rule - Addressing mode for computing the CFA
-+ * @DWARF_CFI_CFA_UNDEFINED: CFA rule has not been established yet.
-+ * @DWARF_CFI_CFA_SP: CFA = stack pointer + cfa_off.
-+ * @DWARF_CFI_CFA_FP: CFA = frame pointer + cfa_off.
-+ * @DWARF_CFI_CFA_FP_INDIRECT: DRAP stack realignment: CFA = *(FP + cfa_off).
-+ * @DWARF_CFI_CFA_SP_INDIRECT: Signal trampoline frame: CFA = *(SP + cfa_off).
-+ * @DWARF_CFI_CFA_REGISTER: Transient prologue/epilogue scratch register:
-+ *                          CFA = reg(cfa_reg) + cfa_off.
++ * enum unwind_user_type_bits - Priority bit indices for user-space unwinders
++ * @UNWIND_USER_TYPE_CFI_BIT: Bit index for Minimal DWARF CFI (.eh_frame_hdr).
++ * @UNWIND_USER_TYPE_FP_BIT: Bit index for architectural frame-pointer chains.
++ * @NR_UNWIND_USER_TYPE_BITS: Total number of user-space unwind method bits.
++ *
++ * Listed in priority order: lower bit indices are attempted first on each
++ * frame when enabled in &unwind_user_state.available_types.
+  */
+ enum unwind_user_type_bits {
+-	UNWIND_USER_TYPE_FP_BIT =		0,
++	UNWIND_USER_TYPE_CFI_BIT =		0,
++	UNWIND_USER_TYPE_FP_BIT =		1,
+ 
+ 	NR_UNWIND_USER_TYPE_BITS,
+ };
+ 
++/**
++ * enum unwind_user_type - Bitmask values identifying a user-space unwind method
++ * @UNWIND_USER_TYPE_NONE: No active unwind method (initial or terminal state).
++ * @UNWIND_USER_TYPE_CFI: Unwind using Minimal DWARF CFI via PT_GNU_EH_FRAME.
++ * @UNWIND_USER_TYPE_FP: Unwind using architectural frame-pointer records.
 + */
-+enum dwarf_cfi_cfa_rule {
-+	DWARF_CFI_CFA_UNDEFINED = 0,
-+	DWARF_CFI_CFA_SP,
-+	DWARF_CFI_CFA_FP,
-+	DWARF_CFI_CFA_FP_INDIRECT,
-+	DWARF_CFI_CFA_SP_INDIRECT,
-+	DWARF_CFI_CFA_REGISTER,
+ enum unwind_user_type {
+-	/* Type "none" for the start of stack walk iteration. */
+ 	UNWIND_USER_TYPE_NONE =			0,
++	UNWIND_USER_TYPE_CFI =			BIT(UNWIND_USER_TYPE_CFI_BIT),
+ 	UNWIND_USER_TYPE_FP =			BIT(UNWIND_USER_TYPE_FP_BIT),
+ };
+ 
++/**
++ * struct unwind_stacktrace - Captured user-space callchain buffer
++ * @nr: Number of instruction pointers stored in @entries.
++ * @entries: Caller-allocated array of user instruction pointers.
++ */
+ struct unwind_stacktrace {
+ 	unsigned int	nr;
+ 	unsigned long	*entries;
+ };
+ 
++/**
++ * enum unwind_user_cfa_rule - Addressing mode for computing the user CFA
++ * @UNWIND_USER_CFA_UNDEFINED: CFA rule has not been established.
++ * @UNWIND_USER_CFA_SP: CFA = SP + @cfa_off.
++ * @UNWIND_USER_CFA_FP: CFA = FP + @cfa_off.
++ * @UNWIND_USER_CFA_FP_INDIRECT: CFA = *(FP + @cfa_off) (DRAP frame).
++ * @UNWIND_USER_CFA_SP_INDIRECT: CFA = *(SP + @cfa_off) (sigframe).
++ */
++enum unwind_user_cfa_rule {
++	UNWIND_USER_CFA_UNDEFINED = 0,
++	UNWIND_USER_CFA_SP,
++	UNWIND_USER_CFA_FP,
++	UNWIND_USER_CFA_FP_INDIRECT,
++	UNWIND_USER_CFA_SP_INDIRECT,
 +};
 +
 +/**
-+ * enum dwarf_cfi_rule - Recovery rule for caller's SP, FP, or return address
-+ * @DWARF_CFI_RULE_SAME: Register retains its value from the current frame
-+ *                       (or defaults to CFA for SP).
-+ * @DWARF_CFI_RULE_OFFSET: Saved on the stack at *(CFA + off).
-+ * @DWARF_CFI_RULE_FP_OFFSET: Saved relative to FP at *(FP + off) (DRAP frame).
-+ * @DWARF_CFI_RULE_SP_OFFSET: Saved relative to SP at *(SP + off) (sigframe).
-+ * @DWARF_CFI_RULE_VAL_OFFSET: Value is CFA + off; only used for SP.
-+ * @DWARF_CFI_RULE_REGISTER: Saved in another register (DW_CFA_register).
-+ * @DWARF_CFI_RULE_UNDEFINED: Explicitly undefined (DW_CFA_undefined); marks
-+ *                            the bottom of a stack (e.g. _start or clone).
++ * enum unwind_user_reg_rule - Recovery rule for caller's user SP, FP, or RA
++ * @UNWIND_USER_REG_SAME: Register retains its value from the current frame
++ *                        (or defaults to CFA for SP).
++ * @UNWIND_USER_REG_OFFSET: Saved on the stack at *(CFA + off).
++ * @UNWIND_USER_REG_FP_OFFSET: Saved relative to FP at *(FP + off).
++ * @UNWIND_USER_REG_SP_OFFSET: Saved relative to SP at *(SP + off).
++ * @UNWIND_USER_REG_VAL_OFFSET: Value is CFA + off; only used for SP.
++ * @UNWIND_USER_REG_UNDEFINED: Explicitly undefined (marks bottom of stack for
++ *                             RA, or untracked/zeroed for FP).
 + */
-+enum dwarf_cfi_rule {
-+	DWARF_CFI_RULE_SAME = 0,
-+	DWARF_CFI_RULE_OFFSET,
-+	DWARF_CFI_RULE_FP_OFFSET,
-+	DWARF_CFI_RULE_SP_OFFSET,
-+	DWARF_CFI_RULE_VAL_OFFSET,
-+	DWARF_CFI_RULE_REGISTER,
-+	DWARF_CFI_RULE_UNDEFINED,
++enum unwind_user_reg_rule {
++	UNWIND_USER_REG_SAME = 0,
++	UNWIND_USER_REG_OFFSET,
++	UNWIND_USER_REG_FP_OFFSET,
++	UNWIND_USER_REG_SP_OFFSET,
++	UNWIND_USER_REG_VAL_OFFSET,
++	UNWIND_USER_REG_UNDEFINED,
 +};
 +
 +/**
-+ * struct dwarf_cfi_arch - Architecture DWARF register numbers and word size
-+ * @sp_off: Initial SP offset from the CFA unless a CIE instruction says
-+ *          otherwise, caller SP = CFA + @sp_off.
-+ *          0 on most ABIs; -160 on s390, where CFA = caller SP + 160.
-+ * @ws: Target address/word size in bytes (4 or 8).
-+ * @sp_reg: DWARF register number for the stack pointer.
-+ * @fp_reg: DWARF register number for the frame pointer.
-+ * @ra_reg: Default DWARF return-address column number.
-+ */
-+struct dwarf_cfi_arch {
-+	s32 sp_off;
-+	u8 ws;
-+	u8 sp_reg;
-+	u8 fp_reg;
-+	u8 ra_reg;
-+};
-+
-+/**
-+ * struct dwarf_cfi_row - Evaluated Minimal DWARF unwind state at a target PC
-+ * @cfa_off: Byte offset added to the CFA base register.
++ * struct unwind_user_frame - Evaluated unwind rule for stepping one user frame
++ * @cfa_off: Byte offset added to the CFA base register (SP or FP) to form CFA.
 + * @sp_off: Byte offset used to recover SP when @sp_rule is an offset rule.
-+ * @fp_off: Byte offset used to load the saved FP when @fp_rule is an offset.
-+ * @ra_off: Byte offset used to load the saved RA when @ra_rule is an offset.
-+ * @cfa_rule: CFA computation mode (&enum dwarf_cfi_cfa_rule).
-+ * @cfa_reg: DWARF register number when @cfa_rule is %DWARF_CFI_CFA_REGISTER.
-+ * @sp_rule: Recovery rule for the stack pointer (&enum dwarf_cfi_rule;
-+ *           %DWARF_CFI_RULE_SAME indicates caller SP equals CFA).
-+ * @sp_reg: DWARF register number holding saved SP when @sp_rule is
-+ *          %DWARF_CFI_RULE_REGISTER.
-+ * @fp_rule: Recovery rule for the frame pointer (&enum dwarf_cfi_rule).
-+ * @fp_reg: DWARF register number holding saved FP when @fp_rule is
-+ *          %DWARF_CFI_RULE_REGISTER.
-+ * @ra_rule: Recovery rule for the return address (&enum dwarf_cfi_rule).
-+ * @ra_reg: DWARF register number holding saved RA when @ra_rule is
-+ *          %DWARF_CFI_RULE_REGISTER.
-+ * @signal: True if the CIE carries the 'S' signal/interrupt frame augmentation,
-+ *          indicating that the saved PC points directly to the interrupted
-+ *          instruction rather than after a call instruction.
-+ * @ra_signed: True on AArch64 when DW_CFA_AARCH64_negate_ra_state indicates
-+ *             that the saved return address carries a PAC signature.
++ * @fp_off: Byte offset used to load saved FP when @fp_rule is an offset rule.
++ * @ra_off: Byte offset used to load saved RA when @ra_rule is an offset rule.
++ * @cfa_rule: CFA computation mode (&enum unwind_user_cfa_rule).
++ * @sp_rule: Recovery rule for SP (&enum unwind_user_reg_rule).
++ * @fp_rule: Recovery rule for FP (&enum unwind_user_reg_rule).
++ * @ra_rule: Recovery rule for RA (&enum unwind_user_reg_rule).
++ * @ra_signed: True if the recovered RA carries an AArch64 PAC signature.
 + */
-+struct dwarf_cfi_row {
-+	s32 cfa_off;
+ struct unwind_user_frame {
+ 	s32 cfa_off;
+-	s32 ra_off;
 +	s32 sp_off;
-+	s32 fp_off;
+ 	s32 fp_off;
+-	bool use_fp;
 +	s32 ra_off;
 +	u8 cfa_rule;
-+	u8 cfa_reg;
 +	u8 sp_rule;
-+	u8 sp_reg;
 +	u8 fp_rule;
-+	u8 fp_reg;
 +	u8 ra_rule;
-+	u8 ra_reg;
-+	bool signal;
 +	bool ra_signed;
 +};
 +
++#define UNWIND_USER_CFI_CACHE_SIZE	16U
++
 +/**
-+ * struct eh_frame_hdr_entry - Binary-search index entry for an FDE
-+ * @start_off: Signed 32-bit offset from the table base (or entry field) to the
-+ *             FDE's initial PC location.
-+ * @fde_off: Signed 32-bit offset from the table base (or entry field) to the
-+ *           start of the FDE record in .eh_frame.
++ * struct unwind_user_cfi_cache - Cached VMA -> parsed .eh_frame_hdr mapping
++ * @vma_start: Start virtual address of the cached executable VMA.
++ * @vma_end: End virtual address (exclusive) of the cached executable VMA
++ *           (0 marks an unused slot).
++ * @hdr: Parsed .eh_frame_hdr search-table descriptor (@hdr.hdr_uaddr == 0
++ *       marks a negative cache entry for non-ELF/JIT VMAs).
 + */
-+struct eh_frame_hdr_entry {
-+	s32 start_off;
-+	s32 fde_off;
++struct unwind_user_cfi_cache {
++	unsigned long			vma_start;
++	unsigned long			vma_end;
++	struct dwarf_cfi_user_hdr	hdr;
+ };
+ 
++/**
++ * struct unwind_user_cfi_table - Per-task mm_lock_seq-validated CFI VMA cache
++ * @mm: Address space for which @entries were populated.
++ * @exec_id: Task self_exec_id when @entries were populated (prevents mm ABA).
++ * @mm_seq: Even mm->mm_lock_seq snapshot validating @entries against VMA edits.
++ * @next: Round-robin replacement cursor into @entries.
++ * @ws: User word size in bytes (4 or 8) for which @entries were parsed.
++ * @entries: Cached executable VMA -> parsed .eh_frame_hdr descriptors.
++ */
++struct unwind_user_cfi_table {
++	struct mm_struct		*mm;
++	u64				exec_id;
++	unsigned int			mm_seq;
++	unsigned int			next;
++	u8				ws;
++	struct unwind_user_cfi_cache	entries[UNWIND_USER_CFI_CACHE_SIZE];
 +};
 +
-+/**
-+ * struct dwarf_cfi_user_hdr - Parsed user-space .eh_frame_hdr search table
-+ * @hdr_uaddr: Base user virtual address of the .eh_frame_hdr segment.
-+ * @table_uaddr: User virtual address of the sorted FDE lookup table.
-+ * @fde_cnt: Number of entries in the FDE lookup table (bounded by
-+ *           %DWARF_CFI_MAX_FDE_COUNT).
-+ * @table_enc: Validated DW_EH_PE_* encoding of table entries
-+ *             (datarel|sdata4 or pcrel|sdata4).
-+ */
-+struct dwarf_cfi_user_hdr {
-+	unsigned long	hdr_uaddr;
-+	unsigned long	table_uaddr;
-+	u32		fde_cnt;
-+	u8		table_enc;
-+};
-+
-+#ifdef CONFIG_UNWIND_DWARF_CFI
-+
-+int dwarf_cfi_eval_fde_kmem(const u8 *fde, const u8 *eh_start,
-+			    const u8 *eh_end, unsigned long pc,
-+			    const struct dwarf_cfi_arch *arch,
-+			    struct dwarf_cfi_row *out_row);
-+
-+int dwarf_cfi_unwind_eh_frame_hdr(const u8 *hdr, size_t hdr_size,
-+				  const u8 *eh_start, const u8 *eh_end,
-+				  unsigned long pc,
-+				  const struct dwarf_cfi_arch *arch,
-+				  struct dwarf_cfi_row *out_row);
-+
-+int dwarf_cfi_parse_user_eh_frame_hdr(unsigned long hdr_uaddr,
-+				      size_t hdr_size, u8 ws,
-+				      struct dwarf_cfi_user_hdr *out_hdr);
-+
-+int dwarf_cfi_unwind_user_table(const struct dwarf_cfi_user_hdr *hdr,
-+				unsigned long pc, unsigned long signal_pc,
-+				const struct dwarf_cfi_arch *arch,
-+				struct dwarf_cfi_row *out_row);
++#define UNWIND_USER_MAX_SIGNALS	4U
 +
 +/**
-+ * dwarf_cfi_unwind_user_eh_frame_hdr() - Evaluate user-space CFI from user hdr
-+ * @hdr_uaddr: User virtual address of the binary's PT_GNU_EH_FRAME segment.
-+ * @hdr_size: Size in bytes of the PT_GNU_EH_FRAME segment.
-+ * @pc: Target user instruction pointer.
-+ * @arch: User architecture DWARF register descriptor (native or compat).
-+ * @out_row: Output Minimal DWARF unwind row at @pc.
-+ *
-+ * Convenience wrapper parsing @hdr_uaddr and evaluating the matching FDE for
-+ * @pc. Callers unwinding multiple frames from the same mapping should cache
-+ * &struct dwarf_cfi_user_hdr via dwarf_cfi_parse_user_eh_frame_hdr() and call
-+ * dwarf_cfi_unwind_user_table() directly.
-+ *
-+ * Return: 0 on success, -ENOENT if @pc is not covered, -EFAULT on unmapped
-+ * user memory, or -EINVAL / -EOVERFLOW on invalid encodings.
++ * struct unwind_user_state - Iteration state for a user-space stack walk
++ * @ip: Current frame's user instruction pointer.
++ * @sp: Current frame's user stack pointer.
++ * @fp: Current frame's user frame pointer.
++ * @ra: Link register value for leaf/topmost frames when @ra_valid is true.
++ * @ws: User word size in bytes (4 for compat 32-bit tasks, 8 for 64-bit tasks).
++ * @current_type: Unwind method used for the current step.
++ * @available_types: Bitmask of &enum unwind_user_type methods available.
++ * @nr_signals: Number of signal frames unwound so far during this walk.
++ * @ra_valid: True if @ra holds a live link register value for this frame.
++ * @sp_valid: True if @sp holds the exact stack pointer of the current frame;
++ *            false after an architectural FP step that only establishes a lower
++ *            bound on the caller's SP.
++ * @signal: True if the current frame was entered from a signal trampoline, so
++ *          @ip points directly at the interrupted instruction rather than
++ *          immediately after a call instruction.
++ * @topmost: True when unwinding the innermost interrupted user frame.
++ * @done: True once the stack walk has reached the bottom or terminated.
 + */
-+static inline int
-+dwarf_cfi_unwind_user_eh_frame_hdr(unsigned long hdr_uaddr, size_t hdr_size,
-+				   unsigned long pc,
-+				   const struct dwarf_cfi_arch *arch,
-+				   struct dwarf_cfi_row *out_row)
-+{
-+	struct dwarf_cfi_user_hdr hdr;
-+	int err;
-+
-+	if (!arch)
-+		return -EINVAL;
-+
-+	err = dwarf_cfi_parse_user_eh_frame_hdr(hdr_uaddr, hdr_size,
-+						arch->ws, &hdr);
-+	if (err)
-+		return err;
-+
-+	return dwarf_cfi_unwind_user_table(&hdr, pc, /*signal_pc=*/0, arch,
-+					   out_row);
-+}
-+
-+#endif /* CONFIG_UNWIND_DWARF_CFI */
-+
-+#endif /* _LINUX_UNWIND_DWARF_CFI_H */
+ struct unwind_user_state {
+ 	unsigned long				ip;
+ 	unsigned long				sp;
+ 	unsigned long				fp;
++	unsigned long				ra;
+ 	unsigned int				ws;
+ 	enum unwind_user_type			current_type;
+ 	unsigned int				available_types;
++	unsigned int				nr_signals;
++	bool					ra_valid;
++	bool					sp_valid;
++	bool					signal;
+ 	bool					topmost;
+ 	bool					done;
+ };
 diff --git a/kernel/unwind/Makefile b/kernel/unwind/Makefile
-index eae37bea54fd..f772fc607985 100644
+index 73a1ccc2ad77..954083868790 100644
 --- a/kernel/unwind/Makefile
 +++ b/kernel/unwind/Makefile
-@@ -1 +1,11 @@
-- obj-$(CONFIG_UNWIND_USER)	+= user.o deferred.o
-+ifdef CONFIG_FUNCTION_TRACER
-+CFLAGS_REMOVE_dwarf_cfi.o = $(CC_FLAGS_FTRACE)
-+endif
-+KASAN_SANITIZE_dwarf_cfi.o := n
-+KCSAN_SANITIZE_dwarf_cfi.o := n
-+UBSAN_SANITIZE_dwarf_cfi.o := n
-+KMSAN_SANITIZE_dwarf_cfi.o := n
-+KCOV_INSTRUMENT_dwarf_cfi.o := n
-+
-+obj-$(CONFIG_UNWIND_DWARF_CFI)		+= dwarf_cfi.o
-+obj-$(CONFIG_UNWIND_USER)		+= user.o deferred.o
-diff --git a/kernel/unwind/dwarf_cfi.c b/kernel/unwind/dwarf_cfi.c
-new file mode 100644
-index 000000000000..83e30f92d8f1
---- /dev/null
-+++ b/kernel/unwind/dwarf_cfi.c
-@@ -0,0 +1,2193 @@
-+// SPDX-License-Identifier: GPL-2.0-only OR MIT
-+/*
-+ * Minimal DWARF Call Frame Information (CFI) bytecode interpreter.
-+ *
-+ * Implements a strictly bounded subset of .eh_frame / .eh_frame_hdr matching
-+ * SFrame's expressiveness: PC advancement, SP/FP-based CFA offsets, and
-+ * SP/FP/RA stack save offsets. Callee-saved GPR spills are decoded and ignored;
-+ * general DWARF expressions and DW_EH_PE_indirect FDE/table pointer encodings
-+ * are rejected (skipping CIE personality and LSDA fields without dereferencing).
+@@ -9,4 +9,5 @@ KCOV_INSTRUMENT_dwarf_cfi.o := n
+ 
+ obj-$(CONFIG_UNWIND_DWARF_CFI)		+= dwarf_cfi.o
+ obj-$(CONFIG_UNWIND_USER)		+= user.o deferred.o
++obj-$(CONFIG_HAVE_UNWIND_USER_CFI)	+= user_cfi.o
+ obj-$(CONFIG_UNWIND_DWARF_CFI_KUNIT_TEST) += dwarf_cfi_kunit.o
+diff --git a/kernel/unwind/user.c b/kernel/unwind/user.c
+index 90ab3c1a205e..8e2d4193cabf 100644
+--- a/kernel/unwind/user.c
++++ b/kernel/unwind/user.c
+@@ -1,8 +1,10 @@
+ // SPDX-License-Identifier: GPL-2.0
+ /*
+-* Generic interfaces for unwinding user space
+-*/
++ * Generic interfaces for unwinding user space.
 + */
-+
-+#define DISABLE_BRANCH_PROFILING
-+
-+#include <linux/errno.h>
-+#include <linux/kernel.h>
-+#include <linux/kmsan-checks.h>
+ #include <linux/kernel.h>
 +#include <linux/limits.h>
-+#include <linux/nospec.h>
 +#include <linux/overflow.h>
-+#include <linux/string.h>
-+#include <linux/uaccess.h>
-+#include <linux/unwind_dwarf_cfi.h>
-+
-+/*
-+ * Always-inlined native-endian unaligned loads so noinstr kmem paths never
-+ * emit out-of-line calls to <linux/unaligned.h> helpers under KMSAN/sanitizers
-+ * and big-endian targets (e.g. s390) decode native-endian .eh_frame fields.
-+ */
-+#ifndef cfi_get_u16
-+static __always_inline u16 cfi_get_u16(const u8 *p)
-+{
-+	u16 val;
-+
-+	__builtin_memcpy(&val, p, sizeof(val));
-+	return val;
-+}
-+#endif
-+
-+#ifndef cfi_get_u32
-+static __always_inline u32 cfi_get_u32(const u8 *p)
-+{
-+	u32 val;
-+
-+	__builtin_memcpy(&val, p, sizeof(val));
-+	return val;
-+}
-+#endif
-+
-+#ifndef cfi_get_u64
-+static __always_inline u64 cfi_get_u64(const u8 *p)
-+{
-+	u64 val;
-+
-+	__builtin_memcpy(&val, p, sizeof(val));
-+	return val;
-+}
-+#endif
-+
-+/* DWARF Call Frame Instruction opcodes */
-+#define DW_CFA_nop				0x00
-+#define DW_CFA_set_loc				0x01
-+#define DW_CFA_advance_loc1			0x02
-+#define DW_CFA_advance_loc2			0x03
-+#define DW_CFA_advance_loc4			0x04
-+#define DW_CFA_offset_extended			0x05
-+#define DW_CFA_restore_extended			0x06
-+#define DW_CFA_undefined			0x07
-+#define DW_CFA_same_value			0x08
-+#define DW_CFA_register				0x09
-+#define DW_CFA_remember_state			0x0a
-+#define DW_CFA_restore_state			0x0b
-+#define DW_CFA_def_cfa				0x0c
-+#define DW_CFA_def_cfa_register			0x0d
-+#define DW_CFA_def_cfa_offset			0x0e
-+#define DW_CFA_def_cfa_expression		0x0f
-+#define DW_CFA_expression			0x10
-+#define DW_CFA_offset_extended_sf		0x11
-+#define DW_CFA_def_cfa_sf			0x12
-+#define DW_CFA_def_cfa_offset_sf		0x13
-+#define DW_CFA_val_offset			0x14
-+#define DW_CFA_val_offset_sf			0x15
-+#define DW_CFA_val_expression			0x16
-+#define DW_CFA_AARCH64_negate_ra_state		0x2d
-+#define DW_CFA_GNU_args_size			0x2e
-+#define DW_CFA_GNU_negative_offset_extended	0x2f
-+
-+/* Fixed DWARF expression opcodes for DRAP stack-realigned frames */
-+#define DW_OP_deref				0x06
-+#define DW_OP_breg0				0x70
-+
-+/* Exception Header Pointer Encoding formats */
-+#define DW_EH_PE_omit		0xff
-+#define DW_EH_PE_FORM		0x0f
-+#define DW_EH_PE_SIGNED		0x08
-+#define DW_EH_PE_absptr		0x00
-+#define DW_EH_PE_uleb128	0x01
-+#define DW_EH_PE_udata2		0x02
-+#define DW_EH_PE_udata4		0x03
-+#define DW_EH_PE_udata8		0x04
-+#define DW_EH_PE_sleb128	0x09
-+#define DW_EH_PE_sdata2		0x0a
-+#define DW_EH_PE_sdata4		0x0b
-+#define DW_EH_PE_sdata8		0x0c
-+
-+#define DW_EH_PE_ADJUST		0x70
-+#define DW_EH_PE_abs		0x00
-+#define DW_EH_PE_pcrel		0x10
-+#define DW_EH_PE_datarel	0x30
-+#define DW_EH_PE_indirect	0x80
-+
-+#define DWARF_CFI_WIN_SIZE	128U
-+
+ #include <linux/sched.h>
+ #include <linux/sched/task_stack.h>
+ #include <linux/unwind_user.h>
+@@ -11,56 +13,234 @@
+ #define for_each_user_frame(state) \
+ 	for (unwind_user_start(state); !(state)->done; unwind_user_next(state))
+ 
 +/**
-+ * struct dwarf_cfi_cie - Parsed Common Information Entry (CIE) attributes
-+ * @code_align: Multiplier applied to DW_CFA_advance_loc* deltas.
-+ * @data_align: Signed multiplier applied to factored register/CFA offsets.
-+ * @ra_reg: DWARF register column holding the return address for this CIE.
-+ * @fde_enc: DW_EH_PE_* pointer encoding for FDE initial_location and range.
-+ * @has_z: True if the CIE augmentation string starts with 'z' (length-prefixed
-+ *         augmentation data present in both CIE and FDEs).
-+ * @signal: True if the CIE augmentation string includes 'S' (signal/interrupt
-+ *          frame where PC is not decremented before FDE lookup).
++ * add_user_off() - Add a signed byte offset to a user address without wrapping
++ * @base: Base user virtual address.
++ * @off: Signed 32-bit byte offset to add to @base.
++ * @ws: User word size in bytes (4 or 8); 4-byte compat tasks reject > U32_MAX.
++ * @out: Output validated user virtual address.
++ *
++ * Return: true if @base + @off is in range without unsigned overflow/underflow,
++ * or false otherwise.
 + */
-+struct dwarf_cfi_cie {
-+	u32 code_align;
-+	s32 data_align;
-+	u8 ra_reg;
-+	u8 fde_enc;
-+	bool has_z;
-+	bool signal;
-+};
-+
-+/**
-+ * struct dwarf_cfi_stream - Bounded byte reader over kernel or user memory
-+ * @buf: Active byte buffer (direct kernel pointer or @scratch window).
-+ * @pos: Current byte offset within @buf.
-+ * @win_len: Number of valid bytes currently available in @buf.
-+ * @rem_after_win: Remaining bytes in user memory after the current window.
-+ * @next_uaddr: Next user virtual address to copy when refilling @scratch.
-+ * @cur_base_addr: Virtual address corresponding to @buf[0] (used for
-+ *                 DW_EH_PE_pcrel pointer decoding).
-+ * @scratch: Caller-supplied %DWARF_CFI_WIN_SIZE stack buffer for user streams.
-+ */
-+struct dwarf_cfi_stream {
-+	const u8 *buf;
-+	size_t pos;
-+	size_t win_len;
-+	size_t rem_after_win;
-+	unsigned long next_uaddr;
-+	unsigned long cur_base_addr;
-+	u8 *scratch;
-+};
-+
-+/**
-+ * cfi_stream_init_kmem() - Initialize a CFI byte stream over kernel memory
-+ * @s: Stream state to initialize.
-+ * @ptr: Start of the validated in-kernel CIE or FDE byte range.
-+ * @len: Exact byte length of [@ptr, @ptr + @len).
-+ *
-+ * Sets up a zero-copy direct reader safe in atomic, NMI, and noinstr contexts.
-+ */
-+static __always_inline void cfi_stream_init_kmem(struct dwarf_cfi_stream *s,
-+						 const u8 *ptr, size_t len)
++static inline bool add_user_off(unsigned long base, s32 off, unsigned int ws,
++				unsigned long *out)
 +{
-+	s->buf = ptr;
-+	s->pos = 0;
-+	s->win_len = len;
-+	s->rem_after_win = 0;
-+	s->next_uaddr = 0;
-+	s->cur_base_addr = (unsigned long)ptr;
-+	s->scratch = NULL;
-+}
-+
-+/**
-+ * cfi_stream_init_user() - Initialize a windowed CFI stream over user memory
-+ * @s: Stream state to initialize.
-+ * @uaddr: Starting user virtual address of the CIE or FDE payload.
-+ * @len: Total payload length in bytes (pre-validated against hard bounds).
-+ * @scratch: Caller-allocated %DWARF_CFI_WIN_SIZE stack buffer used as the
-+ *           sliding copy window.
-+ *
-+ * Copies the initial window (up to %DWARF_CFI_WIN_SIZE bytes) via
-+ * copy_from_user() and zero-pads any short tail so speculative reads past
-+ * @s->win_len stay bounded within initialized stack memory.
-+ *
-+ * Return: 0 on success, or -EFAULT if user memory cannot be read.
-+ */
-+static int cfi_stream_init_user(struct dwarf_cfi_stream *s, unsigned long uaddr,
-+				size_t len, u8 *scratch)
-+{
-+	size_t chunk = min_t(size_t, len, DWARF_CFI_WIN_SIZE);
-+
-+	if (chunk && copy_from_user(scratch, (const void __user *)uaddr, chunk))
-+		return -EFAULT;
-+	if (chunk < DWARF_CFI_WIN_SIZE)
-+		memset(scratch + chunk, 0, DWARF_CFI_WIN_SIZE - chunk);
-+
-+	s->buf = scratch;
-+	s->pos = 0;
-+	s->win_len = chunk;
-+	s->rem_after_win = len - chunk;
-+	s->next_uaddr = uaddr + chunk;
-+	s->cur_base_addr = uaddr;
-+	s->scratch = scratch;
-+	return 0;
-+}
-+
-+/**
-+ * cfi_stream_empty() - Test whether a CFI stream has reached its end
-+ * @s: Stream state to inspect.
-+ * @is_user: Compile-time constant selecting user-window vs. direct kmem mode.
-+ *
-+ * Return: true when no bytes remain in either the active window or user tail.
-+ */
-+static __always_inline bool cfi_stream_empty(const struct dwarf_cfi_stream *s,
-+					     bool is_user)
-+{
-+	return s->pos >= s->win_len && (!is_user || s->rem_after_win == 0);
-+}
-+
-+/**
-+ * cfi_stream_addr() - Return the virtual address of the next unread byte
-+ * @s: Active CFI stream.
-+ *
-+ * Used to resolve DW_EH_PE_pcrel pointers relative to the exact address of the
-+ * encoded field in either kernel or user memory.
-+ *
-+ * Return: Virtual address corresponding to @s->buf[@s->pos].
-+ */
-+static __always_inline unsigned long
-+cfi_stream_addr(const struct dwarf_cfi_stream *s)
-+{
-+	return s->cur_base_addr + s->pos;
-+}
-+
-+/**
-+ * cfi_stream_refill() - Load the next %DWARF_CFI_WIN_SIZE user-memory window
-+ * @s: User-mode CFI stream whose current window has been exhausted.
-+ *
-+ * Kept out-of-line (noinline) so the hot in-window byte-reading fast paths stay
-+ * compact and noinstr kmem callers never reference copy_from_user().
-+ *
-+ * Return: 0 on success, -EINVAL if no bytes remain, or -EFAULT on fault.
-+ */
-+static noinline int cfi_stream_refill(struct dwarf_cfi_stream *s)
-+{
-+	size_t chunk;
-+
-+	if (!s->rem_after_win || !s->scratch)
-+		return -EINVAL;
-+
-+	chunk = min_t(size_t, s->rem_after_win, DWARF_CFI_WIN_SIZE);
-+	if (copy_from_user(s->scratch, (const void __user *)s->next_uaddr, chunk))
-+		return -EFAULT;
-+	if (chunk < DWARF_CFI_WIN_SIZE)
-+		memset(s->scratch + chunk, 0, DWARF_CFI_WIN_SIZE - chunk);
-+
-+	s->cur_base_addr = s->next_uaddr;
-+	s->next_uaddr += chunk;
-+	s->rem_after_win -= chunk;
-+	s->pos = 0;
-+	s->win_len = chunk;
-+	return 0;
-+}
-+
-+/**
-+ * cfi_read_u8() - Read one byte from a CFI stream
-+ * @s: Active CFI stream.
-+ * @val: Output byte.
-+ * @is_user: Compile-time constant selecting user-window vs. direct kmem mode.
-+ *
-+ * Refills the sliding window on demand when @is_user is true and clamps the
-+ * window index with array_index_nospec() against Spectre v1 misprediction.
-+ *
-+ * Return: 0 on success, -EINVAL on unexpected EOF, or -EFAULT on user fault.
-+ */
-+static __always_inline int cfi_read_u8(struct dwarf_cfi_stream *s, u8 *val,
-+				       bool is_user)
-+{
-+	size_t idx;
-+
-+	if (unlikely(s->pos >= s->win_len)) {
-+		int err;
-+
-+		if (!is_user)
-+			return -EINVAL;
-+		err = cfi_stream_refill(s);
-+		if (err)
-+			return err;
-+	}
-+	/*
-+	 * Prevent Spectre v1 OOB reads past the 128-byte user stack window if
-+	 * a preceding bounds check in cfi_skip_bytes() or here mispredicts.
-+	 */
-+	idx = is_user ? array_index_nospec(s->pos, DWARF_CFI_WIN_SIZE) : s->pos;
-+	s->pos = idx + 1;
-+	*val = s->buf[idx];
-+	return 0;
-+}
-+
-+/**
-+ * cfi_read_bytes() - Read @n contiguous bytes from a CFI stream
-+ * @s: Active CFI stream.
-+ * @dst: Destination buffer of at least @n bytes.
-+ * @n: Number of bytes to read.
-+ * @is_user: Compile-time constant selecting user-window vs. direct kmem mode.
-+ *
-+ * Uses a bounded byte loop on the in-window fast path with a compiler barrier
-+ * preventing loop-idiom transformation into an out-of-line memcpy() call in
-+ * noinstr contexts, falling back to cfi_read_u8() across user window edges.
-+ *
-+ * Return: 0 on success, -EINVAL on truncation, or -EFAULT on user fault.
-+ */
-+static __always_inline int cfi_read_bytes(struct dwarf_cfi_stream *s,
-+					  void *dst, size_t n, bool is_user)
-+{
-+	u8 *out = dst;
-+	size_t i;
-+
-+	if (likely(n <= s->win_len && s->pos <= s->win_len - n)) {
-+		size_t idx = is_user ?
-+			array_index_nospec(s->pos, DWARF_CFI_WIN_SIZE - n + 1) :
-+			s->pos;
-+
-+		for (i = 0; i < n; i++) {
-+			out[i] = s->buf[idx + i];
-+			/* Prevent loop-idiom pass from emitting memcpy() in noinstr */
-+			asm volatile("" : "+r"(i));
-+		}
-+		s->pos = idx + n;
-+		return 0;
-+	}
-+
-+	if (!is_user)
-+		return -EINVAL;
-+
-+	while (n--) {
-+		int err = cfi_read_u8(s, out++, /*is_user=*/true);
-+
-+		if (err)
-+			return err;
-+	}
-+	return 0;
-+}
-+
-+/**
-+ * cfi_skip_bytes() - Advance a CFI stream forward by @n bytes
-+ * @s: Active CFI stream.
-+ * @n: Number of bytes to skip (e.g. CIE personality/LSDA or ignored expressions).
-+ * @is_user: Compile-time constant selecting user-window vs. direct kmem mode.
-+ *
-+ * Validates @n against remaining stream length up front and refills user
-+ * windows as needed without allocating memory.
-+ *
-+ * Return: 0 on success, -EINVAL if @n exceeds remaining bytes, or -EFAULT.
-+ */
-+static __always_inline int cfi_skip_bytes(struct dwarf_cfi_stream *s, size_t n,
-+					  bool is_user)
-+{
-+	size_t avail;
-+
-+	if (!is_user) {
-+		if (n > s->win_len - s->pos)
-+			return -EINVAL;
-+		s->pos += n;
-+		return 0;
-+	}
-+
-+	avail = (s->win_len - s->pos) + s->rem_after_win;
-+	if (n > avail)
-+		return -EINVAL;
-+
-+	while (n > 0) {
-+		size_t in_win = s->win_len - s->pos;
-+
-+		if (n <= in_win) {
-+			barrier_nospec();
-+			s->pos += n;
-+			return 0;
-+		}
-+		n -= in_win;
-+		s->pos = s->win_len;
-+		if (n > 0) {
-+			int err = cfi_stream_refill(s);
-+
-+			if (err)
-+				return err;
-+		}
-+	}
-+	return 0;
-+}
-+
-+/**
-+ * cfi_read_uleb128_u32_tail() - Finish decoding a multi-byte ULEB128 integer
-+ * @s: Active CFI stream positioned after the first byte.
-+ * @val: Low 7 bits decoded from the first byte.
-+ * @out: Output 32-bit unsigned integer.
-+ * @is_user: Compile-time constant selecting user-window vs. direct kmem mode.
-+ *
-+ * Invoked only by the out-of-line slow-path wrappers (kmem vs. user) when a
-+ * ULEB128 operand exceeds 7 bits, rejecting encodings wider than 32 bits.
-+ *
-+ * Return: 0 on success, -EOVERFLOW if > 32 bits, -EINVAL on EOF, or -EFAULT.
-+ */
-+static __always_inline int cfi_read_uleb128_u32_tail(struct dwarf_cfi_stream *s,
-+						     u32 val, u32 *out,
-+						     bool is_user)
-+{
-+	unsigned int shift = 7;
-+
-+	for (;;) {
-+		u8 b;
-+		int err = cfi_read_u8(s, &b, is_user);
-+
-+		if (err)
-+			return err;
-+
-+		if (shift == 28 && ((b & 0x7f) > 0x0f || (b & 0x80)))
-+			return -EOVERFLOW;
-+
-+		val |= (u32)(b & 0x7f) << shift;
-+		if (!(b & 0x80)) {
-+			*out = val;
-+			return 0;
-+		}
-+		shift += 7;
-+	}
-+}
-+
-+static noinline noinstr int
-+cfi_read_uleb128_u32_slow_kmem(struct dwarf_cfi_stream *s, u32 val, u32 *out)
-+{
-+	return cfi_read_uleb128_u32_tail(s, val, out, /*is_user=*/false);
-+}
-+
-+static noinline int
-+cfi_read_uleb128_u32_slow_user(struct dwarf_cfi_stream *s, u32 val, u32 *out)
-+{
-+	return cfi_read_uleb128_u32_tail(s, val, out, /*is_user=*/true);
-+}
-+
-+/**
-+ * cfi_read_uleb128_u32() - Decode an unsigned LEB128 operand into a u32
-+ * @s: Active CFI stream.
-+ * @out: Output 32-bit unsigned value.
-+ * @is_user: Compile-time constant selecting user-window vs. direct kmem mode.
-+ *
-+ * Inlines the common 1-byte (< 128) fast path and dispatches multi-byte values
-+ * to separate noinline kmem (noinstr) and user slow-path helpers.
-+ *
-+ * Return: 0 on success, -EOVERFLOW if value exceeds u32, -EINVAL, or -EFAULT.
-+ */
-+static __always_inline int cfi_read_uleb128_u32(struct dwarf_cfi_stream *s,
-+						u32 *out, bool is_user)
-+{
-+	u8 b;
-+	int err = cfi_read_u8(s, &b, is_user);
-+
-+	if (unlikely(err))
-+		return err;
-+	if (likely(!(b & 0x80))) {
-+		*out = b;
-+		return 0;
-+	}
-+	return is_user ? cfi_read_uleb128_u32_slow_user(s, b & 0x7f, out) :
-+			 cfi_read_uleb128_u32_slow_kmem(s, b & 0x7f, out);
-+}
-+
-+/**
-+ * cfi_read_sleb128_s32_tail() - Finish decoding a multi-byte SLEB128 integer
-+ * @s: Active CFI stream positioned after the first byte.
-+ * @val: Low 7 bits decoded from the first byte.
-+ * @out: Output sign-extended 32-bit signed integer.
-+ * @is_user: Compile-time constant selecting user-window vs. direct kmem mode.
-+ *
-+ * Validates that the 5th byte's upper sign-extension bits match bit 31 so
-+ * values outside [S32_MIN, S32_MAX] are rejected with -EOVERFLOW.
-+ *
-+ * Return: 0 on success, -EOVERFLOW if out of s32 range, -EINVAL, or -EFAULT.
-+ */
-+static __always_inline int cfi_read_sleb128_s32_tail(struct dwarf_cfi_stream *s,
-+						     u32 val, s32 *out,
-+						     bool is_user)
-+{
-+	unsigned int shift = 7;
-+
-+	for (;;) {
-+		u8 b;
-+		int err = cfi_read_u8(s, &b, is_user);
-+
-+		if (err)
-+			return err;
-+
-+		if (shift == 28) {
-+			u8 top = b & 0x78;
-+
-+			if ((b & 0x80) || (top != 0x00 && top != 0x78))
-+				return -EOVERFLOW;
-+		}
-+
-+		val |= (u32)(b & 0x7f) << shift;
-+		shift += 7;
-+		if (!(b & 0x80)) {
-+			if (shift < 32 && (b & 0x40))
-+				val |= ~0U << shift;
-+			*out = (s32)val;
-+			return 0;
-+		}
-+	}
-+}
-+
-+static noinline noinstr int
-+cfi_read_sleb128_s32_slow_kmem(struct dwarf_cfi_stream *s, u32 val, s32 *out)
-+{
-+	return cfi_read_sleb128_s32_tail(s, val, out, /*is_user=*/false);
-+}
-+
-+static noinline int
-+cfi_read_sleb128_s32_slow_user(struct dwarf_cfi_stream *s, u32 val, s32 *out)
-+{
-+	return cfi_read_sleb128_s32_tail(s, val, out, /*is_user=*/true);
-+}
-+
-+/**
-+ * cfi_read_sleb128_s32() - Decode a signed LEB128 operand into an s32
-+ * @s: Active CFI stream.
-+ * @out: Output sign-extended 32-bit signed value.
-+ * @is_user: Compile-time constant selecting user-window vs. direct kmem mode.
-+ *
-+ * Inlines the common 1-byte ([-64, 63]) fast path and dispatches multi-byte
-+ * encodings to separate noinline kmem (noinstr) and user slow-path helpers.
-+ *
-+ * Return: 0 on success, -EOVERFLOW if out of s32 range, -EINVAL, or -EFAULT.
-+ */
-+static __always_inline int cfi_read_sleb128_s32(struct dwarf_cfi_stream *s,
-+						s32 *out, bool is_user)
-+{
-+	u8 b;
-+	int err = cfi_read_u8(s, &b, is_user);
-+
-+	if (unlikely(err))
-+		return err;
-+	if (likely(!(b & 0x80))) {
-+		*out = (b & 0x40) ? (s32)((u32)b | ~0x7fU) : (s32)b;
-+		return 0;
-+	}
-+	return is_user ? cfi_read_sleb128_s32_slow_user(s, b & 0x7f, out) :
-+			 cfi_read_sleb128_s32_slow_kmem(s, b & 0x7f, out);
-+}
-+
-+/**
-+ * cfi_encoded_ptr_size() - Return the fixed byte width of a DW_EH_PE_* encoding
-+ * @enc: Exception-header pointer encoding byte.
-+ * @ws: Target word size in bytes (4 or 8) for DW_EH_PE_absptr.
-+ *
-+ * Used to skip CIE personality pointers ('P' augmentation) without decoding or
-+ * dereferencing them. Variable-length LEB128 forms return -EINVAL.
-+ *
-+ * Return: Width in bytes (0 for DW_EH_PE_omit), or -EINVAL if unsupported.
-+ */
-+static __always_inline int cfi_encoded_ptr_size(u8 enc, u8 ws)
-+{
-+	if (enc == DW_EH_PE_omit)
-+		return 0;
-+
-+	switch (enc & DW_EH_PE_FORM) {
-+	case DW_EH_PE_absptr:
-+		return ws;
-+	case DW_EH_PE_udata2:
-+	case DW_EH_PE_sdata2:
-+		return 2;
-+	case DW_EH_PE_udata4:
-+	case DW_EH_PE_sdata4:
-+		return 4;
-+	case DW_EH_PE_udata8:
-+	case DW_EH_PE_sdata8:
-+		return 8;
-+	default:
-+		return -EINVAL;
-+	}
-+}
-+
-+/**
-+ * cfi_read_encoded_ptr() - Decode a DW_EH_PE_* pointer without dereferencing
-+ * @s: Active CFI stream positioned at the encoded pointer.
-+ * @enc: DW_EH_PE_* format and adjustment byte.
-+ * @ws: Target word size in bytes (4 or 8); 4-byte targets mask to u32.
-+ * @datarel_base: Base address for DW_EH_PE_datarel (0 if unavailable).
-+ * @out: Output decoded virtual address or range value.
-+ * @is_user: Compile-time constant selecting user-window vs. direct kmem mode.
-+ *
-+ * Rejects DW_EH_PE_indirect and zero-base DW_EH_PE_datarel encodings so
-+ * malformed unwind tables can never trigger arbitrary memory dereferences.
-+ *
-+ * Return: 0 on success, -EINVAL / -EOVERFLOW on invalid encoding, or -EFAULT.
-+ */
-+static __always_inline int cfi_read_encoded_ptr(struct dwarf_cfi_stream *s,
-+						u8 enc, u8 ws,
-+						unsigned long datarel_base,
-+						unsigned long *out,
-+						bool is_user)
-+{
-+	unsigned long field_addr = cfi_stream_addr(s);
-+	s64 raw = 0;
-+	u8 buf[8];
-+	int err;
-+
-+	if (enc == DW_EH_PE_omit) {
-+		*out = 0;
-+		return 0;
-+	}
-+	if (enc & DW_EH_PE_indirect)
-+		return -EINVAL;
-+
-+	switch (enc & DW_EH_PE_FORM) {
-+	case DW_EH_PE_absptr:
-+		err = cfi_read_bytes(s, buf, ws, is_user);
-+		if (err)
-+			return err;
-+		raw = (ws == 8) ? (s64)cfi_get_u64(buf) :
-+				  (s64)cfi_get_u32(buf);
-+		break;
-+	case DW_EH_PE_udata2:
-+		err = cfi_read_bytes(s, buf, 2, is_user);
-+		if (err)
-+			return err;
-+		raw = cfi_get_u16(buf);
-+		break;
-+	case DW_EH_PE_sdata2:
-+		err = cfi_read_bytes(s, buf, 2, is_user);
-+		if (err)
-+			return err;
-+		raw = (s16)cfi_get_u16(buf);
-+		break;
-+	case DW_EH_PE_udata4:
-+		err = cfi_read_bytes(s, buf, 4, is_user);
-+		if (err)
-+			return err;
-+		raw = cfi_get_u32(buf);
-+		break;
-+	case DW_EH_PE_sdata4:
-+		err = cfi_read_bytes(s, buf, 4, is_user);
-+		if (err)
-+			return err;
-+		raw = (s32)cfi_get_u32(buf);
-+		break;
-+	case DW_EH_PE_udata8:
-+	case DW_EH_PE_sdata8:
-+		err = cfi_read_bytes(s, buf, 8, is_user);
-+		if (err)
-+			return err;
-+		raw = (s64)cfi_get_u64(buf);
-+		break;
-+	case DW_EH_PE_uleb128: {
-+		u32 uval;
-+
-+		err = cfi_read_uleb128_u32(s, &uval, is_user);
-+		if (err)
-+			return err;
-+		raw = uval;
-+		break;
-+	}
-+	case DW_EH_PE_sleb128: {
-+		s32 sval;
-+
-+		err = cfi_read_sleb128_s32(s, &sval, is_user);
-+		if (err)
-+			return err;
-+		raw = sval;
-+		break;
-+	}
-+	default:
-+		return -EINVAL;
-+	}
-+
-+	switch (enc & DW_EH_PE_ADJUST) {
-+	case DW_EH_PE_abs:
-+		*out = (unsigned long)raw;
-+		break;
-+	case DW_EH_PE_pcrel:
-+		*out = field_addr + (unsigned long)raw;
-+		break;
-+	case DW_EH_PE_datarel:
-+		if (!datarel_base)
-+			return -EINVAL;
-+		*out = datarel_base + (unsigned long)raw;
-+		break;
-+	default:
-+		return -EINVAL;
-+	}
-+
-+	if (ws == 4)
-+		*out = (u32)*out;
-+
-+	return 0;
-+}
-+
-+/**
-+ * cfi_factored_offset() - Multiply a CFI factored offset by CIE data_align
-+ * @factor_operand: Unfactored signed or unsigned offset operand.
-+ * @data_align: Signed CIE data alignment factor (e.g. -8 on 64-bit targets).
-+ * @out: Output byte offset validated to fit in s32.
-+ *
-+ * Return: 0 on success, or -EOVERFLOW if the product exceeds [S32_MIN, S32_MAX].
-+ */
-+static __always_inline int cfi_factored_offset(s64 factor_operand,
-+					       s32 data_align, s32 *out)
-+{
-+	s64 prod;
-+
-+	if (unlikely(check_mul_overflow(factor_operand, (s64)data_align, &prod)))
-+		return -EOVERFLOW;
-+	if (unlikely(prod < S32_MIN || prod > S32_MAX))
-+		return -EOVERFLOW;
-+
-+	*out = (s32)prod;
-+	return 0;
-+}
-+
-+static __always_inline bool cfi_cfa_is_reg_off(const struct dwarf_cfi_row *row)
-+{
-+	return row->cfa_rule == DWARF_CFI_CFA_SP ||
-+	       row->cfa_rule == DWARF_CFI_CFA_FP ||
-+	       row->cfa_rule == DWARF_CFI_CFA_REGISTER;
-+}
-+
-+static __always_inline bool cfi_reg_is_tracked(u32 reg,
-+					       const struct dwarf_cfi_arch *arch,
-+					       u8 ra_reg)
-+{
-+	return reg == arch->fp_reg || reg == ra_reg || reg == arch->sp_reg;
-+}
-+
-+/**
-+ * cfi_set_cfa_reg() - Classify and assign a DWARF CFA base register
-+ * @reg: DWARF register number from DW_CFA_def_cfa* / DW_CFA_def_cfa_register.
-+ * @arch: Target architecture DWARF register descriptor.
-+ * @row: Unwind row whose @cfa_rule and @cfa_reg fields are updated.
-+ *
-+ * Maps @arch->sp_reg to %DWARF_CFI_CFA_SP, @arch->fp_reg to %DWARF_CFI_CFA_FP,
-+ * and any other byte-sized register to %DWARF_CFI_CFA_REGISTER (used for
-+ * transient DRAP or stack-clash scratch registers).
-+ *
-+ * Return: 0 on success, or -EINVAL if @reg exceeds U8_MAX.
-+ */
-+static __always_inline int cfi_set_cfa_reg(u32 reg,
-+					   const struct dwarf_cfi_arch *arch,
-+					   struct dwarf_cfi_row *row)
-+{
-+	if (reg > U8_MAX)
-+		return -EINVAL;
-+	if (reg == arch->sp_reg) {
-+		row->cfa_rule = DWARF_CFI_CFA_SP;
-+		row->cfa_reg = (u8)reg;
-+		return 0;
-+	}
-+	if (reg == arch->fp_reg) {
-+		row->cfa_rule = DWARF_CFI_CFA_FP;
-+		row->cfa_reg = (u8)reg;
-+		return 0;
-+	}
-+	/*
-+	 * Allow transient prologue/epilogue DRAP scratch registers so scanning
-+	 * reaches the body's FP/FP_INDIRECT state (or recovers from pt_regs).
-+	 */
-+	row->cfa_rule = DWARF_CFI_CFA_REGISTER;
-+	row->cfa_reg = (u8)reg;
-+	return 0;
-+}
-+
-+/**
-+ * cfi_parse_breg_expr() - Match the fixed DRAP / sigreturn DWARF expression
-+ * @s: Active CFI stream positioned at the expression payload.
-+ * @expr_len: Declared byte length of the DWARF expression.
-+ * @expect_deref: True when a trailing DW_OP_deref is required (CFA expression);
-+ *                false for register save-location expressions.
-+ * @arch: Target architecture DWARF register descriptor.
-+ * @is_fp: Output flag set true for DW_OP_breg(fp_reg), false for sp_reg.
-+ * @off: Output signed SLEB128 byte offset from FP or SP.
-+ * @is_user: Compile-time constant selecting user-window vs. direct kmem mode.
-+ *
-+ * Strictly matches only ``DW_OP_breg(fp_reg | sp_reg) <sleb128> [DW_OP_deref]``
-+ * within an 8-byte stack buffer (guarded with barrier_nospec()). All general
-+ * Turing-complete DWARF expressions are rejected.
-+ *
-+ * Return: 0 on match, -EINVAL if unsupported/malformed, or -EFAULT.
-+ */
-+static __always_inline int
-+cfi_parse_breg_expr(struct dwarf_cfi_stream *s, u32 expr_len,
-+		    bool expect_deref, const struct dwarf_cfi_arch *arch,
-+		    bool *is_fp, s32 *off, bool is_user)
-+{
-+	struct dwarf_cfi_stream es;
-+	u32 min_len = expect_deref ? 3 : 2;
-+	u32 max_len = expect_deref ? 7 : 6;
-+	u8 expr_buf[8], op0;
-+	int err;
-+
-+	if (expr_len < min_len || expr_len > max_len)
-+		return -EINVAL;
-+	/* Prevent Spectre v1.1 speculative stack overflow of expr_buf[8] */
-+	barrier_nospec();
-+
-+	err = cfi_read_bytes(s, expr_buf, expr_len, is_user);
-+	if (err)
-+		return err;
-+
-+	if (expect_deref && expr_buf[expr_len - 1] != DW_OP_deref)
-+		return -EINVAL;
-+
-+	cfi_stream_init_kmem(&es, expr_buf, expr_len - (expect_deref ? 1 : 0));
-+	err = cfi_read_u8(&es, &op0, /*is_user=*/false);
-+	if (err)
-+		return err;
-+
-+	if (arch->fp_reg <= 31 && op0 == (u8)(DW_OP_breg0 + arch->fp_reg))
-+		*is_fp = true;
-+	else if (arch->sp_reg <= 31 && op0 == (u8)(DW_OP_breg0 + arch->sp_reg))
-+		*is_fp = false;
-+	else
-+		return -EINVAL;
-+
-+	err = cfi_read_sleb128_s32(&es, off, /*is_user=*/false);
-+	if (err || !cfi_stream_empty(&es, /*is_user=*/false))
-+		return -EINVAL;
-+
-+	return 0;
-+}
-+
-+/**
-+ * cfi_parse_indirect_cfa_expr() - Parse a DW_CFA_def_cfa_expression rule
-+ * @s: Active CFI stream positioned at the expression payload.
-+ * @expr_len: Declared byte length of the expression.
-+ * @arch: Target architecture DWARF register descriptor.
-+ * @row: Unwind row updated to %DWARF_CFI_CFA_FP_INDIRECT or
-+ *       %DWARF_CFI_CFA_SP_INDIRECT on success.
-+ * @is_user: Compile-time constant selecting user-window vs. direct kmem mode.
-+ *
-+ * Accepts only indirect DRAP (``*(FP + off)``) and signal-trampoline
-+ * (``*(SP + off)``) CFA expressions.
-+ *
-+ * Return: 0 on success, -EINVAL if unsupported, or -EFAULT on user fault.
-+ */
-+static __always_inline int
-+cfi_parse_indirect_cfa_expr(struct dwarf_cfi_stream *s, u32 expr_len,
-+			    const struct dwarf_cfi_arch *arch,
-+			    struct dwarf_cfi_row *row, bool is_user)
-+{
-+	bool is_fp;
-+	s32 off;
-+	int err;
-+
-+	err = cfi_parse_breg_expr(s, expr_len, /*expect_deref=*/true, arch,
-+				  &is_fp, &off, is_user);
-+	if (err)
-+		return err;
-+
-+	row->cfa_rule = is_fp ? DWARF_CFI_CFA_FP_INDIRECT :
-+				DWARF_CFI_CFA_SP_INDIRECT;
-+	row->cfa_off = off;
-+	return 0;
-+}
-+
-+/**
-+ * cfi_parse_reg_expr() - Parse a DW_CFA_expression rule for a tracked register
-+ * @s: Active CFI stream positioned at the expression payload.
-+ * @reg: Target DWARF register number (already verified tracked).
-+ * @expr_len: Declared byte length of the expression.
-+ * @arch: Target architecture DWARF register descriptor.
-+ * @ra_reg: Active CIE return-address column number.
-+ * @row: Unwind row updated with %DWARF_CFI_RULE_FP_OFFSET or
-+ *       %DWARF_CFI_RULE_SP_OFFSET on success.
-+ * @is_user: Compile-time constant selecting user-window vs. direct kmem mode.
-+ *
-+ * Accepts FP saved via FP/SP offset (DRAP/sigframe), RA saved via SP offset
-+ * (sigframe), and SP saved via SP offset when matching an indirect SP CFA.
-+ *
-+ * Return: 0 on success, -EINVAL if unsupported, or -EFAULT on user fault.
-+ */
-+static __always_inline int
-+cfi_parse_reg_expr(struct dwarf_cfi_stream *s, u32 reg, u32 expr_len,
-+		   const struct dwarf_cfi_arch *arch, u8 ra_reg,
-+		   struct dwarf_cfi_row *row, bool is_user)
-+{
-+	enum dwarf_cfi_rule rule;
-+	bool is_fp;
-+	s32 off;
-+	int err;
-+
-+	err = cfi_parse_breg_expr(s, expr_len, /*expect_deref=*/false, arch,
-+				  &is_fp, &off, is_user);
-+	if (err)
-+		return err;
-+
-+	rule = is_fp ? DWARF_CFI_RULE_FP_OFFSET : DWARF_CFI_RULE_SP_OFFSET;
-+	if (reg == arch->fp_reg) {
-+		row->fp_rule = rule;
-+		row->fp_reg = 0;
-+		row->fp_off = off;
-+		return 0;
-+	}
-+	if (reg == ra_reg && rule == DWARF_CFI_RULE_SP_OFFSET) {
-+		row->ra_rule = rule;
-+		row->ra_reg = 0;
-+		row->ra_off = off;
-+		return 0;
-+	}
-+	if (reg == arch->sp_reg && rule == DWARF_CFI_RULE_SP_OFFSET &&
-+	    row->cfa_rule == DWARF_CFI_CFA_SP_INDIRECT && off == row->cfa_off) {
-+		row->sp_rule = rule;
-+		row->sp_reg = 0;
-+		row->sp_off = off;
-+		return 0;
-+	}
-+
-+	return -EINVAL;
-+}
-+
-+/**
-+ * cfi_apply_reg_rule() - Update the recovery rule for SP, FP, or RA in @row
-+ * @reg: DWARF register number being updated.
-+ * @rule: Recovery rule (&enum dwarf_cfi_rule).
-+ * @src_reg: Source DWARF register number for %DWARF_CFI_RULE_REGISTER (else 0).
-+ * @off: Signed byte offset for offset/val_offset rules (else 0).
-+ * @arch: Target architecture DWARF register descriptor.
-+ * @ra_reg: Active CIE return-address column number.
-+ * @row: Unwind row to update; non-tracked GPRs are intentionally ignored.
-+ */
-+static __always_inline void
-+cfi_apply_reg_rule(u32 reg, enum dwarf_cfi_rule rule, u8 src_reg, s32 off,
-+		   const struct dwarf_cfi_arch *arch, u8 ra_reg,
-+		   struct dwarf_cfi_row *row)
-+{
-+	if (reg == arch->fp_reg) {
-+		row->fp_rule = rule;
-+		row->fp_reg = src_reg;
-+		row->fp_off = off;
-+	} else if (reg == ra_reg) {
-+		row->ra_rule = rule;
-+		row->ra_reg = src_reg;
-+		row->ra_off = off;
-+	} else if (reg == arch->sp_reg) {
-+		row->sp_rule = rule;
-+		row->sp_reg = src_reg;
-+		row->sp_off = off;
-+	}
-+	/* All other general-purpose registers are intentionally ignored. */
-+}
-+
-+/**
-+ * cfi_restore_reg() - Reset a tracked register's rule to its CIE initial state
-+ * @reg: DWARF register number from DW_CFA_restore / DW_CFA_restore_extended.
-+ * @arch: Target architecture DWARF register descriptor.
-+ * @ra_reg: Active CIE return-address column number.
-+ * @cie_row: Initial unwind row evaluated from the CIE.
-+ * @row: Active FDE unwind row to update.
-+ */
-+static __always_inline void
-+cfi_restore_reg(u32 reg, const struct dwarf_cfi_arch *arch, u8 ra_reg,
-+		const struct dwarf_cfi_row *cie_row, struct dwarf_cfi_row *row)
-+{
-+	if (reg == arch->fp_reg) {
-+		row->fp_rule = cie_row->fp_rule;
-+		row->fp_reg = cie_row->fp_reg;
-+		row->fp_off = cie_row->fp_off;
-+	} else if (reg == ra_reg) {
-+		row->ra_rule = cie_row->ra_rule;
-+		row->ra_reg = cie_row->ra_reg;
-+		row->ra_off = cie_row->ra_off;
-+	} else if (reg == arch->sp_reg) {
-+		row->sp_rule = cie_row->sp_rule;
-+		row->sp_reg = cie_row->sp_reg;
-+		row->sp_off = cie_row->sp_off;
-+	}
-+}
-+
-+/**
-+ * cfi_advance_pc() - Advance the interpreter's current PC monotonically
-+ * @loc: Current PC updated in place by @delta * @code_align.
-+ * @delta: Unsigned advance delta from DW_CFA_advance_loc*.
-+ * @code_align: CIE code alignment factor.
-+ *
-+ * Return: 0 on success, or -EOVERFLOW if the multiplication or addition wraps.
-+ */
-+static __always_inline int cfi_advance_pc(unsigned long *loc, u32 delta,
-+					  u32 code_align)
-+{
-+	unsigned long step;
-+
-+	if (likely(code_align == 1)) {
-+		if (unlikely(check_add_overflow(*loc, (unsigned long)delta, loc)))
-+			return -EOVERFLOW;
-+		return 0;
-+	}
-+
-+	if (check_mul_overflow((unsigned long)delta, (unsigned long)code_align, &step) ||
-+	    check_add_overflow(*loc, step, loc))
-+		return -EOVERFLOW;
-+	return 0;
-+}
-+
-+/**
-+ * cfi_apply_factored_reg() - Scale a factored offset and apply it to @reg
-+ * @reg: Target DWARF register number (non-tracked GPRs are silently ignored).
-+ * @factor: Unfactored offset operand to multiply by @cie->data_align.
-+ * @rule: %DWARF_CFI_RULE_OFFSET or %DWARF_CFI_RULE_VAL_OFFSET (SP only).
-+ * @cie: Parsed CIE providing @data_align and @ra_reg.
-+ * @arch: Target architecture DWARF register descriptor.
-+ * @row: Active unwind row to update.
-+ *
-+ * Return: 0 on success, -EINVAL for non-SP val_offset, or -EOVERFLOW.
-+ */
-+static __always_inline int
-+cfi_apply_factored_reg(u32 reg, s64 factor, enum dwarf_cfi_rule rule,
-+		       const struct dwarf_cfi_cie *cie,
-+		       const struct dwarf_cfi_arch *arch,
-+		       struct dwarf_cfi_row *row)
-+{
-+	s32 off;
-+	int err;
-+
-+	if (!cfi_reg_is_tracked(reg, arch, cie->ra_reg))
-+		return 0;
-+	if (rule == DWARF_CFI_RULE_VAL_OFFSET && reg != arch->sp_reg)
-+		return -EINVAL;
-+
-+	err = cfi_factored_offset(factor, cie->data_align, &off);
-+	if (err)
-+		return err;
-+
-+	cfi_apply_reg_rule(reg, rule, /*src_reg=*/0, off, arch, cie->ra_reg,
-+			   row);
-+	return 0;
-+}
-+
-+/**
-+ * dwarf_cfi_exec_insns() - Execute standard DWARF CFA bytecode up to @target_pc
-+ * @s: Active CFI bytecode stream (CIE initial instructions or FDE program).
-+ * @cie: Parsed CIE attributes (@code_align, @data_align, @ra_reg).
-+ * @arch: Target architecture DWARF register descriptor.
-+ * @cie_row: Initial CIE row used by DW_CFA_restore* (NULL when executing CIE).
-+ * @row: Unwind row updated in place through @target_pc.
-+ * @check_pc: True for FDE execution (stop once @loc > @target_pc); false for
-+ *            CIE initial instructions (run to end of stream).
-+ * @start_pc: Initial PC of the FDE (0 when @check_pc is false).
-+ * @target_pc: Target instruction pointer to evaluate @row at.
-+ * @is_user: Compile-time constant selecting user-window vs. direct kmem mode.
-+ *
-+ * Callers pass unmodified standard .eh_frame bytecode; this interpreter
-+ * enforces the Minimal DWARF CFI subset in a single forward pass with a
-+ * %DWARF_CFI_MAX_STATE_STACK-entry remember/restore stack and zero
-+ * allocations. Only CFA, SP, FP, and the CIE's RA column are tracked:
-+ *
-+ * - Parsed and ignored (stream stays synchronized, returns 0): rules for
-+ *   non-tracked registers (callee-saved GPRs/FPRs/vector registers, including
-+ *   skipping their DW_CFA_{,val_}expression payloads), DW_CFA_GNU_args_size,
-+ *   and DW_CFA_nop.
-+ * - Rejected with -EINVAL (or -EOVERFLOW) so callers can fall back to FP
-+ *   unwinding rather than mis-unwinding: backward/absolute PC jumps
-+ *   (DW_CFA_set_loc), unknown opcodes, general DWARF expressions on CFA or
-+ *   tracked registers outside the fixed DRAP/sigreturn breg patterns, non-SP
-+ *   DW_CFA_val_offset*, state-stack overflow/underflow, and invalid CFA or
-+ *   register transitions.
-+ *
-+ * Execution stops as soon as @loc > @target_pc when @check_pc is true, so
-+ * unsupported opcodes appearing only after @target_pc are never reached.
-+ *
-+ * Return: 0 on success, -EINVAL / -EOVERFLOW on unsupported or malformed
-+ * bytecode, or -EFAULT on user memory fault.
-+ */
-+static __always_inline int
-+dwarf_cfi_exec_insns(struct dwarf_cfi_stream *s,
-+		     const struct dwarf_cfi_cie *cie,
-+		     const struct dwarf_cfi_arch *arch,
-+		     const struct dwarf_cfi_row *cie_row,
-+		     struct dwarf_cfi_row *row,
-+		     bool check_pc, unsigned long start_pc,
-+		     unsigned long target_pc, bool is_user)
-+{
-+	struct dwarf_cfi_row state_stack[DWARF_CFI_MAX_STATE_STACK];
-+	unsigned int stack_depth = 0;
-+	unsigned long loc = start_pc;
-+
-+	while (!cfi_stream_empty(s, is_user) && (!check_pc || loc <= target_pc)) {
-+		u8 op, hi, lo;
-+		u32 reg, uval;
-+		s32 sval, off;
-+		int err;
-+
-+		err = cfi_read_u8(s, &op, is_user);
-+		if (err)
-+			return err;
-+
-+		hi = op & 0xc0;
-+		lo = op & 0x3f;
-+
-+		if (hi == 0x40) {
-+			/* DW_CFA_advance_loc */
-+			err = cfi_advance_pc(&loc, lo, cie->code_align);
-+			if (err)
-+				return err;
-+			continue;
-+		}
-+		if (hi == 0x80) {
-+			/* DW_CFA_offset */
-+			err = cfi_read_uleb128_u32(s, &uval, is_user);
-+			if (err)
-+				return err;
-+			err = cfi_apply_factored_reg(lo, uval,
-+						     DWARF_CFI_RULE_OFFSET,
-+						     cie, arch, row);
-+			if (err)
-+				return err;
-+			continue;
-+		}
-+		if (hi == 0xc0) {
-+			/* DW_CFA_restore */
-+			if (cie_row)
-+				cfi_restore_reg(lo, arch, cie->ra_reg, cie_row, row);
-+			continue;
-+		}
-+
-+		switch (op) {
-+		case DW_CFA_nop:
-+			break;
-+
-+		case DW_CFA_advance_loc1: {
-+			u8 d8;
-+
-+			err = cfi_read_u8(s, &d8, is_user);
-+			if (err)
-+				return err;
-+			err = cfi_advance_pc(&loc, d8, cie->code_align);
-+			if (err)
-+				return err;
-+			break;
-+		}
-+
-+		case DW_CFA_advance_loc2: {
-+			u8 b2[2];
-+
-+			err = cfi_read_bytes(s, b2, 2, is_user);
-+			if (err)
-+				return err;
-+			err = cfi_advance_pc(&loc, cfi_get_u16(b2),
-+					     cie->code_align);
-+			if (err)
-+				return err;
-+			break;
-+		}
-+
-+		case DW_CFA_advance_loc4: {
-+			u8 b4[4];
-+
-+			err = cfi_read_bytes(s, b4, 4, is_user);
-+			if (err)
-+				return err;
-+			err = cfi_advance_pc(&loc, cfi_get_u32(b4),
-+					     cie->code_align);
-+			if (err)
-+				return err;
-+			break;
-+		}
-+
-+		case DW_CFA_def_cfa:
-+			err = cfi_read_uleb128_u32(s, &reg, is_user);
-+			if (err)
-+				return err;
-+			err = cfi_read_uleb128_u32(s, &uval, is_user);
-+			if (err)
-+				return err;
-+			if (uval > (u32)S32_MAX)
-+				return -EOVERFLOW;
-+			err = cfi_set_cfa_reg(reg, arch, row);
-+			if (err)
-+				return err;
-+			row->cfa_off = (s32)uval;
-+			break;
-+
-+		case DW_CFA_def_cfa_sf:
-+			err = cfi_read_uleb128_u32(s, &reg, is_user);
-+			if (err)
-+				return err;
-+			err = cfi_read_sleb128_s32(s, &sval, is_user);
-+			if (err)
-+				return err;
-+			err = cfi_factored_offset(sval, cie->data_align, &off);
-+			if (err)
-+				return err;
-+			err = cfi_set_cfa_reg(reg, arch, row);
-+			if (err)
-+				return err;
-+			row->cfa_off = off;
-+			break;
-+
-+		case DW_CFA_def_cfa_register:
-+			if (!cfi_cfa_is_reg_off(row))
-+				return -EINVAL;
-+			err = cfi_read_uleb128_u32(s, &reg, is_user);
-+			if (err)
-+				return err;
-+			err = cfi_set_cfa_reg(reg, arch, row);
-+			if (err)
-+				return err;
-+			break;
-+
-+		case DW_CFA_def_cfa_offset:
-+			if (!cfi_cfa_is_reg_off(row))
-+				return -EINVAL;
-+			err = cfi_read_uleb128_u32(s, &uval, is_user);
-+			if (err)
-+				return err;
-+			if (uval > (u32)S32_MAX)
-+				return -EOVERFLOW;
-+			row->cfa_off = (s32)uval;
-+			break;
-+
-+		case DW_CFA_def_cfa_offset_sf:
-+			if (!cfi_cfa_is_reg_off(row))
-+				return -EINVAL;
-+			err = cfi_read_sleb128_s32(s, &sval, is_user);
-+			if (err)
-+				return err;
-+			err = cfi_factored_offset(sval, cie->data_align, &off);
-+			if (err)
-+				return err;
-+			row->cfa_off = off;
-+			break;
-+
-+		case DW_CFA_offset_extended:
-+		case DW_CFA_GNU_negative_offset_extended:
-+		case DW_CFA_val_offset: {
-+			enum dwarf_cfi_rule rule = op == DW_CFA_val_offset ?
-+				DWARF_CFI_RULE_VAL_OFFSET :
-+				DWARF_CFI_RULE_OFFSET;
-+			s64 factor;
-+
-+			err = cfi_read_uleb128_u32(s, &reg, is_user);
-+			if (err)
-+				return err;
-+			err = cfi_read_uleb128_u32(s, &uval, is_user);
-+			if (err)
-+				return err;
-+			factor = op == DW_CFA_GNU_negative_offset_extended ?
-+				 -(s64)uval : (s64)uval;
-+			err = cfi_apply_factored_reg(reg, factor, rule,
-+						     cie, arch, row);
-+			if (err)
-+				return err;
-+			break;
-+		}
-+
-+		case DW_CFA_offset_extended_sf:
-+		case DW_CFA_val_offset_sf: {
-+			enum dwarf_cfi_rule rule = op == DW_CFA_val_offset_sf ?
-+				DWARF_CFI_RULE_VAL_OFFSET :
-+				DWARF_CFI_RULE_OFFSET;
-+
-+			err = cfi_read_uleb128_u32(s, &reg, is_user);
-+			if (err)
-+				return err;
-+			err = cfi_read_sleb128_s32(s, &sval, is_user);
-+			if (err)
-+				return err;
-+			err = cfi_apply_factored_reg(reg, sval, rule,
-+						     cie, arch, row);
-+			if (err)
-+				return err;
-+			break;
-+		}
-+
-+		case DW_CFA_restore_extended:
-+			err = cfi_read_uleb128_u32(s, &reg, is_user);
-+			if (err)
-+				return err;
-+			if (cie_row)
-+				cfi_restore_reg(reg, arch, cie->ra_reg, cie_row, row);
-+			break;
-+
-+		case DW_CFA_undefined:
-+			err = cfi_read_uleb128_u32(s, &reg, is_user);
-+			if (err)
-+				return err;
-+			cfi_apply_reg_rule(reg, DWARF_CFI_RULE_UNDEFINED,
-+					   /*src_reg=*/0, /*off=*/0, arch,
-+					   cie->ra_reg, row);
-+			break;
-+
-+		case DW_CFA_same_value:
-+			err = cfi_read_uleb128_u32(s, &reg, is_user);
-+			if (err)
-+				return err;
-+			if (reg == arch->sp_reg) {
-+				/*
-+				 * sp_rule == DWARF_CFI_RULE_SAME means caller
-+				 * SP equals CFA; explicit DW_CFA_same_value on
-+				 * SP means caller SP retains current SP.
-+				 */
-+				cfi_apply_reg_rule(reg, DWARF_CFI_RULE_REGISTER,
-+						   arch->sp_reg, /*off=*/0,
-+						   arch, cie->ra_reg, row);
-+			} else if (reg == cie->ra_reg &&
-+				   cie->ra_reg != arch->ra_reg) {
-+				cfi_apply_reg_rule(reg, DWARF_CFI_RULE_REGISTER,
-+						   cie->ra_reg, /*off=*/0, arch,
-+						   cie->ra_reg, row);
-+			} else {
-+				cfi_apply_reg_rule(reg, DWARF_CFI_RULE_SAME,
-+						   /*src_reg=*/0, /*off=*/0,
-+						   arch, cie->ra_reg, row);
-+			}
-+			break;
-+
-+		case DW_CFA_remember_state:
-+			if (stack_depth >= DWARF_CFI_MAX_STATE_STACK)
-+				return -EINVAL;
-+			stack_depth = array_index_nospec(stack_depth,
-+							 DWARF_CFI_MAX_STATE_STACK);
-+			state_stack[stack_depth++] = *row;
-+			break;
-+
-+		case DW_CFA_restore_state: {
-+			unsigned int idx;
-+
-+			if (!stack_depth)
-+				return -EINVAL;
-+			idx = array_index_nospec(stack_depth - 1,
-+						 DWARF_CFI_MAX_STATE_STACK);
-+			stack_depth = idx;
-+			*row = state_stack[idx];
-+			break;
-+		}
-+
-+		case DW_CFA_GNU_args_size:
-+			err = cfi_read_uleb128_u32(s, &uval, is_user);
-+			if (err)
-+				return err;
-+			break;
-+
-+		case DW_CFA_AARCH64_negate_ra_state:
-+			if (arch->ws != 8 || arch->ra_reg != 30)
-+				return -EINVAL;
-+			row->ra_signed = !row->ra_signed;
-+			break;
-+
-+		case DW_CFA_register:
-+			err = cfi_read_uleb128_u32(s, &reg, is_user);
-+			if (err)
-+				return err;
-+			err = cfi_read_uleb128_u32(s, &uval, is_user);
-+			if (err)
-+				return err;
-+			if (cfi_reg_is_tracked(reg, arch, cie->ra_reg)) {
-+				if (uval > U8_MAX)
-+					return -EINVAL;
-+				cfi_apply_reg_rule(reg, DWARF_CFI_RULE_REGISTER,
-+						   (u8)uval, /*off=*/0, arch,
-+						   cie->ra_reg, row);
-+			}
-+			break;
-+
-+		case DW_CFA_def_cfa_expression:
-+			err = cfi_read_uleb128_u32(s, &uval, is_user);
-+			if (err)
-+				return err;
-+			err = cfi_parse_indirect_cfa_expr(s, uval, arch, row,
-+							  is_user);
-+			if (err)
-+				return err;
-+			break;
-+
-+		case DW_CFA_expression:
-+			err = cfi_read_uleb128_u32(s, &reg, is_user);
-+			if (err)
-+				return err;
-+			err = cfi_read_uleb128_u32(s, &uval, is_user);
-+			if (err)
-+				return err;
-+			if (cfi_reg_is_tracked(reg, arch, cie->ra_reg)) {
-+				err = cfi_parse_reg_expr(s, reg, uval, arch,
-+							 cie->ra_reg, row,
-+							 is_user);
-+				if (err)
-+					return err;
-+				break;
-+			}
-+			err = cfi_skip_bytes(s, uval, is_user);
-+			if (err)
-+				return err;
-+			break;
-+
-+		case DW_CFA_val_expression:
-+			err = cfi_read_uleb128_u32(s, &reg, is_user);
-+			if (err)
-+				return err;
-+			err = cfi_read_uleb128_u32(s, &uval, is_user);
-+			if (err)
-+				return err;
-+			if (cfi_reg_is_tracked(reg, arch, cie->ra_reg))
-+				return -EINVAL;
-+			err = cfi_skip_bytes(s, uval, is_user);
-+			if (err)
-+				return err;
-+			break;
-+
-+		/*
-+		 * Strictly rejected: backward PC jumps and unknown opcodes.
-+		 */
-+		case DW_CFA_set_loc:
-+		default:
-+			return -EINVAL;
-+		}
-+	}
-+
-+	return 0;
-+}
-+
-+/**
-+ * dwarf_cfi_parse_cie() - Parse a CIE record and evaluate its initial rules
-+ * @s: Active CFI stream positioned at the CIE version byte (after length + id).
-+ * @arch: Target architecture DWARF register descriptor.
-+ * @cie: Output parsed CIE attributes.
-+ * @cie_row: Output initial unwind row produced by the CIE's initial CFA program.
-+ * @is_user: Compile-time constant selecting user-window vs. direct kmem mode.
-+ *
-+ * Supports CIE versions 1, 3, and 4 and the 'z' augmentation string flags
-+ * ('R' FDE encoding, 'L' LSDA encoding, 'P' personality skipped without deref,
-+ * 'S' signal frame, and 'B' AArch64 B-key). Initializes @cie_row with
-+ * @arch->sp_off (e.g. -160 on s390) and any non-default CIE return-address
-+ * register before running dwarf_cfi_exec_insns().
-+ *
-+ * Return: 0 on success, -EINVAL / -EOVERFLOW on invalid CIE, or -EFAULT.
-+ */
-+static __always_inline int
-+dwarf_cfi_parse_cie(struct dwarf_cfi_stream *s,
-+		    const struct dwarf_cfi_arch *arch,
-+		    struct dwarf_cfi_cie *cie,
-+		    struct dwarf_cfi_row *cie_row,
-+		    bool is_user)
-+{
-+	char aug[8];
-+	unsigned int aug_idx = 0;
-+	u8 version;
-+	u32 ra_col;
-+	int err;
-+
-+	memset(cie, 0, sizeof(*cie));
-+	cie->fde_enc = DW_EH_PE_absptr;
-+
-+	err = cfi_read_u8(s, &version, is_user);
-+	if (err)
-+		return err;
-+	if (version != 1 && version != 3 && version != 4)
-+		return -EINVAL;
-+
-+	/* Read NUL-terminated augmentation string (bounded to 7 chars) */
-+	for (;;) {
-+		u8 ch;
-+
-+		err = cfi_read_u8(s, &ch, is_user);
-+		if (err)
-+			return err;
-+		if (ch == '\0') {
-+			aug[aug_idx] = '\0';
-+			break;
-+		}
-+		if (aug_idx >= sizeof(aug) - 1)
-+			return -EINVAL;
-+		aug_idx = array_index_nospec(aug_idx, sizeof(aug) - 1);
-+		aug[aug_idx++] = (char)ch;
-+	}
-+
-+	if (version == 4) {
-+		u8 addr_sz, seg_sz;
-+
-+		err = cfi_read_u8(s, &addr_sz, is_user);
-+		if (err)
-+			return err;
-+		err = cfi_read_u8(s, &seg_sz, is_user);
-+		if (err)
-+			return err;
-+		if (addr_sz != arch->ws || seg_sz != 0)
-+			return -EINVAL;
-+	}
-+
-+	err = cfi_read_uleb128_u32(s, &cie->code_align, is_user);
-+	if (err)
-+		return err;
-+	err = cfi_read_sleb128_s32(s, &cie->data_align, is_user);
-+	if (err)
-+		return err;
-+	if (!cie->code_align || !cie->data_align)
-+		return -EINVAL;
-+
-+	if (version == 1) {
-+		u8 ra8;
-+
-+		err = cfi_read_u8(s, &ra8, is_user);
-+		if (err)
-+			return err;
-+		ra_col = ra8;
++	unsigned long res;
++
++	if (off >= 0) {
++		if (check_add_overflow(base, (unsigned long)off, &res))
++			return false;
 +	} else {
-+		err = cfi_read_uleb128_u32(s, &ra_col, is_user);
-+		if (err)
-+			return err;
-+	}
-+	if (ra_col > U8_MAX || ra_col == arch->sp_reg || ra_col == arch->fp_reg)
-+		return -EINVAL;
-+	cie->ra_reg = (u8)ra_col;
++		unsigned long mag = (unsigned long)(-(s64)off);
 +
-+	if (aug[0] == 'z') {
-+		u32 aug_len;
-+		unsigned long aug_end;
-+		unsigned int i;
-+
-+		cie->has_z = true;
-+		err = cfi_read_uleb128_u32(s, &aug_len, is_user);
-+		if (err)
-+			return err;
-+		if (aug_len > DWARF_CFI_MAX_CIE_LEN)
-+			return -EINVAL;
-+
-+		aug_end = cfi_stream_addr(s) + aug_len;
-+		for (i = 1; aug[i] != '\0'; i++) {
-+			u8 enc;
-+			int psize;
-+
-+			if (cfi_stream_addr(s) > aug_end)
-+				return -EINVAL;
-+
-+			switch (aug[i]) {
-+			case 'R':
-+				err = cfi_read_u8(s, &cie->fde_enc, is_user);
-+				if (err)
-+					return err;
-+				if ((cie->fde_enc & DW_EH_PE_indirect) ||
-+				    (cie->fde_enc & DW_EH_PE_ADJUST) == DW_EH_PE_datarel)
-+					return -EINVAL;
-+				break;
-+			case 'L':
-+				/* LSDA encoding byte; never dereferenced */
-+				err = cfi_read_u8(s, &enc, is_user);
-+				if (err)
-+					return err;
-+				break;
-+			case 'P':
-+				/* Personality encoding + pointer; skipped without deref */
-+				err = cfi_read_u8(s, &enc, is_user);
-+				if (err)
-+					return err;
-+				psize = cfi_encoded_ptr_size(enc, arch->ws);
-+				if (psize < 0)
-+					return psize;
-+				err = cfi_skip_bytes(s, psize, is_user);
-+				if (err)
-+					return err;
-+				break;
-+			case 'S':
-+				cie->signal = true;
-+				break;
-+			case 'B':
-+				break;
-+			default:
-+				return -EINVAL;
-+			}
-+		}
-+
-+		if (cfi_stream_addr(s) > aug_end)
-+			return -EINVAL;
-+		if (cfi_stream_addr(s) < aug_end) {
-+			err = cfi_skip_bytes(s, aug_end - cfi_stream_addr(s),
-+					     is_user);
-+			if (err)
-+				return err;
-+		}
-+	} else if (aug[0] != '\0') {
-+		return -EINVAL;
++		if (base < mag)
++			return false;
++		res = base - mag;
 +	}
 +
-+	memset(cie_row, 0, sizeof(*cie_row));
-+	if (arch->sp_off) {
-+		cie_row->sp_rule = DWARF_CFI_RULE_VAL_OFFSET;
-+		cie_row->sp_off = arch->sp_off;
-+	}
-+	if (cie->ra_reg != arch->ra_reg) {
-+		cie_row->ra_rule = DWARF_CFI_RULE_REGISTER;
-+		cie_row->ra_reg = cie->ra_reg;
-+	}
-+	cie_row->signal = cie->signal;
++#ifdef CONFIG_COMPAT
++	if (ws == sizeof(u32) && res > U32_MAX)
++		return false;
++#endif
 +
-+	return dwarf_cfi_exec_insns(s, cie, arch, /*cie_row=*/NULL, cie_row,
-+				    /*check_pc=*/false, /*start_pc=*/0,
-+				    /*target_pc=*/0, is_user);
++	*out = res;
++	return true;
 +}
 +
 +/**
-+ * dwarf_cfi_eval_fde_streams() - Evaluate paired CIE and FDE streams at @pc
-+ * @cie_s: Stream positioned at the CIE payload (after its 8-byte header).
-+ * @fde_s: Stream positioned at the FDE payload (after its 8-byte header).
-+ * @pc: Target instruction pointer to evaluate.
-+ * @arch: Target architecture DWARF register descriptor.
-+ * @out_row: Output Minimal DWARF unwind row at @pc.
-+ * @is_user: Compile-time constant selecting user-window vs. direct kmem mode.
++ * get_user_word() - Read one native or compat word from user memory
++ * @word: Output zero-extended word value.
++ * @base: Base user virtual address.
++ * @off: Signed byte offset added to @base via add_user_off().
++ * @ws: User word size in bytes (4 or 8).
 + *
-+ * Parses the CIE, decodes the FDE's [initial_location, initial_location +
-+ * address_range) bounds (using a fast path for the common pcrel|sdata4
-+ * encoding), skips any FDE 'z' augmentation payload (such as LSDA), and runs
-+ * the FDE CFA bytecode up to @pc.
-+ *
-+ * Return: 0 on success, -ENOENT if @pc is outside the FDE's range,
-+ * -EINVAL / -EOVERFLOW on invalid encodings, or -EFAULT on user fault.
++ * Return: 0 on success, or -EFAULT if the address overflows or faults.
 + */
-+static __always_inline int
-+dwarf_cfi_eval_fde_streams(struct dwarf_cfi_stream *cie_s,
-+			   struct dwarf_cfi_stream *fde_s,
-+			   unsigned long pc,
-+			   const struct dwarf_cfi_arch *arch,
-+			   struct dwarf_cfi_row *out_row,
-+			   bool is_user)
-+{
-+	struct dwarf_cfi_cie cie;
-+	struct dwarf_cfi_row cie_row, row;
-+	unsigned long init_loc, pc_range, end_loc;
-+	int err;
-+
-+	err = dwarf_cfi_parse_cie(cie_s, arch, &cie, &cie_row, is_user);
-+	if (err)
-+		return err;
-+
-+	if (likely(cie.fde_enc == (DW_EH_PE_pcrel | DW_EH_PE_sdata4) &&
-+		   fde_s->win_len >= 8 && fde_s->pos <= fde_s->win_len - 8)) {
-+		unsigned long faddr;
-+		s32 rel;
-+		u32 rng;
-+
-+		if (is_user)
-+			barrier_nospec();
-+		faddr = cfi_stream_addr(fde_s);
-+		rel = (s32)cfi_get_u32(fde_s->buf + fde_s->pos);
-+		rng = cfi_get_u32(fde_s->buf + fde_s->pos + 4);
-+
-+		fde_s->pos += 8;
-+		init_loc = faddr + (long)rel;
-+		if (arch->ws == 4)
-+			init_loc = (u32)init_loc;
-+		pc_range = rng;
-+	} else {
-+		u8 range_enc = (cie.fde_enc & DW_EH_PE_FORM) & ~DW_EH_PE_SIGNED;
-+
-+		err = cfi_read_encoded_ptr(fde_s, cie.fde_enc, arch->ws,
-+					   /*datarel_base=*/0, &init_loc,
-+					   is_user);
-+		if (err)
-+			return err;
-+		err = cfi_read_encoded_ptr(fde_s, range_enc, arch->ws,
-+					   /*datarel_base=*/0, &pc_range,
-+					   is_user);
-+		if (err)
-+			return err;
-+	}
-+
-+	if (!pc_range || check_add_overflow(init_loc, pc_range, &end_loc))
-+		return -EINVAL;
-+	if (pc < init_loc || pc >= end_loc)
-+		return -ENOENT;
-+
-+	if (cie.has_z) {
-+		u32 aug_len;
-+
-+		err = cfi_read_uleb128_u32(fde_s, &aug_len, is_user);
-+		if (err)
-+			return err;
-+		err = cfi_skip_bytes(fde_s, aug_len, is_user);
-+		if (err)
-+			return err;
-+	}
-+
-+	row = cie_row;
-+	err = dwarf_cfi_exec_insns(fde_s, &cie, arch, &cie_row, &row,
-+				   /*check_pc=*/true, init_loc, pc, is_user);
-+	if (err)
-+		return err;
-+
-+	*out_row = row;
-+	return 0;
-+}
-+
-+/**
-+ * cfi_resolve_cie_kmem() - Locate and validate an in-kernel FDE's parent CIE
-+ * @fde: Start of the FDE record in kernel memory.
-+ * @cie_delta: Backward byte offset from @fde + 4 (the CIE pointer field) to
-+ *             the CIE record start.
-+ * @eh_start: Start of the containing .eh_frame section.
-+ * @eh_end: End (exclusive) of the containing .eh_frame section.
-+ * @cie_s: Output kernel-memory stream initialized to the CIE payload.
-+ *
-+ * Validates that the CIE stays within [@eh_start, @eh_end), has CIE_id == 0,
-+ * and does not exceed %DWARF_CFI_MAX_CIE_LEN.
-+ *
-+ * Return: 0 on success, or -EINVAL if the CIE pointer or header is invalid.
-+ */
-+static __always_inline int
-+cfi_resolve_cie_kmem(const u8 *fde, u32 cie_delta,
-+		     const u8 *eh_start, const u8 *eh_end,
-+		     struct dwarf_cfi_stream *cie_s)
-+{
-+	const u8 *cie;
-+	u32 cie_len;
-+
-+	if (cie_delta < 4 || (size_t)((fde + 4) - eh_start) < cie_delta)
-+		return -EINVAL;
-+
-+	cie = (fde + 4) - cie_delta;
-+	if (cie < eh_start || cie >= eh_end || (size_t)(eh_end - cie) < 8)
-+		return -EINVAL;
-+
-+	cie_len = cfi_get_u32(cie);
-+	if (cie_len <= 4 || cie_len > DWARF_CFI_MAX_CIE_LEN ||
-+	    (size_t)(eh_end - cie) - 4 < (size_t)cie_len ||
-+	    cfi_get_u32(cie + 4) != 0)
-+		return -EINVAL;
-+
-+	cfi_stream_init_kmem(cie_s, cie + 8, cie_len - 4);
-+	return 0;
-+}
-+
-+/**
-+ * dwarf_cfi_eval_fde_kmem() - Evaluate an in-kernel FDE record at @pc
-+ * @fde: Pointer to the start of the FDE record within [@eh_start, @eh_end).
-+ * @eh_start: Start of the containing kernel/module .eh_frame section.
-+ * @eh_end: End (exclusive) of the containing kernel/module .eh_frame section.
-+ * @pc: Target kernel instruction pointer.
-+ * @arch: Target architecture DWARF register descriptor.
-+ * @out_row: Output Minimal DWARF unwind row at @pc.
-+ *
-+ * Validates CIE/FDE bounds within [@eh_start, @eh_end) and executes the FDE
-+ * directly in kernel memory with zero allocations, making it safe in atomic,
-+ * NMI, and noinstr contexts.
-+ *
-+ * Return: 0 on success, -ENOENT if @pc is outside the FDE's PC range, or
-+ * -EINVAL / -EOVERFLOW if the FDE or CIE is malformed or out of bounds.
-+ */
-+noinstr int dwarf_cfi_eval_fde_kmem(const u8 *fde, const u8 *eh_start,
-+				    const u8 *eh_end, unsigned long pc,
-+				    const struct dwarf_cfi_arch *arch,
-+				    struct dwarf_cfi_row *out_row)
-+{
-+	struct dwarf_cfi_stream cie_s, fde_s;
-+	u32 fde_len, cie_delta;
-+	int err;
-+
-+	if (eh_end < eh_start || fde < eh_start || fde >= eh_end ||
-+	    (size_t)(eh_end - fde) < 8)
-+		return -EINVAL;
-+
-+	fde_len = cfi_get_u32(fde);
-+	cie_delta = cfi_get_u32(fde + 4);
-+	if (fde_len <= 4 || fde_len > DWARF_CFI_MAX_FDE_LEN)
-+		return -EINVAL;
-+	if ((size_t)(eh_end - fde) - 4 < (size_t)fde_len)
-+		return -EINVAL;
-+
-+	err = cfi_resolve_cie_kmem(fde, cie_delta, eh_start, eh_end, &cie_s);
-+	if (err)
-+		return err;
-+
-+	cfi_stream_init_kmem(&fde_s, fde + 8, fde_len - 4);
-+
-+	return dwarf_cfi_eval_fde_streams(&cie_s, &fde_s, pc, arch, out_row,
-+					  /*is_user=*/false);
-+}
-+
-+/**
-+ * eh_hdr_entry_addr() - Decode a signed 32-bit .eh_frame_hdr table offset
-+ * @hdr_base: Base virtual address of the .eh_frame_hdr section/segment.
-+ * @entry_addr: Virtual address of the s32 offset field inside the table entry.
-+ * @off: Signed 32-bit offset read from the table entry.
-+ * @table_enc: Validated table encoding (datarel|sdata4 or pcrel|sdata4).
-+ * @ws: Target word size in bytes (4 or 8).
-+ *
-+ * Return: Decoded virtual address (masked to 32 bits when @ws == 4).
-+ */
-+static __always_inline unsigned long
-+eh_hdr_entry_addr(unsigned long hdr_base, unsigned long entry_addr, s32 off,
-+		  u8 table_enc, u8 ws)
-+{
+ static inline int
+-get_user_word(unsigned long *word, unsigned long base, int off, unsigned int ws)
++get_user_word(unsigned long *word, unsigned long base, s32 off, unsigned int ws)
+ {
+-	unsigned long __user *addr = (void __user *)base + off;
 +	unsigned long addr;
 +
-+	if ((table_enc & DW_EH_PE_ADJUST) == DW_EH_PE_pcrel)
-+		addr = entry_addr + (long)off;
-+	else
-+		addr = hdr_base + (long)off;
++	if (!add_user_off(base, off, ws, &addr))
++		return -EFAULT;
 +
-+	return (ws == 4) ? (u32)addr : addr;
-+}
+ #ifdef CONFIG_COMPAT
+ 	if (ws == sizeof(int)) {
+ 		unsigned int data;
+ 		int ret = get_user(data, (unsigned int __user *)addr);
 +
+ 		*word = data;
+ 		return ret;
+ 	}
+ #endif
+-	return get_user(*word, addr);
++	return get_user(*word, (unsigned long __user *)addr);
+ }
+ 
 +/**
-+ * eh_hdr_fde_addr() - Resolve the FDE address for .eh_frame_hdr entry @idx
-+ * @hdr: Parsed .eh_frame_hdr search-table descriptor.
-+ * @idx: Zero-based index of the matched table entry.
-+ * @fde_off: Signed 32-bit @fde_off field from entry @idx.
-+ * @ws: Target word size in bytes (4 or 8).
++ * unwind_user_read_reg() - Load a saved user register according to @rule
++ * @state: Current user-space unwind state.
++ * @rule: Offset-based recovery rule (%UNWIND_USER_REG_OFFSET,
++ *        %UNWIND_USER_REG_FP_OFFSET, or %UNWIND_USER_REG_SP_OFFSET).
++ * @cfa: Computed Canonical Frame Address for the current frame.
++ * @off: Signed byte offset from the selected base (@cfa, FP, or SP).
++ * @val: Output recovered register value.
 + *
-+ * Return: Virtual address of the FDE record in .eh_frame.
++ * Return: 0 on success, or -EINVAL if @rule is invalid, SP is unavailable, or
++ * the user stack read faults.
 + */
-+static __always_inline unsigned long
-+eh_hdr_fde_addr(const struct dwarf_cfi_user_hdr *hdr, u32 idx, s32 fde_off,
-+		u8 ws)
++static int unwind_user_read_reg(const struct unwind_user_state *state, u8 rule,
++				unsigned long cfa, s32 off, unsigned long *val)
 +{
-+	unsigned long foff_uaddr = hdr->table_uaddr +
-+		(size_t)idx * sizeof(struct eh_frame_hdr_entry) +
-+		offsetof(struct eh_frame_hdr_entry, fde_off);
++	unsigned long base;
 +
-+	return eh_hdr_entry_addr(hdr->hdr_uaddr, foff_uaddr, fde_off,
-+				 hdr->table_enc, ws);
-+}
-+
-+/**
-+ * cfi_parse_eh_frame_hdr_prefix() - Parse a version-1 .eh_frame_hdr prefix
-+ * @prefix: Buffer containing the first @prefix_len bytes of .eh_frame_hdr.
-+ * @prefix_len: Valid byte count in @prefix (at least 12).
-+ * @hdr_base: Virtual base address of the .eh_frame_hdr section/segment.
-+ * @hdr_size: Total size in bytes of the .eh_frame_hdr section/segment.
-+ * @ws: Target word size in bytes (4 or 8).
-+ * @out_hdr: Output validated search-table descriptor.
-+ *
-+ * Shared by both in-kernel (noinstr) and user-space header parsers. Validates
-+ * version 1, datarel|sdata4 or pcrel|sdata4 table encoding, bounded FDE count
-+ * (%DWARF_CFI_MAX_FDE_COUNT), and that the entire lookup table fits in
-+ * @hdr_size.
-+ *
-+ * Return: 0 on success, or -EINVAL / -EOVERFLOW if malformed or truncated.
-+ */
-+static __always_inline int
-+cfi_parse_eh_frame_hdr_prefix(const u8 *prefix, size_t prefix_len,
-+			      unsigned long hdr_base, size_t hdr_size,
-+			      u8 ws, struct dwarf_cfi_user_hdr *out_hdr)
-+{
-+	const size_t ent_sz = sizeof(struct eh_frame_hdr_entry);
-+	unsigned long fde_cnt_ul, table_off;
-+	u8 table_enc;
-+
-+	if (hdr_size < 12 || prefix_len < 12 || (ws != 4 && ws != 8) ||
-+	    prefix[0] != 1)
++	switch (rule) {
++	case UNWIND_USER_REG_OFFSET:
++		base = cfa;
++		break;
++	case UNWIND_USER_REG_FP_OFFSET:
++		base = state->fp;
++		break;
++	case UNWIND_USER_REG_SP_OFFSET:
++		if (!state->sp_valid)
++			return -EINVAL;
++		base = state->sp;
++		break;
++	default:
 +		return -EINVAL;
-+
-+	table_enc = prefix[3];
-+	if (table_enc != (DW_EH_PE_datarel | DW_EH_PE_sdata4) &&
-+	    table_enc != (DW_EH_PE_pcrel | DW_EH_PE_sdata4))
-+		return -EINVAL;
-+
-+	if (likely(prefix[1] == (DW_EH_PE_pcrel | DW_EH_PE_sdata4) &&
-+		   prefix[2] == DW_EH_PE_udata4)) {
-+		fde_cnt_ul = cfi_get_u32(prefix + 8);
-+		table_off = 12;
-+	} else {
-+		struct dwarf_cfi_stream hs;
-+		unsigned long eh_ptr;
-+		int err;
-+
-+		cfi_stream_init_kmem(&hs, prefix + 4, prefix_len - 4);
-+		hs.cur_base_addr = hdr_base + 4;
-+
-+		err = cfi_read_encoded_ptr(&hs, prefix[1], ws, hdr_base,
-+					   &eh_ptr, /*is_user=*/false);
-+		if (err)
-+			return err;
-+		err = cfi_read_encoded_ptr(&hs, prefix[2], ws, hdr_base,
-+					   &fde_cnt_ul, /*is_user=*/false);
-+		if (err)
-+			return err;
-+		table_off = 4 + hs.pos;
 +	}
 +
-+	if (!fde_cnt_ul || fde_cnt_ul > DWARF_CFI_MAX_FDE_COUNT)
-+		return -EINVAL;
-+	if (hdr_size - table_off < fde_cnt_ul * ent_sz)
-+		return -EINVAL;
++	return get_user_word(val, base, off, state->ws) ? -EINVAL : 0;
++}
 +
-+	memset(out_hdr, 0, sizeof(*out_hdr));
-+	out_hdr->hdr_uaddr = hdr_base;
-+	out_hdr->table_uaddr = hdr_base + table_off;
-+	out_hdr->fde_cnt = (u32)fde_cnt_ul;
-+	out_hdr->table_enc = table_enc;
++/**
++ * unwind_user_next_common() - Apply a frame rule to step @state to its caller
++ * @state: Current user-space unwind state updated in place on success.
++ * @frame: Evaluated CFA, SP, FP, and RA recovery rules (from CFI or FP).
++ * @signal: True if this frame is a signal trampoline (relaxes SP monotonicity
++ *          and alignment checks for alternate signal stacks).
++ *
++ * Computes the CFA, recovers caller SP, RA (stripping PAC when indicated), and
++ * FP, validates stack progress and alignment, and clears single-frame flags
++ * such as @state->topmost and @state->ra_valid.
++ *
++ * Return: 0 on success, -ENOENT if RA is zero or %UNWIND_USER_REG_UNDEFINED
++ * (marking @state->done), or -EINVAL if the frame rule or stack read fails.
++ */
+ static int unwind_user_next_common(struct unwind_user_state *state,
+-				   const struct unwind_user_frame *frame)
++				   const struct unwind_user_frame *frame,
++				   bool signal)
+ {
+-	unsigned long cfa, fp, ra;
++	unsigned long cfa, sp, fp, ra;
++
++	if (signal && state->nr_signals >= UNWIND_USER_MAX_SIGNALS)
++		return -EINVAL;
+ 
+ 	/* Get the Canonical Frame Address (CFA) */
+-	if (frame->use_fp) {
+-		if (state->fp < state->sp)
++	switch (frame->cfa_rule) {
++	case UNWIND_USER_CFA_SP:
++		if (!state->sp_valid ||
++		    !add_user_off(state->sp, frame->cfa_off, state->ws, &cfa))
+ 			return -EINVAL;
+-		cfa = state->fp;
+-	} else {
+-		cfa = state->sp;
++		break;
++	case UNWIND_USER_CFA_FP:
++		if ((!signal && state->fp < state->sp) ||
++		    !add_user_off(state->fp, frame->cfa_off, state->ws, &cfa))
++			return -EINVAL;
++		break;
++	case UNWIND_USER_CFA_SP_INDIRECT:
++		if (!state->sp_valid ||
++		    get_user_word(&cfa, state->sp, frame->cfa_off, state->ws))
++			return -EINVAL;
++		break;
++	case UNWIND_USER_CFA_FP_INDIRECT:
++		if ((!signal && state->fp < state->sp) ||
++		    get_user_word(&cfa, state->fp, frame->cfa_off, state->ws))
++			return -EINVAL;
++		break;
++	default:
++		return -EINVAL;
+ 	}
+-	cfa += frame->cfa_off;
+ 
+-	/* Make sure that stack is not going in wrong direction */
+-	if (cfa <= state->sp)
++	/* Make sure that the CFA is word aligned */
++	if (!signal && (cfa & (state->ws - 1)))
+ 		return -EINVAL;
+ 
+-	/* Make sure that the address is word aligned */
+-	if (cfa & (state->ws - 1))
++	/* Get the caller Stack Pointer (SP) */
++	switch (frame->sp_rule) {
++	case UNWIND_USER_REG_SAME:
++		sp = cfa;
++		break;
++	case UNWIND_USER_REG_VAL_OFFSET:
++		if (!add_user_off(cfa, frame->sp_off, state->ws, &sp))
++			return -EINVAL;
++		break;
++	default:
++		if (unwind_user_read_reg(state, frame->sp_rule, cfa,
++					 frame->sp_off, &sp))
++			return -EINVAL;
++		break;
++	}
++
++	/*
++	 * Make sure that stack is not going in wrong direction. The SP may be
++	 * unchanged if the frame has not allocated its stack frame yet (or has
++	 * already deallocated it), i.e. in the prologue or epilogue of the
++	 * topmost frame or of a frame interrupted by a signal, where ra_valid
++	 * is set.
++	 */
++	if (!signal && (state->ra_valid ? sp < state->sp : sp <= state->sp))
+ 		return -EINVAL;
+ 
+-	/* Get the Return Address (RA) */
+-	if (get_user_word(&ra, cfa, frame->ra_off, state->ws))
++	/* Make sure that the stack pointer is word aligned */
++	if (!signal && (sp & (state->ws - 1)))
+ 		return -EINVAL;
+ 
++	/* Get the Return Address (RA) */
++	switch (frame->ra_rule) {
++	case UNWIND_USER_REG_SAME:
++		if (!state->ra_valid)
++			return -EINVAL;
++		ra = state->ra;
++		break;
++	case UNWIND_USER_REG_UNDEFINED:
++		state->done = true;
++		return -ENOENT;
++	default:
++		if (unwind_user_read_reg(state, frame->ra_rule, cfa,
++					 frame->ra_off, &ra))
++			return -EINVAL;
++		break;
++	}
++
++	ra = unwind_user_strip_pac(ra, frame->ra_signed);
++	if (!ra) {
++		state->done = true;
++		return -ENOENT;
++	}
++
+ 	/* Get the Frame Pointer (FP) */
+-	if (frame->fp_off && get_user_word(&fp, cfa, frame->fp_off, state->ws))
+-		return -EINVAL;
++	switch (frame->fp_rule) {
++	case UNWIND_USER_REG_SAME:
++		fp = state->fp;
++		break;
++	case UNWIND_USER_REG_UNDEFINED:
++		fp = 0;
++		break;
++	default:
++		if (unwind_user_read_reg(state, frame->fp_rule, cfa,
++					 frame->fp_off, &fp))
++			return -EINVAL;
++		break;
++	}
+ 
+ 	state->ip = ra;
+-	state->sp = cfa;
+-	if (frame->fp_off)
+-		state->fp = fp;
++	state->sp = sp;
++	state->fp = fp;
++	if (signal)
++		state->nr_signals++;
++	state->signal = signal;
++	state->ra_valid = false;
+ 	state->topmost = false;
+ 	return 0;
+ }
+@@ -68,18 +248,28 @@ static int unwind_user_next_common(struct unwind_user_state *state,
+ static int unwind_user_next_fp(struct unwind_user_state *state)
+ {
+ 	struct pt_regs *regs = task_pt_regs(current);
++	int ret;
+ 
+ 	if (state->topmost && unwind_user_at_function_start(regs)) {
+ 		const struct unwind_user_frame fp_entry_frame = {
+ 			ARCH_INIT_USER_FP_ENTRY_FRAME(state->ws)
+ 		};
+-		return unwind_user_next_common(state, &fp_entry_frame);
++
++		ret = unwind_user_next_common(state, &fp_entry_frame,
++					      /*signal=*/false);
++		if (!ret)
++			state->sp_valid = true;
++		return ret;
+ 	}
+ 
+ 	const struct unwind_user_frame fp_frame = {
+ 		ARCH_INIT_USER_FP_FRAME(state->ws)
+ 	};
+-	return unwind_user_next_common(state, &fp_frame);
++
++	ret = unwind_user_next_common(state, &fp_frame, /*signal=*/false);
++	if (!ret)
++		state->sp_valid = unwind_user_fp_sets_sp();
++	return ret;
+ }
+ 
+ static int unwind_user_next(struct unwind_user_state *state)
+@@ -90,11 +280,35 @@ static int unwind_user_next(struct unwind_user_state *state)
+ 	if (state->done)
+ 		return -EINVAL;
+ 
++	if (state->nr_signals < UNWIND_USER_MAX_SIGNALS &&
++	    unwind_user_sigreturn(state)) {
++		state->sp_valid = true;
++		state->nr_signals++;
++		return 0;
++	}
++	if (state->done) {
++		state->current_type = UNWIND_USER_TYPE_NONE;
++		return -EINVAL;
++	}
++
+ 	for_each_set_bit(bit, &iter_mask, NR_UNWIND_USER_TYPE_BITS) {
+ 		enum unwind_user_type type = BIT(bit);
+ 
+ 		state->current_type = type;
+ 		switch (type) {
++		case UNWIND_USER_TYPE_CFI: {
++			struct unwind_user_frame frame;
++			bool signal = false;
++
++			if (!unwind_user_next_cfi(state, &frame, &signal) &&
++			    !unwind_user_next_common(state, &frame, signal)) {
++				state->sp_valid = true;
++				return 0;
++			}
++			if (state->done)
++				break;
++			continue;
++		}
+ 		case UNWIND_USER_TYPE_FP:
+ 			if (!unwind_user_next_fp(state))
+ 				return 0;
+@@ -123,22 +337,37 @@ static int unwind_user_start(struct unwind_user_state *state)
+ 		return -EINVAL;
+ 	}
+ 
++	if (IS_ENABLED(CONFIG_HAVE_UNWIND_USER_CFI))
++		state->available_types |= UNWIND_USER_TYPE_CFI;
+ 	if (IS_ENABLED(CONFIG_HAVE_UNWIND_USER_FP))
+ 		state->available_types |= UNWIND_USER_TYPE_FP;
+ 
+ 	state->ip = instruction_pointer(regs);
+ 	state->sp = user_stack_pointer(regs);
+-	state->fp = frame_pointer(regs);
++	state->fp = unwind_user_frame_pointer(regs);
++	state->ra_valid = unwind_user_link_register(regs, &state->ra);
+ 	state->ws = unwind_user_word_size(regs);
+ 	if (!state->ws) {
+ 		state->done = true;
+ 		return -EINVAL;
+ 	}
++	state->sp_valid = true;
+ 	state->topmost = true;
+ 
+ 	return 0;
+ }
+ 
++/**
++ * unwind_user() - Capture a user-space stack trace for the current task
++ * @trace: Output stack trace descriptor with caller-allocated @trace->entries.
++ * @max_entries: Maximum number of instruction pointers to store in @trace.
++ *
++ * Must be called in sleepable task context (e.g. syscall return / task_work
++ * deferred unwinding) because user stack and ELF .eh_frame_hdr reads may fault.
++ *
++ * Return: 0 on success (including 0 entries for kernel threads), or -EINVAL if
++ * @max_entries is 0.
++ */
+ int unwind_user(struct unwind_stacktrace *trace, unsigned int max_entries)
+ {
+ 	struct unwind_user_state state;
+diff --git a/kernel/unwind/user_cfi.c b/kernel/unwind/user_cfi.c
+new file mode 100644
+index 000000000000..1716ed80b020
+--- /dev/null
++++ b/kernel/unwind/user_cfi.c
+@@ -0,0 +1,586 @@
++// SPDX-License-Identifier: GPL-2.0-only
++/*
++ * User-space Minimal DWARF CFI unwinding via ELF PT_GNU_EH_FRAME.
++ */
++
++#include <linux/elf.h>
++#include <linux/errno.h>
++#include <linux/kernel.h>
++#include <linux/mm.h>
++#include <linux/mmap_lock.h>
++#include <linux/overflow.h>
++#include <linux/rcupdate.h>
++#include <linux/sched.h>
++#include <linux/uaccess.h>
++#include <linux/unwind_deferred_types.h>
++#include <linux/unwind_dwarf_cfi.h>
++#include <linux/unwind_user.h>
++
++#define USER_CFI_MAX_PHDRS	64U
++#define USER_CFI_PHDR_BATCH	8U
++#define USER_CFI_MAX_VMA_STEPS	8U
++
++/*
++ * Speculative RCU VMA field read validated by mmap_lock_speculate_retry()
++ * before any result is consumed; writers hold mmap_write_lock and update
++ * mm->mm_lock_seq around all VMA mutations.
++ */
++#define vma_spec_read(field)	data_race(READ_ONCE(field))
++
++/*
++ * Read the ELF header and up to USER_CFI_MAX_PHDRS program headers in batches
++ * of USER_CFI_PHDR_BATCH, stopping once both the executable PT_LOAD covering
++ * (@vma_start, @vma_off) and PT_GNU_EH_FRAME are found. Computing the load
++ * bias from the executable PT_LOAD handles linkers such as ld.lld (and 64 KiB
++ * MAXPAGESIZE ELFs) where both the RO and RX PT_LOAD segments have
++ * vm_pgoff == 0. Must be called without holding mmap_lock.
++ */
++#define DEFINE_PARSE_USER_ELF_EH_HDR(bits)				\
++static noinline int							\
++parse_user_elf##bits##_eh_hdr(unsigned long elf_base,			\
++			      unsigned long vma_start,			\
++			      u64 vma_off,				\
++			      unsigned long *hdr_uaddr,			\
++			      size_t *hdr_size)				\
++{									\
++	struct elf##bits##_hdr ehdr;					\
++	struct elf##bits##_phdr phdrs[USER_CFI_PHDR_BATCH];		\
++	unsigned long phoff_uaddr;					\
++	u##bits load_bias = 0, eh_vaddr = 0, eh_memsz = 0;		\
++	u##bits off;							\
++	bool have_load = false, have_eh = false;			\
++	unsigned int i = 0;						\
++									\
++	if ((u64)(u##bits)vma_off != vma_off)				\
++		return -ENOENT;						\
++	off = vma_off;							\
++									\
++	if (copy_from_user(&ehdr, (const void __user *)elf_base,	\
++			   sizeof(ehdr)))				\
++		return -EFAULT;						\
++									\
++	if (memcmp(ehdr.e_ident, ELFMAG, SELFMAG) != 0 ||		\
++	    ehdr.e_ident[EI_CLASS] != ELFCLASS##bits ||			\
++	    ehdr.e_phentsize != sizeof(phdrs[0]) ||			\
++	    !ehdr.e_phnum || ehdr.e_phnum > USER_CFI_MAX_PHDRS)		\
++		return -EINVAL;						\
++									\
++	if (check_add_overflow(elf_base, (unsigned long)ehdr.e_phoff,	\
++			       &phoff_uaddr))				\
++		return -EINVAL;						\
++									\
++	while (i < ehdr.e_phnum && !(have_load && have_eh)) {		\
++		unsigned int batch = min_t(unsigned int,		\
++					   ehdr.e_phnum - i,		\
++					   USER_CFI_PHDR_BATCH);	\
++		unsigned long p_addr;					\
++		unsigned int j;						\
++									\
++		if (check_add_overflow(phoff_uaddr,			\
++				       (unsigned long)i * sizeof(phdrs[0]), \
++				       &p_addr))			\
++			return -EINVAL;					\
++									\
++		if (copy_from_user(phdrs, (const void __user *)p_addr,	\
++				   (size_t)batch * sizeof(phdrs[0])))	\
++			return -EFAULT;					\
++									\
++		for (j = 0; j < batch; j++) {				\
++			if (phdrs[j].p_type == PT_LOAD && !have_load &&	\
++			    (phdrs[j].p_flags & PF_X) &&		\
++			    phdrs[j].p_filesz) {			\
++				u##bits p_off_pg = ALIGN_DOWN(		\
++					phdrs[j].p_offset,		\
++					(u##bits)PAGE_SIZE);		\
++				u##bits p_va_pg = ALIGN_DOWN(		\
++					phdrs[j].p_vaddr,		\
++					(u##bits)PAGE_SIZE);		\
++				u##bits p_off_end, seg_va;		\
++									\
++				if (off >= p_off_pg &&			\
++				    !check_add_overflow(		\
++					phdrs[j].p_offset,		\
++					phdrs[j].p_filesz,		\
++					&p_off_end) &&			\
++				    off < p_off_end &&			\
++				    !check_add_overflow(		\
++					p_va_pg, off - p_off_pg,	\
++					&seg_va)) {			\
++					load_bias =			\
++						(u##bits)vma_start -	\
++						seg_va;			\
++					have_load = true;		\
++				}					\
++			} else if (phdrs[j].p_type == PT_GNU_EH_FRAME) { \
++				eh_vaddr = phdrs[j].p_vaddr;		\
++				eh_memsz = phdrs[j].p_memsz;		\
++				have_eh = true;				\
++			}						\
++			if (have_load && have_eh)			\
++				break;					\
++		}							\
++		i += batch;						\
++	}								\
++									\
++	if (!have_load || !have_eh || !eh_memsz)			\
++		return -ENOENT;						\
++									\
++	*hdr_uaddr = (u##bits)(load_bias + eh_vaddr);			\
++	*hdr_size = (size_t)eh_memsz;					\
++	return 0;							\
++}
++
++#ifdef CONFIG_64BIT
++DEFINE_PARSE_USER_ELF_EH_HDR(64)
++#else
++static inline int parse_user_elf64_eh_hdr(unsigned long elf_base,
++					  unsigned long vma_start,
++					  u64 vma_off,
++					  unsigned long *hdr_uaddr,
++					  size_t *hdr_size)
++{
++	return -EINVAL;
++}
++#endif
++DEFINE_PARSE_USER_ELF_EH_HDR(32)
++
++/**
++ * lookup_vma_elf_base() - Find the executable VMA and ELF base mapping for @ip
++ * @mm: Target task's memory descriptor.
++ * @ip: User instruction pointer to look up.
++ * @vma_start: Output start address of the executable VMA containing @ip.
++ * @vma_end: Output end address (exclusive) of the executable VMA containing @ip.
++ * @vma_off: Output byte file offset of @vma_start within its backing file.
++ * @elf_base: Output user virtual address of the vm_pgoff == 0 ELF header
++ *            mapping (walking up to %USER_CFI_MAX_VMA_STEPS preceding same-file
++ *            VMAs for -z separate-code binaries, or @vma_start for [vdso]).
++ *
++ * Performs a single maple-tree walk using vma_spec_read(). Caller must hold
++ * mmap_read_lock(@mm) or an RCU read lock validated via
++ * mmap_lock_speculate_try_begin() / mmap_lock_speculate_retry().
++ *
++ * Return: true if both the executable VMA and its ELF base mapping were found,
++ * or false otherwise (note: @vma_start and @vma_end may still be populated for
++ * anonymous RX JIT mappings so callers can negatively cache the VMA).
++ */
++static bool lookup_vma_elf_base(struct mm_struct *mm, unsigned long ip,
++				unsigned long *vma_start,
++				unsigned long *vma_end,
++				u64 *vma_off,
++				unsigned long *elf_base)
++{
++	VMA_ITERATOR(vmi, mm, ip);
++	struct vm_area_struct *vma, *prev;
++	const struct vm_operations_struct *ops;
++	struct file *target_file;
++	unsigned long start, end, pgoff, base = 0;
++	vm_flags_t flags;
++	unsigned int steps = 0;
++	bool found = false;
++
++	vma = mas_walk(&vmi.mas);
++	if (!vma)
++		return false;
++
++	flags = vma_spec_read(vma->vm_flags);
++	if (!(flags & VM_EXEC))
++		return false;
++
++	start = vma_spec_read(vma->vm_start);
++	end = vma_spec_read(vma->vm_end);
++	if (ip < start || ip >= end)
++		return false;
++
++	*vma_start = start;
++	*vma_end = end;
++
++	ops = vma_spec_read(vma->vm_ops);
++	if (!ops)
++		return false;
++
++	target_file = vma_spec_read(vma->vm_file);
++	pgoff = vma_spec_read(vma->vm_pgoff);
++	*vma_off = (u64)pgoff << PAGE_SHIFT;
++	if (!target_file) {
++		if (pgoff == 0) {
++			/* Special mappings such as [vdso] */
++			*elf_base = start;
++			return true;
++		}
++		return false;
++	}
++
++	if (pgoff == 0 && (flags & VM_READ)) {
++		base = start;
++		found = true;
++	}
++
++	while (steps++ < USER_CFI_MAX_VMA_STEPS &&
++	       (prev = vma_prev(&vmi)) != NULL) {
++		if (!vma_spec_read(prev->vm_ops) ||
++		    vma_spec_read(prev->vm_file) != target_file)
++			break;
++		if (vma_spec_read(prev->vm_pgoff) == 0 &&
++		    (vma_spec_read(prev->vm_flags) & VM_READ)) {
++			*elf_base = vma_spec_read(prev->vm_start);
++			return true;
++		}
++	}
++
++	if (found) {
++		*elf_base = base;
++		return true;
++	}
++
++	return false;
++}
++
++/**
++ * lookup_vma_elf_base_speculative() - Locklessly resolve VMA and ELF base
++ * @mm: Target task's memory descriptor.
++ * @ip: User instruction pointer to look up.
++ * @vma_start: Output start address of the executable VMA containing @ip.
++ * @vma_end: Output end address (exclusive) of the executable VMA containing @ip.
++ * @vma_off: Output byte file offset of @vma_start.
++ * @elf_base: Output user virtual address of the ELF header mapping.
++ * @found_base: Output flag indicating whether @elf_base was located.
++ * @out_seq: Output mm_lock_seq snapshot validated across the lookup.
++ *
++ * Wraps lookup_vma_elf_base() in an RCU read-side critical section guarded by
++ * mmap_lock_speculate_try_begin() / mmap_lock_speculate_retry(), avoiding
++ * mmap_read_lock() contention in the common uncontended case.
++ *
++ * Return: 0 if the speculative lookup was consistent, or -EAGAIN if a
++ * concurrent mmap writer modified @mm and the caller should take mmap_lock.
++ */
++static int lookup_vma_elf_base_speculative(struct mm_struct *mm,
++					   unsigned long ip,
++					   unsigned long *vma_start,
++					   unsigned long *vma_end,
++					   u64 *vma_off,
++					   unsigned long *elf_base,
++					   bool *found_base,
++					   unsigned int *out_seq)
++{
++	unsigned long start = 0, end = 0, base = 0;
++	u64 off = 0;
++	unsigned int seq;
++	bool found;
++
++	guard(rcu)();
++
++	if (!mmap_lock_speculate_try_begin(mm, &seq))
++		return -EAGAIN;
++
++	found = lookup_vma_elf_base(mm, ip, &start, &end, &off, &base);
++	if (mmap_lock_speculate_retry(mm, seq))
++		return -EAGAIN;
++
++	*vma_start = start;
++	*vma_end = end;
++	*vma_off = off;
++	*elf_base = base;
++	*found_base = found;
++	*out_seq = seq;
 +	return 0;
 +}
 +
 +/**
-+ * dwarf_cfi_unwind_eh_frame_hdr() - Look up and evaluate kernel CFI via hdr
-+ * @hdr: Pointer to the kernel's .eh_frame_hdr section.
-+ * @hdr_size: Size in bytes of @hdr.
-+ * @eh_start: Start of the kernel's .eh_frame section.
-+ * @eh_end: End (exclusive) of the kernel's .eh_frame section.
-+ * @pc: Target kernel instruction pointer.
-+ * @arch: Target architecture DWARF register descriptor.
-+ * @out_row: Output Minimal DWARF unwind row at @pc.
-+ *
-+ * Performs an O(log N) binary search over the sorted version-1 .eh_frame_hdr
-+ * lookup table and evaluates the matching FDE in [@eh_start, @eh_end). Safe in
-+ * NMI and noinstr contexts.
-+ *
-+ * Return: 0 on success, -ENOENT if @pc is not covered by any FDE in @hdr, or
-+ * -EINVAL / -EOVERFLOW on invalid header or FDE encodings.
++ * cfi_cache_reset() - Invalidate and rebind a task's per-VMA CFI header cache
++ * @cache: Per-task CFI header cache table to clear.
++ * @mm: Memory descriptor the cleared cache is bound to (or NULL if invalid).
++ * @exec_id: Task self_exec_id to detect execve() address-space replacements.
++ * @seq: mm_lock_seq snapshot at which the cache epoch begins.
++ * @ws: User word size in bytes (4 or 8) matching @state->ws.
 + */
-+noinstr int dwarf_cfi_unwind_eh_frame_hdr(const u8 *hdr, size_t hdr_size,
-+					  const u8 *eh_start, const u8 *eh_end,
-+					  unsigned long pc,
-+					  const struct dwarf_cfi_arch *arch,
-+					  struct dwarf_cfi_row *out_row)
++static void cfi_cache_reset(struct unwind_user_cfi_table *cache,
++			    struct mm_struct *mm, u64 exec_id,
++			    unsigned int seq, u8 ws)
 +{
-+	const size_t ent_sz = sizeof(struct eh_frame_hdr_entry);
-+	struct dwarf_cfi_user_hdr parsed;
-+	unsigned long fde_addr;
-+	const u8 *table, *fent;
-+	u32 lo, hi;
++	memset(cache->entries, 0, sizeof(cache->entries));
++	cache->mm = mm;
++	cache->exec_id = exec_id;
++	cache->mm_seq = seq;
++	cache->next = 0;
++	cache->ws = ws;
++}
++
++/**
++ * find_user_eh_frame_hdr() - Resolve and cache the .eh_frame_hdr table for @ip
++ * @state: Current user-space unwind state (provides word size @state->ws).
++ * @ip: User instruction pointer whose containing ELF mapping is queried.
++ * @out_hdr: Output validated &struct dwarf_cfi_user_hdr search descriptor.
++ * @out_vma_start: Output start address of the executable VMA containing @ip.
++ * @out_vma_end: Output end address (exclusive) of the executable VMA.
++ *
++ * Checks the per-task mm_lock_seq-validated CFI cache first (supporting both
++ * positive ELF hits and negative hits for anonymous RX JIT VMAs), falls back
++ * to lockless speculative RCU VMA lookup, and takes mmap_read_lock_killable()
++ * only under concurrent mmap writers. Parses ELF program headers and the
++ * .eh_frame_hdr prefix outside mmap_lock because user reads may fault.
++ *
++ * Return: 0 on success, -ENOENT if @ip has no valid PT_GNU_EH_FRAME, -EINTR
++ * if killed while waiting for mmap_lock, -EFAULT on fault, or -EINVAL.
++ */
++static int find_user_eh_frame_hdr(struct unwind_user_state *state,
++				  unsigned long ip,
++				  struct dwarf_cfi_user_hdr *out_hdr,
++				  unsigned long *out_vma_start,
++				  unsigned long *out_vma_end)
++{
++	struct mm_struct *mm = current->mm;
++	struct unwind_user_cfi_table *cache =
++		current->unwind_info.cache ?
++		&current->unwind_info.cache->cfi_cache : NULL;
++	u64 exec_id = current->self_exec_id, vma_off = 0;
++	unsigned long vma_start = 0, vma_end = 0, elf_base = 0;
++	unsigned long hdr_uaddr = 0;
++	size_t hdr_size = 0;
++	struct dwarf_cfi_user_hdr parsed_hdr = {};
++	unsigned int i, seq = 0;
++	bool found_base = false, seq_valid;
 +	int err;
 +
-+	if (!hdr || !arch)
++	if (!mm)
 +		return -EINVAL;
 +
-+	err = cfi_parse_eh_frame_hdr_prefix(hdr, hdr_size, (unsigned long)hdr,
-+					    hdr_size, arch->ws, &parsed);
-+	if (err)
-+		return err;
++	seq_valid = mmap_lock_speculate_try_begin(mm, &seq);
++	if (cache) {
++		if (!seq_valid) {
++			cfi_cache_reset(cache, /*mm=*/NULL, 0, 0, 0);
++		} else if (cache->mm != mm || cache->exec_id != exec_id ||
++			   cache->mm_seq != seq || cache->ws != state->ws) {
++			cfi_cache_reset(cache, mm, exec_id, seq, state->ws);
++		} else {
++			for (i = 0; i < ARRAY_SIZE(cache->entries); i++) {
++				const struct unwind_user_cfi_cache *c =
++					&cache->entries[i];
 +
-+	table = (const u8 *)parsed.table_uaddr;
-+	lo = 0;
-+	hi = parsed.fde_cnt;
-+	while (lo < hi) {
-+		u32 mid = lo + (hi - lo) / 2;
-+		const u8 *ent = table + (size_t)mid * ent_sz;
-+		s32 off = (s32)cfi_get_u32(ent);
-+		unsigned long e_pc = eh_hdr_entry_addr(parsed.hdr_uaddr,
-+						       (unsigned long)ent, off,
-+						       parsed.table_enc,
-+						       arch->ws);
-+
-+		if (e_pc <= pc)
-+			lo = mid + 1;
-+		else
-+			hi = mid;
++				if (!c->vma_end)
++					break;
++				if (ip >= c->vma_start && ip < c->vma_end) {
++					if (!c->hdr.hdr_uaddr)
++						return -ENOENT;
++					*out_hdr = c->hdr;
++					*out_vma_start = c->vma_start;
++					*out_vma_end = c->vma_end;
++					return 0;
++				}
++			}
++		}
 +	}
-+	if (!lo)
++
++	err = lookup_vma_elf_base_speculative(mm, ip, &vma_start, &vma_end,
++					      &vma_off, &elf_base, &found_base,
++					      &seq);
++	if (err) {
++		if (mmap_read_lock_killable(mm))
++			return -EINTR;
++
++		seq_valid = mmap_lock_speculate_try_begin(mm, &seq);
++		found_base = lookup_vma_elf_base(mm, ip, &vma_start, &vma_end,
++						 &vma_off, &elf_base);
++		mmap_read_unlock(mm);
++	} else {
++		seq_valid = true;
++	}
++
++	if (!vma_end)
 +		return -ENOENT;
 +
-+	fent = table + (size_t)(lo - 1) * ent_sz + 4;
-+	fde_addr = eh_hdr_fde_addr(&parsed, lo - 1, (s32)cfi_get_u32(fent),
-+				   arch->ws);
++	if (!found_base) {
++		err = -ENOENT;
++		goto update_cache;
++	}
 +
-+	return dwarf_cfi_eval_fde_kmem((const u8 *)fde_addr, eh_start, eh_end,
-+				       pc, arch, out_row);
-+}
-+
-+/**
-+ * dwarf_cfi_parse_user_eh_frame_hdr() - Parse a user-space .eh_frame_hdr prefix
-+ * @hdr_uaddr: User virtual address of the binary's PT_GNU_EH_FRAME segment.
-+ * @hdr_size: Size in bytes of the PT_GNU_EH_FRAME segment.
-+ * @ws: User word size in bytes (4 or 8).
-+ * @out_hdr: Output validated search-table descriptor for caching across frames.
-+ *
-+ * Reads and validates the version-1 .eh_frame_hdr prefix (up to 28 bytes) once
-+ * so callers can cache @out_hdr and invoke dwarf_cfi_unwind_user_table()
-+ * without re-reading the header on every frame. Must be called in sleepable
-+ * task context (calls might_fault()).
-+ *
-+ * Return: 0 on success, -EFAULT on unmapped user memory, or -EINVAL /
-+ * -EOVERFLOW on invalid header encodings or truncated segments.
-+ */
-+int dwarf_cfi_parse_user_eh_frame_hdr(unsigned long hdr_uaddr,
-+				      size_t hdr_size, u8 ws,
-+				      struct dwarf_cfi_user_hdr *out_hdr)
-+{
-+	u8 hdr_prefix[28];
-+	size_t prefix_len;
-+	int err;
-+
-+	might_fault();
-+
-+	if (!hdr_uaddr || hdr_size < 12 || (ws != 4 && ws != 8) || !out_hdr)
++	if (IS_ENABLED(CONFIG_64BIT) && state->ws == 8)
++		err = parse_user_elf64_eh_hdr(elf_base, vma_start, vma_off,
++					      &hdr_uaddr, &hdr_size);
++	else if (state->ws == 4)
++		err = parse_user_elf32_eh_hdr(elf_base, vma_start, vma_off,
++					      &hdr_uaddr, &hdr_size);
++	else
 +		return -EINVAL;
 +
-+	prefix_len = min_t(size_t, hdr_size, sizeof(hdr_prefix));
-+	if (copy_from_user(hdr_prefix, (const void __user *)hdr_uaddr, prefix_len))
-+		return -EFAULT;
-+
-+	err = cfi_parse_eh_frame_hdr_prefix(hdr_prefix, prefix_len, hdr_uaddr,
-+					    hdr_size, ws, out_hdr);
 +	if (!err)
-+		kmsan_unpoison_memory(out_hdr, sizeof(*out_hdr));
-+	return err;
-+}
-+
-+/**
-+ * dwarf_cfi_eval_user_fde() - Stream and evaluate a user-space FDE at @pc
-+ * @fde_uaddr: User virtual address of the FDE record selected from
-+ *             .eh_frame_hdr.
-+ * @pc: Target user instruction pointer to evaluate.
-+ * @arch: User architecture DWARF register descriptor (native or compat).
-+ * @out_row: Output Minimal DWARF unwind row at @pc.
-+ *
-+ * Reads the 8-byte FDE and parent CIE headers via copy_from_user(), enforces
-+ * %DWARF_CFI_MAX_FDE_LEN, %DWARF_CFI_MAX_CIE_DELTA, and %DWARF_CFI_MAX_CIE_LEN
-+ * bounds, initializes two %DWARF_CFI_WIN_SIZE stack-window streams, evaluates
-+ * the CIE and FDE via dwarf_cfi_eval_fde_streams(), and unpoisons @out_row for
-+ * KMSAN. Must be called in sleepable task context (caller runs might_fault()).
-+ *
-+ * Return: 0 on success, -ENOENT if @pc is outside the FDE's PC range, -EFAULT
-+ * on unmapped user memory, or -EINVAL / -EOVERFLOW on invalid CFI records.
-+ */
-+static int dwarf_cfi_eval_user_fde(unsigned long fde_uaddr, unsigned long pc,
-+				   const struct dwarf_cfi_arch *arch,
-+				   struct dwarf_cfi_row *out_row)
-+{
-+	struct dwarf_cfi_stream cie_s, fde_s;
-+	u8 cie_win[DWARF_CFI_WIN_SIZE], fde_win[DWARF_CFI_WIN_SIZE];
-+	u8 fde_hdr[8], cie_hdr[8];
-+	u32 fde_len, cie_delta, cie_len, cie_id;
-+	unsigned long cie_uaddr;
-+	int err;
-+
-+	if (copy_from_user(fde_hdr, (const void __user *)fde_uaddr, sizeof(fde_hdr)))
-+		return -EFAULT;
-+
-+	fde_len = cfi_get_u32(fde_hdr);
-+	cie_delta = cfi_get_u32(fde_hdr + 4);
-+	if (fde_len <= 4 || fde_len > DWARF_CFI_MAX_FDE_LEN ||
-+	    cie_delta < 4 || cie_delta > DWARF_CFI_MAX_CIE_DELTA)
-+		return -EINVAL;
-+	if (fde_uaddr + 4 < cie_delta)
-+		return -EINVAL;
-+
-+	cie_uaddr = (fde_uaddr + 4) - cie_delta;
-+	if (copy_from_user(cie_hdr, (const void __user *)cie_uaddr, sizeof(cie_hdr)))
-+		return -EFAULT;
-+
-+	cie_len = cfi_get_u32(cie_hdr);
-+	cie_id = cfi_get_u32(cie_hdr + 4);
-+	if (cie_id != 0 || cie_len <= 4 || cie_len > DWARF_CFI_MAX_CIE_LEN)
-+		return -EINVAL;
-+
-+	err = cfi_stream_init_user(&cie_s, cie_uaddr + 8, cie_len - 4, cie_win);
-+	if (err)
++		err = dwarf_cfi_parse_user_eh_frame_hdr(hdr_uaddr, hdr_size,
++							state->ws, &parsed_hdr);
++	if (err == -EFAULT)
 +		return err;
-+	err = cfi_stream_init_user(&fde_s, fde_uaddr + 8, fde_len - 4, fde_win);
++
++update_cache:
++	if (cache && seq_valid && !mmap_lock_speculate_retry(mm, seq)) {
++		unsigned int slot;
++
++		if (cache->mm != mm || cache->exec_id != exec_id ||
++		    cache->mm_seq != seq || cache->ws != state->ws)
++			cfi_cache_reset(cache, mm, exec_id, seq, state->ws);
++
++		slot = cache->next++ % ARRAY_SIZE(cache->entries);
++		cache->entries[slot] = (struct unwind_user_cfi_cache){
++			.vma_start	= vma_start,
++			.vma_end	= vma_end,
++			.hdr		= err ? (struct dwarf_cfi_user_hdr){} : parsed_hdr,
++		};
++	}
++
 +	if (err)
 +		return err;
 +
-+	err = dwarf_cfi_eval_fde_streams(&cie_s, &fde_s, pc, arch, out_row,
-+					 /*is_user=*/true);
-+	if (!err)
-+		kmsan_unpoison_memory(out_row, sizeof(*out_row));
-+	return err;
++	*out_hdr = parsed_hdr;
++	*out_vma_start = vma_start;
++	*out_vma_end = vma_end;
++	return 0;
 +}
 +
 +/**
-+ * dwarf_cfi_unwind_user_table() - Search a parsed user .eh_frame_hdr table
-+ * @hdr: Pre-validated user .eh_frame_hdr search-table descriptor.
-+ * @pc: Target user instruction pointer (typically state->ip - 1 for calls).
-+ * @signal_pc: Optional exact signal-trampoline PC (non-zero when @pc ==
-+ *             @signal_pc - 1) to check at the immediately following table
-+ *             entry if @pc misses, avoiding a second binary search for
-+ *             signal trampolines that lack a leading NOP.
-+ * @arch: User architecture DWARF register descriptor (native or compat).
-+ * @out_row: Output Minimal DWARF unwind row at @pc (or @signal_pc).
++ * cfi_to_user_cfa_rule() - Translate a DWARF CFI CFA mode to unwind_user enum
++ * @cfa_rule: Value from &enum dwarf_cfi_cfa_rule.
 + *
-+ * Performs the O(log N) binary search over @hdr within a single
-+ * user_read_access_begin() / unsafe_get_user() window (falling back to
-+ * copy_from_user() only if @hdr->table_uaddr is unaligned), then streams the
-+ * matching FDE and its CIE through bounded 128-byte stack windows. Must be
-+ * called in sleepable task context (calls might_fault()).
-+ *
-+ * Return: 0 on success, -ENOENT if no FDE covers @pc (or signal @signal_pc),
-+ * -EFAULT on unmapped user memory, or -EINVAL / -EOVERFLOW on invalid data.
++ * Return: Matching &enum unwind_user_cfa_rule value, or
++ * %UNWIND_USER_CFA_UNDEFINED for unknown modes.
 + */
-+int dwarf_cfi_unwind_user_table(const struct dwarf_cfi_user_hdr *hdr,
-+				unsigned long pc, unsigned long signal_pc,
-+				const struct dwarf_cfi_arch *arch,
-+				struct dwarf_cfi_row *out_row)
++static enum unwind_user_cfa_rule cfi_to_user_cfa_rule(u8 cfa_rule)
 +{
-+	const struct eh_frame_hdr_entry __user *table;
-+	const size_t ent_sz = sizeof(struct eh_frame_hdr_entry);
-+	unsigned long fde_uaddr = 0, sig_fde_uaddr = 0;
-+	bool have_sig_fde = false;
-+	u32 lo = 0, hi;
++	switch (cfa_rule) {
++	case DWARF_CFI_CFA_SP:
++		return UNWIND_USER_CFA_SP;
++	case DWARF_CFI_CFA_FP:
++		return UNWIND_USER_CFA_FP;
++	case DWARF_CFI_CFA_FP_INDIRECT:
++		return UNWIND_USER_CFA_FP_INDIRECT;
++	case DWARF_CFI_CFA_SP_INDIRECT:
++		return UNWIND_USER_CFA_SP_INDIRECT;
++	default:
++		return UNWIND_USER_CFA_UNDEFINED;
++	}
++}
++
++/**
++ * cfi_to_user_reg_rule() - Translate a DWARF CFI register rule to unwind_user
++ * @reg_rule: Value from &enum dwarf_cfi_rule.
++ *
++ * Return: Matching &enum unwind_user_reg_rule value, or
++ * %UNWIND_USER_REG_UNDEFINED for unknown rules.
++ */
++static enum unwind_user_reg_rule cfi_to_user_reg_rule(u8 reg_rule)
++{
++	switch (reg_rule) {
++	case DWARF_CFI_RULE_SAME:
++		return UNWIND_USER_REG_SAME;
++	case DWARF_CFI_RULE_OFFSET:
++		return UNWIND_USER_REG_OFFSET;
++	case DWARF_CFI_RULE_FP_OFFSET:
++		return UNWIND_USER_REG_FP_OFFSET;
++	case DWARF_CFI_RULE_SP_OFFSET:
++		return UNWIND_USER_REG_SP_OFFSET;
++	case DWARF_CFI_RULE_VAL_OFFSET:
++		return UNWIND_USER_REG_VAL_OFFSET;
++	default:
++		return UNWIND_USER_REG_UNDEFINED;
++	}
++}
++
++/**
++ * unwind_user_next_cfi() - Compute the Minimal DWARF CFI frame rule for @state
++ * @state: Current user-space unwind state (may set @state->done on bottom).
++ * @out_frame: Output frame recovery rule for unwind_user_next_common().
++ * @out_signal: Set to true if the evaluated FDE represents a signal frame.
++ *
++ * Looks up the user binary's parsed PT_GNU_EH_FRAME search table, evaluates
++ * the Minimal DWARF CFI bytecode at @state->ip (or @state->ip - 1 for normal
++ * call return addresses, checking an immediately adjacent exact-start signal
++ * trampoline FDE in the same binary search), and translates the resulting
++ * &struct dwarf_cfi_row into a &struct unwind_user_frame.
++ *
++ * Return: 0 on success, -ENOENT if no FDE covers @state->ip or if
++ * DW_CFA_undefined marks the bottom of the stack (setting @state->done), or a
++ * negative errno (-EINVAL, -EFAULT, -EOVERFLOW, -EINTR) on failure.
++ */
++int unwind_user_next_cfi(struct unwind_user_state *state,
++			 struct unwind_user_frame *out_frame, bool *out_signal)
++{
++	struct dwarf_cfi_arch arch;
++	struct dwarf_cfi_user_hdr hdr;
++	struct dwarf_cfi_row row;
++	unsigned long lookup_ip, signal_pc, vma_start = 0, vma_end = 0;
 +	int err;
 +
-+	might_fault();
-+
-+	if (!hdr || !arch || (arch->ws != 4 && arch->ws != 8) ||
-+	    !hdr->hdr_uaddr || !hdr->table_uaddr ||
-+	    !hdr->fde_cnt || hdr->fde_cnt > DWARF_CFI_MAX_FDE_COUNT)
-+		return -EINVAL;
-+	if (hdr->table_enc != (DW_EH_PE_datarel | DW_EH_PE_sdata4) &&
-+	    hdr->table_enc != (DW_EH_PE_pcrel | DW_EH_PE_sdata4))
++	if (!unwind_user_cfi_arch(state->ws, &arch))
 +		return -EINVAL;
 +
-+	table = (const struct eh_frame_hdr_entry __user *)hdr->table_uaddr;
-+	hi = hdr->fde_cnt;
++	lookup_ip = (state->topmost || state->signal || !state->ip) ?
++		    state->ip : state->ip - 1;
++	signal_pc = (lookup_ip != state->ip &&
++		     state->nr_signals < UNWIND_USER_MAX_SIGNALS) ?
++		    state->ip : 0;
 +
-+	if (likely(IS_ALIGNED(hdr->table_uaddr, sizeof(s32)))) {
-+		bool sig_hi_match = false;
-+		s32 fde_off;
-+
-+		if (!user_read_access_begin(table, (size_t)hdr->fde_cnt * ent_sz))
-+			return -EFAULT;
-+
-+		while (lo < hi) {
-+			u32 mid = lo + (hi - lo) / 2;
-+			unsigned long ent_uaddr = hdr->table_uaddr +
-+						  (size_t)mid * ent_sz;
-+			s32 start_off;
-+			unsigned long e_pc;
-+
-+			unsafe_get_user(start_off, &table[mid].start_off, efault);
-+			start_off = (s32)cfi_get_u32((const u8 *)&start_off);
-+			e_pc = eh_hdr_entry_addr(hdr->hdr_uaddr, ent_uaddr,
-+						 start_off, hdr->table_enc,
-+						 arch->ws);
-+			if (e_pc <= pc) {
-+				lo = mid + 1;
-+			} else {
-+				sig_hi_match = signal_pc && e_pc == signal_pc;
-+				hi = mid;
-+			}
-+		}
-+
-+		if (lo) {
-+			unsafe_get_user(fde_off, &table[lo - 1].fde_off, efault);
-+			fde_off = (s32)cfi_get_u32((const u8 *)&fde_off);
-+			fde_uaddr = eh_hdr_fde_addr(hdr, lo - 1, fde_off,
-+						    arch->ws);
-+		}
-+		if (sig_hi_match) {
-+			unsafe_get_user(fde_off, &table[lo].fde_off, efault);
-+			fde_off = (s32)cfi_get_u32((const u8 *)&fde_off);
-+			sig_fde_uaddr = eh_hdr_fde_addr(hdr, lo, fde_off,
-+							arch->ws);
-+			have_sig_fde = true;
-+		}
-+
-+		user_read_access_end();
-+	} else {
-+		while (lo < hi) {
-+			u32 mid = lo + (hi - lo) / 2;
-+			unsigned long ent_uaddr = hdr->table_uaddr +
-+						  (size_t)mid * ent_sz;
-+			struct eh_frame_hdr_entry ent;
-+			unsigned long e_pc;
-+
-+			if (copy_from_user(&ent, &table[mid], sizeof(ent)))
-+				return -EFAULT;
-+
-+			ent.start_off = (s32)cfi_get_u32((const u8 *)&ent.start_off);
-+			ent.fde_off = (s32)cfi_get_u32((const u8 *)&ent.fde_off);
-+			e_pc = eh_hdr_entry_addr(hdr->hdr_uaddr, ent_uaddr,
-+						 ent.start_off, hdr->table_enc,
-+						 arch->ws);
-+			if (e_pc <= pc) {
-+				fde_uaddr = eh_hdr_fde_addr(hdr, mid,
-+							    ent.fde_off,
-+							    arch->ws);
-+				lo = mid + 1;
-+			} else {
-+				have_sig_fde = signal_pc && e_pc == signal_pc;
-+				if (have_sig_fde)
-+					sig_fde_uaddr = eh_hdr_fde_addr(hdr, mid,
-+									ent.fde_off,
-+									arch->ws);
-+				hi = mid;
-+			}
++	err = find_user_eh_frame_hdr(state, lookup_ip, &hdr,
++				     &vma_start, &vma_end);
++	if (!err) {
++		err = dwarf_cfi_unwind_user_table(&hdr, lookup_ip, signal_pc,
++						  &arch, &row);
++		if (err == -ENOENT && (state->topmost || state->signal) &&
++		    state->ip >= vma_start && state->ip < vma_end &&
++		    !unwind_user_cfi_plt_frame(state, vma_start, vma_end,
++					       out_frame)) {
++			*out_signal = false;
++			return 0;
 +		}
 +	}
 +
-+	if (lo) {
-+		err = dwarf_cfi_eval_user_fde(fde_uaddr, pc, arch, out_row);
-+		if (err != -ENOENT)
-+			return err;
++	if (err && err != -EINTR && signal_pc &&
++	    ((lookup_ip ^ state->ip) & PAGE_MASK)) {
++		/*
++		 * Retry when state->ip lies on a page boundary where
++		 * state->ip - 1 crossed into an unmapped gap or an adjacent
++		 * preceding VMA before a page-aligned signal trampoline
++		 * lacking a leading NOP.
++		 */
++		err = find_user_eh_frame_hdr(state, state->ip, &hdr,
++					     &vma_start, &vma_end);
++		if (!err) {
++			err = dwarf_cfi_unwind_user_table(&hdr, state->ip,
++							  /*signal_pc=*/0,
++							  &arch, &row);
++			if (!err && !row.signal)
++				err = -ENOENT;
++		}
 +	}
-+
-+	if (have_sig_fde) {
-+		err = dwarf_cfi_eval_user_fde(sig_fde_uaddr, signal_pc, arch,
-+					      out_row);
-+		if (!err && !out_row->signal)
-+			return -ENOENT;
++	if (err)
 +		return err;
++
++	/* Explicit DW_CFA_undefined on RA marks bottom of stack (_start/clone) */
++	if (row.ra_rule == DWARF_CFI_RULE_UNDEFINED) {
++		state->done = true;
++		return -ENOENT;
 +	}
 +
-+	return -ENOENT;
++	/*
++	 * Generic user unwinding tracks SP, FP, and default RA rather than
++	 * arbitrary GPRs. Reject unsupported CFA/SP/RA rules so callers may
++	 * fall back to FP, while degrading FP REGISTER rules to UNDEFINED
++	 * (fp = 0) to avoid truncating an otherwise valid walk.
++	 */
++	if (row.cfa_rule == DWARF_CFI_CFA_UNDEFINED ||
++	    row.cfa_rule == DWARF_CFI_CFA_REGISTER ||
++	    row.sp_rule == DWARF_CFI_RULE_REGISTER ||
++	    row.sp_rule == DWARF_CFI_RULE_UNDEFINED ||
++	    row.ra_rule == DWARF_CFI_RULE_REGISTER ||
++	    row.ra_rule == DWARF_CFI_RULE_VAL_OFFSET)
++		return -EINVAL;
 +
-+efault:
-+	user_read_access_end();
-+	return -EFAULT;
++	*out_frame = (struct unwind_user_frame){
++		.cfa_off	= row.cfa_off,
++		.sp_off		= row.sp_off,
++		.fp_off		= row.fp_off,
++		.ra_off		= row.ra_off,
++		.cfa_rule	= cfi_to_user_cfa_rule(row.cfa_rule),
++		.sp_rule	= cfi_to_user_reg_rule(row.sp_rule),
++		.fp_rule	= cfi_to_user_reg_rule(row.fp_rule),
++		.ra_rule	= cfi_to_user_reg_rule(row.ra_rule),
++		.ra_signed	= row.ra_signed,
++	};
++	*out_signal = row.signal;
++	return 0;
 +}
 -- 
 2.56.1.987.g2ec0ab4260-goog
