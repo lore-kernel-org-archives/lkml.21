@@ -1,75 +1,51 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.197
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=159.69.126.157
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797292411;
-	b=w1i+ft9aryaNxVF+CQYRVtnQcNA2xK5rXssirqZ8Jp0hL8PxFzV/6+KakwvSUpfVCp5E
-	 JCN9RSkhMKXkgvH9NH8RdcRQbJ8gDhbIioWFAfsq3VJ4eGzAgmDzLtMO5nXHtHLzwoGdw
-	 A6LavGymsVFIekVnaD87yiNSq5UA2zhXkt6nE9ho87mzY4QuMmUbfh6LANELnUPrlupoS
-	 y7XPVk10eF5M+xqNeSy0AxY3mPuuDPgyw8c+OwEDXcebxlEZIVb9ML6eCO1SQUrA6Tger
-	 F8d6Nv+D7AkVzq6DeAgJO0/T8Dv46NNAgEncAp+3CuSsl1mzDgIBEa4c+Gxz2Fvs0Mw==
+	t=1797292535;
+	b=FqQHsgA7S9s288WsiVCm0sqolpXb4etTcoKZO6RGsK4YYHI8jQRluBqF+6J3StihdZeP
+	 75jEbpiKGoWNy9LMLQYllD1f+YtnwmlVDAgD5G75eMGw2K+G3aCn/G/TlVr6sEmf844S7
+	 1nl0yRrJIp5p1CNUJlDX5nUZgfNfLHZNfs3OUwyCrqx9QGfRCaXSF+lsEcGOj6lWBZldQ
+	 IosO+om2ePHGtr645kv2Tkpsd3JMKcTm5L/Kv9A+Ty3Xch95S5vfjLf7e/B/iqmIbcM89
+	 zrhLwVtzO62n6/CjY4rIMSdHA1pMicDvY6zlDzXOve7ugmmhi/SkybHMd5mo/FeDSjQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797292411;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Received:Date:In-Reply-To:
-	 Mime-Version:References:X-Mailer:Message-ID:Subject:From:To:Cc:
-	 Content-Type;
-	bh=+F5W8PeR5x54d80msxj/+dgVf4z1ZFGRKRnVbcBvACo=;
-	b=gfNGXDGSPwNV4k+EYkFpajR3AzTcn9GkUKXP6VdSpiWsNlSaOKfiws104+GcHQDnulcZ
-	 d6XgcC63ipPh8FUgFnogWYkyI8BcRoEmqCjWCN61wY9maA1fQypYO76vPtds9umqhIF8e
-	 CoWIjkZbQoKBXmzpyVEk2RxEy19XjnSfQ7IT/xgez726xxGAkgiaUASwUvR+OfF5uC9S4
-	 NEbPPf5MiIJygXFGJvtXYn2vluyuVt7m8XBDtSxYBoCYTquIL+N8nhtgjklB/Ycn8SJBR
-	 vvNPNFbdwJd3iWnHabO07gzioooDD9bJ6ylQNwrYUG+DYmnZDzMTHbIBn4ULQkFR5ug==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797292535;
+	h=DMARC-Filter:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 MIME-Version:Content-Type:Content-Disposition:
+	 Content-Transfer-Encoding;
+	bh=oaJemkhKv2kvBwF/uOYapz7l4OXM/65uQl6MuwKPXNM=;
+	b=bwzP6IWlkLVaNkU8YE9sDNt665p20bteWFwL37x/UW95CfkgdA40D0aWVx4pKOZPvN8Y
+	 nMhaTctwfd51nbEb/Fkz+h58kYIGiZqt8Y0bAReYGqlgH/FtKFfHUdZ3SYeWKBoOaMHMg
+	 vaDpyETSAzK5qXl4zj84eVOKzXAEfg+9wjIyG8mhiEYHVqnBHHMP2MFErIlLAxI2LV9kY
+	 UXX04yczrXH3DF3yAhB6TehbbQ/lYeImDEu53xgJ8S3LxBiaAcq6MrtMsojgK9KfEqHTU
+	 3yvv6/ChwAwWgqhS4gh0Dv7gF0nbrc0JVKXg4Y8LP1OwWfvwkw12VjI3XkziavB8+8g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=google.com;
-	spf=pass smtp.mailfrom=flex--irogers.bounces.google.com;
-	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=WHp7oujI;
-	arc=none smtp.remote-ip=74.125.82.197
-Received: from mail-dy1-f197.google.com (mail-dy1-f197.google.com [74.125.82.197])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	dmarc=pass header.from=weissschuh.net;
+	spf=pass smtp.mailfrom=weissschuh.net;
+	dkim=pass header.d=weissschuh.net header.i=@weissschuh.net header.a=rsa-sha256 header.s=mail header.b=q8eEVF3W;
+	arc=none smtp.remote-ip=159.69.126.157
+Received: from todd.t-8ch.de (todd.t-8ch.de [159.69.126.157])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 13AB8606A31F
-	for <linux-kernel@vger.kernel.org>; Mon, 14 Dec 2026 23:53:30 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 13AB8606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=flex--irogers.bounces.google.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DA47B606A31D
+	for <linux-kernel@vger.kernel.org>; Mon, 14 Dec 2026 23:55:34 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org DA47B606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=weissschuh.net
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=weissschuh.net
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=WHp7oujI
-Received: by mail-dy1-f197.google.com with SMTP id 5a478bee46e88-341eff9e381so189663eec.1
-        for <linux-kernel@vger.kernel.org>; Mon, 14 Dec 2026 15:53:30 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=google.com; s=20260707; t=1797292410; x=1797897210; darn=vger.kernel.org;
-        h=content-type:cc:to:from:subject:message-id:references:mime-version
-         :in-reply-to:date:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=+F5W8PeR5x54d80msxj/+dgVf4z1ZFGRKRnVbcBvACo=;
-        b=WHp7oujIxwlqjwnMdAH5Wv1mDidy+Oh+ePKgK+GKlWuz6FF6hZf8txxecshjdYH80G
-         Drl9TZXlpKurlsu20doPv4zBSpQKaQbJL98DGsc8Ypd0lRQu1Bwq3Y+FgfMsso/iw9lg
-         BF2vlZlKB1B0byh3XJ4bs8JU2wpjzq3PIzCTwmqqrLKFJAjVgSiRWt5P2QN7HT2Ial9L
-         YUhVCo4VEZx01Y67Vs/MvHmcEiYgG7VOhS7zDTVfgWzSx1Am6pF1FShXDv+Q6D5VMJFd
-         amnAOuwQIQlV2f0Mi7vrckvuP/rOA5+ncAbSXSMitFCnbu40NmJGeCWB8ORzPp7hNaFB
-         k7gg==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797292410; x=1797897210;
-        h=content-type:cc:to:from:subject:message-id:references:mime-version
-         :in-reply-to:date:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=+F5W8PeR5x54d80msxj/+dgVf4z1ZFGRKRnVbcBvACo=;
-        b=OB2W/JRQlzqRw5Ex+nOCzEBgRxEj7l6okol3xGUVR6UQgwP5G8sFIKfuREP6/HrP7G
-         Xzul5+YJo3tZXp3eMFgKzjgJt0oWkO/I8edGljXLpXhCKXurFbDgU1bY07Lnfi6SaPqD
-         E17OKOVo8Z7suxJl8tddvRs4BCZs/DtV9aR5t+IDxfLyEjRqGqftLKqaI5VJ/cJX1PKT
-         /f3NrKXz29e5j1PPiyhB7XNoJ7NdksGrnVYjPptg0RHBh0yCtIaUswNDnYJC2zPpqv5X
-         Pu6QgeRN2L5Alw836V5aMEGDCX4Yb/7W28xU1IrtLyqLl5dAMs3eDgA5N3cE/76BC7Yp
-         xYDg==
-X-Forwarded-Encrypted: i=1; AL+hErEDH2x7m32Chm6SwaHm8mj+gT5KfsUnuNj4wULHXmtV83vr565hjg9DlpUT1lV1aMHuYuomODqtK6n5jjs=@vger.kernel.org
-X-Gm-Message-State: AB4q+uGrpHu+hZiDuawzKAgzAzxmjGMHJmm+n8ltB7ex8K6xPViu2XBw
-	VwT8egGXB16rgOdrF3eXT5b83chOwiFruj6CFNCDmAzKW8n1EPLJeIqXygmDtlrrI6UqspqhrOg
-	98blSDDaEEg==
-X-Received: from dybnb29.prod.google.com ([2002:a05:7300:cc9d:b0:386:9a0b:1f64])
- (user=irogers job=prod-delivery.src-stubby-dispatcher) by 2002:a05:7300:6ca6:b0:386:b08e:4b7b
- with SMTP id 5a478bee46e88-389fc96e361mr10127133eec.29.1797292409822; Mon, 14
- Dec 2026 15:53:29 -0800 (PST)
-Date: Mon, 14 Dec 2026 15:53:01 -0800
-In-Reply-To: <20261214235301.2946772-1-irogers@google.com>
+	dkim=pass (1024-bit key) header.d=weissschuh.net header.i=@weissschuh.net header.a=rsa-sha256 header.s=mail header.b=q8eEVF3W
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=weissschuh.net;
+	s=mail; t=1797292532;
+	bh=K4EDftEVCaXyfG2xZTE6Chu6KJtWlTmptl4ofjdLbIo=;
+	h=Date:From:To:Cc:Subject:From;
+	b=q8eEVF3WQBSD4MV01PqDYqY8wzCZ3krFFLBrptVjI7LaUtsBDxRMaQ5KjBOvpDAt2
+	 oKSlQt8BA2ZdntLJ2O5T1HB+aa0lOZLOCyc/97WBWTrUoFd/T4NkOHpcKzKbBANaF5
+	 TNxLeuc8zaBT2QD8FP1eKnD6TtyLOE0BYP53OLDo=
+Date: Tue, 15 Dec 2026 00:55:31 +0100
+From: Thomas =?utf-8?Q?Wei=C3=9Fschuh?= <linux@weissschuh.net>
+To: Linus Torvalds <torvalds@linux-foundation.org>
+Cc: Willy Tarreau <w@1wt.eu>, linux-kernel@vger.kernel.org
+Subject: [GIT PULL] nolibc changes for v7.5
+Message-ID: <14b4cbe4-37b5-44cc-a104-11bdf8fef3c9@message-id.t-8ch.de>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -78,142 +54,54 @@ List-Subscribe: <mailto:linux-kernel+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
-Mime-Version: 1.0
-References: <20261214235301.2946772-1-irogers@google.com>
-X-Mailer: git-send-email 2.56.1.987.g2ec0ab4260-goog
-Message-ID: <20261214235301.2946772-10-irogers@google.com>
-Subject: [PATCH v2 9/9] perf test: Expand stat_bpf_counters_cgrp.sh for
- multiplexed and >128 events
-From: Ian Rogers <irogers@google.com>
-To: Peter Zijlstra <peterz@infradead.org>, Ingo Molnar <mingo@redhat.com>, 
-	Arnaldo Carvalho de Melo <acme@kernel.org>, Namhyung Kim <namhyung@kernel.org>
-Cc: Jiri Olsa <jolsa@kernel.org>, Adrian Hunter <adrian.hunter@intel.com>, 
-	James Clark <james.clark@linaro.org>, linux-perf-users@vger.kernel.org, 
-	linux-kernel@vger.kernel.org, Ian Rogers <irogers@google.com>
-Content-Type: text/plain; charset="UTF-8"
+MIME-Version: 1.0
+Content-Type: text/plain; charset=utf-8
+Content-Disposition: inline
+Content-Transfer-Encoding: 8bit
 
-Add two checks to tools/perf/tests/shell/stat_bpf_counters_cgrp.sh:
-- check_multiplexed_events: when hardware cycles are supported, verify
-  16 multiplexed cycles events under --bpf-counters --for-each-cgroup /
-  are all counted and scaled without <not counted>.
-- check_many_events: on Linux 6.4+ with readable vmlinux BTF, verify
-  150 cpu-clock events (> legacy 128 limit) stay on BPF counters and
-  produce 150 counted lines.
+Hi Linus,
 
-Signed-off-by: Ian Rogers <irogers@google.com>
----
- .../tests/shell/stat_bpf_counters_cgrp.sh     | 94 +++++++++++++++++++
- 1 file changed, 94 insertions(+)
+The following changes since commit 6628e7d4c6b25c8d18f1345e3a20d21829aae7e4:
 
-diff --git a/tools/perf/tests/shell/stat_bpf_counters_cgrp.sh b/tools/perf/tests/shell/stat_bpf_counters_cgrp.sh
-index d1b4632c17a3..d652a32c7c41 100755
---- a/tools/perf/tests/shell/stat_bpf_counters_cgrp.sh
-+++ b/tools/perf/tests/shell/stat_bpf_counters_cgrp.sh
-@@ -72,10 +72,104 @@ check_evlist_expand()
- 	fi
- }
- 
-+# Verify multiplexed hardware counters are properly scaled (not <not counted>).
-+check_multiplexed_events()
-+{
-+	if ! multiplex_probe=$(perf stat -a --bpf-counters --for-each-cgroup / \
-+		-e cycles -x, true 2>&1); then
-+		return 0
-+	fi
-+	if echo "${multiplex_probe}" | grep -q -F "<not "; then
-+		return
-+	fi
-+
-+	# Request 16 hardware events on root cgroup to force PMC multiplexing.
-+	# 200ms spans ~50 multiplexing ticks so every event is scheduled.
-+	multiplex_events=$(printf 'cycles,%.0s' {1..15})cycles
-+	if ! multiplex_output=$(perf stat -a --bpf-counters --for-each-cgroup / \
-+		-e "${multiplex_events}" -x, sleep 0.2 2>&1); then
-+		echo "Failed to run multiplexed events test"
-+		if [ "${verbose}" = "1" ]; then
-+			echo "${multiplex_output}"
-+		fi
-+		exit 1
-+	fi
-+	if echo "${multiplex_output}" | grep -q -F "<not "; then
-+		echo "Some multiplexed events were not counted"
-+		if [ "${verbose}" = "1" ]; then
-+			echo "${multiplex_output}"
-+		fi
-+		exit 1
-+	fi
-+}
-+
-+# Verify >128 events stay on BPF counters when bpf_iter_num is supported.
-+check_many_events()
-+{
-+	if [ ! -r /sys/kernel/btf/vmlinux ]; then
-+		return 0
-+	fi
-+	if [ ! -r /proc/sys/net/core/bpf_jit_enable ] || \
-+	   [ "$(cat /proc/sys/net/core/bpf_jit_enable)" = "0" ]; then
-+		return 0
-+	fi
-+	IFS='.-' read -r kmaj kmin _ <<< "$(uname -r)"
-+	kmaj=${kmaj%%[!0-9]*}
-+	kmin=${kmin%%[!0-9]*}
-+	if [ -z "${kmaj}" ] || [ -z "${kmin}" ] || [ "${kmaj}" -lt 6 ] || \
-+	   { [ "${kmaj}" -eq 6 ] && [ "${kmin}" -lt 4 ]; }; then
-+		return 0
-+	fi
-+
-+	# Skip when perf was built against libbpf < 1.2 or the kernel/arch JIT
-+	# rejects kfunc calls (-ENOTSUPP / -EOPNOTSUPP).
-+	many_probe=$(perf stat -v -a --bpf-counters --for-each-cgroup / \
-+		-e cpu-clock true 2>&1 || true)
-+	if echo "${many_probe}" | grep -q -F \
-+		-e "built without bpf_iter_num support" \
-+		-e "kernel does not support bpf_iter_num kfuncs"; then
-+		return 0
-+	fi
-+
-+	many_events=$(printf 'cpu-clock,%.0s' {1..149})cpu-clock
-+	if ! many_output=$(perf stat -a --bpf-counters --for-each-cgroup / \
-+		-e "${many_events}" -x, true 2>&1); then
-+		echo "Failed to run 150-event cgroup test"
-+		if [ "${verbose}" = "1" ]; then
-+			echo "${many_output}"
-+		fi
-+		exit 1
-+	fi
-+	if echo "${many_output}" | grep -q -F "Disabling BPF counters"; then
-+		echo "BPF counters were disabled for 150-event cgroup run"
-+		if [ "${verbose}" = "1" ]; then
-+			echo "${many_output}"
-+		fi
-+		exit 1
-+	fi
-+	if echo "${many_output}" | grep -q -F "<not "; then
-+		echo "Some events in 150-event cgroup run were not counted"
-+		if [ "${verbose}" = "1" ]; then
-+			echo "${many_output}"
-+		fi
-+		exit 1
-+	fi
-+	many_lines=$(echo "${many_output}" | grep -c "cpu-clock" || true)
-+	if [ "${many_lines}" != "150" ]; then
-+		echo "Expected 150 cpu-clock lines, got ${many_lines}"
-+		if [ "${verbose}" = "1" ]; then
-+			echo "${many_output}"
-+		fi
-+		exit 1
-+	fi
-+}
-+
- check_bpf_counter
- find_cgroups
- 
- check_system_wide_counted
- check_evlist_expand
-+check_multiplexed_events
-+check_many_events
- 
- exit 0
--- 
-2.56.1.987.g2ec0ab4260-goog
+  Linux 7.4-rc1 (2026-11-01 13:26:31 -0800)
 
+are available in the Git repository at:
+
+  ssh://git@gitolite.kernel.org/pub/scm/linux/kernel/git/nolibc/linux-nolibc.git/ tags/nolibc-20261215-for-7.5-1
+
+for you to fetch changes up to 7f77437e795bbaed6de60fa8b8bf1290eefaa5c9:
+
+  tools/nolibc: fix strstr() with an empty needle (2026-11-26 08:47:11 +0100)
+
+----------------------------------------------------------------
+nolibc changes for v7.5
+
+Changes:
+* New library functionality: dirfd().
+* Various bugfixes and cleanups.
+
+----------------------------------------------------------------
+Arav Verma (3):
+      tools/nolibc: fix strchr() and strrchr() for the NUL terminator
+      tools/nolibc: make atoi() and atol() skip whitespace and accept '+'
+      tools/nolibc: fix strstr() with an empty needle
+
+Daniel Palmer (3):
+      tools/nolibc: Add internal __nolibc_dirfd() helper
+      tools/nolibc: Add dirfd()
+      selftests/nolibc: Add test for dirfd()
+
+Danish Khateeb (1):
+      tools/nolibc: fix fopen() errno when open() fails
+
+Thomas Weißschuh (2):
+      selftests/nolibc: drop readdir_r() override
+      selftests/nolibc: don't download GCC toolchain for clang-only architectures
+
+ tools/include/nolibc/dirent.h                | 37 ++++++++++++++----
+ tools/include/nolibc/stdio.h                 |  3 ++
+ tools/include/nolibc/stdlib.h                |  5 +++
+ tools/include/nolibc/string.h                | 12 +++---
+ tools/testing/selftests/nolibc/nolibc-test.c | 56 +++++++++++++++++++++++++---
+ tools/testing/selftests/nolibc/run-tests.sh  |  3 ++
+ 6 files changed, 97 insertions(+), 19 deletions(-)
