@@ -1,59 +1,103 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.125.188.123
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797221018;
-	b=VOG9HrWHMce4O4oltFxve8UgkktHEnMd2adp5UFKN0aISPfA8B/XBx7PNh5r/z0XfcJC
-	 WBkAO7ybtu1yfTe9GzInSHmJIqwprmRGqsvAliD0aWpCYxiEN0fia/B4LimHQ0tGYCr2T
-	 r84eBoG3bEy5U6+x3wZaQNe93xq3mVrhHzsEh+TlL5Z8IJGtjGVoVIY0vsK80y5w+shlF
-	 2OmcJqYFUtLYe9BxadwQZ0rQ9t8It69m/wAk6nsPAAGEw+I/ivxgvjQ9ceprDfz2ugfJt
-	 OQUJ1WHlHW3rE7tgnEBSKtiQFV8/kcUzVv+ukVvBIK0OT0Z0SH3d05CfIdKkQZcT+EA==
+	t=1797221031;
+	b=SaZdlJaTubWNf3HtvJimRYaX818Pl6+WAlvONSCB9Js1fB0qN4Sj6gTELyUaK/GTlabO
+	 /eTRC3kJlOAuVKm9eTZxUlUdtzN6P7NK4jOFHCti2pXJTBaeSha6yPn7qoMWvY9+4y8k2
+	 ZSA7d1IvpJXgYlLlFIQ1YjW98mTZuhJ0HZH9+/7SVACg6MSSuJJmUXg5pA0qSSi24XLAW
+	 4KBjfo1IEWRnCgFB0RRRVq72vgVWN0o2hSYfgtcslgmAJTi5e2aMVJZ8X952OHV17KYly
+	 tEt4tZWYuTSKrr+bjaB68BCr6zY1v6YYd1wJWfL6ckOYO4VB23W1nfZEuPWOkw2EKpQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797221018;
-	h=Received:DKIM-Signature:Received:Date:From:To:Cc:Subject:Message-ID:
-	 Reply-To:References:MIME-Version:Content-Type:Content-Disposition:
-	 In-Reply-To;
-	bh=sLPV/VTzuXcRb32P+C14O0DzC9tySSW0sulo9GbtuW4=;
-	b=o8Wg++xokv7UUr0dym/lY9y2BGZ1Kbsr6ZjXIORhPlWSqTLsDBhBMYPz2PbaQgXmOH7I
-	 4F/0A837wWeSjD1lxKZ3SucOjj5sgo0uAhgRqrqSgzZI1msFC2TbKhUoLBhr/1xhj67jo
-	 YoYJLknrOMdIWQXIy3aJSm9PzRV6vsqUTyCNHsV3jDnW5iMcwRVaa5+FPdjj6BUAvbr6E
-	 VNWsVgeEmxke8W3pUQ1F5dsfnirYTK5aef7bcrUTmnkVfekTYeG5SQF3fM+kGBkLsiY+h
-	 1wkFLjaMI26f4JVNP9U9tPsBvCkeJqwAxx/TJECuRqHVIz5A2HQQCTa/KWs/y4heomw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797221031;
+	h=DMARC-Filter:Received:DKIM-Signature:Received:
+	 X-Google-DKIM-Signature:X-Gm-Message-State:X-Gm-Gg:X-Received:
+	 X-Received:Received:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
+	 MIME-Version:Content-Transfer-Encoding;
+	bh=bKkwlvPFQISXDZXfCPMwlu9FZDUFu6qsNXVW7YanNVg=;
+	b=kcj432E6ZUXS4Eyvmf1b3EduARqfAA4uCtt69iuSkw85gAAJ6v1Z+U24Rl3Nk3b0Wequ
+	 YzdxxpOys6vJuWTotMuP2RKyZzvEUnxImWg7rsfuzmd8V94oD7c+T44h6K3PekCLziZAh
+	 EnHQd0OR+rcjUPp01WzWoOe8/TVo6NClVVtqbYstyVDxF1pw7u0nUDPe8RZwaGsAINHoe
+	 UcJL5BGeSpTf/gQNTra725wsf6PeGRokHmwGi2rIgE278mwwmvmwTgD6mmB8LzhYI9PBU
+	 FQHyroCDea0O7QN68t/3LYRCSgEbBPjlqTn9BFUkpD2YpilraxINOax8B8e3FKP6t6A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=J74BnA2m;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=canonical.com;
+	spf=pass smtp.mailfrom=canonical.com;
+	dkim=pass header.d=canonical.com header.i=@canonical.com header.a=rsa-sha256 header.s=20251003 header.b=HA44Opgw;
+	arc=none smtp.remote-ip=185.125.188.123
+Received: from smtp-relay-internal-1.canonical.com (smtp-relay-internal-1.canonical.com [185.125.188.123])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D74A3606A31D;
-	Mon, 14 Dec 2026 04:03:38 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 81DFC606A327
+	for <linux-kernel@vger.kernel.org>; Mon, 14 Dec 2026 04:03:50 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 81DFC606A327
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=canonical.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=canonical.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=J74BnA2m
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 5A3DB1F00936;
-	Mon, 14 Dec 2026 04:03:38 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797221018;
-	bh=sLPV/VTzuXcRb32P+C14O0DzC9tySSW0sulo9GbtuW4=;
-	h=Date:From:To:Cc:Subject:Reply-To:References:In-Reply-To;
-	b=J74BnA2mfoBzKSZ+bGU0fH2KHXGwMWI8rHGs/2bTul9l361JCY908e575CYAiHjtD
-	 H3kEHCEalcyE8z82YKJ2PREzdcy02G5ZrLc4oU5ZudI7nedoGNhDbCRJjNc3bXyecV
-	 gYVTLePe576eixfob1YruBIb+zZ7dhSB7B+NARVPsPmVgTNLAP4tQSWabKztq3wpGz
-	 O4QUvheLwzNUTNnwXYLv61qEtU+VqfIQiGYXYbP1y6o2aJP6pOZ2Lc6csoeHwUxvrZ
-	 TAdEyfD0j7u9XW0S94xJEunnhVbX1Bl0xqRGce9hsN3YlT6KsV3apupNRO+gcfyWWL
-	 wg/6shqOfVuzw==
-Received: by paulmck-ThinkPad-P17-Gen-1.home (Postfix, from userid 1000)
-	id 179AFCE08E8; Sun, 13 Dec 2026 20:03:38 -0800 (PST)
-Date: Sun, 13 Dec 2026 20:03:38 -0800
-From: "Paul E. McKenney" <paulmck@kernel.org>
-To: Zqiang <qiang.zhang@linux.dev>
-Cc: frederic@kernel.org, neeraj.upadhyay@kernel.org, jfern@kernel.org,
-	boqun@kernel.org, rcu@vger.kernel.org, linux-kernel@vger.kernel.org
-Subject: Re: [PATCH] rcutorture: Remove redundant fwd_prog_tasks NULL check
- in cleanup
-Message-ID: <ad23fc67-ff7b-4dea-9e8c-94b2d8bcf55a@paulmck-laptop>
-Reply-To: paulmck@kernel.org
-References: <20261211152302.140098-1-qiang.zhang@linux.dev>
- <88e4e3c1-1e87-4187-b941-d74de80569a8@paulmck-laptop>
- <b4b16194aff074a5f99f2eef42f572babe486111@linux.dev>
+	dkim=pass (4096-bit key, unprotected) header.d=canonical.com header.i=@canonical.com header.a=rsa-sha256 header.s=20251003 header.b=HA44Opgw
+Received: from mail-pf1-f197.google.com (mail-pf1-f197.google.com [209.85.210.197])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
+	(No client certificate requested)
+	by smtp-relay-internal-1.canonical.com (Postfix) with ESMTPS id DE9CE3F16E
+	for <linux-kernel@vger.kernel.org>; Mon, 14 Dec 2026 04:03:48 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=canonical.com;
+	s=20251003; t=1797221028;
+	bh=bKkwlvPFQISXDZXfCPMwlu9FZDUFu6qsNXVW7YanNVg=;
+	h=From:To:Cc:Subject:Date:Message-ID:MIME-Version;
+	b=HA44OpgwREk1gWoD/d14Y7HnwhLudjNotHgMHrA8b3lqL+U+r5ZuzM7Xo2Cewbs+S
+	 +j4lKxT7gi9mCX5Cubjzl5PX2Gzi8SgVKO/Py9md0pDDOnaFHaaONF1E50xJDCoKzT
+	 bvts2+7BI5AutvqiFmx1W/F2qSIcmrT3PGHu4Rb3/5A4BCTF+R6jgNEqyi3g0YWZEE
+	 HjsYLRHw15VxxFNB5E+t5e90fieJDaBaHhHbtc8V+iCQMKEL2zoZUdIcdgz8deshah
+	 PCZs3QdjXP5oPZPykOJvRXNaPhvichwr5VS/lHw9jt0bWAIWlrpqvBwUg3mfMrX21t
+	 bk+3On0smjZmkpB+IIov0k9SuPUAENJ7GWpw1m+hgbUbL+0FjZ/r2mdPsz6F/VbnBf
+	 nrWUPa8AZ3KUwazQ86HpgmfAF0379r+QHLfnQf5V591QxosBgKKTzJOriy6FoCctFp
+	 gkXUHuArGHMWflJnC0zPRy28WYwmVpPXAF2zzxZKsww3ZouDZeRu4NYC9vqIdlm8k2
+	 iE04AsV4RqovfIDTU1YkBc8Y5jbqUsqrYrgVLqtGi+nEpcE1fUe4PFGJ7jnQbrmAZB
+	 pNJREC28s/ZbqiBupoowGRgyQNrs5BE7uU40u+pwAo9coxNNYytPYAp+8T/+tkCsZB
+	 5/2GPTlQD6OeJ41MCT/qBBeE=
+Received: by mail-pf1-f197.google.com with SMTP id d2e1a72fcca58-8b930598cf0so5647819b3a.1
+        for <linux-kernel@vger.kernel.org>; Sun, 13 Dec 2026 20:03:48 -0800 (PST)
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797221027; x=1797825827;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=bKkwlvPFQISXDZXfCPMwlu9FZDUFu6qsNXVW7YanNVg=;
+        b=aR2F2J3nWjgDS5GTQA5HRgYITko+bWGZdZ6F00g8S8ZpyAhgBlROwLzkJnIgqBydq+
+         b6XyEOLcT3Qt98N9cox2dvd2RAC8Ya2FfSoOOqBnTnGirqdPNotnrZ1JGWbfVQbqODIe
+         wb1qwshTTqY/jnpUGa1kRNfSos/X4QAiH/ufCwzyca71Q9vBxzcvqC8IqBCE44d171F0
+         SmxD6I9frNCsHV8y47vHTcw/4JJj7DV4IoUjUpxTbE3QwDq8rxSDpftOGD2wmVfxcfFB
+         LSexj5xqDPSBFtppgGsGzEPWUdpgyd/smWE2OxChC78IHAUprUkF4vJzCmlbJWqnWRlg
+         J+WA==
+X-Gm-Message-State: AB4q+uGLWe+jzhQKN6vB7k/seeX/rfafBwaqQrFX4+UXcKtCRhJ4lgwA
+	FfOG4t5z52HxxcAUaca8RQNKNTvp4t2bTxFKz0BrAk/rBrF2bb888f55rnwQJTXzqEw9fcjzESF
+	osZORneVmXaKSUqRdFQEKQ/nKy4taXVxAveZ3XoEolKIVsG121OkCviGbh3+zXaLJM2W7Ng3wb1
+	q9FJBZ0g==
+X-Gm-Gg: AZFdTZezEmgyWKUk3mkNInETBomBc1BA67shTGOTLXTtLKcb/zXDwdzVyLW5zxtFRWL
+	4TMKSv/5sXTs3lDU6GdJXhrXb9D+ATtE7l4srPKkhPM1zJL7hRVliykA6dB/VVn09gYcAqFN0k+
+	CmOKETsgniEIQiLpBJjS3NKY87yPflho3Uy1XoMu/guP4FoxQV6woQrdmdPe/r550+05jrebsMc
+	qj4XW+WO1wiqlukN+rFjRwyFgwKF254ZMqvNF/lTzY6LnVAjOWRseWEzf8M39uICv9DhRxXo4eX
+	TbSJzEUIz0+3PseTdt3tT2ky1TkAAZaIfFdIW5Arfs0uP/hB7fjpK+0/lQmvfuoCaAepJutVXdi
+	/PbbjkZqP4PFEO5Mkcv43flA4zCp1I6stmu8TIDECS0NrA6B2ZpznPv4Wf7Tw0TzjEOvTZgaV3a
+	EMM/oUTL/df/eyOvRRhvi2lHlH5MVf4AWpjhhwKlZvWXI4zOOWIns=
+X-Received: by 2002:a05:6a00:4b0a:b0:8e3:9554:7012 with SMTP id d2e1a72fcca58-8e9e9dec92cmr3770567b3a.39.1797221027305;
+        Sun, 13 Dec 2026 20:03:47 -0800 (PST)
+X-Received: by 2002:a05:6a00:4b0a:b0:8e3:9554:7012 with SMTP id d2e1a72fcca58-8e9e9dec92cmr3770554b3a.39.1797221026883;
+        Sun, 13 Dec 2026 20:03:46 -0800 (PST)
+Received: from localhost.. (118-163-61-247.hinet-ip.hinet.net. [118.163.61.247])
+        by smtp.gmail.com with ESMTPSA id d2e1a72fcca58-8ea451741d2sm2228840b3a.34.2026.12.13.20.03.45
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Sun, 13 Dec 2026 20:03:46 -0800 (PST)
+From: Chris Chiu <chris.chiu@canonical.com>
+To: lee@kernel.org,
+	pavel@kernel.org
+Cc: linux-kernel@vger.kernel.org,
+	linux-leds@vger.kernel.org,
+	Chris Chiu <chris.chiu@canonical.com>
+Subject: [PATCH v2 0/2] ASoC: rt712-sdca: register mute and mic mute LEDs
+Date: Mon, 14 Dec 2026 12:03:38 +0800
+Message-ID: <20261214040340.3048851-1-chris.chiu@canonical.com>
+X-Mailer: git-send-email 2.43.0
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -63,64 +107,45 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <b4b16194aff074a5f99f2eef42f572babe486111@linux.dev>
+Content-Transfer-Encoding: 8bit
 
-On Sat, Dec 12, 2026 at 01:48:39AM +0000, Zqiang wrote:
-> > 
-> > On Fri, Dec 11, 2026 at 11:23:02PM +0800, Zqiang wrote:
-> > 
-> > > 
-> > > The rcu_torture_fwd_prog_cleanup() checks "!rcu_fwds || !fwd_prog_tasks"
-> > >  before stopping the forward-progress kthreads. however, the
-> > >  forward-progress initialization assigns rcu_fwds only after both
-> > >  rfp and fwd_prog_tasks have been successfully allocated, if either
-> > >  allocation fails, fwd_progress is reset to 0 and rcu_fwds is not
-> > >  published. therefore, whenever rcu_fwds is non-NULL, the fwd_prog_tasks
-> > >  must also be non-NULL.
-> > >  
-> > >  This commit therefore remove fwd_prog_tasks NULL check.
-> > >  
-> > >  Signed-off-by: Zqiang <qiang.zhang@linux.dev>
-> > > 
-> > This added overhead only happens once per run of a stress test, far from
-> > anything resembling a fastpath. Might it be better to retain the extra
-> > test in order to be more robust with respect to possible future changes
-> > to the initialization code?
-> 
-> Ok, got it. I only made this modification from a logical perspective ;-) .
+Some laptops wire the mute and mic mute LEDs to GPIO3 and GPIO4 of the
+RT712. This series registers LED class devices for them in the codec
+driver, using board specific properties in the SDCA function expansion
+node. Patch 1 fixes runtime PM and locking problems in the existing
+GPIO callbacks that the LED code would otherwise trigger.
 
-No objections to logic!  But the objective universe sometimes chooses
-to behave in an illogical manner, so we always need to be ready.  ;-)
+Changes in v2:
+ - Check the LED properties with fwnode_property_present() so a
+   missing property is reported as -ENOENT, as the property read
+   returns -EINVAL for absent and invalid values alike
+ - select LEDS_CLASS instead of implying it, fixing the unmet
+   LEDS_TRIGGERS dependency warning when SND_CTL_LED is selected
+ - Resume runtime PM outside gc_lock in the gpiochip callbacks
+   and only put the runtime PM reference when the get succeeded,
+   avoiding a deadlock with codec initialization and a runtime
+   PM usage count underflow
+ - Clear hw_init before disabling runtime PM and stop destroying
+   gc_lock in the SoundWire remove callback: the devm LED class
+   devices are unregistered after remove() has run
+ - Re-apply the remembered brightness with led_set_brightness()
+   so the LED core serializes it with concurrent brightness
+   updates; the driver side brightness field is gone
+ - Program the GPIO output level before enabling the pin as an
+   output, so active-low LEDs do not light up while the pin is
+   being configured
+ - Reject both LEDs being assigned to the same GPIO
 
-							Thanx, Paul
+Chris Chiu (2):
+  ASoC: rt712-sdca: fix runtime PM and locking in the GPIO callbacks
+  ASoC: rt712-sdca: register mute and mic mute LEDs
 
-> Thanks
-> Zqiang
-> 
-> > 
-> >  Thanx, Paul
-> > 
-> > > 
-> > > ---
-> > >  kernel/rcu/rcutorture.c | 2 +-
-> > >  1 file changed, 1 insertion(+), 1 deletion(-)
-> > >  
-> > >  diff --git a/kernel/rcu/rcutorture.c b/kernel/rcu/rcutorture.c
-> > >  index d56f168e7faa..40d164aaac83 100644
-> > >  --- a/kernel/rcu/rcutorture.c
-> > >  +++ b/kernel/rcu/rcutorture.c
-> > >  @@ -4297,7 +4297,7 @@ static void rcu_torture_fwd_prog_cleanup(void)
-> > >  int i;
-> > >  struct rcu_fwd *rfp;
-> > >  
-> > >  - if (!rcu_fwds || !fwd_prog_tasks)
-> > >  + if (!rcu_fwds)
-> > >  return;
-> > >  for (i = 0; i < fwd_progress; i++)
-> > >  torture_stop_kthread(rcu_torture_fwd_prog, fwd_prog_tasks[i]);
-> > >  -- 
-> > >  2.48.1
-> > >
-> >
+ sound/soc/codecs/Kconfig          |   2 +
+ sound/soc/codecs/rt712-sdca-sdw.c |   8 +-
+ sound/soc/codecs/rt712-sdca.c     | 245 ++++++++++++++++++++++++++----
+ sound/soc/codecs/rt712-sdca.h     |  13 ++
+ 4 files changed, 236 insertions(+), 32 deletions(-)
+
+-- 
+2.43.0
+
