@@ -1,79 +1,58 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797267193;
-	b=RMjus+bYMC0KQYYLXTQteSZ7jDfTE2qiFcqxhx0JZsAoIwSpk4RVKUfFmuiqBfPhn+VC
-	 LYciDxoEIuvOMRHDVueMZNXzs36gkAtNDmaE0XUCRI6FMpgoSSJcooENckKrtt6vf2Xnc
-	 nI/pAC+yeEJET/pxGP+41HPQ6xPZDTi3zLpthgeTMQsGWuZzo1OHBqGsJxi8P2+VGt4QX
-	 PsBBfNvKTD9YqRACIuq8loJPpaWMXHEQIP2p+LCZFrI7e9Nl2Ob8z9Gj60Pflk84l/KKB
-	 SmeLTPY96/5dH7pbB67mGBQmQTZG/JunGyUCl12zrpKtKdY6xYUCCepu1Wp3Jp8s/8g==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797267193;
-	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
-	 Content-Type:Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=WEHWzXSMKbwR2SE217vg4RP63OvEExyjHlM9gseRhRQ=;
-	b=vL5Fcl50bJvIoXADHwWuMOkU/UmiC7XwGl6X95ScvtsBdoJIbXmtPqx06OnMYr/R0j7Y
-	 hi9Ni56+0n9ILETmWRi1Ed5jZ9W8HSlOJfurMH2qu2pR/HkxOCuNGM20MMMKuZHsF+FHK
-	 k+9m39vDrHnoSdfLydXJSWcrkGqBZ6frTN+ZeKMK11SC+hc+ehhuXxLlc0l4lerAkVv8X
-	 2M2y1ByLGEx0Ngj9AM248TWRr5J3CIOMgTBuNYSDfLmErtQbm9vVZknr3IjubDfZ4A9wx
-	 jCXpHUboF5ljAlhwlXR0hdT7q5VfpjTfxgR6j8ydU0/uGPB4wPOIUiA7knNfr+50UKw==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Ozr1Aivx;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1797267235;
+	b=SgHAz9FZqOmUypkR0hNK/9pW2wKxW3IkDhEZuowXKHIa4l3+mLuIp1XJoNXxtOPvsE5N
+	 VmZYYOAJsX5FuV4ydTCCA1//ZPip2mNEKEedS/bM8TpPNtIHm9R6esgP8tARxGWfPSaxD
+	 js+/uQwboFvH1779Ecq0x6O64CugwAF2FqpbUfk2RuYaHXMpV8G98et/Y1OEue+KxDndg
+	 tw3Jx+QfNJYKHQBLsFTRNsDstFzfe6SLE+ZXHFxpxWl8Ut1AsHEkC0ewXBQRZj5Cv855B
+	 kc6EWAg1ClBMI8WwZpIDRBo915EAN0X11veFCZu8kHS5bcwbhWB3OQexwpmVg90ALog==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797267235;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=B9zIsGU8S/AH9WKTY18vq5BwfhLLYlBJdXjQJfNfXk8=;
+	b=ToacXIzschFI3QZjmkTSgGrcPvjPgd4xbeeeG67NJ+LfSxrOMLnMaHWJfn+K9k+phzrO
+	 rIy6I+CoInF1PpYeW5q7mYLPdZAcah7t9+vZWkBfL/y5MJ7MsKGC7uma+RTDWeB0ovw/l
+	 NAyoXg0ASQpfK5g2Zr8BE+YnxBeZ/ygb96G56sMngGrCjxTUyBGZ7RxeFfKr9N91tiUCE
+	 OTlNyDrlB/cj/2WhdoquTrAbKG0B5YAfDWm0hqroNJQ8GYVBfpch4fXnt0VHnE1nRaZPD
+	 mdpwypXIujhOHqFRacJ/Y3xeaXsYKlgSvUUp4A9MxlBASqxL34PgrSkGJlqOKTIjP+A==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=XzIVSCIi;
+	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 97785606A329;
-	Mon, 14 Dec 2026 16:53:13 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 51F84606A31D;
+	Mon, 14 Dec 2026 16:53:55 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Ozr1Aivx
-Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
-ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1797267193;
-	b=KJRDwCHqAozquQe2RA4ehNbdoMEVni8YZ4HmNWqEogQTfIYab1/EJRkDrJ9WhsEHS/hP
-	 zPv2irnO1HbjhTFGe54FeXrMLvOH1IpptUEOKJ69T/lTvuCCQmy8nAl3auGM9v9tYnFHP
-	 wvblfdBHIYJE6IptitOON+XxACT/STEw7nsTuSWzOAi1h0Dke9KHGpIKgHhkP3zJYUAjh
-	 lf1Wr5NbCJuA1mSO/L0G8BDxwzjYhAIoONswADz+2vWmtYrrJTWHLYKX3vZkofqzDt4oE
-	 TV1bdaHtdqp8VXq5wNf70wf0h7Cih899GOSmh7PAvbuIwpUy8yzbvkc0IS2GEck5Vgg==
-ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1797267193;
-	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
-	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=WEHWzXSMKbwR2SE217vg4RP63OvEExyjHlM9gseRhRQ=;
-	b=Lgmo8ki/jrQ+50LxOHF1iThIkgaJqGAG4+KhqVXDow+BMM6zN0glBuBk///cX5f6xqJz
-	 2eT180lWyCCJXMgPvQzauA6lskg0cE05b5VLU0bYMD5zS4PmbP3jsPRlMHcWa3rjTHkwD
-	 TNQX7Xr7HgGac2fdBnYlhEGYc1fmtDojmufVmFYaZ08h+2G/8x/ZIfDLozblfHOCzL1Y2
-	 hYMt4p/1iU+oKZ/1ZOupLDxYmYMCRRQe1gMuAeHVCExFy00v+LG+MhfIZkpDi1DQPzKrB
-	 YU89TBP3PNgdYFJCcqE/E0Q5LRxJvkkrwIq+CaLvP3Ejqp9Vl76s/3HKtvwD+nLvWaQ==
-ARC-Authentication-Results: i=1; smtp.kernel.org; 
-	arc=none smtp.remote-ip=100.80.115.77
-Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
-	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id E41761F0156E;
-	Mon, 14 Dec 2026 16:53:12 +0000 (UTC)
+	dkim=pass (2048-bit key, unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=XzIVSCIi
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 27D311F01564;
+	Mon, 14 Dec 2026 16:53:53 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797267193;
-	bh=WEHWzXSMKbwR2SE217vg4RP63OvEExyjHlM9gseRhRQ=;
-	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
-	b=Ozr1Aivx19jMeXAws9fuNS+LjQ1zyrvSoamboefbqyaj8V3FcpyLXzMvU/L2ypuRe
-	 x7TrLiyUeR+3lUQnmFMBQa/BDKlVXRg9GJbn8bdrmLH+kOcap1X7GHObuuutXr5eDG
-	 aqxhPjDueiuiZ1aufnMLa+phcmsecrvfbmaWaMtQVDoDsuYC9eIQR9fJXNUvjkfloa
-	 BpyfOub9PuLa6GY4lAuBwn4T0fCxuE/Jad7XL3ScN6k+8dj1Slmx1f2H/uquHKWgKL
-	 wHnv+6O/WYp3/mxpGSLf7f0LZJmY4hYdc1ix+V8diFA7rgqrvQFSWxXOvViiG6GmXf
-	 JmbboXNepo93g==
-Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id 75ABC53C4F;
-	Mon, 14 Dec 2026 16:53:12 +0000 (UTC)
-From: Felix Marti via B4 Relay <devnull+felixmarti.microsoft.com@kernel.org>
-Date: Mon, 14 Dec 2026 17:53:10 +0100
-Subject: [PATCH net-next v3 1/2] net: mctp: clean up mctp_dev when
- register_netdevice() fails
+	s=k20260515; t=1797267234;
+	bh=B9zIsGU8S/AH9WKTY18vq5BwfhLLYlBJdXjQJfNfXk8=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=XzIVSCIiwxuhqhqA6Usc4eAvg/M/gycX5Zg0HBeb2leG9Q/4pjULWCuMHEkauGO+C
+	 DbGyLLGKBdG15ALI0ACMwDmSO03LTr/8TpxvuzA+033W/Sommkdq/O2Gg8iVO2bIEc
+	 3FvRfS5jmtnTEpT+ARFqmTCcdD4PuGGVlxASyTgnYlhov8PWgwWSd5c8jL8eUlQXHC
+	 dwlFupmB1KLlTysrhF7uqQF2tMSpnsniW+GoVw5qJqMqASSZggBQDgXLN5LidDJ2Z2
+	 4KZRl6sbUYCRoxH1CIOee0ks9jZQiUX7egxOGcXZnfn1RFLUpR6IhS95MLffkVUXiT
+	 n5ARe5aKuFsCA==
+Date: Mon, 14 Dec 2026 17:53:45 +0100
+From: Andi Shyti <andi.shyti@kernel.org>
+To: felixmarti@microsoft.com
+Cc: Ryan Chen <ryan_chen@aspeedtech.com>, 
+	Benjamin Herrenschmidt <benh@kernel.crashing.org>, Joel Stanley <joel@jms.id.au>, 
+	Andrew Jeffery <andrew@codeconstruct.com.au>, Billy Tsai <billy_tsai@aspeedtech.com>, 
+	Brendan Higgins <brendan.higgins@linux.dev>, Tommy Huang <tommy_huang@aspeedtech.com>, 
+	linux-i2c@vger.kernel.org, openbmc@lists.ozlabs.org, linux-arm-kernel@lists.infradead.org, 
+	linux-aspeed@lists.ozlabs.org, linux-kernel@vger.kernel.org, stable@vger.kernel.org
+Subject: Re: [PATCH 1/2] i2c: aspeed: clear bus->msgs under lock on transfer
+ timeout
+Message-ID: <ax_1-cCbG4Oddk1A@zenone.zhora.eu>
+References: <20261212-i2c-aspeed-v1-0-eb797754ee51@microsoft.com>
+ <20261212-i2c-aspeed-v1-1-eb797754ee51@microsoft.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -83,93 +62,57 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261214-net-mctp-core-v3-1-377c7b0b4c54@microsoft.com>
-References: <20261214-net-mctp-core-v3-0-377c7b0b4c54@microsoft.com>
-In-Reply-To: <20261214-net-mctp-core-v3-0-377c7b0b4c54@microsoft.com>
-To: Jeremy Kerr <jk@codeconstruct.com.au>, 
- Matt Johnston <matt@codeconstruct.com.au>, 
- "David S. Miller" <davem@davemloft.net>, Eric Dumazet <edumazet@kernel.org>, 
- Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>
-Cc: Willem de Bruijn <willemb@google.com>, Simon Horman <horms@kernel.org>, 
- Andrew Stellman <bugs@stellman-greene.com>, netdev@vger.kernel.org, 
- linux-kernel@vger.kernel.org, Felix Marti <felixmarti@microsoft.com>
-X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1797267191; l=2303;
- i=felixmarti@microsoft.com; s=20261211; h=from:subject:message-id;
- bh=96A2XFSwu0TBiy1RwV5rGlKL1jZjCO/jFlIZy+eIb/E=;
- b=Wkj5+bfKTiFAWnkd7nBJ1IkFjhAEtG5NMBS0uA3u9Oohwom7gOe1F3Y4lhDhf9C0onumWxR63
- Y9UE//IKj9cD5PUs/i3Q5/qH1iWsgWt9O4LFqN4ZEawcWf3L9qT51x5
-X-Developer-Key: i=felixmarti@microsoft.com; a=ed25519;
- pk=hM3A8+GJsEIu770/9ZWbWxHKcxd9MHxxBWFymiHoSWg=
-X-Endpoint-Received: by B4 Relay for felixmarti@microsoft.com/20261211 with
- auth_id=1850
-X-Original-From: Felix Marti <felixmarti@microsoft.com>
-Reply-To: felixmarti@microsoft.com
-Content-Transfer-Encoding: 7bit
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261212-i2c-aspeed-v1-1-eb797754ee51@microsoft.com>
 
-From: Felix Marti <felixmarti@microsoft.com>
+Hi Felix,
 
-mctp_register_netdevice() calls mctp_add_dev() before
-register_netdevice(). mctp_add_dev() allocates the struct mctp_dev,
-takes a reference on the netdev and publishes dev->mctp_ptr. That state
-is normally released by mctp_unregister() from the NETDEV_UNREGISTER
-notifier.
+On Sat, Dec 12, 2026 at 10:33:18AM +0100, Felix Marti via B4 Relay wrote:
+> Callers such as i2c_smbus_xfer_emulated() allocate their i2c_msg array
+> and data buffers on the kernel stack. When wait_for_completion_timeout()
+> expires in aspeed_i2c_master_xfer(), bus->msgs is left pointing at the
+> caller's stack frame while bus recovery or controller reset runs
+> unlocked, and bus->master_state is only cleared when it equals
+> ASPEED_I2C_MASTER_PENDING. A racing interrupt on another CPU before
+> recovery/reset masks interrupts can therefore dereference bus->msgs
+> after aspeed_i2c_master_xfer() returns -ETIMEDOUT. In addition,
+> aspeed_i2c_recover_bus() issues ASPEED_I2CD_M_STOP_CMD when bus->msgs is
+> NULL (both at transfer start and after timeout), which previously hit
+> the !bus->msgs error path in aspeed_i2c_master_irq() instead of
+> completing bus->cmd_complete.
+> 
+> Acquire bus->lock first on timeout; if an IRQ already completed the
+> transfer (bus->msgs == NULL), return bus->master_xfer_result directly.
+> Otherwise clear bus->msgs, bus->msgs_index, bus->msgs_count,
+> bus->master_state, and bus->cmd_err under bus->lock, mask any armed
+> master command bits before running bus recovery or controller reset, and
+> allow ASPEED_I2C_MASTER_STOP to complete bus->cmd_complete when
+> bus->msgs is NULL.
+> 
+> Discovered by an AI code review agent and drafted with assistance from
+> GitHub Copilot (Claude Opus 5.5) during OpenBMC AST2600 I2C timeout
+> debugging; the cross-CPU timeout-vs-IRQ race window was not triggered
+> directly, and the patch was compile-tested (W=1) on i2c/i2c-fixes and
+> regression-tested on 1e78a080.i2c under 2-SMP qemu-system-arm (-M
+> ast2600-evb, CONFIG_PROVE_LOCKING=y; no physical AST2400/AST2500/AST2600
+> silicon attached) using a loadable module inducing timeouts via
+> disable_irq().
 
-register_netdevice() only sends NETDEV_UNREGISTER on failure when a
-NETDEV_REGISTER notifier fails. Earlier failures, such as -EEXIST from
-dev_get_valid_name(), return without it. The caller then frees the
-netdev, leaking the mctp_dev and its netdev reference.
+Thanks for your work here, but I'm a bit sceptical about
+accepting speculative patches generated with the help of AI.
+From the very first few sentences I could tell that this issue
+had been identified by an LLM, which is not wrong per
+se. The problem is that we end up fixing non-existent issues
+or extremely rare locking scenarios by overcomplicating the
+code and the algorithm.
 
-The I2C, I3C and serial drivers pass a fixed name: the I2C and I3C
-drivers format it from the adapter or bus number, and the serial driver
-from an allocated index. Registration therefore fails with -EEXIST when
-another netdev already has that name, for example after a rename.
+I'd like to see fixes for real world scenarios with real, valid
+error logs. Otherwise, if everyone starts accepting speculative
+patches, we'll end up running kernels whose behaviour we no
+longer understand.
 
-Call mctp_unregister() when register_netdevice() fails. It does
-nothing if the notifier path has already cleared dev->mctp_ptr.
+Anyway, I'll leave it to the aspeed maintainer to ack this.
 
-Found by an AI-assisted code audit (GitHub Copilot), which also drafted
-the fix; Sashiko had already reported the same leak (Link below). The
-KUnit test in the next patch passes with this change. Without it, the
-test finds dev->mctp_ptr still set and the netdev refcount at 2 instead
-of 1.
-
-Fixes: 67737c457281 ("mctp: Pass flow data & flow release events to drivers")
-Link: https://lore.kernel.org/r/179542769062.3135.9147379725438179456@kernel.org/
-Reviewed-by: Jeremy Kerr <jk@codeconstruct.com.au>
-Signed-off-by: Felix Marti <felixmarti@microsoft.com>
----
- net/mctp/device.c | 7 ++++++-
- 1 file changed, 6 insertions(+), 1 deletion(-)
-
-diff --git a/net/mctp/device.c b/net/mctp/device.c
-index 9f76ff092559..27067c490a56 100644
---- a/net/mctp/device.c
-+++ b/net/mctp/device.c
-@@ -480,6 +480,7 @@ static int mctp_register_netdevice(struct net_device *dev,
- 				   enum mctp_phys_binding binding)
- {
- 	struct mctp_dev *mdev;
-+	int rc;
- 
- 	mdev = mctp_add_dev(dev);
- 	if (IS_ERR(mdev))
-@@ -488,7 +489,11 @@ static int mctp_register_netdevice(struct net_device *dev,
- 	mdev->ops = ops;
- 	mdev->binding = binding;
- 
--	return register_netdevice(dev);
-+	rc = register_netdevice(dev);
-+	if (rc)
-+		mctp_unregister(dev);
-+
-+	return rc;
- }
- 
- int mctp_register_netdev(struct net_device *dev,
-
--- 
-Git-157)
-
-
+Thanks,
+Andi
