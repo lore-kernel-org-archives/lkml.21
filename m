@@ -1,91 +1,57 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.210.44
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=148.251.105.195
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797243306;
-	b=1V9eHdDDqele0FvJsshIJs8WUWNb+lGUp8CL6DKbN/IvYoVNvuRx+lHiYAtDk5gzlLd7
-	 8RPu7BWsTroLHP4C7xge0b0xCfz06y8CqwNxjZbqQyn9WZNnXtF9oj0CsGM5EP8CTFSfT
-	 SKdFNjMcuVysNp9SHKNKMt+/llUOZHF2Skp/rW8WvbeEbkkk8sG2WmgPtFWusRHRwKmdJ
-	 aFo9gRt53h01bMp0ddvSM8iXeNbv4pUy3KYnDCsJEpfQQV7tkxAB8Whek++Gu32A2iaZl
-	 CXCGlwI2o3mbMTZCvpHcMK9Ysa1jdmTTBphJ3Mg2EkcU2wmE2AuE1ILRn+LNcn//bEw==
+	t=1797243312;
+	b=cTcCUu8CBm53F/zectDgp3QqBEMKUNevz3frzItQPtaSkdFUGA89D9LFXrgIkU7IBQzg
+	 ip8lNhPwYyp8p8m7x1HBkliRWrtBATkqTYP8OYf9p7FKx/1EaAoyH8U9dq47bonFg50om
+	 EmqOakPQX6kWs6Dt95j5h1LZ59U2cqSiq1smUJIINjWXPvECpv4IPW4pMHoh/McWr2FTv
+	 llIlYA7AmnXBtiyNjcJN+z3VgijZDqVjmRwyhj4/hHMvG6cWdZqdpSYCjBuWVHbww6BS6
+	 M7E6JMyFg0QeUCDszdA5FOhaB4IG/8k3XUK1VpNwhVfoJDH58MBgiqh61s39IPD1oTQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797243306;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:Date:Subject:MIME-Version:Content-Type:Content-Transfer-Encoding:
-	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer;
-	bh=NXp5iOjvWxTu9A26llM8XjZCOIjdGPOlFLLLonSP5Y4=;
-	b=VebXrEzugEzeCnOhwFKIdT+6H/grutDpbfzDwDwc6Gb+3jM0m1J3TUpjnh0ssrDSfnxn
-	 evO21oQl2Ly0Y3a8oFtOiIGfMD9T11Dwq4KOlzohFm4sQw6ck5JuLpfgvxXbOrnuDY3r0
-	 pqAGke61QuYsKTwpaFssngDlvukb+zxHG5VLH0DK5SyDlqklCCPJuPfMgz2Ps2mbB+GDq
-	 sHYcaHhAa0K8pVCHdZhPgbmb2h4T0BfaUUjL0xUJhHpxdM6JzU+PXb0Imf+N7yWwta7W9
-	 rpxWqva5BTisVAianyDJ7VcUYGzGKXPIJrwTb2k/ZCPnOhuXeVr6Moha72YK9IxCAcA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797243312;
+	h=DMARC-Filter:DKIM-Signature:Received:Message-ID:Date:MIME-Version:
+	 User-Agent:Subject:To:Cc:References:From:Content-Language:In-Reply-To:
+	 Content-Type:Content-Transfer-Encoding;
+	bh=zSCHVpaJfEbbCcg/VRf5NhUoqon4jWBpJ5fJ0hYKyWo=;
+	b=uPRe1w/fmFYJGHTaSE/WMY7p9d+6AdUWLbtCxGWL4ZplS+BxAXw1TCsV0ftEXTFxcWen
+	 vAbgJXNffndCPaYmdYX4HbnqmCTN3n2Yi9NzAYsZwKjyxMLWnEQQCqEz0XheG0v1Xl31Y
+	 g0GyzTTw5lkN+f18pBCcs0Y+zDL/+f4KOshYa6WlF5X/zHaN03XJCafoTGkC6bKU5AAsG
+	 JUikkCMoLoA9g/GKsTHVMG5Ov+EAf99M1e+Aw30FbeiJzY8++EefwBY5U6S0PuQX7DXXV
+	 1terGaanVAdxuF37HgwLNDB3IvZFAjveLca2rqLSmB1/QnTjuzK7vWlLTKn+7/G67wg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=mrgZ1iC4;
-	arc=none smtp.remote-ip=209.85.210.44
-Received: from mail-ot1-f44.google.com (mail-ot1-f44.google.com [209.85.210.44])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	dmarc=pass header.from=collabora.com;
+	spf=pass smtp.mailfrom=collabora.com;
+	dkim=pass header.d=collabora.com header.i=@collabora.com header.a=rsa-sha256 header.s=mail header.b=giLjJi+Z;
+	arc=none smtp.remote-ip=148.251.105.195
+Received: from bali.collaboradmins.com (bali.collaboradmins.com [148.251.105.195])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9EA05606A692
-	for <linux-kernel@vger.kernel.org>; Mon, 14 Dec 2026 10:15:05 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9EA05606A692
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C8ED960A2611;
+	Mon, 14 Dec 2026 10:15:11 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C8ED960A2611
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=collabora.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=collabora.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=mrgZ1iC4
-Received: by mail-ot1-f44.google.com with SMTP id 46e09a7af769-84a248254f4so1384199a34.0
-        for <linux-kernel@vger.kernel.org>; Mon, 14 Dec 2026 02:15:05 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797243305; x=1797848105; darn=vger.kernel.org;
-        h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
-         :content-type:mime-version:subject:date:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=NXp5iOjvWxTu9A26llM8XjZCOIjdGPOlFLLLonSP5Y4=;
-        b=mrgZ1iC4eG+jdqetlzKn48BZ0KA484yGfo3IiXdxftITP2Hi1PbJtM2LbieIk4MqHJ
-         sDOYQgTqkIRKKrRCTwvmOI0dId7jrZtUtW0lULvGqKd+i4afG2Q5Ixtt1DLihuyKI0qE
-         Jei0lG9MRUTUmyJJn7TiRfmkLJsP+26WRZBEbDi30jkTOc/iFYvO4Zouy4WGKXf4K0f1
-         TwPN+x+y2SfB4tsxux0PHfUbMwHt5RBBXUm/KKEdaQRZo3/XcPUxEapK5SVWhIHQ5gL/
-         r/hGbPVpsdZQzoBysR7Qupif2hAIv0jUOL1LXtqMpgYBtsJw56AgqzdwNNoy99bdOgsO
-         AcFQ==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797243305; x=1797848105;
-        h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
-         :content-type:mime-version:subject:date:from:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=NXp5iOjvWxTu9A26llM8XjZCOIjdGPOlFLLLonSP5Y4=;
-        b=FlitNJ8czFs3Vwcj9j72R3gWb9mcdGRbj3Lbw77ekWhFDxhJmsGiMx7G7bSPe1kL47
-         68lvOp+UQeD+AqVQolsIEm06IbenD0dClmBqmdXCziy7wGpe1dCHIUFhBLZAHp3wcJXU
-         iKLki1YSkaYO5Cyc3YzKE5upQWCrA0ZS+LthJUhYJR7aWoeSm8d5hzQTTnqCTFQew3re
-         fHl+DW6e2sp0fLrnjxUHc2t37JNyiM1yeNmAGnE+kK7TLmqyeM3wznFACPkYVFptAntO
-         WmgvyGeYS/VEX+ZfjbGxtWhdv0bQqTPUD3XoBgUsCKpPWEqcFTePeJ2fKksvxwwoj/XP
-         9xfw==
-X-Forwarded-Encrypted: i=1; AL+hErGIyrEGLu7st06vWOmD6FoLTYya8HE9t6kPra8DZDWb0Qv1SljjGvAk28i1eln90dHPjQtskJp0ZO3JiJo=@vger.kernel.org
-X-Gm-Message-State: APuU4Z+u1Cy0AEsT21mEiDWEtkxWI8ITyRTvmhvvnKoAnRgwczHUBsD1
-	wWevOa3aria/3ZNZFdh0MpdNSV/fPJkJ23HChnw3dFlX6RugHB0FMkCc
-X-Gm-Gg: AZFdTZfsZ2L982Evd4egiWLzNICgODK9bxezb/XfxVeStcjgFjX7j1cBBoeHIM09lSj
-	C7G9N9g5UASpqw1qkKzAyMpuBlfv9Pd1NrpoDjXwvJYoW5Mt0qXcgQctlfMruISKd7Gb7SvTFsq
-	qEScVTKEZU65q/iN5Sr/V41ZEi0pDxgC94LnxNSgYX9dsc9eK/XTmhBPoeFrIsnlW3KJKZFgI03
-	ZWLPCJC6ENGSQqP0etxkrPm5q/EpvImm12O5mphbCow2MxVnfa67ttXG0Q5HeV1l2DC74U2IzTk
-	LCpkA2q1BwUmh6HyXyZH95vCGWSO6G+bLsjZE7TxuhYo+9GpaX8Wp8AG8l3ziUjRG35Dolf/k+I
-	RhW+qnN1N2B1sumktPE0CTPHCeO0md9AUEl/2+UtA5w0b6Dg+zZU61gMfzFkzXw0wmXKRqhgj/c
-	VIPb89JH7r11l57J5i7Qm+63RlWjEw7nUWXR1aGD7O1XoS91RYb0KugtHfuVIUhr3wWQl3ljCRB
-	HBNYifiLq9PRPqqoQ/qIRFzbH4OyX9UzxaWhTYFqKDvHpjlevcR4Zk2sV9LCbVuyNNRUxJG2B3K
-	udAAtFQ4dMR0xkL/V+vfRhm0L7LNvq7ufmLv8rVFhvE3v/fRrlauvn9YM7kRxjYD47uphO+n3Od
-	/SXswoMZ0jfNWLpCnWhv8PKn06JbngdqlzVCAOcbx+uu1uydpQFZKrRcrHLN+JHAwj44j2Feu8N
-	IkcwtSrPSosniVDDQB/dcEPvBc0PXbEhD6YHIXflDgDOb8juT/8460V4OnCrWjSaPmcu9u9dB8o
-	NcV8aAkxvMcTl6WduZiUTZX
-X-Received: by 2002:a05:6830:82f5:b0:863:43a6:24e7 with SMTP id 46e09a7af769-8646f77066bmr8603081a34.23.1797243304796;
-        Mon, 14 Dec 2026 02:15:04 -0800 (PST)
-Received: from [127.0.1.1] (174-29-20-82.hlrn.qwest.net. [174.29.20.82])
-        by smtp.gmail.com with ESMTPSA id 46e09a7af769-8646fd383bbsm4999495a34.11.2026.12.14.02.15.03
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Mon, 14 Dec 2026 02:15:04 -0800 (PST)
-From: James Hilliard <james.hilliard1@gmail.com>
-Date: Mon, 14 Dec 2026 03:14:54 -0700
-Subject: [PATCH v6 7/7] nvmem: u-boot-env: propagate cell registration
- errors
+	dkim=pass (2048-bit key, unprotected) header.d=collabora.com header.i=@collabora.com header.a=rsa-sha256 header.s=mail header.b=giLjJi+Z
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=collabora.com;
+	s=mail; t=1797243309;
+	bh=gjoHxZE1zFj0qozTfEF6zlEtUkvUzlKSYHmM9zKlEy4=;
+	h=Date:Subject:To:Cc:References:From:In-Reply-To:From;
+	b=giLjJi+Zgzc0P9RzsHI9Rp80zKFLpx/xoxxGiS/Oauzypq+ocT3UQpWvoCLP4jqLA
+	 VhqfO5tXSyBwYzyO4MJObvsRgNVtX9x89nLKaWmbG7FTIit+zFItHxYlNQkjcVBeZs
+	 jtFrW0nEiSgCYqm5P8cCEuRebZYDD8i8RWEVHnmeJ741743EiDAzxhr2UsWVBcmtBr
+	 bUcwcD5XW/by9qyGh1l7BGXzHyOOuAAH6z/ucOH7ObtOKXb/grB0irn3KcySVZYEDL
+	 hI4R8YqyhLVjjQ5mHvnOoseAXuR7eRqgzaeqgWCzjbkpPg7XX1TplUS7s0tho1xH6d
+	 E5seKEiXGD21w==
+Received: from [100.64.1.21] (unknown [100.64.1.21])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange x25519 server-signature RSA-PSS (4096 bits) server-digest SHA256)
+	(No client certificate requested)
+	(Authenticated sender: kholk11)
+	by bali.collaboradmins.com (Postfix) with ESMTPSA id 9128117E034E;
+	Mon, 14 Dec 2026 11:15:09 +0100 (CET)
+Message-ID: <75d5a82e-4661-4856-aa45-347d32fe5f48@collabora.com>
+Date: Mon, 14 Dec 2026 11:15:08 +0100
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -95,69 +61,148 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH v12 5/5] mfd: Add support for MediaTek SPMI PMICs and
+ MT6363/73
+To: Venkat Yadlapati <venkat.yadlapati@yahoo.com>
+Cc: Lee Jones <lee@kernel.org>, Matthias Brugger <matthias.bgg@gmail.com>,
+ linux-kernel@vger.kernel.org, linux-arm-kernel@lists.infradead.org,
+ linux-mediatek@lists.infradead.org, phone-devel@vger.kernel.org
+References: <20260511101355.122478-6-angelogioacchino.delregno@collabora.com>
+ <20261212190545.1225832-1-venkat.yadlapati@yahoo.com>
+From: AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>
+Content-Language: en-US
+In-Reply-To: <20261212190545.1225832-1-venkat.yadlapati@yahoo.com>
+Content-Type: text/plain; charset=UTF-8; format=flowed
 Content-Transfer-Encoding: 7bit
-Message-Id: <20261214-submit-nvmem-provider-lifetime-v1-v6-7-6d0b64fc971f@gmail.com>
-References: <20261214-submit-nvmem-provider-lifetime-v1-v6-0-6d0b64fc971f@gmail.com>
-In-Reply-To: <20261214-submit-nvmem-provider-lifetime-v1-v6-0-6d0b64fc971f@gmail.com>
-To: Srinivas Kandagatla <srini@kernel.org>, 
- Mathieu Dubois-Briand <mathieu.dubois-briand@bootlin.com>, 
- Michael Walle <mwalle@kernel.org>, 
- =?utf-8?q?Rafa=C5=82_Mi=C5=82ecki?= <rafal@milecki.pl>, 
- Michael Walle <michael@walle.cc>, Linus Walleij <linusw@kernel.org>, 
- Khouloud Touil <ktouil@baylibre.com>, Bartosz Golaszewski <brgl@kernel.org>
-Cc: Bartosz Golaszewski <bartosz.golaszewski@oss.qualcomm.com>, 
- Greg Kroah-Hartman <gregkh@linuxfoundation.org>, 
- Miquel Raynal <miquel.raynal@bootlin.com>, 
- Paul Cercueil <paul@crapouillou.net>, linux-kernel@vger.kernel.org, 
- linux-mtd@lists.infradead.org, James Hilliard <james.hilliard1@gmail.com>, 
- stable+noautosel@kernel.org
-X-Mailer: b4 0.17-dev
 
-When registration of an environment variable fails, the parser reports
-success with an incomplete set of cells. It also leaves the OF node
-reference for the rejected cell unclaimed.
+On 12/12/26 20:05, Venkat Yadlapati wrote:
+> Hi Angelo,
+> 
+> I have been running this patch on the OnePlus Pad (MT6983, with an
+> MT6363, an MT6373 and an MT6685 on the SPMI bus), currently on top of
+> next-20261211. As you mentioned v13 is ready locally, here is what I
+> needed on top of v12, besides what Sashiko already pointed out (the
+> double indexing of irq_grp, the alloc loop, the unmask register/bit
+> computation, the double free), in case some of it is still useful:
+> 
 
-Return the error and release that node. The layout core now removes
-cells added earlier in a failed probe; the legacy provider already
-unregisters its managed NVMEM device when its probe fails.
+I had to also do a partial rewrite of the interrupt handling code in the
+MFD part - which works just fine on the MediaTek Genio Pro 5100 (MT8894)
+board.
 
-Fixes: 7c8979b42b1a ("nvmem: u-boot-env: use nvmem_add_one_cell() nvmem subsystem helper")
-Cc: <stable+noautosel@kernel.org> # needs preceding layout-cell cleanup patches
-Signed-off-by: James Hilliard <james.hilliard1@gmail.com>
----
- drivers/nvmem/layouts/u-boot-env.c | 9 +++++++--
- 1 file changed, 7 insertions(+), 2 deletions(-)
+> 1. Since b05a50e2bd26 ("spmi: mtk-pmif: Convert RCS interrupt to
+>     threaded nested handler"), now in next, the RCS interrupt the PMIC
+>     gets is a nested thread one, so irq_set_chained_handler_and_data()
+>     on it installs a flow handler that never runs, and no PMIC interrupt
+>     is delivered at all. Requesting it with
+>     devm_request_threaded_irq(dev, pmic->irq, NULL, thread_fn,
+>     IRQF_ONESHOT, ...), with the PMIC interrupts set up with
+>     handle_simple_irq and irq_set_nested_thread(), and dispatched with
+>     handle_nested_irq(), works.
+> 
+>     With that, the RCS interrupt was stormed and then disabled by the
+>     spurious interrupt detector: the PMIF driver no longer acknowledges
+>     the RCS bank, as .irq_eoi() isn't called for nested interrupts. I
+>     just sent a fix for that:
+>     "spmi: mtk-pmif: Acknowledge RCS interrupts after their nested handler".
+> 
 
-diff --git a/drivers/nvmem/layouts/u-boot-env.c b/drivers/nvmem/layouts/u-boot-env.c
-index f1fb206846ff..96be020f0fbf 100644
---- a/drivers/nvmem/layouts/u-boot-env.c
-+++ b/drivers/nvmem/layouts/u-boot-env.c
-@@ -55,6 +55,7 @@ static int u_boot_env_parse_cells(struct device *dev, struct nvmem_device *nvmem
- {
- 	char *data = buf + data_offset;
- 	char *var, *value, *eq;
-+	int ret;
- 
- 	for (var = data;
- 	     var < data + data_len && *var;
-@@ -80,9 +81,13 @@ static int u_boot_env_parse_cells(struct device *dev, struct nvmem_device *nvmem
- 		}
- 
- 		if (layout)
--			nvmem_layout_add_cell(layout, &info);
-+			ret = nvmem_layout_add_cell(layout, &info);
- 		else
--			nvmem_add_one_cell(nvmem, &info);
-+			ret = nvmem_add_one_cell(nvmem, &info);
-+		if (ret) {
-+			of_node_put(info.np);
-+			return ret;
-+		}
- 	}
- 
- 	return 0;
+That's not necessary if the device interrupts are correctly acknowledged,
+though, that may be still good to have, just to avoid storming in "strange"
+situations.
 
--- 
-2.53.0
+Has to be done properly though.
 
+> 2. The irq_chip has IRQCHIP_SKIP_SET_WAKE, so enable_irq_wake() on a
+>     PMIC interrupt (rtc-mt6397, mtk-pmic-keys) never reaches the RCS
+>     interrupt, and neither the power key nor the RTC alarm can wake the
+>     system up from s2idle. Forwarding .irq_set_wake to
+>     irq_set_irq_wake(pmic->irq, on) fixes it.
+> 
+
+I already have this fixed in my v13 (which I haven't submitted yet), and anyway
+that has to be IRQCHIP_MASK_ON_SUSPEND as you want only the wakeup interrupts
+to wake...up the system.
+
+> 3. RCS_IRQ_DONE has to be written even when the interrupt group status
+>     read returns 0 (the "very unlikely" early return), otherwise the PMIC
+>     never raises another RCS interrupt. Writing it once at probe, after
+>     requesting the interrupt, also helps with one the bootloader left
+>     pending.
+> 
+
+I haven't seen this behavior on my board... maybe that's different on MT6983?
+
+> 4. On this device the bootloader leaves PMIC interrupts enabled that no
+>     driver requests (the MT6363 PSC ones), which then fire forever.
+>     Masking all the TOP_INT_CON registers and clearing the
+>     TOP_INT_STATUS ones at probe, before requesting the interrupt, fixes
+>     that.
+> 
+
+I don't remember (and didn't check) if this version does that already, but
+the next one does mention exactly that, and does mask and ack all of the
+interrupts at probe time.
+
+The bootloader on the Genio Pro board also leaves the interrupts unmasked,
+though a different set of, but still needs the same masking at probe like
+your smartphone platform - besides, it's just good practice to do so for
+any devices that can't be fully reset (for a reason or another).
+
+> 5. The MT6685 (here at SID 9, for the RTC and the clock buffers) has a
+>     single interrupt group, at
+> 
+> 	#define MT6685_REG_SCK_TOP_INT_CON0	0x528
+> 	#define MT6685_REG_SCK_TOP_INT_STATUS0	0x534
+> 
+>     and no RCS_IRQ_DONE register, so I made that register a per variant
+>     field, zero when the PMIC has none, and added an mt6685 variant.
+
+Careful: are you really sure about that? ;-)
+
+> 
+>     Your PMIF cover letter mentions MT6685 clock drivers you are working
+>     on: are you also planning an MT6685 variant for this driver, and its
+>     compatible in the binding? I'd rather not duplicate that. I need it
+>     for the RTC (rtc-mt6397 with an MT6685 variant) and the 26 MHz audio
+>     clock buffer output, which I'd send on top once this is merged.
+> 
+
+I have a clock driver and a RTC driver for MT6685 here.
+
+         GATE_SCKTOP(CLK_RTC_SEC_MCLK, "rtc_sec_mclk", "rtc_sec_32k", 0),
+         GATE_SCKTOP(CLK_RTC_EOSC32, "rtc_eosc32", "clk26m", 2),
+         GATE_SCKTOP(CLK_RTC_SEC_32K, "rtc_sec_32k", "clk26m", 3),
+         GATE_SCKTOP(CLK_RTC_MCLK, "rtc_mclk", "rtc_32k", 4),
+         GATE_SCKTOP(CLK_RTC_32K, "rtc_32k", "clk26m", 5),
+
+This is the list of clocks that I have implemented in the driver that I
+have locally, and I'm not entirely sure about what that audio clock that
+you're talking about is - I didn't really look for it yet, so perhaps I
+just didn't reach that point.
+
+> Happy to test v13 on this device, and to send any of the above as
+> patches on top of it instead if you prefer.
+> 
+
+It's always nice to have code tested on different SoCs, as that makes the
+final solution surely a bit more robust than otherwise.
+
+> I used an LLM-based coding assistant while debugging these on
+> the device.
+> 
+
+That's really visible. You should recheck what you got generated from the
+LLMs a bit more, and with a wider view - some of the patches aren't bad at
+all I admit, but some others are just about hacking your way around to get
+things to work.
+
+Maintainability of code is essential, otherwise it will all just explode
+one day.
+
+Btw, it's always nice to see the community upstreaming those devices and also
+finding "random" bugs around: keep it up!
+
+Cheers,
+Angelo
