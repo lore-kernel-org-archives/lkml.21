@@ -1,74 +1,74 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.161.70
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.161.71
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797211026;
-	b=yghu1w3bA0DrGrHLlmBJcOOFxfYgC5sF5z+EkbTRoYTMWm3iYjvcyfzDBSS9iAWDKLoA
-	 4KIgjNyuymOlJVsNByVdBz81I2dUegJEMXXXrfXWWTzRYVUQLDN3XwMngT5v2IzPU/k0E
-	 LH6mzLQDita7wPKP/BLY+iNFYg/U0sxv3g2ofulJgVKt30FY52XCRDi12SQHSDpy0IFH8
-	 KeI6VyjQcDuLZ+c8T/wfMI/KVBKPvy+n3E0AIlFKVu1jkirsIbH2lg8iSVnZd2a3V9mfe
-	 XhnGIPO3C09wD65d2thBTsH69d1xyN5wfwdZGVR+ZZJSmCPbS1A7kEwC4TpICzJIUcQ==
+	t=1797211028;
+	b=qR5okimWNbxZna9tbNEhY4o4b8W+rsN0CJAQXaQpwFslXE1tIITgU5SUOqxfTKYrdSCU
+	 uW68293g+aFH62vcZLJwHjkxvfQKX0l0TZRz90EJ+Is3dzA2GhIZcCpd+VR+UBFM0f3d2
+	 zVCJmZopSYh8itwyg4mH++hC5Wv328RKWtY6N4qLA3luqbiMMD2jZ8U+p148+MIHdM8kh
+	 vAmAdQBdBBqUPdNh7My2ldWe3UEuPmXsOS0VG5dH/mbJ1+E+ceRRreG21Z5wdxRCh0qEc
+	 NbtjF69fY2frHLm6bjZHW2mVcqfolvGWiAbUVVzd3XCkJuPCXw/7Ha75aAyZrdjeWzA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797211026;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797211028;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Received:Date:In-Reply-To:
 	 Mime-Version:References:X-Mailer:Message-ID:Subject:From:To:Cc:
 	 Content-Type;
-	bh=WN+Qt3lEU15tx/VFfi7QSDLEJBxS7bJknPpcYCzLNqo=;
-	b=QXbxrmeNVXjPtuokpJTXXmuV0cKv1eAqiLjcWh132uAgnHT6fWWpeEAlgbUO2SYXGYDh
-	 /FXYx/7ytrWEpRXTFB12TWsU5hGN3qP9JxoCOgyZanJnCGKflf9ARmUEKU7jpP7T1VF/L
-	 2p+HfJKRDrudgEcN9dKA+JpMNstgq4qKJyFEo1SOsNzcbfGfUCrGhXoHsdVIPAvuDh3T+
-	 O59BvrEOGuMcQY4B29m8j9pCUH75zg8jz/SaLVJqZiAFGFB6Zi4FzGYtF2McNACdmlr90
-	 k+UFLSYh/YSCU9is5MgFpgLufFR2jiXtACf4wbO3srpRX8Zd5/htVFR3QG/sr8y0Vbw==
+	bh=hJjjezvX4RPrMJQWnBF6ORBQb+3D/Mtm46KUNsCPu74=;
+	b=wlen/uu1gRuyuJHmai6UbThGgFrgNyEb/6Y6M3vEgkcdok0AAHtPcDmzeH0t20CW1/Pj
+	 PqwsOnFH7rIeBKUDmZjvq8d7oVINOj0Cl93kCiM1QFPxDwcL3hQlyEVwrVuDUYGbm/AfX
+	 rgIR58fMEzYXEntyZiU9renMZLGkzugBJ0I9D1EDyU+T8nLZViH0tESdZDKS63jms8r/i
+	 VZpvLCqamaO6KwGFjqJM9fXMG+U8petpGU2WseZfK0x5sngRJ82KEuJwAR6nNEz0jOI99
+	 oetpABayB+THKEPsA8hNmtKc1iSTqxcWp95KsJB/8PjTpFEgi3955BclUU5OkjoBh2g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=google.com;
 	spf=pass smtp.mailfrom=flex--skhawaja.bounces.google.com;
-	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=F9BHCUMJ;
-	arc=none smtp.remote-ip=209.85.161.70
-Received: from mail-oo1-f70.google.com (mail-oo1-f70.google.com [209.85.161.70])
+	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=HUB1v7yJ;
+	arc=none smtp.remote-ip=209.85.161.71
+Received: from mail-oo1-f71.google.com (mail-oo1-f71.google.com [209.85.161.71])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 699EB6070738
-	for <linux-kernel@vger.kernel.org>; Mon, 14 Dec 2026 01:17:06 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 699EB6070738
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 854D260A2615
+	for <linux-kernel@vger.kernel.org>; Mon, 14 Dec 2026 01:17:07 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 854D260A2615
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=flex--skhawaja.bounces.google.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=F9BHCUMJ
-Received: by mail-oo1-f70.google.com with SMTP id 006d021491bc7-71be386bb06so6363888eaf.1
-        for <linux-kernel@vger.kernel.org>; Sun, 13 Dec 2026 17:17:06 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=HUB1v7yJ
+Received: by mail-oo1-f71.google.com with SMTP id 006d021491bc7-71acf48ae14so2815649eaf.0
+        for <linux-kernel@vger.kernel.org>; Sun, 13 Dec 2026 17:17:07 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=google.com; s=20260707; t=1797211025; x=1797815825; darn=vger.kernel.org;
+        d=google.com; s=20260707; t=1797211026; x=1797815826; darn=vger.kernel.org;
         h=content-type:cc:to:from:subject:message-id:references:mime-version
          :in-reply-to:date:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=WN+Qt3lEU15tx/VFfi7QSDLEJBxS7bJknPpcYCzLNqo=;
-        b=F9BHCUMJ2+GoW2rI3yYeL48K6i0kWk3OA0+l9Z706zBd+cI79qRAVPEM59ZpvjFuaI
-         MTBRF3RgUwR6ISa5vvbBo/vZMcPzy0+KIgvRx5Fgob9tANJdW2bq7DQVxBOT9pu7nPrQ
-         fc3KOqrS8xbq6CulKt8IbsmZ0NdhNs6sA97pF/UnUzYBK1LWy1Png+w9iZVe4mmgIGpt
-         RsBiNHN0tYFucDiQQVYZ194oSUkU2DG7MYjwu3If67vXfMT/zXygj5IJ5bXbPGDqYNo7
-         nRWEXrJyTUdYmYzFZrMLI4xbiq2izzCjbKp7gXX4vTrzq+J2aFxvxvXyaMMMG2lAOyxv
-         8p6Q==
+        bh=hJjjezvX4RPrMJQWnBF6ORBQb+3D/Mtm46KUNsCPu74=;
+        b=HUB1v7yJ25dQqEDA8Zo0H5qBbhcWaISWCITD2Wbf3w+tVbV0lPVPSiLdD7V+NTyse4
+         GalSa8my9il0n7C0SU54UXqnDPB633NUMPWAnqiWZZiFXV24gDXyFPDaQwxzKwd2VWJP
+         WoVGBH24fyOWxIcNAUJ/Rcks/T5q5WbbQtvgIVZgfkXjeKKwNt+MCpIzrb3/wsWsCIEU
+         oV4zaQ8rhWcSozrcYk87KEh3VOPSXOqseqIxhDKlghUYSxVg0BDNS15SbRNbT8Qe6MYy
+         PBLuQ3fgpXgyTCfAqlXQkkjOjFT6O24zMZrCUUk2o3f+BaRlQMRuU50eyivp2/3ZbUHs
+         2WOg==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797211025; x=1797815825;
+        d=1e100.net; s=20260707; t=1797211026; x=1797815826;
         h=content-type:cc:to:from:subject:message-id:references:mime-version
          :in-reply-to:date:x-gm-message-state:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=WN+Qt3lEU15tx/VFfi7QSDLEJBxS7bJknPpcYCzLNqo=;
-        b=aVqoNtlrSNsYqtmHnhLGQRX/xjPTz2qsW0QVULRDhJxQD4aFlV0SMbTCHbOrHyBVqW
-         E6DcTfl7Xf5FQGGRaZQ3ELRO7lfw/bJvde3owJmKL/Kx4SU5Ny+6Gv2Fg+Gkw7LsxKNd
-         5a6z8h8EPOfodMqm+Zq6rGf/zNJUkkAfXszjs8pPy0kWmmO7UUJC5g40SaVTlLe3SADk
-         V3hh7yJkOLue0viTw37hEXDjDjr4zMfrW+dUikRG2YreHGzIIxhwBU1nXumwvOSxoGL6
-         2mCieTNmmGIxtvdqZiLo+77Rp784PvMTSIdXbgcWbicYa9MSthKFNAFonJC7KxJxS5dc
-         Vlvw==
-X-Forwarded-Encrypted: i=1; AL+hErFVeaCg08CUu+nfrHCZ7thskN8+mwwnh3iUDfRDCnOrrpAWBjvyzeBKiKBNorwj2DHzi189mAjDi2QHtf0=@vger.kernel.org
-X-Gm-Message-State: APuU4Z9ToqaJxVc6FR3Z5Gte7mekYyNDVMBjiFtrSJDBtYynIahyb6zJ
-	96H8LIXh8I8oq8CD0t3dDliCj//87Y8zk/fw82af/JYxifsVJbzRXAdVFXw7tYThS9hpZ8OwAf8
-	sqrdzLYSwsgkLew==
-X-Received: from ila15-n1.prod.google.com ([2002:a05:6e02:520f:10b0:54b:6fad:75e6])
+        bh=hJjjezvX4RPrMJQWnBF6ORBQb+3D/Mtm46KUNsCPu74=;
+        b=dRyrSTgklKrUY2ab/UcTtei0LWIsPSAbXLRqx3jZFriXpJTT5nx+QBD/ste1oagkan
+         zxX3luLonxrS31A7/vDBrj6PRU0Cdr/NzzX7P15oNm6d4upmtVyXLuh2i9NCy/MvTKmk
+         mTDdpEe9WgvjFQWMW7tM0eH4douWjz80bUsI4nxNpYl1h3d1ETOfRCEEev7oVbfOLk36
+         Ifk590bJ1Z3l/M5Svw2Hni2IwlejYa5mQ/FeavScRCa7++j3FfT1mx1DsVYlFSASMZ+n
+         5CPr8JwZp5tsis2jIbpEdbstuDWKY8jzbg+dByo1nuyR+e/z8fL8wrZ1JWjU4+D6klZd
+         o1Vg==
+X-Forwarded-Encrypted: i=1; AL+hErHfU2P+UskFayST7pnslViaVqhKlja9cstySx2I5qtXqtRPQFjSaWb/jY7XuIesHt9P5/Y1Lhw7cfeKKs0=@vger.kernel.org
+X-Gm-Message-State: APuU4Z9vCLLDJAEyiGEICnApxv6rgOIEJTqZt3DmLxVl4I+LOFQeBjh9
+	x7lOY+toprfqCG5mOGilNqCeI/k/V8gCTjYJCwqosZt05ySwa5OGJLO2NU6iPB27wCXnMjfaLOJ
+	7n2g3DDcOZ8qY8w==
+X-Received: from iodf15.prod.google.com ([2002:a05:6602:62cf:b0:9c7:67b2:21c8])
  (user=skhawaja job=prod-delivery.src-stubby-dispatcher) by
- 2002:a05:6820:c8f:b0:71b:7fa1:c95e with SMTP id 006d021491bc7-71c5fbe1857mr4977101eaf.70.1797211025216;
- Sun, 13 Dec 2026 17:17:05 -0800 (PST)
-Date: Mon, 14 Dec 2026 01:16:42 +0000
+ 2002:a05:6820:1628:b0:6f5:6ba1:aeff with SMTP id 006d021491bc7-71c5fc42afemr6125922eaf.37.1797211026335;
+ Sun, 13 Dec 2026 17:17:06 -0800 (PST)
+Date: Mon, 14 Dec 2026 01:16:43 +0000
 In-Reply-To: <20261214011648.1324877-1-skhawaja@google.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
@@ -81,8 +81,8 @@ Precedence: list
 Mime-Version: 1.0
 References: <20261214011648.1324877-1-skhawaja@google.com>
 X-Mailer: git-send-email 2.56.1.987.g2ec0ab4260-goog
-Message-ID: <20261214011648.1324877-13-skhawaja@google.com>
-Subject: [PATCH v9 12/18] iommu/vt-d: Preserve PASID table of preserved device
+Message-ID: <20261214011648.1324877-14-skhawaja@google.com>
+Subject: [PATCH v9 13/18] iommu: Restore and reattach preserved domains to devices
 From: Samiullah Khawaja <skhawaja@google.com>
 To: Joerg Roedel <joro@8bytes.org>, Will Deacon <will@kernel.org>, 
 	Lu Baolu <baolu.lu@linux.intel.com>, Jason Gunthorpe <jgg@ziepe.ca>, 
@@ -96,329 +96,502 @@ Cc: Samiullah Khawaja <skhawaja@google.com>, Robin Murphy <robin.murphy@arm.com>
 	Nicolin Chen <nicolinc@nvidia.com>, John Starks <dev@jstarks.net>
 Content-Type: text/plain; charset="UTF-8"
 
-In scalable mode the PASID table is used to fetch the io page tables.
-Preserve and restore the PASID table of the preserved devices.
+During default domain setup, restore the preserved domains by restoring
+the page tables using restore() iommupt op. Associated the restored
+domain with the iommu group of the preserved device, and reattach the
+domain to the device.
 
 Signed-off-by: Samiullah Khawaja <skhawaja@google.com>
-Reviewed-by: Lu Baolu <baolu.lu@linux.intel.com>
 ---
- drivers/iommu/intel/iommu.c      |   3 +-
- drivers/iommu/intel/liveupdate.c | 157 ++++++++++++++++++++++++++++++-
- drivers/iommu/intel/pasid.c      |  10 +-
- drivers/iommu/intel/pasid.h      |   8 ++
- include/linux/kho/abi/iommu.h    |  20 ++++
- 5 files changed, 190 insertions(+), 8 deletions(-)
+ drivers/iommu/iommu.c            | 181 ++++++++++++++++++++++++++++---
+ drivers/iommu/liveupdate.c       | 116 ++++++++++++++++++++
+ include/linux/iommu-liveupdate.h |  19 ++++
+ 3 files changed, 303 insertions(+), 13 deletions(-)
 
-diff --git a/drivers/iommu/intel/iommu.c b/drivers/iommu/intel/iommu.c
-index 42361326ee1a..04011c472b82 100644
---- a/drivers/iommu/intel/iommu.c
-+++ b/drivers/iommu/intel/iommu.c
-@@ -3482,7 +3482,8 @@ static struct iommu_device *intel_iommu_probe_device(struct device *dev)
- 			goto clear_rbtree;
- 		}
- 
--		if (!context_copied(iommu, info->bus, info->devfn)) {
-+		if (!context_copied(iommu, info->bus, info->devfn) &&
-+		    !dev_iommu_restored_state(dev)) {
- 			ret = intel_pasid_setup_sm_context(dev);
- 			if (ret)
- 				goto free_table;
-diff --git a/drivers/iommu/intel/liveupdate.c b/drivers/iommu/intel/liveupdate.c
-index dc25062a0542..14e74303d844 100644
---- a/drivers/iommu/intel/liveupdate.c
-+++ b/drivers/iommu/intel/liveupdate.c
-@@ -14,6 +14,7 @@
- #include <linux/pci.h>
- 
- #include "iommu.h"
-+#include "pasid.h"
- #include "../iommu-pages.h"
- 
- /* 2 tables per bus in scalable mode with upper table at odd bit */
-@@ -489,6 +490,69 @@ void intel_iommu_assert_not_restored(struct intel_iommu *iommu)
- 		      iommu->name);
+diff --git a/drivers/iommu/iommu.c b/drivers/iommu/iommu.c
+index b1c9fe854ac9..76d677221d7e 100644
+--- a/drivers/iommu/iommu.c
++++ b/drivers/iommu/iommu.c
+@@ -163,6 +163,8 @@ static void __iommu_group_set_domain_nofail(struct iommu_group *group,
+ 		group, new_domain, IOMMU_SET_DOMAIN_MUST_SUCCEED));
  }
  
-+enum pasid_lu_op {
-+	PASID_LU_OP_PRESERVE = 1,
-+	PASID_LU_OP_UNPRESERVE,
-+	PASID_LU_OP_RESTORE,
-+};
++static int __iommu_group_alloc_blocking_domain(struct iommu_group *group);
 +
-+static int pasid_lu_do_op(void *table, enum pasid_lu_op op)
+ static int iommu_setup_default_domain(struct iommu_group *group,
+ 				      int target_type);
+ static int iommu_create_device_direct_mappings(struct iommu_domain *domain,
+@@ -513,6 +515,10 @@ static int iommu_init_device(struct device *dev)
+ 		goto err_free;
+ 	}
+ 
++#ifdef CONFIG_IOMMU_LIVEUPDATE
++	iommu_init_device_restored_data(dev);
++#endif
++
+ 	iommu_dev = ops->probe_device(dev);
+ 	if (IS_ERR(iommu_dev)) {
+ 		ret = PTR_ERR(iommu_dev);
+@@ -577,7 +583,8 @@ static void iommu_deinit_device(struct device *dev)
+ 	 * Regardless, if a delayed attach never occurred, then the release
+ 	 * should still avoid touching any hardware configuration either.
+ 	 */
+-	if (!dev->iommu->attach_deferred && ops->release_domain) {
++	if (!dev->iommu->attach_deferred && ops->release_domain &&
++	    !dev_iommu_restored_state(dev)) {
+ 		struct iommu_domain *release_domain = ops->release_domain;
+ 
+ 		/*
+@@ -635,11 +642,39 @@ static bool iommu_group_liveupdate_reserved(struct iommu_group *group)
+ 	lockdep_assert_held(&group->mutex);
+ 	return group->liveupdate_reserved;
+ }
++
++static int __iommu_group_reserve_liveupdate(struct iommu_group *group)
 +{
-+	int ret = 0;
++	lockdep_assert_held(&group->mutex);
++	if (group->liveupdate_reserved)
++		return -EBUSY;
 +
-+	switch (op) {
-+	case PASID_LU_OP_PRESERVE:
-+		ret = iommu_preserve_pages(table);
-+		break;
-+	case PASID_LU_OP_UNPRESERVE:
-+		iommu_unpreserve_pages(table);
-+		break;
-+	case PASID_LU_OP_RESTORE:
-+		iommu_restore_pages(virt_to_phys(table));
-+		break;
-+	}
++	if (!list_is_singular(&group->devices))
++		return -EOPNOTSUPP;
 +
-+	return ret;
-+}
-+
-+static int pasid_lu_handle_pd(struct pasid_dir_entry *dir,
-+			      u32 max_pasid, enum pasid_lu_op op)
-+{
-+	int max_pde = max_pasid >> PASID_PDE_SHIFT;
-+	struct pasid_entry *table;
-+	int i, ret;
-+
-+	for (i = 0; i < max_pde; i++) {
-+		table = get_pasid_table_from_pde(&dir[i]);
-+		if (!table)
-+			continue;
-+
-+		ret = pasid_lu_do_op(table, op);
-+		if (ret)
-+			goto err;
-+	}
-+
-+	ret = pasid_lu_do_op(dir, op);
-+	if (ret)
-+		goto err;
-+
++	group->liveupdate_reserved = true;
 +	return 0;
-+
-+err:
-+	if (op != PASID_LU_OP_PRESERVE)
-+		return ret;
-+
-+	while (i > 0) {
-+		table = get_pasid_table_from_pde(&dir[--i]);
-+		if (!table)
-+			continue;
-+
-+		pasid_lu_do_op(table, PASID_LU_OP_UNPRESERVE);
-+	}
-+
-+	return ret;
 +}
 +
- /**
-  * intel_iommu_preserve_device() - Intel IOMMU callback to preserve device state
-  * @dev: Target device
-@@ -500,6 +564,7 @@ int intel_iommu_preserve_device(struct device *dev,
- 				struct iommu_device_ser *device_ser)
++static void __iommu_group_unreserve_liveupdate(struct iommu_group *group)
++{
++	lockdep_assert_held(&group->mutex);
++	group->liveupdate_reserved = false;
++}
+ #else
+ static inline bool iommu_group_liveupdate_reserved(struct iommu_group *group)
  {
- 	struct device_domain_info *info = dev_iommu_priv_get(dev);
-+	struct pasid_table *pasid_table;
- 	int ret;
+ 	return false;
+ }
++
++static inline int __iommu_group_reserve_liveupdate(struct iommu_group *group)
++{
++	return -EOPNOTSUPP;
++}
++
++static inline void __iommu_group_unreserve_liveupdate(struct iommu_group *group)
++{
++}
+ #endif
  
- 	if (!dev_is_pci(dev)) {
-@@ -530,6 +595,22 @@ int intel_iommu_preserve_device(struct device *dev,
+ static int __iommu_probe_device(struct device *dev, struct list_head *group_list)
+@@ -679,6 +714,16 @@ static int __iommu_probe_device(struct device *dev, struct list_head *group_list
+ 		goto err_put_group;
+ 	}
  
- 	device_ser->attachment.attachment_id = domain_id_iommu(info->domain,
- 							       info->iommu);
++	/*
++	 * A restored device keeps doing DMA through its preserved translation,
++	 * so it can't join an existing group: attaching the group's domain would
++	 * replace that translation, and failing the probe would leave it without
++	 * a group, so any driver could bind to it.
++	 */
++	if (dev_iommu_restored_state(dev) && group->default_domain)
++		panic("%s: restored device added to a group in use\n",
++		      dev_name(dev));
 +
-+	if (!sm_supported(info->iommu))
-+		return 0;
-+
-+	pasid_table = intel_pasid_get_table(dev);
-+	if (!pasid_table)
-+		return -EINVAL;
-+
-+	ret = pasid_lu_handle_pd(pasid_table->table,
-+				 pasid_table->max_pasid,
-+				 PASID_LU_OP_PRESERVE);
-+	if (ret)
-+		return ret;
-+
-+	device_ser->intel.pasid_table = virt_to_phys(pasid_table->table);
-+	device_ser->intel.max_pasid = pasid_table->max_pasid;
+ 	if (iommu_group_liveupdate_reserved(group)) {
+ 		ret = -EBUSY;
+ 		goto err_free_gdev;
+@@ -723,6 +768,9 @@ static int __iommu_probe_device(struct device *dev, struct list_head *group_list
+ err_free_gdev:
+ 	__iommu_group_free_device(group, gdev);
+ err_put_group:
++	/* Without a group, any driver could bind to a restored device */
++	if (dev_iommu_restored_state(dev))
++		panic("%s: failed to probe restored device\n", dev_name(dev));
+ 	iommu_deinit_device(dev);
+ 	mutex_unlock(&group->mutex);
+ 	iommu_group_put(group);
+@@ -748,6 +796,25 @@ int iommu_probe_device(struct device *dev)
  	return 0;
  }
  
-@@ -541,15 +622,33 @@ int intel_iommu_preserve_device(struct device *dev,
- void intel_iommu_unpreserve_device(struct device *dev,
- 				   struct iommu_device_ser *device_ser)
++static void __iommu_group_remove_restored_device(struct iommu_group *group,
++						 struct device *dev)
++{
++	struct iommu_device_ser *device_ser;
++
++	lockdep_assert_held(&group->mutex);
++	device_ser = dev_iommu_restored_state(dev);
++	if (!device_ser)
++		return;
++
++	__iommu_group_unreserve_liveupdate(group);
++
++	if (!group->owner_cnt || group->owner != device_ser)
++		return;
++
++	group->owner_cnt = 0;
++	group->owner = NULL;
++}
++
+ static void __iommu_group_free_device(struct iommu_group *group,
+ 				      struct group_device *grp_dev)
  {
-+	struct device_domain_info *info = dev_iommu_priv_get(dev);
-+	struct pasid_table *pasid_table;
+@@ -759,13 +826,16 @@ static void __iommu_group_free_device(struct iommu_group *group,
+ 	trace_remove_device_from_group(group->id, dev);
+ 
+ 	/*
+-	 * If the group has become empty then ownership must have been
+-	 * released, and the current domain must be set back to NULL or
+-	 * the default domain.
++	 * If the group has become empty then ownership must have been released,
++	 * and the current domain must be set back to NULL or the default
++	 * domain. A restored domain remains attached to the restored device on
++	 * removal.
+ 	 */
+ 	if (list_empty(&group->devices))
+ 		WARN_ON(group->owner_cnt ||
+-			group->domain != group->default_domain);
++			(group->domain &&
++			 group->domain != group->default_domain &&
++			 !iommu_domain_restored_state(group->domain)));
+ 
+ 	kfree(grp_dev->name);
+ 	kfree(grp_dev);
+@@ -778,6 +848,7 @@ static void __iommu_group_remove_device(struct device *dev)
+ 	struct group_device *device;
+ 
+ 	mutex_lock(&group->mutex);
++	__iommu_group_remove_restored_device(group, dev);
+ 	for_each_group_device(group, device) {
+ 		if (device->dev != dev)
+ 			continue;
+@@ -3201,6 +3272,66 @@ int iommu_fwspec_add_ids(struct device *dev, const u32 *ids, int num_ids)
+ }
+ EXPORT_SYMBOL_GPL(iommu_fwspec_add_ids);
+ 
++static struct device *__iommu_group_restored_device(struct iommu_group *group)
++{
++	struct group_device *gdev;
++
++	for_each_group_device(group, gdev) {
++		if (dev_is_pci(gdev->dev) && dev_iommu_restored_state(gdev->dev))
++			return gdev->dev;
++	}
++
++	return NULL;
++}
++
++static int __iommu_device_restore_domain(struct device *dev)
++{
++	struct iommu_group *group = dev->iommu_group;
++	struct iommu_device_ser *device_ser;
++	struct iommu_domain *domain;
++	int ret;
++
++	lockdep_assert_held(&group->mutex);
++	if (group->domain)
++		return -EBUSY;
++
++	device_ser = dev_iommu_restored_state(dev);
++	if (!device_ser)
++		return -ENOENT;
++
++	/*
++	 * Ownership of groups with preserved devices is set during boot. These
++	 * will be reclaimed later by the entity (iommufd) that preserved them.
++	 * Claim ownership first so that even if the domain restoration fails,
++	 * no driver can bind to the device using default_domain.
++	 */
++	WARN_ON(group->owner);
++	group->owner = device_ser;
++	group->owner_cnt = 1;
++
++	/* A restored device must be the only device in its group */
++	ret = __iommu_group_reserve_liveupdate(group);
++	if (ret)
++		panic("%s: restored device shares its IOMMU group\n",
++		      dev_name(dev));
++
++	ret = __iommu_group_alloc_blocking_domain(group);
++	if (ret)
++		return ret;
++
++	/*
++	 * If attaching the restored domain fails below, the domain is not
++	 * leaked; it remains cached in domain_ser->restored_domain and will be
++	 * reused if the device is rescanned.
++	 */
++	domain = iommu_restore_domain(dev, device_ser);
++	if (IS_ERR(domain))
++		return PTR_ERR(domain);
++
++	/* The restored domain is attached with the restored device. */
++	return __iommu_group_set_domain(group, domain);
++}
++
+ /**
+  * iommu_setup_default_domain - Set the default_domain for the group
+  * @group: Group to change
+@@ -3217,9 +3348,10 @@ static int iommu_setup_default_domain(struct iommu_group *group,
+ 	struct iommu_domain *old_dom = group->default_domain;
+ 	struct group_device *gdev;
+ 	struct iommu_domain *dom;
++	struct device *dev;
+ 	bool direct_failed;
+ 	int req_type;
+-	int ret;
++	int ret = 0;
+ 
+ 	lockdep_assert_held(&group->mutex);
+ 
+@@ -3259,6 +3391,18 @@ static int iommu_setup_default_domain(struct iommu_group *group,
+ 
+ 	/* We must set default_domain early for __iommu_device_set_domain */
+ 	group->default_domain = dom;
++
++	/*
++	 * Preserved devices need to be attached to the restored domain. If the
++	 * restore fails, the group stays owned, so the default_domain is never
++	 * attached or used.
++	 */
++	dev = __iommu_group_restored_device(group);
++	if (dev) {
++		WARN_ON(__iommu_device_restore_domain(dev));
++		goto out_free_old;
++	}
++
+ 	if (!group->domain) {
+ 		/*
+ 		 * Drivers are not allowed to fail the first domain attach.
+@@ -3629,14 +3773,10 @@ int iommu_group_reserve_liveupdate(struct iommu_group *group,
+ 	if (!group->owner_cnt || group->domain != domain)
+ 		return -EINVAL;
+ 
+-	if (group->liveupdate_reserved || group->recovery_cnt)
++	if (group->recovery_cnt)
+ 		return -EBUSY;
+ 
+-	if (!list_is_singular(&group->devices))
+-		return -EOPNOTSUPP;
+-
+-	group->liveupdate_reserved = true;
+-	return 0;
++	return __iommu_group_reserve_liveupdate(group);
+ }
+ 
+ /**
+@@ -3646,7 +3786,7 @@ int iommu_group_reserve_liveupdate(struct iommu_group *group,
+ void iommu_group_unreserve_liveupdate(struct iommu_group *group)
+ {
+ 	guard(mutex)(&group->mutex);
+-	group->liveupdate_reserved = false;
++	__iommu_group_unreserve_liveupdate(group);
+ }
+ #endif
+ 
+@@ -4189,6 +4329,18 @@ int pci_dev_reset_iommu_prepare(struct pci_dev *pdev)
+ 
+ 	guard(mutex)(&group->mutex);
+ 
++	/*
++	 * A restored device keeps its preserved translation across the reset.
++	 * ATS is never enabled on a preserved device, so there is no device
++	 * TLB to protect, and the restored state doesn't change while the
++	 * device is present, so pci_dev_reset_iommu_done() skips it as well.
++	 *
++	 * This is checked under the group mutex because the state of a
++	 * preserved device is only freed after its group is unreserved.
++	 */
++	if (dev_iommu_restored_state(&pdev->dev))
++		return 0;
++
+ 	/* A preserved device must keep its translation until the kexec */
+ 	if (iommu_group_liveupdate_reserved(group))
+ 		return -EBUSY;
+@@ -4304,6 +4456,9 @@ void pci_dev_reset_iommu_done(struct pci_dev *pdev)
+ 
+ 	guard(mutex)(&group->mutex);
+ 
++	if (dev_iommu_restored_state(&pdev->dev))
++		return;
++
+ 	gdev = __dev_to_gdev(&pdev->dev);
+ 	if (WARN_ON(!gdev))
+ 		return;
+diff --git a/drivers/iommu/liveupdate.c b/drivers/iommu/liveupdate.c
+index 22a42f5abe96..df14c5ab7af6 100644
+--- a/drivers/iommu/liveupdate.c
++++ b/drivers/iommu/liveupdate.c
+@@ -680,3 +680,119 @@ void iommu_unpreserve_device(struct device *dev)
+ 		iommu_group_unreserve_liveupdate(dev->iommu_group);
+ }
+ EXPORT_SYMBOL_GPL(iommu_unpreserve_device);
++
++static inline bool match_device_ser(struct iommu_device_ser *match,
++				    struct pci_dev *pdev)
++{
++	return match->devid == pci_dev_id(pdev) && match->pci_domain_nr == pci_domain_nr(pdev->bus);
++}
++
++/**
++ * iommu_init_device_restored_data() - Initialize restored state for device
++ * @dev: Target device
++ *
++ * Looks up incoming Live Update state for @dev and attaches it to the device if
++ * found.
++ */
++void iommu_init_device_restored_data(struct device *dev)
++{
++	struct iommu_device_ser *device_ser;
++	struct iommu_flb_obj *flb_obj;
++	struct kho_block_set_it it;
++	int ret;
 +
 +	if (!dev_is_pci(dev))
 +		return;
 +
-+	if (!info)
++	ret = iommu_liveupdate_flb_get_incoming(&flb_obj);
++	if (ret)
 +		return;
 +
-+	if (!sm_supported(info->iommu))
-+		return;
++	mutex_lock(&flb_obj->lock);
++	iommu_ser_set_for_each(&flb_obj->device_set, it, device_ser) {
++		if (match_device_ser(device_ser, to_pci_dev(dev))) {
++			device_ser->hdr.flags |= IOMMU_SER_FLAG_INCOMING;
++			/*
++			 * The incoming FLB data is only freed when the live
++			 * update session finishes, which iommufd does not
++			 * allow, so device_ser stays valid.
++			 */
++			WRITE_ONCE(dev->iommu->device_ser, device_ser);
++			break;
++		}
++	}
 +
- 	/*
- 	 * The context tables preserved during device preservation, in the
- 	 * preserve_device() callback, might be shared with other devices, so
--	 * those are unpreserved in the iommu unpreserve() callback. So this
--	 * callback is kept empty.
--	 *
--	 * Once device PASID tables are preserved, the unpreservation of PASID
--	 * tables will be added here.
-+	 * those are unpreserved in the iommu unpreserve() callback.
- 	 */
-+	if (!device_ser->intel.pasid_table)
-+		return;
-+
-+	pasid_table = intel_pasid_get_table(dev);
-+	if (!pasid_table)
-+		return;
-+
-+	pasid_lu_handle_pd(pasid_table->table,
-+			   pasid_table->max_pasid,
-+			   PASID_LU_OP_UNPRESERVE);
- }
- 
- /**
-@@ -595,3 +694,51 @@ void intel_iommu_unpreserve(struct iommu_device *iommu_dev,
- 	unpreserve_iommu_context_tables(iommu, ser);
- 	iommu_unpreserve_pages(iommu->root_entry);
- }
++	mutex_unlock(&flb_obj->lock);
++	liveupdate_flb_put_incoming(&iommu_flb);
++}
++EXPORT_SYMBOL_GPL(iommu_init_device_restored_data);
 +
 +/**
-+ * intel_pasid_restore_table() - Restore preserved PASID table for a device
-+ * @dev: Restored device
-+ * @max_pasid: Maximum supported PASID
++ * iommu_restore_domain() - Restore a preserved domain for a device
++ * @dev: Target device
++ * @ser: Serialized device state
 + *
-+ * Return: Pointer to restored PASID table directory, or NULL if not preserved.
++ * Restores or reuses a restored preserved domain for @dev from serialized state
++ * @ser.
++ *
++ * Return: Restored iommu_domain pointer, or ERR_PTR.
 + */
-+void *intel_pasid_restore_table(struct device *dev, u64 max_pasid)
++struct iommu_domain *iommu_restore_domain(struct device *dev,
++					  struct iommu_device_ser *ser)
 +{
-+	struct iommu_device_ser *ser = dev_iommu_restored_state(dev);
++	struct iommu_domain_ser *domain_ser;
++	struct iommu_flb_obj *flb_obj;
++	struct iommu_domain *domain;
++	struct pt_iommu *pt;
++	int ret;
 +
-+	if (!ser)
-+		return NULL;
++	ret = iommu_liveupdate_flb_get_incoming(&flb_obj);
++	if (ret)
++		return ERR_PTR(ret);
 +
-+	if (ser->hdr.size < offsetofend(struct iommu_device_ser, intel.max_pasid))
-+		panic("%s: preserved state is too small (size %u)\n",
-+		      dev_name(dev), ser->hdr.size);
++	mutex_lock(&flb_obj->lock);
 +
-+	/* No Intel specific features are defined yet */
-+	if (ser->intel.features)
-+		panic("%s: unsupported preserved state features 0x%x\n",
-+		      dev_name(dev), ser->intel.features);
++	/* Preserved device should have a preserved domain */
++	if (!ser->attachment.domain_phys) {
++		domain = ERR_PTR(-EINVAL);
++		goto out;
++	}
 +
-+	if (!ser->intel.pasid_table)
-+		panic("%s: no preserved PASID table in scalable mode\n",
-+		      dev_name(dev));
++	domain_ser = phys_to_virt(ser->attachment.domain_phys);
++	if (domain_ser->restored_domain) {
++		domain = domain_ser->restored_domain;
++		goto out;
++	}
 +
-+	/*
-+	 * MAX PASID of a device should not change as it is read from
-+	 * capabilities.
-+	 */
-+	if (ser->intel.max_pasid != max_pasid)
-+		panic("%s: preserved max PASID %llu does not match %llu\n",
-+		      dev_name(dev), ser->intel.max_pasid, max_pasid);
-+
-+	if (ser->intel.restored)
++	domain_ser->hdr.flags |= IOMMU_SER_FLAG_INCOMING;
++	domain = iommu_paging_domain_alloc_flags(dev, IOMMU_ALLOC_LIVEUPDATE_RESTORE);
++	if (IS_ERR(domain))
 +		goto out;
 +
-+	if (pasid_lu_handle_pd(phys_to_virt(ser->intel.pasid_table),
-+			       ser->intel.max_pasid, PASID_LU_OP_RESTORE))
-+		panic("%s: failed to restore preserved PASID table\n",
-+		      dev_name(dev));
-+	ser->intel.restored = 1;
++	pt = iommupt_from_domain(domain);
++	if (!pt) {
++		iommu_domain_free(domain);
++		domain = ERR_PTR(-EOPNOTSUPP);
++		goto out;
++	}
++
++	ret = pt->ops->restore(pt, domain_ser);
++	if (ret) {
++		iommu_domain_free(domain);
++		domain = ERR_PTR(ret);
++		goto out;
++	}
++
++	WRITE_ONCE(domain->domain_ser, domain_ser);
++	/*
++	 * The incoming FLB data is only freed when the live update session
++	 * finishes, and iommufd does not allow its preserved files to finish,
++	 * so domain_ser and the cached restored domain stay valid.
++	 */
++	domain_ser->restored_domain = domain;
 +
 +out:
-+	return phys_to_virt(ser->intel.pasid_table);
++	mutex_unlock(&flb_obj->lock);
++	liveupdate_flb_put_incoming(&iommu_flb);
++	return domain;
 +}
-diff --git a/drivers/iommu/intel/pasid.c b/drivers/iommu/intel/pasid.c
-index 6a546165e846..5bf2e1b1f1a8 100644
---- a/drivers/iommu/intel/pasid.c
-+++ b/drivers/iommu/intel/pasid.c
-@@ -13,6 +13,7 @@
- #include <linux/cpufeature.h>
- #include <linux/dmar.h>
- #include <linux/iommu.h>
-+#include <linux/iommu-liveupdate.h>
- #include <linux/memory.h>
- #include <linux/pci.h>
- #include <linux/pci-ats.h>
-@@ -60,8 +61,13 @@ int intel_pasid_alloc_table(struct device *dev)
+diff --git a/include/linux/iommu-liveupdate.h b/include/linux/iommu-liveupdate.h
+index e79c92245e9c..8b5ec686fa82 100644
+--- a/include/linux/iommu-liveupdate.h
++++ b/include/linux/iommu-liveupdate.h
+@@ -13,6 +13,12 @@
+ #include <linux/liveupdate.h>
+ #include <linux/kho/abi/iommu.h>
  
- 	size = max_pasid >> (PASID_PDE_SHIFT - 3);
- 	order = size ? get_order(size) : 0;
--	dir = iommu_alloc_pages_node_sz(info->iommu->node, GFP_KERNEL,
--					1 << (order + PAGE_SHIFT));
-+
-+	max_pasid = 1 << (order + PAGE_SHIFT + 3);
-+	if (dev_iommu_restored_state(dev))
-+		dir = intel_pasid_restore_table(dev, max_pasid);
-+	else
-+		dir = iommu_alloc_pages_node_sz(info->iommu->node, GFP_KERNEL,
-+						1 << (order + PAGE_SHIFT));
- 	if (!dir) {
- 		kfree(pasid_table);
- 		return -ENOMEM;
-diff --git a/drivers/iommu/intel/pasid.h b/drivers/iommu/intel/pasid.h
-index af798a6ee121..6dabe74ea077 100644
---- a/drivers/iommu/intel/pasid.h
-+++ b/drivers/iommu/intel/pasid.h
-@@ -312,6 +312,14 @@ static inline void pasid_set_eafe(struct pasid_entry *pe)
- 
- extern unsigned int intel_pasid_max_id;
- int intel_pasid_alloc_table(struct device *dev);
-+#ifdef CONFIG_IOMMU_LIVEUPDATE
-+void *intel_pasid_restore_table(struct device *dev, u64 max_pasid);
-+#else
-+static inline void *intel_pasid_restore_table(struct device *dev, u64 max_pasid)
-+{
-+	return NULL;
-+}
-+#endif
- void intel_pasid_free_table(struct device *dev);
- struct pasid_table *intel_pasid_get_table(struct device *dev);
- int intel_pasid_setup_first_level(struct intel_iommu *iommu, struct device *dev,
-diff --git a/include/linux/kho/abi/iommu.h b/include/linux/kho/abi/iommu.h
-index e9910af7a634..7536f60e01c3 100644
---- a/include/linux/kho/abi/iommu.h
-+++ b/include/linux/kho/abi/iommu.h
-@@ -157,6 +157,22 @@ struct iommu_attachment_ser {
- 	u32 padding;
- } __packed;
- 
-+/**
-+ * struct iommu_device_intel_ser - Intel specific state of serialized device
-+ * @features: Bitmask of Intel device specific features
-+ * @restored: Whether the device state is restored
-+ * @padding: Padding
-+ * @pasid_table: Physical address of pasid table
-+ * @max_pasid: Maximum supported pasid
++/*
++ * Internal domain_alloc_paging_flags() flag to allocate the restored domain of
++ * a device preserved across live update.
 + */
-+struct iommu_device_intel_ser {
-+	u32 features;
-+	u8 restored;
-+	u8 padding[3];
-+	u64 pasid_table;
-+	u64 max_pasid;
-+} __packed;
++#define IOMMU_ALLOC_LIVEUPDATE_RESTORE	(1U << 31)
 +
  /**
-  * struct iommu_device_ser - Serialized state of a device
-  * @hdr: Common object header
-@@ -166,6 +182,7 @@ struct iommu_attachment_ser {
-  * @iommu_phys: Physical address of the serialized IOMMU the device is behind
-  * @attachment: Attachment of the device to its domain
-  * @reserved: Reserved for future common fields.
-+ * @intel: Intel specific serialization data
-  */
- struct iommu_device_ser {
- 	struct iommu_hdr_ser hdr;
-@@ -175,6 +192,9 @@ struct iommu_device_ser {
- 	u64 iommu_phys;
- 	struct iommu_attachment_ser attachment;
- 	u64 reserved[2];
-+	union {
-+		struct iommu_device_intel_ser intel;
-+	};
- } __packed;
+  * typedef iommu_restored_device_iter_fn - Callback for iterating restored devices
+  * @ser: Pointer to serialized device state
+@@ -85,8 +91,11 @@ static inline struct iommu_device_ser *dev_iommu_restored_state(struct device *d
+ 	return NULL;
+ }
  
- /* There are maximum 256 buses, so maximum 512 context tables */
++struct iommu_domain *iommu_restore_domain(struct device *dev,
++					  struct iommu_device_ser *ser);
+ int iommu_for_each_restored_device(iommu_restored_device_iter_fn fn,
+ 				   void *arg);
++void iommu_init_device_restored_data(struct device *dev);
+ struct iommu_hw_ser *iommu_get_restored_state(u64 token, enum iommu_type_ser type);
+ int iommu_preserve_domain(struct iommu_domain *domain, struct iommu_domain_ser **ser);
+ void iommu_unpreserve_domain(struct iommu_domain *domain);
+@@ -130,11 +139,21 @@ iommu_domain_restored_state(struct iommu_domain *domain)
+ 	return NULL;
+ }
+ 
++static inline struct iommu_domain *iommu_restore_domain(struct device *dev,
++							struct iommu_device_ser *ser)
++{
++	return ERR_PTR(-EOPNOTSUPP);
++}
++
+ static inline int iommu_for_each_restored_device(iommu_restored_device_iter_fn fn, void *arg)
+ {
+ 	return -EOPNOTSUPP;
+ }
+ 
++static inline void iommu_init_device_restored_data(struct device *dev)
++{
++}
++
+ static inline struct iommu_hw_ser *iommu_get_restored_state(u64 token, enum iommu_type_ser type)
+ {
+ 	return NULL;
 -- 
 2.56.1.987.g2ec0ab4260-goog
 
