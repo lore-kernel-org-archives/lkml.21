@@ -1,78 +1,79 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797250699;
-	b=tAzW1VcUGeFVgTDZut3kDA9sPD7J8oYaLww+xh7gdsM3K+Cjhwc9JKgCb6qIWgGu0VyF
-	 0gE6GnqicmRvbe46uS4gmfKGto4TyEQbXfD6OeoON7JEU5ozLow0HfKG2DbiJBrqS1Fxj
-	 jCNYs38X9omLBBrG3CCsuJbbaDmE9sT/5X6cGTgNFkdO3/aJ5nKJ/u8qBVBDBO7pVT3Vf
-	 SzFijl0h/USJVpoDyBG9xI5lKmttP7Jq7kjkVqZtJUwqIjZtO5tvHft1ZqK+T8JLOCIh6
-	 fvmV4+3FicA6wpJfCWe4R/ISzqPuJNVxdjUQ/EdyB0hTlMAOUvbcxbUqqVTrL6rYUGg==
+	t=1797250701;
+	b=OAdRchmzOcI9aU0GzxXdMSASa+Pl7Ms1LdIJxtO/AKAXXde1MKZfaoYrG7lMf6AR4rXI
+	 nqr47eooA/xgS2JqoWtKo8Kv+a7NQnRnOYdGtulBHPMlHHZJGa1d4f6n2nXpn9efBc1Aj
+	 H/4JYBQSs6M/xu+06zo1Jn2Jwq74DbYTlHyPMxDsqtOadJcgeRYlF1gaTpwf5+q4OmnIp
+	 u2zbJi7Ry7bxDx5JVvYSUloUHwYB1zrbziaMpENe/DJullnvRSHr4mp37anTMHLC/dbuw
+	 z6dIQl3dbNfJqv6jQHfChG2IxrSbHIR8fZJOVgT7o/uC6hbAN2Qjy/cq9rFA3oS1lug==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797250699;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797250701;
 	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
 	 Content-Type:Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
 	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
 	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=PLMEWpTY52FeopK1plChM/vtYudsmJmubaOOaIZNJqc=;
-	b=BR418xjt5ju7qeSIarsb3ce6kBkR7XYtSEOrD6AsLdSOpD2pMSUIyz6qPackkIOkQ93S
-	 Nghf2ybAo0ZtORhpY8JdZZj7eLa9OsP7ckSCHoslJJZfeG5Swoeb4CaU3rd2NVFubatVH
-	 YSMt7MIbqL0JX1Eu5MZq7HGk9QdZRw1oeOc4ZNtz2j0OozgcvStdxuIJB1uNAw8pSME/Y
-	 6CCP1pkaSpSIkiwKOcvGoDKh9/ArtufXP9tQK79lqm8p147dwcTYxWKH1kLD7Y3Z/5kbf
-	 GczjXKQ9vTjnwmILqr0n2+CyMcMyBJqLZ2LtQQmv8wYVITAoRDcwBg94PqvPY7XSqtw==
+	bh=YciDc6CALJfaEjkLbhA9zD6fyRNRSSRyYwSfuZpO/ok=;
+	b=gPTmZeWKwypBR6kkIkDsahoufXcobkYqU7oEVBsqlZiIFnlC2M3B1qPR9bnAMK6MPtdU
+	 xOVYS++tOP5lvFFE/yu+dnjt5E/cWTPvLucOB9H+jNyIFlUPG4B+8K64NFNImVJGpgx6T
+	 woIsIvg6QlmuZsQdDlKi0e+0z97BN30OhAoNLsSiCrJRswZrNHT5zE8LqENOvU9uXLfTe
+	 9sHJYPK+inqxt4u/kIpaTo8e5jK8jdDR6RomalzA563Ws1lmojpkf9N9feMdPtrbI0r0X
+	 f89fnDDAZvGIfdiglZHlz7q9c7L5012KBCOF5TkrIe3IG/31mI3pT9bcFRliX0kBvjQ==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Nt02lbxu;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=PKas5Nsl;
 	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DF324606A330;
-	Mon, 14 Dec 2026 12:18:19 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 686EA606A339;
+	Mon, 14 Dec 2026 12:18:21 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Nt02lbxu
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=PKas5Nsl
 Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
 ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1797250699;
-	b=LghgIKyBA76FWKq/ORNMX/8sRhBpJ1AG/XKUgmRCrOUBLY02rhc9hvR0dOyE5CAhPx5D
-	 GJ6dVFBXOnMFItynvGO0JVUOwWD0zsGMt0tcAKZTRH4it1do5uFPdDLo9mnVshCHDXvDD
-	 fXkqYrduR8vJ1nb9XJrD8aijlOqJUhXBVtueQMav0mZUCGFqqlQwLQT4yX3H5rWQ68hRD
-	 PL62IZ3knX/rDiLC0J4AARyblWBS8TicEcGL086vY30AALRNah9XqSnFwoVOyaZtzy8b0
-	 H0vRtAzNzE+VurZ3eRVJmB79kDPOI32JmSXwymEMvr1pymTDsS0Xf6CJU4XG3Jxvu2g==
+	t=1797250701;
+	b=RH5DIkDMgIQZAioLEcPuO5PlZkdSSlJHaEz7HgSQAhKinndyNftaSWJ+NCe26E59XqB9
+	 5vjUhWBFXI4JCskkluycSB5BZmlYdPKVID4Bj7PXpng6G4xghQVnwJz4Zrw3Mzm8I9UFU
+	 74srwNpX7M9HIUvbR6aVVSwDURy/2JMctvzoeqAPf98fFEOM0R4sE/jyrKR10XXPZT7KO
+	 /XRTNz+1/5VexacRLacaQ891pe8+V5SUyu4gO2XpZstDjFAm0dhvZOFmqjsaW/iS0K0l/
+	 FrxDC1X0slWNMLHInAhjqX6bHJG1c/dLswkwleXDXotR7v47F3AizTOks0rkr34qEDA==
 ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1797250699;
+	c=relaxed/relaxed; t=1797250701;
 	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
 	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
 	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
 	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=PLMEWpTY52FeopK1plChM/vtYudsmJmubaOOaIZNJqc=;
-	b=GHMklgZlOqCsik9ninmV+ngosPai3lXvAcDiez/4qWEya8P4FEpNb/C/7RBrAR6ZhTyK
-	 C2WYjoN7OIOW7bC0hxHXFzWjWyw1qKxIFynE2STRLXEsjTI/3El3idOWT7ZRbPFGqXdpI
-	 CyF/DD9NMbSNkWuKYXXW21rk1dh6+gSLMbPo7FRSZst62yHRWrcCHwCbzZBqZkYQ81psX
-	 ifYPQjYoRHJqrzuUF/NX4OVZWmvPMNZjXSbSXPMWG3d0MM7PKwX5SuTbvXXwnWsFF3/Kd
-	 46vhxfiQ+mtw6NvsQ3f7YHtHWhQXMPavpXKtix3JnU+0rZR3tgi9DBZGOepKutKK/gw==
+	bh=YciDc6CALJfaEjkLbhA9zD6fyRNRSSRyYwSfuZpO/ok=;
+	b=jb5KTB1JmV8E/26a9e48XHD2VmuLQHXBNgn64/gRqyjfy+ayRxgEtb1xH9VJqPLaaVau
+	 Kyv6H/Tlq+d8osDyR1UMELsm1weEHlVEvE98hk/RLK+FXszeaBgCzdboRZCSNTZjaoQY+
+	 pU7tbLhZ7kqr1HvDIdgt9HhTPVzrQ99BxM8C/SO3/dgInXDSGYOeZA256HnbuBeT2W3Er
+	 o0K0RoYZRLxmdXkb2o6ZYRgLWMVZD2DaHb6rouzD51jMlYUu/IkreGDSQahnqOOdmHV/6
+	 u2yK21VlgVvIMM+6KjP8X4W5Xy5j3Yh6Vf+wprYPIqENCefRoaWcmxOPSBYG6bVU0pw==
 ARC-Authentication-Results: i=1; smtp.kernel.org; 
 	arc=none smtp.remote-ip=100.80.115.77
 Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id C3B271F00936;
-	Mon, 14 Dec 2026 12:18:18 +0000 (UTC)
+	by smtp.kernel.org (Postfix) with ESMTPS id 350B01F01565;
+	Mon, 14 Dec 2026 12:18:19 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797250699;
-	bh=PLMEWpTY52FeopK1plChM/vtYudsmJmubaOOaIZNJqc=;
+	s=k20260515; t=1797250700;
+	bh=YciDc6CALJfaEjkLbhA9zD6fyRNRSSRyYwSfuZpO/ok=;
 	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
-	b=Nt02lbxusd5jdDFTJEprTQXXcU2o46VVjFjdSnZTGl7eYkbD9UEOiuXkunF27WH3a
-	 iI7M0NNaF48Jlx1jxxhi2WRXNmuxb0jK+hGtwxLEvNBVqatzVnly8m3psG1aN8yfan
-	 NC48t7P0M+9Bi5umGtt0FImkCoMNlpnaDBj5RlydxF6KbxnfCKwgv0ZIgW4NLPSTan
-	 TGS6qtofxKoAC7JsSu+vqsglY6T6kCc23+MS2cwgLIZMFeKTQD1QkDlTGBQPSighcq
-	 0BTkx7TGdm/hysZEjJab1cXFzggNU+RfX1eczL3jDKzimKpUqfv//MIlhQvbrSmCU7
-	 LOmdPR8Fud59Q==
+	b=PKas5Nslp0rS7fCj0IJOWauzwcZnFLdTLPG3uMIa3hntIvy1gb+P6BvhV1chAdzYr
+	 gSc0HjgougD6OjQs5usMTFTO/K/yE9EEPaP+xkTtces9dgswah0+QDBj0cuTJk5oUd
+	 X17CRW20HI5jL86VDosInluouqmChJiPSWpyL5TYfti1YgYsO3YZ4Do8q5FyVAXHAn
+	 X6tC/P/Hkckobrzd3hdIx9kRzHAwLOVVSZ2m5XivsKLl5vwPdlH8/f7aaBQeJGkbxp
+	 iwZKdHKZl3YWnCVAzI//sPbUS7jwhsTXn8MgSg8KYrNU0Ab4xWwviaChEFqWtamIQQ
+	 u55NfKIt00d9g==
 Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id 4D87753B58;
+	by lkml.kernel.org (Postfix) with ESMTP id B3FC853B81;
 	Mon, 14 Dec 2026 12:18:18 +0000 (UTC)
 From: Xiubo Li via B4 Relay <devnull+xiubo.li.clyso.com@kernel.org>
-Date: Mon, 14 Dec 2026 13:18:09 +0100
-Subject: [PATCH v4 1/5] libceph: resend replica reads on a new interval
+Date: Mon, 14 Dec 2026 13:18:11 +0100
+Subject: [PATCH v4 3/5] libceph: get a full osdmap after failing to apply
+ an incremental
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -83,7 +84,7 @@ List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261214-b4-libceph-upmap-primary-v4-1-a8a00522c8cd@clyso.com>
+Message-Id: <20261214-b4-libceph-upmap-primary-v4-3-a8a00522c8cd@clyso.com>
 References: <20261214-b4-libceph-upmap-primary-v4-0-a8a00522c8cd@clyso.com>
 In-Reply-To: <20261214-b4-libceph-upmap-primary-v4-0-a8a00522c8cd@clyso.com>
 To: Ilya Dryomov <idryomov@gmail.com>, Alex Markuze <amarkuze@redhat.com>, 
@@ -91,11 +92,11 @@ To: Ilya Dryomov <idryomov@gmail.com>, Alex Markuze <amarkuze@redhat.com>,
 Cc: ceph-devel@vger.kernel.org, linux-kernel@vger.kernel.org, 
  Xiubo Li <xiubo.li@clyso.com>
 X-Mailer: b4 0.15.2
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1797250693; l=10656;
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1797250693; l=23730;
  i=xiubo.li@clyso.com; s=20260625; h=from:subject:message-id;
- bh=Vtq5ATEas6uqZSiaT+/Iq7gav5Y4/P2K0qF9X4sVOnA=;
- b=QRW04DVdaIwwtFxvCRaJkBmCv3g2DTco2Hmb7dTVUvRPrCVlZY2NosKhljFLoa5eaW5wVsOWe
- FcY0xfh89vyAU/HNpbiRmsQ3aO0v6KD/ybtZFvzAFFDIoNBokcaEiix
+ bh=OcAU6OvF5xt5QUpNlHBoEMO/3PLlOKgLWvmlQRR+bOg=;
+ b=7DracBBE27eIrJHMVDoh7Mo4FwGFiKnOZ4YlrW/Msz1l3O/QWCqfiDn7fYsR7ON/dvFC6Ah8v
+ LuQODfMlRoQBoXIbN/kTfEYCQDMNejtaC9YmwFKvtT6t3Gd17on++uk
 X-Developer-Key: i=xiubo.li@clyso.com; a=ed25519;
  pk=V3NGr0AgAopiUhaLY51ipBkLN5LlcLhjOEfLEq1RoZ8=
 X-Endpoint-Received: by B4 Relay for xiubo.li@clyso.com/20260625 with
@@ -106,257 +107,588 @@ Content-Transfer-Encoding: 7bit
 
 From: Xiubo Li <xiubo.li@clyso.com>
 
-A replica drops a balanced or localized read that was sent before its
-current interval started (PG::can_discard_op()), on the assumption
-that the client resends such a read on every interval change.
-calc_target() resends a read that went to a replica only when the
-acting set or the primary changes, though, and an interval also ends
-when only the up set changes, e.g. when pg_upmap_items,
-pg_upmap_primary or a CRUSH change moves the up set while a pg_temp
-keeps the acting set for a backfill, or when the pool's size or
-min_size or the peering constraints of a stretch pool change.  The
-dropped read is never answered and waits until the acting set changes
-for some other reason.
+osdmap_apply_incremental() updates the map in place and advances its
+epoch before it decodes new_pools, new_pg_temp, new_pg_upmap_items and
+the like, each of which can fail, with -ENOMEM in particular.  On
+failure the map is left half updated at the new epoch.  Any repeat of
+that epoch is then ignored, the next incrementals are applied on top
+of it, and whatever was missed stays missed until a full map happens
+to replace it, while requests are routed with it.  This has been so
+since incremental maps were first applied in place.
 
-Check for a new interval for requests that went to a replica too, as
-is done for linger requests.
+Instead, mark the map invalid when an incremental fails to apply, for
+any error, also one hit before the map was changed.  While it is
+invalid, pause new requests as for an epoch barrier, ignore
+incrementals, and ask the monitor for its latest full map (subscribing
+from epoch 0), taking it also at the epoch of the invalid one, but not
+an older one.  Once it arrives, recalculate all requests as after a gap
+in the maps.  If the full map cannot be decoded either, ask again from
+the periodic timeout work, once per osd_keepalive_timeout, so that a
+map that keeps failing does not turn into a request loop.
 
-The peering constraints of a stretch pool (peering_crush_bucket_count,
-_target, _barrier and peering_crush_mandatory_member) were not known
-to libceph at all, and the monitor does not bump the pool's force
-resend epoch when "ceph osd pool stretch set" updates them.  Decode
-them from pg_pool_t, which carries them as v30 for a stretch pool and
-as an optional tuple since v31, and compare them in
-ceph_is_new_interval() as PastIntervals::is_new_interval() does.  As
-in Objecter, lingers of the pool are then resent on such a change
-too.  Of the other conditions checked there, a pg_num_pending change
-comes with a new force resend epoch, and allow_ec_optimizations is for
-erasure coded pools, which get no replica reads.
+The invalid map must not be trusted to tell that a pool is gone
+either.  Its epoch is already advanced, so a monitor reply to a pool
+check names that epoch as the latest, and __decode_pools() removes a
+pool whose new_pools entry it fails to decode, also one that exists.
+Requests to such a pool failed with -ENOENT at once: rbd writes got
+I/O errors, reads of an existing object returned zeroes, the header
+watch could not be reestablished, and a map with an existing client
+reported the pool as missing.  So, while the map is invalid:
 
-Tested with read_from_replica=balance on a 5-OSD cluster: with
-nobackfill set and a pg_upmap_items entry, a PG had up [4,2,0] and
-acting [4,2,1] (pg_temp).  Its up set was then moved to [4,2,3], the
-acting set staying the same, and 40 4K O_DIRECT reads, one per object
-of the PG, were issued from a krbd device before the client had the
-new map:
+  - check_pool_dne() and check_linger_pool_dne() decide nothing and
+    leave it to scan_requests() once the full map is installed;
+  - kick_requests() links a request whose pool is missing to the
+    homeless OSD before it checks the pool, so that it is scanned
+    again rather than left on no list at all, also if a map check
+    for it completes while the map is invalid;
+  - ceph_wait_for_latest_osdmap() does not take the invalid map as
+    the latest one, also if the monitor reported an older epoch as
+    the newest; it waits for the full map for what is left of its
+    timeout.
 
-  +----------------------------------+--------+-------+
-  |                                  | before | after |
-  +----------------------------------+--------+-------+
-  | reads not completed after 14 s   |  28/40 |  0/40 |
-  | reads resent on the new interval |      0 |    16 |
-  +----------------------------------+--------+-------+
+Nor are its FULL flags trusted: with abort_on_full, a later message
+whose incrementals were ignored made ceph_osdc_abort_on_full() fail
+writes with -ENOSPC to a pool that was no longer full.  The same goes
+for ceph_write_iter(), which checks the flags itself before it takes
+caps: it does not fail a write on the flags of an invalid map.  If
+they say full, it waits for the full map first, before it takes the
+inode lock, for up to mount_timeout, so that a write to a pool that
+is still full gets -ENOSPC.  If no full map came by then, it goes on
+without the check rather than fail the write: the OSD requests of the
+write are held back until the map is valid anyway.
+ceph_osdc_abort_requests() ends that wait with the abort error, so
+that a forced umount does not have to wait for it.
 
-Before, all of the stuck reads were on the two replicas, and they
-completed only once nobackfill was unset and the acting set changed.
+calc_target() also forgets the acting set when the pool is missing,
+as for a new target: when the pool comes back with the full map and
+its PG maps to the same OSDs, the request is otherwise left on the
+homeless OSD forever.
 
-And on a 5-OSD cluster with a KASAN kernel, "ceph osd pool stretch
-set" changing only peering_crush_bucket_target of the pool (1 -> 2;
-no PG changes its up or acting set), with 64 4K O_DIRECT reads, one
-per object, sent before the client had the new map:
+Tested by injecting -ENOMEM into the decoding of a new
+pg_upmap_primary entry (the next patch adds that decoder), then
+reading the 31 objects of the PG from a krbd device:
 
-  +----------------------------------+-------------+-------------+
-  |                                  | up set      | and peering |
-  |                                  | check only  | constraints |
-  +----------------------------------+-------------+-------------+
-  | reads not completed after 30 s   |       43/64 |        0/64 |
-  +----------------------------------+-------------+-------------+
+  +-------------------------------------+--------------+---------+
+  |                                     | before       | after   |
+  +-------------------------------------+--------------+---------+
+  | pg_upmap_primary in the kernel map  | missing      | present |
+  | ... after a later incremental       | missing      | present |
+  | reads completed                     | 0/31         | 31/31   |
+  | OSD log                             | misdirected  | clean   |
+  +-------------------------------------+--------------+---------+
 
-The stuck reads completed only after a min_size change.  A pool change
-that starts no interval ("ceph osd pool set-quota") resent none of 64
-such reads, and unsetting the stretch values and setting them again
-resent 49 and 41 of them.
+Before, the reads went to the old primary, which dropped them as
+misdirected, and they completed only after that OSD was marked down.
+With every full map failing to decode as well, the client asked for
+one every 5 seconds (3 failed full maps in 10 seconds), and took the
+next one once the injection stopped.
 
-Fixes: 117d96a04f00 ("libceph: support for balanced and localized reads")
+And by injecting -ENOMEM into the new_pools entry of the pool of a
+mapped krbd image ("ceph osd pool set-quota"), with the next 3 full
+maps failing too:
+
+  +--------------------------------------+-------------+-------------+
+  | while the map is invalid             | without the | with them   |
+  |                                      | pool checks |             |
+  +--------------------------------------+-------------+-------------+
+  | new read of written data             | zeroes      | data, ~14s  |
+  | new write                            | EIO         | ok, ~14s    |
+  | read in flight, inc N-1 moves its PG | zeroes      | data, ~18s  |
+  | primary, inc N fails (same message)  |             |             |
+  | header watch reconnect               | lost for    | back after  |
+  |                                      | good        | the full map|
+  | map another image of the pool        | ENOENT      | ok, ~15s    |
+  +--------------------------------------+-------------+-------------+
+
+And with abort_on_full, a pool whose FULL flag a failed incremental
+did not get to clear, and "ceph osd pause" so that incrementals keep
+coming while the map is invalid: a write after the flag was cleared
+in the cluster failed with ENOSPC before, and completed once the full
+map was installed after.
+
+And a CephFS write to a file whose data pool was full (max_objects
+quota) when an incremental failed at another pool, after the quota was
+lifted in the cluster, with the next full maps failing too for about
+20 seconds (KASAN kernel, 5-OSD cluster):
+
+  +--------------------------------+-------------+------------------+
+  |                                | FULL flags  | waiting for the  |
+  |                                | of the      | full map         |
+  |                                | invalid map |                  |
+  +--------------------------------+-------------+------------------+
+  | write(2)                       | ENOSPC at   | ok after 20 s    |
+  |                                | once        |                  |
+  | ... with mount_timeout=5       |             | ok after 5.5 s   |
+  | ... with SIGTERM after 3 s     |             | interrupted, 3 s |
+  | ... with umount -f after 2 s   |             | EIO after 2 s    |
+  +--------------------------------+-------------+------------------+
+
+With mount_timeout=5 the write went on while the map was still
+invalid.  A write while the pool was really full still got ENOSPC,
+and one while the invalid map did not say full went on at once.
+
+Breaking the exclusive lock of a dead librbd client from krbd, which
+blocklists it and then waits for the latest map without a timeout
+(ceph_monc_blocklist_add()), works with this as it does without.
+
+A pool really deleted still fails I/O with ENOENT within a second.
+
 Reported-by: Alex Markuze <amarkuze@redhat.com>
 Link: https://lore.kernel.org/all/20261202131101.582425-1-amarkuze@redhat.com/
 Signed-off-by: Xiubo Li <xiubo.li@clyso.com>
 ---
- include/linux/ceph/osd_client.h |  1 +
- include/linux/ceph/osdmap.h     | 14 +++++++++++
- net/ceph/osd_client.c           | 16 +++++++++++-
- net/ceph/osdmap.c               | 55 ++++++++++++++++++++++++++++++++++++++++-
- 4 files changed, 84 insertions(+), 2 deletions(-)
+ fs/ceph/file.c                  |  28 ++++++-
+ include/linux/ceph/osd_client.h |   3 +
+ net/ceph/ceph_common.c          |  29 +++++++-
+ net/ceph/debugfs.c              |   5 +-
+ net/ceph/osd_client.c           | 160 +++++++++++++++++++++++++++++++++-------
+ 5 files changed, 192 insertions(+), 33 deletions(-)
 
+diff --git a/fs/ceph/file.c b/fs/ceph/file.c
+index b3e6da844762..998aa83c6b5b 100644
+--- a/fs/ceph/file.c
++++ b/fs/ceph/file.c
+@@ -2461,6 +2461,7 @@ static ssize_t ceph_write_iter(struct kiocb *iocb, struct iov_iter *from)
+ 	ssize_t count, written = 0;
+ 	int err, want = 0, got;
+ 	bool direct_lock = false;
++	bool map_valid;
+ 	u32 map_flags;
+ 	u64 pool_flags;
+ 	loff_t pos;
+@@ -2479,6 +2480,27 @@ static ssize_t ceph_write_iter(struct kiocb *iocb, struct iov_iter *from)
+ 	if ((iocb->ki_flags & (IOCB_DIRECT | IOCB_APPEND)) == IOCB_DIRECT)
+ 		direct_lock = true;
+ 
++	/*
++	 * The FULL flags of an invalid osdmap may be stale, so do not fail
++	 * the write on them below.  If they say full, wait for the full
++	 * map that replaces it first, so that a write to a pool that is
++	 * still full gets -ENOSPC.  If it does not come in time, go on
++	 * rather than fail the write: its OSD requests are held back
++	 * until the map is valid anyway.
++	 */
++	down_read(&osdc->lock);
++	map_valid = !osdc->osdmap_invalid;
++	map_flags = osdc->osdmap->flags;
++	pool_flags = ceph_pg_pool_flags(osdc->osdmap, ci->i_layout.pool_id);
++	up_read(&osdc->lock);
++	if (!map_valid && ((map_flags & CEPH_OSDMAP_FULL) ||
++			   (pool_flags & CEPH_POOL_FLAG_FULL))) {
++		err = ceph_osdc_wait_map_valid(osdc,
++					fsc->client->options->mount_timeout);
++		if (err && err != -ETIMEDOUT)
++			goto out_unlocked;
++	}
++
+ retry_snap:
+ 	err = direct_lock ? ceph_start_io_direct(inode) :
+ 			    ceph_start_io_write(inode);
+@@ -2509,12 +2531,14 @@ static ssize_t ceph_write_iter(struct kiocb *iocb, struct iov_iter *from)
+ 		goto out;
+ 	}
+ 
++	/* the FULL flags of an invalid map may be stale, see above */
+ 	down_read(&osdc->lock);
++	map_valid = !osdc->osdmap_invalid;
+ 	map_flags = osdc->osdmap->flags;
+ 	pool_flags = ceph_pg_pool_flags(osdc->osdmap, ci->i_layout.pool_id);
+ 	up_read(&osdc->lock);
+-	if ((map_flags & CEPH_OSDMAP_FULL) ||
+-	    (pool_flags & CEPH_POOL_FLAG_FULL)) {
++	if (map_valid && ((map_flags & CEPH_OSDMAP_FULL) ||
++			  (pool_flags & CEPH_POOL_FLAG_FULL))) {
+ 		err = -ENOSPC;
+ 		goto out;
+ 	}
 diff --git a/include/linux/ceph/osd_client.h b/include/linux/ceph/osd_client.h
-index ba4618ac38b0..ecaffed2db45 100644
+index ecaffed2db45..9b12cb73dab4 100644
 --- a/include/linux/ceph/osd_client.h
 +++ b/include/linux/ceph/osd_client.h
-@@ -222,6 +222,7 @@ struct ceph_osd_request_target {
- 	int min_size;
- 	bool sort_bitwise;
- 	bool recovery_deletes;
-+	struct ceph_peering_crush peering_crush;
+@@ -412,6 +412,7 @@ struct ceph_osd_client {
+ 	struct list_head       osd_lru;       /* idle osds */
+ 	spinlock_t             osd_lru_lock;
+ 	u32		       epoch_barrier;
++	bool		       osdmap_invalid; /* need a full map */
+ 	struct ceph_osd        homeless_osd;
+ 	atomic64_t             last_tid;      /* tid of last request */
+ 	u64                    last_linger_id;
+@@ -586,6 +587,8 @@ extern void ceph_osdc_sync(struct ceph_osd_client *osdc);
+ extern void ceph_osdc_flush_notifies(struct ceph_osd_client *osdc);
+ extern void ceph_osdc_flush_completions(struct ceph_osd_client *osdc);
+ void ceph_osdc_maybe_request_map(struct ceph_osd_client *osdc);
++int ceph_osdc_wait_map_valid(struct ceph_osd_client *osdc,
++			     unsigned long timeout);
  
- 	unsigned int flags;                /* CEPH_OSD_FLAG_* */
- 	bool used_replica;
-diff --git a/include/linux/ceph/osdmap.h b/include/linux/ceph/osdmap.h
-index 0644a410b4c0..b3bce1b03fb5 100644
---- a/include/linux/ceph/osdmap.h
-+++ b/include/linux/ceph/osdmap.h
-@@ -41,6 +41,17 @@ int ceph_spg_compare(const struct ceph_spg *lhs, const struct ceph_spg *rhs);
- 							will set FULL too */
- #define CEPH_POOL_FLAG_NEARFULL		(1ULL << 11) /* pool is nearfull */
+ int ceph_osdc_call(struct ceph_osd_client *osdc,
+ 		   struct ceph_object_id *oid,
+diff --git a/net/ceph/ceph_common.c b/net/ceph/ceph_common.c
+index 67e88f30409d..45d717d1a815 100644
+--- a/net/ceph/ceph_common.c
++++ b/net/ceph/ceph_common.c
+@@ -862,18 +862,41 @@ EXPORT_SYMBOL(ceph_open_session);
+ int ceph_wait_for_latest_osdmap(struct ceph_client *client,
+ 				unsigned long timeout)
+ {
++	struct ceph_osd_client *osdc = &client->osdc;
++	unsigned long started = jiffies;
+ 	u64 newest_epoch;
++	bool have;
+ 	int ret;
  
-+/*
-+ * The peering constraints of a stretch pool (peering_crush_* in
-+ * pg_pool_t).  A change of any of them starts a new interval.
-+ */
-+struct ceph_peering_crush {
-+	u32 bucket_count;
-+	u32 bucket_target;
-+	u32 bucket_barrier;
-+	s32 mandatory_member;
-+};
+ 	ret = ceph_monc_get_version(&client->monc, "osdmap", &newest_epoch);
+ 	if (ret)
+ 		return ret;
+ 
+-	if (client->osdc.osdmap->epoch >= newest_epoch)
++	/* an invalid map can be at the newest epoch without its contents */
++	down_read(&osdc->lock);
++	have = osdc->osdmap->epoch >= newest_epoch && !osdc->osdmap_invalid;
++	up_read(&osdc->lock);
++	if (have)
+ 		return 0;
+ 
+-	ceph_osdc_maybe_request_map(&client->osdc);
+-	return ceph_monc_wait_osdmap(&client->monc, newest_epoch, timeout);
++	ceph_osdc_maybe_request_map(osdc);
++	ret = ceph_monc_wait_osdmap(&client->monc, newest_epoch, timeout);
++	if (ret)
++		return ret;
 +
- struct ceph_pg_pool_info {
- 	struct rb_node node;
- 	s64 id;
-@@ -55,6 +66,7 @@ struct ceph_pg_pool_info {
- 	s64 read_tier;
- 	s64 write_tier; /* wins for read+write ops */
- 	u64 flags; /* CEPH_POOL_FLAG_* */
-+	struct ceph_peering_crush peering_crush;
- 	char *name;
++	/*
++	 * monc is told of a map only once it is valid, but the newest
++	 * epoch can be older than an invalid map, e.g. if the monitor
++	 * replied before the epoch that failed to apply was committed:
++	 * wait for the full map to replace it then, for what is left of
++	 * the timeout.
++	 */
++	if (timeout) {
++		unsigned long elapsed = jiffies - started;
++
++		timeout = elapsed < timeout ? timeout - elapsed : 1;
++	}
++	return ceph_osdc_wait_map_valid(osdc, timeout);
+ }
+ EXPORT_SYMBOL(ceph_wait_for_latest_osdmap);
  
- 	bool was_full;  /* for handle_one_map() */
-@@ -290,6 +302,8 @@ bool ceph_is_new_interval(const struct ceph_osds *old_acting,
- 			  bool new_sort_bitwise,
- 			  bool old_recovery_deletes,
- 			  bool new_recovery_deletes,
-+			  const struct ceph_peering_crush *old_peering_crush,
-+			  const struct ceph_peering_crush *new_peering_crush,
- 			  const struct ceph_pg *pgid);
- bool ceph_osds_changed(const struct ceph_osds *old_acting,
- 		       const struct ceph_osds *new_acting,
+diff --git a/net/ceph/debugfs.c b/net/ceph/debugfs.c
+index 20674e5d2711..79c9714cfda9 100644
+--- a/net/ceph/debugfs.c
++++ b/net/ceph/debugfs.c
+@@ -71,8 +71,9 @@ static int osdmap_show(struct seq_file *s, void *p)
+ 	if (map == NULL)
+ 		goto out_unlock;
+ 
+-	seq_printf(s, "epoch %u barrier %u flags 0x%x\n", map->epoch,
+-			osdc->epoch_barrier, map->flags);
++	seq_printf(s, "epoch %u barrier %u flags 0x%x%s\n", map->epoch,
++		   osdc->epoch_barrier, map->flags,
++		   osdc->osdmap_invalid ? " invalid" : "");
+ 
+ 	for (n = rb_first(&map->pg_pools); n; n = rb_next(n)) {
+ 		struct ceph_pg_pool_info *pi =
 diff --git a/net/ceph/osd_client.c b/net/ceph/osd_client.c
-index ad1f4e2bf0d2..276e2a78c338 100644
+index 276e2a78c338..4533c06b91b6 100644
 --- a/net/ceph/osd_client.c
 +++ b/net/ceph/osd_client.c
-@@ -453,6 +453,7 @@ static void target_copy(struct ceph_osd_request_target *dest,
- 	dest->min_size = src->min_size;
- 	dest->sort_bitwise = src->sort_bitwise;
- 	dest->recovery_deletes = src->recovery_deletes;
-+	dest->peering_crush = src->peering_crush; /* struct */
- 
- 	dest->flags = src->flags;
- 	dest->used_replica = src->used_replica;
-@@ -1678,7 +1679,17 @@ static enum calc_target_result calc_target(struct ceph_osd_client *osdc,
- 	last_pgid.seed = ceph_stable_mod(pgid.seed, t->pg_num, t->pg_num_mask);
- 
- 	ceph_pg_to_up_acting_osds(osdc->osdmap, pi, &pgid, &up, &acting);
--	if (any_change &&
-+	/*
-+	 * A replica drops a balanced or localized read that was sent
-+	 * before the current interval started (PG::can_discard_op()),
-+	 * and the interval also changes with the up set, the pool's size
-+	 * or a stretch pool's peering constraints alone, while the
-+	 * acting set stays the same.  Resend such a read on any new
-+	 * interval, not only when the acting set changes.  The primary
-+	 * does not drop requests that way, so this is only needed for
-+	 * the ones sent to a replica.
-+	 */
-+	if ((any_change || t->used_replica) &&
- 	    ceph_is_new_interval(&t->acting,
- 				 &acting,
- 				 &t->up,
-@@ -1693,6 +1704,8 @@ static enum calc_target_result calc_target(struct ceph_osd_client *osdc,
- 				 sort_bitwise,
- 				 t->recovery_deletes,
- 				 recovery_deletes,
-+				 &t->peering_crush,
-+				 &pi->peering_crush,
- 				 &last_pgid))
- 		force_resend = true;
- 
-@@ -1726,6 +1739,7 @@ static enum calc_target_result calc_target(struct ceph_osd_client *osdc,
- 		t->pg_num_mask = pi->pg_num_mask;
- 		t->sort_bitwise = sort_bitwise;
- 		t->recovery_deletes = recovery_deletes;
-+		t->peering_crush = pi->peering_crush; /* struct */
- 
- 		if ((t->flags & (CEPH_OSD_FLAG_BALANCE_READS |
- 				 CEPH_OSD_FLAG_LOCALIZE_READS)) &&
-diff --git a/net/ceph/osdmap.c b/net/ceph/osdmap.c
-index 0d418af9c5f6..9d742d3c77f6 100644
---- a/net/ceph/osdmap.c
-+++ b/net/ceph/osdmap.c
-@@ -957,6 +957,49 @@ static int decode_pool(void **p, void *end, struct ceph_pg_pool_info *pi)
- 	if (ev >= 25)
- 		ceph_decode_32_safe(p, end, pi->last_force_request_resend, bad);
- 
-+	/* the fields below are bound by the pool's own length */
-+	if (ev >= 26)
-+		/* application_metadata */
-+		ceph_decode_skip_map_of_map(p, pool_end, string, string, string,
-+					    bad);
-+
-+	if (ev >= 27)
-+		/* create_time */
-+		ceph_decode_skip_n(p, pool_end, 4 + 4, bad);
-+
-+	if (ev >= 28)
-+		/*
-+		 * pg_num_target, pgp_num_target, pg_num_pending,
-+		 * pg_num_dec_last_epoch_started,
-+		 * pg_num_dec_last_epoch_clean, last_force_op_resend,
-+		 * pg_autoscale_mode
-+		 */
-+		ceph_decode_skip_n(p, pool_end, 6 * 4 + 1, bad);
-+
-+	if (ev >= 29) {
-+		/* last_pg_merge_meta (with versions) */
-+		ceph_decode_skip_n(p, pool_end, 2, bad);
-+		ceph_decode_skip_string(p, pool_end, bad);
-+	}
-+
-+	/*
-+	 * Only a stretch pool has these: v30 is used for a stretch pool
-+	 * alone, and since v31 they are an optional tuple.
-+	 */
-+	memset(&pi->peering_crush, 0, sizeof(pi->peering_crush));
-+	pi->peering_crush.mandatory_member = CRUSH_ITEM_NONE;
-+	if (ev >= 31)
-+		ceph_decode_8_safe(p, pool_end, num, bad);
-+	else
-+		num = ev == 30;
-+	if (num) {
-+		ceph_decode_need(p, pool_end, 4 * 4, bad);
-+		pi->peering_crush.bucket_count = ceph_decode_32(p);
-+		pi->peering_crush.bucket_target = ceph_decode_32(p);
-+		pi->peering_crush.bucket_barrier = ceph_decode_32(p);
-+		pi->peering_crush.mandatory_member = ceph_decode_32(p);
-+	}
-+
- 	/* ignore the rest */
- 
- 	*p = pool_end;
-@@ -2394,6 +2437,8 @@ bool ceph_is_new_interval(const struct ceph_osds *old_acting,
- 			  bool new_sort_bitwise,
- 			  bool old_recovery_deletes,
- 			  bool new_recovery_deletes,
-+			  const struct ceph_peering_crush *old_peering_crush,
-+			  const struct ceph_peering_crush *new_peering_crush,
- 			  const struct ceph_pg *pgid)
- {
- 	return !osds_equal(old_acting, new_acting) ||
-@@ -2404,7 +2449,15 @@ bool ceph_is_new_interval(const struct ceph_osds *old_acting,
- 	       ceph_pg_is_merge_source(pgid, old_pg_num, new_pg_num) ||
- 	       ceph_pg_is_merge_target(pgid, old_pg_num, new_pg_num) ||
- 	       old_sort_bitwise != new_sort_bitwise ||
--	       old_recovery_deletes != new_recovery_deletes;
-+	       old_recovery_deletes != new_recovery_deletes ||
-+	       old_peering_crush->bucket_count !=
-+			new_peering_crush->bucket_count ||
-+	       old_peering_crush->bucket_target !=
-+			new_peering_crush->bucket_target ||
-+	       old_peering_crush->bucket_barrier !=
-+			new_peering_crush->bucket_barrier ||
-+	       old_peering_crush->mandatory_member !=
-+			new_peering_crush->mandatory_member;
+@@ -1545,7 +1545,8 @@ static bool target_should_be_paused(struct ceph_osd_client *osdc,
+ 	WARN_ON(pi->id != t->target_oloc.pool);
+ 	return ((t->flags & CEPH_OSD_FLAG_READ) && pauserd) ||
+ 	       ((t->flags & CEPH_OSD_FLAG_WRITE) && pausewr) ||
+-	       (osdc->osdmap->epoch < osdc->epoch_barrier);
++	       (osdc->osdmap->epoch < osdc->epoch_barrier) ||
++	       osdc->osdmap_invalid;
  }
  
- static int calc_pg_rank(int osd, const struct ceph_osds *acting)
+ static int pick_random_replica(const struct ceph_osds *acting)
+@@ -1640,11 +1641,8 @@ static enum calc_target_result calc_target(struct ceph_osd_client *osdc,
+ 
+ 	t->epoch = osdc->osdmap->epoch;
+ 	pi = ceph_pg_pool_by_id(osdc->osdmap, t->base_oloc.pool);
+-	if (!pi) {
+-		t->osd = CEPH_HOMELESS_OSD;
+-		ct_res = CALC_TARGET_POOL_DNE;
+-		goto out;
+-	}
++	if (!pi)
++		goto pool_dne;
+ 
+ 	force_resend = target_force_resend(osdc, t, pi);
+ 
+@@ -1658,11 +1656,8 @@ static enum calc_target_result calc_target(struct ceph_osd_client *osdc,
+ 			t->target_oloc.pool = pi->write_tier;
+ 
+ 		pi = ceph_pg_pool_by_id(osdc->osdmap, t->target_oloc.pool);
+-		if (!pi) {
+-			t->osd = CEPH_HOMELESS_OSD;
+-			ct_res = CALC_TARGET_POOL_DNE;
+-			goto out;
+-		}
++		if (!pi)
++			goto pool_dne;
+ 
+ 		/*
+ 		 * The monitor bumps the resend epoch of the pool whose
+@@ -1765,6 +1760,18 @@ static enum calc_target_result calc_target(struct ceph_osd_client *osdc,
+ 		ct_res = CALC_TARGET_NEED_RESEND;
+ 	else
+ 		ct_res = CALC_TARGET_NO_ACTION;
++	goto out;
++
++pool_dne:
++	/*
++	 * Forget the mapping as well, as for a new target.  A pool that
++	 * is missing only from an invalid map (see osdmap_invalid) comes
++	 * back with the full map, and the request must then be sent
++	 * again, also if its PG still maps to the same OSDs.
++	 */
++	t->osd = CEPH_HOMELESS_OSD;
++	ceph_osds_init(&t->acting);
++	ct_res = CALC_TARGET_POOL_DNE;
+ 
+ out:
+ 	dout("%s t %p -> %d%d%d%d ct_res %d osd%d\n", __func__, t, unpaused,
+@@ -2416,6 +2423,7 @@ static void send_request(struct ceph_osd_request *req)
+ static void maybe_request_map(struct ceph_osd_client *osdc)
+ {
+ 	bool continuous = false;
++	u32 epoch;
+ 
+ 	verify_osdc_locked(osdc);
+ 	WARN_ON(!osdc->osdmap->epoch);
+@@ -2429,8 +2437,10 @@ static void maybe_request_map(struct ceph_osd_client *osdc)
+ 		dout("%s osdc %p onetime\n", __func__, osdc);
+ 	}
+ 
+-	if (ceph_monc_want_map(&osdc->client->monc, CEPH_SUB_OSDMAP,
+-			       osdc->osdmap->epoch + 1, continuous))
++	/* epoch 0 asks for the latest full map */
++	epoch = osdc->osdmap_invalid ? 0 : osdc->osdmap->epoch + 1;
++	if (ceph_monc_want_map(&osdc->client->monc, CEPH_SUB_OSDMAP, epoch,
++			       continuous))
+ 		ceph_monc_renew_subs(&osdc->client->monc);
+ }
+ 
+@@ -2463,9 +2473,11 @@ static void __submit_request(struct ceph_osd_request *req, bool wrlocked)
+ 	if (osdc->abort_err) {
+ 		dout("req %p abort_err %d\n", req, osdc->abort_err);
+ 		err = osdc->abort_err;
+-	} else if (osdc->osdmap->epoch < osdc->epoch_barrier) {
+-		dout("req %p epoch %u barrier %u\n", req, osdc->osdmap->epoch,
+-		     osdc->epoch_barrier);
++	} else if (osdc->osdmap->epoch < osdc->epoch_barrier ||
++		   osdc->osdmap_invalid) {
++		dout("req %p epoch %u barrier %u invalid %d\n", req,
++		     osdc->osdmap->epoch, osdc->epoch_barrier,
++		     osdc->osdmap_invalid);
+ 		req->r_t.paused = true;
+ 		maybe_request_map(osdc);
+ 	} else if ((req->r_flags & CEPH_OSD_FLAG_WRITE) &&
+@@ -2658,15 +2670,18 @@ void ceph_osdc_abort_requests(struct ceph_osd_client *osdc, int err)
+ 	dout("%s osdc %p err %d\n", __func__, osdc, err);
+ 	down_write(&osdc->lock);
+ 	for_each_request(osdc, abort_fn, &err);
+-	osdc->abort_err = err;
++	WRITE_ONCE(osdc->abort_err, err);
+ 	up_write(&osdc->lock);
++
++	/* for ceph_osdc_wait_map_valid() */
++	wake_up_all(&osdc->client->auth_wq);
+ }
+ EXPORT_SYMBOL(ceph_osdc_abort_requests);
+ 
+ void ceph_osdc_clear_abort_err(struct ceph_osd_client *osdc)
+ {
+ 	down_write(&osdc->lock);
+-	osdc->abort_err = 0;
++	WRITE_ONCE(osdc->abort_err, 0);
+ 	up_write(&osdc->lock);
+ }
+ EXPORT_SYMBOL(ceph_osdc_clear_abort_err);
+@@ -2744,6 +2759,19 @@ static void check_pool_dne(struct ceph_osd_request *req)
+ 	verify_osdc_wrlocked(osdc);
+ 	WARN_ON(!map->epoch);
+ 
++	/*
++	 * An invalid map may lack the pool only because the incremental
++	 * that failed to apply did not get to it, while its epoch is
++	 * already the one the monitor reports as the latest.  Decide
++	 * once the full map has replaced it: scan_requests() gets back
++	 * here then.
++	 */
++	if (osdc->osdmap_invalid) {
++		dout("%s req %p tid %llu map invalid\n", __func__, req,
++		     req->r_tid);
++		return;
++	}
++
+ 	if (req->r_attempts) {
+ 		/*
+ 		 * We sent a request earlier, which means that
+@@ -3387,6 +3415,13 @@ static void check_linger_pool_dne(struct ceph_osd_linger_request *lreq)
+ 	verify_osdc_wrlocked(osdc);
+ 	WARN_ON(!map->epoch);
+ 
++	/* see check_pool_dne() */
++	if (osdc->osdmap_invalid) {
++		dout("%s lreq %p linger_id %llu map invalid\n", __func__,
++		     lreq, lreq->linger_id);
++		return;
++	}
++
+ 	if (lreq->register_gen) {
+ 		lreq->map_dne_bound = map->epoch;
+ 		dout("%s lreq %p linger_id %llu pool disappeared\n", __func__,
+@@ -3579,6 +3614,16 @@ static void handle_timeout(struct work_struct *work)
+ 	if (atomic_read(&osdc->num_homeless) || !list_empty(&slow_osds))
+ 		maybe_request_map(osdc);
+ 
++	/*
++	 * Ask for the full map again if the last one could not be
++	 * decoded either, once per tick rather than right away, so a
++	 * map that keeps failing does not turn into a request loop.
++	 */
++	if (osdc->osdmap_invalid) {
++		maybe_request_map(osdc);
++		ceph_monc_renew_subs(&osdc->client->monc);
++	}
++
+ 	while (!list_empty(&slow_osds)) {
+ 		struct ceph_osd *osd = list_first_entry(&slow_osds,
+ 							struct ceph_osd,
+@@ -4135,14 +4180,16 @@ static int handle_one_map(struct ceph_osd_client *osdc,
+ 				WARN_ON(pi->was_full);
+ 		}
+ 
+-		if (osdc->osdmap->epoch &&
+-		    osdc->osdmap->epoch + 1 < newmap->epoch) {
++		if ((osdc->osdmap->epoch &&
++		     osdc->osdmap->epoch + 1 < newmap->epoch) ||
++		    osdc->osdmap_invalid) {
+ 			WARN_ON(incremental);
+ 			skipped_map = true;
+ 		}
+ 
+ 		ceph_osdmap_destroy(osdc->osdmap);
+ 		osdc->osdmap = newmap;
++		WRITE_ONCE(osdc->osdmap_invalid, false);
+ 	}
+ 
+ 	was_full &= !ceph_osdmap_flag(osdc, CEPH_OSDMAP_FULL);
+@@ -4185,6 +4232,14 @@ static void kick_requests(struct ceph_osd_client *osdc,
+ 			ct_res = calc_target(osdc, &req->r_t, false);
+ 			if (ct_res == CALC_TARGET_POOL_DNE) {
+ 				erase_request(need_resend, req);
++				/*
++				 * Link it to the homeless OSD, so that it is
++				 * scanned again if check_pool_dne() does not
++				 * complete it.
++				 */
++				link_request(lookup_create_osd(osdc,
++							       req->r_t.osd,
++							       true), req);
+ 				check_pool_dne(req);
+ 			}
+ 		}
+@@ -4259,14 +4314,27 @@ void ceph_osdc_handle_map(struct ceph_osd_client *osdc, struct ceph_msg *msg)
+ 		epoch = ceph_decode_32(&p);
+ 		maplen = ceph_decode_32(&p);
+ 		ceph_decode_need(&p, end, maplen, bad);
+-		if (osdc->osdmap->epoch &&
++		if (osdc->osdmap->epoch && !osdc->osdmap_invalid &&
+ 		    osdc->osdmap->epoch + 1 == epoch) {
+ 			dout("applying incremental map %u len %d\n",
+ 			     epoch, maplen);
+ 			err = handle_one_map(osdc, p, p + maplen, true,
+ 					     &need_resend, &need_resend_linger);
+-			if (err)
++			if (err) {
++				/*
++				 * The map may have been changed in part,
++				 * and a repeat of this epoch would not be
++				 * applied: stop routing requests with it
++				 * until a full map replaces it.  This is
++				 * done for any error, also for one hit
++				 * before the map was changed.
++				 */
++				pr_err("osdc failed to apply incremental map %u, requesting a full map\n",
++				       epoch);
++				WRITE_ONCE(osdc->osdmap_invalid, true);
++				maybe_request_map(osdc);
+ 				goto bad;
++			}
+ 			handled_incremental = true;
+ 		} else {
+ 			dout("ignoring incremental map %u len %d\n",
+@@ -4289,7 +4357,9 @@ void ceph_osdc_handle_map(struct ceph_osd_client *osdc, struct ceph_msg *msg)
+ 		if (nr_maps > 1) {
+ 			dout("skipping non-latest full map %u len %d\n",
+ 			     epoch, maplen);
+-		} else if (osdc->osdmap->epoch >= epoch) {
++		} else if (osdc->osdmap->epoch > epoch ||
++			   (osdc->osdmap->epoch == epoch &&
++			    !osdc->osdmap_invalid)) {
+ 			dout("skipping full map %u len %d, "
+ 			     "older than our %u\n", epoch, maplen,
+ 			     osdc->osdmap->epoch);
+@@ -4320,9 +4390,15 @@ void ceph_osdc_handle_map(struct ceph_osd_client *osdc, struct ceph_msg *msg)
+ 
+ 	kick_requests(osdc, &need_resend, &need_resend_linger);
+ 
+-	ceph_osdc_abort_on_full(osdc);
+-	ceph_monc_got_map(&osdc->client->monc, CEPH_SUB_OSDMAP,
+-			  osdc->osdmap->epoch);
++	/*
++	 * Keep asking for the full map while the current one is invalid,
++	 * and do not take FULL flags from it either.
++	 */
++	if (!osdc->osdmap_invalid) {
++		ceph_osdc_abort_on_full(osdc);
++		ceph_monc_got_map(&osdc->client->monc, CEPH_SUB_OSDMAP,
++				  osdc->osdmap->epoch);
++	}
+ 	up_write(&osdc->lock);
+ 	wake_up_all(&osdc->client->auth_wq);
+ 	return;
+@@ -5232,6 +5308,38 @@ void ceph_osdc_flush_completions(struct ceph_osd_client *osdc)
+ }
+ EXPORT_SYMBOL(ceph_osdc_flush_completions);
+ 
++/*
++ * Wait until the map is valid (see osdmap_invalid), i.e. until the full
++ * map that replaces an invalid one is installed.  For those who decide
++ * something from the map outside of a request: its pools and flags
++ * cannot be trusted before.
++ *
++ * Returns 0 if the map is valid, the abort error if requests are being
++ * aborted (see ceph_osdc_abort_requests()), -ETIMEDOUT or -ERESTARTSYS
++ * otherwise.  The map can turn invalid again right after.
++ */
++int ceph_osdc_wait_map_valid(struct ceph_osd_client *osdc,
++			     unsigned long timeout)
++{
++	long ret;
++	int err;
++
++	might_sleep();
++	ret = wait_event_interruptible_timeout(osdc->client->auth_wq,
++					       !READ_ONCE(osdc->osdmap_invalid) ||
++					       READ_ONCE(osdc->abort_err),
++					       ceph_timeout_jiffies(timeout));
++	if (ret < 0)
++		return ret;
++
++	if (!READ_ONCE(osdc->osdmap_invalid))
++		return 0;
++
++	err = READ_ONCE(osdc->abort_err);
++	return err ?: -ETIMEDOUT;
++}
++EXPORT_SYMBOL(ceph_osdc_wait_map_valid);
++
+ void ceph_osdc_maybe_request_map(struct ceph_osd_client *osdc)
+ {
+ 	down_read(&osdc->lock);
 
 -- 
 2.53.0
