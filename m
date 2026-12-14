@@ -1,103 +1,103 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=170.10.133.124
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797257017;
-	b=NyuwP4a4qDTzblwhAHyAH7f2ZGfJt4HZk0IqjGkEoaHSD2CIYPrti7T9MGEyHrHm/MoR
-	 oMrZRvYc5YqIOt06TIFWT/lKmMHpi4FHWpyyOAsVMsF2WJyZps1EQQSyGyvnC3QnvmZvW
-	 HOUmOJOzAHpYK5NMpiZv96ehk7abT7olHdNyKraABmoF5jsE1cLVkhXxh7G1mtkCx0g8B
-	 31oO9D4HYrGgwzDOLHIy8eoVE59YD1RP/S9zqySvFkLysGOlJdZiMZsEGKUhr1H3PRLF6
-	 5675iMvSh2tuAHFD/hkBRvZbBeEL5r+bn9yWbRTz/rSw203bTcT1kerxs20bC1cKmXA==
+	t=1797257022;
+	b=rJTQwaGghF4+uZz/G8QHSsOjpiBr84dn+ivmTONk3RHn4VrMtKFJ3E71UZjIRCG0DSUr
+	 nE6I0jTKEPGsMpnLopL/xI4hg0NGQSmyEsqWJGt1wBAMy/lBGNCnIBc49v+W/DkHW0voy
+	 LqiYxBtMRYySS1SELWTStiqhhT261hnaU0lcgjQt+mkQtXZbSgLEsJ0vAi06iiI3sju6j
+	 8YsrvTwaaaJpCo8oj7u/2kyU9xNGkBBaFcrtbk1BE3CSgEiZVbbZ6gUwoS5tdb50bThuP
+	 GjkkZp44gcmCba5ihapwatr7U/N+RcOR6wWLxP4s9whajrk52hwnVzIi6Q7l1tIErLw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797257017;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797257022;
 	h=DMARC-Filter:DKIM-Signature:Received:X-MC-Unique:
 	 X-Mimecast-MFC-AGG-ID:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Gm-Message-State:X-Gm-Gg:X-Received:X-Received:Received:Date:From:
 	 To:Cc:Subject:Message-ID:References:MIME-Version:Content-Type:
 	 Content-Disposition:In-Reply-To:X-Mailer:X-Mutt-Fcc;
-	bh=Ne8ZES+MNOjqKHAlnjC0japbqSJ/MZLXlRPay98h8F0=;
-	b=W3Uf1vP8Kyf1Gz6CrEN0dFjW/cSfGMYnRKOGSsZQSt+qK3BtMvTRzdSgsojc476uIAt4
-	 qBjuBgfLHWk+3ygab7nWParPGrVCMw2xoA94HCK5UL6AArv4B4uBkbiISjTUNLMsT5ktH
-	 iIU2Xbz4iAb5MgxxN9pAPEFXOmDMjIYpdskbxd5Eu+3KhBiH1DR3RveV5Mxxm4LXLoODg
-	 MLuW4q8kkpMcAy3MGlhCLlpWlh/YXZ3hqWCkEusdec6B1Qs/mrcMQUDLqf3xs0HaoMzT+
-	 JHv18u+Xnjb2AN7lnb79MPzz9h//rh5rg2hjMnGNZS06Tg9x2AJcv6YNuknFxQT/hrQ==
+	bh=bl02VcFNKUqZKbL/a48JufB9BPh7X8MKnoj+8oAOJGY=;
+	b=kALiWCghyPnqZ+z7xM/lyEXwpWQzxd6jjYcXhSzM6wVXAtWDF4N7eyJ9bUaGLL1mBfQe
+	 LVzvgGyTE7pUTB76BoCs3gVH63p3R4fIbXJMEaLlwdG1fa+7WcFd6jPRUKRmfqw8EzzWl
+	 Yxydk6qF+NIf3srPaNJAYy4fjDenOM5z8r8NCBImoIH3bTxo63lKRfnwtHlKYSXlVxjDs
+	 0DgaHE1yXmS3lpPRvKhsBTX0LC+BsZXegxWXDf8tKojJdFPEZCDzMSIrcbNyuLLuOaz29
+	 jCM33gwl0HOwXz1ZqSP+tPbTkp7N/g8FcHN3twKZdyGjEd01ltoyZY517NUS6Aq0cLQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=redhat.com;
 	spf=pass smtp.mailfrom=redhat.com;
-	dkim=pass header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=fDTMB219;
-	dkim=pass header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=google header.b=A3G6olLu;
+	dkim=pass header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=D0al541O;
+	dkim=pass header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=google header.b=eakKwgD9;
 	arc=none smtp.remote-ip=170.10.133.124
 Received: from us-smtp-delivery-124.mimecast.com (us-smtp-delivery-124.mimecast.com [170.10.133.124])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7337E606A31D
-	for <linux-kernel@vger.kernel.org>; Mon, 14 Dec 2026 14:03:37 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7337E606A31D
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F1B23606A329
+	for <linux-kernel@vger.kernel.org>; Mon, 14 Dec 2026 14:03:41 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org F1B23606A329
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=redhat.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=redhat.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=fDTMB219;
-	dkim=pass (2048-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=google header.b=A3G6olLu
+	dkim=pass (1024-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=D0al541O;
+	dkim=pass (2048-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=google header.b=eakKwgD9
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=redhat.com;
-	s=mimecast20190719; t=1797257016;
+	s=mimecast20190719; t=1797257020;
 	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
 	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
 	 in-reply-to:in-reply-to:references:references;
-	bh=Ne8ZES+MNOjqKHAlnjC0japbqSJ/MZLXlRPay98h8F0=;
-	b=fDTMB219MFOfAV+QzlAJdWFbYACRSAlNlpPMgm97zgzbqYUUt8lq8K6Mlfd2Lu/H2xExSV
-	YNH8KycZbyuAA9NTcNc6H3B/TcPsSa9BjlD8C8T7wxx8ZiuPg9WL9dwTvZJK5oSmwpSoGG
-	gI6iFkJnt4twkk+bGOdmyoAR8MbJ9LI=
-Received: from mail-wm1-f69.google.com (mail-wm1-f69.google.com
- [209.85.128.69]) by relay.mimecast.com with ESMTP with STARTTLS
+	bh=bl02VcFNKUqZKbL/a48JufB9BPh7X8MKnoj+8oAOJGY=;
+	b=D0al541OinODI64HuIBn28J25nSZ1z9Mp3nVCvg8qugTpN5+OSfkv9BFZ7yC6cQuwu9all
+	HonwR5E90wC0ekHGxxfwuB7Kibn47r7ThHN3yzuf1iPlGFGEwBQgWMWTqKJpUUw/zcdt+Q
+	KFsXfkpsqDHMBz+DO8hVwjNYSoFuAIM=
+Received: from mail-wm1-f72.google.com (mail-wm1-f72.google.com
+ [209.85.128.72]) by relay.mimecast.com with ESMTP with STARTTLS
  (version=TLSv1.3, cipher=TLS_AES_256_GCM_SHA384) id
- us-mta-556-YEYr_t-mN5G6v4vBoq5H7g-1; Mon, 14 Dec 2026 14:03:34 +0000
-X-MC-Unique: YEYr_t-mN5G6v4vBoq5H7g-1
-X-Mimecast-MFC-AGG-ID: YEYr_t-mN5G6v4vBoq5H7g_1797257013
-Received: by mail-wm1-f69.google.com with SMTP id 5b1f17b1804b1-4bbc325f62cso19172325e9.2
-        for <linux-kernel@vger.kernel.org>; Mon, 14 Dec 2026 06:03:34 -0800 (PST)
+ us-mta-586-e9CknzOEPl26KbrF1GKLYQ-1; Mon, 14 Dec 2026 14:03:38 +0000
+X-MC-Unique: e9CknzOEPl26KbrF1GKLYQ-1
+X-Mimecast-MFC-AGG-ID: e9CknzOEPl26KbrF1GKLYQ_1797257017
+Received: by mail-wm1-f72.google.com with SMTP id 5b1f17b1804b1-4bc2ca01c9dso20988385e9.2
+        for <linux-kernel@vger.kernel.org>; Mon, 14 Dec 2026 06:03:38 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=redhat.com; s=google; t=1797257012; x=1797861812; darn=vger.kernel.org;
+        d=redhat.com; s=google; t=1797257017; x=1797861817; darn=vger.kernel.org;
         h=in-reply-to:content-disposition:content-type:mime-version
          :references:message-id:subject:cc:to:from:date:from:to:cc:subject
          :date:message-id:reply-to:content-type;
-        bh=Ne8ZES+MNOjqKHAlnjC0japbqSJ/MZLXlRPay98h8F0=;
-        b=A3G6olLuq8kIUk3LBYdV1nAznOVn+4lp5EAv3yeL0DdJS7K6xMj6DhuPHLwCJzRm8X
-         7n3Ycq24RRUUa/7Qn8wh9hUTyZSVBWR/pEa1KZH9K6jO9fqxOB6eAQxkS2ItMVkrgWb7
-         5Wuaa+aSBVO6K+RoDnOoI+1aF29GSW4G4TcpooVmsiusd2+zlCFfVwb3n/rdcPqXbSZp
-         FI2DvZjvK7gypucd+dJGDso7T/yKlJ/0g1kb5vgx4gEZKRU4Sleopx1003yMFAWQ5u0a
-         4rmUF3sxZN+6Zqm97KWj3aXdRVVKbDoveQXwZ+X4ySSbWnFspnMHF26HUD6/WT0VqGF/
-         wf5A==
+        bh=bl02VcFNKUqZKbL/a48JufB9BPh7X8MKnoj+8oAOJGY=;
+        b=eakKwgD9E4JPrMLWxEFwk9tzIq7cGibkUhXai6uU2ZxEvZV32YLnXFDqMqNJPCJFG+
+         1SBCUE6nnfdy9rr7iazEe30Wbg1oRPuQKUWeYc42xw+xz2UiQcZnN4/NpjoWiXd2KS0I
+         dU3HpItef7pH3gg/I5JcUcmL1WWShYyX8DaevT4Qng/C05tCuUZZNijYH7aYRHHFkEFe
+         zcDjSdZbL1w+truCuIdhoBjIJZejTOWZCNP/zZ0oMmBrlsTgbCxOckMZRjWjav2JBPaL
+         fUcx8oEV+e1g0yGnXEF3TSOo+D6TzAcLGrPEs0WaXBvooA931amz1Srr5yuffGayeSRy
+         ETSg==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797257012; x=1797861812;
+        d=1e100.net; s=20260707; t=1797257017; x=1797861817;
         h=in-reply-to:content-disposition:content-type:mime-version
          :references:message-id:subject:cc:to:from:date:x-gm-gg
          :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=Ne8ZES+MNOjqKHAlnjC0japbqSJ/MZLXlRPay98h8F0=;
-        b=DRplQYd4B3RuUIgR5DtuukJc2VRjBHkMyexFf9eXfRglrLikrQa0KpMrecrcxB62M/
-         IGZYslNyDDY6mxosytsx3M8P4WQ+1vPqI+rsMwfV02aZcyiTD0PzP1qtwnzw0vzK44tY
-         zWwSBWFVpAUWyeK00HBsiW1susayJygzDJVOSjlq7VSUxITcSw48ZFiaVqprFFGkp63+
-         mXD61RMRdp39amNuCAZBFGJl5OwoullgP/gnfgV08L+Zo6DE83xuTVmDsXwvC65KYszp
-         su7V4C4HUP7zW6hLHxIHXj2zllIZzjI6izoljE90mZSe1ODcmAr+NNYdsT1e2zL5DNTa
-         oDxg==
-X-Gm-Message-State: APuU4Z8+09J1Avbu/XLjsahgc0xABEx2V9vBhBTaAU41BYSiGdCJRYi4
-	TCaayrp3e6qD/eFauvBv5+jl9I1QMtWTvomh+Dw3F4p7v5/GVZ4Py/QJlo39WxQ4jBLg9I5AtH8
-	d6FW4SRQrVQmXs24uNhEyGapAiKSit8VUxGS0qFWsLN/Kh5NawKx7zzikJ6D3vGsy4nbSI/aCHp
-	snx/Kc2PgXGMJ3yQ6hZH5LiI0mWq4QEPG0hMT1mp4RlN0=
-X-Gm-Gg: AZFdTZdlrqyKCOl8wGfekzxAejH03jQnqv57iEyluqxot3fidNSSAvK/WxheaN+g2N4
-	H9V6oYPprpwuD/frYTUPdMbYpgHq/7ld3TzFH1bMCXnMFsKRaa+lyD/JUPIOT38cBKpRN9qZliP
-	iGQmIUi0R60ugtUUNXzIX0zlmZAiaSlp4iqEhvASbS+ooJA4Wwqe9nuIMY/xdWbr7Wx8rMD5p5e
-	W9gN+VxFC0+mqDx/QlLDEu+J5wbkcrCSIM5B/JQ8d+h40aqBtlC6k4FI80wSrmNWjT7pf4TC2Pf
-	mXy0gntr1P1qTowKHhL+jtCAP6Mvb+Va73A7MzgeYcyf3EApcilRpEAvLziW+u6JOHXh2sG0ZFg
-	n1Yd6bo+o+Bx5MM1yBUGEGcseDgEdsz/fLsJyQS0mTw==
-X-Received: by 2002:a05:600c:3e0f:b0:4bc:1564:93f6 with SMTP id 5b1f17b1804b1-4bc34d69851mr123822125e9.35.1797257011706;
-        Mon, 14 Dec 2026 06:03:31 -0800 (PST)
-X-Received: by 2002:a05:600c:3e0f:b0:4bc:1564:93f6 with SMTP id 5b1f17b1804b1-4bc34d69851mr123820895e9.35.1797257010687;
-        Mon, 14 Dec 2026 06:03:30 -0800 (PST)
+        bh=bl02VcFNKUqZKbL/a48JufB9BPh7X8MKnoj+8oAOJGY=;
+        b=wVvXeMK95SZkJSaFbfh6pF8848jBZpEgejiOJsl/ChsrlLmS5Z5AAE2VKGPZk+G68C
+         TxKz4CQsEZ9rPrxtCXQuxcJBO0vAOT4HxxNTWWMMY2s2J5grJqdiZlWB1I7tXuKF5IOh
+         GCO9tlqTDa2tRN1pW2vjQgwlss1QDZtleypEhnCR7HrFrVLQHeMxAtBsVd45u/l5xtz4
+         gkuCS8BknGbeeIqNNy1yg9xeNCUbPyi6HMXuOOJ0a1M35cif48GMCiZnTwWIKNEUYGlC
+         4V5f81UDKEGcv4AI5bxuXWlOOx2yli0VJ+QczvqBYLjEobRBzk7HgAvNy6VHXZ5gGSEt
+         6rlw==
+X-Gm-Message-State: APuU4Z/CW0jPNlbvzkoq+FgJkFhC4ZE4Mm7x6QtgmcLYdrgyIgcsY3mJ
+	QUXnZCRP1tpYSw+wXGQd2Obicp5X3fwI5p1ZqFO2TFT2BQGge+oYmOdXNrHjpuY19+gKxX6ulxG
+	TZ9X01QMcOVdc49otzAc/gZJrxztHe00Z+kDraQ6F96jciq6IkCZO1QjmVDbvneK9OFmWaJCgGt
+	wsCefOJmc+Zg+EwYHsWKX737QSlFmtjs3XdHpnyspKxes=
+X-Gm-Gg: AZFdTZcE1Tdfi852TcT5mFy819wzhNTlagv3aaOtAhvCOR7RzPTmg7Wni1S+pNY3QO/
+	+0XA5TDHhxKFOtBGvTE88sY92p96Snh5SzvcyXRrtc9N9A6yV2sn08wp21zJhFaz5QMOSL1rDnw
+	/3LtpA6LFgK2X3bedsoYIbGb4bxn4pT7nVlvYXGQk6mXrU7HbpkOuIkxGj9AFKuWaJDjbdV0K6R
+	Dk2ZbQ2huapuUclEaWjArYJ62rwnFUrhHuKoa/IyJZ//eKTUr7D2guLicuL26jMWXbnHSIK4/M7
+	LO0k5QlB0hWIc8qafUnu+OIDwQycLEdlVsLO/SokxXxQ8FxuUI9RJISrNVBOroWeDF9wR+UiJku
+	GjvIS6cYSkDzTXHQuhWeGgCvosquDwWCsZwaIvAC6gw==
+X-Received: by 2002:a05:600c:620c:b0:4a3:59c9:a754 with SMTP id 5b1f17b1804b1-4bc368bd1b1mr96252645e9.22.1797257017170;
+        Mon, 14 Dec 2026 06:03:37 -0800 (PST)
+X-Received: by 2002:a05:600c:620c:b0:4a3:59c9:a754 with SMTP id 5b1f17b1804b1-4bc368bd1b1mr96251955e9.22.1797257016595;
+        Mon, 14 Dec 2026 06:03:36 -0800 (PST)
 Received: from redhat.com ([2a0d:6fc0:150f:6100:c23f:506:dd23:b586])
-        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bd8977c8d4sm1274695e9.4.2026.12.14.06.03.24
+        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bc28aebf83sm253099305e9.4.2026.12.14.06.03.31
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Mon, 14 Dec 2026 06:03:27 -0800 (PST)
-Date: Mon, 14 Dec 2026 09:03:24 -0500
+        Mon, 14 Dec 2026 06:03:33 -0800 (PST)
+Date: Mon, 14 Dec 2026 09:03:30 -0500
 From: "Michael S. Tsirkin" <mst@redhat.com>
 To: linux-kernel@vger.kernel.org
 Cc: Andrew Morton <akpm@linux-foundation.org>,
@@ -117,11 +117,10 @@ Cc: Andrew Morton <akpm@linux-foundation.org>,
 	Matthew Wilcox <willy@infradead.org>,
 	Miaohe Lin <linmiaohe@huawei.com>, Zi Yan <ziy@nvidia.com>,
 	linux-mm@kvack.org, virtualization@lists.linux.dev,
-	Jason Wang <jasowangio@gmail.com>,
-	Eugenio =?utf-8?B?UMOpcmV6?= <eperezma@redhat.com>,
-	Xuan Zhuo <xuanzhuo@linux.alibaba.com>
-Subject: [PATCH v12 10/11] virtio_balloon: add DEVICE_INIT_REPORTED feature
-Message-ID: <c5be31e888c7ddf1269e08f78d742bac969cdfd2.1797256779.git.mst@redhat.com>
+	Brendan Jackman <brendan.jackman@linux.dev>,
+	Johannes Weiner <hannes@cmpxchg.org>
+Subject: [PATCH v12 11/11] mm: page_reporting: add flush parameter
+Message-ID: <0c63d47c27e29b21b3511d7c516437a2fda517ab.1797256779.git.mst@redhat.com>
 References: <3865fc6f563e6cab30e216b472be00003630fe9a.1797256779.git.mst@redhat.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
@@ -138,126 +137,60 @@ In-Reply-To: <3865fc6f563e6cab30e216b472be00003630fe9a.1797256779.git.mst@redhat
 X-Mailer: git-send-email 2.51.2.2891.g4157995a80.dirty
 X-Mutt-Fcc: =sent
 
-Add VIRTIO_BALLOON_F_DEVICE_INIT_REPORTED (bit 6) to indicate that the
-host initializes reported pages to zero before returning them to the
-guest. Advertise that guarantee to page reporting and verify that every
-completed buffer was consumed in full.
+Add a write-only module parameter named "flush" that triggers immediate
+page reporting. Accept only the numeric value 1, request reporting and
+flush the delayed work once. Userspace can repeat the write to request
+more immediate reporting passes.
 
-DEVICE_INIT_REPORTED depends on REPORTING. It can replace PAGE_POISON for
-preserving initialized contents when init_on_free is enabled, since the
-poison value is then zero. Nonzero page poisoning still requires
-PAGE_POISON. Do not negotiate DEVICE_INIT_REPORTED for encrypted guests,
-and clear it whenever REPORTING is unavailable.
+  echo 1 > /sys/module/page_reporting/parameters/flush
 
 Signed-off-by: Michael S. Tsirkin <mst@redhat.com>
 Assisted-by: LLM
 ---
- drivers/virtio/virtio_balloon.c     | 27 ++++++++++++++++++++++-----
- include/uapi/linux/virtio_balloon.h |  1 +
- 2 files changed, 23 insertions(+), 5 deletions(-)
+ mm/page_reporting.c | 30 ++++++++++++++++++++++++++++++
+ 1 file changed, 30 insertions(+)
 
-diff --git a/drivers/virtio/virtio_balloon.c b/drivers/virtio/virtio_balloon.c
-index eb84ed9d93cb5..142f11394b6fc 100644
---- a/drivers/virtio/virtio_balloon.c
-+++ b/drivers/virtio/virtio_balloon.c
-@@ -19,6 +19,7 @@
- #include <linux/wait.h>
- #include <linux/mm.h>
- #include <linux/page_reporting.h>
-+#include <linux/cc_platform.h>
+diff --git a/mm/page_reporting.c b/mm/page_reporting.c
+index 841dcd64777d1..31331df565c44 100644
+--- a/mm/page_reporting.c
++++ b/mm/page_reporting.c
+@@ -360,6 +360,36 @@ static void page_reporting_process(struct work_struct *work)
+ static DEFINE_MUTEX(page_reporting_mutex);
+ DEFINE_STATIC_KEY_FALSE(page_reporting_enabled);
  
- /*
-  * Balloon device works in 4K page units.  So each page is pointed to by
-@@ -205,7 +206,8 @@ static int virtballoon_free_page_report(struct page_reporting_dev_info *pr_dev_i
- 	struct virtio_balloon *vb =
- 		container_of(pr_dev_info, struct virtio_balloon, pr_dev_info);
- 	struct virtqueue *vq = vb->reporting_vq;
--	unsigned int i, err = 0;
-+	struct scatterlist *completed;
-+	unsigned int i, len, err = 0;
- 
- 	/* We should always be able to add these buffers to an empty queue. */
- 	for (i = 0; i < nents; i++) {
-@@ -228,8 +230,6 @@ static int virtballoon_free_page_report(struct page_reporting_dev_info *pr_dev_i
- 	}
- 
- 	if (nents) {
--		unsigned int unused;
--
- 		virtqueue_kick(vq);
- 
- 		/* When host has read buffer, this completes via balloon_ack. */
-@@ -237,8 +237,12 @@ static int virtballoon_free_page_report(struct page_reporting_dev_info *pr_dev_i
- 		wait_event(vb->acked, ({
- 			for (;;) {
- 				virtqueue_disable_cb(vq);
--				while (virtqueue_get_buf(vq, &unused))
-+				while ((completed = virtqueue_get_buf(vq, &len))) {
- 					i++;
-+					if (pr_dev_info->host_zeroes_pages &&
-+					    len != completed->length)
-+						err = -EIO;
-+				}
- 
- 				/* Stop waiting if device used all that we added. */
- 				if (i >= nents)
-@@ -1088,6 +1092,9 @@ static int virtballoon_probe(struct virtio_device *vdev)
- #if defined(CONFIG_ARM64) && defined(CONFIG_ARM64_64K_PAGES)
- 		vb->pr_dev_info.order = 5;
- #endif
-+		if (virtio_has_feature(vb->vdev,
-+				      VIRTIO_BALLOON_F_DEVICE_INIT_REPORTED))
-+			vb->pr_dev_info.host_zeroes_pages = true;
- 
- 		vb->pr_dev_info.capacity = capacity;
- 		err = page_reporting_register(&vb->pr_dev_info);
-@@ -1221,6 +1228,11 @@ static int virtballoon_restore(struct virtio_device *vdev)
- 
- static int virtballoon_validate(struct virtio_device *vdev)
++static int page_reporting_flush_set(const char *val,
++				    const struct kernel_param *kp)
++{
++	struct page_reporting_dev_info *prdev;
++	unsigned int value;
++	int err;
++
++	err = kstrtouint(val, 0, &value);
++	if (err)
++		return err;
++	if (value != 1)
++		return -EINVAL;
++
++	mutex_lock(&page_reporting_mutex);
++	prdev = rcu_dereference_protected(pr_dev_info,
++				lockdep_is_held(&page_reporting_mutex));
++	if (prdev) {
++		__page_reporting_request(prdev);
++		flush_delayed_work(&prdev->work);
++	}
++	mutex_unlock(&page_reporting_mutex);
++	return 0;
++}
++
++static const struct kernel_param_ops flush_ops = {
++	.set = page_reporting_flush_set,
++};
++module_param_cb(flush, &flush_ops, NULL, 0200);
++MODULE_PARM_DESC(flush, "Write 1 to trigger immediate page reporting");
++
+ int page_reporting_register(struct page_reporting_dev_info *prdev)
  {
-+	if (cc_platform_has(CC_ATTR_GUEST_MEM_ENCRYPT) ||
-+	    (page_poisoning_enabled_static() && !want_init_on_free()))
-+		__virtio_clear_bit(vdev,
-+				   VIRTIO_BALLOON_F_DEVICE_INIT_REPORTED);
-+
- 	/*
- 	 * Inform the hypervisor that our pages are poisoned or
- 	 * initialized. If we cannot do that then we should disable
-@@ -1229,9 +1241,13 @@ static int virtballoon_validate(struct virtio_device *vdev)
- 	 */
- 	if (!want_init_on_free() && !page_poisoning_enabled_static())
- 		__virtio_clear_bit(vdev, VIRTIO_BALLOON_F_PAGE_POISON);
--	else if (!virtio_has_feature(vdev, VIRTIO_BALLOON_F_PAGE_POISON))
-+	else if (!virtio_has_feature(vdev, VIRTIO_BALLOON_F_PAGE_POISON) &&
-+		 !virtio_has_feature(vdev, VIRTIO_BALLOON_F_DEVICE_INIT_REPORTED))
- 		__virtio_clear_bit(vdev, VIRTIO_BALLOON_F_REPORTING);
- 
-+	if (!virtio_has_feature(vdev, VIRTIO_BALLOON_F_REPORTING))
-+		__virtio_clear_bit(vdev, VIRTIO_BALLOON_F_DEVICE_INIT_REPORTED);
-+
- 	/*
- 	 * Disable indirect descriptors to avoid memory allocation in
- 	 * virtqueue_add during page reporting.
-@@ -1248,6 +1264,7 @@ static unsigned int features[] = {
- 	VIRTIO_BALLOON_F_FREE_PAGE_HINT,
- 	VIRTIO_BALLOON_F_PAGE_POISON,
- 	VIRTIO_BALLOON_F_REPORTING,
-+	VIRTIO_BALLOON_F_DEVICE_INIT_REPORTED,
- };
- 
- static struct virtio_driver virtio_balloon_driver = {
-diff --git a/include/uapi/linux/virtio_balloon.h b/include/uapi/linux/virtio_balloon.h
-index ee35a372805d4..17de46c629c2e 100644
---- a/include/uapi/linux/virtio_balloon.h
-+++ b/include/uapi/linux/virtio_balloon.h
-@@ -37,6 +37,7 @@
- #define VIRTIO_BALLOON_F_FREE_PAGE_HINT	3 /* VQ to report free pages */
- #define VIRTIO_BALLOON_F_PAGE_POISON	4 /* Guest is using page poisoning */
- #define VIRTIO_BALLOON_F_REPORTING	5 /* Page reporting virtqueue */
-+#define VIRTIO_BALLOON_F_DEVICE_INIT_REPORTED	6 /* Host zeroes reported pages */
- 
- /* Size of a PFN in the balloon interface. */
- #define VIRTIO_BALLOON_PFN_SHIFT 12
+ 	int err = 0;
 -- 
 MST
 
