@@ -1,54 +1,54 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
 	t=1797239271;
-	b=KGEu+0b/5KDIO2sRFXeqAUvZK5sFaY9RasnwkDkrrRRXu7ZaWZSMzfY+iW/UiJe5hZR6
-	 /W1ucSgBC3KPbTq3GdTof6m5LNAoqh/QMvaFBih4s+Zq0UHk576jAS+9dKr6UNEih7RZo
-	 sn1s7Z31WI49zDB+duQxs1FVgiLELlGkxwsHiIzQozzxtXk0w5Xwa+59DBFP8qV8S7dfN
-	 zXL/h5anRMOQd0FR+Ca+P04Cgkcu+K53aUk27h6MZq6y+QBQk/jcgHz8aELXdk/aC0Feo
-	 WpqeFYAkQWz+gaOE6NLWmXEm3cMoFMmWNtMFze+GBUgT+8cBw4P7qLvW53Ff+ol9q0Q==
+	b=WPCmMSsOBwrjM3n0FS7do5+zzafIrKKnj9X19RmHxrosaezaUjOAefwFbnumuZX0/IXR
+	 hL7nQb34G7t6hGl/QIn0sGKmpSIf+jaXjRi9Q4LcYgXc80L+xUzLf/Q1G0Gz+eEgNgJWr
+	 58UIx10Lh4nlp8cGwg4ZhgPBMqCs57ouvoSeQroqt6pHTaAoQ0UPAlTqa75ONC0F5nord
+	 9qe+c+5DyJ89HuVqZ4u9uDk0Ddf08cE+Yw0PjYXSu5dR/mYlA3jpzYFjgrCvARXBfraCc
+	 B+X7+uewLIeBdNWLFk6jrB5jiyMTNuv4LQ5i7sNBjhoQOfa+VpXJNjFwL7B8EYLY8QA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
 	a=rsa-sha256; c=relaxed/relaxed; t=1797239271;
 	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
 	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=77YW2hhuQ5AvdIprT6cqIX981BgtT9MVOqa+9OSNVBw=;
-	b=zje5ZSoBreNrTJlMPMP36/EEjVIT7yjYT9FOuLRMVGd15uKjdMonyH//MC/sQepJNsIt
-	 W56xoeZoMnZwaQKqu8v9Ymv1DW57GIraSMwJMX0y181o1hsesNlZvjmzedh17BwdXn1IV
-	 n116btaFuu/Z3F8ZtTfepDMeKEjFDBmTum6zOmXlDbEGBJwP1dABUmkxLyPKeaSpvg5XL
-	 +PmZYEm1h6lXDwIjRG/PAhGxow3UBMOl4Rx8BlVgjqEiQk5pgpEOJq8HB/cHVxb+yJoIh
-	 LF/Xreha0B4/OcAMqZtHnSk8LfyneL/ETqKkCxeVhN8jlFt4IiZyrc+vX22Fk8NpP2A==
+	bh=RXVFsMRzvMLcWsxFKlxUzFhCf36cj3MzBCpdJAaDWLc=;
+	b=w8JZJc94iv5aCcdTzU7MCseXlL0/hCUZHTe5+KKbOMydr6AZy/HOashMFJxu8P394tEE
+	 AQMuDIZk11T+CRtZ3k5cw7QDH7hqYwKB0Jwz27wRah7+AJwOyRciMcHhltrBzJXuYxNG8
+	 PAiwhq0aWAfpjImMQ/0F68f6H4vDkSEb21w/LmTuueEEdOe2kysvZ2o7RQDoA0jiHdtcC
+	 c71zRE0RzjYAMrq5pZbuljXXpj2C/9n4sUHOiac3PxWWFuRkd3US5Mz+isMVf+nWWc+rr
+	 YICY33eFpBXCiKZrJoBzYpkJFaDmAa8oWFFP6/v+yOJhf38D+2qcDYx5EDG0jzVibpg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=kX92JTIa;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="WrfN/8Cg";
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5E6B4606A329;
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5E6FE606A32D;
 	Mon, 14 Dec 2026 09:07:51 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=kX92JTIa
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 688541F01566;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=WrfN/8Cg
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 3E9BF1F01563;
 	Mon, 14 Dec 2026 09:07:50 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797239271;
-	bh=77YW2hhuQ5AvdIprT6cqIX981BgtT9MVOqa+9OSNVBw=;
+	s=k20260515; t=1797239270;
+	bh=RXVFsMRzvMLcWsxFKlxUzFhCf36cj3MzBCpdJAaDWLc=;
 	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=kX92JTIapskMF9fgIKHeMgPpWLEy83VyNBwZUyDVAPx06kxvg2vXwUAkDZGKSOYl1
-	 uHEoPa+JoCI/Q7iz48QWaLq3NMVBZFZaSXON5OzI1fgemZ9c/QViLCOVUKcQ//+ps0
-	 h7jLc6kpBRi+x9DytADY1dW0Rl80noYddVIUcuqasi22drj1k6v7k1Q0F2aXgWf4/5
-	 CCudDoZxDiIUmVdL0vyIyb5DnREPKvr8/P2Dxs9D7BUw3YAephESkbgwtsQi0BB0JA
-	 F1mjcZvJDjRf7ihNIYTJDXe10Zv0mf/hBLl506UYdIyZ0X6FBT9A2ulNmkcFO41ayQ
-	 xp2l6RluPRSxw==
+	b=WrfN/8CgYppMnEo+RfUatVFU2ZzGBTgY/n9FbjzLnqpx7Xm8xurKdcOrt6NqLrBSA
+	 9LNd6I9b8/+wtHEeL3DqQHOVVZ6VohO1qSi9xQlyfFqqXZh1u7IZc0pWdjMBlEGKgZ
+	 nhD8LzP1C2GUVZS0Fo0qZy95vdtC5etPwGfYFvZfZm6sqXrP04a9+E6CHV0NvXR0u6
+	 KAvUrB4lZ+IG0l14E4i04dyOygawmvjQ4tAGXPyjK4/QhqoIaLILCLUQIx/dKcnee4
+	 2C+xKo7f/fNi7W1NQcFLuvXlLZ+9M6d3+mCksBGQUU6qBI3XMTa7o0o2JruXtzz8Hk
+	 grzcR7hCO342Q==
 Date: Mon, 14 Dec 2026 10:07:48 +0100
 From: Krzysztof Kozlowski <krzk@kernel.org>
 To: Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>
-Cc: Patrice Chotard <patrice.chotard@foss.st.com>, 
-	Linus Walleij <linusw@kernel.org>, linux-arm-kernel@lists.infradead.org, 
-	linux-kernel@vger.kernel.org, linux-gpio@vger.kernel.org, stable@vger.kernel.org
-Subject: Re: [PATCH] pinctrl: st: install the irq mux handler after the GPIO
- banks
-Message-ID: <20261214-fictional-inquisitive-chowchow-fa6876@quoll>
-References: <20261214082919.2497310-1-yuanfuxie@stu.pku.edu.cn>
+Cc: imx@lists.linux.dev, Frank Li <Frank.Li@nxp.com>, 
+	Miquel Raynal <miquel.raynal@bootlin.com>, linux-kernel@vger.kernel.org, stable@vger.kernel.org, 
+	Alexandre Belloni <alexandre.belloni@bootlin.com>, linux-i3c@lists.infradead.org
+Subject: Re: [PATCH] i3c: master: svc: initialize locks before requesting the
+ IRQ
+Message-ID: <20261214-psychedelic-serious-vicugna-586738@quoll>
+References: <20261214082936.2497467-1-yuanfuxie@stu.pku.edu.cn>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -60,33 +60,31 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset=utf-8
 Content-Disposition: inline
-In-Reply-To: <20261214082919.2497310-1-yuanfuxie@stu.pku.edu.cn>
+In-Reply-To: <20261214082936.2497467-1-yuanfuxie@stu.pku.edu.cn>
 
 
-On Mon, 14 Dec 2026 16:29:19 +0800, Yuanfu Xie wrote:
-> st_pctl_probe_dt() installs st_gpio_irqmux_handler() for the shared
-> GPIO interrupt before the loop that maps each bank and initializes its
-> lock, and irq_set_chained_handler_and_data() activates the parent
-> interrupt before returning.  A bank interrupt left pending by the
-> firmware then runs __gpio_irq_handler() with a NULL bank base and a
-> zeroed lock, and the fault in hard IRQ context panics the kernel.
+On Mon, 14 Dec 2026 16:29:36 +0800, Yuanfu Xie wrote:
+> svc_i3c_master_probe() requests the controller interrupt before it
+> initializes master->xferqueue.lock and the IBI slot bookkeeping.  A
+> leftover SLVSTART interrupt from the bootloader, or an IBI from a slave,
+> delivered in that window reaches svc_i3c_master_ibi_isr(), which locks
+> the zeroed xferqueue spinlock (the IBI bookkeeping is initialized later
+> as well).
 > 
-> Install the handler after all GPIO banks have been registered.
+> Initialize the queue, locks and IBI slots before devm_request_irq().
 > 
-> Fixes: 727b0f71a56d ("pinctrl: st: Add Interrupt support")
+> Fixes: dd3c52846d59 ("i3c: master: svc: Add Silvaco I3C master driver")
 > Cc: stable@vger.kernel.org
 > Signed-off-by: Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>
 > ---
+> Compile-tested on v7.3 (c03c1a14507d) with the default and W=1
+> configurations: no new warnings.  The patch applies cleanly to
+> v7.4-rc6 (292ac9b693fa).  Not runtime-tested: reaching the interrupt
+> window needs a Silvaco I3C controller described in a device tree, which
+> this x86 test environment does not have.
 > 
-> Compile-tested (default and W=1) with the patch on v7.3
-> (c03c1a14507d); the patched object builds without new warnings.  The
-> patch applies to v7.4-rc6 (292ac9b693fa) and to the master snapshot
-> b3b75d4f18c4.  No runtime test was possible: the driver is built-in
-> only and needs an STiH407 device tree, which the x86 test kernels do
-> not have.  checkpatch --strict is clean.
-> 
->  drivers/pinctrl/pinctrl-st.c | 7 ++++---
->  1 file changed, 4 insertions(+), 3 deletions(-)
+>  drivers/i3c/master/svc-i3c-master.c | 10 +++++-----
+>  1 file changed, 5 insertions(+), 5 deletions(-)
 > 
 
 You sent multiple independent patches, to multiple independent
