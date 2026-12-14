@@ -1,50 +1,87 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797276204;
-	b=xQSRFWIWGbebitBV87PusCe7gPr+vfMesgJto9pi1haVxfpCPMYhViEh1+VVLUb/Mhc5
-	 HcnREmOCdCQi6U6WWWbzj9WYby4FpXY7Eywz6QP5y/cBhznzMvaTyZ0anPvOGMJ1QRw3E
-	 Q4qVWpqV9ENxJSJHCbVmfKz5YkjUG2kWcICghD+K8niVtAfbMDyrZ69alBQ0d7FD31lDh
-	 8L/SJSUzcMFsa/k8UczoBF/mG6GTHVVmXvindxUPkePFO6xlro4CQ4OcOibPkeOA33uTA
-	 JiPwTB6lTQsnEOiBXlNTDAAvs3JUbFJYA6m2Pb6EO6kJ3rbl3uIvcASkCDzHu6x2gSg==
+	t=1797276242;
+	b=GOzAlQkdgbMUjL1wBdQPGytfi/HFFbReNzG6huCLE9ioJ+FttOqDlJ9UBKpxiBYEfr6j
+	 xBk8LRdCe0fLZwZcVjNKygmnWov/E/t0Bw9X6ADBQNhMvLDfQ2uOo74u59D1NMHFxsCik
+	 KpAW/MyRjKFvxCN/+dk0iJLSRZ/9HAZUr01xtLj/JaODsJ7EdEtsDVkhNO2G8HM3CSleG
+	 BHby0Kh8E9Vd1mmrmrcid4CDfziPJGx/Nylxjjk9AvSFt+KB4lZFiQydd01/trHCwSW9+
+	 xnB0gmlZFmRyj+2TxYwK0dWGaKurs9VoMQcNJwzIG0HROMIfmGHH79k07sZf/kbLLDg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797276204;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 MIME-Version:Content-Type:Content-Disposition;
-	bh=ZaIkulCEVV81AAAfwFviBAReCZ34+gDhvDkT39QPF3A=;
-	b=Pt6Z4yb9BoGMY9ncoCcxoe7bVXR4JIO8NrHPSePm23YKo6EAA0MvPTDKll6sF5EtmiL3
-	 71Q4mG/o7fYLTCgrviFJJ30Dre1QXU+VxNyf49YxQwUtvPTvo6x617UnMf8sx/xOVO2aw
-	 /q7i0zQ93JV9d0kdD5md4+AmFBT07EBwGYM3g4Uw8YPuzeaXzBFy5KILBJgF4lnz7hHie
-	 9oqkaWJhTbt/xBu33Av+eBKKH44iU83satdjUStjmbfLaFIwURm0aqvmMyvajNXOeDCGM
-	 ykfPqpyr8fCVVGVlXZlnU8hfxHAghJAfxftoz1Rqh80BMBXJKNQSMMyiCyAUFMdvWUA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797276242;
+	h=Received:DKIM-Signature:Received:Date:Message-ID:From:To:Cc:Subject:
+	 In-Reply-To:References:User-Agent:MIME-Version:Content-Type:
+	 X-SA-Exim-Connect-IP:X-SA-Exim-Rcpt-To:X-SA-Exim-Mail-From:
+	 X-SA-Exim-Scanned;
+	bh=cGYSfVVcJcCSOaCEvonGxmiJfyIAfWc0noSg1bIJgxQ=;
+	b=cQJ/LGiYfv3glQ6Tndulzodkxtw8Qf/2eIpPctAJC/VnlBbow6nqo3tSk5q/ONwM/RAg
+	 oMWQHW3y/gkjcxi4u15ICHxXENX9T21oiNPUKWMScfWlsEGBxT7BjM9WirHAJoM4QChTE
+	 Hgrscwf3ag28edK/9rszZL0vjswdKn2djx9yVjYpFLsyjcnz8KBGB+nmeygPDvLRtmdFo
+	 1K3p3IyUXieMpB25zdeU/sXXeqrQOXwez2pHzvrVp2ar7kJtphrk/Fh4JZCDmc61SYUvC
+	 bpqAAeyp3rcyRKifeiwCA18Ei3K4Y3Tsk+5u0zOcBc1q5wkrGd01x8qDpah7fbxT9/Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=TrrCufCE;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Ba1gv77h;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 19B43606A31D;
-	Mon, 14 Dec 2026 19:23:23 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C5B53606A31D;
+	Mon, 14 Dec 2026 19:24:02 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=TrrCufCE
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 0BE4B1F01564;
-	Mon, 14 Dec 2026 19:23:22 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Ba1gv77h
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 77ED31F00936;
+	Mon, 14 Dec 2026 19:24:02 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797276203;
-	bh=ZaIkulCEVV81AAAfwFviBAReCZ34+gDhvDkT39QPF3A=;
-	h=Date:From:To:Cc:Subject;
-	b=TrrCufCEbIMjzoZgneSZWL4fIesmPLT6gxx8hKknX3UunSaelVWqTY6wl6b8CnSgv
-	 XDtpr8iHkZWdGpx235dwkNDBXWNlR6k7Y/enNWqW8fQyK3+smnIJ6kx6YTbB1n25tk
-	 7jZ9oluJfaQo7Hsh+Hhvg/i+bVxHsQZ7UKp4U/XxAreo9yqWjj8B7yzKy3dhAAJLmb
-	 Ad9uRQkEHrS9xglNl83Q/mLfpi3iRAfWjRj8G/P5grz+Dw5DB1++dbCV+3BIAB7/ZQ
-	 p9TRiuh2ctwe85uctEuZ11ec9emkXB8pCJmRQNiBiCC0VJljijRNvG5TtqcYY9GzpD
-	 AgyWRkOmnijcQ==
-Date: Mon, 14 Dec 2026 19:23:20 +0000
-From: Mark Brown <broonie@kernel.org>
-To: Linux Next Mailing List <linux-next@vger.kernel.org>
-Cc: Linux Kernel Mailing List <linux-kernel@vger.kernel.org>
-Subject: linux-next: Tree for Dec 14
-Message-ID: <ayBCKDK8EoDqsu4f@sirena.org.uk>
+	s=k20260515; t=1797276242;
+	bh=cGYSfVVcJcCSOaCEvonGxmiJfyIAfWc0noSg1bIJgxQ=;
+	h=Date:From:To:Cc:Subject:In-Reply-To:References;
+	b=Ba1gv77hCgvgwc9uCi3Z7VOBhaXI/mjg8jdLB0tvEEkeAWdlynsfghaZFXn1ARGAV
+	 Y+R74OOCqKQKQ0+HCUe5M0Zk+4iSWqXv/+N894vEgrEA9JMX/iHMZjFXW6cv558EH3
+	 NbO9TOYzen4mxJdGLQ7cL1VPp3Ao/tkMElwYo2yqq1Hk5/feezD8xd0BQKQb0JY3Pg
+	 i4Fe9OZMDpkIY/KEap9nQibbeJhlgcpD3Bp11WUNSm/6BlrlgCN/kdU0K5CNVq1xfR
+	 gP67SuJzPrXpoEIqvBUkkWtbjpp6tEw3n3dr5fEZgFJZBbStDMDvmEZGfQd8Omme/p
+	 hze1s38AyaX2A==
+Received: from sofa.misterjones.org ([185.219.108.64] helo=goblin-girl.misterjones.org)
+	by disco-boy.misterjones.org with esmtpsa  (TLS1.3) tls TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384
+	(Exim 4.98.2)
+	(envelope-from <maz@kernel.org>)
+	id 1xdBeS-0000000BMR7-2QKd;
+	Mon, 14 Dec 2026 19:24:00 +0000
+Date: Mon, 14 Dec 2026 19:24:00 +0000
+Message-ID: <86ecbjvf73.wl-maz@kernel.org>
+From: Marc Zyngier <maz@kernel.org>
+To: Justin He <Justin.He@arm.com>
+Cc: Oliver Upton <oupton@kernel.org>,
+	nd <nd@arm.com>,
+	Sascha Bischoff
+	<Sascha.Bischoff@arm.com>,
+	Lorenzo Pieralisi <lpieralisi@kernel.org>,
+	Joey
+ Gouly <Joey.Gouly@arm.com>,
+	Suzuki Poulose <Suzuki.Poulose@arm.com>,
+	Zenghui
+ Yu <yuzenghui@huawei.com>,
+	Fuad Tabba <fuad.tabba@linux.dev>,
+	Steffen Eiden
+	<seiden@linux.ibm.com>,
+	Sebastian Andrzej Siewior <bigeasy@linutronix.de>,
+	"linux-arm-kernel@lists.infradead.org"
+	<linux-arm-kernel@lists.infradead.org>,
+	"kvmarm@lists.linux.dev"
+	<kvmarm@lists.linux.dev>,
+	"linux-kernel@vger.kernel.org"
+	<linux-kernel@vger.kernel.org>,
+	"linux-rt-devel@lists.linux.dev"
+	<linux-rt-devel@lists.linux.dev>
+Subject: Re: [PATCH v3 2/3] KVM: arm64: gic-v5: Leave WFI on an IRS reload request
+In-Reply-To: <AS2PR08MB9786F4DD05C54129615C33EDF7502@AS2PR08MB9786.eurprd08.prod.outlook.com>
+References: <20261213100043.741587-1-justin.he@arm.com>
+	<20261213100043.741587-3-justin.he@arm.com>
+	<877bhdnq6n.wl-maz@kernel.org>
+	<AS2PR08MB9786F4DD05C54129615C33EDF7502@AS2PR08MB9786.eurprd08.prod.outlook.com>
+User-Agent: Wanderlust/2.15.9 (Almost Unreal) SEMI-EPG/1.14.7 (Harue)
+ FLIM-LB/1.14.9 (=?UTF-8?B?R29qxY0=?=) APEL-LB/10.8 EasyPG/1.0.0 Emacs/30.1
+ (aarch64-unknown-linux-gnu) MULE/6.0 (HANACHIRUSATO)
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -53,97 +90,82 @@ List-Subscribe: <mailto:linux-kernel+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
-Content-Type: multipart/signed; micalg=pgp-sha512;
-	protocol="application/pgp-signature"; boundary="VwVp+MhiV76FhMNN"
-Content-Disposition: inline
+MIME-Version: 1.0 (generated by SEMI-EPG 1.14.7 - "Harue")
+Content-Type: text/plain; charset=US-ASCII
+X-SA-Exim-Connect-IP: 185.219.108.64
+X-SA-Exim-Rcpt-To: Justin.He@arm.com, oupton@kernel.org, nd@arm.com, Sascha.Bischoff@arm.com, lpieralisi@kernel.org, Joey.Gouly@arm.com, Suzuki.Poulose@arm.com, yuzenghui@huawei.com, fuad.tabba@linux.dev, seiden@linux.ibm.com, bigeasy@linutronix.de, linux-arm-kernel@lists.infradead.org, kvmarm@lists.linux.dev, linux-kernel@vger.kernel.org, linux-rt-devel@lists.linux.dev
+X-SA-Exim-Mail-From: maz@kernel.org
+X-SA-Exim-Scanned: No (on disco-boy.misterjones.org); SAEximRunCond expanded to false
 
+On Mon, 14 Dec 2026 04:15:23 +0000,
+Justin He <Justin.He@arm.com> wrote:
+> 
+> Hi Marc,
+> 
+> > -----Original Message-----
+> > From: Marc Zyngier <maz@kernel.org>
+> [...]
+> > > diff --git a/arch/arm64/kvm/arm.c b/arch/arm64/kvm/arm.c
+> > > index a148e80d0aef..6b5587330ae7 100644
+> > > --- a/arch/arm64/kvm/arm.c
+> > > +++ b/arch/arm64/kvm/arm.c
+> > > @@ -966,6 +966,10 @@ int kvm_arch_vcpu_runnable(struct kvm_vcpu *v)
+> > >  {
+> > >  	bool irq_lines = *vcpu_hcr(v) & (HCR_EL2_VI | HCR_EL2_VF |
+> > HCR_EL2_VSE);
+> > >
+> > > +	/* Leave WFI to reload the vPE after an IRS enable change. */
+> > > +	if (vcpu_get_flag(v, IN_WFI) &&
+> > kvm_test_request(KVM_REQ_RELOAD_GICv5, v))
+> > > +		return vcpu_can_run(v);
+> > > +
+> > >  	irq_lines |= (!irqchip_in_kernel(v->kvm) &&
+> > >  		      (kvm_timer_should_notify_user(v) ||
+> > >  		       kvm_pmu_should_notify_user(v)));
+> > 
+> > Why is that specific to GICv5? GICv4 has a similar behaviour, and yet
+> > doesn't seem to require this stuff. Or does it?
+> > 
+> 
+> > Why is that specific to GICv5? GICv4 has a similar behaviour, and yet
+> > doesn't seem to require this stuff. Or does it?
+> 
+> GICv4.1 needs this too. I reproduced it on a GICv4.1 host with
+> WFI trapping forced and halt_poll_ns=0. A Group 1 vSGI failed to
+> wake the target vCPU in all 10 runs.
+> 
+> The target enters WFI with VGrp1En clear. Another vCPU enables
+> Group 1 and wakes the target thread. But vgic_v4_load() returns
+> early while IN_WFI is set. The thread can go back to sleep with
+> KVM_REQ_RELOAD_GICv4 still pending.
 
---VwVp+MhiV76FhMNN
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
+This write-up makes no sense. VGrp1En is a host concept, which means
+that the guest doesn't know about that. Please describe the guest
+behaviour, map that onto the host expected and actual behaviours, and
+let's work out how we move from one to the other.
 
-Hi all,
+But so far, you are just dumping AI gunk in your emails, and that's
+not acceptable.
 
-I will be on holiday for the last two weeks of the year, I might do some
--next runs if I'm near a suitable computer (I expect things to be quiet)
-but there will doubtless be some missing ones.
+> 
+> We do request a doorbell on GICv4.1. But the GIC may use the group
+> enables from the last time the vPE was scheduled (IHI 0069H.b,
+> section 8.5.2). If it does, it still sees VGrp1En clear and may
+> skip the default doorbell for the vSGI.
+> 
+> On GICv5, vgic_v5_put() doesn't request a doorbell at all if the
+> IRS is disabled.
+> 
+> I'll handle both reload requests in v4. I'll also fix the race on
+> v->arch.sflags that Sashiko pointed out.
 
-Changes since 20261211:
+No.
 
-The vfs-brauner tree acquired multiple conflicts with the origin tree.
+Please stop responding to sashiko, and fix the issue at hand. Please
+stop posting patches until we have come to an agreed solution. This
+trend of just sending a new series every day has to stop *now*.
 
-The vfs-brauner tree acquired a conflict with the erofs tree.
+	M.
 
-The vfs-brauner tree acquired multiple conflicts with the mm tree.
-
-The vfs-brauner tree acquired a conflict with the mm-nonmm-unstable tree.
-
-The hwmon tree acquired a conflict with the broadcom tree.
-
-The bpf-next tree acquired a conflict with the arm64 tree.
-
-The ath-next tree acquired a conflict with the origin tree.
-
-The libcrypto tree acquired a conflict with the crypto tree.
-
-The drm-tip tree acquired a conflict with the rust tree.
-
-The liveupdate tree acquired a conflict with the integrity tree.
-
-The liveupdate tree acquired a conflict with the kexec tree.
-
-The fastrpc tree acquired a conflict with the char-misc tree.
-
-The cgroup tree acquired a conflict with the mm tree.
-
-Non-merge commits (relative to Linus' tree): 19188
-
-
-----------------------------------------------------------------------------
-
-I have created today's linux-next tree at
-https://git.kernel.org/pub/scm/linux/kernel/git/next/linux-next.git
-(patches at https://www.kernel.org/pub/linux/kernel/next/ ).  If you
-are tracking the linux-next tree using git, you should not use "git pull"
-to do so as that will try to merge the new linux-next release with the
-old one.  You should use "git fetch" and checkout or reset to the new
-master.
-
-You can see which trees have been included by looking in the Next/Trees
-file in the source.  There is also the merge.log file in the Next
-directory.  Between each merge, the tree was built with a defconfig
-for arm64, an allmodconfig for x86_64, a multi_v7_defconfig for arm,
-an arm64 build of various kselftests, a KUnit build and run on arm64,
-and a native build of tools/perf.  After the final fixups (if any), I do
-an x86_64 modules_install followed by builds for x86_64 allnoconfig,
-arm64 allyesconfig, powerpc allnoconfig (32 and 64 bit),
-ppc44x_defconfig and pseries_le_defconfig and i386, s390, sparc and
-sparc64 defconfig and htmldocs.
-
-Below is a summary of the state of the merge.
-
-I am currently merging 435 trees (counting Linus' and 132 trees of bug
-fix patches pending for the current release).
-
-Stats about the size of the tree over time can be seen at
-http://neuling.org/linux-next-size.html .
-
-Thanks to Paul Gortmaker for triage and bug fixes.
-
---VwVp+MhiV76FhMNN
-Content-Type: application/pgp-signature; name="signature.asc"
-
------BEGIN PGP SIGNATURE-----
-
-iQEzBAABCgAdFiEEreZoqmdXGLWf4p/qJNaLcl1Uh9AFAmsgQicACgkQJNaLcl1U
-h9CEBgf/fDBnz6j2FA+vn4CiIyKw3QdRB9N1cKkmwN2L5bP2vIJcqKTM4+03qUUR
-+2y+7QzFEUUsUrvfbPMHPLhCPcrthyN/3+pUh+/mbHRFwqZoe+HyWDy+WWOU0ChC
-B2LVHyx24Lkx7wp4IvbyfMn0kNj4DX3SGasvBr1lEo0MJaddmti7vHEAa85O5lHR
-vwdF/q+2yz+2XSr1vfFWryr+aymheKYJ+jrxzo7yaQdGMwLkqv4+ZP1YGtv+2zNw
-ytKmwoKJn1cJX009bTdIk7PbYyS8MJDsm5x11vAncT7Gbq5sLXDkVQq4mVZU+H5H
-O7o3oMfrAghWrCD4vsPzXqBt3XBs2g==
-=bYfH
------END PGP SIGNATURE-----
-
---VwVp+MhiV76FhMNN--
+-- 
+Without deviation from the norm, progress is not possible.
