@@ -1,104 +1,100 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.85.11
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=74.125.224.50
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797259686;
-	b=ArEla2RHzvVLQWr3CaHqtL3ORkI/RL8tXqAgYy9GSB/OC8Z+M++12DSwf/kUy5r/Aj5z
-	 9A8sxrugO//L7O3uCZPMBjqsi7KloXHJLxh1U4SbQszf38B8eh1ZUJNRz1IkGobkhPKZs
-	 18gSeY0zL3MhKR8PXHFUkEzaGLVGq3GVYLgixPVA99vYWMsq1q1yJ2f/kuEeGWBTQOKCL
-	 6LdFc8vuwcwrcNe/Eq6pNdzPtgz5Vx8XQMp5cMqquGcNU8InIOmvJsssraf0pOnVYsSA/
-	 4jO7OB8ludyohbj2DSxlhdVn25hBpJdN8NiPRIFegkME6iMK5TlijqGz18rYnj9enGg==
+	t=1797259693;
+	b=1Eg55EQNfZYN9OAaZmi4KN8uDFFAXaVC0M+NdsTgP3Xogcn6gcK861ZBVUmN7rOik52I
+	 yD3kZ9tIbO3vDIKSBR3chbq8NywMWVO/KgBmX+UxwrJxrfe1+YYxNbWMfe0D9T6c7+VuE
+	 oPR1WN2785sB7XmTcXPqUkMWTauA/UNGGanB+qdVFYHy3xehI3XSiCM67F+dnTRU8/FkC
+	 NeBObJ0X8bZx4EGxfI1swjjudGZr2UOeAYikSQcTJPKhInVuwkHNiXKmU+s6ujF7z6+qo
+	 8ta1/59pdxhXYw9sWqT3ZvU/zrfWpaHuOlyf3FAIcMkNCvOtF+JZDtn0USsA/giIvGw==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797259686;
-	h=DMARC-Filter:DKIM-Signature:Received:Received:
-	 X-MS-Exchange-Authentication-Results:Received-SPF:Received:Received:
-	 Received:From:To:CC:Subject:Date:Message-ID:X-Mailer:MIME-Version:
-	 Content-Transfer-Encoding:Content-Type:X-EOPAttributedMessage:
-	 X-MS-PublicTrafficType:X-MS-TrafficTypeDiagnostic:
-	 X-MS-Office365-Filtering-Correlation-Id:X-MS-Exchange-SenderADCheck:
-	 X-MS-Exchange-AntiSpam-Relay:X-Microsoft-Antispam:
-	 X-Microsoft-Antispam-Message-Info:X-Forefront-Antispam-Report:
-	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
-	 X-MS-Exchange-AntiSpam-MessageData-0:X-OriginatorOrg:
-	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
-	 X-MS-Exchange-CrossTenant-Network-Message-Id:
-	 X-MS-Exchange-CrossTenant-Id:
-	 X-MS-Exchange-CrossTenant-OriginalAttributedTenantConnectingIp:
-	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
-	 X-MS-Exchange-CrossTenant-FromEntityHeader:
-	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
-	bh=rNRYI08FzaNuM/l71qTB0F6DLL4ZwuKNCSQFXc7zXjI=;
-	b=dwzGqMGFno75F7xueXJ3fS2KYXSorOYmH8RAAfB5eWJfyRMGRp/lAToi4CJQprCBnb06
-	 OVtkB2MT50YJ/RPeA0fS/lp2T+z80quYEufblSpXp+K5mtYsvSUKngSjZ3kd9+WxrWvHv
-	 WAOoSpCDV2lpFDacaDFO23OWmBO1IpZT8CCnE2SwA1DjEuVvqLNoA9ncRtQ8cggNSrcQk
-	 s9BWzPXCVmTzCWOMff74Uz1U65Ko/EiiPWB7D80vRz5m9JBj5JK5h8HafCH7tAtZwFuSj
-	 L5EdnMapjPtzILXlD3vM20u6f7d6NQ5k87hk1hWo9nrMH8GoVVsWrhgbDyk/NhR8EKw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797259693;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
+	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
+	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
+	bh=1/b76zZfPZzAXaRXPb2p2Bp1QJp+xSCTGuUEo0k1iKs=;
+	b=g7wHsfosTSOQ52SA9Ly/Iq3Ke8b1YKYPjN7Xr2cL9Bi6ScgqpbNARjfnhrCbnUMduCy2
+	 hlAhEUR+/K47SIGu5J/GIWgBFfwgsXhlAebvLhU+QLNF78cb7ocb5IHRFJ1hBdle0b2wN
+	 A/pOF6RIUwzDF5fpgwChrVGTZPrp1fIipLBSr2YdUbtd8RBOeFrrqnPROcxZ6cc2JMgWL
+	 5X18ZJldO7imqP9BGL4t0wn0YF4Dx6bKFTPMN7DsmWDYhxtxpLQqzmYZjXw+T/dYDn7y3
+	 Z/tjDGUgUSek4LdLvocKETfHF5ezGxsbJBSnlKxGOuvBHmdequLNQjXDbMslSblPhIQ==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=amd.com;
-	spf=fail smtp.mailfrom=amd.com;
-	dkim=pass header.d=amd.com header.i=@amd.com header.a=rsa-sha256 header.s=selector1 header.b=M5Nu2Atb;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.85.11
-Received: from BYAPR05CU005.outbound.protection.outlook.com (mail-westusazon11010011.outbound.protection.outlook.com [52.101.85.11])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
+	dmarc=pass header.from=linaro.org;
+	spf=pass smtp.mailfrom=linaro.org;
+	dkim=pass header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=Vq85EpnW;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=74.125.224.50
+Received: from mail-yx1-f50.google.com (mail-yx1-f50.google.com [74.125.224.50])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4AD52606B8B3;
-	Mon, 14 Dec 2026 14:48:06 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4AD52606B8B3
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=amd.com
-Authentication-Results: smtp.subspace.kernel.org; spf=fail smtp.mailfrom=amd.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3B6F0606D34B
+	for <linux-kernel@vger.kernel.org>; Mon, 14 Dec 2026 14:48:13 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3B6F0606D34B
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linaro.org
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linaro.org
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=amd.com header.i=@amd.com header.a=rsa-sha256 header.s=selector1 header.b=M5Nu2Atb
-ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=HT4IPiZPoyMnlCrfzbmBmUgCMpCMQ3VeGxQM8VRXENAVfWHW+89xscygw9br8YmDW8+EzI7WAWW5RPU+MHnZcqUFFZN4EFe44vGaakeP1EFPWvTHaK4pHw60ChbnLL8J+9eGcdbhfuLYr75bubbL9A7X+zr8ABtYA8dkIOUvOeBUQofd0/lSBCiac9VraZ4LC2IIaVlBQC6quGxsBKciqY7KboenWtr2V64B4RpajmwXdvA5Z9WMl1WKVvKS8ffR9wMG3Lc+nUU6Q9jKcCjecr2Lgir4wjDsHMm9e+u1fRbzH1MqEOHgJDsMLYMFZthhcLBnQep6wd7lmg7TEgHukA==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
- s=arcselector10001;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=rNRYI08FzaNuM/l71qTB0F6DLL4ZwuKNCSQFXc7zXjI=;
- b=SojZrnWoIGZud6Bky4It8Bty1YWPvBDdgkgl2Q9crqi0n7ayG/Wll3nq3JHbrNdOPvB7XKpb1Wf2tIQkwDgKivglT1wEMyHxHc64GpX4XZXgaqxHeZxH0ZfcxOiB6FbacIciMjZohBv3qjYZJHFMg2swXCczzzqWjlqyphUAorJ+Cr4ZvmP246DVLQgmMxsH6dkWWUNRHOGSrPl90UUVSfRY+v1aUPn7VkbJ/ryJyL3ABmn5yvIbqRTKWIcO28DHZU/NnG+LkI3u2sYvB9aafZC/c8Z0g+RFSwWPx09cylKOQBNxhONnLDYm91VnRZ8SptkPLiArcWfhOz5SBSFG8A==
-ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass (sender ip is
- 165.204.84.17) smtp.rcpttodomain=lunn.ch smtp.mailfrom=amd.com; dmarc=pass
- (p=quarantine sp=quarantine pct=100) action=none header.from=amd.com;
- dkim=none (message not signed); arc=none (0)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=amd.com; s=selector1;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=rNRYI08FzaNuM/l71qTB0F6DLL4ZwuKNCSQFXc7zXjI=;
- b=M5Nu2AtbYT/Bpb5xPfDEdTX1VCmQlxKdTmUWPr9seUj7Tj/AnqYQxw7HQ89wYPSN8vbLMFiybQaG0Id8wemkSrfM3XEx2GbkyQdPfskMV7eZDc+iOrfkVTEV0DfK2M94gxKlB7r2J0MX90oPZG2IkwiD3i5+PxKAsat7J2zumWU=
-Received: from MW4PR04CA0245.namprd04.prod.outlook.com (2603:10b6:303:88::10)
- by BL3PR12MB6524.namprd12.prod.outlook.com (2603:10b6:208:38c::6) with
- Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.688.15; Mon, 14 Dec
- 2026 14:48:00 +0000
-Received: from CO1PEPF00018861.namprd02.prod.outlook.com
- (2603:10b6:303:88:cafe::10) by MW4PR04CA0245.outlook.office365.com
- (2603:10b6:303:88::10) with Microsoft SMTP Server (version=TLS1_3,
- cipher=TLS_AES_256_GCM_SHA384) id 15.21.709.10 via Frontend Transport; Mon,
- 14 Dec 2026 14:48:00 +0000
-X-MS-Exchange-Authentication-Results: mx.microsoft.com 1; spf=pass (sender IP
- is 165.204.84.17) smtp.mailfrom=amd.com; dkim=none (message not signed)
- header.d=none;dmarc=pass action=none header.from=amd.com;
-Received-SPF: Pass (protection.outlook.com: domain of amd.com designates
- 165.204.84.17 as permitted sender) receiver=protection.outlook.com;
- client-ip=165.204.84.17; helo=satlexmb10.amd.com; pr=C
-Received: from satlexmb10.amd.com (165.204.84.17) by
- CO1PEPF00018861.mail.protection.outlook.com (10.167.249.250) with Microsoft
- SMTP Server (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.21.731.6 via Frontend Transport; Mon, 14 Dec 2026 14:48:00 +0000
-Received: from Satlexmb09.amd.com (10.181.42.218) by satlexmb10.amd.com
- (10.181.42.219) with Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.2.2562.57; Mon, 14 Dec
- 2026 08:47:58 -0600
-Received: from xhdsneeli40.xilinx.com (10.180.168.240) by Satlexmb09.amd.com
- (10.181.42.218) with Microsoft SMTP Server id 15.2.2562.57 via Frontend
- Transport; Mon, 14 Dec 2026 08:47:55 -0600
-From: Srinivas Neeli <srinivas.neeli@amd.com>
-To: <radhey.shyam.pandey@amd.com>, <andrew+netdev@lunn.ch>,
-	<davem@davemloft.net>, <edumazet@kernel.org>, <kuba@kernel.org>,
-	<pabeni@redhat.com>, <michal.simek@amd.com>, <horms@kernel.org>
-CC: <netdev@vger.kernel.org>, <linux-arm-kernel@lists.infradead.org>,
-	<linux-kernel@vger.kernel.org>, <git@amd.com>
-Subject: [PATCH net-next v3] net: xilinx: axienet: Derive RX frame length from residue in dmaengine path
-Date: Mon, 14 Dec 2026 20:17:54 +0530
-Message-ID: <20261214144754.501532-1-srinivas.neeli@amd.com>
-X-Mailer: git-send-email 2.43.0
+	dkim=pass (2048-bit key) header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=Vq85EpnW
+Received: by mail-yx1-f50.google.com with SMTP id 956f58d0204a3-67921b515a7so3481746d50.2
+        for <linux-kernel@vger.kernel.org>; Mon, 14 Dec 2026 06:48:13 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1797259692; cv=none;
+        d=google.com; s=arc-20260327;
+        b=UafBnAZgGmnJQAqSQ2YIBRkJSPjq8+EhsJAZFdYMQGKkADoCvU7RQXHUoioEL+5nvO
+         jXTlNo7ORkomwIo26nlIb2wu763qwQGeKDiWAeh5/mj3J2w2lxLbhn+azO1F/y/Eb1xF
+         rB4GPVZOn65SJWpHL0ADxSjl1GvVM3A/j1qno+A3iAUYNJDzZm5WD+LaYiRsjZYl8lq6
+         27WQNuCnKBn7M9+327qEufOSvdLU7imTazmFT8Q4yXzTrTHT7+zespyC2tUOHdVTJXnd
+         QHhg6V36PVZtqPwyjfUBgJqZ1l5N5c8DOOfaCbpiXaYT3lE1p/SpVMw04cqN9NJGBJmK
+         XSLw==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=content-transfer-encoding:cc:to:subject:message-id:date:from
+         :in-reply-to:references:mime-version:dkim-signature;
+        bh=1/b76zZfPZzAXaRXPb2p2Bp1QJp+xSCTGuUEo0k1iKs=;
+        fh=O01S5Mw8wtfnBAmVEmrrvNFGN5GrRe95Wm1EUwLQDus=;
+        b=V3xdh1OkTzVBI3Egahf46M1QlcdXbBq2Ev0SGsGZxHsNzvtSrxiUykWFSuVGrnHUZf
+         LtnoWxOqSyAgtnlWntfp7fYuEPs+8bS6EFlDzbq36BsBMUyAyf1diSbFUuzvCj/1Kesk
+         1kwTSKN1lgJRx88QM9bAYn/eZnGR3JffcWJqSvlojVV640q0JPp79JTJ9XrxQ0UdZnXi
+         khzf/XyGLFdvfffpQVm2/9VVAFWZfXzPaWwVQ5Ftvyt8DfvxYpW2s9VjccupjwCPRkx9
+         wLIKD1KicG0x283IDbt8ISLnhQP3ilPTtSBHUoDzXE+Fph1n5PX5ettxKKrJ1hfUXBSh
+         EPQw==;
+        darn=vger.kernel.org
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=linaro.org; s=google; t=1797259692; x=1797864492; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=1/b76zZfPZzAXaRXPb2p2Bp1QJp+xSCTGuUEo0k1iKs=;
+        b=Vq85EpnWeEkKwyOCObuG28WGli3ZK0aMWHH3LaKnC8HQYNP3WPwymfiEotVPHR28JK
+         Obq9mOxZfb7Z1qfp9kygq2z5d5MyQgCLn0QggK4Hnt0JTTV6IkPgJ4r9o2l2Fgk/Ksk1
+         6dAUwraU3pGGui+4hlXEkoEdJFjvm85LQq4wLRM15Xy3ZrmnocrSmE/yXpuKRSy+bDIo
+         etWyvLuPYMRuc1qABTobGiZ6N1/SWM7VXwTErvpHhhrb0i+9XxvKx0fJIsErn+6xotTP
+         GY99Rryj4/cbUHn2j2vVd2KTdwcSQzfs6XT1pc3kw0tFc0ctUDndTeBNGn3Sfu+CtnMe
+         /XCw==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797259692; x=1797864492;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=1/b76zZfPZzAXaRXPb2p2Bp1QJp+xSCTGuUEo0k1iKs=;
+        b=fyXtN7WmvQTZaNSaIBTgHj4wxm8DhkakSZL2mglSio1oiPAD4n/3aRbK9C9DMqj30t
+         vr7ke/wNPF0mFds7BiB0ADItsQ5TopU9e5Fp0q20ucrDJlmuKfX4s7snvexyU0gjBM9O
+         xnHNq3orEah2FKf/cPp7g+OA1MHfdIgxZUJ36+LbOEcGKgtX0zxqc6b4OGYtIAi9rneU
+         0NLUHD705COFPQCPTXrXXxgAaiiToAURec3fOUe0jhflXnDCiccf9AUloH77194HRvq5
+         pa+bDc4XjibAA0Z6YNgWabMOOhgvozxGUJu3Qbuq16sHJZXjua5ftqVRrKgMQy7/n7XV
+         gkHg==
+X-Forwarded-Encrypted: i=1; AL+hErGdG2zKpYaT1hgNu2s7nToKpT4TwSIMUttij+mZWwqeYX2xHskuG70UDmhv0oOJ8B19Fh4jPLU7IFzt28w=@vger.kernel.org
+X-Gm-Message-State: AB4q+uE3Bu8eO3PvpwRKuNWPFjzbGAqfFUC07jvFi1OZdOJO3fxFAzND
+	ZTQ1ISP61yM3Rdz7nEPC4OwW8BH9dE/UJyxcgdFvrWKmzJWV4vM9DWWnklShYZ+eh2p54a++AXx
+	CjTE5rICfdfwkAoFL9mv1OZY0noEtGqC/QKXTb7Vx+A==
+X-Gm-Gg: AZFdTZdPBOoPJnUMaWjUTfXiJnNfTXTIu0GB/OE3+RXnEszDt95HgF/PGdCyCei11wW
+	QcIFW7VOu1T7vHppVbTRgeN45wYhAcxnLRRZkX1WtaYcv5wZPG3GpR4OrSJC6ltfAHqGx1/NGJ4
+	Qc6gFhijjPm4Qrdhm2fzpbJ3WoWw/SPbToXz5CtxDrNguXynh5hr8lgNj+hdySHCelulL17NIjQ
+	vVhbGkHRVPhBqvUKH5ObhnKR9yHfZ9b5TXPvb5rd9NfwQhyyhnY/sA5cO3m9xQGj8FKTsNUJsjy
+	Mdc7RYwOPu8mqoOMnF6xUWpMWt6W26QIdKkc7NF6oq/zeHR9h0fkrTz8rlOhQ5MO15UmZQZU5wN
+	Ii+x0z2l0ZMK//klvO5Hexp6gDe1A9Hw3OSp4sksNmg==
+X-Received: by 2002:a05:690e:128a:b0:67d:a8d3:ec67 with SMTP id
+ 956f58d0204a3-68067e27549mr2478605d50.86.1797259692060; Mon, 14 Dec 2026
+ 06:48:12 -0800 (PST)
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -108,131 +104,196 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-Content-Type: text/plain
-X-EOPAttributedMessage: 0
-X-MS-PublicTrafficType: Email
-X-MS-TrafficTypeDiagnostic: CO1PEPF00018861:EE_|BL3PR12MB6524:EE_
-X-MS-Office365-Filtering-Correlation-Id: 04365a74-5221-4cfe-eb2a-08df59f13fd5
-X-MS-Exchange-SenderADCheck: 1
-X-MS-Exchange-AntiSpam-Relay: 0
-X-Microsoft-Antispam:
-	BCL:0;ARA:13230040|23010399003|36860700016|1800799024|376014|82310400026|18002099003|10067099003|56012099006|261028144727099003|261102123227099003|261021121427099003|261021123027099003|261026140227099003|261026121527099003|261022105027099003|261022075727099003|261009223027099003|6133799003|11063799006|13003099007|3023799007;
-X-Microsoft-Antispam-Message-Info:
-	TQ2AA40FLY8jj58EjF1vV4Rc6TSTMEIXh9Md8S28L2RecftkPwjFi3KbouHP8LSSEWwcUDzGk9NHVjJrys6wFOXhhmysrsd8oKRibBVYqdOxXJ2b7FV4aKDS3zAk3aXr3Ox9FzEGg01Sy041sb7ja/Hmawrhd9wgcd/1xIgG5r/GK7sFonocOSVhjuHoQ4th0xTHBfwxHc0S6r6yoCBotwGTqFJ+lYJOQP6yQIbJY5arivuBF+hNomyd3b5xw2DX0fKSR2S6zr+9XtevH9W6VJeT0sf9OR3jNr9qRre3kT3sfZnBZb4MiTshwzbu0DFTx4bMjNKATTtjUp1EZgvl3WPxdPvkdfecq9AFizahaVNKqkJIcDQXR+WmwONGJL1Aqucpkj5pWa5QsTAS5fjIGilfuhgdxU97iZinIiTipLGFS2KfQgYc6lU1LTGp/mws8RO+OZW/InA7kgn5XKKoqKUhDv4467MB6D+bm3StithwO1qHgBoG2scyyhhaZPMlQh3RuAWo8NhBIzc7U4/uAydCObAUKcYIAI6HqVYNlJlKUblAhD08Wa7w9P3vby/ooqK10w95Cv/KR6AFXxIIEwg0tmkaRrLs4xNBjmi5gx8m0E8w3q9c1ldEhAotkt++eM9IPjBWwLChkV7dxXOv2A==
-X-Forefront-Antispam-Report:
-	CIP:165.204.84.17;CTRY:US;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:satlexmb10.amd.com;PTR:InfoDomainNonexistent;CAT:NONE;SFS:(13230040)(23010399003)(36860700016)(1800799024)(376014)(82310400026)(18002099003)(10067099003)(56012099006)(261028144727099003)(261102123227099003)(261021121427099003)(261021123027099003)(261026140227099003)(261026121527099003)(261022105027099003)(261022075727099003)(261009223027099003)(6133799003)(11063799006)(13003099007)(3023799007);DIR:OUT;SFP:1101;
-X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
-X-MS-Exchange-AntiSpam-MessageData-0:
-	L5XPKSgBttyqbOmBqELDHsmyFKSD55fm8PSU40gP7VLSvfAquNpc4HyiECJ/ast+U6wheMsLBRkAXU1PGsUuFu/0WX6OirSsw8hnDT3aR6sUcDnNMCMGJOTqfwwcvpNIKS2l4vpDECnKPvUxtG87TrMFftp9QFaxNmraZ0GY0EoX7XehhmwTMHfX54W4lAbggffKZoQ6Fy8X2X1jHFFc4OkXFoyS8Bzu/p6eqI/HY6YTyoljzMPB7O8vYJNqFBgJ/1DldT2U9REbsQh6KRbRqYCTvI5ZnEPaur8hRaqbpksG1QddPCa5y0ezbcjNoAvpAHXk9hfUqj+85Jkf0CJlb1/1FNC4uooyWpx0KXLXGIGhdMDQoVH6sDaAxtxwyTJRO5MMKWLSMa4LsGMwAKmIH0DkB23Q7eZAFZeC5CxR+ImG0GisGFJGnk/fWzQudHfI
-X-OriginatorOrg: amd.com
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 14 Dec 2026 14:48:00.1529
- (UTC)
-X-MS-Exchange-CrossTenant-Network-Message-Id: 04365a74-5221-4cfe-eb2a-08df59f13fd5
-X-MS-Exchange-CrossTenant-Id: 3dd8961f-e488-4e60-8e11-a82d994e183d
-X-MS-Exchange-CrossTenant-OriginalAttributedTenantConnectingIp: TenantId=3dd8961f-e488-4e60-8e11-a82d994e183d;Ip=[165.204.84.17];Helo=[satlexmb10.amd.com]
-X-MS-Exchange-CrossTenant-AuthSource:
-	CO1PEPF00018861.namprd02.prod.outlook.com
-X-MS-Exchange-CrossTenant-AuthAs: Anonymous
-X-MS-Exchange-CrossTenant-FromEntityHeader: HybridOnPrem
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: BL3PR12MB6524
+References: <20260727-sm8650-7-1-bonded-dsi-v5-0-c042266b9eeb@linaro.org>
+ <20260727-sm8650-7-1-bonded-dsi-v5-4-c042266b9eeb@linaro.org>
+ <jwlmzhhgpvbi47lt4biwn4razrvbf2rfi5uyyvfhjomzo7uqyh@ahf4ubqvegst>
+ <CABymUCP7DMOqN9j2ZWEtDxWpZSbNWbrYzdJ57crsR03hys67mg@mail.gmail.com> <ojszylphvpite2r5hoihwcusm5xiun6rjgxsw5kdhvhh3yhq5x@s747ah6cxukd>
+In-Reply-To: <ojszylphvpite2r5hoihwcusm5xiun6rjgxsw5kdhvhh3yhq5x@s747ah6cxukd>
+From: Jun Nie <jun.nie@linaro.org>
+Date: Mon, 14 Dec 2026 22:48:01 +0800
+X-Gm-Features: Aa3M54p_W_2ibjoY-SxJ8awmpCg4AI2P4Ez7uIBW0POSLEB1ctIXFO9lx1xYEjQ
+Message-ID: <CABymUCPe=+hsJWVW_suQ1KQU0M-26VdC-jPfNU+Teb3Bwv66DA@mail.gmail.com>
+Subject: Re: [PATCH v5 4/6] drm/msm/dsi: Support dual panel use case with
+ single CRTC
+To: Dmitry Baryshkov <dmitry.baryshkov@oss.qualcomm.com>
+Cc: Rob Clark <robin.clark@oss.qualcomm.com>, Dmitry Baryshkov <lumag@kernel.org>, 
+	Abhinav Kumar <abhinav.kumar@linux.dev>, Jessica Zhang <jesszhan0024@gmail.com>, 
+	Sean Paul <sean@poorly.run>, Marijn Suijten <marijn.suijten@somainline.org>, 
+	David Airlie <airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>, 
+	Maarten Lankhorst <maarten.lankhorst@linux.intel.com>, Maxime Ripard <mripard@kernel.org>, 
+	Thomas Zimmermann <tzimmermann@suse.de>, Neil Armstrong <neil.armstrong@linaro.org>, 
+	Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, Conor Dooley <conor+dt@kernel.org>, 
+	linux-arm-msm@vger.kernel.org, dri-devel@lists.freedesktop.org, 
+	freedreno@lists.freedesktop.org, linux-kernel@vger.kernel.org, 
+	devicetree@vger.kernel.org
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
 
-The dmaengine RX path derived the received frame length from the descriptor
-APP metadata. That only works when the optional AXI4-Stream status/control
-interface is present, because the hardware populates the APP fields solely
-when that interface is enabled. On designs without it the length read back
-is invalid.
+Dmitry Baryshkov <dmitry.baryshkov@oss.qualcomm.com> =E4=BA=8E2026=E5=B9=B4=
+10=E6=9C=881=E6=97=A5=E5=91=A8=E5=9B=9B 08:23=E5=86=99=E9=81=93=EF=BC=9A
+>
+> On Thu, Oct 01, 2026 at 12:10:13AM +0800, Jun Nie wrote:
+> > Dmitry Baryshkov <dmitry.baryshkov@oss.qualcomm.com> =E4=BA=8E2026=E5=
+=B9=B49=E6=9C=8830=E6=97=A5=E5=91=A8=E4=B8=89 00:20=E5=86=99=E9=81=93=EF=BC=
+=9A
+> > >
+> > > On Mon, Jul 27, 2026 at 04:08:43PM +0800, Jun Nie wrote:
+> > > > Support a hardware configuration where two independent DSI panels a=
+re
+> > > > driven by a single, synchronous CRTC. This configuration uses a bon=
+ded
+> > > > DSI link to provide a unified vblank for both displays.
+> > > >
+> > > > This allows application software to treat the two displays as a sin=
+gle,
+> > > > wide framebuffer with a synchronized refresh cycle, simplifying ren=
+dering
+> > > > logic for side-by-side panel arrangements.
+> > > >
+> > > > At the DSI host level, the frame width for each link must be that o=
+f an
+> > > > individual panel. The driver therefore halves the CRTC's horizontal
+> > > > resolution before configuring the DSI host and any DSC encoders, en=
+suring
+> > > > each panel receives the correct half of the framebuffer.
+> > >
+> > > I guess, the flag from the previous patch should be coming from the D=
+T
+> > > node of the DSI host. The DSI should then get the mode from a single
+> > > panel and then set the adjusted_mode for the CRTC (note sure how this
+> > > will work for the compositors though).
+> >
+> > The original information comes from the panel. Panel driver exposes
+> > the flag to dsi host. Because the panel driver hides all dual physical
+> > panels stuff and exposes a single panel to DRM framework, so it exposes
+> > the doubled mode to DRM framework level too. This simplifies the
+> > handling of 2 physical panels in DRM level and compositors level.
+>
+> It simplifies the compositor, but it complicates the kernel code.
+> Handling this exctra flag becomes non-obvious, sorry. Also, how does all
+> of this map to any other vendor? Or to the case of non-DCS controlled
+> DSI output?
 
-The AXI DMA engine already reports how many bytes it wrote into the buffer
-through the standard dmaengine residue mechanism. Compute the RX frame
-length as the posted buffer length minus result->residue, which is
-independent of the status/control interface.
+Not sure what's the case of other SoC vendors. But this use case is only
+a specific usage of bonded-DSI. So other SoC can support this case in
+theory as long as bonded-DSI is supported. For non-DSC case, there is
+just no extra DSC configuration. As the data is sent out by left/right tile=
+,
+wrapped in DSI packet. The VSYNC/HSYNC singal is sent on every
+DSI port, no matter it is single panel with dual-DSI port, or dual panel
+case.
+>
+> > >
+> > >
+> > > Also please note that the are other possible configurations. For
+> > > example, for some time I've had a setup using two Raspberry panels
+> > > attached to two DSI hosts for exactly the same purpose (please check,=
+ I
+> > > think Neil might still have it, or maybe somebody else from the team)=
+.
+> > > Each channel is an I2C-controlled DSI-to-DPI bridge + a DPI panel. I
+> > > understand that it's not your target, but it's something to keep in
+> > > mind. I'd say, the bare minimum would be to resolve a second bridge (=
+be
+> > > it a full bridge or a panel bridge), possibly create a second bridge
+> > > chain (remember, bridges don't support branching, so you are a bit on
+> > > your own here) and at least manually call the callbacks. This would
+> > > ensure that the second panel (or a second bridge) is properly control=
+led
+> > > (and thus would get rid of the second reset GPIO from your patches).
+> >
+> > I asked Neil but he has no idea on this. Per your description, you have=
+ 2
+> > DRM connectors/bridges for 2 physical panels. I guess you have topology=
+:
+> > 1 CRTC + 2*(encoder / connector / bridge). The handling of 2 physical
+> > panels falls into DRM level, not inside panel driver as this patch set.
+> > This 2 methodology does not conflict in theory. Do you see and conflict=
+ in
+> > implementation?
+>
+> Frankly, I don't think that the fake-double-panel sould land. The device
+> has two actual panels, tiled into L+R. So, exporting that information
+> would sounds like a better choice (I might be wrong here, though).
+> It feels like your patchset is trying to cover a single usecase, which
+> is understandable, but it's not a typical way we work (or accept
+> patches).
+>
+> I *think* that the fact that having two panels should be visible.
+>
+> BUT, there is a more important part. From the userspace point of view,
+> you have a stereo monitor, supporting the 3D SBS full mode (and
+> hopefully a single non-3D mode).
+>
+> The compositors need to set DRM_CLIENT_CAP_STEREO_3D, then it will see
+> the 3D mode, etc. All other compositors will see a non-3D mode,
+> outputting the same image to both eyes.
 
-Drop the descriptor metadata lookup, which was only used for this purpose.
-Detect a failed transfer from dmaengine_result.result instead of the
-metadata pointer return value, and remove the now unused LEN_APP macro.
+I am confused about this. Having two panels visible to user space, do you
+mean we just exposing the 3D capability of a single panel or just expose
+2 panels? DRM_CLIENT_CAP_STEREO_3D is the flag to notify monitor
+to display content with 3D mode, not for 2 panels use case.
 
-The transmit path is unaffected. It still passes APP metadata for checksum
-offload and derives its length from the skb.
+If exposing 2 panels to user space, we need 2 DSI encoders. While only clon=
+e
+mode is supported with single CRTC. So we have to use 2 CRTC pipeline
+for the 2 panels, which is complicated for composer. And not sure the 2
+pipelines can be aligned in vsync timing, sharing DSI0 clock to DSI1 is
+enough?
 
-Fixes: 6a91b846af85 ("net: axienet: Introduce dmaengine support")
-Reviewed-by: Radhey Shyam Pandey <radhey.shyam.pandey@amd.com>
-Reviewed-by: Suraj Gupta <suraj.gupta2@amd.com>
-Signed-off-by: Srinivas Neeli <srinivas.neeli@amd.com>
----
-Changes in v3:
-- Drop the "including multi-descriptor frames" claim from the commit
-  message. This patch only removes the RX length dependency on the
-  APP words, which are not populated when the AXI4-Stream
-  status/control interface is absent. RX frames spanning multiple
-  BDs in one dmaengine descriptor are not handled correctly by the
-  existing code either. That pre-existing issue will be addressed in
-  a separate series.
-- No functional change from v2.
+Wrapping 2 panels under a single panel device, and exposing 3D capability
+looks more promising. It is a very specific case for bonded-DSI, but
+VR/XR is ubiquitous and can be matched to this bonded-DSI use case perfectl=
+y.
 
-Changes in v2:
-- Refresh the patch against next-20261120 to address the reported
-  git am failure. No intended change to the RX logic.
-base-commit: 909ef7a9a30fa139e69e555e3606680f5cca7726
-
-Apply failure reported in:
-https://lore.kernel.org/lkml/20261123140311.GB31322@horms.kernel.org/
-
-This patch was originally posted as part of the MCDMA series and can
-be applied independently of the other patches in that series.
-https://lore.kernel.org/lkml/20260818174151.1608971-4-srinivas.neeli@amd.com/
----
- drivers/net/ethernet/xilinx/xilinx_axienet_main.c | 14 +++++---------
- 1 file changed, 5 insertions(+), 9 deletions(-)
-
-diff --git a/drivers/net/ethernet/xilinx/xilinx_axienet_main.c b/drivers/net/ethernet/xilinx/xilinx_axienet_main.c
-index 7e83c4b5f193..5b4998e2ca14 100644
---- a/drivers/net/ethernet/xilinx/xilinx_axienet_main.c
-+++ b/drivers/net/ethernet/xilinx/xilinx_axienet_main.c
-@@ -55,7 +55,6 @@
- #define TX_BD_NUM_MAX			4096
- #define RX_BD_NUM_MAX			4096
- #define DMA_NUM_APP_WORDS		5
--#define LEN_APP				4
- #define RX_BUF_NUM_DEFAULT		128
- 
- /* Must be shorter than length of ethtool_drvinfo.driver field to fit */
-@@ -1219,30 +1218,27 @@ axienet_start_xmit(struct sk_buff *skb, struct net_device *ndev)
- static void axienet_dma_rx_cb(void *data, const struct dmaengine_result *result)
- {
- 	struct skbuf_dma_descriptor *skbuf_dma;
--	size_t meta_len, meta_max_len, rx_len;
- 	struct axienet_local *lp = data;
- 	struct sk_buff *skb;
--	u32 *app_metadata;
-+	size_t rx_len;
- 	int i;
- 
- 	skbuf_dma = axienet_get_rx_desc(lp, lp->rx_ring_tail++);
- 	skb = skbuf_dma->skb;
--	app_metadata = dmaengine_desc_get_metadata_ptr(skbuf_dma->desc, &meta_len,
--						       &meta_max_len);
- 	dma_unmap_single(lp->dev, skbuf_dma->dma_address, lp->max_frm_size,
- 			 DMA_FROM_DEVICE);
- 	skbuf_dma->skb = NULL;
- 
--	if (IS_ERR(app_metadata)) {
-+	if (result->result != DMA_TRANS_NOERROR) {
- 		if (net_ratelimit())
--			netdev_err(lp->ndev, "Failed to get RX metadata pointer\n");
-+			netdev_err(lp->ndev, "RX DMA transfer failed\n");
- 		dev_kfree_skb_any(skb);
- 		lp->ndev->stats.rx_dropped++;
- 		goto rx_submit;
- 	}
- 
--	/* TODO: Derive app word index programmatically */
--	rx_len = (app_metadata[LEN_APP] & 0xFFFF);
-+	/* Actual length = posted buffer length - residue. */
-+	rx_len = lp->max_frm_size - result->residue;
- 	skb_put(skb, rx_len);
- 	skb->protocol = eth_type_trans(skb, lp->ndev);
- 	skb->ip_summed = CHECKSUM_NONE;
--- 
-2.43.0
-
+>
+> > >
+> > > > The pic_width is used to calculated DSC parameter for DPU DSC contr=
+oller
+> > > >  together with panel's parameter. While panel driver that support d=
+ual
+> > > > panel shall provide slice_width parameter of single panel. This pat=
+ch
+> > > > only impact DSC configuration, so crtc is not aware of it and not i=
+mpacted
+> > > > by it.
+> > > >
+> > > > While the DSI panel driver should manage two panels togehter.
+> > > > 1. During probe, the driver finds the sibling dsi host via device t=
+ree
+> > > > phandle and register the 2nd panel to get another mipi_dsi_device.
+> > > > 2. Set dual_panel flag on both mipi_dsi_device.
+> > > > 3. Prepare DSC data per requirement from single panel.
+> > > > 4. All DSI commands should be send on every DSI link.
+> > >
+> > > broadcasting of DSI commands is controlled by the DT flag.
+> >
+> > Do you mean the property, qcom,sync-dual-dsi? It is QCOM specific
+> > feature to send DSI commands twice in host driver. It can be done
+> > in panel side as well. The bonus to do in panel side is that the
+> > panel driver is more generic and can work with other SoC in theory.
+> > And the DSI commands can be handled together with regulators
+> > etc for 2 physical panels in a centric way. The panel driver is
+> > more self-contained, minimizing dependency on the dsi host.
+>
+> And then the panel driver becomes specific to the L+R configuration.
+>
+> >
+> > >
+> > > > 5. Handle power supply for 2 panels in one shot, the same is true t=
+o
+> > > >    brightness.
+> > > > 6. From the CRTC's perspective, the two panels appear as one wide d=
+isplay.
+> > > >    The driver exposes a DRM mode where the horizontal timings (hdis=
+play,
+> > > >    hsync_start, etc.) are doubled, while the vertical timings remai=
+n those
+> > > >    of a single panel. Because 2 panels are expected to be mounted i=
+n
+> > > >    left/right position.
+> > > >
+>
+> --
+> With best wishes
+> Dmitry
