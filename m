@@ -1,57 +1,54 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797239281;
-	b=oJeyGumYjb/gFy+xxDrvga81uzWWTnLnV8AhAgOt+aOf9heSJGSS5SjNZbfvxuvzV/C/
-	 oul9j7ZMRvPOn7jokG4z8oJXeK5TY6xlZnHxBnL6bY01bfDI3cMz3RFk7IYZrHUv9ngvr
-	 xWHxaLGdieNOc6FC+mTK34lIJ+eLWnWSjHjDlzK9FogJW6WQ7E0DSA0xtkPDjohn5H0jc
-	 JmBAk8A+Jf9DjC//3voGioacZ1TPaFV/WZ5+DHB44UsWnxw0FWvMgcGIcEAa0isDf/6ew
-	 wbh8qufIk89AMi/JNMY+KclVi+gFL8r8flMwDkbnIZJ8arJc5qsZVVjZGTgOd6Z3aeQ==
+	t=1797239284;
+	b=xuMWBxtrzqLMYz3zm5pRJgZfeGz8J0YJwy5oDlxV19HUNP4N4Wew2LBk0NyveY/F4bhX
+	 gHM38rbHOWRj8AFk45NHHu+p8RJ01TpBx9B+gYpzWafwW3D/yuzwDUApMsf9Im0p+aBr0
+	 VM4eJZOR/oXaKGUgk1pU+38af/8eGBMQEMsZJVf7/qovE85FI9MXoLdrl2T6uPOkZQs4U
+	 piBGZwyaEZoy8RZ8bSCe8rJTZxFjwdzF82GVu4fcgVy6m6dw01UpTrf7CCv5iMjkgA5P/
+	 d8++Tx1NLV9Rl4H+Z2+xiy7YsdGmnvAmUfi6WBGZ3SH6PigdKc/3LzsvvczHp+1wk5g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797239281;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797239284;
 	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
 	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=1VPypzF7Wd0LuCO4YapY3Tx0FeHVoJAEoPpL94gNH1Y=;
-	b=Nga859oxZ0/zjjiOWcGdPTzxZtoMbdGPpim88+nvnA0vPIznRdfNc1AlyxBtqN57FU44
-	 clA2JAXY/4G8r1UUt1tDXNouFYEZ1YMbp1bSOdedbUvYT0sedwdPR4km13m5v896t4p7M
-	 RbE3QtoVXw0ZNak3nknliQlVnRTAKqfK7tlLOjipMtriM216vpOinHXHJTFmxKXPz4BFw
-	 S0mSc7ZgVNiAeArTMqxa6r80FMyqO21JyrLE48G+u+9pbjq+OI3bT/Pp8BuPhxorVapi8
-	 V+/bzJJRPh5A9LFmJNLkdOflHJQKghBkBQpL1fMkmKS2qYFnAdkDoI/xbN/bUTk1Rzg==
+	bh=MnMebi42bLzzUgDZbI6jsVgjA/4go0uc0nvUjyZoFHs=;
+	b=ZBpVQdkFBvVJoI4l7ApipZBPOdOXKgPzTcyWZsOIQ76YeD612Upw7uifSOTSG0H9c/gd
+	 xGTbTEKVeR9bznq8t6q/5DdQKoLJbDIkDP9jZETeeqksxAMkdHrdtvz0FBr+Y2/AnzWKU
+	 7kso+MCRuMWgcfZ1a5Q4BmTl+FJzmCclfsa6V/75ZJO7ItDOV0sBsMHmNto2f6zVlpR3M
+	 DJu/g3qb3FkBXWuFI3/mksyxjYXDfn/SX+eZJW/2mFASSen+tIDwf+V7F/fiYGo3AQ4x1
+	 M4DqQZhAxzB7PwdKo5WcaRV4WRC6NHtschSpwKLznBYNyDQT9zoXuINa2SldcwfYm1g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="AEkz4l/y";
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=I89Xrtx0;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 378216070426;
-	Mon, 14 Dec 2026 09:08:01 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3AD526073948;
+	Mon, 14 Dec 2026 09:08:04 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=AEkz4l/y
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 6494F1F02824;
-	Mon, 14 Dec 2026 09:08:00 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=I89Xrtx0
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 6991C1F0283E;
+	Mon, 14 Dec 2026 09:08:03 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797239281;
-	bh=1VPypzF7Wd0LuCO4YapY3Tx0FeHVoJAEoPpL94gNH1Y=;
+	s=k20260515; t=1797239284;
+	bh=MnMebi42bLzzUgDZbI6jsVgjA/4go0uc0nvUjyZoFHs=;
 	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=AEkz4l/yppWfetrcI+09K2beLrUdu2gYmSk7o9FJcy+pjtsFe9/GRO5laTqjV8dGa
-	 qnWTfM9WhskE/yufP3WXqUNiNldLV+gPyqgPBNlpcp3WUzm8Sg2Prh2Sp/6MWKzVPV
-	 Iw8Zg3A5K+M5MyWMFatTcH05LixZsKV+YbB5N87dJZyx2JxGrrFw2i+YMx0u8ZgxeY
-	 KTUwZRgJr+wAqTQ7//o6XadJwtCLRYZPm4siFutHxUvht3a87LFeH6oOQCxNL1brJs
-	 Ea6P+O6zInYNei0CTzoDV/ff7bNZ1KsRrkd+/VNlkf4QFchxKiIRcN+skoROscB0K5
-	 BVUAcqc4OTcUw==
-Date: Mon, 14 Dec 2026 10:07:58 +0100
+	b=I89Xrtx091ZdmxP6zXIiBeJGJEX/CZdIos4FtXY9aZOYr9/HNwL3PNTPHESfoUhBO
+	 6xrkzzxYyefh6MlMSomMR4RHvGq8ilcbCeDki2FbrAOrVqCREmgDJ2eQcwJQ0WQlEr
+	 8ySt81sElkHcHaXOk1dxVgyhxlrX5dTAXUHf3NlwPcbY42v+Je2O0c47U7CtHk5BAe
+	 azzx7z6yTLfIBbDmy02jLVGs0e0ydRG6h/iYr0mMowDiFNfWTfN5CcZgRF4Ch6IV6T
+	 TE09h0/b5NBz1ipAk6TIEj1coPvF/SUuAsvhNVuV3YhaNd0voK4mrXh1TjuN7DX6AJ
+	 qrbgOInYDUJ4g==
+Date: Mon, 14 Dec 2026 10:08:01 +0100
 From: Krzysztof Kozlowski <krzk@kernel.org>
-To: Hao Jiang <haojiang@stu.pku.edu.cn>
-Cc: linux-media@vger.kernel.org, linux-arm-kernel@lists.infradead.org, 
-	Tiffany Lin <tiffany.lin@mediatek.com>, Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>, 
-	linux-mediatek@lists.infradead.org, Matthias Brugger <matthias.bgg@gmail.com>, 
-	Andrew-CT Chen <andrew-ct.chen@mediatek.com>, linux-kernel@vger.kernel.org, 
-	Yunfei Dong <yunfei.dong@mediatek.com>, 
-	AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>, Mauro Carvalho Chehab <mchehab@kernel.org>
-Subject: Re: [PATCH] media: mtk-vcodec-enc: unregister device before m2m_dev
- release
-Message-ID: <20261214-liberal-muskox-of-stamina-84c1a8@quoll>
-References: <20261212093104.2754350-1-haojiang@stu.pku.edu.cn>
+To: Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>
+Cc: linux-kernel@vger.kernel.org, 
+	Mauro Carvalho Chehab <mchehab@kernel.org>, Yemike Abhilash Chandra <y-abhilashchandra@ti.com>, 
+	linux-media@vger.kernel.org, stable@vger.kernel.org
+Subject: Re: [PATCH] media: ti: vpe: request IRQ after the slice is
+ initialized
+Message-ID: <20261214-zippy-powerful-bull-4e3abf@quoll>
+References: <20261212035030.2885262-1-yuanfuxie@stu.pku.edu.cn>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -63,69 +60,88 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset=utf-8
 Content-Disposition: inline
-In-Reply-To: <20261212093104.2754350-1-haojiang@stu.pku.edu.cn>
+In-Reply-To: <20261212035030.2885262-1-yuanfuxie@stu.pku.edu.cn>
 
 
-On Sat, 12 Dec 2026 17:31:04 +0800, Hao Jiang wrote:
-> mtk_vcodec_enc_remove() calls v4l2_m2m_release() on dev->m2m_dev_enc
-> before video_unregister_device().  v4l2_m2m_release() frees the struct
-> v4l2_m2m_dev that v4l2_m2m_init() allocated in mtk_vcodec_probe(), while
-> the video device is still registered, so v4l2_open() still accepts opens
-> until the later call returns.  A userspace open() that lands in this
-> window reaches fops_vcodec_open(), which passes the already freed
-> dev->m2m_dev_enc to v4l2_m2m_ctx_init() and stores it in the new context.
-> The following close() calls fops_vcodec_release(), v4l2_m2m_ctx_release()
-> and then v4l2_m2m_cancel_job(), which takes &m2m_dev->job_spinlock on the
-> freed object.
+On Sat, 12 Dec 2026 11:50:29 +0800, Yuanfu Xie wrote:
+> vip_probe_slice() registers vip_irq() with devm_request_irq() before it
+> fills in the slice data that the handler reads:
 > 
-> A KASAN report from a debug kernel is included below.  The object is the
-> kmalloc-1k allocation from v4l2_m2m_init(), freed by
-> mtk_vcodec_enc_remove(), and read again from the release path.
+> 	ret = devm_request_irq(&pdev->dev, dev->irq, vip_irq, 0, ...)  :3502
+> 	...
+> 	dev->shared = shared;                                          :3515
+> 	vip_top_reset(dev);                                            :3518
+> 	dev->parser = parser;                                          :3530
 > 
-> Unregister the video device before releasing the m2m device, so that the
-> window no longer exposes an openable device.  Moving
-> video_unregister_device() to the top of mtk_vcodec_enc_remove() is safe:
-> at that point dev->vfd_enc, dev->m2m_dev_enc and dev->encode_workqueue
-> are all still valid, video_unregister_device() itself does not touch the
-> m2m device or the workqueue, and v4l2_m2m_release() is still called once
-> by mtk_vcodec_enc_remove().  The probe error path needs no change because
-> it only runs when video_register_device() failed and the node was never
-> published.  This change only closes the open-in-window path; it does not
-> extend the lifetime of m2m_dev past removal for descriptors that were
-> already open before the unbind, which are released after
-> mtk_vcodec_enc_remove() returns and are outside the scope of this patch.
+> The IRQ is requested without IRQF_NO_AUTOEN, so __setup_irq() starts it
+> and the handler can run on another CPU as soon as devm_request_irq()
+> returns.  vip_irq() only checks dev->shared (:1189), which is set at
+> :3515, so between :3515 and :3530 the handler passes that check while
+> dev->parser is still NULL.  If the slice status register has the parser
+> interrupt bit set, vip_irq() calls handle_parser_irqs() (:1203), which
+> does reg_read(parser, VIP_PARSER_FIQ_STATUS) at :1090 and dereferences
+> the NULL dev->parser:
 > 
-> Fixes: 4e855a6efa54 ("[media] vcodec: mediatek: Add Mediatek V4L2 Video Encoder Driver")
-> Reported-by: Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>
-> Signed-off-by: Hao Jiang <haojiang@stu.pku.edu.cn>
+>  BUG: KASAN: null-ptr-deref in vip_irq+0x239/0xe80 [ti_vip]
+>  Read of size 8 at addr 0000000000000000 by task vip_irq_fire/80
+> 
+>  Call Trace:
+>   <TASK>
+>   vip_irq+0x239/0xe80 [ti_vip]
+>   __handle_irq_event_percpu+0x115/0x430
+>   handle_irq_event+0x59/0xc0
+>   </TASK>
+> 
+> Nothing in vip_probe_slice() disables the slice interrupt source or
+> clears its status word, so the handler sees whatever the reset default or
+> the bootloader left enabled and pending.  A parser interrupt that is both
+> pending and enabled when devm_request_irq() returns is delivered to the
+> handler inside the window above.
+> 
+> Request the IRQ at the end of vip_probe_slice(), after the parser,
+> scaler and CSC blocks of the slice have been allocated and published, so
+> that the handler cannot run before those are set and the 200-250 us wait
+> in vip_top_reset() no longer overlaps a live handler.  dev->ports[] is
+> filled later, from vip_probe_complete() through alloc_port(), and is not
+> covered by this change.  Earlier allocation failures now happen before
+> the IRQ exists, so probe has nothing extra to unwind; a failing
+> devm_request_irq() returns the error and the driver core releases the
+> devres allocations as before.
+> 
+> Line numbers above are v7.3 line numbers; the same statements sit at the
+> same line numbers on master b3b75d4f18c4.
+> 
+> Fixes: fc2873aa4a21 ("media: ti: vpe: Add the VIP driver")
+> Cc: stable@vger.kernel.org
+> Signed-off-by: Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>
 > ---
-> Tested in QEMU on Linux 7.4-rc6 (292ac9b693fa) with CONFIG_KASAN=y,
-> CONFIG_DEBUG_SHIRQ=y, CONFIG_LOCKDEP=y, CONFIG_DEBUG_OBJECTS=y and
-> CONFIG_PROVE_LOCKING=y, using a stub platform device that provides the
-> SCP/rproc, clock, MMIO and IRQ resources mtk_vcodec_probe() needs.
-> Without the patch, opening and closing the still registered video device
-> inside the remove window produces the KASAN report below 3/3 times; with
-> the patch, the same in-window open fails (24/24 attempts) and no report
-> appears 2/2 times.
+> Tested in a QEMU guest on a v7.3 kernel with KASAN and lockdep, with
+> ti-vip.ko built out of tree from the unmodified v7.3 sources.  The device
+> is synthetic: a reserved MMIO page (memmap=64K$0x10000000) holding the
+> VIP PID and a latched parser status bit, two virtual IRQs from
+> irq_alloc_descs(), and a CPU1 kthread raising the slice-0 IRQ through
+> generic_handle_irq().  The stub never writes VIP_INT0_ENABLE0, so the
+> line stands for a source that is both pending and enabled.  The
+> unmodified module produced the report above in 4/4 runs.
+> 
+> Those runs also loaded a 2000 ms kretprobe (max_hits=2) on
+> usleep_range_state().  Hit #1 is the return of its call in
+> vip_top_vpdma_reset() (vip.c:524), before any slice is probed; hit #2 is
+> the return of its call in vip_top_reset() (vip.c:502) inside the window.
+> In all four runs the report came after hit #1 resumed and before hit #2
+> fired, i.e. from the natural 200-250 us wait with no stall active; no run
+> without kprobe_widen.ko was made.
+> 
+> With this patch applied, the same test ran the full IRQ storm with no
+> report in 1/1 run, and hit #2 did fire and stall the rest of the window.
+> Both builds are warning-free with W=1.  On master b3b75d4f18c4 the patch
+> applies cleanly and checkpatch --strict reports nothing for the diff.
+> 
 > A reproducer is available privately on request.
 > 
-> [   11.179225] BUG: KASAN: slab-use-after-free in _raw_spin_lock_irqsave+0x3b/0x60
-> [   11.179246] Read of size 1 at addr ffff88800c1f4230 by task sh/105
-> [   11.179592]  v4l2_m2m_cancel_job+0x97/0x320 [v4l2_mem2mem]
-> [   11.179734]  v4l2_m2m_ctx_release+0xd/0x30 [v4l2_mem2mem]
-> [   11.179779]  fops_vcodec_release+0x75/0x160 [mtk_vcodec_enc]
-> [   11.179815]  v4l2_release+0x12b/0x1a0
-> [   11.179831]  __fput+0x1f1/0x4b0
-> [   11.180238]  v4l2_m2m_init+0x45/0x1c0 [v4l2_mem2mem]
-> [   11.180268]  mtk_vcodec_probe+0x469/0x710 [mtk_vcodec_enc]
-> [   11.180509]  kfree+0x31f/0x500
-> [   11.180518]  mtk_vcodec_enc_remove+0x50/0xc0 [mtk_vcodec_enc]
-> [   11.180603]  which belongs to the cache kmalloc-1k of size 1024
-> [   11.180610]  The buggy address is located 560 bytes inside of
-> [   11.180610]  freed 1024-byte region [ffff88800c1f4000, ffff88800c1f4400)
+>  drivers/media/platform/ti/vpe/vip.c | 10 +++++-----
+>  1 file changed, 5 insertions(+), 5 deletions(-)
 > 
->  drivers/media/platform/mediatek/vcodec/encoder/mtk_vcodec_enc_drv.c | 6 +++---
->  1 file changed, 3 insertions(+), 3 deletions(-)
 
 You sent multiple independent patches, to multiple independent
 subsystems. The amount of these patches clearly suggest this was
