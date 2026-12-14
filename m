@@ -1,54 +1,55 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797239274;
-	b=p+BYSFoTzNubrtLRDhMfNIMFi2g/vt803rn3DtFK5gGbMfBiJUAgV9nA+78HlGkcVO7F
-	 hXoqunE9hQzfY00eJ4Vm4UF98RPg/PGEuHExyeJLySizezPZcvAPj6J4/Cd+SkxPkg9oA
-	 Ac4PTD1l4nzjwxGEsyplk+P4aqM+AO7Mg5wSg7lc9TIIjkd6ahFS+czlvfUWvmDg9nHxU
-	 1t90upNuC0Ii0dHG/5BLvbfwsZeb3onvZsou9I2izgKquGgAPvBkO+drD+CwhKwam6aJm
-	 bMi0koO1NaI2WnY4vWANsY1DX0irqe4OsXQp000eEfkum6iE/GTiEsJEtWMlkTZ3Azw==
+	t=1797239272;
+	b=I0+E+yIY+VKkdVRKYiQGkH2kUbnmllXgQyCefUYa9J74pn41+2PfWn8YL0PD74FNAzTM
+	 RLQBqyWBmYcp7sb86the6JqDb5mh9REzdfEgjYUyNgH8Q3302u/SDJwpqQDkr/dLmQmTW
+	 ptZXrbAdL1JAPwEHkq/tkl3wvUx8lGescHKAEXNT8Dr/v4YCGMgb399b4lUu9VspR6K1w
+	 dFkW8EU7r3seAtQgyTfYbVI24b/w1XQAk+39dS2sCIyYhygyfYYUwhZfwwn2w0NI1KG05
+	 QLxXh+hwcPt5QbZ7tFfq9n4JawbZiMF7gIqcRO9mFWvP0ZKVf6b0qZtwfaUN1kZqDgQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797239274;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797239272;
 	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
 	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=VlO4VG+9WtSi9eDubrPWkogvEeK/kMQ7Eni2CM4a1Lk=;
-	b=w8EelXvSeC940KlI0o3AJK0i2X1IH0y2PNFTvZqIanfHRto+1Hg5ZXx0UWz7faJdboIV
-	 moDRz6ydae0O/VIKcgl5+XkQOnHIrL43RJEc3j4p2nqfn07Y7x9/huQgb2L3hJogImJjz
-	 4pnLAToieNRGBC1hlmjqMVOCbfiUAa5XjUJ1LknWFFAvwTEzc1ubQ32NCJkawHfVWIKwO
-	 jVjy0RBUzc7V8KHkWEBqi/65P5QPIag3Rp2JNga3+J9mjU1H8vNV5awNcZfjm1T6wcNBm
-	 F310KXtXUHVvVc5IT1kMxfuisNsRQuOm5psAfXt7jWC36MBz8WqBc5hFl8RtwfwKIhw==
+	bh=IjWOPvPGV3GSVw1jN52Y13IFbxPG4YWRcvE22ioUa1Y=;
+	b=DGhD7RbGEi2MrRO1vKQ0QgecrSLkvJLCzHuLjzkXLdSZosZ12Oq3Jw2fVUOKiT8li3+N
+	 BIyGCvq1fd8wP5DgnxVCteaFvSeoM8xpDtOFTVMt5x8jV68xd6stzAZ+LcEfY8hFr8hiX
+	 QEiLYDYD8ruP55/HjLWr2ikwktXDIcLaF7ceqmD5mQ3Uswes+eb2VL5pTmcC2+uDYNshe
+	 2fDkPhGHXwtRTfjYvrZ4nAwAv35Z+TdcHxhn+7D9yAtSNDuXh/l/nyylP2dD3QJP00Z2e
+	 lpEt3WQ/gsmcpwjEa8THq2DJuQcN8LEys8qFEF75TmfAvqfxdlx+T8gfBOK8HhEhkQQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ZPAfYovd;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=dhHqTZ0G;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5FEB860A3835;
-	Mon, 14 Dec 2026 09:07:54 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D7A5160A261C;
+	Mon, 14 Dec 2026 09:07:52 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ZPAfYovd
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 86B801F01823;
-	Mon, 14 Dec 2026 09:07:53 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=dhHqTZ0G
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 23B431F01566;
+	Mon, 14 Dec 2026 09:07:51 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797239274;
-	bh=VlO4VG+9WtSi9eDubrPWkogvEeK/kMQ7Eni2CM4a1Lk=;
+	s=k20260515; t=1797239272;
+	bh=IjWOPvPGV3GSVw1jN52Y13IFbxPG4YWRcvE22ioUa1Y=;
 	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=ZPAfYovdRogN0UFL5rv5tuRJaGd5rKnWD4YymqPHYHN31DltGYuWrpfvVwLvJDO4S
-	 9bqjpFPouIi9lYWTzSDSFfp9pFiHppOLEKr00vcTkOchw7HHXf+5xUIS7SrKDbnvSo
-	 5FJisqtCW81cIfTHBfMQn4n8ouykwX8vP9Qqkg7ga3NLdmqa5X0SewE0/YiZzsrcqW
-	 +MjxfBqzW++SpvL+M8+CBzgQ0gONvvg5OMtehp4G98kCbfS/L8RFGBe+ZVGuA29IRu
-	 kv35UTWLqHxyhteCdxVvliJWvc3mHMIzkHV1vlaEUBe+LGfsgl6BGNpFDBnFaAqqXx
-	 prXCsXej8RaLw==
-Date: Mon, 14 Dec 2026 10:07:51 +0100
+	b=dhHqTZ0GXIvpcUJvrhSIQrxr9lsAoZD9IwsA+/9d2d3fNw3CAFsT758Px92Y+hcLL
+	 sEEBO2TKXlAUYDb/vU7Wv6ltRxsPIwrMjwKKlhZ17dsmvK9eig//0lCkjZkd1+sr/Z
+	 73414ON4DexaH9CVhUW0EGe236Xc+h7YEm0TTtMXS95jf24kXftdoZT1ks75BLc8xs
+	 tM1OTkL4qB9kUZMrBNHSjWc75QnBKqFpI03xjGcPSJ0c+wpbm1mOciLTzaDDIOOHfT
+	 fO06rkDZTWFUwxOq396Lre4cGVyD09mwmIkN2Vm9lzO4Uod+gDINeI9kZE6pvHYi93
+	 4moqnqpp6hCpQ==
+Date: Mon, 14 Dec 2026 10:07:50 +0100
 From: Krzysztof Kozlowski <krzk@kernel.org>
-To: Hao Jiang <haojiang@stu.pku.edu.cn>
-Cc: Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>, 
-	Jaroslav Kysela <perex@perex.cz>, linux-kernel@vger.kernel.org, Takashi Iwai <tiwai@suse.com>, 
-	Liam Girdwood <lgirdwood@gmail.com>, linux-sound@vger.kernel.org, Mark Brown <broonie@kernel.org>, 
-	Kiseok Jo <kiseok.jo@irondevice.com>
-Subject: Re: [PATCH] ASoC: sma1307: unregister component in i2c remove
-Message-ID: <20261214-aquamarine-junglefowl-of-kindness-b7d6a3@quoll>
-References: <20261212092910.2753319-1-haojiang@stu.pku.edu.cn>
+To: Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>
+Cc: linux-kernel@vger.kernel.org, linux-arm-kernel@lists.infradead.org, 
+	Alexey Charkov <alchark@gmail.com>, Thomas Fourier <fourier.thomas@gmail.com>, 
+	stable@vger.kernel.org, dri-devel@lists.freedesktop.org, linux-fbdev@vger.kernel.org, 
+	Helge Deller <deller@gmx.de>
+Subject: Re: [PATCH] fbdev: vt8500lcdfb: init waitqueue before requesting the
+ IRQ
+Message-ID: <20261214-bold-flawless-ibis-29dbcb@quoll>
+References: <20261214082856.2496859-1-yuanfuxie@stu.pku.edu.cn>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -60,62 +61,35 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset=utf-8
 Content-Disposition: inline
-In-Reply-To: <20261212092910.2753319-1-haojiang@stu.pku.edu.cn>
+In-Reply-To: <20261214082856.2496859-1-yuanfuxie@stu.pku.edu.cn>
 
 
-On Sat, 12 Dec 2026 17:29:10 +0800, Hao Jiang wrote:
-> sma1307_i2c_remove() only cancels the fault work and never unregisters the
-> ASoC component.  The i2c core releases every devres entry attached to the
-> client device right after ->remove() returns (devres_release_group() in
-> i2c_device_remove()), before the component devres action runs.
-> sma1307_setting_loaded() allocates sma1307->set.header and sma1307->set.def
-> with devm_kzalloc() on that same device whenever sma1307_reset() reloads the
-> firmware setting, so a userspace write to the "Reset Switch" ALSA control
-> that is still in sma1307_set_binary() keeps reading sma1307->set.def after
-> the devres group has freed it.
+On Mon, 14 Dec 2026 16:28:56 +0800, Yuanfu Xie wrote:
+> vt8500lcd_probe() requests the LCD interrupt with request_irq() before
+> init_waitqueue_head() initializes fbi->wait, and probe never masks or
+> clears the LCDC interrupt status, so an interrupt left pending by the
+> bootloader reaches vt8500lcd_handle_irq() while the wait queue is
+> still zeroed.  wake_up_interruptible() then treats head.next == NULL
+> as a list entry and crashes in hard IRQ context even when no task is
+> waiting.
 > 
-> The report below was reproduced on Linux 7.4-rc6 (292ac9b693fa) and on
-> current mainline (07aa4b02beee) with the unmodified sma1307 module.  The
-> freed object is the devm_kzalloc'ed sma1307->set.def and the freeing task is
-> the sysfs unbind, while the read is in the ioctl task.
+> Initialize the wait queue before the IRQ is requested; it is embedded
+> and has nothing to release, so the later error paths need no changes.
 > 
-> Unregister the component from sma1307_i2c_remove() before
-> devres_release_group() runs.  snd_soc_unregister_component() drives card
-> teardown synchronously, including snd_card_disconnect_sync() which waits for
-> open control files, so an in-flight control callback finishes before the
-> devres group releases sma1307->set.  The devm_component_release() action that
-> runs later finds no matching component and is a no-op.  The delayed fault
-> work is cancelled first, as tas5805m does.
-> 
-> Fixes: 576c57e6b4c1 ("ASoC: sma1307: Add driver for Iron Device SMA1307")
-> Reported-by: Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>
-> Signed-off-by: Hao Jiang <haojiang@stu.pku.edu.cn>
+> Fixes: d6ff7d0fe22c ("ARM: Add support for the display controllers in VT8500 and WM8505")
+> Cc: stable@vger.kernel.org
+> Signed-off-by: Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>
 > ---
-> Tested in QEMU on Linux 7.4-rc6 (292ac9b693fa) and on current mainline
-> (07aa4b02beee) with a fake i2c adapter, a dummy ASoC card and the unmodified
-> sma1307 module, CONFIG_KASAN=y.  Without the patch the use-after-free
-> reproduces in 3/3 runs on 7.4-rc6 and in 1/1 run on current mainline; with
-> the patch applied it does not appear in 1/1 run using the same test loop.
-> A reproducer is available privately on request.
 > 
-> BUG: KASAN: slab-use-after-free in sma1307_set_binary.isra.0+0xbc/0x250 [snd_soc_sma1307]
-> Read of size 4 at addr ffff88800c71f8d8 by task reproducer/94
-> Call Trace:
->  sma1307_set_binary.isra.0+0xbc/0x250 [snd_soc_sma1307]
->  sma1307_reset+0x3ae/0x860 [snd_soc_sma1307]
->  sma1307_reset_put+0x70/0xb0 [snd_soc_sma1307]
->  snd_ctl_elem_write+0x16c/0x200
->  snd_ctl_ioctl+0x1ca/0xa90
-> Allocated by task 94:
->  devm_kmalloc+0x57/0x140
->  sma1307_reset+0x5c7/0x860 [snd_soc_sma1307]
-> Freed by task 73:
->  devres_release_group+0x144/0x1d0
->  i2c_device_remove+0x67/0xd0
->  unbind_store+0xac/0xb0
+> Compile-tested with the ARM cross toolchain (gcc 13,
+> vt8500_v6_v7_defconfig with fbdev enabled) in default and W=1
+> configurations; the patched object builds without warnings, and the
+> patch applies cleanly to v7.4-rc6 (292ac9b693fa).  Runtime testing on
+> VT8500 hardware was not possible.  checkpatch --strict is clean.
 > 
->  sound/soc/codecs/sma1307.c | 1 +
->  1 file changed, 1 insertion(+)
+>  drivers/video/fbdev/vt8500lcdfb.c | 4 ++--
+>  1 file changed, 2 insertions(+), 2 deletions(-)
+> 
 
 You sent multiple independent patches, to multiple independent
 subsystems. The amount of these patches clearly suggest this was
