@@ -1,125 +1,88 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=170.10.129.124
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.50
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797242850;
-	b=AxR5lGD69D6WP98RI/NelXTs6cGYew+gPcuPipG7l6B5ns7QCS7taQHLRiXKdcgYz3tb
-	 g2M1tbJbRh58tjgKpdNJ5faHFJZew/r6zrzEz47BJplVcyWX8Eanvs2bq2QBAbIp6PWQa
-	 5rk5bz8WXS2g+3zf9Jl5/Tl07bJotjjfaqHT5H1k0s2vmir2kgKGxCCX74m5XFG3YaE3q
-	 NiCeEXnA9vHGWv/yR6nuOQU289kD03bIr9B38CkYEZnufU5+2nnbsaGY0CsPDPhnGUw7t
-	 ul4mCr+Naa93gShoZQZt7cjl/nSRvLrozSqFBLz9+5/RfcMTmXOe8gtVbT6NlvuJG0w==
+	t=1797242938;
+	b=XQw75vvL5R6YWK3ZXMnERwaIwAzds9CsGLtx9Kts/7nmchh/dhZeI4mf+gwMuJZOOeRv
+	 GVSbhMyi2pgnAPSrJzveNOhfnKHEDNksIZ4e19Gi/ZRxu+KknolLMrvjPYSybX6o5ZmxL
+	 y8DWyj8fIN7f3Y0jOlMQ8nab9tOMSqrwAVpgVi0UF7qQoaapZudhDYDYiNmQ/aK8rbJ0u
+	 fAvZqdRFsW86A8RS6uuZRid+TZSBg91IMUXNg27G70YdXe15IXNfbbd9y4tuslafDtMby
+	 lTJPXaFzjOq5zVhfBw1wvjezF6hNBc10708WZaauomWGz0IO+xEtnbqj7/9bweU2lfg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797242850;
-	h=DMARC-Filter:DKIM-Signature:Received:X-MC-Unique:
-	 X-Mimecast-MFC-AGG-ID:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
-	 X-Received:Received:From:To:Cc:Subject:In-Reply-To:References:Date:
-	 Message-ID:MIME-Version:Content-Type;
-	bh=qfkuBKZiH8I1ZieAyFjBxY3+nkkMIxao++bAs/JtIfg=;
-	b=5ZornHuPt9qBRgivVsoU7hkM/Z7ct0PR4i3dZedK73MSPAMzjywxnfcMAOpschVbGO9z
-	 4yrIqzRT79adCHD6AEHD+ta1396aBOwsa6rLad1CeiBuc+TXz37Jgdh16f5M0tyh0bYyE
-	 XGXr0HxwgBPgpn10KlpR3SkXJyZsKnELvEu5Yk1SRPbLP1Lj836NrgBkVbt6eGbnr94Xh
-	 P0UaPk+2epPpBH70APumOvzJSqgrCfEDHlHdfa56CETCSdv7ULPFnKk4Ma2UDIZgsRziN
-	 nlcRkq5JWsBukdqdNSXcEqnxBG1QK9oEiYFIx1aMEImw2PwwxMjGQa4PAPF4Cw8gApw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797242938;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 Message-ID:Date:MIME-Version:User-Agent:Subject:To:Cc:References:
+	 Content-Language:From:In-Reply-To:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=CopzMn3/nFerBnE/GdblZ7zK5v1ArYsfJb6wtirCbOY=;
+	b=11rwsfg43MiFesHN2EXT0sGtBjrgkXFtNSSBqhS9U8SH+7hzvpjqRlFa14OR5rbTEP1m
+	 BqPq9JK6EfPRHwuP9T9STFaercEThz2L5wiFft5vxklUaPcZEvhB3YZG1PHqoI7K03SKc
+	 uMpAbAWWF6CMPHgw7//cYw2M00tm/Jl63uHFtPso9l65rn/rfCaWZRsSMa6rxtAh8yThK
+	 8ylmDlM+LiBYMp7FpYVOY69d1bdodCdLdlO59N9O6n3YxyKv+yBcDfuqGW3KqZCExd6Pm
+	 TWnml99SjIuCKCQ96aoxn3ofTyDbkxFS0HzKiwUZPZm8LhMGtWABZGm55hZKVYIRH7w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=redhat.com;
-	spf=pass smtp.mailfrom=redhat.com;
-	dkim=pass header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=UWPCzqF2;
-	dkim=pass header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=google header.b=GY6LtMmy;
-	arc=none smtp.remote-ip=170.10.129.124
-Received: from us-smtp-delivery-124.mimecast.com (us-smtp-delivery-124.mimecast.com [170.10.129.124])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=moVCDirF;
+	arc=none smtp.remote-ip=209.85.221.50
+Received: from mail-wr1-f50.google.com (mail-wr1-f50.google.com [209.85.221.50])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8BAF9606A31D
-	for <linux-kernel@vger.kernel.org>; Mon, 14 Dec 2026 10:07:29 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8BAF9606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=redhat.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=redhat.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 97918606A327
+	for <linux-kernel@vger.kernel.org>; Mon, 14 Dec 2026 10:08:57 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 97918606A327
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=UWPCzqF2;
-	dkim=pass (2048-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=google header.b=GY6LtMmy
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=redhat.com;
-	s=mimecast20190719; t=1797242848;
-	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
-	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
-	 in-reply-to:in-reply-to:references:references;
-	bh=qfkuBKZiH8I1ZieAyFjBxY3+nkkMIxao++bAs/JtIfg=;
-	b=UWPCzqF2UShJiAC199RA+EdU9hAiNgiH8ZfPAU34dIjUKaMBPRmuPrDKG8YL/vlZBm6urR
-	ex/Aw8GQHD9Pw/xyIB2s0A4E9qgCHnMvwL1x/W7upm2U57k1jM3ktDCRxsqp3DSax4tIMj
-	tj9bigLqJSMhyfnQ/bUZIu7de+dc/7U=
-Received: from mail-wr1-f69.google.com (mail-wr1-f69.google.com
- [209.85.221.69]) by relay.mimecast.com with ESMTP with STARTTLS
- (version=TLSv1.3, cipher=TLS_AES_256_GCM_SHA384) id
- us-mta-341-6sWy86cPPNG_rRDLHWtPvg-1; Mon, 14 Dec 2026 10:07:26 +0000
-X-MC-Unique: 6sWy86cPPNG_rRDLHWtPvg-1
-X-Mimecast-MFC-AGG-ID: 6sWy86cPPNG_rRDLHWtPvg_1797242845
-Received: by mail-wr1-f69.google.com with SMTP id ffacd0b85a97d-48e0fc747a7so2239790f8f.1
-        for <linux-kernel@vger.kernel.org>; Mon, 14 Dec 2026 02:07:26 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=moVCDirF
+Received: by mail-wr1-f50.google.com with SMTP id ffacd0b85a97d-4c8fef0a906so1755240f8f.1
+        for <linux-kernel@vger.kernel.org>; Mon, 14 Dec 2026 02:08:57 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=redhat.com; s=google; t=1797242845; x=1797847645; darn=vger.kernel.org;
-        h=content-type:mime-version:message-id:date:references:in-reply-to
-         :subject:cc:to:from:from:to:cc:subject:date:message-id:reply-to
+        d=gmail.com; s=20260707; t=1797242936; x=1797847736; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:in-reply-to:from
+         :content-language:references:cc:to:subject:user-agent:mime-version
+         :date:message-id:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=qfkuBKZiH8I1ZieAyFjBxY3+nkkMIxao++bAs/JtIfg=;
-        b=GY6LtMmyrW/z20Oxm+7500PeUn5ph7L97OELWtr1obnJBId9pCMV7gQEhA8xv05esh
-         b0YxgMHw8mgHW7G12A7tCncbBqfx0q60iN8qAT4O+TsevwykUzh/EGWVfBDyral90pQ6
-         9HwZZ0fOezKKMxuPAiFJOYjFgwCQv7Sw8y0Dc+nfgKRJVsuOiEm+7KUu0TunAQkDjI6f
-         HVl1gBWy7ayObndXrfyBFnM3oXtKsfHEnqsDiwh1TrVNJIrDh3Dt36iTIyctLpQ123I9
-         ehTzkDSmadG2xnLvkXHCnnx7x8ZqoLuXrTt+nqDc6VNwvu6cNEphzUBfYzc3lioavh0Z
-         Q2cg==
+        bh=CopzMn3/nFerBnE/GdblZ7zK5v1ArYsfJb6wtirCbOY=;
+        b=moVCDirFx/md1t6KbWiTlVfMAv1+qxHoQRswN3s7Yze4p1J99UWYw5UrYsTdopbER6
+         VCA3u5UQnoqPT5JgbYHqv6UbYKYEe1CmKQ6EUqCtI1EN8e/nYno9RndJp32ZTRKQm8AZ
+         nrP+UKLqctVeEMhn5g0K1/QxCtidKZ0UpPa3782ni1d3/qx5C4jA9+HQ0VHqpycyATR2
+         AOQbcryyRP+2t8x+cu5ruagGCq9vLU3CEaF0Y8/zzutCv0VLDHlG/vYbg0YVj4USOmKq
+         /EsAZFM1qtI/9qPHhgoM5HVlVVmyGks5J3n+ou0O6PPMi8V6bc1udYgDYGBO36pW23sa
+         MBHQ==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797242845; x=1797847645;
-        h=content-type:mime-version:message-id:date:references:in-reply-to
-         :subject:cc:to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=qfkuBKZiH8I1ZieAyFjBxY3+nkkMIxao++bAs/JtIfg=;
-        b=CpUmgIKOtE1B/15wU1X7kIseJXT0Qc7t8OOfMLskYUYrp3slj1ciX2FCkoQDB42ORu
-         zirB5+9gngtOTLYst6fRZGT7IbK//oIbyrasv8JailfNxpDaNexuizQaXiETchozcdXX
-         byshMW39MPGc2wctdobq8H4o2wIe2VXu1Dp7MKv7GzDffT35exjvjP9OklAt1vqx51pO
-         xwEQVluM8YcaFkqIoEaibHFYzrzyuDEzrkJb4J8InOmhF+IaSgtEONhzyYMDBQu6uq2b
-         kESVpe61LxDAfQzDGvlnMSHkGRiZQfFOoy03BFW51KNbY8vOeqZCxdv1nSYljBGPeclA
-         KmTw==
-X-Forwarded-Encrypted: i=1; AL+hErHDWyEnO0A4MdC34n9AYQ8vM7KcUjqBKNW8SY+5AbZkqzNYMTlOAXE9Q5GiXHYoNF8RrzHswTTEI0PWQNs=@vger.kernel.org
-X-Gm-Message-State: APuU4Z9a2n+3ZAQg96QnqOGr5Lh2xpAWzoa7EAP1t+W61YGNuH8rk0bZ
-	9NU5nigy+EKUjyqR3G5RP/wPc60MaCpMZQMA33hY2FX4KrPXbF9yB7UxOlZyVhIJbHieQHeAyDo
-	egP8FWhFrQCTwJo8qYODaxsQfzpNh7LzMQHj/H4LhQMA6Xig7dXQySRlAPMy0oixxEA==
-X-Gm-Gg: AZFdTZdBRDQGVB83w0ZKeeXKo3prHuPFaPUxqtcR5er68mxRM9f7gqmZ1ul8qwePY+N
-	e1j1w8JK1awY5CNCGSqOXKyQEEff6FnmI+/o0xxtfLA92l8T7cFn9r84ljrmZ5h8agIH897AH+f
-	iFiPUx+kx1Q1sa83vOGoczl9C8OcE5FJYDvL30aIVqhhGhqxNyZQ1i0/W38J6EoyGld8nSOnj+Y
-	UuQ4R6WH2/NsaHjem04CGA0l4YeLlX3c+OwM19yEsFj8tFX3VkwLECIEEi5Vb+oF+CvUy+hkX6x
-	yHoowkYkY+kUHXvD54hfd4b3jLZ+kBFhHsVSWJJ8DliJ0IC02kD0FYMw9oYXZ2h/nlibzxMliyf
-	21vazd3Cr6ktDOvG+iLLtG4APnOjH8rBZ/oARyeZ1HyEAnttxrHsltpd2cFNqOADFELKCJ037g2
-	YRoYeS2J7R9ja3ahKHPiwB5GGRj91yIgmAiYJ/wQg=
-X-Received: by 2002:a05:600d:118:b0:4bc:3a74:5ccc with SMTP id 5b1f17b1804b1-4bc3a745e5bmr53722375e9.14.1797242845001;
-        Mon, 14 Dec 2026 02:07:25 -0800 (PST)
-X-Received: by 2002:a05:600d:118:b0:4bc:3a74:5ccc with SMTP id 5b1f17b1804b1-4bc3a745e5bmr53721665e9.14.1797242844300;
-        Mon, 14 Dec 2026 02:07:24 -0800 (PST)
-Received: from localhost (62-151-111-63.jazzfree.ya.com. [62.151.111.63])
-        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bd8681acd0sm33289535e9.14.2026.12.14.02.07.23
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Mon, 14 Dec 2026 02:07:23 -0800 (PST)
-From: Javier Martinez Canillas <javierm@redhat.com>
-To: "Thakkar, Devarsh" <devarsht@ti.com>, Maxime Ripard <mripard@kernel.org>
-Cc: Maarten Lankhorst <maarten.lankhorst@linux.intel.com>, Thomas Zimmermann
- <tzimmermann@suse.de>, David Airlie <airlied@gmail.com>, Simona Vetter
- <simona@ffwll.ch>, Rob Herring <robh@kernel.org>, Krzysztof Kozlowski
- <krzk+dt@kernel.org>, Conor Dooley <conor+dt@kernel.org>, "Menon,
- Nishanth" <nm@ti.com>, "Raghavendra, Vignesh" <vigneshr@ti.com>, Tero
- Kristo <kristo@kernel.org>, "dri-devel@lists.freedesktop.org"
- <dri-devel@lists.freedesktop.org>, "devicetree@vger.kernel.org"
- <devicetree@vger.kernel.org>, "linux-kernel@vger.kernel.org"
- <linux-kernel@vger.kernel.org>, "linux-arm-kernel@lists.infradead.org"
- <linux-arm-kernel@lists.infradead.org>, LiangCheng Wang
- <zaq14760@gmail.com>, "SAHU, JEEVAN KUMAR" <j-sahu@ti.com>, "Hegde,
- Yogesh" <y-hegde@ti.com>, "Sadik, Shaik Mahammed" <s-sadik@ti.com>,
- "Bajjuri, Praneeth" <praneeth@ti.com>
-Subject: Re: [PATCH v3 00/14] Add DRM driver for Solomon SSD16xx e-paper
- display controllers
-In-Reply-To: <ff738606-0ca7-44d9-8389-43bafd624b9e@ti.com>
-References: <20261019213726.4145532-1-devarsht@ti.com>
- <xlv1o6bweu88.fsf@fmartine-thinkpadx1carbongen12.rmtes.csb>
- <avMWcdpHuf8CX41p@houat> <ff738606-0ca7-44d9-8389-43bafd624b9e@ti.com>
-Date: Mon, 14 Dec 2026 11:07:22 +0100
-Message-ID: <xlv15wwwp44l.fsf@fmartine-thinkpadx1carbongen12.rmtes.csb>
+        d=1e100.net; s=20260707; t=1797242936; x=1797847736;
+        h=content-transfer-encoding:content-type:in-reply-to:from
+         :content-language:references:cc:to:subject:user-agent:mime-version
+         :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=CopzMn3/nFerBnE/GdblZ7zK5v1ArYsfJb6wtirCbOY=;
+        b=waRQXKdHCZaCzaNvScOTD344NQ4oUfq7NFYuZyngWYlCynEBfiQSp5TzG2t6ldN13c
+         gJ8eWmJSzeNksopFkLsGzXHorcx6NVzwJz0v5IhA3R76ahPTV/w9Lfd+fn4ifC3BOW0D
+         8ux3CkUizEjJUa/xFFg1XhrURng8r+1kP3asPDHbBAAPA/ugL2f0Surh/Ck5QSEVlYd8
+         RzSq5XCT4pNrj5VZ+nKJJfiz3bBk2MUtLe7bWhZco5fq7OkhADv5f3SfPKnxykZKIXZ9
+         Iv9jCoVAMz5XtI2R5XAlQ0a0LDSP22l9k7Xi4SxdOjpfOEwhubWZn1njFLtNpIZ7Pg20
+         cqqA==
+X-Forwarded-Encrypted: i=1; AL+hErFDaK7Bsi+LhgqBwhGCGKfqTMxsKSGTe/WmYhh2TLFhAq5KSOg+Jo4s/duc68XtvAYMzN82pHJr/UD088M=@vger.kernel.org
+X-Gm-Message-State: AB4q+uHKv3akjdQ04/Enb2xz6lfRArXshnri40VWeBGvO7H0HH1wkOzr
+	MJxAglK1FovVlwN97umsC5fDvtb4ON5q5yEpdpTSTS3Gu62bPjsgCpu6
+X-Gm-Gg: AZFdTZfSMRoQSHGODwo5fW7nY7mOxtqb/xzb6rksuocxc6utff83dysMiz/3WWlGwqX
+	68SaBGShTH+3wzlqauGOQaniftAF84tUn74JB6dnFplUxAMMRolOQ6OdzvExbjNzo2DZp6yScBm
+	hSMm0oviJxP4Gj1+9rSPtQjmp2L1qX+wTFFPRNYfByOsmCmWwKFeGGnYrX2s6Zw+R+e5x0MB4Q/
+	IoqFt4x4ygw52ZCwtxX6tUqCDCKfwgt8iOlfN1nbFOUTLWwycXf2Ce+f9J083jvftvKZkdJAHJk
+	Hd/K9N3mnUrqhzvk8PDK03kO/BIT1d9drlWqjnF5yiHmNNV7EXiY1UFv9UgWTA+RccI4O0FDeoN
+	eWzEJcOvgdQDH/O/NaG0+X++6OjXIrZlwc2Xc2hMiQiWK6Al30ZKPOH3UR+8o53ceI8sfMnOKnh
+	t8ynvQi2MbiiT4ER7vu2VOkuB9tmVMYQNaSYEpRGgKVf5DqoglAhW1JWSfzUZ1ATVyAPlXRbwqF
+	gkvEvTLzvHLQ2ucpQRlBVWDNEDzKU6P6ooigiDuAKbngOIYztLOOI2slt3Ua3IQRUQXjisBIOwp
+	ybNHBJKIXHf7DtMfaAsIvrj20yWTVv3ktUAfI6TPLP8x7aWDYZwv3yZc
+X-Received: by 2002:a05:6000:2585:b0:4b9:15d1:46c9 with SMTP id ffacd0b85a97d-4e4e3405bf8mr10826376f8f.5.1797242935694;
+        Mon, 14 Dec 2026 02:08:55 -0800 (PST)
+Received: from [192.168.1.22] ([83.231.69.9])
+        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4e64c20941asm9142629f8f.12.2026.12.14.02.08.53
+        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+        Mon, 14 Dec 2026 02:08:55 -0800 (PST)
+Message-ID: <d3326f16-8703-496b-bd98-30c30bc28ed4@gmail.com>
+Date: Mon, 14 Dec 2026 11:08:53 +0100
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -129,126 +92,60 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH RFC 21/21] selftests/mm: add shared unreserved allocation
+ rollback HugeTLB test
+To: ackerleytng@google.com, Andrew Morton <akpm@linux-foundation.org>,
+ David Hildenbrand <david@kernel.org>, "Liam R. Howlett"
+ <liam@infradead.org>, Vlastimil Babka <vbabka@kernel.org>,
+ Mike Rapoport <rppt@kernel.org>, Michal Hocko <mhocko@suse.com>,
+ Shuah Khan <shuah@kernel.org>, Muchun Song <muchun.song@linux.dev>,
+ Oscar Salvador <osalvador@suse.de>
+Cc: linux-mm@kvack.org, linux-kselftest@vger.kernel.org,
+ linux-kernel@vger.kernel.org, Aveline Noir <jm5905938@gmail.com>,
+ Chris Mason <mason@kernel.org>, David Carlier <devnexen@gmail.com>,
+ Gregory Price <gourry@gourry.net>, Hanxiang Xu <xuhx@hust.edu.cn>,
+ Hongfu Li <lihongfu@kylinos.cn>, Jianyue Wu <wujianyue000@gmail.com>,
+ Jinmeng Zhou <zhoujinmeng@bytedance.com>, Josef Bacik
+ <josef@toxicpanda.com>, Joshua Hahn <joshua.hahnjy@gmail.com>,
+ Kaitao Cheng <kaitao.cheng@linux.dev>,
+ Karl Mehltretter <kmehltretter@gmail.com>, Lance Yang
+ <lance.yang@linux.dev>, Lisa Wang <wyihan@google.com>,
+ Usama Arif <usama.arif@linux.dev>, Wupeng Ma <mawupeng1@huawei.com>,
+ Zhao Li <enderaoelyther@gmail.com>
+References: <20261213-hugetlb-accounting-v1-0-643564f4f9c6@google.com>
+ <20261213-hugetlb-accounting-v1-21-643564f4f9c6@google.com>
+Content-Language: en-US
+From: "Jose A. Perez de Azpillaga" <azpijr@gmail.com>
+In-Reply-To: <20261213-hugetlb-accounting-v1-21-643564f4f9c6@google.com>
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 7bit
 
-"Thakkar, Devarsh" <devarsht@ti.com> writes:
+On 12/14/26 3:56 AM, Ackerley Tng via B4 Relay wrote:
+> From: Ackerley Tng <ackerleytng@google.com>
+> 
+> When an unreserved shared mapping allocates a hugepage using a subpool
+> minimum reservation and then fails before instantiating the page, the
+> error path removes the reservation map entry while leaving the
+> restore-reserve flag set on the folio. Freeing the folio then
+> increments the global reservation count without returning the page to
+> the subpool, draining subpool minimum reserves and leaking subpool
+> usage and global reservations that survive unmount.
 
-Hello Devarsh,
+if I'm not wrong, with the flag set the entry stays in the reserve map,
+and truncation gives it back to the subpool, so nothing survives unmount.
 
-> Hi Maxime, Javier,
->
-> On 11/10/2026 6:35 PM, Maxime Ripard wrote:
->> On Tue, Nov 10, 2026 at 01:39:19PM +0100, Javier Martinez Canillas wrote:
->>> Devarsh Thakkar <devarsht@ti.com> writes:
->>>
->>> Hello Devarsh,
->
-> [...]
->
->>>
->>> [...]
->>>
->>>>   drm/solomon: ssd16xx: Expose refresh mode as plane property
->>>>   drm/solomon: ssd16xx: Expose color mode as plane property
->>>>   drm/solomon: ssd16xx: Expose session management as plane properties
->>>
->>> There is a fundmental issue with these 3 patches. They are adding custom
->>> device-specific plane properties, but the KMS/DRM subsystem requires all
->>> KMS properties to be generic and standardized:
->>>
->>> https://docs.kernel.org/gpu/drm-kms.html#requirements
->> 
->> And with an established open-source project using it.
->> 
->
-> Thanks for the review, and agreed on the requirements. I will drop
-> the three property patches from v4 and use fixed per-panel defaults,
-> so v4 adds no new uAPI.
->
+[snip]
 
-Thanks, I think that would be better to get things moving and allow
-the rest of the patches to land.
+> +	nr_rollbacks = variant->min_hpages > 0 ? variant->min_hpages : 1;
+> +	for (i = 0; i < nr_rollbacks; i++) {
+> +		uffd_copy.dst = (unsigned long)addr;
 
-> I would also like your guidance on how to make these properties generic,
-> in particular on the open-source user-space requirement.
->
-> To my knowledge, no display server or compositor targets e-paper today.
-> Users write standalone applications that drive the panel through KMS,
-> and ours are being built on LVGL [1], an MIT-licensed embedded GUI
-> library. I see that its upstream DRM backend already uses atomic commits
-> and sets plane and CRTC properties, so supporting a generic e-paper
-> property there should be feasible.
->
->   1. Would support in the upstream LVGL DRM backend be an acceptable
->      open-source user?
->
->   2. Would a generic e-paper refresh mode property, created by a
->      core helper and decoded by the core, be acceptable in principle?
->      I would start with the refresh mode alone.
->
->   3. Would a CRTC property be the right object? A refresh drives
->      the whole panel with one waveform after the planes are composed,
->      so with more than one plane a per-plane mode could conflict
->      within one commit? Though in general i have seen single plane
-> epaper panels only.
->
-> Some background: I should have mentioned in the commit messages that
-> we brought up this topic at this year's Display Next Hackfest too, where
-> I presented on e-paper refresh modes and how parts of them could be
-> generalized in a common helper.
->
-> Similar to drm_crtc_create_scaling_filter_property(), we can create
-> a helper the driver passes a default and the modes its panel supports,
->
->         drm_crtc_create_epaper_refresh_property(crtc,
->                         DRM_EPAPER_REFRESH_PARTIAL,  /* default */
->                         BIT(DRM_EPAPER_REFRESH_PARTIAL) |
->                         BIT(DRM_EPAPER_REFRESH_FULL) |
->                         BIT(DRM_EPAPER_REFRESH_FAST));
->
-> and the core creates an "epaper_refresh" enum property limited to
-> those modes, and decodes it into the CRTC state, as it does for
-> the scaling filter property today.
->
-> I have since written up an update of those slides in [2]. It goes
-> through each v3 property and its use cases, and covers which ones we
-> think can be generic and which should stay driver internal at least for
-> now. To summarize, for now the generic candidates are as below:
->
->   - refresh mode per update (partial / full / fast); the driver
->     declares the subset its panel supports
->   - refresh mode for the first frame of a new DRM master
->   - clearing the panel when a new master opens, when it closes
->     (including a crash), and on CRTC disable. A bistable panel
->     otherwise keeps the last image.
->
-> These depend on the application rather than the panel. For example,
-> a boarding-pass kiosk must erase the passenger's details on exit,
-> while a conference badge should keep the name shown.
->
-> I see similar choices exist outside SSD16xx, so in future if new epaper
-> drivers are added they may benefit with these generic properties too.
->
-> For e.g., The Waveshare reference drivers have separate full / fast /
-> partial update calls [3], and NXP's downstream EPDC driver takes a
-> waveform and a partial / full mode with each update [4]. The out-of-tree
-> rockchip_ebc driver uses partial updates for each frame and a global
-> refresh otherwise, and the PineNote tree adds a private ioctl to request
-> one global refresh [5].
->
-> Could you please share your opinion on this ?
->
-> Once the direction is clear, I will work on the generic properties as
-> a separate RFC, so that they do not block the driver.
->
+all the copies hit the same index, so the floor never drains and
+min_only passes even without David's fix.
 
-I think that Maxime or the other DRM maintainers can have a more
-authoritative answer than me on how to allow the KMS properties
-to be accepted.
+maybe use a different index each time, min_hpages + 1 of them?
 
 -- 
-Best regards,
-
-Javier Martinez Canillas
-Core Platforms
-Red Hat
+cheers,
+jose a. p-a
