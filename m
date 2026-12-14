@@ -1,75 +1,64 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797261455;
-	b=cD48+HfeMjedoN8jvEkXF5Yw+iHiBrCyJX5BLE+dIJ6y5eIuywqPjqCvKJWKR4dXmHgj
-	 UF6f9sDVALrvqEw0aiYWGXP+Z3cGCJ+xg7YE2/HJJeWl+YYujzQbqj4Tj9zBynC9G6QWP
-	 LKkwKrCsmL9PL5H7i6xW9rGruB5iLvjk8bnNaqHEH/lRNn3dP59Prx6loXeOy/apaO5oL
-	 XdqwGnyhVnoLAw5qFq+ze/JL7Wo7uBHTKcidSRxxW2ryroOA2zCQq1xVfnQdnY7vv9jXb
-	 GWjOU3UFfApT3yrTSxEeQvbaEGD7H1N5q6QMuO2pR2zIhMRh9Xrjmlwel2C7ry867IQ==
+	t=1797261466;
+	b=rSvUGHkXH6FEs0ZWiJ32BJGLEvwoCjGMb+ehPjwRYVmD8T1JUirbC3CrBQO94FKGlkHp
+	 QqXEqyf3a2BtaA4ApsyYa7zIQ/MkMaBw2JBAM1FBbEn9mFx8tICfIyIRudVl9jm3pHnb6
+	 7d4aoFInD5ot0O82aT/849cQ6xYccLLaqaA7nxsTEupEcOqrdc1ceHnQHi9QV1/8EKD9/
+	 MHslp3ul0ly8yDvxMspZPBtKXVKGd5U2Jd0HBDlb0X+jIRjSGe4XleBFSi4R4eh2/S04A
+	 WIWJcyHvTFw9+paEmG0Q+wWR3HyRS4rC/sBPoV2tHcqxHD79fK4U9/CUvG+/ZXK0wOQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797261455;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797261466;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:Content-Type:
 	 Content-Transfer-Encoding;
-	bh=17QjomY0ktfF5yq80CjdwvUHMSB6V44ZDlT7zva6McA=;
-	b=EfbZfevAhjsuLzsaYI327mlQo9lmE1ltWrbUCyLMcGnWoZ6mzq2FJsiQjKNmIvB32pEp
-	 HP6NSSvGDd1kgVUR2fEkDDiiqEh+X6Wl4xgwNM2O1I0miHWCLYXVdRBqX97PJFbWsklmM
-	 89lM8YvBvZ+8Hi2yGPST/JTcQPja3bqwT25bsQU2xDfpHVeQWusrwCjudV2NRmAtVwd2V
-	 DpQNeFwg1UvwQ3vBGOek1S3EuCy2OCxcApOLoULxaferDwiNS+YwSejRdwi7PKEwqoebB
-	 D+HRjalK+JiJmpPdtlGUTvrYrkjcJ+/WjJLVRo0h/YPwqe31OiAZ6/vzeUwmslD20UA==
+	bh=pol1XvnxR0y1d7cSexZMwot37Vl+hGAXRfiCcmafMnk=;
+	b=opeHe6x9fyy01f9n6r+wd76r6GcbNJ298dZtAr1Wd36AHK4/SrqgKJv82K/vZcmy4CjT
+	 G6PulO0oLV7QVJxiMkNOvQbgHg/4WVuZkRk3x8J1ngm8QY5AyIkeQN7TTGho8I6GBZp84
+	 0z6/HlsjaR72WFb73OVwi4/5rHE1IiL4M0Z9puVRqiDj9swEc1mGverGnyKFbhAcWqDze
+	 7+sSUaC7tyfOX89ntH75arCPTN5zIHLhMtRn06s0SXkAgLlHp4YZ9KO5Bm/MIpFzVgD8F
+	 xMVgBtcK8kq1ST5DFHxR/ZaUCoczsr5KRFvBtLWqVUxk8J2QY2FG324NlTu+cPGdsmQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=GyrIAM3P;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=f2V77VN4;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 31EF7606A31D;
-	Mon, 14 Dec 2026 15:17:34 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4C276606A339;
+	Mon, 14 Dec 2026 15:17:46 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=GyrIAM3P
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 907EF1F0156C;
-	Mon, 14 Dec 2026 15:17:30 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=f2V77VN4
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 95C411F00936;
+	Mon, 14 Dec 2026 15:17:43 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797261454;
-	bh=17QjomY0ktfF5yq80CjdwvUHMSB6V44ZDlT7zva6McA=;
+	s=k20260515; t=1797261466;
+	bh=pol1XvnxR0y1d7cSexZMwot37Vl+hGAXRfiCcmafMnk=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=GyrIAM3PoPUj6FbNudyDaiYWvDaAQuScMZOcBt4M/QOh9eFKCd/UsTDrhcEObz3GX
-	 zVrn7kjowmbwdNQd+CgXdLqhAlZxFqTJvL1s7bKHaaX9nhPW3wcz/N1Vrso0UwkICX
-	 NKN31mFM1S+PkUGax+Xg2tiq+gFew4S7qccROR1WZ42Yr9boORWbMQW8kl2l2cD5Fh
-	 8i2/Dd4M1FsuAVQIANWjFVpUdYadBnHxUeM55bzq7K1dFocH7kM0yd2JXt1LeZGfUb
-	 FmKG+9uQNNNlxlMjNwwbnwPDTxO/2+IhCL2D5S3AH6vCDkuTx2bemDk0WSaj3pGm9v
-	 p+5kUQWzxmdkw==
+	b=f2V77VN4uG32F+j6wNUGDliTRt2AjwZRuiGPiIO4hJGRB9UNcLMbV/gxXzTlzAO+O
+	 hli6/JgC23+r1OLOy2khBRkfWIhYPCHh4deXo4OgWvYLD4BbgGfBQjrdcu1ry+7ZEP
+	 B0618CEEisTs+Gg3G2QgXb6mbJLjSsehWN+5vzqdKCv2vA/ZIp0b2hdEEm0OAVsZ3N
+	 LojPfXGa2Q0wfIxQ3u0aAibRcXE6SxEKTMPL0N6F9aYlx9qp3uu1Hs5GpSzfsroQK7
+	 sYK5IHuMSWSPYgrILZMMuatFrt9NwsrdM7WNmm7acVKbGocXSNJTzwLAQtXyfOlXa9
+	 +O7Eqm4Gqup7Q==
 From: Will Deacon <will@kernel.org>
-To: Robin Murphy <robin.murphy@arm.com>,
+To: Rob Clark <robin.clark@oss.qualcomm.com>,
+	Robin Murphy <robin.murphy@arm.com>,
 	"Joerg Roedel (AMD)" <joro@8bytes.org>,
-	Rob Herring <robh@kernel.org>,
-	Krzysztof Kozlowski <krzk+dt@kernel.org>,
-	Conor Dooley <conor+dt@kernel.org>,
-	Rob Clark <robin.clark@oss.qualcomm.com>,
-	Bjorn Andersson <andersson@kernel.org>,
-	Konrad Dybcio <konradybcio@kernel.org>,
-	Abel Vesa <abelvesa@kernel.org>,
-	Bibek Kumar Patro <bibek.patro@oss.qualcomm.com>
+	Dmitry Baryshkov <dmitry.baryshkov@oss.qualcomm.com>
 Cc: catalin.marinas@arm.com,
 	mark.rutland@arm.com,
 	kernel-team@android.com,
 	Will Deacon <will@kernel.org>,
-	linux-arm-kernel@lists.infradead.org,
 	iommu@lists.linux.dev,
-	devicetree@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
 	linux-arm-msm@vger.kernel.org,
-	Krzysztof Kozlowski <krzysztof.kozlowski@oss.qualcomm.com>,
-	Val Packett <val@packett.cool>,
-	Konrad Dybcio <konrad.dybcio@oss.qualcomm.com>,
-	Abel Vesa <abel.vesa@oss.qualcomm.com>
-Subject: Re: [PATCH v5 00/21] iommu/arm-smmu: Add interconnect bandwidth voting support
-Date: Mon, 14 Dec 2026 15:16:51 +0000
-Message-ID: <179725272032.362459.4844928477635994676.b4-ty@kernel.org>
+	linux-arm-kernel@lists.infradead.org,
+	linux-kernel@vger.kernel.org
+Subject: Re: [PATCH 0/3] iommu: qcom: Fix the MSM GPU and display with DMA-address based mappings
+Date: Mon, 14 Dec 2026 15:16:54 +0000
+Message-ID: <179724840402.261879.14394043062782514439.b4-ty@kernel.org>
 X-Mailer: git-send-email 2.47.3
-In-Reply-To: <20261201-smmu_interconnect_addition-v5-0-4d22c4b85e30@oss.qualcomm.com>
-References: <20261201-smmu_interconnect_addition-v5-0-4d22c4b85e30@oss.qualcomm.com>
+In-Reply-To: <20261031-msm-smmu-identity-v1-0-a2a70580eebd@oss.qualcomm.com>
+References: <20261031-msm-smmu-identity-v1-0-a2a70580eebd@oss.qualcomm.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -82,21 +71,26 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 8bit
 
-On Tue, 01 Dec 2026 21:01:30 +0530, Bibek Kumar Patro wrote:
-> On Qualcomm platforms using the ARM MMU-500 as the adreno SMMU,
-> the GPU TCU is a separate hardware block with its own AXI master
-> port (alm_gpu_tcu) on GEM_NOC, independent of the GPU rendering
-> data ports. Without an explicit interconnect bandwidth vote, the
-> GEM_NOC path to DDR can be left unvoted during sleep/wakeup
-> transitions while the TCU is still active, causing intermittent
-> SMMU register access failures and SError aborts.
+On Sat, 31 Oct 2026 00:04:56 +0200, Dmitry Baryshkov wrote:
+> Rob's drm/msm series [1] writes the addresses dma_map_sgtable() returns
+> for the DRM device into the GPU and display page tables, so they have to
+> be physical addresses, i.e. the device must not use iommu-dma. On DPU
+> platforms that holds, the DRM device has no iommus of its own. On MDP5
+> platforms it is the MDP5 device, which ends up with iommu-dma: the GPU
+> then fails to start on db410c and sda660 and resets db820c. The last
+> two patches give it an identity default domain in qcom_iommu and
+> arm-smmu-qcom.
 > 
 > [...]
 
-Applied bindings change to iommu (arm/smmu/bindings), thanks!
+Applied to iommu (arm/smmu/updates), thanks!
 
-[01/21] dt-bindings: iommu: arm,smmu: Document interconnects property
-        https://git.kernel.org/iommu/c/99daee0406cf
+[1/3] iommu/qcom: Invalidate the TLB in flush_iotlb_all
+      https://git.kernel.org/iommu/c/2732dbb43a0c
+[2/3] iommu/qcom: Use identity default domains for the MSM GPU and display
+      https://git.kernel.org/iommu/c/05a933e6883f
+[3/3] iommu/arm-smmu-qcom: Use identity default domains for MDP5
+      https://git.kernel.org/iommu/c/cfeb187b4dd5
 
 Cheers,
 -- 
