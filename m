@@ -1,56 +1,54 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797239285;
-	b=FhOW4zrhk7fhcupop1O6iu89EbaiwjfN7uK9jfpDeNXRGgy1yFxrotEIaIdxL1SG79gF
-	 aHR8lDfCi/fSWDEjDeZY1+KsZhXIK1XFTVdCBj6HF07DeiNG+YYToazoOqSXrUa5ecaq6
-	 nD4xhlecSJmFDlPIofvypgd79EMQ0pfwLDfbpya1+swx8IxG4ZxsmkBoHEcswAkUJ2MJm
-	 I15pvDFVphSPTwHZjCGzHu7+EspwwKde/2wIPcUh/iQlRlScGN76jgvzds9Cg32388NVN
-	 ZuRDd7qaJ4fRvIvfZLD57jZF9g6DJzyCGKaGdXV2j9y2ypg0qT5buRVacxEY+mmXF6Q==
+	t=1797239287;
+	b=0ytmoy2rJneHs7ITWNN5G6V2rqmASd9rDMM/b7evW/OIJbxS+BIBNY6JqetTfKG/OjJg
+	 vykL5kMTvopMK5qAPSavjsEirImgX1Lh95z/mpjOoKhmmaCqlXvCMwygbcTHuX1Aw06Ol
+	 WgHOMI5nt+m1GDJgdv6Gc0Kb7EOMNkT2yKJykscKWWsIQI8Tuu4zC0vAgAdmCqufSzK39
+	 jzkrpHLHx1alhhJl4+KDC6P1Y/XMngjB1kRgIGnMU4qFtxf5CMwShSGRVcKyDGHBid3rN
+	 aWZHz5aDHRUtK/YKbXa2hxeClWla9ndoSRzJZ83jDWwgp4GQnpWNz566KVXjqx0+KFg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797239285;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797239287;
 	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
 	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=9EnGZdMVKO5tmxO/kZKnFQJjxo4CXDdd54WaOPwfuZo=;
-	b=rJz9qXEG47oW095tOOLXW3ESMwWd0s7JTj/SH2DdfTo9zlRP2qRAaEtTXGwto3kkW+kP
-	 M7TXCt9rA6eg5g5vreov51Qsq9QPx9Bh6GFXdwYtxLQkvxaitJYZgHKiNnie13Zt22g4G
-	 QihMoBR5u2F+cBAFXYL5Juz8FKkuJJY+4yhm6F9WY1UWX9g+TIe3Dz1hUaM5PoDAwOKJO
-	 o4x0FUziD/XG1Db2YOvlqz4QLOOTyj89lRKbVmFuBM0KI+hn9uDWslj3hLxiORmMWtPvf
-	 3+nE7+X8B2PPvzUen3I/B2JnNVNif+GpKqmr4W7qY+QHOZvBsrSnMjyma1UgmNbg4NQ==
+	bh=yUr0BUQGx3QmtGXdrj5LnVg8xWub2bQnC4HFXhUvN2g=;
+	b=IRe0Dibkll13W/ppxRGdCjQCjmIK58VlqX35eiCcxuES4R4jMZxvuslheCh+wG7Oa9yg
+	 WGDcfWRErwH/CWPWP2nerVeqFeZb4Blv7HzhsChO2JAXi+S7D8z7QUFhg3xFlZURPcB0n
+	 I9/ZE0M5jSxiillkh0VlSP/RCq1yVKgK5ZsQxR4oTtwPbykab+4MV2V1SnRczqg8MM4cD
+	 BY61aYvPcCVIbcwUsR1XHU9gEsAdIPJT7fwklRoSaS1Qc8EV+H693qEcQoC5tKRg4esUB
+	 WpR5lWNO5yyq0zr39uTGabuOide6Jg71XYgezbthMv4TJWaX3xT/hvZR/t+9+2hpKpQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=RfAnIhpg;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=FpY7TTJq;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9C73C6074079
-	for <linux-kernel@vger.kernel.org>; Mon, 14 Dec 2026 09:08:05 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1591F60753D8;
+	Mon, 14 Dec 2026 09:08:07 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=RfAnIhpg
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id C48A61F02810;
-	Mon, 14 Dec 2026 09:08:04 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=FpY7TTJq
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 49F5B1F02809;
+	Mon, 14 Dec 2026 09:08:06 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797239285;
-	bh=9EnGZdMVKO5tmxO/kZKnFQJjxo4CXDdd54WaOPwfuZo=;
+	s=k20260515; t=1797239287;
+	bh=yUr0BUQGx3QmtGXdrj5LnVg8xWub2bQnC4HFXhUvN2g=;
 	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=RfAnIhpgFxZVLmTU1UmbpDuUECuXWjsZEAIzQQp5fyTuFIqXnv0QrZAr5MFRc7fGs
-	 SvvK81hme4t6leM/YPYg4AiP5qHoVqHp/YScBEsrO7yXuB53x6V2uWyThcGWj5ecdN
-	 NjFgkRVTwxrmgwxlfX7dWgOVDEGPim807Arm9OIsXWzjhtCIuNykiDa9bTO3dEEmM6
-	 pw1dkYH1fgyJJ1mDCm0HK/ySPEuHNyNCX/zov2xVsVOBvFfUoIMFTjf3FHo5bwZU1w
-	 LnTMMxyHDHnAaxRuDIlsl2BHcfF7l+TTOJ0sAFtOr8yBm71L/sTCr4O3ddMFVB3438
-	 jJqJCOyKW3VwQ==
-Date: Mon, 14 Dec 2026 10:08:02 +0100
+	b=FpY7TTJqQdZ8AQLD0GnL99xC4YVSdI7WprPGTl1WcIamnE4XrDpIYQiOLXCZgXhW0
+	 syCNEVuce3DWrzOsOsPfa4N/ZZcdrKM6RfVJPkij3kRzFERdLfGAY2uXL5eEfzJEiK
+	 BDs88sKU18qJ9K+SammMcLQ+JEhKrBfE28HogDD8j7xgInfGGfAupr6n/Vi/4x21gR
+	 Zrp4CAHUPXtCSiTrxeVGiRznikjL6r0Iqtqt3+f/9xLtWc1f+44kCLHO6IuDYVZgZt
+	 0HdE8ByOC79D+RwD9EQiuKMibRHgJAHmkFIIdsaf7uKUaUQxyrh4NVVBVgWgWZ+aQL
+	 odhbNm/J+/ouQ==
+Date: Mon, 14 Dec 2026 10:08:04 +0100
 From: Krzysztof Kozlowski <krzk@kernel.org>
 To: Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>
-Cc: Maxime Ripard <mripard@kernel.org>, Simona Vetter <simona@ffwll.ch>, 
-	Maarten Lankhorst <maarten.lankhorst@linux.intel.com>, Rob Herring <robh@kernel.org>, 
-	Boris Brezillon <boris.brezillon@collabora.com>, dri-devel@lists.freedesktop.org, 
-	David Airlie <airlied@gmail.com>, linux-kernel@vger.kernel.org, 
-	Steven Price <steven.price@arm.com>, =?utf-8?Q?Adri=C3=A1n?= Larumbe <adrian.larumbe@collabora.com>, 
-	Thomas Zimmermann <tzimmermann@suse.de>
-Subject: Re: [PATCH] drm/panfrost: request the GPU irq after perfcnt is set up
-Message-ID: <20261214-amusing-boobook-of-wonder-7b1bca@quoll>
-References: <20261211191950.2235879-1-yuanfuxie@stu.pku.edu.cn>
+Cc: Mauro Carvalho Chehab <mchehab@kernel.org>, 
+	linux-kernel@vger.kernel.org, linux-media@vger.kernel.org, Hans Verkuil <hverkuil@kernel.org>, 
+	Laurent Pinchart <laurent.pinchart@ideasonboard.com>, "Lad, Prabhakar" <prabhakar.csengg@gmail.com>
+Subject: Re: [PATCH] media: vpif_display: free channel objects after the IRQ
+ is freed
+Message-ID: <20261214-greedy-busy-echidna-a3beeb@quoll>
+References: <20261210080045.4187745-1-yuanfuxie@stu.pku.edu.cn>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -62,84 +60,90 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset=utf-8
 Content-Disposition: inline
-In-Reply-To: <20261211191950.2235879-1-yuanfuxie@stu.pku.edu.cn>
+In-Reply-To: <20261210080045.4187745-1-yuanfuxie@stu.pku.edu.cn>
 
 
-On Sat, 12 Dec 2026 03:19:49 +0800, Yuanfu Xie wrote:
-> panfrost_device_init() calls panfrost_gpu_init() at
-> drivers/gpu/drm/panfrost/panfrost_device.c:312 and
-> panfrost_perfcnt_init() at :324.  panfrost_gpu_init() ends by
-> registering panfrost_gpu_irq_handler() with
-> devm_request_irq(..., IRQF_SHARED, ...) at panfrost_gpu.c:543, and it
-> leaves the perfcnt and clean-cache interrupts unmasked
-> (panfrost_gpu.c:91-94).  pfdev->perfcnt is only assigned in
-> panfrost_perfcnt_init() at panfrost_perfcnt.c:412, so between :543 and
-> :324 the handler can run with pfdev->perfcnt == NULL.
+On Thu, 10 Dec 2026 16:00:43 +0800, Yuanfu Xie wrote:
+> vpif_probe() registers vpif_channel_isr() with devm_request_irq(),
+> passing &vpif_obj.dev[res_idx]->channel_id as the dev_id cookie.
+> That pointer points into a struct channel_obj allocated with
+> kzalloc_obj() by initialize_vpif() and freed by free_vpif_objs(),
+> which kfree()s every vpif_obj.dev[i].
 > 
-> The last gate before the perfcnt code is the if (!state) test at
-> panfrost_gpu.c:34, and state is a read of GPU_INT_STAT, not a
-> driver-owned flag, so a set GPU_IRQ_CLEAN_CACHES_COMPLETED bit reaches
-> panfrost_perfcnt_clean_cache_done() (panfrost_perfcnt.c:62), which
-> calls complete(&pfdev->perfcnt->dump_comp) through a NULL pointer.
-> complete() takes the lock embedded in the completion, so the fault
-> happens in interrupt context on a low address and takes the IRQ stack
-> down with it; a log excerpt is below the --- line.
+> vpif_remove() calls free_vpif_objs() before returning, and the probe
+> error path does the same at the vpif_free label.  The devm-allocated
+> IRQ action is only released afterwards, when the driver core runs
+> devres_release_all() -> free_irq().  With CONFIG_DEBUG_SHIRQ enabled,
+> free_irq() invokes the handler once with the dev_id cookie, so
+> vpif_channel_isr() reads *(int *)dev_id from memory that
+> free_vpif_objs() has already freed.  Every driver unbind takes this
+> path; with KASAN it reports a slab-use-after-free:
 > 
-> Split the IRQ request out of panfrost_gpu_init() into
-> panfrost_gpu_init_irq() and call it after panfrost_perfcnt_init().
-> The soft reset, the feature probing and the power-on stay in
-> panfrost_gpu_init(), so the features that panfrost_perfcnt_init()
-> sizes its buffer from are still set up before it runs.  A failure in
-> panfrost_gpu_init_irq() unwinds through the existing out_perfcnt
-> label, and none of the earlier failure points has requested an IRQ,
-> so no path calls free_irq() on a line that was never requested.
+>   BUG: KASAN: slab-use-after-free in vpif_channel_isr [vpif_display]
+>   Read of size 4 at addr ffff8880090206b8 by task rmmod/86
+>   Call Trace:
+>     vpif_channel_isr [vpif_display]
+>     free_irq
+>     release_nodes
+>     devres_release_all
+>     device_unbind_cleanup
+>     device_release_driver_internal
+>     driver_detach
+>     bus_remove_driver
+>   Freed by task 86:
+>     kfree
+>     vpif_remove [vpif_display]
 > 
-> Fixes: 7786fd108777 ("drm/panfrost: Expose performance counters through unstable ioctls")
+> Fix this by allocating the channel objects with
+> devm_kzalloc_obj() in initialize_vpif() instead of kzalloc_obj(),
+> so they are released from the same devres list as the IRQ, and by
+> dropping free_vpif_objs() and the vpif_free label.  Device-managed
+> resources are released in reverse order of registration, so
+> free_irq() -- including its DEBUG_SHIRQ synthetic callback -- now
+> runs before the channel objects are freed.  The success path is
+> unchanged.
+> 
+> Fixes: 9c63e01e2b67 ("[media] media: davinci: vpif_display: Convert to devm_* api")
 > Signed-off-by: Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>
 > ---
-> Log excerpt (11-unpatched-final.log), with the register dump, the "?"
-> frames, the <TASK> part after </IRQ> and the other lines between these
-> frames omitted:
+> Tested on Linux 7.4-rc6 (292ac9b693fa) in QEMU on a debug kernel
+> config with CONFIG_KASAN, CONFIG_DEBUG_SHIRQ=y, CONFIG_PROVE_LOCKING,
+> CONFIG_DEBUG_OBJECTS_TIMERS and CONFIG_DEBUG_OBJECTS_WORK enabled.
+> vpif.ko and vpif_display.ko were built unmodified out of tree against
+> that tree; a stub module registers a vpif_display platform device with
+> platform_data (subdev_count=0) and an IRQ resource so that probe
+> succeeds, and another stub module plus a reserved memory page
+> (memmap=4K$0x10000000) provides the vpif.ko register window.  The
+> free_irq() DEBUG_SHIRQ synthetic callback is synchronous in the rmmod
+> thread.  Before the patch, rmmod hit the KASAN slab-use-after-free
+> below in 3 out of 3 runs.  With the patched module and an identical
+> test setup, probe and rmmod complete and no KASAN or other warning
+> appears in 1 out of 1 runs.
+> scripts/checkpatch.pl --strict reports no errors or warnings for this
+> patch, and the patched module builds and loads.
 > 
->  Oops: general protection fault, probably for non-canonical address 0xdffffc000000001a: 0000 [#1] SMP KASAN NOPTI
->  KASAN: null-ptr-deref in range [0x00000000000000d0-0x00000000000000d7]
->  CPU: 1 UID: 0 PID: 86 Comm: insmod Tainted: G           O        7.4.0-rc6 #2 PREEMPT(lazy)
->  Call Trace:
->   <IRQ>
->   __kasan_check_byte+0x14/0x50
->   lock_acquire+0x106/0x2f0
->   _raw_spin_lock_irqsave+0x40/0x60
->   complete+0x22/0xe0
->   panfrost_gpu_irq_handler+0x16b/0x190 [panfrost]
->   __handle_irq_event_percpu+0x115/0x430
->   handle_irq_event+0x59/0xc0
->   handle_simple_irq+0xdf/0x100
->   resend_irqs+0xac/0xe0
->   tasklet_action_common+0x187/0x200
->   handle_softirqs+0x133/0x5f0
->   </IRQ>
->  Kernel panic - not syncing: Fatal exception in interrupt
+> A reproducer is available privately on request.
 > 
-> Tested on 7.4-rc6 with KASAN, lockdep and DEBUG_SPINLOCK, using the
-> unmodified panfrost driver built out of tree and bound to a stub platform
-> device that provides a Mali DT node, a fixed clock, three named pseudo IRQs
-> and a 64K RAM window as its register file.  The stub kept GPU_INT_STAT bit
-> 17 set and a kretprobe held the probe thread for 4 s right after the IRQ
-> request, so a GPU interrupt arrived inside the window: 3/3 runs hit the
-> same signature, and the excerpt above is one of them.  With this change
-> the same harness gave no report in 2/2 runs and the device finished
-> probing ([drm] Initialized panfrost 1.7.0).
-> The RAM window and the set bit 17 are test scaffolding, so the runs show
-> the consequence of the ordering, not a natural hardware event.  The change
-> also builds as a module against 7.4-rc6 with W=1 and with default options
-> without new warnings, and applies to master b3b75d4f18c4.
-> 
-> The reproducer is available privately on request.
-> 
->  drivers/gpu/drm/panfrost/panfrost_device.c |  4 ++++
->  drivers/gpu/drm/panfrost/panfrost_gpu.c    | 11 +++++++++--
->  drivers/gpu/drm/panfrost/panfrost_gpu.h    |  1 +
->  3 files changed, 14 insertions(+), 2 deletions(-)
+> [    6.677860] BUG: KASAN: slab-use-after-free in vpif_channel_isr+0x1e/0x330 [vpif_display]
+> [    6.677866] Read of size 4 at addr ffff8880090206b8 by task rmmod/86
+> 	...
+> [    6.677877] Call Trace:
+> [    6.677916]  vpif_channel_isr+0x1e/0x330 [vpif_display]
+> [    6.677920]  free_irq+0x350/0x4c0
+> [    6.677926]  release_nodes+0x5a/0x90
+> [    6.677930]  devres_release_all+0xec/0x140
+> [    6.677942]  device_unbind_cleanup+0x4d/0x120
+> [    6.677945]  device_release_driver_internal+0x25a/0x2f0
+> [    6.677949]  driver_detach+0x80/0xf0
+> [    6.677953]  bus_remove_driver+0xa8/0x110
+> [    6.677956]  __do_sys_delete_module+0x25e/0x3b0
+> 	...
+> [    6.678075] Freed by task 86:
+> [    6.678084]  kfree+0x324/0x510
+> [    6.678086]  vpif_remove+0x45/0x60 [vpif_display]
+> ---
+>  .../media/platform/ti/davinci/vpif_display.c  | 34 ++++---------------
+>  1 file changed, 7 insertions(+), 27 deletions(-)
 > 
 
 You sent multiple independent patches, to multiple independent
