@@ -1,79 +1,72 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797291525;
-	b=1fiGtPsmeOABSa7MSh3kcxvPXpm8u5+wzPli4IrYrLPWZ2KUBqucceJeN4T5Mk/56ycP
-	 6ouoK65SgUm02hoCrZ6Ii7sEdY1JjxVTJFs6gGjdNeycBI1Xq9brDPERnAV+4X5tVllpc
-	 QXb45TtGjJe9I9pUAmL0nVzeZuI7aNiSE7l2ozZDw3Zd+JBq4+3tIUU3OLIzq86HxPNZI
-	 oiD778s5QAb5uu/GUqC8+tyisrtxYiMCNwyKYLkF0T/RXRx9P9qJ81tZRSloVxlcZRp9D
-	 qcDZ09zUtLW4uNqZKQpkMlckIKTb3AgFWeuq9CfJAcqb9BSV5wtTkAbaAFxMiOVi+CA==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797291525;
-	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
-	 Content-Type:Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=1YI4FJRMBfLvjgVJqmbUnoD09n1Rs4jJ9ChdVtao760=;
-	b=VbwSG+vQ4bI5G4Fs5O1InRCY+RVq7MIyRM8KXiCqlUAWj3utv1VoHtD7VDO8mXuZAAxQ
-	 xTxxlIyKSjvnWaK0fzamB0N8sG0bqvFBKfxd35WYQOGBA6+GLoll/N7ciw5dxLEMSG9nM
-	 5AkgOVaseRlzgFGo/HtlwhRSCOoIukYZ09j58VHanDd3jJSgNs/zyo2WQ3SaAGABwxK29
-	 cqLFfuobO47AcMtotAEwQpgawpbSfIK88//I8Qvi8e4ALAdSfoBI3T3UYx+WiVMnNS6oC
-	 d9xafnphb1cvx/UWN+TYOA7wYhwxxh6h+US6rF8r4CxPs6Y6SXsncwFJXu+P2SAhsqQ==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=jJp7SXGd;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
-	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 14CB6606A699;
-	Mon, 14 Dec 2026 23:38:45 +0000 (UTC)
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=jJp7SXGd
-Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
-ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1797291524;
-	b=FOHYPIttTKQummfC3O7ztn73A5CBvPbIPJZmZXRPBqpzgpGyrSfNf1/9dnMibiqzgulJ
-	 jDQ7Ae/5Qq19OeJc7d+kPQ+/75Eng7b4PUBoS8gUP22icuFMsYXxpOgYoeoUY6nWTdtl6
-	 j2ELreEwvcR+kbr4OvW2wl5fnqbcua/zLZ0f3ZY2m4Oq4Z3qVhYsnFAGa3poMRGc3m1oH
-	 LRh79IkrVmPA3jW+rLeFYpNdEm9iyqWF5+3itvwTs6QLsyK+AU48nzSSQfibH6YL5VRp2
-	 XeB9GwOsEqQJF6wFDK5YB1K/quDxaByISLOwCAEflWyydfcdPtmSki6XsO8XzZGeSsA==
-ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1797291524;
-	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
-	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=1YI4FJRMBfLvjgVJqmbUnoD09n1Rs4jJ9ChdVtao760=;
-	b=a+TxA2wxehmma69o5t4sPqqIKfBw89xe9GxN3e0Li9KPxD7DgPpHDEXDiO5omV3+MmGb
-	 e2Z0V8CghtYiEKqVG6KJGj3MNGqUUmIqvQo2BqvJkZ0iLy/ZRKF35rbhcfamXriK0D4li
-	 zR4YXeXjVcizIinvA3ARy8XNlGHbcxQXK1umBK88KWAVI2Yt2qKBWHAHoxQsaGdwf8eeF
-	 8A9V0XcjbA08yFQuIxpgSX1jLHG4Oj9NCUpxao978We6CeVWaw8ViKnr6mrRzdofwNP0+
-	 TCJHOcmx8mrkYPNWRiBZY4Bk7Fk+OjLiYwhM3E3aEbV9jZlIVr2vEL7Mw9lKXhV5e7w==
-ARC-Authentication-Results: i=1; smtp.kernel.org; 
-	arc=none smtp.remote-ip=100.80.115.77
-Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.160.69
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1797291577;
+	b=t3wLwEAmeZAfrI/goFMfmI12wMC8z7KcsCfPNOghNll+MCsi4sC+JMdm2aQKZBgxGZQ2
+	 wkv6YLzIGbmGT1Svq6j/rT5YpSEW7ttxpJY/9ecR70fl6l4cr9HrLqiscEXZqiDBVyxmZ
+	 HTYWT4xZvwLpIFs2wnY/7/rf/1IbfmKqmF8v6Q7Vy1JBq2wHfAONER+tD0W7pYIT4t/Ob
+	 HSrkG2q67CuQwyO2SxX4py4MPe1cnsfOLxTx156ARcUjGiyguvy+c8fj28rOpqddr8hYM
+	 TTF7djZWP/FMHBo1KR8VUniThunUWNXNLEeL+QPRqycuRDgs5ZAqIkQ6NvlTuMCW1Gw==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797291577;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Gm-Message-State:X-Received:Date:Mime-Version:X-Mailer:Message-ID:
+	 Subject:From:To:Cc:Content-Type;
+	bh=wsJ5rfMpVV14Kga9tELWDGMt+Eppl0G3pioLH05slp0=;
+	b=OQj8p+iljgdSSqcWVyewI4sIOQ3y5M/4oIQZrlbP5lcX6CFQiCc2WBMbXGdryWkP7MKh
+	 87JYSzp29x1z2DmBfCW2yOFJgWnrhu/U218GpSs2peexWJ0dAU66pVMUI8ItKed06usZk
+	 mFUHKjko35THtEYn7hRKEZCwz2FG3hUEjk3M6DRTUGHF4C1GlktA3hVCArNGbZCfZFUQm
+	 jomK8V6/GfilSdyaIr4w3Jzok5gLPawUa2RLTqblKdOJXvGGk04+VTwZdQ1lQk1JVffk/
+	 eHFxYUaAc576vMvY9JZgQwIIS4/HWLBPgfrCmrR2bmjNV5P7PbeU4pzuEthirK//RuQ==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=google.com;
+	spf=pass smtp.mailfrom=flex--irogers.bounces.google.com;
+	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=daHL0v1f;
+	arc=none smtp.remote-ip=209.85.160.69
+Received: from mail-oa1-f69.google.com (mail-oa1-f69.google.com [209.85.160.69])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id 5F2451F01564;
-	Mon, 14 Dec 2026 23:38:41 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797291524;
-	bh=1YI4FJRMBfLvjgVJqmbUnoD09n1Rs4jJ9ChdVtao760=;
-	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
-	b=jJp7SXGdBAmyDzEjVZS3Nap7GfleUxTU8nYRtUlyi60dShmcPzYLNLfnAGUNVjVwf
-	 JJF7LNJ3xdZzcJR9tcUvz7o5bOVgMZ49KNlW+qEBh3+meZ7xizwl3VXJ50ZjJRU1lD
-	 G4VCO4yUb1hmTOFyMp5se2+BTGUpChQT6KddMJStzv696U/LGdmXSr2FANcytK9tEY
-	 kKe8j4SJz3AmX5FrZQ6eoLjIbiU9K9LAkEJetgjOK4I7avOJgWG3gWnyhZTS0EmLjd
-	 5XvKB8GUoE4JmRSE9WoQwu7gs6YmcWhjIIKKsW8L2EnZh/PNz7/mvs0NWLGlD0CW3F
-	 lzeyG+xs5eyDg==
-Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id C353753DFC;
-	Mon, 14 Dec 2026 23:38:39 +0000 (UTC)
-From: Selvamani Rajagopal via B4 Relay <devnull+Selvamani.Rajagopal.onsemi.com@kernel.org>
-Date: Mon, 14 Dec 2026 15:38:10 -0800
-Subject: [PATCH net-next v14 11/15] net: phy: ncn26000: Enable enhanced
- noise immunity
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EE71B606A321
+	for <linux-kernel@vger.kernel.org>; Mon, 14 Dec 2026 23:39:36 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org EE71B606A321
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=flex--irogers.bounces.google.com
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=daHL0v1f
+Received: by mail-oa1-f69.google.com with SMTP id 586e51a60fabf-4eddb5e483fso52231fac.2
+        for <linux-kernel@vger.kernel.org>; Mon, 14 Dec 2026 15:39:36 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=google.com; s=20260707; t=1797291576; x=1797896376; darn=vger.kernel.org;
+        h=content-type:cc:to:from:subject:message-id:mime-version:date:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=wsJ5rfMpVV14Kga9tELWDGMt+Eppl0G3pioLH05slp0=;
+        b=daHL0v1fdF39O1FhcDSHYJPIR8EncxZMwKNpFn+U/2KjFdENX7gcyzgP/nGZI3hWa7
+         aImXDgdjANanknLMp7cLRT5RmvxWZZq2AHFIt1cwz/JPmQgkr9E+Wz/hWFweT+1JkbY2
+         ERL/HK+CJuAnSQMmi14bnhQqbOnrPDrYCnfon5Z0+5J/U5CVUWhn/k3Wx8mmWMRN/fy+
+         H2TqIrnox1RmUXJW1Hl2DybfIfzfaV5bzRpgqp+rhEU7VQhj8DLaOt0bBnyKcy8KdU0v
+         v/IRFM21oLo0LesJ9jaMAosRTKkFLWVKRucihwynjZb4AiowRQ8w7uIfV6r6bnq5plwW
+         U1Vw==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797291576; x=1797896376;
+        h=content-type:cc:to:from:subject:message-id:mime-version:date
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=wsJ5rfMpVV14Kga9tELWDGMt+Eppl0G3pioLH05slp0=;
+        b=Zmu1JVQhGe7E2k0vR3Pa5QskxX+L2+1/NR+ZxU7WpgiRE7Cz44mv5GFw9ZIBBRhcc1
+         OeQpgVOVnZOgFCAeWtD/itkN0CfNNr6IdCALdh5A9p3WgdZHwWagRaznyjJ8l7jvpvDS
+         N6dRMtXhanx5kMaBW0X5i8pkWznZEEnktyUNhOmHqjO/e55CIaYHA8ciEWIy3SlJaC9h
+         FQpmajHiECRlLXos7ixr+HNECZFnjLujC6w+rjrI+rG564W6vjgMMU3fNuQCLf9BAglV
+         NooA04bFFuIsFGyWd112/RDCiOBkMGHFMhZDeh/TT5SGkUqls2TRY5cZKc2JAmEju4bZ
+         5hNQ==
+X-Gm-Message-State: APuU4Z9QJi6jdMyIGZxQxKaxRkJ/yD4DC7mc4p7Jx5IzPbOw+JW75oY5
+	Ua/mc9wWBQiRVRC2jUrc4ot5qvvCTDwafMp9tntmVKKba2mu01FsQ55NK8JPrFdizGJR57A/SYS
+	eATi/eNdscxrenzBQTiuaY5sYOqhc4NVmkQdZGc8IkowuoUCrKeNUkIQrAURcXvGbc8ZEbcl7j5
+	frW5ehnDEV1YQZ9fBklwCBy7T3ADIIgBtf0MBDPC7sh/wZivLwOA==
+X-Received: from ila24-n1.prod.google.com ([2002:a05:6e02:5218:10b0:523:7394:b9f])
+ (user=irogers job=prod-delivery.src-stubby-dispatcher) by 2002:a05:6820:26d:b0:6cd:3fdc:a932
+ with SMTP id 006d021491bc7-71dfa1fff34mr218348eaf.79.1797291575597; Mon, 14
+ Dec 2026 15:39:35 -0800 (PST)
+Date: Mon, 14 Dec 2026 15:39:18 -0800
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -82,134 +75,181 @@ List-Subscribe: <mailto:linux-kernel+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261214-s2500-mac-phy-support-v14-11-75475944266b@onsemi.com>
-References: <20261214-s2500-mac-phy-support-v14-0-75475944266b@onsemi.com>
-In-Reply-To: <20261214-s2500-mac-phy-support-v14-0-75475944266b@onsemi.com>
-To: Selva Rajagopal <selvamani.rajagopal@onsemi.com>, 
- Andrew Lunn <andrew+netdev@lunn.ch>, 
- "David S. Miller" <davem@davemloft.net>, Jakub Kicinski <kuba@kernel.org>, 
- Paolo Abeni <pabeni@redhat.com>, Rob Herring <robh@kernel.org>, 
- Krzysztof Kozlowski <krzk+dt@kernel.org>, 
- Conor Dooley <conor+dt@kernel.org>, 
- Parthiban Veerasooran <parthiban.veerasooran@microchip.com>, 
- Simon Horman <horms@kernel.org>, Jonathan Corbet <corbet@lwn.net>, 
- Shuah Khan <skhan@linuxfoundation.org>, 
- Randy Dunlap <rdunlap@infradead.org>, 
- Richard Cochran <richardcochran@gmail.com>, Andrew Lunn <andrew@lunn.ch>, 
- Heiner Kallweit <hkallweit1@gmail.com>, 
- Russell King <linux@armlinux.org.uk>, Eric Dumazet <edumazet@kernel.org>, 
- Piergiorgio Beruto <piergiorgio.beruto@gmail.com>, 
- Willem de Bruijn <willemb@google.com>, Eric Dumazet <edumazet@kernel.org>
-Cc: Selva Rajagopal <Selvamani.Rajagopal@onsemi.com>, 
- netdev@vger.kernel.org, devicetree@vger.kernel.org, 
- linux-kernel@vger.kernel.org, linux-doc@vger.kernel.org, 
- Jerry Ray <jerry.ray@microchip.com>, 
- Ciprian Regus <ciprian.regus@analog.com>
-X-Mailer: b4 0.13.0
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1797291488; l=2498;
- i=Selvamani.Rajagopal@onsemi.com; s=20260531; h=from:subject:message-id;
- bh=81T+09fFpJMgOtRnLKkDEsBmIuH9N2Leu+DVvDY6hwk=;
- b=bKndE003/OA4hSD5ddnAFmBvrrFhx6nQt3xNSXfcfhUJQ8g5ohBKmiINH5tOMQVH729/lmWgl
- KAef0isEMulAzdAPMjBksgQSQvxU3HnzQSSOaIGDn3OzsF3O7jke0V9
-X-Developer-Key: i=Selvamani.Rajagopal@onsemi.com; a=ed25519;
- pk=5QRdM0HS/LGWWcUZZ9hVfZ+qbPQGZCumcTXOiN7Fyug=
-X-Endpoint-Received: by B4 Relay for
- Selvamani.Rajagopal@onsemi.com/20260531 with auth_id=803
-X-Original-From: Selvamani Rajagopal <Selvamani.Rajagopal@onsemi.com>
-Reply-To: Selvamani.Rajagopal@onsemi.com
-Content-Transfer-Encoding: 7bit
+Mime-Version: 1.0
+X-Mailer: git-send-email 2.56.1.987.g2ec0ab4260-goog
+Message-ID: <20261214233929.2816999-1-irogers@google.com>
+Subject: [RFC PATCH v2 00/11] tools/unwind: Add standalone libLLVM unwind
+ verifier (verify_unwind)
+From: Ian Rogers <irogers@google.com>
+To: linux-kernel@vger.kernel.org, linux-trace-kernel@vger.kernel.org, 
+	jremus@linux.ibm.com, dylanbhatch@google.com
+Cc: linux-perf-users@vger.kernel.org, peterz@infradead.org, 
+	jpoimboe@kernel.org, rostedt@goodmis.org, mingo@redhat.com, acme@kernel.org, 
+	namhyung@kernel.org, mark.rutland@arm.com, alexander.shishkin@linux.intel.com, 
+	jolsa@kernel.org, adrian.hunter@intel.com, james.clark@linaro.org, 
+	nathan@kernel.org, ndesaulniers@google.com, morbo@google.com, 
+	justinstitt@google.com, llvm@lists.linux.dev, pjw@kernel.org, 
+	palmer@dabbelt.com, aou@eecs.berkeley.edu, alex@ghiti.fr, 
+	linux-riscv@lists.infradead.org, hca@linux.ibm.com, gor@linux.ibm.com, 
+	agordeev@linux.ibm.com, borntraeger@linux.ibm.com, svens@linux.ibm.com, 
+	linux-s390@vger.kernel.org, wnliu@google.com, Ian Rogers <irogers@google.com>
+Content-Type: text/plain; charset="UTF-8"
 
-From: Selvamani Rajagopal <Selvamani.Rajagopal@onsemi.com>
+Overview
+========
 
-Intercept PLCA enable/disable requests in set_plca_cfg() and set or
-clear the proprietary ENI bit accordingly. By setting the ENI bit,
-noise immunity is improved and it is specifically meant for PLCA
-enabled nodes.
+This companion RFC v2 series (stacked on the Minimal DWARF CFI user-space
+unwinding v4 series [1]) adds an optional standalone host static unwind
+table verifier under tools/unwind/ (verify_unwind), built via
+`make -C tools/unwind` or `make -C tools unwind` when HOSTCXX can compile
+and link against libLLVM 21+ headers and libraries (and gracefully skipped
+otherwise).
 
-Reviewed-by: Andrew Lunn <andrew@lunn.ch>
-Signed-off-by: Selvamani Rajagopal <Selvamani.Rajagopal@onsemi.com>
+verify_unwind validates both user-space ELF binaries (.eh_frame /
+.eh_frame_hdr) and kernel images (.orc_unwind / .orc_unwind_ip or
+.eh_frame) across x86-64, ARM64, RISC-V, and SystemZ (s390x) using three
+oracles:
 
----
-changes in v14
-  - No change
-changes in v13
-  - No change
-changes in v12
-  - No change
-changes in v11
-  - Updated commit message to be more accurate
-changes in v10
-  - No change
-changes in v9
-  - Added Reviewed tag
-changes in v8
-  - No change
-changes in v7
-  - No change
-changes in v6
-  - No change
-changes in v5
-  - No changes
-changes in v4
-  - No changes
-changes in v3
-  - Moved as a separate patch
----
- drivers/net/phy/ncn26000.c | 23 ++++++++++++++++++++++-
- 1 file changed, 22 insertions(+), 1 deletion(-)
+1. Oracle 1 -- Reference DWARF vs. Kernel Minimal DWARF Interpreter:
+   Links kernel/unwind/dwarf_cfi.c verbatim via dwarf_cfi_host.c (using
+   synced tools/include/ headers verified by tools/perf/check-headers.sh)
+   and cross-checks both the windowed user-stream path and the direct
+   kmem path against libLLVM's reference llvm::dwarf::createUnwindTable()
+   at every FDE start, row-transition boundary (pc - 1 and pc), and end.
 
-diff --git a/drivers/net/phy/ncn26000.c b/drivers/net/phy/ncn26000.c
-index cabdd83c614f..888d74b83125 100644
---- a/drivers/net/phy/ncn26000.c
-+++ b/drivers/net/phy/ncn26000.c
-@@ -35,6 +35,9 @@
- 
- #define TO_TMR_DEFAULT			32
- 
-+#define NCN26000_REG_PHYCFG1		0x8001
-+#define NCN26000_PHYCFG1_ENI		BIT(7)
-+
- static int ncn26000_config_init(struct phy_device *phydev)
- {
- 	/* HW bug workaround: the default value of the PLCA TO_TIMER should be
-@@ -100,6 +103,24 @@ static int ncn26000_read_status(struct phy_device *phydev)
- 	return 0;
- }
- 
-+/* Intercept PLCA enable/disable request to
-+ * set the proprietary, ENI mode accordingly
-+ */
-+static int ncn26000_c45_plca_set_cfg(struct phy_device *phydev,
-+				     const struct phy_plca_cfg *plca_cfg)
-+{
-+	int ret = genphy_c45_plca_set_cfg(phydev, plca_cfg);
-+	u16 eni_cfg = 0;
-+
-+	if (ret || plca_cfg->enabled < 0)
-+		return ret;
-+
-+	eni_cfg = (plca_cfg->enabled) ? NCN26000_PHYCFG1_ENI : 0;
-+	return phy_modify_mmd(phydev, MDIO_MMD_VEND2,
-+			      NCN26000_REG_PHYCFG1,
-+			      NCN26000_PHYCFG1_ENI, eni_cfg);
-+}
-+
- static irqreturn_t ncn26000_handle_interrupt(struct phy_device *phydev)
- {
- 	int ret;
-@@ -151,7 +172,7 @@ static struct phy_driver ncn26000_driver[] = {
- 		.read_status		= ncn26000_read_status,
- 		.handle_interrupt       = ncn26000_handle_interrupt,
- 		.get_plca_cfg		= genphy_c45_plca_get_cfg,
--		.set_plca_cfg		= genphy_c45_plca_set_cfg,
-+		.set_plca_cfg		= ncn26000_c45_plca_set_cfg,
- 		.get_plca_status	= genphy_c45_plca_get_status,
- 		.soft_reset             = genphy_soft_reset,
- 	},
+2. Oracle 2 -- Multi-Architecture CFG Machine-Instruction Execution
+   (DWARF CFI or standalone x86-64 ORC):
+   Disassembles every covered STT_FUNC symbol via LLVM MC across x86_64,
+   aarch64, riscv64, and systemz (s390x, z17), propagates symbolic
+   register and stack state across basic-block CFGs with lattice meet
+   merging at join points and PLT noreturn resolution, and checks at every
+   reachable instruction that the unwind table recovers the exact caller
+   CFA, RA (including AArch64 PAC-RET sign state), and FP.
 
+3. Oracle 3 -- Direct x86-64 ORC vs. Minimal DWARF Cross-Check:
+   Cross-checks every ORC_TYPE_CALL instruction against
+   kernel/unwind/dwarf_cfi.c when both .orc_unwind and .eh_frame exist.
+
+
+Changes since RFC v1 [2]
+========================
+
+- Integrated Jens Remus's cross-endian decoding patch (Patch 10) and
+  SystemZ (s390x) target & symbolic lifter patch (Patch 11) from [3],
+  enabling cross-endian verification (e.g. big-endian s390x ELFs on an
+  x86-64 host, or vice versa).
+- Synced tools/include/linux/unwind_dwarf_cfi.h with RFC v4 Series 1,
+  added user_read_access_begin()/unsafe_get_user()/user_read_access_end()
+  and <linux/align.h> in dwarf_cfi_host.c, and synced verify_unwind.cpp
+  with v4's CIE return-column rules, generalized SP DW_CFA_expression, and
+  explicit DW_CFA_same_value on SP rules.
+- Hardened Oracle 2 and CLI/build handling: lattice meet state merging at
+  CFG join points, PLT noreturn target resolution via
+  ELFObjectFileBase::getPltEntries(), SystemZ branch control-flow
+  normalization, strict ELF / non-ET_REL / 64-bit SystemZ validation,
+  x86 segment-register / ARM64 PAC-AUT & stack-slot / RISC-V ADDIW /
+  stack-realignment lifter precision, ORC scratch-register offset parity
+  with arch/x86/kernel/unwind_orc.c, and an inline HOSTCXX libLLVM probe
+  compatible with both GCC and LLVM=1 builds.
+
+
+Empirical Verification Results
+==============================
+
+Running `./tools/unwind/verify_unwind` on an x86-64 host across all four
+target architectures (including cross-endian big-endian s390x ELFs) and
+on Fedora 45 s390x natively (Jens Remus [3]):
+
+  Binary                           Arch     Table  Oracle 1     Oracle 2 (clean / insns)
+  -------------------------------- -------- ------ ------------ -----------------------------
+  libc.so.6 (Debian)               x86_64   DWARF  0 / 42,518   2,263 / 2,271 (99.65%, 157K)
+  libc.so.6 (Debian cross)         aarch64  DWARF  0 / 54,754   2,248 / 2,251 (99.87%, 160K)
+  libc.so.6 (Debian cross)         riscv64  DWARF  0 / 76,508   2,226 / 2,231 (99.78%, 211K)
+  vmlinux (7.4-rc6+ stock ORC)     x86_64   ORC    n/a          118,198 / 118,240 (99.96%, 5.48M)
+  vdso.so (Fedora 45 GCC [3])      s390x    DWARF  0 mismatches 15 / 15 (100.00%)
+  libc.so.6 (Fedora 45 GCC [3])    s390x    DWARF  0 mismatches 3,629 / 3,635 (99.83%)
+  ld64.so.1 (Fedora 45 GCC [3])    s390x    DWARF  0 mismatches 298 / 299 (99.67%)
+  vdso.so (7.4-rc6+ Clang 21 BE)   s390x    DWARF  0 / 72       12 / 13 (92.31%, 191)
+
+Real toolchain bugs already uncovered by verify_unwind during testing:
+ - LLD 21.1.8 (--eh-frame-hdr): sorts signed datarel|sdata4 table offsets
+   as unsigned u32, inverting .init.text vs .text ordering.
+ - Clang 21.1.8 (AArch64): post-RA prologue scheduler moves
+   `stp xN, x30, [sp, #off]` after `sub sp, sp, #imm` without moving
+   `.cfi_offset w30`.
+ - GCC 15.2 (AArch64): epilogue .cfi mis-scheduling on certain
+   __builtin_frame_address(0) frames with outgoing stack arguments.
+ - GCC (s390x, found by Jens Remus [3]): bad epilogue CFI in ydhms_diff
+   when r11 is spilled into an FPR and restored.
+ - Clang 21.1.8 (s390x): missing epilogue DWARF CFI (caught on vdso.so
+   __s390_vdso_getcpu and stack-clashed functions).
+
+
+References
+==========
+
+[1] [RFC PATCH v4 00/15] unwind_user: Minimal DWARF CFI user-space
+    unwinding (companion series)
+[2] [RFC PATCH 0/9] tools/unwind: Add standalone libLLVM unwind verifier
+    (verify_unwind),
+    https://lore.kernel.org/all/20261207212817.1541814-1-irogers@google.com/
+[3] [RFC PATCH v1 00/10] s390: unwind_user: Minimal DWARF CFI user-space
+    unwinding,
+    https://lore.kernel.org/all/20261210165420.4052566-12-jremus@linux.ibm.com/
+
+Ian Rogers (9):
+  tools headers: Add linux/kmsan-checks.h copy from the kernel sources
+  tools headers: Add linux/nospec.h copy from the kernel sources
+  tools headers: Add linux/unwind_dwarf_cfi.h copy from the kernel
+    sources
+  tools include: Add linux/uaccess.h stub for userspace tools
+  tools/unwind: Add standalone libLLVM unwind verifier (verify_unwind)
+  tools/unwind: Add multi-arch symbolic instruction lifters for
+    verify_unwind
+  tools/unwind: Add CFG instruction abstract execution oracle to
+    verify_unwind
+  tools/unwind: Add x86-64 ORC standalone verification and cross-check
+    to verify_unwind
+  MAINTAINERS: Add tools/unwind/verify_unwind entry
+
+Jens Remus (2):
+  tools/unwind: Decode DWARF CFI in target endianness in verify_unwind
+  tools/unwind: Add SystemZ target and symbolic lifter to verify_unwind
+
+ MAINTAINERS                            |    2 +
+ tools/Makefile                         |   13 +-
+ tools/include/linux/kernel.h           |    1 +
+ tools/include/linux/kmsan-checks.h     |   98 +++
+ tools/include/linux/nospec.h           |  149 +++++
+ tools/include/linux/uaccess.h          |    9 +
+ tools/include/linux/unwind_dwarf_cfi.h |  218 +++++++
+ tools/perf/check-headers.sh            |    3 +
+ tools/unwind/.gitignore                |    2 +
+ tools/unwind/Makefile                  |  121 ++++
+ tools/unwind/dwarf_cfi_host.c          |  132 ++++
+ tools/unwind/dwarf_cfi_host.h          |   49 ++
+ tools/unwind/verify_insn.cpp           |  435 +++++++++++++
+ tools/unwind/verify_insn.hpp           |  110 ++++
+ tools/unwind/verify_insn_arch.cpp      | 1095 ++++++++++++++++++++++++++++++++
+ tools/unwind/verify_orc.cpp            |  369 +++++++++++
+ tools/unwind/verify_unwind.cpp         | 1014 +++++++++++++++++++++++++++++
+ tools/unwind/verify_unwind.hpp         |  182 ++++++
+ 18 files changed, 3996 insertions(+), 6 deletions(-)
+ create mode 100644 tools/include/linux/kmsan-checks.h
+ create mode 100644 tools/include/linux/nospec.h
+ create mode 100644 tools/include/linux/uaccess.h
+ create mode 100644 tools/include/linux/unwind_dwarf_cfi.h
+ create mode 100644 tools/unwind/.gitignore
+ create mode 100644 tools/unwind/Makefile
+ create mode 100644 tools/unwind/dwarf_cfi_host.c
+ create mode 100644 tools/unwind/dwarf_cfi_host.h
+ create mode 100644 tools/unwind/verify_insn.cpp
+ create mode 100644 tools/unwind/verify_insn.hpp
+ create mode 100644 tools/unwind/verify_insn_arch.cpp
+ create mode 100644 tools/unwind/verify_orc.cpp
+ create mode 100644 tools/unwind/verify_unwind.cpp
+ create mode 100644 tools/unwind/verify_unwind.hpp
+
+base-commit: 74f21823462f3f74735ba087bebeb8b5a64a247e
 -- 
-2.43.0
-
-
+2.56.1.987.g2ec0ab4260-goog
