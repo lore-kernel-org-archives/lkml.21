@@ -1,52 +1,55 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=129.217.128.51
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797254544;
-	b=eQ8d2OQI1LraTwl01PFLJR0zVMv9EYaJAfAgvcn1evXHQkifkGE8eYaHKtTZTGKfvu7C
-	 ln+aYp2uP2HfqDnIinzMaiu7hw4Dy8c+W6oOmOvMe0Ekg19e+JMX+b7WEdbxnevWTf9sb
-	 0WrD1FUh8eE4Do2j9E/HMRM5sagBWfogtfcOhOcb1p/98BXPwSb3yykBGePkJqAg84hmP
-	 nzJb+0/OkOW2+imKyZzyOxx7J+ag++gjaS6u6uUsy7LWw0a15WPgfSZVCO77ysH3zQORK
-	 2LG/CVUjRe3G9NSspNc9K0L32fWyum2jWE+QHrRjaOtOaPMzAwn83h4asBH/40xusNA==
+	t=1797254558;
+	b=2afLMMLILY+5/cynca0vLLLWuMwkCqs/9//TPuWth5hGgL8/mwIh2RjbIch8nJDg2p1t
+	 Kddbo1VHdOSngszr8x+S1ZYr+cwk++dAifMJiPDLYaDBJ9fBFYZEfWebrXueqgvBWfMWd
+	 F3hftTErrYXZmrlBItcNuAylgX+ua+eCEnc8SijgDFo2aqjOSgtnvyyds6AAF1AfdN2sY
+	 8esbga5oQZEubB+2zHb5hqKend6OEQzsd6wnEO8iDujOj954L3aHlMM1wcoyNE253J13C
+	 QpPM9+VmVmbVjIxs3JSxAyrUW7/U+MkDND8uvbD1ZPut98oHmSsWEn0guw7End9Uqvg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797254544;
-	h=DMARC-Filter:DKIM-Signature:Received:Message-ID:Date:MIME-Version:
-	 User-Agent:Subject:To:Cc:References:Content-Language:From:In-Reply-To:
-	 Content-Type:Content-Transfer-Encoding;
-	bh=wmY/2IYHhEnRettr7ltqx0FPNcVqdmpIDwG/GxLucQM=;
-	b=mjJBbiDwsdjeBKfkvibotbMhxnfdABFdtq4B6MTxDN6yzmZL72lDB4dEzOs/7URTaX3P
-	 sN+oVdBW+LWnmdut1Dc3IJVkpZZz+ZVMKlq0vx4ZieOpIsApCMEwL7U1k/dPLn6v5b0l6
-	 IDwzCguXSlOOIIbs0DMUafhYz2HjfVP/XK03hWr+5qeh486OSZvmss6UxAtD/d12m1OF/
-	 +lkJxX2GbNUYW7goQA/idN/Nc5ohW5zjoq52MHRCrZpH/M2Ypmj0DzQqSQQxot/q3kyGp
-	 Wn/P+//E3tHud6cOuIohyPFm2tXEgPAGX76b9KjV6NAMRS2SomAc3ULrQEDMAWhvivQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797254558;
+	h=Received:DKIM-Signature:Received:X-Forwarded-Encrypted:
+	 X-Gm-Message-State:X-Received:MIME-Version:References:In-Reply-To:
+	 From:Date:X-Gmail-Original-Message-ID:X-Gm-Features:Message-ID:
+	 Subject:To:Cc:Content-Type;
+	bh=mCF4oInSKms4PsH9JP47VM4ULCrds+noY5Ns/zedjHU=;
+	b=rjz8DdMjKcl6KgVBSr6NAApmGp7uFqRfTbau8GXM+h2icvf6bVLbZTA8mFXaFLaNzSay
+	 zp+52KW5s+24zjyftSlCVROhbnqSnkt+Ws4ZeEGZ+PobypSGh4TFyR20eZ5mqA5UZSLZi
+	 JjCxModFF5U+AeMyUz33Z5mwDSEBPXm+PHzXMvPXwCqEYEKcU7hxaqKcjAThRspOF5MVr
+	 jYgOwuoNN/ZgcBmqhaNvLCMVM5K8Sn3Oq+XHXMIv8goaOZKM4pl9C2+3TvqSsI+ByNMMM
+	 xzd+e1fw3QfHcVirLODVlShwg7YgSzbb6Iru/TLahvOemWCOkaJ6ZmaPIHrLx97Is9Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=tu-dortmund.de;
-	spf=pass smtp.mailfrom=tu-dortmund.de;
-	dkim=pass header.d=tu-dortmund.de header.i=@tu-dortmund.de header.a=rsa-sha256 header.s=unimail header.b=EHFDJEXt;
-	arc=none smtp.remote-ip=129.217.128.51
-Received: from unimail.uni-dortmund.de (mx1.hrz.uni-dortmund.de [129.217.128.51])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=dwQmbUeK;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4A50F606A31D;
-	Mon, 14 Dec 2026 13:22:21 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4A50F606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=tu-dortmund.de
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=tu-dortmund.de
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B1259606A32E
+	for <linux-kernel@vger.kernel.org>; Mon, 14 Dec 2026 13:22:38 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=tu-dortmund.de header.i=@tu-dortmund.de header.a=rsa-sha256 header.s=unimail header.b=EHFDJEXt
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=tu-dortmund.de;
-	s=unimail; t=1797254495;
-	bh=wmY/2IYHhEnRettr7ltqx0FPNcVqdmpIDwG/GxLucQM=;
-	h=Date:Subject:To:Cc:References:From:In-Reply-To;
-	b=EHFDJEXtkfbhpBiWnLYeAV3YdFJpcFoK5xiOgIwI2FvWUMgA3DatRcvPXvB3ivJSw
-	 QG3bpucSUqTypqEPqdugzFH51sd0twNPw/Xo4eEah/OJAxvbisdK3NbeT1ba0ow9Zu
-	 zL/1DE2/vD3BYT6xPfemgogelsM9C+Felu4EjTQY=
-Received: from [129.217.186.248] ([129.217.186.248])
-	(authenticated bits=0)
-	by unimail.uni-dortmund.de (8.19.0.13/8.19.0.13) with ESMTPSA id 6BEDLWnx009691
-	(version=TLSv1.3 cipher=TLS_AES_256_GCM_SHA384 bits=256 verify=NOT);
-	Mon, 14 Dec 2026 14:21:32 +0100 (CET)
-Message-ID: <3da7329e-b968-4214-9f9e-803e412335a2@tu-dortmund.de>
-Date: Mon, 14 Dec 2026 14:21:32 +0100
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=dwQmbUeK
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 4A7121F01564
+	for <linux-kernel@vger.kernel.org>; Mon, 14 Dec 2026 13:22:38 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797254558;
+	bh=mCF4oInSKms4PsH9JP47VM4ULCrds+noY5Ns/zedjHU=;
+	h=References:In-Reply-To:From:Date:Subject:To:Cc;
+	b=dwQmbUeK1YIHgp9TVFPOVLEnKRubqcdK9qxKpj3rTp29tLlN8ME71VEDD/5el+lu1
+	 rVeuKCYoInK+kVX4tGvG1iok1nwKBrTZrNUCr+uTBo1bMCpmlEek/2fu5qGpg8O/PN
+	 4BLLfvuKLDy/fYJs1SbO8nf785BC52hKVejXkHiovvokRqIOaM9+BLydQov/dGOiGq
+	 B6khoT2/C/8XTVtExNSUZ92jS5Ppu9GtVDYL7hoFWekOzrXo6w5fDcFtxzB6UFUvix
+	 RIs2B+lCJ9cAhjr9bU+iPyOu2D0uS4QFtoKe+qEbq9yl7dwFvU5gdXepQVG20XmgXc
+	 nVoLpNtlbukPw==
+Received: by mail-lf1-f42.google.com with SMTP id 2adb3069b0e04-5c3a2d1c96dso2611924e87.2
+        for <linux-kernel@vger.kernel.org>; Mon, 14 Dec 2026 05:22:38 -0800 (PST)
+X-Forwarded-Encrypted: i=1; AL+hErF/fJeozYx6rfy0u3pDswUhMyQ7QU46wUE8KBOBxQr1k7XR+xUpN/kLvinCeOTiwRhUWh41NcJO6dsAGd4=@vger.kernel.org
+X-Gm-Message-State: AB4q+uG8yVQcLALsPTTrdNE127FxBO0m0zw4DaLtUZkFa4+9vlII+/xB
+	eD+ld7rrKPPmuymwhgURpxiSS/kOqcb3ZmH8H5XXb+rqwORxqyI5BM6kilPRpz1sliMtFEP0gGL
+	z7XXxypMlSABzjBN5tTVdKDbHQ/Im0BM=
+X-Received: by 2002:a05:6512:3411:b0:5c1:ae60:9b12 with SMTP id
+ 2adb3069b0e04-5c518980588mr1650950e87.60.1797254557049; Mon, 14 Dec 2026
+ 05:22:37 -0800 (PST)
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -56,59 +59,123 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH net-next v9 0/4] veth: add Byte Queue Limits (BQL) support
-To: netdev@vger.kernel.org
-Cc: andrew+netdev@lunn.ch, davem@davemloft.net, edumazet@kernel.org,
-        kuba@kernel.org, pabeni@redhat.com, willemb@google.com,
-        horms@kernel.org, corbet@lwn.net, skhan@linuxfoundation.org,
-        rdunlap@infradead.org, akpm@linux-foundation.org, ast@kernel.org,
-        daniel@iogearbox.net, hawk@kernel.org, john.fastabend@gmail.com,
-        sdf@fomichev.me, j.koeppeler@tu-berlin.de,
-        wang.zhan@official-ui-1649037318.cn-north-1.elb.amazonaws.com.cn,
-        david.laight.linux@gmail.com, linux-kernel@vger.kernel.org,
-        linux-doc@vger.kernel.org, bpf@vger.kernel.org,
-        Chris Arges <carges@cloudflare.com>,
-        Mike Freemon <mfreemon@cloudflare.com>,
-        =?UTF-8?Q?Toke_H=C3=B8iland-J=C3=B8rgensen?= <toke@toke.dk>,
-        Breno Leitao <leitao@debian.org>, kernel-team@cloudflare.com
-References: <20261213103051.48342-1-simon.schippers@tu-dortmund.de>
-Content-Language: en-US
-From: Simon Schippers <simon.schippers@tu-dortmund.de>
-In-Reply-To: <20261213103051.48342-1-simon.schippers@tu-dortmund.de>
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 7bit
+References: <20261214110600.3744103-1-max.kellermann@ionos.com> <20261214110600.3744103-2-max.kellermann@ionos.com>
+In-Reply-To: <20261214110600.3744103-2-max.kellermann@ionos.com>
+From: Xiubo Li <xiubli@kernel.org>
+Date: Mon, 14 Dec 2026 14:22:25 +0100
+X-Gmail-Original-Message-ID: <CAOuZWzyYQ3rcOb5o1thg4XEhHUrFXmeJ+SoP6xQbiwnMCN=UOw@mail.gmail.com>
+X-Gm-Features: Aa3M54qGE0bDVWkcsmDGEQwz6zneJArOyta1lEaIARIJZa6Yh1Gcov-M-JtXhN0
+Message-ID: <CAOuZWzyYQ3rcOb5o1thg4XEhHUrFXmeJ+SoP6xQbiwnMCN=UOw@mail.gmail.com>
+Subject: Re: [PATCH v2 2/3] ceph: validate the split lists in ceph_handle_snap()
+To: Max Kellermann <max.kellermann@ionos.com>
+Cc: idryomov@gmail.com, amarkuze@redhat.com, xiubo.li@clyso.com, 
+	ceph-devel@vger.kernel.org, linux-kernel@vger.kernel.org, 
+	stable@vger.kernel.org
+Content-Type: text/plain; charset="UTF-8"
 
-On 12/13/26 11:30, Simon Schippers wrote:
-> This series adds BQL (Byte Queue Limits) to the veth driver, reducing
-> latency by dynamically limiting in-flight packets in the ptr_ring and
-> moving buffering into the qdisc where AQM algorithms can act on it.
+Hi Max
 
-Hi,
+On Mon, Dec 14, 2026 at 12:05:59PM +0100, Max Kellermann wrote:
+> Decode both counts as u32 and skip both lists with ceph_decode_skip_n()
+> for every op, before taking snap_rwsem.  Treat a bad count like a
+> corrupt snap trace: fence the client and close the sessions.  Dropping
+> the message silently would leave the inodes in the old realm, and
+> writes after a snapshot would end up in the snapshot.
 
-I looked into the Gemini Sashiko review [1], these are my thoughts about
-it:
+Without the series, an UPDATE with num_split_inos overridden to
+0xfffffff0 still gives
 
-Valid, all patch 1:
-- Skip the coal_step_shift store when the step is unchanged, and the
-  smp_mb() when it is 0.
-- Load jiffies only when the step is 0.
-- Only move last_reap forward, and only while stall_thrs is set, so
-  that the hold path cannot undo the last_reap of bql_set_stall_thrs().
+  BUG: KASAN: slab-out-of-bounds in ceph_update_snap_trace+0xdf0/0x12a0 [ceph]
 
-Not valid:
-- Unlocked read of dev->bql_coal: it is only set before
-  register_netdevice() and never changes after that.
-- No CAP_NET_ADMIN check on coal_usecs: no other byte_queue_limits
-  store has one either.
-- Packets instead of bytes: discussed in v8, and explained in the
-  commit message of patch 4 and its ABI entry.
+With the series every count I tried (num_split_inos 0xffffffff,
+0xfffffff0, 0x7fffffff and 1000000, num_split_realms 0xffffffff, for
+UPDATE and SPLIT) is rejected and the client that got the message is
+blocklisted.  Where that was the client holding a file open across
+the message (all SPLIT cases), the write to that file fails, and the
+snapshot seen from another client keeps the old data.
+No KASAN report.
 
-Since 24h have passed, I will run the benchmarks again and post v10 with
-these fixes soon, without waiting the 3 more days for the other Sashiko
-review.
+Two things, though:
 
-[1] https://sashiko.dev/#/patchset/20261213103051.48342-1-simon.schippers%40tu-dortmund.de
+1) A SPLIT whose counts are fine but which is cut short right after the
+   two lists still goes to "bad" at
 
-Thanks,
-Simon
+        ceph_decode_need(&p, e, sizeof(*ri), bad);
+
+   and is dropped without fencing, which is exactly the case your
+   changelog describes.  In my test a write after the snapshot then
+   showed up in the snapshot (with and without this patch).  With
+   "bad_lists" there instead the client is fenced and the snapshot keeps
+   the old data.
+
+2) Fencing on a bad count now also reaches ceph_mdsc_close_sessions()
+   from ceph_handle_snap(), and that frees snapid maps that snapshot
+   inodes still use.  With a file in a snapshot held open while the bad
+   message arrives, evicting that inode afterwards gives
+
+     WARNING: fs/ceph/snap.c:... at ceph_cleanup_snapid_map+0x40e/0x660 [ceph]
+     ceph: [...]: snapid map 2 -> 40 still in use
+     BUG: KASAN: slab-use-after-free in atomic_dec_and_lock+0x1b/0xa0
+     Write of size 4 at addr ffff88813c637128 by task sh/4887
+      ceph_put_snapid_map+0x36/0x2d0 [ceph]
+      ceph_evict_inode+0x59c/0x9a0 [ceph]
+     Freed by task 154:
+      ceph_cleanup_snapid_map+0x3c0/0x660 [ceph]
+
+   This is not new: a truncated snap trace does the same on testing
+   without your series.  But this patch adds a second way to get there,
+   so it should be fixed first, probably as a separate patch.  Leaving
+   the maps that are still in use to the last ceph_put_snapid_map(),
+   which already frees a map that ceph_cleanup_snapid_map() took out of
+   the tree, fixes it in my test (no KASAN report after the same
+   sequence; regular snapshots and umount still work):
+
+--- a/fs/ceph/snap.c
++++ b/fs/ceph/snap.c
+@@ -1329,6 +1329,7 @@ void ceph_put_snapid_map(struct ceph_mds_client* mdsc,
+                        /* already cleaned up by
+                         * ceph_cleanup_snapid_map() */
+                        spin_unlock(&mdsc->snapid_map_lock);
++                       free_anon_bdev(sm->dev);
+                        kfree(sm);
+                }
+        }
+@@ -1376,6 +1377,16 @@ void ceph_cleanup_snapid_map(struct
+ceph_mds_client *mdsc)
+                sm = rb_entry(p, struct ceph_snapid_map, node);
+                rb_erase(p, &mdsc->snapid_map_tree);
+                RB_CLEAR_NODE(p);
++               /*
++                * Still used by a snapshot inode (the sessions were closed
++                * on a corrupt snap message, not on umount): the last
++                * ceph_put_snapid_map() frees it.
++                */
++               if (atomic_read(&sm->ref)) {
++                       pr_err_client(cl, "snapid map %llx -> %x still
+in use\n",
++                                     sm->snap, sm->dev);
++                       continue;
++               }
+                list_move(&sm->lru, &to_free);
+        }
+        spin_unlock(&mdsc->snapid_map_lock);
+@@ -1384,10 +1395,6 @@ void ceph_cleanup_snapid_map(struct
+ceph_mds_client *mdsc)
+                sm = list_first_entry(&to_free, struct ceph_snapid_map, lru);
+                list_del(&sm->lru);
+                free_anon_bdev(sm->dev);
+-               if (WARN_ON_ONCE(atomic_read(&sm->ref))) {
+-                       pr_err_client(cl, "snapid map %llx -> %x still
+in use\n",
+-                                     sm->snap, sm->dev);
+-               }
+                kfree(sm);
+        }
+ }
+
+
+And you need to rebase your patches to the upstream testing. The other
+two patches LGTM.
+
+Thanks
+Xiubo
