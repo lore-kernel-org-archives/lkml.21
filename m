@@ -1,60 +1,94 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797230429;
-	b=3xORKJvofpfbSyB0+6+9Pk5Lgkhr65uVTmLiA7x9QHS+/pKtaWaGb3OamD9BY9qhDs9v
-	 C7TbUu4ttB1rvaY7/JD2D2n3t8TgCyFlbPrmqcsKitwA8Lrxrut0PB3Tpv5RzdZrFp5yq
-	 MtDA27O0mpMiTPvOFDZJWGvIjFcV1o2otf8zJegrPyd5xKJanhgmDPhWiIWCBdb6pTQE5
-	 prnDV7QgB0goSCfEbrodPpt1ayzyzKeU7p88QW+C6JxrkMV51dU9M0ISrq0ryt148cvzk
-	 w6povKwAZ2gYwrAYuUJ2O90xaQjS6bc6UZaN6rly1QUjyAIV1Qf5/fVr/0Hp7IVSfFg==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797230429;
-	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
-	 In-Reply-To:References:X-sashiko-severity:Content-Type:
-	 Content-Transfer-Encoding:MIME-Version;
-	bh=08z2hT5KskQu38INZFHXxLx35TU089hzFpePxqDLYK0=;
-	b=RtljUjlM7z2rJFtSyyU5qDMB0ALyJt/XxrYTByxei7nXdwJW90nvXt3f8qbpD72J2Nh4
-	 10Slet5XjrRpW8cmJDVDOkMXksSrgtmn0AC588VJYNfU6++MvNWz3ffb3akhQ5UAoNvBm
-	 YyUpIGbZKkTiEXGoWx0xEx8KyU9i/WUesmdn6Ysqpl0UPjKiDh/HMfpWfck/dbhGwqY6Y
-	 F38uvvTzIZKzZs1M4XQpP/YSFCGkm4ZrMrI+ZRndUETxFUxNFfLD3bVH38NPTvwvF0npl
-	 IMP2CIYzxqdqvKMX4xQMMxxqhrazVS4cC1EoyNZtuqJd+tn0QvaR3uJcyc+N6tHiRiA==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=TOEQNMl5;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.84.139
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1797230444;
+	b=Mmf0AXj5JOZc6hsMF0NEAjuT/d4rWvdpaeW3YpXW9UvZU05QWfF0daO0GAeBi57VFeAu
+	 5neAoHu0WjDuTzfzg197sENhi66/YbqChHNucZGNwBRSN3RprsW9gHGfX6IvWSgve3Ypg
+	 dSCJVunmMKNsr8z9SMH9tEIWbmNPBUpk5/OS6j2wODN22Q2gZnymi0BhTGSOhzAG9OY2/
+	 bmxxRR8+BIir5Rqlj+l2pRfCN6HIvGZlCouWZ2kD4GCsSOkkheawjZpCVQZ7KCXuaCXOH
+	 t5dO13MCUra3iX7H7ikWS7yP7KNM1Gs/PAm1UT2ZRMdhe6w39QvNZ8l7fmaJtVBZSrw==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797230444;
+	h=DMARC-Filter:DKIM-Signature:Received:Received:Message-ID:Date:
+	 User-Agent:Subject:To:Cc:References:Content-Language:From:In-Reply-To:
+	 Content-Type:Content-Transfer-Encoding:X-ClientProxiedBy:MIME-Version:
+	 X-MS-TrafficTypeDiagnostic:X-MS-PublicTrafficType:client-request-id:
+	 request-id:X-MS-Office365-Filtering-Correlation-Id:
+	 X-MS-Exchange-SenderADCheck:X-MS-Exchange-AntiSpam-Relay:
+	 X-Microsoft-Antispam:X-Microsoft-Antispam-Message-Info:
+	 X-Forefront-Antispam-Report:
+	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
+	 X-MS-Exchange-AntiSpam-MessageData-0:X-OriginatorOrg:
+	 X-MS-Exchange-CrossTenant-Network-Message-Id:
+	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
+	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
+	 X-MS-Exchange-CrossTenant-FromEntityHeader:
+	 X-MS-Exchange-CrossTenant-Id:X-MS-Exchange-CrossTenant-MailboxType:
+	 X-MS-Exchange-CrossTenant-UserPrincipalName:
+	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
+	bh=3q2Ub0/YGWEXn/IM1RNf+4Mae/wIsTrXwSLO9t85xGU=;
+	b=m2oIyFBsVOQ7K70yE5gTUH5ieCcBztTXc22NNh2k/iKQcjt/VUUvin8K1nRpe/DGjTA8
+	 LERQGFIADLvFRXzjDCR8hhp1cz/H/tblBrRePSYkO3AT1o+eeOfmEXPM20jqMDeWp1/R0
+	 Fc+xbVVYtmobZVwWu5u7C2zkhDt3TByqJAsm3IJGo/zrFsqGvgFQ6JCmJCf50oQMcYI+1
+	 W/W+KlbKk/d5di0QV902n1bLBA2fpGgpwv2DBWL5B4Gtqy6KEoUj6kzp0ZfNADxKjGeIc
+	 nrSVMuWLHBPbTB2JvT2tSjyrZ8bfaBDgH9KHDtsONkcGN5ZuI2XtTwVKgGuqCMS2vJg==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=vaisala.com;
+	spf=pass smtp.mailfrom=vaisala.com;
+	dkim=pass header.d=vaisala.com header.i=@vaisala.com header.a=rsa-sha256 header.s=selector1 header.b=RbGteefZ;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.84.139
+Received: from DB3PR0202CU003.outbound.protection.outlook.com (mail-northeuropeazon11020139.outbound.protection.outlook.com [52.101.84.139])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6CAD3606A32F;
-	Mon, 14 Dec 2026 06:40:29 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 26F7E606A31D;
+	Mon, 14 Dec 2026 06:40:40 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 26F7E606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=vaisala.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=vaisala.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=TOEQNMl5
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 5F1A31F00936;
-	Mon, 14 Dec 2026 06:40:28 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797230429;
-	bh=08z2hT5KskQu38INZFHXxLx35TU089hzFpePxqDLYK0=;
-	h=Subject:From:To:Cc:Date:In-Reply-To:References;
-	b=TOEQNMl5bgwnBk8Wkkp8LgBLZLtgo5bo3BElHzALQSEfWINewm8BGSvXZbSqQ6JnL
-	 LWdelyfRSnf+WplqQpfbezFKEDiXl2x3OdMeLk0peNwNz3x6ONlEncMNXsPqf3plh4
-	 S8K1mldcdr1FMW0KVfm+JJWa2kVKeb5s0EzdxnLQ9XTPVQ+eX/3nmCaOXa6OPVU+FF
-	 yKhflVyxIA3UoR3Duo1PVL1qE8vq0JbIkyJ+1l7uvhKZo04G3hkkz4mdrYGO25SIuZ
-	 mpcfzFl1JyzOCGmCHQPcJhqg9JgmeFRXTam5J/KtKCbSeId2bx7ACGZn9jGnVi0NOp
-	 hDiX2F0Pr8gWA==
-Subject: Re: [PATCH net v3 2/3] net: fec: ptp: guard PTP register accesses
- when PTP clock is disabled
-From: netdev-bot+sashiko@kernel.org
-To: shunsheng1218@gmail.com
-Cc: andrew+netdev@lunn.ch, davem@davemloft.net, edumazet@kernel.org,
- kuba@kernel.org, pabeni@redhat.com, wei.fang@nxp.com, frank.li@nxp.com,
- shenwei.wang@nxp.com, richardcochran@gmail.com, imx@lists.linux.dev,
- netdev@vger.kernel.org, linux-kernel@vger.kernel.org
-Date: Mon, 14 Dec 2026 06:40:27 +0000
-Message-ID: <179723042794.3136.11401010496797351553@kernel.org>
-In-Reply-To: <20261210060936.3482778-3-shunsheng1218@gmail.com>
-References: <20261210060936.3482778-3-shunsheng1218@gmail.com>
-X-sashiko-severity: High
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 8bit
+	dkim=pass (2048-bit key, unprotected) header.d=vaisala.com header.i=@vaisala.com header.a=rsa-sha256 header.s=selector1 header.b=RbGteefZ
+ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
+ b=bUgYTBqF5nSZSoaTzb4lIEy8VgKx6uOh+SVviUQfDxTIS45ao4cdZQnsnpZxrqvX0Ja8EwrFR8xWUjPGAmI1oBLbyCFUGWP1Unz+A9mBZ8/q3O5qChF/cEjDWO6brnMVQj4uG7GJL6TRmmMOIUUJOHkbRZqURBz5+twXLBTSC2KoiIBGCjqG3iRF2prWmqtB00gKgl6wq2hQVqehiAf1mskCT0Kfn58L+v5JOkwObaGpEpy8wFoSN0HpBQ6645Iv0nrDdMJW9anuvN5lE9aqxo8sAyJacghsCzlLZJ6+pwV+mxQVOrkX1NX2k/pv92pX3hDGmwXACC1RHILZsPCetQ==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
+ s=arcselector10001;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
+ bh=3q2Ub0/YGWEXn/IM1RNf+4Mae/wIsTrXwSLO9t85xGU=;
+ b=aZajK/nhbVlg+Y4dfVEBauhukHB2QJtr8sCud7HgS6jWed2RDqny4IznxDBkp0uGN/AJNJCJzayHiobvVL2uCaIsZic3mZDpd6+takZV2i2e4fk6ct6HvYMlGevjWtX0dquQYvkPU1N0a9L2s7/f+I8M1xwYXDHP/5I/QZflWUVtl1f80amgra1jRMCTCvb6hM22g0iGcfaf3DTZyKpMERV9jeB0wrSBPeXPyDIS4Ic+C/UmWisOZq7Mz14vFsGcUtVL5omqGMxAqJ3icUZjTpltWs0uMUZz62QoTVfSTrlVuFz6lGQi699oLAXRePxSVUZDeDsN8+km+0+LClg9DA==
+ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
+ smtp.mailfrom=vaisala.com; dmarc=pass action=none header.from=vaisala.com;
+ dkim=pass header.d=vaisala.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=vaisala.com;
+ s=selector1;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
+ bh=3q2Ub0/YGWEXn/IM1RNf+4Mae/wIsTrXwSLO9t85xGU=;
+ b=RbGteefZCP89IAvbieaAfbL/rverudaKVsa5Wn7mlrmUAa0LcZ+snv+vX82VjVIZFKwtKlgWFe1S8hbiRZfBMKwffDcvJaREqRlzUrohIQ2PkjU4/kveuPBgeWRW5lWwtVb4neIZZqIqCRWcxH2cDXc0UNb0KTMdY+rkY5qXWzpiq/XlPcEx6XCaAmVqAbchIfHEOWqj76n5nKTGqp47ULVCKqBKuIAPeWjPt95+4cf53l+wF3fegkCnsjJYjviXSJYGmr6IGHOeBBIolQ5kyFob6kEt+b69iTBYZso/T8xFqzN81KvZYVHVT5Mm3bmomH6JDbZ0MkH//h7zeYP3cw==
+Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
+ header.d=none;dmarc=none action=none header.from=vaisala.com;
+Received: from AMBPR06MB107719.eurprd06.prod.outlook.com
+ (2603:10a6:20b:819::9) by PAWPR06MB8916.eurprd06.prod.outlook.com with HTTP
+ via P2P; Mon, 14 Dec 2026 06:40:37 +0000
+Received: from AMBPR06MB107719.eurprd06.prod.outlook.com
+ ([fe80::6a5e:f07c:3763:6583]) by AMBPR06MB107719.eurprd06.prod.outlook.com
+ ([fe80::6a5e:f07c:3763:6583%6]) with mapi id 15.21.0709.005; Mon, 14 Dec 2026
+ 06:40:37 +0000
+Message-ID: <b89579ad-93c4-4f32-a4ed-e92d5f7f2924@vaisala.com>
+Date: Mon, 14 Dec 2026 08:40:36 +0200
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH] serial: max310x: look at the port once after enabling its
+ interrupts
+To: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
+ Jiri Slaby <jirislaby@kernel.org>, Alexander Shiyan <shc_work@mail.ru>
+Cc: linux-serial@vger.kernel.org, linux-kernel@vger.kernel.org,
+ stable@vger.kernel.org, Hugo Villeneuve <hugo@hugovil.com>
+References: <20261120-max310x-startup-irq-status-v1-1-aee4e1416cf6@vaisala.com>
+Content-Language: en-US
+From: Tapio Reijonen <tapio.reijonen@vaisala.com>
+In-Reply-To: <20261120-max310x-startup-irq-status-v1-1-aee4e1416cf6@vaisala.com>
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 7bit
+X-ClientProxiedBy: GVX0EPF0009E4CD.SWEP280.PROD.OUTLOOK.COM
+ (2603:10a6:158:401::67c) To AMBPR06MB107719.eurprd06.prod.outlook.com
+ (2603:10a6:20b:819::9)
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -64,373 +98,90 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+X-MS-TrafficTypeDiagnostic: AMBPR06MB107719:EE_|PAWPR06MB8916:EE_
+X-MS-PublicTrafficType: Email
+client-request-id: 3461cf82-1d85-4979-912e-3c6df1578c06
+request-id: 93bdcaf5-bfe4-44e0-1da8-08df59ad29d2
+X-MS-Office365-Filtering-Correlation-Id: 93bdcaf5-bfe4-44e0-1da8-08df59ad29d2
+X-MS-Exchange-SenderADCheck: 1
+X-MS-Exchange-AntiSpam-Relay: 0
+X-Microsoft-Antispam:
+	BCL:0;ARA:13230040|366016|23010399003|1800799024|376014|11063799006|5023799004|22082099003|18002099003|56012099006|261028144727099003|261021121427099003|261102123227099003|261026140227099003|261026121527099003|261022105027099003|10067099003;
+X-Microsoft-Antispam-Message-Info:
+	S015R8cldZFT+bxIfNhWVbaUjVqwHZLvfpNhbzGbrFoXDmEvJKf7dXjrq+Q4ni1LljMkjR4psQfEWp/szvR3K+4lGVIKFbQNgQT0BWYyJtQb7/XWW2c0JgZPVsKl4pjjoszvofHu+JqZG/i8XMPEGIzlanyPe9BjbwWiHsDgbsuN/JxPd42jBZ6hwVqYnV0NPtJuJWIEvuD64WwX1HWnkssHhwcegyQ7SgF9tvUoGZOUgHiOB1euJzsPGBjx8K6Jtw2YnxWbfWeOi6xdxpzviive8x2l+PXDiSRi6vqN3TDApuoqeI4IwPVj20pSLNj6SD6cWTir4tHd+QSKQXnAJ0Ja94iof81R0BK/77ncQphV7HPMYn0fFefZlz7FJGS78jaFrOy2qFYh8eLq022pNjzi+TePI0qI244PKe0vpfdZcOwjsqB151yEZZDn04h/t0rfJIJwrTrsAZ86u24ELNn1BrN5Hl5jgqrB6JbNwyydAOT7tI8YJ3Tq7pAB8pHalN4rRnbAZT22lIrca/5eNdDecCArj4PZDgDG2qGRX4l9ihnh6lsmhgWoQQXETafAufo9A3yfDqhCQSFFgw7aevSxh0n/UVPS8jnAF+xeobKshDK9VpiGBDYgT/Xskb8wMMpcbeUHFpDfBEor5Loqjz7NHn8STgqmqlse9o1tDdg=
+X-Forefront-Antispam-Report:
+	CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:;PTR:;CAT:NONE;SFS:(13230040)(366016)(23010399003)(1800799024)(376014)(11063799006)(5023799004)(22082099003)(18002099003)(56012099006)(261028144727099003)(261021121427099003)(261102123227099003)(261026140227099003)(261026121527099003)(261022105027099003)(10067099003);DIR:OUT;SFP:1102;
+X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
+X-MS-Exchange-AntiSpam-MessageData-0:
+	=?utf-8?B?RGR6dVQwMkJPRERTSjdiZzdja1F0S0ppaXBZL2NBUDZUejJyZ2JOYmtVcGNo?=
+ =?utf-8?B?b1hPSWZIZHhjY3UyUm94N0wwVHc1ekxITnRvNC84bi9sKzMwWUk1ZnFrcUNM?=
+ =?utf-8?B?WWJTMEw4TEpiVmJyVjduWjlOMHhON0pxdXJIM0FlR0U4K0ZwUFVXbVpYMnI4?=
+ =?utf-8?B?bXpOSTFPdGIwZXlVVnduaWczcXNYOGI4SnNpR21WZFNOVXBYalVIYkdTZ2Fn?=
+ =?utf-8?B?eEdxWUkzRHZwdFc5dWlSbDloM2ZSNW1CLzRhSmdnMnB6V1R5Z2tSVFY4MFlE?=
+ =?utf-8?B?T0lkRXRCL3UyMmMrc29CcVlvZmdNVUl5V3hzZzcxdVozU2tJMnAyenR6T3pM?=
+ =?utf-8?B?eThxSDV6QlRzSk9idWxRc292Y2F3dXN6WGJsY2hDbFNSdi9WNzU2UUhZMGM1?=
+ =?utf-8?B?U1dhVFdBcFloVWUycENCMjkzKzQ5bmR4WTZjZFZBYy9YSmM1L0NVaHFGOHdk?=
+ =?utf-8?B?WTROQ25zYi9QRThPTVZJMHk0VGdmdlQrSzNSR2JsbXBaNk5MN0dNdi9LSHI3?=
+ =?utf-8?B?RTJ3bE9WTGIyTGU4U2ZlMEVhN05RR0IvZ0NURW1aR3RkSDQ1SWxCVHN3Q2hM?=
+ =?utf-8?B?M1RmM0RrSXJQQmxvT1I5N25SSFp3cUFUM3BvZEdmR2FZWnNvdms4ZUIwZ2s0?=
+ =?utf-8?B?QUFSMTZOQWNBWWNoa05qb29RZUlaV3MzODNnWmVOSTlQMGt1ZW5PbUVjc2tN?=
+ =?utf-8?B?akp4bnBrbmNtSXFXVTFiWThqWStZRFlhRHM0a0JwYWViTGpJaFBFZjR5TGl6?=
+ =?utf-8?B?OS9LMDdIcnZGYk9ScFN1Rkd6MkgrWTdMOXB4OU02UzRIbHVTVnpqT2NBMTkw?=
+ =?utf-8?B?VXBtQlVSRXF5bW9EbFNTKzlVSDJmeWZ5ZjFodndSS3A2ZEV0aEdZNzlHUGl4?=
+ =?utf-8?B?dlpObGx0Q1JVNjFsWVUrWjhYeEJLQlJDcWVwNHJCZVFNWXRROWNBZVJUeXA5?=
+ =?utf-8?B?RG5IRlU1NnA3dzZaVmwvNW5Gb0oxSEY5L1hId3NadnNVT2h0Z2VaREVFRGhY?=
+ =?utf-8?B?TUpSOHA0RTV6bGRUV2xRT0NhMW9oNnFPV0k1UUw0YktlRFJWVzRab00vSnRw?=
+ =?utf-8?B?MDIyTmZJcmJ5VHJWVzlnTzREczlKaHlpcDZHMmdCNnBVR1NaL0xrMS9CRURp?=
+ =?utf-8?B?ckZ5blVuL0xZTWZabVJoWmhHNHljVnFrMytseHRJS1JMRU5CRC9wa0RyeE5X?=
+ =?utf-8?B?anNGMjFndDJrTWY2V2xLMSt3SDhtS29uU3lQUTNZYTdqRmY2bC8weUpadXF6?=
+ =?utf-8?B?ejN5VS9EUnQ2YWlGYU5YK3YwRDJJaXhnN0Nxcnh2SUNJcGdTUDh3WUZycWcr?=
+ =?utf-8?B?VTRLQTNLY00rTG9aTkJ1SEg5Z3RITlhwbHBRNVppRncvbTJZWlNDRDd5UWJs?=
+ =?utf-8?B?N3hpZzB5UnBYZFdUYXNyTEx1M0VmdmxZVjBiS1d3eENQckRtOTBscWxXSitT?=
+ =?utf-8?B?ckF5bzFYNVdwaVhzWkQ1U2lhZEJKN21Iamtad1c2UDRxZlorMks2K3lHdzJi?=
+ =?utf-8?B?bW5FZ05rRThPRXlDa2FycGlBQUxyTzNyNWdTTEhkMVltVyswcUM5RGxFcDRG?=
+ =?utf-8?B?aEliUDQwUnJXMDgzN1RIWGg5dmVtdmhTUE85MHVwUXVKQWxMWnE4N2RybzYy?=
+ =?utf-8?B?Z1FiNmRidk9Za2xVbkplOExORUQwQytFZEhTNDJGVlZSdi9sdUVKTGJxOWNI?=
+ =?utf-8?B?QjE5Wk80bmNiWHQrbWtiQzBnSXA3SjNKTFVtdHd5V2poaFQxNEhLNXRMZ1d3?=
+ =?utf-8?B?c3l4dFhEQ2VSWkZUcENVZmFaeW1wTzdZMU41WmlLRXVVK0hBVG4zVFdwckkz?=
+ =?utf-8?B?U0hORHI1VkFtZlJLdGt0dW5GWnVvNXRJbXB6OVIvZkE2b3NyUGZqUjhOd3ZH?=
+ =?utf-8?B?NGhCZFF1RXFxTHRrVE1ncmhSZ0ZyS28xclNnN2h3eFByMFJoYjIxcUQxakpn?=
+ =?utf-8?B?bFpLUk1OQ2dScDZzK3FCbnZZVUNvMEtOV1ZHZ0tiTXBlNFhnU3hoWTYwbHBk?=
+ =?utf-8?B?OFVaZHpDOXlIc0s5aHdPVEdWQVZKbmhjTVFONjZVT2lmOGFkYWRWUVF5L2VR?=
+ =?utf-8?B?UXVoZHZsVkdXSTJIcGNFcUtjNmxhMkx0VHYrUTRSL3VUR2Nxem5qYzFEWFk5?=
+ =?utf-8?B?WUtzY0prdkRqNVgyUWEydForamRxNEpaa2YwZEtrZ0ZjTVQyZFBzRS9CczVu?=
+ =?utf-8?B?S0k0dXBTY2xmamFUZWlORHgvNXNxMmhoK1ZWaHF5aEZvZ2EyY0ZNbXRIaUU3?=
+ =?utf-8?B?YVQxdlg5YjZqMjlUbWtVV2NsSHJ1TnpBM3F4eGVrVm1wOHl4VEtNS0hMRDFP?=
+ =?utf-8?B?QWpiTzdDemhaM0ZYeGtqTlJWakkrS0l0c0FFdStiNVovcHpUSWRad0txejhl?=
+ =?utf-8?Q?RJrpl2XWeJ1f7pHM=3D?=
+X-OriginatorOrg: vaisala.com
+X-MS-Exchange-CrossTenant-Network-Message-Id: 93bdcaf5-bfe4-44e0-1da8-08df59ad29d2
+X-MS-Exchange-CrossTenant-AuthSource: AMBPR06MB107719.eurprd06.prod.outlook.com
+X-MS-Exchange-CrossTenant-AuthAs: Internal
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 14 Dec 2026 06:40:37.6393
+ (UTC)
+X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
+X-MS-Exchange-CrossTenant-Id: 6d7393e0-41f5-4c2e-9b12-4c2be5da5c57
+X-MS-Exchange-CrossTenant-MailboxType: HOSTED
+X-MS-Exchange-CrossTenant-UserPrincipalName: rgcfihWrdqYN2yeMq4d5ORF7OFaZo1wBEVS7UB7FsP0roM29NjO9/MTkR+dFNLW1/lvlRg/PiHc4+ScFsDMu7WdIQchtY7jUOh6AomPCM0w=
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: PAWPR06MB8916
+
+Hi Greg, Jiri,
+
+A gentle ping on this patch; there has been no review since it was
+posted on 2026-11-20.
+
+It fixes a port that receives nothing after open. A character that
+arrives while max310x_startup() runs sets the receive status bit, the
+status read at the end of startup clears it, and no other receive
+interrupt follows. On a line with traffic 14 of 48 opens at 9600 baud
+came up deaf; with the patch 0 of 603.
+
+It still applies to tty-next as of today (9fad79584d4d), with or
+without the max310x teardown fixes v2 and transmit path fixes v2,
+which touch the same file.
+
+Is anything else needed from my side?
+
+Thanks,
+Tapio
 
-Thank you for your contribution! Sashiko AI review found 4 potential
-issue(s) to consider.
-
-Critical: 0 · High: 1 (2) · Medium: 2 · Low: 1
-
-If you believe none of the issues are legitimate, please reply to each
-issue of Medium severity or higher and explain why the AI is wrong.
-If any of them are legitimate and you plan to respin, please let patchwork
-know by including "pw-bot: cr" as a separate line at the end of your reply
-(one such reply per series is enough).
-
-- [High] If the driver is unbound while the interface is up and PEROUT is
-  active, the new FEC_TCSR disarm never runs, because the patch's own…
-- [Medium] fec_ptp_clock_off() treats one `writel(FEC_T_TF_MASK,
-  FEC_TCSR(pps_channel))` plus one discarded `readl()` as a completed…
-- [Medium] net: fec: fec_ptp_clock_off() accesses FEC_TCSR after stop
-  mode in suspend
-- [Low] This commit carries 'Cc: stable@vger.kernel.org' and five Fixes:
-  tags.
-
-Pre-existing issues:
-- [High] This problem wasn't introduced by this patch, but the PHC
-  teardown in fec_ptp_stop() is not synchronized with lockless readers…
-- [High] This problem wasn't introduced by this patch, but
-  fep->perout_timer can outlive fep on driver removal.
-
---
-
-net: fec: ptp: guard PTP register accesses when PTP clock is disabled
-
-This patch adds fec_ptp_clock_off(). fec_enet_clk_enable() calls it
-before gating clk_ptp, and it disarms FEC_TCSR and clears perout_enable
-and ptp_clk_on. The patch also adds ptp_clk_on checks under tmreg_lock
-to adjfine, enable_pps, pps_perout, pps_disable and the PPS interrupt
-handler, starts perout_timer under tmreg_lock, and clears fep->ptp_clock
-in fec_ptp_stop().
-
-Link: https://lore.kernel.org/all/AS4PR04MB9338FA575C86EB22B071D85588572@AS4PR04MB9338.eurprd04.prod.outlook.com/
-Link: https://lore.kernel.org/all/sashiko-outbox-256326@kernel.org/
-Link: https://lore.kernel.org/all/AS4PR04MB93388C602C9956393B26A6BB88552@AS4PR04MB9338.eurprd04.prod.outlook.com/
-Link: https://lore.kernel.org/all/179684288104.3148.2757972105626924328@kernel.org/
-
-> diff --git a/drivers/net/ethernet/freescale/fec_main.c b/drivers/net/ethernet/freescale/fec_main.c
-> index 804bad7fb1f12..65689545349fa 100644
-> --- a/drivers/net/ethernet/freescale/fec_main.c
-> +++ b/drivers/net/ethernet/freescale/fec_main.c
-> @@ -2928,10 +2928,7 @@ static int fec_enet_clk_enable(struct net_device *ndev, bool enable)
->  		fec_enet_phy_reset_after_clk_enable(ndev);
->  	} else {
->  		if (fep->clk_ptp) {
-> -			spin_lock_irqsave(&fep->tmreg_lock, flags);
-> -			fep->ptp_clk_on = false;
-> -			spin_unlock_irqrestore(&fep->tmreg_lock, flags);
-> -
-> +			fec_ptp_clock_off(fep);
->  			clk_disable_unprepare(fep->clk_ptp);
->  		}
-
-[Severity: Medium]
-Does this add ENET register accesses after the MAC has been put into
-stop mode on the WoL suspend path?
-
-In fec_suspend() with FEC_WOL_FLAG_ENABLE set, fec_stop() sets
-FEC_ECR_SLEEP. The clocks are then gated only after stop mode has
-been requested:
-
-        fec_enet_stop_mode(fep, true);
-    }
-    /* It's safe to disable clocks since interrupts are masked */
-    fec_enet_clk_enable(ndev, false);
-
-fec_enet_stop_mode() asserts IPG_STOP, either through the fsl,stop-mode
-GPR bit or through IMX_SC_C_IPG_STOP on SCU parts.
-
-Before this patch, fec_enet_clk_enable(ndev, false) did no MMIO, so
-that ordering was harmless. Now fec_ptp_clock_off() writes and reads
-back FEC_TCSR(fep->pps_channel) after IPG_STOP is asserted.
-
-The rest of the driver keeps ENET MMIO outside stop mode. fec_resume()
-calls fec_enet_stop_mode(fep, false) before its first readl() of
-FEC_ECNTRL, even though the clocks are already back on by then.
-
-What happens next depends on how the SoC treats a register access
-while ENET is in stop mode. The write could be ignored and leave TCSR
-armed across suspend, or the access could stall the bus. The patch
-notes say fec_main.c wasn't run on i.MX hardware, so this WoL path
-probably wasn't exercised.
-
-Could fec_suspend() call fec_ptp_clock_off() before
-fec_enet_stop_mode(fep, true)? The ptp_clk_on check would then make
-the later call from fec_enet_clk_enable() skip the MMIO.
-
-[Severity: Low]
-This commit has Cc: stable@vger.kernel.org and five Fixes: tags. It
-depends on the previous patch in the series, "net: fec: ptp: replace
-ptp_clk_mutex with tmreg_lock", which has neither a Cc: stable nor a
-Fixes: tag.
-
-The lines this hunk removes:
-
-    spin_lock_irqsave(&fep->tmreg_lock, flags);
-    fep->ptp_clk_on = false;
-
-only exist after that patch, so this hunk won't apply to stable trees
-on its own.
-
-The new ptp_clk_on checks in atomic context also rely on that patch.
-These are in fec_pps_interrupt() and in fec_ptp_pps_perout() when called
-from the perout_timer hrtimer. They only serialize against clock gating
-once ptp_clk_on is protected by tmreg_lock. Stable trees still use
-ptp_clk_mutex.
-
-The dependency is only described in the stable backport note below the
---- line, and that note won't be part of the commit message.
-
-Could the prerequisite be tagged for stable as well, or the dependency
-be recorded in the commit message itself?
-
->  		clk_disable_unprepare(fep->clk_enet_out);
-> diff --git a/drivers/net/ethernet/freescale/fec_ptp.c b/drivers/net/ethernet/freescale/fec_ptp.c
-> index 2e634d3effddb..9170df7b4cb83 100644
-> --- a/drivers/net/ethernet/freescale/fec_ptp.c
-> +++ b/drivers/net/ethernet/freescale/fec_ptp.c
-
-[ ... ]
-
-> @@ -704,16 +736,19 @@ static irqreturn_t fec_pps_interrupt(int irq, void *dev_id)
->  		/* Update the counter; */
->  		fep->next_counter = (fep->next_counter + fep->reload_period) &
->  				fep->cc.mask;
-> +		pps_enable = fep->pps_enable;
-> +		ret = IRQ_HANDLED;
-> +	}
->  
-> -		if (fep->pps_enable) {
-> -			event.type = PTP_CLOCK_PPS;
-> -			ptp_clock_event(fep->ptp_clock, &event);
-> -		}
-> +unlock:
-> +	spin_unlock(&fep->tmreg_lock);
->  
-> -		return IRQ_HANDLED;
-> +	if (pps_enable) {
-> +		event.type = PTP_CLOCK_PPS;
-> +		ptp_clock_event(fep->ptp_clock, &event);
-
-[Severity: High]
-This isn't a bug introduced by this patch, but is it safe to load
-fep->ptp_clock here after tmreg_lock has been dropped?
-
-fec_drv_remove() calls fec_ptp_stop() while the netdev is still
-registered and the devm PPS IRQ is still requested. Devres only frees
-that IRQ after remove() returns, which is also after free_netdev().
-
-On PREEMPT_RT or with threadirqs, the threaded handler can be preempted
-between spin_unlock() and the ptp_clock load. During that window,
-fec_ptp_stop() can disable PPS, run ptp_clock_unregister() (whose final
-put_device() frees the ptp_clock), and then store NULL:
-
-    if (fep->ptp_clock) {
-        ptp_clock_unregister(fep->ptp_clock);
-        fep->ptp_clock = NULL;
-    }
-
-The handler would then pass either a freed pointer or NULL to
-ptp_clock_event(), which dereferences ptp->pps_source.
-
-adjust_link->fec_restart()->fec_ptp_restore_state() is not serialized
-with remove either. It can re-enable PPS through
-fec_ptp_enable_pps(fep, 1) after fec_ptp_stop() disabled it. Later PPS
-interrupts would then see pps_enable == 1 with ptp_clock == NULL.
-
-fec_enet_get_ts_info() has a similar unlocked check, reachable from
-unprivileged ethtool tsinfo:
-
-    if (fep->ptp_clock)
-        info->phc_index = ptp_clock_index(fep->ptp_clock);
-
-Remove doesn't hold rtnl around fec_ptp_stop(). The NULL store narrows
-this window compared to before, but a load between the free and the
-store is still a use-after-free.
-
-The patch notes put PHC teardown synchronization out of scope. I'm
-raising it because the new NULL store turns part of the existing
-use-after-free window into a NULL dereference.
-
->  	}
->  
-> -	return IRQ_NONE;
-> +	return ret;
->  }
-
-[ ... ]
-
-> @@ -847,6 +882,33 @@ void fec_ptp_restore_state(struct fec_enet_private *fep)
->  	}
->  }
->  
-> +void fec_ptp_clock_off(struct fec_enet_private *fep)
-> +{
-> +	bool cancel_timer = false;
-> +	unsigned long flags;
-> +
-> +	spin_lock_irqsave(&fep->tmreg_lock, flags);
-> +	if (fep->ptp_clk_on && fep->ptp_clock) {
-
-[Severity: High]
-Can the FEC_TCSR disarm below be skipped on the driver remove path when
-PEROUT is active?
-
-fec_drv_remove() calls fec_ptp_stop() before unregister_netdev():
-
-    if (fep->bufdesc_ex)
-        fec_ptp_stop(pdev);
-    unregister_netdev(ndev);
-
-fec_ptp_stop() only disarms PPS:
-
-    if (fep->pps_enable)
-        fec_ptp_enable_pps(fep, 0);
-
-With PEROUT active, pps_enable is 0, so FEC_TCSR(pps_channel) stays in
-toggle mode with TIE set.
-
-ptp_clock_unregister()->ptp_disable_all_events() only issues a PPS
-disable, and that returns -EBUSY because perout_enable is set. Then
-fec_ptp_stop() sets fep->ptp_clock = NULL.
-
-Later, the close path runs:
-
-  unregister_netdev()
-    fec_enet_close()
-      fec_enet_clk_enable(ndev, false)
-        fec_ptp_clock_off()
-
-fec_ptp_clock_off() sees ptp_clock == NULL. It skips the writel() and
-the hrtimer_cancel(), but still clears perout_enable and ptp_clk_on.
-On FEC_QUIRK_HAS_MULTI_QUEUES parts, fec_stop() doesn't reset FEC_TCSR
-either.
-
->From then on, fec_pps_interrupt() returns IRQ_NONE without clearing TF,
-because ptp_clk_on is false. The PPS IRQ stays requested until
-fec_drv_remove() returns.
-
-On dual-FEC SoCs sharing clk_ptp, the counter keeps running. The compare
-already loaded in FEC_TCCR fires, TF latches with TIE=1, and the
-level-triggered PPS line can keep firing while the handler returns
-IRQ_NONE, until the spurious IRQ detector disables it. The PEROUT pin
-also keeps toggling after unbind.
-
-Isn't this the case the comment below says is prevented?
-
-A later re-probe does disarm the channel, through
-fec_probe()->fec_enet_clk_enable(ndev, false)->fec_ptp_clock_off(). So
-the new perout_enable check in fec_ptp_pps_disable() has little
-practical effect here.
-
-Could fec_ptp_stop() disarm PEROUT and TCSR itself while the clocks are
-still on? That would keep the probe unwind protection of the NULL store
-without losing this disarm.
-
-> +		/* Clear pending TF (W1C) and disable TIE/TMODE/TDRE before
-> +		 * gating clk_ptp so a level-triggered PPS IRQ cannot remain
-> +		 * asserted (e.g. on dual-FEC SoCs sharing clk_ptp) and
-> +		 * FEC_TCSR does not stay armed across soft resets.  Preserve
-> +		 * fep->pps_enable so fec_ptp_restore_state() re-enables PPS
-> +		 * on reopen/resume, while clearing fep->perout_enable since
-> +		 * PEROUT is not restored across close/reopen.
-> +		 */
-> +		writel(FEC_T_TF_MASK, fep->hwp + FEC_TCSR(fep->pps_channel));
-> +		readl(fep->hwp + FEC_TCSR(fep->pps_channel));
-
-[Severity: Medium]
-Is one write plus an unchecked readback enough to be sure the channel is
-disarmed before clk_ptp is gated?
-
-Elsewhere this driver polls TCSR until the update reads back. In
-fec_ptp_enable_pps():
-
-    do {
-        val &= ~(FEC_T_TMODE_MASK);
-        writel(val, fep->hwp + FEC_TCSR(fep->pps_channel));
-        val = readl(fep->hwp + FEC_TCSR(fep->pps_channel));
-    } while (val & FEC_T_TMODE_MASK);
-
-and in fec_pps_interrupt():
-
-    do {
-        writel(val, fep->hwp + FEC_TCSR(channel));
-    } while (readl(fep->hwp + FEC_TCSR(channel)) & FEC_T_TF_MASK);
-
-Here the readl() value is discarded, and fec_enet_clk_enable() calls
-clk_disable_unprepare(fep->clk_ptp) right afterwards.
-
-If clk_ptp gates before the update reaches the 1588 clock domain, could
-TF or TIE stay latched? fec_pps_interrupt() would then return IRQ_NONE
-on a still-asserted level IRQ.
-
-Would polling until TF and TMODE/TIE read back as 0, with a bounded
-timeout, match the rest of the driver better?
-
-> +		cancel_timer = true;
-> +	}
-> +	fep->perout_enable = false;
-> +	fep->ptp_clk_on = false;
-> +	spin_unlock_irqrestore(&fep->tmreg_lock, flags);
-> +
-> +	if (cancel_timer)
-> +		hrtimer_cancel(&fep->perout_timer);
-> +}
-> +
->  void fec_ptp_stop(struct platform_device *pdev)
->  {
->  	struct net_device *ndev = platform_get_drvdata(pdev);
-> @@ -857,6 +919,8 @@ void fec_ptp_stop(struct platform_device *pdev)
->  
->  	cancel_delayed_work_sync(&fep->time_keep);
->  	hrtimer_cancel(&fep->perout_timer);
-> -	if (fep->ptp_clock)
-> +	if (fep->ptp_clock) {
->  		ptp_clock_unregister(fep->ptp_clock);
-> +		fep->ptp_clock = NULL;
-> +	}
-
-[Severity: High]
-This is a pre-existing issue, but can fep->perout_timer still be queued
-when free_netdev() frees fep during driver removal?
-
-fec_ptp_stop() cancels perout_timer before ptp_clock_unregister().
-posix_clock_unregister() only blocks new ioctls: it calls
-cdev_device_del() and then down_write(&clk->rwsem).
-
-A PTP_PEROUT_REQUEST already inside posix_clock_ioctl()->ptp_ioctl() can
-still reach fec_ptp_enable() after that cancel. With the interface up
-and delta > FEC_PTP_MAX_NSEC_COUNTER, it calls:
-
-    hrtimer_start(&fep->perout_timer, timeout, HRTIMER_MODE_REL);
-
-ptp_disable_all_events() only issues a PPS disable, so it doesn't stop
-PEROUT.
-
-The new hrtimer_cancel() in fec_ptp_clock_off() could catch this, but
-it is gated on fep->ptp_clock:
-
-    if (fep->ptp_clk_on && fep->ptp_clock) {
-        ...
-        cancel_timer = true;
-    }
-
-By the time unregister_netdev()->fec_enet_close()->
-fec_enet_clk_enable(ndev, false) runs, ptp_clock is already NULL.
-
-fec_drv_remove() then calls free_netdev(ndev), which frees fep and the
-embedded hrtimer while the timer is still queued. When the timer
-expires, fec_ptp_pps_perout_handler() does container_of() on freed
-memory, and fec_ptp_pps_perout() takes fep->tmreg_lock in freed memory.
-
-The commit message says the timer is started under tmreg_lock "so
-fec_ptp_clock_off() cannot miss a concurrent delayed PEROUT arming". On
-the remove path it can still miss it.
-
-Would moving the hrtimer_cancel() after ptp_clock_unregister() in
-fec_ptp_stop(), or not gating the cancel in fec_ptp_clock_off() on
-ptp_clock, close this window?
-
->  }
-
--- 
-Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261210060936.3482778-1-shunsheng1218%40gmail.com
