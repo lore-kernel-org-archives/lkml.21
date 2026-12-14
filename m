@@ -1,51 +1,51 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=158.69.130.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797259128;
-	b=Kt/WVF8W1FXQvoBSGeKrS0a+gs1VaUBYw9yMhTj/6KaORX1mYu/TBZw2wuGNFuQQKCCP
-	 o+tsrOzeSAanl55Fm1k8wDUatGakFWWwdeSdfvc0QSM05ooTeqw0x2T3bjr51JwuDDvYe
-	 iXqqvFTcJeFJKweUBvAk3U1LSTZ2Bf/tD3uig18RumpPHpu/I3pdBAZVgWE/ZTF/eo/NK
-	 wFeA740MyobIXX2zUwMyMz5A8JNqwDvHhZMyW87MUwIKSXeu7J9NZ65IGDcZJ35jiwuu2
-	 lyKqlcw8AISk9eD0LdZdC++Okgv6ufDMgQ+8q7RCA7k+E4dDtzlyiRHHX9FpbqCjIVw==
+	t=1797259129;
+	b=i/3vWRis1CU+vPRnYq7wct7bBGfbH5WzCHNG0ANuJ6HWkhEmAfDPEgtwzL0SF9MNX+Cs
+	 megqehbf2kCUCFKOQtfksfhyALCPnVNbu8QXvhy6zrNlcDvafYRXfB5YlZ6Ox4p9yxMVi
+	 UCTWViOv2XChcpWB8jSCt2lrggltlVrpsgLRi9O2o1/HZ/9dVAMyJ8/mNDzKhprVPd1ta
+	 2arDkpBy0/nSbYZ9cw3WtnZ6t3SH/MMZSfbACSrNk9KYKOevV+bNaObdhrqTm4OVEAusL
+	 5aMAP7PC8SFBMq4yHKxt6SEBp6mc0Ai0J+RdPk+Igim1gydVdzrl5Dqwr+gOdTkU0qA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797259128;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797259129;
 	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
 	 Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
 	 Content-Transfer-Encoding;
-	bh=c3Y2HSrsVj0I69aloLRV8qeQ9mh/Bk+IG6meOZGbWH0=;
-	b=i98qJ9IoPmnCmJXIHEdQ4occur/DCJSNYQZiyBsllsuX+7M+HNaZ9hdM9vfqwcFA3ayZ
-	 NyvxeSKRr/hvi+FLg85bD7a+lk0leAz8tVJ5MFY3uakM6Z89P3qlVTyGiClo/Qi0Cfxoz
-	 /BNSSGTyfcZ8+RoPTeu/WH1t9+jBGbrEyugadGwhzQ1DpPjST7UnJlLEtGippYW/HSqEc
-	 nLG+4DTk2q39U6erlVKJqb41giQUIPQxoilf6v+mn5tal/EBAL8fZWPRqItdAZfs5Ac7A
-	 rOQbyvQHtcKfX7cjUYBU1yNcqnbw3ShrT+kMAcJ7a3BgSI7uqhoQ4pLcawsE/cRmBwQ==
+	bh=YoXpci9NjZlXFyJkyrAwhJPST9BLUTYVJSwXclHFmcM=;
+	b=4gDImR323el7AIxQJHetF+W4s5gZEhEMLxSOTpQt462thJw1DcK7NVhyob5SyuidGbSP
+	 0QSROji6UqOk4Jq8atfsaklZoAI3OIdCNv1bMZgL7oXQ0j+NszKkaCCqS+7gxDDDYR5Ex
+	 Mtzd9yzGNow/8nwwU88UJlZym2ZS7/hPNq+SDGl6hLep7Hd9MF9pQ7E/3KYXAlewVTI9x
+	 Upc+Lj8Z9USYhDIe78VWl75GA8miWaMcpK5U9xSNJ9Gf5ekeeWiEftaplrwByKyeDdVue
+	 ILWwwbX8cQY1CgzDb6cFk99LgGcgrP7IvcHKvNtY05SJz8eMimCSz3885nctL/0jkXQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=efficios.com;
 	spf=pass smtp.mailfrom=efficios.com;
-	dkim=pass header.d=efficios.com header.i=@efficios.com header.a=rsa-sha256 header.s=smtpout1 header.b=WXNZvyT7;
+	dkim=pass header.d=efficios.com header.i=@efficios.com header.a=rsa-sha256 header.s=smtpout1 header.b="NRgv/PcU";
 	arc=none smtp.remote-ip=158.69.130.18
 Received: from smtpout.efficios.com (smtpout.efficios.com [158.69.130.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 75048606A69B
-	for <linux-kernel@vger.kernel.org>; Mon, 14 Dec 2026 14:38:47 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 75048606A69B
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id ABBAE60A2604
+	for <linux-kernel@vger.kernel.org>; Mon, 14 Dec 2026 14:38:48 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org ABBAE60A2604
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=efficios.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=efficios.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=efficios.com header.i=@efficios.com header.a=rsa-sha256 header.s=smtpout1 header.b=WXNZvyT7
+	dkim=pass (2048-bit key) header.d=efficios.com header.i=@efficios.com header.a=rsa-sha256 header.s=smtpout1 header.b=NRgv/PcU
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=efficios.com;
-	s=smtpout1; t=1797259119;
-	bh=c3Y2HSrsVj0I69aloLRV8qeQ9mh/Bk+IG6meOZGbWH0=;
+	s=smtpout1; t=1797259121;
+	bh=YoXpci9NjZlXFyJkyrAwhJPST9BLUTYVJSwXclHFmcM=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References:From;
-	b=WXNZvyT7/dVSYH0aPhP1W3C6uf33xQ+EIuiZuCEP+RERK2f8w6IM6kP/pIekKm7R/
-	 NTkpmZWt1pmSHooyIWVhfqQIYZB+fh/U4L9BeDheLcE5/JpZWOiYkCFcOAe7HqBYV6
-	 A2EO5lBK046rpNgqZBN5+543nFjNl1F8kpORgPnINN/o9myaLkuEgheoRGLUGxQW+o
-	 YUFgS0zbZ2YvJNEe8T7rC+AjRaWPKPBYYW3ytP7MmHGkgmTmfCR0VltTMuBhYE3+qC
-	 y85tmqVeKKxVipyCh0yfnOI6dIuUhBtaukjTehfa+pFrSrT5ENlFsltgZnknoJjir8
-	 X13xfLOj94yLw==
+	b=NRgv/PcUnQ529k6bOEh6J0lrMZVxdSqHYY+yTkxnH7cWrUCXJe9toNvpkaR/0lTrw
+	 4dK7u9XfCjPFZPZ0xzCCZk5ZVKuRjtsd1aWAtzupc5EHpkjtdWVdlKzKG92m/JqEwk
+	 cJD5PncwgC2z6KbCWE30D5tWxZlsTffd0Owm7XAbfRKIZu3Ij66268hyb+P2gajNhw
+	 Uo8rIv+jl9vWDtH8c4wlKJroDu57o22iGF5p89KaXgedp8PYmpaLkXAGvvveIe+RFP
+	 a+AXgmhNNzIALDlojuIJXfq3N3sLLBsUO47ZQdXOFFlh978ezTDj4stpqOu5WVJITH
+	 nS/P4zus2NuQg==
 Received: from thinkos.internal.efficios.com (mtl.efficios.com [216.120.195.104])
-	by smtpout.efficios.com (Postfix) with ESMTPSA id 4jp2qM3b9yzfvQ;
-	Mon, 14 Dec 2026 09:38:39 -0500 (EST)
+	by smtpout.efficios.com (Postfix) with ESMTPSA id 4jp2qP5PyBzgLY;
+	Mon, 14 Dec 2026 09:38:41 -0500 (EST)
 From: Mathieu Desnoyers <mathieu.desnoyers@efficios.com>
 To: sashiko-reviews@lists.linux.dev
 Cc: Mathieu Desnoyers <mathieu.desnoyers@efficios.com>,
@@ -54,12 +54,12 @@ Cc: Mathieu Desnoyers <mathieu.desnoyers@efficios.com>,
 	hannes@cmpxchg.org,
 	mkoutny@suse.com,
 	linux-kernel@vger.kernel.org
-Subject: Re: [PATCH v15 18/58] selftests/sched: Test SCHED_DEADLINE bandwidth across a root domain rebuild
-Date: Mon, 14 Dec 2026 09:38:09 -0500
-Message-ID: <20261214143837.763930-8-mathieu.desnoyers@efficios.com>
+Subject: Re: [PATCH v15 46/58] sched/deadline: Add a flag to check the runtime at the next enqueue
+Date: Mon, 14 Dec 2026 09:38:28 -0500
+Message-ID: <20261214143837.763930-27-mathieu.desnoyers@efficios.com>
 X-Mailer: git-send-email 2.47.3
-In-Reply-To: <sashiko-outbox-264141@kernel.org>
-References: <cover.1797008330.git.mathieu.desnoyers@efficios.com> <267ad774e07957723d8cb5b27b60cfc5e42affea.1797008330.git.mathieu.desnoyers@efficios.com> <sashiko-outbox-264141@kernel.org>
+In-Reply-To: <sashiko-outbox-264226@kernel.org>
+References: <cover.1797008330.git.mathieu.desnoyers@efficios.com> <7dcc9ad7c0a744cc88158fbf07306c165d7bb198.1797008330.git.mathieu.desnoyers@efficios.com> <sashiko-outbox-264226@kernel.org>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -71,49 +71,22 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-> Should these three cases be added to deadline_bw_test.c instead of
-> adding a separate deadline_rebuild_test binary?
+> Can clearing dl_new_params before the throttled early return and
+> skipping update_dl_entity() on ENQUEUE_REPLENISH violate CBS
+> bandwidth guarantees?
 
-No. The three cases test one fix: "sched/deadline: Keep departing
-bandwidth across a root domain rebuild". They run alone in a few
-seconds. deadline_bw_test runs many more cases and takes much longer.
-Some helpers stay duplicated. v16 keeps the separate binary.
+Yes. A boosted task keeps its timer at the change, so its replenishment
+starts the next period from the old period_start, with the new
+dl_period. After a change to a shorter period, that deadline can be
+close to now while the task gets a full runtime. The timer then cannot
+be armed for the next period, which has started already, and the task is
+refilled at once.
 
-> Can sleeper() return while the child is still runnable, before it
-> enters pause()?
-
-Yes. The child writes to the pipe before it calls pause(). The parent
-can then make it a deadline task while it is still queued. Its bandwidth
-then stays until its 0-lag time, and the next case can see it. In v16,
-sleeper() will wait up to 1s for the child to sleep (state 'S' in
-/proc/<pid>/stat), as deadline_bw_test does.
-
-> Should test_move() skip rather than fail when set_deadline() is
-> rejected in the housekeeping root domain?
-
-Yes. The test checks the room in P, not in the housekeeping root
-domain. That root domain can refuse the task of 400ms. It returns EBUSY
-when it has no room. It returns EPERM when the test runs in a cpuset
-that does not span it. The case then fails where it should skip. In
-v16, the child will exit with its own status on EBUSY or EPERM.
-test_move() will then skip with a message.
-
-> Can pick_cpus() silently truncate /sys/devices/system/cpu/online or
-> /sys/devices/system/cpu/isolated when the sysfs output exceeds 4095
-> bytes?
-
-Yes, on a large system with a fragmented CPU list. The list is then cut
-without notice. deadline_bw_test reads the online list into 64 KiB and
-checks for a cut. It reads the isolated list into 4 KiB too, with the
-same problem. v16 does not change this. The v16 cover letter will list
-it under Known limits.
-
-> Should setup failures be reported with ksft_test_result_error() rather
-> than ksft_test_result_fail()?
-
-No. These failures are rare: pipe(), fork(), or a write to a cgroup
-file. The other deadline selftests report them as failures too. v16
-keeps it.
+In v16, a throttled task will keep dl_new_params through the early
+return. Its replenishment will then run update_dl_entity() if the flag
+was set and the task is no longer boosted. In the example of the
+review, the deboost comes before the timer. So the replenishment finds
+the overflow and starts a new period.
 
 Thanks,
 
