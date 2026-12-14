@@ -1,103 +1,98 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.214.178
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.169
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797219279;
-	b=aZxlAoMasz/5sFBmbztXASqOuNkeSFmmgMXEklqrRZXsSZp1L6TvJEtgBERWdXdAcYxc
-	 8O5HvshVTuKsIDkh9gpTG2EQIpydXP3YDgeN3oL7Fry3wXW54iw4pBmE8BPEAyu83rk4s
-	 wDtUc5nrhnyJ+bHruIGV7Wyw0HYqnmL80EB+i7v6uBniKgFAzXuPZNwAyGSQ+gy33NCCq
-	 nIYhyNpflK+22SJo3J+5M6dOLcbBLzj4A5T79bVVHibYIm5qwQoHsR2HaZvgE+zUIZTJF
-	 YT4g03UZ9E/yiAiIFdAYk7y4gLcUWqD5VZPDNO3PoR+8+7pMdOLm59t/QroEu9W/cTg==
+	t=1797219400;
+	b=UZGazMPOQ6iFImpm/f6y5Sptc0pQTPhjxC2Aag0BcsNqnpOwnwVRDcVrRaKn1g0SLXAo
+	 7whX6E+RjryNfU1lt+C0BCBzmMFj3C1Q5kv3gg/XsTFNxr04xjakKbSVbx/LO+z5544Bu
+	 cUXsJaSWdPwNd1B2tOmeKAErnDQTiUIzYs9IFf3d8QXOc4Bfi/ppIpZoRseiGBM+ehtss
+	 NGRfOxIyNAjvMOIt90V0HoKpCo6xqqiEyn5AwLFPIx6hysiJCdp2xc9+PTnmxXE0oLEOi
+	 Dz/+i8VbZpbXWD6ChSW9ImnAiltS6y33D/M5LDxqowgU6rjfHycdhO3ad6IkAgRtwiA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797219279;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797219400;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=oSDOacuCzMhZKD/4XJsQSP7HFZ5ojSHuXeHwol2V0Jw=;
-	b=GjeQjzcGc5s/oUTcQ5DYU+17b9PrxmE1KmTQmpuY/EpaVHRsnSNwesgpdfC7J0ptvE7v
-	 DRgOnVR4RNJvi5IrYVgKGwPQUd4TCozyImS/7yQ7DaOJ7FBGKVOjKIMFAkpTda7b8Er8L
-	 vayK1pwhk/B+3Tn1WtiWzCg9hDvZqZKyQVHwNSXSMt0JCaJgZLNnUHgrj1ZJ+1geS+A1E
-	 WjsI+L0HU3g50giXZeFPwi38h+RweHcBTZ9aqe4fP+yQYh/dF8lLfGQmKJvBniRGI7M19
-	 MvmVf81OoiePcfteEPwiKxd36cW/IwWBiodKNtY9gCD2F+xM6StfBJEeXItUpItYIeQ==
+	 Date:From:To:Cc:Subject:Message-ID:References:MIME-Version:
+	 Content-Type:Content-Disposition:In-Reply-To;
+	bh=0fs3sZ82wLh2MnA7lwgGZL3dkNewa2mk0X+AamPJZX4=;
+	b=ZOimy/214Y7JSYs6hesJ9WQo7+LkppwfYq+Dc3zhzzS00IYnPviKB7+Ie+aNE2vk0woX
+	 9ybe/P4xugJIzQlzfAGUFVzatW43vbsRTWV4jpPoFQ9OmV98Z0lTAE9ZGOJ6P5pvXgpqs
+	 T43u7+L5ig7sJpQekzo3Cxax/Qh1M+eHPQ2XRIVRQPGYKMHsocQtujEBnv4ws4+8S68MZ
+	 nBUBP+e1NToJvdBsT+0tTKNHxeDIiqZMq7gr8auIiSRlyS55Frizj9QtA20foPhE9FMDP
+	 t5NZjFLZq0xewHS/lG0ykwRTQBfyjHG2o/J7W8ax/iiz6GeVOk1EuIVstN/FfaW8MiQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=vgjmYL05;
-	arc=none smtp.remote-ip=209.85.214.178
-Received: from mail-pl1-f178.google.com (mail-pl1-f178.google.com [209.85.214.178])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=vl2kbs5Z;
+	arc=none smtp.remote-ip=74.125.82.169
+Received: from mail-dy1-f169.google.com (mail-dy1-f169.google.com [74.125.82.169])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 878C1606A31D
-	for <linux-kernel@vger.kernel.org>; Mon, 14 Dec 2026 03:34:38 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 878C1606A31D
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 57DA3606A329
+	for <linux-kernel@vger.kernel.org>; Mon, 14 Dec 2026 03:36:39 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 57DA3606A329
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=vgjmYL05
-Received: by mail-pl1-f178.google.com with SMTP id d9443c01a7336-2f045b921caso16533295ad.3
-        for <linux-kernel@vger.kernel.org>; Sun, 13 Dec 2026 19:34:38 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=vl2kbs5Z
+Received: by mail-dy1-f169.google.com with SMTP id 5a478bee46e88-33bf40b0c8bso7584003eec.0
+        for <linux-kernel@vger.kernel.org>; Sun, 13 Dec 2026 19:36:39 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797219278; x=1797824078; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=oSDOacuCzMhZKD/4XJsQSP7HFZ5ojSHuXeHwol2V0Jw=;
-        b=vgjmYL05c4Np7q6rEAHqFW+3VV2Vx6bEbnUc2CI1S8aF8mIe0Ku3GOJsOoh8FQR/iN
-         gEkwQllKtcNC3jCKm6pzlO4KE0mR4RDQD4aOTshD+PLbY9yjv4WV6naQzMyNwPT4r6Uq
-         pYPsw5QGYGBJ67UUq3MutNiKuNKHGmcQCg7vCnem4Dsgii/RH6XjW0IGNei6XdNu5tnQ
-         46Vbr9MNKDbSYJQxknK2F4MzTe0xgPyImIDiXUtVPg0SaPEJ26a0DlQUxL5HjshLIBbF
-         L1wCzRu431V9M0qmw+hwlWrJkWnxl2+17710KHN/AF7C1KHa0WUluJPdTSVZs0DeMD5R
-         cx8A==
+        d=gmail.com; s=20260707; t=1797219398; x=1797824198; darn=vger.kernel.org;
+        h=in-reply-to:content-disposition:content-type:mime-version
+         :references:message-id:subject:cc:to:from:date:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=0fs3sZ82wLh2MnA7lwgGZL3dkNewa2mk0X+AamPJZX4=;
+        b=vl2kbs5ZPoDVdo7tuagLcuG/wtObxJTuEK/pdF8m0wEzTdRlyFeT2M1yfGgu7GRm2K
+         ck9NmJ2u/wCjOCGHZUqtGqErBm6GM2Hsr4TNUH1JHd53dtmq+TwQaujDh5ygvnFbEvnK
+         dNqOT76eH2KISJUet7HSlx5UDAmiW41hQE1Hk+2YDEwG6zQneOnkEF1kLPn4tu7yFQ0o
+         /+OBdfRmEZzfFcreMD8IKj9vtwjr2P9lUAYVeZjcIwoJ3E7uq0+bafoya65f1osKfsp6
+         yiXDFFak7z5R5ZCOJXU5txiimnRfcOLRIII2/u+Kl5xGt27XRb0erCC/PvgbEvSsykts
+         XuHw==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797219278; x=1797824078;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=oSDOacuCzMhZKD/4XJsQSP7HFZ5ojSHuXeHwol2V0Jw=;
-        b=cibNni6dT9jpFwr6B7eiVzTrOEA11Q2S3Ad/diaJtlW8az0J20XmeYiGhfLSxt2oTN
-         thUhPapKV4gc3SDit3X6Mwi9AQ4Pir8gR9Zi3dZaCUEyNzfXWP3mBBYicUu6tH84Ym0q
-         cl16ogaouqtyLZM94fjKO4KupEubM29kLFFzrRthsOdIXNQpTLAKfCpXF7qdtV4rtR4r
-         m0dvIicFnon7p3d6nlE08+dhxmbYZ9evPa+UoHQ384G672z10V5YIU4s65yTjbOVHHd7
-         qY93QFvhP91jUc6AHDRvr+PFU3X6thrLFPJ59hM2wif80sIgWCE6oiz6Rb/hcLcayo1D
-         rt/g==
-X-Forwarded-Encrypted: i=1; AL+hErG0DNxk7jxHium72KCZs7z/QpbgJOMczo7PbRts1iJMIIl+BPkadpCnZcGwZUDl4P3vLf/ZNAD35mp3aF4=@vger.kernel.org
-X-Gm-Message-State: AB4q+uGSL9NMGQYW06Ow6OL9Z4u3DBUQCfE9VIT42egx0LiAQlOPVtWm
-	fKWIpsLYaxz7a6bPSWD82vNFpSbPGwzKga7uYw0lgTZew8fAVUlnHazH
-X-Gm-Gg: AZFdTZeSfmTNZp+gG8Y082nuKEP9DJe03mvz2CaYZHTupZk4/T5/Y4DOd7vXkRaZXq1
-	QSvCvmvx1mYyVVig8YJuqhzY8yuwO0rVaPQfeFkczHEIz+FBAS6bCpc5ysTh7UESdYol5e78K0f
-	/4kGMp7DxkWtTjtTyQhC61Jr752ScGJgvVYXDn+P4PMObgBWho5ygntorHdYVMTfLO5h/U9k8rr
-	2gRFC0F0fJrpBO3JmiHDaoC7cSdKdrq6XzMV9vyN5tqWPE1Xd+MlDUmmWDKMxtkXph57B/5RKSI
-	sT4UNC/33CJEK1QDvP9QWW4eEgMWPGv7jzvQQ/4yl4WMaiQUFsEjbfcuukVI8Ll8nKfKev/KOGT
-	iblv1BwVU82TUitJKOvAGPJQRnQsliHnpyEVBTziN2CsoNMA4NTlT9Ig3gfRkzgVvFDDlSCOufL
-	Kww1cNcNw2B8OONl1mPTwYB0NI3TNODizr3gXa1ujYqyzm7KdSvRIMINaxNmb8NdaE862l7XRY8
-	1wGZz+qrYliRqtC1fKjYkxhKMwURT8G2EJvcG9oE0k7i3njA1RzNZDSUeelPE7THYSyvWA23upo
-	i7/NQMC8H//QBcEIKndsS9osxv1r8+PdenCfKS6wIEE7
-X-Received: by 2002:a17:90b:5186:b0:3ac:bc3d:6fe8 with SMTP id 98e67ed59e1d1-3b8e9fef551mr3817752a91.34.1797219277841;
-        Sun, 13 Dec 2026 19:34:37 -0800 (PST)
-Received: from localhost.localdomain ([240e:b8f:1df9:a600:c693:b19f:ada0:748])
-        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b907039a38sm3051698a91.4.2026.12.13.19.34.32
+        d=1e100.net; s=20260707; t=1797219398; x=1797824198;
+        h=in-reply-to:content-disposition:content-type:mime-version
+         :references:message-id:subject:cc:to:from:date:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=0fs3sZ82wLh2MnA7lwgGZL3dkNewa2mk0X+AamPJZX4=;
+        b=IoIwkswlAhYBfc/rvCp4YvWJTcJoFDiAhklKguKuBZPWZ17GAz+ZAIEKUz8UsXtSR3
+         2/LHxg+616YY9pNkINuwIWpte7eSu3dLBzaMmPrAzgPwGteP+CMUs/6fV9Rnc4m/6jUz
+         zDiBY1YE6zWkjhJxojQ9+TxjbGpHT9c3GBH9bGepQZUFfyxZ4eX6Bf8tM6x/QNuX+puS
+         ZwPVgsQMgdIG14c2RQ451GWVxHLWTC9CmKuK54EA3l5o44bzh0O0HxrlKJk4y3oOLhOA
+         IW3DPkfLeGZPqWDN/U5i0KywqJrnmjF58seo8V2vUngwuHRWz/2E8w/r8VeqhEY7+o4V
+         FTwg==
+X-Forwarded-Encrypted: i=1; AL+hErGkxxE5ifhWjMnSM8yv9xmfNUxbzSqASpqSQZMkTYbb1LtL0sj/dmI2UL62aw7j5WEa71u3mf6iyxASB4Y=@vger.kernel.org
+X-Gm-Message-State: APuU4Z99SR09XMBdZ949Jr/rOFly2DQ0iDsuiTYTDW09phlQP51KNIDX
+	DSkz9MVkPh3KOrdXcloihGu76TKezozeBwbE+q8IGmqrB/xpRKj2KVxf
+X-Gm-Gg: AZFdTZfV6YJeFLUPKn7wjX8/lI2v8D57RMNFFkiZRLg05jFH4T1nrN5uJyfFd6DZx/D
+	c33Y9TpM6Zdbzm7o9kUc9XQ15yROQXV7zikcwIQ9j1xc/0ErWeyHC7uvSFMKf9pEIGjGb1WHg1d
+	I8yPPLeK4wPrkF6UsjSC392xfUJjYgMmFaTDdSooQ2Kq1W3m3isqk1IAvuVqxW25Z0bfeKtUad3
+	WFyVqkvZFuJUGwpoKKRnw2Cq1lVF9G03oCjULZZAVJVAoF2GZuNOqaUMiyC0yYFOOP2pIB+1W8s
+	+ZL0GdQQPrIW/H2cJGAM7nRabVAGJcDKMA8eCv2Q/3mO72VCvkEUmOLriESVxAIzptoXN6LvgUP
+	WNCcoeNJoCihbZTfg4QM6kABm2kRGeoYcCYWIcwRrWc0CK8iII2C/RG1JoZNz6C6rR3z2labNcU
+	6kl43LirIQJflapRyZFqjkfJj37WulHRo/ZI3J/312na+bsRBteIE8KCBL0eBxBksnLrinsWw5R
+	9b2V3hn3Bdq++N+IvBVB1kmSbwOtMipQNr/Hj9ckW63HqDJi27SfjGhq56fyynoAV7QGUTOJqp5
+	ajek/UInGtpIik+pTvJCDtU=
+X-Received: by 2002:a05:7300:72cf:b0:387:533f:71d7 with SMTP id 5a478bee46e88-389fc953580mr6486467eec.29.1797219398193;
+        Sun, 13 Dec 2026 19:36:38 -0800 (PST)
+Received: from localhost ([2a13:edc0:18:16f::a])
+        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-389f76dc8e5sm22250430eec.21.2026.12.13.19.36.37
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sun, 13 Dec 2026 19:34:37 -0800 (PST)
-From: Vernon Yang <vernon2gm@gmail.com>
-To: linux@armlinux.org.uk,
-	akpm@linux-foundation.org,
-	david@kernel.org
-Cc: linux-arm-kernel@lists.infradead.org,
-	linux-mm@kvack.org,
-	linux-kernel@vger.kernel.org,
-	ljs@kernel.org,
-	rppt@kernel.org,
-	deller@gmx.de,
-	linmag7@gmail.com,
-	klarasmodin@gmail.com,
-	anshuman.khandual@arm.com,
-	will@kernel.org,
-	steve.capper@linaro.org,
-	Vernon Yang <yanglincheng@kylinos.cn>,
-	kernel test robot <lkp@intel.com>
-Subject: [PATCH] ARM: mm: use upper_32_bits() in {pte,pmd}_isset()
-Date: Mon, 14 Dec 2026 11:33:59 +0800
-Message-ID: <20261214033359.1231222-1-vernon2gm@gmail.com>
-X-Mailer: git-send-email 2.56.0
+        Sun, 13 Dec 2026 19:36:37 -0800 (PST)
+Date: Mon, 14 Dec 2026 11:36:33 +0800
+From: Mingyou Chen <qby140326@gmail.com>
+To: tsubakui39@gmail.com
+Cc: Ilya Gladyshev <ilya.gladyshev@linux.dev>, 
+	Hans de Goede <hansg@kernel.org>, Ilpo =?utf-8?B?SsOkcnZpbmVu?= <ilpo.jarvinen@linux.intel.com>, 
+	Guenter Roeck <linux@roeck-us.net>, Armin Wolf <W_Armin@gmx.de>, Jonathan Corbet <corbet@lwn.net>, 
+	Shuah Khan <skhan@linuxfoundation.org>, Randy Dunlap <rdunlap@infradead.org>, 
+	platform-driver-x86@vger.kernel.org, linux-kernel@vger.kernel.org, linux-hwmon@vger.kernel.org, 
+	linux-doc@vger.kernel.org
+Subject: Re: [PATCH v2 3/4] platform/x86: bitland-mifs-wmi: Export notifier
+ registration
+Message-ID: <ax9hyuteZftNCEZs@qby-laptop>
+References: <20261214-huaqin-hqwi-tm2127-v2-0-54b6dd89a830@gmail.com>
+ <20261214-huaqin-hqwi-tm2127-v2-3-54b6dd89a830@gmail.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -107,81 +102,159 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261214-huaqin-hqwi-tm2127-v2-3-54b6dd89a830@gmail.com>
 
-From: Vernon Yang <yanglincheng@kylinos.cn>
+On 26/12/14 01:31AM, Miqi Zhang via B4 Relay wrote:
+> From: Miqi Zhang <tsubakui39@gmail.com>
+> 
+> The MIFS WMI event GUID (46C93E13-EE9B-4262-8488-563BCA757FEF) is also
+> used on laptops that control platform profiles through a separate WMI
+> interface. bitland-mifs-wmi already handles the event device
+> independently of the control interface.
+> 
+> Move the notifier action types into bitland-mifs-wmi.h and export
+> devm_bitland_mifs_register_notifier() under the BITLAND_MIFS_WMI
+> namespace so other drivers can subscribe to events directly.
+> 
+> Signed-off-by: Miqi Zhang <tsubakui39@gmail.com>
+> ---
+>  MAINTAINERS                             |  2 +-
+>  drivers/platform/x86/bitland-mifs-wmi.c | 33 ++++++++++++++++++---------------
+>  drivers/platform/x86/bitland-mifs-wmi.h | 24 ++++++++++++++++++++++++
+>  3 files changed, 43 insertions(+), 16 deletions(-)
+> 
+> diff --git a/MAINTAINERS b/MAINTAINERS
+> index ba7650cb86b..87a84141d7f 100644
+> --- a/MAINTAINERS
+> +++ b/MAINTAINERS
+> @@ -23697,7 +23697,7 @@ M:	Mingyou Chen <qby140326@gmail.com>
+>  M:	Ilya Gladyshev <ilya.gladyshev@linux.dev>
+>  L:	platform-driver-x86@vger.kernel.org
+>  S:	Maintained
+> -F:	drivers/platform/x86/bitland-mifs-wmi.c
+> +F:	drivers/platform/x86/bitland-mifs-wmi.[ch]
+>  
+>  REDPINE WIRELESS DRIVER
+>  L:	linux-wireless@vger.kernel.org
+> diff --git a/drivers/platform/x86/bitland-mifs-wmi.c b/drivers/platform/x86/bitland-mifs-wmi.c
+> index 4aa05b8b45b..f42a3b37f57 100644
+> --- a/drivers/platform/x86/bitland-mifs-wmi.c
+> +++ b/drivers/platform/x86/bitland-mifs-wmi.c
+> @@ -17,6 +17,7 @@
+>  #include <linux/device.h>
+>  #include <linux/device/devres.h>
+>  #include <linux/err.h>
+> +#include <linux/export.h>
+>  #include <linux/hwmon.h>
+>  #include <linux/init.h>
+>  #include <linux/input-event-codes.h>
+> @@ -39,6 +40,8 @@
+>  #include <linux/units.h>
+>  #include <linux/wmi.h>
+>  
+> +#include "bitland-mifs-wmi.h"
+> +
+>  #define BI_HOTKEY_CODE(id, low, high) \
+>  	(((u32)(high) << 24) | ((u32)(low) << 16) | ((u32)(id) << 8) | WMI_EVENT_TYPE_HOTKEY)
+>  
+> @@ -281,18 +284,6 @@ struct bitland_mifs_event {
+>  
+>  static BLOCKING_NOTIFIER_HEAD(bitland_notifier_list);
+>  
+> -enum bitland_notifier_actions {
+> -	BITLAND_NOTIFY_KBD_BRIGHTNESS,
+> -	BITLAND_NOTIFY_PLATFORM_PROFILE,
+> -	BITLAND_NOTIFY_PLATFORM_PROFILE_CYCLE,
+> -	BITLAND_NOTIFY_HWMON,
+> -};
+> -
+> -struct bitland_fan_notify_data {
+> -	int channel; /* 0 = CPU, 1 = GPU */
+> -	u16 speed;
+> -};
+> -
+>  struct bitland_mifs_wmi_data {
+>  	struct wmi_device *wdev;
+>  	struct mutex lock;		/* Protects WMI calls */
+> @@ -969,6 +960,20 @@ static const struct key_entry bitland_mifs_wmi_keymap[] = {
+>  	{ KE_END }
+>  };
+>  
+> +/**
+> + * devm_bitland_mifs_register_notifier() - Subscribe to Bitland MIFS events
+> + * @dev: Device for resource management
+> + * @nb: Notifier block for the events
+> + *
+> + * Context: Process context. May sleep.
+> + * Return: %0 on success or a negative error code on failure.
+> + */
+> +int devm_bitland_mifs_register_notifier(struct device *dev, struct notifier_block *nb)
+> +{
+> +	return devm_blocking_notifier_chain_register(dev, &bitland_notifier_list, nb);
+> +}
+> +EXPORT_SYMBOL_NS_GPL(devm_bitland_mifs_register_notifier, "BITLAND_MIFS_WMI");
+> +
+>  static int bitland_notifier_callback(struct notifier_block *nb,
+>  				     unsigned long action, void *data)
+>  {
+> @@ -1108,9 +1113,7 @@ static int bitland_mifs_wmi_probe(struct wmi_device *wdev, const void *context)
+>  		return ret;
+>  
+>  	drv_data->notifier.notifier_call = bitland_notifier_callback;
+> -	return devm_blocking_notifier_chain_register(&wdev->dev,
+> -						     &bitland_notifier_list,
+> -						     &drv_data->notifier);
+> +	return devm_bitland_mifs_register_notifier(&wdev->dev, &drv_data->notifier);
+>  }
+>  
+>  static bool bitland_is_ai_key_scancode(unsigned int code)
+> diff --git a/drivers/platform/x86/bitland-mifs-wmi.h b/drivers/platform/x86/bitland-mifs-wmi.h
+> new file mode 100644
+> index 00000000000..5220d1c3fce
+> --- /dev/null
+> +++ b/drivers/platform/x86/bitland-mifs-wmi.h
+> @@ -0,0 +1,24 @@
+> +/* SPDX-License-Identifier: GPL-2.0-or-later */
+> +#ifndef _BITLAND_MIFS_WMI_H_
+> +#define _BITLAND_MIFS_WMI_H_
+> +
+> +#include <linux/types.h>
+> +
+> +struct device;
+> +struct notifier_block;
+> +
+> +enum bitland_notifier_actions {
+> +	BITLAND_NOTIFY_KBD_BRIGHTNESS,
+> +	BITLAND_NOTIFY_PLATFORM_PROFILE,
+> +	BITLAND_NOTIFY_PLATFORM_PROFILE_CYCLE,
+> +	BITLAND_NOTIFY_HWMON,
+> +};
+> +
+> +struct bitland_fan_notify_data {
+> +	int channel; /* 0 = CPU, 1 = GPU */
+> +	u16 speed;
+> +};
+> +
+> +int devm_bitland_mifs_register_notifier(struct device *dev, struct notifier_block *nb);
+How about add a stub implementation to avoid the undefined reference
+error?
 
-With CONFIG_ARM_LPAE=y, pteval_t and pmdval_t are 64-bit types and
-software flags such as L_PTE_DIRTY (bit 55), L_PTE_SPECIAL (bit 56), and
-L_PMD_SECT_DIRTY (bit 55) reside in the upper 32 bits.
 
-pte_isset() and pmd_isset() test whether the flag fits in 32 bits via
-`(u32)(val) == (val)` to decide whether `!!` is needed before downcasting
-to int. Casting a 64-bit constant with bits set above bit 31 to u32
-triggers sparse warnings at every pte_dirty(), pte_special(), and
-pmd_dirty() call site, for example:
-
-  mm/khugepaged.c:735:52: sparse: sparse: cast truncates bits from constant value (80000000000000 becomes 0)
-
-Use `!upper_32_bits(val)` instead of `(u32)(val) == (val)`.
-upper_32_bits() safely handles both 32-bit (non-LPAE) and 64-bit (LPAE)
-values without shift-width or sparse constant-truncation warnings,
-evaluates `val` once in the condition, and produces identical generated
-code.
-
-Fixes: f2950706871c ("ARM: 8108/1: mm: Introduce {pte,pmd}_isset and {pte,pmd}_isclear")
-Reported-by: kernel test robot <lkp@intel.com>
-Closes: https://lore.kernel.org/oe-kbuild-all/20261213110650.vnxiuV7u-lkp@intel.com/
-Signed-off-by: Vernon Yang <yanglincheng@kylinos.cn>
----
- arch/arm/include/asm/pgtable-3level.h | 4 +++-
- arch/arm/include/asm/pgtable.h        | 4 +++-
- 2 files changed, 6 insertions(+), 2 deletions(-)
-
-diff --git a/arch/arm/include/asm/pgtable-3level.h b/arch/arm/include/asm/pgtable-3level.h
-index 7b71a3d414b7..66ac5c06cedb 100644
---- a/arch/arm/include/asm/pgtable-3level.h
-+++ b/arch/arm/include/asm/pgtable-3level.h
-@@ -111,6 +111,8 @@
- 
- #ifndef __ASSEMBLY__
- 
-+#include <linux/wordpart.h>
-+
- #define pud_none(pud)		(!pud_val(pud))
- #define pud_bad(pud)		(!(pud_val(pud) & PUD_TABLE_BIT))
- #define pud_present(pud)	(pud_val(pud))
-@@ -173,7 +175,7 @@ static inline pmd_t *pud_pgtable(pud_t pud)
- #define pte_huge(pte)		(pte_val(pte) && !(pte_val(pte) & PTE_TABLE_BIT))
- #define pte_mkhuge(pte)		(__pte(pte_val(pte) & ~PTE_TABLE_BIT))
- 
--#define pmd_isset(pmd, val)	((u32)(val) == (val) ? pmd_val(pmd) & (val) \
-+#define pmd_isset(pmd, val)	(!upper_32_bits(val) ? pmd_val(pmd) & (val) \
- 						: !!(pmd_val(pmd) & (val)))
- #define pmd_isclear(pmd, val)	(!(pmd_val(pmd) & (val)))
- 
-diff --git a/arch/arm/include/asm/pgtable.h b/arch/arm/include/asm/pgtable.h
-index 8dd17d20faa3..0147c1653dfc 100644
---- a/arch/arm/include/asm/pgtable.h
-+++ b/arch/arm/include/asm/pgtable.h
-@@ -45,6 +45,8 @@
- 
- #ifndef __ASSEMBLY__
- 
-+#include <linux/wordpart.h>
-+
- /*
-  * This is the lowest virtual address we can permit any user space
-  * mapping to be mapped at.  This is particularly important for
-@@ -155,7 +157,7 @@ static inline pte_t *pmd_page_vaddr(pmd_t pmd)
- 
- #define pte_clear(mm,addr,ptep)	set_pte_ext(ptep, __pte(0), 0)
- 
--#define pte_isset(pte, val)	((u32)(val) == (val) ? pte_val(pte) & (val) \
-+#define pte_isset(pte, val)	(!upper_32_bits(val) ? pte_val(pte) & (val) \
- 						: !!(pte_val(pte) & (val)))
- #define pte_isclear(pte, val)	(!(pte_val(pte) & (val)))
- 
--- 
-2.56.0
-
+#if IS_REACHABLE(CONFIG_BITLAND_MIFS_WMI)
+int devm_bitland_mifs_register_notifier(struct device *dev, struct notifier_block *nb);
+#else
+static inline int devm_bitland_mifs_register_notifier(struct device *dev,
+						      struct notifier_block *nb)
+{
+	return 0;
+}
+#endif
+> +
+> +#endif
+> 
+> -- 
+> 2.56.1
+> 
+> 
