@@ -1,112 +1,60 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=205.220.180.131
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797260481;
-	b=gwBzNKgcOViV/eNetdxUSRFhk2C9COWcVnSJ0gn28Q81Oy4pfnNevdr6BGNyfhoNBeSM
-	 tZc/uXu11mc8sfALDc6MH9a7+ZATGnFA12OSg2zZoVjC2piYnidYYKuLn2865t5QkSBp1
-	 NnxpwtZSs9hkDzwJucg9BFvaJh+O1S+8BgYg8J8heIIvxOh5w4tw7faLuF1dPnq7Bba8h
-	 b0NAWw3wAfDNeZke71pjn6NwYXqFVenpvtLF2XCMcUqun19sAS8+czUGfdfK45gqaVxJu
-	 BYGtLSBMpCkNEuXZ4xaVy5sVC9pFt+CzV/YzlbMnMg1cG6UWr87FVWpl9mepEFN/tQA==
+	t=1797260486;
+	b=FzIcupRd+j2f7QDwAWumR8y3iJJ3UWJP4ID4IaRy9qfz36qbdDxd4YwK8hQjyRvKb2TX
+	 8hGKAs/jdRDunWiZNqbEvmzH8mDGh5+nILBNqQ9VW2meGzqTF6OjgHioxGAKpdLTl0fg9
+	 XbItFCQfQdfrvT/ZTVFyp6gLsn2Up8MGFsVokmXTXGP3CwNti6IgRr477b+PJy/plWXgR
+	 ICYmpZY9NAdqBNMG4y6HxosId1h3rGktP1h3+qFpf9e+8ydEUxUqrejtcf6xu9X/ou670
+	 hmJLp6K5skm89tkrhVh28epdyWBSYz3qzDij65HWTX5hiRitO9EOhocMFpjGeHJYphw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797260481;
-	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:
-	 DKIM-Signature:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:X-Received:Received:Message-ID:
-	 Date:MIME-Version:User-Agent:Subject:To:Cc:References:
-	 Content-Language:From:In-Reply-To:Content-Type:
-	 Content-Transfer-Encoding:X-Proofpoint-Spam-Details-Enc:
-	 X-Authority-Analysis:X-Proofpoint-ORIG-GUID:X-Proofpoint-Spam-Info:
-	 X-Proofpoint-GUID:X-Proofpoint-Virus-Version:
-	 X-Proofpoint-Spam-Details;
-	bh=tn88mn8Qdf/hTtsp0ADszd+SfRqsdOJ+42UeyXVD7rE=;
-	b=Dzbc41eKwS4Yu5gIzaMeGeatd60Q+jWt8j8a7NIczxItCp+tEClE6c/sgzYhf6p8yEzj
-	 iOzp07GztvLZDwKid5vwLGuZ3lg/VxSNKwgo7d3yND7sfiaSuaxLVRmP3Pkw7Z5MjF8PH
-	 WXZVkmu4+uvDH8LNTK3xLkPMMMwJCMtm31/kwo+tWe5aD29eestrJ8L1UlAH7PKZ4SkYP
-	 pkPSIwVi8v3ALKkr2VYzGoRA+Jr9Qk9KIPZNPyLakyEHIHeMWUuQoCvE3YQXsKvLlmLRd
-	 L7UCPx5RplXhKa7PjhT+IlIGESmpi/2ItBKImapts1nc0VxcArqPBhjlnw0VI0qaz1Q==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797260486;
+	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
+	 In-Reply-To:References:X-sashiko-severity:Content-Type:
+	 Content-Transfer-Encoding:MIME-Version;
+	bh=Or1dZtUDDqwy32//xf6/AOUq8KWj4SsEl5aVi4tQE00=;
+	b=ny3BJoHMJjK57KuibRdG8EeWL+Jq9cflz2sWRgMTniZJFxz/mOpiUfG2yQWsGs88W20M
+	 2SGMLE6uuHBnfcB60yTVV2TMSaa9+Ke5yWL8QwuFbpVm9V2ENmVVPQGb28ZUDL2Et31YQ
+	 PmIQ1MNSGid/RWXZ/ShmNkYifRpDnYB7e+bmvVS2fcYDwonrLSBP9zEFIA6X2CkNztqZY
+	 FHcAJREDqi24OVs5xdMoeol6NXWVU9hdzE2fLpJCFfoQZXikxKVCx9IRa5MBhJ8oMmNKj
+	 q/zw+DoCVKBmu0QQKh1PwWfZxYmnDdfx0oo5B2IzDS97wPsgVVwaqWmsDhsh1Ve3OoA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=oss.qualcomm.com;
-	spf=pass smtp.mailfrom=oss.qualcomm.com;
-	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=nXzYPRlS;
-	dkim=pass header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=ektPXAk6;
-	arc=none smtp.remote-ip=205.220.180.131
-Received: from mx0b-0031df01.pphosted.com (mx0b-0031df01.pphosted.com [205.220.180.131])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=HRyYyblB;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 384FC606A330
-	for <linux-kernel@vger.kernel.org>; Mon, 14 Dec 2026 15:01:21 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 384FC606A330
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.qualcomm.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oss.qualcomm.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 20FC3606A31D;
+	Mon, 14 Dec 2026 15:01:26 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=nXzYPRlS;
-	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=ektPXAk6
-Received: from pps.filterd (m0279869.ppops.net [127.0.0.1])
-	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BEDjwwH2297412
-	for <linux-kernel@vger.kernel.org>; Mon, 14 Dec 2026 15:01:19 GMT
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
-	cc:content-transfer-encoding:content-type:date:from:in-reply-to
-	:message-id:mime-version:references:subject:to; s=qcppdkim1; bh=
-	tn88mn8Qdf/hTtsp0ADszd+SfRqsdOJ+42UeyXVD7rE=; b=nXzYPRlShM9xlQtn
-	VsduwKm90ieGAsigCBItVf31ds9VsSr9M0/RiKn9A9SxvTdKlTNhC4JVOtHLGlgA
-	EMrLJLWcyFM0I9Y4sEX+MIA3uTjWa6jZ/ImNd4cp2wElc5xsUIOOTHEbiB29klCO
-	byhp45jsae1bb9ippAv+fqj6OEfQ3vVSMsGXS9NcoTb0LGDZaEC2JbbYhVtudBPt
-	E/09qX9BkYPdbcVymIwAA8QxPRayipcch4CqyLOOlO35oCpEIEiHwrV8zH4TIfcd
-	nYTDFipPU2dW/laygcOQsikUIbpHZLqRkyxpxaAx4dqhTvAFt76w0LmmgVP44abv
-	h7XG+w==
-Received: from mail-dy1-f199.google.com (mail-dy1-f199.google.com [74.125.82.199])
-	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jjdnu98xm-1
-	(version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
-	for <linux-kernel@vger.kernel.org>; Mon, 14 Dec 2026 15:01:19 +0000 (GMT)
-Received: by mail-dy1-f199.google.com with SMTP id 5a478bee46e88-341eff9e381so8260746eec.1
-        for <linux-kernel@vger.kernel.org>; Mon, 14 Dec 2026 07:01:19 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=oss.qualcomm.com; s=google; t=1797260478; x=1797865278; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:in-reply-to:from
-         :content-language:references:cc:to:subject:user-agent:mime-version
-         :date:message-id:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=tn88mn8Qdf/hTtsp0ADszd+SfRqsdOJ+42UeyXVD7rE=;
-        b=ektPXAk6aWn8LsZikMKnE9l2BwDQbbaehx7lHO7qFh/aGdcGled91Jv6EfU1HXcpAb
-         NpoLreXaIP3uaMWFgCFyET0khu3T77lt1I8XQ82HoDfnYpAq4RU+4sP57pajlVW3BvFt
-         NrIixqHNROaCLFc6cMo0tsw8DNngMfiWynvpHQfbKnftqBk4G86oH5NBO3rtLPawOnb6
-         eePAv5uLuu/jIYQHGd/tvEko6It9SKG8gX9HWcShWjNWsILeLu4hbxxTBuh4sq7dvX4v
-         33eU1OWOoZpHkpM47g8BZ9LVJZRx7uD4/JTLkXwkmKdpoZ6DlBcNi5NFGqMQa8YLc0tI
-         DmnQ==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797260478; x=1797865278;
-        h=content-transfer-encoding:content-type:in-reply-to:from
-         :content-language:references:cc:to:subject:user-agent:mime-version
-         :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=tn88mn8Qdf/hTtsp0ADszd+SfRqsdOJ+42UeyXVD7rE=;
-        b=VWFFSpGbjTvgwCV+0X18KetD6Zc0xDGBnGSfpqtW2V6fUpdDXekMsi2NtWVKHYqz2i
-         Ddm1sQFeGjvOxwIdIjKdKcAAjfNKaCv25EArLgRHT9/xAemcG7brAgaRctIetSM6J6C7
-         1D5fnMvcqMV8RR1Rc41l9l7Cz/KpL8epKNXx/fa03K+EBxvh06hB5lpt9vZBU7g4aI0h
-         YHlcncWTodLCEeXiR7vXzobD4ccxmbGbNip7oqbibIkn/ORUriNCU2NLEHeC6kA6mrHq
-         3D4vgeMz7RgzwQTdCBp9ByCxLDAELK9KY6hpikMgVTSo+H+1nvT3mXPaeHGnGuBgxZdk
-         a0qQ==
-X-Forwarded-Encrypted: i=1; AL+hErFe2gIGoH9xUhiJaan0X5z5KEfaMiyFhSJBlbreWNmLmvPr2haYeFd6tpIv7DOTwHIj+ZDEWO8uwOAgP38=@vger.kernel.org
-X-Gm-Message-State: AB4q+uE54WMPWdY4WTblJPFB0Q9p7rSmbs6BumIpMByh08HxIvQ1wTtR
-	m/Y3skH6nGzCpR2nE3KrsARWFxtavLftzmGUPx33YvoaeAcvZnl7KSlgFsv0MAzOh0UsmTss2cb
-	t5uMYb0JyANhsJTJgoFmTUandSU+U+jrJz9b+G9sWYOku0oiLkOXSriCVKELHvzF0pBs=
-X-Gm-Gg: AZFdTZcACUFhLKod/5lNl+py1/wsUnc2CKJI0k2fvdCX/xw+4w5pMkfedxMij7r6jh7
-	ZLYkwSbzrWa2rOcdCFt+o8MMUKH9pyKOMSEnC7HM+LhW5Ga4jkY3ZALsUpoeKjXYay1M0BNIFRw
-	LxMD742PeT1wtx52W0rmo5ry8UfruccWF6bPkxejRxtHXO3Pw6x4MKLCYODSWrI0HsJaQKPgZ2R
-	0p8wumkJUDcP+nTc4UyJR9QFL1fNY7xmVqmBzEhZU4fWKzHRhBTmg2ozqLW4DXuSxpesTb/mQIv
-	tYzTVAdfxjlkihWBLtn0uLMaBRux/G8AhbroD/sVwWk+5f4RbGUckgI1UmKLKuGTEj+l2Shdkx8
-	FG54yCN1l1BXxO70207lSaXaYtsz8RyZNqpxI30rlzujxWTynBh2IWYa+C1YijHwZ4XxLUi/kZv
-	ew
-X-Received: by 2002:a05:7301:9c95:b0:387:702a:f166 with SMTP id 5a478bee46e88-389fc949f5amr7007980eec.18.1797260478087;
-        Mon, 14 Dec 2026 07:01:18 -0800 (PST)
-X-Received: by 2002:a05:7301:9c95:b0:387:702a:f166 with SMTP id 5a478bee46e88-389fc949f5amr7007949eec.18.1797260477378;
-        Mon, 14 Dec 2026 07:01:17 -0800 (PST)
-Received: from [192.168.1.57] ([76.86.21.108])
-        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-389f76abdf4sm44549133eec.14.2026.12.14.07.01.16
-        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
-        Mon, 14 Dec 2026 07:01:16 -0800 (PST)
-Message-ID: <068091e6-1b7e-4ff7-bcb8-c032ee7a5af3@oss.qualcomm.com>
-Date: Mon, 14 Dec 2026 07:01:15 -0800
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=HRyYyblB
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 515C61F01563;
+	Mon, 14 Dec 2026 15:01:25 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797260486;
+	bh=Or1dZtUDDqwy32//xf6/AOUq8KWj4SsEl5aVi4tQE00=;
+	h=Subject:From:To:Cc:Date:In-Reply-To:References;
+	b=HRyYyblBcScHTgl1BYOtycnyfXB6lmWCM1sy1zkSXaKHx3mie9KVvPTtgOjTxR1Yw
+	 gLP8qVNPXP9pHzqXJTIh/TMZ27NEqs9nBCGzheHlovalFkX4Klc47qY9XHr5vGVCUx
+	 lXEakNpjHuXGLlQo4ej4wSx3wFzv0VTT8jOVKt2asKDf56GzkLm4dkUlxQ4DIjC79z
+	 ORskFJTRFv1G2XUA9a8aKl5Y5oj2flAf7BCGdodTbssZU5hg5XxJys/IDTZuufMVlw
+	 VYBexcYrbMXTnfieYGJ/BCWM7dmdhOkaUfc7TvB3Kk1RtHNpCGMhT3bQdIRt09duq+
+	 GfFczasHjZzdQ==
+Subject: Re: [PATCH net-next v4] net: dsa: b53: mirror CPU-bound frames to
+ port 5 when port 8 is unused
+From: netdev-bot+sashiko@kernel.org
+To: joseph@telaak.dev
+Cc: florian.fainelli@broadcom.com, jonas.gorski@gmail.com, andrew@lunn.ch,
+ olteanv@gmail.com, davem@davemloft.net, edumazet@kernel.org, kuba@kernel.org,
+ pabeni@redhat.com, f.fainelli@gmail.com, netdev@vger.kernel.org,
+ linux-kernel@vger.kernel.org
+Date: Mon, 14 Dec 2026 15:01:24 +0000
+Message-ID: <179726048481.3136.10039476545996246912@kernel.org>
+In-Reply-To: <20261210-b53-bpdu-mirror-v4-1-5ee022627b10@telaak.dev>
+References: <20261210-b53-bpdu-mirror-v4-1-5ee022627b10@telaak.dev>
+X-sashiko-severity: Medium
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 8bit
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -116,197 +64,196 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v2] media: qcom: camss: Revert to using sg buffers when
- IOMMU is available
-To: bod@kernel.org, Bryan O'Donoghue <bryan.odonoghue@linaro.org>,
-        Vladimir Zapolskiy <vladimir.zapolskiy@linaro.org>,
-        Loic Poulain <loic.poulain@oss.qualcomm.com>,
-        Mauro Carvalho Chehab <mchehab@kernel.org>,
-        Allan Siriani <allan@fatecpompeia.edu.br>
-Cc: linux-media@vger.kernel.org, linux-arm-msm@vger.kernel.org,
-        linux-kernel@vger.kernel.org, David Heidelberg <david@ixit.cz>
-References: <20261213-contig-buf-fix-v2-1-cf293a717e6e@kernel.org>
-Content-Language: en-US
-From: Vijay Kumar Tumati <vijay.tumati@oss.qualcomm.com>
-In-Reply-To: <20261213-contig-buf-fix-v2-1-cf293a717e6e@kernel.org>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 7bit
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjE0MDA1OSBTYWx0ZWRfXxRYiUIljPFWo
- MYYVJfY8S45F+LbgmIzv46+HDWsPHCtpORP1SslMy2sduhosVps0Okz16nzW7yUi0uW7F1EkDhB
- 8nAXdrPw152PUeIL9XPLfsEGS11cWNsNxLnGvFt/L+D8JxSqcMPrE5kROO1zxTCa4fmpbmg79e1
- 34LHtMGorn4T+pRvstE+gKqlk7FQn4TphZrYoo9VhAgZwfIU+ZUuSrFadLzEsgTKNR1zZv65c0V
- 2oEtwXBeHGKI6pVGymUQFDuQVwC3vJkn9eBfX5BcSjBzmpyd1arywGg1OrULZ4LlQGgyueWrZrA
- tY8YL2QGLDVIqe62Fe4elVVXX+2j8gBKMDsuC8YefSuiOf/yQAV93B9T6PJpGIzIOoV05YFlnjH
- RuuerIWTSVkYBB9e1D+BCP5OvsOXH7pDoT0bye/hoOrScvyYvLMq8bChZEJrxRAQ/t4VIr+ATro
- R5WOgfOT+guEIItTfjQ==
-X-Authority-Analysis: v=2.4 cv=KqzYSmWN c=1 sm=1 tr=0 ts=6b2004bf cx=c_pps
- a=cFYjgdjTJScbgFmBucgdfQ==:117 a=0jxUCcn++d1AQalQnBt6jA==:17
- a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10 a=s4-Qcg_JpJYA:10
- a=VkNPw1HP01LnGYTKEx00:22 a=u7WPNUs3qKkmUXheDGA7:22 a=_glEPmIy2e8OvE2BGh3C:22
- a=VwQbUJbxAAAA:8 a=bC-a23v3AAAA:8 a=KKAkSRfTAAAA:8 a=EUspDBNiAAAA:8
- a=9_Z7VbSNvvTa5jUiwkAA:9 a=QEXdDO2ut3YA:10 a=scEy_gLbYbu1JhEsrz4S:22
- a=FO4_E8m0qiDe52t0p3_H:22 a=cvBusfyB2V15izCimMoJ:22
-X-Proofpoint-ORIG-GUID: KeBmQyQdwBOkwZC5dQccvfI0rvb0Oane
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjE0MDA1OSBTYWx0ZWRfXwf7eOZD4dXl/
- egmwVGoPAMmGnaCUacfj8AYiaTLF5R2VvL3Zv/U4eIi04f4QD/oYb8ZvpOS5Jx2bkjSJdGkJLD6
- adgECmfCGSdS6YwO9Cos95N/Fjzzo50=
-X-Proofpoint-GUID: KeBmQyQdwBOkwZC5dQccvfI0rvb0Oane
-X-Proofpoint-Virus-Version: vendor=baseguard
- engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
- definitions=2026-12-14_03,2026-12-14_01,2025-10-01_01
-X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
- spamscore=0 suspectscore=0 phishscore=0 impostorscore=0 priorityscore=1501
- bulkscore=0 lowpriorityscore=0 clxscore=1015 malwarescore=0 adultscore=0
- classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
- reason=mlx scancount=1 engine=8.22.0-2612040000 definitions=main-2612140059
 
-Hi Bryan,
+Thank you for your contribution! Sashiko AI review found 4 potential
+issue(s) to consider.
 
-On 12/13/2026 9:11 AM, bod@kernel.org wrote:
-> From: Bryan O'Donoghue <bryan.odonoghue@linaro.org>
-> 
-> A previous commit moved all of CAMSS buffers to use contiguous buffers.
-> This was done because on systems without IOMMU we need to guarantee that
-> addresses supplied to the upstream writing bus-master are physically
-> contiguous.
-> 
-> The problem is contiguous buffers derived from vb2_dma_contig will also be
-> uncached. This causes a massive performance collapse on some older
-> platforms which wasn't immediately apparent on newer systems.
-> 
-> Revert to the previous method where IOMMU is available. We want to retain
-> the fix for non-IOMMU systems as the over-run is definitely a bug, but for
-> systems with an IOMMU which is literally every system since aarch64 we want
-> to keep the existing cached buffers since the IOMMU handles physically
-> discontiguous buffers.
-> 
-> Fixes: b54a4c8ebf61 ("media: qcom: camss: Use contiguous DMA buffers")
-> Reported-by: David Heidelberg <david@ixit.cz>
-> Closes: https://lore.kernel.org/r/03d17da3-a7b3-4945-b5b6-fe7f65f6187c@ixit.cz
-> Signed-off-by: Bryan O'Donoghue <bryan.odonoghue@linaro.org>
-> Signed-off-by: Bryan O'Donoghue <bod@kernel.org>
-> ---
-> Changes in v2:
-> - Adds note in revert about relying on IOVA contig.
-> - Drops Cc: stable as the relevant patch is only in -next CI complains
-> - Next kernel cycle will add a check for sgt IOVA contig but this
->    is not for this cycle.
-> - Further work down the line for cache_hints may allow for userspace to
->    request IOVA contiguous cached buffers with the kernel automatically
->    handling cache flushing but that is not for this nearterm fix.
-> - Link to v1: https://patch.msgid.link/20261213-contig-buf-fix-v1-1-e9897aa25bad@kernel.org
-> 
-> To: Bryan O'Donoghue <bryan.odonoghue@linaro.org>
-> To: Vladimir Zapolskiy <vladimir.zapolskiy@linaro.org>
-> To: Loic Poulain <loic.poulain@oss.qualcomm.com>
-> To: Mauro Carvalho Chehab <mchehab@kernel.org>
-> To: Allan Siriani <allan@fatecpompeia.edu.br>
-> Cc: linux-media@vger.kernel.org
-> Cc: linux-arm-msm@vger.kernel.org
-> Cc: linux-kernel@vger.kernel.org
-> ---
->   drivers/media/platform/qcom/camss/Kconfig       |  1 +
->   drivers/media/platform/qcom/camss/camss-video.c | 21 ++++++++++++++++++---
->   drivers/media/platform/qcom/camss/camss.c       |  1 +
->   drivers/media/platform/qcom/camss/camss.h       |  1 +
->   4 files changed, 21 insertions(+), 3 deletions(-)
-> 
-> diff --git a/drivers/media/platform/qcom/camss/Kconfig b/drivers/media/platform/qcom/camss/Kconfig
-> index 0ba39ec7fac76..1a879c65ca70a 100644
-> --- a/drivers/media/platform/qcom/camss/Kconfig
-> +++ b/drivers/media/platform/qcom/camss/Kconfig
-> @@ -6,6 +6,7 @@ config VIDEO_QCOM_CAMSS
->   	select MEDIA_CONTROLLER
->   	select VIDEO_V4L2_SUBDEV_API
->   	select VIDEOBUF2_DMA_CONTIG
-> +	select VIDEOBUF2_DMA_SG
->   	select V4L2_FWNODE
->   	select GENERIC_PHY_MIPI_DPHY
->   	imply PHY_QCOM_MIPI_CSI2
-> diff --git a/drivers/media/platform/qcom/camss/camss-video.c b/drivers/media/platform/qcom/camss/camss-video.c
-> index 678d1cae8daec..a5bf4b21af3c4 100644
-> --- a/drivers/media/platform/qcom/camss/camss-video.c
-> +++ b/drivers/media/platform/qcom/camss/camss-video.c
-> @@ -14,6 +14,7 @@
->   #include <media/v4l2-ioctl.h>
->   #include <media/v4l2-mc.h>
->   #include <media/videobuf2-dma-contig.h>
-> +#include <media/videobuf2-dma-sg.h>
->   
->   #include "camss-video.h"
->   #include "camss.h"
-> @@ -154,10 +155,21 @@ static int video_buf_init(struct vb2_buffer *vb)
->   						   vb);
->   	const struct v4l2_pix_format_mplane *format =
->   						&video->active_fmt.fmt.pix_mp;
-> +	struct sg_table *sgt;
->   	unsigned int i;
->   
-> -	for (i = 0; i < format->num_planes; i++)
-> -		buffer->addr[i] = vb2_dma_contig_plane_dma_addr(vb, i);
-> +	for (i = 0; i < format->num_planes; i++) {
-> +		if (video->camss->has_iommu) {
-> +			/* Relies on mapping being IOVA contig */
-> +			sgt = vb2_dma_sg_plane_desc(vb, i);
-> +			if (!sgt)
-> +				return -EFAULT;
+Critical: 0 · High: 0 · Medium: 3 · Low: 1
+
+If you believe none of the issues are legitimate, please reply to each
+issue of Medium severity or higher and explain why the AI is wrong.
+If any of them are legitimate and you plan to respin, please let patchwork
+know by including "pw-bot: cr" as a separate line at the end of your reply
+(one such reply per series is enough).
+
+- [Medium] The comment above b53_setup_cpu_mirror() says that, apart from
+  frames to the bridge group address, everything the switch traps for…
+- [Medium] When the DT marks port 8 unused, b53_setup_cpu_mirror() turns
+  on its transmitter: it writes PORT_CTRL(8) = RX_DISABLE | DIS_STATE,…
+- [Medium] For bridged ports, the port 8 egress mirror only delivers
+  frames the switch actually sends out of port 8, and port 8 is not a…
+- [Low] Two Fixes: tags make this net-next patch a stable candidate, but
+  it removes tc mirror offload.
+
+--
+
+net: dsa: b53: mirror CPU-bound frames to port 5 when port 8 is unused
+
+This patch covers 531x5 switches that use port 5 as the CPU port with
+Broadcom tags while port 8 is unused. In that dual-IMP setup, frames
+trapped for the CPU go to port 8. The patch enables Tx on port 8 with a
+forced link and mirrors its egress to port 5. It also adds an ingress DA
+mirror for the bridge group address and refuses tc mirror offload.
+
+> diff --git a/drivers/net/dsa/b53/b53_common.c b/drivers/net/dsa/b53/b53_common.c
+> index ee2d27732c0c8..c341f86da97a9 100644
+> --- a/drivers/net/dsa/b53/b53_common.c
+> +++ b/drivers/net/dsa/b53/b53_common.c
+
+[ ... ]
+
+> @@ -1326,6 +1330,68 @@ int b53_setup_devlink_resources(struct dsa_switch *ds)
+>  }
+>  EXPORT_SYMBOL(b53_setup_devlink_resources);
+>
+> +/* With port 5 as the CPU port and port 8 unused, the switch runs in dual-IMP
+> + * mode and still traps frames for the CPU from the user ports to port 8.
+> + * Mirror them to port 5: frames to the bridge group address as they enter a
+> + * user port, everything else as it leaves port 8, which needs Tx enabled and
+> + * its link forced up for that, so b53_disable_port() leaves it alone.
+> + * This takes the switch's only mirror.
+> + */
+
+[Severity: Medium]
+Is this comment accurate for bridged ports? It says that everything except
+frames to the bridge group address reaches port 5 as it leaves port 8.
+
+However, the patch needs a separate ingress DA mirror for
+01:80:c2:00:00:00 because the port 8 egress mirror does not deliver BPDUs
+from a bridged port. The commit message also says that frames to
+01:80:c2:00:00:02, 03 and 0d still do not reach the CPU from a bridged
+port.
+
+One possible cause is visible in b53_br_join(). It sets the PVLAN mask of
+a bridged port to the bridge members, with CPU port 5 already added and
+port 8 never included. It also switches the port to EAP_MODE_BASIC.
+Standalone ports stay in EAP_MODE_SIMPLIFIED, which redirects frames to
+the IMP.
+
+b53_enable_mcast_snooping() runs right after b53_setup_cpu_mirror() and
+enables HL_PRTC copy-to-CPU for IGMP/MLD. In dual-IMP mode those copies
+go to port 8, and they matter mostly on bridged ports. The only
+B53_IG_MIR_MAC filter is already used for eth_stp_addr, so the ingress
+mirror cannot cover them.
+
+Can IGMP/MLD copies from a bridged port reach port 5 at all? If they take
+the same path as the 02/03/0d frames, the bridge would still miss reports
+once a group is offloaded. The commit message notes that the IGMP/MLD
+copies were not tested.
+
+> +static int b53_setup_cpu_mirror(struct dsa_switch *ds)
+> +{
+
+[ ... ]
+
+> +	/* Tx only, STP disabled, nothing flooded to it: only trapped frames */
+> +	ret = b53_write8(dev, B53_CTRL_PAGE, B53_PORT_CTRL(B53_CPU_PORT),
+> +			 PORT_CTRL_RX_DISABLE | PORT_CTRL_DIS_STATE);
+> +	if (ret)
+> +		return ret;
 > +
-> +			buffer->addr[i] = sg_dma_address(sgt->sgl);
-> +		} else {
-> +			buffer->addr[i] = vb2_dma_contig_plane_dma_addr(vb, i);
-> +		}
-> +	}
->   
->   	if (format->pixelformat == V4L2_PIX_FMT_NV12 ||
->   			format->pixelformat == V4L2_PIX_FMT_NV21 ||
-> @@ -712,7 +724,10 @@ int msm_video_register(struct camss_video *video, struct v4l2_device *v4l2_dev,
->   
->   	q = &video->vb2_q;
->   	q->drv_priv = video;
-> -	q->mem_ops = &vb2_dma_contig_memops;
-> +	if (video->camss->has_iommu)
-> +		q->mem_ops = &vb2_dma_sg_memops;
-> +	else
-> +		q->mem_ops = &vb2_dma_contig_memops;
->   	q->ops = &msm_video_vb2_q_ops;
->   	q->type = V4L2_BUF_TYPE_VIDEO_CAPTURE_MPLANE;
->   	q->io_modes = VB2_DMABUF | VB2_MMAP | VB2_READ;
-> diff --git a/drivers/media/platform/qcom/camss/camss.c b/drivers/media/platform/qcom/camss/camss.c
-> index ddf85e1b8ceac..3c47136da246e 100644
-> --- a/drivers/media/platform/qcom/camss/camss.c
-> +++ b/drivers/media/platform/qcom/camss/camss.c
-> @@ -6026,6 +6026,7 @@ static int camss_probe(struct platform_device *pdev)
->   
->   	atomic_set(&camss->ref_count, 0);
->   	camss->dev = dev;
-> +	camss->has_iommu = of_property_present(dev->of_node, "iommus");
-Should we rely on iommu_get_domain_for_dev() -> IOMMU_DOMAIN_DMA 
-instead, in case the system disabled IOMMU using kernel configs like 
-iommu.passthrough=1 although the camss Device has iommus.
->   	platform_set_drvdata(pdev, camss);
->   
->   	camss->csiphy = devm_kcalloc(dev, camss->res->csiphy_num,
-> diff --git a/drivers/media/platform/qcom/camss/camss.h b/drivers/media/platform/qcom/camss/camss.h
-> index 734023839abe9..bf823b2bbd8a8 100644
-> --- a/drivers/media/platform/qcom/camss/camss.h
-> +++ b/drivers/media/platform/qcom/camss/camss.h
-> @@ -145,6 +145,7 @@ struct camss {
->   	const struct camss_resources *res;
->   	bool legacy_phy;
->   	struct pm_qos_request cpu_latency;
-> +	bool has_iommu;
->   };
->   
->   struct camss_camera_interface {
-> 
-> ---
-> base-commit: fe39b5f0500489dd8ee38ba4ad149ce3d081f4fa
-> change-id: 20261213-contig-buf-fix-cced00135b79
-> 
-> Best regards,
-> --
-> Bryan O'Donoghue <bod@kernel.org>
-Thanks,
-Vijay.
+> +	ret = b53_write8(dev, B53_CTRL_PAGE, B53_PORT_OVERRIDE_CTRL,
+> +			 PORT_OVERRIDE_EN | PORT_OVERRIDE_SPEED_1000M |
+> +			 PORT_OVERRIDE_FULL_DUPLEX | PORT_OVERRIDE_LINK);
+> +	if (ret)
+> +		return ret;
 
+[Severity: Medium]
+This turns on the transmitter of a port that the DT marks unused and
+forces its link up at 1000/full. The new early return in
+b53_disable_port() means that the later dsa_port_setup() ->
+dsa_port_disable() call for the unused port no longer sets
+PORT_CTRL_TX_DISABLE either.
+
+Before this patch, b53_disable_port() set RX_DISABLE | TX_DISABLE on
+port 8, so no frames left that port. Now port 8 sends out everything the
+switch traps or redirects to the CPU: BPDUs, IGMP/MLD copies, and all
+standalone-port traffic via EAP_MODE_SIMPLIFIED. BRCM_HDR_P8_EN is not
+set, so these frames probably leave without a Broadcom tag.
+
+The v4 changelog keeps RX_DISABLE because a MAC can be wired to port 8
+but left out of the DT. What about the Tx direction for such a board?
+Would a host MAC or a second processor wired to port 8 now receive copies
+of host-bound traffic, including standalone-port unicast, that it did not
+receive before?
+
+[ ... ]
+
+> +	ret = b53_write16(dev, B53_MGMT_PAGE, B53_EG_MIR_CTL,
+> +			  BIT(B53_CPU_PORT));
+> +	if (ret)
+> +		return ret;
+
+[Severity: Medium]
+Does the switch actually send CPU-bound frames in bridge VLANs to port 8,
+so that this egress mirror can copy them?
+
+Port 8 is a member only of the default VLAN that b53_setup() creates.
+b53_vlan_add() adds only the port that DSA passes in:
+
+    vl->members |= BIT(port);
+
+DSA never calls it for the unused port 8, so port 8 is outside every
+bridge VLAN.
+
+b53 sets ds->vlan_filtering_is_global, so with a VLAN-aware bridge the
+whole switch runs in 802.1Q mode. CPU-bound copies in a bridge VID, such
+as the HL_PRTC IGMP/MLD copies from b53_enable_mcast_snooping(), would
+then reach port 8 only if the switch ignores VLAN membership for them.
+Even if they do reach it, their egress tagging would follow port 8's VLAN
+entry rather than port 5's forced-tagged one.
+
+The driver did not depend on this before, because the IMP port was always
+the CPU port and DSA added it to every VLAN. None of the tested bridged
+traffic goes through port 8. BPDUs use the ingress DA mirror, and
+broadcast and flooded multicast reach port 5 through the flood masks.
+
+On a VLAN-aware bridge, could IGMP/MLD copies be dropped before they
+reach port 8, or arrive on port 5 with unexpected tagging?
+
+[ ... ]
+
+> @@ -2688,6 +2758,12 @@ int b53_mirror_add(struct dsa_switch *ds, int port,
+>  	u16 cap_port = b53_mirror_capture_port(dev, mirror->to_local_port);
+>  	int ret;
+>
+> +	if (dev->cpu_mirror) {
+> +		NL_SET_ERR_MSG_MOD(extack,
+> +				   "The mirror carries CPU traffic to port 5");
+> +		return -EOPNOTSUPP;
+> +	}
+> +
+
+[Severity: Low]
+The commit carries two Fixes: tags:
+
+    Fixes: 8fab459e69ab ("net: dsa: b53: Enable Broadcom tags for 531x5/539x families")
+    Fixes: 4227ea91e265 ("net: dsa: b53: prevent standalone from trying to forward to other ports")
+
+These make it a candidate for stable tooling. The note saying it is meant
+only for net-next sits below the '---' line and is dropped when the patch
+is applied.
+
+On qualifying BCM53115/53125/53128/53134 boards (port 5 as the CPU port,
+Broadcom tags, port 8 left out of the DT), b53_setup_cpu_mirror() always
+takes the mirror. Every later b53_mirror_add() then returns -EOPNOTSUPP,
+and there is no way to opt out.
+
+A matchall mirred filter with skip_sw would then fail. Without skip_sw it
+falls back to software mirroring, which only sees traffic that reaches
+the CPU. Would a stable backport count as a user-visible regression for
+tc hardware mirroring on these boards?
+
+The hunks also depend on recent code that the commit message does not
+mention: b53_mirror_init(), the cap_mask/cap_port rework in
+b53_mirror_add(), and b53_enable_mcast_snooping(). Should the commit
+message list these prerequisites, or should the Fixes: tags be
+reconsidered, given that the patch is meant for net-next?
+
+>  	loc = ingress ? B53_IG_MIR_CTL : B53_EG_MIR_CTL;
+>  	other_loc = ingress ? B53_EG_MIR_CTL : B53_IG_MIR_CTL;
+
+[ ... ]
+
+-- 
+Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261210-b53-bpdu-mirror-v4-1-5ee022627b10%40telaak.dev
