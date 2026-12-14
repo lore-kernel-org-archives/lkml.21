@@ -1,56 +1,52 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797239286;
-	b=rkbhZhn+LIoyQ0Z4b7PAPGVODdhPeQfkuM7haWH4cE0BDBQnxq77Xx7huNRqtOymbhEX
-	 fBg+HlYSspovgXHDRJ1troOnLwrdXQNntfzs2oIDCJZ2HY1EFJt2Nw7YyF2vixOy6f810
-	 ccyLz+noglx61VeqbTIW1yLjtnO6BddsmG6Mql/Wzkk94MqxOzvpU7De8zpV46SggyD2E
-	 rclzZkEwPFuEv5zDL9JYkL6wbcXFFOmMo1q7r24y0SKpxCwa8+Ds6Lzg2zzv80nNUeDXV
-	 pyAYhibJNKdcuALsGF9QL4N5+QVl4O6AL3p+ma6BMr797AGCLfKR/j1Ut93hIhw51lA==
+	t=1797239284;
+	b=p+dYn6n5Cjcx9khSOOOGQxHt3ZZ8WcN2p5OznW7YV4nYFhC6uK20qLtAFo/6eZcTorec
+	 SfZj9bwapHyzps7yvDYBcTiGeIyYwA7Fwe4rWx5DGz0PmfW2x0lNVrdbozMdqOgrZrbyk
+	 kApXJ082DlcYmYCx0nwR56E8PnpzIRubf5zFOpZeS+8AMvpabUrCldqhS8nyPTfpimzLk
+	 6UwtiRBn93Ok/dHt6siepnqgvS7fHDF1U8Xtnmqg/6kToYCN+bimJ1+E3HfNrgUdx3CN5
+	 i0K4zz/K/A4bxmzEdJKzg/jwRf8gLcVOsRmNfjKNOp8gFctolGvLf/FPMPiFhHNVbRg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797239286;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797239284;
 	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
 	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=zOZlr996oqY3vJ9QXu89tjYnKlIJ2KI0LNXHibaZ0eU=;
-	b=FoKUolwzkoIKT3bblFVCPEudlaOG7bzcROUtHJ8THSnYa8nV6esWLLhpXUU81SFQFGzq
-	 f7TifeQOC1ZWLq3IXTDeJgF0iasXgtrsBiWZIq6KMkIQHkIAabPqNEnlUIfV8Uv6/hBUG
-	 HSGtrkiTSOa9XAaGwZoBd922jTxjnLP1hcoZKSGjqAiu4BNI4mmud3m1+RgAFUZGXx17t
-	 C9QNy2PdqW8XcsSihy+1BxWF01QpgNlrqn1HIgKJNKURzdUc3kciaPFvAVSyu1TYT2yO4
-	 KvC04/g++iDTS3OTr/QY97JzVEoNcp9t83ctjhGW7TDrBpXqZmyBzGZ2xufJl7szGLQ==
+	bh=vk5KuLYOIJuBBL6D5KbnP3A1aT0ti2rBvbQHCknmglw=;
+	b=2aYz1R6JRhkf/he7WAzacvtyciJoUcTXQMtnfFbcMjkHuWVtMfUWewhIzWGUAq0FNu5n
+	 M1SbafgmmlfX98WpAWOwlKBuC8qe+7jKy5iN0+c/DSAF3oircIp8v9S/en21F6s/i9zj1
+	 SLa/Dxj6fpfZoSPoqaaEzb1RcX5re63HKwOMI+UDVkY7aL11vJRljeulr/JjzxGsyqTAn
+	 venF29lF7bbEbPcsiJlBAEHiyOtIlR5wnASflPpIwSkHS9BCRHsiPuzI4zglttZ1euJdq
+	 F9DN6Ti2RoN9d/cFLvH1T51xCiTdRj39Ep4Jn+SCMKcTQQ4ddyYpvO9M6dKFX7Wzx+Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=OAKkMutd;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=M+duZa7m;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8CB5F6074AB2;
-	Mon, 14 Dec 2026 09:08:06 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 87A70607396D;
+	Mon, 14 Dec 2026 09:08:04 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=OAKkMutd
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id CB0C01F02822;
-	Mon, 14 Dec 2026 09:08:05 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=M+duZa7m
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id C87251F031C6;
+	Mon, 14 Dec 2026 09:08:03 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797239286;
-	bh=zOZlr996oqY3vJ9QXu89tjYnKlIJ2KI0LNXHibaZ0eU=;
+	s=k20260515; t=1797239284;
+	bh=vk5KuLYOIJuBBL6D5KbnP3A1aT0ti2rBvbQHCknmglw=;
 	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=OAKkMutd9P0FYyGq1FDBFY0ReK/1AWahQOm0tkeImXxP6XMzK+Ez6bBHhpPPTyggp
-	 DvjIyxpBh3a1OlAV/PkvHR6eR/4nlM+5mN1mGxJRJRbWjQqG3pj7IQxlzgH8bIOGs3
-	 nZVevWjzSZ+OivaTO+zppqYj9zusWnmeeBbjL0hJIAnW+3Oy9qMxmkYh1Ivz0C5J5O
-	 1LU6JbUo6rOX+H5qreLBav7a5vc50Mf91u74e4EMHbrbM/Ou/BY+H+ffMrSJ9QxgDG
-	 uYBLVKJur9McTHrFXh+L5NgU++sMhhI//Jh6hKt24BQyhD5vAgsG+AwfyLTRXD+vw/
-	 OY+tLGk2FzD7Q==
-Date: Mon, 14 Dec 2026 10:08:03 +0100
+	b=M+duZa7mg2432BVdxjf5VgWvyxqXWTPgQtqoRdXmdgrKhkSwaEA+3qhk2sFkn8dp+
+	 JhjUBeXYVovkPdQ/NfUA8U1tdunPpC4sD5n6vAUN8x+jdHwoJ7UKdfZRvKcbz1p9/a
+	 GCQpOJUpkCGH5ZQ+uKuavLkc4qv7Hbg35kGL6ZpwlxcnWG3r138oVtcYhWBNGMVuvh
+	 SQPX69GKgCCsy3aSq4kvRvbPZp6bT/v/HyUv+m5nrZQlc3DbYE47o+P+Yqlr5GDjTP
+	 uWjGRKUgI4Y4EJoRsBcH3IXkxF+qQTZcNJhmDELVXZX2neV2D+84GdlGMUURonL5f8
+	 +rgKWebVw88Rg==
+Date: Mon, 14 Dec 2026 10:08:01 +0100
 From: Krzysztof Kozlowski <krzk@kernel.org>
 To: Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>
-Cc: Eric Dumazet <edumazet@kernel.org>, netdev@vger.kernel.org, 
-	stable@vger.kernel.org, "David S . Miller" <davem@davemloft.net>, 
-	Andrew Lunn <andrew+netdev@lunn.ch>, Richard Cochran <richardcochran@gmail.com>, 
-	linux-kernel@vger.kernel.org, Paolo Abeni <pabeni@redhat.com>, 
-	Jakub Kicinski <kuba@kernel.org>
-Subject: Re: [PATCH net] ptp: pch: init register_lock before registering the
- clock
-Message-ID: <20261214-eager-snobbish-falcon-c6c1bf@quoll>
-References: <20261211145652.1648804-1-yuanfuxie@stu.pku.edu.cn>
+Cc: stable@vger.kernel.org, dmaengine@vger.kernel.org, 
+	Vinod Koul <vkoul@kernel.org>, linux-kernel@vger.kernel.org, Frank Li <Frank.Li@kernel.org>
+Subject: Re: [PATCH] dmaengine: pl08x: allocate phy_chans before request_irq
+Message-ID: <20261214-lovely-jovial-beagle-a21e09@quoll>
+References: <20261212034313.2877586-1-yuanfuxie@stu.pku.edu.cn>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -62,73 +58,79 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset=utf-8
 Content-Disposition: inline
-In-Reply-To: <20261211145652.1648804-1-yuanfuxie@stu.pku.edu.cn>
+In-Reply-To: <20261212034313.2877586-1-yuanfuxie@stu.pku.edu.cn>
 
 
-On Fri, 11 Dec 2026 22:56:49 +0800, Yuanfu Xie wrote:
-> pch_probe() publishes the PHC device with ptp_clock_register() at
-> drivers/ptp/ptp_pch.c:475 and initializes chip->register_lock only
-> afterwards, at :479.  chip comes from devm_kzalloc_obj() (:455), so the
-> lock is all zero when the device becomes visible to user space:
-> ptp_clock_register() returns only after posix_clock_register() ->
-> cdev_device_add() has added the character device, so user space can open
-> the new clock as soon as its device node appears, and nothing serializes
-> that against the PTP chardev.
+On Sat, 12 Dec 2026 11:43:12 +0800, Yuanfu Xie wrote:
+> pl08x_probe() requests the interrupt before it allocates the array the
+> handler dereferences.  It calls request_irq() at :2848:
 > 
-> A clock_gettime() on FD_TO_CLOCKID() of a descriptor opened on the new
-> device inside that window reaches ptp_pch_gettime(), which calls
-> spin_lock_irqsave() on the zeroed lock (:376).  With CONFIG_PROVE_LOCKING
-> lockdep cannot use the key and shuts itself down:
+>   ret = request_irq(adev->irq[0], pl08x_irq, 0, DRIVER_NAME, pl08x);
 > 
->  INFO: trying to register non-static key.
->  The code is fine but needs lockdep annotation, or maybe
->  you didn't initialize this object before use?
->  turning off the locking correctness validator.
->  CPU: 1 UID: 0 PID: 325 Comm: repro Tainted: G           O        7.3.0 #1 PREEMPT(lazy)
->  Call Trace:
->   <TASK>
->   dump_stack_lvl+0x68/0xa0
->   register_lock_class+0x6ae/0x7a0
->   __lock_acquire+0xa1/0x1c40
->   lock_acquire+0x187/0x2f0
->   _raw_spin_lock_irqsave+0x40/0x60
->   ptp_pch_gettime+0x3f/0xa0 [ptp_pch]
->   pc_clock_gettime+0x99/0xf0
->   __x64_sys_clock_gettime+0xda/0x160
->   do_syscall_64+0x116/0x5f0
->   </TASK>
+> and allocates the array eight lines later, at :2856:
 > 
-> On a kernel built without CONFIG_PROVE_LOCKING and CONFIG_DEBUG_SPINLOCK
-> the same call completes without a report: the zeroed raw lock reads as
-> unlocked, so while the window is open the lock excludes nothing.
+>   pl08x->phy_chans = kzalloc_objs(*pl08x->phy_chans, vd->channels);
 > 
-> Move spin_lock_init() before ptp_clock_register() so the lock exists
-> before the device is published.  ptp_clock_register() does not touch the
-> lock, and the new position depends only on chip, allocated earlier; the
-> error path is unchanged.
+> pl08x comes from kzalloc_obj() (:2710), so phy_chans is NULL when
+> request_irq() returns.  The controller is already enabled by
+> pl08x_ensure_on() (:2837) and probe only clears the global status
+> registers (:2842-2845); it does not stop the channels.  A channel still
+> running at this point, for instance one left active by firmware, raises
+> TC or ERR, and the handler runs with the array unset.
 > 
-> Found by a static analysis of probe() ordering in PTP drivers.
+> With a non-zero status pl08x_irq() does not return early (:2300-2301):
+> it loops over the channels (:2303), forms &pl08x->phy_chans[i] (:2306)
+> and reads phychan->serving (:2307) through the NULL pointer.  The fault
+> happens in interrupt context, so the kernel panics with "Fatal exception
+> in interrupt".  From a KASAN v7.3 kernel with an unmodified driver:
 > 
-> Fixes: 863d08ece9bf ("supports eg20t ptp clock")
+>   BUG: KASAN: null-ptr-deref in pl08x_irq+0x2e2/0x4a0 [pl08x_mod]
+>   Read of size 8 at addr 0000000000000080 by task insmod/78
+>   Call Trace:
+>     <IRQ>
+>     pl08x_irq+0x2e2/0x4a0 [pl08x_mod]
+>     __handle_irq_event_percpu+0x115/0x430
+>     handle_irq_event+0x59/0xc0
+>     handle_simple_irq+0xdf/0x100
+>     irq_work_single+0x94/0x110
+>     irq_work_run_list+0x46/0x60
+>     irq_work_run+0x18/0x30
+>     __sysvec_irq_work+0x51/0x210
+>     </IRQ>
+>   BUG: kernel NULL pointer dereference, address: 0000000000000080
+>   Oops: Oops: 0000 [#1] SMP KASAN NOPTI
+>   Kernel panic - not syncing: Fatal exception in interrupt
+> 
+> 0x80 is the offset of serving in struct pl08x_phy_chan.
+> 
+> Allocate phy_chans and initialise the per-channel fields before
+> request_irq(), so the handler always finds them.  Reorder the failure
+> exits to match: a failed request_irq() now reaches out_no_irq, which
+> frees phy_chans, and a failed phy_chans allocation reaches
+> out_no_phychans, which no longer calls free_irq() for an IRQ that was
+> never requested.
+> 
+> Fixes: e8689e63d4d2 ("dmaengine: driver for the ARM PL080/PL081 PrimeCells v5")
 > Cc: stable@vger.kernel.org
 > Signed-off-by: Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>
 > ---
->  drivers/ptp/ptp_pch.c | 4 ++--
->  1 file changed, 2 insertions(+), 2 deletions(-)
+>  drivers/dma/amba-pl08x.c | 20 ++++++++++----------
+>  1 file changed, 10 insertions(+), 10 deletions(-)
 > 
-> Tested in a QEMU guest on a v7.3 kernel with KASAN and lockdep, using
-> the unmodified ptp_pch module built out of tree and bound to an emulated
-> vmxnet3 PCI device with driver_override (the guest has no EG20T).  A
-> kprobe module held ptp_clock_register() for 3 s, and on the second CPU a
-> program opened the new ptp device as soon as it appeared and called
-> clock_gettime(FD_TO_CLOCKID(fd)): the report above appeared in 3/3 runs
-> with the unmodified module.  With this patch applied the same test
-> reached the same window and made the same call, and gave no lockdep
-> report in 1/1 run.  No ptp selftest was run, since the guest has no
-> hardware clock of this type; the gettime path itself was exercised by
-> the trigger above.  Both module builds are warning-free at W=1 and with
-> default options, and checkpatch --strict is clean.  The order is the
-> same on master 07aa4b02beee, where the patch applies.
+> Tested in a QEMU guest on v7.3 (c03c1a14507d) with KASAN and lockdep.
+> CONFIG_AMBA_PL08X is a bool and that kernel has no CONFIG_ARM_AMBA, so
+> drivers/dma/amba-pl08x.c and drivers/amba/bus.c were built unchanged out
+> of tree as modules (only module metadata and initcall wrappers were added
+> around them), and a stub module registered an AMBA device with periphid
+> 0x00041080 plus a synthetic IRQ.  A timer's irq_work raised TC status
+> while a kretprobe held pl08x_probe() for 3 s after request_irq() had
+> returned, as a channel still running from firmware would.  The report
+> above appeared in 4/4 runs.  With this patch applied the same test ran
+> 1/1 without a report: the probe completed and the handler logged
+> "TC interrupt on unused channel" instead of dereferencing the array.
+> checkpatch --strict is clean, and the patch applies to master
+> b3b75d4f18c4, where the order is unchanged (request_irq() at :2848,
+> phy_chans at :2856).
 > 
 > A reproducer is available privately on request.
 > 
