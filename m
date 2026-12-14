@@ -1,101 +1,60 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.43.32
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797267667;
-	b=rSQ37r4nPGnPCmi8yVXfO2QDN/3tkLG+V54cppg0hbIJS8gtBbbR+IhJGl9dOhkVCYAr
-	 KkP1+hrog3nUZO4k/UsXc8RYdOSJHO8nS52Mny+OUycpoFPzFbTWiuCQ/N9LG4dgYVb5X
-	 vVwphyfz3A7zTDj1AKgGXP+bT5zow9ITmYPFdBmAc3e/g+DHahuSofTtSuKTN0S+TFVvH
-	 p3YWkem8U0YmVrCvsx2DJRCa/Hh6qBvfm5cye5PHDHTVqoQlTiAe2LdWKQbd79woZSN9Q
-	 2SH/fDWEjio+qZFIzQiNrwOwgfnpAgvzbQLZxgMswXDffCgyu2WyfzmbtBwOI42Bg4A==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797267667;
-	h=DMARC-Filter:DKIM-Signature:Received:Received:Message-ID:Date:
-	 User-Agent:Subject:To:Cc:References:Content-Language:From:In-Reply-To:
-	 Content-Type:Content-Transfer-Encoding:X-ClientProxiedBy:MIME-Version:
-	 X-MS-PublicTrafficType:X-MS-TrafficTypeDiagnostic:
-	 X-MS-Office365-Filtering-Correlation-Id:X-MS-Exchange-SenderADCheck:
-	 X-MS-Exchange-AntiSpam-Relay:X-Microsoft-Antispam:
-	 X-Microsoft-Antispam-Message-Info:X-Forefront-Antispam-Report:
-	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
-	 X-MS-Exchange-AntiSpam-MessageData-0:X-OriginatorOrg:
-	 X-MS-Exchange-CrossTenant-Network-Message-Id:
-	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
-	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
-	 X-MS-Exchange-CrossTenant-FromEntityHeader:
-	 X-MS-Exchange-CrossTenant-Id:X-MS-Exchange-CrossTenant-MailboxType:
-	 X-MS-Exchange-CrossTenant-UserPrincipalName:
-	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
-	bh=boZyvP++xaqJhVr9/Y6HzMjCxvm8kfgwEon7SpvD1As=;
-	b=qHbrznWgaI75QEsrlZtsuFSekTwjb4TCLkDa8YS8ABUGX1OKm86qbpArWaWShBbeNNvj
-	 FX1rsw+My6tYNYTeOnstJEL291izxj7Psk/1O1p1wDaY+4pGPTW/eACPKFm6UgnBZ49Op
-	 jhuBM7BHPrzkH8x0eN94o95AEejvMZT0QPVKrXmgWgvjVJoh5cZaMeAO7xui4UeAKKktE
-	 n3znH/s5FaiFrPDB6oCpBgltt5ZLdaOLus2ilL3qVXW9KJyBt14T2aP/wvV5IdqU8NpYe
-	 emyFdUizbRWMaJlDTHOtIEYcFbqLOQ3XBTwEjKwF8hlpcqEfT76WsXyA6DFSSu2hSQQ==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=amd.com;
-	spf=fail smtp.mailfrom=amd.com;
-	dkim=pass header.d=amd.com header.i=@amd.com header.a=rsa-sha256 header.s=selector1 header.b=QFQGh7SD;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.43.32
-Received: from SJ2PR03CU001.outbound.protection.outlook.com (mail-westusazon11012032.outbound.protection.outlook.com [52.101.43.32])
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1797267689;
+	b=jQPIzyyWNXU0ANkFva20ZTHyFEnoOViZUGcymkK9dAw1ie6lIGLn3ukRThrALbSRFHbq
+	 61YVTSm71zxrgrmveIpttqSwzURT6P+wShmHdyanaqadEpWhxxwd/rT5MYwDPSaUwqrRb
+	 9iz8JwSMQnE0eJ62SlDh9AytXAgZkDewX1rkecxTNckXVzv0JkoicSu0vCUSUZfJn/MXH
+	 JzAKYUAvYB06IDZmgW849kBTKQvUFaI1Mg81YZzGDHW4jMH6oMCmSJEF9+Xlb0UbcAN/3
+	 67+c90UIxou632ke1mm511NnOyn0ur7qdC3bB4PVW02PShGHVAHMjaPDNW32AjCuscA==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797267689;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 MIME-Version:Content-Type:Content-Disposition;
+	bh=x+lnWenNy856LXqy2PCj7JqlmPYhQaS+1muNDhx0V7c=;
+	b=QDPUB7QrEjq4xJ6mMWGEUYk0MkdcQbF2zX7/e+00hO/6SzTygKWLMIkGUJjAOpzc8EBY
+	 Z+1pEvnPzFy/3b1wOSKV+7XSKSkwHL1TppuTKBmAzR5LfXarKt1xLmfUEAQciB1sW5i/C
+	 j/v8vtcQeUa6zvU/uY+xJt4PwuM79vS1lqEc1dZQhgRiQoHeVS/TH3ucO7idVUGELK9WF
+	 UMgZkhRxHlJ4gqraGRrEK3xOUAYMnMzcGtDgahNiTE3P7I4dsnAJTlHQ2VtOvYkHoEoiT
+	 zL0QEj1zJ3yOdpOk9Aj5hLmqndKCoHPf4BGTjDsWvFD+UZnFDL7XICWUTIdXCWFxgUw==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=lnNnXXEf;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3DA7D606A31D;
-	Mon, 14 Dec 2026 17:01:06 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3DA7D606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=amd.com
-Authentication-Results: smtp.subspace.kernel.org; spf=fail smtp.mailfrom=amd.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 62A73606A31D;
+	Mon, 14 Dec 2026 17:01:29 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=amd.com header.i=@amd.com header.a=rsa-sha256 header.s=selector1 header.b=QFQGh7SD
-ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=j9FAczKxdaSICDA/AuUlDQga9Hhqax5Awn/2mWC9VkhQGuKonxqWd/KPR7hkHAyeUMIvcRi7DpUybnvk25m2qCDycmH3ioyB2jFhAr7Q9QzTay7H/ML4/0VyEaGPL4jNJ2r4g+KKYjENE55a7zhr8q7lcKrN2BDhUWGbIEFV0PvFntzE9WbHh827ZfHg3ZYaAg87wD/ZNDIQF209nAkzEZaBGAj0ALfiWrIBqJYWOfdDYSYIH9GaDm1BCzGXpXuBVCJdxtkWrq53qfYT7XGn2AxGQxwOj/IK58M3QVWbdjygEl9g01KPPgkWEiCxqlQaDRyh022Nm6VxW6seLeO5KA==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
- s=arcselector10001;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=boZyvP++xaqJhVr9/Y6HzMjCxvm8kfgwEon7SpvD1As=;
- b=e13zYWxqar9s+tf1kL9mL8nJKULE2H//4ElZlL8MgAXJyKkJL7xAmos+/WNtulKokrXeiaK6+k4ZsIAYzcEH1pGh8YEvsC9VR575xpjoMkDW/0FTj5NMNsyP7GZ7Gjhn6BFpi/0AmH3YkUVbWNpav0WvMAojRbTQylDOcAw7yLHla824Y8Xhypi170ZH6QVFQp48P9E+PostVGQchcnPrFzGs/X08eEtie3nSDCDboXS3mmQI+bCGDjeEVCmoyR+Q3gg2l2c8v3UV8qVM4PQoKmhisPX7chAz497+NXEDk3Bu2OOSSxWfXsQm5M9dp2/s7Uy2oKqTi+WwOCPMsJKTA==
-ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
- smtp.mailfrom=amd.com; dmarc=pass action=none header.from=amd.com; dkim=pass
- header.d=amd.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=amd.com; s=selector1;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=boZyvP++xaqJhVr9/Y6HzMjCxvm8kfgwEon7SpvD1As=;
- b=QFQGh7SDS7alKegN8qwwIJbFA4MAdWG9hmbXndLRR9eZYWuyCOA+826wwQhJqz3JVmFM4x8kXQN4Za8yDI+LKr8CZA6HNC94LKOlUDfcWwVHMBqMSyaphBuciGDfjzeP1sLFZJv3ZGmfAsF2IMsd1owdKkkXVgnTBy2KWm4hh3w=
-Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
- header.d=none;dmarc=none action=none header.from=amd.com;
-Received: from CHAPR12MB999249.namprd12.prod.outlook.com
- (2603:10b6:610:300::24) by LY0PR12MB335920.namprd12.prod.outlook.com
- (2603:10b6:404:22e::8) with Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.688.15; Mon, 14 Dec
- 2026 17:01:04 +0000
-Received: from CHAPR12MB999249.namprd12.prod.outlook.com
- ([fe80::1cfd:535b:cec6:5077]) by CHAPR12MB999249.namprd12.prod.outlook.com
- ([fe80::1cfd:535b:cec6:5077%3]) with mapi id 15.21.0709.005; Mon, 14 Dec 2026
- 17:01:04 +0000
-Message-ID: <cfc55ee0-f8a8-4f42-9a57-598607608289@amd.com>
-Date: Mon, 14 Dec 2026 11:01:01 -0600
-User-Agent: Mozilla Thunderbird
-Subject: Re: [RFC PATCH 04/10] drivers/migrate_offload: add DMA batch copy
- driver (dcbm)
-To: Ravi Jonnalagadda <ravis.opensrc@gmail.com>,
- Daniel Byrne <daniel1.byrne@intel.com>
-Cc: Karim Manaouil <kmanaouil.dev@gmail.com>, Shivank Garg
- <shivankg@amd.com>, Vinicius Costa Gomes <vinicius.gomes@intel.com>,
- Dave Jiang <dave.jiang@intel.com>, Vinod Koul <vkoul@kernel.org>,
- dmaengine@vger.kernel.org, linux-mm@kvack.org, linux-kernel@vger.kernel.org,
- Wei Huang <wei.huang2@amd.com>, PradeepVineshReddy.Kodamati@amd.com
-References: <20261201141259.2124188-1-daniel1.byrne@intel.com>
- <20261201141259.2124188-5-daniel1.byrne@intel.com>
- <o3xmy4vlnvij5zd7u3vbhnep5eiot3hwvsg5rgk4qxo376oiyc@ri4emqe6o2if>
- <20261209213855.246931-1-daniel1.byrne@intel.com>
- <20261212181903.34551-1-ravis.opensrc@gmail.com>
-Content-Language: en-US
-From: "Lynch, Nathan" <nathan.lynch@amd.com>
-In-Reply-To: <20261212181903.34551-1-ravis.opensrc@gmail.com>
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 7bit
-X-ClientProxiedBy: CY8PR02CA0014.namprd02.prod.outlook.com
- (2603:10b6:930:4d::28) To CHAPR12MB999249.namprd12.prod.outlook.com
- (2603:10b6:610:300::24)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=lnNnXXEf
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id DF81E1F01564;
+	Mon, 14 Dec 2026 17:01:26 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797267689;
+	bh=x+lnWenNy856LXqy2PCj7JqlmPYhQaS+1muNDhx0V7c=;
+	h=Date:From:To:Cc:Subject;
+	b=lnNnXXEfi7wJEbvParY6D4u1m+Exp11WyT/ITS/EqAlp5MDeLid0Jv/U+1DFowru7
+	 wpvTK7EFpoK1tLbg2/sUfBotmTz8SLZ27+RGyPmPTg3/jk9VGF3dde4LpMIlOELnjP
+	 tlvRxhMkpAQ+ZAqeWsA31TUNkekVjllhog6bAg5WcdV7pzViREA10ldvP1z/CB5Jhl
+	 uswelcNsN+NYjHiyd74iqfIN1ZjIYgsrtJfnUW/ONe+DX1OimeSaiOhWGEZ2Z0oQ/n
+	 +N14hojoUQrAfFvypfhbP1/idc3KvPuRpALCXQP46W27Vn6WvCq4/P07IEnVF2ns9K
+	 /9WZNX3TNXA9w==
+Date: Mon, 14 Dec 2026 17:01:24 +0000
+From: Mark Brown <broonie@kernel.org>
+To: Mike Rapoport <rppt@kernel.org>,
+	Andrew Morton <akpm@linux-foundation.org>,
+	Pasha Tatashin <pasha.tatashin@soleen.com>,
+	Pratyush Yadav <pratyush@kernel.org>
+Cc: Chen Pei <cp0613@linux.alibaba.com>,
+	Dmitry Kasatkin <dmitry.kasatkin@gmail.com>,
+	Linux Kernel Mailing List <linux-kernel@vger.kernel.org>,
+	Linux Next Mailing List <linux-next@vger.kernel.org>,
+	Mimi Zohar <zohar@linux.ibm.com>,
+	Mimi Zohar <zohar@linux.vnet.ibm.com>,
+	Roberto Sassu <roberto.sassu@huawei.com>
+Subject: linux-next: manual merge of the liveupdate tree with the integrity
+ tree
+Message-ID: <ayAg5CjfVGTRC7lg@sirena.org.uk>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -105,85 +64,240 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-X-MS-PublicTrafficType: Email
-X-MS-TrafficTypeDiagnostic: CHAPR12MB999249:EE_|LY0PR12MB335920:EE_
-X-MS-Office365-Filtering-Correlation-Id: baa0b214-a191-4486-2a48-08df5a03d6a9
-X-MS-Exchange-SenderADCheck: 1
-X-MS-Exchange-AntiSpam-Relay: 0
-X-Microsoft-Antispam:
-	BCL:0;ARA:13230040|23010399003|366016|1800799024|376014|4143699003|11063799006|261021133027099003|261022113327099003|261021123027099003|261021130227099003|261021121427099003|261022115727099003|261021135927099003|261022105027099003|261026135527099003|261026130827099003|261022075727099003|261026140227099003|261026121527099003|22082099003|18002099003|56012099006|261028144727099003|261102123227099003|10067099003;
-X-Microsoft-Antispam-Message-Info:
-	DCgzmd7JDWexcd3jqL+P4+ccglE8Tv4z/niVSURgHGJZPHzDCqpgmQ1twrbwF829CVkQIBo8VCL3QKWyA4TfkA6+lf6IxR8vpQzayU2WnHZiy85BRg6rLO+cXk/a7dfeUdc1ZdWlxgtsjJKhR7FhlWbXDGjTOSCC0VgsAsS8ZDFV0EcvwNWEp61GSUL9pKOvkQMtYsnGLWuP09ipHq66Gs3CUqfHfgLfZSOxPkgPtsE+pAMxvWvbY/vll5TqwxcVSxVqUDG291o+KFK8GLfDZ8xzrcSlJ8SL6vRucZPSlYdyiv1c+70t9boRKCCRzuImER2ht1ymJBJqfn2fTJrntf9Q6QIotdNN1F1+JM4+eWUtYGCdCnCte+ah+8+viFpfn6wetPx8rFafm8ROyvXXp+ayaL7Yqq5d1yqooyQvNgLtzZLcWEbT011ZDV5+eJ7hCgVuVuFfZxZjLd35Mzcp8WsH9MjC+LGrEL4UghwBfOtcFuT3PMfvGnhFFlaSnlrQsBmdFeiGPGR7uY2VjEFOo6C8D7rSSQ4iOcIlbUhct4vfF4fzTd2NG5M9aA7a2+SSzvPk+rgdzPis0n+SyidExsZM0U9yvu+sHKNWB8T9Wb1I1RMi+OnzD372giPHF81sNi92e8571yY3K6XoHzTSPoVp5kf5PT9WX2U3t3TRZ4o=
-X-Forefront-Antispam-Report:
-	CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:CHAPR12MB999249.namprd12.prod.outlook.com;PTR:;CAT:NONE;SFS:(13230040)(23010399003)(366016)(1800799024)(376014)(4143699003)(11063799006)(261021133027099003)(261022113327099003)(261021123027099003)(261021130227099003)(261021121427099003)(261022115727099003)(261021135927099003)(261022105027099003)(261026135527099003)(261026130827099003)(261022075727099003)(261026140227099003)(261026121527099003)(22082099003)(18002099003)(56012099006)(261028144727099003)(261102123227099003)(10067099003);DIR:OUT;SFP:1101;
-X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
-X-MS-Exchange-AntiSpam-MessageData-0:
-	=?utf-8?B?UWR5cHI3UEFoOWppSmNzZTFsSDJSd0x2cmlnZlRVbytoNUd0NjQ4dUpES0RB?=
- =?utf-8?B?aDU5VVg1eWZVK0h5bVd3SkZEeEMwcDNTNmdOMVhic09URUVHMFlrbUdzV3lX?=
- =?utf-8?B?OUVkQUNoVFNGa0RYZ05jSWF0SlFBMkFZaEVqc2RidnFtdkRaM1lrMG5oTS9i?=
- =?utf-8?B?SGhTeENzcG5RS2ZZc0F1YWRJVTJHcm56SDAra3dBcVlZTmlkM1JBUEZ4UXpF?=
- =?utf-8?B?M3VvZzl2MlIrUHN4WGkvUXVPWG1XNWVobm0vU0lXTE5QcDZUalZ0Mnd1ajd6?=
- =?utf-8?B?b0FqNE9xWDFwOEE4cGVYN1JNN3hFTmdzS1NmWXptcHhLTjBYbnBjdWZPS1Fs?=
- =?utf-8?B?ZmkrMXZzdHgzaFFNYjlkSmhLUEtCakVwZVNMZFhOWWR6TmJlNHBVUlR1NDZK?=
- =?utf-8?B?bzB4MUpWdXArOGJubSt1N3I2Z2NHZTZkVXFjeGhGN1F3QVVJQjVJYkxaVk94?=
- =?utf-8?B?NFplTUR4MTV2SHU5ZGlUVVlHWkFoY2pmaDM0SVZSeHZuMUIyQlpLblBUWkoy?=
- =?utf-8?B?YlJMQlQzZW9DMHAvdW5LU0JndXlzTG0yY2VvWFUrVEVtb0d4S1NmRW1RTkph?=
- =?utf-8?B?TjhCSGhKNTNoS2FPczVBKzBwdVZ5Ry9jRWFTVXpqR1pJbnRFTzBpaVB5RER4?=
- =?utf-8?B?QkpGeUdjMGR4dEE5ekhQUWxVVlFlbC9XeGdIYnRiV0NBVnJLL1FrbFduWWR0?=
- =?utf-8?B?bW0xTjRMVVYwOS9nVEVLWGxVYUtIUUh0eGsvRWdlUmRXekw1YUZzY08xMFpj?=
- =?utf-8?B?dStqbUZCTzlrQWUrQlJFUmM4Ykx1ZGRkczh1UU9hVGI1UGFrcUR0UEpoTCtw?=
- =?utf-8?B?VnpCT1ZQZDl4N2xNUUlEU2thV3NxYzdJNGw3UjBmeWdLdzBLdmVQSCtEelJJ?=
- =?utf-8?B?c1g3MEVhNDlKKzRTekk3MlkzTnNRVk9pb0F1MTZEY1ljM0dDVkpFRERncmE5?=
- =?utf-8?B?eFNUYmo4c0pBWEUxMzEzUUhwb1RGMHFaNlU5aW1XSUNMS3djTHdHWElscHVO?=
- =?utf-8?B?ajBXdm1WZ2RWYlJnUUFEem5wTkFWUXBtLzhKRFpwQ2tPQ09oUWxFYWdpVkhH?=
- =?utf-8?B?NVpvdWgyeXNsWThibWM2QlVuUCsrL3M5YWFMRGZCemxkdldHdUE4K21ld2Y0?=
- =?utf-8?B?WDJjN3lFL2RPMFpUYnJ5V3M3RmlaTkNPUXhKblRoQmp4YWZ2Q0RiYzd5cm5V?=
- =?utf-8?B?SkE0Rm1ueWsvbmdDcHMxOGppd3RrK3c4R0NxSm0rT1BuZjliSmZnT0hnRzFO?=
- =?utf-8?B?MFVuTjJjYzVMa1ZCZUdTNitWR0k4WWlKb3R1eEFJMk5TUCsyc1lUalZLNzZn?=
- =?utf-8?B?VENaL3FRdG8wNXZDdDZYbFpuZG9zVXBMSTREVFhOMHczYnpKSUl1VUtIYjIw?=
- =?utf-8?B?NThYdlNaL1FVMTdLbnZud3RaVWI2VUoremcraHNBOHVFN3NjWVdqT0tVREdI?=
- =?utf-8?B?TEp1MFplWld6VFJFVUVmRUhiZXJMTmw3WTZVY2tjczZxRGhGTlo1UG5jaEY2?=
- =?utf-8?B?REV0b1NjcGJLZzcySklIS09PQlBTNG1yY0dqVUNseHFVZHk3Tm1GRTg2Rmtq?=
- =?utf-8?B?MXUzTWRndUdNUFA5bjl5QUtxckd3V0ZoLzNab2hQV0V0Q1BMOWlxc2Z4YkpV?=
- =?utf-8?B?S3R4dWRORkxMZkZGOCtwdEFKQnFhQ2tPTXRXMVZFSGVYSzhTdnhMaHZqeURk?=
- =?utf-8?B?TGpWdGlGODNXTWhJSWNuWkZ1UnlMUkNTU0FNZ1FkT20reWdMVHNRU2FZWWo0?=
- =?utf-8?B?b2FQVHA1Q0J1OFowZGFVaUI2VGQ4dTJ2MUlCbFQ4QWR6WjNwNFpmNGhTUHRC?=
- =?utf-8?B?Y0FDeHpDM2NtRnM0WmJaOTd4ZjVIZ09nblZrUmhzc2NkclVabW1ZOVFxR2Zv?=
- =?utf-8?B?K0dRZnViYkQxN1g1NWIvYjAzQi93VDlOL0JxQkRuN0t3K1dudWZiTEJIYXR5?=
- =?utf-8?B?MFEvUGIrUXlGV09LbXN5TDg3U3NWV1JrV243WFVoZ0hBK1ZTanpWVlZ1a05I?=
- =?utf-8?B?b2ZodnFYR3lZbGErY05RZ01DcHg1d0doa29zSDdOYm5CUldmelMyVE0rSE1r?=
- =?utf-8?B?RHpDa2prZzdVa25Xd2FSS3lCR1dvNEI2QlMyVUlOMGtRRjZaSEN0TzBJQkVk?=
- =?utf-8?B?eUEyNE42cHZGN0k1K1M4UE5WN2o3NHNlNnpBUEZ6UnhIZmJlTjhqZzh2MVY3?=
- =?utf-8?B?VjdkbjBpeVR5STF6MmUzRWhWQ1NsaDlOc2VEbVg5bUJEb21ESi8xaURUMnVP?=
- =?utf-8?B?dzRueU9GSTMwT2xIaThSeDlVOHJqM1VkU2V4djl4QXo1b083M3VYTmlTOFVC?=
- =?utf-8?Q?gwoJiQdI6g8gcbfIQ9?=
-X-OriginatorOrg: amd.com
-X-MS-Exchange-CrossTenant-Network-Message-Id: baa0b214-a191-4486-2a48-08df5a03d6a9
-X-MS-Exchange-CrossTenant-AuthSource: CHAPR12MB999249.namprd12.prod.outlook.com
-X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 14 Dec 2026 17:01:04.4101
- (UTC)
-X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
-X-MS-Exchange-CrossTenant-Id: 3dd8961f-e488-4e60-8e11-a82d994e183d
-X-MS-Exchange-CrossTenant-MailboxType: HOSTED
-X-MS-Exchange-CrossTenant-UserPrincipalName: yu2xufPfQfhMvrzhtermMRxV6LrAT6fgjFnSck8X0RPpyq57HwgOOndQkv2T0D081xejPQbz+gC87Xq6Ejojqw==
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: LY0PR12MB335920
+Content-Type: multipart/signed; micalg=pgp-sha512;
+	protocol="application/pgp-signature"; boundary="t1lL+K+uDu9uCJ7a"
+Content-Disposition: inline
 
-On 12/12/2026 12:19 PM, Ravi Jonnalagadda wrote:
-> SDXI's DMA_MEMCPY_SG is not in Nathan's v4 [1] yet; the submit
-> share above suggests it could move the 4 KiB numbers in the same
-> direction, though an SG implementation may still do substantial
-> per-segment prep. Not measured.
 
-FWIW I am somewhat disinclined to implement memcpy_sg or memset_sg for SDXI.
+--t1lL+K+uDu9uCJ7a
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+Content-Transfer-Encoding: quoted-printable
 
-I can see the potential for benefit just at the level of software
-transaction overhead, but at the SDXI level I would not expect memcpy_sg
-to result in much difference at the descriptor level compared to
-independent memcpy transactions.
+Hi all,
 
-I would at least want to establish how to handle large transactions
-without starving other clients, how/whether to communicate transaction
-size limits to clients, and expected behavior for partially successful
-transactions.
+Today's linux-next merge of the liveupdate tree got conflicts in:
 
+  arch/arm64/Kconfig
+  arch/loongarch/Kconfig
+  arch/riscv/Kconfig
+  kernel/Kconfig.kexec
+
+between commit:
+
+  4e15e8ed59e07 ("kexec: Select ima_get/free_kexec_buffer() with CONFIG_HAV=
+E_IMA_KEXEC(_OF)")
+
+=66rom the integrity tree and commits:
+
+  3ee61b107303f ("riscv: Add support for KHO")
+  458b1223ebda8 ("arch, kexec: declare kexec and crash capabilities in Kcon=
+fig.kexec")
+
+=66rom the liveupdate tree.
+
+I fixed it up (see below) and can carry the fix as necessary. This
+is now fixed as far as linux-next is concerned, but any non trivial
+conflicts should be mentioned to your upstream maintainer when your tree
+is submitted for merging.  You may also want to consider cooperating
+with the maintainer of the conflicting tree to minimise any particularly
+complex conflicts.
+
+diff --combined arch/arm64/Kconfig
+index 03a027f7642ec,c47a2e8d781b3..0000000000000
+--- a/arch/arm64/Kconfig
++++ b/arch/arm64/Kconfig
+@@@ -97,7 -97,6 +97,7 @@@ config ARM6
+  	select ARCH_SUPPORTS_SCHED_CLUSTER
+  	select ARCH_SUPPORTS_SCHED_MC
+  	select ARCH_WANT_BATCHED_UNMAP_TLB_FLUSH
+ +	select ARCH_WANT_BPF_JIT_ALWAYS_ON
+  	select ARCH_WANT_COMPAT_IPC_PARSE_VERSION if COMPAT
+  	select ARCH_WANT_DEFAULT_BPF_JIT
+  	select ARCH_WANT_DEFAULT_TOPDOWN_MMAP_LAYOUT
+@@@ -206,6 -205,7 +206,6 @@@
+  		if DYNAMIC_FTRACE_WITH_ARGS
+  	select HAVE_SAMPLE_FTRACE_DIRECT
+  	select HAVE_SAMPLE_FTRACE_DIRECT_MULTI
+ -	select HAVE_SHARED_GPIOS
+  	select HAVE_BUILDTIME_MCOUNT_SORT
+  	select HAVE_EFFICIENT_UNALIGNED_ACCESS
+  	select HAVE_EXIT_THREAD
+@@@ -305,11 -305,11 +305,11 @@@ config ARCH_MMAP_RND_BITS_MI
+  	default 18
+ =20
+  # max bits determined by the following formula:
+ -#  VA_BITS - PTDESC_TABLE_SHIFT
+ +#  VA_BITS - PAGE_SHIFT - PTDESC_ORDER
+  config ARCH_MMAP_RND_BITS_MAX
+  	default 19 if ARM64_VA_BITS=3D36
+  	default 24 if ARM64_VA_BITS=3D39
+ -	default 27 if ARM64_VA_BITS=3D42
+ +	default 23 if ARM64_VA_BITS=3D42
+  	default 30 if ARM64_VA_BITS=3D47
+  	default 29 if (ARM64_VA_BITS=3D48 || ARM64_VA_BITS=3D52) && ARM64_64K_PA=
+GES
+  	default 31 if (ARM64_VA_BITS=3D48 || ARM64_VA_BITS=3D52) && ARM64_16K_PA=
+GES
+@@@ -1781,7 -1781,7 +1781,7 @@@ config PARAVIRT_TIME_ACCOUNTIN
+  config ARCH_SELECTS_KEXEC_FILE
+  	def_bool y
+  	depends on KEXEC_FILE
+ -	select HAVE_IMA_KEXEC if IMA
+ +	select HAVE_IMA_KEXEC_OF if IMA
+ =20
+  config TRANS_TABLE
+  	def_bool y
+@@@ -2222,23 -2222,18 +2222,23 @@@ config ARM64_BT
+  	  BTI, such binaries can still run, but you get no additional
+  	  enforcement of branch destinations.
+ =20
+ +config LD_HAS_BTI_STUBS
+ +	# A linker may need to insert a veneer when a call to a function with
+ +	# static linkage in the same compilation unit but in a different
+ +	# section is out of range for a direct branch instruction. Such a
+ +	# veneer performs an indirect call, and thus requires a landing pad
+ +	# under BTI, which the static function may lack. Only recent linkers
+ +	# are guaranteed to emit those landing pads correctly in all cases.
+ +	def_bool (LD_IS_BFD && LD_VERSION >=3D 24200) || \
+ +		 (LD_IS_LLD && LLD_VERSION >=3D 200000)
+ +
+  config ARM64_BTI_KERNEL
+  	bool "Use Branch Target Identification for kernel"
+  	default y
+  	depends on ARM64_BTI
+  	depends on ARM64_PTR_AUTH_KERNEL
+  	depends on CC_HAS_BRANCH_PROT_PAC_RET_BTI
+ -	# https://gcc.gnu.org/bugzilla/show_bug.cgi?id=3D94697
+ -	depends on !CC_IS_GCC || GCC_VERSION >=3D 100100
+ -	# https://gcc.gnu.org/bugzilla/show_bug.cgi?id=3D106671
+ -	depends on !CC_IS_GCC
+ -	# https://github.com/llvm/llvm-project/issues/215547
+ -	depends on !CC_IS_CLANG || CLANG_VERSION < 210000
+ +	depends on !LIVEPATCH && LD_HAS_BTI_STUBS
+  	depends on (!FUNCTION_GRAPH_TRACER || DYNAMIC_FTRACE_WITH_ARGS)
+  	help
+  	  Build the kernel with Branch Target Identification annotations
+diff --combined arch/loongarch/Kconfig
+index 2331ecab5f401,f7738e7b829de..0000000000000
+--- a/arch/loongarch/Kconfig
++++ b/arch/loongarch/Kconfig
+@@@ -124,7 -124,6 +124,7 @@@ config LOONGARC
+  	select HAVE_ARCH_JUMP_LABEL
+  	select HAVE_ARCH_JUMP_LABEL_RELATIVE
+  	select HAVE_ARCH_KASAN if 64BIT
+ +	select HAVE_ARCH_KASAN_VMALLOC if 64BIT
+  	select HAVE_ARCH_KFENCE if 64BIT
+  	select HAVE_ARCH_KGDB if PERF_EVENTS
+  	select HAVE_ARCH_KSTACK_ERASE
+@@@ -192,7 -191,6 +192,7 @@@
+  	select HOTPLUG_SMT if HOTPLUG_CPU
+  	select IRQ_FORCED_THREADING
+  	select IRQ_LOONGARCH_CPU
+ +	select KASAN_VMALLOC if KASAN
+  	select LOCK_MM_AND_FIND_VMA
+  	select MMU_GATHER_MERGE_VMAS if MMU
+  	select MODULES_USE_ELF_RELA if MODULES
+@@@ -593,6 -591,22 +593,6 @@@ config ARCH_IOREMA
+  	  protection support. However, you can enable LoongArch DMW-based
+  	  ioremap() for better performance.
+ =20
+ -config ARCH_WRITECOMBINE
+ -	bool "Enable WriteCombine (WUC) for ioremap()"
+ -	help
+ -	  LoongArch maintains cache coherency in hardware, but when paired
+ -	  with LS7A chipsets the WUC attribute (Weak-ordered UnCached, which
+ -	  is similar to WriteCombine) is out of the scope of cache coherency
+ -	  machanism for PCIe devices (this is a PCIe protocol violation, which
+ -	  may be fixed in newer chipsets).
+ -
+ -	  This means WUC can only used for write-only memory regions now, so
+ -	  this option is disabled by default, making WUC silently fallback to
+ -	  SUC for ioremap(). You can enable this option if the kernel is ensured
+ -	  to run on hardware without this bug.
+ -
+ -	  You can override this setting via writecombine=3Don/off boot parameter.
+ -
+  config ARCH_STRICT_ALIGN
+  	bool "Enable -mstrict-align to prevent unaligned accesses" if EXPERT
+  	default y
+@@@ -673,7 -687,7 +673,7 @@@ config ARCH_SELECTS_KEXEC_FIL
+  	depends on KEXEC_FILE
+  	select KEXEC_ELF
+  	select RELOCATABLE
+ -	select HAVE_IMA_KEXEC if IMA
+ +	select HAVE_IMA_KEXEC_OF if IMA
+ =20
+  config ARCH_SELECTS_CRASH_DUMP
+  	def_bool 64BIT
+diff --combined arch/riscv/Kconfig
+index 9f7bcfbb929fd,acb67a073829d..0000000000000
+--- a/arch/riscv/Kconfig
++++ b/arch/riscv/Kconfig
+@@@ -74,6 -74,7 +74,7 @@@ config RISC
+  	select ARCH_SUPPORTS_HUGETLBFS if MMU
+  	select ARCH_SUPPORTS_KEXEC
+  	select ARCH_SUPPORTS_KEXEC_FILE		if 64BIT
++ 	select ARCH_SUPPORTS_KEXEC_HANDOVER	if 64BIT && MMU
+  	select ARCH_SUPPORTS_KEXEC_PURGATORY	if 64BIT
+  	select ARCH_SUPPORTS_LTO_CLANG if CMODEL_MEDANY
+  	select ARCH_SUPPORTS_LTO_CLANG_THIN
+@@@ -668,6 -669,17 +669,6 @@@ config RISCV_ISA_
+ =20
+  	  If you don't know what to do here, say Y.
+ =20
+ -config RISCV_ISA_V_DEFAULT_ENABLE
+ -	bool "Enable userspace Vector by default"
+ -	depends on RISCV_ISA_V
+ -	default y
+ -	help
+ -	  Say Y here if you want to enable Vector in userspace by default.
+ -	  Otherwise, userspace has to make explicit prctl() call to enable
+ -	  Vector, or enable it via the sysctl interface.
+ -
+ -	  If you don't know what to do here, say Y.
+ -
+  config RISCV_ISA_V_UCOPY_THRESHOLD
+  	int "Threshold size for vectorized user copies"
+  	depends on RISCV_ISA_V
+@@@ -1109,7 -1121,7 +1110,7 @@@ config ARCH_SELECTS_KEXE
+  config ARCH_SELECTS_KEXEC_FILE
+  	def_bool y
+  	depends on KEXEC_FILE
+ -	select HAVE_IMA_KEXEC if IMA
+ +	select HAVE_IMA_KEXEC_OF if IMA
+  	select KEXEC_ELF
+ =20
+  config COMPAT
+diff --combined kernel/Kconfig.kexec
+index b7e29e4d4ad07,af03cc773145b..0000000000000
+--- a/kernel/Kconfig.kexec
++++ b/kernel/Kconfig.kexec
+@@@ -20,10 -20,6 +20,10 @@@ config KEXEC_EL
+  config HAVE_IMA_KEXEC
+  	bool
+ =20
+ +config HAVE_IMA_KEXEC_OF
+ +	bool
+ +	select HAVE_IMA_KEXEC
+ +
+  config ARCH_SUPPORTS_KEXEC
+  	bool
+ =20
+
+--t1lL+K+uDu9uCJ7a
+Content-Type: application/pgp-signature; name="signature.asc"
+
+-----BEGIN PGP SIGNATURE-----
+
+iQEzBAABCgAdFiEEreZoqmdXGLWf4p/qJNaLcl1Uh9AFAmsgIOMACgkQJNaLcl1U
+h9BGzQf9FMM43RkSMhj7CWSSK3MgrQ0Jvgo/TWZGdyzXcpmK8NqtGREKd+pFxZCD
+jxjyyNVsnMU2UzseVssXt/TQHhEmn2LmuRlcUFdUmqFvlmKiNO3cAt40P8F01/Na
+s0v5yKVm6g/x9jpr+XiRLk8pV2GguK7MZrWz77kz3lbU5hCu+qmZ9EG1kLlB+UH+
+Gv/dd/1D1Pr4P24bcyHkANaFMCfG0RR/+eGwYppWDZ8E99KhfEIs53QzEBCSkzzl
+ktknWm2GMvlcdpf3zWErea4Mo5q+pYiNXaIA3IwoEFQHVI8jChmZexBq/afvKhxe
+Jyrn/mjam22966c6IPwC+TJJJjWQhA==
+=MO1f
+-----END PGP SIGNATURE-----
+
+--t1lL+K+uDu9uCJ7a--
