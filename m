@@ -1,66 +1,79 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=95.215.58.2
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797236594;
-	b=3ff2uuNZ0lelYPTPcUsvz1Deoeck9H8vOJt7C1fPsAFxl6UMryOopoi7JsttbwgNVcI5
-	 wsBUcT506WimJgUYSODsgcbaUjucmq+vJNPIAshRw+yxX9jtWbBzE9GS+ZH23qK1+lWxc
-	 QLje1KRlYrgS8YSDmcKt0NGpVWkbHWoXhvVyS5Qp6xBs1ufPYp8qBVSRVCBzp35pd5PNQ
-	 +FYCV7gpu8tHFrqJam0yFL+Q2fsu6lyHRy53Q8S5+ddHhocJF8aVSva+F6aQL1lWqYzaB
-	 CWA4zPrwSBlS8tYPWW7M1bP2vJLFM83GBKjCz7VTDkR+Inhc6CVXJTau7gsRbLiJqrA==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797236594;
-	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
-	 X-Mizu-Trace-ID:X-Migadu-Flow:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:
-	 Content-Transfer-Encoding:In-Reply-To;
-	bh=t3dZHEbflI4R8fX62XYR8hEWS64oDFrjZs61csSczds=;
-	b=Vc1ZRS+ndt8ZSkMYd7n7RaxSFAUb1j4KId62WL5+ZcucYtEgTEMbMDUsgmW5QB/RrfBi
-	 kYgaE34Gd00yLOVVuKIaGoAifaX+TV70kv56neCnMzAIJlMdoCV4c8t4H++GHI3f1zacH
-	 FTLJ/eYYvEVFcuO4ci25iUM17Bk4CHLyyziJ90cmsdJmWYNV6nYiVErKrV5cm+Zonwse5
-	 tzq8jErQJ74EfBthw8P9qe99VgLgksGSPnbQkAz/1zSeMtyVreY5KbViQz8uYhBbXCQ95
-	 V1O1zs5mYkl0tz1jsfdf3GfiCBWM1j8ipXDemCmd+0h8P/nu9dmK3YSH8IKKx5AGyXg==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.dev;
-	spf=pass smtp.mailfrom=linux.dev;
-	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=ZUTZXXrW;
-	arc=none smtp.remote-ip=95.215.58.2
-Received: from mta1.migadu.com (out-2.mta1.migadu.com [95.215.58.2])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1797236598;
+	b=LphisgYawOsSY8Wh1Sos7cJjDd4SHfZrlF65S3JoEus6ZVFIgOozkWxh4Ry5/Zchd/BW
+	 WtCtGUFBOaN0h/asHfh3QVyyr3FebGiVHjl5uOQoZ1pp80eEl0axgkPi3V/E3BfwBpLST
+	 iibKIyMFSUkHKFEZtbNsq1SK5+X55E2QtE0jCHT9wlcc+GubHopfU0mzArUlMjQh7w5K9
+	 6FLM7K3wo4Y6b04806cBEloCjjqMHpkU3uuuBau2wmb+Ga+eMhTbZ1bC63z4zoupatWkh
+	 aIih0Buk1arROjdeqS74slgVghijnIMd/9M6JrTc6KSF/7DTYfredWlzWXSccFxCivg==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797236598;
+	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
+	 Content-Type:Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=crZkHcAVrOKlF054DQ2RMXDtvPfOwJ87/69dvX4F2Qw=;
+	b=yezkN88TNAw7t51al+k2I/aV0mXRTQXEEeEAQ85gOWyAQpFYWPdupS4js7Psz9Zfb8x3
+	 zXpB9y5oTwtDj3GYN0QeE5pAaHB3z1wUptNhiPCbHH1OCd2+TzHaomQRWCWXOpFs6OEHZ
+	 NU1YXa2WjAv83oL12zMlZ/F8l3Sbkm1ofikGfnLdneKe3Mc+HopT6XTBQAuyWWrd/2W5U
+	 wCgnS4QCivNv25fHQ8jOM93r46etkAWeX9nZnk9B8lSvr7JrwRhiSwuViMtuDA0z9MA2F
+	 UZtshyoO3ZbG5cN5qFm6ZdEwsI5pq7XZCfyPqnbYZcbDrfZvAv00Y8SseOxekkI1SYg==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=HbYvN+Tn;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	(No client certificate requested)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EF009606A32C
+	for <linux-kernel@vger.kernel.org>; Mon, 14 Dec 2026 08:23:17 +0000 (UTC)
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=HbYvN+Tn
+Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
+ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
+	t=1797236597;
+	b=QookNKHKOKMngik4LmtHzhKczxKmROpTCk9NwVP5pYQFpN7HbRDQhiWrX6dPkfwi+Q4N
+	 suLVmK1rNPF0X6SYsacCJQAqicjejFF9yvtHI97q/vtA6tIZrOM/kX7gvEwwruoHy7las
+	 MPUPy2lM634e2819OTGx27lqfFpEjwdcVE2srEyn16unLF7IbvHUjdixeDOI+vKN7E2LF
+	 czMYQBCtzxmp5dCXQaQ6FbjhuzsMyRe926zc2aec5AYwJKzBOpMba9gSf+UMTkeB2BJxS
+	 mC0zD254uKuTeHU3fNisq9YIWRMvNoLmQJmCMZZPgtRxfzCnIoNAMNhBJSpyvlOYxyg==
+ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
+	c=relaxed/relaxed; t=1797236597;
+	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
+	 Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=crZkHcAVrOKlF054DQ2RMXDtvPfOwJ87/69dvX4F2Qw=;
+	b=Ke8pCbUets4OKAeHPDnlhS4vH4KUYDlSFQn5ncFTad/6QBwzxwPBJvZQbex/X96Kmz+j
+	 IaYbGfvpDn4GK7J9THpyPqzw2691i/2QCkx/kaNIbFp34xiQlHsIx4x9HMd7c8RCvgzaq
+	 si5bHyDZsdynjYpGmrzaKvUCnPPrgNymKMXM8OeHKHtek+ysTwtPP3AuX0MuCrdYKI6ww
+	 s4lCY7vEA5lo0t9Pdk3y/J7OhK7ffgsrJ0WiB6hmgk6EQtGZC7qsIJOf6yPDrvWSWCKma
+	 jqZOj5VwJeCIwE+0eDPfFVa0BxKKARYyMLfW2868Uhx9dw/DKMaQYjwuKwcoqEnDI3w==
+ARC-Authentication-Results: i=1; smtp.kernel.org; 
+	arc=none smtp.remote-ip=100.80.115.77
+Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BCD28606A327
-	for <linux-kernel@vger.kernel.org>; Mon, 14 Dec 2026 08:23:13 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org BCD28606A327
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=ZUTZXXrW
-X-Envelope-To: linux-kernel@vger.kernel.org
-DKIM-Signature: a=rsa-sha256; bh=7GK9uPqH/jeBK/Tiy56Mv1w5VfdRp1G+qDZY0tD0364=;
- c=simple/simple; d=linux.dev;
- h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
- t=1797236591; v=1; x=1797841391;
- b=ZUTZXXrWCtA99VwpCPMazEUQpt9rY6wpLYQkj2ZfAS/KflkrAPJm1TTDeD9HIolBmv1UivWv
- Zo4pEAiyGdJJmz1dlpRXN3mlyEYdcHrXhGiydkMfxsVhoJYjMvZhlmsxgrGdzDiaVjEmVPcYBmY
- F3W64CWD0/8YgyfgGZ2DBHoc=
-X-Envelope-To: linux-kernel@vger.kernel.org
-Received: by smtp.migadu.com with ESMTPS id 7a3e7145037a4522;
-	Mon, 14 Dec 2026 08:23:11 +0000
-X-Mizu-Trace-ID: 7a3e7145037a4522
-X-Migadu-Flow: FLOW_OUT
-Date: Mon, 14 Dec 2026 09:23:04 +0100
-From: Richard Leitner <richard.leitner@linux.dev>
-To: Alexander Stein <alexander.stein@ew.tq-group.com>
-Cc: Rob Herring <robh@kernel.org>, 
-	Krzysztof Kozlowski <krzk+dt@kernel.org>, Conor Dooley <conor+dt@kernel.org>, 
-	Mauro Carvalho Chehab <mchehab@kernel.org>, Laurent Pinchart <laurent.pinchart@ideasonboard.com>, 
-	Gyula Kelemen <gyula.kelemen@advasolutions.com>, Sakari Ailus <sakari.ailus@linux.intel.com>, 
-	devicetree@vger.kernel.org, linux-kernel@vger.kernel.org, linux-media@vger.kernel.org
-Subject: Re: [PATCH v2 2/3] dt-bindings: media: i2c: Add
- vision-components,mipi-module-controller
-Message-ID: <ax-m3WTVaPInnMgk@bombadil>
-References: <20261210-vc-mipi-ctrl-v2-0-3c9b6ee2c497@linux.dev>
- <20261210-vc-mipi-ctrl-v2-2-3c9b6ee2c497@linux.dev>
- <7213805.lOV4Wx5bFT@steina-w>
+	by smtp.kernel.org (Postfix) with ESMTPS id 1036A1F01565;
+	Mon, 14 Dec 2026 08:23:17 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797236597;
+	bh=crZkHcAVrOKlF054DQ2RMXDtvPfOwJ87/69dvX4F2Qw=;
+	h=From:Date:Subject:To:Cc:Reply-To;
+	b=HbYvN+TnJJRXQEIDZj+MNatzLmZbwb1WsgxuoIBPHcVbtgdUA1UjbASOfU7RlUoLK
+	 pCkAq84eHD3NW5KYS8IwOLaqKoa2WjrAoyo9fTzfGzRpFNiAnrErXIsSAFSC9eNdIp
+	 Op0vTrvvI/f501dm3kOJS/JuGBFNChBkcoaVMk+wTvfCKhJwZvU2elkDdsW6v9wIKE
+	 vaqynlPn4eLY6qufjPoVqIMjWZjrhSjbn1jgnnxRGPcpZnCJ56jILYxSQvkqAi5BCw
+	 UEvXNB3sDYN6+7Yh5pkj0ovwOQXfNXyxtVjlJSdMEV/YbS/GIDS5E5mYSUbW7B3nfJ
+	 W3tfZsgRkFdXA==
+Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
+	by lkml.kernel.org (Postfix) with ESMTP id 60A1253A97;
+	Mon, 14 Dec 2026 08:23:16 +0000 (UTC)
+From: Yong Zhang via B4 Relay <devnull+zy349931.163.com@kernel.org>
+Date: Mon, 14 Dec 2026 16:23:14 +0800
+Subject: [PATCH v12] ASoC: qcom: q6apm: keep the SPF readiness wait but do
+ not log it
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -70,112 +83,249 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
-Content-Disposition: inline
-Content-Transfer-Encoding: 8bit
-In-Reply-To: <7213805.lOV4Wx5bFT@steina-w>
+Content-Type: text/plain; charset="utf-8"
+Message-Id: <20261214-q6apm-silent-v12-1-47fb34dd7192@163.com>
+X-B4-Tracking: v=1; b=H4sIAAAAAAAA/33RS2rEMAyA4asEr6Ni2ZYdZ9V7lC78UDqGTjJNh
+ tAy5O4lsykJ1FvB9wukh1h4LryIvnmImdeylGkUfYOqbUS6hPGDoWTRN0JJZVGhgS8bbldYyie
+ PdwjZRCIKmghF24jbzEP5fvbe3ttGXMpyn+afZ37V+/Sf0KoBIXKXKYUYo+1e0eqXNF3FnllNj
+ RpASGRsUNpLafyRUo0SIKgUcpQ2Eyd9pK5GHSCQ5OyTY+f8aWtXox0g5IFz56x2bMyR+hr1gIC
+ IwWebwkAnirJmUQICu84r5bKLeLoxYhXj/iCbNFmjg2b8w9u2/QJg/Jc8SAIAAA==
+X-Change-ID: 20261214-q6apm-silent-ad4b555a3551
+To: srini@kernel.org, andersson@kernel.org, broonie@kernel.org
+Cc: linux-kernel@vger.kernel.org, Yong Zhang <zy349931@163.com>
+X-Mailer: b4 0.14.3
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1797236595; l=9087;
+ i=zy349931@163.com; s=20261214; h=from:subject:message-id;
+ bh=+RsEHPHQxdgHuQfflR4X7UmFWsbIrSBCWiu2ptzrvT8=;
+ b=d8rPmIH/YCrSM5iKYi89vvQPjl2ZaLbo+ZNKDyskq1ay+pyD7xtt2jD0j29UaJOzeazE69khh
+ x60cM86+dLgBrYznTt2ARShRVBahAqUnk00PO1MkwHVqRZOm+P/8P/9
+X-Developer-Key: i=zy349931@163.com; a=ed25519;
+ pk=hK76ZUNMQCDoS1asHLzFDYD4z4nK3TOXKcb30dSPTVI=
+X-Endpoint-Received: by B4 Relay for zy349931@163.com/20261214 with
+ auth_id=1867
+X-Original-From: Yong Zhang <zy349931@163.com>
+Reply-To: zy349931@163.com
+Content-Transfer-Encoding: 7bit
 
-Hi Alexander,
+From: Yong Zhang <zy349931@163.com>
 
-thanks for the feedback!
+apm_probe() sends APM_CMD_GET_SPF_STATE and ignores the result.  That
+query is not dead code: it waits for the DSP's SPF service before the
+component and its DAIs are registered.  Boards that do not use q6prm,
+such as lemans-evk and monaco-evk, have no other readiness gate, and
+registering the DAIs early makes q6apm_dai_memory_map() fail with
+-ETIMEDOUT or -EINVAL, which snd_soc_bind_card() does not retry.
 
-On Fri, Dec 11, 2026 at 04:16:20PM +0100, Alexander Stein wrote:
-> Hi Richard,
-> 
-> thanks for the patch.
-> 
-> Am Donnerstag, 10. Dezember 2026, 17:15:56 Mitteleuropäische Normalzeit schrieb Richard Leitner:
-> > Vision Components MIPI camera modules feature an FPGA-based controller
-> > between the module connector and the image sensor. The controller sits
-> > on the host I2C bus and forwards I2C transactions addressed to the
-> > sensor onto a separate, sensor-facing I2C bus. It also provides the
-> > sensor clock, derived from an oscillator on the module, and switches
-> > the on-module sensor supplies.
-> > 
-> > This binding describes this FPGA-based controller as a single, generic
-> > compatible. All VC MIPI modules use the same controller with the same
-> > register interface regardless of the attached sensor.
-> > 
-> > This stability "guarantee" is based on information from the vendor and
-> > on about a decade of experience with these modules. Differences
-> > observed so far come from FPGA bitstream revisions that fix bugs. They
-> > do not change the register interface, are not tied to a sensor type and
-> > cannot be distinguished by a sensor-specific compatible.
-> > 
-> > Should a module ever expose an incompatible interface a more specific
-> > compatible can be added then.
-> > 
-> > Signed-off-by: Richard Leitner <richard.leitner@linux.dev>
-> > ---
-> >  .../vision-components,mipi-module-controller.yaml  | 101 +++++++++++++++++++++
-> >  MAINTAINERS                                        |   7 ++
-> >  2 files changed, 108 insertions(+)
-> > 
-> > diff --git a/Documentation/devicetree/bindings/media/i2c/vision-components,mipi-module-controller.yaml b/Documentation/devicetree/bindings/media/i2c/vision-components,mipi-module-controller.yaml
-> > new file mode 100644
-> > index 0000000000000..feb40edb2389e
-> > --- /dev/null
-> > +++ b/Documentation/devicetree/bindings/media/i2c/vision-components,mipi-module-controller.yaml
-> [...]
-> > +examples:
-> > +  - |
-> > +    i2c {
-> > +        #address-cells = <1>;
-> > +        #size-cells = <0>;
-> > +
-> > +        vc_mipi_ctrl: controller@10 {
-> > +            compatible = "vision-components,mipi-module-controller";
-> > +            reg = <0x10>;
-> > +            vcc-supply = <&cam_3v3>;
-> > +
-> > +            #clock-cells = <0>;
-> > +            clock-frequency = <37125000>;
-> > +
-> > +            i2c-tunnel {
-> > +                #address-cells = <1>;
-> > +                #size-cells = <0>;
-> > +
-> > +                vc_mipi_sensor: camera@60 {
-> 
-> No need for a label here.
-> 
-> > +                    compatible = "ovti,ov9281";
-> > +                    reg = <0x60>;
-> > +
-> > +                    clocks = <&vc_mipi_ctrl>;
-> > +
-> > +                    avdd-supply = <&vc_mipi_ctrl>;
-> > +                    dvdd-supply = <&vc_mipi_ctrl>;
-> > +                    dovdd-supply = <&vc_mipi_ctrl>;
-> > +
-> > +                    port {
-> > +                        ov9281_ew_out: endpoint {
-> > +                            remote-endpoint = <&mipi_csi_0_in>;
-> > +                            data-lanes = <1 2>;
-> > +                            link-frequencies = /bits/ 64 <400000000>;
-> > +                        };
-> > +                    };
-> > +                };
-> > +            };
-> > +        };
-> > +    };
-> > +...
-> > +
-> 
-> Superfluous newline at the end.
+While the DSP is still booting, the wait can time out, and the timeout is
+logged as an error on every such boot.  Keep the wait, but log the
+timeout of this boot-time query at debug level.  q6apm_is_adsp_ready()
+is also a boot-time deferral in its only in-tree caller, so the helper
+always logs it at debug level; it now returns the command status, and
+q6apm_is_adsp_ready() returns false on a failed query instead of
+coercing an error or a stale state.
 
-Sure. Will fix both (and the relevant part of the sashiko review) in v3.
+The reply to the probe-time query used to be dropped because the APR bus
+installed the service callback only after the probe returned.  That is
+fixed by "soc: qcom: apr: let drivers install their callback when
+ready"; with it, the query returns as soon as SPF answers and only the
+slow-boot case remains.
 
-regards;rl
+Fixes: 5477518b8a0e ("ASoC: qdsp6: audioreach: add q6apm support")
+Signed-off-by: Yong Zhang <zy349931@163.com>
+---
+The probe-time query is not dead code: boards that do not use q6prm
+rely on it as the SPF readiness wait before the DAIs are registered.  Its
+reply is delivered once the APR bus installs the service callback during
+probe, which is the companion change "soc: qcom: apr: let drivers install
+their callback when ready".  Without that change the query times out, so
+the timeout of this boot-time query is logged at debug level, and
+q6apm_is_adsp_ready() (also a boot-time deferral) is quiet as well.
 
-> 
-> 
-> Best regards
-> Alexander
-> -- 
-> TQ-Systems GmbH | Mühlstraße 2, Gut Delling | 82229 Seefeld, Germany
-> Amtsgericht München, HRB 105018
-> Geschäftsführer: Detlef Schneider, Rüdiger Stahl, Stefan Schneider
-> http://www.tq-group.com/
-> 
-> 
+The earlier polling variant was dropped: it stalls the boot when the
+callback is not installed and can exit before SPF is ready.
+
+This is the final revision unless a new code-level issue is found.
+---
+Changes in v12:
+- EDITME: describe what is new in this series revision.
+- EDITME: use bulletpoints and terse descriptions.
+- Link to v11: https://lore.kernel.org/r/20261214-q6apm-silent-v11-1-b6c35643a3e1@163.com
+
+Changes in v11:
+- EDITME: describe what is new in this series revision.
+- EDITME: use bulletpoints and terse descriptions.
+- Link to v10: https://lore.kernel.org/r/20261214-q6apm-silent-v10-1-e789227d7b18@163.com
+
+Changes in v10:
+- EDITME: describe what is new in this series revision.
+- EDITME: use bulletpoints and terse descriptions.
+- Link to v9: https://lore.kernel.org/r/20261214-q6apm-silent-v9-1-111a9d6caf54@163.com
+
+Changes in v9:
+- EDITME: describe what is new in this series revision.
+- EDITME: use bulletpoints and terse descriptions.
+- Link to v8: https://lore.kernel.org/r/20261214-q6apm-silent-v8-1-dfed87637e44@163.com
+
+Changes in v8:
+- EDITME: describe what is new in this series revision.
+- EDITME: use bulletpoints and terse descriptions.
+- Link to v7: https://lore.kernel.org/r/20261214-q6apm-silent-v7-1-50ed9c7e7799@163.com
+
+Changes in v6:
+- EDITME: describe what is new in this series revision.
+- EDITME: use bulletpoints and terse descriptions.
+- Link to v5: https://lore.kernel.org/r/20261214-q6apm-silent-v5-1-2cadb06d5ec3@163.com
+
+Changes in v5:
+- EDITME: describe what is new in this series revision.
+- EDITME: use bulletpoints and terse descriptions.
+- Link to v4: https://lore.kernel.org/r/20261214-q6apm-silent-v4-1-c546a2390049@163.com
+
+Changes in v4:
+- EDITME: describe what is new in this series revision.
+- EDITME: use bulletpoints and terse descriptions.
+- Link to v3: https://lore.kernel.org/r/20261214-q6apm-silent-v3-1-be8d5cabbb68@163.com
+---
+ sound/soc/qcom/qdsp6/audioreach.c | 23 ++++++++++++++++++-----
+ sound/soc/qcom/qdsp6/audioreach.h |  6 ++++++
+ sound/soc/qcom/qdsp6/q6apm.c      | 35 +++++++++++++++++++++++++----------
+ 3 files changed, 49 insertions(+), 15 deletions(-)
+
+diff --git a/sound/soc/qcom/qdsp6/audioreach.c b/sound/soc/qcom/qdsp6/audioreach.c
+index b682a6a7e..078adef7f 100644
+--- a/sound/soc/qcom/qdsp6/audioreach.c
++++ b/sound/soc/qcom/qdsp6/audioreach.c
+@@ -590,10 +590,12 @@ void *audioreach_alloc_graph_pkt(struct q6apm *apm,
+ }
+ EXPORT_SYMBOL_GPL(audioreach_alloc_graph_pkt);
+ 
+-int audioreach_send_cmd_sync(struct device *dev, gpr_device_t *gdev,
+-			     struct gpr_ibasic_rsp_result_t *result, struct mutex *cmd_lock,
+-			     gpr_port_t *port, wait_queue_head_t *cmd_wait,
+-			     struct gpr_pkt *pkt, uint32_t rsp_opcode)
++int audioreach_send_cmd_sync_common(struct device *dev, gpr_device_t *gdev,
++					   struct gpr_ibasic_rsp_result_t *result,
++					   struct mutex *cmd_lock, gpr_port_t *port,
++					   wait_queue_head_t *cmd_wait,
++					   struct gpr_pkt *pkt, uint32_t rsp_opcode,
++					   bool silent_timeout)
+ {
+ 
+ 	struct gpr_hdr *hdr = &pkt->hdr;
+@@ -620,7 +622,10 @@ int audioreach_send_cmd_sync(struct device *dev, gpr_device_t *gdev,
+ 		rc = wait_event_timeout(*cmd_wait, (result->opcode == hdr->opcode), 5 * HZ);
+ 
+ 	if (!rc) {
+-		dev_err(dev, "CMD timeout for [%x] opcode\n", hdr->opcode);
++		if (silent_timeout)
++			dev_dbg(dev, "CMD timeout for [%x] opcode\n", hdr->opcode);
++		else
++			dev_err(dev, "CMD timeout for [%x] opcode\n", hdr->opcode);
+ 		rc = -ETIMEDOUT;
+ 	} else if (result->status > 0) {
+ 		dev_err(dev, "DSP returned error[%x] %x\n", hdr->opcode, result->status);
+@@ -634,6 +639,14 @@ int audioreach_send_cmd_sync(struct device *dev, gpr_device_t *gdev,
+ 	mutex_unlock(cmd_lock);
+ 	return rc;
+ }
++int audioreach_send_cmd_sync(struct device *dev, gpr_device_t *gdev,
++			     struct gpr_ibasic_rsp_result_t *result, struct mutex *cmd_lock,
++			     gpr_port_t *port, wait_queue_head_t *cmd_wait,
++			     struct gpr_pkt *pkt, uint32_t rsp_opcode)
++{
++	return audioreach_send_cmd_sync_common(dev, gdev, result, cmd_lock, port,
++					       cmd_wait, pkt, rsp_opcode, false);
++}
+ EXPORT_SYMBOL_GPL(audioreach_send_cmd_sync);
+ 
+ int audioreach_graph_send_cmd_sync(struct q6apm_graph *graph, struct gpr_pkt *pkt,
+diff --git a/sound/soc/qcom/qdsp6/audioreach.h b/sound/soc/qcom/qdsp6/audioreach.h
+index 587f14ce7..fac562f43 100644
+--- a/sound/soc/qcom/qdsp6/audioreach.h
++++ b/sound/soc/qcom/qdsp6/audioreach.h
+@@ -1030,6 +1030,12 @@ int audioreach_send_cmd_sync(struct device *dev, gpr_device_t *gdev,
+ 			     struct mutex *cmd_lock, gpr_port_t *port,
+ 			     wait_queue_head_t *cmd_wait,
+ 			     struct gpr_pkt *pkt, uint32_t rsp_opcode);
++int audioreach_send_cmd_sync_common(struct device *dev, gpr_device_t *gdev,
++				    struct gpr_ibasic_rsp_result_t *result,
++				    struct mutex *cmd_lock, gpr_port_t *port,
++				    wait_queue_head_t *cmd_wait,
++				    struct gpr_pkt *pkt, uint32_t rsp_opcode,
++				    bool silent_timeout);
+ int audioreach_graph_send_cmd_sync(struct q6apm_graph *graph,
+ 				   struct gpr_pkt *pkt,
+ 				   uint32_t rsp_opcode);
+diff --git a/sound/soc/qcom/qdsp6/q6apm.c b/sound/soc/qcom/qdsp6/q6apm.c
+index 4cb597d73..ad548fb35 100644
+--- a/sound/soc/qcom/qdsp6/q6apm.c
++++ b/sound/soc/qcom/qdsp6/q6apm.c
+@@ -29,15 +29,22 @@ struct apm_graph_mgmt_cmd {
+ 
+ static struct q6apm *g_apm;
+ 
+-int q6apm_send_cmd_sync(struct q6apm *apm, struct gpr_pkt *pkt,
+-			uint32_t rsp_opcode)
++static int q6apm_send_cmd_sync_common(struct q6apm *apm, struct gpr_pkt *pkt,
++				      uint32_t rsp_opcode, bool may_timeout)
+ {
+ 	gpr_device_t *gdev = apm->gdev;
+ 
+ 	pkt->hdr.dest_domain = audioreach_gpr_dest_domain(gdev);
+ 
+-	return audioreach_send_cmd_sync(&gdev->dev, gdev, &apm->result, &apm->lock,
+-					NULL, &apm->wait, pkt, rsp_opcode);
++	return audioreach_send_cmd_sync_common(&gdev->dev, gdev, &apm->result,
++					      &apm->lock, NULL, &apm->wait, pkt,
++					      rsp_opcode, may_timeout);
++}
++
++int q6apm_send_cmd_sync(struct q6apm *apm, struct gpr_pkt *pkt,
++			uint32_t rsp_opcode)
++{
++	return q6apm_send_cmd_sync_common(apm, pkt, rsp_opcode, false);
+ }
+ 
+ static struct audioreach_graph *q6apm_get_audioreach_graph(struct q6apm *apm, uint32_t graph_id)
+@@ -149,17 +156,25 @@ static int q6apm_get_apm_state(struct q6apm *apm)
+ 	if (IS_ERR(pkt))
+ 		return PTR_ERR(pkt);
+ 
+-	q6apm_send_cmd_sync(apm, pkt, APM_CMD_RSP_GET_SPF_STATE);
+-
+-	return apm->state;
++	/*
++	 * This query also serves as a DSP readiness check, and the DSP may
++	 * still be booting when it is sent; a timeout here is expected.
++	 */
++	return q6apm_send_cmd_sync_common(apm, pkt, APM_CMD_RSP_GET_SPF_STATE,
++					  true);
+ }
+ 
+ bool q6apm_is_adsp_ready(void)
+ {
+-	if (g_apm)
+-		return q6apm_get_apm_state(g_apm);
++	struct q6apm *apm = g_apm;
++
++	if (!apm)
++		return false;
++
++	if (q6apm_get_apm_state(apm))
++		return false;
+ 
+-	return false;
++	return apm->state > 0;
+ }
+ EXPORT_SYMBOL_GPL(q6apm_is_adsp_ready);
+ 
+
+---
+base-commit: 09a36f3815fa2b8b490d085bd52abe1817fe9b25
+change-id: 20261214-q6apm-silent-ad4b555a3551
+
+Best regards,
+-- 
+Yong Zhang <zy349931@163.com>
+
+
