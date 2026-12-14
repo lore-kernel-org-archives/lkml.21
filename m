@@ -1,78 +1,100 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=111.22.67.151
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.177
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797236709;
-	b=h3tql3ablfkO/5sO4lBVVDc9Qn6qsDWzmjWNkWZvA1PfUMFRZflVrJd6Mo5coeKdcbrD
-	 IvzKZbVpw/63xmrd78/A259ujm4PZwie5pICAEEVAitigauxSbBMwdFHc0sFEM/Gjfv7n
-	 MtrxjY8KGVMG+srESiRalQE43S6c/Y9pwvy2ONw0p9axG+pC5PRzQh4UhkRTguDd07PMI
-	 fQIM+a9GVKV1Mf49ofbVX8utFPHkFWlCKGacCxqlpcRzGWYht1RpSuIrLXNT5dokBegLv
-	 sIrOAAk6kr/8GtkP+4z0mXytty89mIUoRGGNU7yPCc5G0OM6Y00ELY5XToSA68t3qMw==
+	t=1797236734;
+	b=5dx5IVrVmSBYfmlHQX5IX8ovjLYi2/YyIfrjBemDLYlzWuux0Dtb+xbvwelEPcDbQPcZ
+	 S0n2VeBUpCoR+14tgY8gIiPQ+B7+t0YgcCdDcD4wBQNibZLyYCARsV8XFu+lzd0Ncmf7G
+	 SLdChV48+SjmKpAG8kqt3OTESY5N8BqC25nP5royiDv/jNYGiD6rDk8/qtAxfdJRIS1JH
+	 tmWosB3/QMOL67w8FjTwjzfOiqcSuPaUKRXcdqnCrycc0tPshx0EciOrzuXldVP5fx9LX
+	 wSs2qMSfqWuEiIMw6Pz+ZO8iN4v3xj8tRmXyt7H+3xMoyp4JT5wJDh2hfRq5lW0KOPg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797236709;
-	h=DMARC-Filter:DKIM-Signature:X-RM-TagInfo:X-RM-SPAM-FLAG:Received:
-	 X-RM-TRANSID:X-RM-TagInfo:X-RM-SPAM-FLAG:Received:X-RM-TRANSID:From:
-	 To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=bDtvidksRfns1ySS8BA+xQB5fxL6FSmcDYGFN1Tx4tQ=;
-	b=M4emTH1UHRnmwZLt9STufw6ER/ZnywVM+6Va0aW8BmAWZsW9QgkAeEDT5A9//MQkbDU+
-	 ACpYnBtgSogoB32crT+TesnuOP4F0FzgPMoOq3gDsC0edqXE5+0/CyZhP8GrVXneAmnGM
-	 g6htYaQfxH8p1ARxef6N+PTqGE30zEjOZu2gGVvrbGLs3WdIZ9x361UYEFMI3EVCHawJx
-	 dR9BBZptFHw80S3rFkJjd9dEzvwzXJOzNub8lIO+pkbBDVm0TOwQ348Bv6AYDQOO5nmHp
-	 fbOMi2bLShZ+SzL5cnlZTCFA2Srd/PUV6eMVf6FsgUyIlHOh7hyDkk6o1oQwrWUqkaQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797236734;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:In-Reply-To:References:
+	 MIME-Version:Content-Type;
+	bh=AZYQHm+yXWDfdxqdaVmWczncm5bYtlOl4+11C90md3g=;
+	b=ckmKvuJJTApgYkj1EQBelhtVeUBO0IErTYDyoszkLEOoIyWIAlh8yX7YloARIgtSepWV
+	 csFtcMoZVoiOTXqXi8Z6YXlNcC4cn9Gnn0NFRXVOgHuP+9G4PAC8LgtaQSXkF8jC7Hsch
+	 yYBD8pF8i7VrBTCq290jlMbjOcQttAYLGVSr+5je31suqCv/o1oozGNa2ipfR2N2qqpcU
+	 /eFkEH7dllsRDx3L4tbdC3jna4KvprW1C0nm3g5TvSutBrs45atJ1LweSkKHDrZoXKln2
+	 azeEJPomox4ydZ9XC4trH7tMnA5QN/Aj6S2HD7822B0xywx4szDo+Vg+G3lBLLBpJlQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=cmss.chinamobile.com;
-	spf=pass smtp.mailfrom=cmss.chinamobile.com;
-	dkim=pass header.d=cmss.chinamobile.com header.i=@cmss.chinamobile.com header.a=rsa-sha256 header.s=default header.b=KKjf9vO8;
-	arc=none smtp.remote-ip=111.22.67.151
-Received: from cmccmta8.chinamobile.com (cmccmta8.chinamobile.com [111.22.67.151])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 1BAA2606A31D;
-	Mon, 14 Dec 2026 08:25:06 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 1BAA2606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=cmss.chinamobile.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=cmss.chinamobile.com
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=IVV8MRdn;
+	arc=none smtp.remote-ip=74.125.82.177
+Received: from mail-dy1-f177.google.com (mail-dy1-f177.google.com [74.125.82.177])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	(No client certificate requested)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 39240606A327
+	for <linux-kernel@vger.kernel.org>; Mon, 14 Dec 2026 08:25:34 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 39240606A327
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=cmss.chinamobile.com header.i=@cmss.chinamobile.com header.a=rsa-sha256 header.s=default header.b=KKjf9vO8
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=IVV8MRdn
+Received: by mail-dy1-f177.google.com with SMTP id 5a478bee46e88-3874cf7625cso3408673eec.0
+        for <linux-kernel@vger.kernel.org>; Mon, 14 Dec 2026 00:25:34 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=cmss.chinamobile.com; s=default; l=0;
-	h=from:subject:message-id:to:cc:mime-version;
-	bh=47DEQpj8HBSa+/TImW+5JCeuQeRkm5NMpJWZG3hSuFU=;
-	b=KKjf9vO8RvURy+QAYQKwM+DXcDegULZ2GQLvnr5C7aYSP6kJR0UhXGqhsXJfDTuA/X10XsTcHhOmC
-	 X+O25FKIMUWsm1+K3uC1T4xoI+kx95jWgwitLnrFjWfYLnpFcra1eEd3MlzVFGmf97D+vovO8VURJT
-	 e7qVD1K5bQjl+Iag=
-X-RM-TagInfo: emlType=0                                       
-X-RM-SPAM-FLAG:00000000
-Received:from spf.mail.chinamobile.com (unknown[10.188.0.87])
-	by rmmx-syy-dmz-app02-12002 (RichMail) with SMTP id 2ee26b1fa776b3a-37082;
-	Mon, 14 Dec 2026 16:23:20 +0800 (CST)
-X-RM-TRANSID:2ee26b1fa776b3a-37082
-X-RM-TagInfo: emlType=0                                       
-X-RM-SPAM-FLAG:00000000
-Received:from openEuler-24.03.03 (unknown[8.153.199.75])
-	by rmsmtp-syy-appsvr04-12004 (RichMail) with SMTP id 2ee46b1fa772188-d70cd;
-	Mon, 14 Dec 2026 16:23:20 +0800 (CST)
-X-RM-TRANSID:2ee46b1fa772188-d70cd
-From: Haishuang Yan <yanhaishuang@cmss.chinamobile.com>
-To: netdev@vger.kernel.org
-Cc: "Michael S. Tsirkin" <mst@redhat.com>,
-	Jason Wang <jasowangio@gmail.com>,
-	=?UTF-8?q?Eugenio=20P=C3=A9rez?= <eperezma@redhat.com>,
-	Xuan Zhuo <xuanzhuo@linux.alibaba.com>,
-	Andrew Lunn <andrew+netdev@lunn.ch>,
-	"David S. Miller" <davem@davemloft.net>,
-	Eric Dumazet <edumazet@kernel.org>,
-	Jakub Kicinski <kuba@kernel.org>,
-	Paolo Abeni <pabeni@redhat.com>,
-	Alexei Starovoitov <ast@kernel.org>,
-	Daniel Borkmann <daniel@iogearbox.net>,
-	Jesper Dangaard Brouer <hawk@kernel.org>,
-	John Fastabend <john.fastabend@gmail.com>,
-	Stanislav Fomichev <sdf@fomichev.me>,
-	virtualization@lists.linux.dev,
-	bpf@vger.kernel.org,
-	linux-kernel@vger.kernel.org
-Subject: [PATCH net v3 0/3] virtio_net: restore the receive filters and XDP on resume
-Date: Mon, 14 Dec 2026 00:23:08 -0800
-Message-ID: <20261214082314.15115-1-yanhaishuang@cmss.chinamobile.com>
-X-Mailer: git-send-email 2.43.0
+        d=gmail.com; s=20260707; t=1797236733; x=1797841533; darn=vger.kernel.org;
+        h=content-type:mime-version:references:in-reply-to:message-id:date
+         :subject:cc:to:from:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=AZYQHm+yXWDfdxqdaVmWczncm5bYtlOl4+11C90md3g=;
+        b=IVV8MRdnXLQlsWR+IjoDKkmaxgw7zt5reITaZNTwqio5/7JwyT9cc4bAHBwpLvWSCB
+         271+lU99DqqwekF+ePAJXvkjCfvqlRyESYFjjq/wLa4LtsRBjeR1ne4ctGNe2/dx+uSA
+         B6ZuPKyf+SZRn3M5UFV/SHipQdHSFWx6sJlluR4aXeWu/uDG997c/61o4yrXy+oFCTVV
+         V9hXHXt8eoYfdXiQwhXf1dX6j+9uuhMcZdmAYF6sjDzvj/q0ljliW3UqsDxVAIA0uSWz
+         3j1ZZapqqpRH5VwTcDrHxnh7CIsI8lHCsvsPMRAP8HrWMjAiQzGrcpvxko5CxfL7/0cM
+         iIig==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797236733; x=1797841533;
+        h=content-type:mime-version:references:in-reply-to:message-id:date
+         :subject:cc:to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=AZYQHm+yXWDfdxqdaVmWczncm5bYtlOl4+11C90md3g=;
+        b=jBgQWfX93rvfb+COXS4MAxjT+RLjwEwSUOi9F8bnEDuzJZz2XFGL4MR0ynxVa5o2ml
+         0z8iJwdJTBSp+dnrYgBL3WDAMpKhSpYagnEPbepickHbdZ0JVff9ygj3+GCcQO3kwvju
+         FC2sCLDZJQ/SkBURkBwWd5TQsWy13b1HDh9WmSO1H5feoDCcd/+NlmRyYDOUXI5Q+L9F
+         RK2jR+x6taJWfqAYJ7biUTIZENxkIGfEDmdeXWWmVLLz0IiEd+yPBucXvO3WSVaIQKvL
+         0H+d96+FKUxZSo3CbXh90tsq7vT+cXe1xor6Ab4pNS37Xw8IwgtJJ27TwbnwJXHcJ/p/
+         mPkQ==
+X-Forwarded-Encrypted: i=1; AL+hErGTxCo+m+10wKZYl0DlQtDn6NzA43EhuwJQUn9Vs8dqMnkmi7a+pMnEZNlBqqFRtWLor37+HxQuniRK9TI=@vger.kernel.org
+X-Gm-Message-State: AB4q+uEHPWJo4GzG+bhy4l/+tH72iSJu8+9EZ10MXz5cHpEQ61Lp8s2b
+	INSuAzmBRtrDXC5nJAqy7GiYhE86oaStN50So4IycOr0HXYTd26zPfhj
+X-Gm-Gg: AZFdTZfbEQjek7SAWXeDKsqKyDbv/oXPPE1JqSW8QihxS/EeKG4IAFKsRokr+gZlhhi
+	Dr4Fg8un8pM20fVBcGrYqIyZ2b3JBRxoon1krluNZ20qwXej9EviQzQUn0Ch9r9aW1Ju2HKaN/+
+	zBJnUjgVOMUXpB86qwg5IVHBsxDsnf+Xsl9lnRFjoF+08tLA7EATpL94A68jojj8Kmmk6bWs1D9
+	lZsqgpB5NpHBaXegncQ0rONcim8/JiTKA7MmUq/93lzCGr7bQgOuDpiCvexkZt8AG+H+A8RkcC3
+	T9bOEnjffvHOWGnumZmBixG1Z/l6XQVqrIhzweH46e9LmGnmrq5WS5fLkXvwBaoxtSb5ybF8ybP
+	Rvw0mfv+QtGk7j59MGk+KdMpd3kjQEnao9lTxiprrgJciMA8U5wmIx49YdzY567Gyy42QQakeMJ
+	F2Whk+obZ0M8Pji6R6b1u+gLgpL5J+zTaNjJBMJSPqlkW6q0viNysb+g4EXr8x45t75Ov8VPYtt
+	BESkwy8inJYJSMPto+xGdzuwO38GfAb063Ar2GA9tZY9+jy81qIL6YMrjdr9iBSWoE93JXztlea
+	dqCeZLRe3I++qrWlabO7F7Hh+CqK8Yv37VltYdfr
+X-Received: by 2002:a05:7300:3b0c:b0:389:cc57:b225 with SMTP id 5a478bee46e88-389fc9222admr7336090eec.10.1797236732794;
+        Mon, 14 Dec 2026 00:25:32 -0800 (PST)
+Received: from strix.localnet ([197.250.59.118])
+        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-389f76daffdsm30014999eec.19.2026.12.14.00.25.24
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Mon, 14 Dec 2026 00:25:32 -0800 (PST)
+From: Stefan =?UTF-8?B?RMO2c2luZ2Vy?= <stefandoesinger@gmail.com>
+To: Navid Ghahremani <ghahramani.navid@gmail.com>
+Cc: linux-arm-kernel@lists.infradead.org, arnd@arndb.de, krzk@kernel.org,
+ Stephen Boyd <sboyd@kernel.org>, Brian Masney <bmasney+clk@redhat.com>,
+ Jerome Brunet <jbrunet+clk@baylibre.com>, Rob Herring <robh@kernel.org>,
+ Krzysztof Kozlowski <krzk+dt@kernel.org>, Conor Dooley <conor+dt@kernel.org>,
+ linux-clk@vger.kernel.org, devicetree@vger.kernel.org,
+ linux-kernel@vger.kernel.org
+Subject:
+ Re: [PATCH v2 04/24] dt-bindings: clock: Add ZTE ZX279128S CRM clock bindings
+Date: Mon, 14 Dec 2026 11:24:38 +0300
+Message-ID: <nSura5MsSLGCgD7f9h5mUA@gmail.com>
+In-Reply-To: <20261214074654.1277033-1-ghahramani.navid@gmail.com>
+References:
+ <20261014072109.1759502-1-ghahramani.navid@gmail.com>
+ <P2sItgLkRqGZa4OOeZAnJw@gmail.com>
+ <20261214074654.1277033-1-ghahramani.navid@gmail.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -82,61 +104,100 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 8bit
+Content-Type: multipart/signed; boundary="nextPart5BOR2kdqRNSGWFtnIS0dJQ";
+ micalg="pgp-sha256"; protocol="application/pgp-signature"
 
-A virtio_net interface can lose traffic after suspend/resume: the reset
-puts the MAC address back to the default and empties the VLAN filter
-table, and the driver doesn't set them again. Patch 1 restores the MAC
-address, patch 2 the VLAN table.
+--nextPart5BOR2kdqRNSGWFtnIS0dJQ
+Content-Transfer-Encoding: 7Bit
+Content-Type: text/plain; charset="utf-8"; protected-headers="v1"
+From: Stefan =?UTF-8?B?RMO2c2luZ2Vy?= <stefandoesinger@gmail.com>
+To: Navid Ghahremani <ghahramani.navid@gmail.com>
+Date: Mon, 14 Dec 2026 11:24:38 +0300
+Message-ID: <nSura5MsSLGCgD7f9h5mUA@gmail.com>
+In-Reply-To: <20261214074654.1277033-1-ghahramani.navid@gmail.com>
+MIME-Version: 1.0
 
-Patch 3 fixes an attached XDP program that stops running after resume:
-freeze drops it from the queues and restore never installs it again.
+Hi Navid,
 
-Tested with s2idle on arm64 (TCG), KASAN and lockdep on, 8021q built as
-a module. Unicast ARP replies after resume:
+Thanks for looking into this. The SoC support will be better in the end :-)
 
-                                         before   after
-  new MAC, untagged                       0/5      5/5
-  VLAN 100 on a VLAN device               0/5      5/5
-  VLAN 100 on a VLAN-filtering bridge     0/5      5/5
-    (8021q.ko not loaded; v2 also 0/5)
+Am Montag, 14. Dezember 2026, 10:46:54 Ostafrikanische Zeit schrieb Navid 
+Ghahremani:
 
-An 802.1ad VLAN is not added to the device table, and a VLAN deleted
-after resume stays deleted across a second suspend. With XDP_DROP, ping
-gets 0/5 replies after resume with patch 3 (5/5 without), with 1 and 4
-queue pairs.
+> Clearing bit 3 at LSP0 offset 0x0c reset the register side: control
+> went back to 0 and load to 0xffffffff.
 
-v2 was also tested with S3 and hibernation on x86 (KVM); that was not
-repeated for v3. The restore error paths and a detach while suspended
-were not tested.
+For clarity: What happens when you set bit 3 again? Does it stay at 
+0/0xffffffff, or does it show the 0x22 and 0x12345678 values again?
 
-The issues were found with the help of an AI coding assistant.
+If it stays at the cleared values, you are dealing with a reset. If your 
+loaded values show up again after setting the bit, you have a register access 
+clock (called pclk in my bindings).
 
-v3:
-- patch 2: track the VLAN IDs in the driver and add them again, instead
-  of vlan_get_rx_ctag_filter_info(), which does nothing without 8021q.ko,
-  e.g. on a VLAN-filtering bridge port (Sashiko). The attach is no
-  longer moved under RTNL.
-- patch 3: release the kept program on every restore failure and on
-  remove, forget it on a detach while suspended, take it off the queues
-  before they are freed if virtnet_open() fails, and warn if the guest
-  offloads can't be cleared (Sashiko).
-v2: https://lore.kernel.org/netdev/20261212140643.47640-1-yanhaishuang@cmss.chinamobile.com/
-v1: https://lore.kernel.org/netdev/20261211045934.3948-1-yanhaishuang@cmss.chinamobile.com/
+> Then I started the timer and
+> cleared bit 4. Control, load and enable kept their values, but the
+> counter went to 0xffffffff and stayed there until bit 4 was set again.
 
-Haishuang Yan (3):
-  virtio_net: restore the MAC address on resume
-  virtio_net: restore the VLAN filter table on resume
-  virtio_net: keep the XDP program across suspend
+I guess you mean when you set bit 4 it started counting down from 0xffffffff? 
+Rather than revert to the pre-reset value?
 
- drivers/net/virtio_net.c | 149 +++++++++++++++++++++++++++++++--------
- 1 file changed, 121 insertions(+), 28 deletions(-)
+> For comparison, clearing the timer work-clock gate, bit 1, froze the
+> current count and resumed from that count when re-enabled. It did not
+> reset it to 0xffffffff.
 
+What does bit 0 do?
 
-base-commit: 035e8551018552be3eb2fd78c886a0f09d24363e
--- 
-2.43.0
+> So bits 3 and 4 look like two resets, one for
+> the registers and one for the counter, and not like two more clock
+> gates. All changed words were restored after the experiment.
+
+That matches the zx297520v3 hardware. It differs between peripherals, but as a 
+rule of thumb there is one reset for each clock line. So one reset equivalent 
+to wclk, which resets the working state - current counter in a timer for 
+example. And one reset equivalent to pclk, which resets registers that control 
+how the peripheral talks to the reset of the system - e.g. IRQ and DMA enable. 
+
+In my reset bindings and driver I expose only one reset. The driver then 
+clears / sets both bits when that reset is asserted / deasserted. That has two 
+practical reasons:
+
+1) The exact split between the two resets is fuzzy. In e.g. timers the two 
+resets have a somewhat clear separation of responsibilities, but in other 
+devices they don't. In some devices the pclk-linked reset merely acts as a bus 
+isolation bit and doesn't reset anything (so it is functionally 
+indistinguishable from pclk). In other devices, asserting one reset will reset 
+the entire device. In some devices, both resets need to be asserted to reset 
+the device and asserting just one will do nothing.
+
+2) Existing bindings for most peripherals expect one reset for the entire 
+device, e.g. dwc2, dwmac, dw-mshc.
+
+Cheers,
+Stefan
+--nextPart5BOR2kdqRNSGWFtnIS0dJQ
+Content-Type: application/pgp-signature; name="signature.asc"
+Content-Description: This is a digitally signed message part.
+Content-Transfer-Encoding: 7Bit
+
+-----BEGIN PGP SIGNATURE-----
+
+iQJPBAABCAA5FiEEQxb0tqoFWyeVMl1sPRO8yFRPGiIFAmsfp8YbFIAAAAAABAAO
+bWFudTIsMi41KzEuMTIsMiwyAAoJED0TvMhUTxoiASoQAKktPFfKlh+mwbzwbti+
+rwzumYykwaXj2JH+dCNyBFjQH10yCOGroOrY9C7YmQ0unfHliLcYFt1xFAhAAHx5
+YzOxHr5zAJ4dru8hpbRAcH0mzWRTaZIL5W2zSkI3dyyIeEfnxDJPatnmuuqJcNxm
+Fr2zgw3A3SJ0xNpfYgTcA7g9rdWTrH2N0L14h3WHQ8QOAkErjUH7TYADRq8+so1a
+O05AU+chHWVUvXREMTog98QKmk3aYEWaHpYjC91eWUSPNbd/log3wYONRavgH5hU
+EMgPvN2e5MzGrCOZOjwWfyVUdibpWcCQZb9T9OS9AWKk66ceQAK0vmAbQGcG+kXc
+tlzFtS8rcfmYBi+iCQy64WGm4TL/YghTCkbe8+PFAnUmVdQh7U/JTnk2Xhd/ipSG
+2mv/9bDqLoqgQD0LDt5La/5Cm+E26n9QcGf2yJ/R+zcsnpFMsk+4Akfi4R+LlY8K
+jIa2A64fBPniDj2RB8vpPcRtEFJqqoajly36VhLuThO5dNnYTRyhurkHTMl/6e/d
+wKvnvMQTB2+rdICDuqmVBk4HowFqPrT7Wbf36ImYxcB5E40Lb71Ki+Jnwl1L7DXS
+t8OZ5JQXIv2EnVVBmrVAsVAe+DBzc3F7p8hswlA0d+hfWcKxa5BrMkxUB+CYA8Pj
+ohl+JmWkkBRtEOiYbpJIGYSB
+=c0r5
+-----END PGP SIGNATURE-----
+
+--nextPart5BOR2kdqRNSGWFtnIS0dJQ--
 
 
 
