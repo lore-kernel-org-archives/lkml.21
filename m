@@ -1,59 +1,61 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=117.135.210.3
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=117.135.210.2
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797254830;
-	b=PtfebesLffvPG9NLkSbZlieADQ/rhIOX1j/Weew/dJ3gjWavOQbceN1f5Ve90aRqMg5A
-	 SMi0G9PAHv1WYhMDjeW17Oaz37FsP1qDouHdjvAYc/xA2XNWaisi8M2yG/MWKikafA6cm
-	 ssRyAxWaL2TgyqaHAO9diJZ6wDiEfdGkkXYZAZmADycC/xMY4jW/Ra/Bz8fEmo5UHKtlL
-	 QxaEQAz9c13Kt+R0zZCb5amQ0DWDIrJN71qEq1YVeO1avOi9O4AKv7gN9+RzVlAQxDKsg
-	 foD/OKo4GDWRLaBi7eWU1l9gq1a+D69v6/JP8eVOed2gWMxOg7n9QlgecnM9oWmiWYg==
+	t=1797254837;
+	b=XShHlkPuOO4zrKYZ8qWwsJzf3yyZZnrbUMvQDmzkWgSOTJ9bPp1j2a7GWRmaamj6JJks
+	 PL35iry9l0J6IQL8VBpMu/CJZtiNDZfBJiTvx40Wb97E33dR6ODknfDMXE+50dFO1IhH0
+	 qQNWB9Wn+95ysfrBNyvxHT5agLdiXkmB/DBqfasjpIOXTYAY6LzrC5UyekRdIIR3+kOyl
+	 diHP8wqH+IGfZ0XF5M77U3YP0p3VprM5YwsOzywB9r0INOv+dAN0/qBAlvqUlz1BdNLms
+	 n5g2sQ5tFe25ldn6kQyQCUZpQad2Hms26vr2XOUOBdZ3w2t9/v0qm47jfvkaG711e4g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797254830;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797254837;
 	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
 	 Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding:
 	 X-CM-TRANSID:X-Coremail-Antispam:X-CM-SenderInfo;
-	bh=mCKRmZ0v1NpSNZgPckP7ZTyuM/hVpVgPwDIjNn/eH4A=;
-	b=MNwh0VoQeW1lUb3G4+KOszlLLPBYwGfmetBTELlCLw8wEP9f0qbl7lsY5l927FKDnVuh
-	 /3e8o/s89ZUMiVzyjHCDsb6w7ZmuysTh4Ks9qGeexjTRhpkP3J2lJuOC5MMmFiaxVCxA3
-	 7BiUbDd7r3O5ZVKSc6rpi/OZo3UePI+SgQYV3bnRX1cVkiUJ6v37tgvHj9bzLgXbwX9aG
-	 HtK+4yLp06f6a5efT85WIvQ+xYlDd2Ubsk2QY2mx8mT/FVt6kcDmkKTi0CDXdACwSFjZW
-	 TfyL/JAxP//qnpwfQBoPF0DGr9dJVZ2HGuWghD3yTuTLI7zXGefkHvXVwlAF0keHcfA==
+	bh=QqCLwlFYpuNb1lIg0U88LLkIEKesjHOhMKWKyfJLLXc=;
+	b=Z1fRbO+yfFpbUbe7q3NWpB+IL0OsQ2qkM3m8LzkLv8CFtxuJ92iZ7QOolYdUpeSoYnFV
+	 vYQqjCMTkl2brYKP2yK6zohq/S44fHkHtHkE4d34NgcvyPUByHR/9sV01hJKdYly4L3+B
+	 MQ893Qa9KnEAYhwfF7UEtNj7HFeg/7e950UqOmUS4U26GjrGxbXcGEyjjCGomtXhHU73U
+	 P7Ita27JtCHqnPIvdokTUSaaMAt1wu1QIpLVcgyxL17clNgp/so1KWd3Fzz5GCOAp4X+N
+	 KWB6WR3SZKdMS84wMV2gMNs6qMpaRJ2akHNC1S0IQqtqV+3Vpl+O56xc3ub6IsYVHag==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=163.com;
 	spf=pass smtp.mailfrom=163.com;
-	dkim=pass header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=BWz7dp4X;
-	arc=none smtp.remote-ip=117.135.210.3
-Received: from m16.mail.163.com (m16.mail.163.com [117.135.210.3])
+	dkim=pass header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=JXtD1IsS;
+	arc=none smtp.remote-ip=117.135.210.2
+Received: from m16.mail.163.com (m16.mail.163.com [117.135.210.2])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 42203606A31D;
-	Mon, 14 Dec 2026 13:27:06 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 42203606A31D
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E6B36606A31D;
+	Mon, 14 Dec 2026 13:27:15 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E6B36606A31D
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=163.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=163.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=BWz7dp4X
+	dkim=pass (1024-bit key) header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=JXtD1IsS
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=163.com;
-	s=s110527; h=From:To:Subject:Date:Message-ID:MIME-Version; bh=mC
-	KRmZ0v1NpSNZgPckP7ZTyuM/hVpVgPwDIjNn/eH4A=; b=BWz7dp4Xx+dKC/JenY
-	MyEX//1nsQ00x2yRQjx8Teny/5kVtfYc70Q2ywYHTgiCyQk4AsUu50UA699/46Xt
-	d1CSJiGQAiCEsZ1jDYumwy7QzplKZcyU/ECEVwgplVoXUmWZWBJQw3X7SONPtlDn
-	nw1/lzlK34QdSVrs8NxDUN0Q4=
+	s=s110527; h=From:To:Subject:Date:Message-ID:MIME-Version; bh=Qq
+	CLwlFYpuNb1lIg0U88LLkIEKesjHOhMKWKyfJLLXc=; b=JXtD1IsSfIMCrtDz2l
+	oZYWQ/r1edHBoihKkJejPPQ/tw7p9BYs49u43WqAMPoHcEP4C0JXHTEbXPXaxipr
+	OxEGEt6pEsSZMS5AyDufp2/r8/EQ8GJoQsE5Wk+ns6TH9O5f3Uh3s3d7a23V9bgU
+	DUQyRyRA6lWx8bVH2RHO72wEE=
 Received: from user-VMware-Virtual-Platform.localdomain (unknown [])
-	by gzga-smtp-mtada-g0-2 (Coremail) with SMTP id _____wDX_6WZ7h9rRxPiOg--.37400S2;
-	Mon, 14 Dec 2026 21:26:49 +0800 (CST)
+	by gzga-smtp-mtada-g0-1 (Coremail) with SMTP id _____wC3lhJ97h9riGGlOg--.8191S2;
+	Mon, 14 Dec 2026 21:26:22 +0800 (CST)
 From: Ziheng Wei <zihengw03@163.com>
-To: Alex Deucher <alexander.deucher@amd.com>,
-	=?utf-8?q?Christian_K=C3=B6nig?= <christian.koenig@amd.com>,
-	David Airlie <airlied@gmail.com>,
-	Simona Vetter <simona@ffwll.ch>
-Cc: amd-gfx@lists.freedesktop.org,
-	dri-devel@lists.freedesktop.org,
-	linux-kernel@vger.kernel.org,
-	stable@vger.kernel.org
-Subject: [PATCH] drm/amdgpu: cancel bad page works before releasing virt RAS data
-Date: Mon, 14 Dec 2026 21:26:47 +0800
-Message-ID: <20261214132647.227888-1-zihengw03@163.com>
+To: Tony Nguyen <anthony.l.nguyen@intel.com>,
+	Przemek Kitszel <przemyslaw.kitszel@intel.com>,
+	Andrew Lunn <andrew+netdev@lunn.ch>,
+	"David S. Miller" <davem@davemloft.net>,
+	Eric Dumazet <edumazet@kernel.org>,
+	Jakub Kicinski <kuba@kernel.org>,
+	Paolo Abeni <pabeni@redhat.com>
+Cc: intel-wired-lan@lists.osuosl.org,
+	netdev@vger.kernel.org,
+	linux-kernel@vger.kernel.org
+Subject: [PATCH net] e1000e: clear buffer_info on ring setup failure and guard ring free
+Date: Mon, 14 Dec 2026 21:26:21 +0800
+Message-ID: <20261214132621.227871-1-zihengw03@163.com>
 X-Mailer: git-send-email 2.43.0
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
@@ -65,71 +67,110 @@ List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-X-CM-TRANSID:_____wDX_6WZ7h9rRxPiOg--.37400S2
-X-Coremail-Antispam: 1Uf129KBjvJXoWxZw48Cw4kXFWftryDKr45ZFb_yoW5Xw1fpr
-	Z5Xr98A3y8ZFyqgrnrua18Zr1xJrnrWr4xtw4Uuayagw13XF13tw1ktw1FqF9akrW7uF47
-	trZIqFWUZFyvvFJanT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
-	9KBjDUYxBIdaVFxhVjvjDU0xZFpf9x07jt6p9UUUUU=
-X-CM-SenderInfo: p2lkv0ljzqjqqrwthudrp/xtbC7hmE1Gsf7pmJ1wAA36
+X-CM-TRANSID:_____wC3lhJ97h9riGGlOg--.8191S2
+X-Coremail-Antispam: 1Uf129KBjvJXoWxWr1xWw4Dur43GF1rKF43Awb_yoW5ury7pr
+	WFgrWUJw10vrnrGrsrGFWrAFn5Aa15A3s5WFy2ywna9rWfAFy0qFyDAryj9ryUurn7W348
+	tr15Zw1xCFyDWwUanT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
+	9KBjDUYxBIdaVFxhVjvjDU0xZFpf9x07jGhFxUUUUU=
+X-CM-SenderInfo: p2lkv0ljzqjqqrwthudrp/xtbC7h59zWsf7n6GOgAA3Y
 
-On SR-IOV VFs, mailbox interrupt handlers schedule
-virt->req_bad_pages_work and virt->handle_bad_pages_work onto the global
-system workqueue. In particular, handle_bad_pages_work invokes
-amdgpu_virt_fini_data_exchange() and amdgpu_virt_init_data_exchange(),
-which reads and updates virt->virt_eh_data and schedules
-virt->vf2pf_work, while req_bad_pages_work invokes
-amdgpu_virt_fini_data_exchange() and amdgpu_virt_request_bad_pages().
+In e1000e_setup_tx_resources() and e1000e_setup_rx_resources(), the
+err path vfree()s ring->buffer_info without clearing the pointer to NULL.
+The ethtool offline self-test calls e1000e_open() without checking its
+return value and later calls e1000e_close(), which invokes
+e1000e_free_tx_resources() and e1000e_free_rx_resources(), causing
+use-after-free accesses and a double vfree() on buffer_info (or NULL
+dereference if guarded without checking buffer_info/desc).
 
-During teardown, amdgpu_device_ip_fini() calls
-amdgpu_virt_release_ras_err_handler_data() to free virt->virt_eh_data
-without canceling either work item first, allowing a concurrently running
-handle_bad_pages_work item to dereference freed virt_eh_data or re-arm
-vf2pf_work after amdgpu_device_fini_hw() already ran
-amdgpu_virt_fini_data_exchange().
-
-Cancel both bad-page work items and drain virt->vf2pf_work synchronously
-before clearing ras_init_done and reading virt->virt_eh_data so an
-in-flight handle_bad_pages_work cannot allocate a replacement
-virt_eh_data while teardown is waiting.
+Set buffer_info to NULL after vfree() in both setup error paths, and
+guard buffer_info and desc cleanup in e1000e_free_tx_resources() and
+e1000e_free_rx_resources().
 
 Compile-tested only on x86_64.
 
-Fixes: 5da3d8820dd3 ("drm/amdgpu: Implement Runtime Bad Page query for VFs")
-Cc: stable@vger.kernel.org
+Fixes: bc7f75fa9788 ("[E1000E]: New pci-express e1000 driver (currently for ICH9 devices only)")
 Signed-off-by: Ziheng Wei <zihengw03@163.com>
 ---
-Note for stable backports prior to d2fa0ec6e0ae ("drm/amdgpu: refactor bad_page_work for corner case handling"):
-  cancel virt->bad_pages_work instead of req_bad_pages_work and handle_bad_pages_work.
- drivers/gpu/drm/amd/amdgpu/amdgpu_virt.c | 12 +++++++++++-
- 1 file changed, 11 insertions(+), 1 deletion(-)
+ drivers/net/ethernet/intel/e1000e/netdev.c | 39 ++++++++++++++++++------------
+ 1 file changed, 24 insertions(+), 15 deletions(-)
 
-diff --git a/drivers/gpu/drm/amd/amdgpu/amdgpu_virt.c b/drivers/gpu/drm/amd/amdgpu/amdgpu_virt.c
-index 21a935d9d32d..100e9303287a 100644
---- a/drivers/gpu/drm/amd/amdgpu/amdgpu_virt.c
-+++ b/drivers/gpu/drm/amd/amdgpu/amdgpu_virt.c
-@@ -436,9 +436,19 @@ static void amdgpu_virt_ras_release_bp(struct amdgpu_device *adev)
- void amdgpu_virt_release_ras_err_handler_data(struct amdgpu_device *adev)
- {
- 	struct amdgpu_virt *virt = &adev->virt;
--	struct amdgpu_virt_ras_err_handler_data *data = virt->virt_eh_data;
-+	struct amdgpu_virt_ras_err_handler_data *data;
-+
-+	if (virt->req_bad_pages_work.func)
-+		cancel_work_sync(&virt->req_bad_pages_work);
-+	if (virt->handle_bad_pages_work.func)
-+		cancel_work_sync(&virt->handle_bad_pages_work);
-+	if (virt->vf2pf_work.work.func) {
-+		cancel_delayed_work_sync(&virt->vf2pf_work);
-+		virt->vf2pf_update_interval_ms = 0;
+diff --git a/drivers/net/ethernet/intel/e1000e/netdev.c b/drivers/net/ethernet/intel/e1000e/netdev.c
+index 6f85dab5c55c..36714aea8f6b 100644
+--- a/drivers/net/ethernet/intel/e1000e/netdev.c
++++ b/drivers/net/ethernet/intel/e1000e/netdev.c
+@@ -2370,6 +2370,7 @@ int e1000e_setup_tx_resources(struct e1000_ring *tx_ring)
+ 	return 0;
+ err:
+ 	vfree(tx_ring->buffer_info);
++	tx_ring->buffer_info = NULL;
+ 	e_err("Unable to allocate memory for the transmit descriptor ring\n");
+ 	return err;
+ }
+@@ -2422,6 +2423,7 @@ err_pages:
+ 	}
+ err:
+ 	vfree(rx_ring->buffer_info);
++	rx_ring->buffer_info = NULL;
+ 	e_err("Unable to allocate memory for the receive descriptor ring\n");
+ 	return err;
+ }
+@@ -2463,14 +2465,17 @@ void e1000e_free_tx_resources(struct e1000_ring *tx_ring)
+ 	struct e1000_adapter *adapter = tx_ring->adapter;
+ 	struct pci_dev *pdev = adapter->pdev;
+ 
+-	e1000_clean_tx_ring(tx_ring);
+-
+-	vfree(tx_ring->buffer_info);
+-	tx_ring->buffer_info = NULL;
++	if (tx_ring->buffer_info) {
++		e1000_clean_tx_ring(tx_ring);
++		vfree(tx_ring->buffer_info);
++		tx_ring->buffer_info = NULL;
 +	}
  
- 	virt->ras_init_done = false;
-+	data = virt->virt_eh_data;
+-	dma_free_coherent(&pdev->dev, tx_ring->size, tx_ring->desc,
+-			  tx_ring->dma);
+-	tx_ring->desc = NULL;
++	if (tx_ring->desc) {
++		dma_free_coherent(&pdev->dev, tx_ring->size, tx_ring->desc,
++				  tx_ring->dma);
++		tx_ring->desc = NULL;
++	}
+ }
  
- 	if (!data)
- 		return;
+ /**
+@@ -2485,17 +2490,21 @@ void e1000e_free_rx_resources(struct e1000_ring *rx_ring)
+ 	struct pci_dev *pdev = adapter->pdev;
+ 	int i;
+ 
+-	e1000_clean_rx_ring(rx_ring);
++	if (rx_ring->buffer_info) {
++		e1000_clean_rx_ring(rx_ring);
+ 
+-	for (i = 0; i < rx_ring->count; i++)
+-		kfree(rx_ring->buffer_info[i].ps_pages);
++		for (i = 0; i < rx_ring->count; i++)
++			kfree(rx_ring->buffer_info[i].ps_pages);
+ 
+-	vfree(rx_ring->buffer_info);
+-	rx_ring->buffer_info = NULL;
++		vfree(rx_ring->buffer_info);
++		rx_ring->buffer_info = NULL;
++	}
+ 
+-	dma_free_coherent(&pdev->dev, rx_ring->size, rx_ring->desc,
+-			  rx_ring->dma);
+-	rx_ring->desc = NULL;
++	if (rx_ring->desc) {
++		dma_free_coherent(&pdev->dev, rx_ring->size, rx_ring->desc,
++				  rx_ring->dma);
++		rx_ring->desc = NULL;
++	}
+ }
+ 
+ /**
 -- 
 2.43.0
 
-base-commit: 0c2bc7e77f8a46125d6da37a048612fe7dd4be24
+base-commit: 45bacdddb52a72fa32f4e46eb00b5f4219c46d97
 
