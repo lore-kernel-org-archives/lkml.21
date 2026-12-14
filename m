@@ -1,65 +1,54 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.231.139
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797208424;
-	b=ttRB1vjdxblYv6ilvrhsFa91GvBduZa0yBlFhL9JQxinCaO71VdY4xv3K91Cpp5DlRRf
-	 m7CUDwzQg/HUyn3GBHmA+KCD0C48gVtfIFQPdKwpzYjsrqfO6EwSgQA0xURoskbxEtkOO
-	 HAA298IBsEIivMw6Sz5KG0OkKA1mwb4kFwTO4CUw2dfpULAMGq8jg8cxs3HM3CcJyfXAy
-	 UIdio2Fsw3dsYOfhztTUkCWgCNn7JYQMFlksW3SqIuhuLQ3EpAGrFh1BiVsJL3WtFBydG
-	 wE6blhzfBNYS3Vjf7JYPXCrgxLovhIeTg+xUCJe+3LqTHi8il03NQlreBggQf2q5APw==
+	t=1797209025;
+	b=2pajy0p+m9GAnO3K8jfJSmKkVkZ8f+3X1Ib1lHZtIjAwC5Mpa2j9jWsPWbbEqUFABY2p
+	 M0TzkKlRgjpbFh9df4KRs+/OCeVkwjI72/+LRh9QCLJG2sxPiFPNleEK1IwKc/wffTMD0
+	 //D09sW7rD4TIGIATEDbO5uIAKsBDiExdglXEf6OBPL90JI3Kv3GbplJIY8PUUdaebn8Y
+	 fEGq6L8cqSc5g5XXDoZshqefHZqe7Ik0V2yolBbZvi1LCn4E9R99GWFgcYLtsGF1Qa44M
+	 1pLjrs+d3XHm9V2g55DWuNjB3iLBEHzutbcFFYS+k6fJemXRd1+IUDaZz5L0rFNkA6g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797208424;
-	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
-	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
-	bh=nzysRBb/8IWn6MnTOBPb3rZ/fw0aJOlH8e1MjNTuFLA=;
-	b=KroR4Z/AnXFGRUkmeMd+x/s1dcAfItUtXfa/GSiCeuBNu6vxdMv+GmBPY2BpJMyi47Jf
-	 Tgz73AICGLl2JrpDI90IDNBVvzuwToAf5N18hLQEdKSDm9quEWq1wzTTjT6UbACVA+WJS
-	 GKEHoJYK+5QUYkKvXcVofPN3W0fZ7mor0Iz2ZuCXqf4NIxDG8ibHyWblDBxyQnrTm+OO0
-	 esEXwKfByaoZo7uqkFO8DIiiyLKBpU6K74tWPg+lmBG1d7d8lvBI6r8LUA1poxh/QHAth
-	 PkTxnemmxFou+1ag7iUDsFk/NkI8HBmlOX1PpwcIO3lG661EmZKPHvjErlxECotziQg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797209025;
+	h=DMARC-Filter:Received:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
+	 X-Gm-Message-State:MIME-Version:X-Received:Date:
+	 X-Google-Appengine-App-Id:X-Google-Appengine-App-Id-Alias:Message-ID:
+	 Subject:From:To:Content-Type;
+	bh=Jl6IoivLeI4YBbFeJKU969wMVukd0P9bQzMLHRZemUg=;
+	b=YhlzSbUHXCmf/5EPT940etYhCVSipzUu1jN1vstEwnPcYeYdBQra3tkW9SjnIgswY1gX
+	 ryPOvgsNknH5BmgIKVzr/2pziOMm+mx09BtcsXF9zN3P72sV1XkYJh/0RySrQGsTcL44Y
+	 YT1lW+A7kvokjPJFIsqp/9L4tyr2g+qvJrz6K1ZN1t+GvwJqkTFKg+jIkbC11py/Li3Gq
+	 SVv7O/M2DUtHd/B+Q0pfJUS43U8ghOtQ4z/z0ioOCud3x6j0s4cHJB1wwNplmLW8SjW/9
+	 4Etp1PIcIIVnmXK5FngNDj8t6BYUefqrWizCPLjaVMc+SbpAWnR9iBjXyh20Hb6XRcg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=PGioxSV1;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=fail header.from=syzkaller.appspotmail.com;
+	spf=pass smtp.mailfrom=M3KW2WVRGUFZ5GODRSRYTGD7.apphosting.bounces.google.com;
+	arc=none smtp.remote-ip=74.125.231.139
+Received: from mail-oo2-f11.google.com (mail-oo2-f11.google.com [74.125.231.139])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AF204606A330;
-	Mon, 14 Dec 2026 00:33:44 +0000 (UTC)
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=PGioxSV1
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 683521F00936;
-	Mon, 14 Dec 2026 00:33:39 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797208424;
-	bh=nzysRBb/8IWn6MnTOBPb3rZ/fw0aJOlH8e1MjNTuFLA=;
-	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=PGioxSV1qsT2PXJPTceEsqrBCkXWOY2vnSAKSns9TXO1i+Pno9+xlLpqhs+fwZNma
-	 gCskKsHY2tVHqffDP2fJY7Pqcr7f5dUSHd+G3+0UKsTvx19aqy0Hj2yBLAay2gY3EO
-	 I3yirOgdNHVp1/kuWTRRkkaBb3j7kqxRzg85zDK/BOXJoQZvvFi77Ti5cwR2riadvo
-	 xg0evkDqp6eZHr4NvVL09idqQ17lUlb6ruVmmxsYWLFcfPCZBx7sf2G3sLqJKhDmpf
-	 tfsiaQNJONvVb5X6czLsOZezyG4OKDo2nKTsoOZib2/gShQ9Ngftj/39KV8n5qv1i1
-	 oLqFOuPnTGqlQ==
-From: Arnaldo Carvalho de Melo <acme@kernel.org>
-To: Namhyung Kim <namhyung@kernel.org>,
-	linux-perf-users@vger.kernel.org
-Cc: Ingo Molnar <mingo@kernel.org>,
-	Thomas Gleixner <tglx@linutronix.de>,
-	James Clark <james.clark@linaro.org>,
-	Jiri Olsa <jolsa@kernel.org>,
-	Ian Rogers <irogers@google.com>,
-	Adrian Hunter <adrian.hunter@intel.com>,
-	Clark Williams <williams@redhat.com>,
-	Arnaldo Carvalho de Melo <acme@kernel.org>,
-	Leo Yan <leo.yan@linaro.org>,
-	linux-kernel@vger.kernel.org,
-	Thomas Richter <tmricht@linux.ibm.com>,
-	Arnaldo Carvalho de Melo <acme@redhat.com>
-Subject: [PATCH v2 5/5] perf test: Skip the data symbol test when recording is not permitted
-Date: Sun, 13 Dec 2026 21:33:05 -0300
-Message-ID: <20261214003305.17578-6-acme@kernel.org>
-X-Mailer: git-send-email 2.54.0
-In-Reply-To: <20261214003305.17578-1-acme@kernel.org>
-References: <20261214003305.17578-1-acme@kernel.org>
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1A9B5606A327
+	for <linux-kernel@vger.kernel.org>; Mon, 14 Dec 2026 00:43:44 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 1A9B5606A327
+Authentication-Results: smtp.subspace.kernel.org; dmarc=fail (p=none dis=none) header.from=syzkaller.appspotmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=M3KW2WVRGUFZ5GODRSRYTGD7.apphosting.bounces.google.com
+Received: by mail-oo2-f11.google.com with SMTP id 006d021491bc7-71b9fb2b4beso1018544eaf.1
+        for <linux-kernel@vger.kernel.org>; Sun, 13 Dec 2026 16:43:44 -0800 (PST)
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797209024; x=1797813824;
+        h=content-type:to:from:subject:message-id:date:mime-version
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=Jl6IoivLeI4YBbFeJKU969wMVukd0P9bQzMLHRZemUg=;
+        b=atY4dFb6C3eGB/ACi7jATYQ9Upu8zCl+lW+ZTE2clVPjmT6FwAkxbRioHTE5Tk46YP
+         1uVzgZ6WlRbYTs2iVncT0Vuum+mJF8bWlmDIpFm4YBj9Jv8UL69SR4q/UeHlIfPND+4P
+         j9TGtgIjNuFrsjP36qL3E1z8KGJ9jjBfC9AbWs4kDorEQYptgN0zV7BhdkQEgjYuDnO4
+         QKWEfRcwkXnIXDw4uPq2O2RcgVHaYib0uTjNP31ndK6Y69ARxb4dKvDPmAES7ZyNvKY8
+         qRLDhi/yovVu+YmbP1aBB/rdmztMGzIHlhDSwkLFcCfxteozmFLx0VyJ7BOzDOFjZwYJ
+         I5tw==
+X-Forwarded-Encrypted: i=1; AL+hErFzUQR2QApZE93B0hRursVTEEaH6XRpMjEz+SfUts1vHKWfO2mzU0X2012dZ/D4y2k5yuVxlT2M0Cm4GxY=@vger.kernel.org
+X-Gm-Message-State: APuU4Z+t3HbjqbEK1o5zF5x8RslW4eejzZbQ/y+AontvK67vTjmrGBOf
+	lVkOuXhmXOHEL55D/DSkpvK2wU70ZB0VEi0esOg3SSVAxkpxBsSMnOlBY1vIZBU5zJ8Ei8yuxkp
+	y8aeAiIMgs2/ZIuw+7AdxstDmwjd1s/ZOkwUXmtPD7ShwDuWcOwzCVbftZBs=
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -69,78 +58,147 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+X-Received: by 2002:a05:6820:188a:b0:715:453:c6e2 with SMTP id
+ 006d021491bc7-71c623b4865mr4975957eaf.33.1797209024109; Sun, 13 Dec 2026
+ 16:43:44 -0800 (PST)
+Date: Sun, 13 Dec 2026 16:43:44 -0800
+X-Google-Appengine-App-Id: s~syzkaller
+X-Google-Appengine-App-Id-Alias: syzkaller
+Message-ID: <6b1f3bc0.a1cee5ca.f58e.01d5.GAE@google.com>
+Subject: [syzbot] [kernel?] KCSAN: data-race in desc_read / prb_reserve_in_last
+From: syzbot <syzbot+47fe5759330eb5583183@syzkaller.appspotmail.com>
+To: adilger.kernel@dilger.ca, jack@suse.cz, libaokun@linux.alibaba.com, 
+	linux-ext4@vger.kernel.org, linux-kernel@vger.kernel.org, 
+	ojaswin@linux.ibm.com, ritesh.list@gmail.com, syzkaller-bugs@googlegroups.com, 
+	tytso@mit.edu, yi.zhang@huawei.com
+Content-Type: text/plain; charset="UTF-8"
 
-The AMD branch records with '-C 0', which needs CPU event access
-denied to unprivileged users with kernel.perf_event_paranoid >= 1,
-and neither branch checked the record's exit status: check_result()
-then ran 'perf mem report' on an empty file and the test reported
-FAILED for an environment that simply cannot record.
+Hello,
 
-Probe with a trivial record using the same flags first, like
-data_type_profiling.sh, and exit 2 (skip) if it fails. If recording
-the workload itself fails, print the record's stderr and fail:
-perf record propagates the workload's exit status, so skipping on
-any record failure would mask a crashing workload. Also remove
-ERR_FILE in cleanup_files; it was created with mktemp on every run
-and never removed.
+syzbot found the following issue on:
 
-Fixes: 60abedb8aa902b06 ("perf test: Introduce script for data symbol testing")
-Cc: Leo Yan <leo.yan@linaro.org>
-Signed-off-by: Arnaldo Carvalho de Melo <acme@redhat.com>
+HEAD commit:    b3b75d4f18c4 Merge tag 'kbuild-fixes-7.4-3' of git://git.k..
+git tree:       upstream
+console output: https://syzkaller.appspot.com/x/log.txt?x=15fdbd9b580000
+kernel config:  https://syzkaller.appspot.com/x/.config?x=56904b035e217f5a
+dashboard link: https://syzkaller.appspot.com/bug?extid=47fe5759330eb5583183
+compiler:       Debian clang version 22.1.8 (1~deb13u5), Debian LLD 22.1.8
+
+Unfortunately, I don't have any reproducer for this issue yet.
+
+Downloadable assets:
+disk image: https://storage.googleapis.com/syzbot-assets/513855350936/disk-b3b75d4f.raw.xz
+vmlinux: https://storage.googleapis.com/syzbot-assets/4eeeaac5233e/vmlinux-b3b75d4f.xz
+kernel image: https://storage.googleapis.com/syzbot-assets/b2e90a57bad8/bzImage-b3b75d4f.xz
+
+AI-generated root cause summary:
+In kernel/printk/printk_ringbuffer.c, desc_read() locklessly copies struct
+prb_data_blk_lpos (desc->text_blk_lpos) via plain memcpy() whenever the initial
+descriptor state check (desc_read:A) sees a non-reserved state such as
+desc_committed. Concurrently, another CPU in prb_reserve_in_last() can reopen
+that desc_committed descriptor via desc_reopen_last() (transitioning state_var
+back to desc_reserved with the same descriptor ID) and modify
+d->text_blk_lpos.next via a plain write in data_realloc() (or both begin and
+next in data_alloc()). In addition to the unannotated concurrent accesses
+triggering KCSAN, if the writer finalizes the reopened descriptor via
+prb_final_commit() before desc_read() re-reads state_var at desc_read:E,
+desc_read() sees desc_finalized with the unchanged ID and fails to detect that
+text_blk_lpos was modified in between, returning stale or torn block positions.
+
+full analysis:  https://syzkaller.appspot.com/x/ai_root_cause?x=47fe5759330eb5583183
+
+IMPORTANT: if you fix the issue, please add the following tag to the commit:
+Reported-by: syzbot+47fe5759330eb5583183@syzkaller.appspotmail.com
+
+==================================================================
+BUG: KCSAN: data-race in desc_read / prb_reserve_in_last
+
+write to 0xffffffff87091ea0 of 8 bytes by interrupt on cpu 0:
+ data_realloc kernel/printk/printk_ringbuffer.c:1227 [inline]
+ prb_reserve_in_last+0xa0b/0xb50 kernel/printk/printk_ringbuffer.c:1494
+ vprintk_store+0x45b/0x910 kernel/printk/printk.c:2328
+ vprintk_emit+0x1a4/0x580 kernel/printk/printk.c:2455
+ vprintk_default+0x26/0x30 kernel/printk/printk.c:2494
+ vprintk+0x1d/0x30 kernel/printk/printk_safe.c:82
+ _printk+0x79/0xa0 kernel/printk/printk.c:2504
+ print_daily_error_info+0x28a/0x300 fs/ext4/super.c:3829
+ call_timer_fn+0x36/0x280 kernel/time/timer.c:1749
+ expire_timers kernel/time/timer.c:1800 [inline]
+ __run_timers kernel/time/timer.c:2375 [inline]
+ __run_timer_base+0x40c/0x610 kernel/time/timer.c:2387
+ run_timer_base kernel/time/timer.c:2396 [inline]
+ run_timer_softirq+0x31/0x70 kernel/time/timer.c:2406
+ handle_softirqs+0x109/0x310 kernel/softirq.c:669
+ __do_softirq kernel/softirq.c:703 [inline]
+ invoke_softirq kernel/softirq.c:542 [inline]
+ __irq_exit_rcu+0x40/0xf0 kernel/softirq.c:786
+ instr_sysvec_apic_timer_interrupt arch/x86/kernel/apic/apic.c:1062 [inline]
+ sysvec_apic_timer_interrupt+0x74/0x80 arch/x86/kernel/apic/apic.c:1062
+ asm_sysvec_apic_timer_interrupt+0x1a/0x20 arch/x86/include/asm/idtentry.h:674
+ __sanitizer_cov_trace_pc+0x5e/0x80 kernel/kcov.c:228
+ xas_find+0x3de/0x3f0 lib/xarray.c:1435
+ find_get_entry mm/filemap.c:2114 [inline]
+ find_lock_entries+0xd4/0x5d0 mm/filemap.c:2218
+ shmem_undo_range+0x1dd/0xd10 mm/shmem.c:1382
+ shmem_truncate_range mm/shmem.c:1536 [inline]
+ shmem_evict_inode+0x140/0x500 mm/shmem.c:1680
+ evict+0x301/0x570 fs/inode.c:829
+ iput_final fs/inode.c:2036 [inline]
+ iput+0x44f/0x5d0 fs/inode.c:2085
+ dentry_unlink_inode+0x29a/0x2b0 fs/dcache.c:510
+ dentry_kill+0x135/0x4f0 fs/dcache.c:857
+ finish_dput+0x16/0x1d0 fs/dcache.c:1032
+ dput+0x43/0x50 fs/dcache.c:1073
+ __fput+0x45c/0x660 fs/file_table.c:520
+ fput_close_sync+0xd5/0x1d0 fs/file_table.c:618
+ filp_close_sync fs/open.c:1574 [inline]
+ __do_sys_close fs/open.c:1597 [inline]
+ __se_sys_close fs/open.c:1584 [inline]
+ __x64_sys_close+0x55/0xf0 fs/open.c:1584
+ x64_sys_call+0x812/0x2550 arch/x86/include/generated/asm/syscalls_64.h:4
+ do_syscall_x64 arch/x86/entry/syscall_64.c:61 [inline]
+ do_syscall_64+0x11e/0x3a0 arch/x86/entry/syscall_64.c:89
+ entry_SYSCALL_64_after_hwframe+0x77/0x7f
+
+read to 0xffffffff87091e98 of 16 bytes by task 3001 on cpu 1:
+ desc_read+0xfe/0x220 kernel/printk/printk_ringbuffer.c:495
+ desc_read_finalized_seq kernel/printk/printk_ringbuffer.c:1930 [inline]
+ prb_read kernel/printk/printk_ringbuffer.c:1978 [inline]
+ _prb_read_valid+0x125/0x610 kernel/printk/printk_ringbuffer.c:2168
+ prb_read_valid+0x3c/0x60 kernel/printk/printk_ringbuffer.c:2240
+ syslog_print+0x104/0x550 kernel/printk/printk.c:1612
+ do_syslog+0x52b/0x7f0 kernel/printk/printk.c:1763
+ __do_sys_syslog kernel/printk/printk.c:1855 [inline]
+ __se_sys_syslog kernel/printk/printk.c:1853 [inline]
+ __x64_sys_syslog+0x41/0x50 kernel/printk/printk.c:1853
+ x64_sys_call+0x1d36/0x2550 arch/x86/include/generated/asm/syscalls_64.h:104
+ do_syscall_x64 arch/x86/entry/syscall_64.c:61 [inline]
+ do_syscall_64+0x11e/0x3a0 arch/x86/entry/syscall_64.c:89
+ entry_SYSCALL_64_after_hwframe+0x77/0x7f
+
+Reported by Kernel Concurrency Sanitizer on:
+CPU: 1 UID: 0 PID: 3001 Comm: klogd Not tainted syzkaller #0 PREEMPT(lazy) 
+Hardware name: Google Google Compute Engine/Google Compute Engine, BIOS Google 11/25/2026
+==================================================================
+
+
 ---
- tools/perf/tests/shell/test_data_symbol.sh | 26 +++++++++++++++++++---
- 1 file changed, 23 insertions(+), 3 deletions(-)
+This report is generated by a bot. It may contain errors.
+See https://goo.gl/tpsmEJ for more information about syzbot.
+syzbot engineers can be reached at syzkaller@googlegroups.com.
 
-diff --git a/tools/perf/tests/shell/test_data_symbol.sh b/tools/perf/tests/shell/test_data_symbol.sh
-index 8d47f14a8802728f..f26a1ec864a1d76f 100755
---- a/tools/perf/tests/shell/test_data_symbol.sh
-+++ b/tools/perf/tests/shell/test_data_symbol.sh
-@@ -46,7 +46,7 @@ check_result() {
- cleanup_files()
- {
- 	echo "Cleaning up files..."
--	rm -f ${PERF_DATA}
-+	rm -f ${PERF_DATA} ${ERR_FILE}
- }
- 
- trap cleanup_files exit term int
-@@ -80,12 +80,32 @@ if (($is_amd >= 1)); then
- 		fi
- 	fi
- 
-+	# Probe with a trivial workload, with the same flags as the real
-+	# record below: '-C 0' needs CPU event access, denied to
-+	# unprivileged users with kernel.perf_event_paranoid >= 1. An
-+	# environment that cannot record at all is a skip, not a failure
-+	# of the symbol resolution; failing to record the workload
-+	# itself, checked below, is a failure.
-+	if ! perf mem record -o /dev/null -C 0 -- true 2>/dev/null
-+	then
-+		echo "Skip: cannot record memory events on this system"
-+		exit 2
-+	fi
-+
- 	# perf mem/c2c internally uses IBS PMU on AMD CPU which doesn't
- 	# support user/kernel filtering and per-process monitoring on older
- 	# kernels, spin program on specific CPU and test in per-CPU mode.
--	perf mem record -vvv -o ${PERF_DATA} -C 0 -- taskset -c 0 $TEST_PROGRAM 2>"${ERR_FILE}"
-+	perf mem record -vvv -o ${PERF_DATA} -C 0 -- taskset -c 0 $TEST_PROGRAM \
-+		2>"${ERR_FILE}" || { cat "${ERR_FILE}" >&2; exit 1; }
- else
--	perf mem record -vvv --all-user -o ${PERF_DATA} -- $TEST_PROGRAM 2>"${ERR_FILE}"
-+	if ! perf mem record --all-user -o /dev/null -- true 2>/dev/null
-+	then
-+		echo "Skip: cannot record memory events on this system"
-+		exit 2
-+	fi
-+
-+	perf mem record -vvv --all-user -o ${PERF_DATA} -- $TEST_PROGRAM \
-+		2>"${ERR_FILE}" || { cat "${ERR_FILE}" >&2; exit 1; }
- fi
- 
- check_result
--- 
-2.56.0
+syzbot will keep track of this issue. See:
+https://goo.gl/tpsmEJ#status for how to communicate with syzbot.
 
+If the report is already addressed, let syzbot know by replying with:
+#syz fix: exact-commit-title
 
+If you want to overwrite report's subsystems, reply with:
+#syz set subsystems: new-subsystem
+(See the list of subsystem names on the web dashboard)
+
+If the report is a duplicate of another one, reply with:
+#syz dup: exact-subject-of-another-report
+
+If you want to undo deduplication, reply with:
+#syz undup
