@@ -1,64 +1,65 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=64.215.233.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797282138;
-	b=q17vdF2NbKhyf3OyLyGSaRMMy9KInmEok+A82Dofbt+9lVQ/aN5YNq1aBf7MO1uwF/wu
-	 /U4oYdYKJUXKntTLbvasMCPaWvpdgzcEFDhBAkMku7gII4Rk+nZ4v7Ir9yA1XpTlhYol3
-	 UDyplq5CyHzG/6qm2ZbXxQvFdvmX50B6Gc8LPsqBUURG8CwLjoPqAqlaH4sQGzj7gE0aq
-	 HP3ZBKEVc1OxurNZ4J2CBl2pWSpZfxXjoEEA7gY7NF1u7j0jdp7CkHVBSfggJEl51xWHu
-	 ZsLaf/iLF0m40hkIIopmHmwdAlnr50MpR8hsMkgwVB2KW4M8GYIiOLIgdOPZWbAmEEg==
+	t=1797282166;
+	b=BIPUrpe020ZU/qalV2O7XbWyLRkkffwh3EFki4zOwhhTPC9r9XwxWzLs0ElNwouZx01S
+	 lnUvNtGJnc0uFMf8/eeMp1I6GauOY7CZsrMJOCqPFet89Udc5crBsNIJRSYxHi+nrUQIq
+	 7gFjKQ+KVZJw0oq7JuWpce7ZV30uQlfH0kZogiJsK4FLIruo3BPqaV/dxgqEACfx1Z1N3
+	 xJafIqMpZz5hBnN03vVW7Ms395wYSiUPhNbxu/zsq7PPvX0tseuylS5kX/cq20Va+WUYb
+	 eBodiQ7fQVTwpDku5I+65FFnsrq08xrnn7OhyPHVEfmmZmnW+HAWYnidAZN2dRa2C5w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797282138;
-	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
-	 In-Reply-To:References:X-sashiko-severity:Content-Type:
-	 Content-Transfer-Encoding:MIME-Version;
-	bh=ivv6bwsy4nCedElP4Lu6qXhHojmMwScapEtVZPCc5qU=;
-	b=EitulVTrO3vtEfANZwApMuS7cg84w247hmxvhhw/PkpjySwnXmvCh5moLQsh1V4c3vej
-	 cQbZwKhbZ7s6dIDBUd5AzQkIJkUwwQSUKbUCBvYHaGWRfhU0H1todGAAPybwd15FkeQ3C
-	 wHcLQQo/ggpGfWMMQSpiOBli8S0hx5Rf8ADpJvt5LW3g+tEvE/K1SGjeRfyeWxMFvfeTG
-	 IOcdG/W0h6m19eJT3R3KM4iw93K2wTgVbmDaef40XmzQ3tYRfB4rRI1481i14apjFtHh7
-	 CtLBQalbDVaClG6wloFxZtI2h6wyaIBnYbAPJhSnmSCizGg+LsFULJKW6UcYpNFZg7Q==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797282166;
+	h=DMARC-Filter:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:
+	 X-Mailer:In-Reply-To:References:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=Dwie7zzbzkRxFo09H7TPEvgYgZj+GrWKVcmPYA7JtyE=;
+	b=BClyFQ2JxNYY6Hhx+5VfS1mLOuLeqcCBGHgOPr3NsE056y89oXCUZM9oqQCAgDzKyojc
+	 HBsPisfniZzzNsgZs/7ZFXQ7eIusMA4c6SVEAUE97GixltOBbPPhFinthwiTQaUBopXZl
+	 Jx1yZhw8ne40NASJIm2X5t+6IeJPoyMxHXfgHHYhwhOcwoPdwe7mQbGnhfM6ynkdPAKST
+	 qU71eKLAH/rFCTcOVVDArY3no6yzAxvABNADaaFiL6khqun2f9Bn/AtctTiRwT42kAU5A
+	 XtFoE2pyRQHXRT69biz3GX9vgj8T/F5tkHbzX2EcD2MHZMvq8qRZ+t5GrhvSWLuowpg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=cy21oaQR;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=janestreet.com;
+	spf=pass smtp.mailfrom=janestreet.com;
+	dkim=pass header.d=janestreet.com header.i=@janestreet.com header.a=rsa-sha256 header.s=waixah header.b=YADFMppa;
+	arc=none smtp.remote-ip=64.215.233.18
+Received: from mxout5.mail.janestreet.com (mxout5.mail.janestreet.com [64.215.233.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0E162606A332;
-	Mon, 14 Dec 2026 21:02:18 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8ABC9606A31D
+	for <linux-kernel@vger.kernel.org>; Mon, 14 Dec 2026 21:02:45 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8ABC9606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=janestreet.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=janestreet.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=cy21oaQR
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id B74B41F0156F;
-	Mon, 14 Dec 2026 21:02:16 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797282137;
-	bh=ivv6bwsy4nCedElP4Lu6qXhHojmMwScapEtVZPCc5qU=;
-	h=Subject:From:To:Cc:Date:In-Reply-To:References;
-	b=cy21oaQRviaZov23XS9cSkgGKcCvWvzAtLJMQw4745tr89LWzEZMTuhRKqmHVhY7H
-	 UAmGSJal3D6Xw1Fg8X5MWORXeUF4qzQJNfP8wgyN8wof8K9FzeWqK3dLGNGgB4L/3r
-	 DIFq/lCltI8nCubuX4MYAsq07Lzr4GAu5+YD0E3PxFqLv/ifMIhBba9jxcCzFBepwU
-	 L2WLtJoPY+L2Q0ByRNhUskxow9gW5rXvUgQfm/FCYjDC8aJ/BlMbSVpgcXAkKEGKjR
-	 6a6OsnW2fNgAEtHE5A+T5wiewtBFQKoomsUyxAhTmUGCnoZWW+B2OEQngALaG7n4cv
-	 JjkWaSsmzzpBg==
-Subject: Re: [PATCH net-next v7 2/2] net: stmmac: Add glue layer for Synaptics
- SL2610 SoC
-From: netdev-bot+sashiko@kernel.org
-To: jszhang@kernel.org
-Cc: andrew@lunn.ch, hkallweit1@gmail.com, linux@armlinux.org.uk,
- davem@davemloft.net, edumazet@google.com, kuba@kernel.org, pabeni@redhat.com,
- robh@kernel.org, krzk+dt@kernel.org, conor+dt@kernel.org,
- sebastian.hesselbarth@gmail.com, maxime.chevallier@bootlin.com,
- mcoquelin.stm32@gmail.com, alexandre.torgue@foss.st.com,
- netdev@vger.kernel.org, devicetree@vger.kernel.org,
- linux-kernel@vger.kernel.org, linux-arm-kernel@lists.infradead.org,
- richard.genoud@bootlin.com
-Date: Mon, 14 Dec 2026 21:02:16 +0000
-Message-ID: <179728213625.3136.17431840282018644955@kernel.org>
-In-Reply-To: <20261211145940.9010-3-jszhang@kernel.org>
-References: <20261211145940.9010-3-jszhang@kernel.org>
-X-sashiko-severity: Medium
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 8bit
+	dkim=pass (2048-bit key) header.d=janestreet.com header.i=@janestreet.com header.a=rsa-sha256 header.s=waixah header.b=YADFMppa
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=janestreet.com;
+  s=waixah; t=1797282164;
+  bh=Dwie7zzbzkRxFo09H7TPEvgYgZj+GrWKVcmPYA7JtyE=;
+  h=From:To:Cc:Subject:Date:In-Reply-To:References;
+  b=YADFMppaPo498k2xGaiJ257uJ+naF4B7sg8R7DlG/TvJFuraLPGlEdBSA4vewhYN4
+  yhmrbDO00L2MuI1WcQX6p/XhgSzjOsFICyz+IC9e0Smh1WyuUM/55ltYNc7YZtj8Vz
+  XkOgHXXdUEQ5YQrcHxCDVNVahnwv6cprsA1iHuhlxd8vE+pgwikDsahFj4CV0KInVY
+  Nt2rP0AR/TqHTLMw3Ec6esRcPxwvYfV3WZM/X9vX/QxgNMTfC1IXHtCQmeBSFcrFkx
+  PRZaA9/xeMjwKdowo9l3vTz7GdsY7+L6rmY+XypcJm9atsP0CGNCeM3HNPfBTzbjEI
+  jeCSF6k10mPrg==
+From: Eric Hagberg <ehagberg@janestreet.com>
+To: ericyunlinchiang@gmail.com
+Cc: ehagberg@janestreet.com,
+ 	jaschu@janestreet.com,
+ 	linux-kernel@vger.kernel.org,
+ 	linux-raid@vger.kernel.org,
+ 	magiclinan@didiglobal.com,
+ 	regressions@lists.linux.dev,
+ 	song@kernel.org,
+ 	xiao@kernel.org,
+ 	yukuai@fygo.io
+Subject: Re: [PATCH RESEND 0/3] md/raid10: fix old data left by skipped and interrupted sync
+Date: Mon, 14 Dec 2026 16:02:44 -0500
+Message-ID: <20261214210244.3643790-1-ehagberg@janestreet.com>
+X-Mailer: git-send-email 2.43.7
+In-Reply-To: <20261209041400.1839664-1-ericyunlinchiang@gmail.com>
+References: <20261209041400.1839664-1-ericyunlinchiang@gmail.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -68,104 +69,28 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+Content-Transfer-Encoding: 8bit
 
-Thank you for your contribution! Sashiko AI review found 1 potential
-issue(s) to consider.
+On Wed, Dec 09, 2026, Eric Yun Lin Chiang wrote:
+> You asked for a check, so here is an independent run, including ARM32.
+[...]
+> Tested-by: Eric Yun Lin Chiang <ericyunlinchiang@gmail.com> # x86_64 and ARM32 QEMU; resync-abort not run on ARM32
 
-Critical: 0 · High: 0 · Medium: 1 · Low: 0
+Thanks for running these. We will carry the Tested-by in v2 if there is
+one.
 
-If you believe none of the issues are legitimate, please reply to each
-issue of Medium severity or higher and explain why the AI is wrong.
-If any of them are legitimate and you plan to respin, please let patchwork
-know by including "pw-bot: cr" as a separate line at the end of your reply
-(one such reply per series is enough).
+> On your first question, one data point for raid1: I added a raid1
+> version of recovery-abort-far [...] It passes on base and with the
+> series on both architectures, one run each.
 
-- [Medium] The clock description in the SL2610 binding conflicts with how
-  the stmmac core uses that clock, and the new glue driver does not…
+That is useful. It suggests raid1 does not need the same abort
+handling, at least in that case, so a generic version in md-bitmap.c
+would mostly serve raid10.
 
---
+Song, Yu: does keeping the abort handling in raid10.c work for you, or
+would you prefer it in md-bitmap.c? If you are happy with the current
+form, we can send v2 with the commit message fixes from the sashiko
+review.
 
-net: stmmac: Add glue layer for Synaptics SL2610 SoC
-
-This adds a glue driver for the DesignWare GMAC controllers in the
-Synaptics SL2610 SoC. It configures the PHY interface mode through the
-system controller and selects which MAC drives the shared external MDIO
-bus, using a driver-wide atomic claim so that only one MAC can provide
-it.
-
-> diff --git a/drivers/net/ethernet/stmicro/stmmac/dwmac-syna.c b/drivers/net/ethernet/stmicro/stmmac/dwmac-syna.c
-> new file mode 100644
-> index 0000000000000..07f60e152d444
-> --- /dev/null
-> +++ b/drivers/net/ethernet/stmicro/stmmac/dwmac-syna.c
-
-[ ... ]
-
-> +static int syna_dwmac_probe(struct platform_device *pdev)
-> +{
-
-[ ... ]
-
-> +	dwmac->dev = &pdev->dev;
-> +	dwmac->plat = plat;
-> +	plat->bsp_priv = dwmac;
-> +	plat->init = syna_dwmac_init;
-> +	plat->set_phy_intf_sel = syna_dwmac_set_phy_intf_sel;
-
-[Severity: Medium]
-Will the stmmac core use the wrong CSR clock rate on this SoC?
-
-The SL2610 binding (syna,sl2610-dwmac.yaml) describes the stmmaceth clock
-like this:
-
-    MAC reference clock, divided by two by the SL2610 clock logic
-    before reaching the MAC. [ ... ] The reference clock must run at
-    250 MHz for RGMII or 100 MHz for RMII.
-
-It also lists pclk separately as the "Peripheral register interface
-clock".
-
-The stmmac core treats plat->stmmac_clk as the CSR clock and uses its
-undivided rate directly. One example is dwmac4_core_init():
-
-	clk_rate = clk_get_rate(priv->plat->stmmac_clk);
-	if (clk_rate >= 1000000)
-		writel((clk_rate / 1000000) - 1,
-		       ioaddr + GMAC4_MAC_ONEUS_TIC_COUNTER);
-
-The same rate is also used in these places:
-
-  stmmac_clk_csr_set(), to pick the MDC divider when plat->clk_csr is
-  not set
-  stmmac_usec2riwt() and stmmac_riwt2usec(), for rx-usecs coalescing
-  stmmac_safety_feat_configuration(), for csr_clk_mhz
-
-syna_dwmac_probe() does not set plat->clk_csr. It also does nothing else
-to account for the divide-by-two or for the separate pclk.
-
-If the divided clock feeds the CSR domain, the 1us tick is programmed as
-249 instead of 124 for RGMII, or 99 instead of 49 for RMII. The EEE LPI
-timers would then run twice as long, and the RIWT conversions would be
-off by a factor of two.
-
-If pclk is the real CSR clock, all of these calculations are based on an
-unrelated clock. In RMII mode, stmmac_clk_csr_set() picks the /42 divider
-for 100 MHz. That would drive MDC above the IEEE 802.3 limit of 2.5 MHz
-whenever pclk runs faster than about 105 MHz.
-
-Should the glue set plat->clk_csr and adjust the other derived values?
-Or should the binding's clock description be brought in line with what
-the core expects from the stmmaceth clock?
-
-> +
-> +	ret = syna_dwmac_claim_mdio(dwmac);
-> +	if (ret)
-> +		return ret;
-> +
-> +	return devm_stmmac_pltfr_probe(pdev, plat, &stmmac_res);
-> +}
-
-[ ... ]
-
--- 
-Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261211145940.9010-1-jszhang%40kernel.org
+Thanks,
+-Eric
