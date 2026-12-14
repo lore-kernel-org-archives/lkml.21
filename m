@@ -1,49 +1,65 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797251250;
-	b=pbhwQT8h8SIlQbXUQFZu0asEiuTDT/VxQKa171ivkScg0egJK0r4iuyoPFFt4EAjSj8s
-	 ShEQpenJv9EP9MtJroCZhvL8uGoaqq8W6sZfyMDktExpE/NzsT+F4h0U4pJtsyjSFvHmv
-	 FtTvYQNpP8Iz6xHxV6dJYRq8SctbyQYRQFA1OmjUZaI+BE7gP2MVcGm/4AbvBEaIH3n7r
-	 sLg3QfMOU3id3j5bGz+oqP0zrOQNRGTuhfABKjwDE4rO1eR36i3SU+90tASBrANfrkh69
-	 enCCOwmDfgFqzHdr52fEFBE6UFLa+hkUvl/AE1LJ9xPUkC6VNaudp+ZamuWn3hswlRA==
+	t=1797251268;
+	b=a/zaIqFVYWYs6D/A4t29123eG2jYNXh4gug7FpaIB+aQlhrksbLEHCzVVW+eeXSiDRDz
+	 DkOxjh92Ejr/mJVcFhW/OWwSp9iy551dFvyKPnFzApR2LiAsCtvXu60bAIST/A3IwCYEE
+	 lYIB5mw9YZRkwkjn0CR7MYiLWsJ5PGZ6dPotQtTuPoJWhoFv8UPBs9D7RvcV9fO2ZrGCC
+	 ppLOOkMiKTWLj8gpJ4wolUTZoPHX8TXhgdTQOLCwWE03FBOy4FaOewR8Jk0PKfNU67ezB
+	 lZ5hUcocAdb32kOsuM+AeiqsHfxH0tGOjbr0uQR/wOF5k0/7v+/aNqh28Q+a8sOqLJA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797251250;
-	h=Received:DKIM-Signature:From:Date:Subject:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding:Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:
-	 X-Mailer;
-	bh=134rk8LjDx8Rc7VVPI2mrQQAZEKEV7L7CVr7SST6gdw=;
-	b=eTXJ4jfahTvrmr/EqgEM0bJ9KXaJBctTn8GEMIIPclm6BVYT0LERKt7boJPq95oBAU/B
-	 UeaTQ0Dm4yS6rh8Du9apNMQMgHRDqMvRfnNsFtel/fLzxdR3dDxoYtrvCnkrssKHy3Bea
-	 8NLL3JDT5kIASyrXqdM5qIv74alK4dYNjO//Ffl6yPGxNSEUYcN5QCeKK8bwrlTKUelqb
-	 wv/D5/27g/twrzeGOAz2MGaDpo4hJCpuViOd656n2vX3UMMlydHOI/nmPtk8sAWjtrJPj
-	 vZpsJF3qitnYQ/gUIgq7nR+v1sdgdkkALxxTngNe8956mKwP0SiC8i8pMhCIWcyqnCw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797251268;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=aBennC1F6K83vhO9Gv9RwUgFmuak37ht5x9CqVDF3/A=;
+	b=n3FiVF4GVZdFchTUbRLndPjhc/l26pgBOaf2BOR1ksn67RoIGpEfDLe/b2mRKBB5nnuS
+	 QCiEf2hlELD89m9CH2XbxTnTdGSkFWDbvZX+AGryyE90kZ7ACL1v+T3CN1oYqd+IVygfb
+	 UwAezoo3rYCWM0sVKD7PPGnyeBOaQZrAxbi6FgCE46G5DJTUjiX9sX5CbQGL30Q+TbSp8
+	 sy7gJ8+krR1jSn2fNoVnS1Q2DtwWWCdoWRtjVKCfC2abkGxHJZSMv3RvGI/gxV1D+MhA1
+	 mVMZcKLZAwi7UD2oKVZtfQ/C5GL1/Hrmqs3m75pehF9tW4oP5It8oGUY4sOgg4PSsmA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=oJTZog3c;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=FHQQ7dh4;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3252D606A31D
-	for <linux-kernel@vger.kernel.org>; Mon, 14 Dec 2026 12:27:29 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with UTF8SMTPS id A353B606A31D;
+	Mon, 14 Dec 2026 12:27:48 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=oJTZog3c
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 5A2BB1F00936;
-	Mon, 14 Dec 2026 12:27:28 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=FHQQ7dh4
+Received: by smtp.kernel.org (Postfix) with UTF8SMTPSA id AD4B21F00936;
+	Mon, 14 Dec 2026 12:27:47 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797251249;
-	bh=134rk8LjDx8Rc7VVPI2mrQQAZEKEV7L7CVr7SST6gdw=;
-	h=From:Date:Subject:To:Cc;
-	b=oJTZog3cHpKSeTho5ZSYRwrXomYIqpKHutQpzQIrffyxniDvndb1CxQNADjsz89uA
-	 Ga9NOGrRE51NGe0jKvrSHaNoKTIvFp55pZ+RgfZf9wR9Uxhmp86usxYYSnookbLLVF
-	 mFbn8Qtl5E+peLQzlkGdPKDMkIiaWNYfKQcCL85MynC6oDSlKNdFqwcF3V2jh8OXCO
-	 CfdHEUfNLejxgwjufM7EMFMLyrOoj1kEORDxgQ/VEsgF8gDs9rYhcZaKeweBD5D4mw
-	 uahqZqWw0e8IWpJPwCRbG6rpFPc7R9zJ3l9fRgM0COxKOMaPMzvqoF5x6M8uUS8KJu
-	 Y6t0C3Q7+UkEw==
-From: "Mike Rapoport (Microsoft)" <rppt@kernel.org>
-Date: Mon, 14 Dec 2026 14:27:25 +0200
-Subject: [PATCH] MAINTAINERS: add tree for execmem, secretmem and
- userfaultfd
+	s=k20260515; t=1797251268;
+	bh=aBennC1F6K83vhO9Gv9RwUgFmuak37ht5x9CqVDF3/A=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=FHQQ7dh43cX6FqsWRw7nVmgLckoE0Vb6H5c9Ehpt+QyQnOx8Gu+6Shfo4j3yawQJZ
+	 ax2diGWV3n0Uvu34SvgdSmXduT9r39kzMMHStkQ0goWJ7TGuCA7CTHURd2R4owP/90
+	 1F+Kb95+9fAu9EeeKFqjo1PDpJrn73JPPIlUiM9kj3gc7oh63vqerWjtFBIpd7Qs1f
+	 CuoOpTAp2s+McWv1AZCPKmwi+ZooogFK2cFwjhYsIiRyKuWc8NiakFDVM+21sYvVIW
+	 R2CxMLNrZTTSdbulC+Ir/Ft6FvejtQi7Wd6rKrdK4P4o5rt1oAvnAqGq2rnG2OdBxh
+	 Ea9WvzdT99dMg==
+Date: Mon, 14 Dec 2026 14:27:44 +0200
+From: Jarkko Sakkinen <jarkko@kernel.org>
+To: Lukas Wunner <lukas@wunner.de>
+Cc: Eric Biggers <ebiggers@kernel.org>, keyrings@vger.kernel.org,
+	linux-crypto@vger.kernel.org, linux-kernel@vger.kernel.org,
+	linux-security-module@vger.kernel.org,
+	David Howells <dhowells@redhat.com>,
+	"David S. Miller" <davem@davemloft.net>,
+	Herbert Xu <herbert@gondor.apana.org.au>,
+	Ignat Korchagin <ignat@linux.win>, James Morris <jmorris@namei.org>,
+	Marek =?iso-8859-1?Q?Beh=FAn?= <kabel@kernel.org>,
+	Paul Moore <paul@paul-moore.com>,
+	"Serge E. Hallyn" <serge@hallyn.com>
+Subject: Re: [PATCH v3] KEYS: keyctl: Introduce optional
+ CONFIG_ASYMMETRIC_KEY_PKEY
+Message-ID: <ax_gwCCvOy5kjH6m@kernel.org>
+References: <20261212232652.4115402-1-jarkko@kernel.org>
+ <ax5wT1ZmN5pjNR4C@wunner.de>
+ <20261214032500.GA2112@sol>
+ <ax-9I9cPMVvCongk@wunner.de>
+ <ax_QxYVfp_QHNDsK@kernel.org>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -53,70 +69,41 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-Message-Id: <20261214-weirdos-v1-1-699b26b65b3f@kernel.org>
-X-B4-Tracking: v=1; b=H4sIAAAAAAAC/yWM0QrCMBAEf6Xcs0ETRdFfkT5cktWekFRy1Qql/
- 26ij7PM7EKKIlC6dAsVvEVlzBXspqMwcL7DSKxMbueO1tmDmSEljmosomM+nYE9U7WfBTf5/J6
- u/Z/15R8IU8ub4VlhfOEchjalNE5pm5LJmGldvxF+0M6KAAAA
-X-Change-ID: 20261214-weirdos-1ed2aa79ee3a
-To: Andrew Morton <akpm@linux-foundation.org>
-Cc: Mike Rapoport <rppt@kernel.org>, Peter Xu <peterx@redhat.com>, 
- David Hildenbrand <david@kernel.org>, linux-kernel@vger.kernel.org, 
- linux-mm@kvack.org
-X-Mailer: b4 0.16.1-dev
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <ax_QxYVfp_QHNDsK@kernel.org>
 
-I'm going to start picking patches for these components. They really don't
-belong to memblock or anywhere else for that matter, but having a separate
-tree per each is too much.
+On Mon, Dec 14, 2026 at 01:19:37PM +0200, Jarkko Sakkinen wrote:
+> On Mon, Dec 14, 2026 at 10:55:47AM +0100, Lukas Wunner wrote:
+> > On Sun, Dec 13, 2026 at 07:25:00PM -0800, Eric Biggers wrote:
+> > > TURRIS_SIGNING_KEY is a separate key type that doesn't use
+> > > ASYMMETRIC_KEY_TYPE or ASYMMETRIC_PUBLIC_KEY_SUBTYPE.  So, KEYCTL_PKEY
+> > > can't depend on or select ASYMMETRIC_PUBLIC_KEY_SUBTYPE.
+> > > 
+> > > Also, enabling TURRIS_SIGNING_KEY shouldn't silently enable asymmetric
+> > > keyctl() operations or CRYPTO_AKCIPHER.
+> > > 
+> > > Having a hidden KEYCTL_PKEY symbol selected by each provider, as this
+> > > patch does, is the right design here.
+> > 
+> > Understood, thanks for the explanation.
+> > 
+> > Aside from splitting out the cleanups, this is
+> > Reviewed-by: Lukas Wunner <lukas@wunner.de>
+> > 
+> > The patch may cause breakage for iwd users who don't know that they need
+> > to enable an extra Kconfig item now.  I'm not sure if that's okay.
+> 
+> Thank you, I'll let this rest for a while and think about how to
+> do this properly.
 
-Let's put them all in a special tree in the mm/ namespace.
+One possibility:
 
-Suggested-by: David Hildenbrand <david@kernel.org>
-Signed-off-by: Mike Rapoport (Microsoft) <rppt@kernel.org>
----
-Andrew,
+1. A kernel-command line option for asymmetric pkey operations.
+   This would be default off.
+2. Invert the current kconfig option as default on.
 
-Here's the MAINTAINERS update for the shared execmem, secretmem and
-userfaultfd tree.
----
- MAINTAINERS | 3 +++
- 1 file changed, 3 insertions(+)
+We are not living a perfect world so I just throw this, and see what
+you think of it (non-opionated take).
 
-diff --git a/MAINTAINERS b/MAINTAINERS
-index b40ae4f070d0d..c35dec167c388 100644
---- a/MAINTAINERS
-+++ b/MAINTAINERS
-@@ -17561,6 +17561,7 @@ M:	Andrew Morton <akpm@linux-foundation.org>
- M:	Mike Rapoport <rppt@kernel.org>
- L:	linux-mm@kvack.org
- S:	Maintained
-+T:	git https://git.kernel.org/pub/scm/linux/kernel/git/mm/weirdos.git
- F:	include/linux/execmem.h
- F:	mm/execmem.c
- 
-@@ -17842,6 +17843,7 @@ M:	Andrew Morton <akpm@linux-foundation.org>
- M:	Mike Rapoport <rppt@kernel.org>
- L:	linux-mm@kvack.org
- S:	Maintained
-+T:	git https://git.kernel.org/pub/scm/linux/kernel/git/mm/weirdos.git
- F:	include/linux/secretmem.h
- F:	mm/secretmem.c
- 
-@@ -17952,6 +17954,7 @@ M:	Mike Rapoport <rppt@kernel.org>
- R:	Peter Xu <peterx@redhat.com>
- L:	linux-mm@kvack.org
- S:	Maintained
-+T:	git https://git.kernel.org/pub/scm/linux/kernel/git/mm/weirdos.git
- F:	Documentation/admin-guide/mm/userfaultfd.rst
- F:	include/asm-generic/pgtable_uffd.h
- F:	include/linux/userfaultfd_k.h
-
----
-base-commit: c27a2b8918178edbb28c3ae5ed0317f10ce80295
-change-id: 20261214-weirdos-1ed2aa79ee3a
-
---
-Sincerely yours,
-Mike.
-
+Br, Jarkko
