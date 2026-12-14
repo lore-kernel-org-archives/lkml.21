@@ -1,54 +1,111 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=95.215.58.101
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=103.168.172.146
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797279607;
-	b=cIUfA+GN27vITNqJxDtS69yXb5Oti+SPJMw8HJ22rFlSIdyHpJN/JBLh+1BhObqAPakV
-	 d7e2E3x634cy5pV7crwObFhZGUXHfbeJ1Bk9zhnO8wFDrQGDYM67tBRnglXKW+KZSA56A
-	 Euo/r0f93C8zSuY/AE7O0vP5fnrWYMaOY7Fe/945G1CRWrt4y6J3OfIDKTvaZf7HNkz6E
-	 jvaU5khWfGeAXhncy/jomR/Hzr8yOMx6lgJa3duDJy1v+n7IyUCXUrC8PwxDtv6LEPAJK
-	 zkST1skUuetQIFkt151lGfRC8SILiHkE3zUtZQbTtIHrPgRcJD10tSwlorEA0aATtGA==
+	t=1797279625;
+	b=P4I76uM6sbI/e5Xdid65+XKH+xUpe/GOTbMG0Ole/fNqmqFJg1PfUQBO3bsSqRLxkCC9
+	 6F7LPbArlTX/7bpXDJFN32Ki9Jkf4t8B/ZtGLAHcuEByS9e/nyiZiYz9mDMOD+9O7YFEc
+	 ioWOogISYTbc/6Vj9eqcRLneIixphQr0PjcZdFHqhN5lx4v0+oqLHMka27fuy1A7OOvIP
+	 UoxIGrBdafJ8GdrS+P2c/CuO5hkHPAwPLiGdquENONfeqGJuSjDHwth98Rpy0z1zADWtS
+	 qBsVIElKCZa7WwTC3+NpH2jZpvjWXPDurMfEFS4etEQza4lC7TTvELxU93OunN63OdQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797279607;
-	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
-	 X-Mizu-Trace-ID:X-Migadu-Flow:Message-ID:Date:MIME-Version:User-Agent:
-	 Subject:To:Cc:References:Content-Language:From:In-Reply-To:
-	 Content-Type:Content-Transfer-Encoding;
-	bh=qEpUHIIx2AnIMLJHVlnHQGGrZycRARmyHu/Ojptp2wM=;
-	b=ZzC6SuibDELOXAZx/B5CLOKkk3Ff/0cP7iB9ycLGTpwUnb24u+5RY8eZmlk2eOBKe+OA
-	 xfTwXlAJUcK0YvPkh/ZPkess0zrHZqlnTIL8kD89bYln1gal54wL+w2Pwmq3LAwQWabz4
-	 843MV9Ox6uj1ytG4oGLSrPxNDsXNP9Yc9UXhHsY6pmR+Jky2MkWLkgu9My1FiUoAYBf9/
-	 RXITrEq01PDxF2+U6Pg7ORpAqNTVY5Q538z9WI8KrOgDOwvwGufPK0Z0WCT1cn+it+L9w
-	 NsWoxJ1x3y3tbXPwfV5BK9jhZHIR9N03zh7tTU8zzUbYliv6Kjy/9V4cbdmvXTJy0mA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797279625;
+	h=DMARC-Filter:Received:Received:DKIM-Signature:DKIM-Signature:
+	 X-DKIM2-Info:DKIM2-Signature:X-DKIM2-Info:Message-Instance:
+	 X-ME-Sender:X-ME-Proxy-Cause:X-ME-Proxy:Feedback-ID:Received:X-Mailer:
+	 MIME-Version:X-ThreadId:Date:From:To:Cc:Message-Id:In-Reply-To:
+	 References:Subject:Content-Type:Content-Transfer-Encoding;
+	bh=r3bvVT/yb5aGEa2A9xAmj/K+rnkrqaFTLCqCH6p6FbM=;
+	b=BiWwxDjqEqXCOmrkkfa3kPLlGVTNnw3q3UbGGcKFFi57rT1pmt1KMgOoBJVZj7to3dvg
+	 VR/l8mgCdLcntb06rpivZMv4/0QJw1mA5yyLs6Jk7adieUD1qudm9GbbCuhp7seeL/89g
+	 6NC06TT+crKbAgQVZEZd8cYoNXXW0uek8kH3olY9wcz/We20HnJe3bKwJn7dECcIVL9FT
+	 ILAmEBzDMpf+XjhXaazxDjW2JqKzWmPhQVTkw9DZmdbTah9GaWtK5f7rWyXtneT32/8zC
+	 4mp6Vz+p4+/ULivJVcfZhrsleGqd8SuafIPbCVDPAPKG/QwqzDlz4g2rvA/buAgmEFg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.dev;
-	spf=pass smtp.mailfrom=linux.dev;
-	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=JXJk3LgV;
-	arc=none smtp.remote-ip=95.215.58.101
-Received: from mta1.migadu.com (out-101.mta1.migadu.com [95.215.58.101])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	dmarc=pass header.from=squebb.ca;
+	spf=pass smtp.mailfrom=squebb.ca;
+	dkim=pass header.d=squebb.ca header.i=@squebb.ca header.a=rsa-sha256 header.s=fm2 header.b=oDYVp5qX;
+	dkim=pass header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=pnnb1lBY;
+	arc=none smtp.remote-ip=103.168.172.146
+Received: from fout-a3-smtp.messagingengine.com (fout-a3-smtp.messagingengine.com [103.168.172.146])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D6F07606A31F
-	for <linux-kernel@vger.kernel.org>; Mon, 14 Dec 2026 20:20:05 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D6F07606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 24E17606A31D
+	for <linux-kernel@vger.kernel.org>; Mon, 14 Dec 2026 20:20:23 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 24E17606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=squebb.ca
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=squebb.ca
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=JXJk3LgV
-X-Envelope-To: linux-kernel@vger.kernel.org
-DKIM-Signature: a=rsa-sha256; bh=aaOjf2u+XWt16ZoHQ2Ag7ZHv7NkWZlS5oqwhu0nOio8=;
- c=simple/simple; d=linux.dev;
- h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
- t=1797279603; v=1; x=1797884403;
- b=JXJk3LgVbxzPq+sjWDBn8jyFcHAxziI297U9Z5b0gaDnABoSW9pO7lhHsKxhQAEigJNvEZvx
- b8pT43+dwqvOjxbnh65GX/y21J66QftpFhe1w8adQDrFSxQCdk1zUl4YJYGjsicw5XaCKpWWyt0
- Vqg7hjBYgmU3LB9rWMwswTZw=
-X-Envelope-To: linux-kernel@vger.kernel.org
-Received: by smtp.migadu.com with ESMTPS id 2231649b4c9c07b7;
-	Mon, 14 Dec 2026 20:20:02 +0000
-X-Mizu-Trace-ID: 2231649b4c9c07b7
-X-Migadu-Flow: FLOW_OUT
-Message-ID: <fa75580b-c1f3-4d12-baa0-0b2e602c8af1@linux.dev>
-Date: Mon, 14 Dec 2026 12:19:56 -0800
+	dkim=pass (2048-bit key, unprotected) header.d=squebb.ca header.i=@squebb.ca header.a=rsa-sha256 header.s=fm2 header.b=oDYVp5qX;
+	dkim=pass (2048-bit key, unprotected) header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=pnnb1lBY
+Received: from stl-compute-04.internal (stl-compute-04.internal [10.204.2.64])
+	by mailfout.phl.internal (Postfix) with ESMTP id 10D16EC0271
+	for <linux-kernel@vger.kernel.org>; Mon, 14 Dec 2026 15:20:23 -0500 (EST)
+Received: from stl-imap-02 ([10.204.2.93])
+  by stl-compute-04.internal (MEProxy); Mon, 14 Dec 2026 15:20:23 -0500
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=squebb.ca; h=cc
+	:cc:content-transfer-encoding:content-type:content-type:date
+	:date:from:from:in-reply-to:in-reply-to:message-id:mime-version
+	:references:reply-to:subject:subject:to:to; s=fm2; t=1797279621;
+	 x=1797366021; bh=r3bvVT/yb5aGEa2A9xAmj/K+rnkrqaFTLCqCH6p6FbM=; b=
+	oDYVp5qX8giwI1C5GwiIbRPlpghDigIFI5szH4W13Q99FTXj9+cEjDOaESzlLCI+
+	P9mWj7Cnavzkl8vyTJhbTY6lWDinVLMqutB8YkjcJCNuaVp+BRLKhO924uWkby3S
+	2TEEOqBHsdHz0XWnng9uRyeA9CS8TLyI/Oh9Nm9hnR+YGw9TVz5n0PRx6QupvDVB
+	EjMz7WQS9LJxcpf7h/ZpKBraQpv1T6+01zRDy5zAvwnSXrGISJYVSmYd7B3lkRGS
+	MSAjZgAMccBnxNHe65GUB79eh/dWbDdaNSm8dQ/2tpXVJp28rUCodfxvvU9cbBg/
+	J+f2is+K8n+IDIGh3vHcPw==
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=
+	messagingengine.com; h=cc:cc:content-transfer-encoding
+	:content-type:content-type:date:date:feedback-id:feedback-id
+	:from:from:in-reply-to:in-reply-to:message-id:mime-version
+	:references:reply-to:subject:subject:to:to:x-me-proxy
+	:x-me-sender:x-me-sender:x-sasl-enc; s=fm1; t=1797279621; x=
+	1797366021; bh=r3bvVT/yb5aGEa2A9xAmj/K+rnkrqaFTLCqCH6p6FbM=; b=p
+	nnb1lBYNOrhqnkeGsU4q352K9TEe26Vo2vw7V32qUiflPEBU/+sCcyZIcG4lS7/i
+	J1Fc/a/U/CIKbFUZRoIKMdCs9McZgHJJPTKQfMfS5PvS/Tktv6w9xzu+WwHAtVtO
+	jX4W52T6aKrczB9jrf6HSVAdRQJs32ahj9vI8MEOW2tgS7SxCyZf2od9jrh/+oSL
+	P5Ad/p2k2RjF+QgIZlSZAmE5uwKnNrWPwHFK9wtQae1o6VEIoV4IY6KgHUafi5n8
+	FZ85CuYsD1PsaWwREAsnKUNiD14TmUuR7VP43l6urld8S/Hpzzpv89fO9TPQU/wR
+	1slq4kXET/W8F7rGm5ckw==
+X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
+	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
+	action=sign d=squebb.ca a=rsa-sha256;
+DKIM2-Signature: i=1; m=1; t=1797279621; d=squebb.ca;
+	mf=PG1wZWFyc29uLWxlbm92b0BzcXVlYmIuY2E+;
+	rt=PGxpbnV4LWtlcm5lbEB2Z2VyLmtlcm5lbC5vcmc+;
+	s=fm2:rsa-sha256:Zo7hmUVfEu74OIRoxzZpYJ4KcPcXf7GoMGd9b7fR3pcrMz9
+	hBoOS00ys38XU/NnbbMhILPdRBGDseOb/e8wZ7mAV8aODMMZ2EriZCNLAm5cSZLU
+	1bxI5wAIC0A165FBJgVrZU2Qd9RT2Ed1j1UlRehMASBhXaWRDaA689vSZr1opnGZ
+	Uo3X9Na3Awe8urDDkrMC6CMGGJj8FsNlczn3/V3BEkwOlx4nwV8rYpIAO8VGC6ov
+	hsTgfW6WKvikWC9tCAK80yqTGMkYQYhSJDPs5DaiO7aHEi6JxLQwj7MksMfpuuGM
+	8nsw7CPwnjJvM+c67krB9v5QnuRIn1kALcVH9GQ==;
+X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
+	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
+	action=mi-m=1; hc=12;
+	hn=cc,content-transfer-encoding,content-type,date,feedback-id,
+	from,in-reply-to,message-id,mime-version,references,subject,to;
+Message-Instance: m=1; h=sha256:1+9bj2B8VMDLfgzvvWfIiZ0zOnWjFYYU2w5ujv6gYvw=:nehr1Enprs3QhrJMhje0aeTiH2PovyTFNKl2DKGXKjQ=;
+X-ME-Sender: <xms:hE8gawveO6k28Im2JAjZcos0JAaauVNt07Y83_qINGys6GJAhzLZBg>
+    <xme:hE8ga4RAru9JGqXuV7vRxIv0bFhBLPHKxHBsjc4DkKgIhZ4WKEMUCBnqTbm0W9tiO
+    BeitBqoFu26Ucy-_K-_Vklh-ebm64HDaFFAQFiGjgHNn4eV7vHYfi2U>
+X-ME-Proxy-Cause: dmFkZTEnAkjQ/YytUQkkN89E5bsJJC31uXgazr9/jhjHwRQEoxCBCoW/DILS7BCNAkgI8s
+    ragup1epqVOaIlT+x0ovOMHGzcpyiW8zSRc+DlXV99YoKHKh3ClBdvBdgVQqd36lG3iJnf
+    zqFRvJE/4nioHtV2bqew8/rnLLGeYO8iGYBzJE8yZpfezKupxfI1g9pejUUPfFaFsWPky8
+    CdtaV4jz+eAse2lsbW3wddL2TYFGamV896Sha1Os7eLeBMFPPak9Tr7LM2Px89O04H+4rd
+    hw13Upo46wuLubdFGla9+16je3nm8si5TpYUUlS0XgziWb1Vl6H70bcfNs3iIKN+hBSeB+
+    LoDqqkhg6Dko4ZtjO9c7owjaIohr6H7EQOFIfStv2wp1liL9/eHB6ZZWBYzyXs7DhvJBzs
+    Rkcgh0SfyyRXSlo44uHQyZVvy+jLcn6KZXemHkTmZxzx4QlVuilVVXDaa+Tmfg0vVCNEFr
+    EMSev+GM6Z0Y89IWiThLUr6fB7+wHSYdUzAlTC4PBGFxRZ/KlX1Fg+b41v7kpi4hLm7HUY
+    kVVaRdssCFrdBxJovOZOrMd4UX//XzLwkzic0bde3P+2vbA7pN1xoksGvUtFeCQaxIv6+5
+    uJHXPgiNily6wQFN8wG1CEIiqcUjHw1puJgdGzEiX3QprnKpcgs5WbBLfM4Q
+X-ME-Proxy: <xmx:hU8ga0QUt7i7SCXtciJa9cpZ763HXvqcTF0YaM7lkaqmT8UvVEtBuQ>
+    <xmx:hU8ga9qLvb8zoVzWvv-DIKKlxAzBTeBygkrsjWnmf7Ie6MCUH6bgJA>
+    <xmx:hU8ga-2CHbgucJEPd_T6v8IaXL2JHxKIaL4yc7MT_aNIhTy7dnC3ZQ>
+    <xmx:hU8ga84X391MWLX6CjbVExYxr8LnMuU4qih-ZFyoz5gW-T8v4H3dKg>
+    <xmx:hU8ga7TUrQRkR6uTCmjDGtwJtNg46W3b_H_9689-7YCPTC0laGouEVgX>
+Feedback-ID: ibe194615:Fastmail
+Received: by mailuser.stl.internal (Postfix, from userid 501)
+	id DB9B62C00085; Mon, 14 Dec 2026 15:20:20 -0500 (EST)
+X-Mailer: MessagingEngine.com Webmail Interface
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -58,90 +115,141 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v6 6/8] dma: swiotlb: Centralize memory-encryption pool
- sizing
-To: Kohei Enju <enju.kohei@fujitsu.com>,
- "Aneesh Kumar K.V" <aneesh.kumar@kernel.org>
-Cc: iommu@lists.linux.dev, linux-kernel@vger.kernel.org,
- Robin Murphy <robin.murphy@arm.com>,
- Marek Szyprowski <m.szyprowski@samsung.com>
-References: <asYZFXGyafRjjBS0@arm.com> <asYiOgskwi8JYLe_@willie-the-truck>
- <yq5awlrt3dwo.fsf@kernel.org> <yq5av77c92oo.fsf@kernel.org>
- <aseRzPshcoys7AJS@arm.com> <yq5ao6d48dqr.fsf@kernel.org>
- <auR0fT1yrKQ9wbm8@FCCLS0092175.localdomain> <yq5a8q3d9oe6.fsf@kernel.org>
- <avRKiCBs81XSYMqW@FCCLS0092175.localdomain> <yq5a33t6qrvc.fsf@kernel.org>
- <awk97nvn_HKgONmF@FCCLS0092175.localdomain>
-Content-Language: en-US
-From: Atish Patra <atish.patra@linux.dev>
-In-Reply-To: <awk97nvn_HKgONmF@FCCLS0092175.localdomain>
-Content-Type: text/plain; charset=UTF-8; format=flowed
+X-ThreadId: A-7xjXMFJpGk
+Date: Mon, 14 Dec 2026 15:20:00 -0500
+From: "Mark Pearson" <mpearson-lenovo@squebb.ca>
+To: "Dmitry Torokhov" <dmitry.torokhov@gmail.com>,
+ "Henrique de Moraes Holschuh" <hmh@hmh.eng.br>,
+ "Derek J . Clark" <derekjohn.clark@gmail.com>, "Rong Zhang" <i@rong.moe>,
+ "Hans de Goede" <hansg@kernel.org>,
+ =?UTF-8?Q?Ilpo_J=C3=A4rvinen?= <ilpo.jarvinen@linux.intel.com>
+Cc: ibm-acpi-devel@lists.sourceforge.net,
+ "platform-driver-x86@vger.kernel.org" <platform-driver-x86@vger.kernel.org>,
+ linux-kernel@vger.kernel.org, "kernel test robot" <lkp@intel.com>
+Message-Id: <46277884-9dae-4a36-9b02-caaf3501a9ab@app.fastmail.com>
+In-Reply-To: 
+ <20261213-thinkpad-acpi-hotkey-poll-fix-v1-1-e64530cc6555@gmail.com>
+References: 
+ <20261213-thinkpad-acpi-hotkey-poll-fix-v1-1-e64530cc6555@gmail.com>
+Subject: Re: [PATCH] platform/x86: thinkpad_acpi: guard hotkey open/close under
+ HOTKEY_POLL
+Content-Type: text/plain
 Content-Transfer-Encoding: 7bit
 
 
-On 11/27/26 12:32 AM, Kohei Enju wrote:
-> On 11/12 15:43, Aneesh Kumar K.V wrote:
->> Kohei Enju <enju.kohei@fujitsu.com> writes:
->>
->>> Hi Aneesh,
->>>
->>> On 11/01 09:47, Aneesh Kumar K.V wrote:
->>> [...]
->>>>> Hi Aneesh,
->>>>>
->>   [ ... 35 lines skipped ... ]
->>
->>> Overall, I would prefer the dynamic sizing approach. However, I believe
->>> the initial pool size still matters.
->>>
->>> Also, as Catalin pointed out earlier in the following message:
->>>
->>>      https://lore.kernel.org/all/ann6noRzoPLL9kDY@arm.com/
->>>
->>> the arm64 adjustment also reduces the target size used for dynamic
->>> pool allocation, since both the initial pool and dynamic allocation
->>> currently use default_nslabs.
->>>
->>> I am testing the patch below to decouple the initial pool size from the
->>> dynamic allocation target. It adds swiotlb_adjust_initial_size() for
->>> callers that only want to reduce the initial allocation, while keeping
->>> the existing swiotlb_adjust_size() semantics for callers that want to
->>> adjust both sizes.
->>>
->> Should we instead update the logic so that reducing the swiotlb size
->> leaves the dynamic allocation size unchanged, while increasing it also
->> bumps the dynamic allocation size?
-> Sorry for the late response.
+On Sun, Dec 13, 2026, at 8:09 PM, Dmitry Torokhov wrote:
+> When CONFIG_THINKPAD_ACPI_HOTKEY_POLL is disabled, hotkey_poll_setup()
+> is an empty stub, so hotkey_input_enabled is written in
+> hotkey_inputdev_open() and hotkey_inputdev_close() without ever being
+> read. With Clang and W=1 this triggers a -Wunused-but-set-global
+> warning.
 >
-> That makes sense for the arm64 and RISC-V cases. However, for
-> plat_swiotlb_setup() in arch/mips/cavium-octeon/dma-octeon.c, I'm not
-> sure whether we also want to preserve the dynamic allocation target when
-> reducing the initial pool size.
+> Because the open and close callbacks only exist to toggle NVRAM hotkey
+> polling, move hotkey_input_enabled, hotkey_inputdev_open(), and
+> hotkey_inputdev_close() under CONFIG_THINKPAD_ACPI_HOTKEY_POLL and
+> define the callbacks as NULL when polling is disabled.
 >
-> Do we want that change on Octeon too? If not, I'd prefer a separate API
-> so that we can preserve the existing behavior and explicitly update only
-> the callers that need to reduce the initial pool size independently of
-> the dynamic allocation target.
+> Fixes: 81cdaedb9719 ("platform/x86: thinkpad_acpi: fix deadlock in 
+> hotkey input open/close")
+> Reported-by: kernel test robot <lkp@intel.com>
+> Closes: 
+> https://lore.kernel.org/oe-kbuild-all/20261212214329.udUV9n8h-lkp@intel.com/
+> Signed-off-by: Dmitry Torokhov <dmitry.torokhov@gmail.com>
+> ---
+>  drivers/platform/x86/lenovo/thinkpad_acpi.c | 32 
+> ++++++++++++++++-------------
+>  1 file changed, 18 insertions(+), 14 deletions(-)
+>
+> diff --git a/drivers/platform/x86/lenovo/thinkpad_acpi.c 
+> b/drivers/platform/x86/lenovo/thinkpad_acpi.c
+> index e51e00153efb..0af86a9e6018 100644
+> --- a/drivers/platform/x86/lenovo/thinkpad_acpi.c
+> +++ b/drivers/platform/x86/lenovo/thinkpad_acpi.c
+> @@ -1813,6 +1813,8 @@ struct tp_nvram_state {
+>  /* kthread for the hotkey poller */
+>  static struct task_struct *tpacpi_hotkey_task;
+> 
+> +static bool hotkey_input_enabled;
+> +
+>  /*
+>   * Acquire spinlock to write poller control variables as an
+>   * atomic block.
+> @@ -1854,7 +1856,6 @@ static u32 hotkey_reserved_mask;	/* events better 
+> left disabled */
+>  static u32 hotkey_driver_mask;		/* events needed by the driver */
+>  static u32 hotkey_user_mask;		/* events visible to userspace */
+>  static u32 hotkey_acpi_mask;		/* events enabled in firmware */
+> -static bool hotkey_input_enabled;
+> 
+>  static bool tpacpi_driver_event(const unsigned int hkey_event);
+>  static void hotkey_poll_setup(const bool may_warn);
+> @@ -2545,17 +2546,6 @@ static void hotkey_poll_set_freq(unsigned int freq)
+>  	hotkey_poll_freq = freq;
+>  }
+> 
+> -#else /* CONFIG_THINKPAD_ACPI_HOTKEY_POLL */
+> -
+> -static void hotkey_poll_setup(const bool __unused)
+> -{
+> -}
+> -
+> -static void hotkey_poll_stop_sync(void)
+> -{
+> -}
+> -#endif /* CONFIG_THINKPAD_ACPI_HOTKEY_POLL */
+> -
+>  static int hotkey_inputdev_open(struct input_dev *dev)
+>  {
+>  	guard(mutex)(&hotkey_mutex);
+> @@ -2574,6 +2564,20 @@ static void hotkey_inputdev_close(struct input_dev *dev)
+>  	hotkey_poll_setup(false);
+>  }
+> 
+> +#else /* CONFIG_THINKPAD_ACPI_HOTKEY_POLL */
+> +
+> +static void hotkey_poll_setup(const bool __unused)
+> +{
+> +}
+> +
+> +static void hotkey_poll_stop_sync(void)
+> +{
+> +}
+> +
+> +#define hotkey_inputdev_open	NULL
+> +#define hotkey_inputdev_close	NULL
+> +#endif /* CONFIG_THINKPAD_ACPI_HOTKEY_POLL */
+> +
+>  /* sysfs hotkey enable 
+> ------------------------------------------------- */
+>  static ssize_t hotkey_enable_show(struct device *dev,
+>  			   struct device_attribute *attr,
+> @@ -3544,8 +3548,8 @@ static int __init hotkey_init(struct 
+> ibm_init_struct *iibm)
+>  		return res;
+>  	}
+> 
+> -	tpacpi_inputdev->open = &hotkey_inputdev_open;
+> -	tpacpi_inputdev->close = &hotkey_inputdev_close;
+> +	tpacpi_inputdev->open = hotkey_inputdev_open;
+> +	tpacpi_inputdev->close = hotkey_inputdev_close;
 
-I tested both approaches on Nvidia Grace hardware for pKVM guests with 
-1G/2G with ACPI.
-It seems to solve the boot problem with SWIOTLB_DYNAMIC=y. However, the 
-below warning still appears 3-4 times as the virtio-block keeps using 
-the default
-pool (sized by default_nslabs) until swiotlb_dyn_alloc is done in the 
-workqueue.
+Minor - but shouldn't this change be mentioned in the changelog. I think
+its an extra fix/correction isn't it?
 
-virtio-pci 0000:00:01.0: swiotlb buffer is full (sz: 65536 bytes), total 
-512 (slots), used 481 (slots)
-virtio-pci 0000:00:01.0: swiotlb buffer is full (sz: 262144 bytes), 
-total 1024 (slots), used 929 (slots)
+> 
+>  	/* Enable TrackPoint doubletap event reporting by default. */
+>  	tp_features.trackpoint_doubletap_enable = 1;
+>
+> ---
+> base-commit: 0caf783ff13f7742f816097f9beab830026a5983
+> change-id: 20261212-thinkpad-acpi-hotkey-poll-fix-244738720468
+>
+> Thanks.
+>
+> -- 
+> Dmitry
 
+Changes all look good to me. Thanks
+Reviewed-by: Mark Pearson <mpearson-lenovo@squebb.ca>
 
-Can we invoke swiotlb_dyn_alloc() earlier (e.g., in a postcore_initcall 
-or subsys_initcall) just for confidential guests (mem->cc_shared)
-to avoid these spurious warnings ? Any other mechanism would do as well.
-
-Happy to test it in our setup whatever approach is agreed upon.
-
-> Thanks,
-> Kohei
+Mark
