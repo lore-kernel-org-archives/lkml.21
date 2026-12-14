@@ -1,63 +1,79 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797278978;
-	b=WdDOQ6EcHX8vmldlV9YTwY82Osi7g0HnRt+1Oiv546L20nimaQbUc8dyfqQe7wFrlPRK
-	 nDCljmrDIF0o29yeTlcauHWCzfL0yc+ItPRsQOB0LFE9HpuWBZQMjdbEVkDJkGojd4V01
-	 oqqXsQjoCVFan156u4XWNu63tCZpkr2FG5T/3VKDs1YtrHiZ2u7Tpz4Oh3cvRcAuRTtWk
-	 zk45Wh8tVrCoWTchA9BaERkcwujseHl57m3S5ZwxN95mJutsQO6e4+lTURsLDHrwOn8PO
-	 rsOrYOoEhg0y209qMf4MVyMXv4R/pzMEGjarGA/KVGevx2pKKBR8EUpC/EmL7pEdIMw==
+	t=1797279031;
+	b=YnvD30HatFXOajqy2h3vL4UoyvmpmjQ0RFD3MQ/aLFfKhmkKGkJp8zd0KEqHmQeLbwFv
+	 ZLIgDWr91dHLAlzxifEVqbsK4B31Is5Gwxl8Vl7WYnH5pE/mU7VGOTGWZyc7TMNTKDAX9
+	 uNWyN96svMNZnTNDEavXarSVMOLTxw1mLhWefvZ+TQjrBK6B1cQwwopvUI6+LvPd5DUt4
+	 /V5s8nHm5fHBlxPeulS1qQ6x5ofZJZ7OyCfBpuryarc581+EpDWLT4zHXVWeiYO0qFhBb
+	 qTfz0oyOSQOeqs2efXJsLGLqh3aE9hiKCYhBGU3zu0JrBwkFpuvPhvxxTP2sTeD/akA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797278978;
-	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
-	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
-	bh=dgxV6wXC5VozonxId7BGkIzke8LyUbyEWstqSTZbrUU=;
-	b=DdKfTfDGrpa4FVPmGgvcElFYHc1ZNLd8I07HuXV7ypc8/jiu8dTABFqxAlBmML58m4VN
-	 w2oklZxnq+NUWKTehQkvraU39ip2xwdGqR9IH8z8B9L9SJZXyR9xJE3hHAHdBAEtM2IYm
-	 JBySLKc5KetgcnWIxREAx8uFMMFBgInzveqapxV1Arg+bPaJ2cvKj/QaAHjOkcLV0Xj45
-	 fC6dhuS87J0vEluDDHgfcTcXqmUXptG0g4BI8cYbC95/kLQiAJZ9c2Lck9LLlW5Kb4tJz
-	 n6NJazfHNzY1t68VHsBxk4XioikVHxAD0t7CtCufmrvjUWgkSQe2G5o5YUxgUGdIgRg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797279031;
+	h=Received:DKIM-Signature:Date:From:To:cc:Subject:In-Reply-To:
+	 Message-ID:References:MIME-Version:Content-Type;
+	bh=nPbuvSiKdFAevceC8Au2l76mtnrRy/NklB0j8tP3TTA=;
+	b=kG2PtXUqMPguBx9/t+7HmrBvMrVzjfd7nlZm8X5xbWkBVhDGdK5TsDUg0qGgoEYp5wfW
+	 Ie+pDQQFBzJZ/UVKsDKEkUnE9Qx06U9iWFf3nQY1/0QVJaNtymgxS5RoecYrq44e0oRpU
+	 khb3oUrUVd6q/3pguICoovtuFNWzpdAKJ+1RBF/WhtpoVGfHlHAE/DsGWDBWgSzL09/uG
+	 BLRa5meVCb7NWcdmQSAhvKn8ZiNp2MrGxrNMZ7Nc9A9+bhUOw7B4JdnJMcM3VzfGWMt49
+	 kRgXFSlq6707Gq+rYu8i7KjLrCVkONzdlbkUwkN07YtE3gi/HE6vUqyEKScd5hq6L3w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=SulSwZvj;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=hecAeVnP;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4C734606A327;
-	Mon, 14 Dec 2026 20:09:38 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5BD32606A31D;
+	Mon, 14 Dec 2026 20:10:31 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=SulSwZvj
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id A8F211F01566;
-	Mon, 14 Dec 2026 20:09:36 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=hecAeVnP
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 6B6C61F00936;
+	Mon, 14 Dec 2026 20:10:30 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797278978;
-	bh=dgxV6wXC5VozonxId7BGkIzke8LyUbyEWstqSTZbrUU=;
-	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=SulSwZvj/YSAKDaNUVBFzKJm6ut2D0Y1i7jS7xR4rRRnpx1HHH+B8IqBoaZs6Pf20
-	 pl90oM6oZlyoHr5qFeY0faZfLRn1kJ4PvUv19jsUq37UZ6886cDqFKi6v2v2P4PcvX
-	 eHuloBAvvLQ/OyiFldKhalTpHt3HjK+2WohcAHMb1DgTkv4Sbl3XQlrR7dDtWp0BxR
-	 etVSQg4idQ9YuPinMxskz3EJhFvIKS2+fTcM9rHf716T4uGa1MDm7itwgJReIUUKUu
-	 RTfKOQ3Kt2+p2+mcVSAq+MVcVgVm1kNKoNL/jDrRpYprZ0mFvWNvNfRTYWEosJN6ZE
-	 dlZWck50uZj9A==
-From: Sasha Levin <sashal@kernel.org>
-To: stable@vger.kernel.org,
-	Greg Kroah-Hartman <gregkh@linuxfoundation.org>
-Cc: Sasha Levin <sashal@kernel.org>,
-	SJ Park <sj@kernel.org>,
-	"Liam R. Howlett" <Liam.Howlett@oracle.com>,
-	Andrew Morton <akpm@linux-foundation.org>,
-	Lorenzo Stoakes <lorenzo.stoakes@oracle.com>,
-	Shakeel Butt <shakeel.butt@linux.dev>,
-	Suren Baghdasaryan <surenb@google.com>,
-	Vlastimil Babka <vbabka@suse.cz>,
-	linux-kernel@vger.kernel.org,
-	linux-mm@kvack.org
-Subject: Re: [PATCH 6.18.y v2] mm/internal: define mmdrop_async() out of CONFIG_MMU guard
-Date: Mon, 14 Dec 2026 15:09:17 -0500
-Message-ID: <2026-12-14-1-daily-reply-0016@kernel.org>
-X-Mailer: git-send-email 2.53.0
-In-Reply-To: <20261213220142.7760-1-sj@kernel.org>
-References: <20261213220142.7760-1-sj@kernel.org>
+	s=k20260515; t=1797279031;
+	bh=nPbuvSiKdFAevceC8Au2l76mtnrRy/NklB0j8tP3TTA=;
+	h=Date:From:To:cc:Subject:In-Reply-To:References;
+	b=hecAeVnP1a5PzxpXNTD/isN3JaTFaNtVgpGqrIT7yja5hW54UdG7U4o2RiY+Gx7k5
+	 X8x8rOrFdngNkmaXC/I69vYU2Na1tPrEKU3dsfYyY8XB3upHa45zeMa0roMBU0dhev
+	 vwSopeyv8ZovuijSnZADvAQTuffFkWXv/+HOnTHBRVJA7bhROtckMyJYOqbP4ntJZ8
+	 1Bp/XIhcg6Y/S7Af9qstXqy9gFKxB8kqdlozud24HT3BdkOLG4KMOan2tWoMZfMgPB
+	 dEDlM+DipPSi+YrCQVmxcmhFQI2FZazlIFm3FnlT4CJpWzTEjgr2KomxOk0fLcT94X
+	 /j5XUdS5wZ6kA==
+Date: Mon, 14 Dec 2026 21:10:28 +0100 (CET)
+From: Jiri Kosina <jikos@kernel.org>
+To: Lee Jones <lee@kernel.org>
+cc: bpf@vger.kernel.org, linux-kernel@vger.kernel.org, 
+    =?ISO-8859-2?Q?Barnab=E1s_P=F5cze?= <pobrn@protonmail.com>, 
+    =?ISO-8859-15?Q?Beno=EEt_Sevens?= <bsevens@google.com>, 
+    =?ISO-8859-15?Q?Filipe_La=EDns?= <lains@riseup.net>, 
+    "He, Bo" <bo.he@intel.com>, "K. Y. Srinivasan" <kys@microsoft.com>, 
+    "Zhang, Jun" <jun.zhang@intel.com>, vojtech@ucw.cz, 
+    Andreas Gal <gal@cs.uni-magdeburg.de>, 
+    Andy Shevchenko <andriy.shevchenko@intel.com>, 
+    Bastien Nocera <hadess@hadess.net>, 
+    Benjamin Tissoires <bentiss@kernel.org>, 
+    Charles Wang <charles.goodix@gmail.com>, Dexuan Cui <decui@microsoft.com>, 
+    Dmitry Torokhov <dmitry.torokhov@gmail.com>, 
+    Haiyang Zhang <haiyangz@microsoft.com>, 
+    Jason Gerecke <jason.gerecke@wacom.com>, 
+    Jiangshan Yi <yijiangshan@kylinos.cn>, Jonathan Cameron <jic23@kernel.org>, 
+    linux-hyperv@vger.kernel.org, linux-i2c@vger.kernel.org, 
+    linux-iio@vger.kernel.org, linux-input@vger.kernel.org, 
+    Lopez Casado <nlopezcasad@logitech.com>, 
+    Marcel Holtmann <marcel@holtmann.org>, 
+    Michael Bommarito <michael.bommarito@gmail.com>, 
+    Michael Haboustak <mike-@cinci.rr.com>, Ping Cheng <ping.cheng@wacom.com>, 
+    Rishi Gupta <gupt21@gmail.com>, 
+    Roderick Colenbrander <roderick.colenbrander@sony.com>, 
+    Srinivas Pandruvada <srinivas.pandruvada@linux.intel.com>, 
+    Stefan Achatz <erazor_de@users.sourceforge.net>, 
+    Vojtech Pavlik <vojtech@suse.cz>, Wei Liu <wei.liu@kernel.org>, 
+    Zhang Lixu <lixu.zhang@intel.com>
+Subject: Re: [RESEND v2 00/10] HID: Fix race conditions, UAFs, and bounds
+ bugs
+In-Reply-To: <20261210201714.3623433-1-lee@kernel.org>
+Message-ID: <6no0r010-5794-467p-n4r9-08p1459q8o75@xreary.bet>
+References: <20261210201714.3623433-1-lee@kernel.org>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -67,15 +83,19 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Content-Type: text/plain; charset=US-ASCII
 
-> Commit 05ba2b7861c2 ("mm/vma: drop mm asynchronously in
-> vma_start_read()") on linux-stable-rc.git fails build when CONFIG_MMU is
-> unset, like below:
+On Thu, 10 Dec 2026, Lee Jones wrote:
 
-7.3 has the same link failure, so I've queued this for 7.3 as well,
-thanks.
+> These issues were reported by Sashiko.
+> 
+> Resending v2 after two weeks on the list, rebased cleanly onto
+> linux-next with all previously collected Reviewed-by and Tested-by tags
+> preserved.
+
+Now in hid.git#for-7.4/upstream-fixes, thanks.
 
 -- 
-Thanks,
-Sasha
+Jiri Kosina
+SUSE Labs
+
