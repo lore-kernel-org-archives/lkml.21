@@ -1,126 +1,81 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=205.220.168.131
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=198.175.65.11
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797253098;
-	b=R+8JVU+USz6Qek2JpprD4WcsgId5ZtV2BIlZ0mhOin/BbAEEZ7ZoZdmFjMz2Ed395xlH
-	 upOMsznc9ZuSszv/KRNJOYDaG348eq+XKFXtJ/yenfFvE1dfv6upezyy7ba0v4oEIsWU7
-	 knqcT0vB2eZZ2t7kY/PdmpjxU37Q8d2kcDBqQzHddrGoPrbmMenQdvf9ojLoSHmelZtN6
-	 OCVbfp7vs/0994oVPn1/8rTKHmwQ69htLxvHz9/bpP5FtuBkKZ/1qFYQQ7XU656B29CAU
-	 vZVSnxPLn//T5DwO7B/aZbppsY3uOHaoUk2j5ZtFXrjic9fviFb4XXumpd0tGR7QMcA==
+	t=1797253149;
+	b=JaCp9qCAPv2u4rFZaVSW14FC/ZY0P+KnUgFDKFVHQ9+lnnvs09i2/0PmVcqvSfeKoXUU
+	 nMGXkXTEOwZVUI3di062rIDwfWxAUDC4xqv9X4yVsILZtvf1fIh7xuqSYtV90DvDu6CD6
+	 yGcoqqR9D/16pezfcxxxOJ3qBKn98ZMbXMxbSF+WovQi4SVGRhUXqUeYPKlG6718NwaSo
+	 WB3M3MmlyVyAUU6pjsB3ANzmjWJYuTVWW8Plth7gL+6r35Z6PlPJkjYkIwMHzDdw/LOTW
+	 pt4m1yE07KCH8ZZLU3E+9S0VXkW0TvJpWaJ94B3O9S8/+4RYAQJaw4uwOGs30/kxVAw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797253098;
-	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:
-	 DKIM-Signature:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:X-Received:Received:Date:From:
-	 To:Cc:Subject:Message-ID:References:MIME-Version:Content-Type:
-	 Content-Disposition:In-Reply-To:X-Authority-Analysis:
-	 X-Proofpoint-GUID:X-Proofpoint-Spam-Details-Enc:
-	 X-Proofpoint-ORIG-GUID:X-Proofpoint-Spam-Info:
-	 X-Proofpoint-Virus-Version:X-Proofpoint-Spam-Details;
-	bh=IVO5nypTdPNGNv/ZdII7r4Vgbi37SO8G4t8qQh4mW5U=;
-	b=2ltix83Xe4SN8M5nt5h9zjKYJECM2KIXbYdhfsZuHiGCkaQW3pvp5IYa7I2aBt98/OSo
-	 utNEbfLmk4qdRkcsJkQHkV8YUsWhEeRGdLHlXejsq1fukiF5G2hpaieEpjU9pkjb2We+O
-	 i/FuIaNzkenB0A/6pnNzGBqiisLQUd5924Cb7iBrRypmTj5qCmiMa5TS/SEyHuBY2oEZ8
-	 eXBobcBQW1vc+Al0DkglSO3WPy3OiveVpSU1DAWQk5e6WdrkIxQPmjk70Nl7YQyIH0yUH
-	 tyyFLmoxA9PeKW5XO+R8KS3bwIXd85UONPwth+3hBxw7AphsGuh6wS7AYFD85/V8cpA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797253149;
+	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
+	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
+	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:From:Date:To:cc:
+	 Subject:In-Reply-To:Message-ID:References:MIME-Version:Content-Type;
+	bh=JJgfow8jq2MOvWDHZELGkeMc9nDek6tgfRY2SC/SvHQ=;
+	b=PrLc9YcnsTk/8oqUQbOkRThSh3NQ83SBtgCxjco89SaEE00y2n8DeFfsLX6xEjMwfM7k
+	 PCvQ7JFuXUR/EVw6CKU9hdUAiKvbMaJ8ktJ/cBQNZqBBxGVeQw6vMt3vhWohudAewJCbV
+	 kRal5l9cTiW2rbBeXyMFsnWZBmI8huyVeIH2Ht3YGhAm4bfRPZIBV9Mf9gCBAcGF6jGJ+
+	 V+bZLNGGdyvopqkvuXHNY34WbCViMagKqcJ54FobjwwhvM/sDwTkS9I+l39Mo56e5LmzB
+	 /9lTbrvYPEByubxaizOhdz2s+cKbGE/IiPdpJDYHl9aLF48ea1uZsBM0vwdd0vi+gtQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=oss.qualcomm.com;
-	spf=pass smtp.mailfrom=oss.qualcomm.com;
-	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=PJxRJvC1;
-	dkim=pass header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=fPXTb4z4;
-	arc=none smtp.remote-ip=205.220.168.131
-Received: from mx0a-0031df01.pphosted.com (mx0a-0031df01.pphosted.com [205.220.168.131])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dmarc=pass header.from=linux.intel.com;
+	spf=pass smtp.mailfrom=linux.intel.com;
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=IGiREmgc;
+	arc=none smtp.remote-ip=198.175.65.11
+Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.11])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 225B8606A32E
-	for <linux-kernel@vger.kernel.org>; Mon, 14 Dec 2026 12:58:18 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 225B8606A32E
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.qualcomm.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oss.qualcomm.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4BBEA606A31D;
+	Mon, 14 Dec 2026 12:59:08 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4BBEA606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.intel.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.intel.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=PJxRJvC1;
-	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=fPXTb4z4
-Received: from pps.filterd (m0279864.ppops.net [127.0.0.1])
-	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BEBHKiN3307662
-	for <linux-kernel@vger.kernel.org>; Mon, 14 Dec 2026 12:58:17 GMT
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
-	cc:content-type:date:from:in-reply-to:message-id:mime-version
-	:references:subject:to; s=qcppdkim1; bh=IVO5nypTdPNGNv/ZdII7r4Vg
-	bi37SO8G4t8qQh4mW5U=; b=PJxRJvC1u1Y9n6tMPZbCKcKB1uWTBrCr3MsFAE79
-	r6Ir7YdQobTaWDawE5BPoLPWJRJX0thXjwH7+/3d8M9rJbvSL/QXPilNG4lxZvcJ
-	nvijWNVWKAoMOf1hBG2nTdySGl9x88ctiNm/z0AZkP/KCXo3fpcNuLI/UgPkRKFr
-	goN7Yrtn9If+HSORC3o0exm3ZBcXxLsIQyOvtknw4TEb6SB0QG8H4vlAXpErGJlS
-	dD7/vgE37axc/r5JQ26I2b0XCOX7RMo3SdNCcOEjJYyywv5ks2j8iFPOgcfAQo9c
-	dyyCsyP3Aen4yOgULmjEBmJaQn2FU97crrOYhGG52w47jA==
-Received: from mail-vs1-f69.google.com (mail-vs1-f69.google.com [209.85.217.69])
-	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jjdd98vcf-1
-	(version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
-	for <linux-kernel@vger.kernel.org>; Mon, 14 Dec 2026 12:58:17 +0000 (GMT)
-Received: by mail-vs1-f69.google.com with SMTP id ada2fe7eead31-7db10ddf63fso619331137.1
-        for <linux-kernel@vger.kernel.org>; Mon, 14 Dec 2026 04:58:17 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=IGiREmgc
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=oss.qualcomm.com; s=google; t=1797253096; x=1797857896; darn=vger.kernel.org;
-        h=in-reply-to:content-disposition:content-type:mime-version
-         :references:message-id:subject:cc:to:from:date:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=IVO5nypTdPNGNv/ZdII7r4Vgbi37SO8G4t8qQh4mW5U=;
-        b=fPXTb4z4bxmngtlV2rETwQqE4AioQPu6gbpua6gHomQ7QSeZmVEN1cMgNqc9RogZBU
-         0zzuoK9/ziilg5OpXScdlgGESGkvelUvTl8b4qSBmgAC4gZtefA2m+Webji+fDi1jFOA
-         8yvWvJfnNuOwUlVZ1LXwh0yPHWNSUKYRL05L2WqKsbkPxkjsVlrE3DrVS92RynfdjKAC
-         5s8kVUMndmAkXNFnMwbqOznOL6XW206SDggktg/ZlCZVdxUTK0QaC5hrs+nhb3Lsvp5u
-         870rPnwWjfqoeZIuh1njzcQeom438TJRkNnsUis0sLhVCkeqvC9FmXZ+ulO4ck3uzrWn
-         3c2Q==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797253096; x=1797857896;
-        h=in-reply-to:content-disposition:content-type:mime-version
-         :references:message-id:subject:cc:to:from:date:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=IVO5nypTdPNGNv/ZdII7r4Vgbi37SO8G4t8qQh4mW5U=;
-        b=ZssdZXCjb4R+No/jVCT/udvgHz6IoZ07EPcB+3kbqKx0raznzmLu/Xmx/JLs59UtyN
-         L5kVmmEV+qE64kK/FTxUMRp3g8ABHw+U9s2DOtD3balaOLM3KtoVEjgemj8qSNUixthD
-         AVY9/UZNNS9T9of3a466F1IDSZtyGFuZ/2zoHDxXWh4ZeqiSYWRg7owrNicWyEYEeG0C
-         cuubUL8i+NTNxM4lgZh8mYjuhORi+PTMM4VdFkjnfMBoVC7hlA/KZybPDM0MJwG4e1nc
-         Cf9lqFtzk6p9PVgpk4wmXAx/qFDXDbSgNuejBGK9JAurnrGd1QXLLhedn67j/IkhM/RC
-         f8IQ==
-X-Forwarded-Encrypted: i=1; AL+hErGGgbR2dkNPmJXZOmvrXaWkHyGA+obS7FJKqkVQveYFGy3vTFrH4gs0x+hC3tyA/ESqRl0TiUyzEiGCitQ=@vger.kernel.org
-X-Gm-Message-State: AB4q+uGmtz5QIZ9E748yO/9ysxkUKsTcMI697ELvuc4l+2quLc6yOALH
-	i3eXWEvGh+rZPYCT70HAgemkg3lmMXzKF5FqAyjnh52olZ8tlYJiGV8nT6jeKcMJSF8vKqORz9B
-	OlShVeq9PiTFm0Bz/yvHRyCQ4nWgR8OKKU+Vm7EJcbr8+h77ijDhfnm/PLglJ8ag/hOM=
-X-Gm-Gg: AZFdTZeHTzjws61m1rOfwubmCdTTb9HTeJmkm0QoMtgpNsFaMf8+hj0a71XCePxEqfF
-	N2E++8rdbtlp+5hPZRsseMWPGfcbFOEJYf5dRPf0X6yyycV4Fdqjes1H60Ke6t8mkd4gkysdGKw
-	0VP9r5/dgnSnIhy3OnxrBtcvffZ+QiwuRs0e2pdLZVY+HvUKeCpRiwdMIxU2MuCkIiNZPQHFG0U
-	Lc7NajuVPW5SINfcBmLC9/QkP8ZvAN6VhbKsDKNy2W4WASxin6x1JGjPF9OucTfaijk+LQunFiC
-	Ey4P7TC8yVlIiRTvmPQpTOqX1IjNj4xnamqTomrHx9Xdy5HHVD8XiOpiR09KkZ4HfAzyur5H1hB
-	aqY/pXpd/wbhmLiBsu8OMS8EB7rmahqXekpWxlDoIxS3VRNB5aQsLGzNBrqYHBd6DPCeVP8VS
-X-Received: by 2002:a05:6102:148f:b0:7db:85fe:4435 with SMTP id ada2fe7eead31-7db8e17f96dmr2873914137.33.1797253096213;
-        Mon, 14 Dec 2026 04:58:16 -0800 (PST)
-X-Received: by 2002:a05:6102:148f:b0:7db:85fe:4435 with SMTP id ada2fe7eead31-7db8e17f96dmr2873895137.33.1797253095525;
-        Mon, 14 Dec 2026 04:58:15 -0800 (PST)
-Received: from oss.qualcomm.com ([82.77.161.26])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4e64d73add5sm10439682f8f.57.2026.12.14.04.58.13
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Mon, 14 Dec 2026 04:58:14 -0800 (PST)
-Date: Mon, 14 Dec 2026 14:58:12 +0200
-From: Abel Vesa <abel.vesa@oss.qualcomm.com>
-To: Wangao Wang <wangao.wang@oss.qualcomm.com>
-Cc: Bryan O'Donoghue <bod@kernel.org>,
-        Vikash Garodia <vikash.garodia@oss.qualcomm.com>,
-        Dikshita Agarwal <dikshita.agarwal@oss.qualcomm.com>,
-        Mauro Carvalho Chehab <mchehab@kernel.org>,
-        Rob Herring <robh@kernel.org>,
-        Krzysztof Kozlowski <krzk+dt@kernel.org>,
-        Conor Dooley <conor+dt@kernel.org>,
-        Stanimir Varbanov <stanimir.k.varbanov@gmail.com>,
-        Abhinav Kumar <abhinav.kumar@linux.dev>,
-        Hans Verkuil <hverkuil+cisco@kernel.org>,
-        Vishnu Reddy <busanna.reddy@oss.qualcomm.com>,
-        linux-media@vger.kernel.org, linux-arm-msm@vger.kernel.org,
-        devicetree@vger.kernel.org, linux-kernel@vger.kernel.org
-Subject: Re: [PATCH v3 4/5] arm64: dts: qcom: maili: add iris video codec node
-Message-ID: <6skysjznevmbextzvjcastjy5sl666lgtmujsr7uoi7mv7jxwl@qoog2rvdwtt5>
-References: <20261119-add_iris_for_maili-v3-0-d47d047a3f7c@oss.qualcomm.com>
- <20261119-add_iris_for_maili-v3-4-d47d047a3f7c@oss.qualcomm.com>
+  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
+  t=1797253150; x=1828789150;
+  h=from:date:to:cc:subject:in-reply-to:message-id:
+   references:mime-version;
+  bh=JJgfow8jq2MOvWDHZELGkeMc9nDek6tgfRY2SC/SvHQ=;
+  b=IGiREmgcMOKGVo+pXeZwGedgzSGo8nWQJpMTXExbIhU4126tkxcJdZUu
+   Pj8I9vY6TEp9GKQxAQm33+O5LeK8lfYq1M4cdqXDRLNCdSrXJiyt6vy4B
+   8LtNkanyz4gtf/c7eePWOVMloOSroTvLzQ3kLHLOm+DrztX4pDDRQ59NG
+   ZZ7LIJ9sjJY7jcrpTJkvKowsiZ+M8ctvzTgQR30/CBLFOATTrw4FcpEPx
+   BUPIjRt9fgNbNlJ1JEPCy1bkOC9dmc9iz5TmP8kQtVEQX11spox+/7x9O
+   9Sj+ss2rEBVTRTAFACnMLqxzhVauVpMzVKOSpLMte2xtWIWlWAoEQD4FV
+   A==;
+X-CSE-ConnectionGUID: KV1A98gqRiKJ/Y1h5sZcZA==
+X-CSE-MsgGUID: RNGEmdNxR0K7n/WgEvxfAw==
+X-IronPort-AV: E=McAfee;i="6800,10657,11996"; a="6172178"
+X-IronPort-AV: E=Sophos;i="6.29,100,1794902400"; 
+   d="scan'208";a="6172178"
+Received: from fmviesa005.fm.intel.com ([10.60.135.145])
+  by orvoesa103.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 14 Dec 2026 04:59:09 -0800
+X-CSE-ConnectionGUID: D6+Zx5X/Ssaj6HLKbIYq1g==
+X-CSE-MsgGUID: HT9ysasiTKi84LYN5IfQoQ==
+X-ExtLoop1: 1
+X-IronPort-AV: E=Sophos;i="6.29,100,1794902400"; 
+   d="scan'208";a="16722478"
+Received: from ijarvine-mobl1.ger.corp.intel.com (HELO localhost) ([10.245.245.177])
+  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 14 Dec 2026 04:59:05 -0800
+From: =?UTF-8?q?Ilpo=20J=C3=A4rvinen?= <ilpo.jarvinen@linux.intel.com>
+Date: Mon, 14 Dec 2026 14:59:01 +0200 (EET)
+To: Hongyan Xu <getshell@seu.edu.cn>
+cc: Rong Zhang <i@rong.moe>, 
+    =?ISO-8859-15?Q?Ilpo_J=E4rvinen?= <ilpo.jarvinen@linux.intel.com>, 
+    Zehao Gao <gaozehao@iie.ac.cn>, Hyunjung <hj351016@gmail.com>, 
+    MyungJoo Ham <myungjoo.ham@samsung.com>, 
+    Chanwoo Choi <cw00.choi@samsung.com>, 
+    "Derek J. Clark" <derekjohn.clark@gmail.com>, 
+    Mark Pearson <mpearson-lenovo@squebb.ca>, 
+    platform-driver-x86@vger.kernel.org, LKML <linux-kernel@vger.kernel.org>
+Subject: Re: [PATCH v2 0/2] extcon: synchronize all-connector removal and
+ fix Lenovo fastcharger teardown
+In-Reply-To: <179483944681.43652.9539572356847924730@seu.edu.cn>
+Message-ID: <4b65578d-f16a-923f-6d56-4676d1aa1406@linux.intel.com>
+References: <179474326098.103840.15531040789536968458@seu.edu.cn> <179483944681.43652.9539572356847924730@seu.edu.cn>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -130,43 +85,86 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261119-add_iris_for_maili-v3-4-d47d047a3f7c@oss.qualcomm.com>
-X-Authority-Analysis: v=2.4 cv=ApN7T+9P c=1 sm=1 tr=0 ts=6b1fe7e9 cx=c_pps
- a=5HAIKLe1ejAbszaTRHs9Ug==:117 a=SpMlU7X97J/MInrigadoqw==:17
- a=kj9zAlcOel0A:10 a=pUM-KoujPXoA:10 a=s4-Qcg_JpJYA:10
- a=VkNPw1HP01LnGYTKEx00:22 a=u7WPNUs3qKkmUXheDGA7:22 a=DJpcGTmdVt4CTyJn9g5Z:22
- a=EUspDBNiAAAA:8 a=PZS3lQ95PdVc4097KfsA:9 a=CjuIK1q_8ugA:10
- a=gYDTvv6II1OnSo0itH1n:22
-X-Proofpoint-GUID: AFyst0jukbvDWErjQ0LS9mLZtlpi2U2b
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjE0MDA1MSBTYWx0ZWRfX5U0iW6mxAA/+
- Sf7Ee7uWmb1Fb3d86oG7uHzogzXmFAqG92sHhMnjRRVNdHSL1oN8qWkQOEqSKrP+6hLdWkxcMiH
- b2plW8EIuttT2Lxegau42fFTwwAycnsEnv8c1a3XJP49x1yoyiLnfUCd3QtyFga5UseOUu+W4OK
- AufIAtcgHHKEKv/QyD8U4PcDTGMElRB8ewzg/QXZrUZWee4b4W25bicLlsYSRzd0nKiyDcDA81p
- HY8INfPadx8841/t5TVrL95DHUInsPUP1ZbMsHCHUaYfvIUpnraQvJ2TVs3wj7v7dOrHd4nTVrV
- AhszQl6/VnNJsXktzohPZTtKiKOHyoGL3fpMQxAbSaDx13B6BIJ10vyDYcz2k7RtnyyynFzoibm
- j7AwedzeeVYEyjC8OQE5Npl6CzYzbis3L0xKr/RE8BilngADKoGuGcyE2FcP3whMRnCUVjYhLnv
- 0p+QqL3uATTjmjTCQmw==
-X-Proofpoint-ORIG-GUID: AFyst0jukbvDWErjQ0LS9mLZtlpi2U2b
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjE0MDA1MSBTYWx0ZWRfX+yw6HiIox3H7
- uS9IOIYoDS9XR7uO0ng49Z8ob4PCIVXc71/Lf9Po/qAGd3RC7TT/a1jctWgLM9bRbJYhV7ykFfU
- UEhLz7lG0vgIJ+cLtJ2D2PGHh4Yo4wY=
-X-Proofpoint-Virus-Version: vendor=baseguard
- engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
- definitions=2026-12-14_03,2026-12-12_02,2025-10-01_01
-X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
- malwarescore=0 clxscore=1015 priorityscore=1501 phishscore=0 impostorscore=0
- lowpriorityscore=0 adultscore=0 suspectscore=0 bulkscore=0 spamscore=0
- classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
- reason=mlx scancount=1 engine=8.22.0-2612040000 definitions=main-2612140051
+Content-Type: text/plain; charset=US-ASCII
 
-On 26-11-19 13:13:27, Wangao Wang wrote:
-> Add the iris video codec device node for the maili SoC, describing the
-> register space, interrupt, five power domains, eight clocks, two
-> interconnect paths for CPU config and video memory bandwidth, IOMMU
-> Mappings, and the operating point table covering 240 MHz to 1000 MHz.
+On Mon, 16 Nov 2026, Hongyan Xu wrote:
+
+> Hi Rong, Ilpo,
 > 
-> Signed-off-by: Wangao Wang <wangao.wang@oss.qualcomm.com>
+> Thanks for the review, and sorry for the mess. Let me answer the 
+> questions, and also put one thing on the record about where the extcon 
+> part came from, because the timeline matters here.
+> 
+> v1 link: https://msgid.link/20260806060526.1189-1-getshell@seu.edu.cn
+> 
+> That is the patch I posted on 2026-08-06. I should have put it in the 
+> cover letter - my mistake.
 
-Reviewed-by: Abel Vesa <abel.vesa@oss.qualcomm.com>
+Ah sorry, I think I might have mixed up persons and/or names.
+
+I ended up taking Hyunjung's patch because of confusing tags in your 
+latest submission which I didn't want to sort out myself, but put you as 
+Reported-by into the commit anyway.
+
+> Why the extcon patch exists at all, and why it is in this series:
+> 
+> v1 only cancelled the work inside the lenovo driver 
+> (devm_work_autocancel). After sending it I went back over the teardown 
+> path and realized the patch itself was not correct: cancelling the work 
+> is not enough, because the all-connector raw notifier in extcon can 
+> still be running a callback after the consumer unregistered, and that 
+> callback can publish the work again. So the root cause sits in extcon's 
+> notifier handling, and that is what 1/2 fixes. That is also why 2/2 says 
+> it depends on the preceding synchronization patch.
+> 
+> On the origin of the idea - I understand the suspicion, so here are the dates:
+> 
+> My v1 is from 2026-08-06 (link above). It is also the patchset referenced by the Closes: link Ilpo posted in the 1/2 thread.
+> 
+> sashiko reviewed that patchset back then and raised exactly this "extcon uses raw notifiers, the synchronization is insufficient" concern. I never received that report in my mailbox; I first learned about it from Ilpo's reply on 2026-11-09:
+> https://lore.kernel.org/all/2ef4ad43-497f-c40f-b18a-f5b75799d95d@linux.intel.com/
+> That is why 1/2 carries a Link: to that message.
+> 
+> Hyunjung's patch is from 2026-11-16:
+> https://msgid.link/20261116122001.3096223-1-hj351016@gmail.com
+> i.e. three months later.
+> 
+> So this did not come from Hyunjung's patch; if anything the order is the other way round. I am not trying to win an argument - I just do not want the record to say I took someone else's work.
+> 
+> The attribution Ilpo suggested is right, and I will use it:
+> 
+> Reported-by: Sashiko <sashiko-bot@kernel.org>
+> Closes: https://sashiko.dev/#/patchset/20260806060526.1189-1-getshell%40seu.edu.cn
+> 
+> On the other points - all fair, all my fault:
+> 
+> S-o-b order: fixed. Zehao Gao co-audited this series with me, so his Signed-off-by comes first and mine (the submitter) last:
+> 
+> Signed-off-by: Zehao Gao <gaozehao@iie.ac.cn>
+> Signed-off-by: Hongyan Xu <getshell@seu.edu.cn>
+> 
+> The mangled "Jarvinen": my git-send-email setup on Windows encoded the 
+> Cc display names as GBK instead of UTF-8. Fixed now 
+> (i18n.commitEncoding=utf-8, sendemail encoding, UTF-8 console), and I 
+> checked the headers of a test message before posting. Sorry for the 
+> noise, and thanks for fixing my Cc line.
+> 
+> On Ilpo's point that the extcon fix is not pdx86 material - agreed. I 
+> will take 1/2 out of this series; if the extcon change is still wanted, 
+> I will repost it to the extcon list on its own with the attribution 
+
+Please do post it there. I don't think I want to sneak extcon patch 
+in through pdx86 tree.
+
+> above. And since Hyunjung is already working on this, I am happy to let 
+> her series go first - if her approach covers it, mine can be dropped 
+> entirely.
+> 
+> Although I do not have the hardware, the change has been build-tested 
+> and manually audited. The analysis and the patch text were produced with 
+> LLM assistance, then reviewed and edited by me.
+
+
+-- 
+ i.
+
