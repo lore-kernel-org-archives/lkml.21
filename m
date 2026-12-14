@@ -1,98 +1,78 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.210.182
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797211271;
-	b=VzoCZMpuPpDvpDu8UR6O+EcZAddpoteuHkSqqxZ9yx0veIAiqHjIBPeStF7zT6jlTud6
-	 uM+OZi8LkeKq4UP1teOUzXkF+XHgWqocq3urccdTKW3mXmgaKn0uw8hOnmDZkbrr6N0Ug
-	 PYCfPZ1ty9NdaqnomrzG0NVe36TMkER9MrT9EHzfBQxbedAHcIWKGsTLJ+QBMKI1AtK71
-	 Va11Cn7bVFn241CxHq5nYy9DeB5UrqesoolKFtZf2hpWnAU3pTOdcWLN5nNtuw4lLIjR0
-	 iJgLBNEoiH9PTQ3jqB5JjgLaoT72GzpLMKfMBZMC+ERX1qEoO1magowtqMl0O7ZY8tQ==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797211271;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:In-Reply-To:References:
-	 Content-Type:Content-Transfer-Encoding:MIME-Version;
-	bh=RTHyhGNstM/CkCYAzjNIxy/wBV6GGLr926vi2+Ii0Qo=;
-	b=HNmdOghEiJWW1WibmXudJygXQ9OPwGFwcusBEPtho9yZaKeIXMe5Stqo1NXawlxY8w6e
-	 4Zrl8jF1Uaj56a39pi7uqsMPXDY4WBAxN1NUp1dZLWmOuhO718fhXQ+ntpPSufiFsFU/l
-	 K2HhaLxcZm2S71/UT483huTiT2uaSZ0WbaPCJe4kS1QpxLnQSVGsup8CtFbT9YYAMLcxG
-	 TzqgfsKrO4PmV6+M0mMRhcDaNtvvNvkk7DERyNBvUbPqwxgISby1UjPZ4gUcjB9zwgjSl
-	 Tn8SzJzlzTsanCoNyGemIBGGJk4ls0siYAVmlp20Y69RFNTCB0ktUknVQGi2+JHFPxQ==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=iTPkpyFy;
-	arc=none smtp.remote-ip=209.85.210.182
-Received: from mail-pf1-f182.google.com (mail-pf1-f182.google.com [209.85.210.182])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1797211268;
+	b=qwB4a2eo+pP2bUA98qleKvR9P+3gltzhgNArHOz7rCj2SHQylvWc5TPE61v2VPJvSkEC
+	 0fpyko+N00p6rWmC3UUjLrwaHuskL9MA7NETf8VV2tQcMLWMoSe+FiZrw9t015sdyatFR
+	 L8Svo554+v7KlsGeBqG3B6eq2GsC/wgNbkkIPq47NjL0o5sSSj8rm2maB9jCPx7krrcfl
+	 FF9RhPs/5qC8gwR5soAdoMMHP3dkrMXMp351tw72maMimVgdyEe3w/uZgNvV2VhP6LLCh
+	 43VdmbsT5aJ7oSORy5m1jUhrvJGI3uTkwbWR0/LXrRrLWWrupo3O/4sN3waCG4p9aIw==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797211268;
+	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
+	 Content-Type:Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=mVBBDS2NRLIo2dQJNNZoLuFhiW4oPSu7AHhEGyRqLzU=;
+	b=Qc9enHcCi8HVMNkGgqRxbhs538qSlPhptNSbWSiaNr3mCrq5toqLAATKnQd9P8czpj9x
+	 NwfyeGgxHX/EbNNWeMlQIE+dkt3HhTEouyET2joxd+JiWNLFxOSeBwtbRX/zUOqLVd0+C
+	 hElMwZXWLe+mN1dsXjNrwrfJ9LzH7MjX7x/5+gDAapPRkHFw+2UrSqFSLGGZULUnqEN1L
+	 ilR3BU2lMHu8BRwT0M+hj+LIcFa9fdd8mhLjuNTA+d87OEgaCeUI0JW1JphZ+98SbuoMT
+	 j74alf1CMwdiFMGZit7FY4d8qwBYv4Z5pfy7jmdwAXbWcD4kM4XeDRv4eZn+t6IMT6w==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=OYPvG7oR;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	(No client certificate requested)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 51B69606A336
+	for <linux-kernel@vger.kernel.org>; Mon, 14 Dec 2026 01:21:08 +0000 (UTC)
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=OYPvG7oR
+Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
+ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
+	t=1797211267;
+	b=yS4YWp+F2QTKmMU03ZNHBEHCXqihVFRaUxhhwDJx6uyZRAHPptRM6FpvmA45gzwRfLTs
+	 U8jAXiNgJH6Mn3CneLtd1Biv/UG8Dkb81sQl3A5eb+W/1EqLCgcObvG5JSlGm0ZRTCjIe
+	 4z+phNiaIMfbYpSLBehCxtqUOwiOd5GQJfQtGhGmPjlqtMo/+H3J2cQHfLW1r5NRvrWgW
+	 tWI8R5DalcLaJOG5x4JU6EjUUQIHWVf74ibmGq7pg/Slu68jZUDsMyWSkA38hYGdKYgyy
+	 3JTa+jXSA3u3I6yE/1jq3mp6hR1Ej+tc6jg4416g7RRKs+ArzTdY/h399W2fD0B54xg==
+ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
+	c=relaxed/relaxed; t=1797211267;
+	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
+	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=mVBBDS2NRLIo2dQJNNZoLuFhiW4oPSu7AHhEGyRqLzU=;
+	b=X3WzLdFWt3i3qkIjt8h6u+QX6nx8RjQQHaiJQ945e5YYil9YSkoQrHwFD/B74NaARc7e
+	 c3NWMkvLnXr+zKpulo+9evSQcxIFCKgs0RETxie23o/WFWMBEhYXHel/1q+vePk0DwxNb
+	 +00gVK/osCLhKQr5mmsHoJVQ0dX0jSlw+VaY6Sq8r7vM6lUifYSNwOVJhlwCuRvM5c2vI
+	 f40QJMKU4RKQZ+uwVn2Z/VjQNWNcuBIhA/AJIPYPcy0TG9lca1jplmA3mFmVbFjGUU553
+	 ofEU2+EFvGuxjQfG6ziZ311v9VhK54SiaAdsB4MCfgH7L7ptAXhtaG+520lSgjjyYmg==
+ARC-Authentication-Results: i=1; smtp.kernel.org; 
+	arc=none smtp.remote-ip=100.80.115.77
+Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 33E4A606A6BA
-	for <linux-kernel@vger.kernel.org>; Mon, 14 Dec 2026 01:21:11 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 33E4A606A6BA
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=iTPkpyFy
-Received: by mail-pf1-f182.google.com with SMTP id d2e1a72fcca58-8b2382bf051so1277656b3a.3
-        for <linux-kernel@vger.kernel.org>; Sun, 13 Dec 2026 17:21:11 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797211270; x=1797816070; darn=vger.kernel.org;
-        h=mime-version:content-transfer-encoding:content-type:references
-         :in-reply-to:message-id:date:subject:cc:to:from:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=RTHyhGNstM/CkCYAzjNIxy/wBV6GGLr926vi2+Ii0Qo=;
-        b=iTPkpyFyXnZGgqwMQ3uY/lFZVSPReCxGf/QvvPDCRveeHDjWpeg9YFNzXhoQPeVdj4
-         jxvZ1YUhtl3Hxa+a+KBL6T7n0sVMO3Z5xChi++Z7OR2dmGLN8ty2ybOzUxCMVd9g59Nz
-         cfLWkUuGhPC86+HjkYz3nP5oCvwaIwya2gan7RZB2tnScFFB+e77SAg08pzk+3oDaooA
-         rojkwFvVzgBE2dNfh0k4msMgwjoZnJ2AedPZSKEhUZeM+KqF3aZBmhyz64Sp6usIPsUi
-         9ycQsa0DY2srBnab0VjnQfp10Ql+a77ZSer212mMeyjY179x5mbVRFmTtiELIb07DUg+
-         PWug==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797211270; x=1797816070;
-        h=mime-version:content-transfer-encoding:content-type:references
-         :in-reply-to:message-id:date:subject:cc:to:from:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=RTHyhGNstM/CkCYAzjNIxy/wBV6GGLr926vi2+Ii0Qo=;
-        b=z/Q2iXjCRJJEglMziQxIdlAO8kLDUSLGpLs+0mUI2XjLPjyPhXhPYjs6P3mWTTwrSk
-         KVjq5bkazFZcw9GwsjQdtllt5X22tg7J4CgLfn6v7NGK00LYKvDyTKkIQNXy5n7han8K
-         JMRjXkoaq097OHXwSqv7kXbhqEm8oI2WsUady9WpaCcrQ5Pq5ETYoEyNJ3F6hHyw+1TQ
-         1Wkj2D/kWN6ncLgJvaZJlrsUILtRhkgIHS1WRsoK/VgcIwnr+iZUk9QQpKOUNjb3mi22
-         JVFqYOScxW3/KGv30M+KX37/3F1erDLf/ueQOqMKeexJx3Jiks2eaFb3ZOZ5GCDqR9hK
-         cSmg==
-X-Forwarded-Encrypted: i=1; AL+hErF6xcIfmJaUJhrH89MwtKSAgQmOUKCytKUxXp2lodxFmCicYgW3BD5zRkcssocGhKaRhkv0C3aPVoebzbc=@vger.kernel.org
-X-Gm-Message-State: AB4q+uHnZqG/Xn1K2ZVgdbFJpovUKYFRvSOPWHvhNF1tjTyj3xZufxYZ
-	gJIjZ8kB7b8OIZh4MeqLp+Tv5GWXwyCu03wV6SGVvcEBXcHu/sAjYwOg
-X-Gm-Gg: AZFdTZeDg4k+LcDpViNSY/URQzRIDf56ic/1tvY/cT08kVZKaTaESOkpHPo5F/4UO/q
-	qaaTuvFYUn5hbimd1rrmldKu8IDYwHAIreytPYv2X13lvcvX6HsaruJtXeR0BPhyCXjoo23uk1C
-	+C3b84nQxs8oBjVwl2mAwWhQkR4kamo+WqvLlFJ/pXOcIeAnqM87HvDA1TZmKjecZqyHKDhG8Cu
-	in5YhSh/Kl5FGyoXN+lqCx+E5VFqPpH9UnSt1IYcHxUJJLds2U68ZDezXIoZ2MLvDDdlAR8DAhL
-	bvbBGzisKU5hjy2+NYRS/1PEHb1YlcSEmP+UGsv63JWFGs04Wxs2gByaud4uVNSKxuSeiBoiAEO
-	FdeUtwp/t0nH8q+1H1E1xTgmuZ7OVvXNUwHLnT0XRCKNaPbyY9RRl4NAvb1AUu/gj6CZSVJ+vqB
-	kEYtSiJm5N9VlFF/+/MIRrUTJdf45VcW7IAPgQHMG6p1yZDeyKZWbGdRJ5Mc4/5ezvq5VXGDfrt
-	U3ZKQXjI05KhcUcNkAXhLEdQhmmrUj7q+//F+H7OS/p6yXchlpaD9GaqQKsFKae3Zcd/x9D5TmM
-	qoR0CJTRiAvt6fs2ou7iNFwC4CpDhFYfCk61Hyp/zNHH5aj4oXe4fJVc4JsdDxU5vp/ftg22My/
-	cYk5/xe9Q4Nk0Prgc7AT82MlCuTYlTRI8l00=
-X-Received: by 2002:a05:6a00:2999:b0:8a0:683b:f662 with SMTP id d2e1a72fcca58-8e9e809910dmr3245492b3a.5.1797211270434;
-        Sun, 13 Dec 2026 17:21:10 -0800 (PST)
-Received: from [192.168.0.254] (KD059138194111.ppp-bb.dion.ne.jp. [59.138.194.111])
-        by smtp.gmail.com with ESMTPSA id d2e1a72fcca58-8ea4535d066sm2060593b3a.37.2026.12.13.17.21.09
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sun, 13 Dec 2026 17:21:10 -0800 (PST)
-From: Lee Youngjoon <getfeus@gmail.com>
-To: Pengyu Luo <mitltlatltl@gmail.com>,
- Heikki Krogerus <heikki.krogerus@linux.intel.com>,
- Greg Kroah-Hartman <gregkh@linuxfoundation.org>
-Cc: linux-usb@vger.kernel.org, linux-kernel@vger.kernel.org
-Subject: [PATCH v3 2/2] usb: typec: ucsi: gaokun: Forward HPD low on a switch
- to USB only
-Date: Mon, 14 Dec 2026 09:59:50 +0900
-Message-ID: <179720998845.513.9107295685391571966.gaokun-hpd-v3-2@gmail.com>
-In-Reply-To: <179720998844.513.1797595033302301904.gaokun-hpd-v3@gmail.com>
-References: <179720998844.513.1797595033302301904.gaokun-hpd-v3@gmail.com>
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: base64
+	by smtp.kernel.org (Postfix) with ESMTPS id 5A13F1F01565;
+	Mon, 14 Dec 2026 01:21:07 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797211267;
+	bh=mVBBDS2NRLIo2dQJNNZoLuFhiW4oPSu7AHhEGyRqLzU=;
+	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
+	b=OYPvG7oR0TZqMebzgHa1vFIZNoxLaLFurY9GJbRQbLSIbu8XJ9l0v7eysOmDN9KFT
+	 5szumwMx5xTx9pvaLbMrF/kcSilItPPCtpUMzye3GMKpz+0UAvj29FIgeBRS9Atxh5
+	 NK19iugmff4yfrgxL1wK5aUEn0OGBOU/TveTzKGzCQAD4G/IhgJ7PzjQREj7+BWezz
+	 LrlUUpoL8DqxDXlpDrVKkPdI3GAEUNU1X4UiQgna1CyoMQfpwLK8F4CUzyOjf+x936
+	 hiUSVKDUvCBUIoxMm9vMXdFiIXR6qzQ6RXMDrJdrAa/dJyEHxT+1KcnMkH7MBSHAlS
+	 jjvrG5qVD+Uiw==
+Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
+	by lkml.kernel.org (Postfix) with ESMTP id D73A85381E;
+	Mon, 14 Dec 2026 01:21:06 +0000 (UTC)
+From: Yong Zhang via B4 Relay <devnull+zy349931.163.com@kernel.org>
+Date: Mon, 14 Dec 2026 09:21:02 +0800
+Subject: [PATCH v8 1/6] clk: skip used clocks before enabling their parents
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -102,73 +82,127 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+Content-Type: text/plain; charset="utf-8"
+Message-Id: <20261214-rcg-v7-v8-1-a404ce074255@163.com>
+References: <20261214-rcg-v7-v8-0-a404ce074255@163.com>
+In-Reply-To: <20261214-rcg-v7-v8-0-a404ce074255@163.com>
+To: konradybcio@kernel.org
+Cc: Yong Zhang <zy349931@163.com>, linux-kernel@vger.kernel.org
+X-Mailer: b4 0.14.3
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1797211264; l=3281;
+ i=zy349931@163.com; s=20261214; h=from:subject:message-id;
+ bh=5v5GR+T9DGOj8xgzpGoiw6l1ip86m0zGFkWJMoiiyKY=;
+ b=WUFN5hkKeRHjJj2SanjCN+nqggnoopkEKr+p4fjCsJd9fNThG2oFEFvh8jh4NySjKTmXIpLc0
+ 2KDTGTjEWMxCY6vQVboW7iv4ZoIW0ZCsvIaPO1HUdbWzh5l0P8Fzbqc
+X-Developer-Key: i=zy349931@163.com; a=ed25519;
+ pk=hK76ZUNMQCDoS1asHLzFDYD4z4nK3TOXKcb30dSPTVI=
+X-Endpoint-Received: by B4 Relay for zy349931@163.com/20261214 with
+ auth_id=1867
+X-Original-From: Yong Zhang <zy349931@163.com>
+Reply-To: zy349931@163.com
+Content-Transfer-Encoding: 7bit
 
-VGhlIEVDIGNhbiBkZXNjcmliZSBhIFVTQi1vbmx5IHBvcnQgd2l0aCBhIHZhbGlkIENDIG9yaWVu
-dGF0aW9uLiBJZgpzdWNoIGFuIHVwZGF0ZSBjYXJyaWVzIEhQRCBsb3cgaW1tZWRpYXRlbHkgYWZ0
-ZXIgYSBEUCBoaWdoLCB0aGUgU1ZJRApoYXMgYWxyZWFkeSBjaGFuZ2VkIHRvIFVTQl9TSURfUEQs
-IGJ1dCB0aGUgcG9ydCBpcyBzdGlsbCBhdHRhY2hlZC4KTmVpdGhlciB0aGUgRFAgbm9yIHRoZSBw
-aHlzaWNhbCBkZXRhY2ggcGF0aCBpbmZvcm1zIHRoZSBIUEQgYnJpZGdlLgoKUmVwbGF5aW5nIDA5
-IDE5IGZvbGxvd2VkIGJ5IDA1IDA5IGFzIHRoZSB0d28gRUMgYnl0ZXMgZm9yIG9uZSBwb3J0Cmxl
-YXZlcyB0aGUgYnJpZGdlIGNvbm5lY3RlZC4gQm90aCByZXBvcnRzIGhhdmUgYmVlbiBzZWVuIHNl
-cGFyYXRlbHkKb24gaGFyZHdhcmUuIFRoZSB0cmFuc2l0aW9uIGJldHdlZW4gdGhlbSB3YXMgc2lt
-dWxhdGVkLgoKRm9yd2FyZCBhbiBleHBsaWNpdCBsb3cgaW4gVVNCLW9ubHkgbW9kZSB3aXRoIGEg
-dmFsaWQgb3JpZW50YXRpb24KaWYgdGhlIGJyaWRnZSBsYXN0IHNhdyBoaWdoLiBSZW1lbWJlciB0
-aGF0IGxvdyB1bnRpbCB0aGUgbmV4dCBEUCBoaWdoCm9yIGRldGFjaCBzbyBhIHN1YnNlcXVlbnQg
-RFAgbG93IGNhbm5vdCByZXBlYXQgdGhlIGRpc2Nvbm5lY3QuIEtlZXAKZm9yd2FyZGluZyB0aGUg
-Zmlyc3QgRFAgbG93IG9uIGEgbmV3IGF0dGFjaG1lbnQgYW5kIHJlcGVhdGVkIERQIGhpZ2hzLApp
-bmNsdWRpbmcgSFBEIElSUXMuCgpMZWF2ZSBhIFVTQiByZXBvcnQgd2l0aCBIUEQgaGlnaCBhbmQg
-YW4gYXR0YWNoZWQgcG9ydCB3aXRoIG5vIG11eAphbG9uZS4gTmVpdGhlciBwcm92aWRlcyB0aGUg
-ZXhwbGljaXQgZGlzY29ubmVjdCB1c2VkIGhlcmUuCgpTaWduZWQtb2ZmLWJ5OiBMZWUgWW91bmdq
-b29uIDxnZXRmZXVzQGdtYWlsLmNvbT4KLS0tClRoaXMgaXMgdGhlIHByZXZlbnRpdmUgZm9sbG93
-LXVwIHRvIHBhdGNoIDEuIFRoZSBFQyByZXBvcnQgYWxvbmUKZG9lcyBub3QgdGVsbCB1cyBob3cg
-bG9uZyBVU0Itb25seSBtb2RlIHdpbGwgbGFzdC4gQSByZXR1cm4gdG8KRFAgaGlnaCBhZnRlciBh
-IFVTQi1vbmx5IGxvdyB0aGVyZWZvcmUgcmVwb3J0cyBhIG5ldyBjb25uZWN0aW9uLgoKVGhlIHRl
-c3Qgc2VxdWVuY2UgMDkgMTkgLT4gMDUgMDkgLT4gMDkgMDkgLT4gMDkgMTkgbW9kZWxzIERQIGhp
-Z2gsClVTQi1vbmx5IGxvdywgRFAgbG93IGFuZCBEUCBoaWdoLiBUaGUgZXhwZWN0ZWQgYnJpZGdl
-IG5vdGlmaWNhdGlvbnMKYXJlIGhpZ2gsIGxvdywgaGlnaC4gVGhlIG11eCBhbmQgUEFOIGFja25v
-d2xlZGdlbWVudCBzdGlsbCBydW4KZm9yIGVhY2ggdXBkYXRlLiBObyBVU0IgMyBzcGVlZCBvciBQ
-SFkgcmVjb3ZlcnkgY2xhaW0gaXMgbWFkZS4KCk9wZW5BSSBDb2RleCBhc3Npc3RlZCB3aXRoIGNv
-ZGUsIHRlc3RpbmcsIGxvZyBhbmFseXNpcyBhbmQgd3JpdGluZy4KCiBkcml2ZXJzL3VzYi90eXBl
-Yy91Y3NpL3Vjc2lfaHVhd2VpX2dhb2t1bi5jIHwgNDEgKysrKysrKysrKysrKysrLS0tLS0tCiAx
-IGZpbGUgY2hhbmdlZCwgMzAgaW5zZXJ0aW9ucygrKSwgMTEgZGVsZXRpb25zKC0pCgpkaWZmIC0t
-Z2l0IGEvZHJpdmVycy91c2IvdHlwZWMvdWNzaS91Y3NpX2h1YXdlaV9nYW9rdW4uYyBiL2RyaXZl
-cnMvdXNiL3R5cGVjL3Vjc2kvdWNzaV9odWF3ZWlfZ2Fva3VuLmMKaW5kZXggMWZlM2ExOGE1MzEx
-ZWFkNzExODUzNTMxYzdkMGEzOGQ1ZWY0YjA3MC4uNTZmNmU3MzUxMGZhNjMxMTk0ODk3NjczNTIx
-ZDdmOWMwMGNhMGM3YiAxMDA2NDQKLS0tIGEvZHJpdmVycy91c2IvdHlwZWMvdWNzaS91Y3NpX2h1
-YXdlaV9nYW9rdW4uYworKysgYi9kcml2ZXJzL3VzYi90eXBlYy91Y3NpL3Vjc2lfaHVhd2VpX2dh
-b2t1bi5jCkBAIC0xMDQsNiArMTA0LDcgQEAgc3RydWN0IGdhb2t1bl91Y3NpX3BvcnQgewogCXU4
-IGhwZF9zdGF0ZTsKIAl1OCBocGRfaXJxOwogCWJvb2wgaHBkX2Nvbm5lY3RlZDsKKwlib29sIGhw
-ZF9sb3dfaW5fdXNiOwogfTsKIAogc3RydWN0IGdhb2t1bl91Y3NpIHsKQEAgLTMwNSw2ICszMDYs
-MzMgQEAgc3RhdGljIGludCBnYW9rdW5fdWNzaV9yZWZyZXNoKHN0cnVjdCBnYW9rdW5fdWNzaSAq
-dWVjLCBpbnQgZXhwZWN0ZWQpCiAJcmV0dXJuIGlkeCArIDE7CiB9CiAKK3N0YXRpYyB2b2lkIGdh
-b2t1bl91Y3NpX25vdGlmeV9ocGQoc3RydWN0IGdhb2t1bl91Y3NpX3BvcnQgKnBvcnQpCit7CisJ
-Ym9vbCBkZXRhY2hlZCwgdXNiX29ubHk7CisKKwlkZXRhY2hlZCA9IHBvcnQtPmNjeCA9PSBVU0JD
-X0NDWF9OT05FICYmIHBvcnQtPm11eCA9PSBVU0JDX01VWF9OT05FOworCXVzYl9vbmx5ID0gcG9y
-dC0+bXV4ID09IFVTQkNfTVVYX1VTQl8yTCAmJgorCQkgICAocG9ydC0+Y2N4ID09IFVTQkNfQ0NY
-X05PUk1BTCB8fCBwb3J0LT5jY3ggPT0gVVNCQ19DQ1hfUkVWRVJTRSk7CisKKwkvKiBBIG5ldyBw
-YXJ0bmVyIG11c3Qgc3RpbGwgZ2V0IGl0cyBmaXJzdCBEUCByZXBvcnQsIGV2ZW4gaWYgbG93LiAq
-LworCWlmIChkZXRhY2hlZCkKKwkJcG9ydC0+aHBkX2xvd19pbl91c2IgPSBmYWxzZTsKKworCWlm
-IChwb3J0LT5zdmlkID09IFVTQl9UWVBFQ19EUF9TSUQpIHsKKwkJLyogQSBEUCBsb3cgbWF5IGZv
-bGxvdyB0aGUgc2FtZSBkaXNjb25uZWN0IHJlcG9ydGVkIGluIFVTQiBtb2RlLiAqLworCQlpZiAo
-IXBvcnQtPmhwZF9zdGF0ZSAmJiBwb3J0LT5ocGRfbG93X2luX3VzYikKKwkJCXJldHVybjsKKwl9
-IGVsc2UgaWYgKCghZGV0YWNoZWQgJiYgIXVzYl9vbmx5KSB8fCBwb3J0LT5ocGRfc3RhdGUgfHwg
-IXBvcnQtPmhwZF9jb25uZWN0ZWQpIHsKKwkJcmV0dXJuOworCX0KKworCXBvcnQtPmhwZF9jb25u
-ZWN0ZWQgPSBwb3J0LT5ocGRfc3RhdGU7CisJcG9ydC0+aHBkX2xvd19pbl91c2IgPSB1c2Jfb25s
-eTsKKwlkcm1fYXV4X2hwZF9icmlkZ2Vfbm90aWZ5KCZwb3J0LT5icmlkZ2UtPmRldiwKKwkJCQkg
-IHBvcnQtPmhwZF9zdGF0ZSA/IGNvbm5lY3Rvcl9zdGF0dXNfY29ubmVjdGVkIDoKKwkJCQkgIGNv
-bm5lY3Rvcl9zdGF0dXNfZGlzY29ubmVjdGVkKTsKK30KKwogc3RhdGljIHZvaWQgZ2Fva3VuX3Vj
-c2lfaGFuZGxlX3VzYl9tb2RlKHN0cnVjdCBnYW9rdW5fdWNzaV9wb3J0ICpwb3J0KQogewogCXN0
-cnVjdCBnYW9rdW5fdWNzaSAqdWVjID0gcG9ydC0+dWNzaTsKQEAgLTMyNywxNyArMzU1LDggQEAg
-c3RhdGljIHZvaWQgZ2Fva3VuX3Vjc2lfaGFuZGxlX3VzYl9tb2RlKHN0cnVjdCBnYW9rdW5fdWNz
-aV9wb3J0ICpwb3J0KQogCWlmIChyZXQpCiAJCWRldl9lcnIodWVjLT5kZXYsICJmYWlsZWQgdG8g
-c2V0IG11eCAlZFxuIiwgcmV0KTsKIAotCS8qIEEgcGh5c2ljYWwgZGV0YWNoIGNhbiBjbGVhciB0
-aGUgRFAgU1ZJRCB0b2dldGhlciB3aXRoIEhQRC4gKi8KLQlpZiAocG9ydC0+YnJpZGdlICYmCi0J
-ICAgIChwb3J0LT5zdmlkID09IFVTQl9UWVBFQ19EUF9TSUQgfHwKLQkgICAgIChwb3J0LT5ocGRf
-Y29ubmVjdGVkICYmIHBvcnQtPmNjeCA9PSBVU0JDX0NDWF9OT05FICYmCi0JICAgICAgcG9ydC0+
-bXV4ID09IFVTQkNfTVVYX05PTkUgJiYgIXBvcnQtPmhwZF9zdGF0ZSkpKSB7Ci0JCXBvcnQtPmhw
-ZF9jb25uZWN0ZWQgPSBwb3J0LT5ocGRfc3RhdGU7Ci0JCWRybV9hdXhfaHBkX2JyaWRnZV9ub3Rp
-ZnkoJnBvcnQtPmJyaWRnZS0+ZGV2LAotCQkJCQkgIHBvcnQtPmhwZF9zdGF0ZSA/Ci0JCQkJCSAg
-Y29ubmVjdG9yX3N0YXR1c19jb25uZWN0ZWQgOgotCQkJCQkgIGNvbm5lY3Rvcl9zdGF0dXNfZGlz
-Y29ubmVjdGVkKTsKLQl9CisJaWYgKHBvcnQtPmJyaWRnZSkKKwkJZ2Fva3VuX3Vjc2lfbm90aWZ5
-X2hwZChwb3J0KTsKIAogCWdhb2t1bl9lY191Y3NpX3dyaXRlX3Bhbl9hY2sodWVjLT5lYywgQklU
-KGlkeCkpOwogfQo=
+From: Yong Zhang <zy349931@163.com>
+
+clk_disable_unused_subtree() enables the parent of every clock with
+CLK_OPS_PARENT_ENABLE before it looks at the clock itself, and disables
+it again afterwards.  That is wasted work for clocks that are in use, for
+clocks marked CLK_IGNORE_UNUSED, and for clocks that cannot report their
+state or cannot be gated at all, and it can fail for parents that are not
+available yet: a DSI PHY PLL that has not been powered up cannot be
+prepared, which leaves an unbalanced disable/unprepare behind.
+
+Move the software checks before the parent handling so that only clocks
+that are really looked at bring their parents up, and leave a clock alone
+when its parent cannot be prepared.
+
+Fixes: a4b3518d146f ("clk: core: support clocks which requires parents enable (part 1)")
+Signed-off-by: Yong Zhang <zy349931@163.com>
+---
+ drivers/clk/clk.c | 48 +++++++++++++++++++++++++++++++++++-------------
+ 1 file changed, 35 insertions(+), 13 deletions(-)
+
+diff --git a/drivers/clk/clk.c b/drivers/clk/clk.c
+index 4d2cc86bf..65b554882 100644
+--- a/drivers/clk/clk.c
++++ b/drivers/clk/clk.c
+@@ -1542,29 +1542,51 @@ static void __init clk_disable_unused_subtree(struct clk_core *core)
+ {
+ 	struct clk_core *child;
+ 	unsigned long flags;
++	bool parent_on = false;
+ 
+ 	lockdep_assert_held(&prepare_lock);
+ 
+ 	hlist_for_each_entry(child, &core->children, child_node)
+ 		clk_disable_unused_subtree(child);
+ 
+-	if (core->flags & CLK_OPS_PARENT_ENABLE)
+-		clk_core_prepare_enable(core->parent);
+-
+ 	flags = clk_enable_lock();
+ 
+-	if (core->enable_count)
+-		goto unlock_out;
++	/*
++	 * The parents are only needed for the gate operation below, so a
++	 * clock that is still in use, or that is explicitly ignored, must
++	 * not wake them up.
++	 */
++	if (core->enable_count || (core->flags & CLK_IGNORE_UNUSED)) {
++		clk_enable_unlock(flags);
++		return;
++	}
+ 
+-	if (core->flags & CLK_IGNORE_UNUSED)
+-		goto unlock_out;
++	clk_enable_unlock(flags);
+ 
+ 	/*
+-	 * some gate clocks have special needs during the disable-unused
+-	 * sequence.  call .disable_unused if available, otherwise fall
+-	 * back to .disable
++	 * A clock that cannot report whether it is enabled, or that cannot be
++	 * gated at all, has nothing to do in this pass; do not wake its
++	 * parent up for it.
+ 	 */
+-	if (clk_core_is_enabled(core)) {
++	if (!core->ops->is_enabled ||
++	    (!core->ops->disable_unused && !core->ops->disable))
++		return;
++
++	if (core->flags & CLK_OPS_PARENT_ENABLE) {
++		if (clk_core_prepare_enable(core->parent))
++			return;
++
++		parent_on = true;
++	}
++
++	flags = clk_enable_lock();
++
++	if (!core->enable_count && clk_core_is_enabled(core)) {
++		/*
++		 * some gate clocks have special needs during the
++		 * disable-unused sequence.  call .disable_unused if
++		 * available, otherwise fall back to .disable
++		 */
+ 		trace_clk_disable(core);
+ 		if (core->ops->disable_unused)
+ 			core->ops->disable_unused(core->hw);
+@@ -1573,9 +1595,9 @@ static void __init clk_disable_unused_subtree(struct clk_core *core)
+ 		trace_clk_disable_complete(core);
+ 	}
+ 
+-unlock_out:
+ 	clk_enable_unlock(flags);
+-	if (core->flags & CLK_OPS_PARENT_ENABLE)
++
++	if (parent_on)
+ 		clk_core_disable_unprepare(core->parent);
+ }
+ 
+
+-- 
+2.56.1
+
+
