@@ -1,50 +1,53 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=57.103.86.113
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797250914;
-	b=BSAxJYRctaSwZqIMVwha4Wz+gejzv0cuUIIaftAuSAtFEyRbkE7m2Kk87Oilz+33IOMu
-	 d1SEvczRk2sMZnuklnp9HoDceW35clon6v7e7xwZT0DOjTHpINxHD2Ybh9xVnE+c+BHeZ
-	 IbjLEd76R2FOHlDqh6ls21A43R0ewx7jpFR+AhiorlTVnJJjiFKaLt7CQcXUvvPJeoHs7
-	 kM7UwkVjw0Hlq6SQQVZaDy+gkEkdN7zqtag194z+e7wdODJBlI48ro6Q9YriyAQesKv20
-	 xR4E9Qpt2W+ryokjHqRmm5kN8yzFk7ntCnX0wXMPZqDvlMu6393DMzWZih9LIyvBE6w==
+	t=1797250913;
+	b=lJj7feMWZr4GYpdwacHAA31Fd7KvKsGU8FJabAHg/90HLAz3WekGKtnvZqoORIG81I75
+	 FDxehdOxb7k1/Gns+djhs5BpSE44BXWkU7c2nnhCeaCT4GKfXLcYpZ4Jx3JHMWN3ErKu5
+	 Z093w7fW1dAFNJiL34LS3DI/x6pu06EmezDmlFkKCYYpu+DgLOPvdMhJXF3akgHhqKkxk
+	 JfgRSEgAQLqZLzqvq/ROlGKL7AnE99q6IAcqSHbBQv1+7CSCWR5f5bdbofhEyCZwpEAI5
+	 QIyRrmCYE5qpmQ28qUZNWOlCV5tX7s5wpeI+nijGhegBzECuNUzUtTEn/KPJoRIGJDw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797250914;
-	h=DMARC-Filter:Received:X-ICL-RepId:Dkim-Signature:
-	 mail-alias-created-date:Received:Mime-Version:
-	 Content-Transfer-Encoding:Content-Type:Date:Message-Id:Subject:From:
-	 To:Cc:X-Mailer:References:In-Reply-To:X-Proofpoint-GUID:
-	 X-Proofpoint-Spam-Details-Enc:X-Proofpoint-ORIG-GUID:
-	 X-Authority-Info-Out:X-Proofpoint-Spam-Info:X-JNJ;
-	bh=J90qyJvskGAN3PlZoMrTkv1ZNGXH+iK8WIgOznNwtFQ=;
-	b=X7UfgfRjAwcrZgOK404w4nvkrvVikuev0dDSuPb760w+0mv5WhtVkdXGPGxaSpUtjzRT
-	 W7Agc5BhdkC25WxnLIHvmae1vCKrTQQT7MpeF42aHgWFq7/LMOBNdwmiXpxKcAnNvMPUg
-	 UfxvSiEc5bR954BzhH++D0w4q0DyUi7xw6B2l2kijOwOAggXLiUIW9owrhLsGFstQ6Lzx
-	 j6kxQx4uUOVyCsm0hJUt/I39K96ZoBlp75DPSCTfX8rShGbikKG2KZPY8xFhZFZBnHNsT
-	 IlRgtJ3zmd9Z+PLu7wZLnj2l52dUD1oKC5PlyCXsxiYd97VYgxd1HANjqDEoaumxPfw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797250913;
+	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-Id:X-Mailer:
+	 MIME-Version:Content-Transfer-Encoding;
+	bh=NPHQNyI7eE3eLTQJBhX0rpS7aM8wvQBEBOdVXuDjRZw=;
+	b=TjtM55FWLX9byqM6f/85MS5eaBPafB9BB2E4HFNX6vhQD0UZyAbT4S84998XJff2YKBk
+	 FszUDehM0PMeJedwMzhRgmeSWdRzrfQDmcthLSREeLimX9u8PZWdvafYICBiIEbKUcuHY
+	 riiNwf9AzQ0DulGeSkPtRrTMiS3WjYm7NGZ+KpMfYCWYszZdg+boywqj6Zg+JS3pVJeFg
+	 eiAyzAeHiv7l2tX/Q/IyTWM3ENqvp5HlAAink8hiACwAZSGdnFxtp3uAVPU0Ib7QIWcRA
+	 P6JUuP5qFZuWRaZ1Er0UsD2vXbcAvW7M0RbVnW2ZKzUJ1A8HKsT9BTqhekvkKtF+M7w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=none header.from=verdict.gg;
-	spf=pass smtp.mailfrom=verdict.gg;
-	dkim=pass header.d=verdict.gg header.i=@verdict.gg header.a=rsa-sha256 header.s=sig1 header.b=JMt2ybXh;
-	arc=none smtp.remote-ip=57.103.86.113
-Received: from outbound.qs.icloud.com (qs-2003k-snip4-11.eps.apple.com [57.103.86.113])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="DPyXIr/f";
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5E04C606A31D
-	for <linux-kernel@vger.kernel.org>; Mon, 14 Dec 2026 12:21:52 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5E04C606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=verdict.gg
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=verdict.gg
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AD2F8606A327;
+	Mon, 14 Dec 2026 12:21:53 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=verdict.gg header.i=@verdict.gg header.a=rsa-sha256 header.s=sig1 header.b=JMt2ybXh
-Received: from outbound.qs.icloud.com (unknown [127.0.0.2])
-	by p00-icloudmta-asmtp-us-east-2d-60-percent-5 (Postfix) with ESMTPS id 14D993005DAC;
-	Mon, 14 Dec 2026 12:21:50 +0000 (UTC)
-X-ICL-RepId: 01a27480-89f7-70c0-8959-c39e9e7e0b0a
-Dkim-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=verdict.gg; s=sig1; t=1797250912; x=1828786912; bh=J90qyJvskGAN3PlZoMrTkv1ZNGXH+iK8WIgOznNwtFQ=; h=Mime-Version:Content-Type:Date:Message-Id:Subject:From:To:x-icloud-hme; b=JMt2ybXhN5uTWXiz1nHWe+idW5JktQMNDj7WwdMrB9eQF7B4CXzzIpS1uvz1Y8pmICmu8Mn49tcG9meU74dAQ2689Ytjfl/CAZMySA4NKKcnVrGGW1zcJMpnpZGDuJB1LeSX9IYQyDLONcv+IucFBA5q+2PaIGWaVJRkpCuaOQkqefcHlXeD99iyV7WXSBEmfi9xupKgDHuo3YRkw8cnSBePGx+5IWL9z6ZHifEj4dFg1h/iCKTWCGRA/7/U5tE8Sj0qvpidUidiMrIx6Q3pJ+X3bKo3+0mrmK9tA9RxnVPNYM9bM+Pz6wWhRJ/aGgRCbkQU9hyuV+yFnf8aWngi1A==
-mail-alias-created-date: 1621344842221
-Received: from localhost (unknown [17.57.155.37])
-	by p00-icloudmta-asmtp-us-east-2d-60-percent-5 (Postfix) with ESMTPSA id ED7E1300E20B;
-	Mon, 14 Dec 2026 12:21:48 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=DPyXIr/f
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 4B2861F00936;
+	Mon, 14 Dec 2026 12:21:52 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797250913;
+	bh=NPHQNyI7eE3eLTQJBhX0rpS7aM8wvQBEBOdVXuDjRZw=;
+	h=From:To:Cc:Subject:Date;
+	b=DPyXIr/fbXQQ/44OGO0qr+XBpyEybr+2VbvnNA93sj0K5EXrkRzY/GROR/P6f4qWh
+	 TXioGbwZhKIEqhlOyUcR/sA9NKmDAlh717/FH+ZhZoYLTK4zInl238TyS08HXvj35k
+	 073T94uA6XUN7t32xD2H3S6pUJonfZGN51NO/Pc6NmUHqXE/hJxZ5jUVi16eb2scNg
+	 U7L9HBQL3tqmL9CPz71OWC4fokXLG9UdAWEVhAdMRs3p6JWSEvCdgu2QZ4nW1adeSi
+	 NxVzXLqPw4ImYofDPKKgopaMxi3Wh+44ZhVQ09u/grBnzBAnuGzmcVXqpKMBxtdYCm
+	 lnkYbVMw3WkWw==
+From: Georgi Djakov <djakov@kernel.org>
+To: gregkh@linuxfoundation.org
+Cc: linux-pm@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	djakov@kernel.org
+Subject: [GIT PULL] interconnect changes for 7.5
+Date: Mon, 14 Dec 2026 14:20:58 +0200
+Message-Id: <20261214122058.191380-1-djakov@kernel.org>
+X-Mailer: git-send-email 2.34.1
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -53,69 +56,104 @@ List-Subscribe: <mailto:linux-kernel+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
-Mime-Version: 1.0
-Content-Transfer-Encoding: quoted-printable
-Content-Type: text/plain; charset=UTF-8
-Date: Mon, 14 Dec 2026 15:21:46 +0300
-Message-Id: <DNKG9WB2AG2G.4FAQY23R786F@verdict.gg>
-Subject: Re: [RFC PATCH] mm/ksm: use checksum to speed up page comparison
-From: "Vladimir Vdovin" <deliran@verdict.gg>
-To: "Vladimir Vdovin" <deliran@verdict.gg>, "David Hildenbrand (Arm)"
- <david@kernel.org>
-Cc: <akpm@linux-foundation.org>, <chengming.zhou@linux.dev>,
- <linux-kernel@vger.kernel.org>, <linux-mm@kvack.org>,
- <pedrodemargomes@gmail.com>, <xu.xin16@zte.com.cn>
-X-Mailer: aerc 0.22.0
-References: <89e64c5d-f317-413e-9fa3-9b7e0a7f0f5f@kernel.org>
- <20261210101704.54507-1-deliran@verdict.gg>
- <7ea683d8-7286-4c68-9184-34cff78dc0ed@kernel.org>
- <DNH2J5HH2W1C.19FNPFNCNRBBJ@verdict.gg>
-In-Reply-To: <DNH2J5HH2W1C.19FNPFNCNRBBJ@verdict.gg>
-X-Proofpoint-GUID: q0nR6-iepaixDnqhLMDpDS8SbjIUEuul
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjE0MDA0OSBTYWx0ZWRfX6jqr9ehIH+kl
- h289wV5+/imvaoh0K1M7/3sA2KXlDiaWEVlB8vK/yxIE2DVQuLbr57ZO90Hfjyt10JA3dkivXLW
- dbBeblJBjAVGRk/ThBGBecFd0k//4fYsZpNy/MJdi1RLOWTayIAU0bCimsEycLqnA+/FAnFq04K
- 75Hh96wGD3BXvPaXYZAO2DmU8MUFgBLHI81fsrp+QSR5pRAQ8MrRBbXJNJogFoev1mt4HvfPs2Y
- 7wlz0TLc4QxeCXYjSTZYmd+7Z4gbXiBC3HFWHuWDLoMAeKjHvpgouW9Jrahz4cgTK7/DjogQuQa
- dXJoJrpsZqHx0Rx2QAPKQb9ruliSw2RrqPz83lZpi0sOtmFMwPhcwD0SCuuVPg=
-X-Proofpoint-ORIG-GUID: q0nR6-iepaixDnqhLMDpDS8SbjIUEuul
-X-Authority-Info-Out: v=2.4 cv=S4lMU4sP c=1 sm=1 tr=0 ts=6b1fdf5f
- cx=c_apl:c_pps:t_out a=bsP7O+dXZ5uKcj+dsLqiMw==:117
- a=bsP7O+dXZ5uKcj+dsLqiMw==:17 a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10
- a=VkNPw1HP01LnGYTKEx00:22 a=fajnDIswKVxD1YtQT70F:22 a=M9Sav1zvfn_GK7Wt-FcF:22
- a=atr5RPRqmeMRhrVb5FsA:9 a=QEXdDO2ut3YA:10
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjE0MDA0OSBTYWx0ZWRfX2JmJhPeimZGa
- rUY5sFXXsfaWHX/Yphq6IAeyWNdBVpQld6ynpE8wlyogwYRI55C3L1EmZticRR03+41q3eWz2n1
- ApX2PxffAXtkwCDOVUOg3OOC14oAESE=
-X-JNJ: AAAAAAABxsgsM4ihz1g5zGeeICc/qWjNiYcxmcCdyJwVKHAqgysPcKKeLipA+MIIYQOwGx
- FlOeAd9rnseHXfcl7FSpp+FlBYFIjeYFBuuYPZABXX8D1CKdu/kHvfiOVF2/DIHAn5lj/2
- In95kXfGNr5F0r5iMXGDOErTEk/0odRFQMwd24LGXC6EoWJol7KYSbnW5QLz0aPaYEsPSC
- c3GbfU9bqLk7FenV8W24fYbYQMs/ozGrc/KIMtRmJgkFHRZoULe6JDenamRSyyJPky0Jm8
- AaGe+q6/m9UpO+4P7fAZRB/4nzk3oLg80nah5tmu7RGbHFEEVL9jnpUtFTY3kQxohe1X5w
- SaOB55zQmBw5I6A8/02ibp2Mm4HQfdLwDYZeoWKNExMWebP5p7Gc1xgbJkuxZxuXcKiswy
- DXixN6I3k8TPIZuR4Zdxyt7Lvkd0nQpvqz8ZcUow0yem8a8rU+JwXIzhefVTmZYMnuG4WE
- PhlGkxHkqh20zWyq70lWdBLpbgUHZPo6MCfs3s9n4CDGkUG3IrfLyX1mWFOEpx3PAt4N+R
- TiyNnKnwEoMzT0dSMoXYguQKH3t1gOEDze2RyvMHbmC5A9lG7+IqkSR/g7e3fp2ORwNCav
- ini+vJM7cr9ImgiP2qqXQRwjZZmP1pJD8OWEbhjCTU8MuNVqigCZvgpu1t8I8pWac9z9Zi
- dkivnlQ1Db+1UahGxUOxbkGh79SgWlaejEjo0gbaS7EUtEmNN/kDerldgjOVHkjt0kuaF8
- 2lbQQ40BpWOT6YwKZ/5Hl2qbiapq0N+u8A/+fQrzEcUvg4IA4+xZLFfZMJxMPfZBmG3gGA
- HxQjrUpxl4NGR3IsxQiB0OaiqSTpDyKS9tzsC8HMjyTRxHEikQ2o9AeAF0UIb4SYaRtSM/
- z48MiFFkba12akMizLf/k0u/r1dld96wE+uoZpPPZFjFzJvp/43sTsOyYXYeDScgzNTO8s
- IE3eLGEgT6u63GBxk4+/5N0Fd+dFd2LOV88MsFPvNxBi0MjViIE+l70LL88ZFQMI68LiGI
- fjgUXKqhkaxndqdj0McdJCMm7X2PetYESwWDKl13Ebg/nxQxcsTW7kVIndfNjr/62XXBOn
- 3VH+f82/BgRChjmd6kmKGOUzXn3s3UnthZsniQGfIdkXDS80VcVOW5usR5WXaRHEONB1DE
- FME+pIvZbeO1+4C0xWCPBuzZEfg7wC3bQj5De6OWe8NiD2xQgFDnqXGCwzTC0nXXaTXWCm
- bzIaBGIglkiRdko5bj77zjCp7D3GQqJzQRkBesGpj/xVPFRKop1yCdHSnGs7TjL2pUFx2g
- UF/oQ9
+MIME-Version: 1.0
+Content-Transfer-Encoding: 8bit
 
-Hi David, Pedro,
+Hello Greg,
 
-I also measured ksmd on a busier hypervisor running the RFC. The host
-has 128 CPUs and 755 GiB of RAM.
+This is the pull request with interconnect changes for the v7.5-rc1
+merge window. As always, the short summary is in the signed tag.
 
-In one hour, ksmd made 210 million page visits and completed six full
-scans. That took 400 seconds of CPU time, or about 11% of one CPU. KSM
-was already saving about 33 GiB when the measurement started.
+All patches have been in linux-next for a while. There are no reported
+issues. Please pull into char-misc-next when possible.
 
 Thanks,
-Vladimir
+Georgi
+
+
+The following changes since commit 6628e7d4c6b25c8d18f1345e3a20d21829aae7e4:
+
+  Linux 7.4-rc1 (2026-11-01 13:26:31 -0800)
+
+are available in the Git repository at:
+
+  git://git.kernel.org/pub/scm/linux/kernel/git/djakov/icc.git tags/icc-7.5-rc1
+
+for you to fetch changes up to 4a1eb268ff80d23373f122e416a3cac318933ed6:
+
+  Merge branch 'icc-misc' into icc-next (2026-12-09 09:05:09 +0200)
+
+----------------------------------------------------------------
+interconnect changes for 7.5
+
+This pull request contains the interconnect changes for the 7.5-rc1 merge
+window. It adds two new drivers and a few small fixes and cleanups.
+
+Driver changes:
+- New driver for the Qualcomm SM7250 (Snapdragon 765/765G/768G) SoC
+- New driver for the Qualcomm Halliday (SXR2250P) SoC, including the
+  EPSS L3 compatible
+- qcom: Make the Kconfig defaults consistent for MSM89xx platforms
+- qcom: Propagate BCM vote commit errors
+- qcom: Select REGMAP_MMIO for RPM and RPMh
+- qcom: icc-rpm: Skip duplicate SMD RPM node votes
+- mediatek: Assign .num_nodes before accessing .nodes
+- imx: Hold a device reference for main NoC QoS
+
+Signed-off-by: Georgi Djakov <djakov@kernel.org>
+
+----------------------------------------------------------------
+Aamir Ahmed (1):
+      interconnect: mediatek: Assign .num_nodes before accessing .nodes
+
+Georgi Djakov (4):
+      Merge branch 'icc-halliday' into icc-next
+      Merge branch 'icc-sm7250' into icc-next
+      Merge branch 'qcom-kconfig-unify' into icc-next
+      Merge branch 'icc-misc' into icc-next
+
+Ishu Brar (2):
+      dt-bindings: interconnect: qcom: Add SM7250 RPMh NoC
+      interconnect: qcom: Add SM7250 interconnect provider driver
+
+Konrad Dybcio (1):
+      interconnect: qcom: icc-rpm: skip duplicate SMD RPM node votes
+
+Krzysztof Kozlowski (2):
+      interconnect: qcom: Consistently enable MSM8916, MSM8939 and SDX65
+      interconnect: qcom: Consistently handle MSM8953, MSM8976 and others
+
+Lee Youngjoon (1):
+      interconnect: qcom: Propagate BCM vote commit errors
+
+Pengpeng Hou (1):
+      interconnect: qcom: select REGMAP_MMIO for RPM and RPMh
+
+Stanislav Aleksandrov (3):
+      dt-bindings: interconnect: OSM L3: Add Halliday EPSS L3 compatible
+      dt-bindings: interconnect: document the RPMh Network-On-Chip interconnect in Halliday SoC
+      interconnect: qcom: Add Halliday interconnect provider driver
+
+Yige Jiang (1):
+      interconnect: imx: Hold a device reference for main NoC QoS
+
+ .../devicetree/bindings/interconnect/qcom,halliday-rpmh.yaml   |  131 +
+ .../devicetree/bindings/interconnect/qcom,osm-l3.yaml          |    1 +
+ .../devicetree/bindings/interconnect/qcom,sm7250-rpmh.yaml     |  176 +
+ drivers/interconnect/imx/imx.c                                 |    2 +-
+ drivers/interconnect/mediatek/icc-emi.c                        |    3 +-
+ drivers/interconnect/qcom/Kconfig                              |   44 +-
+ drivers/interconnect/qcom/Makefile                             |    4 +
+ drivers/interconnect/qcom/halliday.c                           | 1781 ++++++++
+ drivers/interconnect/qcom/icc-rpm.c                            |    2 +-
+ drivers/interconnect/qcom/icc-rpmh.c                           |    4 +-
+ drivers/interconnect/qcom/sm7250.c                             | 1489 ++++++
+ include/dt-bindings/interconnect/qcom,halliday-rpmh.h          |  158 +
+ include/dt-bindings/interconnect/qcom,sm7250-rpmh.h            |  148 +
+ 13 files changed, 3929 insertions(+), 14 deletions(-)
+ create mode 100644 Documentation/devicetree/bindings/interconnect/qcom,halliday-rpmh.yaml
+ create mode 100644 Documentation/devicetree/bindings/interconnect/qcom,sm7250-rpmh.yaml
+ create mode 100644 drivers/interconnect/qcom/halliday.c
+ create mode 100644 drivers/interconnect/qcom/sm7250.c
+ create mode 100644 include/dt-bindings/interconnect/qcom,halliday-rpmh.h
+ create mode 100644 include/dt-bindings/interconnect/qcom,sm7250-rpmh.h
