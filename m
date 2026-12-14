@@ -1,63 +1,73 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=91.218.175.113
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=156.67.10.101
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797271433;
-	b=ON5gM24JR32oklQR89KVIZ/56IiAU9JkDln5iCoOmI/h3QOHfwTxJB8NP89UA37f0Ocq
-	 JIv52tnoVAB81CfZMVgV+nqRAua1vbBrXQHGcHCKVKp0whc6TFp8dSEO69V7EIW75jfYD
-	 LE3ItGKDTQ9zUaDZl8V/o2VeMPmsalPtukImmAep5OpoKNuiXY4IsZ3wg8ol+eEQKm6af
-	 foH/PfyA/rUI/dNZsalWylol4lAtD09cWJSRTCJazZwd9gBSdsL+psXt1S7nryGnZgIFb
-	 coOfGVAbNRzKIcR/Ys0DKJct6xFSbp21OaWAsR/jQLb1aqjqvmEVGUpcsMJXyDz6Q0A==
+	t=1797271537;
+	b=r9T+HfXwz85rfcUaPy1caH5nZbnScK36MjORR0yawOphPfpx4C6/vlgZP6o2YOjpGOKR
+	 5G8n9l+Wz4qa09gUvgL2Mshd+Hppa5HRjjXmddhphA8JEBAvLN/6O/1MPwKMoRS3nz2el
+	 ZSGu0wdpNOxlFLMmJ7hg+3fch7mmArC4OOnLr0zqXjGwO/77uaYJHC/o+B3+Lw1JkYL82
+	 PGzC+7w91nEw6blI3eSQD6g1JvIJ9j1I6WZE/Rs0f6MYtyQGjdTulnwkR9QkEQ0XwkFbo
+	 CgRE+dv+CM/3LMXQOrUyo+YhUVQgtwB/6hQJ1YSzJaExQIebgxVwd3AGt/kpjVWfreA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797271433;
-	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
-	 X-Mizu-Trace-ID:X-Migadu-Flow:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=zK4YF71Vs8EfSgBg3WuJLkIRCR1ZhnvBI7tnvMt1UUA=;
-	b=qY3BzUXJfQSZd4AllvZDEMeNHRmu1liFqn5UVQ1hAr614pNO0lL0+C93MenHHiUX8iNt
-	 7nKuXtaG/vKPBQI9G+V7ETkApkEdF1ZShhvexFTXrHRP4sirB4HPgpJmvtR6WAFf6ITMY
-	 GgNPtsGs3oY8VOOdwaOgclau9Hcc49RRxQGEG8UND2hjFUZwCnM2KQh5uWYYawlkX5gsH
-	 RolHIpDDhuQpdzrnd2sWzK+9niuxcnTe5lc9z35OKFWaChnq2e09IgxA6kd1IeagI9UPj
-	 lqm8Hg/nLDmFAyc8NozjhATFCF2NjOqoKPbHbQrVQm+13NK6dsrl9irN5TQN5c+tgJg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797271537;
+	h=DMARC-Filter:DKIM-Signature:Received:Date:From:To:Cc:Subject:
+	 Message-ID:References:MIME-Version:Content-Type:Content-Disposition:
+	 In-Reply-To;
+	bh=8uYNAxJm8F0KE/wjSVMgoeuKdrwUBsZ3VBKk07DK6ro=;
+	b=ta2l1Ku+fq2DYI/V0U5d146lcVaPvN53vOXiqdplEA4OraLaTqnEXSreqTQv9hGcf7W+
+	 60X7FytbX+R40To+pbTQRda+txCheeCCH6Ay5LmfHHVjHKHbUUamolwdtZ9QuMraCDy+m
+	 xBLOcadA+jAIuG51VpgFtyIHvDIwmu5e5HEpsTTRzTV2/wqZOnGX8Xu7cIsl3vMXt7TYq
+	 o8mHNzb/Su8MAtD0l++aUMptaRLIlBq9FXICqqQU/40U2OXoEol9N4vLetEd/pByjU5dz
+	 hq/f3nl1iUkYHnRtXQIwR1vMlJ6dhszMgnTl9xDLoXcHxKTeF9MhS+c6//Djow2GSBA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.dev;
-	spf=pass smtp.mailfrom=linux.dev;
-	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=ZNLcUGwO;
-	arc=none smtp.remote-ip=91.218.175.113
-Received: from mta0.migadu.com (out-113.mta0.migadu.com [91.218.175.113])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dmarc=pass header.from=lunn.ch;
+	spf=pass smtp.mailfrom=lunn.ch;
+	dkim=pass header.d=lunn.ch header.i=@lunn.ch header.a=rsa-sha256 header.s=20171124 header.b=yX2TJzXc;
+	arc=none smtp.remote-ip=156.67.10.101
+Received: from vps0.lunn.ch (vps0.lunn.ch [156.67.10.101])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange ECDHE (prime256v1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0B3AB606A31D
-	for <linux-kernel@vger.kernel.org>; Mon, 14 Dec 2026 18:03:51 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0B3AB606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 88B82606A31D;
+	Mon, 14 Dec 2026 18:05:36 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 88B82606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=lunn.ch
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=lunn.ch
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=ZNLcUGwO
-X-Envelope-To: linux-kernel@vger.kernel.org
-DKIM-Signature: a=rsa-sha256; bh=arDenZeNzO7hBQhaYBR+ctnfRKyoo+VFFDmQv/eJgTM=;
- c=simple/simple; d=linux.dev;
- h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
- t=1797271430; v=1; x=1797876230;
- b=ZNLcUGwOcK+qSvPXBesDAs+Ic+ZcAjhqB40xtAl483LhLXERxKnXqPW4YhGZ8v8ZF1VWNcds
- +G2i/HFoLzgR8aef8Si87Xjx7rIJ+MtdzuzZwODsoZ1sTfE+dQ/10FTTZlhUlrmb3wZs5ftvQoY
- YmgXiACF5pvA5p65JgtvUzK0=
-X-Envelope-To: linux-kernel@vger.kernel.org
-Received: by smtp.migadu.com with ESMTPS id a3e5de99d435d700;
-	Mon, 14 Dec 2026 18:03:49 +0000
-X-Mizu-Trace-ID: a3e5de99d435d700
-X-Migadu-Flow: FLOW_OUT
-Date: Mon, 14 Dec 2026 10:03:48 -0800
-From: Shakeel Butt <shakeel.butt@linux.dev>
-To: Joshua Hahn <joshua.hahnjy@gmail.com>
-Cc: Andrew Morton <akpm@linux-foundation.org>, 
-	Chris Li <chrisl@kernel.org>, Kairui Song <kasong@tencent.com>, 
-	Kemeng Shi <shikemeng@huaweicloud.com>, Nhat Pham <nphamcs@gmail.com>, Baoquan He <baoquan.he@linux.dev>, 
-	Barry Song <baohua@kernel.org>, Youngjun Park <youngjun.park@lge.com>, linux-mm@kvack.org, 
-	linux-kernel@vger.kernel.org, kernel-team@meta.com
-Subject: Re: [PATCH] mm, swap: don't retry swap table allocation from reclaim
- context
-Message-ID: <ayAsfxOoj6oqo_Cq@linux.dev>
-References: <20261214141729.2689622-1-joshua.hahnjy@gmail.com>
+	dkim=pass (1024-bit key) header.d=lunn.ch header.i=@lunn.ch header.a=rsa-sha256 header.s=20171124 header.b=yX2TJzXc
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed; d=lunn.ch;
+	s=20171124; h=In-Reply-To:Content-Disposition:Content-Type:MIME-Version:
+	References:Message-ID:Subject:Cc:To:From:Date:From:Sender:Reply-To:Subject:
+	Date:Message-ID:To:Cc:MIME-Version:Content-Type:Content-Transfer-Encoding:
+	Content-ID:Content-Description:Content-Disposition:In-Reply-To:References;
+	bh=8uYNAxJm8F0KE/wjSVMgoeuKdrwUBsZ3VBKk07DK6ro=; b=yX2TJzXczQBC6ZNg3wMDs6+y1e
+	/J8fZFFdD8m0Qm1eGtqMWqY3mY0f78caGaEulmX3AEPXpXLt4bCE8yBjGZvLfuyksvuWzQyf4+RWT
+	ICBoxvaXaKh+etmTE+ubtIjxb/2a1F+KgiI6/yl7IcvsFHGwGREfkWgIswZg0MXdb38Q=;
+Received: from andrew by vps0.lunn.ch with local (Exim 4.94.2)
+	(envelope-from <andrew@lunn.ch>)
+	id 1xdAQK-0058ON-4E; Mon, 14 Dec 2026 19:05:20 +0100
+Date: Mon, 14 Dec 2026 19:05:20 +0100
+From: Andrew Lunn <andrew@lunn.ch>
+To: Rustam Adilov <adilov@disroot.org>
+Cc: Linus Walleij <linusw@kernel.org>,
+	Luiz Angelo Daros de Luca <luizluca@gmail.com>,
+	Alvin =?utf-8?Q?=C5=A0ipraga?= <alvin.sipraga@analog.com>,
+	Vladimir Oltean <olteanv@gmail.com>,
+	"David S. Miller" <davem@davemloft.net>,
+	Eric Dumazet <edumazet@kernel.org>,
+	Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>,
+	Rob Herring <robh@kernel.org>,
+	Krzysztof Kozlowski <krzk+dt@kernel.org>,
+	Conor Dooley <conor+dt@kernel.org>,
+	Heiner Kallweit <hkallweit1@gmail.com>,
+	Russell King <linux@armlinux.org.uk>,
+	Willem de Bruijn <willemb@google.com>,
+	Simon Horman <horms@kernel.org>, netdev@vger.kernel.org,
+	devicetree@vger.kernel.org, linux-kernel@vger.kernel.org,
+	Taiga Ogawa <zectaiga@gmail.com>
+Subject: Re: [RFC PATCH v2 net-next 1/6] net: dsa: tag_rtl8_4: add support
+ for RTL9607C tag variant
+Message-ID: <c8ddff9c-d690-42a7-8307-b65fb0b811bc@lunn.ch>
+References: <20261213174812.54542-1-adilov@disroot.org>
+ <20261213174812.54542-2-adilov@disroot.org>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -69,81 +79,19 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-In-Reply-To: <20261214141729.2689622-1-joshua.hahnjy@gmail.com>
+In-Reply-To: <20261213174812.54542-2-adilov@disroot.org>
 
-On Mon, Dec 14, 2026 at 06:17:28AM -0800, Joshua Hahn wrote:
-> When swap_cluster_populate() can't allocate a swap table atomically, it
-> drops the cluster locks and retries with GFP_KERNEL. Every caller of
-> shrink_folio_list() runs with PF_MEMALLOC set, though. In that context,
-> apart from waking kswapd, the retry can't do better than the atomic
-> attempt:
-> - Both attempts pass __GFP_HIGH | __GFP_NOMEMALLOC, so they get the same
->   min / 2 watermark and no access to the PF_MEMALLOC reserves.
-> - __alloc_pages_slowpath() gives up before direct reclaim and compaction
->   when PF_MEMALLOC is set, to avoid reclaim recursion.
-> 
-> In theory, another task (e.g. kswapd) can free pages in the meantime,
-> which would let the second attempt succeed. But in a VM with
-> vm.defrag_mode=1, none of the ~160k fallback attempts under PF_MEMALLOC
-> succeeded.
+> +static int rtl8_4ap_tag_rcv(struct sk_buff *skb, struct net_device *dev,
+> +			    void *tag)
+> +{
+> +	__be16 tag16[RTL8_4_TAG_LEN / 2];
+> +	u16 etype;
+> +	u8 reason;
+> +	u8 proto;
+> +	u8 port;
+> +	u8 dst_pmask;
+> +	bool is_lut;
 
-Here we know how many second attempts failed but no idea how many succeeded,
-right?
+Reverse Christmas tree. Please sort this longest first, shortest last.
 
-> 
-> Skip the retry under PF_MEMALLOC and put the cluster back on the free
-> list, as the existing failure path does. Callers outside of reclaim are
-> left unchanged and keep the fallback.
-> 
-> Previously, the futile second attempt was made without __GFP_NOWARN,
-> and at Meta this led to O(100k) warnings per day across the fleet.
-
-I don't see __GFP_NOWARN in the second allocation attempt in latest mm tree.
-
-> 
-> Signed-off-by: Joshua Hahn <joshua.hahnjy@gmail.com>
-> ---
->  mm/swapfile.c | 12 +++++++++++-
->  1 file changed, 11 insertions(+), 1 deletion(-)
-> 
-> diff --git a/mm/swapfile.c b/mm/swapfile.c
-> index bad1e45878cc6..759bb5746aa11 100644
-> --- a/mm/swapfile.c
-> +++ b/mm/swapfile.c
-> @@ -570,7 +570,7 @@ static void swap_cluster_assert_empty(struct swap_cluster_info *ci,
->  
->  /*
->   * Allocate swap table for one cluster. Attempt an atomic allocation first,
-> - * then fallback to sleeping allocation.
-> + * then fallback to sleeping allocation outside of reclaim.
->   */
->  static struct swap_cluster_info *
->  swap_cluster_populate(struct swap_info_struct *si,
-> @@ -591,6 +591,16 @@ swap_cluster_populate(struct swap_info_struct *si,
->  					      __GFP_NOWARN, true))
->  		return ci;
->  
-> +	/*
-> +	 * Under PF_MEMALLOC, the fallback can't reclaim and has the same
-> +	 * watermark as the atomic attempt, so it is unlikely to do better.
-> +	 */
-> +	if (current->flags & PF_MEMALLOC) {
-> +		move_cluster(si, ci, &si->free_clusters, CLUSTER_FLAG_FREE);
-> +		spin_unlock(&ci->lock);
-> +		return NULL;
-
-What's the consequence of returning NULL (or allocation failure) here?
-
-Overall I think this is fine as only swapon, hibernation and DRM shmem writeout
-can call here outside of reclaim context. We just need to clarify in the commit
-message what's the worse that can happen with allocation failure here in the
-reclaim context.
-
-> +	}
-> +
->  	/*
->  	 * Try a sleep allocation. Each isolated free cluster may cause
->  	 * a sleep allocation, but there is a limited number of them, so
-> -- 
-> 2.53.1-Meta
-> 
+	Andrew
