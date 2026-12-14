@@ -1,104 +1,62 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=193.142.43.55
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=91.218.175.48
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797265777;
-	b=Y2XvHVqyqUAsB3Ir5+JxFivqwq+dN9mjFQW3nh8kfl7mPeU+aK9Dbc38J4UsOoVm9p00
-	 MmZVvK5yONWmw4rkFxjN9KmkNLFLnjeDF/ojpGweUD56JmG02PLodWb9ZcGo6u5swM+Xo
-	 MGeoZnhaxgmGJTkPNJiSd2EpJZxuC+afQtWf94NiwExoNAEDGHdHIY9T+7WWPhnZheXHO
-	 BLje/OS8RDAW/n4RC5cI7ePLABE6+woten/Z8Zl2qpzD3PR0lCWy9wrLr8Zte61lwBgQE
-	 f0u/vyZd1B9Q8TLe5h7FcTORFPHKNr44pz7tTM9ukvOs2PoXmnHU9PetT3x1LtjZorQ==
+	t=1797265834;
+	b=qKeUqFd2JyvFtxh9Bt58VzbnYZelx2Gkffh0cele2Bi837X/ryEzGMeld+VIV1Y5y8G+
+	 6HVM5GSpElSm7q0AfuX1RVZzIaR0YZSVKZjRTSQDpT3k7bGeSpS4WM61E2Z43lRg6afCw
+	 A5cnV5kY1cTC+ruEK1ssrXAZwRrKOI7hRv4y5R/8kT5ytixMs1IYKjZmCGWbIw0SJVUE3
+	 Qyi20hBrwlTpnGokV+itvMtrxWpTele53Qk7F5TgayI4Xwi/t9AY0b74KVDJJa4gJjJMq
+	 DkAX4aIpGTns+dFToYXqD76KQkixN25/iXLr8fF0ifJMVp3MVl4ZMbSA0/a/CAk9fcQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797265777;
-	h=DMARC-Filter:From:DKIM-Signature:DKIM-Signature:To:Cc:Subject:Date:
-	 Message-ID:In-Reply-To:References:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=oIwci7odvga7Rs8aWur2HhvqlwWiBhA98KXAD4bCXAI=;
-	b=i4KxnaTIiUbrnKkgrUYX6ClAOqFuEJxL33bbkz8sHU44qI2kELfShyozhSmjii5PRJJz
-	 26CXwcz9wPTtsRyBwYiU6d7efEfXeM2UFvM/FJFfjXTJMqmZkLcWydIpVmS9ElYA6i3qZ
-	 J7xfruQvArYvdg83GHWRjEYjhhjRbw8Weau5eL+LmI9OPiYzZPO7370JhhyulQE7007sh
-	 9Ym8cPJbnxAJkp+ChcXOSn4wc5knHpGkXL5KxWfuVw/AAeyjrQPPQ1NNqys3+tQIw7wYi
-	 tDmr/8zJJdFwD7UUnnfwuqrFoG33kkKLM8nNUEJ+UO/7XzPwSBl7U4fisnPUpmObgmA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797265834;
+	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
+	 X-Mizu-Trace-ID:X-Migadu-Flow:From:To:Cc:Subject:Date:Message-Id:
+	 X-Mailer:MIME-Version:Content-Transfer-Encoding;
+	bh=vNh7B8yBarTab8D2H7ZowJMuMQ9GaqixkZxwy6110T0=;
+	b=ro4USu2ln0JLj/6qnuiMD2GdaFxhA9/lIIXtG/gkJq3p8ij7L4oONmybMv/Ojo4eJg+l
+	 kEgK3sY6fS6SdoJH6eVaYFuwKdqgP7OF5fX5BwMTUGi8g3oYrfLy1naZNoI/tp+Il0SqP
+	 YBPCz+/dM7aczzknVnCDHq0PV4vfVgx80ZJoZ1+wJUKt/xXiDZg0wFrGh4eGYNH9iHBZT
+	 EFUVk3IX+eq9rJTVOxK4wpwsJFFhLdFOrxDJliNVMuPb83NjKlBrd5jgXcWuC0Y8AZYpI
+	 cc6g+tIaY7aaBW3rKnts7X4Ykv14IJwluzeALHgcwktqpR30R4h3zHU8R2P/SmN8/hw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linutronix.de;
-	spf=pass smtp.mailfrom=linutronix.de;
-	dkim=pass header.d=linutronix.de header.i=@linutronix.de header.a=rsa-sha256 header.s=2020 header.b=pJFf6iwv;
-	dkim=pass header.d=linutronix.de header.i=@linutronix.de header.a=ed25519-sha256 header.s=2020e header.b=iHrzL28a;
-	arc=none smtp.remote-ip=193.142.43.55
-Received: from galois.linutronix.de (Galois.linutronix.de [193.142.43.55])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	dmarc=pass header.from=linux.dev;
+	spf=pass smtp.mailfrom=linux.dev;
+	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=HgnR58Tz;
+	arc=none smtp.remote-ip=91.218.175.48
+Received: from mta0.migadu.com (out-48.mta0.migadu.com [91.218.175.48])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7039D60A2608;
-	Mon, 14 Dec 2026 16:29:36 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7039D60A2608
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linutronix.de
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linutronix.de
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7F355606A334
+	for <linux-kernel@vger.kernel.org>; Mon, 14 Dec 2026 16:30:32 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7F355606A334
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=linutronix.de header.i=@linutronix.de header.a=rsa-sha256 header.s=2020 header.b=pJFf6iwv;
-	dkim=pass header.d=linutronix.de header.i=@linutronix.de header.a=ed25519-sha256 header.s=2020e header.b=iHrzL28a
-From: Sebastian Andrzej Siewior <bigeasy@linutronix.de>
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linutronix.de;
-	s=2020; t=1797265774;
-	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
-	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
-	 content-transfer-encoding:content-transfer-encoding:
-	 in-reply-to:in-reply-to:references:references;
-	bh=oIwci7odvga7Rs8aWur2HhvqlwWiBhA98KXAD4bCXAI=;
-	b=pJFf6iwvxEfsEaA9EkFe/N19nXFu7yI1jaJ9qUL3NStARECw8/DM4RwawRk1sMMcT2crUI
-	gu6OHek5nDbcVQsxScvpIPynRK10/UjiFkb7oq7TL/sVbJ1+/O2YswuRsKp45H3TdvTyjN
-	5L/CeU3pIJY0sg3TYFZ+DEw2nTdXmRx+1HxoPVZGxOCpi2WFez9qwHgbMEy0HqfJhCK2og
-	50hkVNXfM6VkcBmkseWFhav8KmJRa6LvO3c9sWxkZQ3yg0FpqzMxQp2vnstZJR+UGX+FR1
-	mIYtT/uhx1uWlUB2yZEjaQqiRWH3+0Mwt5rn3YcjHbIOB8wcFhPgjMl+94na6g==
-DKIM-Signature: v=1; a=ed25519-sha256; c=relaxed/relaxed; d=linutronix.de;
-	s=2020e; t=1797265774;
-	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
-	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
-	 content-transfer-encoding:content-transfer-encoding:
-	 in-reply-to:in-reply-to:references:references;
-	bh=oIwci7odvga7Rs8aWur2HhvqlwWiBhA98KXAD4bCXAI=;
-	b=iHrzL28an59NZt0p3kE83GzTHIGtJ1ucxljBTsq4+gF49KMhl/K8mkl07CBIrYE+SkjfRE
-	HDcsYJnDRO+D7dDg==
-To: linux-kernel@vger.kernel.org,
-	cgroups@vger.kernel.org,
-	rcu@vger.kernel.org,
-	linux-doc@vger.kernel.org
-Cc: Sebastian Andrzej Siewior <bigeasy@linutronix.de>,
-	Jonathan Corbet <corbet@lwn.net>,
-	Shuah Khan <skhan@linuxfoundation.org>,
-	Randy Dunlap <rdunlap@infradead.org>,
-	Ingo Molnar <mingo@redhat.com>,
-	Peter Zijlstra <peterz@infradead.org>,
-	Juri Lelli <juri.lelli@redhat.com>,
-	Vincent Guittot <vincent.guittot@linaro.org>,
-	Dietmar Eggemann <dietmar.eggemann@arm.com>,
-	Steven Rostedt <rostedt@goodmis.org>,
-	Ben Segall <bsegall@google.com>,
-	Mel Gorman <mgorman@suse.de>,
-	Valentin Schneider <vschneid@redhat.com>,
-	K Prateek Nayak <kprateek.nayak@amd.com>,
-	luca abeni <luca.abeni@santannapisa.it>,
-	Yuri Andriaccio <yurand2000@gmail.com>,
-	Yuri Andriaccio <yuri.andriaccio@santannapisa.it>,
-	"Paul E. McKenney" <paulmck@kernel.org>,
-	Frederic Weisbecker <frederic@kernel.org>,
-	Neeraj Upadhyay <neeraj.upadhyay@kernel.org>,
-	Joel Fernandes <joelagnelf@nvidia.com>,
-	Josh Triplett <josh@joshtriplett.org>,
-	Boqun Feng <boqun@kernel.org>,
-	Uladzislau Rezki <urezki@gmail.com>,
-	Mathieu Desnoyers <mathieu.desnoyers@efficios.com>,
-	Lai Jiangshan <jiangshanlai@gmail.com>,
-	Zqiang <qiang.zhang@linux.dev>,
-	Davidlohr Bueso <dave@stgolabs.net>,
-	Tejun Heo <tj@kernel.org>,
-	Johannes Weiner <hannes@cmpxchg.org>,
-	=?utf-8?q?Michal_Koutn=C3=BD?= <mkoutny@suse.com>,
-	Qais Yousef <qyousef@layalina.io>,
-	John Ogness <john.ogness@linutronix.de>
-Subject: [PATCH v7 7/7] Documentation/ABI: Add sysfs-kernel-sched
-Date: Mon, 14 Dec 2026 17:29:21 +0100
-Message-ID: <20261214-sched_dl-v7-7-7f8335bb9521@linutronix.de>
-In-Reply-To: <20261214-sched_dl-v7-0-7f8335bb9521@linutronix.de>
-References: <20261214-sched_dl-v7-0-7f8335bb9521@linutronix.de>
+	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=HgnR58Tz
+X-Envelope-To: linux-kernel@vger.kernel.org
+DKIM-Signature: a=rsa-sha256; bh=FbRvRgmjElVApIns+039Atgv+J1M5388M9JLfNdskwE=;
+ c=simple/simple; d=linux.dev;
+ h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
+ t=1797265831; v=1; x=1797870631;
+ b=HgnR58Tz61X1Sk4WgSGt/1xsHdTOfrK8uWi0Q+6VL9b7S4YNBahTKoo1hcXRsKK5+jQsbqT0
+ wfjChX9ZGwWG7jIaQUXqDss0nQMQiX/a6aHo51WXqv8MNbH0T1CVDEkxIT2VHk4jLo6vB7VzuIO
+ YIcTQ7igU+dUpr5BxjcnioBo=
+X-Envelope-To: linux-kernel@vger.kernel.org
+Received: by mta11.migadu.com with ESMTPS id 6ddba945f844286b;
+	Mon, 14 Dec 2026 16:30:30 +0000
+X-Mizu-Trace-ID: 6ddba945f844286b
+X-Migadu-Flow: FLOW_OUT
+From: wen.yang@linux.dev
+To: Gabriele Monaco <gmonaco@redhat.com>
+Cc: Nam Cao <namcao@linutronix.de>,
+	Karl Mehltretter <kmehltretter@gmail.com>,
+	linux-trace-kernel@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	Wen Yang <wen.yang@linux.dev>
+Subject: [PATCH v9 00/15] tlob: add task-latency-over-budget hybrid automaton monitor
+Date: Tue, 15 Dec 2026 00:29:56 +0800
+Message-Id: <cover.1797263673.git.wen.yang@linux.dev>
+X-Mailer: git-send-email 2.25.1
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -108,72 +66,177 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: quoted-printable
+Content-Transfer-Encoding: 8bit
 
-This documents the ABI of the recently added sysfs knobs:
+From: Wen Yang <wen.yang@linux.dev>
 
-- /sys/kernel/sched/dl_period_us
-- /sys/kernel/sched/dl_runtime_us
-- /sys/kernel/sched/cpuX/fair_server_period_ns
-- /sys/kernel/sched/cpuX/fair_server_runtime_ns
+This series introduces tlob (task latency over budget), a per-task
+hybrid automaton RV monitor that measures the elapsed (CLOCK_MONOTONIC)
+time across a user-delimited code section and emits an error when it
+exceeds a configurable budget.
 
-Signed-off-by: Sebastian Andrzej Siewior <bigeasy@linutronix.de>
----
- Documentation/ABI/testing/sysfs-kernel-sched | 42 ++++++++++++++++++++++++=
-++++
- 1 file changed, 42 insertions(+)
+The monitor tracks four states (running, waiting, sleeping, stopped)
+driven by sched_switch and sched_wakeup tracepoints.  A single clock
+invariant, clk_elapsed <= BUDGET_NS(), is enforced by a per-task hrtimer
+(HRTIMER_MODE_REL_HARD).  On expiry error_env_tlob is emitted; which
+phase consumed the budget (running, waiting or sleeping) is recovered
+from event_tlob in user space (see monitor_tlob.rst).
 
-diff --git a/Documentation/ABI/testing/sysfs-kernel-sched b/Documentation/A=
-BI/testing/sysfs-kernel-sched
-new file mode 100644
-index 0000000000000..f4b2e081a5746
---- /dev/null
-+++ b/Documentation/ABI/testing/sysfs-kernel-sched
-@@ -0,0 +1,42 @@
-+What:		/sys/kernel/sched
-+Date:		December 2026
-+KernelVersion:	7.5
-+Contact:	Linux kernel mailing list <linux-kernel@vger.kernel.org>
-+Description:	Directory containing information about the scheduler.
-+Users:
-+
-+What:		/sys/kernel/sched/dl_period_us
-+		/sys/kernel/sched/dl_runtime_us
-+Date:		December 2026
-+KernelVersion:	7.5
-+Contact:	Linux kernel mailing list <linux-kernel@vger.kernel.org>
-+Description:	The global SCHED_DL parameters. Briefly:
-+		For a root_domain comprising M CPUs, -deadline tasks can be
-+		created while the sum of their bandwidths stays below:
-+
-+		M * (dl_runtime_us / dl_period_us)
-+
-+		The unit is microseconds.
-+		It is also possible to disable this bandwidth management logic,
-+		and be thus free of oversubscribing the system up to any
-+		arbitrary level. This is done by writing -1 in dl_runtime_us.
-+
-+		See Documentation/scheduler/sched-deadline.rst
-+Users:
-+
-+What:		/sys/kernel/sched/cpuX/fair_server_period_ns
-+		/sys/kernel/sched/cpuX/fair_server_runtime_ns
-+
-+Date:		December 2026
-+KernelVersion:	7.5
-+Contact:	Linux kernel mailing list <linux-kernel@vger.kernel.org>
-+Description:	The per-CPU parameter for the fair server. Briefly:
-+		The fair server executes fair-class tasks through a
-+		deadline-scheduling server with a runtime budget. It guarantees
-+		that the runtime configured by fair_server_runtime_ns is
-+		provided within the interval defined by fair_server_period_ns.
-+		Setting fair_server_runtime_ns to 0 disables the fair server on
-+		the corresponding CPU.
-+
-+		See Documentation/scheduler/sched-deadline.rst
-+Users:
+Tasks are registered for monitoring by writing to the tracefs monitor
+file:
+  echo "p:myregion /path/to/binary:OFFSET_START OFFSET_STOP threshold=NS" \
+       >> /sys/kernel/tracing/rv/monitors/tlob/monitor
 
---=20
-2.55.0
+Two uprobes delimit the measured section without modifying the target
+binary. A task may repeat the START/STOP sequence any number of times:
+the record parks in the "stopped" state and restarts in place.
+
+Patches 1-10 are framework changes; 1, 2 and 5 fix existing code.  Patch
+2 does not depend on the rest and can be backported on its own.
+
+Patch 1 is Gabriele's "rv: Represent uninitialised and dying DA
+monitors":
+https://lore.kernel.org/r/20261201073453.56226-2-gmonaco@redhat.com
+- smp_store_release/smp_load_acquire on the started flag, so the
+  free-path read on another CPU is ordered.
+- A state-invariant check in the HA timer callback before reporting, so
+  a timer that outlives its session cannot report against the new
+  one. Only monitors with timers use it.
+
+Changes in v9
+=============
+- 1/15: Gabriele's patch with the additions above.
+- 2/15 (was 2/14): read the stored clock once and compare without
+  wraparound, so an unset clock (ENV_INVALID_VALUE) no longer reports a
+  false violation; moved ahead of 3/15 so it does not depend on it
+  (Karl).
+- 4/15 (was 3/14): build conditionally from the Makefile, register
+  teardown as a KUnit action, plain assertive comments (Gabriele).
+- 5/15 (was 4/14): cancel on free when da_monitor_started(), not
+  da_monitoring(), closing the rearm race after a reset (Karl); end
+  da_monitor_destroy() with rcu_barrier() so a timer left on an
+  unlinked storage cannot fire after re-enable (Karl, Gabriele).
+- 6/15 (was 5/14): keep the stale pointer inside the RCU read-side
+  section, wait for twice the budget (Gabriele); add a case that
+  resets, arms late and asserts the timer is gone after destroy, which
+  fails on the old da_monitoring() predicate.
+- 8/15 (was 7/14): no own rcu_barrier(), only mempool_exit(); log a
+  one-time warning when the pool is exhausted (Gabriele).
+- 9/15 (was 8/14): fold the empty check into TARGET_PTR(), no #ifdef in
+  function bodies (Gabriele).
+- 10/15 (was 9/14): rv_uprobe_register() takes the caller's struct
+  path; drop the extra igrab()/iput() (Gabriele). 
+- 12/15 (was 11/14): Kconfig entry placed where rvgen expects it;
+  constraint helpers follow rvgen output, keeping only the start-only
+  timer arming; START and STOP handlers just feed events to the model;
+  path ownership handed over as in trace_uprobe.c; unused includes
+  dropped (Gabriele). 
+- 14/15 (was 13/14): overlap test only checks registration rejection;
+  new test for back-to-back windows of two bindings on one task.
+
+v8: https://lore.kernel.org/all/cover.1793900349.git.wen.yang@linux.dev/
+v7: https://lore.kernel.org/all/cover.1791745088.git.wen.yang@linux.dev/
+v6: https://lore.kernel.org/all/cover.1787243842.git.wen.yang@linux.dev/
+v4: https://lore.kernel.org/all/cover.1783524627.git.wen.yang@linux.dev/
+v3: https://lore.kernel.org/all/cover.1780847473.git.wen.yang@linux.dev/
+v2: https://lore.kernel.org/all/cover.1778522945.git.wen.yang@linux.dev/
+v1: https://lore.kernel.org/all/cover.1776020428.git.wen.yang@linux.dev/
+
+
+Gabriele Monaco (2):
+  rv: Represent uninitialised and dying DA monitors
+  rv: Force environment reset action on HA monitor start
+
+Wen Yang (13):
+  rv: Fix ha_monitor timer and invariant underflow
+  rv: Add a KUnit test for the HA timer underflow
+  rv: Disarm HA timers on the storage free path
+  rv: Add KUnit tests for the storage free path
+  rv: Make da_monitor_reset_hook, sync_hook and EVENT_NONE_LBL
+    overridable
+  rv: Introduce DA_MON_ALLOCATION_STRATEGY
+  rv: Support embedded target types in per-object DA storage
+  rv: Add generic uprobe infrastructure for RV monitors
+  rv: Add tlob model DOT file
+  rv: Add tlob hybrid automaton monitor
+  rv: Add KUnit tests for the tlob monitor
+  selftests/verification: Add tlob selftests
+  selftests/ftrace: Walk up parent dirs to find test.d/functions
+
+ Documentation/trace/rv/index.rst              |   1 +
+ Documentation/trace/rv/monitor_tlob.rst       | 178 +++++
+ include/linux/rv.h                            |   2 +
+ include/rv/da_monitor.h                       | 293 +++++++-
+ include/rv/ha_monitor.h                       |  85 ++-
+ include/rv/rv_uprobe.h                        |  31 +
+ kernel/trace/rv/Kconfig                       |   7 +-
+ kernel/trace/rv/Makefile                      |   7 +
+ kernel/trace/rv/monitors/nomiss/nomiss.c      |   2 +-
+ kernel/trace/rv/monitors/opid/opid.h          |   1 +
+ kernel/trace/rv/monitors/tlob/Kconfig         |  12 +
+ kernel/trace/rv/monitors/tlob/tlob.c          | 681 ++++++++++++++++++
+ kernel/trace/rv/monitors/tlob/tlob.h          | 141 ++++
+ kernel/trace/rv/monitors/tlob/tlob_kunit.c    | 151 ++++
+ kernel/trace/rv/monitors/tlob/tlob_kunit.h    |  18 +
+ kernel/trace/rv/monitors/tlob/tlob_trace.h    |  20 +
+ kernel/trace/rv/rv_ha_kunit.c                 | 263 +++++++
+ kernel/trace/rv/rv_monitors_test.c            |   2 +
+ kernel/trace/rv/rv_trace.h                    |   1 +
+ kernel/trace/rv/rv_uprobe.c                   |  44 ++
+ tools/testing/selftests/ftrace/ftracetest     |  19 +-
+ .../testing/selftests/verification/.gitignore |   1 +
+ tools/testing/selftests/verification/Makefile |   4 +
+ tools/testing/selftests/verification/config   |   3 +
+ .../selftests/verification/test.d/functions   |   9 +
+ .../test.d/tlob/run_tlob_tests.sh             |  27 +
+ .../verification/test.d/tlob/uprobe_bind.tc   |  46 ++
+ .../test.d/tlob/uprobe_disable_live.tc        |  78 ++
+ .../verification/test.d/tlob/uprobe_multi.tc  |  57 ++
+ .../test.d/tlob/uprobe_multi_instance.tc      |  64 ++
+ .../test.d/tlob/uprobe_nested_start.tc        |  61 ++
+ .../test.d/tlob/uprobe_no_event.tc            |  17 +
+ .../test.d/tlob/uprobe_overlap_register.tc    |  41 ++
+ .../test.d/tlob/uprobe_pool_exhausted.tc      |  74 ++
+ .../test.d/tlob/uprobe_restart.tc             |  65 ++
+ .../test.d/tlob/uprobe_restart_violation.tc   |  47 ++
+ .../test.d/tlob/uprobe_seq_budget.tc          |  48 ++
+ .../test.d/tlob/uprobe_task_exit.tc           |  64 ++
+ .../test.d/tlob/uprobe_unbind_live.tc         |  64 ++
+ .../test.d/tlob/uprobe_violation.tc           |  52 ++
+ .../selftests/verification/tlob_target.c      | 157 ++++
+ tools/verification/models/tlob.dot            |  27 +
+ tools/verification/rvgen/rvgen/dot2c.py       |   2 +
+ 43 files changed, 2924 insertions(+), 43 deletions(-)
+ create mode 100644 Documentation/trace/rv/monitor_tlob.rst
+ create mode 100644 include/rv/rv_uprobe.h
+ create mode 100644 kernel/trace/rv/monitors/tlob/Kconfig
+ create mode 100644 kernel/trace/rv/monitors/tlob/tlob.c
+ create mode 100644 kernel/trace/rv/monitors/tlob/tlob.h
+ create mode 100644 kernel/trace/rv/monitors/tlob/tlob_kunit.c
+ create mode 100644 kernel/trace/rv/monitors/tlob/tlob_kunit.h
+ create mode 100644 kernel/trace/rv/monitors/tlob/tlob_trace.h
+ create mode 100644 kernel/trace/rv/rv_ha_kunit.c
+ create mode 100644 kernel/trace/rv/rv_uprobe.c
+ create mode 100755 tools/testing/selftests/verification/test.d/tlob/run_tlob_tests.sh
+ create mode 100644 tools/testing/selftests/verification/test.d/tlob/uprobe_bind.tc
+ create mode 100644 tools/testing/selftests/verification/test.d/tlob/uprobe_disable_live.tc
+ create mode 100644 tools/testing/selftests/verification/test.d/tlob/uprobe_multi.tc
+ create mode 100644 tools/testing/selftests/verification/test.d/tlob/uprobe_multi_instance.tc
+ create mode 100644 tools/testing/selftests/verification/test.d/tlob/uprobe_nested_start.tc
+ create mode 100644 tools/testing/selftests/verification/test.d/tlob/uprobe_no_event.tc
+ create mode 100644 tools/testing/selftests/verification/test.d/tlob/uprobe_overlap_register.tc
+ create mode 100644 tools/testing/selftests/verification/test.d/tlob/uprobe_pool_exhausted.tc
+ create mode 100644 tools/testing/selftests/verification/test.d/tlob/uprobe_restart.tc
+ create mode 100644 tools/testing/selftests/verification/test.d/tlob/uprobe_restart_violation.tc
+ create mode 100644 tools/testing/selftests/verification/test.d/tlob/uprobe_seq_budget.tc
+ create mode 100644 tools/testing/selftests/verification/test.d/tlob/uprobe_task_exit.tc
+ create mode 100644 tools/testing/selftests/verification/test.d/tlob/uprobe_unbind_live.tc
+ create mode 100644 tools/testing/selftests/verification/test.d/tlob/uprobe_violation.tc
+ create mode 100644 tools/testing/selftests/verification/tlob_target.c
+ create mode 100644 tools/verification/models/tlob.dot
+
+
+base-commit: 4104c32ea516bcd69e3811494e252c4c6abc8bd6
+-- 
+2.25.1
 
