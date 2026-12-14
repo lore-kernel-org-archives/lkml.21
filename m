@@ -1,86 +1,121 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.218.53
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=170.10.133.124
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797246034;
-	b=j189rE7CRZxUTcCIL3pEthVD9sMHnhh/75LKF4TCS/t+E+PBiam8uoXapjIlml905AJ8
-	 W1kicDeX5/NKOwwIjyr2JfZ3KzL+ZC+Ioapv6nHqmCCjqESUuQeqzGg3dNEC2QVhUJerY
-	 mQ/6s82Jkl5GLwmLjuMNvYuTcrBv/TuP+UjjW4yXJT3yHMGtrPJggLmem13eG/YUr36D8
-	 sstCeXes3GxWZ8R8gy0iatzOhlDGrTjirxYudSerK9jtY5ATJMZ6EmWXCdcxnaI1EM8Zk
-	 FdMrrT3CxX14bBsXeWpvMUYkw4xirnFG47Xjv8fp5Gg4DHXaBLlDBd6N+rmd2YN7NZQ==
+	t=1797246082;
+	b=dc8F4aLCmhZ6c7lhr/7ClJ63kKb4cuY/33sYdmuXtX6yujpBVaNivL9GQBvmi0R3AZMo
+	 kzAAfAO+1BA6D9nOiVXxf/z0eK+t2cVsidkkGRbE2umypzCRk41oZDCXBl4AhJt/+GzCm
+	 0t4HAXwx16fhVhGOElK3bI1bJDBR5+rh4Irt4An3lg/SQmn9YF2GaNI1/l6MifdPNXz+a
+	 d1DJF4X0LTIhG3KY4WkvhgtfHgfXf6KVN9bacNpcWWnKAMApJMM4QxwzUPRJJVlenOwPL
+	 nUZmYk2p1RG+Omk9dlSIGif0Xyv/skP/z/uEshP6uTqcfEG+LvgwVXTWibtmeQajEUQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797246034;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Message-ID:Date:MIME-Version:User-Agent:Subject:To:Cc:References:From:
-	 Content-Language:In-Reply-To:Content-Type:Content-Transfer-Encoding;
-	bh=1GyjC47CPsDKzttbLwCs5hg01wGI7TwMFUBMxDgpdm8=;
-	b=VDbd2nt6NytW6yALUMcCo6wy1WwdkwNLLeSI7k4UDFUXkwYUi0AWMy5kuUDwGgvFzy91
-	 /xFRoR8vC2NbR6ruqnrdmYSTCGDm9Q35hHqnb12VMU1NGFQGTGOZ53pjuFQ2F6VqPNyfH
-	 oWZein4JBq6g9t0AQAc5XR1xxc9icCTy0kNi9R7jzre4gHKFGMYFtRC3JHuXTsly0zT64
-	 yHdhMVEi7BfS/RbWONJJ9VEMKZjJ4Bisgg0pdwObqHB6tpwil7rPbd7rkkoeO41fuZZEz
-	 AaCdNR/YEG//aEqVZSDbH6JuNyPQQhl6qX0b3BgRxG4gAW7mCRHTZVBbcBO8JpPZzFQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797246082;
+	h=DMARC-Filter:DKIM-Signature:Received:X-MC-Unique:
+	 X-Mimecast-MFC-AGG-ID:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
+	 X-Received:Received:From:To:Cc:Subject:In-Reply-To:References:Date:
+	 Message-ID:MIME-Version:Content-Type;
+	bh=LbjqvYj0w9lx3cCk2MDSd2v9nPwbC1K3DVefjd/Qif0=;
+	b=tOtXnNqTFvn9ZmvJ/Yxg+T0KIJRuC9mzXUMFn1QWZiSpbrpOjH1PnGcJJyb8XG4maZmZ
+	 hto+e5N9cKYlhmO8mMsTy2rU6vUDYbaWfXtx96wSdp1Jn137RQZPLT480nBKuBlH9k6Jc
+	 /1H0zbIdCu2vFq/W8DQzT1c6Lwp7belCG0QWg8A0/o2oqlOBVkLG3lewV/8qfME8nVnB9
+	 uM5cefvuQOgSd8P/vdB4JMUwMyQ0jnRpoA6ChgvGCGin0KdVsxpzMeBh9QvN6ZdOZh+xf
+	 G6UHbiG0MaB+FeY1JHn2Tzu9QO+mi53Ou7ZBGoAjmIOf8quLtVLVOslMPogBDAe9KiQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linaro.org;
-	spf=pass smtp.mailfrom=linaro.org;
-	dkim=pass header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=foaj0CJB;
-	arc=none smtp.remote-ip=209.85.218.53
-Received: from mail-ej1-f53.google.com (mail-ej1-f53.google.com [209.85.218.53])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	dmarc=pass header.from=redhat.com;
+	spf=pass smtp.mailfrom=redhat.com;
+	dkim=pass header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b="W/zKxHZk";
+	dkim=pass header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=google header.b=PBOt9aZn;
+	arc=none smtp.remote-ip=170.10.133.124
+Received: from us-smtp-delivery-124.mimecast.com (us-smtp-delivery-124.mimecast.com [170.10.133.124])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 584AD606A32D
-	for <linux-kernel@vger.kernel.org>; Mon, 14 Dec 2026 11:00:34 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 584AD606A32D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linaro.org
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linaro.org
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6CD94606A327
+	for <linux-kernel@vger.kernel.org>; Mon, 14 Dec 2026 11:01:22 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6CD94606A327
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=redhat.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=redhat.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=foaj0CJB
-Received: by mail-ej1-f53.google.com with SMTP id a640c23a62f3a-c55e81a5ecbso358624066b.3
-        for <linux-kernel@vger.kernel.org>; Mon, 14 Dec 2026 03:00:34 -0800 (PST)
+	dkim=pass (1024-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=W/zKxHZk;
+	dkim=pass (2048-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=google header.b=PBOt9aZn
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=redhat.com;
+	s=mimecast20190719; t=1797246081;
+	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
+	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
+	 in-reply-to:in-reply-to:references:references;
+	bh=LbjqvYj0w9lx3cCk2MDSd2v9nPwbC1K3DVefjd/Qif0=;
+	b=W/zKxHZk+X4v3BRNTkATFCaZc8uJQ4Qu9H9aODTO0Lt+ptYJar0ncCwS02abomCJ2LghSB
+	RpjfXxCLic/MHWZdlxGFU/o+qfS/2GDT4oteQ1QSmbpCbyAWjoOv2JppwRhi6Ky9jLMc+z
+	+Knf90ukie39X7YV0TEWecOszknPu7k=
+Received: from mail-wm1-f70.google.com (mail-wm1-f70.google.com
+ [209.85.128.70]) by relay.mimecast.com with ESMTP with STARTTLS
+ (version=TLSv1.3, cipher=TLS_AES_256_GCM_SHA384) id
+ us-mta-594-fuG8hPsuMcStvcI1V1fkog-1; Mon, 14 Dec 2026 11:01:19 +0000
+X-MC-Unique: fuG8hPsuMcStvcI1V1fkog-1
+X-Mimecast-MFC-AGG-ID: fuG8hPsuMcStvcI1V1fkog_1797246078
+Received: by mail-wm1-f70.google.com with SMTP id 5b1f17b1804b1-4bc1a133e70so19319895e9.1
+        for <linux-kernel@vger.kernel.org>; Mon, 14 Dec 2026 03:01:18 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=linaro.org; s=google; t=1797246033; x=1797850833; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:in-reply-to:content-language
-         :from:references:cc:to:subject:user-agent:mime-version:date
-         :message-id:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=1GyjC47CPsDKzttbLwCs5hg01wGI7TwMFUBMxDgpdm8=;
-        b=foaj0CJB75DXjZuB0iplv0UTU9dRmZpgptMxPcGdTphjh5SpYBMkZ8SWwd5VJnZh2o
-         BgSn0lHjrj/vfY9xc2DUB9B1NXe+y9W27xKfAa4smP86VB8DcP9moVM82B64pqVmg0RW
-         l2fKIST4KJlUmDu3SjVlmR7B2vC3RWjZg2621AVHzY1SkSKDYFUdggEn4vDR9tefTNWw
-         ga4hSfZPCTjJs7MKAi/5bsPEtpGDizxyj3reUm/1O2ulgLTYLPJfVg/T9Eabt3dwOtlm
-         JorCLRIOVjDgmofeYKtBNr11D88umhJ2oIKz5IySKVE9MlT6f0moGdzOa66lLUPTa/Vt
-         D0Dw==
+        d=redhat.com; s=google; t=1797246078; x=1797850878; darn=vger.kernel.org;
+        h=content-type:mime-version:message-id:date:references:in-reply-to
+         :subject:cc:to:from:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=LbjqvYj0w9lx3cCk2MDSd2v9nPwbC1K3DVefjd/Qif0=;
+        b=PBOt9aZnKj/08UzZNJgXchXLyd1LHXKyiaIizZU7dlW5Xj7fcCwfdqdq/fTEYOGX8z
+         +d+geV39Dz2jlvC+drKxgntnXidU+ok5FlCowpIflcPgEoAwF7XEC6UxqIB26/5tIYk1
+         WBrqW4BTbTy8W/yeY9UDyXL4VFg4GuJrFqKtTXAQBP6BmewE91jM/tNS5sdwrB+N4qaC
+         0NJw23ibuxiA7Dhmm2b0qfT1c639vbMtw5zOf7nR/WsOkrwOUXj6gtgMMG95gcNWd8Fn
+         MJBBRoSsI3N8qyfY4JcGMfk2l0MZpZ3MtFUlfJqwj8VkGkEg6jiEyYffEhe7axZaFfdH
+         A3MA==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797246033; x=1797850833;
-        h=content-transfer-encoding:content-type:in-reply-to:content-language
-         :from:references:cc:to:subject:user-agent:mime-version:date
-         :message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=1GyjC47CPsDKzttbLwCs5hg01wGI7TwMFUBMxDgpdm8=;
-        b=lf71lR8z6elKaUrpHC3+wQNh3Cnjj+PVVuC5Hyn4udEuDzKLKdEPmLZiRgnwK7tANC
-         SdRSV6doWRwglZY7lWV/nKC4JUoXEFC4uUEGsxl/hjL1zX9nrfCwsdmUzlM7DlFMtjTv
-         AICNkwxrccPx7X/fGtkA4UcT0Bp7jpHiCC7AW1RkGhvcf0Ixziz+8fCysgEZk/U0mvrY
-         2ZyH1u+fzdkVxbfkMN5aGmtXBJ4hIEFkATN6hWZVH8HYysL3mSGjpCwzlsEQgAauSNmC
-         e/kNf6mAn229+CdRQTY9ss0r4DOiWtAtQ5ligj3hdl/MiXwciYO9K0XzpfbTVE9bjZD3
-         071A==
-X-Forwarded-Encrypted: i=1; AL+hErEYRLPvzVreneTdSTljwD4IIfHFfXHx34PAEm563wtx3NcjCxCa0AleQJM11gL8mt+495GT9S1JLIiUexU=@vger.kernel.org
-X-Gm-Message-State: AB4q+uEQsx3VrQNWSUyFdL9UrbgC9Hp8ccs2q7pTeV6kn05RgcEuYnH9
-	WQ6xytIPk61zKmnQVJC0Hh1toR9vLIw5Mqz7yKndJU8mC8ZpvYOx6xogK70Vsq0kX3Y=
-X-Gm-Gg: AZFdTZf/456bd8sWs5cHplWy9VH5shdcrqlqeTm2+Fw64ZLpI0q32TmPKo0ejYehYr/
-	QNDUkbmy0Qkb3gmPqc+UYdJ5NcjLWtoeTktiffMSFFtrj3ARplWNiIgP8gZuW9vwzYQzdwQL9Mw
-	m/sg8H7cS75qnPL1hNaatKq4z2pWNxSd5jIKkptwO0c+CByRsecI6RoRe02EzUpVOmGnCaLpavf
-	UUL8o18/n+a7Znu9nG+7cUJKFpK0xTpgbmAIYVhXx8aiLfap5f3TpvqTHJe/ISbWzi34WsMBhaS
-	51sM6nivRoEtrYlxuV8NAoxQLqnyH/UzvV9jgdlrrDSBMMpXrvUTyK98tU7NcEi/6wEwd4jaTav
-	skM1sSDwwmLOJjBvx839PEcOsd84cPFciTZ83ZAO6F9jW+yLpvMSZqOB1lUgvY8BwDtuU5dSYY2
-	p9d/6RCMylJrdiM0SlA1H4w04zt4lwlR3yrQ+v/QbzYjik2KMpiZuYVJoe4DGjz4ELHXYVM/zo5
-	TtxSYIdg7hCG7qtI/1aGh/SMnbjB77HMdgHJML9cOf6uIOGHbPJOETBks7vvyjBdLxY+/qYTq+k
-	hRzc/TO9uRIFLsm8eZD9gElf670veWw8ZBnBmBvOuREg8lhjLpC4FcHCYA0tERU=
-X-Received: by 2002:a17:907:7b86:b0:c51:268c:a129 with SMTP id a640c23a62f3a-c55f3981842mr367042366b.25.1797246032482;
-        Mon, 14 Dec 2026 03:00:32 -0800 (PST)
-Received: from [192.168.0.167] ([93.107.68.199])
-        by smtp.gmail.com with ESMTPSA id a640c23a62f3a-c56016814absm162881866b.7.2026.12.14.03.00.31
-        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
-        Mon, 14 Dec 2026 03:00:31 -0800 (PST)
-Message-ID: <fc9f15e3-8167-41c7-aba9-1ebc4aa7e9bf@linaro.org>
-Date: Mon, 14 Dec 2026 11:00:28 +0000
+        d=1e100.net; s=20260707; t=1797246078; x=1797850878;
+        h=content-type:mime-version:message-id:date:references:in-reply-to
+         :subject:cc:to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=LbjqvYj0w9lx3cCk2MDSd2v9nPwbC1K3DVefjd/Qif0=;
+        b=Q3YWHiUbnfS+JQYs+1T30vnFuxDm7CdXwf1scXdgvVZDENvDJfZHmpbWZyCf+U+vsg
+         c8nLyQ9GxZ2uEnhrse5r2uUPqOGj0AW4qhctYcVcygPYhACGpgDZJ+SyJFXl3zSZc9Tr
+         7F2BpmTap49DbdDAvtqStHzMWxvlIm23PWb7GWtYwEHVJjxG5rXq1JR8w3nwjQEBJGyV
+         gbUsQHeW9euQapisnjVsKG46HvF5J0r23UDkcSAdEMLW2GYlti/Fe35YGwRCMfG2r9cZ
+         MWyJ2CVUV44gVKDUEor+L7c8Oa/DvAEe44MEatI/8yfWsfgLam6jT9BmCVtSeO4ZlyRo
+         QAKw==
+X-Forwarded-Encrypted: i=1; AL+hErEd5Sj9RQL0GyF7eeYb6FIlHTwRle4APTmQX6YhyeQ0bx7ulAg7Syzw4wM8RYtX5vs2OaalyvO7ErlhHoc=@vger.kernel.org
+X-Gm-Message-State: APuU4Z/To4QC4Tl9ZDB4DHcSHp9riszzRtMq9BtpgFj+l1dsNed7/qk2
+	4S5l5F6sxvpsY5WrHGR+AEnZ77Xph2AEVv4kYjIuF3fSTPW9ir1cdaSCuZTakv05qFhCo8TqgMk
+	3iU4WV67juw/toV3/2NzOZR4sW0A2/+hRPEcvbYjKMJr64np5CqMSoR/KamLwDt+DCQ==
+X-Gm-Gg: AZFdTZeiU/YkdDMVa/lmB/X3nPeL0fgavFTeiDfG9rRkkc5M9x0kkEdollimS41zoYo
+	6blDJ8nS/KCR31eo0dRaihjZboOebtXNb7g3tZ3Ifj5DePHQ8vFFt6nQRFPOFrHyVYh9AmhaNfQ
+	LdybBp8bCnwBPv3RbdTtIAZMezO3zJw5XQqfg+ZgpDYGC9fdwFMUImrGLWOFhCicyD0wWdH+NBI
+	pptmTexmqGLrP8R0H8XXjppThLIFfYd3ehbGWypR06lC7GM825xB1LHqSnZjBDZiZhk5qmpCSyZ
+	VHxfNfa092UcIIAP8rJUtrSJmbXbWfcQgswUqz2To9mJmKaI6c4xqp7QYst/duVCat0DHUySfEp
+	13Wzv86Vrd/YwUCegmHTs7hLoG6fBz1lujiJIZz2z7CRhHl3xRJE0RQeegfQlMqU/GxU4UnunXx
+	gJCa0DAIaH6VtQXBEuTuupJNGfI2xR7hWzb089tqc=
+X-Received: by 2002:a05:600c:c4a7:b0:4bd:7fd6:e23d with SMTP id 5b1f17b1804b1-4bd7fd6e387mr64761215e9.4.1797246077758;
+        Mon, 14 Dec 2026 03:01:17 -0800 (PST)
+X-Received: by 2002:a05:600c:c4a7:b0:4bd:7fd6:e23d with SMTP id 5b1f17b1804b1-4bd7fd6e387mr64760755e9.4.1797246077101;
+        Mon, 14 Dec 2026 03:01:17 -0800 (PST)
+Received: from localhost (62-151-111-63.jazzfree.ya.com. [62.151.111.63])
+        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bc393c6576sm83056045e9.0.2026.12.14.03.01.15
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Mon, 14 Dec 2026 03:01:15 -0800 (PST)
+From: Javier Martinez Canillas <javierm@redhat.com>
+To: Mikhail Rudenko <xyzzy@yandex-team.ru>, Ard Biesheuvel
+ <ardb@kernel.org>, Ilias Apalodimas <ilias.apalodimas@linaro.org>, Thomas
+ Zimmermann <tzimmermann@suse.de>, Maarten Lankhorst
+ <maarten.lankhorst@linux.intel.com>, Maxime Ripard <mripard@kernel.org>,
+ David Airlie <airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>, Peter
+ Jones <pjones@redhat.com>, Helge Deller <deller@gmx.de>, Hans de Goede
+ <hansg@kernel.org>, Jonathan Corbet <corbet@lwn.net>, Shuah Khan
+ <skhan@linuxfoundation.org>, Randy Dunlap <rdunlap@infradead.org>
+Cc: linux-efi@vger.kernel.org, linux-kernel@vger.kernel.org,
+ dri-devel@lists.freedesktop.org, linux-fbdev@vger.kernel.org,
+ linux-doc@vger.kernel.org, Mikhail Rudenko <xyzzy@yandex-team.ru>
+Subject: Re: [PATCH v3 2/3] video: acquire firmware framebuffer apertures
+ before mapping
+In-Reply-To: <20261210-efi-earlycon-v3-2-126a3425417c@yandex-team.ru>
+References: <20261210-efi-earlycon-v3-0-126a3425417c@yandex-team.ru>
+ <20261210-efi-earlycon-v3-2-126a3425417c@yandex-team.ru>
+Date: Mon, 14 Dec 2026 12:01:14 +0100
+Message-ID: <xlv1wlpcnn2d.fsf@fmartine-thinkpadx1carbongen12.rmtes.csb>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -90,53 +125,30 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH 4/4] media: qcom: iris: Fix DCI-P3 color primaries mapping
-To: gollusciolorenzo@gmail.com,
- Vikash Garodia <vikash.garodia@oss.qualcomm.com>,
- Dikshita Agarwal <dikshita.agarwal@oss.qualcomm.com>,
- Abhinav Kumar <abhinav.kumar@linux.dev>,
- Mauro Carvalho Chehab <mchehab@kernel.org>
-Cc: Konrad Dybcio <konradybcio@kernel.org>,
- Dmitry Baryshkov <lumag@kernel.org>, Hungyu Lin <dennylin0707@gmail.com>,
- linux-media@vger.kernel.org, linux-arm-msm@vger.kernel.org,
- linux-kernel@vger.kernel.org, stable@vger.kernel.org
-References: <20261213-iris-pm-irq-fixes-v1-0-f056af12509f@gmail.com>
- <v9_cNFWcijA9fOdmCQdSkYWFoERxYdDDhW6efuYEe5AkZ2wBtBZEOPTBEKOIo7w6sp36to1uL7Y_Few8T2x5Qg==@protonmail.internalid>
- <20261213-iris-pm-irq-fixes-v1-4-f056af12509f@gmail.com>
-From: Bryan O'Donoghue <bryan.odonoghue@linaro.org>
-Content-Language: en-GB
-In-Reply-To: <20261213-iris-pm-irq-fixes-v1-4-f056af12509f@gmail.com>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 7bit
+Content-Type: text/plain
 
-On 13/12/2026 22:59, Lorenzo Golluscio via B4 Relay wrote:
-> From: Lorenzo Golluscio <gollusciolorenzo@gmail.com>
-> 
-> iris_hfi_get_v4l2_color_primaries() maps HFI primary values to V4L2
-> colorspace constants, but the DCI-P3 branch swapped the case and return
-> values, matching V4L2_COLORSPACE_DCI_P3 and returning
-> HFI_PRIMARIES_SMPTE_RP431_2.
-> 
-> Match HFI_PRIMARIES_SMPTE_RP431_2 and return V4L2_COLORSPACE_DCI_P3.
-> 
-> Fixes: 84e17adae3e3 ("media: iris: add support for dynamic resolution change")
-> Cc: stable@vger.kernel.org
-> Signed-off-by: Lorenzo Golluscio <gollusciolorenzo@gmail.com>
+Mikhail Rudenko <xyzzy@yandex-team.ru> writes:
+
+> efifb and simplefb acquire their framebuffer apertures after mapping the
+> framebuffer. Move acquisition ahead of mapping, so each driver claims
+> the range before accessing it.
+>
+> Also check the framebuffer size against the memory resource before
+> simpledrm acquires the aperture.
+>
+
+I think is better if you split the simpledrm change as a separate patch.
+Usually Helge merge the fbdev patches and the simpledrm change will go
+through drm-misc.
+
+> Signed-off-by: Mikhail Rudenko <xyzzy@yandex-team.ru>
 > ---
->   drivers/media/platform/qcom/iris/iris_hfi_common.c | 4 ++--
->   1 file changed, 2 insertions(+), 2 deletions(-)
-> 
-> diff --git a/drivers/media/platform/qcom/iris/iris_hfi_common.c b/drivers/media/platform/qcom/iris/iris_hfi_common.c
-> index 8c8f5c34a..36a66335c 100644
-> --- a/drivers/media/platform/qcom/iris/iris_hfi_common.c
-> +++ b/drivers/media/platform/qcom/iris/iris_hfi_common.c
-> @@ -27,8 +27,8 @@ u32 iris_hfi_get_v4l2_color_primaries(u32 hfi_primaries)
->   		return V4L2_COLORSPACE_SMPTE240M;
->   	case HFI_PRIMARIES_BT2020:
->   		return V4L2_COLORSPACE_BT2020;
-> -	case V4L2_COLORSPACE_DCI_P3:
-> -		return HFI_PRIMARIES_SMPTE_RP431_2;
-> +	case HFI_PRIMARIES_SMPTE_RP431_2:
-> +		return V4L2_COLORSPACE_DCI_P3;Reviewed-by: Bryan O'Donoghue <bryan.odonoghue@linaro.org>
 
+Acked-by: Javier Martinez Canillas <javierm@redhat.com>
+
+-- 
+Best regards,
+
+Javier Martinez Canillas
+Core Platforms
+Red Hat
