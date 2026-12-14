@@ -1,75 +1,67 @@
-Received: from mail-wm1-f45.google.com (mail-wm1-f45.google.com [209.85.128.45])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1797283835;
+	b=WOHSUiCVMJ7xrfQsg8SLEFpoCLN5DZL6DXhgTa5Aeg2hhFXgb7P6ECBjDnHV2k+ZfejE
+	 6Tc6eOrzMHfOt1Nyk5BbNCTIXVg0V/DZUPDCJ97WJ98Ft4LR6ijI1M69zkIw/OgcEXOL9
+	 shv1ZsGWpSbFAc8Hun+KZrvnkILNek9JZRgrNgHCj+cyzilm2CAwm3pl57EUCp6TSH3BR
+	 V/H/AqGoBd1KvC7HBxbT9PxhV6HzwuxBWYr60PS/eWSiiEh5QmDwUDs+kcIRCY/+rKzuF
+	 RA5PNoGCcFgFY9vMP1qun5ls3T01ro6IVBPUWi4WEKCIQyFhLgaNobTd6C8EJPN6aRQ==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797283835;
+	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
+	 In-Reply-To:References:X-sashiko-severity:Content-Type:
+	 Content-Transfer-Encoding:MIME-Version;
+	bh=Hsd/B+m52dS1Jl1hA8MMHdFh5mGGIrN5rL4cs0ePqO8=;
+	b=cTTfmQfpMMSP5Qtl/E0t/FEHPflDLKvQy0zwS/acaDypAg0HxVCQFGGmBhQSyS4RSSqB
+	 2+HMNPcVOjtyzbfzbWZ4HLhm4orkWIN+xjAXARNbBGDZYPRAfvpVD5N8V6D+JhLeMBx2o
+	 y4pjVM9DLqHi4j7Pb9hqsAi854lJ61TIvBjyQSyGvpQiJHBsfzFYs0tWppPUuVPPOyO9u
+	 xK2jOvj04ddJ9DSUX85VNGh00GuB5Gj/6RZffuptfasa9YAS5kU5SY7BpS9fYdn+VJZk/
+	 RoD68o0Xq8f6iHjGChse92N4SFa0BTCX1Eo6EZgJsvKryXrwkg3fr09qVP6nC8IRtdA==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="gq/w488t";
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6DF9B606A329
-	for <linux-kernel@vger.kernel.org>; Mon, 14 Dec 2026 21:30:07 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6DF9B606A329
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=google.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6C7C9606A31D;
+	Mon, 14 Dec 2026 21:30:35 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=nlA1c+M5
-Received: by mail-wm1-f45.google.com with SMTP id 5b1f17b1804b1-4ba013938d7so880095e9.2
-        for <linux-kernel@vger.kernel.org>; Mon, 14 Dec 2026 13:30:07 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1797283806; cv=none;
-        d=google.com; s=arc-20260327;
-        b=EXhcgs/ehfdhcCaIy10ob61zHvStveAwDU3j0rizFBFyOx8SHHexdCENWOZQY8oAB0
-         N34CG+c9+bs7MrUpBl4JncouG2BLA4yzUdBdvfXbyWlWErk85uqJ5/Vu/t5uU0Kj1QWN
-         +jSWYQWyHZoUaQFM5HC4gAiFMtMVCNuY5pJLjPRu4kIiUdeAi76oYMsocS9fc9PBRUA5
-         orx51C/+EnO0tPea6rLJkhEnzF3Y17e7ktnk80v0oXrTh8O2jEGhBe6IGUHQ+XmEVz4u
-         hiXfLPNRROrmWH3Fwr22KCjsGahbN7KxoVsma0ntKbpQt/A4L43DNePPnnThEW9Txtno
-         khxg==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=cc:to:subject:message-id:date:from:in-reply-to:references
-         :mime-version:dkim-signature;
-        bh=SO+uV+1W/SrljLze34JB6BxKOCZ5Oy3Sa2y+mk9VRPg=;
-        fh=FGsk44TyN+Sr07Ix703aHpnKKmw6syCrjTsk8E9cWS4=;
-        b=PbbaBQtFgb20N8WqgOZMR7zWW793BOPmJuhTi3dRA90/H1Tg+ROy/+aDhnh9ykERrR
-         DgzS3mkegLHW/dYFx6aO/8xQDzsCadfncA/eu77JevqlTvrXaEvTZGpz4YR8VLUkteq7
-         wJTmBYiVb5tyWyDs3IRw4vNExAOn5JeVH0s26jbIa6ScKYmLfY23T9RF7QEzOeqXH+Nm
-         Pv0+H2U6XSPOuzgxbB1OqAaAkXePO4VP2a3E2qXQmaaERVfAzXYT4dcRoa50Hv2lGCyD
-         FvDyuJEv5gowpc13A4KcXuWr4bQF/fpZEru95zAdMRN64vExURJ/+KUHk3yttbcVfC6V
-         MRdA==;
-        darn=vger.kernel.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=google.com; s=20260707; t=1797283806; x=1797888606; darn=vger.kernel.org;
-        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
-         :references:mime-version:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=SO+uV+1W/SrljLze34JB6BxKOCZ5Oy3Sa2y+mk9VRPg=;
-        b=nlA1c+M5PA9lsuGJ5mgafbNmELwjlO208BzqTvDOt/xOq7/KofJM/7MVTK/uCbfmtr
-         8iNLYjufUTU3HSfybVc4ydVt/v0N6z3v+h45B3X89SmsVpx1ZBt3Q+UJ6bAKZkUB13m0
-         lZ9mUb+UXDo/YsXUlIXEktiIZLXanazbc+dfB/EIwOEqL7FgBzsjAI26x4cZ8DEP0YWw
-         AcEPz+7uKmYxYXNEhvUHXoeMQRXbdaQpntCiXyvxvSzNS3hP3lJ4w4Y9fpcDzXc6t0D3
-         BTlUogNqTwjr8wHosJ8h6cOPDJOPu6IIOHCYksV0p7g6MZe3yJaCBpXRZL1FceINl/yY
-         +DkA==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797283806; x=1797888606;
-        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
-         :references:mime-version:x-gm-gg:x-gm-message-state:from:to:cc
-         :subject:date:message-id:reply-to:content-type;
-        bh=SO+uV+1W/SrljLze34JB6BxKOCZ5Oy3Sa2y+mk9VRPg=;
-        b=FnEe4H/thl+tpSDmsk/xqR39xMLDxdeIlLfHMc9n13LAkx+DWHKQbRIA1Av3gGfkiQ
-         6acGygeLqFsHlKUntE0+lI2EftReOeDzCXcGJeWfd1V5VICtBMJ8TP033NgKsW3EohpH
-         rE5gDJC3+hdu0g6VJ4L21OrCi/ZdmuienlhTlbireYRovVwhnml2NcYPBlOagVTpQA8k
-         1yJT6tUTjVA6eZCn9LPfhyoooV3AWtO+O2LUTkBvztajNSNSZfhUUmfz2F5KI1z19W11
-         SPoKP+q1ZCge1JnLJw6fKaFKu9+IMjANmB/uHnI5lzTqbOhIcxo45SK2tUd6X/YUMWsQ
-         7+/Q==
-X-Forwarded-Encrypted: i=1; AL+hErGMTMBqYnnNAn5LjRKR0JbcToMtA3O2UUaFcrLp2zxVaUsWZJA8h+SxxHgqQDlABPtljUXR3Z9w5AQrAWc=@vger.kernel.org
-X-Gm-Message-State: APuU4Z/UBKrOsUUJDexu1H7eLCr+AS2l2X7Jyc+GKBMybWdSRoS1PRLW
-	jQ+LaOyHZdWa13xFCrWC3t+6C6Z0OERQgnUuB7SqgyTrsP6c42p8g+xn/7xP4yI08s/n/jqSE57
-	adudkFg7YpyJri5KtuTY9BJ9dqnKMnOXuEfOupjar
-X-Gm-Gg: AZFdTZeMdHWgYvHJkpDtPnRiA/OBUQtlBh0YzAOaT4sBj7Kcm9cpql9sVF9VlhtyrUL
-	2OYoX7cvjawB8Q16KwqFf8/laO5NOZC688Me1VUFzD+8Nb5hYFD+vy8Qi1ACvATz274cyGWtX/4
-	vj1VcyGZUtSCeCartK5r3/InyaCWEKX3cMXuWlFXwxZ62Ai+3GzoGNUqelF3PSXpe1eDArAWzUo
-	rmiq/vEu0QfM+d6x3jzAeRHLE90emHg4MLTNiWcRaDgen2yA0ylg/z5gamHDIUxQcwP41ZBAnCU
-	r0wvvgmYHHlS6Fo97Xi4aTPUkbm7YxZ8XNenGs9Z6KlA4dU/mCjqz5cZYkkPPxQEZKdk1QUMBGQ
-	r8gmEHzUnHpXl+p9FnSOPgD8A+kjJF/yl1103H6H8oz44kWptQjiP8VuO+WprqrivF2lho8SDX6
-	1ARHvvH9gO322k1g==
-X-Received: by 2002:a05:600c:4f83:b0:4bb:5c5c:8130 with SMTP id
- 5b1f17b1804b1-4bc368754a5mr131187235e9.5.1797283805322; Mon, 14 Dec 2026
- 13:30:05 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=gq/w488t
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 7B06D1F00936;
+	Mon, 14 Dec 2026 21:30:33 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797283835;
+	bh=Hsd/B+m52dS1Jl1hA8MMHdFh5mGGIrN5rL4cs0ePqO8=;
+	h=Subject:From:To:Cc:Date:In-Reply-To:References;
+	b=gq/w488ti6I8CRLzVZmwBC52e3HcpXVoG5aZ1oQK4d04ETD1UWcKOc/Vreg6lk+lW
+	 bLpKdLeSfuMBQcLTxYKyB2jQcMwiiIcPNKtER0abat7fqfXr/d82NGuEKeq4/UhTSz
+	 TlpUpPIH+cnwXcJATaj+6VB+o3R6xmNwUJLWkPqWqskqgOI3qloEubVd9V1XED++oo
+	 ZkIfhKiTGX+vVLtnYoOVcRLH2KC4Pc4idqN+B1HoQDniA0i9M7dEFjOJRckLxRg2j4
+	 8hhQWT2gRZMP78G8F0coCdS2crwJxpT6OfmNE/NQVNooBIebboXU9tgq5DISrU/GxJ
+	 jb7VHoVABvNig==
+Subject: Re: [PATCH net-next V6 RESEND 4/7] net/mlx5e: psp: Decapsulate RX PSP
+ packets in HW
+From: netdev-bot+sashiko@kernel.org
+To: tariqt@nvidia.com
+Cc: andrew+netdev@lunn.ch, davem@davemloft.net, edumazet@kernel.org,
+ kuba@kernel.org, netdev@vger.kernel.org, pabeni@redhat.com,
+ willemb@google.com, aleksandr.loktionov@intel.com, alazar@nvidia.com,
+ bjorn@kernel.org, borisp@nvidia.com, cjubran@nvidia.com, cratiu@nvidia.com,
+ daniel.zahka@gmail.com, dtatulea@nvidia.com, gal@nvidia.com, leon@kernel.org,
+ linux-kernel@vger.kernel.org, linux-kselftest@vger.kernel.org,
+ linux-rdma@vger.kernel.org, maciej.fijalkowski@intel.com, mbloch@nvidia.com,
+ narcisav.kernel@gmail.com, petrm@nvidia.com, saeedm@nvidia.com,
+ shuah@kernel.org, skhan@linuxfoundation.org, horms@kernel.org,
+ sdf@fomichev.me, sdf.kernel@gmail.com, willemdebruijn.kernel@gmail.com,
+ witu@nvidia.com
+Date: Mon, 14 Dec 2026 21:30:33 +0000
+Message-ID: <179728383304.3136.14225356289982053606@kernel.org>
+In-Reply-To: <20261210195717.2766996-5-tariqt@nvidia.com>
+References: <20261210195717.2766996-5-tariqt@nvidia.com>
+X-sashiko-severity: Medium
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 8bit
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -79,28 +71,92 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <20261204012637.2469388-1-jthies@google.com> <CAMMMRMcLAmAu7ceRK6+dbt=2U8DYPhOMFsxiv6yWmi1QrJUR1A@mail.gmail.com>
- <CAMFSARecv6Q5ysuwidU8Cvr=05aTyvZuLXu9+1dA1zb7EkGq3Q@mail.gmail.com> <CAMMMRMea4KRVtokHJJaFp0XkWKwbFJC=Pq2qqwdmpODsbK4JOQ@mail.gmail.com>
-In-Reply-To: <CAMMMRMea4KRVtokHJJaFp0XkWKwbFJC=Pq2qqwdmpODsbK4JOQ@mail.gmail.com>
-From: Jameson Thies <jthies@google.com>
-Date: Mon, 14 Dec 2026 13:29:53 -0800
-X-Gm-Features: Aa3M54rdaovN4mZPd0a1PwgtRRvWfK6wKVIAMzF0DB2aghm6TfX28OKTalX5zfg
-Message-ID: <CAMFSARfeNR=CeAzVNELQg06Nuui5Hx0c2kTSedF+SzpN3eNmLw@mail.gmail.com>
-Subject: Re: [PATCH v2] usb: typec: ucsi: Enable notifications before
- registering connectors
-To: Andrei Kuchynski <akuchynski@chromium.org>
-Cc: Heikki Krogerus <heikki.krogerus@linux.intel.com>, 
-	Greg Kroah-Hartman <gregkh@linuxfoundation.org>, linux-usb@vger.kernel.org, 
-	linux-kernel@vger.kernel.org, Benson Leung <bleung@chromium.org>, mitltlatltl@gmail.com, 
-	yzddmr6@gmail.com
-Content-Type: text/plain; charset="UTF-8"
 
-Hi Andrei,
-My concern is that the store to ucsi->connector comes after the
-unlock, so the unlock doesn't order it. That said, [1] puts
-ucsi->connector under a spinlock. If that lands first I'll rebase on
-it and drop the barriers, which resolves this.
+Thank you for your contribution! Sashiko AI review found 1 potential
+issue(s) to consider.
 
-[1] https://lore.kernel.org/all/20261211161608.1773-2-tvlad744@gmail.com/
+Critical: 0 · High: 0 · Medium: 1 · Low: 0
 
-- Jameson
+If you believe none of the issues are legitimate, please reply to each
+issue of Medium severity or higher and explain why the AI is wrong.
+If any of them are legitimate and you plan to respin, please let patchwork
+know by including "pw-bot: cr" as a separate line at the end of your reply
+(one such reply per series is enough).
+
+- [Medium] This patch makes mlx5e_fix_features()
+  (drivers/net/ethernet/mellanox/mlx5/core/en_main.c) clear NETIF_F_LRO…
+
+--
+
+net/mlx5e: psp: Decapsulate RX PSP packets in HW
+
+This commit adds a PSP decap steering table between the PSP check and rx
+tables, so that ingress PSP packets without header extensions are
+decapsulated in HW and can benefit from HW-GRO. When HW decap is
+supported, it also makes PSP and legacy HW LRO mutually exclusive.
+
+> diff --git a/drivers/net/ethernet/mellanox/mlx5/core/en_main.c b/drivers/net/ethernet/mellanox/mlx5/core/en_main.c
+> index 8be8810659596..ac3c402d6412a 100644
+> --- a/drivers/net/ethernet/mellanox/mlx5/core/en_main.c
+> +++ b/drivers/net/ethernet/mellanox/mlx5/core/en_main.c
+> @@ -4718,6 +4718,11 @@ static netdev_features_t mlx5e_fix_features(struct net_device *netdev,
+>  		}
+>  	}
+>  
+> +	if (mlx5e_psp_rx_decap_is_active(priv) && (features & NETIF_F_LRO)) {
+> +		netdev_warn(netdev, "LRO is incompatible with PSP\n");
+> +		features &= ~NETIF_F_LRO;
+> +	}
+> +
+
+[Severity: Medium]
+Once PSP is disabled, does anything re-run feature negotiation so that a
+pending LRO request gets applied?
+
+Consider this sequence on a device that supports HW decap:
+
+1. PSP is enabled, so priv->psp->fs->decap.ft is set.
+2. "ethtool -K <dev> lro on" is run. mlx5e_fix_features() drops
+   NETIF_F_LRO and prints "LRO is incompatible with PSP". LRO stays set
+   in dev->wanted_features.
+3. PSP is disabled.
+
+The disable path in drivers/net/ethernet/mellanox/mlx5/core/en_accel/psp.c
+looks like this:
+
+mlx5e_psp_set_config() {
+    ...
+	netdev_lock(priv->netdev);
+	if (!psp_enabled && enable_psp)
+		err = accel_psp_fs_create(priv, extack);
+	else if (psp_enabled && !enable_psp)
+		accel_psp_fs_destroy(priv);
+	netdev_unlock(priv->netdev);
+	return err;
+}
+
+accel_psp_fs_destroy()->accel_psp_fs_rx_destroy() clears decap.ft, so
+mlx5e_psp_rx_decap_is_active() now returns false. However,
+netdev_update_features() is not called, so LRO stays off.
+
+LRO only comes back after some unrelated re-evaluation, such as an MTU,
+XDP, pflags or hwtstamp change. Sending "lro on" again does nothing
+because wanted_features has not changed. The user has to turn LRO off and
+then back on.
+
+The existing priv->xsk.refcnt exclusion in mlx5e_fix_features() has the
+same one-way behavior. Also, the PSP set_config path seems to run without
+rtnl_lock, which netdev_update_features() needs. So the re-evaluation may
+need to happen somewhere other than mlx5e_psp_set_config().
+
+Could the PSP disable path trigger a feature update, or could the
+interaction be documented so that users know to toggle LRO again?
+
+>  	if (MLX5E_GET_PFLAG(params, MLX5E_PFLAG_RX_CQE_COMPRESS)) {
+>  		features &= ~NETIF_F_RXHASH;
+>  		if (netdev->features & NETIF_F_RXHASH)
+
+[ ... ]
+
+-- 
+Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261210195717.2766996-1-tariqt%40nvidia.com
