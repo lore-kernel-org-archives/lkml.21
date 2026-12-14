@@ -1,57 +1,82 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=198.175.65.9
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797260515;
-	b=dmOArBXQHFfXnzRtlgVwS8kQS1jnnM+lJZVWyv0shVAkheTc5pNnBeQxtjMo/gTthyE3
-	 Gtcp3Tc4xjseJzC6HO16/m/KHGrGpA48kv6OVG9cBr20BcwtnlqrMjRyjuDWos/5sLVlP
-	 zBI1fAGqRQelhegx8PYLYcQJQ8+rULn3+oPxt3oNbe+PYa6hK4FqEuGg/AwAnnstjwCtj
-	 5dQ9yVhhgcIDPI6+DJNRYr0FHVjlcR6pHj3FTW4oRR2RwZxUFb6dvFCmJAwD/HtwAhFDO
-	 5Sy2BIzVfv+8dNNudFFQgq5PsFcQTqL2P20fq53YMjDBNrCvY511cp2o6TiNhHPpbpw==
+	t=1797260522;
+	b=fFRAH5c6ds5vF6IK/PAVOEu36R98wylBh8g4WVgZtbHcqdm6vAWs0KahP1vm2/m0qV2i
+	 rAulqFJtZD9Wb5tXonMxSBuYQ1xuk55ihEoEoHv6Kmc3mtPQJ6rzkvoMR0YgPLS9WRraW
+	 PmB0ddXD3hTd4pU4yuqVgvZh8CoZKYsCbnPCRLEHl3xCtma7o4GCO0Fw2yqe9UEevqv67
+	 YKyt4igAIRVBitXBJbEbLntrLja5vN85ygi6Qr5wYb8Nr6ss34yEwvWEsn5Vb4YbEaMHq
+	 A2h+cSy33U7lV5j8443X8f10EGIFwJKnvE6kOmtjJPCJlj0/3MJi6q9PFjQ+Yms6chA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797260515;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
-	 MIME-Version:Date;
-	bh=1eebSB4e3LqjPsc4XScEvPr9eiqq8H/9wHvH/LNU7Q4=;
-	b=bdbd0Df7MgjezRl+Wvl7kwNn04cwFXgMhUynet7P7Kju62U+WtQcJ0Z6qd/8fGOUUqcb
-	 S/h3BXwsEZ7IjfaGppAOJOm9Nrp1HRc6NLCEnRfErYdzAJaP00VQJ6f1+S+MUoVGPGjH3
-	 t95Jc0yx5nyegmYNTA7ZsBIBkdE431XkIO8QKAnruGYy6yoSe5CEqJxxVUx/JjnF1vtUN
-	 ZPSpbEWmG2xzqTWymv5wFJoHWMLN4CgZ/d6P30ymoTRTQMsyBiPFQDOR6+wI9ThcMPxWY
-	 LFC7SaCdaWIQkfPekpMEyjnLagj58TSXcwdD1Gizw/Fr4zUkwiIUIBi/u2FYB8glrUw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797260522;
+	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
+	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
+	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Received:Date:From:To:
+	 Cc:Subject:Message-ID:References:MIME-Version:Content-Type:
+	 Content-Disposition:In-Reply-To:Organization;
+	bh=3/MqAIDDXHpUz5piptWf1KntoRo4rSpYp6cWmdMeTSg=;
+	b=A3IsETvYzrNfE1ajn8y03RJBb1t+5nti2LBRtt0/HM+2BIQiba+D7A5/pkWVxq3jtp6n
+	 4ZEpeEUWvDPOZt9yWYLsPAQ97pUR/hX4i0WFi2hmM04Q4tDVZEWg/lH3UNZIoMtEIgRFb
+	 vLtjFfDaqFxXbU+5PM/FStV6Ztx/W1bbMdNbFaligEEeuH7wBdoxcPStHHnsTNeW78Ki0
+	 T/AFoZTcfHQvJ8sddfp8Cl93vq/YVLfKztnBQSYZmgLsgFh1xGRbL3F7iLtEx+vICfHKn
+	 RJV6v4/D0/LPFpFS80YdzBBRECsOVEk7Kco7CKwxA6gGgoLApSRxY0fsvcZlK9/Gxcw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=BECvXarm;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=intel.com;
+	spf=pass smtp.mailfrom=intel.com;
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=Xrmf6dTg;
+	arc=none smtp.remote-ip=198.175.65.9
+Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.9])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 09667606A31D;
-	Mon, 14 Dec 2026 15:01:54 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2F56D606A31D;
+	Mon, 14 Dec 2026 15:02:02 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2F56D606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=BECvXarm
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 83E531F00936;
-	Mon, 14 Dec 2026 15:01:54 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797260514;
-	bh=1eebSB4e3LqjPsc4XScEvPr9eiqq8H/9wHvH/LNU7Q4=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=BECvXarmGzJlsgUj7WcN7OhmXERwR0ebgjxvHn2IQVFvqgXvPfmuum2TdswWK3X2d
-	 4tuZcURZAa6qbTAIuOcg6ylGmo2/8h12DJYuNS/rTzIAEc9puF9wYG79knZ2fr6hHv
-	 d037SdvuTP/JuLvK/PlLQyS1dYQrScLAdgqW6p6zKEcxA6rOl3LccqrdZs7BDvFvMw
-	 S15t9jKRhAEfgC1P7XkG3zYuFCVt2YdFYWUm50DsbuyawXQan/WV6l5cMlHPORCWjg
-	 JOKp8uIcQiOz8GZGnKG4rIzucbH7y0gP14cQ7X8Cl+8lhB6+GqJcQq2Xc8USN2+9nf
-	 aqMcHbqYoOZLg==
-Message-ID: <sashiko-outbox-268797@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v16 02/58] sched/deadline: Hold a reference on the
- deadline donor of a boosted task
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Mathieu Desnoyers" <mathieu.desnoyers@efficios.com>
-Cc: linux-rt-devel@lists.linux.dev, tj@kernel.org, hannes@cmpxchg.org, mkoutny@suse.com, linux-kernel@vger.kernel.org
-In-Reply-To: <bc7a9cfb2d6661aac7873435e2377f0f8096603c.1797258820.git.mathieu.desnoyers@efficios.com>
-References: <cover.1797258819.git.mathieu.desnoyers@efficios.com>
- <bc7a9cfb2d6661aac7873435e2377f0f8096603c.1797258820.git.mathieu.desnoyers@efficios.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=Xrmf6dTg
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
+  t=1797260523; x=1828796523;
+  h=date:from:to:cc:subject:message-id:references:
+   mime-version:in-reply-to;
+  bh=3/MqAIDDXHpUz5piptWf1KntoRo4rSpYp6cWmdMeTSg=;
+  b=Xrmf6dTgAIGjcmperqA2SffHHV1u2xW2PRVimw38rmKLQFMFH3uPDmtk
+   DG3v1kifcmKo3I91eMn/4bOzORAJ9dpjpmDx49g7DVJBKp/gkE2T97xuU
+   mVSKdU0VAOBDaH3ciIYjg9qkR6evoWeZ07aIWXUN5xVau8bJ9mqGpR4EW
+   etFs9SwMc8BLqbb5g964e3YoSQZTOM6PZ+wCe07ZES2PclpbrTbhZRvR6
+   N8kBzLuz3itpo6OgUAsmN/FMc8hTq9lBaoEFGvGTeWsOnV5lCke3mmrkQ
+   hB7JdooSDkFGZ81y5GXyFviO4PAaLmDj1LNdFE3+Psp5J95BonrETUfNi
+   A==;
+X-CSE-ConnectionGUID: wvIfTnNISJyPKxFoiJDvxg==
+X-CSE-MsgGUID: XwJfyv7+RgKtHX+dUK6TNA==
+X-IronPort-AV: E=McAfee;i="6800,10657,11996"; a="6222796"
+X-IronPort-AV: E=Sophos;i="6.29,100,1794902400"; 
+   d="scan'208";a="6222796"
+Received: from orviesa004.jf.intel.com ([10.64.159.144])
+  by orvoesa101.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 14 Dec 2026 07:01:41 -0800
+X-CSE-ConnectionGUID: Nhuk8l5dQV2N8yzKXSRw+Q==
+X-CSE-MsgGUID: +RGaxmPWRNaGWvPMmtFc3A==
+X-ExtLoop1: 1
+X-IronPort-AV: E=Sophos;i="6.29,100,1794902400"; 
+   d="scan'208";a="16476333"
+Received: from black.igk.intel.com ([10.91.253.5])
+  by orviesa004.jf.intel.com with ESMTP; 14 Dec 2026 07:01:38 -0800
+Received: by black.igk.intel.com (Postfix, from userid 1003)
+	id 29B059B; Mon, 14 Dec 2026 16:01:36 +0100 (CET)
+Date: Mon, 14 Dec 2026 16:01:36 +0100
+From: Andy Shevchenko <andriy.shevchenko@intel.com>
+To: Guenter Roeck <linux@roeck-us.net>
+Cc: Dave Hansen <dave.hansen@intel.com>, Aveline Noir <jm5905938@gmail.com>,
+	Jean Delvare <jdelvare@suse.com>,
+	Dave Hansen <dave.hansen@linux.intel.com>,
+	linux-hwmon@vger.kernel.org, linux-kernel@vger.kernel.org,
+	Asaf Nuri =?utf-8?Q?Bertizlio=C4=9Flu?= <asafbertizlioglu@gmail.com>
+Subject: Re: [PATCH] MAINTAINERS: Add Aveline Noir as coretemp maintainer
+Message-ID: <ayAE0GURvcfXbmrC@black.igk.intel.com>
+References: <20261211-hwmon-coretemp-maintainer-v1-1-1aeca7b6cbe2@gmail.com>
+ <bcc7ec3b-71c0-4146-82cf-05e4d9414faf@roeck-us.net>
+ <fdc0d4a1-27f0-4141-867c-b924a8aa2936@intel.com>
+ <6e9a4414-49e6-401f-aa13-e2dda0dee936@roeck-us.net>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -61,88 +86,64 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Mon, 14 Dec 2026 15:01:54 +0000
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <6e9a4414-49e6-401f-aa13-e2dda0dee936@roeck-us.net>
+Organization: Intel Finland Oy - BIC 0357606-4 - Westendinkatu 7, 02160 Espoo
 
-Thank you for your contribution! Sashiko AI review found 1 potential
-issue to consider:
-- [Medium] sched/deadline: dl_set_donor() can leave non-DL task
-  unboosted and unqueued
---
+On Fri, Dec 11, 2026 at 07:35:14AM -0800, Guenter Roeck wrote:
+> On 12/11/26 07:18, Dave Hansen wrote:
+> > On 12/11/26 06:08, Guenter Roeck wrote:
+> > > On Fri, Dec 11, 2026 at 10:22:51PM +1100, Aveline Noir wrote:
+> > > > The coretemp driver is orphaned. I'd like to volunteer to maintain it
+> > > > and share the workload with the hwmon maintainers.
+> > > > 
+> > > > Signed-off-by: Aveline Noir <jm5905938@gmail.com>
+> > > Sure, why not. Applied.
+> > > 
+> > > Asaf, if you would like to add yourself as maintainer as well,
+> > > please feel free to do so.
+> > 
+> > Not my subsystem, but I was cc'd on this, so I'll offer my opinion.
+> > 
+> > Aveline, it's great you're contributing and volunteering. We as
+> > maintainers need *lots* of help from other humans these days. But the
+> > way I'd ideally like this to happen is to see a record of contributions
+> > over months or years _followed_ by recognition in the MAINTAINERS file.
+> > 
+> > A quick git log shows a single contribution from you to the area:
+> > 
+> > 	 coretemp.c |    9 +++++----
+> > 	 1 file changed, 5 insertions(+), 4 deletions(-)
+> > 
+> > 	commit 19ed1ea2376ae7b3b36b96c0965ec1c918060360
+> > 	Author: Aveline Noir <jm5905938@gmail.com>
+> > 	Date:   Sat Dec 5 17:12:43 2026 +1100
+> > 
+> > 	    hwmon: (coretemp) Fix missing sensors with uneven core...
+> > 
+> > This is a good start, but timed a bit early for a "M:" entry. Maybe
+> > starting as a reviewer would be more appropriate.
+> 
+> In general I would agree, but I am starved. At this point I am willing
+> to accept the risk of adding sub-maintainers early and monitoring them
+> closely over having to deal with the entire subsystem myself. In a perfect
+> world, someone from Intel would maintain this driver.
 
-commit 4e2d847e9ec1954127fe8864fad30aebf6d667cc
-Author: Mathieu Desnoyers <mathieu.desnoyers@efficios.com>
+Indeed, but not everybody is familiar with it.
 
-sched/deadline: Hold a reference on the deadline donor of a boosted task
+> They don't, so I'll take what I can get.
 
-This commit takes a task_struct reference on the deadline donor stored in
-dl.pi_se for priority-inherited tasks and drops the old donor reference
-after releasing the runqueue lock.
+What I wanted to say is that having a person in MAINTAINERS database goes
+beyond just a help or co-maintainership. For example, it gives some permissions
+over Sashiko dashboard. Another example, it gives some right to get some
+HW for free (I dunno who is sponsoring that, perhaps LF). I deliberately don't
+share much details to avoid any possible abuse of that information, not that
+it's hidden too well. So, TL;DR: my point is that having somebody without a
+record in MAINTAINERS is a bold step.
 
-> diff --git a/kernel/sched/sched.h b/kernel/sched/sched.h
-> index c6337416d03d7..0fb0d7c105d74 100644
-> --- a/kernel/sched/sched.h
-> +++ b/kernel/sched/sched.h
+-- 
+With Best Regards,
+Andy Shevchenko
 
-[ ... ]
 
-> +static inline struct task_struct *dl_set_donor(struct sched_dl_entity *d=
-l_se,
-> +					       struct task_struct *pi_task)
-> +{
-> +	struct sched_dl_entity *pi_se;
-> +	int tries;
-> +
-> +	for (tries =3D 0; tries < DL_DONOR_TRIES; tries++) {
-> +		pi_se =3D READ_ONCE(pi_task->dl.pi_se);
-> +		if (pi_se =3D=3D dl_se->pi_se)
-> +			return NULL;
-> +		if (pi_se =3D=3D dl_se ||
-> +		    tryget_task_struct(container_of(pi_se, struct task_struct, dl)))
-> +			return dl_replace_donor(dl_se, pi_se);
-> +		/* Pairs with the release in refcount_dec_and_test(). */
-> +		smp_rmb();
-> +	}
-> +	if (dl_se->pi_se =3D=3D dl_se) {
-> +		get_task_struct(pi_task);
-> +		return dl_replace_donor(dl_se, &pi_task->dl);
-> +	}
-> +	return NULL;
-> +}
-
-[Severity: Medium]
-Can dl_set_donor() leave a non-SCHED_DEADLINE task unboosted when
-pi_task->dl.pi_se points back to dl_se?
-
-When pi_se =3D=3D dl_se, the loop returns early if dl_se->pi_se =3D=3D dl_s=
-e or
-calls dl_replace_donor(dl_se, dl_se) if dl_se already had another donor,
-without checking dl_prio(p->normal_prio).
-
-With a chain P (SCHED_DEADLINE) -> L1 -> M -> L2 -> O -> L3 -> Q where
-Q->dl.pi_se =3D=3D &P->dl, a preempted chain walk can hit this without a
-deadlock:
-
-CPU0                           CPU1
-M times out on L2
-  deboosts O
-  chain walk to Q preempted
-                               P times out on L1
-                               P switches to SCHED_OTHER, acquires L4
-                               Q blocks on L4
-                                 rt_mutex_setprio(P, Q)
-                                   dl_set_donor(&P->dl, Q)
-                                     pi_se =3D=3D &P->dl  <-- left unboosted
-
-sched_change_begin() has already dequeued P and decremented
-rq->nr_running while keeping P->on_rq =3D=3D TASK_ON_RQ_QUEUED.  With
-!is_dl_boosted(&P->dl) and !dl_prio(P->normal_prio), enqueue_task_dl()
-returns early without queuing P or incrementing rq->nr_running, stranding
-a runnable task off all runqueues while holding L4.
-
-When pi_se =3D=3D dl_se and !dl_prio(p->normal_prio), keeping an existing
-donor or falling back to &pi_task->dl with get_task_struct(pi_task) would
-avoid leaving the task unboosted.
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/cover.1797258819.gi=
-t.mathieu.desnoyers@efficios.com?part=3D2
