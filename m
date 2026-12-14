@@ -1,91 +1,77 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.161.41
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797214665;
-	b=kf0KtmFk6BiYo0fB7UeLSY3jYrNYhqlPfDeOsjgsQ64k/kStsFI1xg2HYu4mZk8iMxU4
-	 QDxNdMvBqt7du83MiJb2Nfy405acgHapTu9ga2FL85lgLA6ZJLk59kgBz8x0toejvEpSS
-	 KAuy3b6MDE9sy5hCx5DEpsD1zAMonsl7S2CGURITkOyCjXmEEvY1ZOeR3AhZBxIvbY8y6
-	 jCwBaoE5PfbRfa4XADhq5cbIol5VDbkytaduZ8CVk5EpNUBtTVEuUAYpntUP+OvGNNXA3
-	 oTZ9tpU7HQAjHW5EbQQ+ecubM8b/cbM4k0pvrvHgRRPNldtzj/3PmOsTnmyxoNP+0kA==
+	t=1797214677;
+	b=Shdlbw3UV+zALlxwc+GyxOe7qBUysiQAmrdoCaVM6UgnhMPuBRG94hJWz9x52BUQaO3H
+	 RKnv8YpzZXM+qjc1tkv5TUIZCuVfoBeHaRGtQAyMf19/vUUca/1ikfgqtyN0xCzQBxFiO
+	 V2vazzIMsr+2wEOeQvZFXe0Kif4vHo0jPOZzj/lUsHbvOWZFBQGXCEHVZ6Z1V3EJT+jD7
+	 56huZR+Z07w6NIc2tjmR1aQNtAGGfSOEChhtmceh2VdIB3vN3RlPZl4JuepBOIWm4VF6f
+	 2Rd1/iNiEmBgZUagKy1/GBfk2UDNSptsqir7AQ+tT2i2Se6UNUqC0T+aEEt+fS4nByw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797214665;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:Date:Subject:MIME-Version:Content-Type:Content-Transfer-Encoding:
-	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer;
-	bh=7wh1O87Q53nPXjgubz1lPAZOoqRS+nUPBxgZ3ioOR5Y=;
-	b=3gXGfIOm/4HbrHgwHZ3YlEyCbh04IkMZf5xxRNJpOP7N7+9xpHy+WWBlur7ihkL/unKy
-	 S2j+xr3krtoSdprvIOH/HQOllqTWRAV55JJXQPVHsCBfgYvOYYdNiXt50KyLsrHwca8qq
-	 4ocQUg4F8sdhc4V/dR/yRSDMwWpxVaQ7UBqSNpUMlbDXiffK9RHpsVzWspieYbQ8VAm6g
-	 L+vKjJU8oPUvC3cq6a7n7ZEUlSerAiZy591QgePzXfncURvYqChqUFuLhqI2CDU+3COIX
-	 qGF0HW39XA+R7gl1AolyCMToWQSoslzzTenyCo3zHnK43Jue38mnh1T8E6RS4oYJwJQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797214677;
+	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
+	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
+	bh=F66GwPAZo4kuQmH7YO5vGlL90JLdynO5TGTERwkFCho=;
+	b=4sByr8HMHFJpbJEOVCzBymbgZQfot7ml5ARtetXy30PlFA+NhlNy89L4HEDra5R6PgKM
+	 dejUQoar9QTcxba4rUKjFmb0PL+uLuag+itQp+BiuxfnMDStIXZ8+jnnW2lQFj6GN+UzN
+	 JBVEj1eAA4MO+ltkEjKQMbFiua2+8+OlavALQqIoHWiralg6kQsJXctP4pJG2iVdHjc/6
+	 oPu8vglwiWWDakRPNLOnWHXRri8k+9G5rGuIXTsLj9S4Ej++ffeGDJ9wexE68NJfheN5E
+	 kFjKKTIxaYtGTY4L7jWvuiHliJbxzC7Lfl+3tt696Bp+UOwRCzy0cja50hCZ6/Fmlhg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=KSwNO9TH;
-	arc=none smtp.remote-ip=209.85.161.41
-Received: from mail-oo1-f41.google.com (mail-oo1-f41.google.com [209.85.161.41])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=VCaP4VVD;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A8E0460A2621
-	for <linux-kernel@vger.kernel.org>; Mon, 14 Dec 2026 02:17:44 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A8E0460A2621
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with UTF8SMTPS id 873D4606C32A;
+	Mon, 14 Dec 2026 02:17:57 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=KSwNO9TH
-Received: by mail-oo1-f41.google.com with SMTP id 006d021491bc7-717080a2d50so3800476eaf.0
-        for <linux-kernel@vger.kernel.org>; Sun, 13 Dec 2026 18:17:44 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797214664; x=1797819464; darn=vger.kernel.org;
-        h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
-         :content-type:mime-version:subject:date:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=7wh1O87Q53nPXjgubz1lPAZOoqRS+nUPBxgZ3ioOR5Y=;
-        b=KSwNO9THr2HdBwXdyCPyR2JxsowyAGlA2OUx4jDBTE48aPbGhUbxDwXXzMvUvraxyz
-         OtPP0ulKkCx6nbsLeyZJCRakU+P0dRJm9WFG1WDIYaUsREkBmXkOqDKvqqlhVOhRj67K
-         jp2lD8URp9wdtGuRnkTiXlULKfY2N6PLkBMulHi7pvwBQZBxMEMSn2yUNO4U9sr7wNxH
-         TPxC4wn+ue3WP/zdNStBRH9D3Ben4Ii632Ty2k2w1GnmAUVGrllH4cauYsreS5cKlf+c
-         8DCQTfUrk8x6Y4UmT9NUNwPFTijJP4V75dYik2NNrFyn2opEH6frdtWOh5FaqKmocNbZ
-         zUlg==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797214664; x=1797819464;
-        h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
-         :content-type:mime-version:subject:date:from:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=7wh1O87Q53nPXjgubz1lPAZOoqRS+nUPBxgZ3ioOR5Y=;
-        b=yReiQeitFfbDf/stpXcPljWW8qPmmnWr3FJKf2rNB1i3jtWpdsJxyuqz6ykNkuacOU
-         Cx1BZNZGXNvh1iyABQArsi6MJ2a+3VOXVEyMfTh5KmBF5iXwqvoaEb+SJNCQbDEtJD3i
-         mf2Y4/EpV52M7OA0hg0at40Abiecj8BqkKXFVoNW3n80QwbncRbb+YpYye9dBmPqJ+0z
-         /Sh/ZkFT+10XsPIf/7+xdlZ+XO67Zjf1qcJZuC/3CS26L0E9nBvUUzlLarimfeNYPliY
-         LK0RLccR3AmWTP/LrRWAkW153mUoIyEI7kvseldjkJ4iQKOZcneONDN4aTXKw3CS7SJS
-         hgHA==
-X-Forwarded-Encrypted: i=1; AL+hErHw9wUxklLq+Ko39mnetAnJeq5DLDRSLQJ7BODAlzC/Is/yBACqherPwwIfLUXxUQZsMor2Zusnwkq7W6E=@vger.kernel.org
-X-Gm-Message-State: APuU4Z/u+zgyPM2dtWSparjX1UikOmE0mOA69fFnvIrkrGa1JwL2ZOvp
-	tOtAIMrkcsYlT50fWDyNApWy8u+ZNuCWezAzRch6P/kfUCSS++6cmgihEuxRHjSz
-X-Gm-Gg: AZFdTZcldXdsqJxNx4aPw8vIIF6k8J1HDHZvPmrYuZcMZTyKONYag16gDHFnH29UNLX
-	opwntdpz9h3Egw5MAzHIpOOcN4WwpUA4EwDchIEuwUj3TSnJIahlnXznMV3s57vbs4wvOA9S+eM
-	nPfYmBggYAfmPCB66P+czMRDM+ttBNKzMD7Fjb0wCMgfl5NcRCc9Y8IFlHZep7HDbph0T8eUEuC
-	tNvqSuVAhU5z+jMKRPliZqFH1H8/iifrMzNF7sNCnC6oAbzPFjNd9PoXYDt2F0SQTlQm6oowyUd
-	ocIAsGdH4CnC4aacj/MlKLC4IJYIAXp7X76k3EQqWLkcC+dwYlsyechtr1GeXRistRyTuIRHqkB
-	NABUHNvGqdle0nD/CXlxXd2b7p26oTgvijncT+fHCtcw9tBNj+8Dk5e3YrvcEk8NIgkVGe3VVbx
-	b8/mluHFEyb8YHzd39mgA8bEpxIXyOOrQtE7h+T8lYYNuLa5rJiDNbqHuxIhzRAyw+6+dUwL1Ef
-	DwTkR7QxbaDL+lhVrTSp9jvebJa4OEUi1IB2Xi79bla3Xz6zIdYWxuahlgDmmtqURTHFH/rQ8sa
-	Y2+AYCYZMNbsxoV7qh4ZpiUUkga1g1a1P/9aDkOJTNoNEhOrIhMXvt6Raofuup6Vu/SpZLMSKZE
-	mxX6GXGo5RYlUG/TErBwR9lxiAzhiGUkUoRjatE2Of0IvpKbPBebvISqUmfefuURr311tAyMkgT
-	ax6zhHK3vpMjGmU61FqTzFwk4wyV2oaXSpnJqprAIQYGDPaPGIYbFHt60gswPvk39Q4bmP+8scY
-	8g=
-X-Received: by 2002:a05:6820:2016:b0:71b:7deb:6531 with SMTP id 006d021491bc7-71c623939famr5296834eaf.22.1797214663706;
-        Sun, 13 Dec 2026 18:17:43 -0800 (PST)
-Received: from [127.0.1.1] (174-29-20-82.hlrn.qwest.net. [174.29.20.82])
-        by smtp.gmail.com with ESMTPSA id 586e51a60fabf-4ff5acca8c2sm3954068fac.9.2026.12.13.18.17.42
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sun, 13 Dec 2026 18:17:43 -0800 (PST)
-From: James Hilliard <james.hilliard1@gmail.com>
-Date: Sun, 13 Dec 2026 19:17:12 -0700
-Subject: [PATCH v3 13/19] i2c: rk3x: Restore dividers only for a prepared
- clock increase
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=VCaP4VVD
+Received: by smtp.kernel.org (Postfix) with UTF8SMTPSA id A73CC1F01805;
+	Mon, 14 Dec 2026 02:17:56 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797214677;
+	bh=F66GwPAZo4kuQmH7YO5vGlL90JLdynO5TGTERwkFCho=;
+	h=From:To:Cc:Subject:Date:In-Reply-To:References;
+	b=VCaP4VVDfKu3zFqKzgrLX6eYH1JhKy3uR2CD3PJsWpwmGb19YpSHQkixf6OxX2aaL
+	 mS99+ZJ3Hf3Fbjy6+wYxaIwmsI2ceYKlFsLt3+KZCPjCXecGNhy8KUh5//RWzifluM
+	 CVZmTweb+pT5jR7pDH7rRnvJ2yaIF4iMpY5yZRR3HuIAaTsZA8HvjXY/KQxgsw2jkd
+	 T9kffTWMyT4WbxSncVJpAx3c66ijvzrkyCwRgT8efKObSrGEus5pzFyjUFBBKC4WBW
+	 rwsz+lY/OyylMpTm7sZ2Xxx+a4FXlE5waTcA9KKLLM/dnbdsmWeeUtfJZ6+X6UjnuR
+	 QEur5NQ1hKtDA==
+From: Jarkko Sakkinen <jarkko@kernel.org>
+To: keyrings@vger.kernel.org
+Cc: Jarkko Sakkinen <jarkko@kernel.org>,
+	linux-doc@vger.kernel.org,
+	linux-integrity@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	linux-security-module@vger.kernel.org,
+	Alec Brown <alec.r.brown@oracle.com>,
+	Ard Biesheuvel <ardb@kernel.org>,
+	"Daniel P. Smith" <dpsmith@apertussolutions.com>,
+	David Howells <dhowells@redhat.com>,
+	Dmitry Kasatkin <dmitry.kasatkin@gmail.com>,
+	Eric Snowberg <eric.snowberg@oracle.com>,
+	James Bottomley <James.Bottomley@HansenPartnership.com>,
+	James Morris <jmorris@namei.org>,
+	Jason Gunthorpe <jgg@ziepe.ca>,
+	Jonathan Corbet <corbet@lwn.net>,
+	Jonathan McDowell <noodles@meta.com>,
+	Justin Stitt <justinstitt@google.com>,
+	Mimi Zohar <zohar@linux.ibm.com>,
+	Paul Moore <paul@paul-moore.com>,
+	Peter Huewe <peterhuewe@gmx.de>,
+	Randy Dunlap <rdunlap@infradead.org>,
+	Roberto Sassu <roberto.sassu@huawei.com>,
+	Ross Philipson <ross.philipson@gmail.com>,
+	"Serge E. Hallyn" <serge@hallyn.com>,
+	Shuah Khan <skhan@linuxfoundation.org>
+Subject: [PATCH v2 22/32] tpm2-sessions: Handle partial output blocks in tpm2_kdfa()
+Date: Mon, 14 Dec 2026 04:14:09 +0200
+Message-ID: <20261214021420.1799762-23-jarkko@kernel.org>
+X-Mailer: git-send-email 2.47.3
+In-Reply-To: <20261214021420.1799762-1-jarkko@kernel.org>
+References: <20261214021420.1799762-1-jarkko@kernel.org>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -95,104 +81,167 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-Message-Id: <20261213-submit-clk-parent-abort-v1-v3-13-c1028917ac0d@gmail.com>
-References: <20261213-submit-clk-parent-abort-v1-v3-0-c1028917ac0d@gmail.com>
-In-Reply-To: <20261213-submit-clk-parent-abort-v1-v3-0-c1028917ac0d@gmail.com>
-To: Stephen Boyd <sboyd@kernel.org>, Brian Masney <bmasney+clk@redhat.com>, 
- Jerome Brunet <jbrunet+clk@baylibre.com>
-Cc: linux-clk@vger.kernel.org, linux-kernel@vger.kernel.org, 
- James Hilliard <james.hilliard1@gmail.com>, 
- Andi Shyti <andi.shyti@kernel.org>, Wolfram Sang <wsa@kernel.org>, 
- Heiko Stuebner <heiko@sntech.de>, Doug Anderson <dianders@chromium.org>, 
- Max Schwarz <max.schwarz@online.de>, linux-arm-kernel@lists.infradead.org, 
- linux-i2c@vger.kernel.org, linux-rockchip@lists.infradead.org
-X-Mailer: b4 0.17-dev
+Content-Transfer-Encoding: 8bit
 
-When a clock rate increase is vetoed before the controller programs
-its dividers, ABORT still enables the peripheral clock and rewrites
-the tuning and divider registers. An earlier notifier may have vetoed
-the change, or this driver may have rejected the proposed timings.
+From: James Bottomley <James.Bottomley@HansenPartnership.com>
 
-Record the change only after validating the timings and before
-programming the new dividers. Restore the old settings only for its
-matching ABORT. Keep an enclosing change's dividers in place across
-nested notifications.
+AES-CFB needs 32 bytes of key and IV material even when the session
+hash produces 20, 48 or 64 bytes. Writing full digests to the output
+only works when its length is a multiple of the digest size.
 
-Fixes: 249051f49907 ("i2c: rk3x: handle dynamic clock rate changes correctly")
-Cc: Andi Shyti <andi.shyti@kernel.org>
-Cc: Wolfram Sang <wsa@kernel.org>
-Cc: Heiko Stuebner <heiko@sntech.de>
-Cc: Doug Anderson <dianders@chromium.org>
-Cc: Max Schwarz <max.schwarz@online.de>
-Cc: linux-arm-kernel@lists.infradead.org
-Cc: linux-i2c@vger.kernel.org
-Cc: linux-rockchip@lists.infradead.org
-Signed-off-by: James Hilliard <james.hilliard1@gmail.com>
+Use the session hash in tpm2_kdfa() and derive one block at a time as in
+TpmHash::kdfa_into(). Copy only the remaining bytes of the last block
+and erase the temporary buffer. Keep SHA-256 as the session hash for
+now.
+
+Link: https://lore.kernel.org/r/405e1c4a8c944664fdad8e75d0a5d19798d5227d.camel@HansenPartnership.com
+Link: https://github.com/jarkkojs/tpm2-library/blob/663d01da970c/crates/crypto/src/hash.rs
+Signed-off-by: James Bottomley <James.Bottomley@HansenPartnership.com>
+Co-developed-by: Jarkko Sakkinen <jarkko@kernel.org>
+Signed-off-by: Jarkko Sakkinen <jarkko@kernel.org>
 ---
- drivers/i2c/busses/i2c-rk3x.c | 17 ++++++++++++++---
- 1 file changed, 14 insertions(+), 3 deletions(-)
+ drivers/char/tpm/Kconfig         |  2 +
+ drivers/char/tpm/tpm2-sessions.c | 65 ++++++++++++++++++--------------
+ 2 files changed, 38 insertions(+), 29 deletions(-)
 
-diff --git a/drivers/i2c/busses/i2c-rk3x.c b/drivers/i2c/busses/i2c-rk3x.c
-index 9ec3beced9f9..7adeba691168 100644
---- a/drivers/i2c/busses/i2c-rk3x.c
-+++ b/drivers/i2c/busses/i2c-rk3x.c
-@@ -179,6 +179,7 @@ struct rk3x_i2c_soc_data {
-  * @clk: function clk for rk3399 or function & Bus clks for others
-  * @pclk: Bus clk for rk3399
-  * @clk_rate_nb: i2c clk rate change notify
-+ * @clk_guard: clock change that installed temporary dividers
-  * @irq: irq number
-  * @t: I2C known timing information
-  * @lock: spinlock for the i2c bus
-@@ -202,6 +203,7 @@ struct rk3x_i2c {
- 	struct clk *clk;
- 	struct clk *pclk;
- 	struct notifier_block clk_rate_nb;
-+	struct clk_notifier_guard clk_guard;
- 	int irq;
+diff --git a/drivers/char/tpm/Kconfig b/drivers/char/tpm/Kconfig
+index b2f35c76c6b4..daa436657761 100644
+--- a/drivers/char/tpm/Kconfig
++++ b/drivers/char/tpm/Kconfig
+@@ -9,7 +9,9 @@ menuconfig TCG_TPM
+ 	imply SECURITYFS
+ 	select CRYPTO
+ 	select CRYPTO_HASH_INFO
++	select CRYPTO_LIB_SHA1
+ 	select CRYPTO_LIB_SHA256
++	select CRYPTO_LIB_SHA512
+ 	select CRYPTO_LIB_UTILS
+ 	help
+ 	  If you have a TPM security chip in your system, which
+diff --git a/drivers/char/tpm/tpm2-sessions.c b/drivers/char/tpm/tpm2-sessions.c
+index ba245efa1565..6c364f7eedd2 100644
+--- a/drivers/char/tpm/tpm2-sessions.c
++++ b/drivers/char/tpm/tpm2-sessions.c
+@@ -66,10 +66,10 @@
+ #include "tpm.h"
+ #include <linux/random.h>
+ #include <linux/scatterlist.h>
++#include <linux/tcg_hash.h>
+ #include <linux/unaligned.h>
+ #include <crypto/kpp.h>
+ #include <crypto/ecdh.h>
+-#include <crypto/sha2.h>
+ #include <crypto/utils.h>
  
- 	/* Settings */
-@@ -932,6 +934,9 @@ static int rk3x_i2c_clk_notifier_cb(struct notifier_block *nb, unsigned long
+ /* maximum number of names the TPM must remember for authorization */
+@@ -97,6 +97,8 @@ struct tpm2_auth {
+ 	 * must be less than or equal to 5.
+ 	 */
+ 	u32 session;
++	u16 hash_alg;
++	u16 digest_size;
+ 	/*
+ 	 * the size here is variable and set by the size of our_nonce
+ 	 * which must be between 16 and the name hash length. we set
+@@ -399,32 +401,32 @@ EXPORT_SYMBOL_GPL(tpm_buf_append_hmac_session);
  
- 	switch (event) {
- 	case PRE_RATE_CHANGE:
-+		if (clk_notifier_is_prepared(&i2c->clk_guard, ndata))
-+			return NOTIFY_STOP;
+ #ifdef CONFIG_TCG_TPM2_HMAC
+ 
+-/*
+- * assume hash sha256 and nonces u, v of size SHA256_DIGEST_SIZE but
+- * otherwise standard KDFa.  Note output is in bytes not bits.
+- */
+-static void tpm2_kdfa(u8 *key, u32 key_len, const char *label, u8 *u,
+-		      u8 *v, u32 bytes, u8 *out)
++/* Both contexts are session nonces. The requested length is in bytes. */
++static void tpm2_kdfa(const struct tpm2_auth *auth, const u8 *key, u32 key_len,
++		      const char *label, const u8 *u, const u8 *v,
++		      u32 bytes, u8 *out)
+ {
+-	u32 counter = 1;
+ 	const __be32 bits = cpu_to_be32(bytes * 8);
+-
+-	while (bytes > 0) {
+-		struct hmac_sha256_ctx hctx;
+-		__be32 c = cpu_to_be32(counter);
+-
+-		hmac_sha256_init_usingrawkey(&hctx, key, key_len);
+-		hmac_sha256_update(&hctx, (u8 *)&c, sizeof(c));
+-		hmac_sha256_update(&hctx, label, strlen(label) + 1);
+-		hmac_sha256_update(&hctx, u, SHA256_DIGEST_SIZE);
+-		hmac_sha256_update(&hctx, v, SHA256_DIGEST_SIZE);
+-		hmac_sha256_update(&hctx, (u8 *)&bits, sizeof(bits));
+-		hmac_sha256_final(&hctx, out);
+-
+-		bytes -= SHA256_DIGEST_SIZE;
+-		counter++;
+-		out += SHA256_DIGEST_SIZE;
++	u16 alg = auth->hash_alg;
++	u8 block[TPM2_MAX_DIGEST_SIZE];
++	u32 counter = 1, offset = 0;
 +
- 		/*
- 		 * Try the calculation (but don't store the result) ahead of
- 		 * time to see if we need to block the clock change.  Timings
-@@ -942,18 +947,24 @@ static int rk3x_i2c_clk_notifier_cb(struct notifier_block *nb, unsigned long
- 			return NOTIFY_STOP;
- 
- 		/* scale up */
--		if (ndata->new_rate > ndata->old_rate)
-+		if (ndata->new_rate > ndata->old_rate) {
-+			if (!clk_notifier_prepare(&i2c->clk_guard, ndata))
-+				return NOTIFY_STOP;
- 			rk3x_i2c_adapt_div(i2c, ndata->new_rate);
-+		}
- 
- 		return NOTIFY_OK;
- 	case POST_RATE_CHANGE:
-+		clk_notifier_complete(&i2c->clk_guard, ndata);
-+		if (clk_notifier_is_prepared(&i2c->clk_guard, ndata))
-+			return NOTIFY_OK;
++	while (offset < bytes) {
++		u32 len = min_t(u32, bytes - offset, auth->digest_size);
++		__be32 c = cpu_to_be32(counter++);
++		union tcg_hmac_ctx hctx;
 +
- 		/* scale down */
- 		if (ndata->new_rate < ndata->old_rate)
- 			rk3x_i2c_adapt_div(i2c, ndata->new_rate);
- 		return NOTIFY_OK;
- 	case ABORT_RATE_CHANGE:
--		/* scale up */
--		if (ndata->new_rate > ndata->old_rate)
-+		if (clk_notifier_complete(&i2c->clk_guard, ndata))
- 			rk3x_i2c_adapt_div(i2c, ndata->old_rate);
- 		return NOTIFY_OK;
- 	default:
-
++		tcg_hmac_init(alg, &hctx, key, key_len);
++		tcg_hmac_update(alg, &hctx, &c, sizeof(c));
++		tcg_hmac_update(alg, &hctx, label, strlen(label) + 1);
++		tcg_hmac_update(alg, &hctx, u, auth->digest_size);
++		tcg_hmac_update(alg, &hctx, v, auth->digest_size);
++		tcg_hmac_update(alg, &hctx, &bits, sizeof(bits));
++		tcg_hmac_final(alg, &hctx, block);
++		memcpy(out + offset, block, len);
++		offset += len;
+ 	}
++	memzero_explicit(block, sizeof(block));
+ }
+ 
+ /*
+@@ -684,8 +686,9 @@ int tpm_buf_fill_hmac_session(struct tpm_chip *chip, struct tpm_buf *buf)
+ 		u16 len;
+ 
+ 		/* need key and IV */
+-		tpm2_kdfa(auth->session_key, SHA256_DIGEST_SIZE
+-			  + auth->passphrase_len, "CFB", auth->our_nonce,
++		tpm2_kdfa(auth, auth->session_key,
++			  SHA256_DIGEST_SIZE + auth->passphrase_len,
++			  "CFB", auth->our_nonce,
+ 			  auth->tpm_nonce, AES_KEY_BYTES + AES_BLOCK_SIZE,
+ 			  auth->scratch);
+ 
+@@ -867,8 +870,9 @@ int tpm_buf_check_hmac_response(struct tpm_chip *chip, struct tpm_buf *buf,
+ #ifdef CONFIG_TCG_TPM2_HMAC
+ 	if (auth->attrs & TPM2_SA_ENCRYPT) {
+ 		/* need key and IV */
+-		tpm2_kdfa(auth->session_key, SHA256_DIGEST_SIZE
+-			  + auth->passphrase_len, "CFB", auth->tpm_nonce,
++		tpm2_kdfa(auth, auth->session_key,
++			  SHA256_DIGEST_SIZE + auth->passphrase_len,
++			  "CFB", auth->tpm_nonce,
+ 			  auth->our_nonce, AES_KEY_BYTES + AES_BLOCK_SIZE,
+ 			  auth->scratch);
+ 
+@@ -947,7 +951,8 @@ static int tpm2_parse_start_auth_session(struct tpm_chip *chip,
+ 	memcpy(auth->tpm_nonce, &buf->data[offset], nonce_len);
+ #ifdef CONFIG_TCG_TPM2_HMAC
+ 	if (auth->salted)
+-		tpm2_kdfa(auth->salt, sizeof(auth->salt), "ATH", auth->tpm_nonce,
++		tpm2_kdfa(auth, auth->salt, sizeof(auth->salt), "ATH",
++			  auth->tpm_nonce,
+ 			  auth->our_nonce, sizeof(auth->session_key),
+ 			  auth->session_key);
+ #endif
+@@ -1009,6 +1014,8 @@ static int tpm2_start_session(struct tpm_chip *chip, u8 type, bool track,
+ 		return -ENOMEM;
+ 
+ 	auth->session = TPM_HEADER_SIZE;
++	auth->hash_alg = TCG_ALG_SHA256;
++	auth->digest_size = SHA256_DIGEST_SIZE;
+ 	auth->salted = track && IS_ENABLED(CONFIG_TCG_TPM2_HMAC);
+ 	buf = kzalloc(TPM_BUFSIZE, GFP_KERNEL);
+ 	if (!buf) {
 -- 
-2.53.0
+2.47.3
 
