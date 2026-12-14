@@ -1,111 +1,104 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=205.220.180.131
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797242551;
-	b=XO1b94Jo7Sfksl5G7oeFaD+QE+lLVVTNH1R2mg19IejLDk9oOuyVYd1vcE09sILwGir8
-	 xaNXk2Q/Z58xh6LtEC6JEmJDdEQDE/QPOwJ/KZ0T9KmjCHF4eT3uIjc372swT8Pqx42N/
-	 gL1hqUyly7hHsAQEF4RH0bVn+ugOUyQwFkK9hju1Wts6f6Ik0Wkjr8vKLU+durRK4svIs
-	 /Loc21QGtH/OXyXkzSgIswux2ToKn48/xa/9E9n+xiH3PCHAEK5M0t4rVtiCOjL8WL/Wo
-	 YPknMKUSUP5hc21k8oQYY7STm6IoW6t9lP802HY7R/3w/W5X9OE4GwxI9QTquQgJ+Mg==
+	t=1797242546;
+	b=l+KkOstUW2p11+wSNuKoD8rKk05Y/E9sLFtSyK3D8ZoatkyxWKE/i9d4/d4lHnC+sozJ
+	 4S4yzkbFwHa8CgiVgpXmDKGmb6xJ7fGto+rUOICgIJjCx+YBBnllIX+fj+Stl3ufxsKFZ
+	 a/hnmEd3JFDrGq51dLwrS1dsCqS88VvhmB9wJt9jlFGPNmw7k9EOfsn7g9h7wph4aAjog
+	 1oyrxYNivYI6BkL6VHo9qvED8IV+ZsALTZfL4CgPV3HLPVZvruuauW80Gt17hgdpbgHKm
+	 m4bzeAASFYX8LOLQnB1Z1zDmtkvRo0xVTky05j8+zjaklMhY3oW148/YuT7bfcdGQtQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797242551;
-	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:
-	 DKIM-Signature:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:X-Received:Received:Message-ID:
-	 Date:MIME-Version:User-Agent:Subject:To:Cc:References:
-	 Content-Language:From:In-Reply-To:Content-Type:
-	 Content-Transfer-Encoding:X-Proofpoint-Spam-Info:
-	 X-Proofpoint-Spam-Details-Enc:X-Proofpoint-GUID:X-Authority-Analysis:
-	 X-Proofpoint-ORIG-GUID:X-Proofpoint-Virus-Version:
-	 X-Proofpoint-Spam-Details;
-	bh=BQoZnFs5tsbZZOSnvn1MCR2iXuGj13EbM2oZPoRicds=;
-	b=Cm/26UAV0xWlpHiS1wvGM+w2ZHToUUoKR0pK4rD6XQAIJor3zmYl/GcWrcprvWkffndF
-	 S1FyCl/jjyOT8uwAj/Gl93VQ92Kenx3WKrclb+1TLUmgnICJbJeNBwVhfV56G5d1lHa0O
-	 879lD5xDauQzUm0jQgzU1TWMk8krbHUpNtlodxi7Kk9cQepHEe1vtmBZIisNKfAJzvIlS
-	 4PPS+I1ePUlH4YSqC63YkN5KCxCq1QpEMDR+2DQcPuwiEjgjp/cooKXgXL78syyBIJ+8X
-	 EKTPlQRHNpID435zGyIFF+fphNK46dWeF4zAD2F5yuytmlx6eUlFlIn0+mIlGd+jT8A==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797242546;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=9vuv5pTvU/nWB4jlC4cNIlaG/0gwAB9THEPI7DrwPW4=;
+	b=m0dIsxRP8mgoWZC7cKBVtww/ZmvcDzhvt0ZNbx2MSZRFFRzz8I7WqI0za9FVFzBzycVP
+	 uV4sqF5UPCsp5d+KerOCJyv5kFHts98g/+WwuwOMyx/WfkQthOfo5qQJmvxDN7U4ZhlRT
+	 kwqyjuKxYgLSVl9FuPV3cVnwGOtuM1fay7mBsG+f+0YDvzO/ObVEGZWv4wXzXZb+UQGCo
+	 cF83sCzkiK/KHEhQSBbRYg5MtIGnGQqx7wF+bybqbE1I2bVw//+bbQlc0iazAwSH+ANH7
+	 55crRlx7YMpjJbn3tptL2BQmDj/lR9aTHWKdZPMvROwd1b41wQbjeRTk9EZZY6HrWSA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=oss.qualcomm.com;
-	spf=pass smtp.mailfrom=oss.qualcomm.com;
-	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=SXfXpVsO;
-	dkim=pass header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=Nc9KITnY;
-	arc=none smtp.remote-ip=205.220.180.131
-Received: from mx0b-0031df01.pphosted.com (mx0b-0031df01.pphosted.com [205.220.180.131])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=jDOnTkLF;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 64077606A33B
-	for <linux-kernel@vger.kernel.org>; Mon, 14 Dec 2026 10:02:31 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 64077606A33B
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.qualcomm.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oss.qualcomm.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 147F9606A31D;
+	Mon, 14 Dec 2026 10:02:25 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=SXfXpVsO;
-	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=Nc9KITnY
-Received: from pps.filterd (m0279870.ppops.net [127.0.0.1])
-	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BE7V9cD681535
-	for <linux-kernel@vger.kernel.org>; Mon, 14 Dec 2026 10:02:30 GMT
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
-	cc:content-transfer-encoding:content-type:date:from:in-reply-to
-	:message-id:mime-version:references:subject:to; s=qcppdkim1; bh=
-	BQoZnFs5tsbZZOSnvn1MCR2iXuGj13EbM2oZPoRicds=; b=SXfXpVsOwVDPQ/DW
-	chabqXLyj9p5mE5ygs7kdVc9XPGOKZpvv9iZydHBbsmG1lB1nx50LVdA0QwwbmUD
-	VjwJKk2R0aErc5UxIUsFO6zB4rTVZjK2Z4WCN2aQ5YATGMZRslLBSi68DWXSiR0D
-	031PtOIx0jpfzMKL9Pgpp3YO06E4KCrorB0ysuQUh6yzeW84WJQ8FGjpblVsmBf/
-	8x6OsMCtZV1X3+ZC7dquuvIICKtmSSklojayZfKK3cQsZVvYYLCwVMhTwPTP3VlH
-	n906PwTGcT6mvklbbEk7iKLMocYVV4+Hd/UzZwrkeU6FR5aCXYA3HnbiZMPd7FTL
-	eA8i1g==
-Received: from mail-qt1-f200.google.com (mail-qt1-f200.google.com [209.85.160.200])
-	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jgyhkwe7j-1
-	(version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
-	for <linux-kernel@vger.kernel.org>; Mon, 14 Dec 2026 10:02:30 +0000 (GMT)
-Received: by mail-qt1-f200.google.com with SMTP id d75a77b69052e-55ece5baa1eso4988371cf.1
-        for <linux-kernel@vger.kernel.org>; Mon, 14 Dec 2026 02:02:30 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=oss.qualcomm.com; s=google; t=1797242549; x=1797847349; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:in-reply-to:from
-         :content-language:references:cc:to:subject:user-agent:mime-version
-         :date:message-id:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=BQoZnFs5tsbZZOSnvn1MCR2iXuGj13EbM2oZPoRicds=;
-        b=Nc9KITnYYtYb5to83lf+bhm7L6Kvu8cIHaJ+mstioGaJXhtwJn19ZmDkq6AJm2EzIW
-         LbN/DfZjRJuhwJAPIuQKDgBa1D1lfEaKR3E4E1exL6wxrXZrW9PWQwFoU0UdNBiTxXON
-         lTKMclcqD/2t0MgCQgHiaDTkgVWOryqW/ko4u6RgHpjK8mhQM2QNVOtY5xF+Ked4FRl1
-         cYoOZLNvdnv+YkpmxCWE4syLU++P5dxpOr3itwFtpzruM6BhBG9umuKcRTpA2rj7XBUU
-         +cK2kg/Ql6854w/5nicPa7r6lki97p61nM2xUxvUQjSi4VLWNS4Qfu9SCMaRtTjzkGXq
-         H96Q==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797242549; x=1797847349;
-        h=content-transfer-encoding:content-type:in-reply-to:from
-         :content-language:references:cc:to:subject:user-agent:mime-version
-         :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=BQoZnFs5tsbZZOSnvn1MCR2iXuGj13EbM2oZPoRicds=;
-        b=ee0xMTBRZLhF2yHl/OkLb7CQdLIznh/OFhL3PlM5RhVN8IP0V+cy9tFNDLpEi4bMYk
-         ckzKIl2WOUfaCS6Xd4aYuzY1cKu3vgomb0Y/k1OGNNgIgmsgj4SGl9a+QMUBJqHIiKuq
-         iYlkRcKiiErdFlTldR8BCBbixDQx2kNPXoJ4kNf3df3UJus3LnKDeVR/YnaBXQXeqcYQ
-         ynzxDCe/xYwgbrrzvea0LNm39JdU0gRRidspK6BcIrian5a6ZuSDIRtI2d/J8cFmNHK/
-         VYdaNQGbvDI+h9F9QCQ8e1BTvAByB610bbjTokxnUtQVlOckCkocQGVDDEnFGLtDsXCK
-         0l2Q==
-X-Forwarded-Encrypted: i=1; AL+hErH5hlKpxxjTEPXusvR4zY92Ao/XGEecbAhX0CZyYNZ/FV+fM4rWS18t2A5kjGplRh0nBEG9kxTTDpPamLM=@vger.kernel.org
-X-Gm-Message-State: APuU4Z9VWhUJH5OLFH6uYPkuatxZwBkVUw4nuZrP2cbMTFT3O5uQMoUR
-	iyQPWSsXGTFlVjxZXMI/rJSA/B24rYjzLBsT6bq5ktL8vsOQxK2UrE0wsSyho970esBKpFzo++K
-	KGebdj9MKQqaOtPY75r/ajSgfM6NyjM94xJe0c0MDEWOpFDZ8sb1/F5KRcTkIaJH/Htk=
-X-Gm-Gg: AZFdTZep0ehUZr41V/RtySAoi3ccP+uTmojP5l9RL4Nd1059p/SSWHvbT4beRyO+5+w
-	YGQ1UCLO/XqEe86K0zjKHwQ0GQuOe5T1qun9JETkDUSSt994tOCREnbwLiNDLgV8/Svg7MTdRMU
-	xSoyK99EU/OwZyzjgma8qMeP6zaUZ5d/bPnIbJN9cbgTcaxFPV3k0yGS48rhf1GjhQNa65BjbyI
-	7ice8XeYl56MW7G1VcpW8QRI57gjUuPa1R9s25chYjDB3HhZQX9haE1XHW3ghSj4r0hVRNjpMDh
-	8jmyMuLHPYBwqq2M4u2257/bUFuEJ2DUsM/57t3ZVsrvQY78NI5uWzJP//5gb59p/QQHg/FmAY7
-	RVSS/d3POkQpDXARnLAwcofa4kMEP3gLR16wn+s/1Nif6pMDFjfogF/uEFFE9KZn1b4yfcqg=
-X-Received: by 2002:ac8:5399:0:b0:55f:142a:f097 with SMTP id d75a77b69052e-55f142af1d3mr87634821cf.2.1797242549454;
-        Mon, 14 Dec 2026 02:02:29 -0800 (PST)
-X-Received: by 2002:ac8:5399:0:b0:55f:142a:f097 with SMTP id d75a77b69052e-55f142af1d3mr87633911cf.2.1797242548792;
-        Mon, 14 Dec 2026 02:02:28 -0800 (PST)
-Received: from [192.168.226.72] ([178.235.128.140])
-        by smtp.gmail.com with ESMTPSA id a640c23a62f3a-c56017fe33bsm160346966b.74.2026.12.14.02.02.25
-        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
-        Mon, 14 Dec 2026 02:02:26 -0800 (PST)
-Message-ID: <20269823-5068-4004-991c-91e4a5474229@oss.qualcomm.com>
-Date: Mon, 14 Dec 2026 11:02:25 +0100
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=jDOnTkLF
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id EC11D1F01563;
+	Mon, 14 Dec 2026 10:02:07 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797242545;
+	bh=9vuv5pTvU/nWB4jlC4cNIlaG/0gwAB9THEPI7DrwPW4=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=jDOnTkLFP2ndAz0MP4l0rJn+G+IguC1q3htkpw6mTpHr/yo5PYUWOCePY9Q2b06xg
+	 vWxEtFFs4ou/SIY00wE5UOBPRl240BsfSN4Sg0eQ0721JlhhT34E+cWjRtsZpZgr9F
+	 yNr5zDQMpQahoOPLFuJLfxHy3O+QB//ls/m9jCrbQgU842tOpVb0rn0aCTNtKHMcnW
+	 RQCe5p4hISvf0EYqWyUnyCO/ABDtfMmrX+moQI2UT5oL2Uhqzvft+Mv+Fa7iYszppM
+	 0wWh79jypYBQ/oLfGim53hFe0Z22dZCh9u8fYLaBFjWv8sg1Wd2TADQYNQKzOQj14o
+	 qNyBuJKuu2z9Q==
+Date: Mon, 14 Dec 2026 11:02:05 +0100
+From: "Oscar Salvador (SUSE)" <osalvador@kernel.org>
+To: "David Hildenbrand (Arm)" <david@kernel.org>
+Cc: Muchun Song <muchun.song@linux.dev>,
+	Andrew Morton <akpm@linux-foundation.org>,
+	Hongfu Li <lihongfu@kylinos.cn>,
+	Jinmeng Zhou <jinmengzhou22@gmail.com>,
+	Mina Almasry <almasrymina@google.com>,
+	Davidlohr Bueso <dave@stgolabs.net>,
+	Naoya Horiguchi <nao.horiguchi@gmail.com>,
+	"Liam R. Howlett" <liam@infradead.org>,
+	Vlastimil Babka <vbabka@kernel.org>,
+	Mike Rapoport <rppt@kernel.org>, Michal Hocko <mhocko@suse.com>,
+	Jonathan Corbet <corbet@lwn.net>,
+	Shuah Khan <skhan@linuxfoundation.org>,
+	Randy Dunlap <rdunlap@infradead.org>,
+	Vivek Kasireddy <vivek.kasireddy@intel.com>,
+	Mel Gorman <mgorman@suse.de>, Hugh Dickins <hughd@google.com>,
+	Baolin Wang <baolin.wang@linux.alibaba.com>,
+	Dave Airlie <airlied@redhat.com>, Jason Gunthorpe <jgg@ziepe.ca>,
+	Andy Whitcroft <apw@canonical.com>,
+	Roman Gushchin <roman.gushchin@linux.dev>,
+	Barry Song <baohua@kernel.org>,
+	Andrea Arcangeli <aarcange@redhat.com>,
+	Lorenzo Stoakes <ljs@kernel.org>,
+	Suren Baghdasaryan <surenb@google.com>,
+	Shakeel Butt <shakeel.butt@linux.dev>,
+	Pedro Falcato <pfalcato@suse.de>, Jann Horn <jannh@google.com>,
+	Guillaume Morin <guillaume@morinfr.org>,
+	Yang Shi <shy828301@gmail.com>,
+	James Houghton <jthoughton@google.com>,
+	Rik van Riel <riel@surriel.com>, Harry Yoo <harry@kernel.org>,
+	Lance Yang <lance.yang@linux.dev>,
+	Axel Rasmussen <axelrasmussen@google.com>,
+	Peter Xu <peterx@redhat.com>, Sasha Levin <sashal@kernel.org>,
+	Kiryl Shutsemau <kas@kernel.org>,
+	Christian Brauner <brauner@kernel.org>,
+	"Steven Rostedt (Google)" <rostedt@goodmis.org>,
+	Hongbo Li <lihongbo22@huawei.com>,
+	Gregory Price <gourry@gourry.net>, Zi Yan <ziy@nvidia.com>,
+	Joshua Hahn <joshua.hahnjy@gmail.com>, Rakie Kim <rakie.kim@sk.com>,
+	Ying Huang <ying.huang@linux.alibaba.com>,
+	Matthew Brost <matthew.brost@intel.com>,
+	Byungchul Park <byungchul@sk.com>,
+	Alistair Popple <apopple@nvidia.com>,
+	Andi Kleen <ak@linux.intel.com>,
+	David Rientjes <rientjes@google.com>,
+	Joern Engel <joern@lazybastard.org>,
+	"Aneesh Kumar K.V" <aneesh.kumar@kernel.org>, linux-mm@kvack.org,
+	linux-doc@vger.kernel.org, Gerd Hoffmann <kraxel@redhat.com>,
+	linux-kernel@vger.kernel.org, linux-fsdevel@vger.kernel.org,
+	Johannes Weiner <hannes@cmpxchg.org>,
+	Chris Mason <mason@kernel.org>, Jiaqi Yan <jiaqiyan@google.com>,
+	stable@vger.kernel.org,
+	"Jose A. Perez de Azpillaga" <azpijr@gmail.com>
+Subject: Re: [PATCH v3 14/33] hugetlbfs: don't zero poisoned pages in a hole
+ punch
+Message-ID: <ax--nQ9DiokrBzYR@localhost.localdomain>
+References: <20261208-hugetlb_fixes_2-v3-0-c58829b0625c@kernel.org>
+ <20261208-hugetlb_fixes_2-v3-14-c58829b0625c@kernel.org>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -115,95 +108,44 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH 2/2] interconnect: qcom: Add Camano interconnect provider
- driver
-To: Aditya Choudhury <mail@inferno0230.in>, Georgi Djakov
- <djakov@kernel.org>,
-        Rob Herring <robh@kernel.org>,
-        Krzysztof Kozlowski <krzk+dt@kernel.org>,
-        Conor Dooley <conor+dt@kernel.org>
-Cc: linux-arm-msm@vger.kernel.org, linux-pm@vger.kernel.org,
-        devicetree@vger.kernel.org, linux-kernel@vger.kernel.org
-References: <20261214-camano-icc-v1-0-c033a3a011a0@inferno0230.in>
- <20261214-camano-icc-v1-2-c033a3a011a0@inferno0230.in>
-Content-Language: en-US
-From: Konrad Dybcio <konrad.dybcio@oss.qualcomm.com>
-In-Reply-To: <20261214-camano-icc-v1-2-c033a3a011a0@inferno0230.in>
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 7bit
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjE0MDAzOSBTYWx0ZWRfXxjsBUAjKu9g6
- p99shxisX/d9OT4ooYCQPegmAOKLsnme/WPryFZxtWGjAAROlfE72HZxHyYBUORwk5SJ7/Z3k5v
- yZ3N4sBjwM7SBxXycBO+BFeSgcJBoZ0=
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjE0MDAzOSBTYWx0ZWRfX/jkP7zHcKi9G
- Xadw8D9rxzIE29tgLufNyOkw+3oBCTP+MoyThFDOo+cYfeIddioaPtqpD9EtehxfJW0/JcUf/pt
- n3RHQzoubvmDzKPRWrFCupYX+TZdg7i6ZUGlpcInWhyEUTpztoOVIBaA1PIzWTTzNiXZ4qcxM2K
- 3vAA1ugUm2a8tJoQ2qAV99ICYzAl88SQaeZEsEXXUdL34KDBnruYz/9dQztFreytS41EvnadduZ
- VIyhExzMOfa3ZARgwaqEvyU48BAQRV2tMfCke5715o7wdLRh+bn6LqLbZ4iyQ3dO1eTFv5VmEMG
- yEg+l/OyWzu/Di9bvSsybeQM5JHYTC0Jfh+MivlKVyHHtpLlW/ve2vV34zm/QCsJQ85ja1gJ1D8
- 0wJkLsKrERL/AkWvLtgRdnN8UKAVa2Ddv2FXUDIkOeXy8ykwFQQIc6fWhyQ1iqrHvNr6rCBggGF
- kvn2EPm4UUEtSu32myQ==
-X-Proofpoint-GUID: sVHwgKdoyuv9kmQuvgmdn_mqdxuzezoh
-X-Authority-Analysis: v=2.4 cv=Uo72pOwB c=1 sm=1 tr=0 ts=6b1fbeb6 cx=c_pps
- a=JbAStetqSzwMeJznSMzCyw==:117 a=PRfkaYvzSr8QmIIGAkY2Sg==:17
- a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10 a=s4-Qcg_JpJYA:10
- a=VkNPw1HP01LnGYTKEx00:22 a=u7WPNUs3qKkmUXheDGA7:22 a=gowsoOTTUOVcmtlkKump:22
- a=gN-umZZ3Gd26RqN6yI4A:9 a=QEXdDO2ut3YA:10 a=uxP6HrT_eTzRwkO_Te1X:22
-X-Proofpoint-ORIG-GUID: sVHwgKdoyuv9kmQuvgmdn_mqdxuzezoh
-X-Proofpoint-Virus-Version: vendor=baseguard
- engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
- definitions=2026-12-14_02,2026-12-12_02,2025-10-01_01
-X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
- lowpriorityscore=0 adultscore=0 malwarescore=0 impostorscore=0 phishscore=0
- clxscore=1015 priorityscore=1501 suspectscore=0 spamscore=0 bulkscore=0
- classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
- reason=mlx scancount=1 engine=8.22.0-2612040000 definitions=main-2612140039
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261208-hugetlb_fixes_2-v3-14-c58829b0625c@kernel.org>
 
-On 12/14/26 8:46 AM, Aditya Choudhury wrote:
-> Add driver for the Qualcomm interconnect buses found in Camano based
-> platforms. The topology consists of several NoCs that are controlled by
-> a remote processor that collects the aggregated bandwidth for each
-> master-slave pairs.
+On Tue, Dec 08, 2026 at 03:50:06PM +0100, David Hildenbrand (Arm) wrote:
+> Since commit 8625147cafaa ("hugetlbfs: don't delete error page from
+> pagecache"), a poisoned hugetlb folio stays in the page cache, and we
+> must not access its poisoned pages.
 > 
-> Signed-off-by: Aditya Choudhury <mail@inferno0230.in>
-> ---
+> However, hugetlbfs_zero_partial_page() zeroes the partial folio of an
+> unaligned hole punch without checking for poison, which can cause
+> issues like machine-checks.
+> 
+> Let's fix it by simply not zeroing poisoned folios. We don't really care
+> about their content: the folio can no longer be mapped, and read() only
+> returns data up to the first poisoned page.
+> 
+> Only zeroing the pages that are not poisoned would need more thought, as
+> we cannot reliably identify the poisoned pages; that is future work.
+> 
+> Note that a folio that gets poisoned concurrently, after we checked it,
+> can still be zeroed, and sync'ing with memory failure handling is also
+> left as future work.
+> 
+> This has low urgency, as it requires a hole punch on a poisoned folio.
+> 
+> Fixes: 8625147cafaa ("hugetlbfs: don't delete error page from pagecache")
+> Cc: stable@vger.kernel.org
+> Reported-by: Chris Mason <mason@kernel.org>
+> Reviewed-by: Jiaqi Yan <jiaqiyan@google.com>
+> Reviewed-by: Muchun Song (ByteDance) <muchun.song@linux.dev>
+> Reviewed-by: Jose A. Perez de Azpillaga <azpijr@gmail.com>
+> Signed-off-by: David Hildenbrand (Arm) <david@kernel.org>
 
-[...]
+Reviewed-by: Oscar Salvador (SUSE) <osalvador@kernel.org>
 
-> +static struct qcom_icc_node qhm_qup1;
-> +static struct qcom_icc_node xm_sdc1;
-> +static struct qcom_icc_node xm_ufs_mem;
-> +static struct qcom_icc_node xm_usb3_0;
-> +static struct qcom_icc_node qns_a1noc_snoc;
-> +static struct qcom_icc_node qhm_qdss_bam;
-> +static struct qcom_icc_node qhm_qspi;
-> +static struct qcom_icc_node qhm_qup0;
-> +static struct qcom_icc_node qnm_cnoc_datapath;
+ 
 
-You don't need all these forward-declarations. Check some of the
-recent drivers in the same directory.
-
-[...]
-
-
-> +static const struct qcom_icc_desc camano_system_noc = {
-> +	.config = &camano_system_noc_regmap_config,
-> +	.nodes = system_noc_nodes,
-> +	.num_nodes = ARRAY_SIZE(system_noc_nodes),
-> +	.bcms = system_noc_bcms,
-> +	.num_bcms = ARRAY_SIZE(system_noc_bcms),
-> +};
-> +
-> +static const struct of_device_id qnoc_of_match[] = {
-> +	{ .compatible = "qcom,camano-aggre1-noc",
-> +	  .data = &camano_aggre1_noc},
-
-Please unwrap these lines and keep a space before the '}' char
-
-AI findings:
-- Missing .qos_requires_clocks = true
-- max_register off by one (the value is inclusive)
-- qhs_sdc1 is not bound to any BCM - please recheck the downstream
-  driver
-
-Konrad
+-- 
+Oscar Salvador
+SUSE Labs
