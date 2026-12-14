@@ -1,83 +1,86 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=198.137.202.133
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.45
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797262360;
-	b=RAEPFPExmmGDXsQiWv1YhL/72CSBIEz2kPEY75ZJIgnUxGebpXSL6YlsmWsirUw+cwp6
-	 6xOmmQ0Zibv5rBq0tX79ZZEVLqXBzQIjBZH/MzVJIZDdSQvsEEy4tw2HUR6SE4r2urdRo
-	 v5TQtzd44e2DT4T3D7UZpBcbYt+ViGh375gPdUMlO+m9LuZvlx1fmKKFcUltRdiW3ATb6
-	 2kii5t8FmHUWryMLtSPJpJOh30LfpPNGJPKszns6BVfuFV6U7vVC1Ox5hQqmqoof15ugK
-	 Lr/so4Hj32q2C1Pn34RlplRWdaVGkqQU0L00SMsds4NuTfJr13VO+9ZES2RimSaf/IQ==
+	t=1797262417;
+	b=Pumas+unjTXjwIZtG5iYGFanFkooRnaY3oIMj2tbjVq8DqfW42WRnye7aiN7o/flCAZh
+	 4LmhIpproe2C0tVDdMT5maCNxc11ymWuhtMbnSNs4GbL1nbM8MJBkMFXlY5OhJMbitq3E
+	 Wu2VWmdPuZ+to9ootW+9HbYHu+EDrBrQogdKNiIUP1MKFM5Ob9ycgF7pnkwrP6dcVD9aZ
+	 oaR/jaHCFmxDKGBxGKIL/4/hcS0kcy6ss3YYdA+lYNmv1uXUmvfBQbpvptEASZHR8W+Co
+	 Bg6BbT4A2zB4n8r+sbhTEGEI65dKfVJp6EWyKwMZo3VN7+O+ncnboh0/nlqPHMCaIJg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797262360;
-	h=DMARC-Filter:DKIM-Signature:Received:Date:From:To:Cc:Subject:
-	 Message-ID:References:MIME-Version:Content-Type:Content-Disposition:
-	 In-Reply-To;
-	bh=bCZ5e4BZF84ZJjGFmGBW0QqJ7dN1PDNM7sQ0zEPtzOI=;
-	b=F4NcoqduNGab4M7ClChqLBWKleqjXOwCBgYGk6R7OplV7hpUqqbCQ4W2jyAMEBI9BgUa
-	 SjdaIfTcc7GsxGbFQ6h95E219ou/KJwVLCI0Duq6cfic9liq4NHCWxdKezBFKmjdKCmkm
-	 gftKYpyv1OO1NxTrRFsIaq483V6spc+hc4kxuAgiWI6TJelCmKsBtNRfBfq+uinWwofmQ
-	 BrAXBizNDVIyLz9gJCf/tEQXrDJW/CNVfBYPGr4qnJb2RyQbsHr/ZCaZXYyV2vBKysuj9
-	 nkXzBWv0VhAimjBXgUBTG3AUouMUwMcUa1B10QYg+5PvPuYVIVgdDHAjTP3Gb5HEgCQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797262417;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 Message-ID:Date:MIME-Version:User-Agent:Subject:To:Cc:References:From:
+	 Content-Language:In-Reply-To:Content-Type:Content-Transfer-Encoding;
+	bh=GL2hLhpMu8F2dWPjxVIKEI6V1XYxtUgKF82lgGZbCl0=;
+	b=LTMWdxNvX/9zHF3lrCrRddcc2RDjsT/R8GbYVEVfl7A5vsBnwS1sLS7qzlvB2glHLwxn
+	 lSL1AoZRNZEVJgIJK4E+VB8Np2SQpJP8nS51KPr3r6DkM/xYPRffZvZ+lcGzufHtqnbWQ
+	 yujTc5DSOzlTCk/85V8Mdx/jKlQ31hiQpdbqr0q0PQ7H9RaM4V5m/I6AcUvHOnyq+nLtP
+	 srTF0SVSSBCzy9OSuBSONQ7tT2d26NfqyFG/yMDUISEMWm8g+69zWlxbk4HBsf9uhqrt8
+	 1sNfn9ADojTkNTPK8jvTvb/0XBRi9aRDfKhPEp+L3tP9fwktbrE8MFQpSl28USphLOw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=infradead.org;
-	spf=pass smtp.mailfrom=infradead.org;
-	dkim=pass header.d=infradead.org header.i=@infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=dgRF6gBJ;
-	arc=none smtp.remote-ip=198.137.202.133
-Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	dmarc=pass header.from=linaro.org;
+	spf=pass smtp.mailfrom=linaro.org;
+	dkim=pass header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=aLiMofx4;
+	arc=none smtp.remote-ip=209.85.128.45
+Received: from mail-wm1-f45.google.com (mail-wm1-f45.google.com [209.85.128.45])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3FD37606A32F
-	for <linux-kernel@vger.kernel.org>; Mon, 14 Dec 2026 15:32:40 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3FD37606A32F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=infradead.org
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=infradead.org
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A2BE8606A32C
+	for <linux-kernel@vger.kernel.org>; Mon, 14 Dec 2026 15:33:36 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A2BE8606A32C
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linaro.org
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linaro.org
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=infradead.org header.i=@infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=dgRF6gBJ
-DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
-	d=infradead.org; s=bombadil.20210309; h=In-Reply-To:Content-Type:MIME-Version
-	:References:Message-ID:Subject:Cc:To:From:Date:Sender:Reply-To:
-	Content-Transfer-Encoding:Content-ID:Content-Description;
-	bh=bCZ5e4BZF84ZJjGFmGBW0QqJ7dN1PDNM7sQ0zEPtzOI=; b=dgRF6gBJJ8CXWNfGLt77QIgOK/
-	yuoWqaltV3aJJHsZcurE3mqCwGpx48H4VDpfsJlPI+F/D581gdTyMZtA3RWbjWmSytRkisdxe87qe
-	fpLC9qjvp9rYCPEDVP1Jzs1tX3yfbZtIlMZ6VX/zuTl9QbhzWDUo3anAdICoVSkv2L92oxcIZ3KcB
-	HewrDyCemIvJ5oeESWFDkmKKnU7A6dzqx7I/1NAO+eUpOliHg5uuYz3bkaKcU6qYkTUja3ULGtr4R
-	0b3YPKBHHazfpmZjVHvFgQFYywSZX6UcNXM4/TW0842COAYHBxKKQ4kMSif2C/9qkaqfdBU8vJSFu
-	KTG6HyqA==;
-Received: from [38.23.173.19] (helo=localhost)
-	by bombadil.infradead.org with esmtpsa (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xd82K-000000084E6-01y1;
-	Mon, 14 Dec 2026 15:32:24 +0000
-Date: Mon, 14 Dec 2026 10:32:18 -0500
-From: "Liam R. Howlett" <liam@infradead.org>
-To: "Lorenzo Stoakes (ARM)" <ljs@kernel.org>
-Cc: Andrew Morton <akpm@linux-foundation.org>, 
-	Miaohe Lin <linmiaohe@huawei.com>, Naoya Horiguchi <nao.horiguchi@gmail.com>, 
-	Mike Rapoport <rppt@kernel.org>, Pasha Tatashin <pasha.tatashin@soleen.com>, 
-	Pratyush Yadav <pratyush@kernel.org>, Alexander Graf <graf@amazon.com>, 
-	David Hildenbrand <david@kernel.org>, John Hubbard <jhubbard@nvidia.com>, Peter Xu <peterx@redhat.com>, 
-	Xu Xin <xu.xin@linux.dev>, Chengming Zhou <chengming.zhou@linux.dev>, 
-	Kairui Song <kasong@tencent.com>, Barry Song <baohua@kernel.org>, Qi Zheng <qi.zheng@linux.dev>, 
-	Shakeel Butt <shakeel.butt@linux.dev>, Axel Rasmussen <axelrasmussen@google.com>, 
-	Yuanchu Xie <yuanchu@google.com>, Wei Xu <weixugc@google.com>, Baoquan He <baoquan.he@linux.dev>, 
-	Baolin Wang <baolin.wang@linux.alibaba.com>, Zi Yan <ziy@nvidia.com>, Matthew Brost <matthew.brost@intel.com>, 
-	Joshua Hahn <joshua.hahnjy@gmail.com>, Byungchul Park <byungchul@sk.com>, 
-	Gregory Price <gourry@gourry.net>, Ying Huang <ying.huang@linux.alibaba.com>, 
-	Alistair Popple <apopple@nvidia.com>, Michal Hocko <mhocko@kernel.org>, 
-	David Rientjes <rientjes@google.com>, Vlastimil Babka <vbabka@kernel.org>, 
-	Harry Yoo <harry@kernel.org>, Hao Li <hao.li@linux.dev>, Christoph Lameter <cl@gentwo.org>, 
-	Roman Gushchin <roman.gushchin@linux.dev>, Chris Li <chrisl@kernel.org>, Nhat Pham <nphamcs@gmail.com>, 
-	Youngjun Park <youngjun.park@lge.com>, Nico Pache <nico.pache@linux.dev>, 
-	Ryan Roberts <ryan.roberts@arm.com>, Dev Jain <dev.jain@arm.com>, Lance Yang <lance.yang@linux.dev>, 
-	Usama Arif <usama.arif@linux.dev>, Kiryl Shutsemau <kas@kernel.org>, 
-	Dennis Zhou <dennis@kernel.org>, Tejun Heo <tj@kernel.org>, Johannes Weiner <hannes@cmpxchg.org>, 
-	Yosry Ahmed <yosry@kernel.org>, Muchun Song <muchun.song@linux.dev>, 
-	Suren Baghdasaryan <surenb@google.com>, Pedro Falcato <pfalcato@suse.de>, Jann Horn <jannh@google.com>, 
-	Rik van Riel <riel@surriel.com>, Jason Gunthorpe <jgg@ziepe.ca>, linux-mm@kvack.org, 
-	linux-kernel@vger.kernel.org
-Subject: Re: [PATCH v2 11/13] MAINTAINERS: remove inactive THP reviewers
-Message-ID: <af5uyxglt6ls3fmo5avl3apnlvjujkv3bto552x774euy27bv3@sfftc7bhglsb>
-References: <20261214-cleanup-inactive-mm-maintainers-v2-0-01225afefe67@kernel.org>
- <20261214-cleanup-inactive-mm-maintainers-v2-11-01225afefe67@kernel.org>
+	dkim=pass (2048-bit key, unprotected) header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=aLiMofx4
+Received: by mail-wm1-f45.google.com with SMTP id 5b1f17b1804b1-4bc287e4799so35764655e9.3
+        for <linux-kernel@vger.kernel.org>; Mon, 14 Dec 2026 07:33:36 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=linaro.org; s=google; t=1797262415; x=1797867215; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:in-reply-to:content-language
+         :from:references:cc:to:subject:user-agent:mime-version:date
+         :message-id:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=GL2hLhpMu8F2dWPjxVIKEI6V1XYxtUgKF82lgGZbCl0=;
+        b=aLiMofx49miJY6pbErkye4njdAQLSvMKK86uE7ReqrtzEa20/zQp74PgY40AmiggcY
+         3c2Ppj+xlfw2PAukbrWWM8dtjYfix2CMa/cBaRs7sd225TeWEVG+ExSFESzOEGl7BKEL
+         VTPnJICMA10IcoZcik0mZScH3y90Di8583ru2m0lQhN7eHhcHuLIs2UwVqplnlAuRMi6
+         +NzYeRbObuWO5jFIk4DKp1LAGShXz7kQF8NhgoSYEyIF4JkR9TMc22uGFCoOUigZaSwp
+         uik9qFiqjuCo9fHylmqrUtE6gHV55b4SI6BNUYJb4qzxpavUeuuQA9in4uqODQ2IfKEE
+         IH/A==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797262415; x=1797867215;
+        h=content-transfer-encoding:content-type:in-reply-to:content-language
+         :from:references:cc:to:subject:user-agent:mime-version:date
+         :message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=GL2hLhpMu8F2dWPjxVIKEI6V1XYxtUgKF82lgGZbCl0=;
+        b=o0kG1iWMVPswhQbQ8M74IrTXS5A1y2Tt5D32b/F4/syqRHhzCB5aSeztHjyjok40hr
+         6vmA+R22r6wXV31QNrhEUZj4kokGd99p4vi64ce+rlFLiy7WwYu9Lye0ikF9mVMnZu95
+         RxJo76BhXCTUUB7qV/i42mMGVXDWKpwfjeGgxQEHDNvrmW03rHSB3CqjyK1PInBOMMYl
+         omlvwZfdC5wLSqq+q1Kgo53WyKPkdHDI+VlEc828ZOrYT06WuAmHigwvEGTzyrdlKUyr
+         Au/JH+2y5GBwLxBAS30/PZEb/QsNrXbCXf1P51rlnq0y7HBrR9fqg5fjrndISmuvLSvj
+         nZPQ==
+X-Forwarded-Encrypted: i=1; AL+hErEa003gG5Y0bUfQlOGNPzdS1kxvLs6BQgGfzpeGrVn9DnG2k+GGOwn4iVFOKDTR9iH0EIKh4uueXMR+OWA=@vger.kernel.org
+X-Gm-Message-State: APuU4Z/TEB1BzN/EXW59LW1tDxT9/SRtaEjyNSasZLZ7MI86dHiudjPl
+	OZcx1Vz2TwGmyxmgzKQeGRWl3AbuwJnOTx8h2m6H6YNTt9oilJ1XY3ENPsQVD2fhEIU=
+X-Gm-Gg: AZFdTZfc6yC36DVvpgkQ9FFZ5MxSlJINjDOiwK/WepCn50XvQX1/Lc7Orh155f50QnB
+	HnRYqT5fFUxbDep9MeZO+pTeZQDwjyIFG+VU28BIUStyKfiKKNDoEyE2NyIiyfAVlA5WbysEhtn
+	jBz/yg+8kqmc//MnkixxmtbO6sEEc2on4KdyJYeyc2OtQ5oP2wUcZOb3HhBj9CCmWU3lxTT5iQY
+	MpXFAO2SlsInNZcMYZTYKI8CqVA1o55xuLAVcKqPgzUiUFF0yBsjISFkpix6rS/ZKxs4LuFPde8
+	jtpc6xsyvHO/S4S7mewtJlzNJqJBFqAuYHObstm/MJFXhA+0SwTCQCzyyPvC46FYVOgnP3tPdCI
+	Fe52hjjHoOiBeGG8Z2KKShAox3gSUPu4MSE62M3LbkuI1Jx1kldQtTB/beTw7QSIjTFShsF2lHm
+	ZVz5KUDsXaYSY/Ou4ckazkJC7MgHFxwIBcaw8KpUGdCTcjGGohwM0D1sdE1tdpIKXgcLFeqXxbt
+	ZlzY8ovJEhhIqhrzxrKZyiRUyVSVRa8o55wk8Ru8iFLgu821WItxBmRreuQjC6O1zdE/zfQJBwi
+	dOSkJQdhtPbe2VcaQ2ZhuV2Wi30eHeeXKzJ55JErKwzB5Mnf6A5hQ5/ul1L90lU=
+X-Received: by 2002:a05:600c:a11b:b0:4bc:549a:d4b with SMTP id 5b1f17b1804b1-4bc549a0fe6mr79871415e9.14.1797262414842;
+        Mon, 14 Dec 2026 07:33:34 -0800 (PST)
+Received: from [192.168.0.167] ([93.107.68.199])
+        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bd89709469sm6449855e9.2.2026.12.14.07.33.33
+        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+        Mon, 14 Dec 2026 07:33:34 -0800 (PST)
+Message-ID: <8d4971c2-370a-45a5-8d31-f951aaef3d1f@linaro.org>
+Date: Mon, 14 Dec 2026 15:33:31 +0000
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -87,49 +90,36 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261214-cleanup-inactive-mm-maintainers-v2-11-01225afefe67@kernel.org>
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH v2] media: qcom: camss: Revert to using sg buffers when
+ IOMMU is available
+To: Vijay Kumar Tumati <vijay.tumati@oss.qualcomm.com>, bod@kernel.org,
+ Vladimir Zapolskiy <vladimir.zapolskiy@linaro.org>,
+ Loic Poulain <loic.poulain@oss.qualcomm.com>,
+ Mauro Carvalho Chehab <mchehab@kernel.org>,
+ Allan Siriani <allan@fatecpompeia.edu.br>
+Cc: linux-media@vger.kernel.org, linux-arm-msm@vger.kernel.org,
+ linux-kernel@vger.kernel.org, David Heidelberg <david@ixit.cz>
+References: <20261213-contig-buf-fix-v2-1-cf293a717e6e@kernel.org>
+ <068091e6-1b7e-4ff7-bcb8-c032ee7a5af3@oss.qualcomm.com>
+From: Bryan O'Donoghue <bryan.odonoghue@linaro.org>
+Content-Language: en-GB
+In-Reply-To: <068091e6-1b7e-4ff7-bcb8-c032ee7a5af3@oss.qualcomm.com>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 8bit
 
-On 26/12/14 10:13AM, Lorenzo Stoakes (ARM) wrote:
-> Over the past 12 months 624 series touched the THP entry, drawing 3,696
-> replies.
-> 
-> Ryan Roberts - 7 replies.
-> Liam R. Howlett - 10 replies.
-> 
-> Remove both as reviewers.
-> 
+On 14/12/2026 15:01, Vijay Kumar Tumati wrote:
+>> +    camss->has_iommu = of_property_present(dev->of_node, "iommus");
+> Should we rely on iommu_get_domain_for_dev() -> IOMMU_DOMAIN_DMA 
+> instead, in case the system disabled IOMMU using kernel configs like 
+> iommu.passthrough=1 although the camss Device has iommus.
 
-THP has a lot going on.  I'm still following along and periodically
-attending the meetings on the (many) plans, but there are plenty of
-reviewers listed and actively working on parts of this that can provide
-insight.
+Sigh, I should have just reverted the other patch outright.
 
-For my entry:
-Acked-by: Liam R. Howlett (Google) <liam@infradead.org>
+You're right simply having the IOMMU in the DT doesn't imply its used. 
+I'll V3 this.
 
-> Acked-by: Zi Yan <ziy@nvidia.com>
-> Signed-off-by: Lorenzo Stoakes (ARM) <ljs@kernel.org>
-> ---
->  MAINTAINERS | 2 --
->  1 file changed, 2 deletions(-)
-> 
-> diff --git a/MAINTAINERS b/MAINTAINERS
-> index 2a4c25b31a9c..9a0fedd51f5f 100644
-> --- a/MAINTAINERS
-> +++ b/MAINTAINERS
-> @@ -17894,9 +17894,7 @@ MEMORY MANAGEMENT - THP (TRANSPARENT HUGE PAGE)
->  M:	David Hildenbrand <david@kernel.org>
->  M:	Zi Yan <ziy@nvidia.com>
->  R:	Baolin Wang <baolin.wang@linux.alibaba.com>
-> -R:	Liam R. Howlett <liam@infradead.org>
->  R:	Nico Pache <nico.pache@linux.dev>
-> -R:	Ryan Roberts <ryan.roberts@arm.com>
->  R:	Dev Jain <dev.jain@arm.com>
->  R:	Barry Song <baohua@kernel.org>
->  R:	Lance Yang <lance.yang@linux.dev>
-> 
-> -- 
-> 2.56.1
-> 
+I was really hoping to fix this before -rc7 but too late.
+
+---
+bod
