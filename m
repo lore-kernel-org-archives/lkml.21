@@ -1,66 +1,98 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=198.137.202.133
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.210.49
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797287730;
-	b=mrTdf/W+llUSpK7RRfDjTcwc8L0gHFrFopRYdXaafztumAGX24erAb8UAZe0hlb9fFto
-	 edoe50u2zFWPP0chhx8aM/JDvZP9hRp213RgVtALWBWiRq1y5ivRiN8w8Se1INE6u5cjI
-	 jvzMinXw6HwwXUruokWdQcEJR7SfoeCmGnfcdmZ1Rt08FKF64piJqUz0aTPKp6HoTykYg
-	 WTNcFZ2HhC4O0gNzIJQS2dOBEqjMm8EJFPJjE2TOIWROk4SqS02dWz/hwgNSnuqQ/HjxM
-	 VNKub7WyFwY/k2ZBiDUtjwpuw/hMeo4Sw1XbJCt3IGllDU4DK46w91H/BaghgMhlG7g==
+	t=1797287839;
+	b=NPcUEsuH1kj+FzvJHUotkWp3KQQTUyT0C/Vn913JMwa3s8EeXvIDYYs1vq2Ch43KSTYR
+	 5ji5hx6pQ5nzfCsbt2z2w8Yx1VVus5lYOl0/lxhbA/426ZqMxBZfBRer6ZTUlrquRigQE
+	 Uh8CW7d9N4lHF51BQNaUZUcwsIdwunedHd54E1JG4Y7VTEof1lJLBVIpI8iYZ7So5k7iW
+	 Xv//OzumuHLOFMTWA2Xif0ad0+wLCUs/9iVyfoKsBPoxVXYkqJd/5G3pAz3UoLeTW3Wx1
+	 2gAE4IEaMK41Vmoi6Ut14B7PupezLWeXQk/Xux0kr5pk7cTC7VxE1grBFNgP7RoeXRQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797287730;
-	h=DMARC-Filter:DKIM-Signature:Received:Date:From:To:Cc:Subject:
-	 Message-ID:References:MIME-Version:Content-Type:Content-Disposition:
-	 In-Reply-To;
-	bh=GKv/GuUTUHJGesynyWd13l6FZCRq80KgP/8chA+f1j0=;
-	b=4qtwtR9Lf1xbzALJ3jXesEBQSAWvUFh5U9q0vy/Ty5dEAKmPCcMkijGpeRXZAuKQYXTG
-	 avt16GNFuBd5KHNIlzHhhL7fNu2TxmbhrsqbzK3DIS4eDSct/0QWPeSRqxAJ23SOTGDkE
-	 N05cW9HP4IUwG+/r3Hj0ljMhAvkoablUwz3awRA0O4iYJsT+BiqD2ib8+vXaP8PrO98Cp
-	 2vzvgufPxtudp+3tFSOc+e4INEavIjtQvxZP0eIFsDDxnakJH4Ubb9KpczPYk2Ubi4F/c
-	 8ALG2J9efAiPIompMITV0GhI1Qpz5zc4SUiLU6GSWNHWJek6aK7cGC92+4b9mXqONrg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797287839;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
+	 MIME-Version:Content-Transfer-Encoding;
+	bh=R+I1qeArCDYk2Ubemw4zeE6XMFJ5a6LiNf4EUlMsVW4=;
+	b=v3uZscvDnRY284/sVRfBZvIJuZ5CjbfP+5r5RrHjsYs7BWuqrprHVdvmTFrFmXKzrHUn
+	 YVT+rv4Uws8Xx2wd+asLP6mSwTsYcFRtdvnyDidirjF2Atn26b6SH/W49CyzC4g3XzPpj
+	 TLvB+WMSQqZg1S+df/v9nNnqyASe7hykr57joAiAnDORnT4b36xZDPiNnVFveaeR7p1ft
+	 HE/+eATmuD+NNTURZdp8f7suKAVhOfuJKyUSoh3IJEjQdJHjd1hD0xTknah8dROrdSl6D
+	 6ZiVXoD2x/34K9LB2jluClWUuNH9iPDGUE+o2V2ROy2vNBJ0JcxBlAXkuRIH/uv342w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=infradead.org;
-	spf=pass smtp.mailfrom=infradead.org;
-	dkim=pass header.d=infradead.org header.i=@infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=iXI3o9iL;
-	arc=none smtp.remote-ip=198.137.202.133
-Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b="bFI7/Ij+";
+	arc=none smtp.remote-ip=209.85.210.49
+Received: from mail-ot1-f49.google.com (mail-ot1-f49.google.com [209.85.210.49])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2A449606A31D
-	for <linux-kernel@vger.kernel.org>; Mon, 14 Dec 2026 22:35:30 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2A449606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=infradead.org
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=infradead.org
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 93B0B606A31D
+	for <linux-kernel@vger.kernel.org>; Mon, 14 Dec 2026 22:37:18 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 93B0B606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=infradead.org header.i=@infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=iXI3o9iL
-DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
-	d=infradead.org; s=bombadil.20210309; h=In-Reply-To:Content-Type:MIME-Version
-	:References:Message-ID:Subject:Cc:To:From:Date:Sender:Reply-To:
-	Content-Transfer-Encoding:Content-ID:Content-Description;
-	bh=GKv/GuUTUHJGesynyWd13l6FZCRq80KgP/8chA+f1j0=; b=iXI3o9iLaausrSD+B0FtqlQ3Rw
-	H0yhvlm8TPkJPWGwU/0Nt5kYg47bhDMRI9kGZWlFQ0KP4My9DOhBb3PB8sfkEXgLfiz+B9+/SQWHi
-	MN0s6UrZpWKPipmwInv/L1cezzV4sfs2FXNW2N083+EaUe5ZZVi855T2VPD0uGVU2DlFMdMTVYcMn
-	TbXHN7DKDXPpOm7ZcfH4kR5ROsS6LZFZl1o9sfLeeFRpRne27Ezhvb1RcKyZBPV1Vb+os6Bb5txxf
-	pnDg8ufJljfrwJgIQjgwo8IwDLs5r0Opncmq+SuXoangYBl+jF6eiiaT1nK1UwoQeRCWYS1cBbJPw
-	9g6rS7ZQ==;
-Received: from [38.23.173.19] (helo=localhost)
-	by bombadil.infradead.org with esmtpsa (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xdEdk-000000094YS-44dv;
-	Mon, 14 Dec 2026 22:35:29 +0000
-Date: Mon, 14 Dec 2026 17:35:26 -0500
-From: "Liam R. Howlett" <liam@infradead.org>
-To: Sang-Heon Jeon <ekffu200098@gmail.com>
-Cc: Andrew Morton <akpm@linux-foundation.org>, 
-	Baoquan He <baoquan.he@linux.dev>, David Hildenbrand <david@kernel.org>, 
-	Mike Rapoport <rppt@kernel.org>, Pasha Tatashin <pasha.tatashin@soleen.com>, 
-	Pratyush Yadav <pratyush@kernel.org>, Frank van der Linden <fvdl@google.com>, 
-	Jiri Bohac <jbohac@suse.cz>, kexec@lists.infradead.org, linux-kernel@vger.kernel.org, 
-	linux-mm@kvack.org, Michal Hocko <mhocko@suse.com>, 
-	Vlastimil Babka <vbabka@kernel.org>
-Subject: Re: [PATCH 2/2] crash: fix wrong reserved CMA size in log message
-Message-ID: <s7gizxnhnemalm6oam7ymm6nmwavjmykceq6v76mjg32dvtqbx@gl4ychxpujrv>
-References: <20261214174009.95841-1-ekffu200098@gmail.com>
- <20261214174009.95841-3-ekffu200098@gmail.com>
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=bFI7/Ij+
+Received: by mail-ot1-f49.google.com with SMTP id 46e09a7af769-8643d4fae53so5357a34.2
+        for <linux-kernel@vger.kernel.org>; Mon, 14 Dec 2026 14:37:18 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1797287837; x=1797892637; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=R+I1qeArCDYk2Ubemw4zeE6XMFJ5a6LiNf4EUlMsVW4=;
+        b=bFI7/Ij+K7IkGOfBbIQ743HKJO68uFZDjT/oS+M70YVOQ4cbJhzYPOHdW2C8bXVJ7I
+         bMblwwHF74jJv6DMduz9dioqnWNsux8HEFj636QmvQiRm132TTMWWkHq7MMyN0aLcIyt
+         j6c3TJHaKs1ptMA66AaT843v7jrMAJF4LNq/R1r3twowyfbdR5oaMUlls+9M50ALnlo2
+         tG3oFvmWJjX3MJH6O1iLOCkE22GzJ+AgsCHmBamK9VDkZqGoH0gesVuPRLzi6raXVjXb
+         XcVoLOg7lSalO7JlzCuEBZk8ANV2PGo/LkLUBwbPfxmbfUzg1V677NNFhjcdbaWQh3dB
+         hUvw==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797287837; x=1797892637;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=R+I1qeArCDYk2Ubemw4zeE6XMFJ5a6LiNf4EUlMsVW4=;
+        b=pzG532628XCRoba5uCE8iKOA8236Xo9WR7NjfAU/ZAE/U3fpLJDnrDxT6RuYZPJtoV
+         whH1vG6pzQNjq8athgFUIXZexLMQF4LkJsYtFRyyFl5GzUGFv9/rYrT6QDwoWqjr2r9e
+         TG7etTjPk/KBHvjnHdasLlo1Q3m8ukzfkVk+pvBNwvLqS3TFE0oBvEludj3e446mDF/r
+         BZNIddudGomW07MZqVaCzbXlSvd8ngDnfiq9VZ8IjVbIxrfQm81ayVVRH4KYeVQJyV7q
+         EFJfY07Yfl8XeZGSJhCpgiVExCz8uv5Hs44eO5ru2x/R++RW6lco6OsFV5tK7TjyT7ac
+         HTVQ==
+X-Forwarded-Encrypted: i=1; AL+hErEU1hd0Arajqj3UbWI/6rZApF7VMmlDFXYsk4nQGBCIgnmYwfwwpK+VR8re7ngCoavESEo5zbPMYNdcc9k=@vger.kernel.org
+X-Gm-Message-State: APuU4Z8O3BlIsxvR9CmsdGXHKxG5gx9a9aPQQs6iUDAgJ1W6DXBscmY3
+	RAelkGQd7MQHzcgYEu6estWj1ypMNcH1N5RovBZMb9HhyItk5kFS6RdK
+X-Gm-Gg: AZFdTZcrlCtq1/Jd3LnOzZEJMZB2wFh6wh2pmEzifZ2eOWjVis+khrC3BF925JhN5Rx
+	Ugfk9NTF1+uV+iYki5/PyR6MSE1Yuy9kaK6ocYzW7eqVMlk574LDLMuGZ6xTIsDjAbmXriqa6H9
+	H65b2XWHxlBam79y4OCeT00c3IRlce7tvauA486N1QFDZi+GTVnLBPraucKG1OtOSEUCVdeoQcc
+	Y4w+dwzFISCorZADvFL1JaPP9E/rdFj8uTgd93c3YikZ7/4MaUQ3vej6+0JH+Ky9hrlAO/exuCt
+	TYz5LbkRpK0z0bqGsx3vZWkbcp4QBWYmVzT7g27/7W2ETwNiKK4MBtwyj9JgSkNJju/alVYQg+g
+	6rropgv0zyeHxTeVRfUhgXzdt/DN6aAfIeUY7Ga+HvxWvrwT+NaPSb5brobOY31XiFwh8KvoRI/
+	J4Kudg7aesbDliMqQRGWf0Uk5/L7Ksde9ixNNw4qPVW7TjThqfWMG74REb+5AuppzYcn1TJpJij
+	+Lr5FLIvLs2KZJ+Q9GpS4yHe+su4yh4yv73Vbpbj68Ueklz0AUJNZX2h3ctd0rBT+HaISUm9AB3
+	qM97ByIP8lrqKE4Wmlq5DrmJ2f3JvwkkPAvBEfr49/Z1Rw==
+X-Received: by 2002:a05:6830:270b:b0:816:b03e:f9dc with SMTP id 46e09a7af769-86474f93634mr7412969a34.5.1797287837441;
+        Mon, 14 Dec 2026 14:37:17 -0800 (PST)
+Received: from localhost.localdomain ([2600:1702:4ff0:baa0:5054:ff:fe3d:4ddb])
+        by smtp.gmail.com with ESMTPSA id 46e09a7af769-865961473cfsm127022a34.8.2026.12.14.14.37.16
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Mon, 14 Dec 2026 14:37:16 -0800 (PST)
+From: Will Porter <mrwillporter@gmail.com>
+To: Christian Ruppert <arc@gmx.li>
+Cc: Takashi Iwai <tiwai@suse.com>,
+	Jaroslav Kysela <perex@perex.cz>,
+	linux-sound@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	Neil Andrews <neil@androos.io>,
+	Nikita Tarasov <nik@tarasov.top>,
+	Etienne Robert <etiennerobert33@gmail.com>
+Subject: Re: [PATCH v4 22/22] ALSA: mixer_audient: Restore cached controls on resume
+Date: Mon, 14 Dec 2026 16:36:51 -0600
+Message-ID: <20261214223651.816795-1-mrwillporter@gmail.com>
+X-Mailer: git-send-email 2.47.3
+In-Reply-To: <ayBFGiyn27C7oP1V@khmer.arcnet>
+References: <ayBFGiyn27C7oP1V@khmer.arcnet>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -70,43 +102,237 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261214174009.95841-3-ekffu200098@gmail.com>
+Content-Transfer-Encoding: 8bit
 
-On 26/12/15 02:39AM, Sang-Heon Jeon wrote:
-> reserve_crashkernel_cma() prints the requested size, but the reserved
-> area is rounded up to CMA_MIN_ALIGNMENT_BYTES.
-> 
-> For example, crashkernel=128M,cma on arm64 with 64K pages prints
-> "crashkernel CMA reserved: 128 MB in 1 ranges" but reserves 512 MB.
-> 
-> So print the size of the reserved area instead of the requested size.
-> 
-> Fixes: ab475510e042 ("kdump: implement reserve_crashkernel_cma")
-> Signed-off-by: Sang-Heon Jeon <ekffu200098@gmail.com>
+Hi Christian,
 
-This just for a backport?
+> Do they rely on it being taken by the triggering function and does
+> this cover all code paths, including snd_usb_autoresume?
 
-I think this conflicts on mm-new?
+Not all of them, as far as I can see from the code:
 
-> ---
->  kernel/crash_reserve.c | 2 +-
->  1 file changed, 1 insertion(+), 1 deletion(-)
-> 
-> diff --git a/kernel/crash_reserve.c b/kernel/crash_reserve.c
-> index eee37a11380c..84b8d31cfc55 100644
-> --- a/kernel/crash_reserve.c
-> +++ b/kernel/crash_reserve.c
-> @@ -500,7 +500,7 @@ void __init reserve_crashkernel_cma(unsigned long long cma_size)
->  			crashk_cma_ranges[crashk_cma_cnt].start +
->  			cma_get_size(res) - 1;
->  		++crashk_cma_cnt;
-> -		reserved_size += request_size;
-> +		reserved_size += cma_get_size(res);
->  	}
->  
->  	if (cma_size > reserved_size)
-> -- 
-> 2.53.0
-> 
+- A generic feature unit get or put takes mixer->lock before the PM
+  reference. If that resumes the device, the restore runs in the same
+  thread, under the lock.
+- On a system resume, snd_power_ref_and_wait() holds the controls back.
+- snd_usb_pcm_open() calls snd_usb_autoresume() without the lock. A put
+  at that moment passes snd_usb_autoresume() at once, because
+  chip->active is already raised. It can then run in the middle of
+  restore_mixer_value(), and the old value can replace the new one on
+  the device and in the cache.
+
+So it seems the generic driver has the same gap, and I agree that the
+fix does not belong in this series.
+
+> Could we solve the issue by reordering CLASS(snd_usb_lock,...) and
+> guard(mutex)(...) in the audient driver instead of adding this new
+> mutex?
+
+Yes, I'll do that in v5 and drop the second mutex. mixer->lock comes
+first, so the gets and puts of the Audient controls use the same lock as
+those of the generic feature units. The resume callbacks take no lock. A
+resume triggered without mixer->lock, such as the PCM open, can still
+overwrite a put that runs at the same time, as in the generic driver. I
+would rather fix that once for all drivers.
+
+I'd also change the restore in two ways, both closer to the generic
+driver:
+
+1. v4 sends nothing more after the first failed write. That is too
+   strict: one stalled request would leave all later controls without a
+   restore. In v5 a failed write ends the restore of that control only,
+   as in restore_mixer_value(). A device that stops answering during the
+   restore could then cost one USB timeout per control, as it can with
+   the generic controls. If that ever matters, I think the stop belongs
+   in snd_usb_mixer_resume(), for all controls.
+2. A write-only channel that was not written keeps its cached value. v4
+   drops it, and without the second mutex that could drop a value that
+   was just put. A get then returns the cached value, and the next
+   resume can try it again. A readable channel still drops its cached
+   value, so that the next get reads the device.
+
+With that done, the mutex, the failure flag and the private data of v4
+are gone, and one resume callback per control is left. Patches 1 to 21
+stay as they are.
+
+The new patch 22 is below. On the iD14 it passes a system suspend, and
+runtime resumes while one process reads all controls and another writes
+one of them. It also passes both with an injected write failure. The
+race with a PCM open is not tested. Is this OK with you for v5?
+
+For the broader discussion, on your two ideas:
+
+- A guard in snd_usb_autoresume() would deadlock as the code is now,
+  because the generic get and put already hold mixer->lock when they
+  call it.
+- The PM reference before the lock everywhere would let the restore take
+  mixer->lock. The new GSX 1000 quirk uses that order, with a lock of
+  its own. But I think there is another problem to fix (see below)
+  before we could use that order everywhere.
+
+The problem I mentioned, for the future RFC:
+
+An unsent version of this patch took the PM reference first, as v4 does.
+With it, some gets on the iD14 failed with -EPROTO in 3 of 10 runtime
+resumes. I suspect that a second caller of snd_usb_autoresume() returns
+before the device is awake, and sends its request too early. With
+mixer->lock first I saw no failure in 10 resumes. That is a small
+sample, but it fits: a get that takes the lock waits while another get
+resumes the device under the same lock. A PCM open takes no lock, so a
+get at that moment could still fail. Maybe one change in
+snd_usb_autoresume() can fix both problems. Shall we put this in the
+same RFC as the cache race with the status interrupt?
+
+Thanks,
+Will
+
+-- >8 --
+Subject: [PATCH] ALSA: mixer_audient: Restore cached controls on resume
+
+The driver does not restore its controls on resume. A reset-resume
+can keep the card while the device loses its state, and the cache
+then disagrees with the device. For a cached control, a get returns the
+old value. A put of that value on a readable control sends nothing. The
+write-only controls keep their power-on values. Replacing the generic
+iD14 MkI FU 12 control also dropped the restore that the generic
+control did on resume.
+
+Add a resume callback that sends each cached value of a control again,
+as restore_mixer_value() does for the generic controls. The usual udev
+rules do not run alsactl restore when a resume keeps the card.
+
+As in the generic driver, a failed write ends the restore of that
+control only and does not fail the resume. A readable channel that was
+not written drops its cached value, and the next get reads the device.
+A write-only channel keeps its cached value: a get returns that value, a
+put is always sent, and the next resume can try the value again.
+
+The callback cannot take mixer->lock: a get or put holds that lock
+while it resumes the device, and the resume calls the callback in the
+same thread. Take mixer->lock before the PM reference in the Audient
+get and put, as the generic feature unit controls do. The lock then
+covers a resume that an Audient get or put triggers. It does not cover
+a runtime resume triggered without the lock, such as by a PCM open: a
+put can then run during the restore, and the old value can replace the
+new one on the device and in the cache. The generic controls have the
+same race, so it needs a fix for all of them.
+
+The callback sends nothing after a disconnect: another interface of the
+device can still be bound and resume.
+
+On the EVO4 only the mixer is cached. On the iD14 MkI the callbacks
+write up to 13 write-only channels and each cached mixer crosspoint,
+up to 56.
+
+Signed-off-by: Will Porter <mrwillporter@gmail.com>
+---
+ sound/usb/mixer_audient.c | 69 ++++++++++++++++++++++++++++++++++++---
+ 1 file changed, 65 insertions(+), 4 deletions(-)
+
+diff --git a/sound/usb/mixer_audient.c b/sound/usb/mixer_audient.c
+index de076f3833b17..4cfa67f10a40d 100644
+--- a/sound/usb/mixer_audient.c
++++ b/sound/usb/mixer_audient.c
+@@ -818,11 +818,15 @@ static int snd_ctl_audient_get(struct snd_kcontrol *kctl,
+ 
+ 	int i;
+ 
++	/*
++	 * Serializes the transfers and the cache between gets and puts.
++	 * Taken before the PM reference, as in the generic feature unit
++	 * controls, so that it also covers a resume that this call triggers.
++	 */
++	guard(mutex)(&mixer->lock);
+ 	CLASS(snd_usb_lock, pm)(mixer->chip);
+ 	if (pm.err < 0)
+ 		return pm.err;
+-	/* serializes the transfers and the cache, also between gets */
+-	guard(mutex)(&mixer->lock);
+ 
+ 	for (i = 0; i < nchan; i++) {
+ 		u32 buf = 0;
+@@ -914,11 +918,15 @@ static int snd_ctl_audient_set(struct snd_kcontrol *kctl,
+ 		}
+ 	}
+ 
++	/*
++	 * Serializes the transfers and the cache between gets and puts.
++	 * Taken before the PM reference, as in the generic feature unit
++	 * controls, so that it also covers a resume that this call triggers.
++	 */
++	guard(mutex)(&mixer->lock);
+ 	CLASS(snd_usb_lock, pm)(mixer->chip);
+ 	if (pm.err < 0)
+ 		return pm.err;
+-	/* serializes the transfers and the cache, also between gets */
+-	guard(mutex)(&mixer->lock);
+ 
+ 	for (i = 0; i < hwchan; i++) {
+ 		u32 val;
+@@ -994,6 +1002,58 @@ static int snd_ctl_audient_info(struct snd_kcontrol *kctl,
+ }
+ 
+ 
++/*
++ * After a reset-resume the device may have lost its state. Send each
++ * cached value of the control again, as restore_mixer_value() does for the
++ * generic controls. Runs on every resume, runtime resume included.
++ *
++ * A failed write ends the restore of this control only and does not fail
++ * the resume. Drop the cached value of each readable channel not written, so
++ * that the next get reads the device. Keep the cached value of a write-only
++ * channel: a put is always sent, and the next resume can try it again.
++ *
++ * This cannot take mixer->lock: a get or put holds it while it resumes the
++ * device. As in the generic driver, a put can therefore run at the same time
++ * if a caller without the lock, such as a PCM open, triggers the resume. The
++ * old value can then replace the new one on the device and in the cache.
++ */
++static int snd_audient_resume(struct usb_mixer_elem_list *list)
++{
++	struct usb_mixer_elem_info *const elem = mixer_elem_list_to_info(list);
++	struct snd_kcontrol *const kctl = list->kctl;
++	const struct snd_audient_ctrl_type *const ctype
++						= snd_audient_kctl_type(kctl);
++	const unsigned int hwchan = snd_audient_kctl_hwchannels(kctl);
++	const u8 base = snd_audient_kctl_cidxoffs(kctl);
++	bool failed = false;
++	unsigned int i;
++
++	if (!(ctype->flags & SND_AUDIENT_CTYPE_FLAGS_CACHE))
++		return 0;
++
++	/* no transfers after a partial disconnect */
++	if (list->mixer->disconnected)
++		return 0;
++
++	for (i = 0; i < hwchan; i++) {
++		const unsigned int cidx = base + i;
++
++		if (cidx >= MAX_CHANNELS || !test_bit(cidx, elem->cached))
++			continue;
++
++		if (!failed &&
++		    snd_audient_raw_set_one(elem, ctype, cidx,
++					    elem->cache_val[cidx], true) < 0)
++			failed = true;
++
++		if (failed &&
++		    !(ctype->flags & SND_AUDIENT_CTYPE_FLAGS_GET_BROKEN))
++			clear_bit(cidx, elem->cached);
++	}
++
++	return 0;
++}
++
+ static int snd_audient_add_ctrl(struct usb_mixer_interface *mixer,
+ 			    const struct snd_audient_ctrl *ctrl)
+ {
+@@ -1027,6 +1087,7 @@ static int snd_audient_add_ctrl(struct usb_mixer_interface *mixer,
+ 	elem->head.mixer = mixer;
+ 	elem->channels = ctrl->channels;
+ 	elem->head.id = ctype->unit;
++	elem->head.resume = snd_audient_resume;
+ 	elem->control = ctype->sel;
+ 	elem->get_cur_broken = (ctype->flags & SND_AUDIENT_CTYPE_FLAGS_CACHE)
+ 			&& (ctype->flags & SND_AUDIENT_CTYPE_FLAGS_GET_BROKEN);
