@@ -1,97 +1,93 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.179
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=68.232.139.117
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797212362;
-	b=BEydaB+2A6TpDGFjBXiGe/lETr0gfBrRRZ6brhurPqWeRb9pMsP7tnQcahR2Iyc9wBTB
-	 aXx55JsiGEQwjcmXH9Otn4PGU1U5L2U5IvtYfQ7QFPKYYwohry/4OWvutZn8RVcQ931i+
-	 IZ8KNnBiV15zULVILSQkqMB9H5++qGhXVsZkRDhZXR6FdPjPqMwmP+pGrjbw62PE6y0TU
-	 h5zJLIqzyTgxtWRoqrZPtnDDKYLMuQfPILlIQn6ioHkYGx+QtH8o/s33yFsRrrYKiORnz
-	 NYapPYWNztxM2+ANKczdCNkDBq+2vlpiwkkYofohWdXRiJXeyPi37BhcY20e3QbbH4w==
+	t=1797212386;
+	b=Cmk8L8DMjc7p33Awxc7EZ0H12znYfmo+aR29q5tmAFzIkcjytpiKfEFZ0pjQ9ayUqrLk
+	 S4DRegsLOYhonFQueZHUAUjWdgZheLEFC8cTXelUbWh1iETZ+J1WJG9B+WTqUPi11s3Zp
+	 kZKtRLal5m2dC0eOdx+pzbfPLPEG7ZjTbw89DMZqlDg5PhW/DKXaOLBmLpWU4JoWT/2Pf
+	 YPSzBwJrRpDJ7mfzO0MhzWpGbYxRsrrWzEBgpVrT0ceip9hdvegLKh7LCN0IMOn0VXvk5
+	 x1KKwHAY5DGN/S+ZNTtMp4qn007R6Em+cngXLSV7mVw9fVOQzRhTssP1GpkRbEZsP5A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797212362;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Date:Message-ID:From:To:Cc:Subject:In-Reply-To:References:
-	 MIME-Version:Content-Type:Content-Transfer-Encoding:
-	 Content-Disposition;
-	bh=WZWK3JQD+cpgorlXEPDxgG7uNjRV4hpXDPG2pKAKgkg=;
-	b=nv91knwLvKPrGAwyKzJzZv3Uk8fObL5Fs0JsQrKSSjBuovwSG4qm1wM1ZeYvhJcjcN+X
-	 NBsgnQsPOK8ARgiiMKvwk1lwG583TW/LMFESpoYECdsxjgDZERhsXuWUdGOT1zqGCXSqG
-	 VtmOuGuZfWp2YaeXBVIYufokPYLe5wM+JAqx5m86xHR21GSSlFqsSuotQ6mu1jt29M3gT
-	 LUIGqTPZ+DCS8ZWi4VOMdNXcGyXSmXIYy6Yk5PlN2jilT2Q5LLNbz1A3ZGBObG0KTWmyT
-	 66MA1ehEAMi3QN30WZBmAe5v4Y3pgny/+n4vnyLMz/KtFv/H+hPNXzI4722rE+az4eA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797212386;
+	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
+	 X-IronPort-AV:X-IronPort-AV:Received:Received:Received:Received:Date:
+	 From:To:Cc:Subject:Message-ID:References:MIME-Version:Content-Type:
+	 Content-Disposition:In-Reply-To;
+	bh=W49o+96P19EiYet+f2PwtfIz9e/qLPXcNQUSZk49qxg=;
+	b=tDf+sFYxnyWKTUrqwdbtDADXW+xUqR8MzdoEUM2yEVXgDJLCV71cXExcngaV8y7i69YJ
+	 S5O9xQjkbKR3Pgqzjr+DkOJBgPX5pPFoHgI3z6vl6uBSVUxFyVvNS0748KsYJQ/Kdyg4K
+	 +y9721JmusRQnzCRItuvHqNk2E0rKGR7h06NbBo2MwFAlz8uFOBGd0aeOACcIDtDCUlGW
+	 yDQIrmWWMDgBkWmwQyLng1zhia3iLSFsctxC1QvXSGKTplN00RwjSFVJnjnFC8siARPBe
+	 Cf3Vm2033EKgbvBV6NTI+doLVIzEZEvs04crDMXfor1MgiAxxv6JH7wusAVTRqU0c2A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=QJKGyIQ7;
-	arc=none smtp.remote-ip=74.125.82.179
-Received: from mail-dy1-f179.google.com (mail-dy1-f179.google.com [74.125.82.179])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dmarc=pass header.from=fujitsu.com;
+	spf=pass smtp.mailfrom=fujitsu.com;
+	dkim=pass header.d=fujitsu.com header.i=@fujitsu.com header.a=rsa-sha256 header.s=fj2 header.b=CZdZdxG+;
+	arc=none smtp.remote-ip=68.232.139.117
+Received: from esa4.hc1455-7.c3s2.iphmx.com (esa4.hc1455-7.c3s2.iphmx.com [68.232.139.117])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 645FD606A327
-	for <linux-kernel@vger.kernel.org>; Mon, 14 Dec 2026 01:39:22 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 645FD606A327
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2D4F3606A31D;
+	Mon, 14 Dec 2026 01:39:44 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2D4F3606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=fujitsu.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=fujitsu.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=QJKGyIQ7
-Received: by mail-dy1-f179.google.com with SMTP id 5a478bee46e88-387486ad5abso5174752eec.0
-        for <linux-kernel@vger.kernel.org>; Sun, 13 Dec 2026 17:39:22 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797212361; x=1797817161; darn=vger.kernel.org;
-        h=content-disposition:content-transfer-encoding:content-type
-         :mime-version:references:in-reply-to:subject:cc:to:from:message-id
-         :date:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=WZWK3JQD+cpgorlXEPDxgG7uNjRV4hpXDPG2pKAKgkg=;
-        b=QJKGyIQ7wYgqKU56y6YUV+VWu1c5M+eFxO6I02Kw+D1fG5Xd8ZvxgSh4E3voMZFyvX
-         z6mz6Wwvl6BG0WzmL/gtNWHJYEL9o2v+N3sTq2AFdudIcx15+C02RyBRmhUCBCahGmBY
-         MWRy9TUoTJWCSi30OTQVP9d4WpMCk+XK+czRX/v6u2AXzjtTSyyng9YDdjzh8GKC34uM
-         JBHq+3jXXoIF9sOz9MoPNMqV8ke7qRQ9rdPET8nVFoxULIjOGB2+EHm76ZvdH0xXCWGr
-         /Fd3H+URZCvCPTY81nRaRu3ZySWJEf/gdPkbgf01wVjd2bkWH1Aj9FiyGaUr91zTh7RV
-         64eg==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797212361; x=1797817161;
-        h=content-disposition:content-transfer-encoding:content-type
-         :mime-version:references:in-reply-to:subject:cc:to:from:message-id
-         :date:x-gm-gg:x-gm-message-state:from:to:cc:subject:date:message-id
-         :reply-to:content-type;
-        bh=WZWK3JQD+cpgorlXEPDxgG7uNjRV4hpXDPG2pKAKgkg=;
-        b=PPsZh/+0VdKwpN6fqITMFTjn6WFgE9bZ2pyXfKO1LY6NLKJM7o0LQ6fJhiFbpgx7iZ
-         sp6Njhfr+6Cn5Er3krR4+0gV7KFKGKK4UnluMEkJQhDKUApnftlhl23SvFIEcQOt0ghk
-         XQLDcQKhSFmC9IrBkw9Sfrowk2NZANqpp03h09719xYTCuIAJ28EZDpaKLRTWpqNtu1T
-         QG88JxGIAi8Pop1RwZszPR7wHsoLE/kU6VOZ8fS9GEYwUJbOKj5l9KAS0kAOFA59loW1
-         wa0XEaxBPmTE8/cZj2+hAChGFstMNIUUHqCftmrPAPc75uRT1DlBP6515cmF65fwNsmf
-         u7Ew==
-X-Forwarded-Encrypted: i=1; AL+hErEjaiG8x8p4sO5cTWstph021vYug14ff9xp+peqNQGbiVvlullr3C0VyAI8hEG+GnLjQXfR6n2TG3HMCs0=@vger.kernel.org
-X-Gm-Message-State: AB4q+uGZ3ig//q1dRhJwcp9m3/uwfcp4r/3K9O14dKQ1NzXCKUZHI/6Q
-	PjpMf8rDEQ87lAUjDQs2YctAlrh8X+lz41VTjnjSJM1TxZnV54YQuWgh
-X-Gm-Gg: AZFdTZelIlWZH/2IJuELpNsexNZuXZc7JZ92+j+Upn23aLEvNbWMJ7u6pGWRIYd7Nee
-	hnzGQGNb3C6Mqx1+JmPNRD4FtBXQ/P98/qhP2tBcTrgUP+A+hr5vQR45dGKqdTh3Qrrffeqqd90
-	ynxIwNBTN4xKjzEd45oWQZHgOYGDt9LdUwmg8vhc8KZRbKu5KV7DDKZNwhp8TYl8gpOi20wdtLx
-	7eEII+0aS+lSxLRZ6vBcLft7MdlzisGJ3Z613XaLxxOL7MyCCuuNnJ8Hj6E+D0CjhCUSqiimymg
-	OtPc/MVp6bgqq0+C0nDt03MBvqJsBTzWbxkMmxgBiQKH8ymVVTn1RLfbEtBpQ306GjqJJIwb+Qa
-	qlBf0/AyfhHAufMYaJKBl4e0zzRFQda/6eVuo9yT4vj8t6vE0v5cNaYakDqTOxry3ERDXf3Tg/G
-	uSA6F/gQAbgVLgCmyIRR5peyQo8qEMuNuox7Ee3kQ8WpyQ89UnKDZcUazM/wzelTWOsAOYu/M8p
-	GJnvQY4oE1tAg2VudC3luLYdLTQdUOjuYwBEuiEZrZezLlQngM3otG3yit7MzHB01zUMSFiVjPn
-	yRGr7o6Jscw7RNvTDpHDsVe/lAnevSrN+/N4qvhKVsOLBbeWcLktntsuRAtnT1tQF9S+4w==
-X-Received: by 2002:a05:7300:1486:b0:376:b957:bfb with SMTP id 5a478bee46e88-389f63ca450mr6765146eec.17.1797212361285;
-        Sun, 13 Dec 2026 17:39:21 -0800 (PST)
-Received: from localhost ([2a00:79e0:2ebe:8:e33:288b:2849:11bf])
-        by smtp.gmail.com with ESMTPSA id a92af1059eb24-1b622170382sm18336308c88.15.2026.12.13.17.39.20
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sun, 13 Dec 2026 17:39:20 -0800 (PST)
-Date: Sun, 13 Dec 2026 17:39:19 -0800
-Message-ID: <1f216dd5f65171e22d76c3659a548885@gmail.com>
-From: Dmitry Torokhov <dmitry.torokhov@gmail.com>
-To: liruijian <li.richking@gmail.com>
-Cc: akpm@linux-foundation.org,
-	Mauro Carvalho Chehab <mchehab@kernel.org>,
-	Ian Rogers <irogers@google.com>,
-	linux-input@vger.kernel.org,
-	linux-kernel@vger.kernel.org
-Subject: Re: [PATCH] fixp-arith: Keep the 16-bit negative peak in range
-In-Reply-To: <20261210144727.1265192-1-li.richking@gmail.com>
-References: <20261210144727.1265192-1-li.richking@gmail.com>
+	dkim=pass (2048-bit key) header.d=fujitsu.com header.i=@fujitsu.com header.a=rsa-sha256 header.s=fj2 header.b=CZdZdxG+
+DKIM-Signature: v=1; a=rsa-sha256; c=simple/simple;
+  d=fujitsu.com; i=@fujitsu.com; q=dns/txt; s=fj2;
+  t=1797212394; x=1828748394;
+  h=date:from:to:cc:subject:message-id:references:
+   mime-version:in-reply-to;
+  bh=mE7xz5cqYltyIo2cCsD3jsXakRsSopNBkP/Di3sDGIU=;
+  b=CZdZdxG+AcMtVPEIiUw5E+fA0xiBii8SAFHpDagLByzqwtQkCK03A4M5
+   mX3K2p1Nh7Jz/kbinbP36zrpu4p0a0J4CbDIs7qtHiwzO4+VooUnKQ6nN
+   QkU84Jn9mur3pmxhfejDjbwTnQiUZ9mXNzsdDbg0xcQJ3F/9CFsyQOUKR
+   eqRxzwwyQaDLQHfFQgW6fTWCk+xeJDrukrMcOS4S1oEy3PK75GQUWV5Gs
+   Co8v+r2LpJKrGLD4/wBtIgs0m7VOMoaPqo8MGCUnh4f7UpVSS15u+T4uV
+   p15QZxX7cBdyeRCY783zoP7kDQEGQ+WxDqDbmdITcJUngce+dE2SMqbPb
+   w==;
+X-CSE-ConnectionGUID: popeXjZ1S92L0JgZdn4ddg==
+X-CSE-MsgGUID: QhrWmEvWToqs478Ij7eA7g==
+X-IronPort-AV: E=McAfee;i="6800,10657,11995"; a="264832453"
+X-IronPort-AV: E=Sophos;i="6.29,98,1794841200"; 
+   d="scan'208";a="264832453"
+Received: from gmgwnl01.global.fujitsu.com (HELO mgmgwnl01.global.fujitsu.com) ([52.143.17.124])
+  by esa4.hc1455-7.c3s2.iphmx.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 14 Dec 2026 10:39:52 +0900
+Received: from az2nlsmgm4.fujitsu.com (unknown [10.150.26.204])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
+	(No client certificate requested)
+	by mgmgwnl01.global.fujitsu.com (Postfix) with ESMTPS id 9D1ED8385;
+	Mon, 14 Dec 2026 01:39:43 +0000 (UTC)
+Received: from az2uksmom4.o.css.fujitsu.com (unknown [10.151.22.204])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
+	(No client certificate requested)
+	by az2nlsmgm4.fujitsu.com (Postfix) with ESMTPS id 5824B10000D5;
+	Mon, 14 Dec 2026 01:39:43 +0000 (UTC)
+Received: from FCCLS0092175.localdomain (unknown [10.8.5.68])
+	by az2uksmom4.o.css.fujitsu.com (Postfix) with SMTP id A8A174041F3;
+	Mon, 14 Dec 2026 01:39:35 +0000 (UTC)
+Date: Mon, 14 Dec 2026 10:39:36 +0900
+From: Kohei Enju <enju.kohei@fujitsu.com>
+To: Steven Price <steven.price@arm.com>
+Cc: kvm@vger.kernel.org, kvmarm@lists.linux.dev, 
+	Suzuki K Poulose <suzuki.poulose@arm.com>, Catalin Marinas <catalin.marinas@arm.com>, 
+	Marc Zyngier <maz@kernel.org>, Will Deacon <will@kernel.org>, James Morse <james.morse@arm.com>, 
+	Oliver Upton <oliver.upton@linux.dev>, Zenghui Yu <yuzenghui@huawei.com>, 
+	linux-arm-kernel@lists.infradead.org, linux-kernel@vger.kernel.org, Joey Gouly <joey.gouly@arm.com>, 
+	Alexandru Elisei <alexandru.elisei@arm.com>, Christoffer Dall <christoffer.dall@arm.com>, 
+	Fuad Tabba <tabba@google.com>, linux-coco@lists.linux.dev, 
+	Ganapatrao Kulkarni <gankulkarni@os.amperecomputing.com>, Gavin Shan <gshan@redhat.com>, 
+	Shanker Donthineni <sdonthineni@nvidia.com>, Alper Gun <alpergun@google.com>, 
+	"Aneesh Kumar K . V" <aneesh.kumar@kernel.org>, Emi Kisanuki <fj0570is@fujitsu.com>, 
+	Vishal Annapurve <vannapurve@google.com>, WeiLin.Chang@arm.com, Lorenzo Pieralisi <lpieralisi@kernel.org>, 
+	Jonathan Cameron <jonathan.cameron@oss.qualcomm.com>
+Subject: Re: [PATCH v7 11/11] KVM: arm64: CCA: Add Realm stage-2 MMU
+ operations
+Message-ID: <ax9GfB2FzFtkRe9h@FCCLS0092175.localdomain>
+References: <20261210110722.31693-1-steven.price@arm.com>
+ <20261210110722.31693-12-steven.price@arm.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -101,53 +97,51 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Transfer-Encoding: 7bit
+Content-Type: text/plain; charset=utf-8
 Content-Disposition: inline
+In-Reply-To: <20261210110722.31693-12-steven.price@arm.com>
 
-Hi,
+On 12/10 11:07, Steven Price wrote:
+> From: Suzuki K Poulose <suzuki.poulose@arm.com>
+> 
+> Register the Realm stage-2 MMU operations now that the RMM mapping
+> and unmapping helpers are available. Route unmapping through the
+> RMM, and use the Realm-specific fault handler for Realm memory faults.
+> 
+> The RMM handles TLB invalidation when stage-2 mappings change, so
+> the host has no separate TLB flush to perform. Realm stage-2 does
+> not support access flags, including for shared IPAs.
+> 
+> Realm teardown destroys non-root RTTs through RMI, so the Realm
+> stage-2 destruction callback frees only the root RTT pages.
+> 
+> Signed-off-by: Suzuki K Poulose <suzuki.poulose@arm.com>
+> Signed-off-by: Steven Price <steven.price@arm.com>
+> Reviewed-by: Jonathan Cameron <jonathan.cameron@oss.qualcomm.com>
 
-On Thu, Dec 10, 2026 at 10:47:27PM +0800, liruijian wrote:
-> Limit the shifted sine to -32767 and use the same conversion for
-> cosine. This preserves the existing rounding at all other integer
-> angles. Cover both negative peaks, positive peaks, zeros and angles
-> beside the negative sine peak with KUnit.
+I have a few questions and comments below, but this looks good to me either way.
+Reviewed-by: Kohei Enju <enju.kohei@fujitsu.com>
 
-Please drop the KUnit test; adding a new Kconfig option and test module
-for a one-line inline helper is overkill.
-
-> Signed-off-by: liruijian <li.richking@gmail.com>
-
-Could you please update your git config user.name to use standard
-spacing and capitalization (such as "Li Ruijian") for From and
-Signed-off-by? A single lowercase word is easy to mistake for a handle.
-
-> diff --git a/include/linux/fixp-arith.h b/include/linux/fixp-arith.h
-> index 4d4f4a7d4749..c42087698192 100644
-> --- a/include/linux/fixp-arith.h
-> +++ b/include/linux/fixp-arith.h
-> @@ -86,8 +87,12 @@ static inline s32 fixp_sin32(int degrees)
->   * The returned value ranges from -0x7fff to 0x7fff
->   */
+> [...]
+> @@ -2753,6 +2786,10 @@ int kvm_handle_guest_abort(struct kvm_vcpu *vcpu)
+>  	VM_BUG_ON(ipa >= kvm_phys_size(mmu));
 >  
-> -#define fixp_sin16(v) (fixp_sin32(v) >> 16)
-> -#define fixp_cos16(v) (fixp_cos32(v) >> 16)
-> +static inline s32 fixp_sin16(int degrees)
-> +{
-> +	return max(fixp_sin32(degrees) >> 16, -0x7fff);
-> +}
-> +
-> +#define fixp_cos16(v) fixp_sin16((v) + 90)
+>  	if (esr_fsc_is_access_flag_fault(esr)) {
+> +		if (WARN_ON_ONCE(kvm_vm_is_realm(kvm))) {
 
-Arithmetic right shift rounds negative numbers toward negative infinity,
-so it biases every negative angle by -1, not just the -90 degree peak.
-Using signed division fixp_sin32(degrees) / 0x10000 instead keeps
-fixp_sin16() symmetric within [-0x7fff, 0x7fff] and avoids pulling
-<linux/minmax.h> into fixp-arith.h. Since the divisor is a constant
-power of two, the compiler turns it into a shift-with-bias, so it is
-just as cheap as clamping with max().
+How about adding a short comment above the WARN_ON_ONCE() explaining why
+a stage-2 access flag fault is unexpected for Realms? That detail is
+already in the commit message, so this might be considered redundant, but
+it would be helpful for readers.
 
-Thanks.
+> +			ret = -EINVAL;
 
--- 
-Dmitry
+This is very minor, but is there any particular reason to return -EINVAL
+here? If not, I think -EFAULT would be more consistent with the earlier
+unsupported FSC handling.
+
+> +			goto out_unlock;
+> +		}
+>  		handle_access_fault(vcpu, fault_ipa);
+>  		ret = 1;
+>  		goto out_unlock;
