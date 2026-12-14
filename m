@@ -1,56 +1,62 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797279121;
-	b=xQHY9DLnWoC+cOGUVn5bFP4y3DCOc4aN1FWC0NkjleFltCAK5EslIoAm0PumBh2OvDEc
-	 CZG6AZQz8HwFlMrKxzODjzIZ1UNB3lTNgxq4o5xpyaXSenvSOC1HkVOCm4dkOmUY3HwoV
-	 YzTYbwgsFtWKwkPI5v8s+GjYxI8tOwo6KNxENl/nPBpei6HbmKOB+alwhquq+YgndfShE
-	 JP7zQ5vF1Dbaz6aGENyG7toX67toKhA5hoX6HFr7EXkhSF+gHyrwCsPe03IcVYpSoRecr
-	 maMSIT/3xdMsJEwvKD7BETdk9V8jGhPlTscdZJ/SXOA3IJRl0P1bq95W2l7+FATmOaQ==
+	t=1797279142;
+	b=Esg/WJGUzCCmPsrkqL28RxSZjRBaRQEjp/Slpxrf+HkDElzCAsVsYxtZIG3Ovngr7cm/
+	 py6Eyz2/yieYhHolIOPKdC8TBm9gYsBOsvhSdiPPXWgo1qDwQCbZQPdcEzx1+iCbDMtL1
+	 KanUZso7ULZRkdv1/eg553XrPwW8BVkfq7yROvqeKUZTWYMoSU0hoMmiW6Pqn1vIRodyI
+	 dwqG5/vKsIwwrdL/4yTXzeBxo7jtEN7y7WYA6fKgQNSRiQdpFid+smtzlQVOw7x1tPNrN
+	 4U25LpXDcE/bK8tHhkWZOWAwINJQwDmrCu+Omh5r6dUl20cikRRgraeh0nO8SNYwjBA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797279121;
-	h=Received:DKIM-Signature:Date:From:To:cc:Subject:In-Reply-To:
-	 Message-ID:References:MIME-Version:Content-Type;
-	bh=p8jEbRbDqMSRWe8pZCteqSxssfqTbdLur076Ah9xpHw=;
-	b=xLZDLKDIzz43MmzW0dWpUxJp0Vxm/5HDpuExk8QhksMo9S5TB7vaaB42ncqFvYeR3zwk
-	 duR4RRQl/KijCxoY5KzdwcXLplO5PbAfYyzHJqq/UN1itapGlqWKVwVe8GwnASakgvatx
-	 vnqhhxshZ716nwoC69QdoQ5Zssh6hNOhgSPbGcbA7wZpCRj+xuRyQyJWjCc4ccoP99anF
-	 EB2AcWlLNvk3HeSdhxoPs6PZ5HdRdJoAEplNXuVN43/pk+FWfNAiAGvHhrpwXuWfVEP+z
-	 rDgRnJeqqoAIu8MOy5DY3vepYdJ5zTPWP/Ryo1NdbOdW+TZaqzOwYLON/M2YFD76BJA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797279142;
+	h=Received:DKIM-Signature:From:To:Cc:Subject:In-Reply-To:References:
+	 User-Agent:Date:Message-ID:MIME-Version:Content-Type;
+	bh=6JStc3U9ngoXe/eQqeMdy6m3TisDZotmdvYldk8I3Vc=;
+	b=VOI51v6BGIDYmMpyZoGRvuCFZ5mHoXGR/EYTYDFDkaeu6lvYvnwJckBquCP2wciaDy/d
+	 sTR1e6hvldR/5EpGFBk+di3WK4E9eXCovcyxBCkcTLw3NeHL23z+J2Ksf9nj71deFpfdz
+	 JC1+1sG3Ipt/GsS7b1WRZZhUorl+gYeGT3OCwptbR7WaP+RgNwpVQmcdxrAAbTjmt8//H
+	 yGewfTxkpwtzyK7KRajVClB94xvidla/tYB9x4koIlTQ2vziuYcmjInY6xYrYPaC+98Jw
+	 t5vRSH6/TuP44MYZFtjLJrWOv8HT2EeTdnuZ7/Hxr4q/ewuAGWF3vmP1q7fm+WCp/Zw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=X363WKsb;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=RitQ8xca;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CF5F7606A324;
-	Mon, 14 Dec 2026 20:12:01 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 14D2F606A31D;
+	Mon, 14 Dec 2026 20:12:22 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=X363WKsb
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 218961F00936;
-	Mon, 14 Dec 2026 20:12:00 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=RitQ8xca
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 7FF661F00936;
+	Mon, 14 Dec 2026 20:12:21 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797279121;
-	bh=p8jEbRbDqMSRWe8pZCteqSxssfqTbdLur076Ah9xpHw=;
-	h=Date:From:To:cc:Subject:In-Reply-To:References;
-	b=X363WKsbiC9+FkrdsEvUeMZ4a1sE0E7Jhni8oS3YUHCz3xaaQkkzscAPC9ycPG6bP
-	 NoztL5DzO9nkYJcAmz8Sd8McC2jvAZxijwukKp9LoCqH4drmgp1KxsCCphSdpxK1ID
-	 si6XH+jHuPkxQV55yDL2FfCwST8P9rxdIdJPszMSHzNXfzf52y//8oQ2/NpKci7eeF
-	 ymyMXA1bkavCVOW3aHAkvgFqVrCymqBnsVYTT4xVRsL6vyyov940FkncSE6J/eJ0oY
-	 XQlKNZ8HdHjggH9i3F/jSa7bFWvT2WIayZ1XkO5utLz9mG3WVQPZDBMvRdPUVqEyJU
-	 7WFkhZCIBKyUw==
-Date: Mon, 14 Dec 2026 21:11:59 +0100 (CET)
-From: Jiri Kosina <jikos@kernel.org>
-To: "Derek J. Clark" <derekjohn.clark@gmail.com>
-cc: Benjamin Tissoires <bentiss@kernel.org>, 
-    "Pierre-Loup A . Griffais" <pgriffais@valvesoftware.com>, 
-    linux-input@vger.kernel.org, linux-kernel@vger.kernel.org, 
-    kernel@lists.opengamingcollective.org
-Subject: Re: [PATCH 0/6] HID: hid-lenovo-go-s: suspend, resume and RGB LED
- fixes
-In-Reply-To: <20261211005908.1162868-1-derekjohn.clark@gmail.com>
-Message-ID: <5n4qs7rr-9374-927p-7p54-p11nqs378r09@xreary.bet>
-References: <20261211005908.1162868-1-derekjohn.clark@gmail.com>
+	s=k20260515; t=1797279141;
+	bh=6JStc3U9ngoXe/eQqeMdy6m3TisDZotmdvYldk8I3Vc=;
+	h=From:To:Cc:Subject:In-Reply-To:References:Date;
+	b=RitQ8xcaZOborjopAOiaYN++ppqM+8oBwBJLgNHr67zMQKbHtFcN6rRxVJhWo6yYC
+	 utX5fYocdf/081ICH3dfhhFruRjD0Kd0UJYZghdO++1TG7dBIowVjjsDL6fv8HwmAT
+	 4fsNHQZxUTYuz6cYQNuSTMyMXtECkyN4u1appuTEt/4NZdxlLC4fjfbty7wz5kfUX8
+	 yBhD8TTJJ+uH2aFJXB2cDrejvr1FH0KG5o4iWMJ4bsEcV4izstdR+R4kRwttZF3sN/
+	 RkquhF0M+C8w3fdaQeT6ubp5D4XsSpy2xiKyhnIm8oGcg44lort7lyZku5HrxlNLmF
+	 JPsysfLuVYF4g==
+From: Roman Gushchin <roman@kernel.org>
+To: Chris Down <chris@chrisdown.name>
+Cc: Andrew Morton <akpm@linux-foundation.org>,  Johannes Weiner
+ <hannes@cmpxchg.org>,  Michal Hocko <mhocko@kernel.org>,  Roman Gushchin
+ <roman.gushchin@linux.dev>,  Shakeel Butt <shakeel.butt@linux.dev>,
+  Muchun Song <muchun.song@linux.dev>,  "Harry Yoo (Meta)"
+ <harry@kernel.org>,  cgroups@vger.kernel.org,  linux-mm@kvack.org,
+  linux-kernel@vger.kernel.org,  Tejun Heo <tj@kernel.org>,
+  mkoutny@suse.com,  Hui Zhu <hui.zhu@linux.dev>,
+  kernel-team@meta.com
+Subject: Re: [PATCH] memcg: mark the CSS_DYING read in memcg_is_dying() as a
+ data race
+In-Reply-To: <801e4a5faf956d31f851f91f11804f0f85534c93.1797189982.git.chris@chrisdown.name>
+	(Chris Down's message of "Sun, 13 Dec 2026 20:26:52 +0100")
+References: <801e4a5faf956d31f851f91f11804f0f85534c93.1797189982.git.chris@chrisdown.name>
+User-Agent: mu4e 1.12.15; emacs 30.2
+Date: Mon, 14 Dec 2026 20:12:21 +0000
+Message-ID: <7ia4h5gf7hay.fsf@castle.c.googlers.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -60,43 +66,58 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=US-ASCII
+Content-Type: text/plain
 
-On Thu, 10 Dec 2026, Derek J. Clark wrote:
+Chris Down <chris@chrisdown.name> writes:
 
-> The driver configures the gamepad by querying the MCU after probe and then
-> registers the configuration attributes and the multicolor LED. Several paths
-> around that setup and around power management leave the device half configured
-> or still reachable after teardown, and the brightness callback can be reached
-> from a context that must not sleep. This series closes those gaps and corrects
-> the reply handling that costs a needless timeout. All six patches are fixes,
-> each with a Fixes tag and a Cc stable line.
-> 
->   - Patch 1: Stop and close the device when the configuration probe fails.
->   - Patch 2: Mark a reply as stray only when the wait expired or was interrupted.
->   - Patch 3: Cancel the setup work on suspend rather than disable it, so it can
->     be queued again.
->   - Patch 4: Queue the setup work again on a resume that leaves the interface
->     unreset.
->   - Patch 5: Register the RGB LED callback as a blocking brightness op and close
->     its gate before the transport is stopped.
->   - Patch 6: Retry the MCU queries when setup fails, with a delay that grows on
->     each attempt.
-> 
-> Derek J. Clark (6):
->   HID: hid-lenovo-go-s: Stop and close device on probe failure
->   HID: hid-lenovo-go-s: Mark an orphan reply only when the wait expired
->   HID: hid-lenovo-go-s: Keep cfg_setup re-queueable across suspend
->   HID: hid-lenovo-go-s: Re-queue setup on a resume without a reset
->   HID: hid-lenovo-go-s: Use brightness_set_blocking for the RGB LED
->   HID: hid-lenovo-go-s: Retry the device query when setup fails
+> While working on another patch series I found that freeing memory
+> charged to a memcg while it goes offline can
+>
+>     BUG: KCSAN: data-race in css_killed_work_fn / mod_memcg_state.part.0
+>
+>     write to 0xffff8ab1c029df4c of 4 bytes by task 87 on cpu 0:
+>      css_killed_work_fn+0x76/0x320
+>      process_one_work+0x59c/0xc50
+>
+>     read to 0xffff8ab1c029df4c of 4 bytes by task 161 on cpu 1:
+>      mod_memcg_state.part.0+0x66/0x460
+>      uncharge_batch+0x17d/0x2d0
+>      __mem_cgroup_uncharge+0x64/0x90
+>      __folio_put+0x12f/0x220
+>      anon_pipe_put_page+0x15e/0x170
+>      anon_pipe_read+0x2b6/0x6c0
+>
+>     value changed: 0x00000012 -> 0x00000014
+>
+> get_non_dying_memcg_start() and __lruvec_get_live() check it under
+> rcu_read_lock(), and CSS_DYING is set at least a grace period before the
+> memcg is reparented, so that doesn't matter.
+>
+> Other callers only use it to stop retrying a limit write, reclaim, etc
+> once the cgroup is being removed so it doesn't matter.
+>
+> Signed-off-by: Chris Down <chris@chrisdown.name>
+> ---
+>  include/linux/memcontrol.h | 3 ++-
+>  1 file changed, 2 insertions(+), 1 deletion(-)
+>
+> diff --git a/include/linux/memcontrol.h b/include/linux/memcontrol.h
+> index 968789451035..e58506977552 100644
+> --- a/include/linux/memcontrol.h
+> +++ b/include/linux/memcontrol.h
+> @@ -571,7 +571,8 @@ static inline bool mem_cgroup_disabled(void)
+>  
+>  static inline bool memcg_is_dying(struct mem_cgroup *memcg)
+>  {
+> -	return memcg ? css_is_dying(&memcg->css) : false;
+> +	/* lockless, callers must be able to cope with seeing CSS_DYING late */
+> +	return memcg ? data_race(css_is_dying(&memcg->css)) : false;
+>  }
+>  
+>  static inline void mem_cgroup_protection(const struct mem_cgroup *root,
+>
+> base-commit: 91c799b464eac06d46db68f7c03fa1d05ee49e72
 
-I believe the races that Sashiko pointed out are valid, so I will postpone 
-this series for now.
+Acked-by: Roman Gushchin <roman@kernel.org>
 
-Thanks,
-
--- 
-Jiri Kosina
-SUSE Labs
-
+Thanks
