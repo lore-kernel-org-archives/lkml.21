@@ -1,78 +1,86 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=68.232.153.233
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797265652;
-	b=uuiWwqduf4IEGUtzJ/V6cnKqALpMDK/VRaXD0YiVEEmrImtv542Iv8fmPgjsUqtDay1r
-	 Jnoroc0vZ7NQKY06NRIbtLwbnHJTOA96knLUne+dDeDJx0jCglkQ+fbV/ua+DGWHCcKGt
-	 OWMqKJCT7YRHE4CxrmESYfKp6yRsmClSYus+xp82grhU9I3r9bXkf1H1EBWSBkwW3w3VP
-	 CYfp0RHJ01WP/GveAen+mJZL2W7nwbSEnA/iqQgX/RcfOCH7AW00auaakEtyaFivbC1cE
-	 4KDOE/bN+ReRJ/NILPkhAxDBQBVazu8prJGJSTDCdf65dJoRupbF1mnFs9fdqZTG0tA==
+	t=1797265653;
+	b=NsZTvLbwyFaH8ZWMbN2Jc8/c4kPDRemvMPuvlS2OURJla/yBR3n5SDbVq7LzghkDERdu
+	 Ixo2pxlNHTDMBBNNSsOSQbMX5GkzuB1xpDd5W2GdaOqm8nxeXqKvtb9ZeQ3TPv4mt3KMK
+	 U+PpxWJt4CTiYgjaeFA8ZB4cjiQeWOVVf4SheNPPQnuKI1dL54aexjumCWwfGb8+muy+j
+	 aX77e8BUk3mC3lxhqu5XAgZPFrQUzEnXGHkHzQPXWz06v0W8q2lR600f+6FcKfQcQkXDu
+	 +LEz+gUCGrwggOBN5ojaF02RAztoYGvxxzhue/po3BWqLXq9U85qprgzhTGw8TO0hJQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797265652;
-	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
-	 X-IronPort-AV:X-Amp-Result:Received:Received:Received:Date:From:To:CC:
+	a=rsa-sha256; c=relaxed/relaxed; t=1797265653;
+	h=Received:DKIM-Signature:Received:Received:X-ME-Sender:X-ME-Received:
+	 X-ME-Proxy-Cause:X-ME-Proxy:Feedback-ID:Received:Date:From:To:Cc:
 	 Subject:Message-ID:References:MIME-Version:Content-Type:
 	 Content-Disposition:In-Reply-To;
-	bh=VzkiXYbGjAkevvoVTab51Ii2fJRty652UarQ3mJsdEU=;
-	b=UK7fS/QorfJVxzCAORYXVRCDWqtC9ipXU5bBgKW3GHbrutVLZrSO2b16xww4cz6+IBLx
-	 Dizu4VFlNi8/QVrDKMKRe8SH6/JU36yI41ec5PPhYTjP6jpZLxAE2YA6kQDY0kxvYsrZh
-	 bC7CyzMDDx0xX3g8sbtq+odRabQL5BzJfnJlTJl9CX+retBbnkKnWFjt/hL+Dr4HeWcnu
-	 vbbs9DhnXlFfaqPAMUgXDQT3pr2cnLf1O4TJOHjyeiibhBqCumHVp7JVLrovP1inXsW7w
-	 UzigZAAOFu3vSSsmenIK004rZR00zYIow2bzNsIcjsOKBEfX947EU16Tkz0GD1xk5NQ==
+	bh=+ZouWjJFkI/Km/eXOlhQ+RYhZdZ2DIT5iblAYEWsJ4M=;
+	b=ToCprIhxhpxfRROUAggVH7UegYjzWiQ6tD/C6C9wx7K7nPC1bXD81CoksX2S9/Cvlpha
+	 QgZQmVYnYp2MRGu8Cu0rY2gFDeLZjM1SmR8EfDpss66TD2rInxzCZqxBSYlkNUUoV6VEM
+	 NqFwQ6GqwqA5jAnafKT95x1Oc2h+vKC6DgLwhlw6r+rpSc36rLHpZW4BOd8CSSiVJTlcb
+	 rFP2MYQRnZueMmEW9okTK/vBxp/ToK30MnJd5KKErPfuow8N/zpyLyi0pV+uXzAnUd7Fd
+	 rPqim2WRwwUhvhA9/nx14xtFIi99sKpo+3qwkaaJ9WecpkP+PNBu2VY/T+ri/7rJZhg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=microchip.com;
-	spf=pass smtp.mailfrom=microchip.com;
-	dkim=pass header.d=microchip.com header.i=@microchip.com header.a=rsa-sha256 header.s=mchp header.b=SlWTW0H3;
-	arc=none smtp.remote-ip=68.232.153.233
-Received: from esa.microchip.iphmx.com (esa.microchip.iphmx.com [68.232.153.233])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=mIPVRc+i;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 29C5F606A329;
-	Mon, 14 Dec 2026 16:27:31 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 29C5F606A329
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=microchip.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=microchip.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C01EE606A32F
+	for <linux-kernel@vger.kernel.org>; Mon, 14 Dec 2026 16:27:33 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=microchip.com header.i=@microchip.com header.a=rsa-sha256 header.s=mchp header.b=SlWTW0H3
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple;
-  d=microchip.com; i=@microchip.com; q=dns/txt; s=mchp;
-  t=1797265652; x=1828801652;
-  h=date:from:to:cc:subject:message-id:references:
-   mime-version:in-reply-to;
-  bh=toLSNBFz94QY+9t1LNhxxSxHMGtUHk2u+jrMqYfqV9E=;
-  b=SlWTW0H3ibX3YFVZHhJJwNVXvQojdBA2m8svQh13mJpiDv4F7HzDjUyj
-   DqQd/gr3scH72AY/h3HnjOUYkDBB1Nh8kaAoGl0QSqvmSX/N5seUqbBol
-   0WIuh/GQBQVuSOrwc0BhOQ4x4zVzp//UT6oWBQkXP0YNGiaqegsbvzHZq
-   BkyDmqZ7XE2lYjw+ZIBVXhzni+Mh79uId0vCxhGde84/jWnDKVQfbdalt
-   EmLeS4ZQ0xsaM6cBh2GrvDZtzPyFadCFeWjzInlB0WU7GdQNZgp+2A+Em
-   KzDcTkY+RH6YONTpCiCvWWGX/OrLX3+u0YTa0O02ORZO8Xrh4VZvvqFD3
-   w==;
-X-CSE-ConnectionGUID: 5Cs1+XeqSD+HD0S1utgwtQ==
-X-CSE-MsgGUID: qSxduBwaQRaRXp0QA3onqg==
-X-IronPort-AV: E=Sophos;i="6.29,100,1794898800"; 
-   d="scan'208";a="78884545"
-X-Amp-Result: SKIPPED(no attachment in message)
-Received: from unknown (HELO email.microchip.com) ([170.129.1.10])
-  by esa1.microchip.iphmx.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 14 Dec 2026 09:27:31 -0700
-Received: from chn-vm-ex04.mchp-main.com (10.10.87.151) by
- chn-vm-ex3.mchp-main.com (10.10.87.32) with Microsoft SMTP Server
- (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_128_GCM_SHA256) id
- 15.2.2562.57; Mon, 14 Dec 2026 09:27:30 -0700
-Received: from MON-LT-C78453.mchp-main.com (10.10.85.11) by
- chn-vm-ex04.mchp-main.com (10.10.85.152) with Microsoft SMTP Server
- (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_128_GCM_SHA256) id
- 15.1.2507.58 via Frontend Transport; Mon, 14 Dec 2026 09:27:28 -0700
-Date: Mon, 14 Dec 2026 11:27:26 -0500
-From: Charles Perry <charles.perry@microchip.com>
-To: Vineeth Karumanchi <vineeth.karumanchi@amd.com>
-CC: <theo.lebrun@bootlin.com>, <conor.dooley@microchip.com>,
-	<andrew+netdev@lunn.ch>, <davem@davemloft.net>, <edumazet@kernel.org>,
-	<kuba@kernel.org>, <pabeni@redhat.com>, <netdev@vger.kernel.org>,
-	<linux-kernel@vger.kernel.org>, <git@amd.com>, <charles.perry@microchip.com>
-Subject: Re: [PATCH net-next v3 3/3] net: macb: Add TSN CBS TC offload support
-Message-ID: <ayAY7sLewCaxk38I@MON-LT-C78453.mchp-main.com>
-References: <20261208093646.2652922-1-vineeth.karumanchi@amd.com>
- <20261208093646.2652922-4-vineeth.karumanchi@amd.com>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=mIPVRc+i
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 418351F01568;
+	Mon, 14 Dec 2026 16:27:33 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797265653;
+	bh=+ZouWjJFkI/Km/eXOlhQ+RYhZdZ2DIT5iblAYEWsJ4M=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=mIPVRc+i9XDUU0+jSbx+ALHcjgyFIIqRwDtBfeLVXv9pO64bsmES2n79ijNMQrEV+
+	 fsSvC+fPBZtiiXksZtrgMM7MTU7eoQAeCo0ZuPCG8Y51E4z8wxfl77bAp4HjHoPJcO
+	 QJY2H7WWqIpZ4FZYQ+L37tmuOEryqRvj4ddxaUCF2mE5lmi87SJSCjwifbXpVn3L88
+	 xCE6dAuxX9Bkd5TD0fNP5uLO8Q5agVVMl9UKf+IbH/0icfJbydC/Ky8q4qU2mc8/Ds
+	 ErXRO2laV6Gm0TVIH56h7feMEuPiJr2AEjzdw2HrJ4MMKiTCgGFJ7g+pieCSBtdt35
+	 DKPNbVGb45Dug==
+Received: from phl-compute-03.internal (phl-compute-03.internal [10.202.2.43])
+	by mailfauth.phl.internal (Postfix) with ESMTP id 8DF7DF40066;
+	Mon, 14 Dec 2026 11:27:32 -0500 (EST)
+Received: from phl-frontend-03 ([10.202.2.162])
+  by phl-compute-03.internal (MEProxy); Mon, 14 Dec 2026 11:27:32 -0500
+X-ME-Sender: <xms:9BggaytPQkFtkUvnFWD2wIbXalRipN_LwRlW_F9ACAOCsaSIZi0UtQ>
+    <xme:9Bgga8qegNK0ByKN4IEnu4cvFQdnMj1Yf8elIFkRD_GEXocDb24BWG_egLK5CIsdg
+    -DBmv5jIh_SSg3gRaABR2F16tfi5Tt0a7vJbXLqwUu0SgSwjR7W>
+X-ME-Received: <xmr:9BggaxKgD91b07ja-zn88uR0-CViyzA7kENfN9V5M9Q2U7dqB1LRkFttVlKe9VBqw5SWeSGIU7PVLRW0YeF5ZDuH4vgjMyWs>
+X-ME-Proxy-Cause: dmFkZTGR6h/Qm4BK2pRrhO6HxLUxUZqPevct1v8ZD5tQz+DLtVkelNvLCnjFo9IsYb6TuL
+    v2cUjK/nxm79pRissM/JW0JyLrPDVSatA7UykOtq/Xv/83nyv69QAshEdAorXcjyDu3Jbm
+    rmUvm4TPpkgPTE0fjUCph24Bnk/A/lJMrrhqFyEJSgCCdHZDlojEcvkyN0WDA5eBv0r0QQ
+    V8LQF6TaD5W8zPiZdmqjNXH3p/aPkMGwUvonYw7eQM9GP3aHT8Jw0NbXP0fihmMDQVms6E
+    XAtveRVYSeNU1IPK3+TV2TIXMx5DBu9TOxloUoEXQqNS3pY4koBHNI+bcWBENEPIMQ9mI3
+    p067fFqQ7iv4/YAwbNRGygaiQrsAzzp41u2pYxv+Q6eGEArSnJoFQfh9HNY2yKrSi6w49s
+    C+Qgosy+wqdF8xa6Wgt1c+SY91nfk8edTHFpr4v2sKUT3p023m1q4DXPm164OgpqwKISNg
+    arGr1k+GsX+65ZBZWR2Q4JU4HlCUpK/Qz/l6Wcv1CFxwPjbnAJ9l0n6v1YQctGBrLQ8MBp
+    AdnvSAtoGSPjctLZ1h7+ScEaaRvZ0t3psEthDkvQLpWDVgrvb/5IWrdYLuW0H4JkgiZqyo
+    RvgOne1totxa+fWKIRyjixEOh4Hx0FKZMlG++wc0rbQGryWwChOCUqqCyhNw
+X-ME-Proxy: <xmx:9Bgga8uSLfQ1frLWjS3d8fiCq05WpQBdKPBGQc0AlT5u65eEO-UfUg>
+    <xmx:9Bgga-B16Sj5IvsIpsY9-FjH8Xw4z8g2195L4LgtnuJ4c7U-bcOfSw>
+    <xmx:9Bgga07wrlYB6cCmicxUlMYx42ErFnOB0bPteCciY-nN4Qa7GkzMHA>
+    <xmx:9Bgga2D2BYMbeBXRXyfUpOEKj3DBWIlGmOYExQROHHFNvDWsnBEpkQ>
+    <xmx:9Bgga647mQzZLS3OT_-x2_RjAsekJQ-hqYFdMl1L8kl2ot8EuprGRyGy>
+Feedback-ID: i8dbe485b:Fastmail
+Received: by mail.messagingengine.com (Postfix) with ESMTPA; Mon,
+ 14 Dec 2026 11:27:32 -0500 (EST)
+Date: Mon, 14 Dec 2026 08:27:31 -0800
+From: Boqun Feng <boqun@kernel.org>
+To: Peter Zijlstra <peterz@infradead.org>
+Cc: Ingo Molnar <mingo@kernel.org>, Will Deacon <will@kernel.org>,
+	Waiman Long <longman@redhat.com>, Gary Guo <gary@garyguo.net>,
+	Alice Ryhl <aliceryhl@google.com>, Lyude Paul <lyude@redhat.com>,
+	Daniel Almeida <daniel.almeida@collabora.com>,
+	Onur =?iso-8859-1?Q?=D6zkan?= <work@onurozkan.dev>,
+	Miguel Ojeda <ojeda@kernel.org>, Danilo Krummrich <dakr@kernel.org>,
+	linux-kernel@vger.kernel.org, rust-for-linux@vger.kernel.org
+Subject: Re: [GIT PULL] [PATCH 0/3] Rust synchronization changes for v7.5
+Message-ID: <ayAY8zfGu4rcSRyg@tardis.local>
+References: <20261209163059.79810-1-boqun@kernel.org>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -82,39 +90,75 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="us-ascii"
+Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-In-Reply-To: <20261208093646.2652922-4-vineeth.karumanchi@amd.com>
+In-Reply-To: <20261209163059.79810-1-boqun@kernel.org>
 
-Hello Vineeth,
+On Wed, Dec 09, 2026 at 08:30:56AM -0800, Boqun Feng wrote:
+> Hi Peter,
+> 
+> Please pull the Rust synchronization changes for v7.5 into tip.
+> 
 
-On Tue, Dec 08, 2026 at 03:06:34PM +0530, Vineeth Karumanchi wrote:
-> +
-> +/* Convert an idleslope in kbps to the units the hardware register expects
-> + * at the current link speed:
-> + * - High-speed GEM: fraction of port bandwidth, scaled to the full 32-bit
-> + *   register range
-> + * - Standard MACB: the register counts bytes/sec in 1G (8-bit GMII) mode and
-> + *   nibbles/sec in 10/100 (4-bit MII) mode, so scale kbps by 1000/8 (125) or
-> + *   1000/4 (250) respectively
-> + */
-> +static u32 macb_cbs_idleslope_to_hw(struct macb *bp, u32 idleslope)
-> +{
-> +	u32 speed = bp->speed_mbps;
-> +
-> +	if (bp->caps & MACB_CAPS_HIGH_SPEED)
-> +		return DIV_ROUND_UP_ULL((u64)idleslope * U32_MAX, speed * 1000);
-> +
-> +	return idleslope * (speed >= SPEED_1000 ? MACB_CBS_PORT_RATE_1G :
-> +			    MACB_CBS_PORT_RATE_10_100M);
-> +}
+Ping! :)
 
-Have you found any new information on what enables the "full 32-bit scale"
-method?
+Regards,
+Boqun
 
-PIC64-HPSC uses the "Standard MACB" scaling but has the 10G PCS
-(MACB_CAPS_HIGH_SPEED).
-
--- 
-Thanks,
-Charles
+> The following changes since commit 366f9b2ba4bc7087c302c50b39f994962b759ccb:
+> 
+>   locking/rwsem: Don't let readers retain the lock past a queued writer (2026-12-08 15:26:19 +0100)
+> 
+> are available in the Git repository at:
+> 
+>   git://git.kernel.org/pub/scm/linux/kernel/git/boqun/linux.git tags/rust-sync-7.5
+> 
+> for you to fetch changes up to 1e050a2339f610f3dba0533119cf2207d0a868f2:
+> 
+>   rust: sync: Make `GlobalLockedBy::as_ref` unavailable if T is not Sync (2026-12-08 13:49:31 -0800)
+> 
+> ----------------------------------------------------------------
+> Rust synchronization changes for v7.5
+> 
+> * Make `GlobalLockedBy::as_ref` unavailable if T is not Sync.
+> 
+> * Use the new NMI_BITS definition in selftests/bpf.
+> 
+> * Export lock::do_unlocked() as a public API.
+> 
+> ----------------------------------------------------------------
+> 
+> Regards,
+> Boqun
+> 
+> Andreas Hindborg (1):
+>       rust: sync: Export lock::do_unlocked()
+> 
+> Boqun Feng (1):
+>       selftests/bpf: Use the new NMI_BITS definition
+> 
+> Priya Bala Govindasamy (1):
+>       rust: sync: Make `GlobalLockedBy::as_ref` unavailable if T is not Sync
+> 
+>  rust/kernel/sync/lock.rs                       | 26 +++++++++++++++++++++++++-
+>  rust/kernel/sync/lock/global.rs                |  5 ++++-
+>  tools/testing/selftests/bpf/bpf_experimental.h |  7 ++++++-
+>  3 files changed, 35 insertions(+), 3 deletions(-)
+> 
+> Andreas Hindborg (1):
+>   rust: sync: Export lock::do_unlocked()
+> 
+> Boqun Feng (1):
+>   selftests/bpf: Use the new NMI_BITS definition
+> 
+> Priya Bala Govindasamy (1):
+>   rust: sync: Make `GlobalLockedBy::as_ref` unavailable if T is not Sync
+> 
+>  rust/kernel/sync/lock.rs                      | 26 ++++++++++++++++++-
+>  rust/kernel/sync/lock/global.rs               |  5 +++-
+>  .../testing/selftests/bpf/bpf_experimental.h  |  7 ++++-
+>  3 files changed, 35 insertions(+), 3 deletions(-)
+> 
+> -- 
+> 2.54.0 (Apple Git-157)
+> 
