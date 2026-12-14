@@ -1,96 +1,98 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.172
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797287655;
-	b=fYFucxwbJCBe3jauUnzoUdZZtszs+9Uy8yhEh7B2bN7cCHhjCs020KxomfQEIaMnsBsh
-	 PCekbcacfXQGNqFMUi70n1vn1KLbX+dUUTrJtWQbxZ947gzMxzGNtoVTpuy4V6Ey1i4tt
-	 Yz+MDbMh2U5pOlAEbM9+i+Urv4v7YwOo9syjJKlEQZCLemAP2/AYs2gj/jWpibee5L+EB
-	 95naYBWye5Kfb4hjNZQqO7oPeZRQrtreZ5e8jxMQ9mXxhZDY7a2zeaK4UQts8sBZCWKXU
-	 ByQeVLX0M4vNxwFiEPQwpIUswfisKI7c3EYC2zx8O/izDzxLcvvhZMCJWuQ5eDyIFIw==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797287655;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-Id:X-Mailer:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=g65JPte2tYV5urn5M6pIgWRTzdNy4SoNKE4/xBF/SfQ=;
-	b=hyZGdw84YgqOoPvKIUfByX0ilgZFuRyBMOuBdYqyUBBHz3vTTSg9huyqXxILUGjL6E/O
-	 qqQvUnifDhcsM6JanMkcKqrrgDxyYiXE69wN5/GgTpOhKGxJW5kFk7//vNYDvmKKyk1yu
-	 PD8ay2mpiTMjdXN0IxRb7SZw4J+qlTI7vKSjNAQjLHAKtblyOEc5bh+qh3MLYdN6hZ/IN
-	 ga5VnQW7/SFbjGi+F+OGBRnY4P2PJJ6S8aVu6H3vGfLcKBxE2GgGVrIY2j8P+Yhkmk3Qm
-	 Nb+u8bYoHgQy4w2zpSaYgs/57OCiuNT/PThx4vua9nBEBu23r5i5mSkTodj9OOrKaNw==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=vwQm4YdB;
-	arc=none smtp.remote-ip=74.125.82.172
-Received: from mail-dy1-f172.google.com (mail-dy1-f172.google.com [74.125.82.172])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=40.107.130.12
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1797287664;
+	b=JelNQkeqNoq2fX9vzILkUMt2NGkq2cQW1gQo1Hl+tiNp6alNMlAmQuD2DK8VQd8/pNJG
+	 hCYISlixMkdmguvecNEWeNoQEeQrzN1gJD3oOjw6ZOv1EZsKqmFeDpQ5b6zIOSh1RJpoA
+	 qOQidDcQj8uumGKY3eXGjACvG+urjPOcqQHJZlZE/P7n2SKn7kkWpSoEd7uKAFrDdFosX
+	 a1Qkyx3Dkh59wpfKvssgdLqcjZFM4UNCtzpRes5HVReVRLrMCAk4A/5fl7ZJMMS7k2o7g
+	 2KJ80uCmIHRRcAWWIfITmIq8teMNsQtk6HhXUXHJiqeAFxplrZYiMfG1dpMe9SgoZVQ==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797287664;
+	h=DMARC-Filter:DKIM-Signature:Received:Received:Date:From:To:Cc:
+	 Subject:Message-ID:References:Content-Type:Content-Disposition:
+	 In-Reply-To:X-ClientProxiedBy:MIME-Version:X-MS-TrafficTypeDiagnostic:
+	 X-MS-PublicTrafficType:client-request-id:request-id:
+	 X-MS-Office365-Filtering-Correlation-Id:X-MS-Exchange-SenderADCheck:
+	 X-MS-Exchange-AntiSpam-Relay:X-Microsoft-Antispam:
+	 X-Microsoft-Antispam-Message-Info:X-Forefront-Antispam-Report:
+	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
+	 X-MS-Exchange-AntiSpam-MessageData-0:X-OriginatorOrg:
+	 X-MS-Exchange-CrossTenant-Network-Message-Id:
+	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
+	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
+	 X-MS-Exchange-CrossTenant-FromEntityHeader:
+	 X-MS-Exchange-CrossTenant-Id:X-MS-Exchange-CrossTenant-MailboxType:
+	 X-MS-Exchange-CrossTenant-UserPrincipalName:
+	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
+	bh=znRf0g81FtN84o5QGnz7fTOfZYDbCCFhpT4iiNBNypw=;
+	b=ktReJQBu7VLWHAxJZ8xRyuutGdS8cmfDyPwJTZDxkbZZszpy5/6FQXs+7Tv6D9EkdFtR
+	 OBrqfn822ZWBs4xPOCeP9P+Szd+oTlKHGDSSirOCsibKY5xuezAnufDm+uR8nRhG/Wdv/
+	 Bt2mG4KZOTKC8/8wDOP2DN1bM/Oy4M3UodjY1g7D9hg13AzjHg6W0lSOS9KmrzJNCcX0S
+	 +p5gvD/m6kqxw6qxRsPluVExRe1Otjv/Hd9kJxScm2rjwgQZRjlvzxDaCxPWSpSc922d0
+	 BYg81HRLXOQDYPx6/m6ipDVTk2Aorr69kyp1Oiv82zK0vJNnyFhZgkZyaNhz6QsjuAg==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=oss.nxp.com;
+	spf=pass smtp.mailfrom=oss.nxp.com;
+	dkim=pass header.d=NXP1.onmicrosoft.com header.i=@NXP1.onmicrosoft.com header.a=rsa-sha256 header.s=selector1-NXP1-onmicrosoft-com header.b=PkI3SNKW;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=40.107.130.12
+Received: from MRWPR03CU001.outbound.protection.outlook.com (mail-francesouthazon11011012.outbound.protection.outlook.com [40.107.130.12])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7E58C606A321
-	for <linux-kernel@vger.kernel.org>; Mon, 14 Dec 2026 22:34:14 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7E58C606A321
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 11D1D606A31F;
+	Mon, 14 Dec 2026 22:34:23 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 11D1D606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.nxp.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oss.nxp.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=vwQm4YdB
-Received: by mail-dy1-f172.google.com with SMTP id 5a478bee46e88-386bd881d39so76926eec.1
-        for <linux-kernel@vger.kernel.org>; Mon, 14 Dec 2026 14:34:14 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797287653; x=1797892453; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=g65JPte2tYV5urn5M6pIgWRTzdNy4SoNKE4/xBF/SfQ=;
-        b=vwQm4YdBhjFkvd51TxxqeNlt/rztNtDGLYclLH2BRMcrArjggm7WYAXqTDa2XHDmY9
-         c7C7rUwAVbz9GqAfEq9BSMJnJ1yYtxWPlXpvKQvgPa8G4mYkETl5TVghteJwNQpKA3d9
-         TwT24ZvEtw/MK9Vxz2EwCQuRZFSqECuGHG18Y+9/8xQHh1u0deK/MW9T8y3IsjVpbrwt
-         qbt4C7Mx26U/Rr+of/BvXW1JC7vnzCJEE1NOmV/R+jwqqlxOISGuAmKqp0jgqdyiuTXK
-         3TPpnjXDarqYTtTA03QxLLSxqYuLdQbmA8xmkpp0fLzYltyEJyE905ZAHQXa5H4Dtmhy
-         JaUA==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797287653; x=1797892453;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=g65JPte2tYV5urn5M6pIgWRTzdNy4SoNKE4/xBF/SfQ=;
-        b=dJvFt6p4iN8U5x3wrD2UrPBz5z7jQ/ghQLzvpsCsDdjmUo60OidV0AEgha3NzLmi49
-         //ZxpwMRQd76p7d86RtPo8JkTue3siltwBrbstzJ0kPAtb3xHBqw25VrOT4qUsoBRyes
-         pRXWygr1XxHuvtD6RQfxeGm0bHmsNp8SqTnHVwiFGxIdlBkgtE+gM9/Jts+W49GyaEDu
-         vlic1bxriD9t3BC/Jd2oqOIw9H4GskYpJvn83v+vA4uXifYDXcPkxRveIC2hH8ZBhThY
-         LT0eCjCKYcqPr8+QAyruggi0U8FJn6txFeJUF89FtPdcI/ihokJktPkCtEG2/wSdcE5Y
-         7Mdg==
-X-Forwarded-Encrypted: i=1; AL+hErE2BXKouHkx1hL5VpY20pLk2xVLVB6KrnBz0IHuVL+YMbe7do5O/PejON1/dmHclD7YQA/JLWcpju+KFQ0=@vger.kernel.org
-X-Gm-Message-State: AB4q+uH4/BD8lkZsrMQ19z3EZoqhedhAIDn3KT0K1yVFWMsSBSmBfSp1
-	SWHUnlBlesy9TGOWXrwionf/ddk7jHGYqZ/P2cUMxzYmjs7w58ifeGXo
-X-Gm-Gg: AZFdTZf/Uis/2nymPgF2FV2WneIOx0eq1mojjWp/uEvMsMnGAX1l9Jz/dp9SV1wlvFY
-	RKxrjld6AJULnxr0fp7+UcIeLATZ92i+GFWURrPQYFRzT+7Zt1KiEPFKPdFJG0nnV1NtgNHcLVN
-	DPnKEASFuxmfUXYjoRbEwnx0iSi41wH3rNxHRUDxP6dqCDFS5h4EgVtqiEQzPAfPzG5Qgh78DxD
-	/o/Tj3gbTjf6r2T/nQHLaex9QQEJ4dzvgn1weu2Ejz/maxM9rANfisuj4TcYai6ZKqleBhrF+6p
-	eD/g9UwlVYr/ziItrKrCFycUyx2C8GSHUciW1QHUrGLQ03QXBNYKkMnmjDhijONvsTBs25CEWkZ
-	qcWH7GTbMBga0vQlHzCoWLf1ys6ntU3sREOO1I72sykgh2o7PMud1eNFHuqCHywEMzM/gOVrwzG
-	u/1VT6cg93yMZb2RlBJ4cCpxw2XEw556ek5eWzEztpn5v4LkCWLSNKYtS7pT3CsFL0DUDIz99CW
-	9etRTrMBCC0uuDnb4VmLJG0Xg6BYzTylAUCWq3mShsxiKuYoo4eWlau7yH+fnPghT5Jl9IAugz6
-	5/nRl/kLKTKQ38Qku9csH4Y/Sfri7xdxA3UQlseqDIdFNl9lCWO06vOqLcYWOFL1PTPt86MzW5r
-	I6CqyRcp2l6nmTTx82wXnspItU5z4xJhl33coQA==
-X-Received: by 2002:a05:7300:4350:b0:387:4d80:eebf with SMTP id 5a478bee46e88-389fc804ef9mr9830401eec.5.1797287653411;
-        Mon, 14 Dec 2026 14:34:13 -0800 (PST)
-Received: from FKXX2DL94F.bytedance.net ([72.29.204.230])
-        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-389f772f97asm31182257eec.28.2026.12.14.14.34.12
-        (version=TLS1_3 cipher=TLS_CHACHA20_POLY1305_SHA256 bits=256/256);
-        Mon, 14 Dec 2026 14:34:12 -0800 (PST)
-From: Yifan Feng <evanfengff@gmail.com>
-To: Namjae Jeon <linkinjeon@kernel.org>,
-	Hyunchul Lee <hyc.lee@gmail.com>
-Cc: Baolin Liu <liubaolin12138@163.com>,
-	DaeMyung Kang <charsyam@gmail.com>,
-	ntfs@lists.linux.dev,
-	linux-fsdevel@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
-	Yifan Feng <evanfengff@gmail.com>
-Subject: [PATCH] ntfs: apply the mount options of a remount
-Date: Mon, 14 Dec 2026 14:34:09 -0800
-Message-Id: <20261214223409.44282-1-evanfengff@gmail.com>
-X-Mailer: git-send-email 2.39.3 (Apple Git-146)
+	dkim=pass (2048-bit key) header.d=NXP1.onmicrosoft.com header.i=@NXP1.onmicrosoft.com header.a=rsa-sha256 header.s=selector1-NXP1-onmicrosoft-com header.b=PkI3SNKW
+ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
+ b=bH3XVSA/kTTWpxURwm9TQ8NLfQ6pvUc1Alh+0BtjAHmsfv25GLVkKNfOoIRMKAz1NDlEKgWGqGS29Klu6cog7hU6eQlr0ijKWNat+hVrpJU+mjUkaE7nPBceLDwnCm5iaFbBxnPlVe7T1nf3GzEdoK7pUhN+iByPD2Bk4rasAvvjp06JwzOWj4k01NjWoUZxZG+AHTczqDcARVu53vaIdlrx0eBxaDUOT+T1DlChENTjMAT2KA3JcI8dEEYWVfgtzg5u0oMxIqrMAtfmJ3aajjG6A5lTj8lRcXogcF73D6QbgM+B38+cCQ9x1ZeL8A/g7/yRLG57nJLXODwA3Y0VqQ==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
+ s=arcselector10001;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
+ bh=znRf0g81FtN84o5QGnz7fTOfZYDbCCFhpT4iiNBNypw=;
+ b=hktmI5dx556KUecYuVz8EBu98wCx8sZUNkpMutYU8lzYChuUQxL7KQKg5t944Hm5AaD+qgaYp4HJZ5gOTta8uU82H/FNDVQoeG+0LCJ4m3QCSSIcmxYI/0uGplWdOkBjlS7ZPXbs6l8KRcsSF/tSoOf7NDVgTpULpEJhKYM13pTfnS6X9OmJ7qmIY5xNMKoSK2WxPUZCiZkPSL7AYLE7J596GjwATMNBg/2Qpr09lvqp3eW8/Qh+qT213ejy8thgtZd8NpRFAMMz9hCQPx6swMy1wx+1DhN5G1mbYB5NwjP9xnDo86CmrIvPVmKazLNsfpDkHgIYcxawKAbQxM0NVw==
+ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
+ smtp.mailfrom=oss.nxp.com; dmarc=pass action=none header.from=oss.nxp.com;
+ dkim=pass header.d=oss.nxp.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=NXP1.onmicrosoft.com;
+ s=selector1-NXP1-onmicrosoft-com;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
+ bh=znRf0g81FtN84o5QGnz7fTOfZYDbCCFhpT4iiNBNypw=;
+ b=PkI3SNKWr5XX8UGEcgd+NA2dBFRA/f6EajxodRrGpn3dhOg1vIIa9iN4BHbak5BkCOd6jWaXQJpQSv0Qo2QmZBiorLurU0mVfvEOiLgO9DuFGaFIjy3iwGxaeCvSwBIdi5brmsZIfAchsiy7fvNikwQCKcNy8hrfiHbq19sMsB4DTQ5++rwDi1teSDVyU4h9IV3EVB0npx3IWkyEf0ALu7C0Wd6FLqcmaINbhE8lGRGPhZJVOe7KPdM7j288FoLsQcT+f7C5tlLwI4rnmExBKI4E8AbjLDIVcpf3N04YZ0CYh6q/dNNEGn+Fy5Ff7OfB/yOgJiJpskam3UvySfavnQ==
+Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
+ header.d=none;dmarc=none action=none header.from=oss.nxp.com;
+Received: from MI3PR04MB12438.eurprd04.prod.outlook.com (2603:10a6:290:76::14)
+ by PA2PR04MB10129.eurprd04.prod.outlook.com with HTTP via P2P; Mon, 14 Dec
+ 2026 22:34:20 +0000
+Received: from MI3PR04MB12438.eurprd04.prod.outlook.com
+ ([fe80::c715:c32:8bb1:b70b]) by MI3PR04MB12438.eurprd04.prod.outlook.com
+ ([fe80::c715:c32:8bb1:b70b%4]) with mapi id 15.21.0709.014; Mon, 14 Dec 2026
+ 22:34:20 +0000
+Date: Mon, 14 Dec 2026 17:34:13 -0500
+From: Frank Li <Frank.li@oss.nxp.com>
+To: Nickolay Goppen <setotau@mainlining.org>
+Cc: Vinod Koul <vkoul@kernel.org>, Frank Li <Frank.Li@kernel.org>,
+	Jonathan Corbet <corbet@lwn.net>,
+	Shuah Khan <skhan@linuxfoundation.org>,
+	Randy Dunlap <rdunlap@infradead.org>,
+	Miquel Raynal <miquel.raynal@bootlin.com>,
+	Richard Weinberger <richard@nod.at>,
+	Vignesh Raghavendra <vigneshr@ti.com>, dmaengine@vger.kernel.org,
+	linux-doc@vger.kernel.org, linux-kernel@vger.kernel.org,
+	linux-arm-msm@vger.kernel.org, linux-mtd@lists.infradead.org
+Subject: Re: [PATCH v3 3/3] dmaengine: drop the DMA_PREP_CMD flag from the
+ generic API
+Message-ID: <ayBu5ZjAlr6aKKlp@lizhi-Precision-Tower-5810>
+References: <20261211-qcom-bam-dma-immediate-v3-0-16e37f15a672@mainlining.org>
+ <20261211-qcom-bam-dma-immediate-v3-3-16e37f15a672@mainlining.org>
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261211-qcom-bam-dma-immediate-v3-3-16e37f15a672@mainlining.org>
+X-ClientProxiedBy: CPH0EPF000005F3.DNKP307.PROD.OUTLOOK.COM
+ (2603:10a6:388::62c) To MI3PR04MB12438.eurprd04.prod.outlook.com
+ (2603:10a6:290:76::14)
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -100,142 +102,140 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+X-MS-TrafficTypeDiagnostic: MI3PR04MB12438:EE_|PA2PR04MB10129:EE_
+X-MS-PublicTrafficType: Email
+client-request-id: 68f64db6-988b-4c18-8fa4-b01e6ce3b601
+request-id: b27eec6b-a54d-4848-d3d4-08df5a3264ec
+X-MS-Office365-Filtering-Correlation-Id: b27eec6b-a54d-4848-d3d4-08df5a3264ec
+X-MS-Exchange-SenderADCheck: 1
+X-MS-Exchange-AntiSpam-Relay: 0
+X-Microsoft-Antispam:
+	BCL:0;ARA:13230040|1800799024|366016|23010399003|19092799006|376014|7416014|18002099003|22082099003|10067099003|261021121427099003|261021123027099003|261026140227099003|261026121527099003|261022105027099003|261009223027099003|261028144727099003|261021135927099003|261102123227099003|11063799006|56012099006|4143699003|3023799007;
+X-Microsoft-Antispam-Message-Info:
+	L9zBNC748quN7yP1N1diaNXASURdJkRCdx309F1mHJ8zjLcAbLi9jzadUTckGzWEPea8DB/xgv7c8BXVRW6UHExeWFKF51a6QQ1BvMlEJtHNu3FR20hrvJ4CPqekHin20TADdR/0zjmTXbbHwP1FghIvDlsRwJUPfZe6YCGqHBnwSYEbO6pJQKaMl20zWPKJNcYAkpfyyHxt5bZ03KXynelerLRc5DqnUtvruFeCT3vgDLTtiNBfuS1fCv5GgycW2h586QCdk9OiW+DjBf0oDtfP76AVTJoq8W/evGiozRulVHEZWRgHnzZfhQTjRTDRVz7i6/BJRbLolUnr37ZNeZOu+PqlzmI25eq5BmGBE283+o6SL2ymdG8N+V6Km9ybhDuXBujYddPq9OCfespE56nH/K8xL+n79iR19PpV7ChYtjDnCgovT+QAKu9/qDWEfi1ZCqhG4gIYcDxIEOGjxKdT1yxeygSJKM9M7HW4Es3XGhgMRltW6HyHZFcLeBqmWEQpm0dJ6eBHPDUFTGDg6FGSEVq8lN+nHejyJ4muvRd/gk+gwJwsA9bQJ9z1xvd5Iv0UB6r502bMswD9d7yRBhiHUIWhGm3qEOuOzCVEHgEd2VYP3/g1/mOqaasM/4AxbjmCAplxLFKWE6R6IJAsREjzvfJiFgbBdi8/gv2s1T4=
+X-Forefront-Antispam-Report:
+	CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:;PTR:;CAT:NONE;SFS:(13230040)(1800799024)(366016)(23010399003)(19092799006)(376014)(7416014)(18002099003)(22082099003)(10067099003)(261021121427099003)(261021123027099003)(261026140227099003)(261026121527099003)(261022105027099003)(261009223027099003)(261028144727099003)(261021135927099003)(261102123227099003)(11063799006)(56012099006)(4143699003)(3023799007);DIR:OUT;SFP:1101;
+X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
+X-MS-Exchange-AntiSpam-MessageData-0:
+	=?us-ascii?Q?qchFqpHNhND/Sp7NYDlPKZph5P1T/X2Di87JS9AGHalA+yoxQT1bRjatXfu8?=
+ =?us-ascii?Q?v/7KQRIkIDYoZYTihDDE20ilSDVsf1ynjEbyuZMGD9QpVLQxML3BnWZZUE15?=
+ =?us-ascii?Q?PYJfdaZTFsGPCBY+2SbCuIW/U7om7cMXXyWgTgL4tdMArxI/JJxVqlj4gnHl?=
+ =?us-ascii?Q?NJddJsk7N5qj9LNtT6PHUx1ev0iJ9p4TX7RKYRGWHbY4Mvl3oYqKWKFtlm9O?=
+ =?us-ascii?Q?3OXBlDjqN9BuwJlw2GREEgtDSDYkAzQpJEFVlD0DE1+suT8vO5abNzdcC4iB?=
+ =?us-ascii?Q?YdIEiwC9pNgV4tljBXObf5Je9qBB+Brc4pDnGnLOfOG8v9dTMtE4NeP8ED1M?=
+ =?us-ascii?Q?4EPI554C+TZUgsFyNrCeX/sHzlJX2O8P061+EKQ+Ugy6WrdQyK9IPm6eM840?=
+ =?us-ascii?Q?HhfWXjedyrvnF6JUrqAcosR2WAjtCZwrnr4Vi+LHCocSMqyicgQJHJyMDptK?=
+ =?us-ascii?Q?N+SRKZhEvF5RH5wlaP27ox/qGvHxzQW0Hb6L7QFDEhLeP2V3Gf3fp9JULgTC?=
+ =?us-ascii?Q?lyiiLiQGOUamMVF2tLc2BfWiHtpOZl/ZLHKVKzoH5n5CqnC8fPUcKKbJvhS0?=
+ =?us-ascii?Q?QuNE69RR4sDgtEdcBwmnpSMwUrD2aAPn+HM2XJ3eWHVBJqkXLEkE67bORUoF?=
+ =?us-ascii?Q?hX4+2eaEclOMQs/gVzW5K+XvF+6BFXpQ3deguS2/OF2SJHVrYcF2mqOKQHyq?=
+ =?us-ascii?Q?I4gfGPc9krZlT0JtjBzcU/8/5C5E13yD32iSGbyhGDzddFF62gLehUKh8AGC?=
+ =?us-ascii?Q?OnsUIkWUcx0dh9/V32/jWJZoE/TRsD9Inym1zTGsaiMb5CkrczAptm0qPR31?=
+ =?us-ascii?Q?ZbH+9c4YjESwGo+ayI1m9PFoF4pStPD5Ku3P1eeCeTSpXdPIp9pcH3rJFlWt?=
+ =?us-ascii?Q?dqrx3p6HQyDAMJeAUPnhb9i+l87Kyxk1w/PizyxfFnBKQoNEXLWMXDKkq/fg?=
+ =?us-ascii?Q?lROCJjvqWutrrc9ox3B77+Bo3S0heZF7mQHqSGw/O/j1zNuTtRVzSx4TxZsi?=
+ =?us-ascii?Q?goRhROw1zkTrV204dF7XdMu0Ozq9cvI1SGccdgdjdir0uJ4TdCv4snTwfTHp?=
+ =?us-ascii?Q?/EhBEPSxh6+9cWIGuWaF12ii6eY+GAsU7aHofSC32hxCZ69Jos1DtTuwx/y2?=
+ =?us-ascii?Q?p5qyqFNvkiUsfv8SgOpBNo6GOSDaAfPNJex59kANNM62mt32PS6KIyEya2+L?=
+ =?us-ascii?Q?QRMp/t7N2+hIK3jh2fwt3jjo5xzFQwLpzMqiuSxb/h7oBZGSElbIhlVJxt67?=
+ =?us-ascii?Q?G+ZHKvGQCaUC2J+1hfSznIxHpW/p2MJsjos+sSbwGz8uw/iajljCrc4kaESR?=
+ =?us-ascii?Q?h8CTn3OYEUqf43Q63twBAPgMTH6cZS8Ur/skqYMrAmD0kJx2xq7mknBwrxu/?=
+ =?us-ascii?Q?f4I7oHt2IuzZoqQ+qJhLCRwtSSHwhsBUvuvO5PXiI+7LW/RMh+BjyCon3Oub?=
+ =?us-ascii?Q?SWRqv5hTFrzDHAEXet25Tse/1U4rLPCG7v+9ko6iamcnEDtn0eHnifEo/6XQ?=
+ =?us-ascii?Q?OhU1JgQf76BMnE/If6ZqDpC/fLRe3lBqwTt8K+TjbUYayl60mkWamYayTfMp?=
+ =?us-ascii?Q?f3nIH/IDMfTP1y2fjsV+yz1Tk+I9Hp3hDxbOmbWhVyGhzIWR1m/qcQilUp0P?=
+ =?us-ascii?Q?K+yz0oXzylF6vweziTcqa/ylnCkVXI7scRM9cE5LS9JVQUonshpOh3y2BLcS?=
+ =?us-ascii?Q?MvnWKVOD3gRt99hOYEsMOgqSjSvxbCocWmgXW2zzNwy+tCkNqjnH7j2CBXmk?=
+ =?us-ascii?Q?P76PpfN/fGyonPSSV7mlBwgPcgZDd86vZqujD+JFQpx8lkknFU0S?=
+X-OriginatorOrg: oss.nxp.com
+X-MS-Exchange-CrossTenant-Network-Message-Id: b27eec6b-a54d-4848-d3d4-08df5a3264ec
+X-MS-Exchange-CrossTenant-AuthSource: MI3PR04MB12438.eurprd04.prod.outlook.com
+X-MS-Exchange-CrossTenant-AuthAs: Internal
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 14 Dec 2026 22:34:19.9988
+ (UTC)
+X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
+X-MS-Exchange-CrossTenant-Id: 686ea1d3-bc2b-4c6f-a92c-d99c5c301635
+X-MS-Exchange-CrossTenant-MailboxType: HOSTED
+X-MS-Exchange-CrossTenant-UserPrincipalName: HcsDNOsxp5Vx4CWHB2renN+vcEtIVG/5snyddk+KaoGT+dvk+AE3SN7xXfF7VRVaFnGEkR8ElgLX5Q1e6q4lM+Qae3pOQOFuo3ROXf/gNJpBKizrcNMoWQy5f+k0NNl9
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: PA2PR04MB10129
 
-A remount parses its options into a new struct ntfs_volume, which
-ntfs_reconfigure() never reads.  So a remount accepts every option and
-applies none of them:
+On Fri, Dec 11, 2026 at 12:13:08AM +0300, Nickolay Goppen wrote:
+> DMA_PREP_CMD told a DMA controller driver that the data passed to the
+> DMA API is command data, requiring a controller-specific descriptor
+> format.  Its only user was the qpic NAND driver talking to bam_dma,
+> which now uses the driver-private BAM_DMA_PREP_CMD flag anchored at
+> DMA_PREP_VENDOR.  No driver uses the generic flag anymore, so drop it
+> from enum dma_ctrl_flags together with its documentation.
+>
+> No functional change.
+>
+> Signed-off-by: Nickolay Goppen <setotau@mainlining.org>
+> ---
 
-  # mount -t ntfs /dev/vda /mnt
-  # mount -o remount,uid=1000,windows_names /dev/vda /mnt
-  # grep -c 'uid=1000.*windows_names' /proc/mounts
-  0
-  # touch /mnt/PRN
-  # ls /mnt
-  PRN
+Reviewed-by: Frank Li <Frank.Li@nxp.com>
 
-Start the context of a remount from the options of the mounted volume
-and copy the parsed options to the volume at the end of
-ntfs_reconfigure().  uid, gid and the masks then apply to the inodes
-that are read after the remount.
-
-The character set and the case sensitivity cannot change while the
-volume is mounted.  Accept them with the value in use, which mount(8)
-passes on every remount, and refuse another value, as
-streams_interface and mft_zone_multiplier do.
-
-Fixes: 6251f0b0de7d ("ntfs: update super block operations")
-Signed-off-by: Yifan Feng <evanfengff@gmail.com>
----
-On ntfs-next (b327e561ac1e). Tested in QEMU (arm64) on a volume made by
-mkntfs. Before: of 62 option cases, 40 were accepted by a remount and
-not applied. After: the options are applied, shown in /proc/mounts and
-take effect (owner and mode of a file without stored Linux metadata,
-system files in listings, the windows_names check, discards on
-truncate, allocation of holes, setfacl after remount,acl); 6 cases are
-refused on purpose (iocharset, nocase, streams_interface). A remount
-without options and "mount -o remount,ro <dir>", which passes all
-printed options, keep every option. A refused remount changes nothing.
-Remounts in a loop while three processes use the volume, and all of
-the above on a kernel with KASAN and lockdep: no report.
-Inodes that are in memory, the root directory among them, keep their
-owner and mode until they are read again; ntfs3 behaves the same way.
-Found and written with the help of an AI coding assistant.
-
- fs/ntfs/super.c | 50 +++++++++++++++++++++++++++++++++++++++++++++++++
- 1 file changed, 50 insertions(+)
-
-diff --git a/fs/ntfs/super.c b/fs/ntfs/super.c
-index c091825e2c70..dd0bb7fcc3ef 100644
---- a/fs/ntfs/super.c
-+++ b/fs/ntfs/super.c
-@@ -168,6 +168,14 @@ static int ntfs_parse_param(struct fs_context *fc, struct fs_parameter *param)
- 		break;
- 	case Opt_nls:
- 	case Opt_charset:
-+		if (fc->purpose == FS_CONTEXT_FOR_RECONFIGURE) {
-+			if (!strcmp(param->string,
-+				    NTFS_SB(fc->root->d_sb)->nls_map->charset))
-+				break;
-+			ntfs_warning(fc->root->d_sb,
-+				     "Cannot change iocharset on remount.");
-+			return -EINVAL;
-+		}
- 		if (vol->nls_map)
- 			unload_nls(vol->nls_map);
- 		vol->nls_map = load_nls(param->string);
-@@ -295,6 +303,30 @@ static int ntfs_parse_param(struct fs_context *fc, struct fs_parameter *param)
- 	return 0;
- }
- 
-+static const unsigned int ntfs_option_flags[] = {
-+	NV_ShowSystemFiles, NV_CaseSensitive, NV_SysImmutable,
-+	NV_ShowHiddenFiles, NV_HideDotFiles, NV_CheckWindowsNames, NV_Discard,
-+	NV_DisableSparse, NV_NativeSymlinkRel, NV_SymlinkNative,
-+	NV_StreamsWindows,
-+};
-+
-+static void ntfs_copy_options(struct ntfs_volume *to,
-+			      const struct ntfs_volume *from)
-+{
-+	int i;
-+
-+	to->uid = from->uid;
-+	to->gid = from->gid;
-+	to->fmask = from->fmask;
-+	to->dmask = from->dmask;
-+	to->on_errors = from->on_errors;
-+	to->mft_zone_multiplier = from->mft_zone_multiplier;
-+	to->preallocated_size = from->preallocated_size;
-+	for (i = 0; i < ARRAY_SIZE(ntfs_option_flags); i++)
-+		assign_bit(ntfs_option_flags[i], &to->flags,
-+			   test_bit(ntfs_option_flags[i], &from->flags));
-+}
-+
- static int ntfs_sync_volume_dirty_state(struct ntfs_volume *vol);
- 
- static int ntfs_reconfigure(struct fs_context *fc)
-@@ -305,6 +337,11 @@ static int ntfs_reconfigure(struct fs_context *fc)
- 
- 	ntfs_debug("Entering with remount");
- 
-+	if (NVolCaseSensitive(fc->s_fs_info) != NVolCaseSensitive(vol)) {
-+		ntfs_warning(sb, "Cannot change case sensitivity on remount.");
-+		return -EINVAL;
-+	}
-+
- 	err = sync_filesystem(sb);
- 	if (err) {
- 		ntfs_warning(sb, "Failed to sync the filesystem.");
-@@ -415,6 +452,17 @@ static int ntfs_reconfigure(struct fs_context *fc)
- 		}
- 	}
- 
-+	ntfs_copy_options(vol, fc->s_fs_info);
-+	if (fc->sb_flags & SB_POSIXACL)
-+		sb->s_flags |= SB_POSIXACL;
-+	if (NVolDisableSparse(vol))
-+		vol->preallocated_size = 0;
-+	if (NVolDiscard(vol) && !bdev_max_discard_sectors(sb->s_bdev)) {
-+		ntfs_warning(sb,
-+			"Discard requested but device does not support discard.  Discard disabled.");
-+		NVolClearDiscard(vol);
-+	}
-+
- 	ntfs_debug("Done.");
- 	return 0;
- }
-@@ -3008,6 +3056,8 @@ static int ntfs_init_fs_context(struct fs_context *fc)
- 
- 	NVolSetShowHiddenFiles(vol);
- 	NVolSetCaseSensitive(vol);
-+	if (fc->purpose == FS_CONTEXT_FOR_RECONFIGURE)
-+		ntfs_copy_options(vol, NTFS_SB(fc->root->d_sb));
- 	init_rwsem(&vol->mftbmp_lock);
- 	init_rwsem(&vol->lcnbmp_lock);
- 	mutex_init(&vol->volume_label_lock);
-
-base-commit: b327e561ac1e6a63d6a718ea05534089d68a1534
--- 
-2.39.3 (Apple Git-146)
-
+>  Documentation/driver-api/dmaengine/provider.rst | 10 ----------
+>  drivers/dma/qcom/bam_dma.c                      |  2 +-
+>  include/linux/dmaengine.h                       |  4 ----
+>  3 files changed, 1 insertion(+), 15 deletions(-)
+>
+> diff --git a/Documentation/driver-api/dmaengine/provider.rst b/Documentation/driver-api/dmaengine/provider.rst
+> index be47852e5a0f..eb1027d15235 100644
+> --- a/Documentation/driver-api/dmaengine/provider.rst
+> +++ b/Documentation/driver-api/dmaengine/provider.rst
+> @@ -602,16 +602,6 @@ DMA_CTRL_REUSE
+>
+>    - Terminating the channel
+>
+> -- DMA_PREP_CMD
+> -
+> -  - If set, the client driver tells DMA controller that passed data in DMA
+> -    API is command data.
+> -
+> -  - Interpretation of command data is DMA controller specific. It can be
+> -    used for issuing commands to other peripherals/register reads/register
+> -    writes for which the descriptor should be in different format from
+> -    normal data descriptors.
+> -
+>  - DMA_PREP_REPEAT
+>
+>    - If set, the transfer will be automatically repeated when it ends until a
+> diff --git a/drivers/dma/qcom/bam_dma.c b/drivers/dma/qcom/bam_dma.c
+> index 470a6c1e555f..7e2cd8261588 100644
+> --- a/drivers/dma/qcom/bam_dma.c
+> +++ b/drivers/dma/qcom/bam_dma.c
+> @@ -713,7 +713,7 @@ static struct dma_async_tx_descriptor *bam_prep_slave_sg(struct dma_chan *chan,
+>  		unsigned int curr_offset = 0;
+>
+>  		do {
+> -			if (flags & (DMA_PREP_CMD | BAM_DMA_PREP_CMD))
+> +			if (flags & BAM_DMA_PREP_CMD)
+>  				desc->flags |= cpu_to_le16(DESC_FLAG_CMD);
+>
+>  			desc->addr = cpu_to_le32(sg_dma_address(sg) +
+> diff --git a/include/linux/dmaengine.h b/include/linux/dmaengine.h
+> index 74166a8bb289..de499758cecc 100644
+> --- a/include/linux/dmaengine.h
+> +++ b/include/linux/dmaengine.h
+> @@ -187,9 +187,6 @@ struct dma_vec {
+>   *  on the result of this operation
+>   * @DMA_CTRL_REUSE: client can reuse the descriptor and submit again till
+>   *  cleared or freed
+> - * @DMA_PREP_CMD: tell the driver that the data passed to DMA API is command
+> - *  data and the descriptor should be in different format from normal
+> - *  data descriptors.
+>   * @DMA_PREP_REPEAT: tell the driver that the transaction shall be automatically
+>   *  repeated when it ends until a transaction is issued on the same channel
+>   *  with the DMA_PREP_LOAD_EOT flag set. This flag is only applicable to
+> @@ -214,7 +211,6 @@ enum dma_ctrl_flags {
+>  	DMA_PREP_CONTINUE = (1 << 4),
+>  	DMA_PREP_FENCE = (1 << 5),
+>  	DMA_CTRL_REUSE = (1 << 6),
+> -	DMA_PREP_CMD = (1 << 7),
+>  	DMA_PREP_REPEAT = (1 << 8),
+>  	DMA_PREP_LOAD_EOT = (1 << 9),
+>
+>
+> --
+> 2.56.1
+>
