@@ -1,65 +1,56 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797264375;
-	b=Iz/r4pcjMXY/RtupAt3/ZgEM6IpE9dCQ3WD6zx2mFiCSfOruBlSJ72X+5si7GEGnSGiE
-	 8Dz3X2jAM+Hu4sAy5MjNfNfgs9g5/uMBXLzPEmtfmncv5jT6k0bZ7ubtHC1xBZPpfqfrd
-	 XWW5BZp6CKQExKMJ2F44OaKruqAdNyWcL7hpqyLQUd3mUxYyQrwQS21zYp1jDlzhuzhdr
-	 TpF+QeHgvAAj4N0zYAnr2uetJUWeTPaQksWaHnwB6IkM1u4oCmDHD7sppIQ8N3W963ERh
-	 HRLEs2iqxk2J44IZy3Y1znDTKV/BSHC13u82tZGidIQUoUqZZ8Z81q64wT4geMDrZWQ==
+	t=1797264403;
+	b=ORSGz+DUptmPkCyoJT6jlemZoqtR102d35i8QdaCgyIs5pysR0KgwBKluedbldmAN4hZ
+	 7kn4KtA91OGQs8l5URasX3N5xgo2Ise8Sp6H7EtfPX/ISQfXFBZdZ9WZOLvv4fPnwTl7X
+	 uXpFQzKiG/iZAUh1FtYiMeDEEoK+mR7ZuiJ9rONNDwv/5HNWucvBppDuf7ccZNN84m06u
+	 5tSJdp3x6CMu1cpxfFx0Nc2L0/npeh5oeh1sr2AJPs2IGkfJ4QOVV13JnUtwTmprHo60d
+	 232dET2whQ4oyul1rqVhMLxoTMtCP1BvGfZllOZ5NNvQY1AMfar3+oSxcKHiaTWkPPg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797264375;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797264403;
 	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
 	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=aq4r53o/bwBjaHTy/0e3DMT7KpEJPc5v7I4M4O+Yzdo=;
-	b=Wr6YbwpqIQH8ygH8/52oIVZIKm78/BCk0MT1WdNVA28M+GXWrRZeR1lpdodQQ79YBERV
-	 ecxTRoXfMTI+KRmZZD9olwydFP1+bIPtRiQiRxIMb7JC/f2RWW0YSZSQjCjXlaUIJKAcV
-	 lGjmGERerTPpfw88VuV4raM3zvA0gZlwcsTH0dNjhVVFjAHzIUWA7Un9j0m8ykZMxyYsg
-	 TTGSV2REvwGrg10yPXB7fRq4E+Sb7kcp5bEL1v1uzfkaa+FW5hFdScfjxK4eO2UiQB6gT
-	 dS3zIAIT3K2+YtDm2iLfnXhkO3HvrdYKJmDKuQOwSz3cIxPWCZaU03v/8Lnp+y4M7+A==
+	bh=2gwUrbyu7c75hha//7J2wZD3NmeIaZsiMUD9EtszSBg=;
+	b=ucEYOBUqR4irmub5RK7YublwmDVoVJ3VF0vQxXjKIHC/F7GOTu8Py8yJs6D9nEWVV7ik
+	 ebXxypFhtjLfvyt1DmKQbGW/K1WqOc6pmsKvuWanr1r+K4RbJOkaplPKccYE0MN93CFsM
+	 v4VlNMtp0/7LDRgF2dMHQpS45ci3yhxuLA2JMVyifdDG7elStDw6QeUt86wEBVYk/Oqex
+	 kpmowExATZQmK8Fb+la39J7CyJ+XhwN7nMlIj/qsai95of8MoFYHfVrSs/FLKc8jEQ4CU
+	 NYHk7nGeDN3Vdle59wbmnFsndUTVa0/wRwCYWSHkFrxSLLQpiK/5cOlPZIzE7WhYCNQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=crUf31kF;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="Xn5l/9GG";
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B075C606A327;
-	Mon, 14 Dec 2026 16:06:15 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 16FE8606A31D;
+	Mon, 14 Dec 2026 16:06:42 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=crUf31kF
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id DC7F61F01564;
-	Mon, 14 Dec 2026 16:06:12 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Xn5l/9GG
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 34E121F00936;
+	Mon, 14 Dec 2026 16:06:41 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797264375;
-	bh=aq4r53o/bwBjaHTy/0e3DMT7KpEJPc5v7I4M4O+Yzdo=;
+	s=k20260515; t=1797264402;
+	bh=2gwUrbyu7c75hha//7J2wZD3NmeIaZsiMUD9EtszSBg=;
 	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=crUf31kFty+p4tLZqX2lhxQ3bGU8H5TDD96xjDFSKlhbLqycGBWHbCNBPhfnaOmZ0
-	 LpHMyWfEhRfInM3ZmirEmNwfNFlGseNwuqlHMxtMzvZEz5xI9mE9TBLr8TfwPISaxM
-	 7A3FwNCA/SYkwlBdc0+Ao+PbnJbQd3EDrc2TUeg4kpjOPhsr7kQotPc5/joioskQVM
-	 AtkQ0SN4/gsazm7EOVcJRF06R/JMeJDtyNebDVl3Cua5ukH370S02MLM1yYLBMgePu
-	 g4PRg8mBarLxtZER6O67tqf/JEwrdksilhLTtvxdeSPX9qS9ay0+sJCVhxO+WGKnww
-	 9hWDjqk/O5+rQ==
-Date: Mon, 14 Dec 2026 16:06:09 +0000
+	b=Xn5l/9GGYwLNTEka23DK1cOx/J3OkAX9voHGMSx2FdU6la1aK7IYeqow5YH9lKBxs
+	 boKP3oZRfHEUsvU5HDlwkZQlirc26lSlwznQBNR41iK269qjD4KOVso1JiYSjGWY4a
+	 4LAjfnZykpi7Pa3RYyeHBXclExEVLtuFFyebPmspDsWOW0GTDGdUptU8cEwzGOO/Bh
+	 k9Harr8H4kQz77z7XZCS18AzBq6EOv4Kz38QGLKlX709F6t6eF7qpbvvvPJz0Ybv5p
+	 X+yefNPjymkHYBjJmOOJwG2o66dDYV2JzBN5V3relSIxZxP3U8tlybyLjPGmDMXxaF
+	 GVBC0STMgMr9g==
+Date: Mon, 14 Dec 2026 16:06:37 +0000
 From: Will Deacon <will@kernel.org>
-To: Vincent Donnefort <vdonnefort@google.com>
-Cc: Fuad Tabba <fuad.tabba@linux.dev>, Marc Zyngier <maz@kernel.org>,
-	Oliver Upton <oupton@kernel.org>, kvmarm@lists.linux.dev,
-	linux-arm-kernel@lists.infradead.org, linux-kernel@vger.kernel.org,
-	Joey Gouly <joey.gouly@arm.com>,
-	Suzuki K Poulose <suzuki.poulose@arm.com>,
-	Zenghui Yu <yuzenghui@huawei.com>,
-	Steffen Eiden <seiden@linux.ibm.com>,
-	Catalin Marinas <catalin.marinas@arm.com>,
-	Mark Rutland <mark.rutland@arm.com>,
-	Quentin Perret <qperret@google.com>
-Subject: Re: [PATCH] KVM: arm64: Retry a long-term pin of a protected guest
- page on -ENOMEM
-Message-ID: <ayAT8ZBHSnGbqChZ@willie-the-truck>
-References: <20261209082612.248647-1-fuad.tabba@linux.dev>
- <axpsPsUK67f2h7HA@google.com>
- <axx4FRMNEwMseO3Q@willie-the-truck>
- <CA+EHjTzgWUNkoB3vcqabjLxWmTHqfo2VV7P3mgbvoWkAw0MBfA@mail.gmail.com>
- <ax-3T4S_yZ1cfld9@google.com>
+To: Young-Jun Hong <nirvanah@nirvanahyj.com>
+Cc: stable@vger.kernel.org, Robin Murphy <robin.murphy@arm.com>,
+	"Joerg Roedel (AMD)" <joro@8bytes.org>,
+	linux-arm-kernel@lists.infradead.org, iommu@lists.linux.dev,
+	linux-kernel@vger.kernel.org
+Subject: Re: [PATCH 1/4] iommu/io-pgtable-arm: use inner shareable for Mali
+ LPAE on a non-coherent GPU
+Message-ID: <ayAUDT-JMKQjWHBn@willie-the-truck>
+References: <20261106054210.2893230-1-nirvanah@nirvanahyj.com>
+ <20261106054210.2893230-2-nirvanah@nirvanahyj.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -71,45 +62,58 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-In-Reply-To: <ax-3T4S_yZ1cfld9@google.com>
+In-Reply-To: <20261106054210.2893230-2-nirvanah@nirvanahyj.com>
 
-On Mon, Dec 14, 2026 at 09:30:55AM +0000, Vincent Donnefort wrote:
-> On Mon, Dec 14, 2026 at 07:54:13AM +0000, Fuad Tabba wrote:
-> > On Fri, 11 Dec 2026 at 22:24, Will Deacon <will@kernel.org> wrote:
-> > >
-> > > On Thu, Dec 10, 2026 at 09:09:18AM +0000, Vincent Donnefort wrote:
-> > > > On Wed, Dec 09, 2026 at 08:26:12AM +0000, Fuad Tabba wrote:
-> > > > > KVM resolves a protected VM's stage-2 fault by taking a long-term pin
-> > > > > on the page and donating it to the guest. For a page in CMA or
-> > > > > ZONE_MOVABLE, GUP pins it, finds that it has to migrate the folio, and
-> > > > > drops the pin to do so. However, if another vCPU's pin_user_pages()
-> > > > > holds its pin on the same folio, the migration fails and
-> > > > > pin_user_pages() returns -ENOMEM to the vCPU that was migrating it.
-> > > > > That vCPU's KVM_RUN then fails.
-> > > > >
-> > > > > Rather than return to the guest to take the fault again, which would
-> > > > > repeat for as long as something else holds a reference to the page,
-> > > > > retry the call once under the mmap write lock. Other vCPUs make the call
-> > > > > under the mmap read lock, so they are kept out of pin_user_pages()
-> > > > > during the retry. A second -ENOMEM fails KVM_RUN as before.
-> > > >
-> > > > It feels like we might as well take the write lock directly? The hypervisor
-> > > > abort path is serialized anyway.
-> > >
-> > > Is it? It really shouldn't be, so I'd rather fix that than make it worse.
-> > > Which serialisation are you referring to?
+On Fri, Nov 06, 2026 at 02:41:48PM +0900, Young-Jun Hong wrote:
+> io-pgtable marks every ARM_MALI_LPAE PTE outer shareable (SH = 2). Outer
+> shareability is only meaningful when the GPU sits behind a coherent
+> interconnect, i.e. when the page-table walk is coherent (cfg.coherent_walk,
+> which panfrost sets from the dma-coherent DT property). The vendor kbase
+> driver on a non-coherent Exynos 5422 (COHERENCY_NONE) never uses outer
+> shareable: its PTEs are non-shareable or inner shareable.
 > 
->   mmu_lock
->     host_lock_component
->        guest_lock_component
+> On Exynos 5422 (Mali-T628 MP6, ARMv7 LPAE, not IO-coherent) the outer
+> shareable attribute hangs the whole SoC when a large GPU buffer is first
+> used under GPU bandwidth load and memory pressure: 0 of 22 runs survived
+> with SH = 2, 3 of 3 with inner shareable. Non-shareable also avoids the
+> hang but breaks global atomics between the two core groups, so use inner
+> shareable for a non-coherent Mali; coherent configurations are unchanged.
+> Sustained GPU copy bandwidth also rises from 6.3 to 7.7 GB/s.
 > 
-> That's why I am not sure the read_lock before really changes anything.
+> Tested on Samsung ARTIK 10 (Exynos 5422) with panfrost and Mesa Rusticl:
+> hang reproducer clean, OpenCL accuracy suite 96/96, no GPU faults over
+> several days of use.
+> 
+> The analysis, the code and this changelog were produced with Claude
+> Code (Anthropic), a coding assistant.
+> 
+> Fixes: 7618e4790982 ("iommu/io-pgtable-arm: Improve attribute handling")
+> Cc: stable@vger.kernel.org
+> Signed-off-by: Young-Jun Hong <nirvanah@nirvanahyj.com>
+> ---
+>  drivers/iommu/io-pgtable-arm.c | 7 +++++++
+>  1 file changed, 7 insertions(+)
+> 
+> diff --git a/drivers/iommu/io-pgtable-arm.c b/drivers/iommu/io-pgtable-arm.c
+> index 476c0e25631a..0e7b2edd9ca1 100644
+> --- a/drivers/iommu/io-pgtable-arm.c
+> +++ b/drivers/iommu/io-pgtable-arm.c
+> @@ -565,6 +565,13 @@ static arm_lpae_iopte arm_lpae_prot_to_pte(struct arm_lpae_io_pgtable *data,
+>  	 */
+>  	if (prot & IOMMU_CACHE && data->iop.fmt != ARM_MALI_LPAE)
+>  		pte |= ARM_LPAE_PTE_SH_IS;
+> +	else if (data->iop.fmt == ARM_MALI_LPAE && !data->iop.cfg.coherent_walk)
+> +		/*
+> +		 * A non-coherent Mali must not mark its accesses outer
+> +		 * shareable; inner shareable keeps atomics consistent across
+> +		 * its core groups.
+> +		 */
+> +		pte |= ARM_LPAE_PTE_SH_IS;
+>  	else
+>  		pte |= ARM_LPAE_PTE_SH_OS;
 
-Sorry, I thought you were saying that the whole vcpu-exit-to-host path
-was serialised. The host/guest lock above are only taken when we actually
-call back into EL2 to install the new mapping, right? For the concurrent
-faulting case we're talking about here, I think the mappings tree should
-avoid that, so it's really just the mmu_lock that is the pain and I'd
-rather not make it worse.
+It would be great to have somebody more familiar with Mali take a look
+at this. It doesn't make sense to me from an architectural perspective,
+but when did we ever let that get in the way of a GPU driver?
 
 Will
