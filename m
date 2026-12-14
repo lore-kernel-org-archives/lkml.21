@@ -1,73 +1,65 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.210.70
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797275188;
-	b=SbjHWqsgSdSH7DquHhhF+tJDXrGlpH3Inu5HA/ug9DA9Vjj6PrAI6fvuCwqO+y6Hlncu
-	 LMvVM07DOf9Kj3wLDaV8ZyKSscnwcC5j1ugExPogxQvYI4WxV+4TOrwf28BhnFZmSHKm9
-	 FfvZcftcO1elRW0P3jM7Wg+sH1Xh38COymN+PmKpFR+0IjxResW54Ep9vfeDZW28Ad+e7
-	 XhSa1WHzCT7Yh4XRRwaAw6USXJgyOSaP2FD73pwMXzFv2fOXxStO6clgVzb/yQ2iLWiHa
-	 wfTMwpfPQXUf/Lod8Ow1Wyl78MDzkIbDC67nC4E4WuRMk+PUpQSGWDf0xBxBGyRtgLg==
+	t=1797275213;
+	b=L7cIWEbcXjLvba1emJIdLg2MrvkxJVPPCe9WtgHGJ8FTB/+OZNKyA7xB36pTxVvdtxo8
+	 30QGdokHTqqGXw92N8EZBRMkX+QxkHJo8PZabVmOgvERIKEnDV0psO/NtuMUEz0syHfmo
+	 9/yNoykbIITBU515ZiJtZkFqGLzh+5r4/r1Rx8cKe4SS8S39PCUJwE+ab+mfvkt003Mf5
+	 mxE/aNgZQOikoEXUU+MCbKHRK0ZJz/YT/kGv3yKXVkWGytXMw6RjBQQrIsKudM8wgDDKu
+	 osqWgFxRRaBeITPnMtAPb1Lmlj/sL5XtjVlJIeQkxLZKtUecTUMInnFPEZM+nQFL08A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797275188;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Gm-Message-State:X-Received:Date:In-Reply-To:Mime-Version:
-	 References:X-Mailer:Message-ID:Subject:From:To:Cc:Content-Type;
-	bh=yZ5dIqCWqW26zjvpOKBZZYeZ1KCRlwzWlpJwaMze9Fk=;
-	b=2buNcuKD9r0AyjCeqDjS8h4LfgGyKTKiSoqJkB8S2reTA3XuLrOSZxCqMXof63o1OsCW
-	 C3MKw5GxkMSM4aLXJ8f5+rFt7WxPcHxm59swkSK8gv3FJDOKdfRXkZSoGO3A41qgTgHV8
-	 ejiineY+5Sv27HZiRBr1YZedqE9H3doIWIlKBBDt9os5egjzJebV4HL3Ru/Cq9pv6N+rO
-	 GS30WUd6PDO24PkfXiwcrQ07IbJeirLNB1dc7khTnvLtRla9s016g2ck6eigl0T4hGNlX
-	 im22eM4gVPesPuVlTmFcnAuj96cDPIXeDuqglP5w26opbtKKzKL69E3rkj6QkpHHZFA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797275213;
+	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
+	 In-Reply-To:References:X-sashiko-severity:Content-Type:
+	 Content-Transfer-Encoding:MIME-Version;
+	bh=iy0Y7pudZ63od84Fu8M+WagP1HI/WLfsPXiIGwe/SUk=;
+	b=wpGygfZWDzHa/N1vaSGoO+4EUvCihTjGYsAel3tYuhcQmU+7j++wCeN73eUjY1Pg9Rfa
+	 IxqJgVKJ8arkYBskiguHLSaOq0bSjSs41TivJXII2IdCEzF3zUx0snl3pd34+5xP24Ene
+	 zoJ/rjFRINy74rTM00qtRwvn0LxZzR7/KVJceGoxqIGj6g8TWQ/n/29FGfGHEiOR2s3Uj
+	 SdGG6B2nELi3MNXTictnHSWZm0iF63RWz8A1Ca2XmolunBrkGFvB37P1t1TK2SjlGVtg8
+	 7xqgCPYuFDD9FccjfkkO1K8ZbyCCGhL6rZPLYUxwXECSSRI+swBxVJhWatm8rDvZ+zg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=google.com;
-	spf=pass smtp.mailfrom=flex--vipinsh.bounces.google.com;
-	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=VrDQaDaT;
-	arc=none smtp.remote-ip=209.85.210.70
-Received: from mail-ot1-f70.google.com (mail-ot1-f70.google.com [209.85.210.70])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=nsSKeXQP;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DE690606A339
-	for <linux-kernel@vger.kernel.org>; Mon, 14 Dec 2026 19:06:27 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org DE690606A339
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=flex--vipinsh.bounces.google.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 44D59606A31D;
+	Mon, 14 Dec 2026 19:06:52 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=VrDQaDaT
-Received: by mail-ot1-f70.google.com with SMTP id 46e09a7af769-861598e3f88so4778831a34.3
-        for <linux-kernel@vger.kernel.org>; Mon, 14 Dec 2026 11:06:27 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=google.com; s=20260707; t=1797275187; x=1797879987; darn=vger.kernel.org;
-        h=content-type:cc:to:from:subject:message-id:references:mime-version
-         :in-reply-to:date:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=yZ5dIqCWqW26zjvpOKBZZYeZ1KCRlwzWlpJwaMze9Fk=;
-        b=VrDQaDaT2ZAxnKz2ZBb83EfsOwd5PyBBKTaHCZMVzFWlu2xFNX281zddiVwuTHBYVE
-         yRIukbii9Ac9moTl1WUw0b8ZO1fv6mJXwVhiZ+NPbymsEtpzqOhahlDmdoKI9o60ujXn
-         HR3etMfaSwGPMCjs5/VXmHvx6MwtXFEubo1FnJzNVdog4t3Irp+HBnvmlOyULcOKlzBN
-         z++2pdwUmadzy1KHJQu6KYeD2jd8Coo3yRsFn/7byUNmOIUjUOxdw6XQzjAsK4mrYecF
-         9LHw0e2zlmCY9dGhZ5otSadyDBscDtVfFFt6Yb2SliIyf3vFriT1vei6UW/e4y1rXPG7
-         TFkg==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797275187; x=1797879987;
-        h=content-type:cc:to:from:subject:message-id:references:mime-version
-         :in-reply-to:date:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=yZ5dIqCWqW26zjvpOKBZZYeZ1KCRlwzWlpJwaMze9Fk=;
-        b=sSDjoodhiNGEQtAr/ywp2mqdoMuizBJzHHV9LHV00eYoSt9pSrfGXvym5KV7bmBSOP
-         +81cp/0UYKAOdCBQQ4OGtPTWnARaH00d8f4v8FC0GaBd7cLpJQCvZOvS3Pha5zu30DV2
-         slSr3VtBdq+CmFYVPyzken0txqK0GDSgv3zeL7Q91MNKGgzVM9VcZvupVy5VPUg/HqIM
-         bgpd6DD7NHPy+Er+H9IsrbMkGBe33vWSZGnEP6znfNlb/dy1DdLnd4mKWhO/nXB0MyY0
-         PKdxpKzzRb1/5ol4W+Agm2nKCh6nUFdx2R9CURedcTH+pNHr5XaiOzLLmv4fVGt4OGfO
-         akow==
-X-Gm-Message-State: APuU4Z8c4K45GFeJ7iIN2M3/0NuT2RXxK3W1Qa04dc4XuH9O1pe6zquP
-	5E1vrt/qevVx+u5FipCbWz29YXgeQ1g8/4wk8gghgcQMQEJJmwbCI+RBSpAOc1JPCWTD3R3ILdk
-	eOvz+hky4hA==
-X-Received: from iliy3.prod.google.com ([2002:a05:6e02:1183:b0:520:6d86:da98])
- (user=vipinsh job=prod-delivery.src-stubby-dispatcher) by 2002:a05:6820:81e:b0:71a:e1a9:4b74
- with SMTP id 006d021491bc7-71c6250a296mr6618131eaf.72.1797275186638; Mon, 14
- Dec 2026 11:06:26 -0800 (PST)
-Date: Mon, 14 Dec 2026 11:06:11 -0800
-In-Reply-To: <20261214-vfio-selftests-config-v1-0-bab31945668e@google.com>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=nsSKeXQP
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 1B8301F00936;
+	Mon, 14 Dec 2026 19:06:51 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797275212;
+	bh=iy0Y7pudZ63od84Fu8M+WagP1HI/WLfsPXiIGwe/SUk=;
+	h=Subject:From:To:Cc:Date:In-Reply-To:References;
+	b=nsSKeXQPghaGcacjGA1S3MZi5iY4Yu87mZwCeFRqlMG77r1izJylXXV1/ujtfXBzh
+	 29USxAsw4leAgX5+ouh4DUsjQRJT7xJvOycn44FVc/CBa9Ua6Lwe+Tb1ZYjzkY/yRA
+	 68scKD5srdy15+ka+gTRhAfpmavMmsghMv+Z/9GV8EwmrfTBmfLTKBruQgwMMD2zp7
+	 dX7XjfzMOIo+iy53H8OFfl2/VUJqnvegNYC8AAPSbJ2/+YHNMTBcZ5mMOkzKXTGaC/
+	 K9zc2hkJ/s8VPRJyRnGvyafmNUnJVFPibR51oXBgYh01Olorn7XPzChr7pnkNV0PMZ
+	 StNR8KJ/TIz1A==
+Subject: Re: [PATCH net-next 1/4] dt-bindings: net: dsa: lan9303: document LED
+ subnodes
+From: netdev-bot+sashiko@kernel.org
+To: paul.louvel@bootlin.com
+Cc: andrew@lunn.ch, olteanv@gmail.com, davem@davemloft.net,
+ edumazet@kernel.org, kuba@kernel.org, pabeni@redhat.com, robh@kernel.org,
+ krzk+dt@kernel.org, conor+dt@kernel.org, Frank.Li@nxp.com, lee@kernel.org,
+ pavel@kernel.org, griffin@kroah.com, linusw@kernel.org, brgl@kernel.org,
+ woojung.huh@microchip.com, UNGLinuxDriver@microchip.com,
+ maxime.chevallier@bootlin.com, miquel.raynal@bootlin.com,
+ thomas.petazzoni@bootlin.com, pascal.eberhard@se.com, netdev@vger.kernel.org,
+ devicetree@vger.kernel.org, linux-leds@vger.kernel.org,
+ linux-kernel@vger.kernel.org, linux-gpio@vger.kernel.org
+Date: Mon, 14 Dec 2026 19:06:50 +0000
+Message-ID: <179727521065.3136.1006271780151528748@kernel.org>
+In-Reply-To: <20261210-lan9303-leds-feature-v1-1-9919377d2b93@bootlin.com>
+References: <20261210-lan9303-leds-feature-v1-1-9919377d2b93@bootlin.com>
+X-sashiko-severity: Low
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 8bit
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -76,104 +68,186 @@ List-Subscribe: <mailto:linux-kernel+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
-Mime-Version: 1.0
-References: <20261214-vfio-selftests-config-v1-0-bab31945668e@google.com>
-X-Mailer: b4 0.14.3
-Message-ID: <20261214-vfio-selftests-config-v1-1-bab31945668e@google.com>
-Subject: [PATCH 1/2] vfio: selftests: Add kernel config fragments
-From: Vipin Sharma <vipinsh@google.com>
-To: David Matlack <dmatlack@google.com>, Alex Williamson <alex@shazbot.org>, Shuah Khan <shuah@kernel.org>, 
-	Jonathan Corbet <corbet@lwn.net>, Shuah Khan <skhan@linuxfoundation.org>, 
-	Randy Dunlap <rdunlap@infradead.org>
-Cc: linux-kernel@vger.kernel.org, kvm@vger.kernel.org, 
-	linux-kselftest@vger.kernel.org, linux-doc@vger.kernel.org, 
-	Vipin Sharma <vipinsh@google.com>
-Content-Type: text/plain; charset="utf-8"
+MIME-Version: 1.0
 
-VFIO selftests do not have kselftest config fragments, so neither
-"make kselftest-merge" nor scripts/kconfig/merge_config.sh can enable the
-kernel options required to run the suite. In particular, CONFIG_IOMMUFD
-defaults to n and CONFIG_VFIO_DEVICE_CDEV defaults to !VFIO_GROUP, so
-iommufd test variants are skipped unless enabled manually.
+Thank you for your contribution! Sashiko AI review found more severe
+issue(s) in other patches of this series. This mail is only an FYI, in case
+you want to address the nit picks below when you respin.
 
-Add tools/testing/selftests/vfio/config along with arch-specific
-config.x86_64 and config.aarch64 fragments (picked up via
-config.$(UTS_MACHINE) by "make kselftest-merge"):
+Low priority / nit picks for your consideration:
 
-- config: VFIO, VFIO_PCI, VFIO_GROUP, VFIO_CONTAINER, VFIO_DEVICE_CDEV,
-  IOMMUFD, IOMMU_SUPPORT, PCI, PCI_MSI, PCI_IOV, and HUGETLBFS.
-- config.x86_64: Intel and AMD IOMMU drivers, IRQ_REMAP, and Intel IOMMU
-  debugfs (used by vfio_dma_mapping_test to inspect IOMMU page tables).
-- config.aarch64: ARM SMMUv3 (ARM_GIC_V3_ITS is selected automatically by
-  arm64 when PCI is enabled).
+- [Low] The new per-port schema in
+  Documentation/devicetree/bindings/net/dsa/smsc,lan9303.yaml only…
+- [Low] The binding limits the per-port LED index (`^led@[0-2]$`, `reg:
+  enum: [0, 1, 2]`) but never says what an index means on the…
+- [Low] Through leds/common.yaml, the binding allows `active-
+  high`/`active-low` on every `led@N`, and the example sets `active-…
+- [Low] dt-bindings: net: dsa: inconsistent 2-space indent in 4-space DTS
+  example
 
-Enabling VFIO_GROUP, VFIO_CONTAINER, IOMMUFD, and VFIO_DEVICE_CDEV
-together allows all five libvfio IOMMU modes (iommufd, vfio_type1v2,
-vfio_type1, iommufd_compat_type1v2, and iommufd_compat_type1) to run on
-the same kernel. Leave out CONFIG_IOMMUFD_VFIO_CONTAINER, which depends on
-!VFIO_CONTAINER and is not needed since the iommufd_compat modes open
-/dev/iommu directly.
+--
 
-Whitelist config and config.* in tools/testing/selftests/vfio/.gitignore
-so the fragments are tracked by git.
+dt-bindings: net: dsa: lan9303: document LED subnodes
 
-Signed-off-by: Vipin Sharma <vipinsh@google.com>
----
- tools/testing/selftests/vfio/.gitignore     |  2 ++
- tools/testing/selftests/vfio/config         | 11 +++++++++++
- tools/testing/selftests/vfio/config.aarch64 |  1 +
- tools/testing/selftests/vfio/config.x86_64  |  7 +++++++
- 4 files changed, 21 insertions(+)
+This adds a per-port schema to the smsc,lan9303 binding. It describes an
+optional leds subnode with up to three led@N children, each referencing
+leds/common.yaml. The MDIO managed mode example gets LED nodes on port@1
+and port@2.
 
-diff --git a/tools/testing/selftests/vfio/.gitignore b/tools/testing/selftests/vfio/.gitignore
-index fc14bc18bcd8..527b9d9c79a7 100644
---- a/tools/testing/selftests/vfio/.gitignore
-+++ b/tools/testing/selftests/vfio/.gitignore
-@@ -8,4 +8,6 @@
- !*.mk
- !.gitignore
- !Makefile
-+!config
-+!config.*
- !settings
-diff --git a/tools/testing/selftests/vfio/config b/tools/testing/selftests/vfio/config
-new file mode 100644
-index 000000000000..b14da872dc08
---- /dev/null
-+++ b/tools/testing/selftests/vfio/config
-@@ -0,0 +1,11 @@
-+CONFIG_HUGETLBFS=y
-+CONFIG_IOMMU_SUPPORT=y
-+CONFIG_IOMMUFD=y
-+CONFIG_PCI=y
-+CONFIG_PCI_IOV=y
-+CONFIG_PCI_MSI=y
-+CONFIG_VFIO=y
-+CONFIG_VFIO_CONTAINER=y
-+CONFIG_VFIO_DEVICE_CDEV=y
-+CONFIG_VFIO_GROUP=y
-+CONFIG_VFIO_PCI=y
-diff --git a/tools/testing/selftests/vfio/config.aarch64 b/tools/testing/selftests/vfio/config.aarch64
-new file mode 100644
-index 000000000000..83d144ae08d0
---- /dev/null
-+++ b/tools/testing/selftests/vfio/config.aarch64
-@@ -0,0 +1 @@
-+CONFIG_ARM_SMMU_V3=y
-diff --git a/tools/testing/selftests/vfio/config.x86_64 b/tools/testing/selftests/vfio/config.x86_64
-new file mode 100644
-index 000000000000..f1739e3e34b3
---- /dev/null
-+++ b/tools/testing/selftests/vfio/config.x86_64
-@@ -0,0 +1,7 @@
-+CONFIG_AMD_IOMMU=y
-+CONFIG_DEBUG_FS=y
-+CONFIG_INTEL_IOMMU=y
-+CONFIG_INTEL_IOMMU_DEBUGFS=y
-+CONFIG_INTEL_IOMMU_DEFAULT_ON=y
-+CONFIG_IOMMU_DEBUGFS=y
-+CONFIG_IRQ_REMAP=y
+> diff --git a/Documentation/devicetree/bindings/net/dsa/smsc,lan9303.yaml b/Documentation/devicetree/bindings/net/dsa/smsc,lan9303.yaml
+> index 42f8473538a07..afb67b03823fa 100644
+> --- a/Documentation/devicetree/bindings/net/dsa/smsc,lan9303.yaml
+> +++ b/Documentation/devicetree/bindings/net/dsa/smsc,lan9303.yaml
+> @@ -47,6 +47,42 @@ unevaluatedProperties: false
+>  allOf:
+>    - $ref: dsa.yaml#
+>  
+> +patternProperties:
+> +  "^(ethernet-)?ports$":
+> +    type: object
+> +    additionalProperties: true
+> +    patternProperties:
+> +      "^(ethernet-)?port@[1-2]$":
+> +        type: object
+> +        description: Ethernet switch ports
+> +
+> +        $ref: dsa-port.yaml#
+
+[Severity: Low]
+Should this pattern also cover port@0?
+
+The binding references dsa.yaml# and not dsa.yaml#/$defs/ethernet-ports.
+The ports object here also has additionalProperties: true. As a result,
+port@0 only matches the bare type: object rule from ethernet-switch.yaml.
+port@0 is the CPU port, and it carries the ethernet phandle in both
+examples and in imx53-kp-hsc.dts.
+
+Ports 1-2 are now checked against dsa-port.yaml with
+unevaluatedProperties: false. On port@0, these would still pass
+dt_binding_check and dtbs_check:
+
+  - a misspelled ethernet, phy-mode or fixed-link property
+  - a leds node with any led@N
+
+With the later driver patch, a leds node on port@0 would be silently
+ignored. lan9303_leds_setup() only walks dsa_switch_for_each_user_port(),
+and lan9303_led_setup() rejects port_num < 1.
+
+Other DSA bindings cover every port, for example renesas,rzn1-a5psw.yaml
+(port@[0-4]) and the $defs/ethernet-ports block in dsa.yaml
+(port@[0-9a-f]+).
+
+Could port@[0-2] be matched against dsa-port.yaml, with the leds child
+forbidden on port@0 if that is intended? The in-tree imx53-kp-hsc.dts
+only uses reg, label and ethernet on its ports.
+
+The commit message says "Describe the LEDs in the Device Tree bindings".
+It doesn't mention that validation of the user ports gets stricter while
+the CPU port is left out.
+
+> +
+> +        properties:
+> +          leds:
+> +            type: object
+> +
+> +            properties:
+> +              '#address-cells':
+> +                const: 1
+> +              '#size-cells':
+> +                const: 0
+> +
+> +            patternProperties:
+> +              "^led@[0-2]$":
+> +                type: object
+> +                $ref: /schemas/leds/common.yaml#
+> +                properties:
+> +                  reg:
+> +                    enum: [0, 1, 2]
+
+[Severity: Low]
+Could the binding say what the LED index means on this device?
+
+Neither leds nor led@N has a description. ethernet-controller.yaml says
+the reg index is "really driver dependent", so the device binding seems
+like the place to define it.
+
+In the later driver patch, lan9303_led_pin() maps reg N on port P to the
+physical pin LED((P-1)*3+N). That gives LED0-2 for port 1 and LED3-5 for
+port 2:
+
+    (port_num - 1) * LAN9303_NBR_LEDS_PER_PORT + led_num
+
+The binding doesn't describe this mapping. It also doesn't say that each
+pin's hardware function comes from one chip-global LED_FUN preset, or that
+the pins are shared with GPIO/strap functions.
+
+As it stands, a reader can't tell from the binding which physical pins
+reg = <0> and reg = <2> in the example refer to.
+
+> +                required:
+> +                  - reg
+> +                unevaluatedProperties: false
+
+[ ... ]
+
+> @@ -112,11 +149,50 @@ examples:
+>                  port@1 {
+>                      reg = <1>;
+>                      label = "lan1";
+> +
+> +                    leds {
+> +                      #address-cells = <1>;
+> +                      #size-cells = <0>;
+> +
+> +                      led@0 {
+> +                        reg = <0>;
+> +                        color = <LED_COLOR_ID_GREEN>;
+> +                        function = LED_FUNCTION_LAN;
+> +                        linux,default-trigger = "netdev";
+> +                        active-high;
+
+[Severity: Low]
+The rest of this example uses four-space indentation at every nesting
+level: mdio, switch@0, ports, and each port@N.
+
+The new leds nodes under port@1 and port@2 switch to two-space
+indentation. That covers #address-cells, #size-cells, the led@0 and
+led@2 nodes, and their properties.
+
+There is no runtime impact. However, binding examples are expected to
+use a consistent four-space indent, and indentation style checks on
+the bindings will flag the mismatch. The mix also makes the nesting
+under port@N harder to read.
+
+Could both leds blocks be re-indented to match the surrounding
+example?
+
+[Severity: Low]
+How does active-high relate to the reset strap on these pins?
+
+leds/common.yaml allows active-high and active-low on every led@N. The
+later driver patch reads the property in lan9303_led_setup():
+
+    led->active_low = !fwnode_property_read_bool(fwnode, "active-high");
+
+That value is only used in software/GPIO mode, via lan9303_gpio_set().
+Once the netdev trigger offloads the LED to hardware, the comment in
+lan9303_hw_control_set() says:
+
+    * If the LED is offloaded to hardware, open-drain/open-source depends
+    * upon the strap value sampled at reset.
+
+If active-high doesn't match the board strap on that pin, the LED would
+be inverted whenever it moves between hardware offload and software
+control. dt_binding_check can't catch that.
+
+Could the binding document that the DT polarity has to match the strap?
+It could also note that the driver defaults to active-low when neither
+property is set.
+
+> +                      };
+
+[ ... ]
 
 -- 
-2.56.1.987.g2ec0ab4260-goog
-
+Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261210-lan9303-leds-feature-v1-0-9919377d2b93%40bootlin.com
