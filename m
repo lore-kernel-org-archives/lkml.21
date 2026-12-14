@@ -1,53 +1,53 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797239282;
-	b=Lpefncotb/Bucq3lJII/K5HVsX91m5FP82RemCXhrHuE0nckbJ/P6i48tiYiSIpnVGvd
-	 LAH3FPr2JWWktZy7Lhjuev3UdWcJowtQK+PWBASxSHdIeSEBWjg0mNNFbn+YIlvgE07I2
-	 DFS6C07WNrmmI6eNo3BzCn6y6bkrg9s13pPKPlkGZGDMqaYQqpI6t0AeO3q0yvoj9CFuV
-	 hAtaIgwYDcK8FIcN0IijbELLiahKWrqUYJVlEoLo4FKGPKeo+6i0vdDePAwHke4GRSn5G
-	 jS2ExewMHh3PN0dWlnqDcp5Iqxxw9KYNMlPFFiuQHszZdmCdDnJ0NyKJLzhTmw9g85Q==
+	t=1797239284;
+	b=kcIogHbDBJZv2K1DovS3P9kbHdetY3ni0P/ZZkwQxqV30RdT6xoGACczdX5hchUVcgoR
+	 TI7jrivTagSSlckBi5dUKJC/s3MlqjLQyFZ8NK0XnBjJ7MdeD6a9fjwSdzkKYG4zNaGRq
+	 qBFlKOpERhT0XwvKyrb5/MzFVcM/Glrou1VvkPEIBwjZ31bhUOLD0ylqWd0LH726YXpJK
+	 ATaFPfOeSYX8riKRdVzNjxj/FjY2uaikHRo9UTsZwNiv9mCmCb+9m1heS0YW72tiNOUFg
+	 10+XD2qCvjAwWIbn7zogJAvLfjOdC3GvaLqQw8UsoACV0jl7K5pREfmN0bV5Sdjz6eQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797239282;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797239284;
 	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
 	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=hx6bybF/W1F1fYMA+5GZ72qAgXUEknUfGDzJ+gHya5g=;
-	b=IZduB4TtwvTZe2PzyJbV5/ChtI4oRaxs/l1PHFQdfo/uNzzqNaBWlc6/+5Gd7ZBehZiG
-	 XhWR0Pvh94J4SYCUf9qJVdTD9NQqwfw0UJxpYW6jWYZ/Q3/SHMYjlNktJs92O+ykShnQm
-	 q6O/dDKBChhQiH6vCwW8ZAmBf+Vwb71ObgsdtfOzA9pnKE29Pr8irodrCanLXWgyEmjv7
-	 0ftAAQP7d0UiJ8lPrcVkdtoEv/iu0PkmhDztp/6MUoZ5U6GUT1j83LbUplXV3nisUn/Ii
-	 C+Nezb4yeJiZk8I5J8CwJMkmjnoNFCYfJoZuWMrmiNhH11ttphJrXYfPSrfSg2jg2gg==
+	bh=ouDkjL+6z4n+mJ0QEDZnnzL6KiPC0Xq0bCZ2Lb32NDI=;
+	b=rrFz6u0ogmc9P8oTPUSIau0gzlI2dHrUT93pHbAMkR02p5E/lceHfGJpsK2u5hNe4Y0S
+	 BwTytz2EnIKZXBu7pHf4c0aIjFHYpSnZDAyQIymHlJRDvT4Q0Sm5vBtUd7ZfFSeFvsBBP
+	 OGES1826DLlLJ+M7zPji86EAo1RCpCs7z/LnttkYuXNwf1TM94u77W0OQPMBLXSlgWDg0
+	 VmgMSL+K2c+VJodwJt82OlAz8DDwrdBnbhNBC6JV3xfPFQh655n8MQkHP988ar2dX3h4O
+	 PUIf1G2aJCKQCdVcyJGAOjnGjSHtEvNsApyhanQ2FdyXX+20YqyrLvEA7JtDbkh2vPw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=RbqDmJjE;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="m/jMZPrS";
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5D5EC607189A;
-	Mon, 14 Dec 2026 09:08:02 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5B8146073957;
+	Mon, 14 Dec 2026 09:08:04 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=RbqDmJjE
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 904FE1F0180E;
-	Mon, 14 Dec 2026 09:08:01 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=m/jMZPrS
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 840F11F0282E;
+	Mon, 14 Dec 2026 09:08:03 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797239282;
-	bh=hx6bybF/W1F1fYMA+5GZ72qAgXUEknUfGDzJ+gHya5g=;
+	s=k20260515; t=1797239284;
+	bh=ouDkjL+6z4n+mJ0QEDZnnzL6KiPC0Xq0bCZ2Lb32NDI=;
 	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=RbqDmJjEK0cNSRxhCzuujvRsH4hShxh0NnFh8tPHUWdzvSXIckiP5wfAeFrX+4CdN
-	 OzF4gOAtT7ZLG824fXygs0qQIHwzY1uIhGGJ9Y/lnsS0jfu12eSU2rtZa5SymTrA//
-	 jgLQC4+QCu5AkaDICnfHwJyzKt0SOfnDDnLLYzVaCoIZnQNyLFED6mul6kdsc5s2Da
-	 2ymlQV93YKYdUqj2brz3aQ7++8H2+2nKxKc91Uu4UNV6goN0kf2muwzEw6EdG5odm2
-	 Hyg48YZ6EfnL+GE/yQUR6VT12BNGGZeivcC48xac9EsQ9ega5D0UP5s86er5xJObsN
-	 wMhFedtbZIUWQ==
-Date: Mon, 14 Dec 2026 10:07:59 +0100
+	b=m/jMZPrSMOft3BPgWQjmPyYrHQxcQz0zYw6qEJRX67xsoo9W281m6cEbv+ktjbOCg
+	 /t9RS6vV5aHlYTilu3dBjvK30VNa+GWPB8qtUSO/DtbPUAvNkv39MzkiWLDt5O5Aby
+	 CXCgdNNqRf1G70YEo+AnbXRBB111HCKvYKlwIyZkUoa3xI0RnDUDrdbMVCgTrJHIY1
+	 wcCh/85cCG9OLGBydSyMdSlL6oD7dETv4/TCbGUqQIq9VC52X58Inb/eKMrk5bxoEb
+	 EncaMD8rk8BADyI7nR9j0WqoJT1t/RPt/GmPNQ/MrKsbJI/HAzVvfIgMgzL2nWc5k5
+	 twLzcvXV+QJtw==
+Date: Mon, 14 Dec 2026 10:08:01 +0100
 From: Krzysztof Kozlowski <krzk@kernel.org>
-To: Hao Jiang <haojiang@stu.pku.edu.cn>
-Cc: Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>, linux-media@vger.kernel.org, 
-	Fabien Dessenne <fabien.dessenne@foss.st.com>, linux-kernel@vger.kernel.org, 
-	Mauro Carvalho Chehab <mchehab@kernel.org>
-Subject: Re: [PATCH] media: bdisp: disable IRQ and cancel timeout work
-Message-ID: <20261214-energetic-boisterous-cobra-0e42ab@quoll>
-References: <20261212092648.2752158-1-haojiang@stu.pku.edu.cn>
+To: Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>
+Cc: Andy Shevchenko <andy@kernel.org>, Jonathan Cameron <jic23@kernel.org>, 
+	linux-kernel@vger.kernel.org, stable@vger.kernel.org, linux-iio@vger.kernel.org, 
+	Nuno =?utf-8?B?U8Oh?= <nuno.sa@analog.com>, David Lechner <dlechner@baylibre.com>
+Subject: Re: [PATCH] iio: pressure: dlhl60d: initialize completion before IRQ
+Message-ID: <20261214-flawless-archetypal-bettong-feae18@quoll>
+References: <20261212035003.2884907-1-yuanfuxie@stu.pku.edu.cn>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -59,82 +59,86 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset=utf-8
 Content-Disposition: inline
-In-Reply-To: <20261212092648.2752158-1-haojiang@stu.pku.edu.cn>
+In-Reply-To: <20261212035003.2884907-1-yuanfuxie@stu.pku.edu.cn>
 
 
-On Sat, 12 Dec 2026 17:26:48 +0800, Hao Jiang wrote:
-> bdisp_remove() calls bdisp_unregister_device(), which frees the struct
-> v4l2_m2m_dev that bdisp_probe() allocated through v4l2_m2m_release().
-> The threaded IRQ that bdisp_probe() requested with
-> devm_request_threaded_irq() is released only by devres_release_all()
-> after bdisp_remove() returns, so the threaded handler stays installed
-> during the removal window.  bdisp_irq_thread() calls
-> v4l2_m2m_get_curr_priv() and takes m2m_dev->job_spinlock on the object
-> that v4l2_m2m_release() has just freed.  The same window has a second
-> consumer: bdisp_device_run() arms the 100 ms delayed work timeout_work,
-> and only bdisp_irq_thread() cancels it.  When the handler does not run
-> in the window, because the IRQ is torn down first or no interrupt is
-> delivered, timeout_work expires after the free and bdisp_irq_timeout()
-> takes the same freed m2m_dev->job_spinlock from a kworker.
+On Sat, 12 Dec 2026 11:50:02 +0800, Yuanfu Xie wrote:
+> dlh_probe() requests the interrupt before it initializes the completion
+> that the handler completes:
 > 
-> The report was reproduced on a QEMU guest running 7.4.0-rc6 built with
-> CONFIG_KASAN=y and CONFIG_DEBUG_SHIRQ=y; the bdisp module under test was
-> unmodified.  Unbinding the device while a memory-to-memory job was
-> queued triggers the KASAN report below from bdisp_irq_thread().  With an
-> earlier variant that only tore down the IRQ, the same object and the
-> same free site are reported from bdisp_irq_timeout() on a kworker.  The
-> report also reproduces on current mainline (07aa4b02beee).
+> 	if (client->irq > 0) {
+> 		ret = devm_request_irq(&client->dev, client->irq, dlh_interrupt,
+> 				       IRQF_TRIGGER_RISING | IRQF_NO_THREAD,
+> 				       st->info->name, indio_dev);
+> 		...
+> 		st->use_interrupt = true;
+> 		init_completion(&st->completion);
+> 	}
 > 
-> Stop both consumers in bdisp_remove() before bdisp_unregister_device(),
-> so that both are gone before v4l2_m2m_release() frees struct v4l2_m2m_dev:
-> disable the IRQ, then synchronously cancel timeout_work.  The driver keeps
-> using devm_request_threaded_irq(), so the action is still released by
-> devres_release_all() after bdisp_remove() returns.  disable_irq() keeps
-> bdisp_irq_thread() from being invoked in the meantime and, when it actually
-> disables the line, waits for a hardirq and threaded handler that are already
-> running (it calls synchronize_irq() internally), so no separate
-> synchronize_irq() call is needed.  cancel_delayed_work_sync() likewise waits
-> for a work item that is already running.  bdisp->work_queue is destroyed
-> later in bdisp_remove(), so both calls happen while the workqueue is still
-> alive, and no explicit free_irq() is needed.
+> The action is installed and the line started inside devm_request_irq(),
+> before it returns: the driver passes no IRQF_NO_AUTOEN, so __setup_irq()
+> calls irq_startup() when irq_settings_can_autoenable() allows it.  st
+> comes from the zeroed allocation of devm_iio_device_alloc(), so
+> st->completion is still all zero while probe sits between the request
+> and init_completion().
 > 
-> Fixes: 28ffeebbb7bd ("[media] bdisp: 2D blitter driver using v4l2 mem2mem framework")
-> Reported-by: Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>
-> Signed-off-by: Hao Jiang <haojiang@stu.pku.edu.cn>
+> dlh_interrupt() calls complete(&st->completion) unconditionally.
+> list_empty() on the zeroed task_list compares NULL with &task_list and
+> reports the list as non-empty, so swake_up_locked() takes the first
+> entry of the empty list and reads curr->task from NULL - 8:
+> 
+>   BUG: KASAN: out-of-bounds in complete+0x5f/0xe0
+>   Read of size 8 at addr fffffffffffffff8 by task sh/85
+>   Call Trace:
+>     <TASK>
+>     dump_stack_lvl+0x68/0xa0
+>     print_report+0xcb/0x5f0
+>     kasan_report+0x96/0xd0
+>     complete+0x5f/0xe0
+>     dlh_interrupt+0x29/0x40 [dlhl60d]
+>     __handle_irq_event_percpu+0x115/0x430
+>     handle_irq_event+0x59/0xc0
+>     handle_simple_irq+0xdf/0x100
+>     handle_irq_desc+0x60/0x80
+>     generic_handle_irq_safe+0x4c/0x60
+>     fire_write+0x47/0x60 [dlh_stub]
+>     ...
+>     </TASK>
+> 
+> The <TASK> and the generic_handle_irq_safe() frames are the test injection
+> path; from a real hard IRQ the same read panics.
+> 
+> The sensor is already powered when the driver binds, for example after a
+> module reload or when the EOC line is asserted at probe time, so an edge
+> can arrive in that window.
+> 
+> Initialize the completion before the interrupt line is requested.  It
+> only touches st->completion, which is already allocated, and it needs no
+> undo on the error paths.
+> 
+> Fixes: ac78c6aa4a5d ("iio: pressure: Add driver for DLH pressure sensors")
+> Cc: stable@vger.kernel.org
+> Signed-off-by: Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>
 > ---
-> Tested in QEMU on Linux 7.4-rc6 (292ac9b693fa) and on current mainline
-> (07aa4b02beee), with CONFIG_KASAN=y, CONFIG_DEBUG_SHIRQ=y and
-> CONFIG_PROVE_LOCKING=y.  The bdisp module under test was unmodified;
-> only the test environment was added (a stub platform device supplying
-> MMIO, IRQ and clock resources).  In the test environment only, the
-> removal window was widened with a kretprobe.  Without the patch the
-> KASAN report appears in 3/3 runs on 7.4-rc6 and in 2/2 runs on mainline;
-> with this version applied it does not appear in 1/1 run, although the same
-> unbind still reaches the widened window and a fake interrupt is still
-> injected into it; the IRQ is disabled, so the handler does not run.  A
-> reproducer is available privately on request.
+>  drivers/iio/pressure/dlhl60d.c | 3 ++-
+>  1 file changed, 2 insertions(+), 1 deletion(-)
 > 
-> [    9.002159] BUG: KASAN: slab-use-after-free in _raw_spin_lock_irqsave+0x3b/0x60
-> [    9.002175] Read of size 1 at addr ffff88800bfdf230 by task irq/26-bdisp/84
-> [    9.002240]  <TASK>
-> [    9.002414]  v4l2_m2m_get_curr_priv+0x1c/0x60 [v4l2_mem2mem]
-> [    9.002465]  bdisp_irq_thread+0xa5/0x1e0 [bdisp]
-> [    9.002503]  irq_thread_fn+0x40/0xb0
-> [    9.002523]  irq_thread+0x28a/0x4b0
-> [    9.002584]  kthread+0x1d7/0x220
-> [    9.002615]  ret_from_fork+0x3c5/0x530
-> [    9.002696] Allocated by task 82:
-> [    9.002735]  v4l2_m2m_init+0x45/0x1c0 [v4l2_mem2mem]
-> [    9.002764]  bdisp_probe+0x48f/0x750 [bdisp]
-> [    9.002956] Freed by task 92:
-> [    9.002993]  kfree+0x31f/0x500
-> [    9.003001]  bdisp_remove+0x3e/0xd0 [bdisp]
-> [    9.003080]  which belongs to the cache kmalloc-1k of size 1024
-> [    9.003087] The buggy address is located 560 bytes inside of
-> [    9.003087]  freed 1024-byte region [ffff88800bfdf000, ffff88800bfdf400)
+> Tested in a QEMU guest on Linux 7.4.0-rc6 (292ac9b693fa) with KASAN and
+> lockdep, with dlhl60d built unmodified: a test module provides a virtual
+> I2C adapter and interrupt line, and a kretprobe holds
+> devm_request_threaded_irq() for 1500 ms so that an interrupt injected in
+> that window reaches dlh_interrupt() before init_completion() runs.  The
+> report above was produced in 4/4 runs.  With this change applied the same
+> test produced no report in 2/2 runs and the guest reached power down.
+> That kernel is built without CONFIG_IIO_TRIGGER and
+> CONFIG_IIO_TRIGGERED_BUFFER, so the test also built the two missing IIO
+> core files from the same tree into a helper module; the driver under test
+> is byte-identical to the tree.  The driver builds with no new warnings
+> with W=1 and with the default flags, before and after the change.  On
+> master b3b75d4f18c4 the patch applies cleanly and checkpatch --strict is
+> clean.
 > 
->  drivers/media/platform/st/sti/bdisp/bdisp-v4l2.c |    6 ++++++
->  1 file changed, 6 insertions(+)
+> A reproducer is available privately on request.
 
 You sent multiple independent patches, to multiple independent
 subsystems. The amount of these patches clearly suggest this was
