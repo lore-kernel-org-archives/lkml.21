@@ -1,60 +1,56 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=210.118.77.11
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=162.243.164.118
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797237813;
-	b=Aox9oUUgxd/+BpRknrs3v0tNKQOGdSCKK0lRk/Br+lHoRgza5mu6ZkvkQOl7vR23Hpi+
-	 oFva7Ah7irTDlBIC9vt39FGMeZIL0j4RzNJusvAs4mkBWkuhZJH0G1M0Vv2Mf7nSFExxI
-	 pgCeGZtnuc8eTYx4hFtmWh8F17f7mhM6+QiBqD5CVPeEWH0BfYoH3cJMLDs03L1BuIKX6
-	 SknhZdtFbzlqiotSxT3o+ZnB+PXRVdBe/DCS4EpMu1GIHoq2tSEa22fn7zvx0hOafhmDz
-	 UySxvgzz24airacj6h/TZueBm14zetKgjYn5NM0s4ML6g7LkHAiBGwEnXqxLk9Nk27A==
+	t=1797237814;
+	b=MKPNnVVAPcE08MDi/3FDkIm8z8yBntjHykhKjP//0P3dUxeDjXcNEKv0jZhnK50L/Q26
+	 fKAOkAsfU3h7+sY3IWuP3Q9wT+SGZ3ltyXHiZHL5VBJ/LLzd9BZcjEXGbd0YXSvXm3CaT
+	 ywUhywaVC1VpbW3GexXMhUMZQQ4HN4nNgd5rFZbBNV/ShCDqMsErgxbja5mUScTtQQgwl
+	 VrgXzCh3RHTOn0Wlslxa0tY0B+XLntCz0nANb897DtugGJrJfZw5LuFb+j5cm8agBQMJj
+	 L/Fh3C3yhHrlV80bloyluvtNE3+uEHbwD7oAIznCyyQ7NETUFbOnoG+e8+S2XlThwgw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797237813;
-	h=DMARC-Filter:Received:DKIM-Filter:DKIM-Signature:Received:Received:
-	 Message-ID:Date:MIME-Version:User-Agent:Subject:To:Cc:
-	 Content-Language:From:In-Reply-To:Content-Transfer-Encoding:
-	 X-CMS-MailID:X-Msg-Generator:Content-Type:X-RootMTR:X-EPHeader:
-	 X-CMS-RootMailID:References;
-	bh=eWtcGJBPwYrkazrhI6vbX8hLe0B/EwKrC6LzZe5b9Gk=;
-	b=4XR9F0nexsKJ7AsVK603L56fynBC05+45ytm+BNfDprTZm7f+zdh13mrxnycZp8QU3aq
-	 /ll5smaDLyCPAeQhw/cz4G3eqI9lhHtBUETud9X+rRxTSlqp0e8rX5eozQRaeOkI8TaDi
-	 d5lAEILgF41kyIyUlEuD2Hn25GPFLf7oAbRtiHofUJ5AA5Hon5D3TdCcBXjz6sCv4w0+1
-	 EkCcRJy3s4ouZX4sf79jblHOLHPJf1JHTrPgaawytjipnIfrU39s8PlcndKQNMTLm5f21
-	 RihFZLMFlVop1aBu7jvJdMR9KONdExZw6U05zNIen/RrNLyq/bq8Z9K4EDvqSYam7DQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797237814;
+	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
+	 Message-Id:X-Mailer:MIME-Version:Content-Transfer-Encoding:
+	 X-CM-TRANSID:X-Coremail-Antispam:X-CM-SenderInfo;
+	bh=qqEtTdXMODyjv1wyhRIwFDYQfjRKJhd69+BBDesUzJE=;
+	b=RLJCfRgoVawpk2vUWFY2cd1N5xDKcGPDFdoiTWbzmw72sP2Y1uOorIKECq92iGwGCVpf
+	 /0HsPNRw0RLeg35XCTpz3pMdTMMtF1Y8z5N4sGflWDDClk9H/slN9u8/JjBNWpjddZuHU
+	 6P5daoBxu5+YBoBQ48+qkTStsANEx6qe6brlaBBKYTrOt5mCkb18NkizWZsK77xyioRHO
+	 YmruAN1UIHSla32D4fxs/ijEXiMzeJs/bYhDWYjDQtWtpWM/0CuUiObYLZk9Ju8Q4xiVn
+	 7pDqMS0SbGzcgc+8S9X0se4w2Y5D0vwsi/CAQzl0Ck63Bi1h9nT4jjVvFLYPA57nbxg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=samsung.com;
-	spf=pass smtp.mailfrom=samsung.com;
-	dkim=pass header.d=samsung.com header.i=@samsung.com header.a=rsa-sha256 header.s=mail20170921 header.b=b7yQC0Gn;
-	arc=none smtp.remote-ip=210.118.77.11
-Received: from mailout1.w1.samsung.com (mailout1.w1.samsung.com [210.118.77.11])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
-	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 636C0606A331
-	for <linux-kernel@vger.kernel.org>; Mon, 14 Dec 2026 08:43:32 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 636C0606A331
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=samsung.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=samsung.com
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=samsung.com header.i=@samsung.com header.a=rsa-sha256 header.s=mail20170921 header.b=b7yQC0Gn
-Received: from eucas1p1.samsung.com (unknown [182.198.249.206])
-	by mailout1.w1.samsung.com (KnoxPortal) with ESMTP id 20261214084324euoutp01da938e6cd105e6fa400088c1033d4855~xEkLsxt2w1688216882euoutp01r
-	for <linux-kernel@vger.kernel.org>; Mon, 14 Dec 2026 08:43:24 +0000 (GMT)
-DKIM-Filter: OpenDKIM Filter v2.11.0 mailout1.w1.samsung.com 20261214084324euoutp01da938e6cd105e6fa400088c1033d4855~xEkLsxt2w1688216882euoutp01r
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=samsung.com;
-	s=mail20170921; t=1797237804;
-	bh=eWtcGJBPwYrkazrhI6vbX8hLe0B/EwKrC6LzZe5b9Gk=;
-	h=Date:Subject:To:Cc:From:In-Reply-To:References:From;
-	b=b7yQC0GnLu0h14+EBwRDbmnkIrJ19fszFGHFSOtNIU9gXOM2HDvPGoipSveEbZNiL
-	 vyBDVZM1bMvdl+9oKiI0kXlhhWfrz2lX45B61HjZaXLqeG6AZVhPmgGqkChzRinmKd
-	 63jg0LhBoS0cgg5slDKFmNuTWLoeAgFLuxXdQrjk=
-Received: from eusmtip2.samsung.com (unknown [203.254.199.222]) by
-	eucas1p1.samsung.com (KnoxPortal) with ESMTPA id
-	20261214084324eucas1p1bc5b3b2bce3ab445b08ee7215bcc8ab0~xEkLVxF-02424324243eucas1p1L;
-	Mon, 14 Dec 2026 08:43:24 +0000 (GMT)
-Received: from [106.210.134.192] (unknown [106.210.134.192]) by
-	eusmtip2.samsung.com (KnoxPortal) with ESMTPA id
-	20261214084323eusmtip2214ffa76caaf92e17e9fa74d69df797b~xEkKTHR_C2944929449eusmtip2L;
-	Mon, 14 Dec 2026 08:43:23 +0000 (GMT)
-Message-ID: <761d8c4f-0d15-4a32-94a9-cb498d8b0737@samsung.com>
-Date: Mon, 14 Dec 2026 09:43:23 +0100
+	dmarc=pass header.from=stu.xidian.edu.cn;
+	spf=pass smtp.mailfrom=stu.xidian.edu.cn;
+	arc=none smtp.remote-ip=162.243.164.118
+Received: from zg8tmtyylji0my4xnjqumte4.icoremail.net (zg8tmtyylji0my4xnjqumte4.icoremail.net [162.243.164.118])
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 14319606A334;
+	Mon, 14 Dec 2026 08:43:32 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 14319606A334
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=stu.xidian.edu.cn
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=stu.xidian.edu.cn
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+	d=stu.xidian.edu.cn; s=dkim; h=Received:From:To:Cc:Subject:Date:
+	Message-Id:MIME-Version:Content-Transfer-Encoding; bh=qqEtTdXMOD
+	yjv1wyhRIwFDYQfjRKJhd69+BBDesUzJE=; b=S+AZhaRh1UapgwjcKtLaPxZTpU
+	A2vtdnMnMdHkoNzYLDaShPIy3UuipU8lxOS6vpb7N+psx2MObcvuDaryr3qWsubF
+	6uQN6zas/n8ZUD72i5pVqofDXu019yQ2PCvkv7fu+ZlNjpEHOxPz8d+L+DD50ki5
+	w3f2htQifvRv1Iqy8=
+Received: from stu.xidian.edu.cn (unknown [113.200.174.75])
+	by hzbj-edu-front-4.icoremail.net (Coremail) with UTF8SMTPA id BrQMCkA2_cYqrB9rel8_AA--.59870S2;
+	Mon, 14 Dec 2026 16:43:23 +0800 (CST)
+From: Xincheng Wang <26031212453@stu.xidian.edu.cn>
+To: Andrew Lunn <andrew+netdev@lunn.ch>,
+	"David S. Miller" <davem@davemloft.net>,
+	Eric Dumazet <edumazet@kernel.org>,
+	Jakub Kicinski <kuba@kernel.org>,
+	Paolo Abeni <pabeni@redhat.com>
+Cc: netdev@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	stable@vger.kernel.org,
+	Bin Yu <byu@xidian.edu.cn>
+Subject: [PATCH net] net: natsemi: fix slab-out-of-bounds in dspcfg_workaround
+Date: Mon, 14 Dec 2026 16:43:20 +0800
+Message-Id: <20261214084320.519512-1-26031212453@stu.xidian.edu.cn>
+X-Mailer: git-send-email 2.34.1
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -64,94 +60,86 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Betterbird (Windows)
-Subject: Re: [PATCH] iommu/exynos: Unmap freed LV2 tables in
- lv1set_section()
-To: Young-Jun Hong <nirvanahyj@gmail.com>
-Cc: Young-Jun Hong <nirvanah@nirvanahyj.com>, "Joerg Roedel (AMD)"
-	<joro@8bytes.org>, Will Deacon <will@kernel.org>, Robin Murphy
-	<robin.murphy@arm.com>, Krzysztof Kozlowski <krzk@kernel.org>, Peter Griffin
-	<peter.griffin@linaro.org>, Alim Akhtar <alim.akhtar@samsung.com>, Joerg
-	Roedel <jroedel@suse.de>, iommu@lists.linux.dev,
-	linux-arm-kernel@lists.infradead.org, linux-samsung-soc@vger.kernel.org,
-	linux-kernel@vger.kernel.org
-Content-Language: en-US
-From: Marek Szyprowski <m.szyprowski@samsung.com>
-In-Reply-To: <20261212035442.4048322-1-nirvanahyj@gmail.com>
-Content-Transfer-Encoding: 7bit
-X-CMS-MailID: 20261214084324eucas1p1bc5b3b2bce3ab445b08ee7215bcc8ab0
-X-Msg-Generator: CA
-Content-Type: text/plain; charset="utf-8"
-X-RootMTR: 20261212035453eucas1p17364a56ccc0bf169c4fd00cd5cc7ac80
-X-EPHeader: CA
-X-CMS-RootMailID: 20261212035453eucas1p17364a56ccc0bf169c4fd00cd5cc7ac80
-References: <CGME20261212035453eucas1p17364a56ccc0bf169c4fd00cd5cc7ac80@eucas1p1.samsung.com>
-	<20261212035442.4048322-1-nirvanahyj@gmail.com>
+Content-Transfer-Encoding: 8bit
+X-CM-TRANSID:BrQMCkA2_cYqrB9rel8_AA--.59870S2
+X-Coremail-Antispam: 1UD129KBjvJXoWxXw48Xr4UWr48Gr1xGw1UGFg_yoW5GF4rp3
+	Z8XayqkrWxtrn7Krn8A3yUu34Y9r1rKay3WFn3Kw1Y9w15Wr1kC347KFyjkFnxKFWrCry3
+	AFs7ZFy7KFs5AFJanT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
+	9KBjDU0xBIdaVrnRJUUU9vb7Iv0xC_tr1lb4IE77IF4wAFF20E14v26r4j6ryUM7CY07I2
+	0VC2zVCF04k26cxKx2IYs7xG6rWj6s0DM7CIcVAFz4kK6r1j6r18M28lY4IEw2IIxxk0rw
+	A2F7IY1VAKz4vEj48ve4kI8wA2z4x0Y4vE2Ix0cI8IcVAFwI0_JFI_Gr1l84ACjcxK6xII
+	jxv20xvEc7CjxVAFwI0_Gr0_Cr1l84ACjcxK6I8E87Iv67AKxVW8Jr0_Cr1UM28EF7xvwV
+	C2z280aVCY1x0267AKxVW8Jr0_Cr1UM2vYz4IE04k24VAvwVAKI4IrM2AIxVAIcxkEcVAq
+	07x20xvEncxIr21l5I8CrVACY4xI64kE6c02F40Ex7xfMcIj6xIIjxv20xvE14v26r106r
+	15McIj6I8E87Iv67AKxVWUJVW8JwAm72CE4IkC6x0Yz7v_Jr0_Gr1lF7xvr2IYc2Ij64vI
+	r41lc7CjxVAaw2AFwI0_Jw0_GFylc2xSY4AK67AK6r43MxAIw28IcxkI7VAKI48JMxC20s
+	026xCaFVCjc4AY6r1j6r4UMI8I3I0E5I8CrVAFwI0_Jr0_Jr4lx2IqxVCjr7xvwVAFwI0_
+	JrI_JrWlx4CE17CEb7AF67AKxVWUtVW8ZwCIc40Y0x0EwIxGrwCI42IY6xIIjxv20xvE14
+	v26r1j6r1xMIIF0xvE2Ix0cI8IcVCY1x0267AKxVW8JVWxJwCI42IY6xAIw20EY4v20xva
+	j40_Jr0_JF4lIxAIcVC2z280aVAFwI0_Jr0_Gr1lIxAIcVC2z280aVCY1x0267AKxVW8JV
+	W8JrUvcSsGvfC2KfnxnUUI43ZEXa7IU86pB7UUUUU==
+X-CM-SenderInfo: yswqjiqsrskkut6v33wo0lvxldqovvfxof0/1tbiAgUHBWseseBhHAABsd
 
-On 12.12.2026 04:54, Young-Jun Hong wrote:
-> From: Young-Jun Hong <nirvanah@nirvanahyj.com>
->
-> alloc_lv2entry() maps newly allocated LV2 tables with
-> dma_map_single(), and exynos_iommu_domain_free() unmaps them before
-> freeing the memory.
->
-> However, lv1set_section() can free an empty LV2 table when replacing it
-> with a 1 MiB section mapping, but does so without first calling
-> dma_unmap_single(). This leaves a stale DMA mapping behind.
->
-> The freed memory can later be reused for another LV2 table and mapped
-> again, resulting in duplicate DMA mapping state for the same address.
-> With CONFIG_DMA_API_DEBUG enabled, this shows up as warnings such as:
->
->   device driver tries to sync DMA memory it has not allocated
->
-> On Exynos5422 this warning was repeatedly observed during GSC buffer
-> allocation tests. Tracing showed that the same LV2 table memory was
-> mapped, freed without unmapping in lv1set_section(), and then reused
-> for a different IOVA.
->
-> The current ARM dma-direct implementation does not perform cache
-> maintenance for DMA_TO_DEVICE unmaps, so no functional corruption was
-> observed. However, the missing dma_unmap_single() violates DMA API
-> lifetime rules and leaks DMA mapping state.
->
-> In GSC conversion tests, the warning count dropped from 240 to 0 after
-> adding the missing unmap. A debug kernel with DMA_API_DEBUG enabled
-> reported no DMA API errors, and the same test workload also completed
-> successfully on a production-configuration kernel.
->
-> Fix this by unmapping the LV2 table before freeing it.
->
-> The code and this changelog were generated with Claude Code (Anthropic),
-> a coding assistant; I designed the experiments, reviewed the generated
-> changes, and verified the results on hardware.
->
-> Fixes: 5e3435eb7e1d ("iommu/exynos: Remove ARM-specific cache flush interface")
-> Signed-off-by: Young-Jun Hong <nirvanah@nirvanahyj.com>
+The dspcfg_workaround sysfs attribute is attached to the PCI device via
+NATSEMI_CREATE_FILE(pdev, dspcfg_workaround), so the struct device
+passed to natsemi_show_dspcfg_workaround() and
+natsemi_set_dspcfg_workaround() is &pdev->dev rather than &netdev->dev.
+Both callbacks call netdev_priv(to_net_dev(dev)), interpreting a
+struct pci_dev as a struct net_device and triggering KASAN
+slab-out-of-bounds accesses:
 
-Reviewed-by: Marek Szyprowski <m.szyprowski@samsung.com>
+  BUG: KASAN: slab-out-of-bounds in natsemi_show_dspcfg_workaround+0x86/0x90
+  Read of size 4 at addr ffff88800d32cdf8
+  Call Trace:
+   natsemi_show_dspcfg_workaround+0x86/0x90 [natsemi]
+   dev_attr_show+0x5b/0xe0
+   sysfs_kf_seq_show+0x1fa/0x410
 
+  BUG: KASAN: slab-out-of-bounds in _raw_spin_lock_irqsave+0x4b/0x70
+  Read of size 1 at addr ffff88800d0f8e20
+  Call Trace:
+   _raw_spin_lock_irqsave+0x4b/0x70
+   natsemi_set_dspcfg_workaround+0x8d/0x150 [natsemi]
+   dev_attr_store+0x5c/0x90
 
-> ---
->  drivers/iommu/exynos-iommu.c | 2 ++
->  1 file changed, 2 insertions(+)
->
-> diff --git a/drivers/iommu/exynos-iommu.c b/drivers/iommu/exynos-iommu.c
-> index 0bca3662fdc2..0d2e2a7986bb 100644
-> --- a/drivers/iommu/exynos-iommu.c
-> +++ b/drivers/iommu/exynos-iommu.c
-> @@ -1182,6 +1182,8 @@ static int lv1set_section(struct exynos_iommu_domain *domain,
->  			return -EADDRINUSE;
->  		}
->  
-> +		dma_unmap_single(dma_dev, lv2table_base(sent), LV2TABLE_SIZE,
-> +				 DMA_TO_DEVICE);
->  		kmem_cache_free(lv2table_kmem_cache, page_entry(sent, 0));
->  		*pgcnt = 0;
->  	}
+Use dev_get_drvdata(dev) to retrieve the struct net_device stored via
+pci_set_drvdata() in natsemi_probe1() before calling netdev_priv().
 
-Best regards
+Observed via KASAN reports on reading and writing dspcfg_workaround and
+confirmed by code inspection; compile-tested (W=1) without physical
+hardware.
+
+Fixes: 1a1478096088 ("Subject: natsemi: Allow users to disable workaround for DspCfg reset")
+Cc: stable@vger.kernel.org
+Co-developed-by: Bin Yu <byu@xidian.edu.cn>
+Signed-off-by: Bin Yu <byu@xidian.edu.cn>
+Signed-off-by: Xincheng Wang <26031212453@stu.xidian.edu.cn>
+---
+ drivers/net/ethernet/natsemi/natsemi.c | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/drivers/net/ethernet/natsemi/natsemi.c b/drivers/net/ethernet/natsemi/natsemi.c
+index 35a63b788..c6bddd26f 100644
+--- a/drivers/net/ethernet/natsemi/natsemi.c
++++ b/drivers/net/ethernet/natsemi/natsemi.c
+@@ -669,7 +669,7 @@ static ssize_t natsemi_show_dspcfg_workaround(struct device *dev,
+ 				  	      struct device_attribute *attr,
+ 					      char *buf)
+ {
+-	struct netdev_private *np = netdev_priv(to_net_dev(dev));
++	struct netdev_private *np = netdev_priv(dev_get_drvdata(dev));
+ 
+ 	return sprintf(buf, "%s\n", np->dspcfg_workaround ? "on" : "off");
+ }
+@@ -678,7 +678,7 @@ static ssize_t natsemi_set_dspcfg_workaround(struct device *dev,
+ 					     struct device_attribute *attr,
+ 					     const char *buf, size_t count)
+ {
+-	struct netdev_private *np = netdev_priv(to_net_dev(dev));
++	struct netdev_private *np = netdev_priv(dev_get_drvdata(dev));
+ 	int new_setting;
+ 	unsigned long flags;
+ 
 -- 
-Marek Szyprowski, PhD
-Samsung R&D Institute Poland
+2.34.1
 
