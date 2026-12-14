@@ -1,88 +1,88 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.52
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.46
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797260568;
-	b=WJGqOU2vtlmBFYbgTsKY0Yd5apTOzowWJ1BqnaTqzWJFULJRoSRJ2VggR26JkesMQ0Lc
-	 xvl/gqGbYxxShOoAEFwIaKuugpTnOHmPYdmwk8Cz2b/4edo/jn3i1urkRQTuJ21ZKjKfU
-	 eNt5ujw6eDoS2Nz5pkLwX2nEToENTF995Mp+zngDUZEe5sfFoQ3RFXFUcwtW0hFQUO/BP
-	 fEv9Iet2uA4MY7+S1MiqQrcS5EtHwsPgqQWGozowKUfn39aoVOcWnYCtbLghOBBsNP5/z
-	 lw8mKE/Z8zN4rE8A9mQtz3zVGtcmW8dWdG1FNnWjvipXnz8tkWmJCHTZvCGvjm0X9qA==
+	t=1797260565;
+	b=DYxj0dTiRsALc6/qFsmqBY5zyJ52K9cZ4W08e2LDNbK12HvgU/ajh2VJtawrAu7U3hBJ
+	 4Y9a+6jocQ2JyYUyr1+wLGOYJnxbzD+RwgkUG449eRirPej0yvWSlnOO+oWWL2TYs2IZi
+	 J5QymIc4S+S7gKGYeAjyb3KyrrUkxOCJCoDK1IRRd/eZumj6XYUJM9IZlDhrXCk6Y+v/j
+	 8v7LeDjGnJQMI3I0v3hBPxEM2u2QbQE+/VBxcKAkMjNxE/QF2/mIMtJAuH15XO6/kGEoL
+	 /nW//b2ppp9wPhCXhFdtLxfyeY3Kla7Bugue/B+Sy7w+TVvWjkLSW1q7zGPmBU+NERw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797260568;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797260565;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
 	 From:Date:Subject:MIME-Version:Content-Type:Content-Transfer-Encoding:
 	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer;
-	bh=lSrLTRxCVcB0Ye8mD++rCWfaHLoHxGHh0DwZMAULOEU=;
-	b=yPCP0cO3g6JeppvP/XlTRK5bRA/sZObfHR34jUwsf2g+vBhC57REEDZqu34XF8SigOIB
-	 QZEa1Tsm06t4SXD9vi0n5AM1AY478CNvM2UUUqZKI3MYX+dT5FIf4j+wYcLsBzDMD8MyN
-	 yJEND2sbGfI9RhWeLodViesgPxM51w3/4rIsxOAkUO10oOcMXfsbEzMgrz0ZDilIZ7VPr
-	 2idwn2SIO9kw2ZFrN91NROLHjDZA2yUEQ8H54nU4gVzZ5LCPC0CObGLlt/q+qePYNgWfN
-	 ZILpPr921px5wLR7ZJHKViuW15WdosfRWZ0+C6vWRyK2JCmO7Rl0src+6gzbdbAGosw==
+	bh=YjTBI/ebppku5H2b4/Ho9p508enb7kK61Z8u7SCy4i0=;
+	b=ntpf0N789sdgvmVZRRChuIWk+v8rYGDiOjLlW91+gx0WvivTokOeJs33zwPNAF764LPW
+	 qTFeT6BqDfUlRfIy7z5DdyPdUkvdiRz34TsBt9IkL+chYv3lV3B7m1TqZtG7MC0BP4ewC
+	 co2/uElQHesoJ/KK/Pa7y7WU4kN+ijIecrENHNArzShwSfowSRAQnrnhGcjFYVW27L+3C
+	 ky863brLsydSp4BNZuPNFQMTHFnOnT9U1d55Z51886RD99C41IK1uuZX/f/JYpfbZ5GKA
+	 Aq0Lk+PSfGhIQ7xkVFvY/9jHO3rLLeumr072LlDaKxDwCD5drC/o1EfTKSAIZAyRsGA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=linaro.org;
 	spf=pass smtp.mailfrom=linaro.org;
-	dkim=pass header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=p6JDIaiD;
-	arc=none smtp.remote-ip=209.85.128.52
-Received: from mail-wm1-f52.google.com (mail-wm1-f52.google.com [209.85.128.52])
+	dkim=pass header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=cM0R3tQV;
+	arc=none smtp.remote-ip=209.85.128.46
+Received: from mail-wm1-f46.google.com (mail-wm1-f46.google.com [209.85.128.46])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8AE4360A383F
-	for <linux-kernel@vger.kernel.org>; Mon, 14 Dec 2026 15:02:48 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8AE4360A383F
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5D42760A2622
+	for <linux-kernel@vger.kernel.org>; Mon, 14 Dec 2026 15:02:45 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5D42760A2622
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linaro.org
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linaro.org
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=p6JDIaiD
-Received: by mail-wm1-f52.google.com with SMTP id 5b1f17b1804b1-4bc2f602ac1so22213985e9.2
-        for <linux-kernel@vger.kernel.org>; Mon, 14 Dec 2026 07:02:48 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=cM0R3tQV
+Received: by mail-wm1-f46.google.com with SMTP id 5b1f17b1804b1-4bd86ee2b3cso5363695e9.1
+        for <linux-kernel@vger.kernel.org>; Mon, 14 Dec 2026 07:02:45 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=linaro.org; s=google; t=1797260567; x=1797865367; darn=vger.kernel.org;
+        d=linaro.org; s=google; t=1797260564; x=1797865364; darn=vger.kernel.org;
         h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
          :content-type:mime-version:subject:date:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=lSrLTRxCVcB0Ye8mD++rCWfaHLoHxGHh0DwZMAULOEU=;
-        b=p6JDIaiDT2LVtgzBQSRlkyTnoV+DGR1JryqbhidWa8ZHxlMO7f9lpZhB8yOFbc8Nxs
-         uOsO7EUsOpR7T4yP5R04k3pNKWidxAciJAcDjbblnBwmftsjApgpgHyh9I4qMRy1ZRsh
-         VIiwz4abVqWLyivEI3s7FejHG+V1U2FY1pc/RsPfJdE74nYp9JnVh56HZKq6AYjLMIcT
-         uSmLqUH6MjCq7/+0u6WOrm/o4ptYNoayQA/J5p06qF3Vyj2ULHmydDelzGaFXP/Jsvy0
-         tQ+2+tL2AtuuclEnF/qmJmvE9WCeHph+0K9Warq13NrROY74FVw9FD6ybrknNJVMzVWK
-         US8Q==
+        bh=YjTBI/ebppku5H2b4/Ho9p508enb7kK61Z8u7SCy4i0=;
+        b=cM0R3tQVJMKErEcKJsafi0D32fdV2QlctsOSsT5zbuB0jAEOqq3zQmf3geolEF0uBx
+         XBuOb5NAcieKbBiYsUFa1+rD9nPOyL2J1ezwNLKvC/xtKJ5Pai+hKFt/cUUQHgr22GrL
+         USSBRd2KncKpNof8djIeji3QGt96aYEAZzKBmeXCf4WPukwLfFPgahHqEu+zy9M81CVS
+         /XYqrjfdNXLmlFf/FXpN7ELd5XOzFRfc8GLDe4gkOdBlnaVlPk02fJ561ErrplfDTzjo
+         AnQC23989YphrUJVTYtEeUlnfZP/2hCO5e3zLtCLOUIzI7ax5cqFNKOEZi919VN7Qv0E
+         AHBg==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797260567; x=1797865367;
+        d=1e100.net; s=20260707; t=1797260564; x=1797865364;
         h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
          :content-type:mime-version:subject:date:from:x-gm-gg
          :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=lSrLTRxCVcB0Ye8mD++rCWfaHLoHxGHh0DwZMAULOEU=;
-        b=bfOKiLsde8lJWKvJRzS2FafXAOxxXsSOidlAVZM0AZBIOSzVVxy9mhcjoZ+gtZlznX
-         5VpUlnkuZOw8QpYTZdSVkpK1WYVpA6igIXglqNp/X7rZSNRmKRsd0VxUqny5eBJhmVMk
-         knzGMNa9YR8AxA5Ovfy4VN2jp1w7W7w44XKqadF9wYLvy2YaSbEOh1KS3qlBpwpLTTvY
-         knHJS/LGKLSBRKRbSVZDGOZJvgVniQ5U7lZek49rg0rDOQH3+PkSBuWxO1ib2esvxknY
-         civNP3/5uu10jOeVrs0LjAyMdJgVscHI4wjIzu/wL0MuHtc+52FDqdONLC4ScbHmB1fi
-         j+ag==
-X-Forwarded-Encrypted: i=1; AL+hErHC4ULJGC3VMRFlHmt0kMIjwd0q29jl4KXE65VPnH2w7J7SNRIDGRdjuKNT9Y/cU7ibbt5kcYijUrS3GwA=@vger.kernel.org
-X-Gm-Message-State: APuU4Z/6H4Xqgo8KPZrCE3DtCAT90yX3Qi2+lQs3nHa3eyZuNVpR4bvy
-	K2hmJLnPcnC3RoYTnbb9ySvNRwt6L/m418bQmRvuGxMgxMkJlZ/zfIh5e8Ty8k1G3HfiRGB/bZ8
-	VWpxh
-X-Gm-Gg: AZFdTZeYOBn2fGDvpLxIHDvrTX4Q7o1RUYOQbxdMre13rDUU7QTCjLdozxRtrrK5DKl
-	4xiHB/2BDqfD4VhhDcTeScZ6BEht44Vct0jt33ObVeoPSau+BWl10ru/C8vC/Q4frwoq0Fpo0u/
-	9fKVRvUult73mG5OsYMRSuwLGbZnclaK2PgaCMBDBayHSut4EBkcpBaJKywd89K68ElbzlsbK/b
-	DHre0dSKf3XpoTnba/rgeRBLjF6LybzDzXW2wi1ww5lEis8Iq5Pv3/DtqfFv8H3t4tOjqhV1Yf0
-	m0vxWWdQIiCE33bM2Lp0UxueD9B1XB5c9N6rSvwS0nGLvdQxHqcgUCwXQ7Gi46HcfOnKUz3aaLY
-	0qqDYPPv5NmTKT9qVDfrrFOgZQkV9O9XltpvcTCHtqqQ+UTt5+ftY4OdCDlP/a1EZny4UnSYEOv
-	g3RAz3wh7Ml1mbihFY7AUnwbfZSAlwjLirs1DZeD4uSehKAFvtNazicPF4OwFrr2PH4qBJRyso3
-	VshNm44YdpgFlOgvQuZzkuwMQ3vNZOBDy1yZMVpYyx9POt9xUemBleI+/t1HmXBSveOzTIrXeKk
-	shQP1qSRUBWpqwDv3up5/Bt4H7TVWp3r
-X-Received: by 2002:a05:600c:3e85:b0:4bc:3a74:5cd4 with SMTP id 5b1f17b1804b1-4bc3a745e7fmr78248565e9.13.1797260567017;
-        Mon, 14 Dec 2026 07:02:47 -0800 (PST)
+        bh=YjTBI/ebppku5H2b4/Ho9p508enb7kK61Z8u7SCy4i0=;
+        b=yxeVuL2x69VSExnps33wmFpMgFZP1VQDNKT+tjE5Lt3j4xuQUTQN8ug/2j9BdPYTRt
+         0OxCHDUJbCPcJ/OkVds0GniAnQcc8gLqLFHkJr+SVbF8gWXiptH2NKQHLHpghS6uv8yW
+         QTtseyVWe5LVfn3mJ1VC26euNdzoZJLTur6+JAiMyzgdwduelk07Rw4BQva5YnSikdTp
+         r4OMPBF2c/ELtPk++nT8g2G0UGWckwNki2f3FS3zKX2PLvx8Y1XK4lRy+xt2Re6jJ7oQ
+         fuokGBv2U6v9e2HvDR71rwKmaqY0pJiHs4GafGl9fg3fcCjnuNWtjEtpGQoBmtfSKHaa
+         2EHQ==
+X-Forwarded-Encrypted: i=1; AL+hErEEAs50o4QNqBpZNvk26ptZxRnY9RhsDNlX53+R3ZzZahxoaiYNgbCtHkWU0UQbbDp/v3uPNKvltJEmQLQ=@vger.kernel.org
+X-Gm-Message-State: APuU4Z8vBzO8WIHLaJ44+kEy6X5R4KmjP5zUruOarkGblrLAl7kV+tqV
+	fhwy0OxCByTSfoDqz41ghgfMWmfze7c01MDcjBFtB8/oINHQXkHHak0c8cftlcrdb58=
+X-Gm-Gg: AZFdTZewv342mWPKwg7mwdTkgUHf984GRCXko2FSh0+1HRgnm1jYh94TinaxAG3KDtm
+	rRKIGCpFdlgCS+pjfEj7uTmgjkJnKDSC9rj0a9fpZuoWPfkeB/CgaZ9eghVv6v3L1kBUTCmuga8
+	OjW2g4SS6otAcN6SYve2om24A+OfrITbSlwgsfJR6Q/VArs+2mgaP0Z49OfUfY88LvJhcZ24g9i
+	m3tRptAy1Q3TZ5RjWqdpIScpVEyLgLljdBJu6c/BSFSZgzAgC8ECiNKet670JYQlD0XeYSgeoxY
+	e2A49cBx78bXz1qqzWWfYctlrlcDd0T5qQ2Vy9ApU8412ZHzdtcDI0yvBeqrXcFbUSOs4ikj5v/
+	cpWALtrcHe7uMq36MKX/UV+u6nmCAfldxszgMCb5vJMd1yGXMK2dMx2Z+9nMRmg6hcnwxLVIEgR
+	MKVLT01skY0cknIzllBYSDc3B4617SNlmi3h3Yj5gFDKRaijb+vJu/VVEXO5+x0Aejs0vnMviry
+	rPJLX/MSU8mJ9pURe3xLqdw8kG+zlpgUiADnQeN6t2B2bcyEgmZ9vnGqI0mpU9ZBWvRqUb10Hud
+	mV7iTl53gLxCyyRWEavjxuHJFviyzPw9
+X-Received: by 2002:a05:600c:840d:b0:4bd:8802:2e55 with SMTP id 5b1f17b1804b1-4bd88022f24mr27671105e9.32.1797260563487;
+        Mon, 14 Dec 2026 07:02:43 -0800 (PST)
 Received: from pop-os.local ([37.18.141.193])
-        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bd897a1a2csm4641255e9.10.2026.12.14.07.02.46
+        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bd897a1a2csm4641255e9.10.2026.12.14.07.02.42
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Mon, 14 Dec 2026 07:02:46 -0800 (PST)
+        Mon, 14 Dec 2026 07:02:43 -0800 (PST)
 From: James Clark <james.clark@linaro.org>
-Date: Mon, 14 Dec 2026 15:01:41 +0000
-Subject: [PATCH v3 36/36] perf test cs-etm: Test decoding with a CPU filter
+Date: Mon, 14 Dec 2026 15:01:38 +0000
+Subject: [PATCH v3 33/36] perf test cs-etm: Test trace is ordered with
+ context switch records
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -94,7 +94,7 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-Message-Id: <20261214-james-coresight-jit-v3-36-ded477841da5@linaro.org>
+Message-Id: <20261214-james-coresight-jit-v3-33-ded477841da5@linaro.org>
 References: <20261214-james-coresight-jit-v3-0-ded477841da5@linaro.org>
 In-Reply-To: <20261214-james-coresight-jit-v3-0-ded477841da5@linaro.org>
 To: Arnaldo Carvalho de Melo <acme@kernel.org>, 
@@ -107,71 +107,51 @@ Cc: linux-perf-users@vger.kernel.org, linux-kernel@vger.kernel.org,
  coresight@lists.linaro.org, James Clark <james.clark@linaro.org>
 X-Mailer: b4 0.16.0
 
-Filtering out a CPU with -C means that no buffer is queued for that
-CPU's AUX records. Test that this is handled by recording trace on only
-one CPU, then checking that decoding the other CPU works and doesn't
-produce any samples, and that decoding the traced CPU only produces
-samples on that CPU.
+Enable timestamps in the context switch attribution test and add an
+additional check that decoded samples are output in order with context
+switch events.
 
 Signed-off-by: James Clark <james.clark@linaro.org>
 ---
- tools/perf/tests/shell/coresight/cpu_filter.sh | 48 ++++++++++++++++++++++++++
- 1 file changed, 48 insertions(+)
+ .../tests/shell/coresight/context_switch_thread.sh    | 19 ++++++++++++++++++-
+ 1 file changed, 18 insertions(+), 1 deletion(-)
 
-diff --git a/tools/perf/tests/shell/coresight/cpu_filter.sh b/tools/perf/tests/shell/coresight/cpu_filter.sh
-new file mode 100755
-index 000000000000..2758b917acb5
---- /dev/null
-+++ b/tools/perf/tests/shell/coresight/cpu_filter.sh
-@@ -0,0 +1,48 @@
-+#!/bin/bash -e
-+# CoreSight CPU filter (exclusive)
-+
-+# SPDX-License-Identifier: GPL-2.0
-+
-+# If CoreSight is not available, skip the test
-+perf list pmu | grep -q cs_etm || exit 2
-+
-+if [ "$(id -u)" != 0 ]; then
-+	# Requires root for "-C 0" in record command
-+	echo "[Skip] No root permission"
-+	exit 2
-+fi
-+
-+if ! tmpdir=$(mktemp -d /tmp/perf-cs-cpu-filter-test.XXXXXX); then
-+	echo "mktemp failed"
+diff --git a/tools/perf/tests/shell/coresight/context_switch_thread.sh b/tools/perf/tests/shell/coresight/context_switch_thread.sh
+index 2b9c44b86c59..59ea1ed1c315 100755
+--- a/tools/perf/tests/shell/coresight/context_switch_thread.sh
++++ b/tools/perf/tests/shell/coresight/context_switch_thread.sh
+@@ -55,7 +55,7 @@ mkfifo "$cf" "$af"
+ # Pin to one CPU so the two threads alternate running but record into the same
+ # trace buffer. Start disabled and use the control FIFO to only record the
+ # workload and not startup.
+-perf record -o "$tmpdir/data" -e cs_etm/timestamp=0/u -C 0 -D -1 --control fifo:"$cf","$af" -- \
++perf record -o "$tmpdir/data" -e cs_etm//u -C 0 -D -1 --control fifo:"$cf","$af" -- \
+ 	taskset --cpu-list 0 perf test --record-ctl fifo:"$cf","$af" \
+ 	-w context_switch_loop > /dev/null 2>&1
+ 
+@@ -65,5 +65,22 @@ check_samples
+ perf script -i "$tmpdir/data" --itrace=b -F comm,pid,tid,ip,sym > "$tmpdir/script" 2>/dev/null
+ check_samples
+ 
++# Decoded trace should be output in time order with the context switch records.
++perf script -i "$tmpdir/data" --itrace=b --show-switch-events -F time,event > \
++	"$tmpdir/script" 2>/dev/null
++if ! awk 'match($0, /[0-9]+\.[0-9]+:/) {
++		t = substr($0, RSTART, RLENGTH - 1) + 0
++		if (t < last) {
++			printf "Time went back %.6fs: %s\n", last - t, $0
++			exit 1
++		}
++		if (t > last)
++			last = t
++	}' "$tmpdir/script"; then
++	echo "Trace was output out of order with context switches"
++	cleanup
 +	exit 1
 +fi
 +
-+cleanup_files()
-+{
-+	rm -rf "$tmpdir"
-+	trap - EXIT TERM INT
-+}
-+
-+trap cleanup_files EXIT
-+trap 'cleanup_files; exit 1' TERM INT
-+
-+echo "Recording..."
-+taskset --cpu-list 0 perf record -o "$tmpdir/data" -C 0 -e cs_etm//u -- \
-+	true > /dev/null 2>&1
-+
-+# Only CPU 0 has trace, so -C 1 filters out every buffer
-+echo "Decoding CPU 1..."
-+perf script -i "$tmpdir/data" -C 1 -F cpu > "$tmpdir/cpu1"
-+if [ -s "$tmpdir/cpu1" ]; then
-+	echo "Unexpected samples on CPU 1"
-+	exit 1
-+fi
-+
-+echo "Decoding CPU 0..."
-+perf script -i "$tmpdir/data" -C 0 -F cpu > "$tmpdir/cpu0"
-+if [ ! -s "$tmpdir/cpu0" ] || grep -qv '^ *\[000\] *$' "$tmpdir/cpu0"; then
-+	echo "Expected only samples on CPU 0"
-+	exit 1
-+fi
-+
-+echo "CPU filter test passed"
+ cleanup
+ exit 0
 
 -- 
 2.43.0
