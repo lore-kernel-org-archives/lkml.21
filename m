@@ -1,54 +1,102 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.231.139
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797228945;
-	b=GCVElPYo2HTU2NCLMKPD+9XoaeZBwLJdDUoWpxKDKA0+k2wJC7c4Zqe6/bF9lnEFywp+
-	 Xk3Fv9t+W1PRVOfxwQmNtjQPxwbl61W58umlhWm5Xwl2X5GB1fd9rcdHdZiz/2PGhspCR
-	 FzPD6bHfXC4gEaLbeAZ9f58mz/rqZVdogxN4ZR3uf+ygT2woUgbmBx2y+goFbZVvqP6Aq
-	 EpXM9KVJOYienhaFXq4OMCAjS41X6IlAiksDOzZ/vB4yC2rliELVG57jQL+EI8KV37EjV
-	 k+jxGvBwFlrg6+V39P1F1k61X+9FBanENBmGbQZkGJduzeBeEz3g2SOKYWArHYBhlTg==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797228945;
-	h=DMARC-Filter:Received:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
-	 X-Gm-Message-State:MIME-Version:X-Received:Date:
-	 X-Google-Appengine-App-Id:X-Google-Appengine-App-Id-Alias:Message-ID:
-	 Subject:From:To:Content-Type;
-	bh=N2c3sCpBGtEcTZAQlwUY8R4yxwQCJYplvp3onSJbrzQ=;
-	b=pdMueZAUNCfHC6VdOE2qjRyXvn2kTRhEt4MftrK2M7g1jdm5zSttC59B6/oDtY0GMLHA
-	 X+DeGAkXhylFSm1DgxB7JOJMQD7IEviWwlK73kk9hrLnb8ULJwvd11BMLvqoOh51NYvGx
-	 yXcIwOr0CXv6P1cyzMpdrIabjnN5xt1hA9NxAUW8cENcQerSQ+ofcPdFD2XGAIvCrl1JJ
-	 FHgHmPFgjaSeEzIMvAvT8zAjF4ZvQEwZND+v5vp2kpJKI4buOSsqVeV7CspumPRi3e3Li
-	 nNvzV77Iu8Y8Grl7Ecf4PQE8zRnaNOEoWm0ec4br4DAhUr8qkTtL7er9o4ryh0cH57A==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=fail header.from=syzkaller.appspotmail.com;
-	spf=pass smtp.mailfrom=M3KW2WVRGUFZ5GODRSRYTGD7.apphosting.bounces.google.com;
-	arc=none smtp.remote-ip=74.125.231.139
-Received: from mail-oo2-f11.google.com (mail-oo2-f11.google.com [74.125.231.139])
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.128.44
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1797229025;
+	b=HdOpH+2tZFk34OVAi95Ca2HXU+Cxuc7QdURdLim3GZDM5ZL9NkpTjMT6j6ryf4gg2OT5
+	 hqZS6m3n1JJevuUqaNrt8yI9Dj/Yf0l5vZ5dSgVrg8u98BvfKqYYE++057LHzfI//VGrt
+	 ELQ51S/+CZKcqf+phZlDWYdF1rv3NsCQcfuReiOzSXWnnW8R6GyPDqzVcYHWHRxfpvZcK
+	 2dikv9B2y2wZkNLRn4nDpmfAj/eKHvibQrZQHxmZ0e356peReenEOu9F/fUOeiMjOq4Ym
+	 w6f/iNwD3nEUVlq3ejrtfhiLz8Z6kGp5xTkqbi0m0MUsEj+cbuLB/KmLnwKnH/wg+rQ==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797229025;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
+	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
+	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
+	bh=YftcfzRXl95h3DlO6gmBsZhN/FlLZjYAncDRC5nu6r8=;
+	b=YQkW5Dwpp8DRxsj4G90Nl43bbKMwEabA2Cx8PyWlCNZsQvXgCsj3JLu5/U1lYZtKVuM3
+	 xbB4+GbR8xP6TWcF6oQ5BztrHca1h2xtps5m69TKynr8xnMbQcodfuGTU6btLu5pT4IN1
+	 xVll4KOziL/J2ij90imTQAqcWI+LNsmR0r3DkYzR6XUbIkhrUsMEdYeT0RzmMGM7UCJB5
+	 07Drxj4PH5H8OuZ+yGKFo1NQ1OHESTOL49WqTaLKW0sCmcnyyViMT2/uGLZW7pR1fxxt7
+	 dr9+DrZfi9aaw9ozQZpvVxFSl38ZoX4F2TiVu71Oh2Aw9vHOLXrZfkmoW1BBuwd4v/Q==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=LMk0a5Sc;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.128.44
+Received: from mail-wm1-f44.google.com (mail-wm1-f44.google.com [209.85.128.44])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8F8B2606A31D
-	for <linux-kernel@vger.kernel.org>; Mon, 14 Dec 2026 06:15:44 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8F8B2606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=fail (p=none dis=none) header.from=syzkaller.appspotmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=M3KW2WVRGUFZ5GODRSRYTGD7.apphosting.bounces.google.com
-Received: by mail-oo2-f11.google.com with SMTP id 006d021491bc7-71baaabbbb1so974982eaf.1
-        for <linux-kernel@vger.kernel.org>; Sun, 13 Dec 2026 22:15:44 -0800 (PST)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D0454606A31D
+	for <linux-kernel@vger.kernel.org>; Mon, 14 Dec 2026 06:17:04 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D0454606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=LMk0a5Sc
+Received: by mail-wm1-f44.google.com with SMTP id 5b1f17b1804b1-4bc39f8eb98so8742385e9.3
+        for <linux-kernel@vger.kernel.org>; Sun, 13 Dec 2026 22:17:04 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1797229023; cv=none;
+        d=google.com; s=arc-20260327;
+        b=eWm57juvfa8c+xSuMcJU3muR1gPzT1EuAkQeaK7dLMjL4gmeWUZclbIvWhgZxzuPRv
+         9Cd62lNdELDGlQKzyIRd+WcEHSjLn3iYbPg/hmC68N9fEpe+8ZaVX3RxkKU8gtulTi+3
+         EPXyxLf17T0S3P+5ZyxuJs0wtiwzcV2VXP1dxJjMBttSwqfq/JyBL4lWWnggqCDa1QzT
+         68p5N9Yf95rl0bHiO4pWHvMFcQSZ3nCw02ixuHlYBpwKnQwYJ95sqDRacv0qPRNpl1mE
+         htViKw7vimzmoeqjUosNX63BkN1GOagNMy470d7C+YXSD3CjD+rJCfpMpj/rYKVwu1Qt
+         FlFg==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=content-transfer-encoding:cc:to:subject:message-id:date:from
+         :in-reply-to:references:mime-version:dkim-signature;
+        bh=YftcfzRXl95h3DlO6gmBsZhN/FlLZjYAncDRC5nu6r8=;
+        fh=1KsxgAu9mjgXeTx43nPtKraZvSBnQmUg5YH43gkuGwg=;
+        b=hv5BrdaabH+brxl51801fSC7r8LW/rGaMpPR2ulhK9UCGkgwjjmjntGJAP5F3JYuCp
+         ENxongn8aq1Q+YlqxaWbN2h/5uBHmKHhyBgk+JxpkvCzqnbIf99rjowRE48Ea/p67RpC
+         aSNUQUCqvfFDJvmu1vKNVZtO36Pnv9NcSCjIvhzSgoQnHOo87mbSmtlBEf1s5KwDMwyf
+         3eLcGmMAg3NRiJfPKAonWZ8wGHXqWPgg+v29PIFkF4QC3qZ1cU8PrIuLzyqpTJQioRvv
+         0rzCim0y4AF9sAAg6B0EOj35WN/fvQFlrbiBZ9ZHvY5kCOCJdtlK6BuOQynI9Fi/MHZT
+         +xww==;
+        darn=vger.kernel.org
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1797229023; x=1797833823; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=YftcfzRXl95h3DlO6gmBsZhN/FlLZjYAncDRC5nu6r8=;
+        b=LMk0a5Sc9wwrdJ1v6uWJyXW0G8Dj04wxnkS81vbiCsiH+QxG/NXEy8KeJJ44FG14Nf
+         +rG482aoTxquuoehEeKvWmMDfVgJ8PQesVSDFlyOw5ym1vPxP0c8NXKvRGZjvp/RArwb
+         Cdju9X8PWaX6J8QnQki6NFRr3pd2EwxB5KvpeuVMEUB571Y4HoRhjj+BO0RaZe13pbeZ
+         bFI7xQ1bET77yitKYg4TtEPcVm2Y41b79fHcC/dY04Xl15//ZmAOrQnUglWvIhgIYIAB
+         lPW7/Lxs7xugptUt5/FDfxU6LAjFvqO4IQLbgLmGZbP8Pn2DCr3qKD43AiF0sc2o4q4k
+         tBQg==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797228943; x=1797833743;
-        h=content-type:to:from:subject:message-id:date:mime-version
+        d=1e100.net; s=20260707; t=1797229023; x=1797833823;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:x-gm-gg
          :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=N2c3sCpBGtEcTZAQlwUY8R4yxwQCJYplvp3onSJbrzQ=;
-        b=DWU7U3Z8wI7/fCuP1kvZKV3slqJN1HpxaLsLZOeSlhrCY3Sl5Q+F0/sSGp6/RDlcd5
-         0D60Uikq1BRa9/QWT0FobqwHcHBut7CvE1dHhIjNBRRQB9klFTwPAYr51akWCICA/ghr
-         TYiw5fxUlNsaA0wtpG/YyNwiOyjyMBi3ZA3MYiFGbA0UtTKionOpgXsKSFz9sMt41vYM
-         psD+2Fysbgeg4aJsSyejwrweB8KuiNHEYGSAXJHflMlJZwSdZKO/vrJwgKmEseABwVE8
-         3febDboMyHFqL9eXKzhyFetyCZ/dEzC7IjQ8nC1UjvuU++g3mbtjbA8bomFZnZj2A+5j
-         ypNw==
-X-Forwarded-Encrypted: i=1; AL+hErEazPb3axRxwU8pZAtnUlZPLlVHhLwd+cdwmEpAkk6q8XpznWgaSAUkUmkxk0ehRTzp99HP8g9dvH+TFT0=@vger.kernel.org
-X-Gm-Message-State: APuU4Z+Z3JKvPAXOxldiXNga1rAwjM+l7gbwYudWLSZyKtTlvL85ZGOX
-	WgF4Ebu9z8S93u454kslXyQjIhUD7MaZpm5c0OYl8n0RFUUIifhI3h98RfR/X2wGkE0623+8bX2
-	GV0ani2jmhVri5mZv1k2e5VEf7Vml4v04UdofRyaXr2PEOfxCWlDYU04ZI1g=
+        bh=YftcfzRXl95h3DlO6gmBsZhN/FlLZjYAncDRC5nu6r8=;
+        b=TOnMBx2JVyQYFcD7jIYBly42SkOT5LapeHeAx+hMQu6sQmwMPQV5i1+iJ8TTnAXYBJ
+         gsq4/DIHPl4RUmrbm4KeEariB+Zqja4kyr2kc1i2V+yEuR31J6ZTtZZ2JIrtiRtT8KZ7
+         y+pacFcCLxkM1QJdcF7gxKrgxsorAgpczaxokhXAaSfa89LJw3I/L/X2lYOpeboY1zwA
+         Q9yafhbTHfnp0hy145DB9HRJJSPSIh9FcUqeI4xw5nZeNL936aBl3trVQxPIFmPz5z3n
+         Di2yFVZ/h048lfMokt/P4pJOP6MFC15rp+5xgo4CYY2gEnThRsJH5ZOVdN9X+6vNr4gJ
+         l3/Q==
+X-Forwarded-Encrypted: i=1; AL+hErF/Jdjawl9LzCr6X62Kqg2iAP5k9xBHo4hEA1HIno8qDtJ8MmpgC7GrgFPqAbP9EulerrbcgM1iPO2FDkU=@vger.kernel.org
+X-Gm-Message-State: APuU4Z9u8lj79muQKGCNVV1vaTGYgf1Qy4vQrSC0m9XqnrwKiwRTABap
+	nj3/gY6I97nULjpqnPRqgMbjz0TEcThQxLUkLQbQE3QtEiaJNidx3opDcsx6BmTYyb74zDw5QT8
+	1zaDYjjx6wyG/ATat+1WueMMEbgb/HDo=
+X-Gm-Gg: AZFdTZf4GQi2IeviXJcxW0JrLcMSYslGfusV2BbnFMllckGcbeNq1PnGo4gf4tk1yOW
+	sbXSIMOPALHgfaSTI+x4b+nVb0u8kwPAIyLR/glDGPVfYtv09iJNchhtmmzGfyYz7IWDCQ8SJHo
+	GXMc+lVE1aQNbJ+VQRYB49O77ywlyg5X9BHoEY1XOzgitBnoJ5vEoZgBKKG5ImlMvFTLb94jMui
+	fzkAQH+Hfi5Sooo8tlIAEdBvoxBcT4eeDShmdBcshPO7NSXC7osNgmRzU5Owi3VU0Whp/4oFYSt
+	I3fwCsxLMtap+3HcOSr/aThK6AbQemQnN6uUxQXlc6oFOvwlScOVBQZTh5JIKkv1Y/ws7yDXpPW
+	WQxAzkD83X7sVWb7zeH4fXi33dRkD57zkJbIF/2lmsNRJlimufHLU6OAPh4vGJgAys4lHg6AN8S
+	oWT8YIt5D8chiVSZYUP/k7WisfN8WK+UHKIQBm178j0uBkyGyKM+9AhZa0oIHRq8z8CNTw81uE8
+	SBHU48E1G2O4GPKb7nxZ+SyzO8sMJz2JzVGk+g=
+X-Received: by 2002:a05:600c:310f:b0:4bb:d58e:eaa8 with SMTP id
+ 5b1f17b1804b1-4bc34cb7b7cmr106644835e9.1.1797229023061; Sun, 13 Dec 2026
+ 22:17:03 -0800 (PST)
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -58,134 +106,123 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-X-Received: by 2002:a05:6820:6ac3:b0:6ff:3c22:3053 with SMTP id
- 006d021491bc7-71c5fc70438mr5761163eaf.51.1797228943618; Sun, 13 Dec 2026
- 22:15:43 -0800 (PST)
-Date: Sun, 13 Dec 2026 22:15:43 -0800
-X-Google-Appengine-App-Id: s~syzkaller
-X-Google-Appengine-App-Id-Alias: syzkaller
-Message-ID: <6b1f898f.77af066b.f53e0.01e7.GAE@google.com>
-Subject: [syzbot] [fs?] [mm?] KCSAN: data-race in xas_create / xas_find_marked (8)
-From: syzbot <syzbot+3a6ef48975242c6cabb2@syzkaller.appspotmail.com>
-To: akpm@linux-foundation.org, jack@suse.cz, linux-fsdevel@vger.kernel.org, 
-	linux-kernel@vger.kernel.org, linux-mm@kvack.org, 
-	syzkaller-bugs@googlegroups.com, willy@infradead.org
+References: <20261211135630.1294602-1-kunwu.chan@gmail.com>
+ <20261211135630.1294602-4-kunwu.chan@gmail.com> <2faeb458ba11ed1e4434eb2d26bd946b3a81ce51@linux.dev>
+ <CAN_Opa8iGu-LY+-u8HC-9ub0YKkCitR=ZTj0qfd-ZAL4UU6-Qw@mail.gmail.com> <9b10384c-21c3-420e-b1de-4f2697188c19@paulmck-laptop>
+In-Reply-To: <9b10384c-21c3-420e-b1de-4f2697188c19@paulmck-laptop>
+From: KunWu Chan <kunwu.chan@gmail.com>
+Date: Mon, 14 Dec 2026 14:16:52 +0800
+X-Gm-Features: Aa3M54ohPTzxIKiIn19jWN32gvDg5zcsQ_TJp45gZqGprvdVQXKb0DwIy6Km2Zw
+Message-ID: <CAN_Opa9atQrSWXwNgAhehtbFjm8=tHKrTqXK6+HkhLujYmffog@mail.gmail.com>
+Subject: Re: [PATCH v2 03/17] srcu: Try idle expedited GPs in the caller
+To: paulmck@kernel.org
+Cc: Zqiang <qiang.zhang@linux.dev>, dave@stgolabs.net, josh@joshtriplett.org, 
+	frederic@kernel.org, neeraj.upadhyay@kernel.org, joelagnelf@nvidia.com, 
+	boqun@kernel.org, urezki@gmail.com, rostedt@goodmis.org, 
+	mathieu.desnoyers@efficios.com, jiangshanlai@gmail.com, 
+	linux-kernel@vger.kernel.org, rcu@vger.kernel.org, dwmw2@infradead.org
 Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
 
-Hello,
+On Mon, Dec 14, 2026 at 11:59=E2=80=AFAM Paul E. McKenney <paulmck@kernel.o=
+rg> wrote:
+>
+> On Mon, Dec 14, 2026 at 10:28:14AM +0800, KunWu Chan wrote:
+> > On Sat, Dec 12, 2026 at 11:15=E2=80=AFAM Zqiang <qiang.zhang@linux.dev>=
+ wrote:
+>
+> [ . . . ]
+>
+> > > > +out_reschedule:
+> > > > + /* Only the caller that started this GP can register here. */
+> > > > + init_completion(completion);
+> > > > + sup->srcu_gp_waiter =3D completion;
+> > > > + /*
+> > > > + * Queue the work after dropping the domain's raw spinlock. Both
+> > > > + * mutexes still protect the handoff. This avoids the irq_work
+> > > > + * relay, which can wait for a tick on systems without a self-IPI.
+> > > > + */
+> > > > + raw_spin_lock_irqsave_rcu_node(sup, flags);
+> > > > + delay =3D srcu_get_delay(ssp);
+> > > > + raw_spin_unlock_irqrestore_rcu_node(sup, flags);
+> > > > + queue_delayed_work(rcu_gp_wq, &sup->work, !!delay);
+> > > > + mutex_unlock(&sup->srcu_cb_mutex);
+> > > > + mutex_unlock(&sup->srcu_gp_mutex);
+> > > > + preempt_enable();
+> > > > + wait_for_completion(completion);
+> > > > + return poll_state_synchronize_srcu(ssp, cookie);
+> > > > +
+> > > > +out_cb:
+> > > > + mutex_unlock(&sup->srcu_cb_mutex);
+> > > > +out_gp:
+> > > > + mutex_unlock(&sup->srcu_gp_mutex);
+> > > > +out_preempt:
+> > > > + preempt_enable();
+> > > > + return false;
+> > >
+> > > Do we also use 'return poll_state_synchronize_srcu(ssp, cookie)' inst=
+ead of 'return false' here ?
+> >
+> > Thanks Zqiang.
+>
+> What Kunwu said, nice catch!!!
+>
+> > Paul, could you please fold this into 03/17 on your dev branch
+> > and add Zqiang's Suggested-by tag? I can send a fixup if that's
+> > easier.
+> >
+> > Suggested-by: Zqiang <qiang.zhang@linux.dev>
+> >
+> >  out_preempt:
+> >         preempt_enable();
+> > -       return false;
+> > +       return poll_state_synchronize_srcu(ssp, cookie);
+> >  }
+>
+> I am curious to see if my testing will cause Zqiang's bug to happen,
+> so please fold it in and send it in a new version of the full series,
+> along with whatever else shows up in the meantime.
+>
+> We have plenty of time, given that Joel has already sent the pull
+> request for the upcoming merge window.
+>
 
-syzbot found the following issue on:
+Thanks, Paul. I'll leave some time for testing before sending
+the full v3 series.
 
-HEAD commit:    c7e6e95444f8 Merge tag 'ksmbd-for-7.4-rc7' of git://git.ke..
-git tree:       upstream
-console output: https://syzkaller.appspot.com/x/log.txt?x=12119d6d580000
-kernel config:  https://syzkaller.appspot.com/x/.config?x=56904b035e217f5a
-dashboard link: https://syzkaller.appspot.com/bug?extid=3a6ef48975242c6cabb2
-compiler:       Debian clang version 22.1.8 (1~deb13u5), Debian LLD 22.1.8
+In the meantime, I'll fold the cookie recheck into 03/17 with
+Zqiang's Suggested-by, test the change here, and address any
+other issues that come up.
 
-Unfortunately, I don't have any reproducer for this issue yet.
+Thanks , Kunwu
 
-Downloadable assets:
-disk image: https://storage.googleapis.com/syzbot-assets/9d876320e666/disk-c7e6e954.raw.xz
-vmlinux: https://storage.googleapis.com/syzbot-assets/7205595b4e60/vmlinux-c7e6e954.xz
-kernel image: https://storage.googleapis.com/syzbot-assets/a6b3a010537e/bzImage-c7e6e954.xz
-
-AI-generated root cause summary:
-In `lib/xarray.c`, `xas_expand()` writes `xa_to_node(head)->offset = 0` under
-`xa_lock` concurrently with lockless RCU walkers such as `xas_find_marked()`
-reading `xas->xa_node->offset` before `xa_parent()`. Because `xas_alloc()`
-leaves `node->offset` uninitialized (retaining any prior slab value) when
-allocating a root node with `parent == NULL`, and `xas_find_marked()` reads
-`node->offset` without `READ_ONCE()` or ordering against `xa_parent()`, a
-lockless RCU reader ascending from a root node as the tree expands triggers a
-KCSAN data race and can observe a stale `offset` alongside the newly installed
-`parent`.
-
-full analysis:  https://syzkaller.appspot.com/x/ai_root_cause?x=3a6ef48975242c6cabb2
-
-IMPORTANT: if you fix the issue, please add the following tag to the commit:
-Reported-by: syzbot+3a6ef48975242c6cabb2@syzkaller.appspotmail.com
-
-loop1: detected capacity change from 0 to 49152
-EXT4-fs (loop1): Filesystem with casefold feature cannot be mounted without CONFIG_UNICODE
-==================================================================
-BUG: KCSAN: data-race in xas_create / xas_find_marked
-
-write to 0xffff8881073f7241 of 1 bytes by task 18004 on cpu 0:
- xas_expand lib/xarray.c:621 [inline]
- xas_create+0x685/0xbf0 lib/xarray.c:662
- xas_store+0x6f/0xd20 lib/xarray.c:796
- __filemap_add_folio+0x704/0xa30 mm/filemap.c:914
- filemap_add_folio+0x1e0/0x3c0 mm/filemap.c:970
- page_cache_ra_unbounded+0x1a4/0x3f0 mm/readahead.c:293
- do_page_cache_ra mm/readahead.c:348 [inline]
- force_page_cache_ra+0x190/0x1d0 mm/readahead.c:378
- page_cache_sync_ra+0x133/0x580 mm/readahead.c:602
- filemap_get_pages+0x314/0x1020 mm/filemap.c:2743
- filemap_read+0x20d/0x8d0 mm/filemap.c:2853
- blkdev_read_iter+0x29c/0x390 block/fops.c:892
- new_sync_read fs/read_write.c:473 [inline]
- vfs_read+0x6ac/0x7d0 fs/read_write.c:554
- ksys_read+0xdc/0x1a0 fs/read_write.c:696
- __do_sys_read fs/read_write.c:705 [inline]
- __se_sys_read fs/read_write.c:703 [inline]
- __x64_sys_read+0x40/0x50 fs/read_write.c:703
- x64_sys_call+0x2135/0x2550 arch/x86/include/generated/asm/syscalls_64.h:1
- do_syscall_x64 arch/x86/entry/syscall_64.c:61 [inline]
- do_syscall_64+0x11e/0x3a0 arch/x86/entry/syscall_64.c:89
- entry_SYSCALL_64_after_hwframe+0x77/0x7f
-
-read to 0xffff8881073f7241 of 1 bytes by task 18368 on cpu 1:
- xas_find_marked+0x42f/0x650 lib/xarray.c:1500
- find_get_entry mm/filemap.c:2116 [inline]
- filemap_get_folios_tag+0xf8/0x420 mm/filemap.c:2382
- __filemap_fdatawait_range mm/filemap.c:522 [inline]
- filemap_write_and_wait_range+0x202/0x2f0 mm/filemap.c:691
- filemap_write_and_wait include/linux/pagemap.h:64 [inline]
- sync_blockdev+0x35/0x50 block/bdev.c:275
- kill_block_super+0x3c/0x70 fs/super.c:1854
- ext4_kill_sb+0x66/0x80 fs/ext4/super.c:7638
- deactivate_locked_super+0x89/0x150 fs/super.c:558
- get_tree_bdev_flags+0x2b3/0x300 fs/super.c:1823
- get_tree_bdev+0x1f/0x30 fs/super.c:1844
- ext4_get_tree+0x1c/0x30 fs/ext4/super.c:5989
- vfs_get_tree+0x57/0x1d0 fs/super.c:1881
- fc_mount fs/namespace.c:1282 [inline]
- do_new_mount_fc fs/namespace.c:3941 [inline]
- do_new_mount+0x288/0x730 fs/namespace.c:4017
- path_mount+0x4ad/0xba0 fs/namespace.c:4368
- do_mount fs/namespace.c:4381 [inline]
- __do_sys_mount fs/namespace.c:4608 [inline]
- __se_sys_mount+0x28c/0x2e0 fs/namespace.c:4585
- __x64_sys_mount+0x67/0x80 fs/namespace.c:4585
- x64_sys_call+0xc3b/0x2550 arch/x86/include/generated/asm/syscalls_64.h:166
- do_syscall_x64 arch/x86/entry/syscall_64.c:61 [inline]
- do_syscall_64+0x11e/0x3a0 arch/x86/entry/syscall_64.c:89
- entry_SYSCALL_64_after_hwframe+0x77/0x7f
-
-Reported by Kernel Concurrency Sanitizer on:
-CPU: 1 UID: 0 PID: 18368 Comm: syz.1.5353 Not tainted syzkaller #0 PREEMPT(lazy) 
-Hardware name: Google Google Compute Engine/Google Compute Engine, BIOS Google 11/25/2026
-==================================================================
-
-
----
-This report is generated by a bot. It may contain errors.
-See https://goo.gl/tpsmEJ for more information about syzbot.
-syzbot engineers can be reached at syzkaller@googlegroups.com.
-
-syzbot will keep track of this issue. See:
-https://goo.gl/tpsmEJ#status for how to communicate with syzbot.
-
-If the report is already addressed, let syzbot know by replying with:
-#syz fix: exact-commit-title
-
-If you want to overwrite report's subsystems, reply with:
-#syz set subsystems: new-subsystem
-(See the list of subsystem names on the web dashboard)
-
-If the report is a duplicate of another one, reply with:
-#syz dup: exact-subject-of-another-report
-
-If you want to undo deduplication, reply with:
-#syz undup
+>                                                         Thanx, Paul
+>
+> > Thanks,
+> > Kunwu
+> >
+> > > Thanks
+> > > Zqiang
+> > >
+> > >
+> > > > +}
+> > > > +
+> > > >  static void __synchronize_srcu(struct srcu_struct *ssp, bool do_no=
+rm)
+> > > >  {
+> > > >  struct rcu_synchronize rcu;
+> > > > @@ -1716,6 +1856,10 @@ static void __synchronize_srcu(struct srcu_s=
+truct *ssp, bool do_norm)
+> > > >  }
+> > > >  might_sleep();
+> > > >  check_init_srcu_struct(ssp, false);
+> > > > +
+> > > > + if (!do_norm && srcu_expedited_fastpath(ssp, &rcu.completion))
+> > > > + return;
+> > > > +
+> > > >  init_completion(&rcu.completion);
+> > > >  init_rcu_head_on_stack(&rcu.head);
+> > > >  __call_srcu(ssp, &rcu.head, wakeme_after_rcu, do_norm);
+> > > > --
+> > > > 2.43.0
+> > > >
