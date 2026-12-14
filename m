@@ -1,72 +1,72 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.210.72
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.198
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797272017;
-	b=Wv708QxwpYwb1a2DmjMnEQ+xyfFMzGG0Q/K4HbwJAJ/fLlH5XPbfTfOMb+RcYjsFrqIW
-	 5h3ioXRT2jx7+B4xYhtF2bfrTRok9D8DINRfKVHACzz+B+JjS3IPWLvNZ4RZcYuNcIx8Y
-	 K+GKc12VQ48qdLBcO1rUzEDTPOgLG8FTnTDl27V3kIHAkdHUS3qm7TbOdT4rSuTPmkMj4
-	 Ob9p+kvG7HAYhn9V3u5yS0/o7PxrEJQcy7FyNljj65UmCB2+wkoAqmWXoSMkc4I6VAnYH
-	 SxQLLOBeT4RbudVncFhWxDTBXqC9ABF95/u00YTr1sJx36ihVCdJ7q2qRHtuZa7oYNQ==
+	t=1797272020;
+	b=j8xCm9fbKjEhXmHjkmTH+4IyLo5EFDpePPb7yvgFY+49p5U6H2yI2ekRrW/SIzcuXZaG
+	 NApgUFlbt+4y6pNgOIwcb24/8D8tl0x8ONkbbuv2v+LQ0Zn/DbnQu3vyC/fI87/Mvs0Lc
+	 Vr8U+I2q2O2b6oZsgMpqYHiel4R3b8aNuHhCnmccvjNnonBErxTjY/+iHrxydgSbPAoZM
+	 AylkoiDpOOEai8/1EUQqw8V1PGs28T9zansYyPnwW/RTcCAjfWJ0hO4JiyiVpyQmS/Q8f
+	 qb3mXANIIxxMfMdIT+2wTVOy2/sx/pqsWjnKGwTYq97WJEdqeL1Kv2021OjyLANPTCQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797272017;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797272020;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Received:Date:Mime-Version:
 	 X-Mailer:Message-ID:Subject:From:To:Cc:Content-Type;
-	bh=EO0Bd8E8j0+97jvzbo70quhrADsBJ7PCT8WqR0wA7uI=;
-	b=FExrt19iu785R2tr8GnMAt3kPi1tlwimmYOJRqBkQi9GiFItBM41EzN98Y0PrxonNNPo
-	 nnokQQ6YJPmpeMqKPyq35JboEaGL8WQesn6XSeMY3T94ea8/I9xNHFRFWpoxVbDyXlyjL
-	 2LxOOZYN3uMFXacxW/XO/HcFigK2E7a3BWoZFnVE37e1f5WV9cVwsBSgDTn/k+gu2zc9U
-	 Y7lZ7fl/ny6BDqwlpZ1jyftuYruqZhrDWVywvDO4RSmwnezB9jeFIPCbkbP0KjHZOEjqu
-	 Dab0uk9ROWueX9xAC9B9GcZbau74vHKKvG+IBDld5jwrQeuvplKyWZI1aobAnlNuiYA==
+	bh=acboAWaaP737+7EqfNqCSepMoeGOT2C5IbFghKdDvwY=;
+	b=GUwLmwd3i9LhjftpGtFATSCF2IEcyU7q4VXCoX9zo2XNboNRzP42X6QpVeZ4KzTonLl4
+	 iUSdC1ipeLUdlOH5sZ0cC0Kw3Viv+uu4IqHpu5rkmEYpeSi8AjaMVlp5xJt6OUpGKyYuI
+	 FlLR0XR2ZQmDHUozGN/KFwMCzI3fV0Zx3YDKKuTntDf+jZbu2v+AKysrdbDeHCgV17gTW
+	 F8exb7+Es+dZuY50nLqOPHWVv0JiUwUJIJL370LM0lfRIByHDIZ9EYrYV2mjdrDKWuf4w
+	 plkEE5nD6LCuwFVqtQ18TFINFs0NO5AunutEDNS31/X8gPfvO4xNNqIvT6HloZVkv3w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=google.com;
 	spf=pass smtp.mailfrom=flex--irogers.bounces.google.com;
-	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=MmT3DyKS;
-	arc=none smtp.remote-ip=209.85.210.72
-Received: from mail-ot1-f72.google.com (mail-ot1-f72.google.com [209.85.210.72])
+	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=iIa9NhfT;
+	arc=none smtp.remote-ip=74.125.82.198
+Received: from mail-dy1-f198.google.com (mail-dy1-f198.google.com [74.125.82.198])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BE9F8606A32C
-	for <linux-kernel@vger.kernel.org>; Mon, 14 Dec 2026 18:13:36 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org BE9F8606A32C
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1A85B606A32C
+	for <linux-kernel@vger.kernel.org>; Mon, 14 Dec 2026 18:13:39 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 1A85B606A32C
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=flex--irogers.bounces.google.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=MmT3DyKS
-Received: by mail-ot1-f72.google.com with SMTP id 46e09a7af769-8628955a085so4655972a34.3
-        for <linux-kernel@vger.kernel.org>; Mon, 14 Dec 2026 10:13:36 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=iIa9NhfT
+Received: by mail-dy1-f198.google.com with SMTP id 5a478bee46e88-30bcb065bfdso5207306eec.0
+        for <linux-kernel@vger.kernel.org>; Mon, 14 Dec 2026 10:13:39 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=google.com; s=20260707; t=1797272016; x=1797876816; darn=vger.kernel.org;
+        d=google.com; s=20260707; t=1797272019; x=1797876819; darn=vger.kernel.org;
         h=content-type:cc:to:from:subject:message-id:mime-version:date:from
          :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=EO0Bd8E8j0+97jvzbo70quhrADsBJ7PCT8WqR0wA7uI=;
-        b=MmT3DyKSv+RRWEUf/BfBon7IoD5U5X6NmRAsT/lEXPm47t0Fcwerw1AgheaxO+UDQt
-         ek21l1AN9+K7KLZKOtKqpcmx1O3+pM2oDy1+rGXXo8wn6jp4NLXzotlnkMow1USP6VO+
-         l7WSaEPwXVBb4qh9J2/s5bNCTXLD/IgNiaHOVF7q7KGzvu3+QOBQojUdsoauz/pEs4YO
-         vflkbxzC2D4DjpZVl6edZa7EPiPpkO/O9UNyAj+7n6cRLmjtVRcrWELe6942hxJJg9DT
-         Zv7ZzqoDFyXj7tPdFT+Zvil/6wx4NeTrSbw1EJihIWRXwu4K7OXZZHWBg8Ziq5e39qIr
-         slFw==
+        bh=acboAWaaP737+7EqfNqCSepMoeGOT2C5IbFghKdDvwY=;
+        b=iIa9NhfTSPp1OAPtVni1BorbEjGe1u9YI7fFPhO6z/M0XsOerIPyEGE1ptadC3FIeE
+         lxQGP9Uv2MU7+bZSFaQcIXDnMTtZa2mgqNhKQGVHaAXFB2MTiQEpZ4s8grhXq7dQfiJG
+         Ind6X/76SADj72b8kCdB2K/90JfA1dSaSJ0Nuv+a6b8q1FnzJJFHEN2JefSzeVkmKXVE
+         wzPiFv3KoLFPswa0i70GX6LwYAkanBSnWDjjyVLpARDObDOMRCQvmK+LPkncCTgxS7BQ
+         g2MezBSL+YgZPkZpZEum80wL4zneRzYKm6QxYRI2lNf8JZpd0wGmlaN6XI5on7l/zabk
+         AL8Q==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797272016; x=1797876816;
+        d=1e100.net; s=20260707; t=1797272019; x=1797876819;
         h=content-type:cc:to:from:subject:message-id:mime-version:date
          :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=EO0Bd8E8j0+97jvzbo70quhrADsBJ7PCT8WqR0wA7uI=;
-        b=VykytI81mhObDLsBeWYeeoZYvgb/K86rTj1QmLfw0QZrGeVHlRrtdl5A+CrkRFKelI
-         FSg6rkECeCXVjF9xzIoro7nbc6Jhatk0s2ozE+Yc+KBajSWQ8EfnfgVbeXJ6IKmROrce
-         SV6p9o+MhYgaoAQaqu0XW1oBVckSvs+IzZdpx97Mic4ZhBW/wVIX13ziSsJ3I/zCwpKZ
-         LasAdwmEgVgZN5Bdf0AXnuJBJhEiHMWOpQloQj9dXDdJSw0ddtglFVFIp0Int5POr/fN
-         zHE7sfKeWmf4gvGaTa8XujR0OBl9yPFV+QfkJUrqEAmAVM0d0wEtZCAms7lzITDK/sOd
-         JXNg==
-X-Forwarded-Encrypted: i=1; AL+hErHnHHHR4g9J3QyeXYWv0q6nUFN1Us6NZEoEFL+UnSZdZ7ua2m59ihfNWS67/LlglvECqae8ToDcuvhjWZQ=@vger.kernel.org
-X-Gm-Message-State: APuU4Z8AADbe+X0lTtrMY+e9v5oIbJpxppj8ozpMy4RVmk3Eevh/HnMp
-	U1Iv9dibApwkXWyr9gc/qlNlRgQoBQLuzKwZTQ3FQrMYhPr7EsVmP07wzPiyn3cGDhby4SmfNp1
-	rJ7HaQ/V23A==
-X-Received: from oaciv30.prod.google.com ([2002:a05:6871:cd1e:b0:4dc:6ca2:5869])
- (user=irogers job=prod-delivery.src-stubby-dispatcher) by 2002:a05:6820:1787:b0:71b:b200:2532
- with SMTP id 006d021491bc7-71c5fc1644dmr6845289eaf.81.1797272015483; Mon, 14
- Dec 2026 10:13:35 -0800 (PST)
-Date: Mon, 14 Dec 2026 10:13:32 -0800
+        bh=acboAWaaP737+7EqfNqCSepMoeGOT2C5IbFghKdDvwY=;
+        b=jeA4S4d9/tIIhgS0o8OmHFe71MjOhIfn2vaXkC1PtXU5J2FN1eyyA+h/yGhxr3gXyA
+         Okbvmn2Q6XbPpB5+Tc1onZtutTwvl83YmLILEoBrNWsYHo8W7QIeQPccvKyHbFtK4KEs
+         Tb+s4EK5zpQ/LPjvig2ufYV6mPnWnDOY0mKgFmv5J0MG42OPbpgNHI3yBL5iaNvNAVMn
+         hlQSOkp+9Rb5Bu1cUkjkjNzTvZDPT6deFQewAary/SsXb7W/z3z5FZp+sRCjaXjBkkMu
+         tkC/TlUrQ30launFTvFY5Druk3BcrbXvj1pe6uHJqgyP6Y4tJVx/sdh/BF3G3GzM68+J
+         GG9g==
+X-Forwarded-Encrypted: i=1; AL+hErEooRQdoeDCxHdQXJjIe9k5gDcxpslWxx32rDhQOwvwoBM3dS0HkD+1WxCf2omGYeZigP/P3GBHcqwhyrs=@vger.kernel.org
+X-Gm-Message-State: AB4q+uE14SrUyYCMaH9BcDJJGOgHofTKaRG83kWu5dpqlyfx6lNpw/qE
+	mGUFzALwsBaiVJ5fFDvcEht0X0SqR2x7zFRzLRIxZoJaVs1uM9Nmwi1W5UmMthN05+8Yu03fsU6
+	eIkB8I0HBPg==
+X-Received: from dyaz16-n1.prod.google.com ([2002:a05:693c:6390:10b0:384:71f1:1227])
+ (user=irogers job=prod-delivery.src-stubby-dispatcher) by 2002:a05:7300:ec09:b0:386:b950:6ed
+ with SMTP id 5a478bee46e88-389f6479526mr10271522eec.38.1797272018832; Mon, 14
+ Dec 2026 10:13:38 -0800 (PST)
+Date: Mon, 14 Dec 2026 10:13:36 -0800
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -77,99 +77,73 @@ List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 Mime-Version: 1.0
 X-Mailer: git-send-email 2.56.1.987.g2ec0ab4260-goog
-Message-ID: <20261214181332.532193-1-irogers@google.com>
-Subject: [PATCH net] mptcp: fix 32-bit jiffies wraparound in mptcp_reset_tout_timer()
+Message-ID: <20261214181336.532457-1-irogers@google.com>
+Subject: [PATCH wireless] wifi: mac80211: Don't enqueue skb on stack queue
+ before checking sdata
 From: Ian Rogers <irogers@google.com>
-To: Matthieu Baerts <matttbe@kernel.org>, Mat Martineau <martineau@kernel.org>, 
-	"David S. Miller" <davem@davemloft.net>, Eric Dumazet <edumazet@kernel.org>, 
-	Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>
-Cc: Geliang Tang <geliang@kernel.org>, Simon Horman <horms@kernel.org>, 
-	Nathan Chancellor <nathan@kernel.org>, llvm@lists.linux.dev, netdev@vger.kernel.org, 
-	mptcp@lists.linux.dev, linux-kernel@vger.kernel.org, 
+To: Johannes Berg <johannes@sipsolutions.net>
+Cc: linux-wireless@vger.kernel.org, linux-kernel@vger.kernel.org, 
 	Ian Rogers <irogers@google.com>, stable@vger.kernel.org
 Content-Type: text/plain; charset="UTF-8"
 
-In mptcp_reset_tout_timer(), `icsk_mtup.probe_timestamp` stores a 32-bit
-`tcp_jiffies32` timestamp (often in the past, e.g. set via
-`tcp_jiffies32 - (mptcp_close_timeout(sk) + 1)`). Commit b169e76ebad2
-("mptcp: fix possible integer overflow in mptcp_reset_tout_timer") added
-an `(unsigned long)` cast to fix the non-wrapping case on 64-bit kernels:
+In ieee80211_encrypt_tx_skb(), `skb` is linked onto the local stack
+queue `tx.skbs` via __skb_queue_tail(&tx.skbs, skb) before checking
+`if (WARN_ON(!sdata)) return -EINVAL;`. If that error path is taken,
+`skb->next` and `skb->prev` are left pointing to the dead stack object
+`&tx.skbs` (and `info->control.hw_key` has already been cleared).
 
-  close_timeout = (unsigned long)inet_csk(sk)->icsk_mtup.probe_timestamp -
-                  tcp_jiffies32;
-  close_timeout += jiffies + mptcp_close_timeout(sk);
+Resolve and validate `sdata` before initializing `tx`, clearing
+`info->control.hw_key`, and enqueuing `skb` on `tx.skbs`.
 
-However, promoting `probe_timestamp` to `unsigned long` before
-subtracting `tcp_jiffies32` still breaks whenever `probe_timestamp` and
-`tcp_jiffies32` straddle a 32-bit jiffies wraparound (which first
-happens 5 minutes after boot due to `INITIAL_JIFFIES`, and every ~49.7
-days thereafter at HZ=1000). When `probe_timestamp` is just below 2^32
-and `tcp_jiffies32` has wrapped past 0,
-`(unsigned long)probe_timestamp - tcp_jiffies32` evaluates to a positive
-value near 2^32 instead of a small negative delta, arming
-`mptcp_tout_timer` ~49.7 days in the future.
-
-Read `jiffies` once into `now` inside the `probe_ts` branch, compute the
-signed 32-bit difference `(s32)(probe_ts - (u32)now)`, and sign-extend
-it to `long` before adding to `now + mptcp_close_timeout(sk)`. This also
-avoids two separate volatile reads of `jiffies` and skips reading
-`jiffies` and calling mptcp_close_timeout() when `probe_timestamp` is 0.
-
-This issue was discovered by manual code inspection while auditing
-Clang's -Wunsequenced diagnostic on `jiffies` in
-mptcp_reset_tout_timer() (with AI assistance). It was reproduced and
-tested in QEMU (x86_64 + KASAN/UBSAN) via a temporary debugfs harness
-calling mptcp_reset_tout_timer() before and after the natural 300s
-INITIAL_JIFFIES 32-bit wraparound (at uptime 361s, jiffies=0x10000e4e0,
-probe_ts=0xfffffa7f): before the patch, mptcp_tout_timer was armed
-4,294,967,295 jiffies (~49.7 days) in the future; after the patch, it
-expires immediately (delta=-1 jiffies), matching pre-wrap behavior.
-MPTCP kernel selftests were not run against this change.
-
-Fixes: 76a13b315709 ("mptcp: invoke MP_FAIL response when needed")
+Fixes: ad3d4d3d897f ("wifi: mac80211: Fix a kernel panic in ieee80211_encrypt_tx_skb()")
 Cc: stable@vger.kernel.org
 Signed-off-by: Ian Rogers <irogers@google.com>
 ---
-Gemini helped audit the arithmetic and draft the patch.
+Found by GCC 15.2 (-Wdangling-pointer=2) on an x86_64 allyesconfig
+build; Gemini helped audit the warning and draft the patch.
 
- net/mptcp/protocol.c | 18 +++++++++++-------
- 1 file changed, 11 insertions(+), 7 deletions(-)
+Verified in QEMU (x86_64 + KASAN/UBSAN) via a temporary KUnit test
+calling ieee80211_encrypt_tx_skb() with skb->dev=NULL, vif=NULL, and
+hw_key!=NULL: before the patch, it returned -EINVAL with skb->next and
+skb->prev pointing to the dead stack queue (object_is_on_stack() ==
+true) and hw_key cleared to NULL; after the patch, skb->next/prev remain
+NULL and hw_key is preserved.
 
-diff --git a/net/mptcp/protocol.c b/net/mptcp/protocol.c
-index cef861ea026e..12ef18ac4734 100644
---- a/net/mptcp/protocol.c
-+++ b/net/mptcp/protocol.c
-@@ -3123,19 +3123,23 @@ clear_scheduled:
- void mptcp_reset_tout_timer(struct mptcp_sock *msk, unsigned long fail_tout)
- {
- 	struct sock *sk = (struct sock *)msk;
--	unsigned long timeout, close_timeout;
-+	u32 probe_ts = READ_ONCE(inet_csk(sk)->icsk_mtup.probe_timestamp);
-+	unsigned long timeout;
+ net/mac80211/tx.c | 14 +++++++-------
+ 1 file changed, 7 insertions(+), 7 deletions(-)
+
+diff --git a/net/mac80211/tx.c b/net/mac80211/tx.c
+index 77d03251f613..c04c9f1860c2 100644
+--- a/net/mac80211/tx.c
++++ b/net/mac80211/tx.c
+@@ -5592,13 +5592,6 @@ int ieee80211_encrypt_tx_skb(struct sk_buff *skb)
+ 	if (!info->control.hw_key)
+ 		return 0;
  
--	if (!fail_tout && !inet_csk(sk)->icsk_mtup.probe_timestamp)
-+	if (!fail_tout && !probe_ts)
- 		return;
- 
--	close_timeout = (unsigned long)inet_csk(sk)->icsk_mtup.probe_timestamp -
--			tcp_jiffies32;
--	close_timeout += jiffies + mptcp_close_timeout(sk);
+-	memset(&tx, 0, sizeof(tx));
+-	tx.key = container_of(info->control.hw_key, struct ieee80211_key, conf);
+-	/* NULL it out now so we do full SW crypto */
+-	info->control.hw_key = NULL;
+-	__skb_queue_head_init(&tx.skbs);
+-	__skb_queue_tail(&tx.skbs, skb);
 -
- 	/* the close timeout takes precedence on the fail one, and here at least one of
- 	 * them is active
- 	 */
--	timeout = inet_csk(sk)->icsk_mtup.probe_timestamp ? close_timeout : fail_tout;
-+	if (probe_ts) {
-+		unsigned long now = jiffies;
-+
-+		timeout = now + (long)(s32)(probe_ts - (u32)now) +
-+			  mptcp_close_timeout(sk);
-+	} else {
-+		timeout = fail_tout;
-+	}
+ 	if (skb->dev)
+ 		sdata = IEEE80211_DEV_TO_SUB_IF(skb->dev);
+ 	else if (info->control.vif)
+@@ -5607,6 +5600,13 @@ int ieee80211_encrypt_tx_skb(struct sk_buff *skb)
+ 	if (WARN_ON(!sdata))
+ 		return -EINVAL;
  
- 	sk_reset_timer(sk, &inet_csk(sk)->mptcp_tout_timer, timeout);
- }
++	memset(&tx, 0, sizeof(tx));
++	tx.key = container_of(info->control.hw_key, struct ieee80211_key, conf);
++	/* NULL it out now so we do full SW crypto */
++	info->control.hw_key = NULL;
++	__skb_queue_head_init(&tx.skbs);
++	__skb_queue_tail(&tx.skbs, skb);
++
+ 	tx.sdata = sdata;
+ 	tx.local = sdata->local;
+ 	res = ieee80211_tx_h_encrypt(&tx);
 -- 
 2.56.1.987.g2ec0ab4260-goog
 
