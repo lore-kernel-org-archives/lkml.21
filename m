@@ -1,56 +1,99 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=162.243.164.118
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.210.182
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797231734;
-	b=vv9L32w89CfusP7/DKcLCr/OUI2AzCDcnLnsbtBMiHqzmdnJlYhYuTEnLHrN28G1pkAy
-	 1LmyvPXzib8Gmnj+95DJybPYh4yd3QE94BXCPfCcrZN3Bg9CuevivjmapsM9y3urn376n
-	 1EZKP929aCH+0/na4i2Xm5O1GVLTYk08+SNObI+j58uBxy6yggjtLbqyhuy19AiKl2g74
-	 tjKmYcs3t2Ngg/0qLUmXh/Sw+yfP+3PuYkjzZfaYZDLYWSpvTlbQfPjTKKIKtA218HiVs
-	 fAGYM0d9TCB0MTquv6yLcCRp4TyiMpeAAfxlo7JxQAxF5bfekKCjft15EZRHNl7Sx8w==
+	t=1797231895;
+	b=ZaYH9USAbjHC2uccer5qSSIXKsmqjzHb2xOWHD0g7TlpRXqzI0fTjHY/nMkNby9gB8FR
+	 X0+P38cafB3AIjLxgAf9hsfiECvfzTtPr6Ne9u8B41+/yBdNxY59GOKgvsUfiw51cXjgZ
+	 dgRPEqY93WtIhjOS8c0FvoTv8uL4w36Mdw/B90DvucI2j+Ss699lqTYUw4E6oYAuFRyWU
+	 QphZ2BKlDpSloBGqParTARgxJPYeN55W21Z89bXGgD3l46g+BYVWoxrN4dkrH3KBIItvG
+	 oECLHvazSwVNkkkxUf04JNtLqpqGIMyJMrddT3IE3f356lonho7JMgjYyI5AiKI5MDg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797231734;
-	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
-	 Message-Id:X-Mailer:MIME-Version:Content-Transfer-Encoding:
-	 X-CM-TRANSID:X-Coremail-Antispam:X-CM-SenderInfo;
-	bh=w5TtZFQOcljkb7GeXBPvKNhpbphuMHQpv7D+LS/wIRs=;
-	b=4zUVrP6NqQJv6nuQ1ySnxxCux0qoaBmnPL7/ojYnVLruJI238Vd++CLDOZqfNsYSec+S
-	 GJWvQwGTTutw8Q36yLy9y5LWitZwzkxikrdMcUYN/E51BXeoXoiAjBHLtXVgojMaaxI2h
-	 MnRE8HobxlzZG36ZVGV0uLxTsDIJoUdws+1e5PZH5eDsPOICrO7NjxyPWtlGX1ci0xBIB
-	 LIb+sbHpjlTW10eKAj6m60nrqZJ5DZHT7JTADhYKRT4JJaO6LK6DYrE/iosbOKHz0sNPE
-	 6vh9F/cRJAuXtGGCyxQDanzd87IHXrKsswR2lRELYp0DBflwVylbNwLWkF0BKTvV9pw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797231895;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=hT9sThw+AIJadd4+vuegSqoJ6jchB8itQ+nyZBvPxYk=;
+	b=PDpu7Hsw1YGpLudcMF0p4cqTy+erWlc1untVovhyuPatJTrQK61lCpkprHIIsLQSEV4L
+	 Whq3upXCBvxxavdCXziiY/87jW8kwEqiUQTb1sNLjM1l56Zl5Pnq51XSYlR3ezOiALC90
+	 5xqNu9eXj5YXh3CSWHMVHdUpZBsuVA9xKnbaes7vCZ2YltNa2QAlQVmICaeqEjIufVphd
+	 KdMAjfDFISIx+ro2mQ10Xmb/JgMAjqMygR57JKsxhZkNmTzLexmYnmbyaqZCygVIFI8Z1
+	 zBQZPhFZ4Mz5q+eH2Dkb2D5POGFQeQ5uTNp1vZ2qxxB8lOJNjzXDwWx9FteF0hbS6Ag==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=stu.xidian.edu.cn;
-	spf=pass smtp.mailfrom=stu.xidian.edu.cn;
-	arc=none smtp.remote-ip=162.243.164.118
-Received: from zg8tmtyylji0my4xnjqumte4.icoremail.net (zg8tmtyylji0my4xnjqumte4.icoremail.net [162.243.164.118])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 500EB606A32E;
-	Mon, 14 Dec 2026 07:02:13 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 500EB606A32E
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=stu.xidian.edu.cn
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=stu.xidian.edu.cn
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Bh+3OIxy;
+	arc=none smtp.remote-ip=209.85.210.182
+Received: from mail-pf1-f182.google.com (mail-pf1-f182.google.com [209.85.210.182])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	(No client certificate requested)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 76C41606A329
+	for <linux-kernel@vger.kernel.org>; Mon, 14 Dec 2026 07:04:55 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 76C41606A329
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Bh+3OIxy
+Received: by mail-pf1-f182.google.com with SMTP id d2e1a72fcca58-8e1602a5d15so1360657b3a.2
+        for <linux-kernel@vger.kernel.org>; Sun, 13 Dec 2026 23:04:55 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=stu.xidian.edu.cn; s=dkim; h=Received:From:To:Cc:Subject:Date:
-	Message-Id:MIME-Version:Content-Transfer-Encoding; bh=w5TtZFQOcl
-	jkb7GeXBPvKNhpbphuMHQpv7D+LS/wIRs=; b=tzUf6hYZu6qq84mw0oV5dxvyTw
-	1WvYb1HHQ1geLQtlk1wItH6BpA1ZUDSrZc+KaAKlDdBQ5zWuEG6Hsrv515h+2BkU
-	55Dc4TSfaRRgt+CHuepOH1QkLqm+z/0xbniAIgvP3QOXpwsTpKc0h82cEm6M/h8S
-	9/UKfS0M/9WJDcj80=
-Received: from q.localdomain (unknown [113.200.174.117])
-	by hzbj-edu-front-3.icoremail.net (Coremail) with UTF8SMTPA id BbQMCkDmCZBDlB9rrUA+AA--.47837S6;
-	Mon, 14 Dec 2026 15:02:04 +0800 (CST)
-From: Shuo Qin <23159100078@stu.xidian.edu.cn>
-To: Helge Deller <deller@gmx.de>
-Cc: Shixiong Ou <oushixiong@kylinos.cn>,
-	linux-fbdev@vger.kernel.org,
-	dri-devel@lists.freedesktop.org,
-	stable@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
-	Bin Yu <byu@xidian.edu.cn>,
-	Cheng Wen <wencheng@xidian.edu.cn>,
-	XinCheng Wang <26031212453@stu.xidian.edu.cn>
-Subject: [PATCH] fbdev: matrox: Keep mappings alive until deferred removal completes
-Date: Mon, 14 Dec 2026 15:01:22 +0800
-Message-Id: <20261214070122.51492-5-23159100078@stu.xidian.edu.cn>
-X-Mailer: git-send-email 2.34.1
+        d=gmail.com; s=20260707; t=1797231895; x=1797836695; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=hT9sThw+AIJadd4+vuegSqoJ6jchB8itQ+nyZBvPxYk=;
+        b=Bh+3OIxyJMMt5Bm/Q47J0BZ1KyxE4tKLfv3JUnJYsJkxBLm8Qui/dG1JKXAB8CwOVW
+         yWEGIJlCUwPQC5YSREUAhoRrY7iqFI70jvVl0VtJsrZ4g6f1zV7X6oZXQUXmgBMboqqD
+         uuZny5CEzzJ4fFV1z016lbgykqkzLv0kX6s+yFsu73NdNrycrO1guipI4Mt4zDVMvkFx
+         h8RfhWONAKC7afWV4fvqApTMVBrqwJtdXn2yAEik/U+k7CMuOFI/SkwWl3qfcwfqtl3V
+         TVJ5h9gMUDfdzcC1GlKWgbYqmbeSMAuHw04LjJBf8ysNToia/GJQnaCM2IAaKjHWhEAG
+         X69Q==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797231895; x=1797836695;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=hT9sThw+AIJadd4+vuegSqoJ6jchB8itQ+nyZBvPxYk=;
+        b=PhKDQJXsy9Zv36Sh4UL6CEm/FxbGruEqGFSv9BhYz341uANFle8asX1m8ynU4DnxWy
+         wvoqfZnzlaY/7ogQQuUEfpsDe3EjHN8ZXxqgl+D4ZpsiwRAYqTIU3ZfbhbJ0NL/e8b1I
+         q2m5kBt5tJSnzsksMkFI+CxLd+IQD8zQhfP/jVg4uRPQtdG40ngRHGTuEePMGNVfo4ak
+         hrJsFwu09iDAGoW0op0dKQSaowirjWXtNJgkNKR71uuwxFsa27O8LNtUT/qZhEFSyPOT
+         B4MEu/25wJFRgZmkbBOOcgHcHtxPsaCmWbM21fapzEpkd8kya9xY3O14DYrin4lFEXPV
+         RUgQ==
+X-Forwarded-Encrypted: i=1; AL+hErGT8ELF/tZqSt3oXagRiiJYJc6ADGZop4n0hblO8TyxJaQDN2j9nkc7bCxen5yXTpRoVaOWBKlDTfPHaN8=@vger.kernel.org
+X-Gm-Message-State: AB4q+uFdzhdZpqnvDp0jv6uazZEAmUqJofNgz/i3EzDje7bjsTvvVuba
+	kT/uRBd+vXPuL+f4JaQQljqNljK1e1L6Fn3SbIcuuO5p+YKkXE2xHTuE
+X-Gm-Gg: AZFdTZcy9WZ8RgNXSwc4cDcjhCp4+vTWFuz508rXvnoKS1xbzZchQygJFQr/AEpVQVj
+	3zyXk4IsqNHuNZdhkfApHpfIfMXCfN5EC440G8WydYouPUi1bW1VeGWVP9sMea5WrFUATsllMky
+	BYdRasx3TR8HnIdbBdtTqidGauJBURE2OcQ2sqDbZWIEqCWBi3W/lCavkZVM53Ihxb+xfwMQkyp
+	/hp1lGNCy9R1M46i78k3fldVc+BbMAo9aWQLKFc3enM4KaDtnxLCtS7x8/SMXNlsRLb5N2OoTLg
+	5tIuX41vTeANJrmkuAEdLma4JGjViHHaOpASg6+KCfaJCWM0bvwc4XovSpXZZ6qKKuBM5N6oX85
+	Cm0M6Qgh9XIATsKL1m/9lDYYuaY32RtsykpI0zvxOSjxjzbaBYDiECsU+1jUE/LSXD2zr0qwe1h
+	4hIEHCxQkFKcSz995yb0YMvnP3EzVj0cIvsqHR4MlG1o9aPTH96rBcTJI2sWl7pB0I6hCbaMdJ3
+	9UHmreneFRikkDBu//ynD5YLz15CyOMkgQ0ixNzUe+F3jMCFlkqdV4msBejW3qQ1/veXsLh3vk/
+	XP7nrqu6n2O9xyVdyximq0wJkdU0ujiipA+a6VDtX+/CN9g=
+X-Received: by 2002:a05:6a00:b47:b0:8e1:8f12:314d with SMTP id d2e1a72fcca58-8e984bdcbdamr3985028b3a.20.1797231894173;
+        Sun, 13 Dec 2026 23:04:54 -0800 (PST)
+Received: from dbg-srv ([188.253.12.39])
+        by smtp.gmail.com with ESMTPSA id d2e1a72fcca58-8ea44d93828sm2708449b3a.31.2026.12.13.23.04.49
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Sun, 13 Dec 2026 23:04:53 -0800 (PST)
+From: Jia Jia <physicalmtea@gmail.com>
+To: Mike Christie <michael.christie@oracle.com>
+Cc: "Michael S. Tsirkin" <mst@redhat.com>,
+	Jason Wang <jasowangio@gmail.com>,
+	Paolo Bonzini <pbonzini@redhat.com>,
+	Stefan Hajnoczi <stefanha@redhat.com>,
+	=?UTF-8?q?Eugenio=20P=C3=A9rez?= <eperezma@redhat.com>,
+	Asias He <asias@redhat.com>,
+	Nicholas Bellinger <nab@linux-iscsi.org>,
+	virtualization@lists.linux.dev,
+	kvm@vger.kernel.org,
+	netdev@vger.kernel.org,
+	linux-kernel@vger.kernel.org
+Subject: [PATCH] vhost-scsi: reject duplicate tpgt entries
+Date: Mon, 14 Dec 2026 07:04:10 +0000
+Message-ID: <20261214070410.14505-1-physicalmtea@gmail.com>
+X-Mailer: git-send-email 2.53.0
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -61,152 +104,52 @@ List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-X-CM-TRANSID:BbQMCkDmCZBDlB9rrUA+AA--.47837S6
-X-Coremail-Antispam: 1UD129KBjvJXoWxZw1DCw17Ww1UJr43WF4xtFb_yoWrKFykpF
-	Z5JFyYkF98JF17WrsrAFWDX3WFk3WxJ345Kry2vFZa9rn8X3y8ZrWrXFWjqayfJ397Kr1x
-	Arnay3WUWr97uF7anT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
-	9KBjDU0xBIdaVrnRJUUUQj14x267AKxVWrJVCq3wAFc2x0x2IEx4CE42xK8VAvwI8IcIk0
-	rVWrJVCq3wAFIxvE14AKwVWUJVWUGwA2048vs2IY020E87I2jVAFwI0_JF0E3s1l82xGYI
-	kIc2x26xkF7I0E14v26ryj6s0DM28lY4IEw2IIxxk0rwA2F7IY1VAKz4vEj48ve4kI8wA2
-	z4x0Y4vE2Ix0cI8IcVAFwI0_Gr0_Xr1l84ACjcxK6xIIjxv20xvEc7CjxVAFwI0_Gr0_Cr
-	1l84ACjcxK6I8E87Iv67AKxVW8Jr0_Cr1UM28EF7xvwVC2z280aVCY1x0267AKxVW8Jr0_
-	Cr1UM2vYz4IE04k24VAvwVAKI4IrM2AIxVAIcxkEcVAq07x20xvEncxIr21l5I8CrVACY4
-	xI64kE6c02F40Ex7xfMcIj6xIIjxv20xvE14v26r1j6r18McIj6I8E87Iv67AKxVWUJVW8
-	JwAm72CE4IkC6x0Yz7v_Jr0_Gr1lF7xvr2IYc2Ij64vIr41lF7I21c0EjII2zVCS5cI20V
-	AGYxC7MxkF7I0En4kS14v26r1q6r43MxkIecxEwVAFwVW8CwCF04k20xvY0x0EwIxGrwCF
-	x2IqxVCFs4IE7xkEbVWUJVW8JwC20s026c02F40E14v26r1j6r18MI8I3I0E7480Y4vE14
-	v26r106r1rMI8E67AF67kF1VAFwI0_Jw0_GFylIxkGc2Ij64vIr41lIxAIcVC0I7IYx2IY
-	67AKxVWUJVWUCwCI42IY6xIIjxv20xvEc7CjxVAFwI0_Gr0_Cr1lIxAIcVCF04k26cxKx2
-	IYs7xG6r1j6r1xMIIF0xvEx4A2jsIE14v26r1j6r4UMIIF0xvEx4A2jsIEc7CjxVAFwI0_
-	Gr0_Gr1UYxBIdaVFxhVjvjDU0xZFpf9x0JUySoXUUUUU=
-X-CM-SenderInfo: ystrkmqrqqiluy6v33wo0lvxldqovvfxof0/1tbiAQUFCWsdXoAAiAAGsu
 
-matroxfb_remove() marks the device dead and returns while the
-framebuffer is in use. The last close finishes removal. With managed
-resources, the driver core unmaps the registers and video memory as
-soon as the PCI remove callback returns. The console can still access
-the framebuffer in the meantime.
+Different configfs TPG names, such as tpgt_1 and tpgt_01, can resolve
+to the same target ID. When both match an endpoint,
+vhost_scsi_set_endpoint() overwrites the first TPG in vs_tpg[]. Cleanup
+then misses that TPG, leaking its configfs dependency and leaving its
+vhost_scsi pointer dangling after the device is released. A later LUN
+link or unlink can access the freed device.
 
-Restore explicit mapping and region management so that the existing
-deferred cleanup releases them. Hold a PCI device reference across
-deferred removal and balance pci_enable_device() on probe failure
-and final cleanup.
+Creating tpgt_1 and tpgt_01, setting the endpoint, closing the vhost fd,
+and linking a LUN to tpgt_1 reports:
 
-Fixes: b2c3a91e2ba88 ("fbdev: matrox: Convert to managed PCI and ioremap API")
-Cc: stable@vger.kernel.org
-Link: https://lore.kernel.org/r/20260813130207.C1F8E1F000E9@smtp.kernel.org
-Co-developed-by: Bin Yu <byu@xidian.edu.cn>
-Signed-off-by: Bin Yu <byu@xidian.edu.cn>
-Co-developed-by: Cheng Wen <wencheng@xidian.edu.cn>
-Signed-off-by: Cheng Wen <wencheng@xidian.edu.cn>
-Signed-off-by: Shuo Qin <23159100078@stu.xidian.edu.cn>
+  BUG: KASAN: slab-use-after-free in vhost_scsi_do_plug+0x44/0xf0
+    vhost_scsi_port_link
+    target_fabric_port_link
+    configfs_symlink
+
+The object was allocated by vhost_scsi_open() and freed by
+vhost_scsi_release().
+
+Reject an occupied slot before taking the new TPG's configfs dependency,
+and use the existing rollback path to undo earlier bindings.
+
+Fixes: 4f7f46d32c98 ("tcm_vhost: Use vq->private_data to indicate if the endpoint is setup")
+Signed-off-by: Jia Jia <physicalmtea@gmail.com>
 ---
- drivers/video/fbdev/matrox/matroxfb_base.c | 40 +++++++++++++++-------
- 1 file changed, 27 insertions(+), 13 deletions(-)
+ drivers/vhost/scsi.c | 8 ++++++++
+ 1 file changed, 8 insertions(+)
 
-diff --git a/drivers/video/fbdev/matrox/matroxfb_base.c b/drivers/video/fbdev/matrox/matroxfb_base.c
-index 24d312c29fb64a8a98615f94e93dae7a6f31e5b0..c1890aca5054d352d7674ae9381b68fe437d47ea 100644
---- a/drivers/video/fbdev/matrox/matroxfb_base.c
-+++ b/drivers/video/fbdev/matrox/matroxfb_base.c
-@@ -374,6 +374,12 @@ static void matroxfb_remove(struct matrox_fb_info *minfo, int dummy)
- 	unregister_framebuffer(&minfo->fbcon);
- 	matroxfb_g450_shutdown(minfo);
- 	arch_phys_wc_del(minfo->wc_cookie);
-+	iounmap(minfo->video.vbase.vaddr);
-+	iounmap(minfo->mmio.vbase.vaddr);
-+	release_mem_region(minfo->video.base, minfo->video.len_maximum);
-+	release_mem_region(minfo->mmio.base, minfo->mmio.len);
-+	pci_disable_device(minfo->pcidev);
-+	pci_dev_put(minfo->pcidev);
- 	kfree(minfo);
- }
+diff --git a/drivers/vhost/scsi.c b/drivers/vhost/scsi.c
+index 8beeff06a7a7..d2548a7f2f7a 100644
+--- a/drivers/vhost/scsi.c
++++ b/drivers/vhost/scsi.c
+@@ -2121,6 +2121,14 @@ vhost_scsi_set_endpoint(struct vhost_scs
+ 		tv_tport = tpg->tport;
  
-@@ -1708,14 +1714,10 @@ static int initMatrox2(struct matrox_fb_info *minfo, struct board *b)
- 		goto fail;
- 	}
- 	memsize = b->base->maxvram;
--	if (!devm_request_mem_region(&minfo->pcidev->dev, ctrlptr_phys, 16384,
--				     "matroxfb MMIO")) {
-+	if (!request_mem_region(ctrlptr_phys, 16384, "matroxfb MMIO"))
- 		goto fail;
--	}
--	if (!devm_request_mem_region(&minfo->pcidev->dev, video_base_phys,
--				     memsize, "matroxfb FB")) {
--		goto fail;
--	}
-+	if (!request_mem_region(video_base_phys, memsize, "matroxfb FB"))
-+		goto failCtrlMR;
- 	minfo->video.len_maximum = memsize;
- 	/* convert mem (autodetect k, M) */
- 	if (mem < 1024) mem *= 1024;
-@@ -1725,19 +1727,19 @@ static int initMatrox2(struct matrox_fb_info *minfo, struct board *b)
- 		memsize = mem;
- 	err = -ENOMEM;
- 
--	minfo->mmio.vbase.vaddr = devm_ioremap(&minfo->pcidev->dev, ctrlptr_phys, 16384);
-+	minfo->mmio.vbase.vaddr = ioremap(ctrlptr_phys, 16384);
- 	if (!minfo->mmio.vbase.vaddr) {
- 		printk(KERN_ERR "matroxfb: cannot ioremap(%lX, 16384), matroxfb disabled\n", ctrlptr_phys);
--		goto fail;
-+		goto failVideoMR;
- 	}
- 	minfo->mmio.base = ctrlptr_phys;
- 	minfo->mmio.len = 16384;
- 	minfo->video.base = video_base_phys;
--	minfo->video.vbase.vaddr = devm_ioremap_wc(&minfo->pcidev->dev, video_base_phys, memsize);
-+	minfo->video.vbase.vaddr = ioremap_wc(video_base_phys, memsize);
- 	if (!minfo->video.vbase.vaddr) {
- 		printk(KERN_ERR "matroxfb: cannot ioremap(%lX, %d), matroxfb disabled\n",
- 			video_base_phys, memsize);
--		goto fail;
-+		goto failCtrlIO;
- 	}
- 	{
- 		u_int32_t cmd;
-@@ -1952,6 +1954,13 @@ static int initMatrox2(struct matrox_fb_info *minfo, struct board *b)
- 	return 0;
- failVideoIO:;
- 	matroxfb_g450_shutdown(minfo);
-+	iounmap(minfo->video.vbase.vaddr);
-+failCtrlIO:
-+	iounmap(minfo->mmio.vbase.vaddr);
-+failVideoMR:
-+	release_mem_region(video_base_phys, minfo->video.len_maximum);
-+failCtrlMR:
-+	release_mem_region(ctrlptr_phys, 16384);
- fail:;
- 	return err;
- }
-@@ -2060,12 +2069,14 @@ static int matroxfb_probe(struct pci_dev* pdev, const struct pci_device_id* dumm
- 		return -ENODEV;
- 	}
- 	pci_read_config_dword(pdev, PCI_COMMAND, &cmd);
--	if (pcim_enable_device(pdev))
-+	if (pci_enable_device(pdev))
- 		return -1;
- 
- 	minfo = kzalloc_obj(*minfo);
--	if (!minfo)
-+	if (!minfo) {
-+		pci_disable_device(pdev);
- 		return -ENOMEM;
-+	}
- 
- 	minfo->pcidev = pdev;
- 	minfo->dead = 0;
-@@ -2109,9 +2120,12 @@ static int matroxfb_probe(struct pci_dev* pdev, const struct pci_device_id* dumm
- 
- 	err = initMatrox2(minfo, b);
- 	if (!err) {
-+		/* The last close can run after PCI removal. */
-+		pci_dev_get(pdev);
- 		matroxfb_register_device(minfo);
- 		return 0;
- 	}
-+	pci_disable_device(pdev);
- 	kfree(minfo);
- 	return -1;
- }
+ 		if (!strcmp(tv_tport->tport_name, t->vhost_wwpn)) {
++			if (vs_tpg[tpg->tport_tpgt]) {
++				pr_warn("Duplicate vhost-scsi tpgt %u for %s\n",
++					tpg->tport_tpgt, tv_tport->tport_name);
++				mutex_unlock(&tpg->tv_tpg_mutex);
++				mutex_unlock(&vhost_scsi_mutex);
++				ret = -EEXIST;
++				goto undepend;
++			}
+ 			/*
+ 			 * In order to ensure individual vhost-scsi configfs
+ 			 * groups cannot be removed while in use by vhost ioctl,
 -- 
 2.34.1
-
