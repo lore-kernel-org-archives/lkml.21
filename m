@@ -1,93 +1,100 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.176
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797237272;
-	b=NpAx3SLvaZh8jKVemTUF9wJuCuukF1LA5nDzvnmzBeKDVEsf910YOlOgORZgLZgYlNJX
-	 E/DpN7B6m43LJCMJ1FRXRkFVVdlhMGijHks00IDWo7Lqziy0UQdRsK89iwCptLil2WLGn
-	 fIHZrraLPWwjn5hbTTaNY32x7+ZJ3Lu8uqza4kH2AfvDYQW3Rcr2K7cLTMIlPy+7JqOTi
-	 lbEE5w7TnKhY17dZvV6wuZIO9c3Mq0nFmWQCyDMssCwIK/gTx1lEnW7K62n6JTTyWslQF
-	 aPGsPAuO41gMSLM5xmEnAuI0w8jBwylIPpmIJGyq3rSsO041AexHgEHU0q5Su/sA87g==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797237272;
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.215.173
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1797237275;
+	b=Cv53rLrULMdhKhhXojhLsN/Y2PvA11uH99ZdxjgDL6J+6kmNRxS78e1oXanN++6G9f54
+	 q8t/emt2am4pMbXTRS0PWphHUOYagVYNifgnN1fxXFuj6xCY6CNWFya89E8AAwfhBhzRD
+	 Ldqi4w9IRvvypt+6CjmMiEVJ7Z8wmYu5keWVeinbS8rtkqqiw093pAz8V80YWqZLGfBFz
+	 ipyIYfskLt3hMHHICn0+YmSaO0GD6jTbEccFsR2etUVfi1zJR6TYBS9YxcMjPKXj03a0L
+	 oGF5I/kOwi5yaZndQ9fdXNF60rQ0T3QMfTxw47gmySUOlSHOg4SY426lCGsB8wF2HLQ==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797237275;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=mp7KWF8PUgxUuI9ZN53XtzYSSOwNg3hCx6wtT4aWtw0=;
-	b=UyCWvhflipdv4txrYnxodjCnLANwflyr4Svc6XTTEdguDHJ7f1EmRF8SW7jjy1fSeRIG
-	 iVY81PF8CnJU4JkzcdT8qOoi00eREwYN17BwtbCFrPU7yzId+jh3Xfuyyf6wV32wjPiYu
-	 a1fxKYv34vzrdYLLrlzaCc0PDK8OT/rgsUaSTr0A5mBgMqDNHE1Q0vyjtK04J6zB49ADl
-	 2xA9PeBjHfabK3/epz5sRJshnaVETyi0hEhIYPto5zerYnOP6VOma6HR7xTKorsln88/+
-	 96hLD0v7KM33VXQ9T4D/+N9IrGH9hEOV8VbbZGuk88p4Ews56O43ZJsWOFFSxbBrqcg==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
+	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
+	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
+	bh=QkBUF6HbeONPKxQmZsEaqH6elJqy0El6AmJ35sF6aIc=;
+	b=odlaiy8owFAeoZZneoxRvRmfnBWgEIjPPqf5KMOP1nhVRqV9h5YMw8P6PBKytyYKmDKx
+	 GsvIKFJHiYzgzMgrLK1gyMA0G3Kv3aAJiVT/oLJX81yN8CmeYfsrYd9KQXBFuJZlm0wRO
+	 d9Vpq3P3+M/6p+1TrDxhru+K7bg1PW+wTvHSs6LMjG7thjMFO7zhZ4e7T0Rw0F441tO/k
+	 6y/HWJfz4pCA2ZNt4GvkkRhHV5mMK+IM9Q6zeLEggtGDo70NNrgI1N9VqYywbRixRpNQ8
+	 UUuDyYKmOwfLAfxjVBOVa2PpU57TsB8dg3k/4ItDQxsjE+gZ22Oe0YetH5gQR9PX6Vg==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=ds493VIi;
-	arc=none smtp.remote-ip=74.125.82.176
-Received: from mail-dy1-f176.google.com (mail-dy1-f176.google.com [74.125.82.176])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=0PWXCGIX;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.215.173
+Received: from mail-pg1-f173.google.com (mail-pg1-f173.google.com [209.85.215.173])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 244C9606A31D
-	for <linux-kernel@vger.kernel.org>; Mon, 14 Dec 2026 08:34:30 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 244C9606A31D
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7D6CB606A32E
+	for <linux-kernel@vger.kernel.org>; Mon, 14 Dec 2026 08:34:35 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7D6CB606A32E
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=ds493VIi
-Received: by mail-dy1-f176.google.com with SMTP id 5a478bee46e88-386d1859e1cso2532035eec.0
-        for <linux-kernel@vger.kernel.org>; Mon, 14 Dec 2026 00:34:30 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=0PWXCGIX
+Received: by mail-pg1-f173.google.com with SMTP id 41be03b00d2f7-ce1bf5f41deso320051a12.3
+        for <linux-kernel@vger.kernel.org>; Mon, 14 Dec 2026 00:34:35 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1797237275; cv=none;
+        d=google.com; s=arc-20260327;
+        b=b6df7Ah8pYBOlWi2eiIsKi/bVlESd+N3DW0rljbD+vTKl/GTD+h/sI8rmcIJMcH2nJ
+         CsN5ufvIzNH8oQl4SwtK91VmZcCMVNCOcVw3qnNRbKjeYnAHYFnCf+nIiKJ9VbRTM0jc
+         7i8N1B5WY6vLkCbPcr56qIawq9cG2f846lspWLOVRThdVgTg1nkhNZalLmpTMAkjilXY
+         RATm9Mgcq/zLiIJJUUEnGLIQFdMLa6nPemLzLd+tp2M3ZFeq2ShhO8BaX2bWuA8wS4/k
+         nJC8bPz2W49Js5Orx2e1zjvE6kXqvVMyAvJHuApupt+IWgjNLtiUU5R0S9sRMFHCs+PH
+         oD5A==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=content-transfer-encoding:cc:to:subject:message-id:date:from
+         :in-reply-to:references:mime-version:dkim-signature;
+        bh=QkBUF6HbeONPKxQmZsEaqH6elJqy0El6AmJ35sF6aIc=;
+        fh=v1DDfPiWRXTnFvtGNALvZi/gAMBqA9Qtdc/X0yjoVXo=;
+        b=ZVVUMVYLq3iDHZZ5ZWnCGDG+Fxpu5KOTe6ZeI38pyTkq/1HF/FFMhCvmu+Hc7+4YSE
+         gToUolF8LPakAyabaj3IzAhhTp2+TZnNONVvcgIgMYLjuEzIwExtSUsEJpz6+ZVgqUK7
+         EiSFhTkqE90nhipFxtYqRsTInnMfQBxnpVNjLl0O6I+lHYyIX+qkiPGFEokhh2pQQSf0
+         J8AEJ2tj0R1uRPO/6x18ww/xokpfUuhVl198AiVJ3mBRbfZd3zqjVXrdmBvQQe0+FvXh
+         0Q8B7fHzA2wHuCkzOZr+eCdUzMZa3M1Szw6nrv7Te79V3q7t7mW4+MTeRTRhZHDumtO0
+         sjeg==;
+        darn=vger.kernel.org
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797237270; x=1797842070; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=mp7KWF8PUgxUuI9ZN53XtzYSSOwNg3hCx6wtT4aWtw0=;
-        b=ds493VIiyBVma12s0HN09Wrhq9vdeRJKWFQp9iQi5EfbD/1n6z29ott+G3bhoqlc3Y
-         FYE/YA9GK8wMNKFtb7g/ylzjBRO/F/eeteOw3Ebp0IAXLFs2cNr7hDac/dGR/R6I2mXX
-         ARQMiJoT72F5K5LQ2GNu0bgL6Mj/9O1pNiEQ9vWwPbsU71VRPNU9Iz5lujlaTSMwhvJ5
-         Oh+jJDoBjDOjZmxGvXWR+WQt855b7G1Uffa5j2Ff9oylN+P/A2KH8rP6KkmHbQj8aVO8
-         70M8gbZQubbPgT8rkrjx+pTs47yq92kBxf7nbM9RWvXDry5xRRPs6CANAbTrBi2NOFot
-         4AEw==
+        d=gmail.com; s=20260707; t=1797237275; x=1797842075; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=QkBUF6HbeONPKxQmZsEaqH6elJqy0El6AmJ35sF6aIc=;
+        b=0PWXCGIXUMkxw/yJZSgafCH4z3lnxsvz4aIi7Mj+I9cK61XmTaq2G5Y6EKc39fl0i7
+         4Q+xTxjfDAzyAy8E5jg7u71Ke1cnr4e/XCLl/eCa+g0o+y5VUN/eK05+Joh4dcdXNXw0
+         7EYsEEo7xEtVxNoqG2Jy8ywmOcVaJd3fYBXpvjh49JWsFY7+fhLqVzBae1wuH25OPm+I
+         oBKAH39PnT2jH3U3RfqeGWeabfhSkR0sz15WahonJwjmYvDPj8bw2o2PFSdmxOPGZJTU
+         ZhxX9df5bKkrFD8xb2Otv53OT4EsHx0URWnLGuTLE1U3kAhOeefCO/xDqVjh0tiZXdSZ
+         c55w==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797237270; x=1797842070;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=mp7KWF8PUgxUuI9ZN53XtzYSSOwNg3hCx6wtT4aWtw0=;
-        b=YhhdPUP+0sgCz2HsAAOeUFQqu5oE4QadhsdCI+uI5BtMlk3E6sY+uarI0wi91ztp8y
-         unfOUXMrD/R7nHt30Yh6QGCKrwC/8LlnsB0O+6ld8qCZcrEzH0m/qDw9QlQwPguj5gM4
-         qcQM0UTmqP3TdMoCxZLjvdqTOl3QwUNaMSv9e3Tm/AjZboEwHdaYaH7iT45BSbW2Exeu
-         HBnAs2LzWAh3eraWiLD8iv6O87s8FOJs1Hhkc/nqQcL1c8ZxrD1aSvv87Egcjs2iyfMd
-         wbFxx04PGoT5DQ1VWxedC9LZTlmkJdltrWsaIpne3DdoEAo8SdF9lDzENG7UJxD3mGXc
-         gskg==
-X-Forwarded-Encrypted: i=1; AL+hErHBrjBC80gWQi7wTgv5l6Lqrpeeiz9GFsKYbLcsq1Hd8A8NtSum8sLP7VWRzKBvA1oG4aypIDAsZKGbdps=@vger.kernel.org
-X-Gm-Message-State: APuU4Z/Fa0eKK7PRUqnQ9MHKmsLusd64B7p1HTI8V0iTWDtIelhhq4pi
-	Z6+B6GYtEOV1T06ZWIfCAhmUbcmoRnyFJtyoUHGDSu9Tn82Ko9ekHX+1fDWkJXlm9ek=
-X-Gm-Gg: AZFdTZctWiGpo6qoBCFg7C84chBqPp7muqPYQtIcadAuUvkrMjANjV/hjgr1IePDs8H
-	Fs4/VnV5+je1Y/xmty1DrFfi2kOrV1fYQIQpdMeoWcjea0hdrcVousK2Ix2hbz+qEHKzyz8uVxH
-	haTfvxM6VGIaeWfPVFZs5j6jyocMt2suiWg3533/oWovbega6b7EDdfsoSshqvMewB2bOj9uwjy
-	Nj5wi6OsZGdZW6s8fS+mwGNArSnkdA8RaphiKAjPHwofxoqirhqfR4Mz93q3kj5JIuObPtfBzor
-	tswwDlvNgkVDgBznMVTMV0TTTojLRHGNt4d4R7zdHs1d9D4K5kb3FscD+dGYBgjUYZ+6aX8myfl
-	Oj5LV7jbX7atMGMziJvkSdx5WnBl3vHTaULFAvR7kUop7Y8FnpUNPTsrvGS4rIsehvG3LDC32Db
-	nQwMt/5w2PholelpnBy5HCJGEsRAfersJkGJOPzagZa+I/lmjnE+7voP4tuxM8KXk2e1QwPH54W
-	jW5hi6QEX9/6lr4f/N0THpaWGbn4kNPg1C3IyN+NjWaZ7ZHK4UHWiWjudipmRVk1Ke332Db8GPG
-	REPiU0ZZBBJktAa6u9xouTmYkA==
-X-Received: by 2002:a05:7301:fc0c:b0:36a:2f6c:490e with SMTP id 5a478bee46e88-389f4879bfdmr5799896eec.6.1797237270204;
-        Mon, 14 Dec 2026 00:34:30 -0800 (PST)
-Received: from dell.vpn.host.chaitin.net ([2001:49f0:d142:0:1fa4::])
-        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-389f758ec66sm23861925eec.8.2026.12.14.00.34.27
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Mon, 14 Dec 2026 00:34:29 -0800 (PST)
-From: Yuansheng Yang <0xbeac@gmail.com>
-To: Miquel Raynal <miquel.raynal@bootlin.com>,
-	Vignesh Raghavendra <vigneshr@ti.com>
-Cc: Richard Weinberger <richard@nod.at>,
-	linux-mtd@lists.infradead.org,
-	linux-kernel@vger.kernel.org,
-	stable@vger.kernel.org
-Subject: [PATCH] mtd: nand: ecc-bch: Clear ctx.priv when freeing engine configuration
-Date: Mon, 14 Dec 2026 16:34:24 +0800
-Message-ID: <20261214083424.3846701-1-0xbeac@gmail.com>
-X-Mailer: git-send-email 2.53.0
+        d=1e100.net; s=20260707; t=1797237275; x=1797842075;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=QkBUF6HbeONPKxQmZsEaqH6elJqy0El6AmJ35sF6aIc=;
+        b=VbL9r7R/QX3Nkgo1RGtUJFW62/8WqHwz52JT0xfkxq174hqQSe1qsYUSkX8MUCSzze
+         YUArZXlHXwgcce1sRfW9dqJQz+L7AGsWNopt+1WKQbZhKVBGpk4F3oVK+IKMVJtomax1
+         u/0/VzUGJqY3x0PVWzYtK7dqlKzAA2QQ/t3F+pmGRHd4qBL4hW9QKBn8MtO6kqbvV/Hd
+         p2zozPL6uiQoUzsBXhcW7W116AWy4mFnIr9IdoJ9jjTIjcqZL9gun2RXPAHN+6Gy22U1
+         3fIv2wzj7xQpOKxnoVege0uxKUYVpFeS88MAh9Jmrnd9rgNuhCXKt5f6BlS/rMzHtGRw
+         uIRA==
+X-Forwarded-Encrypted: i=1; AL+hErE6YQM1gFarulEKg9hBLu5UIgu1GgKOd8pIjrg5126JexTc4LAQR2+cQXNnHiCySM5RIlDXzxOkwgND+04=@vger.kernel.org
+X-Gm-Message-State: AB4q+uFZHYxgU/Bwyl4RWweS7+24I4iU1QwoGD6s+CfrT7sYCtuxPtev
+	yJW/81yO/SET5OT0UkSnGPdyMtbo60Fpwose64ULmHG65pe37d0fqejdtYDWkIVCFlKxX+l4JQt
+	3ybkZXlr32VsNMf2HkxxfEgxyq9id2zI=
+X-Gm-Gg: AZFdTZchn/ICjJG75N1VUPpUOi4Gx+A+Qn1GXn2hG5G6Xr0EftXGLA6vvwc81md14ew
+	IjWAvFlapvAquNPhylSTEDbVhUMbnwAQkq+5a+st2aYP6uzUjG9BvIuh50PfNA8SnyahAlvd4G5
+	eT8AG5x2MEDaOJn1DOwizG8JkZVbg8gGVHB/X9R5+xpJoNgvoSR85lVYtpcEq2sgsRb6ew6PnGS
+	/dkgCFuaxQXiTMgYSJMLb0+SmjwYYkveEnMPxVyMRNHHip4omWZylnGZ3eshpJVvLlTrHLbx/dL
+	T98VfVW0JRHuCgUm4DaNFnP7cVhrVuBZ6WHL0FjTYv6IPvd0Wy2OlceV6J75i/wCD9evQ79n7j+
+	b5QnozwZYMahUJ8fplH9ZQxYPtRFtOvJWmwGG922ywxTTkImCLemxBSyvgPWLgyVq8wm+XA==
+X-Received: by 2002:a17:90b:3901:b0:3ac:b867:81df with SMTP id
+ 98e67ed59e1d1-3b8ea011428mr4216707a91.39.1797237274744; Mon, 14 Dec 2026
+ 00:34:34 -0800 (PST)
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -97,58 +104,109 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+References: <20261212091933.58467-1-baohua@kernel.org>
+In-Reply-To: <20261212091933.58467-1-baohua@kernel.org>
+From: Kairui Song <ryncsn@gmail.com>
+Date: Mon, 14 Dec 2026 16:33:56 +0800
+X-Gm-Features: Aa3M54p7pSsVjm0m6x1Ar2qc27357DBNSmxmceaiCbayh5Tln5f9Ia9EkJD9BGE
+Message-ID: <CAMgjq7DztGp0Byvm_Ri8U5OkE6VaRxyx_V3A1agjQt30NzBj-A@mail.gmail.com>
+Subject: Re: [PATCH] mm/mglru: reset the Bloom filter under mm_list->lock to
+ avoid a memory leak
+To: "Barry Song (Xiaomi)" <baohua@kernel.org>
+Cc: akpm@linux-foundation.org, david@kernel.org, hannes@cmpxchg.org, 
+	mhocko@kernel.org, qi.zheng@linux.dev, shakeel.butt@linux.dev, 
+	axelrasmussen@google.com, yuanchu@google.com, weixugc@google.com, 
+	baoquan.he@linux.dev, baolin.wang@linux.alibaba.com, yuzhao@google.com, 
+	kaleshsingh@google.com, mason@kernel.org, stable@vger.kernel.org, 
+	linux-mm@kvack.org, linux-kernel@vger.kernel.org
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
 
-nand_ecc_sw_bch_init_ctx() assigns engine_conf to nand->ecc.ctx.priv and
-frees engine_conf along with its internal buffers on subsequent failures
-(such as nand_ecc_sw_bch_init() failure or OOB ECC layout mismatch),
-leaving nand->ecc.ctx.priv pointing to freed memory.
+On Sat, Dec 12, 2026 at 5:19=E2=80=AFPM Barry Song (Xiaomi) <baohua@kernel.=
+org> wrote:
+>
+> From: Chris Mason <mason@kernel.org>
+>
+> reset_bloom_filter() leaks a Bloom filter if two page table walkers race
+> to allocate it for the same lruvec.
+>
+> iterate_mm_list() picks the first walker of an iteration under
+> mm_list->lock, but that walker calls reset_bloom_filter() after dropping
+> the lock. lru_gen_del_mm() can move mm_state->head back to &mm_list->fifo
+> in between, which makes the next walker the first one too:
+>
+>     walker 1                          walker 2
+>     =3D=3D=3D=3D=3D=3D=3D=3D                          =3D=3D=3D=3D=3D=3D=
+=3D=3D
+>     iterate_mm_list()
+>       spin_lock(&mm_list->lock)
+>       first =3D true
+>       spin_unlock(&mm_list->lock)
+>       reset_bloom_filter()
+>         filters[gen] =3D=3D NULL
+>                                       iterate_mm_list()
+>                                         first =3D true
+>                                         reset_bloom_filter()
+>                                           filters[gen] =3D=3D NULL
+>                                           filters[gen] =3D bitmap_zalloc(=
+)
+>         filters[gen] =3D bitmap_zalloc()
+>
+> Nothing points to walker 2's filter after that, so it is never freed.
+>
+> The fix used here is to call reset_bloom_filter() before dropping
+> mm_list->lock.
+>
+> Fixes: 7f63cf2d9b9b ("mm: Multi-gen LRU: remove wait_event_killable()")
+> Cc: stable@vger.kernel.org
+> Signed-off-by: Chris Mason <mason@kernel.org>
+> Signed-off-by: David Hildenbrand (Arm) <david@kernel.org>
+> [Barry: Clarify the patch title to highlight the memory leak]
+> Signed-off-by: Barry Song (Xiaomi) <baohua@kernel.org>
+> ---
+>  The patch was originally proposed by Chris and passed on to
+>  Kairui and Barry by David.
+>
+>  mm/vmscan.c | 4 ++--
+>  1 file changed, 2 insertions(+), 2 deletions(-)
+>
+> diff --git a/mm/vmscan.c b/mm/vmscan.c
+> index 5f95176f7969..73ec56bdc4eb 100644
+> --- a/mm/vmscan.c
+> +++ b/mm/vmscan.c
+> @@ -3428,11 +3428,11 @@ static bool iterate_mm_list(struct lru_gen_mm_wal=
+k *walk, struct mm_struct **ite
+>         if (*iter || last)
+>                 reset_mm_stats(walk, last);
+>
+> -       spin_unlock(&mm_list->lock);
+> -
+>         if (mm && first)
+>                 reset_bloom_filter(mm_state, walk->seq + 1);
+>
+> +       spin_unlock(&mm_list->lock);
+> +
 
-Callers such as raw NAND drivers that invoke nand_ecc_sw_bch_cleanup_ctx()
-on their error path then see a non-NULL nand->ecc.ctx.priv and trigger a
-use-after-free and double-free across engine_conf, bch, req_ctx, and the
-scratch buffers:
+Hmm, the problem is, we will be allocating under mm_list->lock.
 
-  BUG: KASAN: slab-use-after-free in nand_ecc_sw_bch_cleanup_ctx
-  Read of size 8
-  Call Trace:
-   nand_ecc_sw_bch_cleanup_ctx
+We will have:
+mm_list->lock -> bitmap_zalloc() -> kmalloc_array() ->
+__alloc_pages_slowpath() -> read_mems_allowed_begin() ->
+__read_seqcount_begin() -> seqprop_sequence()
 
-Set nand->ecc.ctx.priv to NULL before freeing engine_conf in both
-nand_ecc_sw_bch_init_ctx() and nand_ecc_sw_bch_cleanup_ctx().
+Here mems_allowed_seq is inited as:
+seqcount_spinlock_init(&p->mems_allowed_seq, &p->alloc_lock)
 
-Fixes: 9994bb3f36e3 ("mtd: nand: ecc-bch: Create the software BCH engine")
-Cc: stable@vger.kernel.org
-Signed-off-by: Yuansheng Yang <0xbeac@gmail.com>
----
-Notes:
-  Compile-tested with `make W=1 drivers/mtd/nand/ecc-sw-bch.o` (0 warnings).
-  Reproduced the KASAN slab-use-after-free and double-free in QEMU by calling
-  nand_ecc_sw_bch_cleanup_ctx() after nand_ecc_sw_bch_init_ctx() failed on an
-  OOB layout mismatch, and verified 10/10 iterations pass cleanly with this fix.
- drivers/mtd/nand/ecc-sw-bch.c | 2 ++
- 1 file changed, 2 insertions(+)
+And we have: SEQCOUNT_LOCKNAME(spinlock,     spinlock_t,      __SEQ_RT, spi=
+n).
 
-diff --git a/drivers/mtd/nand/ecc-sw-bch.c b/drivers/mtd/nand/ecc-sw-bch.c
-index 9d382d11e97..5d1ea985144 100644
---- a/drivers/mtd/nand/ecc-sw-bch.c
-+++ b/drivers/mtd/nand/ecc-sw-bch.c
-@@ -267,6 +267,7 @@ int nand_ecc_sw_bch_init_ctx(struct nand_device *nand)
- 	kfree(engine_conf->calc_buf);
- 	kfree(engine_conf->code_buf);
- free_engine_conf:
-+	nand->ecc.ctx.priv = NULL;
- 	kfree(engine_conf);
- 
- 	return ret;
-@@ -282,6 +283,7 @@ void nand_ecc_sw_bch_cleanup_ctx(struct nand_device *nand)
- 		nand_ecc_cleanup_req_tweaking(&engine_conf->req_ctx);
- 		kfree(engine_conf->calc_buf);
- 		kfree(engine_conf->code_buf);
-+		nand->ecc.ctx.priv = NULL;
- 		kfree(engine_conf);
- 	}
- }
--- 
-2.53.0
+So it may grab alloc_lock, on RT I think.
 
+However, we have alloc_lock -> mm_list->lock in:
+mem_cgroup_lru_gen_attach() -> task_lock(task) -> lru_gen_migrate_mm()
+-> lru_gen_del_mm() -> spin_lock(&mm_list->lock)
+
+Or in kernel_clone().
+
+So, a deadlock. Maybe keep reset_bloom_filter() outside the lock and
+use cmpxchg() + bitmap_free() for the race instead?
