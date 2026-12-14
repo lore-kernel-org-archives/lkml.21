@@ -1,101 +1,104 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.46
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.216.53
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797282051;
-	b=iY2LGfTUW0GfO66aQu6kewswPe4xq1zk9A3fIDpKaOtbQOe3HwmOADbU7jPnUTCY3Bhq
-	 x0kYylFO1qua99JfdGNyD8LoTFJjaFhWjD3tavnVOnGLAoNedFjMvtv/vwEqJFQ3+vc4E
-	 4mt9VzpO8XpE0orMi4Tzja3ALyQtsLIBfin6OkOQzWTsendoAenrt3XL0Fsyw6eQjIl84
-	 skA/lYwaGlTdfqpN8GuakM0nnTPXWbIdLRF/fV+t8plnFmkUZFCTtflA2pDzBYimiHhaX
-	 KsPMo9hiuD9tDLSot4Hpj15zNVswPMKlj3mbBrU2lqNPdx1jUi6hKh6BLPPJEWGBFew==
+	t=1797282069;
+	b=hh3aX5E0YFoBN/EZXuNjpHZmXkM4eRYBpqyk/6O8a8o5FMxVG32nnMbEzBKsEDwd0Eqc
+	 tMO/TL1kZisB8CZuhOIKGocMdt0hMkaZTv7ks1ypI/BRh8+zq+hCSyOrnWXCZ6bTE+mDk
+	 10nI06dbBUCVQ/TCxP6jjrhE6ZYKUAHM6WfUok2lgXGVeTIcqj0z2kKqTB6tAx0TBdbCm
+	 QfTak7oIdA4n9yeTfCeF38kspP9J1wAaO1DIpbOV1OrA72Hv17AS40HO1QgHIRjs3wgTz
+	 8reB8NZ6J346iV1zqWCLca1aj0z3XbNYvYAeClqZMYyMes5hUWwYPa5tuY1CaBXlnCA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797282051;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797282069;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Date:From:To:Cc:Subject:Message-ID:References:MIME-Version:
-	 Content-Type:Content-Disposition:In-Reply-To;
-	bh=VlyihQVBrNQpKdWMe3W5UQZbnHNavMognqKCMzyzcZQ=;
-	b=oii/806xqzGfP9ckThGDFcDfKV0LsvOxl2qZOdk+XCt1fx5BjBxY8HYmlJIN4xOeeIE7
-	 51xQaKqVkcFk/0A5LAvFs+ZQS43pXEphRiNPW6F06qvP4IH+pkERQECUEGl5WNkDsGxIm
-	 P4McKdWVhBzV5jOfny24hEJwoOys73yyqmBPRWbvSSltLwZ7eDLNH8CBKXVmQFz6YgZsX
-	 iFO6rSCzslSRLKfkhV9+nrkX/m21xKrog6rn4Vm7KK1p3KetNEUrsef67ca+jTjxSwN38
-	 HYy9izWaqBr3HxLqdPv2Hw+LufEzzfRR4fxG3Bi5VCZJONjGV5ucg5oEd0F3Mt1F0GA==
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
+	 MIME-Version:Content-Transfer-Encoding;
+	bh=aG0RZVfTXgNTilyT8qvpK/3KaKgMa4XFf3w5evhmWRA=;
+	b=Mjn/4/mcFnOs8TKP3bNxJiulg3RphoMRp+UoKUFmykDVIBvHQhxIGYnjf+TJ04HMax8T
+	 6OKU5mmjTgQAPxJmziQSxZFFYEMJ3U6WCU6Kjie4jRC0yYj+MLP3/rGwrL5+VzZKQ4Vhb
+	 5afg/MlmIHeoqUwlaTCAdKcZ/royV9NMntkDjEBI0G0R+QWQsFN2l2YLtrUKMk9eOZLhN
+	 nNHsmr6ZxrRj8NFs73cVRUckPRgIewP/Y7yY1Lrovuv3uZuP+DzFVGAkVViDOlC8EOFdL
+	 AdD3upe8okWXjCIdwM/hpl+iG9AHhxpv22Z2+g+UvDa8UFCaXiJ1dCDzV+vunizUGxg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=JiUx9q0A;
-	arc=none smtp.remote-ip=209.85.128.46
-Received: from mail-wm1-f46.google.com (mail-wm1-f46.google.com [209.85.128.46])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=S+7wfMX+;
+	arc=none smtp.remote-ip=209.85.216.53
+Received: from mail-pj1-f53.google.com (mail-pj1-f53.google.com [209.85.216.53])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 96C7F606A33F
-	for <linux-kernel@vger.kernel.org>; Mon, 14 Dec 2026 21:00:50 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 96C7F606A33F
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C424D606A321
+	for <linux-kernel@vger.kernel.org>; Mon, 14 Dec 2026 21:01:08 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C424D606A321
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=JiUx9q0A
-Received: by mail-wm1-f46.google.com with SMTP id 5b1f17b1804b1-4bb76bb36c7so85755e9.3
-        for <linux-kernel@vger.kernel.org>; Mon, 14 Dec 2026 13:00:50 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=S+7wfMX+
+Received: by mail-pj1-f53.google.com with SMTP id 98e67ed59e1d1-3b59eb092f9so499824a91.1
+        for <linux-kernel@vger.kernel.org>; Mon, 14 Dec 2026 13:01:08 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797282049; x=1797886849; darn=vger.kernel.org;
-        h=in-reply-to:content-disposition:content-type:mime-version
-         :references:message-id:subject:cc:to:from:date:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=VlyihQVBrNQpKdWMe3W5UQZbnHNavMognqKCMzyzcZQ=;
-        b=JiUx9q0AwbPl7pvkyD9x3gJT6Gt1oF3ASKqZGcZd8lXJlCQFkOZfQvDturqfRVLpCz
-         UdjmYbqp5u4GxJlSfQ+0pjiTezC3UAextlXjvqzXCYiFMW7vdqJ1B7id+1Ah/V+Dzc9K
-         HRJCeI6mUC66AD3FnPySTcb4Wimdm2Os/KIDwAzZpqUr3l7jX1QVS5Qf2HGoHh8wRSFS
-         yW0wNH8NqRF67hgA2728nKU38ugx078cdvYCiu7/b2eGePpSKNEFqIVdCL/hjPicau6x
-         jliXA3aaww41Y2wkDyh3HSW7jR7LFRX3nRD4GxrR76ujyzGOc6Q0LkAOwxU9gW2gFySj
-         dJOA==
+        d=gmail.com; s=20260707; t=1797282068; x=1797886868; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=aG0RZVfTXgNTilyT8qvpK/3KaKgMa4XFf3w5evhmWRA=;
+        b=S+7wfMX+UBaM/PxUjmkO85NK7PiOtZq59ue/OvUF/4m81YpF9bg6hdvLbBEethjEk4
+         TlVlAXBkXKtUfwdG4K5pEHJ4c0A/2WG270T3KUdod52f+HZs3frRhzaRlJQBPfxWQtZx
+         LWgjMetNI3O7NH9nBb3T/2gsI4+5O55hJFuYToFQl2jvVOoD0zTULQ3qRo840QLi8ZCV
+         INsWw2Fjtm9h/8YdVMiXqPXwPaNP0fhmfUuZ8jhRnhalbyqCKdNdZt4pSYi5GFUVsQx/
+         KKEFPmsGWDc2BG6ArGxPPebSfy8nlHZ4dQx+gOrABTgQ7a1ywJWfV8WuK7Xcyx1jNT3K
+         dJHQ==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797282049; x=1797886849;
-        h=in-reply-to:content-disposition:content-type:mime-version
-         :references:message-id:subject:cc:to:from:date:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=VlyihQVBrNQpKdWMe3W5UQZbnHNavMognqKCMzyzcZQ=;
-        b=aRbMSwLM3jJrxUuXPy4b4Q9bqoT1R8fHLufXXHxXxZQMdKbHA8aezNWsUI3hMAB97F
-         m0bCxav44xi2aLbSoPm17fyFimc25BJFa5L11gMViGN9+Sw+tTEM8xqwEkxh6eD2Era2
-         lzJ8w6znuoWJz2I4wk3YgA0XamwH7mhmMX4l4z8thrywbHWonlAA8Yt+KuiJKgrveysv
-         cYbDrguN4fUfpxntVG338VF71CGKyX7whFTj/B46A+GR7Asi+K0wW6Uyv2TI2lriayvf
-         or8jEODo4smdCJixETS6wsWKN7x/ntKXlMlvDp3xzar1ORIwB/1E4ikIj4EPxXwzAr9c
-         /2Nw==
-X-Forwarded-Encrypted: i=1; AL+hErFpnQsEAAeZD8QzxHVn9z44jFAoH0OHTCjXVAeW9EruxxIUQ+KaRC1RqsGAsgkZ0o8ysOg2ipfZREhJZWk=@vger.kernel.org
-X-Gm-Message-State: APuU4Z91zbCq10OUX47OUMJg1DlXCdpri1RuQkWkdQisYDjfMGOsKZCT
-	PjzDiWmXjttiKBFXD2dZKBRNZO15PZheJPzb2dyhsN+DjPpmTx4DSIMc
-X-Gm-Gg: AZFdTZdbIQZifpZYUZwUfi5XwV891wTXxpuPO3EbRNhDTud3X3H7lQ9TsCTA2OApB2u
-	kza6hI2uSvv3XcIdLqpfaTSLplonXjWvdHhYQK0vkZoz6i7hiWeKYDLbhhpltdpNCslE9l8hjEL
-	SmxeUtMyASo5QxqBRVAWpIMx1JwrQHktvHIs52+9y6rva+o4mOpcM/LNkZWRV5/iqtnMNrLZ6D8
-	v4VE9BCIYPB9seg7/TzgsfACkTXDuRg7l9JtvoANf/XGXABVfYGC6De6PnNxrzbHUG/Uwn+Ku6n
-	GvlzYnneyI3w5D71sYciYACAOnzEHlXJh6dnF0nFCjSLE6hqw39fKViHrinHa9/jwYZkpyNHFFI
-	Mik2DYz0g/d5iekCPXOij3/W8AeH0YBSE/j9xPZmt2to45vY6AoBUX8Q/2ExbDbnylYqHOex6us
-	RPKL3hHF+lrXGbxXCWsUWN0vR5jTU2eFBnhYC+t7pQWc6CFIMPOAyxqPeQpm1dOSVSdjaY/j4eE
-	0FSqUTv5mcVJVawf4QUgF371SLus4Cn2kFKqzKEeh4p/8UQx7dIzrKcjpMT/Z3F5GfW97Susfgu
-	hjFu4igK6NE+aY19FlVjrzzQMJkFQK6qbKgJhU81iuWxI3Qmyi81Sk+Dql9ma/UCJu6jYnS9H1O
-	rPA==
-X-Received: by 2002:a05:600c:5397:b0:4bb:a9f6:8bbe with SMTP id 5b1f17b1804b1-4bc318500f5mr162273605e9.0.1797282048737;
-        Mon, 14 Dec 2026 13:00:48 -0800 (PST)
-Received: from scheduler.schedules ([85.100.68.193])
-        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bd8972966asm20624255e9.6.2026.12.14.13.00.45
+        d=1e100.net; s=20260707; t=1797282068; x=1797886868;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=aG0RZVfTXgNTilyT8qvpK/3KaKgMa4XFf3w5evhmWRA=;
+        b=pMISOxCbleeE4dpJkutHbk6uV/TnWiUl0mJMO+hz1M77/1EtWKOc8detsud0XBidg3
+         XrbJj/03SF2yUC4+6AZIv7FAJP16mqPFkv+pUWco6chGY+51HYAgeTIYd0Gre7Os/Qnm
+         8k2DYTQhUgF7zdLXywoD80GNoL8tBHUhagg0/4nKofINNIxMMWi5hSs4m/8WAlWjFLvS
+         PNen5w6cRwYhuiUXQGSytJ/rU7UkOnOD2U0NJFMgzCR5ATfvHg7uUSJFdLDA62f8V5So
+         F0DXtZADot7Ag+txipsDB2Owsy17ezL+POOzVDhsoS8GZMY2WhpIWFP5/D38mxd1nx1o
+         tORw==
+X-Forwarded-Encrypted: i=1; AL+hErF/E3HPNrJMlHBcsN9W7WdZ/FDRN2p62FrC89Q1Wlq+pIVEIW0nAzPYGO5luuWJkT0KnypNG2WoY6Ee8y8=@vger.kernel.org
+X-Gm-Message-State: AB4q+uHP6vWrm0Ed4yidlu3PPRLKWgolorlxXMbrpIUpgCVNgWFpsDVl
+	bdhpkzDj6fYX4AcHric88eWNbodn3oIc6HYYYYThHPd+A6lMMgDjHO1a
+X-Gm-Gg: AZFdTZfCl8Vyuf7gSwGfFRJdmIEqxiRAmyDG13EngD87QCxUiZb056FiEqvHr1Xc8n4
+	QO/twl//5u4Fe60BwC3IBj6dNUp+MjqYtIIfi6KGLds9yj9WqE18SQ1SAlfRG3LDrjtKivbZS7c
+	7r4ZB+fTT//HBdj64w+7b0o4X+uqL2/uVTVIdofXQDav3Xtgyjk49oGwcW7g9LOYDOsCtwZ44un
+	/P50KgrSZJrEdAoALILfLy+0+vaNPnlzz9fuhn+kaO4O/FjkdVPYNYk9MSO0hfXLsrAjb4tiXXg
+	jiluBjfRWTIQfRmvfnXJisehnGYPgTCesIgylV6O0Rz4+AI5K3erlmpyetxgHy0mYNHUZhmtAMy
+	H8E4qnEQAS38N0ipHHPKiRJhAlJcINzOk1HLQu/AxuIgxJnE5K3Q7gX42lFRPzj+xsd79QBG0Wv
+	P/MK21I8eom5r8t16YMcNwhXv/lgXMR2KjHQl1YzIfVKGYJJ1yjd7X93z6UlXmOlbu42glRrHgT
+	LiYN79hWRgSxMYaTWPJJjelJrBogiRCAJw7IZKTw7zzaK2O4oACit2CFeawejvaT/MSOoaEFZZY
+	+L9oy9G3M299YbAy5JXhIseo48zew8bOJi4jg/mER8w3a2oL/g5ajtGaLWk81UOLee7RGw==
+X-Received: by 2002:a17:90b:1a8c:b0:3ac:9669:8461 with SMTP id 98e67ed59e1d1-3b931993455mr116341a91.15.1797282067774;
+        Mon, 14 Dec 2026 13:01:07 -0800 (PST)
+Received: from Vicious.localdomain ([103.37.82.147])
+        by smtp.gmail.com with ESMTPSA id d9443c01a7336-2f4b3078d56sm54179485ad.13.2026.12.14.13.01.01
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Mon, 14 Dec 2026 13:00:48 -0800 (PST)
-Date: Tue, 15 Dec 2026 00:00:44 +0300
-From: Kayra Cizmeci <kayracizmeci@gmail.com>
-To: Vincent Guittot <vincent.guittot@linaro.org>
-Cc: mingo@redhat.com, peterz@infradead.org, juri.lelli@redhat.com, 
-	dietmar.eggemann@arm.com, rostedt@goodmis.org, bsegall@google.com, mgorman@suse.de, 
-	vschneid@redhat.com, kprateek.nayak@amd.com, linux-kernel@vger.kernel.org, 
-	lukasz.luba@arm.com, rafael@kernel.org, linux-pm@vger.kernel.org, tj@kernel.org, 
-	void@manifault.com, arighi@nvidia.com, changwoo@igalia.com, 
-	sched-ext@lists.linux.dev, qyousef@layalina.io, christian.loehle@arm.com, 
-	pierre.gondois@arm.com, sshegde@linux.ibm.com, tim.c.chen@linux.intel.com, 
-	elif.topuz@arm.com, qiliang.yuan@linux.dev
-Subject: Re: [PATCH 03/20 v4] sched/eevdf: Reset lag at wakeup when prev CPU
- has been idle
-Message-ID: <ayAUZrRcVaOU1I3L@scheduler.schedules>
-References: <20261211141119.1442608-1-vincent.guittot@linaro.org>
- <20261211141119.1442608-4-vincent.guittot@linaro.org>
+        Mon, 14 Dec 2026 13:01:07 -0800 (PST)
+From: Ashmit Kumar <work.ashmitkumar@gmail.com>
+To: Jonathan Cameron <jic23@kernel.org>,
+	Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
+	=?UTF-8?q?Nuno=20S=C3=A1?= <nuno.sa@analog.com>,
+	Michael Hennerich <Michael.Hennerich@analog.com>
+Cc: Andy Shevchenko <andy@kernel.org>,
+	Andy Shevchenko <andriy.shevchenko@intel.com>,
+	David Lechner <dlechner@baylibre.com>,
+	Dan Carpenter <error27@gmail.com>,
+	Mark Brown <broonie@kernel.org>,
+	linux@analog.com,
+	linux-iio@vger.kernel.org,
+	linux-staging@lists.linux.dev,
+	linux-kernel@vger.kernel.org,
+	Ashmit Kumar <work.ashmitkumar@gmail.com>
+Subject: [PATCH v2] staging: iio: addac: adt7316-spi: Fix DMA-unsafe stack buffers in SPI transfers
+Date: Mon, 14 Dec 2026 21:00:39 +0000
+Message-ID: <20261214210039.6309-1-work.ashmitkumar@gmail.com>
+X-Mailer: git-send-email 2.43.0
+In-Reply-To: <20261212120144.6836-1-work.ashmitkumar@gmail.com>
+References: <20261212120144.6836-1-work.ashmitkumar@gmail.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -105,101 +108,207 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
-Content-Disposition: inline
-In-Reply-To: <20261211141119.1442608-4-vincent.guittot@linaro.org>
+Content-Transfer-Encoding: 8bit
 
-Hi Vincent,
+In adt7316_spi_multi_read() and adt7316_spi_multi_write(), stack-allocated
+buffers (cmd and buf) are passed directly to spi_write(). Because SPI
+controllers may perform DMA directly on spi_write() buffers, passing stack
+memory is not DMA-safe and can trigger DMA-API warnings or corrupt memory
+when CONFIG_VMAP_STACK is enabled.
 
-On Fri, Dec 11, 2026 at 03:11:01PM +0100, Vincent Guittot wrote:
+Add a per-device struct adt7316_spi_state allocated via devm_kzalloc()
+with IIO_DMA_MINALIGN-aligned tx_buf and rx_buf buffers, protect buffer
+accesses with a per-device mutex (devm_mutex_init() and guard(mutex)), and
+use spi_write() and spi_sync_transfer() instead of spi_write_then_read()
+to avoid global lock contention.
 
-[snip..]
+Suggested-by: Andy Shevchenko <andriy.shevchenko@intel.com>
+Signed-off-by: Ashmit Kumar <work.ashmitkumar@gmail.com>
+---
+Changes in v2:
+- Replace spi_write_then_read() with per-device DMA-aligned tx_buf and
+  rx_buf (IIO_DMA_MINALIGN) in a new struct adt7316_spi_state allocated via
+  devm_kzalloc(), using spi_write() and spi_sync_transfer() instead.
+- Add a per-device mutex (devm_mutex_init() and guard(mutex)) to serialize
+  access to the shared transfer buffers.
+- Add Suggested-by tag for Andy Shevchenko.
 
-> @@ -8258,7 +8280,7 @@ enqueue_task_fair(struct rq *rq, struct task_struct *p, int flags)
->  	}
->  
->  	/* Wakeup of delayed tasks must be handled above. */
-> -	WARN_ON_ONCE(!task_new && se->sched_delayed);
-> +	WARN_ON_ONCE(task_wake && se->sched_delayed);
->  
->  	/*
->  	 * If in_iowait is set, the code below may not trigger any cpufreq
-> @@ -8268,6 +8290,9 @@ enqueue_task_fair(struct rq *rq, struct task_struct *p, int flags)
->  	if (p->in_iowait)
->  		cpufreq_update_util(rq, SCHED_CPUFREQ_IOWAIT);
->  
-> +	if (task_wake)
-> +		clear_entity_local_lag(cfs_rq, p, flags);
+ drivers/staging/iio/addac/adt7316-spi.c | 88 ++++++++++++++++++-------
+ 1 file changed, 64 insertions(+), 24 deletions(-)
 
-
-nit: Wouldn't this be better as clear_task_local_lag()?
-I would be ashamed of myself if I didn't tell you this nit.
-
-[snip..]
-
-Now. I already covered a similar case on 1/20. Here, it is the same
-case:
-
-We have 2 tasks in our cgroup TA and TB. TA is on CPU0 while TB is on
-CPU1. Then they get throttled and TA gets pinned to CPU1 so it early
-returns in enqueue_task_fair() when it migrates. So
-this clear_entity_local_lag() thingie does not work.
-
-Then both TA and TB get unthrottled in CPU1, we
-call enqueue_task_fair() but this time there is no migration flag. So
-clear_entity_local_lag() just look at the vlag_seq value of TA from CPU0,
-and compares it to the idle_seq value of CPU1. And that is a bug.
-
-If I'm not missing anything tho.
-
-I thought I found this first until I looked at Sashiko's review and
-well got pretty annoyed. Ugh.
-
-Prateek had a similar issue with this throttling stuff too.
-About when every task on a cfs_rq gets throttled, we count that as the
-cfs_rq going idle.
-
-So I had some solutions in mind for both of them.
-
-The one that I chose is to reset the tasks vlag_seq in tg_unthrottle_up()
-so that we don't reset the lag of the unthrottled task for the time that
-it was throttled. This fixes both issues in the same time.
-
-So maybe we could do something like so:
-
-diff --git a/kernel/sched/fair.c b/kernel/sched/fair.c
-index b9394d6e270c..4a74b8de6fe6 100644
---- a/kernel/sched/fair.c
-+++ b/kernel/sched/fair.c
-@@ -7236,6 +7236,12 @@ static int tg_unthrottle_up(struct task_group *tg, void *data)
+diff --git a/drivers/staging/iio/addac/adt7316-spi.c b/drivers/staging/iio/addac/adt7316-spi.c
+index 459dd7416b1d..815c2834c790 100644
+--- a/drivers/staging/iio/addac/adt7316-spi.c
++++ b/drivers/staging/iio/addac/adt7316-spi.c
+@@ -6,11 +6,15 @@
+  * Copyright 2010 Analog Devices Inc.
+  */
  
- 		list_del_init(&p->throttle_node);
- 		p->throttled = false;
-+		/*
-+		 * Do not clear lag in clear_entity_local_lag() for
-+		 * an unthrottled task. It was throttled so it was
-+		 * waiting for CPU even when the CPU was idle.
-+		 */
-+		p->se.vlag_seq = rq->cfs.idle_seq;
- 		enqueue_task_fair(rq, p, ENQUEUE_WAKEUP);
++#include <linux/cleanup.h>
+ #include <linux/device.h>
++#include <linux/iio/iio.h>
++#include <linux/interrupt.h>
+ #include <linux/kernel.h>
+ #include <linux/module.h>
+-#include <linux/interrupt.h>
++#include <linux/mutex.h>
+ #include <linux/spi/spi.h>
++#include <linux/string.h>
+ 
+ #include "adt7316.h"
+ 
+@@ -18,60 +22,84 @@
+ #define ADT7316_SPI_CMD_READ		0x91
+ #define ADT7316_SPI_CMD_WRITE		0x90
+ 
++struct adt7316_spi_state {
++	struct spi_device *spi;
++	struct mutex lock; /* serialize SPI transfer buffer access */
++	/*
++	 * DMA (thus cache coherency maintenance) requires the
++	 * transfer buffers to live in their own cache lines.
++	 */
++	u8 tx_buf[ADT7316_REG_MAX_ADDR + 2] __aligned(IIO_DMA_MINALIGN);
++	u8 rx_buf[ADT7316_REG_MAX_ADDR] __aligned(IIO_DMA_MINALIGN);
++};
++
+ /*
+  * adt7316 register access by SPI
+  */
+ 
+ static int adt7316_spi_multi_read(void *client, u8 reg, u8 count, u8 *data)
+ {
+-	struct spi_device *spi_dev = client;
+-	u8 cmd[2];
++	struct adt7316_spi_state *st = client;
++	struct spi_transfer xfers[2] = {
++		{
++			.tx_buf = st->tx_buf,
++			.len = 1,
++		},
++		{
++			.rx_buf = st->rx_buf,
++		},
++	};
+ 	int ret;
+ 
+ 	if (count > ADT7316_REG_MAX_ADDR)
+ 		count = ADT7316_REG_MAX_ADDR;
+ 
+-	cmd[0] = ADT7316_SPI_CMD_WRITE;
+-	cmd[1] = reg;
++	guard(mutex)(&st->lock);
+ 
+-	ret = spi_write(spi_dev, cmd, 2);
++	st->tx_buf[0] = ADT7316_SPI_CMD_WRITE;
++	st->tx_buf[1] = reg;
++
++	ret = spi_write(st->spi, st->tx_buf, 2);
+ 	if (ret < 0) {
+-		dev_err(&spi_dev->dev, "SPI fail to select reg\n");
++		dev_err(&st->spi->dev, "SPI fail to select reg\n");
+ 		return ret;
  	}
+ 
+-	cmd[0] = ADT7316_SPI_CMD_READ;
++	st->tx_buf[0] = ADT7316_SPI_CMD_READ;
++	xfers[1].len = count;
+ 
+-	ret = spi_write_then_read(spi_dev, cmd, 1, data, count);
++	ret = spi_sync_transfer(st->spi, xfers, ARRAY_SIZE(xfers));
+ 	if (ret < 0) {
+-		dev_err(&spi_dev->dev, "SPI read data error\n");
++		dev_err(&st->spi->dev, "SPI read data error\n");
+ 		return ret;
+ 	}
+ 
++	memcpy(data, st->rx_buf, count);
++
+ 	return 0;
+ }
+ 
+ static int adt7316_spi_multi_write(void *client, u8 reg, u8 count, u8 *data)
+ {
+-	struct spi_device *spi_dev = client;
+-	u8 buf[ADT7316_REG_MAX_ADDR + 2];
+-	int i, ret;
++	struct adt7316_spi_state *st = client;
++	int ret;
+ 
+ 	if (count > ADT7316_REG_MAX_ADDR)
+ 		count = ADT7316_REG_MAX_ADDR;
+ 
+-	buf[0] = ADT7316_SPI_CMD_WRITE;
+-	buf[1] = reg;
+-	for (i = 0; i < count; i++)
+-		buf[i + 2] = data[i];
++	guard(mutex)(&st->lock);
++
++	st->tx_buf[0] = ADT7316_SPI_CMD_WRITE;
++	st->tx_buf[1] = reg;
++	memcpy(&st->tx_buf[2], data, count);
+ 
+-	ret = spi_write(spi_dev, buf, count + 2);
++	ret = spi_write(st->spi, st->tx_buf, count + 2);
+ 	if (ret < 0) {
+-		dev_err(&spi_dev->dev, "SPI write error\n");
++		dev_err(&st->spi->dev, "SPI write error\n");
+ 		return ret;
+ 	}
+ 
+-	return ret;
++	return 0;
+ }
+ 
+ static int adt7316_spi_read(void *client, u8 reg, u8 *data)
+@@ -90,14 +118,15 @@ static int adt7316_spi_write(void *client, u8 reg, u8 val)
+ 
+ static int adt7316_spi_probe(struct spi_device *spi_dev)
+ {
++	struct adt7316_spi_state *st;
+ 	struct adt7316_bus bus = {
+-		.client = spi_dev,
+ 		.irq = spi_dev->irq,
+ 		.read = adt7316_spi_read,
+ 		.write = adt7316_spi_write,
+ 		.multi_read = adt7316_spi_multi_read,
+ 		.multi_write = adt7316_spi_multi_write,
+ 	};
++	int ret;
+ 
+ 	/* don't exceed max specified SPI CLK frequency */
+ 	if (spi_dev->max_speed_hz > ADT7316_SPI_MAX_FREQ_HZ) {
+@@ -106,6 +135,17 @@ static int adt7316_spi_probe(struct spi_device *spi_dev)
+ 		return -EINVAL;
+ 	}
+ 
++	st = devm_kzalloc(&spi_dev->dev, sizeof(*st), GFP_KERNEL);
++	if (!st)
++		return -ENOMEM;
++
++	st->spi = spi_dev;
++	ret = devm_mutex_init(&spi_dev->dev, &st->lock);
++	if (ret)
++		return ret;
++
++	bus.client = st;
++
+ 	/*
+ 	 * The device powers up in I2C mode. Switching to SPI mode
+ 	 * requires sending a sequence of SPI writes as described in
+@@ -118,9 +158,9 @@ static int adt7316_spi_probe(struct spi_device *spi_dev)
+ 	 *
+ 	 * TL;DR: Do not change this!
+ 	 */
+-	adt7316_spi_write(spi_dev, 0, 0);
+-	adt7316_spi_write(spi_dev, 0, 0);
+-	adt7316_spi_write(spi_dev, 0, 0);
++	adt7316_spi_write(st, 0, 0);
++	adt7316_spi_write(st, 0, 0);
++	adt7316_spi_write(st, 0, 0);
+ 
+ 	return adt7316_probe(&spi_dev->dev, &bus, spi_dev->modalias);
+ }
+-- 
+2.43.0
 
-
-So I decided to run some tests. This review is getting too long. Hope ya
-didn't get bored reading :-).
-
-I'll again use the same thing that I used on 1/20 for migrating TA. But
-this time I'll watch idle_seq and vlag_seq.
-
-Well yeah the bug happens. The fix seems to work. Although I didn't
-prove it. I could run more tests tho.
-
-What y'all think about this? (Prateek, Vincent)
-
-Now I'm gonna sleep. I'm probably going to worry about 90% of the things that I
-wrote when I wake up.
-
-
-Cheers,
-
-Kayra
