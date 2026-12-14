@@ -1,111 +1,111 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=205.220.180.131
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797228578;
-	b=mp8JVb/LgUvQJ4fnFggkNbk8nB6bkRMzdyZYYdZkEqXRJkdJ5bf5T35ydjA/ja9UiFo2
-	 t4Mi+QTNrzsFCqlcnOItwvzOP/8Ol52OxDX1ayXsiSPeCJve28spMxfn/ASYppGez/Sf+
-	 4EPKXauXqHeMgr19JCyRsmZZuazqaAhW1l1tPEENIOI7vqvEyZE1O+nzsmYKa2iJBYM8b
-	 P54K/AP86JPxsKVwFaHGWWyvrG1Czp9zSM40LHaAtm6cfkM8rmIlYEYJlbIAFifR9cRKI
-	 nYQwMtLx+MNkVeZALWdhHl/JlgF1s1lt7xsOk6vUZ+TeFqt2d1TXJMBXXmwBPmdGsOw==
+	t=1797228581;
+	b=X4L5k5CQq1tiPmpwU26uLtTlxKidQltC0tp3f1fa/nbgo4/jrZwHmBYz4rYLW5F+pFxg
+	 4CykN0Th1Ix9ge47aN400ZrbexcY11Dc26bJjD55/B3IX+oa1cIdxRcZsWfOrtmmEnsf2
+	 snv3l1y2X+CyCvckQecPsQXZSHzrqCqNcySubg3sYAyZW6PKG2JrLqrN8hpfoKVPG7j9w
+	 RlSq3kU386gUGutqHvuyDlmuWXoO8tbGKjQVaoS3Fu7XuRhagaEEFWdOdp34Geg4t4aGU
+	 Rzf4OCS+MHqxgVPSnJMKYJR0yfb9QFTpU/sStVHaPRqypJ3xvn3PzaKwBya+NIqReTw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797228578;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797228581;
 	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:
 	 DKIM-Signature:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
 	 X-Gm-Message-State:X-Gm-Gg:X-Received:X-Received:Received:From:Date:
 	 Subject:MIME-Version:Content-Type:Content-Transfer-Encoding:
 	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
-	 X-Proofpoint-Spam-Details-Enc:X-Proofpoint-Spam-Info:
-	 X-Proofpoint-ORIG-GUID:X-Authority-Analysis:X-Proofpoint-GUID:
+	 X-Proofpoint-Spam-Info:X-Proofpoint-Spam-Details-Enc:
+	 X-Authority-Analysis:X-Proofpoint-ORIG-GUID:X-Proofpoint-GUID:
 	 X-Proofpoint-Virus-Version:X-Proofpoint-Spam-Details;
-	bh=K3o9hTej2I9f2rHNfZRcNRPgb4K9LOMTZS6TQA0/86g=;
-	b=e5EQo2HsZwT7EpHMz7q2pQnwxtzvXGqwHbQo/YAt6lTIDYVuQv2zVZ+uWwWWIqGiGNUd
-	 aUDj1s3LrCAhhFY44M+NboECzHo+h23qiD7qEHXC00FG8/ycfBIpQul7g7OqLiShABvmf
-	 gN/xMNe9cYRBLiNh+BH8P8TPudQXNBTQL2+ehpydx42YoDuH0qEib1lzoucfIUbHtzcSM
-	 /Rppxdksv6YrhQpQNz5HRwju9I2XlQWep9Pz6mhvgpYVExsab7d/9/UqNpDZhy2zy5ayi
-	 XoZ9ahGrB7Qv1mS5t896tqMOQtAI6zS/d1SFU93ZsH4B8hw2CI+efck4f3VknzrXQsQ==
+	bh=oXkf6nJ9FPi09cuBC3rfeDrpRJFMuHnFWWaltQRjE8Q=;
+	b=xrVAHCk0k8cHWmV4zCQr0miEfgRc5m9bxPo4vBcstkiAXIPXSkDW/kPyZ57HJAOh7XDg
+	 J2OKGuL4fnXAHLmdsUpaHqbT1eJRYElTQEaCxxAtKP522hZBilwHkg3kwZT3NP0kr1Y3A
+	 rThxmimTobUtQ2O0D+KGEWDwOSpf5//kK+SCrCWizVa4gRltaJVhPZ87k67ovhfNZ1X6J
+	 PaSghXsMYbaUGeLgJC3uBa39eR4ldlK5P8p5CmL/kYKbxrQzdbAvl9iNO5MGo2jEcWjaD
+	 8PR3XEqm72e5iX4EYc6K75j3x7AVPaYXUBeChOp4P9kb2UPSPTKb11GWl/vHjFnG6pw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=oss.qualcomm.com;
 	spf=pass smtp.mailfrom=oss.qualcomm.com;
-	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=NCIacg+d;
-	dkim=pass header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=gYESkowH;
+	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=lEX1G8VR;
+	dkim=pass header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=PiVbhr42;
 	arc=none smtp.remote-ip=205.220.180.131
 Received: from mx0b-0031df01.pphosted.com (mx0b-0031df01.pphosted.com [205.220.180.131])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AD7B1606A32C
-	for <linux-kernel@vger.kernel.org>; Mon, 14 Dec 2026 06:09:37 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org AD7B1606A32C
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0E1F3606A336
+	for <linux-kernel@vger.kernel.org>; Mon, 14 Dec 2026 06:09:40 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0E1F3606A336
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.qualcomm.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oss.qualcomm.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=NCIacg+d;
-	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=gYESkowH
-Received: from pps.filterd (m0279871.ppops.net [127.0.0.1])
-	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BE57RVZ1946772
-	for <linux-kernel@vger.kernel.org>; Mon, 14 Dec 2026 06:09:36 GMT
+	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=lEX1G8VR;
+	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=PiVbhr42
+Received: from pps.filterd (m0279872.ppops.net [127.0.0.1])
+	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BE3fDU63801837
+	for <linux-kernel@vger.kernel.org>; Mon, 14 Dec 2026 06:09:40 GMT
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
 	cc:content-transfer-encoding:content-type:date:from:in-reply-to
 	:message-id:mime-version:references:subject:to; s=qcppdkim1; bh=
-	K3o9hTej2I9f2rHNfZRcNRPgb4K9LOMTZS6TQA0/86g=; b=NCIacg+djSeclFXJ
-	w0io4i218+XB06NlB+l/xxsv2XF/Mp71XV7TdD0kmx9XqaZJR+vB5uy+CPkJEpPX
-	+uJTPX9jZrxAOtEcU009z+D4Vfjph6Qd/UdFg92qrdhth11fFRHTfdDlxvwiyVvq
-	pyOygtd6aBB6J7cRgj2RMuWe9L5CUxIUAxcINJLj7o6NbiVp9jaTWHKfXkiujZdd
-	pLAsoySpFDAeQaUjGfoJ7vMCjlHKZbmoeYvkrjiBXzeWSQFP2hPOnGzT19Z9RJSo
-	xnx203u/qcEeQPvjI+AzTDiJTw7U814kp2MJFfNS2PKqCaW8kars+yLd2D0Ptjte
-	/YYEHA==
-Received: from mail-pl1-f199.google.com (mail-pl1-f199.google.com [209.85.214.199])
-	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jja1gr5jp-1
+	oXkf6nJ9FPi09cuBC3rfeDrpRJFMuHnFWWaltQRjE8Q=; b=lEX1G8VRZdr4jPZF
+	wGH+7zYeH2qHX6Xab/SjxHaRTv+gnsQmwylc77Yn6uuxodAbb0AcNEcWdnxbZ45i
+	uPTjGk3Jr/SUFoTf9zWCJtDVvbGZLWlPK88mTB8VoR3IgDB5xaHhu6sYxnbio5Fc
+	/xc+2lHvu+MlF3k280FtUNUNNeC6gaY7yJ8YPlXjhx2Fs5Mr/57EEOLCNBRfFo9P
+	sul8ynINgIM2HyjpYaeUJS5JM4vw2t0zCcnOq3HlGunrE8H3ww25G43oVlmJh4OB
+	vUMpQFs3c2dDEcaAsYVuAWJ1YxS7VxoyQdJvI9d6ZOp+pOGGUJ9UCxBLLf02f+18
+	f2yTNg==
+Received: from mail-pl1-f197.google.com (mail-pl1-f197.google.com [209.85.214.197])
+	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jj5vsgsyn-1
 	(version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
-	for <linux-kernel@vger.kernel.org>; Mon, 14 Dec 2026 06:09:36 +0000 (GMT)
-Received: by mail-pl1-f199.google.com with SMTP id d9443c01a7336-2f045e399acso11304995ad.2
-        for <linux-kernel@vger.kernel.org>; Sun, 13 Dec 2026 22:09:36 -0800 (PST)
+	for <linux-kernel@vger.kernel.org>; Mon, 14 Dec 2026 06:09:39 +0000 (GMT)
+Received: by mail-pl1-f197.google.com with SMTP id d9443c01a7336-2f05c68629cso18330955ad.1
+        for <linux-kernel@vger.kernel.org>; Sun, 13 Dec 2026 22:09:39 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=oss.qualcomm.com; s=google; t=1797228575; x=1797833375; darn=vger.kernel.org;
+        d=oss.qualcomm.com; s=google; t=1797228579; x=1797833379; darn=vger.kernel.org;
         h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
          :content-type:mime-version:subject:date:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=K3o9hTej2I9f2rHNfZRcNRPgb4K9LOMTZS6TQA0/86g=;
-        b=gYESkowHdK4pEeepeh2wO74d6Ed0xbzIyp5oTK7uZ7SI+Za1glDGpTuhIaEFkZAH41
-         d5xOlPvDsbb+bJTLlJLzqO+tWlIggzfggJD4+NO8cYzssY6kkIc9wm4AxZCq1BDj6Jg0
-         1zYuxSOSDFd/UxKHRT3k5xtTnoFXsz0B+djqxsEFSbc1f0kaztE9pgLIPACptkMZ0KjX
-         gk8NnpLeF0k90vpg+GJCh1MDHb/QuJ80EGzjpgTLAnmB3mjHVy1pzUDgOx7obLCobsdL
-         VvIVBFI2LacF9alptJ/n8++Oy4OkDlyIlqubuUn+waQo+9gzHM66JXB7ArLqAFO8mRex
-         4Euw==
+        bh=oXkf6nJ9FPi09cuBC3rfeDrpRJFMuHnFWWaltQRjE8Q=;
+        b=PiVbhr42/m1s/5StmLvmm7VTNcYKotG1jNGJ3MlCRCz/oFmTLKQLS7OvPFxFIaeXO8
+         /8qe1zNdo8vvzHQYh2XOj6MTOk5KFjtg4f1/hIR8A+8xLI25Tw6Fm0ZsMdEnNmBSvmrF
+         sNv729E/EY44pqZvFRDsuLBSXpoh8JtcWFkDD30wrlzWx/C0uycsQsLibDupn5CGe3X3
+         WPc/jvcY7vDVX7S3eNh1m2JbDaLpjkPYrZtTgQ6XHVTS5S+ecqP/iLjJKkH+W5tmUjAr
+         9mlSJCc9xN1uX2nX1i16qBwScMb1PyKUlsY1TzG8SvBT/knVfSbLO92XT6rDV0xQ6Z5Q
+         hqeQ==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797228575; x=1797833375;
+        d=1e100.net; s=20260707; t=1797228579; x=1797833379;
         h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
          :content-type:mime-version:subject:date:from:x-gm-gg
          :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=K3o9hTej2I9f2rHNfZRcNRPgb4K9LOMTZS6TQA0/86g=;
-        b=pfRG2cl9Sl76+jwfBr25ov7X1sOrUFAeRIPlQaaD+NTIfOjaF3HdN6E3+XqsTNOd/G
-         bnju30uM9To0rtrwxzb3V+BevQZkeVH1vTCzDhtbyQDQtogoDhyV5Cstnpll/72Td8fE
-         3c0PKnBPFo02cglpiB3iIeP054GXaWSPpCJ9jvshKW+hxmICtlxY+5EK2GWw7KsPUgTc
-         WtOeo+6RbeNrWKE/g1MLGuMmTdCVABH9dVjMXnGqpR2WszoqbUdnESmO1K/n8yyX/LIK
-         KqZD4Z7mi4ePpC/iDLFZU50LOW7vLstpn+7FMtGUBM7cd6byc7hFRFwTKq1Bio3OjfIy
-         yE2A==
-X-Forwarded-Encrypted: i=1; AL+hErFwQ0KBQJJoBhgbOryGhWeFATzslKfzhiyHPAKDq67RRLelZKlSOReuX9K1woeE6lEkiwAOyos3Vo8b6v0=@vger.kernel.org
-X-Gm-Message-State: AB4q+uGUa5+H89zxQFkWeopWT4Q2lbPchaJU0dMF0Zfk7fmBQWrs0Kuv
-	8KkB6ih1XA5mZhQiW0FhW8EF8d0HCU+YuEVaMi1B8pi595wjm4AOoEZl6yxGR9UuRUGji8MRfIU
-	feAbMMpbb9acIpQ2lPLuEaoISiEbhrkyqRREdjLf8y7aBEfA5QDlUz5cdSfDVeNKtuEk=
-X-Gm-Gg: AZFdTZcUPGMqXK1PIhcIkC7z3Xx+zKBxxjL1+ImlcuOziaDA0U+yjQTllw2Cg7yMhfp
-	4Vk7EySXxeRXHINv5NX95RHUz+nL68NMe5kS4J3SSGdzpRgMzY4lbzdi1vboYCV5ie3pC27WNUr
-	dhnc5MiORkXmerD+K00d8YlE6i8VpUXFb/211FFEHeha+AEP5IMX5FPjR4GbAgNiC/ZdZzKoRl/
-	RWMmTZu4OHXpKi8xJBxflKYg3NRKioQ853fT4qFdilc5r71bvNzm0n/pZ6odkU1cLcVczkBNRvP
-	Pt8NGs/TrjAfwDz6qkXxno22PHAMy5kbRcf8sswuAMv7fiJ/MJKVCCPHJl7yz5XNDpt0JwhGo+b
-	FCGANPom7V8sDRcJZWTA5iU7C8c/9qMPRYp68Fg63ikhsndPD6B33EZTk8KC/Fm2m+E0JDGTWXP
-	5426jFXZT7
-X-Received: by 2002:a17:902:e74f:b0:2f0:ea79:1278 with SMTP id d9443c01a7336-2f49f544f72mr48709825ad.24.1797228574788;
-        Sun, 13 Dec 2026 22:09:34 -0800 (PST)
-X-Received: by 2002:a17:902:e74f:b0:2f0:ea79:1278 with SMTP id d9443c01a7336-2f49f544f72mr48709595ad.24.1797228574134;
-        Sun, 13 Dec 2026 22:09:34 -0800 (PST)
+        bh=oXkf6nJ9FPi09cuBC3rfeDrpRJFMuHnFWWaltQRjE8Q=;
+        b=FNY5kgfiuVLUkEPGTnpyTXcdjL30h0Q6ZuMpk2aimP560/I7JQEpEtfLUJem+zESz/
+         Rxxk0QW0Y1d6IB+q2DX0+WWVpbR4jkQwLMLo6JV//7NDi8PZLIZLgzZdFk2JHUFYjbMz
+         /RHYqriFGeb9uM+Y4HrBIpRypxXZAi1glI4xAtTF1T1vpQiC+C0PkVtDxn8GjDWVCQJ0
+         VR3xF1d282FEXuG7shjSEyf/GuDsu+CWsydvgfoA7hpL8p6nI9J5T1Rdo2Tw58GVVeXK
+         +aQhLL+bKOa898JJ+99whXael/hVjbwR9gDlwhwdm9MWei+y37H/3bTVw9xUtFs8ZZWU
+         eXXQ==
+X-Forwarded-Encrypted: i=1; AL+hErEJAzZX1An3ai6HrEnVBKzIIwnjWEvw7j1y0XXjA+D5Hj+Kaq0nkRChWZmrCIVkQqRGViVibUe302vZs9c=@vger.kernel.org
+X-Gm-Message-State: AB4q+uGP4AE/j5ddEMY6JSZe9mbv8RHj78WTV946OeyaJUH/QfSEIq+s
+	vJYSrURLAgRqh+tQd4fukUmNmfKOrJqguRrvl4ixCwiuwy6ePlB8hbrNprzqWY94ZozG3QAVXTw
+	iywpwOFMPH9tgMbod5SyJ/XGXbfttGggh4Kg1W9hlrlKJZthUZetY7fsJK8lZmPIfytc=
+X-Gm-Gg: AZFdTZe5gjUMi5EmNrlc69WV9roAa8ZdFQDUfPEX6GTgA6BK5mpyK5nB3W2FeHV+sc9
+	hIMSxtsVk5FzaXqtou6SiTkZHEe6mSSQoOCwYX1IGmq49/QvWS047MRATVPX6rcl9Fs9E6LcUDU
+	4P46ySBGP15WYpEiBhwO6PuCmKKMBEOu3r3J0eCPkGND/eqYoGJMfFA+4srmrfeeU4vGuFIKqdk
+	/BhvzfX27qB79ONesOcdQAdM3JkOgdXPAvHLuA3bpXmQ7q/D3ykyso3XOdwGiLcJGb1CqJBK2Ex
+	PYI3bDUJ4OjkER9kEIqkLy6By78YZqPIor/NwS/YVgbk/++cIhxBIonZqTKQrcSUviBuuCuaJ+B
+	8gJ+QM2Q3PFgZBvKOXPFI0U2sZ7M2G7VG+6FCNgw6wKqbRoZkIh8jTZskMW2RrlcsE/qKLa0WD+
+	PJejVhXFDt
+X-Received: by 2002:a17:903:26c5:b0:2e9:740c:36c with SMTP id d9443c01a7336-2f4a93dfd66mr39276845ad.41.1797228578693;
+        Sun, 13 Dec 2026 22:09:38 -0800 (PST)
+X-Received: by 2002:a17:903:26c5:b0:2e9:740c:36c with SMTP id d9443c01a7336-2f4a93dfd66mr39276645ad.41.1797228578131;
+        Sun, 13 Dec 2026 22:09:38 -0800 (PST)
 Received: from hu-parihar-hyd.qualcomm.com ([202.46.22.19])
-        by smtp.gmail.com with ESMTPSA id d9443c01a7336-2f4b307b73asm31829445ad.15.2026.12.13.22.09.30
+        by smtp.gmail.com with ESMTPSA id d9443c01a7336-2f4b307b73asm31829445ad.15.2026.12.13.22.09.34
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sun, 13 Dec 2026 22:09:33 -0800 (PST)
+        Sun, 13 Dec 2026 22:09:37 -0800 (PST)
 From: Abhinav Parihar <abhinav.parihar@oss.qualcomm.com>
-Date: Mon, 14 Dec 2026 11:39:09 +0530
-Subject: [PATCH 2/3] misc: fastrpc: add the pooled session
+Date: Mon, 14 Dec 2026 11:39:10 +0530
+Subject: [PATCH 3/3] misc: fastrpc: enable SID pooling on the CDSP
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -117,7 +117,7 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-Message-Id: <20261214-sid-pooling-development-v1-2-e2d93fe7640f@oss.qualcomm.com>
+Message-Id: <20261214-sid-pooling-development-v1-3-e2d93fe7640f@oss.qualcomm.com>
 References: <20261214-sid-pooling-development-v1-0-e2d93fe7640f@oss.qualcomm.com>
 In-Reply-To: <20261214-sid-pooling-development-v1-0-e2d93fe7640f@oss.qualcomm.com>
 To: linux-arm-msm@vger.kernel.org, Srinivas Kandagatla <srini@kernel.org>
@@ -128,536 +128,220 @@ Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
         dri-devel@lists.freedesktop.org, Arnd Bergmann <arnd@arndb.de>,
         Abhinav Parihar <abhinav.parihar@oss.qualcomm.com>
 X-Mailer: b4 0.15.2
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjE0MDAyNCBTYWx0ZWRfX81kLHvvWx+yz
- J2gavR82ke36t6+zh2yzHlCqfN6BiGJfTm3q2ZujbVZuDefup+R/tuugeres+o2n84AZvV7x5dh
- 1SSSACOBNpPIkpcJiV3COjCT5J1Uwx+NXeMF4NEU4caE3s6yXDY8pTfVabO3gbFsAhfkMTyr2lI
- iULpCqJIPl8ORBg2mpQUxsP4eBAQCS42Fqt5AiiiWi8IcFkh0uYICUTlXSihrQGi331jTde60ni
- zB1rBKnl3ZMMFWFsJgz6LP8Ntxn713lbAfH9fkTZ22SsDGVk4Oe2FsB+kGoQ0hAKpvi9qMf8ML7
- 5zrEhSNucWgoo4JchEGEH9q4KVlle1CaR0NQt4574IWNmdv0KELNYYXkBUhbdxI1DiUGhhZ4gN7
- MVwdQDVEJifxzXZ8UeKJjeiK6HcrB9jjrHg/vSOuJQA+vGXY/lsqBTh8u98rPTcP1Y/Vn1FZ6oD
- eSqUlwmd/ohM7aP9wzQ==
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjE0MDAyNCBTYWx0ZWRfX/w3WuKuzvW+c
- 3aLcGQBeFvCGHNtoQj5+Q5bxhjgGiFwIYLdQj6UZ23eNQK6a3iO1r0JFXLn+XdYZgAVbnSJT5pb
- n69FlG1BjcnHEvF86Bnu6YSPaMTntxs=
-X-Proofpoint-ORIG-GUID: LVrO4BmzVaXDxw8mNIuWJRZlXeEXLku1
-X-Authority-Analysis: v=2.4 cv=Z4h5j3RA c=1 sm=1 tr=0 ts=6b1f8820 cx=c_pps
- a=JL+w9abYAAE89/QcEU+0QA==:117 a=fChuTYTh2wq5r3m49p7fHw==:17
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjE0MDAyNCBTYWx0ZWRfX6prryIXFGC8r
+ /2tmfniIv7jchFERB+8otQfd9AQ+3WBdcXTDd/uQRmYZBvoal+YaEFF8HUvZAb5jIIY8+/FkJgd
+ ldhl4oQEV+qk0hg/LGQdKea7moPzgYs=
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjE0MDAyNCBTYWx0ZWRfX6O5FBPGHOzok
+ dQ5tIvNFZJIgQwWsXagGijpNoKdSUKdu0oTbcokti0HGnmp7/V83Bp1hc4PIZ1drdGH/oO0FvFF
+ g6cfZKom13lwiYHXfbcf7d9KyScEsmueyvXbCnD3s03Km115KdJsi49Iu/l8+LJZHeCNoVXy0Cn
+ 6TTQUJv6xwHyoLsLBmQeJnCuaP5q0fLqVNQObIM+F7YA0jFrM6uRWi5mJsEPKVoHnUynXhBEpSb
+ XuxT6yqL+vpwNv1kZDb8eNbjuOf5cKE3wIaBjO9aWQDaoFbR6vGQnJZ11B5XE0dggrGQMFhXwQz
+ e6BfEo4Lbx9xeK+35xnjX6Mun+DJYSn7bXuC5rErcYIH7mmsU2owyRwsul/JgqJCYnVYmmzzVog
+ BQL/ExV9hwJLnegM3sIwxNmxpWqsrsLJDTy5i1G5BLY9lT/MmM92C6qjID2hfsvEs9iwKvtyLR3
+ Irv8ckatuxOckcot2DA==
+X-Authority-Analysis: v=2.4 cv=CI2/zhrD c=1 sm=1 tr=0 ts=6b1f8823 cx=c_pps
+ a=cmESyDAEBpBGqyK7t0alAg==:117 a=fChuTYTh2wq5r3m49p7fHw==:17
  a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10 a=s4-Qcg_JpJYA:10
- a=VkNPw1HP01LnGYTKEx00:22 a=u7WPNUs3qKkmUXheDGA7:22 a=3WHJM1ZQz_JShphwDgj5:22
- a=EUspDBNiAAAA:8 a=gYhsBk4Rnm-U93FYY7QA:9 a=QEXdDO2ut3YA:10
- a=324X-CrmTo6CU4MGRt3R:22
-X-Proofpoint-GUID: LVrO4BmzVaXDxw8mNIuWJRZlXeEXLku1
+ a=VkNPw1HP01LnGYTKEx00:22 a=u7WPNUs3qKkmUXheDGA7:22 a=yx91gb_oNiZeI1HMLzn7:22
+ a=EUspDBNiAAAA:8 a=ne9P8YcmMPQixkRJrW0A:9 a=QEXdDO2ut3YA:10
+ a=1OuFwYUASf3TG4hYMiVC:22
+X-Proofpoint-ORIG-GUID: PuSlCODTwJmM-IaHusjbL4P1VAMRICiX
+X-Proofpoint-GUID: PuSlCODTwJmM-IaHusjbL4P1VAMRICiX
 X-Proofpoint-Virus-Version: vendor=baseguard
  engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
  definitions=2026-12-14_01,2026-12-12_02,2025-10-01_01
 X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
- adultscore=0 malwarescore=0 spamscore=0 impostorscore=0 phishscore=0
- priorityscore=1501 lowpriorityscore=0 suspectscore=0 clxscore=1015
- bulkscore=0 classifier=typeunknown authscore=0 authtc= authcc= route=outbound
- adjust=0 reason=mlx scancount=1 engine=8.22.0-2612040000
+ bulkscore=0 phishscore=0 spamscore=0 clxscore=1015 malwarescore=0
+ lowpriorityscore=0 impostorscore=0 priorityscore=1501 adultscore=0
+ suspectscore=0 classifier=typeunknown authscore=0 authtc= authcc=
+ route=outbound adjust=0 reason=mlx scancount=1 engine=8.22.0-2612040000
  definitions=main-2612140024
 
-The CBs of a channel are shared by nothing today: a process owns one CB
-for its whole life, and a single process cannot map more than the
-address space of one CB.
+Decide, once per channel, whether the CBs are pooled. The capability
+worker does it before the device nodes are registered, so no file exists
+yet and nothing can be using a session. Pooling is used only if all of
+these hold:
 
-Add what SID pooling needs, without turning it on. A CB gets a role,
-dedicated (one process per CB, as now) or pooled, and the channel gets a
-pooled session that has no device of its own. A file on the pooled
-session is not tied to one CB: each buffer is mapped, or allocated,
-through a CB chosen when the buffer is created. The CBs are tried one by
-one, from the first pooled CB, until one can place the request; if none
-can, it fails with -ENOSPC.
+ - the channel is the CDSP,
+ - the DSP reports the ROOTPD_RPC_HEAP_SUPPORT attribute (131), which is
+   present only on firmware that has the security change SID pooling
+   needs, and the capability query succeeded,
+ - at least two CBs are left for the pool after the reserved ones.
 
-Attach and create of an unsigned PD (FASTRPC_MODE_UNSIGNED_MODULE, now
-kept in fastrpc_user::is_unsigned_pd) join the pooled session when it is
-active, and every other PD takes the first free dedicated CB. A create of
-a signed PD on a file that is already on the pooled session is rejected
-with -EACCES; nothing binds the pool before the type of the PD is known,
-so this should not happen.
+If any of this fails nothing changes: every CB stays dedicated, with one
+process per CB, as before. No platform or machine list is used. The
+decision is not revisited: if the probe-time capability query fails,
+pooling stays off until the next probe, because the roles of the CBs
+cannot change once files hold sessions.
 
-An allocation through the device fd, which can come before attach or
-create, never binds the pool, because the type of the PD is not known yet
-and the buffer stays mapped in its CB until it is freed: a buffer that
-could belong to a signed PD must not sit in a CB that unsigned PDs share.
-If every dedicated CB is taken this fails with -EBUSY instead of falling
-back to the pool; that is a deliberate trade-off, failing safe beats
-failing insecure.
+When pooling is on, the CBs are ordered by their "reg" value. The first
+three are reserved: they keep one process per CB, and any of them can
+serve the root PD or a signed PD. The remaining ones are pooled and
+shared by unsigned PDs.
 
-There is no limit on the users of the pooled session: failures to spawn
-a PD on the DSP, or a lack of resources, are returned to the caller.
-
-Nothing sets the pooled session active yet: every CB stays dedicated, so
-this patch changes no behaviour. The next one turns it on.
+Not part of this series: the per-domain IOVA alignment cap. The IOVA
+allocator aligns every mapping to its size rounded up to a power of two,
+so a buffer above 2 GB cannot be mapped in a 32-bit CB, and a CB holds
+at most one buffer of 1.5 GB or more. That needs a generic change in the
+IOMMU/DMA layer, to be posted separately.
 
 Depends on: misc: fastrpc: query the dsp capabilities during probe time.
 
 Signed-off-by: Abhinav Parihar <abhinav.parihar@oss.qualcomm.com>
 ---
- drivers/misc/fastrpc.c | 246 +++++++++++++++++++++++++++++++++++++------------
- 1 file changed, 185 insertions(+), 61 deletions(-)
+ drivers/misc/fastrpc.c | 118 +++++++++++++++++++++++++++++++++++++++++++++++++
+ 1 file changed, 118 insertions(+)
 
 diff --git a/drivers/misc/fastrpc.c b/drivers/misc/fastrpc.c
-index 9b0a96384e77..92971f7d02e1 100644
+index 92971f7d02e1..f2fb78512b34 100644
 --- a/drivers/misc/fastrpc.c
 +++ b/drivers/misc/fastrpc.c
-@@ -307,11 +307,20 @@ struct fastrpc_invoke_ctx {
- 	struct fastrpc_channel_ctx *cctx;
- };
- 
-+/* What a session (CB) is used for */
-+enum fastrpc_cb_role {
-+	FASTRPC_CB_DEDICATED,	/* one process per CB, first free CB */
-+	FASTRPC_CB_POOLED,	/* pooled CB, serves any request of the pooled session */
-+};
-+
- struct fastrpc_session_ctx {
-+	/* NULL for the pooled session, which has no CB of its own */
- 	struct device *dev;
- 	int sid;
-+	/* The CB is taken by a file (not used by the pooled CBs) */
- 	bool used;
- 	bool valid;
-+	enum fastrpc_cb_role role;
- };
- 
- struct fastrpc_soc_data {
-@@ -355,6 +364,13 @@ struct fastrpc_channel_ctx {
- 	char domain[8];
- 	/* Allocates the client_id that identifies a file's PD to the DSP */
- 	struct ida client_ida;
-+	/*
-+	 * Set once by the capability worker, before the device nodes are
-+	 * registered, so no file exists yet when it changes.
-+	 */
-+	bool sid_pooling_active;
-+	/* The pooled session that unsigned PDs share; it has no device of its own */
-+	struct fastrpc_session_ctx pool_sess;
- };
- 
- struct fastrpc_device {
-@@ -378,6 +394,8 @@ struct fastrpc_user {
- 	int client_id;
- 	int pd;
- 	bool is_secure_dev;
-+	/* Set at create from the unsigned attribute; it selects the session */
-+	bool is_unsigned_pd;
- 	/* the session was bound before attach or create, and is kept when they fail */
- 	bool sess_adopted;
- 	/* Flags poll mode state */
-@@ -422,13 +440,13 @@ static int fastrpc_session_required(struct fastrpc_user *fl)
-  * session, and read here without it, so each helper reads it once.
+@@ -5,6 +5,7 @@
+ #include <linux/completion.h>
+ #include <linux/device.h>
+ #include <linux/dma-buf.h>
++#include <linux/dma-map-ops.h>
+ #include <linux/dma-mapping.h>
+ #include <linux/dma-resv.h>
+ #include <linux/idr.h>
+@@ -41,6 +42,21 @@
+  * only one session.
   */
- 
--/* Device to name in messages about @fl, which may have no session */
-+/* Device to name in messages about @fl, which may have no session or a pooled one */
- static struct device *fastrpc_fl_dev(struct fastrpc_user *fl)
- {
- 	struct fastrpc_session_ctx *sctx = READ_ONCE(fl->sctx);
- 	struct rpmsg_device *rpdev;
- 
--	if (sctx)
-+	if (sctx && sctx->dev)
- 		return sctx->dev;
- 
- 	rpdev = READ_ONCE(fl->cctx->rpdev);
-@@ -436,12 +454,56 @@ static struct device *fastrpc_fl_dev(struct fastrpc_user *fl)
- 	return rpdev ? &rpdev->dev : NULL;
+ #define FASTRPC_DUP_SESSIONS	4
++/*
++ * SID pooling (CDSP only). The CBs are ordered by their "reg" value: the
++ * first FASTRPC_RESERVED_CBS keep one process per CB, for the root and signed
++ * PDs (any of them may take any of these CBs), and the rest are pooled and
++ * shared by unsigned PDs.
++ */
++#define FASTRPC_RESERVED_CBS	3
++/* Pooling stays off if fewer CBs than this would be left for the pool */
++#define FASTRPC_MIN_POOL_CBS	2
++/*
++ * DSP attribute that is present only on firmware which has the security
++ * change needed for SID pooling.
++ */
++#define ROOTPD_RPC_HEAP_SUPPORT	131
++
+ #define FASTRPC_MAX_VMIDS	16
+ #define FASTRPC_ALIGN		128
+ #define FASTRPC_MAX_FDLIST	16
+@@ -3107,6 +3123,101 @@ static int fastrpc_device_register(struct device *dev, struct fastrpc_channel_ct
+ 	return err;
  }
  
-+/* True if @fl is on the pooled session */
-+static bool fastrpc_fl_pooled(struct fastrpc_user *fl)
++static int fastrpc_sess_cmp(const void *a, const void *b)
 +{
-+	struct fastrpc_session_ctx *sctx = READ_ONCE(fl->sctx);
++	const struct fastrpc_session_ctx *sa = a, *sb = b;
 +
-+	return sctx == &fl->cctx->pool_sess;
-+}
-+
- /* True if buffers of @fl are mapped through an SMMU CB that has a SID */
- static bool fastrpc_fl_has_sid(struct fastrpc_user *fl)
- {
- 	struct fastrpc_session_ctx *sctx = READ_ONCE(fl->sctx);
- 
--	return sctx && sctx->sid;
-+	return sctx && (sctx == &fl->cctx->pool_sess || sctx->sid);
++	return cmp_int(sa->sid, sb->sid);
 +}
 +
 +/*
-+ * Walk the CBs that may serve a request of @fl. @pos is the cursor and starts
-+ * at 0.
++ * Decide whether the CBs of this channel are pooled, and give them their roles.
 + *
-+ * A file with a CB of its own has exactly one candidate. A file on the pooled
-+ * session gets every pooled CB, starting from the first one of the pool, in
-+ * index order, whatever the size of the request.
++ * Pooling is for the CDSP only, and only when the DSP firmware reports the
++ * ROOTPD_RPC_HEAP_SUPPORT attribute, which is present only on firmware that has
++ * the security change SID pooling needs. If the attribute is absent, zero, or the
++ * capability query failed, nothing changes and every CB stays classic.
 + *
-+ * Returns NULL when there is no further candidate.
++ * The CBs are ordered by "reg" (the SID). The first FASTRPC_RESERVED_CBS keep one
++ * process per CB, whether it is the root PD or a signed PD, and the rest form
++ * the pool. A request on the pool is tried on its CBs in this order, from the
++ * first one. Pooling stays off if fewer than FASTRPC_MIN_POOL_CBS would be left.
++ *
++ * This runs once, from the capability worker, before the device nodes are
++ * registered: no file exists yet, so nothing can be using a session.
++ *
++ * It is not run again. If the probe-time capability query fails or times out,
++ * pooling stays off until the next probe, even if a later on-demand query
++ * succeeds: the roles of the CBs cannot change once files hold sessions, so a
++ * late decision would not reach them anyway.
 + */
-+static struct fastrpc_session_ctx *fastrpc_fl_next_cb(struct fastrpc_user *fl,
-+						      unsigned int *pos)
++static void fastrpc_pool_setup(struct fastrpc_channel_ctx *cctx, struct device *rdev)
 +{
-+	struct fastrpc_channel_ctx *cctx = fl->cctx;
-+	struct fastrpc_session_ctx *sctx = READ_ONCE(fl->sctx);
-+	unsigned int i;
++	struct fastrpc_session_ctx *sess;
++	int i, nreserved = FASTRPC_RESERVED_CBS;
++	unsigned long flags;
++	bool active = false;
 +
-+	if (!sctx)
-+		return NULL;
++	if (cctx->domain_id != CDSP_DOMAIN_ID)
++		return;
 +
-+	if (sctx != &cctx->pool_sess)
-+		return (*pos)++ ? NULL : sctx;
++	spin_lock_irqsave(&cctx->lock, flags);
 +
-+	for (i = *pos; i < cctx->sesscount; i++) {
-+		struct fastrpc_session_ctx *sess = &cctx->session[i];
++	/*
++	 * Only firmware that reports ROOTPD_RPC_HEAP_SUPPORT has the security
++	 * change SID pooling needs. Without it, or if the capability query
++	 * failed, every CB stays dedicated.
++	 */
++	if (!cctx->valid_attributes || !cctx->dsp_attributes[ROOTPD_RPC_HEAP_SUPPORT]) {
++		dev_info(rdev, "SID pooling not enabled: the DSP does not report support\n");
++		goto unlock;
++	}
 +
-+		if (sess->role == FASTRPC_CB_POOLED && sess->valid) {
-+			*pos = i + 1;
-+			return sess;
++	if (cctx->sesscount - nreserved < FASTRPC_MIN_POOL_CBS) {
++		dev_info(rdev, "SID pooling not enabled: only %d CBs\n",
++			 cctx->sesscount);
++		goto unlock;
++	}
++
++	sort(cctx->session, cctx->sesscount, sizeof(cctx->session[0]),
++	     fastrpc_sess_cmp, NULL);
++
++	/*
++	 * The pooled session shares a single device-less fl->sctx across every
++	 * pooled CB, but each buffer is still allocated against its own CB's
++	 * real device, so coherency is correct per buffer either way. Still,
++	 * mixing dma-coherent and non-coherent CBs in the same pool would be a
++	 * surprising platform description; refuse to pool rather than guess.
++	 */
++	for (i = nreserved + 1; i < cctx->sesscount; i++) {
++		if (dev_is_dma_coherent(cctx->session[i].dev) !=
++		    dev_is_dma_coherent(cctx->session[nreserved].dev)) {
++			dev_info(rdev, "SID pooling not enabled: the pooled CBs differ in dma-coherent\n");
++			goto unlock;
 +		}
 +	}
-+	*pos = cctx->sesscount;
 +
-+	return NULL;
- }
- 
- static void fastrpc_free_map(struct kref *ref)
-@@ -575,22 +637,34 @@ static int __fastrpc_buf_alloc(struct fastrpc_user *fl, struct device *dev,
- 	return 0;
- }
- 
--static int fastrpc_buf_alloc(struct fastrpc_user *fl, struct device *dev,
--			     u64 size, struct fastrpc_buf **obuf)
-+/*
-+ * Allocate a buffer that the DSP reaches through an SMMU CB. The CB comes from
-+ * the file's session: its own CB, or the pooled CBs, tried one by one from the
-+ * first pooled CB until one can place the request. If none can, the request
-+ * fails with -ENOSPC.
-+ */
-+static int fastrpc_buf_alloc(struct fastrpc_user *fl, u64 size,
-+			     struct fastrpc_buf **obuf)
- {
--	int ret;
--	struct fastrpc_buf *buf;
-+	struct fastrpc_session_ctx *sess;
-+	unsigned int pos = 0;
-+	int ret = -EINVAL;
- 
--	ret = __fastrpc_buf_alloc(fl, dev, size, obuf);
--	if (ret)
--		return ret;
-+	while ((sess = fastrpc_fl_next_cb(fl, &pos))) {
-+		ret = __fastrpc_buf_alloc(fl, sess->dev, size, obuf);
-+		if (ret)
-+			continue;
- 
--	buf = *obuf;
-+		if (sess->sid)
-+			(*obuf)->dma_addr += fastrpc_sid_offset(fl->cctx, sess);
- 
--	if (fl->sctx && fl->sctx->sid)
--		buf->dma_addr += fastrpc_sid_offset(fl->cctx, fl->sctx);
-+		return 0;
++	for (i = 0; i < cctx->sesscount; i++) {
++		sess = &cctx->session[i];
++
++		if (i < nreserved)
++			sess->role = FASTRPC_CB_DEDICATED;
++		else
++			sess->role = FASTRPC_CB_POOLED;
 +	}
- 
--	return 0;
-+	if (ret == -ENOMEM && fastrpc_fl_pooled(fl))
-+		ret = -ENOSPC;
 +
-+	return ret;
- }
- 
- static int fastrpc_remote_heap_alloc(struct fastrpc_user *fl, struct device *dev,
-@@ -1005,23 +1079,15 @@ static const struct dma_buf_ops fastrpc_dma_buf_ops = {
- 	.release = fastrpc_release,
- };
- 
--static dma_addr_t fastrpc_compute_dma_addr(struct fastrpc_user *fl, dma_addr_t sg_dma_addr)
--{
--	return sg_dma_addr + fastrpc_sid_offset(fl->cctx, fl->sctx);
--}
--
- static int fastrpc_map_attach(struct fastrpc_user *fl, int fd,
- 			      u64 len, u32 attr, struct fastrpc_map **ppmap, int mflags)
++	cctx->pool_sess.valid = true;
++	cctx->sid_pooling_active = true;
++	active = true;
++
++unlock:
++	spin_unlock_irqrestore(&cctx->lock, flags);
++
++	if (active)
++		dev_info(rdev, "SID pooling enabled: %d pooled CBs\n",
++			 cctx->sesscount - nreserved);
++}
++
+ static int fastrpc_register_devices(struct fastrpc_channel_ctx *cctx,
+ 				    struct rpmsg_device *rpdev)
  {
--	struct fastrpc_session_ctx *sess = fl->sctx;
-+	struct fastrpc_session_ctx *sess;
- 	struct fastrpc_map *map = NULL;
--	struct sg_table *table;
-+	struct sg_table *table = NULL;
- 	struct scatterlist *sgl = NULL;
--	int err = 0, sgl_index = 0;
--
--	/* No session until the file attaches or creates a PD */
--	if (!sess)
--		return -EINVAL;
-+	unsigned int pos = 0;
-+	int err = -EINVAL, sgl_index = 0;
+@@ -3306,6 +3417,13 @@ static void fastrpc_cap_query_work(struct work_struct *work)
+ 	fastrpc_user_put(fl);
  
- 	map = kzalloc_obj(*map);
- 	if (!map)
-@@ -1039,24 +1105,47 @@ static int fastrpc_map_attach(struct fastrpc_user *fl, int fd,
- 		goto get_err;
- 	}
- 
--	map->attach = dma_buf_attach(map->buf, sess->dev);
--	if (IS_ERR(map->attach)) {
--		dev_err(sess->dev, "Failed to attach dmabuf\n");
--		err = PTR_ERR(map->attach);
--		goto attach_err;
--	}
+ register_devices:
 +	/*
-+	 * Map through the file's CB. A file on the pooled session may have
-+	 * several candidate CBs: if one has no room (-ENOMEM) the next pooled
-+	 * CB is tried, and when none can place the buffer the request fails
-+	 * with -ENOSPC.
++	 * Decide about SID pooling once, now that the capabilities are cached
++	 * (or known to be missing) and the query's session has been released.
++	 * It must happen before the device nodes appear.
 +	 */
-+	while ((sess = fastrpc_fl_next_cb(fl, &pos))) {
-+		map->attach = dma_buf_attach(map->buf, sess->dev);
-+		/*
-+		 * A failed attach says nothing about room in this CB, so it ends
-+		 * the search. Only -ENOMEM from the mapping below, which is what a
-+		 * full CB returns, moves on to the next CB.
-+		 */
-+		if (IS_ERR(map->attach)) {
-+			dev_err(sess->dev, "Failed to attach dmabuf\n");
-+			err = PTR_ERR(map->attach);
-+			goto attach_err;
-+		}
++	fastrpc_pool_setup(cctx, rdev);
 +
-+		table = dma_buf_map_sgt_unlocked(map->attach, DMA_BIDIRECTIONAL);
-+		if (!IS_ERR(table))
-+			break;
- 
--	table = dma_buf_map_sgt_unlocked(map->attach, DMA_BIDIRECTIONAL);
--	if (IS_ERR(table)) {
- 		err = PTR_ERR(table);
--		goto map_err;
-+		dma_buf_detach(map->buf, map->attach);
-+		if (err != -ENOMEM)
-+			goto attach_err;
-+	}
-+
-+	if (!sess) {
-+		if (err == -ENOMEM && fastrpc_fl_pooled(fl))
-+			err = -ENOSPC;
-+		goto attach_err;
- 	}
- 	map->table = table;
- 
- 	if (attr & FASTRPC_ATTR_SECUREMAP)
- 		map->dma_addr = sg_phys(map->table->sgl);
- 	else
--		map->dma_addr = fastrpc_compute_dma_addr(fl, sg_dma_address(map->table->sgl));
-+		map->dma_addr = sg_dma_address(map->table->sgl) +
-+					fastrpc_sid_offset(fl->cctx, sess);
- 	for_each_sg(map->table->sgl, sgl, map->table->nents,
- 		sgl_index)
- 		map->size += sg_dma_len(sgl);
-@@ -1097,8 +1186,6 @@ static int fastrpc_map_attach(struct fastrpc_user *fl, int fd,
- 
- 	return 0;
- 
--map_err:
--	dma_buf_detach(map->buf, map->attach);
- attach_err:
- 	dma_buf_put(map->buf);
- get_err:
-@@ -1239,7 +1326,7 @@ static int fastrpc_get_args(u32 kernel, struct fastrpc_invoke_ctx *ctx)
- 	ctx->msg_sz = pkt_size;
- 
- 	if (fastrpc_fl_has_sid(ctx->fl))
--		err = fastrpc_buf_alloc(ctx->fl, dev, pkt_size, &ctx->buf);
-+		err = fastrpc_buf_alloc(ctx->fl, pkt_size, &ctx->buf);
- 	else
- 		err = fastrpc_remote_heap_alloc(ctx->fl, dev, pkt_size, &ctx->buf);
- 	if (err)
-@@ -1605,7 +1692,8 @@ static int fastrpc_internal_invoke(struct fastrpc_user *fl,  u32 kernel,
+ 	if (fastrpc_register_devices(cctx, rpdev))
+ 		dev_err(rdev, "failed to register device nodes\n");
  }
- 
- /*
-- * Take the first free CB, with cctx->lock held.
-+ * Take the first free CB that is not pooled, with cctx->lock held. Without
-+ * pooling every CB qualifies; with pooling these are the reserved ones.
-  */
- static struct fastrpc_session_ctx *__fastrpc_session_alloc(struct fastrpc_channel_ctx *cctx)
- {
-@@ -1614,7 +1702,8 @@ static struct fastrpc_session_ctx *__fastrpc_session_alloc(struct fastrpc_channe
- 	for (i = 0; i < cctx->sesscount; i++) {
- 		struct fastrpc_session_ctx *session = &cctx->session[i];
- 
--		if (!session->used && session->valid) {
-+		if (!session->used && session->valid &&
-+		    session->role == FASTRPC_CB_DEDICATED) {
- 			session->used = true;
- 			return session;
- 		}
-@@ -1649,16 +1738,17 @@ static void fastrpc_session_free(struct fastrpc_channel_ctx *cctx,
- }
- 
- /*
-- * Give @fl its session, the first free CB, if it has none. A file that has a
-- * session keeps it; a session is allocated once and never moved.
-+ * Give @fl its session if it has none: the pooled session when @pooled, else
-+ * the first free CB. A file that has a session keeps it; a session is
-+ * allocated once and never moved.
-  *
-  * Returns 0 if it bound a session now, 1 if the file already had one, and
-- * -EBUSY if every CB is taken.
-+ * -EBUSY if no suitable session is available.
-  */
--static int fastrpc_session_bind(struct fastrpc_user *fl)
-+static int fastrpc_session_bind(struct fastrpc_user *fl, bool pooled)
- {
- 	struct fastrpc_channel_ctx *cctx = fl->cctx;
--	struct fastrpc_session_ctx *session;
-+	struct fastrpc_session_ctx *session = NULL;
- 	unsigned long flags;
- 	int err = 0;
- 
-@@ -1668,7 +1758,13 @@ static int fastrpc_session_bind(struct fastrpc_user *fl)
- 		goto unlock;
- 	}
- 
--	session = __fastrpc_session_alloc(cctx);
-+	if (pooled) {
-+		if (cctx->sid_pooling_active)
-+			session = &cctx->pool_sess;
-+	} else {
-+		session = __fastrpc_session_alloc(cctx);
-+	}
-+
- 	if (!session) {
- 		err = -EBUSY;
- 		goto unlock;
-@@ -1692,7 +1788,8 @@ static void fastrpc_session_unbind(struct fastrpc_user *fl)
- 	spin_lock_irqsave(&cctx->lock, flags);
- 	session = fl->sctx;
- 	if (session) {
--		session->used = false;
-+		if (session != &cctx->pool_sess)
-+			session->used = false;
- 		WRITE_ONCE(fl->sctx, NULL);
- 	}
- 	spin_unlock_irqrestore(&cctx->lock, flags);
-@@ -1712,16 +1809,20 @@ static void fastrpc_session_unbind(struct fastrpc_user *fl)
-  * The caller holds fl->mutex: attach and create decide the session and the
-  * client_id of the file, so two of them on one file must not overlap.
-  */
--static int fastrpc_client_init(struct fastrpc_user *fl)
-+static int fastrpc_client_init(struct fastrpc_user *fl, bool pooled)
- {
- 	int id, err;
- 
- 	lockdep_assert_held(&fl->mutex);
- 
-+	/* A call that needs a CB of its own must not find the pool */
-+	if (!pooled && fastrpc_fl_pooled(fl))
-+		return -EACCES;
-+
- 	if (fl->client_id)
- 		return 0;
- 
--	err = fastrpc_session_bind(fl);
-+	err = fastrpc_session_bind(fl, pooled);
- 	if (err < 0)
- 		return err;
- 
-@@ -1829,7 +1930,8 @@ static int fastrpc_init_create_static_process(struct fastrpc_user *fl,
- 		goto err;
- 	}
- 
--	err = fastrpc_client_init(fl);
-+	/* Static PDs exist on the ADSP only: a CB of its own */
-+	err = fastrpc_client_init(fl, false);
- 	if (err) {
- 		kfree(name);
- 		goto err;
-@@ -1941,7 +2043,26 @@ static int fastrpc_init_create_process(struct fastrpc_user *fl,
- 		goto err;
- 	}
- 
--	err = fastrpc_client_init(fl);
-+	/*
-+	 * The unsigned attribute decides the session: an unsigned PD uses the
-+	 * pooled CBs when pooling is active, a signed PD takes a CB of its own.
-+	 * Without pooling both take the first free CB, as before.
-+	 */
-+	fl->is_unsigned_pd = unsigned_module;
-+
-+	/*
-+	 * A signed PD must never run on the pooled session. Nothing binds the
-+	 * pool before the PD type is known, so this should not happen; fail the
-+	 * call instead of trying to move the file, as the buffers it may already
-+	 * hold are mapped in a pooled CB.
-+	 */
-+	if (!fl->is_unsigned_pd && fastrpc_fl_pooled(fl)) {
-+		err = -EACCES;
-+		goto err;
-+	}
-+
-+	err = fastrpc_client_init(fl, fl->cctx->sid_pooling_active &&
-+				  fl->is_unsigned_pd);
- 	if (err)
- 		goto err;
- 
-@@ -1961,8 +2082,7 @@ static int fastrpc_init_create_process(struct fastrpc_user *fl,
- 
- 	memlen = ALIGN(max(INIT_FILELEN_MAX, (int)init.filelen * 4),
- 		       1024 * 1024);
--	err = fastrpc_buf_alloc(fl, fl->sctx->dev, memlen,
--				&imem);
-+	err = fastrpc_buf_alloc(fl, memlen, &imem);
- 	if (err)
- 		goto err_alloc;
- 
-@@ -2166,15 +2286,18 @@ static int fastrpc_dmabuf_alloc(struct fastrpc_user *fl, char __user *argp)
- 
- 	/*
- 	 * This call can run on a file that has not attached or created a PD
--	 * (the library's rpcmem does it when no DMA heap is available), so
--	 * the file may have no session yet: give it one. It keeps it for
--	 * attach or create.
-+	 * (the library's rpcmem does it when no DMA heap is available). The
-+	 * type of the PD is not known yet, and a buffer allocated here stays
-+	 * mapped in its CB until it is freed, so it must never land on the
-+	 * pooled CBs, which unsigned PDs share: the file gets a CB of its own.
-+	 * If all of them are taken this fails with -EBUSY, which is deliberate:
-+	 * failing is safer than exposing the buffer.
- 	 */
--	err = fastrpc_session_bind(fl);
-+	err = fastrpc_session_bind(fl, false);
- 	if (err < 0)
- 		return err;
- 
--	err = fastrpc_buf_alloc(fl, fl->sctx->dev, bp.size, &buf);
-+	err = fastrpc_buf_alloc(fl, bp.size, &buf);
- 	if (err)
- 		return err;
- 	exp_info.ops = &fastrpc_dma_buf_ops;
-@@ -2212,7 +2335,7 @@ static int fastrpc_init_attach(struct fastrpc_user *fl, int pd)
- 	int err;
- 	u32 sc;
- 
--	err = fastrpc_client_init(fl);
-+	err = fastrpc_client_init(fl, false);
- 	if (err)
- 		return err;
- 
-@@ -2553,7 +2676,7 @@ static int fastrpc_req_mmap(struct fastrpc_user *fl, char __user *argp)
- 		return -EINVAL;
- 	}
- 
--	err = fastrpc_buf_alloc(fl, dev, req.size, &buf);
-+	err = fastrpc_buf_alloc(fl, req.size, &buf);
- 
- 	if (err) {
- 		dev_err(dev, "failed to allocate buffer\n");
-@@ -2869,6 +2992,7 @@ static int fastrpc_cb_init(struct platform_device *pdev)
- 	sess->valid = true;
- 	sess->dev = dev;
- 	sess->sid = sid;
-+	sess->role = FASTRPC_CB_DEDICATED;
- 
- 	if (cctx->domain_id == CDSP_DOMAIN_ID)
- 		dma_bits = cctx->soc_data->dma_addr_bits_cdsp;
 
 -- 
 2.34.1
