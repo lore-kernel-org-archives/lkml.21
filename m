@@ -1,79 +1,99 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797266829;
-	b=V+0Jq6y9SJNwziFlim0pqcFJaETb99eJn0vN2tRMkrreHOicftgnKpU94Gno6sS2VVnm
-	 8unX9xf2QNB+9ST88wsACkbT1KYV0YhzBxx4USQl9KnK8lnfin9HczTIYt0rsUKk7oYgQ
-	 u/qVlAmPGkOQ6WRzknnBFN/8iTLtYLjE7+vij3cr0b9EIFKKnCwmenVFT2HUAGDuL6WAq
-	 t/Y3kyZ3om7NCTvNu0LNZGz08+K8ihvGZVep2YCT30ZANeuou7i+uLgRv2dt+oGlPrubw
-	 Y0muBmOuXizCmDMSoGwSIcsr/vCmneSlT466AgWT3ScGlQAShkByl6WU3g+FU44iGUw==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797266829;
-	h=Received:DKIM-Signature:Received:From:Subject:Date:Message-Id:
-	 MIME-Version:Content-Type:Content-Transfer-Encoding:X-B4-Tracking:
-	 X-Change-ID:To:Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:
-	 X-Endpoint-Received:X-Original-From:Reply-To;
-	bh=0KveJvt7uS34+FGQTkO4rZGp5Bg3onfdBI1wflzgKEQ=;
-	b=em5UfKtZoqBxia7OhWm8PeJXbOfzJYqQq/PhEKKhCE3gQVOrywqoBR6CpJZQBEj1inVj
-	 E5ZK3DLcbBfdgp/rWKVNdWG2qSL47m98RbtCNSQXd/eataSaHoJw6bKMpmmxg88xhHr3t
-	 nazsvt1TL8ISnPo/5XuaM6xHqClKczQkvTLFdYadIIqAefCjhySepeL2PzA2wq9XIK4pt
-	 1gffdJKiV1AAdSh5pJMyhvqpxZ2EVvKmQQUPM4an4vf8m1CVG4F1sU7IDvdBY+B5z3H9j
-	 JiwxA/ZeVl9qFXHG4wNDD0yG8e8Hf4PU+s+biJ4/uKN+DrmM+1VsaIGtkKEq7SvKvxA==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="BwaGBDm/";
-	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
-	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1D835606A688;
-	Mon, 14 Dec 2026 16:47:09 +0000 (UTC)
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=BwaGBDm/
-Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
-ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1797266829;
-	b=X4jEzu/nug0N6uzkk8B8ccjm9oZwTxYrFejOv4OBBggmpk1GXMgN1rqzR28CkK8ZNb3Q
-	 tFH3rgWt+e4ZxETLcsMelSTPr35VYFoNbtdxvFxCM9bOuESqhCizUU/zupgbUJgoS2RwK
-	 u7liLZy3gUmRf+MEHuzLrEyasbbO/WWdw5WmEaAkR5L9USoUSmWvy+7ALelYKteTEgBTg
-	 nSvTSuDHXLBZJ2BOwzyX93u0w8BSeWoihnFftI15EoA6mZEKdgWn1O1+4Et89qICNoYTH
-	 zLA2I5+cJ3rAcrbekSqotjsAyYmWuvBhBI0VFZNArxKFiWgl6lw9v9+i72/Iq7Hbr9Q==
-ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1797266829;
-	h=DKIM-Signature:Received:From:Subject:Date:Message-Id:MIME-Version:
-	 Content-Type:Content-Transfer-Encoding:X-B4-Tracking:X-Change-ID:To:
-	 Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To;
-	bh=0KveJvt7uS34+FGQTkO4rZGp5Bg3onfdBI1wflzgKEQ=;
-	b=BciuwsTKEnT692daZgJYHbAf8TIvjcwq7MDNgzy/pM4ZpOl9Su9CK1VxHWsPqyde6+ip
-	 h3qd4m86qAcxI+4KckrCrCSS4A/1mwkWHCRLVONE1I7G2iPjDFLgulO0tmwsIRA9ITt/6
-	 AsobOib9uCtro5NOkpbRMQRmWqhIsHuD+KsL+i3AM5t8T0YZy737N8uj1scB45dFcTtnP
-	 +RyJ197d2nVvFgP4nGkkCz2es3IrMBqpsrypL3vpgWm/mrFDl98JovaSnUdRPM8CwDHes
-	 1qM1TaOCLizAztlNlbgwAq/2XxJX/HWd0NYmNDAR7yhmDv0JppZW+cNeXAPXlCYBQpg==
-ARC-Authentication-Results: i=1; smtp.kernel.org; 
-	arc=none smtp.remote-ip=100.80.115.77
-Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.181
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1797266841;
+	b=0pahsU5wrICmUN4ntEj834aCmX9lcZzTX7NlsniAUgzW4+OCKy/ndqRW5VCOqTw0a7R9
+	 oT+snXyAoKqJyc3smCswOZYEF0YNT1FMJ1WVIyFdcO36s6JlYJY8KKWjmeT8mf5abyUTe
+	 F9ZWKFlzPgez+OV9oUwAIx/xh2/jcHFVtHgS6qk+hFKVIwmXveuKW4lxfwh10lFxmp4lJ
+	 qqzok7fLUPSDN1eE5v9eEJq2LWzUAUdMbOlPcGeGAqAL7hr35bt2EbpmjGbpiJQZfzRa/
+	 GtaPNTNjIHecz/ems2gCXlEpyDQbyNH/Ntw8UKqBIKzOZqHh6cR6shMaFWwT6ygUVKg==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797266841;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
+	 MIME-Version:Content-Type:Content-Transfer-Encoding;
+	bh=VvhQTDCBIu9fx7X8IFhoVNnAt7tZpmm/LzgWjmj09fo=;
+	b=Fc444BXNaLsXUcBAaUsK2EuCm5IvgnP8/XDfiJXz1ATJNcUa7jEtPXDYCC1ndEeZtIQu
+	 C1U7dJroO/m/lxcV8Y+yM75ZmoB0MDIc9OUC53rbYcK+cc1spRvQOen/MOd/wwRxY/Arn
+	 /rdtkA9SOxaLdc2fa3HUdyNBjI0YCK2fUPeeboYx0o9mY8LD13yWgC7zU2+lU6utMfiia
+	 1xTRrKAK6sw89KjtffG17wWKEdritAEEkE/yoKKA0g8RCyoyBjEH7f8BNm5BJ8hytl2mv
+	 Ce26mNCzeHrINursoebw0jrq4P5Gt6v/aArtONJC/qRwK/FX0gpIPxuA4Brs4btYHoA==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=MRXMnHrZ;
+	arc=none smtp.remote-ip=74.125.82.181
+Received: from mail-dy1-f181.google.com (mail-dy1-f181.google.com [74.125.82.181])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id 69D841F01566;
-	Mon, 14 Dec 2026 16:47:08 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797266828;
-	bh=0KveJvt7uS34+FGQTkO4rZGp5Bg3onfdBI1wflzgKEQ=;
-	h=From:Subject:Date:To:Cc:Reply-To;
-	b=BwaGBDm/aFByNfOPYKIwh6lxN8Q5A2xc5Uog7rY33UUHDWQOA+qLnbMsFYAXIPAjg
-	 a60Jx8X5t8MqduYLw2irbVB0/mvZnWvi8xmsKjSNg12ATDHUg7P0OG8mls4+WMV7jp
-	 OH06g+w5IMF9Qg4Ibpvo1EBM+6J7oB2aAEuKSe/qj9S+Bg86o8qjcUqOunGzUdA+qP
-	 fhCLXNy2HChhnd6snu9ss2CufzqHgufD3CwtCmmyfKxZX5bJSCODUBM1P3P6tQ6185
-	 C+NbfjMulccKdIb+jwJ7Cj9bm9/omV7Ktg8slARVxjlGiPenZCwBh9cSPcCDMlSuHC
-	 ec9zT0dXHgzNQ==
-Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id C333153C43;
-	Mon, 14 Dec 2026 16:47:07 +0000 (UTC)
-From: Rajan Yadav via B4 Relay <devnull+rajanyadav0307.gmail.com@kernel.org>
-Subject: [PATCH v2 0/2] usb: musb: sunxi: Fix unbinding and rebinding
-Date: Mon, 14 Dec 2026 10:47:06 -0600
-Message-Id: <20261214-musb-sunxi-unbind-v2-0-a763be8ed68b@gmail.com>
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2C133606A33B
+	for <linux-kernel@vger.kernel.org>; Mon, 14 Dec 2026 16:47:18 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2C133606A33B
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=MRXMnHrZ
+Received: by mail-dy1-f181.google.com with SMTP id 5a478bee46e88-38a18d15c4cso1866175eec.1
+        for <linux-kernel@vger.kernel.org>; Mon, 14 Dec 2026 08:47:18 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1797266838; x=1797871638; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:mime-version:references
+         :in-reply-to:message-id:date:subject:cc:to:from:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=VvhQTDCBIu9fx7X8IFhoVNnAt7tZpmm/LzgWjmj09fo=;
+        b=MRXMnHrZ3uC6RLxrLXo2zcECTvBI+YFGUtauUuHW1sbIq0UUZEe385ebWl+B33gMGw
+         sT7vlRsQdbUNL2SqODBvlm64Ba/gwKMi/nqrMz3gKtZtmdVxKL7mA/PF23pkEZES5Atk
+         r+CFqzWw/PzimK+W6aqM253mPGroIYceTvJqxDAmt8go5hcAQ5iQLZLQLYov+3nyIKPZ
+         Mj76TH/FU6Tlt7Jtkas5rJKBOvcjvj3won+RY6KLJrruGjEnduIctze7E5A22kf+zsDM
+         MQylucHdKjF1yubapFCg5UXY9V+m4eRF+vb6Eg8sj889w/MJNZZ0VgetDCQdurqkN/Ti
+         JNhQ==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797266838; x=1797871638;
+        h=content-transfer-encoding:content-type:mime-version:references
+         :in-reply-to:message-id:date:subject:cc:to:from:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=VvhQTDCBIu9fx7X8IFhoVNnAt7tZpmm/LzgWjmj09fo=;
+        b=kMIyKz0PQO7PPqo81teyaL6sN3bh7iu6Xar08X1c4glmZLQQ0q83Rr0sNcOGHLaSvF
+         jf/0HNp/My0u+MxCsA8xEs4lyxeog8cvNuTt9jQpzVwfKTkLybbAxH4F3gD6+ApwxSx7
+         ++nChHrPqX2NtBdioHVCbc02b6PVjNrSychBUSEeofECAViimiBhpfyC+sr5uEC8xtaf
+         qCzW5KdjGARyhotIcJKH5xDv3r+qQWkJxyBGigxdYeWCT7iNT1r3zzMJpcmYuEKXanPa
+         zGRshNJqR1cQRod/nCllzAScTrLIAAkC7C9bJD40mEc5d3IXFVdrXrKarH8HHPquvzvy
+         TU0w==
+X-Forwarded-Encrypted: i=1; AL+hErGa46I8sAcEfKAVZJ9/rwT/+B3VwPnBasxV72ePJmuhlEHIp0jS9KwuNmo6r6mELxPeq6VZOPWSQSUG73M=@vger.kernel.org
+X-Gm-Message-State: AB4q+uF8jfr/Tx0MquwSRYfQyPn7bwEmhjjWYKBN63OjiIxNTwib663v
+	FyeOIUSb8whUhneoMR3VdM0NZyrkxiInptuSgCArNiMvo+QpOIT648ld
+X-Gm-Gg: AZFdTZcbWrnDmo98SN2VMwcVqVmkwz23LAjo5ps/eMyRrZ60UoFkTDzTeMyQNNRx+0J
+	OqE4rJeyAF6B03Cf1QhT/lVazCmtmoVqgTQYosi1zgE0mGL/ZgoljEEVrPwNnBV0Nfg9a7saxq0
+	FIndldQvw5/Qs1O24M4mOUkpYyQSleD5teQfU/8cbZcMMm1H0Y63nxYrI3J2bKpQ/J7LCXucF+z
+	ckQ2jcAI7GLfnkOnmwm/mo9SaSkBlFOGyGyKc9NWbzc+uKKVo5Qu3kwYZReBtgvCKBhbeOHWpOw
+	FpQPYxQdriQluBAlg5kIrLSBtaE/ZgMg5qNMBrYtg8HWvblc9fZx0MnIV/C3Zq5EhizK+FDhVte
+	wYFj0UXbNEyrjk4COcZA7MbhBZ6wMsRB0Jyho8muquD9AKsspXOaLFWU43MqSVfWdkmRO+fNi7R
+	MdsSuwt9QAeUKIhP/SoGrJNZyO3Osll0gI4vU49qAOyK2L7+96T7w4DgQCVLoOTW3qm2NAqfoOQ
+	BBTIsV1YVIALxrcN46tc4eUyM2xF/ck7oc1c+cBszjocjtQjT8T6Hs71UH3RFaGsBtM8IxpjNFC
+	zkDsd7p3pwJzgs41Oaj4F9I=
+X-Received: by 2002:a05:7301:fa08:b0:387:7179:2219 with SMTP id 5a478bee46e88-389f645e2e7mr9813009eec.33.1797266838154;
+        Mon, 14 Dec 2026 08:47:18 -0800 (PST)
+Received: from unix.. ([181.229.23.179])
+        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-389f758e914sm32052519eec.4.2026.12.14.08.47.16
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Mon, 14 Dec 2026 08:47:17 -0800 (PST)
+From: =?UTF-8?q?Iv=C3=A1n=20Ezequiel=20Rodriguez?= <ivanrwcm25@gmail.com>
+To: Catalin Marinas <catalin.marinas@arm.com>,
+	Will Deacon <will@kernel.org>
+Cc: Mark Brown <broonie@kernel.org>,
+	Shuah Khan <shuah@kernel.org>,
+	Mark Rutland <mark.rutland@arm.com>,
+	linux-arm-kernel@lists.infradead.org,
+	linux-kselftest@vger.kernel.org,
+	linux-kernel@vger.kernel.org
+Subject: [PATCH v2 1/1] selftests/arm64: GCS must survive io_uring SQPOLL worker exit
+Date: Mon, 14 Dec 2026 13:47:11 -0300
+Message-ID: <20261214164711.300805-2-ivanrwcm25@gmail.com>
+X-Mailer: git-send-email 2.43.0
+In-Reply-To: <20261214164711.300805-1-ivanrwcm25@gmail.com>
+References: <20261214164711.300805-1-ivanrwcm25@gmail.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -83,72 +103,309 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-X-B4-Tracking: v=1; b=H4sIAIodIGsC/32Nyw6CMBBFf4XM2jFtU5G48j8Mi76AMVJMhxIM4
- d8F3Ls8ybnnLsAhUWC4FQukMBHTEDdQpwJcZ2IbkPzGoIQqpZQC+8wWOceZMEdL0aMyVnvhS+u
- uJWy7dwoNzUfzUf+Ys30GN+6h3eiIxyF9jtNJ7t6//iRRoK+UvFS6cdroe9sbep3d0EO9rusXX
- nJcV8QAAAA=
-X-Change-ID: 20261110-musb-sunxi-unbind-2ab4d0d6bc76
-To: Bin Liu <b-liu@ti.com>, Greg Kroah-Hartman <gregkh@linuxfoundation.org>, 
- Chen-Yu Tsai <wens@kernel.org>, Jernej Skrabec <jernej.skrabec@gmail.com>, 
- Samuel Holland <samuel@sholland.org>
-Cc: regressions@lists.linux.dev, Zijun Hu <zijun.hu@oss.qualcomm.com>, 
- Chanwoo Choi <cw00.choi@samsung.com>, Maxime Ripard <mripard@kernel.org>, 
- linux-usb@vger.kernel.org, linux-arm-kernel@lists.infradead.org, 
- linux-sunxi@lists.linux.dev, linux-kernel@vger.kernel.org, 
- Rajan Yadav <rajanyadav0307@gmail.com>, stable@vger.kernel.org
-X-Mailer: b4 0.15.2
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1797266827; l=1562;
- i=rajanyadav0307@gmail.com; s=20261103; h=from:subject:message-id;
- bh=sXCbEeIQr6xdiuH5Z572vJzvcvU0xNsdF5PNAaFrJoI=;
- b=KLqJk69/skPc0D9y5WTlnmaWW33L9yIw3uILLwUTIiWm0YFpZCm+/FC3ut7Q4Eg2SMyxCgAYN
- yAxATcWOuCBA9vBhpBfJQtLB0vAaK5KpevNz/YcwviRa7ZK/CsQ5OFX
-X-Developer-Key: i=rajanyadav0307@gmail.com; a=ed25519;
- pk=4ZPeiP5qrv2b44q/Obxi2koUS70Q6npbttJnpUoTlgg=
-X-Endpoint-Received: by B4 Relay for rajanyadav0307@gmail.com/20261103 with
- auth_id=1391
-X-Original-From: Rajan Yadav <rajanyadav0307@gmail.com>
-Reply-To: rajanyadav0307@gmail.com
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
 
-This series fixes two bugs in the sunxi musb glue:
+SQPOLL threads are create_io_thread() workers (args->fn + CLONE_VM).
+They inherit GCS tracking via arch_dup_task_struct(); without
+gcs_reset_thread() their exit runs gcs_free() on the parent's stack.
 
-1. Unbinding the glue gives a use-after-free in devm_usb_phy_release(),
-   a regression since v6.12 (commit 498dbd9aea20). Patch 1 fixes it the
-   same way as the mediatek fix, commit 9e849380e3f8 in usb-next.
+Create a SQPOLL ring, wait for iou-sqp-* to appear and leave
+/proc/self/task (close only queues async teardown), then check the
+parent ss VMA count is unchanged. QEMU: pass with the reset, SIGSEGV
+without it.
 
-2. Binding the musb-hdrc child again fails with -EEXIST, because the
-   extcon notifier is not unregistered when the child unbinds. Patch 2
-   fixes it.
+Include linux/stddef.h before io_uring.h. The arm64 kselftest build
+uses tools/include/linux/types.h, which does not define
+__DECLARE_FLEX_ARRAY.
 
-Tested on a KickPi K5C (Allwinner A133) with v7.4-rc1 and KASAN.
-Patch 2 was only tested on top of patch 1.
-
-Signed-off-by: Rajan Yadav <rajanyadav0307@gmail.com>
+Signed-off-by: Iván Ezequiel Rodriguez <ivanrwcm25@gmail.com>
 ---
 Changes in v2:
-- Patch 2: also cancel glue->work on the init error path (Sashiko).
-- Rewrote the commit messages; moved the AI notes below the ---.
-- Dropped the mediatek.c note; commit 9e849380e3f8 fixed it.
-- Link to v1: https://patch.msgid.link/20261110-musb-sunxi-unbind-v1-0-d821584fc4a4@gmail.com
+- Include linux/stddef.h before io_uring.h (kernel test robot).
 
-I used Claude Code (Anthropic, Opus 5.5) on this series.
-It found the causes, wrote the fixes and the tests.
-I reviewed the code and ran the tests on my K5C.
+v1: https://lore.kernel.org/all/20261030170046.439736-1-ivanrwcm25@gmail.com/
 
----
-Rajan Yadav (2):
-      usb: musb: sunxi: Unregister the generic PHY after dropping its reference
-      usb: musb: sunxi: Unregister the extcon notifier in sunxi_musb_exit()
+ tools/testing/selftests/arm64/gcs/Makefile    |   2 +-
+ .../selftests/arm64/gcs/gcs-uring-worker.c    | 256 ++++++++++++++++++
+ 2 files changed, 257 insertions(+), 1 deletion(-)
+ create mode 100644 tools/testing/selftests/arm64/gcs/gcs-uring-worker.c
 
- drivers/usb/musb/sunxi.c | 47 +++++++++++++++++++++++++++++++++++------------
- 1 file changed, 35 insertions(+), 12 deletions(-)
----
-base-commit: 0c2bc7e77f8a46125d6da37a048612fe7dd4be24
-change-id: 20261110-musb-sunxi-unbind-2ab4d0d6bc76
-
-Best regards,
---  
-Rajan Yadav <rajanyadav0307@gmail.com>
-
+diff --git a/tools/testing/selftests/arm64/gcs/Makefile b/tools/testing/selftests/arm64/gcs/Makefile
+index f1365eea31c9..a427041f8cd1 100644
+--- a/tools/testing/selftests/arm64/gcs/Makefile
++++ b/tools/testing/selftests/arm64/gcs/Makefile
+@@ -7,7 +7,7 @@
+ #
+ 
+ TEST_GEN_PROGS := basic-gcs libc-gcs gcs-locking gcs-stress gcspushm gcsstr \
+-		  gcs-clone-pidfd
++		  gcs-clone-pidfd gcs-uring-worker
+ TEST_GEN_PROGS_EXTENDED := gcs-stress-thread
+ 
+ LDLIBS+=-lpthread
+diff --git a/tools/testing/selftests/arm64/gcs/gcs-uring-worker.c b/tools/testing/selftests/arm64/gcs/gcs-uring-worker.c
+new file mode 100644
+index 000000000000..d28781da9394
+--- /dev/null
++++ b/tools/testing/selftests/arm64/gcs/gcs-uring-worker.c
+@@ -0,0 +1,256 @@
++// SPDX-License-Identifier: GPL-2.0
++/*
++ * io_uring SQPOLL uses create_io_thread() (args->fn + CLONE_VM) and
++ * inherits GCS tracking via arch_dup_task_struct(). Without
++ * gcs_reset_thread() on that path, worker exit runs deactivate_mm()
++ * -> gcs_free() and unmaps the parent's GCS.
++ *
++ * close(2) on the ring only queues teardown; wait for the iou-sqp-*
++ * thread to leave /proc/self/task so gcs_free() has finished before
++ * counting VMAs.
++ *
++ * After enabling GCS, do not return from main() through libc frames
++ * that were pushed before enable.
++ */
++#define _GNU_SOURCE
++
++#include <dirent.h>
++#include <errno.h>
++#include <fcntl.h>
++/* tools/include/linux/types.h does not define __DECLARE_FLEX_ARRAY. */
++#include <linux/stddef.h>
++#include <linux/io_uring.h>
++#include <stdint.h>
++#include <stdio.h>
++#include <stdlib.h>
++#include <string.h>
++#include <sys/auxv.h>
++#include <sys/mman.h>
++#include <sys/syscall.h>
++#include <unistd.h>
++
++#include <asm/hwcap.h>
++
++#include "kselftest.h"
++#include "gcs-util.h"
++
++#ifndef HWCAP_GCS
++#define HWCAP_GCS			(1UL << 32)
++#endif
++
++#ifndef __NR_io_uring_setup
++#define __NR_io_uring_setup		425
++#endif
++#ifndef __NR_io_uring_enter
++#define __NR_io_uring_enter		426
++#endif
++
++#define SQPOLL_WAIT_MS			5000
++
++struct uring {
++	int fd;
++	struct io_uring_params params;
++	void *sq;
++	size_t sq_len;
++	struct io_uring_sqe *sqes;
++	size_t sqes_len;
++};
++
++static int count_ss_vmas(void)
++{
++	FILE *f;
++	char line[256];
++	int vmas = 0;
++
++	f = fopen("/proc/self/smaps", "r");
++	if (!f)
++		ksft_exit_fail_msg("fopen /proc/self/smaps: %s\n",
++				   strerror(errno));
++
++	while (fgets(line, sizeof(line), f)) {
++		if (!strncmp(line, "VmFlags:", 8) && strstr(line, " ss"))
++			vmas++;
++	}
++	fclose(f);
++	return vmas;
++}
++
++static bool has_iou_sqp(void)
++{
++	DIR *d;
++	struct dirent *de;
++	char path[96], comm[32];
++	int fd, n;
++	bool found = false;
++
++	d = opendir("/proc/self/task");
++	if (!d)
++		return false;
++
++	while ((de = readdir(d))) {
++		if (de->d_name[0] < '1' || de->d_name[0] > '9')
++			continue;
++		if (snprintf(path, sizeof(path), "/proc/self/task/%s/comm",
++			     de->d_name) >= (int)sizeof(path))
++			continue;
++		fd = open(path, O_RDONLY);
++		if (fd < 0)
++			continue;
++		n = read(fd, comm, sizeof(comm) - 1);
++		close(fd);
++		if (n <= 0)
++			continue;
++		comm[n] = '\0';
++		if (!strncmp(comm, "iou-sqp-", 8)) {
++			found = true;
++			break;
++		}
++	}
++	closedir(d);
++	return found;
++}
++
++static int wait_iou_sqp(bool want, int timeout_ms)
++{
++	int slept = 0;
++
++	while (has_iou_sqp() != want) {
++		if (slept >= timeout_ms)
++			return -ETIMEDOUT;
++		usleep(1000);
++		slept++;
++	}
++	return 0;
++}
++
++static void uring_close(struct uring *r)
++{
++	if (r->sqes && r->sqes != MAP_FAILED) {
++		munmap(r->sqes, r->sqes_len);
++		r->sqes = MAP_FAILED;
++	}
++	if (r->sq && r->sq != MAP_FAILED) {
++		munmap(r->sq, r->sq_len);
++		r->sq = MAP_FAILED;
++	}
++	if (r->fd >= 0) {
++		close(r->fd);
++		r->fd = -1;
++	}
++}
++
++static int uring_sqpoll_open(struct uring *r)
++{
++	size_t cq_len;
++	int ret;
++
++	memset(r, 0, sizeof(*r));
++	r->fd = -1;
++	r->sq = MAP_FAILED;
++	r->sqes = MAP_FAILED;
++
++	r->params.flags = IORING_SETUP_SQPOLL;
++	r->params.sq_thread_idle = 100;
++	r->fd = syscall(__NR_io_uring_setup, 8, &r->params);
++	if (r->fd < 0)
++		return -errno;
++
++	if (!(r->params.features & IORING_FEAT_SINGLE_MMAP)) {
++		ret = -EOPNOTSUPP;
++		goto err;
++	}
++
++	r->sq_len = r->params.sq_off.array +
++		    r->params.sq_entries * sizeof(unsigned int);
++	cq_len = r->params.cq_off.cqes +
++		 r->params.cq_entries * sizeof(struct io_uring_cqe);
++	if (cq_len > r->sq_len)
++		r->sq_len = cq_len;
++
++	r->sq = mmap(NULL, r->sq_len, PROT_READ | PROT_WRITE,
++		     MAP_SHARED | MAP_POPULATE, r->fd, IORING_OFF_SQ_RING);
++	if (r->sq == MAP_FAILED) {
++		ret = -errno;
++		goto err;
++	}
++
++	r->sqes_len = r->params.sq_entries * sizeof(struct io_uring_sqe);
++	r->sqes = mmap(NULL, r->sqes_len, PROT_READ | PROT_WRITE,
++		       MAP_SHARED | MAP_POPULATE, r->fd, IORING_OFF_SQES);
++	if (r->sqes == MAP_FAILED) {
++		ret = -errno;
++		goto err;
++	}
++
++	return 0;
++err:
++	uring_close(r);
++	return ret;
++}
++
++int main(void)
++{
++	struct uring ring;
++	unsigned long gcs_mode;
++	long rc;
++	int vmas0, vmas1;
++
++	ksft_print_header();
++
++	if (!(getauxval(AT_HWCAP) & HWCAP_GCS))
++		ksft_exit_skip("GCS not supported\n");
++
++	rc = my_syscall2(__NR_prctl, PR_GET_SHADOW_STACK_STATUS, &gcs_mode);
++	if (rc)
++		ksft_exit_fail_msg("PR_GET_SHADOW_STACK_STATUS: %ld\n", rc);
++
++	if (!(gcs_mode & PR_SHADOW_STACK_ENABLE)) {
++		rc = my_syscall2(__NR_prctl, PR_SET_SHADOW_STACK_STATUS,
++				 PR_SHADOW_STACK_ENABLE);
++		if (rc == -EOPNOTSUPP || rc == -EINVAL || rc == -EBUSY)
++			ksft_exit_skip("cannot enable GCS: %ld\n", rc);
++		if (rc)
++			ksft_exit_fail_msg("PR_SET_SHADOW_STACK_STATUS: %ld\n",
++					   rc);
++	}
++
++	rc = uring_sqpoll_open(&ring);
++	if (rc == -ENOSYS || rc == -EINVAL || rc == -EPERM ||
++	    rc == -EOPNOTSUPP || rc == -EACCES)
++		ksft_exit_skip("io_uring SQPOLL unavailable: %s\n",
++			       strerror(-rc));
++	if (rc)
++		ksft_exit_fail_msg("io_uring_setup SQPOLL: %s\n",
++				   strerror(-rc));
++
++	rc = syscall(__NR_io_uring_enter, ring.fd, 0, 0,
++		     IORING_ENTER_SQ_WAKEUP, NULL, 0);
++	if (rc < 0)
++		ksft_exit_fail_msg("io_uring_enter SQ_WAKEUP: %s\n",
++				   strerror(errno));
++
++	if (wait_iou_sqp(true, SQPOLL_WAIT_MS)) {
++		uring_close(&ring);
++		ksft_exit_fail_msg("SQPOLL thread did not appear\n");
++	}
++
++	vmas0 = count_ss_vmas();
++	if (vmas0 < 1) {
++		uring_close(&ring);
++		ksft_exit_fail_msg("expected a GCS VMA before worker exit\n");
++	}
++
++	ksft_set_plan(1);
++
++	uring_close(&ring);
++
++	if (wait_iou_sqp(false, SQPOLL_WAIT_MS))
++		ksft_exit_fail_msg("SQPOLL thread did not exit\n");
++
++	vmas1 = count_ss_vmas();
++	ksft_test_result(vmas1 == vmas0,
++			 "parent GCS VMA survives SQPOLL exit (%d -> %d)\n",
++			 vmas0, vmas1);
++
++	ksft_finished();
++}
+-- 
+2.43.0
 
