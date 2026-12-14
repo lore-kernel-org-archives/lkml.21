@@ -1,84 +1,99 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=92.121.32.55
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.208.44
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797244888;
-	b=nq3R661sdAE5PkpSR44KHKIacuHn+gTa/aq4XbRbSOdY20IQ0OaOqwQAIccEFppRSZQf
-	 QCpqHLFo0jjqmIiydCPgIHaHldae5jrHu/eSutMXYvTFpnA3Ga2zDaygs/8NbTzQq72Se
-	 V2rklhaH7liHqVRViqghuMqmbl1qGxObiXedazbzrr5kfNpHr0pl4Vn/R4eQWMHiLRlwx
-	 DoXMBb9rJHVIbwtH5vjud8AFkjxmxwl6nuzdLXSwhFy3v9Y0AY8b1TAlQE/m2sHy38MSF
-	 uco083YxeU8izOGZawglH67KZB+RPyo4Fr4zm5QC/8gaWKS8m8UPEwGb/5IjwB+O3sw==
+	t=1797244906;
+	b=yS8GhUJxrmeUvWT9PuzuVw4pVZCWuMcfyoO4nownC+I/FrEIUz//kfbjqC62CGVhUlJA
+	 nTqE+NdCO1mCIpyllXfIZ2iBc6hSuPaBRxjVAFUWcBf/e3IYbyL4DYUiB34Gq2JdfC10n
+	 LCqjlrvPibW4o1X20iCH7vJIvCHzoD7IdeuXtBeeeK2B5QM5W7Hc+9y41UiP0HPbpM5Ss
+	 iAbkE09//CyaL1Tiyz/Ju6Z03TY8E+K+/uphq974SfNG2mwigGc73vrRHC2/fDnxd4/mw
+	 J1yxj0YaBRWrag9Pfe1GV2JtvK06tnaDzhPX2SecbJr9OCxVJkY/5utbq0B8WKWxe5Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797244888;
-	h=DMARC-Filter:Received:X-Virus-Scanned:Received:Received:DKIM-Filter:
-	 DKIM-Signature:Received:From:To:Cc:Subject:Date:Message-Id:X-Mailer:
-	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
-	bh=2wdoI9ypPdeeDx12y5PEYr2J1yl01pKxqp8NR8yv0VM=;
-	b=UsouYuumFWhZuO9Y53rBYp6nz1dgZR0qGxZMxQVSQo3RXpAQuYDSLD8nMQHW6QIZtOwn
-	 RHhji3R2pqTBUuXBoX4B/+J81SCdfcjUrXuHDbnN25fYO7F4StN5QP/UZiWDC7xgRkKLv
-	 coxMer7y/cQT0JgMkomRro+H2etqg8HQjh/EB4X0wX3jxCNlYlmD6SraVQbvwWSSvdXt6
-	 SysJ8MsK/fWaWPwuY/hwBlterN7ImmPU0GwcORUvjdnlgcM257Bhxt4kMeUOGqXyFH7by
-	 PhMhkpytLPqYbJ3/liY76ubviF7aPjzUUTTJs/CvrYIYXRVwaZToRKipUdBBdriYvmQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797244906;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
+	 MIME-Version:Content-Transfer-Encoding;
+	bh=lodiSmeWtVl2D5W2Ai6JoIPwpf+byvIKuOd5REdWLpM=;
+	b=4mCpt66OuJXRLeW8fXsukechi1WPHfpSvjzMcwKyw7UvbkqzagHUqIPu8CN5h24IGw+p
+	 tRK5Ip+d0pe3g4y/SZqaEewH7nyY9mL4YYNxbZ1A/gGHK7tF9MNj6BhaLc4KcPDJSDEkH
+	 840+dhGGQR2CvvYwOpShfPhmIKg2xTrAwi4ghUWl2k3CibtGEX1qrgtOQrmeZmankb3rI
+	 aGAWcmmjC1DtlPIhrH97Mft9xWkxTwcq7+GnSxNw4wIpDNE8nE68YClqkwrjtKUUEWA3p
+	 wfunmj6nCzxoNzUKw1IJPn5R8IE++v4t7percTrOCJv1x6uXV6WJxaUvSpSP0Q/I7Pw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=nxp.com;
-	spf=pass smtp.mailfrom=nxp.com;
-	dkim=pass header.d=nxp.com header.i=@nxp.com header.a=rsa-sha256 header.s=nselector2 header.b=J2U0MRMn;
-	arc=none smtp.remote-ip=92.121.32.55
-Received: from inva130.nxp.com (inva130.nxp.com [92.121.32.55])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Pw1yIZwS;
+	arc=none smtp.remote-ip=209.85.208.44
+Received: from mail-ed1-f44.google.com (mail-ed1-f44.google.com [209.85.208.44])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1B29C606A697;
-	Mon, 14 Dec 2026 10:41:27 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 1B29C606A697
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=nxp.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=nxp.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9E157606A329
+	for <linux-kernel@vger.kernel.org>; Mon, 14 Dec 2026 10:41:45 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9E157606A329
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=nxp.com header.i=@nxp.com header.a=rsa-sha256 header.s=nselector2 header.b=J2U0MRMn
-Received: from localhost (localhost [127.0.0.1])
-	by inva130.nxp.com (Postfix) with ESMTP id 70522600009B;
-	Mon, 14 Dec 2026 11:41:26 +0100 (CET)
-X-Virus-Scanned: amavis at nxp.com
-Received: from inva130.nxp.com ([127.0.0.1])
- by localhost (inva130.nxp.com [127.0.0.1]) (amavis, port 10024) with ESMTP
- id K9Lro__o1Bv9; Mon, 14 Dec 2026 11:41:25 +0100 (CET)
-Received: from aprdc01srsp001v.ap-rdc01.nxp.com (aprdc01srsp001v.ap-rdc01.nxp.com [165.114.16.16])
-	by inva130.nxp.com (Postfix) with ESMTP id 063B660000BB;
-	Mon, 14 Dec 2026 11:41:25 +0100 (CET)
-DKIM-Filter: OpenDKIM Filter v2.11.0 inva130.nxp.com 063B660000BB
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=nxp.com;
-	s=nselector2; t=1797244885;
-	bh=2wdoI9ypPdeeDx12y5PEYr2J1yl01pKxqp8NR8yv0VM=;
-	h=From:To:Cc:Subject:Date:In-Reply-To:References:From;
-	b=J2U0MRMn/V0CMdAXi+p2zSOlduJfTb0yIQ3iZsPgI+DyFgSS+9t1bCTTYm2Z/JsBA
-	 g1AZ1f8Jf+FPV9IMHXZ2gWKKEJzdWQlu6GgLo+icBFQR1hy/dpBc5IqosyHLZmnkJl
-	 5fBu6bHPIv0C8qaHFhhMwwUHrMvYqni77844ac36uuLI3KAvwTNDf42o+IG5qx3bVc
-	 DSz4zw5/Rv9cmh/pfMCtZGNn2KzXobYSR/Boj1KukxvZz9tgFaUtmj0AZOtGejbUWO
-	 oZaFod9bbhJPVni9fP2Iv/sJDKFzMqr1riaLJ+EsavOVRI7OP2gaooH2reH9NKIKWA
-	 dBBZzoILwf7JA==
-Received: from lsv031125.swis.in-blr01.nxp.com (lsv031125.swis.in-blr01.nxp.com [10.12.177.172])
-	by aprdc01srsp001v.ap-rdc01.nxp.com (Postfix) with ESMTP id B997D18000AD;
-	Mon, 14 Dec 2026 18:41:21 +0800 (+08)
-From: Shiv Prakash Gupta <shivprakash.gupta@nxp.com>
-To: linux-kernel@vger.kernel.org,
-	linux-rtc@vger.kernel.org,
-	linux-hwmon@vger.kernel.org,
-	linux-watchdog@vger.kernel.org,
-	devicetree@vger.kernel.org,
-	alexandre.belloni@bootlin.com,
-	krzk+dt@kernel.org,
-	robh@kernel.org,
-	conor+dt@kernel.org,
-	linux@roeck-us.net,
-	wim@linux-watchdog.org
-Cc: vikash.bansal@nxp.com,
-	priyanka.jain@nxp.com,
-	lakshay.piplani@nxp.com,
-	Shiv Prakash Gupta <shivprakash.gupta@nxp.com>
-Subject: [PATCH v9 1/4] dt-bindings: rtc: Add NXP PCF8525 RTC
-Date: Mon, 14 Dec 2026 16:11:13 +0530
-Message-Id: <20261214104116.8216-2-shivprakash.gupta@nxp.com>
-X-Mailer: git-send-email 2.34.1
-In-Reply-To: <20261214104116.8216-1-shivprakash.gupta@nxp.com>
-References: <20261214104116.8216-1-shivprakash.gupta@nxp.com>
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Pw1yIZwS
+Received: by mail-ed1-f44.google.com with SMTP id 4fb4d7f45d1cf-6b167ffd132so5283474a12.1
+        for <linux-kernel@vger.kernel.org>; Mon, 14 Dec 2026 02:41:45 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1797244904; x=1797849704; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=lodiSmeWtVl2D5W2Ai6JoIPwpf+byvIKuOd5REdWLpM=;
+        b=Pw1yIZwSSeFNhIo1bAAQu0rD1GfBtWG70gcmm2XvUgNzWyDrneCb5cnJNQ4eQSJpYQ
+         nBgJNQf9BRNMwSMM9WDaFUyJ6Wb3Ojqlbvem+WVZIryRcklfXybQOd7JnK6aspV9tmXr
+         2VkhWPj6OC8usad/yjFR7jzYY+r9wxgq4Xn1JLj4IX2I6SfmHWLW++CWWPUd2wnc/4yD
+         xn3MlvDWmDujMA1cCM5Rz40Cfk10WdMnNSgXDsC9niqqR2FCwMs7PwRd2Pw+Jicg0+cz
+         rKqbhayi3sKynNrOeeLpBVIEnkwi71shGiGQq7jXpK7qbgeumBpOUAOai+BPWI5u34EF
+         y/wQ==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797244904; x=1797849704;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=lodiSmeWtVl2D5W2Ai6JoIPwpf+byvIKuOd5REdWLpM=;
+        b=dNWCgxjJ1y1PNOdWigpup8TEHZKgfIW/l2Bi0w05Wp6vbaV6LVwRuOZyFOW7U+vk/E
+         eiHQcWeuok97yiOdJL5smHAJQzV8+72idDv7z7jb9uSX7726G7yOCDKrJj6gZc2dEuSv
+         b/3F0tPyjJie6Y0OpuZPUqCKUTGv/CIyonLkDOD+IqAUkMvqgJj2FiOgl/vb6CLbeJGC
+         Kbt8NoVkazuCnCfY++ogxIiACITrlFlQCLS12s/monhwt+PozdAjSReQR+XtlHBoB+fd
+         rIqABZWtlNdAVJWVq/bDiFheW9aZIEzZ6RHqx0jaXeeKDDWaVnWrvC5ewt2C05smroY6
+         0Cwg==
+X-Forwarded-Encrypted: i=1; AL+hErFvawF2AUIs3jWhk/vYGTTZ6fKKT9uQ3U6fpVIGArHGYh7EfH+vEDjM0kh9IueSZgnY1T/fo1ACaOBr/go=@vger.kernel.org
+X-Gm-Message-State: AB4q+uG8Nn3EAOWpgIQSYV9+KDTh2KKTcmaqn2/C4+2PBh5+m8aFVrGv
+	CjCBS+5wD58wfFHYnp13L4020C1HryWbOX4ZbSmjM11exAiuDnINdssQ
+X-Gm-Gg: AZFdTZfVegj8rsBaMwLNR4LnRDAEFOFePnaDjJ6uZNqdK1rrNaUEgQLlEE3FJDNLfHt
+	ebR5PmZxQPYgIiaqQtlUi6Z9QZBPDTjz0F1gdifdnaUwI+oDiFrda6Ih+LhNq8qQWgROBOvnlD+
+	8DMN8mL5qsIUhLfac+Wtj7ieabMF0WFhd39EPpeWFzhG7+bRfjpyTaC5WJ0GTTUvQFZfPm3cBDA
+	60s88XqYwDOiR/e/TD8zVSSkwQqEaYbgQAJHbdnI/Nryn1at3i+nkiBk/jrpblGqHZvbHVV35iy
+	9WplbY4TbVkyBoVeiB3WqGrUDqxfPkvd8hJWeeL+VW9vIjbui2fijOZq67uM/uefODruSTK+24h
+	qQiSiiSsPwWuLzfO2hGFpzCCtW/XRf7yzHGTAQM0ZMx2wj9celx4U1dra679bMptK5jgw/9mZkt
+	m3y4lJ2RlznNeuQ1z46YvSHAyvzUxS79f3VVx/FdWuFi318MbMUoqFHTm6BOHuSi69shyh388xl
+	LzfTH5JdTGMjMrWpSSh5IczKTrwbHyn2U29KZtPf86qD+DWjKlnJN9CsUUFq8yV1El+f6TwkITJ
+	65XPEibBTWUHw/CUq8txUa7b0We7fvnUx1iErm3asRDwUhc9D1oSL7b8/89ac03zslzAAYi8FA=
+	=
+X-Received: by 2002:a17:907:d2a:b0:c55:5ff7:b065 with SMTP id a640c23a62f3a-c55edd7602fmr387993666b.13.1797244903711;
+        Mon, 14 Dec 2026 02:41:43 -0800 (PST)
+Received: from localhost.localdomain (173.242.112.181.16clouds.com. [173.242.112.181])
+        by smtp.gmail.com with ESMTPSA id a640c23a62f3a-c5601788f61sm162985166b.18.2026.12.14.02.41.40
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Mon, 14 Dec 2026 02:41:43 -0800 (PST)
+From: VeroFess <coderzeng@gmail.com>
+To: Trond Myklebust <trondmy@kernel.org>,
+	Anna Schumaker <anna@kernel.org>
+Cc: Christoph Hellwig <hch@lst.de>,
+	Piyus Kedia <piyus@iiitd.ac.in>,
+	Kapil Vaswani <kapil@presceralabs.ai>,
+	Werner Kasselman <werner@verivus.com>,
+	linux-nfs@vger.kernel.org,
+	linux-kernel@vger.kernel.org
+Subject: [PATCH 3/4] pnfs/blocklayout: Enforce topological volume ordering and non-empty concat
+Date: Mon, 14 Dec 2026 18:40:58 +0800
+Message-ID: <20261214104059.215469-3-coderzeng@gmail.com>
+X-Mailer: git-send-email 2.43.0
+In-Reply-To: <20261214104059.215469-1-coderzeng@gmail.com>
+References: <20261214104059.215469-1-coderzeng@gmail.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -90,106 +105,146 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-Add a Devicetree binding for the NXP PCF8525 I2C RTC. Describe the
-optional INTA interrupt used for RTC alarm and timestamp events, and
-the INTB interrupt used by the watchdog.
+From: Haibo Zeng <coderzeng@gmail.com>
 
-Add properties to select the temperature-compensation crystal model
-and the initial watchdog timeout.
+RFC 5663 Section 2.2.2 and RFC 8154 Section 2.3.2 require compound
+volumes (slice, concat, stripe) in a device address to reference lower
+indices in the volume array. bl_parse_slice(), bl_parse_concat(), and
+bl_parse_stripe() pass decoded child indices directly to
+bl_parse_deviceid() without bounds or ordering checks, which permits
+out-of-bounds reads on volumes[] and cyclic recursion.
+bl_parse_concat() also accepts volumes_count == 0 and allocates
+ZERO_SIZE_PTR for d->children.
 
-Signed-off-by: Lakshay Piplani <lakshay.piplani@nxp.com>
-Signed-off-by: Shiv Prakash Gupta <shivprakash.gupta@nxp.com>
+Change idx to u32, check that every child index is strictly less than
+idx before recursing, and reject empty concat volume lists before
+allocating d->children.
+
+Found by static analysis (Invar Verifier).
+
+Fixes: 5c83746a0cf2 ("pnfs/blocklayout: in-kernel GETDEVICEINFO XDR parsing")
+Cc: stable@vger.kernel.org
+Signed-off-by: Haibo Zeng <coderzeng@gmail.com>
 ---
- .../devicetree/bindings/rtc/nxp,pcf8525.yaml  | 80 +++++++++++++++++++
- 1 file changed, 80 insertions(+)
- create mode 100644 Documentation/devicetree/bindings/rtc/nxp,pcf8525.yaml
+Follows up on Piyus Kedia and Kapil Vaswani's Dec 7 bounds-check patch
+(https://lore.kernel.org/linux-nfs/20261207170716.2905979-1-piyus@iiitd.ac.in/),
+which noted that cyclic self-references still needed a separate check.
 
-diff --git a/Documentation/devicetree/bindings/rtc/nxp,pcf8525.yaml b/Documentation/devicetree/bindings/rtc/nxp,pcf8525.yaml
-new file mode 100644
-index 000000000000..bb8b6862cb9a
---- /dev/null
-+++ b/Documentation/devicetree/bindings/rtc/nxp,pcf8525.yaml
-@@ -0,0 +1,80 @@
-+# SPDX-License-Identifier: GPL-2.0-only OR BSD-2-Clause
-+%YAML 1.2
-+---
-+$id: http://devicetree.org/schemas/rtc/nxp,pcf8525.yaml#
-+$schema: http://devicetree.org/meta-schemas/core.yaml#
+Verification summary:
+  Entry:    bl_parse_slice() (:490), bl_parse_concat() (:513), bl_parse_stripe() (:548)
+  Property: 0 <= child_idx < idx < nr_volumes and v->concat.volumes_count > 0
+  Path:     unchecked XDR child index -> bl_parse_deviceid() -> volumes[idx] (:573)
+
+Tested on 7.4.0-rc6 in QEMU (CONFIG_KASAN=y): out-of-bounds child
+indices in slice/concat/stripe, forward references
+(vol[2]->vol[0]->vol[1]), self-cycles (vol[1]->vol[1]), and empty
+concat volumes all return -EINVAL.
+
+ fs/nfs/blocklayout/dev.c | 36 +++++++++++++++++++++++++++---------
+ 1 file changed, 27 insertions(+), 9 deletions(-)
+
+diff --git a/fs/nfs/blocklayout/dev.c b/fs/nfs/blocklayout/dev.c
+index b966186bd..f5b257cb8 100644
+--- a/fs/nfs/blocklayout/dev.c
++++ b/fs/nfs/blocklayout/dev.c
+@@ -301,7 +301,7 @@ static bool bl_map_stripe(struct pnfs_block_dev *dev, u64 offset,
+ 
+ static int
+ bl_parse_deviceid(struct nfs_server *server, struct pnfs_block_dev *d,
+-		struct pnfs_block_volume *volumes, int idx, gfp_t gfp_mask);
++		  struct pnfs_block_volume *volumes, u32 idx, gfp_t gfp_mask);
+ 
+ #ifdef CONFIG_PNFS_BLOCK_LAYOUT
+ static int
+@@ -482,11 +482,14 @@ bl_parse_scsi(struct nfs_server *server, struct pnfs_block_dev *d,
+ 
+ static int
+ bl_parse_slice(struct nfs_server *server, struct pnfs_block_dev *d,
+-		struct pnfs_block_volume *volumes, int idx, gfp_t gfp_mask)
++	       struct pnfs_block_volume *volumes, u32 idx, gfp_t gfp_mask)
+ {
+ 	struct pnfs_block_volume *v = &volumes[idx];
+ 	int ret;
+ 
++	if (v->slice.volume >= idx)
++		return -EINVAL;
 +
-+title: NXP PCF8525 Real Time Clock
+ 	ret = bl_parse_deviceid(server, d, volumes, v->slice.volume, gfp_mask);
+ 	if (ret)
+ 		return ret;
+@@ -498,11 +501,19 @@ bl_parse_slice(struct nfs_server *server, struct pnfs_block_dev *d,
+ 
+ static int
+ bl_parse_concat(struct nfs_server *server, struct pnfs_block_dev *d,
+-		struct pnfs_block_volume *volumes, int idx, gfp_t gfp_mask)
++		struct pnfs_block_volume *volumes, u32 idx, gfp_t gfp_mask)
+ {
+ 	struct pnfs_block_volume *v = &volumes[idx];
+ 	u64 len = 0;
+-	int ret, i;
++	u32 i;
++	int ret;
 +
-+description:
-+  The PCF8525 is an I2C real-time clock with alarm, timestamp, watchdog,
-+  backup battery switch-over, and temperature compensation for an external
-+  32.768 kHz crystal.
-+
-+maintainers:
-+  - Lakshay Piplani <lakshay.piplani@nxp.com>
-+  - Shiv Prakash Gupta <shivprakash.gupta@nxp.com>
-+
-+properties:
-+  compatible:
-+    enum:
-+      - nxp,pcf8525
-+
-+  reg:
-+    maxItems: 1
-+
-+  interrupts:
-+    minItems: 1
-+    maxItems: 2
-+    description:
-+      One interrupt may be INTA or INTB as identified by interrupt-names.
-+      When both outputs are connected, INTA is followed by INTB.
-+
-+  interrupt-names:
-+    minItems: 1
-+    items:
-+      - enum: [inta, intb]
-+      - const: intb
-+
-+  nxp,xtal-type:
-+    $ref: /schemas/types.yaml#/definitions/uint32
-+    description:
-+      Crystal model used by the temperature compensation engine.
-+      Value 1 selects -0.035 ppm/degC^2 and value 2 selects
-+      -0.04 ppm/degC^2.
-+    enum: [1, 2]
-+    default: 1
-+
-+  timeout-sec:
-+    description:
-+      Initial watchdog timeout in seconds, rounded up to a multiple of 4.
-+    minimum: 4
-+    maximum: 1016
-+    default: 60
-+
-+required:
-+  - compatible
-+  - reg
-+
-+allOf:
-+  - $ref: rtc.yaml#
-+
-+unevaluatedProperties: false
-+
-+examples:
-+  - |
-+    #include <dt-bindings/interrupt-controller/irq.h>
-+    i2c {
-+        #address-cells = <1>;
-+        #size-cells = <0>;
-+
-+        rtc@51 {
-+            compatible = "nxp,pcf8525";
-+            reg = <0x51>;
-+            interrupt-parent = <&gpio2>;
-+            interrupts = <2 IRQ_TYPE_LEVEL_LOW>,
-+                          <3 IRQ_TYPE_LEVEL_LOW>;
-+            interrupt-names = "inta", "intb";
-+            nxp,xtal-type = <2>;
-+        };
-+    };
++	if (!v->concat.volumes_count)
++		return -EINVAL;
++	for (i = 0; i < v->concat.volumes_count; i++) {
++		if (v->concat.volumes[i] >= idx)
++			return -EINVAL;
++	}
+ 
+ 	d->children = kzalloc_objs(struct pnfs_block_dev,
+ 				   v->concat.volumes_count, gfp_mask);
+@@ -511,7 +522,8 @@ bl_parse_concat(struct nfs_server *server, struct pnfs_block_dev *d,
+ 
+ 	for (i = 0; i < v->concat.volumes_count; i++) {
+ 		ret = bl_parse_deviceid(server, &d->children[i],
+-				volumes, v->concat.volumes[i], gfp_mask);
++					volumes, v->concat.volumes[i],
++					gfp_mask);
+ 		if (ret) {
+ 			bl_free_device(&d->children[i]);
+ 			bl_free_device(d);
+@@ -530,14 +542,19 @@ bl_parse_concat(struct nfs_server *server, struct pnfs_block_dev *d,
+ 
+ static int
+ bl_parse_stripe(struct nfs_server *server, struct pnfs_block_dev *d,
+-		struct pnfs_block_volume *volumes, int idx, gfp_t gfp_mask)
++		struct pnfs_block_volume *volumes, u32 idx, gfp_t gfp_mask)
+ {
+ 	struct pnfs_block_volume *v = &volumes[idx];
+ 	u64 len = 0;
+-	int ret, i;
++	u32 i;
++	int ret;
+ 
+ 	if (!v->stripe.chunk_size || !v->stripe.volumes_count)
+ 		return -EINVAL;
++	for (i = 0; i < v->stripe.volumes_count; i++) {
++		if (v->stripe.volumes[i] >= idx)
++			return -EINVAL;
++	}
+ 
+ 	d->children = kzalloc_objs(struct pnfs_block_dev,
+ 				   v->stripe.volumes_count, gfp_mask);
+@@ -546,7 +563,8 @@ bl_parse_stripe(struct nfs_server *server, struct pnfs_block_dev *d,
+ 
+ 	for (i = 0; i < v->stripe.volumes_count; i++) {
+ 		ret = bl_parse_deviceid(server, &d->children[i],
+-				volumes, v->stripe.volumes[i], gfp_mask);
++					volumes, v->stripe.volumes[i],
++					gfp_mask);
+ 		if (ret) {
+ 			bl_free_device(&d->children[i]);
+ 			bl_free_device(d);
+@@ -568,7 +586,7 @@ bl_parse_stripe(struct nfs_server *server, struct pnfs_block_dev *d,
+ 
+ static int
+ bl_parse_deviceid(struct nfs_server *server, struct pnfs_block_dev *d,
+-		struct pnfs_block_volume *volumes, int idx, gfp_t gfp_mask)
++		  struct pnfs_block_volume *volumes, u32 idx, gfp_t gfp_mask)
+ {
+ 	d->type = volumes[idx].type;
+ 
 -- 
-2.34.1
+2.43.0
 
