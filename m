@@ -1,55 +1,58 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797239279;
-	b=OlM8tsdJm5LGBR4U2LqnUBcWfKHYaWuem+1UsabWfsV8NF9eaYQD1GficgvlphtMSCnn
-	 FQ7FeXNs9uGV5ISFP7RDH5is6NEO34WSl5O3SXvtFrYoNcUM4KixbzZtAl70F52i7w3uz
-	 Orvd1iIRHyEal4jHhThgvltSQp5D0weGJKsoolJj9sGxCbRr10XXEa/Qu1udiPkIn96oq
-	 D68VpuZgzbKM2juvomHVkZmP4Zpw5VHFeV4HOYtg1lSpFIkph1hEonxnNlallLbL9eE8m
-	 YAH+lBnWamR76qEwi31+HRse8jRjRxQF9U4TecpaCrLJv+r05IWg1Cdnm7GU88KcqnA==
+	t=1797239278;
+	b=d3xbbxTYmzA5SwXHgNYg/w63wYZ6y0N0tuz17SbHQUOGiF0K2KgpmNQ2xKZO9pzfij9g
+	 j3PoBTytC0ZhEK4fYaZBsSITfxInfychKUEvhHRl6TWTGqk3LbmF46UJWYAEZPUD7MXxZ
+	 uX+kdrGy8d6PL6WcU5iPn57WrFZYMEABStOGOBaaLyUjAUb2TNYAPNyuXBc6cE22d/WRo
+	 zmh+xty3rl7FxByx93j2aJCtdBsmQzpHbL8lvh1G1tcKHHhuV5+txMr40nTEazAT9+EUi
+	 mPVyaXhra0lg4iCpRlw15IT3YNrr0TDUdd0GICsO+yq1pxHjR/hQtXWm68nsFs+Dm/w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797239279;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797239278;
 	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
 	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=Bz4fj0LCSSbzOBk+yHkBu2T4VE8DjweYT2jjvXcDb5s=;
-	b=5poUzIwrKr5soM2nFKRRODyTQ/neato4bL+nmcORtrjsW1ZTcvbZnwRMpA279B30aXGL
-	 r/4DJVuIBbKRCB8odn3F2Z7rphPAr8+bvhiLU/PPYuq+MPyeqEeFQgroVdRUYOFv0NTqo
-	 M8ZjNInxWTtZ76Yu6cTyyoi+wMgTF324ObRnbLYYHZsj2QP4kealNpoAEPb+APmBc+Oev
-	 NoFtB8iggdY6eyOuHIDnT+ncb4FS1fuEz/UAGu//ZUz1Q+uygltbyafWjL0vYM82kC+9G
-	 w64hnmMnjHwRtaz35p4pQkHEApnJgEnBg+lcn2aRcgbH63mUJ6gyTLea/QzOGsSxbGA==
+	bh=5gZMoq5BZHNpdMFiqBtgONzpdT9omBJ3ucXrV45XMg8=;
+	b=Cq9eq2u1jOV2a8V6JXn6z+nUoMvYJ9rPoO5knm5sxjbXZJRAmnTRWZPeYt4HsO3Ppu20
+	 uUMOiJrYnGMGVXELQVsw0CzsgOzrcw7s3/Skbo439ZwYFII2aZuqIlZT6ii8TkivNOm3O
+	 64M/+lFX+fFa4WyeWo/erABNegQi2nLNQgoX7DidVukEHH28Kh0EaKqqYo0y3eLf4A46v
+	 dnKkOb1dWhixJpCtvOWJkMNwAJP/XxvvxGssuX+xf4pxGHUURZwCn4lxg6iFsTtKCKieV
+	 qA2w3cuvOHfLRTOQMLnmZ3I9hZ3PM8zX4TzP+GQiKVltFzrfSq454YUr4x5gZps52CQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=PJYhU125;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=SVYXwrN7;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7A8BE606F0C9;
-	Mon, 14 Dec 2026 09:07:59 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E6AE0606D21A
+	for <linux-kernel@vger.kernel.org>; Mon, 14 Dec 2026 09:07:57 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=PJYhU125
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id B96B61F01822;
-	Mon, 14 Dec 2026 09:07:58 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=SVYXwrN7
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 326C21F01823;
+	Mon, 14 Dec 2026 09:07:56 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797239279;
-	bh=Bz4fj0LCSSbzOBk+yHkBu2T4VE8DjweYT2jjvXcDb5s=;
+	s=k20260515; t=1797239277;
+	bh=5gZMoq5BZHNpdMFiqBtgONzpdT9omBJ3ucXrV45XMg8=;
 	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=PJYhU125V56a0/tShzrA+MNmcPxaevqo6/5FfLH1+sU7ur1BCQjj0n7FHn6zh141o
-	 fr8d8DxBVtJw3r8UEDzAkXheA87Roypfq3eKFnt/yKJ6oCkunxEv9ZSjd/undMoKN2
-	 l9gx5debE+tVDtFiu9oRbMhkS6drKrepnHnrtD7fL1r5aAD53erNUkBr5Hx/IPR5VB
-	 2D5WvLcDewgoVQJ52pfDsGnsADM4zfq4QcnJNGo20SUZyl0OjdvHtoc3/s6yw2miZj
-	 cPVWMZ77ul0coeGxdhWOQVOg2WTBGXg36A38olCHp5An2wM0bnrjKiHySv3D12+Yh7
-	 J91U3wWKkTS0g==
-Date: Mon, 14 Dec 2026 10:07:56 +0100
+	b=SVYXwrN7Aj+ymkylpYz/TZMhtW00glgQH6Ix/VmUf+a0Gl4mESaYoQ1xhkIAzpbNs
+	 GIQb+nWBdE7Y56T+ZKnbm+8KPsxRIxodabiQ++Fp/BOgcb3Hhy0irpHAnZatpRtbjL
+	 S9SU6JJiBBfIVy8cQaiaVjbsC4bd+w843lxWgvSE250V7XXK7js13ThHLeC7x9oIdo
+	 XXdPKGbVSLgtQyPaIMCJ6OzA2BhE4oHKDxZ1ucslO27JWM+6du2Lc+hkUFllCFU+6Y
+	 1y8ysmO1QV5S3Q9Rd05eTM2g/0YlufHLxcdqXPr3o6f6oVmPPEmVWgQaO6uzs4KUMs
+	 Aw05btaFXZa9A==
+Date: Mon, 14 Dec 2026 10:07:55 +0100
 From: Krzysztof Kozlowski <krzk@kernel.org>
 To: Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>
-Cc: stable@vger.kernel.org, robh@kernel.org, kishon@kernel.org, 
-	linux-kernel@vger.kernel.org, adouglas@cadence.com, kees+treewide@kernel.org, 
-	lpieralisi@kernel.org, linux-pci@vger.kernel.org, bhelgaas@google.com, a-garg7@ti.com, 
-	mani@kernel.org, 18255117159@163.com, kwilczynski@kernel.org
-Subject: Re: [PATCH] PCI: cadence: Allocate ep->epf before publishing the EPC
- device
-Message-ID: <20261214-laughing-pegasus-of-holiness-d3bd2f@quoll>
-References: <20261212074209.3139790-1-yuanfuxie@stu.pku.edu.cn>
+Cc: Maxime Ripard <mripard@kernel.org>, 
+	Neil Armstrong <neil.armstrong@linaro.org>, linux-amlogic@lists.infradead.org, 
+	linux-arm-kernel@lists.infradead.org, linux-kernel@vger.kernel.org, 
+	Thomas Zimmermann <tzimmermann@suse.de>, David Airlie <airlied@gmail.com>, 
+	Kevin Hilman <khilman@baylibre.com>, dri-devel@lists.freedesktop.org, 
+	Jerome Brunet <jbrunet@baylibre.com>, Martin Blumenstingl <martin.blumenstingl@googlemail.com>, 
+	Simona Vetter <simona@ffwll.ch>, Maarten Lankhorst <maarten.lankhorst@linux.intel.com>
+Subject: Re: [PATCH] drm/meson: encoder_cvbs: assign priv before
+ drm_bridge_add()
+Message-ID: <20261214-powerful-axolotl-of-energy-2bab08@quoll>
+References: <20261212150541.3853719-1-yuanfuxie@stu.pku.edu.cn>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -61,72 +64,75 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset=utf-8
 Content-Disposition: inline
-In-Reply-To: <20261212074209.3139790-1-yuanfuxie@stu.pku.edu.cn>
+In-Reply-To: <20261212150541.3853719-1-yuanfuxie@stu.pku.edu.cn>
 
 
-On Sat, 12 Dec 2026 15:42:09 +0800, Yuanfu Xie wrote:
-> cdns_pcie_ep_setup() publishes the EPC device, together with its
-> configfs group, to userspace in devm_pci_epc_create(), and only then
-> reads "max-functions" and allocates ep->epf, the array that the
-> epc_ops callbacks index by function number. Once epc->max_functions
-> is set, a concurrent pci_epc_set_bar() call passes the func_no check
-> in pci_epc_function_is_valid() and reaches cdns_pcie_ep_set_bar()
-> while ep->epf is still NULL; the callback takes &ep->epf[fn] and
-> writes epf->epf_bar[bar], dereferencing address 8 (the offset of
-> epf_bar in struct cdns_pcie_epf).
+On Sat, 12 Dec 2026 23:05:41 +0800, Yuanfu Xie wrote:
+> meson_encoder_cvbs_probe() publishes the CVBS bridge before storing the
+> driver private data: drm_bridge_add() runs at
+> drivers/gpu/drm/meson/meson_encoder_cvbs.c:255 and the assignment
+> "meson_encoder_cvbs->priv = priv" follows at :257 on v7.3 (both are at
+> :259 and :261 on master b3b75d4f18c4).  The bridge comes from
+> devm_drm_bridge_alloc(), which zero-initializes the whole container, so
+> ->priv is NULL until the assignment.
 > 
-> The trace below was taken on 7.3.0 (QEMU x86_64, KASAN + LOCKDEP)
-> with the unmodified driver, while a concurrent pci_epc_set_bar()
-> reached cdns_pcie_ep_set_bar() during the window:
+> drm_bridge_add() links the bridge into the global bridge_list and
+> releases bridge_lock before it returns, so from that point a concurrent
+> of_drm_find_and_get_bridge() can obtain the bridge and call its ops.
+> meson_encoder_cvbs_get_modes() loads ->priv and then dereferences
+> priv->drm with no check in between; an atomic_disable() would likewise
+> read priv->compat.  A callback that runs while ->priv is still NULL
+> reads NULL + 56 (offsetof(struct meson_drm, drm)) and the calling task
+> dies in the oops.
 > 
->     BUG: KASAN: null-ptr-deref in cdns_pcie_ep_set_bar+0x1b8/0x2b0 [pcie_cadence_ep_mod]
->     Write of size 8 at addr ...
->     CPU: 1 UID: 0 PID: 82 Comm: insmod Tainted: G        W  O        7.3.0 #1 PREEMPT(lazy)
+> A v7.3 KASAN kernel with the unmodified driver, with a test module
+> looking the bridge up from another CPU and calling get_modes() inside
+> the window held open by a kretprobe for 1000 ms:
 > 
->     Call Trace:
->      <TASK>
->      cdns_pcie_ep_set_bar+0x1b8/0x2b0 [pcie_cadence_ep_mod]
->      pci_epc_set_bar+0x19b/0x210 [pci_epc_core_mod]
->      cdns_trigger_init+0x114/0xff0 [trigger_r1]
->      do_one_initcall+0xbb/0x3c0
->      do_init_module+0x18f/0x490
->      load_module+0x32dc/0x34e0
->      init_module_from_file+0x15d/0x180
->      </TASK>
+>  BUG: KASAN: null-ptr-deref in meson_encoder_cvbs_get_modes+0x32/0xb0 [meson_drm]
+>  Read of size 8 at addr 0000000000000038 by task repro/81
+>  CPU: 1 UID: 0 PID: 81 Comm: repro Tainted: G           O        7.3.0 #1 PREEMPT(lazy)
+>  Call Trace:
+>   <TASK>
+>   meson_encoder_cvbs_get_modes+0x32/0xb0 [meson_drm]
+>   b84_kicker_thread+0x13d/0x1c0 [b84_kick]
+>   kthread+0x1dc/0x220
+>   ret_from_fork+0x3ca/0x530
+>   ret_from_fork_asm+0x1a/0x30
+>   </TASK>
+>  BUG: kernel NULL pointer dereference, address: 0000000000000038
+>  Oops: Oops: 0000 [#1] SMP KASAN NOPTI
 > 
->     BUG: kernel NULL pointer dereference, address ...
->     RIP: 0010:cdns_pcie_ep_set_bar+0x1b8/0x2b0 [pcie_cadence_ep_mod]
+> No in-tree caller reaches this bridge inside the window: the CVBS
+> bridge's consumers are created later in the same probe
+> (drm_bridge_attach() and drm_bridge_connector_init()), and the bridge
+> becomes reachable through atomic commit paths only after
+> drm_dev_register().  The window itself is two statements of probe
+> time; the report above was produced by an out-of-tree, root-loadable
+> test module that looks the bridge up and calls get_modes(), with a
+> kretprobe widening the window for testing.
 > 
-> Move the "max-functions" read and the ep->epf allocation ahead of
-> devm_pci_epc_create() and assign epc->max_functions right after the
-> EPC is created. The allocation depends only on the device node and
-> the element size, and the new -ENOMEM exit happens before any device
-> is added, so devm cleanup is unchanged.
+> Assign ->priv before drm_bridge_add() so that the bridge is only
+> published once its private pointer is set.
 > 
-> Fixes: 3ef5d16f50f8 ("PCI: cadence: Add MSI-X support to Endpoint driver")
-> Cc: stable@vger.kernel.org
+> Fixes: 318ba02cd8a8 ("drm/meson: encoder_cvbs: switch to bridge with ATTACH_NO_CONNECTOR")
 > Signed-off-by: Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>
 > ---
+> Tested in a QEMU guest on a v7.3 kernel with KASAN and lockdep, with
+> the meson modules built from the unmodified v7.3 sources and bound to
+> stub platform devices (no Meson hardware in the guest): a test module
+> looked the bridge up with of_drm_find_and_get_bridge() from another CPU
+> and called .get_modes inside the window held open by a kretprobe for
+> 1000 ms after drm_bridge_add(), producing the report above in 3/3
+> runs.  With this patch applied, the same flow gave no report in 1/1
+> run and the callback returned normally.  The probe order is the same
+> on master b3b75d4f18c4, where this patch applies; checkpatch --strict
+> is clean once the submitter's Signed-off-by line is added.
 > 
-> Tested on the shared 7.3 forensic kernel (c03c1a14507d, x86_64 QEMU,
-> KASAN + LOCKDEP) with the equivalent 7.3-baseline form of this change
-> (devm_kcalloc). The race window was widened, not hit naturally: a
-> kprobe pre-handler module busy-waits for 3000 ms at the entry of the
-> devm_kmalloc() call that allocates ep->epf inside cdns_pcie_ep_setup()
-> (filtered to calls made from that function). The probe side ran
-> against a stub device: a virtual platform device with named "reg"/
-> "mem" memory resources, passed to the unmodified cdns_pcie_ep_setup()
-> by a harness module, with stub modules supplying the PCI endpoint
-> core symbols this kernel does not build. With the unmodified driver,
-> a trigger module calling pci_epc_set_bar(fn=0, BAR_0, 4K) against the
-> published EPC hit the null-ptr-deref shown above in 3/3 runs; with
-> the fix applied to the driver source and the same modules rebuilt,
-> the same trigger completed set_bar successfully in 2/2 runs with zero
-> BUG/Oops/WARNING lines. On torvalds/master b83b037f934e this ported
-> patch was applied and passes scripts/checkpatch.pl --strict; it was
-> not built there.
->  drivers/pci/controller/cadence/pcie-cadence-ep.c | 16 +++++++++-------
->  1 file changed, 9 insertions(+), 7 deletions(-)
+> A reproducer is available privately on request.
+> 
+>  drivers/gpu/drm/meson/meson_encoder_cvbs.c | 4 ++--
+>  1 file changed, 2 insertions(+), 2 deletions(-)
 > 
 
 You sent multiple independent patches, to multiple independent
