@@ -1,66 +1,85 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=95.215.58.85
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797262948;
-	b=AoH1WqUgoFZs05MUQ7Jg6ZXFkFrR4ak/pDRPaCNzDb+EJpIbrS3XemNUccEy2kT8+Dcd
-	 c1Ml5LgYXU0j5KcC3O2CRNmnCzSehYz0g+DC/1BghWtTWiug8wCMZMnEtuln9hfg2J6pt
-	 sVBI3TJ57epvsMLw+6le6TRBuJ6CzgegKLzrS5/tTf0gZEky9Ohx2qdTYaD3aAM03oXrB
-	 sl7E2GP2XF6MCfj6ltBakFMz0zsDpGlmP3gk6vNmvFzCTNoj1Pa5gpOpUmUQELel+4yBi
-	 8R7viqM9tnR4i3m52jLfid0WLDikqMiHLyvLoyE2L1Jv6Jjk1vHZA6dztU5QMQUaLfg==
+	t=1797262998;
+	b=fKrpEDKFaE9IPAs/p8JflC6r3458pjpeMPMxU8v66eWoqoAAECf4HVoMsEqh5/9+BqUU
+	 xfPXqbcGisrr/d0ylzwArCxg/hcOC9F6IaN5cZH1aEJF1saxNhxwalKbpvOjgRSyC2W3F
+	 CxT962+EKoddllm4jwZME3oum2yd93lisiuAxC6TMOwqitiSsyjzkbHhvCKD3PhJUpKkS
+	 e4Jt01KPCivgnHw7nDY4PPfFBNxLk/asvA5+pBq70ki5FEXGDSWKJn0Flb8Kp0D/LoRMq
+	 qCKSIxPRMCx7a0+p7AsVDgPTUcVdfRySc+PF5g60RecqPW+uaVJ0tWkzokPXYbC3x2w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797262948;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=uLcvJHIAJTXxUtM7fTbMY1FoxxWIrRwptmx6J3/7GEg=;
-	b=aQGlpl8FPWWK1FiWYYuKn7o0fJ42A44LNzq0TO7/s0HD0P//bfiJ/TUasXmIRXYNdCkS
-	 +u2933ghdtp42RejtnWShYuhz/eUZ6wVUN2Dbkhe2P21japWknbSbiob007dwTrMYlFu2
-	 RN+3xEfnLBeQiGRX3TT9g8AEsO2wqJi4rM6VNGUEaqFKROjGLG3nLxYZ+Hj4//D4UiJHV
-	 bA1n0+s9NOZ2xqeb83rP1PRqeUc7oGNegj55Jor8/NfciVIvtApIKyUVAQ0K0LNzKeSso
-	 rbXZjO6+0VANgLfQ6SQgSu9lyWVtV6ZQejXev6faxtEBkLJEcMtYTGW+XEJhMEMFYrQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797262998;
+	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
+	 X-Mizu-Trace-ID:X-Migadu-Flow:From:To:Cc:Subject:Date:Message-ID:
+	 X-Mailer:In-Reply-To:References:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=M6sPa76falif2rBniksiPGmxPNPpZP87BZDMYrTjgFg=;
+	b=1SZ4rbkSjgji6tEaD10O+nXDHfIsCQ185PHWIlSNLjABxAe6d7xMLjgKEcXVQkXuiele
+	 diGjKu4puFePw23O+/jZYTy+CaZ54OIZrkLn+JbDtBGulJ3wZIjDmy62CvYQY7u+eWOkG
+	 UFTWD4GEGIBlnctkQauak8UX2X5AcIpAaK99g4dYHN0vUw+I4Mx26tRF5NlcI4bNpGsFE
+	 fD/BasM4QsAnJBkfXqS5P5XLA95056lHt/MFJvLXmvCzkAK/FZO7mjgaoMYEg9BxecR6u
+	 8h+8GhIqUxVS6PYVEXs9wEsnYRg4cVvjQKWkZQVtyLwZXeM9b+SP1LEAWjiO7xjxTLw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=k4dRZuHn;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=linux.dev;
+	spf=pass smtp.mailfrom=linux.dev;
+	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b="Z/Fg3W5A";
+	arc=none smtp.remote-ip=95.215.58.85
+Received: from mta1.migadu.com (out-85.mta1.migadu.com [95.215.58.85])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1C4F4606A329;
-	Mon, 14 Dec 2026 15:42:28 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DAA4E606A32C
+	for <linux-kernel@vger.kernel.org>; Mon, 14 Dec 2026 15:43:17 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org DAA4E606A32C
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=k4dRZuHn
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id E1AD01F01564;
-	Mon, 14 Dec 2026 15:42:22 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797262948;
-	bh=uLcvJHIAJTXxUtM7fTbMY1FoxxWIrRwptmx6J3/7GEg=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=k4dRZuHnlp0HjPu+/u9iCtyxnJSRSSvcNLYdFpt3eKMkoqee977B1f0NOUHB8jvn+
-	 1rgqj/suyN8EvvnluuCzQ1z57MVDTAlCKtD8nYlKorWCHedkg/0g3sDhtiUNAZK4Cb
-	 kFZ/kzkC3nVmMqMFbRHLKppE5iJ127Mfln4wBeJzUhZF5z4pLt9XGzioAyQZwKjay6
-	 Yn/QnHIkSJdbiGtXggaGnSHdMAS9d215x1DsKZ2y5VeURAoCjWFwdonX30HfLL31/0
-	 9GNpZpFi1OOrxMp3FtZR7bx4cjbuL5+zSOQM1TYL582VnGJLTe7tFlX7t8bKq6lkFK
-	 MnDMv0QMEv2PA==
-Date: Mon, 14 Dec 2026 15:42:20 +0000
-From: "Lorenzo Stoakes (ARM)" <ljs@kernel.org>
-To: "David Hildenbrand (Arm)" <david@kernel.org>
-Cc: "Liam R. Howlett (Google)" <liam@infradead.org>, 
-	Hirotaka Yamagata <hiro@pisnp.net>, akpm@linux-foundation.org, linux-api@vger.kernel.org, 
-	chrisl@kernel.org, kasong@tencent.com, rostedt@goodmis.org, mhiramat@kernel.org, 
-	arnd@arndb.de, hannes@cmpxchg.org, mhocko@kernel.org, roman.gushchin@linux.dev, 
-	shakeel.butt@linux.dev, linux-kernel@vger.kernel.org, linux-mm@kvack.org, 
-	linux-fsdevel@vger.kernel.org, linux-trace-kernel@vger.kernel.org, linux-arch@vger.kernel.org, 
-	cgroups@vger.kernel.org, jstultz@google.com, minchan@kernel.org, raging@google.com, 
-	ishitatsuyuki@google.com
-Subject: Re: [RFC PATCH 1/5] mm/madvise: add MADV_UNFREE to keep what is left
- after MADV_FREE
-Message-ID: <ayAK8nY1eVuuVirb@gremlin>
-References: <m2rlaymsgsd4klnonfg323szdnpfmfrj5ljpdre2pab4lhfhaa@xgxxltxmpy4w>
- <20261209183228.1312235-1-liam@infradead.org>
- <20261209183228.1312235-2-liam@infradead.org>
- <11f63899-4729-43ee-b0c6-d6eeb605a1fa@kernel.org>
- <m3dcg36gq3dlnehkypdng66znrxkvqmtgy54ofwdjiemn4wvzc@uxqsptkwnb6l>
- <839efdca-ba0f-42de-8256-231e682c4a23@kernel.org>
- <xqkqu3f5bmi3y22qmeoa3skp276qume5xv2tyjgtf6idoii5fe@ygzofdf7f4uz>
- <fdfc40cc-236b-480c-83bd-6696e7447e58@kernel.org>
+	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=Z/Fg3W5A
+X-Envelope-To: linux-kernel@vger.kernel.org
+DKIM-Signature: a=rsa-sha256; bh=9Us3Rl+YAiIMSCTC8lQmoWDT8QFgoZlVSPx3v5ZJyQw=;
+ c=simple/simple; d=linux.dev;
+ h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
+ t=1797262995; v=1; x=1797867795;
+ b=Z/Fg3W5AXYyD95bILN2LDmOvKBSTpttTDKZqidy+Nf+WrdQ9iWJ+KFnZTibg9+HqK4IBFXoG
+ iVJqwRY15qYDHHX5rHUdkH74XUTEJXDxOp+pqee+GG4E7QduP4TNAiDgn+65g1/sHkyqMwIsnLc
+ Elbv3s18juwiZYd8Na/wi4oc=
+X-Envelope-To: linux-kernel@vger.kernel.org
+Received: by mta11.migadu.com with ESMTPS id 8c6ecd2fefbc4d8e;
+	Mon, 14 Dec 2026 15:43:15 +0000
+X-Mizu-Trace-ID: 8c6ecd2fefbc4d8e
+X-Migadu-Flow: FLOW_OUT
+From: Usama Arif <usama.arif@linux.dev>
+To: David Laight <david.laight.linux@gmail.com>
+Cc: Usama Arif <usama.arif@linux.dev>,
+	tglx@kernel.org,
+	mingo@redhat.com,
+	bp@alien8.de,
+	dave.hansen@linux.intel.com,
+	x86@kernel.org,
+	kees@kernel.org,
+	peterz@infradead.org,
+	hpa@zytor.com,
+	gustavoars@kernel.org,
+	ardb@kernel.org,
+	hca@linux.ibm.com,
+	nathan@kernel.org,
+	ndesaulniers@google.com,
+	morbo@google.com,
+	justinstitt@google.com,
+	linux-hardening@vger.kernel.org,
+	llvm@lists.linux.dev,
+	linux-kernel@vger.kernel.org,
+	riel@surriel.com,
+	shakeel.butt@linux.dev,
+	kernel-team@meta.com,
+	rkeilty@meta.com,
+	atish.patra@linux.dev,
+	dgreid@meta.com
+Subject: Re: [PATCH v2 2/2] x86/kstack_erase: Use memset64() for large stack fills
+Date: Mon, 14 Dec 2026 07:43:06 -0800
+Message-ID: <20261214154307.1884525-1-usama.arif@linux.dev>
+X-Mailer: git-send-email 2.53.1
+In-Reply-To: <20261207193524.6bdda201@pumpkin>
+References: 
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -70,71 +89,181 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <fdfc40cc-236b-480c-83bd-6696e7447e58@kernel.org>
+Content-Transfer-Encoding: 8bit
 
-On Sat, Dec 12, 2026 at 04:55:20PM +0100, David Hildenbrand (Arm) wrote:
-> On 12/11/26 21:10, Liam R. Howlett (Google) wrote:
-> > On 26/12/10 05:58PM, David Hildenbrand (Arm) wrote:
-> >> On 12/10/26 15:38, Liam R. Howlett (Google) wrote:
-> >>>
-> >>> It is, sometimes, but not with threads.  As ASCII tables are awesome, I
-> >>> will now use one.
-> >>>
-> >>>                                pte dirty   folio dirty   folio dirty
-> >>>                                                           + patch 5
-> >>>     64K                              922           683           490
-> >>>     1M                              2902          6493          4089
-> >>>     16M                            38996        102127         62346
-> >>>     64K, 3 other threads           10303          1377          1003
-> >>>     1M,  3 other threads           12191         11341          7440
-> >>>     16M, 3 other threads           65322        139170         87777
-> >>>
-> >>>
-> >>>
-> >>> The pte is cheaper for a large buffer in a single threaded task, but it
-> >>> costs a TLB flush on the next MADV_FREE.
-> >>
-> >> You'd assume that if you unfree that you actually want to use it and write to it? :)
-> >
-> > I guess if you want to use it instead of make better numbers for ASCII
-> > tables.. ;)
->
-> ;)
+On Mon, 7 Dec 2026 19:35:24 +0000 David Laight <david.laight.linux@gmail.com> wrote:
 
-Yeah I think this is best overall, both ways get the lazyfree'd range to be
-not-freed, but khugepaged will collapse a pte_dirty()'d range (not dirty folio
-range if pte clean), and NUMA balancing will also not skip if pte_dirty().
+> On Mon, 23 Nov 2026 09:46:39 -0800
+> Usama Arif <usama.arif@linux.dev> wrote:
+> 
+> > With KSTACK_ERASE, every return to user space poisons the part of the
+> > task stack that was used since the previous return. The generic
+> > __stackleak_poison() does that one word per loop iteration, so a syscall
+> > that went 1-2 KiB deep pays for 128-256 separate stores. On Meta hosts
+> > running many small VMs, stackleak_erase() accounts for about 1.5% of
+> > non-idle host kernel cycles.
+> > 
+> > Override __stackleak_poison() on x86-64, as s390 already does, through
+> > the hook added by commit 491a78663e03 ("stackleak: allow to specify arch
+> > specific stackleak poison function"). Fill spans larger than 512 bytes
+> > with memset64(), which is a single REP STOSQ, and keep the word loop for
+> > shorter ones, where the startup cost of REP STOSQ does not pay off. REP
+> > STOSQ starts to win at about 320 bytes on Cooper Lake and 430 bytes on
+> > Zen 5c, so on both no span gets slower.
+> 
+> I've done a whole load more benchmarking since I last commented on this code.
+> In all my tests 'rep stosq' beat the code loop (even one that writes twice
+> as fast as yours) for all lengths on all the cpu I tested provided that the
+> loop count is different from the previous value.
 
-So get some 'bonus' properties too that way.
+Hi David,
 
-And yeah, the flush might be pricey but obviously as David says you would expect
-somebody to be wanting to write to that range afterwards.
+Thanks, I tried both suggestions in the kernel, in KVM guests on Zen 5c
+and Cooper Lake and on a bare-metal Cooper Lake host, averaging each
+kernel over 8 code placements.
 
-I guess there's also a bit of a philosophical problem here  - if I may (sorry
-:P) - presumably MADV_UNFREE has no way or rather doesn't at least see value in
-failing if it encounters already-freed parts of the range.
+memset64() for every length makes the short syscalls slower: getppid()
+by 7.4% and epoll_wait() with a zero timeout by 3.7% on Zen 5c, and by
+2.0% and 1.8% on Cooper Lake (2.9% and 1.7% on bare metal). The deep
+ones (futex, Unix socket, procfs) do not change. In this mix about 60%
+of returns poison only 64-128 bytes, and in the getppid() and
+epoll_wait() loops three in four erases have the same length as the one
+before, so the loop's exit is mostly predicted and 8-16 stores are
+cheaper than starting REP STOSQ.
 
-So what does it mean if a tree fal... err, a range is 'un' freed having been
-freed?
+Rounding erase_low down to 64 bytes is safe, as the words below it are
+already poison (apart from STACK_END_MAGIC on a new task's first erase,
+which needs a CMOV). But it makes the fill longer, and on Zen 5c it
+pushes those 64-128 byte spans past the 128-byte step in your numbers:
+getppid() got 20% slower than v2 (5.5% on bare-metal Cooper Lake).
+Aligning only the REP STOSQ above 512 bytes gained nothing measurable.
 
-I guess as long as you manage expectations - if there's stuff still there it
-saves it from lazyfree, if it was already freed tough luck right?
+So the numbers show that the current revision is best.
 
-But the invariant being that after you've done it, nothing more in that range
-will be lazyfreed.
 
-Actually, how does it work in terms of ranges that are currently non-present,
-e.g. undergoing migration?
+> Basically the branch misprediction cost ends up being larger than the
+> setup cost for 'rep stosq'.
+> 
+> A quick summary.
+> Ivy bridge (if anyone really cares):
+> 	Abs max 16 bytes/clock.
+> 	stosb:	0 to 3 bytes all cost ~10 clocks,
+> 		4 to 80 bytes ~90 + 1/byte.
+> 		then ~160 + 1/16 bytes for lengths (n + 0x40 + 0x10) extra
+> 		bytes cost a clock each.
+> 	stosq:	0 to 96 bytes all cost ~40 clocks.
+> 		104 to 608 ~32 + 1/8 bytes.
+> 		Larger, odd multiples of 32 are best at ~56 + 1/16 bytes
+> 		+ ~6 clocks for each extra 8 bytes.
+> 
+> Haswell (erms):
+> 	Abs max 32 bytes/clock, achieved for aligned buffers.
+> 	Misaligned writes 20 bytes/clock for all alignments and both stos[bq].
+> 	stosb is ~20 clocks faster than stosq for all lengths.
+> 	(I've no idea why, I failed to note the actual cost.)
+> 
+> Kaby Lake (7th gen):
+> 	32 bytes/clock for aligned buffers, 20 otherwise.
+> 	stosq is the same as stosb.
+> 	Lengths upto 128 bytes all cost ~40 clocks.
+> 
+> zen5:
+> 	Max 64 bytes/clock (kernel code loop can do 16).
+> 	stosq is 10 clocks slower than stosb for length 0.
+> 	0 to 127 bytes, fixed cost ~24 clocks (lengths < 8 might be cheaper).
+> 	>= 128 ~55 + 1/64 bytes, less 5 if the address and length are
+> 	both multiples of 64, plus 5 if the transfer doesn't end on a 64 byte
+> 	boundary (regardless of the start address alignment).
+> 
+> The quick summary is that 'rep stosq' wins for the first (and often
+> second) memset() of a new length.
+> For long lengths it is much faster if the destination is aligned.
+> This isn't really a FSRM (or FSRS) feature - since they refer to short
+> lengths and 'rep stosb' wins on Haswell.
+> 
+> (If anyone wants the test program I can send them a copy.)
+> 
 
-Because if it skips those, then that invariant doesn't hold, so I think the
-series really should be clear about establishing that invariant.
+Yes please, could you send it.
 
-For me I'd find it very confusing if I marked a range as 'unfreed' only to find
-that some of it got migrated, retaining lazyfree, then got freed later.
+Thanks,
+Usama 
 
-I think that would have to definitely be locked down right?
-
---
-Cheers, Lorenzo
+> For fast stack clearing you really do want do align the base address.
+> Either by using the same 'magic value' for the stack limit or rounding up
+> and ignoring that fact the the lowest word might not be cleared.
+> (You might manage to use a CMOV to avoid the stack limit, but you don't
+> really want a branch the might get mispredicted - costs 40 clocks....)
+> 
+> David
+> 
+> > 
+> > stackleak_erase() is noinstr, so make memset64() __always_inline. With
+> > KMSAN, x86 does not provide memset64() and the out-of-line lib/string.c
+> > version would be called, so KMSAN kernels keep the generic loop.
+> > 
+> > In a Zen 5c KVM guest, stackleak_erase() got 32% cheaper per return to
+> > user space (68 ns to 47 ns, scan included) over a futex, epoll, procfs
+> > and Unix socket syscall mix. Same-vCPU futex wake/wait and Unix socket
+> > sendmsg()/recvmsg() ping-pong round trips got about 6% faster.
+> > 
+> > Signed-off-by: Usama Arif <usama.arif@linux.dev>
+> > ---
+> >  arch/x86/include/asm/processor.h | 21 +++++++++++++++++++++
+> >  arch/x86/include/asm/string_64.h |  2 +-
+> >  2 files changed, 22 insertions(+), 1 deletion(-)
+> > 
+> > diff --git a/arch/x86/include/asm/processor.h b/arch/x86/include/asm/processor.h
+> > index 77488ff5eb8c7c..3d205ae8566114 100644
+> > --- a/arch/x86/include/asm/processor.h
+> > +++ b/arch/x86/include/asm/processor.h
+> > @@ -28,6 +28,7 @@ struct vm86;
+> >  #include <asm/vmxfeatures.h>
+> >  #include <asm/vdso/processor.h>
+> >  #include <asm/shstk.h>
+> > +#include <asm/string.h>
+> >  
+> >  #include <linux/personality.h>
+> >  #include <linux/cache.h>
+> > @@ -580,6 +581,26 @@ static __always_inline bool on_thread_stack(void)
+> >  			       current_stack_pointer) < THREAD_SIZE;
+> >  }
+> >  
+> > +#if defined(CONFIG_X86_64) && !defined(CONFIG_KMSAN)
+> > +#define __stackleak_poison __stackleak_poison
+> > +static __always_inline void __stackleak_poison(unsigned long erase_low,
+> > +					       unsigned long erase_high,
+> > +					       unsigned long poison)
+> > +{
+> > +	/* Short spans do not amortize the startup cost of REP STOSQ. */
+> > +	if (erase_high <= erase_low + 512) {
+> > +		while (erase_low < erase_high) {
+> > +			*(unsigned long *)erase_low = poison;
+> > +			erase_low += sizeof(unsigned long);
+> > +		}
+> > +		return;
+> > +	}
+> > +
+> > +	memset64((u64 *)erase_low, poison,
+> > +		 (erase_high - erase_low) / sizeof(u64));
+> > +}
+> > +#endif
+> > +
+> >  #ifdef CONFIG_PARAVIRT_XXL
+> >  #include <asm/paravirt.h>
+> >  #else
+> > diff --git a/arch/x86/include/asm/string_64.h b/arch/x86/include/asm/string_64.h
+> > index 2dae70c2b01465..73cc91254b1381 100644
+> > --- a/arch/x86/include/asm/string_64.h
+> > +++ b/arch/x86/include/asm/string_64.h
+> > @@ -54,7 +54,7 @@ static inline void *memset32(uint32_t *s, uint32_t v, size_t n)
+> >  }
+> >  
+> >  #define __HAVE_ARCH_MEMSET64
+> > -static inline void *memset64(uint64_t *s, uint64_t v, size_t n)
+> > +static __always_inline void *memset64(uint64_t *s, uint64_t v, size_t n)
+> >  {
+> >  	const auto s0 = s;
+> >  	asm volatile (
+> 
+> 
