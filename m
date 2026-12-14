@@ -1,76 +1,74 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.198.163.14
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797263803;
-	b=KPCpVfocEwvaC2M5nG5j1ypwdNBLBm1PI0WnafrZHjQU3s//HjysS7NEqroc74RqK75s
-	 Y21Kaas3g/D8UCq7zbSSzFfU0xrbZUJkSTP25NkBIoW07cQjRTW5dqCilzD6zdwsCpuQa
-	 GnqPwvDBbPXSn0CmbcPDrRhCO583FVya0XanUzVZ7YtXiMoxBNIUuBGzMFRMDESCpS+CI
-	 fdHQ1UL5mK68nt1+3N8/3L2vBHga9boRA9Lvng9nT0lslKtB5CMKQVrzTvBGCsZ9VcQJc
-	 ojDBjV9H++GiIOgYo6pWeB84w/Em/KTyX5BTQ1fY9t7HkVWFanuBidUrMTrGC87oGTQ==
+	t=1797263854;
+	b=uXD8feMiAqpIjwgcfFpDGC2fVXoC2exDv1idx2hv6tsFEtk29uW0R8cPKUyk2tGFIWnL
+	 OHctubvKKWOEE8Jtr5oZjR6t6z676HCMgHAZgHRexHTMfoVj/6X4c9V0gc86YcTP2Om+5
+	 xwP/MkUnMTUePEQ+N+xWu0CQGADE3WtnlCbUvJ2K3rnRNnYz/NGAgky9ZDqpNhqK2bXf3
+	 R1FtrvSzTaMiF1jstVW0ZRYnwozVBupCO5BZ4aS3qabbQjv1ffZ0/LyBo75KBG5JZhvp2
+	 36JwQAEuENz+jKK7fAX60Kpsl6LdK+jXQpCCdEC9vJb7qYTkhIaFmSL9SfWJUfOMRlA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797263803;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=jvH8plqYzr8vBG0x3pYBwd7uShkAwqHeWWfvCaA6q5g=;
-	b=cS914sMrnUaN9rrXUHA/MvoK11qWmqPh+2HqiALClXPgjQ7TnkaK6hLasYoNneUKopIY
-	 Gyogl3k/6Q+GVYk8HwtlZBsRMZwZhk/2OIKiqQaYexTmXZ9UY1ErzefWj/iroWij2ZYvI
-	 G9AQXS7PBJRS8CZWOFdXa60ArZmRwatvCOoWDQqk72rxD64NEy8l/vijkXic71+KTxkK/
-	 8Qpotnj5ahQ0g0QLrs80xzc+PC9CSg30XMMi91i/eUwcdp39ryPO+opTgEocjMUy4RLPd
-	 vCAQU33d6Na4IZ1QFysuEhBZdrqCZsE10Izijn10nq+zh2WugA0vCVybE8qOZ7FvlBQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797263854;
+	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
+	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
+	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:From:To:Cc:
+	 In-Reply-To:References:Subject:Message-Id:Date:MIME-Version:
+	 Content-Type:Content-Transfer-Encoding:X-Mailer;
+	bh=8pTxmoN0iUz5Lb8LZvCJhRJZ/b5QUkAu3VnOqg3KCyg=;
+	b=Tvsd1R7fTXsFlRqKslPo5npYxSqV5prxwVDCl0PiI6L3omrWuNsyzEu9HngmIo3sevss
+	 PCe8EaKa2x9hP4yFYUr2mFWOxbU9bugcad7UILhCM7n4GoBo5z9xtW7IqTJb3wbaQOOr2
+	 PCpmsBEBZ9WoConCsi/qxwJEl1i8NBz/foemwB6A6uAVEir0izBBSPDnm9rF9V8B/xQc8
+	 +I/ChbfZ9xtgTeGZqTqUgkmm3tvMKxvQMF0cRnCsJQaCxZEaf6eBcyfBCiJfyeaIy4HnS
+	 YXMRW1MeSRYZumkKP+eUqzy+xZCuRPrV9f/gn23ArwLxon7l3hGc6+U+et1y4B9dg8w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=GALbAnh0;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=linux.intel.com;
+	spf=pass smtp.mailfrom=linux.intel.com;
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=hCU73Qnf;
+	arc=none smtp.remote-ip=192.198.163.14
+Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.14])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 54D90606A31D
-	for <linux-kernel@vger.kernel.org>; Mon, 14 Dec 2026 15:56:43 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8D0E9606A327;
+	Mon, 14 Dec 2026 15:57:33 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8D0E9606A327
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.intel.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.intel.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=GALbAnh0
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id EEAC41F01564;
-	Mon, 14 Dec 2026 15:56:31 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797263803;
-	bh=jvH8plqYzr8vBG0x3pYBwd7uShkAwqHeWWfvCaA6q5g=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=GALbAnh0R+nrI1HZ5F7r8ZrBcIrdzuZpEHxziujI5+4FGNNWsrhWUoW6DiMdBwTlk
-	 2oQCcqM/OHGeg9C1g5sVPCxfyTWvNLKGdLmzw+Y9acByQovZRXX8KNmE6ANR26GcKq
-	 4GoKHBnHIfmvHWS5DvENV78F2NqTUbsEr+g/PSMeGDznQrwKDiNtUQZ5DNDH43tV1L
-	 VvKKyIpZOzXqow48PlpTl4vaoZOhw7/Qhte8w7cuXw5uPBHHpbiivBXOkSeMsqWNrm
-	 /dTSR80A0Va1Uhe78yKmfaD2Vrlnh5nwb36i1hd2o+9DDsufVdzfr3j+q5E8WkBXNc
-	 fbA5Zw7vGxQtQ==
-Date: Mon, 14 Dec 2026 15:56:29 +0000
-From: "Lorenzo Stoakes (ARM)" <ljs@kernel.org>
-To: "Liam R. Howlett" <liam@infradead.org>
-Cc: Andrew Morton <akpm@linux-foundation.org>, 
-	Miaohe Lin <linmiaohe@huawei.com>, Naoya Horiguchi <nao.horiguchi@gmail.com>, 
-	Mike Rapoport <rppt@kernel.org>, Pasha Tatashin <pasha.tatashin@soleen.com>, 
-	Pratyush Yadav <pratyush@kernel.org>, Alexander Graf <graf@amazon.com>, 
-	David Hildenbrand <david@kernel.org>, John Hubbard <jhubbard@nvidia.com>, Peter Xu <peterx@redhat.com>, 
-	Xu Xin <xu.xin@linux.dev>, Chengming Zhou <chengming.zhou@linux.dev>, 
-	Kairui Song <kasong@tencent.com>, Barry Song <baohua@kernel.org>, Qi Zheng <qi.zheng@linux.dev>, 
-	Shakeel Butt <shakeel.butt@linux.dev>, Axel Rasmussen <axelrasmussen@google.com>, 
-	Yuanchu Xie <yuanchu@google.com>, Wei Xu <weixugc@google.com>, Baoquan He <baoquan.he@linux.dev>, 
-	Baolin Wang <baolin.wang@linux.alibaba.com>, Zi Yan <ziy@nvidia.com>, Matthew Brost <matthew.brost@intel.com>, 
-	Joshua Hahn <joshua.hahnjy@gmail.com>, Byungchul Park <byungchul@sk.com>, 
-	Gregory Price <gourry@gourry.net>, Ying Huang <ying.huang@linux.alibaba.com>, 
-	Alistair Popple <apopple@nvidia.com>, Michal Hocko <mhocko@kernel.org>, 
-	David Rientjes <rientjes@google.com>, Vlastimil Babka <vbabka@kernel.org>, 
-	Harry Yoo <harry@kernel.org>, Hao Li <hao.li@linux.dev>, Christoph Lameter <cl@gentwo.org>, 
-	Roman Gushchin <roman.gushchin@linux.dev>, Chris Li <chrisl@kernel.org>, Nhat Pham <nphamcs@gmail.com>, 
-	Youngjun Park <youngjun.park@lge.com>, Nico Pache <nico.pache@linux.dev>, 
-	Ryan Roberts <ryan.roberts@arm.com>, Dev Jain <dev.jain@arm.com>, Lance Yang <lance.yang@linux.dev>, 
-	Usama Arif <usama.arif@linux.dev>, Kiryl Shutsemau <kas@kernel.org>, 
-	Dennis Zhou <dennis@kernel.org>, Tejun Heo <tj@kernel.org>, Johannes Weiner <hannes@cmpxchg.org>, 
-	Yosry Ahmed <yosry@kernel.org>, Muchun Song <muchun.song@linux.dev>, 
-	Suren Baghdasaryan <surenb@google.com>, Pedro Falcato <pfalcato@suse.de>, Jann Horn <jannh@google.com>, 
-	Rik van Riel <riel@surriel.com>, Jason Gunthorpe <jgg@ziepe.ca>, linux-mm@kvack.org, 
-	linux-kernel@vger.kernel.org
-Subject: Re: [PATCH v2 11/13] MAINTAINERS: remove inactive THP reviewers
-Message-ID: <ayAQwiCzMafd7TLO@gremlin>
-References: <20261214-cleanup-inactive-mm-maintainers-v2-0-01225afefe67@kernel.org>
- <20261214-cleanup-inactive-mm-maintainers-v2-11-01225afefe67@kernel.org>
- <af5uyxglt6ls3fmo5avl3apnlvjujkv3bto552x774euy27bv3@sfftc7bhglsb>
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=hCU73Qnf
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
+  t=1797263854; x=1828799854;
+  h=from:to:cc:in-reply-to:references:subject:message-id:
+   date:mime-version:content-transfer-encoding;
+  bh=8pTxmoN0iUz5Lb8LZvCJhRJZ/b5QUkAu3VnOqg3KCyg=;
+  b=hCU73Qnfd+xHdsygJTafS+LJpG9j84Qa7gMItBFlTQDWY0Y8XnqkrFmP
+   fBZI3GgJvumzo8JUOKaFz19oo+Qpn0iIDrEGeSGWfKCwyTCfVJEu8EAIi
+   NePCeJNFBEDfWgo6K6pipVsCYlhXZeh6T2iY+cn1Q/GJzsl3Z8TYhc0xh
+   5DrlhWCxbAEDAb1XCwkmFMv42+c7jpFGVQ6BOXm7KtojSXXH4Xej3WMjl
+   dOOilAI0JOZeKuLGQ6pANFb5VkOwp2cnWGjBQI9lkAThZVwH8eoxvfPoq
+   IP3+RRvddjit74M0Cw8uQhJbwM0c1nCiw5X3dTUpPN9A80WLsjPhj1S9/
+   Q==;
+X-CSE-ConnectionGUID: n/rCMQ5gS32taJzgKxD+RQ==
+X-CSE-MsgGUID: jjegqflOTPyXR/xwD2G2mg==
+X-IronPort-AV: E=McAfee;i="6800,10657,11996"; a="6264664"
+X-IronPort-AV: E=Sophos;i="6.29,100,1794902400"; 
+   d="scan'208";a="6264664"
+Received: from fmviesa004.fm.intel.com ([10.60.135.144])
+  by fmvoesa108.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 14 Dec 2026 07:56:29 -0800
+X-CSE-ConnectionGUID: UU9nVH42SNOIpX2p2uaV6A==
+X-CSE-MsgGUID: /Vl8Dot+TJyt3+mahPGR1A==
+X-ExtLoop1: 1
+X-IronPort-AV: E=Sophos;i="6.29,100,1794902400"; 
+   d="scan'208";a="16589616"
+Received: from ijarvine-mobl1.ger.corp.intel.com (HELO localhost) ([10.245.245.177])
+  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 14 Dec 2026 07:56:26 -0800
+From: =?UTF-8?q?Ilpo=20J=C3=A4rvinen?= <ilpo.jarvinen@linux.intel.com>
+To: Hans de Goede <hansg@kernel.org>, Shan Rizvi <shan@rizvi.nu>
+Cc: platform-driver-x86@vger.kernel.org, linux-kernel@vger.kernel.org
+In-Reply-To: <20261129192405.1658129-1-shan@rizvi.nu>
+References: <20261129192405.1658129-1-shan@rizvi.nu>
+Subject: Re: [PATCH] platform/x86: hp-wmi: Ignore Dynamic SAR event (0x24)
+Message-Id: <179726378094.18303.13735505770671127847.b4-ty@b4>
+Date: Mon, 14 Dec 2026 17:56:20 +0200
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -80,33 +78,38 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <af5uyxglt6ls3fmo5avl3apnlvjujkv3bto552x774euy27bv3@sfftc7bhglsb>
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+X-Mailer: b4 0.15.2
 
-On Mon, Dec 14, 2026 at 10:32:18AM -0500, Liam R. Howlett wrote:
-> On 26/12/14 10:13AM, Lorenzo Stoakes (ARM) wrote:
-> > Over the past 12 months 624 series touched the THP entry, drawing 3,696
-> > replies.
-> >
-> > Ryan Roberts - 7 replies.
-> > Liam R. Howlett - 10 replies.
-> >
-> > Remove both as reviewers.
-> >
->
-> THP has a lot going on.  I'm still following along and periodically
-> attending the meetings on the (many) plans, but there are plenty of
-> reviewers listed and actively working on parts of this that can provide
-> insight.
+On Sun, 29 Nov 2026 14:24:05 -0500, Shan Rizvi wrote:
 
-Ack, absolutely. You don't have to tell me how overwhelming THP can be ;)
+> On the HP OmniBook X Flip Laptop 16-cc0xxx (board HP 8EA2, BIOS Insyde
+> F.07), hp-wmi floods the kernel log during normal operation with over a
+> thousand messages per boot such as:
+> 
+>   hp_wmi: Unknown event_id - 36 - 0x4
+>   hp_wmi: Unknown event_id - 36 - 0x3
+>   hp_wmi: Unknown event_id - 36 - 0x2
+>   hp_wmi: Unknown event_id - 36 - 0x0
+>   hp_wmi: Unknown event_id - 36 - 0x8
+> 
+> [...]
 
->
-> For my entry:
-> Acked-by: Liam R. Howlett (Google) <liam@infradead.org>
+Thank you for your contribution, it has been applied to my local
+review-ilpo-next branch. Note it will show up in the public
+platform-drivers-x86/review-ilpo-next branch only once I've pushed my
+local branch there, which might take a while.
 
-Thanks!
+FYI [if applicable to your patch], as per Linus' policy change, also
+fixes are mostly routed through for-next unless the fix is for a
+commit introduced in the most recent cycle or is clearly a regression
+fix.
+
+The list of commits applied:
+[1/1] platform/x86: hp-wmi: Ignore Dynamic SAR event (0x24)
+      commit: e3a6a03b2eae1417a60aaf995e16191c47390ac5
 
 --
-Cheers, Lorenzo
+ i.
+
