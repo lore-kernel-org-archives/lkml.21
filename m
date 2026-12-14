@@ -1,100 +1,69 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.210.171
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797276433;
-	b=OEMvJtzvRC8iZ2StqI/+H2eHne14fR9C6TJVj13O/bJzKjfk/NmJxBALLQkX/NL3b24S
-	 IkkVu0cgap314DO2BUjevbJkH8tVXTTy09oHnwoD1mw/OCmI4wriEgp6lgpzqTMkLYwd3
-	 d5Qwl8Uqi2Cg9B5pHYiIEPvLGwa/Qwjbn/McqN1NO88ik5qHSI2GVyLD1uqqieixQWOe4
-	 //LkqLHNr4tY+TEtjpaZamRaCKe9XyZaBS29029HbbvO1AR+8+t4DTcwT+nB2VuugQj/R
-	 b8ftjzVq3x3xNLnS3PIl0ZRncWEfJns07E4JfUS+3LquDmjziBLh8YqxqIxSHyJkFcQ==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797276433;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
-	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
-	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
-	bh=0HqdthiUc/cSRnawrugcBzeDZdMsMYnjEG9+wqjiwQ8=;
-	b=TToSqSYQ6n6J1VMBHA2B1Azhj/oUVFw2tCAcWKe7mjRh0ev/7SpEgEqK3s5C6fHjVTu0
-	 TUfO+TnY0Z/1k0ldV0G2KT/wZBLWm/34oaKcVeIYRjfzjmnG/PTrg3fc9i3xAFM5ceImv
-	 mbxZX9mPk86fKIz40JGHnz2NdYICqRxnx7/zGEigec1o4FA5Jr66JBHOuEJ7/Cwp3SUdo
-	 5W78FhcIJp6ROsNzWnJfVF03VEs54T0fE4/NSyBHz5ZWH15qgJvT7+7M33xHEyMonSlHv
-	 6ihB7Ilo3Irk9zjw59sH6T9wVRl+t9m/M3xdpCD4g3XMYjnVfXkMjalQ12GcSElCoeA==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Z+a98MNg;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.210.171
-Received: from mail-pf1-f171.google.com (mail-pf1-f171.google.com [209.85.210.171])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=198.175.65.10
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1797276457;
+	b=etnH434DT2Xqn9cHkbXfQeZK61I0RY99EVntDnCGb7+BNPo76D3YyMtqzoi6NNjWvOlM
+	 QbHHn4EfWoLDF8TGKD0UIYvUdlbeHqkfxuCjB039YapScLAMg9Wi0FiMrobiPY6UI2Mfv
+	 VUD2ALImW0xplBJvFhaiLzmHu5Nj7mqDHqquE2n7Wa1dccmIhREPrIpWgylJwxVu9aS+P
+	 khjI2cwtc2kxEf8zx7vIgbVfJkKPCrlq6xu5MiWxHb8IA7e9NEDk4esLPVLOJwzzqvUEO
+	 8P4nbNF/QIO4ldrs6IqUitufs/0daMZGaTTvEjYNg0CwaPNiYn31uSRRbRSRbAA+VAA==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797276457;
+	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
+	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
+	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Message-ID:Date:
+	 MIME-Version:User-Agent:Subject:To:Cc:References:From:
+	 Content-Language:Autocrypt:In-Reply-To:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=KGxeMpAkv96qyjkcXhzW4uyrMenvKlalkP5DhyF/KKs=;
+	b=JL18txv4rfVWtOjipy9hvUAaev5Jpe/s0daISKsPgped9KVi77HyQNwDvxsb/CQW2WkC
+	 02yYncrCT7hYtZB3HajXj8RbomgcMPcvhdBNWAhoxrYxr9JqXxqfaLHxWPITuh69do2qt
+	 XTh9DDq6eTqh8t6Pv6oxWAJ4g4tvkpeSQxrvzsJ+p7QQoO33TohI6GQujGBz3DAZt1OPV
+	 9FaOj+fImMB99GduziM7gk9cUCBT10aSvK2RT5LVac2t7+HMEREs3ImLF8m6nYkD13ULM
+	 Ymv01+RzJj+66JG8PDdJLbr38JuyNfYtmRhTLCSIVh3Or9XRVfM0KXIeIs8b8rV3anQ==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=intel.com;
+	spf=pass smtp.mailfrom=intel.com;
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=KlzMEtVc;
+	arc=none smtp.remote-ip=198.175.65.10
+Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.10])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8DA2D606A31D
-	for <linux-kernel@vger.kernel.org>; Mon, 14 Dec 2026 19:27:12 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8DA2D606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 606D8606A31D;
+	Mon, 14 Dec 2026 19:27:37 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 606D8606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Z+a98MNg
-Received: by mail-pf1-f171.google.com with SMTP id d2e1a72fcca58-8e0bcaeed37so2794042b3a.0
-        for <linux-kernel@vger.kernel.org>; Mon, 14 Dec 2026 11:27:12 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1797276432; cv=none;
-        d=google.com; s=arc-20260327;
-        b=FSeTxTmFgpjQT+BB5yt/PCDuNCCelFcKepiZ/AkexbioSFAYTKiOAdhVoMeftXD1Nq
-         BRY1EHFjj6Atqd8uQxe8vTfRPYhw0vcQKKcUk4ctOb80cIApe6GPHBGRKddfvybPqD/1
-         qVNJ61TWy21/Hved/zctkcE4M6AUgGRBOGGTwupX/Uz3U+gW0aibExbkngSG3FDdp4jc
-         iwHLlqiF/HXcBGTsw6GnE5CWlIvIMYCGGvSwr23oK8kncmQ8U1+1+CdWu2sO5ZW5MPLG
-         3mfSz1xHXmJpSJS+kiVDsYCI7R8Jj6AM2Gk00qQ6HBwRwHv7ALiTkL5wu+IM0qJW2UL1
-         E8oA==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=content-transfer-encoding:cc:to:subject:message-id:date:from
-         :in-reply-to:references:mime-version:dkim-signature;
-        bh=0HqdthiUc/cSRnawrugcBzeDZdMsMYnjEG9+wqjiwQ8=;
-        fh=q66qeLHRRo+rp25IdNuUjskLGfGJsl37iqdvZpo2uA4=;
-        b=XgbCbgwWiOgAgdbGQiWUpe47dOAXJ7CylGUjpNetRmYnJby+x71cB14PkKWJHYVYzV
-         IvJCqS7+5ttzKRG9FAxqKi/dr0aPwwZ+7Okd6m7WvvXz3vEs1IS+f43UeYErhZe7WEk9
-         h/WBAtqxPMHoaqpR6DXFt+Urc8W5Ye3+Vdc7JE2av5IAbxVNW+7qNcl12Uqu8Du3qRhF
-         5usib2MMtoN0hU04Tq3m1kx6oCE0I5yCbNQWWnYAm01QvWbBTSQLucNzVXLeREiGkycP
-         /1xUqjixhSIwsrt/w7ZEvylSID1xRN4U4QRCV6Avio5+OLNAJ3pGjwM/7CObNwq4Lm5v
-         1ZqQ==;
-        darn=vger.kernel.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=KlzMEtVc
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797276432; x=1797881232; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=0HqdthiUc/cSRnawrugcBzeDZdMsMYnjEG9+wqjiwQ8=;
-        b=Z+a98MNgkveiQI0Qvc1o0DxmguB54GeOxSkHyuCBYpoSwzuzvwFmW6U0zjyk69Csbk
-         o2FiKTYSIV0EztXdeTGwh/Hr7FBHgDXKdwHZ8irIHNaeEV2g84qsfY0Yp3RPgD62WEgu
-         0MMrlafoOHzm9CALVDra5YHeFgZ/KTr1/OrqA0HbC146ImimHa6LYkD9XQtA/zd7ZA+Q
-         P8gChxX6aUoHXyIyE/YwbbKCCspBDYoy6W9dceMFiYGzWQ3/zSw+CuWpqYuuVNFXrAxI
-         PFSjvLw70p+X3KrwnPLeVsFLdBZ2PQu2kiyXvRRz+xsYKNH7BqNJggXV84mdBHueW9jS
-         7IwA==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797276432; x=1797881232;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=0HqdthiUc/cSRnawrugcBzeDZdMsMYnjEG9+wqjiwQ8=;
-        b=EzbM60yrCaGb9vChAv5j6j8TCV81rnULUGNwp8bPiD/t4WEtM5y+P7tVjrEAj16vQX
-         v5WhUq9zYhLVCz3yuGDvJ3TDs1NIXSy91Zgaak3v3vm/0ZXCE2avhVV01Yd0FZjnl1pD
-         uvxvCkGyTiK13MbULn5TauJ+hoVMfOKHLO8e8uL5xiyKBiLp/Gg9wP+6WZ9X0S63wXy2
-         A5uHVN1wBhCZVbDfTQScEWWs921MrgCOAzpgcBGrXTGK3clU/0GMjKSLjwfzGHL3Mwz3
-         htv1iO+UTf6QIAg9eRlooHOxszry/bjNJEo9XnK1jOVvoyMvcWp6gQehWPhb9PBEEnpn
-         Ov4Q==
-X-Forwarded-Encrypted: i=1; AL+hErGyuOy7OnXMHRldntA5RRoEJkiQVcI2OmtLhom1J0NEu7DqxRTqaLQxAf65rR8IKCgRY/gogkgXb7ijCGg=@vger.kernel.org
-X-Gm-Message-State: AB4q+uHb4o1fiYMvK2JjhppCelsJ1PVdxcnt6P9e6yd29lnSlyC9bGdt
-	0HGY7ksv8soooL7td2cj2vTalJIhCYnR5MgcKOtE4+2AE9SL23r9KVTzOd3gEPjmobQJXsJq+pO
-	R0MeUJ/ZxMTfQHk9WLolG0pPwrVM2mKM=
-X-Gm-Gg: AZFdTZfZ78e+NmLP/ZhBtPUGSCf2CFhg5I3A4lK0SZ1GEYFleyTNqndnqbmiriCEDAl
-	r2Rz//vcdu9oObi5/yno+JzoFmI25af1xw5qS22+uYQjSMDGaDkXX3warpVsKUpiii/tbMWMkJx
-	gCYidUXF6T3UqpXj225PsZ+pg7PSQLy0sDOsRKbd7LI1/MWSWB2I+XtAHs6ulpThpWiSXefAMby
-	aHBzh9Jz250ipa7GcpSo0upAC4O3lNsYar1hqsRvJGyhTc6xSjGPgmYlXgeEReU5Uu2W3004B2d
-	qzS6iZTfZmsxFBhe8HWhTwt3HNLJGDqwP/xn301pkYOYH/8YuqVl33DT/lvYOBJsTLNk/9iPIwq
-	PSkEqePAH5iCAOwrXpuIUdUwRnRbt0/lgQFvVKRdnmK0LCAq4FS0vaU/Eqk3nq9xjnse6/g==
-X-Received: by 2002:a05:6a00:b43:b0:8e2:9858:6e88 with SMTP id
- d2e1a72fcca58-8e9ea9bb277mr5334440b3a.43.1797276431720; Mon, 14 Dec 2026
- 11:27:11 -0800 (PST)
+  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
+  t=1797276457; x=1828812457;
+  h=message-id:date:mime-version:subject:to:cc:references:
+   from:in-reply-to:content-transfer-encoding;
+  bh=KGxeMpAkv96qyjkcXhzW4uyrMenvKlalkP5DhyF/KKs=;
+  b=KlzMEtVcKkTw12wndZfJ/yTWZjb6WoOV38xZB4frULX5OApcnzjj2r/v
+   2ZuNMzEW/Tttkf18P57kbRMM0d5X9htXIhPKQP4PJqoakWCNEfbusG9GW
+   mueJTfsCNns33tc/y6/+JpVwy6YYLY6LhUJJ34ScJaBff1N784jvT244y
+   KtDsTZWLGsCE5CRffkxN+cDug549xL0vLrtKGRPMmH/H9NZKTFdDNpTLa
+   MnpS361T+r+CnlI0KclzPhiMU14FH1uPXSmTZu+h00ebszCrnqbYwAVKd
+   6v8E3cDhg98F5bLS8srosqkZoIvo5eadBbPC0h8F3vbE65s11PMUGzNfK
+   g==;
+X-CSE-ConnectionGUID: SxFDPmLNSAiXvHkSnuH93g==
+X-CSE-MsgGUID: 0zgx0ejpQWe4apCOdI7Niw==
+X-IronPort-AV: E=McAfee;i="6800,10657,11996"; a="6263802"
+X-IronPort-AV: E=Sophos;i="6.29,101,1794902400"; 
+   d="scan'208";a="6263802"
+Received: from orviesa003.jf.intel.com ([10.64.159.143])
+  by orvoesa102.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 14 Dec 2026 11:27:37 -0800
+X-CSE-ConnectionGUID: T4RUhVt8QQWuP9FiB6/M4w==
+X-CSE-MsgGUID: B+UULDFbRBybsD/M+syd5w==
+X-ExtLoop1: 1
+X-IronPort-AV: E=Sophos;i="6.29,101,1794902400"; 
+   d="scan'208";a="16654642"
+Received: from sghuge-mobl2.amr.corp.intel.com (HELO [10.125.109.235]) ([10.125.109.235])
+  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 14 Dec 2026 11:27:36 -0800
+Message-ID: <c9a49398-d00e-4dd9-8b55-03eb6610d65b@intel.com>
+Date: Mon, 14 Dec 2026 11:27:34 -0800
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -104,151 +73,87 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <CAMgjq7DztGp0Byvm_Ri8U5OkE6VaRxyx_V3A1agjQt30NzBj-A@mail.gmail.com>
- <20261214095956.75498-1-baohua@kernel.org>
-In-Reply-To: <20261214095956.75498-1-baohua@kernel.org>
-From: Kairui Song <ryncsn@gmail.com>
-Date: Tue, 15 Dec 2026 03:26:33 +0800
-X-Gm-Features: Aa3M54pAIdGUFgOKPLXHKUvj_sIqlb32x1H9P5YpyV4YznXRgRbwg3OB79gZzao
-Message-ID: <CAMgjq7AyLEiq6AZZzA0WUG6ypEupBcgVjnrrSAQNQ3FFK0OafA@mail.gmail.com>
-Subject: Re: [PATCH] mm/mglru: reset the Bloom filter under mm_list->lock to
- avoid a memory leak
-To: "Barry Song (Xiaomi)" <baohua@kernel.org>
-Cc: akpm@linux-foundation.org, axelrasmussen@google.com, 
-	baolin.wang@linux.alibaba.com, baoquan.he@linux.dev, david@kernel.org, 
-	hannes@cmpxchg.org, kaleshsingh@google.com, linux-kernel@vger.kernel.org, 
-	linux-mm@kvack.org, mason@kernel.org, mhocko@kernel.org, qi.zheng@linux.dev, 
-	shakeel.butt@linux.dev, stable@vger.kernel.org, weixugc@google.com, 
-	yuanchu@google.com, yuzhao@google.com
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH v2] x86/tracing: Flush persistent ring buffer cache on
+ panic
+To: "Masami Hiramatsu (Google)" <mhiramat@kernel.org>,
+ Steven Rostedt <rostedt@goodmis.org>, Thomas Gleixner <tglx@kernel.org>,
+ Ingo Molnar <mingo@redhat.com>, Borislav Petkov <bp@alien8.de>,
+ Dave Hansen <dave.hansen@linux.intel.com>, x86@kernel.org
+Cc: "H. Peter Anvin" <hpa@zytor.com>,
+ Vincent Donnefort <vdonnefort@google.com>,
+ Mathieu Desnoyers <mathieu.desnoyers@efficios.com>,
+ Catalin Marinas <catalin.marinas@arm.com>,
+ Geert Uytterhoeven <geert@linux-m68k.org>,
+ David Laight <david.laight.linux@gmail.com>,
+ linux-trace-kernel@vger.kernel.org, linux-kernel@vger.kernel.org
+References: <20261211085052.19721-1-mhiramat@kernel.org>
+From: Dave Hansen <dave.hansen@intel.com>
+Content-Language: en-US
+Autocrypt: addr=dave.hansen@intel.com; keydata=
+ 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
+In-Reply-To: <20261211085052.19721-1-mhiramat@kernel.org>
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 7bit
 
-On Mon, Dec 14, 2026 at 6:00=E2=80=AFPM Barry Song (Xiaomi) <baohua@kernel.=
-org> wrote:
->
-> On Mon, Dec 14, 2026 at 4:34=E2=80=AFPM Kairui Song <ryncsn@gmail.com> wr=
-ote:
-> >
-> [...]
-> > Hmm, the problem is, we will be allocating under mm_list->lock.
-> >
-> > We will have:
-> > mm_list->lock -> bitmap_zalloc() -> kmalloc_array() ->
-> > __alloc_pages_slowpath() -> read_mems_allowed_begin() ->
-> > __read_seqcount_begin() -> seqprop_sequence()
-> >
-> > Here mems_allowed_seq is inited as:
-> > seqcount_spinlock_init(&p->mems_allowed_seq, &p->alloc_lock)
-> >
-> > And we have: SEQCOUNT_LOCKNAME(spinlock,     spinlock_t,      __SEQ_RT,=
- spin).
-> >
-> > So it may grab alloc_lock, on RT I think.
-> >
-> > However, we have alloc_lock -> mm_list->lock in:
-> > mem_cgroup_lru_gen_attach() -> task_lock(task) -> lru_gen_migrate_mm()
-> > -> lru_gen_del_mm() -> spin_lock(&mm_list->lock)
-> >
-> > Or in kernel_clone().
-> >
-> > So, a deadlock. Maybe keep reset_bloom_filter() outside the lock and
-> > use cmpxchg() + bitmap_free() for the race instead?
->
-> I actually went back and forth for a while before sending the patch,
-> wondering whether to stick with the original code (allocation under
-> the lock) or use cmpxchg(). I eventually concluded that `mm && first`
-> is rarely true, so the additional spinlock contention should be
-> negligible in practice.
->
-> However, the PREEMPT_RT case does seem to be a valid concern.
->
-> So this?
->
-> From 8a03c2d733abc95a8e9dec2f89506c31b9c260af Mon Sep 17 00:00:00 2001
-> From: Chris Mason <mason@kernel.org>
-> Date: Wed, 9 Dec 2026 12:35:13 +0100
-> Subject: [PATCH v2] mm/mglru: Fix a potential memory leak in
->  reset_bloom_filter()
->
-> reset_bloom_filter() leaks a Bloom filter if two page table walkers race
-> to allocate it for the same lruvec.
->
-> iterate_mm_list() picks the first walker of an iteration under
-> mm_list->lock, but that walker calls reset_bloom_filter() after dropping
-> the lock. lru_gen_del_mm() can move mm_state->head back to &mm_list->fifo
-> in between, which makes the next walker the first one too:
->
->     walker 1                          walker 2
->     =3D=3D=3D=3D=3D=3D=3D=3D                          =3D=3D=3D=3D=3D=3D=
-=3D=3D
->     iterate_mm_list()
->       spin_lock(&mm_list->lock)
->       first =3D true
->       spin_unlock(&mm_list->lock)
->       reset_bloom_filter()
->         filters[gen] =3D=3D NULL
->                                       iterate_mm_list()
->                                         first =3D true
->                                         reset_bloom_filter()
->                                           filters[gen] =3D=3D NULL
->                                           filters[gen] =3D bitmap_zalloc(=
-)
->         filters[gen] =3D bitmap_zalloc()
->
-> Nothing points to walker 2's filter after that, so it is never freed.
->
-> Fix the race by using cmpxchg() to install the newly allocated Bloom
-> filter and bitmap_free() to free it if another walker has already
-> installed one.
->
-> Fixes: 7f63cf2d9b9b ("mm: Multi-gen LRU: remove wait_event_killable()")
-> Cc: stable@vger.kernel.org
-> Signed-off-by: Chris Mason <mason@kernel.org>
-> Signed-off-by: David Hildenbrand (Arm) <david@kernel.org>
-> Suggested-by: Kairui Song <ryncsn@gmail.com>
-> [baohua@kernel.org: Changed the title and implemented Kairui's suggested
->  fix using cmpxchg() and bitmap_free()]
-> Signed-off-by: Barry Song (Xiaomi) <baohua@kernel.org>
-> ---
->  The patch was originally proposed by Chris and passed on to
->  Kairui and Barry by David.
->
->  v1 -> v2:
->  - Use cmpxchg() and bitmap_free() instead of moving
->    reset_bloom_filter() under mm_list->lock, as suggested by Kairui.
->    This avoids a potential lock ordering inversion on PREEMPT_RT.
->
->  mm/vmscan.c | 5 +++--
->  1 file changed, 3 insertions(+), 2 deletions(-)
->
-> diff --git a/mm/vmscan.c b/mm/vmscan.c
-> index 5f95176f7969..e4847142b566 100644
-> --- a/mm/vmscan.c
-> +++ b/mm/vmscan.c
-> @@ -3180,7 +3180,7 @@ static void reset_bloom_filter(struct lru_gen_mm_st=
-ate *mm_state, unsigned long
->         unsigned long *filter;
->         int gen =3D filter_gen_from_seq(seq);
->
-> -       filter =3D mm_state->filters[gen];
-> +       filter =3D READ_ONCE(mm_state->filters[gen]);
->         if (filter) {
->                 bitmap_clear(filter, 0, BIT(BLOOM_FILTER_SHIFT));
->                 return;
-> @@ -3188,7 +3188,8 @@ static void reset_bloom_filter(struct lru_gen_mm_st=
-ate *mm_state, unsigned long
->
->         filter =3D bitmap_zalloc(BIT(BLOOM_FILTER_SHIFT),
->                                __GFP_HIGH | __GFP_NOMEMALLOC | __GFP_NOWA=
-RN);
-> -       WRITE_ONCE(mm_state->filters[gen], filter);
-> +       if (filter && cmpxchg(&mm_state->filters[gen], NULL, filter))
-> +               bitmap_free(filter);
->  }
->
->  /***********************************************************************=
-*******
-> --
-> 2.39.3 (Apple Git-146)
+On 12/11/26 00:53, Masami Hiramatsu (Google) wrote:
+> Implement arch_ring_buffer_flush_range() for x86 using
+> clflush_cache_range() (chunked by SZ_2G to accommodate unsigned long
+> ranges against clflush_cache_range()'s unsigned int size parameter),
+> falling back to wbinvd() if X86_FEATURE_CLFLUSH is not available.
+> Because CLFLUSH/CLFLUSHOPT broadcast across the cache coherence domain
+> and require no IPIs, locks, or sleeping, the panicking CPU can safely
+> write back dirty lines from all halted CPUs in panic/NMI context.
 
-THnaks, this seems good.
+First, please work on that changelog. Your LLM was too verbose.
+
+This is missing something. Do you _need_ to flush all the CPUs caches,
+or just the one this handler runs on? Your LLM waxes on about how
+CLFLUSH broadcasts, but then you also do WBINVD which does not broadcast.
+
+Also, if you *really* end up needing a >2GB clflush, fix the helper.
+Don't hack around its type.
+
+Convince me that a >2GB flush is sane and we'll consider change the helper.
+
