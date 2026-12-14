@@ -1,54 +1,81 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=193.142.43.55
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797280947;
-	b=tXcCwr35u6LUa3FGXMFDO9LhflBgWPOsSOmnIiNPNDnmeL1WtBALD7uPhC7iwc0h1OmZ
-	 76SL1SMlK0Jl7B3Fj0ScUfBhltAeh98UFWcE+/13Fo+edvf5Pn7kQJAosAzhxze2MbVE9
-	 DTzMCyWgh016mUydyoHvtttZfddDoA9JhCerNDGTMciC7i+P/Bl0oAusG228zMSk3q6j2
-	 JNbScIupczFNCCYtA1omLIo1PtSQciuslSixAzHgw38+kQwMmEcNvj0qf0PLm8/bP/Zey
-	 mSuwTHHdPX/iFMgXhGiS79+lMvdhJair7ON5gEdCVm98Si5pw8s1nXg+A7J+LqAg53A==
+	t=1797280950;
+	b=iusqlRNKxNdVb1K9W9lejLUkZRpeOixwuNK2vuCTbpqEb74ll1PF3468S/kwrDInvEhM
+	 h/WM1iru4joGaNdr9VSTndwg7J70ga+M/2mMALSqqg3NI6Av2blqUNJSZHVI1I9nxmkIO
+	 7we6XPWyJoXzM/C6z2C0MZyDYRn/2ytp0HwTE4BexOMCqHhkWz2NsDMOY0FFznAAyZNSC
+	 dimUYHIY1JUztp6/1CUXNWyUQn3GoPjWgtIjcXkerhtQfZPjmifv7/dFgNHVvcf3O74Ha
+	 lnNSXXnYyRxqBQrodzbVx41Hadatrf75iaNL0OLCPDZMeF/7ZqvACxtIZVTPynfUS7Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797280947;
-	h=Received:DKIM-Signature:Date:From:To:cc:Subject:In-Reply-To:
-	 Message-ID:References:MIME-Version:Content-Type;
-	bh=WtDU9yPAz1nvPynlFtCjUk7+ZSXJDi86CHI/pBPKj9g=;
-	b=yuRmhU19umuo7eUnYIHqmD8+GnDEEPW0g4Fjq04pyu8jealxG+MieOUWb5diFgt1Dfmi
-	 4Y+ZjiZgfocPrCY+zaaLOftYzm6FFNjtIH/16EQYztojlvCr26a6VCma7jSUCpdGCRfyl
-	 L0b+XP252bux3FNcZITqd/7gvApNEK24nwwr5/8KcwAj5+MCDXZlKT27Y/nThz7/rZ82o
-	 KlDhccj4q2vscWj2Ka1sOtcLuUSiT9guzoa20rF/sJ5jHeWz7vJT3HX4x9g/K7moYZbhm
-	 hNn4/eq3/KEDT4cGmmWPskxlLUki19XdaiqvE17AbWpe/gf+de0p6IWSbqTlFnCr9zA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797280950;
+	h=DMARC-Filter:Date:DKIM-Signature:DKIM-Signature:From:To:Cc:Subject:
+	 Message-ID:References:MIME-Version:Content-Type:Content-Disposition:
+	 In-Reply-To;
+	bh=Yyd7EZUHmH6cHhOG/cnir0kmNHBnxYBUQkR9GmxzGOA=;
+	b=oIIw/5LbLbM9HnlG4hHvpMGcV/DF8nEH7fYD1yM417q/9hx3N1+1D3TP43P5aMqK9tGp
+	 KR85fPtYIQy819MmnrzbsvT+FfsEHEa6fvhvMDuEuW/L7UJIq6PZCe3C9juQ65d0pmrAY
+	 4GwuDzLSF7jAjVOtBIZuePPpjSsYWQbriTNy47BtzW4sKf5m5oUOIpi4HbmrxIfOKCz/+
+	 fxN3QGt7E+Blb+naitTsTCzZWCU+INyb6pYSLIGtp8CGna+dj33zQmBuNrHoiVzTPIVg2
+	 z5qyaMW7Ijh06UHcDYjhniHQptdoyioqUBU0tlOGMtJG+6IN6ckixiomdIO+s1FudOA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=MGsO4N2b;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=linutronix.de;
+	spf=pass smtp.mailfrom=linutronix.de;
+	dkim=pass header.d=linutronix.de header.i=@linutronix.de header.a=rsa-sha256 header.s=2020 header.b=pLFNmnte;
+	dkim=pass header.d=linutronix.de header.i=@linutronix.de header.a=ed25519-sha256 header.s=2020e header.b=sXef1Lug;
+	arc=none smtp.remote-ip=193.142.43.55
+Received: from galois.linutronix.de (Galois.linutronix.de [193.142.43.55])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0C21F606A31D;
-	Mon, 14 Dec 2026 20:42:26 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 800F0606A327;
+	Mon, 14 Dec 2026 20:42:29 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 800F0606A327
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linutronix.de
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linutronix.de
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=MGsO4N2b
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 19A2B1F00936;
-	Mon, 14 Dec 2026 20:42:25 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797280946;
-	bh=WtDU9yPAz1nvPynlFtCjUk7+ZSXJDi86CHI/pBPKj9g=;
-	h=Date:From:To:cc:Subject:In-Reply-To:References;
-	b=MGsO4N2bUr6gdq6P727GKTw05nOQjEyXzHsCDpXtxoiDQEvMKIbvnTaE5cvw0x7ST
-	 /CxS8UMlUmmbSntwWfNLr6wKPk6IMcVRkNwU5z1qk0GwKxf/psUVuBkx+rkhgLGN6w
-	 eQEWxNhSJ6OiFWAm6IqoOR6yCDafTSMLLRcfx/wIoA5LeemW8hY17SzPC5mocj1x9m
-	 RE+XwpbR/67ccDyfShRfKQs+w5pIdmM7i2IIzX/tL9PSV0Hq5W9b8hE0B+966s68W9
-	 7Vnf1r9zRbHCsEK3I5YPGsd8TWLBQkVfs878JPaxOgeGcTtJXnry+WxbFrWlgwjsMs
-	 dJBKPXIny3Ffg==
-Date: Mon, 14 Dec 2026 21:42:24 +0100 (CET)
-From: Jiri Kosina <jikos@kernel.org>
-To: Lin Tzu Yang <rongh7426@gmail.com>
-cc: Benjamin Tissoires <bentiss@kernel.org>, linux-input@vger.kernel.org, 
-    linux-kernel@vger.kernel.org
-Subject: Re: [PATCH v2] HID: multitouch: Add report ID mismatch quirk for
- Hotlotus touchscreen
-In-Reply-To: <20261130062240.830426-1-rongh7426@gmail.com>
-Message-ID: <085428or-o157-r106-1747-o34s4r36n2s3@xreary.bet>
-References: <20261130062240.830426-1-rongh7426@gmail.com>
+	dkim=pass (2048-bit key) header.d=linutronix.de header.i=@linutronix.de header.a=rsa-sha256 header.s=2020 header.b=pLFNmnte;
+	dkim=pass header.d=linutronix.de header.i=@linutronix.de header.a=ed25519-sha256 header.s=2020e header.b=sXef1Lug
+Date: Mon, 14 Dec 2026 21:42:25 +0100
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linutronix.de;
+	s=2020; t=1797280947;
+	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
+	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
+	 in-reply-to:in-reply-to:references:references;
+	bh=Yyd7EZUHmH6cHhOG/cnir0kmNHBnxYBUQkR9GmxzGOA=;
+	b=pLFNmnteCW/DQpv9vvD/R7gM5U+ugxcVcs7vSax8LLLy9nONa7NeORnA7hquUEkxhxZDF7
+	nd2kdXKP3a/ajwgoGvfUSh9irTUehv297734mwRfXfa8E6pnhDLkN+5MDrjcuIZfBrGXC+
+	3A3N/u7xuM2LdxxTAedCUsY1m2QYhU53m3YxDgEtkQsQurUpXZNCIHlGBSo1w6w5APkDis
+	mlbq34TSVw9HE4xnHxczk3Qd8hpLqk6tNosjCx0cqjkdcz228QptBcNbANNKqy6RK+hgCG
+	RqQlGSYhrcyReCn3QJVtU6abwqE5sMstfjaO/hIcq7wuiGNf3VB4sg4UjrA/Mg==
+DKIM-Signature: v=1; a=ed25519-sha256; c=relaxed/relaxed; d=linutronix.de;
+	s=2020e; t=1797280947;
+	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
+	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
+	 in-reply-to:in-reply-to:references:references;
+	bh=Yyd7EZUHmH6cHhOG/cnir0kmNHBnxYBUQkR9GmxzGOA=;
+	b=sXef1Lugm5xX1UPbOx9t6c6VdhkXfIjE+FX7UJUl1S7x4qylC4b0DyASLxhuA7obOm7FhR
+	q4pFiWgM9tEX01Ag==
+From: "Ahmed S. Darwish" <darwi@linutronix.de>
+To: Nathan Chancellor <nathan@kernel.org>
+Cc: Julian Braha <julianbraha@gmail.com>, Emanuele Rocca <ema@debian.org>,
+	Clark Williams <clrkwllms@kernel.org>,
+	Steven Rostedt <rostedt@goodmis.org>,
+	Ingo Molnar <mingo@redhat.com>,
+	Sebastian Andrzej Siewior <bigeasy@linutronix.de>,
+	Frederic Weisbecker <frederic@kernel.org>,
+	John Ogness <john.ogness@linutronix.de>,
+	Derek Barbosa <debarbos@redhat.com>,
+	Zbigniew =?utf-8?Q?J=C4=99drzejewski-Szmek?= <zbyszek@amutable.com>,
+	Daan De Meyer <daan.j.demeyer@gmail.com>,
+	Luca Boccassi <luca.boccassi@gmail.com>,
+	linux-rt-devel@lists.linux.dev, debian-kernel@lists.debian.org,
+	linux-kbuild@vger.kernel.org, linux-doc@vger.kernel.org,
+	linux-kernel@vger.kernel.org
+Subject: Re: [PATCH v2 10/11] kconfig: Introduce auditconfig target
+Message-ID: <ayBUsSVrw2_sr34f@lx-t490>
+References: <20261203224916.118064-1-darwi@linutronix.de>
+ <20261203224916.118064-11-darwi@linutronix.de>
+ <20261207-glaring-apricot-spider-d2bbc5@l-nschier-aarch64>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -58,34 +85,36 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=US-ASCII
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261207-glaring-apricot-spider-d2bbc5@l-nschier-aarch64>
 
-On Mon, 30 Nov 2026, Lin Tzu Yang wrote:
+On Mon, 07 Dec 2026, Nicolas Schier wrote:
+>
+> Personally, I still don't like turning kconfig-audit into a make target.
+>
 
-> The Hotlotus touchscreen (0712:0010, sold with some small HDMI displays)
-> answers a GET_REPORT for its Win8 certification blob, feature report 3,
-> with report ID 5 as the first byte. The rest of the buffer is the usual
-> blob. The driver then logs on every probe:
-> 
->   hid-multitouch 0003:0712:0010.0001: Returned feature report did not match the request
-> 
-> The device works otherwise. Use the quirk added for the ASUS ROG Z13
-> Folio, in a Win8 class that keeps the quirks this device gets today.
-> Add the class to the MT_CLS_WIN_8 checks for Confidence and haptic
-> touchpads too, so it behaves like MT_CLS_WIN_8 apart from the quirk.
-> 
-> Tested on a Raspberry Pi 5 by rebinding the device: the message is gone,
-> the quirks only gain MT_QUIRK_IGNORE_FEATURE_ID_MISMATCH and the input
-> device has the same capabilities.
-> 
-> This patch was written with the help of an AI coding assistant (Claude).
-> I tested it on hardware and reviewed the change.
-> 
-> Signed-off-by: Lin Tzu Yang <rongh7426@gmail.com>
+Yeah, that's why I moved the build target patches to the very end ;)
 
-Applied, thanks.
+> But if it shall come: Wouldn't it be possible to have a seperate
+> make-entry into kconfig-audit, that handles these cases from the python
+> code itself?
 
--- 
-Jiri Kosina
-SUSE Labs
+The Python tool already handles all errors through Python's argparse.
 
+The extra Makefile error handling was there to make build target errors
+more oriented to the make invocation, instead of to the Python tool itself.
+
+Nonetheless, in v3, I'll just let the Makefile code be:
+
+  auditconfig := $(PYTHON3) -B $(srctree)/tools/kconfig-audit/audit.py
+  auditconfig_overlay = $(addprefix -o ,$(OVERLAY))
+
+  PHONY += auditconfig
+  auditconfig:
+   	$(Q)$(auditconfig) check -c $(KCONFIG_CONFIG) -p $(POLICY) $(auditconfig_overlay)
+
+This will hopefully make this patch much more pallatable.
+
+Thanks!
+Ahmed
