@@ -1,56 +1,53 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797260669;
-	b=wMw8qhT1byScgEiN+KGkuURVWyzm3i4jjBnGKEgcsczSCkYK0kVn40i7Lfu9QQM3+Cbt
-	 KIn7Rv9tknuGNT+Avdzc5eE44kyk7w/3NWDsOvsFvddWsVks4X2kKc+IiIB0aJGCctFoA
-	 2RugFgIjvDYDaZTxFPi4xLYsxvIWmoTvalQl+AiFNkkqrtuUdbI4OEhT5joel/vnNu8kJ
-	 BlzKG3nPSz673zuOrkwF2E4/hxaQTuZ7iUwDt81ElVSKwmw3TYEmfr/REgZpoKVeYugu4
-	 9M6OgjJjmFK/JA9GfpPsn2i3zL6lY/lRaqBNEVtoPcbCIwMBjqGYS0c57aL5uoYju/A==
+	t=1797260682;
+	b=bwQqEp1lo3w51w60eI3Ues8sGXRp0vg9yjU9RK4sCURY8iGnkQyjYhGemcBBRw8UroXb
+	 QWDJpCuHDy8s32uHnpWugARgp/Upg3p6tw5x+gsDpvTpPzuBHFqWFXylSOCxenzwtDabg
+	 Lu1guki5LjfBmjZpjl1eJOsZ1Vv2tvWOOTxlyBGpXpfmDMAZLb2vxqyc907GTadadqHVZ
+	 Gh1XjTY2IlvsQspwPnYXFDyT0xw0tX8SYahD8IRV8b5XP2UOBHoWBh+XE9niVaPb7LQMn
+	 SXHRRSSUNLNB2SyZllfLY6cqheconaXJtRlL/Y/bPKdWkQ1KWxGgBHOrrTCdejyVkNQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797260669;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797260682;
 	h=Received:DKIM-Signature:Date:From:Cc:Subject:Message-ID:MIME-Version:
 	 Content-Type:Content-Disposition;
-	bh=qfjqDnautD7d9wF0DiTe0ByaBe+B333l4mxASUsdCls=;
-	b=jJbR+0o0s2pkvjpk6p8bwOGWImBvrzAAqMNgBVQfKIEuMGk0r9DRWEe61iBZZOeOeXiY
-	 ARI2Eh05LGvUq4v+GXra6+JhB3hcW1DrdJfA24J4UJqaVyV6KwSCFDu0hc3oLxQXLcpj/
-	 ynrMWnDMNpUnXn1KvWI1VeglvoTY8i8tFCr72I6cnDSLJUMaAAPgy0N90ymXuSDcLgm1S
-	 GyFvFiHl0mZ4SjBibdmDAGfQPS0DsoPnNIHqhmi9Z5rhYU4EOR9YJAAG++GIIRsE48nHR
-	 wLxGj2z7TsSPH1ieJhH/Fx1pUW9niqZ6AWJ1KlHdl0Oa//Owv2BxZKeZOz4U03P4j3A==
+	bh=ClwHPoc9eoAHnDLJrXUBdT9LdHBxzoL0ubmEQByR14I=;
+	b=JyGb3tDDO/8AUFe2nVckyvOWsHAgyIoOm4cR2w2TSa9MQSthr6uAOi+geZn103WxJkhO
+	 XiD86U5vmi52Q/uCgPSYOj7jleIX6LY17yoHlKBElg7cAz8S2L1k/4rUZUm0Nnuqiw9H9
+	 sZssh/6Evpc9pb15ibotYiaVOC2NL4UAJ7Ooq9irwRIXmSV2gs59ji5OF2Jttc2jck/dP
+	 yOmsOeUCn7knPs4kOXo8QalTXwJ6okEtaHQn6G6lufa3pDI9oten9gjeFaPONRUgTNRPI
+	 qYf5ZxHVkpBwASPR68RLoTgBZjEC766odZlmNmtvz6d4K26SEY6UvM9Fx9EVs3DjERA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=HK1d5miq;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=hor6IvQw;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8A2FE606A334;
-	Mon, 14 Dec 2026 15:04:29 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6237C606A329;
+	Mon, 14 Dec 2026 15:04:42 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=HK1d5miq
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 8150D1F01563;
-	Mon, 14 Dec 2026 15:04:27 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=hor6IvQw
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 409281F00936;
+	Mon, 14 Dec 2026 15:04:41 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797260669;
-	bh=qfjqDnautD7d9wF0DiTe0ByaBe+B333l4mxASUsdCls=;
+	s=k20260515; t=1797260682;
+	bh=ClwHPoc9eoAHnDLJrXUBdT9LdHBxzoL0ubmEQByR14I=;
 	h=Date:From:Cc:Subject;
-	b=HK1d5miq97lDPQfUUPZ5jV0LVpMcFUuyAZEyScB2nVYHwulAAiqFP3h9NY6KtTPfP
-	 Otf+uMIp8NcEr/KrJ0zhotUw0JZJvTNcwloCbsvynA9J8kE8C2UeBef7hUccRuOR0m
-	 6IzFO3jaI7VBwDAO0JodIalBm0GPLz2rdrtY4mV+d52JndXIxxbZD45clhhErJEO8F
-	 0ZUbwV/uJDC1maI9g+84Bx5JYDs4J2TCYpRb5O9LybptPP/+kTBGGJvIeba/6AANX0
-	 afIWspPanCnXQWEQRMqWqx7Q6B4RNlHwkCYSTeTURZq4ESfNZ4bO2O9sHdVVJ8sB6i
-	 ztu950yHXEdwg==
-Date: Mon, 14 Dec 2026 15:04:25 +0000
+	b=hor6IvQwmDiE6Xxjz90iESDKdpOzsHD+fE8QNW/ZcfVTtab+dRAT73tacahExfhsb
+	 ym8if36JAeygciRhACyJtf75V39I35z9XrYScp7AXZfKLKgSfUvkmeQP94wHO6CeZL
+	 GAzQp051kpNHF9T6XkrVrKutDtA76W4F9ffiVW0iKRYQYvGbBBl7Oc6ZAV5qKQ+Ajf
+	 UoitiUnA/l//Yj2Rm3f5Dph7OoARNbhkf8crzlfuXbiDu6XTZa76kbaM6gJpZKX2w0
+	 iXv/p++RlxvwdslkzfvPoq9Hbt+HwXrE029dXH9oYywydCF5u6ZCsiJ8Gs/H2nssMb
+	 q3lLiQocrWDwg==
+Date: Mon, 14 Dec 2026 15:04:38 +0000
 From: Mark Brown <broonie@kernel.org>
 Cc: Andrew Morton <akpm@linux-foundation.org>,
-	Chris Mason <mason@kernel.org>,
 	Christian Brauner <brauner@kernel.org>,
-	David Hildenbrand <david@kernel.org>,
 	Linux Kernel Mailing List <linux-kernel@vger.kernel.org>,
-	Linux Next Mailing List <linux-next@vger.kernel.org>,
-	Mike Rapoport <rppt@kernel.org>,
-	Vlastimil Babka <vbabka@kernel.org>
-Subject: linux-next: manual merge of the fs-next tree with the mm tree
-Message-ID: <ayAFeRxgM0RAyQjm@sirena.org.uk>
+	Linux Next Mailing List <linux-next@vger.kernel.org>
+Subject: linux-next: manual merge of the fs-next tree with the
+ mm-nonmm-unstable tree
+Message-ID: <ayAFhjev2ZqDYNZa@sirena.org.uk>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -61,11 +58,11 @@ List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Type: multipart/signed; micalg=pgp-sha512;
-	protocol="application/pgp-signature"; boundary="tRErvm24DJ6Z4m+j"
+	protocol="application/pgp-signature"; boundary="enMzRBst5aatv8z6"
 Content-Disposition: inline
 
 
---tRErvm24DJ6Z4m+j
+--enMzRBst5aatv8z6
 Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
 Content-Transfer-Encoding: quoted-printable
@@ -74,16 +71,15 @@ Hi all,
 
 Today's linux-next merge of the fs-next tree got a conflict in:
 
-  kernel/fork.c
+  fs/kernfs/mount.c
 
 between commit:
 
-  aadc316e4d940 ("mm: make mm_count an atomic_long_t")
+  4ccef3e3af72c ("kernfs: clear SB_POSIXACL on new superblocks")
 
-=66rom the mm tree and commit:
+=66rom the mm-nonmm-unstable tree and commit:
 
-  69c0f273a7a5f ("mm/oom_kill: skip a vfork() child until it has left the m=
-m it borrowed")
+  903f8e2b98020 ("kernfs: use fc_init_pseudo()")
 
 =66rom the fs-next tree.
 
@@ -94,34 +90,35 @@ is submitted for merging.  You may also want to consider cooperating
 with the maintainer of the conflicting tree to minimise any particularly
 complex conflicts.
 
-diff --cc kernel/fork.c
-index bf6ec75fa8255,bff74c011b1de..0000000000000
---- a/kernel/fork.c
-+++ b/kernel/fork.c
-@@@ -1076,7 -1076,8 +1076,8 @@@ static struct mm_struct *mm_init(struc
-  	mt_init_flags(&mm->mm_mt, MM_MT_FLAGS);
-  	mt_set_external_lock(&mm->mm_mt, &mm->mmap_lock);
-  	atomic_set(&mm->mm_users, 1);
- -	atomic_set(&mm->mm_count, 1);
- +	atomic_long_set(&mm->mm_count, 1);
-+ 	atomic_set(&mm->mm_procs, 1);
-  	seqcount_init(&mm->write_protect_seq);
-  	mmap_init_lock(mm);
-  	INIT_LIST_HEAD(&mm->mmlist);
+diff --cc fs/kernfs/mount.c
+index e39202926f422,9691ad4218e19..0000000000000
+--- a/fs/kernfs/mount.c
++++ b/fs/kernfs/mount.c
+@@@ -298,10 -307,6 +307,8 @@@ static int kernfs_fill_super(struct sup
+  	struct dentry *root;
+ =20
+  	info->sb =3D sb;
+- 	/* Userspace would break if executables or devices appear on sysfs */
+- 	sb->s_iflags |=3D SB_I_NOEXEC | SB_I_NODEV;
+ +	/* No ACLs here, and with SB_POSIXACL the VFS skips the umask */
+ +	sb->s_flags &=3D ~SB_POSIXACL;
+  	sb->s_blocksize =3D PAGE_SIZE;
+  	sb->s_blocksize_bits =3D PAGE_SHIFT;
+  	sb->s_magic =3D kfc->magic;
 
---tRErvm24DJ6Z4m+j
+--enMzRBst5aatv8z6
 Content-Type: application/pgp-signature; name="signature.asc"
 
 -----BEGIN PGP SIGNATURE-----
 
-iQEzBAABCgAdFiEEreZoqmdXGLWf4p/qJNaLcl1Uh9AFAmsgBXgACgkQJNaLcl1U
-h9DJzwf/d85rA2TFJ7WzzM7AAWC9Yamd5GrHbS+dSlvfAX3/NmCHM9w4ZFbL7XJ2
-gF2mKzSARkU+L5OkptADH8RjhCugTGbPKZDSsgjCDBIryyCgtNDA/yJTxljQUbLw
-eejMWXpo6YeJey/QZBWvrdbZ9z0L3hiGYNzi13M5FGOHh9/Y/adCcFfTRU0kD6yA
-v9QAVQZJEAoSo+t9vAinnH80s6/eYO+TjRx/1PrfWxBGxVSJ31rhTc2GowAyBGkB
-Z/LSVJJ8z48gGaocNIs4iBTvLogCeFCyXBHFow+74dUvN1oceuwqmfxhbpKtTbve
-Hc/KM/X3H7FhfN7YBc3yLixSZI0Y3g==
-=v5z5
+iQEzBAABCgAdFiEEreZoqmdXGLWf4p/qJNaLcl1Uh9AFAmsgBYUACgkQJNaLcl1U
+h9B29Af/XVmv+K/W8eZrVMnIM4TU9yA9hdxpr3H5ZDlJkoNjJSfsq36lHcgrEH/h
+ld7q7T5d391NIZ10bWGi+YTKUNDEWaG/XiTmWLcOeSgHzz9LgWPCitsx8lSwpA84
+7Ty63Rr5/SeXrng0gxT9eS87o12GRmqAtHnOJjC534XoN8E/ABPlHh7E1Hnmb3co
+37cS+PVW2xQGQSj9DIufTFnbqq8DK8slf+xTorwJAJ/TrsTyloKnEGdvixnWakFT
+4YWuLxJ1egRZKQQZ6PlAia5i6wgFWCCVMaLgnG34y10taf/HZtoktMgYQ3qyFBDa
+X6RRxE4QM5eTvM9xOEGbW8uXtI60Yw==
+=8wY5
 -----END PGP SIGNATURE-----
 
---tRErvm24DJ6Z4m+j--
+--enMzRBst5aatv8z6--
