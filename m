@@ -1,60 +1,58 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797253076;
-	b=eTIDZ9aaEdOsuNgeXQQpwqqoPKDMtQLxnHWMM/OFFRq8jImssDO6TKRghPLVSU15HDml
-	 HeL7jGGMd/mhoZ0j1ANAoL60dA7DoZVppvkiCIPF8uD8u+HUrKaltOCPnQ8oXxrluJ46S
-	 WhrbqZCYeFXBPmC9LSXnvrDn4m+AfezN+dY/ULdv3r+5J8XdTyqWZmzysN/6MBQgjI0h/
-	 pBvdGEP12q1mlJQOZTbjdWCLEvjs68lxBLFBxGszTf+RT8QtMAj9TILL9ZsYl5pgRvwKl
-	 lUSB9I4bIEK3Y+yfMywsinJg+d6cg0w6qWcX6qUwXIJvMI86OHui2fBO/YUL7mGKYRw==
+	t=1797253081;
+	b=jNHRRzvIDeQWqq6GBLD+0/nxs69qm+LShwhhgemXbUtnD1gctwT4uRC+VAo4YVELKS2l
+	 cnryvfMWaeRMgJN6gIwrYBISPqPmm3cfzw5bur+1h0OO33/lIExLk/2pWKb+84EzAK6O3
+	 D0sjJzg4QRdOmhDLfmFBd47Ikyw5olmFawlBgBcuA3tvq47bFAkHf14yJXk2WS0YEX4WN
+	 LerTFPhmszlK5x/hcnTaP25zYAtMsCgUutJEiYBUOLEUb9iNj1Zsw0ak3vIucIQlwWP0v
+	 pkwTe3Z734ww+k2cvSh8UAGuPgsS3BTH2VMsL9ujnTCxk+Atl02KL/wc+L5Udkge40Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797253076;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797253081;
 	h=Received:DKIM-Signature:From:To:Cc:In-Reply-To:References:Subject:
 	 Message-Id:Date:MIME-Version:Content-Type:Content-Transfer-Encoding:
 	 X-Mailer;
-	bh=qm9BoV3m+czJ74c2uhBeIu+tG78a4hu9pvDyIqu2Lrg=;
-	b=E+s/m9bH88N+6xvw56dDgxJg0jLUP9kQwGfo2evgRJF34bRFo0Y0vQmD6UzJzdoFP4Jm
-	 yGdG8Kc08DrmynAzlOLGFp9+vttyDgKbThkzL1T4SajIdqayUE8ufRE44YgUnRbLnGjBj
-	 za3KnXmLah6YIZVwv4cB4siPLgE59tHxLPo10cA0Vm2ZcIy/kc/gIwhYTPiDD8xiQkHLC
-	 Ve5wOc9rDjEfs6HzZGmTYR1e5cnc7rKWKjwfOqohuENGbjimkSZnXYt6kd0+88PDXTnaI
-	 RxkLjfuwd8JWbT8IxQ0RDJQjdrJv+lW5fQfuVkccCQsV0riUTLz6Q11Q4jPuInJyyvQ==
+	bh=GjcmYeJp9bNlUDnG8/ZekfFAf6ZDpU3TU4YV8o6GKK0=;
+	b=M2H2QYNy/NN2x0efsQj97S89D242/atl0aWMamZ3ar3/5arIrnTlc06BYnpGuq85wLJp
+	 sPtrxNiftIbE4Gh9VuUuUewXBqxze+7/PKqYVmi8yYjCaTYBSmugyT6/eSA0zCNedVxWs
+	 qfznm/4dQ/KfXkMNd/WCEbR3tZRDq9ZBRDfWU6B373jjGHRA+icP2xOs9eGdGycy8Ix5A
+	 ZVQhgn9Qy7HgmsYusOBpRmtu+v5nZTfoJH6f1qctC0PI6cBkjufA77vzlJePArgy/yxSG
+	 ds1Scyrm0qketFv5rO4tymdOFDsoxKNWNWzCeOzFFmDmBkGF7i/npn+9L2k2T+87vww==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=mNezu4Rv;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=kdJ++u8H;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3C26E606A329;
-	Mon, 14 Dec 2026 12:57:55 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 52BD7606A31D
+	for <linux-kernel@vger.kernel.org>; Mon, 14 Dec 2026 12:58:01 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=mNezu4Rv
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id BCFAA1F00936;
-	Mon, 14 Dec 2026 12:57:53 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=kdJ++u8H
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 880141F01567;
+	Mon, 14 Dec 2026 12:57:59 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797253075;
-	bh=qm9BoV3m+czJ74c2uhBeIu+tG78a4hu9pvDyIqu2Lrg=;
+	s=k20260515; t=1797253081;
+	bh=GjcmYeJp9bNlUDnG8/ZekfFAf6ZDpU3TU4YV8o6GKK0=;
 	h=From:To:Cc:In-Reply-To:References:Subject:Date;
-	b=mNezu4RvprN/qhl0v5JIf0ax/bHzV8ez9a9bUEX7//SBIvWI9WhtvN8gv1i+h0O3E
-	 x/+bNsxGTy9SI2wt2zteMRqa0+GxaCkSio4uCB8n7deappU0D4LVdWCeAnFIAhUaQ2
-	 iMsQOY85UV1j2+s/fb+4OrBPFtAbIoFC3UyWsojQg0OOoSGbgjRLVBFYaKTN8k0V8v
-	 6/sWtURlY4E9iBtLkptI7ji7Gn8pVhPF/R19n0vurCgmsLNoCUrQc6IEijkuTkYECJ
-	 03FApt4sYUTKTSDSYcQtVUdnVxO2I8gFNn6RINBJn2NZycGhG4nilioFlHs/Z6AH7r
-	 u/nKymbk8FjBg==
+	b=kdJ++u8HkuELN25b7hV7BPODx94gn2lX7ZYucUuiQH9r0F90qqjctcld196nI038u
+	 8QLxeikow9InymAIu4VnoxvvEPGAvmb0C8fkxTHO76SWIX8yvseAO1FejfNusP1mQ+
+	 7Tm7Oc5VjWUfKKWsN517FgnVFwUFWS4pcsCO1LcPHaoSnc2ZtKKENV2fjEnz6D5XEM
+	 2WMP/fV581jfIIcFyjp/7cE40xi26nE2MAGUn4X+KP6Nbq7r0v0AdHi9hF9fNbzvCC
+	 jpKS7qysAYeMk3X/S8u5r5KDmHV/Ede4kxr8+Tu+FsNs+99wVltKm0/5MBFs1Muw6I
+	 FhOmEnHWH7SVw==
 From: Michael Walle <mwalle@kernel.org>
 To: Pratyush Yadav <pratyush@kernel.org>, 
- Takahiro Kuwano <takahiro.kuwano@infineon.com>, 
+ Naresh Solanki <naresh.solanki.2011@gmail.com>
+Cc: Takahiro Kuwano <takahiro.kuwano@infineon.com>, 
+ Miquel Raynal <miquel.raynal@bootlin.com>, 
  Richard Weinberger <richard@nod.at>, Vignesh Raghavendra <vigneshr@ti.com>, 
- Alan Borzeszkowski <alan.borzeszkowski@linux.intel.com>, 
- Miquel Raynal <miquel.raynal@bootlin.com>
-Cc: Thomas Petazzoni <thomas.petazzoni@bootlin.com>, 
- linux-mtd@lists.infradead.org, linux-kernel@vger.kernel.org, 
- stable@vger.kernel.org
-In-Reply-To: <20261204-winbond-upstreaming-fix-sr2-einval-v1-1-ab136bfb2129@bootlin.com>
-References: <20261204-winbond-upstreaming-fix-sr2-einval-v1-1-ab136bfb2129@bootlin.com>
-Subject: Re: [PATCH] mtd: spi-nor: Report missing SR2 support as
- -EOPNOTSUPP
-Message-Id: <179725307349.416080.10083342072046289190.b4-ty@b4>
-Date: Mon, 14 Dec 2026 13:57:53 +0100
+ linux-mtd@lists.infradead.org, linux-kernel@vger.kernel.org
+In-Reply-To: <20261210144816.2448310-1-naresh.solanki.2011@gmail.com>
+References: <20261210144816.2448310-1-naresh.solanki.2011@gmail.com>
+Subject: Re: [PATCH v2] mtd: spi-nor: spansion: remove the duplicate
+ s25fl064k entry
+Message-Id: <179725307927.416080.7722413009887930323.b4-ty@b4>
+Date: Mon, 14 Dec 2026 13:57:59 +0100
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -69,22 +67,25 @@ Content-Transfer-Encoding: 7bit
 X-Mailer: b4 0.16.0
 
 
-On Fri, 04 Dec 2026 12:08:13 +0100, Miquel Raynal wrote:
-> Commit 63489002d397 ("mtd: spi-nor: Refactor Read Status/Write Status
-> support") made spi_nor_read_sr2() return -EINVAL when opcodes.read_sr2
-> is unset. This does not only happen with flashes lacking SR2, but also
-> when the controller cannot issue the read opcode.
+On Thu, 10 Dec 2026 20:18:15 +0530, Naresh Solanki wrote:
+> The S25FL064K uses the Winbond manufacturer ID and has the same JEDEC
+> ID as the W25Q64, ef4017. Its data sheet (Spansion S25FL064K_00,
+> revision 03) also shows the same status registers: BP0-2, TB and SEC in
+> SR1, CMP in bit 6 of SR2, and it supports Quad Page Program (32h).
 > 
-> The OTP NVMEM registration path treats -EOPNOTSUPP as "OTP unsupported"
-> and ignores it, but not -EINVAL. Probe may therefore fail on Intel SPI
-> platforms with chips featuring an OTP region.
+> The spansion table is searched before the winbond one, so ef4017 always
+> matches s25fl064k, and the w25q64 entry, which has the locking
+> information since commit 3b1fba74306b ("mtd: spi-nor: winbond:
+> W25Q64JV-Q/N: Fill locking information"), is never used. As s25fl064k
+> has no SPI_NOR_HAS_LOCK, the block protection is never cleared, so on a
+> W25Q64 that ships fully protected, erases and writes silently fail.
 > 
 > [...]
 
 Applied, thanks!
 
-[1/1] mtd: spi-nor: Report missing SR2 support as -EOPNOTSUPP
-      commit: 6c54594c3f8e9513be8f30efdb46a1dfc0c775d0
+[1/1] mtd: spi-nor: spansion: remove the duplicate s25fl064k entry
+      commit: 30ddb852ec652f6017a3a867b288dc1bf195b84c
 
 Best regards,
 -- 
