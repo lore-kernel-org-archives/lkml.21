@@ -1,72 +1,177 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=44.202.169.39
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797218269;
-	b=xYzoTgSUfdFjT72Rh3H9+eRHhSf4d/xB9e21hq0IGtkx6SolbxqYdU/G4Jww2m7A5ZzB
-	 Q9HGioGm0kJJZ9S4PxLKVRSW0Q0eyqWmOohoNxwrs0MSymD5ywmdjEVZhdmRtR2c1kbj0
-	 TX8pj8nKOwBBoY4+l6SHtGzoJzw5nUk+DyYLMZarPqYG5LptGpMqDzjk/5g6KCW/wbcO9
-	 zPFzIiqXpyTFhhhtJy4Tn22Y7+PeKT4p1Q42Xj8xOxhbyXpOj6UgRNlAYG9fE6fHUGLWt
-	 D6FWfzvri+oMlHI/9VdgYCydO3mZVG8y7bOVVIH+fZZA8FGYIXmMBYbf+9tZVix7Ixw==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797218269;
-	h=DMARC-Filter:Received:Received:X-Authority-Analysis:DKIM-Signature:
-	 Received:Message-ID:Date:MIME-Version:User-Agent:Subject:To:Cc:
-	 References:Content-Language:From:Autocrypt:In-Reply-To:Content-Type:
-	 Content-Transfer-Encoding:X-AntiAbuse:X-AntiAbuse:X-AntiAbuse:
-	 X-AntiAbuse:X-AntiAbuse:X-BWhitelist:X-Source-IP:X-Source-L:X-Exim-ID:
-	 X-Source:X-Source-Args:X-Source-Dir:X-Source-Sender:X-Source-Auth:
-	 X-Email-Count:X-Org:X-Source-Cap:X-Local-Domain:X-CMAE-Envelope;
-	bh=skzSwew1/iwMCon/hJkVNsBHj4dBnJcpLzgWCviKmT8=;
-	b=I8P+dmUzII1paPZZNCJeBIpjvS++fl9OGmy63MArZ3aEnDweXgBSuvQUD2FFsTJJDCDc
-	 aSoprSygqpu+hrlQA1dUrfbLaKK0p4sXKFIloaAWp3ctcXHh5r/tKCIdVSwMgrm4UE03g
-	 kd9eWkUhOvScchylt7NRjCb1QpSEAxrpOEdMXbNS46eC2hB8pLUoTEQuub8WjjFO5Vjet
-	 HXxkWb3X8BtfGq45k7x8yGiXKkW0/4O0BxnUrQO7DRDHscdPsLtO07RKgBHXmqVbF2NLH
-	 zOwTkTBC+/NF5K7Qce+avILyZONide8N5Sg7+iZd5+C1ZPD8kznkVLQluGf8mzruI9w==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=none header.from=roeck-us.net;
-	spf=fail smtp.mailfrom=roeck-us.net;
-	dkim=pass header.d=roeck-us.net header.i=@roeck-us.net header.a=rsa-sha256 header.s=default header.b=P3PNpW9q;
-	arc=none smtp.remote-ip=44.202.169.39
-Received: from omta040.useast.a.cloudfilter.net (omta040.useast.a.cloudfilter.net [44.202.169.39])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=217.10.52.18
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1797218335;
+	b=GioN6m7QpYdgZt6SVP+zSaB8iGL8A9+OSf9M3yN/4J1leVcOPdE7jCfukuL3npasOBvp
+	 3o0XxKy3vSO3Vy22x5yQpgoGF70X247XHNu3Q5fkKH60jfTmhijYiyiA33CaSQA25DW2d
+	 9jjwB4++8mUJTjHaJ0JlbU1TrV7+Lf2IfzmQUW/0ogFGIf5nGrOZSL0e6EGu2E2QkVfYB
+	 DJR0Xdd+uZ6q+3cyXfyAMWZB5fWx5qcLrJFM3B4KAcF7qAbyltXKNvpIiyRfjhKQRuNkf
+	 mQjv5zeAS/WcUZ97Tm0gxGeWiczKweKXApCbZxyVHLVTKu0FCiSne7xC74/KBmbm34Q==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797218335;
+	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
+	 X-IronPort-AV:X-IronPort-AV:X-Amp-Result:Received:Received:Received:
+	 Received:Received:DKIM-Signature:Received:Received:From:To:CC:Subject:
+	 Thread-Topic:Thread-Index:Date:Message-ID:References:In-Reply-To:
+	 Accept-Language:Content-Language:X-MS-Has-Attach:X-MS-TNEF-Correlator:
+	 x-ms-traffictypediagnostic:x-ms-publictraffictype:client-request-id:
+	 request-id:x-ms-office365-filtering-correlation-id:
+	 x-ms-exchange-senderadcheck:x-ms-exchange-antispam-relay:
+	 x-microsoft-antispam:x-microsoft-antispam-message-info:
+	 x-forefront-antispam-report:
+	 x-ms-exchange-antispam-messagedata-chunkcount:
+	 x-ms-exchange-antispam-messagedata-0:Content-Type:
+	 Content-Transfer-Encoding:MIME-Version:
+	 X-Exchange-RoutingPolicyChecked:X-MS-Exchange-CrossTenant-AuthAs:
+	 X-MS-Exchange-CrossTenant-AuthSource:
+	 X-MS-Exchange-CrossTenant-Network-Message-Id:
+	 X-MS-Exchange-CrossTenant-originalarrivaltime:
+	 X-MS-Exchange-CrossTenant-fromentityheader:
+	 X-MS-Exchange-CrossTenant-id:X-MS-Exchange-CrossTenant-mailboxtype:
+	 X-MS-Exchange-CrossTenant-userprincipalname:
+	 X-MS-Exchange-Transport-CrossTenantHeadersStamped:X-OriginatorOrg;
+	bh=kzhm5UBjnnqyjCvbGbeiqkyFCMtIBhCfn3cX0R/nfPo=;
+	b=GlHu4Wqndvd0Cjjc9mQux4+U9F6zKf2+N7SusBvSHAWHfXbczD0H55BJy8A1hhVp63MN
+	 eVpQL6Xs/lvhXliNQzBfSY4fJ8vleMtUcf3En9Rl5qStDyqj7Cb8qs01e+N1cHxPjRQFd
+	 R0WR1NrZCb4gwbRRi2tPd6TgKcakbu8TL6SkQLkE8aZDQWPe7SqCfdq4tJYUJAOHyeCbE
+	 NEH/XPKu3+pSeQrneMfjYPUAnleBRtM2mnMMgskTcwLL9G+XV7DSe7p4W85r+ZmVpG0UL
+	 Zfs1O/i4p3MTmTwc6lVfIdLvdt7EQsmMZtQpLGQpc20Iw2w9WfysJH/QijLWr+4R9eA==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=infineon.com;
+	spf=pass smtp.mailfrom=infineon.com;
+	dkim=pass header.d=infineon.com header.i=@infineon.com header.a=rsa-sha256 header.s=IFXMAIL header.b=LctHWjW1;
+	dkim=pass header.d=infineon.onmicrosoft.com header.i=@infineon.onmicrosoft.com header.a=rsa-sha256 header.s=selector2-infineon-onmicrosoft-com header.b=b56WR8cO;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=217.10.52.18
+Received: from smtp2.infineon.com (smtp2.infineon.com [217.10.52.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C2792606A32C
-	for <linux-kernel@vger.kernel.org>; Mon, 14 Dec 2026 03:17:48 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C2792606A32C
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=roeck-us.net
-Authentication-Results: smtp.subspace.kernel.org; spf=fail smtp.mailfrom=roeck-us.net
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7E8A1606A31D
+	for <linux-kernel@vger.kernel.org>; Mon, 14 Dec 2026 03:18:54 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7E8A1606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=infineon.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=infineon.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=roeck-us.net header.i=@roeck-us.net header.a=rsa-sha256 header.s=default header.b=P3PNpW9q
-Received: from eig-obgw-5002b.ext.cloudfilter.net ([10.0.29.226])
-	by cmsmtp with ESMTPS
-	id cn7rxE2KgOOJncwZQxqWRw; Mon, 14 Dec 2026 03:17:48 +0000
-Received: from 162-215-252-36.unifiedlayer.com ([208.91.199.152])
-	by cmsmtp with ESMTPS
-	id cwZPxrdRm2M28cwZPxb5xQ; Mon, 14 Dec 2026 03:17:48 +0000
-X-Authority-Analysis: v=2.4 cv=ff+ty1QF c=1 sm=1 tr=0 ts=6b1f5fdc
- a=QNED+QcLUkoL9qulTODnwA==:117 a=2cfIYNtKkjgZNaOwnGXpGw==:17
- a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10 a=M0FbrtG7MMAA:10 a=pGLkceISAAAA:8
- a=_jlGtV7tAAAA:8 a=XeeZtBIlBdv8ciqBIZMA:9 a=3ZKOabzyN94A:10 a=QEXdDO2ut3YA:10
- a=nlm17XC03S6CtCLSeiRr:22 a=KPbNTLLc3YvdawN95zVk:22
-DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
-	d=roeck-us.net; s=default; h=Content-Transfer-Encoding:Content-Type:
-	In-Reply-To:From:References:Cc:To:Subject:MIME-Version:Date:Message-ID:Sender
-	:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
-	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Id:List-Help:
-	List-Unsubscribe:List-Unsubscribe-Post:List-Subscribe:List-Post:List-Owner:
-	List-Archive; bh=skzSwew1/iwMCon/hJkVNsBHj4dBnJcpLzgWCviKmT8=; b=P3PNpW9qqPsM
-	+gjkhcbyOFKCxNOfsK+XzbsSU6iUkuCAFviR/tfTHC4k6khAJucotKII1fhD6t09vMsbXnWwPxll7
-	0k+sIxswxDWc8Dmj+QGC41pe17DCH08SHznmDKQ/pzadrLP6pLX3xxjYZcE6b1dHyFa8VakXKbicw
-	xnZcr8rCs60HiQMatcsNgFjyQfgJ7vzBYXTVarYiHM1xpG4acrKpjS+019XdiMV2kB2o2PKtSrOlm
-	INv2lq/2lbLWVU/RbR63PwIEtUfrflKXcNEUNmCgg6phYhMdZaHkJd32nlUeNuiFfWxOXC9mssj6U
-	38Nhxte+22fBK3o5AfvTfA==;
-Received: from 108-223-40-66.lightspeed.sntcca.sbcglobal.net ([108.223.40.66]:36744)
-	by bh-25.webhostbox.net with esmtpsa  (TLS1.2) tls TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384
-	(Exim 4.100.3)
-	(envelope-from <linux@roeck-us.net>)
-	id 1xcwZP-0000000043n-0rs9;
-	Mon, 14 Dec 2026 08:47:47 +0530
-Message-ID: <2af16b1e-5439-47bb-9afd-cecc08590018@roeck-us.net>
-Date: Sun, 13 Dec 2026 19:17:45 -0800
+	dkim=pass (1024-bit key, unprotected) header.d=infineon.com header.i=@infineon.com header.a=rsa-sha256 header.s=IFXMAIL header.b=LctHWjW1;
+	dkim=pass (1024-bit key, unprotected) header.d=infineon.onmicrosoft.com header.i=@infineon.onmicrosoft.com header.a=rsa-sha256 header.s=selector2-infineon-onmicrosoft-com header.b=b56WR8cO
+DKIM-Signature: v=1; a=rsa-sha256; c=simple/simple;
+  d=infineon.com; i=@infineon.com; q=dns/txt; s=IFXMAIL;
+  t=1797218335; x=1828754335;
+  h=from:to:cc:subject:date:message-id:references:
+   in-reply-to:content-transfer-encoding:mime-version;
+  bh=kzhm5UBjnnqyjCvbGbeiqkyFCMtIBhCfn3cX0R/nfPo=;
+  b=LctHWjW18+ygKX9oRJvMRQwTFSt1aO/MgA1oWPKBiM192P6LZUV5SVe5
+   jpFvX9ntDUwQbEUmdv2+TDHg4gUigd1L3SF0dwAbpqM0PSHioYHm+k4W9
+   bL6mZXXy+xYRttjDlFO4ToQ7dfdjFbTeZUmYhCcs0A0XIgmndDA6gleBg
+   g=;
+X-CSE-ConnectionGUID: YjYwSmQLRQi7xfHKfCRZBw==
+X-CSE-MsgGUID: 1GX98hj8T2WSClyyWIf7vw==
+X-IronPort-AV: E=McAfee;i="6800,10657,11995"; a="195586081"
+X-IronPort-AV: E=Sophos;i="6.29,98,1794870000"; 
+   d="scan'208";a="195586081"
+X-Amp-Result: SKIPPED(no attachment in message)
+Received: from unknown (HELO MUCSE822.infineon.com) ([172.23.29.53])
+  by smtp2.infineon.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 14 Dec 2026 04:18:46 +0100
+Received: from MUCSE834.infineon.com (172.23.7.106) by MUCSE822.infineon.com
+ (172.23.29.53) with Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.2.2562.57; Mon, 14 Dec
+ 2026 04:18:45 +0100
+Received: from MUCSE806.infineon.com (172.23.29.32) by MUCSE834.infineon.com
+ (172.23.7.106) with Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.2.2562.57; Mon, 14 Dec
+ 2026 04:18:44 +0100
+Received: from DMUCS0011.ifxdmz.net (10.32.24.69) by MUCSE806.infineon.com
+ (172.23.29.32) with Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.2.2562.57 via Frontend
+ Transport; Mon, 14 Dec 2026 04:18:44 +0100
+Received: from DUZPR08CU001.outbound.protection.outlook.com (40.93.64.69) by
+ ifxsmtp-edge.infineon.com (10.32.8.117) with Microsoft SMTP Server
+ (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
+ 15.2.2562.58; Mon, 14 Dec 2026 04:18:44 +0100
+ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
+ b=hOkLA7fjLfnBbeEwrn64Db7GCBWn4U60Z64Ar18i4YJ6XFagttaYMTSfy0ThkOTLcJBdLDIalZm5k1T8hUsvEGf8FzHejlvE4dku9wQ8w5+V4OwKTm7gB/pqfUhQl7Tg5HAJoz750iRKVtlorpVmb7qq3iRK0L1D5P1xjleJWTdwvfHBlqMEZLJnEQNzoD4/YySDjD+UM5zagqrRRoA9RUUvdmwOosO902FKWK9h1pUJ3Rki9Qr3z+cKC74yDCJ8nKq6BLgxkpzW+kgEPKH53cbAXdWPYeQppbUuu+ljVMT8Vyki7kT9a37U8i0N4zFcV7AxXEdyHmn6H+fM8pvDGg==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
+ s=arcselector10001;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
+ bh=kzhm5UBjnnqyjCvbGbeiqkyFCMtIBhCfn3cX0R/nfPo=;
+ b=BJtG30Y5jCK8ioL7vcA0RpLErUr3h1B/6lZ3GU5flkUM4ZSXTei9FW7egBqQb1Vg/qaiahRK/pC9ZZ0gpua1riEUUnoDdDGP9FfamHaxXgvuK3oSR6ngfCuX5ATijtKujTJVGqUWrZwUsuJhhyDVLWAgAly2nQPe9PnsGMioN6N/HDB7IXd9OKMPa47nvxcsqAJtCjThSBNrNtkOex7Sw+qacDwROTQzQzVLm6MdC8Biwu/GanvG/mb8mDXqVTuQi6Pqw8rMW4bof8LkLQzIbxGvnMw4Xq7pMg5ipTnqbRCO/yJEyBE5KiPCZ40LeVkMltFin2/hRSyVkFL6/lwJdQ==
+ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
+ smtp.mailfrom=infineon.com; dmarc=pass action=none header.from=infineon.com;
+ dkim=pass header.d=infineon.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+ d=infineon.onmicrosoft.com; s=selector2-infineon-onmicrosoft-com;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
+ bh=kzhm5UBjnnqyjCvbGbeiqkyFCMtIBhCfn3cX0R/nfPo=;
+ b=b56WR8cOpaBuVQ15UJbpB9TwyhFEwOWpPTmLc0+e6kDVqBG4UHUw94aUCEi1vcFsV8cQB5S3X8qVJ9V47K6IyernH1S3mWgdsQMUldG981WvINyp3QziaLI22IzHocQYKBhbst/LSp5f9y+84B3ic3yerrS2OQywUlLs9MJHE/g=
+Received: from MA9PR03MB672438.eurprd03.prod.outlook.com
+ (2603:10a6:250:101::14) by AS8PR03MB8117.eurprd03.prod.outlook.com with HTTP
+ via P2P; Mon, 14 Dec 2026 03:18:43 +0000
+Received: from MA9PR03MB672438.eurprd03.prod.outlook.com
+ ([fe80::bc79:b6b8:9e94:bb18]) by MA9PR03MB672438.eurprd03.prod.outlook.com
+ ([fe80::bc79:b6b8:9e94:bb18%3]) with mapi id 15.21.0709.014; Mon, 14 Dec 2026
+ 03:18:42 +0000
+From: <Takahiro.Kuwano@infineon.com>
+To: <naresh.solanki.2011@gmail.com>, <pratyush@kernel.org>,
+	<mwalle@kernel.org>
+CC: <miquel.raynal@bootlin.com>, <richard@nod.at>, <vigneshr@ti.com>,
+	<linux-mtd@lists.infradead.org>, <linux-kernel@vger.kernel.org>
+Subject: RE: [PATCH v2] mtd: spi-nor: spansion: remove the duplicate s25fl064k
+ entry
+Thread-Topic: [PATCH v2] mtd: spi-nor: spansion: remove the duplicate
+ s25fl064k entry
+Thread-Index: AQHdiLWnxAHDkK5qTUaE5C+x7hidi7db4Zkg
+Date: Mon, 14 Dec 2026 03:18:42 +0000
+Message-ID: <MA9PR03MB672438B9D84A367D0D76ECC16293502@MA9PR03MB672438.eurprd03.prod.outlook.com>
+References: <20261210144816.2448310-1-naresh.solanki.2011@gmail.com>
+In-Reply-To: <20261210144816.2448310-1-naresh.solanki.2011@gmail.com>
+Accept-Language: en-US
+Content-Language: en-US
+X-MS-Has-Attach:
+X-MS-TNEF-Correlator:
+authentication-results: mx.microsoft.com 1; dkim=none (message not signed)
+ header.d=none;dmarc=none action=none header.from=infineon.com;
+x-ms-traffictypediagnostic: MA9PR03MB672438:EE_|AS8PR03MB8117:EE_
+x-ms-publictraffictype: Email
+client-request-id: cdaaeb90-0bae-4c0d-8528-0563554d3f16
+request-id: 8e16e317-eb65-4ca4-73c3-08df5990f4bd
+x-ms-office365-filtering-correlation-id: 8e16e317-eb65-4ca4-73c3-08df5990f4bd
+x-ms-exchange-senderadcheck: 1
+x-ms-exchange-antispam-relay: 0
+x-microsoft-antispam: BCL:0;ARA:13230040|366016|23010399003|1800799024|376014|18002099003|22082099003|38070700021|10067099003|261026140227099003|261028144727099003|261022105027099003|56012099006|11063799006;
+x-microsoft-antispam-message-info: tAcks7REKkpJXe5eOe0AIg2026iGWzguydGNplxOOUEiBL49KIvqbUXEOf77cpUBXlAJYGNXW9yCDBWWk9/17LQ4LWjrp7//ot0I2sCQoIsVCmyRxhVM0vPOmXxlxxtveW6DCADJIWzh/TKd3zEZpR0uoDHtKnKhrbWMm00hh9yeHAEumJ2bkukiz1c1ygQ8507VNIrTutYMJFSH5zppeGgETowCCsqfjTMY2RVbbdDXv1ADBiryg7CrkFfK8tAYw/S7Ly02y/h31UhjdEJ4FnUyfy8pRk17g/s1h6gb/Hc3KDelDRZZSutlZJ9eTZNgCdoyxijUTaoyx74XsD4UiP2DfS4+leu3WPcGOI5aLjYRIToPm7ats7C7L6SgEKUlnL8GoXkB2JM/DgpD9Ri+2mjBiB7CDgrfjg6CAImvusu59OUIIzsbXl889Ut1x6tqTlCJgguYNWE40+twEnhzRGARj3cHC4v19DB5MskNKkvsb3/D9eVHU2/pVw1Fs5ny03ijlHVRHOL0hxrNsbMhIRbQvM+HJpIgpfZZO28cW3ieIVEbJ0tM078ANsyRW4Ve24GQO46AtjEQV+qSjecFSoEwU4UHYgtaSI/AGngEh9TTdMyn9MELGU43Tzx0vz+kLJsM7nQ/ebC70hQbgzm1KNq+RzCZKaXETVpq+IppcM+kcz1VLT8l4ndHS3J9xtHUQ68zZ1DHxpRAt53wKUjN2PBVMFK38BNBqaFArvhsIZ0=
+x-forefront-antispam-report: CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:;PTR:;CAT:NONE;SFS:(13230040)(366016)(23010399003)(1800799024)(376014)(18002099003)(22082099003)(38070700021)(10067099003)(261026140227099003)(261028144727099003)(261022105027099003)(56012099006)(11063799006);DIR:OUT;SFP:1102;
+x-ms-exchange-antispam-messagedata-chunkcount: 1
+x-ms-exchange-antispam-messagedata-0: =?us-ascii?Q?9tHhUQkTHF+uMyH3oWT3APIzsOyBiXUWZR8JPZNHWRTe/KuQOQNK58qndY8v?=
+ =?us-ascii?Q?j4tKLESmaW+k5EeGVuCSa35hagPpwJYvyhFNxiIiSqyrLrGiJGG4wi66uOJJ?=
+ =?us-ascii?Q?GRKKSaieLTyCO7go+UkaVxtCGlzTFulO9wAdci9ZTa1Rvct90UwoBWod4sqN?=
+ =?us-ascii?Q?1LVJkGRNzU0oBsteFWKOqhrv3erxnJVWkPlvQeMiHT5NmwbU0J3ZSroGlUGd?=
+ =?us-ascii?Q?PRGBWTN4Wp1d2an1oTgWr7UFgVu1Z/8z1c3rcSSUQN75NNnmIIlr35Mufdpe?=
+ =?us-ascii?Q?T6HK17945wrc7kzZiMO2aKLRNOtVLB3Tx8VsiiZ4+HYnaXpfznsssp6bIv++?=
+ =?us-ascii?Q?bvO5ZTH3pPAXxcdGT8/AYYzbj4MXpEK3k4J4wy9ij9NEhzDCxA5fLbN02wk0?=
+ =?us-ascii?Q?yBrnPtaZro+cXF98mQKZjIG5YSA6o7PxNTqKmC3Hs6yp9Cf9vPJJAGR38ODs?=
+ =?us-ascii?Q?0QTmEg1Nb7IFKjgapYpJsMTbFPrYyUpxHFW5TEp8iYzyw0UcQzjwmzgKUbRa?=
+ =?us-ascii?Q?m9N0bdrcj725EqQy4L800M8545l2J17dAshuHaaGOQr/UyGVXWLqVSiT4dzz?=
+ =?us-ascii?Q?uq2XUvzSezruKxr7s6GMCZPhnXi2dC9Sdx6PQj3xFVecMAJWOqTOBZiVzRzB?=
+ =?us-ascii?Q?qHBhbBU3uVoOR7ojzXpcDHWuq4eACI3rUZO55SExyHtyMLThej+YHPnlTQCk?=
+ =?us-ascii?Q?DVkLOuCCtjeiUr8Mo68+aifsdVBw1kwa9vI2xXpAGyLYu8thyEnsSa+doJTh?=
+ =?us-ascii?Q?famJ7tQkBNt99juHBPJZeA456j7L82QC7sCBkrWik4tRAeWcDOOPnQihNvJY?=
+ =?us-ascii?Q?65ptMuazYz9xxVqCNbe2KL7PAM5rTwHL3pfH542n1uiKxNjWNnSiVXg1fSWd?=
+ =?us-ascii?Q?62vZk0PMV9Vw18n6WPta76eXypL2saIZYGe9MnYmbPXbM8gLkkjerXK7nRUE?=
+ =?us-ascii?Q?HFZvuzfYGoQRWUTv0k565wOxpZjXAcFDCLw8dDMBw2chyEttgiE2sAv7Kh9z?=
+ =?us-ascii?Q?iNhb9Z4rCZ1LLcO66eIGrGdf+802rIkLS0gc9e5/+C8oai8d71VUp+7sOzsF?=
+ =?us-ascii?Q?PMg6yEFadb38QRB1/pk6tK2Lz8vrBYjYkHLPZ+VrNTAUmhD8zCpkiN1jJDdn?=
+ =?us-ascii?Q?FhQZmS1Nd/XfQ/R9CtvsUDnDwsAqV6MnjrwULZxjdiXAePOWTZLAYNy6XCv7?=
+ =?us-ascii?Q?lE31gxT40afdhH9mooPe/Z38T6GGk51HIjWSMzU/c2qY33/hoLYHZFaCoIPO?=
+ =?us-ascii?Q?YrZKqGiWofxBlWFUcD5u3JqQVc3R/XN6Fw5cSffZYiBhTqPu697hTcN8xxX3?=
+ =?us-ascii?Q?fThAbZHKTy00LyM15/sV4CrFg84hj4xFKTh0H35XOCMbNOM8uG/lJAr8Qiuc?=
+ =?us-ascii?Q?TnqRx62ptqrxAVhS0d3PeexsHTG71Ci1UJLPE3Vdp7ZHCeOGSx2OtNrafoXC?=
+ =?us-ascii?Q?jpPanKfmPzXX2sX1NeECF4xfbEmbcj7Bz2E21OrUijadefTzIJGu9a1rXjMZ?=
+ =?us-ascii?Q?+s2yeutfUGlAR8b5SYfkflf0ezV5I3XL3dx558x7l3iUlRhKyxoYjMrKghCe?=
+ =?us-ascii?Q?7W2GzMgznCIcMvYWV4fmJAtLucVqx/hf6c+gUzJ195fx8Z5YZHzV4KFVG4W+?=
+ =?us-ascii?Q?Z/9nwe+sulOXfZiLg0yHyZIgdWby4vCB+MVIZrONT/zzsU5iqtKqHbf1moMH?=
+ =?us-ascii?Q?31rQ2DYkwXOlW6jrXE41aX7hqspi3lk9S6cdSAHv6/0uE7R4Ymfh3XaKj77A?=
+ =?us-ascii?Q?F4WqTFmA7Q=3D=3D?=
+Content-Type: text/plain; charset="us-ascii"
+Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -76,131 +181,44 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v4 2/2] hwmon: Add Bitland EC fan driver for Lenovo
- ThinkBook 16p Gen 2
-To: =?UTF-8?Q?Luis_Felipe_Dom=C3=ADnguez_Vega?= <ldominguezvega@gmail.com>,
- Hans de Goede <hansg@kernel.org>,
- =?UTF-8?Q?Ilpo_J=C3=A4rvinen?= <ilpo.jarvinen@linux.intel.com>,
- platform-driver-x86@vger.kernel.org, linux-hwmon@vger.kernel.org
-Cc: Jonathan Corbet <corbet@lwn.net>, Shuah Khan <skhan@linuxfoundation.org>,
- Randy Dunlap <rdunlap@infradead.org>, linux-doc@vger.kernel.org,
- linux-kernel@vger.kernel.org
-References: <20261213145730.1770845-1-ldominguezvega@gmail.com>
- <cover.1797215076.git.ldominguezvega@gmail.com>
- <148ea82940cfbdbedb064eb32b60956c75c26bcb.1797215076.git.ldominguezvega@gmail.com>
-Content-Language: en-US
-From: Guenter Roeck <linux@roeck-us.net>
-Autocrypt: addr=linux@roeck-us.net; keydata=
- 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
- np3900V20aS7eD9K8GTU0TGC1pyz6IVJwIE=
-In-Reply-To: <148ea82940cfbdbedb064eb32b60956c75c26bcb.1797215076.git.ldominguezvega@gmail.com>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 8bit
-X-AntiAbuse: This header was added to track abuse, please include it with any abuse report
-X-AntiAbuse: Primary Hostname - bh-25.webhostbox.net
-X-AntiAbuse: Original Domain - vger.kernel.org
-X-AntiAbuse: Originator/Caller UID/GID - [47 12] / [47 12]
-X-AntiAbuse: Sender Address Domain - roeck-us.net
-X-BWhitelist: no
-X-Source-IP: 108.223.40.66
-X-Source-L: No
-X-Exim-ID: 1xcwZP-0000000043n-0rs9
-X-Source: 
-X-Source-Args: 
-X-Source-Dir: 
-X-Source-Sender: 108-223-40-66.lightspeed.sntcca.sbcglobal.net [108.223.40.66]:36744
-X-Source-Auth: guenter@roeck-us.net
-X-Email-Count: 9
-X-Org: HG=direseller_whb_net_legacy;ORG=directi;
-X-Source-Cap: cm9lY2s7YWN0aXZzdG07YmgtMjUud2ViaG9zdGJveC5uZXQ=
-X-Local-Domain: yes
-X-CMAE-Envelope: MS4xfESBJtggpsSkKQWLCUucrLXvc/Fgmc35Epyz6+u3j5frw647lLQx0s0ofjubyqMrTC7PTN0an2oW8ClzUBN6/UUADnl9UcZdoGaJW+ilmxKUjxW6xYHF
- iRxf4M2wXeU9rKrCBU841O6qdjCbE2P4Gm3r/1Akob2UNr6M+m6wJZa8fjNFuqxsJHvCQz82ZXWnhzxCyZub6tRDCPXVbH1D8pYSlbffrEd3+8im+HQeQzhz
+X-Exchange-RoutingPolicyChecked: Ihv5r0kFeCbz3So1Dh/w1vKUkndnq9fTcpXE0vWNDyUme2FQUQPeGDNZryot+S+s7ujNFQkaHDDwGSLBv/2lYoFYIqdx/ZYd5o0pfjn0YIhPXDcVEkeJYGdCvQ/dgQpJpwaur73xfVI8c59W6WOb82wnB+LhA3LhgzUyRrhHpxYmpddlT9C3JzWVJXvV1/uZLok07R/XeAcUBYVTfOtjhOKF19LNXVOjgFG9t5tI/1t5CA0YjxKm0JMDSc/cx0bO7Fc97Uwzzx9vvb1JWQxCbNoFN+8ZLzHYaD3rNAOkn8tpNDSnOVdl0i8jk9TmJrh51ECcum2HkYzeN/rkJqIudw==
+X-MS-Exchange-CrossTenant-AuthAs: Internal
+X-MS-Exchange-CrossTenant-AuthSource: MA9PR03MB672438.eurprd03.prod.outlook.com
+X-MS-Exchange-CrossTenant-Network-Message-Id: 8e16e317-eb65-4ca4-73c3-08df5990f4bd
+X-MS-Exchange-CrossTenant-originalarrivaltime: 14 Dec 2026 03:18:42.5646
+ (UTC)
+X-MS-Exchange-CrossTenant-fromentityheader: Hosted
+X-MS-Exchange-CrossTenant-id: eeb8d0e8-3544-41d3-aac6-934c309faf5a
+X-MS-Exchange-CrossTenant-mailboxtype: HOSTED
+X-MS-Exchange-CrossTenant-userprincipalname: ED/x66pyWvDL7D1kbemOA7fZ9nJao//C5acHZeDWk54t5uypCu16eSx/N5VJZmjevDSca+BZc99yToA1qOgF5AV1rSDar1Vllv2l/y5SMPw=
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: AS8PR03MB8117
+X-OriginatorOrg: infineon.com
 
-On 12/13/26 18:25, Luis Felipe Domínguez Vega wrote:
-> Add a hwmon driver for the two fans of the Bitland embedded controller
-> on the Lenovo ThinkBook 16p Gen 2 (AMD). It binds to the bitland_ec.fan
-> auxiliary device that the bitland-ec platform driver creates only on the
-> BIOS and EC firmware release whose EC firmware was analysed, and uses
-> the EC RAM helpers from <linux/platform_data/x86/bitland-ec.h>:
-> 
->   - fan[1-2]_input reports the fan speed in RPM (EC RAM 0x8830/0x8832,
->     big-endian, clamped at 4000 by the firmware). The EC updates the two
->     bytes separately, so the reading is retried until the high byte is
->     stable.
->   - pwm[1-2] reports the current duty (0x1805/0x1804) scaled by the PWM
->     cycle (0x1841) to 0-255.
->   - pwm[1-2]_enable switches each fan between the EC fan curve (2) and
->     full speed (0) through the duty overrides at 0x883E/0x883F. A lower
->     manual duty is deliberately not offered: once an override is set,
->     the EC firmware has no thermal fallback and only sleep or power-off
->     clears it. Suspend, shutdown and unbinding return both fans to the
->     EC curve; from shutdown onwards further writes are refused under the
->     hwmon lock, so a racing write cannot leave a fan at full speed across
->     a reboot.
-> 
-> Tested on a ThinkBook 16p G2 ACH (20YM) with BIOS GXCN50WW: switching a
-> fan to full speed raises its duty to 255 and its reading to the
-> firmware's 4000 RPM cap, and switching back returns it to the EC curve;
-> values other than 0 and 2 are rejected; unloading this driver, or the
-> platform driver while this one is bound, returns a fan at full speed to
-> the EC curve, and the driver rebinds when the platform driver is loaded
-> again. The suspend and shutdown fan reset was not tested on hardware.
-> Built with W=1 and checked with sparse and checkpatch --strict.
-> 
-> Tool use: this driver and changelog were produced by an AI coding
-> assistant, Claude Opus 5.5 through Claude Code, working interactively
-> with the submitter, who directed the work, ran every hardware test
-> above, reviewed the code and is responsible for it. Its code was moved
-> out of the platform driver of earlier versions, which Claude Fable 5.2
-> reviewed for correctness and security (its findings on suspend and
-> shutdown handling are addressed here).
-> 
-> Signed-off-by: Luis Felipe Domínguez Vega <ldominguezvega@gmail.com>
+> The S25FL064K uses the Winbond manufacturer ID and has the same JEDEC
+> ID as the W25Q64, ef4017. Its data sheet (Spansion S25FL064K_00,
+> revision 03) also shows the same status registers: BP0-2, TB and SEC in
+> SR1, CMP in bit 6 of SR2, and it supports Quad Page Program (32h).
+>=20
+> The spansion table is searched before the winbond one, so ef4017 always
+> matches s25fl064k, and the w25q64 entry, which has the locking
+> information since commit 3b1fba74306b ("mtd: spi-nor: winbond:
+> W25Q64JV-Q/N: Fill locking information"), is never used. As s25fl064k
+> has no SPI_NOR_HAS_LOCK, the block protection is never cleared, so on a
+> W25Q64 that ships fully protected, erases and writes silently fail.
+>=20
+> Remove the s25fl064k entry so that ef4017 matches w25q64, whose flags
+> also fit the S25FL064K. Keep "s25fl064k" in spi_nor_dev_ids[] for DTs
+> that use it without "jedec,spi-nor": when the name has no flash_info
+> entry, spi_nor_get_flash_info() falls back to the JEDEC ID.
+>=20
+> The flash is now reported as winbond w25q64 instead of spansion
+> s25fl064k in sysfs.
+>=20
+> Suggested-by: Takahiro Kuwano <takahiro.kuwano@infineon.com>
+> Signed-off-by: Naresh Solanki <naresh.solanki.2011@gmail.com>
+> ---
 
-Acked-by: Guenter Roeck <linux@roeck-us.net>
+Reviewed-by: Takahiro Kuwano <takahiro.kuwano@infineon.com>
 
-Thanks,
-Guenter
+Thanks!
 
