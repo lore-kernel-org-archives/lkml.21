@@ -1,55 +1,52 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
 	t=1797239287;
-	b=GjSfGQPEoCQf+N7leumuKHIjO1De+5ysaO0x30Gy0vttC6WBZY/P+r1vGaOaeE6x53Rm
-	 wqZfg4ATS3DGjhWwuyYBHvKGKh8HDJTQpXFQqBUhJrRqISGTGUrZImRjrC/YMEnyqDn6I
-	 YWrExYVhY7qvlOBRby1FO9vZlS2mJTWfW+frFSDG2l6rc+mtMcAyNVZhbqMLuEqkSHq+W
-	 bANZth00eWABuR1GbH56AunlKRj3t7TOJe8jqxrDuKYFBjG2xxe64Ry4zVkkwENer4bzn
-	 1H3wrXKh5zFkns1rAirJhqQ500npbXlt2JXNyM4CQY/ssxvJU/ph0wSWCaJzmfMY/kQ==
+	b=LhYWdffkuNOu/1NPTQVGswcUk7HeZW/mmcmXtQFrzekPg2p4113XjTe95eOelW5atEiP
+	 MpOLjkiP/EYsBRD/UfDvD12g4ghryI0m9YbkGOnxHYsi/9jYDkXowulLlJnINb8y9vsnG
+	 2bPnTjDHcYpQFsVbPtg/kJXJOEsiGZTWdelW596JF04lxYodjqJdhQpSTndM/TrxrIiwc
+	 fys2xUFpyN4ZH0++QXhh8MXVFPT9qS0lsEW7rbLtoAFyOdCLJSACNHd2nmqG4mfgkmBHA
+	 vPPswUiPmwsWEhufvlYguT8xL79+by24knU5fy61ohuYLzqCE15kPuZiwvfKcXHjAOw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
 	a=rsa-sha256; c=relaxed/relaxed; t=1797239287;
 	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
 	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=EZRF16so9nopPaBysbML2NmGiMAC+JIS6eTfkmHX8E0=;
-	b=jgRnTlABSFcU/Zk67wZTbb5Lke7BC9T8+Q0eUL37FNFr8RIxVM/6zs0dOl+Y+UaKMNAe
-	 58f4tbJBtWlG8bCGijPFXrtYmifz7XCe+8SkbBcMz5f7unS0Lqkd1YVOmM7eutmHkFj8D
-	 670SdDDdqgNR8eNLL0TyVxiRJte8NnkV2RBWOCcqxbBwkXxivZjJEbORLF0NBSZhlTOYe
-	 N5ZZlGfhXWFLdirnd4H37eQp24+jo9O1iVSudrdD4xs6PW2X47UHeyT19r+y1+eJAduWr
-	 RidZ/InCnnklcyxW4W9JTPr0cpRtaX4qHetBnG09Oado+O3NELj/wYZiR00St2MTRNQ==
+	bh=DbK0UcyaN/vv9DIBbZIakoEOqBkGyaVjlP1yr38Px5w=;
+	b=d1pMfKq/xvTBc3spy+Q2wRzv46DWwet6f7HJtTf4UHupTVaHoK/Dkd8SIoh0lNxaaiYD
+	 oDxj6lL9xGFYRIrpMp4NGEqjV8TTc8vdocLSbRimQ5tS0jndF0mA1DtpSqrc++WK30zKw
+	 QqJLnGEFTHr/9XOpIgpXmzTEl7iqGUUvEbSLQ4DvI/qlMmXgTohv52Y8JOfu4LHMeDmnX
+	 43rqcAeDDZvFu/oFN15j6dMdYvgZn7zf12A82UARgOS6nXgQEv668rGGo3OjmVwlJCu2g
+	 qgm76RJ+tZ5RrVnYJdn/k9QdBUS/BVz14JhCbwSkeRvyNaSJE5PESjcgBSq/vf7BcfA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=VIt33Tvg;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="na/q8hcX";
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 377A760753E8;
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 78F566075CC8;
 	Mon, 14 Dec 2026 09:08:07 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=VIt33Tvg
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 7314C1F01D68;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=na/q8hcX
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id A9D991F0180F;
 	Mon, 14 Dec 2026 09:08:06 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
 	s=k20260515; t=1797239287;
-	bh=EZRF16so9nopPaBysbML2NmGiMAC+JIS6eTfkmHX8E0=;
+	bh=DbK0UcyaN/vv9DIBbZIakoEOqBkGyaVjlP1yr38Px5w=;
 	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=VIt33TvgH6z+6ice9MyRx+zSaCSbFnRFWwiBQw1Ie7Ar3Pzp5rhQHCJFXTTTAz3/y
-	 HXGtUo01CoinrsGStzBVpnoLgUlgGzoTnbWcwD7Tg6SIKfJ5kFTtOudHzJ5Cncw1p4
-	 cJI7vZI8/I+z8F6NXmHi1PoGb/DX9I5fEg133kFPezHHcMgZjzcyOoSLHLEKXUUcEV
-	 6gjgpQKCRpvGgipLog4zyYw6fLetYhvuVmUUMf/KsG94xMJGBWM01ussi47Ea9c2mL
-	 epm2m252NPx5Xt7W15k8FKfIY1uzE5X/1XfUmyV71pjAdeAqOGrCUkXw69fibAyRiX
-	 l2VJQmtqz4cJQ==
+	b=na/q8hcXosdmSKKN4wE2u8HBCWRgWIm5eJBo1zm4LJ3+4ZJQYLEr0Nm3hSPIp+xzD
+	 mM8VnS28FQKmqZyx7BXLOtoQ8SQCAwG2EBp7hL4Fe0tG/dhq/HEXc9THb1RC084eng
+	 fRRaNoBgDDQn20LIMT59SMizFtE0LB9BLz3hn4Hl20Q2iGIwPjwNaL7TNRgNICdKi9
+	 iAFleMeZk9Dy5AkxslCZNXJmqtWzW57dWijmMcgqUUTqcZGSQMID18VPJPtSOS/EvQ
+	 rye903qOZ/qVt3cceYyDIkl1hVUrCemq7XJwCIVwVX7pmPoJxzxtkkd5UU+ASLusFw
+	 nueq9bT1n8cmg==
 Date: Mon, 14 Dec 2026 10:08:04 +0100
 From: Krzysztof Kozlowski <krzk@kernel.org>
 To: Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>
-Cc: Jai Luthra <jai.luthra@linux.dev>, 
-	Pratyush Yadav <pratyush@kernel.org>, Sakari Ailus <sakari.ailus@linux.intel.com>, 
-	Mauro Carvalho Chehab <mchehab@kernel.org>, linux-media@vger.kernel.org, linux-kernel@vger.kernel.org, 
-	Tomi Valkeinen <tomi.valkeinen@ideasonboard.com>, Rishikesh Donadkar <r-donadkar@ti.com>
-Subject: Re: [PATCH] media: ti: j721e-csi2rx: Unregister PM notifier first in
- remove()
-Message-ID: <20261214-meticulous-tough-bumblebee-496e74@quoll>
-References: <20261210075621.4178250-1-yuanfuxie@stu.pku.edu.cn>
+Cc: stable@vger.kernel.org, linux-kernel@vger.kernel.org, 
+	Fei Li <fei1.li@intel.com>, Shuo Liu <shuo.a.liu@intel.com>
+Subject: Re: [PATCH] virt: acrn: set up the ioreq handler before /dev/acrn_hsm
+Message-ID: <20261214-mellow-rose-hare-71b1d0@quoll>
+References: <20261209214304.1045803-1-yuanfuxie@stu.pku.edu.cn>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -61,92 +58,77 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset=utf-8
 Content-Disposition: inline
-In-Reply-To: <20261210075621.4178250-1-yuanfuxie@stu.pku.edu.cn>
+In-Reply-To: <20261209214304.1045803-1-yuanfuxie@stu.pku.edu.cn>
 
 
-On Thu, 10 Dec 2026 15:56:19 +0800, Yuanfu Xie wrote:
-> ti_csi2rx_remove() tears down each context with ti_csi2rx_cleanup_ctx(),
-> which releases the DMA channel (dma_release_channel(ctx->dma.chan),
-> taken only when the device is not runtime-suspended) and then calls
-> vb2_queue_release() and video_unregister_device(), while
-> unregister_pm_notifier() only runs after the context loop.  Until then,
-> every PM_SUSPEND_PREPARE broadcast still reaches
-> ti_csi2rx_pm_notifier(), which calls ti_csi2rx_suspend() (a no-op when
-> the device is runtime-suspended) and then ti_csi2rx_drain_dma(); the
-> latter passes the released ctx->dma.chan to
-> dmaengine_prep_slave_single().  dma_release_channel() frees the
-> channel's private resources while ctx->dma.chan keeps pointing at the
-> channel, and the notifier path and remove() take no lock that
-> serializes them against each other.
+On Thu, 10 Dec 2026 05:43:03 +0800, Yuanfu Xie wrote:
+> hsm_init() publishes /dev/acrn_hsm with misc_register() and only then
+> calls acrn_ioreq_intr_setup(), which registers the hypervisor upcall
+> handler (acrn_setup_intr_handler()) and allocates the ioreq_wq
+> workqueue.  ioreq_wq is a file-scope static in drivers/virt/acrn/ioreq.c
+> and stays NULL in between.
 > 
-> Unbinding the driver from a runtime-active device, e.g. while a stream
-> is running, at the same time as a system suspend therefore uses the
-> channel's freed resources and reports use-after-free on a KASAN
-> kernel.  The ordering was pointed out in public review of the series
-> that introduced the notifier, but no fix followed.
+> Once misc_register() has added the device, a process on another CPU can
+> open /dev/acrn_hsm and run the ioctl sequence ACRN_IOCTL_CREATE_VM,
+> ACRN_IOCTL_CREATE_IOREQ_CLIENT, ACRN_IOCTL_DESTROY_IOREQ_CLIENT while
+> hsm_init() is still between the two calls.  ACRN_IOCTL_DESTROY_IOREQ_CLIENT
+> reaches ioreq_pause(), which calls drain_workqueue(ioreq_wq); with
+> ioreq_wq still NULL, mutex_lock(&wq->mutex) dereferences the NULL
+> workqueue and oopses, killing the task that called the ioctl.
 > 
-> Unregister the PM notifier before the contexts are torn down, so no
-> suspend callback can run concurrently with cleanup.  Inside
-> ti_csi2rx_cleanup_ctx(), unregister the video device and release the
-> vb2 queue before dma_release_channel(), so that stop_streaming, called
-> from vb2_queue_release(), does not operate on an already released
-> channel.  pm_runtime_set_suspended() moves to the end of
-> ti_csi2rx_remove(); it only takes effect when runtime PM is disabled,
-> otherwise it returns -EAGAIN without changing the runtime status.
-> No other behavior changes.
+> Trace from the v7.3 KASAN test kernel with an unmodified acrn module; a
+> test module holds hsm_init() for 2 s right after misc_register() and
+> fakes the hypercall returns, so a program on a second CPU can run the
+> ioctl sequence inside the window:
 > 
-> Fixes: ec8d4573c3d5 ("media: ti: j721e-csi2rx: Support system suspend using pm_notifier")
-> Link: https://lore.kernel.org/r/20260520131456.DD9FE1F00893@smtp.kernel.org/
+>   BUG: KASAN: null-ptr-deref in __mutex_lock+0x109/0x1500
+>   Read of size 8 at addr 0000000000000078 by task repro/81
+>   CPU: 1 UID: 0 PID: 81 Comm: repro Tainted: G           O        7.3.0 #1
+>   Call Trace:
+>    <TASK>
+>    __mutex_lock+0x109/0x1500
+>    drain_workqueue+0x28/0x1c0
+>    acrn_ioreq_client_destroy+0x38/0x260 [acrn]
+>    acrn_dev_ioctl+0x9b9/0xed0 [acrn]
+>    __x64_sys_ioctl+0xc6/0x110
+>    entry_SYSCALL_64_after_hwframe+0x77/0x7f
+>    </TASK>
+>   BUG: kernel NULL pointer dereference, address: 0000000000000078
+>   Oops: Oops: 0000 [#1] SMP KASAN NOPTI
+> 
+> 0x78 is &wq->mutex + 0x58 with wq == NULL: the mutex_lock() at the top
+> of drain_workqueue().  On a kernel without KASAN the same call
+> faults and the ioctl task is killed by the oops.
+> 
+> Move acrn_ioreq_intr_setup() before misc_register() so the upcall
+> handler and the workqueue exist before the device node appears.  The
+> failure paths stay correct: when the workqueue allocation fails,
+> acrn_ioreq_intr_setup() releases the upcall handler itself, and a
+> failing misc_register() now rolls both back through
+> acrn_ioreq_intr_remove(), whose destroy_workqueue() is skipped while
+> ioreq_wq is NULL.
+> 
+> Fixes: 72f293de3ff4 ("virt: acrn: Introduce I/O request management")
+> Cc: stable@vger.kernel.org
 > Signed-off-by: Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>
 > ---
-> Tested on Linux 7.4-rc6 (292ac9b693fa) with a KASAN-enabled kernel,
-> under QEMU.  The test kernel has no k3-udma, so the DMA channel is
-> provided by a minimal out-of-tree OF DMA provider stub that hands out
-> one real channel and frees its page-allocated private block in
-> free_chan_resources(), so that memory reuse does not mask the KASAN
-> report.  The device itself is provided by an out-of-tree device-tree
-> module and has no source subdevice, so no video node is registered;
-> the reordered video_unregister_device() and vb2_queue_release() calls
-> only ran in that unregistered, empty-queue state.  The j721e-csi2rx
-> driver itself is compiled unmodified (out-of-tree build of
-> j721e-csi2rx.c, cdns-csi2rx.c and phy-core-mipi-dphy.c taken from the
-> tree).  The device is kept runtime-active by writing "on" to
-> power/control before probe, because the suspend path returns early on
-> a runtime-suspended device.  pm_test is set to freezer, so each
-> suspend attempt runs the suspend notifier and then aborts instead of
-> suspending.  The window between dma_release_channel() and
-> unregister_pm_notifier() is widened by a kprobe module that delays the
-> return of dma_release_channel() by 3000 ms.  With this, the same
-> reproducer reports KASAN use-after-free in 3 of 3 runs on the
-> unpatched driver (one report excerpted below); with only
-> j721e-csi2rx.ko rebuilt with this patch and everything else identical,
-> the same reproducer produces no KASAN report or other warning in one
-> run.  scripts/checkpatch.pl --strict reports no errors or warnings.
+>  drivers/virt/acrn/hsm.c | 10 +++++-----
+>  1 file changed, 5 insertions(+), 5 deletions(-)
+> 
+> Tested in a QEMU/KVM guest on a v7.3 test kernel with KASAN and lockdep,
+> with the acrn module built from the unmodified v7.3 sources (the two
+> hypervisor upcall helpers the guest kernel does not provide are supplied
+> verbatim from arch/x86/kernel/cpu/acrn.c, since CONFIG_ACRN_GUEST is
+> off).  A test module holds hsm_init() for 2 s right after misc_register()
+> and fakes the hypercall returns, so a program on a second CPU can run
+> the open/ioctl sequence inside the window: the report above came out in
+> 3/3 runs with the unmodified module.  With this patch applied the same
+> test gave no report in 1/1 run and the test program exited normally.
+> The module builds with no warnings before and after the patch (extra
+> kbuild warnings enabled); checkpatch --strict is clean.  The hsm_init()
+> order is the same on master b83b037f934e, where the patch applies.
 > 
 > A reproducer is available privately on request.
-> 
-> [   15.532752] lc,stub-dma 10000800.dma-controller: stub: priv free ffff88800b6cc000
-> [   15.532882] kprobe_widen: [1] widening window after dma_release_channel() by 3000 ms on CPU 0
-> 	...
-> [   15.768015] BUG: KASAN: use-after-free in stub_prep_slave_sg+0x2e/0x60 [stub_dma]
-> [   15.768028] Read of size 4 at addr ffff88800b6cc000 by task sh/91
-> 	...
-> [   15.768063] Call Trace:
-> 	...
-> [   15.768159]  stub_prep_slave_sg+0x2e/0x60 [stub_dma]
-> [   15.768166]  ti_csi2rx_drain_dma+0x121/0x210 [j721e_csi2rx]
-> 	...
-> [   15.768194]  ti_csi2rx_pm_notifier+0x1ba/0x440 [j721e_csi2rx]
-> [   15.768205]  notifier_call_chain+0x5d/0x1e0
-> 	...
-> [   15.768220]  blocking_notifier_call_chain_robust+0xb7/0x120
-> 	...
-> [   15.768237]  pm_notifier_call_chain_robust+0x1d/0x40
-> [   15.768243]  pm_suspend+0x167/0x3c0
-> [   15.768248]  state_store+0x86/0xf0
-> ---
->  .../media/platform/ti/j721e-csi2rx/j721e-csi2rx.c | 15 +++++++--------
->  1 file changed, 7 insertions(+), 8 deletions(-)
 > 
 
 You sent multiple independent patches, to multiple independent
