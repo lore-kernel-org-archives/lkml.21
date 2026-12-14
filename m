@@ -1,76 +1,111 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=51.210.91.48
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=205.220.180.131
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797249874;
-	b=so/Y1vhZvkU6YKJ6olm1rmG7DXfanlfoV9yza4820yg72bEsIUkgJn7l0D20Urvd7b9O
-	 87Um6BV2z7ZvxUm0AG6dffu0xWSxTvq+OwhgBWr8WR/NFvRVM8vEwbRj0Mmcb0mBw7cyt
-	 lzTMUhAdBpQtna6Ay4fGIUZV/Mfz2Zbc2IT9BONh6KXOc1zFPOKu+WzxEdcLVeYYfe2wW
-	 dHLTj8b4Hghn2cwUVtl2OplU9D7CL/vSlAf3A2Ci3NeSIVjsiBXguTagFAm8SGHrAWNmf
-	 Bp0WwlnTwxMlV7/k29lpnwDbH4rFp6SIGkdDJtJMr3o5gkdDF+tMmVnjbURGflVgSFw==
+	t=1797249891;
+	b=pUWhf1CLNIgg6rE7qB4IgDm0CgTU7wlx++/rW6Ku0OxPeeLUE068rMGj+wblADKxzEsh
+	 wYOdX3+/hClk1yixHuDMnf8LX5WOxl3Zk0nfmEhTdyl6e7yCCisQ//LNnUSwYNpa1ZrK6
+	 cOtlGNeguah7XmTdDJ+iUPlUGa+dKvlvPhC+FLobLDnil6IllgxIw+/xyc0+xkUUHL156
+	 5rCWy8eCEXzFQmBrHF+89QWdeiRtpqEbg41k8xBIm6Ub1hecoUfdlqAwfSaGRJdJ3TP3e
+	 JNOyq+D1nuHJArrx6svOF5qj1YtL6/YyjykQyCD3hviYn8i+NKjdj99rEYNFu+RF2ow==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797249874;
-	h=DMARC-Filter:Received:Received:Received:Received:X-OVh-ClientIp:From:
-	 To:Cc:Subject:Date:Message-ID:In-Reply-To:References:MIME-Version:
-	 Content-Transfer-Encoding:Content-Type:x-ovh-tracer-id:X-VR-SPAMSTATE:
-	 X-VR-SPAMSCORE:X-VR-SPAMCAUSE:DKIM-Signature;
-	bh=m0bp9Te7dnavRNccoc1DDAxjZe1e8Mk9NdJoA47hW8U=;
-	b=geSqj6C54H0eifmX6+Ch5kXAkESYQYWRoZ1IgWz31KzDs4snouqiVrovEI++Ex6hUhu4
-	 lhzSbEjYBjrxHawelEXFgxZfkkv1zkLoRsatJ8wWewIXBe6lL1yr+vLUjYk9vjkwX5lq5
-	 YiPtDtcMpuSOV6jv60HxKwv2Dx8S6BLGqytBuOdIbVCb7j4aBNRiDpWF1I/8eYEHsN2A4
-	 0be4bdtAPhjDz+fYejPHSTpvigYdfCkL0keBxw5NhF+xqjis0QACWj68KLZIYK7UGaJEg
-	 WAZMgTnMK/8GDSM6wQHU3S+quvINCbmbin21DUOz78jCyer6R3cULo6yfYRMqav/ExA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797249891;
+	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:
+	 DKIM-Signature:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:X-Received:Received:Message-ID:
+	 Date:MIME-Version:User-Agent:Subject:To:Cc:References:
+	 Content-Language:From:In-Reply-To:Content-Type:
+	 Content-Transfer-Encoding:X-Proofpoint-Spam-Details-Enc:
+	 X-Authority-Analysis:X-Proofpoint-ORIG-GUID:X-Proofpoint-Spam-Info:
+	 X-Proofpoint-GUID:X-Proofpoint-Virus-Version:
+	 X-Proofpoint-Spam-Details;
+	bh=ht25l4nk+ez6n8awLhW2Up7fgN/kUWUWsn7uDi78lqU=;
+	b=d0PHB1MjcxMyz7OWy+R/Kx3FTglngP5hKlI2Oq/fTqf2r9eJ6Fy4yjQMDZ14eNYJ/ZY/
+	 pX1UzNvboo3ue2wpfCbK1CoBH7oTdThSDuMhKFHUR6kxBq31S/2hpd9FF27FWI6TXI2PE
+	 ZSbfPgGkSo3fWflnnXCpdNxc+V5T07bxqxlKE34gemDEsXogqc/u2McZSkaAGBPfxoIf0
+	 ffm8gDy1E6bXsTLj9zUYEXJeXJCTRLjYEi6Zojx104sMbJasrLyeTq8LQj407TO+Sf/vF
+	 t/Tym4YQFc+7OjB6YTskugHQ0D8FXxOpiLhPt1VtAjDJeA8hl1ae405to+IvqUX2gcw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=none header.from=pixelcluster.dev;
-	spf=pass smtp.mailfrom=pixelcluster.dev;
-	dkim=pass header.d=pixelcluster.dev header.i=@pixelcluster.dev header.a=rsa-sha256 header.s=ovhmo-selector-1 header.b=wjUTGC9c;
-	arc=none smtp.remote-ip=51.210.91.48
-Received: from smtpout9.mo539.mail-out.ovh.net (smtpout9.mo539.mail-out.ovh.net [51.210.91.48])
+	dmarc=pass header.from=oss.qualcomm.com;
+	spf=pass smtp.mailfrom=oss.qualcomm.com;
+	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=BfNDN+zL;
+	dkim=pass header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=NAODrSqm;
+	arc=none smtp.remote-ip=205.220.180.131
+Received: from mx0b-0031df01.pphosted.com (mx0b-0031df01.pphosted.com [205.220.180.131])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9D428606A31D
-	for <linux-kernel@vger.kernel.org>; Mon, 14 Dec 2026 12:04:33 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9D428606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=pixelcluster.dev
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=pixelcluster.dev
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1E408606A31D
+	for <linux-kernel@vger.kernel.org>; Mon, 14 Dec 2026 12:04:49 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 1E408606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.qualcomm.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oss.qualcomm.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=pixelcluster.dev header.i=@pixelcluster.dev header.a=rsa-sha256 header.s=ovhmo-selector-1 header.b=wjUTGC9c
-Received: from director6.derp.mail-out.ovh.net (director6.derp.mail-out.ovh.net [79.137.60.226])
-	by mo539.mail-out.ovh.net (Postfix) with ESMTPS id 4jnzPP5tKyz43Jy;
-	Mon, 14 Dec 2026 12:04:25 +0000 (UTC)
-Received: from director6.derp.mail-out.ovh.net (director6.derp.mail-out.ovh.net. [127.0.0.1])
-        by director6.derp.mail-out.ovh.net (inspect_sender_mail_agent) with SMTP
-        for <arunpravin.paneerselvam@amd.com>; Mon, 14 Dec 2026 12:04:25 +0000 (UTC)
-Received: from mta7.priv.ovhmail-u1.ea.mail.ovh.net (unknown [10.110.54.215])
-	by director6.derp.mail-out.ovh.net (Postfix) with ESMTPS id 4jnzPP4r4lz45x0;
-	Mon, 14 Dec 2026 12:04:25 +0000 (UTC)
-Received: from pixelcluster.dev (unknown [10.1.6.0])
-	(Authenticated sender: nat@pixelcluster.dev)
-	by mta7.priv.ovhmail-u1.ea.mail.ovh.net (Postfix) with ESMTPSA id DA16CB82238;
-	Mon, 14 Dec 2026 12:04:24 +0000 (UTC)
-Authentication-Results:garm.ovh; auth=pass (GARM-95G001c73b1e3f-eeeb-4990-91e3-299c3c54a34a,
-                    6F401B2A3A5E10C823EF55039F5B36B10068E647) smtp.auth=nat@pixelcluster.dev
-X-OVh-ClientIp:141.95.41.139
-From: Natalie Vock <nat@pixelcluster.dev>
-To: intel-xe@lists.freedesktop.org, dri-devel@lists.freedesktop.org,
- Matthew Brost <matthew.brost@intel.com>
-Cc: Carlos Santa <carlos.santa@intel.com>, Ryan Neph <ryanneph@google.com>,
- Arun Pravin <arunpravin.paneerselvam@amd.com>,
- Matthew Auld <matthew.auld@intel.com>,
- Maarten Lankhorst <maarten.lankhorst@linux.intel.com>,
- Maxime Ripard <mripard@kernel.org>, Thomas Zimmermann <tzimmermann@suse.de>,
- David Airlie <airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>,
- linux-kernel@vger.kernel.org,
- Thomas =?UTF-8?B?SGVsbHN0csO2bQ==?= <thomas.hellstrom@linux.intel.com>,
- Niranjana Vishwanathapura <niranjana.vishwanathapura@intel.com>
-Subject:
- Re: [PATCH v8 06/29] drm/ttm/pool: Keep chunks self-aligned when resuming an
- interrupted restore
-Date: Mon, 14 Dec 2026 13:04:24 +0100
-Message-ID: <8lVuIgB_R5Cuyiv-tp7AJA@pixelcluster.dev>
-In-Reply-To: <20261211065042.961733-7-matthew.brost@intel.com>
-References:
- <20261211065042.961733-1-matthew.brost@intel.com>
- <20261211065042.961733-7-matthew.brost@intel.com>
+	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=BfNDN+zL;
+	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=NAODrSqm
+Received: from pps.filterd (m0279869.ppops.net [127.0.0.1])
+	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BEBHZfW1966775
+	for <linux-kernel@vger.kernel.org>; Mon, 14 Dec 2026 12:04:49 GMT
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
+	cc:content-transfer-encoding:content-type:date:from:in-reply-to
+	:message-id:mime-version:references:subject:to; s=qcppdkim1; bh=
+	ht25l4nk+ez6n8awLhW2Up7fgN/kUWUWsn7uDi78lqU=; b=BfNDN+zL36o6K5Yc
+	fWzfR1H9hqX38qz1u2HytiKvdeYzXioaBItkYoIbjxzekpmTHox2tRBDbLSDO5re
+	5exfUl53MtAzhkA2mQNJCh1lmd3ROFP1aZU8GWvD9pJVlBzFaBMPBS9NRPsT4LUD
+	b8qjqv9ReLmYQPkb2XWeLFg0FDcEBIoUqChXSyn34ubdSnHS4IDc8WGYhwQ9lEcl
+	Uc1Ooi3SRrhmw95QMNcAIZcfjzA6y+sk1QguG4kPxQHUIgKDE2Iu/hb/Mk/lVx36
+	g+RHC6j8/vnyLp4jqst3/ORzDE1uX/VY5hYA+yJ+a8yGHVJbqd60YyUMqiK+mOBD
+	0sAZtQ==
+Received: from mail-vs1-f72.google.com (mail-vs1-f72.google.com [209.85.217.72])
+	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jjdnu8ktf-1
+	(version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
+	for <linux-kernel@vger.kernel.org>; Mon, 14 Dec 2026 12:04:48 +0000 (GMT)
+Received: by mail-vs1-f72.google.com with SMTP id ada2fe7eead31-7db061f9f1eso109430137.1
+        for <linux-kernel@vger.kernel.org>; Mon, 14 Dec 2026 04:04:48 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=oss.qualcomm.com; s=google; t=1797249888; x=1797854688; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:in-reply-to:from
+         :content-language:references:cc:to:subject:user-agent:mime-version
+         :date:message-id:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=ht25l4nk+ez6n8awLhW2Up7fgN/kUWUWsn7uDi78lqU=;
+        b=NAODrSqm9boiZadHE8aPVC4CZqAxpLzWh1bk1gGusF5yXd3pzf1KxVSGpsEVwZRhu3
+         JJT9sjhh+aoPyh7LM9EB6hS8lbquOSwK2MGdQm4AVe7aqv6/lQSG2rIDObwhfvVLcivL
+         OARG1Gh6VzPfVhlAcJ572VpR79n9ik1ZA5yieSQxKPHTBH2XsijrMzcC0TdR7PAcGs4m
+         NAb9FzJLbPwBtR4foJ5VZViPLtwXGNvePUfUYJU95auVgMx1eG8jCon5DM8ef4dxswux
+         JKHbG/mzFCZ1wHJfkjsjYtY4axMREmooDdSzJUiFQC5dQoLcaVSFGa2FxvLDp229sTqE
+         HHZw==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797249888; x=1797854688;
+        h=content-transfer-encoding:content-type:in-reply-to:from
+         :content-language:references:cc:to:subject:user-agent:mime-version
+         :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=ht25l4nk+ez6n8awLhW2Up7fgN/kUWUWsn7uDi78lqU=;
+        b=YLZIPpKdwjI1458B2NGj/nhY2iTI+eXjuPCVjP0q+Cip++0eXt/lpeq/UFtz5tPjoZ
+         +gbzH7gpjrqOKqOx0+57NTVeTcTdDeZcGP6jWsFpi2adXfHFTMHkhUD+nukH8/mtfTtU
+         UiYpj0uGWdwHTEG6yabbz/sEmKJjqeMT6AG0oqPIV8V5ZL6KQ0uQJhQd7N6D3Bm7oa/K
+         1YwfwfMXv6hkqU9EzdiSndjN2ErAjXDWh4VUd8eIrYBJCoG2zJx97R9pvcf4FFd7ZPxE
+         EAt06oeT93skAnh0C2zEvRFzD01ArhAP2x15M/8oocjMtRSZFu4yajmKbqdshltCmxBg
+         S6Gw==
+X-Forwarded-Encrypted: i=1; AL+hErGC9GcE7PDh7A+pjjW64sKaC1IwOiHwdD45CSybrkVy0irP5oeegvFAi4tt3hAGKhfaLHoBP/FAapHaCDw=@vger.kernel.org
+X-Gm-Message-State: AB4q+uE7iSViKZIZMxPNOthgbsibv2Q+oNbh9cCgSCQts4dTmMWy2r0N
+	YVClFmFj2qqxLt+PXm2AEbPuOdIZzOVc3zU56FU7yAlS03BZ9joGpm6R3IZBQLJ5ZXvWYKhbiJ8
+	ZYTxyTkncL0aPOJCYxiYMzeXN0kJObKOCy8Dbdh/NvfwmPGyTSVhjY7r+rAZA2rekDKQ=
+X-Gm-Gg: AZFdTZemE6zb78QD8ty7NsqxB0Wi/1FTvL7LmQT553BF4f4Kp//b2Vq/QY2Xr+T8B3S
+	yCyeWQpQNqQYoBMN71bd5mPHgLH8GbTWIvTzKng+SgJcRkfJ35o/puPJh5CH78TrHz+tQ8/0si1
+	fA1w5Xf/3HUG0bUJPdOyL1Su2sYoIcxAS+OjZVkBaEf+YT9YqQqv01O+mB3xyRdW4ZHSQE5y9NU
+	VLS7+bYY86KKa+Lz/uK133XHr93YWMKc4O95mYk+7dJLyauF0vOa4+z8E1tFdE4br2QZ4hOatWM
+	dxvLHuTNJkg1aOUhSeV1SqsJ6XgxuRV16sHCt/inkBPaugZQ1QpXWU7MGcV6rR5+3iS/8jmiMNZ
+	pI8JSXBuwYZUQN6uAwudekXgvuCzG5AYHfjpAuZl3B7aMDV6MHC+8hBTP9NtgaGgQFnp3//k=
+X-Received: by 2002:a05:6122:c8a:b0:5c9:91ba:5d7a with SMTP id 71dfb90a1353d-5f17c848823mr3777938e0c.1.1797249888141;
+        Mon, 14 Dec 2026 04:04:48 -0800 (PST)
+X-Received: by 2002:a05:6122:c8a:b0:5c9:91ba:5d7a with SMTP id 71dfb90a1353d-5f17c848823mr3777901e0c.1.1797249887669;
+        Mon, 14 Dec 2026 04:04:47 -0800 (PST)
+Received: from [192.168.226.72] ([178.235.128.140])
+        by smtp.gmail.com with ESMTPSA id a640c23a62f3a-c5601788f61sm171150566b.18.2026.12.14.04.04.45
+        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+        Mon, 14 Dec 2026 04:04:46 -0800 (PST)
+Message-ID: <9a767a96-4526-48a1-9b90-b0efe4ad1862@oss.qualcomm.com>
+Date: Mon, 14 Dec 2026 13:04:44 +0100
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -80,108 +115,105 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: quoted-printable
-Content-Type: text/plain; charset="utf-8"
-x-ovh-tracer-id: 15801160768850846012
-X-VR-SPAMSTATE: OK
-X-VR-SPAMSCORE: -100
-X-VR-SPAMCAUSE: dmFkZTF5Ydvj0BzbZCneoCT8RQ5zamXonlQ1zVdgrTbgWAmm0j/eI4K4oFRzv7u+hUQ58Kz9gNhsRAiD6Ht7vj5N6ixmrTAJ6uiu+sj/JD3Nh/y9c/xJLXDlNadDH2Wm+SBWH67hGTOyK8t+tDdy2DIYpwL32SW4H1WNEKL9W4KmlVBfuaZMQis1vBlivrHLcOydrEXFUhvq3WjFUf+XfPQ0/7V71yoZ2qieHHaDq45gypaZ9MCSIgkd9KsSUankMF9w3QNasytpyf8+wxObA++VJf3900FtdHY18rB0sG1Ui42pAaQmTu41E5NQxqrKKR5tyQSwbBTTsbDrOO2iCbfmKmNTYa2VyefNpmC5cLPGfFLY2gIX+LvWVMxbdVH8broCZDS+kvy1oAaQZn11av0EdWbaIL90RXf3woKLw+C34pFApqVCrgWcRQK1pyU9rwKWQwS9AFg/hD5aJhu9NsR1Wy6jfLiWXUPdBGDZ/5uHBXpkc1wbIqTNpCh5nYFzpapsTRFSKUjhDpK7nznFVHrhDC6Jqt41P71XTQt2gc6/tVfOXHvmMCCrg/SfHnot/LjFrkn8H5ogR9qvXx57s99nGU5VRcobyGW1MCU+w5TblYTuN1kVCrlUjpLz2kc9ON2aVFDTMOm+lrR58OQwmVs4aVVhSEH9sCYSPuEKXFUDrT4MuA
-DKIM-Signature: a=rsa-sha256; bh=m0bp9Te7dnavRNccoc1DDAxjZe1e8Mk9NdJoA47hW8U=;
- c=relaxed/relaxed; d=pixelcluster.dev; h=From; s=ovhmo-selector-1;
- t=1797249866; v=1;
- b=wjUTGC9cU2I3p6ijQ4i6+ZJ8lg+j8gGxtajgr9gv27TUW/YtLjgoz23ypP4LvBpLW8Jw9c+R
- Uz0Vle14FIqWx/Jqho8qi+WlcceBnL2FB1ftOq4h0d1hnEaGKfGxv9gqKg90DZyAofk5HDqrttN
- mbXPCm5pGGtGwWYFHLj0xvALUQhfLwHbN3QNiqelCUT/Z3z2HeUXrnctUab0PPQR0dkQm5FR7Do
- W1qq7BG7IfIK2OhAcxUw03dJMaBsj1hGh4lJRGVS/hxNJ/KI82F7KnFPXeZKU+E4KULlvT4VhFp
- zNMvfO3OfHiNrJ0DbBr+nRMScDRk2ENNU01qr3I1AiwuQ==
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH 1/2] soc: qcom: mdt_loader: Fix segment bounds check
+ overflow on 32-bit
+To: Abel Vesa <abel.vesa@oss.qualcomm.com>,
+        Bjorn Andersson <andersson@kernel.org>,
+        Konrad Dybcio <konradybcio@kernel.org>,
+        Abel Vesa <abelvesa@kernel.org>, Andy Gross <agross@kernel.org>,
+        Jeffrey Hugo <jeffrey.l.hugo@gmail.com>
+Cc: Jeff Hugo <jeff.hugo@oss.qualcomm.com>, linux-arm-msm@vger.kernel.org,
+        linux-kernel@vger.kernel.org, Sashiko <sashiko-bot@kernel.org>
+References: <20261206-mdt-loader-overflow-v1-0-9bf8e7781247@oss.qualcomm.com>
+ <20261206-mdt-loader-overflow-v1-1-9bf8e7781247@oss.qualcomm.com>
+Content-Language: en-US
+From: Konrad Dybcio <konrad.dybcio@oss.qualcomm.com>
+In-Reply-To: <20261206-mdt-loader-overflow-v1-1-9bf8e7781247@oss.qualcomm.com>
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 7bit
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjE0MDA0NyBTYWx0ZWRfXydTULvgCxe/j
+ X7q9AI11y5LNcBjsolu1zYYXsSDHdcKaPgTHHqq1v9Sn+M9VspjxKozDGCdxsIVpEXNFlJc363c
+ Dqemh/yHByWTZzC0KAGhVSim58Vu1X0c+ocEWU1FyqRXBaLlVfZ5VQCLhZGf+7lf9qgF6qvYDuo
+ PzhTFXurd4o3i3eziXpmqpPw/sJUbOq1Hws5SYRR4f3HKE1saVOzMeOETTsOo1wtGnkAWR4/64D
+ TQAviU0AlVl5plmWKjCXRAiY7ipEQW+35ygbvu3BNCH8CZv5xNpTClYjQ3LusrKG4ly1Gfs1Mmk
+ cfyAihSqEt1NaDHBtKxmdpdP4PbfPhCELYgwhyrZ07IsGjtxPGsa0nRCsj4VUULvyXfY7ejz51D
+ j6JVdZohrZJbUvC4taZr5H9OPBcgfFVXWD7G9Cl9UqM06IW7RY7Dh4DpvMErFlsrrGBRA5mhKqi
+ ZZ7YW+p/rzg/moj2ycw==
+X-Authority-Analysis: v=2.4 cv=KqzYSmWN c=1 sm=1 tr=0 ts=6b1fdb60 cx=c_pps
+ a=DUEm7b3gzWu7BqY5nP7+9g==:117 a=PRfkaYvzSr8QmIIGAkY2Sg==:17
+ a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10 a=s4-Qcg_JpJYA:10
+ a=VkNPw1HP01LnGYTKEx00:22 a=u7WPNUs3qKkmUXheDGA7:22 a=_glEPmIy2e8OvE2BGh3C:22
+ a=c92rfblmAAAA:8 a=VwQbUJbxAAAA:8 a=EUspDBNiAAAA:8 a=tDHUFU1o0ahlA1uDPosA:9
+ a=QEXdDO2ut3YA:10 a=-aSRE8QhW-JAV6biHavz:22 a=GvGzcOZaWPEFPQC_NcjD:22
+X-Proofpoint-ORIG-GUID: zLIVayGX3QIPL1g1KtAy_-TVLOQP4YFt
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjE0MDA0NyBTYWx0ZWRfX6T4G8+dqHagX
+ 6wv/xvG3FZJYNFamk/Ugvsfc99NVw60XhumQCiRWYucX6OP65U8InoqGLPXdArgCC3NOA/C0e2G
+ In1Y5MpBoWvAEAMN4fY7PeuVo2mjlTg=
+X-Proofpoint-GUID: zLIVayGX3QIPL1g1KtAy_-TVLOQP4YFt
+X-Proofpoint-Virus-Version: vendor=baseguard
+ engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
+ definitions=2026-12-14_03,2026-12-12_02,2025-10-01_01
+X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
+ spamscore=0 suspectscore=0 phishscore=0 impostorscore=0 priorityscore=1501
+ bulkscore=0 lowpriorityscore=0 clxscore=1015 malwarescore=0 adultscore=0
+ classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
+ reason=mlx scancount=1 engine=8.22.0-2612040000 definitions=main-2612140047
 
-On Friday, 11 December 2026 07:50 Matthew Brost wrote:
-> __ttm_pool_alloc() fills a tt with a non-increasing order walk starting
-> at MAX_PAGE_ORDER, so every order-k chunk lands at a 2^k-aligned offset
-> in the tt. ttm_pool_restore_and_alloc() however may be interrupted
-> (e.g. -EINTR from ttm_pool_restore_commit()) and later resume
-> __ttm_pool_alloc() at a non-zero offset. The walk then restarts at
-> MAX_PAGE_ORDER, bounded only by the number of remaining pages, and can
-> place a large chunk at an unaligned offset (e.g. an order-9 chunk at
-> offset 256 after an order-8 fallback).
->=20
-> That is harmless today, but upcoming defragmentation support relies on
-> chunks being self-aligned to borrow whole chunks from an old tt at the
-> same offset. Cap the starting order by the alignment of the offset being
-> resumed at, which keeps the invariant at negligible cost: at worst an
-> interrupted restore misses a single larger order.
->=20
-> Cc: Carlos Santa <carlos.santa@intel.com>
-> Cc: Ryan Neph <ryanneph@google.com>
-> Cc: Natalie Vock <nat@pixelcluster.dev>
-> Cc: Arun Pravin <arunpravin.paneerselvam@amd.com>
-> Cc: Matthew Auld <matthew.auld@intel.com>
-> Cc: Maarten Lankhorst <maarten.lankhorst@linux.intel.com>
-> Cc: Maxime Ripard <mripard@kernel.org>
-> Cc: Thomas Zimmermann <tzimmermann@suse.de>
-> Cc: David Airlie <airlied@gmail.com>
-> Cc: Simona Vetter <simona@ffwll.ch>
-> Cc: dri-devel@lists.freedesktop.org
-> Cc: linux-kernel@vger.kernel.org
-> Cc: Thomas Hellstr=C3=B6m <thomas.hellstrom@linux.intel.com>
-> Signed-off-by: Matthew Brost <matthew.brost@intel.com>
-> Reviewed-by: Niranjana Vishwanathapura <niranjana.vishwanathapura@intel.c=
-om>
+On 12/5/26 11:26 PM, Abel Vesa wrote:
+> qcom_mdt_load_no_init() makes sure that each loadable segment fits in
+> the memory region by checking:
+> 
+> 	offset + phdr->p_memsz > mem_size
+> 
+> On 32-bit platforms, offset is a 32-bit ssize_t and p_memsz is a u32,
+> so the sum is computed in 32 bits and can wrap around. A segment with a
+> large enough p_memsz then passes the check, and the memset() that clears
+> the part of the segment not backed by the file writes far beyond the end
+> of the memory region.
+> 
+> With LPAE, the offset itself is also truncated, as it is computed from
+> a 64-bit phys_addr_t, so a segment below the memory region can even
+> pass the offset < 0 check.
+> 
+> Do the bounds check in 64 bits, where neither can happen, and only then
+> compute the offset into the memory region.
+> 
+> Fixes: 7f0dd07a9b29 ("remoteproc: qcom: mdt_loader: Refactor MDT loader")
+> Reported-by: Sashiko <sashiko-bot@kernel.org>
+> Closes: https://sashiko.dev/#/bug/linux-f20c72c2-eeec-496e-8e64-0d17d216e416
+> Signed-off-by: Abel Vesa <abel.vesa@oss.qualcomm.com>
 > ---
->  drivers/gpu/drm/ttm/ttm_pool.c | 14 +++++++++++++-
->  1 file changed, 13 insertions(+), 1 deletion(-)
->=20
-> diff --git a/drivers/gpu/drm/ttm/ttm_pool.c b/drivers/gpu/drm/ttm/ttm_poo=
-l.c
-> index 1b5bea248bc6..e12ec266c289 100644
-> --- a/drivers/gpu/drm/ttm/ttm_pool.c
-> +++ b/drivers/gpu/drm/ttm/ttm_pool.c
-> @@ -964,6 +964,8 @@ static int __ttm_pool_alloc(struct ttm_pool *pool, st=
-ruct ttm_tt *tt,
->  		.page_caching =3D tt->caching,
->  		.allow_pools =3D true,
->  	};
-> +	pgoff_t off =3D tt->num_pages - alloc->remaining_pages;
-> +	unsigned int start_order =3D MAX_PAGE_ORDER;
->  	gfp_t gfp_flags =3D GFP_USER;
->  	pgoff_t caching_divide;
->  	struct page *p;
-> @@ -985,7 +987,17 @@ static int __ttm_pool_alloc(struct ttm_pool *pool, s=
-truct ttm_tt *tt,
-> =20
->  	it.gfp_flags =3D gfp_flags;
-> =20
-> -	for (it.order =3D ttm_pool_alloc_find_order(MAX_PAGE_ORDER, alloc);
-> +	/*
-> +	 * Keep chunks self-aligned (an order-k chunk at a 2^k-aligned offset):
-> +	 * the order walk below is non-increasing, so that holds as long as it
-> +	 * starts at an order @off is aligned to. @off is only non-zero when
-> +	 * resuming an interrupted restore, which would otherwise restart at
-> +	 * MAX_PAGE_ORDER and could place a large chunk at an unaligned offset.
-> +	 */
+>  drivers/soc/qcom/mdt_loader.c | 12 +++++++++---
+>  1 file changed, 9 insertions(+), 3 deletions(-)
+> 
+> diff --git a/drivers/soc/qcom/mdt_loader.c b/drivers/soc/qcom/mdt_loader.c
+> index 0d55e9e0af3f..0009e9a03e17 100644
+> --- a/drivers/soc/qcom/mdt_loader.c
+> +++ b/drivers/soc/qcom/mdt_loader.c
+> @@ -346,7 +346,7 @@ int qcom_mdt_load_no_init(struct device *dev, const struct firmware *fw,
+>  	const struct elf32_hdr *ehdr;
+>  	phys_addr_t mem_reloc;
+>  	phys_addr_t min_addr = PHYS_ADDR_MAX;
+> -	ssize_t offset;
+> +	size_t offset;
+>  	bool relocate = false;
+>  	bool is_split;
+>  	void *ptr;
+> @@ -396,13 +396,19 @@ int qcom_mdt_load_no_init(struct device *dev, const struct firmware *fw,
+>  		if (!mdt_phdr_loadable(phdr))
+>  			continue;
+>  
+> -		offset = phdr->p_paddr - mem_reloc;
+> -		if (offset < 0 || offset + phdr->p_memsz > mem_size) {
+> +		/*
+> +		 * Do the math in 64 bits, as the offset and the end of the
+> +		 * segment might not fit in a size_t on 32-bit platforms.
+> +		 */
 
-This somewhat of a more general comment and applies to more of the
-series, but the comments in a lot of places are fairly wordy but end up
-mostly just re-explaining what the code does (I'm assuming you used
-LLMs for a lot of this series?).
+I don't think it warrants a comment but I'm not entirely opposed to
+it either
 
-=46or example, this comment here could simply be replaced with
-/* Defragmentation relies on page offsets being aligned to their size */
-and convey more useful information (the reason why placing chunks at an
-unaligned offset matters in the first place wasn't mentioned in the
-original comment at all!)
+Reviewed-by: Konrad Dybcio <konrad.dybcio@oss.qualcomm.com>
 
-Natalie
-
-> +	if (off)
-> +		start_order =3D min_t(unsigned int, start_order, __ffs(off));
-> +
-> +	for (it.order =3D ttm_pool_alloc_find_order(start_order, alloc);
->  	     alloc->remaining_pages;
->  	     it.order =3D ttm_pool_alloc_find_order(it.order, alloc)) {
->  		/* Acquire a page (pool / system) for this order. */
->=20
-
-
-
-
+Konrad
