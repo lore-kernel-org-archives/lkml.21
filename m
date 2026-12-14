@@ -1,79 +1,59 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797206618;
-	b=q1iiKX3v71dmPlwrhersFLS7wt/E0lcyTVCgMv+sBFhjUzKXVhSRLC0KLK5eSXlLXcES
-	 oZsazwptOnF2o55ox3Y44MO20NQsTUXaTtKxkqsmdwk6bB+nfUPgl0UVCROgAuEiXXqSk
-	 /j1IzM6F+MxzjI6EIoqIdD2lcJIWyrUSTfdFBb25Uky4g6cFtsZFaHy5Y1s8H7dVXPFUA
-	 CgP5ixMjFk4LXikJRHNhJmGer0Dp1P2nGyjHC+PV1FDVkT9/DqDObhGksDvQp4WsY5RKk
-	 DoYk1Jwgz6IF97E7DNR+ejzgFAOaXAdyUfQVbKor5TfuuKJ572WGB31hx8+219vbksA==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797206618;
-	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
-	 Content-Type:Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=TGvnT+tdU5/xDCCw4vIfwwF4DYXe6Jd7qNCAHqdagQY=;
-	b=TKkt9MDjBWYN0695vU6t7qdBfUa93AB+/ZLU8YSNRKglZxfCUQxccFki8vjvLFGh+rv2
-	 +MPwQGdQ9pSKdU7tydOjz5yc2HZoHyx6OoVghOz8il3YzL+RM3VIv/+vtYoffG/E0p4nH
-	 qjv4puETRVoX2xnbOAveNvNwjOPRZeZRdBjMt7nMcZlDIca42i6dk/NFdK2bxQaBWc2Me
-	 RhtGTqFiNPnyA99HIVYoWQGanD7+EVHTRW2YE07T2+lD2cck3UD+u4gwF4Bo2y7waDU/k
-	 PToUOapSk3kHvnyjRb4OHwlXD4IWIMRcUroFcwHvHLSr5Rs4Fws7irt4HZ6qDvR3BEw==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=DoTxy2qd;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1797206664;
+	b=XPPhOTPosCcIaWk9bflol3rcCIKKl+zjTK39ZKVSNBA/jgNEEoadqJdQexmgrwEg/Hb8
+	 4GXuw7MhnBOagBEdyHQ908hef24eREu7avU98MhPbofR2+/UgoD5Nl2uZOaUh3R1/QoSQ
+	 I9ldtsWbf3gycxCyf52QO9s1gsS3JMCuGmtu2M5fwh0uCCBCU+wNWaGe1OI1gpmVnWZuq
+	 sd6PW5EjrtLoct25fs+msDZgltEQt7ARo3cOb+M/MtDnUYekVq+PEbQv/S/mEe2M15F6a
+	 H8bO/G4+O3+XUXoh+gveM+XLlr43FShuzusDkQlmYxpeyFVVWNgl7mo3s4138ksaa2w==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797206664;
+	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
+	 MIME-Version:Content-Transfer-Encoding;
+	bh=DaFrFlC77Us046xNmfgt6zuPfhH2YmMMntYb6A7achI=;
+	b=NXz24AVyFUI09KDwNh5RAwY4iZCNQf2Afgj2V8MaQWYGrPVSUTGiDbEASMqf/SeLP/Yt
+	 2UykQc7rKcfSOrqWlctD76SwTKSwJtQlq7I2EJY5F6ETdupAh+/hUO/cYB97WHX13nWNL
+	 uEj/IkjUQg6U45Hd/OF7PRg7VH2lGF97q+7dySUch8Qn+BPoA0qXzUdv3Ciuqo/DDgnlt
+	 /dY0YLxRU11WmDjx0JIzW5Rj7vX+28q9C90SnC3w4cCx86IXtlc57BniAw0QmaP4wcCt6
+	 uXG9JF96o6wmw3NJsT/mwZquPgiZYA7WdKCdybScvnPiAwlzMB4S8o/iAOP6EgoaLbg==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=E1DY2ovG;
+	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 15790606A331
-	for <linux-kernel@vger.kernel.org>; Mon, 14 Dec 2026 00:03:37 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BE7A4606A31D;
+	Mon, 14 Dec 2026 00:04:24 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=DoTxy2qd
-Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
-ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1797206617;
-	b=fH2XvEw9b17F3uVMa/2CcsuEkboPHofYD6lpgxEtqqgFWyZDEYV9lzgms+KFJnbWY/nS
-	 oWy+InpZexJ20+oqbFwwzRNsOkB/ELKQflEXN5O2qPx4Jf6B9oNmAi3NzfjveeYW+/v7x
-	 mo8XsPMU/U70SeiofzHFTuH+GLNQfZfTw0ULpdpjtIVP5kHmtBX7VXJiNtZNoA/xWp8mQ
-	 lTY66VHwp6bU8YZMRiypVpG2FUtpeS947kX3xD7PdqzNxgqGqPCwN/toJNPFEv/OfFGYV
-	 94uNVEI8QTqm+WwQLkQcvkf+0mObhr8EYtKZckaLsBHw3/PpTGZIESFrthBtdOhfDGA==
-ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1797206617;
-	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
-	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=TGvnT+tdU5/xDCCw4vIfwwF4DYXe6Jd7qNCAHqdagQY=;
-	b=oC/T6ISyIB+8AXIDTp3PdeWQw9X+1PhyLPloqUCkuYFgGP9kbA+Z942IgY/JBFdniaoR
-	 V0gRP0X8lwgOYzGuj6niwtbbIfTbytJrMFxsNm58CvXsedudN5xx7ncIp13duMl8ICp7s
-	 h6jwOssonFtRfD+hg2INn0JDaO/+gupvLuHOak6GzGIBY22wHNfGaapNm8QZmQVm7+BOn
-	 g6Dl8kxkwE4eyrtoW0RGYsD9HKgW7Cwka9Z3LyuAZI5WJvK8cqj1tFE5K/ZsU9XzI21Ml
-	 PCzbhex32O3uskrgHfFtL+FibjW+waU3YVMzLzgi9t7FqPallGnBHGYZ172wqegpdZA==
-ARC-Authentication-Results: i=1; smtp.kernel.org; 
-	arc=none smtp.remote-ip=100.80.115.77
-Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
-	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id AD54D1F01564;
-	Mon, 14 Dec 2026 00:03:36 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=E1DY2ovG
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 03DDF1F00936;
+	Mon, 14 Dec 2026 00:04:22 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797206617;
-	bh=TGvnT+tdU5/xDCCw4vIfwwF4DYXe6Jd7qNCAHqdagQY=;
-	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
-	b=DoTxy2qd4/xXBoM8xszhA45BEAfmJRvfn6LwK8VQ1UE6jr4u2y/U+GrrL2ANGiKZN
-	 KGKbZyfxvo65AlO5KGU45oqbMW97J+yJwSXEvykux0gPqWZhciZV0pqcaL9+9rTU+h
-	 6aklF5eK/Yd+DglGMHoECVIhHrH0O4wcmD76cEdXzEN17RBe+8k1mrhMFIlpz51T0L
-	 OeiHBsqz2Vt4hCsxLaBS79DR+QKeP0r2Umj1ipaaMclLULIsxK7/1N6M0Wed205niG
-	 g9pDIoVF5B1yKlmTbl1lz9oUp2dFXq1bl/lzDdkw4VMQLtkoN1Lt0UnfJ8713uBqqQ
-	 M+G/Ibwv4kvBA==
-Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id 36A48537C1;
-	Mon, 14 Dec 2026 00:03:36 +0000 (UTC)
-From: Yong Zhang via B4 Relay <devnull+zy349931.163.com@kernel.org>
-Date: Mon, 14 Dec 2026 08:03:32 +0800
-Subject: [PATCH v6 1/2] drm/msm/dsi: reparent the DISPCC link clocks at
- runtime
+	s=k20260515; t=1797206664;
+	bh=DaFrFlC77Us046xNmfgt6zuPfhH2YmMMntYb6A7achI=;
+	h=From:To:Cc:Subject:Date;
+	b=E1DY2ovG+AuPxI2m0xW/rX0J2unQTAiWXH+RCaVl7HqVm7YPNdYErfdXYMWITfxes
+	 8aiuual73iXe4GV9DkefJi0izpjnrRFmD6WTKMu7fMgJ14KoyDAHskWZCras8GLhJl
+	 48fO4FrVNzY6TeFdqo9Hq19gikL2ksgz5r/IythTMRN5/1MTtFVh2ilQafsGjGxkni
+	 3d5tIlDrpqG3ysw0vjzhu1TrQmoMf62mssxtXYMemtGCLHSc1uWg4HzWTTJ09WzUmt
+	 IrK7Hx3192E0JWWS6mXMhT6qEvfHcczk81eYAaHceEGdL9lf0hdUqWdEqmuFkDSByc
+	 PNyaMmu6ZNHgw==
+From: Namhyung Kim <namhyung@kernel.org>
+To: Arnaldo Carvalho de Melo <acme@kernel.org>
+Cc: Ian Rogers <irogers@google.com>,
+	Jiri Olsa <jolsa@kernel.org>,
+	Adrian Hunter <adrian.hunter@intel.com>,
+	James Clark <james.clark@linaro.org>,
+	Peter Zijlstra <peterz@infradead.org>,
+	Ingo Molnar <mingo@kernel.org>,
+	LKML <linux-kernel@vger.kernel.org>,
+	linux-perf-users@vger.kernel.org,
+	Alireza Haghdoost <haghdoost@uber.com>
+Subject: [PATCH v4 00/26] perf dso: Per-binary-type DSO data cache for lazy symbols
+Date: Sun, 13 Dec 2026 16:03:54 -0800
+Message-ID: <20261214000421.407395-1-namhyung@kernel.org>
+X-Mailer: git-send-email 2.56.1.987.g2ec0ab4260-goog
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -83,291 +63,150 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261214-rcg-v6-v6-1-7e9915cdddea@163.com>
-References: <20261214-rcg-v6-v6-0-7e9915cdddea@163.com>
-In-Reply-To: <20261214-rcg-v6-v6-0-7e9915cdddea@163.com>
-To: konradybcio@kernel.org
-Cc: Yong Zhang <zy349931@163.com>, linux-kernel@vger.kernel.org
-X-Mailer: b4 0.14.3
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1797206614; l=9791;
- i=zy349931@163.com; s=20261214; h=from:subject:message-id;
- bh=jRBysLfVM7JgZlL2ThNCOkxcp4zlKUA8JVcDln01ExY=;
- b=a/nnn1gnWkShDiqauHVEMyBmJWeFGazfpCgJ+b8+W3Jgb4d3k143wgxtMEvBImSNH3aBC03fO
- alFg6MNLUfADaIaHDxOZ2jxbL5OrOBj30xpODFPxGJcSN4qtMblnJId
-X-Developer-Key: i=zy349931@163.com; a=ed25519;
- pk=hK76ZUNMQCDoS1asHLzFDYD4z4nK3TOXKcb30dSPTVI=
-X-Endpoint-Received: by B4 Relay for zy349931@163.com/20261214 with
- auth_id=1867
-X-Original-From: Yong Zhang <zy349931@163.com>
-Reply-To: zy349931@163.com
-Content-Transfer-Encoding: 7bit
+Content-Transfer-Encoding: 8bit
 
-From: Yong Zhang <zy349931@163.com>
+Hello,
 
-The DISPCC byte and pixel RCGs can only be reparented to the DSI PHY
-PLLs while the PLLs are running, and the PLLs are held in reset until
-they are prepared.  The device tree assigns the parents at probe time,
-when the PHY is still off, so the mux update cannot complete and the RCG
-keeps its previous parent.  Rate changes then fail with:
+The DSO data cache currently keeps a single file descriptor, page cache,
+file size, and error state per DSO, assuming all reads target the same
+binary type.  In practice, a DSO may need cached access to more than one
+backing file -- for example, the runtime binary for annotation or trace
+decoding alongside a separate debuginfo/symtab file for lazy symbol name
+loading.
 
-  disp_cc_mdss_pclk0_clk_src: rcg didn't update its configuration.
-  disp_cc_mdss_byte0_clk_src: rcg didn't update its configuration.
+To avoid interfering with the cached runtime binary, lazy symbol loading
+previously reopened, read, and closed the symbol table file on every
+lookup.
 
-Move the reparenting to dsi_link_clk_set_rate_6g(), which runs after the
-PHY has been enabled.  The link clocks are not enabled yet at this point,
-so prepare the PLLs around the mux update and the rate changes and drop
-the reference afterwards; the subsequent link clock enable takes its own
-reference.  The clocks are fetched optionally, so platforms that still
-use assigned-clock-parents are not affected; the v2.9 and v2.10 hosts
-check that all four clocks are present.
+This series generalizes the DSO data cache to track independent state
+per binary type and switches lazy symbol loading to use it:
 
-A bonded DSI slave is clocked by the PLLs of the clock master.  Its
-device tree points the PLL clocks at the master PHY, so no cross-host
-pointer is needed.
+1. Lockless type lookup and lighter cache locking (patches 1-4):
+   Make binary-type lookups lockless once resolved, switch DSO data
+   locking to a reader-writer lock to reduce contention, and include
+   related prep fixes.
 
-Tested on the Xiaomi Pad 6S Pro (sm8550), which uses bonded DSI: the
-display comes up, the RCG update messages are gone and no PLL lock
-failure is logged.
+2. Data cache state encapsulation (patches 5-9):
+   Hide DSO data status, size, and open state behind helper interfaces
+   so callers do not reach into internal fields directly.
 
-Signed-off-by: Yong Zhang <zy349931@163.com>
----
- drivers/gpu/drm/msm/dsi/dsi.h      |   1 -
- drivers/gpu/drm/msm/dsi/dsi_cfg.c  |   2 +-
- drivers/gpu/drm/msm/dsi/dsi_host.c | 134 ++++++++++++++++++++++++-------------
- 3 files changed, 90 insertions(+), 47 deletions(-)
+3. Per-binary-type data cache (patches 10-18):
+   Split cached descriptors, pages, sizes, and error states by binary
+   type, thread the type through the data cache APIs, add multi-type
+   cache tests, and reuse resolved binary types in existing callers.
 
-diff --git a/drivers/gpu/drm/msm/dsi/dsi.h b/drivers/gpu/drm/msm/dsi/dsi.h
-index 93c028a12..abf917453 100644
---- a/drivers/gpu/drm/msm/dsi/dsi.h
-+++ b/drivers/gpu/drm/msm/dsi/dsi.h
-@@ -98,7 +98,6 @@ int msm_dsi_host_init(struct msm_dsi *msm_dsi);
- int msm_dsi_runtime_suspend(struct device *dev);
- int msm_dsi_runtime_resume(struct device *dev);
- int dsi_link_clk_set_rate_6g(struct msm_dsi_host *msm_host);
--int dsi_link_clk_set_rate_6g_v2_9(struct msm_dsi_host *msm_host);
- int dsi_link_clk_set_rate_v2(struct msm_dsi_host *msm_host);
- int dsi_link_clk_enable_6g(struct msm_dsi_host *msm_host);
- int dsi_link_clk_enable_v2(struct msm_dsi_host *msm_host);
-diff --git a/drivers/gpu/drm/msm/dsi/dsi_cfg.c b/drivers/gpu/drm/msm/dsi/dsi_cfg.c
-index da3fe6824..ef4250713 100644
---- a/drivers/gpu/drm/msm/dsi/dsi_cfg.c
-+++ b/drivers/gpu/drm/msm/dsi/dsi_cfg.c
-@@ -285,7 +285,7 @@ static const struct msm_dsi_host_cfg_ops msm_dsi_6g_v2_host_ops = {
- };
- 
- static const struct msm_dsi_host_cfg_ops msm_dsi_6g_v2_9_host_ops = {
--	.link_clk_set_rate = dsi_link_clk_set_rate_6g_v2_9,
-+	.link_clk_set_rate = dsi_link_clk_set_rate_6g,
- 	.link_clk_enable = dsi_link_clk_enable_6g,
- 	.link_clk_disable = dsi_link_clk_disable_6g,
- 	.clk_init_ver = dsi_clk_init_6g_v2_9,
-diff --git a/drivers/gpu/drm/msm/dsi/dsi_host.c b/drivers/gpu/drm/msm/dsi/dsi_host.c
-index 78f0fd259..52ae75b65 100644
---- a/drivers/gpu/drm/msm/dsi/dsi_host.c
-+++ b/drivers/gpu/drm/msm/dsi/dsi_host.c
-@@ -267,6 +267,7 @@ int dsi_clk_init_v2(struct msm_dsi_host *msm_host)
- int dsi_clk_init_6g_v2(struct msm_dsi_host *msm_host)
- {
- 	struct platform_device *pdev = msm_host->pdev;
-+	struct device *dev = &pdev->dev;
- 	int ret = 0;
- 
- 	msm_host->byte_intf_clk = msm_clk_get(pdev, "byte_intf");
-@@ -274,8 +275,35 @@ int dsi_clk_init_6g_v2(struct msm_dsi_host *msm_host)
- 		ret = PTR_ERR(msm_host->byte_intf_clk);
- 		pr_err("%s: can't find byte_intf clock. ret=%d\n",
- 			__func__, ret);
-+		return ret;
- 	}
- 
-+	/*
-+	 * The DISPCC byte and pixel RCGs can only be reparented to the DSI PHY
-+	 * PLLs while the PLLs run, so platforms that reparent them at runtime
-+	 * provide these clocks explicitly.  Older platforms rely on
-+	 * assigned-clock-parents and do not have them.
-+	 */
-+	msm_host->byte_src_clk = devm_clk_get_optional(dev, "byte_src");
-+	if (IS_ERR(msm_host->byte_src_clk))
-+		return dev_err_probe(dev, PTR_ERR(msm_host->byte_src_clk),
-+				     "failed to get byte_src clock\n");
-+
-+	msm_host->pixel_src_clk = devm_clk_get_optional(dev, "pixel_src");
-+	if (IS_ERR(msm_host->pixel_src_clk))
-+		return dev_err_probe(dev, PTR_ERR(msm_host->pixel_src_clk),
-+				     "failed to get pixel_src clock\n");
-+
-+	msm_host->dsi_pll_byte_clk = devm_clk_get_optional(dev, "dsi_pll_byte");
-+	if (IS_ERR(msm_host->dsi_pll_byte_clk))
-+		return dev_err_probe(dev, PTR_ERR(msm_host->dsi_pll_byte_clk),
-+				     "failed to get dsi_pll_byte clock\n");
-+
-+	msm_host->dsi_pll_pixel_clk = devm_clk_get_optional(dev, "dsi_pll_pixel");
-+	if (IS_ERR(msm_host->dsi_pll_pixel_clk))
-+		return dev_err_probe(dev, PTR_ERR(msm_host->dsi_pll_pixel_clk),
-+				     "failed to get dsi_pll_pixel clock\n");
-+
- 	return ret;
- }
- 
-@@ -288,25 +316,11 @@ int dsi_clk_init_6g_v2_9(struct msm_dsi_host *msm_host)
- 	if (ret)
- 		return ret;
- 
--	msm_host->byte_src_clk = devm_clk_get(dev, "byte_src");
--	if (IS_ERR(msm_host->byte_src_clk))
--		return dev_err_probe(dev, PTR_ERR(msm_host->byte_src_clk),
--				     "can't get byte_src clock\n");
--
--	msm_host->dsi_pll_byte_clk = devm_clk_get(dev, "dsi_pll_byte");
--	if (IS_ERR(msm_host->dsi_pll_byte_clk))
--		return dev_err_probe(dev, PTR_ERR(msm_host->dsi_pll_byte_clk),
--				     "can't get dsi_pll_byte clock\n");
--
--	msm_host->pixel_src_clk = devm_clk_get(dev, "pixel_src");
--	if (IS_ERR(msm_host->pixel_src_clk))
--		return dev_err_probe(dev, PTR_ERR(msm_host->pixel_src_clk),
--				     "can't get pixel_src clock\n");
--
--	msm_host->dsi_pll_pixel_clk = devm_clk_get(dev, "dsi_pll_pixel");
--	if (IS_ERR(msm_host->dsi_pll_pixel_clk))
--		return dev_err_probe(dev, PTR_ERR(msm_host->dsi_pll_pixel_clk),
--				     "can't get dsi_pll_pixel clock\n");
-+	if (!msm_host->byte_src_clk || !msm_host->pixel_src_clk ||
-+	    !msm_host->dsi_pll_byte_clk || !msm_host->dsi_pll_pixel_clk) {
-+		dev_err(dev, "missing DISPCC or DSI PHY PLL clocks\n");
-+		return -ENOENT;
-+	}
- 
- 	return 0;
- }
-@@ -382,16 +396,60 @@ int msm_dsi_runtime_resume(struct device *dev)
- 
- int dsi_link_clk_set_rate_6g(struct msm_dsi_host *msm_host)
- {
-+	struct device *dev = &msm_host->pdev->dev;
- 	unsigned long byte_intf_clk_rate;
- 	long rounded_byte_clk_rate;
-+	bool pll_enabled = false;
- 	int ret;
- 
-+	/*
-+	 * The DISPCC byte and pixel RCGs can only be reparented to the DSI
-+	 * PHY PLLs and reprogrammed while the PLLs are running.  The link
-+	 * clocks are not enabled yet at this point, so prepare the PLLs here
-+	 * and keep them enabled until the rates have been applied.
-+	 */
-+	if (msm_host->byte_src_clk && msm_host->pixel_src_clk &&
-+	    msm_host->dsi_pll_byte_clk && msm_host->dsi_pll_pixel_clk) {
-+		ret = clk_prepare_enable(msm_host->dsi_pll_byte_clk);
-+		if (ret) {
-+			dev_err(dev, "Failed to prepare dsi_pll_byte: %d\n", ret);
-+			return ret;
-+		}
-+
-+		ret = clk_prepare_enable(msm_host->dsi_pll_pixel_clk);
-+		if (ret) {
-+			dev_err(dev, "Failed to prepare dsi_pll_pixel: %d\n",
-+				ret);
-+			clk_disable_unprepare(msm_host->dsi_pll_byte_clk);
-+			return ret;
-+		}
-+
-+		pll_enabled = true;
-+
-+		ret = clk_set_parent(msm_host->byte_src_clk,
-+				     msm_host->dsi_pll_byte_clk);
-+		if (ret) {
-+			dev_err(dev, "Failed to parent byte_src -> dsi_pll_byte: %d\n",
-+				ret);
-+			goto out;
-+		}
-+
-+		ret = clk_set_parent(msm_host->pixel_src_clk,
-+				     msm_host->dsi_pll_pixel_clk);
-+		if (ret) {
-+			dev_err(dev, "Failed to parent pixel_src -> dsi_pll_pixel: %d\n",
-+				ret);
-+			goto out;
-+		}
-+	}
-+
- 	rounded_byte_clk_rate = clk_round_rate(msm_host->byte_clk,
- 					       msm_host->byte_clk_rate);
- 	if (rounded_byte_clk_rate < 0) {
- 		pr_err("%s: failed to round byte clock rate, %ld\n",
- 		       __func__, rounded_byte_clk_rate);
--		return rounded_byte_clk_rate;
-+		ret = rounded_byte_clk_rate;
-+		goto out;
- 	}
- 
- 	msm_host->byte_clk_rate = rounded_byte_clk_rate;
-@@ -399,17 +457,16 @@ int dsi_link_clk_set_rate_6g(struct msm_dsi_host *msm_host)
- 	DBG("Set clk rates: pclk=%lu, byteclk=%lu",
- 	    msm_host->pixel_clk_rate, msm_host->byte_clk_rate);
- 
--	ret = dev_pm_opp_set_rate(&msm_host->pdev->dev,
--				  msm_host->byte_clk_rate);
-+	ret = dev_pm_opp_set_rate(dev, msm_host->byte_clk_rate);
- 	if (ret) {
- 		pr_err("%s: dev_pm_opp_set_rate failed %d\n", __func__, ret);
--		return ret;
-+		goto out;
- 	}
- 
- 	ret = clk_set_rate(msm_host->pixel_clk, msm_host->pixel_clk_rate);
- 	if (ret) {
- 		pr_err("%s: Failed to set rate pixel clk, %d\n", __func__, ret);
--		return ret;
-+		goto out;
- 	}
- 
- 	if (msm_host->byte_intf_clk) {
-@@ -421,33 +478,20 @@ int dsi_link_clk_set_rate_6g(struct msm_dsi_host *msm_host)
- 		if (ret) {
- 			pr_err("%s: Failed to set rate byte intf clk, %d\n",
- 			       __func__, ret);
--			return ret;
-+			goto out;
- 		}
- 	}
- 
--	return 0;
--}
--
--int dsi_link_clk_set_rate_6g_v2_9(struct msm_dsi_host *msm_host)
--{
--	struct device *dev = &msm_host->pdev->dev;
--	int ret;
--
--	/*
--	 * DSI PHY PLLs have to be enabled to allow reparenting to them, so
--	 * cannot use assigned-clock-parents.
--	 */
--	ret = clk_set_parent(msm_host->byte_src_clk, msm_host->dsi_pll_byte_clk);
--	if (ret)
--		dev_err(dev, "Failed to parent byte_src -> dsi_pll_byte: %d\n", ret);
-+	ret = 0;
- 
--	ret = clk_set_parent(msm_host->pixel_src_clk, msm_host->dsi_pll_pixel_clk);
--	if (ret)
--		dev_err(dev, "Failed to parent pixel_src -> dsi_pll_pixel: %d\n", ret);
-+out:
-+	if (pll_enabled) {
-+		clk_disable_unprepare(msm_host->dsi_pll_pixel_clk);
-+		clk_disable_unprepare(msm_host->dsi_pll_byte_clk);
-+	}
- 
--	return dsi_link_clk_set_rate_6g(msm_host);
-+	return ret;
- }
--
- int dsi_link_clk_enable_6g(struct msm_dsi_host *msm_host)
- {
- 	int ret;
+4. Lazy symbol loading over the DSO data cache (patches 19-26):
+   Handle standalone DSOs and transient fd exhaustion cleanly, establish
+   a single lock order between the DSO lock and the global open-file
+   lock (avoiding an extra per-DSO mutex), reuse the cached symbol table
+   file for lazy lookups, release its cached pages once all names are
+   loaded, and add corresponding tests.
+
+Changes in v4:
+
+* Addressed Sashiko v3 feedback: propagated entry allocation failure when
+  recording preset DSO sizes, added a single-lock read fast path for
+  cache hits, simplified DSO opening to reuse the locked open path under
+  canonical lock ordering (avoiding duplicate opens, repeated retries,
+  and stale retry snapshots), retried debuglink filename resolution on
+  EMFILE, and avoided permanently caching an unresolved binary type on
+  transient EMFILE races.
+
+* Intentionally left two previously reported items in patch 24 unchanged
+  for this series: cached symbol-table pages remaining live until DSO
+  deletion on single-symbol lookup paths that do not transition through
+  dso__named_symbols(), and the corner case where a host and container
+  binary sharing a build-ID overwrites dso->nsinfo.
+
+v3: https://lore.kernel.org/r/20261212051736.195902-1-namhyung@kernel.org
+
+* Addressed Sashiko v2 review feedback: tightened lockless binary-type
+  and fallback handling, simplified DSO opening to a single mount
+  namespace cycle per attempt with bounded EMFILE retries and proper
+  error propagation, cleaned up a redundant retry check, resolved
+  uninitialized-variable warnings with gcc, and updated commit metadata.
+* Applied Reviewed-by and Tested-by tags from Alireza Haghdoost.
+
+v2: https://lore.kernel.org/r/20261210074926.84472-1-namhyung@kernel.org
+
+* Addressed Sashiko v1 feedback by adding a lockless binary-type lookup
+  path, moving DSO data locking to a reader-writer lock, fixing fd
+  self-eviction and errno handling, avoiding 64-bit atomics, and
+  tightening the new tests.
+* Addressed mailing list feedback from Ian Rogers and Alireza Haghdoost
+  by removing the extra per-DSO lazy lock via consistent lock ordering,
+  reading the symtab type once per batch, and freeing cached symtab
+  pages after full name loading.
+
+v1: https://lore.kernel.org/r/20261206224731.3306351-1-namhyung@kernel.org
+
+Testing:
+* checkpatch.pl: 0 errors (two pre-existing conditional-indent warnings
+  around HAVE_LIBBPF_SUPPORT in dso.c).
+* Builds: clang (WARN_CONTEXT_ANALYSIS=1), gcc, and NO_LIBELF=1.
+* perf test: "DSO data", "lazy", "Namespace", and "dwarf unwind" passed
+  (3 main tests, 17 subtests, 0 failed/skipped).
+
+AI assistance disclosure:
+Developed and revised with Gemini under my direction (refactoring,
+addressing review feedback, updating tests, and drafting commit
+messages and this cover letter).  I reviewed the changes and ran the
+builds and tests above.
+
+Thanks,
+Namhyung
+
+
+Namhyung Kim (26):
+  perf dso: Add lockless fast path in dso__find_binary_type()
+  perf intel-pt: Defer auxtrace cache allocation until cache add
+  perf dso: Save errno before pr_debug() in do_open()
+  perf dso: Use rw_semaphore for dso_data locking
+  perf dso: Add dso__data_status() helper
+  perf auxtrace: Use dso__data_size() in addr_filter__entire_dso()
+  perf dso: Make dso__data_file_size() static
+  perf dso: Add dso__data_set_file_size() helper
+  perf dso: Add dso__data_is_open() helper
+  perf dso: Pass binary type to internal dso data helpers
+  perf dso: Maintain separate fd and cache per binary type
+  perf dso: Pass binary type to dso__data_get_fd()
+  perf dso: Pass binary type to dso__data_size()
+  perf dso: Pass binary type to dso__data_read_offset()
+  perf dso: Pass binary type to dso__data_read_addr()
+  perf dso: Pass binary type to dso__data_write_cache_*()
+  perf test: Add tests for multiple binary types in DSO data cache
+  perf dso: Reuse resolved binary_type in unwind and intel-pt
+  perf dso: Allow standalone DSOs in dso__list_add()
+  perf dso: Do not mark permanent error on EMFILE
+  perf dso: Order dso__lock() before dso__data_open_lock
+  perf dso: Add locked variants of dso__data_size() and
+    dso__data_read_offset()
+  perf test: Lower RLIMIT_NOFILE before first lookup in lazy open_failed
+    test
+  perf symbols: Use dso data cache in dso__load_symbol_names()
+  perf dso: Free symtab data cache in dso__named_symbols()
+  perf test: Add lazy symbol DSO data cache test
+
+ tools/perf/builtin-script.c        |   6 +-
+ tools/perf/tests/code-reading.c    |   1 +
+ tools/perf/tests/dso-data.c        | 439 +++++++++++++-
+ tools/perf/tests/namespaces.c      |   3 +-
+ tools/perf/tests/symbol-lazy.c     | 120 +++-
+ tools/perf/util/auxtrace.c         |   6 +-
+ tools/perf/util/cs-etm.c           |   5 +-
+ tools/perf/util/disasm.c           |   7 +-
+ tools/perf/util/dlfilter.c         |   4 +-
+ tools/perf/util/dso.c              | 929 ++++++++++++++++++++---------
+ tools/perf/util/dso.h              |  65 +-
+ tools/perf/util/intel-pt.c         |  40 +-
+ tools/perf/util/machine.c          |   6 +-
+ tools/perf/util/symbol-elf.c       |  79 ++-
+ tools/perf/util/symbol.c           |   1 +
+ tools/perf/util/thread.c           |   7 +-
+ tools/perf/util/unwind-libdw.c     |   4 +-
+ tools/perf/util/unwind-libunwind.c |  30 +-
+ 18 files changed, 1361 insertions(+), 391 deletions(-)
 
 -- 
-2.56.1
-
+2.56.1.987.g2ec0ab4260-goog
 
