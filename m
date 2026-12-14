@@ -1,101 +1,66 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=fail smtp.remote-ip=209.85.221.42
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=fail;
-	t=1797262939;
-	b=jR0a/8DevxwaKZKF0wFoCb+kLxEWyy8FLxJ2XExm99QT6m4HJ/LLEpjdyYDJvngnqlh3
-	 KvWXnUh1stjByLX0zif6kzlA9rxeeyNW6FIvoA5jmaOj7HbijFYyv/WtAtGfmMu9mjLfP
-	 /NOHIYa15/o8I5CeGoexkp/C8kjc1tmolctj0GNsbolMwHCLoTKq7SeN/JWZtpSutOo8W
-	 R094LZyzY56Yb5H7b7Y+mczNfh8pYlrGylD0q1vLld7Yk+UHPjAgXAIbzNK3V+egdhSit
-	 AxqLN2ORi9AvMC9MmzQ7ScS8lGxc2B33eHQNVdTTqPPoMOMx2QcJ1M/DuW3Nc6Gza0Q==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797262939;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
-	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
-	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
-	bh=sWohNH+Estjrh1ZH1n8VLoZnJ3mfe+ezGsiu5qbrIlw=;
-	b=zohZid6n4hf8QSAsphPT+4FxLezlKier3bqlhLAEqZ2vvq8vpl4wZfF/Pr3KZTj5pUG2
-	 HRr6W1jMe9g3jl/nF1SFoUjmQ2h13wEl2YPyU/MgZjP24U4eUwJzI7hibWHCi5TfwI3SX
-	 6ifTs4tZJvDSmEcn9NWCnC2TUO33BIu/dhNSw09MjZAw7ChddahEFO86x0EfXFFloYgRX
-	 s+qubE7PxFjOpp2wri2NOaGc1pdK2q34wHCcHZXQkMMqAWotQY5On+QPv2O0A7RRf7Fgh
-	 duqPST+t2hzvGiGuR1SK3qxJayXrdYQsmFtVVCoehuN41iSZZljl5vFQGjKGWFNKFmA==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b="X+1T/Ayo";
-	arc=fail smtp.remote-ip=209.85.221.42
-Received: from mail-wr1-f42.google.com (mail-wr1-f42.google.com [209.85.221.42])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1797262948;
+	b=AoH1WqUgoFZs05MUQ7Jg6ZXFkFrR4ak/pDRPaCNzDb+EJpIbrS3XemNUccEy2kT8+Dcd
+	 c1Ml5LgYXU0j5KcC3O2CRNmnCzSehYz0g+DC/1BghWtTWiug8wCMZMnEtuln9hfg2J6pt
+	 sVBI3TJ57epvsMLw+6le6TRBuJ6CzgegKLzrS5/tTf0gZEky9Ohx2qdTYaD3aAM03oXrB
+	 sl7E2GP2XF6MCfj6ltBakFMz0zsDpGlmP3gk6vNmvFzCTNoj1Pa5gpOpUmUQELel+4yBi
+	 8R7viqM9tnR4i3m52jLfid0WLDikqMiHLyvLoyE2L1Jv6Jjk1vHZA6dztU5QMQUaLfg==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797262948;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=uLcvJHIAJTXxUtM7fTbMY1FoxxWIrRwptmx6J3/7GEg=;
+	b=aQGlpl8FPWWK1FiWYYuKn7o0fJ42A44LNzq0TO7/s0HD0P//bfiJ/TUasXmIRXYNdCkS
+	 +u2933ghdtp42RejtnWShYuhz/eUZ6wVUN2Dbkhe2P21japWknbSbiob007dwTrMYlFu2
+	 RN+3xEfnLBeQiGRX3TT9g8AEsO2wqJi4rM6VNGUEaqFKROjGLG3nLxYZ+Hj4//D4UiJHV
+	 bA1n0+s9NOZ2xqeb83rP1PRqeUc7oGNegj55Jor8/NfciVIvtApIKyUVAQ0K0LNzKeSso
+	 rbXZjO6+0VANgLfQ6SQgSu9lyWVtV6ZQejXev6faxtEBkLJEcMtYTGW+XEJhMEMFYrQ==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=k4dRZuHn;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 41F82606A329
-	for <linux-kernel@vger.kernel.org>; Mon, 14 Dec 2026 15:42:19 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 41F82606A329
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1C4F4606A329;
+	Mon, 14 Dec 2026 15:42:28 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=X+1T/Ayo
-Received: by mail-wr1-f42.google.com with SMTP id ffacd0b85a97d-4a32576da88so2187390f8f.3
-        for <linux-kernel@vger.kernel.org>; Mon, 14 Dec 2026 07:42:18 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1797262937; cv=none;
-        d=google.com; s=arc-20260327;
-        b=p7NEJouZ/N3/L4ZsNfLy4kQSRKuPDn4oARwzaijW2XBOzqkKqVFQ5CHfntYF7pTo/3
-         +X7KmZS+mi02fADQecL44QaHp9ANdU8eowGaKx9GVfNL0j7i1nNKRvQ2o4mz8mdvzWoY
-         ZfcnmSLjw1celOBnmtiLQUkBClK54NI5czeXVZuB5oS1noQ9Dc/imirDS7Z9JX4ag8Yt
-         dr70NwdWGqvv3JqI/7E38A5lCW1L/Q7WgGM6pnz9mn7o5SeuqwCQG8YZWgYE49V3bdf3
-         GNX6xKiOkWUMqeh6tVDd6qGvXAppbOZn2DQatrK6yooyYid+Cb9LGW2BFk/XplzkSElq
-         Bu7w==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=content-transfer-encoding:cc:to:subject:message-id:date:from
-         :in-reply-to:references:mime-version:dkim-signature;
-        bh=sWohNH+Estjrh1ZH1n8VLoZnJ3mfe+ezGsiu5qbrIlw=;
-        fh=957XXyvSFVIzePA1dxu/2qY1pyOPrK8aJcoecuM+lOs=;
-        b=A2Oi/X56Veu7JpKChsI6NNg3nI0KrRWyr6mw2m4ZNP2XmiLEk9i+23beM3sMk4Cn1c
-         2Nbyp33m0KLUnfuQIiGvRz3i0tqmawaj6j3oOFOqZ3wDth6obVre8chz1xBekJi+kVW9
-         P1ojOm99zs/XHENKJ0GyCtt01B3qdLOuor4+8OTFVX1czHHg6UUL3rTA1elrUob3IwC2
-         nO+jA95VfZptfLCWSGfIPkQ63X8S2m8FTceIzorLiAbYTTvTRj/2aOwwtOiaKYE7RLPF
-         ypTkcSHAq67p2fLWLLD4pD3nIlJ/Mm4W0eCHuLI/LvRCDh0HGNTslLFI7b4J31LqtaEz
-         acBg==;
-        darn=vger.kernel.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797262937; x=1797867737; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=sWohNH+Estjrh1ZH1n8VLoZnJ3mfe+ezGsiu5qbrIlw=;
-        b=X+1T/AyopLBGK8X5UY6n4Hm40RvFbKvKDrfhTZrQWsTlssJJn1DPZUcd966NsAAn2M
-         i6lJrT5DP1zt2WJUp8jXyx247ipPzq8ysovDc2FMKv8A2pqHV3Hguoe7I5CSdyEUo2ta
-         A5QPrxaDu+xIeaEkuxaQXlt/B8Z6kAZLfaPracJX+uL6RDJhn/PpDMlDeV5csto+eC6C
-         Mj0mjYstiXZKwud/GPoU/XAk9Tg7MtnRD9aanFZSEL+/y/8SLQnxM+dqmY4f2F+EwSMw
-         /cUl4gYKkfrYDDTkQ79hnJtrrrnmSpgyATxL6qeO8Z2NgB45cEFPmqF7wr9HIqKuAxXb
-         CKyQ==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797262937; x=1797867737;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=sWohNH+Estjrh1ZH1n8VLoZnJ3mfe+ezGsiu5qbrIlw=;
-        b=jp2eFPrGyqotWwMgIXfZi4yy+mv2KE41wSYbAW7jv2nWjDa5lmt7NL02MELWvB9Du+
-         21AQVWkYa/fdbonUxEAQGBcMJodXVafwe8ex3FZsLyaagKT+8dTCwua/AJZ1whe6M+iH
-         Ox/tyxgcLSKm5ZoH9XzCh8JlP+hk6lW6pO8+3FIOFv3nQyIuyeupY5Hs/xl3SbHfTp2K
-         mv7kTRdnXTTi640IA03KGaS7XTcRZHs/9PJDObXYWaOEqISlUv7xufq7h69Livi9oWh7
-         EHSAgCx6M/xzI45Jnlbhf1M2zo1hM9nVgnBmO1+JLqVdP5AIctYft8iKeRqUI6UjtrnA
-         n1pw==
-X-Forwarded-Encrypted: i=1; AL+hErEALdvfGToGVRbzBDmnJ6tZ7il2ON0rBcUz/2QSf5O0i5iQxxLTBjyyvEQYv/fl8j2QnV7lNQpXKy2SQDo=@vger.kernel.org
-X-Gm-Message-State: AB4q+uEryorCxdUqlYC1fIYhIpr+Kb6uijr1Retkp3xyiyGxjA76OMCW
-	DU6HsWL4kTzrW0VPKIulgWt9mftBQgoPB32EkpxjoWFsrCnic8bs5kBA96aWCmfwECre9qVuOYg
-	nKy0qGZrk0619cTPfgvrsjsiYJo5IEh8=
-X-Gm-Gg: AZFdTZfuFEvQ0CPM35RStlUylHBzUFv9W5lLhVEqnuxXpdYdMZK6GZ0gsanUKpe9wD8
-	5OLAjfZI2vupAjGcL6ok/vKav3Liet1bCvEGwHDqxMzlxsvgyh9Ggz+aecbUC/mbj1tagKDNVqw
-	biAHFZa75Tf/kh5HWnR6H25S4qIltT9bzurKugjWNxkMeUunJSb/+eJUEL0RS0dSW+UlQ/lDKwH
-	equucI4LEeEKkOCV33cgWM5Fgmhvf6TP4FWc7PJZS6+cTs+mYSauA0zk8YcG8F37t0kdHMShciF
-	XS7K0XYGFr3PG4RsWi2jRFvz0+U5JemcRMygBYhcjaUrz8qXkj9Qw+Tu9ZU2nhO8K8vnFzxdnY0
-	yX+GePMdQEkep6+h9H3taD1EN+RexLJlCsxvKXEi/9QSDWnUhLhTXEATZRTpyD6cv+VJxJa8jrp
-	nq2PeGiooz36PaNOE=
-X-Received: by 2002:a05:6000:1868:b0:4e4:b28e:f15d with SMTP id
- ffacd0b85a97d-4e55bcf1d25mr11179014f8f.48.1797262937216; Mon, 14 Dec 2026
- 07:42:17 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=k4dRZuHn
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id E1AD01F01564;
+	Mon, 14 Dec 2026 15:42:22 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797262948;
+	bh=uLcvJHIAJTXxUtM7fTbMY1FoxxWIrRwptmx6J3/7GEg=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=k4dRZuHnlp0HjPu+/u9iCtyxnJSRSSvcNLYdFpt3eKMkoqee977B1f0NOUHB8jvn+
+	 1rgqj/suyN8EvvnluuCzQ1z57MVDTAlCKtD8nYlKorWCHedkg/0g3sDhtiUNAZK4Cb
+	 kFZ/kzkC3nVmMqMFbRHLKppE5iJ127Mfln4wBeJzUhZF5z4pLt9XGzioAyQZwKjay6
+	 Yn/QnHIkSJdbiGtXggaGnSHdMAS9d215x1DsKZ2y5VeURAoCjWFwdonX30HfLL31/0
+	 9GNpZpFi1OOrxMp3FtZR7bx4cjbuL5+zSOQM1TYL582VnGJLTe7tFlX7t8bKq6lkFK
+	 MnDMv0QMEv2PA==
+Date: Mon, 14 Dec 2026 15:42:20 +0000
+From: "Lorenzo Stoakes (ARM)" <ljs@kernel.org>
+To: "David Hildenbrand (Arm)" <david@kernel.org>
+Cc: "Liam R. Howlett (Google)" <liam@infradead.org>, 
+	Hirotaka Yamagata <hiro@pisnp.net>, akpm@linux-foundation.org, linux-api@vger.kernel.org, 
+	chrisl@kernel.org, kasong@tencent.com, rostedt@goodmis.org, mhiramat@kernel.org, 
+	arnd@arndb.de, hannes@cmpxchg.org, mhocko@kernel.org, roman.gushchin@linux.dev, 
+	shakeel.butt@linux.dev, linux-kernel@vger.kernel.org, linux-mm@kvack.org, 
+	linux-fsdevel@vger.kernel.org, linux-trace-kernel@vger.kernel.org, linux-arch@vger.kernel.org, 
+	cgroups@vger.kernel.org, jstultz@google.com, minchan@kernel.org, raging@google.com, 
+	ishitatsuyuki@google.com
+Subject: Re: [RFC PATCH 1/5] mm/madvise: add MADV_UNFREE to keep what is left
+ after MADV_FREE
+Message-ID: <ayAK8nY1eVuuVirb@gremlin>
+References: <m2rlaymsgsd4klnonfg323szdnpfmfrj5ljpdre2pab4lhfhaa@xgxxltxmpy4w>
+ <20261209183228.1312235-1-liam@infradead.org>
+ <20261209183228.1312235-2-liam@infradead.org>
+ <11f63899-4729-43ee-b0c6-d6eeb605a1fa@kernel.org>
+ <m3dcg36gq3dlnehkypdng66znrxkvqmtgy54ofwdjiemn4wvzc@uxqsptkwnb6l>
+ <839efdca-ba0f-42de-8256-231e682c4a23@kernel.org>
+ <xqkqu3f5bmi3y22qmeoa3skp276qume5xv2tyjgtf6idoii5fe@ygzofdf7f4uz>
+ <fdfc40cc-236b-480c-83bd-6696e7447e58@kernel.org>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -105,136 +70,71 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <20261127163447.238-1-shyckless@gmail.com> <CAPx+jO8DLDVBFiCJLWauiekioMYYOdaAtpvUbfrQ1wgR+0jZ=A@mail.gmail.com>
-In-Reply-To: <CAPx+jO8DLDVBFiCJLWauiekioMYYOdaAtpvUbfrQ1wgR+0jZ=A@mail.gmail.com>
-From: Wong Steve <shyckless@gmail.com>
-Date: Mon, 14 Dec 2026 23:42:05 +0800
-X-Gm-Features: Aa3M54qTCJBFDMefZp5DV0_490gKnBtpGHypOmcOFYWBY3lscacW0QKN6MHxdEo
-Message-ID: <CA+X8SdjtUTcPzGEWCttro2Hgf_de5w4sOJ3YkYsVs5-rMbqZSw@mail.gmail.com>
-Subject: Re: [PATCH v2] mmc: sdhci-msm: Disable clocks when runtime resume fails
-To: Ulf Hansson <ulf.hansson@oss.qualcomm.com>
-Cc: ulfh@kernel.org, adrian.hunter@intel.com, konrad.dybcio@oss.qualcomm.com, 
-	linux-arm-msm@vger.kernel.org, linux-mmc@vger.kernel.org, 
-	linux-kernel@vger.kernel.org
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <fdfc40cc-236b-480c-83bd-6696e7447e58@kernel.org>
 
-Hi Konrad, Ulf,
-
-  On 12/14/26, Konrad Dybcio wrote:
-  > Sashiko has a number of concerns
-
-  I looked at the Sashiko page for v2, but it only shows "No regressions":
-  https://sashiko.dev/#/patchset/20261127163447.238-1-shyckless@gmail.com
-
-  Could you tell me which concerns you mean, or point me to them?
-
-  While checking v2 again I found one problem myself. If the resume in
-  sdhci_msm_remove() fails, the clocks are already off, and remove()
-  disables them a second time. I will fix that in v3.
-
-  Ulf, I will also use dev_pm_opp_set_rate(dev, 0) in v3. With a rate of
-  0 it does the same as dev_pm_opp_set_opp(dev, NULL), and I will keep
-  the order Konrad asked for: clocks off first, then drop the vote.
-
-  Best regards,
-  Suyuan
-
-Ulf Hansson <ulf.hansson@oss.qualcomm.com> =E4=BA=8E2026=E5=B9=B412=E6=9C=
-=8814=E6=97=A5=E5=91=A8=E4=B8=80 23:16=E5=86=99=E9=81=93=EF=BC=9A
+On Sat, Dec 12, 2026 at 04:55:20PM +0100, David Hildenbrand (Arm) wrote:
+> On 12/11/26 21:10, Liam R. Howlett (Google) wrote:
+> > On 26/12/10 05:58PM, David Hildenbrand (Arm) wrote:
+> >> On 12/10/26 15:38, Liam R. Howlett (Google) wrote:
+> >>>
+> >>> It is, sometimes, but not with threads.  As ASCII tables are awesome, I
+> >>> will now use one.
+> >>>
+> >>>                                pte dirty   folio dirty   folio dirty
+> >>>                                                           + patch 5
+> >>>     64K                              922           683           490
+> >>>     1M                              2902          6493          4089
+> >>>     16M                            38996        102127         62346
+> >>>     64K, 3 other threads           10303          1377          1003
+> >>>     1M,  3 other threads           12191         11341          7440
+> >>>     16M, 3 other threads           65322        139170         87777
+> >>>
+> >>>
+> >>>
+> >>> The pte is cheaper for a large buffer in a single threaded task, but it
+> >>> costs a TLB flush on the next MADV_FREE.
+> >>
+> >> You'd assume that if you unfree that you actually want to use it and write to it? :)
+> >
+> > I guess if you want to use it instead of make better numbers for ASCII
+> > tables.. ;)
 >
-> On Fri, Nov 27, 2026 at 5:35=E2=80=AFPM Suyuan Wang <shyckless@gmail.com>=
- wrote:
-> >
-> > From: Suyuan Wang <stevewong@hust.edu.cn>
-> >
-> > sdhci_msm_runtime_resume() enables the bulk clocks first. If restoring
-> > the SDR DLL config or resuming the ICE fails after the clocks have been
-> > enabled, the callback returns the error without undoing the clock
-> > enable. On the ICE error path the OPP performance vote also stays in
-> > place.
-> >
-> > The PM core then keeps the device in the suspended state, so
-> > sdhci_msm_runtime_suspend() does not run and nothing drops the vote or
-> > disables the clocks.
-> >
-> > On both error paths, disable the clocks first and only then drop the
-> > performance vote with dev_pm_opp_set_opp(dev, NULL), so the clocks are
-> > never left running after the vote is gone. On the DLL error path the
-> > vote has not been taken again yet; the OPP core returns early in that
-> > case, so dropping it there is harmless.
-> >
-> > Found with a static analysis tool and checked by hand.
-> >
-> > Fixes: 21f1e2d457ce ("mmc: sdhci-msm: Re-initialize DLL if MCLK is gate=
-d dynamically")
-> > Fixes: c93767cf64eb ("mmc: sdhci-msm: add Inline Crypto Engine support"=
-)
-> > Cc: stable@vger.kernel.org
-> > Co-developed-by: Kaixuan Li <kaixuan.li@ntu.edu.sg>
-> > Signed-off-by: Kaixuan Li <kaixuan.li@ntu.edu.sg>
-> > Signed-off-by: Suyuan Wang <stevewong@hust.edu.cn>
-> > ---
-> > Compile tested on arm64 (W=3D1, sparse). I don't have the hardware.
-> >
-> > sdhci_msm_runtime_suspend() also drops the vote before disabling the
-> > clocks. I left it alone to keep this fix small, and can send a separate
-> > patch for it if you want.
-> >
-> > Changes in v2:
-> > - Disable the clocks before dropping the OPP vote, and drop it with
-> >   dev_pm_opp_set_opp(dev, NULL). dev_pm_opp_set_rate(dev, 0) does not
-> >   touch the clock, and calling it first left the clock running without
-> >   the vote (Konrad)
-> > - Link to v1: https://lore.kernel.org/r/20261124-sdhci-msm-v1-1-75c70ed=
-6569f@gmail.com
-> > ---
-> >  drivers/mmc/host/sdhci-msm.c | 11 +++++++++--
-> >  1 file changed, 9 insertions(+), 2 deletions(-)
-> >
-> > diff --git a/drivers/mmc/host/sdhci-msm.c b/drivers/mmc/host/sdhci-msm.=
-c
-> > index 32b1bcba4..967843a30 100644
-> > --- a/drivers/mmc/host/sdhci-msm.c
-> > +++ b/drivers/mmc/host/sdhci-msm.c
-> > @@ -2978,20 +2978,27 @@ static int sdhci_msm_runtime_resume(struct devi=
-ce *dev)
-> >         if (msm_host->restore_dll_config && msm_host->clk_rate) {
-> >                 ret =3D sdhci_msm_restore_sdr_dll_config(host);
-> >                 if (ret)
-> > -                       return ret;
-> > +                       goto err_disable_clks;
-> >         }
-> >
-> >         dev_pm_opp_set_rate(dev, msm_host->clk_rate);
-> >
-> >         ret =3D sdhci_msm_ice_resume(msm_host);
-> >         if (ret)
-> > -               return ret;
-> > +               goto err_disable_clks;
-> >
-> >         spin_lock_irqsave(&host->lock, flags);
-> >         host->runtime_suspended =3D false;
-> >         spin_unlock_irqrestore(&host->lock, flags);
-> >
-> >         return ret;
-> > +
-> > +err_disable_clks:
-> > +       clk_bulk_disable_unprepare(ARRAY_SIZE(msm_host->bulk_clks),
-> > +                                  msm_host->bulk_clks);
-> > +       /* Only drop the performance vote once the clocks are off. */
-> > +       dev_pm_opp_set_opp(dev, NULL);
->
-> Please use dev_pm_opp_set_rate() to be consistent with
-> sdhci_msm_runtime_suspend().
->
-> > +       return ret;
-> >  }
-> >
-> >  static int sdhci_msm_restore(struct device *dev)
-> > --
-> > 2.43.0
-> >
->
-> Kind regards
-> Uffe
+> ;)
+
+Yeah I think this is best overall, both ways get the lazyfree'd range to be
+not-freed, but khugepaged will collapse a pte_dirty()'d range (not dirty folio
+range if pte clean), and NUMA balancing will also not skip if pte_dirty().
+
+So get some 'bonus' properties too that way.
+
+And yeah, the flush might be pricey but obviously as David says you would expect
+somebody to be wanting to write to that range afterwards.
+
+I guess there's also a bit of a philosophical problem here  - if I may (sorry
+:P) - presumably MADV_UNFREE has no way or rather doesn't at least see value in
+failing if it encounters already-freed parts of the range.
+
+So what does it mean if a tree fal... err, a range is 'un' freed having been
+freed?
+
+I guess as long as you manage expectations - if there's stuff still there it
+saves it from lazyfree, if it was already freed tough luck right?
+
+But the invariant being that after you've done it, nothing more in that range
+will be lazyfreed.
+
+Actually, how does it work in terms of ranges that are currently non-present,
+e.g. undergoing migration?
+
+Because if it skips those, then that invariant doesn't hold, so I think the
+series really should be clear about establishing that invariant.
+
+For me I'd find it very confusing if I marked a range as 'unfreed' only to find
+that some of it got migrated, retaining lazyfree, then got freed later.
+
+I think that would have to definitely be locked down right?
+
+--
+Cheers, Lorenzo
