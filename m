@@ -1,74 +1,89 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.161.72
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.44
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797291591;
-	b=caJ5xF8PSl3DMiPAxfENsiQDCBd7sqrRMB5xJF8xe5oB5uK7qRl344ETr3I7UkO6chdg
-	 pM45JQcoZeydsIzuXqume4KtbZLFgNU6PgCvuwHmuAn02VxB1Lu3OyOTERTVqMrhkbguP
-	 630NFbZNMk9wkVqieKvz++o0eSBeSHedx2RAxqEKMmgUwhpRiAVG/cOQdHdM155hgP/OL
-	 3LRlIIRvvEzZt+GcvAzyFvLs1lO0/1X4QKIuRmt8VkQwqSmb6H4HZczU8g1bflbpMfQza
-	 CY/MTlbZD59/7Oqn7zgT7IkNvdYXbzPok1noGdh1Gkxe+iqk9Oyr0z3aRHwQJ/96IFA==
+	t=1797291594;
+	b=eH6Gy7y9iaJg6Y4gk9lb9LffDhA0FDU5lmgcHgSt3KkXNCK6d3Ec+hNmPqUD1y1Oen04
+	 MBdt6h3QMkd8bp/Ym+BEWUamEdT5EqHr/rUzUIv6U3fVVSpFzqWEHCYhVGo1zUPKvCiWY
+	 TziMjOuggJHLuEAqhJEVBT03dTSgTVxGdGEcyFtcj/5oG0b9HHjaOBv2EE4vVPd6r/KIx
+	 iBtc1FZGOCq4D8zu9A8+osrTZ2nIEwjiZHX1DBesGU3GGDaimfBg+yqfi2KAWL5iPh0dL
+	 4/6QsSpHPTIho44qbv72dTJbL4VWwCoVBe8jdkYiAf/gsdSOLvTphRyYlqzhz9zlF0Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797291591;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797291594;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Gm-Message-State:X-Received:Date:In-Reply-To:Mime-Version:
-	 References:X-Mailer:Message-ID:Subject:From:To:Cc:Content-Type;
-	bh=6ALbXLAevKAyCCSzVzkiMDPyNpytaZoIjd8Cm9ru+c0=;
-	b=4pyT7Lz+LQ2vLI9OgS2/BwMZb+sA+gran7+oyGEP8fTUKOLxhRCrH3F8r/sJ6iiNszin
-	 GVG2279oOK2PNnU0GGwcB97+RZh7scoE62vaS0J4pr84KB23ETq5YtGYJ27IbkN/aiQTF
-	 GAXEhHprQZI/RluimSmqvUU2ZBcMN3j7+rIRUj0mFwPXQQtv11ZCuIyF2HcHYjbUMAMl9
-	 2WTpo+LPvDlbufAIjxWb+36i0QQoqrQPdhwA/5Wy0KTF72CFpOp6PQumMFFD98cPB29Mo
-	 Tp7FBhRb2LZYeZOC29JxF52kg6L1LKQFqI8guTjsXKY/mK8qAU9fazNApsimN1sCB+g==
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 Message-ID:Date:MIME-Version:User-Agent:Subject:To:Cc:References:
+	 Content-Language:From:In-Reply-To:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=6MXSqsdxjom9ZBQHYiT3xaqix6Nq9LiXGUNtD/Q76ow=;
+	b=fDDp0NSj7stFp91zu9sifzja56NUboRn3mhDu5cqx9iufhNAJiWFGk2UheAPTw9C+ra/
+	 iJ6yXub4zVKZ3lx5sPNnW3l7v/Re/N9Ed+4P9MHV1VEeA3uVcM9hoCDxJOxuVxYe/Nuc4
+	 LyZzxxWBc8kkZ7vd1yhetrbUT394eeNPXsof7Rnf8IZhuhtwkXXSzoUEH1j1oiUUlAaFf
+	 APMKBKw95IeYlMp7X5kgsPrBw7+YpDkjzxov8ijffsuhZj/U/+bHy6sW5dWZxv4+WFtA1
+	 JxzkIOsN72xxpG/Qg/xqQ8/irPxtozjE6F6GUSAoIB4G7DcJavVcZrll2tWdpiNBXBg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=google.com;
-	spf=pass smtp.mailfrom=flex--irogers.bounces.google.com;
-	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=hCmS3KXx;
-	arc=none smtp.remote-ip=209.85.161.72
-Received: from mail-oo1-f72.google.com (mail-oo1-f72.google.com [209.85.161.72])
+	dmarc=pass header.from=kernel.dk;
+	spf=pass smtp.mailfrom=kernel.dk;
+	dkim=pass header.d=kernel.dk header.i=@kernel.dk header.a=rsa-sha256 header.s=google header.b=ZQ+7pel2;
+	arc=none smtp.remote-ip=74.125.82.44
+Received: from mail-dl1-f44.google.com (mail-dl1-f44.google.com [74.125.82.44])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 41FEB606A33B
-	for <linux-kernel@vger.kernel.org>; Mon, 14 Dec 2026 23:39:50 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 41FEB606A33B
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=flex--irogers.bounces.google.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 55688606A338
+	for <linux-kernel@vger.kernel.org>; Mon, 14 Dec 2026 23:39:53 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 55688606A338
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=kernel.dk
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=kernel.dk
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=hCmS3KXx
-Received: by mail-oo1-f72.google.com with SMTP id 006d021491bc7-716e232332aso334764eaf.0
-        for <linux-kernel@vger.kernel.org>; Mon, 14 Dec 2026 15:39:50 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=kernel.dk header.i=@kernel.dk header.a=rsa-sha256 header.s=google header.b=ZQ+7pel2
+Received: by mail-dl1-f44.google.com with SMTP id a92af1059eb24-1b5d5fdefe2so199147c88.1
+        for <linux-kernel@vger.kernel.org>; Mon, 14 Dec 2026 15:39:53 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=google.com; s=20260707; t=1797291589; x=1797896389; darn=vger.kernel.org;
-        h=content-type:cc:to:from:subject:message-id:references:mime-version
-         :in-reply-to:date:from:to:cc:subject:date:message-id:reply-to
+        d=kernel.dk; s=google; t=1797291592; x=1797896392; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:in-reply-to:from
+         :content-language:references:cc:to:subject:user-agent:mime-version
+         :date:message-id:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=6ALbXLAevKAyCCSzVzkiMDPyNpytaZoIjd8Cm9ru+c0=;
-        b=hCmS3KXxLYNkeuQjFwU5QQ9szv2A7WdZfBFJ6x4o4M6SpyLFEnQ58Rk4vSpyj1kE6G
-         OdqyGjcb2goHFms4reqSAUKBa/ZviJZzqS3A13KDAY44L4+cFnBXXpmzABAabZphP1Fi
-         epw/wCXIvv+F/uMOCkH6GGYbBLRVIwftg1wE37BL6NFHyzDAXKRnw5qmgIe3IZZaZPPG
-         0TW4qtzIbRrUEEDGFmf3Z5O8wj/e+YN0Ev5pAXJ9Dg/K2mQSNM6yI8AFRgMl8NR/NiVI
-         cbwo2Qxd4W5UnvLnEtYCSBNyKuP5a4ATMUKxrGZ7dAZNeG64H4q2w9sucajeI1/KL0M4
-         aBEg==
+        bh=6MXSqsdxjom9ZBQHYiT3xaqix6Nq9LiXGUNtD/Q76ow=;
+        b=ZQ+7pel2Dsy7DnnREQg2T7TX/r1MzpS10x0lTPIQm2id7wDdJAPVewJ2Eq1GB5HJll
+         RPjcKSeF815+OEYHqoyRcqBcVnKW/oQ7hCLIXj807+Gu0vt6RNHRMioUeDJfi74wIIF/
+         i08nUu3yjCz9goPCDMLsI2g37Glvy1V4QJ5PqbSVxmT8t6soWU3Hg7acjkxw73ZVODSH
+         jzPHcLmCi3LzeZkxCFm7v6IIjnq3ejuB9mmonp0jzN87FqWEQaCzYSCB7p65+AjOCfWf
+         cjfzS3ARHOx98zWKRYBg+sMDBsogHZPfZLVSuCFL2wX+/oHTqEj7D6onTo2SF2VPRh+w
+         MZSA==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797291589; x=1797896389;
-        h=content-type:cc:to:from:subject:message-id:references:mime-version
-         :in-reply-to:date:x-gm-message-state:from:to:cc:subject:date
+        d=1e100.net; s=20260707; t=1797291592; x=1797896392;
+        h=content-transfer-encoding:content-type:in-reply-to:from
+         :content-language:references:cc:to:subject:user-agent:mime-version
+         :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=6ALbXLAevKAyCCSzVzkiMDPyNpytaZoIjd8Cm9ru+c0=;
-        b=BlrILfEb5ltJNT/T+vYmqZG1mEi4ZvmiUNwOFDWhnc4mSF1QUu46hYwNh0vh1/oWk9
-         vN/gCWpfxac5R7siOlg7K7t+O9YnYA0RCfwm1WwbueQ3gdKMdXoOUiF5yHNZsBTh9BzG
-         loBhGVmSHMgugsdedtGwrDAEFv4WIf+8074B1cxnJQArDmWWhFI4PLDVvvkJjiuux9L3
-         o1cmw8aK8pQQBxQOwKw4CND0wvSr36ai+RFojgzdOcH229WXsgjMw5S8AHFUOwXUAttc
-         yoTIF5ms8Li6m7qmuXaKWwQh16EXCv00dT4E1SkA9ZVNrEsa/CMumkCUQKX38FSxAPb3
-         fonw==
-X-Gm-Message-State: APuU4Z8pgwE50bKkLlYI8B9EYyOr+VF0WUQO1jDIerPyCA3+59OKaZ6n
-	bjarvPEFa0op3UM6OpuOhGMx52AE9Azju3/tBc5QAaxNdJvaueuXmjFTDjL6gT61XsFIqOKL9mu
-	DWxu5peTcywbWnZZXOPNusaMDhLwSHE1hCDWu2Pr6K0bu76sETPDossUWrbp4wzF4tVYcXFQMTV
-	Amd8/R+y12mcZt8wKwnakxArR+v9DjkooYI28FmNO6sH5ZF83QYw==
-X-Received: from otmm23-n2.prod.google.com ([2002:a05:6830:60d7:20b0:865:81a4:64d8])
- (user=irogers job=prod-delivery.src-stubby-dispatcher) by 2002:a05:6820:c2ce:20b0:703:8835:5fd6
- with SMTP id 006d021491bc7-71df09e949bmr324648eaf.13.1797291588849; Mon, 14
- Dec 2026 15:39:48 -0800 (PST)
-Date: Mon, 14 Dec 2026 15:39:24 -0800
-In-Reply-To: <20261214233929.2816999-1-irogers@google.com>
+        bh=6MXSqsdxjom9ZBQHYiT3xaqix6Nq9LiXGUNtD/Q76ow=;
+        b=mkNRU8Xd3kQgMftgRnXc1QUR47oyRmZ5jIdB+0rvDUM5kBfrU+gfJRn0QvbBn/dNXh
+         0iV1ClvQtyj8KLTJRjpuoCiFuznu+pYF5VBeR97tFnHJ+rnMcpjkb90yJnmBqUX+ldLz
+         w02GIfOqLJHQOQnB5OzfdZwO0tjJZrwh44Q64uWN4H+ZnELSJ9wEa8xmvty8BVekuM3t
+         P98ox3A4XaAOSt8pndtqn53Tl0N4pAeopcdDBPcBi/9P3/SccYgjQ4ELdOw9Wq5M1yGj
+         cpWnP4I1N48OZSqMRxtPphIRxZGFhu9oqCd24x7DtggVjpxXQwerQQKGQZaeeKcfipI6
+         GUNA==
+X-Forwarded-Encrypted: i=1; AL+hErGCpj49lhR5ehk7Hkp+nn8lcavlD29aA6yirONa4ysOqkknvprFrmP0EDR9NwJWzw6/5wK6+hp9wHo6gyA=@vger.kernel.org
+X-Gm-Message-State: AB4q+uGKyrDjyoBvSY34csJ4yZHih2N4HvNMSNiq2esDlmOeNVICflSs
+	HLQxFyq2HOcGZtVFDwCluTHGQwSPtd0SbWTPlW77exN+OD9Qlj7K09MPv2g2CX4gy6A=
+X-Gm-Gg: AZFdTZfYTCVJ7M0UAk6RInaz6bOUtGeEdHaUtxZII4mArATRgY1DdOVCdpxzQwkreUv
+	GH3R6CnrvJDtFhmMQq+vR3WetjDd8Il9IxIXu5d8cmKaB1Cs917ctRM04wrdOtIhB2FWuhVdSjL
+	BMNMRXv6MHJbx1OAoEwTJRgbt95Di89cycv8lGv5hoG802nItNCkyoJWRUYcXC0XzwTgI2rj5VT
+	STKo8kv20y3r+9+sHgQaUZZeSnEY5zrWGy6eAmuWSmOzFcPIiqlvPVY7g+yWzn3yNv/ZetSfJLz
+	YH5TGMRTjhe76vj9/LeX+dMh5ePAJTCSVcpiiUmXv8btnQIVLsvvX6d3IngcVX8qulHbhvYLoJO
+	Oem606RaCQR2btYSIdDxFVcvnJ3t8WZ5Yb3fiSAYYoIlZ/hoUxWg/zMaHn6UShyW3EnoCtBtOW3
+	hWWjoChL5oW+2xrN8zKIKoBlbowO25A7HrFumpy+itQhB54n5B25KxdQc0Wpt3H1oz26lSu4nS0
+	KnSjDK7tG9/6dhCom6eFCfBHzgxCJ/0nICHQhAalFOgsbABF9TWtuFxU8cG85aA9m6fOCglmOFd
+	m+pmqYebMXeOjmUplL9j3tc/n3fWrOm7htSaVYhIQPeRKZE2obDaxlf7aVbyJL9Bc4qXbu7wxYA
+	KfaLqr2ufbs4gNt6CRx4Qj3fA8vTVk9h8n2boekXza2sX4Wv32xImKJRYXCgASmqLWO6E4Q==
+X-Received: by 2002:a05:7300:2d07:b0:387:db0:ed7d with SMTP id 5a478bee46e88-389fc9487bbmr9258184eec.15.1797291592181;
+        Mon, 14 Dec 2026 15:39:52 -0800 (PST)
+Received: from [192.168.1.142] ([198.8.77.135])
+        by smtp.gmail.com with ESMTPSA id a92af1059eb24-1b7841be541sm180630c88.10.2026.12.14.15.39.51
+        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+        Mon, 14 Dec 2026 15:39:51 -0800 (PST)
+Message-ID: <84a64544-6479-420b-8468-a756bd7ba294@kernel.dk>
+Date: Mon, 14 Dec 2026 16:39:50 -0700
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -77,1068 +92,55 @@ List-Subscribe: <mailto:linux-kernel+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
-Mime-Version: 1.0
-References: <20261214233929.2816999-1-irogers@google.com>
-X-Mailer: git-send-email 2.56.1.987.g2ec0ab4260-goog
-Message-ID: <20261214233929.2816999-7-irogers@google.com>
-Subject: [RFC PATCH v2 06/11] tools/unwind: Add multi-arch symbolic
- instruction lifters for verify_unwind
-From: Ian Rogers <irogers@google.com>
-To: linux-kernel@vger.kernel.org, linux-trace-kernel@vger.kernel.org, 
-	jremus@linux.ibm.com, dylanbhatch@google.com
-Cc: linux-perf-users@vger.kernel.org, peterz@infradead.org, 
-	jpoimboe@kernel.org, rostedt@goodmis.org, mingo@redhat.com, acme@kernel.org, 
-	namhyung@kernel.org, mark.rutland@arm.com, alexander.shishkin@linux.intel.com, 
-	jolsa@kernel.org, adrian.hunter@intel.com, james.clark@linaro.org, 
-	nathan@kernel.org, ndesaulniers@google.com, morbo@google.com, 
-	justinstitt@google.com, llvm@lists.linux.dev, pjw@kernel.org, 
-	palmer@dabbelt.com, aou@eecs.berkeley.edu, alex@ghiti.fr, 
-	linux-riscv@lists.infradead.org, hca@linux.ibm.com, gor@linux.ibm.com, 
-	agordeev@linux.ibm.com, borntraeger@linux.ibm.com, svens@linux.ibm.com, 
-	linux-s390@vger.kernel.org, wnliu@google.com, Ian Rogers <irogers@google.com>
-Content-Type: text/plain; charset="UTF-8"
+MIME-Version: 1.0
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH RFC] HID: hidraw: don't block on later segments in readv()
+To: Jiri Kosina <jikos@kernel.org>
+Cc: Benjamin Tissoires <bentiss@kernel.org>, linux-kernel@vger.kernel.org,
+ linux-input@vger.kernel.org
+References: <1n6n4093-15rn-r4ns-1pn3-653s56o33n45@xreary.bet>
+ <a3ab8ee7-8b9a-4145-9acc-9baa804f3990@kernel.dk>
+ <34noq418-5os1-oop0-3011-736o56q64r1o@xreary.bet>
+Content-Language: en-US
+From: Jens Axboe <axboe@kernel.dk>
+In-Reply-To: <34noq418-5os1-oop0-3011-736o56q64r1o@xreary.bet>
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 7bit
 
-Add the symbolic stack/register abstract domain (verify_insn.hpp),
-per-architecture Tier-2 instruction lifters (stepInstructionX86(),
-stepInstructionArm64(), stepInstructionRiscv(), and
-normalizeRiscvControlFlow()), and the conservative Tier-1 MCInstrDesc /
-MCRegisterInfo register-def clobber fallback (clobberGenericDefs()) in
-verify_insn_arch.cpp.
+On 12/14/26 4:28 PM, Jiri Kosina wrote:
+> On Mon, 14 Dec 2026, Jens Axboe wrote:
+> 
+>>> Since cdda2ee22fa5 ("HID: hidraw: convert read to read_iter"),
+>>> hidraw_read() loops over the iovec segments and calls hidraw_read_report()
+>>> for each.
+>>>
+>>> After a segment has been filled, the next call could potentially sleep
+>>> waiting for another report, so a blocking readv() with several segments
+>>> does not return the data it has already consumed until either more input
+>>> arrives, the device is removed or a signal is delivered, which breaks
+>>> userspace expectation.
+>>
+>> I don't think that's new. 
+> 
+> And I think you are right :)
+> 
+>> Before the conversion hidraw only had
+>> ->read(), so readv() went through do_loop_readv_writev(), which calls
+>> ->read() once per segment and only stops early on a short read. Each of
+>> those calls is a blocking read that waits for a report, so a readv()
+>> with several segments waited for one report per segment then too. The
+>> loop in hidraw_read() was added to keep that, it does the same thing
+>> do_loop_readv_writev() did.
+>>
+>> Hence I think this is a change to how readv() on hidraw has always
+>> behaved, and not really a fix. Whether you want that change is of course
+>> up to you, just listing what I think it does!
+> 
+> Yup, I agree. This behavior only occured to me when I was taking a second 
+> look at the read_iter conversion.
 
-Signed-off-by: Ian Rogers <irogers@google.com>
----
- tools/unwind/Makefile             |   3 +-
- tools/unwind/verify_insn.hpp      | 104 ++++
- tools/unwind/verify_insn_arch.cpp | 895 ++++++++++++++++++++++++++++++
- 3 files changed, 1001 insertions(+), 1 deletion(-)
- create mode 100644 tools/unwind/verify_insn.hpp
- create mode 100644 tools/unwind/verify_insn_arch.cpp
+I had a v3 coming with some tweaks - since it looks like you queued up
+v2, do you just want those as follow-up fixes? I can send those out.
 
-diff --git a/tools/unwind/Makefile b/tools/unwind/Makefile
-index 923bb31f358b..5b099444f1d0 100644
---- a/tools/unwind/Makefile
-+++ b/tools/unwind/Makefile
-@@ -83,7 +83,8 @@ ifneq ($(silent),1)
- endif
- 
- VERIFY_OBJS := $(OUTPUT)dwarf_cfi_host.o \
--		 $(OUTPUT)verify_unwind.o
-+		 $(OUTPUT)verify_unwind.o \
-+		 $(OUTPUT)verify_insn_arch.o
- 
- ifeq ($(HAS_LIBLLVM),1)
- all: $(OUTPUT)verify_unwind
-diff --git a/tools/unwind/verify_insn.hpp b/tools/unwind/verify_insn.hpp
-new file mode 100644
-index 000000000000..c5ce31d46535
---- /dev/null
-+++ b/tools/unwind/verify_insn.hpp
-@@ -0,0 +1,104 @@
-+/* SPDX-License-Identifier: GPL-2.0-only OR MIT */
-+#ifndef _TOOLS_UNWIND_VERIFY_INSN_H
-+#define _TOOLS_UNWIND_VERIFY_INSN_H
-+
-+#include "verify_unwind.hpp"
-+
-+/**
-+ * enum ValKind - Symbolic lattice value kinds tracked in registers and stack
-+ * @VK_UNKNOWN: Clobbered, runtime-dependent, or unmodeled value.
-+ * @VK_ENTRY_SP: Value equal to function-entry SP + @off.
-+ * @VK_ALIGNED_SP: Post-realignment SP + @off (after `and $-align, sp` DRAP).
-+ * @VK_CALLER_FP: Preserved caller frame pointer value at function entry.
-+ * @VK_CALLER_RA: Preserved caller return address (@off == 1 when PAC-signed).
-+ * @VK_CONST: Known 64-bit integer constant (e.g. >4KB frame size setup).
-+ */
-+enum ValKind : uint8_t {
-+	VK_UNKNOWN = 0,
-+	VK_ENTRY_SP,
-+	VK_ALIGNED_SP,
-+	VK_CALLER_FP,
-+	VK_CALLER_RA,
-+	VK_CONST,
-+};
-+
-+struct SymVal {
-+	ValKind kind = VK_UNKNOWN;
-+	int64_t off = 0;
-+
-+	bool operator==(const SymVal &o) const
-+	{
-+		return kind == o.kind && (kind == VK_UNKNOWN || off == o.off);
-+	}
-+	bool operator!=(const SymVal &o) const { return !(*this == o); }
-+};
-+
-+struct StackKey {
-+	uint8_t base; // VK_ENTRY_SP or VK_ALIGNED_SP
-+	int64_t off;
-+	bool operator<(const StackKey &o) const
-+	{
-+		return base != o.base ? base < o.base : off < o.off;
-+	}
-+	bool operator==(const StackKey &o) const
-+	{
-+		return base == o.base && off == o.off;
-+	}
-+};
-+
-+/**
-+ * struct AbsState - Per-PC abstract machine state during CFG symbolic execution
-+ * @regs: Symbolic values of DWARF registers 0..31.
-+ * @stack: Sparse symbolic stack slots keyed by (ENTRY_SP | ALIGNED_SP) + offset.
-+ */
-+struct AbsState {
-+	SymVal regs[32];
-+	std::map<StackKey, SymVal> stack;
-+
-+	SymVal load(const SymVal &addr) const
-+	{
-+		if (addr.kind != VK_ENTRY_SP && addr.kind != VK_ALIGNED_SP)
-+			return {VK_UNKNOWN, 0};
-+		auto it = stack.find({(uint8_t)addr.kind, addr.off});
-+		if (it == stack.end())
-+			return {VK_UNKNOWN, 0};
-+		return it->second;
-+	}
-+
-+	void store(const SymVal &addr, const SymVal &val)
-+	{
-+		if (addr.kind != VK_ENTRY_SP && addr.kind != VK_ALIGNED_SP)
-+			return;
-+		StackKey k{(uint8_t)addr.kind, addr.off};
-+		if (val.kind == VK_UNKNOWN)
-+			stack.erase(k);
-+		else
-+			stack[k] = val;
-+	}
-+};
-+
-+int mcRegToDwarf32(const llvm::MCRegisterInfo &MCRI, llvm::MCRegister Reg,
-+		   llvm::Triple::ArchType Arch);
-+
-+SymVal addSymImm(SymVal base, int64_t delta);
-+SymVal addSymVals(SymVal a, SymVal b);
-+SymVal subSymVals(SymVal a, SymVal b);
-+
-+void clobberGenericDefs(AbsState &st, const llvm::MCInst &MI,
-+			const llvm::MCInstrDesc &Desc,
-+			const llvm::MCRegisterInfo &MCRI,
-+			const ArchSpec &AS, bool is_call);
-+
-+bool stepInstruction(AbsState &st, const llvm::MCInst &MI,
-+		     llvm::StringRef OpName, const llvm::MCInstrDesc &Desc,
-+		     const llvm::MCRegisterInfo &MCRI, const ArchSpec &AS,
-+		     bool is_call, uint64_t NextPC,
-+		     const llvm::MCInstrAnalysis *MIA, uint64_t CurPC,
-+		     uint64_t InsnSize);
-+
-+void normalizeRiscvControlFlow(const llvm::MCInst &MI, llvm::StringRef OpName,
-+			       const llvm::MCRegisterInfo &MCRI,
-+			       bool &is_ret_or_ind_jump, bool &is_uncond_branch,
-+			       bool &is_call);
-+
-+#endif /* _TOOLS_UNWIND_VERIFY_INSN_H */
-diff --git a/tools/unwind/verify_insn_arch.cpp b/tools/unwind/verify_insn_arch.cpp
-new file mode 100644
-index 000000000000..21046148879a
---- /dev/null
-+++ b/tools/unwind/verify_insn_arch.cpp
-@@ -0,0 +1,895 @@
-+// SPDX-License-Identifier: GPL-2.0-only OR MIT
-+/*
-+ * Per-architecture Tier-2 symbolic instruction lifters (x86_64, arm64, riscv64)
-+ * and Tier-1 generic MCInstrDesc register-def clobber fallback for verify_unwind.
-+ */
-+
-+#include "verify_insn.hpp"
-+
-+using namespace llvm;
-+
-+/**
-+ * mcRegToDwarf32() - Map an LLVM physical MCRegister to DWARF reg 0..31
-+ * @MCRI: Target MCRegisterInfo table.
-+ * @Reg: Physical register operand from an MCInst.
-+ * @Arch: Target architecture type.
-+ *
-+ * Resolves both full-width registers and sub-registers (e.g. %eax -> %rax on
-+ * x86_64, w29 -> x29 on AArch64) via super-register traversal. On AArch64,
-+ * LLVM's getDwarfRegNum() maps both XZR/WZR (zero sink) and SP/WSP to DWARF
-+ * number 31 because they share architectural 5-bit encoding 31 in different
-+ * instruction classes; XZR and WZR are explicitly filtered out so flag-setting
-+ * compares (`cmp` -> `SUBS XZR, ...`) never clobber the stack pointer.
-+ *
-+ * Return: DWARF register number in [0, 31], or -1 if unmapped / zero sink.
-+ */
-+int mcRegToDwarf32(const MCRegisterInfo &MCRI, MCRegister Reg,
-+		   Triple::ArchType Arch)
-+{
-+	if (!Reg.isValid() || Reg.id() == 0)
-+		return -1;
-+	if (Arch == Triple::aarch64) {
-+		StringRef N = MCRI.getName(Reg);
-+		if (N == "XZR" || N == "WZR")
-+			return -1;
-+	}
-+	int64_t d = MCRI.getDwarfRegNum(Reg, /*isEH=*/true);
-+	if (d >= 0 && d < 32)
-+		return (int)d;
-+	for (MCPhysReg Super : MCRI.superregs(Reg)) {
-+		if (Arch == Triple::aarch64) {
-+			StringRef SN = MCRI.getName(Super);
-+			if (SN == "XZR" || SN == "WZR")
-+				continue;
-+		}
-+		int64_t sd = MCRI.getDwarfRegNum(Super, /*isEH=*/true);
-+		if (sd >= 0 && sd < 32)
-+			return (int)sd;
-+	}
-+	return -1;
-+}
-+
-+SymVal addSymImm(SymVal base, int64_t delta)
-+{
-+	if (base.kind == VK_ENTRY_SP || base.kind == VK_ALIGNED_SP ||
-+	    base.kind == VK_CONST)
-+		return {base.kind, (int64_t)((uint64_t)base.off + (uint64_t)delta)};
-+	return {VK_UNKNOWN, 0};
-+}
-+
-+SymVal addSymVals(SymVal a, SymVal b)
-+{
-+	if (a.kind == VK_CONST && b.kind == VK_CONST)
-+		return {VK_CONST, (int64_t)((uint64_t)a.off + (uint64_t)b.off)};
-+	if ((a.kind == VK_ENTRY_SP || a.kind == VK_ALIGNED_SP) &&
-+	    b.kind == VK_CONST)
-+		return {a.kind, (int64_t)((uint64_t)a.off + (uint64_t)b.off)};
-+	if (a.kind == VK_CONST &&
-+	    (b.kind == VK_ENTRY_SP || b.kind == VK_ALIGNED_SP))
-+		return {b.kind, (int64_t)((uint64_t)b.off + (uint64_t)a.off)};
-+	return {VK_UNKNOWN, 0};
-+}
-+
-+SymVal subSymVals(SymVal a, SymVal b)
-+{
-+	if (b.kind == VK_CONST)
-+		return addSymVals(a, {VK_CONST, (int64_t)(-(uint64_t)b.off)});
-+	return {VK_UNKNOWN, 0};
-+}
-+
-+/**
-+ * clobberGenericDefs() - Tier-1 conservative register-def clobber fallback
-+ * @st: Abstract state updated in place.
-+ * @MI: Decoded LLVM MCInst.
-+ * @Desc: Instruction descriptor providing explicit/implicit register defs.
-+ * @MCRI: Target register alias hierarchy.
-+ * @AS: Target architecture specification.
-+ * @is_call: Normalized call classification (after RISC-V JAL/JALR fixups).
-+ *
-+ * Marks every architectural DWARF register (0..31) modified by @MI (explicit
-+ * def operands, implicit defs, and sub-/super-register aliases) as VK_UNKNOWN,
-+ * and clobbers ABI caller-saved registers across call instructions.
-+ */
-+void clobberGenericDefs(AbsState &st, const MCInst &MI, const MCInstrDesc &Desc,
-+			const MCRegisterInfo &MCRI, const ArchSpec &AS,
-+			bool is_call)
-+{
-+	auto clobberPhys = [&](MCRegister R) {
-+		if (!R.isValid() || R.id() == 0)
-+			return;
-+		if (AS.llvm_arch == Triple::aarch64) {
-+			StringRef RN = MCRI.getName(R);
-+			if (RN == "XZR" || RN == "WZR")
-+				return;
-+		}
-+		for (MCPhysReg Alias : MCRI.sub_and_superregs_inclusive(R)) {
-+			if (AS.llvm_arch == Triple::aarch64) {
-+				StringRef AN = MCRI.getName(Alias);
-+				if (AN == "XZR" || AN == "WZR")
-+					continue;
-+			}
-+			int64_t d = MCRI.getDwarfRegNum(Alias, /*isEH=*/true);
-+			if (d >= 0 && d < 32) {
-+				if (AS.llvm_arch == Triple::riscv64 && d == 0)
-+					continue;
-+				st.regs[d] = {VK_UNKNOWN, 0};
-+			}
-+		}
-+	};
-+
-+	unsigned numDefs = Desc.getNumDefs();
-+	for (unsigned i = 0; i < numDefs && i < MI.getNumOperands(); i++) {
-+		if (MI.getOperand(i).isReg())
-+			clobberPhys(MI.getOperand(i).getReg());
-+	}
-+	for (MCPhysReg Imp : Desc.implicit_defs())
-+		clobberPhys(Imp);
-+
-+	if (is_call) {
-+		for (int d = 0; d < 32; d++) {
-+			if (AS.llvm_arch == Triple::x86_64) {
-+				if (d == 3 || d == 6 || d == 7 ||
-+				    (d >= 12 && d <= 15))
-+					continue;
-+				st.regs[d] = {VK_UNKNOWN, 0};
-+			} else if (AS.llvm_arch == Triple::aarch64) {
-+				if ((d >= 19 && d <= 29) || d == 31)
-+					continue;
-+				st.regs[d] = {VK_UNKNOWN, 0};
-+			} else if (AS.llvm_arch == Triple::riscv64) {
-+				if (d == 0 || d == 2 || d == 3 || d == 4 ||
-+				    d == 8 || d == 9 || (d >= 18 && d <= 27))
-+					continue;
-+				st.regs[d] = {VK_UNKNOWN, 0};
-+			}
-+		}
-+	}
-+}
-+
-+struct InsnStepCtx {
-+	const MCInst &MI;
-+	const MCRegisterInfo &MCRI;
-+	const ArchSpec &AS;
-+	const MCInstrAnalysis *MIA;
-+	uint64_t CurPC;
-+	uint64_t NextPC;
-+	uint64_t InsnSize;
-+	bool is_call;
-+
-+	int regD(unsigned idx) const
-+	{
-+		if (idx >= MI.getNumOperands() || !MI.getOperand(idx).isReg())
-+			return -1;
-+		return mcRegToDwarf32(MCRI, MI.getOperand(idx).getReg(),
-+				      AS.llvm_arch);
-+	}
-+
-+	SymVal getRegVal(const AbsState &st, int d) const
-+	{
-+		if (d < 0 || d >= 32)
-+			return {VK_UNKNOWN, 0};
-+		if (AS.llvm_arch == Triple::riscv64 && d == 0)
-+			return {VK_CONST, 0};
-+		return st.regs[d];
-+	}
-+
-+	void setRegVal(AbsState &st, int d, SymVal v) const
-+	{
-+		if (d < 0 || d >= 32)
-+			return;
-+		if (AS.llvm_arch == Triple::riscv64 && d == 0)
-+			return;
-+		st.regs[d] = v;
-+	}
-+};
-+
-+static void alignStackPointer(AbsState &st, int dst_reg, const SymVal &src_val)
-+{
-+	if (src_val.kind != VK_ENTRY_SP) {
-+		st.regs[dst_reg] = {VK_UNKNOWN, 0};
-+		return;
-+	}
-+	/*
-+	 * AbsState tracks a single VK_ALIGNED_SP base; invalidate any prior
-+	 * VK_ALIGNED_SP entries before establishing a new aligned base.
-+	 */
-+	for (int r = 0; r < 32; r++) {
-+		if (st.regs[r].kind == VK_ALIGNED_SP)
-+			st.regs[r] = {VK_UNKNOWN, 0};
-+	}
-+	for (auto it = st.stack.begin(); it != st.stack.end(); ) {
-+		if (it->first.base == VK_ALIGNED_SP ||
-+		    it->second.kind == VK_ALIGNED_SP)
-+			it = st.stack.erase(it);
-+		else
-+			++it;
-+	}
-+	st.regs[dst_reg] = {VK_ALIGNED_SP, 0};
-+}
-+
-+static void clobberStackRange(AbsState &st, const SymVal &addr, int64_t nbytes)
-+{
-+	if ((addr.kind != VK_ENTRY_SP && addr.kind != VK_ALIGNED_SP) ||
-+	    nbytes <= 0)
-+		return;
-+	int64_t end = (addr.off <= INT64_MAX - nbytes) ? addr.off + nbytes
-+						       : INT64_MAX;
-+	for (auto it = st.stack.begin(); it != st.stack.end(); ) {
-+		int64_t slot_end = (it->first.off <= INT64_MAX - 8)
-+					   ? it->first.off + 8
-+					   : INT64_MAX;
-+		if (it->first.base == (uint8_t)addr.kind &&
-+		    it->first.off < end && slot_end > addr.off)
-+			it = st.stack.erase(it);
-+		else
-+			++it;
-+	}
-+}
-+
-+/**
-+ * stepInstructionX86() - Tier-2 symbolic lifter for x86-64 frame instructions
-+ * @st: Abstract register/stack state updated in place.
-+ * @OpName: LLVM MC opcode name (e.g. "PUSH64r", "SUB64ri8", "LEA64r").
-+ * @Desc: Instruction descriptor.
-+ * @ctx: Disassembled instruction context.
-+ *
-+ * Models x86-64 prologue, epilogue, DRAP (`lea 8(%rsp), %r10; and $-64, %rsp;
-+ * pushq -8(%r10)`), frame-pointer (`push %rbp; mov %rsp, %rbp; leave`), and
-+ * PIC `call next_pc` stack effects.
-+ *
-+ * Return: true if @OpName was modeled; false to trigger generic clobbering.
-+ */
-+static bool stepInstructionX86(AbsState &st, StringRef OpName,
-+			       const MCInstrDesc &Desc, const InsnStepCtx &ctx)
-+{
-+	const MCInst &MI = ctx.MI;
-+
-+	auto noSeg = [&](unsigned seg_idx) -> bool {
-+		return seg_idx < MI.getNumOperands() &&
-+		       MI.getOperand(seg_idx).isReg() &&
-+		       MI.getOperand(seg_idx).getReg() == 0;
-+	};
-+
-+	if (ctx.is_call) {
-+		uint64_t Target = 0;
-+		if (ctx.MIA &&
-+		    ctx.MIA->evaluateBranch(MI, ctx.CurPC, ctx.InsnSize,
-+					    Target) &&
-+		    Target == ctx.NextPC) {
-+			st.regs[7] = addSymImm(st.regs[7], -8);
-+			st.store(st.regs[7], {VK_UNKNOWN, 0});
-+			return true;
-+		}
-+		clobberGenericDefs(st, MI, Desc, ctx.MCRI, ctx.AS, true);
-+		return true;
-+	}
-+	if (OpName == "PUSH64r" || OpName == "PUSH64rmr") {
-+		int src = ctx.regD(0);
-+		SymVal v = ctx.getRegVal(st, src);
-+		st.regs[7] = addSymImm(st.regs[7], -8);
-+		st.store(st.regs[7], v);
-+		return true;
-+	}
-+	if (OpName == "PUSH64rmm") {
-+		SymVal v{VK_UNKNOWN, 0};
-+		if (MI.getNumOperands() >= 5 && MI.getOperand(1).isImm() &&
-+		    MI.getOperand(1).getImm() == 1 && ctx.regD(2) < 0 &&
-+		    MI.getOperand(3).isImm() && noSeg(4)) {
-+			int base = ctx.regD(0);
-+			if (base >= 0)
-+				v = st.load(addSymImm(ctx.getRegVal(st, base),
-+						      MI.getOperand(3).getImm()));
-+		}
-+		st.regs[7] = addSymImm(st.regs[7], -8);
-+		st.store(st.regs[7], v);
-+		return true;
-+	}
-+	if (OpName == "PUSHF64" || OpName.starts_with("PUSH64i")) {
-+		st.regs[7] = addSymImm(st.regs[7], -8);
-+		st.store(st.regs[7], {VK_UNKNOWN, 0});
-+		return true;
-+	}
-+	if (OpName == "POP64r" || OpName == "POP64rmr") {
-+		int dst = ctx.regD(0);
-+		SymVal loaded = st.load(st.regs[7]);
-+		st.regs[7] = addSymImm(st.regs[7], 8);
-+		ctx.setRegVal(st, dst, loaded);
-+		return true;
-+	}
-+	if (OpName == "POP64rmm") {
-+		SymVal loaded = st.load(st.regs[7]);
-+		st.regs[7] = addSymImm(st.regs[7], 8);
-+		if (MI.getNumOperands() >= 5 && MI.getOperand(1).isImm() &&
-+		    MI.getOperand(1).getImm() == 1 && ctx.regD(2) < 0 &&
-+		    MI.getOperand(3).isImm() && noSeg(4)) {
-+			int base = ctx.regD(0);
-+			if (base >= 0)
-+				st.store(addSymImm(ctx.getRegVal(st, base),
-+						   MI.getOperand(3).getImm()),
-+					 loaded);
-+		}
-+		return true;
-+	}
-+	if (OpName == "POPF64") {
-+		st.regs[7] = addSymImm(st.regs[7], 8);
-+		return true;
-+	}
-+	if (OpName == "LEAVE64") {
-+		st.regs[7] = st.regs[6];
-+		st.regs[6] = st.load(st.regs[7]);
-+		st.regs[7] = addSymImm(st.regs[7], 8);
-+		return true;
-+	}
-+	if (OpName == "MOV64rr" || OpName == "MOV64rr_REV") {
-+		ctx.setRegVal(st, ctx.regD(0), ctx.getRegVal(st, ctx.regD(1)));
-+		return true;
-+	}
-+	if (OpName == "MOV32ri" || OpName == "MOV64ri" ||
-+	    OpName == "MOV64ri32") {
-+		int dst = ctx.regD(0);
-+		if (MI.getNumOperands() >= 2 && MI.getOperand(1).isImm()) {
-+			int64_t imm = MI.getOperand(1).getImm();
-+			if (OpName == "MOV32ri")
-+				imm = (uint32_t)imm;
-+			ctx.setRegVal(st, dst, {VK_CONST, imm});
-+			return true;
-+		}
-+	}
-+	if (OpName == "XOR32rr" || OpName == "XOR64rr") {
-+		int dst = ctx.regD(0), s1 = ctx.regD(1), s2 = ctx.regD(2);
-+		if (s1 >= 0 && s1 == s2) {
-+			ctx.setRegVal(st, dst, {VK_CONST, 0});
-+			return true;
-+		}
-+	}
-+	if ((OpName == "ADD64ri8" || OpName == "ADD64ri32" ||
-+	     OpName == "SUB64ri8" || OpName == "SUB64ri32") &&
-+	    MI.getNumOperands() >= 3 && MI.getOperand(2).isImm()) {
-+		int dst = ctx.regD(0), src = ctx.regD(1);
-+		int64_t imm = MI.getOperand(2).getImm();
-+		if (OpName.starts_with("SUB"))
-+			imm = (int64_t)(-(uint64_t)imm);
-+		ctx.setRegVal(st, dst, addSymImm(ctx.getRegVal(st, src), imm));
-+		return true;
-+	}
-+	if (OpName == "ADD64rr" || OpName == "SUB64rr") {
-+		int dst = ctx.regD(0), s1 = ctx.regD(1), s2 = ctx.regD(2);
-+		ctx.setRegVal(st, dst,
-+			      OpName == "ADD64rr"
-+				  ? addSymVals(ctx.getRegVal(st, s1),
-+					       ctx.getRegVal(st, s2))
-+				  : subSymVals(ctx.getRegVal(st, s1),
-+					       ctx.getRegVal(st, s2)));
-+		return true;
-+	}
-+	if ((OpName == "AND64ri8" || OpName == "AND64ri32") &&
-+	    MI.getNumOperands() >= 3 && MI.getOperand(2).isImm()) {
-+		int dst = ctx.regD(0), src = ctx.regD(1);
-+		int64_t mask = MI.getOperand(2).getImm();
-+		if (dst == 7 && src == 7 && mask < 0 && (mask & 0x7) == 0) {
-+			alignStackPointer(st, 7, st.regs[7]);
-+			return true;
-+		}
-+	}
-+	if (OpName == "LEA64r" && MI.getNumOperands() >= 6) {
-+		int dst = ctx.regD(0), base = ctx.regD(1), idx = ctx.regD(3);
-+		if (base >= 0 && MI.getOperand(2).isImm() &&
-+		    MI.getOperand(2).getImm() == 1 && idx < 0 &&
-+		    MI.getOperand(4).isImm()) {
-+			ctx.setRegVal(st, dst,
-+				      addSymImm(ctx.getRegVal(st, base),
-+						MI.getOperand(4).getImm()));
-+			return true;
-+		}
-+	}
-+	if (OpName == "MOV64mr" && MI.getNumOperands() >= 6) {
-+		int base = ctx.regD(0), idx = ctx.regD(2), src = ctx.regD(5);
-+		if (base >= 0 && MI.getOperand(1).isImm() &&
-+		    MI.getOperand(1).getImm() == 1 && idx < 0 &&
-+		    MI.getOperand(3).isImm() && noSeg(4)) {
-+			st.store(addSymImm(ctx.getRegVal(st, base),
-+					   MI.getOperand(3).getImm()),
-+				 ctx.getRegVal(st, src));
-+			return true;
-+		}
-+	}
-+	if (OpName == "MOV64rm" && MI.getNumOperands() >= 6) {
-+		int dst = ctx.regD(0), base = ctx.regD(1), idx = ctx.regD(3);
-+		if (base >= 0 && MI.getOperand(2).isImm() &&
-+		    MI.getOperand(2).getImm() == 1 && idx < 0 &&
-+		    MI.getOperand(4).isImm() && noSeg(5)) {
-+			ctx.setRegVal(st, dst,
-+				      st.load(addSymImm(ctx.getRegVal(st, base),
-+							MI.getOperand(4).getImm())));
-+			return true;
-+		}
-+	}
-+	return false;
-+}
-+
-+/**
-+ * stepInstructionArm64() - Tier-2 symbolic lifter for AArch64 instructions
-+ * @st: Abstract register/stack state updated in place.
-+ * @OpName: LLVM MC opcode name (e.g. "STPXpre", "LDPXi", "PACIASP").
-+ * @ctx: Disassembled instruction context.
-+ *
-+ * Models AAPCS64 frame setup and teardown including Pointer Authentication
-+ * (`paciasp`/`autiasp`), >4KB stack-frame constant materialization, and paired
-+ * or single stack spills/reloads.
-+ *
-+ * Return: true if @OpName was modeled; false to trigger generic clobbering.
-+ */
-+static bool stepInstructionArm64(AbsState &st, StringRef OpName,
-+				 const InsnStepCtx &ctx)
-+{
-+	const MCInst &MI = ctx.MI;
-+
-+	auto applyPac = [&](bool is_sign) {
-+		if (st.regs[30].kind == VK_CALLER_RA &&
-+		    st.regs[30].off == (is_sign ? 0 : 1))
-+			st.regs[30].off = is_sign ? 1 : 0;
-+		else
-+			st.regs[30] = {VK_UNKNOWN, 0};
-+	};
-+
-+	if (OpName == "PACIASP" || OpName == "PACIBSP") {
-+		applyPac(true);
-+		return true;
-+	}
-+	if (OpName == "AUTIASP" || OpName == "AUTIBSP") {
-+		applyPac(false);
-+		return true;
-+	}
-+	if (OpName == "HINT" && MI.getNumOperands() >= 1 &&
-+	    MI.getOperand(0).isImm()) {
-+		int64_t h = MI.getOperand(0).getImm();
-+		if (h == 25 || h == 27) {
-+			applyPac(true);
-+			return true;
-+		}
-+		if (h == 29 || h == 31) {
-+			applyPac(false);
-+			return true;
-+		}
-+	}
-+	if ((OpName == "ADDXri" || OpName == "SUBXri") &&
-+	    MI.getNumOperands() >= 4 && MI.getOperand(2).isImm() &&
-+	    MI.getOperand(3).isImm()) {
-+		int dst = ctx.regD(0), src = ctx.regD(1);
-+		unsigned sh = (unsigned)MI.getOperand(3).getImm() & 0x3f;
-+		int64_t imm = (int64_t)((uint64_t)MI.getOperand(2).getImm() << sh);
-+		if (OpName == "SUBXri")
-+			imm = (int64_t)(-(uint64_t)imm);
-+		ctx.setRegVal(st, dst, addSymImm(ctx.getRegVal(st, src), imm));
-+		return true;
-+	}
-+	if (OpName == "ORRXrs" && MI.getNumOperands() >= 4 &&
-+	    MI.getOperand(3).isImm() && MI.getOperand(3).getImm() == 0) {
-+		if (MI.getOperand(1).isReg() &&
-+		    StringRef(ctx.MCRI.getName(MI.getOperand(1).getReg())) == "XZR") {
-+			ctx.setRegVal(st, ctx.regD(0),
-+				      ctx.getRegVal(st, ctx.regD(2)));
-+			return true;
-+		}
-+	}
-+	if (OpName == "MOVZXi" && MI.getNumOperands() >= 3 &&
-+	    MI.getOperand(1).isImm() && MI.getOperand(2).isImm()) {
-+		unsigned sh = (unsigned)MI.getOperand(2).getImm() & 0x3f;
-+		uint64_t v = ((uint64_t)MI.getOperand(1).getImm()) << sh;
-+		ctx.setRegVal(st, ctx.regD(0), {VK_CONST, (int64_t)v});
-+		return true;
-+	}
-+	if (OpName == "MOVNXi" && MI.getNumOperands() >= 3 &&
-+	    MI.getOperand(1).isImm() && MI.getOperand(2).isImm()) {
-+		unsigned sh = (unsigned)MI.getOperand(2).getImm() & 0x3f;
-+		uint64_t v = ~(((uint64_t)MI.getOperand(1).getImm()) << sh);
-+		ctx.setRegVal(st, ctx.regD(0), {VK_CONST, (int64_t)v});
-+		return true;
-+	}
-+	if (OpName == "MOVKXi" && MI.getNumOperands() >= 4 &&
-+	    MI.getOperand(2).isImm() && MI.getOperand(3).isImm()) {
-+		SymVal cur = ctx.getRegVal(st, ctx.regD(1));
-+		if (cur.kind == VK_CONST) {
-+			unsigned sh = (unsigned)MI.getOperand(3).getImm() & 0x3f;
-+			uint64_t u = ((uint64_t)cur.off & ~(0xffffULL << sh)) |
-+				     (((uint64_t)MI.getOperand(2).getImm() &
-+				       0xffffULL) << sh);
-+			ctx.setRegVal(st, ctx.regD(0), {VK_CONST, (int64_t)u});
-+			return true;
-+		}
-+	}
-+	if ((OpName == "ADDXrs" || OpName == "SUBXrs" ||
-+	     OpName == "ADDXrx" || OpName == "SUBXrx" ||
-+	     OpName == "ADDXrx64" || OpName == "SUBXrx64") &&
-+	    MI.getNumOperands() >= 4 && MI.getOperand(3).isImm()) {
-+		int dst = ctx.regD(0), s1 = ctx.regD(1), s2 = ctx.regD(2);
-+		SymVal v2 = ctx.getRegVal(st, s2);
-+		int64_t imm_arg = MI.getOperand(3).getImm();
-+		bool ok_shift = false;
-+		if (OpName.ends_with("rs") && (imm_arg & ~0x3f) == 0) {
-+			if (v2.kind == VK_CONST)
-+				v2.off = (int64_t)((uint64_t)v2.off << imm_arg);
-+			ok_shift = (imm_arg == 0 || v2.kind == VK_CONST);
-+		} else if (OpName.ends_with("rx64") &&
-+			   ((imm_arg >> 3) == 3 || (imm_arg >> 3) == 7)) {
-+			unsigned sh = (unsigned)(imm_arg & 7);
-+			if (sh <= 4) {
-+				if (v2.kind == VK_CONST)
-+					v2.off = (int64_t)((uint64_t)v2.off << sh);
-+				ok_shift = (sh == 0 || v2.kind == VK_CONST);
-+			}
-+		} else if (OpName.ends_with("rx") &&
-+			   ((imm_arg >> 3) == 2 || (imm_arg >> 3) == 6)) {
-+			unsigned sh = (unsigned)(imm_arg & 7);
-+			if (sh <= 4 && v2.kind == VK_CONST) {
-+				uint64_t ext = ((imm_arg >> 3) == 6)
-+						   ? (uint64_t)(int64_t)(int32_t)v2.off
-+						   : (uint64_t)(uint32_t)v2.off;
-+				v2.off = (int64_t)(ext << sh);
-+				ok_shift = true;
-+			}
-+		}
-+		if (ok_shift) {
-+			ctx.setRegVal(st, dst,
-+				      OpName.starts_with("ADD")
-+					  ? addSymVals(ctx.getRegVal(st, s1), v2)
-+					  : subSymVals(ctx.getRegVal(st, s1), v2));
-+			return true;
-+		}
-+	}
-+	if (OpName == "ANDXri" && MI.getNumOperands() >= 3 &&
-+	    ctx.regD(0) == 31 && MI.getOperand(2).isImm()) {
-+		uint64_t enc = (uint64_t)MI.getOperand(2).getImm();
-+		unsigned immr = (unsigned)((enc >> 6) & 0x3f);
-+		unsigned imms = (unsigned)(enc & 0x3f);
-+		/* 64-bit alignment mask ~((1ULL << k) - 1) for k in [3..63]. */
-+		if (((enc >> 12) & 1) == 1 && immr == imms + 1 &&
-+		    immr >= 1 && immr <= 61) {
-+			alignStackPointer(st, 31,
-+					  ctx.getRegVal(st, ctx.regD(1)));
-+			return true;
-+		}
-+	}
-+
-+	auto scaleOf = [](StringRef N) -> int64_t {
-+		if (N.size() <= 3)
-+			return 1;
-+		switch (N[3]) {
-+		case 'Q':
-+			return 16;
-+		case 'X':
-+		case 'D':
-+			return 8;
-+		case 'W':
-+		case 'S':
-+			return 4;
-+		case 'H':
-+			return 2;
-+		default:
-+			return 1;
-+		}
-+	};
-+
-+	if ((OpName == "STPXpre" || OpName == "STPWpre" ||
-+	     OpName == "STPDpre" || OpName == "STPQpre") &&
-+	    MI.getNumOperands() >= 5 && MI.getOperand(4).isImm()) {
-+		int wb = ctx.regD(0), r1 = ctx.regD(1), r2 = ctx.regD(2);
-+		int base = ctx.regD(3);
-+		int64_t sc = scaleOf(OpName);
-+		SymVal addr = addSymImm(ctx.getRegVal(st, base),
-+					MI.getOperand(4).getImm() * sc);
-+		ctx.setRegVal(st, wb, addr);
-+		clobberStackRange(st, addr, sc * 2);
-+		if (OpName == "STPXpre") {
-+			st.store(addr, ctx.getRegVal(st, r1));
-+			st.store(addSymImm(addr, 8), ctx.getRegVal(st, r2));
-+		}
-+		return true;
-+	}
-+	if ((OpName == "STPXpost" || OpName == "STPWpost" ||
-+	     OpName == "STPDpost" || OpName == "STPQpost") &&
-+	    MI.getNumOperands() >= 5 && MI.getOperand(4).isImm()) {
-+		int wb = ctx.regD(0), r1 = ctx.regD(1), r2 = ctx.regD(2);
-+		int base = ctx.regD(3);
-+		int64_t sc = scaleOf(OpName);
-+		SymVal addr = ctx.getRegVal(st, base);
-+		clobberStackRange(st, addr, sc * 2);
-+		if (OpName == "STPXpost") {
-+			st.store(addr, ctx.getRegVal(st, r1));
-+			st.store(addSymImm(addr, 8), ctx.getRegVal(st, r2));
-+		}
-+		ctx.setRegVal(st, wb,
-+			      addSymImm(addr, MI.getOperand(4).getImm() * sc));
-+		return true;
-+	}
-+	if (OpName == "STPXi" && MI.getNumOperands() >= 4 &&
-+	    MI.getOperand(3).isImm()) {
-+		int r1 = ctx.regD(0), r2 = ctx.regD(1), base = ctx.regD(2);
-+		SymVal addr = addSymImm(ctx.getRegVal(st, base),
-+					MI.getOperand(3).getImm() * 8);
-+		st.store(addr, ctx.getRegVal(st, r1));
-+		st.store(addSymImm(addr, 8), ctx.getRegVal(st, r2));
-+		return true;
-+	}
-+	if ((OpName == "LDPXpost" || OpName == "LDPWpost" ||
-+	     OpName == "LDPDpost" || OpName == "LDPQpost") &&
-+	    MI.getNumOperands() >= 5 && MI.getOperand(4).isImm()) {
-+		int wb = ctx.regD(0), r1 = ctx.regD(1), r2 = ctx.regD(2);
-+		int base = ctx.regD(3);
-+		SymVal addr = ctx.getRegVal(st, base);
-+		SymVal v1 = st.load(addr), v2 = st.load(addSymImm(addr, 8));
-+		ctx.setRegVal(st, wb,
-+			      addSymImm(addr,
-+					MI.getOperand(4).getImm() * scaleOf(OpName)));
-+		if (OpName == "LDPXpost") {
-+			ctx.setRegVal(st, r1, v1);
-+			ctx.setRegVal(st, r2, v2);
-+		} else {
-+			if (r1 >= 0)
-+				ctx.setRegVal(st, r1, {VK_UNKNOWN, 0});
-+			if (r2 >= 0)
-+				ctx.setRegVal(st, r2, {VK_UNKNOWN, 0});
-+		}
-+		return true;
-+	}
-+	if ((OpName == "LDPXpre" || OpName == "LDPWpre" ||
-+	     OpName == "LDPDpre" || OpName == "LDPQpre") &&
-+	    MI.getNumOperands() >= 5 && MI.getOperand(4).isImm()) {
-+		int wb = ctx.regD(0), r1 = ctx.regD(1), r2 = ctx.regD(2);
-+		int base = ctx.regD(3);
-+		SymVal addr = addSymImm(ctx.getRegVal(st, base),
-+					MI.getOperand(4).getImm() * scaleOf(OpName));
-+		ctx.setRegVal(st, wb, addr);
-+		if (OpName == "LDPXpre") {
-+			ctx.setRegVal(st, r1, st.load(addr));
-+			ctx.setRegVal(st, r2, st.load(addSymImm(addr, 8)));
-+		} else {
-+			if (r1 >= 0)
-+				ctx.setRegVal(st, r1, {VK_UNKNOWN, 0});
-+			if (r2 >= 0)
-+				ctx.setRegVal(st, r2, {VK_UNKNOWN, 0});
-+		}
-+		return true;
-+	}
-+	if (OpName == "LDPXi" && MI.getNumOperands() >= 4 &&
-+	    MI.getOperand(3).isImm()) {
-+		int r1 = ctx.regD(0), r2 = ctx.regD(1), base = ctx.regD(2);
-+		SymVal addr = addSymImm(ctx.getRegVal(st, base),
-+					MI.getOperand(3).getImm() * 8);
-+		SymVal v1 = st.load(addr), v2 = st.load(addSymImm(addr, 8));
-+		ctx.setRegVal(st, r1, v1);
-+		ctx.setRegVal(st, r2, v2);
-+		return true;
-+	}
-+	if ((OpName == "STRXpre" || OpName == "STRWpre" ||
-+	     OpName == "STRQpre" || OpName == "STRDpre" ||
-+	     OpName == "STRBpre" || OpName == "STRHpre") &&
-+	    MI.getNumOperands() >= 4 && MI.getOperand(3).isImm()) {
-+		int wb = ctx.regD(0), rt = ctx.regD(1), base = ctx.regD(2);
-+		SymVal addr = addSymImm(ctx.getRegVal(st, base),
-+					MI.getOperand(3).getImm());
-+		ctx.setRegVal(st, wb, addr);
-+		clobberStackRange(st, addr, scaleOf(OpName));
-+		if (OpName == "STRXpre")
-+			st.store(addr, ctx.getRegVal(st, rt));
-+		return true;
-+	}
-+	if ((OpName == "STRXpost" || OpName == "STRWpost" ||
-+	     OpName == "STRQpost" || OpName == "STRDpost" ||
-+	     OpName == "STRBpost" || OpName == "STRHpost") &&
-+	    MI.getNumOperands() >= 4 && MI.getOperand(3).isImm()) {
-+		int wb = ctx.regD(0), rt = ctx.regD(1), base = ctx.regD(2);
-+		SymVal addr = ctx.getRegVal(st, base);
-+		clobberStackRange(st, addr, scaleOf(OpName));
-+		if (OpName == "STRXpost")
-+			st.store(addr, ctx.getRegVal(st, rt));
-+		ctx.setRegVal(st, wb,
-+			      addSymImm(addr, MI.getOperand(3).getImm()));
-+		return true;
-+	}
-+	if ((OpName == "LDRXpost" || OpName == "LDRWpost" ||
-+	     OpName == "LDRQpost" || OpName == "LDRDpost" ||
-+	     OpName == "LDRBpost" || OpName == "LDRHpost") &&
-+	    MI.getNumOperands() >= 4 && MI.getOperand(3).isImm()) {
-+		int wb = ctx.regD(0), rt = ctx.regD(1), base = ctx.regD(2);
-+		SymVal addr = ctx.getRegVal(st, base);
-+		SymVal v = (OpName == "LDRXpost") ? st.load(addr)
-+						  : SymVal{VK_UNKNOWN, 0};
-+		ctx.setRegVal(st, wb,
-+			      addSymImm(addr, MI.getOperand(3).getImm()));
-+		if (rt >= 0)
-+			ctx.setRegVal(st, rt, v);
-+		return true;
-+	}
-+	if ((OpName == "LDRXpre" || OpName == "LDRWpre" ||
-+	     OpName == "LDRQpre" || OpName == "LDRDpre") &&
-+	    MI.getNumOperands() >= 4 && MI.getOperand(3).isImm()) {
-+		int wb = ctx.regD(0), rt = ctx.regD(1), base = ctx.regD(2);
-+		SymVal addr = addSymImm(ctx.getRegVal(st, base),
-+					MI.getOperand(3).getImm());
-+		ctx.setRegVal(st, wb, addr);
-+		if (rt >= 0)
-+			ctx.setRegVal(st, rt,
-+				      OpName == "LDRXpre"
-+					  ? st.load(addr)
-+					  : SymVal{VK_UNKNOWN, 0});
-+		return true;
-+	}
-+	if (OpName == "STRXui" && MI.getNumOperands() >= 3 &&
-+	    MI.getOperand(2).isImm()) {
-+		st.store(addSymImm(ctx.getRegVal(st, ctx.regD(1)),
-+				   MI.getOperand(2).getImm() * 8),
-+			 ctx.getRegVal(st, ctx.regD(0)));
-+		return true;
-+	}
-+	if (OpName == "STURXi" && MI.getNumOperands() >= 3 &&
-+	    MI.getOperand(2).isImm()) {
-+		st.store(addSymImm(ctx.getRegVal(st, ctx.regD(1)),
-+				   MI.getOperand(2).getImm()),
-+			 ctx.getRegVal(st, ctx.regD(0)));
-+		return true;
-+	}
-+	if (OpName == "LDRXui" && MI.getNumOperands() >= 3 &&
-+	    MI.getOperand(2).isImm()) {
-+		ctx.setRegVal(st, ctx.regD(0),
-+			      st.load(addSymImm(ctx.getRegVal(st, ctx.regD(1)),
-+						MI.getOperand(2).getImm() * 8)));
-+		return true;
-+	}
-+	if (OpName == "LDURXi" && MI.getNumOperands() >= 3 &&
-+	    MI.getOperand(2).isImm()) {
-+		ctx.setRegVal(st, ctx.regD(0),
-+			      st.load(addSymImm(ctx.getRegVal(st, ctx.regD(1)),
-+						MI.getOperand(2).getImm())));
-+		return true;
-+	}
-+	return false;
-+}
-+
-+/**
-+ * stepInstructionRiscv() - Tier-2 symbolic lifter for RISC-V (RV64GC)
-+ * @st: Abstract register/stack state updated in place.
-+ * @OpName: LLVM MC opcode name (e.g. "C_ADDI16SP", "C_SDSP", "LUI").
-+ * @ctx: Disassembled instruction context.
-+ *
-+ * Models standard and RVC compressed RISC-V prologue/epilogue sequences.
-+ *
-+ * Return: true if @OpName was modeled; false to trigger generic clobbering.
-+ */
-+static bool stepInstructionRiscv(AbsState &st, StringRef OpName,
-+				 const InsnStepCtx &ctx)
-+{
-+	const MCInst &MI = ctx.MI;
-+
-+	if ((OpName == "JAL" || OpName == "C_J") && !ctx.is_call)
-+		return true;
-+	if ((OpName == "ADDI" || OpName == "C_ADDI" || OpName == "C_ADDI16SP" ||
-+	     OpName == "C_ADDI4SPN" || OpName == "ADDIW" ||
-+	     OpName == "C_ADDIW") &&
-+	    MI.getNumOperands() >= 3 && MI.getOperand(2).isImm()) {
-+		int dst = ctx.regD(0), src = ctx.regD(1);
-+		SymVal v = addSymImm(ctx.getRegVal(st, src),
-+				     MI.getOperand(2).getImm());
-+		if (OpName == "ADDIW" || OpName == "C_ADDIW") {
-+			if (v.kind == VK_CONST)
-+				v.off = (int32_t)v.off;
-+			else
-+				v = {VK_UNKNOWN, 0};
-+		}
-+		ctx.setRegVal(st, dst, v);
-+		return true;
-+	}
-+	if ((OpName == "LUI" || OpName == "C_LUI") &&
-+	    MI.getNumOperands() >= 2 && MI.getOperand(1).isImm()) {
-+		int dst = ctx.regD(0);
-+		int32_t s32 = (int32_t)((uint32_t)MI.getOperand(1).getImm() << 12);
-+		ctx.setRegVal(st, dst, {VK_CONST, (int64_t)s32});
-+		return true;
-+	}
-+	if (OpName == "C_LI" && MI.getNumOperands() >= 2 &&
-+	    MI.getOperand(1).isImm()) {
-+		ctx.setRegVal(st, ctx.regD(0),
-+			      {VK_CONST, MI.getOperand(1).getImm()});
-+		return true;
-+	}
-+	if (OpName == "C_MV" && MI.getNumOperands() >= 2) {
-+		ctx.setRegVal(st, ctx.regD(0), ctx.getRegVal(st, ctx.regD(1)));
-+		return true;
-+	}
-+	if ((OpName == "ADD" || OpName == "C_ADD" || OpName == "SUB" ||
-+	     OpName == "C_SUB") &&
-+	    MI.getNumOperands() >= 3) {
-+		int dst = ctx.regD(0), s1 = ctx.regD(1), s2 = ctx.regD(2);
-+		ctx.setRegVal(st, dst,
-+			      OpName.contains("ADD")
-+				  ? addSymVals(ctx.getRegVal(st, s1),
-+					       ctx.getRegVal(st, s2))
-+				  : subSymVals(ctx.getRegVal(st, s1),
-+					       ctx.getRegVal(st, s2)));
-+		return true;
-+	}
-+	if (OpName == "ANDI" && MI.getNumOperands() >= 3 &&
-+	    ctx.regD(0) == 2 && MI.getOperand(2).isImm()) {
-+		int64_t mask = MI.getOperand(2).getImm();
-+		if (mask < 0 && (mask & 0x7) == 0) {
-+			alignStackPointer(st, 2,
-+					  ctx.getRegVal(st, ctx.regD(1)));
-+			return true;
-+		}
-+	}
-+	if ((OpName == "SD" || OpName == "C_SDSP") &&
-+	    MI.getNumOperands() >= 3 && MI.getOperand(2).isImm()) {
-+		int src = ctx.regD(0), base = ctx.regD(1);
-+		st.store(addSymImm(ctx.getRegVal(st, base),
-+				   MI.getOperand(2).getImm()),
-+			 ctx.getRegVal(st, src));
-+		return true;
-+	}
-+	if ((OpName == "LD" || OpName == "C_LDSP") &&
-+	    MI.getNumOperands() >= 3 && MI.getOperand(2).isImm()) {
-+		int dst = ctx.regD(0), base = ctx.regD(1);
-+		ctx.setRegVal(st, dst,
-+			      st.load(addSymImm(ctx.getRegVal(st, base),
-+						MI.getOperand(2).getImm())));
-+		return true;
-+	}
-+	return false;
-+}
-+
-+bool stepInstruction(AbsState &st, const MCInst &MI, StringRef OpName,
-+		     const MCInstrDesc &Desc, const MCRegisterInfo &MCRI,
-+		     const ArchSpec &AS, bool is_call, uint64_t NextPC,
-+		     const MCInstrAnalysis *MIA, uint64_t CurPC,
-+		     uint64_t InsnSize)
-+{
-+	InsnStepCtx ctx{MI, MCRI, AS, MIA, CurPC, NextPC, InsnSize, is_call};
-+	bool handled = false;
-+
-+	if (AS.llvm_arch == Triple::x86_64)
-+		handled = stepInstructionX86(st, OpName, Desc, ctx);
-+	else if (AS.llvm_arch == Triple::aarch64)
-+		handled = stepInstructionArm64(st, OpName, ctx);
-+	else if (AS.llvm_arch == Triple::riscv64)
-+		handled = stepInstructionRiscv(st, OpName, ctx);
-+
-+	if (!handled)
-+		clobberGenericDefs(st, MI, Desc, MCRI, AS, is_call);
-+	return handled;
-+}
-+
-+/**
-+ * normalizeRiscvControlFlow() - Classify RISC-V JAL/JALR control-flow roles
-+ */
-+void normalizeRiscvControlFlow(const MCInst &MI, StringRef OpName,
-+			       const MCRegisterInfo &MCRI,
-+			       bool &is_ret_or_ind_jump, bool &is_uncond_branch,
-+			       bool &is_call)
-+{
-+	int rd = (MI.getNumOperands() >= 1 && MI.getOperand(0).isReg())
-+		     ? mcRegToDwarf32(MCRI, MI.getOperand(0).getReg(),
-+				      Triple::riscv64)
-+		     : -1;
-+	if (OpName == "JAL") {
-+		if (rd == 0) {
-+			is_uncond_branch = true;
-+			is_call = false;
-+		} else {
-+			is_call = true;
-+		}
-+	} else if (OpName == "C_J") {
-+		is_uncond_branch = true;
-+		is_call = false;
-+	} else if (OpName == "JALR") {
-+		if (rd == 0) {
-+			is_ret_or_ind_jump = true;
-+			is_call = false;
-+		} else {
-+			is_call = true;
-+		}
-+	} else if (OpName == "C_JR") {
-+		is_ret_or_ind_jump = true;
-+		is_call = false;
-+	} else if (OpName == "C_JALR") {
-+		is_call = true;
-+	}
-+}
 -- 
-2.56.1.987.g2ec0ab4260-goog
-
+Jens Axboe
