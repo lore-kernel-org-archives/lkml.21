@@ -1,52 +1,54 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797239273;
-	b=e5jRuyfDgxG2Z+/JqLORBUzL2gLi0Rlj82XazJSaajVIOYvYm1YI01ZD0FIWjLT9iGHA
-	 UmJaYj2I6y9qHGeH0k1ZOqvwff/rK0ksuZOCIxajtOJDOXVJ8kdkR/gSfjpNC1hPLUmZO
-	 UbSV6CcYi9+BF/0Y+Kr59T01hjKrsESxQLPjcFEeT98b+7NtDQ5IsC+vgNGqlvDO2cHuh
-	 j0w6QPSw/jHcnvdtdLodqhj95x9/cHYhZS3OzP1xKwOnJKCMwCfEOZ4F1HasLrPMjAdmI
-	 zjDhqeuCasQsisp7UFcm/yVK8wTRgOFTFv/RVEVGbKDildxiPZu04dmyFWqVhT5g+MA==
+	t=1797239271;
+	b=aI6NdCQk9qAwUgLvjTIZLAQ8OLkNsnjffi0lzPB+u+2hWfofGZelp5/a/nXklgPpUXT+
+	 tfW9ENqloRRux416qNj8i6PTCrunIZFiL+qbRQtSVduWSK0fyfp9+FiX1npyzhFB/GR2n
+	 JRggte7FUAT9V6kp4xmzZLSFFZj05OCc34lOYUMAEMa9TKqNb1NM4oXQUL3wD2N3TsC6t
+	 3gZ612FYNJ5cC57Ppk8jP6riZtS6hQ5DcZa+z1lpLNG9/j0+ps5vhLwV5YgivKQSD6eNP
+	 P5T9bPz4reIKXVGVSC6+roYmk4FFxkibeAC+o/eQiCVZHU5AAPvG8Pg0/luR7uyri4A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797239273;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797239271;
 	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
 	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=SSoEgTa9kNy8NqbLczEC98wTiH+9qncBxGiHDCbQUvE=;
-	b=LfDGS9p1NwA5XZhz1Xg2iN3OkIecjZRhVlnJ70NQbqLjfrMttg6VMpN2Ez8DDze1xVyC
-	 yQYJeRk2uGHxlC5vHzLh+MoD3ULYRlOV4sxw1y3sWZtvSK47yJ3rWOel23fY052+rXYJw
-	 Q9NgMwTHPLWnFMOMULacQZAbjdHSzm1GI+Soh8Nqd6xKPhNUXon/omwkuGzSBVRaKKD0B
-	 qOwOQ0E62h6RNh/2ZHEr1PI0qonONLk42iuscBgio0ljgDOGzRUb0doURqMMK0UlPJhpV
-	 rTY6SSmJGzTV8MQzTgIy4LrMbhauRosWhgEG9+1ECFKKYQup/fheCuz3g2p73jKLTcQ==
+	bh=dznkn84mASQUIzcvV8UOgtnk0vFiah/uWruLAWMYSPo=;
+	b=j5FlOXg7xfinFp/C5VVIh7yBPdSjehhVVnrKD5W19/KUxY6zJZbMrvFmEwaOLOwaw9GP
+	 kECE00856TUCLcwkaTe8D2l+caSwGk6khsYVbnJ/9QI6ntNGPUJdi4hLqp2c3Q6s0MByQ
+	 kOXhg8T+VxltVKdLoNRHrVQ3pDx0yWfHml3zUhY7bHjWuldSUk1+pdmjfpBDBSflBuWw9
+	 /PTJaJLwaionuUg2ApYGeMPvDTafZnDr+RK+rWX2dabTa7BGwgge5L/l+lQWm+nPM103a
+	 pCy5eWo6fe+0Zs6toqBnTC/P2lEIcFW1uqHMoc4+Z44ewV6AAg+JgkMrCs8jNjcmndg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=lxNFGPeH;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=bwodUWz0;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3CB3060A2616;
-	Mon, 14 Dec 2026 09:07:53 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D9FF6606A693;
+	Mon, 14 Dec 2026 09:07:51 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=lxNFGPeH
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 6E4E71F0157A;
-	Mon, 14 Dec 2026 09:07:52 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=bwodUWz0
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 1833E1F01569;
+	Mon, 14 Dec 2026 09:07:50 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797239273;
-	bh=SSoEgTa9kNy8NqbLczEC98wTiH+9qncBxGiHDCbQUvE=;
+	s=k20260515; t=1797239271;
+	bh=dznkn84mASQUIzcvV8UOgtnk0vFiah/uWruLAWMYSPo=;
 	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=lxNFGPeHAmbrFMpEG49kVTMbOUxegHuzriaxEGqmW0OkC6AjwWwKE9ZaCUKEpezQg
-	 RcLaM8oGYGMR3ajduuzsaOTVzFGIs9b2oeW57FohxSWntGNT3ZfgyJ6E3J2edYDv+C
-	 vBQ/tJH2zL7PP36z5HewEN+c4FdlNeCcd3c6rmyFKoM0/4tjgo4A7QYp1zEKkEz20m
-	 IM/o29qQ+cPXdSmGBoxGk1EUPW9Pad7rt+XA3EkElQFhVG2oqSE8SGXzOsrrasTPwF
-	 XLnCsR81tCrjoezoEh2qr5cxyBM4RH6niefwu85XOXt/3A3tLmW55u15vMVpC/UrAe
-	 Xsmj3qiXBOM+A==
-Date: Mon, 14 Dec 2026 10:07:50 +0100
+	b=bwodUWz0nj5fkeJB1VzTCV8K0hPH8HVnNvyDyg1KVsjPPosSsC58pfeuiVUoTuOMK
+	 p6V/kfnwsC74CSKeeeMwzlEx2ubtsmVlJS/NXelEF1yCFsuaoDru/VIhLySWF5jaZN
+	 4HwRQRffSdWEx8Hw4f3fjBDkif6bu4lVD8njOKw3rSgJKVpZW2Ilfc4xlhGGNdZXb8
+	 xH55pBxELlVVCCIb1aQwl5iIJe90GFlIbfbEKBL2fBXlTboNFywfjkPYy2E+DVwV2T
+	 kIDXOeoClhcqFziQCnnABLoC9TkNr4l0PzK9ctqG5xG+rTH2yxnQPsIoxNe6FtJ09O
+	 4Zx11RonebhcQ==
+Date: Mon, 14 Dec 2026 10:07:49 +0100
 From: Krzysztof Kozlowski <krzk@kernel.org>
 To: Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>
-Cc: linux-spi@vger.kernel.org, stable@vger.kernel.org, 
-	linux-kernel@vger.kernel.org, Mark Brown <broonie@kernel.org>
-Subject: Re: [PATCH] spi: mpc52xx-psc: configure PSC before requesting the IRQ
-Message-ID: <20261214-nostalgic-outgoing-tarsier-c0ffc4@quoll>
-References: <20261214082853.2496843-1-yuanfuxie@stu.pku.edu.cn>
+Cc: Richard Cochran <richardcochran@gmail.com>, 
+	Przemek Kitszel <przemyslaw.kitszel@intel.com>, stable@vger.kernel.org, Tony Nguyen <anthony.l.nguyen@intel.com>, 
+	netdev@vger.kernel.org, intel-wired-lan@lists.osuosl.org, linux-kernel@vger.kernel.org
+Subject: Re: [PATCH net] ixgbe: ptp: init timecounter before registering the
+ clock
+Message-ID: <20261214-prophetic-granite-dog-3b4ebe@quoll>
+References: <20261214082939.2497544-1-yuanfuxie@stu.pku.edu.cn>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -58,33 +60,32 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset=utf-8
 Content-Disposition: inline
-In-Reply-To: <20261214082853.2496843-1-yuanfuxie@stu.pku.edu.cn>
+In-Reply-To: <20261214082939.2497544-1-yuanfuxie@stu.pku.edu.cn>
 
 
-On Mon, 14 Dec 2026 16:28:53 +0800, Yuanfu Xie wrote:
-> mpc52xx_psc_spi_of_probe() installs mpc52xx_psc_spi_isr() with
-> devm_request_irq() before mpc52xx_psc_spi_port_config() masks the PSC
-> interrupt and before init_completion() initializes mps->done, so a
-> pending RXRDY interrupt left by the bootloader or a kexec boot reaches
-> the handler with a zeroed completion.  complete() then walks a zeroed
-> wait list and dereferences a bogus pointer in hard IRQ context.
+On Mon, 14 Dec 2026 16:29:39 +0800, Yuanfu Xie wrote:
+> ixgbe_ptp_init() registers the PTP clock, and thus exposes /dev/ptpN,
+> before ixgbe_ptp_reset() initializes adapter->hw_cc and adapter->hw_tc.
+> A process with access to the clock device that reads it in that window
+> reaches timecounter_cyc2time() with tc->cc == NULL, and clock_settime()
+> calls through the zero cc->read pointer.  Initialize the timecounter and
+> ptp_tx_work before ptp_clock_register().
 > 
-> Move init_completion() and the PSC configuration ahead of the IRQ
-> request.
+> Found by static analysis; compile-tested only (no runtime test on
+> hardware).
 > 
-> Fixes: 00b8fd236764 ("MPC52xx PSC SPI master driver")
+> Fixes: 1a71ab24914b ("ixgbe: (PTP) refactor init, cyclecounter and reset")
 > Cc: stable@vger.kernel.org
 > Signed-off-by: Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>
 > ---
+> Compile-tested on v7.3 (c03c1a14507d) at the object level with the
+> default and W=1 configurations: no new warnings.  The patch applies
+> cleanly to v7.4-rc6 (292ac9b693fa).  Not runtime-tested: the PTP clock
+> is only registered on 82599/X540/X550 hardware, which is not available
+> here.
 > 
-> Compile-tested with the powerpc cross toolchain (gcc 11.4,
-> mpc5200_defconfig) in default and W=1 configurations; the patched
-> object builds without warnings, and the patch applies cleanly to
-> v7.4-rc6 (292ac9b693fa).  Runtime testing on MPC5200 hardware was not
-> possible.  checkpatch --strict is clean.
-> 
->  drivers/spi/spi-mpc52xx-psc.c | 10 +++++-----
->  1 file changed, 5 insertions(+), 5 deletions(-)
+>  drivers/net/ethernet/intel/ixgbe/ixgbe_ptp.c | 14 +++++++-------
+>  1 file changed, 7 insertions(+), 7 deletions(-)
 > 
 
 You sent multiple independent patches, to multiple independent
