@@ -1,94 +1,93 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.215.182
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=139.138.61.252
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797211097;
-	b=A8tVESt8hWKCj76LuU0uU/e/FDBM9CTtd5NOzP4pRA07httHPDxtoPsdlWCelctkeIU7
-	 1VlDhfctj0TSct8ywhViALlCqYytHSQQ9yHQPn9V62BmOQs70vr884tnt2ViwWJuJ68Z+
-	 d0xk23oaCIge+SNR0eqh6++S7uL8tiH76KWGvrKIsGSeDVQz07SbofK1GjStWw2vExZC9
-	 ScY1WcKIwvhpLMWMuODBPLNuI6ImOgQWQy5OOfkKbCWVSLMwrY5Iokn6iWH9PX0IljKWq
-	 zWzDE22mxNlMLQCEA1yfrs6xs8x2Lvz14xsidMup+5iACQnF1NVWq9kK6Mxw8/1dJWg==
+	t=1797211216;
+	b=norVaznIuU8XFTmIunLi1cz/1pedak75tfJjKjN1Snmx1Iu914fnjbSGELstQBsVep2c
+	 9E9fhQ7TkBcp813LU8CzHSXQ+FgnVu8bTc2I4jhRPM7N+q4MHaPELun9UrHnTdt6ncQDV
+	 Q509OsCXcHWdnP0b4VZWNEkonNgzPp0KlOEyLVpKbpjhAamxlz7eXlqMQyUdvOGIIdCG2
+	 G5IViG4bYUZ+KGBocjZLSTLs208MvTosahXTDDzdeXmXYe07BX0w7oZDT2nqOz96x0C/0
+	 V77jgUpdwId08rxyO5THxRaI4WdgSc4KoHvxqreDT1LhgvNEXHHU76uH+en7D49Y8tg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797211097;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-Id:X-Mailer:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=5ZgN+IB9ZjUqCyGpL7fHujTV7iYkYHMRF09/Ih1FOS8=;
-	b=V2ne8nc8qDy7Mvrvn2Ar2EU1LZA2z5RngQ0eGIt/S+pVmUdtMTsdLonH/4qKn+7xtoTm
-	 LngSjQFrnZR3IfoRyyIpF4VeoW7XAoE2p0Fh594I+Uts3+Sm9+gvIzkjIqBiczMzm8ztU
-	 kCFAK7m5sMBJh7IEC08d/dscDW+ojHXbYmVj5YKkT6OBgCQnWxUPHCKzHQV37SVf2fGrp
-	 RqNmG48yxGAOq1Cgn9qUinOUptbIooMmhudWCq6YAl7EOk7uTLG8gSz6o4eST9Rvh0QZf
-	 ZTSd9Gi/nItMWwANaCiaq/YxQggORRjt+RjsMvRK4GXiu4R5LP37lNSn1yxlHpznNMg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797211216;
+	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
+	 X-IronPort-AV:X-IronPort-AV:Received:Received:Received:Received:Date:
+	 From:To:Cc:Subject:Message-ID:References:MIME-Version:Content-Type:
+	 Content-Disposition:In-Reply-To;
+	bh=yaJgBrpUrLI1QAHwcmrMo6nwJx7kNpmjOkxorGVm0EQ=;
+	b=QpXXJzZrD99Ueb3GaiotxlC3avW2fAqXhFjGyY+W8RcCOnNmgLcdghqVDIxeA+PXt6A/
+	 CCM/SbNeKgTUFAgSC648m1fKakUhi39H/rTW7g6KxDAFxSlFygFCzSwuIqeHNMFVRGxH6
+	 aWa3Wnoo8nKFpz7kFrp3I1kbmd2QzppxC7Pfr3OVawkJB+dFHLk0ctkktr2N9LPpsSBT/
+	 FLWO6jrp81PLngIyKTSJEPU+P0Bh3I5rla/dokkBuQ74yotzd7I2YTo4YaViZl/3m+sjH
+	 SkGt9AEMDDki3Mfc9xgaDZf5qYKWbo1v0wT011lK1mmKEjs/0NoQA9J4DU/Tbpf+MSQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=V0+Y52v+;
-	arc=none smtp.remote-ip=209.85.215.182
-Received: from mail-pg1-f182.google.com (mail-pg1-f182.google.com [209.85.215.182])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dmarc=pass header.from=fujitsu.com;
+	spf=pass smtp.mailfrom=fujitsu.com;
+	dkim=pass header.d=fujitsu.com header.i=@fujitsu.com header.a=rsa-sha256 header.s=fj2 header.b=LCAGLB7l;
+	arc=none smtp.remote-ip=139.138.61.252
+Received: from esa7.hc1455-7.c3s2.iphmx.com (esa7.hc1455-7.c3s2.iphmx.com [139.138.61.252])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 44915606A330
-	for <linux-kernel@vger.kernel.org>; Mon, 14 Dec 2026 01:18:17 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 44915606A330
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D177E606A327;
+	Mon, 14 Dec 2026 01:20:15 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D177E606A327
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=fujitsu.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=fujitsu.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=V0+Y52v+
-Received: by mail-pg1-f182.google.com with SMTP id 41be03b00d2f7-cd62c570b5dso1833267a12.2
-        for <linux-kernel@vger.kernel.org>; Sun, 13 Dec 2026 17:18:17 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797211096; x=1797815896; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=5ZgN+IB9ZjUqCyGpL7fHujTV7iYkYHMRF09/Ih1FOS8=;
-        b=V0+Y52v+5TxQdPwv4kMYB2W3tDrwhoF/89WwB+edzA//ZXffyeopu1yoNtJVXQoeaB
-         5DNrwnVvbEv5nibHPDZTvntUNqg2rPL9AlKZ87dWZ3ZDDxdIqEV6oVkhPrW7sj9ZcvPp
-         crWBeTgLPSlqvGN8NV2owZCNHwk5PZ3byNJiJqxPOtvX2+f81ns/8cqw6ZvKXkFAwjBq
-         LTqJbnERZBkNsQ23TdtCNx8t8zXyKG7w9Y4+oryb+pHj4Cm6f749VNLht7q8uT5+s926
-         4jQ3yG2ZXgrEqbBnLn4wYlJ19TJo1sybf1693pxXXNeRqKS+IkyiWJK/1uOvyQnZSnoL
-         yIkw==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797211096; x=1797815896;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=5ZgN+IB9ZjUqCyGpL7fHujTV7iYkYHMRF09/Ih1FOS8=;
-        b=UZDP49Lujf2gV2EtZ4UXGCT+dtje3ABgtrQ4xBVMO8mK1GHMxHgD31ahVV8zeHutfK
-         VI/26zio2rdVGxr0bBXdFD5xigs/uGi0vbE2pxPSrAnO8bd6f2nhPIKHB4VnVdZ0/4t2
-         YswKnZ2lB3vPIbqEYbKJsFlUzNanHNhyhruf7Jw4hKMgNOGTxbJGqyeYzA66QX07XZjj
-         QstZdESRdCXm4QFSzGIk/L84x5Enr2ppAt1QC+HYND6xNSQBytCG+pr7aImDeiKebpBc
-         ErdVYRWZZwQWeSogdn98WySbNQwVXybU7ZmGQq+D23oOO0qUg58TCrFDyOd+dosw5GSS
-         QmBQ==
-X-Forwarded-Encrypted: i=1; AL+hErEZKhez22BF4AcMhkPHFPrFHF0qEiI6hugo+OOf6H7bdrx5EeSsx4tteDMGtFsyKc2a7w8D01LHMjB4DzE=@vger.kernel.org
-X-Gm-Message-State: APuU4Z/JUce2bDKRHhprAG0vgYTxjzjvadzgLFgGorDuFw5ApCpzFkWj
-	Ii9VvrFrlsDtGsQf4hhfibAi2wuAsecmzCg1TWGYd+L+oTcxOq2ZrmW8+pKEnux2Zt0=
-X-Gm-Gg: AZFdTZd2mm6BfC9AfmY0iFUrAAIr9A88o+jjNcSdz0+oJpJWWoB97jXr2FPryljH+dc
-	Q63opkJKL+oSWTgKPqaMp/EEnueCs9eQm0aH51Q42FniQ24ZAG5RG+Q4LLffAPUe/0onPQ6gF4V
-	twOceKmO4YzJM5ZO9sVoTfApdkpdcPLmHSAeHTMxycNzjl87PJHVk28v6hdPNlyL/edapzXhwJ7
-	ob2e7tvG2aEBP1nGUOoSrieB4cOGK9Umkx3lOX9c47mqG1vF3s8J5NGc8yeiw/FB/uqykzxPmAy
-	AKW2eKbNlx5tsiQxm/ydConiZGS/BcF+84iSnP+n3SnW82TrH3456EkPIuTd0JpvLfZFlhKt5OH
-	Umr5OG9zxrTG7yRiGLM98QiMG/RVwmD3fMdijJqYWvhaWzYlxjH2H15VKQgukA98qBTcpH++ep/
-	DzWBpvOV8F2y19JxCycRF9fqPcrSAbCdg1EETajXCZlvvO1MKW29VK65G6FiSuPYuJj12Hr3q6M
-	YEBVGrmTOf4EFepI+t8M4fYX0tCJgMsO2CnwMhPrZ4V4NKXAMLw4Hew2tbNNWp9FIZxgJfZtzLo
-	4JMm6PomoWTGdjMsAQneyypQjPt2vRlaulCF0A+5xg==
-X-Received: by 2002:a05:6a21:4ea1:b0:41e:8ab5:9ae8 with SMTP id adf61e73a8af0-42341e11e42mr3924286637.57.1797211096225;
-        Sun, 13 Dec 2026 17:18:16 -0800 (PST)
-Received: from iris.. ([115.204.250.13])
-        by smtp.gmail.com with ESMTPSA id 41be03b00d2f7-ce1bbbf116bsm1851034a12.23.2026.12.13.17.18.13
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sun, 13 Dec 2026 17:18:15 -0800 (PST)
-From: Yangxi Xiang <xyangxi5@gmail.com>
-To: Dario Binacchi <dario.binacchi@amarulasolutions.com>,
-	Marc Kleine-Budde <mkl@pengutronix.de>,
-	Vincent Mailhol <mailhol.vincent@wanadoo.fr>
-Cc: linux-can@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
-	Yangxi Xiang <xyangxi5@gmail.com>,
-	stable@vger.kernel.org
-Subject: [PATCH can] can: slcan: use spin_lock_bh() in slcan_transmit_cmd()
-Date: Mon, 14 Dec 2026 09:18:07 +0800
-Message-Id: <20261214011807.1295292-1-xyangxi5@gmail.com>
-X-Mailer: git-send-email 2.34.1
+	dkim=pass (2048-bit key) header.d=fujitsu.com header.i=@fujitsu.com header.a=rsa-sha256 header.s=fj2 header.b=LCAGLB7l
+DKIM-Signature: v=1; a=rsa-sha256; c=simple/simple;
+  d=fujitsu.com; i=@fujitsu.com; q=dns/txt; s=fj2;
+  t=1797211225; x=1828747225;
+  h=date:from:to:cc:subject:message-id:references:
+   mime-version:in-reply-to;
+  bh=kDDs/V4gwwkQ4PEf1CQ6+Lsvme4z2i1BZsEUmb8Yhxk=;
+  b=LCAGLB7lVn78bU9AcLdP0LqemUQIpQGgkiigDbvnHF2jiSTZXxL8qv8U
+   S/6O/Qdlzb9S6RWolYWm/59Q1m53/hm0ReiCUgsOwZexgPPoJP0WInqV9
+   yKBqrg3EcpQj5zRhEjr35EFulnfmJi1VZrrfx8HsB+QXC2s3AYhFUVV8n
+   hSod2J+slLxBDA8QYtIv3OFRmihXg7jfvCNYShe5A32WvMb/m7ITNWxHV
+   6ksmhLfKfLT+Mk6Kdvk8+3ghGx/CjKNnPQEJt/6n94rp5tKIV5C0G1Vm3
+   DyBCPIyECImWoHv2wJI4WywDXcAwMJeNYdhz7Z7JJsizEeZcpjUKiwE2u
+   w==;
+X-CSE-ConnectionGUID: Tubt3wrXRVmmiZeiqrlFGA==
+X-CSE-MsgGUID: wl1bcJcYRO+XKBILei3sLA==
+X-IronPort-AV: E=McAfee;i="6800,10657,11995"; a="244174249"
+X-IronPort-AV: E=Sophos;i="6.29,98,1794841200"; 
+   d="scan'208";a="244174249"
+Received: from gmgwuk01.global.fujitsu.com ([172.187.114.235])
+  by esa7.hc1455-7.c3s2.iphmx.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 14 Dec 2026 10:20:17 +0900
+Received: from az2uksmgm4.o.css.fujitsu.com (unknown [10.151.22.201])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
+	(No client certificate requested)
+	by gmgwuk01.global.fujitsu.com (Postfix) with ESMTPS id 46208820707;
+	Mon, 14 Dec 2026 01:20:08 +0000 (UTC)
+Received: from az2uksmom4.o.css.fujitsu.com (unknown [10.151.22.204])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
+	(No client certificate requested)
+	by az2uksmgm4.o.css.fujitsu.com (Postfix) with ESMTPS id EE888140038F;
+	Mon, 14 Dec 2026 01:20:07 +0000 (UTC)
+Received: from FCCLS0092175.localdomain (unknown [10.8.5.68])
+	by az2uksmom4.o.css.fujitsu.com (Postfix) with SMTP id 3E8D840432F;
+	Mon, 14 Dec 2026 01:20:00 +0000 (UTC)
+Date: Mon, 14 Dec 2026 10:20:00 +0900
+From: Kohei Enju <enju.kohei@fujitsu.com>
+To: Steven Price <steven.price@arm.com>
+Cc: kvm@vger.kernel.org, kvmarm@lists.linux.dev, 
+	Catalin Marinas <catalin.marinas@arm.com>, Marc Zyngier <maz@kernel.org>, Will Deacon <will@kernel.org>, 
+	James Morse <james.morse@arm.com>, Oliver Upton <oliver.upton@linux.dev>, 
+	Suzuki K Poulose <suzuki.poulose@arm.com>, Zenghui Yu <yuzenghui@huawei.com>, 
+	linux-arm-kernel@lists.infradead.org, linux-kernel@vger.kernel.org, Joey Gouly <joey.gouly@arm.com>, 
+	Alexandru Elisei <alexandru.elisei@arm.com>, Christoffer Dall <christoffer.dall@arm.com>, 
+	Fuad Tabba <tabba@google.com>, linux-coco@lists.linux.dev, 
+	Ganapatrao Kulkarni <gankulkarni@os.amperecomputing.com>, Gavin Shan <gshan@redhat.com>, 
+	Shanker Donthineni <sdonthineni@nvidia.com>, Alper Gun <alpergun@google.com>, 
+	"Aneesh Kumar K . V" <aneesh.kumar@kernel.org>, Emi Kisanuki <fj0570is@fujitsu.com>, 
+	Vishal Annapurve <vannapurve@google.com>, WeiLin.Chang@arm.com, Lorenzo Pieralisi <lpieralisi@kernel.org>, 
+	Fuad Tabba <fuad.tabba@linux.dev>
+Subject: Re: [PATCH v7 09/11] KVM: arm64: Select protected VM behaviour by VM
+ flavour
+Message-ID: <ax9EKn4DaFH1Rh_u@FCCLS0092175.localdomain>
+References: <20261210110722.31693-1-steven.price@arm.com>
+ <20261210110722.31693-10-steven.price@arm.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -98,67 +97,32 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Content-Type: text/plain; charset=utf-8
+Content-Disposition: inline
+In-Reply-To: <20261210110722.31693-10-steven.price@arm.com>
 
-slcan_netdev_xmit() takes sl->lock in NET_TX_SOFTIRQ context, so
-process-context callers (slcan_transmit() and slcan_close()) use
-spin_lock_bh(&sl->lock).
+On 12/10 11:07, Steven Price wrote:
+> Use the VM flavour when choosing the stage-2 fault lock, fault memory
+> cache, pre-fault policy and ptdump visibility. This prepares these paths
+> for Realm VMs, whose stage-2 tables are managed outside the host.
+> 
+> Move the VM flavour helper outside the nVHE guard so the shared
+> fault-lock helpers can use it.
+> 
+> Signed-off-by: Steven Price <steven.price@arm.com>
+> Reviewed-by: Fuad Tabba <fuad.tabba@linux.dev>
+> Reviewed-by: Suzuki K Poulose <suzuki.poulose@arm.com>
 
-slcan_transmit_cmd() is called in process context from slcan_netdev_open()
-and slcan_netdev_close(), before netif_stop_queue(), but uses plain
-spin_lock(&sl->lock). If NET_TX_SOFTIRQ interrupts slcan_transmit_cmd() on
-the same CPU and runs slcan_netdev_xmit(), it deadlocks on sl->lock:
+Reviewed-by: Kohei Enju <enju.kohei@fujitsu.com>
 
-  WARNING: possible irq lock inversion dependency detected
-  ksoftirqd/0/14 just changed the state of lock:
-  (_xmit_NONE#2){+.-.}-{3:3}, at: sch_direct_xmit+0x11a/0x2d0
-  but this lock took another, SOFTIRQ-unsafe lock in the past:
-   (&sl->lock){+.+.}-{3:3}
-
-  Possible interrupt unsafe locking scenario:
-        CPU0                    CPU1
-        ----                    ----
-   lock(&sl->lock);
-                                local_irq_disable();
-                                lock(_xmit_NONE#2);
-                                lock(&sl->lock);
-   <Interrupt>
-     lock(_xmit_NONE#2);
-   *** DEADLOCK ***
-
-  -> (&sl->lock){+.+.}-{3:3} {
-     SOFTIRQ-ON-W at:
-       _raw_spin_lock+0x2b/0x40
-       slcan_transmit_cmd+0x2e/0x1c0
-       slcan_netdev_open+0xa2/0x1d0
-
-Use spin_lock_bh()/spin_unlock_bh() in slcan_transmit_cmd() to match the
-other process-context callers.
-
-Fixes: 52f9ac85b876 ("can: slcan: allow to send commands to the adapter")
-Cc: stable@vger.kernel.org
-Signed-off-by: Yangxi Xiang <xyangxi5@gmail.com>
----
---- a/drivers/net/can/slcan/slcan-core.c
-+++ b/drivers/net/can/slcan/slcan-core.c
-@@ -641,9 +641,9 @@
- {
- 	int ret, actual, n;
- 
--	spin_lock(&sl->lock);
-+	spin_lock_bh(&sl->lock);
- 	if (!sl->tty) {
--		spin_unlock(&sl->lock);
-+		spin_unlock_bh(&sl->lock);
- 		return -ENODEV;
- 	}
- 
-@@ -653,7 +653,7 @@
- 	sl->xleft = n - actual;
- 	sl->xhead = sl->xbuff + actual;
- 	set_bit(SLF_XCMD, &sl->flags);
--	spin_unlock(&sl->lock);
-+	spin_unlock_bh(&sl->lock);
- 	ret = wait_event_interruptible_timeout(sl->xcmd_wait,
- 					       !test_bit(SLF_XCMD, &sl->flags),
- 					       HZ);
+> 
+> ---
+> Changes since v5:
+> - New patch: select the fault lock, cache, pre-fault policy and
+>   stage-2 debugfs visibility by VM flavour.
+> ---
+>  arch/arm64/include/asm/kvm_host.h | 4 ++--
+>  arch/arm64/include/asm/kvm_mmu.h  | 4 ++--
+>  arch/arm64/kvm/mmu.c              | 4 ++--
+>  arch/arm64/kvm/ptdump.c           | 4 ++--
+>  4 files changed, 8 insertions(+), 8 deletions(-)
