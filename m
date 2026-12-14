@@ -1,59 +1,92 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=91.218.175.121
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797269049;
-	b=NwOVbDSiFaTMLQ8pTZ+wKg4nZ/vPlTxGRsDJTiOPTPoSThjTXOETlZ8UCRx8UJyYnJcf
-	 0FHcRSom4yxNVICyiSj444zKqlHhquLHQ0PYdl41zRiAWG/3Xy2zjqnZQa2oC//PMBcnn
-	 I2XD+E3a7ujlKUe5xtKOll/7BGd97qP/FkX74PLoV+3Shxj7FRdxSGbR4V6QQGxhO4mps
-	 qg8vS8MRi0Le77vvOP5dOYY2g50LTmr62vx0ndAtSkGudXjtsVtUz839vEIaihnMSTbv3
-	 R714TLUqGauypOnadtVRwrlnvACjMoZXqFcD6Moen0rp6/Ob7gJiUR/CHL3kCLe1WOg==
+	t=1797269075;
+	b=oLt8T7E/iaWnwfAWLpiBkL6nsiOgz+pdUsHOZet4D7aKkhOLjiWHI7SHCt6N/YKS2ZTy
+	 SA2rqwu+d3w8Bdsg2TY8PuKGXx/IzRV7EispqU73Ttue8jBlF7PZHvW6IbRtAZSDzgG5O
+	 uvnnj0gPr5JiBoqpboQ1yrf0MXVpi05CgPk+O0gKfEzyc2g8pftDPd+Y6YqqpacnOfu9g
+	 PaHpV82kdB2CrjNrMXEPkCR9FleB4CT/Fw8YNXgwOBSNhp30gk2XGgNSTetUf6KmF3N0w
+	 r3ZKDwTG7jVys+hv7kQBfVeq44o9aB8QUiqgF6OcVjqYZMTwG5kcOb15nnF5bNNMcqg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797269049;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=hT6Lh5aJN6V+7Oz61HWPKjfmRKiIMrHb/iP1pROQPts=;
-	b=3Sx/Z+sPPcZud0J8yI7qA78UFjd0JpXmnfdMnuOHoFs6TUO2RijqMkofAM+rs8AF7zWv
-	 VWORsgkmrlqnacYpKpuwkZ7++4/xXMvfRJssoehyQqpcX8TSi0xIDSWRPS0iYF5ym/j+K
-	 G6n6bnmT2lgJSfwP5MZ+SXE4Edlwrhh3q7WhY14lOIfTP4Z7O6fqf+WwH47REStIS+2uV
-	 +QieK29TeED7qoZv37WyxHV7wHshwTIHQgk9/In+Hj9z5x8lxsHy7pE5f6/PTx76cbJV2
-	 lWYEq/TM24V8rGg+f0kGoWyhXJ16q4IyOZYb9Z8RhV9oMwl6UL7MIrmZeJ5Pw0g+f6Q==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797269075;
+	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
+	 X-Mizu-Trace-ID:X-Migadu-Flow:From:To:Cc:Subject:Date:Message-ID:
+	 X-Mailer:In-Reply-To:References:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=k6hD60hyaGUel/OGx/f93r9IrvK7/XpMmDBxsbBiEi8=;
+	b=gNduf0FTeme6qMdnOxk5e4hATJFxrj0jv3k2dhTIQZw+ChZqS4skBZ+J36BweKNnBDnX
+	 kQQKvJDT5FCbliLTd9+DYJ1ti4AXYSwk8kuT2h9V6ktSXhzVDfedK8Wipx6C8bBJflKji
+	 JxJfNIR8BOWsgOb0DLiHtJiz18znqUNZQpya+YoHUaEm0N7hJoxunkjYHvqufmrl5ETDO
+	 4jGOtm6y8PJpC+2TnNG7Q+CMtGE1eh5kuNmPvOQGI1jCDcch2F/gDHK8ZrPihFHX3muXz
+	 z/drbzcZTbN/jH30gy1GevUcgDDbAHnpd3TdvpNuJuU1XpsAoJPoO3s+K44HV2lYhIA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=izUvWOXP;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=linux.dev;
+	spf=pass smtp.mailfrom=linux.dev;
+	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=TCELKFaM;
+	arc=none smtp.remote-ip=91.218.175.121
+Received: from mta0.migadu.com (out-121.mta0.migadu.com [91.218.175.121])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D55B3606A334;
-	Mon, 14 Dec 2026 17:24:09 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4F33D606A33A
+	for <linux-kernel@vger.kernel.org>; Mon, 14 Dec 2026 17:24:33 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4F33D606A33A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=izUvWOXP
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id D9B871F01566;
-	Mon, 14 Dec 2026 17:24:07 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797269049;
-	bh=hT6Lh5aJN6V+7Oz61HWPKjfmRKiIMrHb/iP1pROQPts=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=izUvWOXPlKZSJi69UNuWWhuwvthfvx0WpU5SBJQFNOogehW1xyVKZnY80KrmLVBcX
-	 XLnE78uwxQHwomjRAMqsox1nL1GiaSVV/HF6FRJ5dBNaz4NOPps1izHQN9O6092iYB
-	 HlwQFkihDuW/iVoTvt1OdY1AaNdaNMwO70rdBK+1B9aQFQMd1XW9MxLa2eQi8HdxqL
-	 zBAo2nBWU4o/2J3mbrhQiyq2m6+HQfyajtGUtnyBROIxlj4EvRiM/r9jKxh0XQ0/p9
-	 e56SAB13U5LCDLnTSlaIUS+Gm2jFAx8uwqn8/YROLdWzWgny8eLX68MhIXL8mwUxry
-	 cAgxhnrj/5aXA==
-Date: Mon, 14 Dec 2026 17:24:04 +0000
-From: Lee Jones <lee@kernel.org>
-To: Mark Brown <broonie@kernel.org>
-Cc: Liam Girdwood <lgirdwood@gmail.com>, Peng Fan <peng.fan@nxp.com>,
-	Charles Keepax <ckeepax@opensource.cirrus.com>,
-	Jin Park <jinyoungp@nvidia.com>,
-	Samuel Ortiz <sameo@linux.intel.com>, linux-kernel@vger.kernel.org,
-	stable@vger.kernel.org
-Subject: Re: [PATCH v3] regulator: aat2870: Duplicate regulator data per
- device
-Message-ID: <20261214172404.GM4353@kernel.org>
-References: <20261213175227.3606620-1-lee@kernel.org>
- <5d99104c-6a47-436f-afde-7a0aa2180de6@sirena.org.uk>
- <20261214152151.GK4353@kernel.org>
- <44b5a299-2cd5-4e12-b703-00c7eff4f7fd@sirena.org.uk>
+	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=TCELKFaM
+X-Envelope-To: linux-kernel@vger.kernel.org
+DKIM-Signature: a=rsa-sha256; bh=193YffVgyPsqIEcvuUNAuzYhnfVMQwVe/nLJypnsWAM=;
+ c=simple/simple; d=linux.dev;
+ h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
+ t=1797269072; v=1; x=1797873872;
+ b=TCELKFaMJ55M3saSgmY07XsKKvlRUa3eIZNLwhogzUMAXdHCZKEPAhLXxzra10RkKwQYNQqU
+ LQDk6Gzfhd97qTgthE06DZwfbRegxtXbc3gtUUVXsdIugLzsoVJ5WRaM0wqr3sYFaRxQUsz0ojv
+ qj3tmf4SMnQ+7QagXUrLyIkQ=
+X-Envelope-To: linux-kernel@vger.kernel.org
+Received: by mta11.migadu.com with ESMTPS id cc3d2c5e66faeb94;
+	Mon, 14 Dec 2026 17:24:32 +0000
+X-Mizu-Trace-ID: cc3d2c5e66faeb94
+X-Migadu-Flow: FLOW_OUT
+From: Usama Arif <usama.arif@linux.dev>
+To: Usama Arif <usama.arif@linux.dev>
+Cc: Andrew Morton <akpm@linux-foundation.org>,
+	david@kernel.org,
+	chrisl@kernel.org,
+	kasong@tencent.com,
+	ljs@kernel.org,
+	ziy@nvidia.com,
+	linux-mm@kvack.org,
+	chenhuacai@kernel.org,
+	ying.huang@linux.alibaba.com,
+	Baoquan He <baoquan.he@linux.dev>,
+	willy@infradead.org,
+	youngjun.park@lge.com,
+	hannes@cmpxchg.org,
+	riel@surriel.com,
+	shakeel.butt@linux.dev,
+	alex@ghiti.fr,
+	kas@kernel.org,
+	baohua@kernel.org,
+	dev.jain@arm.com,
+	baolin.wang@linux.alibaba.com,
+	Nico Pache <nico.pache@linux.dev>,
+	"Liam R . Howlett" <liam@infradead.org>,
+	ryan.roberts@arm.com,
+	Vlastimil Babka <vbabka@kernel.org>,
+	lance.yang@linux.dev,
+	linux-kernel@vger.kernel.org,
+	nphamcs@gmail.com,
+	shikemeng@huaweicloud.com,
+	yosry@kernel.org,
+	qi.zheng@linux.dev,
+	luizcap@redhat.com,
+	kernel-team@meta.com
+Subject: Re: [PATCH v9 00/32] mm: PMD-level swap entries for anonymous THPs
+Date: Mon, 14 Dec 2026 09:24:24 -0800
+Message-ID: <20261214172425.3716147-1-usama.arif@linux.dev>
+X-Mailer: git-send-email 2.53.1
+In-Reply-To: <20261105183940.2236717-1-usama.arif@linux.dev>
+References: 
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -63,41 +96,27 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <44b5a299-2cd5-4e12-b703-00c7eff4f7fd@sirena.org.uk>
+Content-Transfer-Encoding: 8bit
 
-On Mon, 14 Dec 2026, Mark Brown wrote:
+On Thu,  5 Nov 2026 10:38:44 -0800 Usama Arif <usama.arif@linux.dev> wrote:
 
-> On Mon, Dec 14, 2026 at 03:21:51PM +0000, Lee Jones wrote:
-> > On Mon, 14 Dec 2026, Mark Brown wrote:
+> When reclaim swaps out a PMD-mapped anonymous THP today, the PMD is
+> split into HPAGE_PMD_NR PTE-level swap entries via TTU_SPLIT_HUGE_PMD
+> before unmap. This series introduces a PMD-level swap entry so the
+> huge mapping can survive the swap round-trip and do_huge_pmd_swap_page()
+> can restore the PMD mapping directly on swap-in, without waiting for
+> khugepaged to collapse the range later.
 > 
-> > > None of these are v3, they're a set of new serieses that were split out
-> > > of another series.
-> 
-> > So you actually want me to resend all of these again for this minor
-> > infraction?  Despite requesting that they all get split out to avoid
-> > people receiving too much mail?  =;-)
-> 
-> > The version number doesn't even show-up once applied.
-> 
-> > I will of course re-submit if you insist; [PATCH] or [RESEND]?
-> 
-> What you've done here is confuse b4 even further, it has figured out
-> that everything except the multi-patch serieses with cover letters are
-> competing new versions of the "everything from Lee" series you're
-> splitting up and each individually superceed the whole thing meaning
-> it'll take even more time to manually babysit.
 
-It shouldn't have been split-up in the first place.  Each patch had
-several things in common and could have easily been treated as a
-coherent set.
+Hello!
 
-I don't know enough of the internal workings of b4 to take this into
-consideration, but wouldn't it have confused b4 anyway?  They all have
-identical subject lines as when they were curated as part of a set.
+The fixes from this series are now merged in the respective trees.
 
-All that aside, how would you like me to take this forward?
+Are there any objections to me rebasing and sending this series next week
+(with sashiko feedback addressed) when the merge window opens?
 
--- 
-Lee Jones
+I know we have been in firefighting mode with all the bug fixes but I do
+hope we can target this for next release.
+
+Thanks!
+Usama
