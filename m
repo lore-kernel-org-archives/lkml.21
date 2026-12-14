@@ -1,100 +1,112 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.208.52
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797225300;
-	b=QcbRWsKHtJifEGAex/R0Gkht1sOPa8aN0GKHgjzNi9jJhjXy6/NhV+IUt/bADaMWD9/u
-	 eFmsA5FcOE1G8kAGp2gbB9FlzSb6sSmUW775x6JHA4o5QOXv3XzNxZ2/8gf7lBBLOpvII
-	 Hy+7ufCTKZ1q4vaOslSQbcceMDnkxRm6WsY10nB/w0KxZYzwkiaolNBGIIN+A+QuaLq3j
-	 hJnBq6ILcCbbi3ceWiwxiCTVke1/x77kpY+KIKSJ/KnqNMq1GUARZuXLw+fCcKeJnJ6kS
-	 LJkk+EUX/n1Iz9CdUv/1QVDc2tXXWkzfRHKTSx0F/a56CQAW88TjMh2JL74Qse4LjcA==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797225300;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
-	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
-	 Message-ID:Subject:To:Cc:Content-Type;
-	bh=as8++M96gwEvKhLVN1HleBhdwf5Comd8lUItLTFOfOM=;
-	b=FGSGH5dfqdw8h4G1DqdmPqFTC4Wo6vZfvywIQU8Mh5jEw88BVArfTXY76vhepxKO17wc
-	 E+sEInOXoT51pHylhKzLmayESLXbmpVBKmzMAn5hQ6rKnmLNxCrDVQEqQZXPLYWHwMw3T
-	 I3eu+7CAtX4/oMs9hqeeK3+I2E94BsB4w9/LqAWby+JyJ1BG93oYVqFojQswg8ggxFSzl
-	 W6FNt2n3JD5lZKT0qEpHQAptSLeO8uhh+WvJh8XOSa11BRQDr3IPFrq9/P8XRyTlB+6Ek
-	 +CeMv74FQdKDmc+npk7vUN3XgbUQYLU+ReQFe+Sz6X2R7N7ttvnvGaeqsBJXBVVnk2g==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=clyso.com;
-	spf=pass smtp.mailfrom=clyso.com;
-	dkim=pass header.d=clyso.com header.i=@clyso.com header.a=rsa-sha256 header.s=google header.b=ZBDYtlsO;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.208.52
-Received: from mail-ed1-f52.google.com (mail-ed1-f52.google.com [209.85.208.52])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=205.220.168.131
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1797225480;
+	b=crTfU3wHhVPsuVEkpp2tb0AMXughhzmhDh5cLlkOGcfq+LbYIQ9Iw8QlIi00SYdzGbFg
+	 6dhkfvSUU5pf6stD9vrcMu40oHPWCUEUdBpXL3K3Wqq4AdiazipOoqmQEf5udimyRlRPa
+	 zp63o/xwu8quPsFWmNfXYk58GboRfgxWOhr3fSapuC1s1OAg2zJ6XQJXgqNhcldbylLhS
+	 QoKsC299w6KxjWHOxLDF554HqnXVhwjRx+COtAC2Ap0dsjCIgSNkEkD88lV3EfqMprXQn
+	 WtAfiSG3bvNyiM0QGcOigSklkUGdN2GuDrvsIJqjoHG1qZkfPvEi2jjiNe3lnsAJ4eg==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797225480;
+	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:
+	 DKIM-Signature:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:X-Received:Received:Message-ID:
+	 Date:MIME-Version:User-Agent:Subject:To:Cc:References:
+	 Content-Language:From:In-Reply-To:Content-Type:
+	 Content-Transfer-Encoding:X-Proofpoint-GUID:
+	 X-Proofpoint-Spam-Details-Enc:X-Authority-Analysis:
+	 X-Proofpoint-Spam-Info:X-Proofpoint-ORIG-GUID:
+	 X-Proofpoint-Virus-Version:X-Proofpoint-Spam-Details;
+	bh=B64aMkX1W3MLCDfpwoBhqh3DNT4suq5xvnlOCkXZPG4=;
+	b=oxyJEsrPC0S819IF2AhWhFDgYOy9u+K4gjMJ89pqKgucydr9DTm99eAwCC+VQTLyBtzp
+	 KcCkfJ5p2aYW1VitbcPRGTs6ikafxrOkJJE9NPCmJWinwpnGDiSSOoGcmswGEC6Sp/8BA
+	 4e9V7B/CYi3yFlr79mfdPh6T8jWYzVH1Wrci/zzsgyzyKF9RPg3K0s0aXXBi1BgvuAbi5
+	 M53Z/PWeUs6NfSp4VIS9VAcquJoIaA3ZrZgCTEuCZgiBTqB4RUUkZ7NQNVI28J6WAMJL3
+	 t1o3KgTtSKsr82oczQrvznzpZ47dc8iJuUCFVGKrDyZyNCp9Ig1nU9V7y6VIf/9PqAQ==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=oss.qualcomm.com;
+	spf=pass smtp.mailfrom=oss.qualcomm.com;
+	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=DlaqC5NA;
+	dkim=pass header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=YQs7fjDO;
+	arc=none smtp.remote-ip=205.220.168.131
+Received: from mx0a-0031df01.pphosted.com (mx0a-0031df01.pphosted.com [205.220.168.131])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 84E59606A329
-	for <linux-kernel@vger.kernel.org>; Mon, 14 Dec 2026 05:14:59 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 84E59606A329
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=clyso.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=clyso.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 35FC6606A31D
+	for <linux-kernel@vger.kernel.org>; Mon, 14 Dec 2026 05:18:00 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 35FC6606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.qualcomm.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oss.qualcomm.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=clyso.com header.i=@clyso.com header.a=rsa-sha256 header.s=google header.b=ZBDYtlsO
-Received: by mail-ed1-f52.google.com with SMTP id 4fb4d7f45d1cf-6b7ddb99db4so3581997a12.0
-        for <linux-kernel@vger.kernel.org>; Sun, 13 Dec 2026 21:14:59 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1797225298; cv=none;
-        d=google.com; s=arc-20260327;
-        b=VvI/oGzgtlJTI39DMsRqEwr60sQ/m3XYe7hU/e48XduaCx6iqpmKyeflFR6oWfyDpJ
-         mTNgohQQYBZESM1gHlYsW0yTE6ZvHSxPrhqEEqwU4viioeMwhnff5dA92ZUIKe554QjH
-         gl0FlfNeJYVV5JAiNsLhV+hY/jfDXT0Dq3dcBsKpWuKhC20GJ6EkNX5qRcIKXMoYxHBY
-         NPVEPMo00ildF6Afq2arUJlUWikdcGlvVf7PKgglzU0Qze2PfTPPbHQXLEhyoAbNvDly
-         R4BCVUShkxS0xxEA0Nx2WTGDcV/ACz6jXSSijjsRAQLpxqGq8mOH44h6QrGGDaVfjQ+e
-         qJTA==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=cc:to:subject:message-id:date:from:in-reply-to:references
-         :mime-version:dkim-signature;
-        bh=as8++M96gwEvKhLVN1HleBhdwf5Comd8lUItLTFOfOM=;
-        fh=kEila44U8yWu50Kn0S9Z7kG+JLYkx3c8uQLz+mGOpgo=;
-        b=f8aocUF3FmVGO+6KAP0UkSMwJnK9j4InSzqnOton4Aj1+jdaqgVaRLjUHmd3KLV3PB
-         dY5y4F/j3X7ZfRlh+ujRUCPuuTq32F9gUtX6t5lA33SLM8LjFsp95qTVj/tpAbuLRJCN
-         wgTX92/4Weg2U2lv4LBnZri9eeiQGDup2mzRipHhu2WCukJKYFZqOuwOyjtiuxmOn7yW
-         BWIs33BNTWCKxN7oDXe6C/8QfPiq0Lh1SYgRqtOz8PD1E7EEk/h8+hyqM9Bx8v6enuIY
-         gfzajFYTHAlQS12RQP1rh5qxOoBKSZWnfsp1HyWcZ6umdf7jb9WjCcx2rUko9+1wjh5q
-         TZ7A==;
-        darn=vger.kernel.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
+	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=DlaqC5NA;
+	dkim=pass (2048-bit key, unprotected) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=YQs7fjDO
+Received: from pps.filterd (m0279863.ppops.net [127.0.0.1])
+	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BE3ewBI049777
+	for <linux-kernel@vger.kernel.org>; Mon, 14 Dec 2026 05:17:59 GMT
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
+	cc:content-transfer-encoding:content-type:date:from:in-reply-to
+	:message-id:mime-version:references:subject:to; s=qcppdkim1; bh=
+	B64aMkX1W3MLCDfpwoBhqh3DNT4suq5xvnlOCkXZPG4=; b=DlaqC5NA6ULNhTkT
+	DBWr5gm6s14lLV3IjWcZev0WyUqN3SqK3P14V/BraWXihs8e0+FKFBERmp5WI4cN
+	bmRqphQKutO+SVBXluJXEayKnoNYaHv7Hg2tPK/fh9fT75aArbIfOAInymcsSWzK
+	wfS6mvGwnJv9/AQmM6aGUpI7tS6Yxe7STDFYfMGnTn+h1C2FbWrlnznaj1+nlce4
+	eXde1+DdcWKNUH69mUlMR4ef6Wb1Kxw5+XK/FBf7TNXP0TOpGudnhe+xDkjuxdiO
+	HTVbIigjxbHacN7ie3A7YbMagd+hegKppovUVChNsLbJgE7fCTytMky/ROTvAa5T
+	eD5p2Q==
+Received: from mail-pg1-f198.google.com (mail-pg1-f198.google.com [209.85.215.198])
+	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jgyj34eg6-1
+	(version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
+	for <linux-kernel@vger.kernel.org>; Mon, 14 Dec 2026 05:17:59 +0000 (GMT)
+Received: by mail-pg1-f198.google.com with SMTP id 41be03b00d2f7-cd65070d3feso1235759a12.0
+        for <linux-kernel@vger.kernel.org>; Sun, 13 Dec 2026 21:17:59 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=clyso.com; s=google; t=1797225298; x=1797830098; darn=vger.kernel.org;
-        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
-         :references:mime-version:from:to:cc:subject:date:message-id:reply-to
+        d=oss.qualcomm.com; s=google; t=1797225479; x=1797830279; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:in-reply-to:from
+         :content-language:references:cc:to:subject:user-agent:mime-version
+         :date:message-id:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=as8++M96gwEvKhLVN1HleBhdwf5Comd8lUItLTFOfOM=;
-        b=ZBDYtlsORSinIp/k5iKiPoQD3cfyqhw66tdnoc7isP3wTRigGCg3QBHhLhFCzNno2z
-         +ZpPgoQEiD0CYvQQH7+yp9aPxoqVG/Lv9q1jROx8JQuOMDdQOtyVnZ6a7sC0MBPxaK8L
-         uIc5zXKnpv/HSVKx7zeJWHiCwk84hVYnZsdRkHvrDU008KI3qWhHrxY9ore4jtsM8/Li
-         03EM+sl9g20gh3MB/VbPHksDZCERi5Tlk9spxyEZe/50Y6QW+VGMGuOkKO4fDhwrHU8M
-         Ev7Qsu5theMhtaPgF2Kw0ooif6WlrzNXRH527XuPavPKaafAlh7CP88dz2y9WwbKw5v9
-         3Vaw==
+        bh=B64aMkX1W3MLCDfpwoBhqh3DNT4suq5xvnlOCkXZPG4=;
+        b=YQs7fjDOKEed7rjVXk7zhjnTIuxfo/BN1haokfEnCEdTMawsbyw+QtGwjvBxuXWiCV
+         Wrgpq8bhwlLFYKjGc1OozrMI3HhMqGNjgDJUWnlwGpH75ZqOp6yOriB6LkCXZALE3TLD
+         EW+2JM4APS6OFDwDovndeFqJb7864kvEinyuCEDO3aeTyILvCwlY6vIiHzaIEReKDKvW
+         bQXA22NVc1dw5r91C3w60kcfW3XpItYxWSrVP+7M2MTeUPo7sGttBs1W4lVZQFkqbdiS
+         +5pw/J3WZ7U927FbELXTiw5L2EVdwSQBU1y3GwbQ+yzWq0tNiMZMfY/F9BgyFPphJS0W
+         dmhw==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797225298; x=1797830098;
-        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
-         :references:mime-version:x-gm-gg:x-gm-message-state:from:to:cc
-         :subject:date:message-id:reply-to:content-type;
-        bh=as8++M96gwEvKhLVN1HleBhdwf5Comd8lUItLTFOfOM=;
-        b=BIIT5AYhpxb56Qai56iB0kz0RqRZWDH/dMLegpfQvXMk4GIkrt4Fv7Olqkf4FO8Rgq
-         vTujOFI2Kp/oApPF3/tWgfESeypMCP9YMeaF2/LDDcVrKXNhFMLYMthnFQvvkOksn6WL
-         PKw3OwWSiVisgEgtC3ddEKJrXF+LSPiLxaW5iCId2fFWQgDsQ5Uh4X7y25s/X34C8288
-         fsAHpsXXyYogO1FANaJsYoSBet+G+LjqYyQhmZGRLUf8o6cqyIBnX2g7mXMQBgV0ltAJ
-         teXasGZrTEoIvMtJBnmxtchqvB7dd4BCiSer3Bb3WknYbCD/LNn2u7aVoVvBcIgherxX
-         ucfA==
-X-Forwarded-Encrypted: i=1; AL+hErH9jw1ohb2lhWzefBJktjdGVucdRxXasohjm/ATDv3lcfxlT31ZJm2rUYQI9LfgJmc3NXpOJa5O+4uwDw0=@vger.kernel.org
-X-Gm-Message-State: AB4q+uFk8rh1IgCZ8joMxu/OzDvGLtYcr28TSWQdhDqnF4ViVLT6QLGK
-	QgaMwBonkrInWn8sP9C0n3Rcesvk28333zVPV2Qq7HzmEjQzpT2eVw5E1R3hYOzOeK4feuQtPNu
-	57ZyvFyOKROW2KLzO2LdShDr3iDUYAeAY/8Xh6H0o1Vh3FGdwUNrpJAKSlWar
-X-Gm-Gg: AZFdTZesD4MRKHbG6wq/FK2zrUdguGKeixULZEkCIhxF2YYPLjlEburvSDDwcsEjsPa
-	jzmFKKR//Pt3J64JnOF/lhdvGG4LS1qPTW0bz1B4A1dTApgIA+gH7shwvzRqXrzeb4OXdPTnb+y
-	OFCcFdxfU6wYQes8zksPMiXu2j4nfT+CDeBzdO9BltdF/cfARNlkGD+1G6jcJ/xJwVNRmyW18kk
-	0RBIj5C/X7BF79L1foCvUQ0yhDULiLD33d1up229Aiwy2h8JvBhoHAfClgJDeBRdAKX2jZsUGhQ
-	wzcsZJJVY2UKdFP3smpWkYZVwMG5B6kJKKYOBTAXtLHb2D2mxfdWbpg2UI0jzOJXCiM6Y5lY/7M
-	T6ikI7jbEx1b5+IbjtUR2ORK74yBXetnA2bDfMiQWw5KZGffACo6NwC12Vrl/0vJsAQZl5oyUtu
-	4iHAUN0akkl/5cnE9T5PTBiHNbWJ8=
-X-Received: by 2002:a05:6402:1d52:b0:6c3:ad9d:f3b9 with SMTP id
- 4fb4d7f45d1cf-6c3ad9df562mr1984803a12.11.1797225297940; Sun, 13 Dec 2026
- 21:14:57 -0800 (PST)
+        d=1e100.net; s=20260707; t=1797225479; x=1797830279;
+        h=content-transfer-encoding:content-type:in-reply-to:from
+         :content-language:references:cc:to:subject:user-agent:mime-version
+         :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=B64aMkX1W3MLCDfpwoBhqh3DNT4suq5xvnlOCkXZPG4=;
+        b=I9UYsBoFYCPv0WcmQdABMtWyPifFWHIfqONYFB2lv7Ni2fyEcNEUm+/ksGy7Ry7QFS
+         Jkr5pw/6utC1w8NjJKGbALM+wrrMw4IA44F+g+lA9u7jI5L+UdCj8VXmMAC6Wy7H/2TX
+         XllC3aOq0Yv8WDoHbsqTitaXHwjMe3sD5jU7+6+zfAj+5kvD0yfyKN53EBIBJ2VdPCPz
+         ME2RC9vCw8lbUbvnJ8l1mAng+yh+En55avRJTa/CD97FztUTs/abZx55QpuxWPSYVpPO
+         hahFXObPN5vtMmwACvGA0oQD16UUxbalKsVH2jvpOnlwh6dGD1uamL1xvVG23dZ6iNid
+         MtAA==
+X-Forwarded-Encrypted: i=1; AL+hErHPapFV235KpXKX+Md4yAvERbFE89WIlu0B1mZ1qFUP5+czlh59olsTeZF8//N0t28YhoFdvJl+v6RPVAI=@vger.kernel.org
+X-Gm-Message-State: AB4q+uE/G2Ct0TTbZQCjjMrwhCY2lWRh66mJXG0/ikBXjdW5Hu+ghsLs
+	cY54IdCVxza0thEvv7ApkkyjM3WuSWR37aAWRK9n5ne/6Zkq16dDVhBRNjdFuIGlfzkzHg5d5My
+	El5hsrkG1ze9l46/bJ2qp8ZNBb5VEcDw5Q7D9xkQs5Z5+089Gv0zRlc3u8RzBSfuciLE=
+X-Gm-Gg: AZFdTZecnNyRr6eX6pUmHYVRAQvL84OiUucpzrMSmNVwubYqb5VjE4PNxuzZOQDgC5n
+	but/tPZTzfWvkg27WtYgIx7/LSi3roBIWyE+qZHycJdyWHNHsCZf4MG1hicoDZRq+ZzAKVvE2Qo
+	mqCQ0n0n6H3wUyzpE/NjxnGxMfDsBlef3JFItrYbW4CoBEfncEnYNLAqZAea5Z6mNsn9vQtmzDr
+	BQRyIetf2Ubh4UJ6ad7VKSBYU7xZxM3XD9X0UWux+DqLI+7X/B9TffOWJy42VwHlUsYFOy5MD5l
+	dogKnctOv+H4jEHoYOfXzV2yA+spD7K42kOF0GeaLbFX+2fmEAvPX4ujLMmK2DxCGIxq3xk8f9T
+	GGBavddnKunBrNh2ZlVdgsU2q/r+Y3JwHZc/uz1MrWdjXYpsj8vUotvuQE6Eqgvf9WBQLvC7mdQ
+	RdPLY=
+X-Received: by 2002:a17:903:37cc:b0:2f0:48d4:f2e0 with SMTP id d9443c01a7336-2f49a93b6femr37896065ad.40.1797225478784;
+        Sun, 13 Dec 2026 21:17:58 -0800 (PST)
+X-Received: by 2002:a17:903:37cc:b0:2f0:48d4:f2e0 with SMTP id d9443c01a7336-2f49a93b6femr37895855ad.40.1797225478313;
+        Sun, 13 Dec 2026 21:17:58 -0800 (PST)
+Received: from [192.168.0.115] ([49.207.208.213])
+        by smtp.gmail.com with ESMTPSA id d9443c01a7336-2f4b2d614ebsm30904785ad.5.2026.12.13.21.17.54
+        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+        Sun, 13 Dec 2026 21:17:58 -0800 (PST)
+Message-ID: <42fa7ddd-8e5c-4669-8747-02c596d2e4df@oss.qualcomm.com>
+Date: Mon, 14 Dec 2026 10:47:53 +0530
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -104,145 +116,78 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <20261210134637.2780469-1-max.kellermann@ionos.com> <CAOJNxR+VgZCzPBTqaVmVM0meSaihrJe4Hires_3fU5u+kqfaMA@mail.gmail.com>
-In-Reply-To: <CAOJNxR+VgZCzPBTqaVmVM0meSaihrJe4Hires_3fU5u+kqfaMA@mail.gmail.com>
-From: Xiubo Li <xiubo.li@clyso.com>
-Date: Mon, 14 Dec 2026 06:14:46 +0100
-X-Gm-Features: Aa3M54qUpEknQJi3r-nWqCOYWxGKKReB26lLcZj9Fg-I9D-Ja0qFl9i77JLD9S8
-Message-ID: <CAOJNxRKA6irkktSqZp0jAAOapUs4__rZkbUa5u1+=HYiU=2p+A@mail.gmail.com>
-Subject: Re: [PATCH 1/2] ceph: validate the split lists in ceph_handle_snap()
-To: Max Kellermann <max.kellermann@ionos.com>
-Cc: idryomov@gmail.com, amarkuze@redhat.com, ceph-devel@vger.kernel.org, 
-	linux-kernel@vger.kernel.org, stable@vger.kernel.org
-Content-Type: text/plain; charset="UTF-8"
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH 0/2] arm64: Add Qualcomm Oryon-104 to BBML3 allowlist
+To: Will Deacon <will@kernel.org>, Catalin Marinas <catalin.marinas@arm.com>,
+        Mark Rutland <mark.rutland@arm.com>
+Cc: kernel-team@android.com, Gavin Shan <gshan@redhat.com>,
+        Linu Cherian <linu.cherian@arm.com>,
+        Anshuman Khandual <anshuman.khandual@arm.com>,
+        linux-arm-kernel@lists.infradead.org, linux-kernel@vger.kernel.org,
+        ganapatrao.kulkarni@oss.qualcomm.com,
+        jonathan.cameron@oss.qualcomm.com, trilok.soni@oss.qualcomm.com,
+        ashok.raj@oss.qualcomm.com
+References: <cover.1796810195.git.nirjhar.roy@oss.qualcomm.com>
+ <179717882111.1323724.13345929717068403775.b4-ty@kernel.org>
+Content-Language: en-US
+From: Nirjhar Roy <nirjhar.roy@oss.qualcomm.com>
+In-Reply-To: <179717882111.1323724.13345929717068403775.b4-ty@kernel.org>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 7bit
+X-Proofpoint-GUID: bWaw4tR9t0mkmZ6QpiT6aBAzzPTKjtIP
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjE0MDAyMCBTYWx0ZWRfX0vTyWPmJ69Dg
+ Uv2SxRRFn7K/NGArz+tmaitsLUdd/w5FKlb7aKLL49tMppecJOmyjwJGQxBNMPfTQlvSvVi5wam
+ JTzXDqPuhxXYrJJmuvI9nD9BUpjw6MhcjSdzetvUQpmERtFT8HjzaSrBClAQhLl4PpXkYhxqlTQ
+ OJksJRV1mQtihCgKTNHjqGQexSLz2cnR8QZzUmxaHbxyHlKSnbQYvf8MVt7BlCVqevk8399LjW+
+ s/Ff3tzVivN4l/cKv+LPc7FI2Kc/RKMWTEPQRJC5xt+OxulOEM0P4OTxGAtbq4O91a9PD2eshob
+ 03qMd+DLSZ86bevETo4tJ9jYCKa22K42vOM1p2zAN9xJUeDfOi5JnMznp6sfmL3wS12nBCW0o/f
+ lHDMY3JdXJiLDlxXZosRwSs1ZCKalCL8Mnkr9MaXwFxZZ+A/rMRvXrdxqpx7nDavAt4cP94xYDP
+ tsJZVD+lFjlM1akURGg==
+X-Authority-Analysis: v=2.4 cv=M4HYuCws c=1 sm=1 tr=0 ts=6b1f7c07 cx=c_pps
+ a=Qgeoaf8Lrialg5Z894R3/Q==:117 a=PGTNQdCSINhP00+Y77g0jA==:17
+ a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10 a=s4-Qcg_JpJYA:10
+ a=VkNPw1HP01LnGYTKEx00:22 a=u7WPNUs3qKkmUXheDGA7:22 a=yOCtJkima9RkubShWh1s:22
+ a=VwQbUJbxAAAA:8 a=TSx57482dFlDNRLwo1EA:9 a=QEXdDO2ut3YA:10
+ a=x9snwWr2DeNwDh03kgHS:22
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjE0MDAyMCBTYWx0ZWRfXw+29MeBbpUYH
+ HklJPmy4JKs669wB42tT39FyuQDdJkIDoXB1LXxKY34sF+/ldOeieGa1Hv78cl/nxhhxPr55VXK
+ z3lRq+QgxyKZe2bjHZQDrc+ckwpg5WE=
+X-Proofpoint-ORIG-GUID: bWaw4tR9t0mkmZ6QpiT6aBAzzPTKjtIP
+X-Proofpoint-Virus-Version: vendor=baseguard
+ engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
+ definitions=2026-12-14_01,2026-12-12_02,2025-10-01_01
+X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
+ lowpriorityscore=0 malwarescore=0 priorityscore=1501 phishscore=0
+ adultscore=0 impostorscore=0 suspectscore=0 clxscore=1015 bulkscore=0
+ spamscore=0 classifier=typeunknown authscore=0 authtc= authcc= route=outbound
+ adjust=0 reason=mlx scancount=1 engine=8.22.0-2612040000
+ definitions=main-2612140020
 
-Hi Max, Alex,
 
-I just notice that this one should be fixing exactly the same issue
-with https://lore.kernel.org/ceph-devel/20261210-ceph-snap-split-bound-v3-1-369459ed2abf@jamessawyer.co.uk/T/#u.
 
-Thanks
-- Xiubo
+On 14/12/2026 01:45, Will Deacon wrote:
+> On Wed, 09 Dec 2026 15:30:52 +0530, Nirjhar Roy wrote:
+>> Qualcomm Oryon-104 implements BBML3 feature. However, Oryon-104 does not
+>> advertise this support through ID_AA64MMFR2_EL1.
+>>
+>> This series adds the necessary MIDR definitions for Oryon-104 and adds it
+>> to the BBML3 allowlist used in the C1000 data center SoC.
+>>
+>> Nirjhar Roy (2):
+>>    arm64: cputype: Add Qualcomm Oryon-104 definitions
+>>    arm64: cpufeature: add Qualcomm Oryon-104 to BBML3 allowlist
+>>
+>> [...]
+> 
+> Applied to arm64 (for-next/cpufeature), thanks!
 
-On Fri, 11 Dec 2026 at 09:30, Xiubo Li <xiubo.li@clyso.com> wrote:
->
-> Hi Max,
->
-> On Thu, Dec 10, 2026 at 02:46:36PM +0100, Max Kellermann wrote:
-> > num_split_inos and num_split_realms are decoded into int.  A count
-> > with the high bit set moves p backwards, so a corrupt snap message
-> > makes ceph_handle_snap() and ceph_update_snap_trace() read before the
-> > message buffer.
->
-> I could reproduce this.  With an UPDATE whose num_split_inos is
-> overridden to 0xfffffff0 the unpatched kernel reports
->
->   BUG: KASAN: slab-out-of-bounds in ceph_update_snap_trace+0xdf0/0x12a0 [ceph]
->   Read of size 4 at addr ffff8881562513c4 by task kworker/2:0/34
->
-> and with this patch the message is rejected for every count I tried
-> (0xffffffff, 0xfffffff0, 0x7fffffff, 0x20000000, 1000000 and
-> 0xffffffff/1 for inos/realms, for both UPDATE and SPLIT):
->
->   ceph: [...]: corrupt snap message from mds0
->
-> Regular snapshots (SPLIT with split_realms, UPDATE, DESTROY) still work.
->
-> One remark, not a blocker: a bad count now ends in "bad" with the
-> sessions left open, while a bad trace sets close_sessions.  A SPLIT that
-> is dropped this way leaves the inodes in the old realm, and in my test a
-> write after the snapshot then showed up in the snapshot.  Setting
-> close_sessions for the two new failures would be consistent with what
-> ceph_update_snap_trace() errors do.
->
-> Reviewed-by: Xiubo Li <xiubo.li@clyso.com>
-> Tested-by: Xiubo Li <xiubo.li@clyso.com>
->
-> Thanks
-> Xiubo
->
-> On Thu, 10 Dec 2026 at 14:46, Max Kellermann <max.kellermann@ionos.com> wrote:
-> >
-> > num_split_inos and num_split_realms are decoded into int.  A count
-> > with the high bit set moves p backwards, so a corrupt snap message
-> > makes ceph_handle_snap() and ceph_update_snap_trace() read before the
-> > message buffer.
-> >
-> > Decode both counts as u32 and skip both lists with ceph_decode_skip_n()
-> > for every op, before taking snap_rwsem.
-> >
-> > Fixes: 963b61eb041e ("ceph: snapshot management")
-> > Cc: stable@vger.kernel.org
-> > Signed-off-by: Max Kellermann <max.kellermann@ionos.com>
-> > ---
-> >  fs/ceph/snap.c | 32 +++++++++++++-------------------
-> >  1 file changed, 13 insertions(+), 19 deletions(-)
-> >
-> > diff --git a/fs/ceph/snap.c b/fs/ceph/snap.c
-> > index 895968ab6a1f..479ee2357870 100644
-> > --- a/fs/ceph/snap.c
-> > +++ b/fs/ceph/snap.c
-> > @@ -1030,9 +1030,9 @@ void ceph_handle_snap(struct ceph_mds_client *mdsc,
-> >         void *p = msg->front.iov_base;
-> >         void *e = p + msg->front.iov_len;
-> >         struct ceph_mds_snap_head *h;
-> > -       int num_split_inos, num_split_realms;
-> > +       u32 num_split_inos, num_split_realms;
-> >         __le64 *split_inos = NULL, *split_realms = NULL;
-> > -       int i;
-> > +       u32 i;
-> >         int locked_rwsem = 0;
-> >         bool close_sessions = false;
-> >
-> > @@ -1054,6 +1054,17 @@ void ceph_handle_snap(struct ceph_mds_client *mdsc,
-> >         doutc(cl, "from mds%d op %s split %llx tracelen %d\n", mds,
-> >               ceph_snap_op_name(op), split, trace_len);
-> >
-> > +       /*
-> > +        * Skip both lists even for non-split messages: the MDS can include
-> > +        * split_realms in an UPDATE.
-> > +        */
-> > +       split_inos = p;
-> > +       ceph_decode_skip_n(&p, e,
-> > +                          array_size(num_split_inos, sizeof(*split_inos)), bad);
-> > +       split_realms = p;
-> > +       ceph_decode_skip_n(&p, e,
-> > +                          array_size(num_split_realms, sizeof(*split_realms)), bad);
-> > +
-> >         down_write(&mdsc->snap_rwsem);
-> >         locked_rwsem = 1;
-> >
-> > @@ -1066,10 +1077,6 @@ void ceph_handle_snap(struct ceph_mds_client *mdsc,
-> >                  * (with caps) and child realms that belong to the new
-> >                  * child.
-> >                  */
-> > -               split_inos = p;
-> > -               p += sizeof(u64) * num_split_inos;
-> > -               split_realms = p;
-> > -               p += sizeof(u64) * num_split_realms;
-> >                 ceph_decode_need(&p, e, sizeof(*ri), bad);
-> >                 /* we will peek at realm info here, but will _not_
-> >                  * advance p, as the realm update will occur below in
-> > @@ -1136,19 +1143,6 @@ void ceph_handle_snap(struct ceph_mds_client *mdsc,
-> >                                 continue;
-> >                         adjust_snap_realm_parent(mdsc, child, realm->ino);
-> >                 }
-> > -       } else {
-> > -               /*
-> > -                * In the non-split case both 'num_split_inos' and
-> > -                * 'num_split_realms' should be 0, making this a no-op.
-> > -                * However the MDS happens to populate 'split_realms' list
-> > -                * in one of the UPDATE op cases by mistake.
-> > -                *
-> > -                * Skip both lists just in case to ensure that 'p' is
-> > -                * positioned at the start of realm info, as expected by
-> > -                * ceph_update_snap_trace().
-> > -                */
-> > -               p += sizeof(u64) * num_split_inos;
-> > -               p += sizeof(u64) * num_split_realms;
-> >         }
-> >
-> >         /*
-> > --
-> > 2.53.0
-> >
+Thank you.
+--NR
+> 
+> [1/2] arm64: cputype: Add Qualcomm Oryon-104 definitions
+>        https://git.kernel.org/arm64/c/6f3e066b9058
+> [2/2] arm64: cpufeature: add Qualcomm Oryon-104 to BBML3 allowlist
+>        https://git.kernel.org/arm64/c/55e408b64cb4
+> 
+> Cheers,
+
