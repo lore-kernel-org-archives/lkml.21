@@ -1,60 +1,57 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.70.43.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.70.43.23
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797278572;
-	b=T8BCc+5URy50h9uVaPqpVAgOWMLikVOoIR4BT0lcnk5Igs+45sUhz/ybD4a0+SvgKXC4
-	 KTxsptt7o39HV0FkxBDJBno2CvZZnt8TsXGngtH5vvTMsqfCW3FtrROGwPYjojNdoBm38
-	 nudAhs+iElEC8VjZIcPUTshJVgO/4vT8HH+wcZWgx22u4gv0yiPPXQtzKemXFttVoMPDC
-	 XZMDPqpNMHiqNnnzqokCVDwdeNWhjw39AFEqrg33ri/KOO0uphFAld6c00NM8MYlA6l0b
-	 ZlwAkD/sGGS89yVy80uZ7wgLQapL3K9K1Xwn2s8Lb0SwXJGRQpzVt+xZbGamxt7R9cw==
+	t=1797278586;
+	b=uSZsYSQWQb2QprEIHiCL21PpcvQS9HdreIZ/lIZlXJNSGx/u3smhTa9M8KFCrfV+pk2W
+	 43ap/RndWkUpS39K6hItEmIumY/SVYC3K9zgfETJNt/sryTOCT2Op92vxNfjwgwQdYngz
+	 N2K9ove4OGOzhNSEdzjXhTDXu198AOqriKEHQS0Jr9TMzXnSxO1aIYTO+6Mwk2pf3OUdw
+	 dC1tJcxU8XI0GsvDLX+1Z4PUw/e6mz1rNcSUtR+/NqQ3TFHsdTwl/MGMbk7jQ0sVFUwIn
+	 yIGZ+gXiSHVWgyzo59Dc8B84+1qc5v+Q5WCu5aoCq0mLpt1b86tNJy20E5D+bF9k14Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797278572;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797278586;
 	h=DMARC-Filter:DKIM-Signature:Date:To:From:Cc:Subject:Message-ID:
-	 In-Reply-To:References:Feedback-ID:X-Pm-Message-ID:MIME-Version:
-	 Content-Type:Content-Transfer-Encoding;
-	bh=+pSx5D4PW7+tWRKEqsO42J9CqSyws7lac4LKHqxu7o4=;
-	b=xOwlTkQ6X8a/CWFRgQsP6VIM18AzUt49789GnyJrj/Z2qsbyUsgXhMi4CHecgiZpA+Zb
-	 7x6EDb15StymVfQjzAqsZxe+JmDyTfK889k1L20BdbOcu/dl8RxOhrQxVS75lu2iOK88+
-	 ccTx1rep0loLNZkBsb1JC58U1kz/XkQhY9+oKTsRwXH40Vl7SCIl5GpAl8zshD43ByyDI
-	 sruYilj2q21De8fCnB1O64JS9jKVO0EGjxz5Tv9do6Ew/O5hCGuDaUdal1ybokexxgkKt
-	 ccxxPq4B1t8P52Ib+zzM+fRsdUZRrfsyJ9WgZf8i4YV3xOzNpwPM8kjWBj2RGuD7jGw==
+	 Feedback-ID:X-Pm-Message-ID:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=ND3PYK4ooMhAwVJi3lF/WONjk0YMw17rXtK4Ce34SPo=;
+	b=kRnp/c635OHc0zP5POfVhnFRcWtcZA031MjJsWbjARld0N+j1NSrR3zVtiivKV2ldcdj
+	 LRrznqSt1ER4hGy+Y8O5POyyM82u3qhwMeY9c+3buOdBtNq7BDVQ7LFBY5PfghyQrdwhB
+	 Wf24X2Vm9Ylc7Nh21FstxR00wxm2szGTngIMkJxTNVfWsk0zyTTFBPbScRDVZHMKv1NKC
+	 E1rT/LsU2WTm/Jz6yluJiuB/GUGtgHfQ9EEBJ+5QU+Ts8UdtWbPmasq74NH+9qlqyuPtR
+	 Cpz8+qwt1MqKhoSybd1fZbUDm3/3W7vZakYraCa5QCZQ1VTNT7RehcDaDvlsrG38vPA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=empyreal.works;
 	spf=pass smtp.mailfrom=empyreal.works;
-	dkim=pass header.d=empyreal.works header.i=@empyreal.works header.a=rsa-sha256 header.s=protonmail2 header.b=fWExFVA+;
-	arc=none smtp.remote-ip=185.70.43.18
-Received: from mail-4318.protonmail.ch (mail-4318.protonmail.ch [185.70.43.18])
+	dkim=pass header.d=empyreal.works header.i=@empyreal.works header.a=rsa-sha256 header.s=protonmail2 header.b="QhBkwi/D";
+	arc=none smtp.remote-ip=185.70.43.23
+Received: from mail-4323.protonmail.ch (mail-4323.protonmail.ch [185.70.43.23])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D93B0606A322
-	for <linux-kernel@vger.kernel.org>; Mon, 14 Dec 2026 20:02:50 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D93B0606A322
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 84499606A31D
+	for <linux-kernel@vger.kernel.org>; Mon, 14 Dec 2026 20:03:05 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 84499606A31D
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=empyreal.works
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=empyreal.works
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=empyreal.works header.i=@empyreal.works header.a=rsa-sha256 header.s=protonmail2 header.b=fWExFVA+
+	dkim=pass (2048-bit key, unprotected) header.d=empyreal.works header.i=@empyreal.works header.a=rsa-sha256 header.s=protonmail2 header.b=QhBkwi/D
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=empyreal.works;
-	s=protonmail2; t=1797278568; x=1797537768;
-	bh=+pSx5D4PW7+tWRKEqsO42J9CqSyws7lac4LKHqxu7o4=;
-	h=Date:To:From:Cc:Subject:Message-ID:In-Reply-To:References:
-	 Feedback-ID:From:To:Cc:Date:Subject:Reply-To:Feedback-ID:
-	 Message-ID:BIMI-Selector;
-	b=fWExFVA+rlWBW/B5BQHDDvaMPt72z+T8NRFq3nA99P2vejVr//umj0HsvN0e7BY5u
-	 Huk4UoGTkvknzxdUycLD64VMjZ4cqow5/3L1T9S8ndXt1PACsi3eU75yZlMVJZwChH
-	 5Dpph/GorsFHofyyILq+lk4JFNkq75zvW3byfFqUUvvPl2nKxDKiate5z/HiDWJ0rV
-	 EAAJdtaDee1NLWQkyzbwziwqM4jEtnj4aIwM5I5llPOJrqZRUzoMNtpexr2k0HV4xR
-	 xtIqZZpUscmxfRatXOTovfQztmhWObhNBc0RQQxfOvhMTAK68UBkhm/jQk+Lqz8Xnt
-	 R55IqTIW1CyLw==
-Date: Mon, 14 Dec 2026 20:02:41 +0000
-To: Guenter Roeck <linux@roeck-us.net>, Wim Van Sebroeck <wim@linux-watchdog.org>
+	s=protonmail2; t=1797278573; x=1797537773;
+	bh=ND3PYK4ooMhAwVJi3lF/WONjk0YMw17rXtK4Ce34SPo=;
+	h=Date:To:From:Cc:Subject:Message-ID:Feedback-ID:From:To:Cc:Date:
+	 Subject:Reply-To:Feedback-ID:Message-ID:BIMI-Selector;
+	b=QhBkwi/DRV6C4pCceiBk2nekbuHuQr9iUjdDCR8qBrTHSOu4D1THIXxTfNk+ZiBsM
+	 Sji1vbMIOi9Bl9ZDEeTFu6wm0ms3dPShjgATsXImyJ8KItL8ob0SVDT5FeG9ezEjRg
+	 uqzlgYBLyn6zAU9JSYCFvbyLiD0GqOeDKRu/dy1Gd7e7b9GNPjVMjwnB9TNc3rp1lY
+	 NYiWB/+/DNcot4GtqX/bAiLBeEdZ73agXLnOdzE68ygcgsC8AEn4He3FnNfW6bRCZb
+	 21lNn6mSJvrh21nn0iKaJcWTpJhNnPdfOqbAgKJkQ9QwcUfRWIQZXY2gLuPLJAxjFw
+	 mMCQS+DHXCh6Q==
+Date: Mon, 14 Dec 2026 20:02:47 +0000
+To: Harry Wentland <harry.wentland@amd.com>, Leo Li <sunpeng.li@amd.com>, Rodrigo Siqueira <siqueira@igalia.com>, Alex Deucher <alexander.deucher@amd.com>, =?utf-8?Q?Christian_K=C3=B6nig?= <christian.koenig@amd.com>
 From: Andrei Rusu de Castro <arc@empyreal.works>
-Cc: linux-watchdog@vger.kernel.org, linux-kernel@vger.kernel.org
-Subject: [PATCH v2] watchdog: sp5100_tco: stop active timer across system sleep
-Message-ID: <20261214-sp5100-tco-sleep-v2-8f1d4a70@empyreal.works>
-In-Reply-To: <226c0702-6239-4974-aeb0-24ad1bed460d@roeck-us.net>
-References: <20261214-sp5100-tco-sleep-4e81b2c9@empyreal.works> <sashiko-outbox-269223@kernel.org> <226c0702-6239-4974-aeb0-24ad1bed460d@roeck-us.net>
+Cc: Fangzhi Zuo <jerry.zuo@amd.com>, Ivan Lipski <ivan.lipski@amd.com>, Mario Limonciello <mario.limonciello@amd.com>, amd-gfx@lists.freedesktop.org, dri-devel@lists.freedesktop.org, linux-kernel@vger.kernel.org
+Subject: [PATCH 0/2] drm/amd/display: scope USB4 8 bpp DSC cap and fit SST DP-to-HDMI FRL
+Message-ID: <20261214-amdgpu-usb4-dsc-cover-5b92e310@empyreal.works>
 Feedback-ID: 182420409:user:proton
-X-Pm-Message-ID: 6a105b163653a95f64be723bf9830b83306bdd37
+X-Pm-Message-ID: 49e34369e79cc7225e8acd8aa26cb7cf9ba0b0cf
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -67,191 +64,34 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 
-sp5100_tco defines no system-sleep callbacks, so an armed hardware
-watchdog keeps counting through suspend-to-idle with nothing to ping it
-and resets the system once the sleep outlasts the heartbeat timeout.
-Platform firmware can also clear the watchdog PM decode and resolution
-bits during system sleep, leaving the timer disabled or misconfigured
-after resume.
+Commit 0d7ee3341609 ("drm/amd/display: Cap DSC bpp for USB4 DP tunnels")
+caps DSC at 8 bpp across all USB4 DPIA tunnels when USB4 DP bandwidth
+allocation is unavailable, degrading single-monitor USB4 setups and
+multi-monitor setups connected to separate USB4 ports or host routers
+from 14 bpp to 8 bpp.
 
-Add suspend and resume callbacks that stop an active timer before sleep
-and, on resume, re-enable the watchdog PM registers across both EFCH
-MMIO and legacy I/O-port layouts (sp5100, sb800, and efch), verify that
-the hardware is enabled, restore the reset action bit and configured
-timeout, and restart the timer if the watchdog was active.
+Patch 1 scopes that 8 bpp cap to active DPIA links that actually share a
+USB4 host router (usb4_driver_id) and root port (usb4_topology_id[0]),
+forcing a modeset in either direction when enabling or disabling a
+second tunnel on the same USB4 port changes whether the cap applies.
 
-Signed-off-by: Andrei Rusu de Castro <arc@empyreal.works>
----
-v2:
-  - Re-enable PM watchdog registers on resume for the sp5100, sb800, and
-    efch I/O-port layouts in addition to efch_mmio (Guenter Roeck / Sashiko=
-).
-  - Propagate region-reservation, ioremap(), EFCH_PM_DECODEEN_WDT_TMREN
-    readback, and SP5100_WDT_DISABLED errors from sp5100_tco_resume()
-    instead of ignoring them.
- drivers/watchdog/sp5100_tco.c | 133 ++++++++++++++++++++++++++++++++++
- 1 file changed, 133 insertions(+)
+Patch 2 handles USB-C and DisplayPort-to-HDMI 2.1 protocol converters
+that clear DOWNSTREAMPORT_PRESENT and present as native SST DisplayPort
+sinks while forwarding the HDMI display's EDID HF-VSDB, clamping DSC
+target bandwidth to the sink's advertised FRL DSC ceiling so passthrough
+DSC fits the downstream HDMI link.
 
-diff --git a/drivers/watchdog/sp5100_tco.c b/drivers/watchdog/sp5100_tco.c
-index 88f38a3e4021..abdbeba93c7a 100644
---- a/drivers/watchdog/sp5100_tco.c
-+++ b/drivers/watchdog/sp5100_tco.c
-@@ -619,6 +619,7 @@ static int sp5100_tco_probe(struct platform_device *pde=
-v)
- =09watchdog_stop_on_reboot(wdd);
- =09watchdog_stop_on_unregister(wdd);
- =09watchdog_set_drvdata(wdd, tco);
-+=09platform_set_drvdata(pdev, tco);
-=20
- =09ret =3D sp5100_tco_setupdevice(dev, wdd);
- =09if (ret)
-@@ -635,10 +636,142 @@ static int sp5100_tco_probe(struct platform_device *=
-pdev)
- =09return 0;
- }
-=20
-+/*
-+ * Nothing pings the watchdog while the system sleeps, so stop an active
-+ * timer across sleep. Platform firmware can reset the watchdog PM decode =
-and
-+ * resolution bits across sleep, leaving the timer disabled or at a differ=
-ent
-+ * resolution on wake, so re-enable the layout's PM registers before resto=
-ring
-+ * the action bit, timeout, and running state.
-+ */
-+static int sp5100_tco_suspend(struct device *dev)
-+{
-+=09struct sp5100_tco *tco =3D dev_get_drvdata(dev);
-+
-+=09if (watchdog_active(&tco->wdd))
-+=09=09return tco_timer_stop(&tco->wdd);
-+
-+=09return 0;
-+}
-+
-+static int sp5100_tco_reenable_mmio(struct device *dev)
-+{
-+=09void __iomem *addr;
-+=09int ret =3D 0;
-+=09u8 val;
-+
-+=09if (!request_mem_region_muxed(EFCH_PM_ACPI_MMIO_PM_ADDR,
-+=09=09=09=09      EFCH_PM_ACPI_MMIO_PM_SIZE,
-+=09=09=09=09      "sp5100_tco")) {
-+=09=09dev_err(dev, "Memory region 0x%08x already in use\n",
-+=09=09=09EFCH_PM_ACPI_MMIO_PM_ADDR);
-+=09=09return -EBUSY;
-+=09}
-+
-+=09addr =3D ioremap(EFCH_PM_ACPI_MMIO_PM_ADDR, EFCH_PM_ACPI_MMIO_PM_SIZE);
-+=09if (!addr) {
-+=09=09dev_err(dev, "Address mapping failed\n");
-+=09=09ret =3D -ENOMEM;
-+=09=09goto out;
-+=09}
-+
-+=09val =3D efch_read_pm_reg8(addr, EFCH_PM_DECODEEN);
-+=09if (!(val & EFCH_PM_DECODEEN_WDT_TMREN))
-+=09=09efch_update_pm_reg8(addr, EFCH_PM_DECODEEN, 0xff,
-+=09=09=09=09    EFCH_PM_DECODEEN_WDT_TMREN);
-+
-+=09val =3D efch_read_pm_reg8(addr, EFCH_PM_DECODEEN);
-+=09if (!(val & EFCH_PM_DECODEEN_WDT_TMREN)) {
-+=09=09dev_err(dev, "Failed to enable the timer\n");
-+=09=09ret =3D -EFAULT;
-+=09=09goto out;
-+=09}
-+
-+=09tco_timer_enable_mmio(addr);
-+
-+out:
-+=09if (addr)
-+=09=09iounmap(addr);
-+
-+=09release_mem_region(EFCH_PM_ACPI_MMIO_PM_ADDR,
-+=09=09=09   EFCH_PM_ACPI_MMIO_PM_SIZE);
-+
-+=09return ret;
-+}
-+
-+static int sp5100_tco_reenable(struct device *dev, struct sp5100_tco *tco)
-+{
-+=09int ret =3D 0;
-+=09u8 val;
-+
-+=09if (tco->tco_reg_layout =3D=3D efch_mmio)
-+=09=09return sp5100_tco_reenable_mmio(dev);
-+
-+=09if (!request_muxed_region(SP5100_IO_PM_INDEX_REG,
-+=09=09=09=09  SP5100_PM_IOPORTS_SIZE, "sp5100_tco")) {
-+=09=09dev_err(dev, "I/O address 0x%04x already in use\n",
-+=09=09=09SP5100_IO_PM_INDEX_REG);
-+=09=09return -EBUSY;
-+=09}
-+
-+=09if (tco->tco_reg_layout =3D=3D efch) {
-+=09=09val =3D sp5100_tco_read_pm_reg8(EFCH_PM_DECODEEN);
-+=09=09if (!(val & EFCH_PM_DECODEEN_WDT_TMREN))
-+=09=09=09sp5100_tco_update_pm_reg8(EFCH_PM_DECODEEN, 0xff,
-+=09=09=09=09=09=09  EFCH_PM_DECODEEN_WDT_TMREN);
-+
-+=09=09val =3D sp5100_tco_read_pm_reg8(EFCH_PM_DECODEEN);
-+=09=09if (!(val & EFCH_PM_DECODEEN_WDT_TMREN)) {
-+=09=09=09dev_err(dev, "Failed to enable the timer\n");
-+=09=09=09ret =3D -EFAULT;
-+=09=09=09goto out;
-+=09=09}
-+=09}
-+
-+=09tco_timer_enable(tco);
-+
-+out:
-+=09release_region(SP5100_IO_PM_INDEX_REG, SP5100_PM_IOPORTS_SIZE);
-+=09return ret;
-+}
-+
-+static int sp5100_tco_resume(struct device *dev)
-+{
-+=09struct sp5100_tco *tco =3D dev_get_drvdata(dev);
-+=09int ret;
-+=09u32 val;
-+
-+=09ret =3D sp5100_tco_reenable(dev, tco);
-+=09if (ret)
-+=09=09return ret;
-+
-+=09val =3D readl(SP5100_WDT_CONTROL(tco->tcobase));
-+=09if (val & SP5100_WDT_DISABLED) {
-+=09=09dev_err(dev, "Watchdog hardware is disabled\n");
-+=09=09return -ENODEV;
-+=09}
-+
-+=09if (action)
-+=09=09val |=3D SP5100_WDT_ACTION_RESET;
-+=09else
-+=09=09val &=3D ~SP5100_WDT_ACTION_RESET;
-+=09writel(val, SP5100_WDT_CONTROL(tco->tcobase));
-+
-+=09tco_timer_set_timeout(&tco->wdd, tco->wdd.timeout);
-+
-+=09if (watchdog_active(&tco->wdd))
-+=09=09return tco_timer_start(&tco->wdd);
-+
-+=09return tco_timer_stop(&tco->wdd);
-+}
-+
-+static DEFINE_SIMPLE_DEV_PM_OPS(sp5100_tco_pm_ops, sp5100_tco_suspend,
-+=09=09=09=09sp5100_tco_resume);
-+
- static struct platform_driver sp5100_tco_driver =3D {
- =09.probe=09=09=3D sp5100_tco_probe,
- =09.driver=09=09=3D {
- =09=09.name=09=3D TCO_DRIVER_NAME,
-+=09=09.pm=09=3D pm_sleep_ptr(&sp5100_tco_pm_ops),
- =09},
- };
-=20
+Andrei Rusu de Castro (2):
+  drm/amd/display: only cap USB4 DSC at 8 bpp when tunnels share a port
+  drm/amd/display: bound SST DP DSC by EDID HDMI FRL ceiling
+
+ .../gpu/drm/amd/display/amdgpu_dm/amdgpu_dm.c |  79 ++++++++++
+ .../gpu/drm/amd/display/amdgpu_dm/amdgpu_dm.h |  11 ++
+ .../display/amdgpu_dm/amdgpu_dm_connector.c   | 142 +++++++++++++++++-
+ .../amd/display/amdgpu_dm/amdgpu_dm_crtc.c    |   1 +
+ .../display/amdgpu_dm/amdgpu_dm_mst_types.c   |  21 ++-
+ 5 files changed, 246 insertions(+), 8 deletions(-)
+
 --=20
 2.56.0
 
