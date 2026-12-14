@@ -1,82 +1,50 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.198.163.14
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797276211;
-	b=SSQXaE9x9quAmWKcs0C4ecQUEoe6r1jyIGCGCpcWkDdK4Ap/FBl2muwadv49PSIt0YMS
-	 acprBkJUge1ugfqw9uXlrHvJMuKC0VB9pz6nvf4zdECniMRG0NCxia8W9DMgXGl62R13i
-	 Rxt6zvLpUbT0BHeo0mLOT5j8CnH1H7uMyOdqlme+bU/CxfW00WUnOiAQgngTSxfjE5xDB
-	 rZywScLqVJZ0T8r4iqCeVE29IBOXa6p3IZk3xE5tztWMCttvNykcwMWxif8BTDa9vdFUq
-	 ayseMOTzvm6R+firXROjOpM85VkDuKzzoIzuA9jDU5iagbYpQ5gSoHKDJLR4hfuz8gw==
+	t=1797276204;
+	b=xQSRFWIWGbebitBV87PusCe7gPr+vfMesgJto9pi1haVxfpCPMYhViEh1+VVLUb/Mhc5
+	 HcnREmOCdCQi6U6WWWbzj9WYby4FpXY7Eywz6QP5y/cBhznzMvaTyZ0anPvOGMJ1QRw3E
+	 Q4qVWpqV9ENxJSJHCbVmfKz5YkjUG2kWcICghD+K8niVtAfbMDyrZ69alBQ0d7FD31lDh
+	 8L/SJSUzcMFsa/k8UczoBF/mG6GTHVVmXvindxUPkePFO6xlro4CQ4OcOibPkeOA33uTA
+	 JiPwTB6lTQsnEOiBXlNTDAAvs3JUbFJYA6m2Pb6EO6kJ3rbl3uIvcASkCDzHu6x2gSg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797276211;
-	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
-	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
-	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Date:From:To:Cc:
-	 Subject:Message-ID:References:MIME-Version:Content-Type:
-	 Content-Disposition:In-Reply-To:Organization;
-	bh=h9t4b6zaz096FRryHB4uIitGQo8yJQxVc74jEUU7BMY=;
-	b=qjHU9QlphRpglLINfaMEyJA2nb4qB3TWH/BB837uDwOF20lGrxqNt03LXQ6ooavHv83h
-	 dykGHdCw+RgZ5T0EcMlEbxa6PbNKswYtv5x6j1/JJ+FxHIWpObteimwiGylss8sMtRXtn
-	 BygAZdoIwmpTXUsW79rgaDEo8LKk4qZ8c+K90seSS5aGVyU0RpyhPPp3mIAEja/A2HMI1
-	 8t9kHl9n6Kmw9JGmdsQX4fEubPDvZVxeQ/M34yQjEfnZzu0aIQ0uab9UkZrPRdG+4sXtc
-	 pk5XArHmnXSRxojgfIg954P1BxEdRP38UJELq2Tx0vh/Ci/iGcU2Mcv8kin8Ch0Q6Zg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797276204;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 MIME-Version:Content-Type:Content-Disposition;
+	bh=ZaIkulCEVV81AAAfwFviBAReCZ34+gDhvDkT39QPF3A=;
+	b=Pt6Z4yb9BoGMY9ncoCcxoe7bVXR4JIO8NrHPSePm23YKo6EAA0MvPTDKll6sF5EtmiL3
+	 71Q4mG/o7fYLTCgrviFJJ30Dre1QXU+VxNyf49YxQwUtvPTvo6x617UnMf8sx/xOVO2aw
+	 /q7i0zQ93JV9d0kdD5md4+AmFBT07EBwGYM3g4Uw8YPuzeaXzBFy5KILBJgF4lnz7hHie
+	 9oqkaWJhTbt/xBu33Av+eBKKH44iU83satdjUStjmbfLaFIwURm0aqvmMyvajNXOeDCGM
+	 ykfPqpyr8fCVVGVlXZlnU8hfxHAghJAfxftoz1Rqh80BMBXJKNQSMMyiCyAUFMdvWUA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=intel.com;
-	spf=pass smtp.mailfrom=intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=nQS+VkfG;
-	arc=none smtp.remote-ip=192.198.163.14
-Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.14])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=TrrCufCE;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F37C6606A322;
-	Mon, 14 Dec 2026 19:23:30 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org F37C6606A322
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 19B43606A31D;
+	Mon, 14 Dec 2026 19:23:23 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=nQS+VkfG
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1797276211; x=1828812211;
-  h=date:from:to:cc:subject:message-id:references:
-   mime-version:in-reply-to;
-  bh=h9t4b6zaz096FRryHB4uIitGQo8yJQxVc74jEUU7BMY=;
-  b=nQS+VkfG5kHWEUc0aiuONROlpaP/bbV5gnyHiLxKm1HzEDuETD+K4pvH
-   HfLfX4r4ksg0bjoyD4159gWnKtpgC/Hi/3GXtPlRIXw2BNgVZx2ue+Poo
-   l6xtOlEMf97RckjO1yRf5kayoULqbzwtHi22TNxIFAvOtO7RmbpnwBO2K
-   O2tW/Iq/gNKQP13ZprbWZzY+DqI+MW9LiWT8zlqs7gqcUJnYcqQyL9tYH
-   0TwOk7cFxHcWm7nvOzKC4HpEyU/JoinqD+8v2AUqetrYx0a25H/soGcqk
-   E25KwVr265D4D8+J33MqcrYLKKDO02K+e6WQoZIjvnkX5ljoY1CanCP6E
-   w==;
-X-CSE-ConnectionGUID: LUFGhEs3RuayTLYTggxu0A==
-X-CSE-MsgGUID: bXnLtP1cTg+S/jhj4T+Qbg==
-X-IronPort-AV: E=McAfee;i="6800,10657,11996"; a="6284815"
-X-IronPort-AV: E=Sophos;i="6.29,101,1794902400"; 
-   d="scan'208";a="6284815"
-Received: from fmviesa007.fm.intel.com ([10.60.135.147])
-  by fmvoesa108.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 14 Dec 2026 11:23:30 -0800
-X-CSE-ConnectionGUID: ArDmtKqGSHmgW3imt1fYvQ==
-X-CSE-MsgGUID: DezSRmgER1mSJ5ZxHtwdyw==
-X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="6.29,101,1794902400"; 
-   d="scan'208";a="16941748"
-Received: from conormcd-mobl2.ger.corp.intel.com (HELO localhost) ([10.245.245.206])
-  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 14 Dec 2026 11:23:28 -0800
-Date: Mon, 14 Dec 2026 21:23:26 +0200
-From: Andy Shevchenko <andriy.shevchenko@intel.com>
-To: Guenter Roeck <linux@roeck-us.net>
-Cc: Aveline Noir <jm5905938@gmail.com>, dave.hansen@intel.com,
-	jdelvare@suse.com, dave.hansen@linux.intel.com,
-	linux-hwmon@vger.kernel.org, linux-kernel@vger.kernel.org,
-	asafbertizlioglu@gmail.com
-Subject: Re: [PATCH] MAINTAINERS: Add Aveline Noir as coretemp maintainer
-Message-ID: <ayBCLt4dsAIi7HAU@ashevche-desk.local>
-References: <20261211-hwmon-coretemp-maintainer-v1-1-1aeca7b6cbe2@gmail.com>
- <bcc7ec3b-71c0-4146-82cf-05e4d9414faf@roeck-us.net>
- <fdc0d4a1-27f0-4141-867c-b924a8aa2936@intel.com>
- <6e9a4414-49e6-401f-aa13-e2dda0dee936@roeck-us.net>
- <ayAE0GURvcfXbmrC@black.igk.intel.com>
- <CANOyQmGYR_UVak0be-SRq86n8i_535u77n4ZGAmSKFSz4QaBog@mail.gmail.com>
- <22b42931-a0b8-4535-a5a2-0e694d9fe9ea@roeck-us.net>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=TrrCufCE
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 0BE4B1F01564;
+	Mon, 14 Dec 2026 19:23:22 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797276203;
+	bh=ZaIkulCEVV81AAAfwFviBAReCZ34+gDhvDkT39QPF3A=;
+	h=Date:From:To:Cc:Subject;
+	b=TrrCufCEbIMjzoZgneSZWL4fIesmPLT6gxx8hKknX3UunSaelVWqTY6wl6b8CnSgv
+	 XDtpr8iHkZWdGpx235dwkNDBXWNlR6k7Y/enNWqW8fQyK3+smnIJ6kx6YTbB1n25tk
+	 7jZ9oluJfaQo7Hsh+Hhvg/i+bVxHsQZ7UKp4U/XxAreo9yqWjj8B7yzKy3dhAAJLmb
+	 Ad9uRQkEHrS9xglNl83Q/mLfpi3iRAfWjRj8G/P5grz+Dw5DB1++dbCV+3BIAB7/ZQ
+	 p9TRiuh2ctwe85uctEuZ11ec9emkXB8pCJmRQNiBiCC0VJljijRNvG5TtqcYY9GzpD
+	 AgyWRkOmnijcQ==
+Date: Mon, 14 Dec 2026 19:23:20 +0000
+From: Mark Brown <broonie@kernel.org>
+To: Linux Next Mailing List <linux-next@vger.kernel.org>
+Cc: Linux Kernel Mailing List <linux-kernel@vger.kernel.org>
+Subject: linux-next: Tree for Dec 14
+Message-ID: <ayBCKDK8EoDqsu4f@sirena.org.uk>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -86,36 +54,96 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+Content-Type: multipart/signed; micalg=pgp-sha512;
+	protocol="application/pgp-signature"; boundary="VwVp+MhiV76FhMNN"
+Content-Disposition: inline
+
+
+--VwVp+MhiV76FhMNN
 Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-In-Reply-To: <22b42931-a0b8-4535-a5a2-0e694d9fe9ea@roeck-us.net>
-Organization: Intel Finland Oy - BIC 0357606-4 - c/o Alberga Business Park, 6
- krs, Bertel Jungin Aukio 5, 02600 Espoo
 
-On Mon, Dec 14, 2026 at 08:05:19AM -0800, Guenter Roeck wrote:
-> On 12/14/26 07:36, Aveline Noir wrote:
-> > 
-> > > So, TL;DR: my point is that having somebody without a
-> > > record in MAINTAINERS is a bold step.
-> > 
-> > That's a fair point. I've been actively contributing to the MM
-> > subsystem for some time. Of course, this doesn't substitute for
-> > experience with coretemp, but I hope my existing contributions can
-> > provide some context here.
-> > 
-> > I volunteered to maintain coretemp because it was orphaned and I'd
-> > like to help reduce Guenter's workload. I'm certainly happy to have
-> > him keep a close eye on my work, as he suggested.
-> 
-> Oh, I will most definitely do that. Either case, as you may have noticed,
-> I suggested to Andy to send an official NACK to your patch. We'll see
-> how to proceed if/when he does that.
+Hi all,
 
-I'm not in a position to give here Acks or NAKs, not my area of expertise
-(inside Intel).
+I will be on holiday for the last two weeks of the year, I might do some
+-next runs if I'm near a suitable computer (I expect things to be quiet)
+but there will doubtless be some missing ones.
 
--- 
-With Best Regards,
-Andy Shevchenko
+Changes since 20261211:
+
+The vfs-brauner tree acquired multiple conflicts with the origin tree.
+
+The vfs-brauner tree acquired a conflict with the erofs tree.
+
+The vfs-brauner tree acquired multiple conflicts with the mm tree.
+
+The vfs-brauner tree acquired a conflict with the mm-nonmm-unstable tree.
+
+The hwmon tree acquired a conflict with the broadcom tree.
+
+The bpf-next tree acquired a conflict with the arm64 tree.
+
+The ath-next tree acquired a conflict with the origin tree.
+
+The libcrypto tree acquired a conflict with the crypto tree.
+
+The drm-tip tree acquired a conflict with the rust tree.
+
+The liveupdate tree acquired a conflict with the integrity tree.
+
+The liveupdate tree acquired a conflict with the kexec tree.
+
+The fastrpc tree acquired a conflict with the char-misc tree.
+
+The cgroup tree acquired a conflict with the mm tree.
+
+Non-merge commits (relative to Linus' tree): 19188
 
 
+----------------------------------------------------------------------------
+
+I have created today's linux-next tree at
+https://git.kernel.org/pub/scm/linux/kernel/git/next/linux-next.git
+(patches at https://www.kernel.org/pub/linux/kernel/next/ ).  If you
+are tracking the linux-next tree using git, you should not use "git pull"
+to do so as that will try to merge the new linux-next release with the
+old one.  You should use "git fetch" and checkout or reset to the new
+master.
+
+You can see which trees have been included by looking in the Next/Trees
+file in the source.  There is also the merge.log file in the Next
+directory.  Between each merge, the tree was built with a defconfig
+for arm64, an allmodconfig for x86_64, a multi_v7_defconfig for arm,
+an arm64 build of various kselftests, a KUnit build and run on arm64,
+and a native build of tools/perf.  After the final fixups (if any), I do
+an x86_64 modules_install followed by builds for x86_64 allnoconfig,
+arm64 allyesconfig, powerpc allnoconfig (32 and 64 bit),
+ppc44x_defconfig and pseries_le_defconfig and i386, s390, sparc and
+sparc64 defconfig and htmldocs.
+
+Below is a summary of the state of the merge.
+
+I am currently merging 435 trees (counting Linus' and 132 trees of bug
+fix patches pending for the current release).
+
+Stats about the size of the tree over time can be seen at
+http://neuling.org/linux-next-size.html .
+
+Thanks to Paul Gortmaker for triage and bug fixes.
+
+--VwVp+MhiV76FhMNN
+Content-Type: application/pgp-signature; name="signature.asc"
+
+-----BEGIN PGP SIGNATURE-----
+
+iQEzBAABCgAdFiEEreZoqmdXGLWf4p/qJNaLcl1Uh9AFAmsgQicACgkQJNaLcl1U
+h9CEBgf/fDBnz6j2FA+vn4CiIyKw3QdRB9N1cKkmwN2L5bP2vIJcqKTM4+03qUUR
++2y+7QzFEUUsUrvfbPMHPLhCPcrthyN/3+pUh+/mbHRFwqZoe+HyWDy+WWOU0ChC
+B2LVHyx24Lkx7wp4IvbyfMn0kNj4DX3SGasvBr1lEo0MJaddmti7vHEAa85O5lHR
+vwdF/q+2yz+2XSr1vfFWryr+aymheKYJ+jrxzo7yaQdGMwLkqv4+ZP1YGtv+2zNw
+ytKmwoKJn1cJX009bTdIk7PbYyS8MJDsm5x11vAncT7Gbq5sLXDkVQq4mVZU+H5H
+O7o3oMfrAghWrCD4vsPzXqBt3XBs2g==
+=bYfH
+-----END PGP SIGNATURE-----
+
+--VwVp+MhiV76FhMNN--
