@@ -1,56 +1,57 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=162.243.164.118
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797237814;
-	b=SPoNJFyFioTBnHZBDI8FuzjVXxBymqrayHUr2kM5/d7z7uEUZw6eMlO1gbG7xWgXNIoV
-	 RQD8i+eXkal60w3zHPJ3u3ZfbLUSzyil+9YYVQEIyO2zebuEOqclKAm4/s0aDKLKd7Y6h
-	 K7hCUnzls2iKHTnMH/UbcKYpHgJ67xpAplGNbGBo0RXahUm9uNyT12BABG6TBucUUnwH4
-	 AMv3bba2RLtx0QaVui6S6GA7YkoC2j6n5MgzkK+bVjykh4KhGRWxK2PUHzvlZa8BW2XAQ
-	 Oi4PMpxahJ1l6ERkb2voWj58blSX2Sd1DVFoECCNmeZHp88ixn4J+gB4WYcxFLkFvhg==
+	t=1797237917;
+	b=2oo8nEI0zgChaTA3b0q4Xg4WoIJKskA39lZBYrZ2d5AcUA4sHErqdoSYKSBmOUq4MvwY
+	 y0Bn+R+IuuVt2sFbpmMNwE94RzGPHd8xZXYq2reFrZ/ENCDHIIgoXtobueRwyNcIB511p
+	 9C/hUeBxcS3Y0/FuVsTJ4igAnRKDEvmGWKuiidGwxmA+jZgmYGkcXkQV4zmS2G1LETeRN
+	 w/xKMwkBGXCCY1kYaymsoBzUSFT+LenFkoDxvcp1YVe6e3kD80a5ktmQ07PHJnrCiVJyD
+	 t7Ne76zEOG0KeWYMOH9Cqtk0OOj8/JtY6A7lkq0rQcXJwbvW9H2xI8BrcTWVUyAZS1w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797237814;
-	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
-	 Message-Id:X-Mailer:MIME-Version:Content-Transfer-Encoding:
-	 X-CM-TRANSID:X-Coremail-Antispam:X-CM-SenderInfo;
-	bh=IptWbnK5UwrUjRn3YNAWgMmP9tNdKeeHxcQ8P3kQxlw=;
-	b=BBUCpUJN282yDUSiaxA7iOcOtIYBZmCaw0kbvO0Q5bewajX4yLYNtiLp0LBCnXAnwVmt
-	 uv5gg1vhAw1YvjSobYBnLGCuYGZLfDlGBVjZpIKbJ4QfzWwnFlv71f1Hqxj11BWDOeTsi
-	 zYHTOVqj3LMvsdQcoSnIkHtf6lqt2MH8qK2u7p+kqYIxiHx/pg2CkIbWsnbzpRL4TYSHh
-	 fg0XrsZPNyhzdnfbj1dJ/Q2859EeujVMgEtCEhcU6R1YQOs/1DljJhh0p8uOHo+hC29F+
-	 ggZ68Mxq2zIxdWJl7odyit4r54lMCGzhE9F023SyLCCxH71RWxdrOQLQ6nOuOQO66YA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797237917;
+	h=Received:DKIM-Signature:Date:From:X-X-Sender:To:cc:Subject:
+	 In-Reply-To:Message-ID:References:User-Agent:MIME-Version:
+	 Content-Type;
+	bh=zLCcz+ZM8xfGS5W0TEv1j1p1Xh19n95XVoz1rToosL8=;
+	b=v/aRb3SdFrSsV2bNCtz0Htwd+xsc48zZMI1qHx+k6Za959VVStLxjFmAsJXle6H1U3Lp
+	 j3sIjO/yzhfzuARIm2uywRoWItLgyU4cVmEnHhCtELxRgGq5+otsKgP42HwsHQ2Mj+t0+
+	 oHLIaT2spF2ccjpbiPty8964UpsdISDJpzoRocvRLrfLMYavyO57OXXT45lyzAT5qixNz
+	 Svi92Sgi2n8Eagg+cMl2wnHVT1G82v0zNelP4nFs2kvLxlFBcF5nAe+1W+01QhmobNTd8
+	 r+mwCRVrjEXG66MhknxlZeAcUu57SZrfxzhlDhch/xC5AvbgqPpojblyUm/Pfp/8u+Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=stu.xidian.edu.cn;
-	spf=pass smtp.mailfrom=stu.xidian.edu.cn;
-	arc=none smtp.remote-ip=162.243.164.118
-Received: from zg8tmtyylji0my4xnjqumte4.icoremail.net (zg8tmtyylji0my4xnjqumte4.icoremail.net [162.243.164.118])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id EEEC0606A327;
-	Mon, 14 Dec 2026 08:43:30 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org EEEC0606A327
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=stu.xidian.edu.cn
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=stu.xidian.edu.cn
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=stu.xidian.edu.cn; s=dkim; h=Received:From:To:Cc:Subject:Date:
-	Message-Id:MIME-Version:Content-Transfer-Encoding; bh=IptWbnK5Uw
-	rUjRn3YNAWgMmP9tNdKeeHxcQ8P3kQxlw=; b=YhRADRB7sISd9+rdOk2Et7ztl5
-	lJ/+Q/zSbb6lBy16B1ezp/AMsP4aV1SSLY5SjDAHqkrNgo5j/KFSOKVPvrsp/pDv
-	zJhhwzBXrU8y62vSF+QHI99/0ZHIiL6PP58NsGa6VNbkjXpx/O2QM9pYRoPnmuGc
-	gVnxckRtofuOHJfuc=
-Received: from stu.xidian.edu.cn (unknown [113.200.174.75])
-	by hzbj-edu-front-4.icoremail.net (Coremail) with UTF8SMTPA id BrQMCkBmL8knrB9rVF8_AA--.60052S2;
-	Mon, 14 Dec 2026 16:43:19 +0800 (CST)
-From: Xincheng Wang <26031212453@stu.xidian.edu.cn>
-To: Andrew Lunn <andrew+netdev@lunn.ch>,
-	"David S. Miller" <davem@davemloft.net>,
-	Eric Dumazet <edumazet@kernel.org>,
-	Jakub Kicinski <kuba@kernel.org>,
-	Paolo Abeni <pabeni@redhat.com>
-Cc: netdev@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
-	stable@vger.kernel.org,
-	Bin Yu <byu@xidian.edu.cn>
-Subject: [PATCH net] net: ksz884x: remove __init from netdev_init()
-Date: Mon, 14 Dec 2026 16:43:03 +0800
-Message-Id: <20261214084303.519437-1-26031212453@stu.xidian.edu.cn>
-X-Mailer: git-send-email 2.34.1
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=HbOygIDn;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	(No client certificate requested)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7D455606A33C;
+	Mon, 14 Dec 2026 08:45:17 +0000 (UTC)
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=HbOygIDn
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 8EE331F01568;
+	Mon, 14 Dec 2026 08:45:16 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797237917;
+	bh=zLCcz+ZM8xfGS5W0TEv1j1p1Xh19n95XVoz1rToosL8=;
+	h=Date:From:To:cc:Subject:In-Reply-To:References;
+	b=HbOygIDnaLBYKqjZAppvkFpvCMzFzPbYjYep5727KvHcDso4Ezm/gfmBcGVMrqG/6
+	 qPodjz5YmBQjvPohdRvEWvkYRGO32t4rB/QrWyKI4UgRAoSvosutDJw8HWTAQZuNYd
+	 lD9/sDNhF/OLofPbz/zIauPm+DR43coTQjU6Z8Cylf+DVMrVlBcM3aQMIDMoMwCbpU
+	 WXvRinPYZ4SmT88Bir0Br/xEB7GfsVY9ahaddktczFjvNI9VYCY83YQEnehs78ZmrF
+	 IMN64bgvcjSlPB7G+kwhBbGTN6YRIbW0XvhHGvctffSSCq8kt7RGvrEoH7ldp9aNiA
+	 k183DQcwckhpw==
+Date: Mon, 14 Dec 2026 09:45:15 +0100 (CET)
+From: Miroslav Benes <mbenes@kernel.org>
+X-X-Sender: mbenes@pobox.suse.cz
+To: Song Liu <song@kernel.org>
+cc: live-patching@vger.kernel.org, jpoimboe@kernel.org, pmladek@suse.com, 
+    joe.lawrence@redhat.com, Dylan Hatch <dylanbhatch@google.com>, 
+    Andrew Morton <akpm@linux-foundation.org>, linux-kernel@vger.kernel.org
+Subject: Re: [PATCH v2 0/3] livepatch: Handle split-off parts of functions
+In-Reply-To: <CAPhsuW7S1J2=_E-ix=kbAuBaoSc-ObYT3rvFPBJgeDFLjAh=DQ@mail.gmail.com>
+Message-ID: <alpine.LSU.2.21.2612140944200.17696@pobox.suse.cz>
+References: <20261209203906.800579-1-song@kernel.org> <alpine.LSU.2.21.2612111337230.16314@pobox.suse.cz> <CAPhsuW7S1J2=_E-ix=kbAuBaoSc-ObYT3rvFPBJgeDFLjAh=DQ@mail.gmail.com>
+User-Agent: Alpine 2.21 (LSU 202 2017-01-01)
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -60,70 +61,41 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-X-CM-TRANSID:BrQMCkBmL8knrB9rVF8_AA--.60052S2
-X-Coremail-Antispam: 1UD129KBjvJXoW7ZFyUtFy7tFy8Jr4UtFykuFg_yoW8Ary7pa
-	yDGay5urW8tFsFvay0q3yxWFyrGa1xKry3uF9ay34F9wnIkr1qkw1rtFW3Cr1UWrW5AFyf
-	Xrn0v34j93Z8AaDanT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
-	9KBjDU0xBIdaVrnRJUUU9vb7Iv0xC_Kw4lb4IE77IF4wAFF20E14v26r4j6ryUM7CY07I2
-	0VC2zVCF04k26cxKx2IYs7xG6rWj6s0DM7CIcVAFz4kK6r1j6r18M28lY4IEw2IIxxk0rw
-	A2F7IY1VAKz4vEj48ve4kI8wA2z4x0Y4vE2Ix0cI8IcVAFwI0_JFI_Gr1l84ACjcxK6xII
-	jxv20xvEc7CjxVAFwI0_Gr0_Cr1l84ACjcxK6I8E87Iv67AKxVW8Jr0_Cr1UM28EF7xvwV
-	C2z280aVCY1x0267AKxVW8Jr0_Cr1UM2vYz4IE04k24VAvwVAKI4IrM2AIxVAIcxkEcVAq
-	07x20xvEncxIr21l5I8CrVACY4xI64kE6c02F40Ex7xfMcIj6xIIjxv20xvE14v26r1j6r
-	18McIj6I8E87Iv67AKxVWUJVW8JwAm72CE4IkC6x0Yz7v_Jr0_Gr1lF7xvr2IYc2Ij64vI
-	r41lc7CjxVAaw2AFwI0_Jw0_GFylc2xSY4AK67AK6r43MxAIw28IcxkI7VAKI48JMxC20s
-	026xCaFVCjc4AY6r1j6r4UMI8I3I0E5I8CrVAFwI0_Jr0_Jr4lx2IqxVCjr7xvwVAFwI0_
-	JrI_JrWlx4CE17CEb7AF67AKxVWUtVW8ZwCIc40Y0x0EwIxGrwCI42IY6xIIjxv20xvE14
-	v26r1j6r1xMIIF0xvE2Ix0cI8IcVCY1x0267AKxVWUJVW8JwCI42IY6xAIw20EY4v20xva
-	j40_Jr0_JF4lIxAIcVC2z280aVAFwI0_Jr0_Gr1lIxAIcVC2z280aVCY1x0267AKxVW8JV
-	W8JrUvcSsGvfC2KfnxnUUI43ZEXa7IU5pVbJUUUUU==
-X-CM-SenderInfo: yswqjiqsrskkut6v33wo0lvxldqovvfxof0/1tbiAgUHBWseseBhHAAAsc
+Content-Type: multipart/mixed; boundary="-2146828000-942693459-1797237915=:17696"
 
-netdev_init() is assigned to netdev_ops.ndo_init and invoked from
-pcidev_init() via register_netdev(). Because it is marked __init, its
-code is discarded once module initialization completes. A subsequent
-PCI rescan, hotplug, or driver rebind then jumps into freed .init.text,
-triggering an Oops:
+  This message is in MIME format.  The first part should be readable text,
+  while the remaining parts are likely unreadable without MIME-aware tools.
 
-  Oops: int3: 0000 [#1] SMP KASAN PTI
-  RIP: 0010:0xffffffffa0020051
-  Call Trace:
-   register_netdevice+0x635/0x2370
-   register_netdev+0x3b/0x60
-   pcidev_init+0x2fd5/0x46a0 [ksz884x]
-   local_pci_probe+0xde/0x1b0
-   pci_rescan_bus+0x31/0x40
-   rescan_store+0xf9/0x130
+---2146828000-942693459-1797237915=:17696
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: QUOTED-PRINTABLE
 
-Remove the __init annotation from netdev_init() so it remains resident
-for the lifetime of the driver.
+On Fri, 11 Dec 2026, Song Liu wrote:
 
-Observed via kernel Oops traces on PCI rescan and confirmed by code
-inspection; compile-tested (W=1) without physical hardware.
+> Hi Miroslav,
+>=20
+> On Fri, Dec 11, 2026 at 4:45=E2=80=AFAM Miroslav Benes <mbenes@kernel.org=
+> wrote:
+> [...]
+> >
+> > this is a lot and before we (I) dive into it I have a question about th=
+e
+> > approach. It reminds me of a patch I submitted 5 years ago (uhm, almost
+> > precisely)
+> > https://lore.kernel.org/live-patching/20211210124449.21537-1-mbenes@sus=
+e.cz/
+>=20
+> This does look like a potential fix for the problem. I am not sure whethe=
+r
+> the final solution will be simpler than this set though. This is because =
+this
+> set contains the logic that matches <func> to <func>.cold (and more);
+> while the earlier set didn't have this logic. OTOH, I think it is better =
+to
+> do the <func> to <func>.xxx matching at build time.
 
-Fixes: 8ca86fd83eae ("net: Micrel KSZ8841/2 PCI Ethernet driver")
-Cc: stable@vger.kernel.org
-Co-developed-by: Bin Yu <byu@xidian.edu.cn>
-Signed-off-by: Bin Yu <byu@xidian.edu.cn>
-Signed-off-by: Xincheng Wang <26031212453@stu.xidian.edu.cn>
----
- drivers/net/ethernet/micrel/ksz884x.c | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+Ok, so if you want to try it and work on it, feel free to take the patch=20
+over for sure. I am curious about the result.
 
-diff --git a/drivers/net/ethernet/micrel/ksz884x.c b/drivers/net/ethernet/micrel/ksz884x.c
-index 773fdd215..8ed79a084 100644
---- a/drivers/net/ethernet/micrel/ksz884x.c
-+++ b/drivers/net/ethernet/micrel/ksz884x.c
-@@ -6398,7 +6398,7 @@ static int fast_aging;
-  *
-  * Return 0 if successful; otherwise an error code indicating failure.
-  */
--static int __init netdev_init(struct net_device *dev)
-+static int netdev_init(struct net_device *dev)
- {
- 	struct dev_priv *priv = netdev_priv(dev);
- 
--- 
-2.34.1
-
+Miroslav
+---2146828000-942693459-1797237915=:17696--
