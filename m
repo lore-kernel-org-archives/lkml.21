@@ -1,110 +1,110 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=103.168.172.142
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797277089;
-	b=uz7nu5qCAUwGMiewaaoitC31pFjN/F8rGMrXpT9tkj0h6Xnq+cf1J8KehqkUrPG3zjO6
-	 i+MctA2nMOTaNFkVVZrb0YX8it0G4dc2GI1jcqxh9rjqRxti/CBNi5T6b7brY2PNUMQrh
-	 nSPT06Ebdedcbx2S80fbrSF3yQU+EVJvgLkwwZKgZTrK/C9MRpi0H77JRE5BFPCZFvqSX
-	 6WS8XwB4c7GxTiKhv6Gi68BFBb4a+uO18umrHNxh6289Agydcaza6QY0chigGtV1IwXsd
-	 txJWZGF+4m6jEXcg6NTdhmY/6jH4L1R+Lm2mgWo5iUVxDvq7zrNh6eDdv+LHnnOmRbw==
+	t=1797277095;
+	b=m9VuM9x5QrjkXKRKBvGAkoY/Gs2BrqYyf+asEc1YBD0fvRaR/uijkACmNnZQp/RFahfi
+	 WzOHRLHl/Eha/vvJfV8m66LXghoRKwFlm2XjKZiMa5qPHvLGn9L1oypsn6uYtAaDlDnwn
+	 k6uD1M5vbqfEa+ZNL76/WVidec4Zqituc2l8rtsm02BJgcp4d42IcxXyqiqP7y0lZ45QT
+	 6niG1Wqm7v5sWDd61dbGhUCW9BE2tZbF8SVpcgQjFWIL0m678p2sl+/P48QjG3VpIyNbZ
+	 8hR2LBJVamNaLj1kqAZeNqN6I5vRfu6T+QN8lme4QPjCyOUsA8VXrozTZpVUDFxXb6w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797277089;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797277095;
 	h=DMARC-Filter:Received:Received:DKIM-Signature:DKIM-Signature:
 	 X-DKIM2-Info:DKIM2-Signature:X-DKIM2-Info:Message-Instance:
 	 X-ME-Sender:X-ME-Proxy-Cause:X-ME-Proxy:Feedback-ID:Received:X-Mailer:
 	 MIME-Version:X-ThreadId:Date:From:To:Cc:Message-Id:In-Reply-To:
 	 References:Subject:Content-Type:Content-Transfer-Encoding;
-	bh=WP9IjSOnsxad7zDWP+1krFZDQqVUih6HCk5XHihyYRs=;
-	b=3i8Nadg6RJ+exy9TYsdGmyXbrUZJv/M8Oz+WMOtg0Qq7Coz4j27nG+XKJzDlKARhpfQ+
-	 cQmPS7T+0B2g0YGv81c7mNqB3MRad5nX0kB5hhNgC7LDj/R8w3jY6KoQn91NMvMpT7OBg
-	 hZYmLakSzpWDWW6ODMX4Y9jo0tm7xe5ILT6tM+kivpsQxUlN9wp4EMXqatSE7Onp/fRCM
-	 SeEx42jtRTA/NXybVOAgjMmTq1kWIOTjq/aF1j90Z2JVjwymFxuaI+pzaMaMwgsrZ80ur
-	 zncMIBCqyzZ5OIWVkgiW8oQa73HoHSon8kpsfeLmytmqjvzS5nWmIOA5urrfOStl6vQ==
+	bh=5MJVqRk0O30AxD35P2OlSUEHyX1Y52Z+pyx4JML+hlA=;
+	b=lUeBr1/sqBdkzYlBqkSko/aklQYHReVZn+j/HY+0J9wZqEqvPYR+7V94QAf0DY43/ofE
+	 FiKIXAMS86l1UElDT0N+qxi7cH10Mh9EkeC3ylBX7/E6vWf/sNgq/LCOvPp3kGkH7swAQ
+	 cyPMjfYZmAoiOPUoqXHC/Dzq3aJVdACsoX6eULZpEF0H9RcphkRjRzUPLUh9IQU5G3eNB
+	 bmgk/Dtkz6E/12Jabj7cGCt2nlojKLFZRytzo8+WCHM8mD4K7iUnqQA6/lOPh2o8ST4ST
+	 hFFkUyFEVrxBfzDLtK4qtQ3vfbz0XENBh469SNJcjqXP/zWy1pknVHK1d1w+1dzo9bQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=bacik.io;
 	spf=pass smtp.mailfrom=bacik.io;
-	dkim=pass header.d=bacik.io header.i=@bacik.io header.a=rsa-sha256 header.s=fm1 header.b="YjGnt/ye";
-	dkim=pass header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=U1anOn0j;
+	dkim=pass header.d=bacik.io header.i=@bacik.io header.a=rsa-sha256 header.s=fm1 header.b="K57f9xD/";
+	dkim=pass header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=3jVPeO2o;
 	arc=none smtp.remote-ip=103.168.172.142
 Received: from flow-a7-smtp.messagingengine.com (flow-a7-smtp.messagingengine.com [103.168.172.142])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 77124606A33F
-	for <linux-kernel@vger.kernel.org>; Mon, 14 Dec 2026 19:38:08 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 77124606A33F
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5C3F9606A6AF
+	for <linux-kernel@vger.kernel.org>; Mon, 14 Dec 2026 19:38:15 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5C3F9606A6AF
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=bacik.io
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=bacik.io
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=bacik.io header.i=@bacik.io header.a=rsa-sha256 header.s=fm1 header.b=YjGnt/ye;
-	dkim=pass (2048-bit key, unprotected) header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=U1anOn0j
+	dkim=pass (2048-bit key, unprotected) header.d=bacik.io header.i=@bacik.io header.a=rsa-sha256 header.s=fm1 header.b=K57f9xD/;
+	dkim=pass (2048-bit key, unprotected) header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=3jVPeO2o
 Received: from phl-compute-02.internal (phl-compute-02.internal [10.202.2.42])
-	by mailflow.phl.internal (Postfix) with ESMTP id 4B6251380351
-	for <linux-kernel@vger.kernel.org>; Mon, 14 Dec 2026 14:38:06 -0500 (EST)
+	by mailflow.phl.internal (Postfix) with ESMTP id 971FE1380352
+	for <linux-kernel@vger.kernel.org>; Mon, 14 Dec 2026 14:38:14 -0500 (EST)
 Received: from phl-imap-04 ([10.202.2.82])
-  by phl-compute-02.internal (MEProxy); Mon, 14 Dec 2026 14:38:06 -0500
+  by phl-compute-02.internal (MEProxy); Mon, 14 Dec 2026 14:38:14 -0500
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=bacik.io; h=cc
 	:cc:content-transfer-encoding:content-type:content-type:date
 	:date:from:from:in-reply-to:in-reply-to:message-id:mime-version
-	:references:reply-to:subject:subject:to:to; s=fm1; t=1797277086;
-	 x=1797280686; bh=WP9IjSOnsxad7zDWP+1krFZDQqVUih6HCk5XHihyYRs=; b=
-	YjGnt/yeDSUxiyFdWPTCscawWoMKLSxQa9ozB8Zml+PiOb9wTTwpUbylOUM6vFOG
-	/2PoAx9zE7Iey6Ovxkhw2X6OTF1gZ7tnbp3vl7hQX/MXspJiBmBbES8MdVjNvsNW
-	00WC5Md6/qy2iJA7c7B9sVMz09yQV0/jDb0HIxdxU2l4Q2c7KNizdsxovR3UZD8A
-	PxL1GbXklZRVQisB+HVn1EdS6a/RqcLFB/7P8HtLpugTtRsNSa/LG254KmsVPwHo
-	aB3T88BsaQgWDcgk22hr+W0i1ZE3TvqDEPPj9DpNO2epTYpWUnNZrn3lxUphXDIt
-	9SR7Aoyr8BX6K3uIjHVKPw==
+	:references:reply-to:subject:subject:to:to; s=fm1; t=1797277093;
+	 x=1797280693; bh=5MJVqRk0O30AxD35P2OlSUEHyX1Y52Z+pyx4JML+hlA=; b=
+	K57f9xD/1u7aMtB2tZ9WeMgGGz3ZslGhTJW6cKxbv/DPARZQCkxt2xqoNTecyEkh
+	L132ZIBb6m6Mq2s6/buf9m1c+SRNXykH86dnWf+FRR3IknNgSLgSwhKJN5/6gffV
+	IiKYPm7wDOz55W9KUARELR4EkFszzuRk8scUoqLPQG20+eyyM/Wv3OgAehN13HLY
+	leXtADGSJd547XCC96RYjus3wbDAsPDWJ2VPits5lZI79RYiH1BCm258tSGL0DPK
+	k4AO9JhZrbQYfIYS2scOJsxkYeuVlPSEUOwjmTfw0VqDrsW1D6E3jiEu2Hi5UAmn
+	VstFhxjZayiKavx3V9NlPg==
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=
 	messagingengine.com; h=cc:cc:content-transfer-encoding
 	:content-type:content-type:date:date:feedback-id:feedback-id
 	:from:from:in-reply-to:in-reply-to:message-id:mime-version
 	:references:reply-to:subject:subject:to:to:x-me-proxy
-	:x-me-sender:x-me-sender:x-sasl-enc; s=fm1; t=1797277086; x=
-	1797280686; bh=WP9IjSOnsxad7zDWP+1krFZDQqVUih6HCk5XHihyYRs=; b=U
-	1anOn0jHIK0T9i/B1jMxWjlZeRa5Yafd1JpIht9DPqyWNuhSULWWp5GTVDh22b6b
-	6buzNcGQK2FixQyLe+5LYIWqAOufvAnKw41zC//rGnh0jxsJYsn58mp1NLET1Tue
-	hCPCj/dNjAtF7DGwfs+ZzOXgdBMhcmZEZ8twfRv0LM3t3MOKqwcWOx+woUj4+fev
-	yBp0KhXlK7tsvpBwaOK09J3zWZN6YxxKr13Qn5HrM4D7XGukWr7b/Xon0Xid0hOj
-	p19XNKoyXTUV448fuDKz3COEWlHbkxHrM3cuSQQgLtKpvOb4LsAZiG3BYLq1C03l
-	W/IRRWMO125lUph8GVImA==
+	:x-me-sender:x-me-sender:x-sasl-enc; s=fm1; t=1797277093; x=
+	1797280693; bh=5MJVqRk0O30AxD35P2OlSUEHyX1Y52Z+pyx4JML+hlA=; b=3
+	jVPeO2oedO0jkculsJiEjwLBqgJUq8XxuWfD0jyN/SNQGLi+90BLjeFVh71/OlVo
+	NwzMNIHjxlEBts6wPFmx7c9fDY6l2yPnYyfyhN2BtgmdrK3TDDV73s6Uiw+I5TqD
+	fve0GKHWPco7PwL5GhkERReH2gnZlFwmb0X/5LhkSNIAIzBOAgi8h6wkGt5rdWzm
+	XaN1R7TFvwdophMSYT3c3J7etPM6yH9SPiU8G64NKuT5XR5iX/qzCQ2zvsZaWY85
+	I3S8t4vthPgGZhP0yKxMvqgGhpH0Qxm73kPEJ3fGYcjchnO1QsYsuX8ctL0acyHn
+	Pgvhs1AqcAN1GcxIOdnKQ==
 X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
 	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
 	action=sign d=bacik.io a=rsa-sha256;
-DKIM2-Signature: i=1; m=1; t=1797277086; d=bacik.io;
+DKIM2-Signature: i=1; m=1; t=1797277093; d=bacik.io;
 	mf=PGpvc2VmQGJhY2lrLmlvPg==;
 	rt=PGxpbnV4LWtlcm5lbEB2Z2VyLmtlcm5lbC5vcmc+;
-	s=fm1:rsa-sha256:HWwlt2mziF2wwLxaZdtvffuQSNV479vA/+vnM+CFoNRK/IL
-	NjuatqU6xEH4oJjc0QDxgrbjnCFjZsZPVhDxlQ+9eCGi9IcHN6uGsuUARBsXjuZ5
-	IMf7DpYfmLqk8VroFYpkgtGZzs+PFfKHhDESfi0tnxVCONpR24RSOQoNgv4IdMMu
-	LXe7KcPp7AIhKD7WR9JbEakiJy8G+HipHsMgCudcJC/+V99TsE7uh/JgPejcCaao
-	sUOwws6p0HqJkYONo75MB+m+t80QTgcfZaYPFxpxWcr4B6QbTNvbxYyBeziQnvcn
-	yLVgnwJ+mwOpJszdyuOFng84q8GvorLXpNhew7g==;
+	s=fm1:rsa-sha256:BfPpr2X/BvD7+DEksO4nnulVGa/BWVnsqvQd7q6TtzpcQ+S
+	fQfvaDQWjmYEkpXZ4YllbjkqaLTHB/XqpiCqtpffcQa4rtiEjZ2tcDbUw3UeEoFs
+	2/+gmhVPi4Oew0XJCCN9hMr4Ls0mPpS0AtLvVCphUi4qA4bjgZq49lDLp5oNokz8
+	7ZK2QVGVSb2N3mUquWf54ptg68fMANBejbhgh8SzFYNtHHZkbLsDkSZbraI57wRh
+	rzexW0xeR+euG7LNQVVdVKdPKF9gzeeypsLNvHLR4zDXR7i2xB4yGhHKgnnf7550
+	A6l9SphUXqkxABIzHcaxH/leGV3rb1rq9AfStVQ==;
 X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
 	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
 	action=mi-m=1; hc=12;
 	hn=cc,content-transfer-encoding,content-type,date,feedback-id,
 	from,in-reply-to,message-id,mime-version,references,subject,to;
-Message-Instance: m=1; h=sha256:6Dthl1UmWcVOrTmEN308XUVW3q3yxGUoftb7zmuMpAE=:7t4HSsSGwzK9znI8IqOzWoCnYeDQRaCHmCTnVIMzSoo=;
-X-ME-Sender: <xms:nUUgawy-alsw5GE0Pdt89CRMfl1G8Q85DOCrMwjs8O56VmLyxH3h5A>
-    <xme:nUUga_GG0EnBwLLPzUKs6YmDGIGoUl2OY-erggz95gMjcDDuk_wGBxDpiuBzHyusm
-    tITsQtcT2P9TJDoj5fFnS8MQsXAI_RbJr81-0-FttiSV_CAEcCp31tX>
-X-ME-Proxy-Cause: dmFkZTEsoPoeDMgEEHQd3wCCZnXHxzg+/S4G0AwmLm43pUqHff5KkAeQmibNveYl1BInQe
-    TyzCPlNAjcqBQISQrFuj4rUWbUm1TaJ9WCihjdNXHyUoZRUD/h167xzEgJdhwNqUSKfmoB
-    zKQYwkydWqHtkhsuOaFU77LETpnJTEvHshrU4EAzlbYvhcFoXdJJkGl7sGnOiQ6X5XHR4f
-    pkufqHT4COGXjugE6ndkrsB/6KHYHIMqo2Fp0Ix6NmOWYN2xuJ1lXk3VNda37ENp0ym3kn
-    ljH2G82rsOePcOjqIzQEnSLNl6OKEp6ndFm3zVX4GHBG4r+BQ9EOf2rCOLcVlZKzfjmXXP
-    oT+AsjE+d8bCpTzdE2rVVZFj212rYJ8OcBFzMbshb3N1soC/k0orK8NU9WIhB4VoF0R4tL
-    oB1qaWy+oWUTBxPM9CfTFspwRP3RT6ddSAFbkN2LCjuhPatZNufC1rhadNSDjo3SM9VleS
-    ErrSlWlLLmAoqGaCQHwzJCmfRj8tudRQzKqmtxK0EhSS+ytcrUFXKq2e/HTKSq2oHYbMKU
-    AiYvRKghsoX+O4vqjBEuqsWBS3WGe1yk+ch0Y5p85L7ggRdYawtpaUl0FRLj+/coVSBGJl
-    x2WPUI7Vm3zoY3EbqiMVaS6wa0/BH3hNqMBJLLfL/M/zroUcy8oMTzs54/Og
-X-ME-Proxy: <xmx:nUUga1UhVNOypVRobM8bDywN_ziyjARiKZagzUd-vnr-aWf656abYw>
-    <xmx:nkUga67Ek8sIJFshIbSUbz3z0UJ4STCuFvDnbqHGdmeVDyiozaUzrA>
-    <xmx:nkUga9cJ1QHhjBCa6O-ChH8sKY7bjReOm17KWM9BPg4DLCjfKxfUEA>
-    <xmx:nkUga049TZAvcsumsnxjbn1tKfcr89bsEUtOSupLWzHfQvyFn4xFnA>
-    <xmx:nkUga28-KxW-CFzJFwLBzK9pGgSyNtJim2SCYmjSSKeC7CjBqNAP9hIJ>
+Message-Instance: m=1; h=sha256:GknhLkPBVMspnjm8mZ8JTaHQA+8p/OjbfJqRufP+O8Q=:xPO/BDFt42Kbqe3FycrCKTV30LtSoTVhZcWN6lHw+fc=;
+X-ME-Sender: <xms:pUUgaztUM_ma4NbiyPbeHzpfb-cNxGXa347jCJbrHz702BPfvXKwGw>
+    <xme:pUUga_SyeuSfBDASxw_6kC1Sou1vTe8sz3eveXOcifaHEd9cV-VLMC8XBLsv197rK
+    jzCLovRYoMoefAC2fTX4heJHDkPawS63mvu7sB2kSxErk51B8L6XZ4yFQ>
+X-ME-Proxy-Cause: dmFkZTE70UNQ5CRTgmhBIpSp+OVcSdKA1dR6IvbUalCOiCyAeDeJAhrxB8fdm4B+y4eY7S
+    JeU561+6H1I93ZXmwM5GRTKASg8EZqyiqJWWzlLhf7QA8zmQCVvY0P9r3M5KfkX0NrTo10
+    kxXxcJUFpw81bmMQQqhogSxfQMAhN5hYK6Tm2z/Wk/jbUdkDeVxIIw3BJF7mWFSzgtGgX0
+    fHIZxhtUFoCBGxZ2776z3NrlvXSDeI7xhl9wbU+ohqLlELta3R/sFA5Uv936d3OtBsJhTY
+    HG/WEAk7dF5sAzwKv1P9Woq1zVMWa6DJm0bgja5C8Dq0hRQzI80IchDC6eIgs/pNzEVcZ3
+    GJsNiyC+RXyjkpK0pV4X2kyILku6hLcmFYYIJZwOEAJt7mRfs8eVszXZP9Cp1K6rbvLR98
+    MglVuCXVuO4/t9/V1imH5auJpGTQqiTwQP2yfPXlC8zMIWbQZ3fRg+oOk/Bjjy1VgE3mVp
+    RX2xp47uj1z6Jn+i/bNkjjGWwz+sLmQMRHji79w33qwuKttV56cjA6B0WEKX6Zep9QBNzj
+    zjPYGgrY8xCNNa81WcldfklnytQ1SUefA8MHot5s01e+cBG3qsDrHw6b67q2L8Fh++Xcri
+    beNA3Mkk/Mp39BPKWJEtnoNMxwNNvFAkL8yj3tPLhL+X+NtOwV4FD7tez8vA
+X-ME-Proxy: <xmx:pUUgawwLrtmYgbwE7j9YPdP1QjlyAHKP6x4svpg1pVXvd7L3j25QvA>
+    <xmx:pUUga5mxim58WHLj_ANV1INiZpnzpZDQAJuqI4hnBl3Ab7kZ2Lq4LA>
+    <xmx:pUUga-YLd3BvP11iqIkKmkhtxwqiCkb1DBWusBFdL6GVoxDrnrMhYg>
+    <xmx:pUUga7GX9SBPXoZCt8Khx46XiDUrOrhs2ODihemKj5fCvVP1IyA8Tg>
+    <xmx:pUUga86T-KQX9O_zdorJsvH3ayJpclDvhKhSjV1LG0PlA4kg3pxPZ3da>
 Feedback-ID: i236e4a9b:Fastmail
 Received: by mailuser.phl.internal (Postfix, from userid 501)
-	id DF811B6006F; Mon, 14 Dec 2026 14:38:05 -0500 (EST)
+	id A2C84B6006E; Mon, 14 Dec 2026 14:38:13 -0500 (EST)
 X-Mailer: MessagingEngine.com Webmail Interface
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
@@ -116,7 +116,7 @@ List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 X-ThreadId: AB-iJVyrODcZ
-Date: Mon, 14 Dec 2026 14:37:45 -0500
+Date: Mon, 14 Dec 2026 14:37:53 -0500
 From: "Josef Bacik" <josef@bacik.io>
 To: "Christian Brauner" <brauner@kernel.org>,
  "Alexander Viro" <viro@zeniv.linux.org.uk>
@@ -138,198 +138,38 @@ Cc: "Jan Kara" <jack@suse.cz>, "Jeff Layton" <jlayton@kernel.org>,
  linux-api@vger.kernel.org, linux-security-module@vger.kernel.org,
  netdev@vger.kernel.org, io-uring@vger.kernel.org,
  linux-kernel@vger.kernel.org
-Message-Id: <20261214-b4-ofd-seals-v1-3-568b92b95aa7@bacik.io>
+Message-Id: <20261214-b4-ofd-seals-v1-6-568b92b95aa7@bacik.io>
 In-Reply-To: <20261214-b4-ofd-seals-v1-0-568b92b95aa7@bacik.io>
 References: <20261214-b4-ofd-seals-v1-0-568b92b95aa7@bacik.io>
-Subject: [PATCH RFC 03/13] fs: add F_OFD_SEAL_FLAGS
+Subject: [PATCH RFC 06/13] fs: take mount_lock in path_is_under() only if needed
 Content-Type: text/plain
 Content-Transfer-Encoding: 7bit
 
-The file status flags and the owner are in struct file, so every task that
-has the file can change them for all others.  For example, it can turn off
-O_APPEND, or turn on O_ASYNC and choose the signal that the owner gets.
+path_is_under() takes mount_lock so that it can walk up from the mount of
+the first path to the one of the second.  If they're the same, there's
+nothing to walk, and is_subdir() doesn't need the lock.
 
-Add F_OFD_SEAL_FLAGS, which makes that fail with EPERM.  O_NONBLOCK can
-still be changed, because programs do that all the time.
-
-Taking a lease, a delegation or a dnotify watch fails as well, since it can
-change the owner and O_ASYNC.  Giving one up doesn't, because whoever
-breaks a lease has to wait for that.  autofs turns on O_DIRECT for its
-pipe, so it doesn't accept a sealed one.
+This is for F_OFD_SEAL_BENEATH, which makes every lookup that starts at a
+sealed directory call path_is_under(), like RESOLVE_BENEATH does.
 
 Signed-off-by: Josef Bacik <josef@bacik.io>
 ---
- fs/autofs/autofs_i.h           |  4 ++++
- fs/fcntl.c                     | 40 ++++++++++++++++++++++++++++++++++
- fs/ioctl.c                     |  9 +++++---
- fs/ofd_seals.c                 |  3 ++-
- include/uapi/linux/ofd_seals.h |  2 ++
- net/socket.c                   |  4 ++++
- 6 files changed, 58 insertions(+), 4 deletions(-)
+ fs/namespace.c | 4 ++++
+ 1 file changed, 4 insertions(+)
 
-diff --git a/fs/autofs/autofs_i.h b/fs/autofs/autofs_i.h
-index 7729a876545d3..2c453340db11f 100644
---- a/fs/autofs/autofs_i.h
-+++ b/fs/autofs/autofs_i.h
-@@ -24,6 +24,7 @@
- #include <linux/spinlock.h>
- #include <linux/list.h>
- #include <linux/file.h>
-+#include <linux/ofd_seals.h>
- #include <linux/magic.h>
- #include <linux/fs_context.h>
- #include <linux/fs_parser.h>
-@@ -229,6 +230,9 @@ static inline int autofs_check_pipe(struct file *pipe)
- 		return -EINVAL;
- 	if (!S_ISFIFO(file_inode(pipe)->i_mode))
- 		return -EINVAL;
-+	/* autofs_set_packet_pipe_flags() turns on O_DIRECT */
-+	if (file_sealed(pipe, F_OFD_SEAL_FLAGS) && !(pipe->f_flags & O_DIRECT))
-+		return -EPERM;
- 	return 0;
- }
+diff --git a/fs/namespace.c b/fs/namespace.c
+index 07a5e47ff1675..aa51ee0e68618 100644
+--- a/fs/namespace.c
++++ b/fs/namespace.c
+@@ -5015,6 +5015,10 @@ bool is_path_reachable(struct mount *mnt, struct dentry *dentry,
  
-diff --git a/fs/fcntl.c b/fs/fcntl.c
-index d3bc9c1634888..a53b3862c97eb 100644
---- a/fs/fcntl.c
-+++ b/fs/fcntl.c
-@@ -455,6 +455,39 @@ static int f_owner_sig(struct file *filp, int signum, bool setsig)
- 	return ret;
- }
- 
-+/* Does a seal on the open file forbid this command? */
-+static bool fcntl_sealed(struct file *filp, unsigned int cmd, unsigned long arg)
-+{
-+	unsigned int flags = arg, mask;
-+
-+	switch (cmd) {
-+	case F_SETFL:
-+		if (!file_sealed(filp, F_OFD_SEAL_FLAGS))
-+			return false;
-+		mask = SETFL_MASK & ~(O_NONBLOCK | O_NDELAY);
-+		/* setfl() ignores FASYNC for files without ->fasync */
-+		if (filp->f_op->fasync)
-+			mask |= FASYNC;
-+		return (flags ^ READ_ONCE(filp->f_flags)) & mask;
-+	case F_SETOWN:
-+	case F_SETOWN_EX:
-+	case F_SETSIG:
-+		return file_sealed(filp, F_OFD_SEAL_FLAGS);
-+	/*
-+	 * Taking a lease or a dnotify watch can change the owner and FASYNC.
-+	 * Giving one up is fine, because whoever breaks the lease waits for it.
-+	 */
-+	case F_SETLEASE:
-+		return (int)arg != F_UNLCK &&
-+		       file_sealed(filp, F_OFD_SEAL_FLAGS);
-+	case F_NOTIFY:
-+		return (arg & ~DN_MULTISHOT) &&
-+		       file_sealed(filp, F_OFD_SEAL_FLAGS);
-+	default:
-+		return false;
-+	}
-+}
-+
- static long do_fcntl(int fd, unsigned int cmd, unsigned long arg,
- 		struct file *filp)
+ bool path_is_under(const struct path *path1, const struct path *path2)
  {
-@@ -464,6 +497,9 @@ static long do_fcntl(int fd, unsigned int cmd, unsigned long arg,
- 	struct flock flock;
- 	long err = -EINVAL;
- 
-+	if (fcntl_sealed(filp, cmd, arg))
-+		return -EPERM;
++	/* mount_lock is only for going up to the parent mounts */
++	if (path1->mnt == path2->mnt)
++		return is_subdir(path1->dentry, path2->dentry);
 +
- 	switch (cmd) {
- 	case F_CREATED_QUERY:
- 		err = f_created_query(filp);
-@@ -580,6 +616,10 @@ static long do_fcntl(int fd, unsigned int cmd, unsigned long arg,
- 	case F_SETDELEG:
- 		if (copy_from_user(&deleg, argp, sizeof(deleg)))
- 			return -EFAULT;
-+		/* like F_SETLEASE, see fcntl_sealed() */
-+		if (deleg.d_type != F_UNLCK &&
-+		    file_sealed(filp, F_OFD_SEAL_FLAGS))
-+			return -EPERM;
- 		err = fcntl_setdeleg(fd, filp, &deleg);
- 		break;
- 	default:
-diff --git a/fs/ioctl.c b/fs/ioctl.c
-index 0cb1aa8922169..b3a9eee7f1d73 100644
---- a/fs/ioctl.c
-+++ b/fs/ioctl.c
-@@ -23,6 +23,7 @@
- #include <linux/mount.h>
- #include <linux/fscrypt.h>
- #include <linux/fileattr.h>
-+#include <linux/ofd_seals.h>
- 
- #include "internal.h"
- 
-@@ -374,11 +375,13 @@ static int ioctl_fioasync(unsigned int fd, struct file *filp,
- 
- 	/* Did FASYNC state change ? */
- 	if ((flag ^ filp->f_flags) & FASYNC) {
--		if (filp->f_op->fasync)
-+		if (!filp->f_op->fasync)
-+			error = -ENOTTY;
-+		else if (file_sealed(filp, F_OFD_SEAL_FLAGS))
-+			error = -EPERM;
-+		else
- 			/* fasync() adjusts filp->f_flags */
- 			error = filp->f_op->fasync(fd, filp, on);
--		else
--			error = -ENOTTY;
- 	}
- 	return error < 0 ? error : 0;
+ 	guard(mount_locked_reader)();
+ 	return is_path_reachable(real_mount(path1->mnt), path1->dentry, path2);
  }
-diff --git a/fs/ofd_seals.c b/fs/ofd_seals.c
-index 24db4bab494cb..11589dbcaa221 100644
---- a/fs/ofd_seals.c
-+++ b/fs/ofd_seals.c
-@@ -18,7 +18,8 @@
- #include <linux/uidgid.h>
- #include <linux/user_namespace.h>
- 
--#define OFD_SEALS_FILE		(F_OFD_SEAL_REOPEN | F_OFD_SEAL_SEAL)
-+#define OFD_SEALS_FILE		(F_OFD_SEAL_REOPEN | F_OFD_SEAL_FLAGS | \
-+				 F_OFD_SEAL_SEAL)
- 
- /*
-  * The seals that this kind of file takes.  A directory takes none, because
-diff --git a/include/uapi/linux/ofd_seals.h b/include/uapi/linux/ofd_seals.h
-index 38d6736a74cce..266567b4df603 100644
---- a/include/uapi/linux/ofd_seals.h
-+++ b/include/uapi/linux/ofd_seals.h
-@@ -18,6 +18,8 @@
- #define F_OFD_SEAL_ALL		0x0001
- /* the file cannot be opened again through /proc/pid/fd or an empty path */
- #define F_OFD_SEAL_REOPEN	0x0002
-+/* the file status flags except for O_NONBLOCK, the owner and the signal stay */
-+#define F_OFD_SEAL_FLAGS	0x0004
- /* no more seals can be added */
- #define F_OFD_SEAL_SEAL		0x0080
- 
-diff --git a/net/socket.c b/net/socket.c
-index 08658a9b8065d..8691e9e83f4bf 100644
---- a/net/socket.c
-+++ b/net/socket.c
-@@ -90,6 +90,7 @@
- #include <linux/nospec.h>
- #include <linux/indirect_call_wrapper.h>
- #include <linux/io_uring/net.h>
-+#include <linux/ofd_seals.h>
- 
- #include <linux/uaccess.h>
- #include <asm/unistd.h>
-@@ -1384,6 +1385,9 @@ static long sock_ioctl(struct file *file, unsigned cmd, unsigned long arg)
- 		switch (cmd) {
- 		case FIOSETOWN:
- 		case SIOCSPGRP:
-+			err = -EPERM;
-+			if (file_sealed(file, F_OFD_SEAL_FLAGS))
-+				break;
- 			err = -EFAULT;
- 			if (get_user(pid, (int __user *)argp))
- 				break;
 
