@@ -1,54 +1,57 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797239282;
-	b=J2KW8hDrnuiBUAHKrbCixnuHZWyDi8q4ZL5pvSJhURE1ilUNLPIlLS6jMStV/BwPQ/DI
-	 GTckSups4Ufr11QsuwPvw5qCCEuOLosi+7nM3Mj3ErlDK3VvpaX40ZPzyoDdJdnynOh7n
-	 LQ7ajmVc5s1DFreTSRoVLNb+ChBF5RlHaBLOy7jQpwQXh96UUNkZmYlqlJ3Sa03CTGP5C
-	 HnJ/vYJ+g5acpKrChhpdqUEeWdX6xEiffNlpN5JAGHP84hjpSHSQe+j6/KMqLJEuIbjTX
-	 lJG10YpbAX2t7jB+GqCOXoB1jPwWEOK0hsHXOGblPso8fEX82Nw39nnLD+hCx3heVhw==
+	t=1797239281;
+	b=oJeyGumYjb/gFy+xxDrvga81uzWWTnLnV8AhAgOt+aOf9heSJGSS5SjNZbfvxuvzV/C/
+	 oul9j7ZMRvPOn7jokG4z8oJXeK5TY6xlZnHxBnL6bY01bfDI3cMz3RFk7IYZrHUv9ngvr
+	 xWHxaLGdieNOc6FC+mTK34lIJ+eLWnWSjHjDlzK9FogJW6WQ7E0DSA0xtkPDjohn5H0jc
+	 JmBAk8A+Jf9DjC//3voGioacZ1TPaFV/WZ5+DHB44UsWnxw0FWvMgcGIcEAa0isDf/6ew
+	 wbh8qufIk89AMi/JNMY+KclVi+gFL8r8flMwDkbnIZJ8arJc5qsZVVjZGTgOd6Z3aeQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797239282;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797239281;
 	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
 	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=lcXjGRU/Q/XOMH2S6aBqg87wPWskvWDR0/54UwfVlnk=;
-	b=kfjrkBFsEX+HTKzdEmC306lMjdACnzwkB7xSSB/I0sPGwmh9j+nHnC20Hu2uiL63WQbu
-	 ROdBFlheo830f9DQz/Ld2/qw9cEYAInFeRxYuKOtvzw6wftYWXuqHfzAWr1xhgkyL+C0o
-	 6X4BOfBON4aIiisYyTXezdvUEvRIQvMNMvIqNocIfT0z5FuzoDMAktsaK+xSzQ3a/UfKs
-	 u5I4M5Jdk0io9qr3ClwzWkKyFXyT2Ml/EYwZMq/3Yfy9GFs7EQOk0VZtG250qwXQfOy36
-	 +i3sALMgylfo5mEWcHIlUniv84e7y8bGjQy/fBBh3QsVaH00zvP1kePCVJoK4d2rxDw==
+	bh=1VPypzF7Wd0LuCO4YapY3Tx0FeHVoJAEoPpL94gNH1Y=;
+	b=Nga859oxZ0/zjjiOWcGdPTzxZtoMbdGPpim88+nvnA0vPIznRdfNc1AlyxBtqN57FU44
+	 clA2JAXY/4G8r1UUt1tDXNouFYEZ1YMbp1bSOdedbUvYT0sedwdPR4km13m5v896t4p7M
+	 RbE3QtoVXw0ZNak3nknliQlVnRTAKqfK7tlLOjipMtriM216vpOinHXHJTFmxKXPz4BFw
+	 S0mSc7ZgVNiAeArTMqxa6r80FMyqO21JyrLE48G+u+9pbjq+OI3bT/Pp8BuPhxorVapi8
+	 V+/bzJJRPh5A9LFmJNLkdOflHJQKghBkBQpL1fMkmKS2qYFnAdkDoI/xbN/bUTk1Rzg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="FUjrG/x+";
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="AEkz4l/y";
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 485296071891;
-	Mon, 14 Dec 2026 09:08:02 +0000 (UTC)
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=FUjrG/x+
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id B32681F0282C;
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 378216070426;
 	Mon, 14 Dec 2026 09:08:01 +0000 (UTC)
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=AEkz4l/y
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 6494F1F02824;
+	Mon, 14 Dec 2026 09:08:00 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797239282;
-	bh=lcXjGRU/Q/XOMH2S6aBqg87wPWskvWDR0/54UwfVlnk=;
+	s=k20260515; t=1797239281;
+	bh=1VPypzF7Wd0LuCO4YapY3Tx0FeHVoJAEoPpL94gNH1Y=;
 	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=FUjrG/x+nDfnAfIeFeAoTlCj3K0B6WCCwSGAwcWcdTf7TaheSMXp80W9QCQ3R8g8b
-	 hBekAE6mei+xGN+rmaAV3Qi3OrkwSKb4lV65Qu5cZPUKl6qlKAqHK2YRJ30TR5W3rd
-	 eY8vT/AHUDHrNocKZDAXv/Zl3ZDDXkZ9sogZxJqPTWmp9+3OavvRsOaIaHm+p7UzLZ
-	 mAwNApjKDcX0UYMcbVal97DizhzOg0dBTFpzyXV3L5SGfacz+uqiynU5fnkxkvUJ5y
-	 Ek89u/mvHZCoNBV9Lnf0qklNSYQihMyj6Gw/kC69quScasyWf9o8O1rTlN13EGSNV6
-	 4/mqi0Cy0M3fA==
-Date: Mon, 14 Dec 2026 10:07:59 +0100
+	b=AEkz4l/yppWfetrcI+09K2beLrUdu2gYmSk7o9FJcy+pjtsFe9/GRO5laTqjV8dGa
+	 qnWTfM9WhskE/yufP3WXqUNiNldLV+gPyqgPBNlpcp3WUzm8Sg2Prh2Sp/6MWKzVPV
+	 Iw8Zg3A5K+M5MyWMFatTcH05LixZsKV+YbB5N87dJZyx2JxGrrFw2i+YMx0u8ZgxeY
+	 KTUwZRgJr+wAqTQ7//o6XadJwtCLRYZPm4siFutHxUvht3a87LFeH6oOQCxNL1brJs
+	 Ea6P+O6zInYNei0CTzoDV/ff7bNZ1KsRrkd+/VNlkf4QFchxKiIRcN+skoROscB0K5
+	 BVUAcqc4OTcUw==
+Date: Mon, 14 Dec 2026 10:07:58 +0100
 From: Krzysztof Kozlowski <krzk@kernel.org>
 To: Hao Jiang <haojiang@stu.pku.edu.cn>
-Cc: linux-arm-kernel@lists.infradead.org, 
-	=?utf-8?Q?=C5=81ukasz?= Stelmach <l.stelmach@samsung.com>, linux-media@vger.kernel.org, linux-kernel@vger.kernel.org, 
-	Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>, Mauro Carvalho Chehab <mchehab@kernel.org>
-Subject: Re: [PATCH] media: s5p-g2d: unregister video device before releasing
- m2m_dev
-Message-ID: <20261214-amphibian-puzzling-slug-a3f4ca@quoll>
-References: <20261212092635.2752070-1-haojiang@stu.pku.edu.cn>
+Cc: linux-media@vger.kernel.org, linux-arm-kernel@lists.infradead.org, 
+	Tiffany Lin <tiffany.lin@mediatek.com>, Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>, 
+	linux-mediatek@lists.infradead.org, Matthias Brugger <matthias.bgg@gmail.com>, 
+	Andrew-CT Chen <andrew-ct.chen@mediatek.com>, linux-kernel@vger.kernel.org, 
+	Yunfei Dong <yunfei.dong@mediatek.com>, 
+	AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>, Mauro Carvalho Chehab <mchehab@kernel.org>
+Subject: Re: [PATCH] media: mtk-vcodec-enc: unregister device before m2m_dev
+ release
+Message-ID: <20261214-liberal-muskox-of-stamina-84c1a8@quoll>
+References: <20261212093104.2754350-1-haojiang@stu.pku.edu.cn>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -60,78 +63,69 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset=utf-8
 Content-Disposition: inline
-In-Reply-To: <20261212092635.2752070-1-haojiang@stu.pku.edu.cn>
+In-Reply-To: <20261212093104.2754350-1-haojiang@stu.pku.edu.cn>
 
 
-On Sat, 12 Dec 2026 17:26:35 +0800, Hao Jiang wrote:
-> g2d_remove() releases the memory-to-memory device while the video device
-> is still registered.  v4l2_m2m_release(dev->m2m_dev) just kfree()s the
-> struct v4l2_m2m_dev, so the window before video_unregister_device() is
-> the bug: /dev/videoN stays openable because V4L2_FL_REGISTERED is
-> cleared only by video_unregister_device().  A g2d_open() in that window
-> stores the freed m2m_dev pointer in a new m2m context, and
-> g2d_release() later dereferences it through v4l2_m2m_ctx_release() ->
-> v4l2_m2m_cancel_job() -> spin_lock_irqsave(&m2m_dev->job_spinlock).
+On Sat, 12 Dec 2026 17:31:04 +0800, Hao Jiang wrote:
+> mtk_vcodec_enc_remove() calls v4l2_m2m_release() on dev->m2m_dev_enc
+> before video_unregister_device().  v4l2_m2m_release() frees the struct
+> v4l2_m2m_dev that v4l2_m2m_init() allocated in mtk_vcodec_probe(), while
+> the video device is still registered, so v4l2_open() still accepts opens
+> until the later call returns.  A userspace open() that lands in this
+> window reaches fops_vcodec_open(), which passes the already freed
+> dev->m2m_dev_enc to v4l2_m2m_ctx_init() and stores it in the new context.
+> The following close() calls fops_vcodec_release(), v4l2_m2m_ctx_release()
+> and then v4l2_m2m_cancel_job(), which takes &m2m_dev->job_spinlock on the
+> freed object.
 > 
-> The same window also leaves the interrupt handler installed: probe()
-> uses devm_request_irq() and remove() never calls free_irq(), so the
-> handler is released only by devres_release_all() after remove()
-> returns.  An interrupt delivered in the window enters g2d_isr(), which
-> passes the freed m2m_dev to v4l2_m2m_job_finish().  A KASAN report from
-> Linux 7.4-rc6 is included below; the same report reproduces on current
-> mainline (07aa4b02beee) with the unmodified s5p_g2d module.
+> A KASAN report from a debug kernel is included below.  The object is the
+> kmalloc-1k allocation from v4l2_m2m_init(), freed by
+> mtk_vcodec_enc_remove(), and read again from the release path.
 > 
-> Fix this by tying the m2m device lifetime to the device lifetime instead
-> of releasing it by hand in the middle of teardown.  Create the m2m device
-> before requesting the interrupt and register v4l2_m2m_release() as a
-> devres action with devm_add_action_or_reset().  Devres actions are
-> released in reverse order of registration, so the interrupt is freed
-> before the m2m device, while video_unregister_device() in g2d_remove()
-> runs even earlier and removes the video node before either is released;
-> v4l2_open() therefore rejects new opens with -ENODEV and no context can
-> reference the freed m2m_dev.  Delete the manual v4l2_m2m_release() from
-> g2d_remove() and from the probe error paths.  An interrupt delivered
-> while the video device is being unregistered still sees a valid m2m_dev,
-> so no new race window is introduced.
+> Unregister the video device before releasing the m2m device, so that the
+> window no longer exposes an openable device.  Moving
+> video_unregister_device() to the top of mtk_vcodec_enc_remove() is safe:
+> at that point dev->vfd_enc, dev->m2m_dev_enc and dev->encode_workqueue
+> are all still valid, video_unregister_device() itself does not touch the
+> m2m device or the workqueue, and v4l2_m2m_release() is still called once
+> by mtk_vcodec_enc_remove().  The probe error path needs no change because
+> it only runs when video_register_device() failed and the node was never
+> published.  This change only closes the open-in-window path; it does not
+> extend the lifetime of m2m_dev past removal for descriptors that were
+> already open before the unbind, which are released after
+> mtk_vcodec_enc_remove() returns and are outside the scope of this patch.
 > 
-> Fixes: 918847341af0 ("[media] v4l: add G2D driver for s5p device family")
+> Fixes: 4e855a6efa54 ("[media] vcodec: mediatek: Add Mediatek V4L2 Video Encoder Driver")
 > Reported-by: Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>
 > Signed-off-by: Hao Jiang <haojiang@stu.pku.edu.cn>
 > ---
-> Tested in QEMU on Linux 7.4-rc6 (292ac9b693fa) and on current mainline
-> (07aa4b02beee), with CONFIG_KASAN=y, CONFIG_DEBUG_SHIRQ=y and
-> CONFIG_PROVE_LOCKING=y, using a stub platform device that supplies MMIO,
-> IRQ, OF and clock resources; only the test environment was modified and
-> the s5p_g2d module under test was unmodified.  In the test environment
-> only, the removal window was widened with a kretprobe.  Without the
-> patch the KASAN report reproduces in 4/4 runs on 7.4-rc6 and in 1/1 run
-> on mainline.  With this patch applied the same unbind still reaches the
-> widened window, but the racing open() is rejected because the video
-> device is already unregistered and no KASAN report appears (1/1).  The
-> unpatched module was re-run with the same harness to confirm the trigger
-> reproduces.  A reproducer is available privately on request.
+> Tested in QEMU on Linux 7.4-rc6 (292ac9b693fa) with CONFIG_KASAN=y,
+> CONFIG_DEBUG_SHIRQ=y, CONFIG_LOCKDEP=y, CONFIG_DEBUG_OBJECTS=y and
+> CONFIG_PROVE_LOCKING=y, using a stub platform device that provides the
+> SCP/rproc, clock, MMIO and IRQ resources mtk_vcodec_probe() needs.
+> Without the patch, opening and closing the still registered video device
+> inside the remove window produces the KASAN report below 3/3 times; with
+> the patch, the same in-window open fails (24/24 attempts) and no report
+> appears 2/2 times.
+> A reproducer is available privately on request.
 > 
-> [   12.505346] BUG: KASAN: slab-use-after-free in _raw_spin_lock_irqsave+0x3b/0x60
-> [   12.505356] Read of size 1 at addr ffff88800c1ed230 by task sh/73
-> [   12.505368] CPU: 1 UID: 0 PID: 73 Comm: sh Tainted: G           O        7.4.0-rc6 #2 PREEMPT(lazy)
-> [   12.505384] Call Trace:
-> [   12.505488]  _raw_spin_lock_irqsave+0x3b/0x60
-> [   12.505517]  v4l2_m2m_cancel_job+0x97/0x320 [v4l2_mem2mem]
-> [   12.505591]  v4l2_m2m_ctx_release+0xd/0x30 [v4l2_mem2mem]
-> [   12.505612]  g2d_release+0x60/0xb0 [s5p_g2d]
-> [   12.505623]  v4l2_release+0x12b/0x1a0
-> [   12.505661]  __x64_sys_close+0x50/0x90
-> [   12.505727] Allocated by task 83:
-> [   12.505752]  v4l2_m2m_init+0x45/0x1c0 [v4l2_mem2mem]
-> [   12.505771]  g2d_probe+0x381/0x610 [s5p_g2d]
-> [   12.505864] Freed by task 91:
-> [   12.505888]  kfree+0x31f/0x500
-> [   12.505893]  g2d_remove+0x4b/0xd0 [s5p_g2d]
-> [   12.505942]  which belongs to the cache kmalloc-1k of size 1024
-> [   12.505946]  freed 1024-byte region [ffff88800c1ed000, ffff88800c1ed400)
+> [   11.179225] BUG: KASAN: slab-use-after-free in _raw_spin_lock_irqsave+0x3b/0x60
+> [   11.179246] Read of size 1 at addr ffff88800c1f4230 by task sh/105
+> [   11.179592]  v4l2_m2m_cancel_job+0x97/0x320 [v4l2_mem2mem]
+> [   11.179734]  v4l2_m2m_ctx_release+0xd/0x30 [v4l2_mem2mem]
+> [   11.179779]  fops_vcodec_release+0x75/0x160 [mtk_vcodec_enc]
+> [   11.179815]  v4l2_release+0x12b/0x1a0
+> [   11.179831]  __fput+0x1f1/0x4b0
+> [   11.180238]  v4l2_m2m_init+0x45/0x1c0 [v4l2_mem2mem]
+> [   11.180268]  mtk_vcodec_probe+0x469/0x710 [mtk_vcodec_enc]
+> [   11.180509]  kfree+0x31f/0x500
+> [   11.180518]  mtk_vcodec_enc_remove+0x50/0xc0 [mtk_vcodec_enc]
+> [   11.180603]  which belongs to the cache kmalloc-1k of size 1024
+> [   11.180610]  The buggy address is located 560 bytes inside of
+> [   11.180610]  freed 1024-byte region [ffff88800c1f4000, ffff88800c1f4400)
 > 
->  drivers/media/platform/samsung/s5p-g2d/g2d.c | 30 ++++++++++++++++++----------
->  1 file changed, 19 insertions(+), 11 deletions(-)
+>  drivers/media/platform/mediatek/vcodec/encoder/mtk_vcodec_enc_drv.c | 6 +++---
+>  1 file changed, 3 insertions(+), 3 deletions(-)
 
 You sent multiple independent patches, to multiple independent
 subsystems. The amount of these patches clearly suggest this was
