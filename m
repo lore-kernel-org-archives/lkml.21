@@ -1,59 +1,58 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=115.124.28.3
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=115.124.28.220
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797236558;
-	b=d5wnTR/DFoOcJhiAQ+g+YB4zvzkGvwQyUOZCvh+7Y7IxIaxF8EDC8vy2+pZKhg7sYrXq
-	 qHsHgTa5Mr2FeevABL4jDne6127WjxIw2OWdylwzpx7UqXWCh3Suo8ooP/j/tg0ovNaIM
-	 PNWnVKE04N68hycjmH8ykuA4vERTBvalNdMZB22YVkAoWqM79J1LrzyiCq4mz723X6xl4
-	 /cJS52Qvkg8Yq3kdsFw7qQIjJUzKduSG418P9J7zS34sZ+Xe+HT7wBXHQ97SmN1TgbL5e
-	 jhD3cKZQt/nNMT6dRbDEXRN75u2wfBLmZUC93kW+I9SL9toY4LqGkyhIc/FGyWeSZcg==
+	t=1797236560;
+	b=QACXYeQVUBZqBkum3XBZuiv4Tg1xV6FenqNPqUhvYuflGUa/dA7YK78sk+E2YkJUlb+K
+	 XP0aFj+BnlwT59RMRF7VWW+wPQfkGldVbxMmD+xXNaZGLGAyiOx/fYeSe1H7vye/fMGQJ
+	 10iwea/AoVMpGCqzqaokeE0JTVlcOc9mvs4pxXFjMoJruHXmNDq12zRf8jsWkgMrICogc
+	 6of/XiYiS7NaJ41/9YF+9UY2QZ61NjojG3Favi5BsKMkWgHLuCjBg4zupW9yiodqaclGm
+	 /li7WAdYOsSMU+shFvyioTEDX2kHXDenUeCBKCgxQs8wtGq8TBSouK1CQ0ZNPIq1n/w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797236558;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797236560;
 	h=DMARC-Filter:DKIM-Signature:X-Alimail-AntiSpam:Received:From:To:Cc:
 	 Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
 	 Content-Transfer-Encoding;
-	bh=70Z8aWAWj57qACwOPuMLcUQC05w709H3l/eZkW/lwFY=;
-	b=kaCDoRml8g3ubyfiAydQ37dU2w+ofDusXdyxEMzZHLk0QF7ee+mMgQs+/I9X6wOYR5wd
-	 TmV9IDWk9ETePyGbnf4msVi8jyK9obQrjJ0imMMPWkolYmoHS2oxqwRGBpKJRR+m6ff2r
-	 T31N+k8ivbZykj+SyzaUlumm0UsHEgSRljLtaj7NM7co5WcGvAyQ4np76fsxi/ZMeYpAZ
-	 jfeSM0cbhPncWJabVUVAdYWevXO+hwJJaJkiDG4Vg4adXvqK9IGwJS8JIfp4U/hJBIEtU
-	 4KPxpurAx1NysCnVs61gibl31tWkjOdmhK2GXv3nfb90zAFeV5fi/F89sgq6oR+1a9w==
+	bh=h9ERFhHfXO4HSkJAZqQVREVXPC6ee6SO3j1ft6PKvAM=;
+	b=BS7kyZSZWQ/tb2nrj8VSSXRGZv26ew/SkNJ7zjS3m2qjSZsrXy07ClxyNGpCjvpaAP9I
+	 FAx9bUt8tfpKPe8A6uXEDWGUhVGebT53J+agX2kKKWOqSIQiD+cz6JiiJu9FilxXVK+ty
+	 uHHs4MQJ4y41v41HBGP8bZnbT42R/v9zjN4Baw9giaOW8mnWRNoJCDGI+W1RDegnHBnXV
+	 ZGJhuUbZv439kq5XkSiOdLD4vGtfcmTu7OJd872S+wZ6Rb5FW4jDb7Wy016Syiw9iF1q8
+	 t1IUerUFYfUj1TGXe7KifeYCTcMxJjwZyettgxs/cXw1uPYmVuO9pyilGZBFrPHhxAA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=none header.from=xiaopeng.com;
 	spf=pass smtp.mailfrom=xiaopeng.com;
-	dkim=pass header.d=xiaopeng.com header.i=@xiaopeng.com header.a=rsa-sha256 header.s=default header.b=B4Puuyei;
-	arc=none smtp.remote-ip=115.124.28.3
-Received: from out28-3.mail.aliyun.com (out28-3.mail.aliyun.com [115.124.28.3])
+	dkim=pass header.d=xiaopeng.com header.i=@xiaopeng.com header.a=rsa-sha256 header.s=default header.b=TCxfqQpe;
+	arc=none smtp.remote-ip=115.124.28.220
+Received: from out28-220.mail.aliyun.com (out28-220.mail.aliyun.com [115.124.28.220])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A39A0606A68F;
-	Mon, 14 Dec 2026 08:22:36 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A39A0606A68F
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 468CD606A6B4;
+	Mon, 14 Dec 2026 08:22:38 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 468CD606A6B4
 Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=xiaopeng.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=xiaopeng.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=xiaopeng.com header.i=@xiaopeng.com header.a=rsa-sha256 header.s=default header.b=B4Puuyei
+	dkim=pass (1024-bit key) header.d=xiaopeng.com header.i=@xiaopeng.com header.a=rsa-sha256 header.s=default header.b=TCxfqQpe
 DKIM-Signature:v=1; a=rsa-sha256; c=relaxed/relaxed;
 	d=xiaopeng.com; s=default;
-	t=1797236547; h=From:To:Subject:Date:Message-ID:MIME-Version;
-	bh=70Z8aWAWj57qACwOPuMLcUQC05w709H3l/eZkW/lwFY=;
-	b=B4PuuyeiLHS7fTKCSGa6QZrfEN47AQ1wGoiweQmIm73CIghBPpnFygyUUM/3ud13orOGF8wLkbtQTdaJda1npNAbKuNqKpoRZx0SuJpR2EpjAIlgEJW8FWHcpPt8A3pUpL1PSN/naqTPXWiJRPamVT5XKlOnv4cKVxw3XvDrtvE=
-X-Alimail-AntiSpam:AC=CONTINUE;BC=0.2823525|-1;CH=green;DM=|CONTINUE|false|;DS=CONTINUE|ham_social|0.0212907-0.00247766-0.976232;FP=3448586025185766858|0|0|0|0|-1|-1|-1;HT=maildocker-contentspam033037071049;MF=zhugl3@xiaopeng.com;NM=1;PH=DS;RN=5;RT=5;SR=0;TI=SMTPD_---.kNLWBDk_1797236546;
-Received: from DESKTOP-UL5U09E.xiaopeng.local(mailfrom:zhugl3@xiaopeng.com fp:SMTPD_---.kNLWBDk_1797236546 cluster:ay29)
+	t=1797236549; h=From:To:Subject:Date:Message-ID:MIME-Version;
+	bh=h9ERFhHfXO4HSkJAZqQVREVXPC6ee6SO3j1ft6PKvAM=;
+	b=TCxfqQpein9vcBA1aOvT/J7G0G5o3qey5kU1fPj2zWCjXPN4jmuJyih1MJCcBSRBDB/mXmc0ZE94YnaA3J5sceuW5FuvrIds3cm7OzV0tPryv6mbdLIeZg7IJMAoQPhktFYa+CE9J8MOVYsb8mhHW5J0GrPNe4FwBf+tJiT58/o=
+X-Alimail-AntiSpam:AC=CONTINUE;BC=0.1512805|-1;CH=green;DM=|CONTINUE|false|;DS=CONTINUE|ham_system_inform|0.084845-0.00537644-0.909779;FP=16352979395928962375|0|0|0|0|-1|-1|-1;HT=maildocker-contentspam033045038069;MF=zhugl3@xiaopeng.com;NM=1;PH=DS;RN=4;RT=4;SR=0;TI=SMTPD_---.kNJvO8C_1797236548;
+Received: from DESKTOP-UL5U09E.xiaopeng.local(mailfrom:zhugl3@xiaopeng.com fp:SMTPD_---.kNJvO8C_1797236548 cluster:ay29)
           by smtp.aliyun-inc.com;
-          Mon, 14 Dec 2026 16:22:27 +0800
+          Mon, 14 Dec 2026 16:22:28 +0800
 From: Guanglei Zhu <zhugl3@xiaopeng.com>
-To: Guenter Roeck <linux@roeck-us.net>,
-	Wim Van Sebroeck <wim@linux-watchdog.org>
-Cc: linux-watchdog@vger.kernel.org,
+To: Sudeep Holla <sudeep.holla@arm.com>
+Cc: arm-scmi@vger.kernel.org,
 	linux-kernel@vger.kernel.org,
 	Liu Chao <liuc63@xiaopeng.com>
-Subject: Re: [PATCH] watchdog: pika: validate the heartbeat from WDIOC_SETTIMEOUT
-Date: Mon, 14 Dec 2026 16:22:26 +0800
-Message-ID: <20261214082226.52537-1-zhugl3@xiaopeng.com>
+Subject: Re: [PATCH] firmware: arm_scmi: check the number of update intervals of a sensor
+Date: Mon, 14 Dec 2026 16:22:28 +0800
+Message-ID: <20261214082228.52618-1-zhugl3@xiaopeng.com>
 X-Mailer: git-send-email 2.43.0
-In-Reply-To: <20261211101658.1859933-1-zhugl3@xiaopeng.com>
-References: <20261211101658.1859933-1-zhugl3@xiaopeng.com>
+In-Reply-To: <20261211101642.1859582-1-zhugl3@xiaopeng.com>
+References: <20261211101642.1859582-1-zhugl3@xiaopeng.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -65,13 +64,10 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-On Fri, Dec 11, 2026 at 06:16:58PM +0800, Guenter Roeck wrote:
-> Old driver not using watchdog subsystem. As I have mentioned
-> several times before, I will only apply patches fixing problems
-> in such drivers if they are severe and if they are observed
-> with real hardware.
->
-> NACK.
+A correction to the note below the diffstat of this patch.  It says that
+the change was verified by compiling an x86-64 allmodconfig kernel.
+That build does not compile this driver, so the statement was wrong.
 
-Understood.  The patch is withdrawn.  Thanks for taking the time to
-look at it.
+The change has now been compiled in an arm64 allmodconfig build (zero
+warnings).  The path it changes has still not been exercised at runtime,
+as the note says: it requires an SCMI platform firmware behind a mailbox transport.
