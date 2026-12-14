@@ -1,62 +1,96 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.218.53
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797284875;
-	b=BtZBk0ffLNaz2sqIgM7zg/xVsDz5LN0M9YFCTnIjuUAytZRAn90qsrTw9kE5n2xJ39gy
-	 i2siyxBMH0KZ6gaHecFdyaW6t7Yi8EXLnLUR4J8+yrQHEEh9Bd1dDBmdWfB/WT16Z76kz
-	 01EFL4+HkQObJHg8QCFRxp3dnxswiFtC279rELAhXFV6Ux6f0Z/wcQVtpouS8uGlgcOkX
-	 ew9SiN1DQbnOS3w92iRPcIpOtJGkc5Qk4A6fWpnqvHsKVisnPqMEebcJA45OH+DGXPvTk
-	 ENlSm5Ci3D+YWN/Ygm29yiKsptcMLr2E7rhycbZ94N0OjPeHKVoCnaT7sV5YkF/SHpg==
+	t=1797284968;
+	b=ADz2x8pxjDbupVmq2OijA6/n7tv/AaKwXtHlVBB2tJjO6EI8OSbbMLJxaDxcXgeu/6vM
+	 vnTE95tazGMi8PnXaznioDELugMryXiH9k+p/RqfDU7B2nEuj+zzPJqb27UjOVDiBJT4B
+	 F34L6bhXBOq1qGhPx9Y7ZVkNWpmhULTQMKBwy4pBdOlynnh6O6D500DD2aEYkH9QfXYX+
+	 c1ghXSeq88WvOTjuMfScDqjZG0hE8tMqnvjeIIezzrCvGceN4TqnxDZjVuH6dHWoNTGKG
+	 TL+Mi7X95ZQNXl2D4pFjTMeo4dkuyfbC3pVQZG1tKrRkzoaRInaeDljss4e+IgPaw3A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797284875;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=lVrG54RfKE+X+h+C0RicWBDAlwYL5hPW9FOPC3sIXYQ=;
-	b=kz3OAJxs1xNGoyMEu6RZzYmz5I8M4BkXTG75HLbQyMMwRgBegvArbRs01iKpAqLZvYp6
-	 pw/T9/UIHtvpnjM4DCraWYi+0tlgZjOAhrV0Ie8Z2xyYtgVs0Z/VpI5V5ras73ifa5+SN
-	 fJkdfAXwWVkafWFqhGPn6aPFGWfvtchH4bGtAZbYMlmvyNcSSHTFxDlW8COc6r8ZexlL9
-	 0knHDU00f7uGb8FpBVvQHCuZDionZFag9wK9A0UWc6btJj+KO9GlTJ2X6mKn4LxyK6Sql
-	 y94NWp8rXohgs5VkMgbdU9lrUuUYNMN100bVckSvufmxlrf2hb/s4h0UllP2GxrLW4A==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797284968;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=aldck7OTNu5i5bAgc/nn7U4o4mw0s5IG1p3ygmXMErU=;
+	b=FZCRN+bNsdy/77BNH6Wc1PqmhRADo09eIh9NXyAilkML85iVnRgDwtI6IgQno4DAKviZ
+	 eu8Wz7WWRtZbOdxFfpGcYBLQFEdI8kRHVTjlLm0laUcK+Q6MDJZU5MnOXwCnPG5wvPpB2
+	 jTFCT0OU6VCyRBuXJGmnRFvSjkTj3Z/s7oG+5zSYvWciLYFOdzacE1RaTg4AxpcVrXO5m
+	 Q0UJMqFr4+9orNjJWk3xq0speF2dbe+cOyS0HUELsuFZtQfI0hDvGHK8YiJmasgijB9DV
+	 ZoirDivSCg7WBsgFvQcRgySeNPWBvKF6+hXZTfyh4XGbzB4soNEpd5MpkVc1tO8oEBA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Na820MG3;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=bMizRalf;
+	arc=none smtp.remote-ip=209.85.218.53
+Received: from mail-ej1-f53.google.com (mail-ej1-f53.google.com [209.85.218.53])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 580C4606A31D;
-	Mon, 14 Dec 2026 21:47:55 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 82D32606A321
+	for <linux-kernel@vger.kernel.org>; Mon, 14 Dec 2026 21:49:28 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 82D32606A321
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Na820MG3
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 19B6A1F00936;
-	Mon, 14 Dec 2026 21:47:54 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797284875;
-	bh=lVrG54RfKE+X+h+C0RicWBDAlwYL5hPW9FOPC3sIXYQ=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=Na820MG3xrjAnQ92DA43eEEbLuELJOqyLNWVeEoDVAkOn3UWKZxr2uiUbZQBntbeJ
-	 2/P0Jqns9aAF7awO9fWZMJck1G2153a184hpkgsLVwS3HkYydN5kk8x0volvtsGuHN
-	 yWczJmsyGTD8g0g4kt9Jp8HuaFcxoq4QAGqhdm++8UT53XeeR0vgi3YvPlWDlkXsBI
-	 4e9ZX2IDkWzJMfvI0OzopChswi5wnIOsPNA/JxukrQDCLg6imzFiaJKlKNMn2nvDVJ
-	 56XzxXkC7ZrzcYfUx0JNZ6KvAogDeM19R1Qesu6ewCXF1pjK65VceBFfWHou7GCswR
-	 ewUisCDJDgzLg==
-Date: Mon, 14 Dec 2026 13:47:52 -0800
-From: Josh Poimboeuf <jpoimboe@kernel.org>
-To: Ard Biesheuvel <ardb@kernel.org>
-Cc: x86@kernel.org, "Jason A . Donenfeld" <Jason@zx2c4.com>, 
-	Eric Biggers <ebiggers@kernel.org>, linux-kernel@vger.kernel.org, live-patching@vger.kernel.org, 
-	Peter Zijlstra <peterz@infradead.org>, Joe Lawrence <joe.lawrence@redhat.com>, 
-	Song Liu <song@kernel.org>, Catalin Marinas <catalin.marinas@arm.com>, 
-	Will Deacon <will@kernel.org>, linux-arm-kernel@lists.infradead.org, 
-	Mark Rutland <mark.rutland@arm.com>, Nathan Chancellor <nathan@kernel.org>, 
-	Nicolas Schier <nsc@kernel.org>, Herbert Xu <herbert@gondor.apana.org.au>, 
-	Miroslav Benes <mbenes@suse.cz>, Petr Mladek <pmladek@suse.com>
-Subject: Re: [PATCH v5 09/22] crypto: arm64: Move data to .rodata
-Message-ID: <ayBjHKUNVUlqKaEn@jpoimboe>
-References: <cover.1797232818.git.jpoimboe@kernel.org>
- <3485a8b7230a5d23eb51d1c3884085161be1be80.1797232818.git.jpoimboe@kernel.org>
- <5e4da3da-62f8-40db-9995-a54c28217795@app.fastmail.com>
- <ayBGqsQXvSn9X1B_@jpoimboe>
- <d2b3a383-4a9e-4258-be9a-19e8fb3443f4@app.fastmail.com>
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=bMizRalf
+Received: by mail-ej1-f53.google.com with SMTP id a640c23a62f3a-c52640e8b95so18745866b.1
+        for <linux-kernel@vger.kernel.org>; Mon, 14 Dec 2026 13:49:28 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1797284967; x=1797889767; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=aldck7OTNu5i5bAgc/nn7U4o4mw0s5IG1p3ygmXMErU=;
+        b=bMizRalfGxRUeTAtT2qjGR4WNv3WvHAa8i/eFImflYfHvrbEjFMaE5rDToxKNXP/vk
+         NXx0xlxe+QZm8bK+9lMLoER9FANv1vUjzitQDBHLkV57o162F5UNoZRePsF9jW7oDX2V
+         x1ClA6v4Z2bzY9xdP2CWr0tYtaolMpJO1x/7omU8PcmVjXDXr2A4SioCLBK5ivwbMkxv
+         strniOvV+1IvMtw3ejtmcCXXbXE+ilqRsgO1QUqF6Xozx3BRHdwopwTuOOfezfAXJvGe
+         TNTHsDHT7vOk9V6rEATOLL397rGrxXCWg6KLQG+cilRtbvL9/3xLNYv2bw0b8No5Zs6n
+         JzLw==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797284967; x=1797889767;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=aldck7OTNu5i5bAgc/nn7U4o4mw0s5IG1p3ygmXMErU=;
+        b=CIvsROzD9+4HKT7uz8IqWPs9WCBxBiL3aaGWUxHp3fR+rVXB2ptzRm6hkBNcZumvB6
+         CxdRH820zT3llA3b+JSxv8yHCrSBSsooJUOIkkFzvHAEZojuVUKdNAvazw5ojZmcJ8FK
+         TIGopYWjATK8bgmr2FMLOmiYCxAPIYojBkunm84PXqdLd0zSuyQGjVNzq7s9sBq7odWf
+         RdqUnrmPyRPdUUHJX4LnwrzcRab+yhaKQ7pB8taBIt2MLm6nDp3qrjnGlryy5Zm50JcO
+         OIa7M+5Bt7F9mQvwM+ioJPxrl+xjXbHYzC96eIBMaZ5wgOGn+6XpqKXkC+01NoIUvqtH
+         Tnfw==
+X-Forwarded-Encrypted: i=1; AL+hErGhghlxpoEllSoM8xJ0liyNr03ouUuRmhRYSV6mcrE1ccGnPgBXxnRN6uy/JG+1qY1zMasVAJNydqbft6w=@vger.kernel.org
+X-Gm-Message-State: APuU4Z+q1Kh1zOmYKHSpvsiW+hOC6wo/3h+3AeXCuLYQTgL8QU8aqUUN
+	bB8J3lzTSZnabUIbDZXeOfwHHOq6vQYBii0YPePpyE0a1wRUA8NJQK5w
+X-Gm-Gg: AZFdTZeAPltiAFs1t27N7HQIFkxCWM+eMZmgEKIDzEV3DI6tlu4dzmsUKB+eJRF+zi2
+	Z40RN5AiP91egfmbYNleOacm/bccNB70mqG48NLSCEU9FG1fMfkYJ4C8FvfEQ+qRIMcKxb1F1OU
+	jzrnP2WZC9tguEauhc+1NfmnBtsTmi9V/L+mgJ+pPLoTqpLV/jUfSsBl/fQ5yGeHED/JpqybMq0
+	SJH1Aeuw1SPJp48VMx+FAYcm2s2Vq7gC/WQQpmxYJEaPkkrqhBZqxt/h0H7muE/Ier5XHDgjtG8
+	5qG43gOG9PpRtU5rkTkK13yOSEiUFnSbcTVdD1X9tIzc5Rs0kWw93lKBi9v30C+j1FXqjl+O+OP
+	2OkTZofkcae1/PBEQSBQrY8Sx3sW4n1lDvkBpHqvw7n+g4M9Y1om+VqYjPLUqgFUTEFczHxxbXr
+	7C/UrK8pPjrJl3Xlw8ceW4spH0OlD2l4aOF5h7JGQOLw35HM8sj0AvClAEiIOQ7jEZwHQdRrN0N
+	jWnFd8ATYH5rK03/jb8s3n1/8bc2qJNB8I7AsbNo19h6N9Wr6pYJETrQ3uyx/XndEnqIoApmIsu
+	Bpvqjhr1tbiywX3ozg72Oqy5Tf/FvL/oXslDSwHMTIsduyHuCB6dTD9p06cN
+X-Received: by 2002:a17:907:72cc:b0:c55:822b:18c9 with SMTP id a640c23a62f3a-c55f399d38emr510029866b.27.1797284966663;
+        Mon, 14 Dec 2026 13:49:26 -0800 (PST)
+Received: from localhost (89-68-83-101.dynamic.play.pl. [89.68.83.101])
+        by smtp.gmail.com with ESMTPSA id a640c23a62f3a-c56017a3ccbsm230992266b.32.2026.12.14.13.49.26
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Mon, 14 Dec 2026 13:49:26 -0800 (PST)
+From: Michal Gagos <michal.gagos.dev@gmail.com>
+To: Liam Girdwood <lgirdwood@gmail.com>,
+	Mark Brown <broonie@kernel.org>,
+	Rob Herring <robh@kernel.org>,
+	Krzysztof Kozlowski <krzk+dt@kernel.org>,
+	Conor Dooley <conor+dt@kernel.org>,
+	Steven Eckhoff <steven.eckhoff.opensource@gmail.com>
+Cc: devicetree@vger.kernel.org,
+	linux-sound@vger.kernel.org,
+	linux-kernel@vger.kernel.org
+Subject: [PATCH] ASoC: dt-bindings: tempo,tscs454: Convert to dtschema
+Date: Mon, 14 Dec 2026 22:49:25 +0100
+Message-ID: <20261214214925.7876-1-michal.gagos.dev@gmail.com>
+X-Mailer: git-send-email 2.56.1
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -66,87 +100,112 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
-Content-Disposition: inline
-In-Reply-To: <d2b3a383-4a9e-4258-be9a-19e8fb3443f4@app.fastmail.com>
+Content-Transfer-Encoding: 8bit
 
-On Mon, Dec 14, 2026 at 10:05:43PM +0100, Ard Biesheuvel wrote:
-> 
-> 
-> On Mon, 14 Dec 2026, at 21:50, Josh Poimboeuf wrote:
-> > On Mon, Dec 14, 2026 at 01:14:45PM +0100, Ard Biesheuvel wrote:
-> >> (cc the other libcrypto co-maintainers)
-> >> 
-> >> Full thread for this patch starts at
-> >> 3485a8b7230a5d23eb51d1c3884085161be1be80.1797232818.git.jpoimboe@kernel.org
-> >> 
-> >> On Mon, 14 Dec 2026, at 08:28, Josh Poimboeuf wrote:
-> >> > Data embedded in .text pollutes i-cache and confuses objtool and other
-> >> > tools that try to disassemble it.  Move it to .rodata.
-> >> >
-> >> 
-> >> I agree with the patch in principle but this justification is bogus.
-> >> 
-> >> The data object in question is 64-byte aligned, so it never shares an
-> >> I-cache line with actual code.
-> >> 
-> >> As Peter also noted, the ELF psABI for AArch64 defines mapping symbols
-> >> that mark code and data regions in executable sections. Teaching
-> >> objtool to parse those seems like a more future proof approach here,
-> >
-> > In fact, patch 15 already does that (so technically this one isn't
-> > needed I believe)
-> >
-> 
-> We'd still need to update this code to actually emit the mapping
-> symbols, no?
+Convert tempo TSCS454 audio codec devicetree binding from .txt to .yaml
 
-The assemblers seem to insert them automatically:
+Signed-off-by: Michal Gagos <michal.gagos.dev@gmail.com>
+---
+This is my second kernel patch, feedback is welcome.
 
-   Num:    Value          Size Type    Bind   Vis      Ndx Name
-     1: 0000000000000000     0 NOTYPE  LOCAL  DEFAULT    2 $x
-     2: 0000000000000e40     0 NOTYPE  LOCAL  DEFAULT    2 $d
-     3: 0000000000000f90     0 NOTYPE  LOCAL  DEFAULT    2 $x
-     4: 0000000000000000  3620 FUNC    GLOBAL DEFAULT    2 sha256_block_data_order
-     5: 0000000000000f90  3328 FUNC    GLOBAL DEFAULT    2 sha256_block_neon
-     ...
+ .../bindings/sound/tempo,tscs454.yaml         | 57 +++++++++++++++++++
+ .../devicetree/bindings/sound/tscs454.txt     | 23 --------
+ 2 files changed, 57 insertions(+), 23 deletions(-)
+ create mode 100644 Documentation/devicetree/bindings/sound/tempo,tscs454.yaml
+ delete mode 100644 Documentation/devicetree/bindings/sound/tscs454.txt
 
-> >> rather than tweaking the code to placate the tool (which is something
-> >> we should really stop doing imho).
-> >
-> > This was not "placating the tool", this was intended to improve the code
-> > (bogus as the justification may have been).
-> >
-> 
-> Fair enough.
-> 
-> >> However, I do agree that explicitly putting data in a code section
-> >> like this driver does is something that should be avoided, for the
-> >> mere reason that it does not *need* to be there (and who knows
-> >> which instructions those SHA constants disassemble to).
-> >> 
-> >> As Will points out, touching the perlasm we incorporate from
-> >> OpenSSL/Cryptogams is best avoided in general, but there is prior
-> >> art for tweaks such as this one, so I don't think that is a
-> >> showstopper here.
-> >> 
-> >> Given that this code is incorporated into the same module that
-> >> carries the generic fallback (since the SHA-2 instructions are
-> >> optional in the architecture), we might just as well replace
-> >> those references with sha256_K[]/sha512_K[] (assuming Eric is on
-> >> board with that) and move the #ifndef __KERNEL__ to the module's
-> >> own tables are omitted from the build.
-> >
-> > This code expects the data to be NULL-terminated, so unless we tweak the
-> > perlasm algorithms, we'd need to change sha256_K[] and sha512_K[] to be
-> > NULL-terminated (which should be fine AFAICT).
-> >
-> 
-> I'd completely missed that, tbh.
-
-Assuming this patch turns out not to be needed, I'll just drop it from
-the series altogether, though I can post it separately if you think it's
-worthwhile.
-
+diff --git a/Documentation/devicetree/bindings/sound/tempo,tscs454.yaml b/Documentation/devicetree/bindings/sound/tempo,tscs454.yaml
+new file mode 100644
+index 000000000000..a169e16bfd17
+--- /dev/null
++++ b/Documentation/devicetree/bindings/sound/tempo,tscs454.yaml
+@@ -0,0 +1,57 @@
++# SPDX-License-Identifier: (GPL-2.0-only OR BSD-2-Clause)
++%YAML 1.2
++---
++$id: http://devicetree.org/schemas/sound/tempo,tscs454.yaml#
++$schema: http://devicetree.org/meta-schemas/core.yaml#
++
++title: Tempo TSCS454 Audio CODEC
++
++maintainers:
++  - Michal Gagos <michal.gagos.dev@gmail.com>
++
++allOf:
++  - $ref: dai-common.yaml#
++
++properties:
++  compatible:
++    const: tempo,tscs454
++
++  reg:
++    maxItems: 1
++
++  clocks:
++    maxItems: 1
++    description:
++      Phandle of the clock that provides the codec sysclk. If not provided,
++      the bit clock is assumed.
++
++  clock-names:
++    enum:
++      - xtal
++      - mclk1
++      - mclk2
++
++  '#sound-dai-cells':
++    const: 1
++
++required:
++  - compatible
++  - reg
++  - '#sound-dai-cells'
++
++unevaluatedProperties: false
++
++examples:
++  - |
++    i2c {
++      #address-cells = <1>;
++      #size-cells = <0>;
++
++      audio-codec@69 {
++        compatible = "tempo,tscs454";
++        reg = <0x69>;
++        clocks = <&audio_mclk>;
++        clock-names = "mclk1";
++        #sound-dai-cells = <1>;
++      };
++    };
+diff --git a/Documentation/devicetree/bindings/sound/tscs454.txt b/Documentation/devicetree/bindings/sound/tscs454.txt
+deleted file mode 100644
+index 3ba3e2d2c206..000000000000
+--- a/Documentation/devicetree/bindings/sound/tscs454.txt
++++ /dev/null
+@@ -1,23 +0,0 @@
+-TSCS454 Audio CODEC
+-
+-Required Properties:
+-
+-	- compatible :	"tempo,tscs454"
+-
+-	- reg : 	<0x69>
+-
+-	- clock-names:	Must one of  the following "xtal", "mclk1", "mclk2"
+-
+-	- clocks:	phandle of the clock that provides the codec sysclk
+-
+-	Note: If clock is not provided then bit clock is assumed
+-
+-Example:
+-
+-redwood: codec@69 {
+-	#sound-dai-cells = <1>;
+-	compatible = "tempo,tscs454";
+-	reg = <0x69>;
+-	clock-names = "mclk1";
+-	clocks = <&audio_mclk>;
+-};
 -- 
-Josh
+2.56.1
+
