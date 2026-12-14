@@ -1,79 +1,79 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797227962;
-	b=Ko48ReQm6U9L36TqVDMq443aAkOPm1uy5FokcUptaURMGVELRBzXJGEF5uCLDhWcirSi
-	 wQpUKdN1ekigM2vvOju0AdSnVV/QZH0MZouqQY0LzIcxThwGMAzzdLCJxdWA8bbklYfRz
-	 NNhzT9sIFhZncy9V7Es4AJje5yWpMnl3CFP3I6Zbi1SKoRpxPWrVoUm2rrJS8EYbIgd83
-	 q8UaiqrZCQOirRdvSctT0qHEaipgzLb/vgDvTuMV+ohJDdNbLM8hn+85BK5onesY804ny
-	 VIF/99qTbKLR+rwBQvxxpEcuw0ZaLS+QuRXaBNdGwyAwuy2nT62Z059k/MPIMIBuiXg==
+	t=1797227986;
+	b=WAnMSk/Fp6Q4YH8k6jPM990v0BkuOax+4NO5u3npCCZrpU+Hn6ldt79HUpewaikJvqYT
+	 JOywFQsQQe/QuLDTexlJt0GEZQwKS7sN6jqpB3/t/XzmIGr4EJWEhZIUhZ1YXdRIAlDmn
+	 9tqZO2XDyAwrwuyr5rI93cEVabYUmQiYpZC+C5eZ/xn0mRny/CX9iKfNaDwYHZCA/tGta
+	 ldkwXjgaQ4WzH2IbU8D9rlFGYbWR/pSFZRCZMQVAEWE3XONc07JCP21EsSR4Lq7cSrxwX
+	 BCbQTVWqG9qWy9SneoC7wJvXMx8GFhxAL1E1c3lVaMjNeEP1FLYuYS6f/3Iytn9qQdw==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797227962;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797227986;
 	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
-	 Content-Type:Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
+	 Content-Type:Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
 	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
 	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=3+a1OU3l9DdF+o2R07wQbq7elrdiYVfb5BGGy6N1v2k=;
-	b=qYEUUNBtjdrHmu/eA2p4mlBRSx92uXAJ9wJyJIKK+NaiqO7l6MUbzljgVa/q5PL5SLlG
-	 vyL3qDShwfbg8WEdU+jsZDdAx2jjDYIFgOR2qVuRe6dRF4tIH+4nl+9OjqNbRfZux6xTx
-	 55eQrfRMAmrOnF/Ro6DxJP7AkdJt52Ue56sphOURpblH5nz5Nb2VYlrwpsmstMbOugQtU
-	 nKGYH7t9JN+euIyMPt4RamNrLbS8bC6sZKeMoet4fJ7rrYy+/HBbaLSnoM5KBOVNvd/+z
-	 TK5dX95SrSck12Z1nEFkqpS0dXdK+ZFacuE3H/tDBI30de2oINObFOhayz2u9VKHM0Q==
+	bh=1nuIJ16I6sR6dQGuTqKHHxLNayMT92r/8mRIQGTCrzI=;
+	b=gFb7WgyZbcwIa/hNFep9Hh4f3uddphlttH5hEEGEPAiXyqihxTGo1uUZZEh1gyJ7FnaK
+	 lap4JMgAuKnpehhnycVvEvWlSyzNdoemADsXR90IfX53hwPR1ur/gzIebWzeLXU9I6/NE
+	 eQLFOA+UzmRmirscAS5ugAHdqzT/PdFzKGZwjvT3V/4WtlO+IUrQX6Wh2KJF7QVC6i7xb
+	 wNFsmYUKx2Aa88jSx/y+DjWt/JX7xfmsI11llMgNqC4Q0rtBfxAw4CsMMbX3p7QxWiP2i
+	 /8Fwh5Mod2O99NSqMoUPDqY4ik6tVXt1OEnQvMmwhcNfKjhslj52I1adr/FyfLwG8KA==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=HCdS0hEC;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=bX926tlg;
 	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5D546606A6AC
-	for <linux-kernel@vger.kernel.org>; Mon, 14 Dec 2026 05:59:22 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 44FBE606A329
+	for <linux-kernel@vger.kernel.org>; Mon, 14 Dec 2026 05:59:45 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=HCdS0hEC
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=bX926tlg
 Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
 ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1797227962;
-	b=gXfnLYxxfyZYXTB2NcMtj0B5GNjE+THmhswY8VSzLS1IIo1MWJ7f5ksGqd8YosL3mqUQ
-	 stMmvlk0JXdr7LkT5DDne0qiR/TCPxToit4YbxUPEbHV+bDFXm3+PNnpJMu3JR2lnzHyz
-	 ozf8+Bfz6MT3b0/X92IOdqXf2fo4N4pgsVs/g6/dfu9LYxw0i8hA0llHXcHzu4j/lHKFY
-	 QIL/0w4ZC0ONHNdjawPam5rj1aY7yEGblDiH0+o0T5QTWpJHn1KT5q0jJUrqhCgLAwyjc
-	 PmPE3xNm/z6LhCPNhGI40lI4ZO0dKNHjpSH0UJwU0x5SOBLXnhvXMCx96xFoHkD8JNg==
+	t=1797227985;
+	b=Adk8Q+Z6U4eK8/tPDvFBqkbNXnWCYru0vnb0OvpKqm9exghNeBnY0akOQdgQHncmY3Wk
+	 hv/UZFd3X/JJs0RjZxcsvXEgRPf4uA1TlidC5lu1Stpm96aGTXxk9emgHFhCNx9qHQ0jz
+	 Qz4G+XpWhHTveO3+aedKzWRRWZV53Sswz5cSNuqP7hWDbxzEB6IkfDNkOU3YOgKBe4FNU
+	 59uVKG6JS6yxb3yrZ+8GMGb+7CaXo4GLjsF7de/oYKuiXBNDTEjIGJ794iZikGy7TRJLS
+	 pdEzWk1jtXoDjf0t2efz5WpkHra0cCWkA2ELoUMd0UgqSkZUVYIVzRcpFKnTeTe/8AA==
 ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1797227962;
+	c=relaxed/relaxed; t=1797227985;
 	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
-	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
+	 Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
 	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
 	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=3+a1OU3l9DdF+o2R07wQbq7elrdiYVfb5BGGy6N1v2k=;
-	b=viKS501aC4rViDjArEeVhb/azF2JNceJ917GYttxFO1CNGwrjM+LObNNLeg+UaFB6ZPY
-	 e0LnXmt8KyWT/efF5dZjbHFJZ42av79WmpfsnJc+w7VqhYdmxSQuaZyDDxDyR6VpzkPLQ
-	 C0QZWg249p14NzHCmZHhVQlSruqKr+nB9lTisUvOhckzaW7FG4RXxIVJEivn6oC+TTyk4
-	 Lo7SDYgYH9W6DhDzzjAo4ycJGbF7vnru/ZooL225MwHDajVEUNFKf5PVmRLuYI/zByA32
-	 aMEVbRqS2lzfbbcbTSgU9a1v+AoIcvfnrUQ7uFiXtjcwh3ZHVrsMPTN9Aosl54onSTA==
+	bh=1nuIJ16I6sR6dQGuTqKHHxLNayMT92r/8mRIQGTCrzI=;
+	b=UeCgSOPhsP8Ti7Qgz+S3n5EF8Cnpz5YHOxS+pZkL8EcXJKDPBaOdoB3JGINJnfwZtyL9
+	 fLpMhVvIQsBW8MTIGUvZUw+dmKe3nF/a6Nb7bnEdlwgVJR4vlYmMBDml1O+uzbwJdZCTh
+	 KPwnmjtifp/aCSpkdylo0DEDwPfTgWLxtHqVRe/Mq0TM85qsEuF4f+O7W08Tv8HwciDc+
+	 qu0W5UFHNAtsW3lJfM/eFnUzYb2LTVOUZfg63T9EFiFHr3HyG0ps/5RcYXW1U/q3yVkgg
+	 PK87sHhbpSAG6PM8emyvbD60l2pzgQcKQl4BV0/I09LCkAg55tcv9fWj1VQoQSBU+/A==
 ARC-Authentication-Results: i=1; smtp.kernel.org; 
 	arc=none smtp.remote-ip=100.80.115.77
 Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id 4FB231F01563;
-	Mon, 14 Dec 2026 05:59:20 +0000 (UTC)
+	by smtp.kernel.org (Postfix) with ESMTPS id 0A9BD1F00936;
+	Mon, 14 Dec 2026 05:59:45 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797227961;
-	bh=3+a1OU3l9DdF+o2R07wQbq7elrdiYVfb5BGGy6N1v2k=;
-	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
-	b=HCdS0hECnpE/q3scK92qBPrM5LcMy2TCSC7o+L48s9PGY034duwS59Me0g8AzrJYR
-	 Je+iWkMnxju+kmrW7W9jpGkCwjo/THfDy/FSacfQq0DviRy/PbUI4wwF0pvcK5zsFI
-	 b+0FaZeeIEKq1V3LSy+cMW0ac89cwO8DpIBtVt6RgjcF4ot9WZjoSOQczI6+Lk/sCV
-	 Xb0EgbirG8t3mtJHWRTz6r8udVpusBZBrar1XAGrkogsrlsSiQSbet4ej2LF1xXyVp
-	 F0ld8RlaqL1+my75ctM8RdpuUm19xLQz6LlvRlpK8PSj7yu4OT7a18SO1bzj9eaVWD
-	 M0PAW5RV4ZvCw==
+	s=k20260515; t=1797227985;
+	bh=1nuIJ16I6sR6dQGuTqKHHxLNayMT92r/8mRIQGTCrzI=;
+	h=From:Date:Subject:To:Cc:Reply-To;
+	b=bX926tlgTz4lz9aQX6XJ4dGwxoZzgPF756iXlV+gp4IxjHoISl0Wj9eX01CxNqQyS
+	 nRzo/Kuw5pJcjdhAP9DeTJBko4PnCQFPI/lEQ5oF9KU3z3dK3uZyYyTQzHxJi79680
+	 HQrnCFFLZrLP/VL2S0xetmwoa3C6ElJYkrKUuUR4odhqNteuh6ogj5MU9ekidcHX4b
+	 61+FJ6dP1YPMrM7UlRME3PdmUxqPdTdBjhhwileiJxsjNFE1eX29zp6go+2lKLD1ik
+	 8HATg9nbwQmstp4me94/Z8LtODP38beWeyA5bN4D1a390blg65RHy7jf7l5KqVeTeC
+	 joL1ucIYj7fFw==
 Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id AF4AB539A8;
-	Mon, 14 Dec 2026 05:59:19 +0000 (UTC)
+	by lkml.kernel.org (Postfix) with ESMTP id 882FE537F3;
+	Mon, 14 Dec 2026 05:59:44 +0000 (UTC)
 From: Yong Zhang via B4 Relay <devnull+zy349931.163.com@kernel.org>
-Date: Mon, 14 Dec 2026 13:59:12 +0800
-Subject: [PATCH v10 6/7] drm/msm/dsi: reparent the DISPCC link clocks at
- runtime
+Date: Mon, 14 Dec 2026 13:59:40 +0800
+Subject: [PATCH v8] ASoC: qcom: q6apm: keep the SPF readiness wait but do
+ not log it
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -84,17 +84,20 @@ List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261214-rcg-v7-v10-6-72ee59d0d5c1@163.com>
-References: <20261214-rcg-v7-v10-0-72ee59d0d5c1@163.com>
-In-Reply-To: <20261214-rcg-v7-v10-0-72ee59d0d5c1@163.com>
-To: konradybcio@kernel.org
-Cc: Yong Zhang <zy349931@163.com>, linux-kernel@vger.kernel.org
+Message-Id: <20261214-q6apm-silent-v8-1-dfed87637e44@163.com>
+X-B4-Tracking: v=1; b=H4sIAAAAAAAA/33Ny26DMBCF4VexZs1Uvo0NrPoeVRa+TBNLCRAco
+ VQR717BqlmU7ZG+/7yg8ly4Qi9eMPNSahkH6EXbCEiXMJwZS4ZegJbaKa0s3l2YbljLlYcHhmw
+ jEQVDpKARMM38XZ577uvUCLiU+hjnn72+mG39J7QYVBi5zZRCjNG1n8qZjzTeYMss9ohaVJjIu
+ qBNJ6Xt3ikdUUKFOoUcpcvEybxTf0Q9KiTJuUueve/+vK7r+guRN27dVwEAAA==
+X-Change-ID: 20261214-q6apm-silent-ad4b555a3551
+To: srini@kernel.org, broonie@kernel.org, andersson@kernel.org
+Cc: linux-kernel@vger.kernel.org, Yong Zhang <zy349931@163.com>
 X-Mailer: b4 0.14.3
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1797227956; l=7986;
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1797227983; l=7881;
  i=zy349931@163.com; s=20261214; h=from:subject:message-id;
- bh=VeXhBOUlxko/QX75zQHUHcItm8Hs8qDS5CWyMzgniBE=;
- b=y8tStO6AmlnLWCPqNxPE2eydPL7ig4brn+TaVvY0NPSG5CgytZqcHDkfOdFiHaOoZYoVLItiC
- Av7elklR0nGCbjPHUfk8Q0P6GcuzB7lAdjR/QVEI0Rq6a1iyR2ARLim
+ bh=M4QAsCusrwNeOsdlQhX5PGTtjQ/OS5GrfvBFGb2/ktg=;
+ b=5jn5Es++7rs4l+XqeOrnA7pUVs/6ihTU1CCGdtunXiHn5l0Aob7O5Y9cVQAbMx0GBF0Hv4Dfk
+ ueh1s21TDL/CpFGOX3T5dCGfKv2RQd8aZoEcBkno8KgwBBoADRvPRBJ
 X-Developer-Key: i=zy349931@163.com; a=ed25519;
  pk=hK76ZUNMQCDoS1asHLzFDYD4z4nK3TOXKcb30dSPTVI=
 X-Endpoint-Received: by B4 Relay for zy349931@163.com/20261214 with
@@ -105,206 +108,204 @@ Content-Transfer-Encoding: 7bit
 
 From: Yong Zhang <zy349931@163.com>
 
-The DISPCC byte and pixel RCGs can only be reparented to the DSI PHY
-PLLs while the PLLs are running, and the PLLs are held in reset until
-they are prepared.  The device tree assigns the parents at probe time,
-when the PHY is still off, so the mux update cannot complete and the RCG
-keeps its previous parent.  Rate changes then fail with:
+apm_probe() sends APM_CMD_GET_SPF_STATE and ignores the result.  That
+query is not dead code: it waits for the DSP's SPF service before the
+component and its DAIs are registered.  Boards that do not use q6prm,
+such as lemans-evk and monaco-evk, have no other readiness gate, and
+registering the DAIs early makes q6apm_dai_memory_map() fail with
+-ETIMEDOUT or -EINVAL, which snd_soc_bind_card() does not retry.
 
-  disp_cc_mdss_pclk0_clk_src: rcg didn't update its configuration.
-  disp_cc_mdss_byte0_clk_src: rcg didn't update its configuration.
+While the DSP is still booting, the wait can time out, and the timeout is
+logged as an error on every such boot.  Keep the wait, but log the
+timeout of this one boot-time query at debug level.  The query from
+q6apm_is_adsp_ready() still logs timeouts as errors, so a DSP that stops
+responding after boot is still reported.
 
-Move the reparenting to dsi_link_clk_set_rate_6g().  The RCGs are marked
-with CLK_OPS_PARENT_ENABLE, so the clock framework enables the PLL around
-the mux update and around the later rate changes, after programming the
-PLL itself.  The clocks are fetched optionally, so platforms that still
-use assigned-clock-parents are not affected; the v2.9 and v2.10 hosts
-check that all four clocks are present.
+The reply to the probe-time query used to be dropped because the APR bus
+installed the service callback only after the probe returned.  That is
+fixed by "soc: qcom: apr: let drivers install their callback when
+ready"; with it, the query returns as soon as SPF answers and only the
+slow-boot case remains.
 
-A bonded DSI slave is clocked by the PLLs of the clock master.  Its
-device tree points the PLL clocks at the master PHY, so no cross-host
-pointer is needed.
-
-Tested on the Xiaomi Pad 6S Pro (sm8550), which uses bonded DSI: the
-display comes up, the RCG update messages are gone and no PLL lock
-failure is logged.
-
+Fixes: 5477518b8a0e ("ASoC: qdsp6: audioreach: add q6apm support")
 Signed-off-by: Yong Zhang <zy349931@163.com>
 ---
- drivers/gpu/drm/msm/dsi/dsi.h      |   1 -
- drivers/gpu/drm/msm/dsi/dsi_cfg.c  |   2 +-
- drivers/gpu/drm/msm/dsi/dsi_host.c | 101 +++++++++++++++++++++++--------------
- 3 files changed, 63 insertions(+), 41 deletions(-)
+Changes in v8:
+- EDITME: describe what is new in this series revision.
+- EDITME: use bulletpoints and terse descriptions.
+- Link to v7: https://lore.kernel.org/r/20261214-q6apm-silent-v7-1-50ed9c7e7799@163.com
 
-diff --git a/drivers/gpu/drm/msm/dsi/dsi.h b/drivers/gpu/drm/msm/dsi/dsi.h
-index 93c028a12..abf917453 100644
---- a/drivers/gpu/drm/msm/dsi/dsi.h
-+++ b/drivers/gpu/drm/msm/dsi/dsi.h
-@@ -98,7 +98,6 @@ int msm_dsi_host_init(struct msm_dsi *msm_dsi);
- int msm_dsi_runtime_suspend(struct device *dev);
- int msm_dsi_runtime_resume(struct device *dev);
- int dsi_link_clk_set_rate_6g(struct msm_dsi_host *msm_host);
--int dsi_link_clk_set_rate_6g_v2_9(struct msm_dsi_host *msm_host);
- int dsi_link_clk_set_rate_v2(struct msm_dsi_host *msm_host);
- int dsi_link_clk_enable_6g(struct msm_dsi_host *msm_host);
- int dsi_link_clk_enable_v2(struct msm_dsi_host *msm_host);
-diff --git a/drivers/gpu/drm/msm/dsi/dsi_cfg.c b/drivers/gpu/drm/msm/dsi/dsi_cfg.c
-index da3fe6824..ef4250713 100644
---- a/drivers/gpu/drm/msm/dsi/dsi_cfg.c
-+++ b/drivers/gpu/drm/msm/dsi/dsi_cfg.c
-@@ -285,7 +285,7 @@ static const struct msm_dsi_host_cfg_ops msm_dsi_6g_v2_host_ops = {
- };
- 
- static const struct msm_dsi_host_cfg_ops msm_dsi_6g_v2_9_host_ops = {
--	.link_clk_set_rate = dsi_link_clk_set_rate_6g_v2_9,
-+	.link_clk_set_rate = dsi_link_clk_set_rate_6g,
- 	.link_clk_enable = dsi_link_clk_enable_6g,
- 	.link_clk_disable = dsi_link_clk_disable_6g,
- 	.clk_init_ver = dsi_clk_init_6g_v2_9,
-diff --git a/drivers/gpu/drm/msm/dsi/dsi_host.c b/drivers/gpu/drm/msm/dsi/dsi_host.c
-index 78f0fd259..65585fde6 100644
---- a/drivers/gpu/drm/msm/dsi/dsi_host.c
-+++ b/drivers/gpu/drm/msm/dsi/dsi_host.c
-@@ -267,6 +267,7 @@ int dsi_clk_init_v2(struct msm_dsi_host *msm_host)
- int dsi_clk_init_6g_v2(struct msm_dsi_host *msm_host)
- {
- 	struct platform_device *pdev = msm_host->pdev;
-+	struct device *dev = &pdev->dev;
- 	int ret = 0;
- 
- 	msm_host->byte_intf_clk = msm_clk_get(pdev, "byte_intf");
-@@ -274,8 +275,35 @@ int dsi_clk_init_6g_v2(struct msm_dsi_host *msm_host)
- 		ret = PTR_ERR(msm_host->byte_intf_clk);
- 		pr_err("%s: can't find byte_intf clock. ret=%d\n",
- 			__func__, ret);
-+		return ret;
- 	}
- 
-+	/*
-+	 * The DISPCC byte and pixel RCGs can only be reparented to the DSI PHY
-+	 * PLLs while the PLLs run, so platforms that reparent them at runtime
-+	 * provide these clocks explicitly.  Older platforms rely on
-+	 * assigned-clock-parents and do not have them.
-+	 */
-+	msm_host->byte_src_clk = devm_clk_get_optional(dev, "byte_src");
-+	if (IS_ERR(msm_host->byte_src_clk))
-+		return dev_err_probe(dev, PTR_ERR(msm_host->byte_src_clk),
-+				     "failed to get byte_src clock\n");
-+
-+	msm_host->pixel_src_clk = devm_clk_get_optional(dev, "pixel_src");
-+	if (IS_ERR(msm_host->pixel_src_clk))
-+		return dev_err_probe(dev, PTR_ERR(msm_host->pixel_src_clk),
-+				     "failed to get pixel_src clock\n");
-+
-+	msm_host->dsi_pll_byte_clk = devm_clk_get_optional(dev, "dsi_pll_byte");
-+	if (IS_ERR(msm_host->dsi_pll_byte_clk))
-+		return dev_err_probe(dev, PTR_ERR(msm_host->dsi_pll_byte_clk),
-+				     "failed to get dsi_pll_byte clock\n");
-+
-+	msm_host->dsi_pll_pixel_clk = devm_clk_get_optional(dev, "dsi_pll_pixel");
-+	if (IS_ERR(msm_host->dsi_pll_pixel_clk))
-+		return dev_err_probe(dev, PTR_ERR(msm_host->dsi_pll_pixel_clk),
-+				     "failed to get dsi_pll_pixel clock\n");
-+
- 	return ret;
- }
- 
-@@ -288,25 +316,11 @@ int dsi_clk_init_6g_v2_9(struct msm_dsi_host *msm_host)
- 	if (ret)
- 		return ret;
- 
--	msm_host->byte_src_clk = devm_clk_get(dev, "byte_src");
--	if (IS_ERR(msm_host->byte_src_clk))
--		return dev_err_probe(dev, PTR_ERR(msm_host->byte_src_clk),
--				     "can't get byte_src clock\n");
--
--	msm_host->dsi_pll_byte_clk = devm_clk_get(dev, "dsi_pll_byte");
--	if (IS_ERR(msm_host->dsi_pll_byte_clk))
--		return dev_err_probe(dev, PTR_ERR(msm_host->dsi_pll_byte_clk),
--				     "can't get dsi_pll_byte clock\n");
--
--	msm_host->pixel_src_clk = devm_clk_get(dev, "pixel_src");
--	if (IS_ERR(msm_host->pixel_src_clk))
--		return dev_err_probe(dev, PTR_ERR(msm_host->pixel_src_clk),
--				     "can't get pixel_src clock\n");
--
--	msm_host->dsi_pll_pixel_clk = devm_clk_get(dev, "dsi_pll_pixel");
--	if (IS_ERR(msm_host->dsi_pll_pixel_clk))
--		return dev_err_probe(dev, PTR_ERR(msm_host->dsi_pll_pixel_clk),
--				     "can't get dsi_pll_pixel clock\n");
-+	if (!msm_host->byte_src_clk || !msm_host->pixel_src_clk ||
-+	    !msm_host->dsi_pll_byte_clk || !msm_host->dsi_pll_pixel_clk) {
-+		dev_err(dev, "missing DISPCC or DSI PHY PLL clocks\n");
-+		return -ENOENT;
-+	}
- 
- 	return 0;
- }
-@@ -386,6 +400,35 @@ int dsi_link_clk_set_rate_6g(struct msm_dsi_host *msm_host)
- 	long rounded_byte_clk_rate;
- 	int ret;
- 
-+	/*
-+	 * The DISPCC byte and pixel RCGs can only be reparented to the DSI PHY
-+	 * PLLs while the PLLs are running.  The RCGs are marked with
-+	 * CLK_OPS_PARENT_ENABLE, so the clock framework enables the PLL around
-+	 * the mux update and, later, around the rate changes, after it has
-+	 * programmed the PLL itself.
-+	 */
-+	if (msm_host->byte_src_clk && msm_host->dsi_pll_byte_clk) {
-+		ret = clk_set_parent(msm_host->byte_src_clk,
-+				     msm_host->dsi_pll_byte_clk);
-+		if (ret) {
-+			dev_err(&msm_host->pdev->dev,
-+				"Failed to parent byte_src -> dsi_pll_byte: %d\n",
-+				ret);
-+			return ret;
-+		}
-+	}
-+
-+	if (msm_host->pixel_src_clk && msm_host->dsi_pll_pixel_clk) {
-+		ret = clk_set_parent(msm_host->pixel_src_clk,
-+				     msm_host->dsi_pll_pixel_clk);
-+		if (ret) {
-+			dev_err(&msm_host->pdev->dev,
-+				"Failed to parent pixel_src -> dsi_pll_pixel: %d\n",
-+				ret);
-+			return ret;
-+		}
-+	}
-+
- 	rounded_byte_clk_rate = clk_round_rate(msm_host->byte_clk,
- 					       msm_host->byte_clk_rate);
- 	if (rounded_byte_clk_rate < 0) {
-@@ -428,26 +471,6 @@ int dsi_link_clk_set_rate_6g(struct msm_dsi_host *msm_host)
- 	return 0;
- }
- 
--int dsi_link_clk_set_rate_6g_v2_9(struct msm_dsi_host *msm_host)
--{
--	struct device *dev = &msm_host->pdev->dev;
--	int ret;
--
--	/*
--	 * DSI PHY PLLs have to be enabled to allow reparenting to them, so
--	 * cannot use assigned-clock-parents.
--	 */
--	ret = clk_set_parent(msm_host->byte_src_clk, msm_host->dsi_pll_byte_clk);
--	if (ret)
--		dev_err(dev, "Failed to parent byte_src -> dsi_pll_byte: %d\n", ret);
--
--	ret = clk_set_parent(msm_host->pixel_src_clk, msm_host->dsi_pll_pixel_clk);
--	if (ret)
--		dev_err(dev, "Failed to parent pixel_src -> dsi_pll_pixel: %d\n", ret);
--
--	return dsi_link_clk_set_rate_6g(msm_host);
--}
--
- int dsi_link_clk_enable_6g(struct msm_dsi_host *msm_host)
- {
- 	int ret;
+Changes in v6:
+- EDITME: describe what is new in this series revision.
+- EDITME: use bulletpoints and terse descriptions.
+- Link to v5: https://lore.kernel.org/r/20261214-q6apm-silent-v5-1-2cadb06d5ec3@163.com
 
+Changes in v5:
+- EDITME: describe what is new in this series revision.
+- EDITME: use bulletpoints and terse descriptions.
+- Link to v4: https://lore.kernel.org/r/20261214-q6apm-silent-v4-1-c546a2390049@163.com
+
+Changes in v4:
+- EDITME: describe what is new in this series revision.
+- EDITME: use bulletpoints and terse descriptions.
+- Link to v3: https://lore.kernel.org/r/20261214-q6apm-silent-v3-1-be8d5cabbb68@163.com
+---
+ sound/soc/qcom/qdsp6/audioreach.c | 23 ++++++++++++++++++-----
+ sound/soc/qcom/qdsp6/audioreach.h |  6 ++++++
+ sound/soc/qcom/qdsp6/q6apm.c      | 36 ++++++++++++++++++++++++++----------
+ 3 files changed, 50 insertions(+), 15 deletions(-)
+
+diff --git a/sound/soc/qcom/qdsp6/audioreach.c b/sound/soc/qcom/qdsp6/audioreach.c
+index b682a6a7e..078adef7f 100644
+--- a/sound/soc/qcom/qdsp6/audioreach.c
++++ b/sound/soc/qcom/qdsp6/audioreach.c
+@@ -590,10 +590,12 @@ void *audioreach_alloc_graph_pkt(struct q6apm *apm,
+ }
+ EXPORT_SYMBOL_GPL(audioreach_alloc_graph_pkt);
+ 
+-int audioreach_send_cmd_sync(struct device *dev, gpr_device_t *gdev,
+-			     struct gpr_ibasic_rsp_result_t *result, struct mutex *cmd_lock,
+-			     gpr_port_t *port, wait_queue_head_t *cmd_wait,
+-			     struct gpr_pkt *pkt, uint32_t rsp_opcode)
++int audioreach_send_cmd_sync_common(struct device *dev, gpr_device_t *gdev,
++					   struct gpr_ibasic_rsp_result_t *result,
++					   struct mutex *cmd_lock, gpr_port_t *port,
++					   wait_queue_head_t *cmd_wait,
++					   struct gpr_pkt *pkt, uint32_t rsp_opcode,
++					   bool silent_timeout)
+ {
+ 
+ 	struct gpr_hdr *hdr = &pkt->hdr;
+@@ -620,7 +622,10 @@ int audioreach_send_cmd_sync(struct device *dev, gpr_device_t *gdev,
+ 		rc = wait_event_timeout(*cmd_wait, (result->opcode == hdr->opcode), 5 * HZ);
+ 
+ 	if (!rc) {
+-		dev_err(dev, "CMD timeout for [%x] opcode\n", hdr->opcode);
++		if (silent_timeout)
++			dev_dbg(dev, "CMD timeout for [%x] opcode\n", hdr->opcode);
++		else
++			dev_err(dev, "CMD timeout for [%x] opcode\n", hdr->opcode);
+ 		rc = -ETIMEDOUT;
+ 	} else if (result->status > 0) {
+ 		dev_err(dev, "DSP returned error[%x] %x\n", hdr->opcode, result->status);
+@@ -634,6 +639,14 @@ int audioreach_send_cmd_sync(struct device *dev, gpr_device_t *gdev,
+ 	mutex_unlock(cmd_lock);
+ 	return rc;
+ }
++int audioreach_send_cmd_sync(struct device *dev, gpr_device_t *gdev,
++			     struct gpr_ibasic_rsp_result_t *result, struct mutex *cmd_lock,
++			     gpr_port_t *port, wait_queue_head_t *cmd_wait,
++			     struct gpr_pkt *pkt, uint32_t rsp_opcode)
++{
++	return audioreach_send_cmd_sync_common(dev, gdev, result, cmd_lock, port,
++					       cmd_wait, pkt, rsp_opcode, false);
++}
+ EXPORT_SYMBOL_GPL(audioreach_send_cmd_sync);
+ 
+ int audioreach_graph_send_cmd_sync(struct q6apm_graph *graph, struct gpr_pkt *pkt,
+diff --git a/sound/soc/qcom/qdsp6/audioreach.h b/sound/soc/qcom/qdsp6/audioreach.h
+index 587f14ce7..fac562f43 100644
+--- a/sound/soc/qcom/qdsp6/audioreach.h
++++ b/sound/soc/qcom/qdsp6/audioreach.h
+@@ -1030,6 +1030,12 @@ int audioreach_send_cmd_sync(struct device *dev, gpr_device_t *gdev,
+ 			     struct mutex *cmd_lock, gpr_port_t *port,
+ 			     wait_queue_head_t *cmd_wait,
+ 			     struct gpr_pkt *pkt, uint32_t rsp_opcode);
++int audioreach_send_cmd_sync_common(struct device *dev, gpr_device_t *gdev,
++				    struct gpr_ibasic_rsp_result_t *result,
++				    struct mutex *cmd_lock, gpr_port_t *port,
++				    wait_queue_head_t *cmd_wait,
++				    struct gpr_pkt *pkt, uint32_t rsp_opcode,
++				    bool silent_timeout);
+ int audioreach_graph_send_cmd_sync(struct q6apm_graph *graph,
+ 				   struct gpr_pkt *pkt,
+ 				   uint32_t rsp_opcode);
+diff --git a/sound/soc/qcom/qdsp6/q6apm.c b/sound/soc/qcom/qdsp6/q6apm.c
+index 4cb597d73..38992a8ce 100644
+--- a/sound/soc/qcom/qdsp6/q6apm.c
++++ b/sound/soc/qcom/qdsp6/q6apm.c
+@@ -29,15 +29,22 @@ struct apm_graph_mgmt_cmd {
+ 
+ static struct q6apm *g_apm;
+ 
+-int q6apm_send_cmd_sync(struct q6apm *apm, struct gpr_pkt *pkt,
+-			uint32_t rsp_opcode)
++static int q6apm_send_cmd_sync_common(struct q6apm *apm, struct gpr_pkt *pkt,
++				      uint32_t rsp_opcode, bool may_timeout)
+ {
+ 	gpr_device_t *gdev = apm->gdev;
+ 
+ 	pkt->hdr.dest_domain = audioreach_gpr_dest_domain(gdev);
+ 
+-	return audioreach_send_cmd_sync(&gdev->dev, gdev, &apm->result, &apm->lock,
+-					NULL, &apm->wait, pkt, rsp_opcode);
++	return audioreach_send_cmd_sync_common(&gdev->dev, gdev, &apm->result,
++					      &apm->lock, NULL, &apm->wait, pkt,
++					      rsp_opcode, may_timeout);
++}
++
++int q6apm_send_cmd_sync(struct q6apm *apm, struct gpr_pkt *pkt,
++			uint32_t rsp_opcode)
++{
++	return q6apm_send_cmd_sync_common(apm, pkt, rsp_opcode, false);
+ }
+ 
+ static struct audioreach_graph *q6apm_get_audioreach_graph(struct q6apm *apm, uint32_t graph_id)
+@@ -142,24 +149,33 @@ static void q6apm_put_audioreach_graph(struct kref *ref)
+ }
+ 
+ 
+-static int q6apm_get_apm_state(struct q6apm *apm)
++static int q6apm_get_apm_state(struct q6apm *apm, bool quiet)
+ {
+ 	struct gpr_pkt *pkt __free(kfree) = audioreach_alloc_apm_cmd_pkt(0,
+ 								APM_CMD_GET_SPF_STATE, 0);
+ 	if (IS_ERR(pkt))
+ 		return PTR_ERR(pkt);
+ 
+-	q6apm_send_cmd_sync(apm, pkt, APM_CMD_RSP_GET_SPF_STATE);
++	/*
++	 * This query also serves as a DSP readiness check, and the DSP may
++	 * still be booting when it is sent; a timeout here is expected.
++	 */
++	q6apm_send_cmd_sync_common(apm, pkt, APM_CMD_RSP_GET_SPF_STATE, quiet);
+ 
+ 	return apm->state;
+ }
+ 
+ bool q6apm_is_adsp_ready(void)
+ {
+-	if (g_apm)
+-		return q6apm_get_apm_state(g_apm);
++	struct q6apm *apm = g_apm;
++
++	if (!apm)
++		return false;
++
++	if (q6apm_get_apm_state(apm, false))
++		return false;
+ 
+-	return false;
++	return apm->state > 0;
+ }
+ EXPORT_SYMBOL_GPL(q6apm_is_adsp_ready);
+ 
+@@ -906,7 +922,7 @@ static int apm_probe(gpr_device_t *gdev)
+ 	dev_set_drvdata(dev, apm);
+ 	g_apm = apm;
+ 
+-	q6apm_get_apm_state(apm);
++	q6apm_get_apm_state(apm, true);
+ 
+ 	ret = snd_soc_register_component(dev, &q6apm_audio_component, NULL, 0);
+ 	if (ret < 0) {
+
+---
+base-commit: 09a36f3815fa2b8b490d085bd52abe1817fe9b25
+change-id: 20261214-q6apm-silent-ad4b555a3551
+
+Best regards,
 -- 
-2.56.1
+Yong Zhang <zy349931@163.com>
 
 
