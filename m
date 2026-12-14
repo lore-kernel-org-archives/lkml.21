@@ -1,84 +1,57 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=156.67.10.101
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797263595;
-	b=ZE2Qg8ylV9VQRbGCuyyJbnL1lg29g3tdmQPofcDj1cYByCnoOBsW5y/zPy0hYuh0HeBz
-	 nFzweuD7+sUvdTCuiQdv6M0wAg8EfD7EJFXokLU5Nvbq7ioBsB37zgGS1SJecgkPP4l+W
-	 Bn4klwES2KQbu7Lx2GYpT2+rb4hEAp6dHYtnjo+HUVvCSB2tMSjqlFHOb9fSnldBFKzMZ
-	 lD3KmzGuWIZ55YtsHc+dMBnwvTyWZLj+HVYWlInLj18eNA7excmq5y4fF8TZXetD2EOXD
-	 527VTG9MDXu1J8BXQYVw6kwUVZW14s7/0GeI0eoJ5e4nJMCw5ni/5ZZTb6H56n792Qg==
+	t=1797263617;
+	b=yusHplkofhKIZ/yBMz0oj6DNUNCv5yYEedvUh6celyj/FU69aJpN4YooOe+/XRxxn+mQ
+	 HI0wQcVUtEBHZEq3EJwNeosnuQASpfQuS+2uI6ACSauOeisg7ra9xWGGHg+/AfUtrBB+J
+	 W6mPFBFG32/6y1brABOkEoffRL0jlVKvCTJhkeef0riOqGnWikbW6XDv0CQ7a14A9iISP
+	 TPNc8rmBGEAsTCkOz5MKKSRM7YIcJnlwRVJLz+LuXzHCqII3HXt5Utzt1OT1YgbBDUYQk
+	 K8usSSb5oHlL7DFqAjySrkOgbbLKdPxlKOmMq2nRlzV0OQyCLd+gbuACJpXlcXTe0wA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797263595;
-	h=DMARC-Filter:DKIM-Signature:Received:Date:From:To:Cc:Subject:
-	 Message-ID:References:MIME-Version:Content-Type:Content-Disposition:
-	 In-Reply-To;
-	bh=0odIshNZeHJZg26wmUna1Yjlo5/r2CRf63fPbXl+oNI=;
-	b=DZrqPVDYINOhmLD6W8PTaqrNYri7prsCGc+bJxcm3SQSc3wV5KOVHcNy8IzXSTjyWc0M
-	 /rLYrekLz7y4nIfh635hPHUehI75el9gmqQVtd33fprRGKnoWvmHEr45AO3dcO89rtB7h
-	 JJW9reg/9YDnOvFq6Dje5j/kH1k7SOUxeT3oQRooRvkC6bf3aFtiXQ6NHhmIMarbLx5FZ
-	 kUAexHcvzTlOMdpJy+syWTi6k4GluGwbRd0zJOjrMPOa+ix/ssNe0lT/BPqufxToMj5P0
-	 VFJ47jubZ55n3xmWVCto1O1fNYy57SLwjBJduADqMrVXbN489NuT+nsd7OkX+AeM2EQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797263617;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
+	 MIME-Version:Date;
+	bh=jTV97+GQwnblARyuklbUyxMbCwYTlKa2EMlZwDjb7pY=;
+	b=rfDrQ2XvDdJfTLOm8T5DMa/uR88TJ/DjRrGUc58a5MNYIxqxo3tq32kXUeqnO10TleEe
+	 05fpSFs3Yqhe4L4QK2ihNVfhJI2p3G1u4T1LZHVZUE+A1ewl1Hs6IVk5IPwoebvOxr/8d
+	 CKrWItf6MHFZGC2tslS57dYQ8/uE4QJhZAmWDZ5YvFnaT9kqAn8l0lUv736cthEeWrClv
+	 1RU2lkFinDZEmfLvBQ4sAMaA9jsaicShT+MAYPRiel7wMkNbjvmCANrDNrgiLy4lBO/mC
+	 ZQFT+S3jYyBOYseCeLcM5OC21/7pVN5++6polmtLxp4NjhZM1DbFYhMhd77h/hRqhcQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=lunn.ch;
-	spf=pass smtp.mailfrom=lunn.ch;
-	dkim=pass header.d=lunn.ch header.i=@lunn.ch header.a=rsa-sha256 header.s=20171124 header.b=MLVkvWxG;
-	arc=none smtp.remote-ip=156.67.10.101
-Received: from vps0.lunn.ch (vps0.lunn.ch [156.67.10.101])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="I1kpLI/d";
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange ECDHE (prime256v1) server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D874A606A31D;
-	Mon, 14 Dec 2026 15:53:14 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D874A606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=lunn.ch
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=lunn.ch
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5ADC0606A31D;
+	Mon, 14 Dec 2026 15:53:37 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=lunn.ch header.i=@lunn.ch header.a=rsa-sha256 header.s=20171124 header.b=MLVkvWxG
-DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed; d=lunn.ch;
-	s=20171124; h=In-Reply-To:Content-Disposition:Content-Type:MIME-Version:
-	References:Message-ID:Subject:Cc:To:From:Date:From:Sender:Reply-To:Subject:
-	Date:Message-ID:To:Cc:MIME-Version:Content-Type:Content-Transfer-Encoding:
-	Content-ID:Content-Description:Content-Disposition:In-Reply-To:References;
-	bh=0odIshNZeHJZg26wmUna1Yjlo5/r2CRf63fPbXl+oNI=; b=MLVkvWxGhNts9bjIv//moRXop3
-	pyaaBLbBhQJF1VbaoFZ6aJxZbvbilOqVPJIYeBRz6mMKartDYhwmBozlG5bb0bXP5Q3FQtNPc8fun
-	4YtE1JlAQGixk03eDuJtMNlPU9LkvcD3TeZKcjYcX9YF6W2MdYGMenxuQMrFLKsX9rWQ=;
-Received: from andrew by vps0.lunn.ch with local (Exim 4.94.2)
-	(envelope-from <andrew@lunn.ch>)
-	id 1xd8M1-00577S-NW; Mon, 14 Dec 2026 16:52:45 +0100
-Date: Mon, 14 Dec 2026 16:52:45 +0100
-From: Andrew Lunn <andrew@lunn.ch>
-To: Gleb Pesin <dormancygrace@gmail.com>
-Cc: Heiner Kallweit <hkallweit1@gmail.com>,
-	Russell King <linux@armlinux.org.uk>,
-	"David S. Miller" <davem@davemloft.net>,
-	Eric Dumazet <edumazet@kernel.org>,
-	Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>,
-	Daniel Golle <daniel@makrotopia.org>,
-	Qingfang Deng <dqfext@gmail.com>,
-	SkyLake Huang <SkyLake.Huang@mediatek.com>,
-	Matthias Brugger <matthias.bgg@gmail.com>,
-	AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>,
-	Vladimir Oltean <olteanv@gmail.com>,
-	Willem de Bruijn <willemb@google.com>,
-	Simon Horman <horms@kernel.org>,
-	"Chester A. Unal" <chester.a.unal@arinc9.com>,
-	Felix Fietkau <nbd@nbd.name>, Lorenzo Bianconi <lorenzo@kernel.org>,
-	Andrew Lunn <andrew+netdev@lunn.ch>, Rob Herring <robh@kernel.org>,
-	Krzysztof Kozlowski <krzk+dt@kernel.org>,
-	Conor Dooley <conor+dt@kernel.org>,
-	=?utf-8?B?QXLEsW7DpyDDnE5BTA==?= <arinc.unal@arinc9.com>,
-	Landen Chao <Landen.Chao@mediatek.com>,
-	Sean Wang <sean.wang@mediatek.com>,
-	Philipp Zabel <p.zabel@pengutronix.de>,
-	linux-kernel@vger.kernel.org, netdev@vger.kernel.org,
-	linux-arm-kernel@lists.infradead.org,
-	linux-mediatek@lists.infradead.org, devicetree@vger.kernel.org
-Subject: Re: [PATCH RFC net-next v5 1/8] net: phy: add a driver for the
- MT7620 embedded PHYs
-Message-ID: <ad2a077c-693b-400e-8f58-8b7879a9d1aa@lunn.ch>
-References: <20261213-mt7620-dsa-rfc-draft-20261208-v5-0-04f79bebed10@gmail.com>
- <20261213-mt7620-dsa-rfc-draft-20261208-v5-1-04f79bebed10@gmail.com>
- <af1e2928-07e2-4963-a326-8254076cd265@lunn.ch>
- <CAKb52UR1XUjj8W00o4tF8RvX=nkYpdCTL=NvT7KjHe=2CzZ9dg@mail.gmail.com>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=I1kpLI/d
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id ED06E1F00936;
+	Mon, 14 Dec 2026 15:53:36 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797263617;
+	bh=jTV97+GQwnblARyuklbUyxMbCwYTlKa2EMlZwDjb7pY=;
+	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+	b=I1kpLI/dVUlY6oyHnP4or0CosjGKzCZ4MmHkyVyw5Rnnv3WIJSWQ9hA0gzB90PaZM
+	 4B+SDMbTd/AcBZcAUnCyTwNXZs/uPjtPHHn0qno2Dcb+63t3xoc0QI2ZT1iid7xSb4
+	 mWbvuwYT9mbwyqV6eKGvddfLJGlUfMzbHvB/ui4riL9dJnt9YHpqURnMfGmUaR7JBI
+	 wn6WQ8mj5dSSOoIQUzWHpRxL653VbqOmSYhxTJqmsFhW/1Sy7Y/f1wV84tyti63cL5
+	 wZEqAdjUKKfVn4G5E4D5AIjPNnXS99L37reICVOfwNXU13sMy+RJPmVLsPxT1YoCMT
+	 IdlIbTXFtR/Rg==
+Message-ID: <sashiko-outbox-268935@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH v16 23/58] sched: Make deadline policy changes wait for
+ a cpuset attach
+Reply-To: sashiko-reviews@lists.linux.dev
+To: "Mathieu Desnoyers" <mathieu.desnoyers@efficios.com>
+Cc: linux-rt-devel@lists.linux.dev, tj@kernel.org, hannes@cmpxchg.org, mkoutny@suse.com, linux-kernel@vger.kernel.org
+In-Reply-To: <65065a9b13bd7cb5fe89a117d354fc55a993b387.1797258820.git.mathieu.desnoyers@efficios.com>
+References: <cover.1797258819.git.mathieu.desnoyers@efficios.com>
+ <65065a9b13bd7cb5fe89a117d354fc55a993b387.1797258820.git.mathieu.desnoyers@efficios.com>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -88,14 +61,64 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <CAKb52UR1XUjj8W00o4tF8RvX=nkYpdCTL=NvT7KjHe=2CzZ9dg@mail.gmail.com>
+Date: Mon, 14 Dec 2026 15:53:36 +0000
 
-> Yes. I added the retry logic in v5 after Sashiko's review of v4.
+Thank you for your contribution! Sashiko AI review found 1 potential
+issue to consider:
+- [Low] cgroup/cpuset: data race on attach_ctx.in_progress in
+  cpuset_lock_no_attach()
+--
 
-I will ask around, see if we can bias the LLM to see these sorts of
-bus errors as fatal, no recovery possible, because this keeps coming
-up again and again.
+commit 397a347529700fa296fae25f63cda55c62c110ed
+Author: Mathieu Desnoyers <mathieu.desnoyers@efficios.com>
 
-      Andrew
+sched: Make deadline policy changes wait for a cpuset attach
+
+This commit adds cpuset_lock_no_attach() and uses it in
+__sched_setscheduler() so SCHED_DEADLINE policy changes wait for any
+in-progress cpuset attach to finish before acquiring cpuset_mutex.
+
+> diff --git a/kernel/cgroup/cpuset.c b/kernel/cgroup/cpuset.c
+> index e5176ec7091f7..7fb44094c31f4 100644
+> --- a/kernel/cgroup/cpuset.c
+> +++ b/kernel/cgroup/cpuset.c
+> @@ -379,6 +379,34 @@ static void wait_attach_done_lock(void)
+>  	}
+>  }
+> =20
+[ ... ]
+> +int cpuset_lock_no_attach(bool killable)
+> +{
+> +	if (!killable) {
+> +		wait_attach_done_lock();
+> +		return 0;
+> +	}
+> +	for (;;) {
+> +		mutex_lock(&cpuset_mutex);
+> +		if (!attach_ctx.in_progress)
+> +			return 0;
+> +		mutex_unlock(&cpuset_mutex);
+> +		if (wait_event_killable(cpuset_attach_wq,
+> +					attach_ctx.in_progress =3D=3D 0))
+> +			return -EINTR;
+
+[Severity: Low]
+Does this wait_event_killable() condition introduce a data race on
+attach_ctx.in_progress?
+
+cpuset_lock_no_attach() drops cpuset_mutex before reading
+attach_ctx.in_progress without READ_ONCE() or data_race(), while
+cpuset_can_attach() and dec_attach_in_progress_locked() modify it with plain
+increments and decrements under cpuset_mutex.
+
+When a SCHED_DEADLINE policy change waits on a concurrent cpuset attach und=
+er
+CONFIG_KCSAN, this triggers a KCSAN data-race report, even though the loop
+re-checks the counter after re-acquiring cpuset_mutex.
+
+Wrapping the lockless hint read in data_race(), or using READ_ONCE() here
+with WRITE_ONCE() on the locked updates, would avoid the KCSAN warning.
+
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/cover.1797258819.gi=
+t.mathieu.desnoyers@efficios.com?part=3D23
