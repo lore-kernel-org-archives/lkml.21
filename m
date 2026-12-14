@@ -1,88 +1,58 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=198.175.65.13
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=117.135.210.5
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797223258;
-	b=YHuE6wHMTpsWUe6q/2SshD1jRE68v42OxKgp+iq70UBEOYGYuVyUE22ig9XALlWQ5K5q
-	 AxK56jRFOs0/+FFrRutIqeOlFBGolIUomE4yyEguhLJGakrVdb9J7gcHbP5jBaZCm3Iw0
-	 cfMiwPSgme1bfkMqoEAOYX9PNr1E8P6On7WyWgb2lMF5AApr/73uQ80ZKTPqzv0tObRBS
-	 9MHhPrNPNTrSycynHmUDnNqBsaoqJszhBetLcqdL8K8/6TYt080+3jsN2IpFzIIRlePKe
-	 t7S67ymI823oKPgJk1nUvVDjPaIaNa2yhkKBS0IMLXcbqMxGgImhcGNPfmojgxCzKpw==
+	t=1797223257;
+	b=aqMCu/QjXqjfceGQxEwa5zOKR/PIbmqcc4VPtv7OCtUWZ/V3qWU4Z7e/2y21fLlSIAEu
+	 OeHzCshIzASb3PEHHAw7+cZv2KuRN3BAjK0s7//N/2jvIIASc6HU58MeUOco8iK3CYeWB
+	 aEwb6H1w0UXI4f3A8SaMPSqGy/eb50y7ypsDrpQenTvsl9PPPoRvWJxC5FhDxG7A1raLN
+	 5nl08itp5EZfsqsJoYV8RK2blUqfDpJ11piv5ZZK/KY7p2jvjU17YOFgleeJtzUPZnB45
+	 LsR2+Xf5ZDJhfFMEIlkK9Lswzwis5EijyyQzmF3I0uGLWRoqBqjIbfBoHzSicyDhEgg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797223258;
-	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
-	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
-	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Received:Date:From:To:
-	 Cc:Subject:Message-ID:References:MIME-Version:Content-Type:
-	 Content-Disposition:In-Reply-To;
-	bh=QdWGIt5KiC7dlKj8/2JFgormHqKvd1sK2NZlOWDNwOo=;
-	b=zYpZxyX26Osh0Z2e3yUKDIRAvNw4BIG4COYYhNrAYeIU2ERaR34tJ+KqK6Y/rlvWeLw6
-	 pXyy5CdSVcs9A/LwGDJJdZtcT+zsJ4WFsr674/KWHXmy00QZReUkbhu1qwEAMDSlUOKoF
-	 t0szGF4RZn6zRffHQ0a3XU5dCQcRfLkBkYRywpnbvERnLHAHGgQzlIBPs1qOkESSPpk9b
-	 7+jXH5SX50i3k0Tr0Gw1730C7DIxUY/bPyvV+AZgMf1UVtBpsyfIPtpxUNF1KseeQECzV
-	 miGfyG5+dnLoQgXs3pfVHfWK+J8SjK91hyoV6k4HDzN0LpElKM65Fql0TtdVuL+8rhA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797223257;
+	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
+	 Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding:
+	 X-CM-TRANSID:X-Coremail-Antispam:X-CM-SenderInfo;
+	bh=c6B7UHIZDc6B1/+ghpeeCzdPIiOnTxl2/LXKheU+mx8=;
+	b=m3UyUhZTn64DPT0fmYXWoVKssmgTZje+xVFpNMd6UvcMfdB7rjBeA2UcydT6czYuMlmd
+	 1yRuZRPYY4DFqJv6M9mbJnzh78X5eBqNbkggvGmk0XBNDzWh/+dhXq8/WKKQWz556UsOu
+	 MwXjpVFddA9HwkQUYn/pj80NioEXLm3LVx51nXRLZS6eXCMOb6ZVMbPGzt5tfQV5Yqqbo
+	 x/2zUAuPU2k/79cKxInhqT/8Jfo3B3eJ6NfAW3mFRlApavmMthF6IS8wWTNSQj2Jfnzva
+	 XpNCcY8A6Gc8BtWbTdDjc5QrlLNKEBu6S/Nr6W0ySr6SeWQw9G8ApQXBAYPHViPdjbw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=intel.com;
-	spf=pass smtp.mailfrom=intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b="NC/NIpXv";
-	arc=none smtp.remote-ip=198.175.65.13
-Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.13])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+	dmarc=pass header.from=163.com;
+	spf=pass smtp.mailfrom=163.com;
+	dkim=pass header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=FpQ6cH4z;
+	arc=none smtp.remote-ip=117.135.210.5
+Received: from m16.mail.163.com (m16.mail.163.com [117.135.210.5])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E786D606A327;
-	Mon, 14 Dec 2026 04:40:56 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E786D606A327
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CE8A0606A31D;
+	Mon, 14 Dec 2026 04:40:53 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org CE8A0606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=163.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=163.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=NC/NIpXv
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1797223257; x=1828759257;
-  h=date:from:to:cc:subject:message-id:references:
-   mime-version:in-reply-to;
-  bh=QdWGIt5KiC7dlKj8/2JFgormHqKvd1sK2NZlOWDNwOo=;
-  b=NC/NIpXvrMj4ef/mhvnMf06ouAWatabiwqcld2cWk5zAiczqzhH6URIy
-   tuV4VbyHAL75oSvfxe0vStjlji0WSCIXexqgkC05+2uSIziGy6N9OEDVa
-   bzdzkXNnL9PXQUFT73U+1FGqWlW9qOZBLLkTkwxBGHb1mSQniFS1MMZQF
-   ICpTZGbCVRyT2pvvGH6XFJ6T/xfdZh5WzwmaDG/eO9oXAc2jHessgtHoJ
-   Ynhq41swdoYJEY/U6i1wnD0szgOmGJdvFW/OfykA7nONWPP9Xr+OUkraj
-   DAAtkeyLTG6tVd4vDC9hOnkd7zzfCIH0z6VvJc975M0c4deC9mZkSEg1/
-   w==;
-X-CSE-ConnectionGUID: 0jXKPGjDRG2vLMumX6CRQQ==
-X-CSE-MsgGUID: 9xLA6sVDS8mekZJepvn0Tg==
-X-IronPort-AV: E=McAfee;i="6800,10657,11995"; a="6149115"
-X-IronPort-AV: E=Sophos;i="6.29,98,1794902400"; 
-   d="scan'208";a="6149115"
-Received: from fmviesa007.fm.intel.com ([10.60.135.147])
-  by orvoesa105.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 13 Dec 2026 20:40:56 -0800
-X-CSE-ConnectionGUID: IJvSZt9KRsKJITqy53idhw==
-X-CSE-MsgGUID: dghu0cKBRrqgLM8tSO0Z2g==
-X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="6.29,98,1794902400"; 
-   d="scan'208";a="16668436"
-Received: from lkp-server01.sh.intel.com (HELO 3622045badba) ([10.239.97.150])
-  by fmviesa007.fm.intel.com with ESMTP; 13 Dec 2026 20:40:52 -0800
-Received: from kbuild by 3622045badba with local (Exim 4.98.2)
-	(envelope-from <lkp@intel.com>)
-	id 1xcxrk-00000000G0d-3qxp;
-	Mon, 14 Dec 2026 04:40:48 +0000
-Date: Mon, 14 Dec 2026 12:40:44 +0800
-From: kernel test robot <lkp@intel.com>
-To: Venkat Yadlapati via B4 Relay <devnull+venkat.yadlapati.yahoo.com@kernel.org>,
-	Yong Wu <yong.wu@mediatek.com>,
-	Krzysztof Kozlowski <krzk@kernel.org>,
-	Rob Herring <robh@kernel.org>, Conor Dooley <conor+dt@kernel.org>,
-	Matthias Brugger <matthias.bgg@gmail.com>,
-	AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>,
-	"Joerg Roedel (AMD)" <joro@8bytes.org>,
-	Will Deacon <will@kernel.org>, Robin Murphy <robin.murphy@arm.com>
-Cc: oe-kbuild-all@lists.linux.dev, linux-mediatek@lists.infradead.org,
-	linux-kernel@vger.kernel.org, devicetree@vger.kernel.org,
-	linux-arm-kernel@lists.infradead.org, iommu@lists.linux.dev,
-	phone-devel@vger.kernel.org,
-	Venkat Yadlapati <venkat.yadlapati@yahoo.com>
-Subject: Re: [PATCH 4/4] iommu/mediatek: Add MT6983 support
-Message-ID: <20261214123133.gn4E7eZ1-lkp@intel.com>
-References: <20261213-aries-iommu-v1-4-707362ad3b10@yahoo.com>
+	dkim=pass (1024-bit key, unprotected) header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=FpQ6cH4z
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=163.com;
+	s=s110527; h=From:To:Subject:Date:Message-ID:MIME-Version; bh=c6
+	B7UHIZDc6B1/+ghpeeCzdPIiOnTxl2/LXKheU+mx8=; b=FpQ6cH4zg8m8rl/nZo
+	AMMX2Mn096Jo6sBk2VR0427KMbtUbU/y3/HhlS7LYe3zg0bCBhEoy8ij0DPCEK+0
+	S+WMZjSqjKxN6jf/wdX5ssaOgXkwBPX7ajgkp/1iJXpIDNy9TRpCoCp4vm2SVd+t
+	2T7O+9EjVuSraRVmhb+8mkp0k=
+Received: from user-VMware-Virtual-Platform.localdomain (unknown [])
+	by gzga-smtp-mtada-g0-0 (Coremail) with SMTP id _____wD3P0w4cx9rx54gPg--.41579S2;
+	Mon, 14 Dec 2026 12:40:24 +0800 (CST)
+From: Ziheng Wei <zihengw03@163.com>
+To: Lachlan Hodges <lachlan.hodges@morsemicro.com>,
+	Dan Callaghan <dan.callaghan@morsemicro.com>,
+	Johannes Berg <johannes@sipsolutions.net>
+Cc: Arien Judge <arien.judge@morsemicro.com>,
+	linux-wireless@vger.kernel.org,
+	linux-kernel@vger.kernel.org
+Subject: [PATCH v2] wifi: mm81x: fix multicast filter count truncation and allocation overflow
+Date: Mon, 14 Dec 2026 12:40:23 +0800
+Message-ID: <20261214044023.209167-1-zihengw03@163.com>
+X-Mailer: git-send-email 2.43.0
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -92,58 +62,114 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261213-aries-iommu-v1-4-707362ad3b10@yahoo.com>
+Content-Transfer-Encoding: 8bit
+X-CM-TRANSID:_____wD3P0w4cx9rx54gPg--.41579S2
+X-Coremail-Antispam: 1Uf129KBjvJXoWxCr43KF4xKF1xZF4xXr48Crg_yoWrWFWDpF
+	1ak34Utr4kJF1UGwsxJa12kF1Fqan8Jrya9FWxK3sY9F1jqrsxCanrWrW5ta4kZr4xX3yU
+	XrWq9Fn8AanIq3DanT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
+	9KBjDUYxBIdaVFxhVjvjDU0xZFpf9x07juc_-UUUUU=
+X-CM-SenderInfo: p2lkv0ljzqjqqrwthudrp/xtbC7hqN3WsfczqL5QAA33
 
-Hi Venkat,
+mm81x_mac_ops_prepare_multicast() stores netdev_hw_addr_list_count()
+and the computed allocation length in u16 variables before checking
+addr_count > MCAST_FILTER_COUNT_MAX:
 
-kernel test robot noticed the following build warnings:
+1. With 16383 entries, len wraps to 0; kzalloc(0) returns ZERO_SIZE_PTR
+   and writing filter->count = 0 faults.
+2. With 65536 entries, u16 addr_count truncates to 0, passing the bounds
+   check after allocating only sizeof(*filter) while the subsequent
+   netdev_hw_addr_list_for_each() writes all list entries out of bounds.
+3. MCAST_FILTER_COUNT_MAX evaluates to 256 while struct
+   mm81x_mcast_filter.count is a u8, allowing count to wrap to 0 at 256.
 
-[auto build test WARNING on b9e6e52465c9671bf006314041a9f8fd5277f9b1]
+Keep addr_count as int, cap MCAST_FILTER_COUNT_MAX at U8_MAX, validate
+addr_count before allocating, and size the valid buffer with struct_size().
 
-url:    https://github.com/intel-lab-lkp/linux/commits/Venkat-Yadlapati-via-B4-Relay/dt-bindings-memory-mediatek-smi-Add-MT6983/20261213-140409
-base:   b9e6e52465c9671bf006314041a9f8fd5277f9b1
-patch link:    https://lore.kernel.org/r/20261213-aries-iommu-v1-4-707362ad3b10%40yahoo.com
-patch subject: [PATCH 4/4] iommu/mediatek: Add MT6983 support
-config: nios2-allmodconfig (https://download.01.org/0day-ci/archive/20261214/20261214123133.gn4E7eZ1-lkp@intel.com/config)
-compiler: nios2-linux-gcc (GCC) 11.5.0
-reproduce (this is a W=1 build): (https://download.01.org/0day-ci/archive/20261214/20261214123133.gn4E7eZ1-lkp@intel.com/reproduce)
+Compile-tested only on x86_64 with CONFIG_MM81X=m.
 
-If you fix the issue in a separate patch/commit (i.e. not just a new version of
-the same patch/commit), kindly add following tags
-| Reported-by: kernel test robot <lkp@intel.com>
-| Closes: https://lore.kernel.org/oe-kbuild-all/20261214123133.gn4E7eZ1-lkp@intel.com/
+Fixes: b1906cea00b0 ("wifi: mm81x: add mm81x Wi-Fi HaLow driver")
+Signed-off-by: Ziheng Wei <zihengw03@163.com>
+---
+v1 -> v2:
+- Reorder local variable declarations in mm81x_mac_ops_prepare_multicast()
+  in reverse xmas tree order (Lachlan Hodges).
+- Trim commit message testing note as requested (Lachlan Hodges).
 
-All warnings (new ones prefixed by >>):
+v1: https://lore.kernel.org/r/20261130103245.1383760-1-zihengw03@163.com
+ drivers/net/wireless/morsemicro/mm81x/mac.c | 39 ++++++++++++---------
+ 1 file changed, 22 insertions(+), 17 deletions(-)
 
->> drivers/iommu/mtk_iommu.c:2073:24: warning: conversion from 'long long unsigned int' to 'unsigned int' changes value from '4563402752' to '268435456' [-Woverflow]
-    2073 |         { .iova_base = 0x110000000ULL, .size = SZ_512M },
-         |                        ^~~~~~~~~~~~~~
-   drivers/iommu/mtk_iommu.c:2074:24: warning: conversion from 'long long unsigned int' to 'unsigned int' changes value from '5100273664' to '805306368' [-Woverflow]
-    2074 |         { .iova_base = 0x130000000ULL, .size = SZ_512M },
-         |                        ^~~~~~~~~~~~~~
-   drivers/iommu/mtk_iommu.c:2075:24: warning: conversion from 'long long unsigned int' to 'unsigned int' changes value from '5637144576' to '1342177280' [-Woverflow]
-    2075 |         { .iova_base = 0x150000000ULL, .size = SZ_256M },
-         |                        ^~~~~~~~~~~~~~
-   drivers/iommu/mtk_iommu.c:2076:24: warning: conversion from 'long long unsigned int' to 'unsigned int' changes value from '5905580032' to '1610612736' [-Woverflow]
-    2076 |         { .iova_base = 0x160000000ULL, .size = SZ_256M },
-         |                        ^~~~~~~~~~~~~~
+diff --git a/drivers/net/wireless/morsemicro/mm81x/mac.c b/drivers/net/wireless/morsemicro/mm81x/mac.c
+index cd0bb4d21acf..98d706663e6c 100644
+--- a/drivers/net/wireless/morsemicro/mm81x/mac.c
++++ b/drivers/net/wireless/morsemicro/mm81x/mac.c
+@@ -10,6 +10,8 @@
+ #include <net/ieee80211_radiotap.h>
+ #include <asm/div64.h>
+ #include <linux/kernel.h>
++#include <linux/limits.h>
++#include <linux/overflow.h>
+ #include "hif.h"
+ #include "mac.h"
+ #include "bus.h"
+@@ -21,7 +23,7 @@
+  * the command does not exceed page/MTU size. This will be far greater than
+  * the number of filters supported by the firmware.
+  */
+-#define MCAST_FILTER_COUNT_MAX (1024 / sizeof(filter->addr_list[0]))
++#define MCAST_FILTER_COUNT_MAX min_t(int, 1024 / sizeof(__le32), U8_MAX)
+ 
+ /* Calculate average RSSI for Rx status */
+ #define CALC_AVG_RSSI(_avg, _sample) ((((_avg) * 9 + (_sample)) / 10))
+@@ -1612,29 +1614,32 @@ static void mm81x_mac_ops_bss_info_changed(struct ieee80211_hw *hw,
+ static u64 mm81x_mac_ops_prepare_multicast(struct ieee80211_hw *hw,
+ 					   struct netdev_hw_addr_list *mc_list)
+ {
+-	struct mm81x *mors = hw->priv;
++	int addr_count = netdev_hw_addr_list_count(mc_list);
+ 	struct mm81x_mcast_filter *filter;
++	struct mm81x *mors = hw->priv;
+ 	struct netdev_hw_addr *addr;
+-	u16 addr_count = netdev_hw_addr_list_count(mc_list);
+-	u16 len = sizeof(*filter) + addr_count * sizeof(filter->addr_list[0]);
++	size_t len;
++
++	if (addr_count < 0 || addr_count > MCAST_FILTER_COUNT_MAX) {
++		dev_warn(mors->dev,
++			 "Multicast filtering disabled - too many groups (%d) > %d",
++			 addr_count, MCAST_FILTER_COUNT_MAX);
++		filter = kzalloc_obj(*filter, GFP_ATOMIC);
++		if (!filter)
++			return 0;
++		filter->count = 0;
++		return (u64)(unsigned long)filter;
++	}
+ 
++	len = struct_size(filter, addr_list, addr_count);
+ 	filter = kzalloc(len, GFP_ATOMIC);
+ 	if (!filter)
+ 		return 0;
+ 
+-	if (addr_count > MCAST_FILTER_COUNT_MAX) {
+-		dev_warn(
+-			mors->dev,
+-			"Multicast filtering disabled - too many groups (%d) > %u",
+-			addr_count, (u16)MCAST_FILTER_COUNT_MAX);
+-		filter->count = 0;
+-	} else {
+-		netdev_hw_addr_list_for_each(addr, mc_list) {
+-			dev_dbg(mors->dev, "mcast whitelist (%d): %pM",
+-				filter->count, addr->addr);
+-			filter->addr_list[filter->count++] =
+-				mac2le32(addr->addr);
+-		}
++	netdev_hw_addr_list_for_each(addr, mc_list) {
++		dev_dbg(mors->dev, "mcast whitelist (%d): %pM",
++			filter->count, addr->addr);
++		filter->addr_list[filter->count++] = mac2le32(addr->addr);
+ 	}
+ 
+ 	return (u64)(unsigned long)filter;
 
+base-commit: 09a36f3815fa2b8b490d085bd52abe1817fe9b25
 
-vim +2073 drivers/iommu/mtk_iommu.c
-
-  2070	
-  2071	static const struct mtk_iommu_iova_region mt6983_mm_iova_regions[] = {
-  2072		{ .iova_base = 0, .size = MTK_IOMMU_IOVA_SZ_4G },
-> 2073		{ .iova_base = 0x110000000ULL, .size = SZ_512M },
-  2074		{ .iova_base = 0x130000000ULL, .size = SZ_512M },
-  2075		{ .iova_base = 0x150000000ULL, .size = SZ_256M },
-  2076		{ .iova_base = 0x160000000ULL, .size = SZ_256M },
-  2077		[MT6983_VDEC_REGION] = { .iova_base = 0x20000000, .size = 0x12c00000 },
-  2078	};
-  2079	
-
--- 
-0-DAY CI Kernel Test Service
-https://github.com/intel/lkp-tests/wiki
