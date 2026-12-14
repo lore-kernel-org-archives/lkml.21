@@ -1,70 +1,98 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=198.175.65.20
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.210.172
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797236195;
-	b=u77MpZx0Zwx6vgkVbik9Lb9Hy1LaWAuuKwp9DtleikSU0enYqVlM//mSuZh786unCnzY
-	 WL2XTnem4HcZF3t+naBkDdyWlb9sndfKGNQCLM7WM0qSbX1tMl+DMYQ1wUApuWBhVnN16
-	 yjKLEZbnkUXW3Y1YX8CYVsCkA/jo1NrF99EA3O5SHyvyohZhEQHdt6KRspU9Ct4H+d1mU
-	 9ZVHe5Frq8Fx5wP+zq0WWQPy4nyVPqe/Cym+ZjKxwfjyNLT3nsMUV5TAcNJrzw7HwCf47
-	 ZJCNzJt3YF9Ka5PkyGbPtF+7L26ImMnb2YLjO+P+mHng2/PsmNPlhieWZ/bbWnagWQA==
+	t=1797236202;
+	b=HFGaga6kz/CRvYMHDajnk/rCJygwNlOXnFylS8ze712jpIXk54WyOg9TDB2SQ8e4wRKC
+	 70up2SRTFeaLhczU2TFciRw25Vl1ip8ZuvSFppLyqti6hj+dv4yON9LsPziyBKvaijm/3
+	 uoNLX5f7+b6euxRWsDBcB9Oq91TTRqwE1+F+uan3lyCuuvn7HEsZs8pzQSfOHdo+AMPK0
+	 4NPubdchuOBi8TvJ5zAQzaJKBUnm511z2CZ7TMh+hWMoFfgz35Y5G2nYEA8M/YG8uNxOX
+	 /sCwJHQiZbPThcf1B0j9PA5kJ+YzOf2WOxCQead39AqqF7d95NyCoKcVPV+NHxqpYKw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797236195;
-	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
-	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
-	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:From:Date:Subject:
-	 MIME-Version:Content-Type:Content-Transfer-Encoding:Message-Id:
-	 X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:X-Developer-Signature:
-	 X-Developer-Key;
-	bh=K3oeMewHqHzmhll+8st+uPK5D8Qgnoj22B51R4jO+wo=;
-	b=knVwtu6bq5sCR8ad5EROb/rIpRwGOqcRK7dtCjATSyU4+Y/jEteupJoWYEBm9BAYHc6y
-	 4f5poRqHBHVLboCEM4KsBA5dld84H4PzRYmU8Czy6MQzXxWAS0v4igFbTPuF3EQq1NOFT
-	 onCI5M/VjQPxCAbtPuN45144OxNqItNksQqa+LGoSjEr3nbijoAvwPpykGVFJwb97oyJR
-	 Lj/lElaYfB0Q5j3kFO27jxtfd3ZWnhY/IzJrtAv7SBkGRnLFnjJWhCnvfj0EXQlT0VF4u
-	 5l49A0q40thL2sYjSGzdCbmX0Sk+XsfKdxzuWd4Annj4Wuex2BbPllN6uDvw8BAu/uA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797236202;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-Id:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=kaVowuzfZBgVvzf4KglZ6nhYO8uPvq3Xo580qYcja2U=;
+	b=d8lHrtu9E8WLFccOAz4rL2/lcUqoRcRsKsCX3eYrnwvypwNsrArSR0m5Mh3rb0EgyA44
+	 4RoV1TgZ109IivDRp2ZzHGkLX/r98Ok9XLRVFc5wiEjJfjCx14oezTOi4bb3FPUkTjLmG
+	 APvVsZPWr/yC3D3lvNtwR5qrK2QPRvI1W2BYNOBtuG45YekPp7jAqDAEoCayQmnEdvsTH
+	 +T3BdsSFTkpUM6G0l3ObfwQZG/UtTuPy6xRp+WaccgfSdqctHT5JVhGa4rgsSM9CCDxNb
+	 NAiSSHQ94rvxtC1BuClOUpo3dXiasTtpjo4RZ/2XG9yfmxk8wevJVOhnSsNNDYC5kKw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=intel.com;
-	spf=pass smtp.mailfrom=intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=Q8gD68tW;
-	arc=none smtp.remote-ip=198.175.65.20
-Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.20])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+	dmarc=pass header.from=huaqin.corp-partner.google.com;
+	spf=pass smtp.mailfrom=huaqin.corp-partner.google.com;
+	dkim=pass header.d=huaqin-corp-partner-google-com.20260707.gappssmtp.com header.i=@huaqin-corp-partner-google-com.20260707.gappssmtp.com header.a=rsa-sha256 header.s=20260707 header.b="c/b1dWM4";
+	arc=none smtp.remote-ip=209.85.210.172
+Received: from mail-pf1-f172.google.com (mail-pf1-f172.google.com [209.85.210.172])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D2EEF606A31D;
-	Mon, 14 Dec 2026 08:16:34 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D2EEF606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E91A7606A31D
+	for <linux-kernel@vger.kernel.org>; Mon, 14 Dec 2026 08:16:41 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E91A7606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=huaqin.corp-partner.google.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=huaqin.corp-partner.google.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=Q8gD68tW
+	dkim=pass (2048-bit key, unprotected) header.d=huaqin-corp-partner-google-com.20260707.gappssmtp.com header.i=@huaqin-corp-partner-google-com.20260707.gappssmtp.com header.a=rsa-sha256 header.s=20260707 header.b=c/b1dWM4
+Received: by mail-pf1-f172.google.com with SMTP id d2e1a72fcca58-8e8f515955eso1579883b3a.1
+        for <linux-kernel@vger.kernel.org>; Mon, 14 Dec 2026 00:16:41 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1797236195; x=1828772195;
-  h=from:date:subject:mime-version:content-transfer-encoding:
-   message-id:to:cc;
-  bh=K3oeMewHqHzmhll+8st+uPK5D8Qgnoj22B51R4jO+wo=;
-  b=Q8gD68tWENtVtp1U4vrKzMYMPBeVY1Yz2KfG3JNNwUrFuYzMpmi/br24
-   9Adlnbug4aRKu2tAVkbAEnEgwBn5ktcRvd5nUlEADT5zASPVWbEmHChTo
-   X/F81G5UEGA2b3fmnoE610zUH6uXJ4RJWkEp+7noSxY5prHdIk0UQa2cv
-   HO/2OiPdbLmVnJvSelcGUI6Lz903qJIoo44VLrOXlb9ANI2bDL5t+UDBH
-   yMV7LHi3rniKRNBwi3JbvXSnLMWLwYkXb3avHrdd3B/PMRuZ6s/futM0c
-   qLH4OTyGYvvHIfNS3aXwJYFTD1Eg7vf7GpI3kFC2raCl3Eg2B4/2RgNeI
-   Q==;
-X-CSE-ConnectionGUID: Uql0LyueTzKXiE16HNftpw==
-X-CSE-MsgGUID: 7rGFzElxQ8aWFGg6Cm4H0Q==
-X-IronPort-AV: E=McAfee;i="6800,10657,11995"; a="6282250"
-X-IronPort-AV: E=Sophos;i="6.29,98,1794902400"; 
-   d="scan'208";a="6282250"
-Received: from orviesa007.jf.intel.com ([10.64.159.147])
-  by orvoesa112.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 14 Dec 2026 00:16:30 -0800
-X-CSE-ConnectionGUID: M2ENkYzoTBuYPzyQEhakow==
-X-CSE-MsgGUID: t6e4VaDPRzOXbKTVJHMmfg==
-X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="6.29,98,1794902400"; 
-   d="scan'208";a="16575214"
-Received: from sannilnx-dsk.jer.intel.com (HELO [127.0.1.1]) ([10.12.231.107])
-  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 14 Dec 2026 00:16:26 -0800
-From: Alexander Usyskin <alexander.usyskin@intel.com>
-Date: Mon, 14 Dec 2026 10:16:07 +0200
-Subject: [PATCH char-misc] issei: kobject_del() firmware client dirs
+        d=huaqin-corp-partner-google-com.20260707.gappssmtp.com; s=20260707; t=1797236201; x=1797841001; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=kaVowuzfZBgVvzf4KglZ6nhYO8uPvq3Xo580qYcja2U=;
+        b=c/b1dWM4+NA/oyDLr//zFo4iI5qcnt8glPsA9y5I0Z07Ano0UYs1hXh7vh+Wq6/vXa
+         9R+H5RgNdIKx0l/WDjKHl/Q3me+23NEXf/tlqhp6HZBG+eXqSjvkNkIQ+7eww/aZizjj
+         rX/p7tIMYaVLqenMwl8ulR6BrUsY4SiuDxmL4dJnDIaIrUJsza7FMp1CXfSODTzkkOBJ
+         afRhGnlq/VphFmj3P0YQ8Pts6ShEd1LxLYf4o06lcTDv3uN2C1wJnAliuOjpses0ZYL2
+         OuCNpVLaof32STIYOgq77zdEUY7hkOzjKCncN6RKtcL8+yKIut8pfimQC92JmTC3E/8I
+         9FbQ==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797236201; x=1797841001;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=kaVowuzfZBgVvzf4KglZ6nhYO8uPvq3Xo580qYcja2U=;
+        b=EcxFrT0N054wzieB2806A7b43gWHrlzkhCrcECzWLS9sfIOSbqnjrKnkHi4hVEly99
+         h9yPSJ0USORvqImZvtYopElLnRtILdCxo5U8Fga0vy7ZGMn2nQutWaAHAlY4D2vTVZDo
+         6ux5gsDUpq78Qnv0emxVFE5UgGXLyM2KUWNZe/oFcMfUYl4JqTZTi31wnZnpfj5t0xGc
+         qAuYsiWg2PGv/FilOiZ83ozvBbMI2AyG3QG1I7BVgWel8J7184DJKahP1KMwFvVbSC/8
+         aksr6iZEmay65GiZdrOG8vElBmUTz0xkSRivLplJ13PJaq125L0beGNGVWcvLrJ09BOc
+         EIew==
+X-Forwarded-Encrypted: i=1; AL+hErEBLM9aZGSqSptXyI+rbHqCrDjf7y5UNt0021bho8lDLwjE16NrHOVIGhoZcTkaAmrAj/B2vCK7yxTnktI=@vger.kernel.org
+X-Gm-Message-State: AB4q+uH51tsoGJuhdYbBjgFMCmXfSL0FUiBiXyrp9AGOXZFuqq+iBBuk
+	4qne5lRLLsfsiCjrB9YtaLAv6DQ9eokaIpAKyGd+NyMUu/0+/L9i4+7PPm/N2hUVzIg=
+X-Gm-Gg: AZFdTZe17DwjlR1Ms7EHuL2Np5Rzys0bdBnnjVtzTAXCKBIKAkPFSDIYr7GAxVVaL5E
+	HdaBleZOE3O+Z2koig1QgBx4xzD2qFwCTGzxRDdGvjeRU4FzKie1M0h/xoHRzRB7A7fSOXZFT+q
+	Ybf5gBYSeNmD2CrGiiqvk4AwDSCT9Vr9/yB9LRtm3UpmSdAJhXmkoxb8O46bgHj0aJ9XAj6q8sH
+	FGEQYjd9D4Ez2P1166iKGosCoaii/7LbHVBbPLp56jSGMmMot1AHhiETyDv0xgnkieL/YJGFhnF
+	8DJe7iISM8XcQiXchdkse3Fmg4Nc4e1EkNGjxgD2Ou2m1sZWt4VWZKswyCJfZ9dBxKExA0HmjA9
+	0WCSBu3L4p4vk0h52pcB/Bl+LYJPNEsw2sonULPYeFxLImPaLbuwgVTKaE/9IFaWnxKHEkGz9g9
+	+tgg9wW+KjZnGVqzR0P/QgcqlKq/bs133SzYQhZuYgSq0haQTYXKmBSzPPTCK45P2nJV2hH+fqP
+	gqQE3A805EoveFXhBVYxgjDmigD9glqCobf60YZgbyzocA23zqrprA+hGECVDLiXL3Fjau4k8q0
+	WIJtCxzaBpAO9K2nuusfRrPi3vLOdjvrgIGNV16J9S/UAAsSNvuRFtLtQY4iswu+
+X-Received: by 2002:a05:6a00:ba02:b0:8e0:bb65:66fc with SMTP id d2e1a72fcca58-8e981d21482mr4122933b3a.4.1797236201148;
+        Mon, 14 Dec 2026 00:16:41 -0800 (PST)
+Received: from zjn.huaqin.com ([103.117.77.128])
+        by smtp.gmail.com with ESMTPSA id d2e1a72fcca58-8ea4574d6dbsm2956478b3a.55.2026.12.14.00.16.37
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Mon, 14 Dec 2026 00:16:40 -0800 (PST)
+From: cengjianeng <cengjianeng@huaqin.corp-partner.google.com>
+To: intel-gfx@lists.freedesktop.org
+Cc: dri-devel@lists.freedesktop.org,
+	intel-xe@lists.freedesktop.org,
+	linux-kernel@vger.kernel.org,
+	jani.nikula@linux.intel.com,
+	joonas.lahtinen@linux.intel.com,
+	rodrigo.vivi@intel.com,
+	tursulin@ursulin.net,
+	airlied@gmail.com,
+	simona@ffwll.ch,
+	cengjianeng <cengjianeng@huaqin.corp-partner.google.com>
+Subject: [PATCH v4 0/2] drm: prefer the highest vrefresh native mode for adaptive sync panels
+Date: Mon, 14 Dec 2026 16:16:29 +0800
+Message-Id: <20261214081631.1543137-1-cengjianeng@huaqin.corp-partner.google.com>
+X-Mailer: git-send-email 2.34.1
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -74,74 +102,36 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-Message-Id: <20261214-issei_kobj_del-v1-1-00c87495935d@intel.com>
-X-B4-Tracking: v=1; b=H4sIAAAAAAAC/x3MSwqAMAwA0atI1hZsLC68iohom2r804AI0rtbX
- b7FzANCgUmgzh4IdLHwsSfoPAM79ftIil0yYIGVRm0UixB3yzHMnaNVkS1K59GgNwZSdAbyfP/
- D5jsEtbFYaGN8AYDZ4xBrAAAA
-X-Change-ID: 20261214-issei_kobj_del-ec03df242f44
-To: Arnd Bergmann <arnd@arndb.de>, 
- Greg Kroah-Hartman <gregkh@linuxfoundation.org>, 
- Vitaly Lubart <lubvital@gmail.com>, 
- Karol Wachowski <karol.wachowski@linux.intel.com>
-Cc: linux-kernel@vger.kernel.org, Baoli Zhang <baoli.zhang@linux.intel.com>, 
- stable@vger.kernel.org, Alexander Usyskin <alexander.usyskin@intel.com>
-X-Mailer: b4 0.14.3
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1797236186; l=1922;
- i=alexander.usyskin@intel.com; s=20260315; h=from:subject:message-id;
- bh=NMmfm6qNkAwSwDVjZTGLdL09U1eS7w4Ef91qUuJsOKo=;
- b=Ayn1raO7AYgf7Hsh/RgiA7UM396hcz9clhE6Tmo69wjvxHpu+Ks1av6+fvuLTk0x+0YkDNVpG
- hfgSAGajE39CEET/ZiCzHaIl2869zSngDQVma4kgK/1Ge7JxWJv8NPV
-X-Developer-Key: i=alexander.usyskin@intel.com; a=ed25519;
- pk=X+qoF/nFCdDOV04IForWSxnkyoCAbUE10egZi6PSfcU=
+Content-Transfer-Encoding: 8bit
 
-From: Baoli Zhang <baoli.zhang@linux.intel.com>
+Some eDP panels expose several fixed modes of the same resolution with
+different refresh rates while the EDID preferred timing is not the
+highest refresh rate one. Anchoring the pipe on the low refresh rate
+clock family turns every refresh rate switch into a full modeset with a
+visible flicker, also after resume.
 
-On a kernel with CONFIG_DEBUG_KOBJECT_RELEASE enabled, we hit scenarios
-in testing where the fw_clients/<id> directories failed to be created
-when the firmware clients were enumerated again after a link reset.
+Patch 1 adds an EDID quirk that promotes the highest refresh rate mode
+of the preferred mode's resolution to be the preferred mode. Patch 2
+anchors the VRR pipe of quirked panels on the highest refresh rate
+fixed mode, so seamless switches stay on the same pixel clock family.
 
-The cause is that __issei_fw_cl_remove() drops the client with
-kobject_put() only, so its directory is removed only when the kobject is
-released. CONFIG_DEBUG_KOBJECT_RELEASE delays the release by a few
-seconds, the old directory stays around, and the new client with the
-same id clashes with it: kobject_init_and_add() fails with -EEXIST.
-Without the debug option the put drops the last reference, since all
-host clients are disconnected before the firmware clients are removed.
+Changes in v4:
+- Update the quirk panel IDs to the production panels (CSOT
+  MNE007DX1-3, CSOT MNE007QB5-2, TMA TM140ADXY03), and adjust the
+  MNE007QB5-2 entry comment: its EDID preferred timing is already the
+  highest refresh rate one, the entry only drives the i915 anchor.
+- Fix an unused variable warning in intel_panel_fixed_mode_vrr_highest().
 
-Fix this by adding the missing kobject_del() call before kobject_put().
+cengjianeng (2):
+  drm/edid: prefer the highest vrefresh native mode for adaptive sync
+    panels
+  drm/i915/panel: anchor VRR on the highest vrefresh mode of the panel
 
-Cc: stable@vger.kernel.org
-Fixes: 2207e8d48088 ("issei: add firmware and host clients implementation, finish character device")
-Signed-off-by: Baoli Zhang <baoli.zhang@linux.intel.com>
-Signed-off-by: Alexander Usyskin <alexander.usyskin@intel.com>
----
- drivers/misc/issei/fw_client.c | 5 +++++
- 1 file changed, 5 insertions(+)
+ drivers/gpu/drm/drm_edid.c                 | 166 +++++++++++++++++++++
+ drivers/gpu/drm/i915/display/intel_panel.c | 151 ++++++++++++++++++-
+ include/drm/drm_edid.h                     |   8 +
+ 3 files changed, 322 insertions(+), 3 deletions(-)
 
-diff --git a/drivers/misc/issei/fw_client.c b/drivers/misc/issei/fw_client.c
-index b8e48dbf1c9c..75eb75ed8887 100644
---- a/drivers/misc/issei/fw_client.c
-+++ b/drivers/misc/issei/fw_client.c
-@@ -165,6 +165,11 @@ static void __issei_fw_cl_remove(struct issei_device *idev, struct issei_fw_clie
- 	dev_dbg(&idev->dev, "FW client %pUb will be removed\n", &fw_cl->uuid);
- 
- 	list_del(&fw_cl->list);
-+	/*
-+	 * Remove the sysfs entry now: the next client enumeration may create
-+	 * an entry with the same id before the last reference is dropped.
-+	 */
-+	kobject_del(&fw_cl->kobj);
- 	kobject_put(&fw_cl->kobj);
- }
- 
-
----
-base-commit: fda08e0e718d446ff637878cf3d32d46e6cf35e6
-change-id: 20261214-issei_kobj_del-ec03df242f44
-
-Best regards,
 -- 
-Alexander Usyskin <alexander.usyskin@intel.com>
+2.34.1
 
