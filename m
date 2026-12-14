@@ -1,91 +1,77 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.160.51
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797214673;
-	b=0VsjuiRVDyOrsaw3wrm0yhHyl9Q6oE/vvMu2SIk0c01lkIFzab8V71nOHtJC+7wReU5o
-	 e2WKiP1yzIXT8YORWp1s+cQlJwN7kLxgF4mj0aHq5mbCF57JHTZn8QiRlAw1Fp8WuSsz+
-	 59cbcv6nOxkVAWuEYHkOCQWZ0P6z1vrK8VYoXs9gjgd3yb6Uv1IIux0OeF0j6HpPCWvjF
-	 fpqjWlprTv70CpEQTcvuhc5O50s4NBrHfkfoDyumJmZs0Rybhov8INKWUSS41IUKyaJRC
-	 2gQ3V0Ur8nfEfUYh8w6mchONu/+/h1DPUilrGFfZPoiTEx3ZzrZtgPYLk5ioT/56C4Q==
+	t=1797214670;
+	b=1HxrnOm4ykhhT7scYgDAi4QIAmERNgCgHLyqnA0a+XbuHrAJpwsPepFW1JfA1jI/siDE
+	 V8ZdZNWzj8e4SDQx6LgOIHxSUs1Q8M/1TZeZoN4yKRWL1pbCAuFIHvkxPl+8JV5Kl8vQv
+	 4MDPaxmqPO6YO4qPmsSUTu3jb2DPTgF3Z7zMLV5zDx7MJDw74367Ej8fli4h1VLCTokdo
+	 n2QBDkG62zJp4h05tORgCXqk+KuUL33B8ofSIwjd7cM4nsSJFjLWbGK9iuG1LsVpzV3UI
+	 P54shleFCtaMNUFnbWG2fF+S+INEX9rroPxAOsDEm2aHyLej8mrilJ4d11oU83LJ4hw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797214673;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:Date:Subject:MIME-Version:Content-Type:Content-Transfer-Encoding:
-	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer;
-	bh=aHW8Kr7ZzfZrSUwziFqBQ7LcmBdciAI2yyGRuLWLLXc=;
-	b=CWAI8LVhIG6LfCjTxyVwFuXYBLeUcPM3/t6LY25XO7dT6U6LqADQEmr1PCJUk0Wj5P2s
-	 ZHKAUzZ+fkn1n9PzeXZtWGrI6zSv4LhbhobbtkQ9hy5L8MB9iWr3m2nTEx3o5S6DWZPDO
-	 1/t65nyoYy2uKvqSOw2/5ZgCi8YDkGNgwi7o5+ceExfpGrbPK3MIl/7YPgjQ9nW21XS5+
-	 nLHk5Z2bdmQUHdVFrT15LjVTz7g5OZFZ5je3Pm+d31H2KMNsQb7rv+wK57hVuHzJr79vS
-	 5qtXrKFE7xBwSS+cEqjE572+S/ie9/G5BLYagAe6FJyYt9Qga3N7VWRSfPE8U1XMmXA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797214670;
+	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
+	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
+	bh=SjvzXZbGJ5O5dCC0JeN/4eT7P+zwleBdsbFYYjbg2v8=;
+	b=rfXzk74dpyqRVeiiZWSGrGrG4xl3Q4qWSgXrwF0UbyiClPD8M2wyZFPGKpRdx1tNV377
+	 sg7z9dYYijNmStVX3TD/CLrJHrFzSyA2baBDT695Wgda3+Zq0f3DHlZ+dD+NFT4oj8rv8
+	 R9DLBFtGnS2Ot8cdTH/xZ6UMgUYoz/I3jRWENq+Sb3UcQWWZweGE/Zbfv9se6UbjJeZ4w
+	 AtlPqE5penlXBFc2U8mBpCGD7o2OmGMym+ATSI+bY0PsuQtJmH5zNIjo4pPfXuuFITKBS
+	 RaCcb8qo5LnmmSejfjNQqNg+l0uFb+1NTQTGpaSiTch2YB9+J1sUE2BQgXTJjmYZjPg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=lqjHt1Hd;
-	arc=none smtp.remote-ip=209.85.160.51
-Received: from mail-oa1-f51.google.com (mail-oa1-f51.google.com [209.85.160.51])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=VEWOnIFA;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1C142606B434
-	for <linux-kernel@vger.kernel.org>; Mon, 14 Dec 2026 02:17:51 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 1C142606B434
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with UTF8SMTPS id 16828606B415;
+	Mon, 14 Dec 2026 02:17:50 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=lqjHt1Hd
-Received: by mail-oa1-f51.google.com with SMTP id 586e51a60fabf-48e2d5a69c4so1314849fac.3
-        for <linux-kernel@vger.kernel.org>; Sun, 13 Dec 2026 18:17:51 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797214671; x=1797819471; darn=vger.kernel.org;
-        h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
-         :content-type:mime-version:subject:date:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=aHW8Kr7ZzfZrSUwziFqBQ7LcmBdciAI2yyGRuLWLLXc=;
-        b=lqjHt1HdHHZ5ToUlvoLIp3YIhLE5yFxupNAKqcUP+kuINVm4eQ793En2kz/TUUH1XU
-         4paJd9Dxlxu2t4h3hxsXomnT5vOFqzYNyBxSwDcvFTVgczxqsTeqPWnx7FpVcw4YooGS
-         2bBD/OJb7HgGsCkmLbtYPxlFVn4c8rG5zySF/KcaiQXp6RBNYABPub5+Qpt/weEp8JNE
-         2Ki0sUF4HZb1Jf3+nYMkbtKy0OjdFlQstypSFSHZ6VVK5b0kYQq+Cg6VV//ZcXl2RXHA
-         6osM8AxcE3zgLA02A1gv0aqQZ3tEVQCYzKPrclBvVnRnU5hN4dIfFU3VfIdAfX+sKnlY
-         ipGg==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797214671; x=1797819471;
-        h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
-         :content-type:mime-version:subject:date:from:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=aHW8Kr7ZzfZrSUwziFqBQ7LcmBdciAI2yyGRuLWLLXc=;
-        b=AkiV2DsrsfqLsXBHr9pNUEb6JnU6d3K+3uCg0untrTMjkZZsgJMpht7Y47WwhMFTBi
-         gV4KMk6ZCULOyZMFy/XjrCFp1WCFCmsnA7PjtCpUp0X/YPJ/mYykhGSku4W8cNaSMxrl
-         6RK2CWS2sBFCnSysUHKyFq9myKU2qrcCoXu4G5oWXSgNcrW0pqKz52fh3mKnqZleZob1
-         blR/B5EklFBEb0zKZzTt/dYLZ8Ijr9ICwK0S4hTUP9XFaw+yE4hMlTCD02ST1nN1dkqy
-         9FmWuy4hVTnjgBJOhgGydbKbrlKFjT0Fr7Xz6L11zhb6QBanK339ONa78jlMkQ418BS0
-         JCew==
-X-Forwarded-Encrypted: i=1; AL+hErGs1Eq9gRwne+bgUHP9QJ34CA+vrYdiU8v0gKYLuMTttJhMZc2p1UdvbGmryK0M9RqcFa2lwsQ6+vTf9nY=@vger.kernel.org
-X-Gm-Message-State: APuU4Z9fzNIKW6GxoPWNLCikmkzmlAmQ5ki6P8HF4MuvCxIusGRSoKil
-	JmAh0CAWY955jSCCCW4hz2LQMEpoT0mcw5ZRa37TZ369Wlka8N4IYPljP77YU7PL
-X-Gm-Gg: AZFdTZe7vcmt7MgkpKgddMf26y2j26PoRO/9lqpZez0tK8qXoU6LaiR3wFOw+xRdlVX
-	YnxAfWr0rYqK5RUPryrk9nG88uUe3R5OzfHThI7lAFYihF2ar+812oFJkZRt46qdHMd1LnB0xJJ
-	it3tX6uv+Bbhtk+LfD5nx0+1/Xt8uH4RbGHWktT+wd6AlykDKnJzwrgrHC15aWs5u0BZvH7jKPt
-	aSjOlx1pwOYI4A4puAUS4Z4DE1d9ESQD4M4zB7zfxXtnc8zzkxzeIkyCE4Fuyu/DecZx5+5q9V7
-	GUSpyVf9GvGw7PaWiiPigqsxCF+GgypcFI6uTmYWEoOAQKZ0OV40FYCZJClsI5F7PkS2DZstwKb
-	f54Cm9BD4uR++9yOhLgruR8d3akcyX5wxs8EThzD0GNXKpDVrwKh5NGUOAQAq0JpJzAnIoQglyO
-	jHSUP6qyLgVJ7KmxLqvaZanpNtOpfAoJKH+mApF9D0UoKJ3l6Yu5TZJeFK7ZJzrV7v4WUd+1Y2R
-	xBOEdEtXvAL0wcsi0/qXMRRd5eE731SOUHrCUeo3lkEZKgNdDATSVqoOsit6Xr5wloZE6wCJ+C1
-	ZuAyb2AZTEj7qZ0Osa7qWH9WWhNpQPogwbH+Q+gLo2j/Yv3veWJWQBlsgkd8Als4BwsNz8y9Ibc
-	Ym+Ish7rVNYAD8l4VY3wTrVc+IJ76UObjFyX4YQc3Uk9MNE1qPunDSgIPY44pSW+ObZCacQATT/
-	4ql2ZndS85e+CqQZn1XddUPlwiYCnx24VR6T4Qn78z9EKWQeIA3nXR4Ehq7PmVUBDGukgMXpfo6
-	uU=
-X-Received: by 2002:a05:6871:8915:b0:4b5:cd11:41bf with SMTP id 586e51a60fabf-4feee65c84dmr5026874fac.8.1797214670958;
-        Sun, 13 Dec 2026 18:17:50 -0800 (PST)
-Received: from [127.0.1.1] (174-29-20-82.hlrn.qwest.net. [174.29.20.82])
-        by smtp.gmail.com with ESMTPSA id 586e51a60fabf-4ff5acca8c2sm3954068fac.9.2026.12.13.18.17.49
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sun, 13 Dec 2026 18:17:50 -0800 (PST)
-From: James Hilliard <james.hilliard1@gmail.com>
-Date: Sun, 13 Dec 2026 19:17:18 -0700
-Subject: [PATCH v3 19/19] clk: tests: Check notifier rollback on parent and
- rate changes
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=VEWOnIFA
+Received: by smtp.kernel.org (Postfix) with UTF8SMTPSA id 5479F1F01564;
+	Mon, 14 Dec 2026 02:17:49 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797214669;
+	bh=SjvzXZbGJ5O5dCC0JeN/4eT7P+zwleBdsbFYYjbg2v8=;
+	h=From:To:Cc:Subject:Date:In-Reply-To:References;
+	b=VEWOnIFAQSG06V7czxhVMuiRaC96Wo89y3nl1/eSNoQxVhkCD/gqfkhaKRTt/S2Yz
+	 9EunpfHHrje+C+S2u8WMUSeXDTrcDWN5FyrZAlkAGiswrMSrRx/bmeFhrzmv/CqQX+
+	 3/xF5WiiWa8fTpC0JeXd7y4AZeLhYAAJORhyDRZtPdeV5ZVilKlLsyzISF3Q23JOn3
+	 3KbgTrjctb6olSaCeJwuxrBSWE4rjl5oG36OBtfkfxnIwCDRt/1Eja6zSqFAu9EVLT
+	 Y26dPk+A/fia2TI7HOEOsnE6SlrNqAS8nVTVc/XiiBfu5NwghXDU3nw+ClQhGHdVAd
+	 e9LdIhPhN2Rbg==
+From: Jarkko Sakkinen <jarkko@kernel.org>
+To: keyrings@vger.kernel.org
+Cc: Jarkko Sakkinen <jarkko@kernel.org>,
+	linux-doc@vger.kernel.org,
+	linux-integrity@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	linux-security-module@vger.kernel.org,
+	Alec Brown <alec.r.brown@oracle.com>,
+	Ard Biesheuvel <ardb@kernel.org>,
+	"Daniel P. Smith" <dpsmith@apertussolutions.com>,
+	David Howells <dhowells@redhat.com>,
+	Dmitry Kasatkin <dmitry.kasatkin@gmail.com>,
+	Eric Snowberg <eric.snowberg@oracle.com>,
+	James Bottomley <James.Bottomley@HansenPartnership.com>,
+	James Morris <jmorris@namei.org>,
+	Jason Gunthorpe <jgg@ziepe.ca>,
+	Jonathan Corbet <corbet@lwn.net>,
+	Jonathan McDowell <noodles@meta.com>,
+	Justin Stitt <justinstitt@google.com>,
+	Mimi Zohar <zohar@linux.ibm.com>,
+	Paul Moore <paul@paul-moore.com>,
+	Peter Huewe <peterhuewe@gmx.de>,
+	Randy Dunlap <rdunlap@infradead.org>,
+	Roberto Sassu <roberto.sassu@huawei.com>,
+	Ross Philipson <ross.philipson@gmail.com>,
+	"Serge E. Hallyn" <serge@hallyn.com>,
+	Shuah Khan <skhan@linuxfoundation.org>
+Subject: [PATCH v2 20/32] tpm2-sessions: Decouple session HMACs from bus encryption
+Date: Mon, 14 Dec 2026 04:14:07 +0200
+Message-ID: <20261214021420.1799762-21-jarkko@kernel.org>
+X-Mailer: git-send-email 2.47.3
+In-Reply-To: <20261214021420.1799762-1-jarkko@kernel.org>
+References: <20261214021420.1799762-1-jarkko@kernel.org>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -95,707 +81,365 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-Message-Id: <20261213-submit-clk-parent-abort-v1-v3-19-c1028917ac0d@gmail.com>
-References: <20261213-submit-clk-parent-abort-v1-v3-0-c1028917ac0d@gmail.com>
-In-Reply-To: <20261213-submit-clk-parent-abort-v1-v3-0-c1028917ac0d@gmail.com>
-To: Stephen Boyd <sboyd@kernel.org>, Brian Masney <bmasney+clk@redhat.com>, 
- Jerome Brunet <jbrunet+clk@baylibre.com>
-Cc: linux-clk@vger.kernel.org, linux-kernel@vger.kernel.org, 
- James Hilliard <james.hilliard1@gmail.com>, 
- Konrad Dybcio <konrad.dybcio@oss.qualcomm.com>
-X-Mailer: b4 0.17-dev
+Content-Transfer-Encoding: 8bit
 
-Check that clk_set_parent() returns -EBUSY and leaves the mux on its
-old parent. A veto at the mux must leave an unvisited child alone; a
-veto at the child must restore its temporary divider with the rates
-proposed before PRE. Neither veto should deliver POST to the child.
-On the same clock, check for matching rollback after a late veto, and
-no rollback after a self-veto or a skipped PRE.
+PolicyAuthValue requires HMAC authorization even on systems without
+TPM bus protection. Build the name lookup and HMAC code independently
+of CONFIG_TCG_TPM2_HMAC. Keep salting and parameter encryption behind
+the option and skip unnecessary name lookups in trusted keys.
 
-Move the veto between the same two notifiers for parent and rate
-changes. Have the parent accept a rate request but keep its old rate.
-Check that the mux gets ABORT and can prepare again on a successful
-retry. Simulate errors from a completion callback and check delivery
-to the next callback on the same handle and on a different handle.
+Use the session key only for salted sessions. Unsalted sessions use
+the object authorization value alone.
 
-Exercise nested proposals with different and identical rates through
-the provider API, as well as a provider-only POST. Check a successful
-rate change whose parent callback reparents and refreshes the mux
-before the outer walk reaches it: the mux must receive its outer POST,
-not an ABORT. Allow a nested allocation failure to return -ENOMEM
-before the inner PRE, with only the outer ABORT, while retaining the
-inner veto assertions when allocation succeeds.
-
-Keep separate consumer handles for registration and a successful
-parent switch. Check that each chain receives its own handle during
-a nested change. Use KUnit-managed lifetimes to put consumers before
-their providers are released, including on assertion failures.
-
-Cc: Konrad Dybcio <konrad.dybcio@oss.qualcomm.com>
-Signed-off-by: James Hilliard <james.hilliard1@gmail.com>
+Signed-off-by: Jarkko Sakkinen <jarkko@kernel.org>
 ---
- drivers/clk/clk.c      |   1 +
- drivers/clk/clk_test.c | 539 +++++++++++++++++++++++++++++++++++++++++++------
- 2 files changed, 477 insertions(+), 63 deletions(-)
+ drivers/char/tpm/Kconfig                  |  2 +-
+ drivers/char/tpm/tpm-chip.c               |  2 -
+ drivers/char/tpm/tpm2-sessions.c          | 46 ++++++++++++-----------
+ include/linux/tpm.h                       | 43 ++++-----------------
+ security/keys/trusted-keys/trusted_tpm2.c | 17 ++++++---
+ 5 files changed, 43 insertions(+), 67 deletions(-)
 
-diff --git a/drivers/clk/clk.c b/drivers/clk/clk.c
-index 58d8da73ad97..42a465e3b591 100644
---- a/drivers/clk/clk.c
-+++ b/drivers/clk/clk.c
-@@ -3060,6 +3060,7 @@ void clk_hw_reparent(struct clk_hw *hw, struct clk_hw *new_parent)
+diff --git a/drivers/char/tpm/Kconfig b/drivers/char/tpm/Kconfig
+index c753cf230e96..b2f35c76c6b4 100644
+--- a/drivers/char/tpm/Kconfig
++++ b/drivers/char/tpm/Kconfig
+@@ -10,6 +10,7 @@ menuconfig TCG_TPM
+ 	select CRYPTO
+ 	select CRYPTO_HASH_INFO
+ 	select CRYPTO_LIB_SHA256
++	select CRYPTO_LIB_UTILS
+ 	help
+ 	  If you have a TPM security chip in your system, which
+ 	  implements the Trusted Computing Group's specification,
+@@ -33,7 +34,6 @@ config TCG_TPM2_HMAC
+ 	default n
+ 	select CRYPTO_ECDH
+ 	select CRYPTO_LIB_AESCFB
+-	select CRYPTO_LIB_UTILS
+ 	help
+ 	  Setting this causes us to deploy a scheme which uses request
+ 	  and response HMACs in addition to encryption for
+diff --git a/drivers/char/tpm/tpm-chip.c b/drivers/char/tpm/tpm-chip.c
+index 0be5dbfaa72e..19c2726038b9 100644
+--- a/drivers/char/tpm/tpm-chip.c
++++ b/drivers/char/tpm/tpm-chip.c
+@@ -222,9 +222,7 @@ static void tpm_dev_release(struct device *dev)
  
- 	clk_core_reparent(hw->core, !new_parent ? NULL : new_parent->core);
+ 	kfree(chip->work_space.context_buf);
+ 	kfree(chip->work_space.session_buf);
+-#ifdef CONFIG_TCG_TPM2_HMAC
+ 	kfree_sensitive(chip->auth);
+-#endif
+ 	kfree(chip);
  }
-+EXPORT_SYMBOL_IF_KUNIT(clk_hw_reparent);
+ 
+diff --git a/drivers/char/tpm/tpm2-sessions.c b/drivers/char/tpm/tpm2-sessions.c
+index 3406c34fcce1..ffd3668d3496 100644
+--- a/drivers/char/tpm/tpm2-sessions.c
++++ b/drivers/char/tpm/tpm2-sessions.c
+@@ -130,6 +130,7 @@ struct tpm2_auth {
+ 	/* saved session attributes: */
+ 	u8 attrs;
+ 	__be32 ordinal;
++	bool salted;
+ 
+ 	/*
+ 	 * memory for three authorization handles.  We know them by
+@@ -140,7 +141,6 @@ struct tpm2_auth {
+ 	u16 name_size_tbl[AUTH_MAX_NAMES];
+ };
+ 
+-#ifdef CONFIG_TCG_TPM2_HMAC
+ /*
+  * Name Size based on TPM algorithm (assumes no hash bigger than 255)
+  */
+@@ -230,7 +230,6 @@ int tpm2_read_public(struct tpm_chip *chip, u32 handle, void *name)
+ 	return name_size_alg;
+ }
+ EXPORT_SYMBOL_GPL(tpm2_read_public);
+-#endif /* CONFIG_TCG_TPM2_HMAC */
  
  /**
-  * clk_has_parent - check if a clock is a possible parent for another
-diff --git a/drivers/clk/clk_test.c b/drivers/clk/clk_test.c
-index 0505ed357b20..287136466680 100644
---- a/drivers/clk/clk_test.c
-+++ b/drivers/clk/clk_test.c
-@@ -30,6 +30,7 @@ struct clk_dummy_context {
- 	struct clk_hw hw;
- 	unsigned long rate;
- 	struct clk_spread_spectrum sscs;
-+	bool ignore_set_rate;
- };
- 
- static unsigned long clk_dummy_recalc_rate(struct clk_hw *hw,
-@@ -81,7 +82,8 @@ static int clk_dummy_set_rate(struct clk_hw *hw,
- 	struct clk_dummy_context *ctx =
- 		container_of(hw, struct clk_dummy_context, hw);
- 
--	ctx->rate = rate;
-+	if (!ctx->ignore_set_rate)
-+		ctx->rate = rate;
- 	return 0;
- }
- 
-@@ -2352,45 +2354,77 @@ static struct kunit_suite clk_leaf_mux_set_rate_parent_test_suite = {
- };
- 
- struct clk_mux_notifier_rate_change {
--	bool done;
-+	unsigned int count;
- 	unsigned long old_rate;
- 	unsigned long new_rate;
--	wait_queue_head_t wq;
-+};
-+
-+struct clk_mux_notifier {
-+	struct notifier_block nb;
-+	struct kunit *test;
-+	struct clk_notifier_guard guard;
-+	struct clk_mux_notifier_rate_change pre;
-+	struct clk_mux_notifier_rate_change post;
-+	struct clk_mux_notifier_rate_change abort;
-+	unsigned int commits;
-+	unsigned int rollbacks;
-+	bool veto;
-+	bool stop_completion;
- };
- 
- struct clk_mux_notifier_ctx {
- 	struct clk_multiple_parent_ctx mux_ctx;
- 	struct clk *clk;
--	struct notifier_block clk_nb;
--	struct clk_mux_notifier_rate_change pre_rate_change;
--	struct clk_mux_notifier_rate_change post_rate_change;
-+	struct clk *new_parent;
-+	struct clk_mux_notifier notifier;
-+	struct notifier_block parent_nb;
- };
- 
--#define NOTIFIER_TIMEOUT_MS 100
-+static void clk_mux_notifier_record(struct clk_mux_notifier_rate_change *change,
-+				    const struct clk_notifier_data *data)
-+{
-+	change->count++;
-+	change->old_rate = data->old_rate;
-+	change->new_rate = data->new_rate;
-+}
- 
- static int clk_mux_notifier_callback(struct notifier_block *nb,
- 				     unsigned long action, void *data)
+  * tpm_buf_append_name() - Append a handle and store TPM name
+@@ -251,18 +250,15 @@ EXPORT_SYMBOL_GPL(tpm2_read_public);
+ int tpm_buf_append_name(struct tpm_chip *chip, struct tpm_buf *buf,
+ 			u32 handle, u8 *name, u16 name_size)
  {
--	struct clk_notifier_data *clk_data = data;
--	struct clk_mux_notifier_ctx *ctx = container_of(nb,
--							struct clk_mux_notifier_ctx,
--							clk_nb);
--
--	if (action & PRE_RATE_CHANGE) {
--		ctx->pre_rate_change.old_rate = clk_data->old_rate;
--		ctx->pre_rate_change.new_rate = clk_data->new_rate;
--		ctx->pre_rate_change.done = true;
--		wake_up_interruptible(&ctx->pre_rate_change.wq);
-+	struct clk_mux_notifier *n = container_of(nb, struct clk_mux_notifier, nb);
-+	struct clk_mux_notifier_ctx *ctx = n->test->priv;
-+	struct clk_notifier_data *cnd = data;
-+
-+	KUNIT_EXPECT_PTR_EQ(n->test, cnd->clk, ctx->clk);
-+	switch (action) {
-+	case PRE_RATE_CHANGE:
-+		clk_mux_notifier_record(&n->pre, data);
-+		if (n->veto || !clk_notifier_prepare(&n->guard, data))
-+			return NOTIFY_BAD;
-+		break;
-+	case POST_RATE_CHANGE:
-+		clk_mux_notifier_record(&n->post, data);
-+		if (clk_notifier_complete(&n->guard, data))
-+			n->commits++;
-+		break;
-+	case ABORT_RATE_CHANGE:
-+		clk_mux_notifier_record(&n->abort, data);
-+		if (clk_notifier_complete(&n->guard, data))
-+			n->rollbacks++;
-+		break;
+-#ifdef CONFIG_TCG_TPM2_HMAC
+ 	struct tpm2_auth *auth;
+ 	int slot;
+ 	int ret;
+-#endif
+ 
+ 	if (!tpm2_chip_auth(chip)) {
+ 		tpm_buf_append_handle(buf, handle);
+ 		return 0;
  	}
  
--	if (action & POST_RATE_CHANGE) {
--		ctx->post_rate_change.old_rate = clk_data->old_rate;
--		ctx->post_rate_change.new_rate = clk_data->new_rate;
--		ctx->post_rate_change.done = true;
--		wake_up_interruptible(&ctx->post_rate_change.wq);
--	}
-+	if (n->stop_completion && action != PRE_RATE_CHANGE)
-+		return NOTIFY_BAD;
+-#ifdef CONFIG_TCG_TPM2_HMAC
+ 	slot = (tpm_buf_length(buf) - TPM_HEADER_SIZE) / 4;
+ 	if (slot >= AUTH_MAX_NAMES) {
+ 		dev_err(&chip->dev, "too many handles\n");
+@@ -284,14 +280,11 @@ int tpm_buf_append_name(struct tpm_chip *chip, struct tpm_buf *buf,
+ 	auth->session += 4;
+ 	memcpy(auth->name[slot], name, name_size);
+ 	auth->name_size_tbl[slot] = name_size;
+-#endif
+ 	return 0;
  
--	return 0;
-+	return NOTIFY_OK;
-+}
-+
-+static void clk_mux_notifier_unregister(void *data)
-+{
-+	struct clk_mux_notifier_ctx *ctx = data;
-+
-+	clk_notifier_unregister(ctx->clk, &ctx->notifier.nb);
+-#ifdef CONFIG_TCG_TPM2_HMAC
+ err:
+ 	tpm2_end_auth_session(chip);
+ 	return ret;
+-#endif
  }
+ EXPORT_SYMBOL_GPL(tpm_buf_append_name);
  
- static int clk_mux_notifier_test_init(struct kunit *test)
-@@ -2403,15 +2437,14 @@ static int clk_mux_notifier_test_init(struct kunit *test)
- 	if (!ctx)
- 		return -ENOMEM;
- 	test->priv = ctx;
--	ctx->clk_nb.notifier_call = clk_mux_notifier_callback;
--	init_waitqueue_head(&ctx->pre_rate_change.wq);
--	init_waitqueue_head(&ctx->post_rate_change.wq);
-+	ctx->notifier.nb.notifier_call = clk_mux_notifier_callback;
-+	ctx->notifier.test = test;
- 
- 	ctx->mux_ctx.parents_ctx[0].hw.init = CLK_HW_INIT_NO_PARENT("parent-0",
- 								    &clk_dummy_rate_ops,
- 								    0);
- 	ctx->mux_ctx.parents_ctx[0].rate = DUMMY_CLOCK_RATE_1;
--	ret = clk_hw_register(NULL, &ctx->mux_ctx.parents_ctx[0].hw);
-+	ret = clk_hw_register_kunit(test, NULL, &ctx->mux_ctx.parents_ctx[0].hw);
- 	if (ret)
- 		return ret;
- 
-@@ -2419,7 +2452,7 @@ static int clk_mux_notifier_test_init(struct kunit *test)
- 								    &clk_dummy_rate_ops,
- 								    0);
- 	ctx->mux_ctx.parents_ctx[1].rate = DUMMY_CLOCK_RATE_2;
--	ret = clk_hw_register(NULL, &ctx->mux_ctx.parents_ctx[1].hw);
-+	ret = clk_hw_register_kunit(test, NULL, &ctx->mux_ctx.parents_ctx[1].hw);
- 	if (ret)
- 		return ret;
- 
-@@ -2427,69 +2460,450 @@ static int clk_mux_notifier_test_init(struct kunit *test)
- 	ctx->mux_ctx.hw.init = CLK_HW_INIT_PARENTS("test-mux", top_parents,
- 						   &clk_multiple_parents_mux_ops,
- 						   0);
--	ret = clk_hw_register(NULL, &ctx->mux_ctx.hw);
-+	ret = clk_hw_register_kunit(test, NULL, &ctx->mux_ctx.hw);
- 	if (ret)
- 		return ret;
- 
--	ctx->clk = clk_hw_get_clk(&ctx->mux_ctx.hw, NULL);
--	ret = clk_notifier_register(ctx->clk, &ctx->clk_nb);
-+	ctx->clk = clk_hw_get_clk_kunit(test, &ctx->mux_ctx.hw, NULL);
-+	if (IS_ERR(ctx->clk))
-+		return PTR_ERR(ctx->clk);
-+
-+	ctx->new_parent = clk_hw_get_clk_kunit(test, &ctx->mux_ctx.parents_ctx[1].hw, NULL);
-+	if (IS_ERR(ctx->new_parent))
-+		return PTR_ERR(ctx->new_parent);
-+
-+	ret = clk_notifier_register(ctx->clk, &ctx->notifier.nb);
- 	if (ret)
- 		return ret;
- 
--	return 0;
-+	return kunit_add_action_or_reset(test, clk_mux_notifier_unregister, ctx);
-+}
-+
-+static void clk_mux_notifier_expect_change(struct kunit *test,
-+					   const struct clk_mux_notifier_rate_change *change,
-+					   unsigned int count)
-+{
-+	KUNIT_EXPECT_EQ(test, change->count, count);
-+	KUNIT_EXPECT_EQ(test, change->old_rate, DUMMY_CLOCK_RATE_1);
-+	KUNIT_EXPECT_EQ(test, change->new_rate, DUMMY_CLOCK_RATE_2);
- }
- 
--static void clk_mux_notifier_test_exit(struct kunit *test)
-+/* A second consumer can switch the mux and notify the first one. */
-+static void clk_mux_notifier_set_parent_test(struct kunit *test)
+@@ -350,18 +343,15 @@ void tpm_buf_append_hmac_session(struct tpm_chip *chip, struct tpm_buf *buf,
+ 				 u8 attributes, u8 *passphrase,
+ 				 int passphrase_len)
  {
- 	struct clk_mux_notifier_ctx *ctx = test->priv;
--	struct clk *clk = ctx->clk;
-+	struct clk *clk;
+-#ifdef CONFIG_TCG_TPM2_HMAC
+ 	u8 nonce[SHA256_DIGEST_SIZE];
+ 	struct tpm2_auth *auth;
+ 	u32 len;
+-#endif
  
--	clk_notifier_unregister(clk, &ctx->clk_nb);
--	clk_put(clk);
-+	clk = clk_hw_get_clk_kunit(test, &ctx->mux_ctx.hw, NULL);
-+	KUNIT_ASSERT_NOT_ERR_OR_NULL(test, clk);
-+	KUNIT_ASSERT_PTR_NE(test, clk, ctx->clk);
-+	KUNIT_ASSERT_EQ(test, clk_set_parent(clk, ctx->new_parent), 0);
+ 	if (!tpm2_chip_auth(chip)) {
+ 		tpm_buf_append_auth(chip, buf, passphrase, passphrase_len);
+ 		return;
+ 	}
  
--	clk_hw_unregister(&ctx->mux_ctx.hw);
--	clk_hw_unregister(&ctx->mux_ctx.parents_ctx[0].hw);
--	clk_hw_unregister(&ctx->mux_ctx.parents_ctx[1].hw);
-+	clk_mux_notifier_expect_change(test, &ctx->notifier.pre, 1);
-+	clk_mux_notifier_expect_change(test, &ctx->notifier.post, 1);
-+	KUNIT_EXPECT_EQ(test, ctx->notifier.abort.count, 0);
-+	KUNIT_EXPECT_EQ(test, ctx->notifier.commits, 1);
-+}
-+
-+static void clk_mux_notifier_expect_vetoed(struct kunit *test, int ret, unsigned int count)
-+{
-+	struct clk_mux_notifier_ctx *ctx = test->priv;
-+
-+	KUNIT_EXPECT_EQ(test, ret, -EBUSY);
-+	clk_mux_notifier_expect_change(test, &ctx->notifier.pre, count);
-+	clk_mux_notifier_expect_change(test, &ctx->notifier.abort, count);
-+	KUNIT_EXPECT_EQ(test, ctx->notifier.post.count, 0);
-+	KUNIT_EXPECT_EQ(test, clk_get_rate(ctx->clk), DUMMY_CLOCK_RATE_1);
-+	KUNIT_EXPECT_EQ(test, ctx->mux_ctx.current_parent, 0);
+-#ifdef CONFIG_TCG_TPM2_HMAC
+ 	/* The first write to /dev/tpm{rm0} will flush the session. */
+ 	attributes |= TPM2_SA_CONTINUE_SESSION;
+ 
+@@ -404,7 +394,6 @@ void tpm_buf_append_hmac_session(struct tpm_chip *chip, struct tpm_buf *buf,
+ 	/* and put a placeholder for the hmac */
+ 	tpm_buf_append_u16(buf, SHA256_DIGEST_SIZE);
+ 	tpm_buf_append(buf, nonce, SHA256_DIGEST_SIZE);
+-#endif
  }
+ EXPORT_SYMBOL_GPL(tpm_buf_append_hmac_session);
  
- /*
-- * Test that if the we have a notifier registered on a mux, the core
-- * will notify us when we switch to another parent, and with the proper
-- * old and new rates.
-+ * Move the veto between two notifiers on the same clock. ABORT always
-+ * starts at the head, but only a notifier which prepared may roll back.
-  */
--static void clk_mux_notifier_set_parent_test(struct kunit *test)
-+static void clk_mux_notifier_peer_veto_test(struct kunit *test)
- {
- 	struct clk_mux_notifier_ctx *ctx = test->priv;
--	struct clk_hw *hw = &ctx->mux_ctx.hw;
--	struct clk *clk = clk_hw_get_clk(hw, NULL);
--	struct clk *new_parent = clk_hw_get_clk(&ctx->mux_ctx.parents_ctx[1].hw, NULL);
-+	struct clk_mux_notifier peer = {
-+		.nb.notifier_call = clk_mux_notifier_callback,
-+		.test = test,
-+	};
-+	struct clk *parent;
+@@ -564,6 +553,19 @@ static int tpm_buf_append_salt(struct tpm_buf *buf, struct tpm_chip *chip,
+ 	crypto_free_kpp(kpp);
+ 	return rc;
+ }
++#endif /* CONFIG_TCG_TPM2_HMAC */
++
++static void tpm2_auth_hmac_init(struct hmac_sha256_ctx *hctx,
++				const struct tpm2_auth *auth)
++{
++	if (auth->salted)
++		hmac_sha256_init_usingrawkey(hctx, auth->session_key,
++					     sizeof(auth->session_key) +
++					     auth->passphrase_len);
++	else
++		hmac_sha256_init_usingrawkey(hctx, auth->passphrase,
++					     auth->passphrase_len);
++}
+ 
+ /**
+  * tpm_buf_fill_hmac_session() - finalize the session HMAC
+@@ -595,10 +597,8 @@ int tpm_buf_fill_hmac_session(struct tpm_chip *chip, struct tpm_buf *buf)
+ 	struct hmac_sha256_ctx hctx;
  	int ret;
  
--	ret = clk_set_parent(clk, new_parent);
-+	parent = clk_hw_get_clk_kunit(test, &ctx->mux_ctx.parents_ctx[0].hw, NULL);
-+	KUNIT_ASSERT_NOT_ERR_OR_NULL(test, parent);
-+
-+	/* Equal priorities put the new notifier after the fixture's. */
-+	ret = clk_notifier_register(ctx->clk, &peer.nb);
- 	KUNIT_ASSERT_EQ(test, ret, 0);
+-	if (!auth) {
+-		ret = -EIO;
+-		goto err;
+-	}
++	if (!auth)
++		return IS_ENABLED(CONFIG_TCG_TPM2_HMAC) ? -EIO : 0;
  
--	ret = wait_event_interruptible_timeout(ctx->pre_rate_change.wq,
--					       ctx->pre_rate_change.done,
--					       msecs_to_jiffies(NOTIFIER_TIMEOUT_MS));
--	KUNIT_ASSERT_GT(test, ret, 0);
-+	ctx->notifier.veto = true;
-+	ret = clk_set_parent(ctx->clk, ctx->new_parent);
-+	clk_mux_notifier_expect_vetoed(test, ret, 1);
-+	KUNIT_EXPECT_EQ(test, ctx->notifier.rollbacks, 0);
-+	KUNIT_EXPECT_EQ(test, peer.pre.count, 0);
-+	clk_mux_notifier_expect_change(test, &peer.abort, 1);
-+	KUNIT_EXPECT_EQ(test, peer.rollbacks, 0);
-+
-+	ctx->notifier.veto = false;
-+	peer.veto = true;
-+	ret = clk_set_parent(ctx->clk, ctx->new_parent);
-+	clk_mux_notifier_expect_vetoed(test, ret, 2);
-+	KUNIT_EXPECT_EQ(test, ctx->notifier.rollbacks, 1);
-+	clk_mux_notifier_expect_change(test, &peer.pre, 1);
-+	clk_mux_notifier_expect_change(test, &peer.abort, 2);
-+	KUNIT_EXPECT_EQ(test, peer.rollbacks, 0);
-+
-+	/* The same peer can veto an in-place change of the parent's rate. */
-+	ret = clk_set_rate(parent, DUMMY_CLOCK_RATE_2);
-+	clk_mux_notifier_expect_vetoed(test, ret, 3);
-+	KUNIT_EXPECT_EQ(test, ctx->notifier.rollbacks, 2);
-+	clk_mux_notifier_expect_change(test, &peer.pre, 2);
-+	clk_mux_notifier_expect_change(test, &peer.abort, 3);
-+	KUNIT_EXPECT_EQ(test, peer.rollbacks, 0);
-+
-+	/* Even a broken completion callback must not block its peer. */
-+	ctx->notifier.veto = true;
-+	ctx->notifier.stop_completion = true;
-+	peer.veto = false;
-+	ret = clk_set_rate(parent, DUMMY_CLOCK_RATE_2);
-+	clk_mux_notifier_expect_vetoed(test, ret, 4);
-+	KUNIT_EXPECT_EQ(test, ctx->notifier.rollbacks, 2);
-+	clk_mux_notifier_expect_change(test, &peer.pre, 2);
-+	clk_mux_notifier_expect_change(test, &peer.abort, 4);
-+	KUNIT_EXPECT_EQ(test, peer.rollbacks, 0);
-+	KUNIT_EXPECT_EQ(test, peer.post.count, 0);
-+
-+	/* PRE succeeded, but the parent kept its old rate. */
-+	ctx->notifier.veto = false;
-+	ctx->mux_ctx.parents_ctx[0].ignore_set_rate = true;
-+	KUNIT_EXPECT_EQ(test, clk_set_rate(parent, DUMMY_CLOCK_RATE_2), 0);
-+	clk_mux_notifier_expect_change(test, &ctx->notifier.pre, 5);
-+	clk_mux_notifier_expect_change(test, &ctx->notifier.abort, 5);
-+	clk_mux_notifier_expect_change(test, &peer.pre, 3);
-+	clk_mux_notifier_expect_change(test, &peer.abort, 5);
-+	KUNIT_EXPECT_EQ(test, peer.rollbacks, 1);
-+	KUNIT_EXPECT_EQ(test, peer.post.count, 0);
-+	KUNIT_EXPECT_EQ(test, ctx->notifier.post.count, 0);
-+	KUNIT_EXPECT_EQ(test, ctx->notifier.rollbacks, 3);
-+	KUNIT_EXPECT_EQ(test, clk_get_rate(ctx->clk), DUMMY_CLOCK_RATE_1);
-+
-+	/* The previous preparation must be released before a retry. */
-+	ctx->mux_ctx.parents_ctx[0].ignore_set_rate = false;
-+	ret = clk_set_rate(parent, DUMMY_CLOCK_RATE_2);
-+	clk_notifier_unregister(ctx->clk, &peer.nb);
-+	KUNIT_ASSERT_EQ(test, ret, 0);
-+	clk_mux_notifier_expect_change(test, &peer.pre, 4);
-+	clk_mux_notifier_expect_change(test, &peer.post, 1);
-+	KUNIT_EXPECT_EQ(test, peer.commits, 1);
-+	clk_mux_notifier_expect_change(test, &ctx->notifier.pre, 6);
-+	clk_mux_notifier_expect_change(test, &ctx->notifier.post, 1);
-+	KUNIT_EXPECT_EQ(test, ctx->notifier.abort.count, 5);
-+	KUNIT_EXPECT_EQ(test, ctx->notifier.commits, 1);
-+	KUNIT_EXPECT_EQ(test, clk_get_rate(ctx->clk), DUMMY_CLOCK_RATE_2);
-+}
-+
-+struct clk_mux_notifier_child_ctx {
-+	struct clk_hw hw;
-+	struct notifier_block nb;
-+	unsigned int div;
-+	struct clk_mux_notifier_rate_change pre_rate_change;
-+	struct clk_mux_notifier_rate_change post_rate_change;
-+	struct clk_mux_notifier_rate_change abort_rate_change;
-+};
-+
-+static unsigned long clk_mux_notifier_child_recalc_rate(struct clk_hw *hw,
-+							unsigned long parent_rate)
-+{
-+	struct clk_mux_notifier_child_ctx *child =
-+		container_of(hw, struct clk_mux_notifier_child_ctx, hw);
-+
-+	return parent_rate / child->div;
-+}
+ 	/* save the command code in BE format */
+ 	auth->ordinal = head->ordinal;
+@@ -679,6 +679,7 @@ int tpm_buf_fill_hmac_session(struct tpm_chip *chip, struct tpm_buf *buf)
+ 	}
  
--	KUNIT_EXPECT_EQ(test, ctx->pre_rate_change.old_rate, DUMMY_CLOCK_RATE_1);
--	KUNIT_EXPECT_EQ(test, ctx->pre_rate_change.new_rate, DUMMY_CLOCK_RATE_2);
-+static const struct clk_ops clk_mux_notifier_child_ops = {
-+	.recalc_rate = clk_mux_notifier_child_recalc_rate,
-+};
+ 	/* encrypt before HMAC */
++#ifdef CONFIG_TCG_TPM2_HMAC
+ 	if (auth->attrs & TPM2_SA_DECRYPT) {
+ 		u16 len;
  
--	ret = wait_event_interruptible_timeout(ctx->post_rate_change.wq,
--					       ctx->post_rate_change.done,
--					       msecs_to_jiffies(NOTIFIER_TIMEOUT_MS));
--	KUNIT_ASSERT_GT(test, ret, 0);
-+static int clk_mux_notifier_child_callback(struct notifier_block *nb,
-+					   unsigned long action, void *data)
-+{
-+	struct clk_mux_notifier_child_ctx *child =
-+		container_of(nb, struct clk_mux_notifier_child_ctx, nb);
-+	struct clk_notifier_data *clk_data = data;
-+	struct clk_mux_notifier_rate_change *change;
-+
-+	if (action == PRE_RATE_CHANGE) {
-+		/* Use a safe divider while the input is changing. */
-+		child->div = 4;
-+		change = &child->pre_rate_change;
-+	} else if (action == POST_RATE_CHANGE) {
-+		change = &child->post_rate_change;
-+	} else if (action == ABORT_RATE_CHANGE) {
-+		child->div = 1;
-+		change = &child->abort_rate_change;
-+	} else {
-+		return NOTIFY_DONE;
-+	}
+@@ -700,6 +701,7 @@ int tpm_buf_fill_hmac_session(struct tpm_chip *chip, struct tpm_buf *buf)
+ 		/* reset p to beginning of parameters for HMAC */
+ 		offset_p -= 2;
+ 	}
++#endif
  
--	KUNIT_EXPECT_EQ(test, ctx->post_rate_change.old_rate, DUMMY_CLOCK_RATE_1);
--	KUNIT_EXPECT_EQ(test, ctx->post_rate_change.new_rate, DUMMY_CLOCK_RATE_2);
-+	clk_mux_notifier_record(change, clk_data);
+ 	sha256_init(&sctx);
+ 	/* ordinal is already BE */
+@@ -713,9 +715,7 @@ int tpm_buf_fill_hmac_session(struct tpm_chip *chip, struct tpm_buf *buf)
+ 	sha256_final(&sctx, cphash);
  
--	clk_put(new_parent);
--	clk_put(clk);
-+	return action == PRE_RATE_CHANGE ? NOTIFY_BAD : NOTIFY_OK;
-+}
-+
-+/*
-+ * A veto at the mux leaves its child untouched. A veto at the child
-+ * must undo its temporary divider using the rates seen before PRE.
-+ */
-+static void clk_mux_notifier_set_parent_veto_child_test(struct kunit *test)
-+{
-+	struct clk_mux_notifier_ctx *ctx = test->priv;
-+	struct clk_mux_notifier_child_ctx *child;
-+	struct clk *child_clk;
-+	int ret;
-+
-+	child = kunit_kzalloc(test, sizeof(*child), GFP_KERNEL);
-+	KUNIT_ASSERT_NOT_NULL(test, child);
-+
-+	child->div = 1;
-+	child->hw.init = CLK_HW_INIT_HW("test-mux-child", &ctx->mux_ctx.hw,
-+					&clk_mux_notifier_child_ops, 0);
-+	ret = clk_hw_register_kunit(test, NULL, &child->hw);
-+	KUNIT_ASSERT_EQ(test, ret, 0);
-+
-+	child_clk = clk_hw_get_clk_kunit(test, &child->hw, NULL);
-+	KUNIT_ASSERT_NOT_ERR_OR_NULL(test, child_clk);
-+
-+	child->nb.notifier_call = clk_mux_notifier_child_callback;
-+	ret = clk_notifier_register(child_clk, &child->nb);
-+	KUNIT_ASSERT_EQ(test, ret, 0);
-+
-+	ctx->notifier.veto = true;
-+	ret = clk_set_parent(ctx->clk, ctx->new_parent);
-+	clk_mux_notifier_expect_vetoed(test, ret, 1);
-+	KUNIT_EXPECT_EQ(test, ctx->notifier.rollbacks, 0);
-+	KUNIT_EXPECT_EQ(test, child->pre_rate_change.count, 0);
-+	KUNIT_EXPECT_EQ(test, child->post_rate_change.count, 0);
-+	KUNIT_EXPECT_EQ(test, child->abort_rate_change.count, 0);
-+	KUNIT_EXPECT_EQ(test, child->div, 1);
-+
-+	ctx->notifier.veto = false;
-+	ret = clk_set_parent(ctx->clk, ctx->new_parent);
-+	clk_notifier_unregister(child_clk, &child->nb);
-+
-+	clk_mux_notifier_expect_vetoed(test, ret, 2);
-+	KUNIT_EXPECT_EQ(test, ctx->notifier.rollbacks, 1);
-+
-+	clk_mux_notifier_expect_change(test, &child->pre_rate_change, 1);
-+	KUNIT_EXPECT_EQ(test, child->post_rate_change.count, 0);
-+	clk_mux_notifier_expect_change(test, &child->abort_rate_change, 1);
-+	KUNIT_EXPECT_EQ(test, child->div, 1);
-+}
-+
-+static int clk_mux_refresh_child(struct notifier_block *nb, unsigned long action, void *data)
-+{
-+	struct clk_mux_notifier_ctx *ctx = container_of(nb, struct clk_mux_notifier_ctx, parent_nb);
-+	struct clk_mux_notifier *n = &ctx->notifier;
-+
-+	/* Refresh the mux rate before the outer walk reaches it. */
-+	if (action == POST_RATE_CHANGE) {
-+		clk_hw_reparent(&ctx->mux_ctx.hw, &ctx->mux_ctx.parents_ctx[0].hw);
-+
-+		/* The nested POST must leave the preparation for the outer POST. */
-+		clk_mux_notifier_expect_change(n->test, &n->post, 1);
-+		KUNIT_EXPECT_EQ(n->test, n->commits, 0);
-+	}
-+
-+	return NOTIFY_OK;
-+}
-+
-+static void clk_mux_notifier_nested_post_test(struct kunit *test)
-+{
-+	struct clk_mux_notifier_ctx *ctx = test->priv;
-+	struct clk *parent;
-+	int ret;
-+
-+	parent = clk_hw_get_clk_kunit(test, &ctx->mux_ctx.parents_ctx[0].hw, NULL);
-+	KUNIT_ASSERT_NOT_ERR_OR_NULL(test, parent);
-+	ctx->parent_nb.notifier_call = clk_mux_refresh_child;
-+	ret = clk_notifier_register(parent, &ctx->parent_nb);
-+	KUNIT_ASSERT_EQ(test, ret, 0);
-+	ret = clk_set_rate(parent, DUMMY_CLOCK_RATE_2);
-+	clk_notifier_unregister(parent, &ctx->parent_nb);
-+	KUNIT_ASSERT_EQ(test, ret, 0);
-+
-+	/* Only the outer POST should complete the mux's preparation. */
-+	KUNIT_EXPECT_EQ(test, clk_get_rate(ctx->clk), DUMMY_CLOCK_RATE_2);
-+	clk_mux_notifier_expect_change(test, &ctx->notifier.pre, 1);
-+	clk_mux_notifier_expect_change(test, &ctx->notifier.post, 2);
-+	KUNIT_EXPECT_EQ(test, ctx->notifier.commits, 1);
-+	KUNIT_EXPECT_EQ(test, ctx->notifier.abort.count, 0);
-+}
-+
-+struct clk_nested_parent_ctx {
-+	struct clk_multiple_parent_ctx mux;
-+	struct clk_hw *parent;
-+	struct notifier_block nb;
-+	struct kunit *test;
-+	bool nested;
-+	int nested_ret;
-+	unsigned int aborts;
-+};
-+
-+static int clk_nested_parent_callback(struct notifier_block *nb,
-+				      unsigned long action, void *data)
-+{
-+	struct clk_nested_parent_ctx *ctx = container_of(nb, struct clk_nested_parent_ctx, nb);
-+	struct clk_notifier_data *cnd = data;
-+	unsigned long new_rate = ctx->nested ? DUMMY_CLOCK_RATE_1 : DUMMY_CLOCK_RATE_2;
-+
-+	KUNIT_EXPECT_EQ(ctx->test, cnd->old_rate, DUMMY_CLOCK_RATE_1);
-+	KUNIT_EXPECT_EQ(ctx->test, cnd->new_rate, new_rate);
-+	if (action == ABORT_RATE_CHANGE) {
-+		ctx->aborts++;
-+		return NOTIFY_OK;
-+	}
-+
-+	KUNIT_EXPECT_EQ(ctx->test, action, PRE_RATE_CHANGE);
-+	if (!ctx->nested) {
-+		ctx->nested = true;
-+		ctx->nested_ret = clk_hw_set_parent(&ctx->mux.hw, ctx->parent);
-+		ctx->nested = false;
-+	}
-+
-+	return NOTIFY_BAD;
-+}
-+
-+/* Veto two overlapping changes to the same clock with different proposals. */
-+static void clk_mux_notifier_nested_parent_test(struct kunit *test)
-+{
-+	struct clk_mux_notifier_ctx *ctx = test->priv;
-+	static const char * const parents[] = { "test-mux", "parent-0" };
-+	struct clk_nested_parent_ctx *child;
-+	struct clk *clk;
-+	int ret;
-+
-+	child = kunit_kzalloc(test, sizeof(*child), GFP_KERNEL);
-+	KUNIT_ASSERT_NOT_NULL(test, child);
-+	child->test = test;
-+	child->parent = &ctx->mux_ctx.parents_ctx[0].hw;
-+	child->nb.notifier_call = clk_nested_parent_callback;
-+	child->mux.hw.init = CLK_HW_INIT_PARENTS("nested-mux", parents,
-+						 &clk_multiple_parents_mux_ops, 0);
-+	ret = clk_hw_register_kunit(test, NULL, &child->mux.hw);
-+	KUNIT_ASSERT_EQ(test, ret, 0);
-+	clk = clk_hw_get_clk_kunit(test, &child->mux.hw, NULL);
-+	KUNIT_ASSERT_NOT_ERR_OR_NULL(test, clk);
-+
-+	ret = clk_notifier_register(clk, &child->nb);
-+	KUNIT_ASSERT_EQ(test, ret, 0);
-+	ret = clk_set_parent(ctx->clk, ctx->new_parent);
-+	clk_notifier_unregister(clk, &child->nb);
-+
-+	clk_mux_notifier_expect_vetoed(test, ret, 1);
-+	KUNIT_EXPECT_EQ(test, child->mux.current_parent, 0);
-+	/* A failed nested allocation stops before the inner PRE. */
-+	if (child->nested_ret == -ENOMEM) {
-+		KUNIT_EXPECT_EQ(test, child->aborts, 1);
-+		return;
-+	}
-+
-+	KUNIT_EXPECT_EQ(test, child->nested_ret, -EBUSY);
-+	KUNIT_EXPECT_EQ(test, child->aborts, 2);
-+}
-+
-+struct clk_guard_test_ctx {
-+	struct notifier_block nb;
-+	struct clk_notifier_guard guard;
-+	struct clk *clk;
-+	struct kunit *test;
-+	int nested_ret;
-+	unsigned int vetoes;
-+	unsigned int ignored_aborts;
-+	unsigned int ignored_posts;
-+	unsigned int rollbacks;
-+};
-+
-+static int clk_guard_nested_callback(struct notifier_block *nb, unsigned long action, void *data)
-+{
-+	struct clk_guard_test_ctx *state = container_of(nb, struct clk_guard_test_ctx, nb);
-+	struct clk_mux_notifier_ctx *ctx = state->test->priv;
-+	struct clk_notifier_data *cnd = data;
-+
-+	KUNIT_EXPECT_PTR_EQ(state->test, cnd->clk, state->clk);
-+	switch (action) {
-+	case PRE_RATE_CHANGE:
-+		if (!clk_notifier_prepare(&state->guard, data)) {
-+			state->vetoes++;
-+			return NOTIFY_BAD;
-+		}
-+
-+		/* A provider POST and an identical inner proposal are both independent. */
-+		clk_hw_reparent(&ctx->mux_ctx.hw, &ctx->mux_ctx.parents_ctx[0].hw);
-+		state->nested_ret = clk_hw_set_parent(&ctx->mux_ctx.hw,
-+						      &ctx->mux_ctx.parents_ctx[1].hw);
-+		KUNIT_EXPECT_TRUE(state->test, clk_notifier_is_prepared(&state->guard, data));
-+		break;
-+	case POST_RATE_CHANGE:
-+		if (!clk_notifier_complete(&state->guard, data))
-+			state->ignored_posts++;
-+		break;
-+	case ABORT_RATE_CHANGE:
-+		if (clk_notifier_complete(&state->guard, data))
-+			state->rollbacks++;
-+		else
-+			state->ignored_aborts++;
-+		break;
-+	}
-+
-+	/* Completion must continue on the other handle despite this error. */
-+	return action == PRE_RATE_CHANGE ? NOTIFY_OK : NOTIFY_BAD;
-+}
-+
-+static void clk_mux_notifier_guard_nested_test(struct kunit *test)
-+{
-+	struct clk_mux_notifier_ctx *ctx = test->priv;
-+	struct clk_guard_test_ctx state = {
-+		.nb.notifier_call = clk_guard_nested_callback,
-+		.test = test,
-+	};
-+	int ret;
-+
-+	ctx->notifier.veto = true;
-+	/* The most recently registered handle sees PRE before the veto. */
-+	state.clk = clk_hw_get_clk_kunit(test, &ctx->mux_ctx.hw, NULL);
-+	KUNIT_ASSERT_NOT_ERR_OR_NULL(test, state.clk);
-+	KUNIT_ASSERT_PTR_NE(test, state.clk, ctx->clk);
-+	ret = clk_notifier_register(state.clk, &state.nb);
-+	KUNIT_ASSERT_EQ(test, ret, 0);
-+	ret = clk_set_parent(ctx->clk, ctx->new_parent);
-+	clk_notifier_unregister(state.clk, &state.nb);
-+
-+	KUNIT_EXPECT_EQ(test, ret, -EBUSY);
-+	KUNIT_EXPECT_EQ(test, state.ignored_posts, 1);
-+	KUNIT_EXPECT_EQ(test, state.rollbacks, 1);
-+	KUNIT_EXPECT_EQ(test, ctx->notifier.post.count, 1);
-+	if (state.nested_ret == -ENOMEM) {
-+		KUNIT_EXPECT_EQ(test, state.vetoes, 0);
-+		KUNIT_EXPECT_EQ(test, state.ignored_aborts, 0);
-+		KUNIT_EXPECT_EQ(test, ctx->notifier.abort.count, 1);
-+		return;
-+	}
-+
-+	KUNIT_EXPECT_EQ(test, state.nested_ret, -EBUSY);
-+	KUNIT_EXPECT_EQ(test, state.vetoes, 1);
-+	KUNIT_EXPECT_EQ(test, state.ignored_aborts, 1);
-+	KUNIT_EXPECT_EQ(test, ctx->notifier.abort.count, 2);
+ 	/* now calculate the hmac */
+-	hmac_sha256_init_usingrawkey(&hctx, auth->session_key,
+-				     sizeof(auth->session_key) +
+-					     auth->passphrase_len);
++	tpm2_auth_hmac_init(&hctx, auth);
+ 	hmac_sha256_update(&hctx, cphash, sizeof(cphash));
+ 	hmac_sha256_update(&hctx, auth->our_nonce, sizeof(auth->our_nonce));
+ 	hmac_sha256_update(&hctx, auth->tpm_nonce, sizeof(auth->tpm_nonce));
+@@ -850,9 +850,7 @@ int tpm_buf_check_hmac_response(struct tpm_chip *chip, struct tpm_buf *buf,
+ 	sha256_final(&sctx, rphash);
+ 
+ 	/* now calculate the hmac */
+-	hmac_sha256_init_usingrawkey(&hctx, auth->session_key,
+-				     sizeof(auth->session_key) +
+-					     auth->passphrase_len);
++	tpm2_auth_hmac_init(&hctx, auth);
+ 	hmac_sha256_update(&hctx, rphash, sizeof(rphash));
+ 	hmac_sha256_update(&hctx, auth->tpm_nonce, sizeof(auth->tpm_nonce));
+ 	hmac_sha256_update(&hctx, auth->our_nonce, sizeof(auth->our_nonce));
+@@ -866,6 +864,7 @@ int tpm_buf_check_hmac_response(struct tpm_chip *chip, struct tpm_buf *buf,
+ 	rc = 0;
+ 
+ 	/* now do response decryption */
++#ifdef CONFIG_TCG_TPM2_HMAC
+ 	if (auth->attrs & TPM2_SA_ENCRYPT) {
+ 		/* need key and IV */
+ 		tpm2_KDFa(auth->session_key, SHA256_DIGEST_SIZE
+@@ -883,6 +882,7 @@ int tpm_buf_check_hmac_response(struct tpm_chip *chip, struct tpm_buf *buf,
+ 			       &buf->data[offset_p], len,
+ 			       auth->scratch + AES_KEY_BYTES);
+ 	}
++#endif
+ 
+  out:
+ 	if ((auth->attrs & TPM2_SA_CONTINUE_SESSION) == 0) {
+@@ -924,6 +924,7 @@ void tpm2_end_auth_session(struct tpm_chip *chip)
+ }
+ EXPORT_SYMBOL(tpm2_end_auth_session);
+ 
++#ifdef CONFIG_TCG_TPM2_HMAC
+ static int tpm2_parse_start_auth_session(struct tpm2_auth *auth,
+ 					 struct tpm_buf *buf)
+ {
+@@ -1027,6 +1028,7 @@ int tpm2_start_auth_session(struct tpm_chip *chip)
+ 	}
+ 
+ 	auth->session = TPM_HEADER_SIZE;
++	auth->salted = true;
+ 
+ 	buf = kzalloc(TPM_BUFSIZE, GFP_KERNEL);
+ 	if (!buf) {
+diff --git a/include/linux/tpm.h b/include/linux/tpm.h
+index 2230ff848561..a333a89f854f 100644
+--- a/include/linux/tpm.h
++++ b/include/linux/tpm.h
+@@ -163,8 +163,8 @@ struct tpm_chip {
+ 	u8 null_key_name[TPM2_NULL_NAME_SIZE];
+ 	u8 null_ec_key_x[EC_PT_SZ];
+ 	u8 null_ec_key_y[EC_PT_SZ];
+-	struct tpm2_auth *auth;
+ #endif
++	struct tpm2_auth *auth;
+ };
+ 
+ static inline enum tpm2_mso_type tpm2_handle_mso(u32 handle)
+@@ -294,11 +294,7 @@ static inline void tpm_buf_append_empty_auth(struct tpm_buf *buf, u32 handle)
+ 
+ static inline struct tpm2_auth *tpm2_chip_auth(struct tpm_chip *chip)
+ {
+-#ifdef CONFIG_TCG_TPM2_HMAC
+ 	return chip->auth;
+-#else
+-	return NULL;
+-#endif
  }
  
- static struct kunit_case clk_mux_notifier_test_cases[] = {
- 	KUNIT_CASE(clk_mux_notifier_set_parent_test),
-+	KUNIT_CASE(clk_mux_notifier_peer_veto_test),
-+	KUNIT_CASE(clk_mux_notifier_set_parent_veto_child_test),
-+	KUNIT_CASE(clk_mux_notifier_nested_post_test),
-+	KUNIT_CASE(clk_mux_notifier_nested_parent_test),
-+	KUNIT_CASE(clk_mux_notifier_guard_nested_test),
- 	{}
- };
+ int tpm_buf_append_name(struct tpm_chip *chip, struct tpm_buf *buf,
+@@ -310,43 +306,18 @@ void tpm_buf_append_auth(struct tpm_chip *chip, struct tpm_buf *buf,
+ 			 u8 *passphrase, int passphraselen);
  
-@@ -2502,7 +2916,6 @@ static struct kunit_case clk_mux_notifier_test_cases[] = {
- static struct kunit_suite clk_mux_notifier_test_suite = {
- 	.name = "clk-mux-notifier",
- 	.init = clk_mux_notifier_test_init,
--	.exit = clk_mux_notifier_test_exit,
- 	.test_cases = clk_mux_notifier_test_cases,
- };
+ #ifdef CONFIG_TCG_TPM2_HMAC
+-
+ int tpm2_start_auth_session(struct tpm_chip *chip);
+-int tpm_buf_fill_hmac_session(struct tpm_chip *chip, struct tpm_buf *buf);
+-int tpm_buf_check_hmac_response(struct tpm_chip *chip, struct tpm_buf *buf,
+-				int rc);
+-void tpm2_end_auth_session(struct tpm_chip *chip);
+-int tpm2_read_public(struct tpm_chip *chip, u32 handle, void *name);
+ #else
+-#include <linux/unaligned.h>
+-
+ static inline int tpm2_start_auth_session(struct tpm_chip *chip)
+ {
+ 	return 0;
+ }
+-static inline void tpm2_end_auth_session(struct tpm_chip *chip)
+-{
+-}
+-
+-static inline int tpm_buf_fill_hmac_session(struct tpm_chip *chip,
+-					    struct tpm_buf *buf)
+-{
+-	return 0;
+-}
+-
+-static inline int tpm_buf_check_hmac_response(struct tpm_chip *chip,
+-					      struct tpm_buf *buf,
+-					      int rc)
+-{
+-	return rc;
+-}
++#endif
  
-
+-static inline int tpm2_read_public(struct tpm_chip *chip, u32 handle,
+-				   void *name)
+-{
+-	put_unaligned_be32(handle, name);
+-	return sizeof(u32);
+-}
+-#endif	/* CONFIG_TCG_TPM2_HMAC */
++int tpm_buf_fill_hmac_session(struct tpm_chip *chip, struct tpm_buf *buf);
++int tpm_buf_check_hmac_response(struct tpm_chip *chip, struct tpm_buf *buf,
++				int rc);
++void tpm2_end_auth_session(struct tpm_chip *chip);
++int tpm2_read_public(struct tpm_chip *chip, u32 handle, void *name);
+ 
+ #endif
+diff --git a/security/keys/trusted-keys/trusted_tpm2.c b/security/keys/trusted-keys/trusted_tpm2.c
+index 69d31be1a71b..fc0ef9965a0d 100644
+--- a/security/keys/trusted-keys/trusted_tpm2.c
++++ b/security/keys/trusted-keys/trusted_tpm2.c
+@@ -265,6 +265,10 @@ static int tpm2_load_parent(struct tpm_chip *chip, u32 parent, u32 *handle,
+ 
+ 	if (tpm2_handle_mso(parent) != TPM2_MSO_PERMANENT) {
+ 		*handle = parent;
++		if (!IS_ENABLED(CONFIG_TCG_TPM2_HMAC)) {
++			*name_size = 0;
++			return 0;
++		}
+ 		rc = tpm2_read_public(chip, parent, name);
+ 		if (rc < 0)
+ 			return rc;
+@@ -599,15 +603,16 @@ static int tpm2_unseal_cmd(struct tpm_chip *chip,
+ 	u8 blob_name[TPM2_MAX_NAME_SIZE];
+ 	struct tpm_buf *buf __free(kfree) = NULL;
+ 	unsigned int data_len;
+-	u16 blob_name_size;
++	u16 blob_name_size = 0;
+ 	u8 *data;
+ 	int rc;
+ 
+-	rc = tpm2_read_public(chip, blob_handle, blob_name);
+-	if (rc < 0)
+-		return rc;
+-
+-	blob_name_size = rc;
++	if (IS_ENABLED(CONFIG_TCG_TPM2_HMAC)) {
++		rc = tpm2_read_public(chip, blob_handle, blob_name);
++		if (rc < 0)
++			return rc;
++		blob_name_size = rc;
++	}
+ 
+ 	rc = tpm2_start_auth_session(chip);
+ 	if (rc)
 -- 
-2.53.0
+2.47.3
 
