@@ -1,45 +1,57 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=95.85.9.111
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797257895;
-	b=SDy7qBO9WTDONmE1/yZpqBiOqs0XqK3XetQdSQhp8decjc6lLgqP6up+2Ix2DzR0Pqqx
-	 uLWCaOoRWJmyTR345+J5mAxFJtsZnNirX/QdVp8XICZcpntLQy2dESyde/AaAXuVJ4L7C
-	 +2bFX5saXd4v7i4AMjgTpb+oFVdEzjWGWRFw3aCowg8VXzvryk9XhG+AsZKCydyeAPeTa
-	 OAhvfQh8BTNeYS7mTj/Ttou3QJmQGc+3ab3RMFgeTArZk2c1JSeJQLZpwsvHRsg/eHrmF
-	 WgVYSWEJIII16KbkVn4fepDlmZMlJdBkuNuvJegnv0l7KLInQSsy+eFRYmnQz8cL4AA==
+	t=1797257897;
+	b=xiyiP8P4eoU2cMWl5XivIP7d1B3acHmiH4+OLSEVpVuO50ilBrQMFQc+di+0WtReXAF6
+	 3ZeTVWNCnwDOry5PRFir+GT6tYhj39WTlUINtvAzJytkD8xy8efe5BEyB6OJxF/yB5ecq
+	 fk8i31xjSL4jyTq4x0Aeoyq0PlGX/t6sjCnelfUUTu1jq8z6jGCz65Ik1h3BFRLbVKWu0
+	 JaMF/FjC8ndiTll7j9WBk+g3Hd1O/exboA8iFem0XGEv5dotyieMuhkdSHC8GDZY+qidV
+	 zfgN1rbQCgK/Ut+pcu6c4RKFXojymF8m+nMFoNW0Anec8e4h1qzG3CBxsTkQMSNQPxQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797257895;
-	h=Received:DKIM-Signature:Mime-Version:Content-Transfer-Encoding:
-	 Content-Type:Date:Message-Id:Subject:Cc:To:From:References:
-	 In-Reply-To;
-	bh=LCU7+JqkE+2D6aUWqbeejASZaJx+qkwzC/G5Bb4lnpc=;
-	b=5QmnYXJ1DcNUN1/tu+ilcKDVI+pVcqKrAmk/80TW3Nu+SLMoyLAdiGYKBetdAfZMN9np
-	 6VmyR/XrB9Nq2o5mP2tWj8conWWOLvaRFXNRkVansgy8WdX6mbl+ZqcLBwA30/5PYh74p
-	 wBBMk6VRbtHVqlPW9qQXHoX4sGxGBeXLOUXtYZ0Oud1qkwtfW8mviC7gQMUnWU/q1/ny3
-	 /xdHbkb8vUdxolWxBrQ0ZhBipMf3gOMjl14KChTVYxwud6cUPu3GIyamnuRJ8rl8TS8yX
-	 Ajiib+8P9dIdOsU3yPWlOdDNZreVy5nrClXXYLK2Q//yk1akKdzNvpJLgb1j5Ps/P3A==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797257897;
+	h=DMARC-Filter:Received:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
+	 In-Reply-To:References:Mime-Version:Content-Type:
+	 Content-Transfer-Encoding:X-Mime-Autoconverted;
+	bh=BC65XyT6j2L0AtirVw15tP3bKFZGjJIF6ll5NJ0j2dA=;
+	b=zNDy/J1J2p6mob+N9rREZqkvKU5vub9QW/0CXRhvz4rjrAvgt3gQA8t6aqT3dpgwNUEr
+	 Utx1QL3prs0p4BDZSnn0qtqXvPjaLUD6gLjLKDRMp8510Ctc9vi2pq9W6+/nHG7tu6oET
+	 Gon7+REik8mGAX8i/C/Bb5F0Z78Jhc6zRFmlLESD8ZHjbTIvOpaSGEdYHQG6sFD382NIb
+	 VRJmUojyJgZgZhLoTVOW8q1D7knRtdBD25BK5lyWn/iYpainy7nYC0o6KatLMCi5Cv2T6
+	 CXIlk1vzXxBZn6YrHU5ivVh3nkjtJZ5tIOI4j1d7KNp97pZKU4G5MzlM5ufmI5GmrZA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ONCvdEMW;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=irl.hu;
+	spf=pass smtp.mailfrom=irl.hu;
+	arc=none smtp.remote-ip=95.85.9.111
+Received: from irl.hu (irl.hu [95.85.9.111])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange ECDHE (prime256v1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 04049606A68B;
-	Mon, 14 Dec 2026 14:18:14 +0000 (UTC)
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ONCvdEMW
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 81A491F00936;
-	Mon, 14 Dec 2026 14:18:10 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797257894;
-	bh=LCU7+JqkE+2D6aUWqbeejASZaJx+qkwzC/G5Bb4lnpc=;
-	h=Date:Subject:Cc:To:From:References:In-Reply-To;
-	b=ONCvdEMW/vrjrgnoosUKmcYXEDHbuON1ZIv5FvAzmtikVq9/JoZ51HZkhPnBvVxLv
-	 0OTexB3aHk4CDBeo36qSd0g2lBJ4Aad2xh2BjZ5KzNjPqwaHTNNkWoZHzP0xhuHjNQ
-	 UeJxRiShH+mBqQXAomO1Jqa5YAN6D9LJcLh0NIHYASlqW5RUd6eRGdSKAvd7hPl5CH
-	 lGB6fyarooS6GaY9P3D4+q6O5LvtUAuZkfmXlzdM1yPg6eKA7ULl5TDU1ZGQ5P+CRu
-	 pNbkH4d9DfbEQUbkvykAx2qY8bKHWPqqRjq9LWlE0jA/F3Q4/KdfuJefkVEaXpL2fF
-	 FyUtWUqNVShJg==
+	by smtp.subspace.kernel.org (Postfix) with UTF8SMTPS id 27F0C606A32E;
+	Mon, 14 Dec 2026 14:18:16 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 27F0C606A32E
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=irl.hu
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=irl.hu
+Received: from fedori.lan (51b68ac1.dsl.pool.telekom.hu [::ffff:81.182.138.193])
+  (AUTH: PLAIN soyer@irl.hu, SSL: TLS1.3,256bits,ECDHE_RSA_AES_256_GCM_SHA384)
+  by irl.hu with ESMTPSA
+  id 00000000000A0087.000000006B1FFAA8.0001E921; Mon, 14 Dec 2026 15:18:06 +0100
+From: Gergo Koteles <soyer@irl.hu>
+To: Dmitry Torokhov <dmitry.torokhov@gmail.com>,
+  Rob Herring <robh@kernel.org>,
+  Krzysztof Kozlowski <krzk+dt@kernel.org>,
+  Conor Dooley <conor+dt@kernel.org>,
+  Bjorn Andersson <andersson@kernel.org>,
+  Konrad Dybcio <konradybcio@kernel.org>,
+  Arnd Bergmann <arnd@arndb.de>, Gergo Koteles <soyer@irl.hu>,
+  Griffin Kroah-Hartman <griffin.kroah@fairphone.com>
+Cc: linux-input@vger.kernel.org, devicetree@vger.kernel.org,
+  linux-kernel@vger.kernel.org, linux-arm-msm@vger.kernel.org,
+  phone-devel@vger.kernel.org, ~postmarketos/upstreaming@lists.sr.ht
+Subject: [PATCH v3 RESEND 1/3] dt-bindings: input: Add compatibility for Awinic AW86224
+Date: Mon, 14 Dec 2026 15:17:40 +0100
+Message-ID: <aa98740cf4564e76a319883fe280ce7ea03376bc.1797256849.git.soyer@irl.hu>
+X-Mailer: git-send-email 2.56.1
+In-Reply-To: <cover.1797256849.git.soyer@irl.hu>
+References: <cover.1797256849.git.soyer@irl.hu>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -49,66 +61,44 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 Mime-Version: 1.0
-Content-Transfer-Encoding: quoted-printable
-Content-Type: text/plain; charset=UTF-8
-Date: Mon, 14 Dec 2026 15:18:08 +0100
-Message-Id: <DNKIQZXU3CJH.13QA6G63FM6K4@kernel.org>
-Subject: Re: [PATCH v8 2/3] drm/tyr: add TyrIrq threaded IRQ wrapper
-Cc: "Laura Nao" <laura.nao@collabora.com>, "Daniel Almeida"
- <daniel.almeida@collabora.com>, "Alice Ryhl" <aliceryhl@google.com>, "David
- Airlie" <airlied@gmail.com>, "Simona Vetter" <simona@ffwll.ch>, "Miguel
- Ojeda" <ojeda@kernel.org>, "Boqun Feng" <boqun@kernel.org>, "Gary Guo"
- <gary@garyguo.net>, =?utf-8?q?Bj=C3=B6rn_Roy_Baron?=
- <bjorn3_gh@protonmail.com>, "Benno Lossin" <lossin@kernel.org>, "Andreas
- Hindborg" <a.hindborg@kernel.org>, "Trevor Gross" <tmgross@umich.edu>,
- "Tamir Duberstein" <tamird@kernel.org>, "Alexandre Courbot"
- <acourbot@nvidia.com>, =?utf-8?q?Onur_=C3=96zkan?= <work@onurozkan.dev>,
- <linux-kernel@vger.kernel.org>, <dri-devel@lists.freedesktop.org>,
- <rust-for-linux@vger.kernel.org>, <kernel@collabora.com>, "Deborah Brouwer"
- <deborah.brouwer@collabora.com>
-To: "Daniel Almeida" <daniel.almeida@kernel.org>
-From: "Danilo Krummrich" <dakr@kernel.org>
-References: <20261211-tyr-irq-v2-v8-0-ceb70490314b@collabora.com>
- <20261211-tyr-irq-v2-v8-2-ceb70490314b@collabora.com>
- <179701548426.529733.18019921942214685111.b4-review@b4>
-In-Reply-To: <179701548426.529733.18019921942214685111.b4-review@b4>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: 7bit
+X-Mime-Autoconverted: from 8bit to 7bit by courier 1.0
 
-On Fri Dec 11, 2026 at 7:58 PM CET, Daniel Almeida wrote:
-> On Fri, 11 Dec 2026 15:18:13 +0100, Laura Nao <laura.nao@collabora.com> w=
-rote:
->> diff --git a/drivers/gpu/drm/tyr/irq.rs b/drivers/gpu/drm/tyr/irq.rs
->> new file mode 100644
->> index 0000000000000..28fbdafd31f1a
->> --- /dev/null
->> +++ b/drivers/gpu/drm/tyr/irq.rs
->> @@ -0,0 +1,240 @@
->> [ ... skip 205 lines ... ]
->> +        // deregistered. `free_irq()` itself waits for any handler alre=
-ady in
->> +        // flight to complete, and having already flagged `Unregisterin=
-g`, such a
->> +        // handler will not re-enable the mask (see `TyrIrq::handle_thr=
-eaded`).
->> +        let handler =3D self.registration.handler();
->> +        let hw_guard =3D handler.hw.access();
->> +        *handler.lock.lock() =3D IrqState::Unregistering;
->
-> This lock needs to still be taken when the statement below runs:
->
->> +        handler.irq.clear_mask(hw_guard.iomem());
->
-> But since there is no let binding, it is immediately unlocked instead.
->
-> Could you please reintroduce it? i.e.:
->
-> let mut state =3D handler.lock.lock();
-> *state =3D IrqState::Unregistering;
-> handler.irq.clear_mask(hw_guard.iomem());
+Add the AW86224 haptic device to the binding documentation for the
+AW86927 and AW86938, as this binding needs the same properties.
 
-That seems very error prone (as this patch kind of proves). Your synchroniz=
-ation
-primitive should ideally own the data it synchronizes against, alternativel=
-y you
-may also use LockedBy.
+They are not compatible though, because the chip identification works
+differently compared to the 86927/86938
 
-Isn't this possible in this case? If not, what's the issue?
+Signed-off-by: Gergo Koteles <soyer@irl.hu>
+Acked-by: Krzysztof Kozlowski <krzysztof.kozlowski@oss.qualcomm.com>
+---
+Changes in v3:
+ - none
+
+Changes in v2:
+ - add only the new element (Krzysztof)
+
+---
+ Documentation/devicetree/bindings/input/awinic,aw86927.yaml | 4 +++-
+ 1 file changed, 3 insertions(+), 1 deletion(-)
+
+diff --git a/Documentation/devicetree/bindings/input/awinic,aw86927.yaml b/Documentation/devicetree/bindings/input/awinic,aw86927.yaml
+index bd74b81488f6..264c4c8f7a65 100644
+--- a/Documentation/devicetree/bindings/input/awinic,aw86927.yaml
++++ b/Documentation/devicetree/bindings/input/awinic,aw86927.yaml
+@@ -12,7 +12,9 @@ maintainers:
+ properties:
+   compatible:
+     oneOf:
+-      - const: awinic,aw86927
++      - enum:
++          - awinic,aw86224
++          - awinic,aw86927
+       - items:
+           - enum:
+               - awinic,aw86938
+-- 
+2.56.1
+
