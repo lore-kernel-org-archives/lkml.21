@@ -1,54 +1,53 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797239284;
-	b=xuMWBxtrzqLMYz3zm5pRJgZfeGz8J0YJwy5oDlxV19HUNP4N4Wew2LBk0NyveY/F4bhX
-	 gHM38rbHOWRj8AFk45NHHu+p8RJ01TpBx9B+gYpzWafwW3D/yuzwDUApMsf9Im0p+aBr0
-	 VM4eJZOR/oXaKGUgk1pU+38af/8eGBMQEMsZJVf7/qovE85FI9MXoLdrl2T6uPOkZQs4U
-	 piBGZwyaEZoy8RZ8bSCe8rJTZxFjwdzF82GVu4fcgVy6m6dw01UpTrf7CCv5iMjkgA5P/
-	 d8++Tx1NLV9Rl4H+Z2+xiy7YsdGmnvAmUfi6WBGZ3SH6PigdKc/3LzsvvczHp+1wk5g==
+	t=1797239282;
+	b=Lpefncotb/Bucq3lJII/K5HVsX91m5FP82RemCXhrHuE0nckbJ/P6i48tiYiSIpnVGvd
+	 LAH3FPr2JWWktZy7Lhjuev3UdWcJowtQK+PWBASxSHdIeSEBWjg0mNNFbn+YIlvgE07I2
+	 DFS6C07WNrmmI6eNo3BzCn6y6bkrg9s13pPKPlkGZGDMqaYQqpI6t0AeO3q0yvoj9CFuV
+	 hAtaIgwYDcK8FIcN0IijbELLiahKWrqUYJVlEoLo4FKGPKeo+6i0vdDePAwHke4GRSn5G
+	 jS2ExewMHh3PN0dWlnqDcp5Iqxxw9KYNMlPFFiuQHszZdmCdDnJ0NyKJLzhTmw9g85Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797239284;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797239282;
 	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
 	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=MnMebi42bLzzUgDZbI6jsVgjA/4go0uc0nvUjyZoFHs=;
-	b=ZBpVQdkFBvVJoI4l7ApipZBPOdOXKgPzTcyWZsOIQ76YeD612Upw7uifSOTSG0H9c/gd
-	 xGTbTEKVeR9bznq8t6q/5DdQKoLJbDIkDP9jZETeeqksxAMkdHrdtvz0FBr+Y2/AnzWKU
-	 7kso+MCRuMWgcfZ1a5Q4BmTl+FJzmCclfsa6V/75ZJO7ItDOV0sBsMHmNto2f6zVlpR3M
-	 DJu/g3qb3FkBXWuFI3/mksyxjYXDfn/SX+eZJW/2mFASSen+tIDwf+V7F/fiYGo3AQ4x1
-	 M4DqQZhAxzB7PwdKo5WcaRV4WRC6NHtschSpwKLznBYNyDQT9zoXuINa2SldcwfYm1g==
+	bh=hx6bybF/W1F1fYMA+5GZ72qAgXUEknUfGDzJ+gHya5g=;
+	b=IZduB4TtwvTZe2PzyJbV5/ChtI4oRaxs/l1PHFQdfo/uNzzqNaBWlc6/+5Gd7ZBehZiG
+	 XhWR0Pvh94J4SYCUf9qJVdTD9NQqwfw0UJxpYW6jWYZ/Q3/SHMYjlNktJs92O+ykShnQm
+	 q6O/dDKBChhQiH6vCwW8ZAmBf+Vwb71ObgsdtfOzA9pnKE29Pr8irodrCanLXWgyEmjv7
+	 0ftAAQP7d0UiJ8lPrcVkdtoEv/iu0PkmhDztp/6MUoZ5U6GUT1j83LbUplXV3nisUn/Ii
+	 C+Nezb4yeJiZk8I5J8CwJMkmjnoNFCYfJoZuWMrmiNhH11ttphJrXYfPSrfSg2jg2gg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=I89Xrtx0;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=RbqDmJjE;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3AD526073948;
-	Mon, 14 Dec 2026 09:08:04 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5D5EC607189A;
+	Mon, 14 Dec 2026 09:08:02 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=I89Xrtx0
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 6991C1F0283E;
-	Mon, 14 Dec 2026 09:08:03 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=RbqDmJjE
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 904FE1F0180E;
+	Mon, 14 Dec 2026 09:08:01 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797239284;
-	bh=MnMebi42bLzzUgDZbI6jsVgjA/4go0uc0nvUjyZoFHs=;
+	s=k20260515; t=1797239282;
+	bh=hx6bybF/W1F1fYMA+5GZ72qAgXUEknUfGDzJ+gHya5g=;
 	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=I89Xrtx091ZdmxP6zXIiBeJGJEX/CZdIos4FtXY9aZOYr9/HNwL3PNTPHESfoUhBO
-	 6xrkzzxYyefh6MlMSomMR4RHvGq8ilcbCeDki2FbrAOrVqCREmgDJ2eQcwJQ0WQlEr
-	 8ySt81sElkHcHaXOk1dxVgyhxlrX5dTAXUHf3NlwPcbY42v+Je2O0c47U7CtHk5BAe
-	 azzx7z6yTLfIBbDmy02jLVGs0e0ydRG6h/iYr0mMowDiFNfWTfN5CcZgRF4Ch6IV6T
-	 TE09h0/b5NBz1ipAk6TIEj1coPvF/SUuAsvhNVuV3YhaNd0voK4mrXh1TjuN7DX6AJ
-	 qrbgOInYDUJ4g==
-Date: Mon, 14 Dec 2026 10:08:01 +0100
+	b=RbqDmJjEK0cNSRxhCzuujvRsH4hShxh0NnFh8tPHUWdzvSXIckiP5wfAeFrX+4CdN
+	 OzF4gOAtT7ZLG824fXygs0qQIHwzY1uIhGGJ9Y/lnsS0jfu12eSU2rtZa5SymTrA//
+	 jgLQC4+QCu5AkaDICnfHwJyzKt0SOfnDDnLLYzVaCoIZnQNyLFED6mul6kdsc5s2Da
+	 2ymlQV93YKYdUqj2brz3aQ7++8H2+2nKxKc91Uu4UNV6goN0kf2muwzEw6EdG5odm2
+	 Hyg48YZ6EfnL+GE/yQUR6VT12BNGGZeivcC48xac9EsQ9ega5D0UP5s86er5xJObsN
+	 wMhFedtbZIUWQ==
+Date: Mon, 14 Dec 2026 10:07:59 +0100
 From: Krzysztof Kozlowski <krzk@kernel.org>
-To: Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>
-Cc: linux-kernel@vger.kernel.org, 
-	Mauro Carvalho Chehab <mchehab@kernel.org>, Yemike Abhilash Chandra <y-abhilashchandra@ti.com>, 
-	linux-media@vger.kernel.org, stable@vger.kernel.org
-Subject: Re: [PATCH] media: ti: vpe: request IRQ after the slice is
- initialized
-Message-ID: <20261214-zippy-powerful-bull-4e3abf@quoll>
-References: <20261212035030.2885262-1-yuanfuxie@stu.pku.edu.cn>
+To: Hao Jiang <haojiang@stu.pku.edu.cn>
+Cc: Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>, linux-media@vger.kernel.org, 
+	Fabien Dessenne <fabien.dessenne@foss.st.com>, linux-kernel@vger.kernel.org, 
+	Mauro Carvalho Chehab <mchehab@kernel.org>
+Subject: Re: [PATCH] media: bdisp: disable IRQ and cancel timeout work
+Message-ID: <20261214-energetic-boisterous-cobra-0e42ab@quoll>
+References: <20261212092648.2752158-1-haojiang@stu.pku.edu.cn>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -60,88 +59,82 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset=utf-8
 Content-Disposition: inline
-In-Reply-To: <20261212035030.2885262-1-yuanfuxie@stu.pku.edu.cn>
+In-Reply-To: <20261212092648.2752158-1-haojiang@stu.pku.edu.cn>
 
 
-On Sat, 12 Dec 2026 11:50:29 +0800, Yuanfu Xie wrote:
-> vip_probe_slice() registers vip_irq() with devm_request_irq() before it
-> fills in the slice data that the handler reads:
+On Sat, 12 Dec 2026 17:26:48 +0800, Hao Jiang wrote:
+> bdisp_remove() calls bdisp_unregister_device(), which frees the struct
+> v4l2_m2m_dev that bdisp_probe() allocated through v4l2_m2m_release().
+> The threaded IRQ that bdisp_probe() requested with
+> devm_request_threaded_irq() is released only by devres_release_all()
+> after bdisp_remove() returns, so the threaded handler stays installed
+> during the removal window.  bdisp_irq_thread() calls
+> v4l2_m2m_get_curr_priv() and takes m2m_dev->job_spinlock on the object
+> that v4l2_m2m_release() has just freed.  The same window has a second
+> consumer: bdisp_device_run() arms the 100 ms delayed work timeout_work,
+> and only bdisp_irq_thread() cancels it.  When the handler does not run
+> in the window, because the IRQ is torn down first or no interrupt is
+> delivered, timeout_work expires after the free and bdisp_irq_timeout()
+> takes the same freed m2m_dev->job_spinlock from a kworker.
 > 
-> 	ret = devm_request_irq(&pdev->dev, dev->irq, vip_irq, 0, ...)  :3502
-> 	...
-> 	dev->shared = shared;                                          :3515
-> 	vip_top_reset(dev);                                            :3518
-> 	dev->parser = parser;                                          :3530
+> The report was reproduced on a QEMU guest running 7.4.0-rc6 built with
+> CONFIG_KASAN=y and CONFIG_DEBUG_SHIRQ=y; the bdisp module under test was
+> unmodified.  Unbinding the device while a memory-to-memory job was
+> queued triggers the KASAN report below from bdisp_irq_thread().  With an
+> earlier variant that only tore down the IRQ, the same object and the
+> same free site are reported from bdisp_irq_timeout() on a kworker.  The
+> report also reproduces on current mainline (07aa4b02beee).
 > 
-> The IRQ is requested without IRQF_NO_AUTOEN, so __setup_irq() starts it
-> and the handler can run on another CPU as soon as devm_request_irq()
-> returns.  vip_irq() only checks dev->shared (:1189), which is set at
-> :3515, so between :3515 and :3530 the handler passes that check while
-> dev->parser is still NULL.  If the slice status register has the parser
-> interrupt bit set, vip_irq() calls handle_parser_irqs() (:1203), which
-> does reg_read(parser, VIP_PARSER_FIQ_STATUS) at :1090 and dereferences
-> the NULL dev->parser:
+> Stop both consumers in bdisp_remove() before bdisp_unregister_device(),
+> so that both are gone before v4l2_m2m_release() frees struct v4l2_m2m_dev:
+> disable the IRQ, then synchronously cancel timeout_work.  The driver keeps
+> using devm_request_threaded_irq(), so the action is still released by
+> devres_release_all() after bdisp_remove() returns.  disable_irq() keeps
+> bdisp_irq_thread() from being invoked in the meantime and, when it actually
+> disables the line, waits for a hardirq and threaded handler that are already
+> running (it calls synchronize_irq() internally), so no separate
+> synchronize_irq() call is needed.  cancel_delayed_work_sync() likewise waits
+> for a work item that is already running.  bdisp->work_queue is destroyed
+> later in bdisp_remove(), so both calls happen while the workqueue is still
+> alive, and no explicit free_irq() is needed.
 > 
->  BUG: KASAN: null-ptr-deref in vip_irq+0x239/0xe80 [ti_vip]
->  Read of size 8 at addr 0000000000000000 by task vip_irq_fire/80
-> 
->  Call Trace:
->   <TASK>
->   vip_irq+0x239/0xe80 [ti_vip]
->   __handle_irq_event_percpu+0x115/0x430
->   handle_irq_event+0x59/0xc0
->   </TASK>
-> 
-> Nothing in vip_probe_slice() disables the slice interrupt source or
-> clears its status word, so the handler sees whatever the reset default or
-> the bootloader left enabled and pending.  A parser interrupt that is both
-> pending and enabled when devm_request_irq() returns is delivered to the
-> handler inside the window above.
-> 
-> Request the IRQ at the end of vip_probe_slice(), after the parser,
-> scaler and CSC blocks of the slice have been allocated and published, so
-> that the handler cannot run before those are set and the 200-250 us wait
-> in vip_top_reset() no longer overlaps a live handler.  dev->ports[] is
-> filled later, from vip_probe_complete() through alloc_port(), and is not
-> covered by this change.  Earlier allocation failures now happen before
-> the IRQ exists, so probe has nothing extra to unwind; a failing
-> devm_request_irq() returns the error and the driver core releases the
-> devres allocations as before.
-> 
-> Line numbers above are v7.3 line numbers; the same statements sit at the
-> same line numbers on master b3b75d4f18c4.
-> 
-> Fixes: fc2873aa4a21 ("media: ti: vpe: Add the VIP driver")
-> Cc: stable@vger.kernel.org
-> Signed-off-by: Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>
+> Fixes: 28ffeebbb7bd ("[media] bdisp: 2D blitter driver using v4l2 mem2mem framework")
+> Reported-by: Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>
+> Signed-off-by: Hao Jiang <haojiang@stu.pku.edu.cn>
 > ---
-> Tested in a QEMU guest on a v7.3 kernel with KASAN and lockdep, with
-> ti-vip.ko built out of tree from the unmodified v7.3 sources.  The device
-> is synthetic: a reserved MMIO page (memmap=64K$0x10000000) holding the
-> VIP PID and a latched parser status bit, two virtual IRQs from
-> irq_alloc_descs(), and a CPU1 kthread raising the slice-0 IRQ through
-> generic_handle_irq().  The stub never writes VIP_INT0_ENABLE0, so the
-> line stands for a source that is both pending and enabled.  The
-> unmodified module produced the report above in 4/4 runs.
+> Tested in QEMU on Linux 7.4-rc6 (292ac9b693fa) and on current mainline
+> (07aa4b02beee), with CONFIG_KASAN=y, CONFIG_DEBUG_SHIRQ=y and
+> CONFIG_PROVE_LOCKING=y.  The bdisp module under test was unmodified;
+> only the test environment was added (a stub platform device supplying
+> MMIO, IRQ and clock resources).  In the test environment only, the
+> removal window was widened with a kretprobe.  Without the patch the
+> KASAN report appears in 3/3 runs on 7.4-rc6 and in 2/2 runs on mainline;
+> with this version applied it does not appear in 1/1 run, although the same
+> unbind still reaches the widened window and a fake interrupt is still
+> injected into it; the IRQ is disabled, so the handler does not run.  A
+> reproducer is available privately on request.
 > 
-> Those runs also loaded a 2000 ms kretprobe (max_hits=2) on
-> usleep_range_state().  Hit #1 is the return of its call in
-> vip_top_vpdma_reset() (vip.c:524), before any slice is probed; hit #2 is
-> the return of its call in vip_top_reset() (vip.c:502) inside the window.
-> In all four runs the report came after hit #1 resumed and before hit #2
-> fired, i.e. from the natural 200-250 us wait with no stall active; no run
-> without kprobe_widen.ko was made.
+> [    9.002159] BUG: KASAN: slab-use-after-free in _raw_spin_lock_irqsave+0x3b/0x60
+> [    9.002175] Read of size 1 at addr ffff88800bfdf230 by task irq/26-bdisp/84
+> [    9.002240]  <TASK>
+> [    9.002414]  v4l2_m2m_get_curr_priv+0x1c/0x60 [v4l2_mem2mem]
+> [    9.002465]  bdisp_irq_thread+0xa5/0x1e0 [bdisp]
+> [    9.002503]  irq_thread_fn+0x40/0xb0
+> [    9.002523]  irq_thread+0x28a/0x4b0
+> [    9.002584]  kthread+0x1d7/0x220
+> [    9.002615]  ret_from_fork+0x3c5/0x530
+> [    9.002696] Allocated by task 82:
+> [    9.002735]  v4l2_m2m_init+0x45/0x1c0 [v4l2_mem2mem]
+> [    9.002764]  bdisp_probe+0x48f/0x750 [bdisp]
+> [    9.002956] Freed by task 92:
+> [    9.002993]  kfree+0x31f/0x500
+> [    9.003001]  bdisp_remove+0x3e/0xd0 [bdisp]
+> [    9.003080]  which belongs to the cache kmalloc-1k of size 1024
+> [    9.003087] The buggy address is located 560 bytes inside of
+> [    9.003087]  freed 1024-byte region [ffff88800bfdf000, ffff88800bfdf400)
 > 
-> With this patch applied, the same test ran the full IRQ storm with no
-> report in 1/1 run, and hit #2 did fire and stall the rest of the window.
-> Both builds are warning-free with W=1.  On master b3b75d4f18c4 the patch
-> applies cleanly and checkpatch --strict reports nothing for the diff.
-> 
-> A reproducer is available privately on request.
-> 
->  drivers/media/platform/ti/vpe/vip.c | 10 +++++-----
->  1 file changed, 5 insertions(+), 5 deletions(-)
-> 
+>  drivers/media/platform/st/sti/bdisp/bdisp-v4l2.c |    6 ++++++
+>  1 file changed, 6 insertions(+)
 
 You sent multiple independent patches, to multiple independent
 subsystems. The amount of these patches clearly suggest this was
