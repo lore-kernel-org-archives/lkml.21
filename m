@@ -1,50 +1,50 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=158.69.130.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
 	t=1797259129;
-	b=pNP9DWz39u74pxumbSrBrLN+SlRZvGyoBFh4Qh7rWveuUwSUjZSuJkx3hsInYNV7JuZQ
-	 3nS+AksOWbfTg8RjTIxz+aUWdszxcGNKQN4e2QI+BVrZAWqb5tnrNumdYZXbx3gdI8aIS
-	 iosblg6MuP4c4b+51Z6AS8AsenSscThaRG4zoZXRztYxAOBWVvkM8xD7GM92wCx7vWIPB
-	 LJVrT/rDjrhzkqJ9mxOjvRLJb9O2zg0lyPQB/GW4fo2LX7hkjgOa16+OLOzixSAWuPx2k
-	 Zuy6F+wvkAy74O3zosvTQPRhuf98AzoaGIN1ieSj0AsItF4jnW3kSYHtBqFN2NtJ6JA==
+	b=esu435ZhrhnwTQafTWeKWQo+NO2gKB+rP4+iskmoKK6wmADP2rJ6nnKTznPsZfYHoqzf
+	 FbCvUq8wm/MLDU70cKU2pgH1Hj2Vyt5ysZUPaj29fP2i1blEGLnmvU4Nfyae14CrGUuFN
+	 aAXzIuOY6UPbDMFc+d2I6bTqMEHQNxRX5UO+N4SMCi7zem1wLHLZ52+KEdU7RfTqyt6jX
+	 lc0n0JWoxYzalXbpaEYn+gPXGxWul8HhHDAPZJD7yUztfT1q65Y1/Hq/3fDBDRAjgz0Qf
+	 BEI+FOrjAYgjCmvAqpw0U6Bre7DONJXA5bisqRNNA37+pNK+x3Cw1c39C4t4gJCMXfw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
 	a=rsa-sha256; c=relaxed/relaxed; t=1797259129;
 	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
 	 Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
 	 Content-Transfer-Encoding;
-	bh=ImUeSCivTCED5qE+LDZy0yp6ALl8H/wd+CH7PE2ySFY=;
-	b=ct+mD7/qOuFjrL8+xQo6YZZOod2wylBx/wHJdWK9oA5EhqJO0PKCPqMAVrW5dkkQzBJ+
-	 YV/mRYXCmZEal/4F1NbnsriUCKVORxoo6lM6wgx7y9Mcj2KuT7bV1Cbpcpt6SbwwzoVkr
-	 WkYbGaf5CJ0Jvk83S9HzGYgSQtSpRf9wqeIwzfVgG+noAZOxIdCJKGuzP+i4DlOFY0I54
-	 CIfJESLEDjjJbxo127WhatRP7BmVxe2sbLVwxPSPKjAw8wg3FVu8KS3yKx2v5PLTpsbeV
-	 ce8ztBJ8qhUwOJ3DuaUynBEL/6pk3Y15PwpTtGBP5rZvHC8GOTZ4Tq+EgGQrLEzrfVg==
+	bh=yC5Ut2p11pOWEvu99y5qZP1S6U/pEJ37P+0sfYcFZHI=;
+	b=Lv683GKfo+vvbPdn0kfE8CW7/VtovrYEweQhD2THKSV1aBs+mH2gHIGB3UMzSI2LPlvp
+	 nm/JJxg+gSqU+O7V5KYCfYeZezspw39Bpa/VMDbyfFGDz8vDzCdvo8soMlYQnvzrMLK4a
+	 1t6bhA9JaB3+rfPQL+XXtGnqoNJSF3YBTMbhUOFEfxFdZECLb1DLOAxUymI0FZ4/rv/Ye
+	 aHny2HpuDNaKmiKaZMI4jKHul2Rfl59t8RRilFDUMAdT/T8MU+f90yGb/alkrpQfJz2Xj
+	 wkX+5pBCi0aN5ZdVp5JK75NJHGlu/uRZDgUZUhf/M7TqYo2L1AO5ZAePTjh1xPDrdpg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=efficios.com;
 	spf=pass smtp.mailfrom=efficios.com;
-	dkim=pass header.d=efficios.com header.i=@efficios.com header.a=rsa-sha256 header.s=smtpout1 header.b=kaY8i0hU;
+	dkim=pass header.d=efficios.com header.i=@efficios.com header.a=rsa-sha256 header.s=smtpout1 header.b=NPG2SG1n;
 	arc=none smtp.remote-ip=158.69.130.18
 Received: from smtpout.efficios.com (smtpout.efficios.com [158.69.130.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C986260A2615
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CB43660A261E
 	for <linux-kernel@vger.kernel.org>; Mon, 14 Dec 2026 14:38:48 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C986260A2615
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org CB43660A261E
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=efficios.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=efficios.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=efficios.com header.i=@efficios.com header.a=rsa-sha256 header.s=smtpout1 header.b=kaY8i0hU
+	dkim=pass (2048-bit key) header.d=efficios.com header.i=@efficios.com header.a=rsa-sha256 header.s=smtpout1 header.b=NPG2SG1n
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=efficios.com;
 	s=smtpout1; t=1797259122;
-	bh=ImUeSCivTCED5qE+LDZy0yp6ALl8H/wd+CH7PE2ySFY=;
+	bh=yC5Ut2p11pOWEvu99y5qZP1S6U/pEJ37P+0sfYcFZHI=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References:From;
-	b=kaY8i0hUrmrBlDlm/7yznGju1d/K+tafyWUlJWIGmgSAXswvmR60yLoFHjhRExY3v
-	 4ssuA5TFz8LuD0CRwooYmKrkU5be/A5UIAd2mq0cEyv7djedxf6tCn2nGqW0bMrZjk
-	 9ThwNixuTuDGcNDnKqgTwCxNs6VdBb+XL5TaCzp8OeHymTRGetFNcN0rUf8cDTME/3
-	 jcT//WYi1nRPhQ2VZb0sfpk3KdOQKYvgRpuojiDVHP3dgnXX5GJxUob/7LZuIeMVMe
-	 zg4kh++AfeUt4MQWhZmEeQNTu8h6+xQqzXqSlLEVms5/DobXwjttXkolnAOuEDfVtf
-	 5uuJ6UQB5iKpA==
+	b=NPG2SG1n7NowE8fBnQXppuN3dXITKi19xIq3KI3AsMFHxSI9ADw0xMhIzbcsF8vVI
+	 GCT38FiIaYsfuSDQmSf9agUxNcblYcYRlndMxfRjoYXaOURgUGK1Gb3/NrrzTJl+YN
+	 Hd45RHOPZzeFkHhpJ0JLdLSjZFps8/6NCAPNYydqIEZ6hyGnVAGocRMEibt4whbVQL
+	 V1G1HnvHEzfA1uR2m7lW/brbgpjn0UkFSM43SkjVbsMrvsaWxhlfJbbGuD2GLH2/BA
+	 uJTjifboG05GqEs+hNt7OaVyOETwCQwuvmPsW/TX0Gc/v9N9mhRoDhr1K4uz44HyFY
+	 o17/0lhqVyCYA==
 Received: from thinkos.internal.efficios.com (mtl.efficios.com [216.120.195.104])
-	by smtpout.efficios.com (Postfix) with ESMTPSA id 4jp2qQ3863zgLb;
+	by smtpout.efficios.com (Postfix) with ESMTPSA id 4jp2qQ3w5dzgNL;
 	Mon, 14 Dec 2026 09:38:42 -0500 (EST)
 From: Mathieu Desnoyers <mathieu.desnoyers@efficios.com>
 To: sashiko-reviews@lists.linux.dev
@@ -54,12 +54,12 @@ Cc: Mathieu Desnoyers <mathieu.desnoyers@efficios.com>,
 	hannes@cmpxchg.org,
 	mkoutny@suse.com,
 	linux-kernel@vger.kernel.org
-Subject: Re: [PATCH v15 53/58] sched/deadline: Keep a reaped deadline task in a rebuild
-Date: Mon, 14 Dec 2026 09:38:34 -0500
-Message-ID: <20261214143837.763930-33-mathieu.desnoyers@efficios.com>
+Subject: Re: [PATCH v15 54/58] sched/deadline: Count a task that departs as its CPU goes offline
+Date: Mon, 14 Dec 2026 09:38:35 -0500
+Message-ID: <20261214143837.763930-34-mathieu.desnoyers@efficios.com>
 X-Mailer: git-send-email 2.47.3
-In-Reply-To: <sashiko-outbox-264279@kernel.org>
-References: <cover.1797008330.git.mathieu.desnoyers@efficios.com> <84f62eb7704b6177be655a0af0599bc056f3028b.1797008330.git.mathieu.desnoyers@efficios.com> <sashiko-outbox-264279@kernel.org>
+In-Reply-To: <sashiko-outbox-264254@kernel.org>
+References: <cover.1797008330.git.mathieu.desnoyers@efficios.com> <1cad0b0a371d5ccbcd668a1d8134ab5e20137e4f.1797008330.git.mathieu.desnoyers@efficios.com> <sashiko-outbox-264254@kernel.org>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -71,76 +71,36 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-> Does calling dl_task_unhash() unconditionally on every task reap add
-> an out-of-line call and a cold cacheline miss under
-> write_lock_irq(&tasklist_lock)?
+> Can the dl_se->dl_bw_gen == dl_bw_gen check drop the bandwidth of a
+> task that ran in SCHED_DEADLINE during a rebuild with a stale
+> dl_bw_gen?
 
-Yes: one call and one load of p->dl.dl_bw per reap, under tasklist_lock.
-In v16, dl_task_unhash() will test dl_nr_bw_tasks first. On a system
-where no task holds deadline bandwidth, it then returns before it reads
-the task. The call stays: the count is private to deadline.c.
+Yes. In v16, dl_task_depart() will mark every task that departs while
+the sched domains are rebuilt, whatever its dl_bw_gen. The clear then
+counts it on the CPU that the walk would pick. dl_task_undepart() will
+clear that mark for a task that a boost takes off the list before the
+clear. The walk then counts it.
 
-> Can returning without advancing dl_bw_skip_gen when
-> dl_bw_rebuilding() is true drop a listed task's bandwidth across a
-> second rebuild?
+> Does the !cpu_active(dl_se->dl_bw_cpu) check miss a task that
+> departs during a cpuset partition split?
 
-Yes. The mark of the first rebuild does not match the second one. The
-clear of the second rebuild then drops the bandwidth until the 0-lag
-time.
+Yes. The recorded CPU can stay active and move to another root domain.
+In v16, dl_task_depart() will mark the task whether its recorded CPU is
+active or not. The message of this patch will list this case.
 
-In v16, patch 54 will make dl_task_depart() mark every task that
-departs while the sched domains are rebuilt. It marks the task with
-dl_bw_gen + 1, before it tests whether the task is on the list. The
-clear then counts the task on the CPU that the walk would pick.
+> Should the dl_bw_skip_gen == dl_bw_gen lookup via
+> dl_task_count_cpu(p) run even when cpu_active(cpu) is true?
 
-> Can dl_task_unhash() resurrect a dead zombie's dropped bandwidth
-> onto an unrelated root domain when wait4() reaps it?
+Yes. In v16, the clear will count any marked task on the CPU that
+dl_task_count_cpu() picks, before it looks at the recorded CPU.
 
-Yes, by reading. dl_task_depart() counts a listed task left out by the
-clear. It cannot tell a task the clear read in the middle of a change
-from one whose bandwidth the clear dropped on purpose. The reap then
-counts the dead task in a root domain where it did not run, until its
-0-lag time. That root domain counts more than its tasks use, and can
-refuse a task with EBUSY meanwhile.
+> Can nesting dl_task_count_cpu(p) under if (!cpu_active(cpu)) also
+> misattribute bandwidth for an exited task marked by
+> dl_task_undepart()?
 
-In v16, dl_task_unhash() will skip a task already on dl_departed_list.
-That task departed earlier, when it died or left the class. A rebuild
-may have dropped its bandwidth since.
-
-> Is this plain read of p->exit_state an unmarked data race with
-> writers in kernel/exit.c?
-
-Yes. exit_notify() writes it under tasklist_lock, which this path does
-not hold. A stale value matters only for a task that exits at that
-moment. In v16, patch 54 covers that task: dl_task_depart() marks it
-when it departs during the rebuild (see the next questions). v16 keeps
-the plain read.
-
-> What happens if a non-exited departed task whose bandwidth was
-> dropped by an earlier rebuild is PI-boosted and then deboosted
-> during dl_bw_rebuilding()?
-
-In v15, the clear drops its bandwidth until its 0-lag time. In v16,
-patch 54 will make dl_task_depart() mark every task that departs while
-the sched domains are rebuilt. The deboost then marks the task, and the
-clear counts it on the CPU that the walk would pick.
-
-> Can a task racing with exit_notify() or release_task() during
-> dl_bw_rebuilding() similarly lose its stale-generation bandwidth?
-
-Yes, in v15. The fix in v16 is the one of the question above.
-dl_task_unhash() calls dl_task_depart(), which then marks the task
-during the rebuild, whatever its dl_bw_gen. The boost took the task off
-the list, so dl_task_unhash() does not skip it.
-
-> Does honoring dl_bw_skip_gen == dl_bw_gen here charge the stale
-> dl_bw_cpu instead of the root domain where the boosted task actually
-> ran?
-
-Yes. The CPU recorded can be active and in another root domain by then.
-In v16, patch 54 will make the clear count any marked task on the CPU
-that dl_task_count_cpu() picks. The recorded CPU then does not matter,
-active or not.
+Yes. The change of the question above covers it: in v16, a task marked
+by dl_task_undepart() is counted on the CPU that dl_task_count_cpu()
+picks too.
 
 Thanks,
 
