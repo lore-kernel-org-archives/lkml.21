@@ -1,65 +1,65 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=113.46.200.223
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=113.46.200.221
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797252945;
-	b=FQt+JL9VZTMGCI9XMmrZAIWukjgiUiSDIrBZuqP4gcSVBOZI5D1bFIH3GJvaQlMieQac
-	 oPF8MSls2/1uJRzD7MVTeHL8UKL1j5Zfgi2/HlNMtf4/L5dpfZvgB68dzsp/LaBylNEVp
-	 n2axWG2CyksS4pTgPkrX8fZI+JtchNypA9MujB4bt8W9TmVuVvYjJKa+qT4Jg8ZiESlWk
-	 fNgpaBRsRs4MjiDXkwgob0OvoGK5wzN3Wy6V4Je15TO1HbA2J/uJYF6YS4s3+VsQpvYnG
-	 SqudvMCWT4qP/nUlWlVsGeq/x0nv21CtE5HKG3h0CMHu+/KxcVjnTJZA5YzlyuYovoQ==
+	t=1797252951;
+	b=Fd8KcvrZGx4QwgOMCi46x/uaK14j/sYFl2AiAK2T5R3CFEpVu5PpBJsCb14SX75XnsRn
+	 mzdnOQS6tSKudyGKbLVuWKytCjcGbc9gUAmLgFQCtL3Cb6qWiUrUOreEAzEmq6XVp89rH
+	 TE26pTxRXgIWRKqZ4Yany59dl3cympy5KQIURQ1/vKeogDvpgIht83RxkfH/XvrxiAyof
+	 leDeSw2BrREeZOQV30SpyT1qqVQ4sVxzZQFHk7qJ7YidVlCYWBEiZT2KbkpkIYmeU5Yyt
+	 eKokEyxLWzj2syWXse0JUQd4qiSZgoYwhDZIS5udndi0U9bQ8cpJilfGoFT6jBsQQdg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797252945;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797252951;
 	h=DMARC-Filter:dkim-signature:Received:Received:Received:From:To:CC:
 	 Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
 	 Content-Transfer-Encoding:Content-Type:X-Originating-IP:
 	 X-ClientProxiedBy;
-	bh=8ECy+QGz41PUen06fIorvnJ8FgFRS1mxwsMEocOvXWs=;
-	b=wWO6OeAODcJJ0wOzMsyjq911l0yDM79XCrUPWAesGozE6EEN79xAtbuZi9+v3D72RI78
-	 jE5uLXnfv27h/umfjg//cpZHmi9n87pfzJvTipi+Jq8w57AFiegPlrdVCbEiZt3iXb34h
-	 WwQGHtDPyB0NQUykw72GW2YGD+xOQvEL/YJy1GWllE/YP/GAg5tFodCr1loQflOHmNStG
-	 gpesxaIcedGOcLJhwDH9XffhzAPN3llcvucMyRjvvKLjFaO12xkoxAFk8uekekw3Ze8XO
-	 raNryDK3qMvEW6zmZAsSBbOvwo/kcbmFf6TG8Ffus6eZ7bkgY8pCujPoKEOT1/IQ75Q==
+	bh=i9s097le7X7o/p7l1897rpsdIffDhBF9pAtnPpoLcvE=;
+	b=O41ijv4kMfsHHK9NaY3dY+0gemF8UwCX493U5XWbR91Flk0FBzZLq1oI2MR9mQPvZJai
+	 ryztrwl+TaxnrbICN1QZZWAH+Wo5cQ6MTFUbyUT6prIMZ1uVod0hyWWf42DASPj5tO1EQ
+	 LHqbC//XYqlU54nasFBJPVuyS7hstR7m3Xe5A81j0NMazFAPoJ7MZwmMj80r/65wIYP+Z
+	 abFlueCcJhzkqc/5DeKC2eucFQ8ffv8L+vHeU0PssPn2zYyycV8TGPmombUk7O6c/GXy7
+	 Rkd5U58NdRTeqL34WPM/MUt2kJGW3n8w13uuSQ4fTmjt1uJGmsbyBM9mlwyhxnT5zfg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=huawei.com;
 	spf=pass smtp.mailfrom=huawei.com;
-	dkim=pass header.d=huawei.com header.i=@huawei.com header.a=rsa-sha256 header.s=dkim header.b="s5dqR/RR";
-	arc=none smtp.remote-ip=113.46.200.223
-Received: from canpmsgout08.his.huawei.com (canpmsgout08.his.huawei.com [113.46.200.223])
+	dkim=pass header.d=huawei.com header.i=@huawei.com header.a=rsa-sha256 header.s=dkim header.b=C2UzQDIX;
+	arc=none smtp.remote-ip=113.46.200.221
+Received: from canpmsgout06.his.huawei.com (canpmsgout06.his.huawei.com [113.46.200.221])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0EDFC606A32C
-	for <linux-kernel@vger.kernel.org>; Mon, 14 Dec 2026 12:55:43 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0EDFC606A32C
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9E97F60A3810
+	for <linux-kernel@vger.kernel.org>; Mon, 14 Dec 2026 12:55:50 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9E97F60A3810
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=huawei.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=huawei.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=huawei.com header.i=@huawei.com header.a=rsa-sha256 header.s=dkim header.b=s5dqR/RR
+	dkim=pass (1024-bit key) header.d=huawei.com header.i=@huawei.com header.a=rsa-sha256 header.s=dkim header.b=C2UzQDIX
 dkim-signature: v=1; a=rsa-sha256; d=huawei.com; s=dkim;
 	c=relaxed/relaxed; q=dns/txt;
 	h=From;
-	bh=8ECy+QGz41PUen06fIorvnJ8FgFRS1mxwsMEocOvXWs=;
-	b=s5dqR/RR3HzbqqE1TAM0V/5arN2yVGLYlo7BfKu47P0YiK2UvqFxGKcD69eEwbgPFo2y3SULt
-	ly86hU8w4DSYiIJEsOPMlKFqQZH7AJLMC0Ij4iLhmWNbU/QMnikuCQxELejkZ+MV7gtS8rrliu2
-	h9Rqkj3bWxx2oFvEE6mUUfA=
-Received: from mail.maildlp.com (unknown [172.19.163.163])
-	by canpmsgout08.his.huawei.com (SkyGuard) with ESMTPS id 4jp0Vf50K7zmV70;
-	Mon, 14 Dec 2026 20:54:02 +0800 (CST)
+	bh=i9s097le7X7o/p7l1897rpsdIffDhBF9pAtnPpoLcvE=;
+	b=C2UzQDIXIT0jOkPaihZzDqB+nTyodb3NU45oASmJqOaFO1ifa6N5O7rbC4Dfru30aWWxDTjzX
+	U/TrcGfXBs+o8VOVbYND8bsffuDOY8zSJVAZi1xdIbtobABYWU4lbjxArYdCKN3ezhAmWphV2Pm
+	fK4CjURsLOVHOmGkNR3NMYQ=
+Received: from mail.maildlp.com (unknown [172.19.163.0])
+	by canpmsgout06.his.huawei.com (SkyGuard) with ESMTPS id 4jp0Vn6xDdzRhQQ;
+	Mon, 14 Dec 2026 20:54:09 +0800 (CST)
 Received: from kwepemk200008.china.huawei.com (unknown [7.202.194.74])
-	by mail.maildlp.com (Postfix) with ESMTPS id CB1BB40563;
-	Mon, 14 Dec 2026 20:55:40 +0800 (CST)
+	by mail.maildlp.com (Postfix) with ESMTPS id EBECC4058B;
+	Mon, 14 Dec 2026 20:55:41 +0800 (CST)
 Received: from huawei.com (10.90.53.73) by kwepemk200008.china.huawei.com
  (7.202.194.74) with Microsoft SMTP Server (version=TLS1_2,
  cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.2.2562.56; Mon, 14 Dec
- 2026 20:55:40 +0800
+ 2026 20:55:41 +0800
 From: Jinjie Ruan <ruanjinjie@huawei.com>
 To: <james.morse@arm.com>, <ben.horgan@arm.com>, <reinette.chatre@intel.com>,
 	<fenghuay@nvidia.com>, <tony.luck@intel.com>, <Dave.Martin@arm.com>,
 	<babu.moger@amd.com>, <fustini@kernel.org>, <x86@kernel.org>,
 	<linux-kernel@vger.kernel.org>, <linux-arm-kernel@lists.infradead.org>
 CC: <ruanjinjie@huawei.com>
-Subject: [PATCH v11 3/9] arm_mpam: Track the PARTID and internal PARTID limits per class
-Date: Mon, 14 Dec 2026 20:55:41 +0800
-Message-ID: <20261214125548.532139-4-ruanjinjie@huawei.com>
+Subject: [PATCH v11 5/9] arm_mpam: Map resctrl RMIDs onto the request PARTIDs
+Date: Mon, 14 Dec 2026 20:55:43 +0800
+Message-ID: <20261214125548.532139-6-ruanjinjie@huawei.com>
 X-Mailer: git-send-email 2.34.1
 In-Reply-To: <20261214125548.532139-1-ruanjinjie@huawei.com>
 References: <20261214125548.532139-1-ruanjinjie@huawei.com>
@@ -77,167 +77,169 @@ Content-Type: text/plain
 X-ClientProxiedBy: kwepems200002.china.huawei.com (7.221.188.68) To
  kwepemk200008.china.huawei.com (7.202.194.74)
 
-The number of PARTIDs and PMGs a resource supports is recorded in the
-system-wide mpam_partid_max and mpam_pmg_max. A RIS that implements
-PARTID narrowing holds one control configuration per internal PARTID,
-so the system-wide request PARTID limit is shrunk to the internal
-PARTID count. The per-class limits the resctrl glue needs are not
-recorded: the glue can't tell how many request PARTIDs a class has, or
-how many of them map onto one control group.
+The current RMID encoding assumes one PARTID per CLOSID, which limits
+the number of monitoring groups to the CLOSID count. With the extra
+request PARTIDs, make the RMID a flat monitoring index.
 
-Record the request PARTID limit and the internal PARTID limit in struct
-mpam_props, and take the smaller of the values a class's RIS advertise.
-The limits are recorded for every RIS, including those in classes
-resctrl does not use today: a class can gain a resctrl schema later,
-and its limits then constrain the control groups. The narrowing feature
-is discovered for those classes too, so the driver programs such an MSC
-with the internal-PARTID select the architecture requires. On a system
-with a narrowing MSC in an unused class this shrinks the number of
-CLOSIDs resctrl advertises, where previously the internal PARTID limit
-of such a class was ignored.
+When those PARTIDs are active, the task's PARTID and PMG are derived
+from the RMID by modulo division; otherwise the legacy 1:1 mapping is
+kept. No functional change yet, as resctrl_using_extra_partids is false.
 
-Both limits are 0-based, so zero is a valid value and can't detect an
-uninitialized parent. Start the vMSC limits at U16_MAX, the min()
-identity, and always take the minimum.
+The allocator picks a free RMID for a CLOSID by comparing the index
+the free RMID has with the index it would have with the requesting
+CLOSID. With the flat monitoring index the encoded values no longer
+depend on the CLOSID, so the comparison accepts every free RMID, and
+the allocator hands a control group an RMID that belongs to another
+control group's request PARTIDs. Compare the CLOSID the free RMID was
+decoded with instead: x86, where the RMID is independent of the
+CLOSID, keeps taking the first free RMID.
 
 Cc: James Morse <james.morse@arm.com>
 Cc: Ben Horgan <ben.horgan@arm.com>
 Cc: Reinette Chatre <reinette.chatre@intel.com>
 Cc: Fenghua Yu <fenghuay@nvidia.com>
 Suggested-by: James Morse <james.morse@arm.com>
+Link: https://lore.kernel.org/all/2944b506-a462-42f8-95cf-404241fb27f0@arm.com/
 Signed-off-by: Jinjie Ruan <ruanjinjie@huawei.com>
 ---
 v10 -> v11:
-- Don't use a zero partid_max to detect the first aliasing merge: zero
-  is a valid 0-based limit.
-- Start the vMSC limits at U16_MAX, the min() identity, and always
-  take min().
-- Update test__props_mismatch().
-- Add the Terminology section describing the request PARTID and
-  internal PARTID terms (v8 review).
+- Translate a request PARTID to its internal PARTID before halving it
+  for CDP.
+- Replace the resctrl_arch_rmid_idx_match() arch hook of v10 and the
+  allocator's index comparison with a comparison of the CLOSID the
+  free RMID was decoded with.
 ---
- drivers/resctrl/mpam_devices.c      | 33 ++++++++++++++++++++---------
- drivers/resctrl/mpam_internal.h     | 12 +++++++++++
- drivers/resctrl/test_mpam_devices.c |  3 +++
- 3 files changed, 38 insertions(+), 10 deletions(-)
+ drivers/resctrl/mpam_resctrl.c | 60 ++++++++++++++++++++++++++++------
+ fs/resctrl/monitor.c           | 14 +++-----
+ 2 files changed, 54 insertions(+), 20 deletions(-)
 
-diff --git a/drivers/resctrl/mpam_devices.c b/drivers/resctrl/mpam_devices.c
-index 27abf60f4d67..85472da0766b 100644
---- a/drivers/resctrl/mpam_devices.c
-+++ b/drivers/resctrl/mpam_devices.c
-@@ -959,7 +959,6 @@ static int mpam_ris_hw_probe(struct mpam_msc_ris *ris)
- 	struct mpam_msc *msc = ris->vmsc->msc;
- 	struct device *dev = &msc->pdev->dev;
- 	struct mpam_props *props = &ris->props;
--	struct mpam_class *class = ris->vmsc->comp->class;
+diff --git a/drivers/resctrl/mpam_resctrl.c b/drivers/resctrl/mpam_resctrl.c
+index 2860ddd94440..199869016b56 100644
+--- a/drivers/resctrl/mpam_resctrl.c
++++ b/drivers/resctrl/mpam_resctrl.c
+@@ -62,6 +62,9 @@ static DEFINE_MUTEX(domain_list_lock);
+  */
+ static bool cdp_enabled;
  
- 	lockdep_assert_held(&msc->probe_lock);
- 	lockdep_assert_held(&msc->part_sel_lock);
-@@ -1132,24 +1131,28 @@ static int mpam_ris_hw_probe(struct mpam_msc_ris *ris)
- 	}
- 
- 	/*
--	 * RIS with PARTID narrowing don't have enough storage for one
--	 * configuration per PARTID. If these are in a class we could use,
--	 * reduce the supported partid_max to match the number of intpartid.
--	 * If the class is unknown, just ignore it.
-+	 * msc->partid_max is the smallest value seen so far, not this
-+	 * RIS's own limit; the vMSC and class merges take the smallest.
-+	 *
-+	 * A RIS that implements PARTID narrowing has one configuration per
-+	 * internal PARTID, and several request PARTIDs share it.
- 	 */
--	if (FIELD_GET(MPAMF_IDR_HAS_PARTID_NRW, ris->idr) &&
--	    class->type != MPAM_CLASS_UNKNOWN) {
--		u16 partid_max;
-+	props->partid_max = FIELD_GET(MPAMF_IDR_PARTID_MAX, ris->idr);
-+	props->intpartid_max = props->partid_max;
++/* If resctrl is leveraging extra request PARTIDs for monitoring. */
++static bool resctrl_using_extra_partids;
 +
-+	if (FIELD_GET(MPAMF_IDR_HAS_PARTID_NRW, ris->idr)) {
-+		u16 intpartid_max;
- 		u32 nrwidr;
- 
- 		err = mpam_read_partsel_reg(msc, PARTID_NRW_IDR, &nrwidr);
- 		if (err)
- 			return err;
- 
--		partid_max = FIELD_GET(MPAMF_PARTID_NRW_IDR_INTPARTID_MAX, nrwidr);
-+		intpartid_max = FIELD_GET(MPAMF_PARTID_NRW_IDR_INTPARTID_MAX, nrwidr);
- 
- 		mpam_set_feature(mpam_feat_partid_nrw, props);
--		msc->partid_max = min(msc->partid_max, partid_max);
-+		props->intpartid_max = min(props->intpartid_max, intpartid_max);
-+		msc->partid_max = min(msc->partid_max, intpartid_max);
- 	}
- 
- 	return 0;
-@@ -2697,6 +2700,13 @@ static void __props_mismatch(struct mpam_props *parent,
- 					   child->num_mbwu_mon);
- 	}
- 
-+	/*
-+	 * Every child must fit, so take the smallest. Zero is a valid
-+	 * limit, so callers start a fresh parent at U16_MAX.
-+	 */
-+	parent->partid_max = min(parent->partid_max, child->partid_max);
-+	parent->intpartid_max = min(parent->intpartid_max, child->intpartid_max);
-+
- 	if (CAN_MERGE_FEAT(parent, child, mpam_feat_intpri_part, alias)) {
- 		parent->intpri_wd = child->intpri_wd;
- 	} else if (MISMATCHED_FEAT(parent, child, mpam_feat_intpri_part,
-@@ -2814,6 +2824,9 @@ static void mpam_enable_merge_vmsc_features(struct mpam_component *comp)
- 	struct mpam_class *class = comp->class;
- 
- 	list_for_each_entry(vmsc, &comp->vmsc, comp_list) {
-+		vmsc->props.partid_max = U16_MAX;
-+		vmsc->props.intpartid_max = U16_MAX;
-+
- 		list_for_each_entry(ris, &vmsc->ris, vmsc_list) {
- 			__vmsc_props_mismatch(vmsc, ris);
- 			class->nrdy_usec = max(class->nrdy_usec,
-diff --git a/drivers/resctrl/mpam_internal.h b/drivers/resctrl/mpam_internal.h
-index 1f86cc158100..1db70fee1aed 100644
---- a/drivers/resctrl/mpam_internal.h
-+++ b/drivers/resctrl/mpam_internal.h
-@@ -237,6 +237,16 @@ enum mpam_device_features {
- 	MPAM_FEATURE_LAST
- };
+ /*
+  * We use cacheinfo to discover the size of the caches and their id. cacheinfo
+  * populates this from a device_initcall(). mpam_resctrl_setup() must wait.
+@@ -279,8 +282,26 @@ u32 resctrl_arch_system_num_rmid_idx(void)
+ 	return (mpam_pmg_max + 1) * (mpam_partid_max + 1);
+ }
  
 +/*
-+ * Terminology
-+ * -----------
-+ * The MPAM architecture calls the PARTID in MPAM0_EL1/MPAM1_EL1 the request
-+ * PARTID, and the PARTID that holds a control group's configuration the
-+ * internal PARTID (intPARTID). Those names only have meaning when the
-+ * optional PARTID-narrowing feature is present: without it every PARTID is
-+ * both. They are therefore only used by the narrowing mapping; the rest of
-+ * the driver uses PARTID, CLOSID and RMID.
++ * The monitoring group and PMG a flat RMID maps onto. The group's
++ * request PARTID is the group index, or the (data, code) pair of
++ * request PARTIDs 2*grp and 2*grp+1 with CDP.
 + */
- struct mpam_props {
- 	DECLARE_BITMAP(features, MPAM_FEATURE_LAST);
++static u16 resctrl_rmid_to_grp(u32 rmid)
++{
++	return rmid / (mpam_pmg_max + 1);
++}
++
++static u8 resctrl_rmid_to_pmg(u32 rmid)
++{
++	return rmid % (mpam_pmg_max + 1);
++}
++
+ u32 resctrl_arch_rmid_idx_encode(u32 closid, u32 rmid)
+ {
++	if (resctrl_using_extra_partids)
++		return rmid;
++
+ 	return closid * (mpam_pmg_max + 1) + rmid;
+ }
  
-@@ -249,6 +259,8 @@ struct mpam_props {
- 	u16			dspri_wd;
- 	u16			num_csu_mon;
- 	u16			num_mbwu_mon;
-+	u16			partid_max;
-+	u16			intpartid_max;
+@@ -301,21 +322,32 @@ static void resctrl_closid_rmid_to_partid_pmg(u32 closid, u32 rmid,
+ 					      u32 *partid_d, u32 *partid_i,
+ 					      u8 *pmg_d, u8 *pmg_i)
+ {
++	u16 grp = closid;
++	u8 pmg = rmid;
++
+ 	WARN_ON_ONCE(closid > U16_MAX);
+-	WARN_ON_ONCE(rmid > U8_MAX);
++	WARN_ON_ONCE(!resctrl_using_extra_partids && rmid > U8_MAX);
  
- /*
-  * Kunit tests use memset() to set up feature combinations that should be
-diff --git a/drivers/resctrl/test_mpam_devices.c b/drivers/resctrl/test_mpam_devices.c
-index 31871f519729..258e7cbce08f 100644
---- a/drivers/resctrl/test_mpam_devices.c
-+++ b/drivers/resctrl/test_mpam_devices.c
-@@ -19,6 +19,9 @@ static void test__props_mismatch(struct kunit *test)
- 	memset(&child, 0, sizeof(child));
- 	KUNIT_EXPECT_EQ(test, memcmp(&parent, &child, sizeof(child)), 0);
++	/*
++	 * With the extra request PARTIDs the task's PARTID and PMG come from
++	 * the flat RMID, which is the monitoring group's index.
++	 */
++	if (resctrl_using_extra_partids) {
++		grp = resctrl_rmid_to_grp(rmid);
++		pmg = resctrl_rmid_to_pmg(rmid);
++	}
++
++	/*
++	 * When CDP is enabled, resctrl halves the closid range and we use
++	 * odd/even partid for one closid.
++	 */
+ 	if (!cdp_enabled) {
+-		*partid_d = *partid_i = closid;
+-		*pmg_d = *pmg_i = rmid;
++		*partid_d = *partid_i = grp;
+ 	} else {
+-		/*
+-		 * When CDP is enabled, resctrl halves the closid range and we
+-		 * use odd/even partid for one closid.
+-		 */
+-		*partid_d = resctrl_get_config_index(closid, CDP_DATA);
+-		*partid_i = resctrl_get_config_index(closid, CDP_CODE);
+-		*pmg_d = *pmg_i = rmid;
++		*partid_d = resctrl_get_config_index(grp, CDP_DATA);
++		*partid_i = resctrl_get_config_index(grp, CDP_CODE);
+ 	}
++	*pmg_d = *pmg_i = pmg;
+ }
  
-+	/* Zero is a valid limit, so the parent starts at U16_MAX. */
-+	parent.partid_max = U16_MAX;
-+	parent.intpartid_max = U16_MAX;
- 	memset(&child, 0xff, sizeof(child));
- 	__props_mismatch(&parent, &child, true);
+ void resctrl_arch_set_cpu_default_closid_rmid(int cpu, u32 closid, u32 rmid)
+@@ -354,6 +386,14 @@ void resctrl_arch_set_closid_rmid(struct task_struct *tsk, u32 closid, u32 rmid)
+ 
+ static bool resctrl_partid_in_closid(u16 partid, u32 closid)
+ {
++	/*
++	 * Translate the request PARTID to its internal PARTID first, then
++	 * halve it for CDP. Doing it the other way round wraps the upper
++	 * odd internal PARTIDs and maps them to the wrong control group.
++	 */
++	if (resctrl_using_extra_partids)
++		partid = mpam_partid_to_intpartid(partid);
++
+ 	if (cdp_enabled)
+ 		partid >>= 1;
+ 
+diff --git a/fs/resctrl/monitor.c b/fs/resctrl/monitor.c
+index 9d796c55ad5a..ce21a923968a 100644
+--- a/fs/resctrl/monitor.c
++++ b/fs/resctrl/monitor.c
+@@ -236,20 +236,14 @@ bool has_busy_rmid(struct rdt_l3_mon_domain *d)
+ static struct rmid_entry *resctrl_find_free_rmid(u32 closid)
+ {
+ 	struct rmid_entry *itr;
+-	u32 itr_idx, cmp_idx;
+ 
+ 	list_for_each_entry(itr, &rmid_free_lru, list) {
+ 		/*
+-		 * Get the index of this free RMID, and the index it would need
+-		 * to be if it were used with this CLOSID.
+-		 * If the CLOSID is irrelevant on this architecture, the two
+-		 * index values are always the same on every entry and thus the
+-		 * very first entry will be returned.
++		 * Any free RMID fits unless the RMID depends on the
++		 * CLOSID: then it must be one decoded with this CLOSID.
+ 		 */
+-		itr_idx = resctrl_arch_rmid_idx_encode(itr->closid, itr->rmid);
+-		cmp_idx = resctrl_arch_rmid_idx_encode(closid, itr->rmid);
+-
+-		if (itr_idx == cmp_idx)
++		if (!IS_ENABLED(CONFIG_RESCTRL_RMID_DEPENDS_ON_CLOSID) ||
++		    itr->closid == closid)
+ 			return itr;
+ 	}
  
 -- 
 2.34.1
