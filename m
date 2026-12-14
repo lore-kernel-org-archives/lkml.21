@@ -1,49 +1,49 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=101.71.155.101
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=45.254.49.198
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797236957;
-	b=wID6I5WsIUMFDxQlGCwJSRTtTzNsy4xOFeukWmAv2th/pXT16GK7BPteleH3qH1PMc4n
-	 n9CrKkfueKnbPJwXzSx59C7ndj1vYwsV8PZ7fwHU27uBs9tROW9EynewrP2jJLNqFNGSk
-	 28Kkfsx3HfDGBWBTonQqxGBpCe6IOYQh6qU7az/Rc1Kc429d/eDALi33B9cAJ7bRa/oAE
-	 o/WwgM23O1HuYf86BWcXliYX9QKj2svRfFqSd8/pJAgaiOQK+wfxLr/+XuPkASBSujNUJ
-	 EYlY764f1wi1Gk8GJJiFME19SJrEvQi7z8WKKoCJO+qMZw4yFFvjjbssYP1fdpBI6hw==
+	t=1797236954;
+	b=4LV9wIXcU5ztuNm88gWeL/05pR3hc7VBNbQlOBL0mx8DebbWmQdShsxlXn3QItSWP2wu
+	 FirTuIn8DFKE+KkrL7N40bqMUivR2mJK0LdbwuEXssgifGJg2psmvRKYCItUomnMEjBZp
+	 illSPaXiAQRAZtEHOc6EernCeKyBUg1VpmnroUdVyaTvs0wJuXbG3cwefmvhX1b0iaA2m
+	 pQoXqvR5t9illUWu2grygxyRGQDJY1RU+25YM2hiWMtJqNcEE2M+tcYv0dlxa8yx1LM51
+	 zI8jgLX/FWmtWXgXNFP9VD3LImeIAKXsoNRqEWaHfkX7aH0YkE3kkUFeCIprApIR7JQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797236957;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797236954;
 	h=DMARC-Filter:Received:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 MIME-Version:Content-Transfer-Encoding:X-HM-Tid:X-HM-MType:
 	 X-HM-Spam-Status:DKIM-Signature;
-	bh=rLDYe0HpiFiWbWJ33WDb3aiVzsHin/NMpwBZoLrViZ0=;
-	b=3v5BYCaT4X9CnOqswFLkEIoR9JrM1Hq4sZOVkcMZZ4Zjp6OEf2KYk8Hy+12sVJNPwaR+
-	 hlMyQaE5alK7J20cWer9QpOSixpN0iPESA008MmPLFNLAg7Rw5t8th0X5NKghlPFFdx5k
-	 POuJR89XtQlp1brwAosi5txe6UrNxdcepHqAtmVO1Dc72a12Rs89tP2eTCF8ZWMl7bfjc
-	 tkLuQZCM+jFsIrAkpNHJWvTQ4NeYPhD3MD38CRY2gWQU/jiqlcDDII1sR9wYQspNmatf1
-	 HjYx6krugXRVjnY2GXAplvtnFiXhIgaSxj82RkN7np2LLxoRpZJP+gB8EkvRidNrYiw==
+	bh=tIaqQ2AJryabeCigXSzpAMdXg09Axyoyc5Na0nBKn9A=;
+	b=EAYK9XQj9cdklhtF0qZ6lDCD8TBHtb/zlQI/F40sUV5AOnp43gaDuG6H2tfUxL3LyP6E
+	 19Far2CgL7n7wopvQH9v8ELo5zzdwL9891DLK+QdFIO4FXkrmPKYextn+lQFKXmKEw72V
+	 P7iJxbNyzLLOOJrafXQI6kmOIBsNFoZ2IqhFgOp4uvB79GUNe0txUf9iRafMSPWL/EZ+5
+	 Fy+ozv69WTw7OaquJLwONALMhsGUEF3t1P64Sn3LpFWEcJxeVf+nAjmLtu+PQWeQZCYGB
+	 F0UKmUakfkjMKfwZ05UzjlgKBvGwiCjebNcthEX/syR0GRm0v643eu2R0Pw404CIrGA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=stu.pku.edu.cn;
 	spf=pass smtp.mailfrom=stu.pku.edu.cn;
-	dkim=pass header.d=stu.pku.edu.cn header.i=@stu.pku.edu.cn header.a=rsa-sha256 header.s=default header.b=IlKN35gm;
-	arc=none smtp.remote-ip=101.71.155.101
-Received: from mail-m155101.qiye.163.com (mail-m155101.qiye.163.com [101.71.155.101])
+	dkim=pass header.d=stu.pku.edu.cn header.i=@stu.pku.edu.cn header.a=rsa-sha256 header.s=default header.b=FG1bs0kP;
+	arc=none smtp.remote-ip=45.254.49.198
+Received: from mail-m49198.qiye.163.com (mail-m49198.qiye.163.com [45.254.49.198])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 520F1606A31D;
-	Mon, 14 Dec 2026 08:29:16 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 520F1606A31D
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 15FCB606A32C;
+	Mon, 14 Dec 2026 08:29:12 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 15FCB606A32C
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=stu.pku.edu.cn
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=stu.pku.edu.cn
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=stu.pku.edu.cn header.i=@stu.pku.edu.cn header.a=rsa-sha256 header.s=default header.b=IlKN35gm
+	dkim=pass (1024-bit key) header.d=stu.pku.edu.cn header.i=@stu.pku.edu.cn header.a=rsa-sha256 header.s=default header.b=FG1bs0kP
 Received: from AAStation.lan (unknown [58.206.232.49])
-	by smtp.qiye.163.com (Hmail) with ESMTP id 70d3844c2;
-	Mon, 14 Dec 2026 16:29:13 +0800 (GMT+08:00)
+	by smtp.qiye.163.com (Hmail) with ESMTP id 70d38489e;
+	Mon, 14 Dec 2026 16:29:10 +0800 (GMT+08:00)
 From: Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>
-To: =?utf-8?q?Uwe_Kleine-K=C3=B6nig?= <ukleinek@kernel.org>,
-	linux-pwm@vger.kernel.org
+To: David Heidelberg <david@ixit.cz>,
+	oe-linux-nfc@lists.linux.dev
 Cc: linux-kernel@vger.kernel.org,
 	stable@vger.kernel.org
-Subject: [PATCH] pwm: sti: mask the capture interrupt before requesting the IRQ
-Date: Mon, 14 Dec 2026 16:29:12 +0800
-Message-ID: <20261214082912.2497222-1-yuanfuxie@stu.pku.edu.cn>
+Subject: [PATCH] nfc: st95hf: initialize the locks before requesting the IRQ
+Date: Mon, 14 Dec 2026 16:29:09 +0800
+Message-ID: <20261214082909.2497114-1-yuanfuxie@stu.pku.edu.cn>
 X-Mailer: git-send-email 2.43.0
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
@@ -55,25 +55,27 @@ List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-X-HM-Tid: 0aa273ab90e003a1kunm50fce51c19023f
+X-HM-Tid: 0aa273ab84d203a1kunm115c12e7190236
 X-HM-MType: 10
 X-HM-Spam-Status: e1kfGhgUHx5ZQUpXWQgPGg8OCBgUHx5ZQUlOS1dZFg8aDwILHllBWSg2Ly
-	tZV1koWUFITzdXWRgWCB1ZQUpXWS1ZQUlXWQ8JGhUIEh9ZQVlDHU9PVkxIS0NPTR5JTxlCTFYeHw
+	tZV1koWUFITzdXWRgWCB1ZQUpXWS1ZQUlXWQ8JGhUIEh9ZQVkZTB1IVh1CGR8fTx0YSRodSVYeHw
 	5VEwETFhoSFyQUDg9ZV1kYEgtZQVlOQ1VJS01VSUhJVU9CWVdZFhoPEhUdFFlBWU9LSFVKS0lCQ0
 	NMVUpLS1VLWQY+
 DKIM-Signature: a=rsa-sha256;
-	b=IlKN35gm08N+ozWBs5CvDfPbkuT4XzyBexGVKMz7rWos4s854KwmzGVZ/vkuOGhh0BHyW/xZFwllUrc5M7pkjaj5ohCLzb68Ps80405/dZ7l4Z5I7rGHb+kZ5vdgvS2XuHGKwuIMwNRMAzvqgZkpNslDczAGRRtZpr5zFDbVhds=; s=default; c=relaxed/relaxed; d=stu.pku.edu.cn; v=1;
-	bh=rLDYe0HpiFiWbWJ33WDb3aiVzsHin/NMpwBZoLrViZ0=;
+	b=FG1bs0kPKWPCuMrmkgdZLaJmc8fK7w6l7BG0R1k1JDpG/L/2oO/iB+KqmsyyNo57fcopzPNhkt9YxY6Mib+t+v2VADifP26//jY3ZD5rDbKxP6UH0tUlvEJmSoxuQCv6H2AVWsaDPDMJbzAzkP5NjAaZobEpo/xPjbcmeDO3fUk=; s=default; c=relaxed/relaxed; d=stu.pku.edu.cn; v=1;
+	bh=tIaqQ2AJryabeCigXSzpAMdXg09Axyoyc5Na0nBKn9A=;
 	h=date:mime-version:subject:message-id:from;
 
-sti_pwm_probe() requests the capture interrupt before it initializes
-pc->dev, probe_regmap and pc->ddata, and it never masks pending capture
-status.  An interrupt that is already asserted when the line starts runs
-sti_pwm_interrupt() against a NULL pwm_cpt_int_stat or ddata, in hard
-IRQ context.  Mask STI_INT_EN, acknowledge PWM_INT_ACK and complete the
-initialization before requesting the IRQ.
+st95hf_probe() registers the threaded IRQ handler before it initializes
+exchange_lock and rm_lock.  A falling edge on IRQ_OUT in that window
+finds the zeroed semaphore with count 0, so down_trylock() returns 1
+(already held) and bypasses the !down_trylock() guard; the thread
+handler then locks the uninitialized rm_lock mutex and dereferences the
+NULL skb_resp.  Initialize both before the IRQ request; a stray edge
+then sees the semaphore initialized to 1 and takes the existing
+"unknown context" exit.
 
-Fixes: 25eb53809674 ("pwm: sti: Add support for PWM capture interrupts")
+Fixes: cab47333f0f7 ("NFC: Add STMicroelectronics ST95HF driver")
 Cc: stable@vger.kernel.org
 Signed-off-by: Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>
 ---
@@ -83,48 +85,33 @@ W=1, before and after the change: no new warnings.  The patch applies
 cleanly to v7.4-rc6 (292ac9b693fa); checkpatch.pl --strict is clean.
 No runtime test was possible.
 
- drivers/pwm/pwm-sti.c | 21 ++++++++++++---------
- 1 file changed, 12 insertions(+), 9 deletions(-)
+ drivers/nfc/st95hf/core.c | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/drivers/pwm/pwm-sti.c b/drivers/pwm/pwm-sti.c
-index c1beacb..3c1fc03 100644
---- a/drivers/pwm/pwm-sti.c
-+++ b/drivers/pwm/pwm-sti.c
-@@ -564,15 +564,6 @@ static int sti_pwm_probe(struct platform_device *pdev)
- 		return dev_err_probe(dev, PTR_ERR(pc->regmap),
- 				     "Failed to initialize regmap\n");
+diff --git a/drivers/nfc/st95hf/core.c b/drivers/nfc/st95hf/core.c
+index dcc9e53..1aa4af4 100644
+--- a/drivers/nfc/st95hf/core.c
++++ b/drivers/nfc/st95hf/core.c
+@@ -1117,6 +1117,9 @@ static int st95hf_probe(struct spi_device *nfc_spi_dev)
+ 	if (ret)
+ 		goto err_disable_regulator;
  
--	irq = platform_get_irq(pdev, 0);
--	if (irq < 0)
--		return irq;
++	sema_init(&st95context->exchange_lock, 1);
++	mutex_init(&st95context->rm_lock);
++
+ 	if (nfc_spi_dev->irq > 0) {
+ 		if (devm_request_threaded_irq(&nfc_spi_dev->dev,
+ 					      nfc_spi_dev->irq,
+@@ -1177,9 +1180,6 @@ static int st95hf_probe(struct spi_device *nfc_spi_dev)
+ 	/* store st95context in nfc device object */
+ 	nfc_digital_set_drvdata(st95context->ddev, st95context);
+ 
+-	sema_init(&st95context->exchange_lock, 1);
+-	mutex_init(&st95context->rm_lock);
 -
--	ret = devm_request_irq(&pdev->dev, irq, sti_pwm_interrupt, 0,
--			       pdev->name, pc);
--	if (ret < 0)
--		dev_err_probe(&pdev->dev, ret, "Failed to request IRQ\n");
--
- 	/*
- 	 * Setup PWM data with default values: some values could be replaced
- 	 * with specific ones provided from Device Tree.
-@@ -614,6 +605,18 @@ static int sti_pwm_probe(struct platform_device *pdev)
- 		}
- 	}
+ 	return ret;
  
-+	regmap_field_write(pc->pwm_cpt_int_en, 0);
-+	regmap_write(pc->regmap, PWM_INT_ACK, PWM_INT_ACK_MASK);
-+
-+	irq = platform_get_irq(pdev, 0);
-+	if (irq < 0)
-+		return irq;
-+
-+	ret = devm_request_irq(&pdev->dev, irq, sti_pwm_interrupt, 0,
-+			       pdev->name, pc);
-+	if (ret < 0)
-+		dev_err_probe(&pdev->dev, ret, "Failed to request IRQ\n");
-+
- 	chip->ops = &sti_pwm_ops;
- 
- 	ret = devm_pwmchip_add(dev, chip);
+ err_free_digital_device:
 -- 
 2.43.0
 
