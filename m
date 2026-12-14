@@ -1,99 +1,81 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.224.54
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797272544;
-	b=3HHKLwQLcJxiSw607VfyIyTTemQ3tF783C5fxyML9pFlay7CVyRdpuZ//B8BxNMH0/PH
-	 Yy0UFAKlsRnblX4MBfwJOez/+3mZoyHRT0A4DJJwN8Oub8pVWG7M72LX8sXFZKd5K+new
-	 p6jX5PI4bjY/A5ZP13uKdZ+I55Wzj2FMqtu8QNrwbqiqmjfpr7IGatVUZXgdM9JXAat9L
-	 FpVhj0YCgLkJG/ZltiI+HKgHDK1ikWofsZ/44dBIucv3ROrJ/FD2/4y7pLwePtfhP4mt3
-	 z/gPMtSkQ8/Ozyh/g1oi08+n/glKTvaemchtE8ZcrzaWjVU5d7cv0VNJoCLEUQEyFnw==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797272544;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=Df1YDDJbdQ58xFUIcqZM7HzekY97ZErRfK4GRfAF+Z4=;
-	b=ciFCPXlUPGuhr2BkE8XOnlwe89dt7QkeViaeA99OuTxfK8HF8iXdPDD2WyCP9Xp43Req
-	 0FCbLhKFLLzz7cgAoMd/0+CgKCMv7FyRlAQENgGglMRySs6kk73bk2QKk6fbbV6OlAScv
-	 FE17saqupJkeGJxK04RlF85S3oIdDje59o6ulo2TYz8FG40hAVYdnpo6w4z/IJnn5NGJm
-	 MZSGljhsJOa2SXsehO9qu5C+eIbxZdssQGXKxv3uBHa/1pDgkxtEVMPAtY6sSlO8pvCCq
-	 rZ8LRVdvoTOvApVbDwXBzPvOYmO1GI+M6pn36zWhbBxSam1rwXWEhTGV/+4FpTuwT9A==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b="frq/yFST";
-	arc=none smtp.remote-ip=74.125.224.54
-Received: from mail-yx1-f54.google.com (mail-yx1-f54.google.com [74.125.224.54])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1797272545;
+	b=PDRoPc/ALfE43yK2w4N6bT1ZoRQW42LRtZ5siwnsykLl+xsq5A//GMtPj0WC6+PBfpfF
+	 I1aa7BBSbg+HGncyxxdYnnSK4z8eOxOaFod02AtUcuUo5RET1X8P+7OrZXrN9VqW6Mb4n
+	 09d/8LC1YtCfexdJOiQ25Gx0Q85LSAG25bQ0fWuyaU+IfEVLuBfzj3Gf9MN7IbYgVHf5a
+	 2wkKBltOj8lNmhVnxAYZuwgzEB07KhGJjjjd2iJIraNiOYneDOo8TL3Yq2X7xOielcpIu
+	 gYvhDt0nFC0ef+VfKwMte9JekFDEqxl1J2KKqHeBWZqzr96s7YbuBFdryCi1XMNjELg==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797272545;
+	h=Received:DKIM-Signature:Received:From:Subject:Date:Message-Id:
+	 MIME-Version:Content-Type:Content-Transfer-Encoding:X-B4-Tracking:
+	 X-Change-ID:In-Reply-To:References:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To;
+	bh=KkWkmWZ051oBXkybMEfAvNkoK1JTl003WxTg7hyXqlA=;
+	b=F+T4TKZY2qRsnjxhTmkURVsfFv+fYqRDgnlY1b9DRLLiTmWrK1XwXc64a+n6Wy8FDx0Z
+	 D17ulCUzs+qvTomjb1uSCXt69IfA3TWQsDsDYXm4RXq8PTzNnjd9v5XpKX1UbC+WyGU83
+	 VEuPkWdeQIpe13fy8+saDoccNMWEziZ/JEpPpSt2Nv+Wn2mfRvZAQ8uZi+ugwio/ZAvXA
+	 UuRYoqZvUYV8NsKuuZCXiaOrN83djdluzCBr8AmQyaMz3Q3lzcmYyE43onSa3f7pgBT2H
+	 4Em+vQViBTKP2Ry3xU6bjlWALASy88Nsb+NTfNcGL0ub142X0ddFbqg8Fq/2bWJKKkw==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=fTjKwh98;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	(No client certificate requested)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 63D28606A326;
+	Mon, 14 Dec 2026 18:22:25 +0000 (UTC)
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key, unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=fTjKwh98
+Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
+ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
+	t=1797272545;
+	b=rl1n0NCOTDFgjUMExUkuPkDv5Phmx2zamdi3/OjhPNb05sUmCOGj/zBu3iKQfAGqhWin
+	 LzZYWzudkgagJkLp5loeDVzV281JZB63uhl2Ef2An7NWhkJ/zgmuiJFplrrDTiXHmdiDs
+	 JV8+zA6X0xlcH1fnBUP1NrBl8i+WnHG/MFF2f7snK12L39tbumyrH3PYbR36f1IQrERhE
+	 frqKsDob2ZmUry+etJVM5K8Sg7iaKn94LGLi15x569jYfVWq+XOhtMPlqNz12SNf3so7d
+	 uqEhZRBum8F6u4dokISWfenFgU0ldZelOBwpPHcTto3NO/LMWodPw8t8/uAMAW48Ecg==
+ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
+	c=relaxed/relaxed; t=1797272545;
+	h=DKIM-Signature:Received:From:Subject:Date:Message-Id:MIME-Version:
+	 Content-Type:Content-Transfer-Encoding:X-B4-Tracking:X-Change-ID:
+	 In-Reply-To:References:To:Cc:X-Mailer:X-Developer-Signature:
+	 X-Developer-Key:X-Endpoint-Received:X-Original-From:Reply-To;
+	bh=KkWkmWZ051oBXkybMEfAvNkoK1JTl003WxTg7hyXqlA=;
+	b=CDhJxVBSf5+q+BwrxgSDuROWWstWFGbcGvSbQeXADh55U6971WL4wr3KatBQdlz+IBOO
+	 mmb14VDxgLCNxX+xv9zGkugGttCIl3Bgy7RqQR+f9NkieDLqFUQXkc6nXlBAYnwIdXoHM
+	 d85p3Vr1wbt54IhMXoaV6i1P9E+ClFW0w/BcBbixE4geDDgqUL3xbJGN2vUsXBDut+m7w
+	 ZSoHdsZCeEKFOZf0yYVy8E/Kaubrp0kslnlyB5oIZdfleAR39jHEZPKFho+jbPsYCIYqm
+	 GIR4LYk3YjwEg95rHlXmCBYQqZAJ+TmLNDbqlS9BOc//mLy1KZukKs2TdkFWwXpaw3Q==
+ARC-Authentication-Results: i=1; smtp.kernel.org; 
+	arc=none smtp.remote-ip=100.80.115.77
+Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C4AB6606A334
-	for <linux-kernel@vger.kernel.org>; Mon, 14 Dec 2026 18:22:23 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C4AB6606A334
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=frq/yFST
-Received: by mail-yx1-f54.google.com with SMTP id 956f58d0204a3-68048ac7992so3450655d50.1
-        for <linux-kernel@vger.kernel.org>; Mon, 14 Dec 2026 10:22:23 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797272543; x=1797877343; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=Df1YDDJbdQ58xFUIcqZM7HzekY97ZErRfK4GRfAF+Z4=;
-        b=frq/yFST0qOFcZGpgnxAKKoVEvy8Cjl3TzRa0BneObZYzBmyvAhvSUfNKZ3Wc/Ygl+
-         FrHtlBEuzd91wD/XW2kJZ2yLuOeaBh5YuhCKTQjYguxONX62fNL7IS7aTGEkOjYAwQWS
-         ArBIwj5RTSkvXbbNShVQ/M02yeER23lzrftk9DQ3CNhGWJAraaX1DHZKUAGKl/0ldVae
-         Mi4YfRx9vptpimZHCrsTW0PJaadWSajefSqRBhH2svp0jCJkwWf16ohhyB2sG+YWl8gh
-         NGP75j0TqQu5fGJ6O6PJbS2BTfvqYmsLV4FEtlOUlqvH5Y8m89GMUaI4D/Y7GzTuA007
-         gYcw==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797272543; x=1797877343;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=Df1YDDJbdQ58xFUIcqZM7HzekY97ZErRfK4GRfAF+Z4=;
-        b=Fz+L2p3BbYCfjjMyCq+IUWQ+VHMZ6RYnsLLg2q7dFfqizkzP1aTJGkqz2iGO5SoE91
-         rUdd1fkUnzLMx0cs0+UXLbKwnLZhpPb3mXBvHHGf40b/fn0/gZoqc5RgkCN4Y5G81rbh
-         PswCcf5HsHmOEjATBrpmfok2a4bUlmGUff0YNy4Zfe1qi/1UANL2CYRe3K5MRgVqQ05L
-         q/116MLHGTJy2ECQaM1LKqa5rWUPn+feBykYZ8UbT5ONOd6K3ChiUY+oACoc9W1zkWbN
-         FtinzxDYiR0hwTXXcdirQa3m/yk9csy5HxNz5L+TnBQ6mzyHIip9mquge+3E7fWOI865
-         POag==
-X-Forwarded-Encrypted: i=1; AL+hErHcz7fYs6fcfwALzuqYSlRrbcRS3H++fRaBkG/zF56C9LuD6LWM3eQYMszAHJzICqna9GZhSVEm7BcQyeI=@vger.kernel.org
-X-Gm-Message-State: AB4q+uFOi/vD+MgKuX+p9J22URWleF2hnCq00k+lp/ITvWM7HXRzd1xZ
-	71LQ2qxKljwDcW1qVe49a1KzjAjZ941A0bRXUaV2+kkXCPsonLVHV3Hp
-X-Gm-Gg: AZFdTZeGdkWIsW6i5jYkoA6MGS89Efw0KO8LDY6UG3jdF48x6DWBx9OUcOdP5hnr4tF
-	5ofNhBh7Z/bdcJ1IVveaZuvxpxO9QWNfOlCnTUQ1xllexTAou7Mvtes++raK5AV/GEGdEbI4ibM
-	dVDCJ+WIPjGp3aQyUf5AoMthDHzqEaYcR1Wmof5zIanlE8z0U/egySOaX3TWi2d3qQR39j67qx0
-	DNwxHKsuyf8iZmz4Sf61DUCGRSRVQHc7Xf6Gc5EX9DK+9iBQ6fHY9/S9MycAhcIs7C3mpc/to4+
-	RqU+YIoNGVI1r/Br/p+N0HkZ9Pzz451j8ttQQZpe5ttyZSnUkb4261ueCF9rTEW1CmbK8dVMRZ1
-	PTpEW0E9rEcDG4madCKceiN0DXC49yhyfG5oguCrWKecj75kpw7LVWiCeJIk2moaUl0yr+7o5rr
-	YIx7dIiyn7MxVUS12Iz5AtnQGC+Nx7ITOyCtBzTjIOd7taBXHsKLYr2oSOpRvunZNNLMi4KmMx+
-	i6GzPDsV4Aaom0rC7xmbyPI6ORzoXSTscGPiqYQc7f+UUe42w0uYsXyMiWCUi6zOt+W20PJ4Dm/
-	tKwnaKemYFmfDtiPkiWE/PkYRJIy1FaVA0Zo+W8MhrJ+UWlFQek3GDAV/9IoMKNJQU1p3SZsqfP
-	uaTbsBFsJY+c9+hFp9evEcyCBCziyvPrhweipwRsJ/OAqlNMtEzhQCaW2tXtYUw==
-X-Received: by 2002:a05:690e:d82:b0:67d:b7ed:26c3 with SMTP id 956f58d0204a3-68067cc7c0bmr3261513d50.1.1797272542901;
-        Mon, 14 Dec 2026 10:22:22 -0800 (PST)
-Received: from alsa-dev.int.suenodeluz.com.do ([74.244.193.145])
-        by smtp.gmail.com with ESMTPSA id 956f58d0204a3-68069642f5fsm3361725d50.8.2026.12.14.10.22.21
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Mon, 14 Dec 2026 10:22:22 -0800 (PST)
-From: Frank van de Pol <fvdpol@gmail.com>
-To: tiwai@suse.de,
-	perex@perex.cz
-Cc: corbet@lwn.net,
-	khan@linuxfoundation.org,
-	rdunlap@infradead.org,
-	fvdpol@gmail.com,
-	linux-sound@vger.kernel.org,
-	linux-kernel@vger.kernel.org
-Subject: [PATCH v6 12/13] ALSA: jockey3: Keep the card across a device reset
-Date: Mon, 14 Dec 2026 14:20:58 -0400
-Message-ID: <20261214182100.412414-13-fvdpol@gmail.com>
-X-Mailer: git-send-email 2.47.3
-In-Reply-To: <20261214182100.412414-1-fvdpol@gmail.com>
-References: <20261214182100.412414-1-fvdpol@gmail.com>
+	by smtp.kernel.org (Postfix) with ESMTPS id 52ACE1F01566;
+	Mon, 14 Dec 2026 18:22:24 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797272544;
+	bh=KkWkmWZ051oBXkybMEfAvNkoK1JTl003WxTg7hyXqlA=;
+	h=From:Subject:Date:In-Reply-To:References:To:Cc:Reply-To;
+	b=fTjKwh98kpw25cV2gDGLX8QWUsidl9BBT1gkA63L+ZlY4bLesM/vcMz6t9PbGY7JE
+	 6goyfHzw7Xozn9rPYfD+6ldZ4/nNhNUhMbIh5vPbreMMwp/iktPLgm82qcUpHRFip6
+	 2BD02/wrSSKH6bkRcLdn1qOFAHCMeYtrxTXqu9gkdjGQXnWWatXouPH/IHfIB5PUbF
+	 DeaQ9YtFhx5RRJbktke5X/HOYrJgZK2cmSsLSX/Ql7dj4GfzKywwA1q9b4oM9L751W
+	 RMuWhUqQ2sEiH9Ml0ewAvuqgXKQtjghRda0MldZjPvD/uw+tZT3poIMuWiiD+RzB2+
+	 8S3JWo+cvBPdw==
+Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
+	by lkml.kernel.org (Postfix) with ESMTP id 9D38A53CBF;
+	Mon, 14 Dec 2026 18:22:23 +0000 (UTC)
+From: Gleb Pesin via B4 Relay <devnull+dormancygrace.gmail.com@kernel.org>
+Subject: [PATCH v2 0/2] riscv: Fix xtheadvector status handling on trap
+ entry
+Date: Mon, 14 Dec 2026 20:22:21 +0200
+Message-Id: <20261214-riscv-xtheadvector-vs-v2-0-c40e59b94766@gmail.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -103,100 +85,75 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+X-B4-Tracking: v=1; b=H4sIAAAAAAAC/4WOQQ6CMBBFr2K6ttpWAXHlPQyLaRnoGKGmxQZDu
+ LstHsDl+/Pn5S8soCcM7LpbmMdIgdyYQO13zFgYe+TUJmZKqFIKUXJPwUQ+TxahjWgm53kM/AI
+ nqeQZqgJrln5fHjuaN++9+XF460fqZ1luaAjItYfR2BwZ1+J8zGE+WgpJ/NlWRZkl/wZEyQXXQ
+ mAB2tRdBbd+AHoejBtYs67rF3I+rUzpAAAA
+X-Change-ID: 20261006-riscv-xtheadvector-vs-8a31214a75e9
+In-Reply-To: <20261006-riscv-xtheadvector-vs-v1-0-b00e5abc9f7a@gmail.com>
+References: <20261006-riscv-xtheadvector-vs-v1-0-b00e5abc9f7a@gmail.com>
+To: Paul Walmsley <pjw@kernel.org>, Palmer Dabbelt <palmer@dabbelt.com>, 
+ Albert Ou <aou@eecs.berkeley.edu>, Alexandre Ghiti <alex@ghiti.fr>
+Cc: linux-riscv@lists.infradead.org, linux-kernel@vger.kernel.org, 
+ Andy Chiu <tchiu@tenstorrent.com>, 
+ Charlie Jenkins <thecharlesjenkins@gmail.com>, stable@vger.kernel.org, 
+ Gleb Pesin <dormancygrace@gmail.com>
+X-Mailer: b4 0.16.0
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1797272542; l=1898;
+ i=dormancygrace@gmail.com; s=20261006; h=from:subject:message-id;
+ bh=tBY7eKsuaNnQJ/rc331hkniI4T0IJ5ZKPtjdbaNJ2hU=;
+ b=D2bQY0GS6w16lbZQIISmrLYmXOQ1SF0M9nddxfFwmRgZKnBE42zbPtoh+DVlhrJ75x+Md0A9r
+ 4LjnTB76SiNDiumn+RVRKZaWFZkNSPkBnSOAtXQPlyM44+ONA9PAbXW
+X-Developer-Key: i=dormancygrace@gmail.com; a=ed25519;
+ pk=Ha8pk6XE0bhPh/mNtu1MKWgYqiX+CxZdhLyDR1rgD/M=
+X-Endpoint-Received: by B4 Relay for dormancygrace@gmail.com/20261006 with
+ auth_id=1121
+X-Original-From: Gleb Pesin <dormancygrace@gmail.com>
+Reply-To: dormancygrace@gmail.com
 
-Add pre_reset and post_reset callbacks, so that the USB core keeps the
-driver bound when something resets the device. Without them it unbinds
-and probes again, and the card goes away under the applications that
-have it open. The driver does not reset the device itself; this is for
-a reset started from outside, such as usbfs USBDEVFS_RESET.
+On T-Head C906, a trap from userspace can leave the vector unit
+enabled in the kernel. The entry code clears the standard VS field,
+but xtheadvector uses sstatus bits 24:23. On RV64 the entry mask
+clears bit 23 through SR_SPELP, leaving bit 24 set for both Clean
+and Dirty contexts.
 
-pre_reset reports an xrun on the running streams and stops the URBs.
-post_reset brings the device up as reset_resume does: the
-initialization handshake, the rate, then the URBs. A failure there is
-logged and the driver stays bound.
+Expose the vendor extension constants to assembly and use an
+alternative in handle_exception to clear both bits on xtheadvector
+systems. The interrupted status saved in pt_regs is unchanged.
 
-Assisted-by: LLM
-Signed-off-by: Frank van de Pol <fvdpol@gmail.com>
+The v1 measurements used a Sipeed NanoKVM (SG2002, C906, VLEN 128)
+running downstream Linux 7.2.9. With a userspace vector workload,
+the vector unit was still enabled in 12,420 of 12,433 timer
+interrupts before the series and in 0 of 12,370 afterwards. These
+are the original measurements. For v2, I checked that entry.S
+assembles on v7.4-rc7 with and without CONFIG_RISCV_ISA_XTHEADVECTOR.
+
+Changes in v2:
+- Drop the riscv_v_is_on() fix. Commit abf33d62127f ("riscv: do not
+  read csr in vector context switch") removed its only caller.
+- Rebase the two remaining patches on v7.4-rc7. Their diffs are
+  unchanged apart from context.
+- Link to v1: https://lore.kernel.org/r/20261006-riscv-xtheadvector-vs-v1-0-b00e5abc9f7a@gmail.com
+
+OpenAI Codex helped prepare this revision and check the assembly.
+
 ---
- sound/usb/jockey3/jockey3.c | 50 +++++++++++++++++++++++++++++++++++--
- 1 file changed, 48 insertions(+), 2 deletions(-)
+Gleb Pesin (2):
+      riscv: Make the vendor extension headers usable from assembly
+      riscv: Disable the xtheadvector unit on kernel entry
 
-diff --git a/sound/usb/jockey3/jockey3.c b/sound/usb/jockey3/jockey3.c
-index 5a889c44f90f0..6fa7e73a0c9ac 100644
---- a/sound/usb/jockey3/jockey3.c
-+++ b/sound/usb/jockey3/jockey3.c
-@@ -2655,8 +2655,8 @@ static void jockey3_disconnect(struct usb_interface *intf)
- }
- 
- /*
-- * Bring the device back up after a suspend: the initialization handshake if
-- * @init, then the rate, then the URBs. Caller holds rate_mutex.
-+ * Bring the device back up after a suspend or a reset: the initialization
-+ * handshake if @init, then the rate, then the URBs. Caller holds rate_mutex.
-  *
-  * Stops at the first EP0 step that fails, since on a device that does not
-  * answer each one waits out a full control timeout. The URBs are started
-@@ -2756,6 +2756,50 @@ static int jockey3_reset_resume(struct usb_interface *intf)
- 	return 0;
- }
- 
-+/*
-+ * A reset of the device, which this driver never starts itself: usbfs
-+ * USBDEVFS_RESET, say, or another driver on the same device. With these two
-+ * callbacks the USB core keeps the driver bound across it; without them it
-+ * would unbind and probe again, and the card would go away under its users.
-+ *
-+ * rate_mutex is taken and released within each callback rather than held
-+ * across the reset. The USB core calls post_reset() only for an interface
-+ * that is still bound, so a lock handed over from pre_reset() could be left
-+ * held for good. In between, the resetting thread holds the USB device lock,
-+ * which keeps jockey3_pcm_hw_params() off the hardware.
-+ */
-+static int jockey3_pre_reset(struct usb_interface *intf)
-+{
-+	struct jockey3_chip *chip = usb_get_intfdata(intf);
-+
-+	if (chip && intf == chip->intf0) {
-+		/* Running streams lose their place; tell them before the gap */
-+		jockey3_report_xrun(&chip->playback);
-+		jockey3_report_xrun(&chip->capture);
-+
-+		scoped_guard(mutex, &chip->rate_mutex)
-+			jockey3_stop_urbs(chip);
-+	}
-+	return 0;
-+}
-+
-+static int jockey3_post_reset(struct usb_interface *intf)
-+{
-+	struct jockey3_chip *chip = usb_get_intfdata(intf);
-+	int ret;
-+
-+	if (chip && intf == chip->intf0) {
-+		scoped_guard(mutex, &chip->rate_mutex)
-+			ret = jockey3_bring_up(chip, true);
-+		if (ret && !jockey3_err_device_gone(ret))
-+			dev_err(&intf->dev, "Could not bring the device up after a reset: %d\n",
-+				ret);
-+	}
-+
-+	/* Never non-zero: that would have the USB core rebind the interface */
-+	return 0;
-+}
-+
- static const struct usb_device_id jockey3_ids[] = {
- 	{ USB_DEVICE(RELOOP_VENDOR_ID, RELOOP_JOCKEY3_ME_PID), .driver_info = JOCKEY3_ME },
- 	{ USB_DEVICE(RELOOP_VENDOR_ID, RELOOP_JOCKEY3_REMIX_PID), .driver_info = JOCKEY3_REMIX },
-@@ -2782,6 +2826,8 @@ static struct usb_driver jockey3_driver = {
- 	.soft_unbind = 1,
- 	.probe = jockey3_probe,
- 	.disconnect = jockey3_disconnect,
-+	.pre_reset = jockey3_pre_reset,
-+	.post_reset = jockey3_post_reset,
- 	.suspend = jockey3_suspend,
- 	.resume = jockey3_resume,
- 	.reset_resume = jockey3_reset_resume,
--- 
-2.47.3
+ arch/riscv/include/asm/vendor_extensions.h       | 28 ++++++++++++++----------
+ arch/riscv/include/asm/vendor_extensions/thead.h |  8 +++++--
+ arch/riscv/kernel/entry.S                        | 11 ++++++++--
+ 3 files changed, 31 insertions(+), 16 deletions(-)
+---
+base-commit: 0c2bc7e77f8a46125d6da37a048612fe7dd4be24
+change-id: 20261006-riscv-xtheadvector-vs-8a31214a75e9
+
+Best regards,
+--  
+Gleb Pesin <dormancygrace@gmail.com>
+
 
