@@ -1,49 +1,71 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=23.88.97.239
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797268283;
-	b=RRgBil0T0aODdG1a/cXifEa5bvkSLPw5OHne6FVo02J7YBsltGSF9nHC6iiBz9itmgCN
-	 Gt9SKyKaZ5ohCM/dJxVaoPFXm587TzQecq9kFC2c/hJNKRMhDeDYP7+RCc5lLCW0vA4TK
-	 3UhHtpZVdd2Z2qyAuJAmU2/AImXn5zGM3/QQ/R9xrQr7fxQOln7Qxmit5gxhMVE8Ljj36
-	 QsJjvEQn0iOaLGsqPITCWW6cUrBeyR7imBrC42J3MfNBlcZzTQ2ZBfhKXXTyhx0Zcpn9m
-	 tZA+LoLJOWWj6nQiNhTmm73maIQz6bmQca2jAQBCFPUZ87GMQTYab8qpynpKQkn9/qQ==
+	t=1797268291;
+	b=MlojJDRihZxVxrQDfSnXaJb9DKT4nx2ZLgFaxO0T5pMTJX/l7OQ1NMPbSQN2/t+32VKx
+	 ZC0iWOoy8PzruXdosCq1apD2yyeLsVxpJCkMUk8lyCJ4lq0zf0Vdi8JX8dE3Ey2P2n8iD
+	 8p/SVqApaIG/315Amsv/ijJxjFiiKswCwys6uN076HvkKLYaT/3VDuiFIGDPvq8P2V5em
+	 rssA2vkpSqQeIyy5h2v2w+o3M4Kq54dkC3BtHkX40ne5HePzf+YCEAyLiV2yZiEcLsewO
+	 M6FbvT4mlta53uobEKCYe3s3Do75EJ2Fog9P4NyVptLTbk7nteyo99dc4wp9UH6RmTQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797268283;
-	h=Received:DKIM-Signature:From:Date:Subject:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding:Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:
-	 X-Mailer:X-Developer-Signature:X-Developer-Key;
-	bh=HD3JUYhrKsmL1EtCidktSf1jDjlcVYlk+IyFEQsdSLk=;
-	b=hqxGWg5y4NDcgbL4rUy3rbAYKnW6FuG/Jldj2XHG7+2oKksxu6TRUmZH6pJ5Wb3jcZCF
-	 ZR1wGbrYDu/uJ9ur1vtYZPaBZS+eABid8uPpoPf1tmQBGB4Exq8zD+79ChAxNVEo8D0ok
-	 HpWHSlQmme8xZmmYZJOAabrzOI90MupsHw+XEfy4wwY8EOQ01XRmkKRTinzLO7ZTzun2M
-	 zuzR9thVkEWfM2xJDgfjWcqEe7M2grrU4o5+Pi6oGK0CxzPfmnYcL0q5WkAwNaVPEnuBd
-	 utJ1fAsMfBHj1Hhv8RZDERbDhhSODnSmHwmJwKgHOdRUGbYE8Qc82QkJUej61ai2e/A==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797268291;
+	h=DMARC-Filter:DKIM-Signature:Received:X-Spam-Checker-Version:
+	 X-Spam-Level:X-Spam-Status:DKIM-Signature:Received:From:Subject:Date:
+	 Message-Id:MIME-Version:Content-Type:Content-Transfer-Encoding:
+	 X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer;
+	bh=/xExrdzdAGQx3FW63ivZP8+Sf7GH5bpSCsXa1UQnpr0=;
+	b=tfhYczHNjq/XycE3Vzvc3jUedubnYWz8l2zMYDmADD8h0jVC3rdq1uVfmZGri4VAJGWC
+	 mnRWyM1wDV0cMG6QF49UukJdkOuSsiX3rQ9x98w5uQuuBOY2L0MasyLhmsMWv5O1/kNhD
+	 uonarUowtDNt6BA0/GZAlA8KbpbTcJOL7ZWFQapbSW8oRzmlCJhsk9mjSaocvgZdNcDoJ
+	 tGs1CM2urV7jKivsrYvBvCKwLrDUlA8s3IisIJ9OMdQkaB08FlyMPRCFs354AtGpogLH/
+	 ChaYU675BI2g0pfHUThHHpXyCpd0znXeTqnnJb08FY7nYAcoACj30K+e1pyXngMEKsw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=eDKS1iy2;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=none header.from=birger-koblitz.de;
+	spf=pass smtp.mailfrom=birger-koblitz.de;
+	dkim=pass header.d=birger-koblitz.de header.i=@birger-koblitz.de header.a=rsa-sha256 header.s=default header.b=UjKD+ZK3;
+	dkim=pass header.d=birger-koblitz.de header.i=@birger-koblitz.de header.a=rsa-sha256 header.s=default header.b=zTQZjesU;
+	arc=none smtp.remote-ip=23.88.97.239
+Received: from bkemail.birger-koblitz.de (bkemail.birger-koblitz.de [23.88.97.239])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 226EE606A31D;
-	Mon, 14 Dec 2026 17:11:22 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1DED6606A31D;
+	Mon, 14 Dec 2026 17:11:30 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 1DED6606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=birger-koblitz.de
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=birger-koblitz.de
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=eDKS1iy2
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id EF2B41F01564;
-	Mon, 14 Dec 2026 17:11:19 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797268282;
-	bh=HD3JUYhrKsmL1EtCidktSf1jDjlcVYlk+IyFEQsdSLk=;
-	h=From:Date:Subject:To:Cc;
-	b=eDKS1iy23wAY03cWS8wGHffszmwtRQrFBfPbn3uaqJn6GupS7PPuBNh2pCayOy0Wl
-	 RaHFXdTxrp0YkzMwtY+LoRa5nqyq8bX8IkQlSJndx9N9zhQhJgCKwTIqTkgHXW24A1
-	 Hr4KWwmO00jSzUw6aFFa5xYi0VjBDMD+9zI8pQV0k3CCJ2S45GcmkO7qpSBhy0Py4e
-	 MD5ZDfh7UtxARlpvpGtvi5j+DRa2YyrS2XKJBUUkPofv+qm+bThShbnqeG5Rs3mj2z
-	 Lhod7ckPgDFWNhT4GHg53uXctb6+jitZ/svJb5zAoIc7OFs9eGjkdxG0A0qmnY1wXh
-	 LNahAjRsDL/dA==
-From: bod@kernel.org
-Date: Mon, 14 Dec 2026 17:11:06 +0000
-Subject: [PATCH v3] media: qcom: camss: Revert to using sg buffers when
- IOMMU is available
+	dkim=pass (2048-bit key) header.d=birger-koblitz.de header.i=@birger-koblitz.de header.a=rsa-sha256 header.s=default header.b=UjKD+ZK3;
+	dkim=pass (2048-bit key) header.d=birger-koblitz.de header.i=@birger-koblitz.de header.a=rsa-sha256 header.s=default header.b=zTQZjesU
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=birger-koblitz.de;
+	s=default; t=1797268289;
+	bh=O4WDRSuM+sJvdFtLUtXiBVoHwd+7rSH1CUxpFvjCwFU=;
+	h=From:Subject:Date:To:Cc:From;
+	b=UjKD+ZK3OPjXQIi7cgCMN+Ky3FFLwqXFoGZIrsBo1N6TBFYKNQ+AIqr/Uvylll1T7
+	 qZ4ZQklVvUxUq/yFfVnfawdc7dEnnyqCMFU8xMH61ZtFX2CbOPe+5cwubRiKe32aVy
+	 87w7txISv9v0noeS5MARV21wyrjUaHaDXQzPV2ezFAlSwcTjeBn0h727DETqJXlZ7N
+	 l/Cjn6mcYa0fqgj3Tln1AzMouu9wLO+RYIulTq9g9LPEa5u7TRL+IEWg1r0qUXzJ+b
+	 BnAhiqKh6RktNNs9BmYUcOJ8UBRE0SKXqoG4c5NLTIEdnG7tEbzatHghafNvvN3U5N
+	 k6XQEDyVr6ozg==
+Received: by bkemail.birger-koblitz.de (Postfix, from userid 109)
+	id 7A5D94A179; Mon, 14 Dec 2026 17:11:29 +0000 (UTC)
+X-Spam-Level: 
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=birger-koblitz.de;
+	s=default; t=1797268288;
+	bh=O4WDRSuM+sJvdFtLUtXiBVoHwd+7rSH1CUxpFvjCwFU=;
+	h=From:Subject:Date:To:Cc:From;
+	b=zTQZjesUgbuGcbV37FWMj5AyWcD3gfHNJur0BeBbzyhLKGYOBFRw9j5EYyrjh0QWS
+	 H7hSWJY0DId1XpkTCLnXrWO1HwT74aeA2Fnb+xOp4CLkM2Z7nNMJSr2R8MIgtQGtB2
+	 Dx9wnmdz7x4Vg/GnK75SIoUkZSynAAP0gbxsDWophWhIpzHzKreuE7lLq0aCVNjkEY
+	 Wj1ORiY612M3AexXInS4twmHqyI9TlXDuoZtyIMJQQY6n9UiDGuKAU/xtpd04TnpVL
+	 NMrTTcvsh1kvNZYhBBdjG9W2oOyuk4vQVOxPEWKHD/TZvoJ3tpxMr7T8UPGoBbZobt
+	 D9gSLdJ28eoFA==
+Received: from AMDDesktop.lan (unknown [IPv6:2a00:6020:47a3:e800:271c:c6c5:9fde:77cb])
+	by bkemail.birger-koblitz.de (Postfix) with ESMTPSA id F29274A179;
+	Mon, 14 Dec 2026 17:11:27 +0000 (UTC)
+From: Birger Koblitz <mail@birger-koblitz.de>
+Subject: [PATCH net-next v3 0/3] net: usb: ax88179: Add support for PTP
+Date: Mon, 14 Dec 2026 18:08:47 +0100
+Message-Id: <20261214-ptp-v3-0-6c4e3f343c31@birger-koblitz.de>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -55,197 +77,82 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-Message-Id: <20261214-contig-buf-fix-v3-1-3a6a297ca6ca@kernel.org>
-X-B4-Tracking: v=1; b=H4sIAAAAAAAC/32NQQ7CIBBFr9KwFtOBtIgr72FcAJ22qAEDLdE0v
- btQVy50+Sb/vVlIxGAxkmO1kIDJRutdBr6riBmVG5DaLjNhNWuBAafGu8kOVM897e2TGoNdXQN
- vtJAkS4+A+bwFz5cPx1lf0UylUhajjZMPr+1jgrL7GU9AgaI8SKEUa7TqTjcMDu97HwZS6on99
- 1n2Tc8kVwIEtvjlr+v6Bsfud7L/AAAA
-X-Change-ID: 20261213-contig-buf-fix-cced00135b79
-To: Bryan O'Donoghue <bryan.odonoghue@linaro.org>, 
- Vladimir Zapolskiy <vladimir.zapolskiy@linaro.org>, 
- Loic Poulain <loic.poulain@oss.qualcomm.com>, 
- Mauro Carvalho Chehab <mchehab@kernel.org>, 
- Allan Siriani <allan@fatecpompeia.edu.br>
-Cc: linux-media@vger.kernel.org, linux-arm-msm@vger.kernel.org, 
- linux-kernel@vger.kernel.org, David Heidelberg <david@ixit.cz>, 
- Bryan O'Donoghue <bod@kernel.org>
-X-Mailer: b4 0.15.2
-X-Developer-Signature: v=1; a=openpgp-sha256; l=6326; i=bod@kernel.org;
- h=from:subject:message-id; bh=NVafH5Byfg01pGG8t7A2aKCUoHXev27ITpG6WSmHCyg=;
- b=owEBbQKS/ZANAwAKASJxO7Ohjcg6AcsmYgBrICMxqXrzcVcB9viurpCwbe65iu236pd5irjcE
- ogOQLWL7xSJAjMEAAEKAB0WIQTmk/sqq6Nt4Rerb7QicTuzoY3IOgUCayAjMQAKCRAicTuzoY3I
- OnrPEACmirke2GaXh4nyHjY2/qeV2jwVCsl31nbBH5/AYOZhl6rcy1LixOwsz3IHnbcE5QKNLsV
- efo6FOjwuUmGGW28xM1KaYnUWF3CH7vflBCr0BVRZEpcxpL5vsC6qsyehR/Nykdkz6QWvKTxXHr
- HyH9gJnGqR3ghzru31RlwXHERsFAcyhvbo40y/BP3IRJyb06ERq8yIMO2ujtRJyBp27XjsHNRb2
- Zj8rupQSfBX/dwhb2HcMxz3EaOUEBuNblWZO74Yrkl35fY3LmEn16TQpgX+NZuxhrqdefv8COOd
- hlVIDe0dXSqggS41mtl6rViY+TEN2t0Ud2KVw/9kNt16g5g1ssfi8QmUXRv5HzFOuOGubvE5ezU
- f97zcjV+KGpy3ysD3Kb4BRg/nz8d/bge5KRlsO7TJblVYlwgs72ZVfoq7rclp3RfuwCDosQG7yS
- CwnVI/TEok5C0dqUne1ZtUiTrCZmH21AGX/vrX8QSUp1NhQ1DoylbU6XkxvlJ2Z6bs1IcIZ44qo
- T1sDAcjmJA9SR0nadhLIliX4vOb+xQivcKed1TR04E+90lBwO7MbPoUZJdXRJhyTZPYS7BKCy1A
- Tp+KvhCnNL3dpuVQN0VvC0XhIBa7SQh1BRbpLm5xhMDZNsVZmM+/WYqnce8dapqTVKr7FnyXxw5
- 2crDgtDomlDhiBg==
-X-Developer-Key: i=bod@kernel.org; a=openpgp;
- fpr=E693FB2AABA36DE117AB6FB422713BB3A18DC83A
+X-B4-Tracking: v=1; b=H4sIAJ8iIGsC/22Myw7CIBBFf6VhLQamL3TlfxgXhU7biYY2QEi16
+ b9LcGFMXN6ce87GPDpCz87FxhxG8jTbNMpDwczU2RE59WkzENBICSe+hIXXxkDTCiVgqFl6Lg4
+ HWnPlyiwGbnEN7JbIRD7M7pnzUWb+U4qSC65kpUwlQGM3XDS5ER2/z/pB4XXsMXcifF0QzceF5
+ IIWraqxNALlP3ff9zdN1vU15AAAAA==
+X-Change-ID: 20261129-ptp-5cc2670802f5
+To: Andrew Lunn <andrew+netdev@lunn.ch>, 
+ "David S. Miller" <davem@davemloft.net>, Eric Dumazet <edumazet@kernel.org>, 
+ Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>, 
+ Richard Cochran <richardcochran@gmail.com>, 
+ Russell King <linux@armlinux.org.uk>
+Cc: netdev@vger.kernel.org, linux-usb@vger.kernel.org, 
+ linux-kernel@vger.kernel.org, Birger Koblitz <mail@birger-koblitz.de>, 
+ Manuel Ebner <manuelebnerli@mailbox.org>
+X-Mailer: b4 0.14.2
 
-From: Bryan O'Donoghue <bryan.odonoghue@linaro.org>
+The latest versions of the AX88179A (AX88179A_HW_EC_VERSION >= 3),
+the AX88772D, which shares the same MAC as the AX88179A and merely
+has a different 100MBit PHY and all versions of the AX88279 support PTP.
 
-A previous commit moved all of CAMSS buffers to use contiguous buffers.
-This was done because on systems without IOMMU we need to guarantee that
-addresses supplied to the upstream writing bus-master are physically
-contiguous.
+This adds a complete implementation of PTP for these devices. It was
+tested on the AX88179A/B, the AX88279 and the AX88772E as a latest
+version of the AX88772D. It was cross-verified with an older version
+of the AX88179A.
 
-The problem is contiguous buffers derived from vb2_dma_contig will also be
-uncached. This causes a massive performance collapse on some older
-platforms which wasn't immediately apparent on newer systems.
-
-Revert to the previous method where IOMMU is available. We want to retain
-the fix for non-IOMMU systems as the over-run is definitely a bug, but for
-systems with an IOMMU which is literally every system since aarch64 we want
-to keep the existing cached buffers since the IOMMU handles physically
-discontiguous buffers.
-
-Fixes: b54a4c8ebf61 ("media: qcom: camss: Use contiguous DMA buffers")
-Reported-by: David Heidelberg <david@ixit.cz>
-Closes: https://lore.kernel.org/r/03d17da3-a7b3-4945-b5b6-fe7f65f6187c@ixit.cz
-Signed-off-by: Bryan O'Donoghue <bryan.odonoghue@linaro.org>
-Signed-off-by: Bryan O'Donoghue <bod@kernel.org>
+Signed-off-by: Birger Koblitz <mail@birger-koblitz.de>
 ---
 Changes in v3:
-- Takes Vijay's suggestion to use iommu_is_dma_domain() to determine IOMMU
-  presence not the DT entry existing.
-- Link to v2: https://patch.msgid.link/20261213-contig-buf-fix-v2-1-cf293a717e6e@kernel.org
+- Fix sparse warnings in tx_fixup()
+- Use spinlock to protect ptp_info_buf
+- Lock tx_skbs.lock between consumer and producers
+- Remove duplicate ptp_read_ts() in resume, only call when link is up
+- Increase jiffies tiemout of TX-skbs from 10ms to 20ms for 100Hz systems
+- Check length of urb before reading PTP timestamps, clear ep4_buf before
+  submitting URB and allocate it via kzalloc.
+- Re-enable NETIF_F_SG and NETIF_F_TSO if ptp-clock fails on AX88179A,
+  unregister that clock on tear-down
+- Fix use of __packed bits ptp_info_279/ptp_info_179a on big-endian
+  machines
+- Fix 32-bit writes on big-endian devices
+- Link to v2: https://lore.kernel.org/r/20261206-ptp-v2-0-2b0785e3c0e1@birger-koblitz.de
 
 Changes in v2:
-- Adds note in revert about relying on IOVA contig.
-- Drops Cc: stable as the relevant patch is only in -next CI complains
-- Next kernel cycle will add a check for sgt IOVA contig but this
-  is not for this cycle.
-- Further work down the line for cache_hints may allow for userspace to
-  request IOVA contiguous cached buffers with the kernel automatically
-  handling cache flushing but that is not for this nearterm fix.
-- Link to v1: https://patch.msgid.link/20261213-contig-buf-fix-v1-1-e9897aa25bad@kernel.org
-
-To: Bryan O'Donoghue <bryan.odonoghue@linaro.org>
-To: Vladimir Zapolskiy <vladimir.zapolskiy@linaro.org>
-To: Loic Poulain <loic.poulain@oss.qualcomm.com>
-To: Mauro Carvalho Chehab <mchehab@kernel.org>
-To: Allan Siriani <allan@fatecpompeia.edu.br>
-Cc: linux-media@vger.kernel.org
-Cc: linux-arm-msm@vger.kernel.org
-Cc: linux-kernel@vger.kernel.org
----
- drivers/media/platform/qcom/camss/Kconfig       |  1 +
- drivers/media/platform/qcom/camss/camss-video.c | 21 ++++++++++++++++++---
- drivers/media/platform/qcom/camss/camss.c       |  3 +++
- drivers/media/platform/qcom/camss/camss.h       |  1 +
- 4 files changed, 23 insertions(+), 3 deletions(-)
-
-diff --git a/drivers/media/platform/qcom/camss/Kconfig b/drivers/media/platform/qcom/camss/Kconfig
-index 0ba39ec7fac76..1a879c65ca70a 100644
---- a/drivers/media/platform/qcom/camss/Kconfig
-+++ b/drivers/media/platform/qcom/camss/Kconfig
-@@ -6,6 +6,7 @@ config VIDEO_QCOM_CAMSS
- 	select MEDIA_CONTROLLER
- 	select VIDEO_V4L2_SUBDEV_API
- 	select VIDEOBUF2_DMA_CONTIG
-+	select VIDEOBUF2_DMA_SG
- 	select V4L2_FWNODE
- 	select GENERIC_PHY_MIPI_DPHY
- 	imply PHY_QCOM_MIPI_CSI2
-diff --git a/drivers/media/platform/qcom/camss/camss-video.c b/drivers/media/platform/qcom/camss/camss-video.c
-index 678d1cae8daec..a5bf4b21af3c4 100644
---- a/drivers/media/platform/qcom/camss/camss-video.c
-+++ b/drivers/media/platform/qcom/camss/camss-video.c
-@@ -14,6 +14,7 @@
- #include <media/v4l2-ioctl.h>
- #include <media/v4l2-mc.h>
- #include <media/videobuf2-dma-contig.h>
-+#include <media/videobuf2-dma-sg.h>
- 
- #include "camss-video.h"
- #include "camss.h"
-@@ -154,10 +155,21 @@ static int video_buf_init(struct vb2_buffer *vb)
- 						   vb);
- 	const struct v4l2_pix_format_mplane *format =
- 						&video->active_fmt.fmt.pix_mp;
-+	struct sg_table *sgt;
- 	unsigned int i;
- 
--	for (i = 0; i < format->num_planes; i++)
--		buffer->addr[i] = vb2_dma_contig_plane_dma_addr(vb, i);
-+	for (i = 0; i < format->num_planes; i++) {
-+		if (video->camss->has_iommu) {
-+			/* Relies on mapping being IOVA contig */
-+			sgt = vb2_dma_sg_plane_desc(vb, i);
-+			if (!sgt)
-+				return -EFAULT;
-+
-+			buffer->addr[i] = sg_dma_address(sgt->sgl);
-+		} else {
-+			buffer->addr[i] = vb2_dma_contig_plane_dma_addr(vb, i);
-+		}
-+	}
- 
- 	if (format->pixelformat == V4L2_PIX_FMT_NV12 ||
- 			format->pixelformat == V4L2_PIX_FMT_NV21 ||
-@@ -712,7 +724,10 @@ int msm_video_register(struct camss_video *video, struct v4l2_device *v4l2_dev,
- 
- 	q = &video->vb2_q;
- 	q->drv_priv = video;
--	q->mem_ops = &vb2_dma_contig_memops;
-+	if (video->camss->has_iommu)
-+		q->mem_ops = &vb2_dma_sg_memops;
-+	else
-+		q->mem_ops = &vb2_dma_contig_memops;
- 	q->ops = &msm_video_vb2_q_ops;
- 	q->type = V4L2_BUF_TYPE_VIDEO_CAPTURE_MPLANE;
- 	q->io_modes = VB2_DMABUF | VB2_MMAP | VB2_READ;
-diff --git a/drivers/media/platform/qcom/camss/camss.c b/drivers/media/platform/qcom/camss/camss.c
-index ddf85e1b8ceac..dca94808c4e01 100644
---- a/drivers/media/platform/qcom/camss/camss.c
-+++ b/drivers/media/platform/qcom/camss/camss.c
-@@ -8,6 +8,7 @@
-  * Copyright (C) 2015-2018 Linaro Ltd.
-  */
- #include <linux/clk.h>
-+#include <linux/iommu.h>
- #include <linux/interconnect.h>
- #include <linux/media-bus-format.h>
- #include <linux/media.h>
-@@ -6014,6 +6015,7 @@ static int camss_init_pm_clks(struct camss *camss)
-  */
- static int camss_probe(struct platform_device *pdev)
- {
-+	struct iommu_domain *domain = iommu_get_domain_for_dev(&pdev->dev);
- 	struct device *dev = &pdev->dev;
- 	struct camss *camss;
- 	int ret;
-@@ -6026,6 +6028,7 @@ static int camss_probe(struct platform_device *pdev)
- 
- 	atomic_set(&camss->ref_count, 0);
- 	camss->dev = dev;
-+	camss->has_iommu = domain && iommu_is_dma_domain(domain);
- 	platform_set_drvdata(pdev, camss);
- 
- 	camss->csiphy = devm_kcalloc(dev, camss->res->csiphy_num,
-diff --git a/drivers/media/platform/qcom/camss/camss.h b/drivers/media/platform/qcom/camss/camss.h
-index 734023839abe9..bf823b2bbd8a8 100644
---- a/drivers/media/platform/qcom/camss/camss.h
-+++ b/drivers/media/platform/qcom/camss/camss.h
-@@ -145,6 +145,7 @@ struct camss {
- 	const struct camss_resources *res;
- 	bool legacy_phy;
- 	struct pm_qos_request cpu_latency;
-+	bool has_iommu;
- };
- 
- struct camss_camera_interface {
+- Move all length manipulations of the ptp_info SKB queue with TX
+  timestamps into producer context to prevent races, age out stale
+  SKBs and cap maximum queue length
+- Use index i to access ptp_info buffer instead of reading 0 element
+- Fix error paths and resource cleanup in register()/unregister()
+  of PTP data structures
+- Kill work before suspend and make sure URBs are also killed,
+  re-enable work only when link is up
+- Use SPEED_* instead of ETHER_LINK_* on AX88179A timing
+  calculations
+- Fix endian converion of 32 bit writes for the PBUS
+- Use BIT_U64 for AX179A_RX_PD_PTP
+- Fix off-by-one nanosecond carry in ax88179a_ptp_adjtime()
+- Link to v1: https://lore.kernel.org/r/20261129-ptp-v1-0-8148c402beaf@birger-koblitz.de
 
 ---
-base-commit: fe39b5f0500489dd8ee38ba4ad149ce3d081f4fa
-change-id: 20261213-contig-buf-fix-cced00135b79
+Birger Koblitz (3):
+      net: usb: ax88179: Add PTP data structures and definitions
+      net: usb: ax88179: Add PTP Implementation
+      net: usb: ax88179: Enable PTP
+
+ drivers/net/usb/Kconfig            |   1 +
+ drivers/net/usb/Makefile           |   2 +-
+ drivers/net/usb/ax88179_lib.c      |  20 +-
+ drivers/net/usb/ax88179_lib.h      |  10 +-
+ drivers/net/usb/ax88179a_devices.c | 173 ++++++-
+ drivers/net/usb/ax88179a_ptp.c     | 903 +++++++++++++++++++++++++++++++++++++
+ drivers/net/usb/ax88179a_ptp.h     | 242 ++++++++++
+ 7 files changed, 1336 insertions(+), 15 deletions(-)
+---
+base-commit: eb6d6c80d35449c27471b1874f13066c09a8964d
+change-id: 20261129-ptp-5cc2670802f5
 
 Best regards,
---  
-Bryan O'Donoghue <bod@kernel.org>
+-- 
+Birger Koblitz <mail@birger-koblitz.de>
 
