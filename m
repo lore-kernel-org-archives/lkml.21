@@ -1,90 +1,102 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.170
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.54
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797282598;
-	b=KmveJqU/Re08j+KOfcjZpdJHCXTMwKaFSm3bBxnzV/+Qf5iVsbwee/fD/8/k3BD0JWJB
-	 ft0qNKl82qOc/aleMiAtf1tbBTGFNUra2RpdiHCw654RAB9ppNdVsKDw5OMJovqFh9dWI
-	 t7gPMxVADfBDRnoHc2uH1WVq3xI/KmP4np3Wertj+HBCDd0NV4sT0fp0XDyQOOZjOclAp
-	 x/8zDJRoRMsfYgkk2iWBfLhpzZ0/KSLqjitgGb18Msd8QF5Z6m/hwRi8bdEzDUIC4Ytcf
-	 oOue+c6tUxqcX8/iKmGY7t8d0RAIE6olNWIudrlprUO1qXDNJGn9b/HTIJRtxnrY76w==
+	t=1797282641;
+	b=l4b8IUwZa0JwL3nbSftEd9lOBgrIeU0BQDjiiOEkqFyzwnx0G+ucqo9fFIb6fWDYxiGs
+	 cjSvupQAlngjCWILmZRPlRaOBFXgJp/xl/WzEJxMyYi/UScbA++bn48PdDW3pnhVEi552
+	 978jZUt1S3dv7eqOYBDJv8Bls5V4cpYwqx3B3vuCYMpc60yPJfYFOxt5bxp/XRLiGYH3X
+	 fcNdnOAgcukF8UDl9UwI6VrkgMgJKBXJxFZqyn6a1TR5ADLzZ1j/X3pOHYkmgis0gyZlV
+	 8TMo97RIKKdKVh8Xm8xSoftkC8ysaMYWs0yew/1K9Trl9YWocwdWSfAtuvtBZVNuPjA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797282598;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797282641;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:Date:Subject:MIME-Version:Content-Type:Content-Transfer-Encoding:
-	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key;
-	bh=Tv5EdNzZNQUDcN0nOlu8dcFeySHz3CKkeGLL4Sfz4iE=;
-	b=s4Flq+0vl24aDTQbvTo5Ebb02phx8/lXXO/J/vPDq8qwqRA/tRMwMEbbs2S7ScohYNhH
-	 PhKMnmXfyAu9qA3/8nOCMWVFVtf/KnXCuS6notSYAbCT+IjwKU4X3TChUZbvPBU/0bmab
-	 614/IfoHIerfivmrNYRCMPmddvt22Qzo5zzLZ/nngi01wXeJWrnAl52W/Z1VONCv4M81A
-	 PkIM9LSPeEU1NDOPjoqx3aJEzjotq2kjhu3U5kqy75fxsda2FqBUdM1DSHJQZ8tMgTunq
-	 R4EBUBHp74uRGTGE++bnB/fiH2KrEo7Y0U3fseNzIDWGip0XMWg/lHyL6sZcqoltGJQ==
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=YillbIko9s/HI/CoTuOmJvHEYCxiMFKdU6vUlXKSIeo=;
+	b=udR+cL+MBYLC7pl2iZxQCDMif907f71uIuMi3snlXlr4js/F6rKVabuTbl8s5YTcIK4R
+	 forLeL3iUAU6oO/keq/hDUXB/0cClzONCvOb/3gkbWThyWARjWlDe/EfYQ+E2zUGt3xP+
+	 RR5iyZZUntYpEmFTknsAi6fN4lW4z4HBkJEyroSAhp/7vjadJLm3Xe1SUFQ5gAP7Zsgzm
+	 IKavqE4abfGyu6IT3Pb0wa8w5b219/gUbR8u291fBsQPOv3SaqGWuJN/w1KBEAeydK1tW
+	 QHx6WB24zcEuPMWxGZw8QaYVXExYM78k8/uqqAvhxjY64GQ61sMSGIAHF4iCmiLXgxQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=P294S9TI;
-	arc=none smtp.remote-ip=209.85.128.170
-Received: from mail-yw1-f170.google.com (mail-yw1-f170.google.com [209.85.128.170])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=vmz+1AI0;
+	arc=none smtp.remote-ip=209.85.128.54
+Received: from mail-wm1-f54.google.com (mail-wm1-f54.google.com [209.85.128.54])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B872A606A33B
-	for <linux-kernel@vger.kernel.org>; Mon, 14 Dec 2026 21:09:57 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B872A606A33B
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9F05D606A321
+	for <linux-kernel@vger.kernel.org>; Mon, 14 Dec 2026 21:10:40 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9F05D606A321
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=P294S9TI
-Received: by mail-yw1-f170.google.com with SMTP id 00721157ae682-8b4f4095a7aso716187b3.0
-        for <linux-kernel@vger.kernel.org>; Mon, 14 Dec 2026 13:09:57 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=vmz+1AI0
+Received: by mail-wm1-f54.google.com with SMTP id 5b1f17b1804b1-4bd8159a322so774715e9.1
+        for <linux-kernel@vger.kernel.org>; Mon, 14 Dec 2026 13:10:40 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797282597; x=1797887397; darn=vger.kernel.org;
-        h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
-         :content-type:mime-version:subject:date:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=Tv5EdNzZNQUDcN0nOlu8dcFeySHz3CKkeGLL4Sfz4iE=;
-        b=P294S9TIo4f3FLBRN6c+6Y7v9g86C7DZirY1OMJ6XWc9z0rSuezQObpM2bEY2YbHQF
-         +COYiicXEy122o2mdE3cFh4LpwuxJ7CGyfAjTq80I5he3pO/Sa/ql51qmwRgnWVxx+6v
-         S9rR2I8RmpL38c0nWGW1lcFLBRCeUf/vATFFsghtA5vS1GzEtXSxbyix88SmYuMUagRE
-         UsHslL8aZwNu0J0GzJmDZ101Yxc/38hOdZRhz2fpzZzlxsZJuUgegdqTMcgzYYebFtaL
-         tbGnCprp0pQqSaJlE6hcNj43L3zeAuU85XAKaSu13YXEWXTnxKg16PpEFYdhBar6sxgo
-         V/TA==
+        d=gmail.com; s=20260707; t=1797282639; x=1797887439; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=YillbIko9s/HI/CoTuOmJvHEYCxiMFKdU6vUlXKSIeo=;
+        b=vmz+1AI0zgmHAKa5f9tdB2ccp/28/4Nk8v3bofmlazABXLvrVOVW4G2iyxRxfB/Qin
+         rrXgX6omV4UuAsQ6oSrxUIDUSanC2w8n0/AtORKzNNMidQ2J181Jx2ZTUKMtbLgYO0jD
+         069oC5gaVALaLfh3M/yf0LadDOCM2dFH01cyuw1zPDds+DGRFo3WTN8dBetmUkfFU4v8
+         5H7es0mNZe8W03J/jm9RjJaTSeOwD/mbiBnLNoqP+iYdw/fwEfPyIvl8TnyP2K6eP39w
+         wL214e32hfJaW3dyOnHScpEscmtirgj9sPRjo/Bov3zKusop82nkfHji6cDxvKz0JDUX
+         XYOA==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797282597; x=1797887397;
-        h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
-         :content-type:mime-version:subject:date:from:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=Tv5EdNzZNQUDcN0nOlu8dcFeySHz3CKkeGLL4Sfz4iE=;
-        b=wAp07lMDYZh3HAbvd2ez9yAF7mEPLRy6DJaP8UMYlFQkUdRYSRF9Uacsmq4Z3XXOjX
-         2aMGFTHLK388Qkb7MQkYAho7NR4o1gmrQadokoJFgZLAeLdlpMFavEgBRlYI7Nal1lt7
-         Rkp+Vnpub0214BOxWto0x6q5xxFuKx+XCwp/DxIKJ3TdY84oZWzPICH1KTRV+aV2Nq0X
-         0LYjhitX88W6M4gZssYCqZaLL8CZXH+ss77ik1Qf/UCqVRSyxDG1QRusaKiTNY2lGr5+
-         JJDYhLrmCiAFOydJGmRcxR284Wh58i+AuvFZZPx13bavKkPtSun0+S+76Jj1gnVC/VvP
-         O77w==
-X-Forwarded-Encrypted: i=1; AL+hErHHswA+UcEFhRjrh7CQcA8EJmvxA4HjLeP854U8K/Tn8O8Q5WkCnmd6BNOsh3t9Cj5HmOWSrrVL9RMFlgA=@vger.kernel.org
-X-Gm-Message-State: AB4q+uFyU/p5paKKXmMPcChLJZf5aL50V34V6Qi7A7QFvCMN5KgkvbCK
-	5EJ7oMkY1fn1OhisoeQA/jYu67pWYzIrAlCDTuHEUKYre7FA59Wdtspa
-X-Gm-Gg: AZFdTZeJcz7z+cspGFVqKyGxQ9Jpf5/AMh8rurS8QIDhKf7q1MM7CaxE/ryoFTT3Hp2
-	Odm3Nz/6O0qk172aCeGun4yKcrcm9duGt7y1mJPHkHe8HLTOhXh7DZRkJzuvQ+9kIP7w0YdC8px
-	kBsJCHWlZe7boYH8N2DF3LiJ9lFiMPNvDkzbSGcvNVdlZyzCOqHH3ITfpZbTJdPCTdQq+sf20ZW
-	nld6exWbDQSfnm09Nh1UB9NI0qhMTMNHu0t8VrDH6o65L4kboMXqxZeJi8lMHyWgxTkIOy/sEt5
-	9g3YPvWu2NZLz/sMpGV7GqNgMvVJzQA0KLFysR48rWNRqR98NVtOy09sndSMy8rz5fK/Tb77+qj
-	2bCPKvXSKdA0UgjcEM1hBOQn2urdpc83vVkuLh7qkm5L3tHwpjQVhjV+Iuvep6bfAz3+dQFe5vx
-	tlDoRKZx/TrCqenpEuIJOV3dDf3GAYOK9iHO2Cp3c1mdQYyXRaQqZP4kXpowlX4ZZdh05GMqRSe
-	UYa8f62X8qG5GkQPCJdeQBXpNRm95+XPWL5NDundD7QewxSkoWYOUURR72NkSdFj29L2TB0vKyD
-	j5S+TIr7R7Vhi6Xc4hsNREnA5X7wxOPh6idO+mXXRTDwn6RMXd+F9dsIBgRGhLrpmwkYfy5OUQv
-	QzgXNHOQTsmZBl8W/ByBtVlFQ9TW9UtKEdR48YHkQ7qo8cJW/Vua5NVhJ8/fKLAU=
-X-Received: by 2002:a05:690e:190e:b0:67c:1aa:2030 with SMTP id 956f58d0204a3-68093d01756mr40421d50.67.1797282596556;
-        Mon, 14 Dec 2026 13:09:56 -0800 (PST)
-Received: from localhost ([2600:1702:7a90:6f9f:66f3:d5d6:2d12:d460])
-        by smtp.gmail.com with ESMTPSA id 00721157ae682-8b77b867685sm30440077b3.45.2026.12.14.13.09.55
+        d=1e100.net; s=20260707; t=1797282639; x=1797887439;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=YillbIko9s/HI/CoTuOmJvHEYCxiMFKdU6vUlXKSIeo=;
+        b=X8CQBTT9EG2tdzuXUNqMTcPGyo8TX4KFeTxh9FIkwXctyMumbKFWMTmbWAbHBUIREK
+         K2xRgSUohCaHJ4690Bec5FoL+AIhPW4CBhiVH9wZsu7dnH0mhk4obLzJh5DPyu8T3GOE
+         jIlM6hJhbSrLNp1puDC5slaKxAgxXKej3mtoUBnJXTn8FT/sEEi4yMeviqYK8mqUGib1
+         ULBSUPkhs5/pX7dz7bQ8SFPKRf3owL1U0NmsFUbUDEq/y/tKRbIzstm424fFcC4dervS
+         Wqjb2sRlFk+cvYPiHg4yDbFqkTwQudU8AChxCKNzUm68AEHcHIhCKg1HHXjUACu8qyQO
+         K1oQ==
+X-Forwarded-Encrypted: i=1; AL+hErHgONk59REk29rm1TMdf5+3MbnuWgpYEktgfoW3NpDNxKEE+5empB2XNwZh7iQbir+fUd7+FTln8GR7QDc=@vger.kernel.org
+X-Gm-Message-State: APuU4Z8VXoKsbAefpZo4VPgX2Vl+ZelyB587rBSz05nJvBjl+VCl3jc0
+	CicdYl6ArQhelobahO75Iyq2toRtJVoEZVSAjO7FMZCIovXS7nok6Jm+
+X-Gm-Gg: AZFdTZcBEhgnOOtfTov5Cg16pzh44MIxgMsnUOy7U/gQbmXaZYN0MFrEv7OtN02nhn3
+	JW2uynSe/laGBTuErXsWIi17qj2rQejxbbWpAC0EiFUHsFyIrhQLnGXH4Npkk+vssLCNCJ3D+WY
+	uGyFTpxrn0ouC31BknfxsPjl2MCthZlpOwfo/O2e4jZoVFMi3NMEd/7aLGsUyn6cptl4Rb0B2RM
+	6Cx3LEh87Y5IwOk7ayVmiENeKkdNkwkuTp7kJvTvwG1BsI2OPzTwW4yxzpCftlb0HZBZg2apPo9
+	H9AaOfnlpdjXpxijL/6tJILDkL4qUvuU4ZY9c0lETiB1eSk89ax5yDh2geshtDDzNWbqqOhB/5C
+	7bU90k2l4jGU8tn1N0Per+68s11pOSJfQ1nZCEDHmVZ/ooDj3C4ubYk9Qlx++h1xU3JKPUF0pnf
+	iGwjzYyz6sTzQk3UIEbJ7ZshSUeuHfpy7M24/aiwSEcDiSqq4FG8AQmSh2Rc1zWP1XnWR7Uo4Y9
+	dqFbUZdzdubAnuWMTDsPckXqacKTROxv8RKs/Q5yH/qIRTb/m7UtQ9xepCRXyj7HiOgtTyE4TiI
+	lRamM852+cTdJwBZIyj97pVHwekeDwxl4S6cnMSCXNHQBcNQVBTeE2yvMA6BX+3UqNTqszBEvOF
+	3frMk991ZSnxa3hQ3h+UqxE495ypJ2IT2uXEZ8huSyzMd0qtnapC2vn30
+X-Received: by 2002:a05:600c:3b18:b0:4bc:ae4:81f3 with SMTP id 5b1f17b1804b1-4bc368dfe08mr144418575e9.32.1797282638873;
+        Mon, 14 Dec 2026 13:10:38 -0800 (PST)
+Received: from kali ([95.86.84.21])
+        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bd897a1b24sm25819595e9.11.2026.12.14.13.10.35
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Mon, 14 Dec 2026 13:09:55 -0800 (PST)
-From: Matt Turner <mattst88@gmail.com>
-Date: Mon, 14 Dec 2026 16:09:51 -0500
-Subject: [PATCH v5 4/4] drm/amdgpu: don't unmap legacy queues through MES
- during reset
+        Mon, 14 Dec 2026 13:10:37 -0800 (PST)
+From: Nave <naveh.me123@gmail.com>
+To: krzk@kernel.org,
+	kuba@kernel.org,
+	davem@davemloft.net,
+	edumazet@google.com,
+	pabeni@redhat.com,
+	horms@kernel.org
+Cc: netdev@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	ian.ray@gehealthcare.com,
+	david@ixit.cz,
+	willemb@google.com,
+	oe-linux-nfc@lists.linux.dev,
+	syzbot+c2d417f06523d8133c6a@syzkaller.appspotmail.com,
+	Nave <naveh.me123@gmail.com>
+Subject: [PATCH net v2] nfc: nci: stop queuing cmd_work when unregistering device
+Date: Mon, 14 Dec 2026 23:09:55 +0200
+Message-ID: <20261214210955.141285-1-naveh.me123@gmail.com>
+X-Mailer: git-send-email 2.53.0
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -94,113 +106,86 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-Message-Id: <20261214-amdgpu-devcoredump-fixes-v5-4-20eb1499f00b@gmail.com>
-References: <20261214-amdgpu-devcoredump-fixes-v5-0-20eb1499f00b@gmail.com>
-In-Reply-To: <20261214-amdgpu-devcoredump-fixes-v5-0-20eb1499f00b@gmail.com>
-To: Alex Deucher <alexander.deucher@amd.com>, 
- =?utf-8?q?Christian_K=C3=B6nig?= <christian.koenig@amd.com>, 
- David Airlie <airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>, 
- Pierre-Eric Pelloux-Prayer <pierre-eric.pelloux-prayer@amd.com>, 
- Le Ma <le.ma@amd.com>, Lijo Lazar <lijo.lazar@amd.com>, 
- Hawking Zhang <Hawking.Zhang@amd.com>, Jack Xiao <Jack.Xiao@amd.com>
-Cc: amd-gfx@lists.freedesktop.org, dri-devel@lists.freedesktop.org, 
- linux-kernel@vger.kernel.org, Matt Turner <mattst88@gmail.com>, 
- Jatin Kataria <jkataria@netflix.com>
-X-Mailer: b4 0.15.2
-X-Developer-Signature: v=1; a=openpgp-sha256; l=3534; i=mattst88@gmail.com;
- h=from:subject:message-id; bh=A7anqQ0uYOmfYW0SgW5O0kZJgv4F3VxeGcAFNF3p8Kc=;
- b=owGbwMvMwCW25rVmCc8sv+mMp9WSGLIVomWOLqoqv9KUvN6u8OzRHelL+P/eZXq/c93hiu9Tk
- s2+Ge7d0fGRhUGMi2GmmCJL3HpFllltO5b6nJb+BTOHlQlkiLRIAwMQsDDw5SbmlRrpGOmZahvq
- GQIZOkbxEDk9Bo3M4uLS1CLdtIIih7z8ksSSzPy8Yr38gtS8gvQCvbTMtJKMjPyi4lSgEXp5qSW
- mro5uRoYGJpaOFmZOFo6mJs7OToZObo6Ozq5ORpbmJgbOlo4mrpbmDFycAjDXfNBiZLj88E7T/B
- 2NMvteCVeq/li69uGVBovs9onLrJ13Hkg2FTjCyHDvK99dM4WDN0+GflaUfLe5wPKQUPjJe+t52
- 9Y8PONvqcwJAA==
-X-Developer-Key: i=mattst88@gmail.com; a=openpgp;
- fpr=3BB639E56F861FA2E86505690FDD682D974CA72A
+Content-Transfer-Encoding: 8bit
 
-Commit f7fb9d677faf ("drm/amdgpu/mes12: fix suspend issue") added a
-MES branch to amdgpu_gfx_disable_kcq() and amdgpu_gfx_disable_kgq()
-that unmaps the legacy queues through MES and returns before the KIQ
-path, bypassing its check that skips the unmap after a job hang. That
-check later became amdgpu_in_reset(), in commit 7b1ebbe856fc
-("drm/amdgpu: Avoid kcq disable during reset") for
-amdgpu_gfx_disable_kcq() and in commit 11815bb0e309 ("drm/amdgpu:
-partially revert "reduce reset time"") for amdgpu_gfx_disable_kgq(),
-since the reset tears down and rebuilds the queues anyway. The MES
-branch never got a check at all.
+syzbot hit a "pwq busy" warning in destroy_workqueue() when removing an
+NCI device in nci_unregister_device().
 
-When MES is hung, each of those unmap requests waits out the MES
-submission timeout of about 2.1 seconds before failing, and the
-failure is ignored, so recovery stalls for that long per queue for
-nothing.
+After commit 4527025d440c ("nfc: nci: fix circular locking dependency in
+nci_close_device"), there is a small window where new work can still get
+added to cmd_wq during teardown. Even after nci_unregister_device() sets
+NCI_UNREG and nci_close_device() flushes cmd_wq, another thread calling
+nci_send_cmd() or an expiring nci_cmd_timer can still queue cmd_work
+before destroy_workqueue(ndev->cmd_wq) runs. Also, nci_cmd_work() can
+restart cmd_timer after the device is already closing.
 
-Skip the MES unmap during reset as well, matching the KIQ path.
+To fix this, check that NCI_UNREG is not set and the device is active
+(NCI_UP or NCI_INIT) in nci_send_cmd(), nci_cmd_timer(), and before
+restarting cmd_timer in nci_cmd_work(). Finally, cancel cmd_timer and
+cmd_work in nci_unregister_device() right before destroying cmd_wq.
 
-With amdgpu_user_queue=2, gfx_v11_0_cp_resume() maps the gfx rings for
-a moment to set up the clear state, then unmaps them again so that their
-HQDs are free for user queues. That runs after a reset too, when MES is
-back up, and has to happen then as well, so do it through MES directly,
-which gfx11 always uses.
-
-Fixes: f7fb9d677faf ("drm/amdgpu/mes12: fix suspend issue")
-Suggested-by: Jatin Kataria <jkataria@netflix.com>
-Acked-by: Pierre-Eric Pelloux-Prayer <pierre-eric.pelloux-prayer@amd.com>
-Signed-off-by: Matt Turner <mattst88@gmail.com>
+Reported-by: syzbot+c2d417f06523d8133c6a@syzkaller.appspotmail.com
+Closes: https://syzkaller.appspot.com/bug?extid=c2d417f06523d8133c6a
+Fixes: 4527025d440c ("nfc: nci: fix circular locking dependency in nci_close_device")
+Signed-off-by: Nave <naveh.me123@gmail.com>
 ---
- drivers/gpu/drm/amd/amdgpu/amdgpu_gfx.c |  8 ++++++++
- drivers/gpu/drm/amd/amdgpu/gfx_v11_0.c  | 10 +++++++++-
- 2 files changed, 17 insertions(+), 1 deletion(-)
+v2: add missing CCs, specify net tree in subject, and wrap lines under 80 chars
+v2: add missing CCs, specify net tree in subject, and wrap lines under 80 chars
+ net/nfc/nci/core.c | 20 ++++++++++++++++++--
+ 1 file changed, 18 insertions(+), 2 deletions(-)
 
-diff --git a/drivers/gpu/drm/amd/amdgpu/amdgpu_gfx.c b/drivers/gpu/drm/amd/amdgpu/amdgpu_gfx.c
-index c5a2dcff5058..0e9456b57577 100644
---- a/drivers/gpu/drm/amd/amdgpu/amdgpu_gfx.c
-+++ b/drivers/gpu/drm/amd/amdgpu/amdgpu_gfx.c
-@@ -586,6 +586,10 @@ int amdgpu_gfx_disable_kcq(struct amdgpu_device *adev, int xcc_id)
- 	int j;
+diff --git a/net/nfc/nci/core.c b/net/nfc/nci/core.c
+index 73e3a9647..b4661aea1 100644
+--- a/net/nfc/nci/core.c
++++ b/net/nfc/nci/core.c
+@@ -623,6 +623,11 @@ static void nci_cmd_timer(struct timer_list *t)
+ {
+ 	struct nci_dev *ndev = timer_container_of(ndev, t, cmd_timer);
  
- 	if (adev->enable_mes) {
-+		/* As below for KIQ: the reset tears down and rebuilds the queues. */
-+		if (amdgpu_in_reset(adev))
-+			return 0;
++	if (test_bit(NCI_UNREG, &ndev->flags) ||
++	    (!test_bit(NCI_UP, &ndev->flags) &&
++	     !test_bit(NCI_INIT, &ndev->flags)))
++		return;
 +
- 		for (i = 0; i < adev->gfx.num_compute_rings; i++) {
- 			j = i + xcc_id * adev->gfx.num_compute_rings;
- 			amdgpu_mes_unmap_legacy_queue(adev,
-@@ -636,6 +640,10 @@ int amdgpu_gfx_disable_kgq(struct amdgpu_device *adev, int xcc_id)
- 	int j;
+ 	atomic_set(&ndev->cmd_cnt, 1);
+ 	queue_work(ndev->cmd_wq, &ndev->cmd_work);
+ }
+@@ -1329,6 +1334,9 @@ void nci_unregister_device(struct nci_dev *ndev)
  
- 	if (adev->enable_mes) {
-+		/* As below for KIQ: the reset tears down and rebuilds the queues. */
-+		if (amdgpu_in_reset(adev))
-+			return 0;
+ 	nci_close_device(ndev);
+ 
++	timer_delete_sync(&ndev->cmd_timer);
++	cancel_work_sync(&ndev->cmd_work);
 +
- 		if (amdgpu_gfx_is_master_xcc(adev, xcc_id)) {
- 			for (i = 0; i < adev->gfx.num_gfx_rings; i++) {
- 				j = i + xcc_id * adev->gfx.num_gfx_rings;
-diff --git a/drivers/gpu/drm/amd/amdgpu/gfx_v11_0.c b/drivers/gpu/drm/amd/amdgpu/gfx_v11_0.c
-index 570f0f3a2ea5..49058043544f 100644
---- a/drivers/gpu/drm/amd/amdgpu/gfx_v11_0.c
-+++ b/drivers/gpu/drm/amd/amdgpu/gfx_v11_0.c
-@@ -4661,7 +4661,15 @@ static int gfx_v11_0_cp_resume(struct amdgpu_device *adev)
- 			if (r)
- 				return r;
- 		}
--		amdgpu_gfx_disable_kgq(adev, 0);
-+		/*
-+		 * amdgpu_gfx_disable_kgq() skips the MES unmap during a reset,
-+		 * but this also runs after the reset, when MES is back up, and
-+		 * the HQDs belong to the user queues.
-+		 */
-+		for (i = 0; i < adev->gfx.num_gfx_rings; i++)
-+			amdgpu_mes_unmap_legacy_queue(adev,
-+						      &adev->gfx.gfx_ring[i],
-+						      PREEMPT_QUEUES, 0, 0, 0);
- 	} else {
- 		for (i = 0; i < adev->gfx.num_gfx_rings; i++) {
- 			ring = &adev->gfx.gfx_ring[i];
-
+ 	destroy_workqueue(ndev->cmd_wq);
+ 	destroy_workqueue(ndev->rx_wq);
+ 	destroy_workqueue(ndev->tx_wq);
+@@ -1392,6 +1400,11 @@ int nci_send_cmd(struct nci_dev *ndev, __u16 opcode, __u8 plen, const void *payl
+ 	struct nci_ctrl_hdr *hdr;
+ 	struct sk_buff *skb;
+ 
++	if (test_bit(NCI_UNREG, &ndev->flags) ||
++	    (!test_bit(NCI_UP, &ndev->flags) &&
++	     !test_bit(NCI_INIT, &ndev->flags)))
++		return -ENODEV;
++
+ 	pr_debug("opcode 0x%x, plen %d\n", opcode, plen);
+ 
+ 	skb = nci_skb_alloc(ndev, (NCI_CTRL_HDR_SIZE + plen), GFP_KERNEL);
+@@ -1632,8 +1645,11 @@ static void nci_cmd_work(struct work_struct *work)
+ 
+ 		nci_send_frame(ndev, skb);
+ 
+-		mod_timer(&ndev->cmd_timer,
+-			  jiffies + msecs_to_jiffies(NCI_CMD_TIMEOUT));
++		if (!test_bit(NCI_UNREG, &ndev->flags) &&
++		    (test_bit(NCI_UP, &ndev->flags) ||
++		     test_bit(NCI_INIT, &ndev->flags)))
++			mod_timer(&ndev->cmd_timer,
++				  jiffies + msecs_to_jiffies(NCI_CMD_TIMEOUT));
+ 		kcov_remote_stop();
+ 	}
+ }
 -- 
-2.56.1
+2.53.0
 
