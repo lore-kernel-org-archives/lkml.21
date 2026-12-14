@@ -1,63 +1,56 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797246179;
-	b=eRj/c0nIAiHVflGxRqFDSDQeZ4yMxUh6FM9Ki3ErKeRAQtCeY4dnP5wYHntjCoSm4OvF
-	 IXXfHZrKKts7JgVvSqzZG/K6A6D2sVwZ9tqC12gQmpFx/Gu8yKeyw2mdsiUhRALUnBaTi
-	 D3hNQ5l2xA/3dvOrM+7bvD4Pay9uKS2mb3TkJ8ajCTL0xfZ8BIqWIwC9OoNYQSEP0ApIi
-	 qcxmZZd7eVjkZZ0MQgMuDupZNa7bB0vE8rCHC7yokxSrYad6S2zy1XdF2k6zhQk2/njJH
-	 JNe9OMLfkTWi3Yx8dRsRhsS0WSlYHFz9qFi2cl9LWIUVmzwZ3i7JAixf0cT3ajaCamQ==
+	t=1797246225;
+	b=V/ST+zqg4EId4zN3a972EaZPSWy0prKNLCl6917okVhzphDf49uhDoMaeZLLc7RyCvcr
+	 8Gmg+JPN1xWdWucPwG/rTVq7MpbFx4UN4U+ZwquxChkEVVAVacwe1lXShlzpe09UUsdwp
+	 UybAECul4WV1jjUi71qfT6qRrbNNJNNt8EbOooDv3JwpRzlgK5z+WwiJUmgo9Z4WFkc5N
+	 ne9GSyXnEWX4b+00dsje8tUM19o2Enut1uQkh0kXIzRBIBxyuDrJ5fy0bKS87dQvg+P8h
+	 E4YYxT2i5R6ckK4FmZmj8VyGrQZNgm4xqY2KdeOGvyXppDMcWHv/T2kvIhD9f3PsVIw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797246179;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797246225;
 	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
 	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=1J/vMEWUFs4BpgsqPeeSbUmd6M5u9IT375gnZR+VLyo=;
-	b=0qaXUDQZubVDFJacsMstZn/LBAMwCxa0ZoKmtDOUou/duFibyq2QGTpK5Q6pYB4nbUA/
-	 wELpPjITKxvz21DPIykhEAR+e/DuT+2kbyncdK0B56okOwj3wWSoUyA4OdqZd6bPS4y90
-	 p2LbGI7F+k1Ecy9KrARFwCo/h2D+R6LpvaAY/ke2aUYN5zkzO7TRjB9tQ4CFeN/Uz9reO
-	 wekWlgXq+QjTVd3EYH+Hy+sTpI6MsgycctxZSt5+W44O4fW5gqEjOGDtQsc6e2VRtpsKw
-	 kCbaYPmjOQCjy6YFznpiz+94PVOjMPkzDGteuOkddDRcWYcL5ge06wtDQcXNF9S8IEA==
+	bh=qxTcaEbORsHVtWSoZBl7XGGn2DO/Ut1aHfNtZBBA16A=;
+	b=xZJQ1L+5bjwZzpVYelbTwpDTwACxAC16sXBl9EzR/nHe5iQ7v5rfHsCimy18dDIK3NNa
+	 75Ft3gDEkDX0AzuwqjpbmZ20UKSqXEWmQlCc0omEc8QxsmzUw62kiP7P2A3UxrDMOvfmw
+	 5pBSeTkCa+aK/kPmvOdcbufh6x26sVN3aLIufieSamKAVO0MiaKi8uXuVGbDvqev4cEVW
+	 HXJ1Uta+KBLGOPuL8cP3khoArqVr2xT7QGgPuir/iFod2tdCT1JanJQZIjF+Iz3Cq+s9X
+	 Pp65JibnxUJBeeRuyOvc+QiOvQdTcuzM5Z8W9FtBf2Zpjtlr9Ae3h+b02LwmZzcN7YA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=EUbrfAiG;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=fK2A+RIA;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4A5B9606A327;
-	Mon, 14 Dec 2026 11:02:59 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7EED2606A331;
+	Mon, 14 Dec 2026 11:03:45 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=EUbrfAiG
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 134CD1F01563;
-	Mon, 14 Dec 2026 11:02:55 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=fK2A+RIA
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id E79381F00936;
+	Mon, 14 Dec 2026 11:03:43 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797246178;
-	bh=1J/vMEWUFs4BpgsqPeeSbUmd6M5u9IT375gnZR+VLyo=;
+	s=k20260515; t=1797246225;
+	bh=qxTcaEbORsHVtWSoZBl7XGGn2DO/Ut1aHfNtZBBA16A=;
 	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=EUbrfAiGJKb1bGtBTlIjWBE9CsGTFEZe4YMUJaNQg6/BqiRo8kbCZWD3Ak4dJs9XM
-	 hbidVJn2OPibYuKxzc6ON95g6RHMA5JkZh4MP/tuL5WVPdclTYVlLEVmzo2Y6zIg0G
-	 M1qmrUXx6KI2HWTJJU92VSklfW6zfhWHch7c62djW4hi0hKDHgne/9rfH2JSnG+Q9V
-	 NED5Ae6qfN9kvBBI7Rlm19AGy2jwQXK4an7kYMqvzcAtmBSbt3U3vyobyj4PVCXfLJ
-	 ZNvrhtnSbYgRmOJrae+EvhAm0uHQz7jUNgI+LsiGXcLaNWqLT1VVbx8tAWxhapidsN
-	 AOb7cKyOrnaFA==
-Date: Mon, 14 Dec 2026 11:02:52 +0000
-From: Will Deacon <will@kernel.org>
-To: Josh Poimboeuf <jpoimboe@kernel.org>
-Cc: x86@kernel.org, linux-kernel@vger.kernel.org,
-	live-patching@vger.kernel.org,
-	Peter Zijlstra <peterz@infradead.org>,
-	Joe Lawrence <joe.lawrence@redhat.com>, Song Liu <song@kernel.org>,
-	Catalin Marinas <catalin.marinas@arm.com>,
-	linux-arm-kernel@lists.infradead.org,
-	Mark Rutland <mark.rutland@arm.com>,
-	Nathan Chancellor <nathan@kernel.org>,
-	Nicolas Schier <nsc@kernel.org>,
-	Herbert Xu <herbert@gondor.apana.org.au>,
-	Miroslav Benes <mbenes@suse.cz>, Petr Mladek <pmladek@suse.com>,
-	ardb@kernel.org
-Subject: Re: [PATCH v5 09/22] crypto: arm64: Move data to .rodata
-Message-ID: <ax_M3Ienu9ewumSO@willie-the-truck>
-References: <cover.1797232818.git.jpoimboe@kernel.org>
- <3485a8b7230a5d23eb51d1c3884085161be1be80.1797232818.git.jpoimboe@kernel.org>
+	b=fK2A+RIAWAZefM5aZWg5EAXM3q+7eoLOJrGTqDbqZb1EXUVl/T1Gzez5rEpGdeti1
+	 IL+roGbZj0bMEcl/zTyP4S2f3rRcEcTSPdcl1scCSFg4lz2T2MprzD3OJg7ft9iq7v
+	 GnwX8a3W+3/2i0HS0UXhY3rA2UHpC1/IqySXGObyvmC3NqcaNHQ0lQ64vYOroxCGGc
+	 kKjrz1g3tAFVl5HTGJkKqDRZJXYuzXoKATfod79t9c/INE7T9r1HO9XwlvJGj/+pfx
+	 CljF4r/SoMS0ENLV87FsBvS1V7QTpKDNnTDZKwNLfm1zUZy9OwbYM2+ftDoudJePuh
+	 chr5jgT3MywxA==
+Date: Mon, 14 Dec 2026 11:03:40 +0000
+From: Lee Jones <lee@kernel.org>
+To: Peter LaDow <pladow@gmail.com>
+Cc: Pavel Machek <pavel@kernel.org>,
+	Griffin Kroah-Hartman <griffin@kroah.com>,
+	Steffen Trumtrar <s.trumtrar@pengutronix.de>,
+	linux-leds@vger.kernel.org, linux-kernel@vger.kernel.org
+Subject: Re: [PATCH v2] leds: rgb: lp5860: Fix DOTONOFF register offsets
+Message-ID: <20261214110340.GI4353@kernel.org>
+References: <20261202-fix-lp5860-dotonoff-register-offset-calculation-v2-1-341a53c20e6a@gmail.com>
+ <20261210101646.GC12361@kernel.org>
+ <CAN8Q1EcPAPcQWTuau7a=J2kuR0dwGAGiywHnaN3iTgJ4=Dentg@mail.gmail.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -69,24 +62,52 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-In-Reply-To: <3485a8b7230a5d23eb51d1c3884085161be1be80.1797232818.git.jpoimboe@kernel.org>
+In-Reply-To: <CAN8Q1EcPAPcQWTuau7a=J2kuR0dwGAGiywHnaN3iTgJ4=Dentg@mail.gmail.com>
 
-On Sun, Dec 13, 2026 at 11:28:01PM -0800, Josh Poimboeuf wrote:
-> Data embedded in .text pollutes i-cache and confuses objtool and other
-> tools that try to disassemble it.  Move it to .rodata.
+On Sun, 13 Dec 2026, Peter LaDow wrote:
 
-Sounds like an objtool problem to me... Can it handle compiler-generated
-literal pools? What about kcfi hashes?
-
-Which tools apart from objtool get "confused"? What actually goes wrong?
-
+> I'm happy to clean things up.  Just quick question on making things cleaner.
 > 
-> Signed-off-by: Josh Poimboeuf <jpoimboe@kernel.org>
-> ---
->  lib/crypto/arm64/sha2-armv8.pl | 18 ++++++++++++------
->  1 file changed, 12 insertions(+), 6 deletions(-)
+> Perhaps move DIV_ROUND_UP into it's own macro?  Something like:
+> 
+> #define LP5860_REGS_PER_LINE DIV_ROUND_UP( LP5860_MAX_LED_CONSTANT,
+> LP5860_MAX_DOT_ONOFF_GROUP_NUM)
+> 
+> Then the code becomes:
+> 
+> +     unsigned int line = dot / LP5860_MAX_LED_CONSTANT;
+> +     unsigned int channel = dot % LP5860_MAX_LED_CONSTANT;
+> +     unsigned int offset = line * LP5860_REGS_PER_LINE +
+> +                           channel / LP5860_MAX_DOT_ONOFF_GROUP_NUM;
+> +     unsigned int mask = BIT(channel % LP5860_MAX_DOT_ONOFF_GROUP_NUM);
+> 
+> Or perhaps push all this calculation into a local function to
+> calculate the offset and mask?  But I don't think that makes it any
+> easier to read.
+> 
+> I tried to stay in the lanes already defined with the existing macros.
+> Alternatively, I could rework the macros and get something like:
+> 
+> #define LP5860_BITS_PER_LINE 24
+> 
+>         unsigned int line = dot / LP5860_MAX_LED_CONSTANT;
+>         unsigned int bit  = line * LP5860_BITS_PER_LINE +
+>                             dot % LP5860_BITS_PER_LINE;
+>         unsigned int offset = bit / BITS_PER_BYTE;
+>         unsigned int mask = BIT(bit % BITS_PER_BYTE);
+> 
+> Is this the cleaner?
 
-Worth noting that this perl script is inherited from openssl, so it
-would be nice to avoid changing if it possible.
+A little.  What about?
 
-Will
+	unsigned int line, bit, offset, mask;
+
+	line = dot / LP5860_MAX_LED_CONSTANT;
+	bit  = line * LP5860_BITS_PER_LINE + dot % LP5860_BITS_PER_LINE;
+        offset = bit / BITS_PER_BYTE;
+        mask = BIT(bit % BITS_PER_BYTE);
+
+The bit part should have brackets too for human clarity.
+
+-- 
+Lee Jones
