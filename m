@@ -1,101 +1,130 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.128.54
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797272618;
-	b=A3EHV2DlYn5DaO5qMkl3wm3TjQwSTLqe55Nd/83OF/RL9fV2XqvI7RKl33MFxEP4doyp
-	 mbWJ/E/S9g5ZYnLaPcerOVop0glqAz7Eigx6PN+RBZ4mUXWdpWrYyJAjAhBrB47pqfAX9
-	 RECi9bxntJqWiZ/SHpAfGhb0EzeSiO3klPG4gc9Pfxy7Ahu8TdVyKxuNSg5JudSLkp65v
-	 QJDRJionEcRFYie40oQ+d/5h8SEGVwi+Opm0mPvd8OoHSsG3q/plU8DrwOdXSwJXtarPp
-	 XFykRnKcCpc80hXW5M4xEaFS/CkoNkok89jUZixixcseKw+/96npjrDwSYXWrympnKA==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797272618;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
-	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
-	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
-	bh=4d/whmypn9sePM/WcbR5lXRuveSkmKJzad2pDCa8ZqE=;
-	b=3FU2JC44xJVAj93S8jgTI5sHZYV0vY3Kte4Dkh5X0rbQFO/BIy8GoCUwBc6hakUgxr0b
-	 rEtPeOFC3DSPcZyhBMGghMIEbGyZXizWaDwgFUy91X0OwovO5k+PlAFPbIVOh6zPLrD3f
-	 a0kAXTqZhgVR7jK7ry9BGe5jEv4RFqJRX6+EaxXQU5KdXJ3Z7jHOcUS1Jos0T6sYPDcwB
-	 7wslxk+wErfnBOZPu6Q1pgxzPJTivS3xxMEtChM6kqj6u6bjzt5KMpjlZqCVYFZmmwLIY
-	 +6k9Y5QvR1vp93uGVdRFxQrkYaoQVs2tynn5WgDST1lI6umjtFQ24hpmnVoj8k3si4w==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=google.com;
-	spf=pass smtp.mailfrom=google.com;
-	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=KBQ6mZtZ;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.128.54
-Received: from mail-wm1-f54.google.com (mail-wm1-f54.google.com [209.85.128.54])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=202.12.124.157
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1797272624;
+	b=v+1jjprNNoza9XXohhblh9e8bv6SjCd4DBfQD1oP+SB3QvZkP0nP/3IKvILJplZhpxo5
+	 IM74o13xgzsxvlyf7FaIQHFIef0bKQb1t8vl+FOxAbZdezP307XDLv+2al3dOhBYpm8QX
+	 IruVFYk+rzfuiNxkSJK7MwfQT4x6KwHSVcNQLykR93PdTR3JCIGX9j4NPMEnnVaz9DGUc
+	 wjA6Yxuwy2QU8GXcUcHXxaJP5rt8qnVqnQgDpCv3peXYQYGNYMDVaLJ/WPyzjkEq9hEo0
+	 sQPziUs6mbquuO3Xa5/h6ENuplZvSJfIKEKKbZEfz+6iq7Dz7tbqT5u9ZJBZ5Wa9CLg==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797272624;
+	h=DMARC-Filter:Received:Received:DKIM-Signature:DKIM-Signature:
+	 X-DKIM2-Info:DKIM2-Signature:X-DKIM2-Info:Message-Instance:
+	 X-ME-Sender:X-ME-Received:X-ME-Proxy-Cause:X-ME-Proxy:Feedback-ID:
+	 Received:Date:From:To:Cc:Subject:Message-ID:In-Reply-To:References:
+	 X-Mailer:MIME-Version:Content-Type:Content-Transfer-Encoding;
+	bh=zlJ51oEnJh11TsXablyUi71A1nFDP6uNdPYVBolH7/o=;
+	b=pTDJxINA3fpR7uCAp22sBCJXQYu2rrrDVqkfZPANuyAYNkUAsq6s9ofDLQ9IqlYDISYN
+	 UCBlfYzlnFI26MEUBV2VztZY4xbNPzn5Xu1uxkP6v2mn3eUOHsANILBtC1WaLbb2GTEz/
+	 YeYl6da7gJAwXerJvl0Z+1LZTMhPyD3PjaEebqaHbS/PcMtYNByLXQFLXaqVxzT0qcKAm
+	 6g/zsv4XwP9ab9jdEKF2BmsMBU4dvEY45gouO4adAE/0FYaA2EDDlCQHMvYtCS7zdlSOO
+	 FErCWM9RXGxmCb5Q924+G4IpV1wotFas9/TMm2hDNf7wxFuLr+6fIx1wAeUcGfyCSDw==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=shazbot.org;
+	spf=pass smtp.mailfrom=shazbot.org;
+	dkim=pass header.d=shazbot.org header.i=@shazbot.org header.a=rsa-sha256 header.s=fm3 header.b=X53ASsHl;
+	dkim=pass header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=ZrgKMiru;
+	arc=none smtp.remote-ip=202.12.124.157
+Received: from fhigh-b6-smtp.messagingengine.com (fhigh-b6-smtp.messagingengine.com [202.12.124.157])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BBC6E606A31D
-	for <linux-kernel@vger.kernel.org>; Mon, 14 Dec 2026 18:23:37 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org BBC6E606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=google.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A155C606A31F
+	for <linux-kernel@vger.kernel.org>; Mon, 14 Dec 2026 18:23:43 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A155C606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=shazbot.org
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=shazbot.org
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=KBQ6mZtZ
-Received: by mail-wm1-f54.google.com with SMTP id 5b1f17b1804b1-4bd82ab7a80so1455e9.1
-        for <linux-kernel@vger.kernel.org>; Mon, 14 Dec 2026 10:23:37 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1797272616; cv=none;
-        d=google.com; s=arc-20260327;
-        b=W9huGVfQDoPr3CIDJc0ghu89ay7Ae18d2GBWVpAPzJ2UZhOCtQsZXsigl9ypWtX2vJ
-         a4uUYiSLTiSIFU6BK4vfS6PjWR9+ptGst7RChMAA2++JUGLN5/LRjtQmGJCjOzllIUOW
-         Pqe3LGTyl32hx5I5mEr7eKDN9Srp2OVumGTSuAkO4efpajaR/NwHvw0qEAZtASrQl2b0
-         2O5pqW3fkSxBLzpmW0VramR/dFnMNfd2hZ/dNS9crNIWm+laZ1ZJM73jYOSUJSu8Wek6
-         Iq6d5WkCM3y9Q9KCASMXBF0AQlvvit98uifHHhkYtPey8pu1qBMwfH4PnK/07AlPLdqI
-         j2kg==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=content-transfer-encoding:cc:to:subject:message-id:date:from
-         :in-reply-to:references:mime-version:dkim-signature;
-        bh=4d/whmypn9sePM/WcbR5lXRuveSkmKJzad2pDCa8ZqE=;
-        fh=i9HgN/JOt41q4xIO+mKibK4mSthIMAnAbj5+6fRRi+s=;
-        b=osF1wwL8NX/F4jUIpT6yD82Ltn8bHkwuBife5sMnsYy4vWQn9GNvAj0QOfzGRZ6XQK
-         Cq7ife3TuDvF5xfkPzLCBKuzFHsuSghER0rsOlyZXA95UfmFJIsipCt4Qye4s+pP/WNx
-         7Y6mmw40IW6uRGyTYFGcs633FnmFcJcap0vixvP1cYwygBdf+Xa5oef1J3E1yOxIqOoR
-         HL98hDPHLWdkoEbMlYFK+vNAGSNuqeId5Gno9mPkkNPGaXVibmHmha+u3xR+ZJrDRpdn
-         ER9W5FP0RMdUrLqeQqdGTd24k/i7mpumL02FdYeYoohjeKKc+a749uEZPnKaJFyArak/
-         SfPw==;
-        darn=vger.kernel.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=google.com; s=20260707; t=1797272616; x=1797877416; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=4d/whmypn9sePM/WcbR5lXRuveSkmKJzad2pDCa8ZqE=;
-        b=KBQ6mZtZWUu+3Uzx+EPJY9FozW84MWSZ5LY8sXuc06NYbXcuGn56oVDVa6v6NhiMAl
-         OHbggBl4+srYuNzNn8i8oiDSw6zGOStMYiiY4zb5tSlAYKRHf4ShVKofvuEnCbUrMf/U
-         L2yTswjUO430KlFJrJTWEe36WzMCsWky1Fqie4TWkC4WGEseAsH9wuqMOI+3ZoelboIU
-         w4I1FHETdOT+EQ/n8LRCaiLk5Am78iEElBJ5x/uwb53lGRKSahu6lNEEFqKwx19/6n52
-         oClLsN91v+UKBjl9jYI6szeB8zQ63DhHpcIoXC62bXPisSkfOJzK0PikZByzrgvXbRb0
-         kyEQ==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797272616; x=1797877416;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=4d/whmypn9sePM/WcbR5lXRuveSkmKJzad2pDCa8ZqE=;
-        b=sOLTwofRkJRBo9cAvVYp/oX8pcbgYOqJk2pk28ZQ/bilolZmW03UyIYYTlgy1y0uP7
-         kcIvgPGe45sjgYN+3ooAxSz6fV3JhGepduHJ6eROiaV97VjYgbiO03ja29ejylnhnl5t
-         BEHklJvkN4aOrTv4/zuN24+0X7lg9xY7jyT0EA9I3XFOWdLDbJxPWH1E2O3uId1UtUYu
-         Itv/M5eVyEDsIlcEGcBshSRkUUEL8dlDNtUJfk+IP2jCAleZeZGW8fN7SXHbC23VqfTW
-         X2/Ntta7g/p7dcH92RAdeINT1+kTKd7PIawuTPSKBkT8snrKs8YM7+z2MqOCVcAGF956
-         399Q==
-X-Forwarded-Encrypted: i=1; AL+hErFpuyUJDmR6oKklpXJigWkRfFzG1FWP7eTBRO1csFCVMPGAUSZ/lkAMksZe4F/+ydXhe+xQXRmdPem6tzg=@vger.kernel.org
-X-Gm-Message-State: APuU4Z91pMTsBi8GOuDCk07riSxNaBLrSdVUIelF35B9DvCMRqvdy4sN
-	nJkFJ0mrbnCDxllhlvNKae/YJwWXnAhv+TCYDFJwud3tyFZhzqdMUH7g/4GO6O0Soplh5BTk0pi
-	nbHKTJzL5/SFOwbkqsV0rs27bK0MEvEtTWm1729oq
-X-Gm-Gg: AZFdTZdbQw0yvatvGwvAZKro9AMgfRsRX+O7XbKYOMmpShtYLED7aWZm1rtEovnWN8V
-	QoX1zxZmeXsxRuy5h6KZ3CVyE/0O/prbChZvw6QGSX9H+pT+aK7JbEePd5D18fVeTVKj3v86cAE
-	qa5/7ow/0iQ08mouqKJdA/UTKw20Dnd2yQwuudzSXh4VRguXHunwIu/LXwZU9Wuov6uPincefEy
-	L8lVAFY9Pzd44UQI0KUixdwIHdIBYGNcKaLdi3bWrlwdp+Kc3FnTGmSFXF4JmOrjCuwML72f51I
-	E1weS9JFKEQ0ZGztV8v7V3F+1gC/ddhSpRs9kZn6kXFPw4wzaQQOPEQ+rscyDgW2XGx1tstVcc5
-	9QCleF1SF7zIkJG/ATV+Ix+kmGIS7tIR8ccteFme6yNTJTWBsvMyytMfAOLXY/d+AadNRQ608vH
-	6BiNMdMJpWBtiCTw==
-X-Received: by 2002:a05:600c:34c6:b0:4a1:fb0b:1c9c with SMTP id
- 5b1f17b1804b1-4bd8aed1993mr8305e9.10.1797272615585; Mon, 14 Dec 2026 10:23:35
- -0800 (PST)
+	dkim=pass (2048-bit key, unprotected) header.d=shazbot.org header.i=@shazbot.org header.a=rsa-sha256 header.s=fm3 header.b=X53ASsHl;
+	dkim=pass (2048-bit key, unprotected) header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=ZrgKMiru
+Received: from phl-compute-01.internal (phl-compute-01.internal [10.202.2.41])
+	by mailfhigh.stl.internal (Postfix) with ESMTP id 119DD7A0559
+	for <linux-kernel@vger.kernel.org>; Mon, 14 Dec 2026 13:23:42 -0500 (EST)
+Received: from phl-frontend-04 ([10.202.2.163])
+  by phl-compute-01.internal (MEProxy); Mon, 14 Dec 2026 13:23:43 -0500
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=shazbot.org; h=
+	cc:cc:content-transfer-encoding:content-type:content-type:date
+	:date:from:from:in-reply-to:in-reply-to:message-id:mime-version
+	:references:reply-to:subject:subject:to:to; s=fm3; t=1797272622;
+	 x=1797359022; bh=zlJ51oEnJh11TsXablyUi71A1nFDP6uNdPYVBolH7/o=; b=
+	X53ASsHllMQFN4QQeQa5xlT7cKcX7VcRlrgLoROP9fQaWuXLMHvNxQPB38n4u+Yz
+	qn3oyaU5LTFN7981sbn/Pm5IoqDHt4EnDv9xNSnDsCLaaQKqa4zAZmbra0J8F07n
+	SIRmFTEqTus0B8stQiZh2gFY+TucUbO8VV9DS+vEjb/m50Sivj2dFCOCWLbyrXkS
+	z9sRfAV2DCOC1UgP9zMO7+q5dL+6ktyGDY3cFcn0DUXXsCD4jGUISakO7eSbxSuL
+	+0LeOHH2Qou4bMyfsYD0XxxfQT+qt2t/FxzNSeW2VmGk/ViQW31yFKcTyLRIEvMe
+	7XmyFvCzAaulQ7gNFcvQLw==
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=
+	messagingengine.com; h=cc:cc:content-transfer-encoding
+	:content-type:content-type:date:date:feedback-id:feedback-id
+	:from:from:in-reply-to:in-reply-to:message-id:mime-version
+	:references:reply-to:subject:subject:to:to:x-me-proxy
+	:x-me-sender:x-me-sender:x-sasl-enc; s=fm1; t=1797272622; x=
+	1797359022; bh=zlJ51oEnJh11TsXablyUi71A1nFDP6uNdPYVBolH7/o=; b=Z
+	rgKMiruttWaDKOPjuZb5AI//GTVwZEakTqa7z00SoqGcZpZNRZURKlH7gf5LjCfb
+	Zb4uFjo0Q0pnBm63JfK4KSV2XctaTntcpZIXktFWquPDn0jiUP706wn/eW7G9AG7
+	IL9HtZhnhr+1AgEVtnOzA8hEUjFFmHiBphb5wgVPLoxU0D6LSJ6Xeaq6G8fXUOZg
+	j0LOPh7zZz9IDYanMBCwAdSHFvSiP76NdZgots9L9Pv630B02+TWavE9ps4Dv4qB
+	V3M15Jm7BIV7v4c4UqMC1iQHncsSpgooPKDzr5pEV5ONHcacKM9N7IuLkS1LRFYp
+	4tOBpfwr6Qo/SyUb0og/g==
+X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
+	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
+	action=sign d=shazbot.org a=rsa-sha256;
+DKIM2-Signature: i=1; m=1; t=1797272622; d=shazbot.org;
+	mf=PGFsZXhAc2hhemJvdC5vcmc+;
+	rt=PGxpbnV4LWtlcm5lbEB2Z2VyLmtlcm5lbC5vcmc+;
+	s=fm3:rsa-sha256:IlmqDOn+8E/7MmKgyuOKSCByHTHqW2yayni4GqBaCG5j58b
+	w1191gJ9DUT1MiwC1vOnNFUROtqWk4xbN2dHgJU88VSHy7t3We9HwBehnvOXYfHn
+	zOIYaIX24Ww/B4Zob7CYbgjn0EJ6ae0ihcEv2W4vgqjNePUMsl4qBC0w9V/MAwqi
+	atNaPb7Wj80DT/0H0uqAc4oK4xakhzOZ+haLqMYMHjIcsGk7cCnGWM2gu45ZmCqO
+	BUjapjpO/OVfK4pSonmgeEHC3U9xgb0yKgzqAWiDIt1VjIXFWp9Bf6weOaYu1qWF
+	bYO3616xPNjWYGlelZ1lTOr2uw8t4hHuRM69Jhg==;
+X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
+	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
+	action=mi-m=1; hc=12;
+	hn=cc,content-transfer-encoding,content-type,date,feedback-id,
+	from,in-reply-to,message-id,mime-version,references,subject,to;
+Message-Instance: m=1; h=sha256:1hs+G1vGPSCI6+/7HWz5sFURDD7m94VDdQkZvblMm0Y=:UvsCVXSu39OS2PGSHHvYR8fotaRUqSh5EzcEalSdu00=;
+X-ME-Sender: <xms:LTQgayC7krPeppYWJAw62URVaLmT5ADS13zr3VBqxBMXj93hXX9h0g>
+    <xme:LTQga65Wi94iGMTAJXBv74RLwg9Ebas06cNtghXRR23T0zsuaRd9itCDnGortsHiC
+    ATHcl8vCiknQCyZsIC24QLcPNzjDnlzQODtbElr5iAq7xBzWNbSgQ>
+X-ME-Received: <xmr:LTQgaxn1Bzm-g9E1TZpGlQ29vxzZWMXtKTqH61Vcllzpt3yFClYim3Sb4g13nQ>
+X-ME-Proxy-Cause: dmFkZTFkyBXsRB5RwhlQ5kZCwK/hiFmGKymJtq7V+Jr3VDc3xL0rJC69xudXlYvJYegb07
+    9dvWUY2bmgRiQXzfMAM8esMkKNqqViMGirI3VSXNixKeWX1SVlwVrY9eZcJntFBlsp0ycY
+    QZcowAUiU38puKbd9Sut8ohvTayOrJwnw8Q1rPkj0RpgbBYbUMnyYvUBkhahel7CzCwekD
+    lUyIi4yHq+7bw0PlPNQFQSLRqnFhmQrqp9BCiAcwOir9qoEhMC0ZH6F0lj35Uho/UvxwrW
+    AQPdq2IjG7HyT1Mwu3OuCiKwG2ry8LcrrFnWdcf0D9jWq3zgDHKDxNdr6RsBUrYQq5Z0R8
+    4rVknHJW7dedemoKRRyd8yfRngFqXYrPwQNLgEvEN/MSenouIWcMqxxQAWfl0MpDErpTtX
+    UtgxijTc5lNg7zVNB3m9NeGLoR23S3TuLC9uWmNTz1m4sVwWYcKM+m6bFG29zRsSFPRy3G
+    1h9TWTe5d6jhM37D5eLukKKTiqijVeRa6/s7lhgx2Sbc0GdHD0qCS7PbYGkDOgC80ksQIU
+    MDwPidj747OMuo9apGD8xy2DtMfQcUIv68ifEHeNjeoDCg03PC8w2nT6D6Iaud7upJqzGy
+    ti02iSTypRnbTYJ6p/xGfyCKG5mZdV2bPxOa6AcAF+scMPGyhEu9tL2EQ+iw
+X-ME-Proxy: <xmx:LTQgaz5o_89Uli4OCYUuI5hpab2YPjNat4-DeRLk8kKUAGFGzkZYyA>
+    <xmx:LTQga_U3We70gNPWUNl7n2EK36WcZd8KobAelEwEAq7pkGB6XyN2CQ>
+    <xmx:LTQga3-lLXokshBHZgUznqRamYS506KPbtPyRhUkE-jPPI3C4yR_Ow>
+    <xmx:LTQga8ie7TkQG_N00pkxKAfKt9NYHthJK8Av-_ZJt82tM3xMpRkZrA>
+    <xmx:LjQga87CxCUxmAdWlsCi38GwxV6wM28VmO3LN-BZZOl2UewvDcGVd3Jg>
+Feedback-ID: i03f14258:Fastmail
+Received: by mail.messagingengine.com (Postfix) with ESMTPA; Mon,
+ 14 Dec 2026 13:23:40 -0500 (EST)
+Date: Mon, 14 Dec 2026 11:23:38 -0700
+From: Alex Williamson <alex@shazbot.org>
+To: Simon Song <xinmengs@nvidia.com>, Longfang Liu <liulongfang@huawei.com>
+Cc: Jason Gunthorpe <jgg@ziepe.ca>, "Kevin Tian" <kevin.tian@intel.com>,
+ <kvm@vger.kernel.org>, <linux-kernel@vger.kernel.org>, Shameer Kolothum
+ <skolothumtho@nvidia.com>, Yishai Hadas <yishaih@nvidia.com>, Danilo
+ Krummrich <dakr@kernel.org>, Zhi Wang <zhiw@nvidia.com>, Alok Kumar
+ <alkumar@nvidia.com>, Manish Honap <mhonap@nvidia.com>, Ankit Agrawal
+ <ankita@nvidia.com>, Aniket Agashe <aniketa@nvidia.com>, Neo Jia
+ <cjia@nvidia.com>, Kirti Wankhede <kwankhede@nvidia.com>, Surath Mitra
+ <smitra@nvidia.com>, Krishnakant Jaju <kjaju@nvidia.com>, Alexandre Courbot
+ <acourbot@nvidia.com>, John Hubbard <jhubbard@nvidia.com>, alex@shazbot.org
+Subject: Re: [PATCH v2 2/2] hisi_acc_vfio_pci: report the size of BAR2
+ through get_bar_len()
+Message-ID: <20261214112338.7ffdf6e3@shazbot.org>
+In-Reply-To: <20261211165300.3649359-3-xinmengs@nvidia.com>
+References: <20261211165300.3649359-1-xinmengs@nvidia.com>
+	<20261211165300.3649359-3-xinmengs@nvidia.com>
+X-Mailer: Claws Mail 4.4.0 (GTK 3.24.52; x86_64-pc-linux-gnu)
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -105,204 +134,213 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <20261210010619.2951903-1-namangulati@google.com> <willemb.287ec29690adc@google.com>
-In-Reply-To: <willemb.287ec29690adc@google.com>
-From: Naman Gulati <namangulati@google.com>
-Date: Mon, 14 Dec 2026 10:23:22 -0800
-X-Gm-Features: Aa3M54pCvhXwKC_bonbogaYn91oEleUfAoGOLdiVPnKbfrS36ixYMHiKPoIYIzc
-Message-ID: <CAMP57yWXydRMGrbr3iACjOK6B+By0_GVcJR1Dv9z_dchWsEf4g@mail.gmail.com>
-Subject: Re: [PATCH net] veth: check NETIF_F_GRO in dev->features instead of wanted_features
-To: Willem de Bruijn <willemb@google.com>
-Cc: Andrew Lunn <andrew+netdev@lunn.ch>, "David S . Miller" <davem@davemloft.net>, 
-	Eric Dumazet <edumazet@kernel.org>, Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>, 
-	netdev@vger.kernel.org, linux-kernel@vger.kernel.org, 
-	syzbot+7e247f00fa813c05826b@syzkaller.appspotmail.com
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
+Content-Type: text/plain; charset=US-ASCII
+Content-Transfer-Encoding: 7bit
 
-On Sat, Dec 12, 2026 at 8:02=E2=80=AFPM Willem de Bruijn <willemb@google.co=
-m> wrote:
->
-> Naman Gulati wrote:
-> > veth_gro_requested() checks dev->wanted_features & NETIF_F_GRO instead
-> > of dev->features & NETIF_F_GRO. It originally inspected wanted_features
-> > in commit d3256efd8e8b ("veth: allow enabling NAPI even without XDP")
-> > because attaching an XDP program used to force NETIF_F_GRO into
-> > dev->features. Commit d7db7775ea2e ("net: veth: do not manipulate GRO
-> > when using XDP") removed that manipulation, and per the documentation
-> > dev->wanted_features should never be referenced in drivers.
-> >
-> > When userspace enables NETIF_F_GRO via ethtool on an IFF_UP veth device=
-,
-> > ethtool sets NETIF_F_GRO in dev->wanted_features before calling
-> > __netdev_update_features() and leaves it set even if ndo_set_features
-> > fails and the napi was never enabled, yet still causing
-> > veth_gro_requested() to return true.
->
-> This part is correct: the user requested the feature, so it should stay
-> in wanted_features.
->
-> This driver has a weird history of (ab)using wanted_features to learn
-> whether the feature was set or arrived at with XDP.
->
-> > Subsequent paths that use veth_gro_requested() to infer whether GRO NAP=
-I
-> > is active then operate on uninitialized or deleted NAPI state:
->
-> This is the issue, and indeed renaming to veth_gro_enabled() and testing
-> dev->features is correct.
->
-> > - veth_close() calls veth_napi_del() -> napi_disable(&rq->xdp_napi) on
-> >   a NAPI instance that was never enabled. On error rollback,
-> >   netif_napi_del() leaves NAPI_STATE_SCHED | NAPI_STATE_NPSVC set, so
-> >   napi_disable_locked() loops forever in usleep_range() while holding
-> >   rtnl_lock() and netdev_lock().
-> >
-> > - veth_enable_xdp() sees napi_already_on =3D=3D true, skips NAPI setup,=
- and
-> >   publishes an uninitialized rq->napi pointer.
-> >
-> > - veth_disable_xdp(), veth_enable_range_safe(),
-> >   veth_disable_range_safe(), and veth_set_xdp_features() similarly
-> >   become inconsistent with the active NAPI state.
-> >
-> > Check dev->features & NETIF_F_GRO instead and rename
-> > veth_gro_requested() to veth_gro_enabled() for clarity.
-> >
-> > To properly guard the code against future bugs, will attempt a broader
-> > follow-up cleanup on net-next in veth to not infer napi registration by
-> > NETIF_F_GRO alone.
->
-> How much broader a change is needed?
->
-> Can it just use
->
-> while running: rtnl_dereference(rq->napi)
->
-> to enable: priv->_xdp_prog || veth_gro_enabled(dev)
->
-> (also, move such statements below the ---)
->
 
-Yes that's exactly the change I was thinking of making. Figured that
-can go separately on net-next.
+Hi Longfang,
 
-> > Fixes: d3256efd8e8b ("veth: allow enabling NAPI even without XDP")
-> > Reported-by: syzbot+7e247f00fa813c05826b@syzkaller.appspotmail.com
-> > Closes: https://lore.kernel.org/netdev/6b19f674.032c4f57.1554a0.0007.GA=
-E@google.com/
-> > Signed-off-by: Naman Gulati <namangulati@google.com>
-> > ---
-> >  drivers/net/veth.c | 20 ++++++++++----------
-> >  1 file changed, 10 insertions(+), 10 deletions(-)
-> >
-> > diff --git a/drivers/net/veth.c b/drivers/net/veth.c
-> > index faa837acea7b7..5e6260e66fda6 100644
-> > --- a/drivers/net/veth.c
-> > +++ b/drivers/net/veth.c
-> > @@ -1124,9 +1124,9 @@ static void veth_napi_del(struct net_device *dev)
-> >       veth_napi_del_range(dev, 0, dev->real_num_rx_queues);
-> >  }
-> >
-> > -static bool veth_gro_requested(const struct net_device *dev)
-> > +static bool veth_gro_enabled(const struct net_device *dev)
-> >  {
-> > -     return !!(dev->wanted_features & NETIF_F_GRO);
-> > +     return !!(dev->features & NETIF_F_GRO);
->
-> nit: the double negation is not needed
+This series looks good to me and offers a significant cleanup, removing
+all the custom handling of read/write/mmap, and closing gaps in config
+space BAR sizing and ioeventfd.  I intend to merge the vfio-pci-core
+support for v7.5 and I'll bring this along unless you object or insist
+on a precursor that drops ioeventfd ioctls as a stable fix.  Thanks,
 
-Will fix and respin.
+Alex
 
->
-> >  }
-> >
-> >  static int veth_enable_xdp_range(struct net_device *dev, int start, in=
-t end,
-> > @@ -1190,7 +1190,7 @@ static void veth_disable_xdp_range(struct net_dev=
-ice *dev, int start, int end,
-> >
-> >  static int veth_enable_xdp(struct net_device *dev)
-> >  {
-> > -     bool napi_already_on =3D veth_gro_requested(dev) && (dev->flags &=
- IFF_UP);
-> > +     bool napi_already_on =3D veth_gro_enabled(dev) && (dev->flags & I=
-FF_UP);
-> >       struct veth_priv *priv =3D netdev_priv(dev);
-> >       int err, i;
-> >
-> > @@ -1224,7 +1224,7 @@ static void veth_disable_xdp(struct net_device *d=
-ev)
-> >       for (i =3D 0; i < dev->real_num_rx_queues; i++)
-> >               rcu_assign_pointer(priv->rq[i].xdp_prog, NULL);
-> >
-> > -     if (!netif_running(dev) || !veth_gro_requested(dev))
-> > +     if (!netif_running(dev) || !veth_gro_enabled(dev))
-> >               veth_napi_del(dev);
-> >
-> >       veth_disable_xdp_range(dev, 0, dev->real_num_rx_queues, false);
-> > @@ -1268,7 +1268,7 @@ static void veth_disable_range_safe(struct net_de=
-vice *dev, int start, int end)
-> >       if (priv->_xdp_prog) {
-> >               veth_napi_del_range(dev, start, end);
-> >               veth_disable_xdp_range(dev, start, end, false);
-> > -     } else if (veth_gro_requested(dev)) {
-> > +     } else if (veth_gro_enabled(dev)) {
-> >               veth_napi_del_range(dev, start, end);
-> >       }
-> >  }
-> > @@ -1295,7 +1295,7 @@ static int veth_enable_range_safe(struct net_devi=
-ce *dev, int start, int end)
-> >                       veth_disable_xdp_range(dev, start, end, true);
-> >                       return err;
-> >               }
-> > -     } else if (veth_gro_requested(dev)) {
-> > +     } else if (veth_gro_enabled(dev)) {
-> >               return veth_napi_enable_range(dev, start, end);
-> >       }
-> >       return 0;
-> > @@ -1313,7 +1313,7 @@ static void veth_set_xdp_features(struct net_devi=
-ce *dev)
-> >                                    NETDEV_XDP_ACT_REDIRECT |
-> >                                    NETDEV_XDP_ACT_RX_SG;
-> >
-> > -             if (priv_peer->_xdp_prog || veth_gro_requested(peer))
-> > +             if (priv_peer->_xdp_prog || veth_gro_enabled(peer))
-> >                       val |=3D NETDEV_XDP_ACT_NDO_XMIT |
-> >                              NETDEV_XDP_ACT_NDO_XMIT_SG;
-> >               xdp_set_features_flag(dev, val);
-> > @@ -1416,7 +1416,7 @@ static int veth_open(struct net_device *dev)
-> >               err =3D veth_enable_xdp(dev);
-> >               if (err)
-> >                       return err;
-> > -     } else if (veth_gro_requested(dev)) {
-> > +     } else if (veth_gro_enabled(dev)) {
-> >               err =3D veth_napi_enable(dev);
-> >               if (err)
-> >                       return err;
-> > @@ -1444,7 +1444,7 @@ static int veth_close(struct net_device *dev)
-> >
-> >       if (priv->_xdp_prog)
-> >               veth_disable_xdp(dev);
-> > -     else if (veth_gro_requested(dev))
-> > +     else if (veth_gro_enabled(dev))
-> >               veth_napi_del(dev);
-> >
-> >       return 0;
-> > @@ -1644,7 +1644,7 @@ static int veth_xdp_set(struct net_device *dev, s=
-truct bpf_prog *prog,
-> >
-> >       if (old_prog) {
-> >               if (!prog) {
-> > -                     if (peer && !veth_gro_requested(dev))
-> > +                     if (peer && !veth_gro_enabled(dev))
-> >                               xdp_features_clear_redirect_target(peer);
-> >
-> >                       if (dev->flags & IFF_UP)
-> >
-> > base-commit: 39938b43216c6b673630304413616042d6cced3f
-> > --
-> > 2.56.1.987.g2ec0ab4260-goog
-> >
->
->
+On Fri, 11 Dec 2026 08:52:58 -0800
+Simon Song <xinmengs@nvidia.com> wrote:
+
+> In VF-control migration mode the upper half of BAR2 holds the
+> migration control registers. The driver limits the region info, read,
+> write and mmap to the lower half itself, but the BAR sizing that VFIO
+> shows in the configuration space still uses the physical size, and an
+> ioeventfd is accepted in the hidden half.
+> 
+> Report the size with get_bar_len(), so that the VFIO PCI core applies
+> it on these paths too, and remove the driver's own handlers. The
+> region flags and capabilities of BAR2 then follow the core's normal
+> BAR handling.
+> 
+> Fixes: 6abdce51af1a ("hisi_acc_vfio_pci: Restrict access to VF dev BAR2 migration region")
+> Suggested-by: Alex Williamson <alex@shazbot.org>
+> Signed-off-by: Simon Song <xinmengs@nvidia.com>
+> ---
+>  .../vfio/pci/hisilicon/hisi_acc_vfio_pci.c    | 126 +++---------------
+>  1 file changed, 20 insertions(+), 106 deletions(-)
+> 
+> diff --git a/drivers/vfio/pci/hisilicon/hisi_acc_vfio_pci.c b/drivers/vfio/pci/hisilicon/hisi_acc_vfio_pci.c
+> index c82c59246a3f..dbb500a754c7 100644
+> --- a/drivers/vfio/pci/hisilicon/hisi_acc_vfio_pci.c
+> +++ b/drivers/vfio/pci/hisilicon/hisi_acc_vfio_pci.c
+> @@ -1212,7 +1212,7 @@ static int hisi_acc_vf_qm_init(struct hisi_acc_vf_core_device *hisi_acc_vdev)
+>  		 * But unnecessarily exposing the migration BAR region to the Guest
+>  		 * has the potential to prevent/corrupt the Guest migration. Hence,
+>  		 * we restrict access to the migration control space from
+> -		 * Guest(Please see mmap/ioctl/read/write override functions).
+> +		 * Guest (please see hisi_acc_get_bar_len()).
+>  		 *
+>  		 * Please note that it is OK to expose the entire VF BAR if migration
+>  		 * is not supported or required as this cannot affect the ACC PF
+> @@ -1268,122 +1268,33 @@ static struct hisi_qm *hisi_acc_get_pf_qm(struct pci_dev *pdev)
+>  	return !IS_ERR(pf_qm) ? pf_qm : NULL;
+>  }
+>  
+> -static size_t hisi_acc_get_resource_len(struct vfio_pci_core_device *vdev,
+> -					unsigned int index)
+> +static resource_size_t hisi_acc_get_bar_len(struct vfio_pci_core_device *vdev,
+> +					    int bar)
+>  {
+>  	struct hisi_acc_vf_core_device *hisi_acc_vdev =
+> -			hisi_acc_drvdata(vdev->pdev);
+> +		container_of(vdev, struct hisi_acc_vf_core_device, core_device);
+> +	resource_size_t len = pci_resource_len(vdev->pdev, bar);
+>  
+>  	/*
+>  	 * On the old HW_ACC_MIG_VF_CTRL mode device, the ACC VF device
+>  	 * BAR2 region encompasses both functional register space
+>  	 * and migration control register space.
+>  	 * only the functional region should be report to Guest.
+> -	 */
+> -	if (hisi_acc_vdev->drv_mode == HW_ACC_MIG_VF_CTRL)
+> -		return (pci_resource_len(vdev->pdev, index) >> 1);
+> -	/*
+> +	 *
+>  	 * On the new HW device, the migration control register
+>  	 * has been moved to the PF device BAR2 region.
+>  	 * The VF device BAR2 is entirely functional register space.
+>  	 */
+> -	return pci_resource_len(vdev->pdev, index);
+> -}
+> -
+> -static int hisi_acc_pci_rw_access_check(struct vfio_device *core_vdev,
+> -					size_t count, loff_t *ppos,
+> -					size_t *new_count)
+> -{
+> -	unsigned int index = VFIO_PCI_OFFSET_TO_INDEX(*ppos);
+> -	struct vfio_pci_core_device *vdev =
+> -		container_of(core_vdev, struct vfio_pci_core_device, vdev);
+> -
+> -	if (index == VFIO_PCI_BAR2_REGION_INDEX) {
+> -		loff_t pos = *ppos & VFIO_PCI_OFFSET_MASK;
+> -		resource_size_t end;
+> -
+> -		end = hisi_acc_get_resource_len(vdev, index);
+> -		/* Check if access is for migration control region */
+> -		if (pos >= end)
+> -			return -EINVAL;
+> -
+> -		*new_count = min(count, (size_t)(end - pos));
+> -	}
+> -
+> -	return 0;
+> -}
+> -
+> -static int hisi_acc_vfio_pci_mmap(struct vfio_device *core_vdev,
+> -				  struct vm_area_struct *vma)
+> -{
+> -	struct vfio_pci_core_device *vdev =
+> -		container_of(core_vdev, struct vfio_pci_core_device, vdev);
+> -	unsigned int index;
+> -
+> -	index = vma->vm_pgoff >> (VFIO_PCI_OFFSET_SHIFT - PAGE_SHIFT);
+> -	if (index == VFIO_PCI_BAR2_REGION_INDEX) {
+> -		u64 req_len, pgoff, req_start;
+> -		resource_size_t end;
+> -
+> -		end = hisi_acc_get_resource_len(vdev, index);
+> -		req_len = vma->vm_end - vma->vm_start;
+> -		pgoff = vma->vm_pgoff &
+> -			((1U << (VFIO_PCI_OFFSET_SHIFT - PAGE_SHIFT)) - 1);
+> -		req_start = pgoff << PAGE_SHIFT;
+> -
+> -		if (req_start + req_len > end)
+> -			return -EINVAL;
+> -	}
+> -
+> -	return vfio_pci_core_mmap(core_vdev, vma);
+> -}
+> -
+> -static ssize_t hisi_acc_vfio_pci_write(struct vfio_device *core_vdev,
+> -				       const char __user *buf, size_t count,
+> -				       loff_t *ppos)
+> -{
+> -	size_t new_count = count;
+> -	int ret;
+> +	if (bar == VFIO_PCI_BAR2_REGION_INDEX &&
+> +	    hisi_acc_vdev->drv_mode == HW_ACC_MIG_VF_CTRL)
+> +		return len >> 1;
+>  
+> -	ret = hisi_acc_pci_rw_access_check(core_vdev, count, ppos, &new_count);
+> -	if (ret)
+> -		return ret;
+> -
+> -	return vfio_pci_core_write(core_vdev, buf, new_count, ppos);
+> -}
+> -
+> -static ssize_t hisi_acc_vfio_pci_read(struct vfio_device *core_vdev,
+> -				      char __user *buf, size_t count,
+> -				      loff_t *ppos)
+> -{
+> -	size_t new_count = count;
+> -	int ret;
+> -
+> -	ret = hisi_acc_pci_rw_access_check(core_vdev, count, ppos, &new_count);
+> -	if (ret)
+> -		return ret;
+> -
+> -	return vfio_pci_core_read(core_vdev, buf, new_count, ppos);
+> +	return len;
+>  }
+>  
+> -static int hisi_acc_vfio_ioctl_get_region(struct vfio_device *core_vdev,
+> -					  struct vfio_region_info *info,
+> -					  struct vfio_info_cap *caps)
+> -{
+> -	struct vfio_pci_core_device *vdev =
+> -		container_of(core_vdev, struct vfio_pci_core_device, vdev);
+> -
+> -	if (info->index != VFIO_PCI_BAR2_REGION_INDEX)
+> -		return vfio_pci_ioctl_get_region_info(core_vdev, info, caps);
+> -
+> -	info->offset = VFIO_PCI_INDEX_TO_OFFSET(info->index);
+> -
+> -	info->size = hisi_acc_get_resource_len(vdev, info->index);
+> -
+> -	info->flags = VFIO_REGION_INFO_FLAG_READ | VFIO_REGION_INFO_FLAG_WRITE |
+> -		     VFIO_REGION_INFO_FLAG_MMAP;
+> -	return 0;
+> -}
+> +static const struct vfio_pci_device_ops hisi_acc_vfio_pci_dev_ops = {
+> +	.get_bar_len = hisi_acc_get_bar_len,
+> +};
+>  
+>  static int hisi_acc_vf_debug_check(struct seq_file *seq, struct vfio_device *vdev)
+>  {
+> @@ -1578,11 +1489,11 @@ static const struct vfio_device_ops hisi_acc_vfio_pci_migrn_ops = {
+>  	.open_device = hisi_acc_vfio_pci_open_device,
+>  	.close_device = hisi_acc_vfio_pci_close_device,
+>  	.ioctl = vfio_pci_core_ioctl,
+> -	.get_region_info_caps = hisi_acc_vfio_ioctl_get_region,
+> +	.get_region_info_caps = vfio_pci_ioctl_get_region_info,
+>  	.device_feature = vfio_pci_core_ioctl_feature,
+> -	.read = hisi_acc_vfio_pci_read,
+> -	.write = hisi_acc_vfio_pci_write,
+> -	.mmap = hisi_acc_vfio_pci_mmap,
+> +	.read = vfio_pci_core_read,
+> +	.write = vfio_pci_core_write,
+> +	.mmap = vfio_pci_core_mmap,
+>  	.request = vfio_pci_core_request,
+>  	.match = vfio_pci_core_match,
+>  	.match_token_uuid = vfio_pci_core_match_token_uuid,
+> @@ -1694,6 +1605,9 @@ static int hisi_acc_vfio_pci_probe(struct pci_dev *pdev, const struct pci_device
+>  		return PTR_ERR(hisi_acc_vdev);
+>  
+>  	hisi_acc_vdev->drv_mode = drv_mode;
+> +	/* Only the migration ops hide the migration control registers */
+> +	if (ops == &hisi_acc_vfio_pci_migrn_ops)
+> +		hisi_acc_vdev->core_device.pci_ops = &hisi_acc_vfio_pci_dev_ops;
+>  
+>  	dev_set_drvdata(&pdev->dev, hisi_acc_vdev);
+>  	ret = vfio_pci_core_register_device(&hisi_acc_vdev->core_device);
+
