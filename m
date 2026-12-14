@@ -1,55 +1,52 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797239284;
-	b=vYS8RM16xa2qPwbiSnsfXCcLMRUTACT27UZ44xnw4sY5YY0mgEV1wKP3DNz/3ogFs2x4
-	 O+5/3Q8AVdbHABDkgBTOVFLLK3ObMytk5hcSbuJfXC/jUS/P3LA9AhypFKHsccvvXk5+D
-	 4fwvipPN63SZeP9FzySHDefy+0F8QUh0xjwsCLfPwTfz9C6i2QbDwAZeARye5nXgnabA7
-	 1trpuj0t5kgUYn6J9DdFeGL/bniW1NdOy+fqMwiMo8/oHgtMvcvxbLyMOS0+1YEAp3meQ
-	 cpvC7Eyt8OQTY7gybg7Ab5JovG7P6W6ucRkyjo7wbdUfyRTpJ9C75ukt87F9y2haMhQ==
+	t=1797239285;
+	b=l2R8TuvxNPd6FtxG8M/erUYGJ1UWWyzYKQxj1o4wDnvtSATL5ehvwJINg91Qku8KQCbv
+	 dzPVZzOgqtRDq+RmE1o79VS2WVy4+HouJsi8DN7B4D0wX+Ez5iiuMn/LrEB1hQZ/WMqqh
+	 33Ms5NxLa287iV6oJVvTMj1Pp7R44fzXQccR7ADesTPbfKFIQBuJqLsH9QurTVKrAKHBY
+	 nmTMjfu+P7iVwJAAr537rjyuPDij7RulJwmM7fzQRoj075zLjkqCS/OCC8Pl4Zm9aRCIa
+	 Nhr/ywPIALDnE3p10B2mje8kGmZh8X3k5l2vmkVYzeCEXNA/U5k6oVhJXGCwyM/6uoA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797239284;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797239285;
 	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
 	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=GDP+o2XhJEQQ66sp75uXJno+wcdasmM7lc5kgbkVLVI=;
-	b=NXjn5iPXxYJfHlI7cilL5D5QCQlTrfVKdpqAxb1my3EP7x2yyq6JOahvimBEZuqYXMEt
-	 c2m+2ZaJwtSlC2KZIV5XVsvEvrgBOn09Bo7UAHhDWVEszdVLNxcaaV0x+IxSfHbcAE76n
-	 h2QH0HDuNqfPVw+wSYYMXRgeBhgo3UHw9UCJ/xU3L8YhuS09mU6RvGm3yuxrnf8Yb1Da4
-	 Elra4DxPDOQpPuHNJ4DdrpLJJAmvkypVVKjHOO/ExjfJbQmJXHii3+s3vPN06eJOzny2r
-	 dvUzLgdvqUz/nRmZVWEcgXzlLL8p+UKdJaJeMUE8yRrVJcHlgDclJXD6lPkN37SwiUw==
+	bh=hKpJkvM+3YW2CduA+Jt1AGQdLpi9SfLhUWnj7bB1DSo=;
+	b=I9pzYhlxmrLcCbGgorsOTHaTSlRUqT93yv+KLF1AcIUYagyCPohpfwHaOGCYZsO3aONP
+	 n760ByZfOga6fsje+4Cnwjy9eAcGsdAenkaFsiR3KAvyT9CyRWy7d89GLCVHAaVGHXHfM
+	 Ytr51LZSDNDammT70TQCUvgscn8c9VCZ4KDyle7bZA29QzJUo++dwNskMNR5jBjUP+loo
+	 rICA2xVIJnIW6QXZbO00KSPAxQvLGbjqp0buq3YsLR5SXPoWvHjgdBH+mlnDJoVt/CvQ3
+	 3kx3XfyGtNlbONxkeyk9jEnAlmDrJGYWIOmNj0tspj6j0YIgPo8CDHh35Sb/VO1Yeag==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Mbp1Qk5V;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=csdhcfj1;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C8A0060A3812;
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EA6C5607404B;
 	Mon, 14 Dec 2026 09:08:04 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Mbp1Qk5V
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id F26ED1F0283A;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=csdhcfj1
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 264101F01567;
 	Mon, 14 Dec 2026 09:08:03 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
 	s=k20260515; t=1797239284;
-	bh=GDP+o2XhJEQQ66sp75uXJno+wcdasmM7lc5kgbkVLVI=;
+	bh=hKpJkvM+3YW2CduA+Jt1AGQdLpi9SfLhUWnj7bB1DSo=;
 	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=Mbp1Qk5V/j7nCsne2hN+5wgRLmRyAO5nt8IQ2ga6Wy8bnS0DxFxhidp9Dp59nddXi
-	 Yu2wnCTMwwzdPHhjruWUCnFl803k+G2jastoa0Zh2SgHmLQeLWDXL6B4qYJgKcTWS6
-	 tl1iCrVUJ4yPVAoFnfSxaIesBgaMeqr2KOb7Y2VPSffkC2O70QLPbM7EEz/ZqxhUm3
-	 KHkBENDNB9Yg14TBOETDF2kJfFsRy7clTdhKqZejZdvSfs+7kjX/gqcHszKqo0oY1L
-	 fz/OexdekAGduHqWy5Tn8vEGrL15vCmqhqpQp/084uvOWNKkY+VsyTM6MiZh1z9uNT
-	 lmO57hM5DNMJw==
+	b=csdhcfj1snnbQg5lIb3nLsFNTBNbOUJ5KKlxe3PbpWHbEWLWWvFWRTfeHt3xMSPLH
+	 TyNl8om3YmWxGh7srd0qE9DA91F86hpfh2BwPga1nQxQy26qEL2ezd79owgpGT8g63
+	 4t/qfn+ycXD5GYrq8KLKqBabei4g4A1MrpO7NtQULHdEWHiCiwo657tdFu+lDvtws/
+	 uQ1GEyUXBZHk9kIWjsk8ZYQCFK/HHqAcX8MSHcLjxPxIbGqOVp+L1kqHXIYO+XYMEu
+	 RbhwumTLef3LHTPp5SG+9XoRSmGDZddd9NCdd5lyTzq6R9KD21CKuxxxps3sCg0Zsh
+	 M5UyNyHyXZTYw==
 Date: Mon, 14 Dec 2026 10:08:01 +0100
 From: Krzysztof Kozlowski <krzk@kernel.org>
 To: Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>
-Cc: linux-kernel@vger.kernel.org, Liam Girdwood <lgirdwood@gmail.com>, 
-	linux-arm-kernel@lists.infradead.org, Mark Brown <broonie@kernel.org>, 
-	Vincenzo Frascino <vincenzo.frascino@arm.com>, Takashi Iwai <tiwai@suse.com>, 
-	Michal Simek <michal.simek@amd.com>, linux-sound@vger.kernel.org, Jaroslav Kysela <perex@perex.cz>, 
-	stable@vger.kernel.org
-Subject: Re: [PATCH] ASoC: xilinx: xlnx_spdif: init wait queue before the IRQ
-Message-ID: <20261214-rampant-humble-hamster-001aca@quoll>
-References: <20261212034247.2877183-1-yuanfuxie@stu.pku.edu.cn>
+Cc: linux-kernel@vger.kernel.org, 
+	Stanislav Yakovlev <stas.yakovlev@gmail.com>, linux-wireless@vger.kernel.org
+Subject: Re: [PATCH] wifi: ipw2200: fix divide error when reading cmd_log
+Message-ID: <20261214-xanthic-spaniel-of-realization-b77526@quoll>
+References: <20261212034222.2876911-1-yuanfuxie@stu.pku.edu.cn>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -61,79 +58,74 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset=utf-8
 Content-Disposition: inline
-In-Reply-To: <20261212034247.2877183-1-yuanfuxie@stu.pku.edu.cn>
+In-Reply-To: <20261212034222.2876911-1-yuanfuxie@stu.pku.edu.cn>
 
 
-On Sat, 12 Dec 2026 11:42:45 +0800, Yuanfu Xie wrote:
-> xlnx_spdif_probe() requests the receive interrupt handler before it
-> initializes the wait queue that handler wakes:
+On Sat, 12 Dec 2026 11:42:21 +0800, Yuanfu Xie wrote:
+> ipw_pci_probe() creates the ipw sysfs attribute group, which includes
+> the read-only cmd_log file, before ipw_up() allocates the command log:
+> sysfs_create_group() is at drivers/net/wireless/intel/ipw2x00/ipw2200.c
+> :11669 and the allocation in ipw_up() is at :11130.  ipw_priv comes
+> from alloc_libipw() and is zeroed, so from the moment cmd_log appears
+> until the assignment at :11136, priv->cmdlog_len is 0.
 > 
-> 	ret = devm_request_irq(dev, ret, xlnx_spdifrx_irq_handler, 0,
-> 			       "XLNX_SPDIF_RX", ctx);
-> 	if (ret)
-> 		return ret;
-> 	init_waitqueue_head(&ctx->chsts_q);
+> cmd_log_show() only checks the pointer at :1330 and then uses
+> priv->cmdlog_len as a divisor at :1332 and :1334.  A read of the file
+> that lands after priv->cmdlog has been stored at :11130 but before
+> priv->cmdlog_len is stored at :11136 takes the modulo by zero: the idivl
+> raises #DE in kernel mode and the reading task is killed by the Oops
+> (the trace below came through sendfile and splice).  This needs the
+> cmdlog module parameter to be non-zero, so the window only exists when
+> the driver is loaded with cmdlog=N, and it is only the span of the two
+> adjacent stores, a few instructions of the probe.  The code is identical
+> in v7.4-rc6 and v7.3.8.
 > 
-> ctx comes from devm_kzalloc_obj(), so chsts_q is all zero until
-> init_waitqueue_head() runs.  Once devm_request_irq() has returned the
-> action is installed and unmasked, so an interrupt arriving in that
-> window runs xlnx_spdifrx_irq_handler() with an uninitialized queue.
-> The handler calls wake_up_interruptible(&ctx->chsts_q) when the device
-> reports a channel-status change, and __wake_up_common() dereferences
-> chsts_q.head.next, which is still NULL, at address 0.
+> Trace from the driver built from the unmodified v7.3 source on a v7.3
+> kernel with KASAN and lockdep, with a kprobe holding ipw_up() between
+> the two stores for 5 s:
 > 
-> A device that reports a channel-status change right after probe starts,
-> for example because its interrupt enable and status were left set by
-> the bootloader or a previous kernel, turns this into a NULL pointer
-> dereference in interrupt context.
+>  Oops: divide error: 0000 [#1] SMP KASAN NOPTI
+>  RIP: 0010:cmd_log_show+0x88/0x2b0 [ipw2200]
+>  Call Trace:
+>   <TASK>
+>   dev_attr_show+0x3b/0x90
+>   sysfs_kf_seq_show+0x129/0x1b0
+>   seq_read_iter+0x2a3/0x7d0
+>   copy_splice_read+0x2e5/0x590
+>   splice_direct_to_actor+0x198/0x470
+>   do_splice_direct+0xe8/0x160
+>   do_sendfile+0x5a2/0x670
+>   __x64_sys_sendfile64+0x142/0x160
+>   </TASK>
 > 
-> Trace from a v7.3 KASAN test kernel, driver module built from unmodified
-> v7.3 source.  A test module registers the platform device, keeps the status
-> register reporting a channel-status change, and delivers the interrupt
-> through the IRQ core while probe is held after devm_request_irq().  The
-> interrupt is raised from a kernel thread in the test, so the frames below
-> show the injection path; the same test run with the interrupt raised from
-> hardirq context ends in "Kernel panic - not syncing: Fatal exception in
-> interrupt":
+> The two stores are also published without ordering, so on a weakly
+> ordered kernel a reader can observe the pointer before the length even
+> after both assignments have run.
 > 
->   BUG: spinlock bad magic on CPU#1, repro/79
->    lock: 0xffff88800af7bd58, .magic: 00000000, .owner: <none>/-1...
->   Call Trace:
->    <TASK>
->    _raw_spin_lock_irqsave+0x48/0x60
->    __wake_up+0x21/0x60
->    xlnx_spdifrx_irq_handler+0x88/0xa0 [snd_soc_xlnx_spdif]
->    __handle_irq_event_percpu+0x115/0x430
->    handle_simple_irq+0xdf/0x100
->    handle_irq_desc+0x60/0x80
->    generic_handle_irq_safe+0x4c/0x60
->    fire_fn+0xe1/0x180 [spdif_stim]
->    </TASK>
->   BUG: KASAN: null-ptr-deref in __wake_up_common+0x62/0x110
->   Read of size 8 at addr 0000000000000000 by task repro/79
->   BUG: kernel NULL pointer dereference, address: 0000000000000000
+> Store cmdlog_len before publishing cmdlog, and publish the pointer with
+> smp_store_release() so that a reader which sees it also sees the length.
+> Read the pointer with smp_load_acquire() in cmd_log_show().  The
+> allocation result goes to a local variable first, so a failed
+> allocation still returns -ENOMEM and leaves both fields at their zero
+> values; the failure paths are unchanged.
 > 
-> chsts_q is at context + 32 and its head.next at context + 96; both are zero
-> until init_waitqueue_head() runs.
-> 
-> Move init_waitqueue_head() before devm_request_irq().  The queue is the
-> only state the handler touches that is not set up earlier; it does not
-> depend on any later probe step, and the failure path needs no change
-> because init_waitqueue_head() cannot fail.
-> 
-> Fixes: b1d2a4cca20c ("ASoC: xlnx: add SPDIF audio driver")
-> Cc: stable@vger.kernel.org
+> Fixes: f6c5cb7c6f8a ("Added cmdlog in non-debug systems.")
 > Signed-off-by: Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>
 > ---
->  sound/soc/xilinx/xlnx_spdif.c | 3 ++-
->  1 file changed, 2 insertions(+), 1 deletion(-)
+>  drivers/net/wireless/intel/ipw2x00/ipw2200.c | 12 +++++++-----
+>  1 file changed, 7 insertions(+), 5 deletions(-)
 > 
-> Tested in a QEMU guest on a v7.3 kernel with KASAN and lockdep, the driver
-> built from unmodified v7.3 source and a test module registering the platform
-> device: the report above appeared in 4/4 runs.  With this patch applied, the
-> same test produced no report in 1/1 run and the handler returned normally.
-> On v7.3 the patched driver builds with no new warnings with W=1, checkpatch
-> --strict is clean, and the patch applies to master b3b75d4f18c4.
+> Tested in a QEMU guest on a v7.3 kernel with KASAN and lockdep, with
+> ipw2200 built from the unmodified v7.3 source and bound to the guest's
+> e1000 PCI device via driver_override, loaded with cmdlog=3000.  A test
+> module held ipw_up() at an instruction offset between the two stores for
+> 5 s; a read of /sys/bus/pci/devices/.../cmd_log in that window produced
+> "Oops: divide error" at cmd_log_show+0x88 (idivl on cmdlog_len == 0) in
+> 3/3 runs, with the reading task killed.  With this patch applied the same
+> run did 500+ reads across the held window with no Oops in 1/1 run.  The
+> modified driver builds with no warnings at default and with W=1;
+> checkpatch --strict is clean.  On master b3b75d4f18c4 the patch applies
+> and checkpatch is clean; the driver was not built for master.
 > 
 > A reproducer is available privately on request.
 > 
