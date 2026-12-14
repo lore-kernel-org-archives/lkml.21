@@ -1,74 +1,74 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.70
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.198
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797292398;
-	b=fZwL8gvqWFtmTjUiYVmrIa+9HtpbfbntMccG8lcspZ+byIW8U1v54B4D/oJ9iIp64oxw
-	 Tdq8YlyRVM1z5zPqgdSjw2ME6jpGKlaMh33wDw3kfrINKX1JzvCb0OeY5hiZfpWtLLgCN
-	 qFZFGw2pZwQeZnnW5ZCtmko7NOYVF1Latqb7G7p1rvaE5K7062ZUT9aQcqVEM4uJPNBzf
-	 LSkWS4dP2pcEAUHEmFZA9FQT2xZKPMiFXt9DiAmMbHHl8PBka9unohBLF3OLofc3G9/me
-	 w2dHVDMCGkV5ZF1TxADJEmKmOWNX+zEABHfcs/pwKLw5L35IfJx0erO7sIXRHfVO/CA==
+	t=1797292401;
+	b=VJFqXZ8tiB2pEadtGr5gdwy5wpFkJFZelDJ8vaGI+1M2KcU3cozvKf1D9e2WLrvvGyx3
+	 J2E3qwXc11a2puN4Fzb+gIap7r199yhP898F61geU/5Y3pxQYj71+R7r13wBPf0kvYoFj
+	 7PDSDsa9h0RU90eawsFV+CaqoSjiNqJ51J3LV85U39/wnl+OoP+UlJcL6f6YTnKF1z8of
+	 0na849hcsEhUqn/AXEDIWhd9MmJdCh6QeDPuI9gw2gJ1aiIAquhCZNWIZVEY/7pC/KU+J
+	 3JOCfkaaRfBokz6Q2yOjt7I+TI/X10JU1smFjcZ/cY3iEFx/RdRFSmkWvnbHCNWPeRA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797292398;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797292401;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Received:Date:In-Reply-To:
 	 Mime-Version:References:X-Mailer:Message-ID:Subject:From:To:Cc:
 	 Content-Type;
-	bh=x/mZYTi53v5dGAl9m3b/t6t0CFGdq08TA2WoQqVATYg=;
-	b=4vNidTRJITnflhHCu62m/1GZ+F9PCiTDrnLrEvdd4ngMwmx5InV/JfKc8NhCtTgObnzH
-	 5ad8G5pmF8b1Va7czkKJTl6AySXOSYDrCn4sr/4Drtn4zTbQ8CSkbxZ6Ou+bTjsk+vGP0
-	 Ext0/I7OIVWGxIyfR2G6L7+YWQ6RN5l9Q7hhSxRNDEMxo8MZ5kKKvt3ihxCilAH3Y/MsP
-	 cwUIf9zZ/vZKAcIDjceZCjNufXhzGH/ZlVZ095d+yp4Ub7F3yhkkk77L+77tJ7qU5AmGO
-	 ELp+ZWIzOAYWV2Hov1t504rJc/77g13/1pEj2KlHtr4lAbdEuQN8KVrpEMoL8Tx1Wlw==
+	bh=GKwOc9rkpDJi2AXztIqykDOmpwsHX750eXJ4ZX0VF48=;
+	b=GISi61b6Lt2kkXuR8eWGB+sEldRYHUqi02Ju0d7XOSz6/TAQBXlqAQ4liakLtndEEWik
+	 UHGAYJ/xvUa2povZJgtCY5gaR3dl26SQyBL2VuvkxntaOgyVzBgnNsXN5X6LjZS+NjR2N
+	 2K7ljFfMxCnpvTfVsec6FGaSUzrmVTSGDMNGwT15LJuMhoewV+JSWZ3hiCwO3ajkRS8M3
+	 mS3eOVuB8pCv7+DPopqW+uqubUNvdfACWn0k8KSQ9k3CLXNr7WyIzzU1H7+qmgHlLo2g/
+	 jPkQcjLoNCJ9ZkyB60kUtn6uHC7qhVnawPy0ZjjDEmVOhVxJq5EE3ir7z4t5Ct/mYmg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=google.com;
 	spf=pass smtp.mailfrom=flex--irogers.bounces.google.com;
-	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=foFZy9Ou;
-	arc=none smtp.remote-ip=74.125.82.70
-Received: from mail-dl1-f70.google.com (mail-dl1-f70.google.com [74.125.82.70])
+	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=IKTJxRCk;
+	arc=none smtp.remote-ip=74.125.82.198
+Received: from mail-dy1-f198.google.com (mail-dy1-f198.google.com [74.125.82.198])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 721B6606A327
-	for <linux-kernel@vger.kernel.org>; Mon, 14 Dec 2026 23:53:18 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 721B6606A327
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9EB4D606A32C
+	for <linux-kernel@vger.kernel.org>; Mon, 14 Dec 2026 23:53:20 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9EB4D606A32C
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=flex--irogers.bounces.google.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=foFZy9Ou
-Received: by mail-dl1-f70.google.com with SMTP id a92af1059eb24-1b5d5f81059so116680c88.1
-        for <linux-kernel@vger.kernel.org>; Mon, 14 Dec 2026 15:53:18 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=IKTJxRCk
+Received: by mail-dy1-f198.google.com with SMTP id 5a478bee46e88-38a3b2cd6aaso296707eec.1
+        for <linux-kernel@vger.kernel.org>; Mon, 14 Dec 2026 15:53:20 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=google.com; s=20260707; t=1797292398; x=1797897198; darn=vger.kernel.org;
+        d=google.com; s=20260707; t=1797292400; x=1797897200; darn=vger.kernel.org;
         h=content-type:cc:to:from:subject:message-id:references:mime-version
          :in-reply-to:date:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=x/mZYTi53v5dGAl9m3b/t6t0CFGdq08TA2WoQqVATYg=;
-        b=foFZy9OuY2nSXXPa/09FHiRIeY3+SmPibdt3QEVo9QlwNBgcpbZ5V0TieqgjCtXCaU
-         YfvLbmNfU6ha8sRStg+W39KZd9T4yrWM0B5v8VEQnq6qzv3rDbyH+0uNqXxYLGyJJMhm
-         k0BKeTIIWcpTvg1XpkjlaJHgXdvaVwXMq/VOQFECvmidO7gR7E7o2VVFTCCvArNrfMSD
-         Lh8AV5O0eXwgalY1E/ur//hkRsyinI6/eL5VLqh4Kr7f0T6220yk4n7R5Exv6H/s+s1n
-         CxOzqpUaU7ZDA1fE1mzAH71KKhd9JskLxf1agxzD5eZxodu2B8eGrNoFcjDCTMk0wcTR
-         nW7Q==
+        bh=GKwOc9rkpDJi2AXztIqykDOmpwsHX750eXJ4ZX0VF48=;
+        b=IKTJxRCksTbIJ01klgZ7OFzKUsi/coEYI8SN7ozgJnuAP83YdQV0sEwDO8WDmO2Wxq
+         gkzDIA1ZTLJKmsbZzg6izHimlk5s/gtKitlvl1hqKQjLGgNUTyq50NyxJwKbqLps9cVZ
+         sXwsrrLGPX/1+FKVtUcjX9TyKbTZAYzNLRKXzJFFny4ajIQQeFqpREPeuMw45D0ZgtJn
+         9QtBqu498gr0QM1BvQk2kV/9w+cclaYlWA6Skqw22chXv+SH8pq3Hwog9xpwdcIQIhTC
+         gDf0072DyZAZdrwgLQ2RWxlRpbDqte3l31z1COXPAcYO8+NVw0aU1roh8sBaTNmCF7Oh
+         7C8w==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797292398; x=1797897198;
+        d=1e100.net; s=20260707; t=1797292400; x=1797897200;
         h=content-type:cc:to:from:subject:message-id:references:mime-version
          :in-reply-to:date:x-gm-message-state:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=x/mZYTi53v5dGAl9m3b/t6t0CFGdq08TA2WoQqVATYg=;
-        b=bjP9ji9lc7l35nSzFQm52QWypsYO2MJnC8Vtt5vZwMxjUxgzcH3ANrPuqQZuG5dh7w
-         1EDDxSBUBtahfF558368LfhvG9MBKhTPAC4R0hFGJBOb23VJC7HhyiTtVEuEDFl5sF6d
-         +m/9Q5FrSGWzq2/PkIe/ASaOhQGOBqyNxVn4yle/iJQpUGLoGKosEjcU5j9737uuXurA
-         YNO9swfy1xbQDUpK+ZBDU7hQBg+FMQMm9/ozNYgc1VRZ9a0NjagPKQyfZhlSkhcaaV0H
-         5ZuMFXG6ULDzuZJkiaKlR9Y7hemDk6GdZ/zoZ6yEDVMuaKWrveJHUlZ38DyGCUv4Kwc8
-         sUQQ==
-X-Forwarded-Encrypted: i=1; AL+hErHW8YUqzhJTlZyqtLcDnvjlPrI/vcebqdFFbO6z4uldauxaXmxlWgOyrLFUzC/Pei3il2wSBT0UuJBeFU0=@vger.kernel.org
-X-Gm-Message-State: APuU4Z8qAFZz0LHFGE3KI4/fVtqZTa5S2LIKHECta1UtrvApQwWyqUd+
-	wZHPUmces/cYPxNX9hkA1BiH6ZvVVBoghOc6/1anAzYuzMA2Pfv5AF1aJ7UWNfls8tN5lFlywcP
-	icFKZ/TgsJA==
-X-Received: from dlaj15.prod.google.com ([2002:a05:701b:280f:b0:1b7:70e3:3975])
- (user=irogers job=prod-delivery.src-stubby-dispatcher) by 2002:a05:7022:b184:20b0:1b5:5915:bb34
- with SMTP id a92af1059eb24-1b783b0806emr273730c88.4.1797292397294; Mon, 14
- Dec 2026 15:53:17 -0800 (PST)
-Date: Mon, 14 Dec 2026 15:52:56 -0800
+        bh=GKwOc9rkpDJi2AXztIqykDOmpwsHX750eXJ4ZX0VF48=;
+        b=iexTJKdWNJizqZ31HAYwYQ1BcF/aFvR3Qy7b2Emyf5LyJCZclUbIKBBz3Wn5KHm0WT
+         CXQZJi7mKTsVoXcUtjtmpral/0XW96Z92OU0HB70oSlZVRJqoSxhujYCocTU1wIBTUhu
+         pmi3PanMENHVwUkdFCRu8BRbrxzA4veYtdfYtYp2GYCAWXEUnPoqj/d5l5qiw1X+M18L
+         LI+1zTAcIUetR0hei5OAsuifD24M3gSjgYzaIIxLnLeybB5UOhMEE04pTQsT4//BL5ll
+         ctaua5FOVaBbVzWc48U5yVvOKTJy0PEn0rJefCQljAcJETpdvP9wA5EqH6y6zrjddkQZ
+         2lSg==
+X-Forwarded-Encrypted: i=1; AL+hErElWIDc5LiNPi//zshR8BWXHcQ5FnlfNU0f9F4KungrmWpH7FHCNdbhU6eW/Y4qGzM2cug4ckcAor93iV4=@vger.kernel.org
+X-Gm-Message-State: AB4q+uF7Oup4AgGxNOpFXxeQhEsUFEVn1jMUVoYfCoDmDa2ELRQvSq2r
+	0aYjYmvw5KbGhszlgXOttjeS0yDNhr1zUMfqvfyS+z1jWgWLA86wKjVEESupQy7N/o+1EElK1ap
+	ZHgZsOURVtQ==
+X-Received: from dlar27.prod.google.com ([2002:a05:701b:21db:b0:1b5:f910:ce1a])
+ (user=irogers job=prod-delivery.src-stubby-dispatcher) by 2002:a05:7300:7481:b0:386:8d2:929b
+ with SMTP id 5a478bee46e88-38a40b08baemr396466eec.23.1797292399534; Mon, 14
+ Dec 2026 15:53:19 -0800 (PST)
+Date: Mon, 14 Dec 2026 15:52:57 -0800
 In-Reply-To: <20261214235301.2946772-1-irogers@google.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
@@ -81,9 +81,9 @@ Precedence: list
 Mime-Version: 1.0
 References: <20261214235301.2946772-1-irogers@google.com>
 X-Mailer: git-send-email 2.56.1.987.g2ec0ab4260-goog
-Message-ID: <20261214235301.2946772-5-irogers@google.com>
-Subject: [PATCH v2 4/9] perf stat bperf cgroup: Map per-CPU array slots via
- possible CPUs
+Message-ID: <20261214235301.2946772-6-irogers@google.com>
+Subject: [PATCH v2 5/9] perf stat bperf cgroup: Consolidate per-CPU prev
+ readings and ancestor scratch into cpu_state
 From: Ian Rogers <irogers@google.com>
 To: Peter Zijlstra <peterz@infradead.org>, Ingo Molnar <mingo@redhat.com>, 
 	Arnaldo Carvalho de Melo <acme@kernel.org>, Namhyung Kim <namhyung@kernel.org>
@@ -92,203 +92,204 @@ Cc: Jiri Olsa <jolsa@kernel.org>, Adrian Hunter <adrian.hunter@intel.com>,
 	linux-kernel@vger.kernel.org, Ian Rogers <irogers@google.com>
 Content-Type: text/plain; charset="UTF-8"
 
-Full-map bpf_map_lookup_elem() on BPF_MAP_TYPE_PERCPU_ARRAY packs values
-densely in for_each_possible_cpu() order, whereas bperf_cgrp__read()
-previously indexed `values[cpu.cpu]` by logical CPU ID (which reads the
-wrong slot or goes out of bounds on hosts with a non-contiguous
-cpu_possible_mask).
+Previously, bperf_cgroup performed a separate prev_readings PERCPU_ARRAY
+lookup on every event inside the context-switch loop and kept the
+ancestor scratch array on the BPF stack.
 
-Cache the possible-CPU map from /sys/devices/system/cpu/possible (falling
-back to 0..(cpu__max_cpu() - 1)) and an O(1) logical-CPU-to-slot table at
-load time in bperf_load_program(), free it in bperf_cgrp__destroy(), and
-index PERCPU_ARRAY buffers by slot in bperf_cgrp__read(). Also include
-<stdbool.h>, <stdio.h>, and <stdlib.h> explicitly.
+Consolidate the ancestor scratch buffer and prev[] array into a
+single-entry cpu_state PERCPU_ARRAY looked up once per switch, and move
+the legacy 128-event loop body into a global bperf_process_event_legacy()
+subprog taking cpu_state directly so both clang and bpf-gcc stay well
+within BPF verifier limits.
 
-Fixes: 944138f048f7 ("perf stat: Enable BPF counter with --for-each-cgroup")
 Signed-off-by: Ian Rogers <irogers@google.com>
 ---
- tools/perf/util/bpf_counter_cgroup.c | 113 +++++++++++++++++++++++++--
- 1 file changed, 107 insertions(+), 6 deletions(-)
+ tools/perf/util/bpf_counter_cgroup.c        |   3 -
+ tools/perf/util/bpf_skel/bperf_cgroup.bpf.c | 133 +++++++++++++-------
+ 2 files changed, 87 insertions(+), 49 deletions(-)
 
 diff --git a/tools/perf/util/bpf_counter_cgroup.c b/tools/perf/util/bpf_counter_cgroup.c
-index 93936e5cc8d5..7132c4c0b5d1 100644
+index 7132c4c0b5d1..d930ba251728 100644
 --- a/tools/perf/util/bpf_counter_cgroup.c
 +++ b/tools/perf/util/bpf_counter_cgroup.c
-@@ -6,6 +6,9 @@
- #include <assert.h>
- #include <errno.h>
- #include <limits.h>
-+#include <stdbool.h>
-+#include <stdio.h>
-+#include <stdlib.h>
- #include <unistd.h>
- #include <sys/file.h>
- #include <sys/time.h>
-@@ -40,6 +43,86 @@ static struct perf_event_attr cgrp_switch_attr = {
+@@ -150,9 +150,6 @@ static void setup_rodata(struct bperf_cgroup_bpf *sk, int evlist_size)
+ 		map_size <<= 1;
+ 	sk->rodata->cgrp_cache_mask = map_size - 1;
+ 	bpf_map__set_max_entries(sk->maps.cgrp_ancestors, map_size);
+-	/* previous result is saved in a per-cpu array */
+-	map_size = evlist_size / nr_cgroups;
+-	bpf_map__set_max_entries(sk->maps.prev_readings, map_size);
+ 	/* cgroup result needs all events (per-cpu) */
+ 	map_size = evlist_size;
+ 	bpf_map__set_max_entries(sk->maps.cgrp_readings, map_size);
+diff --git a/tools/perf/util/bpf_skel/bperf_cgroup.bpf.c b/tools/perf/util/bpf_skel/bperf_cgroup.bpf.c
+index 5f8363311191..c22af4ec71ed 100644
+--- a/tools/perf/util/bpf_skel/bperf_cgroup.bpf.c
++++ b/tools/perf/util/bpf_skel/bperf_cgroup.bpf.c
+@@ -37,12 +37,23 @@ struct {
+ 	__uint(max_entries, 1);
+ } cgrp_ancestors SEC(".maps");
  
- static struct evsel *cgrp_switch;
- static struct bperf_cgroup_bpf *skel;
-+static struct perf_cpu_map *bperf_possible_cpus;
-+static int *bperf_cpu_to_slot;
-+static int bperf_cpu_to_slot_len;
+-// per-cpu event snapshots to calculate delta
++/**
++ * struct bperf_cpu_state - Per-CPU scratch and previous counter snapshots.
++ * @anc:  Monitored ancestor cgroups for the current cgroup switch.
++ * @prev: Last observed perf_event values per event index (for delta calc).
++ */
++struct bperf_cpu_state {
++	struct bperf_cgrp_ancestors anc;
++	struct bpf_perf_event_value prev[BPERF_CGROUP__MAX_EVENTS];
++};
 +
-+static void bperf_cgrp__free_cpu_slots(void)
++/* per-cpu scratch state and previous event readings (single entry) */
+ struct {
+ 	__uint(type, BPF_MAP_TYPE_PERCPU_ARRAY);
+ 	__uint(key_size, sizeof(__u32));
+-	__uint(value_size, sizeof(struct bpf_perf_event_value));
+-} prev_readings SEC(".maps");
++	__uint(value_size, sizeof(struct bperf_cpu_state));
++	__uint(max_entries, 1);
++} cpu_state SEC(".maps");
+ 
+ // aggregated event values for each cgroup (per-cpu)
+ // will be read from the user-space
+@@ -296,65 +307,95 @@ static __noinline __u32 get_cgroup_ancestors(struct bperf_cgrp_ancestors *out,
+ 	}
+ }
+ 
++static __always_inline void
++process_event(struct bperf_cpu_state *state, __u32 cgrp_cnt,
++	      __u32 base, __u32 idx)
 +{
-+	free(bperf_cpu_to_slot);
-+	bperf_cpu_to_slot = NULL;
-+	bperf_cpu_to_slot_len = 0;
-+	perf_cpu_map__put(bperf_possible_cpus);
-+	bperf_possible_cpus = NULL;
++	struct bpf_perf_event_value val, delta, *prev_val, *cgrp_val;
++	__u32 c, key, cgrp;
++	long err;
++
++	if (idx >= BPERF_CGROUP__MAX_EVENTS)
++		return;
++
++	/* read from global perf_event array */
++	err = bpf_perf_event_read_value(&events, base + idx, &val, sizeof(val));
++	if (err)
++		return;
++
++	prev_val = &state->prev[idx];
++	if (cgrp_cnt) {
++		delta.counter = val.counter - prev_val->counter;
++		delta.enabled = val.enabled - prev_val->enabled;
++		delta.running = val.running - prev_val->running;
++
++		for (c = 0; c < BPERF_CGROUP__MAX_LEVELS; c++) {
++			barrier_var(c);
++			if (c >= cgrp_cnt)
++				break;
++
++			cgrp = state->anc.idx[c];
++
++			/* aggregate the result by cgroup */
++			key = cgrp * num_events + idx;
++			cgrp_val = bpf_map_lookup_elem(&cgrp_readings, &key);
++			if (cgrp_val) {
++				cgrp_val->counter += delta.counter;
++				cgrp_val->enabled += delta.enabled;
++				cgrp_val->running += delta.running;
++			}
++		}
++	}
++
++	*prev_val = val;
 +}
 +
 +/*
-+ * Cache the possible-CPU map matching the dense for_each_possible_cpu() slot
-+ * order returned by full-map bpf_map_lookup_elem() on PERCPU_ARRAY maps, plus
-+ * an O(1) logical-CPU-to-slot lookup table for bperf_cgrp__read().
++ * Global BPF subprog wrapper kept out-of-line so the legacy 128-event bounded
++ * loop stays within the BPF verifier instruction limit under clang and bpf-gcc.
 + */
-+static int bperf_cgrp__init_cpu_slots(void)
++__noinline int bperf_process_event_legacy(struct bperf_cpu_state *state,
++					  __u64 base, __u64 idx)
 +{
-+	struct perf_cpu_map *cpus = NULL;
-+	struct perf_cpu cpu;
-+	char *buf = NULL;
-+	size_t size;
-+	int max_cpu = -1, slot;
-+	unsigned int idx;
++	__u32 cgrp_cnt;
 +
-+	bperf_cgrp__free_cpu_slots();
++	if (!state || idx >= BPERF_CGROUP__MAX_EVENTS)
++		return 0;
 +
-+	if (!sysfs__read_str("devices/system/cpu/possible", &buf, &size)) {
-+		cpus = perf_cpu_map__new(buf);
-+		free(buf);
-+	}
-+	if (!cpus) {
-+		char fallback[32];
-+		int nr = cpu__max_cpu().cpu;
++	cgrp_cnt = state->anc.cnt;
++	if (cgrp_cnt > BPERF_CGROUP__MAX_LEVELS)
++		cgrp_cnt = BPERF_CGROUP__MAX_LEVELS;
 +
-+		if (nr > 0) {
-+			snprintf(fallback, sizeof(fallback), "0-%d", nr - 1);
-+			cpus = perf_cpu_map__new(fallback);
-+		}
-+	}
-+	if (!cpus || perf_cpu_map__nr(cpus) <= 0) {
-+		perf_cpu_map__put(cpus);
-+		return -ENOMEM;
-+	}
-+
-+	perf_cpu_map__for_each_cpu(cpu, idx, cpus) {
-+		if (cpu.cpu > max_cpu)
-+			max_cpu = cpu.cpu;
-+	}
-+	if (max_cpu < 0) {
-+		perf_cpu_map__put(cpus);
-+		return -EINVAL;
-+	}
-+
-+	bperf_cpu_to_slot = malloc((max_cpu + 1) * sizeof(*bperf_cpu_to_slot));
-+	if (!bperf_cpu_to_slot) {
-+		perf_cpu_map__put(cpus);
-+		return -ENOMEM;
-+	}
-+	bperf_cpu_to_slot_len = max_cpu + 1;
-+	for (slot = 0; slot < bperf_cpu_to_slot_len; slot++)
-+		bperf_cpu_to_slot[slot] = -1;
-+
-+	perf_cpu_map__for_each_cpu(cpu, idx, cpus) {
-+		if (cpu.cpu >= 0)
-+			bperf_cpu_to_slot[cpu.cpu] = (int)idx;
-+	}
-+
-+	bperf_possible_cpus = cpus;
++	process_event(state, cgrp_cnt, (__u32)base, (__u32)idx);
 +	return 0;
 +}
 +
-+static inline int bperf_cgrp__cpu_slot(struct perf_cpu cpu)
-+{
-+	if (cpu.cpu < 0 || cpu.cpu >= bperf_cpu_to_slot_len)
-+		return -1;
-+	return bperf_cpu_to_slot[cpu.cpu];
-+}
- 
- #define FD(evt, cpu) (*(int *)xyarray__entry(evt->core.fd, cpu, 0))
- 
-@@ -118,12 +201,17 @@ static int bperf_load_program(struct evlist *evlist)
- 	}
- 	num_events = evlist__nr_entries(evlist) / nr_cgroups;
- 
-+	err = bperf_cgrp__init_cpu_slots();
-+	if (err)
-+		return err;
-+
- 	test_max_events_program_load();
- 
- 	skel = bperf_cgroup_bpf__open();
- 	if (!skel) {
- 		pr_err("Failed to open cgroup skeleton\n");
--		return -1;
-+		err = -1;
-+		goto out;
- 	}
- 	setup_rodata(skel, evlist__nr_entries(evlist));
- 
-@@ -227,6 +315,8 @@ static int bperf_load_program(struct evlist *evlist)
- 	}
- 
- out:
-+	if (err)
-+		bperf_cgrp__free_cpu_slots();
- 	return err;
- }
- 
-@@ -297,7 +387,7 @@ static int bperf_cgrp__disable(struct evsel *evsel)
- static int bperf_cgrp__read(struct evsel *evsel)
+ static __always_inline int bperf_cgroup_count(bool allow_insert)
  {
- 	struct evlist *evlist = evsel->evlist;
--	int total_cpus = cpu__max_cpu().cpu;
-+	int nr_possible;
- 	struct perf_counts_values *counts;
- 	struct bpf_perf_event_value *values;
- 	int reading_map_fd, err = 0;
-@@ -305,9 +395,14 @@ static int bperf_cgrp__read(struct evsel *evsel)
- 	if (evsel->core.idx)
- 		return 0;
- 
-+	nr_possible = bperf_possible_cpus ?
-+		      perf_cpu_map__nr(bperf_possible_cpus) : 0;
-+	if (!bperf_possible_cpus || nr_possible <= 0)
-+		return -EINVAL;
+ 	register __u32 idx = 0;  /* to have it in a register to pass BPF verifier */
+-	register __u32 c = 0;
+-	struct bpf_perf_event_value val, delta, *prev_val, *cgrp_val;
++	__u32 zero = 0;
+ 	__u32 cpu = bpf_get_smp_processor_id();
+ 	__u32 base = cpu * num_events;
+-	struct bperf_cgrp_ancestors anc = {};
++	struct bperf_cpu_state *state;
+ 	__u32 cgrp_cnt = 0;
+-	__u32 key, cgrp;
+-	long err;
 +
- 	bperf_cgrp__sync_counters(evsel->evlist);
++	state = bpf_map_lookup_elem(&cpu_state, &zero);
++	if (!state)
++		return 0;
  
--	values = calloc(total_cpus, sizeof(*values));
-+	values = calloc(nr_possible, sizeof(*values));
- 	if (values == NULL)
- 		return -ENOMEM;
- 
-@@ -326,10 +421,15 @@ static int bperf_cgrp__read(struct evsel *evsel)
- 		}
- 
- 		perf_cpu_map__for_each_cpu(cpu, i, evsel->core.cpus) {
-+			int slot = bperf_cgrp__cpu_slot(cpu);
-+
-+			if (slot < 0)
-+				continue;
-+
- 			counts = perf_counts(evsel->counts, i, 0);
--			counts->val = values[cpu.cpu].counter;
--			counts->ena = values[cpu.cpu].enabled;
--			counts->run = values[cpu.cpu].running;
-+			counts->val = values[slot].counter;
-+			counts->ena = values[slot].enabled;
-+			counts->run = values[slot].running;
- 		}
+ 	if (enabled) {
+-		cgrp_cnt = get_cgroup_ancestors(&anc, allow_insert);
++		cgrp_cnt = get_cgroup_ancestors(&state->anc, allow_insert);
+ 		if (cgrp_cnt > BPERF_CGROUP__MAX_LEVELS)
+ 			cgrp_cnt = BPERF_CGROUP__MAX_LEVELS;
  	}
++	state->anc.cnt = cgrp_cnt;
  
-@@ -345,6 +445,7 @@ static int bperf_cgrp__destroy(struct evsel *evsel)
+ 	for ( ; idx < BPERF_CGROUP__MAX_EVENTS; idx++) {
++		barrier_var(idx);
+ 		if (idx == num_events)
+ 			break;
  
- 	bperf_cgroup_bpf__destroy(skel);
- 	evsel__put(cgrp_switch);  // it'll destroy on_switch progs too
-+	bperf_cgrp__free_cpu_slots();
- 
+-		/* XXX: do not pass idx directly (for verifier) */
+-		key = idx;
+-		/* this is per-cpu array for diff */
+-		prev_val = bpf_map_lookup_elem(&prev_readings, &key);
+-		if (!prev_val)
+-			continue;
+-
+-		/* read from global perf_event array */
+-		key = base + idx;
+-		err = bpf_perf_event_read_value(&events, key, &val, sizeof(val));
+-		if (err)
+-			continue;
+-
+-		if (enabled && cgrp_cnt > 0) {
+-			delta.counter = val.counter - prev_val->counter;
+-			delta.enabled = val.enabled - prev_val->enabled;
+-			delta.running = val.running - prev_val->running;
+-
+-			for (c = 0; c < BPERF_CGROUP__MAX_LEVELS; c++) {
+-				barrier_var(c);
+-				if (c >= cgrp_cnt)
+-					break;
+-
+-				cgrp = anc.idx[c];
+-
+-				/* aggregate the result by cgroup */
+-				key = cgrp * num_events + idx;
+-				cgrp_val = bpf_map_lookup_elem(&cgrp_readings, &key);
+-				if (cgrp_val) {
+-					cgrp_val->counter += delta.counter;
+-					cgrp_val->enabled += delta.enabled;
+-					cgrp_val->running += delta.running;
+-				}
+-			}
+-		}
+-
+-		*prev_val = val;
++		bperf_process_event_legacy(state, base, idx);
+ 	}
  	return 0;
  }
 -- 
