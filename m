@@ -1,60 +1,47 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797281403;
-	b=N/nZ2ymiHEE63cYWGA1aHnBBrMDXK5N5hdm61h2H0Ttj7t4Z4ZiuSqJUbHlKzzCI/mL4
-	 chVx+g8KkMBJnrNh8kiui8DZjoneW5q5QNoX6NKxNm9QwrHhnIrW4jo+kfqRkmNyszDo1
-	 p++nbIu1MLgLCN6V3WhJtyFrHPcanREXfqSZ1pDFsicpg2lHDgEd+Ft2cP3B/Xyb3AwFL
-	 nGWqJ4mpgSr2Msf9HBi3ZNfu+Ka5ugBW8ajcs1qvnkZjEp9vChyybEVaOdENliKl74BtG
-	 ZpIQOsxj4If/4d3B8IOrdLORDIIjzaxvvySwB+JVCAXqe7g7M/VNoovOE9EdST3M7DA==
+	t=1797281414;
+	b=qiXWsMpEqs7/1RaeotVuAmTFuapWK/c3Eww5POdyOu0KS4HhalIehiTU2ovxWlCZGUg+
+	 BryGUyeNRdnXY9L7UPIN/ifUkhFmC+rSpjdSPbYjSTPB4I0TbFmA3t6UQXuNuMz1z+RY+
+	 vXtCw49xC6eS1zD9+NxoOfEvYUIHJVGt+VhDkJcYGwWwDMhcgExkVXTkBrumNB6OJpDpr
+	 4korqVaWL1/GxbR3J57tY60wKt9dkBd2URh+rLlaOQJpgfeijWo5dDguhJvMFz4u4l7WD
+	 NVUpMtuBRnyNjzasS2iEcoN4aTlFbOn2ZwenXMYp/jklep+9xJMnqxEQ41f7CLJHi9g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797281403;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=Pp8UQ4xDWfJHH8EoIOpcldHmLFL7Q6NWvZKjcnikdh8=;
-	b=ypEhffPQswEIbOg6YxwFCRZW3pzESN5fbX4Ttz/U44Vj5K2IJ4sdTLjKTHwDXVYlCOxZ
-	 ceOPI/0PpX1t/YT0xBDAxlc213xgXazjh8EWNxYxrqP9cPJgPF4m4LWqOQbEHbCmDiwMl
-	 3amOCRgWouPhMBCj08ULm951T37/5Qfkwi6hY/A+lXwwWnOJf3XOIdXRqfj2Nxaz3zM7m
-	 gGZQLn3KRrxntbUnFNL601q/36zPWWoToL0Wow6rm3SlPejzinK1Adizdpt6tHTlgaKjf
-	 JcG7RxeoMibEZGbYnAn3Sn99sPwsceWlb/HGVzJSG7PTazcAcOZSjpRL2qotW6YILfg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797281414;
+	h=Received:DKIM-Signature:Message-ID:Date:MIME-Version:User-Agent:
+	 Subject:To:Cc:References:From:Content-Language:In-Reply-To:
+	 Content-Type:Content-Transfer-Encoding;
+	bh=euioQZ5seIvbm6E7qmCMhd6npyCtaXAj3YuAAJfZVKU=;
+	b=xc5xYt+bCc+26GpZqJW0+ttWje0iestvjf73DVgkPB/aC0Ra40Ey/i8gAgZkagZKQZbd
+	 TomYVTLF3UFa9DmGWfPPexurEuIP7ZJQY2W5Xj0IVxQqTZ4jHWGv3zIn4grMvgC4LwM4l
+	 1rlYJB/oyj6E6dJAg8w1ViGz0nZ+8aXBsCS2JuWDLzncqCouJkqigDGxICYQBt7bwCeq9
+	 +rIPhwkaM27K9DvxYDR5OB0Gyw1kNL6G13uffJM6YGVhMQRc0AEHteB/fngAuIygtWb/P
+	 4dzEw4/fP9EfZTxoyM2gjjh+cGhye77mDxYKOCdFcO4Fo4kUYCiKDHn15siM/iMnblg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=OipoAx7q;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Jvj74A89;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4C8AC606A31D;
-	Mon, 14 Dec 2026 20:50:03 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 134A9606A31D;
+	Mon, 14 Dec 2026 20:50:14 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=OipoAx7q
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 05E5F1F00936;
-	Mon, 14 Dec 2026 20:50:01 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Jvj74A89
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 9A8291F01564;
+	Mon, 14 Dec 2026 20:50:12 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797281402;
-	bh=Pp8UQ4xDWfJHH8EoIOpcldHmLFL7Q6NWvZKjcnikdh8=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=OipoAx7qcEfqjqYo+jLV/OScK+f++J8OELvYM2fVrOccmxiyCCDyDj3Fxy1OVw9es
-	 o1U9cTRD3PxJsD3o0eVqI1pBMhrojdrCkz0cVu9gQ2R2EhqQFidk4ZNGHzMIXkt8VT
-	 zHxONbWGBPcxFcsV02fwj/hlcYxKDn7abK/LZNbWfLc/GFTjfcSrBga05kvm6k5DsU
-	 kKjKNeL0gE45I3OnS1lZtP575U0ArCtwUZe6CBybJTALzakaphCBSD7GeSA3G/3ohN
-	 7rEa4OojhjIxM1sYfsntNTiNBGw+Mj2LYb80nvYgVEsk5wwx68OMK03xY+0zyf3Wz/
-	 UDTHE1kXWmOLw==
-Date: Mon, 14 Dec 2026 12:50:00 -0800
-From: Josh Poimboeuf <jpoimboe@kernel.org>
-To: Ard Biesheuvel <ardb@kernel.org>
-Cc: x86@kernel.org, "Jason A . Donenfeld" <Jason@zx2c4.com>, 
-	Eric Biggers <ebiggers@kernel.org>, linux-kernel@vger.kernel.org, live-patching@vger.kernel.org, 
-	Peter Zijlstra <peterz@infradead.org>, Joe Lawrence <joe.lawrence@redhat.com>, 
-	Song Liu <song@kernel.org>, Catalin Marinas <catalin.marinas@arm.com>, 
-	Will Deacon <will@kernel.org>, linux-arm-kernel@lists.infradead.org, 
-	Mark Rutland <mark.rutland@arm.com>, Nathan Chancellor <nathan@kernel.org>, 
-	Nicolas Schier <nsc@kernel.org>, Herbert Xu <herbert@gondor.apana.org.au>, 
-	Miroslav Benes <mbenes@suse.cz>, Petr Mladek <pmladek@suse.com>
-Subject: Re: [PATCH v5 09/22] crypto: arm64: Move data to .rodata
-Message-ID: <ayBGqsQXvSn9X1B_@jpoimboe>
-References: <cover.1797232818.git.jpoimboe@kernel.org>
- <3485a8b7230a5d23eb51d1c3884085161be1be80.1797232818.git.jpoimboe@kernel.org>
- <5e4da3da-62f8-40db-9995-a54c28217795@app.fastmail.com>
+	s=k20260515; t=1797281413;
+	bh=euioQZ5seIvbm6E7qmCMhd6npyCtaXAj3YuAAJfZVKU=;
+	h=Date:Subject:To:Cc:References:From:In-Reply-To;
+	b=Jvj74A89tgIfbQdpT2ocgnv5s+yofnS6Kpyd8kDE14BnI9XJ3dgZ7f0PScQsygQJa
+	 47K3NXOCUdXVbujvRhtJUoG/gGWfKm0T5TRcNHAruI76WODDHmJFbhkk5HTLIsPfLu
+	 wMkciuspVlvtcGKPMFQYLtsztkpiL4b8SSh1TsHnhRu60ShIqK8sS0QYIR57nYrT8b
+	 RrFJ9k6iAfJMZSY2g2R2pEk7ivDtuRQwi4Jkr9ggeoHvbzatdClGd6qSEd1/nMD6ME
+	 mg9L52sEyIS8zr7NlIRKtI3tvaWloLoN02GT+Z79rBbL2zOBv7mzPviB7V1WtZJej9
+	 TiAFqCqvs8aQA==
+Message-ID: <e8903060-5276-4d5a-9050-4f8e6dee3f24@kernel.org>
+Date: Mon, 14 Dec 2026 21:50:10 +0100
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -64,59 +51,53 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
-Content-Disposition: inline
-In-Reply-To: <5e4da3da-62f8-40db-9995-a54c28217795@app.fastmail.com>
+User-Agent: Mozilla Thunderbird
+Subject: Re: [RFC PATCH] ACPI: x86: Override I2CD status on VAIO
+ VJFE69F11X-B0321H
+To: Davi <daviazevedopessanha@gmail.com>
+Cc: rafael@kernel.org, lenb@kernel.org, linux-acpi@vger.kernel.org,
+ linux-kernel@vger.kernel.org, heikki.krogerus@linux.intel.com
+References: <CAFvbL31N71EaUp8GLj8YLUyHAEstQvm8m-YkNdQ2=80cwxAR0g@mail.gmail.com>
+ <5a7cf04f-170c-4bd2-8597-f4dbd1b17bc5@kernel.org>
+ <CAFvbL30ERBFCh98LXnT6xMw_S82EZQOmMbgYMMj1yaBgV8F=6w@mail.gmail.com>
+From: Hans de Goede <hansg@kernel.org>
+Content-Language: en-US, nl
+In-Reply-To: <CAFvbL30ERBFCh98LXnT6xMw_S82EZQOmMbgYMMj1yaBgV8F=6w@mail.gmail.com>
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 7bit
 
-On Mon, Dec 14, 2026 at 01:14:45PM +0100, Ard Biesheuvel wrote:
-> (cc the other libcrypto co-maintainers)
-> 
-> Full thread for this patch starts at
-> 3485a8b7230a5d23eb51d1c3884085161be1be80.1797232818.git.jpoimboe@kernel.org
-> 
-> On Mon, 14 Dec 2026, at 08:28, Josh Poimboeuf wrote:
-> > Data embedded in .text pollutes i-cache and confuses objtool and other
-> > tools that try to disassemble it.  Move it to .rodata.
-> >
-> 
-> I agree with the patch in principle but this justification is bogus.
-> 
-> The data object in question is 64-byte aligned, so it never shares an
-> I-cache line with actual code.
-> 
-> As Peter also noted, the ELF psABI for AArch64 defines mapping symbols
-> that mark code and data regions in executable sections. Teaching
-> objtool to parse those seems like a more future proof approach here,
+Hi,
 
-In fact, patch 15 already does that (so technically this one isn't
-needed I believe)
-
-> rather than tweaking the code to placate the tool (which is something
-> we should really stop doing imho).
-
-This was not "placating the tool", this was intended to improve the code
-(bogus as the justification may have been).
-
-> However, I do agree that explicitly putting data in a code section
-> like this driver does is something that should be avoided, for the
-> mere reason that it does not *need* to be there (and who knows
-> which instructions those SHA constants disassemble to).
+On 14-Dec-26 21:44, Davi wrote:
+> Hi Hans,
 > 
-> As Will points out, touching the perlasm we incorporate from
-> OpenSSL/Cryptogams is best avoided in general, but there is prior
-> art for tweaks such as this one, so I don't think that is a
-> showstopper here.
+> Thank you for looking into this.
 > 
-> Given that this code is incorporated into the same module that
-> carries the generic fallback (since the SHA-2 instructions are
-> optional in the architecture), we might just as well replace
-> those references with sha256_K[]/sha512_K[] (assuming Eric is on
-> board with that) and move the #ifndef __KERNEL__ to the module's
-> own tables are omitted from the build.
+> I've generated the requested acpidump. It is ready for upload to
+> Bugzilla #2597506.
+> 
+> An additional update: the touchpad also fails under Windows 11.
 
-This code expects the data to be NULL-terminated, so unless we tweak the
-perlasm algorithms, we'd need to change sha256_K[] and sha512_K[] to be
-NULL-terminated (which should be fine AFAICT).
+Ah, ok well then the problem is likely broken bios settings.
 
--- 
-Josh
+Sometimes the layout of the bios settings in nvram changes
+after a bios update and the bios updated fails to clear nvram
+making a mess of things.
+
+The fix typically is to enter your bios setup screen (e.g.
+press F1, Del or Esc early during boot) and the select
+"load setup defaults", follow by "save and exit".
+
+If you need secure-boot disabled you may need to re-disable
+secureboot after this and sometimes yoy may also need to
+manually restore the boot order.
+
+Restoring the boot-order may involve needing to boot Fedora
+from a livecd and then run "efibootmgr -c" to re-add
+the Fedora EFI bootmgr entry.
+
+Regards,
+
+Hans
+
+
