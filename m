@@ -1,54 +1,72 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.167.197
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.167.200
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797273354;
-	b=JRwXvO864q7OSqP4l45i/p+EszkSbva745XiltCGkOa30dBRhF1XEMEZCAMQ5ap5/HXE
-	 PPl8Z8FxPhQJmAWfC7tJ6OIamXbnJX9s3Lbhyju9nr/sXeEezQjpCEkSVvd28t+pudanS
-	 khSJmV+53r18ZmR4MJO3BydHHV49RdzgVpd2iOICsIRl7o/5PFfSCHgjfglDCTb5Ayh2k
-	 UbP+ztAB0moulJB/NRT+Tos5ewNt3X1/CUWs+3GUFA/X19QnE2MGmtJBBKDqc7vUh/W1Q
-	 szzSO3MtLtJHVS/oIWO3VqeCkkemiMMhhn6xu6GFxK088d7gh9cwHxjhhLeq2sqv5Pw==
+	t=1797273374;
+	b=dtFAwnYUoYBbMGkwUDzrBO0J/pH88yKKvrcy/elTtbv1tHL5pQAlPArB6irxP/hcukGF
+	 Ck6GAm6zHWpbnJXyHBbMdHIO6ly6RLMSEQY/zj9oO1ovStgyVZJ9X3NpEppaXuHd7rJRP
+	 klGpGFlHd2S1JHuUsSIGFM9FxcAbkwOLUBzJ1KAchqk63N9er0MJAeB9xw58NowEfAkje
+	 WxYeTA8kN8h1jaPaWaxNHhYdAql4NyKcGyWRUMiQXgk/YMSoqAJ2LPD6i7TFPvt+Bc2ab
+	 DqJ1MAOkksKdkYp/4U05hVUTfQVXaHwiR4wkDkTDdcAuvS524wbQpeGm7DbY6e/XApg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797273354;
-	h=DMARC-Filter:Received:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
-	 X-Gm-Message-State:MIME-Version:X-Received:Date:
-	 X-Google-Appengine-App-Id:X-Google-Appengine-App-Id-Alias:Message-ID:
-	 Subject:From:To:Content-Type;
-	bh=zh2iHkJsa6dnvMsuBLdXfwpNQa4FSLZQ0eZozFcxkjE=;
-	b=QiNOB5cMMy0LTOmnBRptvVFiuSNXKoGyEjYjLvl0I3a4gB2cwzgDszliXAqKntA5wegI
-	 l6Yz8E8i+Yzdi6oKUgzIgGbcoLOLtbyfE4gyP8d5kRr9L5u/y/19m+p0E9/cnHPtLyW4x
-	 Ai6n4PTc2nUj4RkEI+O7Plr1ieX2oUi93ICkGEr2bsGe8jWufRLv98UUSHeBg1dI5SY09
-	 duLQpV3bg8eEYbiMrWxT4az0enVRubDD9fKejepySJrd7yyHWlips6ts7IQznBEV+DDFt
-	 WEolhDgOSyOxn5rbnA3Q+/PUUq/89qh1ux7BwWht/k6T1xD/J2Lw76fl17yfk1ZEddA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797273374;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Received:Date:Mime-Version:
+	 X-Mailer:Message-ID:Subject:From:To:Cc:Content-Type;
+	bh=BQGHTrJNnwo0OvViShAsufFhLE/Zx8Jh/bq7QLsz6YE=;
+	b=EPw6UROJBhWDkMe/Nn2puIZvM9Pvo4zpuxclw4OAbjEBjAmibm/fh2wze5d+Uk9oBT4T
+	 n/U9NvU74VyVJoszus4GKWbCa8JZi6hDHDFjXSE79dx40hXTU3VDUwTeHAyjv7pa6qm1m
+	 V43soC/K509I2Cic1mPlZdZsPcO/4LLn48HvU8dPo6u01fLlhZ/fU48c7GEH6qb/HAbwd
+	 jdahUloQD6kef9/WqA0iVoTiQmv5PGfm0OWmcRu5EzCVvM758SY5yiSYvse1CF6648uU7
+	 hwXq7GKPERZTEv+1lB+xM+ri5xgeHynevWUs5+UpY2ejpLJsMqbTiL5HGofE0QFwXfw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=fail header.from=syzkaller.appspotmail.com;
-	spf=pass smtp.mailfrom=M3KW2WVRGUFZ5GODRSRYTGD7.apphosting.bounces.google.com;
-	arc=none smtp.remote-ip=209.85.167.197
-Received: from mail-oi1-f197.google.com (mail-oi1-f197.google.com [209.85.167.197])
+	dmarc=pass header.from=google.com;
+	spf=pass smtp.mailfrom=flex--irogers.bounces.google.com;
+	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=ETqQor7U;
+	arc=none smtp.remote-ip=209.85.167.200
+Received: from mail-oi1-f200.google.com (mail-oi1-f200.google.com [209.85.167.200])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6FCD1606A31F
-	for <linux-kernel@vger.kernel.org>; Mon, 14 Dec 2026 18:35:54 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6FCD1606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=fail (p=none dis=none) header.from=syzkaller.appspotmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=M3KW2WVRGUFZ5GODRSRYTGD7.apphosting.bounces.google.com
-Received: by mail-oi1-f197.google.com with SMTP id 5614622812f47-4b37620eb73so4272458b6e.1
-        for <linux-kernel@vger.kernel.org>; Mon, 14 Dec 2026 10:35:54 -0800 (PST)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1E6ED606A31D
+	for <linux-kernel@vger.kernel.org>; Mon, 14 Dec 2026 18:36:13 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 1E6ED606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=flex--irogers.bounces.google.com
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=ETqQor7U
+Received: by mail-oi1-f200.google.com with SMTP id 5614622812f47-57fc242db57so2285798b6e.2
+        for <linux-kernel@vger.kernel.org>; Mon, 14 Dec 2026 10:36:13 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=google.com; s=20260707; t=1797273373; x=1797878173; darn=vger.kernel.org;
+        h=content-type:cc:to:from:subject:message-id:mime-version:date:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=BQGHTrJNnwo0OvViShAsufFhLE/Zx8Jh/bq7QLsz6YE=;
+        b=ETqQor7UnoCkKyaKP4at5GAFTpOnRDyWG35lRFgDDiy31bOka02ohRUcyF+qzd20Va
+         tV5qXP2YkqnpYyglAVs/9hZp1bRVCigY5XRnEOJwJYbFIqkTlPoiX95dyaA5TLslIpl6
+         YfE4YP6w26nos9KkOZuxuE3FC46RfMCNgGM9DkLwfMg5liBZhKP3pJ2trXm5g3ENDFyn
+         Ng1ROMaY1TXc2bJExab0DArJL6gbK/dztpFy8pCNpKGvym9mMGGUsr2IgeOBKab4rF5u
+         bh2R54Ps3JEBpdYFtRZtiA9Fg7GxyUQnvm9kNrj/LJxC60N/GwyzfFFXVf6FlTgYrXCC
+         Dpxw==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797273353; x=1797878153;
-        h=content-type:to:from:subject:message-id:date:mime-version
+        d=1e100.net; s=20260707; t=1797273373; x=1797878173;
+        h=content-type:cc:to:from:subject:message-id:mime-version:date
          :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=zh2iHkJsa6dnvMsuBLdXfwpNQa4FSLZQ0eZozFcxkjE=;
-        b=dCyv8cbApK/DI5l40CNV0vhu0K8Wp2vvJQ1J+lKPoL8uRA23XJALr+KsQRf00vegeA
-         CRzWCZOPRaq/8VG1+AlVHJ+fjcX0QCxNV3K6zgVX604n92/jty8PYZzQjupnZdqAnC0y
-         H+iHV+i3SdBZjSvBry5ri5xcfjx9f7SMzmAUgtQMPpb4IfdnnyukUBw6QJ6qVJ8TvceY
-         iaf0kFA+u4stFJW47p3g4Ao6DjhUzfRwDRmRZORhXVwh/pnyiV0DkXEkgFNJGfl4sbMT
-         SY1PSGja179OXe5KprexEnJbX5tPiGhhUmPB9OmS6OvFJU56647fVqIS0rBda32pe7mK
-         FO2A==
-X-Forwarded-Encrypted: i=1; AL+hErFmnV4tbl0ALDQcgbeMGsBje/agnju9RSqLDzH2AzokgtmMi0TX0Rsz7WX07BG7IcxyAq8eQk+oA/p26s8=@vger.kernel.org
-X-Gm-Message-State: APuU4Z9pAdMUyhlfnuEDVqPcDVwBXiBriVm9HTKAkLqcPAlD+KgjzvPo
-	7gsBBWqaUDKf9bHYxjqMwHW8+sKxCqhau5bA/vd0iPO+BXbWaQlgpiJjkYsHqIzoo6Y3Kldq0Wo
-	WnpXCjAivdDETxlUOAbR31TChTrNRjlx9rXl0PKiZ+dDjwJu1CTiysntfbIM=
+        bh=BQGHTrJNnwo0OvViShAsufFhLE/Zx8Jh/bq7QLsz6YE=;
+        b=suO77ptrc2FOtCrQcitZZVP8Ljp5JM1wtQsBK5Y4KEu/uFxOG5ku84ATKDMnVwnXzy
+         fiFzMq3/f+r5TNXoRlXpZHQNFY3L7CEFPaxJBkpY8V0hyChXTWUZHsXo58OvG/Uu+PQb
+         knp6A9M+B/nJtTgI8UNxRdVvNSCq3HipC0OWj263OxQ0ZFV/dCh/9aRwDZGIVhKtV5g5
+         mHFduoXC8G8J5Ll8J5S+EJ+0UJ0n4LjVDyJcqyE0WF2ssKL1NjB7/6Edo8Mol8k0zsWz
+         hjyf5rXsl+Ekb3waXKd+2JUXoeRdiHo1yTeNWXvHJtvNYLB/3ukFV1oaK9tU+GqWdi5F
+         7oGw==
+X-Forwarded-Encrypted: i=1; AL+hErFg+3XqqImztaYtvxns6Eo0qj+gt5tjKgj5w1iDfWQUTO7juQ0ryiuv71UaehGL0qrWH/tQ6UdZql6ZOSY=@vger.kernel.org
+X-Gm-Message-State: APuU4Z8+ox8CehDM64JjbZxHCIX62q7RU8+CIeBGu0+QiHHLLIvDan01
+	JliREj8xMjlKJVC2mvMrjfmlGmyQ3XNRtz2CJKH7PQaKuV/ti8iu8T7YzH0U16KqNYV2RNg2fNT
+	AvRmzUjr0kw==
+X-Received: from oibkm12-n2.prod.google.com ([2002:a05:6808:668c:20b0:502:5cd6:b03a])
+ (user=irogers job=prod-delivery.src-stubby-dispatcher) by 2002:a05:6808:1807:b0:4b9:a88b:888e
+ with SMTP id 5614622812f47-57fe9e33a43mr7484911b6e.36.1797273372820; Mon, 14
+ Dec 2026 10:36:12 -0800 (PST)
+Date: Mon, 14 Dec 2026 10:36:00 -0800
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -57,261 +75,223 @@ List-Subscribe: <mailto:linux-kernel+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
-X-Received: by 2002:a4a:ee0f:0:b0:71a:e7ba:8ae8 with SMTP id
- 006d021491bc7-71c5fa11a1dmr6685800eaf.1.1797273353506; Mon, 14 Dec 2026
- 10:35:53 -0800 (PST)
-Date: Mon, 14 Dec 2026 10:35:53 -0800
-X-Google-Appengine-App-Id: s~syzkaller
-X-Google-Appengine-App-Id-Alias: syzkaller
-Message-ID: <6b203709.a1cee5ca.f58e.01f8.GAE@google.com>
-Subject: [syzbot] [fs?] possible deadlock in uvcg_color_matching_b_transfer_characteristics_show
-From: syzbot <syzbot+d1b161ed093f317301cd@syzkaller.appspotmail.com>
-To: a.hindborg@kernel.org, k.opasiak@samsung.com, leitao@debian.org, 
-	linux-fsdevel@vger.kernel.org, linux-kernel@vger.kernel.org, 
-	nab@linux-iscsi.org, syzkaller-bugs@googlegroups.com
+Mime-Version: 1.0
+X-Mailer: git-send-email 2.56.1.987.g2ec0ab4260-goog
+Message-ID: <20261214183601.638975-1-irogers@google.com>
+Subject: [PATCH v3] perf pmu-events: Replace backup filename filters with git warning
+From: Ian Rogers <irogers@google.com>
+To: Peter Zijlstra <peterz@infradead.org>, Ingo Molnar <mingo@redhat.com>, 
+	Arnaldo Carvalho de Melo <acme@kernel.org>, Namhyung Kim <namhyung@kernel.org>
+Cc: Jiri Olsa <jolsa@kernel.org>, Adrian Hunter <adrian.hunter@intel.com>, 
+	James Clark <james.clark@linaro.org>, linux-perf-users@vger.kernel.org, 
+	linux-kernel@vger.kernel.org, Ian Rogers <irogers@google.com>
 Content-Type: text/plain; charset="UTF-8"
 
-Hello,
+Commit 16660006a740 ("perf pmu-events: Ignore backup and non-event JSON
+files in metric.py"), commit 2937df2a860c ("perf jevents: Replace ftw()
+with in-memory tree map and ignore backups"), and commit 112d990b7c28
+("perf build: Avoid copying pmu-events JSON files into OUTPUT") added
+hardcoded filename heuristics to skip multi-dot backup copies and git
+mergetool backup files ("*_{BACKUP,BASE,LOCAL,REMOTE}_<pid>.json").
 
-syzbot found the following issue on:
+As James Clark pointed out during review, hardcoded backup-filename
+patterns are fragile and incomplete compared to letting git report
+untracked files in a dirty worktree. Simplify the filtering and replace
+those heuristics with a git worktree warning:
+- Drop _MERGETOOL_BACKUP_RE and the multi-dot filename check from
+  metric.IsValidJsonFilename(), keeping only the minimal structural and
+  bisect guards (hidden dotfiles, os.path.isfile(), isinstance(data,
+  list), metricgroups.json, GENERATED_JSON_NAMES for leftover in-tree
+  generated files, and IsValidDirName()'s dot check so directory names
+  stay valid C identifiers in file_name_to_table_name()).
+- Drop the matching backup-filename -not -name clauses from
+  FIND_SRC_EXPR in tools/perf/pmu-events/Build.
+- Add _warn_untracked_files() in tools/perf/pmu-events/jevents.py to
+  query tracked files from the git index via "git ls-files -z -- <archs>"
+  when starting_dir is inside a git worktree (skipped for arch="none"
+  to avoid duplicate warnings, and silently doing nothing outside git
+  or when no files are tracked), and diff the exact set of source JSON
+  files collected by scan_arch_tree() (plus existing mapfile.csv files)
+  against that index set. Diffing against tracked paths avoids a second
+  working-tree walk, catches gitignored files and untracked directory
+  symlinks that scan_arch_tree() still compiles in, and matches
+  os.scandir()'s os.fsdecode() encoding.
 
-HEAD commit:    9c9253b2eda8 Merge branch 'for-next/core' into for-kernelci
-git tree:       https://git.kernel.org/pub/scm/linux/kernel/git/arm64/linux.git
-console output: https://syzkaller.appspot.com/x/log.txt?x=15123d6d580000
-kernel config:  https://syzkaller.appspot.com/x/.config?x=17a56a55036ef4ac
-dashboard link: https://syzkaller.appspot.com/bug?extid=d1b161ed093f317301cd
-compiler:       Debian clang version 22.1.8 (1~deb13u5), Debian LLD 22.1.8
-userspace arch: arm64
-C reproducer:   https://syzkaller.appspot.com/x/repro.c?x=16bea9bb580000
+For example, if an untracked backup file is left in the tree, jevents.py
+emits on stderr (truncating with "(and N more)" past five files):
 
-The issue was bisected by AI to:
+  Warning: untracked files in pmu-events/arch included in pmu-events.c:
+    x86/skylake/cache.bak.json
+    Remove stray/backup files or 'git add' new ones.
 
-commit d79d75b5c5182fd94225996db71e06f9cbc7faed
-Author: Krzysztof Opasiak <k.opasiak@samsung.com>
-Date:   Fri Dec 11 15:06:12 2015 +0000
-
-    fs: configfs: Add unlocked version of configfs_depend_item()
-
-reasoning:      https://syzkaller.appspot.com/ai_job?id=53526fbf-acc6-43b2-8859-1947674ebacd
-
-AI-generated root cause summary:
-Lockdep reports a false-positive circular locking dependency because configfs
-does not assign a distinct lockdep class to the configfs root inode
-(configfs_root), causing it to share the default superblock
-&sb->s_type->i_mutex_key class with removable non-default configfs directories.
-As a result, lockdep conflates configfs_depend_item_unlocked() locking
-configfs_root->i_rwsem (under tpg_instances_lock -> func_lock ->
-gadget_subsys.su_mutex) with vfs_rmdir()/configfs_rmdir() locking a removable
-directory's i_rwsem before acquiring frag->frag_sem, forming a spurious cycle
-with uvc_configfs attribute show() taking gadget_subsys.su_mutex under
-frag->frag_sem.
-
-full analysis:  https://syzkaller.appspot.com/x/ai_root_cause?x=d1b161ed093f317301cd
-
-IMPORTANT: if you fix the issue, please add the following tag to the commit:
-Reported-by: syzbot+d1b161ed093f317301cd@syzkaller.appspotmail.com
-
-The bisection result may be wrong.
-If you agree with it, please also add:
-Fixes: d79d75b5c518 ("fs: configfs: Add unlocked version of configfs_depend_item()")
-
-======================================================
-WARNING: possible circular locking dependency detected
-syzkaller #0 Not tainted
-------------------------------------------------------
-syz-executor904/5074 is trying to acquire lock:
-ffff80008a53ac28 (gadget_subsys.su_mutex){+.+.}-{4:4}, at: uvcg_color_matching_b_transfer_characteristics_show+0x54/0x120 drivers/usb/gadget/function/uvc_configfs.c:3052
-
-but task is already holding lock:
-ffff0000c38f7770 (&p->frag_sem){++++}-{4:4}, at: fill_read_buffer fs/configfs/file.c:66 [inline]
-ffff0000c38f7770 (&p->frag_sem){++++}-{4:4}, at: configfs_read_iter+0x18c/0x508 fs/configfs/file.c:88
-
-which lock already depends on the new lock.
-
-
-the existing dependency chain (in reverse order) is:
-
--> #4 (&p->frag_sem){++++}-{4:4}:
-       down_write_killable+0xb0/0x2d0 kernel/locking/rwsem.c:1643
-       configfs_rmdir+0x350/0x6b8 fs/configfs/dir.c:1543
-       vfs_rmdir+0x354/0x5e4 fs/namei.c:5533
-       filename_rmdir+0x208/0x3fc fs/namei.c:5590
-       __do_sys_unlinkat fs/namei.c:5765 [inline]
-       __se_sys_unlinkat fs/namei.c:5758 [inline]
-       __arm64_sys_unlinkat+0xcc/0x108 fs/namei.c:5758
-       __invoke_syscall arch/arm64/kernel/syscall.c:35 [inline]
-       invoke_syscall+0x98/0x244 arch/arm64/kernel/syscall.c:49
-       el0_svc_common+0xec/0x23c arch/arm64/kernel/syscall.c:121
-       do_el0_svc+0x4c/0x5c arch/arm64/kernel/syscall.c:140
-       el0_svc+0x60/0x1d8 arch/arm64/kernel/entry-common.c:797
-       el0t_64_sync_handler+0x44/0x104 arch/arm64/kernel/entry-common.c:816
-       el0t_64_sync+0x198/0x19c arch/arm64/kernel/entry.S:606
-
--> #3 (&sb->s_type->i_mutex_key#22){+.+.}-{4:4}:
-       down_write+0xac/0x2a8 kernel/locking/rwsem.c:1631
-       inode_lock include/linux/fs.h:1027 [inline]
-       configfs_depend_item_unlocked+0x154/0x344 fs/configfs/dir.c:1268
-       usbg_make_tpg+0x218/0x4a0 drivers/usb/gadget/function/f_tcm.c:1701
-       target_fabric_make_tpg+0x98/0x518 drivers/target/target_core_fabric_configfs.c:947
-       configfs_mkdir+0x374/0x7d4 fs/configfs/dir.c:1369
-       vfs_mkdir+0x2ec/0x4cc fs/namei.c:5428
-       filename_mkdirat+0x228/0x420 fs/namei.c:5461
-       __do_sys_mkdirat fs/namei.c:5482 [inline]
-       __se_sys_mkdirat fs/namei.c:5479 [inline]
-       __arm64_sys_mkdirat+0x9c/0xc0 fs/namei.c:5479
-       __invoke_syscall arch/arm64/kernel/syscall.c:35 [inline]
-       invoke_syscall+0x98/0x244 arch/arm64/kernel/syscall.c:49
-       el0_svc_common+0xec/0x23c arch/arm64/kernel/syscall.c:121
-       do_el0_svc+0x4c/0x5c arch/arm64/kernel/syscall.c:140
-       el0_svc+0x60/0x1d8 arch/arm64/kernel/entry-common.c:797
-       el0t_64_sync_handler+0x44/0x104 arch/arm64/kernel/entry-common.c:816
-       el0t_64_sync+0x198/0x19c arch/arm64/kernel/entry.S:606
-
--> #2 (tpg_instances_lock){+.+.}-{4:4}:
-       __mutex_lock_common kernel/locking/mutex.c:646 [inline]
-       __mutex_lock+0x164/0x10b8 kernel/locking/mutex.c:821
-       mutex_lock_nested+0x24/0x30 kernel/locking/mutex.c:874
-       tcm_alloc_inst+0x6c/0x190 drivers/usb/gadget/function/f_tcm.c:2696
-       try_get_usb_function_instance+0xe4/0x164 drivers/usb/gadget/functions.c:28
-       usb_get_function_instance+0x24/0xb0 drivers/usb/gadget/functions.c:44
-       function_make+0x110/0x300 drivers/usb/gadget/configfs.c:626
-       configfs_mkdir+0x374/0x7d4 fs/configfs/dir.c:1369
-       vfs_mkdir+0x2ec/0x4cc fs/namei.c:5428
-       filename_mkdirat+0x228/0x420 fs/namei.c:5461
-       __do_sys_mkdirat fs/namei.c:5482 [inline]
-       __se_sys_mkdirat fs/namei.c:5479 [inline]
-       __arm64_sys_mkdirat+0x9c/0xc0 fs/namei.c:5479
-       __invoke_syscall arch/arm64/kernel/syscall.c:35 [inline]
-       invoke_syscall+0x98/0x244 arch/arm64/kernel/syscall.c:49
-       el0_svc_common+0xec/0x23c arch/arm64/kernel/syscall.c:121
-       do_el0_svc+0x4c/0x5c arch/arm64/kernel/syscall.c:140
-       el0_svc+0x60/0x1d8 arch/arm64/kernel/entry-common.c:797
-       el0t_64_sync_handler+0x44/0x104 arch/arm64/kernel/entry-common.c:816
-       el0t_64_sync+0x198/0x19c arch/arm64/kernel/entry.S:606
-
--> #1 (func_lock){+.+.}-{4:4}:
-       __mutex_lock_common kernel/locking/mutex.c:646 [inline]
-       __mutex_lock+0x164/0x10b8 kernel/locking/mutex.c:821
-       mutex_lock_nested+0x24/0x30 kernel/locking/mutex.c:874
-       try_get_usb_function_instance+0x38/0x164 drivers/usb/gadget/functions.c:18
-       usb_get_function_instance+0x24/0xb0 drivers/usb/gadget/functions.c:44
-       function_make+0x110/0x300 drivers/usb/gadget/configfs.c:626
-       configfs_mkdir+0x374/0x7d4 fs/configfs/dir.c:1369
-       vfs_mkdir+0x2ec/0x4cc fs/namei.c:5428
-       filename_mkdirat+0x228/0x420 fs/namei.c:5461
-       __do_sys_mkdirat fs/namei.c:5482 [inline]
-       __se_sys_mkdirat fs/namei.c:5479 [inline]
-       __arm64_sys_mkdirat+0x9c/0xc0 fs/namei.c:5479
-       __invoke_syscall arch/arm64/kernel/syscall.c:35 [inline]
-       invoke_syscall+0x98/0x244 arch/arm64/kernel/syscall.c:49
-       el0_svc_common+0xec/0x23c arch/arm64/kernel/syscall.c:121
-       do_el0_svc+0x4c/0x5c arch/arm64/kernel/syscall.c:140
-       el0_svc+0x60/0x1d8 arch/arm64/kernel/entry-common.c:797
-       el0t_64_sync_handler+0x44/0x104 arch/arm64/kernel/entry-common.c:816
-       el0t_64_sync+0x198/0x19c arch/arm64/kernel/entry.S:606
-
--> #0 (gadget_subsys.su_mutex){+.+.}-{4:4}:
-       check_prev_add kernel/locking/lockdep.c:3209 [inline]
-       check_prevs_add kernel/locking/lockdep.c:3328 [inline]
-       validate_chain kernel/locking/lockdep.c:3952 [inline]
-       __lock_acquire+0x1660/0x2b08 kernel/locking/lockdep.c:5288
-       lock_acquire+0x13c/0x320 kernel/locking/lockdep.c:5942
-       __mutex_lock_common kernel/locking/mutex.c:646 [inline]
-       __mutex_lock+0x164/0x10b8 kernel/locking/mutex.c:821
-       mutex_lock_nested+0x24/0x30 kernel/locking/mutex.c:874
-       uvcg_color_matching_b_transfer_characteristics_show+0x54/0x120 drivers/usb/gadget/function/uvc_configfs.c:3052
-       fill_read_buffer fs/configfs/file.c:68 [inline]
-       configfs_read_iter+0x234/0x508 fs/configfs/file.c:88
-       new_sync_read fs/read_write.c:473 [inline]
-       vfs_read+0x498/0x8c8 fs/read_write.c:554
-       ksys_read+0x12c/0x228 fs/read_write.c:696
-       __do_sys_read fs/read_write.c:705 [inline]
-       __se_sys_read fs/read_write.c:703 [inline]
-       __arm64_sys_read+0x84/0x98 fs/read_write.c:703
-       __invoke_syscall arch/arm64/kernel/syscall.c:35 [inline]
-       invoke_syscall+0x98/0x244 arch/arm64/kernel/syscall.c:49
-       el0_svc_common+0xec/0x23c arch/arm64/kernel/syscall.c:121
-       do_el0_svc+0x4c/0x5c arch/arm64/kernel/syscall.c:140
-       el0_svc+0x60/0x1d8 arch/arm64/kernel/entry-common.c:797
-       el0t_64_sync_handler+0x44/0x104 arch/arm64/kernel/entry-common.c:816
-       el0t_64_sync+0x198/0x19c arch/arm64/kernel/entry.S:606
-
-other info that might help us debug this:
-
-Chain exists of:
-  gadget_subsys.su_mutex --> &sb->s_type->i_mutex_key#22 --> &p->frag_sem
-
- Possible unsafe locking scenario:
-
-       CPU0                    CPU1
-       ----                    ----
-  rlock(&p->frag_sem);
-                               lock(&sb->s_type->i_mutex_key#22);
-                               lock(&p->frag_sem);
-  lock(gadget_subsys.su_mutex);
-
- *** DEADLOCK ***
-
-locks held by syz-executor904/5074: 2, on CPU#0:
- #0: ffff0000d22c3280 (&buffer->mutex){+.+.}-{4:4}, at: configfs_read_iter+0x78/0x508 fs/configfs/file.c:86
- #1: ffff0000c38f7770 (&p->frag_sem){++++}-{4:4}, at: fill_read_buffer fs/configfs/file.c:66 [inline]
- #1: ffff0000c38f7770 (&p->frag_sem){++++}-{4:4}, at: configfs_read_iter+0x18c/0x508 fs/configfs/file.c:88
-
-stack backtrace:
-CPU: 0 UID: 0 PID: 5074 Comm: syz-executor904 Not tainted syzkaller #0 PREEMPT 
-Hardware name: Google Google Compute Engine/Google Compute Engine, BIOS Google 11/06/2026
-Call trace:
- show_stack+0x2c/0x3c arch/arm64/kernel/stacktrace.c:499 (C)
- __dump_stack+0x30/0x40 lib/dump_stack.c:94
- dump_stack_lvl+0xd8/0x12c lib/dump_stack.c:120
- dump_stack+0x1c/0x28 lib/dump_stack.c:129
- print_circular_bug+0x328/0x330 kernel/locking/lockdep.c:2087
- check_noncircular+0x158/0x174 kernel/locking/lockdep.c:2219
- check_prev_add kernel/locking/lockdep.c:3209 [inline]
- check_prevs_add kernel/locking/lockdep.c:3328 [inline]
- validate_chain kernel/locking/lockdep.c:3952 [inline]
- __lock_acquire+0x1660/0x2b08 kernel/locking/lockdep.c:5288
- lock_acquire+0x13c/0x320 kernel/locking/lockdep.c:5942
- __mutex_lock_common kernel/locking/mutex.c:646 [inline]
- __mutex_lock+0x164/0x10b8 kernel/locking/mutex.c:821
- mutex_lock_nested+0x24/0x30 kernel/locking/mutex.c:874
- uvcg_color_matching_b_transfer_characteristics_show+0x54/0x120 drivers/usb/gadget/function/uvc_configfs.c:3052
- fill_read_buffer fs/configfs/file.c:68 [inline]
- configfs_read_iter+0x234/0x508 fs/configfs/file.c:88
- new_sync_read fs/read_write.c:473 [inline]
- vfs_read+0x498/0x8c8 fs/read_write.c:554
- ksys_read+0x12c/0x228 fs/read_write.c:696
- __do_sys_read fs/read_write.c:705 [inline]
- __se_sys_read fs/read_write.c:703 [inline]
- __arm64_sys_read+0x84/0x98 fs/read_write.c:703
- __invoke_syscall arch/arm64/kernel/syscall.c:35 [inline]
- invoke_syscall+0x98/0x244 arch/arm64/kernel/syscall.c:49
- el0_svc_common+0xec/0x23c arch/arm64/kernel/syscall.c:121
- do_el0_svc+0x4c/0x5c arch/arm64/kernel/syscall.c:140
- el0_svc+0x60/0x1d8 arch/arm64/kernel/entry-common.c:797
- el0t_64_sync_handler+0x44/0x104 arch/arm64/kernel/entry-common.c:816
- el0t_64_sync+0x198/0x19c arch/arm64/kernel/entry.S:606
-
-
+Suggested-by: James Clark <james.clark@linaro.org>
+Link: https://lore.kernel.org/linux-perf-users/039d27d9-4385-43eb-ae07-3e903770b198@linaro.org/
 ---
-This report is generated by a bot. It may contain errors.
-See https://goo.gl/tpsmEJ for more information about syzbot.
-syzbot engineers can be reached at syzkaller@googlegroups.com.
+Changes in v3 (addressing Sashiko AI review on v2):
+https://lore.kernel.org/linux-perf-users/20261211223254.4134887-1-irogers@google.com/
+- Query tracked paths from the git index via "git ls-files -z -- *archs"
+  (returning early if empty) and diff included_files against tracked
+  rather than running "git ls-files --others --exclude-standard". This
+  avoids re-walking the working tree, catches gitignored files (e.g.
+  *.spdx.json, compile_commands.json, or global *.bak.json excludes) and
+  files reached through untracked directory symlinks, and uses
+  os.fsdecode() for exact matching with os.scandir() (converting via
+  errors='replace' only when formatting stderr).
+- Check os.path.isfile() before adding {arch}/mapfile.csv to
+  included_src_files.
 
-syzbot will keep track of this issue. See:
-https://goo.gl/tpsmEJ#status for how to communicate with syzbot.
-For information about bisection process see: https://goo.gl/tpsmEJ#ai-bisection
+Changes in v2 (addressing Sashiko AI review on v1):
+https://lore.kernel.org/linux-perf-users/20261211201727.3622792-1-irogers@google.com/
+- Collect the exact relative paths selected by scan_arch_tree() (plus
+  {arch}/mapfile.csv) so _warn_untracked_files() stays consistent with
+  depth, --model, os.path.isfile(), and --gen-dir filtering.
+- Keep metric.IsValidDirName()'s '.' check (and FIND_SRC_EXPR's
+  -not -path '$(SRC_DIR)/*.*/*') so dotted directory names cannot
+  produce invalid C identifiers in file_name_to_table_name().
 
-If the report is already addressed, let syzbot know by replying with:
-#syz fix: exact-commit-title
+Notes:
+- Per Documentation/process/coding-assistants.rst and
+  Documentation/process/generated-content.rst, this patch was drafted
+  with AI assistance from Jetski under the author's direction and
+  verified locally (libpmu-events.a, mypy-pmu-events,
+  pylint-pmu-events, metric_test.py, jevents_bad_key.sh, checkpatch.pl,
+  and untracked-file warning tests covering gitignored files, untracked
+  directory symlinks, non-UTF-8 filenames, --model filtering, >4-level
+  depth, non-hidden dangling symlinks, dotted directories, --gen-dir
+  vs. standalone extra-metrics.json, untracked copy inside a git repo,
+  >5-file truncation, arch="none", non-git directories, and missing git
+  binary).
 
-If you want to overwrite report's subsystems, reply with:
-#syz set subsystems: new-subsystem
-(See the list of subsystem names on the web dashboard)
+ tools/perf/pmu-events/Build      |  4 +--
+ tools/perf/pmu-events/jevents.py | 48 ++++++++++++++++++++++++++++++++
+ tools/perf/pmu-events/metric.py  | 13 ++-------
+ 3 files changed, 52 insertions(+), 13 deletions(-)
 
-If the report is a duplicate of another one, reply with:
-#syz dup: exact-subject-of-another-report
+diff --git a/tools/perf/pmu-events/Build b/tools/perf/pmu-events/Build
+index 8bcf7223ed73..1d5668d527b7 100644
+--- a/tools/perf/pmu-events/Build
++++ b/tools/perf/pmu-events/Build
+@@ -72,9 +72,7 @@ JEVENTS_FLAGS_STR := $(NO_JEVENTS):$(JEVENTS_ARCH):$(JEVENTS_MODEL):$(JEVENTS_CO
+ SRC_DIR		:= pmu-events/arch
+ GEN_DIR		:= $(OUTPUT)pmu-events/gen
+ FIND_SRC_EXPR	:= \( -type f -o -type l \) -not -name '.*' -not -path '*/.*' \
+-		   -not -path '$(SRC_DIR)/*.*/*' -not -name '*.*.json' \
+-		   -not -name '*_BACKUP_*.json' -not -name '*_BASE_*.json' \
+-		   -not -name '*_LOCAL_*.json' -not -name '*_REMOTE_*.json' \
++		   -not -path '$(SRC_DIR)/*.*/*' \
+ 		   -not -name 'legacy-cache.json' -not -name 'extra-metrics.json' \
+ 		   -not -name 'extra-metricgroups.json' \
+ 		   \( -name '*.json' -o -name '*.csv' \)
+diff --git a/tools/perf/pmu-events/jevents.py b/tools/perf/pmu-events/jevents.py
+index cd3286779799..83b6b6cef4aa 100755
+--- a/tools/perf/pmu-events/jevents.py
++++ b/tools/perf/pmu-events/jevents.py
+@@ -8,6 +8,7 @@ import importlib
+ import json
+ import metric
+ import os
++import subprocess
+ import sys
+ from typing import (Callable, Dict, NamedTuple, Optional, Sequence, Set, TextIO,
+                     Tuple)
+@@ -92,6 +93,39 @@ _valid_keys: Set[str] = {
+ }
+ 
+ 
++def _warn_untracked_files(starting_dir: str, archs: Sequence[str],
++                          included_files: Set[str]) -> None:
++  """Warn on stderr if any included files under starting_dir are untracked in git."""
++  if not archs or not included_files:
++    return
++  try:
++    result = subprocess.run(
++        ['git', '-C', os.path.abspath(starting_dir), 'ls-files', '-z',
++         '--', *archs],
++        stdout=subprocess.PIPE,
++        stderr=subprocess.DEVNULL,
++        check=False,
++    )
++  except OSError:
++    return
++  if result.returncode != 0 or not result.stdout:
++    return
++  tracked = {os.fsdecode(raw) for raw in result.stdout.split(b'\0') if raw}
++  untracked = sorted(included_files - tracked)
++  if untracked:
++    shown = ', '.join(
++        os.fsencode(p).decode('utf-8', errors='replace') for p in untracked[:5]
++    )
++    extra = f' (and {len(untracked) - 5} more)' if len(untracked) > 5 else ''
++    print(
++        f'Warning: untracked files in {starting_dir} included in '
++        f'pmu-events.c:\n'
++        f'  {shown}{extra}\n'
++        f"  Remove stray/backup files or 'git add' new ones.",
++        file=sys.stderr,
++    )
++
++
+ def _parents_match_model(parents: Sequence[str], model_arg: str) -> bool:
+   """Return True if directory components match the --model filter."""
+   if model_arg == 'all':
+@@ -2308,6 +2342,20 @@ struct pmu_table_entry {
+   for arch in archs:
+     scan_arch_tree(arch, f'{_args.starting_dir}/{arch}', (), skip_src_generated)
+ 
++  if _args.arch != 'none':
++    included_src_files: Set[str] = set()
++    for arch in archs:
++      for filename in arch_std_files[arch]:
++        included_src_files.add(f'{arch}/{filename}')
++      for parents, files in arch_model_files[arch].items():
++        prefix = '/'.join((arch,) + parents)
++        for filename in files:
++          included_src_files.add(f'{prefix}/{filename}')
++      if (arch not in ('common', 'test') and
++          os.path.isfile(f'{_args.starting_dir}/{arch}/mapfile.csv')):
++        included_src_files.add(f'{arch}/mapfile.csv')
++    _warn_untracked_files(_args.starting_dir, archs, included_src_files)
++
+   if _args.gen_dir:
+     if _args.gen_manifest or _args.gen_file:
+       gen_rel_paths: list[str] = []
+diff --git a/tools/perf/pmu-events/metric.py b/tools/perf/pmu-events/metric.py
+index 3328675a1fb0..e6e5bf506e9b 100644
+--- a/tools/perf/pmu-events/metric.py
++++ b/tools/perf/pmu-events/metric.py
+@@ -21,10 +21,6 @@ GENERATED_JSON_NAMES = frozenset({
+     'extra-metricgroups.json',
+ })
+ 
+-# Backup files created by git mergetool end in .json and would otherwise look
+-# like valid topic tables.
+-_MERGETOOL_BACKUP_RE = re.compile(r'_(?:BACKUP|BASE|LOCAL|REMOTE)_\d+\.json$')
+-
+ 
+ def IsValidDirName(name: str) -> bool:
+   """Return True if a directory under arch/ should be traversed."""
+@@ -32,16 +28,13 @@ def IsValidDirName(name: str) -> bool:
+ 
+ 
+ def IsValidJsonFilename(name: str, skip_generated: bool = False) -> bool:
+-  """Return True if filename looks like a PMU event/metric JSON table.
++  """Return True if filename is a non-hidden PMU event/metric JSON table.
+ 
+-  Skips hidden dotfiles (including Emacs '.#*' lockfiles), multi-dot backup
+-  copies (e.g. 'cache.bak.json', 'cache.orig.json'), git mergetool backups,
+-  and optionally generated filenames when scanning checked-in sources.
++  Skips hidden dotfiles (including Emacs '.#*' lockfiles) and optionally
++  generated filenames when scanning checked-in sources.
+   """
+   if name.startswith('.') or not name.endswith('.json'):
+     return False
+-  if name.count('.') != 1 or _MERGETOOL_BACKUP_RE.search(name):
+-    return False
+   if skip_generated and name in GENERATED_JSON_NAMES:
+     return False
+   return True
 
-If you want to undo deduplication, reply with:
-#syz undup
+base-commit: fa2e9e0dc1aa2df3815889cea0307bf73abc50a7
+-- 
+2.56.1.987.g2ec0ab4260-goog
+
