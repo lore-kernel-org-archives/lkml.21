@@ -1,55 +1,60 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=213.97.179.56
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=220.197.31.4
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797254758;
-	b=JBpb40wRUskH25+pj6P+tlVnAcwXwblM+bNUQsV8aRS0qFT+KOIphc8E3eNPJjV94g5G
-	 i61H08wKb4K9RGjNrtOzOsJ6obLQj30vj1pRpQaLLadGG4zgZNKnYWjyI+eGxRcsOLXTC
-	 /pJH14CSnlG028uUQRYu+aV6bxIKZ93tkT8yeDiIVnDCScYjN+0QC27zvEFfNLLncYPoK
-	 Fzorw+Pu/926RfoYYt3Wm+YB1PlO3+2NTq7Rl5W19Dej4IDHy/tvtJUdUHnhpmTwcqKpN
-	 RHVEZ1Wzy8lI1Bcb55XP8iaGmSMtNxgmq7vmvAKPaxNabf6Hkz71ajBdtnuRPtnubHg==
+	t=1797254762;
+	b=fXiyGJicLsRMTWLAH3Mt5zESVOvihCMWCphVfDuhuoLRw1DRW/vMe3Pf0wAReISoNw7b
+	 ypTEHGM9mjG6CpIm12SZJwNpdnkJf7MkHLb/qgE4fn+q0HS0Ng84mBFDHq3CButl7/H14
+	 TK96k8WxVmCL3vkS/l/UTssFnCDMHZuZjOo/QfVw730cfPYvDB6nj/GOaZbBol7Q90PWn
+	 yUcUzUJI2vGAIj9TZRc/GKiIWZYtaZkFRTmLdrcG1ZC7nhQCvSlRHQcYRTXda2+OxAHhR
+	 QX58+tPBsHFgH9VHdu+vXRJUhmQ+m6ZhMyUyRz2XiFZAI8pli6kdTNqkTzQmKmJYlKQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797254758;
-	h=DMARC-Filter:DKIM-Signature:Received:Message-ID:Date:MIME-Version:
-	 User-Agent:Subject:To:Cc:References:From:Content-Language:Autocrypt:
-	 In-Reply-To:Content-Type:Content-Transfer-Encoding;
-	bh=U4aeiKp8CdrNLLmhMqfgSQTPAGETIEr28P4DTLonui8=;
-	b=cg5H2cTqUEXOUeuTe1zBFwVzBieVGi82H4s9aMH/VtucHCmYt/+/qcq58eBWJbOJ5LVB
-	 QOYRRTpkOoaOEbg/JceP1ncD81fNCyMopS37WNcE1d9p4d5Wzi1wVjmFQaix8mv+gcy/E
-	 KWkh+vKEa6cQopnUmiyUISh26DusVhiIkQPD0LUYLrs27tzQ5aEIlfZddVP9CJ9aScjuu
-	 uHUvUkLXtgoNHdyUGnBRkwsmfoJHMiXjRR4BP1+uxX8Qi6GroDTlm7S1CTszYXLWe7lTd
-	 P7YV/x/mwz25HZTnVCnT6BtbDUy4I8Dwl2k84fFsTCJA9V5/O6k9WFCb8tlvHC3RJVg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797254762;
+	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
+	 Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding:
+	 X-CM-TRANSID:X-Coremail-Antispam:X-CM-SenderInfo;
+	bh=fUumSyOzmt2IKsUvCF1GhXKaK0TRzKiXUoQvzHMBcuA=;
+	b=rLwlgmtJHG3QfwcIRzpYqZTSIB4E8LLB4DR8mNZDM5eeMbfpPjFopDgzW2ZhVqPmEt+P
+	 lUAMarAahRhCHo2Na5tlF29RrFppydYC+huBEhe7zsp5btL3460yt43IkhtqtpJvRHu5D
+	 XDbKA/YLBOZuY9o7Z0p8uXZxriWUyGNjPbFXho98dk3EcREwCg234Sp01g20gpmagL0iC
+	 VfCWKekgVzl8FsU9PS28SxarNLNsbawPrlQlIQg3Vr0z28BeMnpV1UKuYT1/i/5p+OFdt
+	 Bg8xQirQ4ZLheWXFONGIy6CJZfFy1ASv7st3PN63Orkxp7REE0GXkSTqfX3U3i19rYw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=igalia.com;
-	spf=pass smtp.mailfrom=igalia.com;
-	dkim=pass header.d=igalia.com header.i=@igalia.com header.a=rsa-sha256 header.s=20170329 header.b=CJoL31Ke;
-	arc=none smtp.remote-ip=213.97.179.56
-Received: from fanzine2.igalia.com (fanzine2.igalia.com [213.97.179.56])
+	dmarc=pass header.from=163.com;
+	spf=pass smtp.mailfrom=163.com;
+	dkim=pass header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=JYnjeZLU;
+	arc=none smtp.remote-ip=220.197.31.4
+Received: from m16.mail.163.com (m16.mail.163.com [220.197.31.4])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange ECDHE (prime256v1) server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4FEC2606A327
-	for <linux-kernel@vger.kernel.org>; Mon, 14 Dec 2026 13:25:56 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4FEC2606A327
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=igalia.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=igalia.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E71C2606A31D;
+	Mon, 14 Dec 2026 13:25:59 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E71C2606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=163.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=163.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=igalia.com header.i=@igalia.com header.a=rsa-sha256 header.s=20170329 header.b=CJoL31Ke
-DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed; d=igalia.com;
-	s=20170329; h=Content-Transfer-Encoding:Content-Type:From:Cc:To:Subject:
-	MIME-Version:Date:Message-ID:From:Reply-To;
-	bh=U4aeiKp8CdrNLLmhMqfgSQTPAGETIEr28P4DTLonui8=; t=1797254756; x=2112614756; 
-	b=CJoL31KeR8Qh7h4x9BnFbwVNUGIFnsF9jbq4E/Ujr37Imr7EN94YiNRy7obNPmrop1q5O1ndikB
-	+eivlxblVjsy2reFZQI0X07jf92omhanwb2gQomGUMrTJVYjKdtVSZSuHYmxDPSSO6EWZsebOjB3l
-	c5LoqpLZ4X5p2a5RCnqUBDLPcCnwbYznNt+rYh523Mka9yaKA/nEBPrKeRJNLUL3Y+xMfz/WDtCta
-	4APGKRyDucnSCTId/dwOnIeBjLevgO5RaIJEA4pawSBZDP7KhRRimnXTGYdfzR1VW8oeHAfjyaFY9
-	vuSZKubbkEbvgJT+6VeGCK28d1a0weh7/vEg==;
-Received: from [179.105.94.163] (helo=[192.168.0.4])
-	by fanzine2.igalia.com with esmtpsa 
-	(Cipher TLS1.3:ECDHE_X25519__RSA_PSS_RSAE_SHA256__AES_128_GCM:128) (Exim)
-	(envelope-from <mcanal@igalia.com>)
-	id 1xd63p-00000005suD-2Gyo;
-	Mon, 14 Dec 2026 14:25:49 +0100
-Message-ID: <794fb425-48de-477b-9914-e1b6f8761f33@igalia.com>
-Date: Mon, 14 Dec 2026 10:25:43 -0300
+	dkim=pass (1024-bit key) header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=JYnjeZLU
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=163.com;
+	s=s110527; h=From:To:Subject:Date:Message-ID:MIME-Version; bh=fU
+	umSyOzmt2IKsUvCF1GhXKaK0TRzKiXUoQvzHMBcuA=; b=JYnjeZLUQzsnmm74Hq
+	CInOT2J4Qiok85nvHWfkK7CtnxAH8uchNADVzlVDJe3Zxu7JYC4HMQwdkvVSsgMo
+	LQjzKKl/WJLtVSyzGKBV635LWNLY00s/DrPDIT+nP0dFwUKqcSfJPzGk//nu0jwi
+	oD7NeaIOTPGXp9WMGnizRd++c=
+Received: from user-VMware-Virtual-Platform.localdomain (unknown [])
+	by gzsmtp5 (Coremail) with SMTP id QCgvCgAnqZJI7h9rstD7Lg--.36688S2;
+	Mon, 14 Dec 2026 21:25:29 +0800 (CST)
+From: Ziheng Wei <zihengw03@163.com>
+To: Satish Kharat <satishkh@cisco.com>,
+	Sesidhar Baddela <sebaddel@cisco.com>,
+	Karan Tilak Kumar <kartilak@cisco.com>,
+	"James E.J. Bottomley" <James.Bottomley@HansenPartnership.com>,
+	"Martin K. Petersen" <mkp@kernel.org>
+Cc: linux-scsi@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	stable@vger.kernel.org
+Subject: [PATCH] scsi: fnic: start notify timer after probe initialization succeeds
+Date: Mon, 14 Dec 2026 21:25:28 +0800
+Message-ID: <20261214132528.227838-1-zihengw03@163.com>
+X-Mailer: git-send-email 2.43.0
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -59,118 +64,62 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH 1/1] drm: use dmaengine API instead of raw function
- pointers
-To: Frank Li <Frank.li@oss.nxp.com>,
- Tomi Valkeinen <tomi.valkeinen@ideasonboard.com>,
- Maarten Lankhorst <maarten.lankhorst@linux.intel.com>,
- Maxime Ripard <mripard@kernel.org>, Thomas Zimmermann <tzimmermann@suse.de>,
- David Airlie <airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>,
- Dave Stevenson <dave.stevenson@raspberrypi.com>,
- Raspberry Pi Kernel Maintenance <kernel-list@raspberrypi.com>,
- "open list:DRM DRIVERS FOR TI OMAP" <dri-devel@lists.freedesktop.org>,
- open list <linux-kernel@vger.kernel.org>
-Cc: vkoul@kernel.org, imx@lists.linux.dev, Frank Li <Frank.Li@nxp.com>
-References: <20261002200620.230735-1-Frank.Li@oss.nxp.com>
- <axbafntxBDNxOrM6@lizhi-Precision-Tower-5810>
-From: =?UTF-8?Q?Ma=C3=ADra_Canal?= <mcanal@igalia.com>
-Content-Language: en-US
-Autocrypt: addr=mcanal@igalia.com; keydata=
- xsBNBGcCwywBCADgTji02Sv9zjHo26LXKdCaumcSWglfnJ93rwOCNkHfPIBll85LL9G0J7H8
- /PmEL9y0LPo9/B3fhIpbD8VhSy9Sqz8qVl1oeqSe/rh3M+GceZbFUPpMSk5pNY9wr5raZ63d
- gJc1cs8XBhuj1EzeE8qbP6JAmsL+NMEmtkkNPfjhX14yqzHDVSqmAFEsh4Vmw6oaTMXvwQ40
- SkFjtl3sr20y07cJMDe++tFet2fsfKqQNxwiGBZJsjEMO2T+mW7DuV2pKHr9aifWjABY5EPw
- G7qbrh+hXgfT+njAVg5+BcLz7w9Ju/7iwDMiIY1hx64Ogrpwykj9bXav35GKobicCAwHABEB
- AAHNIE1hw61yYSBDYW5hbCA8bWNhbmFsQGlnYWxpYS5jb20+wsCRBBMBCAA7FiEE+ORdfQEW
- dwcppnfRP/MOinaI+qoFAmcCwywCGwMFCwkIBwICIgIGFQoJCAsCBBYCAwECHgcCF4AACgkQ
- P/MOinaI+qoUBQgAqz2gzUP7K3EBI24+a5FwFlruQGtim85GAJZXToBtzsfGLLVUSCL3aF/5
- O335Bh6ViSBgxmowIwVJlS/e+L95CkTGzIIMHgyUZfNefR2L3aZA6cgc9z8cfow62Wu8eXnq
- GM/+WWvrFQb/dBKKuohfBlpThqDWXxhozazCcJYYHradIuOM8zyMtCLDYwPW7Vqmewa+w994
- 7Lo4CgOhUXVI2jJSBq3sgHEPxiUBOGxvOt1YBg7H9C37BeZYZxFmU8vh7fbOsvhx7Aqu5xV7
- FG+1ZMfDkv+PixCuGtR5yPPaqU2XdjDC/9mlRWWQTPzg74RLEw5sz/tIHQPPm6ROCACFls7A
- TQRnAsMsAQgAxTU8dnqzK6vgODTCW2A6SAzcvKztxae4YjRwN1SuGhJR2isJgQHoOH6oCItW
- Xc1CGAWnci6doh1DJvbbB7uvkQlbeNxeIz0OzHSiB+pb1ssuT31Hz6QZFbX4q+crregPIhr+
- 0xeDi6Mtu+paYprI7USGFFjDUvJUf36kK0yuF2XUOBlF0beCQ7Jhc+UoI9Akmvl4sHUrZJzX
- LMeajARnSBXTcig6h6/NFVkr1mi1uuZfIRNCkxCE8QRYebZLSWxBVr3h7dtOUkq2CzL2kRCK
- T2rKkmYrvBJTqSvfK3Ba7QrDg3szEe+fENpL3gHtH6h/XQF92EOulm5S5o0I+ceREwARAQAB
- wsB2BBgBCAAgFiEE+ORdfQEWdwcppnfRP/MOinaI+qoFAmcCwywCGwwACgkQP/MOinaI+qpI
- zQf+NAcNDBXWHGA3lgvYvOU31+ik9bb30xZ7IqK9MIi6TpZqL7cxNwZ+FAK2GbUWhy+/gPkX
- it2gCAJsjo/QEKJi7Zh8IgHN+jfim942QZOkU+p/YEcvqBvXa0zqW0sYfyAxkrf/OZfTnNNE
- Tr+uBKNaQGO2vkn5AX5l8zMl9LCH3/Ieaboni35qEhoD/aM0Kpf93PhCvJGbD4n1DnRhrxm1
- uEdQ6HUjWghEjC+Jh9xUvJco2tUTepw4OwuPxOvtuPTUa1kgixYyG1Jck/67reJzMigeuYFt
- raV3P8t/6cmtawVjurhnCDuURyhUrjpRhgFp+lW8OGr6pepHol/WFIOQEg==
-In-Reply-To: <axbafntxBDNxOrM6@lizhi-Precision-Tower-5810>
-Content-Type: text/plain; charset=UTF-8; format=flowed
 Content-Transfer-Encoding: 8bit
+X-CM-TRANSID:QCgvCgAnqZJI7h9rstD7Lg--.36688S2
+X-Coremail-Antispam: 1Uf129KBjvJXoW7Kry8JF1fCF4xXrWrJr1DZFb_yoW8ur15pF
+	Z8G3y5CayUW3y0v3WUGw10kry3Z3s3u34jkF4kJwnrJFnxCFyDJF47AFy7WF15GFZrGFy3
+	Zrn7tryUua1xJ37anT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
+	9KBjDUYxBIdaVFxhVjvjDU0xZFpf9x07jtL05UUUUU=
+X-CM-SenderInfo: p2lkv0ljzqjqqrwthudrp/xtbC7glwwGsf7kmAEAAA3U
 
+fnic_probe() calls fnic_notify_timer_start() before fnic_fdls_init(),
+fnic_scsi_drv_init(), and fnic_nvme_drv_init(). In MSI mode,
+fnic_notify_timer_start() arms fnic->notify_timer immediately, which
+queues fnic->link_work, re-arms itself, and can start FDLS discovery
+timers (such as iport.fabric.retry_timer).
 
-On 07/12/26 13:10, Frank Li wrote:
-> On Fri, Oct 02, 2026 at 04:06:19PM -0400, Frank.Li@oss.nxp.com wrote:
->> From: Frank Li <Frank.Li@nxp.com>
->>
->> Replace direct calls through dma_async_tx_descriptor and
->> dma_device function pointers with the proper dmaengine API
->> wrappers in vc4_dsi and omap_dmm_tiler.
->>
->> Assisted-by: LLM
->> Signed-off-by: Frank Li <Frank.Li@nxp.com>
->> ---
-> 
-> Anyone take care this patch, which impact the whole dmaengine cleanup
-> work.
+If fnic_scsi_drv_init() or fnic_nvme_drv_init() subsequently fails, the
+error unwind path frees interrupts and kfree(fnic) without stopping the
+timer or pending work, causing use-after-free. Calling
+fnic_notify_timer_start() before fnic_fdls_init() also starts link event
+handling before FDLS state and host setup complete.
 
-If someone from the OMAP folks acks the patch, I can push it to drm-
-misc-next.
+Move fnic_notify_timer_start() to after vnic_intr_unmask(), once all
+fallible initialization steps in fnic_probe() have succeeded.
 
-Best regards,
-- Maíra
+Compile-tested only on x86_64.
 
-> 
-> Frank
-> 
->>   drivers/gpu/drm/omapdrm/omap_dmm_tiler.c | 2 +-
->>   drivers/gpu/drm/vc4/vc4_dsi.c            | 8 +++-----
->>   2 files changed, 4 insertions(+), 6 deletions(-)
->>
->> diff --git a/drivers/gpu/drm/omapdrm/omap_dmm_tiler.c b/drivers/gpu/drm/omapdrm/omap_dmm_tiler.c
->> index a2c702b831a7c..c5dd350f937f4 100644
->> --- a/drivers/gpu/drm/omapdrm/omap_dmm_tiler.c
->> +++ b/drivers/gpu/drm/omapdrm/omap_dmm_tiler.c
->> @@ -87,7 +87,7 @@ static int dmm_dma_copy(struct dmm *dmm, dma_addr_t src, dma_addr_t dst)
->>   		return -EIO;
->>   	}
->>
->> -	cookie = tx->tx_submit(tx);
->> +	cookie = dmaengine_submit(tx);
->>   	if (dma_submit_error(cookie)) {
->>   		dev_err(dmm->dev, "Failed to do DMA tx_submit\n");
->>   		return -EIO;
->> diff --git a/drivers/gpu/drm/vc4/vc4_dsi.c b/drivers/gpu/drm/vc4/vc4_dsi.c
->> index 0148f2befed14..b1626c2d3a582 100644
->> --- a/drivers/gpu/drm/vc4/vc4_dsi.c
->> +++ b/drivers/gpu/drm/vc4/vc4_dsi.c
->> @@ -628,16 +628,14 @@ dsi_dma_workaround_write(struct vc4_dsi *dsi, u32 offset, u32 val)
->>
->>   	*dsi->reg_dma_mem = val;
->>
->> -	tx = chan->device->device_prep_dma_memcpy(chan,
->> -						  dsi->reg_paddr + offset,
->> -						  dsi->reg_dma_paddr,
->> -						  4, 0);
->> +	tx = dmaengine_prep_dma_memcpy(chan, dsi->reg_paddr + offset,
->> +				       dsi->reg_dma_paddr, 4, 0);
->>   	if (!tx) {
->>   		drm_err(drm, "Failed to set up DMA register write\n");
->>   		return;
->>   	}
->>
->> -	cookie = tx->tx_submit(tx);
->> +	cookie = dmaengine_submit(tx);
->>   	ret = dma_submit_error(cookie);
->>   	if (ret) {
->>   		drm_err(drm, "Failed to submit DMA: %d\n", ret);
->> --
->> 2.43.0
->>
+Fixes: 9243626c211e ("scsi: fnic: Modify fnic interfaces to use FDLS")
+Cc: stable@vger.kernel.org
+Signed-off-by: Ziheng Wei <zihengw03@163.com>
+---
+ drivers/scsi/fnic/fnic_main.c | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/drivers/scsi/fnic/fnic_main.c b/drivers/scsi/fnic/fnic_main.c
+index a19c0b0d812d..2dc7140ce98a 100644
+--- a/drivers/scsi/fnic/fnic_main.c
++++ b/drivers/scsi/fnic/fnic_main.c
+@@ -1193,8 +1193,6 @@ static int fnic_probe(struct pci_dev *pdev, const struct pci_device_id *ent)
+ 		goto err_out_fnic_request_intr;
+ 	}
+ 
+-	fnic_notify_timer_start(fnic);
+-
+ 	fnic_fdls_init(fnic, (fnic->config.flags & VFCF_FIP_CAPABLE));
+ 
+ 	if (IS_FNIC_FCP_INITIATOR(fnic)) {
+@@ -1216,6 +1214,8 @@ static int fnic_probe(struct pci_dev *pdev, const struct pci_device_id *ent)
+ 	for (i = 0; i < fnic->intr_count; i++)
+ 		vnic_intr_unmask(&fnic->intr[i]);
+ 
++	fnic_notify_timer_start(fnic);
++
+ 	spin_lock_irqsave(&fnic_list_lock, flags);
+ 	list_add_tail(&fnic->list, &fnic_list);
+ 	spin_unlock_irqrestore(&fnic_list_lock, flags);
+-- 
+2.43.0
+
+base-commit: 0c2bc7e77f8a46125d6da37a048612fe7dd4be24
 
