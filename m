@@ -1,73 +1,102 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=217.140.110.172
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797266572;
-	b=IzIHKJVOQ2zzwK2gU3Fdo994Sx5lu9V8lKAmsxc97FlElEyW233lzXxsVovso6BN738c
-	 wmOQodsi/vPcXydF0PhC2v3/C5LISKF+2m3JrQ63410yTM91bctCS4myxUa30YTk1K7PN
-	 smDUjLshVQjqCZCUYK6iKjtmkrgVPSA9TmWN0e2Np6nOOOocBlgfVX1lxlrDbMc9DHbZd
-	 RGNjDx6Tmr8/WyNE1/8arcB5hisFNl1BhRPCXSMrw2BcEzdsE2PCW9KmGo2N+lBxnSXcU
-	 W2boN/0iksUgwsk1YvSJKFzrPvLZ0LqYCGkdK/s9rwi9LspYv5radDZV45NBo2helNA==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797266572;
-	h=DMARC-Filter:Received:Received:DKIM-Signature:From:To:Cc:Subject:
-	 Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=oJlQRMadyPtRC8tt82YmNP45U8YAO2twrGPVexxlvbo=;
-	b=ESJ6K+sRC3t3fTjKTqw/n4N/2091SJ7qEKJs4KIU/w+xSRwT85987EP0nbTBjOR1dunO
-	 trQ9EAviEfS+8jx9pSBgcuW4q7FTGY2HJHNy+6y3L4Gks+g/mmidO+ZVAt4hlbZ2ruUU/
-	 Vr9f8S3mAi5fMB5tRFRuZzfwjeZCZhogiOcHvZwnTqFjpJgcjrL3syYj6xqfc4tNvbca7
-	 RFMuZld29xA3gEvyAKMSNfwMqP4XY1HKvW2yCOnlq48aeEB1xSLbWvtkZbUc1JQ6mW4Zv
-	 m/BUM3h6n+SnJrisJ7oWYbGX+JLiUfvSwECuJn/uQot6NXtNENfSq54RgPEpcus8z+w==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=arm.com;
-	spf=pass smtp.mailfrom=arm.com;
-	dkim=pass header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=ceVsaZEX;
-	arc=none smtp.remote-ip=217.140.110.172
-Received: from foss.arm.com (foss.arm.com [217.140.110.172])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 0358560A262C
-	for <linux-kernel@vger.kernel.org>; Mon, 14 Dec 2026 16:42:51 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0358560A262C
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=arm.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=arm.com
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.167.52
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1797266578;
+	b=mzxpniIO4paBMYry2jTrZkzVJYRvzDiw/l33HG8vGlxoX4a7SXDUALZ4vTlbxiZtBDUr
+	 Bi3dbNaAL34/3UWZ4E81kozGbIdQvzXUpVvxIfj0jAXr+PIKt0BmAQSlcQTjjpbco88tG
+	 kOG+fZEH9Z4qog9OvL7g4qatlS5E5VjFqG1OL4K0XXVdP5CcWpSIl+bZe8SNJe3FMNetM
+	 u/dAYw4zym++xwvHdgabVn0ZSp8hH+00m3jsFunZTZ6/59dX4+IcewAnBbRC9qnxYv/87
+	 ZFgQ8B19a/9kaA9IqWAiVjCHtjH16E0LqtvAg6RScJJ3qZUiXQLyAX1imGitcBjzXug==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797266578;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
+	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
+	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
+	bh=Nx3MX0Fe3S6LsGRjxBwfNqEg27gYYq9FE0qKoa5D4zQ=;
+	b=luzVyWWLoDVUi/8kzp2Se1VC763MyJPsAuJTSRe9FZ80qT02/CndzZxQL/K5CONWRhRJ
+	 4OMc7VrLC7nrhuvtmFMVYzu/ed38hsqGjzcKIUFjNYj+Q/HpZD/tGKy1ah++sGzU01IXd
+	 ++k3JlGIwkH2iVoTSlCVZiRQmnp4u7j30shzEwtwBTxPS+gYN/VLRaPjople1hYxl0+H4
+	 UTKmML63zPCGw18SEGfe5tcMrgG0rxgclKkwkhCpl7z6+3vOFF+QfuVBhAPbm19c/X1zV
+	 5adDubVIwghM6TUFG5+ZUYI+0kqQvSyXnwS1fyFMmX+0QRSVa4nI/Koc9AVtyRWvv2A==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=AY5OGNMG;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.167.52
+Received: from mail-lf1-f52.google.com (mail-lf1-f52.google.com [209.85.167.52])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	(No client certificate requested)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8C880606A32E
+	for <linux-kernel@vger.kernel.org>; Mon, 14 Dec 2026 16:42:57 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8C880606A32E
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=ceVsaZEX
-Received: from usa-sjc-imap-foss1.foss.arm.com (unknown [10.121.207.14])
-	by usa-sjc-mx-foss1.foss.arm.com (Postfix) with ESMTP id 7F09A143D;
-	Mon, 14 Dec 2026 08:42:48 -0800 (PST)
-Received: from e144440.cambridge.arm.com (e144440.arm.com [10.2.199.104])
-	by usa-sjc-imap-foss1.foss.arm.com (Postfix) with ESMTPSA id BFF8D3F628;
-	Mon, 14 Dec 2026 08:42:48 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=simple/simple; d=arm.com; s=foss;
-	t=1797266571; bh=CH7QQV+4oEjtP6x4GcgEJ5Mp+vfI4AojVNNNuTzd94M=;
-	h=From:To:Cc:Subject:Date:In-Reply-To:References:From;
-	b=ceVsaZEX4Pq2WvfpbAdpDbDBMZm7wXIygShL8dE/GEyTEgQxotqkxDWeHIM0On+Ul
-	 1+ddnCgfnH17mhjYa0I8oyz4xJWUiMLnttgOQc8rAFbnNtfmbQXPuZeIy0op/E3D0v
-	 JyTrIiE0qGXYiYoAogc9iX9NMJfhevENn7CyL3BI=
-From: Ryan Roberts <ryan.roberts@arm.com>
-To: Catalin Marinas <catalin.marinas@arm.com>,
-	Will Deacon <will@kernel.org>,
-	Mark Rutland <mark.rutland@arm.com>,
-	"Aneesh Kumar K.V" <aneesh.kumar@kernel.org>,
-	Andrew Morton <akpm@linux-foundation.org>,
-	Nick Piggin <npiggin@gmail.com>,
-	Peter Zijlstra <peterz@infradead.org>,
-	David Hildenbrand <david@kernel.org>,
-	"Liam R. Howlett" <liam@infradead.org>,
-	Vlastimil Babka <vbabka@kernel.org>,
-	Mike Rapoport <rppt@kernel.org>,
-	Michal Hocko <mhocko@suse.com>,
-	Lorenzo Stoakes <ljs@kernel.org>,
-	Dev Jain <dev.jain@arm.com>,
-	Linu Cherian <linu.cherian@arm.com>
-Cc: Ryan Roberts <ryan.roberts@arm.com>,
-	linux-kernel@vger.kernel.org,
-	linux-arm-kernel@lists.infradead.org,
-	linux-mm@kvack.org
-Subject: [PATCH v1 14/14] arm64: Skip redundant BBM flushes for full-range protection commits
-Date: Mon, 14 Dec 2026 16:41:54 +0000
-Message-ID: <20261214164156.176202-15-ryan.roberts@arm.com>
-X-Mailer: git-send-email 2.43.0
-In-Reply-To: <20261214164156.176202-1-ryan.roberts@arm.com>
-References: <20261214164156.176202-1-ryan.roberts@arm.com>
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=AY5OGNMG
+Received: by mail-lf1-f52.google.com with SMTP id 2adb3069b0e04-5c39cf38c31so2101581e87.3
+        for <linux-kernel@vger.kernel.org>; Mon, 14 Dec 2026 08:42:57 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1797266576; cv=none;
+        d=google.com; s=arc-20260327;
+        b=CJdpSovAUD3aL0DT6mtubzoPdF85R0sCwZkqBkhk4sFSw/ZhMLrrum8OokS9spBA93
+         34Xwg0L1tNXsu/fsLUxTiIDtoQwpCYerytCSVsuRv49/Jw8WvN+/Ftf4h3V/2vFws+O3
+         RNmltmaMUkg8u83F6j/WvtZW2nI1n4rjeZxjVZOMEgoGsPt7tcP1dHcMJGvs2mWgeO/X
+         Bu017yzT4FQ1SFG4OUsz1KQqx5D8FhDdw/UsciSiaL++7oMXfGtK6T3vJS9ka9wNyoqd
+         E5+hcSMxZZdy/heyytwCiW/YN78L9e5k4zkWhFbXTOq+c+TNWYrJvFY60IlD4thB50TR
+         xJ5g==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=content-transfer-encoding:cc:to:subject:message-id:date:from
+         :in-reply-to:references:mime-version:dkim-signature;
+        bh=Nx3MX0Fe3S6LsGRjxBwfNqEg27gYYq9FE0qKoa5D4zQ=;
+        fh=2DXCCZOcJPh2En+uaCpkwcIfoy4aNwKvnCYVoQsv+vU=;
+        b=fFRsJp6AzXCRiNTcZf3q/xJkoPZ/ZbhYz+LmWzFBkmYhxfQsoe8wsWKjW5ij1WRTvQ
+         OrIjcGxEhKZWgf7EPCIab0hrMiuBDAcZGTHOylFB4HB6C7uRGdW3rGjk6Et2Dglpr3rt
+         5GspXo5GQ6tuT02pqc+1t4QIA+hOroY99QeJMpGpsjnuT4kKzsnoG5ALi9d8wmkLi5vt
+         xhAMUlqSRN/pKKfBoViWUUWL95aYlTZG2NwDyPWCsigcnaY/q6A5VsSE1GHil7IAT/Zn
+         PmnolRQfWBjtDIfMiv/0m0MYO9l36zkXbb+kV1gd4jafxqsfV3B1kT+JfCilZmhjRaTX
+         vETg==;
+        darn=vger.kernel.org
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1797266576; x=1797871376; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=Nx3MX0Fe3S6LsGRjxBwfNqEg27gYYq9FE0qKoa5D4zQ=;
+        b=AY5OGNMGKzAfDw0WwZA9VR6Zs/RlS4AEE/pzNo9inaGHOzhXSvNfJnZzwg8Eh/kRGD
+         0BMg0Gyekqk7ORGq3zCqa9Q1eqZvm6YwLPOHaQbUp4KX6rJvcrJ7SQeucd/Yj7L/SQiY
+         9Ozgd7n7ei6X+ypfAayKrIGtqCON1aMPf6/OkQ8Q1eePRq9xBqlkXTJlZmCDIkpT+aNo
+         KFcbrfB1siUwHkB5BvZaiQQHYgoGIJtCU0lNjrhlbX/8ENpT6qG1wG3WUnze7OIeozDJ
+         N3Vy38qAHpFsCANlSa3vZemcI/SDi3wbS1Ogp+azcZQQbpjh2UPpV7W5nhf3hPbT4D2/
+         +waQ==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797266576; x=1797871376;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=Nx3MX0Fe3S6LsGRjxBwfNqEg27gYYq9FE0qKoa5D4zQ=;
+        b=MeiGbDi4afdw2N/c7iAeXYq3Ov/nt2G96IXX1JQR5EEZTTdbs7v5HCVF2ONdwPNzqz
+         dScCog4Uf2+sFpBGfciabulAtRN7Cv2A1V0ru6IsLQ3g+NeUhc4aETOHQVjXdfn56eIW
+         8KX2vDTq8TPgHRyiZDxXv69oWyM4BgME+YhxT6pkXkGAe71EslV7ozHRNmSFbtuNJtKy
+         RF+2n685TG5G6QcEk+XKMgMrZGaI94o2470ZzjvQEap5G0Qr9DDpOcC9Ng97aGDsAXvN
+         qXzAiOgnkrT3CpMab7Ki0BellD7Bg3EafdubfMdfAvT2iQDDeSgP+shefAskD0ugX/wH
+         fLRQ==
+X-Forwarded-Encrypted: i=1; AL+hErF+3MdAlOUpVmNLpSkk7sb7LtjdmkQGx59O9gtZPeAXKloROuDyDGK+jauFg9uediUmbiIMbBpNX7LRqDA=@vger.kernel.org
+X-Gm-Message-State: AB4q+uHJ08SaYRX7Lud0dn2ZBZRHbSkHKztBHSlvuVy5cAZnEAmWTlMR
+	u8h8xDsT4yli1A7glS/gYbu1xnqFAK2PbO/oukY8MlKNhimJueaeSpUPVnQnna2CapFLJHGEqm3
+	NhPNpVFlWxV1zcTlWfE1pkQEiIGn+zHs=
+X-Gm-Gg: AZFdTZd8HmR+ICulFzB+G0ryhWXzT1IL6o+LyLJHVm7QcjYXmtffL93nsH0LNcHQS45
+	ZsnLumncEvhoBzwLpp+irKnTXGPw7RbT6R0/Cixv1NShth9gAmrxIbMHHUjKGyE90xlKd5rbsTG
+	aW0Db+VmZJkdcYL3FnGH1XYqinMdB4YzkMIJfKCi0kJcBxppX5svFqIiq5ljuAJv1nEuMg8iOJf
+	9r2wkhq91e8BujThQPx5kRpXazVa9na3aLTQf9qM++5vlMdQUqzwsKE7RUbjYAuxoduPGNspZwi
+	2ag6R/6Apw//hHOXji+lzcRHWqaurTenpjDimT2nzybGRfRGQ+rPP3BYejGb+1xbMmKvF6Q/o90
+	zeKKEq0zFwxjpT33W6VhiB5cJ7iauVrklYuLHZWUy4FQborTHBE36W6d6sznpl+YeeqOENF1L8r
+	PimX6TcQNVH7A4dEZnldZH9z+lQJJOHtq/r6zLqqR14q3sYQRZdBtt5IF5zymL4n+RVmKG5F55t
+	e7oyeuQ+RnA
+X-Received: by 2002:a05:6512:33cc:b0:5c1:4e90:27d0 with SMTP id
+ 2adb3069b0e04-5c5161129b8mr1983278e87.66.1797266575474; Mon, 14 Dec 2026
+ 08:42:55 -0800 (PST)
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -77,162 +106,32 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+References: <20261214-amdgpu-devcoredump-fixes-v3-0-27bdb51dc5af@gmail.com>
+ <20261214-amdgpu-devcoredump-fixes-v3-2-27bdb51dc5af@gmail.com> <SN7PR12MB8769562AE73A95BB07D48E88F7502@SN7PR12MB8769.namprd12.prod.outlook.com>
+In-Reply-To: <SN7PR12MB8769562AE73A95BB07D48E88F7502@SN7PR12MB8769.namprd12.prod.outlook.com>
+From: Matt Turner <mattst88@gmail.com>
+Date: Mon, 14 Dec 2026 11:42:40 -0500
+X-Gm-Features: Aa3M54rxHVhUZwjpKaPNSx6HQ2NioJ4leXp5TCEp9diMQaJrfsCWZSFtwjDjZAQ
+Message-ID: <CAEdQ38FexfsNSivZP6PnCVTihnXTdh_T+ORCmECQ6ezYDDipSg@mail.gmail.com>
+Subject: Re: [PATCH v3 2/2] drm/amdgpu: don't unmap legacy queues through MES
+ during reset
+To: "Deucher, Alexander" <Alexander.Deucher@amd.com>
+Cc: "Koenig, Christian" <Christian.Koenig@amd.com>, David Airlie <airlied@gmail.com>, 
+	Simona Vetter <simona@ffwll.ch>, 
+	"Pelloux-Prayer, Pierre-Eric" <Pierre-eric.Pelloux-prayer@amd.com>, "Ma, Le" <Le.Ma@amd.com>, 
+	"Lazar, Lijo" <Lijo.Lazar@amd.com>, "Xiao, Jack" <Jack.Xiao@amd.com>, 
+	"Zhang, Hawking" <Hawking.Zhang@amd.com>, 
+	"amd-gfx@lists.freedesktop.org" <amd-gfx@lists.freedesktop.org>, 
+	"dri-devel@lists.freedesktop.org" <dri-devel@lists.freedesktop.org>, 
+	"linux-kernel@vger.kernel.org" <linux-kernel@vger.kernel.org>, Jatin Kataria <jkataria@netflix.com>
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
 
-The protection start path already unfolds partial contiguous blocks and
-invalidates their translations where BBM requires it. A commit covering
-the same range preserves the resulting layout, so flushing its edges
-again is redundant.
+On Mon, Dec 14, 2026 at 11:05=E2=80=AFAM Deucher, Alexander
+<Alexander.Deucher@amd.com> wrote:
+> You can drop the enable_mes and check and else clause.  Gfx11 only suppor=
+ts MES.  There is no legacy HWS/KIQ support.  Other than that, the patch lo=
+oks good to me.
 
-Pass a full_range flag to modify_prot_commit_ptes() and skip the extra
-flush when it is set. Keep the edge flush for subrange commits, which
-can split a contiguous block that the start path cleared in full.
-
-Signed-off-by: Ryan Roberts <ryan.roberts@arm.com>
----
- arch/arm64/include/asm/pgtable.h |  2 +-
- arch/arm64/mm/mmu.c              |  6 +++---
- include/linux/pgtable.h          |  3 ++-
- mm/mprotect.c                    | 18 +++++++++++-------
- 4 files changed, 17 insertions(+), 12 deletions(-)
-
-diff --git a/arch/arm64/include/asm/pgtable.h b/arch/arm64/include/asm/pgtable.h
-index c3f4cf827295..6b98df76e699 100644
---- a/arch/arm64/include/asm/pgtable.h
-+++ b/arch/arm64/include/asm/pgtable.h
-@@ -1572,7 +1572,7 @@ extern pte_t modify_prot_start_ptes(struct vm_area_struct *vma,
- #define modify_prot_commit_ptes modify_prot_commit_ptes
- extern void modify_prot_commit_ptes(struct vm_area_struct *vma, unsigned long addr,
- 				    pte_t *ptep, pte_t old_pte, pte_t pte,
--				    unsigned int nr);
-+				    unsigned int nr, bool full_range);
- 
- #ifdef CONFIG_ARM64_CONTPTE
- 
-diff --git a/arch/arm64/mm/mmu.c b/arch/arm64/mm/mmu.c
-index e30c01edfc7f..e1a66cd7f124 100644
---- a/arch/arm64/mm/mmu.c
-+++ b/arch/arm64/mm/mmu.c
-@@ -2334,7 +2334,7 @@ pte_t ptep_modify_prot_start(struct vm_area_struct *vma, unsigned long addr, pte
- 
- void modify_prot_commit_ptes(struct vm_area_struct *vma, unsigned long addr,
- 			     pte_t *ptep, pte_t old_pte, pte_t pte,
--			     unsigned int nr)
-+			     unsigned int nr, bool full_range)
- {
- #ifdef CONFIG_ARM64_CONTPTE
- 	VM_WARN_ON(pte_cont(old_pte) != pte_cont(pte));
-@@ -2348,7 +2348,7 @@ void modify_prot_commit_ptes(struct vm_area_struct *vma, unsigned long addr,
- 		 * addresses which may be transitioning contpte -> !contpte
- 		 * before installing their PTEs.
- 		 */
--		if (!IS_ALIGNED(addr | end, CONT_PTE_SIZE) &&
-+		if (!full_range && !IS_ALIGNED(addr | end, CONT_PTE_SIZE) &&
- 		    !system_supports_bbml3()) {
- 			unsigned long head_end = ALIGN(addr, CONT_PTE_SIZE);
- 			unsigned long tail_start = ALIGN_DOWN(end, CONT_PTE_SIZE);
-@@ -2376,7 +2376,7 @@ void modify_prot_commit_ptes(struct vm_area_struct *vma, unsigned long addr,
- void ptep_modify_prot_commit(struct vm_area_struct *vma, unsigned long addr, pte_t *ptep,
- 			     pte_t old_pte, pte_t pte)
- {
--	modify_prot_commit_ptes(vma, addr, ptep, old_pte, pte, 1);
-+	modify_prot_commit_ptes(vma, addr, ptep, old_pte, pte, 1, true);
- }
- 
- /*
-diff --git a/include/linux/pgtable.h b/include/linux/pgtable.h
-index 7193790f4362..23af89310498 100644
---- a/include/linux/pgtable.h
-+++ b/include/linux/pgtable.h
-@@ -1764,6 +1764,7 @@ static inline pte_t modify_prot_start_ptes(struct vm_area_struct *vma,
-  * @old_pte: Old page table entry (for the first entry) which is now cleared.
-  * @pte: New page table entry to be set.
-  * @nr: Number of entries.
-+ * @full_range: True if same range covered by matching modify_prot_start_ptes().
-  *
-  * May be overridden by the architecture; otherwise, implemented as a simple
-  * loop over ptep_modify_prot_commit().
-@@ -1776,7 +1777,7 @@ static inline pte_t modify_prot_start_ptes(struct vm_area_struct *vma,
-  */
- #ifndef modify_prot_commit_ptes
- static inline void modify_prot_commit_ptes(struct vm_area_struct *vma, unsigned long addr,
--		pte_t *ptep, pte_t old_pte, pte_t pte, unsigned int nr)
-+		pte_t *ptep, pte_t old_pte, pte_t pte, unsigned int nr, bool full_range)
- {
- 	int i;
- 
-diff --git a/mm/mprotect.c b/mm/mprotect.c
-index 0c25c15aabb3..aa3724f6cfc8 100644
---- a/mm/mprotect.c
-+++ b/mm/mprotect.c
-@@ -119,7 +119,8 @@ static int mprotect_folio_pte_batch(struct folio *folio, pte_t *ptep,
- /* Set nr_ptes number of ptes, starting from idx */
- static __always_inline void prot_commit_flush_ptes(struct vm_area_struct *vma,
- 		unsigned long addr, pte_t *ptep, pte_t oldpte, pte_t ptent,
--		int nr_ptes, int idx, bool set_write, struct mmu_gather *tlb)
-+		int nr_ptes, int idx, bool set_write, bool full_range,
-+		struct mmu_gather *tlb)
- {
- 	/*
- 	 * Advance the position in the batch by idx; note that if idx > 0,
-@@ -133,7 +134,7 @@ static __always_inline void prot_commit_flush_ptes(struct vm_area_struct *vma,
- 	if (set_write)
- 		ptent = pte_mkwrite(ptent, vma);
- 
--	modify_prot_commit_ptes(vma, addr, ptep, oldpte, ptent, nr_ptes);
-+	modify_prot_commit_ptes(vma, addr, ptep, oldpte, ptent, nr_ptes, full_range);
- 	if (pte_needs_flush(oldpte, ptent))
- 		tlb_flush_pte_range(tlb, addr, nr_ptes * PAGE_SIZE);
- }
-@@ -173,7 +174,7 @@ static __always_inline void commit_anon_folio_batch(struct vm_area_struct *vma,
- 		struct folio *folio, struct page *first_page, unsigned long addr, pte_t *ptep,
- 		pte_t oldpte, pte_t ptent, int nr_ptes, struct mmu_gather *tlb)
- {
--	bool expected_anon_exclusive;
-+	bool expected_anon_exclusive, full_range;
- 	int batch_idx = 0;
- 	int len;
- 
-@@ -181,8 +182,10 @@ static __always_inline void commit_anon_folio_batch(struct vm_area_struct *vma,
- 		expected_anon_exclusive = PageAnonExclusive(first_page + batch_idx);
- 		len = page_anon_exclusive_batch(batch_idx, nr_ptes,
- 					first_page, expected_anon_exclusive);
-+		full_range = !batch_idx && len == nr_ptes;
- 		prot_commit_flush_ptes(vma, addr, ptep, oldpte, ptent, len,
--				       batch_idx, expected_anon_exclusive, tlb);
-+				       batch_idx, expected_anon_exclusive,
-+				       full_range, tlb);
- 		batch_idx += len;
- 		nr_ptes -= len;
- 	}
-@@ -197,7 +200,7 @@ static __always_inline void set_write_prot_commit_flush_ptes(struct vm_area_stru
- 	if (vma_test(vma, VMA_SHARED_BIT)) {
- 		set_write = can_change_shared_pte_writable(vma, ptent);
- 		prot_commit_flush_ptes(vma, addr, ptep, oldpte, ptent, nr_ptes,
--				       /* idx = */ 0, set_write, tlb);
-+				       /* idx = */ 0, set_write, true, tlb);
- 		return;
- 	}
- 
-@@ -205,7 +208,7 @@ static __always_inline void set_write_prot_commit_flush_ptes(struct vm_area_stru
- 		    (folio && folio_test_anon(folio));
- 	if (!set_write) {
- 		prot_commit_flush_ptes(vma, addr, ptep, oldpte, ptent, nr_ptes,
--				       /* idx = */ 0, set_write, tlb);
-+				       /* idx = */ 0, set_write, true, tlb);
- 		return;
- 	}
- 	commit_anon_folio_batch(vma, folio, page, addr, ptep, oldpte, ptent, nr_ptes, tlb);
-@@ -320,7 +323,8 @@ static __always_inline void change_present_ptes(struct mmu_gather *tlb,
- 			addr, ptep, oldpte, ptent, nr_ptes, tlb);
- 	else
- 		prot_commit_flush_ptes(vma, addr, ptep, oldpte, ptent,
--			nr_ptes, /* idx = */ 0, /* set_write = */ false, tlb);
-+				nr_ptes, /* idx = */ 0, /* set_write = */ false,
-+				/* full_range = */ true, tlb);
- }
- 
- static long change_pte_range(struct mmu_gather *tlb,
--- 
-2.43.0
-
+Thanks! I'll send a v4 with this fixed and a couple other fixes for
+things the latest Sashiko review noted.
