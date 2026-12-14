@@ -1,80 +1,79 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797235432;
-	b=bKBiAImqBtuR2RGvu0u2xEDuZiAkyN8k9vRtxvYVC3Lm8jSidODjn2ZUUJFkZ9BSUurl
-	 ZK7egDq71kinQCUeACMuD4gLzCsKzVR/m/VtmZObHz1IQUod6ab72Nzh++94AxNljOmG+
-	 CsHjXhU+WVKE7cVMwxBFL1MDK7ILUtezqdCC1qpXYZu6W57O9wMACLS+hzkZ7do0Sv5RA
-	 ZX9j2l2A4zC0dAZfiXjRncQzWpzR9BzDUiPQwpbNLr1ODrll8qWdqbWYtBzszcHju1ZEG
-	 +qyS/jbTkvFj3QvbhI4o5qf2IPlYhUp+xflTRqb3/6+fSnbftNT8VQNVGYMPYc11KEQ==
+	t=1797235433;
+	b=QvN+MhaVSiEeZLO63SYbCd+zWw6pYCwSPIi8k4/KIC70jZR0F5wQ8pz/g2ioBKfRyEPG
+	 F9Pa1PhKKpjCELiww2KV2jWvDjtVN+LVCi2MtDEtdz6fqVP3wd24ME0TQeXQcDvHzxBD+
+	 AVi6P1bpK7kXdDG7NKxlmsK+ajWDMCZNENf819mrgz15NNEtcY6ovb4R6S2zDeHD68DBc
+	 qBq5yPaz6jKo6Rg9RrEmBxSyUsMsaHXliiLJgg8OwUog52Fm012OqF4lgia0nb7ZXmh2J
+	 9UJHtMetJC1B6a3+zGuZN4NtriaWNS0pW3Ni6Kdv7jxWoJM+8jORUpJlL84TXruGbrA==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797235432;
-	h=Received:DKIM-Signature:Received:From:Subject:Date:Message-Id:
-	 MIME-Version:Content-Type:Content-Transfer-Encoding:X-B4-Tracking:
-	 X-Change-ID:To:Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:
-	 X-Endpoint-Received:X-Original-From:Reply-To;
-	bh=Jg6jOk6LEULdFE5wuMtfX/LnQ0zA0iBqvz/xvog21ag=;
-	b=3A/ChrgTLeWeYOiiXgCjpX6Eqx057PoAA9RYSViXRTHbl8Ot3TR1P5rOUysK8WjePNyV
-	 /4gZVtLPLf0zwYq1Sy2GDuXn48GqvWptCk2oz1akX6DUhZtZIP5KJmLQb4ZjnOLv6VYO2
-	 igeWlwE198jZEdjbsuMkCSLAJTMOCuRFOXd4c/TyHbdeOPwRsJc9fT8ny9o2Xq8CQMXcw
-	 JBp5aZJ/apUY1RCwNkWRwxWDI0Mpjk3iTxkyTUCYySzWtqxLnmDw+FHhvvW7yJE7y7aC5
-	 JdoHdtbez3M7v/SJIF1pKfvBiIH6Pho+bxZRtabW1RrsWl+Ki9vJYSPFj/KQG7Q2lVw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797235433;
+	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
+	 Content-Type:Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=sR6au/2xVknJZwP5B4vQYukJEno3HVX7ew7RDG+UCWQ=;
+	b=PjfR0zuxWEH8W2BEQWWVRhOx/A+arhjW3xcQLUDTlfQd9Dx+36YGAfrcpzDLrNBRHzux
+	 fggifPbdRBkLCOGo0XPtCj/2QiN2SGWAbIySfU9JF1TfZQCklOOmYyvujBwMKhsa1MIw/
+	 htCb0sStJFdQ0DAt2nx97cae4H/h9ToW0Uuieq0aRaSR50ogFbMHmNyLqOnZSBe/gkYH3
+	 SOHvVj7dfWRJv/6O79SwUjMqBK2y6+91ynbceO66u2mCJuF0KHukErpFZR7P5pUbh5exO
+	 QM9n/XGHRb0Row5wxLFMkHwnHc/9uTaauliZ8uvKMm0fxb1JwciPt6GjaDTetdkk/eQ==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=niTMMHbv;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=nt7SXzyE;
 	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BF71E606A327
-	for <linux-kernel@vger.kernel.org>; Mon, 14 Dec 2026 08:03:52 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2FC2B606A330
+	for <linux-kernel@vger.kernel.org>; Mon, 14 Dec 2026 08:03:53 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=niTMMHbv
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=nt7SXzyE
 Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
 ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1797235432;
-	b=K8DqpIFeBaH/BsLcjFdxoA8vKEdpekxCja43y8QraOpDHGeucmhOGmtZuXm7eUYYgOku
-	 CoDNh5ilO38nouYusWESJQuhSZQ7LTwaPoj7gxJ+pT81CjeViQzVUgPr00VJYKvR0H1OZ
-	 8gBkZzgY0Mrfmz7gHc4FbZKcZwmjrIrboK/OSZh8yijcOYp1WO6M1cH9yfREXv3sKw/OY
-	 mtNeAq2vivaSRUOodJU1/8tKgG9hXfpfWM7TQw0ZZgmMfhRofM0FX8yeUcMFFCzvP8C/H
-	 5Uc2ilQvaZL5O+WgobWxrVVjlvJj8LBrP0bfN1utkeyH3B1BpgAwhEumnWXLc29i0IQ==
+	t=1797235433;
+	b=rTIXaqlp64C01cdbj3uHZWq1phVKrRfJ7B6QXSjaMR40X0o9tVyBvK3F4sH5nskDyB/w
+	 qRcWl+jIvGWrr8nqW3fLSM0Ak/+FMSGsOmcWKnogte+MUbKQEoNyqwl2s6g5alm2VLloI
+	 J4K7STksYVwkQLdS1435dNIDocO2p7ls5ojqdQb8c1AbXPrNz9Fl94sF2qfC2UhY6abI9
+	 g+S4TCa8xDHNo+rJz5L3YkNDt8lGSfzI28tAcCghZUBDosac0XCzqtmUk0DMClpNTbRl6
+	 rQ8+B6oi2GKgekikOsEfTJbE0nMdLBHq0jDWD1ZXQpGgUtqSlyZcj7+aQbuNJRMEYyQ==
 ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1797235432;
-	h=DKIM-Signature:Received:From:Subject:Date:Message-Id:MIME-Version:
-	 Content-Type:Content-Transfer-Encoding:X-B4-Tracking:X-Change-ID:To:
-	 Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To;
-	bh=Jg6jOk6LEULdFE5wuMtfX/LnQ0zA0iBqvz/xvog21ag=;
-	b=AFC8YvWsW+N7bwM0YwQfuzMWAZ3UXn5EbCga3ror5GMLiBDjdmAlgJtt5AQU4HHgtUAZ
-	 9RbsxuZFg8p9Mru38WiLj7fao3imYKlNDlDWMPKvfQlunnIiy2jbUtz6rnskvXQefo43y
-	 LNzYfGNV3lmu5CWwo5hyFNhhCdOi7b0PQ0VXpu3YMuAbEDcELrlFxhXzuG5WKnm9S3l7p
-	 NvEZrK76hjSjuenI5ai53Vfiu5AUixF2DpauHYrlEG6fpnzeMj4nu9iH5781PzkvDS4+m
-	 RJMITw1J/t24586pytk7j39bz1n2zdpFXmWqEJ29NNirTqOtQinW0Sl67TobFAxzkJQ==
+	c=relaxed/relaxed; t=1797235433;
+	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
+	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=sR6au/2xVknJZwP5B4vQYukJEno3HVX7ew7RDG+UCWQ=;
+	b=K6rbv2qRoDs+rQtTSVbf55vsUIJypVD4h1Bx8hKFqnu6Zc7QlvOfvi/CzwzIgxslJSzM
+	 3ADyePy8KpVbmIgE4trw97RsHaRqr0ssl4hFdl6hkzTCO7iDt+xAN5DcD1Ia0Db231NX/
+	 FhnsDgwsRf0rJpXTfusBrjvkQTBAPMlNgjJ8lX1W2/D0IiSpg9qu3zLS6ly0mUf0VJz6z
+	 AjgilrD5HUuDRizW9rTCWlm/TgZiMfXUuAguIk+hgjHQOmtZ46bmizzjoc5NXBUlCszKU
+	 l01RR11q73SzbeqDWOvCMgvI/5O4KdaZYTjPvEg8gBn6FDf/vlOJXCcCu9Gv5hT5x1g==
 ARC-Authentication-Results: i=1; smtp.kernel.org; 
 	arc=none smtp.remote-ip=100.80.115.77
 Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id C95BF1F00936;
-	Mon, 14 Dec 2026 08:03:51 +0000 (UTC)
+	by smtp.kernel.org (Postfix) with ESMTPS id 465D61F01564;
+	Mon, 14 Dec 2026 08:03:52 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797235432;
-	bh=Jg6jOk6LEULdFE5wuMtfX/LnQ0zA0iBqvz/xvog21ag=;
-	h=From:Subject:Date:To:Cc:Reply-To;
-	b=niTMMHbvbgDGm1K7NEQC7aRIchnio0qIk8novlvvWWyKHgp0bjj2aYrZPmdPuLljl
-	 R4r7twWyeTnuPuA8N73nRPTDNVc0Zl06PhZtljRLyp3ZxfjpnMmgGFj4ZehN+PI215
-	 BI30wElWfjiifgAa1Y4TLWeUnOJ8KS2s4rkwxfVJ7PTVRQxVCjRIY+hPllYCgZcCWK
-	 BpqXScNaZHlRgrcVLaxFobY5vpN5TV1f6VtvpoFhgzl76z3NotmOkSZiVjH1dNKGCS
-	 gK7s91pEH8+h0Emu+5HetJzCJtrM2nK7drV1gUTZeit08K4boJqaITUYykv/v0pG8F
-	 Y5bW85mrJWfpQ==
+	s=k20260515; t=1797235433;
+	bh=sR6au/2xVknJZwP5B4vQYukJEno3HVX7ew7RDG+UCWQ=;
+	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
+	b=nt7SXzyE5+1cADztN72iT/u6GjC/EfiaOtYQJzz8yZN3B+NvTFk3NGGp8lTnZEMkr
+	 c/0JHmwVp7CvmaQYsRp2OnEQ3aUV35E6wlhoGcmFVnJXHoGdsfZlSboQOnbAmtxET2
+	 xNQtGkrHLh+k393W16BZKLrcKy9LnSQ1URXHx/8deOO/5/d49p9fOXM/HHwtsejYoM
+	 rjdD+rAIYK0iNlrVasOQETN7TxLs9gkg/71nDH09DjBx9vv3ivFGMynqTOi0guD086
+	 J5QvXogJHN6xxGPfmITFRG+mkuHC2zsMbnoIClcR0g3kEbCBQTQcu/7mTQgQV1OQ++
+	 xH7W2Cst+8EGA==
 Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id 4906D53A4F;
+	by lkml.kernel.org (Postfix) with ESMTP id CACF153A59;
 	Mon, 14 Dec 2026 08:03:51 +0000 (UTC)
 From: Yong Zhang via B4 Relay <devnull+zy349931.163.com@kernel.org>
-Subject: [PATCH v13 0/3] drm/msm/dsi: reparent the DISPCC link clocks at
- runtime
-Date: Mon, 14 Dec 2026 16:03:47 +0800
-Message-Id: <20261214-rcg-v7-v13-0-be20967942fe@163.com>
+Date: Mon, 14 Dec 2026 16:03:49 +0800
+Subject: [PATCH v13 2/3] drm/msm/dsi/phy: clean up the PLL when vco_prepare
+ fails
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -85,149 +84,61 @@ List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-X-B4-Tracking: v=1; b=H4sIAAAAAAAA/3XPy2rDMBCF4VcRWnvKjC4ey6u+R+lC1kwSLRoXu
- ZiW4HcvyaYkdbYHvh/OxS7aqi52NBfbdK1Lnc92NOQ7Y8spn48KVexorEPXk6MArRxhZRBHfiI
- eEodsO2M/mx7q96309t4Ze6rL19x+buGVr+u/xMqAMCXF7Ics0yG9Uu9fyvxhr4F12EcDIOSAo
- ShycDHeo7SPEiAEnzGocBmI7hHhviIEBHaqMQlKLI+MnjACBBHtJTKzl4df5J4wBwiOoihFDql
- Mf2zbtl83fuTWqgEAAA==
-X-Change-ID: 20261214-rcg-v7-d213b178974a
+Message-Id: <20261214-rcg-v7-v13-2-be20967942fe@163.com>
+References: <20261214-rcg-v7-v13-0-be20967942fe@163.com>
+In-Reply-To: <20261214-rcg-v7-v13-0-be20967942fe@163.com>
 To: konradybcio@kernel.org
 Cc: Yong Zhang <zy349931@163.com>, linux-kernel@vger.kernel.org
 X-Mailer: b4 0.14.3
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1797235429; l=5989;
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1797235429; l=1347;
  i=zy349931@163.com; s=20261214; h=from:subject:message-id;
- bh=UN8u4ViiG6UGCTvSIMTawZdUzNAzUTUbsEMbNEgj6VM=;
- b=yW5y84BNaGM1cPoqTycAB+Spk3q7TB0g6QWdCGWId3OSiRwP0xl9LHlV7P1aMLxhgI6be6yan
- DuqQRjd9NO3BFYTvU5jdKcF5kidOLqWOZgDK3wj7q4NCFnVc6j5B2q/
+ bh=oKIyNLdKTpWgy8Vy/MdQMipxTLvv7zkbQj7UuZpOxq8=;
+ b=25wm+A///3RhZbtyRRVg4umRYiGF+SYvJ+z5v74tnbtaLqn7txw67IGZGBdureVRLwdDGYdgZ
+ 0OeG7K7crFLC+A/7vUcPUqxybMsnXw+iYHh2yi4mov4gzyIw7ImiS+t
 X-Developer-Key: i=zy349931@163.com; a=ed25519;
  pk=hK76ZUNMQCDoS1asHLzFDYD4z4nK3TOXKcb30dSPTVI=
 X-Endpoint-Received: by B4 Relay for zy349931@163.com/20261214 with
  auth_id=1867
 X-Original-From: Yong Zhang <zy349931@163.com>
 Reply-To: zy349931@163.com
+Content-Transfer-Encoding: 7bit
 
-The DISPCC byte and pixel RCGs are reparented to the DSI PHY PLLs at
-runtime instead of through assigned-clock-parents, which are applied at
-probe time while the PLLs are not running.
+From: Yong Zhang <zy349931@163.com>
 
-Patch 1 allows the additional clocks in the dsi-controller binding.
-Patch 2 cleans up the DSI PHY PLL when its lock fails.  Patch 3 moves
-the reparenting into the DSI driver, after the PHY has been enabled:
-the driver prepares the PLLs around the mux update and the rate changes
-and drops the reference afterwards, and the later link clock enable
-takes its own reference.  The clocks are fetched optionally, so the
-driver is backward compatible with the current DTBs and does not change
-their behaviour.
+dsi_pll_7nm_vco_prepare() takes a PLL bias reference before checking that
+the VCO locked.  When the lock fails, for example because the PHY has not
+been powered yet, it returns with the bias reference held and the PLL
+control bit still asserted, so the next prepare sees a leaked reference
+and a stale control bit.
 
-The DTS conversion that drops assigned-clock-parents and passes the PLL
-and RCG clocks to the DSI hosts is not part of this series.  It is an
-incompatible DT change and will be sent to the Qualcomm SoC tree
-separately, once this series is in mainline (or in linux-next on an
-immutable tag), as required by maintainer-soc.rst.
+Clear REG_DSI_7nm_PHY_CMN_PLL_CNTRL and drop the bias references on the
+failure path.
 
-The driver change can be merged on its own: with the current DTBs the
-optional clocks are absent and nothing changes.  The DTS conversion that
-makes use of it follows separately, and the new DT needs a kernel with
-the runtime reparenting.
-
-Design note: the driver prepares the PLLs before the rates are applied,
-so a rate change reprograms the VCO while it is running.  The
-alternative, CLK_OPS_PARENT_ENABLE on the RCGs, avoids that but makes
-the probe-time assigned-clock-parents prepare an unpowered PLL and opens
-a prepare_lock/mdss runtime PM lock order; that is two High findings
-traded for this one.  The current shape is kept deliberately, and the
-choice is left to the maintainers.
-
-Unless a new code-level issue is reported, this is the final revision
-of the series.  The remaining findings describe structural trade-offs,
-documented above for the maintainers to judge.
-
-Tested on the Xiaomi Pad 6S Pro (sm8550): the display and its clock tree
-work, and no RCG update or PLL lock failure is logged.
+Fixes: 1ef7c99d145c ("drm/msm/dsi: add support for 7nm DSI PHY/PLL")
+Fixes: cb55f39bf7b1 ("drm/msm/dsi/phy: Fix reading zero as PLL rates when unprepared")
 
 Signed-off-by: Yong Zhang <zy349931@163.com>
 ---
-Changes in v13:
-- EDITME: describe what is new in this series revision.
-- EDITME: use bulletpoints and terse descriptions.
-- Link to v12: https://lore.kernel.org/r/20261214-rcg-v7-v12-0-215de15749cb@163.com
+ drivers/gpu/drm/msm/dsi/phy/dsi_phy_7nm.c | 4 ++++
+ 1 file changed, 4 insertions(+)
 
-Changes in v13:
-- Split the DTS conversion out of the series.  The driver is backward
-  compatible (optional clocks) and does not change the current DTBs; the
-  DTS patch will follow once this series is merged, as an incompatible
-  DT change.
-- Link to v12: https://lore.kernel.org/r/20261214-rcg-v7-v12-0-215de15749cb@163.com
+diff --git a/drivers/gpu/drm/msm/dsi/phy/dsi_phy_7nm.c b/drivers/gpu/drm/msm/dsi/phy/dsi_phy_7nm.c
+index ce86dbf61..25f7c2570 100644
+--- a/drivers/gpu/drm/msm/dsi/phy/dsi_phy_7nm.c
++++ b/drivers/gpu/drm/msm/dsi/phy/dsi_phy_7nm.c
+@@ -513,6 +513,10 @@ static int dsi_pll_7nm_vco_prepare(struct clk_hw *hw)
+ 	rc = dsi_pll_7nm_lock_status(pll_7nm);
+ 	if (rc) {
+ 		pr_err("PLL(%d) lock failed\n", pll_7nm->phy->id);
++		writel(0, pll_7nm->phy->base + REG_DSI_7nm_PHY_CMN_PLL_CNTRL);
++		dsi_pll_disable_pll_bias(pll_7nm);
++		if (pll_7nm->slave)
++			dsi_pll_disable_pll_bias(pll_7nm->slave);
+ 		goto error;
+ 	}
+ 
 
-Changes in v12:
-- Use the driver-managed PLL prepare instead of CLK_OPS_PARENT_ENABLE:
-  the two probe-time High findings go away, at the cost of programming
-  the PLL while it is prepared.
-- Drop the clock core workarounds and the DISPCC flag patch; the series
-  is now the binding, the PHY cleanup, the DSI driver and the DTS.
-- Link to v11: https://lore.kernel.org/r/20261214-rcg-v7-v11-0-dde6d57773d9@163.com
-Changes in v11:
-- Do not abort clk_change_rate() when the parent cannot be enabled: the
-  PRE_RATE_CHANGE notifications are already out, so keep the rate walk
-  and the POST_RATE_CHANGE notifications paired; only clk_set_parent()
-  returns the enable error.
-- Link to v10: https://lore.kernel.org/r/20261214-rcg-v7-v10-0-72ee59d0d5c1@163.com
-
-Changes in v10:
-- Propagate a parent prepare failure from __clk_set_parent_before() and
-  abort before changing the topology, instead of running the mux op with
-  the parents disabled.
-- Simplify the parents_enabled handling and only enable parents when a
-  hardware op will run.
-- Add Fixes tags to the PHY cleanup.
-- Link to v9: https://lore.kernel.org/r/20261214-rcg-v7-v9-0-43a04ed7c811@163.com
-
-Changes in v9:
-- Balance the parent enable and disable in clk_set_parent() when a
-  parent cannot be prepared, so the failure does not warn about an
-  unbalanced refcount.
-- Clean up the DSI PHY PLL when vco_prepare() fails to lock, instead of
-  leaving the bias reference and the PLL control bit behind.
-- Link to v8: https://lore.kernel.org/r/20261214-rcg-v7-v8-0-a404ce074255@163.com
-
-Changes in v8:
-- Drop the local patch-management files that were accidentally included
-  in the first patch of v7.
-- Drop CLK_IGNORE_UNUSED from the four RCGs; it has no effect after the
-  clock core change and does not protect the parent PLLs.
-- Do not enable the parents when clk_core_set_parent_nolock() orphans a
-  clock with a NULL parent, as happens during clk_unregister().
-- Link to v7: https://lore.kernel.org/r/20261214-rcg-v7-v7-0-b9e0a38adbf9@163.com
-
-Changes in v7:
-- Restore CLK_OPS_PARENT_ENABLE on the four DISPCC RCGs and drop the
-  explicit PLL prepare from the DSI driver.  Keeping the PLLs enabled
-  across the rate updates reprogrammed a running VCO; the clock
-  framework now changes the parent rate while the PLL is stopped and
-  enables it only around the RCG update.
-- Fold the dsi-controller binding update and the two clock core fixes
-  into the series.
-- Link to v6: https://lore.kernel.org/r/20261214-rcg-v6-v6-0-7e9915cdddea@163.com
-
----
-Yong Zhang (3):
-      dt-bindings: display/msm: dsi-controller: allow runtime reparenting
-      drm/msm/dsi/phy: clean up the PLL when vco_prepare fails
-      drm/msm/dsi: reparent the DISPCC link clocks at runtime
-
- .../bindings/display/msm/dsi-controller-main.yaml  |  45 ++++++-
- drivers/gpu/drm/msm/dsi/dsi.h                      |   1 -
- drivers/gpu/drm/msm/dsi/dsi_cfg.c                  |   2 +-
- drivers/gpu/drm/msm/dsi/dsi_host.c                 | 134 ++++++++++++++-------
- drivers/gpu/drm/msm/dsi/phy/dsi_phy_7nm.c          |   4 +
- 5 files changed, 136 insertions(+), 50 deletions(-)
----
-base-commit: 09a36f3815fa2b8b490d085bd52abe1817fe9b25
-change-id: 20261214-rcg-v7-d213b178974a
-
-Best regards,
 -- 
-Yong Zhang <zy349931@163.com>
+2.56.1
 
 
