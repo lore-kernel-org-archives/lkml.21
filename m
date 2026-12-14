@@ -1,57 +1,99 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797263019;
-	b=KZbmqE4/MrvWoDbny2VJfYF9oeFN3ir93IcXk18buBN1GUtR7Qjgtvb8rxLfn5aoSeBL
-	 L3DIkMJ3th/rGzpg3E96Ls36l3MnyLGG4CF+WhFfcLZgYv8W+gASJJeqFCOLT/p0LUj8/
-	 vlzI8UKFvXkGk91cB/+yKFEJSRuZEwoDNEa6vfn+r+CuSEATv3e1qTZoK9/z1CQv6LI0h
-	 29XG+HVPNopy6RYngDOM8vQO9vRVT7dbiIzgG88e2DwcUvk/axrjWR9daZFzf9gfsd7V4
-	 J9ZwJEXWVnvyfvv4sHh9gznn5FwzyHLGplBShNo2bn5bL6+pupMrIiovUEKiBUh+Gkg==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797263019;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
-	 MIME-Version:Date;
-	bh=mEkuRxwVKE+mZag+kx0uUQaLgpCYY2qQoVWkREZWSYw=;
-	b=hL5B/73NFhVv5l4dJLWI8GJawuMcjRmziiSuOGUekGQrWrl/WqwUiLt1AzXmYQyKdcWM
-	 vyhYbnMpHhD553z3r203mAtTU+EaQVvCUf950uTYt+Mx4hODaDKiDbW/mM9f6JI80ofBt
-	 Wt/3fpIANRmeP70/57zF+fk/WSI6f5qUAwiB4IZmgZyarD/M+iLrxmh9C48kKTKXL8+nw
-	 A20dq31iwb65e71Uw1rIS3gQAhqsUgr/EstZdjqMYVOT/W6hLed/YlfHjVFCyL0kNNmiZ
-	 BQ0ZmmZy1ZizGvqHfbg7msm4J1ez9yREzVLbn+KCDdam+u3+iDAZyg6nviR9GAhfIvA==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=V23L7CAh;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.218.44
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1797263031;
+	b=a6dhM3H393JQcZNtD/MkPIRjYsmr1IiOyvFdqagheY3JoNAAiXI+DimMHPDA88HjQ/SD
+	 4P5u4vOd2gxNF9L3Z6Yw/hJIydHNlIfU3xmnmJbdshmduhaI/dvYFXIo+mTPIpKB0RE2e
+	 KwcjbP/0EoSFC57gHblsIrsKW1w6aE4dfQyqPSIINiXewDFRKfDI8V1LZEf00Pln/Ml2U
+	 qPs9jhtVMHGiOBjYHjQmlKJbUJcCLXQaDB8xJH1z6WbaRYLJQFXH8WGiRShKwRp/rCP+R
+	 LnZtgLLCStQu5e+2KTES8tjUfGOkM0D2Am9Vdutdnv9yDLiW7svZkx6NAA5JAuuSdCQ==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797263031;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
+	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
+	 Message-ID:Subject:To:Cc:Content-Type;
+	bh=tAYXbzKzAOoBWmM7HRn/4kVhKvX3XsNV/e07/T3+WRs=;
+	b=swvBqEhrBiVQs4qVkK1yhqzyVz/LYzP/Sm7SngHjYCgjP5HHVbsIWYtUJ/Y0tc3pn4ld
+	 IOaHkzc/wvOefOHL7QM1CWk8J0TJ5pulpsz3b1Le0tje140ySxdsz8Xpm0i/sRMECKUHF
+	 UeaiHoIWKaWnxlqT/KBmmm7f60SFBy2R2du2i9RndmVBFOgBR/QSi7qCcc+VjDFHgMV5N
+	 vah2UgbsbNec1k86GOTWQcFuLE82MYbHLCFnC1/+Ws1/4whDryZrVLi/zR4d4G0e9YGEF
+	 1wn42tsZ8/1b7fpSm29p9TbM55dYqyZWE4qQsQ6j9JfMXrexlo8XgNRwnHhR87riV0Q==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=linaro.org;
+	spf=pass smtp.mailfrom=linaro.org;
+	dkim=pass header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=TU3WhXAP;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.218.44
+Received: from mail-ej1-f44.google.com (mail-ej1-f44.google.com [209.85.218.44])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EE7E5606A31D;
-	Mon, 14 Dec 2026 15:43:38 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 23646606A31D
+	for <linux-kernel@vger.kernel.org>; Mon, 14 Dec 2026 15:43:50 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 23646606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linaro.org
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linaro.org
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=V23L7CAh
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 8B2AA1F00936;
-	Mon, 14 Dec 2026 15:43:38 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797263018;
-	bh=mEkuRxwVKE+mZag+kx0uUQaLgpCYY2qQoVWkREZWSYw=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=V23L7CAh/1SO8boU26HRK5VfdONakFAl+K83GDYWnWtHauGwrpqvrsXQx0cW8sa8+
-	 dVDMK4pIxMvNdoBb9xZxZyNcNCi9yBaMBxc87yxO70NkdkYn1iNG6q5Zx+ilkPKbgT
-	 /vyqdO2laKsytmGOY8MrRY/kfySimg0G7RAWvwHQP3P8ZqJxFRaKqkH39oPubN/X+i
-	 2gm3jlvn4snU54eIGb2eCjj2c2URGnikd3L4nKEYSD/PbkROhLU4oht4MmG1W2TVBF
-	 GCAL8jKhgQSAFXGzzm/n4LM+a65v1r9NRQxfoU3pfUccmDogt5BT2uS6OAf9h878Al
-	 TSa1+YcE6bT1A==
-Message-ID: <sashiko-outbox-268909@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v16 20/58] selftests/sched: Test the root domain rebuild
- in deadline_bw_test
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Mathieu Desnoyers" <mathieu.desnoyers@efficios.com>
-Cc: linux-rt-devel@lists.linux.dev, tj@kernel.org, hannes@cmpxchg.org, mkoutny@suse.com, linux-kernel@vger.kernel.org
-In-Reply-To: <aaa2f53b002e852a74bb4c00d009379f11b3f35b.1797258820.git.mathieu.desnoyers@efficios.com>
-References: <cover.1797258819.git.mathieu.desnoyers@efficios.com>
- <aaa2f53b002e852a74bb4c00d009379f11b3f35b.1797258820.git.mathieu.desnoyers@efficios.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+	dkim=pass (2048-bit key, unprotected) header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=TU3WhXAP
+Received: by mail-ej1-f44.google.com with SMTP id a640c23a62f3a-c55ee895fc8so279611666b.0
+        for <linux-kernel@vger.kernel.org>; Mon, 14 Dec 2026 07:43:50 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1797263029; cv=none;
+        d=google.com; s=arc-20260327;
+        b=SmuwSRtHzVjy55FQxHnq5wQmBRl5pszu0x9PLM9yGMUrtg4qrqw4uD2+AigEE9kTxt
+         BXb1eyHhkWsP/fmqR6ODEKK4rA0zFT4s6lSqOPMjbwyb5i0HFpRlGVs+uzpoMOAs3Fa3
+         Y9A1fi+hy4UlpBU4SO9CGjIFaMJVDB23tf2DPto7utJ7Y0FHnebJiblRX0lZhbkRztVo
+         YhwTiJBVyEY/p2unwX3wAWlvDocynI16B+4aPt+4anImSSgS2VES6gyhHK36WKU8uPvX
+         /8PbuLO5Act3S/oJP4hf6ef2tUa0/OLqUB1ekd0A5UlRDL4vg+xtDucT3LzBCVuclQK1
+         n/cA==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=cc:to:subject:message-id:date:from:in-reply-to:references
+         :mime-version:dkim-signature;
+        bh=tAYXbzKzAOoBWmM7HRn/4kVhKvX3XsNV/e07/T3+WRs=;
+        fh=r4PqTMuAeSnIo6CPkb91fsHQH2FOCTZc7YJbe+2A4x4=;
+        b=Un5rEhngIBAiouQqs4CtoBtWXLqLOadDhfI9/AjQXHdL8zIscnA2qQfaI/cVOdDFev
+         jJ3knmz7aALvFtlcK9EFf77/nnR8tOSqXD8yScFTGcsO7YH1aMJrmMJUTi1I8+QOe0Ks
+         UOO1nAkKg2Tji++Hs9HerAlth03xSPZopuwPkTBTwzCx5kNxAbbYFwW3QVEHbpusPnJ+
+         NRwEmGLWvtipx1V5xhxPye8WxuU92VXKHEHrGObzhzaDH0gg9XFxpnId3RCYO5tdrPK8
+         w2C0FpLfsF0lnX3oH2qt967JhgEtGp/Z1Pgn4Hrg0bsnKf3Rp3Oou6DlB/QfmV6TbP7U
+         f1dQ==;
+        darn=vger.kernel.org
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=linaro.org; s=google; t=1797263029; x=1797867829; darn=vger.kernel.org;
+        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
+         :references:mime-version:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=tAYXbzKzAOoBWmM7HRn/4kVhKvX3XsNV/e07/T3+WRs=;
+        b=TU3WhXAPtknwaPTf/gTUfg/6Vq/ft3D06Ntpwh8nLI+KeeG/c1YDsIvvos9CfxQXy6
+         7l/6hN8q6bj44SgoSIdMQKewdzNHPWog7lRG5Hs+8KOEOfrMbOwvqIZbaoBFpC/iDwLp
+         wsrh3X56eAaVKOQM2mfSAP9JsW2kCSc5bDVklvFuXXLKNkfFjTXtc6qedXXb2B/pajBE
+         0xCMxcOMQr0uok3YcG4Hp6UnHJRt3mPSO4VQPPqHzRb98JOTRyTevbb8L54Et2V3wxde
+         4WllrpXICQAFWobN3KRzfxYJRDdy8VAuAIFN8TttOJCBP/vrBXBZbRiIpzrpyUYuRWht
+         JP7w==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797263029; x=1797867829;
+        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
+         :references:mime-version:x-gm-gg:x-gm-message-state:from:to:cc
+         :subject:date:message-id:reply-to:content-type;
+        bh=tAYXbzKzAOoBWmM7HRn/4kVhKvX3XsNV/e07/T3+WRs=;
+        b=sxZgfD+F1dIiUp55G5AcKCacScuiGsiIX2xqDh4VBRdiKTWN8CLc8rOtHIL7SfjS7I
+         2WJ72XAOpyBe9xfmZhaPdsrEbRMXwXnq8EhATuOGJTtwgVH0i6eO93lXFrNTczkCqKdQ
+         CSiYlPlgEiJ/e58e95xkiEdjAcv+DnbT7FAvxWjKR1jeE8+nUHr3Ms+p+HeZ+5AFj4i5
+         LyuWGP850/DNcwfS3Rg2zOdojdSX5A5KhHkT0R/S1KMSqGmyx/+ErbymtfeNDGyLrI6E
+         LRrXfVy8IhyL5RUiU6RQmMFykUIBCRDn6kJ0hiHeMPP86mdsP954kClDkpuoSRvGOSSo
+         IeUQ==
+X-Forwarded-Encrypted: i=1; AL+hErGSPSc5gB7JnUpwH12gpSVNzE/IqFDYlB7cpN+cneU5ygLEk0ajkl698u3/P7+gdxVAu3djzSuRqXZgT68=@vger.kernel.org
+X-Gm-Message-State: AB4q+uEqIttTONY4FqRkm6pAfeZF+Jx4014q877YmeGmnY86W9KQsBIP
+	69ol5OdkyKpyvrHjT7ADLI05xzPbkp65zLYj5LDBO9or0LeCReQ5ZWofZougx3nSIjupNaqFK8l
+	cd6BWQM1tHEiDsUS7PHpsdbvGcV5ohyOH+hae9VGQbg==
+X-Gm-Gg: AZFdTZcvG/5vYYL/BcJJnYVJr4QNTDgBvFGV31mIJ4srW5BU740bus2Pkwl8RsCd5lO
+	6qboHMIGsDJiB/78N5cGGeNk9Fp0XV6TqaJXg/yQ/wBDeN0jNV+2dieiWSx5nb/qj9SQoBxlb/x
+	GvHS2XwL9gcAtGbcPuX4HqxAc7AnUbgZ0CzntUGwGpMgEwoKkgBz7SkEkWKjIt5O3RByQaKUc6j
+	f5xQ0NIRDGPj8mtGpMj/gkRxTjwumf4fY6u4Pxxl3zGH0vDnXk0MdicSpaT/Xx8M8mYZYb+P0c0
+	Hkoxc5jTW7TV4CbZMJ5URKksxcuKIvJt0bqlpJ0JIGrGHf8xEI1Oi58gT35S3r/blziwRKEkTTA
+	H+PTjzeKZwyhalYBGZZJl/Sq090nO880sQu5I6zSHR5/sEOMygxoUdMkVI/Zmc7wkReCDTg==
+X-Received: by 2002:a17:907:6611:b0:c55:854c:3735 with SMTP id
+ a640c23a62f3a-c55f3825b57mr410647866b.9.1797263029343; Mon, 14 Dec 2026
+ 07:43:49 -0800 (PST)
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -61,173 +103,29 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Mon, 14 Dec 2026 15:43:38 +0000
+References: <20261211141119.1442608-8-vincent.guittot@linaro.org> <20261212062546.591-1-hdanton@sina.com>
+In-Reply-To: <20261212062546.591-1-hdanton@sina.com>
+From: Vincent Guittot <vincent.guittot@linaro.org>
+Date: Mon, 14 Dec 2026 16:43:37 +0100
+X-Gm-Features: Aa3M54qPGxEwPMZ5XBD743yyPwlZLsKjWEEYg9FLFR1D-lBIvgCLS1uFkUErMmg
+Message-ID: <CAKfTPtAML8sm9FWhfaisT74yi_XHiVCJKsnAY-SSig+0HF0XvA@mail.gmail.com>
+Subject: Re: [PATCH 07/20 v4] sched/eevdf: Add min slice check when selecting CPU
+To: Hillf Danton <hdanton@sina.com>
+Cc: kprateek.nayak@amd.com, linux-kernel@vger.kernel.org
+Content-Type: text/plain; charset="UTF-8"
 
-Thank you for your contribution! Sashiko AI review found 4 potential
-issues to consider:
-- [Medium] selftests/sched: hotplug_departed() 0-lag race and
-  asymmetric-CPU failure
-- [Low] selftests/sched: main() possible-CPU check skips suite over 1024
-  CPUs
-- [Low] selftests/sched: death_zombie_hotplug() omits mv_state[0] =3D -1
-  on error
-- [Low] selftests/sched: hotplug_sleepers() omits 0-lag wait on setup
-  error
---
+On Sat, 12 Dec 2026 at 07:26, Hillf Danton <hdanton@sina.com> wrote:
+>
+> On Fri, 11 Dec 2026 15:11:05 +0100 Vincent Guittot wrote:
+> > Add a new level for selecting CPU when select_task_rq_fair() fails to find
+> > an idle CPU. This last level compares the min slice to select a CPU where
+> > the task could run 1st.
+> > This helps a waking task to select a CPU where a longer slice runs
+> > instead of one where a task with the same or shorter slice already runs.
+> >
+> What is missing is -- why is a CPU with longer slice is preferred.
+> I failed to find the answer in the rest of the pacthset.
 
-commit 64d8d71fc1ed3b2f7b70fc001b21ab6e6294aca5
-Author: Mathieu Desnoyers <mathieu.desnoyers@efficios.com>
-
-selftests/sched: Test the root domain rebuild in deadline_bw_test
-
-This commit adds eight test cases to deadline_bw_test covering root domain
-rebuild accounting and sched_setaffinity() versus sched_setattr() races,
-along with a possible-CPU limit check in main().
-
-Link: https://github.com/jlelli/sched-deadline-tests
-
-> diff --git a/tools/testing/selftests/sched/deadline/deadline_bw_test.c b/=
-tools/testing/selftests/sched/deadline/deadline_bw_test.c
-> index 3463364e9b460..e73c54c7f9811 100644
-> --- a/tools/testing/selftests/sched/deadline/deadline_bw_test.c
-> +++ b/tools/testing/selftests/sched/deadline/deadline_bw_test.c
-
-[ ... ]
-
-> +static int hotplug_sleepers(void)
-> +{
-> +	int base =3D probe(NULL), after, i, ret =3D KSFT_PASS;
-> +	pid_t pid[4];
-> +
-> +	if (base < 0)
-> +		return KSFT_FAIL;
-> +	if (base < 22) {
-> +		ksft_print_msg("needs room for 22 probe tasks\n");
-> +		return KSFT_SKIP;
-> +	}
-> +	for (i =3D 0; i < 4; i++) {
-> +		mv_state[0] =3D 0;
-> +		pid[i] =3D mover(MV_ASLEEP, 30 * NSEC_PER_MSEC);
-> +		if (pid[i] < 0 || child_up("a deadline sleeper", 0)) {
-> +			while (i >=3D 0)
-> +				reap(pid[i--]);
-> +			return KSFT_FAIL;
-> +		}
-> +	}
-
-[Severity: Low]
-Should this error path wait for the reaped sleepers' 0-lag time before
-returning?
-
-If spawning a later sleeper fails, the already-started sleepers keep their
-30% deadline bandwidth in the housekeeping root domain until their inactive
-timers fire.  Because main() runs hp_cases[] back-to-back without rebuilding
-the root domain, the immediately following hotplug_sleeper_switched() can
-probe a skewed baseline or fail its initial CPU offline.  Adding
-sleep_ns(3 * PERIOD) before returning would match the normal teardown and
-hotplug_sleeper_switched()'s error path.
-
-[ ... ]
-
-> +	pid =3D mover(MV_THROTTLED, 40 * NSEC_PER_MSEC);
-> +	if (pid < 0 || child_up("a departing deadline task", 0)) {
-> +		reap(pid);
-> +		return KSFT_FAIL;
-> +	}
-> +	sleep_ns(PERIOD / 2);
-> +	/* Not asleep: its bandwidth stays until its 0-lag time. */
-> +	if (set_other(pid))
-> +		ret =3D KSFT_FAIL;
-> +	cpu =3D task_cpu_of(pid);
-> +	if (cpu < 0 || !cpu_hotpluggable(cpu)) {
-> +		cpu_set_t set;
-> +
-> +		/* Out of the class now, the task can be pinned to hp_cpu. */
-> +		cpu =3D hp_cpu;
-> +		CPU_ZERO(&set);
-> +		CPU_SET(cpu, &set);
-> +		if (sched_setaffinity(pid, sizeof(set), &set))
-> +			ret =3D KSFT_FAIL;
-> +	}
-> +	if (ret =3D=3D KSFT_PASS && cpu_online(cpu, 0)) {
-> +		ksft_print_msg("offline of CPU %d refused\n", cpu);
-> +		ret =3D KSFT_FAIL;
-> +	}
-
-[Severity: Medium]
-Can hotplug_departed() silently pass without exercising the root domain
-rebuild when CPU offline takes 50ms or more?
-
-With a 100ms PERIOD and a 50ms sleep before set_other(), at most 50ms
-remain until the task's 0-lag time.  CPU offline can easily exceed that,
-letting the inactive timer release the departing bandwidth before the
-rebuild occurs, with no elapsed-time check to skip as death_zombie_hotplug()
-does with ZOMBIE_PERIOD.
-
-Also, on asymmetric-capacity systems, base_off < 4 is only checked with
-hp_cpu offline.  If the task runs on a higher-capacity hotpluggable CPU,
-taking that CPU offline while the 40% departing bandwidth is still
-accounted can fail with -EBUSY and report KSFT_FAIL instead of KSFT_SKIP.
-
-[ ... ]
-
-> +	mv_state[0] =3D 0;
-> +	pid =3D fork_child("a deadline task that exits");
-> +	if (!pid) {
-> +		if (enter(cg_q, getpid()) || set_deadline(0, ZOMBIE_RUNTIME, ZOMBIE_PE=
-RIOD))
-> +			_exit(1);
-
-[Severity: Low]
-Should the child set mv_state[0] =3D -1 before _exit(1) here, as mover(),
-sleeper_on(), and departed_owner() do?  Leaving mv_state[0] at 0 makes
-child_up() stall for its full 5-second timeout and log "the task never
-started" instead of failing immediately.
-
-[ ... ]
-
-> @@ -4909,13 +5702,26 @@ static int read_online(int **cpus, int iso)
-> =20
->  int main(void)
->  {
-> -	char buf[64];
-> +	char buf[4096], *p;
->  	cpu_set_t set;
->  	int i, ext;
-> =20
->  	ksft_print_header();
->  	if (geteuid())
->  		ksft_exit_skip("needs root\n");
-> +	/*
-> +	 * The test uses cpu_set_t, of CPU_SETSIZE CPUs. With more possible
-> +	 * CPUs, sched_getaffinity() fails with EINVAL and CPU_SET() drops
-> +	 * the CPUs beyond. The last number of the file is the highest CPU.
-> +	 */
-> +	if (read_file("/sys/devices/system/cpu/possible", buf, sizeof(buf)) ||
-> +	    strlen(buf) >=3D sizeof(buf) - 1)
-> +		ksft_exit_fail_msg("the possible CPUs cannot be read\n");
-> +	for (p =3D buf + strlen(buf); p > buf && p[-1] !=3D '-' && p[-1] !=3D '=
-,'; p--)
-> +		;
-> +	if (atoi(p) >=3D CPU_SETSIZE)
-> +		ksft_exit_skip("CPU %d is possible: a cpu_set_t holds %d CPUs\n",
-> +			       atoi(p), CPU_SETSIZE);
-
-[Severity: Low]
-Does this possible-CPU check need to skip the entire suite on systems with
-1024 or more possible CPUs?
-
-Before this patch, deadline_bw_test only called sched_setaffinity(), whose
-get_user_cpu_mask() accepts masks smaller than cpumask_size(), so all 47
-existing tests ran when possible CPUs reached 1024 and online CPUs stayed
-below it.  Only the new sched_getaffinity() calls in sleeper_on() and
-affinity_vs_setattr() hit the nr_cpu_ids check, and deadline_rebuild_test.c
-already avoids the fixed CPU_SETSIZE limit with CPU_ALLOC().
-
-Additionally, this behavioral change is not mentioned in the commit
-message, and buf is 4096 bytes here while read_online() uses a 65536-byte
-buffer for sysfs CPU lists.
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/cover.1797258819.gi=
-t.mathieu.desnoyers@efficios.com?part=3D20
+Task with shorter slice can cancel the slice protection of current and
+preempt it whereas task with same or longer slice wait for the end of
+the slice protection
