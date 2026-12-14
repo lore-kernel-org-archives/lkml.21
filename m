@@ -1,79 +1,79 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797267445;
-	b=IynrEHIr66yZEICmMOtzGmyhCigkeeEI5s04alV4Cxl6QSueQrb6Tad7VXrgWskGocFh
-	 0cAnkC8yeXYg/eSCJ2ym95TmsWYCqbBS3wy9YhBGrov1/xl07ehDDFjHK/xMdO7zIQmd/
-	 mUsl5HpXKOv0kOFxajOBBVQleVeM6lvEoRKI2jOtqJTr+MWxxV09KvZY7G+RbxXhnYtWw
-	 Hr0gufvf+Qj1oXESJHKXkphhpU14RGfQUFp67FSWgZqKBJRUN3pGsZwX2Objlz/kvq/Ww
-	 ESRoYvo+e3jMnis3IOJY9sC/I7pp1ThFGtVMITCTUWEvcA0OTTtsspc7dwCPUBH398w==
+	t=1797267474;
+	b=DQuHtloeV5nVEe4fPSIv7oajkDw/SSE+NgpOkRv+3CwAs7dm1lg7E6V2En3ALnhw9edl
+	 QgPrlrR7o3iB3upAh3hVZQV+qvWzbp9mPPk6mAEDuFuYs3eWejFd9OsZhnaAZC3XWjvEZ
+	 4x2C8WqCFGOCVZK3oox5Uw7caNUdhzdaq1FJ9zMcd35IL5XJDFp1qZEysuY70mBjCveE3
+	 R1YJVsxmRCCHwznwa1geLwjYId7rsfZVTBZixv9VGZF87G5cWo/8i/8EKreL20EgIioMJ
+	 uFdP6MEAl/e7EaBdIh4ZfGLUs5QAaFy5EDifhZSWMr13Ij3Yf21qtJ9FSWB/aNRDLNg==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797267445;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797267474;
 	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
-	 Content-Type:Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
+	 Content-Type:Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
 	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
 	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=GGygBqahhgp9TCS7VFoV+aURBFwtOEdP1ovalPDyC3c=;
-	b=32jyNCykpW88U4eIFLBZ0V4UYyCzWoEafwd8CjqFWGsBiP7h+QWshtAZPNSjwscqs3o7
-	 K+JBm8nMN5x76s2qxzVJvORDfLmBTyt97RKqwscKtp5lmplFXrFF0dH+H6Xf3sf+EJCi8
-	 6O/W5D0L7bfIxp7VWl8L9IfglASDpRlwky2STrKARC9FLj918MOmyc/D7q0Qn37pcMQdp
-	 8C7dlfoXFJtOmMYgD16yGptPYyj85Dj6wcyjod5gu52RyCiFuiXQzNDJWUivN1oi0LQtj
-	 VQDraz5ZLqNY5i6joar1FgjHergyoJdijtmE/TaRwWB5NEEFHzqOCRl/FX0K5TEDgNw==
+	bh=YOlFAFhhuO2/xK1GFC5CwqxL1Myo7fnzlBEpv0dC0JY=;
+	b=cyxSV8ntmiPUTOhKU62l6x0vl8M2Msy/721xrpAAh8kB+867bPNoqpGo2tgEddONBG3/
+	 G/0Vp7klQQMygdd6vr0WZzWYiMhZem6WiSlwX2/h8KGXs1mo1Wl8HXtP+vS4BgE3wSYOl
+	 6+WflHGbjGDwemZd79xfBiEpXXDNE9U3jWEvaYgTtbgHy1swWz4Mv++5IQlkpu5Zx2Nw9
+	 AOUnuBZI7LL4OI3ycGSoEsvSgJFEZurh1Wi7plO/w5zrsao1zHPl48dNVDmjisVJ3gKaW
+	 HeEtiFcu/PrFkVXfur/nImzeXhH+OiO5C85V5ScijsCyLfMQWAN4c6BaDeEqrKbC4iQ==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=LwZlwZbn;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=GgP7llkx;
 	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3BF44606A684;
-	Mon, 14 Dec 2026 16:57:25 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D14F1606A32E;
+	Mon, 14 Dec 2026 16:57:54 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=LwZlwZbn
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=GgP7llkx
 Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
 ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1797267444;
-	b=QdeRGVQ5GgR9oUSpq9e+T5TCIO93nzr8ndp1V8KazzqFsZ2A5iPrQZavLisyxraiqHvl
-	 PGAzKBlcNGMhHKZLIYu/Y/Kd3cZZJVZ52VvLLfrzLZGvrTEVc3YaBSkQUdHjNJ28Rw6Il
-	 P05enOGLF0NSUvQHMFUB0NFEj+LpWlnHFjSzlwzNBPcNk6OoiCbmbdC/QQu7c9n9ddDQV
-	 LSCTgoxLCz7Om9VeSsXH4eMSXZjDUElvLErOo/XIATJJfm2fKvGjKrZEezTD7sH6AUEb5
-	 ucheiNBuSp0ZiaabhHzu8jY5Htr2NfOLLnZCxdoDxArsL53uyt1RyAD0V+ps3dbUgjQ==
+	t=1797267474;
+	b=pEnPcPUwBX73ky3Wshy0QLnZuq46N0tPNnmf/042PX/KUKEMgGzHumWy6pXNLOOpIbjJ
+	 Ib6zN4ZYQYxgg5DIoWVw8j5P77lNbfr+nMy0X3zQFOuNe0DZKtvJOZnRe32hIydMjX9oD
+	 dBkFCAwj6Z8kYCoy2Ci7qOJyHdUtf9h9zA1oUEOb+blgb0JcxoSXHbXW/wGImBXZOFqo+
+	 g1jPj/ZzM4vhM705oko+jRGkcBFS2+ZS/NQL11u0d21vMWb7xzn+zTOug+U096b7501oE
+	 BztdFAjAX6RTTFvdwb47DedA7dYegP7+7bBPIH9xA66BHb0tT83dr+oj2w1FE1f6umA==
 ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1797267444;
+	c=relaxed/relaxed; t=1797267474;
 	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
-	 Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
+	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
 	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
 	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=GGygBqahhgp9TCS7VFoV+aURBFwtOEdP1ovalPDyC3c=;
-	b=bnbEJMJjot0nRpSctV0q7vYWlI7xXflc0I0RGYGETwmUbP+lBrkdpm6k4Xy+etKQ1UQT
-	 Dp3F6r6tV7Q6sZms1QH8MhJJOGmXnkDjKT6IUjfbFDCCDop9Xz+VOW83aW7nWkOzl5AjG
-	 9cyesLhPqcfbi/9VwjDrOcl1nN2F+8mOZ2Qq9NWt8cretecBl10MFXwTgY4sl+bfxpJPD
-	 36b0mO6bmESLSx3q01oyTiSOpnPsXRjkYfJfDrMHqOXZ1X3TsLxverspVwut16Qwy2H/r
-	 l9uA1Gwz3WV3PbWQXXaxAmOIdyVEbsWDIcNZZHoB7X3xz1XTUgNGmR1xN9ZrkLGXY/g==
+	bh=YOlFAFhhuO2/xK1GFC5CwqxL1Myo7fnzlBEpv0dC0JY=;
+	b=W0ed7QRLvnKj0unG9OhAv3ypjy1/FwLaucUHVnyMNxgWUGwWQgzQy0CZWmakyvxgfV1N
+	 tEM7SFX34i7lbnlsTThP5juX9iL4N9kV+TEkBFechXkpy1+vUTIsTqRxGs64LdZhXpagL
+	 TiZGBtX5QxFyTwx18G71zmPOcA9JkFhWxmnD65KztUntq7hq9JU98z2BjdVqMM0b7gpZI
+	 mjL0s8hk2/XN54mnBbzccWQJlm3WB8Vhg/iq8PAjbC+/Sfo8LKu18Xy3MOH9HYWXKdPr1
+	 Dn9l8/Co2ibmoZ4y5/2416P9KmrU9Mvjqxl63j0OF3DZEgLqc5dhkkczVXvGFuUEr8Q==
 ARC-Authentication-Results: i=1; smtp.kernel.org; 
 	arc=none smtp.remote-ip=100.80.115.77
 Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id 29D9F1F01564;
-	Mon, 14 Dec 2026 16:57:24 +0000 (UTC)
+	by smtp.kernel.org (Postfix) with ESMTPS id 734151F01565;
+	Mon, 14 Dec 2026 16:57:53 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797267444;
-	bh=GGygBqahhgp9TCS7VFoV+aURBFwtOEdP1ovalPDyC3c=;
-	h=From:Date:Subject:To:Cc:Reply-To;
-	b=LwZlwZbnZosOm6MgHtxPqPByDXtzi8G5xJ87iE3QiYOkxmAx1ReziW6i/KuFKLxfm
-	 7zp4MxNY65/uiL1m0yqwgVnihmyMJiEHidohWkE5gKT6oYShPibAyKJziMfCCQT5oB
-	 ZFfV1g0t0T2IxcC8PT6TnUiJiJiB1XvPXNeBAVB5ss22b7WZDk0sJtX9UraC+99d5b
-	 w6InzWIgVE2IDW3GN3OTCEVU8Vf1ZkCB9/8plRRgxpLK3mtV7Ll4PKOugtHrZCk1Cg
-	 18Uvml9k67aCF76QknxhCyMqL+SUD3tG5/zQXGaDQTIRp5ZTv2owCAAW44vny9Y15F
-	 glTo3k/r5jxAQ==
+	s=k20260515; t=1797267474;
+	bh=YOlFAFhhuO2/xK1GFC5CwqxL1Myo7fnzlBEpv0dC0JY=;
+	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
+	b=GgP7llkxz4STKHGUuXj4Lb01QTJNijpLUe0Sy0d5/rbSZhAZPmawdE47kg5rod0vI
+	 R1Z9/F/f0cyekQ7N6UtP73pY4Zm8zMVgkDTGJkKCcTrSXi2LQovncYmO2GbuJv+Rx5
+	 Gho3DwPbyEPyF/S3r2jp6xnpi6+MeiVksiBciftz3ekEno3yKeRtNB/yQN2HF/Hy7W
+	 L2hy59hRZWC1xeD/aCstvoKPNyd2R4MTzx9MA7OeCNRL9gWNA1kCsFGlynCRH/QvMi
+	 yLKLp/wVbxWgtHWeQs4tg4KhxSmkYzMHB0wl2LpL0SJpzioC487cw6LXH7ItKcgMOe
+	 ATKJdcXk6IfAA==
 Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id B034453C1C;
-	Mon, 14 Dec 2026 16:57:23 +0000 (UTC)
+	by lkml.kernel.org (Postfix) with ESMTP id 05F3253C69;
+	Mon, 14 Dec 2026 16:57:53 +0000 (UTC)
 From: Bryam Vargas via B4 Relay <devnull+hexlabsecurity.proton.me@kernel.org>
-Date: Mon, 14 Dec 2026 11:57:24 -0500
-Subject: [PATCH mt76] wifi: mt76: usb: keep MCU queue frames off the main
- RX list
+Date: Mon, 14 Dec 2026 11:57:52 -0500
+Subject: [PATCH mt76 1/4] wifi: mt76: unregister the LED when
+ ieee80211_register_hw() fails
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -84,25 +84,24 @@ List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261214-b4-disp-c4227468-v1-1-f1c97e5d19e4@proton.me>
-X-B4-Tracking: v=1; b=H4sIAAAAAAAC/yWMQQ6CQAwAv0J6tglbyiJ+xXhglwI1EckWDQnh7
- 656nElmdjBJKgaXYockbzV9zhncqYA4dfMoqH1moJK8I8cYGHu1BSMTNezPGOq6kthWLG2AnC1
- JBt1+yys81sbD7W/tFe4S1+8NjuMD2LaKknoAAAA=
-X-Change-ID: 20261214-b4-disp-c4227468-b553ec934e9b
-To: Ryder Lee <ryder.lee@mediatek.com>, Felix Fietkau <nbd@nbd.name>, 
- Lorenzo Bianconi <lorenzo@kernel.org>
-Cc: linux-mediatek@lists.infradead.org, Filip Bakreski <phial@phiality.com>, 
- linux-kernel@vger.kernel.org, linux-arm-kernel@lists.infradead.org, 
+Message-Id: <20261214-b4-disp-5716648d-v1-1-1a1f97cb997e@proton.me>
+References: <20261214-b4-disp-5716648d-v1-0-1a1f97cb997e@proton.me>
+In-Reply-To: <20261214-b4-disp-5716648d-v1-0-1a1f97cb997e@proton.me>
+To: Lorenzo Bianconi <lorenzo@kernel.org>, 
+ Ryder Lee <ryder.lee@mediatek.com>, Felix Fietkau <nbd@nbd.name>
+Cc: linux-arm-kernel@lists.infradead.org, 
+ AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>, 
+ linux-kernel@vger.kernel.org, Rosen Penev <rosenp@gmail.com>, 
+ linux-mediatek@lists.infradead.org, linux-wireless@vger.kernel.org, 
  Shayne Chen <shayne.chen@mediatek.com>, 
- Matthias Brugger <matthias.bgg@gmail.com>, linux-wireless@vger.kernel.org, 
- Sean Wang <sean.wang@mediatek.com>, 
- AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>
+ Matthias Brugger <matthias.bgg@gmail.com>, 
+ Sean Wang <sean.wang@mediatek.com>
 X-Mailer: b4 0.15.2
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1797267443; l=5706;
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1797267471; l=2943;
  i=hexlabsecurity@proton.me; s=default; h=from:subject:message-id;
- bh=kHdBEGPZddLepQ54Vs0R022bSBf3DVMPjRSJdzJHdKc=;
- b=CNGIoejb9j5u/BIoZEfOmx+eZA+ynZc7Eh5nhQJJQvqfA7oG9nhE+OikoQrqGNP/Q0E2ZKzig
- sXE3ueGfpBMBOGFagNDwjnw/p37KoM7sZsLuKXbYbPPYVCpfoElLIav
+ bh=VXzNsHQMzDqrbiv7/GpNW3lFKtOciCay1CaUbjmo284=;
+ b=AIXPuYnlSXQNORX9A4n9RN0iaYeN1e6fLq8zUKJO7TtQqj6dVF/ZunUilykJwZXMXTXKaX6nY
+ 0w4gHUWG4LxBZrh5KqWWzK4D0nAWh9okyvmbjv4pW3wCYrJtZz8ljc/
 X-Developer-Key: i=hexlabsecurity@proton.me; a=ed25519;
  pk=xw1AhCtQdvuoQc+bOQIYy9o8G++cp4/VniI2G/tc3G8=
 X-Endpoint-Received: by B4 Relay for hexlabsecurity@proton.me/default with
@@ -113,123 +112,79 @@ Content-Transfer-Encoding: 7bit
 
 From: Bryam Vargas <hexlabsecurity@proton.me>
 
-The main RX queue is now run by a threaded NAPI and the MCU RX queue
-by the rx worker, but mt76u_process_rx_entry() still hands every frame
-to the driver as a main-queue frame. When the driver passes a frame
-from the MCU endpoint on to mt76_rx(), the rx worker adds it to
-rx_skb[MT_RXQ_MAIN] while the NAPI thread takes frames off that list
-in mt76_rx_poll_complete(). The two share no lock. The frame also
-stays on that list until the next poll of the main queue, past the end
-of the RCU section in which its wcid was looked up. Before the
-threaded NAPI, it stayed there until the next run of the rx worker.
+mt76_register_device() and mt76_register_phy() register the LED class
+device before they call ieee80211_register_hw(). When that call fails,
+nothing unregisters the LED. The callers free the device without
+calling mt76_unregister_device(). If a later USB disconnect calls it,
+it returns early because MT76_STATE_REGISTERED is clear. The
+led_classdev lives in the phy, so it is still registered when the phy
+is freed. A later read of its sysfs files then uses the freed memory.
 
-Hand each frame to the driver with the id of its own queue, and deliver
-the frames on the MCU queue's list from the rx worker.
+Unregister the LED on that error path.
 
-Fixes: 5323d3e50c20 ("wifi: mt76: mt76u: use a threaded NAPI for the RX path")
-Cc: stable@vger.kernel.org # 7.3.x
+Fixes: 36f7e2b2bb1d ("mt76: do not use devm API for led classdev")
+Fixes: 9e81c2c7b9af ("wifi: mt76: mt7915: enable per-phy led support")
+Cc: stable@vger.kernel.org
 Signed-off-by: Bryam Vargas <hexlabsecurity@proton.me>
 ---
-Tested on mt76 0519add28b3a, with a software model of the MT7921U
-(raw_gadget on dummy_hcd) under KASAN. The model sends data frames
-(PKT_TYPE_NORMAL) on the data endpoint, on the MCU endpoint, or on
-both at once. A test-only counter wraps the append in
-mt76_rx_release_amsdu() and the dequeue loop in
-mt76_rx_poll_complete(). It counts each time a task enters one of the
-two while another task is inside one of them for the same list (an
-"overlap" below). The counter takes a spinlock of its own at each
-entry. "Delivered" below means taken off the list in
-mt76_rx_poll_complete(); mac80211 drops these frames after that.
+Test setup as in the cover letter. mt7921u sets no LED callback, so
+the test build sets an empty brightness_set() in mt7921u_probe(), and
+mt76_led_init() then registers "mt76-phy0". failslab makes one
+allocation below ieee80211_register_hw() fail in the init work.
 
-  10 frames on the MCU endpoint while the main queue is idle, then one
-  frame on the data endpoint:
-      before:  300 ms later, none of the 10 is delivered and the main
-               queue's NAPI has not polled. After the data frame, all
-               11 are delivered
-      after:   300 ms later, the 10 are delivered, from the MCU
-               queue's list
-  20000 frames on each endpoint at once, three runs:
-      before:  462 overlaps, and 5719 of the 40000 frames delivered;
-               644 overlaps, and 12718 delivered; in the third run,
-               45 ms after sending starts, "BUG: KASAN:
-               slab-out-of-bounds in mt76_rx_complete" in the NAPI
-               thread, with the first line of a general protection
-               fault printed inside that report
-      after:   no overlap, 40000 of 40000 delivered and no kernel
-               report, in each of the three runs
+  before:  "register device failed", no wlan interface, and the LED is
+           still in /sys/class/leds, even after the driver is unbound.
+           A read of its brightness file then gives a KASAN
+           slab-use-after-free report in mutex_lock(), called from
+           brightness_show()
+  after:   no mt76 LED is left, no KASAN report, no warning
 
-Two test builds each undo one half of the patch. With MT_RXQ_MAIN
-passed to the driver again, the overlaps come back: 611 with 2000
-frames on each endpoint and a 200 us delay in the append. Under that
-load, "before" has 478 and "after" none. With the delivery taken out
-of the rx worker, the 10 frames from the first case stay on the MCU
-queue's list.
+Same result before and after, as expected: a probe with no fault (one
+LED while bound, none after the unbind), the same fault with no LED
+callback set, and a fault in led_classdev_register_ext() itself.
 
-With the model's MCU responses on the MCU endpoint, probe and an MCU
-command work as before.
+A test build with the new call taken out of mt76_register_device()
+gives the "before" result again.
 
-The tests ran before the mt76 tree moved to b46b0a6506b6. The patch is
-rebased on it with no change, and the cases were run again there,
-without the two test builds. After: the same results, with three runs
-of the 20000-frame case, one of them stacked with six other mt76
-fixes. Before: the 10 frames wait as above. Of two 20000-frame runs,
-one had 498 overlaps and 19455 of the 40000 frames delivered. The
-other ended with "BUG: KASAN: use-after-free in mt76_rx_complete" in
-the NAPI thread, 0.58 s after sending started.
-
-The wcid part of the commit message comes from reading the code: the
-test frames have no station.
-
-Not tested: a real adapter. I worked out which adapters send such
-frames by reading the code, plus one read of a register and of debugfs
-on one adapter. The three USB drivers with an MCU RX queue (mt7663u,
-mt7921u, mt7925u) pass a normal frame, and an RX event that carries a
-frame, on to mt76_rx() from either queue. mt7921u and mt7925u set
-MT_WFDMA_HOST_CONFIG_USB_RXEVT_EP4_EN at probe and in the chip reset,
-which moves the events to the data endpoint. It is not set again after
-a failed init attempt (mt792xu_init_reset()) or in the resume
-callback; I do not know whether the chip keeps it then. On the one
-MT7921AU I could read, the bit was set and no URB on the MCU queue had
-completed since the queue was last started. mt7663u has no
-such setting: the MCU RX queue was added for it (94e1cfa890b7), and
-the rule that turns an RX event with flag 1 into a frame came in
-with mt7663 support (f40ac0f3d3c0). I have no mt7663u to test.
+mt76_register_phy() has the same order and gets the same lines. No
+driver that the model can stand in for uses it, so that half was
+checked by reading only.
 ---
- drivers/net/wireless/mediatek/mt76/usb.c | 7 ++++++-
- 1 file changed, 6 insertions(+), 1 deletion(-)
+ drivers/net/wireless/mediatek/mt76/mac80211.c | 10 ++++++++--
+ 1 file changed, 8 insertions(+), 2 deletions(-)
 
-diff --git a/drivers/net/wireless/mediatek/mt76/usb.c b/drivers/net/wireless/mediatek/mt76/usb.c
-index a8e4fcdf893c..9e32bd0c0723 100644
---- a/drivers/net/wireless/mediatek/mt76/usb.c
-+++ b/drivers/net/wireless/mediatek/mt76/usb.c
-@@ -641,7 +641,7 @@ mt76u_process_rx_entry(struct mt76_dev *dev, struct mt76_queue *q,
- 	mt76u_rx_set_bufs(q, urb, bufs, nsgs);
+diff --git a/drivers/net/wireless/mediatek/mt76/mac80211.c b/drivers/net/wireless/mediatek/mt76/mac80211.c
+index 33eb003eccc9..02dc9eddc157 100644
+--- a/drivers/net/wireless/mediatek/mt76/mac80211.c
++++ b/drivers/net/wireless/mediatek/mt76/mac80211.c
+@@ -597,8 +597,11 @@ int mt76_register_phy(struct mt76_phy *phy, bool vht,
  
- 	skb_mark_for_recycle(skb);
--	dev->drv->rx_skb(dev, MT_RXQ_MAIN, skb, NULL);
-+	dev->drv->rx_skb(dev, q - dev->q_rx, skb, NULL);
- }
- 
- static void mt76u_complete_rx(struct urb *urb)
-@@ -780,6 +780,11 @@ static void mt76u_rx_worker(struct mt76_worker *w)
- 			continue;
- 
- 		mt76u_process_rx_queue(dev, &dev->q_rx[i]);
-+
-+		/* The NAPI poll takes frames off the main queue's list only */
-+		local_bh_disable();
-+		mt76_rx_poll_complete(dev, i, NULL);
-+		local_bh_enable();
+ 	if ((void *)phy == phy->hw->priv) {
+ 		ret = ieee80211_register_hw(phy->hw);
+-		if (ret)
++		if (ret) {
++			if (IS_ENABLED(CONFIG_MT76_LEDS))
++				mt76_led_cleanup(phy);
+ 			return ret;
++		}
  	}
- 	rcu_read_unlock();
- }
+ 
+ 	set_bit(MT76_STATE_REGISTERED, &phy->state);
+@@ -855,8 +858,11 @@ int mt76_register_device(struct mt76_dev *dev, bool vht,
+ 	}
+ 
+ 	ret = ieee80211_register_hw(hw);
+-	if (ret)
++	if (ret) {
++		if (IS_ENABLED(CONFIG_MT76_LEDS))
++			mt76_led_cleanup(phy);
+ 		return ret;
++	}
+ 
+ 	WARN_ON(mt76_worker_setup(hw, &dev->tx_worker, NULL, "tx"));
+ 	set_bit(MT76_STATE_REGISTERED, &phy->state);
 
----
-base-commit: b46b0a6506b6880c791b38c115ee236fcba2d65d
-change-id: 20261214-b4-disp-c4227468-b553ec934e9b
-
-Best regards,
---  
-Bryam Vargas <hexlabsecurity@proton.me>
+-- 
+2.56.1
 
 
