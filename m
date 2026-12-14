@@ -1,91 +1,49 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.70.51
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797268227;
-	b=oSal9sybWZ5XyA8wtKZtvtD/AoAA9eCNu3keDUzMLDM3NfRsU/bbVHY5SBOTVRwMZTgl
-	 PW3HkVcoC2v8JSBfO+7C1SbUiMrC0+My38pzR11lmgXgGz9yb75hJfA+wfnGJ9ba/1O/d
-	 IFyygr3y1C4IGK6vOzhAzrtLvpcZ90r9Vx+0Vo6LH5pvxUe8JWhY3fGPrdQ9EbQ0rarEe
-	 ed6z1O1jag2ojCZWWQxK0hdbD8ReN+onDvS3nY5WmFLY0B/kr/0B7g1sJ1oszS2y7IxrM
-	 8wxS68uC0PUjpuMxKgWLU278OIPt0dafH9LMn5gu2c8d5wHkAknr9pLiXDaDY0SjfiA==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797268227;
-	h=DMARC-Filter:DKIM-Signature:Received:Received:Date:From:To:Cc:
-	 Subject:Message-ID:References:Content-Type:Content-Disposition:
-	 In-Reply-To:X-ClientProxiedBy:MIME-Version:X-MS-TrafficTypeDiagnostic:
-	 X-MS-PublicTrafficType:client-request-id:request-id:
-	 X-MS-Office365-Filtering-Correlation-Id:X-MS-Exchange-SenderADCheck:
-	 X-MS-Exchange-AntiSpam-Relay:X-Microsoft-Antispam:
-	 X-Microsoft-Antispam-Message-Info:X-Forefront-Antispam-Report:
-	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
-	 X-MS-Exchange-AntiSpam-MessageData-0:X-OriginatorOrg:
-	 X-MS-Exchange-CrossTenant-Network-Message-Id:
-	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
-	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
-	 X-MS-Exchange-CrossTenant-FromEntityHeader:
-	 X-MS-Exchange-CrossTenant-Id:X-MS-Exchange-CrossTenant-MailboxType:
-	 X-MS-Exchange-CrossTenant-UserPrincipalName:
-	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
-	bh=N++ijfl/NDN06WrTqaoFR7DnItRrR0Egh2EUrcZC5wM=;
-	b=NkQpiEM7Cehjqmmj4GZXY2giEM/qN9xnlcLpbqqc08B7Q9T9WzATniNiNtAUC80lDuak
-	 mEDfk73egS6tk99EZLi4cQL67IUQm8p0yLSJDT/zhPzQLkKzCqCKK/ekjMlwFXXCZd4Od
-	 RG0+bocOrxW2COMvmwgEA27cDLIGms2XGMAyhEI92qKjbdACf99g+NDhG+YcgGwFw7odW
-	 zcHYIEde8fTuCJN+y4b/Bmt0b660z6zi+szOYEoXzVOnvtDP/bifbmKSRFotkEydpjKMd
-	 aZLLcaP8Lj7A75wEXWq3tjDl6oTPK2S4gBQhoT9Cd0xvEiAKYfSlR5vxdKemdFXQDjw==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=oss.nxp.com;
-	spf=pass smtp.mailfrom=oss.nxp.com;
-	dkim=pass header.d=NXP1.onmicrosoft.com header.i=@NXP1.onmicrosoft.com header.a=rsa-sha256 header.s=selector1-NXP1-onmicrosoft-com header.b="MzeD/Gf1";
-	arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.70.51
-Received: from AS8PR04CU009.outbound.protection.outlook.com (mail-westeuropeazon11011051.outbound.protection.outlook.com [52.101.70.51])
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1797268283;
+	b=RRgBil0T0aODdG1a/cXifEa5bvkSLPw5OHne6FVo02J7YBsltGSF9nHC6iiBz9itmgCN
+	 Gt9SKyKaZ5ohCM/dJxVaoPFXm587TzQecq9kFC2c/hJNKRMhDeDYP7+RCc5lLCW0vA4TK
+	 3UhHtpZVdd2Z2qyAuJAmU2/AImXn5zGM3/QQ/R9xrQr7fxQOln7Qxmit5gxhMVE8Ljj36
+	 QsJjvEQn0iOaLGsqPITCWW6cUrBeyR7imBrC42J3MfNBlcZzTQ2ZBfhKXXTyhx0Zcpn9m
+	 tZA+LoLJOWWj6nQiNhTmm73maIQz6bmQca2jAQBCFPUZ87GMQTYab8qpynpKQkn9/qQ==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797268283;
+	h=Received:DKIM-Signature:From:Date:Subject:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding:Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:
+	 X-Mailer:X-Developer-Signature:X-Developer-Key;
+	bh=HD3JUYhrKsmL1EtCidktSf1jDjlcVYlk+IyFEQsdSLk=;
+	b=hqxGWg5y4NDcgbL4rUy3rbAYKnW6FuG/Jldj2XHG7+2oKksxu6TRUmZH6pJ5Wb3jcZCF
+	 ZR1wGbrYDu/uJ9ur1vtYZPaBZS+eABid8uPpoPf1tmQBGB4Exq8zD+79ChAxNVEo8D0ok
+	 HpWHSlQmme8xZmmYZJOAabrzOI90MupsHw+XEfy4wwY8EOQ01XRmkKRTinzLO7ZTzun2M
+	 zuzR9thVkEWfM2xJDgfjWcqEe7M2grrU4o5+Pi6oGK0CxzPfmnYcL0q5WkAwNaVPEnuBd
+	 utJ1fAsMfBHj1Hhv8RZDERbDhhSODnSmHwmJwKgHOdRUGbYE8Qc82QkJUej61ai2e/A==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=eDKS1iy2;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 08124606A31D;
-	Mon, 14 Dec 2026 17:10:26 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 08124606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.nxp.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oss.nxp.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 226EE606A31D;
+	Mon, 14 Dec 2026 17:11:22 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=NXP1.onmicrosoft.com header.i=@NXP1.onmicrosoft.com header.a=rsa-sha256 header.s=selector1-NXP1-onmicrosoft-com header.b=MzeD/Gf1
-ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=TYqYaLM4yRNvz5iBU/+Umrkc5DYV27MXc0jrsFJOjMc3zVvtJ3xlfbhDT2gg685STcybFUQzEqP2lXPVZp5dnQP7fFrCxT9TI+hxLXB89Nr3ScMv/PUetIN79SzHAjk0GaBTnFum7SDOP+f4W8c4/gYHAP3AZMRMJPgZ4urSAQxnGfiC6hZtfSxwldXhQjxMZ4FaPlrWUZW0gTBPhM8wimfq175OP2PSN7LBn2TX12TM7sVouvqfOZ5p+nCNYvFY+AkrgVmaOrbSj+kjWfp3KBcifTRtaXEE2JHEgttW1FgA+EicI1/s2TXegQfPs0GS3fMN1dx5E37bCQbk9xqipw==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
- s=arcselector10001;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=N++ijfl/NDN06WrTqaoFR7DnItRrR0Egh2EUrcZC5wM=;
- b=SU7gVBpDV8S9J2z/SDLLrRld0LXCIECyfV8B77JDaqXH0BCAoNM6zKy/gye8G5G3nw0v4yKwm7qHI+x2CeLcaOy1HX74TDXfX21IcYCJYgd++cGBlH7AItw0XvBkgQ0tD1hMT2/Et+3vlFa7pCaCbs718WkZX1DQ1aLp1NjLLBmcR2nI5qwLrOZk0NQp0OzTLDaf9olzBsIpPvgJZYzvdbOugXBpuwAdJ+72DFz6JdaUfBzob+N1tKzie1Ii7D1+pGKdnm91d5RO+GGSWGpScn23lFVNJqopLX9D03NAhZCuvZG4D0j3rOTEmMH87oCG76Qr4wlQopwshcheAZx76g==
-ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
- smtp.mailfrom=oss.nxp.com; dmarc=pass action=none header.from=oss.nxp.com;
- dkim=pass header.d=oss.nxp.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=NXP1.onmicrosoft.com;
- s=selector1-NXP1-onmicrosoft-com;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=N++ijfl/NDN06WrTqaoFR7DnItRrR0Egh2EUrcZC5wM=;
- b=MzeD/Gf1g/KD0rR0M3cU5KjcXTyjCfQNPgYtREcnV3gSjF2IboUfr7t95G230z6s0pvUTKrogjEBm1STtCpP/UscIn2TcT3qc16hdhtaxUTwncylRc3ROvn1LpVDbLAC6NGTsUGIEC/m636omd8JxqZJ4HSgQcpcCTCZKXdUne1TlwEcvUCia9Yl7G7qjlxwOjhAQAdsSDQbHgeWepCIQQtSqGQDyDRTHI+VE3y1WwPVg0E4BwvvqYS2KPOnumjf2otluBHOWxjwmYl25qeGpb+/141VB6RBcTLVw+0yELubc2mFma0KHms4FvcZ1AR7ogLj9MlArSY4tj2LzEdIIg==
-Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
- header.d=none;dmarc=none action=none header.from=oss.nxp.com;
-Received: from MI3PR04MB12438.eurprd04.prod.outlook.com (2603:10a6:290:76::14)
- by AS4PR04MB9339.eurprd04.prod.outlook.com with HTTP via P2P; Mon, 14 Dec
- 2026 17:10:22 +0000
-Received: from MI3PR04MB12438.eurprd04.prod.outlook.com
- ([fe80::c715:c32:8bb1:b70b]) by MI3PR04MB12438.eurprd04.prod.outlook.com
- ([fe80::c715:c32:8bb1:b70b%4]) with mapi id 15.21.0709.014; Mon, 14 Dec 2026
- 17:10:22 +0000
-Date: Mon, 14 Dec 2026 11:10:16 -0600
-From: Frank Li <Frank.li@oss.nxp.com>
-To: Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>
-Cc: Vinod Koul <vkoul@kernel.org>, dmaengine@vger.kernel.org,
-	Frank Li <Frank.Li@kernel.org>, linux-kernel@vger.kernel.org,
-	stable@vger.kernel.org
-Subject: Re: [PATCH] dmaengine: txx9dmac: initialize registers and lists
- before request_irq()
-Message-ID: <ayAi-BL3FuzYRPdE@SMW015318>
-References: <20261212144613.3793540-1-yuanfuxie@stu.pku.edu.cn>
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261212144613.3793540-1-yuanfuxie@stu.pku.edu.cn>
-X-ClientProxiedBy: CPH0EPF000005E6.DNKP307.PROD.OUTLOOK.COM
- (2603:10a6:388::63c) To MI3PR04MB12438.eurprd04.prod.outlook.com
- (2603:10a6:290:76::14)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=eDKS1iy2
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id EF2B41F01564;
+	Mon, 14 Dec 2026 17:11:19 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797268282;
+	bh=HD3JUYhrKsmL1EtCidktSf1jDjlcVYlk+IyFEQsdSLk=;
+	h=From:Date:Subject:To:Cc;
+	b=eDKS1iy23wAY03cWS8wGHffszmwtRQrFBfPbn3uaqJn6GupS7PPuBNh2pCayOy0Wl
+	 RaHFXdTxrp0YkzMwtY+LoRa5nqyq8bX8IkQlSJndx9N9zhQhJgCKwTIqTkgHXW24A1
+	 Hr4KWwmO00jSzUw6aFFa5xYi0VjBDMD+9zI8pQV0k3CCJ2S45GcmkO7qpSBhy0Py4e
+	 MD5ZDfh7UtxARlpvpGtvi5j+DRa2YyrS2XKJBUUkPofv+qm+bThShbnqeG5Rs3mj2z
+	 Lhod7ckPgDFWNhT4GHg53uXctb6+jitZ/svJb5zAoIc7OFs9eGjkdxG0A0qmnY1wXh
+	 LNahAjRsDL/dA==
+From: bod@kernel.org
+Date: Mon, 14 Dec 2026 17:11:06 +0000
+Subject: [PATCH v3] media: qcom: camss: Revert to using sg buffers when
+ IOMMU is available
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -95,91 +53,199 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-X-MS-TrafficTypeDiagnostic: MI3PR04MB12438:EE_|AS4PR04MB9339:EE_
-X-MS-PublicTrafficType: Email
-client-request-id: b42299ef-d968-4f62-a516-6af709d11798
-request-id: f86d92bf-93a1-485b-30ea-08df5a052327
-X-MS-Office365-Filtering-Correlation-Id: f86d92bf-93a1-485b-30ea-08df5a052327
-X-MS-Exchange-SenderADCheck: 1
-X-MS-Exchange-AntiSpam-Relay: 0
-X-Microsoft-Antispam:
-	BCL:0;ARA:13230040|366016|23010399003|1800799024|376014|19092799006|18002099003|22082099003|10067099003|261022075727099003|261021121427099003|261026121527099003|261102123227099003|261009223027099003|6133799003|11063799006|56012099006;
-X-Microsoft-Antispam-Message-Info:
-	oswMtlDcU/c/W2+rguHghcpqULBFVZZrxGjZ9wV4Co3Di0c5k94UMqysGFG660Y+i0WwJBXmlQ5hVNCfBLJlAwfXVO4ezecJkM2mN7ch3qoNUsDnEEenGog+z+fyMPSjeAHpJRDByp7FTGagJ2YNigGJSGRjgrxziTUFde26RITxgfSlSdQqQT/rI2w/VOQ3gZbQ4d4zbh0GH4S7FrJV989YFN6JKbNRKI5F5OAFwQM/H5ZO3YXz9NlDRLDCpzDOjuOgJoW+kz48FPa8NR44YFcMx4HIEX/WrRNiViXgWqqWtDZXjm+uc+BEDwXQHMf2a0/mQ7JGfAU5witJjBufczyCblq+eC8bA700LGUJhm/MIGaf9q4opGm4y9wBwjXsnNqvqdUUHmw8hibgaUSv0WPESwjwTG0EGHF+d/VnAU09eKk78xq3orLI+58K28ytgsttGGtz1WCpaNuBimcvh0X/DmKEW2795GSvyvmnD7gOYEEOqA2pbgryhEo6kFlvIzL5db9bjHFrDM97aG3XsIBB83u2crdYJjk94VxFKxfL1s5atttlIWZKvuDLrtBSJjzLWCu9wRW7QPf+xZV7Rwt0fr4muLVLdmbTyJPv2U/rvS0CrEwYzSCnWj4ywaPtMPbX931K2fgYTsqZ49V7cu5IiT3Og7OsmDU0wTdsFnc=
-X-Forefront-Antispam-Report:
-	CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:;PTR:;CAT:NONE;SFS:(13230040)(366016)(23010399003)(1800799024)(376014)(19092799006)(18002099003)(22082099003)(10067099003)(261022075727099003)(261021121427099003)(261026121527099003)(261102123227099003)(261009223027099003)(6133799003)(11063799006)(56012099006);DIR:OUT;SFP:1101;
-X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
-X-MS-Exchange-AntiSpam-MessageData-0:
-	=?us-ascii?Q?O7Lvpd1T+p3q/56n3cb1q7EDu4ZZAvtoiKoSCoHZqFs+vzA5F/GuQXYbTKJk?=
- =?us-ascii?Q?qljVLDfmg+Oqi3NXy5l5hHDaRtoFhnXJSdAfcdVJ9uc9wrx9SWzgpv7N5Cen?=
- =?us-ascii?Q?2DqeJc4mLfCfvi5RJn3H5+uwvGFtiEip4mOBHZfB+UC4+JVfWMtu94aN2JeP?=
- =?us-ascii?Q?pwv83YOe2hzgo04BNbyvUMIqj0qRb+yKt33QYZhL1SKvysBy+RRhXEjS49yf?=
- =?us-ascii?Q?XD88KsJE+2YkO+nSSp6WZa5LlOjmNPv54+q+UKtFyO+07wI7a6YIFjLsQ5El?=
- =?us-ascii?Q?L2zGNLc/jly9tP3R6KhCNwkReqq/gwPk8UXEn+SqsMCgxN+2cQaNSuJ4bdBF?=
- =?us-ascii?Q?QrVQmpEFD2BxrHyZ77t8yUJJJQ/GeythIurBxvls7RydmwtQMldiD0Mzmec4?=
- =?us-ascii?Q?Z3QZdqZXYtc2BTnNZth29AviEhzvVhokM+fV+yLommCplfVR8iGNTGgznYYS?=
- =?us-ascii?Q?v3jgu5VXJtksaytw1f/CiQf63urP0h3zOWy55qQhPOjAv75iR22WItxJ8GCo?=
- =?us-ascii?Q?QyGnX2TrmEYiHcbtwCqRR9xzvZ6aRKIFsJIgINT6/OaVNlPIhhv+pJWIE23O?=
- =?us-ascii?Q?hWDV3een0Shy/uk6yu96zEVAdQqyr/D4XXxcB++4yRBIC9f2+IiInHc5Ei4f?=
- =?us-ascii?Q?InBvS9VUakUOHKk7/3b5oWdXwnOg97OKyOxT8tU7B0PDEEQJoaWEiBK19gD9?=
- =?us-ascii?Q?1mxm/J/pGRb4hL23dR3Zmzsx7PQhpv066wvpeESwAhXpMJKyOWkx6+Rhg+4Z?=
- =?us-ascii?Q?BE4WHN7fbCEm4JiBv5BXZzWxE8ft+a9M4JJ4LLEbG22VsaPKXP7HKMF6F3yv?=
- =?us-ascii?Q?3ML3ozsMvSTOxoopX0WzagbtT3MOsf8jmG7jFd1/OqVdTpwvNTyOeV1iyDnz?=
- =?us-ascii?Q?jEvdnUUnJFri1oSsDIiiDbthTrgORhXckwiLaXUnMS9S2XLDhl06m21/w2Jy?=
- =?us-ascii?Q?FIlnIMdMdlcWME1U3TGh0LBjWUUUDCfM3gYpOxy1107hVjCyqTzV0VDpY4rs?=
- =?us-ascii?Q?2EieF4vqToGRgHCH30sJPHQcFObMGjj1EYF/dF7JRtKUiRov3LTDwo0lZoPN?=
- =?us-ascii?Q?vNVq3rKq6c9pabI4P9ax36OdXccaLAMtCe7lYaD+E2lvGEMXGvPBVEeey4Pr?=
- =?us-ascii?Q?ZhxHEaPhUFw5sNnUCZ395/bSM6E5ErpzxzhUJkm/eKmPoR0gFVPjXKzlsROU?=
- =?us-ascii?Q?p+1ET8mC7kGxoCBWuErBAi3qUMLiemfr0mJQQhTXE7FVbaiNZHbAtoHrI9xA?=
- =?us-ascii?Q?ZFA6OqSs73NN6k4HTiPls5QBgSc9LDk8vJwKCLtMFRYuGPhp6eWvh8hnxmPf?=
- =?us-ascii?Q?sBi8rD2+OE7czKsQDL/V19VrcmOx+gUEqcYWcYwKUliz21s1yqmH/tHGApUU?=
- =?us-ascii?Q?dnVlIgbyjLfdN6nQ0ze1VgAT33nRTOMj/464ItRHDkj5Valy8oEkhlP+3eF4?=
- =?us-ascii?Q?UvfwfaGXibW+gJBGr2glX8gG+8xv/dtGbNCVXw44pgC2k/SaVlxB35A1mLYj?=
- =?us-ascii?Q?a4iDx732r4UkTtC+/s0SRB5GYrdb2PCfcHz/nXmiujT3q+Cq1sAyhBH0NmW/?=
- =?us-ascii?Q?L3EhhvluXgv1qUxZZkBUpPmLkl8VGRydu0d5O5piecOkOABpna+lDtCSFi6O?=
- =?us-ascii?Q?5GhLiX5Zc4DKMB8tQjTJnUk0neFgbTif8Y8msxjBlcpf8HfmeDIg+8KrzJAs?=
- =?us-ascii?Q?pZVRZ/ZBgMw5bGPCKtZzdymVzYJrvvvk9rgtyW9m5J6XUDTpm1LaLPD0cEMC?=
- =?us-ascii?Q?/Bq/yGcxas+MSdUF9mZ/8ebLh6Uv+QdaCLhtcK5SIesJ7J3PvnBk?=
-X-OriginatorOrg: oss.nxp.com
-X-MS-Exchange-CrossTenant-Network-Message-Id: f86d92bf-93a1-485b-30ea-08df5a052327
-X-MS-Exchange-CrossTenant-AuthSource: MI3PR04MB12438.eurprd04.prod.outlook.com
-X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 14 Dec 2026 17:10:22.3155
- (UTC)
-X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
-X-MS-Exchange-CrossTenant-Id: 686ea1d3-bc2b-4c6f-a92c-d99c5c301635
-X-MS-Exchange-CrossTenant-MailboxType: HOSTED
-X-MS-Exchange-CrossTenant-UserPrincipalName: ywhWW8uBYqdj6vufL+3RueHqFjam+zYMs50X5l4Z0h+jZtxd4/2wG1dKiaIEsrM36RZjtNbq6lDDmwB7PCmKgt85NH6EOyzrLqCvhoFnR0J1U0N9k/01gZ3MuzJdehuX
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: AS4PR04MB9339
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+Message-Id: <20261214-contig-buf-fix-v3-1-3a6a297ca6ca@kernel.org>
+X-B4-Tracking: v=1; b=H4sIAAAAAAAC/32NQQ7CIBBFr9KwFtOBtIgr72FcAJ22qAEDLdE0v
+ btQVy50+Sb/vVlIxGAxkmO1kIDJRutdBr6riBmVG5DaLjNhNWuBAafGu8kOVM897e2TGoNdXQN
+ vtJAkS4+A+bwFz5cPx1lf0UylUhajjZMPr+1jgrL7GU9AgaI8SKEUa7TqTjcMDu97HwZS6on99
+ 1n2Tc8kVwIEtvjlr+v6Bsfud7L/AAAA
+X-Change-ID: 20261213-contig-buf-fix-cced00135b79
+To: Bryan O'Donoghue <bryan.odonoghue@linaro.org>, 
+ Vladimir Zapolskiy <vladimir.zapolskiy@linaro.org>, 
+ Loic Poulain <loic.poulain@oss.qualcomm.com>, 
+ Mauro Carvalho Chehab <mchehab@kernel.org>, 
+ Allan Siriani <allan@fatecpompeia.edu.br>
+Cc: linux-media@vger.kernel.org, linux-arm-msm@vger.kernel.org, 
+ linux-kernel@vger.kernel.org, David Heidelberg <david@ixit.cz>, 
+ Bryan O'Donoghue <bod@kernel.org>
+X-Mailer: b4 0.15.2
+X-Developer-Signature: v=1; a=openpgp-sha256; l=6326; i=bod@kernel.org;
+ h=from:subject:message-id; bh=NVafH5Byfg01pGG8t7A2aKCUoHXev27ITpG6WSmHCyg=;
+ b=owEBbQKS/ZANAwAKASJxO7Ohjcg6AcsmYgBrICMxqXrzcVcB9viurpCwbe65iu236pd5irjcE
+ ogOQLWL7xSJAjMEAAEKAB0WIQTmk/sqq6Nt4Rerb7QicTuzoY3IOgUCayAjMQAKCRAicTuzoY3I
+ OnrPEACmirke2GaXh4nyHjY2/qeV2jwVCsl31nbBH5/AYOZhl6rcy1LixOwsz3IHnbcE5QKNLsV
+ efo6FOjwuUmGGW28xM1KaYnUWF3CH7vflBCr0BVRZEpcxpL5vsC6qsyehR/Nykdkz6QWvKTxXHr
+ HyH9gJnGqR3ghzru31RlwXHERsFAcyhvbo40y/BP3IRJyb06ERq8yIMO2ujtRJyBp27XjsHNRb2
+ Zj8rupQSfBX/dwhb2HcMxz3EaOUEBuNblWZO74Yrkl35fY3LmEn16TQpgX+NZuxhrqdefv8COOd
+ hlVIDe0dXSqggS41mtl6rViY+TEN2t0Ud2KVw/9kNt16g5g1ssfi8QmUXRv5HzFOuOGubvE5ezU
+ f97zcjV+KGpy3ysD3Kb4BRg/nz8d/bge5KRlsO7TJblVYlwgs72ZVfoq7rclp3RfuwCDosQG7yS
+ CwnVI/TEok5C0dqUne1ZtUiTrCZmH21AGX/vrX8QSUp1NhQ1DoylbU6XkxvlJ2Z6bs1IcIZ44qo
+ T1sDAcjmJA9SR0nadhLIliX4vOb+xQivcKed1TR04E+90lBwO7MbPoUZJdXRJhyTZPYS7BKCy1A
+ Tp+KvhCnNL3dpuVQN0VvC0XhIBa7SQh1BRbpLm5xhMDZNsVZmM+/WYqnce8dapqTVKr7FnyXxw5
+ 2crDgtDomlDhiBg==
+X-Developer-Key: i=bod@kernel.org; a=openpgp;
+ fpr=E693FB2AABA36DE117AB6FB422713BB3A18DC83A
 
-On Sat, Dec 12, 2026 at 10:46:12PM +0800, Yuanfu Xie wrote:
-> txx9dmac_chan_probe() registers the per-channel interrupt while
-> dc->ch_regs is still NULL: the register base, the lock, the list heads
-> and the channel reset are set up only after devm_request_irq() returns.
-> The controller is already enabled (TXX9_DMA_MCR_MSTEN) and the interrupt
-> handler schedules dc->tasklet unconditionally.  The tasklet reads the
-> channel CSR through ch_regs before taking dc->lock, so a channel
-> interrupt in that window dereferences NULL:
->
->  BUG: kernel NULL pointer dereference, address: 000000000000001c
->  #PF: supervisor read access in kernel mode
->  RIP: txx9dmac_chan_tasklet+0x70/0x90
->  Call Trace:
->   <IRQ>
->   tasklet_action_common
->   handle_softirqs
->   __irq_exit_rcu
->   sysvec_irq_work
->   </IRQ>
->
-> Move the ch_regs assignment, the lock/list initialization and
-> txx9dmac_reset_chan() ahead of the interrupt request.
->
-> Fixes: ea76f0b37592 ("DMA: TXx9 Soc DMA Controller driver")
-> Cc: stable@vger.kernel.org
-> Signed-off-by: Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>
-> ---
+From: Bryan O'Donoghue <bryan.odonoghue@linaro.org>
 
-Please collect similar dmaengine fix to one patch series.
+A previous commit moved all of CAMSS buffers to use contiguous buffers.
+This was done because on systems without IOMMU we need to guarantee that
+addresses supplied to the upstream writing bus-master are physically
+contiguous.
 
-Frank
+The problem is contiguous buffers derived from vb2_dma_contig will also be
+uncached. This causes a massive performance collapse on some older
+platforms which wasn't immediately apparent on newer systems.
+
+Revert to the previous method where IOMMU is available. We want to retain
+the fix for non-IOMMU systems as the over-run is definitely a bug, but for
+systems with an IOMMU which is literally every system since aarch64 we want
+to keep the existing cached buffers since the IOMMU handles physically
+discontiguous buffers.
+
+Fixes: b54a4c8ebf61 ("media: qcom: camss: Use contiguous DMA buffers")
+Reported-by: David Heidelberg <david@ixit.cz>
+Closes: https://lore.kernel.org/r/03d17da3-a7b3-4945-b5b6-fe7f65f6187c@ixit.cz
+Signed-off-by: Bryan O'Donoghue <bryan.odonoghue@linaro.org>
+Signed-off-by: Bryan O'Donoghue <bod@kernel.org>
+---
+Changes in v3:
+- Takes Vijay's suggestion to use iommu_is_dma_domain() to determine IOMMU
+  presence not the DT entry existing.
+- Link to v2: https://patch.msgid.link/20261213-contig-buf-fix-v2-1-cf293a717e6e@kernel.org
+
+Changes in v2:
+- Adds note in revert about relying on IOVA contig.
+- Drops Cc: stable as the relevant patch is only in -next CI complains
+- Next kernel cycle will add a check for sgt IOVA contig but this
+  is not for this cycle.
+- Further work down the line for cache_hints may allow for userspace to
+  request IOVA contiguous cached buffers with the kernel automatically
+  handling cache flushing but that is not for this nearterm fix.
+- Link to v1: https://patch.msgid.link/20261213-contig-buf-fix-v1-1-e9897aa25bad@kernel.org
+
+To: Bryan O'Donoghue <bryan.odonoghue@linaro.org>
+To: Vladimir Zapolskiy <vladimir.zapolskiy@linaro.org>
+To: Loic Poulain <loic.poulain@oss.qualcomm.com>
+To: Mauro Carvalho Chehab <mchehab@kernel.org>
+To: Allan Siriani <allan@fatecpompeia.edu.br>
+Cc: linux-media@vger.kernel.org
+Cc: linux-arm-msm@vger.kernel.org
+Cc: linux-kernel@vger.kernel.org
+---
+ drivers/media/platform/qcom/camss/Kconfig       |  1 +
+ drivers/media/platform/qcom/camss/camss-video.c | 21 ++++++++++++++++++---
+ drivers/media/platform/qcom/camss/camss.c       |  3 +++
+ drivers/media/platform/qcom/camss/camss.h       |  1 +
+ 4 files changed, 23 insertions(+), 3 deletions(-)
+
+diff --git a/drivers/media/platform/qcom/camss/Kconfig b/drivers/media/platform/qcom/camss/Kconfig
+index 0ba39ec7fac76..1a879c65ca70a 100644
+--- a/drivers/media/platform/qcom/camss/Kconfig
++++ b/drivers/media/platform/qcom/camss/Kconfig
+@@ -6,6 +6,7 @@ config VIDEO_QCOM_CAMSS
+ 	select MEDIA_CONTROLLER
+ 	select VIDEO_V4L2_SUBDEV_API
+ 	select VIDEOBUF2_DMA_CONTIG
++	select VIDEOBUF2_DMA_SG
+ 	select V4L2_FWNODE
+ 	select GENERIC_PHY_MIPI_DPHY
+ 	imply PHY_QCOM_MIPI_CSI2
+diff --git a/drivers/media/platform/qcom/camss/camss-video.c b/drivers/media/platform/qcom/camss/camss-video.c
+index 678d1cae8daec..a5bf4b21af3c4 100644
+--- a/drivers/media/platform/qcom/camss/camss-video.c
++++ b/drivers/media/platform/qcom/camss/camss-video.c
+@@ -14,6 +14,7 @@
+ #include <media/v4l2-ioctl.h>
+ #include <media/v4l2-mc.h>
+ #include <media/videobuf2-dma-contig.h>
++#include <media/videobuf2-dma-sg.h>
+ 
+ #include "camss-video.h"
+ #include "camss.h"
+@@ -154,10 +155,21 @@ static int video_buf_init(struct vb2_buffer *vb)
+ 						   vb);
+ 	const struct v4l2_pix_format_mplane *format =
+ 						&video->active_fmt.fmt.pix_mp;
++	struct sg_table *sgt;
+ 	unsigned int i;
+ 
+-	for (i = 0; i < format->num_planes; i++)
+-		buffer->addr[i] = vb2_dma_contig_plane_dma_addr(vb, i);
++	for (i = 0; i < format->num_planes; i++) {
++		if (video->camss->has_iommu) {
++			/* Relies on mapping being IOVA contig */
++			sgt = vb2_dma_sg_plane_desc(vb, i);
++			if (!sgt)
++				return -EFAULT;
++
++			buffer->addr[i] = sg_dma_address(sgt->sgl);
++		} else {
++			buffer->addr[i] = vb2_dma_contig_plane_dma_addr(vb, i);
++		}
++	}
+ 
+ 	if (format->pixelformat == V4L2_PIX_FMT_NV12 ||
+ 			format->pixelformat == V4L2_PIX_FMT_NV21 ||
+@@ -712,7 +724,10 @@ int msm_video_register(struct camss_video *video, struct v4l2_device *v4l2_dev,
+ 
+ 	q = &video->vb2_q;
+ 	q->drv_priv = video;
+-	q->mem_ops = &vb2_dma_contig_memops;
++	if (video->camss->has_iommu)
++		q->mem_ops = &vb2_dma_sg_memops;
++	else
++		q->mem_ops = &vb2_dma_contig_memops;
+ 	q->ops = &msm_video_vb2_q_ops;
+ 	q->type = V4L2_BUF_TYPE_VIDEO_CAPTURE_MPLANE;
+ 	q->io_modes = VB2_DMABUF | VB2_MMAP | VB2_READ;
+diff --git a/drivers/media/platform/qcom/camss/camss.c b/drivers/media/platform/qcom/camss/camss.c
+index ddf85e1b8ceac..dca94808c4e01 100644
+--- a/drivers/media/platform/qcom/camss/camss.c
++++ b/drivers/media/platform/qcom/camss/camss.c
+@@ -8,6 +8,7 @@
+  * Copyright (C) 2015-2018 Linaro Ltd.
+  */
+ #include <linux/clk.h>
++#include <linux/iommu.h>
+ #include <linux/interconnect.h>
+ #include <linux/media-bus-format.h>
+ #include <linux/media.h>
+@@ -6014,6 +6015,7 @@ static int camss_init_pm_clks(struct camss *camss)
+  */
+ static int camss_probe(struct platform_device *pdev)
+ {
++	struct iommu_domain *domain = iommu_get_domain_for_dev(&pdev->dev);
+ 	struct device *dev = &pdev->dev;
+ 	struct camss *camss;
+ 	int ret;
+@@ -6026,6 +6028,7 @@ static int camss_probe(struct platform_device *pdev)
+ 
+ 	atomic_set(&camss->ref_count, 0);
+ 	camss->dev = dev;
++	camss->has_iommu = domain && iommu_is_dma_domain(domain);
+ 	platform_set_drvdata(pdev, camss);
+ 
+ 	camss->csiphy = devm_kcalloc(dev, camss->res->csiphy_num,
+diff --git a/drivers/media/platform/qcom/camss/camss.h b/drivers/media/platform/qcom/camss/camss.h
+index 734023839abe9..bf823b2bbd8a8 100644
+--- a/drivers/media/platform/qcom/camss/camss.h
++++ b/drivers/media/platform/qcom/camss/camss.h
+@@ -145,6 +145,7 @@ struct camss {
+ 	const struct camss_resources *res;
+ 	bool legacy_phy;
+ 	struct pm_qos_request cpu_latency;
++	bool has_iommu;
+ };
+ 
+ struct camss_camera_interface {
+
+---
+base-commit: fe39b5f0500489dd8ee38ba4ad149ce3d081f4fa
+change-id: 20261213-contig-buf-fix-cced00135b79
+
+Best regards,
+--  
+Bryan O'Donoghue <bod@kernel.org>
+
