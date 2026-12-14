@@ -1,47 +1,47 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797238512;
-	b=I1zMP7UcveB4G7mXO+F99x/uclzaoUsNyk2+9wWgSVLA0SqHus3mMH8Jf3Lk+0wI8Wds
-	 Axb228cI4/FmBXo8j5/rLMo71s2E9VqeY4SDPGWeUxttnjehSZPlh10785T1iIiASskVL
-	 Aguy/p8QCFLPpb3yGtDVcrkAIQGYIJy+DoIwE1UwMkG/obc1spBfhhDYpOg6iOfVWiMKN
-	 08HZ6gNXfDXSRWnIaCjDYT024ZrnSz8Xe5JvJq/pd8FqqV5ITGvEwOjsb2Oz34nqqaJWy
-	 WUuLThNuI6KT6yr2Lk8GXXHo9CYIOg7yxZ96rpvC/wBms+ZFRETCk48Rxet2o+IPQrQ==
+	t=1797238574;
+	b=XnnLjFZN/hNwHgP5KTqJKBs9ENZmV/MXhFub46q8p5t7Rq/jWzVWvNX0AbOfEsvQCtqg
+	 LTDYg2IkQL9cNNfMBYCcWi+SFg+jNsD++RLMoSfGROYvA5Q0sT+69rx6ZdcnI2yf6wfaK
+	 y6RetJAtw5fMRXA0o9tZvV8Ojy/7aNubJ8BhPPpZLDyMLlSlFSkQJO5ykO5t6n3uXMUi/
+	 TK5nvngpyebNgv+/KobSGcm1nRS8bLeeDZ7juRTEpuItrJbqKyt7PUHS49VNa1gHPgZhV
+	 BMzoCpqe9L1DrCgg5Je9uPAcHk4H4y8pohFLXFjmovXLBg75rQayIDftModTeBwMbBg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797238512;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797238574;
 	h=Received:DKIM-Signature:Message-ID:Date:MIME-Version:User-Agent:
 	 Subject:To:Cc:References:From:Content-Language:Autocrypt:In-Reply-To:
 	 Content-Type:Content-Transfer-Encoding;
-	bh=1/3H1+s/WZQdsXnroMxg088k05VmjL5qSMrckzlzyEA=;
-	b=2nYlgRm9eq0fn6wLn45b2frHLy/PFayib22pWnm93v0CAJpsu4auN/Uz9vdzxmwJhnwS
-	 KxpV43Uj8/L2hKBAQcq9TWL5nwTCH9hN+1gkbevQ3DTyXG152u6mZl5BwF69n3BrmS2g8
-	 mSHra/ZmhLQin/u7D/tGFDrDDMZBZe43Yv0Vi6qSnXXofJ/YtYFCxEkAQCPrzmNKMof7t
-	 AOU9Wf6s4h2TaOWMdDXy7vX0+el5OUwgPFzLIJkjZFswDqxZMdu6srGcI+FnjyLvbbE9v
-	 almV3mSzp3YYPmLEje0afYIbYRJ6NbtO/5HwXMR6IneSiKhZ4shgPMe7LNPNRNnxmxg==
+	bh=xobpUYRyXDIVOe6Mu/LyxHv5KPZzYqgVtBQuXZFca9c=;
+	b=SVLXpNBnJQ0jFCAndizukpf7x/jG+bJOT04Y2TU7DZhaOSXHRG3w603b0i72cfUs0mUI
+	 xD1GShRAhKoxcR9Hs5qXgOMsqFLz2DMVwTplAqHV81VcWGTJl3OayQ6O3bOLx5jTvn0gR
+	 ELuW4DI88q7So+Y0anonae7lmYH/Bzh6RIowoBRrTl0itlXI5OCaQ5qqaRzqhFsGyOWYr
+	 +pXtu5ykuTXp1hv3AqtNcVSCCfMImPuZcBPPVh0Ml26D5Rgsiq9p9PL4HEQi6ptGz344X
+	 TJBrIZ/QIMwXHkvQoeNJifMhnG0TekOiX4TTvkXK5c/TPXIBYYZ2m4WYOKeVVzXbYqA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=MLoBorAm;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=GMycLVrd;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 579B0606A31D;
-	Mon, 14 Dec 2026 08:55:12 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 458EA606A31D;
+	Mon, 14 Dec 2026 08:56:14 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=MLoBorAm
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 898451F01563;
-	Mon, 14 Dec 2026 08:55:08 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=GMycLVrd
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 0BE1C1F01563;
+	Mon, 14 Dec 2026 08:56:10 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797238512;
-	bh=1/3H1+s/WZQdsXnroMxg088k05VmjL5qSMrckzlzyEA=;
+	s=k20260515; t=1797238574;
+	bh=xobpUYRyXDIVOe6Mu/LyxHv5KPZzYqgVtBQuXZFca9c=;
 	h=Date:Subject:To:Cc:References:From:In-Reply-To;
-	b=MLoBorAmPqUvCElQNjYSKW7EoQIbYkMk9CZd7iaIgM54U33JRk5YLuD9gjokDR2b8
-	 4tmbtFq2n+9EMdPCuCiDt4FtVMzq9bCPF/YWpJdbSoupB8CtFLF0hRs/KkiDG5K/P7
-	 3i5kwp8cc4IzEqru7ZVR0KNdjHEsXKZWabbIckwfiwoMcbo5e9DLGBy9kHWRtsNNM1
-	 HuNwSh4vZT2RshyMI/xtjEi0bTsfbOciBKtBfVA+r3K1/OEWMrGEsa3iu8lIW7w6aY
-	 VrQbetQjxiN1dWmHAurqtpKU6xpjPo6JkV/eaRA0XyuECDtR2p/PEiryycT4LAqVes
-	 n4Zn8nCHtZ4Dw==
-Message-ID: <59e0d98b-b326-4700-b897-8974a031a061@kernel.org>
-Date: Mon, 14 Dec 2026 09:55:06 +0100
+	b=GMycLVrdxxNHG21YrlNmb8PNNwdrB/gI/+HPGprwJSulWsyMQeV2+U5qqh3LYs3MM
+	 8ZIvUZg4pQqObQfsk0Ybb/DFtUcxUsehuL2oWe7KB9icTr3Bff1ej4L8dFIjHazMB/
+	 irBfwSCV9/Fws7mVkjKna9HeawSlnLCFQpuLxww2W8c+HGAxCtcBQHBrJ2+IJCmI+E
+	 Cou//aTY2EVBuSbmaBvNvlNxoFfUaT9/VaTQvEd/UU6ILdNJrvoxgkCQSGReRhZsJQ
+	 tkzNowq9rRbzPKdakGgPYVjLhADM7xwNe/++C3CgTvSrO41QqlRUuKTgix+gXTumTM
+	 k7wNaMjWlxKDg==
+Message-ID: <39d8c152-b5ba-4235-89a8-2cd2b4ca839a@kernel.org>
+Date: Mon, 14 Dec 2026 09:56:08 +0100
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -52,15 +52,14 @@ List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v3] arm64: dts: qcom: sm8550: fix the swr2 port
- configuration
-To: Yong Zhang <zy349931@163.com>, andersson@kernel.org,
- konradybcio@kernel.org
+Subject: Re: [PATCH] arm64: dts: qcom: sm8550: fix the swr2 port configuration
+To: Bjorn Andersson <andersson@kernel.org>, konradybcio@kernel.org,
+ Yong Zhang <zy349931@163.com>
 Cc: abelvesa@kernel.org, robh@kernel.org, krzk+dt@kernel.org,
  conor+dt@kernel.org, linux-arm-msm@vger.kernel.org,
  devicetree@vger.kernel.org, linux-kernel@vger.kernel.org
-References: <20261213172722.9618-1-zy349931@163.com>
- <20261213210227.26684-1-zy349931@163.com>
+References: <20261213140700.11366-1-zy349931@163.com>
+ <179717914059.1271300.3942264572832079392.b4-ty@b4>
 From: Krzysztof Kozlowski <krzk@kernel.org>
 Content-Language: en-US
 Autocrypt: addr=krzk@kernel.org; keydata=
@@ -106,27 +105,30 @@ Autocrypt: addr=krzk@kernel.org; keydata=
  K9bCVaboTA2T77QYkRcRJYSsO1alGX0ome/hMLD1daXlkrNUp1HWa3K4iytLRXjCSIorWiGs
  n+q3krnpXu3TFkA8qtOFZMdnIiFuiq1yLT8hptsV5xh1TA2nsVvSYiaCr3q4s4BKjS/KrLDb
  qoxzw8ISjdUp4pA85vb6YLCmb39NgidD+7PmAr65lBNveIFynTgsja1rRQ4=
-In-Reply-To: <20261213210227.26684-1-zy349931@163.com>
+In-Reply-To: <179717914059.1271300.3942264572832079392.b4-ty@b4>
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 7bit
 
-On 13/12/2026 22:02, Yong Zhang wrote:
-> Hi,
+On 13/12/2026 17:25, Bjorn Andersson wrote:
 > 
-> This change is meant to be folded into 0d3ab4b8d41e ("arm64: dts: qcom:
-> sm8550: fix the swr2 port configuration"), together with the four boards,
-> so it does not need a Fixes: tag and will not stay as a separate commit
-> with the same subject.  You are right that the revision notes belong below
-> the tear-off line; sorry about that.
+> On Sun, 13 Dec 2026 22:07:00 +0800, Yong Zhang wrote:
+>> The TX SoundWire controller at 6d30000 reports one output port, but the
+>> DT says zero.  The driver then logs a dout-ports mismatch and configures
+>> the ports from a table that is off by one.  Set the output port count to
+>> one and prepend the matching entry to each port property, following the
+>> sm8650 fix (commit c0bec4b58b8e
+>> ("arm64: dts: qcom: sm8650: fix soundwire ports properties")).
+>>
+>> [...]
 > 
+> Applied, thanks!
+> 
+> [1/1] arm64: dts: qcom: sm8550: fix the swr2 port configuration
+>       commit: 0d3ab4b8d41e6f0e90a51fa8b8c7db8c232a50fc
 
-Can you stop pasting here LLM junk or sending LLM generated crap
-postings? This is beyond comprehension. You sent 30 different patchsets,
-all half-duplicating  each other, not following basic concepts of
-upstreaming. All because your Slop tool told you you can.
-
-NO, YOU CANT! Stop using LLM slop tools because you will only annoy
-community.
+Bjorn, this is most likely wrong. There were three or more postings of
+this, with multiple issues. Maybe last posting fixed previous issues,
+but you took the first. :/
 
 Best regards,
 Krzysztof
