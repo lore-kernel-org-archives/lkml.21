@@ -1,64 +1,91 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.214.180
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797222215;
-	b=lP9BglDw6IMVoL8ogTVIBNc3+nyh4dqb/SsMfA5k7Xb76n3KgmqiqHuBszs/9fpZzHY6
-	 LUIrp3hkdBuS9P/CS9LFzjjaA1rb9V7UkTvScLI7mdedFuxEYJYUimsKNvm3Ys5i2hhuY
-	 FYsOfNaJ3SnrBVv+LR8TNPfVPmGpmnvdPx8WwtD9PUC2zpoYUuv0cSd1GXEmYSp1A7Heo
-	 RSRKWw9ba8MMcdSRUNd9GHZGWP0JsiBYGBQ0teTCu7CqrKvtEc8auU1AYn9T2LgowZ0UZ
-	 czyzFsjgWZiOkjHOf6KjEGinKt9ZUauVLVI3JkPo/mj5NVG88wNNYXv42ToYckHL4xQ==
+	t=1797222277;
+	b=Z3ZiO3I6betLmtVZ9vANK20ncgL3tAui8N32BbtvraHXJ1J5YXDN026ByENeG0bDKUZP
+	 ZH4SfT7Y6Rr3ZEjQCnvyIMNDsf72UrIxCYHwR2iCd3ev+6qaoYqmZaXatQfpNiJaf01Ik
+	 9xn/epxGCK3dyQtp0ww5+zPdpFL+UGggpaadQ54CRi1sQQqhllcwQrQkubcy0qzU/qJ/L
+	 JCc1QAFa/h/PvkE4S77lI5GzTGXc6l2CB3V9zo+Ag10r77baM0xBaRaTSN9tAgwjqpj8z
+	 vtphV9nYSBZVRP+9hwvhO3hEfDF9chMqdwuQxrBHjjV+zSMhuIMTEOiK+7EaUIRMzyA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797222215;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 In-Reply-To:References:X-Mailer:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=B7MGJq82CzdzX38dlXh6ML86CaF41XHn2CVDfttR+wc=;
-	b=fhfMr4+8q1mp6e//YRcPZigAZ1gQkRLWgF6KgyEscRtpa/32OawjF0J87iSP7wLSWqRr
-	 2R52PX6EmLvISW9Ad9pGmseO36Vs5EsI7GC/LZTFjCDomLsq0fjiWpmmrsTB2sn4MXY8y
-	 QIQlWvIRBJhYLT5Ij5IU5B2tlWL6WaFN6cdWhwOXlQWH1ohv3VPyH+rYsPeWlIPjDANcQ
-	 A+6aB6bC6AkuNX13x7TLyaP1dHpiYMRSuwTakf0iJU4kfL5blSinfE4boN9a/wByljkb5
-	 S1TC/OLqWI45gckbPhJrDm9u79L4odoE0drdppsasvDqRFW52ylrb3smuCH1MgsNOuQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797222277;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 Date:From:To:Cc:Subject:Message-ID:References:MIME-Version:
+	 Content-Type:Content-Disposition:In-Reply-To;
+	bh=mrGTkpOw0ek8XNGVa/JvBtN7U6gi7lElvNVfQDVRvRg=;
+	b=dYwPySR7vfroEHGeT9b3euLmZFvmYJBXXV03eAIlU9jreNmJqafvHCs4D/JlUi4fnSZ5
+	 PfXbXAkcZRmWhdd4AQjcdRspSU+KsPygg+Ad+iNL5gAk5nNuTK0IxuoiLLFlJxq45ujIK
+	 NgPZ+n0OYjl2qfng39v9IlfJPXyolsGUxU81gV0HG1ekLZVpF2I+zTuUmlRrlNYElZh0e
+	 E01LDU9M59BMsnt4LFJXJI1bpp6NOZ0NE37RWYNAEIhSmCLNwr26nDm6PNgrsGo5gew0M
+	 oV53id61c30N1GVFBLmnNUDyWVMgqox15MgEpoqvwZXs+icIHkt/gszBv5rqOtQqgxA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=DACIbjss;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=chromium.org;
+	spf=pass smtp.mailfrom=chromium.org;
+	dkim=pass header.d=chromium.org header.i=@chromium.org header.a=rsa-sha256 header.s=google header.b=Wv33dELm;
+	arc=none smtp.remote-ip=209.85.214.180
+Received: from mail-pl1-f180.google.com (mail-pl1-f180.google.com [209.85.214.180])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 34B9E606A31D;
-	Mon, 14 Dec 2026 04:23:34 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F3702606A31D
+	for <linux-kernel@vger.kernel.org>; Mon, 14 Dec 2026 04:24:35 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org F3702606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=chromium.org
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=chromium.org
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=DACIbjss
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 4E26F1F01563;
-	Mon, 14 Dec 2026 04:23:30 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797222214;
-	bh=B7MGJq82CzdzX38dlXh6ML86CaF41XHn2CVDfttR+wc=;
-	h=Date:From:To:Cc:Subject:In-Reply-To:References;
-	b=DACIbjsscKUiDtltKb8vp/hRmSSwo7sX9s4KnK8Xi7WGAS7ue6uqq3XQprZvsj3YQ
-	 cOzpuxUzKGmVqLTSDP5Cq0CuN90lFpKvKD4y9+AmQfN3Le3iYumAXIl7QoygnFAxoZ
-	 KzLWDNCr8pOQhzJkgveRnVPZoNfUyFlfzCrbokacTchIVEWRZPwz/f1S1B5iRTBawA
-	 LOKqMyczhiQT3vn5uBvtLQx7Hpx3Mkjb/vbVvnr0R5BXI9ykMBAUpP8bGBcnNN5Pzj
-	 msCJWjD6UK0AoPSwfWBVP0tIof6TUnnwG3PZ4mOKDeTK5jOc3CMsfuK9BkDB4S6gIH
-	 AP66I7dLi5+JQ==
-Date: Mon, 14 Dec 2026 04:23:25 +0000
-From: Jonathan Cameron <jic23@kernel.org>
-To: Rodrigo Alencar via B4 Relay
- <devnull+rodrigo.alencar.analog.com@kernel.org>
-Cc: rodrigo.alencar@analog.com, George Mois <george.mois@analog.com>,
- linux-iio@vger.kernel.org, linux@analog.com, devicetree@vger.kernel.org,
- linux-kernel@vger.kernel.org, linux-doc@vger.kernel.org, Nuno
- =?UTF-8?B?U8Oh?= <nuno.sa@analog.com>, Michael Hennerich
- <Michael.Hennerich@analog.com>, David Lechner <dlechner@baylibre.com>, Andy
- Shevchenko <andy@kernel.org>, Rob Herring <robh@kernel.org>, Krzysztof
- Kozlowski <krzk+dt@kernel.org>, Conor Dooley <conor+dt@kernel.org>,
- Jonathan Corbet <corbet@lwn.net>, Shuah Khan <skhan@linuxfoundation.org>,
- Randy Dunlap <rdunlap@infradead.org>
-Subject: Re: [PATCH 02/11] iio: frequency: admv1355: add driver
-Message-ID: <20261214042325.3af02a1e@jic23-hlaptop>
-In-Reply-To: <20261207-admv1355-driver-v1-2-4d025b50725c@analog.com>
-References: <20261207-admv1355-driver-v1-0-4d025b50725c@analog.com>
-	<20261207-admv1355-driver-v1-2-4d025b50725c@analog.com>
-X-Mailer: Claws Mail 4.4.1 (GTK 3.24.52; x86_64-pc-linux-gnu)
+	dkim=pass (1024-bit key) header.d=chromium.org header.i=@chromium.org header.a=rsa-sha256 header.s=google header.b=Wv33dELm
+Received: by mail-pl1-f180.google.com with SMTP id d9443c01a7336-2f046b0adc0so16770815ad.1
+        for <linux-kernel@vger.kernel.org>; Sun, 13 Dec 2026 20:24:35 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=chromium.org; s=google; t=1797222275; x=1797827075; darn=vger.kernel.org;
+        h=in-reply-to:content-disposition:content-type:mime-version
+         :references:message-id:subject:cc:to:from:date:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=mrGTkpOw0ek8XNGVa/JvBtN7U6gi7lElvNVfQDVRvRg=;
+        b=Wv33dELm3cJE4vmjPodlhtDwfwyu4wpLNxaYqfYwT2mQmuMXpkLCKc0ZOHPaQHe2ZV
+         dRACMTtes1+QzPTddemA0HJM0HyyCLYphpP/yStPTwkXxnSh1X/FuYpxJHKBwnBFilmU
+         mMwvtDuO+33DO06aS8guvg0ce/yEaEv56ZyWk=
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797222275; x=1797827075;
+        h=in-reply-to:content-disposition:content-type:mime-version
+         :references:message-id:subject:cc:to:from:date:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=mrGTkpOw0ek8XNGVa/JvBtN7U6gi7lElvNVfQDVRvRg=;
+        b=edFN2ldAbsRE75O5mN1QG6Op5ln4YrY8cIIRDLA0CWRgveMfjRJhdufWDp9pL6Nb97
+         RbUHKgnpcakFGfKnb7Ye/VZWnBfE8E4t0+qSOIOwdosbyE786smYQuG+uBT69GHrPY08
+         j+EbHQtvJqBoOK5HlkOQ+adXQDoKW58jACvIE7+/AcHQsLO6KxqraustdsjzCl1g8stN
+         teEGoT1rZ7VuUEp4HVL5VZlNa3+ULIBBMp2frMf75wQPyRfZ8YNaTrOdrYe7M+49RqBL
+         dzeVeDOXA/5GN4ekJMr/r60qn/bh2oVISENoB1ltP57hWitn62TIQ8eaQ9ov+Vma6suB
+         7BSQ==
+X-Forwarded-Encrypted: i=1; AL+hErECBOW6u2pWZEKRPo77VWgvMkLPXfEaFz/m6iTucKX9ml3pglDhTQq815IPHyt4Wb+tDm6AltYrEp/Leag=@vger.kernel.org
+X-Gm-Message-State: AB4q+uF2/emLJWPX0zqg/DzJTYN5vJSj/N3ST+2N3kILJrqTMsAkMugi
+	xOsvwo75cqfpq0KuvpjMRCd3KFrN/7jsQIq7ibhnRITZyHJSBgnn4GjVJoXSOhHbPw==
+X-Gm-Gg: AZFdTZdxmsUCuZSqZ7K8cbum7dMswTgGEf+r77Xgm8F+tjGaj8kAnXBtreLGyCDahhM
+	k0w+uZYVkQgQi1czMjz7vUk4x0WP0MtL7TzQEP/RKrHn+L1qIqcedt7M7C3p+A4hf2BS1+GDvK6
+	vOukbllyvsS581mJjTxmPeEZqz1kmH0MJWOgAYP8HTNPPk6G3AIEMrtSiKTji2vMinTWP8kT+gx
+	QR98YQKnukyp8+/5GURCHc3U/kK5+tppHmuGQLH+9qJs4hLN8KWXxGpP0nKPdoh36WBvDg8qU4i
+	NlURoj0fJ2FUPl/U/EEX6N7E1fK2uS8XjQm99/IhgVVPkVthcwzztxC31QXwD4Vqm4Wp9Cd1zZT
+	iuG/+8G7cZeuV3n21ZZE9W9HF71ARM4Yohrg727J7ZuUBBJI/12YD3MSs2bfO8hNFCHGU5y45Yi
+	NY5GUvgSupsn1Hj2ZTjC3PywJsSBSvpaej/Rwt/bUwqER6mkaTwEM2P7KX8T01u6O10D9q1pUXF
+	upxJI/YOk9oNJK/o/Xi0mCv43lx3j1jSEseLjbM/HikvmGugQ9zJwfFe3CqvlIuvdIkRmPwxb/U
+	kA5Mhaey2EAlnB0t2u6hEeN+Hqvtiv469kemmwBoKF6KPSn9YERO7IEiTRE+jg4oB+rk//se3Uh
+	dXGPhi9E=
+X-Received: by 2002:a17:902:ebc5:b0:2dd:ad73:5b6c with SMTP id d9443c01a7336-2f49f53bf92mr47254895ad.28.1797222275259;
+        Sun, 13 Dec 2026 20:24:35 -0800 (PST)
+Received: from google.com ([2a00:79e0:203d:7:66d9:e038:83a4:69b5])
+        by smtp.gmail.com with ESMTPSA id d9443c01a7336-2f4b3b71e28sm29058415ad.53.2026.12.13.20.24.33
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Sun, 13 Dec 2026 20:24:34 -0800 (PST)
+Date: Mon, 14 Dec 2026 12:24:32 +0800
+From: Chen-Yu Tsai <wenst@chromium.org>
+To: Yong Zhang <zy349931@163.com>
+Cc: sboyd@kernel.org, bmasney+clk@redhat.com, jbrunet+clk@baylibre.com,
+	linux-clk@vger.kernel.org, linux-kernel@vger.kernel.org
+Subject: Re: [PATCH v3] clk: don't enable parents when reparenting an orphan
+ clock
+Message-ID: <20261214042432.GA888917@google.com>
+References: <20261213225123.31059-1-zy349931@163.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -68,310 +95,141 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=US-ASCII
-Content-Transfer-Encoding: 7bit
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261213225123.31059-1-zy349931@163.com>
 
-On Mon, 07 Dec 2026 20:07:14 -0600
-Rodrigo Alencar via B4 Relay <devnull+rodrigo.alencar.analog.com@kernel.org> wrote:
-
-> From: Rodrigo Alencar <rodrigo.alencar@analog.com>
+On Mon, Dec 14, 2026 at 06:51:23AM +0800, Yong Zhang wrote:
+> clk_core_reparent_orphans_nolock() uses __clk_set_parent_before() and
+> __clk_set_parent_after() to migrate the prepare and enable counts of an
+> orphan clock to its newly found parent.  No clock op runs there, the
+> hardware mux is not touched, yet the helpers enable and disable the old
+> and the new parent when CLK_OPS_PARENT_ENABLE is set.
 > 
-> Add support for the Analog Devices ADMV1355, a 17.7 GHz to 55 GHz
-> wideband microwave upconverter.
+> That is unnecessary and can fail: the parent may be a PHY PLL that has
+> not been initialised yet, so clk_core_prepare_enable() returns an error
+> and the matching disable then warns about an unbalanced refcount.
 > 
-> The driver follows the datasheet power-up sequence: the device is reset
-> and configured with CEN low, the factory calibration is reloaded from
-> NVM if the health check fails, the minimum recommended settings are
-> applied, and only then CEN is set. The LO tunable filters are configured
-> from the LO input frequency: the rate of the LO input clock, followed
-> through a clock notifier, or, as the LO source is not always a clock
-> provider, the value written to the LO frequency attribute when the
-> clock is absent.
+> Only enable the parents when the mux is really changed and leave the
+> orphan path to the prepare and enable count migration.
 > 
-> The channels follow the signal chain:
+> Tested on the Xiaomi Pad 6S Pro (sm8550): the DSI PHY PLL is no longer
+> prepared during the orphan reparent.
 > 
->   out_altvoltage0    RF output, with "band" selecting the low band
->                      (17.7 GHz to 34 GHz) or high band (30 GHz to 55 GHz)
->                      RF chain, and the RF attenuators DSA1/DSA2 combined
->                      (hardwaregain)
->   in_altvoltage0     LO input: frequency and mixer "sideband"
->   in_altvoltage0_i/q LO I/Q phase trim (calibphase) and LO nulling
->                      offsets (calibbias)
->   in_altvoltage1     complex IF input, with "band" selecting the
->                      1 GHz to 4 GHz or 3 GHz to 12 GHz path
->   in_altvoltage1_i/q IF fine-adjust attenuators DSAI/DSAQ (hardwaregain)
+> Fixes: 99652a469df1 ("clk: migrate the count of orphaned clocks at init")
+> Signed-off-by: Yong Zhang <zy349931@163.com>
+> ---
+
+Please include a changelog in the footer here describing what changed in
+v2 and v3. Folks have no idea what changed.
+
+>  drivers/clk/clk.c | 32 ++++++++++++++++++++------------
+>  1 file changed, 20 insertions(+), 12 deletions(-)
 > 
-> Child channels point to their parent through the channel parent
-> attribute. The RF attenuators DSA1 and DSA2 are in the same RF signal
-> path, so they are set as a single gain of the RF output, following the
-> datasheet RF gain policy: attenuate with DSA1 first, then DSA2, to
-> optimize the output P1dB and IP3.
+> diff --git a/drivers/clk/clk.c b/drivers/clk/clk.c
+> index 4d2cc86bf..59e18db96 100644
+> --- a/drivers/clk/clk.c
+> +++ b/drivers/clk/clk.c
+> @@ -2164,7 +2164,8 @@ static void clk_reparent(struct clk_core *core, struct clk_core *new_parent)
+>  }
+>  
+>  static struct clk_core *__clk_set_parent_before(struct clk_core *core,
+> -					   struct clk_core *parent)
+> +					   struct clk_core *parent,
+> +					   bool enable_parents)
+>  {
+>  	unsigned long flags;
+>  	struct clk_core *old_parent = core->parent;
+> @@ -2189,8 +2190,12 @@ static struct clk_core *__clk_set_parent_before(struct clk_core *core,
+>  	 * See also: Comment for clk_set_parent() below.
+>  	 */
+>  
+> -	/* enable old_parent & parent if CLK_OPS_PARENT_ENABLE is set */
+> -	if (core->flags & CLK_OPS_PARENT_ENABLE) {
+> +	/*
+> +	 * Enable old_parent & parent if CLK_OPS_PARENT_ENABLE is set, unless
+> +	 * only the software topology is updated: no clock op runs in that
+> +	 * case, and the parents may not be initialised yet.
+> +	 */
+> +	if ((core->flags & CLK_OPS_PARENT_ENABLE) && enable_parents) {
+>  		clk_core_prepare_enable(old_parent);
+>  		clk_core_prepare_enable(parent);
+>  	}
+> @@ -2211,7 +2216,8 @@ static struct clk_core *__clk_set_parent_before(struct clk_core *core,
+>  
+>  static void __clk_set_parent_after(struct clk_core *core,
+>  				   struct clk_core *parent,
+> -				   struct clk_core *old_parent)
+> +				   struct clk_core *old_parent,
+> +				   bool enable_parents)
+>  {
+>  	/*
+>  	 * Finish the migration of prepare state and undo the changes done
+> @@ -2223,7 +2229,7 @@ static void __clk_set_parent_after(struct clk_core *core,
+>  	}
+>  
+>  	/* re-balance ref counting if CLK_OPS_PARENT_ENABLE is set */
+> -	if (core->flags & CLK_OPS_PARENT_ENABLE) {
+> +	if ((core->flags & CLK_OPS_PARENT_ENABLE) && enable_parents) {
+>  		clk_core_disable_unprepare(parent);
+>  		clk_core_disable_unprepare(old_parent);
+>  	}
+> @@ -2236,7 +2242,7 @@ static int __clk_set_parent(struct clk_core *core, struct clk_core *parent,
+>  	int ret = 0;
+>  	struct clk_core *old_parent;
+>  
+> -	old_parent = __clk_set_parent_before(core, parent);
+> +	old_parent = __clk_set_parent_before(core, parent, true);
+>  
+>  	trace_clk_set_parent(core, parent);
+>  
+> @@ -2251,12 +2257,12 @@ static int __clk_set_parent(struct clk_core *core, struct clk_core *parent,
+>  		clk_reparent(core, old_parent);
+>  		clk_enable_unlock(flags);
+>  
+> -		__clk_set_parent_after(core, old_parent, parent);
+> +		__clk_set_parent_after(core, old_parent, parent, true);
+>  
+>  		return ret;
+>  	}
+>  
+> -	__clk_set_parent_after(core, parent, old_parent);
+> +	__clk_set_parent_after(core, parent, old_parent, true);
+>  
+>  	return 0;
+>  }
+> @@ -2483,7 +2489,8 @@ static void clk_change_rate(struct clk_core *core)
+>  	}
+>  
+>  	if (core->new_parent && core->new_parent != core->parent) {
+> -		old_parent = __clk_set_parent_before(core, core->new_parent);
+> +		old_parent = __clk_set_parent_before(core, core->new_parent,
+> +						     true);
+>  		trace_clk_set_parent(core, core->new_parent);
+>  
+>  		if (core->ops->set_rate_and_parent) {
+> @@ -2496,7 +2503,8 @@ static void clk_change_rate(struct clk_core *core)
+>  		}
+>  
+>  		trace_clk_set_parent_complete(core, core->new_parent);
+> -		__clk_set_parent_after(core, core->new_parent, old_parent);
+> +		__clk_set_parent_after(core, core->new_parent, old_parent,
+> +				       true);
+>  	}
+>  
+>  	if (core->flags & CLK_OPS_PARENT_ENABLE)
+> @@ -3958,8 +3966,8 @@ static void clk_core_reparent_orphans_nolock(void)
+>  		 */
+>  		if (parent) {
+>  			/* update the clk tree topology */
+> -			__clk_set_parent_before(orphan, parent);
+> -			__clk_set_parent_after(orphan, parent, NULL);
+> +			__clk_set_parent_before(orphan, parent, false);
+> +			__clk_set_parent_after(orphan, parent, NULL, false);
+>  			__clk_recalc_accuracies(orphan);
+>  			__clk_recalc_rates(orphan, true, 0);
+>  
+> -- 
+> 2.56.1
 > 
-> The attributes read the settings back from the readback registers,
-> which hold the values applied by the device.
 > 
-> Only one input can feed the mixer, and which one depends on how the
-> board is wired, so the input is selected by the adi,input-mode
-> property, and enabled at probe. The complex IF input channel carries
-> the attributes of the IF signal chain: its band only applies to the
-> complex IF input, returning -EOPNOTSUPP otherwise, while DSAI/DSAQ are
-> fed by the IF hybrid input as well. The baseband input bypasses the IF
-> signal chain, so the IF channels, which come last, are left out.
-> 
-> The sideband is left to userspace, as it depends on the IF frequency
-> plan, which is unknown to the driver.
-> 
-> The LO input runs at 8.85 GHz to 27.5 GHz, which does not fit the
-> unsigned long clock rates of 32-bit platforms, so an LO input clock is
-> rejected there, and the LO frequency has to be written instead.
-> 
-> Co-developed-by: George Mois <george.mois@analog.com>
-> Signed-off-by: George Mois <george.mois@analog.com>
-> Signed-off-by: Rodrigo Alencar <rodrigo.alencar@analog.com>
-A few quick comments inline as I'm running out of stamina
-for reviewing today and clearly the big questions on this driver
-are all around the ABI.  I'll aim to get to that a bit later
-in the week.
-
-> diff --git a/drivers/iio/frequency/admv1355.c b/drivers/iio/frequency/admv1355.c
-> new file mode 100644
-> index 000000000000..bd2f4ceeed0d
-> --- /dev/null
-> +++ b/drivers/iio/frequency/admv1355.c
-> @@ -0,0 +1,1335 @@
-> +// SPDX-License-Identifier: GPL-2.0-only
-> +/*
-> + * ADMV1355 17.7 GHz to 55 GHz Wideband Microwave Upconverter
-> + *
-> + * Copyright (C) 2026 Analog Devices, Inc.
-> + */
-> +
-> +#include <linux/array_size.h>
-> +#include <linux/bitfield.h>
-> +#include <linux/bitops.h>
-> +#include <linux/bits.h>
-> +#include <linux/cleanup.h>
-> +#include <linux/clk.h>
-> +#include <linux/container_of.h>
-> +#include <linux/delay.h>
-> +#include <linux/device.h>
-> +#include <linux/device-id/of.h>
-> +#include <linux/device-id/spi.h>
-
-Look at the many replies from Uwe to folk
-doing this.
-
-> +#include <linux/err.h>
-> +#include <linux/gpio/consumer.h>
-> +#include <linux/kstrtox.h>
-> +#include <linux/limits.h>
-> +#include <linux/math.h>
-> +#include <linux/math64.h>
-> +#include <linux/module.h>
-> +#include <linux/mutex.h>
-> +#include <linux/notifier.h>
-> +#include <linux/regmap.h>
-> +#include <linux/regulator/consumer.h>
-> +#include <linux/spi/spi.h>
-> +#include <linux/sysfs.h>
-> +#include <linux/types.h>
-> +#include <linux/unaligned.h>
-> +#include <linux/units.h>
-> +
-> +#include <linux/iio/iio.h>
-
-> +/* ADMV1355_REG_RF_BAND_PHASE_Q */
-> +#define ADMV1355_RF_BAND_SELECT_MSK	BIT(7)
-> +#define ADMV1355_LO_PHASE_Q_MSK		GENMASK(6, 2)
-> +#define ADMV1355_LO_TRAP_H_MSK		GENMASK(1, 0)
-> +
-> +/* ADMV1355_REG_LO_BAND_PHASE_I */
-> +#define ADMV1355_LO_BAND_MSK		BIT(7)
-> +#define ADMV1355_MIXER_BAND_MSK		BIT(6)
-> +#define ADMV1355_LO_SIDEBAND_MSK	BIT(5)
-> +#define ADMV1355_LO_PHASE_I_MSK		GENMASK(4, 0)
-> +
-> +/* ADMV1355_REG_IF_DSA */
-> +#define ADMV1355_DSAQ_MSK		GENMASK(7, 4)
-> +#define ADMV1355_DSAI_MSK		GENMASK(3, 0)
-
-Just moving these field definitions to under the reg one would
-avoid the need for the comment. Use a bit of extra space
-so we can separate visually registers and fields.
-
-
-> +
-> +#define ADMV1355_LO_IQ_CHAN(_idx, _mod) {				\
-> +	.type = IIO_ALTVOLTAGE,						\
-> +	.indexed = 1,							\
-> +	.modified = 1,							\
-> +	.channel = 0,							\
-> +	.channel2 = _mod,						\
-> +	.address = _idx,						\
-> +	.info_mask_separate = BIT(IIO_CHAN_INFO_CALIBBIAS),		\
-> +	.info_mask_separate_available = BIT(IIO_CHAN_INFO_CALIBBIAS),	\
-> +	.ext_info = admv1355_lo_iq_ext_info,				\
-> +	.parent = &admv1355_channels[ADMV1355_CHAN_LO],			\
-> +}
-> +
-> +#define ADMV1355_IF_IQ_CHAN(_idx, _mod) {				\
-> +	.type = IIO_ALTVOLTAGE,						\
-> +	.indexed = 1,							\
-> +	.modified = 1,							\
-> +	.channel = 1,							\
-> +	.channel2 = _mod,						\
-> +	.address = _idx,						\
-> +	.info_mask_separate = BIT(IIO_CHAN_INFO_HARDWAREGAIN),		\
-> +	.info_mask_separate_available = BIT(IIO_CHAN_INFO_HARDWAREGAIN),\
-> +	.parent = &admv1355_channels[ADMV1355_CHAN_IF_COMPLEX],		\
-> +}
-> +
-> +static const struct iio_chan_spec admv1355_channels[] = {
-> +	[ADMV1355_CHAN_RF] = {
-> +		.type = IIO_ALTVOLTAGE,
-> +		.indexed = 1,
-> +		.output = 1,
-> +		.channel = 0,
-> +		.address = ADMV1355_CHAN_RF,
-> +		.info_mask_separate = BIT(IIO_CHAN_INFO_HARDWAREGAIN),
-
-It's a voltage channel, so why is hardwaregain appropriate rather than
-scale?
-
-> +		.info_mask_separate_available = BIT(IIO_CHAN_INFO_HARDWAREGAIN),
-> +		.ext_info = admv1355_rf_ext_info,
-> +	},
-> +	[ADMV1355_CHAN_LO] = {
-> +		.type = IIO_ALTVOLTAGE,
-> +		.indexed = 1,
-> +		.channel = 0,
-> +		.address = ADMV1355_CHAN_LO,
-> +		.info_mask_separate = BIT(IIO_CHAN_INFO_FREQUENCY),
-> +		.ext_info = admv1355_lo_ext_info,
-
-So this is the control if we have no clock?
-
-> +	},
-> +	[ADMV1355_CHAN_LO_I] = ADMV1355_LO_IQ_CHAN(ADMV1355_CHAN_LO_I, IIO_MOD_I),
-> +	[ADMV1355_CHAN_LO_Q] = ADMV1355_LO_IQ_CHAN(ADMV1355_CHAN_LO_Q, IIO_MOD_Q),
-> +	[ADMV1355_CHAN_IF_COMPLEX] = {
-> +		.type = IIO_ALTVOLTAGE,
-> +		.indexed = 1,
-> +		.channel = 1,
-> +		.address = ADMV1355_CHAN_IF_COMPLEX,
-> +		.ext_info = admv1355_if_complex_ext_info,
-> +	},
-> +	[ADMV1355_CHAN_IF_I] = ADMV1355_IF_IQ_CHAN(ADMV1355_CHAN_IF_I, IIO_MOD_I),
-> +	[ADMV1355_CHAN_IF_Q] = ADMV1355_IF_IQ_CHAN(ADMV1355_CHAN_IF_Q, IIO_MOD_Q),
-> +};
-
-> +
-> +/* NVM health check, see datasheet Rev. A p. 66 */
-> +static int admv1355_nvm_loaded(struct admv1355_state *st, bool *loaded)
-> +{
-> +	static const u8 shadow_regs[] = { 0x33, 0x34, 0x37, 0x38 };
-> +	struct device *dev = &st->spi->dev;
-> +	unsigned int val, i;
-> +	int ret;
-> +
-> +	*loaded = false;
-> +
-> +	for (i = 0; i < ARRAY_SIZE(shadow_regs); i++) {
-
-	for (unsigned int i = 0;...
-
-> +		ret = regmap_write(st->regmap, ADMV1355_REG_NVM_READ_ADDR,
-> +				   shadow_regs[i]);
-> +		if (ret)
-> +			return ret;
-> +
-> +		ret = regmap_read(st->regmap, ADMV1355_REG_NVM_READ_ADDR, &val);
-> +		if (ret)
-> +			return ret;
-> +
-> +		if (val != shadow_regs[i])
-> +			return dev_err_probe(dev, -EIO,
-> +					     "NVM address 0x%02x readback mismatch: 0x%02x\n",
-> +					     shadow_regs[i], val);
-> +
-> +		ret = regmap_read(st->regmap, ADMV1355_REG_NVM_READ_DATA, &val);
-> +		if (ret)
-> +			return ret;
-> +
-> +		if (!val)
-> +			return 0;
-> +	}
-> +
-> +	*loaded = true;
-> +
-> +	return 0;
-> +}
-
-> +static int admv1355_setup(struct admv1355_state *st)
-> +{
-> +	unsigned int id_l, id_h;
-> +	int ret;
-> +
-> +	/* Soft reset self-clears */
-> +	ret = regmap_write(st->regmap, ADMV1355_REG_SPI_CONFIG,
-> +			   ADMV1355_SOFT_RESET_MSK);
-> +	if (ret)
-> +		return ret;
-> +
-> +	fsleep(1000);
-> +
-> +	if (!(st->spi->mode & SPI_3WIRE)) {
-> +		ret = regmap_write(st->regmap, ADMV1355_REG_SPI_CONFIG,
-> +				   ADMV1355_SDO_ACTIVE_MSK);
-> +		if (ret)
-> +			return ret;
-> +	}
-> +
-> +	ret = admv1355_check_spi(st);
-> +	if (ret)
-> +		return ret;
-> +
-> +	ret = regmap_read(st->regmap, ADMV1355_REG_PRODUCT_ID_L, &id_l);
-> +	if (ret)
-> +		return ret;
-> +
-> +	ret = regmap_read(st->regmap, ADMV1355_REG_PRODUCT_ID_H, &id_h);
-> +	if (ret)
-> +		return ret;
-No bulk read support?  If without hardware support regmap should be able
-to do it for you.
-> +
-> +	dev_dbg(&st->spi->dev, "product ID: 0x%04x\n", id_h << 8 | id_l);
-
-Which would then make that an endian conversion.
-
-> +
-> +	ret = admv1355_nvm_init(st);
-> +	if (ret)
-> +		return ret;
-> +
-> +	ret = regmap_multi_reg_write(st->regmap, admv1355_init_seq,
-> +				     ARRAY_SIZE(admv1355_init_seq));
-> +	if (ret)
-> +		return ret;
-> +
-> +	ret = admv1355_set_lo_filters(st, st->lo_rate);
-> +	if (ret)
-> +		return ret;
-> +
-> +	return regmap_write(st->regmap, ADMV1355_REG_IF_ENABLE,
-> +			    admv1355_input_en[st->input_mode]);
-> +}
-
-
-> +
-> +static const struct spi_device_id admv1355_id[] = {
-> +	{ "admv1355" },
-
-Named initializers for these.
-
-> +	{ }
-> +};
-> +MODULE_DEVICE_TABLE(spi, admv1355_id);
-
-
