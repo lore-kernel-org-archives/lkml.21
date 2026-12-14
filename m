@@ -1,88 +1,88 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.214.181
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.216.43
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797253381;
-	b=Y5Uhawar/Z/zMOCnc1EUJeBb+Ng4YUU5swQLzj/0y9sNj/EtUtu1Izr0Fg6ZjPPzSecN
-	 OGR3m0U2L4Tepxj3SIZQAzVVte1lKvJNBRmjUScNWxS7BFLpdZ5ibn8uLfOmbjGCRD3ZZ
-	 m43aDLM3X4FHRRrBMSs5wADvFhT4ZV0vqbfWe1CShy8Osa2XC86sMoRdcR40fGVq5mRYt
-	 3izopsjT73IFAtnZMBg7v4yzltlMS4OjmJuJWJowl5a9bk1eyXx80EaCRrz6tz9R2Vaab
-	 U9RPGgxqAevhhVMv2R5QFJhToGKr+9ALFSg1N0uP0fqdfqsd2T7P2Gp1vDHLwfatBrg==
+	t=1797253386;
+	b=Wr4SSEMmW2Wia3Gy9F0Ga2AH5dRfxtTkt7A0pmPUBlKN0DDlXesn0P6Kx4GMb1t4hviD
+	 Viag5h2mIQmor6mXdN9VJS3TJf063B8kQEhwHIDgjJ+zEnJeWE+dteTPTGN7ce9B5a3a3
+	 hNGBUwjvPBZjTwU3dosBBjiwBMMwxKbtOyw8CGiOBH+RTz61t9NTgMQQFCVwTDRbBegtv
+	 G1NDc9Vp/U+sP/XU++wWnMk3yGDIBoHLTTUzMJLrgDFEIy7QRYNsy4dw/GPSGp5UynAts
+	 kRSSyTMCR12N8duspeRB5W94HeDiBexmYmcBK1r/OZ1qaHixv71vmmdGoeshegI90ZA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797253381;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797253386;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
 	 From:Date:Subject:MIME-Version:Content-Type:Content-Transfer-Encoding:
 	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer;
-	bh=6iMbxkY02SrSYru5cKpZWegaumNJrJQwlc/AVS+GMD0=;
-	b=DRsgkN665/M6qYUga2ZjIz0VG152YKjx8t3KFShpbT0604w77WdRUAyBxRLJR0bwvDcc
-	 zYjouFm6Os1UL2pmKfPM5VbxUkbuyWFNEMI0WWA1MaH5TGUFw0za2StSCkIK6lf+k3dmF
-	 kMVyk84rc5pPjDzZ1QLcEZkvhsbAxBsz5kj3+Z9dyjGkPEecaB/6o1VckSB7b3UQjImr6
-	 R0sX+ahCAW62GQvwPaGfV+3l4K/e2qSjUpRchOsz0qTe9E/7sujZYPdFNVybEzumBhGHl
-	 NvWHuh0iARCOXT2QWGyIWJ944KBhdZZNCpTnzvRiGEg6dbLNzcr/gtBI1F7m8RXa8gw==
+	bh=m8oca88Z9NkBI+3hG8HioFNNduzny7KVpwkmb2XyUSk=;
+	b=ad4cOGqd0Tu6zNCsvkwr8XSvHl602reGlLyKDcvWXISupbkNWakOFXZY1y4noch69sop
+	 qqu2a+AT181NUed4Rb2+tMzYYXMw4tVBgE64fHGngxgNp6kXQlvrI2Fl66FLMEwXgJI3y
+	 k+2SnNK+hNabZkxBO0kAZ8LOxJCm9IkaIoIab90s326sBlaVnFldEWsOFGtJrca540nLp
+	 QpiJP7ndfiNOyXkiSciEVJaYYu0v17csY+76kagWEGQNr+OGDFr+kEc8kL78WQ6ACGZMP
+	 CstytSWzw2+h4YRBZ0CI2mQ5kYB7eLeAU4JBOXRjh3VtNDhORs5v2cDphVE/xKBAABA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=oH+m29kN;
-	arc=none smtp.remote-ip=209.85.214.181
-Received: from mail-pl1-f181.google.com (mail-pl1-f181.google.com [209.85.214.181])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=KZ4IfY2f;
+	arc=none smtp.remote-ip=209.85.216.43
+Received: from mail-pj1-f43.google.com (mail-pj1-f43.google.com [209.85.216.43])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B1797606A68E
-	for <linux-kernel@vger.kernel.org>; Mon, 14 Dec 2026 13:03:00 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B1797606A68E
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5B348606A338
+	for <linux-kernel@vger.kernel.org>; Mon, 14 Dec 2026 13:03:04 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5B348606A338
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=oH+m29kN
-Received: by mail-pl1-f181.google.com with SMTP id d9443c01a7336-2f47a869962so13452045ad.3
-        for <linux-kernel@vger.kernel.org>; Mon, 14 Dec 2026 05:03:00 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=KZ4IfY2f
+Received: by mail-pj1-f43.google.com with SMTP id 98e67ed59e1d1-3b567ae3d54so1824113a91.0
+        for <linux-kernel@vger.kernel.org>; Mon, 14 Dec 2026 05:03:04 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797253380; x=1797858180; darn=vger.kernel.org;
+        d=gmail.com; s=20260707; t=1797253384; x=1797858184; darn=vger.kernel.org;
         h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
          :content-type:mime-version:subject:date:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=6iMbxkY02SrSYru5cKpZWegaumNJrJQwlc/AVS+GMD0=;
-        b=oH+m29kNhcomooSy2P9j7viDGC6FwOWkBCM4ZcYtpc3J/KX/aYIAjIK0Y2fQlOfg/F
-         9jA6q8yMKwQhZ1ctFZJVVJylMY7dmM9rUkEysDpBq6LMZyoA2oMiP9/XmZ+GArpr/4ue
-         6uDwBhva3dUF+PtiUPTjbxLHzADth9KOlAaGaQ8++rP34OGCCLe4l8+sPpAGYL4hKZd0
-         8TBzhth6OOmzGwXLFpXZj910Cw1MKH6pJsw2hvPw1o+DKMXpKubmmj9xplGRU0bxYiIa
-         PKrkDHBG7acYLP1NtfLrJY60T+umPdi8l3nDYexnljGM4rrZ++/NGARm8ZBGNYEPhZQ3
-         ZQuw==
+        bh=m8oca88Z9NkBI+3hG8HioFNNduzny7KVpwkmb2XyUSk=;
+        b=KZ4IfY2fX3xfd7Vh5XLoNMlGMvfq+pC27xWXiKw+eVYMozQ4z4c8FyHQOUr2kur5mc
+         hvrLe8eq9MqWxCe7fSCQXxjIEmaCEonQlP0WaL5qXNBx2ZUV0kARMUJ39R1NKyzWthQr
+         +nUxreJL3NmFvXyfQostox2A9ZW++DMtm3JrVXmVnQE+PclMObALPVquxPm8EvECXdJo
+         jB7rF03hVGegPkSCiVWE6ecYA82BWrWsJAv4rpG6Y74Zld9CZ5yp/LxeV84GvqO6kFPC
+         nvOuVi2RhyED9ZzDpSX0cABUUE8x1ICt2u/pM8JkYoNOjLxa/pX9pmM2pmqvo8aKaPin
+         s0jg==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797253380; x=1797858180;
+        d=1e100.net; s=20260707; t=1797253384; x=1797858184;
         h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
          :content-type:mime-version:subject:date:from:x-gm-gg
          :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=6iMbxkY02SrSYru5cKpZWegaumNJrJQwlc/AVS+GMD0=;
-        b=Lf9R1ePRQ/NwAZB08XlCPhG4RQL29w4KkRdFyiDZh69p0hJHehvRhiiTJEy7CmKqkx
-         NrMkju02G/IyIvQxNWl1Xp4TZyEGOnRfeOcEOGRFeq8tL4BRBBh6WH9nBf3l/gjHswsh
-         jDA3YTlMj/sbfuY5qWZQJeLdvq8ljspRnaUnp9CaSeGqACB7UXZrPXGY2dZ66N/dEZcm
-         Q0kIs8lWcXZvm94gnq6A2PGGYErI0VjfCa3blRRaHVn29Z9UcNc/6yS4GWcVXpgRjdNV
-         aKDGn+pVZMjwWp+8AGHXgxycUst0yxyzXqzCIBVaqj6uECsiqUT2aAoYQXfGMh02k1Bm
-         YCPA==
-X-Forwarded-Encrypted: i=1; AL+hErHdfdhMfic1urJdVb46J3rw86FPldyfrlVxDvUcPp8fBWAMU52Hn0XcmHEioCesxnafbkXhAGFl8XtB/5Y=@vger.kernel.org
-X-Gm-Message-State: AB4q+uGZGdPIEV1DHaoeDuU18VJRnwbCIOmkIhxqJoz8+cj0kIiaeuL6
-	1zgpC2ZxPDfMHXkCrw+zm6pkdY1ZvhUTxF/yUJw27bZmfFtKGrQdzhqY
-X-Gm-Gg: AZFdTZf0obeAkhkWcHQanh6mwJ9s6dn/mdjZphWzyYn8i57EcnwH8kF99olSnMyn3Li
-	DN4Q+QS4bPEjBK5vQXkBItWSJZbkLW09sCOy35AmC3HwFf2YK/RgY26m34VCAft2mrrPFxUzPVu
-	ca8v30Qi3PIJYvMs1TnqGAzCQ42AnlpohaVlNpuSiHFwJ+M7VCLiaWZ8/nfsYv7fZjS1X5y63HB
-	YsboKqiVI3x0kqrfVAGYK6FCC+Z9lD9zcgwUVWNJIINHdDvhrQF+6JIVH/mahZEnnDfdQA8JeLl
-	eFfgIBrywHdyPz4EXxxn6PI4XPNoQotpa+yOOiAKheNMMDQ02TNWYnfyp6QB17pQSofurdGHbv5
-	fWddj3V/Kb6APyXQCq69eQJGizYpDu2RxfNYFZv5QV8pnDazDciUDeVkRzqc5MEAEwkJ5b8MiEU
-	3mIbmQbvoDz2gpPZ2k8364ywf+1Yoe75/YRU6hTaVa3aw3nwd0h5FgPsJZlBiHBmpWFMyL+5qT8
-	fhb6oEL2vIfYNAAXeQFa0TQ8IY1L/D9rfDhvJBjqAJVnOHrndFtBWh8/Kn5uyhxNbvyrwf8Epxz
-	WQXlDgYjWXkxg67CkzkJCDyzo6dI
-X-Received: by 2002:a17:902:e803:b0:2ed:c9bf:9570 with SMTP id d9443c01a7336-2f4a92b91a8mr51806015ad.26.1797253379942;
-        Mon, 14 Dec 2026 05:02:59 -0800 (PST)
+        bh=m8oca88Z9NkBI+3hG8HioFNNduzny7KVpwkmb2XyUSk=;
+        b=Ej5pWvJ7RN3A3Hu1vK3MixLWElbjvE/79W1iaLxB1waJ6KhGA/N+0Unv9gvRoSxGsk
+         1+cTarHzt3IuNFYZFWTPOWk+IpDmONy5F2vdgfeuO0jYm+kGaW8o/Fg80dyW1eL+3HuS
+         kBGcmnzYzn08NkTCZ805/oh/R13crS11pMXc51FLFhRMRGIVyYs6sJd5qPnty/tCCNz7
+         euvmUaL42AH0mF2+F71oPO2+ZPrJtfr9NPwdnyVVzJL8fG8hpYopeKZGLFQns3NOt4US
+         58t+AMJnoMAehdMtNePvQqNYCWCSFz+nqOspwrda7BJGdBP4DEbsG9CkQ8dbdINn3GBb
+         ls+w==
+X-Forwarded-Encrypted: i=1; AL+hErH4qPhNi1yn9eihW2tT8JeeLKkMZrwTqTUN1tFV3Gpk4HxyKbYSr5vlcaBAUyA84soHJwJNMzcRqVQJJz4=@vger.kernel.org
+X-Gm-Message-State: AB4q+uG6XeMNmPsq84YHQnNhCjyvg/u4AtipvSrw8nqC5N5Z/3882pfP
+	k4NVKswgOmvLoyiMldm8nW/ALyxBRjgm00p2/L9B2TuU/VAdSPDNI5Vb
+X-Gm-Gg: AZFdTZfgAlg8mUrlSz/H3VGeg4tOTbmOHd6epXJxCnnAWCdHQMkgTLpe6aM6vd7xJuh
+	d/+fTVcdK0iE/NmK7+UioKOULLOxFHzd69bw/n01hhs/igoQ7XygOj6s1sx4d70fBEvkMrh5pAT
+	nI5IB84WLi/GXAAHW4kYyuxT+4lu3WMVk9e2EzAleuFY/JelAob3YiztOkmeyCul1SzyHm9ifzd
+	ImbyG2mC3d5POct0Bn9jzijyjYKrFubIhKc7gDempJqSv9bf5pOqJ0CuPSqZ97e5e4jgxd5BoLD
+	rXN4iDgIDvRAFABdsUkwDVP5x9PzuEn5AaNaQbdeUOxBRSTHsbiC/ibpngbdyg2dLv+vrdUdQoM
+	W+rjYkyaCehzgqRBevSoIfxjB+TOF0CEx+P7S6FBJFPTu4BE5ZL7K1K79f/ede2n1ulGamNoHAz
+	ZcmS1cvH3r8JJCIZQIDzJBkP+Z/ZlmTxD3q3FHWS2CI/oiCRZ3rdmOFER9Z08ESGmQeervygRak
+	GhRup5yQisdHsRZGm4OKrBzewAZxHhrUPdL432JDt7vxTJ8YbH1XIg6lMtj5fBkgTgtpDWwSmmt
+	25VIBhNgltXR51E7wzEG5pHr4BI=
+X-Received: by 2002:a17:90b:54d0:b0:3b5:5c8a:985e with SMTP id 98e67ed59e1d1-3b8e07529b4mr5561158a91.63.1797253383404;
+        Mon, 14 Dec 2026 05:03:03 -0800 (PST)
 Received: from [127.0.1.1] ([182.220.65.167])
-        by smtp.gmail.com with ESMTPSA id d9443c01a7336-2f4b307863fsm43667745ad.18.2026.12.14.05.02.56
+        by smtp.gmail.com with ESMTPSA id d9443c01a7336-2f4b307863fsm43667745ad.18.2026.12.14.05.03.00
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Mon, 14 Dec 2026 05:02:59 -0800 (PST)
+        Mon, 14 Dec 2026 05:03:02 -0800 (PST)
 From: Chanho Park <parkch98@gmail.com>
-Date: Mon, 14 Dec 2026 22:02:46 +0900
-Subject: [PATCH 1/6] scsi: ufs: exynos: Program the Auto v9 UniPro clock
- period via APB
+Date: Mon, 14 Dec 2026 22:02:47 +0900
+Subject: [PATCH 2/6] scsi: ufs: exynos: Read lane counts before Auto v9 PCS
+ setup
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -94,7 +94,7 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-Message-Id: <20261214-exynosautov9-ufs-host-v1-1-e191348a384b@gmail.com>
+Message-Id: <20261214-exynosautov9-ufs-host-v1-2-e191348a384b@gmail.com>
 References: <20261214-exynosautov9-ufs-host-v1-0-e191348a384b@gmail.com>
 In-Reply-To: <20261214-exynosautov9-ufs-host-v1-0-e191348a384b@gmail.com>
 To: Alim Akhtar <alim.akhtar@samsung.com>, 
@@ -107,73 +107,92 @@ Cc: Peter Griffin <peter.griffin@linaro.org>,
  Chanho Park <parkch98@gmail.com>
 X-Mailer: b4 0.16.0
 
-Programming PA_DBG_CLK_PERIOD (0x9514) via DME fails during cold
-boot on ExynosAuto v9. The v9 UniPro block takes the clock period
-at APB offset 0x44 in units of 1/16 ns.
+The v9 pre-link callback now runs before PHY initialization. On the
+first link startup both cached lane counts are still zero, so PCS
+programming skips every lane.
 
-Give v9 its own UIC attributes to suppress the Exynos7 DME write.
-Program COMP_CLK_PERIOD before PCS setup and share the period
-calculation with GS101.
+Read the available RX and TX counts before the v9 lane loops and
+reuse them when setting the PHY bus width. Publish both counts only
+after both reads succeed and the values fit the UniPro lane range.
 
-Fixes: cc52e15397cc ("scsi: ufs: ufs-exynos: Support ExynosAuto v9 UFS")
+Fixes: 3d101165e723 ("scsi: ufs: exynos: Ensure pre_link() executes before exynos_ufs_phy_init()")
 Signed-off-by: Chanho Park <parkch98@gmail.com>
 ---
- drivers/ufs/host/ufs-exynos.c | 20 ++++++++++++++------
- 1 file changed, 14 insertions(+), 6 deletions(-)
+ drivers/ufs/host/ufs-exynos.c | 48 +++++++++++++++++++++++++++++++++----------
+ 1 file changed, 37 insertions(+), 11 deletions(-)
 
 diff --git a/drivers/ufs/host/ufs-exynos.c b/drivers/ufs/host/ufs-exynos.c
-index 3bcbc9ebbb28..3c2ed9b67e80 100644
+index 3c2ed9b67e80..8883dab17a7a 100644
 --- a/drivers/ufs/host/ufs-exynos.c
 +++ b/drivers/ufs/host/ufs-exynos.c
-@@ -262,6 +262,11 @@ static int exynosauto_ufs_post_hce_enable(struct exynos_ufs *ufs)
- 	return 0;
+@@ -267,12 +267,44 @@ static u32 get_mclk_period_unipro_18(struct exynos_ufs *ufs)
+ 	return div_u64(16ULL * NSEC_PER_SEC, ufs->mclk_rate);
  }
  
-+static u32 get_mclk_period_unipro_18(struct exynos_ufs *ufs)
++static int exynos_ufs_get_available_lanes(struct exynos_ufs *ufs)
 +{
-+	return div_u64(16ULL * NSEC_PER_SEC, ufs->mclk_rate);
++	struct ufs_hba *hba = ufs->hba;
++	u32 rx, tx;
++	int ret;
++
++	if (ufs->avail_ln_rx && ufs->avail_ln_tx)
++		return 0;
++
++	ret = ufshcd_dme_get(hba, UIC_ARG_MIB(PA_AVAILRXDATALANES), &rx);
++	if (ret)
++		return ret;
++
++	ret = ufshcd_dme_get(hba, UIC_ARG_MIB(PA_AVAILTXDATALANES), &tx);
++	if (ret)
++		return ret;
++
++	if (!rx || rx > PA_MAXDATALANES || !tx || tx > PA_MAXDATALANES) {
++		dev_err(hba->dev, "invalid available lanes (rx:%u, tx:%u)\n", rx, tx);
++		return -EINVAL;
++	}
++
++	WARN(rx != tx, "available data lane is not equal(rx:%u, tx:%u)\n", rx, tx);
++	ufs->avail_ln_rx = rx;
++	ufs->avail_ln_tx = tx;
++	return 0;
 +}
 +
  static int exynosauto_ufs_pre_link(struct exynos_ufs *ufs)
  {
  	struct ufs_hba *hba = ufs->hba;
-@@ -271,6 +276,8 @@ static int exynosauto_ufs_pre_link(struct exynos_ufs *ufs)
+-	int i;
++	int i, ret;
+ 	u32 tx_line_reset_period, rx_line_reset_period;
+ 
++	ret = exynos_ufs_get_available_lanes(ufs);
++	if (ret)
++		return ret;
++
  	rx_line_reset_period = (RX_LINE_RESET_TIME * ufs->mclk_rate) / NSEC_PER_MSEC;
  	tx_line_reset_period = (TX_LINE_RESET_TIME * ufs->mclk_rate) / NSEC_PER_MSEC;
  
-+	unipro_writel(ufs, get_mclk_period_unipro_18(ufs), COMP_CLK_PERIOD);
-+
- 	ufshcd_dme_set(hba, UIC_ARG_MIB(0x200), 0x40);
- 	for_each_ufs_rx_lane(ufs, i) {
- 		ufshcd_dme_set(hba, UIC_ARG_MIB_SEL(VND_RX_CLK_PRD, i),
-@@ -2007,11 +2014,6 @@ static int fsd_ufs_suspend(struct exynos_ufs *ufs)
- 	return 0;
- }
- 
--static inline u32 get_mclk_period_unipro_18(struct exynos_ufs *ufs)
--{
--	return (16 * 1000 * 1000000UL / ufs->mclk_rate);
--}
--
- static int gs101_ufs_pre_link(struct exynos_ufs *ufs)
+@@ -1035,17 +1067,11 @@ static int exynos_ufs_phy_init(struct exynos_ufs *ufs)
  {
  	struct ufs_hba *hba = ufs->hba;
-@@ -2176,8 +2178,14 @@ static struct exynos_ufs_uic_attr exynos7_uic_attr = {
- 	.pa_dbg_opt_suite1_off		= PA_DBG_OPTION_SUITE,
- };
+ 	struct phy *generic_phy = ufs->phy;
+-	int ret = 0;
++	int ret;
  
-+static struct exynos_ufs_uic_attr exynosauto_uic_attr = {
-+	.tx_trailingclks		= 0x10,
-+	.pa_dbg_opt_suite1_val		= 0x30103,
-+	.pa_dbg_opt_suite1_off		= PA_DBG_OPTION_SUITE,
-+};
-+
- static const struct exynos_ufs_drv_data exynosauto_ufs_drvs = {
--	.uic_attr		= &exynos7_uic_attr,
-+	.uic_attr		= &exynosauto_uic_attr,
- 	.quirks			= UFSHCD_QUIRK_PRDT_BYTE_GRAN |
- 				  UFSHCI_QUIRK_SKIP_RESET_INTR_AGGR |
- 				  UFSHCD_QUIRK_BROKEN_OCS_FATAL_ERROR |
+-	if (ufs->avail_ln_rx == 0 || ufs->avail_ln_tx == 0) {
+-		ufshcd_dme_get(hba, UIC_ARG_MIB(PA_AVAILRXDATALANES),
+-			&ufs->avail_ln_rx);
+-		ufshcd_dme_get(hba, UIC_ARG_MIB(PA_AVAILTXDATALANES),
+-			&ufs->avail_ln_tx);
+-		WARN(ufs->avail_ln_rx != ufs->avail_ln_tx,
+-			"available data lane is not equal(rx:%d, tx:%d)\n",
+-			ufs->avail_ln_rx, ufs->avail_ln_tx);
+-	}
++	ret = exynos_ufs_get_available_lanes(ufs);
++	if (ret)
++		return ret;
+ 
+ 	phy_set_bus_width(generic_phy, ufs->avail_ln_rx);
+ 
 
 -- 
 2.43.0
