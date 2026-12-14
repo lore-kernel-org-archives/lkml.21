@@ -1,56 +1,59 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797240605;
-	b=xwLUcjFysyH1cDxznbHppQWO4Pq4fG7WO8zF0X06dZFjqYQ6C7HZ/7ZEj+pjIdgXhqWv
-	 MguM3hNrjACUmvsge8gjzm+jztIRECvnGiT0gaijduGEzUFGESgSupIiXcANVx0h1vWOp
-	 kQeI90uWsojNIbMRKNS7gZd2+br75KzC269UJwzt9pKsXmU/+6gTMRn+mwflVdVThPfcy
-	 QOuRG5InkyTD/FOTl69ueR3ieE4+lG5hfays333l5/x2I65bL+GUjcw92WmLEb/6zzy1/
-	 IQAnDqteiaf5etdPCaiqI25CzB8khE2EOatRkHba4fl3ahWpyr0i3J49T+4i0H+ZnWg==
+	t=1797240617;
+	b=dAXrsHh6clHJXyQJG0Kg7c+XXrP2eKBiqxhI3uYHYmHLJslNTlttz3tBrX+d0cwXsY/0
+	 mj7+aK8X+2jXgOXYJFCZXch+aT/AhRymiJpBR8903crl7slM4JLcuVM0v77C3DHmeCFa4
+	 SToQf8CGCWMsl+TWj5KvJjHyI+m/MiDssZxg8S2kVWk1yCyO+2YwzAAKJOIj/H+U2WBxe
+	 imiVqCAP7hnoy0OQrccUJa69Ez/JxOV08eXGYmuI4wwZPkkO3ycPIHlY1ODFjSe+R22sD
+	 25eXn/iFhR6MEuvSyS3c3RyUJrskaZCiWoPPdy49gUiDuK//AhJQp3iHeZy3wR9yqNQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797240605;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797240617;
 	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:
-	 Content-Transfer-Encoding:In-Reply-To;
-	bh=7BtppbiJGRTJIePVankHXGfVG7NJGu35IuvC1own3lY=;
-	b=qqTEvWbf0nqHHuVWxaS1HpsNOMnQjCv/pGi8GIKWcATulSn68iW6a7D/JlYeAniLH3MH
-	 kS5deE7vTNtZJ+PPojPPlTQaCxeZQKqyPTc/K9+6S/KK9ktztP+/xYQnTfTblLVZULGf7
-	 ZF/ZtV3muN14uVbPRpwPtFy74Gj/wvh2A6Viz7Qg3d2vIhgrmsrmN7TfCFl2XpNW1JOR7
-	 //0E4wzsM33V9y3OonCuvRySmjtLs/AyS0317TDc6sQXR7+KV3idTvuTMZCkLZfEDnHnm
-	 7gMWEqujwsHPf/qSNvy24lYGYNqLr2MuFvZHq4wIMu6YzQDQTajZ+B8jyXvNFtCoHOg==
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=bGOVNol4IVjCr3pYxyTvdTriXJlsKN8lTqsT7s4878A=;
+	b=F9J+3P6OLUuMNUGNx4Va8MzzjwN5Eu9XxcywGS7lRYUPeQ8wGCa9L5n0wko3maUntjYo
+	 y3U+yP8GeL/B+QC2rtn+K11h/gieHH8VmFq62tEDMOSFpbzAuC85zpQarw4FOXsVqvT07
+	 p4Je/oJVWhKySfye+GaUA3b1eU43ZhF6siCSiz/l3+uJX0Vb3kColG0oGV1ojrxkNLs+g
+	 wakkWoY6mp+GIQ9D5E4e2KEBs0MbUFk/3qdDCmGQuOJpqXduk5Hi4FtXhuUtslRAdXD3T
+	 enza6gXSIBhrYZRL0BQAQsF5DhPX1LSUDep/BmpLh7dr2O2q+93ZYxCXkGk2OTeZF0g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=NXNhaMKN;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=cPQ5dyNj;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with UTF8SMTPS id 9EE91606A32E;
-	Mon, 14 Dec 2026 09:30:05 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 48C05606A329;
+	Mon, 14 Dec 2026 09:30:17 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=NXNhaMKN
-Received: by smtp.kernel.org (Postfix) with UTF8SMTPSA id A8C2A1F00936;
-	Mon, 14 Dec 2026 09:30:04 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=cPQ5dyNj
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 1315E1F00936;
+	Mon, 14 Dec 2026 09:30:15 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797240605;
-	bh=7BtppbiJGRTJIePVankHXGfVG7NJGu35IuvC1own3lY=;
+	s=k20260515; t=1797240616;
+	bh=bGOVNol4IVjCr3pYxyTvdTriXJlsKN8lTqsT7s4878A=;
 	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=NXNhaMKNY3e2ctpPuvvbXOBEOz/g8FyjDmkJk5UgCVZbnn8k47XZM+4oNL0OSICXt
-	 kvANbBLvQswQe9d31iCrLqE6SuJVVKchlqpJzcxgsEZlJT4qgUHW9GAd0IRpGoh2Uj
-	 trTgwpFc+FJnQGVU6DOManyKrGBigWVux8IT0jjhQZ9cEVLY3/0O9/yFREOjPH0aK1
-	 xPa0w/CluCwU2/vhdn7M+4xoj60ufn8+RwRbEC7+c3FgPqtnqtFBVhpTwOUuE0x8BA
-	 i2lrMhVNPVdHgVgu8MHdRDMohCTlRm/uotJkIiBU4C92k8LfHuDJUaTWc9f04uRVh7
-	 PD+DvxNgOV6lw==
-Date: Mon, 14 Dec 2026 10:30:01 +0100
-From: Bartosz Golaszewski <brgl@kernel.org>
-To: Timo =?utf-8?B?S8O2bm5lY2tl?= <mo@mowerk.net>
-Cc: Marcel Holtmann <marcel@holtmann.org>, 
-	Luiz Augusto von Dentz <luiz.dentz@gmail.com>, Dmitry Baryshkov <lumag@kernel.org>, 
-	Shuai Zhang <shuai.zhang@oss.qualcomm.com>, linux-bluetooth@vger.kernel.org, linux-arm-msm@vger.kernel.org, 
-	linux-kernel@vger.kernel.org
-Subject: Re: [PATCH] Bluetooth: hci_qca: WCN3950: Drop baudrate change vendor
- event
-Message-ID: <dkxwjctfmndb6pvksqvd7jmadmai7fgnq5bmtfvwe3u5giung2@6rgf4m3ed47a>
-References: <20261212220803.571116-1-mo@mowerk.net>
+	b=cPQ5dyNjOyvQda49SCSXHqR65l/k8KcettsThf6GYsdwtGjH6zFwuh91W7vMz1psm
+	 fzROXoHV2g0FVsuiNkipyLg+dqmQuesZ+6o/De38RK/wC9bKYbXaZeJ6t74KLL4dg0
+	 fTnayx1c3Vw3HCP0bnpEebpJhhxvnRc4ZQ/KLHMUnVsyLoHaLt/7JenZPdwFRtYYuE
+	 Qxr/eM0jTwpSv/7qesLSVA0nuz5KiiyPLJNBJ63Pes5VTDbgrvxt0vJ/j5pu4eb3gp
+	 1BTGJcqQFLqk6xb597nlEIm9iq4ieAJXhhnbAAtx/f4Y9F5A5dClSCjsItjhkfs/Rn
+	 n1gPhRAAtF4bw==
+Date: Mon, 14 Dec 2026 10:30:13 +0100
+From: Krzysztof Kozlowski <krzk@kernel.org>
+To: Venkat Yadlapati <venkat.yadlapati@yahoo.com>
+Cc: Liam Girdwood <lgirdwood@gmail.com>, Mark Brown <broonie@kernel.org>, 
+	Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, 
+	Conor Dooley <conor+dt@kernel.org>, Matthias Brugger <matthias.bgg@gmail.com>, 
+	AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>, Jiaxin Yu <jiaxin.yu@mediatek.com>, 
+	Shane Chien <shane.chien@mediatek.com>, Jaroslav Kysela <perex@perex.cz>, Takashi Iwai <tiwai@suse.com>, 
+	Philipp Zabel <p.zabel@pengutronix.de>, linux-sound@vger.kernel.org, devicetree@vger.kernel.org, 
+	linux-kernel@vger.kernel.org, linux-arm-kernel@lists.infradead.org, 
+	linux-mediatek@lists.infradead.org, phone-devel@vger.kernel.org
+Subject: Re: [PATCH 01/11] dt-bindings: sound: mt8192-afe-pcm: Add MT6983
+Message-ID: <20261214-slick-hidden-sambar-afdde0@quoll>
+References: <20261213-aries-audio-v1-0-686258d9d0d8@yahoo.com>
+ <20261213-aries-audio-v1-1-686258d9d0d8@yahoo.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -60,82 +63,47 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=iso-8859-1
+Content-Type: text/plain; charset=utf-8
 Content-Disposition: inline
-Content-Transfer-Encoding: 8bit
-In-Reply-To: <20261212220803.571116-1-mo@mowerk.net>
+In-Reply-To: <20261213-aries-audio-v1-1-686258d9d0d8@yahoo.com>
 
-On Sat, Dec 12, 2026 at 11:08:03PM +0100, Timo Könnecke wrote:
-> On a WCN3950 (F(x)tec Pro1-X, SM6115) the firmware download after the
-> baudrate change fails now and then:
-> 
->   Bluetooth: hci0: QCA TLV response size mismatch
->   Bluetooth: hci0: QCA Failed to request file: qca/cmbtfw12.tlv (-84)
-> 
-> It happened in 5 of 9 boots that downloaded the firmware, and in 2 of 6
-> Bluetooth off/on cycles with a series that downloads it at every power
-> on. The controller answers the baudrate change command with a vendor
-> event. qca_set_speed() waits for that event and drops it only on some
-> SoCs; on the WCN3950 it arrives late and is taken as the response to
-> the last firmware segment.
-> 
-> Handle the WCN3950 like the WCN3990: drop the event in qca_recv_event()
-> and wait for it in qca_set_speed().
-> 
-> With the change, qca_set_speed() waits up to 100 ms for this event
-> and fails with "Failed to change controller baudrate" (-ETIMEDOUT) if
-> it does not come. In 20 of 20 Bluetooth power-ons, each with a
-> firmware download at 3.2 Mbaud, it never timed out and no download
-> failed, so the controller sends the event every time. Earlier runs
-> gave 10 of 10 off/on cycles, and 10 of 10 again after a reboot.
-> 
-> The problem was found and this change written with the help of an AI
-> coding assistant (Claude). I read the change back; it was tested on
-> my device.
-> 
-> Fixes: d5712c511cb3 ("Bluetooth: qca: add WCN3950 support")
-> Signed-off-by: Timo Könnecke <mo@mowerk.net>
+On Sun, Dec 13, 2026 at 02:04:45PM +0530, Venkat Yadlapati wrote:
+> +            - description: APLL1 and APLL2 divider for I2S port 9
+> +            - description: Top mux for audio subsystem
+> +            - description: 26MHz clock for audio subsystem
+> +
+> +        clock-names:
+> +          items:
+> +            - const: aud_afe_clk
+> +            - const: aud_dac_clk
+> +            - const: aud_dac_predis_clk
+> +            - const: aud_adc_clk
+> +            - const: aud_adda6_adc_clk
+> +            - const: aud_apll22m_clk
+> +            - const: aud_apll24m_clk
+> +            - const: aud_apll1_tuner_clk
+> +            - const: aud_apll2_tuner_clk
+> +            - const: aud_tdm_clk
+> +            - const: aud_tml_clk
+> +            - const: aud_nle
+> +            - const: aud_dac_hires_clk
+> +            - const: aud_adc_hires_clk
+> +            - const: aud_adc_hires_tml
+> +            - const: aud_adda6_adc_hires_clk
+> +            - const: aud_3rd_dac_clk
+> +            - const: aud_3rd_dac_predis_clk
+> +            - const: aud_3rd_dac_tml
+> +            - const: aud_3rd_dac_hires_clk
+> +            - const: aud_infra_clk
 
-Something's wrong with this patch, the divider is missing?
+New clocks are going to the end and then the list is the same as old
+one, no?
 
-Bart
+> +            - const: aud_infra_26m_clk
+> +            - const: top_mux_audio
+> +            - const: top_mux_audio_int
+> +            - const: top_mainpll_d4_d4
 
-> Shuai Zhang posted the same change for the WCN3988:
-> https://lore.kernel.org/all/20261104095026.3414666-1-shuai.zhang@oss.qualcomm.com/
-> The two patches touch neighbouring lines.
-> 
-> Testing was done on a 7.4-rc5 based tree with the same two case lines
-> added; there the lists held WCN3988 (Shuai Zhang's patch) and WCN3990.
-> On bluetooth-next the patch was compile-tested (arm64, clang 23.1.5,
-> W=1, no warnings) but not run.
-> 
-> Disclosure: LLMGD-2 · origin O0 (an LLM assistant found the bug, wrote the fix and the commit message and ran the device tests during the author's Pro1-X port; author read it back and attests the test; not shown understood)
-> LLMGD: v0.3; assurance=A2; flags=T,R; origin={O0:.75,O1:.25}; origin_headline=O0; scope=linux@bluetooth-next:683a8aa7362c,code+messages; graded-by=claude-opus-5-5; retrieval=author-side
-> 
->  drivers/bluetooth/hci_qca.c | 2 ++
->  1 file changed, 2 insertions(+)
-> 
-> diff --git a/drivers/bluetooth/hci_qca.c b/drivers/bluetooth/hci_qca.c
-> index f695fe3..7b4a5ac 100644
-> --- a/drivers/bluetooth/hci_qca.c
-> +++ b/drivers/bluetooth/hci_qca.c
-> @@ -1531,6 +1531,7 @@ static int qca_set_speed(struct hci_uart *hu, enum qca_speed_type speed_type)
->  		}
->  
->  		switch (soc_type) {
-> +		case QCA_WCN3950:
->  		case QCA_WCN3990:
->  		case QCA_WCN6750:
->  		case QCA_WCN6855:
-> @@ -1570,6 +1571,7 @@ error:
->  		}
->  
->  		switch (soc_type) {
-> +		case QCA_WCN3950:
->  		case QCA_WCN3990:
->  		case QCA_WCN6750:
->  		case QCA_WCN6855:
-> 
-> base-commit: 683a8aa7362c3f582dae07ffc7ffe2cfe8c6c845
-> -- 
-> 2.56.0
+Best regards,
+Krzysztof
+
