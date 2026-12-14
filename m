@@ -1,56 +1,75 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.199
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797272083;
-	b=od928ZLHAuFuxZe1JsiiL5744xiKuA5TYF/oXS491q8BHi5VUsuJAEryqTJtWZB1uv+m
-	 YRZoLAMsMihZi7TJq4IpJSx5HS45nZIg31ijUthWAvZ364ZX5WCnqnkjyiLvBaeTFyfHu
-	 IUafmxE4/MHuKJoicLMosMhJ/cgoDRAGlDn//ypowN7gp89y/wpcGHPv1kKPtAmqgWYxq
-	 47BZxGviJDdCgc1RUxad92AOyCwYd7SVdhtsIcF03bQ/JCq17n95ipyhbY1DOSF1ntRu0
-	 KkX5VG8iXds+8Qgo9rA3PyzJe5AMq5p6ma+beZne71P2SnecxLwwcGqhBc+7ClUDyvw==
+	t=1797272180;
+	b=jVB2U1Rg7qqV+dKO9407zlR8Xe55MEFOuJ+opGzG5bfA8LssVcnipoSaJtFwWKLwIGOO
+	 EYtRL55zPkjqOsWbqbhKjqRvbN7QQ9Klityz+afNvvoxoMR0VULNB88Nl6vpjtsDbsPyD
+	 4I8s7znzEhprwz9yjB+SHDuCLYDIX/xVKxbYTsVo3GDbOLoIC4CrMOt/qnaS9zJ27b4tl
+	 UBqTbWsyb9kG457eGpCLc2JlCeKdR4T3MEcP4TSpqe3wOf6O8KaplwLPN/C18eR3emi6r
+	 4oH5HBD2kZ2lkc05QVaLFIKEr/A6FyMDRE9Am827KNUHgk8iIhb3UfmhtJr287Tueog==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797272083;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=1x9S0nwKpvkB/EI+WkFlTBzRj9Lp6Jsgpu9G9GP3+JY=;
-	b=fK/RQB8uqjTZpxnElje0U2wv8ShmldgDkMTaOVhFLQEv8MhorTOc3d+u/AYtHOMIDePN
-	 2uC2hcjwUjvPhQMu3fDbUuC7VK0vDYbLicAjF22q/JHKtbDqWDzTrVuT92Gb4S2cr3LM1
-	 DbPiM2Zm2JqynrcgLdutiB/2N5GeLv6EUMP7ZxUP5UCY61HFN0uSQNBdQrhvRTrHk6o+p
-	 i0wnGUrTRsRMu7dni52UEdTWVAmBj3x2Hvba0Q1WNIEp78iQi17c8cd7IHdIhpx3cqZY1
-	 IWDji+PPqWso0ySJc5nWF58v2PsHiZL/WTJ2psuZsVLYdcLYQQJ6V7BuXEqG9omHWPQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797272180;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Received:Date:In-Reply-To:
+	 Mime-Version:References:X-Mailer:Message-ID:Subject:From:To:Cc:
+	 Content-Type;
+	bh=zwTZSKJ0M3NeFnfNsA0EQZC6WYhIWXOJ9geCnGXHIao=;
+	b=BUn/2Esygwbq/sZSJ456Q5zA6EuGIP8YkvSB11bt6Bj7c8vxLGBYYOnmX8gO6bfEsC20
+	 BGYwK3t5RU8Fmx2C47itpOJC667cCsB4K8hixx6THmgF0z7S4QdI4n9+QFgsV2zdvMZC0
+	 FE0BcuQCu6Eskkb+4AfgITK+hFJN0GyyevAR4yRQCpsu9Rx/wWWaXk/75WE1n7Q1VR3pF
+	 8Xboq8O5o0kLBSLe8msJCs8XZEp6QH3QvhcYNge8oDT5kCOKPDsscUNjbT0QLuLsr+C5J
+	 cIOvNBP497Tnw9qJJXCon8QvQBelaxuKgrnfxU9Ctycc7KwtdmhCRc8yClDSqFDB9eA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Qmi4DeA6;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=google.com;
+	spf=pass smtp.mailfrom=flex--irogers.bounces.google.com;
+	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b="NpLB/6jD";
+	arc=none smtp.remote-ip=74.125.82.199
+Received: from mail-dy1-f199.google.com (mail-dy1-f199.google.com [74.125.82.199])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0DB5E606A31D;
-	Mon, 14 Dec 2026 18:14:43 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B550E606A31D
+	for <linux-kernel@vger.kernel.org>; Mon, 14 Dec 2026 18:16:19 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B550E606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=flex--irogers.bounces.google.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Qmi4DeA6
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 7B1BC1F00936;
-	Mon, 14 Dec 2026 18:14:41 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797272082;
-	bh=1x9S0nwKpvkB/EI+WkFlTBzRj9Lp6Jsgpu9G9GP3+JY=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=Qmi4DeA6ABQthB/0GYweHFe6wYNklQ2EM2IWOe4T+jcoi3YYsO86D97qSX6IMg+26
-	 6sfpesyr10o3eX1vyQ2fFLOKEKbwL5DA1Nv5zBbJSZegIrV1sCs5MbLC9S1wG7hTdG
-	 uBHSon06ZEeKAyLQEIasxlJRojxRJq0aqu6n8IRSZo9VLAhyKyUHfeZWM592ADPEmb
-	 HXhCO1DcQGiLYNbRk7ehT3Yr7pYo8mcjf+2iORIMJMWbq91DnRBS2jMdehfmKDjaJh
-	 X4IKrrkO90k1L4sbarjHX20irtC/e9RXpXAdjQSfU+b1a12XG8HjIjSjxrPUHiNSdb
-	 PFOBTr31Dp1Vw==
-Date: Mon, 14 Dec 2026 18:14:37 +0000
-From: Will Deacon <will@kernel.org>
-To: Ayubjon Qosimov <ayubjon@amazon.de>
-Cc: Catalin Marinas <catalin.marinas@arm.com>,
-	Mark Rutland <mark.rutland@arm.com>,
-	linux-arm-kernel@lists.infradead.org,
-	linux-perf-users@vger.kernel.org, nh-open-source@amazon.com,
-	linux-kernel@vger.kernel.org
-Subject: Re: [PATCH] arm64: hw_breakpoint: Reset the debug registers on all
- CPUs at once
-Message-ID: <ayAyDSul0dkNIYY9@willie-the-truck>
-References: <20261204183014.79514-1-ayubjon@amazon.de>
+	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=NpLB/6jD
+Received: by mail-dy1-f199.google.com with SMTP id 5a478bee46e88-33c35f5ca6cso5981118eec.1
+        for <linux-kernel@vger.kernel.org>; Mon, 14 Dec 2026 10:16:19 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=google.com; s=20260707; t=1797272179; x=1797876979; darn=vger.kernel.org;
+        h=content-type:cc:to:from:subject:message-id:references:mime-version
+         :in-reply-to:date:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=zwTZSKJ0M3NeFnfNsA0EQZC6WYhIWXOJ9geCnGXHIao=;
+        b=NpLB/6jDgsBhu0rgKxqQ1TdO/mYLX3G3vfnHp+dxl09IHPk9e1aGygNG8rzoClCjE8
+         B3MhPT43fMIKQmvJNlEfSbO2Ki3IfTxqHT3XFs2hWmUfWXeBtJr+0/YBlDR8g+fpU0kB
+         lezVwAwu9LdCVjyjReuUcIzcEJWecjQx4xVoFY6G1fPgnnSkC3skOQsTArHfrfGygi5T
+         cTSLlqOw/hluFBOt1JPL4/lvVqhBLc7FSQCZmPT3GXB2pEs54trPxKe2jQiDoICHSW1t
+         Jrf8iMFt+ShulAoSvXYmSqAy5vTBAu3GqOmHpMryzPj1k+nNMhf0O1YcymxaivBJIKCt
+         ep2g==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797272179; x=1797876979;
+        h=content-type:cc:to:from:subject:message-id:references:mime-version
+         :in-reply-to:date:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=zwTZSKJ0M3NeFnfNsA0EQZC6WYhIWXOJ9geCnGXHIao=;
+        b=ZPjNdzjXWDZ+jHvKkppQvT3WRRyogXg5tjeHy9GqAa+IFtBSj8xzjFY8MtTIl2fL3L
+         OmXVLmYKeRv7MPjcgWNIMzh2K0QMtGV45MaoR+nQKz4zc+rZ9o3Jxhdk6Lr6Khy552k4
+         clugNvVSwe88Zu2T7ybuRAC9E7xNwNz9D7KAMkpYJ+rL+ZGMFouc8daGAQbmNdqTdppd
+         lLKAlIJ3dD7+2LJWRDeXCp7lTMirDRjyszh1OtA4vRVsQkIsIRteKm+v0vuUrkgVCgWY
+         d05S8NuBWRHtJv8W6KM7BkA+ayuBGY65BQqL1KVuvNpxZ1bGEuPTzE97wsp9szZvj2Vb
+         Vu0w==
+X-Forwarded-Encrypted: i=1; AL+hErG8WfLoIrAwgMj0jiL3TLtWW/r7pxhnp40QkulC5AaWco6NM/2Qt5SGJjrUxCCE+gbNhJMIvkRQy87O5VM=@vger.kernel.org
+X-Gm-Message-State: AB4q+uGNRGA71zbf/g5YhUlDm4hTUdhyzEF5GbAMRHCMwd5iBx9z7JNE
+	8lM0Rih9jgiT8Qi/afPD6V5WYa4jJdhHuQTQvL6wrMhNianYgBlyZPd+vUgdgBBW4HoYNR11PyT
+	RRSlOCGDQNA==
+X-Received: from dybpn10.prod.google.com ([2002:a05:7301:438a:b0:369:fbca:f649])
+ (user=irogers job=prod-delivery.src-stubby-dispatcher) by 2002:a05:7301:2c84:b0:387:47d9:aa0e
+ with SMTP id 5a478bee46e88-389f6457741mr9136906eec.31.1797272178468; Mon, 14
+ Dec 2026 10:16:18 -0800 (PST)
+Date: Mon, 14 Dec 2026 10:15:34 -0800
+In-Reply-To: <20261020003506.1010276-1-shawnq1@163.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -59,83 +78,68 @@ List-Subscribe: <mailto:linux-kernel+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261204183014.79514-1-ayubjon@amazon.de>
+Mime-Version: 1.0
+References: <20261020003506.1010276-1-shawnq1@163.com>
+X-Mailer: git-send-email 2.56.1.987.g2ec0ab4260-goog
+Message-ID: <20261214181534.539573-1-irogers@google.com>
+Subject: Re: [PATCH] fs/ntfs3: keep the ADS run tree when reading compressed streams
+From: Ian Rogers <irogers@google.com>
+To: shaos <shawnq1@163.com>, 
+	Konstantin Komarov <almaz.alexandrovich@paragon-software.com>
+Cc: ntfs3@lists.linux.dev, linux-kernel@vger.kernel.org
+Content-Type: text/plain; charset="UTF-8"
 
-On Fri, Dec 04, 2026 at 06:30:14PM +0000, Ayubjon Qosimov wrote:
-> arch_hw_breakpoint_init() runs after SMP bringup, so cpuhp_setup_state()
-> invokes hw_breakpoint_reset() on each online CPU in turn: it kicks that
-> CPU's hotplug thread and waits for it to finish before moving on to the
-> next one. The time grows linearly with the number of CPUs, and most of
-> it is spent where accesses to the debug registers trap to a hypervisor:
-> in a 96-vCPU KVM guest the initcall takes about 1.0 ms, around 10 us
-> per CPU.
-> 
-> This is on the boot path of a kernel started by kexec with Kexec
-> HandOver for a live update (Documentation/core-api/liveupdate.rst),
-> where the preserved workloads stay paused until the new kernel is up.
-> 
-> Reset the online CPUs with a single on_each_cpu() call instead, so that
-> they all run the reset at the same time, with interrupts disabled as in
-> the STARTING callback, and register the callback for CPUs that come up
-> later with cpuhp_setup_state_nocalls_cpuslocked(). With the hotplug
-> lock held across both, no CPU can come up in between and every online
-> CPU is past the STARTING states, so the same CPUs are reset as before.
-> 
-> In the 96-vCPU KVM guest on a Graviton4 host, arch_hw_breakpoint_init()
-> goes from about 1.0 ms to 0.085 ms (13 boots each).
-> 
-> Signed-off-by: Ayubjon Qosimov <ayubjon@amazon.de>
-> ---
-> The same could be done for every STARTING state in the CPU hotplug core,
-> since STARTING callbacks cannot fail. I kept the change local to this
-> file, but can look at kernel/cpu.c instead if that is preferred.
-> ---
->  arch/arm64/kernel/hw_breakpoint.c | 18 +++++++++++++++---
->  1 file changed, 15 insertions(+), 3 deletions(-)
-> 
-> diff --git a/arch/arm64/kernel/hw_breakpoint.c b/arch/arm64/kernel/hw_breakpoint.c
-> index 32b38967433e..7d54e2f35cf7 100644
-> --- a/arch/arm64/kernel/hw_breakpoint.c
-> +++ b/arch/arm64/kernel/hw_breakpoint.c
-> @@ -1003,6 +1003,11 @@ static int hw_breakpoint_reset(unsigned int cpu)
->  	return 0;
->  }
->  
-> +static void __init hw_breakpoint_reset_ipi(void *unused)
-> +{
-> +	hw_breakpoint_reset(smp_processor_id());
-> +}
-> +
->  /*
->   * One-time initialisation.
->   */
-> @@ -1019,10 +1024,17 @@ static int __init arch_hw_breakpoint_init(void)
->  	/*
->  	 * Reset the breakpoint resources. We assume that a halting
->  	 * debugger will leave the world in a nice state for us.
-> +	 *
-> +	 * The online CPUs are reset here, the ones that come up later by the
-> +	 * hotplug callback. Holding the hotplug lock keeps a CPU from coming
-> +	 * up in between.
->  	 */
-> -	ret = cpuhp_setup_state(CPUHP_AP_PERF_ARM_HW_BREAKPOINT_STARTING,
-> -			  "perf/arm64/hw_breakpoint:starting",
-> -			  hw_breakpoint_reset, NULL);
-> +	cpus_read_lock();
-> +	on_each_cpu(hw_breakpoint_reset_ipi, NULL, 1);
-> +	ret = cpuhp_setup_state_nocalls_cpuslocked(CPUHP_AP_PERF_ARM_HW_BREAKPOINT_STARTING,
-> +						   "perf/arm64/hw_breakpoint:starting",
-> +						   hw_breakpoint_reset, NULL);
-> +	cpus_read_unlock();
+On Tue, Oct 20, 2026 at 12:35 AM shaos <shawnq1@163.com> wrote:
+>
+> ni_read_frame() saves a pointer to the stream inode's embedded file.run
+> tree and then changes ni to ni->base.  The cleanup compares that pointer
+> with the base inode's run tree and calls run_free() on the still-live
+> stream inode member.  Reading a compressed named $DATA stream therefore
+> produces a KASAN invalid-free in the normal NTFS3 read path.
+>
+> Move the run-tree pointer assignment until after the inode has been
+> redirected to its base record:
+>
+> diff --git a/fs/ntfs3/frecord.c b/fs/ntfs3/frecord.c
+> --- a/fs/ntfs3/frecord.c
+> +++ b/fs/ntfs3/frecord.c
+> @@ -2282,7 +2282,7 @@
+>         char *frame_ondisk = NULL;
+>         char *frame_mem = NULL;
+>         struct ATTR_LIST_ENTRY *le = NULL;
+> -       struct runs_tree *run = &ni->file.run;
+> +       struct runs_tree *run;
+>         u64 valid_size = ni->i_valid;
+>         u64 vbo_disk;
+>         size_t unc_size = 0;
+> @@ -2292,6 +2292,7 @@
+>         CLST frame, clst_data;
+>
+>         ni = ni->base;
+> +       run = &ni->file.run;
 
-I don't think drivers should be second-guessing the core hotplug logic
-like this. Maybe you want something more like:
+Confirming we independently caught this exact bug via a GCC 15 x86_64
+allyesconfig build with -Wfree-nonheap-object (with kfree() annotated as
+a deallocator):
 
-https://lore.kernel.org/r/20261212124607.1623011-9-ssengar@linux.microsoft.com
+  fs/ntfs3/ntfs_fs.h:1047 (inlined from ni_read_frame at fs/ntfs3/frecord.c:2512):
+    warning: 'kfree' called on pointer 'ni' with nonzero offset 496 [-Wfree-nonheap-object]
 
-?
+Initializing run = &ni->file.run before ni = ni->base leaves run pointing
+to &ads_ni->file.run while ni is base_ni, which under
+CONFIG_NTFS3_LZX_XPRESS causes:
+- out1: if (run != &ni->file.run) to pass the interior pointer
+  &ads_ni->file.run to run_free() -> kfree() (SLUB corruption / KASAN
+  invalid-free),
+- line 2477 if (run != &ni->file.run) to mis-dispatch LZNT frames to
+  decompress_lzx_xpress(), and
+- down_write/down_read(&ni->file.run_lock) to lock base_ni->file.run_lock
+  while mutating ads_ni->file.run.
 
-Will
+Moving run = &ni->file.run after ni = ni->base resolves all three
+inconsistencies and eliminates the compiler warning (note that
+ni_read_frame() still looks up the unnamed ATTR_DATA on ni->base, which
+is a separate question for compressed ADS support).
+
+Thanks,
+Ian
