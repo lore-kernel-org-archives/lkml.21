@@ -1,101 +1,111 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=40.93.196.35
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797250229;
-	b=m1yFDvuufqu43xRZG4r826ReHZ45eE3XKtkrkNVy6VbEwqiqsv97mbp67i09YgwFhKPB
-	 S3f3BedlkOhb5A9g11+MroRKwJP36WdWPDD979YYnJ59C4z3/rFrBVxA/2g5nwOpmWOPr
-	 np3I8bGAPsd3tRPlxd44asMo2QW8H9hh7lRhQjVcTNGoFjllBz8tdETh8v8ONz6qnfisx
-	 EgFap2jJrxLL5Bf1eTxxKfXHw+CUh2dzromgZ6XsrZWtg1RJDABpu8qY5EM/OqEuG6daN
-	 S21ynJqYrjGfmrhvt4gU+q2yZyHCbbuLy/6ZnK1da4hD0QpDlWBg0bW4txr82FJLm1A==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797250229;
-	h=DMARC-Filter:DKIM-Signature:Received:Received:From:Date:Subject:
-	 Content-Type:Content-Transfer-Encoding:Message-Id:X-B4-Tracking:
-	 X-Change-ID:To:Cc:X-Mailer:X-ClientProxiedBy:MIME-Version:
-	 X-MS-PublicTrafficType:X-MS-TrafficTypeDiagnostic:
-	 X-MS-Office365-Filtering-Correlation-Id:X-MS-Exchange-SenderADCheck:
-	 X-MS-Exchange-AntiSpam-Relay:X-Microsoft-Antispam:
-	 X-Microsoft-Antispam-Message-Info:X-Forefront-Antispam-Report:
-	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
-	 X-MS-Exchange-AntiSpam-MessageData-0:
-	 X-MS-Exchange-AntiSpam-MessageData-1:X-OriginatorOrg:
-	 X-MS-Exchange-CrossTenant-Network-Message-Id:
-	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
-	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
-	 X-MS-Exchange-CrossTenant-FromEntityHeader:
-	 X-MS-Exchange-CrossTenant-Id:X-MS-Exchange-CrossTenant-MailboxType:
-	 X-MS-Exchange-CrossTenant-UserPrincipalName:
-	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
-	bh=Xxgfq6LNR7XgEbSeHcZc3N2x5dnSxh09imUuqRPSsqo=;
-	b=hC9CbwtGrkyuM1sFmEQ/bUaGbfhl9MIxbmi4Mj1rVgSLYrYuDwpoJzA4bDebIHDgVyYv
-	 tEe7gKqwHRChZMq6Oqd6E/oFL/eGlEEqFhMQI50/7S3Hb59bi+Q5L5vPY53MeAL2xFcNc
-	 ITsKTxaFVyR4VhXhYQD0jC2YoLYf1ZBLYYhBbAAgztSd4jF1KyDzryeuEgJ7QvLnngkpT
-	 YCbWh1ee3rNeVgxpdQ/CCWCQwTW9NfOnH9x5chri14AeRCTx4MaRSCaVEQUrVAnHDXhRv
-	 WQ1KlQ8OmjAOFevStZ+eyQ3YfqYuCBhRZ4emmQws5wlDC2QUIylQyIyC5DwU/1SUqJg==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=nvidia.com;
-	spf=fail smtp.mailfrom=nvidia.com;
-	dkim=pass header.d=Nvidia.com header.i=@Nvidia.com header.a=rsa-sha256 header.s=selector2 header.b=K10FVZ+L;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=40.93.196.35
-Received: from SA9PR02CU001.outbound.protection.outlook.com (mail-southcentralusazon11013035.outbound.protection.outlook.com [40.93.196.35])
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=205.220.168.131
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1797250336;
+	b=1YFMRZyHjujc3pgsOJyUQ7c3hPaNmaVR1G1pxIYdkkDUsADtbL1Ahp2SAj88OHrqOnbU
+	 UeQGN54cx80INwvWiW06liwvKQfhMGEy2ReewtZQ10SFKS35g57Gd7u9c3H9p0EySYHG2
+	 pY941zDp0v/ZLCxwJ7uFPFWE8L742c9ILxWDDUQnQyK5RzcYJ3CMUqVmsWCUiKxwjEoEu
+	 xqgGfS3fxNpXDB8qrnUhCoMP24Nr1RvglNPkkgLEbxYm/GOXPmIdij8l4qPGbseGXt5YG
+	 hqa0m0bTswihvKUE9KAGDeqFc704ogohwcsndwqP5+mSTDvWh9WUM3hm5uR7fPVMgoA==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797250336;
+	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:
+	 DKIM-Signature:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:X-Received:Received:Message-ID:
+	 Date:MIME-Version:User-Agent:Subject:To:Cc:References:
+	 Content-Language:From:In-Reply-To:Content-Type:
+	 Content-Transfer-Encoding:X-Authority-Analysis:X-Proofpoint-ORIG-GUID:
+	 X-Proofpoint-GUID:X-Proofpoint-Spam-Details-Enc:
+	 X-Proofpoint-Spam-Info:X-Proofpoint-Virus-Version:
+	 X-Proofpoint-Spam-Details;
+	bh=4rmLZUOhUeTCfZEMLcZT1Fl2Yx1/BftCB+kzlN19vA0=;
+	b=Zp5EmyqTzBLFzZg9xAPAbQ2mwoSwqZ8Iq3KWZGAGUCbAJWLnENsx37hQWDOrSPw07nQ9
+	 3E7B39zuPv7NCShHmq9eRE0jyWxPvHT+Q4Qmulg0FwQ5PaslYReSsn8O3B5aQNG/RlNZb
+	 ls7esrxD+kD4VQRTTFdb8iYyN2ygZWig4DqfrwSvpsvBCgwn5G6z0yQnTvSr4c10p1GIv
+	 8+ie5OvvRDlH/gWV43eFTRE5125UVb+Ht72SuDcCcR6maGC6A1aOR7P3lNk0ZnmFm3kjF
+	 A+M6CN1eiOOd7ofM6FRMCQFv1HoniVrG1mroVc2I2hz3PQrclBM8gEHQ7fpxrxWZbCw==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=oss.qualcomm.com;
+	spf=pass smtp.mailfrom=oss.qualcomm.com;
+	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=VE4Ahl6J;
+	dkim=pass header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=FgKyal+H;
+	arc=none smtp.remote-ip=205.220.168.131
+Received: from mx0a-0031df01.pphosted.com (mx0a-0031df01.pphosted.com [205.220.168.131])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 44EAB606A31D
-	for <linux-kernel@vger.kernel.org>; Mon, 14 Dec 2026 12:10:27 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 44EAB606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=nvidia.com
-Authentication-Results: smtp.subspace.kernel.org; spf=fail smtp.mailfrom=nvidia.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3AD9E606A329
+	for <linux-kernel@vger.kernel.org>; Mon, 14 Dec 2026 12:12:16 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3AD9E606A329
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.qualcomm.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oss.qualcomm.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=Nvidia.com header.i=@Nvidia.com header.a=rsa-sha256 header.s=selector2 header.b=K10FVZ+L
-ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=L3zLGVZYbPk6Fsajt4h2Ud7gs4zkUSg28Lnmn0YcS9m0igKqP1FPAiebZ54L8PvX8WIAsGDbtBLfFfVp4IBKqohTEdrUMRp3IaIiTZn7UVjvJ2IThR5SZrndNSGsuaMhlCVSkoI+W20wkoSFCo9T0MHmorhPpCRdJmiuNHyNznrzMFUyXjo5AosCbci1umxHXjEhFKiDuOlTt1Er5iBgxzWxqw8nL55bc7x8OWiugdchxquao+cJNDnu6610F8VIVN2xwxknTOaIiVMkJt8mNFNXHo1Ou4QMrirEml02b6uOjvJwSm0U+V2HcCdPEq2iTAQdXMHUZPI62UqrMU4kVQ==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
- s=arcselector10001;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=Xxgfq6LNR7XgEbSeHcZc3N2x5dnSxh09imUuqRPSsqo=;
- b=CNk6KzX8//+Pomhp1sIjY6c5GYO/A+kBKVsor+bnvBrxktWZt9CR5DuG7i0cSchaRM3XAyNKYIxLsPq1Jkc0diFQ/gOUXUgyeyNZjGbZIMs9OCb3Vad31BZwUOpfDit9y7d9AwptFawvyqeQC+pIT9Yfgipg3gZf1sRxKJ+3MWROBE+t0y5epeS4O0SppKSPCOXi8UJW3jTeG8sCsSGE/IBn9D2abnUKrInAtbIFEeOf47neEbfRa/7jLAcAbUNrpoIXs9K98MYlSa4AKVUaGAbR+7EYVpWby/AxYK0dIYFp3NIjvLAEgBAxiluNJQEPZFPf2PRgpR1lq3mbTeSTCQ==
-ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
- smtp.mailfrom=nvidia.com; dmarc=pass action=none header.from=nvidia.com;
- dkim=pass header.d=nvidia.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=Nvidia.com;
- s=selector2;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=Xxgfq6LNR7XgEbSeHcZc3N2x5dnSxh09imUuqRPSsqo=;
- b=K10FVZ+LlAV/vKP+fHCr1TUYL++uqrAhy41jD3kN2vGWbyoKKEVzdKNG+I4hjcZ3nGjC4jBrkIE0IY/fDOu0gKxm1Fs53JtJtTFJICU/8BRYOd2Xjo0cqGrHNBTmLjqH7ZEyzFFpORtzoPnlcNU2/s5Qj8Tlr5t5Oc0A/H77hwbTEaEpEILDGD6mqgHqCsq+Pjim04oON6NbYjz3bvYzn7H99wZEmZ8TSBONbvr0AZ+9AKa97WVketyGmMOgAtRw3WT/KdIGy3defiMFkQKTRtQZyqfEI1H+r2ku4hPfOpJWJdlpjbBVGkP628uC2zCgn26mjkhALUvmRWc/O4DUXA==
-Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
- header.d=none;dmarc=none action=none header.from=nvidia.com;
-Received: from DS0PR12MB9322.namprd12.prod.outlook.com (2603:10b6:8:1bd::14)
- by CY8PPF3712FBF37.namprd12.prod.outlook.com (2603:10b6:93f:fff6::545) with
- Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.709.15; Mon, 14 Dec
- 2026 12:10:25 +0000
-Received: from DS0PR12MB9322.namprd12.prod.outlook.com
- ([fe80::92a8:28c9:d1f3:babd]) by DS0PR12MB9322.namprd12.prod.outlook.com
- ([fe80::92a8:28c9:d1f3:babd%2]) with mapi id 15.21.0688.013; Mon, 14 Dec 2026
- 12:10:25 +0000
-From: Eliot Courtney <ecourtney@nvidia.com>
-Date: Mon, 14 Dec 2026 21:09:01 +0900
-Subject: [PATCH] gpu: nova-core: resolve PCI resource index for all GPU
- BARs
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-Message-Id: <20261214-b4-r000-preqs-v1-1-0083b9985784@nvidia.com>
-X-B4-Tracking: v=1; b=H4sIAAAAAAAC/y2N2w6CMBBEf4Xss026LfdfMTxs263WBJAWjAnh3
- 63i45nMmdkhcQycoC92iPwKKcxTBrwUYO803VgElxmUVDUqLIUpRZRSimfkJQnT1qirqqbGSMh
- OTn14//auw8lpMw+263fk38jmlo/WswaGEgs7j2NY+8KRp05ha7Xxjj26fIDIpVNWda01uiEkJ
- g3DcXwAIv+7Mb0AAAA=
-X-Change-ID: 20261214-b4-r000-preqs-b8613556a7b0
-To: Danilo Krummrich <dakr@kernel.org>, 
- Alexandre Courbot <acourbot@nvidia.com>, Alice Ryhl <aliceryhl@google.com>, 
- David Airlie <airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>
-Cc: John Hubbard <jhubbard@nvidia.com>, 
- Alistair Popple <apopple@nvidia.com>, Timur Tabi <ttabi@nvidia.com>, 
- nova-gpu@lists.linux.dev, dri-devel@lists.freedesktop.org, 
- linux-kernel@vger.kernel.org, Eliot Courtney <ecourtney@nvidia.com>
-X-Mailer: b4 0.15.2
-X-ClientProxiedBy: TY4P286CA0086.JPNP286.PROD.OUTLOOK.COM
- (2603:1096:405:369::16) To DS0PR12MB9322.namprd12.prod.outlook.com
- (2603:10b6:8:1bd::14)
+	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=VE4Ahl6J;
+	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=FgKyal+H
+Received: from pps.filterd (m0279866.ppops.net [127.0.0.1])
+	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BEBHCw6038997
+	for <linux-kernel@vger.kernel.org>; Mon, 14 Dec 2026 12:12:15 GMT
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
+	cc:content-transfer-encoding:content-type:date:from:in-reply-to
+	:message-id:mime-version:references:subject:to; s=qcppdkim1; bh=
+	4rmLZUOhUeTCfZEMLcZT1Fl2Yx1/BftCB+kzlN19vA0=; b=VE4Ahl6JnJv04nxa
+	NVac3mNlU1kxtwpSVmKzGuBCpsJRsOGKnEpF54pmssLjY41R5bdCqMKxIA9fPxMj
+	6eSqn+h0c0qR0QhvnjXq2iexpzqoDg3K8FL1CYwe7qHo3AA5gzhOwBDQMR3pyg3c
+	rGmJVD8BA18tTmxbt8F8GjkKDqpa41UgPGjGTTtCvFEjNwug8bfLh4Uz7hLoyjyj
+	wkB2zMxlnN9evCDcZjVJjc6HTSvV6vaXnyWVAQs/gxHZUZiTiOlCS3v0lue6eAYI
+	TX+nAXp+YBB8L7eXOGhJ1dsGwKkKD7JzFsvdKdA3yqdsj/arX1a0qOygggLo+AJv
+	m+AP5w==
+Received: from mail-ua1-f72.google.com (mail-ua1-f72.google.com [209.85.222.72])
+	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jjda2gr9a-1
+	(version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
+	for <linux-kernel@vger.kernel.org>; Mon, 14 Dec 2026 12:12:15 +0000 (GMT)
+Received: by mail-ua1-f72.google.com with SMTP id a1e0cc1a2514c-99e18abec80so32687241.3
+        for <linux-kernel@vger.kernel.org>; Mon, 14 Dec 2026 04:12:15 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=oss.qualcomm.com; s=google; t=1797250334; x=1797855134; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:in-reply-to:from
+         :content-language:references:cc:to:subject:user-agent:mime-version
+         :date:message-id:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=4rmLZUOhUeTCfZEMLcZT1Fl2Yx1/BftCB+kzlN19vA0=;
+        b=FgKyal+HJAmeSnQfACil8+mDrkcPUpcfZ8NzIGRS8wMm9ZUd9ZPJX19kSdBgrrIiD0
+         jbq+YQ9NCMvxSfdcMOHLnrp/R+kq/V0wC0JwgxeCCCBFyMc7JSSW2vtjRLpvTNUpzUsE
+         u1U87wbOgttkStsHV10fbiNigjJ8ZdQDV27uOHPTMft+iKnE6aU14KnKdyPm7Ay4o0Xy
+         icfqiZJhAgZCJ025f/W+E8mRhhAZ7wO7cmyCx8BxoTx+Zu5D8qMU1ZiHWZnmSeo3YSlD
+         L9O7jvA0ftiYpAqKruIq/L6Bs/Ar7S+jI1UVe8mcTcYt61aBbsNUP4BfpYsrVXc+cv8j
+         UMng==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797250334; x=1797855134;
+        h=content-transfer-encoding:content-type:in-reply-to:from
+         :content-language:references:cc:to:subject:user-agent:mime-version
+         :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=4rmLZUOhUeTCfZEMLcZT1Fl2Yx1/BftCB+kzlN19vA0=;
+        b=0oO0qCIkX6Nz00kLgptpVdHT97BveJfcGakRQh45ge4R2BmXiAyfn2p7hOR37yWbym
+         lEmCR88e5l/jbQwUNfPuhDzfIurrtdekinpMMEADBXIVmv9l4ODrvFnni6eds5ECT3Yc
+         MkucxkzKdMP7xVMD3VirDH03AUk+1TGyw3ETmcqll6lR5hvULOc3MMHORgAfF+ibolkD
+         17MKjvkY9bDGqQ/d5fwbQbH0sZX9r09oD2RFSmgMFE0NYhhcczmhDIMo8G78qZLRPe4+
+         35iWFzDCpvo5X5gB9fBOgPwM/QezIYPD8Y//2zzsEpKN/0k/svRZUQDJ+a1gETiSIddS
+         4aNw==
+X-Forwarded-Encrypted: i=1; AL+hErGdWdKZmK3Xro6wg57NYPWxcn3QjIMjTifKPjqOUm4t8USrQ5++ARRxAKnqDioQiquDV0W8XLh+xWGeio4=@vger.kernel.org
+X-Gm-Message-State: AB4q+uEoqJqyolZSkFyA1iXNe1dXgN2nXukqd257RBN7Cr5SwEJlXGXN
+	h097UYJ9qO+IV/ANsAS9LZuQJp/ONe3GOzGzUs/5by13qqNCBnErbnodT8iG7CXANdITtOG9yds
+	UExTdWBKXf2RToNtdiW/nLeKBh1EZ6P2+Cw7j8dJdM+ktfHamL4A35PqvhUf8Kp52/PU=
+X-Gm-Gg: AZFdTZfEqbC1G+tU79I8XYBrNZo8PfbCgacZ3wW1QQWoWh4oFYaRSAvjpl8dBDP94vM
+	9fldRqFFw8bZO/y9XTUo1kUOYglCIqDPlgQJ/BkJHgSM8DoszqGBu3qx/a0R8dxXl130UDEPfLE
+	oN/0nK1aQh18RwIoUJaAlKL5anpX0bztoKI2yVhQ7+LONnApPXPAoGJAcYg9OiFHeE17wG3Ckj2
+	yegOJFkS6QdSR9o2FpdiXuZDVrvqFgEswyEqzFzpE3OXzHYYtuqfcB9WsXr2FnnLEmdhPzNrjo7
+	HqioqqxDjRD1pDJ+65FKee2ferOKu2+gu0UDkuBbkduPTUWJtiwadc1y2l4pI8BllqR4uwMRd90
+	rCVUxUTx4medi3k5nO6zeVgySpi4m46ZxQV39FD/tA3oYAWlpmf2bVW9R0BO+FuI5tEHgHJg=
+X-Received: by 2002:a05:6122:1061:b0:5f0:4e68:ece2 with SMTP id 71dfb90a1353d-5f06c798433mr4740745e0c.3.1797250334000;
+        Mon, 14 Dec 2026 04:12:14 -0800 (PST)
+X-Received: by 2002:a05:6122:1061:b0:5f0:4e68:ece2 with SMTP id 71dfb90a1353d-5f06c798433mr4740731e0c.3.1797250333601;
+        Mon, 14 Dec 2026 04:12:13 -0800 (PST)
+Received: from [192.168.226.72] ([178.235.128.140])
+        by smtp.gmail.com with ESMTPSA id a640c23a62f3a-c5601788ed2sm169053866b.29.2026.12.14.04.12.11
+        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+        Mon, 14 Dec 2026 04:12:12 -0800 (PST)
+Message-ID: <7b87eb2c-8ccd-4d92-b3fe-7c3cb4f6387e@oss.qualcomm.com>
+Date: Mon, 14 Dec 2026 13:12:10 +0100
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -105,248 +115,97 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-X-MS-PublicTrafficType: Email
-X-MS-TrafficTypeDiagnostic: DS0PR12MB9322:EE_|CY8PPF3712FBF37:EE_
-X-MS-Office365-Filtering-Correlation-Id: 66b6d3c1-dbaa-4a15-755b-08df59db3c68
-X-MS-Exchange-SenderADCheck: 1
-X-MS-Exchange-AntiSpam-Relay: 0
-X-Microsoft-Antispam:
-	BCL:0;ARA:13230040|366016|23010399003|10070799003|1800799024|376014|18002099003|10067099003|261009223027099003|261102123227099003|261026121527099003|261021123027099003|261022105027099003|261028144727099003|261026140227099003|261021121427099003|56012099006|11063799006|3023799007;
-X-Microsoft-Antispam-Message-Info:
-	h21arNColWqJk3T+X2bDlbKM/azt6GCy8PgG5e3InTtpSbQb0gw2a2+3QB7xL9c23xdNr/LbEDhYayd/GEjuP9WfqL4PU3SyEV4yOmhrnAZQ4nGCAx1c1HZfV7i8D4xx+k4I0q+ovi48W7G76c8Fymfr5qiQX/SQ4mIXTf6Wzw5XH30FPWDmsdiRdayWforYTPMkoFfVhwZF4tblpAhn8JppQOjeyOKpUfHDgBatIGiWURlZH/LIsRAdre074TLGrK0EK07K+YD+LV5UY7lfIXaIcRoEBxJGcmjpvKDqVd711IFri8tw3HhZC2QEH+QESu7JJgnarV/QuDmH8r84w0vi9Fff8y9+LVM6CccKOCaH6OhbX1NNXrVof765TJN/W0s3+JwNGHsSedyZLgb31+jqTF949LZDGLgZIP20hFNUxovkGvykjEn2WSX9G3AELupEoSHUUyyeizWRM+Tw5tRFUexrx05ZlREhAu8zqATzbodaXB14q5L85gL+OPJN69rtCgxSow4EEsLuzRB9S9hP8PLDfICaxLli6j4iWJdFoevT8kzoeSfpJ89kZYD8QZFu3srcBlcJ6Tb0QSwjVAQgc+YW1aWerRHGBl2brWuNdxtXzhesJ0qzy8nsUWqywKUebgz50r9nVEvB2Z+EYizamqdt01xbxZprW73Pvtc=
-X-Forefront-Antispam-Report:
-	CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:DS0PR12MB9322.namprd12.prod.outlook.com;PTR:;CAT:NONE;SFS:(13230040)(366016)(23010399003)(10070799003)(1800799024)(376014)(18002099003)(10067099003)(261009223027099003)(261102123227099003)(261026121527099003)(261021123027099003)(261022105027099003)(261028144727099003)(261026140227099003)(261021121427099003)(56012099006)(11063799006)(3023799007);DIR:OUT;SFP:1101;
-X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 2
-X-MS-Exchange-AntiSpam-MessageData-0:
-	=?utf-8?B?ZHdQbEt2TFpoc3FMM3JwVlQzRzZlalp4RVpXQUdvMUVJTXZ0MXMvVG16MmNT?=
- =?utf-8?B?bWlPRjBBeVloaEltTFB3d280ZDZ6QndBT0phVDhpTUpxa0cwZXM2cml1MEhU?=
- =?utf-8?B?dTMrTlJqelk1WEhheFo2QlQxU2F3aGNGK0ZIbXFYeVJDL29Sa09iK0hMaFQ4?=
- =?utf-8?B?U3psUW5kSmRGdEZBSjlwcE5wUGhOaFNEUVVXWWl6NGpxV1ZCZ1lvLytxV2Ru?=
- =?utf-8?B?WVYra0dZdFVOZTRQOWRNM3Zpd3JaOXl5YWhNS1lqMmI3Q09VL2hGcnE1R3R6?=
- =?utf-8?B?QUdxSWVDaG9YbWFlYmNIaVpjTDk3Q0RpcC9leHUwZzZueEJXL2FrTVN3WVI2?=
- =?utf-8?B?eTVrZEo4T2dodHFCWEZOQzREQzIvUktjWXVxWFJTTTM1UGpudDhOSXhVemJU?=
- =?utf-8?B?UXRoMW8xOEpVRm1HR2FSNncvaFVBMk5Gdis5SFRURzJCN3VVUHIrRmJoUFJK?=
- =?utf-8?B?UUZCWU5ldzZSbU44akdCYzNMYWFTMjRHbzlGOXBpOTBncGVFZkltVWV6QzBI?=
- =?utf-8?B?Si9VYWc0RHpUSmlzaHFwSmk4NWM0T09EYXczQUNjV3h3NUdURGY4N0d5RzZD?=
- =?utf-8?B?SUcrRDJ6Mm5QaXZ2RS9selhsbkVaT3FZMnovaGVFWTZDcDRXTi9yeDZYS1kr?=
- =?utf-8?B?ZXhhL2psckhYQXlHVlRxMTV3KzVmaTZIQ212SjUvZlB4elk4d29OdGI4dU9N?=
- =?utf-8?B?WG8yUUtlVmYxWWoxUTB5eEZDWEZYUndNQkxCOThMQlpRUHMxTFVjUEx4ZElt?=
- =?utf-8?B?NDdNVlhUSDkvZmFGZjJQUGFYOTlQZVllYnJtREtsUlovSk9TTE4xbC9TU29R?=
- =?utf-8?B?MW50YndUbHRmaWd0V2VMS0xPc1crZ2gwUFkxWTU3Q3pGRk5SbVdyMXN6ei9P?=
- =?utf-8?B?djFGTDhkR0RSNlJ1UlpIMSt2NVJQYUU0a1RiQzlXU05UMi9SbDRIblFiREJP?=
- =?utf-8?B?QlYyaWFDUHVUVFV3L1pwcmhXKzRYdGhPZXNFQXRTTng2ZnhWMDFHZEhTUmx4?=
- =?utf-8?B?clNKcWQ4ejJXbVJkRkp2S1hNR0h6OGdrMlJIdXpoZjdCRlo5bGJzazdSMkha?=
- =?utf-8?B?SXFxeEdoR0FQMXdxSk9jZGZHY0liYlBpVzR4NWxMZkJOc1BsMmtmZnpyMDRP?=
- =?utf-8?B?d1dVYU54UEpKT0R1TTd6ZjRiV1hIY0tWakRLU1l6cEJYM3ZoYWk2dmJsVmlY?=
- =?utf-8?B?N0hOK053VS80WDZMUWl1T21zSGdIWHptUE9EdXc5T0NTUWx1MFZWQkRoTVRF?=
- =?utf-8?B?RWFWWFRhcU41ejgwWnhvU1JkY0d0c0lxT3pXbTRxYjA3OWxyLzZFZHR5YzB0?=
- =?utf-8?B?VGhCQmdsa09sQm56bXJMeVBKckhyWXVEQUtyV2FubERydjZWajN0MGpjTkM0?=
- =?utf-8?B?eG5BS3RBWm5zWTM3ZzZ4VzcyS3Rkb016UWdCS2lhbVlLaGN3Y1JjZ1lGY3RP?=
- =?utf-8?B?S1YydnYzS0M4SFJ1S0dRelNWeklNR0JSNTZnbXlOdG5HbkxUOFN0U3RIZnhI?=
- =?utf-8?B?NkNyZXFHTnJRbnpHVEhEZjNxZlN3NjA4QTVEaWFWd1VGTnZEQ3FtTTd2RzNy?=
- =?utf-8?B?WHZtci8zdk5NcmFiRWFrQ3REM0trVHBacHA0aUxRUC82bEZ5YWdzN2VBYjdO?=
- =?utf-8?B?N0hndlRnU3Z1TitPbkdYeUFPUG45MGEveWFUYWdPN1JnT3FmaEFPUjJKSGFa?=
- =?utf-8?B?WmRkV1hqczBJTjdCYnZ1OEpBeG12MWl3RVN5SElWL2JIbEVyU2R2TmRmQm11?=
- =?utf-8?B?LzhQMmVOKzBETUd5WlZ6Q1pqTEplVW1hbVJ6UjhUaENWMFAyVzBaUlpmUnVr?=
- =?utf-8?B?NFJ4T1Rkb2RHc1NRbFMwOWJhMlBkdDNISHF4VGdWeGNxb1lYYVhVb3pFNkRw?=
- =?utf-8?B?bGlNZVYzcDliUitUT3N3a1BGbnYvNE5zM1lGVEI3V0VtYk80R2dST3l0RUNP?=
- =?utf-8?B?NzN1Ym1tc21UT1FQeFVwb25GSGRLSHNTL0RLaEl4RWRCZlp1dlVkVG1hWmlB?=
- =?utf-8?B?dXpNNmszb2ZzTW0vOFJCTWZ5OWdWdktETmgySWhlTkNCajcrNjAvRGIwQlc4?=
- =?utf-8?B?N0J0Q1hsc0xHUFBuTjhDV05saHByaWdnY1pSTW9ackJNZEpzNjRWY0xIY3NE?=
- =?utf-8?B?MXNjOGV0VWY2eENqcUh1Z1IwR1Mwdkt3b3BxdVRzQUdTcE81c0xaMHJ6ZFNn?=
- =?utf-8?B?N3VtdXRnbGlHL1VrWWpQcWRqSE14UjBUVW9UWWhKSG9ZNUlwVjBDNFVqQVlh?=
- =?utf-8?B?WGY2RWovd1pzeTIycTNIakVoMHp6WEE2elJFdElJd2NqcDNNZ0ZRQ2NjVkIx?=
- =?utf-8?B?NUg0T3Q3WTdtM3NXL2dHMmZjM2dmNlVYMGVhdHVRQ3dJVWFlQy9qVEU1c3FI?=
- =?utf-8?Q?rGli5hzJhUeV/19d/c5YV05W9jNnn/Pc4ovfwQweAikuV?=
-X-MS-Exchange-AntiSpam-MessageData-1: 0YMcZDuGvp4XXg==
-X-OriginatorOrg: Nvidia.com
-X-MS-Exchange-CrossTenant-Network-Message-Id: 66b6d3c1-dbaa-4a15-755b-08df59db3c68
-X-MS-Exchange-CrossTenant-AuthSource: DS0PR12MB9322.namprd12.prod.outlook.com
-X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 14 Dec 2026 12:10:25.8047
- (UTC)
-X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
-X-MS-Exchange-CrossTenant-Id: 43083d15-7273-40c1-b7db-39efd9ccc17a
-X-MS-Exchange-CrossTenant-MailboxType: HOSTED
-X-MS-Exchange-CrossTenant-UserPrincipalName: 7gBoKpSNFM3DR/d6SUN8Cb+f0ol7PGHFbD+bH7XZP2bMP6zReSS/k805V6Sg48FNT1vlg8xYSOmqquEcCmTsXg==
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: CY8PPF3712FBF37
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH v9 06/11] arm64: dts: qcom: ipq5210: Add ICE support to
+ SDHCI
+To: Varadarajan Narayanan <varadarajan.narayanan@oss.qualcomm.com>
+Cc: Bjorn Andersson <andersson@kernel.org>,
+        Konrad Dybcio <konradybcio@kernel.org>, Rob Herring <robh@kernel.org>,
+        Krzysztof Kozlowski <krzk+dt@kernel.org>,
+        Conor Dooley
+ <conor+dt@kernel.org>, Abel Vesa <abelvesa@kernel.org>,
+        linux-arm-msm@vger.kernel.org, devicetree@vger.kernel.org,
+        linux-kernel@vger.kernel.org
+References: <20261112-08-dts-v9-0-c34de4f78fbb@oss.qualcomm.com>
+ <20261112-08-dts-v9-6-c34de4f78fbb@oss.qualcomm.com>
+ <cd7ac742-3493-401d-848a-774a6dabd916@oss.qualcomm.com>
+ <axZgB0dpQwCL7/vr@hu-varada-blr.qualcomm.com>
+Content-Language: en-US
+From: Konrad Dybcio <konrad.dybcio@oss.qualcomm.com>
+In-Reply-To: <axZgB0dpQwCL7/vr@hu-varada-blr.qualcomm.com>
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 7bit
+X-Authority-Analysis: v=2.4 cv=L/mI0OT8 c=1 sm=1 tr=0 ts=6b1fdd1f cx=c_pps
+ a=ULNsgckmlI/WJG3HAyAuOQ==:117 a=PRfkaYvzSr8QmIIGAkY2Sg==:17
+ a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10 a=s4-Qcg_JpJYA:10
+ a=VkNPw1HP01LnGYTKEx00:22 a=u7WPNUs3qKkmUXheDGA7:22 a=YMgV9FUhrdKAYTUUvYB2:22
+ a=EUspDBNiAAAA:8 a=amYJzGc4ktcQE1FsjAgA:9 a=QEXdDO2ut3YA:10
+ a=1WsBpfsz9X-RYQiigVTh:22
+X-Proofpoint-ORIG-GUID: QZfCYplVFrKRvkPhspKQpCgKiP1ne0Gu
+X-Proofpoint-GUID: QZfCYplVFrKRvkPhspKQpCgKiP1ne0Gu
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjE0MDA0OCBTYWx0ZWRfXzcfIDuc5dfMD
+ Mz21HACu9AOlfth5Jukh9pjmpraH7IiKI1lod1bZ7tGl7ONEtZlU/7LoSav7ue37SiSWpIsqteB
+ M9Kwfna2+Z6uv3k5dplFDQHNmcVNZgo7lUR6AcpEfZKg+uex5VL8F+23DgyBBoXI7pkyYluxaA2
+ 8cw3T0UVtCxpwHp9ubRfOVU2rurKZlY9GdnrjV9biIBE96CbyHGU1KK8DBKOxpxNoak9c5SJdor
+ wpiiD9TXr/tjlbKdoYydpmigKZ0c0toVWK5Ds2goODscX7cU76lLN1lBL1RQTog14L0n0vTzCA7
+ B8eUTosmr9id7Jm0C47IVeO9YJ2JEZUTr2FSPW8hk1xwFzfZjY/xLGMegXaZR4I5XiKmtyKz22x
+ Yortrl3P3UzO0wLNyg1PmxjUUGj4nrEK5U5Wz0DLzAw9kjR8U6vV9Y34GHisdycyBeTGGL29ttD
+ P3rrD3ScUxIDRXKih7Q==
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjE0MDA0OCBTYWx0ZWRfXx5JLmv94F4Vy
+ StPNwgjXbn4UEaKK6khU/iiiE8LVVxoDDFHswLPNIlHQuGyUbUfi/DLb3KpFb+4he/7h7Hwj50O
+ 2AgxJBUrjCiCQKLJgwByN+7fQosiMoM=
+X-Proofpoint-Virus-Version: vendor=baseguard
+ engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
+ definitions=2026-12-14_03,2026-12-12_02,2025-10-01_01
+X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
+ impostorscore=0 bulkscore=0 adultscore=0 spamscore=0 phishscore=0
+ clxscore=1015 malwarescore=0 priorityscore=1501 lowpriorityscore=0
+ suspectscore=0 classifier=typeunknown authscore=0 authtc= authcc=
+ route=outbound adjust=0 reason=mlx scancount=1 engine=8.22.0-2612040000
+ definitions=main-2612140048
 
-Add a `GpuBar` enum plus a function that maps each BAR to its PCI
-resource index. Currently, there's only `bar1_resource_index` which does
-this for BAR 1, while `GspSetSystemInfo::init` hardcodes indices 0, 1,
-and 3. On GPUs with a 64-bit BAR 0, indices 1 and 3 are the empty second
-slots of BAR 0 and BAR 1, so GSP receives 0 for `gpuPhysFbAddr` and
-`gpuPhysInstAddr`.
+On 12/7/26 8:28 AM, Varadarajan Narayanan wrote:
+> On Thu, Dec 03, 2026 at 03:01:57PM +0100, Konrad Dybcio wrote:
+>> On 11/12/26 5:36 AM, Varadarajan Narayanan wrote:
+>>> Describe the SDHCI ICE register region and clock, and enable CQE support
+>>> for the IPQ5210 SDHCI controller.
+>>>
+>>> Signed-off-by: Varadarajan Narayanan <varadarajan.narayanan@oss.qualcomm.com>
+>>> ---
+>>>  arch/arm64/boot/dts/qcom/ipq5210-rdp504.dts |  4 ++++
+>>>  arch/arm64/boot/dts/qcom/ipq5210.dtsi       | 26 ++++++++++++++++++++++++++
+>>>  2 files changed, 30 insertions(+)
+>>>
+>>> diff --git a/arch/arm64/boot/dts/qcom/ipq5210-rdp504.dts b/arch/arm64/boot/dts/qcom/ipq5210-rdp504.dts
+>>> index 43cdb981a4ba..aa8b37d837ec 100644
+>>> --- a/arch/arm64/boot/dts/qcom/ipq5210-rdp504.dts
+>>> +++ b/arch/arm64/boot/dts/qcom/ipq5210-rdp504.dts
+>>> @@ -22,3 +22,7 @@ &sdhc {
+>>>
+>>>  	status = "okay";
+>>>  };
+>>> +
+>>> +&sdhc_ice {
+>>> +	status = "okay";
+>>> +};
+>>> diff --git a/arch/arm64/boot/dts/qcom/ipq5210.dtsi b/arch/arm64/boot/dts/qcom/ipq5210.dtsi
+>>> index f3d688fded80..267255d2980a 100644
+>>> --- a/arch/arm64/boot/dts/qcom/ipq5210.dtsi
+>>> +++ b/arch/arm64/boot/dts/qcom/ipq5210.dtsi
+>>> @@ -164,6 +164,14 @@ opp-1416000000 {
+>>>  		};
+>>>  	};
+>>>
+>>> +	sdhc_opp_table_300mhz: opp-table-300mhz {
+>>
+>> Please put the opp table node inside the ice node, as a child, so
+> 
+> dtbs_check fails if we do that with the following error:-
+> 
+> arch/arm64/boot/dts/qcom/ipq5210-rdp504.dtb: crypto@7808000 (qcom,ipq5210-inline-crypto-engine): 'opp-table-300mhz' does not match any of the regexes: '^pinctrl-[0-9]+$'
 
-Resolve the resource index for BAR 0, 1, and 2 with `GpuBar` and use it
-for all BAR lookups in nova-core.
+Name it exactly 'opp-table' - see
 
-Fixes: edcb134264f7 ("gpu: nova-core: gsp: Add SetSystemInfo command")
-Signed-off-by: Eliot Courtney <ecourtney@nvidia.com>
----
-Note that we still need to support BARs being optional as a follow up
-(Dave had some work on this).
+1eb6c478f1ed ("dt-bindings: crypto: ice: add operating-points-v2 property for QCOM ICE")
 
-This is based on drm-rust-next.
----
- drivers/gpu/nova-core/api.rs             |  2 +-
- drivers/gpu/nova-core/driver.rs          | 68 +++++++++++++++++++++-----------
- drivers/gpu/nova-core/gpu.rs             |  2 +-
- drivers/gpu/nova-core/gsp/fw/commands.rs |  7 ++--
- 4 files changed, 52 insertions(+), 27 deletions(-)
-
-diff --git a/drivers/gpu/nova-core/api.rs b/drivers/gpu/nova-core/api.rs
-index a665eabc44c2..7203e31d1c08 100644
---- a/drivers/gpu/nova-core/api.rs
-+++ b/drivers/gpu/nova-core/api.rs
-@@ -52,7 +52,7 @@ pub fn spec(&self) -> &Spec {
-     /// Returns the size of the PCIe BAR used for accessing VRAM, typically
-     /// BAR1.
-     pub fn bar1_size(&self) -> Result<u64> {
--        let bar1 = driver::bar1_resource_index(self.pdev)?;
-+        let bar1 = driver::GpuBar::Bar1.resource_index(self.pdev)?;
- 
-         self.pdev.resource_len(bar1)
-     }
-diff --git a/drivers/gpu/nova-core/driver.rs b/drivers/gpu/nova-core/driver.rs
-index 89f53944597c..41d0c690a5ee 100644
---- a/drivers/gpu/nova-core/driver.rs
-+++ b/drivers/gpu/nova-core/driver.rs
-@@ -2,10 +2,7 @@
- 
- use kernel::{
-     auxiliary,
--    device::{
--        Bound,
--        Core, //
--    },
-+    device::Core,
-     io::resource,
-     pci,
-     pci::{
-@@ -50,22 +47,46 @@ pub(crate) struct NovaCore<'bound> {
- pub(crate) type NovaRegisters = kernel::io::Region<BAR0_SIZE>;
- pub(crate) type Bar1<'a> = &'a pci::Bar<'a>;
- 
--/// Returns the Linux PCI resource index that holds BAR1 for an NVIDIA GPU.
--///
--/// On Maxwell through Ada, BAR0 is a 32-bit memory BAR occupying a single
--/// Linux PCI resource slot, so BAR1 lives at index 1. Starting with Blackwell
--/// (and on some Ampere GA100 / Hopper SKUs) BAR0 is a 64-bit memory BAR that
--/// consumes two consecutive resource slots: index 0 holds the low 32 bits and
--/// index 1 holds the high 32 bits (with no `flags` / or size of its own),
--/// shifting BAR1 to index 2.
--pub(crate) fn bar1_resource_index(pdev: &pci::Device<Bound>) -> Result<u32> {
--    // Probe the `IORESOURCE_MEM_64` flag of BAR0 as a robust way of exposing
--    // if BAR0 and hence BAR1 is 64-bit.
--    let flags0 = pdev.resource_flags(0)?;
--    if flags0.contains(resource::Flags::IORESOURCE_MEM_64) {
--        Ok(2)
--    } else {
--        Ok(1)
-+/// Logical PCI BAR of the GPU.
-+#[derive(Clone, Copy)]
-+pub(crate) enum GpuBar {
-+    /// MMIO register aperture (BAR0).
-+    Bar0,
-+    /// Virtual memory aperture for CPU/user access to GPU memory (BAR1).
-+    Bar1,
-+    /// Virtual memory aperture for driver-internal related usage (BAR2).
-+    Bar2,
-+}
-+
-+impl GpuBar {
-+    /// Returns the Linux PCI resource index that holds this BAR.
-+    ///
-+    /// A 32-bit memory BAR occupies a single Linux PCI resource slot, while a 64-bit
-+    /// memory BAR consumes two consecutive slots (the first holds the full BAR and
-+    /// the second is empty), shifting the indices of subsequent BARs.
-+    ///
-+    /// Preceding BARs must be implemented and assigned so the `IORESOURCE_MEM_64`
-+    /// flags are valid and can be used to work out the width.
-+    pub(crate) fn resource_index(self, pdev: &pci::Device) -> Result<u32> {
-+        let steps = match self {
-+            Self::Bar0 => 0,
-+            Self::Bar1 => 1,
-+            Self::Bar2 => 2,
-+        };
-+
-+        let mut idx = 0u32;
-+        for _ in 0..steps {
-+            if pdev
-+                .resource_flags(idx)?
-+                .contains(resource::Flags::IORESOURCE_MEM_64)
-+            {
-+                idx += 2;
-+            } else {
-+                idx += 1;
-+            }
-+        }
-+
-+        Ok(idx)
-     }
- }
- 
-@@ -115,10 +136,13 @@ fn probe<'bound>(
-                 pdev.set_master();
-             },
- 
--            bar: pdev.iomap_region_sized::<BAR0_SIZE>(0, c"nova-core/bar0")?,
-+            bar: {
-+                let bar0_idx = GpuBar::Bar0.resource_index(pdev)?;
-+                pdev.iomap_region_sized::<BAR0_SIZE>(bar0_idx, c"nova-core/bar0")?
-+            },
- 
-             bar1: {
--                let bar1_idx = bar1_resource_index(pdev)?;
-+                let bar1_idx = GpuBar::Bar1.resource_index(pdev)?;
-                 pdev.iomap_region(bar1_idx, c"nova-core/bar1")?
-             },
- 
-diff --git a/drivers/gpu/nova-core/gpu.rs b/drivers/gpu/nova-core/gpu.rs
-index ee7ee97b0009..0184c43b67f5 100644
---- a/drivers/gpu/nova-core/gpu.rs
-+++ b/drivers/gpu/nova-core/gpu.rs
-@@ -580,7 +580,7 @@ pub(crate) fn new<'a>(
-             bar_user <- {
-                 let info = &gsp_resources.boot_result.static_info;
-                 let pdb_addr = VramAddress::from_raw(info.bar1_pde_base);
--                let bar1_idx = crate::driver::bar1_resource_index(pdev)?;
-+                let bar1_idx = crate::driver::GpuBar::Bar1.resource_index(pdev)?;
-                 let bar1_size = pdev.resource_len(bar1_idx)?;
- 
-                 BarUser::new(
-diff --git a/drivers/gpu/nova-core/gsp/fw/commands.rs b/drivers/gpu/nova-core/gsp/fw/commands.rs
-index 7938ad45e39f..af1a03a893ab 100644
---- a/drivers/gpu/nova-core/gsp/fw/commands.rs
-+++ b/drivers/gpu/nova-core/gsp/fw/commands.rs
-@@ -17,6 +17,7 @@
- };
- 
- use crate::{
-+    driver::GpuBar,
-     gpu::Chipset,
-     gsp::{
-         commands::GspStaticInfo,
-@@ -88,9 +89,9 @@ pub(crate) fn init<'a>(
-             .pci_config_mirror_range()
-             .map_or((0, 0), |range| (range.start, range.end - range.start));
-         let init_inner = try_init!(InnerGspSystemInfo {
--            gpuPhysAddr: dev.resource_start(0)?,
--            gpuPhysFbAddr: dev.resource_start(1)?,
--            gpuPhysInstAddr: dev.resource_start(3)?,
-+            gpuPhysAddr: dev.resource_start(GpuBar::Bar0.resource_index(dev)?)?,
-+            gpuPhysFbAddr: dev.resource_start(GpuBar::Bar1.resource_index(dev)?)?,
-+            gpuPhysInstAddr: dev.resource_start(GpuBar::Bar2.resource_index(dev)?)?,
-             nvDomainBusDeviceFunc: u64::from(DomainBusDevice::new(dev)),
- 
-             // Using TASK_SIZE in r535_gsp_rpc_set_system_info() seems wrong because
-
----
-base-commit: dafa9218c3bfdef1d86111e4d2c298cb37a1aea3
-change-id: 20261214-b4-r000-preqs-b8613556a7b0
-
-Best regards,
---  
-Eliot Courtney <ecourtney@nvidia.com>
-
+Konrad
