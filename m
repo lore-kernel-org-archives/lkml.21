@@ -1,123 +1,76 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=170.10.133.124
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.198.163.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797249268;
-	b=GUck7t2McbMpSUCFJjmA6nI/Lk5lmMBPOlGiQxhNk8BNn31E8EMRbddwsJb9UsnuEQtu
-	 xgklt/EoWzx3Oa9Z6iJ2f6pSSe6N6NuTBMbjrsAmXEqKbGVIq2J2L6kyLMJVsCE67nNcB
-	 i/iznyRxiJlvfTVWupmR6H9qXaBcd4OGC2S6iglwHJCq3DNKNRqbEpkuxIJGP2Zs9NKrb
-	 sfqlTSdNmhMcItIdgj0uYWLHKj6MAkyDgcH6qtlkkwXeV8WF5ybImc4oHVl5yCpKzcpm0
-	 J5WQatKJOFPwRBbclo0NqVJLpfQ1FKdTdvWiDDcGm3veDbajsKKy8S1lOj94bNs29bg==
+	t=1797249279;
+	b=Mq7n8++r1zjTQkwVdN5qi9Kxbs9jIl1sWxmwMFHebWZ4ghtx0kQB/KBVua4h5lNFyhW8
+	 wwGIVvDDfrSGz5cie1odUHpKM5uoPhyW408hQB47NIkDdpgN8xGSgs8+e36KZfNDCQVmW
+	 AFcwMJuodrVYFcxUBq2u38xd0j9rK3u43YcKNKe6WvKvC3dOScZvcUYbgxN7hlp2GH2iM
+	 Yb6JS6VFFT7X/VQ7n8GF+WWBoCpYDOtFFp9QNMQadYwDjYLksaaFzC2ML1GGQxI7iC4MR
+	 gLQxpW9DwzbuEIkctHC/XqwpqS4vW1rQPtebeXgJqKLBASmUdcwENhG9YSO29rVxVQQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797249268;
-	h=DMARC-Filter:DKIM-Signature:Received:X-MC-Unique:
-	 X-Mimecast-MFC-AGG-ID:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
-	 X-Received:Received:From:To:Cc:Subject:In-Reply-To:References:Date:
-	 Message-ID:MIME-Version:Content-Type;
-	bh=+yPf/JDD3MhekljUuIyCb3AEKEFvtkPO5HqxLxWwwEk=;
-	b=5VDyQKu2PrWAlAUIeezvfYMJLx3+HucDLXdyo1f0gAP1aVyU8lQvcOxuVSIeDnSF9unC
-	 VyEIR3IYgJj1+ClSc4UKQrTGOpg3w3yfLglyflUiMBIzj0SZ5ysw23U9EJ+6FP2gj0o+R
-	 yr2nKCxU3+xAR3Y5zFpJIe3oi8apra0QaY8wjTLxy49zT0MG987kWGM1hDDxQ52QO/fjE
-	 5HKSs4awWT4RaH7kwomehtiQ+wGAbnTywAiu/E7Hbft2mQZDg+hlt2dSA5kNbfDGMIpGd
-	 REo2vgWeYdpvYKCDKGbxQ7BtcLpbbXM3hBKhoAWNB0Dfuk6Z++LjZCOb5e3kgxmFeWQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797249279;
+	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
+	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
+	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Date:From:To:Cc:
+	 Subject:Message-ID:References:MIME-Version:Content-Type:
+	 Content-Disposition:In-Reply-To:Organization;
+	bh=Er2WsWpRJGtyt2DrkzrCLcWtozxs+Kjw9Fe95Vraviw=;
+	b=xPpmuvsFTmohDquS1UM+2Ugw4b5FvxGP9rJcnKCSGUfOLvjXrc3zCj3AQFYfqDadKdqO
+	 9ILLuRgApQ5SQ07euiJnyhlUkUj/axu4Do5kjAZLBWCTQdK5scZMZQFPaljVB2EsBdm40
+	 vlCm6l62c7nyMUnIdURtMrXIvSLlgertfbhvfuhqh2/2AL/WBibL9quj8ccND5bt0bpZB
+	 7ImlfBaPyOdTQiveSX2xf+pKas+4XuYgWlJ4TzIHIoF4GfHpseUmeLQRfAx3dbC/ssPdc
+	 RRBL+1cXW9Y2sMJH0/nbb+hkoNOXxuxuhJRDzzXxT1Vj8mUK3YldFMAhZVDXRWGxfbA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=redhat.com;
-	spf=pass smtp.mailfrom=redhat.com;
-	dkim=pass header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=AKxM9v+A;
-	dkim=pass header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=google header.b=kCBKMU8c;
-	arc=none smtp.remote-ip=170.10.133.124
-Received: from us-smtp-delivery-124.mimecast.com (us-smtp-delivery-124.mimecast.com [170.10.133.124])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dmarc=pass header.from=intel.com;
+	spf=pass smtp.mailfrom=intel.com;
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=JUN+7jfW;
+	arc=none smtp.remote-ip=192.198.163.18
+Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.18])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9ECE1606A32D
-	for <linux-kernel@vger.kernel.org>; Mon, 14 Dec 2026 11:54:27 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9ECE1606A32D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=redhat.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=redhat.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 56DA5606A31D;
+	Mon, 14 Dec 2026 11:54:38 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 56DA5606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=AKxM9v+A;
-	dkim=pass (2048-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=google header.b=kCBKMU8c
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=redhat.com;
-	s=mimecast20190719; t=1797249266;
-	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
-	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
-	 in-reply-to:in-reply-to:references:references;
-	bh=+yPf/JDD3MhekljUuIyCb3AEKEFvtkPO5HqxLxWwwEk=;
-	b=AKxM9v+AooEFVJh/XqFBoSs7NiVT959KT0hy995idZ0ow2JQGMJpXpuwjLS4FY4fTClqlD
-	fzRiUq9q6zs28NTCEOUbj40l1jA845P7yrXicmEKF5R/oirCbotRjCjm7jF2f6Jr0V1MeI
-	tIn/hSa9rsXRnGrHJnN2CRUFkAPIUgo=
-Received: from mail-wm1-f69.google.com (mail-wm1-f69.google.com
- [209.85.128.69]) by relay.mimecast.com with ESMTP with STARTTLS
- (version=TLSv1.3, cipher=TLS_AES_256_GCM_SHA384) id
- us-mta-518-YPzuVjMlOMOdhvtnRQdRag-1; Mon, 14 Dec 2026 11:54:24 +0000
-X-MC-Unique: YPzuVjMlOMOdhvtnRQdRag-1
-X-Mimecast-MFC-AGG-ID: YPzuVjMlOMOdhvtnRQdRag_1797249263
-Received: by mail-wm1-f69.google.com with SMTP id 5b1f17b1804b1-4a16dc2323cso23131175e9.3
-        for <linux-kernel@vger.kernel.org>; Mon, 14 Dec 2026 03:54:24 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=JUN+7jfW
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=redhat.com; s=google; t=1797249263; x=1797854063; darn=vger.kernel.org;
-        h=content-type:mime-version:message-id:date:references:in-reply-to
-         :subject:cc:to:from:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=+yPf/JDD3MhekljUuIyCb3AEKEFvtkPO5HqxLxWwwEk=;
-        b=kCBKMU8c9hNfqgTRxZgcVdi9VBQZ4iZ76vKBwf7+Dao5I5lvrvi0NzmrSz9/K3wsSV
-         myI261g1lixM0P/nSSatwc4N2aHZ6h3VheRBVNL3QQaaxh4tcgmmtyslbKQHxAtzKX8j
-         zIBFtuamVtR+GFtFMLb9INwoU3apsQajmxhEcsedqr93zJGlIqxsVutKAmM+395uQ7E7
-         mV1B7DHSGrXjdSl8lXm6sWhokF9rdRZU5HC2ySnpRxssS6OhHibkpVBSu20a3TejE+qg
-         HXtXk0b4orvcxP4WnE3rAZKeinHqGaNHJ5v4UAcmEsdIlAhmcEFMUu1YghTp3iA9Xzzi
-         8A5A==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797249263; x=1797854063;
-        h=content-type:mime-version:message-id:date:references:in-reply-to
-         :subject:cc:to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=+yPf/JDD3MhekljUuIyCb3AEKEFvtkPO5HqxLxWwwEk=;
-        b=Lckn3flHrxnI2t4/Lfqb6GF/NNldzNVFDugR86rpY2xyGQtZigapcJhJiSZrcG/giI
-         nWvxRbvf2v3tbynAOixHUsTD7/BY84A3ij7mXVCe+a0X9k4r27qgIL9wJowcPlnG+nix
-         C7VlJjECeOtpJfSbJTvygnTLbmkpfVGUHLlcUeQSdFehx6AedbyPos1UBuDZoZrS1+rs
-         GoZFc3UKzY7sEBooAp2HvmCSktLwE6G1xKFchMlIHRaunWmT4mIoO14C0MtCQXRIvGyJ
-         gV+h7DfiE3FKze27f7GPsy78fyAjHjVjBuB/k1yxBa5sNG7cTzqZ5+blQQDrMyuVIZhj
-         zqXg==
-X-Forwarded-Encrypted: i=1; AL+hErFwn6lPMvPtxQjsYAV5JbziwsnRBQf4Tp/azsFB7Ko7poU+SM7T9EkqHgYx2eh5sZG90bWvWWNrG4wt3CE=@vger.kernel.org
-X-Gm-Message-State: APuU4Z/0AH5q88kOIlEaZPwXZP+GjQ41VFv+30Fl3yYQdJvlaayLroJ8
-	MrQ+1D8RKx1LHjdV1lMHkNd8+8ocFZtI35iiRC6xQ0Ye3Or7KDAjWPDw5kGVhjFLS8JVR136p75
-	HjsVVtMZpB0ZGIaq/53HjrCy9BveLwpB5UaX0Uuq+pR6XPjnVIMcULlsnM+Np6FK2cA==
-X-Gm-Gg: AZFdTZds8TdGZXrpNZAFjViC/NFL4tFM77g3MH84foirfXLtCEf4DINN5qG50UpHL6G
-	Xr87ESsWQ7OJ6s17R8dn9oLHRi5lrr9+KJPJrSgCNyhEHcF1/RE8XYw4rYVQ4+tpkZJASKa3YJz
-	WUYaeGiSQUfIovwNT/3wx34IMPK/WI/ei3OZlSu49jrQzFnxH6q8kM5itXvvPSFw11MzdOetIcP
-	gUptRNf80aCFWqaDpBMUEEVqyIYPZb1FodQqD9G3t3podeD1n1fPTOwV3fuPTpzgvIyiGanuMj5
-	0YyjbJz6OpwGBf5KGXqW6Tnk9IIatdrgt0TtR81eiUbbyhDtIG8G6Je+dPZ1NgoRCSE1OkGReFy
-	dbRc6T2YmR14TB3XSscWVJpyQCf/2C9TpZ1QUyj40zZTZjwSD3KaLQusHYjfbMpVJcTJElXlPJU
-	OqkAYVM2IClzNNDm7p1Y4uVO37MaJElTCU8gBQerU=
-X-Received: by 2002:a05:600c:540e:b0:4bc:1d27:6912 with SMTP id 5b1f17b1804b1-4bc34d95d1amr117358775e9.34.1797249263019;
-        Mon, 14 Dec 2026 03:54:23 -0800 (PST)
-X-Received: by 2002:a05:600c:540e:b0:4bc:1d27:6912 with SMTP id 5b1f17b1804b1-4bc34d95d1amr117358175e9.34.1797249262487;
-        Mon, 14 Dec 2026 03:54:22 -0800 (PST)
-Received: from localhost (62-151-111-63.jazzfree.ya.com. [62.151.111.63])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4e64d261266sm10289425f8f.46.2026.12.14.03.54.21
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Mon, 14 Dec 2026 03:54:21 -0800 (PST)
-From: Javier Martinez Canillas <javierm@redhat.com>
-To: Mikhail Rudenko <xyzzy@yandex-team.ru>
-Cc: Ard Biesheuvel <ardb@kernel.org>, Ilias Apalodimas
- <ilias.apalodimas@linaro.org>, Thomas  Zimmermann <tzimmermann@suse.de>,
- Maarten Lankhorst <maarten.lankhorst@linux.intel.com>, Maxime Ripard
- <mripard@kernel.org>, David Airlie <airlied@gmail.com>, Simona Vetter
- <simona@ffwll.ch>, Peter  Jones <pjones@redhat.com>, Helge Deller
- <deller@gmx.de>, Hans de Goede <hansg@kernel.org>, Jonathan Corbet
- <corbet@lwn.net>, Shuah Khan <skhan@linuxfoundation.org>, Randy Dunlap
- <rdunlap@infradead.org>, linux-efi@vger.kernel.org,
- linux-kernel@vger.kernel.org, dri-devel@lists.freedesktop.org,
- linux-fbdev@vger.kernel.org, linux-doc@vger.kernel.org
-Subject: Re: [PATCH v3 2/3] video: acquire firmware framebuffer apertures
- before mapping
-In-Reply-To: <86pkv484q5.fsf@yandex-team.ru>
-References: <20261210-efi-earlycon-v3-0-126a3425417c@yandex-team.ru>
- <20261210-efi-earlycon-v3-2-126a3425417c@yandex-team.ru>
- <xlv1wlpcnn2d.fsf@fmartine-thinkpadx1carbongen12.rmtes.csb>
- <86pkv484q5.fsf@yandex-team.ru>
-Date: Mon, 14 Dec 2026 12:54:21 +0100
-Message-ID: <xlv1qzfknklu.fsf@fmartine-thinkpadx1carbongen12.rmtes.csb>
+  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
+  t=1797249278; x=1828785278;
+  h=date:from:to:cc:subject:message-id:references:
+   mime-version:in-reply-to;
+  bh=Er2WsWpRJGtyt2DrkzrCLcWtozxs+Kjw9Fe95Vraviw=;
+  b=JUN+7jfWxBSke4qIZz6lU3dhdQ7PdkIPcXJ/TJ4f+JS9ilr3p901DOpG
+   XEVFi7ipx6r/Job8U7sOAyxWFIL6c5N5lRW5tVXXYX4JXW5ucK77I1z5+
+   LrKJpo0BIes5qkay/hiAUsOw4NvqzmVpeCKuqnCQXw3OD719RGFhd6ZSo
+   4hs/TcUgqToMhE6S3wop6bMnJJRMfBqezn9ap3PsiE8RisOQiRdORsZfU
+   sLSXLDTg7WHMUHygrP2AXTYxJuK/fihwzWdQ04CcRbMoLNbnozy7Wm21t
+   Rc8FYaatn4U28Y6D0v/CtcinqjrAYBqzboP9Ubj9gdWspY+CdGiF2UiP0
+   A==;
+X-CSE-ConnectionGUID: QJV2CmLPT92M4V1e9G+0lA==
+X-CSE-MsgGUID: 5qAGThm4Q0my4PMBLP76+A==
+X-IronPort-AV: E=McAfee;i="6800,10657,11995"; a="6262396"
+X-IronPort-AV: E=Sophos;i="6.29,100,1794902400"; 
+   d="scan'208";a="6262396"
+Received: from fmviesa004.fm.intel.com ([10.60.135.144])
+  by fmvoesa112.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 14 Dec 2026 03:54:37 -0800
+X-CSE-ConnectionGUID: nDY6hICbRhWfVKnHeRPI9w==
+X-CSE-MsgGUID: YQtRr4TmTTOIXLJzfdiHBA==
+X-ExtLoop1: 1
+X-IronPort-AV: E=Sophos;i="6.29,100,1794902400"; 
+   d="scan'208";a="16526465"
+Received: from conormcd-mobl2.ger.corp.intel.com (HELO localhost) ([10.245.245.206])
+  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 14 Dec 2026 03:54:36 -0800
+Date: Mon, 14 Dec 2026 13:54:33 +0200
+From: Andy Shevchenko <andriy.shevchenko@intel.com>
+To: Nikhil Gautam <nikhilgtr@gmail.com>
+Cc: linux-iio@vger.kernel.org, linux-kernel@vger.kernel.org,
+	jic23@kernel.org, dlechner@baylibre.com, nuno.sa@analog.com,
+	andy@kernel.org
+Subject: Re: [PATCH v7] iio: chemical: ccs811: Make sampling frequency
+ configurable
+Message-ID: <ax_Y-ab6ei0-GvbJ@ashevche-desk.local>
+References: <20261214113251.15956-1-nikhilgtr@gmail.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -127,35 +80,90 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261214113251.15956-1-nikhilgtr@gmail.com>
+Organization: Intel Finland Oy - BIC 0357606-4 - c/o Alberga Business Park, 6
+ krs, Bertel Jungin Aukio 5, 02600 Espoo
 
-Mikhail Rudenko <xyzzy@yandex-team.ru> writes:
+On Mon, Dec 14, 2026 at 05:02:51PM +0530, Nikhil Gautam wrote:
+> Allow userspace to configure the CCS811 IAQ measurement rate through
+> the IIO sampling_frequency attribute.
+> 
+> Support the three IAQ measurement modes with sampling frequencies of
+> 1 Hz, 0.1 Hz, and approximately 0.016667 Hz, corresponding to
+> measurement intervals of 1, 10, and 60 seconds.
+> 
+> The drive mode in MEAS_MODE sets the measurement interval of the whole
+> device. ALG_RESULT_DATA and RAW_DATA are both updated at that interval,
+> so it applies to all four channels, and it also sets the data-ready
+> trigger rate. Hence expose it as the device-wide sampling_frequency and
+> sampling_frequency_available attributes via info_mask_shared_by_all,
+> set on every channel so in-kernel consumers can also query it on any
+> of them.
+> 
+> Preserve unrelated bits in the MEAS_MODE register when updating the
+> drive mode, and cache the selected mode after a successful register
+> write.
+> 
+> Scale the time ccs811_get_measurement() waits for new data with the
+> selected measurement period instead of the hardcoded 1 second, which
+> would otherwise make direct reads fail in the 10 and 60 second modes.
 
-> On 2026-12-14 at 12:01 +01, Javier Martinez Canillas <javierm@redhat.com> wrote:
->
->> Mikhail Rudenko <xyzzy@yandex-team.ru> writes:
->>
->>> efifb and simplefb acquire their framebuffer apertures after mapping the
->>> framebuffer. Move acquisition ahead of mapping, so each driver claims
->>> the range before accessing it.
->>>
->>> Also check the framebuffer size against the memory resource before
->>> simpledrm acquires the aperture.
->>>
->>
->> I think is better if you split the simpledrm change as a separate patch.
->> Usually Helge merge the fbdev patches and the simpledrm change will go
->> through drm-misc.
->
-> Yes, will do it in v4 soon. Should I keep your Acked-by on both resulting
-> patches (that will be simple mechanical split, no functional change)?
->
+...
 
-Sure, fine by me.
+> -static int ccs811_setup(struct i2c_client *client)
+> +static int ccs811_setup(struct ccs811_data *data)
+>  {
+>  	int ret;
+>  
+> -	ret = ccs811_start_sensor_application(client);
+> +	ret = ccs811_start_sensor_application(data->client);
+>  	if (ret < 0)
+>  		return ret;
+>  
+> -	return i2c_smbus_write_byte_data(client, CCS811_MEAS_MODE,
+> -					 CCS811_MODE_IAQ_1SEC);
+> +	ret = i2c_smbus_write_byte_data(data->client, CCS811_MEAS_MODE,
+> +					CCS811_MODE_IAQ_1SEC);
+> +	if (ret < 0)
+
+Why ' < 0' here?
+
+> +		return ret;
+> +
+> +	data->mode_idx = CCS811_MODE_IAQ_1SEC_IDX;
+> +
+> +	return 0;
+>  }
+
+...
+
+>  static int ccs811_get_measurement(struct ccs811_data *data)
+>  {
+> -	int ret, tries = 11;
+> +	unsigned int period_ms = ccs811_meas_period_ms[data->mode_idx];
+> +	int ret, tries = period_ms / 100 + 1;
+
+Instead of + 1 the correct approach is to use do {} while which will guarantee
+a cycle even on tries be 0. Also, why is 'tries' kept signed? And why on the
+same line with semantically different variable?
+
+>  	ccs811_set_wakeup(data, true);
+>  
+> -	/* Maximum waiting time: 1s, as measurements are made every second */
+> +	/* Wait for up to one measurement period of the selected drive mode */
+>  	while (tries-- > 0) {
+>  		ret = i2c_smbus_read_byte_data(data->client, CCS811_STATUS);
+>  		if (ret < 0)
+
+>  	return ret;
+>  }
+
+I think you wanna first to convert to do {} while () in a separate patch.
 
 -- 
-Best regards,
+With Best Regards,
+Andy Shevchenko
 
-Javier Martinez Canillas
-Core Platforms
-Red Hat
+
