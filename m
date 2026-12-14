@@ -1,103 +1,92 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=74.125.224.50
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797269904;
-	b=AIsMvu3pzmwe7xqP0acCpQZiIvP4mS5c8zVnomF/7Fg6d0nQ15NWHKBScC7srYeQN6rm
-	 QfWERmIP2yvoiJyWvnKdqs6J7qZHLctMxZwQ1c+8D19Hkhr2pDKEVO+LPXDbAtPU+Zfz+
-	 +quy3nc9qgggV/RlK/OqEQuCHe6lfiLZMnEIijKoTBbJ5QJb+pH77+s3BlmxofKKWe+g9
-	 Z7BFFpo2i7QtFexI0tDymqyzrglGg1NOoV+KbeSFj3vsJhA1yMz3STfGQGjOhE0udc9kh
-	 TuMpdT8xK1z3awotgaXALQyLjhrwtE2SsX4+9JwBUylqUYB7UUdA9yMWCgJ/AVJfRUQ==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797269904;
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.50
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1797269907;
+	b=H1f3Xq3Snp/xlvi2XV5kwO8ByAW9dlIfdvec5eRgA1/tFMF6b9SBfbfdan3fQRgBNcyf
+	 adEFctaOr/Xc59i2Af+bC8y6uf+hFD8xqqct1oooihdBJxHbv7eAumsKjRDkkLUuzT1lR
+	 5znJEC2rapTxLkKQCuFIMp80Ujkup9M0QchvJv3vdNnuKQ/4x/znTb/FA4IIpfhalEw1O
+	 l/dZL3BzhY2MitLTO5s+NDB1BulbB8b5a9wTkP+pZU9rQa5wOfeHrS3dbgqj8QIBuuxze
+	 JN/XtOyggI/RoGM5EMIyF+NtSMeL+6FZEKGOQ+rBymXTXOEjhH8k4q3MTIvxm7JqYnQ==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797269907;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
-	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
-	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
-	bh=/eMPXt9PE1ER+GxzZLvHx6fnI5QyYOoqjXw+8vAjHg8=;
-	b=P0Jj2QufNRdPOnqzWC8cUZ1iUZ5GzrDrsolZl104Z5NrCbyD/WwlnxmWzM7n5/Z6/uQm
-	 Z7QyWwzj5b7f9kk/gGG6Crlz77kwopW5pBZny6Z0OAE2q7I3G8ck42LNUJEk0etIRZe4P
-	 GrWJzUw3br/v2GnpRmNWZcawefcT7HyP56qHZbGbcTDbpMNrfR67W06I69pl7wCwKgjcs
-	 mlvBPggoVFavcV2bzbgwydtUR+Rzv3QQ7SX3aIfMMF0vGuTLsx2FiVb+/Oax917SGCF6p
-	 +q8qpiIP1fEvGKyMVvttPty5RfKGfwCQnqBufBFFWfyOV1zqzKumTWmXWqqViZw3s6w==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
+	 Date:Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding;
+	bh=/kWp49Pa+lzUUDN+aqfK5O0jJGXRbz9hNdDMpUCHazY=;
+	b=QTjhxHaN21vThSqIaaXVbz/Q5x4rGxK2kGLdAtqDlU3bLFdrrVmsWAzMnvhpKa161+Ok
+	 MFD2kEa6csdLM0yyKtMMOBvNdvrsJmZo9UvDJzCLbd6b9BSbFxlsMmwK2OP/IoVoH6nFL
+	 fUHq1PctExoUxEpt1g7+t+H9nGiCWo7mAWG0nO8a2GnEH93fHYA3RfsH5h71HfOsrJbnA
+	 Nkx0bQovLm7RfUHGQ9pMYqbgXNZ5Md+BvLOgJ5jprerJ8UypIj+G6QhOhAbvETfeDntZs
+	 92DQpDA5V7lgDBoQQy3zJuRwKJH//1nCB3L9T/g4DNOqgSBTab9cr+WekaEF65hKX0w==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=q+PrMMyO;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=74.125.224.50
-Received: from mail-yx1-f50.google.com (mail-yx1-f50.google.com [74.125.224.50])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=yV7wXZPL;
+	arc=none smtp.remote-ip=74.125.82.50
+Received: from mail-dl1-f50.google.com (mail-dl1-f50.google.com [74.125.82.50])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F0617606A327
-	for <linux-kernel@vger.kernel.org>; Mon, 14 Dec 2026 17:38:23 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org F0617606A327
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 27519606A336
+	for <linux-kernel@vger.kernel.org>; Mon, 14 Dec 2026 17:38:25 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 27519606A336
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=q+PrMMyO
-Received: by mail-yx1-f50.google.com with SMTP id 956f58d0204a3-67be1e468a8so2248997d50.0
-        for <linux-kernel@vger.kernel.org>; Mon, 14 Dec 2026 09:38:23 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1797269903; cv=none;
-        d=google.com; s=arc-20260327;
-        b=BO75L53wX0RtVSIPfK1gqiCXoDdp4r+IlPhWNH5EBMAOlyND1pJ5GFvqY3W7v6KXRv
-         j9OVDp+IcBKT42WZW2E2jqv9Le0M3TkvK1LHYDpMkxvlEkoLsN0q62cLl4RsNnuhUbJ7
-         WNzgFq0i7T3sqW/I729r4GAI0BxniVf49BKQO2MyZNgxUh/BBZ9yU2C+ej67Dq2h8Uet
-         pHLCMtZpOteRZnqrev+zapkHrGFUSffnu3ZYjC1LT3PF+PCZmmjSYsdVeEQxW3emEguh
-         qhBQ2HcChDt60xXKGNtV8aBrn6t9hPDTtMTvQ5crVBTaSHe17/TB7S095vdZWfLkAU2o
-         FDiw==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=content-transfer-encoding:cc:to:subject:message-id:date:from
-         :in-reply-to:references:mime-version:dkim-signature;
-        bh=/eMPXt9PE1ER+GxzZLvHx6fnI5QyYOoqjXw+8vAjHg8=;
-        fh=NkTFTo2eF1uZHbuIlh8eXXvMX5aZkNkl19dNc1CIxAE=;
-        b=P86PUclm8JpJsIaxU3dfaQUulguEQgy0C/MjVW6CtvQSk0Gq1Iet5Nd9aYGQes3oN+
-         24i+z6Cr0z5IPk0jZYeGomCl9VNCWQ9xcYz49nj1+oR1qFwMGjEj7UfedJhJbjTySYol
-         4EP0iq+azE35e0b+aSLimQIdwsFCK49qfkVtOz6yAk51SXw0mPLES8dQLXci+9550xF3
-         xijc/0k8B1uWEv1HuN4NtjaZR9ZR6zCUiIE+xjKAHk06GnzlYCCy8MFFOko+T7IYjNCe
-         e5Rzw/97ERZCKxfDLmNGGtw/kMTVaFTWyNFWNXInX9OvGb5tb2BtC8YBiKcOgGRkeIeo
-         RlOQ==;
-        darn=vger.kernel.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=yV7wXZPL
+Received: by mail-dl1-f50.google.com with SMTP id a92af1059eb24-1b589050416so5083678c88.0
+        for <linux-kernel@vger.kernel.org>; Mon, 14 Dec 2026 09:38:25 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797269903; x=1797874703; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=/eMPXt9PE1ER+GxzZLvHx6fnI5QyYOoqjXw+8vAjHg8=;
-        b=q+PrMMyOZiEfBwSGXd3nrSFxmkms1g0EN3UV2sSR1oyLUq8MdzScxqdj1dDFyP0WjQ
-         pp+N8lx1a1fG6Susth0yaDGBmRoXWWgkVeVSFlZR5JcdalgDOSa2O1QjwyXKZ3KW6hwf
-         W5v8M0SA+Go6SQ5Qeke8iUeQa0b3Nx/IL9pmOKPAc7W8XbQsUuh5c/Ar/nM4R7s7+VB2
-         CS4K5nAag5Ii/IJKkLmf/0S9qYna2oUUNtsFIvqpt+lQXAPoc2R2ntRaqhXbpdDCj8wP
-         wttl0tyYePS0/wPExE/sy1QVtlkvVm7AcSxWoRlsUkacRiQ8KzZo2Nr8lijdf8voyymV
-         5Now==
+        d=gmail.com; s=20260707; t=1797269905; x=1797874705; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=/kWp49Pa+lzUUDN+aqfK5O0jJGXRbz9hNdDMpUCHazY=;
+        b=yV7wXZPLfO43eONKakzmtI4BWeaSKTnbCcnmxnZif0xk3obJruO/NrVlI0phVfd4lY
+         y9N49XJ51O7Q5dgnoh5wRL+b9V37tqCp3FVVv+ttMXcsHFL34ppUYLpM0nMgISpt+owo
+         jtN2t6VrVibWX/m6cMpiFc+2P6PtlvjRUatf1KQT7odLc/yMp/57+fxS39kOBE7dr/Vn
+         9xxI7nykCP8T4B7N21qcIJqe/kYfhqniS5ehNClrM+F3uUYu12kw2j0TM5rLx+8fCsKX
+         VfpA3VHlqLA+2myGw5Kc21zmEcSiseOaQHUBmNgfS6PZS18cIOAZ1+jRx/KUSeNWpgAt
+         gnEw==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797269903; x=1797874703;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=/eMPXt9PE1ER+GxzZLvHx6fnI5QyYOoqjXw+8vAjHg8=;
-        b=ebowsDmifIchuJDMqDhv901osgW15kSeYaD0S5GXuqm2r+8K4wtVXTGGrfUGATIQ6E
-         fDnMotxoHmMmlUGHy9BfNCb7YipE5dyjkIoHsKDp+PrSWhIQcTaOyR3d8e8OEe4uPQJT
-         x7rN0iYTenhlx6GKXon4o/KhFwOGHI9hTHOPxsvhWD5fFdwgAOYpGV8bthXuVEyq3cCd
-         YzNZ2D6sRyFxUFTBNavfcMWx6Nm7jOW/qWxJVFnzDnvErBN9ygdpHkJgkzOEEeiKtBrJ
-         f/LeVPGQeTHeITyd3T5/nsGnZqQ0Nme6FSxAGaYEq1uVSExuH1p9VHrn6SX2GxNcwgk4
-         ty1Q==
-X-Forwarded-Encrypted: i=1; AL+hErGr+pTrDI5jYVnSVDtt5MMKabL75MP3A+HvMLmgAkJDpUS2CbBfbYA61qYLY6j+uY3PVULcPGgHgKcMEks=@vger.kernel.org
-X-Gm-Message-State: AB4q+uEaDeY1V2Oji1fjucccVkdfSHzM+AbSRuUpBMoDVr4+9dwOsGzq
-	iQaJYFQS4sKbgzhwALgypgMETuYygat06wZ6l5CuJalymT82rDadyVm4v4GwGaYZKC8uPxg8Bnd
-	XWKAG8dEkYJkGPl0KuP9iLBFTpSwWaUA=
-X-Gm-Gg: AZFdTZdWZMxz2CRRixfEH7YG7p+WGVGZDReBWMJUQ+ZjKL16zHdIceX7N8HuPiaLrLY
-	pSnESIHrNBou8+2mWkt0zGH2O38I6fnIyu3DzeSbXOROwvv9RV+5z8AWeokuazSbX7U0RQM9Q+k
-	8olAf/c20QGh+OD0lBKDqJbp3mHeUQCM22p4rXZNS9kVYIZV8YFm6BS4DzaqlrpPSonxdfryJd4
-	jjphZMaxFN0n9TCT1uigE11ktvuUyph5JTt2zerI1q7OuwK6aUZ6rnKcpD+5vM8sjDRFEmZYgdH
-	QAy+86Ib99LaH2KqNgWXDLtln6DyjGEJxIKV+2z1go2p2jSRvhkgehtUQTtYNoIdctKQRwpXVhM
-	OTiPPjYYGCfgfnEtgbRSQ5RmiR7Au2jH5x3dSO+ugKno2D4221YcqOn3QiNXxxqbiSthnW+7gIq
-	rQzzDfFwN6HOvUul+0a2eUaN26mBwgoUi93zYA6yfi4GBW5IAUROVyttgsjkm83yveoSULEWFyl
-	Y2R6YctRNfrIjA2nDwy/o4nmQlbCAvz9lGlfYNUJcTyo5xPolKIHYfSRlmc+hRZ3ZTVw/dZH0ht
-	40/RRJI=
-X-Received: by 2002:a05:690e:138a:b0:680:80db:5bd2 with SMTP id
- 956f58d0204a3-68080db5d25mr1583547d50.63.1797269902924; Mon, 14 Dec 2026
- 09:38:22 -0800 (PST)
+        d=1e100.net; s=20260707; t=1797269905; x=1797874705;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=/kWp49Pa+lzUUDN+aqfK5O0jJGXRbz9hNdDMpUCHazY=;
+        b=hW0S7uVXyRfKHiRtBaOCELJ3ThtHft+dnWfd5tCm2jbZuOJ1+SKhJQJo0/BS5vsfa2
+         k1j8XGL7s3u1du7HxrxmhQi/dvUZzR68Qr8WHueCmN+h1aiLWmz6mMHwy5fCfFY7uc4y
+         egQ74ufyKoK1RFSSAMavNNmtllQrmCcjNCwQYf9QiOdCdSxpVO09P5v2Cus9iekFfbUd
+         J6KqC+QCjMlKa3IIYjZFQ0FDjOOkjwcIu+gbzgSk1ehqpkUov4eZO6MtLU7Bwuw//MyL
+         swkJ5suafDVvAyOJv+raXW/dGGnEwm6PQOtJZECHbzd1LVMG3YhzC2F1dtFsplnhY0qU
+         X9MQ==
+X-Gm-Message-State: APuU4Z850HAl+Hxgsdq/Es9prrH+GqOpvFETLZifz+WJkSDCEQiUdvbd
+	9oWdOoFhD4OW0VKTST7PTxbi/3S/AtHLJWriVvcYxaa2OWJoeGwa6gP1Zrs6/w==
+X-Gm-Gg: AZFdTZeBtVLbqipbSglphzQASrjn4kbJEFWNtm/qBfYAXtigPLW6e+JkD+Bfrm6QlEn
+	jx8Wg17uqzkBBg1R5X1Ys86iAYzdmum3Y+mM8TClqu9hutrCmyDO/zDNolULN0HZUJiNidp1diS
+	PhLPXw+/2V+g+0Es2+yiN7D9LEJXuF28J4uvMAIrek3VvTDVaD7qKH8ScpFKmKChVI4/AQ2eHNb
+	zEyRdewpSzNxvH6+wPonEB/nudanwoxUEI6+w7WNp/LoX3xjREEVKPYrppzdJIqwLN1w+X6RlJW
+	xfe28adeni9jjVxUmRzhYhIlOjO00Jt02LzRxEkuy6gpZr1inJB/ueuAAODEdF2Lvya+Ykvz90b
+	Doxfc1NFRE8QoJY2O6ekiBqfjOLlWi4Srbcj4yhoEG4eojmrGG2JYjlGU6ZlRdv7JUI+RlhWvQJ
+	8PyaN/A/1XoKK5VSlu4KVmf9NMqWN3pjLXA6vUJZ5H3/K9cNUxYf4eCK78eCHgt/lSCwxcTC4nn
+	2/NYTcTDS4otqdsKEScTsPAQxsrVcCbrRo87x17HCQ6yyrP3nXO5g4JOaNQzjBoHkqnZ8cg3SMl
+	7PQO3X05tg==
+X-Received: by 2002:a05:7022:b198:20b0:1b7:7abc:76f9 with SMTP id a92af1059eb24-1b77abc7911mr1192992c88.12.1797269904927;
+        Mon, 14 Dec 2026 09:38:24 -0800 (PST)
+Received: from eldorado ([2600:8802:b00:1f88::287])
+        by smtp.gmail.com with ESMTPSA id a92af1059eb24-1b622068077sm25888141c88.2.2026.12.14.09.38.23
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Mon, 14 Dec 2026 09:38:23 -0800 (PST)
+From: Florian Fainelli <f.fainelli@gmail.com>
+To: linux-kernel@vger.kernel.org
+Cc: kaloz@kernel.org,
+	Florian Fainelli <f.fainelli@gmail.com>,
+	Steven Rostedt <rostedt@goodmis.org>,
+	Masami Hiramatsu <mhiramat@kernel.org>,
+	Mathieu Desnoyers <mathieu.desnoyers@efficios.com>,
+	linux-trace-kernel@vger.kernel.org (open list:TRACING)
+Subject: [PATCH] tracing: Batch evaluation maps by trace system
+Date: Mon, 14 Dec 2026 09:38:17 -0800
+Message-ID: <20261214173817.4179345-1-f.fainelli@gmail.com>
+X-Mailer: git-send-email 2.53.0
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -107,163 +96,195 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <20261214170603.121255-1-gianfranco.mariotti94@gmail.com> <20261214170603.121255-6-gianfranco.mariotti94@gmail.com>
-In-Reply-To: <20261214170603.121255-6-gianfranco.mariotti94@gmail.com>
-From: Andy Shevchenko <andy.shevchenko@gmail.com>
-Date: Mon, 14 Dec 2026 19:37:45 +0200
-X-Gm-Features: Aa3M54q4DFFwz1bLm5nTN-R8NZSgNN8-ZeOrZ_a7Epn-W3NbRaY6ZBBBMlA4gX0
-Message-ID: <CAHp75Vc75PZ44Q6+r39qJeZHxw7kepjpXC22ZTPm9e33=wg5FA@mail.gmail.com>
-Subject: Re: [PATCH v2 5/5] gpio: fxl6408: Add interrupt controller support
-To: Gianfranco Mariotti <gianfranco.mariotti94@gmail.com>
-Cc: Linus Walleij <linusw@kernel.org>, Bartosz Golaszewski <brgl@kernel.org>, Rob Herring <robh@kernel.org>, 
-	Krzysztof Kozlowski <krzk+dt@kernel.org>, Conor Dooley <conor+dt@kernel.org>, 
-	Michael Walle <mwalle@kernel.org>, Emanuele Ghidoli <emanuele.ghidoli@toradex.com>, 
-	Francesco Dolcini <francesco.dolcini@toradex.com>, Francesco Dolcini <francesco@dolcini.it>, 
-	linux-gpio@vger.kernel.org, devicetree@vger.kernel.org, 
-	linux-kernel@vger.kernel.org
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
+Content-Transfer-Encoding: 8bit
 
-On Mon, Dec 14, 2026 at 7:06=E2=80=AFPM Gianfranco Mariotti
-<gianfranco.mariotti94@gmail.com> wrote:
->
-> The FXL6408 and PI4IOE5V6408 GPIO expanders feature an open-drain
-> active-low interrupt output, per-pin interrupt mask (0x11), expected
-> input default state (0x09), and clear-on-read interrupt status (0x13).
-> Because interrupts are triggered when an input transitions away from the
-> programmed default state in 0x09 (and must return to that default state
-> before re-triggering), only rising or falling single-edge triggers are
-> supported in hardware.
->
-> Implement an immutable irq_chip and linear IRQ domain hooked up to
-> gpio-regmap:
-> - Keep lines masked while updating INPUT_DEFAULT_STATE (0x09) and clear
->   any initial input !=3D default_state mismatch in INT_STS (0x13) before
->   unmasking, saving any bits already latched on other active lines into
->   irq_pending so concurrent events are never dropped.
-> - Mark DEVICE_ID (0x01) and INT_STS (0x13) as precious so debugfs dumps
->   do not inadvertently clear RST_INT or pending GPIO interrupts.
-> - Add a suspend callback that disables the parent IRQ, programs the
->   wakeup mask, and puts regcache into cache-only mode, preventing an
->   early level-low RST_INT storm in dpm_resume_noirq() if power was lost;
->   on resume, clear RST_INT, keep interrupts masked across regcache_sync()=
-,
->   and clear POR/transient latches (or preserve wakeup events when power
->   was retained) before restoring INT_MASK and re-enabling the parent IRQ.
+trace_event_update_all() scans an event's print format and sanitizes
+its fields for every matching evaluation map. On a Cobalt Qube2 with
+1,074 events and 899 maps, this processes nearly 24 MB of format strings
+for 2,194 substitutions. Only one field needs a substitution.
 
-I believe this is AI-assisted text. Please, try to rewrite *all*
-commit messages yourself.
+Pass each contiguous run of maps for the same system to both helpers.
+Parse the print format once per run and check candidate identifiers
+against the maps in order. Sanitize each field once per run and search
+the maps only for symbolic array dimensions. Keep sanitizing fields
+for events without a matching map.
 
-...
+With event tracing enabled, measure trace_event_update_all() with
+ktime_get_ns() and report the median of three boots per build,
+except for the Qube2 measurement marked below.
 
->  #include <linux/bits.h>
-> +#include <linux/cleanup.h>
->  #include <linux/delay.h>
-> +#include <linux/device.h>
-> +#include <linux/device/devres.h>
->  #include <linux/err.h>
-> +#include <linux/find.h>
->  #include <linux/gpio/consumer.h>
->  #include <linux/gpio/regmap.h>
->  #include <linux/i2c.h>
-> +#include <linux/interrupt.h>
-> +#include <linux/irq.h>
-> +#include <linux/irqdomain.h>
->  #include <linux/kernel.h>
-> +#include <linux/lockdep.h>
->  #include <linux/module.h>
-> +#include <linux/mutex.h>
->  #include <linux/pinctrl/pinconf-generic.h>
-> +#include <linux/pm.h>
->  #include <linux/regmap.h>
->  #include <linux/regulator/consumer.h>
-> +#include <linux/seq_file.h>
-> +#include <linux/types.h>
+CPU                                    Before     After  Reduction
+BCM4708 2x Cortex-A9 (SR400AC)      110.61 ms  30.00 ms      72.9%
+A20 2x Cortex-A7 (Lamobo R1)       1696.09 ms 225.47 ms      86.7%
+BCM1250 2x SB1 (Sentosa, 32-bit)    126.37 ms  48.97 ms      61.3%
+BCM1250 2x SB1 (Sentosa, 64-bit)    125.36 ms  40.00 ms      68.1%
+JZ4780 XBurst (CI20, UP)           1097.47 ms 210.00 ms      80.9%
+Alchemy Au1500 (MTX-1)             1006.61 ms 414.29 ms      58.8%
+88F6282 Feroceon (EA4500)           286.47 ms  97.32 ms      66.0%
+4x Cortex-A72 (Pi 4B, 32-bit)       419.45 ms  86.53 ms      79.4%
+4x Cortex-A72 (Pi 4B, 64-bit)       331.94 ms  61.30 ms      81.5%
+RM52xx 250 MHz (Qube2, 64-bit) *      1808 ms    452 ms      75.0%
 
-It's a bit too much. First of all, create a prerequisite patch that
-follows the IWYU principle.  With that, some of the headers will be
-gone and some will be added. This makes this patch look better (and
-previous ones that add some headers).
+* On Qube2, time trace_eval_init() with an explicit worker flush
+  in one boot per build. With normal scheduling, /init started at
+  7.27 s instead of 8.73 s. All 1074 event formats matched.
 
-...
+Signed-off-by: Florian Fainelli <f.fainelli@gmail.com>
+---
+ kernel/trace/trace_events.c | 80 +++++++++++++++++++------------------
+ 1 file changed, 41 insertions(+), 39 deletions(-)
 
-> +static int fxl6408_irq_set_type(struct irq_data *d, unsigned int type)
-> +{
-> +       struct fxl6408_chip *chip =3D irq_data_get_irq_chip_data(d);
-> +       u8 mask =3D BIT(irqd_to_hwirq(d));
-> +
-> +       switch (type) {
-> +       case IRQ_TYPE_EDGE_FALLING:
-> +               chip->irq_default_state |=3D mask;
-> +               break;
-> +       case IRQ_TYPE_EDGE_RISING:
-> +               chip->irq_default_state &=3D ~mask;
-> +               break;
-> +       default:
-> +               return -EINVAL;
+diff --git a/kernel/trace/trace_events.c b/kernel/trace/trace_events.c
+index 60720d9236a1..9fa36ea1a4b0 100644
+--- a/kernel/trace/trace_events.c
++++ b/kernel/trace/trace_events.c
+@@ -3496,11 +3496,11 @@ static char *eval_replace(char *ptr, struct trace_eval_map *map, int len)
+ }
+ 
+ static void update_event_printk(struct trace_event_call *call,
+-				struct trace_eval_map *map)
++				struct trace_eval_map **maps, int nr)
+ {
+ 	char *ptr;
+ 	int quote = 0;
+-	int len = strlen(map->eval_string);
++	int i;
+ 
+ 	for (ptr = call->print_fmt; *ptr; ptr++) {
+ 		if (*ptr == '\\') {
+@@ -3531,8 +3531,16 @@ static void update_event_printk(struct trace_event_call *call,
+ 			continue;
+ 		}
+ 		if (isalpha(*ptr) || *ptr == '_') {
+-			if (strncmp(map->eval_string, ptr, len) == 0 &&
+-			    !isalnum(ptr[len]) && ptr[len] != '_') {
++			for (i = 0; i < nr; i++) {
++				struct trace_eval_map *map = maps[i];
++				int len;
++
++				if (*map->eval_string != *ptr)
++					continue;
++				len = strlen(map->eval_string);
++				if (strncmp(map->eval_string, ptr, len) ||
++				    isalnum(ptr[len]) || ptr[len] == '_')
++					continue;
+ 				ptr = eval_replace(ptr, map, len);
+ 				/* enum/sizeof string smaller than value */
+ 				if (WARN_ON_ONCE(!ptr))
+@@ -3544,8 +3552,10 @@ static void update_event_printk(struct trace_event_call *call,
+ 				 * back to back without something in between.
+ 				 * We can skip that something in between.
+ 				 */
+-				continue;
++				break;
+ 			}
++			if (i < nr)
++				continue;
+ 		skip_more:
+ 			do {
+ 				ptr++;
+@@ -3640,33 +3650,12 @@ static char *sanitize_field_type(const char *type)
+ 	return ret;
+ }
+ 
+-static char *find_replacable_eval(const char *type, const char *eval_string,
+-				  int len)
+-{
+-	char *ptr;
+-
+-	if (!eval_string)
+-		return NULL;
+-
+-	ptr = strchr(type, '[');
+-	if (!ptr)
+-		return NULL;
+-	ptr++;
+-
+-	if (!isalpha(*ptr) && *ptr != '_')
+-		return NULL;
+-
+-	if (strncmp(eval_string, ptr, len) != 0)
+-		return NULL;
+-
+-	return ptr;
+-}
+-
+ static void update_event_fields(struct trace_event_call *call,
+-				struct trace_eval_map *map)
++				struct trace_eval_map **maps, int nr)
+ {
+ 	struct ftrace_event_field *field;
+-	const char *eval_string = NULL;
++	struct trace_eval_map *map;
++	int i;
+ 	struct list_head *head;
+ 	int len = 0;
+ 	char *ptr;
+@@ -3676,19 +3665,24 @@ static void update_event_fields(struct trace_event_call *call,
+ 	if (call->flags & TRACE_EVENT_FL_DYNAMIC)
+ 		return;
+ 
+-	if (map) {
+-		eval_string = map->eval_string;
+-		len = strlen(map->eval_string);
+-	}
+-
+ 	head = trace_get_fields(call);
+ 	list_for_each_entry(field, head, link) {
+ 		str = sanitize_field_type(field->type);
+ 		if (!str)
+ 			return;
+ 
+-		ptr = find_replacable_eval(str, eval_string, len);
+-		if (ptr) {
++		ptr = strchr(str, '[');
++		if (ptr && (isalpha(ptr[1]) || ptr[1] == '_')) {
++			ptr++;
++			for (i = 0; i < nr; i++) {
++				map = maps[i];
++				len = strlen(map->eval_string);
++				if (!strncmp(map->eval_string, ptr, len))
++					break;
++			}
++			if (i == nr)
++				goto sanitized;
++
+ 			if (str == field->type) {
+ 				str = kstrdup(field->type, GFP_KERNEL);
+ 				if (WARN_ON_ONCE(!str))
+@@ -3704,6 +3698,7 @@ static void update_event_fields(struct trace_event_call *call,
+ 			}
+ 		}
+ 
++sanitized:
+ 		if (str == field->type)
+ 			continue;
+ 		/*
+@@ -3762,14 +3757,21 @@ void trace_event_update_all(struct trace_eval_map **map, int len, struct module
+ 					last_i = i;
+ 					first = false;
+ 				}
+-				update_event_printk(call, map[i]);
+-				update_event_fields(call, map[i]);
++				/* Keep disjoint runs in their original order. */
++				{
++					int start = i;
++
++					while (i + 1 < len && map[i + 1]->system == last_system)
++						i++;
++					update_event_printk(call, map + start, i - start + 1);
++					update_event_fields(call, map + start, i - start + 1);
++				}
+ 				updated = true;
+ 			}
+ 		}
+ 		/* If not updated yet, update field for sanitizing. */
+ 		if (!updated)
+-			update_event_fields(call, NULL);
++			update_event_fields(call, NULL, 0);
+ 		cond_resched();
+ 	}
+ 	up_write(&trace_event_sem);
+-- 
+2.53.0
 
-Where do you lock the IRQ handler?
-
-> +       }
-> +
-> +       return 0;
-> +}
-
-...
-
-> +{
-> +       struct fxl6408_chip *chip =3D irq_data_get_irq_chip_data(d);
-> +       u8 mask =3D BIT(irqd_to_hwirq(d));
-> +
-> +       if (on) {
-> +               if (!(chip->irq_wake & mask)) {
-> +                       chip->irq_wake |=3D mask;
-> +                       chip->wake_count++;
-> +               }
-> +       } else {
-> +               if (chip->irq_wake & mask) {
-> +                       chip->irq_wake &=3D ~mask;
-> +                       chip->wake_count--;
-> +               }
-> +       }
-> +
-> +       return 0;
-> +}
-
-IRQ core has a reference counting on a wake IIRC. Why do you need all this?
-
-...
-
-> +static int fxl6408_irq_map(struct irq_domain *domain, unsigned int virq,
-> +                          irq_hw_number_t hwirq)
-> +{
-> +       struct fxl6408_chip *chip =3D domain->host_data;
-> +
-> +       irq_set_chip_data(virq, chip);
-> +       irq_set_lockdep_class(virq, &fxl6408_irq_lock_class,
-> +                             &fxl6408_irq_request_class);
-> +       irq_set_chip_and_handler(virq, &fxl6408_irq_chip, handle_simple_i=
-rq);
-> +       irq_set_nested_thread(virq, true);
-> +       irq_set_parent(virq, chip->irq);
-> +       irq_set_noprobe(virq);
-> +
-> +       return 0;
-> +}
-
-Why can't you use the gpio-regmap IRQ domain facilities? Yes, you
-might need the MIchael patch series to be applied for that, but that's
-fine.
-
-...
-
-Can't you split PM amendments to a separate patch?
-
-...
-
-This code reminds me a lot of gpio-pca953x, are you sure this HW is
-too far from that family of I=C2=B2C expanders?
-
---=20
-With Best Regards,
-Andy Shevchenko
