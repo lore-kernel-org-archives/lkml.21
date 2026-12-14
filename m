@@ -1,59 +1,51 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797267587;
-	b=iUZBaaTrnp12wFxaP5loHN2O0ImMikg4cZjLuL4HXhdU1WlDXISHCs/1G94Zs+j/jPhK
-	 RMV3zPfNdt5+AM7JclUvD6YTyysefKtUm9JrFUHRLuUEx8OgVHbKVmRSYbJ7ZHnHY3uGq
-	 UJPomFV/uZYWGpdjdLYQ0ebgTRQAYkK992ge9KObFW7p+RWnVN71OuqAcCRI9+DutokFv
-	 /y0huRYfmwL8S5hK8T0LKyDpqwETyizcZZfLh2ricAapx4890tz97B4EkI0rSjUG+iVQb
-	 A/hvuzAkmkhRR9F4kRRUstf8YrVXc9p/m0i9CY9TDcBTCTRJ5Ir2ZKHNLJVXDyMh+ig==
+	t=1797267595;
+	b=uhaIY3ATeZg+UqkqyS6+6rB4heI22UIz2abJ8vYZKswn/9gzIrkoaB+bqwI2POyElYhK
+	 0wxyfXYntmmnphk5SGrJpGg6mtxCWZgXscQpVBg6YMa0Kgv5nuOppYZ5z3u4C5MkdAPtE
+	 Wf5B1cMW0yO2hbnZ4jUm8+ueiW2EAZfmxprDhFuAnajNrfGdWoXLv6XhMHp9yuGxuA/JA
+	 TbJvXRQRtvk56GidnfJjmgyUiiYI2HfQVS2hTWfcR6wLRNLw24ydwiICSmxNqIgqzR0ZD
+	 v3h6SgGePtEDFC4O+QFolFRObxvqP0nRB2dbNzwXWpX2P50JZ7hIh/ZwU9p9vQSVYEg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797267587;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797267595;
 	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:
-	 Content-Transfer-Encoding:In-Reply-To;
-	bh=oNfcR6o/ibVysoiIdPwru0cEXLCWlp84C8B3NpzW0gQ=;
-	b=mwJroOlTF34Uiuq1BpLT2B5wjvBTqG5EsBmtu/uKMZpHLYCd9yMEvcVR9ju/TEkwbYSH
-	 Jpj5u+HC+ibTNbHRtYyKlLoYxBbFlps3wDeIftazIPpw6ambMRw21XzhhSfoVsOV8lyyz
-	 ryWtXPLJ6lWNHJAkPdcvLOLxVop3/r9LIKQmKdC/06ywJwringBseviuMIlmUnmAfubCM
-	 c3IsoZ15hO7oAnCwZp8ladULhl+bDgKJsbaFbKkZ1VupADfM0v8Oe4/g7FAaPYxJgYvWE
-	 Rp7wTv5gbN//Jh6R2VjBEbpblu4zQWtpTcWrrqlldv8FJaciDKQDn4po0okOXKUpfuw==
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=E3bphvprgJCuoXxQ/pwYHBURn/vtrAUED8arUjeSYbA=;
+	b=xzCDlhsr+FS9bd8JvehDpevLXbsinpxHlzIMy3VlJL3kIChPz1zDoP41PDUghzu4RU4+
+	 nHwTKa35Dq4ejxgaQHObvkGgn+VgHXy7HZZVD9UV7azFSLlTKJZLTKHUZ2EQZSjimJ2Zb
+	 kzuZ4jtWjAnfyEkp+If6t1TZvMdo41eWqSiT2KgyTt2ZW9BSvr2/8g5x1Gj6wxRw6rJMV
+	 4pUmoiOn6h1dlnMJhJG9eCnn9xhfnUhLslO187rx3+Mbp3W0wmQWkvi5juVyrtxbyX+c5
+	 0fBejZdVOrTmzAhQGLUAWu67kleDTmorzwlIJJpd33sKdyqfhyd9mzym6h66FM1G/IQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=VNeE4fOW;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b="gr/VogeA";
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 15DC0606A327;
-	Mon, 14 Dec 2026 16:59:46 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 56D16606A336;
+	Mon, 14 Dec 2026 16:59:55 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=VNeE4fOW
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 3AA9F1F00936;
-	Mon, 14 Dec 2026 16:59:46 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=gr/VogeA
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 6E9271F01565;
+	Mon, 14 Dec 2026 16:59:54 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1797267586;
-	bh=oNfcR6o/ibVysoiIdPwru0cEXLCWlp84C8B3NpzW0gQ=;
+	s=korg; t=1797267595;
+	bh=E3bphvprgJCuoXxQ/pwYHBURn/vtrAUED8arUjeSYbA=;
 	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=VNeE4fOWtc+JTzEu/I/gZDjVZ6Kw3HCeShbt1Jpvb4sp0noZFl2rIfhWyqqQPmFpQ
-	 ghXWLazx5tskuhO53msAn69M63CH6t7gPlsKKvD+n5g4YJXEiRk+n8zAh+StWuTZKE
-	 2RQ3oG48KMrZy2yZmuSSOOv1CAP9Vf7sPCoWqj3c=
-Date: Mon, 14 Dec 2026 17:47:19 +0100
+	b=gr/VogeAuGzcMeva1rORtiTcIyKMBEbSs4yaHUUP6MKdx3hF/OK5I6glRqlTdry/j
+	 gQdu1LlId5bjUd7ZghK6nnPz4HWAd8giO68GaylkOHGR9rFw3BRjIyX490WN15wKle
+	 Zz/GRIAc4UPvpq0+SSO6jtcPCF2OKOxrAu3bmWac=
+Date: Mon, 14 Dec 2026 17:51:48 +0100
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
-To: James Hilliard <james.hilliard1@gmail.com>
-Cc: Jiri Slaby <jirislaby@kernel.org>,
-	Ilpo =?iso-8859-1?Q?J=E4rvinen?= <ilpo.jarvinen@linux.intel.com>,
-	"Chuah, Kim Tatt" <kim.tatt.chuah@intel.com>,
-	Vinod Koul <vkoul@kernel.org>, Andy Shevchenko <andy@kernel.org>,
-	Andy Shevchenko <andriy.shevchenko@linux.intel.com>,
-	Heikki Krogerus <heikki.krogerus@linux.intel.com>,
-	Raul E Rangel <rrangel@chromium.org>, linux-serial@vger.kernel.org,
-	linux-kernel@vger.kernel.org, stable@vger.kernel.org
-Subject: Re: [PATCH v2] serial: 8250_mid: lock RX DMA timeout flushing
-Message-ID: <2026121411-guru-parted-a57f@gregkh>
-References: <20261204-submit-serial-8250-mid-rx-lock-v1-v2-1-7c773895f58d@gmail.com>
- <2026120446-unmanaged-divinely-cd16@gregkh>
- <CADvTj4o4CRQBqARWaJXT6GeDXzUSeZ4z3VUgXSHNTYsPrm-W5g@mail.gmail.com>
- <CADvTj4ocX0HKCQP8BRHGw37s7xCQsiVYF2SLBCrPG8F7tQK=MA@mail.gmail.com>
+To: Elkin Cruz <elkin@google.com>
+Cc: Jiri Slaby <jirislaby@kernel.org>, linuxppc-dev@lists.ozlabs.org,
+	linux-kernel@vger.kernel.org, linux-serial@vger.kernel.org,
+	llvm@lists.linux.dev, irogers@google.com, stable@vger.kernel.org
+Subject: Re: [PATCH] tty: hvc: avoid publishing ERR_PTR or waking NULL
+ hvc_task
+Message-ID: <2026121427-angelic-release-e0f8@gregkh>
+References: <20261208234731.1916602-1-elkin@google.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -63,67 +55,50 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
+Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-Content-Transfer-Encoding: 8bit
-In-Reply-To: <CADvTj4ocX0HKCQP8BRHGw37s7xCQsiVYF2SLBCrPG8F7tQK=MA@mail.gmail.com>
+In-Reply-To: <20261208234731.1916602-1-elkin@google.com>
 
-On Mon, Dec 07, 2026 at 11:23:54AM -0700, James Hilliard wrote:
-> On Fri, Dec 4, 2026 at 1:12 PM James Hilliard <james.hilliard1@gmail.com> wrote:
-> >
-> > On Fri, Dec 4, 2026 at 3:07 AM Greg Kroah-Hartman
-> > <gregkh@linuxfoundation.org> wrote:
-> > >
-> > > <snip>
-> > >
-> > > Wait, why are you sending multiple patches for 8250 that are NOT in a
-> > > series?  What order are you expecting me to apply these in?
-> >
-> > I posted them separately because the two series that build on them
-> > need different fixes. These independent patches actually do not
-> > depend on each other and can be applied in any order.
-> >
-> > The series that depend on them however do require their listed
-> > dependencies to be applied first.
-> >
-> > >
-> > > Here's how they look in my mbox:
-> > >
-> > >    1 N T Dec 04 James Hilliard  (2.4K) [PATCH v2] serial: 8250_mid: lock RX DMA timeout flushing
-> > >    6 N T Dec 04 James Hilliard  (3.5K) [PATCH v2] serial: 8250: release the transmit PM reference on shutdown
-> > >    8 N T Dec 04 James Hilliard  (2.1K) [PATCH v3] serial: 8250: calculate TX length before preparing DMA flow control
-> > >   10 N T Dec 04 James Hilliard  (1.6K) [PATCH v2] serial: 8250: account for partial receive DMA delivery to TTY
-> > >   12 N T Dec 04 James Hilliard  (2.1K) [PATCH v2] serial: 8250: check DMA channel configuration errors
-> > >   13 N T Dec 04 James Hilliard  (7.2K) [PATCH v2] serial: 8250: prevent DMA callbacks from restarting a closing port
-> > >   15 N T Dec 04 James Hilliard  (2.7K) [PATCH v2] serial: 8250: clear RX trigger callbacks when removing a port
-> > >   18 N T Dec 04 James Hilliard  (6.5K) [PATCH v5] serial: 8250_dw: preserve BUSY-safe fractional divisor programming
-> > >
-> > > What's the odds that's the correct order?  (hint, not likely....)
-> >
-> > The order in your mbox works. I checked the posted patches against
-> > tty-next, and any order gives the same result. It's the two later
-> > series that need some of these fixes first: DMA cancellation [0] uses
-> > six of them, and H616/A523 [1] uses the DW divisor and RX trigger
-> > callback fixes.
-> >
-> > [0] https://lore.kernel.org/r/20261204-submit-serial-8250-dma-cancel-v1-v14-0-b691fec8097d@gmail.com/
-> > [1] https://lore.kernel.org/r/20261204-submit-h616-uart-fifo-v1-v10-0-1a9fb4f79635@gmail.com/
-> >
-> > > Please send these as patch series.  Think about the reciever of your
-> > > patches please.
-> >
-> > I didn't think the individual patches needed an ordering note, since
-> > none of the eight conflicts with or depends on another.
-> >
-> > In general when I'm sending patches where there are dependencies
-> > or ordering requirements those will appear in the b4 metadata as
-> > prerequisites and/or in a cover letter or patch notes.
-> >
-> > I didn't put the 8 patches in a series because I didn't want to imply
-> > that they depended on each other or imply that they needed to be
-> > reviewed/applied together or in a specific order.
+On Tue, Dec 08, 2026 at 11:47:31PM +0000, Elkin Cruz wrote:
+> hvc_alloc() uses atomic_inc_not_zero(&hvc_needs_init) so only the first
+> caller invokes hvc_init(), without serializing concurrent or subsequent
+> callers. This exposes two crashes in hvc_kick():
 > 
-> Let me know if you still want me to combine these into a series even
-> though they should apply just fine in any order individually.
+> 1. hvc_init() assigns the return value of kthread_run() directly to the
+>    global hvc_task before checking IS_ERR(), leaving an ERR_PTR() in
+>    hvc_task on failure (or briefly publishing a task that is then
+>    stopped if tty_register_driver() fails). A concurrent hvc_alloc()
+>    (or a later caller after hvc_init() fails, or an interrupt calling
+>    hvc_kick() from virtio_console) then passes an ERR_PTR() or NULL
+>    hvc_task to wake_up_process().
+> 2. While the first hvc_alloc() is still inside hvc_init(), a concurrent
+>    hvc_alloc() skips hvc_init(), registers its console, and can reach
+>    hvc_kick() while hvc_task is still NULL.
+> 
+> Create the kthread unstarted via kthread_create() into a local variable
+> in hvc_init(), publish it with smp_store_release(&hvc_task, task) only
+> after tty_register_driver() succeeds, and then wake it with
+> wake_up_process(task) so khvcd cannot miss a concurrent hvc_kick()
+> wakeup while hvc_task is still NULL (if tty_register_driver() fails,
+> kthread_stop() cleanly terminates the unstarted kthread). In hvc_kick(),
+> order WRITE_ONCE(hvc_kicked, 1) with smp_mb() before loading hvc_task
+> via smp_load_acquire() and checking for NULL so Store-Load reordering
+> cannot stall a wakeup.
+> 
+> Fixes: 3e6c6f630a52 ("Delay creation of khcvd thread")
+> Fixes: f76a1cbed18c ("hvc: ensure hvc_init is only ever called once in hvc_console.c")
+> Cc: stable@vger.kernel.org
+> Signed-off-by: Elkin Cruz <elkin@google.com>
+> ---
+> 
+> I am trying out new Clang static analysis checks for kernel bug
+> classes, and they flagged this code as possibly buggy. The findings
+> were triaged/fixed and commit descriptions were drafted with help of AI,
+> then checked against linux-next (not runtime-tested on hardware).
 
-Yes, they all need to be in a series.
+With the changes here, you have to find, and then test, this on real
+hardware before we can take it.
+
+thanks,
+
+greg k-h
