@@ -1,45 +1,63 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=182.48.54.220
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797258967;
-	b=YxcA8oyOGGPkYb7dmRbcPfw/TLbyRxPkVaA+1d8tS06YSr/U9iepJ7yuM/av3oEA+AA2
-	 euzLEG6tCUHfVPclZaMWTFCcgASo8aLccPDJbTlagkWB96a0pPvlC+h0nCbHxqoR4ZPsB
-	 /cVBRk8mT0GoRRKqGWY+Hqbddr3FqRnLVPTarLelQ/emvdPZJCTAfry4g0oXkQRS+DtwS
-	 hw9jMIwIfw+M79i4nBSl16/zkzZnEip93DM8zSoa97ktnnleiPz01p1J8HkJOgVNpffEc
-	 bErV6E22y9eM0VBa9DlGjp5f4i6ahWkqm1AAfwUpn1sycFb/5XsecVILoTCcUtT3mBw==
+	t=1797258975;
+	b=3+9e1o0N7eKH5ofmeqvRn/PkONxQy7YTsaKRYxZcZOpJ0LRSxizgscAoFIAar2+TSTOQ
+	 xHmCIupYRzDr0MTNnJtMXDOCRxVgEApgZhYOJaAozktsf8sm2l4qDOdP2yrgRSATaQo6X
+	 pB14DLKc3NAtXZ4VF/9ayrgCXoypv3BiVINxVoX4zqGtCDuc0DEaM1yxHruPxD26T45TS
+	 xR59RtElN5Jxex1GBAzRuREY6RcCPWVvhU9MwiNjGOpFvSNmQLTKnNiv+fdp36LFYsOrK
+	 Bs4O6oKtSv3opsK2yQkXHQExKJ52RLhkwKjj3937/Qst4XNkv8kzajalP9OtXzlSsTA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797258967;
-	h=DMARC-Filter:Received:From:To:Cc:Subject:Message-ID:In-Reply-To:
-	 References:Date;
-	bh=fqj2yfMVC/GIJdygdY43WC1yT17B1JgMpgd2llXb7kU=;
-	b=3jQTHT/NBYBTVRI7ezmrZjtonnmuo5hHA5YVTD6HlNYW/QiG4XWvPjmb8WojBazXmiRy
-	 yuH8H9C38vYAiyHvN9gyRyuo/oG0B8NRNML0UsULlYsZ24bwW7xfUkoWvGlANSLGQCTyZ
-	 T1MkiW5g3rryItVjNbCvTyztB2TCctrzhY8c/tdiz3ZfYdDhEgf7duGwZOIk29W0EdJmO
-	 3Clf2D/5e3MGUuZQdSxSiyD8nz/72WMinOIepmm1ZO7QbvvedG6tqxpEArTe9K2rWAK7G
-	 cSZzhofDZyHj/z9Fl0v27Z92DExZ9nycPJoa54bgcO3wgypsB+d6adGzVnvcnxIfL2w==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797258975;
+	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
+	 In-Reply-To:References:X-sashiko-severity:Content-Type:
+	 Content-Transfer-Encoding:MIME-Version;
+	bh=yU7RMYdTkxdj6vxQC6md1ZZrV7FJjmNC5jXM5sWkcAU=;
+	b=ldgCruLZrjLjha4JXC5YU5ULGLAcRhLTMkSfjitx5urqkJjVZBc3aAriIBbqUGvfauSC
+	 uBdV+/UcsFNrbsfYwkwfSMungl9b8h5ZWzsbV5nNVa6tem2MZLhigkY0EIT+wL3SAQ7WX
+	 ifycxWGS6P1RzAMFIbSGi6N1KdQ5VhmSt20ITP3bJpGYI7WSeSsr3CpL5yIKz1RfcHfcF
+	 HR2Uvfw6ySrlrhg7MvyKLFQSWBeOrqJ3dnqH3sp15DRRjTQBzQwmyW/pFiVW8R80HfCKJ
+	 BoB5yi6np+pwQqkd/+b5ZjTfia8noqOXIBHh8oSU8vvC9nr1WF8Blgb00HeKcOnZDAg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=none header.from=snowrabbit.org;
-	spf=pass smtp.mailfrom=snowrabbit.org;
-	arc=none smtp.remote-ip=182.48.54.220
-Received: from bambi.snowrabbit.org (bambi.snowrabbit.org [182.48.54.220])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id E08D9606A68A;
-	Mon, 14 Dec 2026 14:36:05 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E08D9606A68A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=snowrabbit.org
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=snowrabbit.org
-Received: by bambi.snowrabbit.org (Postfix, from userid 3001)
-	id 32348C92FA; Mon, 14 Dec 2026 23:36:05 +0900 (JST)
-From: Showta Ishizaki <zakinko@snowrabbit.org>
-To: Konstantin Komarov <almaz.alexandrovich@paragon-software.com>
-Cc: ntfs3@lists.linux.dev,
-    linux-fsdevel@vger.kernel.org,
-    linux-kernel@vger.kernel.org,
-    linux-doc@vger.kernel.org,
-    Showta Ishizaki <zakinko@snowrabbit.org>
-Subject: [PATCH 2/2] fs/ntfs3: add native_symlink=rel to follow absolute symlinks
-Message-ID: <20261214-ntfs3-symlink-2@snowrabbit.org>
-In-Reply-To: <20261214-ntfs3-symlink-0@snowrabbit.org>
-References: <20261214-ntfs3-symlink-0@snowrabbit.org>
-Date: Mon, 14 Dec 2026 23:36:05 +0900 (JST)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=dwb2r2zJ;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	(No client certificate requested)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CB16C606A327;
+	Mon, 14 Dec 2026 14:36:15 +0000 (UTC)
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=dwb2r2zJ
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id B4FA31F00936;
+	Mon, 14 Dec 2026 14:36:14 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797258975;
+	bh=yU7RMYdTkxdj6vxQC6md1ZZrV7FJjmNC5jXM5sWkcAU=;
+	h=Subject:From:To:Cc:Date:In-Reply-To:References;
+	b=dwb2r2zJ5U5anvF4YXjOGuzYEm90DxC4t8GKNZpOlZ3p0U4JUo6bgg4P/+Eipblm6
+	 SAaHhMYkLKbhxOyVNp4JdDG5m0gLTyeC1U6IAJX8CW2xksQjeo+B8gxyI7Azxw1IqI
+	 4B7YKx4FBo1cFY4dAkAG4JZiR68uQtsuI1DIFY/tPdY5vI7ayAOtNxapaS/WJzw2FK
+	 chqyG8rIq116OZAHnS0rEMZskGstavyH98XhO4LtCUysRtCF8pLOpPCcKRXVf6+PxW
+	 XbO92qwDtcS8Q4aEkhq/j0pWrWecz0sQa+SVtXPKqAUv+oCZrN5U+qln8jRlGePie5
+	 FSmeh1QxEaOWQ==
+Subject: Re: [PATCH net] net: stmmac: dwmac-tegra: Disable clocks if reset
+ deassert fails in resume
+From: netdev-bot+sashiko@kernel.org
+To: shyckless@gmail.com
+Cc: maxime.chevallier@bootlin.com, edumazet@kernel.org, andrew+netdev@lunn.ch,
+ p.zabel@pengutronix.de, pabeni@redhat.com, mcoquelin.stm32@gmail.com,
+ kuba@kernel.org, jonathanh@nvidia.com, thierry.reding@kernel.org,
+ davem@davemloft.net, alexandre.torgue@foss.st.com,
+ linux-arm-kernel@lists.infradead.org, linux-kernel@vger.kernel.org,
+ linux-tegra@vger.kernel.org, linux-stm32@st-md-mailman.stormreply.com,
+ james.hilliard1@gmail.com, netdev@vger.kernel.org
+Date: Mon, 14 Dec 2026 14:36:14 +0000
+Message-ID: <179725897422.3136.14641696732595368036@kernel.org>
+In-Reply-To: <20261210-dwmac-tegra-v1-1-59cafddab58b@gmail.com>
+References: <20261210-dwmac-tegra-v1-1-59cafddab58b@gmail.com>
+X-sashiko-severity: Medium
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 8bit
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -48,181 +66,111 @@ List-Subscribe: <mailto:linux-kernel+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
+MIME-Version: 1.0
 
-A symlink that Windows made to a full path, T:\dir, reads back as
-T:/dir and cannot be followed.  A junction has the same kind of target,
-and ntfs_translate_junction() already turns that into a path relative
-to the link.
+Thank you for your contribution! Sashiko AI review found 1 potential
+issue(s) to consider.
 
-Add the mount option native_symlink=raw|rel, named as in fs/ntfs.  With
-"rel", a symlink without SYMLINK_FLAG_RELATIVE whose target starts with
-a drive letter is translated the same way (MS-FSCC 2.1.2.4).  "raw" is
-the default and leaves readlink() as it is, so a link made on Linux to
-C:/x still reads back as it was written.  Junctions are translated with
-either value, as before.
+Critical: 0 · High: 0 · Medium: 1 · Low: 0
 
-On a volume made on Windows Server 2025, symlinks to T:\src\target_dir
-and T:\src\small read back as T:/src/target_dir and T:/src/small and
-gave ENOENT.  With native_symlink=rel they read back as
-./../src/target_dir and ./../src/small and can be followed.  A relative
-symlink reads the same with both values.  Without the option, 43
-symlinks made on Linux, C:/x among them, read back as written.
+If you believe none of the issues are legitimate, please reply to each
+issue of Medium severity or higher and explain why the AI is wrong.
+If any of them are legitimate and you plan to respin, please let patchwork
+know by including "pw-bot: cr" as a separate line at the end of your reply
+(one such reply per series is enough).
 
-Signed-off-by: Showta Ishizaki <zakinko@snowrabbit.org>
----
- Documentation/filesystems/ntfs3.rst |  8 +++++++
- fs/ntfs3/inode.c                    | 33 ++++++++++++++++++++++++++---
- fs/ntfs3/ntfs_fs.h                  |  1 +
- fs/ntfs3/super.c                    | 19 +++++++++++++++++
- 4 files changed, 58 insertions(+), 3 deletions(-)
+- [Medium] The patch adds clk_bulk_disable_unprepare() to the
+  reset_control_deassert() failure path of tegra_mgbe_resume()…
 
-diff --git a/Documentation/filesystems/ntfs3.rst b/Documentation/filesystems/ntfs3.rst
-index e1d86dcc3..e79a6b940 100644
---- a/Documentation/filesystems/ntfs3.rst
-+++ b/Documentation/filesystems/ntfs3.rst
-@@ -124,6 +124,14 @@ this table marked with no it means default is without **no**.
-        Creating a file together with a stream in a single call, and
-        renaming a stream, are not supported. Enabled by default.
- 
-+   * - native_symlink=
-+     - How readlink() gives the target of a symlink made by Windows to a
-+       full path on a drive, such as C:\\dir. With ``raw``, the default, it
-+       is given as it is stored, C:/dir, which cannot be followed. With
-+       ``rel`` it is given as a path relative to the link, on the
-+       assumption that the drive is this volume, as is always done for
-+       junctions.
-+
-    * - nocase
-      - Perform file name lookups case-insensitively.
- 
-diff --git a/fs/ntfs3/inode.c b/fs/ntfs3/inode.c
-index c1ae02774..c5eec4a19 100644
---- a/fs/ntfs3/inode.c
-+++ b/fs/ntfs3/inode.c
-@@ -2057,7 +2057,8 @@ void ntfs_evict_inode(struct inode *inode)
- /*
-  * ntfs_translate_junction
-  *
-- * Translate a Windows junction target to the Linux equivalent.
-+ * Translate the target of a Windows junction, or of a symlink to a path
-+ * on a drive, to the Linux equivalent.
-  * On junctions, targets are always absolute (they include the drive
-  * letter). We have no way of knowing if the target is for the current
-  * mounted device or not so we just assume it is.
-@@ -2237,6 +2238,27 @@ static int ntfs_strip_nt_prefix(char *name, int len)
- 	return len - prefix_len;
- }
- 
-+/*
-+ * ntfs_symlink_on_drive - Is a symlink target a full path on a drive?
-+ * @rp:		reparse data of the link.
-+ * @target:	link target, already with '\' turned into '/'.
-+ *
-+ * MS-FSCC 2.1.2.4: without SYMLINK_FLAG_RELATIVE the target is a full
-+ * path name.  Windows writes it with a drive letter, as in C:/dir, which
-+ * means nothing on this side.  A full path without a drive letter, such
-+ * as a UNC name, is not one of these.
-+ */
-+static bool ntfs_symlink_on_drive(const struct REPARSE_DATA_BUFFER *rp,
-+				  const char *target)
-+{
-+	if (rp->ReparseTag != IO_REPARSE_TAG_SYMLINK)
-+		return false;
-+	if (le32_to_cpu(rp->SymbolicLinkReparseBuffer.Flags) &
-+	    SYMLINK_FLAG_RELATIVE)
-+		return false;
-+	return ntfs_path_on_drive(target);
-+}
-+
- static noinline int ntfs_readlink_hlp(const struct dentry *link_de,
- 				      struct inode *inode, char *buffer,
- 				      int buflen)
-@@ -2368,8 +2390,13 @@ static noinline int ntfs_readlink_hlp(const struct dentry *link_de,
- 	if (nt_path)
- 		err = ntfs_strip_nt_prefix(buffer, err);
- 
--	/* If this is a junction, translate the link target. */
--	if (rp->ReparseTag == IO_REPARSE_TAG_MOUNT_POINT)
-+	/*
-+	 * If this is a junction, translate the link target.  With
-+	 * native_symlink=rel, also that of a symlink to a path on a drive.
-+	 */
-+	if (rp->ReparseTag == IO_REPARSE_TAG_MOUNT_POINT ||
-+	    (sbi->options->native_symlink_rel &&
-+	     ntfs_symlink_on_drive(rp, buffer)))
- 		err = ntfs_translate_junction(sb, link_de, buffer, err, buflen);
- 
- out:
-diff --git a/fs/ntfs3/ntfs_fs.h b/fs/ntfs3/ntfs_fs.h
-index d5cc19cf4..b5ce93e3f 100644
---- a/fs/ntfs3/ntfs_fs.h
-+++ b/fs/ntfs3/ntfs_fs.h
-@@ -114,6 +114,7 @@ struct ntfs_mount_options {
- 	unsigned delalloc : 1; /* delay allocation. */
- 	unsigned ads : 1; /* ads support. */
- 	unsigned ugm : 1; /* store user/group/mode in xattr. */
-+	unsigned native_symlink_rel : 1; /* Translate absolute symlinks. */
- };
- 
- /* Special value to unpack and deallocate. */
-diff --git a/fs/ntfs3/super.c b/fs/ntfs3/super.c
-index 29aabdc8a..09ef5ff48 100644
---- a/fs/ntfs3/super.c
-+++ b/fs/ntfs3/super.c
-@@ -259,6 +259,17 @@ static void put_mount_options_rcu(struct rcu_head *head)
- 	put_mount_options(container_of(head, struct ntfs_mount_options, rcu));
- }
- 
-+enum {
-+	NATIVE_SYMLINK_RAW,
-+	NATIVE_SYMLINK_REL,
-+};
-+
-+static const struct constant_table ntfs_native_symlink_enums[] = {
-+	{ "raw",	NATIVE_SYMLINK_RAW },
-+	{ "rel",	NATIVE_SYMLINK_REL },
-+	{}
-+};
-+
- enum Opt {
- 	Opt_uid,
- 	Opt_gid,
-@@ -285,6 +296,7 @@ enum Opt {
- 	Opt_ads_bool,
- 	Opt_ugm,
- 	Opt_ugm_bool,
-+	Opt_native_symlink,
- 	Opt_err,
- };
- 
-@@ -315,6 +327,8 @@ static const struct fs_parameter_spec ntfs_fs_parameters[] = {
- 	fsparam_bool("ads",		Opt_ads_bool),
- 	fsparam_flag("ugm",		Opt_ugm),
- 	fsparam_bool("ugm",		Opt_ugm_bool),
-+	fsparam_enum("native_symlink",	Opt_native_symlink,
-+		     ntfs_native_symlink_enums),
- 	{}
- };
- // clang-format on
-@@ -461,6 +475,9 @@ static int ntfs_fs_parse_param(struct fs_context *fc,
- 	case Opt_ugm_bool:
- 		opts->ugm = result.boolean;
- 		break;
-+	case Opt_native_symlink:
-+		opts->native_symlink_rel = result.uint_32 == NATIVE_SYMLINK_REL;
-+		break;
- 	default:
- 		/* Should not be here unless we forget add case. */
- 		return -EINVAL;
-@@ -850,6 +867,8 @@ static int ntfs_show_options(struct seq_file *m, struct dentry *root)
- 		seq_puts(m, ",delalloc");
- 	if (opts->ads)
- 		seq_puts(m, ",ads");
-+	if (opts->native_symlink_rel)
-+		seq_puts(m, ",native_symlink=rel");
- 
- 	return 0;
- }
+--
+
+net: stmmac: dwmac-tegra: Disable clocks if reset deassert fails in resume
+
+This patch adds a clk_bulk_disable_unprepare() call to the error path in
+tegra_mgbe_resume() that runs when reset_control_deassert() fails. It
+follows the cleanup already done on the TX lane timeout and
+stmmac_resume() failure paths.
+
+> diff --git a/drivers/net/ethernet/stmicro/stmmac/dwmac-tegra.c b/drivers/net/ethernet/stmicro/stmmac/dwmac-tegra.c
+> index f786b6ce4480a..102faa960d0ca 100644
+> --- a/drivers/net/ethernet/stmicro/stmmac/dwmac-tegra.c
+> +++ b/drivers/net/ethernet/stmicro/stmmac/dwmac-tegra.c
+> @@ -79,8 +79,10 @@ static int __maybe_unused tegra_mgbe_resume(struct device *dev)
+>  		return err;
+>  
+>  	err = reset_control_deassert(mgbe->rst_mac);
+> -	if (err < 0)
+> +	if (err < 0) {
+> +		clk_bulk_disable_unprepare(ARRAY_SIZE(mgbe_clks), mgbe->clks);
+
+[Severity: Medium]
+Can this cause the MGBE clocks to be disabled twice?
+
+If the resume callback fails, device_resume() in drivers/base/power/main.c
+has already cleared dev->power.is_suspended. It logs the error, and the
+device stays bound and is treated as resumed. Nothing in the driver
+records that the clocks are now off.
+
+On the next system suspend, tegra_mgbe_suspend() disables the clocks
+again without checking their state:
+
+tegra_mgbe_suspend() {
+	err = stmmac_suspend(dev);
+	if (err)
+		return err;
+
+	clk_bulk_disable_unprepare(ARRAY_SIZE(mgbe_clks), mgbe->clks);
+	...
+}
+
+tegra_mgbe_remove() does the same on unbind:
+
+tegra_mgbe_remove() {
+	clk_bulk_disable_unprepare(ARRAY_SIZE(mgbe_clks), mgbe->clks);
+
+	stmmac_pltfr_remove(pdev);
+}
+
+Before this patch, a failed deassert left the enable and prepare counts
+at 1. The next suspend or remove() brought them back to 0, so the counts
+stayed balanced.
+
+With this patch, the error path already drops the counts to 0. The later
+suspend or remove() would then hit these warnings in drivers/clk/clk.c
+for every entry in mgbe_clks:
+
+clk_core_disable():
+	if (WARN(core->enable_count == 0, "%s already disabled\n", core->name))
+		return;
+
+clk_core_unprepare():
+	if (WARN(core->prepare_count == 0, "%s already unprepared\n", core->name))
+		return;
+
+netif_running() is also still true at that point. So the next
+tegra_mgbe_suspend()->stmmac_suspend() would access MAC and DMA registers
+(stmmac_stop_all_dma(), stmmac_mac_set() or stmmac_pmt()) while the clocks
+are gated.
+
+The commit message says:
+
+    The later error paths in the same function (the TX lane timeout and a
+    failed stmmac_resume()) already call clk_bulk_disable_unprepare(), so
+    the clocks stay enabled only on this one path.
+
+Don't those two paths have the same problem with tegra_mgbe_suspend() and
+tegra_mgbe_remove()? If so, this patch copies that pattern and adds a
+third path into it.
+
+Would it make sense to track whether the clocks are enabled? Another
+option would be for suspend() and remove() to skip the disable after a
+failed resume.
+
+>  		return err;
+> +	}
+>  
+>  	/* Enable common interrupt at wrapper level */
+>  	writel(MAC_SBD_INTR, mgbe->regs + MGBE_WRAP_COMMON_INTR_ENABLE);
+
 -- 
-2.54.0 (Apple Git-157)
-
+Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261210-dwmac-tegra-v1-1-59cafddab58b%40gmail.com
