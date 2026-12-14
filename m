@@ -1,105 +1,59 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.216.44
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797216030;
-	b=qur3zxHIgJ7IAZIheUw+a4ilEbLmBKG39FBwn+v+KDyZEpvgBvpaAhBS6tdGpnqx3Ylx
-	 PAOXQhfH6HpcSkpMLAKNTdLwEtcIVglwVgR+ZoJ9LPFKZGJczImnYYTNUDJI4YCl8Pnlm
-	 4yU3/JPCATA/bnYFICULzlKxp6hN9aZvYcXIru3cgnhJP/leFt7oXTlUN9+lyfOG7YzY1
-	 ADtb1oMbK1FT7lQKHxy/nUllKkXMu6VeAshcYUP2U1Z2KN5fmuClKAmZwtuV0Qu4AovsN
-	 jv2kNZdvCSDUc9W91WeZR5xbADfRAiVp6iuXvwoSZWHbjW0pCdY2qBv3yUa5nPizbzQ==
+	t=1797216081;
+	b=pv8OgIsEgoqlTqRjKcCD4Qat9gL3M4A+aczrtJ1iFkKGFr+hk9RNW4zcVgPb0AKPCX1F
+	 fttDICWpy9vt+WS5Cn9sR+DEDAS0GosmtmSphwhnuCJxG2R2ddU+T7geAEgHktVnZopWa
+	 Fi/SmTPthSNlO2CxzSIn3ZeROCvdfWjx9+Z4dCoHrlQy6Zp71km8ODoRdl8PyZef/KotX
+	 77oz6kXWsc+9PeDRWRp9JnaVMtk437V7K6KZ8QGEWuc/+pkaQi7tCXcx9XulQmBPeWwA5
+	 IVCGiS6UCO1IFCm3yrLtwAAbpc8alQsGWPJR3Hqtfx84f2cE63oFkOWuyfspfEBqgwg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797216030;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Date:From:To:CC:Subject:User-Agent:In-Reply-To:References:Message-ID:
-	 MIME-Version:Content-Type:Content-Transfer-Encoding;
-	bh=3aeZU5V/XO73XwvJDvn1mRasbwOedCbg0FCYumXjLKA=;
-	b=pm1lu6DYstIpAPm0Lmyy7JkRx6C8DkyZs6BM0XaUSYc/4EeMrRqN2ypGFjOavCz1L8h2
-	 AaUxCXTRdm1Wjk+djzJKQ42dXzVaLh1cVCKFsz6H6nx2TI07VbrszoWqS9YG18lz+zWqT
-	 x4YasMlZwnFNc+q9+9uTrEx6K2IcnVsEdpvOpU30Go6UQoW46YVKAPd/qJnDmePOpyt5i
-	 Y2+NaNiv5wDopUDb0F1bJBvZxUMVEj7QWTZtbVVtJlCoYB2Pm+9mLDaTk5DdhHrTqsvvZ
-	 ITVzh+eYxfzE4YV0l9h2PoRSTgPjS/z/OzRTn1+YsYNp1TgrEeOgYU0kVfqIas2w2+A==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797216081;
+	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
+	 In-Reply-To:References:X-sashiko-severity:Content-Type:
+	 Content-Transfer-Encoding:MIME-Version;
+	bh=xIGxC/1c7IoqidkAcl02Et4TsOA/0dbyHv4d0/brB3c=;
+	b=cOOAMQZr8qKnHPLaLLq0Gen4zE4bhFvkGWj/4c1FWP0pBCLvuTV9idLON6m+QtoAXptW
+	 NILtXCeYh+wrNXTw7iX+6pAzujxBAafvseEPnDpKSFbADXAu4kKaGu1SDum6wbWG8RU+T
+	 XewOZKPDxrHshXOP3CCWDegYanD8zou+/4QW9u9Snx3upyKjEJT6rE8fhVCAkJbf9xWRq
+	 zL3pyIBvgTvYZSinvrxEZrsYVsxtvYwpaMxNmkaSvpMuoyKkVrQak054uLw8C7JeQ2q73
+	 i74Vf3vvK+ipigIpzd7x0/N3Gd989SuxWP1uOsSjMdhnAR0Z3dH3JjDmKHJq7bFoqXw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b="cagwqE/d";
-	arc=none smtp.remote-ip=209.85.216.44
-Received: from mail-pj1-f44.google.com (mail-pj1-f44.google.com [209.85.216.44])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=DiszA65A;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4E2C5606A329
-	for <linux-kernel@vger.kernel.org>; Mon, 14 Dec 2026 02:40:30 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4E2C5606A329
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E89E8606A31D;
+	Mon, 14 Dec 2026 02:41:20 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=cagwqE/d
-Received: by mail-pj1-f44.google.com with SMTP id 98e67ed59e1d1-3b47c8930efso326490a91.1
-        for <linux-kernel@vger.kernel.org>; Sun, 13 Dec 2026 18:40:30 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797216030; x=1797820830; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:mime-version:message-id
-         :references:in-reply-to:user-agent:subject:cc:to:from:date:from:to
-         :cc:subject:date:message-id:reply-to:content-type;
-        bh=3aeZU5V/XO73XwvJDvn1mRasbwOedCbg0FCYumXjLKA=;
-        b=cagwqE/dZoWdxdUWv+B5R+Wxmwx2ZY2OX5ngTpEd8HsH2Q5OCJnCPHGoZgINP2hp02
-         xRZOTyzFuWUcqitA8xj/ENpLMrh4veHjBcjEzpR7ei4JaMnPm1ErsyHuGxwrfHj45p80
-         nxxS8JKyVOSrGyANfQPoAZMmGbYrqQbjZ50HK7+b8vmP3W1uYLdCckgZgZ1JHRqF3zR4
-         umN6MncTtcB0R2ZMTsjgEeQEDIE8tqHBJH1WRp3gX8oF8QRHjo8hYK2OW464iDL/JbGP
-         iRIzF6KIcIl2KjD+GIjB7ZJTJgLH08cXRvtuLSGBRiQM/68+jsKDJMCT/IYXAFCBMa6m
-         WpHA==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797216030; x=1797820830;
-        h=content-transfer-encoding:content-type:mime-version:message-id
-         :references:in-reply-to:user-agent:subject:cc:to:from:date:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=3aeZU5V/XO73XwvJDvn1mRasbwOedCbg0FCYumXjLKA=;
-        b=h5U3eEeEHeAiR00fH46pl9NxF42fPLCvNYzqjn8dhuNbjqG/axaVkcNE9p0ToBOCAQ
-         do3tsA0wKwDJNNXNdN9y0FVtGZwKekmUkVOTzbfFqEE505g5HGW2zm3JvZrPYxsrEkW7
-         Hr5mQY0hJ74K+ry0VD73fgFePfhw/mBuZ7Vm0O5ki0J2cNvoT5dYKRcZtnHfgIHWOYEJ
-         dmQFQttG9TGUhAgCuhKV9+QmYE3h+VLnfSFhh5OIpen27ZGDfULh44mSo3DLGS7LTgET
-         x/N8FgI7k/D/Uppz/VKscPZoo+73+CeHYhz/ZXcDCRdNfSSpfWAVKh4czvVhlFPsENio
-         MR2A==
-X-Forwarded-Encrypted: i=1; AL+hErEVf3z3Sk+wNvV8osn6MTuud9QE4+Gca1GIHqicfNGW4Z05fhvKQySI0pjmmBCNyJoOjK2pHEW0QICmEOg=@vger.kernel.org
-X-Gm-Message-State: AB4q+uFEJgXG9FSXfbZLxEKfTP7XQazpiGz9U/oeQw328S8U+e3zrPqY
-	dod6nZVYBXmHhUEAIE8/fX0oKY1wN9CIO/l8uiXwO+FlmkhhY0AChg9/
-X-Gm-Gg: AZFdTZdSkUcW7/Al4LT4A0LrfDqd2ot/UWsmXGIqtoo+BbgTbIAX2n+50nJE9ELUeW8
-	ovzIRq/mtlTH8XG4kSymQRPg8Y+s5BxXYZxI+eV6ObVzpgNiYgx/CGrecs4bJQNIBYpNklEvL2G
-	jce16/2Jv1NEbS1mb2gOV/8JErReHziZNLiT6SMaLmOJFeOLheSFu+iCLu+PQuxEZojogiLnICi
-	eYxlGNIVQjjgyiii8P3C2mVo5QMcWHYdhc7VtKQvJ0wXeTG6LH2fEws6oFsTL+N84exLojiTLBc
-	gtfpRExX/0doQahwd63PuhfrSXUffKdKh5l3vxw5eBvkMu24rORg3dNU06l47O21zn2/avwihF/
-	RfOkDIDRM1DxiCOiR/yEsKvMBGQAMIAZ+/Xo+q/0oKmiusgWSsfeDQ6xpbKt8Qkp2hvNbhJMKYP
-	1fPty3SW+q5tQePAceD8iQtdD5OMFq/zGyK3k11sGlWuxlp7oOs9pu173NaxGW/EwdtnxOW4fH9
-	KbDjG3N6oz1IOkxb05WBfe/RuW9iyPvtUAuOxs7DBxmA9V4HnfQTH2M7BfPr2F6eVf1EQX+aSKe
-	RbilEQKcLk32NOUohDVgoVxSLBYCLgWo/FIRJPE=
-X-Received: by 2002:a17:90b:3b44:b0:3b4:9d6:5be1 with SMTP id 98e67ed59e1d1-3b8c95b1b59mr11868887a91.4.1797216029650;
-        Sun, 13 Dec 2026 18:40:29 -0800 (PST)
-Received: from ehlo.thunderbird.net ([66.23.165.139])
-        by smtp.gmail.com with ESMTPSA id d2e1a72fcca58-8ea448ad718sm2180710b3a.11.2026.12.13.18.40.28
-        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
-        Sun, 13 Dec 2026 18:40:29 -0800 (PST)
-Date: Mon, 14 Dec 2026 10:40:24 +0800
-From: Adam Azuddin <azuddinadam@gmail.com>
-To: gollusciolorenzo@gmail.com,
- Lorenzo Golluscio via B4 Relay <devnull+gollusciolorenzo.gmail.com@kernel.org>,
- Rob Clark <robin.clark@oss.qualcomm.com>,
- Dmitry Baryshkov <lumag@kernel.org>, Abhinav Kumar <abhinav.kumar@linux.dev>,
- Jessica Zhang <jesszhan0024@gmail.com>, Sean Paul <sean@poorly.run>,
- Marijn Suijten <marijn.suijten@somainline.org>,
- David Airlie <airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>
-CC: Loic Poulain <loic.poulain@oss.qualcomm.com>,
- Konrad Dybcio <konradybcio@kernel.org>,
- Bjorn Andersson <andersson@kernel.org>, linux-arm-msm@vger.kernel.org,
- dri-devel@lists.freedesktop.org, freedreno@lists.freedesktop.org,
- linux-kernel@vger.kernel.org, stable@vger.kernel.org,
- Lorenzo Golluscio <gollusciolorenzo@gmail.com>
-Subject: =?US-ASCII?Q?Re=3A_=5BPATCH=5D_drm/msm/dsi/phy=3A_Unprepa?=
- =?US-ASCII?Q?re_iface_clock_across_system_suspend?=
-User-Agent: Thunderbird for Android
-In-Reply-To: <20261213-drm-msm-dsi-phy-s2idle-iface-clk-v1-1-b5069d3abf52@gmail.com>
-References: <20261213-drm-msm-dsi-phy-s2idle-iface-clk-v1-1-b5069d3abf52@gmail.com>
-Message-ID: <9C524CA4-FE97-46C7-B497-52C16317A028@gmail.com>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=DiszA65A
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id D45BC1F00936;
+	Mon, 14 Dec 2026 02:41:19 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797216080;
+	bh=xIGxC/1c7IoqidkAcl02Et4TsOA/0dbyHv4d0/brB3c=;
+	h=Subject:From:To:Cc:Date:In-Reply-To:References;
+	b=DiszA65AHCiTOy/5sNVgAePfDMxootCUC+qRovTEvTrUQ3nV9r194nixJq3FH8Fny
+	 CAUkNHmE+t83CD5Hg1CgjgglFWMLcS6wK7li2WO1GIYSvuPPL5ieotP2KIFL84B4WR
+	 La+BbVL2z67QIzMwENZlju/Xi9uNyhN+jCYtYrNTub8cKkPZWWYKRHD/fCX9f/Ai7V
+	 /0DzjEjmQiAMqLXEW8/xslvbb+RLaFjPy4MnPBEA73Iie3BR26WOQJZuOcKR90tCd/
+	 +ROiOJvIjMXH8lkaCvRpp5ARo2ittKpekY8gLrkv4fbwNW1YU9GRc4P2axhqVqXIzw
+	 M4iavoNR8Dn2w==
+Subject: Re: [PATCH net-next v1] r8169: use new Tx descriptor format for TSO
+ on RTL8127A
+From: netdev-bot+sashiko@kernel.org
+To: javen_xu@realsil.com.cn
+Cc: hkallweit1@gmail.com, nic_swsd@realtek.com, andrew+netdev@lunn.ch,
+ davem@davemloft.net, edumazet@google.com, kuba@kernel.org, pabeni@redhat.com,
+ horms@kernel.org, netdev@vger.kernel.org, linux-kernel@vger.kernel.org
+Date: Mon, 14 Dec 2026 02:41:19 +0000
+Message-ID: <179721607936.3136.11540311377688024527@kernel.org>
+In-Reply-To: <20261210020726.607-1-javen_xu@realsil.com.cn>
+References: <20261210020726.607-1-javen_xu@realsil.com.cn>
+X-sashiko-severity: Medium
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 8bit
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -109,243 +63,147 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain;
- charset=utf-8
-Content-Transfer-Encoding: quoted-printable
 
-On 14 December 2026 6:44:41=E2=80=AFam MYT, Lorenzo Golluscio via B4 Relay =
-<devnull+gollusciolorenzo=2Egmail=2Ecom@kernel=2Eorg> wrote:
->From: Lorenzo Golluscio <gollusciolorenzo@gmail=2Ecom>
->
->Commit 0b3ccb76b95b ("drm/msm/dsi: Fix 14nm DSI PHY PLL Lock issue") move=
-d
->the DSI PHY "iface" clock to pm_clk so CCF runtime PM toggles it before
->PLL clock operations without acquiring prepare_lock=2E
->
->Because pm_clk_add() prepares the clock at probe and pm_clk_suspend() onl=
-y
->calls clk_disable(), the iface clock stays prepared across system suspend=
-=2E
->On Qualcomm RPMh platforms (such as SM8750), disp_cc_mdss_ahb_clk descend=
-s
->from bi_tcxo, so keeping it prepared pins RPMh xo=2Elvl at 3 throughout
->s2idle and blocks XO shutdown and deep sleep states=2E
->
->Manage the iface clock directly instead of using pm_clk:
->- Prepare iface_clk once at probe (with a devm cleanup action) and keep
->  runtime PM callbacks spinlock-only (clk_enable()/clk_disable()) so CCF
->  provider runtime PM cannot deadlock on prepare_lock=2E
->- In LATE_SYSTEM_SLEEP_PM_OPS, call pm_runtime_force_suspend() and
->  unprepare iface_clk on suspend, and re-prepare it before
->  pm_runtime_force_resume() on resume=2E
->
->Tested on OnePlus Pad 3 (SM8750): bi_tcxo drops to zero prepared consumer=
-s
->(xo=2Elvl=3D0) during s2idle across repeated suspend/resume cycles=2E
->
->Fixes: 0b3ccb76b95b ("drm/msm/dsi: Fix 14nm DSI PHY PLL Lock issue")
->Cc: stable@vger=2Ekernel=2Eorg
->Signed-off-by: Lorenzo Golluscio <gollusciolorenzo@gmail=2Ecom>
->---
->Tooling note: AI assistance was used during root-cause audit and patch
->drafting; all changes, cross-config build checks, and runtime s2idle
->verification on OnePlus Pad 3 (SM8750) were reviewed and verified by me=
-=2E
->---
-> drivers/gpu/drm/msm/dsi/phy/dsi_phy=2Ec | 94 +++++++++++++++++++++++++++=
-++++----
-> drivers/gpu/drm/msm/dsi/phy/dsi_phy=2Eh |  2 +
-> 2 files changed, 85 insertions(+), 11 deletions(-)
->
->diff --git a/drivers/gpu/drm/msm/dsi/phy/dsi_phy=2Ec b/drivers/gpu/drm/ms=
-m/dsi/phy/dsi_phy=2Ec
->index a14e71d8c=2E=2Eef3ecaf99 100644
->--- a/drivers/gpu/drm/msm/dsi/phy/dsi_phy=2Ec
->+++ b/drivers/gpu/drm/msm/dsi/phy/dsi_phy=2Ec
->@@ -3,9 +3,9 @@
->  * Copyright (c) 2015, The Linux Foundation=2E All rights reserved=2E
->  */
->=20
->+#include <linux/clk=2Eh>
-> #include <linux/clk-provider=2Eh>
-> #include <linux/platform_device=2Eh>
->-#include <linux/pm_clock=2Eh>
-> #include <linux/pm_runtime=2Eh>
-> #include <dt-bindings/phy/phy=2Eh>
->=20
->@@ -610,6 +610,16 @@ static int dsi_phy_get_id(struct msm_dsi_phy *phy)
-> 	return -EINVAL;
-> }
->=20
->+static void dsi_phy_unprepare_iface_clk(void *data)
->+{
->+	struct msm_dsi_phy *phy =3D data;
->+
->+	if (phy->iface_prepared) {
->+		clk_unprepare(phy->iface_clk);
->+		phy->iface_prepared =3D false;
->+	}
->+}
->+
-> static int dsi_phy_driver_probe(struct platform_device *pdev)
-> {
-> 	struct msm_dsi_phy *phy;
->@@ -682,18 +692,25 @@ static int dsi_phy_driver_probe(struct platform_dev=
-ice *pdev)
->=20
-> 	platform_set_drvdata(pdev, phy);
->=20
->+	phy->iface_clk =3D devm_clk_get(dev, "iface");
->+	if (IS_ERR(phy->iface_clk))
->+		return dev_err_probe(dev, PTR_ERR(phy->iface_clk),
->+				     "Unable to get iface clk\n");
->+
->+	ret =3D clk_prepare(phy->iface_clk);
->+	if (ret)
->+		return dev_err_probe(dev, ret,
->+				     "Unable to prepare iface clk\n");
->+
->+	phy->iface_prepared =3D true;
->+	ret =3D devm_add_action_or_reset(dev, dsi_phy_unprepare_iface_clk, phy)=
-;
->+	if (ret)
->+		return ret;
->+
-> 	ret =3D devm_pm_runtime_enable(dev);
-> 	if (ret)
-> 		return ret;
->=20
->-	ret =3D devm_pm_clk_create(dev);
->-	if (ret)
->-		return ret;
->-
->-	ret =3D pm_clk_add(dev, "iface");
->-	if (ret < 0)
->-		return dev_err_probe(dev, ret, "Unable to get iface clk\n");
->-
-> 	if (phy->cfg->ops=2Epll_init) {
-> 		ret =3D phy->cfg->ops=2Epll_init(phy);
-> 		if (ret)
->@@ -710,8 +727,63 @@ static int dsi_phy_driver_probe(struct platform_devi=
-ce *pdev)
-> 	return 0;
-> }
->=20
->+/*
->+ * DSI PHY is a clock provider whose PLL clocks trigger runtime PM on th=
-is
->+ * device under CCF's prepare_lock=2E Keep runtime PM callbacks spinlock=
--only
->+ * and drop the prepare count only across late system suspend so parent =
-RPMh
->+ * clocks such as BI_TCXO can enter low-power states during s2idle=2E
->+ */
->+static int dsi_phy_runtime_suspend(struct device *dev)
->+{
->+	struct msm_dsi_phy *phy =3D dev_get_drvdata(dev);
->+
->+	clk_disable(phy->iface_clk);
->+
->+	return 0;
->+}
->+
->+static int dsi_phy_runtime_resume(struct device *dev)
->+{
->+	struct msm_dsi_phy *phy =3D dev_get_drvdata(dev);
->+
->+	return clk_enable(phy->iface_clk);
->+}
->+
->+static int dsi_phy_suspend(struct device *dev)
->+{
->+	struct msm_dsi_phy *phy =3D dev_get_drvdata(dev);
->+	int ret;
->+
->+	ret =3D pm_runtime_force_suspend(dev);
->+	if (ret)
->+		return ret;
->+
->+	if (phy->iface_prepared) {
->+		clk_unprepare(phy->iface_clk);
->+		phy->iface_prepared =3D false;
->+	}
->+
->+	return 0;
->+}
->+
->+static int dsi_phy_resume(struct device *dev)
->+{
->+	struct msm_dsi_phy *phy =3D dev_get_drvdata(dev);
->+	int ret;
->+
->+	if (!phy->iface_prepared) {
->+		ret =3D clk_prepare(phy->iface_clk);
->+		if (ret)
->+			return ret;
->+		phy->iface_prepared =3D true;
->+	}
->+
->+	return pm_runtime_force_resume(dev);
->+}
->+
-> static const struct dev_pm_ops dsi_phy_pm_ops =3D {
->-	SET_RUNTIME_PM_OPS(pm_clk_suspend, pm_clk_resume, NULL)
->+	RUNTIME_PM_OPS(dsi_phy_runtime_suspend, dsi_phy_runtime_resume, NULL)
->+	LATE_SYSTEM_SLEEP_PM_OPS(dsi_phy_suspend, dsi_phy_resume)
-> };
->=20
-> static struct platform_driver dsi_phy_platform_driver =3D {
->@@ -719,7 +791,7 @@ static struct platform_driver dsi_phy_platform_driver=
- =3D {
-> 	=2Edriver     =3D {
-> 		=2Ename   =3D "msm_dsi_phy",
-> 		=2Eof_match_table =3D dsi_phy_dt_match,
->-		=2Epm =3D &dsi_phy_pm_ops,
->+		=2Epm =3D pm_ptr(&dsi_phy_pm_ops),
-> 	},
-> };
->=20
->diff --git a/drivers/gpu/drm/msm/dsi/phy/dsi_phy=2Eh b/drivers/gpu/drm/ms=
-m/dsi/phy/dsi_phy=2Eh
->index f5d3e806f=2E=2E376f0e9e6 100644
->--- a/drivers/gpu/drm/msm/dsi/phy/dsi_phy=2Eh
->+++ b/drivers/gpu/drm/msm/dsi/phy/dsi_phy=2Eh
->@@ -96,6 +96,7 @@ struct msm_dsi_dphy_timing {
->=20
-> struct msm_dsi_phy {
-> 	struct platform_device *pdev;
->+	struct clk *iface_clk;
-> 	void __iomem *base;
-> 	void __iomem *pll_base;
-> 	void __iomem *reg_base;
->@@ -123,6 +124,7 @@ struct msm_dsi_phy {
-> 	struct clk_hw_onecell_data *provided_clocks;
->=20
-> 	bool state_saved;
->+	bool iface_prepared;
-> };
->=20
-> /*
->
->---
->base-commit: 29beb21c21ada7207692b2d69fc58dcd15dab6e9
->change-id: 20261213-drm-msm-dsi-phy-s2idle-iface-clk-8ff9eedd6a83
->
->Best regards,
->-- =20
->Lorenzo Golluscio <gollusciolorenzo@gmail=2Ecom>
->
->
+Thank you for your contribution! Sashiko AI review found 3 potential
+issue(s) to consider.
 
-Hi Lorenzo,
+Critical: 0 · High: 0 · Medium: 2 · Low: 1
 
-I believe similar patch has been applied to msm-next [1]=2E
+If you believe none of the issues are legitimate, please reply to each
+issue of Medium severity or higher and explain why the AI is wrong.
+If any of them are legitimate and you plan to respin, please let patchwork
+know by including "pw-bot: cr" as a separate line at the end of your reply
+(one such reply per series is enough).
 
-Would you mind applying the patch and see if the issue is fixed on your bo=
-ard?
+- [Medium] The commit message says that on RTL8127A, TSO traffic "may
+  hang the chip" with the legacy Tx descriptor format.
+- [Medium] For TCPv6 GSO packets, rtl8169_tso_csum_v3()
+  (drivers/net/ethernet/realtek/r8169_main.c) puts no IP-version…
+- [Low] After this patch the in-tree descriptions of MAC OCP register
+  0xeb58 contradict each other for RTL8127A.
 
-[1] https://lore=2Ekernel=2Eorg/dri-devel/20261006-dsi-ahb-clk-suspend-fix=
--v1-1-67da848e1b0a@oss=2Equalcomm=2Ecom/
+--
 
-Best regards,
-Adam
+r8169: use new Tx descriptor format for TSO on RTL8127A
+
+This patch moves RTL8127A (RTL_GIGA_MAC_VER_80) to a new Tx descriptor
+layout in which the GiantSend (TSO) flags are carried in opts2. It adds
+rtl8169_tso_csum_v3() for that chip, and rtl_hw_start_8127a() now programs
+MAC OCP register 0xeb58 to select the new layout.
+
+> RTL8127A should be used with the new Tx descriptor format, where the
+> GiantSend (TSO) flags live in opts2. With the legacy format, TSO
+> traffic may hang the chip.
+
+[Severity: Medium]
+The commit message describes a chip hang that users can hit today. Should
+the patch carry a Fixes: tag and Cc: stable?
+
+RTL_GIGA_MAC_VER_80 has gone through rtl8169_tso_csum_v2() since the chip
+was added. That path puts TD1_GTSENV4/TD1_GTSENV6 in opts1. The chip was
+added in:
+
+Fixes: f24f7b2f3af9 ("r8169: add support for RTL8127A")
+
+rtl_init_one() also enables TSO/TSO6 by default for this chip:
+
+	if (tp->mac_version >= RTL_GIGA_MAC_VER_46 &&
+	    tp->mac_version != RTL_GIGA_MAC_VER_61)
+		dev->features |= dev->hw_features;
+
+Without the tag, stable trees that support RTL8127A would not pick up this
+fix.
+
+> diff --git a/drivers/net/ethernet/realtek/r8169_main.c b/drivers/net/ethernet/realtek/r8169_main.c
+> index 1da64c6e39e26..011ce0d57ecb2 100644
+> --- a/drivers/net/ethernet/realtek/r8169_main.c
+> +++ b/drivers/net/ethernet/realtek/r8169_main.c
+
+[ ... ]
+
+> @@ -4365,6 +4373,9 @@ static void rtl_hw_start_8127a(struct rtl8169_private *tp)
+>  {
+>  	rtl_set_def_aspm_entry_latency(tp);
+>  	rtl_hw_start_8125_common(tp);
+> +
+> +	/* enable new TSO descriptor layout */
+> +	r8168_mac_ocp_modify(tp, 0xeb58, 0x0003, 0x0002);
+>  }
+
+[Severity: Low]
+rtl_hw_start_8125_common() also runs for RTL_GIGA_MAC_VER_80, and it
+already does this:
+
+	/* disable new tx descriptor format */
+	r8168_mac_ocp_modify(tp, 0xeb58, 0x0001, 0x0000);
+
+The commit subject says the chip should use "the new Tx descriptor format".
+The tree uses that same name for bit 0 of 0xeb58. Here, though, bit 0 is
+cleared again and bit 1 is set instead, under a different name ("new TSO
+descriptor layout").
+
+Are bits 1:0 of 0xeb58 a 2-bit format field, where value 2 selects the
+layout that rtl8169_tso_csum_v3() produces? If so, could the comment in
+rtl_hw_start_8125_common() and the commit message be reworded so they
+agree? If not, is this the right bit to select the new layout?
+
+[ ... ]
+
+> @@ -5049,6 +5060,33 @@ static bool rtl8169_tso_csum_v2(struct rtl8169_private *tp,
+>  	return true;
+>  }
+>  
+> +static bool rtl8169_tso_csum_v3(struct rtl8169_private *tp,
+> +				struct sk_buff *skb, u32 *opts)
+> +{
+> +	struct skb_shared_info *shinfo = skb_shinfo(skb);
+> +	u32 mss = shinfo->gso_size;
+> +
+> +	/* Only the TSO bits differ from v2 */
+> +	if (!mss)
+> +		return rtl8169_tso_csum_v2(tp, skb, opts);
+> +
+> +	if (shinfo->gso_type & SKB_GSO_TCPV4) {
+> +		opts[1] |= TD2_GTSENV4;
+> +	} else if (shinfo->gso_type & SKB_GSO_TCPV6) {
+> +		if (skb_cow_head(skb, 0))
+> +			return false;
+> +
+> +		tcp_v6_gso_csum_prep(skb);
+> +	} else {
+> +		WARN_ON_ONCE(1);
+> +	}
+> +
+> +	opts[0] |= skb_transport_offset(skb) << GTTCPHO_SHIFT;
+> +	opts[1] |= TD2_LSO | TD2_GTSTCP | mss << TD1_MSS_SHIFT;
+
+[Severity: Medium]
+For TCPv6 GSO packets, neither descriptor word gets an IP version bit. The
+IPv4 branch sets TD2_GTSENV4 in opts2. The TCPV6 branch sets neither the
+legacy TD1_GTSENV6 in opts1 nor any opts2 bit. enum rtl_tx_desc_bit_2 also
+defines no IPv6 Giant Send bit.
+
+Both existing layouts mark IPv6 explicitly: TD1_GTSENV6 for TSO and
+TD1_IPv6_CS for checksum offload. NETIF_F_TSO6 is advertised and enabled
+by default for RTL_GIGA_MAC_VER_80. So TCPv6 GSO skbs reach this branch
+through rtl8169_start_xmit()->rtl8169_tso_csum_v3().
+
+Does the hardware treat a packet as IPv6 whenever TD2_GTSENV4 is clear? The
+rest of opts2 looks fully used, which would fit that design:
+
+  bits 0-17   VLAN and LSO
+  bits 18-28  MSS
+  bits 29-31  IPv4, TCP, UDP
+
+If the new layout does need an explicit IPv6 indicator, could IPv6 TSO
+frames be segmented as IPv4, or hang the Tx engine? In either case, could
+a short comment here document the intended behavior?
+
+> +
+> +	return true;
+> +}
+
+[ ... ]
+
+-- 
+Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261210020726.607-1-javen_xu%40realsil.com.cn
