@@ -1,100 +1,111 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=95.215.58.42
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=205.220.180.131
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797244135;
-	b=iI2jAh3HIZkIAh1FhKJ7Yw+32u9z6WsTQ5RDG+ouqmbDyUwCBYWVFLGGiZUf1ZS0uT5U
-	 P0pPxmUv+j5cBYTzY1k0xCoQqZTbhEolhKu9Tta6+K4A9aBSAQZc9yyWKlY5GQC772HC1
-	 ttJGcDnDnYP7t9qmCCH9Drm5UIy9SrCgbfZ7heOF3r9IGaE5wOXjpWCQYjHFxJmk7lStR
-	 RPAr0hLKX6NCXKm7p2+R8Y+mgL677Wy1gT+EvLfmpxs/XguyieqB44u8AlqecStFrBfO+
-	 nnuQCff859iHT4Kkuaf4Wuv6rlaFGMbrYOjaV/lNM4xbee1brZ8mpGoDsDfD2zAUEMw==
+	t=1797244143;
+	b=sfW+yn6z/BtuSi8Zm/a5zK24i3QYIghoJOOI+nicJC6toJJxKFc8eArrB7XYq2Wshlb3
+	 K+F02FQLvi0x1NtI+IVHdrpCsXroGpIFKeS6OhEO/Yu3iYaWs201UPe5jaRcX69cc3cen
+	 0+ARZF0m75+cHSBNqW9e9iMnl2pkOThbDGMrE3aIYI5E1gktcZzE0XmM8m7gbTRgaH7MT
+	 OPbYDDdm+vifmbUArJIJHF1Bm9GcpZLxG1g6b76cNnu0nf1ATHHTnDObKNtmKNU1y8Osj
+	 9T433g3/uDSMpQRILyIVpitlJ4C8nFK/5oAUUPiVQSI0Pjl2xZSEX2z7y/h8RPrhcpQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797244135;
-	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
-	 X-Mizu-Trace-ID:X-Migadu-Flow:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=zvNJXUvxb4w9aPMHZFFsZtZ3Fd1J7Q+EkA+PUMojLAA=;
-	b=ZpHOUUEGYbj4wFKLC734gBzxeg3NqshjCP4uEreJgJmWqSrGlKNpA6eP3AsQ5Dxa9EiI
-	 cCuY4akoHFmHu82ojOf/K+Nxs89P0Kk8ZMA1qlh0nwnC8Ljg9A2vZLlyO7IJuoKDkithu
-	 B0tUrKFhxfTsVD2iH0LYkLPYc0Xy3vOYMDXsJ8gy9li4DdcYV1hs9FThqgKRP0vkZwfOG
-	 J92cfQZFsgGNqfeIVMFLoP75iuNmQq3byJmEIWMOIQVr18yQ/1rzGTDlHvqffUhmChldo
-	 mlLmhgz3LNBxfy44ZCo4tRRkog/Ji7lus+upKVmz1txomwqZghJC5y/GHyeGhPSWpJQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797244143;
+	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:
+	 DKIM-Signature:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:X-Received:Received:Message-ID:
+	 Date:MIME-Version:User-Agent:Subject:To:Cc:References:
+	 Content-Language:From:In-Reply-To:Content-Type:
+	 Content-Transfer-Encoding:X-Proofpoint-Spam-Details-Enc:
+	 X-Proofpoint-Spam-Info:X-Proofpoint-ORIG-GUID:X-Authority-Analysis:
+	 X-Proofpoint-GUID:X-Proofpoint-Virus-Version:
+	 X-Proofpoint-Spam-Details;
+	bh=+ImtnYU+BTHvfp8wsepsQ9J/tH/I4s90rmjJFn60NnM=;
+	b=LLhtPceCtgwiW1k2KIcqfTF30n9yt7jQfyluPcH/dauBRLibCyCyJV8QWzgvM5VseCO8
+	 BvRLA8TPzxxpgCK5sKYgDzwH4lcfXyGjeKt1jVWXu+mPve/0pj1X5KxMGCPZS2iXzsVsw
+	 bs7VT8JVVhXRrXOsbK+5sOKEOvShnEnhNiuaRd6tVLz31KN3JY7DZGGwCO1h5aGIdzZQB
+	 00MAfp8nL2kGUeUUJA2WcqmBi6HbXY/JQjYfiVOCnTgsKqPy5jT9cA+8VMajJoh1h9rK1
+	 Ud/nVaNlfGpU2Vr1lQf0yDgMIQBMaudRvwJo//3YmhZfgBQLq+THLa/JbD9VtGYh0EQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.dev;
-	spf=pass smtp.mailfrom=linux.dev;
-	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=ViikmKv5;
-	arc=none smtp.remote-ip=95.215.58.42
-Received: from mta1.migadu.com (out-42.mta1.migadu.com [95.215.58.42])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	dmarc=pass header.from=oss.qualcomm.com;
+	spf=pass smtp.mailfrom=oss.qualcomm.com;
+	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=CyzjuD7q;
+	dkim=pass header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=S9XpYGAE;
+	arc=none smtp.remote-ip=205.220.180.131
+Received: from mx0b-0031df01.pphosted.com (mx0b-0031df01.pphosted.com [205.220.180.131])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 75E7B606A31D
-	for <linux-kernel@vger.kernel.org>; Mon, 14 Dec 2026 10:28:54 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 75E7B606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E2384606A32D
+	for <linux-kernel@vger.kernel.org>; Mon, 14 Dec 2026 10:29:02 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E2384606A32D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.qualcomm.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oss.qualcomm.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=ViikmKv5
-X-Envelope-To: linux-kernel@vger.kernel.org
-DKIM-Signature: a=rsa-sha256; bh=szXqv5Khw1OcdTeDGyKuQbJEP8RAwXruf5SooGRnxMg=;
- c=simple/simple; d=linux.dev;
- h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
- t=1797244132; v=1; x=1797848932;
- b=ViikmKv5XSMFYUbrCwLZ/XwyPJMG3rXKvVKTzxeEYvtrv4piWyGRkisqkYOPX9SC7YVS6F2R
- mtIJQZw3OyetIDrdtEcLg6uzv4uRsulQK6fWdYCQlpRCahUU72w/Ux/NSHBOJAsyG8nRuiUd1pi
- 7ggAxyp1oM+LgdaN4SPyAmd8=
-X-Envelope-To: linux-kernel@vger.kernel.org
-Received: by mta12.migadu.com with ESMTPS id 69f45cb3aca6c4b8;
-	Mon, 14 Dec 2026 10:28:51 +0000
-X-Mizu-Trace-ID: 69f45cb3aca6c4b8
-X-Migadu-Flow: FLOW_OUT
-Date: Mon, 14 Dec 2026 18:28:46 +0800
-From: Baoquan He <baoquan.he@linux.dev>
-To: "Lorenzo Stoakes (ARM)" <ljs@kernel.org>
-Cc: Andrew Morton <akpm@linux-foundation.org>,
-	Miaohe Lin <linmiaohe@huawei.com>,
-	Naoya Horiguchi <nao.horiguchi@gmail.com>,
-	Mike Rapoport <rppt@kernel.org>,
-	Pasha Tatashin <pasha.tatashin@soleen.com>,
-	Pratyush Yadav <pratyush@kernel.org>,
-	Alexander Graf <graf@amazon.com>,
-	David Hildenbrand <david@kernel.org>,
-	John Hubbard <jhubbard@nvidia.com>, Peter Xu <peterx@redhat.com>,
-	Xu Xin <xu.xin@linux.dev>,
-	Chengming Zhou <chengming.zhou@linux.dev>,
-	Kairui Song <kasong@tencent.com>, Barry Song <baohua@kernel.org>,
-	Qi Zheng <qi.zheng@linux.dev>,
-	Shakeel Butt <shakeel.butt@linux.dev>,
-	Axel Rasmussen <axelrasmussen@google.com>,
-	Yuanchu Xie <yuanchu@google.com>, Wei Xu <weixugc@google.com>,
-	Baolin Wang <baolin.wang@linux.alibaba.com>,
-	Zi Yan <ziy@nvidia.com>, Matthew Brost <matthew.brost@intel.com>,
-	Joshua Hahn <joshua.hahnjy@gmail.com>,
-	Byungchul Park <byungchul@sk.com>,
-	Gregory Price <gourry@gourry.net>,
-	Ying Huang <ying.huang@linux.alibaba.com>,
-	Alistair Popple <apopple@nvidia.com>,
-	Michal Hocko <mhocko@kernel.org>,
-	David Rientjes <rientjes@google.com>,
-	Vlastimil Babka <vbabka@kernel.org>, Harry Yoo <harry@kernel.org>,
-	Hao Li <hao.li@linux.dev>, Christoph Lameter <cl@gentwo.org>,
-	Roman Gushchin <roman.gushchin@linux.dev>,
-	Chris Li <chrisl@kernel.org>, Nhat Pham <nphamcs@gmail.com>,
-	Youngjun Park <youngjun.park@lge.com>,
-	"Liam R. Howlett" <liam@infradead.org>,
-	Nico Pache <nico.pache@linux.dev>,
-	Ryan Roberts <ryan.roberts@arm.com>, Dev Jain <dev.jain@arm.com>,
-	Lance Yang <lance.yang@linux.dev>,
-	Usama Arif <usama.arif@linux.dev>, Kiryl Shutsemau <kas@kernel.org>,
-	Dennis Zhou <dennis@kernel.org>, Tejun Heo <tj@kernel.org>,
-	Johannes Weiner <hannes@cmpxchg.org>,
-	Yosry Ahmed <yosry@kernel.org>, Muchun Song <muchun.song@linux.dev>,
-	Suren Baghdasaryan <surenb@google.com>,
-	Pedro Falcato <pfalcato@suse.de>, Jann Horn <jannh@google.com>,
-	Rik van Riel <riel@surriel.com>, Jason Gunthorpe <jgg@ziepe.ca>,
-	linux-mm@kvack.org, linux-kernel@vger.kernel.org
-Subject: Re: [PATCH v2 06/13] MAINTAINERS: remove inactive swap reviewer
-Message-ID: <ax_E3gE-AKI1KhOc@fedora>
-References: <20261214-cleanup-inactive-mm-maintainers-v2-0-01225afefe67@kernel.org>
- <20261214-cleanup-inactive-mm-maintainers-v2-6-01225afefe67@kernel.org>
+	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=CyzjuD7q;
+	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=S9XpYGAE
+Received: from pps.filterd (m0279871.ppops.net [127.0.0.1])
+	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BE7VIOW2269096
+	for <linux-kernel@vger.kernel.org>; Mon, 14 Dec 2026 10:29:01 GMT
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
+	cc:content-transfer-encoding:content-type:date:from:in-reply-to
+	:message-id:mime-version:references:subject:to; s=qcppdkim1; bh=
+	+ImtnYU+BTHvfp8wsepsQ9J/tH/I4s90rmjJFn60NnM=; b=CyzjuD7q797DkPyy
+	UE+75p+E8ypqwwsNR1jI0F6XClIiWa/9l0bEK0x7JFGPYz/U03u8g+7hRYZm96Tr
+	jyx+SYZBEFM4umIq8WqzkRfChEdKDX4nHPrKd73jB3H8K2bazPlpEmmWp8j4UIAg
+	KdbmLN8SNtBiH5j4cmAMKn+lsLLPpjhFSXBw6eGWSlQb56r8L/yZ++ZEyFArdSOJ
+	Ze4nvBlzwGrrdrhlulKHvV96oKE5WoaGqrZZ3KWP8Y/+wLVEhJmMYgcO8blLx0aW
+	APldmpauhw7wHIjAWlAADox/J70tf3H6OSGIg0ga0TiRj06QRRVo6VghzomXI9I0
+	F0zMlA==
+Received: from mail-qt1-f197.google.com (mail-qt1-f197.google.com [209.85.160.197])
+	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jja1gs3du-1
+	(version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
+	for <linux-kernel@vger.kernel.org>; Mon, 14 Dec 2026 10:29:01 +0000 (GMT)
+Received: by mail-qt1-f197.google.com with SMTP id d75a77b69052e-536540909e5so10689091cf.2
+        for <linux-kernel@vger.kernel.org>; Mon, 14 Dec 2026 02:29:01 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=oss.qualcomm.com; s=google; t=1797244140; x=1797848940; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:in-reply-to:from
+         :content-language:references:cc:to:subject:user-agent:mime-version
+         :date:message-id:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=+ImtnYU+BTHvfp8wsepsQ9J/tH/I4s90rmjJFn60NnM=;
+        b=S9XpYGAEw21/T5e7dHfFU6BT4ZrCu3u6YfffkFBT1xREF//zBB+jcut8KZsRFAKYEU
+         eQlYeb/4Uj6AHxOr+FQwfmSrPBavMx2spj68l5iheXQbMZEyZYzfUZXv0Dok3gLrRiZT
+         3TYFDUTygbOgoaWLM3kPpb54UFQPH6zjd2gJu69dz3/z1RT43nURc958Y8nb7wDz7Nt/
+         DHaychatC6rt9YaPlRSDlw+OrkLGcNcKWZH2CR2dG8Mj3CUzk13qk8qPFEZO1DMJIZyw
+         whXEcJGMgEZtwU+zsgzRh2DVgZs2+QgN29YBori6m3PDAV/lG2PtOQI8aVh+O9qhA8rU
+         w3bA==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797244140; x=1797848940;
+        h=content-transfer-encoding:content-type:in-reply-to:from
+         :content-language:references:cc:to:subject:user-agent:mime-version
+         :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=+ImtnYU+BTHvfp8wsepsQ9J/tH/I4s90rmjJFn60NnM=;
+        b=blKe2U7XQ9FG/JJwF/8r7aA29d8Y1RISnE+amsb1VbY4apcmSUZFsUcrhk1R3h+amZ
+         EMYVaMtxyIB7FcPi3bpa/4v0ORSGc/4htbx8jBT934j2nDbGivW01E0Wlj/hHDTlDfVP
+         aWn9JX5fO1LGTHQIzkeXziQW0p3nuAkj0MCuyxuBcADDZBGl3HX34wOfDLMXeAJMW0dU
+         8NGmgDQi69+7vvqNeQVp07KxJyvQbhgGZTU+GFcE9GBKkOGaQ1fnGi0sOSNfevOx41ho
+         8xFD62YPeU9yBjHedKKgWijqMHON59NNGqmHlE/3FUm3uW6QCdbjmEMf1lGDfG3VcTVt
+         28fw==
+X-Forwarded-Encrypted: i=1; AL+hErELGp913yymR/lXUxXdMaC4jj5VoI3veIJlZfqMWSgVEwv7F53bukqjJkvPD1YeBSKRuLqTk/UMeMEKDFk=@vger.kernel.org
+X-Gm-Message-State: APuU4Z8/I0cPFN1ColR5MRcYCOl4fN5l/X5kkyMn6s9u1rc4uxGMxdIY
+	M0rvbXzvokdlWrPKb/Nk4DJjv0bX/GtNju3PJyTChrD/w+I+rkArrCC7xvak4YOJIJO/irS1CgY
+	CyyxhihEzvDRoirYHqQdIqsM8lBKhXS8qRXwnkpjgYPhHvPpbXRwxxsSI55JJJTgcrzY=
+X-Gm-Gg: AZFdTZcfXjAlPUHLI8VuzitwQOXdQ2XFStDNgfWLOC0yK56IcDYsGq6Nu81wHlQcN+b
+	Fgwz6TxNlda0nYLZho5aAe+dBR1y4t1LbasCfXDJOyCnNyeofpHjw4J9A0aNZS1Q7TtekkkCdV8
+	xGnqBwH7NhX60zR6cPkltYk47XPWVPtQ2ps5mVN/SevhVP1H4WHy5fjEEYigX0mdlEhwYztIBBu
+	YKZ/iBkyTGZbabRnB2hoCUp3/N/BvKk9TwGF9yw0VaUxJU1jY0VfsrkFxlAGPpXcKYu1i0uXtMe
+	eKuqPHWeRbjVFI6L7VQFzTawur3VIIwrd1JQz/FXNl3qFVUe8zpi6kwVcVFvvc/kIbGDLDP8ogK
+	a+avObOse45raIonewYoBc0G0kyazocy9/MXur1DXlJVo3Qfi2wOZk2HvVV+MfQu3RUBFdzA=
+X-Received: by 2002:a05:622a:4406:b0:55d:3123:cc62 with SMTP id d75a77b69052e-55ea6a765bemr133689341cf.1.1797244140109;
+        Mon, 14 Dec 2026 02:29:00 -0800 (PST)
+X-Received: by 2002:a05:622a:4406:b0:55d:3123:cc62 with SMTP id d75a77b69052e-55ea6a765bemr133689101cf.1.1797244139626;
+        Mon, 14 Dec 2026 02:28:59 -0800 (PST)
+Received: from [192.168.226.72] ([178.235.128.140])
+        by smtp.gmail.com with ESMTPSA id a640c23a62f3a-c5601681515sm162384266b.10.2026.12.14.02.28.57
+        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+        Mon, 14 Dec 2026 02:28:58 -0800 (PST)
+Message-ID: <5598a9d1-557a-47cc-a984-2dab188e29d1@oss.qualcomm.com>
+Date: Mon, 14 Dec 2026 11:28:56 +0100
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -104,41 +115,66 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261214-cleanup-inactive-mm-maintainers-v2-6-01225afefe67@kernel.org>
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH v2 3/4] arm64: dts: qcom: Add Razer Edge 5G
+To: me@fromdisposition.org, Rob Herring <robh@kernel.org>,
+        Krzysztof Kozlowski <krzk+dt@kernel.org>,
+        Conor Dooley
+ <conor+dt@kernel.org>,
+        Bjorn Andersson <andersson@kernel.org>,
+        Konrad Dybcio <konradybcio@kernel.org>,
+        Abel Vesa <abelvesa@kernel.org>
+Cc: devicetree@vger.kernel.org, linux-arm-msm@vger.kernel.org,
+        linux-kernel@vger.kernel.org
+References: <20261207-razer-edge-v2-0-f45990f9d4f9@fromdisposition.org>
+ <20261207-razer-edge-v2-3-f45990f9d4f9@fromdisposition.org>
+Content-Language: en-US
+From: Konrad Dybcio <konrad.dybcio@oss.qualcomm.com>
+In-Reply-To: <20261207-razer-edge-v2-3-f45990f9d4f9@fromdisposition.org>
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 7bit
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjE0MDA0MSBTYWx0ZWRfXzA8dZ00+u2QJ
+ IGY9Guc5VYrJVOnnigRDRI/yYgnzA0oYdX7qlmptK7zPiCuXh5R9NPPt0e+BTcs9HKWm/OXQoRV
+ P5lzaG3qXVzTJOceVIWx9O/q8E6GZsNLMbiYAlf2/sks+I4mPSys2h5jLn9R6t8W6u/dAwoNfhm
+ HtOyAKqMJ2d0sQCgRI8Ddrf4mKKUfdF+4jJAgDP9FXWxBerDOADeI+AIUQMG5Wqu1RN4P3tST5Y
+ gMJfWx4HlNuOcd7IsynOgt3g80uCou5DIt2oXJHqkaPyqOxOAYeJwfC8FOQOMjXk+RLzzKpaa8Y
+ N/CEUPFc58zEKloYAi5cpU/+n60cuY9kHLSOieMnKT4rN+QE/iQOTfTRiK9qVV0BSP1AD2Gk6e4
+ 87ZUUSsFxwTT3NKUft3vc1qVVCfvf2UBffEk9lP7GqYEWPr2EbC+yny8I92yBNjxSw2iI/LAh97
+ ZYrnk65JQ6LpA4woR0Q==
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjE0MDA0MSBTYWx0ZWRfX5/ZBUJCPRdLa
+ xE1KlN25IOqolDCyJDy3fQqrVOWghpAqziGjKaT5z5VI6FikChANmYMJijf8PgQBlsRnIL5xJOh
+ HlxZ4DVLnxB+6Ws83mxvVe90jwK1G1E=
+X-Proofpoint-ORIG-GUID: 94AuVDIBhA7z-e6MjW9IoDSdRlG0NUlv
+X-Authority-Analysis: v=2.4 cv=Z4h5j3RA c=1 sm=1 tr=0 ts=6b1fc4ed cx=c_pps
+ a=EVbN6Ke/fEF3bsl7X48z0g==:117 a=PRfkaYvzSr8QmIIGAkY2Sg==:17
+ a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10 a=s4-Qcg_JpJYA:10
+ a=VkNPw1HP01LnGYTKEx00:22 a=u7WPNUs3qKkmUXheDGA7:22 a=3WHJM1ZQz_JShphwDgj5:22
+ a=Tt5JBQAfAAAA:8 a=EUspDBNiAAAA:8 a=nJGDQiZmoGDYGG0cc0EA:9 a=QEXdDO2ut3YA:10
+ a=a_PwQJl-kcHnX1M80qC6:22 a=kpHMOrJS8sLNr5ru0mYA:22
+X-Proofpoint-GUID: 94AuVDIBhA7z-e6MjW9IoDSdRlG0NUlv
+X-Proofpoint-Virus-Version: vendor=baseguard
+ engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
+ definitions=2026-12-14_02,2026-12-12_02,2025-10-01_01
+X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
+ adultscore=0 malwarescore=0 spamscore=0 impostorscore=0 phishscore=0
+ priorityscore=1501 lowpriorityscore=0 suspectscore=0 clxscore=1015
+ bulkscore=0 classifier=typeunknown authscore=0 authtc= authcc= route=outbound
+ adjust=0 reason=mlx scancount=1 engine=8.22.0-2612040000
+ definitions=main-2612140041
 
-On 12/14/26 at 10:13am, Lorenzo Stoakes (ARM) wrote:
-> Over the past 12 months 354 series touched the swap entry, drawing 1,568
-> replies.
-> 
-> Kemeng Shi - no replies.
-> 
-> Remove them as a reviewer.
-> 
-> Acked-by: Barry Song <baohua@kernel.org>
-> Acked-by: Chris Li <chrisl@kernel.org>
-> Signed-off-by: Lorenzo Stoakes (ARM) <ljs@kernel.org>
-> ---
->  MAINTAINERS | 1 -
->  1 file changed, 1 deletion(-)
+On 12/8/26 12:34 AM, Demeter Barna via B4 Relay wrote:
+> From: Demeter Barna <me@fromdisposition.org>
 
-Acked-by: Baoquan He <baoquan.he@linux.dev>
+[...]
 
-> 
-> diff --git a/MAINTAINERS b/MAINTAINERS
-> index 022648fadf97..e7569cdce0e7 100644
-> --- a/MAINTAINERS
-> +++ b/MAINTAINERS
-> @@ -17877,7 +17877,6 @@ MEMORY MANAGEMENT - SWAP
->  M:	Andrew Morton <akpm@linux-foundation.org>
->  M:	Chris Li <chrisl@kernel.org>
->  M:	Kairui Song <kasong@tencent.com>
-> -R:	Kemeng Shi <shikemeng@huaweicloud.com>
->  R:	Nhat Pham <nphamcs@gmail.com>
->  R:	Baoquan He <baoquan.he@linux.dev>
->  R:	Barry Song <baohua@kernel.org>
-> 
-> -- 
-> 2.56.1
-> 
+
+> +/ {
+> +	chassis-type = "handset";
+
+"handheld"?
+
+otherwise
+
+Reviewed-by: Konrad Dybcio <konrad.dybcio@oss.qualcomm.com>
+
+Konrad
