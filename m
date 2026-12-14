@@ -1,97 +1,94 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.214.170
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797267254;
-	b=mf9rOLQIc3LcfMHCx3L68UkL1ptg+30qC3vAMl/ib5qD/F5ifZ2gGiecCGv+AJE0FfN5
-	 kqLKiv08SKL7ZKb17VbtSt/LjabpBwYyCfxLCpWVOmmXAltyMn3Bs16/HLFBAy/G9dhgS
-	 0Q9z3Yi9yE/14Uv8MO0sm1BIR0A69anDaqvhF/Mjzd5krXH2d1zEfNDG/DZdJwRqNMxYG
-	 uE0nuAw4Ko88KEzUbJf9dbMS3zUXdweu12TmD/LE7SWHSvjH2BucZ7R2UK9A5ney/fvQE
-	 Ej/uj2Zw7ZGdaImUdOgUTSv0D4TgxVTUeSwYbCGGor1Vd5+WNFgLvLVxo8lv8jjjwvw==
+	t=1797267276;
+	b=OXQ+rbzbx5Y6rSrbMaM0CdvBl+28cGaJbVQSw163DuiYBu0DcOnr5mvNR6n/UgmpiCN3
+	 /VHTmRU14zzowfY+2iqPuSUgFa1ExcSeNlmu8l/zfxul5tidzLS+VGqOZLULtIP/t8PcP
+	 2rveknthg3TaOC2U8lQrZuxQ/dW5UU7haAcqS0i9ZDTG7jJzG6YPfmCFmv5exb3cwCemU
+	 UKyF9hAfpQpsUHVFFu+tHszpLEdNl16JUI/CFfD3dLy3tcm5n3/AxzeSslwO/ZkgZQjd5
+	 KP2WMPBN1aAeZ+xziqPq6PohBho+XoM59uCqhU7hNGudcYgZyRoEWbCz9KdsLavDhtA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797267254;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:In-Reply-To:References:Date:Message-ID:User-Agent:
-	 MIME-Version:Content-Type:Content-Transfer-Encoding;
-	bh=kIhvntvSw0K080kYNAKwTGaZC685O7Zv/SEH6rh8zAc=;
-	b=Tu3MfIIC7EH1zmSOxw/0VYnMlHsc9vapQ+znX4oOLy4vnx+yMs/yGn6CPeYO4aSNSskt
-	 y0dnKKZLrk1GzA+FnoZtVghjDSazcY5+/NF2hmkIXXr00/78aBnNHO2HXKJUYnFypabjO
-	 KrH/bQgV8IN7FLWK8SK4Lp7ZarMAUgoCZa8vqgyd9fIHuyw2GJjXt4tHi6sJWISKMghyY
-	 e/XSgdxd0zifphVQUWwlYjljhyrE3lQkvSM4+H56FOUlTEAfldPyEDLFberHnTnHqxx1D
-	 tCGjOJuxJo+wOIfy5Xcd5rMQpHJmSwJsrdh3RmWOGhTx2mcXGMAJrLgGA1xBPxeZZQw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797267276;
+	h=Received:DKIM-Signature:Received:Received:X-ME-Sender:X-ME-Received:
+	 X-ME-Proxy-Cause:X-ME-Proxy:Feedback-ID:Received:Date:From:To:Cc:
+	 Subject:Message-ID:References:MIME-Version:Content-Type:
+	 Content-Disposition:In-Reply-To;
+	bh=HDQZ2o3Bx2RAqf/KMixmS4zFzOHYOubMsy6aRO0skVI=;
+	b=0CEEkJvhV1uFwDDNbI2GhxSogfrXm5JHSr0n0fCQDKC5zdmkBzoA1idgea1RV+kaGqaQ
+	 EwBDuYaVWVs9QRt4UKu2gsN6itCKPQVh5hw8dSkjvQRwT2t2jpyK17sAMu4tE5HXvAMpo
+	 oLUeGNhybdRJihjo6Oi57In5WizukFh2cggd4YYTtjHQ4G+5PKpaJHbwh0FCBeMMQYKIw
+	 QArs/YfE3FipyxsRHvwFmiyAT+Ufiix0v4u5zqhiYoZzPOrUW5ctcL0y9G1BMSXgmk6tL
+	 KalTskevfZ1PXp2I1uhjauzqyeSBPEoxYvaDxE84tGab7HXDzPwPLyc5HWGtZO6HrUg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=beagleboard.org;
-	spf=fail smtp.mailfrom=beagleboard.org;
-	dkim=pass header.d=beagleboard.org header.i=@beagleboard.org header.a=rsa-sha256 header.s=google header.b=iMPCL623;
-	arc=none smtp.remote-ip=209.85.214.170
-Received: from mail-pl1-f170.google.com (mail-pl1-f170.google.com [209.85.214.170])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=nbE9LEx4;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C10FA606A31D
-	for <linux-kernel@vger.kernel.org>; Mon, 14 Dec 2026 16:54:13 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C10FA606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=beagleboard.org
-Authentication-Results: smtp.subspace.kernel.org; spf=fail smtp.mailfrom=beagleboard.org
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8A966606A32E
+	for <linux-kernel@vger.kernel.org>; Mon, 14 Dec 2026 16:54:36 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=beagleboard.org header.i=@beagleboard.org header.a=rsa-sha256 header.s=google header.b=iMPCL623
-Received: by mail-pl1-f170.google.com with SMTP id d9443c01a7336-2f0634667aaso1503365ad.0
-        for <linux-kernel@vger.kernel.org>; Mon, 14 Dec 2026 08:54:13 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=beagleboard.org; s=google; t=1797267253; x=1797872053; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:mime-version:user-agent
-         :message-id:date:references:in-reply-to:subject:cc:to:from:from:to
-         :cc:subject:date:message-id:reply-to:content-type;
-        bh=kIhvntvSw0K080kYNAKwTGaZC685O7Zv/SEH6rh8zAc=;
-        b=iMPCL623CsCUZogUSpIHwLkobaXinRxzoHRV5CLfjv8dusH+PMWYxbeaEBd824zOdZ
-         dNqGaoE0+GJ/AuwljNtAg6+7mWW3j8w9fatb006z/BV36pMX2PQsIncdiqmxO6JVcQEV
-         5H7NgAKrEGyLGIP2VPOdlQFUsDlY6xoXAb2MkrIETdZ/v4vMs0+BAsuNEE1Y15+TiKkt
-         BhI8iU7l0jH0Db431aLLB/r81dOk72Tw2OCsQpBPBV3c3e3IDOXURqNOrY9O1eFADk2c
-         zN/ragz9cJ6UR/9wr5NXlVfztN9u0x0hXCMHCkYqnp/6f5wWeSU8/J5ptXQFMyD6w9ri
-         UhtA==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797267253; x=1797872053;
-        h=content-transfer-encoding:content-type:mime-version:user-agent
-         :message-id:date:references:in-reply-to:subject:cc:to:from:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=kIhvntvSw0K080kYNAKwTGaZC685O7Zv/SEH6rh8zAc=;
-        b=QmoaAmI792Ic2XbMHGszRI8GlaVNyqTnHLKI+CLOaxfEuKq9abIccMNJCwbe4mvSaN
-         01dC39s4n5fRnw+fVVSKZ1g8iCIv6VqaHYpyTBQoHFLOxnSWUBXPgLQMup148eZ23xaU
-         jm2RMgVUl9U5joa8fDxWvNNMn5YjNhnaxzPqrihuuTKHDbS8affzJ5tkuFkwreQLu1kz
-         SRozJgkBoUSn/eBVkG/HyllWNKDNxz/xqR0SpiKwcwWc4dh7vbw0PyUK9ZVLdi3Dy91A
-         AyL50RHD0Ip/7KMqqxbeMGOU1DhaK1Sm1XFb8bOqvwB0rnhg5t437tCgJnZTMqBzUo71
-         Cnrg==
-X-Forwarded-Encrypted: i=1; AL+hErGLjjDwjr9vysKqAPAU4tgjpkydfrti6NiudUXl/egIz7bMefkl4QRZcmxXTqCQWd7mlxgUmLXlQ19wywA=@vger.kernel.org
-X-Gm-Message-State: AB4q+uFS653AQ9GMYoIndGClSQXOM+Fx2L5McqMh5ySj40vqxghNzYRi
-	+yxq/SIWVUUsncSorwxXN2omM2r06dAu5aqRDIFJ//ofj4jschwGqBsU8y1Xmtm4ry5Wtao4O+c
-	ISpU=
-X-Gm-Gg: AZFdTZc/oHZrgd6cQwYdQOyAZhy1/2X5UIT3MVPK59K+L4tTGI3Yui5x3awZglzzl+I
-	DlERfvrVZolGtuk+UjjdnZblQT5w+PPi67T7BXBCc3QaxrPks8b1KoZ8k63plWOijz8e3vSS/pI
-	4g+StWTYGHRhxxUA+4XN6EH584vvEWg4IlldW6o4INYwxejWlRfwB5Yp3RxVtp5hlEEeMJ0+72k
-	I67GTzb0diP3CNBP4E8W3+r3ohLyh5B/B6YEaN0+LnULdA/8fcBh+VkMcBT4QgDotSQ35b6w4qn
-	NzlE2igiCEuND88mVtsYlaLNY8C8l4GwSEEoO3kQC7I4h8l1QZ/MfMveZ25A7/eF7VwjQrAxzfB
-	dE/3JUwtJdvf+0l8aFLOQdF9NvYCPL0CsobaZtFLrduYMIi55YMH/txd5GLKh5W/QJs8s7UaB7F
-	kG9rM23FYhTvcg9MZdfvD4MxsA8ilqcN7M5+h89q9NWImrWGI2TEbOZlqAfmj7LlgjOVlM+rZMy
-	EOfBmZyyypBVF2uzhq5uV3jCy9R8iu4uWu8ja+t441nsXuUdZrW4oEIB8J5uDR2OnE0AcXvQLB6
-	NASUEOUWxK7Y/q7k3+bp5hEunD6EU/o=
-X-Received: by 2002:a17:903:1a67:b0:2f3:fd5a:8c8 with SMTP id d9443c01a7336-2f4fadf9310mr5295745ad.26.1797267253033;
-        Mon, 14 Dec 2026 08:54:13 -0800 (PST)
-Received: from fedorapc ([2405:201:4019:32fc:3c55:6b24:5147:322b])
-        by smtp.gmail.com with ESMTPSA id d9443c01a7336-2f4b3b9d22fsm48203485ad.67.2026.12.14.08.54.10
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Mon, 14 Dec 2026 08:54:12 -0800 (PST)
-From: Ayush Singh <ayush@beagleboard.org>
-To: "Rafael J. Wysocki (Intel)" <rafael@kernel.org>
-Cc: Ayush Singh <ayush@beagleboard.org>,  Len Brown <lenb@kernel.org>,
-  linux-acpi@vger.kernel.org,  linux-kernel@vger.kernel.org
-Subject: Re: [PATCH v3] ACPI: power: Serialize power resource _ON and _OFF
- methods
-In-Reply-To: <CAJZ5v0gTXqaXkeB45zsjVpsFobf5+ue9Lnp=5c=x-RP-MeGh+Q@mail.gmail.com>
-References: <20261210-ssd-fix-v3-1-3cf8d2ec9ff8@beagleboard.org>
-	<CAJZ5v0gTXqaXkeB45zsjVpsFobf5+ue9Lnp=5c=x-RP-MeGh+Q@mail.gmail.com>
-Date: Mon, 14 Dec 2026 22:24:09 +0530
-Message-ID: <87qzfj4xce.fsf@beagleboard.org>
-User-Agent: Gnus/5.13 (Gnus v5.13)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=nbE9LEx4
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 80E631F00936;
+	Mon, 14 Dec 2026 16:54:35 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797267276;
+	bh=HDQZ2o3Bx2RAqf/KMixmS4zFzOHYOubMsy6aRO0skVI=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=nbE9LEx4p0g2w9hBbVxNtu3aXe/1pca4CLvxXbXh+mp6ucp6luvnIiNvjpE9GYJhN
+	 P6RhvKKzVMDCQ+AYZeINkj4n0IxOkhJteGXWDqUix2LIwQMsZtRCXT/M6oBIQEbMEC
+	 aHlPL8D3fxlTQsWW4gjX0+FnEgSVROy/gp47sKPPgNJiujPfXuwTbKgwqWH7B4kOvI
+	 6PkyUetsQQ7OoogZZOWFbvck+DCR4XxSNqSuEQNiGWj7ws5rVP+c4GLncrlHKhvkry
+	 EcP9EEd2sc6ZzyRZGjE7FYqyz/VAAbk6Nifg6wh+lsoLGsyafHy1k3+aDyO7Xkvhs8
+	 +NSyfwf9Q0rTg==
+Received: from phl-compute-04.internal (phl-compute-04.internal [10.202.2.44])
+	by mailfauth.phl.internal (Postfix) with ESMTP id BEF70F40068;
+	Mon, 14 Dec 2026 11:54:34 -0500 (EST)
+Received: from phl-frontend-03 ([10.202.2.162])
+  by phl-compute-04.internal (MEProxy); Mon, 14 Dec 2026 11:54:34 -0500
+X-ME-Sender: <xms:Sh8gaytqPgTTF_JbKgnsAATfWnMEAoYbzZl124cBSiKE8A2Y9nkC0Q>
+    <xme:Sh8ga_aMkA_We1nbZAFNWAz-wO66gWfJKQoRbUWHSdnauhOVYXeicfaieJIr1tE1B
+    Yr3TU1UbCvziAIse6fb3UJoWuorDXVvfXX09GCkucmWQbxc-FoKr88>
+X-ME-Received: <xmr:Sh8ga08Sn9ujy0id4xo664N_ajKGW-XG9v_PN4XIXcArxDZk3W1k-mVijR2n3jw37P65UoR9hJYYH3fAZFJSgHd0oqpOq6nt>
+X-ME-Proxy-Cause: dmFkZTE+fqRUuftwQdT723OdBB5aLbsBzDjHxSqGk8sNqg1XrZdM4+nZnXAu+czlkobwEc
+    hR+q4SxbxGFJQW2kAuiImg6Bj5X8w0OrDW5mHAA9Mqw0xwraUxAxHLVXCMwSK9KSOPBCaB
+    VaZHNyU8MBfpVPc9ZxEpKk26dzzDLL2NSUXeeUcomIaB0GTY1/uAaO48PcWvNo0TnCQnZJ
+    1Z8BKyM5ixjKAWlzb9p4uadYpZjFS1geM5ULXnyZKktOj9KIHn2zYHlo/eZaJR05HuszBu
+    gf67rUP42Tapo5S+T8v1uhUmIAYO6qeKYBKQ3/P2NIVCQW6nGS9/ohjaWCCyRYrFXX2sXS
+    bnMg57eynhJLVEVQpuUvxF72wj7PEJEY4c0up7b84WnF0Swwc9N0UFDKb9xTZs/mASRkoL
+    X2wf572bYQ05TRjHt/K+OQqF78mY421UC6tVSMfy/dX1DjYV8W+TEdUyy2WT6504GbajED
+    zdhSrEYpnBmSmzVRsLC+L4yG/AVU6Bks1Rez3g72ZYmUQZu3LWX+xc41ERFeWI7tzRS+Z7
+    gHTXu9Ah0DRcaKOr+onKMspVABVcYj4H9m0EU+nCqv3OIY2ZciquIigrDZZUaH7en/E40X
+    VmUke6PesPF5zQBDkQG44IHzdNC0TSOKo81iKhakAuHruniSoiZz8jVavVWw
+X-ME-Proxy: <xmx:Sh8gazoj5eSIF5SZYJFhXZWr-K6p1DJYBTk5AwZbWIC6y4JaCSVluQ>
+    <xmx:Sh8ga_FtncoNvpBVlptBErCID5TtC1i0och-x5yr28GA5XW-otGVfg>
+    <xmx:Sh8ga7mNsDJGqSvWNgZSQF-fgGk6XJ3fLxXOlZ6tF_HIgGuA_18M1Q>
+    <xmx:Sh8gaz-Ca2MzE-SR9sNiI8COxqcm7Auq8pIoTMLes9AqBSlvgq9uDg>
+    <xmx:Sh8ga0nmsBzf-AaZTtE199kNdBEqgA9DpqTGT9BdOWrvXMtryzA8Ma49>
+Feedback-ID: i8dbe485b:Fastmail
+Received: by mail.messagingengine.com (Postfix) with ESMTPA; Mon,
+ 14 Dec 2026 11:54:34 -0500 (EST)
+Date: Mon, 14 Dec 2026 08:54:33 -0800
+From: Boqun Feng <boqun@kernel.org>
+To: Alice Ryhl <aliceryhl@google.com>
+Cc: Gary Guo <gary@garyguo.net>, Lyude Paul <lyude@redhat.com>,
+	Daniel Almeida <daniel.almeida@collabora.com>,
+	Onur =?iso-8859-1?Q?=D6zkan?= <work@onurozkan.dev>,
+	Miguel Ojeda <ojeda@kernel.org>,
+	=?iso-8859-1?Q?Bj=F6rn?= Roy Baron <bjorn3_gh@protonmail.com>,
+	Benno Lossin <lossin@kernel.org>,
+	Andreas Hindborg <a.hindborg@kernel.org>,
+	Trevor Gross <tmgross@umich.edu>,
+	Danilo Krummrich <dakr@kernel.org>,
+	Tamir Duberstein <tamird@kernel.org>,
+	Alexandre Courbot <acourbot@nvidia.com>,
+	Wedson Almeida Filho <walmeida@microsoft.com>,
+	Martin Rodriguez Reboredo <yakoyoku@gmail.com>,
+	linux-kernel@vger.kernel.org, rust-for-linux@vger.kernel.org,
+	stable@vger.kernel.org
+Subject: Re: [PATCH] rust: sync: condvar: call finish_wait() before relocking
+Message-ID: <ayAfScldC2BpU4qS@tardis.local>
+References: <20261126-condvar-finish-wait-v1-1-296b5a05045b@google.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -101,108 +98,202 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261126-condvar-finish-wait-v1-1-296b5a05045b@google.com>
 
-"Rafael J. Wysocki (Intel)" <rafael@kernel.org> writes:
+On Thu, Nov 26, 2026 at 12:32:00PM +0000, Alice Ryhl wrote:
+> When schedule_timeout() returns due to a signal or timeout, you must
+> invoke finish_wait() right away, before invoking any potentially
+> sleeping operations.
+> 
+> However, the CondVar will currently relock the lock before invoking
+> finish_wait(), which may sleep in mutex_lock() while the wait queue
+> entry is still queued. For exclusive waiters, a concurrent notify_one()
+> or notify_sync() can then match the task in TASK_UNINTERRUPTIBLE and
+> lose the wakeup for other waiters.
+> 
+> For non-exclusive waiters or notify_all(), keeping the wait entry queued
+> across relock does not lose wakeups, but it can still cause a spurious
+> wakeup inside mutex_lock() and nests wq_head->lock under the guard's
+> lock.
+> 
+> Thus, have the callback invoke finish_wait() at an appropriate time
+> instead of letting WaitQueue::wait_once*() do it. A token is used to
+> enforce that this method is called.
+> 
+> Cc: stable@vger.kernel.org
+> Fixes: 19096bce8157 ("rust: sync: introduce `CondVar`")
+> Fixes: 4afe54ecfe50 ("rust: sync: convert CondVar and PollCondVar to use WaitQueue")
 
-> On Thu, Dec 10, 2026 at 6:10=E2=80=AFAM Ayush Singh <ayush@beagleboard.or=
-g> wrote:
->>
->> On the Lenovo Yoga Pro 7 14AKP10 (83KG, AMD Krackan), the NVMe drive in
->> the second M.2 slot is frequently lost after resuming from s2idle:
->>
->>   pcieport 0000:00:02.1: broken device, retraining non-functional downst=
-ream link at 2.5GT/s
->>   pcieport 0000:00:02.1: retraining failed
->>   pcieport 0000:00:02.1: Data Link Layer Link Active not set in 100 msec
->>   nvme nvme1: Disabling device after reset failure: -19
->>
->> The _ON methods of the two M.2 slots' power resources update a clock
->> control register shared by both slots without any locking, and sleep in
->> the middle of the update. Since the root ports are resumed
->> asynchronously, the two methods can run concurrently, and one of them
->> can undo the other's change, leaving that slot's reference clock
->> disabled. Its link then never trains.
->>
->> The same symptom has been reported on the closely related IdeaPad Pro 5
->> 14AKP10 (83JL) [0], which likely has the same problem and should be
->> fixed by this as well.
->>
->> Evaluate power resource _ON and _OFF methods under a dedicated mutex,
->> so that they cannot interleave with each other. A separate lock is used
->> rather than acpi_evaluate_object_exclusive(), because the latter is
->> shared with unrelated methods and held across OperationRegion handlers,
->> which may runtime-resume devices and so evaluate _ON themselves.
->>
->> With this, 20/20 s2idle cycles succeeded, versus failure within 1-2
->> cycles before.
->>
->> [0]: https://ratatoskr.run/linux-pci/2026/04/6586201/t
->>
->> Suggested-by: Rafael J. Wysocki <rafael@kernel.org>
->> Assisted-by: claude-opus-5-5
->> Signed-off-by: Ayush Singh <ayush@beagleboard.org>
->> ---
->> On the Lenovo Yoga Pro 7 14AKP10 (83KG, AMD Krackan, BIOS QFCN29WW),
->> the NVMe drive behind root port 00:02.1 (ACPI GPP3) is lost on nearly
->> every s2idle resume, while the drive in the other M.2 slot (GP10) always
->> comes back. Updating to the latest BIOS did not help, and neither did
->> disabling SSD power management via kernel parameters or recovering the
->> device from userspace.
->>
->> The "broken device, retraining non-functional downstream link at
->> 2.5GT/s" / "retraining failed" messages come from the Target Speed quirk
->> reacting to a link that cannot train at all. The actual cause is a race
->> between the two slots' power resource _ON methods in firmware, which
->> can leave one slot's reference clock disabled, as described in the
->> patch. I can share the relevant AML and debug logs if useful.
->>
->> Testing: 20/20 s2idle cycles with real S0i3 residency, versus failure
->> within 1-2 cycles without the patch. Earlier versions of this fix were
->> also used normally for a few days.
->>
->> The IdeaPad Pro 5 14AKP10 (83JL) appears to have the same problem on
->> the same root port [0].
->>
->> As suggested, v3 serializes both _ON and _OFF with a dedicated mutex in
->> drivers/acpi/power.c, unconditionally. Since the lock is only shared by
->> power resource methods, the deadlocks through battery/thermal methods and
->> I2C bus locks pointed out for v2 no longer apply. The lock is still not
->> recursive, so firmware whose _ON or _OFF accesses an OperationRegion that
->> requires turning on another power resource would deadlock. I am not aware
->> of any such firmware, but if that is a concern this can be limited to the
->> affected machines with a DMI quirk again.
->>
->> [0]: https://ratatoskr.run/linux-pci/2026/04/6586201/t
->> ---
->> Changes in v3:
->> - Use a dedicated mutex around both _ON and _OFF instead of
->>   acpi_evaluate_object_exclusive(), which could deadlock through
->>   OperationRegion handlers and left _OFF unserialized (Sashiko review)
->> - Link to v2: https://lore.kernel.org/r/20261126-ssd-fix-v2-1-32c91f6532=
-e3@beagleboard.org
->
-> Sashiko still complains and appears to have a point though:
->
-> https://sashiko.dev/#/patchset/20261210-ssd-fix-v3-1-3cf8d2ec9ff8%40beagl=
-eboard.org
->
-> I guess we'll just need to do a quirk as you originally proposed
-> because those serializing locks cannot be used in all cases.
->
-> I'll look for your original patch.
->
+We certainly need to fix the issue, hence
 
-Do you require me to resend patch v1 with changes to serialize both ON and
-OFF (I was only doing ON at that time)? Also, if the patch is going to be
-machine specific, should we just switch back to using
-`acpi_evaluate_object_exclusive`? After all, it did not cause any problems
-on my machine.
+Acked-by: Boqun Feng <boqun@kernel.org>
 
-Best Regards,
-Ayush Singh
+However, I have some comments around the WaitFinish design/doc, please
+see below..
 
---=20
-BeagleBoard.org Foundation
-https://www.beagleboard.org
+> Signed-off-by: Alice Ryhl <aliceryhl@google.com>
+> ---
+>  rust/kernel/sync/condvar.rs | 19 ++++++++++++-------
+>  rust/kernel/sync/wait.rs    | 44 +++++++++++++++++++++++++++++++++++++-------
+>  2 files changed, 49 insertions(+), 14 deletions(-)
+> 
+> diff --git a/rust/kernel/sync/condvar.rs b/rust/kernel/sync/condvar.rs
+> index 89f1a31afb89..d1f9b8d78680 100644
+> --- a/rust/kernel/sync/condvar.rs
+> +++ b/rust/kernel/sync/condvar.rs
+> @@ -109,8 +109,11 @@ fn wait_internal<T: ?Sized, B: Backend>(
+>          guard: &mut Guard<'_, T, B>,
+>          timeout: Delta<Jiffy>,
+>      ) -> Delta<Jiffy> {
+> -        self.wq.wait_once_exclusive(wait_state, || {
+> -            guard.do_unlocked(|| task::schedule_timeout(timeout))
+> +        self.wq.wait_once_exclusive(wait_state, |finish| {
+> +            guard.do_unlocked(|| {
+> +                let ret = task::schedule_timeout(timeout);
+> +                (ret, finish.finish_wait())
+> +            })
+>          })
+>      }
+>  
+> @@ -180,11 +183,13 @@ pub fn wait_interruptible_freezable_nonexclusive<T: ?Sized, B: Backend>(
+>          &self,
+>          guard: &mut Guard<'_, T, B>,
+>      ) -> bool {
+> -        self.wq.wait_once(TASK_INTERRUPTIBLE | TASK_FREEZABLE, || {
+> -            guard.do_unlocked(|| {
+> -                task::schedule_timeout(Delta::from_jiffies(task::MAX_SCHEDULE_TIMEOUT))
+> -            })
+> -        });
+> +        self.wq
+> +            .wait_once(TASK_INTERRUPTIBLE | TASK_FREEZABLE, |finish| {
+> +                guard.do_unlocked(|| {
+> +                    task::schedule_timeout(Delta::from_jiffies(task::MAX_SCHEDULE_TIMEOUT));
+> +                    ((), finish.finish_wait())
+> +                })
+> +            });
+>          crate::current!().signal_pending()
+>      }
+>  
+> diff --git a/rust/kernel/sync/wait.rs b/rust/kernel/sync/wait.rs
+> index 399760e475cc..f378f0b0f110 100644
+> --- a/rust/kernel/sync/wait.rs
+> +++ b/rust/kernel/sync/wait.rs
+> @@ -18,6 +18,7 @@
+>  };
+>  
+>  use core::{
+> +    marker::PhantomData,
+>      pin::Pin,
+>      ptr, //
+>  };
+> @@ -228,27 +229,33 @@ fn wait_event_timeout_internal<F: FnMut() -> bool>(
+>  
+>      /// Performs a single non-exclusive prepare-to-wait / finish-wait cycle, calling `schedule_fn`
+>      /// in between. Non-exclusive waiters are all woken by [`wake_up()`](Self::wake_up).
+> +    ///
+> +    /// `schedule_fn` receives a [`WaitFinish`] token and must call [`WaitFinish::finish_wait`]
+> +    /// before returning (e.g. before reacquiring a lock).
+
+I think we should be more accurate about when finish_wait() because of
+its subtlety, we want to make sure 1) it must be called before return,
+and 2) it must be called before the `schedule_fn` doing any thing that
+might be blocked (i.e. we need to restore to RUNNABLE before we go to
+the block path).
+
+I also tried myself a bit to see if I can come up with any type-checking
+solution to capture this "must be called before blocking" requirement,
+but no joy. So I think we can ship with the current design and improved
+documentation, but we might have a choice to rework it a bit in the
+future.
+
+Thoughts?
+
+Regards,
+Boqun
+
+>      #[inline]
+>      pub(super) fn wait_once<F, R>(&self, wait_state: c_int, schedule_fn: F) -> R
+>      where
+> -        F: FnOnce() -> R,
+> +        F: for<'a> FnOnce(WaitFinish<'a>) -> (R, WaitFinishCalled<'a>),
+>      {
+>          self.wait_once_internal(wait_state, false, schedule_fn)
+>      }
+>  
+>      /// Performs a single exclusive prepare-to-wait / finish-wait cycle, calling `schedule_fn`
+>      /// in between.
+> +    ///
+> +    /// `schedule_fn` receives a [`WaitFinish`] token and must call [`WaitFinish::finish_wait`]
+> +    /// before returning (e.g. before reacquiring a lock).
+>      #[inline]
+>      pub(super) fn wait_once_exclusive<F, R>(&self, wait_state: c_int, schedule_fn: F) -> R
+>      where
+> -        F: FnOnce() -> R,
+> +        F: for<'a> FnOnce(WaitFinish<'a>) -> (R, WaitFinishCalled<'a>),
+>      {
+>          self.wait_once_internal(wait_state, true, schedule_fn)
+>      }
+>  
+>      fn wait_once_internal<F, R>(&self, wait_state: c_int, exclusive: bool, schedule_fn: F) -> R
+>      where
+> -        F: FnOnce() -> R,
+> +        F: for<'a> FnOnce(WaitFinish<'a>) -> (R, WaitFinishCalled<'a>),
+>      {
+>          let wait = Opaque::<bindings::wait_queue_entry>::uninit();
+>  
+> @@ -268,10 +275,11 @@ fn wait_once_internal<F, R>(&self, wait_state: c_int, exclusive: bool, schedule_
+>              }
+>          };
+>  
+> -        let ret = schedule_fn();
+> -
+> -        // SAFETY: Both `wait` and `wait_queue_head` point to valid memory.
+> -        unsafe { bindings::finish_wait(self.wait_queue_head.get(), wait.get()) };
+> +        let (ret, _finished) = schedule_fn(WaitFinish {
+> +            wq: self,
+> +            wait: &wait,
+> +            _invariant: PhantomData,
+> +        });
+>  
+>          ret
+>      }
+> @@ -328,6 +336,28 @@ pub(super) fn wake_up_pollfree(&self) {
+>      }
+>  }
+>  
+> +#[must_use]
+> +pub(super) struct WaitFinish<'a> {
+> +    wq: &'a WaitQueue,
+> +    wait: &'a Opaque<bindings::wait_queue_entry>,
+> +    _invariant: PhantomData<fn(&'a ()) -> &'a ()>,
+> +}
+> +
+> +impl<'a> WaitFinish<'a> {
+> +    #[inline]
+> +    pub(super) fn finish_wait(self) -> WaitFinishCalled<'a> {
+> +        // SAFETY: Both `wait` and `wait_queue_head` point to valid memory.
+> +        unsafe { bindings::finish_wait(self.wq.wait_queue_head.get(), self.wait.get()) };
+> +        WaitFinishCalled {
+> +            _invariant: PhantomData,
+> +        }
+> +    }
+> +}
+> +
+> +pub(super) struct WaitFinishCalled<'a> {
+> +    _invariant: PhantomData<fn(&'a ()) -> &'a ()>,
+> +}
+> +
+>  /// A wait was interrupted by a signal.
+>  #[derive(Clone, Copy, Debug, Eq, PartialEq)]
+>  pub struct Interrupted;
+> 
+> ---
+> base-commit: 7402dd230f4497954b465145a22cff7a5a488629
+> change-id: 20261125-condvar-finish-wait-453cbda470da
+> 
+> Best regards,
+> -- 
+> Alice Ryhl <aliceryhl@google.com>
+> 
