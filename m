@@ -1,72 +1,72 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.167.199
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.161.69
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797271947;
-	b=0aoeB4iqmj9C9AQgIPqFAsBuSKMe+dHW5FV6N96rS/J/0mc3475OQPZDPpS6lC02aUdp
-	 UpfQfJ0A13Of5KGtff/Q4rHqQ55MaSdyMIuLev9RpKPOu7SspBPr/B3jiIz2TJKMFW9OS
-	 rPPpjssV9OA4yi4e9KUsKCIRgZZjn7zul3uNI83dh1KVINeQgDaoob84k4u6OjJpllp8s
-	 QVnuDzYZ3Jys9XYQ8pijjsqj5k36kClEIgNKkhyms7aouaG2Rv0u5T1Kw8BPVlc+8nXuF
-	 KQ4zATGstl8JT3x54Erv01yZmjHaeMqMfNHxuTtbysbOKuPKvIoEbu6k6fhcIoKpLMA==
+	t=1797271953;
+	b=UfytIPalEILTskTG4+GbgKy54KD0YfB7dTnhX/BEuEgISFEWVJ0IKLngXzf2XVCqzw+d
+	 /Ct0oCUEqKX29YyfRPQbnh6R51MDMZa6pcRjaoJi3kbT16S2FqQqpK6f2gHDbbg50j4X2
+	 g+fzv+NvdXfS6cGBrZvRqRTFsHExGvgQUMsHLdlQ/xBow5c8ZTNhI3L2hMzxWqHbmprZA
+	 iq9D+OcLsN2ZTkifXrxojimlgruInodBJmePWYM2yDFeQuhmuKa2bGdKKNvGcW5/8GFou
+	 7ZBTTpM1ksP6SSQuKdc7yEfVsfYjx8eZ/X42vR3xZN3H8z/rNsrTf/05wCrj6hliW8g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797271947;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797271953;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Received:Date:Mime-Version:
 	 X-Mailer:Message-ID:Subject:From:To:Cc:Content-Type;
-	bh=lNjGRwa+oByClRjXNx6qG/ylgJcdqt2AAVz1oAHcJEs=;
-	b=dZWngat5vySAl8PAXMk+3pv1Vhd+iFJaeuUG/AAKAHpVGbD9TdPXXvZNNlI36l1FGP5U
-	 yJvwYHZa58xRvri24cvITcnPjQiIvpLeg7VsjNARXGV7rYnZqYgjZ9lflkidVEjr+QqF4
-	 2dBcOHBc8USebcBH11nID5KXG1GiRbOnVC904uUzcqsvlrF86CtVxlFa2PB8T4Ra83M3g
-	 dlcNyMDs0xaMeHCzhRU8sENYcO7mnnxVKw7WrwE6zINw4KkXJiVk4fXMuW8kGSvTsrMRJ
-	 KUByzCotHzqigy5uX9N8gpNqQkVckoHnPnOc6YJrKHt8P0Migmx09DqFWzJio6VTJnw==
+	bh=Ysi6RrfKaE953CgkTAG8g5xpsaMEmN+E4/u6v4eboQ0=;
+	b=375mM24QMj7h2phCWgiizEKfp5AbRrmd7qMkpnJGaRdV/av4mDVbA5hr2uxCwSUmce6U
+	 W1FSSkjDXh9osj1yVByPmO1ZqDoqjEIxtVlrClccsag9t0QG52Zp+6hX7dkRvrr9N9g8r
+	 7tSKoViH9cnIeSKKk6wRsiPeVsqmGfSKZRhH+M+Fs3oewA1O7G2EW//RxpPwRHHp/c/XS
+	 vZQrk8WS45QaCd97JYksLoN3uVrk03DImhB/zPYSvnggODII/FUJXk6Qd5Lf32tPinXeZ
+	 D8xx0VdOAaVAKZlaM5jjO6DUCMcmhrOuswN4DZPAFGMxg8L1ypDPDZ0BU4+FG1/T58w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=google.com;
 	spf=pass smtp.mailfrom=flex--irogers.bounces.google.com;
-	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b="p5nu6c/s";
-	arc=none smtp.remote-ip=209.85.167.199
-Received: from mail-oi1-f199.google.com (mail-oi1-f199.google.com [209.85.167.199])
+	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b="Dqnk4/e1";
+	arc=none smtp.remote-ip=209.85.161.69
+Received: from mail-oo1-f69.google.com (mail-oo1-f69.google.com [209.85.161.69])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C61F4606A31D
-	for <linux-kernel@vger.kernel.org>; Mon, 14 Dec 2026 18:12:26 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C61F4606A31D
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BFC7E606A324
+	for <linux-kernel@vger.kernel.org>; Mon, 14 Dec 2026 18:12:32 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org BFC7E606A324
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=flex--irogers.bounces.google.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=p5nu6c/s
-Received: by mail-oi1-f199.google.com with SMTP id 5614622812f47-4f8281066c4so4665844b6e.2
-        for <linux-kernel@vger.kernel.org>; Mon, 14 Dec 2026 10:12:26 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=Dqnk4/e1
+Received: by mail-oo1-f69.google.com with SMTP id 006d021491bc7-7044b48537dso3321892eaf.2
+        for <linux-kernel@vger.kernel.org>; Mon, 14 Dec 2026 10:12:32 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=google.com; s=20260707; t=1797271946; x=1797876746; darn=vger.kernel.org;
+        d=google.com; s=20260707; t=1797271951; x=1797876751; darn=vger.kernel.org;
         h=content-type:cc:to:from:subject:message-id:mime-version:date:from
          :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=lNjGRwa+oByClRjXNx6qG/ylgJcdqt2AAVz1oAHcJEs=;
-        b=p5nu6c/s7bfl/3yWnAFdMT0YkdIR5dq4SgvHxGOMJDVGd/6Soyrb241frPI9nSzVYZ
-         zFPR0lmJ/sQTQOAWKAPMe0IRYzFh+pGzmiYSV6JEB/knMAdnso17Gsn1UOjXy+e3caDk
-         tgXWkd1IeV6UWgBKuvsN6r9OdcJ8EAXOFkTSr+qH8ukR+z7Ym+gUhYY2RHSDotWRFJZp
-         2ahVYSH5AYM1/e77bEGcuN1ZzNqnmYe9ADxGu+sRBol9KfhQHVqSqM+lnXGNha79Yct+
-         hvkft194f7qnNM76DlX8ijG4QX7NPiuxZRGkI8w9+dWdGGYlz7LS7qsWauFiUzahzP7X
-         J0/g==
+        bh=Ysi6RrfKaE953CgkTAG8g5xpsaMEmN+E4/u6v4eboQ0=;
+        b=Dqnk4/e1QlzA8JcryONUjph+yibhPeGExK9uGwRY7DZKkT9a5S7MNRG82fjonJKCWS
+         4Lw+OAXT4OXp19hvhm+I1GntOxYL6rTvxnHCsJC8xngq/aLt/tAedHl/9spn9klMMVXE
+         oVzdMZW8wh6Qa4qnbfV0v2a2ASQ5S6wcXrFe3ytj40OmvIMMsuuRArGLErIPCvJtZDFE
+         cqk1yu01P+raOcGSjmAwn3p5+pumMtKo4VNRLB4Rq/MFQ8+nFyUHQbBJhmh8BDHOojGw
+         i4xxUmVx5J5GKiGpxO7b1SICVg1NpZpHYN3cxyHEaTY+C5w8faVgKjiE605wfoEr3CdA
+         Y3ww==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797271946; x=1797876746;
+        d=1e100.net; s=20260707; t=1797271951; x=1797876751;
         h=content-type:cc:to:from:subject:message-id:mime-version:date
          :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=lNjGRwa+oByClRjXNx6qG/ylgJcdqt2AAVz1oAHcJEs=;
-        b=WlSzyAwGtREocAHIjxnk4yH3cYOsxrBTvujLm04Zha94IPG906qwXFWEx7NGnG4L70
-         PNuPmVVBKTh3gbRy05A9rC1TJ3/BWoZ7Le3Ji4Q8eDDEtK1Tsd6fQAA6s1Fp+uFbM0uf
-         Ych6UQsvmXtuLPFa918I6HnMP+kIoPAlafcT0oGkUPiiApoQASqi1DI6ddHpywNoNGz8
-         DbwHd59fKo2k74Ga4WIkq6myrHz7F4wliwRNXCYd8MaN+GZDvzQawm71f2MRilVyu8G9
-         oriWr2TxP5HVx/etfSS/OfeHf2Z7MOK/q4qTdMEufS0H3R7wH5c7UYF8tkikXv+SLGt7
-         i3bQ==
-X-Forwarded-Encrypted: i=1; AL+hErHsmGoUbvnxE7HCrkKoaT8962QIr3rFJjSk+8OPA7Syi0DtQaTGjvM6ALTlHSEL4nHUsQqJ7t5/ZbPVfRs=@vger.kernel.org
-X-Gm-Message-State: APuU4Z8jX1LLHzzAgUCzEzq3kuC43qYH3zwCXRBqFtKx3Q2o8vfTTBdP
-	l9vFEb+HJ5ZjPgZtaBz4wsquNZRaBAAZXD4LG8wfrudgWcbUFPyLgQIEvuZC1lROswfLuFbRXxW
-	79vdhJ1mi3g==
-X-Received: from oaus7-n1.prod.google.com ([2002:a05:6870:4347:10b0:44a:e407:f031])
- (user=irogers job=prod-delivery.src-stubby-dispatcher) by 2002:a05:6808:15a9:b0:4f4:6421:5efe
- with SMTP id 5614622812f47-57fedcc2bc3mr8320071b6e.36.1797271945625; Mon, 14
- Dec 2026 10:12:25 -0800 (PST)
-Date: Mon, 14 Dec 2026 10:12:19 -0800
+        bh=Ysi6RrfKaE953CgkTAG8g5xpsaMEmN+E4/u6v4eboQ0=;
+        b=mx/2YXR9rwGRMWxu4MhpuZrW+F53RzTFnRxBfowYw1riURZD6PbdEDBbokDbJo/hKZ
+         HMetgylQHZDIvgPnUea5xjnCN/OHv6GAgaZjvImQWDrXg/ZPz+GDDMu3Z918CGl3CN+g
+         gc9oN9pqTKPCCrTJT6WKSnGgFRBy0fZfDBSo2PH1P3wJQHLhopihaPXxsoHuTY4MZWyJ
+         VfQ8f4UTNG7MEyn3OFOB9sXYMD0logaNzggYZyohO5qvkTY/J59mz01WloqbqhvVYb0T
+         5CpgfwyUy7nR1qccTyeRGrzfS/Prbg7Ol368bFJKpOfiq4Rpd7aWd0shvmI4XjFECa0s
+         XC2A==
+X-Forwarded-Encrypted: i=1; AL+hErGan9DSXpFTTpE/B3XJjsYPZoV+4qWuFs3o2EnPdjlAbEmEUCounxvwR6RN/rMYSwxMB4HY6pFh9O3Gf9U=@vger.kernel.org
+X-Gm-Message-State: APuU4Z/gBflMz5CbgtAacb1+hyrf/zzYBT1wKj9sqRh+9NW3YY40JEGD
+	UrMZUSZkPm/6DIULFatUgqx1vw4DohLIDThA9xGQN/wpiyFHSD96nKFTVOC4BFJdiY1Mn4h6zwe
+	dsXHgrR8AJg==
+X-Received: from oodz11.prod.google.com ([2002:a05:6820:c20b:b0:71b:7a0d:a879])
+ (user=irogers job=prod-delivery.src-stubby-dispatcher) by 2002:a05:6820:3084:b0:71b:89ce:bb4b
+ with SMTP id 006d021491bc7-71c5fc76808mr6232866eaf.88.1797271951216; Mon, 14
+ Dec 2026 10:12:31 -0800 (PST)
+Date: Mon, 14 Dec 2026 10:12:26 -0800
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -77,71 +77,62 @@ List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 Mime-Version: 1.0
 X-Mailer: git-send-email 2.56.1.987.g2ec0ab4260-goog
-Message-ID: <20261214181219.525367-1-irogers@google.com>
-Subject: [PATCH iwl-net] ice: fix stack-use-after-scope of temp in ice_sched_add_nodes_to_layer()
+Message-ID: <20261214181226.525799-1-irogers@google.com>
+Subject: [PATCH] drm/amd/display: Restore payload->reply on success in dce_aux_transfer_with_retries()
 From: Ian Rogers <irogers@google.com>
-To: Tony Nguyen <anthony.l.nguyen@intel.com>, 
-	Przemek Kitszel <przemyslaw.kitszel@intel.com>, Andrew Lunn <andrew+netdev@lunn.ch>, 
-	"David S. Miller" <davem@davemloft.net>, Eric Dumazet <edumazet@kernel.org>, 
-	Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>
-Cc: llvm@lists.linux.dev, intel-wired-lan@lists.osuosl.org, 
-	netdev@vger.kernel.org, linux-kernel@vger.kernel.org, 
+To: Harry Wentland <harry.wentland@amd.com>, Leo Li <sunpeng.li@amd.com>, 
+	Alex Deucher <alexander.deucher@amd.com>, 
+	"=?UTF-8?q?Christian=20K=C3=B6nig?=" <christian.koenig@amd.com>, David Airlie <airlied@gmail.com>, 
+	Simona Vetter <simona@ffwll.ch>
+Cc: Rodrigo Siqueira <siqueira@igalia.com>, amd-gfx@lists.freedesktop.org, 
+	dri-devel@lists.freedesktop.org, linux-kernel@vger.kernel.org, 
 	Ian Rogers <irogers@google.com>, stable@vger.kernel.org
 Content-Type: text/plain; charset="UTF-8"
 
-In ice_sched_add_nodes_to_layer(), `u32 temp` is declared inside the
-`while (*num_nodes_added < num_nodes)` loop body, but its address is
-stored in the outer-scope `first_teid_ptr` when advancing to a sibling
-parent node:
+When a caller passes `payload->reply == NULL` to
+dce_aux_transfer_with_retries(), the function temporarily redirects
+`payload->reply` to its local stack variable `reply` and sets
+`payload_reply = false`. While the `fail:` path restores
+`payload->reply = NULL`, the `return true` success path leaves
+`payload->reply` pointing to the dead stack variable `reply` in the
+caller-owned `struct aux_payload`.
 
-    if (num_added)
-        first_teid_ptr = &temp;
+Restore `payload->reply = NULL` when `!payload_reply` on the success
+return path as well.
 
-At the end of the loop iteration, `temp`'s lifetime ends, so on the
-next iteration ice_sched_add_nodes_to_hw_layer() ->
-ice_sched_add_elems() writes through `first_teid_ptr` to an out-of-scope
-stack object, which is undefined behavior under C object lifetime rules.
-
-Hoist `u32 temp;` out of the `while` loop so its lifetime covers all
-iterations of the loop.
-
-This issue was discovered by Clang's -Wlifetime-safety-use-after-scope
-warning on an x86_64 allyesconfig build (audited with AI assistance).
-Intel E800 hardware is not available, so it was validated in QEMU
-(x86_64 + KASAN/UBSAN, with ice_sched.o built with
--fsanitize-address-use-after-scope) using a temporary KUnit harness
-that mocks AQ add/query helpers to exercise the sibling-parent spill
-path: disassembly confirmed `temp` was 0xf8-poisoned at loop-body exit
-before the patch and stays live across all iterations after the patch,
-with multi-parent node addition passing cleanly (no kernel selftests
-cover this driver path).
-
-Fixes: 7fb09a737536 ("ice: Modify recursive way of adding nodes")
+Fixes: 8ae5b1d78d4a ("drm/amd/display: Respect aux return values")
 Cc: stable@vger.kernel.org
 Signed-off-by: Ian Rogers <irogers@google.com>
 ---
-Gemini helped audit the warning and draft the patch.
+Found by GCC 15.2 (-Wdangling-pointer=2) on an x86_64 allyesconfig
+build; Gemini helped audit the warning and draft the patch.
 
- drivers/net/ethernet/intel/ice/ice_sched.c | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+Verified in QEMU (x86_64 + KASAN/UBSAN) via a temporary KUnit harness
+with a mocked dce_aux_transfer_raw() returning AUX_ACK: before the
+patch, dce_aux_transfer_with_retries() returned true with payload->reply
+still pointing to its dead stack variable (object_is_on_stack() ==
+true); after the patch, payload->reply is restored to NULL.
 
-diff --git a/drivers/net/ethernet/intel/ice/ice_sched.c b/drivers/net/ethernet/intel/ice/ice_sched.c
-index a5c7a4e1ceba..befca4e49377 100644
---- a/drivers/net/ethernet/intel/ice/ice_sched.c
-+++ b/drivers/net/ethernet/intel/ice/ice_sched.c
-@@ -1069,11 +1069,11 @@ ice_sched_add_nodes_to_layer(struct ice_port_info *pi,
- 	u32 *first_teid_ptr = first_node_teid;
- 	u16 new_num_nodes = num_nodes;
- 	int status = 0;
-+	u32 temp;
+ drivers/gpu/drm/amd/display/dc/dce/dce_aux.c | 5 ++++-
+ 1 file changed, 4 insertions(+), 1 deletion(-)
+
+diff --git a/drivers/gpu/drm/amd/display/dc/dce/dce_aux.c b/drivers/gpu/drm/amd/display/dc/dce/dce_aux.c
+index 4abf51c8ab52..ae959247b295 100644
+--- a/drivers/gpu/drm/amd/display/dc/dce/dce_aux.c
++++ b/drivers/gpu/drm/amd/display/dc/dce/dce_aux.c
+@@ -993,8 +993,11 @@ bool dce_aux_transfer_with_retries(struct ddc_service *ddc,
+ 					payload->write_status_update = true;
+ 					payload->length = 0;
+ 					udelay(300);
+-				} else
++				} else {
++					if (!payload_reply)
++						payload->reply = NULL;
+ 					return true;
++				}
+ 			break;
  
- 	*num_nodes_added = 0;
- 	while (*num_nodes_added < num_nodes) {
- 		u16 max_child_nodes, num_added = 0;
--		u32 temp;
- 
- 		status = ice_sched_add_nodes_to_hw_layer(pi, tc_node, parent,
- 							 layer,	new_num_nodes,
+ 			case AUX_TRANSACTION_REPLY_AUX_DEFER:
 -- 
 2.56.1.987.g2ec0ab4260-goog
 
