@@ -1,57 +1,79 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.198.163.5
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797262630;
-	b=s2rYTNChSl9tF1qgRbsV+GzFgnsqclcEXVrEv/amDyZUaPcx+Nm1IFJVUVx5TGoxzkkF
-	 KZL+JGnozRl4IcbePZlsowrkdqeZY4ayUiyeo11xqBYAwtH5AGWTK1ZpzTTukz5EGAFaD
-	 k9xFPxW5TFwmz8+zNUK5oJEop7IpU0wpop+etfUSlad8EuBq135g4VuEWvvkfXSy/jwIG
-	 RQpUqMBDhEgdj5PoAKC8kNWHHys7uwZIfN0xYgMkPRdZ84H4fkcw9gZhvhMJY+p6zo4hw
-	 464qfGoPQ6efSYcIjgsYnR/taHLDnzHLzohDYshQ98BisRDTpCcO05kyYCOlEIXjp3A==
+	t=1797262651;
+	b=jpJ62zNVZM6oD7CdtAz1ZGhD3fjgWDS3lXHH9Bf7ZOvSX6/GRFhF7a04q2ukoMPpXt5E
+	 xe1z2wJ/8Ynsn6JOiziHMeEesl4lRREfWXvvJ5127Fe/QDsVPiIi5arX0vZWDqHwYPTil
+	 j41QLNrP5RmBBZ1d0Zdy8jSakvyiLS/1MF6g5GNh/j0F+oNWO4xutj08pADsOiVfRRKNm
+	 imYv5MR9pX9vwi5gzFr1fw7rm3PTQNFK2EQ5cIt/x8PQpf5WxY9ECocszXJH54JQCxNa3
+	 rjWj9HoejMfnc05yW3hcj2bBdtogpWvzGIVqxAoFXuRqcd8NWbPR4cau60FDgJhfV3Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797262630;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
-	 MIME-Version:Date;
-	bh=l4KWoA1AgWI9Tqg6yFUHj8pTQz/aTbOFEghgvkoWcbQ=;
-	b=fLN3dUwfWps0FZGwHl3x3H7y9Zb7XYGvpvMks+WUGu3qJkbvgKublbWg6YIZiM8Q3Xuy
-	 F+2HkeZKZvXXfEnrLdS8P0swgrH6fO5/cBlt5FY+IbfM8mR4gjswbdMK4xMZz3EDmMjK1
-	 TRbsd/A1fYiiqviO3BO96FNAK0KY3PcjKQM9FaPJQ1OA5OHT0Vr/MPfeEaoH3GiK2hJDy
-	 nrCBo+OhkprLh7qX0+zIIribfxhN1zBs6uifvg+YCDK9b12X7TqxNv3rufeHBitOahwxw
-	 oWTN+0I7Wz3NdKl+3M8PO8cA8JWIwg16Jebb1uRDxkb4dq1g9iy4l4qs77YGDRAf/vg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797262651;
+	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
+	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
+	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Received:Date:From:To:
+	 Cc:Subject:Message-ID:References:MIME-Version:Content-Type:
+	 Content-Disposition:In-Reply-To;
+	bh=V0T5dW04YFoPD3yMT2beIHcytcPfWosqmjWF3mP2IhA=;
+	b=M2HFBqUrUyH9uS4NVSQ2AUOrLzmX2qEy8KprMwXiDH6QM1EOqwDdIrXMPl7kxvIgN5Kj
+	 GGnJn4k868kYBbWDYFWxPdy221Pe0Qwj/30bCCDqKKrv66pdDQcYTN7Mbej/9hjwFEbAB
+	 5kUg5ho0ee5nAphyVc4UACMDVDSW2B9Cl8DZbEKGXflXb1gRsRGchlAc6fiqEaWN6g98Q
+	 powKIu3Pxqz+SiiaoX/NkfPIMEPYx20V5zbwF6/c5bVM2GAmdeeJjDDI5PIbUK2/2ceLV
+	 Vnr2Dp0mnSZC3D+Cpm0eRUjA7s/KbZ2wQg9f5I2Dxz0rdJzssjXamjBXXX1B9qXZKqQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=TZrPrs8s;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=linux.intel.com;
+	spf=pass smtp.mailfrom=linux.intel.com;
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=mY33S5va;
+	arc=none smtp.remote-ip=192.198.163.5
+Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.5])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7165C606A31D;
-	Mon, 14 Dec 2026 15:37:10 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2EAF8606A31D;
+	Mon, 14 Dec 2026 15:37:30 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2EAF8606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.intel.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.intel.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=TZrPrs8s
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id CA32F1F01564;
-	Mon, 14 Dec 2026 15:37:09 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797262630;
-	bh=l4KWoA1AgWI9Tqg6yFUHj8pTQz/aTbOFEghgvkoWcbQ=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=TZrPrs8sDBmnSM6RQe5xfxzARVJILSO0T+h5rjXSHUiYqJEWkxDT0Wzd87upCg6NO
-	 eNdfsKSH1r24RdzLlWHErEIrqfkEp9iNnXe47/Z1SpEZZoSjUUomKPrnYG3DPvtMkD
-	 qvB+QMOgDdzO6nB7Ayj0s0ODPU63jWdwuevZFaBIXT7CFGvcsGvD+PmXxGS3X6U8ww
-	 MxnZ3u2BsQ9DP5NIAiNQ4iQLluHd942peHIkJsCaopquLrsZ20Ef544fjRIdEpwDOk
-	 +8fwwFS7iwR+7NVajHIqXIfAnl7SGHtBjRC/qRIxvsiBg+sAj4748s0JtCgPdOcnE0
-	 pG/pIGf8T0GmQ==
-Message-ID: <sashiko-outbox-268897@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v16 16/58] sched/deadline: Admit a sleeping task in the
- root domain it runs in
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Mathieu Desnoyers" <mathieu.desnoyers@efficios.com>
-Cc: linux-rt-devel@lists.linux.dev, tj@kernel.org, hannes@cmpxchg.org, mkoutny@suse.com, linux-kernel@vger.kernel.org
-In-Reply-To: <8c0f8b55fd9179bbb927cf019eb91850df9bc5fc.1797258820.git.mathieu.desnoyers@efficios.com>
-References: <cover.1797258819.git.mathieu.desnoyers@efficios.com>
- <8c0f8b55fd9179bbb927cf019eb91850df9bc5fc.1797258820.git.mathieu.desnoyers@efficios.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=mY33S5va
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple;
+  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
+  t=1797262651; x=1828798651;
+  h=date:from:to:cc:subject:message-id:references:
+   mime-version:in-reply-to;
+  bh=x2P9FMshQvTZnfdmXlIrpLYtdOYoVOTsCwU15JNE+X4=;
+  b=mY33S5vaEFMs1HxFHuZRE6mUgEGUJIHCt8GPznwJdRKxq3NXHk9wujeF
+   PjBrwhtUGc+brCz+yEapSwGcBaa0yUrWWbDj+rLq5MChDNpTOE05CIAMg
+   GPThEXCByyXB+nZYPJGfOG7Hw/03ujbCPwiBd+MsTXASCOJEsQ7WDaRwc
+   zJvBZ51Ri+03DpvhiTFpQWDmcbzGZjK/G/dKRnoEe+c0EIVbGPMbd6lzs
+   TBh96R+EonyA74Agw1PIKjzIEsQal1ohya6m0C0JPNCRaIbnbzx65J3RA
+   m4YIRMbF8smWEqvu4JuqAJxoehWUabfOWcikGKWwKLtV6mpY85EwRT4WN
+   g==;
+X-CSE-ConnectionGUID: llU7VqTAT2iFVRmvmCeQhw==
+X-CSE-MsgGUID: Zbi8ttAIRcGoAhpJiquv4A==
+X-IronPort-AV: E=McAfee;i="6800,10657,11996"; a="593201"
+X-IronPort-AV: E=Sophos;i="6.29,100,1794902400"; 
+   d="scan'208";a="593201"
+Received: from fmviesa012.fm.intel.com ([10.60.135.152])
+  by fmvoesa115.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 14 Dec 2026 07:37:30 -0800
+X-CSE-ConnectionGUID: FWha1gzYRLSh16yYI4uw8A==
+X-CSE-MsgGUID: ZBBrv+MMRpKOz3ScEafxqQ==
+X-ExtLoop1: 1
+X-IronPort-AV: E=Sophos;i="6.29,100,1794902400"; 
+   d="scan'208";a="18327669"
+Received: from black.igk.intel.com ([10.91.253.5])
+  by fmviesa012.fm.intel.com with ESMTP; 14 Dec 2026 07:37:29 -0800
+Received: by black.igk.intel.com (Postfix, from userid 1001)
+	id BFB259B; Mon, 14 Dec 2026 16:37:27 +0100 (CET)
+Date: Mon, 14 Dec 2026 16:37:27 +0100
+From: Mika Westerberg <mika.westerberg@linux.intel.com>
+To: Ziheng Wei <zihengw03@163.com>
+Cc: Andreas Noever <andreas.noever@gmail.com>,
+	Mika Westerberg <westeri@kernel.org>,
+	Yehezkel Bernat <YehezkelShB@gmail.com>, linux-usb@vger.kernel.org,
+	linux-kernel@vger.kernel.org, stable@vger.kernel.org
+Subject: Re: [PATCH] thunderbolt: hold sg->lock across attach/detach in
+ tbstream_dev_make_group()
+Message-ID: <20261214153727.GV210128@black.igk.intel.com>
+References: <20261212040229.44424-1-zihengw03@163.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -61,144 +83,78 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Mon, 14 Dec 2026 15:37:09 +0000
+Content-Type: text/plain; charset=utf-8
+Content-Disposition: inline
+In-Reply-To: <20261212040229.44424-1-zihengw03@163.com>
 
-Thank you for your contribution! Sashiko AI review found 2 potential
-issues to consider:
-- [Medium] sched/deadline: torn read of dl_bw_cpu and dl_bw_gen in
-  dl_task_admit_cpu()
-- [Medium] sched/deadline: dl_task_admit_cpu() returns stale dl_bw_cpu
-  during rebuild
---
+Hi,
 
-commit 35bc0036a44044d07dd512aaf871137f7261e1ec
-Author: Mathieu Desnoyers <mathieu.desnoyers@efficios.com>
+On Sat, Dec 12, 2026 at 12:02:29PM +0800, Ziheng Wei wrote:
+> tbstream_dev_make_group() drops sg->lock after adding sdev to
+> sg->dev_list and then calls tbstream_dev_attach_stream(sdev, sg)
+> unlocked, unlike tbstream_group_attach_stream() and
+> tbstream_group_detach_stream() which hold sg->lock.
+> 
+> Without sg->lock, tbstream_group_detach_stream() can concurrently detach
+> and release sg->stream and sdev->stream while tbstream_dev_attach_stream()
+> is reading sg->stream or dereferencing stream->svc in
+> service_update_properties() / tb_service_properties_changed(), causing a
+> use-after-free. Similarly, the misc_register() error path calls
+> tbstream_dev_detach_stream() before acquiring sg->lock.
 
-sched/deadline: Admit a sleeping task in the root domain it runs in
+tbstream_dev_attach_stream() first takes reference to stream and
+specifically uses that reference to access it. Even if
+tbstream_dev_detach_stream() somehow was run in paraller, we still have the
+reference so I don't see how that would cause use-after-free?
 
-This commit updates dl_task_admit_cpu() and its callers in
-__sched_setscheduler() and dl_task_check_affinity() so admission checks
-inspect the root domain in which a sleeping task will run rather than the
-CPU it last ran on.
+> Hold sg->lock across both list_add_tail()/tbstream_dev_attach_stream()
+> and tbstream_dev_detach_stream()/list_del() in tbstream_dev_make_group().
+> 
+> Found by LLM-assisted static analysis. Compile-tested on x86_64.
 
-> diff --git a/kernel/sched/deadline.c b/kernel/sched/deadline.c
-> index 0f57169bf5143..0af8d23fe718a 100644
-> --- a/kernel/sched/deadline.c
-> +++ b/kernel/sched/deadline.c
-> @@ -3714,19 +3714,37 @@ static unsigned int dl_task_root_domain_cpu(struc=
-t task_struct *p)
+Okay but things like this, it would be good if you could actually trigger
+it, and then verify that your fix actually fixes it, and does not cause
+unintented side-effects.
 
-[ ... ]
-
->  static unsigned int dl_task_admit_cpu(struct task_struct *p)
->  {
-> -	if (task_has_dl_policy(p) && p->dl.dl_bw && p->dl.dl_bw_cpu >=3D 0 &&
-> -	    p->dl.dl_bw_gen =3D=3D dl_bw_gen)
-> -		return p->dl.dl_bw_cpu;
-> -	return task_cpu(p);
-> +	int rec =3D READ_ONCE(p->dl.dl_bw_cpu);
-> +	unsigned int cpu;
-> +
-> +	if (task_has_dl_policy(p) && READ_ONCE(p->dl.dl_bw) && rec >=3D 0 &&
-> +	    READ_ONCE(p->dl.dl_bw_gen) =3D=3D READ_ONCE(dl_bw_gen))
-> +		return rec;
-
-[Severity: Medium]
-Can dl_task_admit_cpu() return a stale p->dl.dl_bw_cpu paired with a newer
-p->dl.dl_bw_gen on lockless callers?
-
-On arm64, compat_elf_check_arch() calls dl_task_check_affinity() with
-preemption enabled and no scheduler or rebuild locks held.  Writers such as
-dl_add_task_root_domain() update p->dl.dl_bw_cpu before p->dl.dl_bw_gen
-without release ordering, while dl_task_admit_cpu() reads p->dl.dl_bw_cpu
-before checking p->dl.dl_bw_gen:
-
-CPU0 (compat_elf_check_arch)      CPU1 (dl_add_task_root_domain)
-rec =3D READ_ONCE(p->dl.dl_bw_cpu)
-  /* reads stale CPU 1 */
-                                  p->dl.dl_bw_cpu =3D 2
-                                  WRITE_ONCE(p->dl.dl_bw_gen, G)
-READ_ONCE(p->dl.dl_bw_gen) =3D=3D G
-  return rec                      <-- returns stale CPU 1
-
-Even without preemption, arm64 can reorder these loads and stores without
-acquire/release pairing.  dl_task_check_affinity() then checks the wrong
-root_domain->span (such as an offlined CPU's def_root_domain), which can
-either fail a valid 32-bit execve() with -ENOEXEC or let a SCHED_DEADLINE
-task bypass the check and get restricted to a subset of its active root
-domain.
-
-Pairing smp_store_release() on p->dl.dl_bw_gen writes with checking
-smp_load_acquire(&p->dl.dl_bw_gen) =3D=3D READ_ONCE(dl_bw_gen) before readi=
-ng
-p->dl.dl_bw_cpu would prevent the torn read without needing locks in
-execve().
-
-[ ... ]
-
-> diff --git a/kernel/sched/syscalls.c b/kernel/sched/syscalls.c
-> index c56c2b8fe41c3..107d640f7a9d0 100644
-> --- a/kernel/sched/syscalls.c
-> +++ b/kernel/sched/syscalls.c
-
-[ ... ]
-
-> @@ -1228,9 +1245,13 @@ int dl_task_check_affinity(struct task_struct *p, =
-const struct cpumask *mask)
->  	 * if admission test is enabled, we only admit -deadline
->  	 * tasks allowed to run on all the CPUs in the task's
->  	 * root_domain.
-> +	 *
-> +	 * That is the root domain in which @p will run. dl_task_admit_cpu()
-> +	 * gives a CPU of it, as for sched_setattr().
->  	 */
-> +	cpu =3D dl_task_admit_cpu(p);
->  	guard(rcu)();
-> -	if (!cpumask_subset(rcu_dereference_root_domain(task_rq(p)->rd)->span, =
-mask))
-> +	if (!cpumask_subset(rcu_dereference_root_domain(cpu_rq(cpu)->rd)->span,=
- mask))
->  		return -EBUSY;
-> =20
->  	return 0;
-
-[Severity: Medium]
-Can dl_task_check_affinity() inspect a stale root domain during a
-sched-domain rebuild?
-
-In partition_sched_domains_locked(), build_perf_domains() and
-update_sched_domain_debugfs() run after root domains are rebuilt and before
-dl_rebuild_rd_accounting() increments dl_bw_gen.  On arm64 with
-allow_mismatched_32bit_el0, relax_compatible_cpus_allowed_ptr() and
-compat_elf_check_arch() call dl_task_check_affinity() without cpuset_mutex
-or dl_accounting_mutex, so p->dl.dl_bw_gen =3D=3D dl_bw_gen still holds and
-dl_task_admit_cpu() returns the stale recorded CPU:
-
-CPU0 (execve)                     CPU1 (partition_sched_domains_locked)
-                                  detach_destroy_domains()
-                                  build_sched_domains()
-                                    /* rec now in def_root_domain */
-                                  build_perf_domains()
-                                  update_sched_domain_debugfs()
-relax_compatible_cpus_allowed_ptr()
-  __sched_setaffinity()
-    dl_task_check_affinity()
-      dl_task_admit_cpu()         <-- returns stale rec, -EBUSY
-                                  dl_rebuild_rd_accounting()
-                                    dl_clear_root_domains()
-
-During that sleepable window, if the recorded CPU was offlined into
-def_root_domain or moved to another partition,
-relax_compatible_cpus_allowed_ptr() gets -EBUSY, hits WARN_ON_ONCE(ret),
-and leaves affinity unrestored on 64-bit execve() (and
-compat_elf_check_arch() can spuriously fail 32-bit execve() with -ENOEXEC
-or bypass admission control).
-
-Checking !dl_bw_rebuilding() in dl_task_admit_cpu() (as introduced later in
-this series in commit "sched/deadline: Count a task in the root domain it
-runs in at a rebuild") would fall back to task_cpu(current), which is
-already attached to the new root domain.
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/cover.1797258819.gi=
-t.mathieu.desnoyers@efficios.com?part=3D16
+> Fixes: 6db21d817b43 ("thunderbolt: Add support for USB4STREAM")
+> Cc: stable@vger.kernel.org
+> Signed-off-by: Ziheng Wei <zihengw03@163.com>
+> ---
+>  drivers/thunderbolt/stream.c | 11 ++++++-----
+>  1 file changed, 6 insertions(+), 5 deletions(-)
+> 
+> diff --git a/drivers/thunderbolt/stream.c b/drivers/thunderbolt/stream.c
+> index 4f9a57b77..dc3e8412b 100644
+> --- a/drivers/thunderbolt/stream.c
+> +++ b/drivers/thunderbolt/stream.c
+> @@ -1667,10 +1667,10 @@ tbstream_dev_make_group(struct config_group *group, const char *name)
+>  
+>  	config_group_init_type_name(&sdev->group, name, &tbstream_dev_type);
+>  
+> -	scoped_guard(mutex, &sg->lock)
+> +	scoped_guard(mutex, &sg->lock) {
+>  		list_add_tail(&sdev->list, &sg->dev_list);
+> -
+> -	tbstream_dev_attach_stream(sdev, sg);
+> +		tbstream_dev_attach_stream(sdev, sg);
+> +	}
+>  
+>  	sdev->misc.name = kasprintf(GFP_KERNEL, "tbstream%d", index);
+>  	sdev->misc.minor = MISC_DYNAMIC_MINOR;
+> @@ -1678,9 +1678,10 @@ tbstream_dev_make_group(struct config_group *group, const char *name)
+>  
+>  	ret = misc_register(&sdev->misc);
+>  	if (ret) {
+> -		tbstream_dev_detach_stream(sdev);
+> -		scoped_guard(mutex, &sg->lock)
+> +		scoped_guard(mutex, &sg->lock) {
+> +			tbstream_dev_detach_stream(sdev);
+>  			list_del(&sdev->list);
+> +		}
+>  		/* Calls tbstream_dev_put() */
+>  		config_group_put(&sdev->group);
+>  		return ERR_PTR(ret);
+> 
+> base-commit: 97d73c8251226cf27cc6656b4c542869bb8c69fa
+> -- 
+> 2.43.0
