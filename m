@@ -1,51 +1,51 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=158.69.130.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797259525;
-	b=spW7nUlGO4yZ81lp5HONH/Zz8rtl9hPnrTLNvMQg9ho47FCn1bRBw7zJKtc6C8i823In
-	 cPAPx6bVTMpayVAaGJxsnhhGIc62XkpiDkFR1Np2rLmCIvGU+SZ+MoLw3kdiAsWvqXlaq
-	 KMyu/5MhNx0HVyhVzNpXQB+cIHQ8MNQGzDt2a5mH7LuW5Yg6feCuaclaqY+jZnBcUGnzT
-	 q2ShmrkpFHEl/xrvPgWZ90Jp6wFLo80zQidwd6a1TP4IDRBsfu58kIQfjTtMotl1yXxgF
-	 Aitf5uoPToBOeQ427APKZAOkDqGOk5xemfg6F07OQcl8kusOmPjolT7Bvfnd3C4SVWg==
+	t=1797259514;
+	b=5nA/I54+B/xtlkxPwKhKuExs/oQ091M2sj4cs3ph9W8ARXmilZKvHgPaFW7LwaDfeCxA
+	 bw0AGorwUWmwdhrYmXNmSxnxk8/58rsi94sQWVtzB1MCgt4vEeeuNk86sXvVkWXym2BVO
+	 kCZifnUFMV28sh1hPmWsEsFZvWgbI0E3jcFRUUY8XuR3GveYa8l0ENDD4xZXER2Xk0iuR
+	 q+hpaUfKo8QDtNCYRyAeR5Itv9A0GvIaYWkjQePFpq9v0+TQEQSUXZCVZTtipyoh1XJDz
+	 RQA4//PGaYYDe/EauhYuK9e33SfC8H18rqlDGrLtvsPTDOI8ijalUn1bXQVLijYMnOg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797259525;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797259514;
 	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
 	 Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
 	 Content-Transfer-Encoding;
-	bh=3qfxU926/F7wQWVsbKbu8tA9A+I0eoGJTt34+mVVLkw=;
-	b=43Gy7xoHvjWwBlDaHHMBhHWSfFmus0tp/Pv6yD5w9n04Y41Id2RmCI4VszOamk8FIGZJ
-	 MLcXUe/7mwn8e0MW+RkrYhiqE5Kfc5n5QFuxoLq1j7ANF8WDY0/PxJbTtIc1mPhgVTQ0E
-	 txqE9PxeJPhcFxCgp+RWuEPAGUrbW3ZuYdB1ns1XCOpzjX23eRvyh8ctydO2XgGxYF5JQ
-	 wZDTvZZ9n61BiYO+BGc9Pcg/8Pmec7Hlp5MhGIxc6XXxDMmXNfjNDPl4ZnrCCgP4/uDTl
-	 Yz2Te4l+xyq8PGF22aFbrqDbA+R171eHUXw9hA0MVvdfJx9mfRzgrDSWKWAgDM9l/Iw==
+	bh=rUPeG99Xxd3KyhpyXz2IktqPAbhnNIcdE7/I7uX8U9I=;
+	b=eIMTkMc+xZin4L/+NnkmHMLU2rVuRgOwWJlwqYXz707QvCUYMbMx1DwuBgDbqovM9EK8
+	 Ytegl3JbwIWMoGkxzNTt10GaLLWalVEIDo3k8GkE3NMesdxufCcxPo3qV1PMbvAB+Xigv
+	 yOP2132HZ02qZhPPa7wOthUBSeOTmAE8tnq3ErnUu+QK/ZywA3YFw2yGev4Cup+pZfNVp
+	 zHVwjejOiXmPo17p4V3Cmkt8kBW/8EwlfDthErWn4YRx6Kp1UjjQkSJHTiDw2OA4rRmtE
+	 JhJxCVi92h3eY1Gf+JuMx+TZFnVjRbxBtc1QRBV1ss6OH4lwNPhJq382+OB1W+1kNtw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=efficios.com;
 	spf=pass smtp.mailfrom=efficios.com;
-	dkim=pass header.d=efficios.com header.i=@efficios.com header.a=rsa-sha256 header.s=smtpout1 header.b=FErXkujN;
+	dkim=pass header.d=efficios.com header.i=@efficios.com header.a=rsa-sha256 header.s=smtpout1 header.b=AOI3PKZm;
 	arc=none smtp.remote-ip=158.69.130.18
 Received: from smtpout.efficios.com (smtpout.efficios.com [158.69.130.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8EC4C606B899;
-	Mon, 14 Dec 2026 14:45:23 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8EC4C606B899
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C9C3C606A6B4;
+	Mon, 14 Dec 2026 14:45:13 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C9C3C606A6B4
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=efficios.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=efficios.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=efficios.com header.i=@efficios.com header.a=rsa-sha256 header.s=smtpout1 header.b=FErXkujN
+	dkim=pass (2048-bit key) header.d=efficios.com header.i=@efficios.com header.a=rsa-sha256 header.s=smtpout1 header.b=AOI3PKZm
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=efficios.com;
-	s=smtpout1; t=1797259516;
-	bh=3qfxU926/F7wQWVsbKbu8tA9A+I0eoGJTt34+mVVLkw=;
+	s=smtpout1; t=1797259512;
+	bh=rUPeG99Xxd3KyhpyXz2IktqPAbhnNIcdE7/I7uX8U9I=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References:From;
-	b=FErXkujNNATvkl0X4CrR9LiVDSh0gN3JGDgiMXHblnSj8YpgWRoWMWI2DcNI0V4KY
-	 h6gPvckQDgirpivKfSqYu7gRjAk3P7rLoNFjcTbiWqGjdP2Gp509ejMxmUNd+iDNvr
-	 MzmeKtFGGjirajsRIRFq+/KrslYJH5h9qx1+/iSH9P5w3m9Cjq4V1Velr4lpa/1B9+
-	 cuPaWqiBGLdBK/XR5WcQOyL0vtlhLfEpgEjE4W6OpNvyDre26Nq4sFDySw4lgcio9M
-	 H3Ou5bD7BHLkjnoSTujMq9lg76gya8lYww2987whoiO/ga9IU7tUx8sx051TIyhJFw
-	 tT3jqzrInA5xw==
+	b=AOI3PKZmlLDqoH8l4W2NjDqVcQAr+oCktoq0TvmzcdUF9/p6RUETBPlPXAkfH2kiC
+	 tCTl1ny6tCX9L9mHLgZcrv1TN5e43MjMfljAisXosHDPDOM8lNEgoDQXZMWyd0YjNa
+	 VvyXa0P6V7Qu+on6R2G8a5o2ca1K35v0XLVi3U+3XKOUCf7M5Wdmm6EZte9Dkfe1eS
+	 41HckFC0HxWIBzmCEjLt4sRKEum3fcZLrgVvNBF1HX0Tk0gKBEui9cHHVD0Z89xohz
+	 KNfCxHEfWqAc1wLxIVzyzlkud836AXJuUQFCc0ZawnzkPvckptkyGfayhE+QbG7aDu
+	 v9dRKLtKZkUNg==
 Received: from thinkos.internal.efficios.com (mtl.efficios.com [216.120.195.104])
-	by smtpout.efficios.com (Postfix) with ESMTPSA id 4jp2z02tHxzfQX;
-	Mon, 14 Dec 2026 09:45:16 -0500 (EST)
+	by smtpout.efficios.com (Postfix) with ESMTPSA id 4jp2yw1FtQzgWP;
+	Mon, 14 Dec 2026 09:45:12 -0500 (EST)
 From: Mathieu Desnoyers <mathieu.desnoyers@efficios.com>
 To: juri.lelli@redhat.com,
 	peterz@infradead.org,
@@ -84,9 +84,9 @@ Cc: Mathieu Desnoyers <mathieu.desnoyers@efficios.com>,
 	linux-rt-devel@lists.linux.dev,
 	oleg@redhat.com,
 	brauner@kernel.org
-Subject: [PATCH v16 30/58] sched/deadline: Use HK_TYPE_DOMAIN_BOOT for the isolated CPUs of a rebuild
-Date: Mon, 14 Dec 2026 09:44:41 -0500
-Message-ID: <8dff844b1204d7edc1e9a72b9a2c9089bfa944e2.1797258820.git.mathieu.desnoyers@efficios.com>
+Subject: [PATCH v16 07/58] sched/deadline: Admit a returning task without the bandwidth it holds
+Date: Mon, 14 Dec 2026 09:44:18 -0500
+Message-ID: <3cb41dd95aaf0ff738c39689e3182dd94132c400.1797258820.git.mathieu.desnoyers@efficios.com>
 X-Mailer: git-send-email 2.47.3
 In-Reply-To: <cover.1797258819.git.mathieu.desnoyers@efficios.com>
 References: <cover.1797258819.git.mathieu.desnoyers@efficios.com>
@@ -101,64 +101,69 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-A rebuild of the sched domains counts the bandwidth of each deadline
-task again. dl_get_task_effective_cpus() gives the CPUs whose root
-domain counts it. A task whose mask holds no HK_TYPE_DOMAIN CPU is
-counted on the first active CPU outside HK_TYPE_DOMAIN. Any other task
-gets the CPUs of its cpuset. Commit 318e18ed22e8 ("sched/deadline: Walk
-up cpuset hierarchy to decide root domain when hot-unplug") added this
-rule. It relies on one fact: every CPU outside HK_TYPE_DOMAIN is in the
-default root domain.
+A task that leaves SCHED_DEADLINE keeps its bandwidth in total_bw until
+its 0-lag time. If it comes back before then, sched_dl_overflow()
+removes that old bandwidth and adds the new one. But its admission
+check passes 0 as the old bandwidth:
 
-Commit 03ff73510169 ("cpuset: Update HK_TYPE_DOMAIN cpumask from
-cpuset") made HK_TYPE_DOMAIN also leave out the CPUs of isolated cpuset
-partitions. These CPUs are in the default root domain too. At that
-time, cpuset updated HK_TYPE_DOMAIN before the rebuild, so the fact
-still held. Commit ca174c705db5 ("cgroup/cpuset: Call
-rebuild_sched_domains() directly in hotplug") switched
-generate_sched_domains() to HK_TYPE_DOMAIN_BOOT, and moved the rebuild
-before that update. It missed dl_get_task_effective_cpus().
+	if (dl_policy(policy) && !task_has_dl_policy(p) &&
+	    !__dl_overflow(dl_b, cap, 0, new_bw)) {
 
-During the rebuild, a CPU that just left an isolated partition still
-looks isolated. But it is already in a new root domain. A deadline task
-allowed only on such CPUs can then be counted on a CPU that is still
-isolated, in the default root domain. The root domain that runs the
-task would admit deadline tasks beyond its capacity, and they would miss
-their deadlines. The default root domain would refuse with EBUSY a
-task that fits. One isolated partition is enough, with no boot option.
+So the new bandwidth must fit on top of the old one. The check for a
+task that stays in the class does leave the old bandwidth out. When the
+root domain has no room for both, sched_setattr() returns EBUSY to a
+task that leaves and comes back with the same parameters.
 
-Fix this by using HK_TYPE_DOMAIN_BOOT here too. It leaves out only the
-CPUs isolated at boot, which are always in the default root domain.
+Fix this by passing the old bandwidth to __dl_overflow() when the
+inactive timer is active. This is the same condition as the one for
+removing it.
 
-Found by reading.
+The params_return_full case, which "selftests/sched: Test parameter
+changes in deadline_bw_test" adds later in this series, tests this.
 
-Fixes: ca174c705db5 ("cgroup/cpuset: Call rebuild_sched_domains() directly in hotplug")
+Fixes: 387e31300b57 ("sched/deadline: Fix the update of the total -deadline utilization")
+Reported-by: Juri Lelli <juri.lelli@redhat.com>
+Closes: https://lore.kernel.org/all/axAxdNEE1Q2OuxNQ@jlelli-thinkpadt14gen4.remote.csb/
 Signed-off-by: Mathieu Desnoyers <mathieu.desnoyers@efficios.com>
 Cc: stable@vger.kernel.org
 ---
- kernel/sched/deadline.c | 9 +++++++--
- 1 file changed, 7 insertions(+), 2 deletions(-)
+ kernel/sched/deadline.c | 15 ++++++++++++---
+ 1 file changed, 12 insertions(+), 3 deletions(-)
 
 diff --git a/kernel/sched/deadline.c b/kernel/sched/deadline.c
-index 9d650c9eefbb..ff10b17b34a4 100644
+index b2b57db2eeb6..83817d707958 100644
 --- a/kernel/sched/deadline.c
 +++ b/kernel/sched/deadline.c
-@@ -3938,8 +3938,13 @@ static void dl_get_task_effective_cpus(struct task_struct *p, struct cpumask *cp
- {
- 	const struct cpumask *hk_msk;
+@@ -3968,6 +3968,7 @@ int sched_dl_overflow(struct task_struct *p, int policy,
+ 	u64 period = attr->sched_period ?: attr->sched_deadline;
+ 	u64 runtime = attr->sched_runtime;
+ 	u64 new_bw = dl_policy(policy) ? to_ratio(period, runtime) : 0;
++	u64 old_bw;
+ 	int cpus, err = -1, cpu = task_cpu(p);
+ 	struct dl_bw *dl_b = dl_bw_of(cpu);
+ 	unsigned long cap;
+@@ -3988,10 +3989,18 @@ int sched_dl_overflow(struct task_struct *p, int policy,
+ 	cpus = dl_bw_cpus(cpu);
+ 	cap = dl_bw_capacity(cpu);
  
--	hk_msk = housekeeping_cpumask(HK_TYPE_DOMAIN);
--	if (housekeeping_enabled(HK_TYPE_DOMAIN)) {
 +	/*
-+	 * Not HK_TYPE_DOMAIN: cpuset updates it after the rebuild. During
-+	 * the rebuild, it can still leave out a CPU that just left an
-+	 * isolated partition. That CPU is already in a new root domain.
++	 * A task that comes back before its 0-lag time still holds the
++	 * bandwidth it left with. The new bandwidth replaces it, so leave
++	 * the old one out of the check, as for a task that stays in the
++	 * class.
 +	 */
-+	hk_msk = housekeeping_cpumask(HK_TYPE_DOMAIN_BOOT);
-+	if (housekeeping_enabled(HK_TYPE_DOMAIN_BOOT)) {
- 		if (!cpumask_intersects(p->cpus_ptr, hk_msk)) {
- 			/*
- 			 * CPUs isolated by isolcpu="domain" always belong to
++	old_bw = hrtimer_active(&p->dl.inactive_timer) ? p->dl.dl_bw : 0;
++
+ 	if (dl_policy(policy) && !task_has_dl_policy(p) &&
+-	    !__dl_overflow(dl_b, cap, 0, new_bw)) {
+-		if (hrtimer_active(&p->dl.inactive_timer))
+-			__dl_sub(dl_b, p->dl.dl_bw, cpus);
++	    !__dl_overflow(dl_b, cap, old_bw, new_bw)) {
++		if (old_bw)
++			__dl_sub(dl_b, old_bw, cpus);
+ 		__dl_add(dl_b, new_bw, cpus);
+ 		err = 0;
+ 	} else if (dl_policy(policy) && task_has_dl_policy(p) &&
 -- 
 2.47.3
 
