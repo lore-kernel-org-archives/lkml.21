@@ -1,79 +1,79 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
 	t=1797218030;
-	b=x3kzlzLomVO84YlZRQ2DbDl7ySdSaiznRgkr9tp6xMQmlkjnu9Y6OQoOmMdI13HrG+37
-	 ImJOKs9AKzZCfuPVLQPyzHwM/THD52pm+bOAUZNEfmYA9rTRH5SvRiCU+WqhseZxAqnjN
-	 DHof1V9q2yPHgvVU7dxryEgwlj77mAfozrDFYAMIA9xP/Vz8KC4nBX3kLH20bpf93oGpx
-	 BmKDY49ztwsqGP1+Bq9qKOuKngAMEcafVwRu+7m3dqQSAIyc77j1upwXP2/7EghuZiMuQ
-	 G8ZXAf+vN5nDAsxD7jGnK7vd6GT59k0VX/tBo58ZI+S+NMLGNQ7ogsSbIKX69u8V66A==
+	b=zwvWYP46ItL+2aqAWDK8EJhtS4hMidHkoB5oQv6nAgPlF8ptELLInl+pckfDeYO5N2Si
+	 5WtFkpVna79MjF+hA2dY5d7vcEbH8TrjRfRb88IZEmnlJOMoUsQz86Bxfni01aECusR8q
+	 TtjcZk5D2ZRq2a3cf6PKlZogxlmFqVU4e4Lr+cuX/KDPgUuThhKbacI/ZYg7/vGnc+dlV
+	 ysadECqY0QjD/JdXHJHRpTM1aHBI+fVgpCI+bV3udQ7rILpUG9kUKsbVVmU4vby8uAFLG
+	 AVyPPty+hBuAdpwIH02ev/2bN3tDqNNjzIcbuM74VlbXy/weLU3g3mMH3xH8Bqgz+MQ==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
 	a=rsa-sha256; c=relaxed/relaxed; t=1797218030;
-	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
-	 Content-Type:Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=VzadT75NFTEwFx0wPmCm6R+FxTKb0HZtmao4xlfwy2o=;
-	b=WvaEzg/nSOi9c+sN6jU0vJhNDvXvg1L5YQ7SofgtmthwuU23kucxwLrjyCvJG5eFGkqm
-	 XoohDZzmfgDWm9IJuTVkmN+ubRcaUJWHSAx3mtz+W3TY3qhCWYmjRB4VhVwKQ1TWWEdcE
-	 Tjb/D3/sGzRXbmF8snYU4UcbR57EsQlOey5ZPPZOuY4w+s/Tm3KckzXNTdHTMf8xrvbsB
-	 0lNzx4vTxnPf0z7fo6WgPQD/l//U6mhISIwaW7W9QrOX5UtdS29C+n5Nz3YAPKAq5w1l2
-	 4YvgNSo8CYrsIYZwcpHjcYjMhlX+8gsLBLmE6c36jMhlRhvM8I0fNzcr+WN8VU2ZlWA==
+	h=Received:DKIM-Signature:Received:From:Subject:Date:Message-Id:
+	 MIME-Version:Content-Type:Content-Transfer-Encoding:X-B4-Tracking:
+	 X-Change-ID:To:Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:
+	 X-Endpoint-Received:X-Original-From:Reply-To;
+	bh=H42k9xQJoQl808qlrhsBCbp5ztUQDa6n9ixWk5VbUW4=;
+	b=i9KcKIZH4EFvQwfHEqQLH0JzEwdyqprhEqL4zHQbsvGpjRzozNF6Oo65tqMxRCugR9YA
+	 QujYcZGnOmX1cU4AYbq/iLp43vTL3SDrKUTIId8C7Fr3VxrkZYeGZVryBolE8eE8We7IO
+	 viLsqtwGzNViMR6sW2T60S5EEpHiAgeGtULAmGqgh4wd12dVg6gJTxWp4Fvu4ExxMlRuk
+	 s8r+VmxR6wF5GDq8nkB9iazofsGk8CbZ7TLuBAw1v/eHMs83heGJ8TZRDkihcBTW1finz
+	 JBn5Am4YnJuCPy+gSdome8yUrOixpFnBM4Yo+nGyqbGcdwqtGskUWdM9CS6XcfT/ADg==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=mVKOQpjo;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ExkEkQ6t;
 	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 960A0606A31D;
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B041E606A327;
 	Mon, 14 Dec 2026 03:13:50 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=mVKOQpjo
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ExkEkQ6t
 Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
 ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
 	t=1797218030;
-	b=nF7ViPprNx0wEAQ329aJPi+pNOslIXdZ6rtsAH07RhChGWqYP+LhSg2MOVBDCZkvxlMQ
-	 OcLdX4w6YaCX1v3qkKhnktt9FjRYrZ5zkrhhmz5HMg3XCS5uMofdi4MoHXnXZJeH2IcKq
-	 qaVa1WmC3ujZtG75EcdXpSnYGiYLs3d4JUg1EramkU42TKWAsT+Egv78L1ulNLwEk/ir5
-	 zeYNIPE6PZkdAQzRpHZWdZQLzfJpUc83XOoGImoG1rXYEeVXYewA78ExC6Cq2wIx3ug7k
-	 cXI9gBrbCS4inV4THtW5jC/cOQD3xKCJ0psozNjHqY2DrbQKJ3N+WzPdRsY/wPCtdtw==
+	b=1MNaZ8TkWORazTWjx/wFt37B0KIkiWjwq3Rq0zRIET6EsoklZSQbDJxVPZAXLbO+YAKi
+	 PFK4c3AAVT1aR/F0WzcBKnmaE5rmGwqXgeEL/w2wZCM7UobyhrpdWfeI8y9eTMrDihFYQ
+	 DBOTmJZ2v9AM8zryho66dciDmprazSlG7a0xmrePOiCRtY/6Fa/xkCTwUMVUtWkeo3ZCH
+	 /PTzJIO1pdbvmHF9G4f3s/f00OxfN+40uthODRA+azx3bSMufrsGYkOIZrpSfm/TVJtkS
+	 Zi+bwOL1XU8BmYVlDGovNFNDe28fEI+8Si5ccs3F/uJoIZk+XY0nMPEQOsHrzxzpKNQ==
 ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
 	c=relaxed/relaxed; t=1797218030;
-	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
-	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=VzadT75NFTEwFx0wPmCm6R+FxTKb0HZtmao4xlfwy2o=;
-	b=kpOQvBbjmFRgV6oVsKtk0w0r2H44GiJoQsTQBapOKGw5YlmrhCwr6GhG6V3Km+FXfiR2
-	 EKv3SMekxShpsulPFC036RRdwwh1T8gdKToB70f+7OKym7JWAa1YlsXWtKAbF/BU6rY2f
-	 HeD9CU5QRGVzXye4ga9NqjOsA9IINvSvXOUXikGrUhJasztE14wxuqfgjzBtC/f7aMvPb
-	 Xxr1zFNDLoVbmUd9QDrQBZR5R24ba/3aoSv+BVoCR4x2MjxKt7ZjIv7V+r446Fb+2P3mE
-	 lP9GKIbOyQGGUusxDJ0biEshz6v1Lb9aB71JJ/GT6brQzsyG6JOiKjiUxrGRb4q4zzQ==
+	h=DKIM-Signature:Received:From:Subject:Date:Message-Id:MIME-Version:
+	 Content-Type:Content-Transfer-Encoding:X-B4-Tracking:X-Change-ID:To:
+	 Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To;
+	bh=H42k9xQJoQl808qlrhsBCbp5ztUQDa6n9ixWk5VbUW4=;
+	b=c/w8+YnWonmu35IiFsUGBEKA7GYHprjkLL+kuV7pbFfc3pgbGjP/0+wCFMGL5KVuISgo
+	 WbiQ8OSiaKe5Su3ZiQo79UO5iC8ExcPYJUBIo42KZdcQQ96igXh8347dk+Lxg07yqlnhG
+	 QTjYKW9lV29QRpP+2oBFxrlViXyBgSiC9/nbADKdN1uH6FrQnoTDHYCv3k4YCEzOWhhqP
+	 hoe/MIaRbLGzk51cvk3T5ghOdlrsawWxIrs25nTtQbPgqnlceMOStLOb75KEnsvJrLuyQ
+	 1H3BY6qRJg9wUM/a6uP50oJZsKby8ArXrdwafYjHrAeiA0DXhkZ3VeEtl5yn2qC7vpw==
 ARC-Authentication-Results: i=1; smtp.kernel.org; 
 	arc=none smtp.remote-ip=100.80.115.77
 Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id BAFEC1F01563;
+	by smtp.kernel.org (Postfix) with ESMTPS id 6A73B1F00936;
 	Mon, 14 Dec 2026 03:13:49 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
 	s=k20260515; t=1797218030;
-	bh=VzadT75NFTEwFx0wPmCm6R+FxTKb0HZtmao4xlfwy2o=;
-	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
-	b=mVKOQpjopVae1KiurMm1l/OgSG2+cbzSpuBs7ISIHkdbxocf3Nur7nPBNpp8cIm9y
-	 5wzTchnSdBDfg0rWACueb+nKUf9nL/YLWHRJXJReThrfVfPqWhaMGNno3NgSFHKkLP
-	 sT7XTFtHETZHjhBtLWKvErb8Dd4BJUSW/oW+vb/OhvUyg2FV6cymwvwiFBESc6PxUp
-	 rik+qA068EKhifiIvk4jUPKaObLYbBdAen/UrUB3XDKk+wyaM3gY0SplzpLXIhdpE0
-	 XSVFicm5tyWI6rZpFISfePuRtko+RtYzWC86zJ6Vp4i85iyke1Qxl58bY5dUkl5W8t
-	 iQV/5vpCsd4Rg==
+	bh=H42k9xQJoQl808qlrhsBCbp5ztUQDa6n9ixWk5VbUW4=;
+	h=From:Subject:Date:To:Cc:Reply-To;
+	b=ExkEkQ6te8GjYRIpGWlWuJTd+JYJ0gcXawsixmTHAe4gzeCKtRCuq52UQm1g3YPXv
+	 XEkUkq9dUD7n6bVZ1Lx4m2M8CWZ8bqdvQckPASh//uM1ONzLBKOxdBaRJGTp5L/8W/
+	 3GV3lTMP68DTp0ENGBG1quK4hVyaA7JiKcjl69JjEWoQlbO5TWGGPmd3hMWzMZI93q
+	 FicYuSfB4siq1xv/3iQk9AWPIxr7vHl5+4sVnj7tloIuFuCKHT+IqsLKyZFnhpu42Z
+	 pAxoum7t3nJFBZdWIQFvZf2XxAxfdIMItlGY29ujnOToFZCEBufg94N4aRG472k4x1
+	 /py5lxBjPIzeA==
 Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id 4A6B4538A2;
-	Mon, 14 Dec 2026 03:13:49 +0000 (UTC)
+	by lkml.kernel.org (Postfix) with ESMTP id BF518538B8;
+	Mon, 14 Dec 2026 03:13:48 +0000 (UTC)
 From: Haipeng Lin via B4 Relay <devnull+jimmie.lin.gmail.com@kernel.org>
-Date: Sun, 13 Dec 2026 22:13:28 -0500
-Subject: [PATCH 1/2] dt-bindings: iio: accel: add the Bosch BMA530 and
- BMA580
+Subject: [PATCH 0/2] iio: accel: Add Bosch BMA530 and BMA580 support
+Date: Sun, 13 Dec 2026 22:13:27 -0500
+Message-Id: <20261213-b4-bma530-v1-0-4fc743693cef@gmail.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -84,9 +84,11 @@ List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261213-b4-bma530-v1-1-4fc743693cef@gmail.com>
-References: <20261213-b4-bma530-v1-0-4fc743693cef@gmail.com>
-In-Reply-To: <20261213-b4-bma530-v1-0-4fc743693cef@gmail.com>
+Content-Transfer-Encoding: 7bit
+X-B4-Tracking: v=1; b=H4sIAAAAAAAC/x3MQQqDMBBA0avIrDsYU9OGXkW6mMQxzqJJmYgUx
+ Ls37fLB5x9QWYUrPLoDlHepUnLDcOkgrpQTo8zNYI29DdZ4DCOGF7mrQYr2Ps6OvDMeWv9WXuT
+ zf03P5kCVMSjluP4OIqXfSlJOcJ5fm0iVJngAAAA=
+X-Change-ID: 20261208-b4-bma530-ac274d5a8508
 To: Jonathan Cameron <jic23@kernel.org>, 
  David Lechner <dlechner@baylibre.com>, 
  =?utf-8?q?Nuno_S=C3=A1?= <nuno.sa@analog.com>, 
@@ -96,102 +98,46 @@ To: Jonathan Cameron <jic23@kernel.org>,
 Cc: linux-iio@vger.kernel.org, devicetree@vger.kernel.org, 
  linux-kernel@vger.kernel.org, Haipeng Lin <jimmie.lin@gmail.com>
 X-Mailer: b4 0.14.3
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1797218028; l=2146;
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1797218028; l=1151;
  i=jimmie.lin@gmail.com; s=20261011; h=from:subject:message-id;
- bh=gHGTDIweRf9ujyPMofpmaZzqj8i+HA5FWy8QXB+evhA=;
- b=K0+frq19kDTDCJJuEZUSegZ17K2VIpaSNoA+mhqLFMTcA2OAWgYW8xsMxJ5fLrflQo4bXeiQc
- 86tMjI+KDd1DPTMF2+llfMEPzfSOFHxDAqzp75r3RrlWrOIfiDkEZob
+ bh=KfzV8joC616Grc9B9PSr3JI7SPx/sp6qMCFl2IVMHio=;
+ b=LoxFO4rJ0qCpPlZQx9wkYs2R+hRyECYQ9xPvH+7KIpk1u28EndFkP2QoZmr/AF3U9Uu0L/zUT
+ rrk7ata4XgEDDkQFzY0E8Yg1DiJy7APEYjvCIj+3xEcgfuZp14nllG3
 X-Developer-Key: i=jimmie.lin@gmail.com; a=ed25519;
  pk=3KDRF1RQ/9A7ZUVTdRVEZnVrGltdmq1bRocsOYeXezI=
 X-Endpoint-Received: by B4 Relay for jimmie.lin@gmail.com/20261011 with
  auth_id=1164
 X-Original-From: Haipeng Lin <jimmie.lin@gmail.com>
 Reply-To: jimmie.lin@gmail.com
-Content-Transfer-Encoding: 7bit
 
-From: Haipeng Lin <jimmie.lin@gmail.com>
+Add a devicetree binding and an I2C IIO driver for Bosch BMA530/BMA580
+accelerometer. The driver currently supports acceleration, temperature,
+a mount matrix, and selectable range and output data rate via direct
+reads.
 
-The BMA5 family with BMA530/BMA580 are 16-bit triaxial accelerometers
-with I2C, I3C and SPI interfaces.
+Feature tested on a Motorola Moto Pad 2026 (XT2575) with BMA530 via
+iio-sensor-proxy and screen rotation.
 
-Signed-off-by: Haipeng Lin <jimmie.lin@gmail.com>
+LLM was used to draft the initial version of the driver which was later
+cross-checked against datasheets, and for testing on-device.
+
 ---
- .../bindings/iio/accel/bosch,bma530.yaml           | 65 ++++++++++++++++++++++
- 1 file changed, 65 insertions(+)
+Haipeng Lin (2):
+      dt-bindings: iio: accel: add the Bosch BMA530 and BMA580
+      iio: accel: add a driver for the Bosch BMA530 and BMA580
 
-diff --git a/Documentation/devicetree/bindings/iio/accel/bosch,bma530.yaml b/Documentation/devicetree/bindings/iio/accel/bosch,bma530.yaml
-new file mode 100644
-index 000000000000..67eadc98e742
---- /dev/null
-+++ b/Documentation/devicetree/bindings/iio/accel/bosch,bma530.yaml
-@@ -0,0 +1,65 @@
-+# SPDX-License-Identifier: (GPL-2.0-only OR BSD-2-Clause)
-+%YAML 1.2
-+---
-+$id: http://devicetree.org/schemas/iio/accel/bosch,bma530.yaml#
-+$schema: http://devicetree.org/meta-schemas/core.yaml#
-+
-+title: Bosch BMA530 and BMA580 Triaxial Acceleration Sensors
-+
-+maintainers:
-+  - Haipeng Lin <jimmie.lin@gmail.com>
-+
-+description: |
-+  BMA5 family of 16-bit triaxial accelerometers with I2C, I3C, and SPI
-+  interfaces.
-+
-+  Specifications about the sensor can be found at:
-+    https://www.bosch-sensortec.com/media/boschsensortec/downloads/datasheets/bst-bma530-ds000.pdf
-+    https://www.bosch-sensortec.com/media/boschsensortec/downloads/datasheets/bst-bma580-ds000.pdf
-+
-+properties:
-+  compatible:
-+    enum:
-+      - bosch,bma530
-+      - bosch,bma580
-+
-+  reg:
-+    maxItems: 1
-+
-+  interrupts:
-+    minItems: 1
-+    maxItems: 2
-+
-+  interrupt-names:
-+    minItems: 1
-+    items:
-+      - enum: [INT1, INT2]
-+      - const: INT2
-+
-+  vdd-supply: true
-+
-+  mount-matrix:
-+    description: an optional 3x3 mounting rotation matrix.
-+
-+required:
-+  - compatible
-+  - reg
-+
-+additionalProperties: false
-+
-+examples:
-+  - |
-+    i2c {
-+        #address-cells = <1>;
-+        #size-cells = <0>;
-+
-+        accelerometer@18 {
-+            compatible = "bosch,bma530";
-+            reg = <0x18>;
-+            vdd-supply = <&vdd>;
-+            mount-matrix = "-1", "0", "0",
-+                           "0", "1", "0",
-+                           "0", "0", "1";
-+        };
-+    };
-+...
+ .../bindings/iio/accel/bosch,bma530.yaml           |  65 +++
+ MAINTAINERS                                        |   7 +
+ drivers/iio/accel/Kconfig                          |  11 +
+ drivers/iio/accel/Makefile                         |   1 +
+ drivers/iio/accel/bma530.c                         | 543 +++++++++++++++++++++
+ 5 files changed, 627 insertions(+)
+---
+base-commit: 3d5fc6629ce1a906615410a86a5410d2722693ec
+change-id: 20261208-b4-bma530-ac274d5a8508
 
+Best regards,
 -- 
-2.56.1
+Haipeng Lin <jimmie.lin@gmail.com>
 
 
