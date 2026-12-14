@@ -1,60 +1,80 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=115.124.28.99
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=111.22.67.139
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797236604;
-	b=isBW+ZveITG4BdfwVWpcOn+h5vmPbDPAlr2cXzOGly7bEmZAyOc2/bW8zTTPxL/NfBNe
-	 EebBlmS7FISmi7bnG+JyMMWigkAubEJek55QSToSmb333QorTD14Kfxvj9UL6cNCE6ZDi
-	 agT7dJcAAwrbKSrnbOl5lSgIxnnqiYys2ntbeKv+sg5d9jicmcVgrkQ2a8D4OL6F/LzfW
-	 9bLjdaGafFJ7hlpwQb0LpwxB4sYDCm4eAIXXTaOr7nVFKVEniUYbV3ZunERdQPcOIf2AM
-	 TN6E5HX+P2w1jW+mDCqB4at+Auzzm7gjFa+Hm4OFrb7gJ0adWnFEmvEeVi+CB/aunmw==
+	t=1797236607;
+	b=VN2BJ2npP5q8E3Hl9ho5vCLaujTdgzHwKMG+chtJ++GsPhvbbUKgypQVW0ytKPU+Y3pq
+	 MNsOQH0c5vlXIfhh+ZXjWJ563tXjfdNWzPbf4ApqRulP3rM4jEb2DpIi6Y6CUVMvNm2uc
+	 hNc0zsP1TDT6l/pX6iQo8lW1CeGPSO36VBB/lEmoq0s8110bXDkwXdfzMVHSCcz2x3FiS
+	 MdQ7Q23bREWNsiuv+D4sdEplzvkw4r1jcHw6RAa/HcQv90L1lpGuu+cm9XT3XWpYJ/WrK
+	 ZmMMdQx120LbGw8pJri41LxRi1oYYp1vqHfXkdraFIW94S3BeEL5mmfBb7CqkfzwAZQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797236604;
-	h=DMARC-Filter:DKIM-Signature:X-Alimail-AntiSpam:Received:From:To:Cc:
-	 Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=wiInuE5k+M8dUMa7wdCQlze6b5fhv3jvit4mIWApzmQ=;
-	b=IQVA4u+tuKwsa8vffqsZ4QsbwTDYVkAbUV3cZxAWt9bJ/H+3998ex9cILnAKW55voJAq
-	 Gw/UE0ww8Tm/6TpRoSWKGgWF7YuPkxW+C/EFwXQ76NmJ55sgeWU+E4zRT72/eeunHs8cI
-	 OuwzxUtDsTYOwdJCoo6JDYM3gvg+PPvgaY+CO2vzictNVkHDebLQ2tbolbTqpX6PlmI0Q
-	 WRm5nbBVRqku25Dx6mMVInvDoO5yJHo5ahySCd90oo1rCl+UAl2AJvHvHoJgCXvtdgMy0
-	 mzGYEQXoFvN1/ejxIl9Jk7waiQd2gaMtug8tmO4WX18aFDhaH/aolHThT3FfdGamVXQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797236607;
+	h=DMARC-Filter:DKIM-Signature:X-RM-TagInfo:X-RM-SPAM-FLAG:Received:
+	 X-RM-TRANSID:X-RM-TagInfo:X-RM-SPAM-FLAG:Received:X-RM-TRANSID:From:
+	 To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
+	 MIME-Version:Content-Transfer-Encoding;
+	bh=5EcVRaQ++ozLwtL+o0kcZWXkNhEtP18bu/dUv3rAOpI=;
+	b=SQxzl7WdOk077GB0Y4WNmKXYhabIAPkkj7UUPtbKQuCPuRM/Fgr8ALoN+RZ8imkAalNf
+	 mZ2AX1hmHgllGkX6WLGMLRDCHaIIUDUblj23PvdEPGIxOo0oAHt1KYwcf+zD0qtBIB12H
+	 vlG5Z1fdNiWDxlm8fDJO72x5Uc+Cuw638hzT0Oq1MZlOPUk4QI4tMs3ISJh5lqQ/V2dS6
+	 30P8fzHPuYj8NIMabt7SV/D2aYJ3GGV5s/A0P/H5BVM1PSjTaD6KANjTXKSvTVfgklGZo
+	 Gn9h6auDX29q3oBuGJ1+hzamhJUPwfZQ+Q/DHZgJoHXbz3dXAkUS2553A70Q0SNXk9A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=none header.from=xiaopeng.com;
-	spf=pass smtp.mailfrom=xiaopeng.com;
-	dkim=pass header.d=xiaopeng.com header.i=@xiaopeng.com header.a=rsa-sha256 header.s=default header.b=TEiF7mH5;
-	arc=none smtp.remote-ip=115.124.28.99
-Received: from out28-99.mail.aliyun.com (out28-99.mail.aliyun.com [115.124.28.99])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
-	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B3602606A31D;
-	Mon, 14 Dec 2026 08:23:22 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B3602606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=xiaopeng.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=xiaopeng.com
+	dmarc=pass header.from=cmss.chinamobile.com;
+	spf=pass smtp.mailfrom=cmss.chinamobile.com;
+	dkim=pass header.d=cmss.chinamobile.com header.i=@cmss.chinamobile.com header.a=rsa-sha256 header.s=default header.b=Mh5v5A15;
+	arc=none smtp.remote-ip=111.22.67.139
+Received: from cmccmta6.chinamobile.com (cmccmta6.chinamobile.com [111.22.67.139])
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id EF1FE606A68D;
+	Mon, 14 Dec 2026 08:23:25 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org EF1FE606A68D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=cmss.chinamobile.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=cmss.chinamobile.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=xiaopeng.com header.i=@xiaopeng.com header.a=rsa-sha256 header.s=default header.b=TEiF7mH5
-DKIM-Signature:v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=xiaopeng.com; s=default;
-	t=1797236594; h=From:To:Subject:Date:Message-ID:MIME-Version;
-	bh=wiInuE5k+M8dUMa7wdCQlze6b5fhv3jvit4mIWApzmQ=;
-	b=TEiF7mH51zuFcwnMXQmywmXLkTlirjCc2PvTp7sbYk9fWdlHkmiA4+/aY0lBVn8CpMmWjp58GYFsdr77ewtAqj+Kzyk5abfY+XOXMmQz2ZlfIr6wrM+DzuqEhWxSBBDQjN5mfjL3OKOy2hBIxlRHKPC/Tu9a4pPR4jhJ87W5RCU=
-X-Alimail-AntiSpam:AC=CONTINUE;BC=0.07719088|-1;CH=green;DM=|CONTINUE|false|;DS=CONTINUE|ham_alarm|0.0061563-0.00101026-0.992833;FP=4573061992634992290|0|0|0|0|-1|-1|-1;HT=maildocker-contentspam033071069091;MF=guozh23@xiaopeng.com;NM=1;PH=DS;RN=6;RT=6;SR=0;TI=SMTPD_---.kNLEjkd_1797236593;
-Received: from localhost(mailfrom:guozh23@xiaopeng.com fp:SMTPD_---.kNLEjkd_1797236593 cluster:ay29)
-          by smtp.aliyun-inc.com;
-          Mon, 14 Dec 2026 16:23:14 +0800
-From: Guo Zihao <guozh23@xiaopeng.com>
-To: Linus Walleij <linusw@kernel.org>,
-	Bartosz Golaszewski <brgl@kernel.org>
-Cc: Andreas Larsson <andreas@gaisler.com>,
-	linux-gpio@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
-	stable@vger.kernel.org
-Subject: [PATCH 2/2] gpio: grgpio: reject irqmap values outside the uirqs array
-Date: Mon, 14 Dec 2026 16:23:12 +0800
-Message-ID: <20261214082312.3537528-2-guozh23@xiaopeng.com>
-X-Mailer: git-send-email 2.50.1
-In-Reply-To: <20261214082312.3537528-1-guozh23@xiaopeng.com>
-References: <20261214082312.3537528-1-guozh23@xiaopeng.com>
+	dkim=pass (1024-bit key) header.d=cmss.chinamobile.com header.i=@cmss.chinamobile.com header.a=rsa-sha256 header.s=default header.b=Mh5v5A15
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+	d=cmss.chinamobile.com; s=default; l=0;
+	h=from:subject:message-id:to:cc:mime-version;
+	bh=47DEQpj8HBSa+/TImW+5JCeuQeRkm5NMpJWZG3hSuFU=;
+	b=Mh5v5A15Gl5XAXVXbCCid7RsvltDFxifMh8rEOliAVI/0Fox4tJJZv9ddIvBWlCiGbHw35uMZqNKy
+	 jgH0u23h9Kdt//oGpa+pdW6Rbh6XnxOqydGEnEo5+cO6rFZEbJ0tffXTTnTxQ4+/aTCeU9FsM7TXf0
+	 gGhXWS1dwseYUpFg=
+X-RM-TagInfo: emlType=0                                       
+X-RM-SPAM-FLAG:00000000
+Received:from spf.mail.chinamobile.com (unknown[10.188.0.87])
+	by rmmx-syy-dmz-app05-12005 (RichMail) with SMTP id 2ee56b1fa77cc48-f75eb;
+	Mon, 14 Dec 2026 16:23:24 +0800 (CST)
+X-RM-TRANSID:2ee56b1fa77cc48-f75eb
+X-RM-TagInfo: emlType=0                                       
+X-RM-SPAM-FLAG:00000000
+Received:from  (unknown[8.153.199.75])
+	by rmsmtp-syy-appsvr04-12004 (RichMail) with SMTP id 2ee46b1fa772188-d70ea;
+	Mon, 14 Dec 2026 16:23:24 +0800 (CST)
+X-RM-TRANSID:2ee46b1fa772188-d70ea
+From: Haishuang Yan <yanhaishuang@cmss.chinamobile.com>
+To: netdev@vger.kernel.org
+Cc: "Michael S. Tsirkin" <mst@redhat.com>,
+	Jason Wang <jasowangio@gmail.com>,
+	=?UTF-8?q?Eugenio=20P=C3=A9rez?= <eperezma@redhat.com>,
+	Xuan Zhuo <xuanzhuo@linux.alibaba.com>,
+	Andrew Lunn <andrew+netdev@lunn.ch>,
+	"David S. Miller" <davem@davemloft.net>,
+	Eric Dumazet <edumazet@kernel.org>,
+	Jakub Kicinski <kuba@kernel.org>,
+	Paolo Abeni <pabeni@redhat.com>,
+	Alexei Starovoitov <ast@kernel.org>,
+	Daniel Borkmann <daniel@iogearbox.net>,
+	Jesper Dangaard Brouer <hawk@kernel.org>,
+	John Fastabend <john.fastabend@gmail.com>,
+	Stanislav Fomichev <sdf@fomichev.me>,
+	virtualization@lists.linux.dev,
+	bpf@vger.kernel.org,
+	linux-kernel@vger.kernel.org
+Subject: [PATCH net v3 3/3] virtio_net: keep the XDP program across suspend
+Date: Mon, 14 Dec 2026 00:23:11 -0800
+Message-ID: <20261214082314.15115-4-yanhaishuang@cmss.chinamobile.com>
+X-Mailer: git-send-email 2.43.0
+In-Reply-To: <20261214082314.15115-1-yanhaishuang@cmss.chinamobile.com>
+References: <20261214082314.15115-1-yanhaishuang@cmss.chinamobile.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -66,83 +86,171 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-grgpio_probe() takes the index of the underlying irq that serves a line
-from the irqmap property and stores it in lirq->index, which is used to
-index priv->uirqs[].  The previous patch made sure that the property is
-long enough to be read; this one bounds the values themselves.
+virtnet_freeze() drops the XDP program with the receive queues, and
+virtnet_restore() never installs it again. After resume packets bypass
+the program, so e.g. an XDP_DROP filter stops dropping. Detaching it
+then leaves vi->xdp_enabled set, and "ethtool -K eth0 rx-gro-hw off"
+fails with -EBUSY.
 
-	for (i = 0; i < gc->ngpio; i++) {
-		lirq = &priv->lirqs[i];
-		lirq->index = irqmap[i];
+Keep a reference to the program at freeze and install it on all queues
+before the device is opened at restore, clearing the guest offloads the
+reset turned back on. A detach while suspended drops the kept program
+and attach is refused. If restore fails, release the program, and
+remove it from the queues before they are freed.
 
-		if (lirq->index < 0)
-			continue;
+Found by code review and reproduced in QEMU. With the fix, XDP_DROP
+still drops and XDP_PASS still sees every packet after resume, and
+rx-gro-hw can be turned off after detaching.
 
-		ret = platform_get_irq(ofdev, lirq->index);
-		if (ret <= 0)
-			continue;
-
-		priv->uirqs[lirq->index].uirq = ret;
-		atomic_set(&priv->uirqs[lirq->index].refcnt, 0);
-	}
-
-uirqs[] holds GRGPIO_MAX_NGPIO (32) entries and the property value is
-not bounded.  A value between 32 and 127 passes the "no irq" test and
-both assignments write past the end of the array.  grgpio_irq_map(),
-which a consumer reaches through gpiod_to_irq(), takes the address of
-priv->uirqs[index] as well, so such a value hands it a pointer outside
-the array.
-
-A value of 0x100 fails in a different way: lirq->index is an s8, so the
-store truncates it to 0 and the line silently moves to the first
-underlying irq.
-
-Ignore the values that do not name one of the underlying irqs, and leave
-those lines without an irq.
-
-A userspace copy of the probe, given irqmap = <100> for a chip with 32
-lines and a platform with interrupt entries to match, is reported by
-AddressSanitizer:
-
-  ERROR: AddressSanitizer: heap-buffer-overflow
-  WRITE of size 1
-
-uirqs[100] sits 800 bytes into the 256-byte array, and the same input
-makes no access outside it once the values are checked.
-
-Fixes: 08ffb2229faf ("gpio: grgpio: Add irq support")
-Cc: stable@vger.kernel.org
-Reviewed-by: Lin Qiaojie <linqj@xiaopeng.com>
-Signed-off-by: Guo Zihao <guozh23@xiaopeng.com>
+Fixes: f600b6905015 ("virtio_net: Add XDP support")
+Signed-off-by: Haishuang Yan <yanhaishuang@cmss.chinamobile.com>
 ---
- drivers/gpio/gpio-grgpio.c | 10 +++++++---
- 1 file changed, 7 insertions(+), 3 deletions(-)
+ drivers/net/virtio_net.c | 69 ++++++++++++++++++++++++++++++++++++++--
+ 1 file changed, 66 insertions(+), 3 deletions(-)
 
-diff --git a/drivers/gpio/gpio-grgpio.c b/drivers/gpio/gpio-grgpio.c
-index 82d9c70fd563..b9d308ccd83d 100644
---- a/drivers/gpio/gpio-grgpio.c
-+++ b/drivers/gpio/gpio-grgpio.c
-@@ -408,13 +408,17 @@ static int grgpio_probe(struct platform_device *ofdev)
+diff --git a/drivers/net/virtio_net.c b/drivers/net/virtio_net.c
+index 2e854fd7f8b7..769b2a3c3c81 100644
+--- a/drivers/net/virtio_net.c
++++ b/drivers/net/virtio_net.c
+@@ -401,6 +401,9 @@ struct virtnet_info {
+ 	/* xdp_queue_pairs may be 0, when xdp is already loaded. So add this. */
+ 	bool xdp_enabled;
  
- 		for (i = 0; i < gc->ngpio; i++) {
- 			struct grgpio_lirq *lirq;
-+			int index;
- 			int ret;
- 
- 			lirq = &priv->lirqs[i];
--			lirq->index = irqmap[i];
--
--			if (lirq->index < 0)
-+			index = irqmap[i];
-+			if (index < 0 || index >= GRGPIO_MAX_NGPIO) {
-+				lirq->index = -1;
- 				continue;
-+			}
++	/* XDP program kept across freeze/restore */
++	struct bpf_prog *frozen_xdp_prog;
 +
-+			lirq->index = index;
+ 	/* VLAN IDs in the device filter table, added again after a reset */
+ 	unsigned long active_vlans[BITS_TO_LONGS(VLAN_N_VID)];
  
- 			ret = platform_get_irq(ofdev, lirq->index);
- 			if (ret <= 0) {
+@@ -5812,6 +5815,34 @@ static void virtnet_freeze_down(struct virtio_device *vdev)
+ }
+ 
+ static int init_vqs(struct virtnet_info *vi);
++static int virtnet_clear_guest_offloads(struct virtnet_info *vi);
++static void free_receive_bufs(struct virtnet_info *vi);
++
++static void virtnet_put_frozen_xdp(struct virtnet_info *vi)
++{
++	if (vi->frozen_xdp_prog) {
++		bpf_prog_put(vi->frozen_xdp_prog);
++		vi->frozen_xdp_prog = NULL;
++	}
++}
++
++static void virtnet_restore_xdp(struct virtnet_info *vi)
++{
++	struct bpf_prog *prog = vi->frozen_xdp_prog;
++	int i;
++
++	if (!prog)
++		return;
++
++	vi->frozen_xdp_prog = NULL;
++	bpf_prog_add(prog, vi->max_queue_pairs - 1);
++	for (i = 0; i < vi->max_queue_pairs; i++)
++		rcu_assign_pointer(vi->rq[i].xdp_prog, prog);
++
++	/* The reset turned the guest offloads back on */
++	if (virtnet_clear_guest_offloads(vi))
++		netdev_warn(vi->dev, "Failed to disable guest offloads for XDP\n");
++}
+ 
+ static void virtnet_restore_vlans(struct virtnet_info *vi)
+ {
+@@ -5832,7 +5863,7 @@ static int virtnet_restore_up(struct virtio_device *vdev)
+ 
+ 	err = init_vqs(vi);
+ 	if (err)
+-		return err;
++		goto err_put_xdp;
+ 
+ 	err = virtnet_create_page_pools(vi);
+ 	if (err)
+@@ -5844,12 +5875,13 @@ static int virtnet_restore_up(struct virtio_device *vdev)
+ 
+ 	virtnet_send_mac_address(vi, vi->dev->dev_addr);
+ 	virtnet_restore_vlans(vi);
++	virtnet_restore_xdp(vi);
+ 
+ 	if (netif_running(vi->dev))
+ 		err = virtnet_open(vi->dev);
+ 	rtnl_unlock();
+ 	if (err)
+-		goto err_destroy_pools;
++		goto err_free_bufs;
+ 
+ 	netif_tx_lock_bh(vi->dev);
+ 	netif_device_attach(vi->dev);
+@@ -5858,7 +5890,10 @@ static int virtnet_restore_up(struct virtio_device *vdev)
+ 	enable_rx_mode_work(vi);
+ 	return 0;
+ 
+-err_destroy_pools:
++err_free_bufs:
++	/* Drop the XDP program first, so ndo_xdp_xmit() stops using the queues */
++	free_receive_bufs(vi);
++	synchronize_net();
+ 	virtio_reset_device(vdev);
+ 	free_unused_bufs(vi);
+ 	virtnet_destroy_page_pools(vi);
+@@ -5868,6 +5903,10 @@ static int virtnet_restore_up(struct virtio_device *vdev)
+ err_del_vqs:
+ 	virtio_reset_device(vdev);
+ 	virtnet_del_vqs(vi);
++err_put_xdp:
++	rtnl_lock();
++	virtnet_put_frozen_xdp(vi);
++	rtnl_unlock();
+ 	return err;
+ }
+ 
+@@ -6111,6 +6150,21 @@ static int virtnet_xdp_set(struct net_device *dev, struct bpf_prog *prog,
+ 	u16 xdp_qp = 0, curr_qp;
+ 	int i, err;
+ 
++	/* Suspended: the queues are gone, only forget the program */
++	if (vi->frozen_xdp_prog) {
++		if (prog) {
++			NL_SET_ERR_MSG_MOD(extack, "Device is suspended");
++			return -EBUSY;
++		}
++		virtnet_put_frozen_xdp(vi);
++		vi->curr_queue_pairs -= vi->xdp_queue_pairs;
++		vi->xdp_queue_pairs = 0;
++		netif_set_real_num_rx_queues(dev, vi->curr_queue_pairs);
++		xdp_features_clear_redirect_target(dev);
++		vi->xdp_enabled = false;
++		return 0;
++	}
++
+ 	if (!virtio_has_feature(vi->vdev, VIRTIO_NET_F_CTRL_GUEST_OFFLOADS)
+ 	    && (virtio_has_feature(vi->vdev, VIRTIO_NET_F_GUEST_TSO4) ||
+ 	        virtio_has_feature(vi->vdev, VIRTIO_NET_F_GUEST_TSO6) ||
+@@ -7277,6 +7331,7 @@ static void virtnet_remove(struct virtio_device *vdev)
+ 	net_failover_destroy(vi->failover);
+ 
+ 	remove_vq_common(vi);
++	virtnet_put_frozen_xdp(vi);
+ 
+ 	free_netdev(vi->dev);
+ }
+@@ -7287,6 +7342,14 @@ static __maybe_unused int virtnet_freeze(struct virtio_device *vdev)
+ 
+ 	virtnet_cpu_notif_remove(vi);
+ 	virtnet_freeze_down(vdev);
++
++	/* remove_vq_common() drops the XDP program, keep it for restore */
++	rtnl_lock();
++	vi->frozen_xdp_prog = rtnl_dereference(vi->rq[0].xdp_prog);
++	if (vi->frozen_xdp_prog)
++		bpf_prog_inc(vi->frozen_xdp_prog);
++	rtnl_unlock();
++
+ 	remove_vq_common(vi);
+ 
+ 	return 0;
 -- 
-2.50.1
+2.43.0
+
+
 
