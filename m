@@ -1,121 +1,47 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=170.10.129.124
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797245725;
-	b=3ARWJN/F8KajL1jezp/AdjDvyomZY1k7zo6oGkHDxY2+yj0qdBHVSgvkygO4+bOoObh+
-	 ipAokKE8C2mOngrA3nSZ5rtphWGuW5LMxqNYROr3bbJwJApULKL7DTBcXkDKd7Bi/k835
-	 BBi4PAcMsVijh+5OdwV8vQL7SS+Wdbb+vEkvkB93Ey67rvXlOldCqzTvGi1q5vWhCIRof
-	 xARBttbN4OXidTN7JO+3JW27SHy+AwAkOcIStFjYcNDIpjrwUk3RtGyd/czfNa125EDTB
-	 cFz384C2GJEb1b9o4SMPmrwzH1KfDNaE4C6gEGOVzW69/p/bCNpE8MOV3UlGKS1xjeg==
+	t=1797245726;
+	b=DNjACs1oCcpindtC17qRDH41W8wfFdq3IPBsdtuePXNxjbTElQf8LpdgBkPEC6G0vmqd
+	 2YgnmLxZEVkk4oLwHDIZo05XXOH7LhA05DDeSbDA/Y2EFDWyPEVcZsxkUc9QsdsU3GQwh
+	 oiSTOP+3+ejxDoeRgk4LPu2lOH+z8lyOKmpsHIDC2ACST1e6qocT4ZKk3nJ7zKLQrOl0V
+	 DlD+ab1xNXb3KB2XGnqG8koXkUjusrAD4PEmccZjxqphMDiskNsPU8Xsg/51h+KSbzp0y
+	 /fettD7N7/mD8XQF8bEn4TNCdx/97+K3V9yfLHbAYaJaYwmULPgW5jX3tVFTDhApeFg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797245725;
-	h=DMARC-Filter:DKIM-Signature:Received:X-MC-Unique:
-	 X-Mimecast-MFC-AGG-ID:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
-	 X-Received:Received:From:To:Cc:Subject:In-Reply-To:References:Date:
-	 Message-ID:MIME-Version:Content-Type;
-	bh=E7U6umjpvvTkig2nbLlc7WeSgf2yRdVxWkGuAnmhURw=;
-	b=NJ30Mfy5OJZ+w1oNoNZiIXdArauh4bTNd4HmPBMmEf47oIpv+m6FWcnPDCUjEmLJr3aY
-	 x4Tjj3lorW5+LbQK3hQ6avyc7SF73EwSa2CDBTrCjPt+8+Dxl09B5Bc4zj3LJ1IzgcZl/
-	 U72T6BWWatKuP2VnqmBmuqoTwyHxcVeB0d9xSjXVCuRin/cRpYbnXQVQAuhZjiTteoU2w
-	 VnAY4wU15qG2GRW0qlnlZlgmODVlGdSfNorYaRUvjMkta9SS9sKhxyXrHEOcNo+heYLV1
-	 FQko8mRW+oJbIGnZtq6WFMzeqCX4yw6E0HZaCpzmJ22AWJpi4iuPvTxQ4F387fr4kLg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797245726;
+	h=Received:DKIM-Signature:Message-ID:Date:MIME-Version:User-Agent:
+	 Subject:To:Cc:References:From:Content-Language:Autocrypt:In-Reply-To:
+	 Content-Type:Content-Transfer-Encoding;
+	bh=il2O3XasRp5rkpUZ3r0TJb6D6LGk1RTqGA2g82VJ2A0=;
+	b=CPLj4cHLeu5OBEkYuRE2Hg9kB0E401EqdU1UhotjQWnTUebaA0nFQgQss+p0X6KugMhq
+	 T2PYxU2cm7C4hH0uQWMWsDuYuNg5CzBBdm16lw7PN+xn0jjTBxEE6AUmn3Wk/QLtQTZoy
+	 ORL6MB+SnxCKLnKS3s2xz5nc/YUVmhnuU+639ZyBJC3EcBtpfgCwgzhPFMhogZdm4AhIg
+	 JoxEHREGb4mNZaQ/OyLJJYasheOkpAhXf+0cKciU07pnJ0ddAp9QL3EiL1A0ZaFHDIpwP
+	 kcMoxcCvLD0gf9rhSUS1NzwmTH8suL4zkkuBLQXk7mYLcSErI9jooIgig8/DutkuNgw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=redhat.com;
-	spf=pass smtp.mailfrom=redhat.com;
-	dkim=pass header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=LdV2glEn;
-	dkim=pass header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=google header.b=lOcgb0kt;
-	arc=none smtp.remote-ip=170.10.129.124
-Received: from us-smtp-delivery-124.mimecast.com (us-smtp-delivery-124.mimecast.com [170.10.129.124])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=b0ifoORs;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 63170606A327
-	for <linux-kernel@vger.kernel.org>; Mon, 14 Dec 2026 10:55:25 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 63170606A327
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=redhat.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=redhat.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 38C49606A330
+	for <linux-kernel@vger.kernel.org>; Mon, 14 Dec 2026 10:55:26 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=LdV2glEn;
-	dkim=pass (2048-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=google header.b=lOcgb0kt
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=redhat.com;
-	s=mimecast20190719; t=1797245724;
-	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
-	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
-	 in-reply-to:in-reply-to:references:references;
-	bh=E7U6umjpvvTkig2nbLlc7WeSgf2yRdVxWkGuAnmhURw=;
-	b=LdV2glEnKIaHfTkR+CKXpvka/+CQCKy7u/rIsvT1r4quRHXvyMYq6hlBZMfcRu87Ns2Lnz
-	tPe/NgQpXeBF57URKIHGeDzDSjD9Af1/AHldnuwq7ptQvGIqeVm2VvPPZhte9jxsW+0puJ
-	9Ye8BmSbQQIu+YetJaDwCFi9Dr9CToI=
-Received: from mail-wm1-f70.google.com (mail-wm1-f70.google.com
- [209.85.128.70]) by relay.mimecast.com with ESMTP with STARTTLS
- (version=TLSv1.3, cipher=TLS_AES_256_GCM_SHA384) id
- us-mta-561-QfVGcL3HMGKhQHhTR5sgZA-1; Mon, 14 Dec 2026 10:55:22 +0000
-X-MC-Unique: QfVGcL3HMGKhQHhTR5sgZA-1
-X-Mimecast-MFC-AGG-ID: QfVGcL3HMGKhQHhTR5sgZA_1797245721
-Received: by mail-wm1-f70.google.com with SMTP id 5b1f17b1804b1-4b764ffc014so24772805e9.0
-        for <linux-kernel@vger.kernel.org>; Mon, 14 Dec 2026 02:55:21 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=redhat.com; s=google; t=1797245721; x=1797850521; darn=vger.kernel.org;
-        h=content-type:mime-version:message-id:date:references:in-reply-to
-         :subject:cc:to:from:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=E7U6umjpvvTkig2nbLlc7WeSgf2yRdVxWkGuAnmhURw=;
-        b=lOcgb0ktvkz7SrzLFHcp20QxSEkwRN3ZpILWx6JCb4A9pt+WjdbhXUTlMmM8vKB/nj
-         dkVUE5hePEjSe/4bWCTm7Jz5WKEeFWsQ/I5zGR6Ve+B95lFxHGPKacH4St4fO+Moti9V
-         jMxV/2aubsviWq5HATY8tKTmbzA4ly3wWLV+ZRkioZf5w+KX+OiLMRD/GZcCsMFGzxFK
-         v0xosr9UOMgbx9N7IBVhV2mQxfFV/GBs62W84Jf5U8Wxn/kYX8noMjqDy4fVdchSS+LK
-         Ao+vaIFvxANt1zycxBErN1XO8gfze/3V9s+P6k7JSekhR7OJ0ZFrLO/9rActp9QTuhLq
-         jR0A==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797245721; x=1797850521;
-        h=content-type:mime-version:message-id:date:references:in-reply-to
-         :subject:cc:to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=E7U6umjpvvTkig2nbLlc7WeSgf2yRdVxWkGuAnmhURw=;
-        b=HUK6dLn5RtvjV799dop5l3h2uQt5saiu+zpnRzcgGFnsyFvBbYbhvR+IpiQEJXCHNL
-         OLpWZ8TBV+SBBtCYJAvzRBXDzV+NrHhX/GAMCfV8fovS3Gu+D0omP0fVqH75R3KiRkn7
-         JSZIgRXg58ZP3RfVX3d6ducTX2htPQc4lDaIvJgP3jmoegyL231J3tTSA19ee2uzYzKC
-         PcGN7EtXueODv+seFGBCqHTkT7JmmjTnOway+XM2x6XAmtPWLzBLZfUjGWNJ4vP07fZE
-         9GVJIUUbctjRSwVR8QVuz5xRgTtCxu/C5SKapVdCoF9ZyxfjwVuKsFspcacOQ2T7ovXt
-         /Qvw==
-X-Forwarded-Encrypted: i=1; AL+hErGNRrF0sJnLv+0sIX6996QYNnAg9o44fyPoIKG7um01h9+UnDpKGSobKVTC/acR3z4kNKCENUihMhQ47Xg=@vger.kernel.org
-X-Gm-Message-State: APuU4Z/hL94fXLbd1e2NYIXrU7vEH2K3TkhJETIPuD897H4VBh//9JnT
-	OIpEU+ksH7e5hJCthEqI3m3JslXa1YWZ8INMiV3hyFXI4qCrWiuOGe5qUkge22Z/suugFPryzG9
-	OAwmTWvU404hJXaPXFY6CnSfDlu+6n5pZMsQ62xOzIpzOQgqJwQ9oDREf9w7s3HrnOw==
-X-Gm-Gg: AZFdTZeRk6t6Mkfd3URvHikTLC2IAO8dI4IDbP0asyRkG9TWMclLji8w7uwthxon/0+
-	pRDVVqp+6QgEZlIx9uvzvwDLLKSp8Y+JJdayiyWR/4UNzca0XAw6rfGAEs0VLSlLi5XUxTOipxI
-	QzjHgbY5olVILf09SldzilvITCKBkhABcdRwjSGeeiP1zAQBsEEqjRzuecp8hMYgrnu8wsqkMzg
-	KV+88euVDbS8ZCPZJcwccgflwf4Wu5Wxo5LCXpO+GQBXQ23UG3H4HHKzsOdm7eKFmoV0qdudY9q
-	aNpCX2IEdIdTCRfj0nL3hZk2yCMAYB4RwqURsZCVwr5LbL0g/yvrGu0F2VFngOcygp4G0Y06PpC
-	me1BCtkTlVXKdlo8KhT+JB3AsoDuYcn7Yw893QXAu4fXi2T8+X9zWFhBkMGzNYHn21EIfFSRsAz
-	fOzcFXovAwSBjzilAl0edo2PXPpTuNGP/qsUmAwBI=
-X-Received: by 2002:a05:600c:b8d:b0:4a1:6992:f861 with SMTP id 5b1f17b1804b1-4bc368171bdmr114331735e9.1.1797245720713;
-        Mon, 14 Dec 2026 02:55:20 -0800 (PST)
-X-Received: by 2002:a05:600c:b8d:b0:4a1:6992:f861 with SMTP id 5b1f17b1804b1-4bc368171bdmr114331285e9.1.1797245720258;
-        Mon, 14 Dec 2026 02:55:20 -0800 (PST)
-Received: from localhost (62-151-111-63.jazzfree.ya.com. [62.151.111.63])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4e64cc9cab3sm9417193f8f.36.2026.12.14.02.55.19
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Mon, 14 Dec 2026 02:55:19 -0800 (PST)
-From: Javier Martinez Canillas <javierm@redhat.com>
-To: Mikhail Rudenko <xyzzy@yandex-team.ru>, Ard Biesheuvel
- <ardb@kernel.org>, Ilias Apalodimas <ilias.apalodimas@linaro.org>, Thomas
- Zimmermann <tzimmermann@suse.de>, Maarten Lankhorst
- <maarten.lankhorst@linux.intel.com>, Maxime Ripard <mripard@kernel.org>,
- David Airlie <airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>, Peter
- Jones <pjones@redhat.com>, Helge Deller <deller@gmx.de>, Hans de Goede
- <hansg@kernel.org>, Jonathan Corbet <corbet@lwn.net>, Shuah Khan
- <skhan@linuxfoundation.org>, Randy Dunlap <rdunlap@infradead.org>
-Cc: linux-efi@vger.kernel.org, linux-kernel@vger.kernel.org,
- dri-devel@lists.freedesktop.org, linux-fbdev@vger.kernel.org,
- linux-doc@vger.kernel.org, Mikhail Rudenko <xyzzy@yandex-team.ru>
-Subject: Re: [PATCH v3 1/3] efi: earlycon: unmap framebuffer when the
- console is unregistered
-In-Reply-To: <20261210-efi-earlycon-v3-1-126a3425417c@yandex-team.ru>
-References: <20261210-efi-earlycon-v3-0-126a3425417c@yandex-team.ru>
- <20261210-efi-earlycon-v3-1-126a3425417c@yandex-team.ru>
-Date: Mon, 14 Dec 2026 11:55:18 +0100
-Message-ID: <xlv1zeu8nnc9.fsf@fmartine-thinkpadx1carbongen12.rmtes.csb>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=b0ifoORs
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id A1E2B1F00936;
+	Mon, 14 Dec 2026 10:55:19 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797245725;
+	bh=il2O3XasRp5rkpUZ3r0TJb6D6LGk1RTqGA2g82VJ2A0=;
+	h=Date:Subject:To:Cc:References:From:In-Reply-To;
+	b=b0ifoORsM8yUTYwf0RXUEG/kMfowjgYMS1wLDjKmu5nY8iv0K1NTP9CyIgobiYZG+
+	 rF8jQvYFCmftS0fdLvMsOkse1eaRWap6FOtGxkdHvSyrUL0WbVo3N4kL8UQ81kITEC
+	 q/1mj2QIu4/DWaI/a8tYwtS/3byKKo6oWs6bMsoOSNrk+tVd+Ucnki22/teKKbWblB
+	 LAP2x5akEQEXn3Z/7i61dojKOmrSFgiW+vvPd8FOe2U92o/fZNh2rMK1FfOf+R6MQm
+	 h6aZUWpQTNyJBuyWfpjdQWmoH71eHopb2xGTQnHkPYHbhrRZr//9m6b0Do3k/5UeeV
+	 c3OtsYaGifzHQ==
+Message-ID: <a0022965-3481-42e1-86fe-7316025e8cd3@kernel.org>
+Date: Mon, 14 Dec 2026 11:55:16 +0100
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -125,28 +51,98 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH 0/4] mm: Zero anon THP tags together with data on fault
+To: Lance Yang <lance.yang@linux.dev>, ptosi@google.com
+Cc: ziy@nvidia.com, hughd@google.com, catalin.marinas@arm.com,
+ ryan.roberts@arm.com, will@kernel.org, liam@infradead.org,
+ vbabka@kernel.org, rppt@kernel.org, mhocko@suse.com,
+ baolin.wang@linux.alibaba.com, nico.pache@linux.dev, dev.jain@arm.com,
+ baohua@kernel.org, usama.arif@linux.dev, kas@kernel.org,
+ akpm@linux-foundation.org, mark.rutland@arm.com, ljs@kernel.org,
+ willy@infradead.org, mst@redhat.com, samridh@modal.com, linux-mm@kvack.org,
+ linux-arm-kernel@lists.infradead.org, linux-kernel@vger.kernel.org
+References: <aed95796-af99-4691-b93d-3998ef04f8f4@kernel.org>
+ <20261214024148.71062-1-lance.yang@linux.dev>
+From: "David Hildenbrand (Arm)" <david@kernel.org>
+Content-Language: en-US
+Autocrypt: addr=david@kernel.org; keydata=
+ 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
+ qIws/H2t
+In-Reply-To: <20261214024148.71062-1-lance.yang@linux.dev>
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
 
-Mikhail Rudenko <xyzzy@yandex-team.ru> writes:
+On 12/14/26 03:41, Lance Yang wrote:
+> 
+> On Sat, Dec 12, 2026 at 04:57:10PM +0100, David Hildenbrand (Arm) wrote:
+>> On 12/11/26 20:45, Pierre-Clément Tosi wrote:
+>>> (Based on my series skipping user folio zeroing with init_on_free=1 [1])
+>>>
+>>
+>> Sorry, way to many core-mm changes to optimize an arch feature. We have plenty
+>> of that already, no thanks.
+> 
+> Agreed. Doing data and tags in one pass is nice, though pushing it into
+> vma_alloc_folio() gives up what folio_zero_user() buys us today ...
+> 
+> A few things come to mind:
+> 
+> 1) Zeroing after mem_cgroup_charge() succeeds, instead of clearing folios
+>    we drop on charge failure (and repeating that across mTHP fallback
+>    orders).
+> 
+> 2) cond_resched() on non-preemptible kernels (clear_contig_highpages()
+>    yields, tag_clear_highpages() doesn't).
+> 
+> 3) Keeping the faulting page hot in cache by zeroing it last
+>    (vma_alloc_folio() just zeroes in order from start to end).
 
-Hello Mikhail,
-
-> EFI earlycon currently unmaps its framebuffer at a late initcall only if
-> the boot console has already been unregistered. With keep_bootcon, the
-> console is still registered at that point, so the mapping is retained.
->
-> Move the unmap to the console exit callback. This ties the mapping's
-> lifetime to the console's lifetime and releases it after console writers
-> have stopped.
->
-> Signed-off-by: Mikhail Rudenko <xyzzy@yandex-team.ru>
-> ---
-
-Acked-by: Javier Martinez Canillas <javierm@redhat.com>
+Yeah. As I argued elsewhere, that's why e should have a single place to zero,
+using __GFP_ZERO, not hacking around it in buddy users.
 
 -- 
-Best regards,
+Cheers,
 
-Javier Martinez Canillas
-Core Platforms
-Red Hat
+David
