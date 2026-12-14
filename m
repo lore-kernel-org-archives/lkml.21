@@ -1,60 +1,78 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.198.163.10
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797261756;
-	b=yPI910gPZLAQhZqg24oZYDLtsN+zavmVYFIh56APc4Cs7mtG/4foVvsOtnKXzO16QfkU
-	 WV05iPtAy2B/nunz9DQLlDqY18JMAfLfy7rRFb2avRFw7SJuijwcdtC/ly/aS9ubFLInF
-	 wdypcEb3te12KdeYjyT81vSdS8ojnKtsuZG8YU+K2Em1TnTo6TdL6odEBMlVT2EeChcfA
-	 rDcVLlTnggp7bYv4dKdzLp8Bt/opBhCkLUbYEHQZwUvu6Rg7qsCmTDWUK9Ac/Yxw9Eq29
-	 h6YwJRhASoGX0OU+G/Y01U/yg6ZsKfeG7Vi2eihVaq8uMPgAfRTVo3w510L/HBajgFA==
+	t=1797261763;
+	b=iW+lHde4AduJoTWornny4akauwCcudJFEG5g58F/jMi1zdbpJLNrQPP2IF1iKV3FWigh
+	 mm+bNCFIAH7V4mOzniGG9oWmTMZ8CetbPIc2esCWI3mByYF1jR0gtYNPCOtHalxSO5+NB
+	 GCqOdEeAXdrd4gmaZ9oG2IpKi84IcZn6dLBlu5mW06/2HOrXyvVhC78FpSK97GgUiPxrh
+	 aQhnmP4DEs/Q0Rbx1jjKdEVQQnlVtiomLw47GqawP9/O3eezoBaayeNeUwY7Ah1MZWN/G
+	 lzfwBgpzTTJDnz0PlM6qku/CgILG1qwrf8ryEUhPeplGAGC230eLx37JQL5F65K3A+Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797261756;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=tXVybIqZo37lgoNxnl5qjTf8TLe0PXjERM89J2DBRgs=;
-	b=uvfCUdoHlVPkB2y4yk/Z4O55hctdooojblFEWnPklshHRfKFljH+Y1Obao3OW9bJ/Vs3
-	 etguGpP/zVpe7VqmwrgjhUTLobZUfPvqT1mWPWs4EC+2/NXV9yRHNaNHOPUI98Ds9xR6q
-	 wsIqAFWqNATlFQ3wW9lYEVyNnCH1VkanOzYvq5mCOzX8C05Mfabpc3Ge4eH2uTadGYkhu
-	 Q1/6qQU1+mKqHE6YYjoUPPXBx501hdLvbA0zob5OIt2WprbQkqFcrDeEeFp81csCs1BVL
-	 4U8EmKMQHf6ycj5ja7YmvgD/pTcNdwBqV87xUd35JaDfy3WFHLdq3wbMN8rXRZVbxnA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797261763;
+	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
+	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
+	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Date:From:To:Cc:
+	 Subject:Message-ID:References:MIME-Version:Content-Type:
+	 Content-Disposition:In-Reply-To:Organization;
+	bh=UNqkjl5RVnHxZgn4q6UqcMd7lq9HFtNX6FHyU9uT6HA=;
+	b=ygmpTPWk1BxB6IPO7e+fN2VTGPoFdD9qI35j5VWXipSn6SEbLyKlZriZ8GHIddUVsARE
+	 KXbK79JtdBGiuOssMG8p6rN9JBMHXCQFC4ix6QZkjeyQbyTmWb1NbIsaNPm0iqJpoaDv/
+	 Iw8ZeHZDumAuQw4cNKtI7zk2lG/yku0TVBQ2HmEk8g8K0S4WCxyTv4b/M2qgulMXKxJAy
+	 aLOWk36DVcrRXqx+xj7t6s2w9hreI/98o3PYnYkvncAblUhaQTbvcUCOhlDPXIPJc+YLJ
+	 wzk1enwKr6Xu00JBsFIj7CxwCrKmZWdF2Tjw/eMNOmfvVxYvLzF450d5RD1Zn6jNJqA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=XHA49Lrp;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=intel.com;
+	spf=pass smtp.mailfrom=intel.com;
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=fQ3kuNXr;
+	arc=none smtp.remote-ip=192.198.163.10
+Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.10])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9E377606A31D;
-	Mon, 14 Dec 2026 15:22:36 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 87A28606A31D;
+	Mon, 14 Dec 2026 15:22:41 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 87A28606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=XHA49Lrp
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 31AB31F00936;
-	Mon, 14 Dec 2026 15:22:34 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797261756;
-	bh=tXVybIqZo37lgoNxnl5qjTf8TLe0PXjERM89J2DBRgs=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=XHA49Lrp8HW9NK2KP2mYbv0TVzfcORn62byfnm6A8LP0Syl8T8LgaWKd7ouFnFeAA
-	 mhpeLQRtOc4m6OdM2SYwLEj08ygIi04u5RhIUqwnk3uoPMZBJ4DoMmJYGGBDlg1pZF
-	 678/sQEzt+TEbH7bgAmDGuYk/2ImqRlX0GxF7MUgtJ4y2sTsX+jIcVeIXun8JNEENa
-	 mXekw5m4klfTiCIJAmARKlzrydc7itz62IWveUmX0EE4jqJ3JL4RVJzr20uA+Fqy3v
-	 R7uu/hYUYDvUO/BzGE0Fx0zv0FCi0GkNFwmhNpNuB+2Bd67qKqdPaFN8p8hSKtanYA
-	 yumuNvW1WFZFg==
-Date: Mon, 14 Dec 2026 15:22:31 +0000
-From: Lee Jones <lee@kernel.org>
-To: Andy Shevchenko <andriy.shevchenko@linux.intel.com>
-Cc: Mika Westerberg <westeri@kernel.org>, Linus Walleij <linusw@kernel.org>,
-	Bartosz Golaszewski <brgl@kernel.org>,
-	Mathias Nyman <mathias.nyman@linux.intel.com>,
-	linux-gpio@vger.kernel.org, linux-acpi@vger.kernel.org,
-	linux-kernel@vger.kernel.org, stable@vger.kernel.org
-Subject: Re: [PATCH v3 2/9] gpiolib: acpi: Hold gpio_device reference in
- acpi_dev_gpio_irq_wake_get_by()
-Message-ID: <20261214152231.GL4353@kernel.org>
-References: <20261213164134.3360665-1-lee@kernel.org>
- <20261213164134.3360665-3-lee@kernel.org>
- <ax_HK_ojbaaqByW8@ashevche-desk.local>
- <20261214104739.GC4353@kernel.org>
- <ax_NvN8KPaMSS1lQ@ashevche-desk.local>
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=fQ3kuNXr
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
+  t=1797261762; x=1828797762;
+  h=date:from:to:cc:subject:message-id:references:
+   mime-version:in-reply-to;
+  bh=UNqkjl5RVnHxZgn4q6UqcMd7lq9HFtNX6FHyU9uT6HA=;
+  b=fQ3kuNXrCiKQOJOFD7h08OrU/cK+WRKfd0o10oIuZhQg9AGbKcKrSxQP
+   NpqNfZQc4oAxX4POteehVXn1S+IkXMP3NWlRrS3hfg/U9lLrPkfw4E/PH
+   grrxbN1piiBaZID2o7Rg/YFcV0xaiGPNSATpAxNbswk6Oyrof0gQAEULU
+   tFoOt6NwtwIAXeGtmWhOx2j/LAnP3GM3jcpPHXI8oIpxHhnoVi5dgO9Dy
+   jL+qtpZxGvi3X83nF04BKMd4Po1akqIhbRvy2eOI5hzS948+mbfVRsjhs
+   XtS0HCG198QnO41SX2ns/PBQo75sjmjxtXsZi2/oah5HkX4dfGRCJDh15
+   Q==;
+X-CSE-ConnectionGUID: MlnNnV8KQv+LhFmOpTMLHQ==
+X-CSE-MsgGUID: KQ24zUMyQ5K3dfSAKI9CPg==
+X-IronPort-AV: E=McAfee;i="6800,10657,11996"; a="6178463"
+X-IronPort-AV: E=Sophos;i="6.29,100,1794902400"; 
+   d="scan'208";a="6178463"
+Received: from fmviesa004.fm.intel.com ([10.60.135.144])
+  by fmvoesa104.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 14 Dec 2026 07:22:41 -0800
+X-CSE-ConnectionGUID: d7Z1jfRTR7W0WxXF1tKFkw==
+X-CSE-MsgGUID: lCzCLcbAT2iEfH6cUpaIUw==
+X-ExtLoop1: 1
+X-IronPort-AV: E=Sophos;i="6.29,100,1794902400"; 
+   d="scan'208";a="16582461"
+Received: from conormcd-mobl2.ger.corp.intel.com (HELO localhost) ([10.245.245.206])
+  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 14 Dec 2026 07:22:39 -0800
+Date: Mon, 14 Dec 2026 17:22:37 +0200
+From: Andy Shevchenko <andriy.shevchenko@intel.com>
+To: Nikhil Gautam <nikhilgtr@gmail.com>
+Cc: linux-iio@vger.kernel.org, linux-kernel@vger.kernel.org,
+	jic23@kernel.org, dlechner@baylibre.com, nuno.sa@analog.com,
+	andy@kernel.org
+Subject: Re: [PATCH v7] iio: chemical: ccs811: Make sampling frequency
+ configurable
+Message-ID: <ayAJvfzJOfVQxvku@ashevche-desk.local>
+References: <20261214113251.15956-1-nikhilgtr@gmail.com>
+ <ax_Y-ab6ei0-GvbJ@ashevche-desk.local>
+ <6adbcb1a-e014-4324-95bd-2ce2957acfa9@gmail.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -66,38 +84,51 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-In-Reply-To: <ax_NvN8KPaMSS1lQ@ashevche-desk.local>
+In-Reply-To: <6adbcb1a-e014-4324-95bd-2ce2957acfa9@gmail.com>
+Organization: Intel Finland Oy - BIC 0357606-4 - c/o Alberga Business Park, 6
+ krs, Bertel Jungin Aukio 5, 02600 Espoo
 
-On Mon, 14 Dec 2026, Andy Shevchenko wrote:
+On Mon, Dec 14, 2026 at 06:15:31PM +0530, Nikhil Gautam wrote:
+> On 14-12-2026 05:24 pm, Andy Shevchenko wrote:
+> > On Mon, Dec 14, 2026 at 05:02:51PM +0530, Nikhil Gautam wrote:
 
-> On Mon, Dec 14, 2026 at 10:47:39AM +0000, Lee Jones wrote:
-> > On Mon, 14 Dec 2026, Andy Shevchenko wrote:
-> > > On Sun, Dec 13, 2026 at 04:40:29PM +0000, Lee Jones wrote:
-> > > > acpi_dev_gpio_irq_wake_get_by() obtains a descriptor from
-> > > > __acpi_find_gpio() without holding gpio_devices_srcu or acquiring a
-> > > > reference to desc->gdev.  Because acpi_get_gpiod() releases its
-> > > > gpio_device reference before returning, a concurrent GPIO controller
-> > > > unbind can free gdev and gdev->descs before gpiod_to_irq() and the
-> > > > subsequent descriptor configuration helpers run.
-> > > > 
-> > > > Expose gpio_devices_srcu internally within gpiolib, guard the
-> > > > __acpi_find_gpio() lookup with gpio_devices_srcu, and acquire a scoped
-> > > > gpio_device reference via gpio_device_get() before leaving the SRCU
-> > > > read-side critical section.
-> > > 
-> > > Hadn't I given a tag?
-> > 
-> > Yes, you had.  Sorry Andy, I missed it.
-> > 
-> > Would you be kind enough to add it again, so b4 can pick it up please?
+...
+
+> > > -static int ccs811_setup(struct i2c_client *client)
+> > > +static int ccs811_setup(struct ccs811_data *data)
+> > >   {
+> > >   	int ret;
+> > > -	ret = ccs811_start_sensor_application(client);
+> > > +	ret = ccs811_start_sensor_application(data->client);
+> > >   	if (ret < 0)
+> > >   		return ret;
+> > > -	return i2c_smbus_write_byte_data(client, CCS811_MEAS_MODE,
+> > > -					 CCS811_MODE_IAQ_1SEC);
+> > > +	ret = i2c_smbus_write_byte_data(data->client, CCS811_MEAS_MODE,
+> > > +					CCS811_MODE_IAQ_1SEC);
+> > > +	if (ret < 0)
+> > Why ' < 0' here?
 > 
-> `b4` is able to pick from previous series, no need to repeat, but
-> Reviewed-by: Andy Shevchenko <andriy.shevchenko@linux.intel.com>
-> for everybody's convenience.
-> 
-> OTOH, if Bart gives his tag, I can supply it via my tree.
+> i2c_smbus_write_byte_data() returns 0 on success and a negative error code
+> on failure.
+> Therefore, checking ret < 0 is sufficient to detect errors and follows the
+> usual convention
+> and move forward for storing mode_idx.
 
-Thanks.
+So, but why do you need to process with positive returns?
+Are they even possible? Note, when you put something into the code it makes
+reader to think about it, and here it's exactly the Q reader will ask and (most
+likely) waste their time.
+
+> > > +		return ret;
+> > > +
+> > > +	data->mode_idx = CCS811_MODE_IAQ_1SEC_IDX;
+> > > +
+> > > +	return 0;
+> > >   }
 
 -- 
-Lee Jones
+With Best Regards,
+Andy Shevchenko
+
+
