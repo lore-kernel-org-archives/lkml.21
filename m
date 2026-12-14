@@ -1,104 +1,64 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.216.53
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797282069;
-	b=hh3aX5E0YFoBN/EZXuNjpHZmXkM4eRYBpqyk/6O8a8o5FMxVG32nnMbEzBKsEDwd0Eqc
-	 tMO/TL1kZisB8CZuhOIKGocMdt0hMkaZTv7ks1ypI/BRh8+zq+hCSyOrnWXCZ6bTE+mDk
-	 10nI06dbBUCVQ/TCxP6jjrhE6ZYKUAHM6WfUok2lgXGVeTIcqj0z2kKqTB6tAx0TBdbCm
-	 QfTak7oIdA4n9yeTfCeF38kspP9J1wAaO1DIpbOV1OrA72Hv17AS40HO1QgHIRjs3wgTz
-	 8reB8NZ6J346iV1zqWCLca1aj0z3XbNYvYAeClqZMYyMes5hUWwYPa5tuY1CaBXlnCA==
+	t=1797282136;
+	b=TV/yLcxNOmsykRWmDSieZLXnPNNiNdv5FGFRm5fs362VU5zcDi4N3tIfJLzbJuNNIDV7
+	 9OQwlxVMjBP627k5g3MlAH0hv9zBP08SasQKlpFtHTZbzD1Q53947Vj95xR4kJBiNgnRZ
+	 FgmnhrzlM/Vrx54Kfy0oT4H3YQDzgUZeksT5H9yOUErAlsehKaD6wQcwW7DZN7K4XyfFJ
+	 CyJ49NrxxrKB/DdPZACXdkDNV5zHmAw4l9KdjISMjgzNBMi+OVaNjO865b3/cHu/dJnr0
+	 jwnlwyE30DaLMPOMr6QdVW/OTcQVBUHPQY2v918NexEQ+Wgjq0LBdlyB6/Xk1e9m5tg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797282069;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=aG0RZVfTXgNTilyT8qvpK/3KaKgMa4XFf3w5evhmWRA=;
-	b=Mjn/4/mcFnOs8TKP3bNxJiulg3RphoMRp+UoKUFmykDVIBvHQhxIGYnjf+TJ04HMax8T
-	 6OKU5mmjTgQAPxJmziQSxZFFYEMJ3U6WCU6Kjie4jRC0yYj+MLP3/rGwrL5+VzZKQ4Vhb
-	 5afg/MlmIHeoqUwlaTCAdKcZ/royV9NMntkDjEBI0G0R+QWQsFN2l2YLtrUKMk9eOZLhN
-	 nNHsmr6ZxrRj8NFs73cVRUckPRgIewP/Y7yY1Lrovuv3uZuP+DzFVGAkVViDOlC8EOFdL
-	 AdD3upe8okWXjCIdwM/hpl+iG9AHhxpv22Z2+g+UvDa8UFCaXiJ1dCDzV+vunizUGxg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797282136;
+	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
+	 In-Reply-To:References:X-sashiko-severity:Content-Type:
+	 Content-Transfer-Encoding:MIME-Version;
+	bh=uhMydKgO8p/41VYtVOm4n0ZFsUp4vZp248d3ekQ0f/g=;
+	b=N1CVR71loo28TkdnJFFmn2BFov6MbIWT9Rzz/uYgsGKDAk8F6tF9SPVAyp/ZSdU93Qld
+	 XVp1sXNFz71IiKi3xmd9U3aiFpveWzrh8sdjbEkoSr5iRGgH+k6BCKZFcKvIPJ0PL+HGu
+	 LB5TvmpKsILu3rPmbFsNLfgkBO2sDeK8yiDXFTqc4Fn6KlLKGMYC9AcNE26K1r1tqNElR
+	 g15XFNbgpj22MVW0mxKxMayz8ONzH2Ea0qo9qmY1e0CEcwfxWhfBVLK8lFY85zOjsb6nO
+	 x67S2pAVzVpBjIjVSjxUdikSffx+vf93on2bD21+tsxLUb+AaghTqpJh8V4NkRUMjjA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=S+7wfMX+;
-	arc=none smtp.remote-ip=209.85.216.53
-Received: from mail-pj1-f53.google.com (mail-pj1-f53.google.com [209.85.216.53])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=XevsnwCI;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C424D606A321
-	for <linux-kernel@vger.kernel.org>; Mon, 14 Dec 2026 21:01:08 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C424D606A321
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3639F606A31D;
+	Mon, 14 Dec 2026 21:02:16 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=S+7wfMX+
-Received: by mail-pj1-f53.google.com with SMTP id 98e67ed59e1d1-3b59eb092f9so499824a91.1
-        for <linux-kernel@vger.kernel.org>; Mon, 14 Dec 2026 13:01:08 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797282068; x=1797886868; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=aG0RZVfTXgNTilyT8qvpK/3KaKgMa4XFf3w5evhmWRA=;
-        b=S+7wfMX+UBaM/PxUjmkO85NK7PiOtZq59ue/OvUF/4m81YpF9bg6hdvLbBEethjEk4
-         TlVlAXBkXKtUfwdG4K5pEHJ4c0A/2WG270T3KUdod52f+HZs3frRhzaRlJQBPfxWQtZx
-         LWgjMetNI3O7NH9nBb3T/2gsI4+5O55hJFuYToFQl2jvVOoD0zTULQ3qRo840QLi8ZCV
-         INsWw2Fjtm9h/8YdVMiXqPXwPaNP0fhmfUuZ8jhRnhalbyqCKdNdZt4pSYi5GFUVsQx/
-         KKEFPmsGWDc2BG6ArGxPPebSfy8nlHZ4dQx+gOrABTgQ7a1ywJWfV8WuK7Xcyx1jNT3K
-         dJHQ==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797282068; x=1797886868;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=aG0RZVfTXgNTilyT8qvpK/3KaKgMa4XFf3w5evhmWRA=;
-        b=pMISOxCbleeE4dpJkutHbk6uV/TnWiUl0mJMO+hz1M77/1EtWKOc8detsud0XBidg3
-         XrbJj/03SF2yUC4+6AZIv7FAJP16mqPFkv+pUWco6chGY+51HYAgeTIYd0Gre7Os/Qnm
-         8k2DYTQhUgF7zdLXywoD80GNoL8tBHUhagg0/4nKofINNIxMMWi5hSs4m/8WAlWjFLvS
-         PNen5w6cRwYhuiUXQGSytJ/rU7UkOnOD2U0NJFMgzCR5ATfvHg7uUSJFdLDA62f8V5So
-         F0DXtZADot7Ag+txipsDB2Owsy17ezL+POOzVDhsoS8GZMY2WhpIWFP5/D38mxd1nx1o
-         tORw==
-X-Forwarded-Encrypted: i=1; AL+hErF/E3HPNrJMlHBcsN9W7WdZ/FDRN2p62FrC89Q1Wlq+pIVEIW0nAzPYGO5luuWJkT0KnypNG2WoY6Ee8y8=@vger.kernel.org
-X-Gm-Message-State: AB4q+uHP6vWrm0Ed4yidlu3PPRLKWgolorlxXMbrpIUpgCVNgWFpsDVl
-	bdhpkzDj6fYX4AcHric88eWNbodn3oIc6HYYYYThHPd+A6lMMgDjHO1a
-X-Gm-Gg: AZFdTZfCl8Vyuf7gSwGfFRJdmIEqxiRAmyDG13EngD87QCxUiZb056FiEqvHr1Xc8n4
-	QO/twl//5u4Fe60BwC3IBj6dNUp+MjqYtIIfi6KGLds9yj9WqE18SQ1SAlfRG3LDrjtKivbZS7c
-	7r4ZB+fTT//HBdj64w+7b0o4X+uqL2/uVTVIdofXQDav3Xtgyjk49oGwcW7g9LOYDOsCtwZ44un
-	/P50KgrSZJrEdAoALILfLy+0+vaNPnlzz9fuhn+kaO4O/FjkdVPYNYk9MSO0hfXLsrAjb4tiXXg
-	jiluBjfRWTIQfRmvfnXJisehnGYPgTCesIgylV6O0Rz4+AI5K3erlmpyetxgHy0mYNHUZhmtAMy
-	H8E4qnEQAS38N0ipHHPKiRJhAlJcINzOk1HLQu/AxuIgxJnE5K3Q7gX42lFRPzj+xsd79QBG0Wv
-	P/MK21I8eom5r8t16YMcNwhXv/lgXMR2KjHQl1YzIfVKGYJJ1yjd7X93z6UlXmOlbu42glRrHgT
-	LiYN79hWRgSxMYaTWPJJjelJrBogiRCAJw7IZKTw7zzaK2O4oACit2CFeawejvaT/MSOoaEFZZY
-	+L9oy9G3M299YbAy5JXhIseo48zew8bOJi4jg/mER8w3a2oL/g5ajtGaLWk81UOLee7RGw==
-X-Received: by 2002:a17:90b:1a8c:b0:3ac:9669:8461 with SMTP id 98e67ed59e1d1-3b931993455mr116341a91.15.1797282067774;
-        Mon, 14 Dec 2026 13:01:07 -0800 (PST)
-Received: from Vicious.localdomain ([103.37.82.147])
-        by smtp.gmail.com with ESMTPSA id d9443c01a7336-2f4b3078d56sm54179485ad.13.2026.12.14.13.01.01
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Mon, 14 Dec 2026 13:01:07 -0800 (PST)
-From: Ashmit Kumar <work.ashmitkumar@gmail.com>
-To: Jonathan Cameron <jic23@kernel.org>,
-	Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
-	=?UTF-8?q?Nuno=20S=C3=A1?= <nuno.sa@analog.com>,
-	Michael Hennerich <Michael.Hennerich@analog.com>
-Cc: Andy Shevchenko <andy@kernel.org>,
-	Andy Shevchenko <andriy.shevchenko@intel.com>,
-	David Lechner <dlechner@baylibre.com>,
-	Dan Carpenter <error27@gmail.com>,
-	Mark Brown <broonie@kernel.org>,
-	linux@analog.com,
-	linux-iio@vger.kernel.org,
-	linux-staging@lists.linux.dev,
-	linux-kernel@vger.kernel.org,
-	Ashmit Kumar <work.ashmitkumar@gmail.com>
-Subject: [PATCH v2] staging: iio: addac: adt7316-spi: Fix DMA-unsafe stack buffers in SPI transfers
-Date: Mon, 14 Dec 2026 21:00:39 +0000
-Message-ID: <20261214210039.6309-1-work.ashmitkumar@gmail.com>
-X-Mailer: git-send-email 2.43.0
-In-Reply-To: <20261212120144.6836-1-work.ashmitkumar@gmail.com>
-References: <20261212120144.6836-1-work.ashmitkumar@gmail.com>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=XevsnwCI
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id E40481F01574;
+	Mon, 14 Dec 2026 21:02:14 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797282136;
+	bh=uhMydKgO8p/41VYtVOm4n0ZFsUp4vZp248d3ekQ0f/g=;
+	h=Subject:From:To:Cc:Date:In-Reply-To:References;
+	b=XevsnwCIDOh+xOHISEUFbXJ5yKeA/roxhVjfa2VzowaG9A1DmfzcEHvOYfUwnTiZV
+	 8isxt17ZwD/pQGrUbMpvUAN3JJRpQOZk8WE1/mjH40wRONNIgW5fCldbpfY2ioQvaF
+	 o78aNEq6ZpYh1Hr6deWvw5PW2tQ3SmdJ2pQoE3cWQgDalpPZ3pMoG00btxSpg74pcN
+	 vaQaSiDmW2b6qTWplRDedXIcGbnIhwhdFYTk8yj9L+hRDmiy9jEgkQnRLH5EaWZYq1
+	 4HOHOT3Bt5eb0rGHh63I7tl85c2NHk09n6ihZYHJBqF2NQuYbYyc9pbnnSo5AhqQS+
+	 xcCZAvN/OCnbQ==
+Subject:
+ Re: [PATCH net-next v7 1/2] dt-bindings: net: Add Synaptics SL2610 DWMAC
+From: netdev-bot+sashiko@kernel.org
+To: jszhang@kernel.org
+Cc: andrew@lunn.ch, hkallweit1@gmail.com, linux@armlinux.org.uk,
+ davem@davemloft.net, edumazet@google.com, kuba@kernel.org, pabeni@redhat.com,
+ robh@kernel.org, krzk+dt@kernel.org, conor+dt@kernel.org,
+ sebastian.hesselbarth@gmail.com, maxime.chevallier@bootlin.com,
+ mcoquelin.stm32@gmail.com, alexandre.torgue@foss.st.com,
+ netdev@vger.kernel.org, devicetree@vger.kernel.org,
+ linux-kernel@vger.kernel.org, linux-arm-kernel@lists.infradead.org,
+ richard.genoud@bootlin.com
+Date: Mon, 14 Dec 2026 21:02:14 +0000
+Message-ID: <179728213441.3136.741792223581225750@kernel.org>
+In-Reply-To: <20261211145940.9010-2-jszhang@kernel.org>
+References: <20261211145940.9010-2-jszhang@kernel.org>
+X-sashiko-severity: Medium
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 8bit
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -108,207 +68,96 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
 
-In adt7316_spi_multi_read() and adt7316_spi_multi_write(), stack-allocated
-buffers (cmd and buf) are passed directly to spi_write(). Because SPI
-controllers may perform DMA directly on spi_write() buffers, passing stack
-memory is not DMA-safe and can trigger DMA-API warnings or corrupt memory
-when CONFIG_VMAP_STACK is enabled.
+Thank you for your contribution! Sashiko AI review found 1 potential
+issue(s) to consider.
 
-Add a per-device struct adt7316_spi_state allocated via devm_kzalloc()
-with IIO_DMA_MINALIGN-aligned tx_buf and rx_buf buffers, protect buffer
-accesses with a per-device mutex (devm_mutex_init() and guard(mutex)), and
-use spi_write() and spi_sync_transfer() instead of spi_write_then_read()
-to avoid global lock contention.
+Critical: 0 · High: 0 · Medium: 1 · Low: 0
 
-Suggested-by: Andy Shevchenko <andriy.shevchenko@intel.com>
-Signed-off-by: Ashmit Kumar <work.ashmitkumar@gmail.com>
----
-Changes in v2:
-- Replace spi_write_then_read() with per-device DMA-aligned tx_buf and
-  rx_buf (IIO_DMA_MINALIGN) in a new struct adt7316_spi_state allocated via
-  devm_kzalloc(), using spi_write() and spi_sync_transfer() instead.
-- Add a per-device mutex (devm_mutex_init() and guard(mutex)) to serialize
-  access to the shared transfer buffers.
-- Add Suggested-by tag for Andy Shevchenko.
+If you believe none of the issues are legitimate, please reply to each
+issue of Medium severity or higher and explain why the AI is wrong.
+If any of them are legitimate and you plan to respin, please let patchwork
+know by including "pw-bot: cr" as a separate line at the end of your reply
+(one such reply per series is enough).
 
- drivers/staging/iio/addac/adt7316-spi.c | 88 ++++++++++++++++++-------
- 1 file changed, 64 insertions(+), 24 deletions(-)
+- [Medium] The new binding says the first clock, 'stmmaceth', is the MAC
+  reference clock *before* the SL2610 divide-by-two, so it must run at…
 
-diff --git a/drivers/staging/iio/addac/adt7316-spi.c b/drivers/staging/iio/addac/adt7316-spi.c
-index 459dd7416b1d..815c2834c790 100644
---- a/drivers/staging/iio/addac/adt7316-spi.c
-+++ b/drivers/staging/iio/addac/adt7316-spi.c
-@@ -6,11 +6,15 @@
-  * Copyright 2010 Analog Devices Inc.
-  */
- 
-+#include <linux/cleanup.h>
- #include <linux/device.h>
-+#include <linux/iio/iio.h>
-+#include <linux/interrupt.h>
- #include <linux/kernel.h>
- #include <linux/module.h>
--#include <linux/interrupt.h>
-+#include <linux/mutex.h>
- #include <linux/spi/spi.h>
-+#include <linux/string.h>
- 
- #include "adt7316.h"
- 
-@@ -18,60 +22,84 @@
- #define ADT7316_SPI_CMD_READ		0x91
- #define ADT7316_SPI_CMD_WRITE		0x90
- 
-+struct adt7316_spi_state {
-+	struct spi_device *spi;
-+	struct mutex lock; /* serialize SPI transfer buffer access */
-+	/*
-+	 * DMA (thus cache coherency maintenance) requires the
-+	 * transfer buffers to live in their own cache lines.
-+	 */
-+	u8 tx_buf[ADT7316_REG_MAX_ADDR + 2] __aligned(IIO_DMA_MINALIGN);
-+	u8 rx_buf[ADT7316_REG_MAX_ADDR] __aligned(IIO_DMA_MINALIGN);
-+};
-+
- /*
-  * adt7316 register access by SPI
-  */
- 
- static int adt7316_spi_multi_read(void *client, u8 reg, u8 count, u8 *data)
- {
--	struct spi_device *spi_dev = client;
--	u8 cmd[2];
-+	struct adt7316_spi_state *st = client;
-+	struct spi_transfer xfers[2] = {
-+		{
-+			.tx_buf = st->tx_buf,
-+			.len = 1,
-+		},
-+		{
-+			.rx_buf = st->rx_buf,
-+		},
-+	};
- 	int ret;
- 
- 	if (count > ADT7316_REG_MAX_ADDR)
- 		count = ADT7316_REG_MAX_ADDR;
- 
--	cmd[0] = ADT7316_SPI_CMD_WRITE;
--	cmd[1] = reg;
-+	guard(mutex)(&st->lock);
- 
--	ret = spi_write(spi_dev, cmd, 2);
-+	st->tx_buf[0] = ADT7316_SPI_CMD_WRITE;
-+	st->tx_buf[1] = reg;
-+
-+	ret = spi_write(st->spi, st->tx_buf, 2);
- 	if (ret < 0) {
--		dev_err(&spi_dev->dev, "SPI fail to select reg\n");
-+		dev_err(&st->spi->dev, "SPI fail to select reg\n");
- 		return ret;
- 	}
- 
--	cmd[0] = ADT7316_SPI_CMD_READ;
-+	st->tx_buf[0] = ADT7316_SPI_CMD_READ;
-+	xfers[1].len = count;
- 
--	ret = spi_write_then_read(spi_dev, cmd, 1, data, count);
-+	ret = spi_sync_transfer(st->spi, xfers, ARRAY_SIZE(xfers));
- 	if (ret < 0) {
--		dev_err(&spi_dev->dev, "SPI read data error\n");
-+		dev_err(&st->spi->dev, "SPI read data error\n");
- 		return ret;
- 	}
- 
-+	memcpy(data, st->rx_buf, count);
-+
- 	return 0;
- }
- 
- static int adt7316_spi_multi_write(void *client, u8 reg, u8 count, u8 *data)
- {
--	struct spi_device *spi_dev = client;
--	u8 buf[ADT7316_REG_MAX_ADDR + 2];
--	int i, ret;
-+	struct adt7316_spi_state *st = client;
-+	int ret;
- 
- 	if (count > ADT7316_REG_MAX_ADDR)
- 		count = ADT7316_REG_MAX_ADDR;
- 
--	buf[0] = ADT7316_SPI_CMD_WRITE;
--	buf[1] = reg;
--	for (i = 0; i < count; i++)
--		buf[i + 2] = data[i];
-+	guard(mutex)(&st->lock);
-+
-+	st->tx_buf[0] = ADT7316_SPI_CMD_WRITE;
-+	st->tx_buf[1] = reg;
-+	memcpy(&st->tx_buf[2], data, count);
- 
--	ret = spi_write(spi_dev, buf, count + 2);
-+	ret = spi_write(st->spi, st->tx_buf, count + 2);
- 	if (ret < 0) {
--		dev_err(&spi_dev->dev, "SPI write error\n");
-+		dev_err(&st->spi->dev, "SPI write error\n");
- 		return ret;
- 	}
- 
--	return ret;
-+	return 0;
- }
- 
- static int adt7316_spi_read(void *client, u8 reg, u8 *data)
-@@ -90,14 +118,15 @@ static int adt7316_spi_write(void *client, u8 reg, u8 val)
- 
- static int adt7316_spi_probe(struct spi_device *spi_dev)
- {
-+	struct adt7316_spi_state *st;
- 	struct adt7316_bus bus = {
--		.client = spi_dev,
- 		.irq = spi_dev->irq,
- 		.read = adt7316_spi_read,
- 		.write = adt7316_spi_write,
- 		.multi_read = adt7316_spi_multi_read,
- 		.multi_write = adt7316_spi_multi_write,
- 	};
-+	int ret;
- 
- 	/* don't exceed max specified SPI CLK frequency */
- 	if (spi_dev->max_speed_hz > ADT7316_SPI_MAX_FREQ_HZ) {
-@@ -106,6 +135,17 @@ static int adt7316_spi_probe(struct spi_device *spi_dev)
- 		return -EINVAL;
- 	}
- 
-+	st = devm_kzalloc(&spi_dev->dev, sizeof(*st), GFP_KERNEL);
-+	if (!st)
-+		return -ENOMEM;
-+
-+	st->spi = spi_dev;
-+	ret = devm_mutex_init(&spi_dev->dev, &st->lock);
-+	if (ret)
-+		return ret;
-+
-+	bus.client = st;
-+
- 	/*
- 	 * The device powers up in I2C mode. Switching to SPI mode
- 	 * requires sending a sequence of SPI writes as described in
-@@ -118,9 +158,9 @@ static int adt7316_spi_probe(struct spi_device *spi_dev)
- 	 *
- 	 * TL;DR: Do not change this!
- 	 */
--	adt7316_spi_write(spi_dev, 0, 0);
--	adt7316_spi_write(spi_dev, 0, 0);
--	adt7316_spi_write(spi_dev, 0, 0);
-+	adt7316_spi_write(st, 0, 0);
-+	adt7316_spi_write(st, 0, 0);
-+	adt7316_spi_write(st, 0, 0);
- 
- 	return adt7316_probe(&spi_dev->dev, &bus, spi_dev->modalias);
- }
+--
+
+dt-bindings: net: Add Synaptics SL2610 DWMAC
+
+This adds a binding for the Synaptics SL2610 integration of DWMAC 5.40a.
+On this SoC, system-controller registers control the PHY interface mode
+and the routing of the shared MDC/MDIO signals. The commit also adds the
+compatible to the common snps,dwmac.yaml schema.
+
+> diff --git a/Documentation/devicetree/bindings/net/syna,sl2610-dwmac.yaml b/Documentation/devicetree/bindings/net/syna,sl2610-dwmac.yaml
+> new file mode 100644
+> index 0000000000000..42e8bf4463d1e
+> --- /dev/null
+> +++ b/Documentation/devicetree/bindings/net/syna,sl2610-dwmac.yaml
+
+[ ... ]
+
+> +  clocks:
+> +    items:
+> +      - description:
+> +          MAC reference clock, divided by two by the SL2610 clock logic
+> +          before reaching the MAC. In RGMII mode, the DWMAC IP automatically
+> +          selects the transmit clock rate according to its speed selection
+> +          bits. The reference clock must run at 250 MHz for RGMII or
+> +          100 MHz for RMII.
+> +      - description: Peripheral register interface clock
+> +      - description: PTP reference clock
+> +
+> +  clock-names:
+> +    items:
+> +      - const: stmmaceth
+> +      - const: pclk
+> +      - const: ptp_ref
+
+[Severity: Medium]
+Will the stmmac core get correct values from this clock?
+
+The binding describes stmmaceth as the clock before the divide-by-two. So
+the MAC receives 125 MHz (RGMII) or 50 MHz (RMII), but clk_get_rate() on
+stmmaceth returns 250 MHz or 100 MHz.
+
+The stmmac core treats plat->stmmac_clk as the CSR clock. For example,
+dwmac4_core_init() programs the 1us tick counter from it:
+
+drivers/net/ethernet/stmicro/stmmac/dwmac4_core.c:dwmac4_core_init() {
+    ...
+	clk_rate = clk_get_rate(priv->plat->stmmac_clk);
+	if (clk_rate >= 1000000)
+		writel((clk_rate / 1000000) - 1,
+		       ioaddr + GMAC4_MAC_ONEUS_TIC_COUNTER);
+    ...
+}
+
+With this binding, that writes 249 instead of 124 for RGMII, or 99 instead
+of 49 for RMII. EEE/LPI timing would then be off by a factor of two.
+
+Other users of the same rate:
+
+  - stmmac_clk_csr_set(), to pick the MDC divider
+  - stmmac_usec2riwt() and stmmac_riwt2usec(), for RIWT coalescing
+  - csr_clk_mhz, which is passed to stmmac_safety_feat_config()
+
+The glue driver added later in this series (syna_dwmac_probe() in
+dwmac-syna.c) does not set plat->clk_csr and does not account for the
+divider in any other way. The pre-divider rate therefore reaches the core
+unchanged.
+
+If pclk is what actually drives clk_csr_i, all of these values come from
+an unrelated clock whose rate changes with phy-mode. In that case MDC
+could exceed the IEEE 802.3 2.5 MHz limit if pclk is faster than the
+reported stmmaceth rate.
+
+Should stmmaceth describe the clock that actually reaches the MAC (or its
+CSR clock input), with the divider modelled in the clock provider? Or
+should the glue driver compensate for the divider?
+
 -- 
-2.43.0
-
+Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261211145940.9010-1-jszhang%40kernel.org
