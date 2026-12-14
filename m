@@ -1,63 +1,62 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=217.140.110.172
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797252084;
-	b=e1o/gWfZbPZsJxpDr/wSd6GXxg9ajnzfReA2Q6NZP39iGWS/1nK4ktsiWURJjbwXaVfc
-	 Nt7D+1JNpG5s5tyLIdsVRzQr0JjacL62xGj7CoRGT2CazAYYyGnWIjyttAIOlXfPwrIME
-	 WRXyzz8a5jJ60Muugg+ef2IKWcqLxtaL/buc04IJcrIpOpp7kVHhZsK7vhMLw6PNojPS0
-	 gkjUsHUxBl9fD47gm2cFu/B6FwCG1NMGaEIocDpvNLaSviaUASVZVCXWgoGsG8cAnb6c4
-	 1G51BDaMB6gGa9CnEeS0D132P7JSmKUw7rHzaWPO1uEsqt4WCcNL0zHCobMW3NlR+Lw==
+	t=1797252107;
+	b=RgzuWvr8wcUGoc1GOK1EYG4Q0u4tWlGi0Wolq5XVxOQ8Mbaxc1JBjyghnEUOVD2hwOtW
+	 wEvXNb/JQb/SEMuelbjKSfGgDJ4grfurB5SJnag0DsEv7T4ynIX151HsuTP8C+DZuXd/r
+	 rPK7hBVXGgXVtImAn+emYmlirJrYlAwosZEicu9njbJtzb6NUkyzWknTV2ZKRwrIMrtf8
+	 u3uEeqwgZZuG2lNGXG/01pc1HRvI89FM818vBR4frtnbkGbqHDy+l85wOaTWsOGYEVMjq
+	 H+RFuF9gf89PYuMVgvpzqw8ub6FNphkeh95xFc0+rjXayNmIt8IsHTT/d/1ONk1ydCQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797252084;
-	h=DMARC-Filter:Received:Received:DKIM-Signature:Date:From:To:Cc:
-	 Subject:Message-ID:References:MIME-Version:Content-Type:
-	 Content-Disposition:Content-Transfer-Encoding:In-Reply-To;
-	bh=9+ZxfWIE42PCHj/KU4/IGCugeuFQmkfyeIFDx00gpSI=;
-	b=rEvE/I5lj1sZjttCjbyOtFJC30ojAkLrwMUgoPa9b54NLcjhzp83O7kVdanwkowv02FC
-	 RLrif0Eqc7yPkhGq6ShEfKJD6T3tqfwG1Q01Hve4WHO5kVTfiwKUIxHYUbsfYoDLSj0Vc
-	 HrE+EIhovC9hUHu8k4fVmgtPOH/5TGSKE7Aue8K6wzxMq9npcfmMApErab1CiTdULvO6q
-	 NZFRp8fAiWuzA1/ufQd1gPEeucyN2+T9dEeys7rTtECh5xHxvh0Jr7NBdtPwsSudP/Ui0
-	 HusTUvIhbUcIS2hjxXK54CbXFgXuklCRLQAIFZuZrDWFfViuD3h/w1lYGwtF/vPDX7Q==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797252107;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=MIUv2WSBPKEQ7SnQg4ie8P/TtmUhnGIr4u8XP6WbGHQ=;
+	b=2IbinBxdqybUaeC7XslisrLH4sGyOfdtRNYIxHGxSCzIaKCyIOtlFfEvE+tiCgXSxqcd
+	 Adr+fi39DAWLxSrWx7hcHovibkOfdRukCdi9w/LuyGyTs7GNPrjLgiiT1w2EeGHlpHS7U
+	 k2AX7tlvPnbkk4t8JmFUuhGmgrvyKy04DjeQS8/J65pNc03vMi8A7XgAGwpAtrcRGx+9P
+	 8PJz/mZqQaVA1fuaWRZTB2+xGh2U7oFOQ0QwDs9cxwNqqsNY+Lk+EKV3l2tNgGl73N6nd
+	 rB0OzW75QUeP2PCTdUmaTowvRaGfNe730zDzF+Qjg8ZFiMyPnzcq3xvkaJXNMrgbqgQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=arm.com;
-	spf=pass smtp.mailfrom=arm.com;
-	dkim=pass header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=nYku02Xp;
-	arc=none smtp.remote-ip=217.140.110.172
-Received: from foss.arm.com (foss.arm.com [217.140.110.172])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 4228B606A31D
-	for <linux-kernel@vger.kernel.org>; Mon, 14 Dec 2026 12:41:24 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4228B606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=arm.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=arm.com
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=WXSTDedL;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	(No client certificate requested)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E06C9606A31D;
+	Mon, 14 Dec 2026 12:41:46 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=nYku02Xp
-Received: from usa-sjc-imap-foss1.foss.arm.com (unknown [10.121.207.14])
-	by usa-sjc-mx-foss1.foss.arm.com (Postfix) with ESMTP id A5E801476
-	for <linux-kernel@vger.kernel.org>; Mon, 14 Dec 2026 04:41:20 -0800 (PST)
-Received: from [10.2.11.19] (usa-sjc-imap-foss1.foss.arm.com [10.121.207.14])
-	by usa-sjc-imap-foss1.foss.arm.com (Postfix) with ESMTPA id 2A4E83F628
-	for <linux-kernel@vger.kernel.org>; Mon, 14 Dec 2026 04:41:23 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=simple/simple; d=arm.com; s=foss;
-	t=1797252083; bh=+LfiK38BpT7nNN77HrTjJXLfZKEcRrrzpCrCJWPMW4c=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To:From;
-	b=nYku02XpjNgn+1wGUZovZfcQhHtJtJEo8dIFaOrxIJlWmUdgVBX0AZkSj3tvID/rJ
-	 cc+Ksl2on8OKSr07ofvaN3XrQ4/E3jhfXCrxoLqgurZAscKt9VOWvTwHkxMzOagmYO
-	 fkbf0hIH0REp7tM98tdI1rQZx2FN3Pl4Pc+840/4=
-Date: Mon, 14 Dec 2026 12:41:13 +0000
-From: Liviu Dudau <liviu.dudau@arm.com>
-To: Boris Brezillon <boris.brezillon@collabora.com>
-Cc: Steven Price <steven.price@arm.com>, Akash Goel <akash.goel@arm.com>,
-	Karunika Choo <karunika.choo@arm.com>,
-	Lukas Zapolskas <lukas.zapolskas@arm.com>,
-	Chris Diamand <chris.diamand@arm.com>,
-	Daniel Almeida <daniel.almeida@collabora.com>,
-	Alice Ryhl <aliceryhl@google.com>,
-	Laura Nao <laura.nao@collabora.com>,
-	dri-devel@lists.freedesktop.org, linux-kernel@vger.kernel.org
-Subject: Re: [PATCH] drm/panthor: Ignore FAULT_ADDRESS on SHAREABILITY and
- CACHEABILITY faults.
-Message-ID: <ax_j6VkwscHd9Dmp@e142607>
-References: <20261211174144.259762-1-liviu.dudau@arm.com>
- <20261214100118.5c33295d@fedora-25.home>
+	dkim=pass (2048-bit key, unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=WXSTDedL
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 801B61F00936;
+	Mon, 14 Dec 2026 12:41:39 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797252106;
+	bh=MIUv2WSBPKEQ7SnQg4ie8P/TtmUhnGIr4u8XP6WbGHQ=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=WXSTDedLYjb5b2B8tVJFpCP3p0+Q7+0VHhx5Gx+LBYAShioasLZ1SywRJfSnz6doq
+	 RoviTy8dBSNNw0ko5L6CagqrOt6qeZTWjO2W+rtZ5Sj+eUG9KNX5hDz8DQxfdILlmt
+	 VVU6hV4qLRzcIYTViVEYtMpQtFlENHKfYFLNIOPRwroJ9BmZVaXGNeiS3eVn0r7Eql
+	 18+QN29OKtDXVL1hxivDvEYg5geYW8wUGlnAHZiutMmGsagwovSuDWATrfOy6sIWow
+	 j3YPMU2ABk/kbC09WVsBBcUbLO5PYNVlfm+b/nr+7yzfWg6vET1swqmRnEmrLju+ho
+	 I56b6d6DI5Uqw==
+Date: Mon, 14 Dec 2026 12:41:36 +0000
+From: "Lorenzo Stoakes (ARM)" <ljs@kernel.org>
+To: Suren Baghdasaryan <surenb@google.com>
+Cc: akpm@linux-foundation.org, david@kernel.org, liam@infradead.org, 
+	vbabka@kernel.org, shakeel.butt@linux.dev, pfalcato@suse.de, jannh@google.com, 
+	rppt@kernel.org, mhocko@suse.com, hanchuanhua802@gmail.com, baohua@kernel.org, 
+	wangzicheng@honor.com, ast@kernel.org, song@kernel.org, jolsa@kernel.org, 
+	ihor.solodrai@linux.dev, daniel@iogearbox.net, andrii@kernel.org, eddyz87@gmail.com, 
+	memxor@gmail.com, martin.lau@linux.dev, yonghong.song@linux.dev, 
+	emil@etsalapatis.com, brauner@kernel.org, jack@suse.cz, adobriyan@gmail.com, 
+	corbet@lwn.net, skhan@linuxfoundation.org, rdunlap@infradead.org, 
+	linux-mm@kvack.org, linux-doc@vger.kernel.org, linux-kernel@vger.kernel.org, 
+	linux-fsdevel@vger.kernel.org, bpf@vger.kernel.org
+Subject: Re: [PATCH 1/4] mm/vma: do not drop the RCU read lock in
+ vma_start_read()
+Message-ID: <ax_iNXG7NLCezZ9v@gremlin>
+References: <20261214022125.150073-1-surenb@google.com>
+ <20261214022125.150073-2-surenb@google.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -67,123 +66,189 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
+Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-Content-Transfer-Encoding: 8bit
-In-Reply-To: <20261214100118.5c33295d@fedora-25.home>
+In-Reply-To: <20261214022125.150073-2-surenb@google.com>
 
-On Mon, Dec 14, 2026 at 10:01:18AM +0100, Boris Brezillon wrote:
-> Hi Liviu,
-> 
-> On Fri, 11 Dec 2026 17:41:44 +0000
-> Liviu Dudau <liviu.dudau@arm.com> wrote:
-> 
-> > On GPUs before v15 the FAULT_ADDRESS information reported when
-> > a SHAREABILITY or CACHEABILITY fault occurs is corrupted and
-> > should not be trusted. Zero the value before printing it.
-> > 
-> > Related to CVE-2025-14818.
-> 
-> Here it says the physical address is disclosed, and the spec seems to
-> confirm that, so it's not really a corruption, more something we don't
-> want to expose through kernel logs.
+On Sun, Dec 13, 2026 at 06:21:22PM -0800, Suren Baghdasaryan wrote:
+> vma_start_read() must be called with the RCU read lock held, but it
+> releases that lock if it fails to lock the VMA. Callers therefore
+> have to track whether they are still inside an RCU read-side critical
+> section depending on the return value, and the two callers compensate
+> in different ways: lock_vma_under_rcu() drops the RCU lock only on
+> success, while lock_next_vma() has to re-acquire it before retrying a
+> detached VMA.
+>
+> The RCU lock was dropped on failure by commit 0b16f8bed19c ("mm: change
+> vma_start_read() to drop RCU lock on failure") because mmdrop() had to be
+> called outside of the RCU read-side critical section. In the current
+> code, the mm is dropped via mmdrop_async(), so this is no longer needed.
+>
+> Make vma_start_read() always keep the RCU read lock locked. This makes
+> the locking simpler. Simplify its users.
+>
+> No functional change intended.
+>
+> Signed-off-by: Suren Baghdasaryan <surenb@google.com>
 
-Yes and no, see below.
+LGTM, so:
 
-> 
-> > 
-> > Signed-off-by: Liviu Dudau <liviu.dudau@arm.com>
-> 
-> We should probably have a Fixes tag here.
+Reviewed-by: Lorenzo Stoakes (ARM) <ljs@kernel.org>
 
-Will add.
+> ---
+>  mm/mmap_lock.c | 49 ++++++++++++++++++-------------------------------
+>  1 file changed, 18 insertions(+), 31 deletions(-)
+>
+> diff --git a/mm/mmap_lock.c b/mm/mmap_lock.c
+> index cadd85b304ea..e2651ebfd689 100644
+> --- a/mm/mmap_lock.c
+> +++ b/mm/mmap_lock.c
+> @@ -220,8 +220,7 @@ static bool vma_seqcount_is_write_locked(unsigned int vma_seq, unsigned int mm_s
+>   * Returns the vma on success, NULL on failure to lock and EAGAIN if vma got
+>   * detached.
+>   *
+> - * IMPORTANT: RCU lock must be held upon entering the function, but upon error
+> - *            IT IS RELEASED. The caller must handle this correctly.
+> + * The RCU read lock must be held by the caller.
+>   */
+>  static struct vm_area_struct *vma_start_read(struct mm_struct *mm,
+>  					     struct vm_area_struct *vma)
+> @@ -241,10 +240,8 @@ static struct vm_area_struct *vma_start_read(struct mm_struct *mm,
+>  	 */
+>  	vma_seq = READ_ONCE(vma->vm_lock_seq);
+>  	mm_seq = READ_ONCE(mm->mm_lock_seq.sequence);
+> -	if (vma_seqcount_is_write_locked(vma_seq, mm_seq)) {
+> -		vma = NULL;
+> -		goto err;
+> -	}
+> +	if (vma_seqcount_is_write_locked(vma_seq, mm_seq))
+> +		return NULL;
+>
+>  	/*
+>  	 * If VM_REFCNT_EXCLUDE_READERS_FLAG is set,
+> @@ -257,8 +254,7 @@ static struct vm_area_struct *vma_start_read(struct mm_struct *mm,
+>  	if (unlikely(!__refcount_inc_not_zero_limited_acquire(&vma->vm_refcnt, &oldcnt,
+>  							      VM_REFCNT_LIMIT))) {
+>  		/* return EAGAIN if vma got detached from under us */
+> -		vma = oldcnt ? NULL : ERR_PTR(-EAGAIN);
+> -		goto err;
+> +		return oldcnt ? NULL : ERR_PTR(-EAGAIN);
+>  	}
+>
+>  	__vma_lockdep_acquire_read(vma);
+> @@ -288,14 +284,9 @@ static struct vm_area_struct *vma_start_read(struct mm_struct *mm,
+>  	mm_seq = raw_read_seqcount(&mm->mm_lock_seq);
+>  	if (unlikely(vma_seqcount_is_write_locked(vma_seq, mm_seq))) {
+>  		vma_refcount_put(vma);
+> -		vma = NULL;
+> -		goto err;
+> +		return NULL;
+>  	}
+>
+> -	return vma;
+> -err:
+> -	rcu_read_unlock();
+> -
+>  	return vma;
+>  err_unstable:
+>  	/*
+> @@ -309,7 +300,6 @@ static struct vm_area_struct *vma_start_read(struct mm_struct *mm,
+>  	mmgrab(other_mm);
+>  	vma_refcount_put(vma);
+>  	mmdrop_async(other_mm);
+> -	rcu_read_unlock();
+>
+>  	return NULL;
+>  }
+> @@ -328,14 +318,13 @@ struct vm_area_struct *lock_vma_under_rcu(struct mm_struct *mm,
+>  	if (!IS_ENABLED(CONFIG_MMU))
+>  		return NULL;
+>  retry:
+> +	/* RCU is only required for the lookup and the lock attempt. */
+>  	rcu_read_lock();
+>  	vma = mas_walk(&mas);
+> -	if (!vma) {
+> -		rcu_read_unlock();
+> -		goto inval;
+> -	}
+> +	if (vma)
+> +		vma = vma_start_read(mm, vma);
+> +	rcu_read_unlock();
+>
+> -	vma = vma_start_read(mm, vma);
+>  	if (IS_ERR_OR_NULL(vma)) {
+>  		/* Check if the VMA got isolated after we found it */
+>  		if (PTR_ERR(vma) == -EAGAIN) {
+> @@ -345,18 +334,18 @@ struct vm_area_struct *lock_vma_under_rcu(struct mm_struct *mm,
+>  			goto retry;
+>  		}
+>
+> -		/* Failed to lock the VMA */
+> +		/* No VMA at this address, or we failed to lock it */
+>  		goto inval;
+>  	}
+> +
+>  	/*
+>  	 * At this point, we have a stable reference to a VMA: The VMA is
+>  	 * locked and we know it hasn't already been isolated.
+>  	 * From here on, we can access the VMA without worrying about which
+>  	 * fields are accessible for RCU readers.
+> +	 *
+> +	 * Check if the vma we locked is the right one.
+>  	 */
+> -	rcu_read_unlock();
+> -
+> -	/* Check if the vma we locked is the right one. */
+>  	if (unlikely(address < vma->vm_start || address >= vma->vm_end)) {
+>  		vma_end_read(vma);
+>  		goto inval;
+> @@ -473,7 +462,6 @@ struct vm_area_struct *lock_next_vma(struct vma_rcu_iter *rvmi,
+>  		if (!vma_rcu_iter_may_have_skipped(rvmi, from_addr, ULONG_MAX))
+>  			return NULL;
+>
+> -		rcu_read_unlock();
+>  		goto fallback;
+>  	}
+>
+> @@ -486,7 +474,6 @@ struct vm_area_struct *lock_next_vma(struct vma_rcu_iter *rvmi,
+>  		 */
+>  		if (PTR_ERR(vma) == -EAGAIN) {
+>  			/* reset to search from the last address */
+> -			rcu_read_lock();
+>  			vma_iter_set(vmi, from_addr);
+>  			goto retry;
+>  		}
+> @@ -496,7 +483,7 @@ struct vm_area_struct *lock_next_vma(struct vma_rcu_iter *rvmi,
+>
+>  	/* Verify the vma is not behind the last search position. */
+>  	if (unlikely(from_addr >= vma->vm_end))
+> -		goto fallback_unlock;
+> +		goto fallback;
+>
+>  	/*
+>  	 * vma can be ahead of the last search position but we need to verify
+> @@ -506,14 +493,14 @@ struct vm_area_struct *lock_next_vma(struct vma_rcu_iter *rvmi,
+>  	 */
+>  	if (from_addr < vma->vm_start &&
+>  	    vma_rcu_iter_may_have_skipped(rvmi, from_addr, vma->vm_start - 1))
+> -		goto fallback_unlock;
+> +		goto fallback;
+>
+>  	return vma;
+>
+> -fallback_unlock:
+> -	rcu_read_unlock();
+> -	vma_end_read(vma);
+>  fallback:
+> +	rcu_read_unlock();
+> +	if (!IS_ERR_OR_NULL(vma))
+> +		vma_end_read(vma);
+>  	vma = lock_next_vma_under_mmap_lock(mm, vmi, from_addr);
+>  	rcu_read_lock();
+>  	/* Reinitialize the iterator after re-entering rcu read section */
+> --
+> 2.56.1.987.g2ec0ab4260-goog
+>
 
-> 
-> > ---
-> >  drivers/gpu/drm/panthor/panthor_gpu.c | 10 +++++++++-
-> >  1 file changed, 9 insertions(+), 1 deletion(-)
-> > 
-> > diff --git a/drivers/gpu/drm/panthor/panthor_gpu.c b/drivers/gpu/drm/panthor/panthor_gpu.c
-> > index d5666264c1fe6..7bc272c1b211e 100644
-> > --- a/drivers/gpu/drm/panthor/panthor_gpu.c
-> > +++ b/drivers/gpu/drm/panthor/panthor_gpu.c
-> > @@ -104,9 +104,17 @@ static void panthor_gpu_irq_handler(struct panthor_irq *pirq, u32 status)
-> >  	if (status & GPU_IRQ_FAULT) {
-> >  		u32 fault_status = gpu_read(gpu->iomem, GPU_FAULT_STATUS);
-> >  		u64 address = gpu_read64(gpu->iomem, GPU_FAULT_ADDR);
-> > +		u32 exception_type = fault_status & 0xFF;
-> >  
-> > +		/*
-> > +		 * For GPU_SHAREABILITY_FAULT and GPU_CACHEABILITY_FAULT
-> > +		 * address data is corrupted and cannot be trusted
-> 
-> It's not so much that they are corrupted, the problem is that this register
-> reflects a physical address instead of a virtual address.
-
-The HW report that started everything said the address data was corrupted.
-
-Both statements are true up to a certain version of the hardware, with the
-older GPUs corrupting the address and existing code exposing the physical
-address data that turns out to be valid from Arch15 onwards.
-
-> 
-> > +		 */
-> > +		if (exception_type == DRM_PANTHOR_EXCEPTION_GPU_SHAREABILITY_FAULT ||
-> > +		    exception_type == DRM_PANTHOR_EXCEPTION_GPU_CACHEABILITY_FAULT)
-> 
-> Hm, it seems that GPU_BUS_FAULT and SYSTEM_SHAREABILITY_FAULT are also
-> exposing a physical addresses. I'd rather make this an opt-in so we don't
-> have more of these "physical address exposed by mistake" situations:
-> 
-> 		u64 va = 0;
-> 
-> 		...
-> 
-> 		switch (exception_type) {
-> 		case TRANSLATION_FAULT_0..TRANSLATION_FAULT_4:
-> 		case PERMISSION_FAULT_0..PERMISSION_FAULT_3:
-> 		case ACCESS_FLAG_0..ACCESS_FLAG_3:
-> 		case ADDRESS_SIZE_FAULT_IN:
-> 		case ADDRESS_SIZE_FAULT_OUT0..ADDRESS_SIZE_FAULT_OUT3:
-> 		case MEMORY_ATTRIBUTE_FAULT_0..MEMORY_ATTRIBUTE_FAULT_3:
-> 			va = gpu_read64(gpu->iomem, GPU_FAULT_ADDR);
-> 			break;
-> 		default:
-> 			break;
-> 		}
-> 
-> 
-> > +			address = 0;
-> 
-> nit: can we add a blank line here.
-
-Will fix in v2.
-
-Thanks for the review!
-
-Best regards,
-Liviu
-
-> 
-> Regards,
-> 
-> Boris
-> 
-> >  		drm_warn(&ptdev->base, "GPU Fault 0x%08x (%s) at 0x%016llx\n",
-> > -			 fault_status, panthor_exception_name(ptdev, fault_status & 0xFF),
-> > +			 fault_status, panthor_exception_name(ptdev, exception_type),
-> >  			 address);
-> >  	}
-> >  	if (status & GPU_IRQ_PROTM_FAULT)
-> 
-> 
-
--- 
-====================
-| I would like to |
-| fix the world,  |
-| but they're not |
-| giving me the   |
- \ source code!  /
-  ---------------
-    ¯\_(ツ)_/¯
+--
+Cheers, Lorenzo
