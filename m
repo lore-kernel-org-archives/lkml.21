@@ -1,58 +1,73 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797259563;
-	b=j0KAWzVeP4u5aER1h1snt1Mx5+W7TIbPEfYIPycIOhpAJwp7A1NSBa9G9pbtpmFn04of
-	 KBMBfm2Qw9IsRvvBBWmlc3fMT3t+ilxK42W3EgT/9iGPEhD+/ClvbDirpu3zcc4w0eL+l
-	 kvV61QwzLxpY+mAMN3sHHy9Pmy6Dtsq3At5hxOCxm01x2vs2U+CL26Q+Rr35w9toCl62g
-	 ji6UKlhtxkErbdMPstzdHY807QkbNb8sQ2sJC5MYLAq2/vXJiqHyRUm2r4dbyl+NJ7tYB
-	 9lA5J4iUYXHi55j1+dHENhICPgZaBazWlJaXJnrPeSh9QDprU4enYv2QS2MpLMTCjKQ==
+	t=1797259569;
+	b=Tq66axbjWAfxNIEgzaBwIkTJTE2oN+rs8GEo1uWflQZb4WAWgSEYPhDOtqaVTNmofjbD
+	 gk3vqqnAyKwp1XCVVts3/47jnSwuj2RC5cSI9A++Pxo6jm6tnmq8Y3Gb+o4rDnxC/5G7V
+	 PJMnu0RhIfB6fK60rAzJ8fLU2OR7Jk4z6CjtraWlm3zVWnELLvIffEBhnK4ph5/WbRnsl
+	 P335kroH5gW5H0PSotiww1Yk9EXg8YPUYdHeA9H7aIYNhgb+nnKs7KC136PbfIzbnrFms
+	 IXb9wWWugAvl9VBRxRN4VY5Tk0+cxd5jFpK9RviaPFcgIVwXTR8rPaURgwnsjIBpNqA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797259563;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 Mail-Followup-To:References:MIME-Version:Content-Type:
-	 Content-Disposition:In-Reply-To;
-	bh=vm+qwR+EhxRGh6dcfVqcsVEwA2tDPHnVjHAHnC4DUJw=;
-	b=YxuSp5329ugI2LOkJWLWyO1HoOuK7WKZrJU1NtG2aH7z0w/D+ds3Fx6mtgcl+WXyVhzY
-	 63SLdGnhVH2aoaU2s4wJE+9qcvLLvNgb6oqF2BBfASnoDd2XtpfqirzJAHC44LEPg4zVc
-	 8EEaUIEQjEV8Vp+XViNchun+ZlQubBU8QH5aTjwzC/O8Kzu/xWgczY3uqMSpbyiDGn/aK
-	 oHJoz7Z5CrBqfnvLfBUYleBt+QlRXidvwUKWi3fCNFYNSNculheKQyjeopaAEHqzJ5Jub
-	 gX6BlD0Y6QWgnI1Mjweo7u36O7CjgBz2xg8Et/Graw8k6TFZn04tYFXtei3OdqgTFNQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797259569;
+	h=Received:DKIM-Signature:Received:Received:X-ME-Sender:
+	 X-ME-Proxy-Cause:X-ME-Proxy:Feedback-ID:Received:X-Mailer:
+	 MIME-Version:Date:From:To:Cc:Message-Id:In-Reply-To:References:
+	 Subject:Content-Type:Content-Transfer-Encoding;
+	bh=o+Gaz/9JiU1blyUSJIuWKZ15DPHBYM8cAD+ZBFZUX+w=;
+	b=QD5dd+eFFedNfFPJllKC4EjBkVsFs5To6MXRwLtvKH+8W9IP/sUwPCXNeTB3C2jK0O18
+	 nub9aOfDqidE6yLbN2o+5fs9lY80014rvicIXVxJv+U2UpJp037820a+FCLi1uwDMav22
+	 xBD09BnsvhN3UqhqmGarfErM0m/8EttOf0frIiTQHWZELh+/gU80qGnamq3GpUmx5vUt1
+	 Ij487MhfnOG18PPg8UXfmXo2SsnWt6pqTAMxPUIVt4xi8+14Kdibm/TSf1OnbSyCFm01T
+	 9NwAgjOyQcxILQpvzXur4m+OviTuxHiWgMfQ4wXwTCihvPWL3vf1unJh6xJe+rh2iFA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=gQpF2qTu;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=g9SKgr91;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with UTF8SMTPS id 1CE07606ADB2;
-	Mon, 14 Dec 2026 14:46:03 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4243D606A68C;
+	Mon, 14 Dec 2026 14:46:09 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=gQpF2qTu
-Received: by smtp.kernel.org (Postfix) with UTF8SMTPSA id 7843E1F00936;
-	Mon, 14 Dec 2026 14:46:02 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=g9SKgr91
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 42E6F1F01563;
+	Mon, 14 Dec 2026 14:46:07 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797259563;
-	bh=vm+qwR+EhxRGh6dcfVqcsVEwA2tDPHnVjHAHnC4DUJw=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=gQpF2qTuB3n2L9ugwBz1vGtFMZHLEX4dFW2h9BPLgNFp5zrqP8kUuyXi3boW7MmuM
-	 79m/ugIeB3cNXu2331a1/x8GkQlgo+J1FDVe61T0nrSDXZ9liyYD9Lc43qccbGfTNS
-	 vXdEWRJ/QlTLKVCTtuZUu3mJa0GY9cWcKlGNJQB21E/8VgKKyRQo27S5v3iJMbOhjn
-	 Q1ZqQiQeOJLrwv78GKbn1e/OU6QFNSwDKFf3T+pIL8bozdNMhAC+UlcJRXxJ51pm2h
-	 q3mWgTC3ibSYsyYw33L8/QEpew1udoQn6yDDnBAFib58QRkwOHJuX8djusI6oldcjY
-	 T57kVvK1HoRSg==
-Date: Mon, 14 Dec 2026 15:41:55 +0100
-From: Nicolas Schier <nsc@kernel.org>
-To: Hamdy Abou El Anein <info@daylightlinux.ch>
-Cc: nathan@kernel.org, linux-kbuild@vger.kernel.org,
-	linux-kernel@vger.kernel.org, rdunlap@infradead.org,
-	breno3011alves@gmail.com
-Subject: Re: [PATCH] scripts: checkversion: match complete version macro names
-Message-ID: <ayAAM2Do-9riQwYG@levanger>
-Mail-Followup-To: Nicolas Schier <nsc@kernel.org>,
-	Hamdy Abou El Anein <info@daylightlinux.ch>, nathan@kernel.org,
-	linux-kbuild@vger.kernel.org, linux-kernel@vger.kernel.org,
-	rdunlap@infradead.org, breno3011alves@gmail.com
-References: <20261201221029.16263-1-info@daylightlinux.ch>
+	s=k20260515; t=1797259568;
+	bh=o+Gaz/9JiU1blyUSJIuWKZ15DPHBYM8cAD+ZBFZUX+w=;
+	h=Date:From:To:Cc:In-Reply-To:References:Subject;
+	b=g9SKgr91v9/y9X6XJmMwL5QUD6OOKU7EFaPXcCMwKoBj4tJineXL/7aEzZCO0HwkI
+	 LZDMwty+90ic9sVctYSsgg3ri4mxTiT7043HioPcD38Xl6AJ/sKzQ+1QhJroU8V4Pd
+	 ZxccHmso/gxyTQ2aoEAgzmspTh6ZdQB5JMeFuOQqOSxBx3WSCR5hcwyjeU32yqAHyX
+	 vT/OU5Cbpvdet3KdMbpL5ViDnVhgp+TS6TdCbCjN2PgM6KLTzNjy9dREtrFKgpCcF5
+	 eMyRVagyJeXSeB48I58+9jMEr2NjRKwnGc+W+88U7mIi1Fs8CZPuLU2mFGvODA99rS
+	 KJTncpmk/eu0w==
+Received: from ams-compute-02.internal (ams-compute-02.internal [10.64.2.62])
+	by mailfauth.ams.internal (Postfix) with ESMTP id 7B7C0198003A;
+	Mon, 14 Dec 2026 09:46:05 -0500 (EST)
+Received: from ams-imap-11 ([10.64.2.31])
+  by ams-compute-02.internal (MEProxy); Mon, 14 Dec 2026 09:46:05 -0500
+X-ME-Sender: <xms:KgEga_ieqP0pYbOzRRmoszKT8Ul4YQ45ENcxzxsfWW6FtR3yq5oasg>
+    <xme:KgEga21TzfcnkphwQONRSszWR1KO6rIORfdfputCD3yQj187V6g2unWP13AzQUdNv
+    C6rK_g-JAT3GSw6dJ_qpHoD9JDgvLNoblBWXBPPxtVeaEY0ujGqCWJl>
+X-ME-Proxy-Cause: dmFkZTEdips3GUyrvv9ORNSnB8eagLTvSBO/aoGMt7z7o+9UEcENhpS0YdqtxidYzur02K
+    h0ZbbMrcprXNi7iTQypfyxniWmkKcYSIXbt6rDOfsTs9qr/96EbzRJcgccGpTF9+k+uclS
+    Qc1C9/r6pMtNk6djQWA6U+WJx9KYv9qD+2AlYYEFSZKVm2tqjeOYEBP0g4Oe5LREcid2f6
+    6DYb43J02eoCINfniYvy2NTKtYELyy6eDovmy6Mmq6RWHnQDvqZZPu3YiUnJI7OWDn7R2V
+    ZbqsRoEMqrZABeXnzoINfP3H1J57mcMyB2laDSgBe729EqeLtupREHcwUcZaRC2a688ITp
+    NVCGTp3Oa2rV//wrDy42O9NVlqIdhDSsmzuNEHlVLCFzpq8zuntOosZM3Q9+G+czmf/QXz
+    oCocSr0aqKMBG/PT5JkIPBOiswzTcb1qudTYnX6NDJnrmG47wFM0VEPGWNZr3H4eKg+Xzl
+    9rQpuVq6RomSu/cUtN72KLjRY16PHg1Iq3PNJJDaAL9kdBQzMXYMd/JdCVkNe7Y553mEbg
+    wdmTBY8syu1MddwdUbvH92WwIxfl+SB80UlH68wV0KSRWj5NaLYFPIaCNQGURoCrncl8n2
+    pDpCXyhH4f4BFughzY/VECWCxIaYdK4KAJ8pLssil7h+m6UlVPDhstbcH8gw
+X-ME-Proxy: <xmx:LQEga8JEmi5a646rdhOjUPzY7-ln01JImKzZb2wmI9qrcfEyo7BiFA>
+    <xmx:LQEga0FJRBRifTkNAdFQagllPZFUu2vACJfLuAzN7QkojYRaZk1d-g>
+    <xmx:LQEgaz6gdfb-WPCCN78eYur7vtT6nR0Pz9dn1u2vtl9VXzI1oadbfQ>
+    <xmx:LQEga_1LGDBHcFUKilM4FIHSBfKUfCS_8KHhkJGR2lBLtZwjl44mOw>
+    <xmx:LQEga_j6yHNgdi8o2uLVzZEm3F6QBPw6mwXFlSyHlV5NPODuUbG8m1E3>
+Feedback-ID: ice86485a:Fastmail
+Received: by mailuser.ams.internal (Postfix, from userid 501)
+	id 5A881F80096; Mon, 14 Dec 2026 09:46:02 -0500 (EST)
+X-Mailer: MessagingEngine.com Webmail Interface
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -62,86 +77,38 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: multipart/signed; micalg=pgp-sha512;
-	protocol="application/pgp-signature"; boundary="yYLtWAOZl3fqnlYU"
-Content-Disposition: inline
-In-Reply-To: <20261201221029.16263-1-info@daylightlinux.ch>
+Date: Mon, 14 Dec 2026 15:45:42 +0100
+From: "Ard Biesheuvel" <ardb@kernel.org>
+To: "Josh Poimboeuf" <jpoimboe@kernel.org>, x86@kernel.org,
+ "Jason A . Donenfeld" <Jason@zx2c4.com>, "Eric Biggers" <ebiggers@kernel.org>
+Cc: linux-kernel@vger.kernel.org, live-patching@vger.kernel.org,
+ "Peter Zijlstra" <peterz@infradead.org>,
+ "Joe Lawrence" <joe.lawrence@redhat.com>, "Song Liu" <song@kernel.org>,
+ "Catalin Marinas" <catalin.marinas@arm.com>, "Will Deacon" <will@kernel.org>,
+ linux-arm-kernel@lists.infradead.org, "Mark Rutland" <mark.rutland@arm.com>,
+ "Nathan Chancellor" <nathan@kernel.org>, "Nicolas Schier" <nsc@kernel.org>,
+ "Herbert Xu" <herbert@gondor.apana.org.au>,
+ "Miroslav Benes" <mbenes@suse.cz>, "Petr Mladek" <pmladek@suse.com>
+Message-Id: <a2b79957-bcbf-4889-9899-25cc82bcb995@app.fastmail.com>
+In-Reply-To: <5e4da3da-62f8-40db-9995-a54c28217795@app.fastmail.com>
+References: <cover.1797232818.git.jpoimboe@kernel.org>
+ <3485a8b7230a5d23eb51d1c3884085161be1be80.1797232818.git.jpoimboe@kernel.org>
+ <5e4da3da-62f8-40db-9995-a54c28217795@app.fastmail.com>
+Subject: Re: [PATCH v5 09/22] crypto: arm64: Move data to .rodata
+Content-Type: text/plain
+Content-Transfer-Encoding: 7bit
 
 
---yYLtWAOZl3fqnlYU
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-Content-Transfer-Encoding: quoted-printable
+On Mon, 14 Dec 2026, at 13:14, Ard Biesheuvel wrote:
+...
+> However, I do agree that explicitly putting data in a code section
+> like this driver does is something that should be avoided, for the
+> mere reason that it does not *need* to be there (and who knows
+> which instructions those SHA constants disassemble to).
+>
 
-On Tue, Dec 01, 2026 at 11:10:29PM +0100, Hamdy Abou El Anein wrote:
-> The version macro checks match substrings of unrelated identifiers.
-> For example, MY_LINUX_VERSION_CODE and KERNEL_VERSION_EXTRA are
-> mistaken for macros from linux/version.h. Also, the non-word
-> character required before KERNEL_VERSION prevents detection at the
-> start of a line.
->=20
-> Use word boundaries around the complete set of version macro names
-> to avoid these false positives and detect uses at the start of a line.
->=20
-> Tested with all five version macros, longer unrelated identifiers,
-> a macro at the start of a line, unused and needed includes, and
-> existing comment and string handling.
->=20
-> AI assistance: ChatGPT identified the issue, prepared the fix and
-> commit message, and ran local regression tests.
+The flipside of course is that .S files that do require data objects in
+.text sections must emit those mapping symbols too, and the SHA-2 code
+fails to do so today. But there may be valid reasons for the compiler
+to mix code and data like this, and that should remain allowed.
 
-Is this a real issue right now?  Do we have 'MY_LINUX_VERSION_CODE' or
-'KERNEL_VERSION_EXTRA' in any Linux C or rust file?
-
-Please, do not run AI to find new issues that might hypothetically
-appear as this kills time for fixing known real issues.  Iff you touch
-checkversion.pl for some other reason, such fixes are very welcome as
-part of a small patch series.
-
->=20
-> Signed-off-by: Hamdy Abou El Anein <info@daylightlinux.ch>
-> ---
->  scripts/checkversion.pl | 4 +---
->  1 file changed, 1 insertion(+), 3 deletions(-)
->=20
-> diff --git a/scripts/checkversion.pl b/scripts/checkversion.pl
-> index 94cd49eff605..3685f080f69e 100755
-> --- a/scripts/checkversion.pl
-> +++ b/scripts/checkversion.pl
-> @@ -44,9 +44,7 @@ foreach my $file (@ARGV) {
-> =20
->  	# Look for uses: LINUX_VERSION_CODE, KERNEL_VERSION,
->  	# LINUX_VERSION_MAJOR, LINUX_VERSION_PATCHLEVEL, LINUX_VERSION_SUBLEVEL
-> -	if (($_ =3D~ /LINUX_VERSION_CODE/) || ($_ =3D~ /\WKERNEL_VERSION/) ||
-> -	    ($_ =3D~ /LINUX_VERSION_MAJOR/) || ($_ =3D~ /LINUX_VERSION_PATCHLEV=
-EL/) ||
-> -	    ($_ =3D~ /LINUX_VERSION_SUBLEVEL/)) {
-> +	if (m/\b(?:KERNEL_VERSION|LINUX_VERSION_(?:CODE|MAJOR|PATCHLEVEL|SUBLEV=
-EL))\b/) {
-
-Reviewed-by: Nicolas Schier <nsc@kernel.org>
-
---=20
-Nicolas
-
---yYLtWAOZl3fqnlYU
-Content-Type: application/pgp-signature; name="signature.asc"
-
------BEGIN PGP SIGNATURE-----
-
-iQIzBAABCgAdFiEEh0E3p4c3JKeBvsLGB1IKcBYmEmkFAmsgADMACgkQB1IKcBYm
-Eml3eg/7BJXX5RqAEjkNk3Kbc4xXSvf3FLBbjGg/5OSf5KSGhzx44Vf4jdy2EIih
-o9e4/LVFxMGs/ciCb2Oru3+JtUYGlZwbmFYEOrsZ3uGzxp+LSG/u09AWHVr45/A1
-cIL8+0hoyJ1D+yFN04SLlXtOkrWGQURtaNVCsDtd2Zh2wz9zvz614K7IneQb0qEC
-U4NMaPK1TJzg+dwGZMtbnCAYGii5BDR6Bj1Hb1zExKEEKSTUDfKoGVfXsL1iJSA6
-3GqgFCT7r+hQQDCW17tmHH6qKSQI1nBZ11dsagCWOAT99XUGQnJzju8SpkOB+sYn
-hMeTl9RhwJL6ArKgzlJuP/Z6r6GIn4clOSaXcsbALc2SHpOHL+PDt1FFz6777gfH
-v4cbwTSjZZbYqwAWaP0rZP0+k6zjO+MpR2R05vAtuHW811XALqbE+uZFwuWVnUyy
-9NJbMMzhiqPrzNTpZak4p4JGwXy9XubdQP8cqdHUWFOGPAi8SPtxTgIFscl9FV/a
-C+fvsuUqoZcEJGc+rj6oScKYVrBJBJgSySX9lh75YjyTfMc9mxCpyqK3cght7VW5
-pdk2a6FCo1i9oPIcAL9XrwDt8WLAIPi2jEkBsGq8LvTZB774T6CxT6kCtEbFBAvG
-CGMeEZi7focjzmil5z6NiAE+1Wmp7gw/9ziHLxFXS4nP909GUSI=
-=ar4Y
------END PGP SIGNATURE-----
-
---yYLtWAOZl3fqnlYU--
