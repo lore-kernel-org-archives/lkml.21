@@ -1,73 +1,73 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.161.69
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.160.71
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797273020;
-	b=D4DkAUtnNfRyjohlW20v3SsvBCHzzNM5Xr/yaoXrWEWUgdB93+LB7Au6KmFQZYUTi45h
-	 TFRYS6KO5fXSTV7s5IBRfTqV5XloAb99pgp61ZVwxRKj7MRaJ7gyJZW88yozXaex+YbpB
-	 KhkaWpl9LpkBrcpF46MoPf5fJnqcI4Zb9xMmeQzRMQi4un5sxMIDN1lo11svFQN4mzvPq
-	 x0Hv4OqJzPsQl5kYcBOdkel9zZUzMh1x4aW6mTSmC5zIY6PRwcPn46pPnsZFG6bwvuES2
-	 7URh4Z0mIEApyt3kXTkNHjFFg5XibQ5OP8jy1isAzqkSGt+Us8QCKjgHqhO/eM3Vbiw==
+	t=1797273022;
+	b=d6uLM0IuolzU612oGXTgF/uacUaOxfRA3ZXFYnS31+p7OOcrvVqIkknLmNA6Bhbri4yw
+	 76sGvVpo98UxS3pqLyaVaeP1WVFnNxbkDsjcrZ8tArNaplAzLLXMGBogcEEMKbupPWFpO
+	 zZ/yAt6PugcFJAVjVpyKjibUSX/IJi5sG86ToHeS3xv4RmQLBVPx/PR9qKzyMt9JIjGpQ
+	 /kX9Lrgx4JvkUQsZ53YmhLJfPxYau1GEpjl8+HD6/sY11PNQmickfBWO38hkCnMuBcqZ3
+	 BA8rQqSGotNOcsivnCzV91XObh+434YJJl7yC4tu4nBeksHmKykGVYrRHqLRUJRcN+Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797273020;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797273022;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Gm-Message-State:X-Received:Date:In-Reply-To:Mime-Version:
 	 References:X-Mailer:Message-ID:Subject:From:To:Cc:Content-Type;
-	bh=Lq87xFdEs3/WbNEyfx8WlWUghz/IL8dTZ2gtPa9j4nU=;
-	b=ANkOECbW/OHL1A9ZsTdK3loKZ8ojg67Hl8ZL/kzHFeJ3UGNSfoNNNrISYBK2CLeoH2ro
-	 REJVZExCsJAk26fXN4es9E3eW8wkgG+26WGvjqARzJor/NTL693aHT4lMQ61hBCqrW5WE
-	 1R7hpLqffcFzb2OvKBd1EBxZaP9n/FPIVwsGsIdOXUJPpJEXo9KcIBvJ8Nst2AhYdzYbF
-	 Cr1r7TurlTrl3R1wBfvf1Rx7PS2E/EXcpa17kFumf/Zfd2XmxiWvv5CrcOZlnl+WKQMqy
-	 3FCYyNCvIG+skyUdqkmdfPz1KV5FvMfEFkK8frU7QCGBjTDu6CRFrFDXYzNqO1D7wxg==
+	bh=oORGCqsMn6RkvxkMgPbggScwPZzfsG9agiUtbYbL2hU=;
+	b=iDF/yaqxyESWLXKy1EW0Z+G1YSd9F+xY0pFuT6ivLUgviUQTgdbRg5nmUicadIwu897L
+	 TujbXePl6OxeT+rZIkZFY7gyTsgYMxgU/GnV7Z7rgyiAMFrmdW4IRpuZM29Nfhv0j2Fa9
+	 laXkBhWjFXqK1A3aqFKP9wevOaZ16D1WdDOjkr1RgpiAgY/ivA28nF57vjStOpd9Aq9bw
+	 /qhiq++iUsGoX8S+F4jA5X6Hs571vNXoOg082CDaVzO649i8df6LpjVg23Py98YZdl4Fj
+	 IK3YjUFVIr+qxFr1agQe3UiKA3K/nW18MabPh5gVqtuwVZ+6+9XGnPC62OlRQhrX/Wg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=google.com;
 	spf=pass smtp.mailfrom=flex--dmatlack.bounces.google.com;
-	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=oaFTKl3Y;
-	arc=none smtp.remote-ip=209.85.161.69
-Received: from mail-oo1-f69.google.com (mail-oo1-f69.google.com [209.85.161.69])
+	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=aTBQDh3R;
+	arc=none smtp.remote-ip=209.85.160.71
+Received: from mail-oa1-f71.google.com (mail-oa1-f71.google.com [209.85.160.71])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7A2FA606A68E
-	for <linux-kernel@vger.kernel.org>; Mon, 14 Dec 2026 18:30:20 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7A2FA606A68E
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8CB9A606A6AD
+	for <linux-kernel@vger.kernel.org>; Mon, 14 Dec 2026 18:30:21 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8CB9A606A6AD
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=flex--dmatlack.bounces.google.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=oaFTKl3Y
-Received: by mail-oo1-f69.google.com with SMTP id 006d021491bc7-71be335b7b9so4303916eaf.0
-        for <linux-kernel@vger.kernel.org>; Mon, 14 Dec 2026 10:30:20 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=aTBQDh3R
+Received: by mail-oa1-f71.google.com with SMTP id 586e51a60fabf-4c89a0f0972so1832641fac.3
+        for <linux-kernel@vger.kernel.org>; Mon, 14 Dec 2026 10:30:21 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=google.com; s=20260707; t=1797273019; x=1797877819; darn=vger.kernel.org;
+        d=google.com; s=20260707; t=1797273021; x=1797877821; darn=vger.kernel.org;
         h=content-type:cc:to:from:subject:message-id:references:mime-version
          :in-reply-to:date:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=Lq87xFdEs3/WbNEyfx8WlWUghz/IL8dTZ2gtPa9j4nU=;
-        b=oaFTKl3Y0Ej+e2ujvvuNQ1/oIledcmAks/oKmkE6nC+SLN3ZMt8yFPycvJ5oNjJaqO
-         DJ3uSo7MQj/6GwkqOjO9NqDFOfWaENV7pi7880nw1kLFXVWQBJMIW45q/0fuRXC4Djzi
-         7lKO0mrzBFa20NhVEAYncEtIvioZZlP4F/7ZpYUtEq5NXk8HDErvkQWfV/M/r8e6LGfT
-         gC6GUFtG5SACl9EWJFTfaHcl2CR5VEQ8Cl7FudVWPrKg8Z6NLdjv7D5QO64kCdM5fTKF
-         /K9+IiVVbx80qxGsBPh3cATvpmgySdaEbaxpz79YhXJFhR1bkba+efhSSUfYvR1kUL/J
-         XFHA==
+        bh=oORGCqsMn6RkvxkMgPbggScwPZzfsG9agiUtbYbL2hU=;
+        b=aTBQDh3Rd+x9elFRZo/xVwEX6gIAkUkNnYregtq1Am1vLDzJMYhjuOtu0jyLWCUfW/
+         jnHnW62Hb8itafX/aCYJhqyIpUzjzoxB3FvJijAEccCAVrU3JMU2F8rhaM54t7lNMRtz
+         og4rX2fDyCgmgaeeCJiLc8Nqt+b2Q4p5xPPL/WJG0B+4rfSfxJzEkrIIX1YS1zwnjN3C
+         Ftg7vQa7rwe+5yJ4Pe6+18h6T1P7QNZT57a29VRXJnp4KE1JAW5IxSio5ily800MeOz6
+         2WFpNyM/17z68Ue0CdJfrqp1tRY7mmnSiWWPCKrO2gtHWGcNEL+8x3yKnn+5Y0xqL/Xe
+         85MA==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797273019; x=1797877819;
+        d=1e100.net; s=20260707; t=1797273021; x=1797877821;
         h=content-type:cc:to:from:subject:message-id:references:mime-version
          :in-reply-to:date:x-gm-message-state:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=Lq87xFdEs3/WbNEyfx8WlWUghz/IL8dTZ2gtPa9j4nU=;
-        b=NOVjmcZI+xSBMHQLTf8dvep+AmJewA3+qabTyj2FNcjX31THLfdENau+m7BToz36++
-         0kYGqj8VhMo4DAwLFJH0UKYSQ+s/xSJyyPFIKH1IACoR2080Kqpxk3ZdtRzrWr/dPWA5
-         4mAAiGWWq4yP0Y9XSPhV6JrAXoHJ0kl4CeMGedYOT5TQePxpBxLIybGw6aDr3sBkwKsE
-         0IZ4P4WRMQhEJGqOWClC+lwE7W/72/r4tvu/6v4+jnybW0VXNJ+mmdv3y7iKZ/Z+9ADr
-         S569j+fHh4nqigSS7BJ0X3c0Bc3r7Xob96enCwqqKTjasCFqNSFS1Zsnzk096dQYdLmR
-         5lSQ==
-X-Gm-Message-State: APuU4Z9PSaD2Ca2HOFdUwHf3+orT413Gqni+MCcKQ9THIVr+VxHI8veG
-	p/xGfUkxRYtf/9P45VKzE6hmI86lKJ1iSq7WiWLrb+2FhGgRD+Acn9N0zP+pGNyFgD41oTjaXcg
-	mK/sMPZkgPjB8586EetMgDD2xISf4fLHRLJu7AR9+nJ/WC7Jm0luxtMEkQNePTfRfAlISsD3t71
-	aLaL/gfjs6JI1yfmbyNklWAavE6QYRNllI1/+ZHA+b29DCLon4rRwPSEg=
-X-Received: from jafm13-n1.prod.google.com ([2002:a05:6638:8c4d:10b0:624:4cc5:bbac])
+        bh=oORGCqsMn6RkvxkMgPbggScwPZzfsG9agiUtbYbL2hU=;
+        b=IvOYHkj+tqEEXdZJFPudHUY42fxQygKyRyDJcnkQUr3XEXm852Os/K+QP0uI6atPJ7
+         sOFgo7nkJBnCH2K0y08cO42r58Tz3YU3YqTXwpYKV2xHSsZQInOy0Qi+WKl35oGBu9sO
+         bb/DDmcrEsEO8wUjCic/XudJjVQu8fCBJXoxIsLEfTMZq8ySEGcHGXxTt2uOyuiZ/Sss
+         euf+aYWrC7IPeivFztlmusRCmw+zLt/iucp0CVue4Nuue0t21ScmhCFrV889JpSZeEJB
+         zzEF+a8VOaADOnmHoFJmPqEMmrEJFbGW8l3SQx/9SHqaUSc9E0kqNg86brWZatvyUyxD
+         KIFA==
+X-Gm-Message-State: APuU4Z9sDv8mWOSheGrXoEAcS68wx4E+evVlB4b5PqZ/7zIApqQg8n0Y
+	IC/W88bE/GF5KtjoS7MTBNinN2PKrWey6bmF4Ksa+sGn55WBmFTtiHQnUdEeai8hIRHBj0kb0Wv
+	rGfv9ffO9Fe17OdmBZhPuUrCYWRyJssl1TvoSvQ76sKTKxZhXYTTcPY5YRIBBwpqnZUzGD/DTHa
+	zK27PlN8tyc5PtfYmmnE3JtUeOodfw3UoerxcbPQuJLphkmBWInGcABk4=
+X-Received: from iong16.prod.google.com ([2002:a5d:8c90:0:b0:9b6:e72f:c47b])
  (user=dmatlack job=prod-delivery.src-stubby-dispatcher) by
- 2002:a05:6820:1693:b0:71a:e0bd:ad07 with SMTP id 006d021491bc7-71c623d2cbbmr7093668eaf.42.1797273019010;
- Mon, 14 Dec 2026 10:30:19 -0800 (PST)
-Date: Mon, 14 Dec 2026 18:29:21 +0000
+ 2002:a05:6820:6ae1:b0:71b:7a3f:4afb with SMTP id 006d021491bc7-71c623f6943mr6488548eaf.71.1797273020234;
+ Mon, 14 Dec 2026 10:30:20 -0800 (PST)
+Date: Mon, 14 Dec 2026 18:29:22 +0000
 In-Reply-To: <20261214182938.3188494-1-dmatlack@google.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
@@ -80,9 +80,8 @@ Precedence: list
 Mime-Version: 1.0
 References: <20261214182938.3188494-1-dmatlack@google.com>
 X-Mailer: git-send-email 2.56.1.987.g2ec0ab4260-goog
-Message-ID: <20261214182938.3188494-3-dmatlack@google.com>
-Subject: [PATCH v2 02/18] selftests/liveupdate: Exit with KSFT_SKIP when
- vmtest.sh skips a test
+Message-ID: <20261214182938.3188494-4-dmatlack@google.com>
+Subject: [PATCH v2 03/18] selftests/liveupdate: Build objects in $(OUTPUT)
 From: David Matlack <dmatlack@google.com>
 To: linux-kernel@vger.kernel.org, linux-kselftest@vger.kernel.org, 
 	linux-pci@vger.kernel.org, linux-riscv@lists.infradead.org, 
@@ -99,45 +98,39 @@ Cc: Albert Ou <aou@eecs.berkeley.edu>, Alexandre Ghiti <alex@ghiti.fr>,
 	Vipin Sharma <vipinsh@google.com>
 Content-Type: text/plain; charset="UTF-8"
 
-Exit vmtest.sh with KSFT_SKIP when a test is skipped, so that
-run-vmtests.sh reports it as skipped rather than passed.
+Build the objects of the test programs in $(OUTPUT), next to the
+programs, rather than in the source directory.
 
-skip() exits with KSFT_SKIP, but the EXIT trap then calls
-ktap_finished(), which exits with KSFT_PASS since every planned test
-either passed or was skipped.
+The programs depend on %.o, which is relative to the source directory,
+so make builds the objects there with its implicit rule even when
+building with O= or OUTPUT=. Make the programs depend on
+$(OUTPUT)/%.o instead, and add an explicit rule for it that also
+creates the object's directory, so that programs can live in
+subdirectories.
 
-Fixes: 89dd1421c554 ("selftests/liveupdate: add end to end test infrastructure and scripts")
 Signed-off-by: David Matlack <dmatlack@google.com>
 Reviewed-by: Pasha Tatashin <tatashin@kernel.org>
 ---
- tools/testing/selftests/liveupdate/vmtest.sh | 8 ++++++++
- 1 file changed, 8 insertions(+)
+ tools/testing/selftests/liveupdate/Makefile | 6 +++++-
+ 1 file changed, 5 insertions(+), 1 deletion(-)
 
-diff --git a/tools/testing/selftests/liveupdate/vmtest.sh b/tools/testing/selftests/liveupdate/vmtest.sh
-index 70a8d978077a..6cbee44cd27e 100755
---- a/tools/testing/selftests/liveupdate/vmtest.sh
-+++ b/tools/testing/selftests/liveupdate/vmtest.sh
-@@ -50,12 +50,20 @@ EOF
- }
+diff --git a/tools/testing/selftests/liveupdate/Makefile b/tools/testing/selftests/liveupdate/Makefile
+index 634211c66652..31517a07f531 100644
+--- a/tools/testing/selftests/liveupdate/Makefile
++++ b/tools/testing/selftests/liveupdate/Makefile
+@@ -23,7 +23,11 @@ TEST_DEP_FILES := $(patsubst %.o, %.d, $(LIBLIVEUPDATE_O))
+ TEST_DEP_FILES += $(patsubst %.o, %.d, $(TEST_O))
+ -include $(TEST_DEP_FILES)
  
- function cleanup() {
-+	local exit_code=$?
+-$(TEST_GEN_PROGS) $(TEST_GEN_PROGS_EXTENDED): $(OUTPUT)/%: %.o $(LIBLIVEUPDATE_O)
++$(TEST_O): $(OUTPUT)/%.o: %.c
++	$(Q)mkdir -p $(@D)
++	$(CC) $(CFLAGS) $(CPPFLAGS) $(TARGET_ARCH) -c $< -o $@
 +
- 	if [ "$KEEP_WORKSPACE" -eq 1 ]; then
- 		echo "# Workspace preserved at: $workspace_dir"
- 	else
- 		rm -fr "$workspace_dir"
- 	fi
++$(TEST_GEN_PROGS) $(TEST_GEN_PROGS_EXTENDED): $(OUTPUT)/%: $(OUTPUT)/%.o $(LIBLIVEUPDATE_O)
+ 	$(CC) $(CFLAGS) $(CPPFLAGS) $(LDFLAGS) $(TARGET_ARCH) $< $(LIBLIVEUPDATE_O) $(LDLIBS) -o $@
  
-+	# ktap_finished() exits with KSFT_PASS for skipped tests
-+	if [ "$exit_code" -eq "$KSFT_SKIP" ]; then
-+		ktap_print_totals
-+		exit "$KSFT_SKIP"
-+	fi
-+
- 	ktap_finished
- }
- 
+ EXTRA_CLEAN += $(TEST_O)
 -- 
 2.56.1.987.g2ec0ab4260-goog
 
