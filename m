@@ -1,47 +1,79 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797267447;
-	b=n2npvThvHk2Ta1E5QtrT8dCgUlv1mbqC2tZlK96V/8hmjN0AfzQD/NkuOEWl7pMzc1ry
-	 cc+sk3Hn2/5cD57BDhlwdvPaORiBhyO12UH8VWm3EUog6kZr9h/uDYu+IMih68BPaXniP
-	 1rCRckTSt5KOrmxf/wu7HW9o/vQmQQ765IPyxPnaacQG/j3IytZ+A1DYjcMDazwyQ4JfU
-	 87IeShMK1OUd76e41BStElpJeXW9KpnRZBqUEvNhWnZdyOL51Lxum1eVv0tPsjfFzFYXs
-	 I7uy4e3L+lDrQNKdIk5/XZZkeR9eAlrdvpKvrHxbkujckLCyPvch9ixzShLjvW7B4jg==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797267447;
-	h=Received:DKIM-Signature:Message-ID:Date:MIME-Version:User-Agent:
-	 Subject:To:Cc:References:From:Content-Language:Autocrypt:In-Reply-To:
-	 Content-Type:Content-Transfer-Encoding;
-	bh=5VuFoluS1WSSMcaAdVmFzupebNCBgeTts/8PbQCh7n4=;
-	b=YX86krhAhVzAgbsmfnslTNWguGz5bfaz3EXhqifeoQ369PjOJU33NmH6mEp/0aXyCfkD
-	 rQxOOgCbebwcZ6DuLUEa8YJ9pKm87KC7i10TdvzmsXJBLIQcyPJTxFUmz54l5jyYjW8X3
-	 7Z7YJRH67T319woDBHOeVQJw8nSLfjcsQe4ZzoI+cNFRNLq1j9DAbh5I0E/9QO8JfVPnQ
-	 Q4/QaOpZ3/gOzPC9EnlZdvGgkJ3WbsReu6aHh1ov6rRiSEiCxEgvd03RNPtGvYL/020Vz
-	 w3kOaECKlftfzVmzUOUQdWW3YJSQSUQIkRcSDtJRTxSTUIcdwnEx7qHOmdv9QEWqRBA==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=i9y3DeKc;
-	arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1797267445;
+	b=IynrEHIr66yZEICmMOtzGmyhCigkeeEI5s04alV4Cxl6QSueQrb6Tad7VXrgWskGocFh
+	 0cAnkC8yeXYg/eSCJ2ym95TmsWYCqbBS3wy9YhBGrov1/xl07ehDDFjHK/xMdO7zIQmd/
+	 mUsl5HpXKOv0kOFxajOBBVQleVeM6lvEoRKI2jOtqJTr+MWxxV09KvZY7G+RbxXhnYtWw
+	 Hr0gufvf+Qj1oXESJHKXkphhpU14RGfQUFp67FSWgZqKBJRUN3pGsZwX2Objlz/kvq/Ww
+	 ESRoYvo+e3jMnis3IOJY9sC/I7pp1ThFGtVMITCTUWEvcA0OTTtsspc7dwCPUBH398w==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797267445;
+	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
+	 Content-Type:Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=GGygBqahhgp9TCS7VFoV+aURBFwtOEdP1ovalPDyC3c=;
+	b=32jyNCykpW88U4eIFLBZ0V4UYyCzWoEafwd8CjqFWGsBiP7h+QWshtAZPNSjwscqs3o7
+	 K+JBm8nMN5x76s2qxzVJvORDfLmBTyt97RKqwscKtp5lmplFXrFF0dH+H6Xf3sf+EJCi8
+	 6O/W5D0L7bfIxp7VWl8L9IfglASDpRlwky2STrKARC9FLj918MOmyc/D7q0Qn37pcMQdp
+	 8C7dlfoXFJtOmMYgD16yGptPYyj85Dj6wcyjod5gu52RyCiFuiXQzNDJWUivN1oi0LQtj
+	 VQDraz5ZLqNY5i6joar1FgjHergyoJdijtmE/TaRwWB5NEEFHzqOCRl/FX0K5TEDgNw==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=LwZlwZbn;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8AA85606A687;
-	Mon, 14 Dec 2026 16:57:27 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3BF44606A684;
+	Mon, 14 Dec 2026 16:57:25 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=i9y3DeKc
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id D24AD1F00936;
-	Mon, 14 Dec 2026 16:57:22 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=LwZlwZbn
+Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
+ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
+	t=1797267444;
+	b=QdeRGVQ5GgR9oUSpq9e+T5TCIO93nzr8ndp1V8KazzqFsZ2A5iPrQZavLisyxraiqHvl
+	 PGAzKBlcNGMhHKZLIYu/Y/Kd3cZZJVZ52VvLLfrzLZGvrTEVc3YaBSkQUdHjNJ28Rw6Il
+	 P05enOGLF0NSUvQHMFUB0NFEj+LpWlnHFjSzlwzNBPcNk6OoiCbmbdC/QQu7c9n9ddDQV
+	 LSCTgoxLCz7Om9VeSsXH4eMSXZjDUElvLErOo/XIATJJfm2fKvGjKrZEezTD7sH6AUEb5
+	 ucheiNBuSp0ZiaabhHzu8jY5Htr2NfOLLnZCxdoDxArsL53uyt1RyAD0V+ps3dbUgjQ==
+ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
+	c=relaxed/relaxed; t=1797267444;
+	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
+	 Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=GGygBqahhgp9TCS7VFoV+aURBFwtOEdP1ovalPDyC3c=;
+	b=bnbEJMJjot0nRpSctV0q7vYWlI7xXflc0I0RGYGETwmUbP+lBrkdpm6k4Xy+etKQ1UQT
+	 Dp3F6r6tV7Q6sZms1QH8MhJJOGmXnkDjKT6IUjfbFDCCDop9Xz+VOW83aW7nWkOzl5AjG
+	 9cyesLhPqcfbi/9VwjDrOcl1nN2F+8mOZ2Qq9NWt8cretecBl10MFXwTgY4sl+bfxpJPD
+	 36b0mO6bmESLSx3q01oyTiSOpnPsXRjkYfJfDrMHqOXZ1X3TsLxverspVwut16Qwy2H/r
+	 l9uA1Gwz3WV3PbWQXXaxAmOIdyVEbsWDIcNZZHoB7X3xz1XTUgNGmR1xN9ZrkLGXY/g==
+ARC-Authentication-Results: i=1; smtp.kernel.org; 
+	arc=none smtp.remote-ip=100.80.115.77
+Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	(No client certificate requested)
+	by smtp.kernel.org (Postfix) with ESMTPS id 29D9F1F01564;
+	Mon, 14 Dec 2026 16:57:24 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797267447;
-	bh=5VuFoluS1WSSMcaAdVmFzupebNCBgeTts/8PbQCh7n4=;
-	h=Date:Subject:To:Cc:References:From:In-Reply-To;
-	b=i9y3DeKcGIG0mUTy2UKZVroc9kCguG+HRlqvODGFHtJyD1IdjbzxoljCANDhgMw39
-	 6Igw/9UMfc9F3oRiJa/MUUWvLAWArT2cY3HbK41jW14BZVfIgKbyonL0RNv0dWlAIu
-	 xoVfl3yGpmspL1dMv5iC7h5KBqb8YJlmMdXAIqoGPW3+LScPgIKIJ9BMdJZKoRnjwE
-	 dZ/oRDaXCISNNKUfO0PVgcyc+qWJJKaXc3XCR4Vnj9umTCOdFJC/RP+45Jb2UqcoZY
-	 ng2OO/WgVzJ94lf1YvnGjpKXP1aFk3u5XafGnoXKTqluXJ6FoDXTlDy5LmkrA8ZAbH
-	 xeAqJ5CWEUPJA==
-Message-ID: <aa672b22-ca2e-433d-a162-f13361217184@kernel.org>
-Date: Mon, 14 Dec 2026 17:57:20 +0100
+	s=k20260515; t=1797267444;
+	bh=GGygBqahhgp9TCS7VFoV+aURBFwtOEdP1ovalPDyC3c=;
+	h=From:Date:Subject:To:Cc:Reply-To;
+	b=LwZlwZbnZosOm6MgHtxPqPByDXtzi8G5xJ87iE3QiYOkxmAx1ReziW6i/KuFKLxfm
+	 7zp4MxNY65/uiL1m0yqwgVnihmyMJiEHidohWkE5gKT6oYShPibAyKJziMfCCQT5oB
+	 ZFfV1g0t0T2IxcC8PT6TnUiJiJiB1XvPXNeBAVB5ss22b7WZDk0sJtX9UraC+99d5b
+	 w6InzWIgVE2IDW3GN3OTCEVU8Vf1ZkCB9/8plRRgxpLK3mtV7Ll4PKOugtHrZCk1Cg
+	 18Uvml9k67aCF76QknxhCyMqL+SUD3tG5/zQXGaDQTIRp5ZTv2owCAAW44vny9Y15F
+	 glTo3k/r5jxAQ==
+Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
+	by lkml.kernel.org (Postfix) with ESMTP id B034453C1C;
+	Mon, 14 Dec 2026 16:57:23 +0000 (UTC)
+From: Bryam Vargas via B4 Relay <devnull+hexlabsecurity.proton.me@kernel.org>
+Date: Mon, 14 Dec 2026 11:57:24 -0500
+Subject: [PATCH mt76] wifi: mt76: usb: keep MCU queue frames off the main
+ RX list
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -51,199 +83,153 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v1 03/14] mm: synchronize pending TLB flushes before
- installing page tables
-To: Ryan Roberts <ryan.roberts@arm.com>,
- Catalin Marinas <catalin.marinas@arm.com>, Will Deacon <will@kernel.org>,
- Mark Rutland <mark.rutland@arm.com>,
- "Aneesh Kumar K.V" <aneesh.kumar@kernel.org>,
- Andrew Morton <akpm@linux-foundation.org>, Nick Piggin <npiggin@gmail.com>,
- Peter Zijlstra <peterz@infradead.org>, "Liam R. Howlett"
- <liam@infradead.org>, Vlastimil Babka <vbabka@kernel.org>,
- Mike Rapoport <rppt@kernel.org>, Michal Hocko <mhocko@suse.com>,
- Lorenzo Stoakes <ljs@kernel.org>, Dev Jain <dev.jain@arm.com>,
- Linu Cherian <linu.cherian@arm.com>
-Cc: linux-kernel@vger.kernel.org, linux-arm-kernel@lists.infradead.org,
- linux-mm@kvack.org, stable@vger.kernel.org
-References: <20261214164156.176202-1-ryan.roberts@arm.com>
- <20261214164156.176202-4-ryan.roberts@arm.com>
-From: "David Hildenbrand (Arm)" <david@kernel.org>
-Content-Language: en-US
-Autocrypt: addr=david@kernel.org; keydata=
- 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
- qIws/H2t
-In-Reply-To: <20261214164156.176202-4-ryan.roberts@arm.com>
-Content-Type: text/plain; charset=UTF-8
+Content-Type: text/plain; charset="utf-8"
+Message-Id: <20261214-b4-disp-c4227468-v1-1-f1c97e5d19e4@proton.me>
+X-B4-Tracking: v=1; b=H4sIAAAAAAAC/yWMQQ6CQAwAv0J6tglbyiJ+xXhglwI1EckWDQnh7
+ 656nElmdjBJKgaXYockbzV9zhncqYA4dfMoqH1moJK8I8cYGHu1BSMTNezPGOq6kthWLG2AnC1
+ JBt1+yys81sbD7W/tFe4S1+8NjuMD2LaKknoAAAA=
+X-Change-ID: 20261214-b4-disp-c4227468-b553ec934e9b
+To: Ryder Lee <ryder.lee@mediatek.com>, Felix Fietkau <nbd@nbd.name>, 
+ Lorenzo Bianconi <lorenzo@kernel.org>
+Cc: linux-mediatek@lists.infradead.org, Filip Bakreski <phial@phiality.com>, 
+ linux-kernel@vger.kernel.org, linux-arm-kernel@lists.infradead.org, 
+ Shayne Chen <shayne.chen@mediatek.com>, 
+ Matthias Brugger <matthias.bgg@gmail.com>, linux-wireless@vger.kernel.org, 
+ Sean Wang <sean.wang@mediatek.com>, 
+ AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>
+X-Mailer: b4 0.15.2
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1797267443; l=5706;
+ i=hexlabsecurity@proton.me; s=default; h=from:subject:message-id;
+ bh=kHdBEGPZddLepQ54Vs0R022bSBf3DVMPjRSJdzJHdKc=;
+ b=CNGIoejb9j5u/BIoZEfOmx+eZA+ynZc7Eh5nhQJJQvqfA7oG9nhE+OikoQrqGNP/Q0E2ZKzig
+ sXE3ueGfpBMBOGFagNDwjnw/p37KoM7sZsLuKXbYbPPYVCpfoElLIav
+X-Developer-Key: i=hexlabsecurity@proton.me; a=ed25519;
+ pk=xw1AhCtQdvuoQc+bOQIYy9o8G++cp4/VniI2G/tc3G8=
+X-Endpoint-Received: by B4 Relay for hexlabsecurity@proton.me/default with
+ auth_id=893
+X-Original-From: Bryam Vargas <hexlabsecurity@proton.me>
+Reply-To: hexlabsecurity@proton.me
 Content-Transfer-Encoding: 7bit
 
-On 12/14/26 17:41, Ryan Roberts wrote:
-> A PMD may be none while translations through its previous entry are
-> still cached. Zapping a huge PMD can leave its invalidation in an
-> mmu_gather after dropping the PMD lock. Reclaiming an empty PTE table
-> can similarly clear the PMD and defer the invalidation. Either way,
-> pmd_install() can acquire the lock and link a new PTE table before the
-> old translations have been invalidated.
-> 
-> For most architectures, this is not a problem (actually in general it
-> could lead to loss of coherency if different CPUs transiently translate
-> the same VA to different PAs, but I think the only way this particular
-> race can be triggered is via a syscall (e.g. MADV_DONTNEED) which
-> doesn't guarantee coherency if user space concurrently accesses the
-> memory the syscall is operating on).
-> 
-> But arm64 requires break-before-make (BBM) here (see R_WHZWS, Arm ARM
-> DDI 0487 M.c, D8.17.1).
-> 
-> Introduce ARCH_NEEDS_TLB_FLUSH_FOR_BBM and sync_tlb_flush_for_bbm(). If
-> the arch opts in, flush the mm if it has any pending tlb flushes when we
-> install the table. Apply the same check when linking a PMD table on
-> architectures that can zap a transparent huge PUD.
-> 
-> This could have been done more optimally if pmd_install() had the VMA
-> and VA, but it's a lot of churn to add those, so let's live with
-> flushing the whole mm here, on the assumption that installing a PTE
-> table is fairly rare, and racing a concurrent flush is even rarer.
-> 
-> Fixes: af07484863e0 ("ARM64: mm: THP support.")
-> Cc: <stable@vger.kernel.org>
-> Signed-off-by: Ryan Roberts <ryan.roberts@arm.com>
-> ---
->  arch/Kconfig              |  8 ++++++++
->  include/linux/mm_inline.h | 24 ++++++++++++++++++++++++
->  mm/memory.c               |  3 +++
->  3 files changed, 35 insertions(+)
-> 
-> diff --git a/arch/Kconfig b/arch/Kconfig
-> index 1163736de1f9..d06e2e264a05 100644
-> --- a/arch/Kconfig
-> +++ b/arch/Kconfig
-> @@ -1110,6 +1110,14 @@ config HAVE_ARCH_HUGE_VMALLOC
->  	depends on HAVE_ARCH_HUGE_VMAP
->  	bool
->  
-> +config ARCH_NEEDS_TLB_FLUSH_FOR_BBM
-> +	bool
-> +	help
-> +	  For architectures like arm64, which require break-before-make
-> +	  semantics when changing a page-table entry. This ensures any pending
-> +	  TLB invalidation is completed before installing a replacement present
-> +	  page-table entry.
-> +
->  config ARCH_WANT_HUGE_PMD_SHARE
->  	bool
->  
-> diff --git a/include/linux/mm_inline.h b/include/linux/mm_inline.h
-> index 034575d7c5ea..7009d24f7e1b 100644
-> --- a/include/linux/mm_inline.h
-> +++ b/include/linux/mm_inline.h
-> @@ -11,6 +11,10 @@
->  #include <linux/leafops.h>
->  #include <linux/page_idle.h>
->  
-> +#ifdef CONFIG_ARCH_NEEDS_TLB_FLUSH_FOR_BBM
-> +#include <asm/tlbflush.h>
-> +#endif
-> +
->  /**
->   * folio_is_file_lru - Should the folio be on a file LRU or anon LRU?
->   * @folio: The folio to test.
-> @@ -821,6 +825,26 @@ static inline bool mm_tlb_flush_nested(const struct mm_struct *mm)
->  	return atomic_read(&mm->tlb_flush_pending) > 1;
->  }
->  
-> +/**
-> + * sync_tlb_flush_for_bbm() - Synchronize an address space for break-before-make
-> + * @mm: Address space.
-> + *
-> + * A non-present page-table entry can still have a cached translation if the
-> + * thread that cleared it dropped the page-table lock before flushing. On
-> + * architectures requiring break-before-make, flush the whole mm before setting
-> + * replacement ptes if the mm has a pending invalidation.
-> + *
-> + * Context: The caller must hold the page-table lock protecting the entries
-> + * until the replacement is installed.
-> + */
-> +static inline void sync_tlb_flush_for_bbm(struct mm_struct *mm)
-> +{
-> +#ifdef CONFIG_ARCH_NEEDS_TLB_FLUSH_FOR_BBM
-> +	if (unlikely(mm_tlb_flush_pending(mm)))
-> +		flush_tlb_mm(mm);
-> +#endif
-> +}
-> +
->  #ifdef CONFIG_MMU
->  /*
->   * Computes the pte marker to copy from the given source entry into dst_vma.
-> diff --git a/mm/memory.c b/mm/memory.c
-> index bf132a3bef2e..20a4b10a374e 100644
-> --- a/mm/memory.c
-> +++ b/mm/memory.c
-> @@ -427,6 +427,7 @@ void pmd_install(struct mm_struct *mm, pmd_t *pmd, pgtable_t *pte)
->  	spinlock_t *ptl = pmd_lock(mm, pmd);
->  
->  	if (likely(pmd_none(*pmd))) {	/* Has another populated it ? */
-> +		sync_tlb_flush_for_bbm(mm);
->  		mm_inc_nr_ptes(mm);
->  		/*
->  		 * Ensure all pte setup (eg. pte page lock and page clearing) are
-> @@ -7181,6 +7182,8 @@ int __pmd_alloc(struct mm_struct *mm, pud_t *pud, unsigned long address)
->  
->  	ptl = pud_lock(mm, pud);
->  	if (!pud_present(*pud)) {
-> +		if (IS_ENABLED(CONFIG_HAVE_ARCH_TRANSPARENT_HUGEPAGE_PUD))
-> +			sync_tlb_flush_for_bbm(mm);
->  		mm_inc_nr_pmds(mm);
->  		smp_wmb(); /* See comment in pmd_install() */
->  		pud_populate(mm, pud, new);
+From: Bryam Vargas <hexlabsecurity@proton.me>
 
-I don't enjoy us having to throw that in at magical places. Can't we somehow
-have that closer to where the magic happens? (pud_populate etc)
+The main RX queue is now run by a threaded NAPI and the MCU RX queue
+by the rx worker, but mt76u_process_rx_entry() still hands every frame
+to the driver as a main-queue frame. When the driver passes a frame
+from the MCU endpoint on to mt76_rx(), the rx worker adds it to
+rx_skb[MT_RXQ_MAIN] while the NAPI thread takes frames off that list
+in mt76_rx_poll_complete(). The two share no lock. The frame also
+stays on that list until the next poll of the main queue, past the end
+of the RCU section in which its wcid was looked up. Before the
+threaded NAPI, it stayed there until the next run of the rx worker.
 
-Same applies to the other patches: Isn't set_pte_at etc the right place for that?
+Hand each frame to the driver with the id of its own queue, and deliver
+the frames on the MCU queue's list from the rx worker.
 
--- 
-Cheers,
+Fixes: 5323d3e50c20 ("wifi: mt76: mt76u: use a threaded NAPI for the RX path")
+Cc: stable@vger.kernel.org # 7.3.x
+Signed-off-by: Bryam Vargas <hexlabsecurity@proton.me>
+---
+Tested on mt76 0519add28b3a, with a software model of the MT7921U
+(raw_gadget on dummy_hcd) under KASAN. The model sends data frames
+(PKT_TYPE_NORMAL) on the data endpoint, on the MCU endpoint, or on
+both at once. A test-only counter wraps the append in
+mt76_rx_release_amsdu() and the dequeue loop in
+mt76_rx_poll_complete(). It counts each time a task enters one of the
+two while another task is inside one of them for the same list (an
+"overlap" below). The counter takes a spinlock of its own at each
+entry. "Delivered" below means taken off the list in
+mt76_rx_poll_complete(); mac80211 drops these frames after that.
 
-David
+  10 frames on the MCU endpoint while the main queue is idle, then one
+  frame on the data endpoint:
+      before:  300 ms later, none of the 10 is delivered and the main
+               queue's NAPI has not polled. After the data frame, all
+               11 are delivered
+      after:   300 ms later, the 10 are delivered, from the MCU
+               queue's list
+  20000 frames on each endpoint at once, three runs:
+      before:  462 overlaps, and 5719 of the 40000 frames delivered;
+               644 overlaps, and 12718 delivered; in the third run,
+               45 ms after sending starts, "BUG: KASAN:
+               slab-out-of-bounds in mt76_rx_complete" in the NAPI
+               thread, with the first line of a general protection
+               fault printed inside that report
+      after:   no overlap, 40000 of 40000 delivered and no kernel
+               report, in each of the three runs
+
+Two test builds each undo one half of the patch. With MT_RXQ_MAIN
+passed to the driver again, the overlaps come back: 611 with 2000
+frames on each endpoint and a 200 us delay in the append. Under that
+load, "before" has 478 and "after" none. With the delivery taken out
+of the rx worker, the 10 frames from the first case stay on the MCU
+queue's list.
+
+With the model's MCU responses on the MCU endpoint, probe and an MCU
+command work as before.
+
+The tests ran before the mt76 tree moved to b46b0a6506b6. The patch is
+rebased on it with no change, and the cases were run again there,
+without the two test builds. After: the same results, with three runs
+of the 20000-frame case, one of them stacked with six other mt76
+fixes. Before: the 10 frames wait as above. Of two 20000-frame runs,
+one had 498 overlaps and 19455 of the 40000 frames delivered. The
+other ended with "BUG: KASAN: use-after-free in mt76_rx_complete" in
+the NAPI thread, 0.58 s after sending started.
+
+The wcid part of the commit message comes from reading the code: the
+test frames have no station.
+
+Not tested: a real adapter. I worked out which adapters send such
+frames by reading the code, plus one read of a register and of debugfs
+on one adapter. The three USB drivers with an MCU RX queue (mt7663u,
+mt7921u, mt7925u) pass a normal frame, and an RX event that carries a
+frame, on to mt76_rx() from either queue. mt7921u and mt7925u set
+MT_WFDMA_HOST_CONFIG_USB_RXEVT_EP4_EN at probe and in the chip reset,
+which moves the events to the data endpoint. It is not set again after
+a failed init attempt (mt792xu_init_reset()) or in the resume
+callback; I do not know whether the chip keeps it then. On the one
+MT7921AU I could read, the bit was set and no URB on the MCU queue had
+completed since the queue was last started. mt7663u has no
+such setting: the MCU RX queue was added for it (94e1cfa890b7), and
+the rule that turns an RX event with flag 1 into a frame came in
+with mt7663 support (f40ac0f3d3c0). I have no mt7663u to test.
+---
+ drivers/net/wireless/mediatek/mt76/usb.c | 7 ++++++-
+ 1 file changed, 6 insertions(+), 1 deletion(-)
+
+diff --git a/drivers/net/wireless/mediatek/mt76/usb.c b/drivers/net/wireless/mediatek/mt76/usb.c
+index a8e4fcdf893c..9e32bd0c0723 100644
+--- a/drivers/net/wireless/mediatek/mt76/usb.c
++++ b/drivers/net/wireless/mediatek/mt76/usb.c
+@@ -641,7 +641,7 @@ mt76u_process_rx_entry(struct mt76_dev *dev, struct mt76_queue *q,
+ 	mt76u_rx_set_bufs(q, urb, bufs, nsgs);
+ 
+ 	skb_mark_for_recycle(skb);
+-	dev->drv->rx_skb(dev, MT_RXQ_MAIN, skb, NULL);
++	dev->drv->rx_skb(dev, q - dev->q_rx, skb, NULL);
+ }
+ 
+ static void mt76u_complete_rx(struct urb *urb)
+@@ -780,6 +780,11 @@ static void mt76u_rx_worker(struct mt76_worker *w)
+ 			continue;
+ 
+ 		mt76u_process_rx_queue(dev, &dev->q_rx[i]);
++
++		/* The NAPI poll takes frames off the main queue's list only */
++		local_bh_disable();
++		mt76_rx_poll_complete(dev, i, NULL);
++		local_bh_enable();
+ 	}
+ 	rcu_read_unlock();
+ }
+
+---
+base-commit: b46b0a6506b6880c791b38c115ee236fcba2d65d
+change-id: 20261214-b4-disp-c4227468-b553ec934e9b
+
+Best regards,
+--  
+Bryam Vargas <hexlabsecurity@proton.me>
+
+
