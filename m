@@ -1,22 +1,22 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=156.147.51.102
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
 	t=1797217212;
-	b=BznvwEZHL8ugAU82D1yVd0WJ0bKwXJaI105Ht0RQGCSwMwZ1EoNj277YZesx4XUplQGA
-	 o/joSS+bcks9vj0q2oJpHI3uuBv/VitCyRD1inW5fMXQeZI5SnbaIM7yOJBgJY7J40yUG
-	 IcTUpCT0pwVVc4W+zWoTHt/EL88t9G82eLZMBY+vyamy/x3HENk6Bmv2u1oS9xQd92cwL
-	 lVTYwaDUbOp4jPMlBF0FUs1n5L3fD57aJjouQLxEj2dOC7ysa8SWBM4sRtOus+94fZtzz
-	 XwzHH0YcGqrMj3wFWUxcQGgn7Y7uQZ9Sbgw+2Pr2Z8JWVDbO8RMDeLncY7t3tQZCQEA==
+	b=gG62YJaUi2jbhWI8Yw/TATetsGS8zjRORU3TUsnDng9DvyxeFcTdOq4gL6CcPiD7ww7O
+	 rYFQ27AxLHw/J+lwFCJsEOlX/g/BH2dbfbZZ6yHl1ueuR3RMp4eMrjwGXuUbEn9SzqIlB
+	 nSVyJQWZ0h+b8+n1hxwzB85PFVvWH32WWE1FTxoZmEHjvD6u1XKlJBYBoohcnkhO2Pm36
+	 SvNZhzZG2mS+jPs+2UkpLinIMwVma3Snqb4ZSqwEt3WTthTR91g7H0ATQAdFLy4NNKiX7
+	 0eyp/2ecj/NqLHm/UXIApH+uwAdOYscQvOl9g/eW3OLc8D4aIQSdKA9+mhUfbzmnFiQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
 	a=rsa-sha256; c=relaxed/relaxed; t=1797217212;
 	h=DMARC-Filter:Received:X-Original-SENDERIP:X-Original-MAILFROM:From:
-	 To:Cc:Subject:Date:Message-Id:X-Mailer:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=ONadrH24MekFR7De+3ttETVWw5DmakvQX3l25CYU1/o=;
-	b=lwy5A6b5XKJA7XAWXNvPDdBwE5C6F6xL6NbuBCFDrxD7aPNISVZoCr9VTlwYWfMqdjLF
-	 DRroa+9P8v6ttd5QQwzgZqqze3IFzzE73JLFuK4TTHbgO85K31WnwwRrCsTI/Aw4L0NIS
-	 aOU5j8WgOq5afuzOBUrTm6p2fAd2N28iPsXSrkhUn0Q6fQG9NGQDkaeF0ine3BYFYO23X
-	 EVOeTVFJagnJjifFNr3mlMfeCy3h2pwbnygLZh/XMWSEbqHWNHB4nIHUXmjhiC8oVP0E8
-	 DpM6jEMmWJHASy3ZnpbwA1BZ/TIvthMpMZP0Eal7tafg8LTmNx2jPNPKIZcEv48fWpg==
+	 To:Cc:Subject:Date:Message-Id:X-Mailer:In-Reply-To:References:
+	 MIME-Version:Content-Transfer-Encoding;
+	bh=ML8/Px2mlIbld0bMk21fcrPrvbg4yltWOs4rT0EVfcM=;
+	b=qiqaFvTEk0BypLqimZhR7lnIU73yzL+cmegbeVSbRLR3D9QPwmbU/7izjMCiyOjGyp+d
+	 PlHj9FjlzoZ1F2Bzy+T6MF4ctx/HltBjaKKocd/MMBOsH5jtOTAcfSRF8xAompy/8aVww
+	 OjjjToavHY2nG9u56mdKaILAdfRFKJBhq6mqptsunechUaAG/jIv2YmmlKJenjCKQnp02
+	 Wf0/d98R02WusCgAbvHdsnO++ngq+s2S99nacWhTfEglImQfaLj1XuW56b54wm8+kUJ5h
+	 +3nHTXEQ3oQ/AXBL4iUS5yXhLjySSH6BsmC026H69ix4vFpPexLxGd9oihbeFXI0kPg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=lge.com;
 	spf=pass smtp.mailfrom=lge.com;
@@ -24,13 +24,13 @@ ARC-Authentication-Results: i=1; smtp.subspace.kernel.org;
 Received: from lgeamrelo03.lge.com (lgeamrelo03.lge.com [156.147.51.102])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2524F606A327
-	for <linux-kernel@vger.kernel.org>; Mon, 14 Dec 2026 03:00:09 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2524F606A327
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3EC6F606A331
+	for <linux-kernel@vger.kernel.org>; Mon, 14 Dec 2026 03:00:11 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3EC6F606A331
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=lge.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=lge.com
 Received: from unknown (HELO yjaykim-PowerEdge-T330.lge.net) (10.177.112.156)
-	by 156.147.51.102 with ESMTP; 14 Dec 2026 12:00:01 +0900
+	by 156.147.51.102 with ESMTP; 14 Dec 2026 12:00:03 +0900
 X-Original-SENDERIP: 10.177.112.156
 X-Original-MAILFROM: youngjun.park@lge.com
 From: Youngjun Park <youngjun.park@lge.com>
@@ -47,10 +47,12 @@ Cc: Youngjun Park <youngjun.park@lge.com>,
 	Yosry Ahmed <yosry.ahmed@linux.dev>,
 	Lian Wang <lianux.mm@gmail.com>,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH v13 0/2] mm/swap: per-cgroup max swap priority via debugfs
-Date: Mon, 14 Dec 2026 11:59:54 +0900
-Message-Id: <20261214025956.3098618-1-youngjun.park@lge.com>
+Subject: [PATCH v13 2/2] mm: swap: add debugfs to set memcg max swap priority
+Date: Mon, 14 Dec 2026 11:59:56 +0900
+Message-Id: <20261214025956.3098618-3-youngjun.park@lge.com>
 X-Mailer: git-send-email 2.34.1
+In-Reply-To: <20261214025956.3098618-1-youngjun.park@lge.com>
+References: <20261214025956.3098618-1-youngjun.park@lge.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -62,147 +64,237 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-This is v13 of the series [1] that introduces swap tiers together with
-per-cgroup swap device selection. Following Barry's review [2], the tier
-part is dropped for now, and only the per-cgroup part, the actual use
-case, remains: a max swap priority per memory cgroup, set through
-debugfs.
-
-Motivation
-==========
-
-After the v10 discussion [3][4], I would like to first land the parts
-that do not affect users, before anything touches memcg, with two goals
-in mind.
-
-- Make per-cgroup swap device selection possible.
-- Serve as a bridge that causes no trouble when the tier interface and
-  memcg support are introduced later.
-
-Swap priority already gives us a tier-like structure.
-
-- Devices with different priorities are used in priority order.
-- Devices with the same priority are used round-robin.
-
-So each distinct priority is one tier. v12 added this as a swap tier in
-the code, but v13 drops it following Barry's review [2]; it is
-introduced later, with the interface that needs it. This series only
-adds the per-cgroup max swap priority.
-
-Use case
-========
-
-Interactive groups should get the fast devices, and batch groups should
-be kept off them. A top-down priority limit is all this needs.
-
-Per-cgroup max swap priority in debugfs
-=======================================
-
-Johannes suggested [5] a per-cgroup swap priority limit. Based on that:
-
-- Patch 1 skips devices above a memcg limit in the allocation path.
-- Patch 2 sets the limit per cgroup through debugfs, by memcg ID as in
-  /sys/kernel/debug/lru_gen [6].
-
-The effective limit is the lowest one among the cgroup and its
-ancestors (parent 50, child 100 gives 50).
+Add /sys/kernel/debug/swap/memcg_prio_max to give a memory cgroup a
+maximum swap priority. The cgroup is named by its memcg ID, as in
+/sys/kernel/debug/lru_gen. The effective maximum is the lowest one among
+the cgroup and its ancestors, so a child cannot use a device its parent
+cannot. A child may set a lower max than its parent, but a higher one
+has no effect.
 
   # swapon -p 100 /dev/nvme0n1p2
   # swapon -p 50 /dev/sdb2
   # id=$(stat -c %i /sys/fs/cgroup/batch)
   # echo "$id 50" > /sys/kernel/debug/swap/memcg_prio_max
+  # cat /sys/kernel/debug/swap/memcg_prio_max
+  142 /batch 50
 
-/batch now uses only sdb2. "max" (or 32767) removes the limit. A removed
-cgroup is shown as [removed] until deleted by ID.
+/batch then only gets swap from sdb2. Writing "max" (or 32767) removes
+the limit:
 
-Known limitations
-=================
+  # echo "$id max" > /sys/kernel/debug/swap/memcg_prio_max
 
-- Per-CPU cluster is shared by all memcgs, so an unlimited memcg on the
-  same CPU can use a lower priority cluster left by a limited one.
-  Lian's series [7] fixes this.
-- Limits are in a list walked on each allocation; slow only with many
-  entries. The memcg interface makes it a field check.
-- Reclaim and folio split ignore the limit (mem_cgroup_get_nr_swap_pages()
-  and mem_cgroup_get_folio_swap_margin()). folio_alloc_swap() checks the
-  devices itself for the split; both go to the memcg interface.
-- Only a max priority can be set, no min. So a cgroup cannot use the
-  middle tier while skipping others. will add it if a concrete use case appears.
+The ID is never reused, so a cgroup recreated with the same path starts
+without a limit. The entry of a removed cgroup is listed as [removed]
+until it is removed by ID:
 
-Future direction
-================
+  # rmdir /sys/fs/cgroup/batch
+  # cat /sys/kernel/debug/swap/memcg_prio_max
+  142 [removed] 50
+  # echo "142 max" > /sys/kernel/debug/swap/memcg_prio_max
 
-- Introduce the swap tier concept, when a concrete need appears.
-- Move the debugfs limit to the memcg interface, as
-  memory.swap.prio.max.
+This is a step before a memcg interface such as memory.swap.prio.max.
+memcg itself is not touched.
 
-Testing
-=======
+Suggested-by: Johannes Weiner <hannes@cmpxchg.org>
+Suggested-by: Barry Song <baohua@kernel.org>
+Signed-off-by: Youngjun Park <youngjun.park@lge.com>
+---
+ mm/swapfile.c | 171 ++++++++++++++++++++++++++++++++++++++++++++++++++
+ 1 file changed, 171 insertions(+)
 
-QEMU (KASAN, lockdep, PROVE_RCU) with zram swap devices at priorities
-30, 20 and 10, and memcgs running anonymous memory hogs:
-
-- No limit: swap goes to priority 30 as before; 64K mTHP swap out whole.
-- With a limit: swap goes only to devices within it, falling to lower
-  ones when full. A limit below all devices stops swap-out without
-  hanging. A 64K mTHP with no space within the limit is not split.
-- Parent and child limits: the lowest one applies.
-- debugfs: set, update and remove a limit; bad input is rejected; a
-  removed cgroup is shown as [removed].
-- Stress: swapon/swapoff, swap-out, mkdir/rmdir and limit updates at the
-  same time.
-
-No WARNING/BUG/KASAN/lockdep/RCU reports.
-
-Tool-generated content
-======================
-
-Following Documentation/process/generated-content.rst: I used Claude
-Code (Claude Opus 5.5) and GitHub Copilot CLI (Claude Sonnet 5.5) to
-help write the code, the commit logs and this cover letter, and to run
-the QEMU tests. The design is mine, and I reviewed and tested the
-result.
-
-Change log
-==========
-
-v13
-- Dropped the swap tier abstraction; priorities are used directly [2].
-- debugfs takes a memcg ID like lru_gen, and is renamed to
-  memcg_prio_max, as Barry suggested [6]. Added his Suggested-by to
-  patch 2.
-- Fast path uses the per-CPU cluster if its device is within the limit
-  [8].
-- Sync discard stays within the limit, and a large folio fails with
-  -ENOMEM instead of -E2BIG when no device within the limit has space
-  [8].
-- A cgroup without its own memcg is rejected [9].
-- Writing "max" or 32767 (the highest priority, so no restriction)
-  removes the limit; removing a limit that is not set no longer returns
-  an error [9].
-- Rebased on mm-new 2a1bf643e45a.
-
-Changes up to v12 are in the v12 cover letter [1].
-
-[1] https://lore.kernel.org/linux-mm/20261202084826.2131931-1-youngjun.park@lge.com/
-[2] https://lore.kernel.org/linux-mm/CAGsJ_4x_2NZd84G2ymDmVunM-w0O4bTWNvFzTYonDGpcU937dg@mail.gmail.com/
-[3] https://lore.kernel.org/linux-mm/amDCIl51NoNPL7Op@cmpxchg.org/
-[4] https://lore.kernel.org/linux-mm/amIlqHQ40baRoz3O@cmpxchg.org/
-[5] https://lore.kernel.org/linux-mm/20260916200434.GA5784@cmpxchg.org/
-[6] https://lore.kernel.org/linux-mm/CAGsJ_4wp5Eiz57WOx1kLKTV7ba=mn8Xp0KVpbaH20NooUH1Dxw@mail.gmail.com/
-[7] https://lore.kernel.org/linux-mm/cover.1795439990.git.lianux.mm@gmail.com/
-[8] https://lore.kernel.org/linux-mm/sashiko-outbox-247384@kernel.org/
-[9] https://lore.kernel.org/linux-mm/sashiko-outbox-247385@kernel.org/
-
-Youngjun Park (2):
-  mm: swap: skip swap devices above the memcg max swap priority
-  mm: swap: add debugfs to set memcg max swap priority
-
- mm/swapfile.c | 219 ++++++++++++++++++++++++++++++++++++++++++++++++--
- 1 file changed, 211 insertions(+), 8 deletions(-)
-
-
-base-commit: 2a1bf643e45aca29e09262f0dcf2bad226ecc664
+diff --git a/mm/swapfile.c b/mm/swapfile.c
+index 2f5674324b68..de765be60432 100644
+--- a/mm/swapfile.c
++++ b/mm/swapfile.c
+@@ -33,6 +33,8 @@
+ #include <linux/capability.h>
+ #include <linux/syscalls.h>
+ #include <linux/memcontrol.h>
++#include <linux/cgroup.h>
++#include <linux/debugfs.h>
+ #include <linux/poll.h>
+ #include <linux/oom.h>
+ #include <linux/swapfile.h>
+@@ -1430,10 +1432,179 @@ static bool get_swap_device_info(struct swap_info_struct *si)
+ /* SWAP_PRIO_MAX, the highest swap priority, means no limit. */
+ #define SWAP_PRIO_MAX	SHRT_MAX
+ 
++#if defined(CONFIG_MEMCG) && defined(CONFIG_DEBUG_FS)
++/*
++ * Per-memcg max swap priority, set through debugfs. The effective max of a
++ * memcg is the lowest one among the memcg and all its ancestors.
++ */
++struct memcg_swap_prio {
++	struct list_head node;
++	u64 id;
++	short max;
++	struct rcu_head rcu;
++};
++
++static LIST_HEAD(memcg_prio_list);
++static DEFINE_MUTEX(memcg_prio_lock);
++
++static struct memcg_swap_prio *memcg_prio_find(u64 id)
++{
++	struct memcg_swap_prio *r;
++
++	list_for_each_entry_rcu(r, &memcg_prio_list, node,
++				lockdep_is_held(&memcg_prio_lock)) {
++		if (r->id == id)
++			return r;
++	}
++
++	return NULL;
++}
++
++static short memcg_max_swap_prio(struct mem_cgroup *memcg)
++{
++	struct memcg_swap_prio *r;
++	short max = SWAP_PRIO_MAX;
++
++	for (; memcg; memcg = parent_mem_cgroup(memcg)) {
++		r = memcg_prio_find(mem_cgroup_id(memcg));
++		if (r)
++			max = min_t(short, max, READ_ONCE(r->max));
++	}
++
++	return max;
++}
++
++static short folio_max_swap_prio(struct folio *folio)
++{
++	short max = SWAP_PRIO_MAX;
++
++	rcu_read_lock();
++	if (!list_empty(&memcg_prio_list))
++		max = memcg_max_swap_prio(folio_memcg(folio));
++	rcu_read_unlock();
++
++	return max;
++}
++
++static int memcg_prio_show(struct seq_file *m, void *v)
++{
++	struct memcg_swap_prio *r;
++	char *buf;
++
++	buf = kmalloc(PATH_MAX, GFP_KERNEL);
++	if (!buf)
++		return -ENOMEM;
++
++	mutex_lock(&memcg_prio_lock);
++	list_for_each_entry(r, &memcg_prio_list, node) {
++		/* buf is left untouched if the cgroup is gone */
++		strscpy(buf, "[removed]", PATH_MAX);
++		cgroup_path_from_kernfs_id(r->id, buf, PATH_MAX);
++		seq_printf(m, "%llu %s %d\n", r->id, buf, r->max);
++	}
++	mutex_unlock(&memcg_prio_lock);
++	kfree(buf);
++
++	return 0;
++}
++
++static int memcg_prio_check_id(u64 id)
++{
++	struct mem_cgroup *memcg;
++	int ret = 0;
++
++	memcg = mem_cgroup_get_from_id(id);
++	if (!memcg)
++		return -ENOENT;
++	/* An ancestor is returned if the memory controller is off on @id */
++	if (mem_cgroup_id(memcg) != id)
++		ret = -EINVAL;
++	mem_cgroup_put(memcg);
++
++	return ret;
++}
++
++static int memcg_prio_set(u64 id, short max)
++{
++	struct memcg_swap_prio *r;
++	int ret = 0;
++
++	mutex_lock(&memcg_prio_lock);
++	r = memcg_prio_find(id);
++	if (max == SWAP_PRIO_MAX) {
++		if (r) {
++			list_del_rcu(&r->node);
++			kfree_rcu(r, rcu);
++		}
++	} else if (r) {
++		WRITE_ONCE(r->max, max);
++	} else {
++		r = kzalloc_obj(*r);
++		if (r) {
++			r->id = id;
++			r->max = max;
++			list_add_tail_rcu(&r->node, &memcg_prio_list);
++		} else {
++			ret = -ENOMEM;
++		}
++	}
++	mutex_unlock(&memcg_prio_lock);
++
++	return ret;
++}
++
++/* "<memcg_id> <max_prio>" sets the limit, "<memcg_id> max" removes it. */
++static ssize_t memcg_prio_write(struct file *file, const char __user *ubuf,
++				size_t count, loff_t *ppos)
++{
++	char buf[64], *target, *maxs, *rest;
++	short max;
++	u64 id;
++	int ret;
++
++	if (count >= sizeof(buf))
++		return -EINVAL;
++	if (copy_from_user(buf, ubuf, count))
++		return -EFAULT;
++	buf[count] = '\0';
++
++	rest = strim(buf);
++	target = strsep(&rest, " \t");
++	maxs = rest ? strsep(&rest, " \t") : NULL;
++	if (!maxs || !*maxs || (rest && *rest) || kstrtou64(target, 0, &id))
++		return -EINVAL;
++	if (!strcmp(maxs, "max"))
++		max = SWAP_PRIO_MAX;
++	else if (kstrtos16(maxs, 0, &max))
++		return -EINVAL;
++
++	if (max != SWAP_PRIO_MAX) {
++		ret = memcg_prio_check_id(id);
++		if (ret)
++			return ret;
++	}
++
++	ret = memcg_prio_set(id, max);
++
++	return ret ? ret : count;
++}
++DEFINE_SHOW_STORE_ATTRIBUTE(memcg_prio);
++
++static int __init swap_memcg_debugfs_init(void)
++{
++	struct dentry *root = debugfs_create_dir("swap", NULL);
++
++	debugfs_create_file("memcg_prio_max", 0644, root, NULL,
++			    &memcg_prio_fops);
++	return 0;
++}
++late_initcall(swap_memcg_debugfs_init);
++#else
+ static inline short folio_max_swap_prio(struct folio *folio)
+ {
+ 	return SWAP_PRIO_MAX;
+ }
++#endif /* CONFIG_MEMCG && CONFIG_DEBUG_FS */
+ 
+ /*
+  * Fast path try to get swap entries with specified order from current
 -- 
 2.48.1
 
