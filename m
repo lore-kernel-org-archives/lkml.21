@@ -1,95 +1,64 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=148.163.158.5
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797222203;
-	b=tDrHVMLRwICwhZMKT15P94GN044EB5ohPPfUBTTDdwspFfTmB9QfDpji6p0LnfGE0xGo
-	 lKyGAjZMFvRy4gXdkGq76QRD3rSmAwaZv4hGElJP+KEcrTd/Mhm0Xm6I7cuoWhUzqxsS3
-	 uQtf2MDxm0RYOPt6oh8bMmLq+CcaEs1fhtFJKUNE8/m3nNowy0dnOwVguzF+titSWYQih
-	 93fukDk3976x5wjbR3l88puF+6iRT+zUBIfRIPaeogwE17/kd+C2l6wkeG/FI+I3wfGdC
-	 2OAfzxkYMFwEYynznP+/OQzG4ztDA0jfbdoGzehyHpr6L1LNjyLvgKHOd6qggc11AnQ==
+	t=1797222215;
+	b=lP9BglDw6IMVoL8ogTVIBNc3+nyh4dqb/SsMfA5k7Xb76n3KgmqiqHuBszs/9fpZzHY6
+	 LUIrp3hkdBuS9P/CS9LFzjjaA1rb9V7UkTvScLI7mdedFuxEYJYUimsKNvm3Ys5i2hhuY
+	 FYsOfNaJ3SnrBVv+LR8TNPfVPmGpmnvdPx8WwtD9PUC2zpoYUuv0cSd1GXEmYSp1A7Heo
+	 RSRKWw9ba8MMcdSRUNd9GHZGWP0JsiBYGBQ0teTCu7CqrKvtEc8auU1AYn9T2LgowZ0UZ
+	 czyzFsjgWZiOkjHOf6KjEGinKt9ZUauVLVI3JkPo/mj5NVG88wNNYXv42ToYckHL4xQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797222203;
-	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:Received:
-	 Received:Received:Received:Received:From:To:Cc:Subject:Date:
-	 Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
-	 Content-Transfer-Encoding:X-TM-AS-GCONF:X-Proofpoint-Reinject:
-	 X-Authority-Analysis:X-Proofpoint-ORIG-GUID:X-Proofpoint-Spam-Info:
-	 X-Proofpoint-GUID:X-Proofpoint-Spam-Details-Enc:
-	 X-Proofpoint-Virus-Version:X-Proofpoint-Spam-Details;
-	bh=ivYQ4Yzx/MYZaSrF7uJjPZVrku3H+5h38BThA07iB0k=;
-	b=QBsotpBS2a4FJXqVqhAdG/ASZZ7b8Q50MDHQwC93/DV3wQs9puMofU7E6kNvpvt4O5VR
-	 iL62EwxLna5L6cJo8N7jkJxY1P4djmkVxnPZOdgr/CVYsV6R+igGJr9xEo+ATfTTmkCXC
-	 M9ykiTYvg8LkgdXQXbtLRvA88Iiq2MiTqCJABJ/M35SAqS3QPaKfYy3KYt1DQYDWScDRL
-	 yy5BWrhmhpKU0nINNVbFG54MHxAJD5I1GWWjG2X4+Q1EyI8SuMPg2BfGid3Bizp+dzlBZ
-	 bOcA9IrNUjlYFOg7HzsqG2YnIFopIuW1z3218djLIGJinKT9RX0iI8zjnQA0Q5+2pug==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797222215;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 In-Reply-To:References:X-Mailer:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=B7MGJq82CzdzX38dlXh6ML86CaF41XHn2CVDfttR+wc=;
+	b=fhfMr4+8q1mp6e//YRcPZigAZ1gQkRLWgF6KgyEscRtpa/32OawjF0J87iSP7wLSWqRr
+	 2R52PX6EmLvISW9Ad9pGmseO36Vs5EsI7GC/LZTFjCDomLsq0fjiWpmmrsTB2sn4MXY8y
+	 QIQlWvIRBJhYLT5Ij5IU5B2tlWL6WaFN6cdWhwOXlQWH1ohv3VPyH+rYsPeWlIPjDANcQ
+	 A+6aB6bC6AkuNX13x7TLyaP1dHpiYMRSuwTakf0iJU4kfL5blSinfE4boN9a/wByljkb5
+	 S1TC/OLqWI45gckbPhJrDm9u79L4odoE0drdppsasvDqRFW52ylrb3smuCH1MgsNOuQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.ibm.com;
-	spf=pass smtp.mailfrom=linux.ibm.com;
-	dkim=pass header.d=ibm.com header.i=@ibm.com header.a=rsa-sha256 header.s=pp1 header.b="tHgD/5mu";
-	arc=none smtp.remote-ip=148.163.158.5
-Received: from mx0b-001b2d01.pphosted.com (mx0b-001b2d01.pphosted.com [148.163.158.5])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=DACIbjss;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0AAC5606A327
-	for <linux-kernel@vger.kernel.org>; Mon, 14 Dec 2026 04:23:22 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0AAC5606A327
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.ibm.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.ibm.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 34B9E606A31D;
+	Mon, 14 Dec 2026 04:23:34 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=ibm.com header.i=@ibm.com header.a=rsa-sha256 header.s=pp1 header.b=tHgD/5mu
-Received: from pps.filterd (m0356516.ppops.net [127.0.0.1])
-	by mx0a-001b2d01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BE40gf4476124;
-	Mon, 14 Dec 2026 04:23:07 GMT
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=ibm.com; h=cc
-	:content-transfer-encoding:date:from:in-reply-to:message-id
-	:mime-version:references:subject:to; s=pp1; bh=ivYQ4Yzx/MYZaSrF7
-	uJjPZVrku3H+5h38BThA07iB0k=; b=tHgD/5mucywN4gvcfZeifpiaZt7gK5Wvx
-	XLxQkmDQSQVmnuMsRS01UW7+uanObP88K2+Ey3CY79ORDSvkHdtMSjruAe8A4Kwi
-	PdDhhDvvp+WoW3KDU/j0/VzAjruqtYcIk9ZaRvMfGlsbOjWuhPMWVhwiCMc6W+mg
-	zdNJ8Cv0v08UIhl6rE/WFzXrDtng9KBpO8MnWVckqujDIt+vX13hxsSIFGcxWRH7
-	jAxlvImssspgpriY8tFm6L2GoQ9rS2w0mewszl5VaBdSBXYzD4VHeF7+YqDtet8M
-	CeBHpnGsPWax3iGglTdwZaqhwt8+W76X+96F4NCDIiPrCDSZ4YZXQ==
-Received: from ppma13.dal12v.mail.ibm.com (dd.9e.1632.ip4.static.sl-reverse.com [50.22.158.221])
-	by mx0a-001b2d01.pphosted.com (PPS) with ESMTPS id 4jgygm76qv-1
-	(version=TLSv1.3 cipher=TLS_AES_256_GCM_SHA384 bits=256 verify=NOT);
-	Mon, 14 Dec 2026 04:23:06 +0000 (GMT)
-Received: from pps.filterd (ppma13.dal12v.mail.ibm.com [127.0.0.1])
-	by ppma13.dal12v.mail.ibm.com (8.18.1.11/8.18.1.11) with ESMTP id 6BE3nWuB3389804;
-	Mon, 14 Dec 2026 04:23:06 GMT
-Received: from smtprelay07.wdc07v.mail.ibm.com ([172.16.1.74])
-	by ppma13.dal12v.mail.ibm.com (PPS) with ESMTPS id 4jhjtgb9vm-1
-	(version=TLSv1.2 cipher=ECDHE-RSA-AES256-GCM-SHA384 bits=256 verify=NOT);
-	Mon, 14 Dec 2026 04:23:06 +0000 (GMT)
-Received: from smtpav01.wdc07v.mail.ibm.com (smtpav01.wdc07v.mail.ibm.com [10.39.53.228])
-	by smtprelay07.wdc07v.mail.ibm.com (8.14.9/8.14.9/NCO v10.0) with ESMTP id 6BE4N4bg17367614
-	(version=TLSv1/SSLv3 cipher=DHE-RSA-AES256-GCM-SHA384 bits=256 verify=OK);
-	Mon, 14 Dec 2026 04:23:04 GMT
-Received: from smtpav01.wdc07v.mail.ibm.com (unknown [127.0.0.1])
-	by IMSVA (Postfix) with ESMTP id ADFDD58059;
-	Mon, 14 Dec 2026 04:23:04 +0000 (GMT)
-Received: from smtpav01.wdc07v.mail.ibm.com (unknown [127.0.0.1])
-	by IMSVA (Postfix) with ESMTP id 2439F5804B;
-	Mon, 14 Dec 2026 04:23:00 +0000 (GMT)
-Received: from sapthagiri.in.ibm.com (unknown [9.123.7.94])
-	by smtpav01.wdc07v.mail.ibm.com (Postfix) with ESMTP;
-	Mon, 14 Dec 2026 04:22:59 +0000 (GMT)
-From: Srikar Dronamraju <srikar@linux.ibm.com>
-To: linuxppc-dev <linuxppc-dev@lists.ozlabs.org>,
-        Madhavan Srinivasan <maddy@linux.ibm.com>,
-        Michael Ellerman <mpe@ellerman.id.au>,
-        Nicholas Piggin <npiggin@gmail.com>,
-        "Christophe Leroy (CS GROUP)" <chleroy@kernel.org>,
-        Sourabh Jain <sourabhjain@linux.ibm.com>,
-        Hari Bathini <hbathini@linux.ibm.com>
-Cc: Srikar Dronamraju <srikar@linux.ibm.com>,
-        Chris Down <chris@chrisdown.name>, Dave Young <ruirui.yang@linux.dev>,
-        linux-kernel@vger.kernel.org, kexec@lists.infradead.org
-Subject: [PATCH v3 5/5] powerpc/kexec: Avoid reversing /cpus nodes in update_cpus_node()
-Date: Mon, 14 Dec 2026 09:51:57 +0530
-Message-ID: <20261214042153.1520534-12-srikar@linux.ibm.com>
-X-Mailer: git-send-email 2.55.0
-In-Reply-To: <20261214042153.1520534-7-srikar@linux.ibm.com>
-References: <20261214042153.1520534-7-srikar@linux.ibm.com>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=DACIbjss
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 4E26F1F01563;
+	Mon, 14 Dec 2026 04:23:30 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797222214;
+	bh=B7MGJq82CzdzX38dlXh6ML86CaF41XHn2CVDfttR+wc=;
+	h=Date:From:To:Cc:Subject:In-Reply-To:References;
+	b=DACIbjsscKUiDtltKb8vp/hRmSSwo7sX9s4KnK8Xi7WGAS7ue6uqq3XQprZvsj3YQ
+	 cOzpuxUzKGmVqLTSDP5Cq0CuN90lFpKvKD4y9+AmQfN3Le3iYumAXIl7QoygnFAxoZ
+	 KzLWDNCr8pOQhzJkgveRnVPZoNfUyFlfzCrbokacTchIVEWRZPwz/f1S1B5iRTBawA
+	 LOKqMyczhiQT3vn5uBvtLQx7Hpx3Mkjb/vbVvnr0R5BXI9ykMBAUpP8bGBcnNN5Pzj
+	 msCJWjD6UK0AoPSwfWBVP0tIof6TUnnwG3PZ4mOKDeTK5jOc3CMsfuK9BkDB4S6gIH
+	 AP66I7dLi5+JQ==
+Date: Mon, 14 Dec 2026 04:23:25 +0000
+From: Jonathan Cameron <jic23@kernel.org>
+To: Rodrigo Alencar via B4 Relay
+ <devnull+rodrigo.alencar.analog.com@kernel.org>
+Cc: rodrigo.alencar@analog.com, George Mois <george.mois@analog.com>,
+ linux-iio@vger.kernel.org, linux@analog.com, devicetree@vger.kernel.org,
+ linux-kernel@vger.kernel.org, linux-doc@vger.kernel.org, Nuno
+ =?UTF-8?B?U8Oh?= <nuno.sa@analog.com>, Michael Hennerich
+ <Michael.Hennerich@analog.com>, David Lechner <dlechner@baylibre.com>, Andy
+ Shevchenko <andy@kernel.org>, Rob Herring <robh@kernel.org>, Krzysztof
+ Kozlowski <krzk+dt@kernel.org>, Conor Dooley <conor+dt@kernel.org>,
+ Jonathan Corbet <corbet@lwn.net>, Shuah Khan <skhan@linuxfoundation.org>,
+ Randy Dunlap <rdunlap@infradead.org>
+Subject: Re: [PATCH 02/11] iio: frequency: admv1355: add driver
+Message-ID: <20261214042325.3af02a1e@jic23-hlaptop>
+In-Reply-To: <20261207-admv1355-driver-v1-2-4d025b50725c@analog.com>
+References: <20261207-admv1355-driver-v1-0-4d025b50725c@analog.com>
+	<20261207-admv1355-driver-v1-2-4d025b50725c@analog.com>
+X-Mailer: Claws Mail 4.4.1 (GTK 3.24.52; x86_64-pc-linux-gnu)
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -99,316 +68,310 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-X-TM-AS-GCONF: 00
-X-Proofpoint-Reinject: loops=2 maxloops=12
-X-Authority-Analysis: v=2.4 cv=etlKXYpX c=1 sm=1 tr=0 ts=6b1f6f2b cx=c_pps
- a=AfN7/Ok6k8XGzOShvHwTGQ==:117 a=AfN7/Ok6k8XGzOShvHwTGQ==:17
- a=pUM-KoujPXoA:10 a=VkNPw1HP01LnGYTKEx00:22 a=RnoormkPH1_aCDwRdu11:22
- a=Y2IxJ9c9Rs8Kov3niI8_:22 a=VnNF1IyMAAAA:8 a=_DqGnxohfowEggS0ydgA:9
-X-Proofpoint-ORIG-GUID: WDUsUVTSjupnvXcL0l_a4r_sPeFu_gKU
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjE0MDAxNSBTYWx0ZWRfX1V/Tb4J+VNCu
- hQqXCq30KzkbFjIAje8VMGqVVUcZQa81v8d4a2k2gWpQ7Li+3TpnO5ZSq6KINEF5CCu3B+FE8y/
- HEDhBA6AN9XLAefQ3kgU2Qa7OFJumRI=
-X-Proofpoint-GUID: w64HdQ5GzNMPhLFiWHGrcF25AcB3qLAl
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjE0MDAxNSBTYWx0ZWRfX1C2zvyBnihki
- W7Uqw0RsE83TF9w1PMD1GlNis9PHCuHV9mRtrCjJEUqVz6M11+HH+y57ivyx0+uwS0Z6bS/MQmH
- vW8X7jBi+8eFGm1/F2V3sd45mmHtgEpJvOFxkBZF6ycbZMuyId4PyHQBVDRXlqnGyX/4R8QD55Y
- 7kC2ZAE1rA8LQHL58TFxlCJ8VJVAkGG6Z5s9hgxTga3yipkIzuK168uuTQR/MMfU6hfvvGgRTAQ
- bZwzYz1rGzvu/OQ1EcMrDldfhGmTcxoJ2VTNd0yAi82OJB9m5mBOsNt9vrENr+gqhZUsthtoRLo
- MtEbIsa7W/5pxVec5DEGN7K8HyJdb545IzaaTCENy9Qp6xviylNtKw3JlkMeq0LCggttqKy4SmZ
- Seb8Pzn5f3s8sF0Nc+QMae+eZkTm1/U4frfwDCq+kKed16b7Ks/eAiI6m1k8Jg/PU1mvEhakRiO
- E1GYx/4Yrv94LcY3Fvw==
-X-Proofpoint-Virus-Version: vendor=baseguard
- engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
- definitions=2026-12-14_01,2026-12-12_02,2025-10-01_01
-X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
- clxscore=1015 impostorscore=0 spamscore=0 malwarescore=0 bulkscore=0
- phishscore=0 suspectscore=0 adultscore=0 priorityscore=1501
- lowpriorityscore=0 classifier=typeunknown authscore=0 authtc= authcc=
- route=outbound adjust=0 reason=mlx scancount=1 engine=8.22.0-2612040000
- definitions=main-2612140015
+Content-Type: text/plain; charset=US-ASCII
+Content-Transfer-Encoding: 7bit
 
-During kexec_file_load (kexec -s) on 64-bit PowerPC platforms (both
-pseries and PowerNV), update_cpus_node() deletes all CPU subnodes under
-/cpus in the FDT and re-adds them sequentially from the live device
-tree. Because fdt_add_subnode() inserts each new subnode at the head of
-the parent's child list, rebuilding /cpus this way reverses the order of
-all CPU nodes in the FDT. Additionally, prior DLPAR CPU add/remove
-operations prepend newly attached CPU nodes to the head of the live
-device tree's /cpus child list, altering their relative order.
+On Mon, 07 Dec 2026 20:07:14 -0600
+Rodrigo Alencar via B4 Relay <devnull+rodrigo.alencar.analog.com@kernel.org> wrote:
 
-On both PowerVM (pseries) and OPAL (PowerNV), firmware populates /cpus
-subnodes in ascending hardware CPU ID order at boot, and
-smp_setup_cpu_maps() assigns logical CPU numbers by walking /cpus in
-device-tree order. When the kexec/kdump kernel subsequently boots with
-a reversed or reordered FDT, logical CPU numbering and NUMA node
-assignments end up inverted or shifted. For example, on a 12-core
-(96-CPU) system across 3 NUMA nodes:
+> From: Rodrigo Alencar <rodrigo.alencar@analog.com>
+> 
+> Add support for the Analog Devices ADMV1355, a 17.7 GHz to 55 GHz
+> wideband microwave upconverter.
+> 
+> The driver follows the datasheet power-up sequence: the device is reset
+> and configured with CEN low, the factory calibration is reloaded from
+> NVM if the health check fails, the minimum recommended settings are
+> applied, and only then CEN is set. The LO tunable filters are configured
+> from the LO input frequency: the rate of the LO input clock, followed
+> through a clock notifier, or, as the LO source is not always a clock
+> provider, the value written to the LO frequency attribute when the
+> clock is absent.
+> 
+> The channels follow the signal chain:
+> 
+>   out_altvoltage0    RF output, with "band" selecting the low band
+>                      (17.7 GHz to 34 GHz) or high band (30 GHz to 55 GHz)
+>                      RF chain, and the RF attenuators DSA1/DSA2 combined
+>                      (hardwaregain)
+>   in_altvoltage0     LO input: frequency and mixer "sideband"
+>   in_altvoltage0_i/q LO I/Q phase trim (calibphase) and LO nulling
+>                      offsets (calibbias)
+>   in_altvoltage1     complex IF input, with "band" selecting the
+>                      1 GHz to 4 GHz or 3 GHz to 12 GHz path
+>   in_altvoltage1_i/q IF fine-adjust attenuators DSAI/DSAQ (hardwaregain)
+> 
+> Child channels point to their parent through the channel parent
+> attribute. The RF attenuators DSA1 and DSA2 are in the same RF signal
+> path, so they are set as a single gain of the RF output, following the
+> datasheet RF gain policy: attenuate with DSA1 first, then DSA2, to
+> optimize the output P1dB and IP3.
+> 
+> The attributes read the settings back from the readback registers,
+> which hold the values applied by the device.
+> 
+> Only one input can feed the mixer, and which one depends on how the
+> board is wired, so the input is selected by the adi,input-mode
+> property, and enabled at probe. The complex IF input channel carries
+> the attributes of the IF signal chain: its band only applies to the
+> complex IF input, returning -EOPNOTSUPP otherwise, while DSAI/DSAQ are
+> fed by the IF hybrid input as well. The baseband input bypasses the IF
+> signal chain, so the IF channels, which come last, are left out.
+> 
+> The sideband is left to userspace, as it depends on the IF frequency
+> plan, which is unknown to the driver.
+> 
+> The LO input runs at 8.85 GHz to 27.5 GHz, which does not fit the
+> unsigned long clock rates of 32-bit platforms, so an LO input clock is
+> rejected there, and the LO frequency has to be written instead.
+> 
+> Co-developed-by: George Mois <george.mois@analog.com>
+> Signed-off-by: George Mois <george.mois@analog.com>
+> Signed-off-by: Rodrigo Alencar <rodrigo.alencar@analog.com>
+A few quick comments inline as I'm running out of stamina
+for reviewing today and clearly the big questions on this driver
+are all around the ABI.  I'll aim to get to that a bit later
+in the week.
 
-At initial boot (and with this fix):
-  # lscpu | grep NUMA
-  NUMA node(s):                            3
-  NUMA node0 CPU(s):                       0-55
-  NUMA node2 CPU(s):                       56-63
-  NUMA node3 CPU(s):                       64-95
+> diff --git a/drivers/iio/frequency/admv1355.c b/drivers/iio/frequency/admv1355.c
+> new file mode 100644
+> index 000000000000..bd2f4ceeed0d
+> --- /dev/null
+> +++ b/drivers/iio/frequency/admv1355.c
+> @@ -0,0 +1,1335 @@
+> +// SPDX-License-Identifier: GPL-2.0-only
+> +/*
+> + * ADMV1355 17.7 GHz to 55 GHz Wideband Microwave Upconverter
+> + *
+> + * Copyright (C) 2026 Analog Devices, Inc.
+> + */
+> +
+> +#include <linux/array_size.h>
+> +#include <linux/bitfield.h>
+> +#include <linux/bitops.h>
+> +#include <linux/bits.h>
+> +#include <linux/cleanup.h>
+> +#include <linux/clk.h>
+> +#include <linux/container_of.h>
+> +#include <linux/delay.h>
+> +#include <linux/device.h>
+> +#include <linux/device-id/of.h>
+> +#include <linux/device-id/spi.h>
 
-With kexec -s before this fix:
-  # lscpu | grep NUMA
-  NUMA node(s):                            3
-  NUMA node0 CPU(s):                       40-95
-  NUMA node2 CPU(s):                       32-39
-  NUMA node3 CPU(s):                       0-31
+Look at the many replies from Uwe to folk
+doing this.
 
-Move add_cpu_node_fdt() out of CONFIG_CRASH_HOTPLUG and reuse it in
-update_cpus_node() so subnodes are consistently named using
-kbasename(dn->full_name) and duplicate entries are skipped if already
-present. Collect the live /cpus CPU device nodes in update_cpus_node()
-retrying the count and collection walks if concurrent DLPAR operations
-add CPU nodes in between. Sort the collected nodes in descending order
-of their base hardware CPU ID ("ibm,ppc-interrupt-server#s" or "reg",
-falling back to U32_MAX if neither property is present, with the node
-name as a deterministic tie-breaker) and insert them into the FDT via
-add_cpu_node_fdt() so that fdt_add_subnode() places them in ascending
-order matching initial boot.
+> +#include <linux/err.h>
+> +#include <linux/gpio/consumer.h>
+> +#include <linux/kstrtox.h>
+> +#include <linux/limits.h>
+> +#include <linux/math.h>
+> +#include <linux/math64.h>
+> +#include <linux/module.h>
+> +#include <linux/mutex.h>
+> +#include <linux/notifier.h>
+> +#include <linux/regmap.h>
+> +#include <linux/regulator/consumer.h>
+> +#include <linux/spi/spi.h>
+> +#include <linux/sysfs.h>
+> +#include <linux/types.h>
+> +#include <linux/unaligned.h>
+> +#include <linux/units.h>
+> +
+> +#include <linux/iio/iio.h>
 
-Fixes: 40c753993e3a ("powerpc/kexec_file: Use current CPU info while setting up FDT")
-Signed-off-by: Srikar Dronamraju <srikar@linux.ibm.com>
----
- arch/powerpc/kexec/core_64.c | 185 +++++++++++++++++++++++------------
- 1 file changed, 120 insertions(+), 65 deletions(-)
+> +/* ADMV1355_REG_RF_BAND_PHASE_Q */
+> +#define ADMV1355_RF_BAND_SELECT_MSK	BIT(7)
+> +#define ADMV1355_LO_PHASE_Q_MSK		GENMASK(6, 2)
+> +#define ADMV1355_LO_TRAP_H_MSK		GENMASK(1, 0)
+> +
+> +/* ADMV1355_REG_LO_BAND_PHASE_I */
+> +#define ADMV1355_LO_BAND_MSK		BIT(7)
+> +#define ADMV1355_MIXER_BAND_MSK		BIT(6)
+> +#define ADMV1355_LO_SIDEBAND_MSK	BIT(5)
+> +#define ADMV1355_LO_PHASE_I_MSK		GENMASK(4, 0)
+> +
+> +/* ADMV1355_REG_IF_DSA */
+> +#define ADMV1355_DSAQ_MSK		GENMASK(7, 4)
+> +#define ADMV1355_DSAI_MSK		GENMASK(3, 0)
 
-diff --git a/arch/powerpc/kexec/core_64.c b/arch/powerpc/kexec/core_64.c
-index ad0bb2b966d7..9c4de8083c7f 100644
---- a/arch/powerpc/kexec/core_64.c
-+++ b/arch/powerpc/kexec/core_64.c
-@@ -18,6 +18,7 @@
- #include <linux/hardirq.h>
- #include <linux/of.h>
- #include <linux/libfdt.h>
-+#include <linux/sort.h>
- 
- #include <asm/page.h>
- #include <asm/current.h>
-@@ -478,6 +479,85 @@ static int add_node_props(void *fdt, int node_offset, const struct device_node *
- 	return ret;
- }
- 
-+/**
-+ * add_cpu_node_fdt - Add the node of a CPU to the /cpus node of the FDT.
-+ * @dn:		      Device node associated with the CPU core.
-+ * @fdt:	      Flattened device tree to update.
-+ *
-+ * Returns 0 on success (or if already present), negative errno on error.
-+ */
-+static int add_cpu_node_fdt(struct device_node *dn, void *fdt)
-+{
-+	const char *name = kbasename(dn->full_name);
-+	int cpus_offset, node_offset, ret;
-+
-+	cpus_offset = fdt_path_offset(fdt, "/cpus");
-+	if (cpus_offset < 0) {
-+		pr_err("Error reading /cpus node: %s\n", fdt_strerror(cpus_offset));
-+		return cpus_offset;
-+	}
-+
-+	/* Do nothing if node already exists in FDT */
-+	node_offset = fdt_subnode_offset(fdt, cpus_offset, name);
-+	if (node_offset >= 0)
-+		return 0;
-+
-+	if (node_offset != -FDT_ERR_NOTFOUND) {
-+		pr_err("Error finding %s subnode: %s\n", name,
-+		       fdt_strerror(node_offset));
-+		return node_offset;
-+	}
-+
-+	node_offset = fdt_add_subnode(fdt, cpus_offset, name);
-+	if (node_offset < 0) {
-+		pr_err("Unable to add %s subnode: %s\n", name,
-+		       fdt_strerror(node_offset));
-+		return node_offset;
-+	}
-+
-+	ret = add_node_props(fdt, node_offset, dn);
-+	if (ret < 0) {
-+		pr_err("Unable to add properties to %s: %s\n", name,
-+		       fdt_strerror(ret));
-+		fdt_del_node(fdt, node_offset);
-+	}
-+
-+	return ret;
-+}
-+
-+static u32 cpu_node_id(const struct device_node *dn)
-+{
-+	u32 id;
-+
-+	/*
-+	 * Each /cpus subnode represents a core whose interrupt servers
-+	 * (or reg) start at the core's base hardware thread ID.
-+	 */
-+	if (!of_property_read_u32(dn, "ibm,ppc-interrupt-server#s", &id))
-+		return id;
-+
-+	if (!of_property_read_u32(dn, "reg", &id))
-+		return id;
-+
-+	return U32_MAX;
-+}
-+
-+static int cpu_node_cmp(const void *a, const void *b)
-+{
-+	const struct device_node *dna = *(const struct device_node * const *)a;
-+	const struct device_node *dnb = *(const struct device_node * const *)b;
-+	u32 ida = cpu_node_id(dna);
-+	u32 idb = cpu_node_id(dnb);
-+
-+	/* Sort descending so fdt_add_subnode() produces ascending FDT order */
-+	if (ida < idb)
-+		return 1;
-+	if (ida > idb)
-+		return -1;
-+
-+	return strcmp(kbasename(dnb->full_name), kbasename(dna->full_name));
-+}
-+
- /**
-  * update_cpus_node - Update cpus node of flattened device tree using of_root
-  *                    device node.
-@@ -491,10 +571,9 @@ static int add_node_props(void *fdt, int node_offset, const struct device_node *
- int update_cpus_node(void *fdt)
- {
- 	int prev_node_offset;
--	const char *device_type;
- 	const struct fdt_property *prop;
--	struct device_node *cpus_node, *dn;
--	int cpus_offset, cpus_subnode_offset, ret = 0;
-+	struct device_node *cpus_node, *dn, **cpu_nodes;
-+	int cpus_offset, cpus_subnode_offset, nr_cpus, i, ret = 0;
- 
- 	cpus_offset = fdt_path_offset(fdt, "/cpus");
- 	if (cpus_offset < 0 && cpus_offset != -FDT_ERR_NOTFOUND) {
-@@ -532,81 +611,57 @@ int update_cpus_node(void *fdt)
- 		return -EINVAL;
- 	}
- 
--	/* Add all /cpus sub-nodes of device_type == "cpu" to FDT */
-+retry:
-+	nr_cpus = 0;
- 	for_each_child_of_node(cpus_node, dn) {
--		/* Ignore device nodes that do not have a device_type property
--		 * or device_type != "cpu".
--		 */
--		device_type = of_get_property(dn, "device_type", NULL);
--		if (!device_type || strcmp(device_type, "cpu"))
--			continue;
--
--		cpus_subnode_offset = fdt_add_subnode(fdt, cpus_offset, dn->full_name);
--		if (cpus_subnode_offset < 0) {
--			pr_err("Unable to add %s subnode: %s\n", dn->full_name,
--			       fdt_strerror(cpus_subnode_offset));
--			ret = cpus_subnode_offset;
--			goto out;
--		}
--
--		ret = add_node_props(fdt, cpus_subnode_offset, dn);
--		if (ret < 0)
--			goto out;
-+		if (of_node_is_type(dn, "cpu"))
-+			nr_cpus++;
- 	}
--out:
--	of_node_put(cpus_node);
--	of_node_put(dn);
--	return ret;
--}
--#endif /* CONFIG_KEXEC_FILE || CONFIG_CRASH_DUMP */
--
--#ifdef CONFIG_CRASH_HOTPLUG
--/**
-- * add_cpu_node_fdt - Add the node of a CPU to the /cpus node of the FDT.
-- * @dn:		      Device node associated with the CPU core.
-- * @fdt:	      Flattened device tree to update.
-- *
-- * Returns 0 on success (or if already present), negative errno on error.
-- */
--static int add_cpu_node_fdt(struct device_node *dn, void *fdt)
--{
--	const char *name = kbasename(dn->full_name);
--	int cpus_offset, node_offset, ret;
- 
--	cpus_offset = fdt_path_offset(fdt, "/cpus");
--	if (cpus_offset < 0) {
--		pr_err("Error reading /cpus node: %s\n", fdt_strerror(cpus_offset));
--		return cpus_offset;
-+	cpu_nodes = kcalloc(nr_cpus, sizeof(*cpu_nodes), GFP_KERNEL);
-+	if (!cpu_nodes) {
-+		of_node_put(cpus_node);
-+		return -ENOMEM;
- 	}
- 
--	/* Do nothing if node already exists in FDT */
--	node_offset = fdt_subnode_offset(fdt, cpus_offset, name);
--	if (node_offset >= 0)
--		return 0;
--
--	if (node_offset != -FDT_ERR_NOTFOUND) {
--		pr_err("Error finding %s subnode: %s\n", name,
--		       fdt_strerror(node_offset));
--		return node_offset;
--	}
-+	i = 0;
-+	for_each_child_of_node(cpus_node, dn) {
-+		if (!of_node_is_type(dn, "cpu"))
-+			continue;
- 
--	node_offset = fdt_add_subnode(fdt, cpus_offset, name);
--	if (node_offset < 0) {
--		pr_err("Unable to add %s subnode: %s\n", name,
--		       fdt_strerror(node_offset));
--		return node_offset;
-+		if (i >= nr_cpus) {
-+			of_node_put(dn);
-+			while (i > 0)
-+				of_node_put(cpu_nodes[--i]);
-+			kfree(cpu_nodes);
-+			goto retry;
-+		}
-+		cpu_nodes[i++] = of_node_get(dn);
- 	}
-+	/* Update nr_cpus in case nodes were detached between the two walks */
-+	nr_cpus = i;
- 
--	ret = add_node_props(fdt, node_offset, dn);
--	if (ret < 0) {
--		pr_err("Unable to add properties to %s: %s\n", name,
--		       fdt_strerror(ret));
--		fdt_del_node(fdt, node_offset);
-+	/*
-+	 * Sort in descending hardware CPU ID order so fdt_add_subnode()
-+	 * inserts them into the FDT in ascending order, even after DLPAR
-+	 * add/remove operations have reordered of_root's child list.
-+	 */
-+	sort(cpu_nodes, nr_cpus, sizeof(*cpu_nodes), cpu_node_cmp, NULL);
-+	for (i = 0; i < nr_cpus; i++) {
-+		ret = add_cpu_node_fdt(cpu_nodes[i], fdt);
-+		if (ret < 0)
-+			break;
- 	}
- 
-+	for (i = 0; i < nr_cpus; i++)
-+		of_node_put(cpu_nodes[i]);
-+	kfree(cpu_nodes);
-+	of_node_put(cpus_node);
- 	return ret;
- }
-+#endif /* CONFIG_KEXEC_FILE || CONFIG_CRASH_DUMP */
- 
-+#ifdef CONFIG_CRASH_HOTPLUG
- /**
-  * remove_cpu_node_fdt - Remove node of a CPU from the /cpus node of the FDT.
-  * @dn:			 Device node associated with the CPU core.
--- 
-2.52.0
+Just moving these field definitions to under the reg one would
+avoid the need for the comment. Use a bit of extra space
+so we can separate visually registers and fields.
+
+
+> +
+> +#define ADMV1355_LO_IQ_CHAN(_idx, _mod) {				\
+> +	.type = IIO_ALTVOLTAGE,						\
+> +	.indexed = 1,							\
+> +	.modified = 1,							\
+> +	.channel = 0,							\
+> +	.channel2 = _mod,						\
+> +	.address = _idx,						\
+> +	.info_mask_separate = BIT(IIO_CHAN_INFO_CALIBBIAS),		\
+> +	.info_mask_separate_available = BIT(IIO_CHAN_INFO_CALIBBIAS),	\
+> +	.ext_info = admv1355_lo_iq_ext_info,				\
+> +	.parent = &admv1355_channels[ADMV1355_CHAN_LO],			\
+> +}
+> +
+> +#define ADMV1355_IF_IQ_CHAN(_idx, _mod) {				\
+> +	.type = IIO_ALTVOLTAGE,						\
+> +	.indexed = 1,							\
+> +	.modified = 1,							\
+> +	.channel = 1,							\
+> +	.channel2 = _mod,						\
+> +	.address = _idx,						\
+> +	.info_mask_separate = BIT(IIO_CHAN_INFO_HARDWAREGAIN),		\
+> +	.info_mask_separate_available = BIT(IIO_CHAN_INFO_HARDWAREGAIN),\
+> +	.parent = &admv1355_channels[ADMV1355_CHAN_IF_COMPLEX],		\
+> +}
+> +
+> +static const struct iio_chan_spec admv1355_channels[] = {
+> +	[ADMV1355_CHAN_RF] = {
+> +		.type = IIO_ALTVOLTAGE,
+> +		.indexed = 1,
+> +		.output = 1,
+> +		.channel = 0,
+> +		.address = ADMV1355_CHAN_RF,
+> +		.info_mask_separate = BIT(IIO_CHAN_INFO_HARDWAREGAIN),
+
+It's a voltage channel, so why is hardwaregain appropriate rather than
+scale?
+
+> +		.info_mask_separate_available = BIT(IIO_CHAN_INFO_HARDWAREGAIN),
+> +		.ext_info = admv1355_rf_ext_info,
+> +	},
+> +	[ADMV1355_CHAN_LO] = {
+> +		.type = IIO_ALTVOLTAGE,
+> +		.indexed = 1,
+> +		.channel = 0,
+> +		.address = ADMV1355_CHAN_LO,
+> +		.info_mask_separate = BIT(IIO_CHAN_INFO_FREQUENCY),
+> +		.ext_info = admv1355_lo_ext_info,
+
+So this is the control if we have no clock?
+
+> +	},
+> +	[ADMV1355_CHAN_LO_I] = ADMV1355_LO_IQ_CHAN(ADMV1355_CHAN_LO_I, IIO_MOD_I),
+> +	[ADMV1355_CHAN_LO_Q] = ADMV1355_LO_IQ_CHAN(ADMV1355_CHAN_LO_Q, IIO_MOD_Q),
+> +	[ADMV1355_CHAN_IF_COMPLEX] = {
+> +		.type = IIO_ALTVOLTAGE,
+> +		.indexed = 1,
+> +		.channel = 1,
+> +		.address = ADMV1355_CHAN_IF_COMPLEX,
+> +		.ext_info = admv1355_if_complex_ext_info,
+> +	},
+> +	[ADMV1355_CHAN_IF_I] = ADMV1355_IF_IQ_CHAN(ADMV1355_CHAN_IF_I, IIO_MOD_I),
+> +	[ADMV1355_CHAN_IF_Q] = ADMV1355_IF_IQ_CHAN(ADMV1355_CHAN_IF_Q, IIO_MOD_Q),
+> +};
+
+> +
+> +/* NVM health check, see datasheet Rev. A p. 66 */
+> +static int admv1355_nvm_loaded(struct admv1355_state *st, bool *loaded)
+> +{
+> +	static const u8 shadow_regs[] = { 0x33, 0x34, 0x37, 0x38 };
+> +	struct device *dev = &st->spi->dev;
+> +	unsigned int val, i;
+> +	int ret;
+> +
+> +	*loaded = false;
+> +
+> +	for (i = 0; i < ARRAY_SIZE(shadow_regs); i++) {
+
+	for (unsigned int i = 0;...
+
+> +		ret = regmap_write(st->regmap, ADMV1355_REG_NVM_READ_ADDR,
+> +				   shadow_regs[i]);
+> +		if (ret)
+> +			return ret;
+> +
+> +		ret = regmap_read(st->regmap, ADMV1355_REG_NVM_READ_ADDR, &val);
+> +		if (ret)
+> +			return ret;
+> +
+> +		if (val != shadow_regs[i])
+> +			return dev_err_probe(dev, -EIO,
+> +					     "NVM address 0x%02x readback mismatch: 0x%02x\n",
+> +					     shadow_regs[i], val);
+> +
+> +		ret = regmap_read(st->regmap, ADMV1355_REG_NVM_READ_DATA, &val);
+> +		if (ret)
+> +			return ret;
+> +
+> +		if (!val)
+> +			return 0;
+> +	}
+> +
+> +	*loaded = true;
+> +
+> +	return 0;
+> +}
+
+> +static int admv1355_setup(struct admv1355_state *st)
+> +{
+> +	unsigned int id_l, id_h;
+> +	int ret;
+> +
+> +	/* Soft reset self-clears */
+> +	ret = regmap_write(st->regmap, ADMV1355_REG_SPI_CONFIG,
+> +			   ADMV1355_SOFT_RESET_MSK);
+> +	if (ret)
+> +		return ret;
+> +
+> +	fsleep(1000);
+> +
+> +	if (!(st->spi->mode & SPI_3WIRE)) {
+> +		ret = regmap_write(st->regmap, ADMV1355_REG_SPI_CONFIG,
+> +				   ADMV1355_SDO_ACTIVE_MSK);
+> +		if (ret)
+> +			return ret;
+> +	}
+> +
+> +	ret = admv1355_check_spi(st);
+> +	if (ret)
+> +		return ret;
+> +
+> +	ret = regmap_read(st->regmap, ADMV1355_REG_PRODUCT_ID_L, &id_l);
+> +	if (ret)
+> +		return ret;
+> +
+> +	ret = regmap_read(st->regmap, ADMV1355_REG_PRODUCT_ID_H, &id_h);
+> +	if (ret)
+> +		return ret;
+No bulk read support?  If without hardware support regmap should be able
+to do it for you.
+> +
+> +	dev_dbg(&st->spi->dev, "product ID: 0x%04x\n", id_h << 8 | id_l);
+
+Which would then make that an endian conversion.
+
+> +
+> +	ret = admv1355_nvm_init(st);
+> +	if (ret)
+> +		return ret;
+> +
+> +	ret = regmap_multi_reg_write(st->regmap, admv1355_init_seq,
+> +				     ARRAY_SIZE(admv1355_init_seq));
+> +	if (ret)
+> +		return ret;
+> +
+> +	ret = admv1355_set_lo_filters(st, st->lo_rate);
+> +	if (ret)
+> +		return ret;
+> +
+> +	return regmap_write(st->regmap, ADMV1355_REG_IF_ENABLE,
+> +			    admv1355_input_en[st->input_mode]);
+> +}
+
+
+> +
+> +static const struct spi_device_id admv1355_id[] = {
+> +	{ "admv1355" },
+
+Named initializers for these.
+
+> +	{ }
+> +};
+> +MODULE_DEVICE_TABLE(spi, admv1355_id);
+
 
