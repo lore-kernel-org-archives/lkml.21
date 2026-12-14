@@ -1,48 +1,48 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=140.207.15.114
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797245815;
-	b=WnDdeA2DE8kbRh1t12GA4IVMMQEfC4VX3+VV0fqBoq0LhG9Ty4r1eJj2NQ7/5Us767Wk
-	 CmOI3vud47wEZZCNo1mnUfgp5bXNtq0CcK9MxbZHaap2wqkKQm0Ffb7r92bOx2AGLSeU4
-	 DDzXG0krOQ79cYejKw+/n1ILu0RZbhGCD3iWuF1Y7F7B80uST/l+az5mU9SbWatpj4SBq
-	 Q3m/4Oh9jpJtPOIqfbUyazoOwV+2+cvs5aKKItMydqK1VXB5KKhtZZG9qZhqCQ1oAxvpy
-	 Tml58bi78ZbSLgyNQVGlZfUoFGAgjGMujfRa78gBQ9bVI7WGQjrj/ivAsvrN2sDpZIw==
+	t=1797245817;
+	b=mbbUmQ7csYrIK1A0gN4pjqV6einkH+oJWMC+2WKfbztEdoAE5IVOhfU23Urc9zMhXlrP
+	 PnYSWNbPoz65CkT8QZrKh5ezq9kXwy0rNxvgYLgHd/ml7h9HdYjLKA0h8S8pdNnB7ipzf
+	 K//p0fLyXzyQPPki8QsvH5PjFTmIbVOlR6diiIroEYTl3P3qbUE433vF2Hl79geUh4dow
+	 tc4o5A5QvvTqlAANEwSuRK1Q4L0RVrQ5sbD9o1O2fXGtnkeFdT+cJzVTaIz6A038LfkDl
+	 BlTqJtkBFg45fXJfX/xAd2OcOodENE74pNx53l1K8Qvjp4+kA5o+NhJZDmqfJon8Lrw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797245815;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797245817;
 	h=DMARC-Filter:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:
 	 X-Mailer:In-Reply-To:References:MIME-Version:
 	 Content-Transfer-Encoding;
-	bh=SLeqQhoG7HTV9fQuRqjCb618kU7y+gFHno2lCJHAX6U=;
-	b=ix1mekz0IJ2i+G60M2WvTNQ0UupievYunS80zmD5S+pPrbwdkm6FPIdjXFByu3NmQOww
-	 2mDc9dPvV/iHJypuWp+lEJBaBuFoKHXYDe8TqbQUQHZb/b9iTYHlDbbB6ExBL8VzwXsRj
-	 GtBamzFGegXEch6QyhpYVYknTaMYeTJAKbRt6d5eYWaPUjLLcsSkEd01BZOW15yH9n5MI
-	 5s0hdRvwfhi4U2/BUFbLifPbZuF+EglzIaO3rY6BikQ1j/KAP+m/U5p4uWlfdAIc7QL9A
-	 whUi87hPXxRw/1N2F8BE8yfmWe2KAhMu3PCYvKiQJioBlEEBL8IMPFJmDy2uq1CnjfA==
+	bh=Nr3Pvw3sX34nJvto6p1uTIxEiM9W1OQJfMUU3P0fc6s=;
+	b=XxWs6tEUP91oSxpUrGBVzcN1MbGqeDU35bIvWmkKmaIyMDyxS3xSS6os0tsLt8gq/gA3
+	 nvWR+rsnrc8nVbAXoCZg/cGIHyh8Xt5L6AMUoSdqrQVovKdacpPNRht31UsqR3sCrwFec
+	 T4aa0fO1yJVoYEomUkBTv43HW05cR7q24aBcz2446NwIWqxh4bhqGau0XuEZlgKAjZCtB
+	 bTdWzxxoN/Gljlq6AVelQ+lH+c26Tl8wUnvvr09GJ7Jl8n06mrqjQLR7QVDxJuq4N0RAm
+	 /hV3Jr2zwBTxQ3yzRgCgz7dWVebttvXiOSOk96r6in+TAY/q6OLTGIPKKRlr/jdPfKA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=cixtech.com;
 	spf=pass smtp.mailfrom=cixtech.com;
-	dkim=pass header.d=cixtech.com header.i=@cixtech.com header.a=rsa-sha256 header.s=smtp-int header.b=DK4Sk8F3;
+	dkim=pass header.d=cixtech.com header.i=@cixtech.com header.a=rsa-sha256 header.s=smtp-int header.b=S9pv2NHa;
 	arc=none smtp.remote-ip=140.207.15.114
 Received: from smtp.cixtech.com (smtp.cixtech.com [140.207.15.114])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BDAAB606A6B6;
-	Mon, 14 Dec 2026 10:56:54 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org BDAAB606A6B6
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B4D1560A2626;
+	Mon, 14 Dec 2026 10:56:56 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B4D1560A2626
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=cixtech.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=cixtech.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=cixtech.com header.i=@cixtech.com header.a=rsa-sha256 header.s=smtp-int header.b=DK4Sk8F3
+	dkim=pass (2048-bit key) header.d=cixtech.com header.i=@cixtech.com header.a=rsa-sha256 header.s=smtp-int header.b=S9pv2NHa
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=cixtech.com;
-	s=smtp-int; t=1797245919;
-	bh=SLeqQhoG7HTV9fQuRqjCb618kU7y+gFHno2lCJHAX6U=;
+	s=smtp-int; t=1797245928;
+	bh=Nr3Pvw3sX34nJvto6p1uTIxEiM9W1OQJfMUU3P0fc6s=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References:From;
-	b=DK4Sk8F3HO8Sq2vcycbekHaLvt13PQQnUsHdfIlIiYEe2SXkdaphuvbl03ck8MO1/
-	 6HGS+eeKvPPLfGu6kOaFdn9N6hFOesjHDl0+ZbErFTkIYJ4UTPUfTrGqzraOxABjyM
-	 10okxmc5yXLM9LfrZTuhVDIUO/F50QjAgQ1J5/ozMxJwQlf58Loor9qqyAVqh73WNw
-	 JOqi9ZHZBIwaayk0le6yQBrJXGRHgYBxmtwx4DMSfirTz841eFz+80IeAVccCi1Gkr
-	 9s1x3WmGtYva0ccX/GjN107KYpqw/moHLaHPa+F/cqQJ1aRbQ9d3wDeqSDZxVSQdeE
-	 Aad0hNNugJVeQ==
+	b=S9pv2NHa0/C09lvVYnQY0LioznkU0JeAOVvLivuVoloNZZLYKX9M6fauvt1fsNuCi
+	 Dbu4y7ExBDScAPNT82CWXhwaRV0ZP228a9nUFQVU6WSOPArLJoOUJ9NZ6sM/Xpk7bC
+	 a5HqfrNOxvKRSM6NqHtywQMbVgipNLnodk/GtIS7ptqHkXyq8cTBW+MtB/MUEmrnIY
+	 +HD9yy5/Miovnop2wOpqp/UUJAuGmbgX7lX1QX3KuEWnWTRtE47cwF7C9/NQDSZfC5
+	 rPfCikpl3Eg5f431SqfxGqL3VkeLrO4otVP1t6wxBIHQESFixKYQlgVf7KezPyqVCe
+	 /u3li0hmN+rtA==
 From: Jelly Jia <jelly.jia@cixtech.com>
 To: vkoul@kernel.org,
 	Frank.Li@kernel.org,
@@ -56,9 +56,9 @@ Cc: devicetree@vger.kernel.org,
 	linux-arm-kernel@lists.infradead.org,
 	linux-kernel@vger.kernel.org,
 	jelly.jia@cixtech.com
-Subject: [PATCH v8 06/15] dmaengine: virt-dma: Find submitted descriptors by cookie
-Date: Mon, 14 Dec 2026 18:56:23 +0800
-Message-ID: <20261214105632.1938335-7-jelly.jia@cixtech.com>
+Subject: [PATCH v8 10/15] dmaengine: arm-dma350: Add linked-command pool infrastructure
+Date: Mon, 14 Dec 2026 18:56:27 +0800
+Message-ID: <20261214105632.1938335-11-jelly.jia@cixtech.com>
 X-Mailer: git-send-email 2.54.0
 In-Reply-To: <20261214105632.1938335-1-jelly.jia@cixtech.com>
 References: <20261214105632.1938335-1-jelly.jia@cixtech.com>
@@ -75,35 +75,158 @@ Content-Transfer-Encoding: 8bit
 
 From: Jelly Jia <Jelly.Jia@cixtech.com>
 
-Submitted descriptors have a valid cookie before issue_pending() moves
-them to the issued list. Searching only issued work makes drivers miss
-queued transactions when reporting their status.
+Peripheral command links are fetched by the DMA engine rather than
+loaded only by the CPU. Describe their little-endian layout explicitly
+and provide a coherent pool with cacheline-aligned allocations.
 
-Search both queues in the common helper rather than duplicating the
-submitted-queue lookup in individual drivers.
+Embed the command-address metadata in a flexible descriptor array to
+avoid a second metadata allocation. Keep CPU-loaded memcpy and memset
+commands in native byte order. Hardware command buffers remain separate
+coherent pool allocations.
 
-Fixes: fe045874aaf4 ("dmaengine: virt-dma: vchan_find_desc()")
-Link: https://lore.kernel.org/axMSOE878y14TYUM@SMW015318/
+This prepares allocation and release without advertising slave support.
+
+Link: https://lore.kernel.org/axMZG43wX_tu2Qu7@SMW015318/
 Signed-off-by: Jelly Jia <Jelly.Jia@cixtech.com>
 ---
- drivers/dma/virt-dma.c | 4 ++++
- 1 file changed, 4 insertions(+)
+ drivers/dma/arm-dma350.c | 63 ++++++++++++++++++++++++++++++++++++++--
+ 1 file changed, 60 insertions(+), 3 deletions(-)
 
-diff --git a/drivers/dma/virt-dma.c b/drivers/dma/virt-dma.c
-index 7961172a780d..05a32a907958 100644
---- a/drivers/dma/virt-dma.c
-+++ b/drivers/dma/virt-dma.c
-@@ -72,6 +72,10 @@ struct virt_dma_desc *vchan_find_desc(struct virt_dma_chan *vc,
- 		if (vd->tx.cookie == cookie)
- 			return vd;
+diff --git a/drivers/dma/arm-dma350.c b/drivers/dma/arm-dma350.c
+index 271e014d0a19..0144b6ed8f8d 100644
+--- a/drivers/dma/arm-dma350.c
++++ b/drivers/dma/arm-dma350.c
+@@ -3,14 +3,19 @@
+ // Arm DMA-350 driver
  
-+	list_for_each_entry(vd, &vc->desc_submitted, node)
-+		if (vd->tx.cookie == cookie)
-+			return vd;
+ #include <linux/bitfield.h>
++#include <linux/bitops.h>
++#include <linux/byteorder/generic.h>
++#include <linux/cache.h>
+ #include <linux/cleanup.h>
+ #include <linux/dma-mapping.h>
+ #include <linux/dmaengine.h>
++#include <linux/dmapool.h>
+ #include <linux/io.h>
+ #include <linux/iopoll.h>
+ #include <linux/module.h>
+ #include <linux/of.h>
+ #include <linux/platform_device.h>
++#include <linux/slab.h>
+ 
+ #include "dmaengine.h"
+ #include "virt-dma.h"
+@@ -177,11 +182,36 @@ enum ch_cfg_memattr {
+ 	MEMATTR_WB = 0xff
+ };
+ 
++/* Register-update words in the order selected by the slave header. */
++struct d350_slave_cmd {
++	__le32 header;
++	__le32 ctrl;
++	__le64 src_addr;
++	__le64 dst_addr;
++	__le32 xsize;
++	__le32 xsizehi;
++	__le32 src_transcfg;
++	__le32 dst_transcfg;
++	__le32 xaddrinc;
++	__le32 trigincfg;
++	__le64 link_addr;
++} __packed;
 +
- 	return NULL;
++struct d350_hw_cmd {
++	struct d350_slave_cmd *cmd;
++	dma_addr_t dma;
++};
++
+ struct d350_desc {
+ 	struct virt_dma_desc vd;
+-	u32 command[16];
++	union {
++		u32 command[16];
++		struct d350_slave_cmd slave;
++	};
++	size_t ncmds;
+ 	size_t bytes;
+ 	u8 tsz;
++	struct d350_hw_cmd cmds[] __counted_by(ncmds);
+ };
+ 
+ struct d350_chan {
+@@ -200,6 +230,7 @@ struct d350_chan {
+ 
+ struct d350 {
+ 	struct dma_device dma;
++	struct dma_pool *cmd_pool;
+ 	int nchan;
+ 	int nreq;
+ 	struct d350_chan channels[] __counted_by(nchan);
+@@ -210,14 +241,34 @@ static inline struct d350_chan *to_d350_chan(struct dma_chan *chan)
+ 	return container_of(chan, struct d350_chan, vc.chan);
  }
- EXPORT_SYMBOL_GPL(vchan_find_desc);
+ 
++static inline struct d350 *d350_chan_to_dmac(struct d350_chan *dch)
++{
++	return container_of(dch->vc.chan.device, struct d350, dma);
++}
++
+ static inline struct d350_desc *to_d350_desc(struct virt_dma_desc *vd)
+ {
+ 	return container_of(vd, struct d350_desc, vd);
+ }
+ 
++static void d350_free_cmds(struct d350 *dmac, struct d350_desc *desc)
++{
++	size_t i;
++
++	for (i = 0; i < desc->ncmds; i++) {
++		if (desc->cmds[i].cmd)
++			dma_pool_free(dmac->cmd_pool, desc->cmds[i].cmd,
++				      desc->cmds[i].dma);
++	}
++}
++
+ static void d350_desc_free(struct virt_dma_desc *vd)
+ {
+-	kfree(to_d350_desc(vd));
++	struct d350_desc *desc = to_d350_desc(vd);
++	struct d350 *dmac = d350_chan_to_dmac(to_d350_chan(vd->tx.chan));
++
++	d350_free_cmds(dmac, desc);
++	kfree(desc);
+ }
+ 
+ static struct dma_async_tx_descriptor *d350_prep_memcpy(struct dma_chan *chan,
+@@ -611,6 +662,11 @@ static int d350_probe(struct platform_device *pdev)
+ 		return -ENOMEM;
+ 
+ 	dmac->nchan = nchan;
++	dmac->cmd_pool = dmam_pool_create("dma350-cmd", dev,
++					  sizeof(struct d350_slave_cmd),
++					  SMP_CACHE_BYTES, 0);
++	if (!dmac->cmd_pool)
++		return -ENOMEM;
+ 
+ 	reg = readl_relaxed(base + DMAINFO + DMA_BUILDCFG1);
+ 	dmac->nreq = FIELD_GET(DMA_CFG_NUM_TRIGGER_IN, reg);
+@@ -641,7 +697,7 @@ static int d350_probe(struct platform_device *pdev)
+ 	writel_relaxed(reg | INTREN_ANYCHINTR_EN,
+ 		       base + DMANSECCTRL + NSEC_CTRL);
+ 
+-	/* Would be nice to have per-channel caps for this... */
++	/* Advertise memset only if every usable channel supports wrap. */
+ 	memset = true;
+ 	for (int i = 0; i < nchan; i++) {
+ 		struct d350_chan *dch = &dmac->channels[i];
+@@ -676,6 +732,7 @@ static int d350_probe(struct platform_device *pdev)
+ 		dch->coherent = coherent;
+ 		dch->vc.desc_free = d350_desc_free;
+ 		vchan_init(&dch->vc, &dmac->dma);
++
+ 	}
+ 
+ 	if (memset) {
 -- 
 2.54.0
 
