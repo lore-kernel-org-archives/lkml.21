@@ -1,54 +1,54 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=45.254.49.198
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=45.254.49.197
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797236948;
-	b=nTi9YXL5U88rcMGLlsYuRi5imREoG3NVMrMqHwVIxCp2vCywDO362YHhCcOpi0WEhaZY
-	 B4xm8CkH5ARd7D2SiKxpiJ/hIVRbWoPsg+9BE7J+ud4QX9CxDXWOJB1tef+94sAaro4PX
-	 1KNKBPV2YSw3bYQl3Y0EwrLN8c0yv1KPZMN04NifyOdkAFc/vjfniCLzxd3TlZdHdzyXR
-	 8o1k/W4Brbihnz1xHVptpYW/tvtvyZLSizBu6Xc7MD2A+NhuL+R7tPySqRAG0AOKEjidX
-	 /CE/eUtZpzH2US0QX1pMnn8sQDGLdmejnNtiHAQaSH3On+po8DNBC/fwt2UPID81HYg==
+	t=1797236951;
+	b=SN1Ww4u3vFWkPDZ41/9gB+d5B/DMCKCxF2gEyPDMe3jqCDMIGdfwlbSOCTltpz4dIG3J
+	 3uuzGalxzv68lH0TMrPQu+2KYNvR0hXySEh1+TCWmHiusIORptdCAMzZY0aR4JpScIzWb
+	 LtyZo3sTpKPtJE/Vp9cGroj6ew04mERZml2Vq5Fk8Nw4uk2XPNIEs/goKGYfT4NoLYVZ8
+	 xYs8AUvA/+HWnWGlLQQc52HwtrZ/HNGnLH/4GPIRkQraH1T7+pP9misE2THfeGva0Kd3q
+	 91s1c1Nwyl88vjyF9JrzwKSftrFwCh/kvmo1Phtki1CMttKEOAc+tMRv+f7shAL9edg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797236948;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797236951;
 	h=DMARC-Filter:Received:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 MIME-Version:Content-Transfer-Encoding:X-HM-Tid:X-HM-MType:
 	 X-HM-Spam-Status:DKIM-Signature;
-	bh=Chwpy5I7aY6pzIfVAvBWqriSHaic/5UcK51pxgZYbQM=;
-	b=L53rMuePgdyRArismHcTmmCmb/9XyVBzgg5RLPs0VNEChRioevhKOVEZewbeT06ZUCif
-	 DfOQi83F/e3mrX66++s2rGJgjTyoGrywtzmW5bkz90k4mjVinyPBtqgMsgG2YWrZIETMt
-	 LrtjMWP1CtaznwHnkrj5LVRYVPxdnTNBFo/nClYO+II8rehqO2wu5eoGchA1++l7P4ZW0
-	 yGCLEL0iSwOC5Tfi56r8/ovYuN+vJc9lmel80iw9V3HNMsPAazb9hqiVUHIksX9SYS9AB
-	 gIq0OKwu46FuMLghxP9yDQJEWzIuabSjWEioIUxneSDTtwjm9r+FgZOdEIwSvLN8mwQ==
+	bh=ttfeuRUXT1SGo2ezO9Z+4lm5Vpb69FqizA1HKMs02qI=;
+	b=tMV20yTNqV7+uhW6QPSTB43A5eHnn2xgpguXTghSTbCsGrz/kTRqPa9ftW6K1pS0mGAB
+	 kcWa5LKoDIVLudW3HIfqH8cB7yqJRyzXsR2VddKHoqDeIiNufHvy6SqDrb2rTkEZ8tE/u
+	 Oq7uJN6bnPBY5YWoe08oSRH5q+eMpxJIHzg4mH+mcDRLBm0SWa0cxW9y+ful6Nym9AqWE
+	 QEnsdqeTv0NYXPZK8xQ3TOtweRjXJ8u11fP3tB4svrFTbjhD6iSiAmIdwBPOHQtHhRnTM
+	 DFV0s8VAepd+D7jnrquOBhhJ/x4pNG8lYrI7rgQ2hcvF9c/zVoiTlvQ5xg/j/RZwcBQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=stu.pku.edu.cn;
 	spf=pass smtp.mailfrom=stu.pku.edu.cn;
-	dkim=pass header.d=stu.pku.edu.cn header.i=@stu.pku.edu.cn header.a=rsa-sha256 header.s=default header.b=UTzqDk8a;
-	arc=none smtp.remote-ip=45.254.49.198
-Received: from mail-m49198.qiye.163.com (mail-m49198.qiye.163.com [45.254.49.198])
+	dkim=pass header.d=stu.pku.edu.cn header.i=@stu.pku.edu.cn header.a=rsa-sha256 header.s=default header.b=SzEEBrC0;
+	arc=none smtp.remote-ip=45.254.49.197
+Received: from mail-m49197.qiye.163.com (mail-m49197.qiye.163.com [45.254.49.197])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1C9B6606A695;
-	Mon, 14 Dec 2026 08:29:06 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 1C9B6606A695
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C1C72606A32E;
+	Mon, 14 Dec 2026 08:29:09 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C1C72606A32E
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=stu.pku.edu.cn
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=stu.pku.edu.cn
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=stu.pku.edu.cn header.i=@stu.pku.edu.cn header.a=rsa-sha256 header.s=default header.b=UTzqDk8a
+	dkim=pass (1024-bit key) header.d=stu.pku.edu.cn header.i=@stu.pku.edu.cn header.a=rsa-sha256 header.s=default header.b=SzEEBrC0
 Received: from AAStation.lan (unknown [58.206.232.49])
-	by smtp.qiye.163.com (Hmail) with ESMTP id 70d382e6c;
-	Mon, 14 Dec 2026 16:29:03 +0800 (GMT+08:00)
+	by smtp.qiye.163.com (Hmail) with ESMTP id 70d383f94;
+	Mon, 14 Dec 2026 16:29:06 +0800 (GMT+08:00)
 From: Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>
-To: Icenowy Zheng <zhengxingda@iscas.ac.cn>,
-	dri-devel@lists.freedesktop.org
-Cc: Maarten Lankhorst <maarten.lankhorst@linux.intel.com>,
-	Maxime Ripard <mripard@kernel.org>,
-	Thomas Zimmermann <tzimmermann@suse.de>,
-	David Airlie <airlied@gmail.com>,
-	Simona Vetter <simona@ffwll.ch>,
+To: Lukasz Luba <lukasz.luba@arm.com>,
+	Krzysztof Kozlowski <krzk@kernel.org>,
+	Peter Griffin <peter.griffin@linaro.org>,
+	linux-pm@vger.kernel.org,
+	linux-samsung-soc@vger.kernel.org
+Cc: Alim Akhtar <alim.akhtar@samsung.com>,
+	linux-arm-kernel@lists.infradead.org,
 	linux-kernel@vger.kernel.org,
 	stable@vger.kernel.org
-Subject: [PATCH] drm/verisilicon: request the DC IRQ after vblank initialization
-Date: Mon, 14 Dec 2026 16:29:02 +0800
-Message-ID: <20261214082902.2496948-1-yuanfuxie@stu.pku.edu.cn>
+Subject: [PATCH] memory: exynos5422-dmc: set up devfreq before requesting IRQs
+Date: Mon, 14 Dec 2026 16:29:06 +0800
+Message-ID: <20261214082906.2496971-1-yuanfuxie@stu.pku.edu.cn>
 X-Mailer: git-send-email 2.43.0
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
@@ -60,140 +60,93 @@ List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-X-HM-Tid: 0aa273ab69e703a1kunmb19195f519021b
+X-HM-Tid: 0aa273ab77a103a1kunm92d7e29719022c
 X-HM-MType: 10
 X-HM-Spam-Status: e1kfGhgUHx5ZQUpXWQgPGg8OCBgUHx5ZQUlOS1dZFg8aDwILHllBWSg2Ly
-	tZV1koWUFITzdXWRgWCB1ZQUpXWS1ZQUlXWQ8JGhUIEh9ZQVlDS0lNVkxLTUsaH00fTUhJGlYeHw
+	tZV1koWUFITzdXWRgWCB1ZQUpXWS1ZQUlXWQ8JGhUIEh9ZQVkaTUIfVk0YGBlKS0MZThpDSFYeHw
 	5VEwETFhoSFyQUDg9ZV1kYEgtZQVlOQ1VJS01VSUhJVU9CWVdZFhoPEhUdFFlBWU9LSFVKS0lCQ0
 	NMVUpLS1VLWQY+
 DKIM-Signature: a=rsa-sha256;
-	b=UTzqDk8am4aM7fnNmBf4ejf5+zbY+0PIZpprUI8rvoQCHcTX/5ninbgK8kieNTndcNDCjbx+kotXC2AWBo+Lyzjt4Cs3ytQiaQaIp6vM0x6dzk3AL6Gx0RDgO6Y0JkrZptLT1MdjqoKTzJ+6iwQIYpMOVs3eoPgMWoNPlbij+Uo=; s=default; c=relaxed/relaxed; d=stu.pku.edu.cn; v=1;
-	bh=Chwpy5I7aY6pzIfVAvBWqriSHaic/5UcK51pxgZYbQM=;
+	b=SzEEBrC0fAzqVIV8DejznhriUpm6N3B2/FQ91Hvs/DsmX+Ja09tCpYGnBaQ030bklaOW7W8wrkm+8/bJGzVoVHgP3CPca98QpAfL5S/jPCrONGlV3E1F/VjPuIhZFyGcWFQnwzqmKMgjdkdO+8/dsXyDHPKglk/gSKOvS1O1xNE=; s=default; c=relaxed/relaxed; d=stu.pku.edu.cn; v=1;
+	bh=ttfeuRUXT1SGo2ezO9Z+4lm5Vpb69FqizA1HKMs02qI=;
 	h=date:mime-version:subject:message-id:from;
 
-vs_dc_probe() requests the display interrupt before vs_drm_initialize()
-assigns dc->drm_dev and creates the CRTCs.  A VSYNC interrupt left active
-by the bootloader runs vs_dc_irq_handler() in that window, and
-vs_drm_handle_irq() dereferences the still-NULL dc->drm_dev.
+In the interrupt mode enabled by the irqmode module parameter,
+exynos5_dmc_probe() registers dmc_irq_thread() with
+devm_request_threaded_irq() before devm_devfreq_add_device() assigns
+dmc->df, and probe neither masks DREX_INTENC_PPC nor clears
+DREX_FLAG_PPC first.  A DREX interrupt left pending by the bootloader
+or a kexec boot wakes the thread, which takes &dmc->df->lock on a
+NULL pointer and crashes.
 
-Pass the IRQ into vs_drm_initialize() and request it after
-drm_vblank_init() and drm_mode_config_reset(), but before
-drm_dev_register() and drm_client_setup(), so dc->drm_dev and the CRTCs
-are ready before the handler can run while vblank interrupts remain
-available for initial client modesets.
+Register the IRQs after the devfreq device has been set up.
 
-Fixes: dbf21777caa8 ("drm: verisilicon: add a driver for Verisilicon display controllers")
+Fixes: bbf918863e18 ("memory: samsung: exynos5422-dmc: Add support for interrupt from performance counters")
 Cc: stable@vger.kernel.org
 Signed-off-by: Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>
 ---
 
-Compile-tested on v7.4-rc6 (292ac9b693fa) with the default flags and
-with W=1: no new warnings.  checkpatch.pl --strict is clean.  No runtime
-test was possible.
+Compile-tested on x86_64 (v7.3 tree with PM_DEVFREQ enabled, gcc 11.4)
+in default and W=1 configurations; the patched object builds without
+warnings, and the patch applies cleanly to v7.4-rc6 (292ac9b693fa).
+Runtime testing on Exynos5422 hardware was not possible.  checkpatch
+--strict is clean.
 
- drivers/gpu/drm/verisilicon/vs_dc.c  | 11 ++---------
- drivers/gpu/drm/verisilicon/vs_dc.h  |  3 +++
- drivers/gpu/drm/verisilicon/vs_drm.c | 10 +++++++++-
- drivers/gpu/drm/verisilicon/vs_drm.h |  2 +-
- 4 files changed, 15 insertions(+), 11 deletions(-)
+ drivers/memory/samsung/exynos5422-dmc.c | 34 +++++++++++++------------
+ 1 file changed, 18 insertions(+), 16 deletions(-)
 
-diff --git a/drivers/gpu/drm/verisilicon/vs_dc.c b/drivers/gpu/drm/verisilicon/vs_dc.c
-index f912da6..2043693 100644
---- a/drivers/gpu/drm/verisilicon/vs_dc.c
-+++ b/drivers/gpu/drm/verisilicon/vs_dc.c
-@@ -28,7 +28,7 @@ static const struct of_device_id vs_dc_driver_dt_match[] = {
- };
- MODULE_DEVICE_TABLE(of, vs_dc_driver_dt_match);
- 
--static irqreturn_t vs_dc_irq_handler(int irq, void *private)
-+irqreturn_t vs_dc_irq_handler(int irq, void *private)
- {
- 	struct vs_dc *dc = private;
- 	u32 irqs;
-@@ -152,16 +152,9 @@ static int vs_dc_probe(struct platform_device *pdev)
- 		}
+diff --git a/drivers/memory/samsung/exynos5422-dmc.c b/drivers/memory/samsung/exynos5422-dmc.c
+index 788d49c688b1..4f6b74aa9636 100644
+--- a/drivers/memory/samsung/exynos5422-dmc.c
++++ b/drivers/memory/samsung/exynos5422-dmc.c
+@@ -1471,22 +1471,6 @@ static int exynos5_dmc_probe(struct platform_device *pdev)
+ 	irq[0] = platform_get_irq_byname(pdev, "drex_0");
+ 	irq[1] = platform_get_irq_byname(pdev, "drex_1");
+ 	if (irq[0] > 0 && irq[1] > 0 && irqmode) {
+-		ret = devm_request_threaded_irq(dev, irq[0], NULL,
+-						dmc_irq_thread, IRQF_ONESHOT,
+-						dev_name(dev), dmc);
+-		if (ret) {
+-			dev_err(dev, "couldn't grab IRQ\n");
+-			goto remove_clocks;
+-		}
+-
+-		ret = devm_request_threaded_irq(dev, irq[1], NULL,
+-						dmc_irq_thread, IRQF_ONESHOT,
+-						dev_name(dev), dmc);
+-		if (ret) {
+-			dev_err(dev, "couldn't grab IRQ\n");
+-			goto remove_clocks;
+-		}
+-
+ 		/*
+ 		 * Setup default thresholds for the devfreq governor.
+ 		 * The values are chosen based on experiments.
+@@ -1523,6 +1507,24 @@ static int exynos5_dmc_probe(struct platform_device *pdev)
+ 		goto err_devfreq_add;
  	}
  
--	ret = devm_request_irq(dev, irq, vs_dc_irq_handler, 0,
--			       dev_name(dev), dc);
--	if (ret) {
--		dev_err(dev, "can't request irq\n");
--		goto err_rst_assert;
--	}
--
- 	dev_set_drvdata(dev, dc);
- 
--	ret = vs_drm_initialize(dc, pdev);
-+	ret = vs_drm_initialize(dc, pdev, irq);
- 	if (ret)
- 		goto err_rst_assert;
- 
-diff --git a/drivers/gpu/drm/verisilicon/vs_dc.h b/drivers/gpu/drm/verisilicon/vs_dc.h
-index ed1016f..5159ec7 100644
---- a/drivers/gpu/drm/verisilicon/vs_dc.h
-+++ b/drivers/gpu/drm/verisilicon/vs_dc.h
-@@ -10,6 +10,7 @@
- #define _VS_DC_H_
- 
- #include <linux/clk.h>
-+#include <linux/irqreturn.h>
- #include <linux/regmap.h>
- #include <linux/reset.h>
- 
-@@ -35,4 +36,6 @@ struct vs_dc {
- 	struct vs_chip_identity identity;
- };
- 
-+irqreturn_t vs_dc_irq_handler(int irq, void *private);
++	if (dmc->in_irq_mode) {
++		ret = devm_request_threaded_irq(dev, irq[0], NULL,
++						dmc_irq_thread, IRQF_ONESHOT,
++						dev_name(dev), dmc);
++		if (ret) {
++			dev_err(dev, "couldn't grab IRQ\n");
++			goto err_devfreq_add;
++		}
 +
- #endif /* _VS_DC_H_ */
-diff --git a/drivers/gpu/drm/verisilicon/vs_drm.c b/drivers/gpu/drm/verisilicon/vs_drm.c
-index fd259d5..083bc8c 100644
---- a/drivers/gpu/drm/verisilicon/vs_drm.c
-+++ b/drivers/gpu/drm/verisilicon/vs_drm.c
-@@ -5,6 +5,7 @@
- 
- #include <linux/aperture.h>
- #include <linux/dma-mapping.h>
-+#include <linux/interrupt.h>
- #include <linux/platform_device.h>
- #include <linux/module.h>
- #include <linux/regmap.h>
-@@ -82,7 +83,7 @@ static void vs_mode_config_init(struct drm_device *drm)
- 	drm->mode_config.helper_private = &vs_mode_config_helper_funcs;
- }
- 
--int vs_drm_initialize(struct vs_dc *dc, struct platform_device *pdev)
-+int vs_drm_initialize(struct vs_dc *dc, struct platform_device *pdev, int irq)
- {
- 	struct device *dev = &pdev->dev;
- 	struct vs_drm_dev *vdrm;
-@@ -132,6 +133,13 @@ int vs_drm_initialize(struct vs_dc *dc, struct platform_device *pdev)
- 
- 	drm_mode_config_reset(drm);
- 
-+	ret = devm_request_irq(dev, irq, vs_dc_irq_handler, 0,
-+			       dev_name(dev), dc);
-+	if (ret) {
-+		dev_err(dev, "can't request irq\n");
-+		goto err_fini_poll;
++		ret = devm_request_threaded_irq(dev, irq[1], NULL,
++						dmc_irq_thread, IRQF_ONESHOT,
++						dev_name(dev), dmc);
++		if (ret) {
++			dev_err(dev, "couldn't grab IRQ\n");
++			goto err_devfreq_add;
++		}
 +	}
 +
- 	ret = drm_dev_register(drm, 0);
- 	if (ret)
- 		goto err_fini_poll;
-diff --git a/drivers/gpu/drm/verisilicon/vs_drm.h b/drivers/gpu/drm/verisilicon/vs_drm.h
-index 6063382..bbbf6d2 100644
---- a/drivers/gpu/drm/verisilicon/vs_drm.h
-+++ b/drivers/gpu/drm/verisilicon/vs_drm.h
-@@ -20,7 +20,7 @@ struct vs_drm_dev {
- 	struct vs_crtc *crtcs[VSDC_MAX_OUTPUTS];
- };
+ 	if (dmc->in_irq_mode)
+ 		exynos5_dmc_start_perf_events(dmc, PERF_COUNTER_START_VALUE);
  
--int vs_drm_initialize(struct vs_dc *dc, struct platform_device *pdev);
-+int vs_drm_initialize(struct vs_dc *dc, struct platform_device *pdev, int irq);
- void vs_drm_finalize(struct vs_dc *dc);
- void vs_drm_shutdown_handler(struct vs_dc *dc);
- void vs_drm_handle_irq(struct vs_dc *dc, u32 irqs);
 -- 
 2.43.0
+
