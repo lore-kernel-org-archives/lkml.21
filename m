@@ -1,79 +1,69 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=103.168.172.143
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=194.37.255.70
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797242033;
-	b=tncna0uL4qIoeyGarfh+X2w2mDCShLFWow1aR6datWs+j5YH0BagJrrXyM7LmIMQPvLh
-	 kRmxuKiT9ydLb225D0XctVf7+59ow+ie+7RfM2AUbgkOF5CetSg6KKFOfK+C2RraSXzMI
-	 gejEc2uvHAaOHIYQ7dcUkecqfgTZk5yXYXdhdNQCsBFaM4OaZA05B3ZNcyWL1ijd7lzb/
-	 VTlvSQXQ/B5YVk8okJFhbBNYM2JkkAnoSli6CLIckcz+CDJTODdI7p7B5dnK4ka/eDMoi
-	 Rqcu6KXVz/8bluzmd1buZnMXKc3+hB0avw4+Enc611fMqJSPqB13TFFE4AIzBVo0OPQ==
+	t=1797242040;
+	b=SQylWImJ42766rlyO5d7oduYqIWQpLvljCaGN/n0Dwaa2Dm6kATo27vj/m8xi/zWMZgm
+	 9d6Lq7ulZfrZ8gzPpmEanhKaYUHUgjdnQrRX0IIF58ZVLdVZdGMIyt70Jld0MNXcHUEVk
+	 1NwJBfbe1kUgQ6fShPezTrACX7N+0RszbxkBN1+82wLb2ri2K1ZOkdR+Wc4yPgrQ9lzIV
+	 M5PSJqECwEKeq97L+bmtE2Z3e1jDY5WWbR9uoZE/HPSo8k1ttcpHGNgL8wJ7utkAG+l6v
+	 gHHfFlFKc1xW2vf/h9CX4BOvh5TS8VyOMoW8eCuiEFBToGa9l+2nft8XnGUwtlFqu2Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797242033;
-	h=DMARC-Filter:Received:Received:DKIM-Signature:X-ME-Sender:
-	 X-ME-Proxy-Cause:X-ME-Proxy:Feedback-ID:Received:X-Mailer:
-	 MIME-Version:X-ThreadId:Date:From:To:Cc:Message-Id:In-Reply-To:
-	 References:Subject:Content-Type:Content-Transfer-Encoding;
-	bh=+QhkP1e5k/ORnRKL7nI9hc6/scpMSRa62nudHv0pCWQ=;
-	b=CmjyfKHeiKxRSVskAsVd99sHqbFlhVrX+eSISSljv4k2gdV9eJnxG67WPD/07NEPaoyf
-	 imKCmf+iZAZXXl+2PoBGobSDPZetBNY/1JL/fZpIc1aqVJox9rGt9oHp179Tbwq9tMC8Z
-	 bcRzsl7nOZrlSUybiLOu3vLx/hKGYBb+1FFydPJC+BorPHMvKKcP75bfARiTmSEoVfrKl
-	 MX/nLoqNjU92XF+C3eJl3GaUBD9fCyM8Gi9sG5GHxLcnLoHsPdmVmsQ/7D5Z9ktc4oY0T
-	 NDSwnOSWfzAzDPRtF/SLYxTV1zdpU7EWrk1TJZWQteHpnQekZqpYtKmTJsqBWhplhvw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797242040;
+	h=DMARC-Filter:Received:Received:DKIM-Signature:Received:Received:
+	 Received:MIME-Version:Content-Type:Content-Transfer-Encoding:Date:
+	 From:To:Cc:Subject:Organization:In-Reply-To:References:Message-ID:
+	 X-Sender:User-Agent:X-Spam-Status:X-Spam-Level:X-Spam-Checker-Version:
+	 X-purgate:X-purgate-type:X-purgate-ID;
+	bh=k/xL7J5I625ce1r+siJny5ANXqZU9Q4KNWWME5y3Boo=;
+	b=RXuO4A1uMHup6Ug7sXjsiUnxjI/EXIfy1Efh3OLcX8A6YNa0Yl8B7qG9bY1mOcwra3xy
+	 KsIoYfnTn86DTd0gZyzAomQaA4DT6aooPhtkMwIP8+OA/Sl21zWYWOGoTMN6U7cFkwZjE
+	 bfR92okFm52/3r4D7c5ziSCsYdQGqdHxAsCcKJWR1pP0IstjuZqUhOs+qiIKNFzhT29JV
+	 7a0lWgWK5kdkUcG4Zbb2pEDdHDS6DU4EUHbWC+SddXRbeb8aTwhLHM2frPxU1NaGOF/b4
+	 A8QoU09gQddBdIpE4pvQ1MBSkA6MxIbiIeSNGdDAceYooRiVuPSSjPWBtfjWvTAQGXg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=fail header.from=linux-m68k.org;
-	spf=none smtp.mailfrom=linux-m68k.org;
-	dkim=pass header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=ZQ7+u4aN;
-	arc=none smtp.remote-ip=103.168.172.143
-Received: from flow-a8-smtp.messagingengine.com (flow-a8-smtp.messagingengine.com [103.168.172.143])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=dev.tdt.de;
+	spf=pass smtp.mailfrom=dev.tdt.de;
+	dkim=pass header.d=dev.tdt.de header.i=@dev.tdt.de header.a=rsa-sha256 header.s=z1-selector1 header.b=I37nAexZ;
+	arc=none smtp.remote-ip=194.37.255.70
+Received: from mxout70.expurgate.net (mxout70.expurgate.net [194.37.255.70])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 20086606A327
-	for <linux-kernel@vger.kernel.org>; Mon, 14 Dec 2026 09:53:52 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 20086606A327
-Authentication-Results: smtp.subspace.kernel.org; dmarc=fail (p=none dis=none) header.from=linux-m68k.org
-Authentication-Results: smtp.subspace.kernel.org; spf=none smtp.mailfrom=linux-m68k.org
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3AD37606A31D;
+	Mon, 14 Dec 2026 09:53:59 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3AD37606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=dev.tdt.de
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=dev.tdt.de
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=ZQ7+u4aN
-Received: from ams-compute-02.internal (ams-compute-02.internal [10.64.2.62])
-	by mailflow.phl.internal (Postfix) with ESMTP id C558E13801BC;
-	Mon, 14 Dec 2026 04:53:51 -0500 (EST)
-Received: from ams-imap-13 ([10.64.2.33])
-  by ams-compute-02.internal (MEProxy); Mon, 14 Dec 2026 04:53:52 -0500
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=
-	messagingengine.com; h=cc:cc:content-transfer-encoding
-	:content-type:content-type:date:date:feedback-id:feedback-id
-	:from:from:in-reply-to:in-reply-to:message-id:mime-version
-	:references:reply-to:subject:subject:to:to:x-me-proxy
-	:x-me-sender:x-me-sender:x-sasl-enc; s=fm1; t=1797242031; x=
-	1797245631; bh=+QhkP1e5k/ORnRKL7nI9hc6/scpMSRa62nudHv0pCWQ=; b=Z
-	Q7+u4aNuE4HoSdrixNgb5YAXt+uOgEgfEAMDkM76jhHdW0fMEZkN1aQoYU1thHrO
-	vYNGcPQ2X5X7kHSwmu5VSY7ex7Tx7Sh1DsRYh6tsepCGAoCburQAOsJV8VlcTgYb
-	kX+ZS1MtRcTyEq43lhPcMopzPHmddMkVGRVNcJdbXCiDmKkZwWiMfry2YMQE/fTh
-	yl78lj6bRfNAXnD4gXH/MdvLclHduK8fx5VARtxmhKcDqsgTrYaw94nJzjnn8hKD
-	51C564dyS0QyzhzSWUj/RYPHILIYvEB/uZccj8xxJf2RL3FjneGzzQCzw6UCAuOX
-	CXzzPu4LVn7e0i+vVktzg==
-X-ME-Sender: <xms:rbwfa7Y-t1Y7rKsFPnar7JkpZiTqEm8ImWMG_YL8RBIMgYDpikFRZQ>
-    <xme:rbwfa1MLtA2IyUeZN3KospJ_lca9GOMXlAJWAxNxtFqMG8aI2_dHBWNGA0QFUO31R
-    pp039d6MrApEO_TBW0QZqy4fGBl01L4vOvt8TJ8lsPO-mDmvld1GIZC>
-X-ME-Proxy-Cause: dmFkZTGMFlwV+V7fyJV+4afO9bm1uWJWfQpnl/3A4fYs0uOUNL9xcNQfAXsDeCc7DOzXRP
-    uODsvxSj5ANJmm0pQruU1i63lXss6Xl+FlTGOjzShgjG+lPUgWvRHOdv1kemXdc7zHPgFH
-    k4zpTNqyWMaoMOniNlX0IjfEKeWQhl1RmLYp3bsUkrepFlQ0d8iE2hC/ocBlisdeKfg6AH
-    99wzElSWozr2HrmoPPXMZVRKt3hQg9F3/ICXBKKtzSUx7xsZaOMZcK/XMR4o/EBrbG0Ye2
-    hmLFmD49wkfIH+XGwU64PUlOuMzXv1SUEt57gc1CgAIHbKjxb26+5OmgLSrymCtrP7C1sn
-    sNG+ZegY01nt9zpYy/bDGE2mhL4qKZSHkPh/FEz8q4N66dAR7Gy6qAKcylj2CT4oet+X1S
-    3aVnGec1eMKPEY5uLatNxY97CV+kLLC7C9xarABkfvUAod089RAjnZ4BsLOxv7Oees9F8A
-    q9HG6MC8ryQ0ZHnGcmlryJf86I0QU/fcnuqhmI7Na3tQByc0asTSVY9V3sZ/WCs3e/s4Zn
-    RBo+yxXQlNRrBfSOHroN8XV+YKYbd24v9IiMp3YVsdAVKOsALsZIRlfWsIaSyX5Iaigie+
-    U5r6dDlCthWNN4Th0rsFV5pKKsAxLakKkFuaHBKp+9VZgNSw/NHktuZRUBew
-X-ME-Proxy: <xmx:rrwfawyioZH7FdiP15_lBmlJtrZlkL8e9OBec_RSZlvC3factx1oUw>
-    <xmx:rrwfayMPslpclaEU47vSq2QkcUCw6Zjy9c-QOzKR7XcZw_t97ljTgQ>
-    <xmx:rrwfa0olH90H1NndFmy0yX88OnrX3aR1EawpTj4n17BDenHmBwn7ww>
-    <xmx:rrwfazG3vvaASKHwt1Lk7dd7tT2wpTllrMLWwSSEL2o10Fga_8UO9g>
-    <xmx:r7wfa7rhx7kwwvoMMKirbWwv10EAJ1vFrWSO8JJKxzPT2h42q1l-0BRI>
-Feedback-ID: i59e84a84:Fastmail
-Received: by mailuser.ams.internal (Postfix, from userid 501)
-	id EC006F800A2; Mon, 14 Dec 2026 04:53:48 -0500 (EST)
-X-Mailer: MessagingEngine.com Webmail Interface
+	dkim=pass (2048-bit key, unprotected) header.d=dev.tdt.de header.i=@dev.tdt.de header.a=rsa-sha256 header.s=z1-selector1 header.b=I37nAexZ
+Received: from [194.37.255.9] (helo=mxout.expurgate.net)
+	by relay.expurgate.net with smtp (Exim 4.100.2)
+	(envelope-from <prvs=68227c712f=ms@dev.tdt.de>)
+	id 1xd2kg-000000003SK-485s;
+	Mon, 14 Dec 2026 10:53:50 +0100
+Received: from [195.243.126.94] (helo=securemail.tdt.de)
+	by relay.expurgate.net with esmtps (TLS1.3:ECDHE_SECP256R1__RSA_PSS_RSAE_SHA256__AES_256_GCM:256:SECP256R1)
+	(Exim 4.100.2)
+	(envelope-from <ms@dev.tdt.de>)
+	id 1xd2kf-0000000GI4G-2uF8;
+	Mon, 14 Dec 2026 10:53:49 +0100
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=dev.tdt.de;
+	s=z1-selector1; t=1797242029;
+	bh=k/xL7J5I625ce1r+siJny5ANXqZU9Q4KNWWME5y3Boo=;
+	h=Date:From:To:Cc:Subject:In-Reply-To:References:From;
+	b=I37nAexZfV499kPohcMnw7QmsI25UTUagogZlBMRySbyfTsaQLJvEZFFoyxz7EP5f
+	 C99uwYMVYRPybAPW2HTbXegDw1pD9FLXBLcbmKLlrR4uifthWlw6IBUmLMn80YTUoy
+	 tVD05L8pl4yAptDmRwggLzwBWeblHW8j3Rh1sfLsXF+rsrti0jaYo9eFpbaLUxkQKj
+	 0eO+BxO1lS2/3kgySFOT016YJ2PN75dKNxgFMEgycAdgRSZw+VYczP5yPlpyfIXx+6
+	 nJRGdSlr54s6vU4s75v3O+NMocVATgQN16tPFJsvyMQbESPs0oDxtBAOQ+00ktabh/
+	 Xj6BWrlovmYFg==
+Received: from securemail.tdt.de (localhost [127.0.0.1])
+	by securemail.tdt.de (Postfix) with ESMTP id 0952A240041;
+	Mon, 14 Dec 2026 10:53:49 +0100 (CET)
+Received: from mail.dev.tdt.de (unknown [10.2.4.42])
+	by securemail.tdt.de (Postfix) with ESMTP id F0738240040;
+	Mon, 14 Dec 2026 10:53:48 +0100 (CET)
+Received: from mail.dev.tdt.de (localhost [IPv6:::1])
+	by mail.dev.tdt.de (Postfix) with ESMTP id 8C83E20C71;
+	Mon, 14 Dec 2026 10:53:48 +0100 (CET)
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -83,38 +73,31 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-X-ThreadId: AhJMfehbdbPZ
-Date: Mon, 14 Dec 2026 10:53:28 +0100
-From: "Geert Uytterhoeven" <geert@linux-m68k.org>
-To: "Daniel Palmer" <daniel@0x0f.com>
-Cc: "Greg Ungerer" <gerg@linux-m68k.org>, linux-m68k@lists.linux-m68k.org,
- linux-kernel@vger.kernel.org, "Paolo Pisati" <p.pisati@gmail.com>
-Message-Id: <ce188c3d-c257-4460-b0bc-08f5c0f63b1e@app.fastmail.com>
-In-Reply-To: <20261210102644.3643649-3-daniel@0x0f.com>
-References: <20261210102644.3643649-1-daniel@0x0f.com>
- <20261210102644.3643649-3-daniel@0x0f.com>
-Subject: Re: [PATCH v2 2/4] m68k: Add and use defines for 68060 PCR register
-Content-Type: text/plain
+Content-Type: text/plain; charset=US-ASCII
 Content-Transfer-Encoding: 7bit
+Date: Mon, 14 Dec 2026 10:53:48 +0100 (CET)
+From: Martin Schiller <ms@dev.tdt.de>
+To: syzbot <syzbot+6f96d78f2147721f0005@syzkaller.appspotmail.com>
+Cc: davem@davemloft.net, duoming@zju.edu.cn, edumazet@kernel.org,
+	horms@kernel.org, kuba@kernel.org, linma@zju.edu.cn,
+	linux-kernel@vger.kernel.org, linux-x25@vger.kernel.org,
+	netdev@vger.kernel.org, pabeni@redhat.com,
+	syzkaller-bugs@googlegroups.com, willemb@google.com
+Subject: Re: [syzbot] [x25?] inconsistent lock state in
+ __serial8250_console_fifo_write
+Organization: TDT AG
+In-Reply-To: <6b1d3582.52e61036.2cb50a.0012.GAE@google.com>
+References: <6b1d3582.52e61036.2cb50a.0012.GAE@google.com>
+Message-ID: <209874c358f664297872877a9d720bb0@dev.tdt.de>
+X-Sender: ms@dev.tdt.de
+User-Agent: Roundcube Webmail/1.3.17
+X-Spam-Level: *
+X-purgate: clean
+X-purgate-type: clean
+X-purgate-ID: 151534::1797242030-B19E507A-0123B21B/0/0
 
-On Thu, Dec 10, 2026, at 11:26, Daniel Palmer wrote:
-> Add some defines for the various bits in the 68060s
-> PCR register and then remove the magic numbers in the
-> places that use them.
->
-> Tested-by: Paolo Pisati <p.pisati@gmail.com>
-> Signed-off-by: Daniel Palmer <daniel@0x0f.com>
+#syz fix: net/x25: don't call lock_sock() from softirq in x25_kill_by_neigh()
 
-Reviewed-by: Geert Uytterhoeven <geert@linux-m68k.org>
-i.e. will queue in the m68k tree for v7.5.
-
-Gr{oetje,eeting}s,
-
-                                                Geert
-
---
-Geert Uytterhoeven -- There's lots of Linux beyond ia32 -- geert@linux-m68k.org
-
-In personal conversations with technical people, I call myself a hacker. But
-when I'm talking to journalists I just say "programmer" or something like that.
-                                                            -- Linus Torvalds
+The report is about lock_sock() in x25_kill_by_neigh() from softirq,
+which f984d2536148 in net-next fixes:
+https://git.kernel.org/netdev/net-next/c/f984d2536148
