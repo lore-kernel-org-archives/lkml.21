@@ -1,67 +1,75 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.208.142.49
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797283813;
-	b=A+F01/PBRY74RWy+uvDTmTZNtMZlHMxZLqNWHtDbDBsOgiAEBMyV6IpQ5/bKQppcEdYn
-	 KOMj99x43U16Fk6toe2lGCby7TLOo9FHPLhkL3bQlFwTs0M3wx1tXvPuVb751p/KbKkmV
-	 yninOipsh6H5NGSoTNiPm5JJowu4swZ2I7M8B/I3Nu+Yu5Ba+uKkwRn+7Eq78wRyNEpLI
-	 VVKVSNj5qve/DIrmZuN/lCys0Egy5e2q3AkZwzvUvxqHJsdfMoWeI9IN1BkTej6X/bqC6
-	 ragNua7NUBpR3yOOiQRjhsuCtiF8VaOTVpWHMrduZPUxvFQP2ODyni1TenBMmm7ntSQ==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797283813;
-	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
-	 Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
-	 Content-Transfer-Encoding:X-Developer-Signature:X-Developer-Key;
-	bh=u5wlPy2sOMfpPnE8V1BxnI+diKC/+Pizjz+Z3qVC0LQ=;
-	b=W7iu1sTsVrhDAEsaBr3NaTVPWGxctDwNA9hav16+qTFL15doMSTpwJDnHz8/R13rL52e
-	 XU0hYOETgOcznxOMzqAL5SRPmzEe9Fu+Vkyx2ukBp/BW3yZAdgYmsyRRG/HsvS5c8KrCl
-	 ZYoYFZZJInFiCkrhHf6q8HqQKy11CoSbo66cck8HnBCVBWuWX7lF3mss2LlSrntuPPbXB
-	 GLQcjaYj+Ucke46OPr4DMu/bQtbTCPDxnPhUzmzUqLd3Q5IiVeW9KAFrQThGbr6H3k9YH
-	 uc20menXDfl3UObjfC9J/bI/3TMlXAAPFa3tF0EqVYzh1BCEa6GiHc259gxWy8kkOWA==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=kernelriot.com;
-	spf=pass smtp.mailfrom=kernelriot.com;
-	dkim=pass header.d=kernelriot.com header.i=@kernelriot.com header.a=rsa-sha256 header.s=kr2026 header.b=X7b9Qfeu;
-	arc=none smtp.remote-ip=74.208.142.49
-Received: from mail.kernelriot.com (mail.kernelriot.com [74.208.142.49])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+Received: from mail-wm1-f45.google.com (mail-wm1-f45.google.com [209.85.128.45])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8BE70606A337
-	for <linux-kernel@vger.kernel.org>; Mon, 14 Dec 2026 21:30:12 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8BE70606A337
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=kernelriot.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=kernelriot.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6DF9B606A329
+	for <linux-kernel@vger.kernel.org>; Mon, 14 Dec 2026 21:30:07 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6DF9B606A329
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=google.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=kernelriot.com header.i=@kernelriot.com header.a=rsa-sha256 header.s=kr2026 header.b=X7b9Qfeu
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=kernelriot.com;
-	s=kr2026; t=1797283805;
-	bh=u5wlPy2sOMfpPnE8V1BxnI+diKC/+Pizjz+Z3qVC0LQ=;
-	h=From:To:Cc:Subject:Date:Message-ID:In-Reply-To:References:
-	 MIME-Version:Content-Transfer-Encoding:From;
-	b=X7b9QfeuXRve+5LcN99ZNBX+XghhxEPfaoEkC6nj12c2N3DIHHaNonfjR7BVu9Rhw
-	 pM1NujZJknRP4BNSCmu/JkGOT95RGTEggGb0O0XPB0vlkXKpz6uyuQLcwcyQgVD66Q
-	 36OPk50VJFxZkc/SghEY3Pr+S4UarxJ4FygliTaka7xKux1a1f0iCmYpQGwWti1hzT
-	 DQiLE3+3GoY+AeN5a2vzAtjr/xsWk/6kHADjA5nMGZYPpS1BHVWJBP4RTjrPRTpHYu
-	 BPTaYYlIEQaz0BZz030v2XNZ3rkXJkObJohJitsLNEhVpSVwUnJJpCftW9q88R6b/W
-	 i/kcWhRw+cgKg==
-Received: by mail.kernelriot.com (Postfix, from userid 995)
-	id BBBE180060; Mon, 14 Dec 2026 21:30:05 +0000 (UTC)
-From: Magnus Leatti <magnusleatti@kernelriot.com>
-To: Dave Hansen <dave.hansen@intel.com>
-Cc: Borislav Petkov <bp@alien8.de>,
-	Thomas Gleixner <tglx@kernel.org>,
-	Ingo Molnar <mingo@redhat.com>,
-	Dave Hansen <dave.hansen@linux.intel.com>,
-	x86@kernel.org,
-	"H. Peter Anvin" <hpa@zytor.com>,
-	Sohil Mehta <sohil.mehta@intel.com>,
-	linux-kernel@vger.kernel.org
-Subject: Re: [PATCH] x86/microcode/intel: Add Broadwell-X to the old_microcode defines
-Date: Mon, 14 Dec 2026 22:30:05 +0100
-Message-ID: <20261214212939.793944-1-magnusleatti@kernelriot.com>
-X-Mailer: git-send-email 2.56.1
-In-Reply-To: <3b699431-5233-4144-834b-4054cdd1a32b@intel.com>
-References: <20261209193104.1251538-1-magnusleatti@kernelriot.com> <3b699431-5233-4144-834b-4054cdd1a32b@intel.com>
+	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=nlA1c+M5
+Received: by mail-wm1-f45.google.com with SMTP id 5b1f17b1804b1-4ba013938d7so880095e9.2
+        for <linux-kernel@vger.kernel.org>; Mon, 14 Dec 2026 13:30:07 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1797283806; cv=none;
+        d=google.com; s=arc-20260327;
+        b=EXhcgs/ehfdhcCaIy10ob61zHvStveAwDU3j0rizFBFyOx8SHHexdCENWOZQY8oAB0
+         N34CG+c9+bs7MrUpBl4JncouG2BLA4yzUdBdvfXbyWlWErk85uqJ5/Vu/t5uU0Kj1QWN
+         +jSWYQWyHZoUaQFM5HC4gAiFMtMVCNuY5pJLjPRu4kIiUdeAi76oYMsocS9fc9PBRUA5
+         orx51C/+EnO0tPea6rLJkhEnzF3Y17e7ktnk80v0oXrTh8O2jEGhBe6IGUHQ+XmEVz4u
+         hiXfLPNRROrmWH3Fwr22KCjsGahbN7KxoVsma0ntKbpQt/A4L43DNePPnnThEW9Txtno
+         khxg==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=cc:to:subject:message-id:date:from:in-reply-to:references
+         :mime-version:dkim-signature;
+        bh=SO+uV+1W/SrljLze34JB6BxKOCZ5Oy3Sa2y+mk9VRPg=;
+        fh=FGsk44TyN+Sr07Ix703aHpnKKmw6syCrjTsk8E9cWS4=;
+        b=PbbaBQtFgb20N8WqgOZMR7zWW793BOPmJuhTi3dRA90/H1Tg+ROy/+aDhnh9ykERrR
+         DgzS3mkegLHW/dYFx6aO/8xQDzsCadfncA/eu77JevqlTvrXaEvTZGpz4YR8VLUkteq7
+         wJTmBYiVb5tyWyDs3IRw4vNExAOn5JeVH0s26jbIa6ScKYmLfY23T9RF7QEzOeqXH+Nm
+         Pv0+H2U6XSPOuzgxbB1OqAaAkXePO4VP2a3E2qXQmaaERVfAzXYT4dcRoa50Hv2lGCyD
+         FvDyuJEv5gowpc13A4KcXuWr4bQF/fpZEru95zAdMRN64vExURJ/+KUHk3yttbcVfC6V
+         MRdA==;
+        darn=vger.kernel.org
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=google.com; s=20260707; t=1797283806; x=1797888606; darn=vger.kernel.org;
+        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
+         :references:mime-version:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=SO+uV+1W/SrljLze34JB6BxKOCZ5Oy3Sa2y+mk9VRPg=;
+        b=nlA1c+M5PA9lsuGJ5mgafbNmELwjlO208BzqTvDOt/xOq7/KofJM/7MVTK/uCbfmtr
+         8iNLYjufUTU3HSfybVc4ydVt/v0N6z3v+h45B3X89SmsVpx1ZBt3Q+UJ6bAKZkUB13m0
+         lZ9mUb+UXDo/YsXUlIXEktiIZLXanazbc+dfB/EIwOEqL7FgBzsjAI26x4cZ8DEP0YWw
+         AcEPz+7uKmYxYXNEhvUHXoeMQRXbdaQpntCiXyvxvSzNS3hP3lJ4w4Y9fpcDzXc6t0D3
+         BTlUogNqTwjr8wHosJ8h6cOPDJOPu6IIOHCYksV0p7g6MZe3yJaCBpXRZL1FceINl/yY
+         +DkA==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797283806; x=1797888606;
+        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
+         :references:mime-version:x-gm-gg:x-gm-message-state:from:to:cc
+         :subject:date:message-id:reply-to:content-type;
+        bh=SO+uV+1W/SrljLze34JB6BxKOCZ5Oy3Sa2y+mk9VRPg=;
+        b=FnEe4H/thl+tpSDmsk/xqR39xMLDxdeIlLfHMc9n13LAkx+DWHKQbRIA1Av3gGfkiQ
+         6acGygeLqFsHlKUntE0+lI2EftReOeDzCXcGJeWfd1V5VICtBMJ8TP033NgKsW3EohpH
+         rE5gDJC3+hdu0g6VJ4L21OrCi/ZdmuienlhTlbireYRovVwhnml2NcYPBlOagVTpQA8k
+         1yJT6tUTjVA6eZCn9LPfhyoooV3AWtO+O2LUTkBvztajNSNSZfhUUmfz2F5KI1z19W11
+         SPoKP+q1ZCge1JnLJw6fKaFKu9+IMjANmB/uHnI5lzTqbOhIcxo45SK2tUd6X/YUMWsQ
+         7+/Q==
+X-Forwarded-Encrypted: i=1; AL+hErGMTMBqYnnNAn5LjRKR0JbcToMtA3O2UUaFcrLp2zxVaUsWZJA8h+SxxHgqQDlABPtljUXR3Z9w5AQrAWc=@vger.kernel.org
+X-Gm-Message-State: APuU4Z/UBKrOsUUJDexu1H7eLCr+AS2l2X7Jyc+GKBMybWdSRoS1PRLW
+	jQ+LaOyHZdWa13xFCrWC3t+6C6Z0OERQgnUuB7SqgyTrsP6c42p8g+xn/7xP4yI08s/n/jqSE57
+	adudkFg7YpyJri5KtuTY9BJ9dqnKMnOXuEfOupjar
+X-Gm-Gg: AZFdTZeMdHWgYvHJkpDtPnRiA/OBUQtlBh0YzAOaT4sBj7Kcm9cpql9sVF9VlhtyrUL
+	2OYoX7cvjawB8Q16KwqFf8/laO5NOZC688Me1VUFzD+8Nb5hYFD+vy8Qi1ACvATz274cyGWtX/4
+	vj1VcyGZUtSCeCartK5r3/InyaCWEKX3cMXuWlFXwxZ62Ai+3GzoGNUqelF3PSXpe1eDArAWzUo
+	rmiq/vEu0QfM+d6x3jzAeRHLE90emHg4MLTNiWcRaDgen2yA0ylg/z5gamHDIUxQcwP41ZBAnCU
+	r0wvvgmYHHlS6Fo97Xi4aTPUkbm7YxZ8XNenGs9Z6KlA4dU/mCjqz5cZYkkPPxQEZKdk1QUMBGQ
+	r8gmEHzUnHpXl+p9FnSOPgD8A+kjJF/yl1103H6H8oz44kWptQjiP8VuO+WprqrivF2lho8SDX6
+	1ARHvvH9gO322k1g==
+X-Received: by 2002:a05:600c:4f83:b0:4bb:5c5c:8130 with SMTP id
+ 5b1f17b1804b1-4bc368754a5mr131187235e9.5.1797283805322; Mon, 14 Dec 2026
+ 13:30:05 -0800 (PST)
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -71,41 +79,28 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-X-Developer-Signature: v=1; a=openpgp-sha256; l=504;
- i=magnusleatti@kernelriot.com; h=from:subject:message-id;
- bh=u5wlPy2sOMfpPnE8V1BxnI+diKC/+Pizjz+Z3qVC0LQ=;
- b=owEBbQKS/ZANAwAKAcuwmeoEBWMmAcsmYgBrIF/d7rV9wZR3cwil24hxSSJQfBce5GSWlVr0U
- 2zeV0bZzwCJAjMEAAEKAB0WIQSpvRh1Zlwbry2JERXLsJnqBAVjJgUCayBf3QAKCRDLsJnqBAVj
- JurXD/4sARldYtsnQTeoET5qHAjH4LK0uJsIBpwc8fv3i7Wqhy2T5731bo1RQay5wD+Dwi968oI
- Z1Ri2PZC7MzOTb5zbPyhQYUyPsB9Y685UshZ9oNJ2BzbXbj5KJW6dCHLeY2wwkCsBeavMt4PR+q
- 5n3dd7CzGor3YF3oFJ86RD6qLrD3PkXph6yU3p210KinelUTpmt6qEAARWk0BTJWwmPQ38JWuVN
- t95lsqeC742GskGDqjIVOcy8ngC+FCg52TwEq4eNNRABqmcZu4g216KqUnfUVnD7Wbf8rvmUwsw
- hkOefilvBedVNaKP4r2He75ABGFkJAY7Jp/wfsU7Kw6CgePbYM0kXEYGb46dJ1aF1H5Wbqncr0h
- boRVezc4HZclgaAoGTdW388hCXNiDKv9KbS+n1b0Cgv0WqshWHsTTWY+81S1rDzlzu3qkfFSGnQ
- mDFZlIATzulmXYlrj4AdhQFSg4EVws0wSxiQFWWRnVmrevDTz7otXJrfX9o12n6m1WkkUjrH+Yy
- T8mV5x2BuB4KI3H7UZ/Rr0I0YQ89g/1HrPdO0Fosj0RXlQnuvdjM2LyteEwLQgG+Q++GX85Sp7y
- YhMAefuxjhoaFzARYlAA7JeYHvqvbb/sDOxdCZJHONnoETtW1yDT15sInULsCYBKSdMeU7dejum
- w9UiUwtLS5uUNzA==
-X-Developer-Key: i=magnusleatti@kernelriot.com; a=openpgp;
- fpr=A9BD1875665C1BAF2D891115CBB099EA04056326
+References: <20261204012637.2469388-1-jthies@google.com> <CAMMMRMcLAmAu7ceRK6+dbt=2U8DYPhOMFsxiv6yWmi1QrJUR1A@mail.gmail.com>
+ <CAMFSARecv6Q5ysuwidU8Cvr=05aTyvZuLXu9+1dA1zb7EkGq3Q@mail.gmail.com> <CAMMMRMea4KRVtokHJJaFp0XkWKwbFJC=Pq2qqwdmpODsbK4JOQ@mail.gmail.com>
+In-Reply-To: <CAMMMRMea4KRVtokHJJaFp0XkWKwbFJC=Pq2qqwdmpODsbK4JOQ@mail.gmail.com>
+From: Jameson Thies <jthies@google.com>
+Date: Mon, 14 Dec 2026 13:29:53 -0800
+X-Gm-Features: Aa3M54rdaovN4mZPd0a1PwgtRRvWfK6wKVIAMzF0DB2aghm6TfX28OKTalX5zfg
+Message-ID: <CAMFSARfeNR=CeAzVNELQg06Nuui5Hx0c2kTSedF+SzpN3eNmLw@mail.gmail.com>
+Subject: Re: [PATCH v2] usb: typec: ucsi: Enable notifications before
+ registering connectors
+To: Andrei Kuchynski <akuchynski@chromium.org>
+Cc: Heikki Krogerus <heikki.krogerus@linux.intel.com>, 
+	Greg Kroah-Hartman <gregkh@linuxfoundation.org>, linux-usb@vger.kernel.org, 
+	linux-kernel@vger.kernel.org, Benson Leung <bleung@chromium.org>, mitltlatltl@gmail.com, 
+	yzddmr6@gmail.com
+Content-Type: text/plain; charset="UTF-8"
 
-On 12/14/26 11:39, Dave Hansen wrote:
-> <sigh>
->
-> We should probably teach the script to recurse.
+Hi Andrei,
+My concern is that the store to ucsi->connector comes after the
+unlock, so the unlock doesn't order it. That said, [1] puts
+ucsi->connector under a spinlock. If that lands first I'll rebase on
+it and drop the barriers, which resolves this.
 
-Hi Dave!
+[1] https://lore.kernel.org/all/20261211161608.1773-2-tvlad744@gmail.com/
 
-Thanks for taking it, and for cleaning up the changelog XD~
-
-Do you want me to do the script patch? Hmm... I am afraid plain
-recursion would pick up the README, license, and the
-linux-kernel-patches directory in Intel's repo... so I'd only take
-files named like microcode images (06-4f-01 and so on).
-
-I can do it this week, TBH, your call.
-
-Have a wonderful Monday!
-
-Magnus
+- Jameson
