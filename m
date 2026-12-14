@@ -1,61 +1,102 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797266812;
-	b=JsRYoFk2hasjv4ISFwqFzGuvui98lAnSQULSBMJqA7QaJods/C5EdYaTpQz/feJyoMUN
-	 YM0klimMRkIK+6+XbMjyBkNre0R9TTQhbS/FQyKqxn0cmiswagcSSLItTDwQayk+yTHKl
-	 im+ejI8xo90glSjG1vn1NeX2P8EoPGBw/kqopFmncjO24E3gV1bAoQUdXZR0iO08FWLe5
-	 iQTfqgayXjHw/wn9n7pTV3z5k5vGvCj4P/CSWP2qtAQEfDu4sUVw7it/OIf9F/SuWaWfY
-	 soIdEfSsTUOSCkaBHMl9c2eDmo4/kRehu80DOVHfAy+9YCHZYFwHpVb++vSftcLcQzg==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797266812;
-	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
-	 In-Reply-To:References:X-sashiko-severity:Content-Type:
-	 Content-Transfer-Encoding:MIME-Version;
-	bh=63VWdUiMTYJU1Q23vKz2HvFuyb1Ot5RtqBCEevojcaw=;
-	b=CSNAqjaHIZMaHURBVlgUpYbnTV38sPjnuid5mut7tROV3U2UdCFCDPQjgXiBrjXQOOBd
-	 Oq/N10ZW2fQQhZauSE+U3o6m31TEEPLw6M9X8Y9KeTEFIYySxeyAcYSorItbaiRvJDjNF
-	 jqLs0bitvWJw2NjIhSjlxLY9AGVU0TAeqmYqOqyYV+tHu8iNX4KRPDSMQMaEI3brJw0TT
-	 fxG+U9gEtBPTJjIYh3hYyqOSlX/p5VeNRwbN3W9alzVPoFs0jC7cx6HfGFqMcdAKk8HfL
-	 0LijsHoWXtfjX7e6tcXJGKqAMVs+CAlYG2YwfSSG3mT6cAqwRHkCVw6eB3ZgGi6+EHg==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=BfPirTCL;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.128.173
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1797266814;
+	b=whVMpEP5A35MaRmD3EpVoL1cPEzIUYU+/8o1adQmZ6WB+QQR7rpQNcoHtB9YQUTgvCNE
+	 4ht6kyGgUH9HGmIj70ZzOgOXqtSFXepE6NiTFXXT93MLWQLzWpZ/Kf2y57YllMckNdbTR
+	 8YlH4cLVZKeQhu8r8usZ6s1nY79qckLzOXw4G3mQxEHWIoQGRD1srJBC/FlzvyQgTvCdr
+	 JEx+Bd9ASzkpOXMe1L47XjltTW2VexuTUPYgrkp+eFPSEnxYHfCkM5s4Vwf/S4C0nbgYh
+	 eWcbbNseovHxt0X2h+WY0D/EfTLBMTZYbX44UIVOZc4iL1rHb3+2I80d3SJZaTOj4Hw==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797266814;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
+	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
+	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
+	bh=PzbWajRDk3cD6F4ff9Pqjd2kp5xrxDqCgMYrwBQxpeE=;
+	b=THSHWVB/HccX6JSQFNKYUfjeDpJS/2Ckg3jW8KLd9n3QixaIlVF6fXMxpntsENyxOdDS
+	 ptqL9/5tpVR8R0QBob9kk9eaTv6D/yRv3TpKw/Me2EyxWDamBbdu/ExSI/RY2gKjK5G9l
+	 DZGrxmZD8cZ0w/GDiLESmwsFvQtdd+7/Tt1thDdr/bvXG+rkd7yzYl92ydA0sLmkDUW7I
+	 QYdtGlEa4bRcZtJ6xf1KoipGf3D+Hapea6ojDS2TxfVW9a+Y6+jjAOPi8OOw4QqAS6Hnn
+	 WOvmbDfwITNNdgy3IC4ncya/j6JZ0kSDVYVDRsTsjmdTF+bmIG0lBJmO846pV4KD8kw==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=YDpvsCkv;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.128.173
+Received: from mail-yw1-f173.google.com (mail-yw1-f173.google.com [209.85.128.173])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7AC28606A691;
-	Mon, 14 Dec 2026 16:46:52 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E1DAF606A695
+	for <linux-kernel@vger.kernel.org>; Mon, 14 Dec 2026 16:46:53 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E1DAF606A695
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=BfPirTCL
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 6B1B91F00936;
-	Mon, 14 Dec 2026 16:46:51 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797266812;
-	bh=63VWdUiMTYJU1Q23vKz2HvFuyb1Ot5RtqBCEevojcaw=;
-	h=Subject:From:To:Cc:Date:In-Reply-To:References;
-	b=BfPirTCLNXpOv3XGuVsvuW85+4HYG/obEhQ230Ir7N3WSROxwshqiM+NkvGCkNMgF
-	 HTBgyOK9D+zzYVV6Y35EM9xC4d8qTP4WUgRpc/e4Km0qeLZCwtXTttSZuEj0u48pAV
-	 Jr5yynRxJMkVA6P+80C6soWqGMGZwiKBHEZLA2XQFJh8s+zRv/QaWoza0Wq0BwRCdx
-	 sjHXr59vwQutjG1AniIgcAZ29MTmnxVbEeEGqNaGZW62ZaA8B6+njDi6rDzUIMPnw6
-	 IzRPgVhAS8UL6/WL2DVE9wtpY9Br//vcwAbKOZELxAymFmsYEusfeGjmx3G1DCUUKk
-	 xtf4JW9Kp6fAw==
-Subject: Re: [PATCH net v6 2/4] octeontx2-af: Fix channel loop wrap in NIX
- backpressure handlers
-From: netdev-bot+sashiko@kernel.org
-To: nshettyj@marvell.com
-Cc: netdev@vger.kernel.org, linux-kernel@vger.kernel.org,
- rkudurumalla@marvell.com, sgoutham@marvell.com, rkannoth@marvell.com,
- gakula@marvell.com, sbhatta@marvell.com, andrew+netdev@lunn.ch,
- davem@davemloft.net, edumazet@kernel.org, kuba@kernel.org, pabeni@redhat.com,
- horms@kernel.org
-Date: Mon, 14 Dec 2026 16:46:50 +0000
-Message-ID: <179726681099.3136.6999481343310829334@kernel.org>
-In-Reply-To: <20261210160712.2112829-3-nshettyj@marvell.com>
-References: <20261210160712.2112829-3-nshettyj@marvell.com>
-X-sashiko-severity: Low
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 8bit
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=YDpvsCkv
+Received: by mail-yw1-f173.google.com with SMTP id 00721157ae682-8b6fc6923f7so35453537b3.3
+        for <linux-kernel@vger.kernel.org>; Mon, 14 Dec 2026 08:46:53 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1797266813; cv=none;
+        d=google.com; s=arc-20260327;
+        b=HmymlS8ZW9t9WDNAU8tYSC5K78/Vo3WH2wZVToKxds7AswTJp8P/V4LDjVWZjjWVZp
+         erV4rP9S6vj61YG7ErbyeRik8azKHUadhA6d05PhgrzF6OSJkV2QPVqq2CQU+upaw1+L
+         8Kd+uRidp8DJjxqoMLxHJAdqcyt8E0n6h5nDoI42zBEJ1neHvBOyChSMRp2GaKHwM6Z/
+         vsf8iafIcq3PKVXmPNipvkT1UR9ahqgidQbIpSuV+HayXInC/TygFiotG0orkSuV+0IT
+         XOXov2yQvewVov2lm7T+WxsEBrAQ1ljjH6PVvLT9Qy3OJnL5Un+Ub676NCFf6fiaqrTg
+         Q56A==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=content-transfer-encoding:cc:to:subject:message-id:date:from
+         :in-reply-to:references:mime-version:dkim-signature;
+        bh=PzbWajRDk3cD6F4ff9Pqjd2kp5xrxDqCgMYrwBQxpeE=;
+        fh=LZ/EoKNsx4t9ATRdMbf/K11PYudseXY5ebRdWJs3O/I=;
+        b=acpyos6XYflU2PU/3I6iCFHEUcZ+D/L4fLnJ756hM39OzW+RpDVbPIyicOBjNyGx/d
+         deyBHUoJ6qSGN7BmQgNR/34fIWUr2iP6eUCn2DwKbadm4AfQFKM5rHnpivGrRSCHf855
+         oRhsE8u3lczualgPd+wEAdb8re1ORbaTkL6WLLSVzjuE5AJ9TqZA4qWdJDskjuxxzMll
+         zlAcXzJDk7gQBJyDJAIhX7rycFRNnqxPUXCWWtNgwgCFVmyDNLT5O1OMTrGNS2fw/y2n
+         ndpdgJlT1yS5/zvOE5MuV63D/5g8ff+4sAtSPzln+2Gs8vTS0M887esP1bn8arI5i9+j
+         CMxw==;
+        darn=vger.kernel.org
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1797266813; x=1797871613; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=PzbWajRDk3cD6F4ff9Pqjd2kp5xrxDqCgMYrwBQxpeE=;
+        b=YDpvsCkvlZyHT7ytbfdN6reEfF22r0RPmREFzELTomciU9Cw9cKXWSOG/ndJpp7fze
+         4t0OETyrvXhvURU4NKrfERW7W6/3hLnJjNZtM5FGBe64tgT1mKAAi3pJGDym9sHxKkym
+         LFkbAv/SiHUoI+43CIw8V7uVtaG8r4SljjE5A299pMg3jz1HiiCTSamDRjg2MXyHUsVV
+         RTfR6TLm8xK22kH8K69/CnX0ejdSJOU+hItR58gPq2z6X3KT0Lg8e520ffu1QeUNipEN
+         61Pynglf6w146vyobHBkAz6GIRkcsBNZKF6yloYHq230pcpYqQeOFSl50qFqgS3aXPL4
+         fBQQ==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797266813; x=1797871613;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=PzbWajRDk3cD6F4ff9Pqjd2kp5xrxDqCgMYrwBQxpeE=;
+        b=eMUu61CeUzW61DOCh5NgWfjb7BnjZIBfW5FeMIx2mqNAQBWEqKzKh0OsR6hwZ0xeY2
+         FJgNmsD6Wg9Nem6Ke+K7e5L38Gn0ow8STm3lyc5CjjYCPfiNOwDd7+Ey/RSlg54gmHX/
+         9uzQKzrT3EIJVQPZvxdXIA89uWB3hTPk8Fp2cpIiD4ejMefQkQixzA8PGxLHP1ca/+tO
+         5eyEDJBy054Z5HLLDEO4NTELe/wy3zlkEf9D2ShJjzthB3dqHeNIDKr3sI+4Qs46Wh7s
+         Zrvtv2O/Td5S1JqYppKbyj2COmbJIJCZ57mqhDLQej7+wuWc3EvcvgYpd4k4apz8ZhrV
+         /oYg==
+X-Forwarded-Encrypted: i=1; AL+hErH3CST6B6MCV5qG0SWL/UO76sSkEHwRuqDnvlOOCFCeytl+dWR8oKhY6PK/TIZxnbDeLr4rfXKo3oM7t+c=@vger.kernel.org
+X-Gm-Message-State: AB4q+uHH/FgAWHFieVJ8dWu3keoM0Fymi0EToysJYS2Ciq0oxDH4KXNe
+	WAuV4/Kbf7yRrHkWDT6VLody7FVi54npFVAXvFIVclACf/B1Fjk+pOMALOQ1i+QrZ1ybkh+48gL
+	PesLQ0Tc20Qp4U9vXoslWu0BRygXCGzI=
+X-Gm-Gg: AZFdTZdETYpeQMSe4+wzw8ri1HnJfKsKe4BndUZmruwnXPVzaod61Am1ROAlfke1iof
+	9S+MBFyrCTHKxmqiLiAsxYje551DpY+PZDKSczC5WrM/ota/XBDWtrjPBoOeyaIRXm4f1TSGFKB
+	baixoBPEKkEU/VM8qQ+Cxgd0yFTV/l4pO9+xfnSYdSxwrNLrnTDQmPCXhVcbQvyssiy83FtG8vE
+	yXxKGKlyuYm8ZuOswLmTcNVCHYEIOSLnDud52Ib5xLX/7HYOWrGGuf6bU5Zzxsv/VqvFq6zeczj
+	eVYaPjARcvUBUz1HgvgOmkediDReQHah6+X6fyxufaHcap0AhdAkmlarFS1oxyi73AkJWTaV7D1
+	eetJGBi40BWYKMUi8GxLMeizta8R4JT4t3C6eazw8vFM8woMPYOa6PCEdKWUwyn4EdwPZhRDvF1
+	ZTzfuk73CFG9RupkY7JVO87lP8RxTnHb4SfFsmcDCDaUj9G2Ono7oH/VE0ABOFhd4zEUjIhRNbP
+	jbPL4qEPLbyRhGbAEwn9bLFAa5tlXmprsS12z/XzJLLdsV7pbFnW0JC0IWLhg==
+X-Received: by 2002:a05:690e:12cf:b0:680:490a:47b with SMTP id
+ 956f58d0204a3-68064381918mr3734813d50.15.1797266812718; Mon, 14 Dec 2026
+ 08:46:52 -0800 (PST)
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -65,79 +106,51 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+References: <20261213-b4-bma530-v1-0-4fc743693cef@gmail.com>
+ <ax_NXTnmzUnV3o9g@ashevche-desk.local> <6fdcda10-eb60-40be-9859-ced11c465597@gmail.com>
+In-Reply-To: <6fdcda10-eb60-40be-9859-ced11c465597@gmail.com>
+From: Andy Shevchenko <andy.shevchenko@gmail.com>
+Date: Mon, 14 Dec 2026 18:46:16 +0200
+X-Gm-Features: Aa3M54oA_xXyPSYvjRE99LGzyokmklPYAGEB2jkowyYsuWNcFvgDhnoRRijEZWk
+Message-ID: <CAHp75VdaCCy2AVqs7PZAbYSSEBOR-83_ikCJqM-HHCrDjSPzmg@mail.gmail.com>
+Subject: Re: [PATCH 0/2] iio: accel: Add Bosch BMA530 and BMA580 support
+To: Haipeng Lin <jimmie.lin@gmail.com>
+Cc: Andy Shevchenko <andriy.shevchenko@intel.com>, Jonathan Cameron <jic23@kernel.org>, 
+	David Lechner <dlechner@baylibre.com>, =?UTF-8?B?TnVubyBTw6E=?= <nuno.sa@analog.com>, 
+	Andy Shevchenko <andy@kernel.org>, Rob Herring <robh@kernel.org>, 
+	Krzysztof Kozlowski <krzk+dt@kernel.org>, Conor Dooley <conor+dt@kernel.org>, linux-iio@vger.kernel.org, 
+	devicetree@vger.kernel.org, linux-kernel@vger.kernel.org
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
 
-Thank you for your contribution! Sashiko AI review found more severe
-issue(s) in other patches of this series. This mail is only an FYI, in case
-you want to address the nit picks below when you respin.
+On Mon, Dec 14, 2026 at 6:32=E2=80=AFPM Haipeng Lin <jimmie.lin@gmail.com> =
+wrote:
+> On 12/14/26 6:05 AM, Andy Shevchenko wrote:
+> > On Sun, Dec 13, 2026 at 10:13:27PM -0500, Haipeng Lin via B4 Relay wrot=
+e:
+> >> Add a devicetree binding and an I2C IIO driver for Bosch BMA530/BMA580
+> >> accelerometer. The driver currently supports acceleration, temperature=
+,
+> >> a mount matrix, and selectable range and output data rate via direct
+> >> reads.
+> >
+> > Why a brand new driver?
+>
+> I considered implementing BMA5 in one of the other existing drivers but
+> none of them seemed a good fit. BMA400 samples are 12-bit and the data
+> and configuration registers differ (BMA5 samples are 16-bit).
+> BMA5 also suspends through a separate command register.
+>
+> BMA088's accelerometer is closest but the data, configuration, and
+> power registers are also at different addresses (0x12, 0x40, 0x7c/0x7d).
+>
+> Folding BMA5 into one of the existing drivers would need separate read,
+> configuration, and power paths, which wouldn't share much with the
+> existing code. If you had a different driver in mind that we could fold
+> BMA5 support into, I am happy to explore the option.
 
-Low priority / nit picks for your consideration:
+Keep this summary in the cover letter in the new versions of the series.
 
-- [Low] The commit message of "octeontx2-af: Fix channel loop wrap in NIX
-  backpressure handlers" says both nix_bp_enable() and nix_bp_disable()…
-
---
-
-octeontx2-af: Fix channel loop wrap in NIX backpressure handlers
-
-This commit changes the channel loops in nix_bp_enable() and
-nix_bp_disable() in rvu_nix.c. The loops now count from 0 to chan_cnt with
-an int and compute the u16 channel number from that count. This stops the
-u16 loop variable from wrapping when chan_base + chan_cnt crosses 0xFFFF.
-
-> nix_bp_enable() and nix_bp_disable() iterate with a u16 channel number
-> up to chan_base + chan_cnt, where the bound is evaluated as an int.
-> When the channel range crosses 0xFFFF, the u16 loop variable wraps and
-> never reaches the bound, so the mailbox handler loops forever.
-
-[Severity: Low]
-Is "loops forever" accurate for nix_bp_enable()? Before this patch, only
-the loop in nix_bp_disable() appears to have no way out other than the
-wrapping bound.
-
-The old loop in nix_bp_enable() calls rvu_nix_get_bpid() on every
-iteration and returns when that call fails:
-
-    for (chan = chan_base; chan < (chan_base + req->chan_cnt); chan++) {
-        if (bpid < 0) {
-            dev_warn(rvu->dev, "Fail to enable backpressure\n");
-            return -EINVAL;
-        }
-        ...
-        chan_id++;
-        bpid = rvu_nix_get_bpid(rvu, req, type, chan_id);
-    }
-
-For CGX and SDP, rvu_nix_get_bpid() rejects any request where
-req->chan_base + req->chan_cnt is larger than NIX_BPIDS_PER_LMAC or
-bp->sdp_bpid_cnt. The channel range therefore stays inside the 4096
-channel space and cannot reach 0xFFFF.
-
-LBK has no range check, so the u16 counter can wrap. However, each
-iteration allocates a new BPID from a finite pool:
-
-rvu_nix_get_bpid()->rvu_alloc_rsrc()
-    id = find_first_zero_bit(rsrc->bmap, rsrc->max);
-    if (id >= rsrc->max)
-        return -ENOSPC;
-
-When the pool is empty, the bpid < 0 check returns -EINVAL and the loop
-ends.
-
-So with a single requester, a wrapping LBK request does not hang the old
-nix_bp_enable(). It seems to use up the shared LBK BPID pool instead. Before
-it fails, it also writes the BP enable and BPID bits into wrapped or
-foreign NIX_AF_RX_CHANX_CFG registers.
-
-A second LBK VF calling the unchecked nix_bp_disable() at the same time
-could keep freeing pool entries and make the enable loop run longer.
-One requester on its own cannot make it loop forever.
-
-The code change itself looks fine as hardening. Could the commit message
-say the infinite loop only happens in nix_bp_disable(), and describe what
-nix_bp_enable() actually did before this patch?
-
-The follow-up patch "octeontx2-af: Validate channel range in NIX
-backpressure requests" does not correct this description either.
-
--- 
-Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261210160712.2112829-1-nshettyj%40marvell.com
+--=20
+With Best Regards,
+Andy Shevchenko
