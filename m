@@ -1,65 +1,111 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.216.54
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797275213;
-	b=L7cIWEbcXjLvba1emJIdLg2MrvkxJVPPCe9WtgHGJ8FTB/+OZNKyA7xB36pTxVvdtxo8
-	 30QGdokHTqqGXw92N8EZBRMkX+QxkHJo8PZabVmOgvERIKEnDV0psO/NtuMUEz0syHfmo
-	 9/yNoykbIITBU515ZiJtZkFqGLzh+5r4/r1Rx8cKe4SS8S39PCUJwE+ab+mfvkt003Mf5
-	 mxE/aNgZQOikoEXUU+MCbKHRK0ZJz/YT/kGv3yKXVkWGytXMw6RjBQQrIsKudM8wgDDKu
-	 osqWgFxRRaBeITPnMtAPb1Lmlj/sL5XtjVlJIeQkxLZKtUecTUMInnFPEZM+nQFL08A==
+	t=1797275219;
+	b=M86aUmoOmqteokdHsP04AUasCsEx0KpdJOYkCY50dDLexcgfq48JaHK04HCKlswsiE5Y
+	 mixy4uXk+SCGV6PegFFeWMqx4HgSqxrYjowsOEnqRT40yDkCzQQFkGEkIzF3EAqdiglpB
+	 XKxEP1cNWU+EQsuJkebP5WAnWKOrq0O0u6VPoq5aOJ74AAAJu3DmPLOD1AmIyfeZGLEVo
+	 CzwBO5lEDVCrptOmBTQ2GfgdA4yV3UU67VDXhldfIAV/UCRgfoD9Ml/mgvO8XqYFlZ9/T
+	 ZxctvJ2i0H5nvGefJUSP+cIrvw14bnlN/bBIAFXYMb6wIHqREXJ8lvSGAjhete4e/Ug==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797275213;
-	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
-	 In-Reply-To:References:X-sashiko-severity:Content-Type:
-	 Content-Transfer-Encoding:MIME-Version;
-	bh=iy0Y7pudZ63od84Fu8M+WagP1HI/WLfsPXiIGwe/SUk=;
-	b=wpGygfZWDzHa/N1vaSGoO+4EUvCihTjGYsAel3tYuhcQmU+7j++wCeN73eUjY1Pg9Rfa
-	 IxqJgVKJ8arkYBskiguHLSaOq0bSjSs41TivJXII2IdCEzF3zUx0snl3pd34+5xP24Ene
-	 zoJ/rjFRINy74rTM00qtRwvn0LxZzR7/KVJceGoxqIGj6g8TWQ/n/29FGfGHEiOR2s3Uj
-	 SdGG6B2nELi3MNXTictnHSWZm0iF63RWz8A1Ca2XmolunBrkGFvB37P1t1TK2SjlGVtg8
-	 7xqgCPYuFDD9FccjfkkO1K8ZbyCCGhL6rZPLYUxwXECSSRI+swBxVJhWatm8rDvZ+zg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797275219;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-Id:X-Mailer:In-Reply-To:References:
+	 MIME-Version:Content-Transfer-Encoding;
+	bh=gqjHEQo+Xk200wQsy5aLXFS1nGQhpXfzNi2Lt83tCJQ=;
+	b=2Fyk4Vdf3OVo3K4WifT1SnLhz44as2hAVnysPAPPkDbcA3we9DMFyNoEteTSEyqexygy
+	 y1xmGSVT001xBAnagEeDYEGU4/BFzFskZSiAvrpITSskQ1lLMonKrsqh63rXAVJS7Z05m
+	 tszVcu3EJTCqP5SatuUH5bVhiT9J+1NCASDbKKQoVN5T5RghBgM4u31ZJclqO4JtCvg9/
+	 /whsr2pzrsS0zKlzf7KaQYPCpZVAR1hxWovYIqSZQqhcpEAFRgcUMB7IzW71/2j+I7AMg
+	 6/xctVK/hfRUa08wJtVgU8YMyVxGmI7Kn8CsLROup848YxiMp4O8iS4cZIe0K0vEVnw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=nsSKeXQP;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=zpDKq9Sd;
+	arc=none smtp.remote-ip=209.85.216.54
+Received: from mail-pj1-f54.google.com (mail-pj1-f54.google.com [209.85.216.54])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 44D59606A31D;
-	Mon, 14 Dec 2026 19:06:52 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5B2A1606A324
+	for <linux-kernel@vger.kernel.org>; Mon, 14 Dec 2026 19:06:59 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5B2A1606A324
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=nsSKeXQP
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 1B8301F00936;
-	Mon, 14 Dec 2026 19:06:51 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797275212;
-	bh=iy0Y7pudZ63od84Fu8M+WagP1HI/WLfsPXiIGwe/SUk=;
-	h=Subject:From:To:Cc:Date:In-Reply-To:References;
-	b=nsSKeXQPghaGcacjGA1S3MZi5iY4Yu87mZwCeFRqlMG77r1izJylXXV1/ujtfXBzh
-	 29USxAsw4leAgX5+ouh4DUsjQRJT7xJvOycn44FVc/CBa9Ua6Lwe+Tb1ZYjzkY/yRA
-	 68scKD5srdy15+ka+gTRhAfpmavMmsghMv+Z/9GV8EwmrfTBmfLTKBruQgwMMD2zp7
-	 dX7XjfzMOIo+iy53H8OFfl2/VUJqnvegNYC8AAPSbJ2/+YHNMTBcZ5mMOkzKXTGaC/
-	 K9zc2hkJ/s8VPRJyRnGvyafmNUnJVFPibR51oXBgYh01Olorn7XPzChr7pnkNV0PMZ
-	 StNR8KJ/TIz1A==
-Subject: Re: [PATCH net-next 1/4] dt-bindings: net: dsa: lan9303: document LED
- subnodes
-From: netdev-bot+sashiko@kernel.org
-To: paul.louvel@bootlin.com
-Cc: andrew@lunn.ch, olteanv@gmail.com, davem@davemloft.net,
- edumazet@kernel.org, kuba@kernel.org, pabeni@redhat.com, robh@kernel.org,
- krzk+dt@kernel.org, conor+dt@kernel.org, Frank.Li@nxp.com, lee@kernel.org,
- pavel@kernel.org, griffin@kroah.com, linusw@kernel.org, brgl@kernel.org,
- woojung.huh@microchip.com, UNGLinuxDriver@microchip.com,
- maxime.chevallier@bootlin.com, miquel.raynal@bootlin.com,
- thomas.petazzoni@bootlin.com, pascal.eberhard@se.com, netdev@vger.kernel.org,
- devicetree@vger.kernel.org, linux-leds@vger.kernel.org,
- linux-kernel@vger.kernel.org, linux-gpio@vger.kernel.org
-Date: Mon, 14 Dec 2026 19:06:50 +0000
-Message-ID: <179727521065.3136.1006271780151528748@kernel.org>
-In-Reply-To: <20261210-lan9303-leds-feature-v1-1-9919377d2b93@bootlin.com>
-References: <20261210-lan9303-leds-feature-v1-1-9919377d2b93@bootlin.com>
-X-sashiko-severity: Low
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 8bit
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=zpDKq9Sd
+Received: by mail-pj1-f54.google.com with SMTP id 98e67ed59e1d1-3b501791bb5so1700411a91.1
+        for <linux-kernel@vger.kernel.org>; Mon, 14 Dec 2026 11:06:59 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1797275219; x=1797880019; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=gqjHEQo+Xk200wQsy5aLXFS1nGQhpXfzNi2Lt83tCJQ=;
+        b=zpDKq9SdBWGXgThmqJ3MgwKwvOU2C4zrYdwsTaBl4Cxhh3dj7PQYxG4zho95Bnxv1L
+         D7KQ6ylwm2U8yF0a2M+X3m6pf7q2jyKNavUM6FV7cTzExcZ9yAiC3c6psD1Yvk22wQUA
+         stCmD4YV+a/hj28NtF+6HOkszgBb4LWa+Yn9kN2w1yU1R1nSC6OERgCctTWVOz7kTvRl
+         9LqlUwzwR7DYTwsozm8GS5DXaKo8l4t3RXvWaYxbi1Fjs1fWY/0VAY8/Eb9+xG9itVMG
+         wRlpFAMF+LNOocOe1qGEbLbGV4zFE35VJBj9ieAxSwy5GWC2r6AonJ7Q9amVCtg6ccT0
+         Wx1A==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797275219; x=1797880019;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=gqjHEQo+Xk200wQsy5aLXFS1nGQhpXfzNi2Lt83tCJQ=;
+        b=ZR4IrlEGcRZvS+q/BwEMDtkbWwbNNoyKTtuwvyDit7QhipNMerS4Io7maE/rjJ4kul
+         ZAxE8UzK5wdlYOpFEOJAfBmVts7g506rvyngaKAjrL3GtP+dMn86Wb/SNJNEEnPI0MfD
+         RTjaSx+0TUfff92h8bEgNsnikrXeOokJUdqzy7nkOF/nl8xFF7PSWboAShZAZUrRLk9i
+         S+bcsQmAiheUDHPiIycqNJFqg0pTpl94/IisUBp6T9dnTaPJM5wLGqrIfiAkGfu8trw0
+         +mSAutJ1MIP8VhAwk29v3Zn1KmIg9fdcueYMqs+wPShL2kicLCbtltcinTyZ+b61OWgk
+         pvwA==
+X-Forwarded-Encrypted: i=1; AL+hErG0N38OCFiP2/y4+LVSpz6AnH3qJblJ1UGD7/GhNLoMomBP3KfGBIbcftAW6m1pffrmRQCL4uJVUsE2I6A=@vger.kernel.org
+X-Gm-Message-State: AB4q+uFBtUhkO/qvtTkB37XbyyXVTWm3Yrfk3CTi5UDK5Pg47A9ZAneZ
+	XByNNVSyP0n9zl82vOrlY1wLZKLdQ3NpPdKiG26SA36AC5djX4zdSUvS
+X-Gm-Gg: AZFdTZfJVb7SSyKU/rzVesrnD/UYDOwAP92TdTNfg3O2vbbIiZOIn9lWb4l9/dME/71
+	Hn8LzQVJ512kbYeuPmDhJX51CMZJ3six9O1QVwcghtoAeakH6hQFojPr9pBx+FxO7r+4mg1/Fex
+	qcezOaHSECDwi6ncOKAc/mlL19YrgGFQU7NjrGguDhqQzIouclOaaZL+I/aHhVnjMESKiAdLZA5
+	vG9AhK4dmlBXmKSaweUhwemh51//Y71Inf6wY3MrZ7i/4CSQ2FqBS5sNihf8+8wX6OFfC3rfsN2
+	iuN8bzSqVRoI8XmQUXUdRqvzDtPy9OeyoOE8fEJ7ohnqCClQuXlK4KmawlW1zskTWMLJVzKVVwV
+	1Iq6Z7OqjcKpcylMXQr3pG+Nscrp4cP4HC09Gy1n6RtHNgWgAAKsx+fnPa0BGS9czfoqxmGvWRb
+	wvPGXzMrnWb/jSQG753LUvZ8P4tNMILBCraLDvNQgqfV8cm1OKCg2cQGUtQNhjTlpB1UOC3MJQ6
+	lypImJoV51bg8qE91gRsl3nWncIjbQtK0wsfph6G+IKf4XMChTQM+hh50EqyL46BFOmVYH474VZ
+	m0yiUZyVNeJ/CiQwCDZ8spTAYkb+PdVQEQlk5sWQ27TdcJ2cD29j/orF89Xzm11141xlVOxq6Zw
+	cvLAiybbqrwZqmVF251cUil1/LbzYfg==
+X-Received: by 2002:a17:90b:268f:b0:3b4:22d:e066 with SMTP id 98e67ed59e1d1-3b8e03f7823mr6296167a91.5.1797275217784;
+        Mon, 14 Dec 2026 11:06:57 -0800 (PST)
+Received: from Inspiron-14-5420.. ([2402:e280:21c6:671:86e6:5008:374c:ddd9])
+        by smtp.gmail.com with ESMTPSA id d2e1a72fcca58-8eed2ba55basm746871b3a.22.2026.12.14.11.06.51
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Mon, 14 Dec 2026 11:06:57 -0800 (PST)
+From: "Hemendra M. Naik" <hemendranaik@gmail.com>
+To: netdev-bot+sashiko@kernel.org
+Cc: ast@fiberby.net,
+	davem@davemloft.net,
+	donald.hunter@gmail.com,
+	edumazet@kernel.org,
+	hemendranaik@gmail.com,
+	horms@kernel.org,
+	j.koeppeler@tu-berlin.de,
+	jhs@mojatatu.com,
+	jiri@resnulli.us,
+	kuba@kernel.org,
+	linux-kernel@vger.kernel.org,
+	linux-kselftest@vger.kernel.org,
+	liuhangbin@kylinos.cn,
+	netdev@vger.kernel.org,
+	pabeni@redhat.com,
+	shuah@kernel.org,
+	tahiliani@nitk.edu.in,
+	toke@redhat.com,
+	vishy0777@gmail.com
+Subject: Re: [PATCH net-next v11 1/4] net/sched: sch_fq_pie: add per-flow statistics via class ops
+Date: Tue, 15 Dec 2026 00:36:48 +0530
+Message-Id: <20261214190648.9946-1-hemendranaik@gmail.com>
+X-Mailer: git-send-email 2.34.1
+In-Reply-To: <179649826042.3148.1503525650306575001@kernel.org>
+References: <179649826042.3148.1503525650306575001@kernel.org>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -69,185 +115,24 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+Content-Transfer-Encoding: 8bit
 
-Thank you for your contribution! Sashiko AI review found more severe
-issue(s) in other patches of this series. This mail is only an FYI, in case
-you want to address the nit picks below when you respin.
+Hi,
 
-Low priority / nit picks for your consideration:
+Please find our reply to the review comment below.
 
-- [Low] The new per-port schema in
-  Documentation/devicetree/bindings/net/dsa/smsc,lan9303.yaml only…
-- [Low] The binding limits the per-port LED index (`^led@[0-2]$`, `reg:
-  enum: [0, 1, 2]`) but never says what an index means on the…
-- [Low] Through leds/common.yaml, the binding allows `active-
-  high`/`active-low` on every `led@N`, and the example sets `active-…
-- [Low] dt-bindings: net: dsa: inconsistent 2-space indent in 4-space DTS
-  example
+> Would clamping with min_t(u64, READ_ONCE(flow->vars.prob), MAX_PROB)
+> before the shift be enough here? Or should pie_calculate_probability()
+> cap prob at MAX_PROB itself? That would also cover pie_dump_stats() in
+> sch_pie.c, which appears to use the same shift.
 
---
+Confirmed - pie_dump_stats() does this exact unclamped shift today, so
+fixing only fq_pie's new path would diverge from pie's established,
+shipped behavior for the same computation. We'd rather propose the
+clamp against sch_pie.c directly and mirror it into fq_pie once that
+lands, rather than fork the two apart in this series.
 
-dt-bindings: net: dsa: lan9303: document LED subnodes
+The rest of the comments will be addressed in v12.
 
-This adds a per-port schema to the smsc,lan9303 binding. It describes an
-optional leds subnode with up to three led@N children, each referencing
-leds/common.yaml. The MDIO managed mode example gets LED nodes on port@1
-and port@2.
-
-> diff --git a/Documentation/devicetree/bindings/net/dsa/smsc,lan9303.yaml b/Documentation/devicetree/bindings/net/dsa/smsc,lan9303.yaml
-> index 42f8473538a07..afb67b03823fa 100644
-> --- a/Documentation/devicetree/bindings/net/dsa/smsc,lan9303.yaml
-> +++ b/Documentation/devicetree/bindings/net/dsa/smsc,lan9303.yaml
-> @@ -47,6 +47,42 @@ unevaluatedProperties: false
->  allOf:
->    - $ref: dsa.yaml#
->  
-> +patternProperties:
-> +  "^(ethernet-)?ports$":
-> +    type: object
-> +    additionalProperties: true
-> +    patternProperties:
-> +      "^(ethernet-)?port@[1-2]$":
-> +        type: object
-> +        description: Ethernet switch ports
-> +
-> +        $ref: dsa-port.yaml#
-
-[Severity: Low]
-Should this pattern also cover port@0?
-
-The binding references dsa.yaml# and not dsa.yaml#/$defs/ethernet-ports.
-The ports object here also has additionalProperties: true. As a result,
-port@0 only matches the bare type: object rule from ethernet-switch.yaml.
-port@0 is the CPU port, and it carries the ethernet phandle in both
-examples and in imx53-kp-hsc.dts.
-
-Ports 1-2 are now checked against dsa-port.yaml with
-unevaluatedProperties: false. On port@0, these would still pass
-dt_binding_check and dtbs_check:
-
-  - a misspelled ethernet, phy-mode or fixed-link property
-  - a leds node with any led@N
-
-With the later driver patch, a leds node on port@0 would be silently
-ignored. lan9303_leds_setup() only walks dsa_switch_for_each_user_port(),
-and lan9303_led_setup() rejects port_num < 1.
-
-Other DSA bindings cover every port, for example renesas,rzn1-a5psw.yaml
-(port@[0-4]) and the $defs/ethernet-ports block in dsa.yaml
-(port@[0-9a-f]+).
-
-Could port@[0-2] be matched against dsa-port.yaml, with the leds child
-forbidden on port@0 if that is intended? The in-tree imx53-kp-hsc.dts
-only uses reg, label and ethernet on its ports.
-
-The commit message says "Describe the LEDs in the Device Tree bindings".
-It doesn't mention that validation of the user ports gets stricter while
-the CPU port is left out.
-
-> +
-> +        properties:
-> +          leds:
-> +            type: object
-> +
-> +            properties:
-> +              '#address-cells':
-> +                const: 1
-> +              '#size-cells':
-> +                const: 0
-> +
-> +            patternProperties:
-> +              "^led@[0-2]$":
-> +                type: object
-> +                $ref: /schemas/leds/common.yaml#
-> +                properties:
-> +                  reg:
-> +                    enum: [0, 1, 2]
-
-[Severity: Low]
-Could the binding say what the LED index means on this device?
-
-Neither leds nor led@N has a description. ethernet-controller.yaml says
-the reg index is "really driver dependent", so the device binding seems
-like the place to define it.
-
-In the later driver patch, lan9303_led_pin() maps reg N on port P to the
-physical pin LED((P-1)*3+N). That gives LED0-2 for port 1 and LED3-5 for
-port 2:
-
-    (port_num - 1) * LAN9303_NBR_LEDS_PER_PORT + led_num
-
-The binding doesn't describe this mapping. It also doesn't say that each
-pin's hardware function comes from one chip-global LED_FUN preset, or that
-the pins are shared with GPIO/strap functions.
-
-As it stands, a reader can't tell from the binding which physical pins
-reg = <0> and reg = <2> in the example refer to.
-
-> +                required:
-> +                  - reg
-> +                unevaluatedProperties: false
-
-[ ... ]
-
-> @@ -112,11 +149,50 @@ examples:
->                  port@1 {
->                      reg = <1>;
->                      label = "lan1";
-> +
-> +                    leds {
-> +                      #address-cells = <1>;
-> +                      #size-cells = <0>;
-> +
-> +                      led@0 {
-> +                        reg = <0>;
-> +                        color = <LED_COLOR_ID_GREEN>;
-> +                        function = LED_FUNCTION_LAN;
-> +                        linux,default-trigger = "netdev";
-> +                        active-high;
-
-[Severity: Low]
-The rest of this example uses four-space indentation at every nesting
-level: mdio, switch@0, ports, and each port@N.
-
-The new leds nodes under port@1 and port@2 switch to two-space
-indentation. That covers #address-cells, #size-cells, the led@0 and
-led@2 nodes, and their properties.
-
-There is no runtime impact. However, binding examples are expected to
-use a consistent four-space indent, and indentation style checks on
-the bindings will flag the mismatch. The mix also makes the nesting
-under port@N harder to read.
-
-Could both leds blocks be re-indented to match the surrounding
-example?
-
-[Severity: Low]
-How does active-high relate to the reset strap on these pins?
-
-leds/common.yaml allows active-high and active-low on every led@N. The
-later driver patch reads the property in lan9303_led_setup():
-
-    led->active_low = !fwnode_property_read_bool(fwnode, "active-high");
-
-That value is only used in software/GPIO mode, via lan9303_gpio_set().
-Once the netdev trigger offloads the LED to hardware, the comment in
-lan9303_hw_control_set() says:
-
-    * If the LED is offloaded to hardware, open-drain/open-source depends
-    * upon the strap value sampled at reset.
-
-If active-high doesn't match the board strap on that pin, the LED would
-be inverted whenever it moves between hardware offload and software
-control. dt_binding_check can't catch that.
-
-Could the binding document that the DT polarity has to match the strap?
-It could also note that the driver defaults to active-low when neither
-property is set.
-
-> +                      };
-
-[ ... ]
-
--- 
-Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261210-lan9303-leds-feature-v1-0-9919377d2b93%40bootlin.com
+Thanks,
+Hemendra
