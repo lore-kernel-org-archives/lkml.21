@@ -1,55 +1,55 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
 	t=1797239278;
-	b=HYn90+NtwGLFYBO+I2hs7xGsJEgbh4vaJA14FpbulUJu8U+Nq11FjQLDe+WAxaAMwkDB
-	 iqgnX0cBbMm5S9YWOIk74TU8gdwNiS8Wk0C+DVXGunJMqP+wRhRziom8DMMcZnvkCjhmo
-	 p1QYbu5ympcBLt8FABmDOjcegtImAzG5LxyC+KlzWb/9wZ8wY8w7qJc1XBLwVFwiIQbr2
-	 47aUNIIchNwKyr38PTG0S16YtI78lvYlgr2tmxUf3i6GO4/r1GZHt8PoLgeihTpsRMujE
-	 iKtRVhS569w7P0s3TR4LeBAAwFajMzno4Qb6eEIhl7gArThCSRCc/b/r+2hasQjjUXg==
+	b=pIxVXH+Eqs8PsJtIVusjFNIvhUQWz4J47cNdLl6RIUa/c20NDkM1DS21PyCQ4jJeBNuQ
+	 efCIS4B9b5hFGU79EAuOq/2Egk85QS3jfWviuCyaqbywMnzIJhwES2YRpGDnJ7vpcbQIs
+	 PYTGOBwyQdSUlxZVouVDlsG5XnytQQpc5yKd2QQLANSTYb18xOFzrdYEIMeCp5guDMlVN
+	 LyBBGOZTcEr0/EXPdqgI0RxoumfqwIE9HPm1DMgvk3HAFBCLwtTmUael/WWRcC96XqFCu
+	 9jyTMEucDEiuDlozZq0JVuUwP9iLGpNMxWuZrFk3+4H9yRGoz2H6YojWY4BVqPgdSAw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
 	a=rsa-sha256; c=relaxed/relaxed; t=1797239278;
 	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
 	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=EhKefCIz2GJsJeTAV29ffAUp49ySSbja98550oORSTw=;
-	b=5NrNiNOqKYpaH4xHMrO7FPx4/+WHBiiLgSGXlNPVpu4YvmObXORcNc1ht+DbkdHBDX6j
-	 argqUYv9s8c6spjwu9wOA+Bx0hqhdNm4hYz3zEWo0o0YjbKu96kp34LdrOjMD6/G6BHPb
-	 9+p0JuTZrjMQx+3yt//Ibrl/yQTd7vaJ0hWd++HMmqbw99ZVIV7hFOOB6FDYswevM81Ih
-	 pCz8dIeXG5eAxyFQpqRECtvENuVaEkbodSOM7nJBJYsfp/zm85ysGWZWwrVSKa52iXx5/
-	 OaNuNKD4Awm8iS4+nivuv9XBnJVyGvOUHxbhwUxpwtjzF34IAFkX9j76QQZPVCJU5ZQ==
+	bh=BEy9A2WAv8LFZvr5VkqpXcapLzvwCEd6EpbgsqvasAQ=;
+	b=Yvi2dt/digB3qV++j/ziQMv1F0/pl1AL6JAwFQVWpo8yoxW7sAO1jq4OWe5hg7hGvCRG
+	 xA3ulKjlwAbn11Uq1T5PjOs7dm7g5V8nSYaODKW+bol8I88W+LADha0HFxWbEYPr3a0Lt
+	 dhZEHrFOts/ST64Tq6c/iuGJ3/pZznAqrdbyEoE+elgDG2PhEf3nhehKBIJCGGsA2HBuT
+	 DKUwv+PxOUT7UxRFI5CyqQU3N8i1cXG4AX1UGQpp9SF4NyEZYDkTtdrsT1AdGAkTt2jWX
+	 AzqZpxSGJyPPoPq2ZHlbGEmCne6HfVVv/9IgBbRmJcro9lh47id3jWXhLNpNyJ9oW/Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=lfpb282c;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=GAhVRVSn;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A35BA606DD8A;
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BD12C606BF4E;
 	Mon, 14 Dec 2026 09:07:58 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=lfpb282c
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 8B6881F01D63;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=GAhVRVSn
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id E06D41F01D6D;
 	Mon, 14 Dec 2026 09:07:57 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
 	s=k20260515; t=1797239278;
-	bh=EhKefCIz2GJsJeTAV29ffAUp49ySSbja98550oORSTw=;
+	bh=BEy9A2WAv8LFZvr5VkqpXcapLzvwCEd6EpbgsqvasAQ=;
 	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=lfpb282cxP/ZwsmVqv7GyCJu7U9xYnSSzbtJN57WbpEsgZhijA1HZg4eju9CZFEMq
-	 +ACW0zmnKY+ctiYa9lF7KFPMwF47WN1swnHYoiqedsekmkoiTt1gsh1cY5EdhexHWq
-	 YVhLvciJr0VJBonIgavulbTGrr9IrZ8ARKuw2wuatAQsjQk0hUrfY3twXLzDw8kHSu
-	 CPMdGizL22k60HXJBZzVgUHUzRPzSRTiY3AUwRIEPno05lVIArDoknn7mQHnkRUR8n
-	 ecNztjBmY+yQIAXjRqDPEVml8U+35ccFaefn/cp1kQXs748qQEaaci1kjreUY08EiH
-	 072SZKwtiqd0A==
+	b=GAhVRVSn44wzahr2kJ7gyflww1ug5a+Iq9HEBvs44Smv17Un6Y5DoiiIsD74Vmcon
+	 y5hsl+4ikyFDrDlP8S9PRTAUr7d/zYXRkN0XB8hlHCvwZtqS01KN/CeMSrp5koQ1mP
+	 QAXjFQEbhOMo6d3+wvRPCnC84dbWQ2Qukt0t7V/YmC5dpbZKMlnfggGZM4HKhOtS1M
+	 bLlCr2XXj/n2KyOz0ukORGPbNbQmc8GSPQLFwKLs6n/2EwWr4xOuBUsiAjSRTVUm90
+	 EfnWXbV3yQ9gweLlX/ObU6miIYxuRRFEGcprx0g+he6OPjqf7E+M1P6CCd5BA5Yg/R
+	 PCbyxdGTAs2/w==
 Date: Mon, 14 Dec 2026 10:07:55 +0100
 From: Krzysztof Kozlowski <krzk@kernel.org>
 To: Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>
-Cc: Simona Vetter <simona@ffwll.ch>, 
-	Alex Deucher <alexander.deucher@amd.com>, dri-devel@lists.freedesktop.org, stable@vger.kernel.org, 
-	David Airlie <airlied@gmail.com>, linux-kernel@vger.kernel.org, amd-gfx@lists.freedesktop.org, 
-	Christian =?utf-8?B?S8O2bmln?= <christian.koenig@amd.com>
+Cc: linux-kernel@vger.kernel.org, stable@vger.kernel.org, 
+	Alex Deucher <alexander.deucher@amd.com>, Christian =?utf-8?B?S8O2bmln?= <christian.koenig@amd.com>, 
+	dri-devel@lists.freedesktop.org, amd-gfx@lists.freedesktop.org, David Airlie <airlied@gmail.com>, 
+	Simona Vetter <simona@ffwll.ch>
 Subject: Re: [PATCH] drm/radeon: initialize backlight data before registering
  device
-Message-ID: <20261214-adamant-thoughtful-galago-34bd3d@quoll>
-References: <20261212150538.3853426-1-yuanfuxie@stu.pku.edu.cn>
+Message-ID: <20261214-nonchalant-subtle-ocelot-4eb8dd@quoll>
+References: <20261212150010.3831162-1-yuanfuxie@stu.pku.edu.cn>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -61,10 +61,10 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset=utf-8
 Content-Disposition: inline
-In-Reply-To: <20261212150538.3853426-1-yuanfuxie@stu.pku.edu.cn>
+In-Reply-To: <20261212150010.3831162-1-yuanfuxie@stu.pku.edu.cn>
 
 
-On Sat, 12 Dec 2026 23:05:38 +0800, Yuanfu Xie wrote:
+On Sat, 12 Dec 2026 23:00:09 +0800, Yuanfu Xie wrote:
 > radeon_legacy_backlight_init() allocates pdata with kmalloc_obj(),
 > which does not zero the memory, and registers the backlight device
 > before assigning pdata->encoder.  backlight_device_register() creates
