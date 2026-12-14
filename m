@@ -1,80 +1,87 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=170.10.133.124
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=198.175.65.19
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797255411;
-	b=bcK7uFdZRDg/PmTdxqAnImJjAoKJlJ4N+bV/2K+cZG1rjbtjo08ExclWLHrjZyGvy+Vz
-	 g0apU8u6THRhcp2CZ+6GIf7Hclniq7YjfsEesT7kYqY+lfWNCYEq4/Wequo7fSGizJZBA
-	 TPoNRIMMbJid66bZzCuTjWRTz6BeKINtZuIk3I00ekVmTIEyLlwYDfXrO07eenOwrz3uS
-	 2I1XhB7+B3QdxPg0IfgZU08psD0SU5ST0ZrqEohi1uptD4IqBa4Qy6usGCFG9yR4efYCM
-	 S26HBv3TJr1WSXZHNqNjWhjH0MxPQSPhiATw7XyxoOjjVxLELXLYsu1xjzbAlB+lI2A==
+	t=1797255422;
+	b=i/EMUSCoEfoKdJI3cq0QU+7WwIKUZ0rrKDEj/li/OuiwUvqtGbT2r/ENK+iiqYP+0X0d
+	 bDcVKswFdt3A6iBlWWmxaqdSL/KU2sv4Nc2Lmk2JT/b/HDHogDXlzLiw3b72bi98J8gfb
+	 zQCYznEtku9+poYzM04Iyg2G3FRRBGhRyIm8Rjf3ywJyMW0D4PdYHRxWH1FG6TLDxWDlj
+	 KwQmDwwq7H86LjdDuXODlORNz+Nn34n87Cpyxj4pAwQsiz7nk7tq9tD5prwRZzZfW6Ozu
+	 umD/A72Zw6WJgl24WFyYDWGgFIuKwBTtjivacZsZarhm3XScvonP7jRG8wI4AwKSZIg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797255411;
-	h=DMARC-Filter:DKIM-Signature:Received:X-MC-Unique:
-	 X-Mimecast-MFC-AGG-ID:Received:Received:Received:Date:From:To:Cc:
-	 Subject:Message-ID:References:MIME-Version:Content-Type:
-	 Content-Disposition:In-Reply-To:X-Scanned-By;
-	bh=ErI3wDePyE4x2cXH6qaDaLGKdKNlGnGtIFZdpNhRcgk=;
-	b=ZBLEjELoXDLHHsUpIlJ+SrvpikOOvazO9s1dUANEls+XtVaYpwoLDJhXaa8bh/6V9N/J
-	 ey8nJSH+NzTOUOM7d5+dGMYAgAllYCkdOgSWEEI5xtPdSomQzeJmVRgEfAcAZgZGoPVOa
-	 YdSA3WLvF4fFfHYe+YTikdGkoBY/7UI22ccFH9PynW4/10QTMJ/JBWMPltn8Oi/zP9xzE
-	 rXd6dWpooL/bLjdrvJeofeaguuMnT1/9F/mx2yA99l3XYTP09q6btsdXFTfcEObIfKIY0
-	 8CttbGOxjmz3qTlVBYlJMlb5oiySsODXWJayLNZqcU0uGwF6GNUNkDbXnOCg2qereYw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797255422;
+	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
+	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
+	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Received:Date:From:To:
+	 Cc:Subject:Message-ID:References:MIME-Version:Content-Type:
+	 Content-Disposition:In-Reply-To;
+	bh=0y8opWsuJ58vX4TqFIpzKPwq9zZE9CEzQZESpNpkAHw=;
+	b=vdk9L9ftmndDOlooSBhDkDlxHNDcPuCg7E2rP91PpDxZMIM0mEdvBPaCzY6V68OV7pik
+	 IlHN8oTZC38YVr5ukNvs+rDF4A5Upy+c+z5tZOBRBUJldcd1oE3izKL1pEBUQcl4ft4Xc
+	 mcJuLUpcr968oWfG9dldoebv4kgmnGtDpQ5nhoSPnsDKS58xMZfp6qqnxLiVZIuUgL8yF
+	 xpymyXlmX5nw+V7FclMW9v+CA+6yVjSZ1d/UUS0EbKUAC4TWvba/JF2V8gm2YIdpbIR66
+	 7XTfre8fu54MRydKVgGmyokzBqXgOIIsXlxQ27rRSQDuhAIrkgYr/m1ybxi+hKETdRw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=redhat.com;
-	spf=pass smtp.mailfrom=redhat.com;
-	dkim=pass header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=EIRdQ1Es;
-	arc=none smtp.remote-ip=170.10.133.124
-Received: from us-smtp-delivery-124.mimecast.com (us-smtp-delivery-124.mimecast.com [170.10.133.124])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dmarc=pass header.from=intel.com;
+	spf=pass smtp.mailfrom=intel.com;
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=h4OgbPyR;
+	arc=none smtp.remote-ip=198.175.65.19
+Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.19])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3E9FD606A329
-	for <linux-kernel@vger.kernel.org>; Mon, 14 Dec 2026 13:36:49 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3E9FD606A329
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=redhat.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=redhat.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 46A74606A330;
+	Mon, 14 Dec 2026 13:37:01 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 46A74606A330
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=EIRdQ1Es
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=redhat.com;
-	s=mimecast20190719; t=1797255409;
-	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
-	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
-	 in-reply-to:in-reply-to:references:references;
-	bh=ErI3wDePyE4x2cXH6qaDaLGKdKNlGnGtIFZdpNhRcgk=;
-	b=EIRdQ1EsAoOhH+ftvm7SQRxNGUSpD3+JoMGpx7nDCYwKjmjiUt10dMJSnzV+XBECBvZ0+X
-	iv8C850HpsVy6eVTYDXcxMhbt4VavbL7M8wLeHYgWlPMxbSVW0/rdeWd67ia02diaKpbUE
-	Y8sjfITrXZ11vnsNwfvWTIiqCqCskjU=
-Received: from mx-prod-mc-08.mail-002.prod.us-west-2.aws.redhat.com
- (ec2-35-165-154-97.us-west-2.compute.amazonaws.com [35.165.154.97]) by
- relay.mimecast.com with ESMTP with STARTTLS (version=TLSv1.3,
- cipher=TLS_AES_256_GCM_SHA384) id us-mta-612-_am3OJtXNRWrJGOX9_iaeA-1; Mon,
- 14 Dec 2026 13:36:44 +0000
-X-MC-Unique: _am3OJtXNRWrJGOX9_iaeA-1
-X-Mimecast-MFC-AGG-ID: _am3OJtXNRWrJGOX9_iaeA_1797255403
-Received: from mx-prod-int-06.mail-002.prod.us-west-2.aws.redhat.com (mx-prod-int-06.mail-002.prod.us-west-2.aws.redhat.com [10.30.177.93])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
-	(No client certificate requested)
-	by mx-prod-mc-08.mail-002.prod.us-west-2.aws.redhat.com (Postfix) with ESMTPS id D86FE18003FD;
-	Mon, 14 Dec 2026 13:36:42 +0000 (UTC)
-Received: from onestero-thinkpadp1gen7.tpbc.csb (headnet03.pony-001.prod.rdu2.dc.redhat.com [10.4.224.30])
-	by mx-prod-int-06.mail-002.prod.us-west-2.aws.redhat.com (Postfix) with SMTP id EB2C8180034F;
-	Mon, 14 Dec 2026 13:36:39 +0000 (UTC)
-Received: by onestero-thinkpadp1gen7.tpbc.csb (nbSMTP-1.00) for uid 13628
-	oleg@redhat.com; Mon, 14 Dec 2026 14:36:42 +0100 (CET)
-Date: Mon, 14 Dec 2026 14:36:38 +0100
-From: Oleg Nesterov <oleg@redhat.com>
-To: Tejun Heo <tj@kernel.org>
-Cc: Johannes Weiner <hannes@cmpxchg.org>,
-	Michal =?iso-8859-1?Q?Koutn=FD?= <mkoutny@suse.com>,
-	cgroups@vger.kernel.org, linux-kernel@vger.kernel.org,
-	linux-mm@kvack.org, bpf@vger.kernel.org,
-	linux-fsdevel@vger.kernel.org,
-	Zhan Xusheng <zhanxusheng@xiaomi.com>
-Subject: Re: [PATCH 02/13] cgroup: Use signal_struct to track which css_set a
- process belongs to
-Message-ID: <ax_w5jaYeSvV_I2S@redhat.com>
-References: <20261212013028.2105011-1-tj@kernel.org>
- <20261212013028.2105011-3-tj@kernel.org>
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=h4OgbPyR
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
+  t=1797255422; x=1828791422;
+  h=date:from:to:cc:subject:message-id:references:
+   mime-version:in-reply-to;
+  bh=0y8opWsuJ58vX4TqFIpzKPwq9zZE9CEzQZESpNpkAHw=;
+  b=h4OgbPyRtrNdYRnjerJk/xz8LzQ6l9MRNKKRZvTK7RZ3XpE2xc7UrW6U
+   dLWAOM0VVjcNIzzQ8Qjq4SlbswFkvEvZljE9qt5U1TR3Gl3wnuk0PQoV+
+   LMPchqsBrNq65jhRQXeP35TPrOGxhXxnofJ3M04u1rboVu9pDFfSOVGG0
+   W1rURdPXKlKs3mDVammI4J79D6hsxJPUsq9jdu8f7Ri5uI1ZxxAdJyr/B
+   8hc+NVORiesSr3q+7+eSZ+eXpP74mFllnwky7Mk0kXEqsRrGrbfHXqJzP
+   tvJ1TsBwXSB4SNO2OT4666ey6M2balP70RpmtCItL30cN/Y+NjHrZBHr+
+   A==;
+X-CSE-ConnectionGUID: c4OpxoCuSGWFMstYbgguig==
+X-CSE-MsgGUID: 8rjRGPFKQr6wm7ZITDBZZA==
+X-IronPort-AV: E=McAfee;i="6800,10657,11996"; a="6350795"
+X-IronPort-AV: E=Sophos;i="6.29,100,1794902400"; 
+   d="scan'208";a="6350795"
+Received: from orviesa005.jf.intel.com ([10.64.159.145])
+  by orvoesa111.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 14 Dec 2026 05:36:36 -0800
+X-CSE-ConnectionGUID: s1bYfN1UR8eQKaGSerKmEQ==
+X-CSE-MsgGUID: Fgvy05n9SIqGqOSwNCik/Q==
+X-ExtLoop1: 1
+X-IronPort-AV: E=Sophos;i="6.29,100,1794902400"; 
+   d="scan'208";a="16431712"
+Received: from lkp-server01.sh.intel.com (HELO 3622045badba) ([10.239.97.150])
+  by orviesa005.jf.intel.com with ESMTP; 14 Dec 2026 05:36:29 -0800
+Received: from kbuild by 3622045badba with local (Exim 4.98.2)
+	(envelope-from <lkp@intel.com>)
+	id 1xd6E6-00000000GqR-2qjI;
+	Mon, 14 Dec 2026 13:36:26 +0000
+Date: Mon, 14 Dec 2026 21:36:22 +0800
+From: kernel test robot <lkp@intel.com>
+To: Tristram.Ha@microchip.com, Woojung Huh <woojung.huh@microchip.com>,
+	Dipinder Chhabra <dipinder_chhabra@dell.com>,
+	Andrew Lunn <andrew@lunn.ch>, Vladimir Oltean <olteanv@gmail.com>
+Cc: llvm@lists.linux.dev, oe-kbuild-all@lists.linux.dev,
+	Eric Dumazet <edumazet@kernel.org>,
+	Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>,
+	UNGLinuxDriver@microchip.com, netdev@vger.kernel.org,
+	linux-kernel@vger.kernel.org, Rob Herring <robh@kernel.org>,
+	Krzysztof Kozlowski <krzk@kernel.org>,
+	Conor Dooley <conor+dt@kernel.org>, devicetree@vger.kernel.org,
+	Tristram Ha <tristram.ha@microchip.com>
+Subject: Re: [PATCH net-next 04/11] net: dsa: microchip: add KSZ9897 IBA
+ transport
+Message-ID: <20261214212622.1AjOoOZB-lkp@intel.com>
+References: <20261211024928.12686-5-Tristram.Ha@microchip.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -86,41 +93,146 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-In-Reply-To: <20261212013028.2105011-3-tj@kernel.org>
-X-Scanned-By: MIMEDefang 3.4.1 on 10.30.177.93
+In-Reply-To: <20261211024928.12686-5-Tristram.Ha@microchip.com>
 
-On 12/11, Tejun Heo wrote:
->
-> +static inline void cgroup_signal_fork(struct signal_struct *sig)
-> +{
-> +	RCU_INIT_POINTER(sig->css_set, &init_css_set);
-> +	INIT_LIST_HEAD(&sig->cset_node);
-> +}
+Hi,
 
-...
+kernel test robot noticed the following build warnings:
 
-> @@ -6756,6 +6792,7 @@ int __init cgroup_init_early(void)
->  	cgrp_dfl_root.cgrp.self.flags |= CSS_NO_REF;
->
->  	RCU_INIT_POINTER(init_task.cgroups, &init_css_set);
-> +	cgroup_signal_fork(init_task.signal);
+[auto build test WARNING on net-next/main]
 
-...
+url:    https://github.com/intel-lab-lkp/linux/commits/Tristram-Ha-microchip-com/dt-bindings-net-dsa-add-Microchip-KSZ-IBA-transport/20261210-184918
+base:   net-next/main
+patch link:    https://lore.kernel.org/r/20261211024928.12686-5-Tristram.Ha%40microchip.com
+patch subject: [PATCH net-next 04/11] net: dsa: microchip: add KSZ9897 IBA transport
+config: sparc64-allmodconfig (https://download.01.org/0day-ci/archive/20261214/20261214212622.1AjOoOZB-lkp@intel.com/config)
+compiler: clang version 24.0.0git (https://github.com/llvm/llvm-project 432a0c601f9dbe23e4409593f687fb4d472f7c53)
+reproduce (this is a W=1 build): (https://download.01.org/0day-ci/archive/20261214/20261214212622.1AjOoOZB-lkp@intel.com/reproduce)
 
-> @@ -1791,6 +1792,7 @@ static int copy_signal(u64 clone_flags, struct task_struct *tsk)
->  #ifdef CONFIG_CGROUPS
->  	init_rwsem(&sig->cgroup_threadgroup_rwsem);
->  #endif
-> +	cgroup_signal_fork(sig);
+If you fix the issue in a separate patch/commit (i.e. not just a new version of
+the same patch/commit), kindly add following tags
+| Reported-by: kernel test robot <lkp@intel.com>
+| Closes: https://lore.kernel.org/oe-kbuild-all/20261214212622.1AjOoOZB-lkp@intel.com/
 
-it seems that cgroup_signal_fork() can absorb init_rwsem() above,
-and we can remove
+All warnings (new ones prefixed by >>):
 
-	#ifdef CONFIG_CGROUPS
-		.cgroup_threadgroup_rwsem       = __RWSEM_INITIALIZER(init_signals.cgroup_threadgroup_rwsem),
-	#endif
+>> drivers/net/dsa/microchip/ksz_iba.c:201:5: warning: no previous prototype for function 'ksz_iba_encode' [-Wmissing-prototypes]
+     201 | u32 ksz_iba_encode(unsigned int width, u32 reg, u32 value)
+         |     ^
+   drivers/net/dsa/microchip/ksz_iba.c:201:1: note: declare 'static' if the function is not intended to be used outside of this translation unit
+     201 | u32 ksz_iba_encode(unsigned int width, u32 reg, u32 value)
+         | ^
+         | static 
+>> drivers/net/dsa/microchip/ksz_iba.c:218:5: warning: no previous prototype for function 'ksz_iba_decode' [-Wmissing-prototypes]
+     218 | u32 ksz_iba_decode(unsigned int width, u32 reg, u32 value)
+         |     ^
+   drivers/net/dsa/microchip/ksz_iba.c:218:1: note: declare 'static' if the function is not intended to be used outside of this translation unit
+     218 | u32 ksz_iba_decode(unsigned int width, u32 reg, u32 value)
+         | ^
+         | static 
+>> drivers/net/dsa/microchip/ksz_iba.c:234:5: warning: no previous prototype for function 'ksz_iba_command' [-Wmissing-prototypes]
+     234 | u32 ksz_iba_command(unsigned int operation, unsigned int width, u32 reg)
+         |     ^
+   drivers/net/dsa/microchip/ksz_iba.c:234:1: note: declare 'static' if the function is not intended to be used outside of this translation unit
+     234 | u32 ksz_iba_command(unsigned int operation, unsigned int width, u32 reg)
+         | ^
+         | static 
+>> drivers/net/dsa/microchip/ksz_iba.c:242:14: warning: no previous prototype for function 'ksz_iba_attempts' [-Wmissing-prototypes]
+     242 | unsigned int ksz_iba_attempts(unsigned int operation)
+         |              ^
+   drivers/net/dsa/microchip/ksz_iba.c:242:1: note: declare 'static' if the function is not intended to be used outside of this translation unit
+     242 | unsigned int ksz_iba_attempts(unsigned int operation)
+         | ^
+         | static 
+>> drivers/net/dsa/microchip/ksz_iba.c:249:5: warning: no previous prototype for function 'ksz_iba_validate_control' [-Wmissing-prototypes]
+     249 | int ksz_iba_validate_control(u32 control, unsigned int cpu_port)
+         |     ^
+   drivers/net/dsa/microchip/ksz_iba.c:249:1: note: declare 'static' if the function is not intended to be used outside of this translation unit
+     249 | int ksz_iba_validate_control(u32 control, unsigned int cpu_port)
+         | ^
+         | static 
+>> drivers/net/dsa/microchip/ksz_iba.c:442:6: warning: no previous prototype for function 'ksz_iba_response_matches' [-Wmissing-prototypes]
+     442 | bool ksz_iba_response_matches(const u8 *frame, size_t frame_len,
+         |      ^
+   drivers/net/dsa/microchip/ksz_iba.c:442:1: note: declare 'static' if the function is not intended to be used outside of this translation unit
+     442 | bool ksz_iba_response_matches(const u8 *frame, size_t frame_len,
+         | ^
+         | static 
+>> drivers/net/dsa/microchip/ksz_iba.c:752:6: warning: no previous prototype for function 'ksz_iba_supplier_unbinding' [-Wmissing-prototypes]
+     752 | bool ksz_iba_supplier_unbinding(enum dl_dev_state state)
+         |      ^
+   drivers/net/dsa/microchip/ksz_iba.c:752:1: note: declare 'static' if the function is not intended to be used outside of this translation unit
+     752 | bool ksz_iba_supplier_unbinding(enum dl_dev_state state)
+         | ^
+         | static 
+   7 warnings generated.
 
-from "struct signal_struct init_signals".
 
-Oleg.
+vim +/ksz_iba_encode +201 drivers/net/dsa/microchip/ksz_iba.c
 
+   199	
+   200	VISIBLE_IF_KUNIT
+ > 201	u32 ksz_iba_encode(unsigned int width, u32 reg, u32 value)
+   202	{
+   203		switch (width) {
+   204		case 8:
+   205			return (value & 0xff) << ((3 - (reg & 3)) * 8);
+   206		case 16:
+   207			value &= 0xffff;
+   208			if (!(reg & 2))
+   209				value <<= (reg & 1) ? 8 : 16;
+   210			return value;
+   211		default:
+   212			return value;
+   213		}
+   214	}
+   215	EXPORT_SYMBOL_IF_KUNIT(ksz_iba_encode);
+   216	
+   217	VISIBLE_IF_KUNIT
+ > 218	u32 ksz_iba_decode(unsigned int width, u32 reg, u32 value)
+   219	{
+   220		switch (width) {
+   221		case 8:
+   222			return (value >> ((3 - (reg & 3)) * 8)) & 0xff;
+   223		case 16:
+   224			if (!(reg & 2))
+   225				value >>= (reg & 1) ? 8 : 16;
+   226			return value & 0xffff;
+   227		default:
+   228			return value;
+   229		}
+   230	}
+   231	EXPORT_SYMBOL_IF_KUNIT(ksz_iba_decode);
+   232	
+   233	VISIBLE_IF_KUNIT
+ > 234	u32 ksz_iba_command(unsigned int operation, unsigned int width, u32 reg)
+   235	{
+   236		return (operation << KSZ_IBA_CMD_SHIFT) |
+   237		       ksz_iba_size(width, reg) | (reg & KSZ_IBA_ADDR_MASK);
+   238	}
+   239	EXPORT_SYMBOL_IF_KUNIT(ksz_iba_command);
+   240	
+   241	VISIBLE_IF_KUNIT
+ > 242	unsigned int ksz_iba_attempts(unsigned int operation)
+   243	{
+   244		return operation == KSZ_IBA_CMD_READ ? KSZ_IBA_RETRIES : 1;
+   245	}
+   246	EXPORT_SYMBOL_IF_KUNIT(ksz_iba_attempts);
+   247	
+   248	VISIBLE_IF_KUNIT
+ > 249	int ksz_iba_validate_control(u32 control, unsigned int cpu_port)
+   250	{
+   251		if (!(control & SW_IBA_ENABLE))
+   252			return -ENODEV;
+   253	
+   254		if (((control >> SW_IBA_PORT_S) & SW_IBA_PORT_M) != cpu_port)
+   255			return -EINVAL;
+   256	
+   257		return 0;
+   258	}
+   259	EXPORT_SYMBOL_IF_KUNIT(ksz_iba_validate_control);
+   260	
+
+-- 
+0-DAY CI Kernel Test Service
+https://github.com/intel/lkp-tests/wiki
