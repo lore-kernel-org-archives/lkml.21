@@ -1,86 +1,65 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=95.215.58.111
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=124.126.103.232
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797216119;
-	b=q0OIjP8Woqmef6l+8BZsorSeyCQIa110qFGirYGsiM8MJpwF2MViSnx91nxgP/ht04si
-	 8OqIn4s3vyuWazNwdum4KJ0R0KpQMUkeAkG89SloLBxrf8RbDXg0S45ETx704PgFyL39W
-	 HcccMpcOciCT6K0zpN0iuZi/Wt6ZE6+6sp3Ygm8I2Elhp9JhUVC79nwqQehiXiGX29oP5
-	 +r4hTthWIMNwyQrwv5qeSjQO4k0pgWv4xKAK9tsw72u6ie9hlSvHwzNNn/N8IvlewfQJJ
-	 FQOLfcLxMLwNhzh6ccmWuNk3SOQlSmHrR2FSsewSXh6DIt6jq5fIFTkM1f25QR610hw==
+	t=1797216178;
+	b=woaf7lPE+/uSezxDaWHf0I/674LmzmOtIkBIGfr4M3kZu6ZRJDTMvtrD79RAdRZAkx9L
+	 DnU6So/DGgy6h0Wor40pvO6Pb4GrtFYyytloiH+pXolPKNJCa64Y8MiQLNE7Rbuzs+lxD
+	 Oq3ZB6RR3t8Cy8F7ZtFin8103PJNHBHLQF6hhis1MvWa122eGsvNrBxGCZ1KEWcXyiKHn
+	 F12zHCXPBsfJJLGY7zv9ZfffLZiPrAlxz74EdE1GBCjpxKT5Qm3lqu8bTljRMEb4QElzW
+	 MQzm86RSe12Unqkf5X5GxSoqKuoHGs6c4DGC+dl1yhFL6QaOFKTtRfezjxQs9G5vjew==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797216119;
-	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
-	 X-Mizu-Trace-ID:X-Migadu-Flow:From:To:Cc:Subject:Date:Message-ID:
-	 X-Mailer:In-Reply-To:References:MIME-Version:Content-Type:
+	a=rsa-sha256; c=relaxed/relaxed; t=1797216178;
+	h=DMARC-Filter:X-UUID:X-CID-P-RULE:X-CID-O-INFO:X-CID-META:X-CID-BVR:
+	 X-CID-BAS:X-CID-FACTOR:X-CID-RHF:X-UUID:X-User:Received:From:To:Cc:
+	 Subject:Date:Message-Id:X-Mailer:MIME-Version:
 	 Content-Transfer-Encoding;
-	bh=vLdhKbP6IWTb/9GsUVRzoAMl3iYXjHWyKokcPtLPmyw=;
-	b=Vx3AcBFOso9VCpvsd7iz5/XdpVMKV/CS47C1WrfLWcCukzT0cHhsX/vb8NUTs/meXuYw
-	 djhH+HYKSIbLQI4cKFGOhg0wwbMcq+jMBQiy6E/F31b+X3/OCdlFRcfrLvr94iYSTo21x
-	 Szb+RrAk8W3IXoNzZnaMVr1ryZBWPS7xLFWTUwrU7kC1dRogIxnIwZLxix5BeEYNpTCwj
-	 fMxE4mFgPcULYGwTjadixvH5/VpQTMpOW+hLipBOvhmOYcKW0R6h9G4v/+Q2KoO/PaHRw
-	 ShIpfSA4FD9W3Y1BFktjo5oVgkUJudMV/2kemb0SAlKhKk7z5cnraKG3Ieuwu0hlrig==
+	bh=nE/LWzI3wwsLR15xxH3cebuYsD3P6CZWUzrGVHDIqnU=;
+	b=JW9eh/0P64z7ieK+OL/v6/wMlagZz3L0jSXztwVu5P1vT7sd8H26Fifx6NULKiEBR5DC
+	 2373jY4xjFoBXf7KNPgn/fTMW95xk1y4r2Da7XdjwOdm8tj9NNyPs76SgxweFqo0ssN4T
+	 kCR2qu83I0SztMAMrjbcpVuyRjDa6WkCOtHIJz8cVo1kPOVMRPzMJrPFeuHa7GtEQSoCQ
+	 AJqlprUysVQbfevrX8rJLOQSkNw5fxUOESDwXt/8B3JKpbuSXjuq1X+RxJYID500QnZ5I
+	 teePgSvOHvdBpWpRcubAyge9iHa5XMWD27xv6Rf7ae/QNUbWkvb/dRK91sbT3mvI3QQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.dev;
-	spf=pass smtp.mailfrom=linux.dev;
-	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b="BXYOs/q3";
-	arc=none smtp.remote-ip=95.215.58.111
-Received: from mta1.migadu.com (out-111.mta1.migadu.com [95.215.58.111])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	dmarc=none header.from=kylinos.cn;
+	spf=pass smtp.mailfrom=kylinos.cn;
+	arc=none smtp.remote-ip=124.126.103.232
+Received: from mailgw.kylinos.cn (mailgw.kylinos.cn [124.126.103.232])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DB8E2606A31D
-	for <linux-kernel@vger.kernel.org>; Mon, 14 Dec 2026 02:41:58 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org DB8E2606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=BXYOs/q3
-X-Envelope-To: linux-kernel@vger.kernel.org
-DKIM-Signature: a=rsa-sha256; bh=0YS/pdO4j8l1fZggY4vxkDFprkVeaiRBO8xb+cCEqsI=;
- c=simple/simple; d=linux.dev;
- h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
- t=1797216116; v=1; x=1797820916;
- b=BXYOs/q3x9Ig1nEOfYEeUHAKq8h0utgVrhYdC+i3Aoi2lZG1qAqft4iU/K/HK9CVgnqI53Jf
- YhUFvR+Hx69kxBQ+Km1BwSIQ3WTTksNQ4tr0jSVb+Uvq3Ja/uw0xC2fH+vYa7U4pjXzUaR/Cwib
- ztEr1lszN1zMr0At+wqWPqZY=
-X-Envelope-To: linux-kernel@vger.kernel.org
-Received: by smtp.migadu.com with ESMTPS id 226c19252bc84618;
-	Mon, 14 Dec 2026 02:41:56 +0000
-X-Mizu-Trace-ID: 226c19252bc84618
-X-Migadu-Flow: FLOW_OUT
-From: Lance Yang <lance.yang@linux.dev>
-To: david@kernel.org,
-	ptosi@google.com
-Cc: ziy@nvidia.com,
-	hughd@google.com,
-	catalin.marinas@arm.com,
-	ryan.roberts@arm.com,
-	will@kernel.org,
-	liam@infradead.org,
-	vbabka@kernel.org,
-	rppt@kernel.org,
-	mhocko@suse.com,
-	baolin.wang@linux.alibaba.com,
-	nico.pache@linux.dev,
-	dev.jain@arm.com,
-	baohua@kernel.org,
-	lance.yang@linux.dev,
-	usama.arif@linux.dev,
-	kas@kernel.org,
-	akpm@linux-foundation.org,
-	mark.rutland@arm.com,
-	ljs@kernel.org,
-	willy@infradead.org,
-	mst@redhat.com,
-	samridh@modal.com,
-	linux-mm@kvack.org,
-	linux-arm-kernel@lists.infradead.org,
-	linux-kernel@vger.kernel.org
-Subject: Re: [PATCH 0/4] mm: Zero anon THP tags together with data on fault
-Date: Mon, 14 Dec 2026 10:41:48 +0800
-Message-ID: <20261214024148.71062-1-lance.yang@linux.dev>
-X-Mailer: git-send-email 2.49.0
-In-Reply-To: <aed95796-af99-4691-b93d-3998ef04f8f4@kernel.org>
-References: <aed95796-af99-4691-b93d-3998ef04f8f4@kernel.org>
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DBD89606A31D;
+	Mon, 14 Dec 2026 02:42:55 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org DBD89606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=kylinos.cn
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=kylinos.cn
+X-UUID: 0ba985f4f76811f19a56ed5b684f684d-20261214
+X-CID-P-RULE: Release_Ham
+X-CID-O-INFO: VERSION:1.3.19,REQID:774537e8-97a1-4dfe-bfde-47a996d7388e,IP:0,U
+	RL:0,TC:0,Content:-25,EDM:25,RT:0,SF:0,FILE:0,BULK:0,RULE:Release_Ham,ACTI
+	ON:release,TS:0
+X-CID-META: VersionHash:7db8b62,CLOUDID:03e97f02221c80286d823ed2add85de0,BulkI
+	D:nil,BulkQuantity:0,SF:102|850|865|898,TC:nil,Content:0|15|50|99,EDM:5,IP
+	:nil,URL:0,File:nil,RT:nil,Bulk:nil,QS:nil,BEC:nil,COL:0,OSI:0,OSA:0,AV:0,
+	LES:1,SPR:NO,DKR:0,DKP:0,BRR:0,BRE:0,ARC:0
+X-CID-BVR: 2,SSN|SDN
+X-CID-BAS: 2,SSN|SDN,0,_
+X-CID-FACTOR: TF_CID_SPAM_SNR
+X-CID-RHF: D41D8CD98F00B204E9800998ECF8427E
+X-UUID: 0ba985f4f76811f19a56ed5b684f684d-20261214
+X-User: yanglinlin@kylinos.cn
+Received: from localhost.localdomain [(10.44.16.150)] by mailgw.kylinos.cn
+	(envelope-from <yanglinlin@kylinos.cn>)
+	(Generic MTA with TLSv1.3 TLS_AES_256_GCM_SHA384 256/256)
+	with ESMTP id 129453724; Mon, 14 Dec 2026 10:42:46 +0800
+From: Linlin Yang <yanglinlin@kylinos.cn>
+To: Helge Deller <deller@gmx.de>
+Cc: linux-fbdev@vger.kernel.org,
+	dri-devel@lists.freedesktop.org,
+	linux-kernel@vger.kernel.org,
+	Linlin Yang <yanglinlin@kylinos.cn>
+Subject: [PATCH] fbdev: fbmon: prevent division by zero in EDID parsing
+Date: Mon, 14 Dec 2026 10:42:40 +0800
+Message-Id: <20261214024240.172973-1-yanglinlin@kylinos.cn>
+X-Mailer: git-send-email 2.25.1
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -90,31 +69,66 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+get_detailed_timing() divides the pixel clock from a detailed timing
+descriptor by the product of the horizontal and vertical totals.
+fb_get_monitor_limits() divides by htotal and vtotal computed from
+the same EDID fields, halved for interlaced modes. A malformed EDID
+can have all-zero horizontal or vertical fields (H_ACTIVE and
+H_BLANKING, or V_ACTIVE and V_BLANKING), so the totals can be zero
+and the kernel oopses while parsing the EDID data.
 
-On Sat, Dec 12, 2026 at 04:57:10PM +0100, David Hildenbrand (Arm) wrote:
->On 12/11/26 20:45, Pierre-Clément Tosi wrote:
->> (Based on my series skipping user folio zeroing with init_on_free=1 [1])
->> 
->
->Sorry, way to many core-mm changes to optimize an arch feature. We have plenty
->of that already, no thanks.
+Guard both divisions like fb_videomode_from_videomode() already does.
+A degenerate mode gets a refresh rate of zero instead.
 
-Agreed. Doing data and tags in one pass is nice, though pushing it into
-vma_alloc_folio() gives up what folio_zero_user() buys us today ...
+Fixes: 1da177e4c3f4 ("Linux-2.6.12-rc2")
+Fixes: 3007683144b2 ("[PATCH] fbdev: More accurate sync range extrapolation")
+Signed-off-by: Linlin Yang <yanglinlin@kylinos.cn>
+---
+ drivers/video/fbdev/core/fbmon.c | 15 +++++++++++++--
+ 1 file changed, 13 insertions(+), 2 deletions(-)
 
-A few things come to mind:
+diff --git a/drivers/video/fbdev/core/fbmon.c b/drivers/video/fbdev/core/fbmon.c
+index f96b4e7b7f21..7f163c990d4a 100644
+--- a/drivers/video/fbdev/core/fbmon.c
++++ b/drivers/video/fbdev/core/fbmon.c
+@@ -569,6 +569,8 @@ static int get_dst_timing(unsigned char *block, struct fb_videomode *mode,
+ static void get_detailed_timing(unsigned char *block,
+ 				struct fb_videomode *mode)
+ {
++	int htotal, vtotal;
++
+ 	mode->xres = H_ACTIVE;
+ 	mode->yres = V_ACTIVE;
+ 	mode->pixclock = PIXEL_CLOCK;
+@@ -586,8 +588,13 @@ static void get_detailed_timing(unsigned char *block,
+ 		mode->sync |= FB_SYNC_HOR_HIGH_ACT;
+ 	if (VSYNC_POSITIVE)
+ 		mode->sync |= FB_SYNC_VERT_HIGH_ACT;
+-	mode->refresh = PIXEL_CLOCK/((H_ACTIVE + H_BLANKING) *
+-				     (V_ACTIVE + V_BLANKING));
++	htotal = H_ACTIVE + H_BLANKING;
++	vtotal = V_ACTIVE + V_BLANKING;
++	/* a mode must have htotal and vtotal != 0 or it is invalid */
++	if (htotal && vtotal)
++		mode->refresh = PIXEL_CLOCK / (htotal * vtotal);
++	else
++		mode->refresh = 0;
+ 	if (INTERLACED) {
+ 		mode->yres *= 2;
+ 		mode->upper_margin *= 2;
+@@ -747,6 +754,10 @@ static int fb_get_monitor_limits(unsigned char *edid, struct fb_monspecs *specs)
+ 			if (mode->vmode & FB_VMODE_DOUBLE)
+ 				vtotal *= 2;
+ 
++			/* a mode with a zero total is invalid */
++			if (!htotal || !vtotal)
++				continue;
++
+ 			hscan = (pixclock + htotal / 2) / htotal;
+ 			hscan = (hscan + 500) / 1000 * 1000;
+ 			hz = (hscan + vtotal / 2) / vtotal;
+-- 
+2.25.1
 
-1) Zeroing after mem_cgroup_charge() succeeds, instead of clearing folios
-   we drop on charge failure (and repeating that across mTHP fallback
-   orders).
-
-2) cond_resched() on non-preemptible kernels (clear_contig_highpages()
-   yields, tag_clear_highpages() doesn't).
-
-3) Keeping the faulting page hot in cache by zeroing it last
-   (vma_alloc_folio() just zeroes in order from start to end).
-
-Cheers, Lance
