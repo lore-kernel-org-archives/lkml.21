@@ -1,89 +1,54 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.176
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=91.218.175.198
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797257386;
-	b=uH3eRQ+6DoNQH2LXz6oXthaTn8Kaba/ohTvDng+SdCyDENS+21ia3NSnjq6Ui0y57tOu
-	 Ku9kANQKChdrQ6GVg37JQK0/whAaQtpipm39s20nU0KYA3Dm1Uv3/oNUAXxIZUWCdgxO7
-	 iDhmHWbV6kjPw5rbbU648sMVguWHkCgREWEExpl+WniQRkhKw0Yf+MruZGBWk5Wcg6e4p
-	 BdyIzPQ+EcRjYdUJHfl/fIScy01tNr99683tyvcXvAXbi8kcIVBc/a0vKkCNC4VYeTUCo
-	 uJretVUJ1FRhDxpGQ49PpHjRgngwML0cMJrk7Y50aYjOQME3+3keG5oyUVnIUqkhjrQ==
+	t=1797257413;
+	b=H1t8BrSDFBMPefNZqfxsh1npLQ6/rSBn0eksX9uxrN1Ztzq1pbaxWoocXUin5jRByhU7
+	 Pc2Zd/YJNtOcaMky2atruLaGShJRBsTF2wLIap1KJs74Bx2VGIVAXxcx0uiC/a9Y5buFd
+	 u+lKltnLRpYY/NBft7LR2cCWc33v4bOHQbL3PLP1Iw7au2GH4rSgh2u9H/5Hy3sRHrnma
+	 k4nxj2QEhvWLzsV0zsm0hMYGoxYQjZ3aiD8UCCT7S/QLNzbPCaclp996p2zqIN1UbJQoM
+	 8KD7tcixW1dgNdKDLdHRtnqUagmMMY3zypz0mv/sSGpc8LWziPMa9Bb2aQx0uvdNZPQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797257386;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Message-ID:Date:MIME-Version:User-Agent:Subject:To:Cc:References:
-	 Content-Language:From:In-Reply-To:Content-Type:
+	a=rsa-sha256; c=relaxed/relaxed; t=1797257413;
+	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
+	 X-Mizu-Trace-ID:X-Migadu-Flow:Message-ID:Date:MIME-Version:User-Agent:
+	 Subject:To:Cc:References:From:In-Reply-To:Content-Type:
 	 Content-Transfer-Encoding;
-	bh=7MgFXvKfSJ8hLIIXp3AIyalvOOQTWM7sbztZDutBqAQ=;
-	b=WcbWSzvGn6GoPm7xN8HnV6/rvQVyJgIpmhi5CKBlUNuQ0ELDpame/gKDPV3fdhQtrao2
-	 ppliH6uTQIijH/vDwmweUPdFI59mpmADjW3MVazt0trdk+U04aYxwVEfKxnDU8kqpOWBp
-	 rNZRXI8Y0fNo3Eq257RP+K2izaIZf/bR2xIFpb1jUoh+vGmbLpF1TL5v90kE4OCppqxxB
-	 nTayvhdluOAR+22su2DihP0jqDcNiQqoASlkI+cQwDNjFrqcyGhBTgg5orfzQuzsMxnlY
-	 fCOjw0FfB1fj5kvMJlc23CTvZ35QSm8pfWzBAfEE6dWg2SOPqfLfhjI2EkuldmQc6fw==
+	bh=MhT8SZTEsSLAeGVsKIMCpBUuDX2rrRH1ZDEHi54DwG8=;
+	b=OPO1uuW2GDsLtGcQMnyBRgOEz1dsgRqoAYZfbrSCmESgN0VcB8RD+Tg6G4vCthkDuHrW
+	 FtxDhbIXIcj2eUs/wLDgh7UmvZjK26EBjvlD4C4h3kPC1yk5obG28UKb1SiIUrVdPlHBv
+	 ei3wNGNTyr+KWn+5ORyHb6l7X1BB3CJaIwYEB90A/qdQu7Wb6NC2bfEhc8WtBs8P+KOEa
+	 L9lg25J6/CfUUJF7okEDoYLbPnNibxC4FJ42a6RyAJDF0/82aJxHbtmNpI2hyi9/YD2IQ
+	 nD+tEgqpKFAR7A5y5G4aN/a3zOQZYCpUNQEvbbzPjY6affwg2NfuD4ooXfkbqw0VZlA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=kernel.dk;
-	spf=pass smtp.mailfrom=kernel.dk;
-	dkim=pass header.d=kernel.dk header.i=@kernel.dk header.a=rsa-sha256 header.s=google header.b=CZuIDYa8;
-	arc=none smtp.remote-ip=74.125.82.176
-Received: from mail-dy1-f176.google.com (mail-dy1-f176.google.com [74.125.82.176])
+	dmarc=pass header.from=linux.dev;
+	spf=pass smtp.mailfrom=linux.dev;
+	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=sX3K07kX;
+	arc=none smtp.remote-ip=91.218.175.198
+Received: from mta0.migadu.com (out-198.mta0.migadu.com [91.218.175.198])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 90606606A330
-	for <linux-kernel@vger.kernel.org>; Mon, 14 Dec 2026 14:09:46 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 90606606A330
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=kernel.dk
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=kernel.dk
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9C315606A329
+	for <linux-kernel@vger.kernel.org>; Mon, 14 Dec 2026 14:10:12 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9C315606A329
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.dk header.i=@kernel.dk header.a=rsa-sha256 header.s=google header.b=CZuIDYa8
-Received: by mail-dy1-f176.google.com with SMTP id 5a478bee46e88-3866a784546so4501734eec.0
-        for <linux-kernel@vger.kernel.org>; Mon, 14 Dec 2026 06:09:46 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=kernel.dk; s=google; t=1797257386; x=1797862186; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:in-reply-to:from
-         :content-language:references:cc:to:subject:user-agent:mime-version
-         :date:message-id:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=7MgFXvKfSJ8hLIIXp3AIyalvOOQTWM7sbztZDutBqAQ=;
-        b=CZuIDYa80AhEmDbp2Ppv9PBqx2jkTs2y4tH0emXYQmN1+kqCz4x+rcRDuLdRhucu/A
-         fBbM2PtNRwjTs3qssxFAerjIMiz3LAusaTzyQHWW2JaS374ZHsbm9cKDOoNz+OnFiBj5
-         ag7EQ4w0YjCAmidfsA8QW/duqdySl7QlJSHQDNO1CbA4WnbkEc37V6vYk7phobjQx1Q8
-         QtdKbb0t20OBf4ywT3qHfTxT0eOH6938SwMWCd8kR4lCrap/8g72ROSHHz06E7L6yWz1
-         sHEhalbr1Z6Y3/gHNIqDux4ikYE5bKmOBiNQ9QcJHW+9724lXex63bOr1ZNaTbIaughV
-         U5yA==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797257386; x=1797862186;
-        h=content-transfer-encoding:content-type:in-reply-to:from
-         :content-language:references:cc:to:subject:user-agent:mime-version
-         :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=7MgFXvKfSJ8hLIIXp3AIyalvOOQTWM7sbztZDutBqAQ=;
-        b=BSftE2M4WF+6m3uwFN/0xFNGxTi4TcqCjY3grj/FkPTYQPb7NimPSPdAHRG/30jmfZ
-         qCKQEdTYZhkgGUl0ulnbD5ZK21IIHFoIgeVnoObQS+D0l3MfESJuiPOU1XUwVRs2P4ti
-         kowF/6J8vSDKb4Yca1CBEVRjgNTaKgjCSzoqsEZTD8emvt95915SZfev1Hi+bhQ+vYEm
-         LolQgsMPTiHtXhvkOkHxILJxLtXAkI3ZSjQEczR6RvMULT4RH2YzaV6n4t8WPN1t7Ker
-         f75dwq6VsbNpm2FJgiAxLUQEkYu04NAArJdku6SOA9XYTo97ZDzC0TpY/79EFLckMRz5
-         ZesA==
-X-Forwarded-Encrypted: i=1; AL+hErHNI5TOuV+TuATpo+YSJTe+OxONmWPhW9w0NrzQsaJ2+VM7iur7eq5kUgtWjdwQIIKo6k2G2ZMLWLuNlUk=@vger.kernel.org
-X-Gm-Message-State: AB4q+uETno/gGzkqCVOp9BjBzMsKqD8VxZl+GWN4SnU1XKmQslVxluw6
-	uvlLaWvEkqaeOL7GxA7LcfiWVKxxubFS6K0rUoxSaRYoF0C/3cirpSglEotA8HUsh0E=
-X-Gm-Gg: AZFdTZdE/0uWzTh885NpzuA8HgPmSJGCiql7ewvRZt0mywHDhci6OWfu5H78UUyp7gC
-	5pgIlE52WE8LIkPHhI6AW0sHUO6+nMyRKeZxSgtqVavCqpZuUU7SRWJKkRZGhxN7OdoNNEAkn4F
-	+UtwOG+28Y98AUIz8NVdQldata8oB7tkbqEbDvxdaCIYX6DvHZplpHUCONWK37oCqXfuaDBKfNn
-	VOmKtYgWm9475g320vQYvtbjEc8xXTClY/ypiK4GL/svhmdflxtN1/OKjeCuWiCTW+Dm6bI4gr7
-	RGL3jACFSwDnDBz7qm7u7RSF8kDQR71CqKfX8/JqWELBkfwLvrghZ1U4L/hsn0To29dkjjHWdIh
-	xxx5kgwneZwo1NKahVmQlDSOpHmZOlKcIB5rfeOLZOK4WWEcPHgs07Ol2apgyTFZrZ2C2lvvrdh
-	GT4Xg98pn8GnxqcGKp2ZdKeuBDvBcPNwRZZ5N0dN0dl4DLmw5d9t9dsO1LKoie7uvSYwitswOpK
-	3ZhWpf9JA0Aw3GfNNaTfqqJfVHUNCqQyJHp32aiGIoOWTl+eeHAU0760HtF8o1aPyCAbyAE5qPu
-	axTQx3tjp9lxtAOcwMa7aCgzdSgli5mH7MsL1LGtcQFaPBNtEAJTUjBYizc+By7uIhhW937iLsx
-	ddhi714BoZSbKO2FkmHBCtl98ZtG4ygCrfWVzCqGnGh5WZAHE
-X-Received: by 2002:a05:7301:7bcb:b0:387:43ad:1d4c with SMTP id 5a478bee46e88-389f6313cefmr8041851eec.7.1797257385633;
-        Mon, 14 Dec 2026 06:09:45 -0800 (PST)
-Received: from [192.168.1.142] ([198.8.77.135])
-        by smtp.gmail.com with ESMTPSA id a92af1059eb24-1b77b0bb1d7sm2404066c88.3.2026.12.14.06.09.44
-        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
-        Mon, 14 Dec 2026 06:09:45 -0800 (PST)
-Message-ID: <2c294f35-c40a-4a2b-a4fa-2735dad26905@kernel.dk>
-Date: Mon, 14 Dec 2026 07:09:44 -0700
+	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=sX3K07kX
+X-Envelope-To: linux-kernel@vger.kernel.org
+DKIM-Signature: a=rsa-sha256; bh=zme3kbbzNi7l0HPD55gE/ILlxcKyMX0GAHgaQ751l58=;
+ c=simple/simple; d=linux.dev;
+ h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
+ t=1797257410; v=1; x=1797862210;
+ b=sX3K07kXXPGOleyiLasdSL2wxRnQGRh0ftb1i4G51koGmFfdSXf3h5odDrQYRzcDmUBSXqlg
+ DoeZ32x4D7v9HABoZNVqVr1vyI4Xqv3weYIGHzGSv1Wq+6/r6p8g9OA2Ks8ZFxTHCqoV3UwnSj2
+ yjUy7p8tvCo8Sp41VRqbsMMs=
+X-Envelope-To: linux-kernel@vger.kernel.org
+Received: by smtp.migadu.com with ESMTPS id 13aec5c0f9fc6f07;
+	Mon, 14 Dec 2026 14:10:08 +0000
+X-Mizu-Trace-ID: 13aec5c0f9fc6f07
+X-Migadu-Flow: FLOW_OUT
+Message-ID: <d378379b-02ed-40db-b4e3-fcfc5311e2e0@linux.dev>
+Date: Mon, 14 Dec 2026 22:10:01 +0800
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -94,71 +59,66 @@ List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH 1/2] io_uring/sqpoll: stop SQE submission during teardown
-To: Zhao Gongyi <zhaogongyi@bytedance.com>
-Cc: io-uring@vger.kernel.org, linux-kernel@vger.kernel.org
-References: <20261210160535.54513-1-zhaogongyi@bytedance.com>
- <20261210160535.54513-2-zhaogongyi@bytedance.com>
- <5342e532-9935-4106-b8e7-b39e69fa1a0d@kernel.dk>
- <26e8f0fc-d07b-4012-a33f-8b6b0251fcc6@bytedance.com>
-Content-Language: en-US
-From: Jens Axboe <axboe@kernel.dk>
-In-Reply-To: <26e8f0fc-d07b-4012-a33f-8b6b0251fcc6@bytedance.com>
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 7bit
+Subject: Re: [PATCH v4 2/2] docs/zh_CN: Add RCU/whatisRCU.rst Chinese
+ translation
+To: Dongliang Mu <dzm91@hust.edu.cn>, alexs@kernel.org, si.yanteng@linux.dev,
+ wy@wyuan.org, boqun@kernel.org
+Cc: corbet@lwn.net, skhan@linuxfoundation.org, rdunlap@infradead.org,
+ paulmck@kernel.org, linux-doc@vger.kernel.org, rcu@vger.kernel.org,
+ linux-kernel@vger.kernel.org
+References: <20261208140348.8057-1-xiongwei.song@linux.dev>
+ <20261208140348.8057-3-xiongwei.song@linux.dev>
+ <ddfef710-6395-4295-9d96-a155e187d38f@hust.edu.cn>
+From: Bruce Song <xiongwei.song@linux.dev>
+In-Reply-To: <ddfef710-6395-4295-9d96-a155e187d38f@hust.edu.cn>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 8bit
 
-On 12/14/26 3:08 AM, Zhao Gongyi wrote:
-> Hi Jens,
-> 
-> On 12/12/26 5:14 AM, Jens Axboe wrote:
->> Blindly tossing in new members and not paying attention to the struct
->> layout is a huge no-no! Please check and think about this, there's
->> actually gaps in there you could use. As it sits, you're blasting state
->> across two cachelines that was a single one before.
-> 
-> Putting the bool after int_flags pushes the read-mostly group into a
-> second cache line on x86-64 with 64-byte alignment. I'll move the flag
-> into padding in the submission group and check the resulting layout
-> with pahole before posting v2.
-> 
->> That said, I really dislike this patch in general... And I have a really
->> hard time seeing how this could ever return into a hung task problem? Is
->> this an LLM thing, or is this something you actually saw in practice? 
-> 
-> I reproduced the close-path hung-task warning on 7.4-rc6 in x86 QEMU
-> with hung_task_timeout_secs set to 60. I used LLM assistance in the
-> analysis and drafting. My earlier explanation in terms of mutex
-> starvation was incorrect.
-> 
-> The original syzkaller report showed io_uring_release() blocked for
-> more than 122 seconds in io_ring_ctx_wait_and_kill(). The report
-> identified the SQPOLL thread as the likely lock owner, with
-> io_queue_deferred() under io_submit_sqes() on its stack.
-> 
-> In a separate instrumented baseline run, I measured a close-path
-> wait of 71 seconds for ->uring_lock. At the 60-second threshold,
-> the close-path warning appeared in 2/2 baseline runs and 0/2 runs
-> with this patch alone, with six minutes of observation per run.
-> I saw no close-path warning in the runs at the default 120-second
-> threshold.
-> 
-> The stacks are consistent with close waiting behind a long SQPOLL
-> submission batch. The eight-SQE cap applies when the SQPOLL thread
-> services multiple rings. With a single ring, the batch can run up to
-> the ring's SQ depth under ->uring_lock.
-> 
-> The stop flag lets teardown ask the in-progress batch to end between
-> SQEs. The batch still runs its normal submission cleanup and commits
-> the SQ head before releasing the lock. percpu_ref_kill() stays under
-> ->uring_lock, and SQPOLL continues to reap IOPOLL completions.
 
-That's a lot of LLM word salad again. I'm guessing you wrote none of
-this, it's just copy-pasted from whatever you fed it that I replied
-with?
 
-Let's try this again, answer the question as originally asked. And none
-of this LLM bs, answer in your own words, getting a little tired of
-these stupid games. You're wasting my time.
 
--- 
-Jens Axboe
+>> +
+>> +c.    需要-rt补丁集吗？如果读端需要在非-rt内核中阻塞，那么选择SRCU。
+>> +    如果读端在-rt内核中获取自旋锁的时候需要阻塞，但是在一个非-rt
+>> +    内核中不需要，那么就不要选择SRCU。（-rt补丁集转换自旋锁为休眠
+>> +    锁，因此会有这个不同。）
+> 
+> The original says that SRCU is not necessary in this case, but `就不要选 
+> 择 SRCU` tells readers not to choose it.
+> 
+> Please consider `那么就不需要使用 SRCU` to preserve the original meaning.
+
+Ok, I will change it.
+
+> 
+> 
+>> +
+>> +d.    你需要将NMI处理程序、硬中断处理程序以及关抢占（通过
+>> +    preempt_disable(), local_irq_save(), local_bh_disable()或者其
+>> +    他机制）的代码片段视为显示的RCU读端吗？如果是，RCU-sched读端
+>> +    是唯一的选择，但是大约从v4.20版本开始，您可以在更新端使用原始
+>> +    的RCU更新原语。
+>> +
+>> +e.    你需要面对软中断独占一个或多个CPU时RCU宽限期也需要结束的情况吗?
+>> +    例如，你的代码容易遭受基于网络的拒绝服务攻击吗？如果是这种情况，
+>> +    你应该在执行读端临界区时禁止软中断，例如，调用rcu_read_lock_bh()
+>> +    。大约从v4.20 版本开始，您可以在更新端使用原始的 RCU 更新原语。
+>> +
+>> +f.    你的工作负载场景对于正常RCU的过于频繁的更新十分敏感，但是也没有
+>> +    其他合适的同步机制吗？如果是这种场景，考虑一下
+>> +    SLAB_TYPESAFE_BY_RCU（原来是SLAB_DESTROY_BY_RCU）。但是请小心使
+>> +    用。
+> 
+> The original asks whether the workload is too update-intensive for 
+> normal RCU, but the translation asks whether the workload is sensitive 
+> to frequent RCU updates.
+> 
+> Please consider |”你的工作负载是否因更新过于频繁而不适合普通 RCU|” to 
+> preserve the original meaning.
+
+Yes, my translation is not correct. I will improve it as you suggested.
+
+Regards,
+Xiongwei
+
+
