@@ -1,47 +1,47 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=217.140.110.172
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797260888;
-	b=e2272otCsxLkYg0D8ta9ixn6/msflkBWeORgQpChST5R0BqTLxG9zbqWj/pp9DXs4ix0
-	 8m1X7YUS1ytD0M+9u34HZhHGY94EmcwPOvWWH1nV4GG00T66gVqc/rTw4VeoG8bgMgesN
-	 eMZCfy2s8KhiM/otbck5fGN3y/3Mk1PLLpyV4l4NtI3EdiXZao7MpVdId0qs2oVHdYshh
-	 t4hmkTudhbhmIFWBaFIo9Z2vV4V1WGsCYHrexPPQBFMNEvWZMnnnnWYsbzFveUJSf65uo
-	 MOnDIlP0JlAxr/11CP/MiWMdsdNXG3TcwrijMCVVu5ygWs38CHqqgCLVZYXyF+Lvxrg==
+	t=1797260884;
+	b=XfD45KPgMB8GXau1bpmkAwwJhiiqrqjpjH82xaifXUlzxNxbcm9CHEyobdp0blSZI6jd
+	 llxR21Tb+Wo4vbvTGiWV7AwkBLUnsg1BoX7aiwdaiDhNDe2vXg0pga+xAGHrfojMrslTc
+	 MK0XiI0s/HNZqpU+ZHIUcu87hkmGn0sTJMeD8PqzEidl4sUKP7WwnpjSYRCHSKVeATcZq
+	 vX0UeOyhQSeGdE/dCAGG1/ezjk/xbbohYAyGG4Y2uX3sLWC5o3W2Xm2FtQ+FweVTpA9My
+	 t6A+8FshMRnRcEchrNNNO32ApFjK/+lBWD5pnawqLCIEUvW6Bjxm3/o2nuIN40sKm5A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797260888;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797260884;
 	h=DMARC-Filter:Received:Received:DKIM-Signature:From:To:Cc:Subject:
 	 Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
 	 Content-Transfer-Encoding;
-	bh=k3kCalC5/mTRLxuuo+EV/kr63VyJ+T30edytJmo+A2M=;
-	b=ify6X+xn8xT+nYhgVwWomBBfBUOFBy0TdDKgK4rXFRUYffLsJ1AACOG6Sfr4kTGCOg6k
-	 izi88FnYE9B4Xh8W7oYHq9xuxhxXtNYuILMxp6G8l/R+rM6Q/lvZlCrtQM2DlXIT/Zayr
-	 4ZT/cqGGneSy+6iugVv0bgwX0itiZd5ltslzeXCRZpApF1qituV79YqL000p/HZWMNJtG
-	 To5xMMNDR/ZPxyGGk29YzyiWzIV1POTcJ3lav8V5ETSb1B8NXIDnKIyh991bXqrBMMf7H
-	 IbyeSgZzY2WyFBkKcWLQSbCjaOjgZDmkWZXKsQvFO21gY0AKEwZ0kvp8EDV3jQq5a/Q==
+	bh=19xlacg+zMzs/edEP/gCuejgLNbDvlP9RtsYd5wLvsE=;
+	b=EzdJvvY7mBHr75J5+0Ui0q2KG6tPANwK0i9Gjmf3rqgEQV8TE9fEaTRPGK70mD2laAdu
+	 0j/W72MgjVSfUjn1mpHoLTFj0Otb7/2/GZBXrfLJ95R/W16MhGura3elDFunmrj+YT4Cg
+	 YQTCv+65+a9nRNc4BS8qnLf/sfKJjImKLvOQykK6BQ/ftipiRIaa9LCTrnSW69FTl13rR
+	 NbbWjjhKBmKawGfJ4g/uU48Vzm82aoYimfwEYMyQwAtZkeAtICkioIHd+IpjVwmaefSey
+	 V7O2aCKVy9hk3WD3a1W/3BZh5WP4zPPKv8dWmRag/PKcWWiyCEUXdDD68IPWG/o8K9A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=arm.com;
 	spf=pass smtp.mailfrom=arm.com;
-	dkim=pass header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=bqulhagq;
+	dkim=pass header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=dFaqFvZl;
 	arc=none smtp.remote-ip=217.140.110.172
 Received: from foss.arm.com (foss.arm.com [217.140.110.172])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 46096606A31D;
-	Mon, 14 Dec 2026 15:08:08 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 46096606A31D
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 39B70606A329;
+	Mon, 14 Dec 2026 15:08:04 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 39B70606A329
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=arm.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=arm.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=bqulhagq
+	dkim=pass (1024-bit key) header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=dFaqFvZl
 Received: from usa-sjc-imap-foss1.foss.arm.com (unknown [10.121.207.14])
-	by usa-sjc-mx-foss1.foss.arm.com (Postfix) with ESMTP id E2D90143D;
-	Mon, 14 Dec 2026 07:08:04 -0800 (PST)
+	by usa-sjc-mx-foss1.foss.arm.com (Postfix) with ESMTP id E07F6143D;
+	Mon, 14 Dec 2026 07:08:00 -0800 (PST)
 Received: from e142021.fritz.box (usa-sjc-mx-foss1.foss.arm.com [172.31.20.19])
-	by usa-sjc-imap-foss1.foss.arm.com (Postfix) with ESMTPSA id 09EC73F632;
-	Mon, 14 Dec 2026 07:08:03 -0800 (PST)
+	by usa-sjc-imap-foss1.foss.arm.com (Postfix) with ESMTPSA id 0B57D3F632;
+	Mon, 14 Dec 2026 07:07:59 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=simple/simple; d=arm.com; s=foss;
-	t=1797260887; bh=+mY3b2bhJc7Wt6GheJ+F/8yKgJTgFImvY3o3V7m0rS4=;
+	t=1797260883; bh=pgSSbr538H8Lr6bqsDvWMkbmvWxyI69aGRaVioSEvO4=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References:From;
-	b=bqulhagq+V0yAZL/VjzZHxtbJ9HJvSf4hXWtszRVzki0bHj0+Nb+ZrsUT0B7nIYDG
-	 ZHACQI7zARO4EWZsKnV/0DxiPL+DpKkCf8/7BgLS9vWya1YpoB57gvN2HfoDKFMy/l
-	 NXNY2C91GpSzhCDlRSW4w78uPMiLGAWXwZ8qUUwc=
+	b=dFaqFvZlJZM4hjw70EeEOTVFalk//5kMuEu+cStH6CDUliIj9pURcSGzzVzd3m0SM
+	 C7wzZYhSCqFCxDto+cWfeZR7PhL57rTVWh9T575wSqYpGrJzAQQ6M2N+MPPmBhF+fk
+	 +E7HND0EkgDJxay81hh4W77Ybw/VPT3ltzw05J5w=
 From: Andre Przywara <andre.przywara@arm.com>
 To: Mark Rutland <mark.rutland@arm.com>,
 	Lorenzo Pieralisi <lpieralisi@kernel.org>,
@@ -59,9 +59,9 @@ Cc: Salman Nabi <salman.nabi@arm.com>,
 	Krzysztof Kozlowski <krzk+dt@kernel.org>,
 	Conor Dooley <conor+dt@kernel.org>,
 	devicetree@vger.kernel.org
-Subject: [PATCH v6 5/6] firmware: smccc: lfa: Register DT interrupt
-Date: Mon, 14 Dec 2026 16:07:32 +0100
-Message-ID: <20261214150734.984329-6-andre.przywara@arm.com>
+Subject: [PATCH v6 4/6] firmware: smccc: lfa: Add auto_activate sysfs file
+Date: Mon, 14 Dec 2026 16:07:31 +0100
+Message-ID: <20261214150734.984329-5-andre.przywara@arm.com>
 X-Mailer: git-send-email 2.43.0
 In-Reply-To: <20261214150734.984329-1-andre.przywara@arm.com>
 References: <20261214150734.984329-1-andre.przywara@arm.com>
@@ -76,108 +76,135 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-The Arm Live Firmware Activation spec describes an asynchronous
-notification mechanism, where the platform can notify the host OS about
-newly pending image updates.
-In the absence of the ACPI notification mechanism also a simple
-devicetree node can describe an interrupt.
+The Arm LFA spec places control over the actual activation process in
+the hands of the non-secure host OS. An platform initiated interrupt or
+notification signals the availability of an updateable firmware image,
+but does not necessarily need to trigger it automatically.
 
-Add code to find the respective DT node and register the specified
-interrupt, to trigger the activation if needed.
+Add a sysfs control file that guards such automatic activation. If an
+administrator wants to allow automatic platform initiated updates, they
+can activate that by echoing a "1" into the auto_activate file in the
+respective sysfs directory. Any incoming notification would then result
+in the activation triggered.
 
 Signed-off-by: Andre Przywara <andre.przywara@arm.com>
 ---
- drivers/firmware/smccc/lfa_fw.c | 43 +++++++++++++++++++++++++++++++++
- 1 file changed, 43 insertions(+)
+ drivers/firmware/smccc/lfa_fw.c | 53 ++++++++++++++++++++++++++-------
+ 1 file changed, 43 insertions(+), 10 deletions(-)
 
 diff --git a/drivers/firmware/smccc/lfa_fw.c b/drivers/firmware/smccc/lfa_fw.c
-index 067747c3a320c..4951e28bfd4fd 100644
+index 49a380fdf7111..067747c3a320c 100644
 --- a/drivers/firmware/smccc/lfa_fw.c
 +++ b/drivers/firmware/smccc/lfa_fw.c
-@@ -42,12 +42,15 @@
- #include <linux/delay.h>
- #include <linux/fs.h>
- #include <linux/init.h>
-+#include <linux/interrupt.h>
- #include <linux/kernel.h>
- #include <linux/kobject.h>
- #include <linux/ktime.h>
- #include <linux/list.h>
- #include <linux/module.h>
- #include <linux/nmi.h>
-+#include <linux/of.h>
-+#include <linux/of_irq.h>
- #include <linux/psci.h>
- #include <linux/rwsem.h>
- #include <linux/stop_machine.h>
-@@ -183,6 +186,7 @@ static struct kset *lfa_kset;
- static struct workqueue_struct *fw_comps_update_wq;
- static struct work_struct fw_comps_update_work;
- static struct attribute *component_default_attrs[LFA_ATTR_NR_ATTRS + 1];
-+static unsigned int lfa_irq;
+@@ -150,6 +150,7 @@ enum component_attr_names {
+ 	LFA_ATTR_FORCE_CPU_RENDEZVOUS,
+ 	LFA_ATTR_ACTIVATE,
+ 	LFA_ATTR_CANCEL,
++	LFA_ATTR_AUTO_ACTIVATE,
+ 	LFA_ATTR_NR_ATTRS
+ };
  
- /*
-  * A successful component activation might change the number of available
-@@ -1074,6 +1078,37 @@ static void lfa_remove_acpi(struct device *dev)
+@@ -164,6 +165,7 @@ struct fw_component {
+ 	bool cpu_rendezvous;
+ 	bool cpu_rendezvous_forced;
+ 	bool use_cpu_rendezvous;
++	bool auto_activate;
+ };
+ 
+ static struct fw_component *kobj_to_fw_component(struct kobject *kobj)
+@@ -313,6 +315,7 @@ static int enum_fw_components(int num_of_components, struct list_head *new_list,
+ 				break;
+ 
+ 			comp->cpu_rendezvous_forced = true;
++			comp->auto_activate = false;
+ 			set_component_flags(comp, i, res.a3, res.a4, res.a5);
+ 			list_add_tail(&comp->kobj.entry, new_list);
+ 
+@@ -858,6 +861,28 @@ static ssize_t cancel_store(struct kobject *kobj, struct kobj_attribute *attr,
+ 	return count;
  }
- #endif
  
-+static irqreturn_t lfa_irq_handler_thread(int irq, void *dev_id)
++static ssize_t auto_activate_store(struct kobject *kobj,
++				   struct kobj_attribute *attr,
++				   const char *buf, size_t count)
 +{
-+	activate_pending_components();
-+
-+	return IRQ_HANDLED;
-+}
-+
-+static int lfa_register_dt(struct device *dev)
-+{
-+	struct device_node *np;
++	struct fw_component *comp = kobj_to_fw_component(kobj);
 +	int ret;
 +
-+	np = of_find_compatible_node(NULL, NULL, "arm,lfa");
-+	if (!np)
-+		return -ENODEV;
++	ret = kstrtobool(buf, &comp->auto_activate);
++	if (ret)
++		return ret;
 +
-+	lfa_irq = irq_of_parse_and_map(np, 0);
-+	of_node_put(np);
-+	if (!lfa_irq)
-+		return -ENODEV;
-+
-+	ret = request_threaded_irq(lfa_irq, NULL, lfa_irq_handler_thread,
-+				   IRQF_ONESHOT, NULL, NULL);
-+	if (ret) {
-+		irq_dispose_mapping(lfa_irq);
-+		lfa_irq = 0;
-+	}
-+
-+	return ret;
++	return count;
 +}
 +
- static bool lfa_smccc_has_all_functions(void)
- {
- 	struct arm_smccc_1_2_regs regs = { 0 }, res;
-@@ -1150,6 +1185,10 @@ static int lfa_smccc_probe(struct arm_smccc_device *sdev)
- 		err = lfa_register_acpi(&sdev->dev);
- 		if (!err)
- 			pr_info("registered LFA ACPI notification\n");
-+	} else {
-+		err = lfa_register_dt(&sdev->dev);
-+		if (!err)
-+			pr_info("registered LFA DT notification interrupt\n");
- 	}
++static ssize_t auto_activate_show(struct kobject *kobj,
++				  struct kobj_attribute *attr, char *buf)
++{
++	struct fw_component *comp = kobj_to_fw_component(kobj);
++
++	return sysfs_emit(buf, "%d\n", comp->auto_activate);
++}
++
+ static struct kobj_attribute comp_attrs_group[LFA_ATTR_NR_ATTRS] = {
+ 	[LFA_ATTR_CURRENT_VERSION]	= __ATTR_RO(current_version),
+ 	[LFA_ATTR_PENDING_VERSION]	= __ATTR_RO(pending_version),
+@@ -867,7 +892,8 @@ static struct kobj_attribute comp_attrs_group[LFA_ATTR_NR_ATTRS] = {
+ 	[LFA_ATTR_CPU_RENDEZVOUS]	= __ATTR_RO(cpu_rendezvous),
+ 	[LFA_ATTR_FORCE_CPU_RENDEZVOUS]	= __ATTR_RW(force_cpu_rendezvous),
+ 	[LFA_ATTR_ACTIVATE]		= __ATTR_WO(activate),
+-	[LFA_ATTR_CANCEL]		= __ATTR_WO(cancel)
++	[LFA_ATTR_CANCEL]		= __ATTR_WO(cancel),
++	[LFA_ATTR_AUTO_ACTIVATE]	= __ATTR_RW(auto_activate),
+ };
  
- 	/*
-@@ -1171,6 +1210,10 @@ static void lfa_smccc_remove(struct arm_smccc_device *sdev)
+ static void init_component_default_attrs(void)
+@@ -901,11 +927,11 @@ static void clean_fw_components_tree(void)
+ 
+ /*
+  * Iterate over all FW components and trigger activation of all activatible and
+- * pending components.
+- * Since we would need to re-enumerate the list of all components after a
+- * successful activation, and this could trigger infinite loops if a firmware
+- * component still appears as pending, we create an array of update candidates
+- * first, then activate each one of them.
++ * pending components, but only if automatic activation for that component is
++ * allowed. Since we would need to re-enumerate the list of all components
++ * after a successful activation, and this could trigger infinite loops if a
++ * firmware component still appears as pending, we create an array of update
++ * candidates first, then activate each one of them.
+  */
+ static void activate_pending_components(void)
  {
- 	if (!acpi_disabled)
- 		lfa_remove_acpi(&sdev->dev);
-+	if (lfa_irq) {
-+		free_irq(lfa_irq, NULL);
-+		irq_dispose_mapping(lfa_irq);
-+	}
- 	clean_fw_components_tree();
- 	flush_workqueue(fw_comps_update_wq);
- 	destroy_workqueue(fw_comps_update_wq);
+@@ -941,10 +967,12 @@ static void activate_pending_components(void)
+ 		ret = _update_fw_component_pending(comp);
+ 		if (!ret && comp->activation_capable &&
+ 		    comp->activation_pending) {
+-			kobject_get(&comp->kobj);
+-			all_comps[nr_comps] = comp;
+-			need_uevent[nr_comps] = !before;
+-			nr_comps++;
++			if (!before || comp->auto_activate) {
++				kobject_get(&comp->kobj);
++				all_comps[nr_comps] = comp;
++				need_uevent[nr_comps] = !before;
++				nr_comps++;
++			}
+ 		}
+ 	}
+ 	spin_unlock(&lfa_kset->list_lock);
+@@ -956,6 +984,11 @@ static void activate_pending_components(void)
+ 		if (need_uevent[i])
+ 			kobject_uevent(&comp->kobj, KOBJ_CHANGE);
+ 
++		if (!comp->auto_activate) {
++			kobject_put(&comp->kobj);
++			continue;
++		}
++
+ 		ret = prime_fw_component(comp);
+ 		if (ret) {
+ 			pr_warn("LFA: LFA_PRIME failed for component %s\n",
 -- 
 2.43.0
 
