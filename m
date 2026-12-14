@@ -1,54 +1,60 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.231.128
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797248267;
-	b=0DUi0zBPyE6BOAA4iOI0avxsq0FzhImuXkqunbgKHLLwrdJ2I/W6UqEw7foMV/v10Mbs
-	 yxGCFQQ7xelJD55PdMkuVNPHv2rgmKF5O8BtLe4BPURos+UmWtkLM5f6dLYzhtJIGnwf/
-	 XiH/ZoHODcCqcFm8L8ac/xQWgrR3QFMLFd4wTXJ2Bnl8lcBmAf50/PzZHjI7Cs1ITlJP/
-	 zKzupXYjsZtJ40cf/+Cf/LUYMcnu8Nu70pzfF/KWKgSr6MDPp8eEm5/IR1GAHZsazMk1F
-	 cOwY99sO76Txg0yTj6jl2FScE85SHlAkWraA4jrnQ6PIZ8rF2IBaObKx6V1E2ucp46w==
+	t=1797248305;
+	b=S+ebzJZdOg2Ek8fd3UKgWk39NnfOzKgu8SLQ38+FtFAW4hxYFClEo4l/7VytIKu1YlDK
+	 oO32ILb11rbqESNwTjZQzNH5xxYBU7ZDRdh/dzwGytgsNviol0+WFxhendXoXYTM351hZ
+	 ym5EEPdKE6MwCxZePMqqkQXTgE3Tg5cSES8upKSzkmhdQBTgUCtaDwR5827FV8hAmT1O3
+	 pUb/q8zUuHxe9xIjcz7JDgxVa+PnaMDB25rG5uQzNlv1kymgPlmUhyN5uvxGv6DDxsZE9
+	 /a3uvSIzPBP10b6+ZsIyGOXP6nb+442x1ghkg8OfSzmmLVYlN3Al7mBTL6ln2MUsqsg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797248267;
-	h=DMARC-Filter:Received:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
-	 X-Gm-Message-State:MIME-Version:X-Received:Date:
-	 X-Google-Appengine-App-Id:X-Google-Appengine-App-Id-Alias:Message-ID:
-	 Subject:From:To:Content-Type;
-	bh=Tij7pwF9FUuc73Rytves3wPlphdf8W53xXwPiu9dwEU=;
-	b=fFRwp/u3f9OJlb/P+pBpcOIwjcvBmaTOrM5Sz9jdACzBYQO7LlQOJ2y4+ybC8antJb1Q
-	 oZUVzbz7SaCIF1bG1fcxBo8ZKouTbhwPGB3AeZu3Ifv0pIfz+7j5WFkYzwgCctqcx9iM9
-	 xSZt/OtOH4R3oYHrrPjjOqvyK7+5TQx6OMjAAGub7GRuEV7lC2KQ496jMp/ua1jhk2PO1
-	 q4nTz5X8utoj1LB0vFcfMi/1qGVqCHe5akZYSrLyWg/T5lLPDeqJ7aEf1XOvxH8E2dsof
-	 l71yvRYWnleGBocxwBnJrwt0mqKH23ssWnentZFCBXNqtmbeRF/NPwVQFsIFQ1cMlTg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797248305;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=eH+1EkzqCmVwRa9F9HJ4r0Tl0a0KgJponcdehnea/8k=;
+	b=BoXG5xiS+PViWMxnSWvJfOmKNZBYKG0mg1EN/7a8VjWLZm/bDvy6rstDznh9M8Hlb7ns
+	 mIzbeGrXSFsBQIWV6/MREykMHR7fF0FwVPXuYG5I1GFXtQ/2o2gdkYaOiaspLc03RgTGC
+	 ++YwaCkadg8R06/OH9SCMgMPX/cC3E1k4/XtTWKJjA+BXy2raAjBmrj7JvpKZB3QOwyW6
+	 uQvGaCyFqI/gWw+//kZzoyTychcxOiZJVXPfWE57DzQO07j2lrs4tTNIzOqkeAvzVWm+h
+	 P36puocQ0wKGcCtWbCmFP6ePEIvAb8NjjTPh23PeRt9+3um75vIpd4oNEAcTKT1o29A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=fail header.from=syzkaller.appspotmail.com;
-	spf=pass smtp.mailfrom=M3KW2WVRGUFZ5GODRSRYTGD7.apphosting.bounces.google.com;
-	arc=none smtp.remote-ip=74.125.231.128
-Received: from mail-oo2-f0.google.com (mail-oo2-f0.google.com [74.125.231.128])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=kXip3P5r;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 17460606A68C
-	for <linux-kernel@vger.kernel.org>; Mon, 14 Dec 2026 11:37:46 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 17460606A68C
-Authentication-Results: smtp.subspace.kernel.org; dmarc=fail (p=none dis=none) header.from=syzkaller.appspotmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=M3KW2WVRGUFZ5GODRSRYTGD7.apphosting.bounces.google.com
-Received: by mail-oo2-f0.google.com with SMTP id 006d021491bc7-71b1c6cb11fso731770eaf.0
-        for <linux-kernel@vger.kernel.org>; Mon, 14 Dec 2026 03:37:46 -0800 (PST)
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797248266; x=1797853066;
-        h=content-type:to:from:subject:message-id:date:mime-version
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=Tij7pwF9FUuc73Rytves3wPlphdf8W53xXwPiu9dwEU=;
-        b=osGVm/FpXfmHg0kehLQ9h7o5Hdp5uZ4GZT0PN5i8mlO559cmb6KM1jawT3UvecxZ01
-         HmD0sg6hArRsS713bnf18U615OfiyR5tCP0Q6s34MJzgkSXKJTLc3JVGlM6lPc9Zt9Wo
-         P/Mely431c/2akn+eyJOAqA7OIeLS/TVsu60CHhWW63i33tbVF4HqF//o9hhuYPb2NLB
-         263H+PUcLmdBpGSnorc/cIZrBm3ng+uuBZpJtQuh2irNavKkJA3xg1UrXd2yC8lRqAvV
-         9nwrApQPA1hi2vevHWdJXlmEAQZkSeDzjUrmyupqbaFm9zusI9+sAXuM68ZKBTp5JBHW
-         PNhw==
-X-Forwarded-Encrypted: i=1; AL+hErEAwblcULCqP6K6DqqHRSPrvfoxHYfH7Jl7f/JDvflW8txiJC3o4GZ6Gd2VD4JC1HAGO3s4Dpf6O9n2PAc=@vger.kernel.org
-X-Gm-Message-State: APuU4Z+i6t6pdzFiXIAd0DEYo7rTJaPph1PqyUg0OwUGitcDaUNEM0ZI
-	11nuui1I0hT4yvsCK5gaP/YWJoshQHRziKv8c8GWLB3f6H/klIGB/+8bEWJmps84F1HaobernON
-	geoMvI0vheF7RZ0CYY8DyJv5o4dnbhKBgFEdyi3SToYtCwH3bjp1dQgFZaLw=
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7B3CF606A31D;
+	Mon, 14 Dec 2026 11:38:25 +0000 (UTC)
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=kXip3P5r
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 6DEF01F01563;
+	Mon, 14 Dec 2026 11:38:20 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797248305;
+	bh=eH+1EkzqCmVwRa9F9HJ4r0Tl0a0KgJponcdehnea/8k=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=kXip3P5r1rDHf+D+6dF4goSJy+Ga5Zi9BHQy4nDTZJ6xAtIE0aazI36CJHT7ZnXpE
+	 FImSD7t9IlpOCcNLpvTYJmTP9dasbb/DKlNLQ2IEuybao910YmIu5bGROml4CA/QGF
+	 w4c6IZ3imfCY/aDgzSgFcpdZQD+YPgNoghRc98r/k8aZY9X/mN93SiKB1wyShy8SDI
+	 9a5mKLf0pneWwY/mTblmWFmOutH/vrNIv7Z8u8w+yAHdfMwYnaT8l5H1jCGOgHGptS
+	 CE10hk1NgkE2hQrXBjJHJ+I/GKC/Zgw9dAsrJ6GUh7x6t1tc9DB7r3giWA5Roo8q7z
+	 oKYfa4XNtFquA==
+Date: Mon, 14 Dec 2026 12:38:17 +0100
+From: Christian Brauner <brauner@kernel.org>
+To: Sourav Panda <souravpanda@google.com>, Jan Kara <jack@suse.cz>
+Cc: djbw@kernel.org, vishal.l.verma@intel.com, dave.jiang@intel.com, 
+	alison.schofield@intel.com, pankaj.gupta.linux@gmail.com, mst@redhat.com, 
+	jasowangio@gmail.com, eperezma@redhat.com, viro@zeniv.linux.org.uk, iweiny@kernel.org, 
+	xuanzhuo@linux.alibaba.com, shuah@kernel.org, david@kernel.org, nvdimm@lists.linux.dev, 
+	linux-cxl@vger.kernel.org, virtualization@lists.linux.dev, linux-fsdevel@vger.kernel.org, 
+	linux-kselftest@vger.kernel.org, linux-mm@kvack.org, linux-kernel@vger.kernel.org
+Subject: Re: [RFC PATCH 3/5] vfs: allow fallocate() on character devices
+ implementing ->fallocate()
+Message-ID: <20261214-punkrock-befruchten-wahlgang-bd0d71b822a2@brauner>
+References: <20261130012354.1894611-1-souravpanda@google.com>
+ <20261130012354.1894611-4-souravpanda@google.com>
+ <n46owf63uad6fg6bk5c7c4vgshp53lef4axpffr2u25zzq34rw@ktwndrysdldi>
+ <CANruzcTZZhrkmczVD_gEG89odJ7ahBBOZEr_nsd+R+2vyvPJLA@mail.gmail.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -58,126 +64,14 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-X-Received: by 2002:a05:6820:290d:b0:71c:5a4e:b0ec with SMTP id
- 006d021491bc7-71c623b3a71mr5853349eaf.54.1797248266120; Mon, 14 Dec 2026
- 03:37:46 -0800 (PST)
-Date: Mon, 14 Dec 2026 03:37:46 -0800
-X-Google-Appengine-App-Id: s~syzkaller
-X-Google-Appengine-App-Id-Alias: syzkaller
-Message-ID: <6b1fd50a.a1cee5ca.f58e.01f3.GAE@google.com>
-Subject: [syzbot] [rdma?] WARNING in rxe_post_recv
-From: syzbot <syzbot+011761c424a36ac49794@syzkaller.appspotmail.com>
-To: dledford@redhat.com, hal@mellanox.com, hch@infradead.org, hch@lst.de, 
-	ira.weiny@intel.com, jgg@ziepe.ca, leon@kernel.org, 
-	linux-kernel@vger.kernel.org, linux-rdma@vger.kernel.org, sagig@mellanox.com, 
-	syzkaller-bugs@googlegroups.com, zyjzyj2000@gmail.com
-Content-Type: text/plain; charset="UTF-8"
+Content-Type: text/plain; charset=utf-8
+Content-Disposition: inline
+In-Reply-To: <CANruzcTZZhrkmczVD_gEG89odJ7ahBBOZEr_nsd+R+2vyvPJLA@mail.gmail.com>
 
-Hello,
+On Mon, Nov 30, 2026 at 10:08:28AM -0800, Sourav Panda wrote:
+> I was trying to keep the errno unchanged for existing character
+> devices, but being consistent with block devices makes more sense.
 
-syzbot found the following issue on:
-
-HEAD commit:    e844957d87c0 Merge tag 'nfsd-7.4-3' of git://git.kernel.or..
-git tree:       upstream
-console output: https://syzkaller.appspot.com/x/log.txt?x=113db67d580000
-kernel config:  https://syzkaller.appspot.com/x/.config?x=d4caaca205c5490b
-dashboard link: https://syzkaller.appspot.com/bug?extid=011761c424a36ac49794
-compiler:       Debian clang version 22.1.8 (1~deb13u5), Debian LLD 22.1.8
-
-Unfortunately, I don't have any reproducer for this issue yet.
-
-Downloadable assets:
-disk image (non-bootable): https://storage.googleapis.com/syzbot-assets/98fce4d0b21b/non_bootable_disk-e844957d.raw.xz
-vmlinux: https://storage.googleapis.com/syzbot-assets/66c919921297/vmlinux-e844957d.xz
-kernel image: https://storage.googleapis.com/syzbot-assets/500a52430f80/bzImage-e844957d.xz
-
-The issue was bisected by AI to:
-
-commit d53e11fdf0538a972ad4f1e5ec315d3e35c1aae9
-Author: Christoph Hellwig <hch@infradead.org>
-Date:   Wed Jan 6 06:46:12 2016 +0000
-
-    IB/mad: use CQ abstraction
-
-reasoning:      https://syzkaller.appspot.com/ai_job?id=aee131c9-5e77-4658-b42f-60d393c186df
-
-AI-generated root cause summary:
-`ib_mad_port_close()` in `drivers/infiniband/core/mad.c` destroys the MAD QPs
-(`destroy_mad_qp()` -> `ib_destroy_qp()`) before cancelling the CQ completion
-polling work (`ib_cq_poll_work` on `port_priv->cq->work`, which is only
-cancelled later inside `ib_free_cq()`). Although `ib_mad_recv_done()` checks
-`list_empty_careful(&port_priv->port_list)` at entry, an already-executing
-callback on `ib_comp_unbound_wq` is not synchronized with
-`list_del_init(&port_priv->port_list)` and can race with `destroy_mad_qp()`. As
-a result, `ib_mad_recv_done()` -> `ib_mad_post_receive_mads()` ->
-`ib_post_recv()` invokes `rxe_post_recv()` on a QP undergoing teardown
-(`rxe_qp_do_cleanup()` has set `qp->valid = 0`), triggering
-`WARN_ON_ONCE(!qp->valid)` or a use-after-free once `ib_destroy_qp_user()` frees
-`qp`.
-
-full analysis:  https://syzkaller.appspot.com/x/ai_root_cause?x=011761c424a36ac49794
-
-IMPORTANT: if you fix the issue, please add the following tag to the commit:
-Reported-by: syzbot+011761c424a36ac49794@syzkaller.appspotmail.com
-
-The bisection result may be wrong.
-If you agree with it, please also add:
-Fixes: d53e11fdf053 ("IB/mad: use CQ abstraction")
-
-Bluetooth: hci0: command tx timeout
-Bluetooth: hci0: command tx timeout
-------------[ cut here ]------------
-!qp->valid
-WARNING: drivers/infiniband/sw/rxe/rxe_verbs.c:1021 at rxe_post_recv+0x1fd/0x4d0 drivers/infiniband/sw/rxe/rxe_verbs.c:1021, CPU#0: kworker/u5:1/4667
-Modules linked in:
-CPU: 0 UID: 0 PID: 4667 Comm: kworker/u5:1 Not tainted syzkaller #0 PREEMPT(full) 
-Hardware name: QEMU Standard PC (Q35 + ICH9, 2009), BIOS 1.16.3-debian-1.16.3-2 04/01/2014
-Workqueue: ib-comp-unb-wq ib_cq_poll_work
-RIP: 0010:rxe_post_recv+0x1fd/0x4d0 drivers/infiniband/sw/rxe/rxe_verbs.c:1021
-Code: 02 cc e8 56 d1 ad f8 4c 8b 3c 24 4c 89 f8 48 c1 e8 03 42 80 3c 30 00 74 08 4c 89 ff e8 7c cb 27 f9 4d 89 27 e9 44 ff ff ff 90 <0f> 0b 90 48 8d bb 50 0b 00 00 4c 89 fe e8 f1 71 f5 02 48 c7 c7 c0
-RSP: 0018:ffffc9000f5ef670 EFLAGS: 00010046
-RAX: ffffffff891b8ea7 RBX: ffff8880383b2000 RCX: 0000000000000000
-RDX: ffff888040f8a580 RSI: 0000000000000000 RDI: 0000000000000000
-RBP: 0000000000000000 R08: 0000000000000003 R09: 0000000000000004
-R10: dffffc0000000000 R11: fffff52001ebdebc R12: ffffc9000f5ef7a0
-R13: ffff8880383b23b0 R14: dffffc0000000000 R15: 0000000000000293
-FS:  0000000000000000(0000) GS:ffff88808a9e0000(0000) knlGS:0000000000000000
-CS:  0010 DS: 0000 ES: 0000 CR0: 0000000080050033
-CR2: 000055d7b9893a3f CR3: 000000003f2db000 CR4: 0000000000352ef0
-Call Trace:
- <TASK>
- ib_post_recv include/rdma/ib_verbs.h:4161 [inline]
- ib_mad_post_receive_mads+0x6ab/0xdb0 drivers/infiniband/core/mad.c:3013
- ib_mad_recv_done+0x2c90/0x3e60 drivers/infiniband/core/mad.c:2433
- __ib_process_cq+0x21d/0x5a0 drivers/infiniband/core/cq.c:110
- ib_cq_poll_work+0x51/0x150 drivers/infiniband/core/cq.c:183
- process_one_work kernel/workqueue.c:3507 [inline]
- process_scheduled_works+0xc5d/0x1650 kernel/workqueue.c:3590
- worker_thread+0xa47/0xfb0 kernel/workqueue.c:3671
- kthread+0x38b/0x480 kernel/kthread.c:436
- ret_from_fork+0x514/0xb70 arch/x86/kernel/process.c:158
- ret_from_fork_asm+0x1a/0x30 arch/x86/entry/entry_64.S:245
- </TASK>
-
-
----
-This report is generated by a bot. It may contain errors.
-See https://goo.gl/tpsmEJ for more information about syzbot.
-syzbot engineers can be reached at syzkaller@googlegroups.com.
-
-syzbot will keep track of this issue. See:
-https://goo.gl/tpsmEJ#status for how to communicate with syzbot.
-For information about bisection process see: https://goo.gl/tpsmEJ#ai-bisection
-
-If the report is already addressed, let syzbot know by replying with:
-#syz fix: exact-commit-title
-
-If you want to overwrite report's subsystems, reply with:
-#syz set subsystems: new-subsystem
-(See the list of subsystem names on the web dashboard)
-
-If the report is a duplicate of another one, reply with:
-#syz dup: exact-subject-of-another-report
-
-If you want to undo deduplication, reply with:
-#syz undup
+I'd keep what you had. I'd rather not change the error for all other
+character devices. EOPNOTSUPP might cause userspace to "emulate it" and
+that makes no sense for e.g., a tty.
