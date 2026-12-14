@@ -1,74 +1,92 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=170.10.133.124
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.222.41
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797264658;
-	b=vYI9YW5dGIRV+KckWYLAOntaDLnb8h3Ovm+mQsKgpyzK+ZpdDXIjJEfez80MyIK0phnX
-	 2GSJJhLHSt8OqdcGuqyfVSKDupzGwHOk49GD24YBOTUz6NBvBXx+EfrDLfrFO6mM7ESBZ
-	 YNF3/MlwYiMHIBerMbrmUBIm2ZeoBfy3h1/wq0QnfUwOtICUyiPXOyTglPrTmwJgo3dpy
-	 nbq2WdenF4ag2fQVgUq428P3vCgB84giG1NQiI55PMH883+X8CoJS0plxHftF8TzXp8hH
-	 ZbjryqDLEKznBORwB7C7/PeeObM0hY/0FkCNSs3lFxJ3imJdJK+T+NLMLFyoZqVMnOQ==
+	t=1797264708;
+	b=QcZ4f6qap2mfsXRdX1DiyL1Bf/FtauTebISza1MGjA7hKTXEijl2PbVPuxMMwt+xKA2u
+	 CQXflfDGlB5J1ZxzOdpcFcbZ/L/OXy2oXVYGuBDckuwthKx1rD84mbTHa5Ejygc4mpPcX
+	 vEUjni857d1VHiDBTAMm8sqLf5NrxK9KSbeqQ2D2OXbxTXsUX2HGTHJWWTy5YwDrTsUgT
+	 PxNE1AROd3sfcSgRLIZD9y8mmglsspkmSvxoui/YosPpwpgMyVo5VS085EkVZWYfXaCQw
+	 YxcuZUvB6ARHUzVjBEGrcdrvbkFNTBh7BtMG8CP/FDE6lwr9SyWUV6lSTZ+f5W99wJw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797264658;
-	h=DMARC-Filter:DKIM-Signature:Received:X-MC-Unique:
-	 X-Mimecast-MFC-AGG-ID:Received:Received:From:To:Cc:Subject:Date:
-	 Message-ID:MIME-Version:Content-Type:Content-Transfer-Encoding:
-	 X-Scanned-By;
-	bh=I0P8T5V5c4Vv6IJmu55Z6+1wX/YjGXu/Vbh6niAeInk=;
-	b=RQHIR8PP5fU18ZW8PM4koJWNA9Drd8hjeYwOBY4IymOxtJJiiaTDxF9qKs4xwgdYhlHl
-	 PHWmZtsMg+9RQwc0PxC0v6yHiz7Gc9GdK3AOZUD26ie9ygZPBD2kuYqSKF0p4sZ18J5CS
-	 8G8JbGbyHVNSKdkeLWoPmHlGFTbHuosrWC5gjd9hWPeHeFcamvGclZQgwASUsp2wx3jyk
-	 L+oqDC6GsWbsO5wmKPbvf7iE5Z446kRppKhjh/rviDmQ9oGu/9U676gcZa+6RCK8CMmmx
-	 316bFRJaGKD1RNWqLuUxQLcx/TkKoDjWEwQdaIr+Hgshisvt+V9JKXrTSB6CSOhS+Tg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797264708;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=2jfQo75z/Hdiihl3gwI5Tuvv2ubnUkEZ5djs7Oez+tU=;
+	b=oNUdQ2aRERMtMEVwVXJjTpmkFApKn4XUyHSRdMAjyfno3UcQP1i1H8NqHr7aVn/nDyRU
+	 G9mmuuNFfgt21Gz37ObxOMCRGqNim2i9xu/2bujGLEyeVj9ztgpnIMokc69ade49KRc28
+	 tcQv778cqSOjSjh8MJEvuw/3jIAMjoJNjrymtV6xUGnMIhe05K1WxJ4a70sYIXFk0EzMA
+	 AYh7r6R8zlvAoxtVWG8bhCPpFPDUxv4clT6zx9YDfSjkGgLUppwxT2Fp+m7bjgZeZ9UfC
+	 3PYExkBX9s+GQFg4M6o8gPSnDLPaK+KphXVSX1OvKZ6gSDCACk9GdCsmCQT6OmxFNdQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=redhat.com;
-	spf=pass smtp.mailfrom=redhat.com;
-	dkim=pass header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=bbhn0uzx;
-	arc=none smtp.remote-ip=170.10.133.124
-Received: from us-smtp-delivery-124.mimecast.com (us-smtp-delivery-124.mimecast.com [170.10.133.124])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=iGdyVxce;
+	arc=none smtp.remote-ip=209.85.222.41
+Received: from mail-ua1-f41.google.com (mail-ua1-f41.google.com [209.85.222.41])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DB2B5606A31D
-	for <linux-kernel@vger.kernel.org>; Mon, 14 Dec 2026 16:10:57 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org DB2B5606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=redhat.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=redhat.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D471C606A31D
+	for <linux-kernel@vger.kernel.org>; Mon, 14 Dec 2026 16:11:47 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D471C606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=bbhn0uzx
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=redhat.com;
-	s=mimecast20190719; t=1797264656;
-	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
-	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
-	 content-transfer-encoding:content-transfer-encoding;
-	bh=I0P8T5V5c4Vv6IJmu55Z6+1wX/YjGXu/Vbh6niAeInk=;
-	b=bbhn0uzxi8uiP4yKw819vC+fK4DQSkFIF5x9BgDWyugzfx+y7R46jmcoXrWCeCLfiQuTEf
-	F0E+GV4Wfl/zyCZejwCqxWmR3Me4wWvxwv4IVALE3uqPHngXsCnInoM8qQfPA/stZprQG1
-	u3tvsHrz/NRzMFdYKqx9lwB8d6a0yC4=
-Received: from mx-prod-mc-03.mail-002.prod.us-west-2.aws.redhat.com
- (ec2-54-186-198-63.us-west-2.compute.amazonaws.com [54.186.198.63]) by
- relay.mimecast.com with ESMTP with STARTTLS (version=TLSv1.3,
- cipher=TLS_AES_256_GCM_SHA384) id us-mta-296-CeZerr8bO1Wmkltmwh6z9A-1; Mon,
- 14 Dec 2026 16:10:54 +0000
-X-MC-Unique: CeZerr8bO1Wmkltmwh6z9A-1
-X-Mimecast-MFC-AGG-ID: CeZerr8bO1Wmkltmwh6z9A_1797264653
-Received: from mx-prod-int-06.mail-002.prod.us-west-2.aws.redhat.com (mx-prod-int-06.mail-002.prod.us-west-2.aws.redhat.com [10.30.177.93])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
-	(No client certificate requested)
-	by mx-prod-mc-03.mail-002.prod.us-west-2.aws.redhat.com (Postfix) with ESMTPS id D72F8195604F;
-	Mon, 14 Dec 2026 16:10:52 +0000 (UTC)
-Received: from eperezma-thinkpadp1gen7.rmtes.csb (headnet03.pony-001.prod.rdu2.dc.redhat.com [10.4.224.30])
-	by mx-prod-int-06.mail-002.prod.us-west-2.aws.redhat.com (Postfix) with ESMTP id 178F91800351;
-	Mon, 14 Dec 2026 16:10:50 +0000 (UTC)
-From: =?UTF-8?q?Eugenio=20P=C3=A9rez?= <eperezma@redhat.com>
-To: mst@redhat.com
-Cc: lvivier@redhat.com,
-	linux-kernel@vger.kernel.org,
-	Jason Wang <jasowangio@gmail.com>,
-	kdutta@redhat.com,
-	virtualization@lists.linux.dev
-Subject: [PATCH] virtio_net: don't send guest offloads commands without the feature
-Date: Mon, 14 Dec 2026 17:10:49 +0100
-Message-ID: <20261214161049.1401125-1-eperezma@redhat.com>
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=iGdyVxce
+Received: by mail-ua1-f41.google.com with SMTP id a1e0cc1a2514c-99b49d6a5caso899952241.2
+        for <linux-kernel@vger.kernel.org>; Mon, 14 Dec 2026 08:11:47 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1797264707; x=1797869507; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:mime-version:message-id:date
+         :subject:cc:to:from:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=2jfQo75z/Hdiihl3gwI5Tuvv2ubnUkEZ5djs7Oez+tU=;
+        b=iGdyVxceL1s0Jk06bVrKG/NWd5lzaUI9iuU0o5Tolx20O9ZNv3g+GeptvdiKNSO798
+         03NsI1n2wgaKrjbQjUtyqM/2S4oX+2GZI2+mb2+OST5Jmr7UzFaBYSHz6vDae08h9YIk
+         ggF7SPUnd02HRFCOYnY2fOToQoM+DrmPWK4S/dsRH5ScGhoKWOl11pdIhpaZH4GMAbE5
+         fR+N0daLRdSLOibioo8TprvAnHhBUDfiqK8YSnNdK3CCxkGV3OhaHhUhvEeuOuhzvVoB
+         32x4ZcgFHMCq8W4FMGF2UZ4jsxq6L9j+R8WKSQFTwxmf0WXg4KmMCE6jrb1mOMOq3gqm
+         2TKg==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797264707; x=1797869507;
+        h=content-transfer-encoding:content-type:mime-version:message-id:date
+         :subject:cc:to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=2jfQo75z/Hdiihl3gwI5Tuvv2ubnUkEZ5djs7Oez+tU=;
+        b=qMUhXbJi1GCUKuPhHahzOgz2ZzUiCEhJqsfZwF+rnAY1m+k+6BCRJ96zZsGPq0rfc8
+         6npePTHOjRLqfOdNABdiB7feDeSZjRGtuqshn9lQhkd0A9rQSLqSCIeqZaYT0Thls/0i
+         r9nNi6Q48bpPJjZ1lS0JVwZewY8rBZmTVIjteicS2Xm8klVH+NVVnHm6udP1QRb/lHVN
+         vscPYrdToP+VuTezvOyEcHOiVCKqrXbs9RE/upgHC63SkAnWsUXbvTLvf+cqma7y2bHL
+         nh4o9/jgHLAIczIWfKLo3XkFUFZNC4nH6KQQU2UVoS988dQRGbF0Mo4+QM2whKfKXGRn
+         +Hkg==
+X-Forwarded-Encrypted: i=1; AL+hErFGGwuXv+beA54HOWrxSKj1aYOyRwnf+8JEstonxfiy8znx8wRR/d8bCz2yukOZEHVs5PKfoG5RYPqVmPw=@vger.kernel.org
+X-Gm-Message-State: AB4q+uFMf8mbH30wWLTqZo02lPjDD49v6/ajknUWvsGgw05jNvpEul02
+	NB284HLbm2npuasg/txXVDe9s58wZTExpTsG06D/q4VFHt1ZmvtMRAy/
+X-Gm-Gg: AZFdTZfcsmFAyzW4+MSagPQIp/9Ri4uAzQkW2wpaY0tbCCwcuNCqj/yzhlDbo7Nl5G/
+	vGoqc8AuM9rr5RFQ2BcB2acBy0bIL+GcPHj7N0ewspOBxT1RvazRG9dZMtURJAn5hQVQMdhuLyB
+	ejxCeTTir6O9gOP8ndgwKPQdtFtIuWxqSTbPSYfgzHlTc9vpyVvOY8zg8jEotDQBIbQq/myQG0F
+	s0JTp7B/7XMc2M9VwKdsPn9afw13YDXtYSXNe6L6Ru6H7JlnvKpDNQOiPXndmz0RLwY37qz4YSD
+	NHmfNQ2hm1oyFVndOYpcnDCVRjaDg8P0Xar/eKH4HPM8ZzVr4PPn0iJkX0qACM6so4K9KS+vQVe
+	lI0yLCgAEQgetsEgcyJslNtdhtotZxUI+ztluKYk8KAw3wduyP8EU0POM0BRj/BuadhDxskXlUj
+	nvtMrRPOkefT4K9zq60p87FyhBDcwBCBF29AhuyaMDjVQ8p3Eb0opG7rMUSPPGcN9SsSjuBesAd
+	z8PJzfXdQizaWwz+Y+D2rKkt/HVinjO/PBuifc8ogTKsEx1BA0zW/4TkbjIm/Fao/3HX40QZRbl
+	ywTeataZTMa1XLYUQQdR95zpeEPDxY/jnNk=
+X-Received: by 2002:a05:6122:4d0b:b0:5f0:35c:60ff with SMTP id 71dfb90a1353d-5f17eacd39cmr3299662e0c.22.1797264706613;
+        Mon, 14 Dec 2026 08:11:46 -0800 (PST)
+Received: from localhost ([70.8.223.26])
+        by smtp.gmail.com with UTF8SMTPSA id 6a1803df08f44-92407c60e08sm38464796d6.31.2026.12.14.08.11.45
+        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+        Mon, 14 Dec 2026 08:11:46 -0800 (PST)
+From: <petegeeg@gmail.com>
+To: "Steven Rostedt" <rostedt@goodmis.org>,
+ "Masami Hiramatsu" <mhiramat@kernel.org>
+Cc: "Mathieu Desnoyers" <mathieu.desnoyers@efficios.com>,
+ <linux-trace-kernel@vger.kernel.org>, <linux-kernel@vger.kernel.org>,
+ <stable@vger.kernel.org>
+Subject: [PATCH] tracing: Compare field offset in compatible_field()
+Date: Mon, 14 Dec 2026 10:48:11 -0500
+Message-ID: <20261214154811.0b25605f2f163195@gmail.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -80,63 +98,44 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-X-Scanned-By: MIMEDefang 3.4.1 on 10.30.177.93
 
-virtnet_xdp_set() turns the guest offloads off when an XDP program is
-attached and back on when it is detached, sending
-VIRTIO_NET_CTRL_GUEST_OFFLOADS_SET whenever vi->guest_offloads is not
-zero. Since VIRTIO_NET_F_GUEST_HDRLEN is part of vi->guest_offloads,
-that also happens when the device offers it without
-VIRTIO_NET_F_CTRL_GUEST_OFFLOADS. But the virtio spec only lets the
-driver send the offloads commands when VIRTIO_NET_F_CTRL_GUEST_OFFLOADS
-is negotiated.
+Named histogram triggers shared across events whose identically named
+fields sit at different record offsets silently record wrong values.
+When a second event attaches to an existing named histogram,
+hist_register_trigger() reuses named_data->private_data directly, so
+the second event's records are read with the first event's
+ftrace_event_field descriptors.  compatible_field() checks name, type,
+size, and is_signed, but not field->offset, so sharing a named
+histogram on pid across sched:sched_waking and sched:sched_stat_runtime
+records comm bytes as pid.  Compare field->offset in compatible_field()
+so mismatched cross-event named triggers are rejected with -EINVAL.
 
-Only send the command when VIRTIO_NET_F_CTRL_GUEST_OFFLOADS is
-negotiated.
-
-This was discovered in the work of enabling CVQ for VDUSE devices, by
-removing the rtnl in the path of sending the different CVQ commands.
-
-Tested by:
-* Create a VDUSE net device able to handle CVQ commands.  Manually
-  comment out the CVQ block in VDUSE kernel module.  It just prints the
-  CVQ commands received.  Enable or disable the
-  VIRTIO_NET_F_GUEST_HDRLEN feature.
-* Load it with virtio-vdpa, and load and unload an xdp program on it
-  with "ip link set "$IF" xdp obj "$XDP" sec xdp" and "ip link set "$IF"
-  xdp off"
-
-Fixes: be50da3e9d4a ("net: virtio_net: implement exact header length guest feature")
-Assisted-by: Claude:claude-opus-5-5
-Signed-off-by: Eugenio Pérez <eperezma@redhat.com>
+Fixes: 5463bfda327b ("tracing: Add support for named hist triggers")
+Cc: stable@vger.kernel.org
+Assisted-by: Gemini:gemini-4-neon
+Signed-off-by: Peter Graham <petegeeg@gmail.com>
 ---
- drivers/net/virtio_net.c | 6 ++++--
- 1 file changed, 4 insertions(+), 2 deletions(-)
+Tested on v7.4-rc7 in arm64 QEMU with the ftracetest trigger suite and
+offset checks. Applies before or after Kyuwon Cho's v6 series
+<cover.1797148495.git.kyuwon.cho@skku.edu>, which extends these checks
+to expression operands.
+A minimal reproducer is available privately to maintainers on request.
+ kernel/trace/trace_events_hist.c | 2 ++
+ 1 file changed, 2 insertions(+)
 
-diff --git a/drivers/net/virtio_net.c b/drivers/net/virtio_net.c
-index 2c056d4e57bc..a21c596d54bb 100644
---- a/drivers/net/virtio_net.c
-+++ b/drivers/net/virtio_net.c
-@@ -5871,7 +5871,8 @@ static int virtnet_clear_guest_offloads(struct virtnet_info *vi)
- {
- 	u64 offloads = 0;
+diff --git a/kernel/trace/trace_events_hist.c b/kernel/trace/trace_events_hist.c
+index 7f5ec9ff1..88d455a32 100644
+--- a/kernel/trace/trace_events_hist.c
++++ b/kernel/trace/trace_events_hist.c
+@@ -6473,6 +6473,8 @@ static bool compatible_field(struct ftrace_event_field *field,
+ 		return false;
+ 	if (field->is_signed != test_field->is_signed)
+ 		return false;
++	if (field->offset != test_field->offset)
++		return false;
  
--	if (!vi->guest_offloads)
-+	if (!vi->guest_offloads ||
-+	    !virtio_has_feature(vi->vdev, VIRTIO_NET_F_CTRL_GUEST_OFFLOADS))
- 		return 0;
- 
- 	return virtnet_set_guest_offloads(vi, offloads);
-@@ -5881,7 +5882,8 @@ static int virtnet_restore_guest_offloads(struct virtnet_info *vi)
- {
- 	u64 offloads = vi->guest_offloads;
- 
--	if (!vi->guest_offloads)
-+	if (!vi->guest_offloads ||
-+	    !virtio_has_feature(vi->vdev, VIRTIO_NET_F_CTRL_GUEST_OFFLOADS))
- 		return 0;
- 
- 	return virtnet_set_guest_offloads(vi, offloads);
+ 	return true;
+ }
 -- 
-2.56.1
+2.53.0
 
