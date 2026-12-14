@@ -1,64 +1,49 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797247791;
-	b=2uU5YFziFnunECI4W1xw6G1miiaRy7hltga0dmFE0GDD4EHraSJXFYiijGVfs0Nz8N/h
-	 UFzQtL7N35BpetpEpzOZ+inGieHannCTmVaR8Z7ap9kmC7fKXaxMz1CVUfPhU1EZ596S9
-	 6GVwqn2fswbcQh+Nwvz0vc8Kt01+xD9PY8D2pI+j0PbRx5bzAv1DrqLByvsczto2zwogU
-	 TmsFzM0+AHeYS9J4ARuCrAKO6kDKYU4xNsQnxID+tGswWMgyjj3ZgphNsDB4dNXKt5GA8
-	 o0bp8hUkxUYPwnCKacrjFQ42l8R1X80Lh9WMTZeJz37rgpIhbp2KR2ITBp9QZ+HNorQ==
+	t=1797247807;
+	b=rAv3g0mnl6Eyj6ZgDvgLChgBmn29K8i8/RrR1tE5Zm0cZsrAwZyke77OJv0X2nJftA1K
+	 cEss4afg9M4nEAuyyxqmpQTq2KFWcQq3zp4J1obXkSd4zbfVgck6uly88YPv1i6l1JrLO
+	 HWxJbpJlPI3Hi3R+tqOG2jX09T33bdbpTrOSFtdo3pUW5OIvBjodX0S4XJlPd/5HrYc0H
+	 O0A4m0uTq7kDSnVf8/NuhFbRyMxgK/91m37f5hKAxVErAVOB8Qui9u3mm52vBGx5sMzH0
+	 m/rYM87FW0sqg73kFyUy6oXiFyak4WpIl2VfphUcy/TOL3651HvyX8a5Nl9SyQTRdcQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797247791;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=ujOozid0XqkuXcsJz9SNXoaWGF/n8GYSYSfHfinyyF0=;
-	b=llCjO1q8/1kbhRv7sRPVLUoIFVkFeu5L0i0ebQfaTirHWcZXQCmMpqFaTYdRI2pdpl3v
-	 1SmOkhKfDu+8hBhvHtm93KWaIFlCk7JFV82QeqP4DHOpF+QyuyUGWpJ1cbbCnCQtoE2Q+
-	 3ID3HWnDFKQt8+x7jHH1QjjxSorVJWfLcnbNKBZrx9R9Q7LywIU6vYvO/H4WcLU8AEewK
-	 XoQRFGyIvucSAEHjUE76LaGlL6msf16dFA1cDFaYC37Lu2xIOXf3Z/75wRGdmlXyyWjLb
-	 ycCz/pIeCsaxARt1b/C11G+XpDRxi+LCXquLvOrHezzkrsbpMXXc2G3ALtgYNkuobIQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797247807;
+	h=Received:DKIM-Signature:Received:Content-Type:MIME-Version:
+	 Content-Transfer-Encoding:Subject:From:Message-Id:Date:References:
+	 In-Reply-To:To:Cc;
+	bh=qdSDuBKSUfTCsUQJWAEpm4wlBbfW7KTYTw8o0+yTTQw=;
+	b=wouR8xKnw2WK0t+545PhAGKwHFK6rRaZEmd/m5qmmQy4vrCW/4CzQK9TCQgiOmaGgsIx
+	 pPQ7wmMxY1dTxyjqPWZNB2w/XKDnNxW15WXj9vHu5jXK2maTS2RA0lqihnUKuy9t9+UII
+	 AWIUQK7JRatapIKshpu0HtG6Sg0rEELQ19m9NfswmFBatyrmfW+/sYXC0hbypPeA4YSMT
+	 dcDFHB8NRxBh1dKht62jMsRN+Uq/7uJbiC2wjzu1xSxWrfs+qbYD8XiRXoy+A1H2a5ded
+	 BgjUZOAi6FK79WHeL6ZPMCVNxZ3b1H5sOcs2SUw7f6XXUg1+33uNEJnF7hMydMo6isQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=fcTZ3Z5N;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=IqCG6SQ5;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 026DE606A695;
-	Mon, 14 Dec 2026 11:29:50 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 66253606A68C;
+	Mon, 14 Dec 2026 11:30:07 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=fcTZ3Z5N
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id AD7B01F00936;
-	Mon, 14 Dec 2026 11:29:47 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=IqCG6SQ5
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id DC6411F01565;
+	Mon, 14 Dec 2026 11:30:06 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797247790;
-	bh=ujOozid0XqkuXcsJz9SNXoaWGF/n8GYSYSfHfinyyF0=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=fcTZ3Z5NcD4NFS+HMZGNx0tzmJkt9GJc/JmoXmS3/5ZrRo6C5GCVrU0KsOGLslaPK
-	 2uCn8KAzQSIsFbhAKlnlD2/okmndmNXhsm3v5m6AoTVdX7CXDJ8IhdB/artmZ2Zqv6
-	 xTyl6AE4eFsYZG6v1cdGr9uKh1W0vNq3xE1WNJ41ACrGSshOUD8EN34dd0reULsNMD
-	 zBue5s/xduS3dCBjuYyT13xee1NZtr3otX1GnoenrUfFeCICd6Wh/mIV1g1VkxllFR
-	 JV1vOaR8aXGjglZ+B9Wh6s4QfHUzLTOQnwRiuFaK8QwdMrq3HZuU2O0zOuvpge0Lmi
-	 1SJrOyl3s3B/w==
-Date: Mon, 14 Dec 2026 11:29:44 +0000
-From: Will Deacon <will@kernel.org>
-To: Peter Zijlstra <peterz@infradead.org>
-Cc: Josh Poimboeuf <jpoimboe@kernel.org>, x86@kernel.org,
-	linux-kernel@vger.kernel.org, live-patching@vger.kernel.org,
-	Joe Lawrence <joe.lawrence@redhat.com>, Song Liu <song@kernel.org>,
-	Catalin Marinas <catalin.marinas@arm.com>,
-	linux-arm-kernel@lists.infradead.org,
-	Mark Rutland <mark.rutland@arm.com>,
-	Nathan Chancellor <nathan@kernel.org>,
-	Nicolas Schier <nsc@kernel.org>,
-	Herbert Xu <herbert@gondor.apana.org.au>,
-	Miroslav Benes <mbenes@suse.cz>, Petr Mladek <pmladek@suse.com>,
-	ardb@kernel.org
-Subject: Re: [PATCH v5 09/22] crypto: arm64: Move data to .rodata
-Message-ID: <ax_TKJ6gcZs9wmgI@willie-the-truck>
-References: <cover.1797232818.git.jpoimboe@kernel.org>
- <3485a8b7230a5d23eb51d1c3884085161be1be80.1797232818.git.jpoimboe@kernel.org>
- <ax_M3Ienu9ewumSO@willie-the-truck>
- <20261214112120.GQ2668804@noisy.programming.kicks-ass.net>
+	s=k20260515; t=1797247806;
+	bh=qdSDuBKSUfTCsUQJWAEpm4wlBbfW7KTYTw8o0+yTTQw=;
+	h=Subject:From:Date:References:In-Reply-To:To:Cc;
+	b=IqCG6SQ5+DFUa1bo97H9ypD1BJRYU4tR1vNbxtTVL0UDue9JEffKZZz3IOHbWUHyp
+	 UYM48pNUZvF7wyzdUPa65Iv0nANQJtsEV4heOnN3T2cdH6iwRaqX2gngD8cNE8X0L6
+	 gBj+sYZiX7mQoCT8VoZpnL/FtWbD4SD5+CYPfBWYF5uhw/rbsz8QJqfhtckJ4NBo3e
+	 vq5CC/x3NGb6y/i/scZ05dKB90SR8dI4Fwz3iHe1UfAqXUtuHT1hyxnyt3m2myfOIv
+	 72VsAP7iycWkyGqpBym+KPLDGzBdPzbb0MHEk1k97GrLHeZHC2Y5yOsCZZ++8KdrGv
+	 kyJ4OkyQ9s+BA==
+Received: from [10.30.226.235] (localhost [IPv6:::1])
+	by aws-us-west-2-korg-oddjob-rhel9-1.codeaurora.org (Postfix) with ESMTP id D3B983808236;
+	Mon, 14 Dec 2026 11:30:06 +0000 (UTC)
+Content-Type: text/plain; charset="utf-8"
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -68,36 +53,47 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261214112120.GQ2668804@noisy.programming.kicks-ass.net>
+Content-Transfer-Encoding: 8bit
+Subject: Re: [PATCH net v8 0/2] net: dsa: sja1105: preserve the PTP_CLK pin
+ function on disable
+From: patchwork-bot+netdevbpf@kernel.org
+Message-Id: 
+ <179724780565.2857207.2239900182775107627.git-patchwork-notify@kernel.org>
+Date: Mon, 14 Dec 2026 11:30:05 +0000
+References: <20261208002852.27463-1-ahmadexp@gmail.com>
+In-Reply-To: <20261208002852.27463-1-ahmadexp@gmail.com>
+To: Ahmad Byagowi <ahmadexp@gmail.com>
+Cc: netdev@vger.kernel.org, richardcochran@gmail.com, horms@kernel.org,
+ davem@davemloft.net, edumazet@kernel.org, kuba@kernel.org, pabeni@redhat.com,
+ olteanv@gmail.com, andrew@lunn.ch, linux-kernel@vger.kernel.org
 
-On Mon, Dec 14, 2026 at 12:21:20PM +0100, Peter Zijlstra wrote:
-> On Mon, Dec 14, 2026 at 11:02:52AM +0000, Will Deacon wrote:
-> > On Sun, Dec 13, 2026 at 11:28:01PM -0800, Josh Poimboeuf wrote:
-> > > Data embedded in .text pollutes i-cache and confuses objtool and other
-> > > tools that try to disassemble it.  Move it to .rodata.
-> > 
-> > Sounds like an objtool problem to me... Can it handle compiler-generated
-> > literal pools? What about kcfi hashes?
-> > 
-> > Which tools apart from objtool get "confused"? What actually goes wrong?
+Hello:
+
+This series was applied to netdev/net-next.git (main)
+by Paolo Abeni <pabeni@redhat.com>:
+
+On Mon,  7 Dec 2026 16:28:50 -0800 you wrote:
+> The EXTTS and PEROUT callbacks share the PTP_CLK pin. Disabling one
+> function must not switch a pin still used by the other function.
+> Keep disable behavior independent of the mux selection.
 > 
-> So objtool does a linear disassemble of the entire section; it expects
-> everything to be a valid instruction.
+> Changes since the mixed v7 series:
+> - Split out driver patches 1 and 2 as suggested by Simon Horman.
+> - Keep the EXTTS code unchanged and carry its Reviewed-by.
+> - In PEROUT, select the pin only after validating and programming
+>   the timing registers. Do not add rollback after the start command.
 > 
-> How do things like objdump and friends know what is an instruction and
-> what is data on arm64? Are they 'guided' by the symbol table, or is
-> there extra magic?
-> 
-> Gemini seems to suggest AArgh64 ELF has "$x" and "$d"
-> STB_LOCAL,STT_NOTYPE symbols denoting start of eXecutable and Data
-> regions. So we'd need to honour those symbols while iterating the
-> section I suppose and toggle between X/D state.
+> [...]
 
-Yeah, I think they're called "mapping symbols" if it helps to find out
-more info [1]!
+Here is the summary with links:
+  - [net,v8,1/2] net: dsa: sja1105: keep pin function on EXTTS disable
+    https://git.kernel.org/netdev/net-next/c/b5f4d93760bf
+  - [net,v8,2/2] net: dsa: sja1105: keep pin function on PEROUT disable
+    https://git.kernel.org/netdev/net-next/c/ee48742f2fc5
 
-Will
+You are awesome, thank you!
+-- 
+Deet-doot-dot, I am a bot.
+https://korg.docs.kernel.org/patchwork/pwbot.html
 
-[1] https://sourceware.org/binutils/docs-2.32/as/AArch64-Mapping-Symbols.html
+
