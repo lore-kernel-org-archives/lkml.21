@@ -1,89 +1,52 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.160.177
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797265966;
-	b=s1BAiP81eSLV6zK63Xzq16fIwxCz2mAK0T2kgntNS/36CUzh82ZDX+47Fe3DI1yiGAeS
-	 QW2gfFBGaPY8d/WHDSjP3Srflf6l3vAmwPhz35deuy6HnkypmIlno6u2MezZZjJxrGxuu
-	 O+qAWiz2+/uWg5ukTamHQA2laobVhseXh39++YhM3uDhb94chaGNabQrUGzrPDsS1DhXp
-	 QeKDZnf4SqwOV9BpdOUz+CbtkRn2BCDlJkUVZMw9tN5HiPRDjbMjY1+/tU184v170pyvH
-	 i7zbMGzjlQZRvRxvFuKgv/M/Oxu7+zobP0l6qSsGRGjiztl8W+P8KF1P50kr7/Gx79w==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797265966;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Message-ID:Date:MIME-Version:User-Agent:Subject:To:Cc:References:
-	 Content-Language:From:In-Reply-To:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=NYaJe6yF9AqsB1g4s8e/uvYvzGeKFMzcQp8OHVpg6yI=;
-	b=cF4lWpIuLybw4IRttXg8ExOc/gNZWlIQvg/oEu9lWHpmnA4zS2p6QGj2c4d3bcrE+PWo
-	 kZ0LCNMg4wCjaDJAPdm9xwXjpBs6ohIAqerhBFzDS1pWWCoHWIPEmJtdRB+LJovqaYWOq
-	 dRjj+ZlftbPA+vXzWHDD3yGFGcrk+9nppRNtiRUnqXic0K2kqjjeziWz3Sg1v11h/VWZ9
-	 dTrX2DTmDN4b8oosv6w5XHk+rTnyCfBqTvrUWB1x1RLoxf/4tawH1WrAL+1JkrF1sGMOn
-	 lId/0KjIdNy157+qTZHVD1iNOLpc7wlGTY0pL/BWUaJok9yZxeKkU68vbGF0XWRijCw==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=aAQ76mwR;
-	arc=none smtp.remote-ip=209.85.160.177
-Received: from mail-qt1-f177.google.com (mail-qt1-f177.google.com [209.85.160.177])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=165.173.182.14
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1797266011;
+	b=ks11nv0s3KaiYCUyVkQYwayUK8feRkOiqvBuQAlzUN4veT3Wppsu9VlVxLXMZ+O4Qyle
+	 FbLU7tFkyJTJDS1I4S9EjQy5XSFMGdN4r240q9I8dXw0nk+d5tKOj3ajipEOW3nRjs+/M
+	 yITcuzzswWmPOJxOSM4wkZCWqvMvL7NCthb1byCUFFZP5BlM3CdL4ajJklbaCtcFqM7MC
+	 YMRiJjddEA1NnhRMGY2MSmAHPy7mkJTYJp/DxGOR1M+XePCUhpn//6OAyir6EOwsuXTNw
+	 HQCGGPw0XqYq/L8sGSaIJMhppS0EpuMBlY4HxIrz9YRGmmgzaU3P1pCk7HzyAeUeaVg==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797266011;
+	h=DMARC-Filter:DKIM-Signature:Received:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding:Subject:From:To:Cc:In-Reply-To:References:
+	 Date:Message-Id:X-Mailer:X-ZohoMailClient;
+	bh=oKMqg0fOgHM8rsg86iqfaNoLZNfVwJkQOJAJSSInWhs=;
+	b=p63c5VxhWiRbOa/HaTYkW3cImwXlkV07VFzbIiU+62YRnLqzzlS/T7Wz1GEDJRgyuaFc
+	 Ie5Nf4jVls0WKXLN2LlXZOMFkDYVRaKzlXN5LbGCzeS1++f9x5XnwnInbF/GuNhBv3BPH
+	 eonhjT5H0rsOspjQZYfk/rf2uKtUz/2xvvm9JVlDPHwm3AF+H2ye04aXnbeXZ0yWLiM2Q
+	 jca8AQc2lQJ5xf3dcVFojzGZkYtmlG5ErRIiKCZMJNvciw3WMSwRGBVOBE6a3shUOMEVI
+	 Ucmr/LwuEi6WrcYuEbg2+kbPvyMUayE3yfk9fKtAU1rvQ4QDFPo7cjDqiTN//kmc7pw==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=rong.moe;
+	spf=pass smtp.mailfrom=rong.moe;
+	dkim=pass header.d=rong.moe header.i=@rong.moe header.a=rsa-sha256 header.s=zmail2048 header.b=kZkZlgUV;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=165.173.182.14
+Received: from sender5-op-o14.zoho.com (sender5-op-o14.zoho.com [165.173.182.14])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7F766606A32D
-	for <linux-kernel@vger.kernel.org>; Mon, 14 Dec 2026 16:32:46 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7F766606A32D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7D392606A31D;
+	Mon, 14 Dec 2026 16:33:30 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7D392606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=rong.moe
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=rong.moe
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=aAQ76mwR
-Received: by mail-qt1-f177.google.com with SMTP id d75a77b69052e-536c8f958d7so23610001cf.1
-        for <linux-kernel@vger.kernel.org>; Mon, 14 Dec 2026 08:32:46 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797265965; x=1797870765; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:in-reply-to:from
-         :content-language:references:cc:to:subject:user-agent:mime-version
-         :date:message-id:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=NYaJe6yF9AqsB1g4s8e/uvYvzGeKFMzcQp8OHVpg6yI=;
-        b=aAQ76mwRPnQ77+Hu4jm7MKfuk9zzksZY48vZR0m/kLPjmarFZ3wKkFDK2/ReGYtL2r
-         2j9WfDI+K1YG6hsSJa9dxt8XmP+9mBB6lIFZtmgw8KhQk2gYXxEFZ12RmkDt/4y3r+Fu
-         VDYK5plBrokvFMYwP7CIvloMC8YwOlPxV4mvCflKZAaVDhxWdL7lHDPT/6t8mQ/QXZxM
-         TqnOQuhS6GfnN7BjaYzK7aqyd3cEkrrLhVPXfAJMceufu22tAJSmA9pYLsr1NUlvHTwn
-         2wdlCHyhkivpmV5O0kvaC9wb83GW3v6IkOkZPzdUkH9PxYSS7q7Lx0jZ7lSUbKcQT4W6
-         BpZQ==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797265965; x=1797870765;
-        h=content-transfer-encoding:content-type:in-reply-to:from
-         :content-language:references:cc:to:subject:user-agent:mime-version
-         :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=NYaJe6yF9AqsB1g4s8e/uvYvzGeKFMzcQp8OHVpg6yI=;
-        b=b4lTZZ0s/SyITAdPPj6tAigvX4ocp4pB5Kb7PkU7H5TsgBUdiO7CbYJIAWayuUvO0A
-         Qq5Twt0ytwlOR4dfUKpxv3FAB8tQwytdPuRiDn52pATPNhIOMKGMzgW/ZbGGkB6BDUBN
-         cgENsOlnaI1w25eYTD9OJQK33TU8rTNGanjpAoD2O0vwTJ3J+uLXmMgRHwqUvxmpaBkv
-         MxLwV9QkGhBxtijMO2veOkBWbRiGI3VUMDyJpbkWdnZgp58nEB/cQ5tUXbKgQzE13StO
-         RwxoQmsviF2BYQnMWtmsaZaRzXG5qkO3iQLzz0J317o03B0VjIV5PwvbROK8ajxtmnOY
-         Wyiw==
-X-Forwarded-Encrypted: i=1; AL+hErHUCPQgsutt1zHdw6/814JmCjJnkBWRvDb6X8JS2Mj4jGhiVzUu9SX2+yziPv7QB/LwKLO5kRcPEAFjmvA=@vger.kernel.org
-X-Gm-Message-State: APuU4Z+uE4FBiPLVwVBxLMrliH0tv9CPLUtwHFNwNeJT1UMR+FsGxUYk
-	Yo/bGbNa7Sc4CbE06enih248EIBMlRsr7QJ9noKQ45G1+Z14H7KkgfDRMWWldXNTBU4=
-X-Gm-Gg: AZFdTZfYofHvUVlFBFQvRRyY6Dq+b4p6kaSNchRlkjW2b4eL4DPVmTuBaoeHXzOyLJb
-	SAvrLtghdP5X2t0OQB1fRA/m373pYp6UjUpJHIY9Lrcjzk7JljVmwnpSTYxU9S5LxUMHtD9CUIJ
-	aRCPXax22XszzZvN9YK09Xc0IK2zVuRZ1Ik8NoFzOhdsZs/6jQgqzRW7iePTWaY2Z7R8rG/lAvI
-	wAfHT4Q/qyRewVCV/+DMG8UlQu03K4bI3pO2WkYLJkDYVoJ18zOIRotZTw/2Z1ucanavOgLxSa7
-	WGrc0VeXFYVsxh9wfYHHcxLiKfeogBGGUdwwPSPDW2+K+W4MpKpO5ST1Lfr4uxVCQJGMhrSCMRg
-	rW35ah4VCKRDUkTAfO9RbF3+5sD4xYikxhz66aogOXm0AzCykTMLAQSrVcSi++ogM7QTiqfQFwh
-	dgq2m0VdYnOhq/iKlAenAPlhxVTIo0lnQ4tt2a8ntlQOTnvM0ej8R8+H0w9vfxbCP6rmmwWhkl/
-	KWm60EAfhT+Vb4oXKMDzpBjMv3B/jmMQbJV2sGaYSEKFdF0CeDBthdyXnjVra4fsJmBPqKw6Ttm
-	ZAcqmzaqTk7f3maYhdyKt5ge1bfq7un/YO/VqFbwJG8q1Z64nL+RACHZRnbg1Ip+Jhl9FDLlWQL
-	lQAQLOI2zpt+R/daXWl0mhkAdF19tqc1K56X3nYFapGJp94iq4A17
-X-Received: by 2002:ac8:5746:0:b0:536:6946:748c with SMTP id d75a77b69052e-55eab5b3a59mr130029391cf.53.1797265965128;
-        Mon, 14 Dec 2026 08:32:45 -0800 (PST)
-Received: from ?IPV6:2600:4040:5abf:f200::9dd? ([2600:4040:5abf:f200::9dd])
-        by smtp.gmail.com with ESMTPSA id d75a77b69052e-55f2a4e19c9sm44627241cf.2.2026.12.14.08.32.43
-        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
-        Mon, 14 Dec 2026 08:32:44 -0800 (PST)
-Message-ID: <6fdcda10-eb60-40be-9859-ced11c465597@gmail.com>
-Date: Mon, 14 Dec 2026 11:32:42 -0500
+	dkim=pass (2048-bit key, unprotected) header.d=rong.moe header.i=@rong.moe header.a=rsa-sha256 header.s=zmail2048 header.b=kZkZlgUV
+ARC-Seal: i=1; a=rsa-sha256; t=1797265989; cv=none; 
+	d=zohomail.com; s=zohoarc; 
+	b=lZOLeZCbFm9uCVAdLr7TencjSn47acst6fBbFayH3eMcBVJYpGfzSwr5uPPgGaFzZgzXOWQImX2iLdexvLhS3WwmENVEUG4ychoB9Q1Je6ltHPBrBkRFtCuEz2ZomSKtU8vLEG/Vqdkx2Uz0ALDpi/cjHIYzY3J906L3yzGGMFM=
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=zohomail.com; s=zohoarc; 
+	t=1797265989; h=Content-Type:Content-Transfer-Encoding:Cc:Cc:Date:Date:From:From:In-Reply-To:MIME-Version:Message-ID:Subject:Subject:To:To:Message-Id:Reply-To; 
+	bh=oKMqg0fOgHM8rsg86iqfaNoLZNfVwJkQOJAJSSInWhs=; 
+	b=PV0g86raG3clwnftEUBsEGS+OzINsWPZRLwtZX+ajOe0xlGwZH6tpnWd9R8KM26mbZsuda0dwcez2RyJWdbMIhZhNpjh8t25fF42pjXsuBukab4DRIaSjZcUWHCH7EI9TKIgTq6vR5pZrNO2Dc6XQJ4gwRehevbQy7jjxhPq2eo=
+ARC-Authentication-Results: i=1; mx.zohomail.com;
+	dkim=pass  header.i=rong.moe;
+	spf=pass  smtp.mailfrom=i@rong.moe;
+	dmarc=pass header.from=<i@rong.moe>
+DKIM-Signature: a=rsa-sha256; b=kZkZlgUVGIHj88aiNDYiL2kbYheh6QlM+ec4++SraYXDhbIlVpRKJay1jEgazhalazO/zDC2Pd1smJOy6Pe1F4dMDtcXR9PnJQqYPQUzQQeQ1lHZvknf0+bFIQn5haDTObohakP4MJTldDQ05h8pKWR1d+CLFmgPNeTlHa9i0erVCH6HJGjdKStZod6HJbAMHCXkZpSVX8ix30zkdo/iDMsYi1xM4+e4pLwbhGapZPQTYPZurEmfX9oq9IdDQpMfHRsNGDlNdEJFuHOd7CMchDl71f6GPdCPghoz2xI/tEbUPxN9JhbmFCbSQCRL+Dq7u6EQ6g0LbJ7FRGcnViFKPQ==; c=relaxed/relaxed; s=zmail2048; d=rong.moe; v=1; bh=oKMqg0fOgHM8rsg86iqfaNoLZNfVwJkQOJAJSSInWhs=; h=Content-Description:Content-ID:Content-Type:Content-Transfer-Encoding:Cc:Date:From:In-Reply-To:List-Subscribe:List-Post:List-Owner:List-Id:List-Archive:List-Help:List-Unsubscribe:MIME-Version:Message-ID:Resent-Sender:Resent-Cc:Resent-Date:Resent-To:Reply-To:Resent-Message-ID:Resent-From:Sender:Subject:To:Date:From:Message-Id:Reply-To:Subject:To:Cc;
+Received: by smtp.zohomail.com with SMTPS id 17972659852311013.192690234913;
+	Mon, 14 Dec 2026 08:33:05 -0800 (PST)
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -93,47 +56,47 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH 0/2] iio: accel: Add Bosch BMA530 and BMA580 support
-To: Andy Shevchenko <andriy.shevchenko@intel.com>
-Cc: Jonathan Cameron <jic23@kernel.org>, David Lechner
- <dlechner@baylibre.com>, =?UTF-8?Q?Nuno_S=C3=A1?= <nuno.sa@analog.com>,
- Andy Shevchenko <andy@kernel.org>, Rob Herring <robh@kernel.org>,
- Krzysztof Kozlowski <krzk+dt@kernel.org>, Conor Dooley
- <conor+dt@kernel.org>, linux-iio@vger.kernel.org,
- devicetree@vger.kernel.org, linux-kernel@vger.kernel.org
-References: <20261213-b4-bma530-v1-0-4fc743693cef@gmail.com>
- <ax_NXTnmzUnV3o9g@ashevche-desk.local>
-Content-Language: en-US
-From: Haipeng Lin <jimmie.lin@gmail.com>
-In-Reply-To: <ax_NXTnmzUnV3o9g@ashevche-desk.local>
-Content-Type: text/plain; charset=UTF-8
+Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
+Subject: Re: [PATCH] platform/x86: thinkpad_acpi: guard hotkey open/close
+ under HOTKEY_POLL
+From: Rong Zhang <i@rong.moe>
+To: Dmitry Torokhov <dmitry.torokhov@gmail.com>
+Cc: Henrique de Moraes Holschuh <hmh@hmh.eng.br>, 
+ Mark Pearson <mpearson-lenovo@squebb.ca>, 
+ "Derek J. Clark" <derekjohn.clark@gmail.com>, Rong Zhang <i@rong.moe>, 
+ Hans de Goede <hansg@kernel.org>, 
+ =?utf-8?q?Ilpo_J=C3=A4rvinen?= <ilpo.jarvinen@linux.intel.com>, 
+ ibm-acpi-devel@lists.sourceforge.net, platform-driver-x86@vger.kernel.org, 
+ linux-kernel@vger.kernel.org, kernel test robot <lkp@intel.com>
+In-Reply-To: <20261213-thinkpad-acpi-hotkey-poll-fix-v1-1-e64530cc6555@gmail.com>
+References: <20261213-thinkpad-acpi-hotkey-poll-fix-v1-1-e64530cc6555@gmail.com>
+Date: Tue, 15 Dec 2026 00:32:53 +0800
+Message-Id: <179726597336.20970.10510763913743895798.b4-review@b4>
+X-Mailer: b4 0.17-dev-a1972
+X-ZohoMailClient: External
 
-On 12/14/26 6:05 AM, Andy Shevchenko wrote:
-> On Sun, Dec 13, 2026 at 10:13:27PM -0500, Haipeng Lin via B4 Relay wrote:
->> Add a devicetree binding and an I2C IIO driver for Bosch BMA530/BMA580
->> accelerometer. The driver currently supports acceleration, temperature,
->> a mount matrix, and selectable range and output data rate via direct
->> reads.
+Hi Dmitry,
+
+Thanks for working on this.
+
+On Sun, 13 Dec 2026 17:09:44 -0800, Dmitry Torokhov <dmitry.torokhov@gmail.com> wrote:
+> When CONFIG_THINKPAD_ACPI_HOTKEY_POLL is disabled, hotkey_poll_setup()
+> is an empty stub, so hotkey_input_enabled is written in
+> hotkey_inputdev_open() and hotkey_inputdev_close() without ever being
+> read. With Clang and W=1 this triggers a -Wunused-but-set-global
+> warning.
 > 
-> Why a brand new driver?
+> Because the open and close callbacks only exist to toggle NVRAM hotkey
+> polling, move hotkey_input_enabled, hotkey_inputdev_open(), and
+> hotkey_inputdev_close() under CONFIG_THINKPAD_ACPI_HOTKEY_POLL and
+> define the callbacks as NULL when polling is disabled.
 > 
+> [...]
 
-Hi Andy,
+Reviewed-by: Rong Zhang <i@rong.moe>
 
-I considered implementing BMA5 in one of the other existing drivers but
-none of them seemed a good fit. BMA400 samples are 12-bit and the data
-and configuration registers differ (BMA5 samples are 16-bit).
-BMA5 also suspends through a separate command register.
-
-BMA088's accelerometer is closest but the data, configuration, and
-power registers are also at different addresses (0x12, 0x40, 0x7c/0x7d).
-
-Folding BMA5 into one of the existing drivers would need separate read,
-configuration, and power paths, which wouldn't share much with the
-existing code. If you had a different driver in mind that we could fold
-BMA5 support into, I am happy to explore the option.
-
+-- 
 Thanks,
-Haipeng
+Rong
+
