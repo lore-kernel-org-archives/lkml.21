@@ -1,97 +1,99 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=193.142.43.55
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797263324;
-	b=wSH7qT4Ajob0SrVLEcEaTZtezHvGxnBdDxZvcx96tqa5Zc8ndgJD6HTn1umGIVy/YSU9
-	 w38BZTB9QQaUv/cknGaYULE5QQ4tAV+kdESwSmNLjeVSX2XJgyPGM6RBakZ7YBN1Qdv3t
-	 q8g5rYIdI1LgdZP1U8mNWI0c4DTrJEfsOGERyo8nK489iG+w/eXZLX3C+dHzPvVAlVN7A
-	 Q0NzXhYUyukxyjaEkJ9f3obCx6OEhXus9EJKMy4jztbeLpiEs7gFmXeR3gKLxZpzczhwi
-	 iln0DgoACQkod51IMWBSXoVJD+4Zf4/VWGy1uvtHF0mx9HXvaBMSFTJorvorlK5m7FQ==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797263324;
-	h=DMARC-Filter:Date:DKIM-Signature:DKIM-Signature:From:To:Cc:Subject:
-	 Message-ID:References:MIME-Version:Content-Type:Content-Disposition:
-	 In-Reply-To;
-	bh=LAHUAyKADv/g0ZUifhZ0UjRduthMq1FFj6968PvgsRI=;
-	b=S5+0utnQ9lgIKbm56uRaGaxhGaHcBqfXYx7WAqjC57ZHvbuTxPFv9/5lQrLxuD1LDEDv
-	 VA15bNDzr11ahw+D+Y7rHy/oMO+zl9+sv5kpQXnhVaaBiQ9a7WtRxyAbqH4q363SxnqCw
-	 a1yYBzSR5HsG/AnkEtU/YT3DbKqhAOOW2oThtgawN01Wtvepv4Q2/58jn68KWCI9Afo3X
-	 69dj/WnFreYfmkPnauvHsAF6165NIkzZSqK4lAs4yWmWVkAdLQn4wH6Y0N0ItfS0M45TE
-	 cvAr6UaXckM//7GTVSmJsQluaFxXE+XiDjeGd/PJmeEkLJButa3kuV9q1D+Wrqv4b4A==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linutronix.de;
-	spf=pass smtp.mailfrom=linutronix.de;
-	dkim=pass header.d=linutronix.de header.i=@linutronix.de header.a=rsa-sha256 header.s=2020 header.b=h8P3FvqD;
-	dkim=pass header.d=linutronix.de header.i=@linutronix.de header.a=ed25519-sha256 header.s=2020e header.b=HWPPFsJH;
-	arc=none smtp.remote-ip=193.142.43.55
-Received: from galois.linutronix.de (Galois.linutronix.de [193.142.43.55])
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=40.93.196.6
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1797263449;
+	b=QAyj3A0aC8+0wkvrjecFHlzm4LB7B8mmm7pFElCTqbW8M2t+HKU52XVOs/lgj6xbnAiy
+	 aQ5FhaeNQyR7okNaYhEidDD9Zm7HTU4ncXoUH/1ztdP0dWfwvEBWvizwHyFRz3y7p3FnA
+	 B/nqAGI4fTUCwNl7Rr1Ns9CXydgZHDlvQPXXWsCyc23IyMjkaACjyjBx7v9OK5o3tCttD
+	 +Tn5JagGJlsGzRyJD68732x/OKOUwolVqG9URGsX7oT6c8v1Pm+7nAIVbj+FP5/VUciwC
+	 CGzXPWdYv7dXzBkuI3tOOx1qfwXG+QMi3rsRcND+6dbVVn4SaFQw4KwbaGmo8ddInQg==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797263449;
+	h=DMARC-Filter:DKIM-Signature:Received:Received:Date:From:To:Cc:
+	 Subject:Message-ID:References:Content-Type:Content-Disposition:
+	 In-Reply-To:X-ClientProxiedBy:MIME-Version:X-MS-PublicTrafficType:
+	 X-MS-TrafficTypeDiagnostic:X-MS-Office365-Filtering-Correlation-Id:
+	 X-MS-Exchange-SenderADCheck:X-MS-Exchange-AntiSpam-Relay:
+	 X-Microsoft-Antispam:X-Microsoft-Antispam-Message-Info:
+	 X-Forefront-Antispam-Report:
+	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
+	 X-MS-Exchange-AntiSpam-MessageData-0:X-OriginatorOrg:
+	 X-MS-Exchange-CrossTenant-Network-Message-Id:
+	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
+	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
+	 X-MS-Exchange-CrossTenant-FromEntityHeader:
+	 X-MS-Exchange-CrossTenant-Id:X-MS-Exchange-CrossTenant-MailboxType:
+	 X-MS-Exchange-CrossTenant-UserPrincipalName:
+	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
+	bh=CfsDK1JoFuwiqPh16pAESrikz+/8yQEdnZiyXfeBDwo=;
+	b=VhSXR3SlBWF8kwi2sSCLvCwbxKE+lp0glKeDmzcP1rUplQNYsI0KQeRZRXLzSNIz5T7T
+	 /IHxkHIN3Q6M1PiNIWyD5Rlog8FZ9eBqKLmUlR04gMVn7Q5JDo7OLyMPfrTLGBkAFX6kr
+	 3UE6vpgJws3rgGiml5QtGGwIYXJgiO1GEcUM5DFNACeP0E2HtqSJPYs9sj/b4Oi1V0Smv
+	 yp/ds2J/HDB6DmhdTGSoLww1GZnoLY4WZcQ6uqUYLo+IqYNTtzSEYAqkMasLCoAsdCFE5
+	 Sln3UxsCSeTWm8NnUeadzWgYTnv7d16rrdT0R2/RR9hkNd9ea56+Ab6Ya0w/lVNfJ1Q==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=amd.com;
+	spf=fail smtp.mailfrom=amd.com;
+	dkim=pass header.d=amd.com header.i=@amd.com header.a=rsa-sha256 header.s=selector1 header.b=Zh255sm3;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=40.93.196.6
+Received: from SA9PR02CU001.outbound.protection.outlook.com (mail-southcentralusazon11013006.outbound.protection.outlook.com [40.93.196.6])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1F78F606A327;
-	Mon, 14 Dec 2026 15:48:43 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 1F78F606A327
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linutronix.de
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linutronix.de
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 29305606A31D;
+	Mon, 14 Dec 2026 15:50:48 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 29305606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=amd.com
+Authentication-Results: smtp.subspace.kernel.org; spf=fail smtp.mailfrom=amd.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=linutronix.de header.i=@linutronix.de header.a=rsa-sha256 header.s=2020 header.b=h8P3FvqD;
-	dkim=pass header.d=linutronix.de header.i=@linutronix.de header.a=ed25519-sha256 header.s=2020e header.b=HWPPFsJH
-Date: Mon, 14 Dec 2026 16:48:39 +0100
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linutronix.de;
-	s=2020; t=1797263321;
-	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
-	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
-	 in-reply-to:in-reply-to:references:references;
-	bh=LAHUAyKADv/g0ZUifhZ0UjRduthMq1FFj6968PvgsRI=;
-	b=h8P3FvqD7Rb7cf1sH1H4aXtfph4Py/u7VE2oOTtBEw8Mb5xMtZJTOCgOcnHJzYqAXarGyr
-	s0LPF+gu4D4tbkLFGVDJUjuEG0biehZSqxVhxREYMrhsXIvTQAuFhWE5JS4CJL6L3I/uiv
-	R+53RfgEmOHJjI4pBn7rcJWXFMFmiI3pToC7UZdHqAxPr9556WSmmSV4auXLnKDY9r+a2j
-	mz3sbRHe+pS1kKXQtZfuELP1Cv6J+ZUR72yzIlfAiWZBtiyiRegd8zIqFo1wlBY68mQehw
-	z888wuMHKbRmc3+W6LkPQjsQj7FDX9TRUHmdk4tCkZJGDHNW8C/8uh0f4Wuc2A==
-DKIM-Signature: v=1; a=ed25519-sha256; c=relaxed/relaxed; d=linutronix.de;
-	s=2020e; t=1797263321;
-	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
-	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
-	 in-reply-to:in-reply-to:references:references;
-	bh=LAHUAyKADv/g0ZUifhZ0UjRduthMq1FFj6968PvgsRI=;
-	b=HWPPFsJHXFmJIwq/Uoc4Frnzaiv5ZBtOS90tHAZ1g+mVvTsLmn844imToPXsVo5dSxxvoH
-	02jBWigIwbDEsgAw==
-From: Sebastian Andrzej Siewior <bigeasy@linutronix.de>
-To: Juri Lelli <juri.lelli@redhat.com>
-Cc: linux-kernel@vger.kernel.org, cgroups@vger.kernel.org,
-	rcu@vger.kernel.org, linux-doc@vger.kernel.org,
-	Jonathan Corbet <corbet@lwn.net>,
-	Shuah Khan <skhan@linuxfoundation.org>,
-	Randy Dunlap <rdunlap@infradead.org>,
-	Ingo Molnar <mingo@redhat.com>,
-	Peter Zijlstra <peterz@infradead.org>,
-	Vincent Guittot <vincent.guittot@linaro.org>,
-	Dietmar Eggemann <dietmar.eggemann@arm.com>,
-	Steven Rostedt <rostedt@goodmis.org>,
-	Ben Segall <bsegall@google.com>, Mel Gorman <mgorman@suse.de>,
-	Valentin Schneider <vschneid@redhat.com>,
-	K Prateek Nayak <kprateek.nayak@amd.com>,
-	luca abeni <luca.abeni@santannapisa.it>,
-	Yuri Andriaccio <yurand2000@gmail.com>,
-	Yuri Andriaccio <yuri.andriaccio@santannapisa.it>,
-	"Paul E. McKenney" <paulmck@kernel.org>,
-	Frederic Weisbecker <frederic@kernel.org>,
-	Neeraj Upadhyay <neeraj.upadhyay@kernel.org>,
-	Joel Fernandes <joelagnelf@nvidia.com>,
-	Josh Triplett <josh@joshtriplett.org>,
-	Boqun Feng <boqun@kernel.org>, Uladzislau Rezki <urezki@gmail.com>,
-	Mathieu Desnoyers <mathieu.desnoyers@efficios.com>,
-	Lai Jiangshan <jiangshanlai@gmail.com>,
-	Zqiang <qiang.zhang@linux.dev>, Davidlohr Bueso <dave@stgolabs.net>,
-	Tejun Heo <tj@kernel.org>, Johannes Weiner <hannes@cmpxchg.org>,
-	Michal =?utf-8?Q?Koutn=C3=BD?= <mkoutny@suse.com>,
-	Qais Yousef <qyousef@layalina.io>,
-	John Ogness <john.ogness@linutronix.de>
-Subject: Re: [PATCH v6 6/7] Documentation/sched: Add fairserver to
- sched-deadline
-Message-ID: <20261214154839.mnoT7jgQ@linutronix.de>
-References: <20261211-sched_dl-v6-0-0ccc98cd8c98@linutronix.de>
- <20261211-sched_dl-v6-6-0ccc98cd8c98@linutronix.de>
- <ayAKO81EMctajjE9@jlelli-thinkpadt14gen4.remote.csb>
+	dkim=pass (1024-bit key, unprotected) header.d=amd.com header.i=@amd.com header.a=rsa-sha256 header.s=selector1 header.b=Zh255sm3
+ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
+ b=KKi7Yr0ZtRN9qKFXC8P4vLYAkmqEf/aPc2w83EhCuOCjA4SRUgZOfhSog/fg2zA3BUybV4NoqvVTDuJEDx5vgZCcrbPNBotncoSJ8YFQW9Aqkv9OK+FAQsEKjUOASBJ1brf5uVglzzea1hzmJUKCv5eAxZMHkQWxP4kiJIx3rcP9c3vx89kOYbXshvGiPsvo9SZnB6m9VtgyTNWIV7N23Y1CM6Hw1FlkNOrDkUYSkh9p4+6XkoObSZKuKbrhzasJIqdMDqiqg0RXNjn9LIIeJDr1jZZBz63GYMCwmCIN/3M5s4A06s4XQMUYDeICTShc0CxP0WIW6l8JH1RCREjuKA==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
+ s=arcselector10001;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
+ bh=CfsDK1JoFuwiqPh16pAESrikz+/8yQEdnZiyXfeBDwo=;
+ b=pipOX4NwNBbkjXWeNNKNJbp5RFHL8Yrzr/PCPuwNgQf/5kJTaAeMhrFVwvvD+f6ORsLDTJCWdUEW7U1urVJabzvLNi2IxToAqdjwO0/jeGxr7z9BVf8ihL0zBYi/CEewikkkkc6ewCgVrX7EDfKpjj6Rr83k9KCGpEQy0Jsub0zpYB6btyzOkJGWWTTL2TQFsXsBl+VUXof0UOOK4sCfj8qw3aPeyxArO7nCaaKQbQv4OgAfw1ZXq2cHecG4Zo1JX62Bw2DQJA7sdPVcKxwrHGrs2H1eycDzutOjCBY63mgqzv8D6pjjQ24xUmx7Jv0bdnG1WLtXix3qtBbVpTCrXA==
+ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
+ smtp.mailfrom=amd.com; dmarc=pass action=none header.from=amd.com; dkim=pass
+ header.d=amd.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=amd.com; s=selector1;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
+ bh=CfsDK1JoFuwiqPh16pAESrikz+/8yQEdnZiyXfeBDwo=;
+ b=Zh255sm3RbUuNf3kzRF1ixgNKe2B4NhldlualXm3y8WrmOdVUVtu53v+T4YioxtR/zFQQBDe01Qd1j4uG6K1lRmAbGTk221zScyukFQiWf8qLWwtyuB+U7CnidWBoN3IWt3rFKTXv0tFfWitIUuUyImZVqridSTXtGjey9Thnro=
+Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
+ header.d=none;dmarc=none action=none header.from=amd.com;
+Received: from SN7PR12MB6837.namprd12.prod.outlook.com (2603:10b6:806:267::10)
+ by MW6PR12MB8663.namprd12.prod.outlook.com (2603:10b6:303:240::9) with
+ Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.709.15; Mon, 14 Dec
+ 2026 15:50:32 +0000
+Received: from SN7PR12MB6837.namprd12.prod.outlook.com
+ ([fe80::42e1:d1c1:d50d:b2d0]) by SN7PR12MB6837.namprd12.prod.outlook.com
+ ([fe80::42e1:d1c1:d50d:b2d0%6]) with mapi id 15.21.0688.018; Mon, 14 Dec 2026
+ 15:50:32 +0000
+Date: Mon, 14 Dec 2026 15:50:17 +0000
+From: Ankit Soni <Ankit.Soni@amd.com>
+To: Samiullah Khawaja <skhawaja@google.com>
+Cc: Joerg Roedel <joro@8bytes.org>, Will Deacon <will@kernel.org>, 
+	Lu Baolu <baolu.lu@linux.intel.com>, Jason Gunthorpe <jgg@ziepe.ca>, 
+	David Woodhouse <dwmw2@infradead.org>, Pranjal Shrivastava <praan@google.com>, 
+	Robin Murphy <robin.murphy@arm.com>, Kevin Tian <kevin.tian@intel.com>, 
+	Alex Williamson <alex@shazbot.org>, Shuah Khan <shuah@kernel.org>, iommu@lists.linux.dev, 
+	linux-kernel@vger.kernel.org, kvm@vger.kernel.org, Pratyush Yadav <pratyush@kernel.org>, 
+	Pasha Tatashin <pasha.tatashin@soleen.com>, David Matlack <dmatlack@google.com>, 
+	Andrew Morton <akpm@linux-foundation.org>, Vipin Sharma <vipinsh@google.com>, 
+	Nicolin Chen <nicolinc@nvidia.com>, John Starks <dev@jstarks.net>
+Subject: Re: [PATCH v9 09/18] iommu: Add APIs to get iommu and device
+ restored state
+Message-ID: <bew2dfdcxqmebhvyr5debtvhk7o6pmownuabkvb7lxq7ym3xiy@yiiybx6qpr7p>
+References: <20261214011648.1324877-1-skhawaja@google.com>
+ <20261214011648.1324877-10-skhawaja@google.com>
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261214011648.1324877-10-skhawaja@google.com>
+X-ClientProxiedBy: MA5PR01CA0176.INDPRD01.PROD.OUTLOOK.COM
+ (2603:1096:a01:1a9::16) To SN7PR12MB6837.namprd12.prod.outlook.com
+ (2603:10b6:806:267::10)
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -101,53 +103,255 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
-Content-Disposition: inline
-In-Reply-To: <ayAKO81EMctajjE9@jlelli-thinkpadt14gen4.remote.csb>
+X-MS-PublicTrafficType: Email
+X-MS-TrafficTypeDiagnostic: SN7PR12MB6837:EE_|MW6PR12MB8663:EE_
+X-MS-Office365-Filtering-Correlation-Id: 03a0ce7b-c03e-451d-7711-08df59f9fbcb
+X-MS-Exchange-SenderADCheck: 1
+X-MS-Exchange-AntiSpam-Relay: 0
+X-Microsoft-Antispam:
+	BCL:0;ARA:13230040|376014|7416014|366016|23010399003|1800799024|56012099006|11063799006|4143699003|261009220027099003|261009223027099003|261009221727099003|261009221227099003|261009223327099003|6133799003|18002099003|22082099003|261028144727099003|261102123227099003|261026121527099003|261026130827099003|261026140227099003|261102130727099003|261022115727099003|261022105027099003|261022075727099003|261022113327099003|261021121427099003|261021130227099003|261021123027099003|261021135927099003|10067099003;
+X-Microsoft-Antispam-Message-Info:
+	jjnm5KjHsHVoVkeEflkvX7HE2GHSRwBq8sX59AT9YgW5Y3f1YqxdoXLIXPc+YptR4QGoiAes2GrMYg1VvJoQc6vC958GXl2cCbwFbt0tr5ql08Ej+rA+RoKU+eGbM7fMbJt0abc7N9YHAeE1OL7DeCpkdwbOuhjbALnwQu7/QVmySIfbjk/lxF7rXk23PZsvMVyGocf4kDM3dLm8jHkyChB90ArRNLiOSgg997jY0z1dDg2804WguwzGwdFyModGQ+3dV9pqFNw0wJ9TH2C9mUg6NeX5uhqV7dFdO4G0C/ffY8D67ZaKdVaGT7zYdS5UHDHtnF0QAxAcmuvwO+CDjigcCsNV6Gft2Hve6dTsvz0U3aCnEfiXCUeQjLjhOPmprXkCecXx7Rj9ufzIciUc7wQSaliYdCGd69vJr8K4dOgZRP2D64xSyfMejOvV6EaVNcCFwXOcteeVEB0vPYlxJkI8ft7bGxST/O8zrvm8GwucHeRHk7Hl+xv+3O0lpJHh6ZAJ6CcvBcFVcm21m/16zD9v3oMr4MdWSaM1tdGM/cNkawItExrNmT0QJcW46UAbXjkOnzVDCZ+VMVLROAgzlxMEsFJKnWKd1SO+vLAoWETgqwI5/7hzEikTktVJPrFjUW6Xp9RtKttHgHjX8eqFh2ScyjpPcltc9Vkj543ltT8=
+X-Forefront-Antispam-Report:
+	CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:SN7PR12MB6837.namprd12.prod.outlook.com;PTR:;CAT:NONE;SFS:(13230040)(376014)(7416014)(366016)(23010399003)(1800799024)(56012099006)(11063799006)(4143699003)(261009220027099003)(261009223027099003)(261009221727099003)(261009221227099003)(261009223327099003)(6133799003)(18002099003)(22082099003)(261028144727099003)(261102123227099003)(261026121527099003)(261026130827099003)(261026140227099003)(261102130727099003)(261022115727099003)(261022105027099003)(261022075727099003)(261022113327099003)(261021121427099003)(261021130227099003)(261021123027099003)(261021135927099003)(10067099003);DIR:OUT;SFP:1101;
+X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
+X-MS-Exchange-AntiSpam-MessageData-0:
+	=?us-ascii?Q?7/Cb3AMgpGCGEfTMbDAb6on4rtkGRrHNY9arOc1NpTIpJV8R+xUwfChuYnAM?=
+ =?us-ascii?Q?CqCIEDL3wTftK4QvzJSGrlC+2PUxyNrP6f8HwMpA18/8rIqgdvBzrTfuEpA5?=
+ =?us-ascii?Q?hbh4q8x+y1pxapkLYA3V57NKA4t35K1AvG+qzP8B3GT7H7bdhIdbvJ5XKOj7?=
+ =?us-ascii?Q?N4/l5+TvNXgww6Fe6j7NPQZ0MEAQ7JH3yfH53ayQaq0N11YRjkeXXLMjffVi?=
+ =?us-ascii?Q?m4feaBIWypk/RLpszp6NMzSgnJSl07Q24aWlkPVg2qek/nxoVu1q9Zr8C06U?=
+ =?us-ascii?Q?SG9D965e70JBAHhMbEFUaS4ktdZBVj/6mFEwK9foO0z7d6P3V524gnQNElrO?=
+ =?us-ascii?Q?rFJmYBl0xzB0rkDZHGMDRcMvNLPgVnSaGNdE++jdYiKB0jo3OyXUzHrNiPTZ?=
+ =?us-ascii?Q?YA7cD+BWnXzI4eYID5ldLhIMH4VDLJ+VDpjZyjNnPVcdghbCuQed9t71Cz9u?=
+ =?us-ascii?Q?ZcQ0hJnIf3a4nZuFIcaDN+qLAC2uyBNiObDgtXD53mvYrOJUloyGucLgmN6V?=
+ =?us-ascii?Q?lCoFx2gaTWU1Qt7vp1BjgcZ9JBiDPzcSyioMU7RctBJg5qp6oslB4vKCvBc5?=
+ =?us-ascii?Q?0nPTeGHFXbYUui651IkZ3Yn8vK0qRQR9WUlPqkOyDolPXAIt+CjsjL0o23Pd?=
+ =?us-ascii?Q?bCXP50II+YWm0XzYlnfvnbrHTwi+TxqCsW4HAxCu89YjmLbLbfgCtd4O2Vlc?=
+ =?us-ascii?Q?Yw3rpjj5nnsgL4BCThpElpTJfCflRosQ7Q53n6LC8bEfPcwk1AExLGgz3DbU?=
+ =?us-ascii?Q?PVZ6O9tn/jDPJXJcU2AjVC8JktBT1I0Jnuvdxbewgg5fHMP2T6uu6f8tNP3m?=
+ =?us-ascii?Q?FCR2zyPAn8MtmQaai7L+YkgqYCgDjPEeZD334pNvaWcrKeUB/1/7O6+xE6IK?=
+ =?us-ascii?Q?U+q2ZywyP5JuW5qQ223KRFg2TV64YgFbEtfnIiLqLCQVb6YUPeaEeRkTHzuU?=
+ =?us-ascii?Q?e4ier22ofUQJcONM1ZWF2c9/gp6XdWqqaPhyogtjscB9l5ATSmAT7AgGRjJI?=
+ =?us-ascii?Q?Qlf07Dk7X+8qOXICUqmvIUPDWYFwQkzPwkuv3y/nuGlJRqOVwDOt23IMl7hm?=
+ =?us-ascii?Q?buzpimZKn+lxlbVUIFOML8eyxZid0vGbs6IZmFLLIsj9HG2knlXmJDoTlLjE?=
+ =?us-ascii?Q?jYhN3grbu3kECVmBLIWM8tuMd7XIVB/21oZbVUDFrgBKjXCjqYQwFX9Ibosq?=
+ =?us-ascii?Q?Jsco0LePYehhNI/+BwEoJ9YIbjnpPEjcInj59h+VOEtoDR6VybewYNQB+Ovl?=
+ =?us-ascii?Q?wRkJLIN2BSO08geIUAb8S8/iS0pGwrcwaAoF8t0OUdwX5dCSd4S8AFvgOFVN?=
+ =?us-ascii?Q?c0r57HOIPwSeQXP0sFPKb9+pUb09OguNe4hIamHGuLU7Bkg2nDdWh9khpim5?=
+ =?us-ascii?Q?O3ufOonTgVNpJ7bauLcAALLV6YXb7Rj/JUpdEJ2Q2GAl9OQ58z6woYIhOoCv?=
+ =?us-ascii?Q?VAYfh6kMGjGHlXezUl89fBSWi25hSJi88wS/rmWDKtglual4ewzXVnoOhRrJ?=
+ =?us-ascii?Q?Eosr1VTzbEDK9o7WAMN6Ch7dZl1kJibsus2DFTrz3G28K0MjVqjPiZqkaLBO?=
+ =?us-ascii?Q?XFBRAa2v7OHv0BXQO6dnYYU0hE13RloPcWv7HUGTRUYlmJnHeCF7CChGnHRd?=
+ =?us-ascii?Q?Ghtbu6UiBDwAzMsij8vzBhVAgV6vU3RBe51sobhST+sGZYDc11Mn2UTxDqN5?=
+ =?us-ascii?Q?MBPfZPlqJyEK07/9+3AfDFVVECHmS4VMVkYpGczOH7raqx0N1kPk1kXWSwh3?=
+ =?us-ascii?Q?EAB9prIf0g=3D=3D?=
+X-OriginatorOrg: amd.com
+X-MS-Exchange-CrossTenant-Network-Message-Id: 03a0ce7b-c03e-451d-7711-08df59f9fbcb
+X-MS-Exchange-CrossTenant-AuthSource: SN7PR12MB6837.namprd12.prod.outlook.com
+X-MS-Exchange-CrossTenant-AuthAs: Internal
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 14 Dec 2026 15:50:32.0477
+ (UTC)
+X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
+X-MS-Exchange-CrossTenant-Id: 3dd8961f-e488-4e60-8e11-a82d994e183d
+X-MS-Exchange-CrossTenant-MailboxType: HOSTED
+X-MS-Exchange-CrossTenant-UserPrincipalName: aOv8/DqtDUM0T3eh3OwSAyUncm8jIh3XB5MakHaK+XVPpq7dv2QOE+TAB1zxmOGntanoTyhYaIM22C6/yGayyg==
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: MW6PR12MB8663
 
-On 2026-12-14 16:24:43 [+0100], Juri Lelli wrote:
-> Hello,
-Hi,
-
-> On 11/12/26 18:51, Sebastian Andrzej Siewior wrote:
+On Mon, Dec 14, 2026 at 01:16:39AM +0000, Samiullah Khawaja wrote:
+> The restored state of the device, domain and IOMMU needs to be fetched
+> during boot in the next kernel. Add APIs that can be used to fetch the
+> restored state of a device, domain and IOMMU.
 > 
-> ...
-> 
-> >   A main difference between deadline bandwidth management and RT-throttling
-> > - is that -deadline tasks have bandwidth on their own (while -rt ones don't!),
-> > + is that -deadline tasks have bandwidth on their own (while real-time group
-> > + scheduling has throttling and real-time task have throttling via the
-> > + fair_server see below),
-> 
-> This is a bit hard to parse. Maybe "(while -rt tasks don't: they are
-> throttled by RT group scheduling, if enabled, or by the fair server, see
-> below)"?
+> Signed-off-by: Samiullah Khawaja <skhawaja@google.com>
+> Reviewed-by: Pranjal Shrivastava <praan@google.com>
+> Reviewed-by: Lu Baolu <baolu.lu@linux.intel.com>
 
-updated.
+Reviewed-by: Ankit Soni <Ankit.Soni@amd.com>
 
-> ...
+> ---
+>  drivers/iommu/liveupdate.c       | 70 +++++++++++++++++++++++++++++++
+>  include/linux/iommu-liveupdate.h | 72 ++++++++++++++++++++++++++++++++
+>  2 files changed, 142 insertions(+)
 > 
-> > + By default, the runtime is 50 ms and the period is 1000 ms. This reserves
-> > + 5% of a CPU's time for fair-class tasks when they are runnable. Real-time
-> > + tasks can use up to the remaining 95%. The reserved runtime is shared by
-> > + fair-class tasks on that CPU; it is not a 50 ms guarantee for each
-> > + individual task.
+> diff --git a/drivers/iommu/liveupdate.c b/drivers/iommu/liveupdate.c
+> index 07edd32dfaf3..22a42f5abe96 100644
+> --- a/drivers/iommu/liveupdate.c
+> +++ b/drivers/iommu/liveupdate.c
+> @@ -313,6 +313,76 @@ static int iommu_liveupdate_flb_get_incoming(struct iommu_flb_obj **flb_objp)
+>  	return 0;
+>  }
+>  
+> +/**
+> + * iommu_for_each_restored_device() - Iterate on restored devices
+> + * @fn: Iterator function to call for each restored device
+> + * @arg: Argument to pass to iterator function
+> + *
+> + * Return: 0 on success, or an error.
+> + */
+> +int iommu_for_each_restored_device(iommu_restored_device_iter_fn fn,
+> +				   void *arg)
+> +{
+> +	struct iommu_device_ser *device_ser;
+> +	struct iommu_flb_obj *flb_obj;
+> +	struct kho_block_set_it it;
+> +	int ret;
+> +
+> +	ret = iommu_liveupdate_flb_get_incoming(&flb_obj);
+> +	if (ret)
+> +		return ret;
+> +
+> +	iommu_ser_set_for_each(&flb_obj->device_set, it, device_ser) {
+> +		ret = fn(device_ser, arg);
+> +		if (ret)
+> +			break;
+> +	}
+> +
+> +	liveupdate_flb_put_incoming(&iommu_flb);
+> +	return ret;
+> +}
+> +EXPORT_SYMBOL_GPL(iommu_for_each_restored_device);
+> +
+> +/**
+> + * iommu_get_restored_state() - Get restored state of an IOMMU HW
+> + * @token: Token used to preserve this IOMMU HW
+> + * @type: IOMMU type in preserved state
+> + *
+> + * Gets the preserved state of an IOMMU HW using token and the IOMMU type, and
+> + * marks it as restored.
+> + *
+> + * Return: struct iommu_hw_ser on success, NULL if no preserved state found.
+> + */
+> +struct iommu_hw_ser *iommu_get_restored_state(u64 token, enum iommu_type_ser type)
+> +{
+> +	struct iommu_hw_ser *iommu_ser;
+> +	struct iommu_flb_obj *flb_obj;
+> +	struct kho_block_set_it it;
+> +	int ret;
+> +
+> +	ret = iommu_liveupdate_flb_get_incoming(&flb_obj);
+> +	if (ret)
+> +		return NULL;
+> +
+> +	mutex_lock(&flb_obj->lock);
+> +	iommu_ser_set_for_each(&flb_obj->iommu_set, it, iommu_ser) {
+> +		if (iommu_ser->token == token && iommu_ser->type == type) {
+> +			iommu_ser->hdr.flags |= IOMMU_SER_FLAG_INCOMING;
+> +			break;
+> +		}
+> +	}
+> +	mutex_unlock(&flb_obj->lock);
+> +
+> +	/*
+> +	 * The incoming FLB data is only freed when the live update session
+> +	 * finishes, and iommufd does not allow its preserved files to finish,
+> +	 * so the returned state stays valid after the reference is dropped.
+> +	 */
+> +	liveupdate_flb_put_incoming(&iommu_flb);
+> +	return iommu_ser;
+> +}
+> +EXPORT_SYMBOL_GPL(iommu_get_restored_state);
+> +
+>  /*
+>   * The driver of every preserved IOMMU must restore its state. The IOMMU
+>   * drivers are initialized before the late initcalls, so preserved IOMMU state
+> diff --git a/include/linux/iommu-liveupdate.h b/include/linux/iommu-liveupdate.h
+> index 55af22d6c218..e79c92245e9c 100644
+> --- a/include/linux/iommu-liveupdate.h
+> +++ b/include/linux/iommu-liveupdate.h
+> @@ -13,6 +13,16 @@
+>  #include <linux/liveupdate.h>
+>  #include <linux/kho/abi/iommu.h>
+>  
+> +/**
+> + * typedef iommu_restored_device_iter_fn - Callback for iterating restored devices
+> + * @ser: Pointer to serialized device state
+> + * @arg: User-defined context argument
+> + *
+> + * Return: 0 to continue iteration, or a negative error code to abort.
+> + */
+> +typedef int (*iommu_restored_device_iter_fn)(struct iommu_device_ser *ser,
+> +					     void *arg);
+> +
+>  #ifdef CONFIG_IOMMU_LIVEUPDATE
+>  int iommu_liveupdate_register_flb(struct liveupdate_file_handler *handler);
+>  void iommu_liveupdate_unregister_flb(struct liveupdate_file_handler *handler);
+> @@ -37,6 +47,47 @@ static inline struct iommu_device_ser *dev_iommu_preserved_state(struct device *
+>  	return NULL;
+>  }
+>  
+> +/**
+> + * iommu_domain_restored_state() - Get restored state of an IOMMU domain
+> + * @domain: Pointer to struct iommu_domain to get restored state of.
+> + *
+> + * Return: Pointer to restored state on success, NULL on error.
+> + */
+> +static inline struct iommu_domain_ser *
+> +iommu_domain_restored_state(struct iommu_domain *domain)
+> +{
+> +	struct iommu_domain_ser *ser;
+> +
+> +	ser = READ_ONCE(domain->domain_ser);
+> +	if (ser && (READ_ONCE(ser->hdr.flags) & IOMMU_SER_FLAG_INCOMING))
+> +		return ser;
+> +
+> +	return NULL;
+> +}
+> +
+> +/**
+> + * dev_iommu_restored_state() - Get restored state of a device
+> + * @dev: Target device
+> + *
+> + * Return: Restored state pointer or NULL.
+> + */
+> +static inline struct iommu_device_ser *dev_iommu_restored_state(struct device *dev)
+> +{
+> +	struct iommu_device_ser *ser;
+> +
+> +	if (!dev->iommu)
+> +		return NULL;
+> +
+> +	ser = READ_ONCE(dev->iommu->device_ser);
+> +	if (ser && (READ_ONCE(ser->hdr.flags) & IOMMU_SER_FLAG_INCOMING))
+> +		return ser;
+> +
+> +	return NULL;
+> +}
+> +
+> +int iommu_for_each_restored_device(iommu_restored_device_iter_fn fn,
+> +				   void *arg);
+> +struct iommu_hw_ser *iommu_get_restored_state(u64 token, enum iommu_type_ser type);
+>  int iommu_preserve_domain(struct iommu_domain *domain, struct iommu_domain_ser **ser);
+>  void iommu_unpreserve_domain(struct iommu_domain *domain);
+>  int iommu_preserve_device(struct iommu_domain *domain,
+> @@ -68,6 +119,27 @@ static inline struct iommu_device_ser *dev_iommu_preserved_state(struct device *
+>  	return NULL;
+>  }
+>  
+> +static inline struct iommu_device_ser *dev_iommu_restored_state(struct device *dev)
+> +{
+> +	return NULL;
+> +}
+> +
+> +static inline struct iommu_domain_ser *
+> +iommu_domain_restored_state(struct iommu_domain *domain)
+> +{
+> +	return NULL;
+> +}
+> +
+> +static inline int iommu_for_each_restored_device(iommu_restored_device_iter_fn fn, void *arg)
+> +{
+> +	return -EOPNOTSUPP;
+> +}
+> +
+> +static inline struct iommu_hw_ser *iommu_get_restored_state(u64 token, enum iommu_type_ser type)
+> +{
+> +	return NULL;
+> +}
+> +
+>  static inline int iommu_preserve_domain(struct iommu_domain *domain, struct iommu_domain_ser **ser)
+>  {
+>  	return -EOPNOTSUPP;
+> -- 
+> 2.56.1.987.g2ec0ab4260-goog
 > 
-> It might be worth adding that the fair server is deferred, so it only
-> kicks in when needed, which is the nice difference from the old RT
-> throttling. Something like:
-> 
->  The fair server runs in deferred mode: time that fair-class tasks get
->  on their own (and idle time) is counted against its runtime, and the
->  server only runs when fair-class tasks have been starved long enough
->  that the remaining runtime barely fits before the end of the period.
->  Until then, and whenever no fair-class task is runnable, real-time
->  tasks run unthrottled; they can use the whole CPU if nothing else
->  needs it.
-
-Sure, added.
-
-> Thanks,
-> Juri
-
-Sebastian
