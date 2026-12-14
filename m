@@ -1,70 +1,58 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=217.140.110.172
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=129.217.128.51
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797266533;
-	b=C0exKhzcgIive3sMzGGKghJQYOAeqGFiNxGXUoAF8LKly++U9OrI0IuILPhiU9nod+kD
-	 QrUVV1IckIzH+YRgDSMNdzddc4Ev5e1cuOOfYsFgJ2z9qbEZiEkVp4KliILuuy/SIrHcP
-	 8TzRLs4KEYpIzNPM+49OYxxg3a/jGO8XeicMTgp1tNRKto7RPvPAzqWyEZ+F7Xg0771Xj
-	 gwL+ag4Safa0qPCeDpgMLcGBZLHDyRpTlKvIEw6Hn2VN0agoh7cy/14WgFmCqvxczgeEy
-	 YtEgNnOsW0aDXZNjOwrIB6GPYHxGb2ve2kw8LUy1MNAlVD+3sSiozQMDx9CblaPUsvA==
+	t=1797266536;
+	b=tw5E0eqyR3Tpwsb3nzvvaerh10hZfHATzwZe0D0JuzQtfLDws3u6UFQp3uA+Vi34igfb
+	 Ua1w4de6zyHmoV/kPMGI47KN6tJEymcChKu1k6S49XCB0SGw+VUVt+kiqz3ZFPIeqpRym
+	 8a2W6IN6Um+GAxh4ZstGcegnawxB2QEKscY/fBm1m+m96Ho/gd3JeiZZx/k3Vl30FEAyF
+	 UeBwHtdG/bxshUiYI9vms/hOX1q9Z1mfOJyq/oDLDYq1hZ2ZP6odsFfXs2dhv0yBzL2u6
+	 H97dl7y/zYxqQVMgKI3JSonyCfGq4wEi2R4tRB6i1AR1rYtPVrtIFBgJ5UKCBkUyvyA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797266533;
-	h=DMARC-Filter:Received:Received:DKIM-Signature:From:To:Cc:Subject:
-	 Date:Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding;
-	bh=5Pg71PXyOuBv6TDJlTwIe1GhI+NYLJtCPC4EY902Je0=;
-	b=TKW4zX5NzVS+C9jRKOo16jGNzFriOXRHcPNGfvGzBhKa381DeOYVOqBqk+ZG1B0n15vK
-	 1TLO1BStExFjOVHAVRzfkdFFl8TyiyXGTdzDaKyeg4tzJ4AMj2JdccgE4CVL6YvR6bnVt
-	 z6yPLTqFheTciNMgiMe3Gj3K3MIK0oz2oHfPGmlT4pzAEST4ZE+SZ2jFdTNE46IaooJ8O
-	 8QW1k0VvJ+KE/DzXwas7faytNDXbpMoVAjMEVrSerEZhXss+riQoc6d8XTB/SMHqcwhe+
-	 LLMXKerWmisx7fjZ7V2tHrOyhFtOfSWmrwVwCru1rjPBOEEcbqj0/AH29bs6LtxBGfQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797266536;
+	h=DMARC-Filter:Received:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
+	 In-Reply-To:References:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=icLgO28k5QAOBqIB3f6lY1fEgp9ttRtpfS7lSbRq634=;
+	b=mmWBIGutLrFpbngBPWL2cxdQtsA1+EuV2XvAUW1dCMGy+2ItYeLiI9uhga9MVcYEl7hc
+	 eW3Sbkl+h7d41G+x1Qo++03hIvqAXM6XewtClB5SI+7bIFgL+UDMXRI0pMnXhHQwbOl42
+	 EziYK1FTHs243dBWC9uyBGX5+H7BScUEp3BWhzoDpoNmkqy0x7zWrYPZb4YsV3fCFZ0fo
+	 dvEFyNCO1M9q2QnLVZfM8fcu4gGsyPVhu0iNeTL0eShzL1j2D4yesFrQZ5lhxUFGoTufB
+	 MdciCdQD9D86RsYfbSLrjoAg7g0b8G50ZO4Bja42nr6dHvzb1PGJHq7DqPCt1OrKQhw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=arm.com;
-	spf=pass smtp.mailfrom=arm.com;
-	dkim=pass header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=fIpciO7Z;
-	arc=none smtp.remote-ip=217.140.110.172
-Received: from foss.arm.com (foss.arm.com [217.140.110.172])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id B8A0C606A329
-	for <linux-kernel@vger.kernel.org>; Mon, 14 Dec 2026 16:42:12 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B8A0C606A329
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=arm.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=arm.com
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=fIpciO7Z
-Received: from usa-sjc-imap-foss1.foss.arm.com (unknown [10.121.207.14])
-	by usa-sjc-mx-foss1.foss.arm.com (Postfix) with ESMTP id 23AA51476;
-	Mon, 14 Dec 2026 08:42:09 -0800 (PST)
-Received: from e144440.cambridge.arm.com (e144440.arm.com [10.2.199.104])
-	by usa-sjc-imap-foss1.foss.arm.com (Postfix) with ESMTPSA id 649B83F628;
-	Mon, 14 Dec 2026 08:42:09 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=simple/simple; d=arm.com; s=foss;
-	t=1797266531; bh=kSqs0Mf2uJQzHnSx6nrecdxev56AJOS7rzfTzT/fyM0=;
-	h=From:To:Cc:Subject:Date:From;
-	b=fIpciO7Z5Fqyf1RIsOsihJnPgQsDhQvrvBCWMg5tzKr3nqZ908YtZlhwhcdazEYwR
-	 OYJNUc9Yq6rtxuYk51FB4fsWeQko9mJPLXCkEA1ouyoUVoQa1lmeSpiwAOZEF8eT4s
-	 wYw4SJ3K3u1d4Y0Z7hDZ7FgTPtG4miKtnJPpx3K4=
-From: Ryan Roberts <ryan.roberts@arm.com>
-To: Catalin Marinas <catalin.marinas@arm.com>,
-	Will Deacon <will@kernel.org>,
-	Mark Rutland <mark.rutland@arm.com>,
-	"Aneesh Kumar K.V" <aneesh.kumar@kernel.org>,
-	Andrew Morton <akpm@linux-foundation.org>,
-	Nick Piggin <npiggin@gmail.com>,
-	Peter Zijlstra <peterz@infradead.org>,
-	David Hildenbrand <david@kernel.org>,
-	"Liam R. Howlett" <liam@infradead.org>,
-	Vlastimil Babka <vbabka@kernel.org>,
-	Mike Rapoport <rppt@kernel.org>,
-	Michal Hocko <mhocko@suse.com>,
-	Lorenzo Stoakes <ljs@kernel.org>,
-	Dev Jain <dev.jain@arm.com>,
-	Linu Cherian <linu.cherian@arm.com>
-Cc: Ryan Roberts <ryan.roberts@arm.com>,
-	linux-kernel@vger.kernel.org,
-	linux-arm-kernel@lists.infradead.org,
-	linux-mm@kvack.org
-Subject: [PATCH v1 00/14] arm64 BBM Violation Fixes
-Date: Mon, 14 Dec 2026 16:41:40 +0000
-Message-ID: <20261214164156.176202-1-ryan.roberts@arm.com>
+	dmarc=pass header.from=tu-dortmund.de;
+	spf=pass smtp.mailfrom=tu-dortmund.de;
+	arc=none smtp.remote-ip=129.217.128.51
+Received: from unimail.uni-dortmund.de (mx1.hrz.uni-dortmund.de [129.217.128.51])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	(No client certificate requested)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 57BF1606A6A7;
+	Mon, 14 Dec 2026 16:42:15 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 57BF1606A6A7
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=tu-dortmund.de
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=tu-dortmund.de
+Received: from simon-Latitude-5450.fritz.box ([129.217.186.90])
+	(authenticated bits=0)
+	by unimail.uni-dortmund.de (8.19.0.13/8.19.0.13) with ESMTPSA id 6BEGfdT8027513
+	(version=TLSv1.3 cipher=TLS_AES_256_GCM_SHA384 bits=256 verify=NOT);
+	Mon, 14 Dec 2026 17:41:44 +0100 (CET)
+From: Simon Schippers <simon.schippers@tu-dortmund.de>
+To: netdev@vger.kernel.org
+Cc: andrew+netdev@lunn.ch, davem@davemloft.net, edumazet@kernel.org,
+        kuba@kernel.org, pabeni@redhat.com, willemb@google.com,
+        horms@kernel.org, corbet@lwn.net, skhan@linuxfoundation.org,
+        rdunlap@infradead.org, akpm@linux-foundation.org, ast@kernel.org,
+        daniel@iogearbox.net, hawk@kernel.org, john.fastabend@gmail.com,
+        sdf@fomichev.me, j.koeppeler@tu-berlin.de,
+        wang.zhan@official-ui-1649037318.cn-north-1.elb.amazonaws.com.cn,
+        david.laight.linux@gmail.com, linux-kernel@vger.kernel.org,
+        linux-doc@vger.kernel.org, bpf@vger.kernel.org,
+        Simon Schippers <simon.schippers@tu-dortmund.de>
+Subject: [PATCH net-next v10 3/4] net: bql: provide support for dql coalescing for software interfaces
+Date: Mon, 14 Dec 2026 17:41:12 +0100
+Message-ID: <20261214164113.34508-4-simon.schippers@tu-dortmund.de>
 X-Mailer: git-send-email 2.43.0
+In-Reply-To: <20261214164113.34508-1-simon.schippers@tu-dortmund.de>
+References: <20261214164113.34508-1-simon.schippers@tu-dortmund.de>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -74,101 +62,312 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Hi All,
+Make DQL completion coalescing usable by BQL.
 
-This series fixes some races where arm64 break-before-make requirements could be
-violated. The first 2 patches are also relevant for other architectures.
+netdev_tx_completed_queue_batched() is the counterpart of
+netdev_tx_completed_queue() for queues that complete one packet at a time.
 
-Patches 1-2:
-  Fix races that could lead to different CPUs concurrently having a translation
-  for a VA to different PAs for a transient period. This could cause writes to
-  "get lost" if an older write in program order goes to the new address, and a
-  newer write goes to the old address. I expect all arches are affected.
+Drivers opt in by calling netif_set_bql_coalesce_usecs() before
+register_netdevice(). It sets the window on all TX queues and the new
+dev->bql_coal bit. Only then is byte_queue_limits/coal_usecs created,
+through which the window can be changed per queue. On such devices
+byte_queue_limits/limit is read-only, as a raised limit could keep a
+held-back batch from waking a stopped queue.
 
-Patches 3-9:
-  Due to mmu_gather, a TLB invalidation may be deferred until after the
-  corresponding PTL has been released. This enables various races where a PTE
-  can be repopulated before the old translation was invalidated. But arm64
-  requires break-before-make (BBM) if the OA of the old and new mappings differ
-  - even when the old and new mappings are the same size. (see R_WHZWS, Arm ARM
-  DDI 0487 M.c, D8.17.1). These patches defeat these various races by
-  synchronizing against pending flushes at opportune points, if the architecture
-  requires it.
+Writing 0 to coal_usecs, or setting stall_thrs, also resets the step of
+dql_completed_batched() to 1, so that this takes effect with the next
+completion, not only after the next flush. An smp_mb() between the setting
+and the reset pairs with one in __dql_completed_batched(), so that a
+concurrent flush either sees the new setting or stores its step before the
+reset.
 
-  I initially tried burying this in arm64's set_ptes(), but it introduces
-  circular dependencies since there are a number of cases where set_ptes() is
-  called while inside a mmu_gather section. I tried working around that but
-  didn't manage to resolve all the performance regressions.
+Co-developed-by: Jesper Dangaard Brouer <hawk@kernel.org>
+Signed-off-by: Jesper Dangaard Brouer <hawk@kernel.org>
+Co-developed-by: Jonas Köppeler <j.koeppeler@tu-berlin.de>
+Signed-off-by: Jonas Köppeler <j.koeppeler@tu-berlin.de>
+Signed-off-by: Simon Schippers <simon.schippers@tu-dortmund.de>
+---
+ .../ABI/testing/sysfs-class-net-queues        | 20 ++++
+ .../networking/net_cachelines/net_device.rst  |  1 +
+ include/linux/netdevice.h                     | 63 +++++++++++++
+ net/core/net-sysfs.c                          | 93 ++++++++++++++++++-
+ 4 files changed, 175 insertions(+), 2 deletions(-)
 
-  So I ended up introducing sync_tlb_flush_for_bbm[_range](). The upside is that
-  it removes the circular dependencies, we only do the check (and conditional
-  flush) on paths where it really is needed, and since it takes a vma, we can
-  optimize by tracking pending flushes per-vma. The downside is that the calls
-  need to be sprinkled through the core-mm.
-
-Patches 10-14:
-  Fix races that could lead to both a page translation and a contpte translation
-  being present in the TLB at the same time, which is not allowed for HW that
-  does not support BBML3.
-
-I've tried to make the actual fixes as small as I could to ease backporting,
-then I'm introducing extra patches for upstream only, to reduce performance
-impact.
-
-mm kselftests all run and pass. I've run it through our Fastpath performance
-system and I don't see any regressions.
-
-Applies on top of today's MM integration tree's for-next branch.
-
-Thanks,
-Ryan
-
-
-Ryan Roberts (14):
-  mm/migrate_device: flush the TLB before dropping the PTL to split a
-    folio
-  mm/userfaultfd: flush pending reclaim batch before filling private
-    shmem PTEs
-  mm: synchronize pending TLB flushes before installing page tables
-  mm: synchronize pending TLB flushes before installing fault mappings
-  mm/hugetlb: synchronize pending TLB flushes before filling huge PTEs
-  mm/userfaultfd: synchronize pending TLB flushes at fill and move
-    destinations
-  mm/migrate_device: synchronize pending TLB flushes before filling an
-    empty entry
-  arm64: enable TLB flush synchronization for break-before-make
-  mm: Track pending mmu_gather flushes per-VMA for break-before-make
-  mm: Introduce restore_ptes() for reclaim rollback
-  arm64/mm: Preserve contiguous PTE layout on reclaim rollback
-  arm64/mm: Preserve contiguous PTE layout across protection changes
-  mm: Document the TLB invalidation requirement for set_ptes()
-  arm64: Skip redundant BBM flushes for full-range protection commits
-
- arch/Kconfig                      | 11 ++++++
- arch/arm64/Kconfig                |  1 +
- arch/arm64/include/asm/pgtable.h  | 38 +++++++++++++++-----
- arch/arm64/mm/contpte.c           | 34 +++++++++++++-----
- arch/arm64/mm/mmu.c               | 40 +++++++++++++++++++--
- include/asm-generic/tlb.h         | 25 +++++++++++++
- include/linux/mm_inline.h         | 60 +++++++++++++++++++++++++++++++
- include/linux/mm_types.h          |  3 ++
- include/linux/pgtable.h           | 34 ++++++++++++++++--
- mm/huge_memory.c                  |  5 +++
- mm/hugetlb.c                      |  4 ++-
- mm/internal.h                     |  5 +--
- mm/memory.c                       | 19 ++++++----
- mm/migrate_device.c               | 31 ++++++++--------
- mm/mmu_gather.c                   | 11 ++++++
- mm/mprotect.c                     | 18 ++++++----
- mm/rmap.c                         | 13 +++++--
- mm/userfaultfd.c                  | 25 +++++++++++--
- mm/vma_exec.c                     |  2 +-
- mm/vma_init.c                     |  3 ++
- tools/testing/vma/include/stubs.h |  4 +++
- 21 files changed, 325 insertions(+), 61 deletions(-)
-
---
+diff --git a/Documentation/ABI/testing/sysfs-class-net-queues b/Documentation/ABI/testing/sysfs-class-net-queues
+index 84aa25e0d14d1..de0732fd9102f 100644
+--- a/Documentation/ABI/testing/sysfs-class-net-queues
++++ b/Documentation/ABI/testing/sysfs-class-net-queues
+@@ -78,6 +78,8 @@ Description:
+ 		Indicates the current limit of bytes allowed to be queued
+ 		on this network device transmit queue. This value is clamped
+ 		to be within the bounds defined by limit_max and limit_min.
++		Read-only if the driver supports completion coalescing, see
++		coal_usecs.
+ 
+ What:		/sys/class/net/<iface>/queues/tx-<queue>/byte_queue_limits/limit_max
+ Date:		November 2011
+@@ -97,6 +99,24 @@ Description:
+ 		queued on this network device transmit queue. Default value is
+ 		0.
+ 
++What:		/sys/class/net/<iface>/queues/tx-<queue>/byte_queue_limits/coal_usecs
++Date:		December 2026
++KernelVersion:	7.5
++Contact:	netdev@vger.kernel.org
++Description:
++		Completion coalescing window for this transmit queue, in
++		microseconds. While it is non-zero, completions reported to BQL
++		are accumulated and the queue limit is only recalculated once
++		the window has elapsed or the accumulated count exceeds limit.
++		This is meant for software interfaces without a hardware
++		completion interrupt, whose completion routine therefore runs
++		once per packet. Writing 0 disables coalescing and restores a
++		limit recalculation on every completion. Only present if the
++		driver supports completion coalescing, which also sets the
++		default window. Held-back completions still count in inflight.
++		While stall_thrs is set, every completion checks the window,
++		which reads the clock and makes completions slower.
++
+ What:		/sys/class/net/<iface>/queues/tx-<queue>/byte_queue_limits/stall_thrs
+ Date:		Jan 2024
+ KernelVersion:	6.9
+diff --git a/Documentation/networking/net_cachelines/net_device.rst b/Documentation/networking/net_cachelines/net_device.rst
+index f11a78d95e326..73c5f72c79936 100644
+--- a/Documentation/networking/net_cachelines/net_device.rst
++++ b/Documentation/networking/net_cachelines/net_device.rst
+@@ -171,6 +171,7 @@ unsigned_long:1                     netns_immutable
+ unsigned_long:1                     fcoe_mtu
+ unsigned_long:1                     xdp_from_upper
+ unsigned_long:1                     bql                                                                 netdev_uses_bql(net-sysfs.c)
++unsigned_long:1                     bql_coal                                                            dql_attr_is_visible(net-sysfs.c)
+ struct list_head                    net_notifier_list
+ struct macsec_ops*                  macsec_ops
+ struct udp_tunnel_nic_info*         udp_tunnel_nic_info
+diff --git a/include/linux/netdevice.h b/include/linux/netdevice.h
+index 0121e389dee39..90f3ed13bade8 100644
+--- a/include/linux/netdevice.h
++++ b/include/linux/netdevice.h
+@@ -2121,6 +2121,8 @@ enum netdev_reg_state {
+  *	@fcoe_mtu:	device supports maximum FCoE MTU, 2158 bytes
+  *	@bql:		expose BQL sysfs although the device is IFF_NO_QUEUE or
+  *			lltx, must be set before register_netdevice()
++ *	@bql_coal:	BQL completions are coalesced on all TX queues, see
++ *			netif_set_bql_coalesce_usecs()
+  *
+  *	@net_notifier_list:	List of per-net netdev notifier block
+  *				that follow this device when it is moved
+@@ -2549,6 +2551,7 @@ struct net_device {
+ 	 */
+ 	unsigned long		xdp_from_upper:1;
+ 	unsigned long		bql:1;
++	unsigned long		bql_coal:1;
+ 
+ 	struct list_head	net_notifier_list;
+ 
+@@ -4083,6 +4086,38 @@ static inline void netdev_completed_queue(struct net_device *dev,
+ 	netdev_tx_completed_queue(netdev_get_tx_queue(dev, 0), pkts, bytes);
+ }
+ 
++/**
++ *	netdev_tx_completed_queue_batched - report TX completions per packet
++ *	@dev_queue: network device queue
++ *	@pkts: number of packets (currently ignored)
++ *	@bytes: number of bytes dequeued from the device queue
++ *
++ *	Variant of netdev_tx_completed_queue() for software interfaces that
++ *	complete one packet at a time, which may call it per packet as DQL
++ *	batches the completions. The device must enable this with
++ *	netif_set_bql_coalesce_usecs() and then use it instead of
++ *	netdev_tx_completed_queue(). No barrier is needed after consuming a
++ *	packet, as DQL issues one before it applies a batch.
++ */
++static inline void
++netdev_tx_completed_queue_batched(struct netdev_queue *dev_queue,
++				  unsigned int pkts, unsigned int bytes)
++{
++#ifdef CONFIG_BQL
++	if (!dql_completed_batched(&dev_queue->dql, bytes))
++		return;
++
++	/* Same as in netdev_tx_completed_queue() */
++	smp_mb();
++
++	if (unlikely(dql_avail(&dev_queue->dql) < 0))
++		return;
++
++	if (test_and_clear_bit(__QUEUE_STATE_STACK_XOFF, &dev_queue->state))
++		netif_schedule_queue(dev_queue);
++#endif
++}
++
+ static inline void netdev_tx_reset_queue(struct netdev_queue *q)
+ {
+ #ifdef CONFIG_BQL
+@@ -4091,6 +4126,34 @@ static inline void netdev_tx_reset_queue(struct netdev_queue *q)
+ #endif
+ }
+ 
++/**
++ * netif_set_bql_coalesce_usecs - set the BQL completion coalescing window
++ * @dev: network device
++ * @usecs: window in microseconds, 0 disables coalescing
++ *
++ * Enable DQL completion coalescing on all TX queues of @dev, which must then
++ * report completions with netdev_tx_completed_queue_batched(). This also lets
++ * userspace change the window per queue through byte_queue_limits/coal_usecs,
++ * and makes byte_queue_limits/limit read-only. Must be called before
++ * register_netdevice(), as both sysfs attributes are set up at registration.
++ * IFF_NO_QUEUE and lltx devices also need dev->bql for both attributes.
++ * @usecs must not exceed DQL_COAL_MAX_USECS, larger values are clamped.
++ */
++static inline void netif_set_bql_coalesce_usecs(struct net_device *dev,
++						unsigned int usecs)
++{
++#ifdef CONFIG_BQL
++	unsigned int i;
++
++	if (WARN_ON_ONCE(usecs > DQL_COAL_MAX_USECS))
++		usecs = DQL_COAL_MAX_USECS;
++
++	dev->bql_coal = 1;
++	for (i = 0; i < dev->num_tx_queues; i++)
++		WRITE_ONCE(netdev_get_tx_queue(dev, i)->dql.coal_usecs, usecs);
++#endif
++}
++
+ /**
+  * netdev_tx_reset_subqueue - reset the BQL stats and state of a netdev queue
+  * @dev: network device
+diff --git a/net/core/net-sysfs.c b/net/core/net-sysfs.c
+index 5a64f83aac7b2..8d107be0920ee 100644
+--- a/net/core/net-sysfs.c
++++ b/net/core/net-sysfs.c
+@@ -1639,7 +1639,18 @@ static ssize_t bql_set_stall_thrs(struct kobject *kobj, struct attribute *attr,
+ 		dql->last_reap = jiffies;
+ 	/* Force last_reap to be live */
+ 	smp_wmb();
+-	dql->stall_thrs = value;
++	WRITE_ONCE(dql->stall_thrs, value);
++
++	/* Let every completion keep last_reap current from now on, see
++	 * dql_completed_batched()
++	 */
++	if (value) {
++		/* Pairs with the smp_mb() in __dql_completed_batched(), so
++		 * that it does not undo the reset
++		 */
++		smp_mb();
++		WRITE_ONCE(dql->coal_step_shift, 0);
++	}
+ 
+ 	return len;
+ }
+@@ -1706,10 +1717,68 @@ static struct netdev_queue_attribute bql_ ## NAME ## _attribute __ro_after_init
+ 	= __ATTR(NAME, 0644,				\
+ 		 bql_show_ ## NAME, bql_set_ ## NAME)
+ 
+-BQL_ATTR(limit, limit);
++static ssize_t bql_show_limit(struct kobject *kobj, struct attribute *attr,
++			      struct netdev_queue *queue, char *buf)
++{
++	return bql_show(buf, queue->dql.limit);
++}
++
++static ssize_t bql_set_limit(struct kobject *kobj, struct attribute *attr,
++			     struct netdev_queue *queue, const char *buf,
++			     size_t len)
++{
++	/* Read-only with coalescing, see dql_attr_is_visible(). The mode
++	 * alone does not enforce this, as it can be changed with chmod.
++	 */
++	if (queue->dev->bql_coal)
++		return -EOPNOTSUPP;
++
++	return bql_set(buf, len, &queue->dql.limit);
++}
++
++static struct netdev_queue_attribute bql_limit_attribute __ro_after_init =
++	__ATTR(limit, 0644, bql_show_limit, bql_set_limit);
++
+ BQL_ATTR(limit_max, max_limit);
+ BQL_ATTR(limit_min, min_limit);
+ 
++static ssize_t bql_show_coal_usecs(struct kobject *kobj, struct attribute *attr,
++				   struct netdev_queue *queue, char *buf)
++{
++	return sysfs_emit(buf, "%u\n", READ_ONCE(queue->dql.coal_usecs));
++}
++
++static ssize_t bql_set_coal_usecs(struct kobject *kobj, struct attribute *attr,
++				  struct netdev_queue *queue, const char *buf,
++				  size_t len)
++{
++	unsigned int value;
++	int err;
++
++	err = kstrtouint(buf, 10, &value);
++	if (err < 0)
++		return err;
++
++	if (value > DQL_COAL_MAX_USECS)
++		return -EINVAL;
++
++	WRITE_ONCE(queue->dql.coal_usecs, value);
++
++	/* Pass every completion on from now on, see dql_completed_batched() */
++	if (!value) {
++		/* Pairs with the smp_mb() in __dql_completed_batched(), so
++		 * that it does not undo the reset
++		 */
++		smp_mb();
++		WRITE_ONCE(queue->dql.coal_step_shift, 0);
++	}
++
++	return len;
++}
++
++static struct netdev_queue_attribute bql_coal_usecs_attribute __ro_after_init =
++	__ATTR(coal_usecs, 0644, bql_show_coal_usecs, bql_set_coal_usecs);
++
+ static struct attribute *dql_attrs[] __ro_after_init = {
+ 	&bql_limit_attribute.attr,
+ 	&bql_limit_max_attribute.attr,
+@@ -1719,12 +1788,32 @@ static struct attribute *dql_attrs[] __ro_after_init = {
+ 	&bql_stall_thrs_attribute.attr,
+ 	&bql_stall_cnt_attribute.attr,
+ 	&bql_stall_max_attribute.attr,
++	&bql_coal_usecs_attribute.attr,
+ 	NULL
+ };
+ 
++static umode_t dql_attr_is_visible(struct kobject *kobj,
++				   struct attribute *attr, int n)
++{
++	struct netdev_queue *queue = to_netdev_queue(kobj);
++
++	if (attr == &bql_coal_usecs_attribute.attr && !queue->dev->bql_coal)
++		return 0;
++
++	/* The starvation flush in dql_completed_batched() relies on ->limit
++	 * only being changed by DQL itself, or a held-back batch can keep the
++	 * queue stopped.
++	 */
++	if (attr == &bql_limit_attribute.attr && queue->dev->bql_coal)
++		return 0444;
++
++	return attr->mode;
++}
++
+ static const struct attribute_group dql_group = {
+ 	.name  = "byte_queue_limits",
+ 	.attrs  = dql_attrs,
++	.is_visible = dql_attr_is_visible,
+ };
+ #else
+ /* Fake declaration, all the code using it should be dead */
+-- 
 2.43.0
 
