@@ -1,51 +1,54 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797267595;
-	b=uhaIY3ATeZg+UqkqyS6+6rB4heI22UIz2abJ8vYZKswn/9gzIrkoaB+bqwI2POyElYhK
-	 0wxyfXYntmmnphk5SGrJpGg6mtxCWZgXscQpVBg6YMa0Kgv5nuOppYZ5z3u4C5MkdAPtE
-	 Wf5B1cMW0yO2hbnZ4jUm8+ueiW2EAZfmxprDhFuAnajNrfGdWoXLv6XhMHp9yuGxuA/JA
-	 TbJvXRQRtvk56GidnfJjmgyUiiYI2HfQVS2hTWfcR6wLRNLw24ydwiICSmxNqIgqzR0ZD
-	 v3h6SgGePtEDFC4O+QFolFRObxvqP0nRB2dbNzwXWpX2P50JZ7hIh/ZwU9p9vQSVYEg==
+	t=1797267597;
+	b=Qbct0k1mYyJpqSLpoZqJhr2Zt2ZY/uqfcD4T+I+ujyAvSSljA8CVL06JeLihEuQG1OAq
+	 jfnmLYTaE59XCs5nmAV0yC4beU/2uYuAdeazRL+yfdCBvRFzO4ds99s0NB2ZiF8DMMAyW
+	 q3YiGzY2PmP601gakI5OWgRF2d2YReMLuWRmQsKdLGk7Yk7fKJJ+N0lVFO5N+OA4xdR5G
+	 kpHwDVWmBZuQBwaqCGSBNWSDWFvaVwXT732gWqssvd7i4iD9zR17XtcRU5CuUp5AEC5w7
+	 iBdr8P2vR41kYFibRyn9g18S/leDHkF9Ewx+l7z4xgyIpHYyjb+3LRUMlXndbozQAtw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797267595;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797267597;
 	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
 	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=E3bphvprgJCuoXxQ/pwYHBURn/vtrAUED8arUjeSYbA=;
-	b=xzCDlhsr+FS9bd8JvehDpevLXbsinpxHlzIMy3VlJL3kIChPz1zDoP41PDUghzu4RU4+
-	 nHwTKa35Dq4ejxgaQHObvkGgn+VgHXy7HZZVD9UV7azFSLlTKJZLTKHUZ2EQZSjimJ2Zb
-	 kzuZ4jtWjAnfyEkp+If6t1TZvMdo41eWqSiT2KgyTt2ZW9BSvr2/8g5x1Gj6wxRw6rJMV
-	 4pUmoiOn6h1dlnMJhJG9eCnn9xhfnUhLslO187rx3+Mbp3W0wmQWkvi5juVyrtxbyX+c5
-	 0fBejZdVOrTmzAhQGLUAWu67kleDTmorzwlIJJpd33sKdyqfhyd9mzym6h66FM1G/IQ==
+	bh=fELJyI3Ov9TizjP0DjdZj8cMrXfTJ2RDz700vZD7kE8=;
+	b=BkQyx0bcIKH/ReFIYBRj1xyXbANrWb1T7Dnq4U/Dpc4GBdZc7v4oUJw5l83VmdAQH4Rm
+	 6Ibw9WUBN3136FBOCWfkSxV5rcQ6JXIm8DoZTp7U/DEijVLTzj7hTNytzjWoTqlNWC5ZA
+	 U0OOE5l739jaakoRSHrSa7xzqmIkD9HoBw/n/VeZlHA/v5MF1mrHQIDFzMujXbJipzUNR
+	 c98YdRBdCjiCT0gO/0WNnmZTuWUK/zGdpAkmXVKrDojMY++8k9SKMBcud8iuBWewgpRlB
+	 ibi7Qqm7OJreipFJOprpVyE3wT0PY1fske+8A6a1CpQT4RmO/W6jsipUu7g9Qr1ZLfA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b="gr/VogeA";
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=oU9fwxLi;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 56D16606A336;
-	Mon, 14 Dec 2026 16:59:55 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CA28D606A685;
+	Mon, 14 Dec 2026 16:59:57 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=gr/VogeA
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 6E9271F01565;
-	Mon, 14 Dec 2026 16:59:54 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=oU9fwxLi
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 2DB7E1F01564;
+	Mon, 14 Dec 2026 16:59:57 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1797267595;
-	bh=E3bphvprgJCuoXxQ/pwYHBURn/vtrAUED8arUjeSYbA=;
+	s=korg; t=1797267597;
+	bh=fELJyI3Ov9TizjP0DjdZj8cMrXfTJ2RDz700vZD7kE8=;
 	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=gr/VogeAuGzcMeva1rORtiTcIyKMBEbSs4yaHUUP6MKdx3hF/OK5I6glRqlTdry/j
-	 gQdu1LlId5bjUd7ZghK6nnPz4HWAd8giO68GaylkOHGR9rFw3BRjIyX490WN15wKle
-	 Zz/GRIAc4UPvpq0+SSO6jtcPCF2OKOxrAu3bmWac=
-Date: Mon, 14 Dec 2026 17:51:48 +0100
+	b=oU9fwxLixCGxI9UUOuyKyxcmzB+a1+hRNpoJlJ36h7NzrQQxNwF+Ho0y2pdf/JYWm
+	 efDYsqsQHF3KRq0cHV+s0/y7khmCz5T3Y0u+eTqzB1NTOqYVw2xp4nqpN1XLYzuUC0
+	 dVZzffQzcjUSp5TTxIuX69nATogATaWZnBhpAPC0=
+Date: Mon, 14 Dec 2026 17:53:37 +0100
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
-To: Elkin Cruz <elkin@google.com>
-Cc: Jiri Slaby <jirislaby@kernel.org>, linuxppc-dev@lists.ozlabs.org,
-	linux-kernel@vger.kernel.org, linux-serial@vger.kernel.org,
-	llvm@lists.linux.dev, irogers@google.com, stable@vger.kernel.org
-Subject: Re: [PATCH] tty: hvc: avoid publishing ERR_PTR or waking NULL
- hvc_task
-Message-ID: <2026121427-angelic-release-e0f8@gregkh>
-References: <20261208234731.1916602-1-elkin@google.com>
+To: Joseph Telaak <joseph@telaak.dev>
+Cc: Andy Shevchenko <andriy.shevchenko@linux.intel.com>,
+	Jiri Slaby <jirislaby@kernel.org>, linux-kernel@vger.kernel.org,
+	linux-serial@vger.kernel.org
+Subject: Re: [PATCH] serial: 8250: Check THRE in the LSR on polled ports
+Message-ID: <2026121420-ice-parcel-6020@gregkh>
+References: <20261211-serial-8250-polled-thre-v1-1-4ec23e18149f@telaak.dev>
+ <ax0FbCZrYomZaZlt@ashevche-desk.local>
+ <20261213212818.21672-1-joseph@telaak.dev>
+ <ax-ygBnSd5hm7Uy9@ashevche-desk.local>
+ <20261214093152.59086-1-joseph@telaak.dev>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -57,47 +60,20 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-In-Reply-To: <20261208234731.1916602-1-elkin@google.com>
+In-Reply-To: <20261214093152.59086-1-joseph@telaak.dev>
 
-On Tue, Dec 08, 2026 at 11:47:31PM +0000, Elkin Cruz wrote:
-> hvc_alloc() uses atomic_inc_not_zero(&hvc_needs_init) so only the first
-> caller invokes hvc_init(), without serializing concurrent or subsequent
-> callers. This exposes two crashes in hvc_kick():
+On Mon, Dec 14, 2026 at 04:31:52AM -0500, Joseph Telaak wrote:
+> On Mon, Dec 14, 2026 at 11:10:24AM +0200, Andy Shevchenko wrote:
+> > Wait, it has ACPI tables as well as DT? Or I didn't get the last part in the
+> > parentheses about ACPI.
 > 
-> 1. hvc_init() assigns the return value of kthread_run() directly to the
->    global hvc_task before checking IS_ERR(), leaving an ERR_PTR() in
->    hvc_task on failure (or briefly publishing a task that is then
->    stopped if tty_register_driver() fails). A concurrent hvc_alloc()
->    (or a later caller after hvc_init() fails, or an interrupt calling
->    hvc_kick() from virtio_console) then passes an ERR_PTR() or NULL
->    hvc_task to wake_up_process().
-> 2. While the first hvc_alloc() is still inside hvc_init(), a concurrent
->    hvc_alloc() skips hvc_init(), registers its console, and can reach
->    hvc_kick() while hvc_task is still NULL.
-> 
-> Create the kthread unstarted via kthread_create() into a local variable
-> in hvc_init(), publish it with smp_store_release(&hvc_task, task) only
-> after tty_register_driver() succeeds, and then wake it with
-> wake_up_process(task) so khvcd cannot miss a concurrent hvc_kick()
-> wakeup while hvc_task is still NULL (if tty_register_driver() fails,
-> kthread_stop() cleanly terminates the unstarted kthread). In hvc_kick(),
-> order WRITE_ONCE(hvc_kicked, 1) with smp_mb() before loading hvc_task
-> via smp_load_acquire() and checking for NULL so Store-Load reordering
-> cannot stall a wakeup.
-> 
-> Fixes: 3e6c6f630a52 ("Delay creation of khcvd thread")
-> Fixes: f76a1cbed18c ("hvc: ensure hvc_init is only ever called once in hvc_console.c")
-> Cc: stable@vger.kernel.org
-> Signed-off-by: Elkin Cruz <elkin@google.com>
-> ---
-> 
-> I am trying out new Clang static analysis checks for kernel bug
-> classes, and they flagged this code as possibly buggy. The findings
-> were triaged/fixed and commit descriptions were drafted with help of AI,
-> then checked against linux-next (not runtime-tested on hardware).
+> Yes, both. The firmware's DSDT describes the PCI buses but not the
+> UARTs, so the UARTs come from DT, where a serdev device sits on one of
+> them. Their interrupt is a PCI interrupt routed by the DSDT's _PRT, and
+> a DT node can't refer to that, so the ports have no IRQ and are polled.
 
-With the changes here, you have to find, and then test, this on real
-hardware before we can take it.
+You can't hang platform devices off of a pci device, sorry.  Please fix
+the firmware to be sane.
 
 thanks,
 
