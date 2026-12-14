@@ -1,78 +1,60 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797280685;
-	b=1DykLVb5CVdbP0V5aaumL+n1N+usKhC1WcAQb6EMc7oz1+0NVHOOp07NKadWf6pDk7an
-	 URajBdqGjLyU/czKOmS/ZtCCI7WtEqW/uWVMsz6GdYE0mMxiumjlAeW4Eg7nVJcelmTCG
-	 fmQkQtRTj3NwWt3dIrEyEhdtUN5ZqYAkdpqEfgNndQrniVtF7XAsaGas+8fVLryVJCB2I
-	 fVEOy+7MHu2RwAYlTVc8LVBEZNMuoLGmlQgM/OkRbymZI5Ys+44v8RFoSpSKJ9xg9GNp+
-	 gJatsF8NeZbM3AlhjvrVUVWbQjp0HIB35e+Y/uVT7ellISQ6Ohcw5Reyj995Ay1JyzQ==
+	t=1797280688;
+	b=OG/kgiLgiBpyB0BdLiYAhkKuS4dTJydIYqhx11Qkr8DM5kf3ucBQzJLBUtoylQrt7qFE
+	 hxkzMsXwdmpAqmJ2zZGwxDV2nUuM45jbvF2J7dwvVoYGiv4glYFiykck84i7iSIwYkUsi
+	 rpRtCv3U91v2Mx4Ghts0+7Lo0sxyC4likDBwcOTSpY1hDPcSvqI/U9yEuYHaZE6HgXkZb
+	 z/oidwtgEVaeaQMbXlcQRHEQ4krhbQYe40mlmv+1frAYAH4cXTEvQON8/PO3sc5T4z4fQ
+	 qjjLQPIsT/K2oZhhl+JIALkv6jnkARfauQgOj0j2RkWhenK7piv3J13um0bneS6/rJw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797280685;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797280688;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:Content-Type:
 	 Content-Transfer-Encoding;
-	bh=ysAK0UXYzDLXdyPbYZdwafYbUKkzi113JN+oWxq4vSg=;
-	b=mHtvkq0DzVMponjVKE9k9Jog9L+8bkBFFA6lVaYvxF6O2KTtu+8UFdGNsbWcaCCU9QtE
-	 xCDMvJ6jfOXbezCrla+3MD15gLffXIJ3QhAviW6IsRz/j/LHGrWBdBjzJ9F0OOh6QfY2X
-	 kGOHB8Gd76hWp24ZoiyBz9pAJJcXxjLC9qRBTiwYX1Ensp7aWS/SZ2AHVGxr422nhxeKB
-	 05QwjLiG1ksIVzR/0UKq06NMK9xVJiUcngzK9PWbf+B0tdlsO+3VGEbfMOG9B/p7QWNt4
-	 p0zujKqIxelWwkZypkizRFoSPJlKEtZeXC0BLh9pPQ1n+TUKOPg/noC6JgIUeaTJIBA==
+	bh=ZsbYxaE2AoB+5ktylgxa0x3qrj8db6i9MR5sWmPfyXg=;
+	b=gBzjVEFZ+mm/JM/zBz6/Gt45G/6GhTWzSU/JbgzrulwHk7gRRa4uova5Ulz9OHfT8DbR
+	 MUDEpsyMUCCJgX9avjVCgUC9RG4vLlx+IWLEaVXvTP4XiY5SP4BNW6aQDQhYKZIm3N0bh
+	 WFz3Qy+e7WZhofNBmKo01rep0N3deHxD2n0LquhsvabElJ6HsTupkFKvJDRKkD2xa30Yl
+	 Wf+sbtF+qQAs+GbL+MXa8NaiO7BZHptgI8ykm4GFRSHwU93ch8XwMqvjzoCPwfAkAP3jy
+	 Kv0SmMEI2Wt5/WMZsPScZC9Qy2PSXBGJnuXy5BRafGzYwQ96v1bk0PTQLGJ3nkB/lhA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=In0Kcxxs;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=PBQ6B+sF;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BC5B6606A31D;
-	Mon, 14 Dec 2026 20:38:05 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E4602606A337
+	for <linux-kernel@vger.kernel.org>; Mon, 14 Dec 2026 20:38:07 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=In0Kcxxs
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id BDF721F00936;
-	Mon, 14 Dec 2026 20:38:00 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=PBQ6B+sF
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id D85E71F01565;
+	Mon, 14 Dec 2026 20:38:05 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797280685;
-	bh=ysAK0UXYzDLXdyPbYZdwafYbUKkzi113JN+oWxq4vSg=;
+	s=k20260515; t=1797280687;
+	bh=ZsbYxaE2AoB+5ktylgxa0x3qrj8db6i9MR5sWmPfyXg=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=In0KcxxsAa5hkp/sIBtwMsbmJFRwLvJmKmKYA4s4nkf6xSRcqbJdyZzO4vhhGMsAk
-	 2iF71yyXZwh+KhjdGCTHBY6RPvWQdSysAuncAyVcitBtRbXzXCdp59TAmnpfeuJ2Ft
-	 Yxs5qOFXMfWbzPQkoTDWNqLM2NYK9NfztyzqWV0O0KBnxJ7bi6GZehHtfkiYZI3bFP
-	 SHDeScwSZg4ekdyVn+lF8ZYtMfGGCazlaBHw/d8OLQRGaA8t4D7bmXC51T7a50OVD7
-	 s4JNVgpRgKV7+4laEsztKTuKlVwJEeye7LaDrjswNYFhg8Hb9nfABYJCnqJ1ood/oj
-	 UNtEoRCwAbI4A==
+	b=PBQ6B+sFxuP2pl2QmRFtBRf/W6tAogBgq+2yrPrkrHODDaPLACLX2isMvEZKpMJrO
+	 XiErUEPJw6ssTZ8HzRggX7UqfT3x8uQawipLikaiT4x5qv8bGkcpL+kAQdK1PhcfjO
+	 EGEvNpXHXHqMqds9gACtD1IhzOG7dI0k4j2Dl1yIszP3jHPnBjZlkUSGxQrwPnwbF3
+	 zOHI9mdDQ+X6XsIDhU8fKTEYi99kBVhj0KtrAFV7G12rP9lpaysYHVK9DWbDtQ4exw
+	 TRsk2x+eNYRpp79pJeUoibCmkrrlLCmA0qT0qcHJ5HdZOopKVUMn9g12J0U1P4Tbvr
+	 UcNqS0y1ZEy7w==
 From: Will Deacon <will@kernel.org>
-To: catalin.marinas@arm.com,
-	mark.rutland@arm.com,
-	oleg@redhat.com,
-	shuah@kernel.org,
-	kees@kernel.org,
-	luto@amacapital.net,
-	wad@chromium.org,
-	peterz@infradead.org,
-	ada.coupriediaz@arm.com,
-	linusw@kernel.org,
-	kevin.brodsky@arm.com,
-	anshuman.khandual@arm.com,
-	thuth@redhat.com,
-	james.morse@arm.com,
-	yeoreum.yun@arm.com,
-	vladimir.murzin@arm.com,
-	broonie@kernel.org,
-	ryan.roberts@arm.com,
-	liqiang01@kylinos.cn,
-	mathieu.desnoyers@efficios.com,
-	linux-arm-kernel@lists.infradead.org,
-	linux-kernel@vger.kernel.org,
-	linux-kselftest@vger.kernel.org,
-	Jinjie Ruan <ruanjinjie@huawei.com>
+To: Catalin Marinas <catalin.marinas@arm.com>,
+	Mark Rutland <mark.rutland@arm.com>,
+	Linu Cherian <linu.cherian@arm.com>,
+	Ryan Roberts <ryan.roberts@arm.com>
 Cc: kernel-team@android.com,
-	Will Deacon <will@kernel.org>
-Subject: Re: [PATCH v21 00/15] arm64: entry: Convert to Generic Entry
-Date: Mon, 14 Dec 2026 20:37:29 +0000
-Message-ID: <179727323586.54263.7007415632310764428.b4-ty@kernel.org>
+	Will Deacon <will@kernel.org>,
+	linux-arm-kernel@lists.infradead.org,
+	linux-kernel@vger.kernel.org
+Subject: Re: [PATCH v2 0/3] BBML3 cleanups and additions
+Date: Mon, 14 Dec 2026 20:37:30 +0000
+Message-ID: <179727143516.4173772.17849369110287441922.b4-ty@kernel.org>
 X-Mailer: git-send-email 2.47.3
-In-Reply-To: <20261111114225.3977243-1-ruanjinjie@huawei.com>
-References: <20261111114225.3977243-1-ruanjinjie@huawei.com>
+In-Reply-To: <20261127151157.406111-1-ryan.roberts@arm.com>
+References: <20261127151157.406111-1-ryan.roberts@arm.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -85,21 +67,24 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 8bit
 
-On Wed, 11 Nov 2026 19:42:10 +0800, Jinjie Ruan wrote:
-> This series converts arm64 to the generic entry infrastructure.
+On Fri, 27 Nov 2026 15:11:53 +0000, Ryan Roberts wrote:
+> This series updates the BBML3 allow list following a review of Arm CPU errata
+> and implementation support. Add a comment to track why 13 CPUs are not in the
+> BBML3 allow list, and enable BBML3 for Cortex-A320, A520 and A720.
 > 
-> Currently, architectures such as x86, RISC-V, LoongArch, PowerPC and
-> S390 use generic entry, which significantly reduces maintenance burden
-> and improves code elegance.  arm64 already adopted generic IRQ entry
-> in commit b3cf07851b6c ("arm64: entry: Switch to generic IRQ entry"),
-> making it the right time to complete the conversion.
+> Applies on top of v7.4-rc4.
+> 
 > 
 > [...]
 
-Applied new selftests to arm64 (for-next/selftests), thanks!
+Applied to arm64 (for-next/stragglers), thanks!
 
-[15/15] selftests/arm64: Add ptrace single-step and rseq syscall-exit tests
-        https://git.kernel.org/arm64/c/344b57a4f763
+[1/3] arm64: cputype: Add Cortex-A320 definitions
+      https://git.kernel.org/arm64/c/7106131320d6
+[2/3] arm64: cpufeature: Document BBML3 exclusions
+      https://git.kernel.org/arm64/c/35c93d6e9c08
+[3/3] arm64: cpufeature: Enable BBML3 on Cortex-A320, A520 and A720
+      https://git.kernel.org/arm64/c/9f25400f93d7
 
 Cheers,
 -- 
