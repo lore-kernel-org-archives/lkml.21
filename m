@@ -1,59 +1,87 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797275825;
-	b=Zm0WmbrD0ZyCAtKu4U73QVmn6xSRnidcMyV99FmcHbPdj6ApmmyBTyQTS2LnIKBEeJs1
-	 UCmSrr60/btCDI4WErPes/ToCOKhF8V0i+Xtgnfp7NMS2cBXIOQg4/6lKeZGR58xuPGag
-	 jVH13DWn5oL8uMyCMsbgl//XTDGZG20iih5PQX1wZkZWbCLZccxSnq9BoK5u9y7mPv25a
-	 Gv5O7nfCKUN+Zv3yAqNcOQxOYjf2/RWxNQo3aRu+s7tq/MVlJqyKTCjRjby97lg7s6g8q
-	 5oMBsCI6Jq6n6WuopnUnZGzIQ6Xwbr0UmkQ3MRTtl5lhqt7ZuoktlXmzTGAebFPh46w==
+	t=1797275832;
+	b=wFGaoaBrpxUVHtYS+W3d8zLks5IRg/qw7MNB26ti9lDEnCGGTE6wRUBga+avJY39Y+U8
+	 nEh4k/yXbh8y8oiC+CD3rdl0mcef5hxOzvsQQeRkLoop/xK0cncItIKP1pvsKfjt1mhiH
+	 bM2EBsP+w24xDca7njeCIfe0DGNaXBbI4RadW5DblPGdsSZInt6ReEiH0/LgzjdnfAk7c
+	 3b2d424HRfuRog+Iyyxj5fDR3IUz+DsxMTnYxWnffd0T32u3ks0Z8WbdOCkdv/o6Gf5l/
+	 dzmleiAvdTMgCX342MjYGX1zEsM9+orJBkNHS9TvptpCBuE12YYM7kYbPea9DMYocYw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797275825;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=yE50FfFNPjEr0deB2snTTkePQaL7oiuuQHSr3o6vdq4=;
-	b=W0AJU5gZchti3VWg8insXe6SiyK6AMLnT20uPM9oU00QSJMQWlAC65Cxj17d+SGPDvLN
-	 vpi57yRj0BbHMOo8+bG+V0bLVkaY9BBmZDQd90j9CSJ85CF/kQCpTYQ7Zbwr8cQ0B7l/s
-	 SYH8H9Nt6Uai5yxDpcUGV99radStNVP5kSUUa/hyvmSQLMK8aSGjDg8lKFM/dY4Vj4t4I
-	 wx0H9jig8hdKaKnI8uCqQqhy6IUcFAE+L66iufQ8+xm9siPPkzT/IGTfzOM4wJkSnS3Gs
-	 iGooI1LmRrbPJtnuqIFMs2gB1D3c8+1ez9+JcDsFxwG6j6HFvGOpjNRK33W1HrD0FDw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797275832;
+	h=Received:DKIM-Signature:Received:Date:Message-ID:From:To:Cc:Subject:
+	 In-Reply-To:References:User-Agent:MIME-Version:Content-Type:
+	 X-SA-Exim-Connect-IP:X-SA-Exim-Rcpt-To:X-SA-Exim-Mail-From:
+	 X-SA-Exim-Scanned;
+	bh=W4ePoOjDK9k8s8APUTmOO7+Y96hYfJFXaZL7ncnyzKg=;
+	b=HRS5Zh6xvX4O9N9IQ+9g5bmXZ4gIKCgDj44dvxht0vDbJX9LlzoN3bB+OTzzUWiwdFF/
+	 OW5+jlOLIISSr2ZFMgm6Zf0RekRZThnFDvmDMUo3sj86Gku9u/q95PLpT0k+FOkeISVrP
+	 PrRJ/wbLaIdEFFLuDhdChri+6zomZ6nfjjIYcw9BrQTEnNIE/Ps8kZkzgFU3jh4lorvrz
+	 KONdF346gwB5Zbm7/HN2eR2IYowJEEo3oLTIBDOLoJaEt94cDmlD1uDCVCJABR5xhgAt/
+	 R3PBxd38jseyDcjuO8Bc6FSDYj3Js58VPgmjV1WWpmg/ZXvOPmL2nydk9QKMTN6iC9Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=MFcNAjdj;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=PB9Z9bhV;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 84E06606A31D;
-	Mon, 14 Dec 2026 19:17:05 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4798B606A31D;
+	Mon, 14 Dec 2026 19:17:12 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=MFcNAjdj
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id BA79A1F00936;
-	Mon, 14 Dec 2026 19:17:01 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=PB9Z9bhV
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id CC99E1F01566;
+	Mon, 14 Dec 2026 19:17:11 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797275825;
-	bh=yE50FfFNPjEr0deB2snTTkePQaL7oiuuQHSr3o6vdq4=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=MFcNAjdjA1FLn9XZKH5YvcEEVP6/BVzs9iVndcOFMFUEYgYS7IYegvkj+EmWfn11o
-	 onY275OAMGzrYaQiGz7VZPxQJuKzgBm/e8B9CydCsXrxq50Ae213Re9/irpr7n7LaK
-	 YkStWv2252tng1fT3z9Z1MrJcxdsTyNmmCqndowoD8Fy8jg2K+Z0cFLj/yNgFrAv6n
-	 OjUuaaBI+TyiFC7GOADquTVSp1KlBNtR7mmIDMnMDZa0+O5nfu6PwV7JXSYt+2pmAs
-	 BypRjSr7v2ZTQPvuFFM85qGGJdoXUuuufVU8LhVIAeHfXRMraebbaVo46ZaD2zBv3/
-	 4pm7/tjWkAHHw==
-Date: Mon, 14 Dec 2026 12:16:59 -0700
-From: Nathan Chancellor <nathan@kernel.org>
-To: Peter Zijlstra <peterz@infradead.org>
-Cc: Martin Leitner-Ankerl <martin.ankerl@gmail.com>, x86@kernel.org,
-	tglx@kernel.org, mingo@redhat.com, bp@alien8.de,
-	dave.hansen@linux.intel.com, hpa@zytor.com, ak@linux.intel.com,
-	ndesaulniers@google.com, morbo@google.com, justinstitt@google.com,
-	joe@dama.to, youling.tang@linux.dev, llvm@lists.linux.dev,
-	linux-kernel@vger.kernel.org, Youling Tang <tangyouling@kylinos.cn>,
-	Nikolay Borisov <nik.borisov@suse.com>
-Subject: Re: [PATCH v2] x86/cpu: Use prefetcht0 for prefetch() on 64-bit
-Message-ID: <20261214191659.GA3736858@ax162>
-References: <20261213065042.1586041-1-martin.ankerl@gmail.com>
- <20261214042528.GA5430@ax162>
- <20261214110353.GO2668804@noisy.programming.kicks-ass.net>
+	s=k20260515; t=1797275831;
+	bh=W4ePoOjDK9k8s8APUTmOO7+Y96hYfJFXaZL7ncnyzKg=;
+	h=Date:From:To:Cc:Subject:In-Reply-To:References;
+	b=PB9Z9bhVD0K+GMFLeloeS+KZsV+58Wft+NfZGuti05DyO+sLubsWzft/uqbyXO6Hv
+	 PG+esOsdgO+35DrYr8iroJjm4ReGXPVoro3FZ9zqrYZILCIaETzcD1TwBfae5uXmT2
+	 Us9SzUWGuuhqROx1CJZw7uEtTsy91H2MYEL2YIfFOkb3RX8+OOrIZ6cedAjBPKJNa4
+	 hzQasI9XljQl/QJVRSkRMdNQPVMoMslPe6RSWdDUbdIY34sZIun3ABjC4L+cT12pjV
+	 vdoJYMqw5a1vvAF8uSrBIqMK62wta4rivK182Vb9/hrpTDxW63jpD4J4/Lo7sdqO31
+	 3qZwtObVhvyVQ==
+Received: from sofa.misterjones.org ([185.219.108.64] helo=goblin-girl.misterjones.org)
+	by disco-boy.misterjones.org with esmtpsa  (TLS1.3) tls TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384
+	(Exim 4.98.2)
+	(envelope-from <maz@kernel.org>)
+	id 1xdBXp-0000000BMMA-33sX;
+	Mon, 14 Dec 2026 19:17:09 +0000
+Date: Mon, 14 Dec 2026 19:17:09 +0000
+Message-ID: <86fqvzvfii.wl-maz@kernel.org>
+From: Marc Zyngier <maz@kernel.org>
+To: Justin He <Justin.He@arm.com>
+Cc: Oliver Upton <oupton@kernel.org>,
+	nd <nd@arm.com>,
+	Sascha Bischoff
+	<Sascha.Bischoff@arm.com>,
+	Lorenzo Pieralisi <lpieralisi@kernel.org>,
+	Joey
+ Gouly <Joey.Gouly@arm.com>,
+	Suzuki Poulose <Suzuki.Poulose@arm.com>,
+	Zenghui
+ Yu <yuzenghui@huawei.com>,
+	Fuad Tabba <fuad.tabba@linux.dev>,
+	Steffen Eiden
+	<seiden@linux.ibm.com>,
+	Sebastian Andrzej Siewior <bigeasy@linutronix.de>,
+	"linux-arm-kernel@lists.infradead.org"
+	<linux-arm-kernel@lists.infradead.org>,
+	"kvmarm@lists.linux.dev"
+	<kvmarm@lists.linux.dev>,
+	"linux-kernel@vger.kernel.org"
+	<linux-kernel@vger.kernel.org>,
+	"linux-rt-devel@lists.linux.dev"
+	<linux-rt-devel@lists.linux.dev>
+Subject: Re: [PATCH v3 1/3] KVM: arm64: Give the host timer interrupts a separate lockdep class
+In-Reply-To: <AS2PR08MB9786959E3B6B9B8D24187B4FF7502@AS2PR08MB9786.eurprd08.prod.outlook.com>
+References: <20261213100043.741587-1-justin.he@arm.com>
+	<20261213100043.741587-2-justin.he@arm.com>
+	<878q1tnqd1.wl-maz@kernel.org>
+	<AS2PR08MB9786959E3B6B9B8D24187B4FF7502@AS2PR08MB9786.eurprd08.prod.outlook.com>
+User-Agent: Wanderlust/2.15.9 (Almost Unreal) SEMI-EPG/1.14.7 (Harue)
+ FLIM-LB/1.14.9 (=?UTF-8?B?R29qxY0=?=) APEL-LB/10.8 EasyPG/1.0.0 Emacs/30.1
+ (aarch64-unknown-linux-gnu) MULE/6.0 (HANACHIRUSATO)
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -62,48 +90,84 @@ List-Subscribe: <mailto:linux-kernel+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261214110353.GO2668804@noisy.programming.kicks-ass.net>
+MIME-Version: 1.0 (generated by SEMI-EPG 1.14.7 - "Harue")
+Content-Type: text/plain; charset=US-ASCII
+X-SA-Exim-Connect-IP: 185.219.108.64
+X-SA-Exim-Rcpt-To: Justin.He@arm.com, oupton@kernel.org, nd@arm.com, Sascha.Bischoff@arm.com, lpieralisi@kernel.org, Joey.Gouly@arm.com, Suzuki.Poulose@arm.com, yuzenghui@huawei.com, fuad.tabba@linux.dev, seiden@linux.ibm.com, bigeasy@linutronix.de, linux-arm-kernel@lists.infradead.org, kvmarm@lists.linux.dev, linux-kernel@vger.kernel.org, linux-rt-devel@lists.linux.dev
+X-SA-Exim-Mail-From: maz@kernel.org
+X-SA-Exim-Scanned: No (on disco-boy.misterjones.org); SAEximRunCond expanded to false
 
-On Mon, Dec 14, 2026 at 12:03:53PM +0100, Peter Zijlstra wrote:
-> On Sun, Dec 13, 2026 at 09:25:28PM -0700, Nathan Chancellor wrote:
+On Mon, 14 Dec 2026 03:20:21 +0000,
+Justin He <Justin.He@arm.com> wrote:
 > 
-> > It might looks cleaner to combine these if blocks.
-> > 
-> >   #define ARCH_HAS_PREFETCH
-> >   #define ARCH_HAS_PREFETCHW
-> > 
-> >   #ifdef CONFIG_X86_64
-> >   # define BASE_PREFETCH       "prefetcht0 %1"
-> > 
-> >   #if defined(CONFIG_CC_IS_CLANG) && CONFIG_CLANG_VERSION < 240000
-> >   /*
-> >    * The kernel builds with -mno-sse, and clang before 24 then drops
-> >    * __builtin_prefetch() without a warning. Every x86-64 CPU has prefetcht0.
-> >    */
-> >   static inline void prefetch(const void *x)
-> >   {
-> >     asm("prefetcht0 %0" : : "m" (*(const char *)x));
-> >   }
-> >   #else
-> >   # define prefetch(x) __builtin_prefetch(x)
-> >   #endif
+> Hi Marc,
 > 
-> At this point, why bother with __builtin_prefetch()? Just
-> unconditionally do the asm thing.
+> > -----Original Message-----
+> > From: Marc Zyngier <maz@kernel.org>
+> [...]
+> > > For a GICv5 guest, kvm_timer_vcpu_put() takes the host timer IRQ's
+> > > descriptor lock under the runqueue lock. The descriptor shares a lockdep
+> > > class with device IRQs. An affinity change on a bnxt IRQ can queue
+> > 
+> > What is a "bnxt IRQ"?
+> > 
+> 
+> I used the Broadcom bnxt driver as an example because it registers
+> an IRQ affinity notifier. In my reproducer, I registered a notifier
+> on a UART IRQ.
 
-It was mostly to avoid disturbing the status quo and to avoid concerns
-around code generation being worse with asm vs. compiler builtins, which
-came up in the v1 review.
+Which reproducer? I can't see any. If this is something that can be
+triggered easily, please share such reproducer.
 
-However, if doing the asm unconditionally is acceptable/preferred, then
-we could just go back to v1 (with a sufficiently trimmed commit message
-like I suggested in my review to address Dave's NAK).
+> 
+> > > notifier work under its descriptor lock, closing this cycle in lockdep:
+> > >
+> > >   rq->__lock -> desc->lock -> pool->lock -> p->pi_lock -> rq->__lock
+> > >
+> > > The timer PPIs have fixed affinity and no IRQ thread to wake. Give them
+> > > their own lockdep class in kvm_irq_init().
+> > 
+> > Honestly, this commit message makes no sense. What is the relationship
+> > between taking the PPI desc_lock to clear the active state and some
+> > random device IRQ changing affinity? 
+> 
+> On sched-out, KVM takes the timer PPI's desc->lock while holding
+> rq->__lock. When the UART IRQ changes affinity, the IRQ core queues
+> notifier work while holding the UART IRQ's desc->lock. Queuing the
+> work can wake a worker and take p->pi_lock.
 
-  https://lore.kernel.org/20261103060658.696994-1-martin.ankerl@gmail.com/
+Again: how are the two related? Why is the pi_lock problematic here?
+
+> 
+> The two descriptor locks share the same class (irq_desc_lock_class).
+> So lockdep combines the two paths and sees a cycle through
+> p->pi_lock back to rq->__lock. The timer PPI has fixed affinity,
+> so it can't trigger that notifier.
+> 
+> > Why is it something that needs to
+> > change in the KVM subsystem? Why aren't other GIC implementations
+> > affected?
+> > 
+> 
+> Only the GICv5 path clears the host timer PPIs' active state in
+> kvm_timer_vcpu_put(). At that point the scheduler still holds
+> rq->__lock. On earlier GICs, KVM updates the active state on
+> sched-in, after finish_lock_switch() drops rq->__lock.
+
+Why can't GICv5 be moved to the exact same model?
+
+> 
+> KVM already knows which PPIs it uses for the timers. Giving them
+> a separate lock class in kvm_irq_init() leaves all other per-CPU
+> IRQs alone.
+
+To me, this looks like papering over a more fundamental problem. What
+if we have interrupts that are not PPIs that need affinity update,
+such as (oh wait!) the doorbells?
+
+Thanks,
+
+	M.
 
 -- 
-Cheers,
-Nathan
+Without deviation from the norm, progress is not possible.
