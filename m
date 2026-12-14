@@ -1,51 +1,51 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=95.215.58.41
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=91.218.175.91
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797265879;
-	b=AN1W2tyH6Rz6Tt27Z6ozrmC3X7vK5vYCJLzpHZJAywZibR6K4ekyWnUgFbXOOHY3YXTU
-	 t5sWvnwWxAaDGTEW1IyOfx8yKRURJn4GcU8fWg3BI+v0SgoAoQLQsaVom2bgpM9VOpYj+
-	 rSJfbB3LW1y8jtZ8qPKgJ6jsSuwNl6Gri1EPJBibawJFJHtLrZTwANogdH6rQIj96KCG4
-	 5xlu896sbnUqjtZhgW4Ah62crUOyln/9xcX5afBYg8+WvdxBb8hoAer0pITpU1KX74/I+
-	 R9D6I+H6IpJmj+6OUo9XCs98yDIdm88GP1HOeWlEzsbaGP5P4L4lKZX+6z8HkJ4WVrg==
+	t=1797265887;
+	b=rvbMzkxZvRsE4h2fP3GhlWfl++jK+hm+OR5lGcjDjlA0MH+qgG+GYsCjkqQ+p+nq8zfc
+	 ZNEPuWHdjd7pEuPs5yK+fc/T+rmbkuPXTptjekobNdUdky0YyhFwD4o6C7N+BrdCXMa00
+	 TDr4DoQsIKTxVglgH4XM3dlHgXKecpTkNFC8mX47NOpEsenPOe5UTWE2Us0/ap6dFEfpr
+	 bVSjyQzXd0KrFpvhiCTM638Qc6U2sMCYHp1pokwmI0VaJRrDdqXpOz1OyClCZjmIGRos7
+	 YPmgYBQUV6RTYSwfhJthzKhJA4z7cFvbg+fDh5o/VOFP1QMENExX/T/EaDhXYEfc+1Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797265879;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797265887;
 	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
 	 X-Mizu-Trace-ID:X-Migadu-Flow:From:To:Cc:Subject:Date:Message-Id:
 	 X-Mailer:In-Reply-To:References:MIME-Version:
 	 Content-Transfer-Encoding;
-	bh=xIOYoSH3SwUaVDhDmfRaUFBV05XNDgXWvDXg7i9PQg4=;
-	b=aKhapXf6nRs/sPrznukl15kzn6J0nGyjRijUpqWtNnGbgC9hLxDoH8lzhITA1fOtWDoP
-	 efYuv85yU5tuSyjzXM14GSMMmIR5DfUgPedO6ZSs/GYFUMv7Qe6+QYoWTrUdPx2WvXa1l
-	 Qnzfcpd9tqvbeel7KzNYvavMEZGffifDJ1PGNS3B7zpSTcaj9kY5mPU4OQ0lSe5DaR4hC
-	 l+CwO8bvZzAssIcYIzfR90F7HSqmM+7RZZCyoK1+wdUD4kgMKCFIQN2p++Kmpj4uvmPv8
-	 iyBj9RAgMi9EAUhFwuAx9kBK1IE86KoHLcTboTrK1T5l1W3QBGTrSJbTLvKYj0ql9Fg==
+	bh=sEh0W1QU4eyFT/I5I24PXK0MKaugH0FVit3IHpJDE0M=;
+	b=W3/uqpRKzcX47QZH46lCUQbhKiKVH5BN2GyfW2c7FCwpfRhKiC4WqkmqwXuAsryiq6+1
+	 878acZ91gH/hM2ywF5ZVNKiJgt0usae82q+gyUQp4ePz3II3cbAxVyQqQnBAu4+gJRFUN
+	 q2dE41DfF5GM7l133CmsYbaFRM7kBwm1QsC5lGJWyz5NRlYtMaSs3kI3DX1mQqffdEzJI
+	 KbquoniZIKIZDlCcX5PruNA7mWATip698lByOo5qmhN4URmTxprgOr1YP1nzUMIsgx6uD
+	 lFGZGqpgd5OC6EB3tbp93Jl3Zzpu3DtMiyCd0zFMN5v3jqdSEuQguV1CJMojbJFLxQg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=linux.dev;
 	spf=pass smtp.mailfrom=linux.dev;
-	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=oVL3jw9j;
-	arc=none smtp.remote-ip=95.215.58.41
-Received: from mta1.migadu.com (out-41.mta1.migadu.com [95.215.58.41])
+	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=fNhm+pp5;
+	arc=none smtp.remote-ip=91.218.175.91
+Received: from mta0.migadu.com (out-91.mta0.migadu.com [91.218.175.91])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C6644606A327
-	for <linux-kernel@vger.kernel.org>; Mon, 14 Dec 2026 16:31:18 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C6644606A327
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6386E606A31D
+	for <linux-kernel@vger.kernel.org>; Mon, 14 Dec 2026 16:31:26 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6386E606A31D
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=oVL3jw9j
+	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=fNhm+pp5
 X-Envelope-To: linux-kernel@vger.kernel.org
-DKIM-Signature: a=rsa-sha256; bh=Qpi2L5J7apQ+ZS0ge33il2jfiBAnDlQ1KZdJE8xQBjE=;
+DKIM-Signature: a=rsa-sha256; bh=Mv4RHYrbrRw9JtAtqYvMAxijfs/elF2Fb0XoZ0NkfuE=;
  c=simple/simple; d=linux.dev;
  h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
- t=1797265876; v=1; x=1797870676;
- b=oVL3jw9joxY9+OYpJkJpH0V7s4woZ9EKhwmdzyHD0JN9nHLltIbNf0+milHluwLfCzTQ96jz
- c1A24HXaCCouAGQI136LhdMutcXT1Zxx4yUG6BQMpM+SQ9zyupXtc8JMnJFlt7/Z0ZWxE2sgkBh
- iuHeo7v4eotUDMDHhIbQo6Ck=
+ t=1797265884; v=1; x=1797870684;
+ b=fNhm+pp5IL2udGy02YEjd+JaO6OQvKXcYrKpQtOAaMtGXJAA4jDbBfFAopcw2ndCAzmcu3Gv
+ BA/xgO3uKdzzdAligwjN6N1rTZRF5+QzmHqlssFDQIuMV7v96iDEg3K9KpFl++din1as3mz7bLq
+ jBLS+9A7xdRutg+uihces3bU=
 X-Envelope-To: linux-kernel@vger.kernel.org
-Received: by mta11.migadu.com with ESMTPS id 96133d768ecc6ea8;
-	Mon, 14 Dec 2026 16:31:16 +0000
-X-Mizu-Trace-ID: 96133d768ecc6ea8
+Received: by mta11.migadu.com with ESMTPS id 0c3b5d4b8b3d9f29;
+	Mon, 14 Dec 2026 16:31:24 +0000
+X-Mizu-Trace-ID: 0c3b5d4b8b3d9f29
 X-Migadu-Flow: FLOW_OUT
 From: wen.yang@linux.dev
 To: Gabriele Monaco <gmonaco@redhat.com>
@@ -54,9 +54,9 @@ Cc: Nam Cao <namcao@linutronix.de>,
 	linux-trace-kernel@vger.kernel.org,
 	linux-kernel@vger.kernel.org,
 	Wen Yang <wen.yang@linux.dev>
-Subject: [PATCH v9 05/15] rv: Disarm HA timers on the storage free path
-Date: Tue, 15 Dec 2026 00:30:01 +0800
-Message-Id: <e55a9daee462611cc1261e067473edd0cfd175d3.1797263673.git.wen.yang@linux.dev>
+Subject: [PATCH v9 06/15] rv: Add KUnit tests for the storage free path
+Date: Tue, 15 Dec 2026 00:30:02 +0800
+Message-Id: <c6b197fd83a15ea83a521639066515d14c12b479.1797263673.git.wen.yang@linux.dev>
 X-Mailer: git-send-email 2.25.1
 In-Reply-To: <cover.1797263673.git.wen.yang@linux.dev>
 References: <cover.1797263673.git.wen.yang@linux.dev>
@@ -73,134 +73,180 @@ Content-Transfer-Encoding: 8bit
 
 From: Wen Yang <wen.yang@linux.dev>
 
-da_destroy_storage() cancels the HA timer before hash_del_rcu(), so a
-handler that looked the storage earlier can rearm it afterwards. The
-timer then stays queued on a storage frees a grace period later, and
-fires on freed memory. A monitor cannot close this from its own
-handlers: any cancel it issues precedes the unlink.
+A per-object HA monitor whose timer is armed through a pointer resolved
+before da_destroy_storage() outlives the storage unless the free path
+disarms it.
 
-Add da_monitor_free_hook(), called right before a storage is freed, from
-the RCU callback and from da_monitor_destroy().  HA monitors disarm the
-timer there. Replace kfree_rcu() with call_rcu() so there is a callback to
-hook.
+rv_test_rvtest_arm_after_destroy() arms after the destroy, as a
+handler that raced the unlink would; a missing disarm only shows on
+debug kernels.
 
-Use da_monitor_started() rather than da_monitoring(): a reset clears
-monitoring while a handler can still rearm the timer, and storages whose
-monitor never started have no timer set up.
+rv_test_rvtest_stale_after_reset() arms after a reset, then destroys
+the storage under an RCU read section and asserts the timer is no
+longer active.  It fails with the hooks keyed on da_monitoring().
 
-da_monitor_destroy() now ends with rcu_barrier(). Without the
-barrier a timer still armed on one of them can fire after the monitor
-is re-enabled and report a violation in the new session.
-
-Fixes: 4a24127bd6cb ("rv: Add support for per-object monitors in DA/HA")
-Reported-by: Karl Mehltretter <kmehltretter@gmail.com>
-Closes: https://lore.kernel.org/r/20261130044335.31832-1-kmehltretter@gmail.com
-Suggested-by: Gabriele Monaco <gmonaco@redhat.com>
-Reviewed-by: Gabriele Monaco <gmonaco@redhat.com>
 Signed-off-by: Wen Yang <wen.yang@linux.dev>
 ---
- include/rv/da_monitor.h | 30 +++++++++++++++++++++++++++++-
- include/rv/ha_monitor.h |  8 ++++++++
- 2 files changed, 37 insertions(+), 1 deletion(-)
+ kernel/trace/rv/rv_ha_kunit.c | 119 +++++++++++++++++++++++++++++++++-
+ 1 file changed, 117 insertions(+), 2 deletions(-)
 
-diff --git a/include/rv/da_monitor.h b/include/rv/da_monitor.h
-index e905c1c1761e..08a34e71ca83 100644
---- a/include/rv/da_monitor.h
-+++ b/include/rv/da_monitor.h
-@@ -68,6 +68,23 @@ static struct rv_monitor rv_this;
- #define da_monitor_sync_hook()
- #endif
+diff --git a/kernel/trace/rv/rv_ha_kunit.c b/kernel/trace/rv/rv_ha_kunit.c
+index a7f9f36206ff..31e98562a2cb 100644
+--- a/kernel/trace/rv/rv_ha_kunit.c
++++ b/kernel/trace/rv/rv_ha_kunit.c
+@@ -3,10 +3,14 @@
+  * KUnit tests for RV hybrid automata (HA) framework
+  */
+ #include <kunit/test.h>
++#include <linux/atomic.h>
++#include <linux/delay.h>
+ #include <linux/rv.h>
  
-+/*
-+ * da_monitor_free_hook - called right before a per-object storage is freed
-+ * @da_mon: the monitor being freed
-+ *
-+ * Runs from the RCU callback that frees the storage, or from
-+ * da_monitor_destroy() in process context, so it must not sleep:
-+ * hrtimer_cancel() is fine there, timer_delete_sync() is not.  A monitor
-+ * with a timer disarms it here: the storage is already unlinked, so no
-+ * new arming can complete, and this is the first point a reader that
-+ * resolved the storage earlier cannot race with.
-+ *
-+ * Default: no-op.
-+ */
-+#ifndef da_monitor_free_hook
-+#define da_monitor_free_hook(da_mon)
-+#endif
+ #include <rv_trace.h>
+ 
++static atomic_t rvtest_expired;
 +
- /*
-  * Type for the target id, default to int but can be overridden.
-  * A long type can work as hash table key (PER_OBJ) but will be downgraded to
-@@ -599,6 +616,15 @@ static inline monitor_target da_get_target_by_id(da_id_type id)
- 	return mon_storage->target;
+ /* rvtest: a minimal per-object HA monitor driven directly by the tests. */
+ #define MONITOR_NAME rvtest
+ #define RV_MON_TYPE RV_MON_PER_OBJ
+@@ -17,7 +21,7 @@ typedef void *monitor_target;
+ #define trace_rv_retries_error(...)	do { } while (0)
+ #define trace_event_rvtest(...)		do { } while (0)
+ #define trace_error_rvtest(...)		do { } while (0)
+-#define trace_error_env_rvtest(...)	do { } while (0)
++#define trace_error_env_rvtest(...)	atomic_inc(&rvtest_expired)
+ 
+ enum states_rvtest {
+ 	idle_rvtest,
+@@ -63,7 +67,8 @@ static const struct automaton_rvtest automaton_rvtest = {
+ 
+ #include <rv/ha_monitor.h>
+ 
+-#define RVTEST_BUDGET_NS (300ULL * NSEC_PER_MSEC)
++#define RVTEST_BUDGET_MS 300ULL
++#define RVTEST_BUDGET_NS (RVTEST_BUDGET_MS * NSEC_PER_MSEC)
+ 
+ static u64 ha_get_env(struct ha_monitor *ha_mon, enum envs_rvtest env,
+ 		      u64 time_ns)
+@@ -132,8 +137,118 @@ static void rv_test_rvtest_underflow(struct kunit *test)
+ 				       ktime_get() + NSEC_PER_SEC));
  }
  
-+static void da_kfree_cb(struct rcu_head *head)
++static void rv_test_rvtest_arm_after_destroy(struct kunit *test)
 +{
-+	struct da_monitor_storage *ms =
-+		container_of(head, struct da_monitor_storage, rcu);
++	const int id = 4242;
++	struct da_monitor *stale;
 +
-+	da_monitor_free_hook(&ms->rv.da_mon);
-+	kfree(ms);
-+}
++	atomic_set(&rvtest_expired, 0);
++	da_monitor_init();
++	rv_this.enabled = 1;
++	KUNIT_ASSERT_EQ(test, 0,
++			kunit_add_action_or_reset(test, rvtest_kunit_teardown, NULL));
 +
- /*
-  * da_destroy_storage - destroy the per-object storage
-  *
-@@ -621,7 +647,7 @@ static inline void da_destroy_storage(da_id_type id)
- 	WRITE_ONCE(mon_storage->rv.da_mon.dead, true);
- 	da_monitor_reset_hook(&mon_storage->rv.da_mon);
- 	hash_del_rcu(&mon_storage->node);
--	kfree_rcu(mon_storage, rcu);
-+	call_rcu(&mon_storage->rcu, da_kfree_cb);
- }
- 
- static void __da_monitor_reset_all(void (*reset)(struct da_monitor *))
-@@ -664,9 +690,11 @@ static inline void da_monitor_destroy(void)
- 	 * pending, we can safely assume no concurrent user.
- 	 */
- 	hash_for_each_safe(da_monitor_ht, bkt, tmp, mon_storage, node) {
-+		da_monitor_free_hook(&mon_storage->rv.da_mon);
- 		hash_del_rcu(&mon_storage->node);
- 		kfree(mon_storage);
- 	}
++	da_handle_start_run_event(id, NULL, start_rvtest);
++
++	scoped_guard(rcu) {
++		stale = da_get_monitor(id, NULL);
++		KUNIT_ASSERT_NOT_NULL(test, stale);
++
++		da_destroy_storage(id);
++		ha_start_timer_ns(to_ha_monitor(stale), clk_rvtest,
++				  RVTEST_BUDGET_NS, ha_get_ns());
++	}
++
 +	rcu_barrier();
- }
- 
- /*
-diff --git a/include/rv/ha_monitor.h b/include/rv/ha_monitor.h
-index cc5cdec66291..655c5df91350 100644
---- a/include/rv/ha_monitor.h
-+++ b/include/rv/ha_monitor.h
-@@ -29,6 +29,7 @@ static inline void ha_monitor_reset_env(struct da_monitor *da_mon);
- static inline void ha_setup_timer(struct ha_monitor *ha_mon);
- static inline bool ha_cancel_timer(struct ha_monitor *ha_mon);
- static inline void ha_cancel_timer_sync(struct ha_monitor *ha_mon);
-+static inline void ha_monitor_free_env(struct da_monitor *da_mon);
- static bool ha_monitor_handle_constraint(struct da_monitor *da_mon,
- 					 enum states curr_state,
- 					 enum events event,
-@@ -38,6 +39,7 @@ static bool ha_monitor_handle_constraint(struct da_monitor *da_mon,
- #define da_monitor_init_hook ha_monitor_init_env
- #define da_monitor_reset_hook ha_monitor_reset_env
- #define da_monitor_sync_hook() synchronize_rcu()
-+#define da_monitor_free_hook ha_monitor_free_env
- 
- #if !defined(HA_SKIP_AUTO_CLEANUP) && RV_MON_TYPE == RV_MON_PER_TASK
- /*
-@@ -575,6 +577,12 @@ static inline bool ha_cancel_timer(struct ha_monitor *ha_mon)
- static inline void ha_cancel_timer_sync(struct ha_monitor *ha_mon) { }
- #endif
- 
-+static inline void ha_monitor_free_env(struct da_monitor *da_mon)
-+{
-+	if (da_monitor_started(da_mon))
-+		ha_cancel_timer_sync(to_ha_monitor(da_mon));
++
++	/* Wait for potential delayed expiry; expect no errors reported. */
++	msleep(2 * RVTEST_BUDGET_MS);
++	KUNIT_EXPECT_EQ(test, atomic_read(&rvtest_expired), 0);
 +}
 +
- #if IS_ENABLED(CONFIG_RV_MONITORS_KUNIT_TEST)
- #ifdef RV_MON_OPS_INIT
- #undef RV_MON_OPS_INIT
++static void rv_test_rvtest_stale_after_reset(struct kunit *test)
++{
++	const int id = 4242;
++	struct ha_monitor *ha_mon;
++	struct da_monitor *da_mon;
++
++	atomic_set(&rvtest_expired, 0);
++	da_monitor_init();
++	rv_this.enabled = 1;
++	KUNIT_ASSERT_EQ(test, 0,
++			kunit_add_action_or_reset(test, rvtest_kunit_teardown, NULL));
++
++	da_handle_start_run_event(id, NULL, start_rvtest);
++
++	scoped_guard(rcu)
++		da_mon = da_get_monitor(id, NULL);
++	KUNIT_ASSERT_NOT_NULL(test, da_mon);
++	ha_mon = to_ha_monitor(da_mon);
++
++	/*
++	 * A reset clears monitoring; a handler that passed the check just
++	 * before it can still arm the timer afterwards.  Reproduce that
++	 * state and tear the storage down.
++	 */
++	da_monitor_reset(da_mon);
++	ha_start_timer_ns(ha_mon, clk_rvtest, RVTEST_BUDGET_NS, ha_get_ns());
++	KUNIT_ASSERT_TRUE(test, hrtimer_active(&ha_mon->hrtimer));
++
++	/* The RCU section keeps the storage alive while it is inspected. */
++	scoped_guard(rcu) {
++		da_destroy_storage(id);
++		KUNIT_EXPECT_FALSE(test, hrtimer_active(&ha_mon->hrtimer));
++		ha_cancel_timer_sync(ha_mon);
++	}
++
++	rcu_barrier();
++
++	/* Wait for potential delayed expiry; expect no errors reported. */
++	msleep(2 * RVTEST_BUDGET_MS);
++	KUNIT_EXPECT_EQ(test, atomic_read(&rvtest_expired), 0);
++}
++
++static void rv_test_rvtest_stale_timer(struct kunit *test)
++{
++	const int id = 4242;
++	struct ha_monitor *ha_mon;
++	struct da_monitor *da_mon;
++
++	atomic_set(&rvtest_expired, 0);
++	da_monitor_init();
++	rv_this.enabled = 1;
++	KUNIT_ASSERT_EQ(test, 0,
++			kunit_add_action_or_reset(test, rvtest_kunit_teardown, NULL));
++
++	da_handle_start_run_event(id, NULL, start_rvtest);
++
++	scoped_guard(rcu)
++		da_mon = da_get_monitor(id, NULL);
++	KUNIT_ASSERT_NOT_NULL(test, da_mon);
++	ha_mon = to_ha_monitor(da_mon);
++
++	/*
++	 * Arm a timer, then reset the clock anchor as a new session would.
++	 * The timer fires inside the new session where no invariant is
++	 * violated yet; it must not report.
++	 */
++	ha_start_timer_ns(ha_mon, clk_rvtest, RVTEST_BUDGET_NS, ha_get_ns());
++	msleep(RVTEST_BUDGET_MS / 6);
++	ha_reset_clk_ns(ha_mon, clk_rvtest, ha_get_ns());
++	msleep(RVTEST_BUDGET_MS);
++	KUNIT_EXPECT_EQ(test, atomic_read(&rvtest_expired), 0);
++
++	/* A timer armed for the current anchor must still expire. */
++	ha_start_timer_ns(ha_mon, clk_rvtest, RVTEST_BUDGET_NS, ha_get_ns());
++	msleep(2 * RVTEST_BUDGET_MS);
++	KUNIT_EXPECT_EQ(test, atomic_read(&rvtest_expired), 1);
++}
++
+ static struct kunit_case rv_ha_kunit_cases[] = {
+ 	KUNIT_CASE(rv_test_rvtest_underflow),
++	KUNIT_CASE(rv_test_rvtest_arm_after_destroy),
++	KUNIT_CASE(rv_test_rvtest_stale_after_reset),
++	KUNIT_CASE(rv_test_rvtest_stale_timer),
+ 	{}
+ };
+ 
 -- 
 2.25.1
 
