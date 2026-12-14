@@ -1,85 +1,57 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=95.215.58.85
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797262998;
-	b=fKrpEDKFaE9IPAs/p8JflC6r3458pjpeMPMxU8v66eWoqoAAECf4HVoMsEqh5/9+BqUU
-	 xfPXqbcGisrr/d0ylzwArCxg/hcOC9F6IaN5cZH1aEJF1saxNhxwalKbpvOjgRSyC2W3F
-	 CxT962+EKoddllm4jwZME3oum2yd93lisiuAxC6TMOwqitiSsyjzkbHhvCKD3PhJUpKkS
-	 e4Jt01KPCivgnHw7nDY4PPfFBNxLk/asvA5+pBq70ki5FEXGDSWKJn0Flb8Kp0D/LoRMq
-	 qCKSIxPRMCx7a0+p7AsVDgPTUcVdfRySc+PF5g60RecqPW+uaVJ0tWkzokPXYbC3x2w==
+	t=1797263019;
+	b=KZbmqE4/MrvWoDbny2VJfYF9oeFN3ir93IcXk18buBN1GUtR7Qjgtvb8rxLfn5aoSeBL
+	 L3DIkMJ3th/rGzpg3E96Ls36l3MnyLGG4CF+WhFfcLZgYv8W+gASJJeqFCOLT/p0LUj8/
+	 vlzI8UKFvXkGk91cB/+yKFEJSRuZEwoDNEa6vfn+r+CuSEATv3e1qTZoK9/z1CQv6LI0h
+	 29XG+HVPNopy6RYngDOM8vQO9vRVT7dbiIzgG88e2DwcUvk/axrjWR9daZFzf9gfsd7V4
+	 J9ZwJEXWVnvyfvv4sHh9gznn5FwzyHLGplBShNo2bn5bL6+pupMrIiovUEKiBUh+Gkg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797262998;
-	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
-	 X-Mizu-Trace-ID:X-Migadu-Flow:From:To:Cc:Subject:Date:Message-ID:
-	 X-Mailer:In-Reply-To:References:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=M6sPa76falif2rBniksiPGmxPNPpZP87BZDMYrTjgFg=;
-	b=1SZ4rbkSjgji6tEaD10O+nXDHfIsCQ185PHWIlSNLjABxAe6d7xMLjgKEcXVQkXuiele
-	 diGjKu4puFePw23O+/jZYTy+CaZ54OIZrkLn+JbDtBGulJ3wZIjDmy62CvYQY7u+eWOkG
-	 UFTWD4GEGIBlnctkQauak8UX2X5AcIpAaK99g4dYHN0vUw+I4Mx26tRF5NlcI4bNpGsFE
-	 fD/BasM4QsAnJBkfXqS5P5XLA95056lHt/MFJvLXmvCzkAK/FZO7mjgaoMYEg9BxecR6u
-	 8h+8GhIqUxVS6PYVEXs9wEsnYRg4cVvjQKWkZQVtyLwZXeM9b+SP1LEAWjiO7xjxTLw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797263019;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
+	 MIME-Version:Date;
+	bh=mEkuRxwVKE+mZag+kx0uUQaLgpCYY2qQoVWkREZWSYw=;
+	b=hL5B/73NFhVv5l4dJLWI8GJawuMcjRmziiSuOGUekGQrWrl/WqwUiLt1AzXmYQyKdcWM
+	 vyhYbnMpHhD553z3r203mAtTU+EaQVvCUf950uTYt+Mx4hODaDKiDbW/mM9f6JI80ofBt
+	 Wt/3fpIANRmeP70/57zF+fk/WSI6f5qUAwiB4IZmgZyarD/M+iLrxmh9C48kKTKXL8+nw
+	 A20dq31iwb65e71Uw1rIS3gQAhqsUgr/EstZdjqMYVOT/W6hLed/YlfHjVFCyL0kNNmiZ
+	 BQ0ZmmZy1ZizGvqHfbg7msm4J1ez9yREzVLbn+KCDdam+u3+iDAZyg6nviR9GAhfIvA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.dev;
-	spf=pass smtp.mailfrom=linux.dev;
-	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b="Z/Fg3W5A";
-	arc=none smtp.remote-ip=95.215.58.85
-Received: from mta1.migadu.com (out-85.mta1.migadu.com [95.215.58.85])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=V23L7CAh;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DAA4E606A32C
-	for <linux-kernel@vger.kernel.org>; Mon, 14 Dec 2026 15:43:17 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org DAA4E606A32C
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EE7E5606A31D;
+	Mon, 14 Dec 2026 15:43:38 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=Z/Fg3W5A
-X-Envelope-To: linux-kernel@vger.kernel.org
-DKIM-Signature: a=rsa-sha256; bh=9Us3Rl+YAiIMSCTC8lQmoWDT8QFgoZlVSPx3v5ZJyQw=;
- c=simple/simple; d=linux.dev;
- h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
- t=1797262995; v=1; x=1797867795;
- b=Z/Fg3W5AXYyD95bILN2LDmOvKBSTpttTDKZqidy+Nf+WrdQ9iWJ+KFnZTibg9+HqK4IBFXoG
- iVJqwRY15qYDHHX5rHUdkH74XUTEJXDxOp+pqee+GG4E7QduP4TNAiDgn+65g1/sHkyqMwIsnLc
- Elbv3s18juwiZYd8Na/wi4oc=
-X-Envelope-To: linux-kernel@vger.kernel.org
-Received: by mta11.migadu.com with ESMTPS id 8c6ecd2fefbc4d8e;
-	Mon, 14 Dec 2026 15:43:15 +0000
-X-Mizu-Trace-ID: 8c6ecd2fefbc4d8e
-X-Migadu-Flow: FLOW_OUT
-From: Usama Arif <usama.arif@linux.dev>
-To: David Laight <david.laight.linux@gmail.com>
-Cc: Usama Arif <usama.arif@linux.dev>,
-	tglx@kernel.org,
-	mingo@redhat.com,
-	bp@alien8.de,
-	dave.hansen@linux.intel.com,
-	x86@kernel.org,
-	kees@kernel.org,
-	peterz@infradead.org,
-	hpa@zytor.com,
-	gustavoars@kernel.org,
-	ardb@kernel.org,
-	hca@linux.ibm.com,
-	nathan@kernel.org,
-	ndesaulniers@google.com,
-	morbo@google.com,
-	justinstitt@google.com,
-	linux-hardening@vger.kernel.org,
-	llvm@lists.linux.dev,
-	linux-kernel@vger.kernel.org,
-	riel@surriel.com,
-	shakeel.butt@linux.dev,
-	kernel-team@meta.com,
-	rkeilty@meta.com,
-	atish.patra@linux.dev,
-	dgreid@meta.com
-Subject: Re: [PATCH v2 2/2] x86/kstack_erase: Use memset64() for large stack fills
-Date: Mon, 14 Dec 2026 07:43:06 -0800
-Message-ID: <20261214154307.1884525-1-usama.arif@linux.dev>
-X-Mailer: git-send-email 2.53.1
-In-Reply-To: <20261207193524.6bdda201@pumpkin>
-References: 
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=V23L7CAh
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 8B2AA1F00936;
+	Mon, 14 Dec 2026 15:43:38 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797263018;
+	bh=mEkuRxwVKE+mZag+kx0uUQaLgpCYY2qQoVWkREZWSYw=;
+	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+	b=V23L7CAh/1SO8boU26HRK5VfdONakFAl+K83GDYWnWtHauGwrpqvrsXQx0cW8sa8+
+	 dVDMK4pIxMvNdoBb9xZxZyNcNCi9yBaMBxc87yxO70NkdkYn1iNG6q5Zx+ilkPKbgT
+	 /vyqdO2laKsytmGOY8MrRY/kfySimg0G7RAWvwHQP3P8ZqJxFRaKqkH39oPubN/X+i
+	 2gm3jlvn4snU54eIGb2eCjj2c2URGnikd3L4nKEYSD/PbkROhLU4oht4MmG1W2TVBF
+	 GCAL8jKhgQSAFXGzzm/n4LM+a65v1r9NRQxfoU3pfUccmDogt5BT2uS6OAf9h878Al
+	 TSa1+YcE6bT1A==
+Message-ID: <sashiko-outbox-268909@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH v16 20/58] selftests/sched: Test the root domain rebuild
+ in deadline_bw_test
+Reply-To: sashiko-reviews@lists.linux.dev
+To: "Mathieu Desnoyers" <mathieu.desnoyers@efficios.com>
+Cc: linux-rt-devel@lists.linux.dev, tj@kernel.org, hannes@cmpxchg.org, mkoutny@suse.com, linux-kernel@vger.kernel.org
+In-Reply-To: <aaa2f53b002e852a74bb4c00d009379f11b3f35b.1797258820.git.mathieu.desnoyers@efficios.com>
+References: <cover.1797258819.git.mathieu.desnoyers@efficios.com>
+ <aaa2f53b002e852a74bb4c00d009379f11b3f35b.1797258820.git.mathieu.desnoyers@efficios.com>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -89,181 +61,173 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Date: Mon, 14 Dec 2026 15:43:38 +0000
 
-On Mon, 7 Dec 2026 19:35:24 +0000 David Laight <david.laight.linux@gmail.com> wrote:
+Thank you for your contribution! Sashiko AI review found 4 potential
+issues to consider:
+- [Medium] selftests/sched: hotplug_departed() 0-lag race and
+  asymmetric-CPU failure
+- [Low] selftests/sched: main() possible-CPU check skips suite over 1024
+  CPUs
+- [Low] selftests/sched: death_zombie_hotplug() omits mv_state[0] =3D -1
+  on error
+- [Low] selftests/sched: hotplug_sleepers() omits 0-lag wait on setup
+  error
+--
 
-> On Mon, 23 Nov 2026 09:46:39 -0800
-> Usama Arif <usama.arif@linux.dev> wrote:
-> 
-> > With KSTACK_ERASE, every return to user space poisons the part of the
-> > task stack that was used since the previous return. The generic
-> > __stackleak_poison() does that one word per loop iteration, so a syscall
-> > that went 1-2 KiB deep pays for 128-256 separate stores. On Meta hosts
-> > running many small VMs, stackleak_erase() accounts for about 1.5% of
-> > non-idle host kernel cycles.
-> > 
-> > Override __stackleak_poison() on x86-64, as s390 already does, through
-> > the hook added by commit 491a78663e03 ("stackleak: allow to specify arch
-> > specific stackleak poison function"). Fill spans larger than 512 bytes
-> > with memset64(), which is a single REP STOSQ, and keep the word loop for
-> > shorter ones, where the startup cost of REP STOSQ does not pay off. REP
-> > STOSQ starts to win at about 320 bytes on Cooper Lake and 430 bytes on
-> > Zen 5c, so on both no span gets slower.
-> 
-> I've done a whole load more benchmarking since I last commented on this code.
-> In all my tests 'rep stosq' beat the code loop (even one that writes twice
-> as fast as yours) for all lengths on all the cpu I tested provided that the
-> loop count is different from the previous value.
+commit 64d8d71fc1ed3b2f7b70fc001b21ab6e6294aca5
+Author: Mathieu Desnoyers <mathieu.desnoyers@efficios.com>
 
-Hi David,
+selftests/sched: Test the root domain rebuild in deadline_bw_test
 
-Thanks, I tried both suggestions in the kernel, in KVM guests on Zen 5c
-and Cooper Lake and on a bare-metal Cooper Lake host, averaging each
-kernel over 8 code placements.
+This commit adds eight test cases to deadline_bw_test covering root domain
+rebuild accounting and sched_setaffinity() versus sched_setattr() races,
+along with a possible-CPU limit check in main().
 
-memset64() for every length makes the short syscalls slower: getppid()
-by 7.4% and epoll_wait() with a zero timeout by 3.7% on Zen 5c, and by
-2.0% and 1.8% on Cooper Lake (2.9% and 1.7% on bare metal). The deep
-ones (futex, Unix socket, procfs) do not change. In this mix about 60%
-of returns poison only 64-128 bytes, and in the getppid() and
-epoll_wait() loops three in four erases have the same length as the one
-before, so the loop's exit is mostly predicted and 8-16 stores are
-cheaper than starting REP STOSQ.
+Link: https://github.com/jlelli/sched-deadline-tests
 
-Rounding erase_low down to 64 bytes is safe, as the words below it are
-already poison (apart from STACK_END_MAGIC on a new task's first erase,
-which needs a CMOV). But it makes the fill longer, and on Zen 5c it
-pushes those 64-128 byte spans past the 128-byte step in your numbers:
-getppid() got 20% slower than v2 (5.5% on bare-metal Cooper Lake).
-Aligning only the REP STOSQ above 512 bytes gained nothing measurable.
+> diff --git a/tools/testing/selftests/sched/deadline/deadline_bw_test.c b/=
+tools/testing/selftests/sched/deadline/deadline_bw_test.c
+> index 3463364e9b460..e73c54c7f9811 100644
+> --- a/tools/testing/selftests/sched/deadline/deadline_bw_test.c
+> +++ b/tools/testing/selftests/sched/deadline/deadline_bw_test.c
 
-So the numbers show that the current revision is best.
+[ ... ]
 
+> +static int hotplug_sleepers(void)
+> +{
+> +	int base =3D probe(NULL), after, i, ret =3D KSFT_PASS;
+> +	pid_t pid[4];
+> +
+> +	if (base < 0)
+> +		return KSFT_FAIL;
+> +	if (base < 22) {
+> +		ksft_print_msg("needs room for 22 probe tasks\n");
+> +		return KSFT_SKIP;
+> +	}
+> +	for (i =3D 0; i < 4; i++) {
+> +		mv_state[0] =3D 0;
+> +		pid[i] =3D mover(MV_ASLEEP, 30 * NSEC_PER_MSEC);
+> +		if (pid[i] < 0 || child_up("a deadline sleeper", 0)) {
+> +			while (i >=3D 0)
+> +				reap(pid[i--]);
+> +			return KSFT_FAIL;
+> +		}
+> +	}
 
-> Basically the branch misprediction cost ends up being larger than the
-> setup cost for 'rep stosq'.
-> 
-> A quick summary.
-> Ivy bridge (if anyone really cares):
-> 	Abs max 16 bytes/clock.
-> 	stosb:	0 to 3 bytes all cost ~10 clocks,
-> 		4 to 80 bytes ~90 + 1/byte.
-> 		then ~160 + 1/16 bytes for lengths (n + 0x40 + 0x10) extra
-> 		bytes cost a clock each.
-> 	stosq:	0 to 96 bytes all cost ~40 clocks.
-> 		104 to 608 ~32 + 1/8 bytes.
-> 		Larger, odd multiples of 32 are best at ~56 + 1/16 bytes
-> 		+ ~6 clocks for each extra 8 bytes.
-> 
-> Haswell (erms):
-> 	Abs max 32 bytes/clock, achieved for aligned buffers.
-> 	Misaligned writes 20 bytes/clock for all alignments and both stos[bq].
-> 	stosb is ~20 clocks faster than stosq for all lengths.
-> 	(I've no idea why, I failed to note the actual cost.)
-> 
-> Kaby Lake (7th gen):
-> 	32 bytes/clock for aligned buffers, 20 otherwise.
-> 	stosq is the same as stosb.
-> 	Lengths upto 128 bytes all cost ~40 clocks.
-> 
-> zen5:
-> 	Max 64 bytes/clock (kernel code loop can do 16).
-> 	stosq is 10 clocks slower than stosb for length 0.
-> 	0 to 127 bytes, fixed cost ~24 clocks (lengths < 8 might be cheaper).
-> 	>= 128 ~55 + 1/64 bytes, less 5 if the address and length are
-> 	both multiples of 64, plus 5 if the transfer doesn't end on a 64 byte
-> 	boundary (regardless of the start address alignment).
-> 
-> The quick summary is that 'rep stosq' wins for the first (and often
-> second) memset() of a new length.
-> For long lengths it is much faster if the destination is aligned.
-> This isn't really a FSRM (or FSRS) feature - since they refer to short
-> lengths and 'rep stosb' wins on Haswell.
-> 
-> (If anyone wants the test program I can send them a copy.)
-> 
+[Severity: Low]
+Should this error path wait for the reaped sleepers' 0-lag time before
+returning?
 
-Yes please, could you send it.
+If spawning a later sleeper fails, the already-started sleepers keep their
+30% deadline bandwidth in the housekeeping root domain until their inactive
+timers fire.  Because main() runs hp_cases[] back-to-back without rebuilding
+the root domain, the immediately following hotplug_sleeper_switched() can
+probe a skewed baseline or fail its initial CPU offline.  Adding
+sleep_ns(3 * PERIOD) before returning would match the normal teardown and
+hotplug_sleeper_switched()'s error path.
 
-Thanks,
-Usama 
+[ ... ]
 
-> For fast stack clearing you really do want do align the base address.
-> Either by using the same 'magic value' for the stack limit or rounding up
-> and ignoring that fact the the lowest word might not be cleared.
-> (You might manage to use a CMOV to avoid the stack limit, but you don't
-> really want a branch the might get mispredicted - costs 40 clocks....)
-> 
-> David
-> 
-> > 
-> > stackleak_erase() is noinstr, so make memset64() __always_inline. With
-> > KMSAN, x86 does not provide memset64() and the out-of-line lib/string.c
-> > version would be called, so KMSAN kernels keep the generic loop.
-> > 
-> > In a Zen 5c KVM guest, stackleak_erase() got 32% cheaper per return to
-> > user space (68 ns to 47 ns, scan included) over a futex, epoll, procfs
-> > and Unix socket syscall mix. Same-vCPU futex wake/wait and Unix socket
-> > sendmsg()/recvmsg() ping-pong round trips got about 6% faster.
-> > 
-> > Signed-off-by: Usama Arif <usama.arif@linux.dev>
-> > ---
-> >  arch/x86/include/asm/processor.h | 21 +++++++++++++++++++++
-> >  arch/x86/include/asm/string_64.h |  2 +-
-> >  2 files changed, 22 insertions(+), 1 deletion(-)
-> > 
-> > diff --git a/arch/x86/include/asm/processor.h b/arch/x86/include/asm/processor.h
-> > index 77488ff5eb8c7c..3d205ae8566114 100644
-> > --- a/arch/x86/include/asm/processor.h
-> > +++ b/arch/x86/include/asm/processor.h
-> > @@ -28,6 +28,7 @@ struct vm86;
-> >  #include <asm/vmxfeatures.h>
-> >  #include <asm/vdso/processor.h>
-> >  #include <asm/shstk.h>
-> > +#include <asm/string.h>
-> >  
-> >  #include <linux/personality.h>
-> >  #include <linux/cache.h>
-> > @@ -580,6 +581,26 @@ static __always_inline bool on_thread_stack(void)
-> >  			       current_stack_pointer) < THREAD_SIZE;
-> >  }
-> >  
-> > +#if defined(CONFIG_X86_64) && !defined(CONFIG_KMSAN)
-> > +#define __stackleak_poison __stackleak_poison
-> > +static __always_inline void __stackleak_poison(unsigned long erase_low,
-> > +					       unsigned long erase_high,
-> > +					       unsigned long poison)
-> > +{
-> > +	/* Short spans do not amortize the startup cost of REP STOSQ. */
-> > +	if (erase_high <= erase_low + 512) {
-> > +		while (erase_low < erase_high) {
-> > +			*(unsigned long *)erase_low = poison;
-> > +			erase_low += sizeof(unsigned long);
-> > +		}
-> > +		return;
-> > +	}
-> > +
-> > +	memset64((u64 *)erase_low, poison,
-> > +		 (erase_high - erase_low) / sizeof(u64));
-> > +}
-> > +#endif
-> > +
-> >  #ifdef CONFIG_PARAVIRT_XXL
-> >  #include <asm/paravirt.h>
-> >  #else
-> > diff --git a/arch/x86/include/asm/string_64.h b/arch/x86/include/asm/string_64.h
-> > index 2dae70c2b01465..73cc91254b1381 100644
-> > --- a/arch/x86/include/asm/string_64.h
-> > +++ b/arch/x86/include/asm/string_64.h
-> > @@ -54,7 +54,7 @@ static inline void *memset32(uint32_t *s, uint32_t v, size_t n)
-> >  }
-> >  
-> >  #define __HAVE_ARCH_MEMSET64
-> > -static inline void *memset64(uint64_t *s, uint64_t v, size_t n)
-> > +static __always_inline void *memset64(uint64_t *s, uint64_t v, size_t n)
-> >  {
-> >  	const auto s0 = s;
-> >  	asm volatile (
-> 
-> 
+> +	pid =3D mover(MV_THROTTLED, 40 * NSEC_PER_MSEC);
+> +	if (pid < 0 || child_up("a departing deadline task", 0)) {
+> +		reap(pid);
+> +		return KSFT_FAIL;
+> +	}
+> +	sleep_ns(PERIOD / 2);
+> +	/* Not asleep: its bandwidth stays until its 0-lag time. */
+> +	if (set_other(pid))
+> +		ret =3D KSFT_FAIL;
+> +	cpu =3D task_cpu_of(pid);
+> +	if (cpu < 0 || !cpu_hotpluggable(cpu)) {
+> +		cpu_set_t set;
+> +
+> +		/* Out of the class now, the task can be pinned to hp_cpu. */
+> +		cpu =3D hp_cpu;
+> +		CPU_ZERO(&set);
+> +		CPU_SET(cpu, &set);
+> +		if (sched_setaffinity(pid, sizeof(set), &set))
+> +			ret =3D KSFT_FAIL;
+> +	}
+> +	if (ret =3D=3D KSFT_PASS && cpu_online(cpu, 0)) {
+> +		ksft_print_msg("offline of CPU %d refused\n", cpu);
+> +		ret =3D KSFT_FAIL;
+> +	}
+
+[Severity: Medium]
+Can hotplug_departed() silently pass without exercising the root domain
+rebuild when CPU offline takes 50ms or more?
+
+With a 100ms PERIOD and a 50ms sleep before set_other(), at most 50ms
+remain until the task's 0-lag time.  CPU offline can easily exceed that,
+letting the inactive timer release the departing bandwidth before the
+rebuild occurs, with no elapsed-time check to skip as death_zombie_hotplug()
+does with ZOMBIE_PERIOD.
+
+Also, on asymmetric-capacity systems, base_off < 4 is only checked with
+hp_cpu offline.  If the task runs on a higher-capacity hotpluggable CPU,
+taking that CPU offline while the 40% departing bandwidth is still
+accounted can fail with -EBUSY and report KSFT_FAIL instead of KSFT_SKIP.
+
+[ ... ]
+
+> +	mv_state[0] =3D 0;
+> +	pid =3D fork_child("a deadline task that exits");
+> +	if (!pid) {
+> +		if (enter(cg_q, getpid()) || set_deadline(0, ZOMBIE_RUNTIME, ZOMBIE_PE=
+RIOD))
+> +			_exit(1);
+
+[Severity: Low]
+Should the child set mv_state[0] =3D -1 before _exit(1) here, as mover(),
+sleeper_on(), and departed_owner() do?  Leaving mv_state[0] at 0 makes
+child_up() stall for its full 5-second timeout and log "the task never
+started" instead of failing immediately.
+
+[ ... ]
+
+> @@ -4909,13 +5702,26 @@ static int read_online(int **cpus, int iso)
+> =20
+>  int main(void)
+>  {
+> -	char buf[64];
+> +	char buf[4096], *p;
+>  	cpu_set_t set;
+>  	int i, ext;
+> =20
+>  	ksft_print_header();
+>  	if (geteuid())
+>  		ksft_exit_skip("needs root\n");
+> +	/*
+> +	 * The test uses cpu_set_t, of CPU_SETSIZE CPUs. With more possible
+> +	 * CPUs, sched_getaffinity() fails with EINVAL and CPU_SET() drops
+> +	 * the CPUs beyond. The last number of the file is the highest CPU.
+> +	 */
+> +	if (read_file("/sys/devices/system/cpu/possible", buf, sizeof(buf)) ||
+> +	    strlen(buf) >=3D sizeof(buf) - 1)
+> +		ksft_exit_fail_msg("the possible CPUs cannot be read\n");
+> +	for (p =3D buf + strlen(buf); p > buf && p[-1] !=3D '-' && p[-1] !=3D '=
+,'; p--)
+> +		;
+> +	if (atoi(p) >=3D CPU_SETSIZE)
+> +		ksft_exit_skip("CPU %d is possible: a cpu_set_t holds %d CPUs\n",
+> +			       atoi(p), CPU_SETSIZE);
+
+[Severity: Low]
+Does this possible-CPU check need to skip the entire suite on systems with
+1024 or more possible CPUs?
+
+Before this patch, deadline_bw_test only called sched_setaffinity(), whose
+get_user_cpu_mask() accepts masks smaller than cpumask_size(), so all 47
+existing tests ran when possible CPUs reached 1024 and online CPUs stayed
+below it.  Only the new sched_getaffinity() calls in sleeper_on() and
+affinity_vs_setattr() hit the nr_cpu_ids check, and deadline_rebuild_test.c
+already avoids the fixed CPU_SETSIZE limit with CPU_ALLOC().
+
+Additionally, this behavioral change is not mentioned in the commit
+message, and buf is 4096 bytes here while read_online() uses a 65536-byte
+buffer for sysfs CPU lists.
+
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/cover.1797258819.gi=
+t.mathieu.desnoyers@efficios.com?part=3D20
