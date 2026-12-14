@@ -1,75 +1,76 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=198.175.65.11
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797263788;
-	b=PwbsGUMFanjX0XwtLAii7aG585sBQDkN1nFvNt6WXxZ938CQCQf5cceL0hYVnCs5D0Y0
-	 kVDpxK+5Kiiid0gqOLz/bH9Cl6ckMAk7Ve/LIoIyk7HL3Z9+XKIcIYZYxqLvg8tvNJg0m
-	 8LGGKiJ3zOhjFoZUcez/KjRZda1SHyeZWzvWEZ67bfeDTPSKsMo2nvKZZjFrUvGU2P8AM
-	 sg7SARZu1iJWEGCCgU9VPBkviyDfmonHmwVxG8yxko/YU63aHB9Dx7MZpP3WDoPVmN0bn
-	 BZ7h7/+96q7PAvqaPRhS+h1wGcpsNCoBVkvxr11vQEF0Spj35dk3zh6wEix+CBuWNnQ==
+	t=1797263803;
+	b=KPCpVfocEwvaC2M5nG5j1ypwdNBLBm1PI0WnafrZHjQU3s//HjysS7NEqroc74RqK75s
+	 Y21Kaas3g/D8UCq7zbSSzFfU0xrbZUJkSTP25NkBIoW07cQjRTW5dqCilzD6zdwsCpuQa
+	 GnqPwvDBbPXSn0CmbcPDrRhCO583FVya0XanUzVZ7YtXiMoxBNIUuBGzMFRMDESCpS+CI
+	 fdHQ1UL5mK68nt1+3N8/3L2vBHga9boRA9Lvng9nT0lslKtB5CMKQVrzTvBGCsZ9VcQJc
+	 ojDBjV9H++GiIOgYo6pWeB84w/Em/KTyX5BTQ1fY9t7HkVWFanuBidUrMTrGC87oGTQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797263788;
-	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
-	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
-	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:From:To:Cc:
-	 In-Reply-To:References:Subject:Message-Id:Date:MIME-Version:
-	 Content-Type:Content-Transfer-Encoding:X-Mailer;
-	bh=QdKb/RaMvCtd2ZHJ7+f0ml9jcIknamxpwIQDnXmyTHI=;
-	b=Gw2DtjOpCzA7PK6Tp38cDRhGAbnwy5V9JjLk9BJ8JN0t7aIzvkfMSJHKGGkug5FqyzpB
-	 m9BU5f0oqayklRjSZM7HK2PYKY5U4YlZMu9q+uTONYQ3cuzjX6bnldGiWEqoS4zzjl3qe
-	 UefBGdmVWZiWtl+z5tSy4h5Vfi2/3XTeXVR3h5oYhSTxAv4/CqDWNKyPIkFWBLZESMSxd
-	 ZicGyrJmf0LiFisEU3oPn9nUodu2apDUko2SU8yZjTX/5JSZtydPuk9cfItZBIiZlk4xh
-	 vjIdsC40tA4BWXoD50VmUQM2wrwnuhAr+uq5Dt95GkwG/F+o7hSeWDpcmgzFHXPMqCw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797263803;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=jvH8plqYzr8vBG0x3pYBwd7uShkAwqHeWWfvCaA6q5g=;
+	b=cS914sMrnUaN9rrXUHA/MvoK11qWmqPh+2HqiALClXPgjQ7TnkaK6hLasYoNneUKopIY
+	 Gyogl3k/6Q+GVYk8HwtlZBsRMZwZhk/2OIKiqQaYexTmXZ9UY1ErzefWj/iroWij2ZYvI
+	 G9AQXS7PBJRS8CZWOFdXa60ArZmRwatvCOoWDQqk72rxD64NEy8l/vijkXic71+KTxkK/
+	 8Qpotnj5ahQ0g0QLrs80xzc+PC9CSg30XMMi91i/eUwcdp39ryPO+opTgEocjMUy4RLPd
+	 vCAQU33d6Na4IZ1QFysuEhBZdrqCZsE10Izijn10nq+zh2WugA0vCVybE8qOZ7FvlBQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.intel.com;
-	spf=pass smtp.mailfrom=linux.intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=EMxDKeDZ;
-	arc=none smtp.remote-ip=198.175.65.11
-Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.11])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=GALbAnh0;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 19F1F606A31D;
-	Mon, 14 Dec 2026 15:56:26 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 19F1F606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.intel.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.intel.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 54D90606A31D
+	for <linux-kernel@vger.kernel.org>; Mon, 14 Dec 2026 15:56:43 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=EMxDKeDZ
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1797263788; x=1828799788;
-  h=from:to:cc:in-reply-to:references:subject:message-id:
-   date:mime-version:content-transfer-encoding;
-  bh=QdKb/RaMvCtd2ZHJ7+f0ml9jcIknamxpwIQDnXmyTHI=;
-  b=EMxDKeDZAtVigUenmTWHOkJ4cesiOSz3lbzdnkj06TnYtoNmv14cKnaI
-   JVsBxQOZoPtOJsxw2jogQY3OLtFMEbx8oBIAsBgZpEzMECypgH30AnJw8
-   oLWPgnYDnkXyahTxw+Kc5jTmALFb2sQ8758c1yj/xvAm1KPB+pzQMyN14
-   JzytsDHmHdsElinm+67txMlmX5WvH80rgfNvJ7H3rNsMy39SI6FGSSIKl
-   DCA9ZuZVOVQL7MrDKsUgDg7zLJ2SoCgVDWhE4xjX/Ce7nVWoUfp3hiHFq
-   3RFL+7k9SFwV7GXCjFjm/gN0D9r9nhLizoO4P5bj5qB5/wm3EWHeA1znS
-   A==;
-X-CSE-ConnectionGUID: ShOBz7uIS8yEergI7RoiXg==
-X-CSE-MsgGUID: Po62CoNoQBC406vM260+2g==
-X-IronPort-AV: E=McAfee;i="6800,10657,11996"; a="6191153"
-X-IronPort-AV: E=Sophos;i="6.29,100,1794902400"; 
-   d="scan'208";a="6191153"
-Received: from fmviesa007.fm.intel.com ([10.60.135.147])
-  by orvoesa103.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 14 Dec 2026 07:56:21 -0800
-X-CSE-ConnectionGUID: aZt35JFOT66unnIbM/jPiQ==
-X-CSE-MsgGUID: l2gWD61tRvClxeRpyWXMuw==
-X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="6.29,100,1794902400"; 
-   d="scan'208";a="16879823"
-Received: from ijarvine-mobl1.ger.corp.intel.com (HELO localhost) ([10.245.245.177])
-  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 14 Dec 2026 07:56:19 -0800
-From: =?UTF-8?q?Ilpo=20J=C3=A4rvinen?= <ilpo.jarvinen@linux.intel.com>
-To: Hans de Goede <hansg@kernel.org>, Cian Ruane <cian.ruane1@gmail.com>
-Cc: platform-driver-x86@vger.kernel.org, linux-kernel@vger.kernel.org
-In-Reply-To: <20261026131720.9885-1-cian.ruane1@gmail.com>
-References: <20261026131720.9885-1-cian.ruane1@gmail.com>
-Subject: Re: [PATCH v2] platform/x86: huawei-wmi: Add keyboard backlight
- support
-Message-Id: <179726377375.18303.12014128949621629028.b4-ty@b4>
-Date: Mon, 14 Dec 2026 17:56:13 +0200
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=GALbAnh0
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id EEAC41F01564;
+	Mon, 14 Dec 2026 15:56:31 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797263803;
+	bh=jvH8plqYzr8vBG0x3pYBwd7uShkAwqHeWWfvCaA6q5g=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=GALbAnh0R+nrI1HZ5F7r8ZrBcIrdzuZpEHxziujI5+4FGNNWsrhWUoW6DiMdBwTlk
+	 2oQCcqM/OHGeg9C1g5sVPCxfyTWvNLKGdLmzw+Y9acByQovZRXX8KNmE6ANR26GcKq
+	 4GoKHBnHIfmvHWS5DvENV78F2NqTUbsEr+g/PSMeGDznQrwKDiNtUQZ5DNDH43tV1L
+	 VvKKyIpZOzXqow48PlpTl4vaoZOhw7/Qhte8w7cuXw5uPBHHpbiivBXOkSeMsqWNrm
+	 /dTSR80A0Va1Uhe78yKmfaD2Vrlnh5nwb36i1hd2o+9DDsufVdzfr3j+q5E8WkBXNc
+	 fbA5Zw7vGxQtQ==
+Date: Mon, 14 Dec 2026 15:56:29 +0000
+From: "Lorenzo Stoakes (ARM)" <ljs@kernel.org>
+To: "Liam R. Howlett" <liam@infradead.org>
+Cc: Andrew Morton <akpm@linux-foundation.org>, 
+	Miaohe Lin <linmiaohe@huawei.com>, Naoya Horiguchi <nao.horiguchi@gmail.com>, 
+	Mike Rapoport <rppt@kernel.org>, Pasha Tatashin <pasha.tatashin@soleen.com>, 
+	Pratyush Yadav <pratyush@kernel.org>, Alexander Graf <graf@amazon.com>, 
+	David Hildenbrand <david@kernel.org>, John Hubbard <jhubbard@nvidia.com>, Peter Xu <peterx@redhat.com>, 
+	Xu Xin <xu.xin@linux.dev>, Chengming Zhou <chengming.zhou@linux.dev>, 
+	Kairui Song <kasong@tencent.com>, Barry Song <baohua@kernel.org>, Qi Zheng <qi.zheng@linux.dev>, 
+	Shakeel Butt <shakeel.butt@linux.dev>, Axel Rasmussen <axelrasmussen@google.com>, 
+	Yuanchu Xie <yuanchu@google.com>, Wei Xu <weixugc@google.com>, Baoquan He <baoquan.he@linux.dev>, 
+	Baolin Wang <baolin.wang@linux.alibaba.com>, Zi Yan <ziy@nvidia.com>, Matthew Brost <matthew.brost@intel.com>, 
+	Joshua Hahn <joshua.hahnjy@gmail.com>, Byungchul Park <byungchul@sk.com>, 
+	Gregory Price <gourry@gourry.net>, Ying Huang <ying.huang@linux.alibaba.com>, 
+	Alistair Popple <apopple@nvidia.com>, Michal Hocko <mhocko@kernel.org>, 
+	David Rientjes <rientjes@google.com>, Vlastimil Babka <vbabka@kernel.org>, 
+	Harry Yoo <harry@kernel.org>, Hao Li <hao.li@linux.dev>, Christoph Lameter <cl@gentwo.org>, 
+	Roman Gushchin <roman.gushchin@linux.dev>, Chris Li <chrisl@kernel.org>, Nhat Pham <nphamcs@gmail.com>, 
+	Youngjun Park <youngjun.park@lge.com>, Nico Pache <nico.pache@linux.dev>, 
+	Ryan Roberts <ryan.roberts@arm.com>, Dev Jain <dev.jain@arm.com>, Lance Yang <lance.yang@linux.dev>, 
+	Usama Arif <usama.arif@linux.dev>, Kiryl Shutsemau <kas@kernel.org>, 
+	Dennis Zhou <dennis@kernel.org>, Tejun Heo <tj@kernel.org>, Johannes Weiner <hannes@cmpxchg.org>, 
+	Yosry Ahmed <yosry@kernel.org>, Muchun Song <muchun.song@linux.dev>, 
+	Suren Baghdasaryan <surenb@google.com>, Pedro Falcato <pfalcato@suse.de>, Jann Horn <jannh@google.com>, 
+	Rik van Riel <riel@surriel.com>, Jason Gunthorpe <jgg@ziepe.ca>, linux-mm@kvack.org, 
+	linux-kernel@vger.kernel.org
+Subject: Re: [PATCH v2 11/13] MAINTAINERS: remove inactive THP reviewers
+Message-ID: <ayAQwiCzMafd7TLO@gremlin>
+References: <20261214-cleanup-inactive-mm-maintainers-v2-0-01225afefe67@kernel.org>
+ <20261214-cleanup-inactive-mm-maintainers-v2-11-01225afefe67@kernel.org>
+ <af5uyxglt6ls3fmo5avl3apnlvjujkv3bto552x774euy27bv3@sfftc7bhglsb>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -79,37 +80,33 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-X-Mailer: b4 0.15.2
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <af5uyxglt6ls3fmo5avl3apnlvjujkv3bto552x774euy27bv3@sfftc7bhglsb>
 
-On Mon, 26 Oct 2026 14:17:20 +0100, Cian Ruane wrote:
+On Mon, Dec 14, 2026 at 10:32:18AM -0500, Liam R. Howlett wrote:
+> On 26/12/14 10:13AM, Lorenzo Stoakes (ARM) wrote:
+> > Over the past 12 months 624 series touched the THP entry, drawing 3,696
+> > replies.
+> >
+> > Ryan Roberts - 7 replies.
+> > Liam R. Howlett - 10 replies.
+> >
+> > Remove both as reviewers.
+> >
+>
+> THP has a lot going on.  I'm still following along and periodically
+> attending the meetings on the (many) plans, but there are plenty of
+> reviewers listed and actively working on parts of this that can provide
+> insight.
 
-> The HWMI interface of the HUAWEI MateBook X Pro 2020 (MACHC-WAX9)
-> exposes the keyboard backlight through the \GLIV and \SLIV methods of
-> the WMAA dispatcher (MFID 2, SFID 6/7), with the level in byte 2 of the
-> buffer. The EC stores the level doubled, so the three levels off/low/
-> high are represented as 0, 2 and 4.
-> 
-> Register a "platform::kbd_backlight" LED class device with a maximum
-> brightness of 2 so that userspace, e.g. UPower, can control it.
-> 
-> [...]
+Ack, absolutely. You don't have to tell me how overwhelming THP can be ;)
 
-Thank you for your contribution, it has been applied to my local
-review-ilpo-next branch. Note it will show up in the public
-platform-drivers-x86/review-ilpo-next branch only once I've pushed my
-local branch there, which might take a while.
+>
+> For my entry:
+> Acked-by: Liam R. Howlett (Google) <liam@infradead.org>
 
-FYI [if applicable to your patch], as per Linus' policy change, also
-fixes are mostly routed through for-next unless the fix is for a
-commit introduced in the most recent cycle or is clearly a regression
-fix.
-
-The list of commits applied:
-[1/1] platform/x86: huawei-wmi: Add keyboard backlight support
-      commit: 9568b9489f9d7caeda2836f002da1928d65c59c9
+Thanks!
 
 --
- i.
-
+Cheers, Lorenzo
