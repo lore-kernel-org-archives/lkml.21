@@ -1,57 +1,55 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797239278;
-	b=ASDYsYayL99GDIN/H/2jx/4FVohE6zDVL4J3mP7xCc+fWRNRru1sSQEnEPjgK97rBYaO
-	 uzslt6fMNYSReWnc4E1JqV3SOjnwf43xVDt/VuQ1QyzJR15FO4hyqihLb6qCKWqUNemIs
-	 93At8K3phW+X8L/LhVQpb0Fr5jxkR8aNXMyGAzhQy/ApFmuCc1sBbmZTxd0gakr1YfwNc
-	 UoxHgXch4I0i09XfdQe63YfSChPskW1hJVuHJOQzRNy6tun0q0sOSAE3VSoKtHFjq+T+l
-	 DnDRT45jXNEBGxRRJebjKFABOYvnrzeQqTCaEqM8Drn8EHcJLLTlA+GJ4gF7cprbF1A==
+	t=1797239276;
+	b=UXLYnaQ7EtniemhM/8syvLaCg0lutD971BhonO5IhMu17quxuHjIoZrBCiJDnsofWy3/
+	 cKp67rz16Na5GLJyOPWnhPi8yZFQ6SjIPYhCQ71RIjq52DxtvKaTet4jFrrcvzFg3/mZI
+	 0J6ZS9S9uNOS4tSwkQwsGxd8++TB9gA2Mpkv27sbAEW/f7p6iWmQWz6Tn7crLd1Bd3eX/
+	 X5GB6M5mV7F2TSWqJ/uG9H4gbhW+W+XycnHcASggIDlfoanJB1XLTj8ZoTlWnWreETOtu
+	 iZUQiyW/iMyNIgsAfhyYgthD8EvsWZ2v7KpBQqyWNTTIu3jcMdWR4R72lWUsG8f5d/Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797239278;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797239276;
 	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
 	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=nVil/05EhRO2WIroDuZrt1Ja9YJf6EskuTcOVvzJuKE=;
-	b=CN+TMrWhgVmCcBiyDAxZaGgJbHY1iCjyai01xDZhEA0MVLlqD/aM8zsuOhCskOiH5/RL
-	 30uULnN5Ugrodd9bGGeG1dt7liC32QHGUBeiHMkb8nMuww8CXIt3j6SnvBmdixmbBIeqM
-	 dJ/ndoEQ9eEgt5oaxN4gKS5FjMVrMD1teO1oRfMhKcKPnF2Zl2dl8aaHPMXIAMizFpxuH
-	 n6tXYIHzRb1W0ug4pOwYDI11CuK7Wj/6y+Y+Ekq3GC4/lAY/Igs9J5zYdZv/jZUCFkjtq
-	 lDjxHHJw93b6XWBAXrXKdJqWH/CC7cM3zJ4mfrca7y5zJZRUH61cM+EtYx087GoteeA==
+	bh=CJoMu3veZRSc75yt1oCKNBZvw8BXjqXvB0W8jko0QXk=;
+	b=LBi/VXdCfOZTB2QuAP7xPOnJr64avJcV6DPlYSXT9/ea7zdCGMhwhZ1oElOeXGWQ3Cgz
+	 MVdOke82EpbDNuvofQZ3HtMssSkXlFMPh9aM/p1trrP95vRy0iHH9OrdC4e6K2qzx/ykx
+	 45YRy52hrjN8v7o43lUK3OCrDWtjyFrVLPM+kpEwDH8uNmBeAZ9wRPTqbklHxkdqdmr63
+	 AUlzq1FkkjVc05YbjqzAGvVaNHHMPQH0XMzA6/kBQz5WSWErpvq+EC+mW5EW7fMZ3Z0C7
+	 U+91Sz43Y3Ye3gDkPaLnHlHXG3QScyxOEgE2dbj5I6V63WOjFmwf4ri3OjMtIydrK0Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Sy0xbJNU;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Etg099I2;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F1C90606D21F;
-	Mon, 14 Dec 2026 09:07:57 +0000 (UTC)
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Sy0xbJNU
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 930A61F01D5D;
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 88DA4606BF46;
 	Mon, 14 Dec 2026 09:07:56 +0000 (UTC)
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Etg099I2
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id C51761F0157E;
+	Mon, 14 Dec 2026 09:07:55 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797239277;
-	bh=nVil/05EhRO2WIroDuZrt1Ja9YJf6EskuTcOVvzJuKE=;
+	s=k20260515; t=1797239276;
+	bh=CJoMu3veZRSc75yt1oCKNBZvw8BXjqXvB0W8jko0QXk=;
 	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=Sy0xbJNUN+KjQp9dK7HP2RtE+ivZ6uvt9SIMT5B9eUEx1JrdElvHUqJu9kVRk7FO8
-	 /ZHsBV86O59v5CchN1vzseL48mwn8zFLxMTdP9wcM9eeWcwsXvbcypKRkpOECPyrhY
-	 W1X1o6weLw93y1tiXApAE9QRdhgtXBE7LhahBYNhZ5WBkeSEc7P7hen8p8W2VagfuW
-	 85EiP2ftthFxf1y13h+ibzFp2SpuzvLXVpGaVh+YWkpVM16X4BDZxvLQQ0aOaJZO4H
-	 BCOg1wh4GPMXn6eGaNHVw+UqmNRQyrIJojqBHGtGyGqojugHePpS0Vqi0rCvVUtSnV
-	 hgQo4dcqU9cjQ==
-Date: Mon, 14 Dec 2026 10:07:54 +0100
+	b=Etg099I2eVC40owRZ36sR3TD6VceMiMg+krd+TBnZRUd2vMjZkw1qwZDQPsaBd8DV
+	 2k0Tsk/j54W00FpfWZ2hnH8TFQN0/L2f4pur6eGjiOTc9JwBnW2Trv3xkz5rNBFpjs
+	 CEiotn60OoXvp/fhlCUPySvV9BXt/7ER43gjTSBZGe/drvqfzQcY87tX8bMq+22JyN
+	 SBFKFnSi5Jc4S1LuldOUYkg6b5QCEs0RriRvmXY6d8lavdjSiNxdCSFrmM4LGgOlak
+	 Pdx/t9aBEVml7/cofsBYGoyhE3WBKq0Lp5A/W1bl/iNvAitEf6gUJ7Uz4U2mxAit6E
+	 1ThWJAu0DJeRA==
+Date: Mon, 14 Dec 2026 10:07:53 +0100
 From: Krzysztof Kozlowski <krzk@kernel.org>
 To: Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>
-Cc: netdev@vger.kernel.org, Jakub Kicinski <kuba@kernel.org>, 
-	stable@vger.kernel.org, linux-renesas-soc@vger.kernel.org, 
-	Paul Barker <paul@pbarker.dev>, Claudiu Beznea <claudiu.beznea.uj@bp.renesas.com>, 
-	Sergey Shtylyov <s.shtylyov@omp.ru>, Eric Dumazet <edumazet@kernel.org>, linux-kernel@vger.kernel.org, 
-	Niklas =?utf-8?Q?S=C3=B6derlund?= <niklas.soderlund@ragnatech.se>, "David S. Miller" <davem@davemloft.net>, 
-	Paolo Abeni <pabeni@redhat.com>, Andrew Lunn <andrew+netdev@lunn.ch>
-Subject: Re: [PATCH net] net: ravb: request the IRQ after driver state is
- ready
-Message-ID: <20261214-notorious-pumpkin-pig-b9a185@quoll>
-References: <20261211192045.2237063-1-yuanfuxie@stu.pku.edu.cn>
+Cc: davem@davemloft.net, kees@kernel.org, kuba@kernel.org, 
+	rosenp@gmail.com, stable@vger.kernel.org, edumazet@kernel.org, 
+	andrew+netdev@lunn.ch, netdev@vger.kernel.org, horms@kernel.org, pabeni@redhat.com, 
+	linuxppc-dev@lists.ozlabs.org, linux-kernel@vger.kernel.org, maxime.chevallier@bootlin.com
+Subject: Re: [PATCH net] net: ucc_geth: init priv fields before
+ register_netdev
+Message-ID: <20261214-aggressive-golden-bandicoot-ea69a4@quoll>
+References: <20261212041819.2913099-1-yuanfuxie@stu.pku.edu.cn>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -63,88 +61,76 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset=utf-8
 Content-Disposition: inline
-In-Reply-To: <20261211192045.2237063-1-yuanfuxie@stu.pku.edu.cn>
+In-Reply-To: <20261212041819.2913099-1-yuanfuxie@stu.pku.edu.cn>
 
 
-On Sat, 12 Dec 2026 03:20:44 +0800, Yuanfu Xie wrote:
-> ravb_probe() calls ravb_setup_irqs() at
-> drivers/net/ethernet/renesas/ravb_main.c:3060.  That registers
-> ravb_interrupt() with IRQF_SHARED (:2940, :2948).  priv->addr is
-> assigned at :3091, priv->lock is initialized at :3100 and
-> priv->ts_skb_list at :3143, so an interrupt on the shared line can run
-> the handler before any of them is ready.  The natural window is only
-> the short interval between the IRQ request and those initializations;
-> the test widened that interval deliberately to make it deterministic.
+On Sat, 12 Dec 2026 12:18:17 +0800, Yuanfu Xie wrote:
+> ucc_geth_probe() publishes the netdevice with devm_register_netdev(),
+> which releases RTNL before returning, and only afterwards assigns
+> ugeth->ug_info, ugeth->dev, ugeth->ndev and ugeth->node.  ugeth comes
+> from devm_alloc_etherdev(), whose private area is zero-initialized, so
+> between the registration and the assignments ugeth->ug_info is NULL
+> while the device is globally visible and usable by name.
 > 
-> The handler's early-out is !pm_runtime_active() (:1270).  A device
-> starts with disable_depth == 1 (drivers/base/power/runtime.c:1864) and
-> pm_runtime_active() is true while disable_depth is non-zero
-> (include/linux/pm_runtime.h:170-171), so the guard lets the handler
-> through.  The handler then takes the zeroed priv->lock (:1273) and reads
-> ISS through ravb_read() -> ioread32(priv->addr + ISS) with priv->addr
-> still NULL (ravb.h:1175).  In the test kernel below, which uses the
-> generic iomap path, that read warns and returns 0xffffffff; the
-> all-ones status then reaches ravb_timestamp_interrupt() (:1247) and
-> ravb_get_tx_tstamp() (:721), which walks the never initialized
-> priv->ts_skb_list (:741) and dereferences NULL:
+> During that window an ethtool rings read (ETHTOOL_GRINGPARAM over
+> SIOCETHTOOL, or ETHTOOL_MSG_RINGS_GET over netlink; neither requires
+> CAP_NET_ADMIN) reaches uec_get_ringparam(), which dereferences
+> ug_info->bdRingLenRx[0] with ug_info == NULL:
 > 
->   BUG: KASAN: null-ptr-deref in ravb_timestamp_interrupt+0x239/0x3a0 [ravb]
->   Read of size 8 at addr 0000000000000000 by task repro/82
+>   BUG: KASAN: null-ptr-deref in uec_get_ringparam+0x72/0xe0 [ucc_geth_driver]
+>   Read of size 2 at addr 00000000000001a8 by task trigger/77
+>   CPU: 1 UID: 0 PID: 77 Comm: trigger
 >   Call Trace:
->    <IRQ>
->    ravb_timestamp_interrupt+0x239/0x3a0 [ravb]
->    ravb_interrupt+0x13b/0x1e0 [ravb]
->    __handle_irq_event_percpu+0x115/0x430
->    handle_irq_event+0x59/0xc0
->    handle_simple_irq+0xdf/0x100
->    </IRQ>
->   BUG: kernel NULL pointer dereference, address: 0000000000000000
->   Oops: Oops: 0000 [#1] SMP KASAN NOPTI
->   RIP: 0010:ravb_timestamp_interrupt+0x239/0x3a0 [ravb]
->   CR2: 0000000000000000
+>    <TASK>
+>    kasan_report+0x96/0xd0
+>    uec_get_ringparam+0x72/0xe0 [ucc_geth_driver]
+>    dev_ethtool_locked+0x735/0x3a30
+>    dev_ethtool+0x5c6/0x710
+>    dev_ioctl+0x1a5/0x7a0
+>    sock_do_ioctl+0x147/0x190
+>    sock_ioctl+0x2f6/0x410
+>    __x64_sys_ioctl+0xc6/0x110
+>    do_syscall_64+0x116/0x5f0
+>   </TASK>
 > 
-> On R-Car hardware ioread32() is a direct read of priv->addr + ISS, so
-> the same path faults at that read.
+> The crash happens while the trigger holds RTNL, so networking
+> configuration also hangs afterwards.  The ndo_open path cannot reach
+> the uninitialized fields before the MAC is written, because
+> eth_validate_addr() rejects the all-zero address; after
+> of_get_ethdev_address() writes the MAC only a few instructions remain
+> before the assignments.
 > 
-> Found by a static analysis of probe() ordering in this driver.  The
-> test used loadable modules and did not modify the driver or the rest of
-> the kernel.
+> Fix this by moving the four assignments before devm_register_netdev().
+> All right-hand sides (ug_info, device, dev, np) are already available
+> at that point, and no failure or remove path depends on the fields
+> staying NULL until after registration.
 > 
-> Move ravb_setup_irqs() after netif_napi_add() and before
-> register_netdev(), so priv->addr, priv->lock, priv->ts_skb_list and both
-> NAPI instances are ready before the handler can run.  A failure now
-> goes to out_napi_del, which undoes the NAPI registrations, the MDIO bus
-> and the coherent descriptor memory exactly like the existing
-> register_netdev() failure path.  INIT_LIST_HEAD(&priv->ts_skb_list)
-> moves next to spin_lock_init() so the list is initialized with the
-> lock.
+> Found by a static analysis of probe() ordering in network drivers.
 > 
-> Fixes: 32f012b8c01c ("net: ravb: Move getting/requesting IRQs in the probe() method")
+> Fixes: ce973b141dfa ("[PATCH] Freescale QE UCC gigabit ethernet driver")
 > Cc: stable@vger.kernel.org
 > Signed-off-by: Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>
 > ---
-> Tested on Linux 7.4-rc6 (292ac9b693fa) with KASAN, lockdep and
-> DEBUG_SPINLOCK, using an unmodified out-of-tree build of ravb and the
-> fixed build.  The test used loadable modules and did not modify the
-> driver or the rest of the kernel:
+> Tested on the shared x86 forensic kernel (Linux v7.3, KASAN + LOCKDEP).  The
+> window is only a few instructions wide, so a kprobe module (included with the
+> private reproducer) delays the return of register_netdev() by 1500 ms to
+> widen it, and the device is a synthetic platform_device whose OF node matches
+> the driver, built out-of-tree with a compat shim for the PPC big-endian
+> accessors; the driver sources were byte-identical copies of v7.3
+> (ucc_geth.c 4a56c99477e4..., ucc_geth_ethtool.c c69d4aa1aa83...,
+> ucc_geth.h 5fe120ab851d..., each identical to master b83b037f934e).  Before
+> the patch, 3 out of 3 runs hit "BUG: KASAN: null-ptr-deref in
+> uec_get_ringparam [ucc_geth_driver]"; after the patch, the same trigger
+> produced no crash over 10000 ETHTOOL_GRINGPARAM rounds in the same widened
+> window.  A further unpatched run in which the trigger dropped to uid/gid
+> 65534 immediately before the ioctl hit the same report, with UID: 65534
+> in the KASAN header (the ioctl itself needs no CAP_NET_ADMIN).
+> Also builds clean on PPC32 (v7.3, four builds, no new warnings).
+> On current master the patch was verified with git am and checkpatch only.
 > 
-> - Unpatched: the report above appeared in 5 of 5 boots (19, 20 and the
->   earlier runs 07-09).
-> - Patched: no report in 1 of 1 boot (18), and probe completed and
->   printed the base address.
-> - Module build with W=1 and with default options: no new warnings.
->   checkpatch.pl --strict is clean apart from the expected Missing
->   Signed-off-by on this unsigned draft.  The patch applies to master
->   b3b75d4f18c4, and the ordering is unchanged from 7.4-rc6 to master.
-> - Normal traffic was not exercised: the test used a simulated device.
->   With CONFIG_DEBUG_SHIRQ the probe error path replays the handler after
->   free_netdev(); that is a separate pre-existing devres ordering problem,
->   and the negative control above covers only the success path.
-> 
-> A reproducer is available privately on request.
-> ---
->  drivers/net/ethernet/renesas/ravb_main.c | 12 +++++-------
->  1 file changed, 5 insertions(+), 7 deletions(-)
+> A reproducer for this issue can be provided privately on request.
+>  drivers/net/ethernet/freescale/ucc_geth.c | 10 +++++-----
+>  1 file changed, 5 insertions(+), 5 deletions(-)
 > 
 
 You sent multiple independent patches, to multiple independent
