@@ -1,68 +1,55 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797280114;
-	b=HndCElxQCod76KNYKiKI9sbu8twNtpIIIY3EgY2SwnLfVbaSwgL5UDL27kfnN6DyLW1E
-	 R41XP4XIFxAPVYv7IoBDgAweWNtrAV7FllBWrXI1u68HJ7coVEwf/H4tkVkefsCTjVUCE
-	 QJEBPLMDCB/NCfCCiehlLP/t++TxizocTYe1wTGC24gxe95P35lprtNdWLGwQnohFRcne
-	 89vnyyT3I0ZHX19JD+a0z1kJlVQzixbmCwzq2FuipUP0mpkffbGY7U5wBKFMAie1LlXDt
-	 hBoZO01yFfcfFU8JyGoDB8bRYFn05w/lafn4iu0SHce9IZxeN9mVs6x5UDKgpaz8LIw==
+	t=1797280133;
+	b=JsFk2xblB6/Z0JLYHc9hJtPoOD3nsZd/+WiCHNGbkCmTB5i85iBBTGzi8BVGqPVp4cyh
+	 j1bwIHix8sYhuqJa1DX4r3Y2kvkGGp/aPjPe2Qf5fQEpw0TonBiMKynaKoNgBV7T4vV7P
+	 XfFCuc8AE3jODobqf58BQPgQfzKsm6/YLGMvuepesbIoEcFcG/MWh9enAyqVYPen46Hv9
+	 uXKGeLkglBiaoGvwqmiLnW4jpkb7DISu7tuZCTu5XnTvalVNv8SbowLn8dXz3vxFTpq1z
+	 B+CqHBUqMA0+DR31HD1Zg/IYVJUkXW54fY8Ta/xqtM75iS2zOmxyM0rWeYVre5ngCdA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797280114;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=P7AMH9kk6UxXBY5plh5LU7KO8hi97/s57Aq0u+QO5F8=;
-	b=yGBkXRSyagfop6HV58nZ8cKqjeutdb9LxzhMxS+AyTLuda8jLnWG8M1R6AEUsdyQO/zo
-	 NRTFyX+g4jsPtpPlIbU6xTsvUUVj31FTk6aT2EORvWdYFJbiNkJZNwPDvAn5ppqu/ss8U
-	 kRxnjqYFeTe+Lo2yEI+tKVrI1yBzV1L1jrSBg2VlE/TJ2n04IDBPuYAEhkQUBMyDfN/m0
-	 BiOvG6o6l/FM5WE0fpCUwvVzTTXsE+CdWmdxCLuq6TIo2ON6r1tuZ3aWeUVyGgac9bIIl
-	 FbqtYIFJ2tPI9FU/ijGKLN5njrS+eSfASkVcZFnWp+Gwz159Sh7fi01sXQS5onDV7uQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797280133;
+	h=Received:DKIM-Signature:Received:X-Forwarded-Encrypted:
+	 X-Gm-Message-State:X-Received:MIME-Version:References:In-Reply-To:
+	 From:Date:X-Gmail-Original-Message-ID:X-Gm-Features:Message-ID:
+	 Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
+	bh=p5C2AUbJEFHPig4kZEX+V45zCRD1QYyBPxcGkH9v0i4=;
+	b=z6X1niMW87QDCKynHpyAxFamvmRMSBecv+EOLZz/M7Lf0BEYtjk+rUhTP000sIKV1m0s
+	 c6lMYYNVQomiIP9Ww5kGh/PMterYSRM/gGV6zPNeXQ53UHPtwam+dFn19lN5HruF6CACx
+	 ftRt7FGDZRMVVgqNoXBr2vTA7vuxPyfZnN6Kk7W7BZcwBB0t2abIIXFaum3+K7D90sI4w
+	 XW9QvjHs/8SDFC9USwVnKCnNyAj0PL37+p+M5rvRrphbxoe1Zvhrom+vBc279TjXv7ThH
+	 KzogJba2daWosGS0w/JVgXJFwXB0eWFyNpKEnUSYb9xgHPyr1PO+jfLJXDBj0WXkQhw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=LbqSA1bA;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ioEN4nb2;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with UTF8SMTPS id 565DF606A33C;
-	Mon, 14 Dec 2026 20:28:34 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 09DC0606A690
+	for <linux-kernel@vger.kernel.org>; Mon, 14 Dec 2026 20:28:52 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=LbqSA1bA
-Received: by smtp.kernel.org (Postfix) with UTF8SMTPSA id 607631F00936;
-	Mon, 14 Dec 2026 20:28:33 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ioEN4nb2
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id A2F241F01573
+	for <linux-kernel@vger.kernel.org>; Mon, 14 Dec 2026 20:28:52 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797280113;
-	bh=P7AMH9kk6UxXBY5plh5LU7KO8hi97/s57Aq0u+QO5F8=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=LbqSA1bAApU1pVbLGMHCJ7TIFzwGoMJP40Q1/k0YEegS8lFUZN2plwRwbR/QMS7UZ
-	 uAqJ6ZFEVvCx0wqWGbBesGIBUxui9ZJa0a+bhG0rKLQ7rGhps+eQkLMQRt43L580xu
-	 6u0E8T9fMM6YOzANGNg/s4hNiMqbqGu9M/Cl/zdHOLL5wYADc8972N398DHz4PAoR9
-	 QFPzhv/hXycY5hAcGkmkfzq/u6xVltDrBZvjbK1nijzBfLz4hx65U5o9268ZwXk7Xx
-	 ty7Sfa72vENRMSXOBD0ZUka029vLiEzCNTFSQ7pR5G6mzyFfam11kSoIuN8QaniHVx
-	 dwnUllmOLHO1g==
-Date: Mon, 14 Dec 2026 22:28:30 +0200
-From: Jarkko Sakkinen <jarkko@kernel.org>
-To: Eric Biggers <ebiggers@kernel.org>
-Cc: Lukas Wunner <lukas@wunner.de>, keyrings@vger.kernel.org,
-	linux-crypto@vger.kernel.org, linux-kernel@vger.kernel.org,
-	linux-security-module@vger.kernel.org,
-	David Howells <dhowells@redhat.com>,
-	"David S. Miller" <davem@davemloft.net>,
-	Herbert Xu <herbert@gondor.apana.org.au>,
-	Ignat Korchagin <ignat@linux.win>, James Morris <jmorris@namei.org>,
-	Marek =?iso-8859-1?Q?Beh=FAn?= <kabel@kernel.org>,
-	Paul Moore <paul@paul-moore.com>,
-	"Serge E. Hallyn" <serge@hallyn.com>
-Subject: Re: [PATCH v3] KEYS: keyctl: Introduce optional
- CONFIG_ASYMMETRIC_KEY_PKEY
-Message-ID: <ayBRbqb_k8bGXZ9M@kernel.org>
-References: <20261212232652.4115402-1-jarkko@kernel.org>
- <ax5wT1ZmN5pjNR4C@wunner.de>
- <20261214032500.GA2112@sol>
- <ax-9I9cPMVvCongk@wunner.de>
- <ax_QxYVfp_QHNDsK@kernel.org>
- <ax_gwCCvOy5kjH6m@kernel.org>
- <ax_hkSfSC88nnMyL@kernel.org>
- <20261214194105.GB39885@google.com>
+	s=k20260515; t=1797280132;
+	bh=p5C2AUbJEFHPig4kZEX+V45zCRD1QYyBPxcGkH9v0i4=;
+	h=References:In-Reply-To:From:Date:Subject:To:Cc;
+	b=ioEN4nb2Qy+roOs8XeRTPEhnbjwMzFFXs+P38w5YI/y8FabGAL7hm46ji8x6l/tm+
+	 ZhssV9YzNpmGJjSHz6zmih76PvRQhLmxWcA9pXeD6R0x7pzyZuSXlYgG+g8VREKfNc
+	 EkSFpJrtuuEPrL4soFhgnoGuZi3xgcS7RUbzQUez6Qntwppp7WRbjvI+iM5Wka9Sq9
+	 npzGyBfTvSnVTJZqZ5J5yKgsLRW1sBlnupm7IJXDqDz9PyxG+YIFO0DfcTDvIC1j22
+	 l/bp7U+6GnxWMZ7kTMNX3osbaVzd8VPVAF7367uSfC3WRE8lI/XTJPDMCJjA26/qJa
+	 CJoH9cTeMK56Q==
+Received: by mail-lf1-f52.google.com with SMTP id 2adb3069b0e04-5c37939f91fso423377e87.0
+        for <linux-kernel@vger.kernel.org>; Mon, 14 Dec 2026 12:28:52 -0800 (PST)
+X-Forwarded-Encrypted: i=1; AL+hErGd/qSSWUqczLETtlKxpGVgLNzTlWDUMGVyR3qfT+jx6AJxJmDNJyjuiiyY/XDwnvSSAC6IKppOLPBHX1w=@vger.kernel.org
+X-Gm-Message-State: AB4q+uFaRymXXo0BzGWuSopUKhFsNGVO3GvwMXGGZrGH9CfEOpJ670ji
+	zqTk4n/c1RJLw0H2b1quSXs/JVhytjuJ5cKJpYS0TriPJa8DPuIKAkT/XPUKm/7KZ92/zq6+80E
+	rAoUr2Y9SJfrzn6bJIFhN0g7+xN2LuCI=
+X-Received: by 2002:a05:6512:407:b0:5c1:4ef6:ac11 with SMTP id
+ 2adb3069b0e04-5c53ef3d774mr28766e87.42.1797280131421; Mon, 14 Dec 2026
+ 12:28:51 -0800 (PST)
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -72,49 +59,40 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261214194105.GB39885@google.com>
+References: <20261210182619.377618-1-pmazzini@gmail.com> <CAD++jL=C5ygECzaQ=VK8OTpnDt+dtjvw=FnzpOP0YuzDn6jvTw@mail.gmail.com>
+ <20261213173918.1574091-1-sashal@kernel.org> <20261213202551.3974476-1-sashal@kernel.org>
+In-Reply-To: <20261213202551.3974476-1-sashal@kernel.org>
+From: Linus Walleij <linusw@kernel.org>
+Date: Mon, 14 Dec 2026 21:28:37 +0100
+X-Gmail-Original-Message-ID: <CAD++jLnQqLZ9XFoYGCq=cDpJpFWZjFW0Yczs2zixvT_cZObZAw@mail.gmail.com>
+X-Gm-Features: Aa3M54roSot1c9yoCM64_SgOxeO1z3Od27FJxnWeSQZiKhyIOEmCveoeJ5T5Lco
+Message-ID: <CAD++jLnQqLZ9XFoYGCq=cDpJpFWZjFW0Yczs2zixvT_cZObZAw@mail.gmail.com>
+Subject: Re: [PATCH RESEND v5 0/3] pinctrl: sunxi: number the IRQ banks from
+ the first one that has IRQs
+To: Sasha Levin <sashal@kernel.org>
+Cc: Pablo Mazzini <pmazzini@gmail.com>, Han Gao <gaohan@iscas.ac.cn>, 
+	Chen-Yu Tsai <wens@kernel.org>, Jernej Skrabec <jernej.skrabec@gmail.com>, 
+	Samuel Holland <samuel@sholland.org>, Andre Przywara <andre.przywara@arm.com>, 
+	"Alastair D'Silva" <alastair@d-silva.org>, Norman Herms <dockseed@proton.me>, Rob Herring <robh@kernel.org>, 
+	Krzysztof Kozlowski <krzk+dt@kernel.org>, Conor Dooley <conor+dt@kernel.org>, 
+	Mark Brown <broonie@kernel.org>, devicetree@vger.kernel.org, 
+	linux-arm-kernel@lists.infradead.org, linux-gpio@vger.kernel.org, 
+	linux-kernel@vger.kernel.org, linux-sunxi@lists.linux.dev, 
+	linux-next@vger.kernel.org
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
 
-On Mon, Dec 14, 2026 at 07:41:05PM +0000, Eric Biggers wrote:
-> On Mon, Dec 14, 2026 at 02:31:13PM +0200, Jarkko Sakkinen wrote:
-> > > One possibility:
-> > > 
-> > > 1. A kernel-command line option for asymmetric pkey operations.
-> > >    This would be default off.
-> > > 2. Invert the current kconfig option as default on.
-> > > 
-> > > We are not living a perfect world so I just throw this, and see what
-> > > you think of it (non-opionated take).
-> > 
-> > I mean this would great for e.g., kernel bugzilla.
-> > 
-> > Being too far-ended with this might cause problems and unnecessary
-> > stress and pressure.
-> 
-> I recommend proceeding with the current patch.  Backwards compatibility
-> for 'make olddefconfig' is "nice to have" but never guaranteed, and we
-> shouldn't let it get in the way of fixing a bad default like this.
-> Distros will see the new option and decide whether to enable it or not,
-> like any other new option.  The help text explicitly mentions iwd needs
-> it, so it should be clear.
-> 
-> Having to start providing a command-line option to enable iwd support
-> would actually be more disruptive, as then distros supporting iwd would
-> have to start adding that option to their kernel-command line, as
-> opposed to simply changing their kconfig which is a thing they are used
-> to doing.
-> 
-> What I would suggest though is to follow-up with hardening similar to
-> what AF_ALG has now.  This case is actually easier than AF_ALG, since
-> the only real user of KEYCTL_PKEY_* is iwd which has CAP_NET_ADMIN in
-> the initial user namespace.  So the kernel could make KEYCTL_PKEY_*
-> require CAP_NET_ADMIN in the initial user namespace by default, which
-> could be controlled by a keyctl_pkey_restrict sysctl.
+On Sun, Dec 13, 2026 at 9:25=E2=80=AFPM Sasha Levin <sashal@kernel.org> wro=
+te:
 
-Hey, I like this idea, thanks for the suggestion.
 
-> 
-> - Eric
+> One more thing in that merge: allwinner,sun55i-a523-pinctrl.yaml still
+> has the conflict markers in it. Under input-debounce:
 
-Br, Jarkko
+I did a classic: resolved the first conflict and forgot to check if
+there were more of them.
+
+Fixed it up now.
+
+Yours,
+Linus Walleij
