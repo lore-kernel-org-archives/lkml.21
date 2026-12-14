@@ -1,52 +1,52 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=113.46.200.221
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=113.46.200.217
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797252951;
-	b=Fd8KcvrZGx4QwgOMCi46x/uaK14j/sYFl2AiAK2T5R3CFEpVu5PpBJsCb14SX75XnsRn
-	 mzdnOQS6tSKudyGKbLVuWKytCjcGbc9gUAmLgFQCtL3Cb6qWiUrUOreEAzEmq6XVp89rH
-	 TE26pTxRXgIWRKqZ4Yany59dl3cympy5KQIURQ1/vKeogDvpgIht83RxkfH/XvrxiAyof
-	 leDeSw2BrREeZOQV30SpyT1qqVQ4sVxzZQFHk7qJ7YidVlCYWBEiZT2KbkpkIYmeU5Yyt
-	 eKokEyxLWzj2syWXse0JUQd4qiSZgoYwhDZIS5udndi0U9bQ8cpJilfGoFT6jBsQQdg==
+	t=1797252946;
+	b=EVO6w/CVFSCga357s9Us92xZ72XvFbqm/QSSMCSRh6imqKCk9IlskUA0Fb8azAzsCLqs
+	 m6yD1qsyXEnSjmizg7zO0wlp/CG6oHrmTbc0CUH+sz+TqJIYQ8yT2PTY4NNPpLvoORsZ6
+	 guoR8IapKwM0KHo8Wobg6wQeH2DSr7Yfj0R2VYDUJBxUNlR8CRmcK6wJaZ0b/Cfzh/4C0
+	 xERi4gXNDH6fHUfAeyD2Ot3NDSuUymrstuMCsz2SLKgEu0DELcVVpVzqeSeFqFxPSfAYh
+	 UD2PIuSy2xCmYk2k1y+1L+s8+4ckM6kmg1J3mqowWC0AK1RIbKRemAm55Jjyy+5Dl+A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797252951;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797252946;
 	h=DMARC-Filter:dkim-signature:Received:Received:Received:From:To:CC:
 	 Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
 	 Content-Transfer-Encoding:Content-Type:X-Originating-IP:
 	 X-ClientProxiedBy;
-	bh=i9s097le7X7o/p7l1897rpsdIffDhBF9pAtnPpoLcvE=;
-	b=O41ijv4kMfsHHK9NaY3dY+0gemF8UwCX493U5XWbR91Flk0FBzZLq1oI2MR9mQPvZJai
-	 ryztrwl+TaxnrbICN1QZZWAH+Wo5cQ6MTFUbyUT6prIMZ1uVod0hyWWf42DASPj5tO1EQ
-	 LHqbC//XYqlU54nasFBJPVuyS7hstR7m3Xe5A81j0NMazFAPoJ7MZwmMj80r/65wIYP+Z
-	 abFlueCcJhzkqc/5DeKC2eucFQ8ffv8L+vHeU0PssPn2zYyycV8TGPmombUk7O6c/GXy7
-	 Rkd5U58NdRTeqL34WPM/MUt2kJGW3n8w13uuSQ4fTmjt1uJGmsbyBM9mlwyhxnT5zfg==
+	bh=TP7S/FGj8Og60Rm/W+LY4sk7Qs5zd7MW9BqX5TASuZs=;
+	b=E0iZsjBLJ7rAgfs4xyJs037/I0Q//HzSo9noyFih8ZpCRs9dhw48rNHx2UrW2FyyovXh
+	 hm62Cs/tFaA0/aVmlN4HbIe+l9ILcHX2v06rcz5QtXY8M8RZ1zethaYWQHky8iMVqXplH
+	 fdAtT7oPRgZyjuF1ULoMu5hxwSnCqdhTJewqcY3hpftz7HZ22rxoi0qL4VODC4UmmoY4d
+	 Uc/b4v0hWr1d4QTGuxv8+/xuaaOY6WS03wOPIocBFEK4FgNXzZ1hZO6CZLnHkoJXz+tV5
+	 oRn/oNgX9Zanv/ZUUFb5YlY9Hl7oaBBcdlIK7uxqrueUGfvjGGK78Uq7wvZPCpAt7Iw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=huawei.com;
 	spf=pass smtp.mailfrom=huawei.com;
-	dkim=pass header.d=huawei.com header.i=@huawei.com header.a=rsa-sha256 header.s=dkim header.b=C2UzQDIX;
-	arc=none smtp.remote-ip=113.46.200.221
-Received: from canpmsgout06.his.huawei.com (canpmsgout06.his.huawei.com [113.46.200.221])
+	dkim=pass header.d=huawei.com header.i=@huawei.com header.a=rsa-sha256 header.s=dkim header.b=YuE8WB9O;
+	arc=none smtp.remote-ip=113.46.200.217
+Received: from canpmsgout02.his.huawei.com (canpmsgout02.his.huawei.com [113.46.200.217])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9E97F60A3810
-	for <linux-kernel@vger.kernel.org>; Mon, 14 Dec 2026 12:55:50 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9E97F60A3810
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4AEF3606A32E
+	for <linux-kernel@vger.kernel.org>; Mon, 14 Dec 2026 12:55:45 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4AEF3606A32E
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=huawei.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=huawei.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=huawei.com header.i=@huawei.com header.a=rsa-sha256 header.s=dkim header.b=C2UzQDIX
+	dkim=pass (1024-bit key) header.d=huawei.com header.i=@huawei.com header.a=rsa-sha256 header.s=dkim header.b=YuE8WB9O
 dkim-signature: v=1; a=rsa-sha256; d=huawei.com; s=dkim;
 	c=relaxed/relaxed; q=dns/txt;
 	h=From;
-	bh=i9s097le7X7o/p7l1897rpsdIffDhBF9pAtnPpoLcvE=;
-	b=C2UzQDIXIT0jOkPaihZzDqB+nTyodb3NU45oASmJqOaFO1ifa6N5O7rbC4Dfru30aWWxDTjzX
-	U/TrcGfXBs+o8VOVbYND8bsffuDOY8zSJVAZi1xdIbtobABYWU4lbjxArYdCKN3ezhAmWphV2Pm
-	fK4CjURsLOVHOmGkNR3NMYQ=
-Received: from mail.maildlp.com (unknown [172.19.163.0])
-	by canpmsgout06.his.huawei.com (SkyGuard) with ESMTPS id 4jp0Vn6xDdzRhQQ;
-	Mon, 14 Dec 2026 20:54:09 +0800 (CST)
+	bh=TP7S/FGj8Og60Rm/W+LY4sk7Qs5zd7MW9BqX5TASuZs=;
+	b=YuE8WB9OZLdZ/LKAcTs64Ak1EyyAeXYTTC+pBDd79Z4CJq7CI1TYDTaeAnJOkFnN3eaetQ2rn
+	LJ+gqzv1gLfKJjLyITGwW/ylllH5+qUDN+sfbkRvWWba+3UEByOZHBcuaq1RDs6OKV9yprF/nVm
+	tL46TsDBEmJDTGwpRhcXQ7M=
+Received: from mail.maildlp.com (unknown [172.19.162.223])
+	by canpmsgout02.his.huawei.com (SkyGuard) with ESMTPS id 4jp0Vd54PJzcZyB;
+	Mon, 14 Dec 2026 20:54:01 +0800 (CST)
 Received: from kwepemk200008.china.huawei.com (unknown [7.202.194.74])
-	by mail.maildlp.com (Postfix) with ESMTPS id EBECC4058B;
-	Mon, 14 Dec 2026 20:55:41 +0800 (CST)
+	by mail.maildlp.com (Postfix) with ESMTPS id 8085140577;
+	Mon, 14 Dec 2026 20:55:42 +0800 (CST)
 Received: from huawei.com (10.90.53.73) by kwepemk200008.china.huawei.com
  (7.202.194.74) with Microsoft SMTP Server (version=TLS1_2,
  cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.2.2562.56; Mon, 14 Dec
@@ -57,9 +57,9 @@ To: <james.morse@arm.com>, <ben.horgan@arm.com>, <reinette.chatre@intel.com>,
 	<babu.moger@amd.com>, <fustini@kernel.org>, <x86@kernel.org>,
 	<linux-kernel@vger.kernel.org>, <linux-arm-kernel@lists.infradead.org>
 CC: <ruanjinjie@huawei.com>
-Subject: [PATCH v11 5/9] arm_mpam: Map resctrl RMIDs onto the request PARTIDs
-Date: Mon, 14 Dec 2026 20:55:43 +0800
-Message-ID: <20261214125548.532139-6-ruanjinjie@huawei.com>
+Subject: [PATCH v11 5/9] arm_mpam: resctrl: Map resctrl RMIDs onto the request PARTIDs
+Date: Mon, 14 Dec 2026 20:55:44 +0800
+Message-ID: <20261214125548.532139-7-ruanjinjie@huawei.com>
 X-Mailer: git-send-email 2.34.1
 In-Reply-To: <20261214125548.532139-1-ruanjinjie@huawei.com>
 References: <20261214125548.532139-1-ruanjinjie@huawei.com>
@@ -109,12 +109,12 @@ v10 -> v11:
   allocator's index comparison with a comparison of the CLOSID the
   free RMID was decoded with.
 ---
- drivers/resctrl/mpam_resctrl.c | 60 ++++++++++++++++++++++++++++------
- fs/resctrl/monitor.c           | 14 +++-----
- 2 files changed, 54 insertions(+), 20 deletions(-)
+ drivers/resctrl/mpam_resctrl.c | 49 +++++++++++++++++++++++++++++-----
+ fs/resctrl/monitor.c           | 14 +++-------
+ 2 files changed, 47 insertions(+), 16 deletions(-)
 
 diff --git a/drivers/resctrl/mpam_resctrl.c b/drivers/resctrl/mpam_resctrl.c
-index 2860ddd94440..199869016b56 100644
+index d12c105d3c34..5337f44f038d 100644
 --- a/drivers/resctrl/mpam_resctrl.c
 +++ b/drivers/resctrl/mpam_resctrl.c
 @@ -62,6 +62,9 @@ static DEFINE_MUTEX(domain_list_lock);
@@ -127,20 +127,17 @@ index 2860ddd94440..199869016b56 100644
  /*
   * We use cacheinfo to discover the size of the caches and their id. cacheinfo
   * populates this from a device_initcall(). mpam_resctrl_setup() must wait.
-@@ -279,8 +282,26 @@ u32 resctrl_arch_system_num_rmid_idx(void)
+@@ -279,8 +282,23 @@ u32 resctrl_arch_system_num_rmid_idx(void)
  	return (mpam_pmg_max + 1) * (mpam_partid_max + 1);
  }
  
-+/*
-+ * The monitoring group and PMG a flat RMID maps onto. The group's
-+ * request PARTID is the group index, or the (data, code) pair of
-+ * request PARTIDs 2*grp and 2*grp+1 with CDP.
-+ */
++/* The flat RMID's monitoring group: (mpam_pmg_max + 1) RMIDs per group. */
 +static u16 resctrl_rmid_to_grp(u32 rmid)
 +{
 +	return rmid / (mpam_pmg_max + 1);
 +}
 +
++/* The PMG within that monitoring group. */
 +static u8 resctrl_rmid_to_pmg(u32 rmid)
 +{
 +	return rmid % (mpam_pmg_max + 1);
@@ -154,7 +151,7 @@ index 2860ddd94440..199869016b56 100644
  	return closid * (mpam_pmg_max + 1) + rmid;
  }
  
-@@ -301,21 +322,32 @@ static void resctrl_closid_rmid_to_partid_pmg(u32 closid, u32 rmid,
+@@ -301,21 +319,32 @@ static void resctrl_closid_rmid_to_partid_pmg(u32 closid, u32 rmid,
  					      u32 *partid_d, u32 *partid_i,
  					      u8 *pmg_d, u8 *pmg_i)
  {
@@ -164,7 +161,7 @@ index 2860ddd94440..199869016b56 100644
  	WARN_ON_ONCE(closid > U16_MAX);
 -	WARN_ON_ONCE(rmid > U8_MAX);
 +	WARN_ON_ONCE(!resctrl_using_extra_partids && rmid > U8_MAX);
- 
++
 +	/*
 +	 * With the extra request PARTIDs the task's PARTID and PMG come from
 +	 * the flat RMID, which is the monitoring group's index.
@@ -173,20 +170,16 @@ index 2860ddd94440..199869016b56 100644
 +		grp = resctrl_rmid_to_grp(rmid);
 +		pmg = resctrl_rmid_to_pmg(rmid);
 +	}
-+
-+	/*
-+	 * When CDP is enabled, resctrl halves the closid range and we use
-+	 * odd/even partid for one closid.
-+	 */
+ 
  	if (!cdp_enabled) {
 -		*partid_d = *partid_i = closid;
 -		*pmg_d = *pmg_i = rmid;
 +		*partid_d = *partid_i = grp;
  	} else {
--		/*
--		 * When CDP is enabled, resctrl halves the closid range and we
--		 * use odd/even partid for one closid.
--		 */
+ 		/*
+ 		 * When CDP is enabled, resctrl halves the closid range and we
+ 		 * use odd/even partid for one closid.
+ 		 */
 -		*partid_d = resctrl_get_config_index(closid, CDP_DATA);
 -		*partid_i = resctrl_get_config_index(closid, CDP_CODE);
 -		*pmg_d = *pmg_i = rmid;
@@ -197,7 +190,7 @@ index 2860ddd94440..199869016b56 100644
  }
  
  void resctrl_arch_set_cpu_default_closid_rmid(int cpu, u32 closid, u32 rmid)
-@@ -354,6 +386,14 @@ void resctrl_arch_set_closid_rmid(struct task_struct *tsk, u32 closid, u32 rmid)
+@@ -354,6 +383,14 @@ void resctrl_arch_set_closid_rmid(struct task_struct *tsk, u32 closid, u32 rmid)
  
  static bool resctrl_partid_in_closid(u16 partid, u32 closid)
  {
@@ -213,14 +206,17 @@ index 2860ddd94440..199869016b56 100644
  		partid >>= 1;
  
 diff --git a/fs/resctrl/monitor.c b/fs/resctrl/monitor.c
-index 9d796c55ad5a..ce21a923968a 100644
+index b9336464cc53..e0e57b50622a 100644
 --- a/fs/resctrl/monitor.c
 +++ b/fs/resctrl/monitor.c
-@@ -236,20 +236,14 @@ bool has_busy_rmid(struct rdt_l3_mon_domain *d)
+@@ -205,23 +205,17 @@ bool has_busy_rmid(struct rdt_l3_mon_domain *d)
  static struct rmid_entry *resctrl_find_free_rmid(u32 closid)
  {
  	struct rmid_entry *itr;
 -	u32 itr_idx, cmp_idx;
+ 
+ 	if (list_empty(&rmid_free_lru))
+ 		return rmid_limbo_count ? ERR_PTR(-EBUSY) : ERR_PTR(-ENOSPC);
  
  	list_for_each_entry(itr, &rmid_free_lru, list) {
  		/*
