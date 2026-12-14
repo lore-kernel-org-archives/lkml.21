@@ -1,98 +1,111 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.169
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=103.168.172.142
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797277073;
-	b=ojTwXa8BU5idm6uzIomBKlVeALpv3iNvjlTnWXUt8LkTeCvq78NwreuWE/oY5TTe19tZ
-	 3ZPGb6t8I/xb0ldwqK/i/C/AzpvwoJyRQxfbcngpW21b1KZ/FNjPSmaZuyyTbtsB2SM9D
-	 udSpiM0cRp6sH1n6RRyTHbtT9eJp+D26nv+wvlYIalIZaeMRjf0dFo5d0mCB0JstlkP9i
-	 Oi2s2PIycd7YM2aF4BPEI5G+cUVbWWH/vfF1XD028IaRnfs4GV5eb9JEi20QsbWEvgvsK
-	 uaMZxiONb24J0EP/ONU5R7sbJNz32MZQIO0dwWUe5lK3uMyvmIZemKKIFE3eM0+AhYQ==
+	t=1797277078;
+	b=TqQBxUX2Eu4FOUZWIg0dMlzhoZZhbkJU4B1xcl0owO/7TeKD1ZahlrOPm3NCvgYlh5h+
+	 NG53Llx3vUv8T1adxa7D9CvFilzor2doCW8+U42sr6VvFlTfujqndGpplPVL6pjes+6ZJ
+	 iVJtHKBckJUp+3vIUD3CuO56h6iXKvv4jB2J/IcmugDV7a8wV/CDdu5cBETgkNYseioZ6
+	 Z1NRHvOnqghKpckM3rNQt1+caZyZgwHDYmgHQiqe+u0JgidlS2Q5OSivLQFux1mDjMcsq
+	 XIdGrO5vNscjvfSJOXZNCwwxVZjv+4YXiQyyPW5fOPaWbTcO8fVzPzwLhP74pOemv2Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797277073;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Date:From:To:Cc:Subject:Message-ID:References:MIME-Version:
-	 Content-Type:Content-Disposition:In-Reply-To;
-	bh=L5UbbUanONSSiDsfaCwBKd3D54Nx4G4Y9cQ1ie6wIdY=;
-	b=jKYczA9bxxLZwvEk3caH0iIYxG2RawmeCBRt2aO9sinKir/SGZzmmE94r+z30SP3+3H+
-	 D+rPUO1W+4EF6G0tlveMS17YsMkexO0h2kRW3aT9ilVPhCvL9j294uDH2uA67fbDONDsU
-	 GDfUJrZXzv8aPc1ZT7G9v2r+EHPYsW1KiHHoP9cmZyw5902rTX1TP6UdmyIorZNidPM1I
-	 /2JQCT8f0XAxpkiHy1h44PbjgArTas1bcHAQPFkdH75XC3qgFHTEYhTwPGvhhozcXYcoz
-	 Feg66GOnU/JacNThxmTh7qbKrioCmp6Y4UrX9SdciHuZnfbqNHd3zjzMSfiMAeAgm7Q==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797277078;
+	h=DMARC-Filter:Received:Received:DKIM-Signature:DKIM-Signature:
+	 X-DKIM2-Info:DKIM2-Signature:X-DKIM2-Info:Message-Instance:
+	 X-ME-Sender:X-ME-Proxy-Cause:X-ME-Proxy:Feedback-ID:Received:X-Mailer:
+	 MIME-Version:X-ThreadId:Date:From:To:Cc:Message-Id:In-Reply-To:
+	 References:Subject:Content-Type:Content-Transfer-Encoding;
+	bh=qV+e2jHj+lHXYjPNCv16RwHVByA2q+nuLFuVy2GoSTU=;
+	b=AoRsZX2KQ7gjaHQp2EpGrnV9ed5+K5YdtBxwzeDmRn6+lB+yGXwIX3YdAGQw0lb4HQpa
+	 r2Ui8lMhxaKyYk7rlKlSZZJMUGribUnfYzaeTFbhb3ajae5RUyrR2we9tEhUMk7W3ejOs
+	 wHloiYLKCCSMCkVWEW8gBelqcHx5CsfzmK3xVwRWyWYJJOgZWEPQjgo6MBZ70k49uzY/7
+	 VdISumMKf5TZix9ZhSoKHuagVE0Zk3H68mcyAW+mxkMOza77w4h/dWd0v5majoqIKkF0B
+	 P/+fvGE3lfDYfIG/JEUtiPnHStPUepT7YwIieF95p5CteSTJovZZAa5PNk5Rcd515rQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=none header.from=dama.to;
-	spf=none smtp.mailfrom=dama.to;
-	dkim=pass header.d=dama-to.20260707.gappssmtp.com header.i=@dama-to.20260707.gappssmtp.com header.a=rsa-sha256 header.s=20260707 header.b=Ot1vHQZ3;
-	arc=none smtp.remote-ip=74.125.82.169
-Received: from mail-dy1-f169.google.com (mail-dy1-f169.google.com [74.125.82.169])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dmarc=pass header.from=bacik.io;
+	spf=pass smtp.mailfrom=bacik.io;
+	dkim=pass header.d=bacik.io header.i=@bacik.io header.a=rsa-sha256 header.s=fm1 header.b=fytKPPd8;
+	dkim=pass header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=jg4U95zz;
+	arc=none smtp.remote-ip=103.168.172.142
+Received: from flow-a7-smtp.messagingengine.com (flow-a7-smtp.messagingengine.com [103.168.172.142])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3F928606A31F
-	for <linux-kernel@vger.kernel.org>; Mon, 14 Dec 2026 19:37:48 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3F928606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=dama.to
-Authentication-Results: smtp.subspace.kernel.org; spf=none smtp.mailfrom=dama.to
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2D466606A33F
+	for <linux-kernel@vger.kernel.org>; Mon, 14 Dec 2026 19:37:58 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2D466606A33F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=bacik.io
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=bacik.io
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=dama-to.20260707.gappssmtp.com header.i=@dama-to.20260707.gappssmtp.com header.a=rsa-sha256 header.s=20260707 header.b=Ot1vHQZ3
-Received: by mail-dy1-f169.google.com with SMTP id 5a478bee46e88-386bd881d39so8069802eec.1
-        for <linux-kernel@vger.kernel.org>; Mon, 14 Dec 2026 11:37:48 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=dama-to.20260707.gappssmtp.com; s=20260707; t=1797277067; x=1797881867; darn=vger.kernel.org;
-        h=in-reply-to:content-disposition:content-type:mime-version
-         :references:message-id:subject:cc:to:from:date:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=L5UbbUanONSSiDsfaCwBKd3D54Nx4G4Y9cQ1ie6wIdY=;
-        b=Ot1vHQZ347odpMzuZ927MGHtVcLM2+5AZdRiLsEOByHE0ARj8s/R3I86COueFEzIm2
-         QvGclgTacy2KtEPF9+KFx7qQQ7hnANWf8UIc8tuV32pBZvp7DMndoQnuLpt42Sgk5fkt
-         vsnqY3unNRoKn1+gs33ScuuS7c8zM1KeLW7zrwXn8VlLo+5IGvt9LFjXYYMhaCjYEBOT
-         18wlULGYpMdM/6PzB5ARYeq3fxh28rCSE+AewFDeUaSdZRZgHyegqUmqAxCNKau7EApd
-         +3fQvLudZRBrsJPp1J+NoSpN9cSU34vrz4UQumLT/IjNdnZdV1A72Dw90/GV7RBJu6+7
-         8hng==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797277067; x=1797881867;
-        h=in-reply-to:content-disposition:content-type:mime-version
-         :references:message-id:subject:cc:to:from:date:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=L5UbbUanONSSiDsfaCwBKd3D54Nx4G4Y9cQ1ie6wIdY=;
-        b=xROPZ/RoXTeqfOH3hwPtt+ZJ3PfZwv/+xWQ/tQi8mEb+JDOC2yb6YuBGY7dP6cYB5j
-         Uoa/w9TZTALI1nh0AXRJ5PjLNDFjUEoNaw2HMJd0UosKVhr1YyKYEBpZxWAJGNB9Y3uV
-         hc4G64m8ZaeEawkSAlduDrX9buoxHrLcDz/MEke82whNb6wINZvddVphO5MkZ3g6OzMw
-         hp7hIIUSRnSqt/dk7i2WEM68G03laCZB3JgEi6hFIo8mwI7phWVpT1W2riaufdZe7EnI
-         LIHx4fjG0WBQ3QqFVf0VVMk0dQXTsavdXb+lEHDw7RCKtu06II0I66tOhn39L+86V8Ec
-         20Lw==
-X-Forwarded-Encrypted: i=1; AL+hErF1DX0sxTiq30iHLxZkOcy/XlydFkAVz6F9Cedjun9/3FoFNPPU+VB8JVdmrFfxX4+1vMOX2qf8XSfnzaQ=@vger.kernel.org
-X-Gm-Message-State: APuU4Z+YakFCVmZkdeUMI7ASkf/++dkdY+yJc02E6g1uU1OaLW8dqV2+
-	40QTz+mm50aayDi33vBRVPivCIuBSf15psg2WRzb5LdjKr56ZF4nchUGQYxCvO07lzQ=
-X-Gm-Gg: AZFdTZe1suglurRk2Y0PrvlEiU2utQZ/3O2sKi9wtvGiIyw0L7ntywMFb0jpgZOr0Zz
-	1qmUqHA0G4LUSEFWRb/GkZ0lXUfck6MrMcUVyRW4FXWxQH5qOUAb1HdlbsbrWXuSTmiUmwiUMTd
-	UuYJOSKIXu1aYrvvezbrSKjuECkvG98whGfLFN7K7BivsAEYsX3wTuRxSrs3nNfMAqhpG44TtY4
-	tmx/Ndy61vl6yARmKsJZuwXzMbNbqa/bfa89wKFnPJjja/s3Ks9AzK4zJbZ0V7G6CCIuGhyV/CY
-	1Yr4+thRxKVlM45BYBhwhmbmT35PqJROgxebiodE66FhTrexjzb3+4h2QV402UNPJdzIgeO9eNq
-	MmiEC0Qd4Llu+o5c0L8AP5QlJfart36WeyhioWlpAO2z2tOu2cZRY7SKvcwfYLrBftQ4lP0UrhN
-	VqMp4Bzwdp1epc207GmWdksrbz0QSqbmMsVs0FNzqpytQqlw7K+8itAzFpqY73eSQE8EYsdnkmO
-	cjllULJm3i9jm+B11xoLCWgV3lZB2/IK37KeX7nXBtELs11UpGixUveaX5A2hmFW6X2/XUTDRnJ
-	Q5B5Np49wgY+n75yqtZMtclFWyobD/2KB9bWXKOfTXl1tf3SWnvOkLH9/PMmrV8rf9XugdFWWSJ
-	ppXNviTtYWerDI7MdNY1NpKDWIJkDmeS/1sKsTOtO+MSaXq9Fdp/Tw6IeAx5E
-X-Received: by 2002:a05:7300:2215:b0:381:3a24:1be2 with SMTP id 5a478bee46e88-389fc90905dmr9069136eec.13.1797277067041;
-        Mon, 14 Dec 2026 11:37:47 -0800 (PST)
-Received: from MacBook-Air-4.local (c-73-222-201-58.hsd1.ca.comcast.net. [73.222.201.58])
-        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-389f7714a03sm30789720eec.25.2026.12.14.11.37.44
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Mon, 14 Dec 2026 11:37:46 -0800 (PST)
-Date: Mon, 14 Dec 2026 11:37:42 -0800
-From: Joe Damato <joe@dama.to>
-To: Martin Leitner-Ankerl <martin.ankerl@gmail.com>
-Cc: x86@kernel.org, tglx@kernel.org, mingo@redhat.com, bp@alien8.de,
-	dave.hansen@linux.intel.com, hpa@zytor.com, peterz@infradead.org,
-	ak@linux.intel.com, nathan@kernel.org, ndesaulniers@google.com,
-	morbo@google.com, justinstitt@google.com, youling.tang@linux.dev,
-	llvm@lists.linux.dev, linux-kernel@vger.kernel.org,
-	Youling Tang <tangyouling@kylinos.cn>,
-	Nikolay Borisov <nik.borisov@suse.com>
-Subject: Re: [PATCH v2] x86/cpu: Use prefetcht0 for prefetch() on 64-bit
-Message-ID: <ayBFhiUSG79b8XE3@MacBook-Air-4.local>
-References: <20261213065042.1586041-1-martin.ankerl@gmail.com>
+	dkim=pass (2048-bit key, unprotected) header.d=bacik.io header.i=@bacik.io header.a=rsa-sha256 header.s=fm1 header.b=fytKPPd8;
+	dkim=pass (2048-bit key, unprotected) header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=jg4U95zz
+Received: from phl-compute-02.internal (phl-compute-02.internal [10.202.2.42])
+	by mailflow.phl.internal (Postfix) with ESMTP id 2CA4E1380343
+	for <linux-kernel@vger.kernel.org>; Mon, 14 Dec 2026 14:37:57 -0500 (EST)
+Received: from phl-imap-04 ([10.202.2.82])
+  by phl-compute-02.internal (MEProxy); Mon, 14 Dec 2026 14:37:57 -0500
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=bacik.io; h=cc
+	:cc:content-transfer-encoding:content-type:content-type:date
+	:date:from:from:in-reply-to:in-reply-to:message-id:mime-version
+	:references:reply-to:subject:subject:to:to; s=fm1; t=1797277076;
+	 x=1797280676; bh=qV+e2jHj+lHXYjPNCv16RwHVByA2q+nuLFuVy2GoSTU=; b=
+	fytKPPd8+PHciVU8pAuRT1E1bnF0LuyEQn2K/Sg2rmP1ERFp243eOTCsjb5whJS0
+	alSdi0BkqG9xTmPSHDWEZDFonfXEhkXbUc8S810Yu7+Jiw8fxut32SsiIiGUwNn8
+	A8QhbrbzZmkGHjUnu9Jsyxl119Y4yyx+VeI3NkqGXAquWDIHUvv+diac5ez8ucg6
+	ZTvNgLQ38pkTjGIEH/yjz1CyvM5maD43G2QjB3UhphsmCxdtE200sdqKr/D9kMZm
+	ohImtQD+xvpO+nuDusu5I43weimXXO2zgK/J4yIxjnvp97x0yYxCWsNln8ekC1Mo
+	/G94ftKEuH8daBmyeZ4ctQ==
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=
+	messagingengine.com; h=cc:cc:content-transfer-encoding
+	:content-type:content-type:date:date:feedback-id:feedback-id
+	:from:from:in-reply-to:in-reply-to:message-id:mime-version
+	:references:reply-to:subject:subject:to:to:x-me-proxy
+	:x-me-sender:x-me-sender:x-sasl-enc; s=fm1; t=1797277076; x=
+	1797280676; bh=qV+e2jHj+lHXYjPNCv16RwHVByA2q+nuLFuVy2GoSTU=; b=j
+	g4U95zzqjdx0z+M6m3TVIe0I7Vs9xr5K2F5Z9A9Jdau8R8Dyk6ZWu/K382lVGPII
+	sBbJvR6/zQOWSonH0FnlU4CNk0UyKq4/KcWyQqm7sjeXMPJ1jF65/73buoFkXWwK
+	Rbi3EefJ+a4UiSXSubrWVdIHqfmRnB44hxxscI4ixl5Ndbbpnc3zS0Do0o/Vqino
+	oGsVzwPVcTH+BvsG9xq/kO8bp/JaP9BuIDOTclaZNnnCTKk8fOCQyHY5O32rk1fv
+	4YP7oTaezDjKAqO+qhvhO8RtwoZgy8w+yUU1SuJveFa5Wt+rEsAjknPcVHy2AKaf
+	SEMvEE7fkc6nu5KUDicYw==
+X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
+	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
+	action=sign d=bacik.io a=rsa-sha256;
+DKIM2-Signature: i=1; m=1; t=1797277076; d=bacik.io;
+	mf=PGpvc2VmQGJhY2lrLmlvPg==;
+	rt=PGxpbnV4LWtlcm5lbEB2Z2VyLmtlcm5lbC5vcmc+;
+	s=fm1:rsa-sha256:hus3LXwB4GWNyW7tH/cf+j3SxDq+dWJKGVH7cyDW8KH4bWI
+	JOUu4x4I2BaH2PLhGlMwubEydWg/Eh9HmhTl+/nhvJSuIYH68HCL0gz5G3ApgMQj
+	1ONTD7JNh/iSZx1LBFLNIfC6W6W0ahj26NzQKUwkSrzfHkHhcyHoeyf7Ah9Mwu/Y
+	kcpIw7lfHZQNb/kpmP/2/gqKk2Mb861Nl6BWRT+ffYekYXTr6ZraVfjsIXlFDfBd
+	OL1TMCVr9NrEjxEaq4OOR1RpOWE9M+d/KROnZwBFFqUGk61tI6zuKHCjx/63HJwx
+	TXZdYKKpr6qk1xNwCGJR4AjJqhiudLMvga4owSQ==;
+X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
+	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
+	action=mi-m=1; hc=12;
+	hn=cc,content-transfer-encoding,content-type,date,feedback-id,
+	from,in-reply-to,message-id,mime-version,references,subject,to;
+Message-Instance: m=1; h=sha256:YGtxAJAgO2sUu9C77bOtW02DVVaBb30OJdp4F5GGf1M=:bFUJ/WIswsOSQHp4IyzCaucYAGmMQbuE75BWprp4nyU=;
+X-ME-Sender: <xms:lEUga417p-IlYUQNGweMQ0GbNsdkmJ1QT9VrZOLG96kppKT5xzDOqA>
+    <xme:lEUga94c2wH0ZB8Wr_NeeZbZkT_reGY01N75jQp-_-ikaW7yeN7eoDoqDwvFgBRt4
+    g9Hcq79ce2vdu1CsRA58hEtHOoRmIM_4EvU4a02-K6SJiKSZViLULAD>
+X-ME-Proxy-Cause: dmFkZTGr+kLWSrgLLLHhWwXuETGvDb51FQlW1CFU5MoQbjtUCFnL2NYA3xoTmiEUPsFe97
+    7Hez32fLDIPX0I9mMO/FA6VkCrfhvnxDAfqkOUlUA12QlPtWM20gW6TuooOX/Ii+/8QciN
+    6s7sXd3p9tHG+aHM/fGlFE6VO4LTAgCaXtn+SPtbZwAnsAkor4HMr+npXCOzm87irUA1EL
+    768XqrTcF6/yoQHlJitdnnoTkfWnZSOAQqzIQFfwshDAmDenVUz7oqtf74PgWvd36LXFsP
+    DKrnP4y5AFHpdVIzc2LSs+qaODw5MWXTOCJgV9I2NhRRM1vsBNpmZ4ctzusobT5y/GT7t9
+    m4NJTxCiC59dkHkMGBON4KGyyeMP9CGK+TjvXBCwVAk0Nkbhj/0jj4DVfuytypqAEBXQ9c
+    SrMf4JRR3U3O4Xz/4BL33XWCPIDXvwSWpxkI5TMO+jgwJyqAdXcNxefOQfWcqyRN0+aG5Y
+    Y5zwpVVwkQZV+m4oFdp8/w3JO6IFtH2ZdhgQxQPrdcherL1nEuITE0JOSCG2lSlOO3ZPZK
+    5sA1kzapc8OjgMX85mbB9aOY55Eyvs81AsiNezfq+oLzE0jj/Q9yvfGI+UY+Y/lm4tFf2y
+    y2cTh1lPi+uB2pxnPTipk+i6Cf+1X+KpnnoAkGoq8FAhAVRxS9/IsfDIOtgw
+X-ME-Proxy: <xmx:lEUga859DRlKOBfvOlM2sZAru7qgd2lRACJsrJ-TrWGq511fuiLmag>
+    <xmx:lEUgazPaIDK2C8WrW4n20ymZXJG9KRgC4B-sWcUaf5i2wmOfySKP9A>
+    <xmx:lEUga3ix2JmNF5-vSssEJHcFJWbucD7sjQ7IZX2Mr5nM9Xw_49umoA>
+    <xmx:lEUga9tC4rgVY4f0Vo8DF2e5E2c2UjfjsWNK2eE_Yex3jwtHwJeVWA>
+    <xmx:lEUga8ALpI5Kd9c4qYo9iuLfaZfWE7J_l4R3L8tZO-2HF9EIzc1zr9ZR>
+Feedback-ID: i236e4a9b:Fastmail
+Received: by mailuser.phl.internal (Postfix, from userid 501)
+	id 87512B6006E; Mon, 14 Dec 2026 14:37:56 -0500 (EST)
+X-Mailer: MessagingEngine.com Webmail Interface
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -102,54 +115,351 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261213065042.1586041-1-martin.ankerl@gmail.com>
+X-ThreadId: AB-iJVyrODcZ
+Date: Mon, 14 Dec 2026 14:37:36 -0500
+From: "Josef Bacik" <josef@bacik.io>
+To: "Christian Brauner" <brauner@kernel.org>,
+ "Alexander Viro" <viro@zeniv.linux.org.uk>
+Cc: "Jan Kara" <jack@suse.cz>, "Jeff Layton" <jlayton@kernel.org>,
+ "Chuck Lever" <cel@kernel.org>, "Amir Goldstein" <amir73il@gmail.com>,
+ "Miklos Szeredi" <miklos@szeredi.hu>, "Aleksa Sarai" <aleksa@amutable.com>,
+ "Alexander Mikhalitsyn" <alexander@mihalicyn.com>,
+ "Jann Horn" <jannh@google.com>, "Kees Cook" <kees@kernel.org>,
+ "Andy Lutomirski" <luto@kernel.org>,
+ =?UTF-8?Q?Micka=C3=ABl_Sala=C3=BCn?= <mic@digikod.net>,
+ =?UTF-8?Q?G=C3=BCnther_Noack?= <gnoack@google.com>,
+ "Jens Axboe" <axboe@kernel.dk>, "Eric Dumazet" <edumazet@kernel.org>,
+ "Kuniyuki Iwashima" <kuniyu@google.com>, "Paolo Abeni" <pabeni@redhat.com>,
+ "Willem de Bruijn" <willemb@google.com>,
+ "David S. Miller" <davem@davemloft.net>, "Jakub Kicinski" <kuba@kernel.org>,
+ "Simon Horman" <horms@kernel.org>,
+ "Greg Kroah-Hartman" <gregkh@linuxfoundation.org>,
+ "Jiri Slaby" <jirislaby@kernel.org>, linux-fsdevel@vger.kernel.org,
+ linux-api@vger.kernel.org, linux-security-module@vger.kernel.org,
+ netdev@vger.kernel.org, io-uring@vger.kernel.org,
+ linux-kernel@vger.kernel.org
+Message-Id: <20261214-b4-ofd-seals-v1-1-568b92b95aa7@bacik.io>
+In-Reply-To: <20261214-b4-ofd-seals-v1-0-568b92b95aa7@bacik.io>
+References: <20261214-b4-ofd-seals-v1-0-568b92b95aa7@bacik.io>
+Subject: [PATCH RFC 01/13] fs: let F_ADD_SEALS seal open files
+Content-Type: text/plain
+Content-Transfer-Encoding: 7bit
 
-On Sun, Dec 13, 2026 at 07:50:42AM +0100, Martin Leitner-Ankerl wrote:
-> x86-64 does not define ARCH_HAS_PREFETCH, so prefetch() from
-> <linux/prefetch.h> is just __builtin_prefetch(). The kernel builds with
+A task that passes a file to another one can't say what it's for.  The
+other task can open the file again with a different mode, change its flags,
+do any ioctl, change the inode or connect a socket to something else.
 
-[...]
+Add seals for this.  fcntl(fd, F_ADD_SEALS, F_SEAL_OFD | seals) adds seals
+to the open file and returns all that it has, so with 0 seals it only reads
+them.  They're in struct file, so they apply to everybody who has the file,
+and nothing removes them.
 
-I agree with Nathan and Dave.
+memfds already have seals, so F_SEAL_OFD, which is bit 31, says that it's
+about these.  F_GET_SEALS can't do that because it has no argument.
 
-This commit message is all over the place. I think a commit message written by
-a human could address Peter's question.
+Only the user who opened the file can add seals, or somebody who has
+CAP_SYS_ADMIN in that user's namespace.  Otherwise a task could use them
+against the one that it got the file from.
 
-Nathan's version is great. Here's my attempt, which addresses Peter's question
-on builtins:
+F_OFD_SEAL_SEAL keeps everybody from adding more seals, and F_OFD_SEAL_ALL
+adds all that the kernel has for the file.  The ones that do something to
+the file come next.
 
-  Prior to clang 24 [1], building the kernel with clang causes the prefetch
-  instruction to be compiled out due to the build flag mno-sse. This is a
-  significant performance regression on real hardware (see below).
+struct file grows from 176 to 184 bytes, so it still fits into three cache
+lines.
 
-  Fix this by adding a wrapper to force prefetch to be emit when compiling
-  with clang < 24. All other cases (gcc or clang >= 24) use the compiler's
-  builtin, instead, as suggested by Andi Kleen [2].
+Signed-off-by: Josef Bacik <josef@bacik.io>
+---
+ fs/Makefile                    |   2 +-
+ fs/fcntl.c                     |  16 +++--
+ fs/file_table.c                |   1 +
+ fs/ofd_seals.c                 | 107 +++++++++++++++++++++++++++++++++
+ include/linux/fs.h             |   2 +
+ include/linux/ofd_seals.h      |  24 ++++++++
+ include/uapi/linux/ofd_seals.h |  22 +++++++
+ 7 files changed, 169 insertions(+), 5 deletions(-)
+ create mode 100644 fs/ofd_seals.c
+ create mode 100644 include/linux/ofd_seals.h
+ create mode 100644 include/uapi/linux/ofd_seals.h
 
-  When tested on real hardware [3], the patch shows significant impact for
-  heavy NIC RX workloads:
+diff --git a/fs/Makefile b/fs/Makefile
+index 84543545e1833..274592155298c 100644
+--- a/fs/Makefile
++++ b/fs/Makefile
+@@ -8,7 +8,7 @@
+ 
+ 
+ obj-y :=	open.o read_write.o file_table.o super.o \
+-		char_dev.o stat.o exec.o pipe.o namei.o fcntl.o \
++		char_dev.o stat.o exec.o pipe.o namei.o fcntl.o ofd_seals.o \
+ 		ioctl.o readdir.o select.o dcache.o inode.o \
+ 		attr.o bad_inode.o file.o filesystems.o namespace.o \
+ 		seq_file.o xattr.o libfs.o fs-writeback.o \
+diff --git a/fs/fcntl.c b/fs/fcntl.c
+index d83c3f929bc61..d3bc9c1634888 100644
+--- a/fs/fcntl.c
++++ b/fs/fcntl.c
+@@ -24,6 +24,7 @@
+ #include <linux/pid_namespace.h>
+ #include <linux/user_namespace.h>
+ #include <linux/memfd.h>
++#include <linux/ofd_seals.h>
+ #include <linux/compat.h>
+ #include <linux/mount.h>
+ #include <linux/rw_hint.h>
+@@ -555,6 +556,11 @@ static long do_fcntl(int fd, unsigned int cmd, unsigned long arg,
+ 		err = pipe_fcntl(filp, cmd, argi);
+ 		break;
+ 	case F_ADD_SEALS:
++		if (arg & F_SEAL_OFD) {
++			err = ofd_seals_fcntl(filp, arg);
++			break;
++		}
++		fallthrough;
+ 	case F_GET_SEALS:
+ 		err = memfd_fcntl(filp, cmd, argi);
+ 		break;
+@@ -582,9 +588,11 @@ static long do_fcntl(int fd, unsigned int cmd, unsigned long arg,
+ 	return err;
+ }
+ 
+-static int check_fcntl_cmd(unsigned cmd)
++static int check_fcntl_cmd(unsigned int cmd, unsigned long arg)
+ {
+ 	switch (cmd) {
++	case F_ADD_SEALS:
++		return !!(arg & F_SEAL_OFD);
+ 	case F_CREATED_QUERY:
+ 	case F_DUPFD:
+ 	case F_DUPFD_CLOEXEC:
+@@ -606,7 +614,7 @@ SYSCALL_DEFINE3(fcntl, unsigned int, fd, unsigned int, cmd, unsigned long, arg)
+ 		return -EBADF;
+ 
+ 	if (unlikely(fd_file(f)->f_mode & FMODE_PATH)) {
+-		if (!check_fcntl_cmd(cmd))
++		if (!check_fcntl_cmd(cmd, arg))
+ 			return -EBADF;
+ 	}
+ 
+@@ -630,7 +638,7 @@ SYSCALL_DEFINE3(fcntl64, unsigned int, fd, unsigned int, cmd,
+ 		return -EBADF;
+ 
+ 	if (unlikely(fd_file(f)->f_mode & FMODE_PATH)) {
+-		if (!check_fcntl_cmd(cmd))
++		if (!check_fcntl_cmd(cmd, arg))
+ 			return -EBADF;
+ 	}
+ 
+@@ -764,7 +772,7 @@ static long do_compat_fcntl64(unsigned int fd, unsigned int cmd,
+ 		return -EBADF;
+ 
+ 	if (unlikely(fd_file(f)->f_mode & FMODE_PATH)) {
+-		if (!check_fcntl_cmd(cmd))
++		if (!check_fcntl_cmd(cmd, arg))
+ 			return -EBADF;
+ 	}
+ 
+diff --git a/fs/file_table.c b/fs/file_table.c
+index 666104f6ef4c6..7d982ff34147a 100644
+--- a/fs/file_table.c
++++ b/fs/file_table.c
+@@ -220,6 +220,7 @@ static int init_file(struct file *f, int flags, const struct cred *cred)
+ 	f->f_pos	= 0;
+ 	f->f_wb_err	= 0;
+ 	f->f_sb_err	= 0;
++	f->f_seals	= 0;
+ 
+ 	/*
+ 	 * We're SLAB_TYPESAFE_BY_RCU so initialize f_ref last. While
+diff --git a/fs/ofd_seals.c b/fs/ofd_seals.c
+new file mode 100644
+index 0000000000000..85b3e3ab56717
+--- /dev/null
++++ b/fs/ofd_seals.c
+@@ -0,0 +1,107 @@
++// SPDX-License-Identifier: GPL-2.0
++/*
++ * Seals on an open file description.
++ *
++ * A seal takes one kind of control over an open file away from everybody who
++ * holds it, and still lets them use the file.  Seals are in struct file, so
++ * they bind every descriptor that refers to it, and they are never removed.
++ *
++ * Documentation/userspace-api/ofd-seals.rst describes the interface.
++ */
++
++#include <linux/capability.h>
++#include <linux/cred.h>
++#include <linux/dcache.h>
++#include <linux/fs.h>
++#include <linux/ofd_seals.h>
++#include <linux/spinlock.h>
++#include <linux/uidgid.h>
++#include <linux/user_namespace.h>
++
++#define OFD_SEALS_FILE		(F_OFD_SEAL_SEAL)
++
++/*
++ * The seals that this kind of file takes.  A directory takes none, because
++ * openat(fd, ".") gives a new open file that would not have them.
++ */
++static unsigned int ofd_seals_known(const struct file *file)
++{
++	if (d_is_dir(file->f_path.dentry))
++		return 0;
++	return OFD_SEALS_FILE;
++}
++
++/**
++ * file_add_seals - add seals to an open file
++ * @file: the open file
++ * @seals: F_OFD_SEAL_* values
++ *
++ * This does not check if the current task may seal @file.
++ *
++ * Return: 0 on success, -EINVAL if @file does not take one of @seals, or -EPERM
++ * if F_OFD_SEAL_SEAL keeps a seal from being added.
++ */
++int file_add_seals(struct file *file, unsigned int seals)
++{
++	unsigned int known = ofd_seals_known(file);
++	unsigned int old;
++
++	if (seals & F_OFD_SEAL_ALL) {
++		if (!known)
++			return -EINVAL;
++		seals = (seals & ~F_OFD_SEAL_ALL) | known;
++	}
++	if (seals & ~known)
++		return -EINVAL;
++
++	guard(spinlock)(&file->f_lock);
++	old = file->f_seals;
++	if ((old & F_OFD_SEAL_SEAL) && (seals & ~old))
++		return -EPERM;
++	WRITE_ONCE(file->f_seals, old | seals);
++	return 0;
++}
++
++/*
++ * A seal binds everybody who holds the file, so a task that was only handed
++ * the file must not be able to add one.
++ */
++static bool ofd_seals_may_add(const struct file *file)
++{
++	const struct cred *opener = file->f_cred;
++
++	return uid_eq(current_fsuid(), opener->fsuid) ||
++	       ns_capable(opener->user_ns, CAP_SYS_ADMIN);
++}
++
++static unsigned int file_get_seals(const struct file *file)
++{
++	unsigned int seals = READ_ONCE(file->f_seals);
++	unsigned int known = ofd_seals_known(file);
++
++	if (known && (seals & known) == known)
++		seals |= F_OFD_SEAL_ALL;
++	return seals;
++}
++
++/**
++ * ofd_seals_fcntl - F_ADD_SEALS with F_SEAL_OFD
++ * @file: the open file
++ * @arg: the argument of fcntl()
++ *
++ * Return: all seals of @file on success, or a negative errno.
++ */
++long ofd_seals_fcntl(struct file *file, unsigned int arg)
++{
++	unsigned int seals = arg & ~F_SEAL_OFD;
++	int err;
++
++	if (seals) {
++		if (!ofd_seals_may_add(file))
++			return -EPERM;
++		err = file_add_seals(file, seals);
++		if (err)
++			return err;
++	}
++	return file_get_seals(file);
++}
+diff --git a/include/linux/fs.h b/include/linux/fs.h
+index 0b638cb096e51..3e44bf6efa3d0 100644
+--- a/include/linux/fs.h
++++ b/include/linux/fs.h
+@@ -1250,6 +1250,7 @@ static inline int ra_has_index(struct file_ra_state *ra, pgoff_t index)
+  * @f_security: LSM security context of this file
+  * @f_wb_err: writeback error
+  * @f_sb_err: per sb writeback errors
++ * @f_seals: F_OFD_SEAL_* seals, protected by @f_lock for writes
+  * @f_ep: link of all epoll hooks for this file
+  * @f_task_work: task work entry point
+  * @f_llist: work queue entrypoint
+@@ -1286,6 +1287,7 @@ struct file {
+ 	/* --- cacheline 2 boundary (128 bytes) --- */
+ 	errseq_t			f_wb_err;
+ 	errseq_t			f_sb_err;
++	unsigned int			f_seals;
+ #ifdef CONFIG_EPOLL
+ 	struct hlist_head		*f_ep;
+ #endif
+diff --git a/include/linux/ofd_seals.h b/include/linux/ofd_seals.h
+new file mode 100644
+index 0000000000000..9df8d9825a9e4
+--- /dev/null
++++ b/include/linux/ofd_seals.h
+@@ -0,0 +1,24 @@
++/* SPDX-License-Identifier: GPL-2.0 */
++#ifndef _LINUX_OFD_SEALS_H
++#define _LINUX_OFD_SEALS_H
++
++#include <linux/compiler.h>
++#include <linux/fs.h>
++#include <uapi/linux/ofd_seals.h>
++
++/**
++ * file_sealed - check if an open file has a seal
++ * @file: the open file
++ * @seals: F_OFD_SEAL_* values
++ *
++ * Return: true if @file has any of @seals.
++ */
++static inline bool file_sealed(const struct file *file, unsigned int seals)
++{
++	return READ_ONCE(file->f_seals) & seals;
++}
++
++int file_add_seals(struct file *file, unsigned int seals);
++long ofd_seals_fcntl(struct file *file, unsigned int arg);
++
++#endif /* _LINUX_OFD_SEALS_H */
+diff --git a/include/uapi/linux/ofd_seals.h b/include/uapi/linux/ofd_seals.h
+new file mode 100644
+index 0000000000000..f706662b4a3d8
+--- /dev/null
++++ b/include/uapi/linux/ofd_seals.h
+@@ -0,0 +1,22 @@
++/* SPDX-License-Identifier: GPL-2.0 WITH Linux-syscall-note */
++#ifndef _UAPI_LINUX_OFD_SEALS_H
++#define _UAPI_LINUX_OFD_SEALS_H
++
++/*
++ * Seals on an open file description, see
++ * Documentation/userspace-api/ofd-seals.rst.
++ *
++ * fcntl(fd, F_ADD_SEALS, F_SEAL_OFD | seals) adds F_OFD_SEAL_* seals to the
++ * open file and returns all of its seals.  With no seals it only reads them.
++ *
++ * Without F_SEAL_OFD, F_ADD_SEALS adds F_SEAL_* seals to the inode of a memfd,
++ * which have nothing to do with these.
++ */
++#define F_SEAL_OFD		0x80000000U
++
++/* every seal that the running kernel has for this kind of file */
++#define F_OFD_SEAL_ALL		0x0001
++/* no more seals can be added */
++#define F_OFD_SEAL_SEAL		0x0080
++
++#endif /* _UAPI_LINUX_OFD_SEALS_H */
 
-   Xeon Gold 6548N
-   ConnectX-7 at 200G
-   24 queues
-   18 Mpps @ 678 B/pkt
-                            before  after
-   cycles/packet              2423   2046
-   L3 misses/packet           2.12   0.57
-   softirq, % of 24 cores     47.3   38.4
-
-[...]
-> Cc: Youling Tang <tangyouling@kylinos.cn>
-> Cc: Nikolay Borisov <nik.borisov@suse.com>
-
-I dunno, I'd probably consider CC'ing stable. Seems like the LTS branches
-might want to apply this.
-
-Either way: I would take a long pause before submitting this again without
-significant human improvement.
-
-As in my previous message: I actually hit this issue in a real world test
-so I am happy to write, re-test, and submit something to get this applied
-if needed.
