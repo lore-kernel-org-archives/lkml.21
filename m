@@ -1,89 +1,98 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797239822;
-	b=irpYDOun8rcA2XzB1lBQW5zpV4m3O/xXUG1AEc4xmI6bLEhhAPG8Ks0AbWjk7mu5jGeY
-	 L8xT/t5PTyvtauotp6cFrzLaVItPcs+Zx2QPnbjSouQgqOt2FKMX1aLyVuxtVbOCB8alH
-	 Mi8HIHW/WBYRm95Vq5aXahbeWuQ/9HqjyeptzdmXSAIIg6IFMFM4c6qafaJKLdPtmFRcO
-	 FNCk6SQHSVGUJO+eLddq5aM/HSmW9W5uwh473tlUiQ2ddPPJ/s7Xq1FdJaRqadas2TZCK
-	 0DOwq+Yxq5SOhSuc5m5mX4fNVxK7sziCrsT6w4wDUjKnCgzytX00BZ+FlIEYgpgt4gQ==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797239822;
-	h=Received:DKIM-Signature:Received:From:To:Cc:Subject:Date:Message-ID:
-	 Content-Type:Content-Transfer-Encoding:MIME-Version:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To;
-	bh=s8JFhKPAOZcMLXQ9azaaAw/ruia1k1e3nqzybji+WSE=;
-	b=XaaNxbFe+Wf6V9rx8OScQs38X3xTukXN1f/zvQ87nBrStvfiY0+E2dkI80NxBnmLRmzJ
-	 uDHFgaFkSIgDUBtRsV72gOsRPQq0UYjimFztUBK8ukUUW7JzkiPHV8eOOMDFqitUbwqnN
-	 J8YpNs3gjVP9hu8AWGigGi/CvBt1xudcPueF43ILSNvUwsLzi0Hgp9STsp3T664KVbt7/
-	 xWx7iUWTB97oTtI3KoJNFq+YLen2T2cjQcysrR1RFg21wGNfRJMsLpPGjC5227tE4ewim
-	 4aLz1v4ajMk0aJ50JOuMPgkPL36ULM7VlOSqOSUqmeqpcLL7hJXlVXZjyz8u4hTK16g==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=CqYtmvkR;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
-	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 73E3F606B58A;
-	Mon, 14 Dec 2026 09:17:02 +0000 (UTC)
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=CqYtmvkR
-Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
-ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1797239822;
-	b=ou/3TylXxBOWiQ8s5uWtzonp61mxKqHg1eoRhMm4zl67xWgMCO1tfD4j+lucWpVBqG51
-	 nnIUecEXA9pa0/VPTyrPkHjTQEu4CmTt9aUjwRF0tePR+NhNiL4sLyYlyaNZiwvwz+pbF
-	 npPKeTU7FS5Nd2o7tEpV+iWzKP4oxX+rdaDMyrSW+R9hSTg7nLLZ4MRmLNZHFtn7hNjuj
-	 oAgRS/TrmAPdl8kSjcZUJYGblWRacaAD+yBVQe6Fu3zAR4kQk3qOGBdxC9cn61NEtohGt
-	 1FiDxnSNe2+hYgU1vJO5lQRLPpiT226Uc6vBJ4dNmG1pC7F2m36t/ZZJ7hXpR3AT9/Q==
-ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1797239822;
-	h=DKIM-Signature:Received:From:To:Cc:Subject:Date:Message-ID:
-	 Content-Type:Content-Transfer-Encoding:MIME-Version:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To;
-	bh=s8JFhKPAOZcMLXQ9azaaAw/ruia1k1e3nqzybji+WSE=;
-	b=HzOGDlNMUwuUJ2jkO8jGgQtj2pkB10ErRcAayQqPPYkWpim6PUWRb5Y/Du3ABV6cZjXo
-	 lib30hqRZiD/BHrRmNf+K5iIsAFpXmsen045y3yxg1JOtnfeRkhCUDttcaum3f0duLUD5
-	 p9rhskSiDioilBvJGTIg8IMrZKL6szpmcKanFzllcJuxHBgbIjuId3LwpFmvS5eF6kvlI
-	 fs6XzxLYJOZOftH2kM6X+zy9R2Ulw+wJ47gO82bCqeFMvvHVf/xr0mqrT0mAmaubIiZhY
-	 m0qHM/jMjcCmvLT861pV9vlywP+KUhCzJddcwKlRAh/jm34Z2e7txMIY2IzYqBgpgpQ==
-ARC-Authentication-Results: i=1; smtp.kernel.org; 
-	arc=none smtp.remote-ip=100.80.115.77
-Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.53
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1797239884;
+	b=1IwKflbZJIbBQf+EV6FKq33Ryv7ON7aW5Koq/VRDaRYg1lpG5tI3rSNsslWuZm6v54gC
+	 l/dCt4zPhAjYMFvRnOMZNqr6fXvcGCm5YMBQoGR+KE92LbU+b9vlbZXjWrreQiHA3mLr6
+	 FxZcLlVSb2qaR1GHhPDiDXRfMoVxSlB5m+AZYU8QJRYcN9q32KTWdILRXeLQbfIGRsjtz
+	 druBZQa8r51nm7mxFDhadqMbmxxMfNDCFlX4QLNJDABwAIton05ccNT1cmgFw8MJKpsNg
+	 97u07GPtr3mKjnMjUA5xoik+szOqhuMUYXNrreMP4HZxglOVDh8XP07bCWnyjbsmX3A==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797239884;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 Date:From:To:Cc:Subject:Message-ID:References:MIME-Version:
+	 Content-Type:Content-Disposition:In-Reply-To;
+	bh=mHCqUbKNKj3Qtju1+Nvs1VP4H8Tt1dFgzWU4e2lQMek=;
+	b=zSmDaeC9PtwW3aQPdxIh0La4kiJXsH7BBifnWg//Lu8fatI/6Clpo/HaYn1u+9DVHkAO
+	 Logs16gVnvwc4IljEQOBzBaJpm2sMpXFBXJniPtBDh/BcJYQGEnkAlx8cZRdcZLyfCJlf
+	 DlesgQujhBiCwTbDaz+fd8RE1WIT8C6P3gc1YsjXPHjSYATePkhLzyoxeB12KVY8JlbwU
+	 455CNxvSuKRifQfHuOyQ/cyG+llGucMxjTUSc3OgO4m7IORHtgG/CoYdftdkhCAlwsoh9
+	 QZ1gKF4Z7/OaBk/Z5v65+Pw5Fmh6dNsAmGL1sZEp+yYyUE5bVKiIhIVupAq0df0ve7w==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=suse.com;
+	spf=pass smtp.mailfrom=suse.com;
+	dkim=pass header.d=suse.com header.i=@suse.com header.a=rsa-sha256 header.s=google header.b=aYs4Ytfm;
+	arc=none smtp.remote-ip=209.85.221.53
+Received: from mail-wr1-f53.google.com (mail-wr1-f53.google.com [209.85.221.53])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id 737DF1F00936;
-	Mon, 14 Dec 2026 09:17:01 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797239822;
-	bh=s8JFhKPAOZcMLXQ9azaaAw/ruia1k1e3nqzybji+WSE=;
-	h=From:To:Cc:Subject:Date:Reply-To;
-	b=CqYtmvkRWZXPtGsGIbEYfLP2a65UiWslS0878wKVn4u3RTDrak/ArpkxZcr10UPa1
-	 d6w6LnF9YLipbjapn+JXkEeT4FKXRSM0Wy+xzwVG2WS1fyU2UISOKO5ZHYcKH2GfdD
-	 rqLQam4FPZaZUoHSbO0kd0WMBgwdJ+jjsqQGAU1TonHTbj0KQqJEKgIOzT5mMWGKgw
-	 pqiz2QGNCXdAuA26bGAUbWZrq6HnJfUjJ0Cm47Wqojfn4eFKWxMrQeHExZ9wSlz5d7
-	 iqAKWZyPBE7u+zZXQPY3Wk79IoJhudVHl2vOtmZndV5P/o/5ufnj8nuJHDM1Ur2lpS
-	 gEe19APcqCjKA==
-Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id 05F8153A9B;
-	Mon, 14 Dec 2026 09:17:01 +0000 (UTC)
-From: Bin Luo via B4 Relay <devnull+luob87709.gmail.com@kernel.org>
-To: Alexander Aring <alex.aring@gmail.com>, 
- Stefan Schmidt <stefan@datenfreihafen.org>, 
- Miquel Raynal <miquel.raynal@bootlin.com>, 
- "David S. Miller" <davem@davemloft.net>, Eric Dumazet <edumazet@kernel.org>, 
- Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>
-Cc: Simon Horman <horms@kernel.org>, linux-wpan@vger.kernel.org, 
- netdev@vger.kernel.org, linux-kernel@vger.kernel.org
-Subject: [PATCH net] mac802154: disable beacon and scan work synchronously
- during teardown
-Date: Mon, 14 Dec 2026 17:17:00 +0800
-Message-ID: <20261214091700.500-1-luob87709@gmail.com>
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 8bit
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 53D4E606B5AE
+	for <linux-kernel@vger.kernel.org>; Mon, 14 Dec 2026 09:18:04 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 53D4E606B5AE
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=suse.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=suse.com
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=suse.com header.i=@suse.com header.a=rsa-sha256 header.s=google header.b=aYs4Ytfm
+Received: by mail-wr1-f53.google.com with SMTP id ffacd0b85a97d-498f5fa4f70so2351719f8f.0
+        for <linux-kernel@vger.kernel.org>; Mon, 14 Dec 2026 01:18:04 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=suse.com; s=google; t=1797239883; x=1797844683; darn=vger.kernel.org;
+        h=in-reply-to:content-disposition:content-type:mime-version
+         :references:message-id:subject:cc:to:from:date:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=mHCqUbKNKj3Qtju1+Nvs1VP4H8Tt1dFgzWU4e2lQMek=;
+        b=aYs4YtfmXVjJLkBgsB17sq8agnXmkOoXbYyJIu0OqvkJFayX3pthbmoUZdPudxgP1O
+         VFYuzIbmub4KMgLghLKbstdJIDjVvQM4DLXH0OJX55ViXKQaQHUZA4Oufan5NoOoZcUu
+         IZ1ujmryAMgwTOQHoTWvhJd2/LZoRqzWnCFnkwlthfcryZzWEYgf/GHzoXw+QFqdhDx5
+         RX+R12XOqRPBiyKBGwiFkHsQrbYUX2cTrUoZIpMwFU1eUfTbdxP2OEQpY7q2VbUDa97r
+         AgnP8DUTyM1Omm/G/Ka32Up0gA3RIcZTgKGCC8FAw2aAkcRvqFrPRA2mmE10Kov42aKN
+         o6JQ==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797239883; x=1797844683;
+        h=in-reply-to:content-disposition:content-type:mime-version
+         :references:message-id:subject:cc:to:from:date:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=mHCqUbKNKj3Qtju1+Nvs1VP4H8Tt1dFgzWU4e2lQMek=;
+        b=kVoqj5jYVmTI6od4TMYyT/H2q+TW881ROx2VvyOWHz+ra0ukZ3BLeyN/2vHufnjert
+         ahPVxQQpmoDDumNXBUW1GbKZHTwgrEUg3C4Bh2XgaXIZvf6kD0cE65+eriMWCy4QWURt
+         wN895P4ayi5IRU/YCcf0MRwM17z4RTxujOr9II8Ro+Qh3kVG7B14b4ZT0GtCEq56hwU3
+         ot8kgZIVw8W/Z7X6Qxr82ZTSlUn1Iai+nVx3I0PwTVn6B7jrGQVIHkAZ0iYrswqKp7C0
+         7L+FIOlcCfpAwdSwd37lx2FEVWNnKiaN0+oBC6CWAaQUr6tt3wxCYp3djNRS5vWeOgEi
+         SfrA==
+X-Forwarded-Encrypted: i=1; AL+hErHd/R5dP+bh6zFEokk6VDQLqSbcK53PUonUIMTSMfuWx8wDAuIOBj4UxDgCIPMeT1O+mz1/uvBqZ5d6kok=@vger.kernel.org
+X-Gm-Message-State: AB4q+uGbhH7cFl9T8qNeqvXXW+IY8B7cHo1gQPAtb4+Nc/O8Avykghth
+	4DtfbhoO/FWe8TeCQzmApXG0JJxGs/4JT1Ygb87fH19um3NTXFey1pOcdbgnDeCs8uI=
+X-Gm-Gg: AZFdTZedJlbAF7aYCKhm/M8kyeRT2Tv8agiY1tDW/CCGbwYHm+XZMG88VoDqGij414f
+	DfWONbIIHzYiEm0q+m9y7ToKWCVIS2VE3Ci+yV7zUJo6f6/IXpkujakElnVylvZIACK8EYkCORd
+	0zfWZebLIHZB5EjR3VAfeC8N5drprlDZ/gBkg9VZTnuMLstExnYqk3tfv5IzJW2jqw3sLhNCrZ9
+	JIdyJuSNXlOVIr61d2dJYCIUfcvx+lB01mTMQkV89Tj4fXpST3p0HacdSJRF4U9AWE2IQ/zULSp
+	GC7Abu40FhYJ4kcQ9P31WJcBVkp5LlohsULeRI7YJjiL17A5jCxU5RerOJK7NK3ZFMLx+4qzLhU
+	d0p5+OyIgNhdGnGlJ5SbQBvZYy95Xv16gUyQbJIM0YjB1wn1ZHKjMh4qwbwwGpnIyD+Dtzc1t3g
+	s9x8gln2ld4jvIzLW7Yzmuay4MClKirkA98M/XDttkfkgoJPxYh7LGJR7mdj5GwMoKtV5a8HFF8
+	JsuzbU7reLLG5slofTqMEbrFIVEd+aeJhM+rhAdHfg7r6aic2sqhxCtZfb8C5k3FzGqn1di4VKb
+	U6KXSJ2iTkJfT6IyL5/b
+X-Received: by 2002:a05:6000:299c:20b0:4e4:64f9:46d6 with SMTP id ffacd0b85a97d-4e55aca4cc5mr6672796f8f.49.1797239882529;
+        Mon, 14 Dec 2026 01:18:02 -0800 (PST)
+Received: from pathway ([176.114.240.130])
+        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4e64d261738sm9121107f8f.52.2026.12.14.01.18.01
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Mon, 14 Dec 2026 01:18:02 -0800 (PST)
+Date: Mon, 14 Dec 2026 10:17:59 +0100
+From: Petr Mladek <pmladek@suse.com>
+To: Chris Down <chris@chrisdown.name>
+Cc: Jonathan Corbet <corbet@lwn.net>,
+	Shuah Khan <skhan@linuxfoundation.org>,
+	Randy Dunlap <rdunlap@infradead.org>, linux-doc@vger.kernel.org,
+	linux-kernel@vger.kernel.org, linux-fsdevel@vger.kernel.org,
+	John Ogness <john.ogness@linutronix.de>, printk@lists.linux.dev,
+	kernel-team@meta.com, Andy Shevchenko <andriy.shevchenko@intel.com>
+Subject: Re: [PATCH v2 2/2] docs: filesystems: proc: Clarify the p flag in
+ /proc/consoles
+Message-ID: <ax-0R3_GTII-Jh9-@pathway>
+References: <cover.1797013080.git.chris@chrisdown.name>
+ <1de6ae907b4376064c17eb9220b0de395baa4e25.1797013080.git.chris@chrisdown.name>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -93,103 +102,21 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1797239820; l=3523;
- i=luob87709@gmail.com; h=from:subject:message-id;
- bh=/wFL8XZP8MwzKUD1SnqxigOJfJYcnuzSGn+TBJazg7M=;
- b=SUtJtKTwnYUCPzJzKSxLbay/flpgodoEEnn/VXK+Z6KDLnJjKhCp+uBL6FLkFvQ47gvC4+wHP
- wqKCL6BeHyyB25CUBS/D1sSG5wsI2JHBN8MduUrLnpVIlQS0PHY/9E4
-X-Developer-Key: i=luob87709@gmail.com; a=ed25519;
- pk=qac/JyfPpjPD91IsbcZY5AvHG2LdM5meIPeVzh4kuN0=
-X-Endpoint-Received: by B4 Relay for luob87709@gmail.com/default with
- auth_id=1739
-X-Original-From: Bin Luo <luob87709@gmail.com>
-Reply-To: luob87709@gmail.com
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <1de6ae907b4376064c17eb9220b0de395baa4e25.1797013080.git.chris@chrisdown.name>
 
-From: Bin Luo <luob87709@gmail.com>
+On Fri 2026-12-11 13:34:17, Chris Down wrote:
+> The current description doesn't say what CON_PRINTBUFFER does. The flag
+> makes a console replay the existing printk backlog when it is
+> registered, and register_console() clears it on the preferred console if
+> a boot console was already registered, which is why p can be absent.
+> Describe the behaviour instead.
+> 
+> Suggested-by: John Ogness <john.ogness@linutronix.de>
+> Signed-off-by: Chris Down <chris@chrisdown.name>
 
-mac802154_stop_beacons_locked() uses cancel_delayed_work(), which does
-not wait for a currently running mac802154_beacon_worker().  While
-ieee802154_unregister_hw() holds RTNL in ieee802154_remove_interfaces(),
-an in-flight mac802154_beacon_worker() can be blocked waiting on RTNL
-inside mac802154_transmit_beacon().  Once ieee802154_unregister_hw()
-releases RTNL, the worker resumes and unconditionally re-arms
-local->beacon_work for local->beacon_interval.
+Reviewed-by: Petr Mladek <pmladek@suse.com>
 
-Commit f89a03c1e1db ("mac802154: Cancel scan work synchronously during
-hardware teardown") added cancel_delayed_work_sync(&local->scan_work) to
-ieee802154_unregister_hw(), but missed local->beacon_work.  Because
-destroy_workqueue(local->mac_wq) does not cancel pending delayed-work
-timers, ieee802154_free_hw() then frees struct ieee802154_local while
-local->beacon_work.timer is still active, triggering:
-
-  ODEBUG: free active (active state 0) object: ... object type: timer_list
-          hint: mac802154_beacon_worker+0x0/0x990
-  WARNING: lib/debugobjects.c:629 at debug_print_object+0x189/0x2a0
-  Call Trace:
-   debug_check_no_obj_freed+0x4b7/0x600
-   kfree+0x2db/0x530
-   device_release+0xc8/0x240
-   kobject_put+0x14d/0x280
-   hwsim_del_radio_nl+0x136/0x1d0
-
-Use disable_delayed_work_sync() for both local->scan_work and
-local->beacon_work in ieee802154_unregister_hw() before destroying
-local->mac_wq, so neither delayed work can remain armed or be re-queued
-(including by a concurrently running mac802154_rx_mac_cmd_worker()).
-Also check mac802154_is_beaconing(local) before re-queueing in
-mac802154_beacon_worker() so stopping beacons does not schedule an extra
-delayed tick.
-
-Fixes: 3accf4762734 ("mac802154: Handle basic beaconing")
-Signed-off-by: Bin Luo <luob87709@gmail.com>
----
- net/mac802154/main.c | 3 ++-
- net/mac802154/scan.c | 8 +++++---
- 2 files changed, 7 insertions(+), 4 deletions(-)
-
-diff --git a/net/mac802154/main.c b/net/mac802154/main.c
-index ba6311e98c8b..4a065171aa96 100644
---- a/net/mac802154/main.c
-+++ b/net/mac802154/main.c
-@@ -285,7 +285,8 @@ void ieee802154_unregister_hw(struct ieee802154_hw *hw)
- 
- 	rtnl_unlock();
- 
--	cancel_delayed_work_sync(&local->scan_work);
-+	disable_delayed_work_sync(&local->scan_work);
-+	disable_delayed_work_sync(&local->beacon_work);
- 
- 	destroy_workqueue(local->mac_wq);
- 	destroy_workqueue(local->workqueue);
-diff --git a/net/mac802154/scan.c b/net/mac802154/scan.c
-index b590cfb70dac..63825abd19c4 100644
---- a/net/mac802154/scan.c
-+++ b/net/mac802154/scan.c
-@@ -434,8 +434,9 @@ void mac802154_beacon_worker(struct work_struct *work)
- 	/* Wait an arbitrary amount of time in case we cannot use the device */
- 	if (local->suspended || !ieee802154_sdata_running(sdata)) {
- 		rcu_read_unlock();
--		queue_delayed_work(local->mac_wq, &local->beacon_work,
--				   msecs_to_jiffies(1000));
-+		if (mac802154_is_beaconing(local))
-+			queue_delayed_work(local->mac_wq, &local->beacon_work,
-+					   msecs_to_jiffies(1000));
- 		netdev_put(sdata->dev, &dev_tracker);
- 		return;
- 	}
-@@ -451,7 +452,8 @@ void mac802154_beacon_worker(struct work_struct *work)
- 		dev_err(&sdata->dev->dev,
- 			"Beacon could not be transmitted (%d)\n", ret);
- 
--	if (interval < IEEE802154_ACTIVE_SCAN_DURATION)
-+	if (interval < IEEE802154_ACTIVE_SCAN_DURATION &&
-+	    mac802154_is_beaconing(local))
- 		queue_delayed_work(local->mac_wq, &local->beacon_work,
- 				   local->beacon_interval);
- 	netdev_put(sdata->dev, &dev_tracker);
--- 
-2.43.0
-
-
-
+Best Regards,
+Petr
