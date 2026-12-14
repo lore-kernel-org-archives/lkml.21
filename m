@@ -1,70 +1,102 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=91.189.121.228
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=40.107.209.139
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
 	t=1797264440;
-	b=DyCsB/Ya/ibeIDnZH+GjpWexpLoiZgyN8bCdIqIIhQTobgFIHqqsWf1fHQuDzXlh7WeR
-	 4V/z7glmFoRJsARpaPfe7mHr1hqp3W0YsD+d1KSqOWUEpc/WUGQQ91lgFlxPGF9kfGBd9
-	 CNVIKJUohLLhwzJNn8Eo4Xi5yPaMVT//P59KOUkPnaPWAu1qikn6AxAbsdgGLuDiDNOrT
-	 wlOJwG/xHVyBudz4xsg3oG8nvJjAF0DmZggj8gOANBmMJb3Kq5vpOozAwY+a2JsibGtll
-	 LO5xNmBSE8C2Saar8c6sS6xmRR3eAVcD1pl3N5wEg5/Wxi5b5rKCqcgYM2VGvSHh47g==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	b=lR3k8H5IgcQRCChtnwYDysJechJ5xHa6fau3/7kLSHGObjusnyZB+lFLhuDFpBeQBMlI
+	 W43pkD93tjhJHUpFSyOTroLft6KHBGlrDkilBjv3qTDyv0qZD98PtxLDBiT2D9ztiGVbs
+	 VhrcCnrADqJjFe6efWzy3Lop7TXaFt3Hh4giReO1s+UXgEgilQEcCJF1P9qRqP47EbIIf
+	 8ulevwK9S4bR07ESDUNgpHOszxYDc/WNoEMp6z0fDil5bQ838MEt8ft1F8nlCvtQtV2Vn
+	 c3lKKHBXqTOxS3XOxsOsvb7r9T+ivjqfCVspHIZsMBI+VyKKqvF6im66JX9XUL+eqIw==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
 	a=rsa-sha256; c=relaxed/relaxed; t=1797264440;
-	h=DMARC-Filter:Message-ID:DKIM-Signature:Subject:From:To:Cc:Date:
-	 In-Reply-To:References:Content-Type:MIME-Version;
-	bh=YkMT66jODfaxcPzahRSgC4NGRP/Wc05hxhd0qt+UwXg=;
-	b=T+rQj2ygboVS0kS90Z8LrFiTAVQpjUXfu7vmYccytNVEIqDLW34h9iaOIq0IfvbaMNS2
-	 2ixde2KYcYtKdqr8xwuVxiGFeUhl1j4c2OJu+COXlZPF66Zt0vnGZI5wcwJmoc1EN4pn4
-	 mG8lGuUY06oNH1sD+KpMLD5l8EWpAevLeU6ZHs6Qoh4R7t8Tcrwe5D9BN5ig+M6Z1UR6J
-	 OThhTSoEEkIdy1Wzl3fxQRthD44j4l+9g5dCnklJ8kjmfH4lJQMyXKe+gQLXIKB4xDdi5
-	 e6XlgKL8qj86tJtoe175EAEBEs8Bpp4jX5wuA3fPRsZz83dNHaobtzrOmd3rObOqJHA==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=itx.no;
-	spf=pass smtp.mailfrom=itx.no;
-	dkim=pass header.d=itx.no header.i=@itx.no header.a=rsa-sha256 header.s=mx.itx.no header.b=b9EpVK29;
-	arc=none smtp.remote-ip=91.189.121.228
-Received: from mx.itxnorge.no (itx-kvm-14.itxnorge.no [91.189.121.228])
+	h=DMARC-Filter:DKIM-Signature:Received:Received:From:To:Cc:Subject:
+	 Date:Message-ID:X-Mailer:Content-Transfer-Encoding:Content-Type:
+	 X-ClientProxiedBy:MIME-Version:X-MS-PublicTrafficType:
+	 X-MS-TrafficTypeDiagnostic:X-MS-Office365-Filtering-Correlation-Id:
+	 X-MS-Exchange-AtpMessageProperties:X-MS-Exchange-SenderADCheck:
+	 X-MS-Exchange-AntiSpam-Relay:X-Microsoft-Antispam:
+	 X-Microsoft-Antispam-Message-Info:X-Forefront-Antispam-Report:
+	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
+	 X-MS-Exchange-AntiSpam-MessageData-0:
+	 X-MS-Exchange-AntiSpam-MessageData-1:X-OriginatorOrg:
+	 X-MS-Exchange-CrossTenant-Network-Message-Id:
+	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
+	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
+	 X-MS-Exchange-CrossTenant-FromEntityHeader:
+	 X-MS-Exchange-CrossTenant-Id:X-MS-Exchange-CrossTenant-MailboxType:
+	 X-MS-Exchange-CrossTenant-UserPrincipalName:
+	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
+	bh=Lkigdg1az0iZbcweZ7Xqrbc8vx68/dfv/Cn/wmrKLyU=;
+	b=eqfHhe5LRTQDoKyX88wJSIp23mBP/MCZ6GYzIULZGpsIBOm1zmHEpfNyGUcSXh/xc5xh
+	 kCc2F/bMrv0GZ1twEV2leIz9N5iRKTiCUiOQ8tVptpx4AQaZiGBvP7lsl6OXpablO1jwR
+	 IzVsbiFum2XYKF0YjJvPmj+ttkiZ/cc7F6I509ZX4055vNnkyUQXtjUGS57eqUQMByzA0
+	 +hHrtlpYRz3yneRu/m/HDX11r/sqpgYDAiijjvliZTHaTDfqNGG/YCl9q32y6blN53Vv5
+	 WBubqt1nOSr84Vg5fvW5kYbd2tywWh43mLHGBpONppruJ5bOiEOg31sePgObSuaOKKQ==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=os.amperecomputing.com;
+	spf=pass smtp.mailfrom=os.amperecomputing.com;
+	dkim=pass header.d=os.amperecomputing.com header.i=@os.amperecomputing.com header.a=rsa-sha256 header.s=selector2 header.b=TgjTvo4z;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=40.107.209.139
+Received: from PH8PR06CU001.outbound.protection.outlook.com (mail-westus3azon11022139.outbound.protection.outlook.com [40.107.209.139])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0FE2B606A329
-	for <linux-kernel@vger.kernel.org>; Mon, 14 Dec 2026 16:07:18 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0FE2B606A329
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=itx.no
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=itx.no
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E2F48606A327;
+	Mon, 14 Dec 2026 16:07:17 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E2F48606A327
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=os.amperecomputing.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=os.amperecomputing.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=itx.no header.i=@itx.no header.a=rsa-sha256 header.s=mx.itx.no header.b=b9EpVK29
-Message-ID: <d7da7ae209dfbf88b3519756e9a53ef02d8367df.camel@itx.no>
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=itx.no; s=mx.itx.no;
-	t=1797264431;
-	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
-	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
-	 in-reply-to:in-reply-to:references:references;
-	bh=YkMT66jODfaxcPzahRSgC4NGRP/Wc05hxhd0qt+UwXg=;
-	b=b9EpVK29MBWGY2osZWH749gtK7WPEcuMpHJFs9fhI5fOe6nr9E1K9ibQzAeYoC2CJgNJLp
-	XYtYoULMrvAoCkyrGM28oKPoxCgyE4CohGrhz5R8HOY+JuilyRIxkTmdL+6//VzJNJQO5T
-	CIubU8CvLMg+vldQxr7/W1JmKjbdX84=
-Subject: Re: [RFC PATCH 1/2] sched/cputime: Account the whole tick to the
- task it hits
-From: Stian Halseth <stian@itx.no>
-To: Keisuke Nishimura <keisuke.nishimura@inria.fr>, 
-	linux-kernel@vger.kernel.org
-Cc: Ingo Molnar <mingo@redhat.com>, Peter Zijlstra <peterz@infradead.org>, 
- Juri Lelli <juri.lelli@redhat.com>, Vincent Guittot
- <vincent.guittot@linaro.org>, Dietmar Eggemann <dietmar.eggemann@arm.com>,
- Steven Rostedt <rostedt@goodmis.org>, Ben Segall <bsegall@google.com>, Mel
- Gorman <mgorman@suse.de>, Valentin Schneider <vschneid@redhat.com>, K
- Prateek Nayak <kprateek.nayak@amd.com>, Anna-Maria Behnsen
- <anna-maria@linutronix.de>, Frederic Weisbecker <frederic@kernel.org>,
- Thomas Gleixner <tglx@kernel.org>, Shrikanth Hegde <sshegde@linux.ibm.com>,
- Alexander Gordeev <agordeev@linux.ibm.com>, Heiko Carstens
- <hca@linux.ibm.com>
-Date: Mon, 14 Dec 2026 17:07:09 +0100
-In-Reply-To: <8a2a5d9d-c929-46cd-bc0e-5896cb7954f0@inria.fr>
-References: 
-	<a37a6e6bbffa4b57725296d12c47967d423de5d9.1797003454.git.keisuke.nishimura@inria.fr>
-	 <d373aedf05fecd2148a1d0905509b0b51bdf402c.camel@itx.no>
-	 <8a2a5d9d-c929-46cd-bc0e-5896cb7954f0@inria.fr>
-Content-Type: multipart/signed; micalg="pgp-sha512";
-	protocol="application/pgp-signature"; boundary="=-Or0yFeXTAhh11HW8JQuY"
+	dkim=pass (1024-bit key, unprotected) header.d=os.amperecomputing.com header.i=@os.amperecomputing.com header.a=rsa-sha256 header.s=selector2 header.b=TgjTvo4z
+ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
+ b=MIXoe/1HuEKrMZ5HkIoYIvn9F4Z1PnufbKdcysdJXsMUKu1nkCYWJ78uMxFhYMqd4CeGKnDzokxdJCyKdpp5Hshdopb72+sIoh2ENqar25/FCp8cucgmHJw3QlcUN3LjFMFtjF75MskXjTz0QmkPr1jnGWjjyOlXJBt4tLbjIhzPSR/UWmQD6cTDqMCyYBQ9Sek2a6P/kiGUwEr+8RQy7ZV7lKERSwkKWg7TD30rACw9vPkNHUxpjvBeqnXXz7Ko7L6wsbvQosuWA1sZRjWg7d7t/y9vy6jYspmcuHb5GgLjAuQqRjHK9/GdhvhLcESFfFnnZTdSlge4WzeDrqUx5Q==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
+ s=arcselector10001;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
+ bh=Lkigdg1az0iZbcweZ7Xqrbc8vx68/dfv/Cn/wmrKLyU=;
+ b=fvn2XunN4Ll0DHr6Dp6RIdIyh7Chi7pwO75oaEQJyXi2WeyhKh7ZS2XS/sAgTgY40a4oQErmn6Mo4vqNy5O90tgceg5i8dMsdFzM4L32lYgUbtcDEK1PnU4/9sxrxNW9fXtuLyps833pZc4Mj+EZHzOffA7m7LDcHUnVnQ0b/tjpyFg7PmP+wSvWZrtJ6IwundnSwPmSW3qIF3iUPoIogtjcs5wLJRLSaxfkcVHpwqowk3GFavRAJ6vcH4LD4zA8Swn6UWbTkkm/+3cb4bkJZoifsZ5PEa9AZhee7iryLLh7l7nN7iiwTIuZ+9TyCTZsMIelZN+dCdp+ytJI7ctZ3Q==
+ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
+ smtp.mailfrom=os.amperecomputing.com; dmarc=pass action=none
+ header.from=os.amperecomputing.com; dkim=pass
+ header.d=os.amperecomputing.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+ d=os.amperecomputing.com; s=selector2;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
+ bh=Lkigdg1az0iZbcweZ7Xqrbc8vx68/dfv/Cn/wmrKLyU=;
+ b=TgjTvo4zQdYEVzSkAQ5TJSYOE+5dLqg1CjTLOrj5Sl4P3TBLs6x+UPOrJpeB0QL7yzBz+egt5Q1upcGsk2KXI2/19+NES3/6O7xUL6yzV1u8k+13a/trK3ecBFCMbvhT/TMGrMSTBujSa5f8qVqjItg1p34K8SqgWag7nj/Kd48=
+Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
+ header.d=none;dmarc=none action=none header.from=os.amperecomputing.com;
+Received: from LY0PR01MB165754.prod.exchangelabs.com (2603:10b6:404:212::11)
+ by DM4PR01MB7596.prod.exchangelabs.com (2603:10b6:8:60::8) with Microsoft
+ SMTP Server (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
+ 15.21.731.6; Mon, 14 Dec 2026 16:07:13 +0000
+Received: from LY0PR01MB165754.prod.exchangelabs.com
+ ([fe80::76a1:3b69:a2fb:3b2b]) by LY0PR01MB165754.prod.exchangelabs.com
+ ([fe80::76a1:3b69:a2fb:3b2b%5]) with mapi id 15.21.0709.005; Mon, 14 Dec 2026
+ 16:07:13 +0000
+From: Adam Young <admiyo@os.amperecomputing.com>
+To: Sudeep Holla <sudeep.holla@kernel.org>,
+	Jassi Brar <jassisinghbrar@gmail.com>
+Cc: linux-kernel@vger.kernel.org,
+	linux-hwmon@vger.kernel.org,
+	"Rafael J . Wysocki" <rafael@kernel.org>,
+	Len Brown <lenb@kernel.org>,
+	linux-acpi@vger.kernel.org,
+	Andi Shyti <andi.shyti@kernel.org>,
+	Guenter Roeck <linux@roeck-us.net>,
+	Huisong Li <lihuisong@huawei.com>,
+	MyungJoo Ham <myungjoo.ham@samsung.com>,
+	Kyungmin Park <kyungmin.park@samsung.com>,
+	Chanwoo Choi <cw00.choi@samsung.com>,
+	linux-arm-kernel@lists.infradead.org
+Subject: [PATCH v3] mailbox/pcc.c: ignore errors on type 4 channels.
+Date: Mon, 14 Dec 2026 11:07:09 -0500
+Message-ID: <20261214160709.1203742-1-admiyo@os.amperecomputing.com>
+X-Mailer: git-send-email 2.53.0
+Content-Transfer-Encoding: 8bit
+Content-Type: text/plain
+X-ClientProxiedBy: CH2PR18CA0012.namprd18.prod.outlook.com
+ (2603:10b6:610:4f::22) To LY0PR01MB165754.prod.exchangelabs.com
+ (2603:10b6:404:212::11)
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -74,191 +106,93 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+X-MS-PublicTrafficType: Email
+X-MS-TrafficTypeDiagnostic: LY0PR01MB165754:EE_|DM4PR01MB7596:EE_
+X-MS-Office365-Filtering-Correlation-Id: 759cc59e-c5f5-4aa2-b770-08df59fc510b
+X-MS-Exchange-AtpMessageProperties: SA
+X-MS-Exchange-SenderADCheck: 1
+X-MS-Exchange-AntiSpam-Relay: 0
+X-Microsoft-Antispam:
+	BCL:0;ARA:13230040|10070799003|376014|7416014|366016|23010399003|1800799024|11063799006|261009223027099003|55112099003|18002099003|56012099006|261028144727099003|261102123227099003|261021135927099003|261021121427099003|261026140227099003|261022105027099003|10067099003;
+X-Microsoft-Antispam-Message-Info:
+	LONUTEd5ZsK3NbcQXKp55RM7iLF6DNQyy7+cTElMJyS5DOh+daduE2pk/dQeBS2rgZuzCGraBHqVGNxLskstWg2lUStQlKakrCOqN0RszWA3zm2corTfcoNus+TfX/5X6CqyjOGADvlcPULYmXzpQgizjn0Vfd5QD3mERFS9t3wpa8dPBRuczRle8SKO9OW28u0IScq2ILRU4qGAR8054DtlYQgzu8aagOYnt+/S5vW8eeYf5jhXQ0SJYOzjSJcvMuBqHEaFOHQ7VrNCc0l3/YC5q5sLFuJ2szwQxXKoTPSTzZP8U/IdqorJb1yNFyHfsrVCFEoAi8+SYERq3Kbzp4pukSEG2bIjy050wvn/1HSgwK6Kpw7Ircot27yDcaATmfnGIfwFHs4xPgIBbBT/TuYN8fPzi4b3QD3ljnSdkOTWUWPO90g3KCouJjlZJjzgN0UsG7yWXsktbkimjv9xZ0dxlQ/3zJCV7U2+a3u7LYyEU9KwUy9kexzYAVUoaKl3G/tLy25v2rat2JKCHB4bmYkldT8yo6QwoukKXvhjM61OXARoLcH2w+KIN11wf3X92FRxHJbdDAZIdtkidwrghYiE+mskeHdLYP0GmSWDg0fIxprSugXbyTufAKRwF5UE
+X-Forefront-Antispam-Report:
+	CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:LY0PR01MB165754.prod.exchangelabs.com;PTR:;CAT:NONE;SFS:(13230040)(10070799003)(376014)(7416014)(366016)(23010399003)(1800799024)(11063799006)(261009223027099003)(55112099003)(18002099003)(56012099006)(261028144727099003)(261102123227099003)(261021135927099003)(261021121427099003)(261026140227099003)(261022105027099003)(10067099003);DIR:OUT;SFP:1102;
+X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 2
+X-MS-Exchange-AntiSpam-MessageData-0:
+	=?us-ascii?Q?vU6py445tPhG2W9nQpVLr005yQtXCkQfPpfTRwF1burprOrCm8EtWnC0QUfl?=
+ =?us-ascii?Q?wdwLMjxTLc+9NDeysJcMmbXFQteQdvS7MiYBF6wC04Zl/YQ1Gj6+FNeWSIVO?=
+ =?us-ascii?Q?VYKThhPnPAiMLwrz95gjwWjFP7h9Nzxd2ufUKL5DCvdsEInH70Virj3Dfk2p?=
+ =?us-ascii?Q?XuNgk7rAL60l9IQpRIfbOjPdxd7dTljZgXnPy8KIer2zUTi/4yuhgsxTChII?=
+ =?us-ascii?Q?5DtyJdVHfLbKgaDKaJLK6cn2ZeNINDvu0NsWYmoqBqXc4YpVAbVziN1SDqrY?=
+ =?us-ascii?Q?wEBkDVxHdzn4zhqlnuHnr0gR9+jiUt2PVc0a0B6WVUybKOvwSE0ewWDqSjzX?=
+ =?us-ascii?Q?TI2QXs5wRWyUiDRyB+8jBF0A3rH6n+YSzkfwsoyxAOBvF0wf1ZY80KB40VeC?=
+ =?us-ascii?Q?L8sR9LGvhT82gYlIBjo8ylHf72WYMlY+EsEIk9hWzhMz7Dj8Ci5Ihqy4c1s/?=
+ =?us-ascii?Q?hdljvx3Hm6nLF8p1M3K5izmW45uPOyaJSCgtuvgis8hwP9LBeeBCnuN2DBrE?=
+ =?us-ascii?Q?ZqIiMGKACwpF6gmXyKBiiv93TdnHGj7Jq0Juh4udI3Aef/YOiXx22DV/Gjd0?=
+ =?us-ascii?Q?NQMoYYELXHi1N3X/XQGzibMHEeq3tky3AJ2CwF4JLhy5eiITYERbSKLB34iq?=
+ =?us-ascii?Q?65oXPA6tuxEuXESJYABMsbOotl9ScOQEpML8k/OZd0DgOxtNM0rHug6854xp?=
+ =?us-ascii?Q?5F/NCYLDSRxbb7OHWaxBjbYmeQhmj1dJLEMIi9v/PNzzWciCX1j2gd4fGjPe?=
+ =?us-ascii?Q?dejb6z/O2ykiA7I3YjSyVrLHabmCOzG6afbNkWmKO16oBoPFoOx7y31SbNgs?=
+ =?us-ascii?Q?uf0fXX4tid8rYnhoXoFHu/SYs3dWaj2a7ZpC8y/LYVLkySzW6mjEBy61EjHy?=
+ =?us-ascii?Q?QjurfwO98ebBWSEIvCroDbqk0MCVT5mdw1QlN40PxwKAXavrNkw+oMBytmSD?=
+ =?us-ascii?Q?ImUQObN5KNCvFCrAMr3Lz9qAh3qXxz8R8dYfUVbLrSUu+phTZn74T4rauezb?=
+ =?us-ascii?Q?YiKoX5cU4wesVSJSBMx/qMLFILLoQcuzW6Va879o9tSvMnVWNf2MdkvfGA7P?=
+ =?us-ascii?Q?5aP5POAwJRk6g8LAZOUFcmQ1qfh4ObGJ/UvGz5isvTSPFBJxC2/35VIewvDN?=
+ =?us-ascii?Q?OzSWdNwJeJMYNxfPBzcmbeCu3Ddsrarmx0plTV/RFv77G4ikK2Y0KQgu4cdj?=
+ =?us-ascii?Q?1yhahUM9JBB48G4wgGFNRHYZkPCPAiyJVNg3h5M5tt2BV3PF3oyBpGMdZvlV?=
+ =?us-ascii?Q?1SLSh4Cm9gfBVzrh0vNxLuTGZfSHG2qEcGJ2klBtC9PjEw/5I2xXTH2q4xzE?=
+ =?us-ascii?Q?0xHcyFnVRX7SjzePoYhbzj9wFfCdFWzvbAXpo7ZglGPJl0l2TqJK/tCX9aHm?=
+ =?us-ascii?Q?l/++G+sHduJuM3nH91KJSCtY2ml8VBd5qElUapbYrr2gI42Sv1QR3A3OprRI?=
+ =?us-ascii?Q?3z3zFHN0HFXY27GT9ayelRtUEWPK0XlFH5THCCaQRezIPFtAnDVQwcJ8OSxY?=
+ =?us-ascii?Q?lEmYtdn8W260b6QCBm4NneSebGNPhwjgAfSgveFmA7SrPxUZLttGG5lnkMvh?=
+ =?us-ascii?Q?sCxhNn4w+ByNIcaYn7OlqrXlutkVzMv69swIjxqqE8MHtDV97Uq6d3bNfjYF?=
+ =?us-ascii?Q?u2Z6l8f1o4cmjOnpjKS6rrP9C+d0y6xxVjfkxS8cDCzhkcF6hH3REE+snO7M?=
+ =?us-ascii?Q?JejXWLqjoJ56sBLeqHGhyKp5SMu3eahdoyuC5MwU7CuSX6iA5Uwkeu2s8EBx?=
+ =?us-ascii?Q?Lvp0DBaUduItRFWVQywmtljbYSkieMh+cfApTfnWJ7O3Dod7J3eB0UQprNSs?=
+X-MS-Exchange-AntiSpam-MessageData-1:
+	4lRmaHVYwLHwCG5alBbPmqrEBSEdNLnraYY+7S4aGQapw6GLMiRsOIwQ
+X-OriginatorOrg: os.amperecomputing.com
+X-MS-Exchange-CrossTenant-Network-Message-Id: 759cc59e-c5f5-4aa2-b770-08df59fc510b
+X-MS-Exchange-CrossTenant-AuthSource: LY0PR01MB165754.prod.exchangelabs.com
+X-MS-Exchange-CrossTenant-AuthAs: Internal
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 14 Dec 2026 16:07:13.6705
+ (UTC)
+X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
+X-MS-Exchange-CrossTenant-Id: 3bc2b170-fd94-476d-b0ce-4229bdc904a7
+X-MS-Exchange-CrossTenant-MailboxType: HOSTED
+X-MS-Exchange-CrossTenant-UserPrincipalName: 8+MBvrnIrE54HxTj2AbumquoVgahchv5aHHM/oPWZG8w10ETZKN9Hlbk2CdcJzfnRoOVnnJAKycnGmg51Ja7RO24zZVs2mlgwRJTTbPXh+mWL8nxJuiBvL8z/5FiuIKJ
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: DM4PR01MB7596
 
+THE ACPI spec states:
 
---=-Or0yFeXTAhh11HW8JQuY
-Content-Type: text/plain; charset="ISO-8859-1"
-Content-Transfer-Encoding: quoted-printable
+"[The Error status register] Contains the processor relative address,
+represented in Generic Address Structure (GAS) format, of the Error status
+register. This field is ignored by the OSPM on slave channels"
 
-Hi Keisuke,
+Referring to type 4 channels.
 
-On Mon, 2026-12-14 at 15:07 +0100, Keisuke Nishimura wrote:
->=20
->=20
-> Thank you for the testing (even on the sparc machine)!
+https://uefi.org/htmlspecs/ACPI_Spec_6_4_html/14_Platform_Communications_Channel/Platform_Comm_Channel.html#hw-registers-based-communications-subspace-structure-type-5
 
-Yes, that's where I found the problem with the idle time accounting in
-the first place ;-)
-
->=20
-> > Some comments on the code below.
->=20
-> I am going through your comments now, and I'm also interested in seeing y=
-our=20
-> alternative implementation.
-
-Here it is, on 7.4-rc7. It is only for comparison. Take from it what
-you find useful.
-
-The tick puts the overlap in a per-CPU variable. The account functions
-are unchanged for the task. task_group_account_field() and
-account_idle_time() leave the overlap out of kernel_cpustat. The
-variable is zero outside the tick, so the other callers see no
-difference.
-
-Two things differ from your patch. The idle task and a kthread in
-play_idle_precise() get the whole tick again, since nothing tests for
-them. Steal and IRQ time are subtracted where they were.
-
-I ran the same tests on it in the x86 guest, with IRQ_TIME_ACCOUNTING
-and lockdep. The task gets 0.96 to 1.01 of its runtime. I have not
-tested it on a KVM host, so the guest time part is untested.
-
-/Stian
-
+Signed-off-by: Adam Young <admiyo@os.amperecomputing.com>
 ---
- kernel/sched/cputime.c | 61 ++++++++++++++++++++++++++++++++++++----------=
-----
- 1 file changed, 44 insertions(+), 17 deletions(-)
+ drivers/mailbox/pcc.c | 3 +++
+ 1 file changed, 3 insertions(+)
 
-diff --git a/kernel/sched/cputime.c b/kernel/sched/cputime.c
-index 17f3cbd5d..b9d68a3bc 100644
---- a/kernel/sched/cputime.c
-+++ b/kernel/sched/cputime.c
-@@ -103,18 +103,38 @@ static u64 irqtime_tick_accounted(u64 dummy)
-=20
- #endif /* !CONFIG_IRQ_TIME_ACCOUNTING */
-=20
--static inline void task_group_account_field(struct task_struct *p, int ind=
-ex,
--					    u64 tmp)
-+/*
-+ * Part of the current tick's period that the dyntick-idle accounting has
-+ * already accounted. The task still gets the whole tick. Only kernel_cpus=
-tat
-+ * leaves this part out.
-+ */
-+static DEFINE_PER_CPU(u64, cpustat_tick_skip);
+diff --git a/drivers/mailbox/pcc.c b/drivers/mailbox/pcc.c
+index 14dc4a187bfc6..28e0918a17445 100644
+--- a/drivers/mailbox/pcc.c
++++ b/drivers/mailbox/pcc.c
+@@ -271,6 +271,9 @@ static int pcc_mbox_error_check_and_clear(struct pcc_chan_info *pchan)
+ 	u64 val;
+ 	int ret;
+ 
++	if (pchan->type == ACPI_PCCT_TYPE_EXT_PCC_SLAVE_SUBSPACE)
++		return 0;
 +
-+static inline u64 cpustat_tick_cputime(u64 cputime)
-+{
-+	u64 skip =3D min(__this_cpu_read(cpustat_tick_skip), cputime);
-+
-+	__this_cpu_sub(cpustat_tick_skip, skip);
-+	return cputime - skip;
-+}
-+
-+/* Returns the time added to kernel_cpustat. */
-+static inline u64 task_group_account_field(struct task_struct *p, int inde=
-x,
-+					   u64 tmp)
- {
-+	u64 stat =3D cpustat_tick_cputime(tmp);
-+
- 	/*
- 	 * Since all updates are sure to touch the root cgroup, we
- 	 * get ourselves ahead and touch it first. If the root cgroup
- 	 * is the only cgroup, then nothing else should be necessary.
- 	 *
- 	 */
--	__this_cpu_add(kernel_cpustat.cpustat[index], tmp);
-+	__this_cpu_add(kernel_cpustat.cpustat[index], stat);
-=20
- 	cgroup_account_cputime_field(p, index, tmp);
-+
-+	return stat;
- }
-=20
- /*
-@@ -147,6 +167,7 @@ void account_user_time(struct task_struct *p, u64 cputi=
-me)
- void account_guest_time(struct task_struct *p, u64 cputime)
- {
- 	u64 *cpustat =3D kcpustat_this_cpu->cpustat;
-+	u64 stat;
-=20
- 	/* Add guest time to process. */
- 	p->utime +=3D cputime;
-@@ -155,11 +176,11 @@ void account_guest_time(struct task_struct *p, u64 cp=
-utime)
-=20
- 	/* Add guest time to cpustat. */
- 	if (task_nice(p) > 0) {
--		task_group_account_field(p, CPUTIME_NICE, cputime);
--		cpustat[CPUTIME_GUEST_NICE] +=3D cputime;
-+		stat =3D task_group_account_field(p, CPUTIME_NICE, cputime);
-+		cpustat[CPUTIME_GUEST_NICE] +=3D stat;
- 	} else {
--		task_group_account_field(p, CPUTIME_USER, cputime);
--		cpustat[CPUTIME_GUEST] +=3D cputime;
-+		stat =3D task_group_account_field(p, CPUTIME_USER, cputime);
-+		cpustat[CPUTIME_GUEST] +=3D stat;
- 	}
- }
-=20
-@@ -227,6 +248,7 @@ void account_idle_time(u64 cputime)
- {
- 	u64 *cpustat =3D kcpustat_this_cpu->cpustat;
-=20
-+	cputime =3D cpustat_tick_cputime(cputime);
- 	if (cpu_has_iowait(smp_processor_id()))
- 		cpustat[CPUTIME_IOWAIT] +=3D cputime;
- 	else
-@@ -715,17 +737,9 @@ void thread_group_cputime_adjusted(struct task_struct =
-*p, u64 *ut, u64 *st)
-  * @p: the process that the CPU time gets accounted to
-  * @user_tick: indicates if the tick is a user or a system tick
-  */
--void account_process_tick(struct task_struct *p, int user_tick)
-+static void __account_process_tick(struct task_struct *p, int user_tick)
- {
--	u64 cputime, steal;
--
--	if (vtime_accounting_enabled_this_cpu())
--		return;
--
--	if (kcpustat_idle_dyntick())
--		return;
--
--	cputime =3D TICK_NSEC - kcpustat_tick_overlap();
-+	u64 cputime =3D TICK_NSEC, steal;
-=20
- 	if (irqtime_enabled()) {
- 		irqtime_account_process_tick(p, user_tick, cputime);
-@@ -747,6 +761,19 @@ void account_process_tick(struct task_struct *p, int u=
-ser_tick)
- 		account_idle_time(cputime);
- }
-=20
-+void account_process_tick(struct task_struct *p, int user_tick)
-+{
-+	if (vtime_accounting_enabled_this_cpu())
-+		return;
-+
-+	if (kcpustat_idle_dyntick())
-+		return;
-+
-+	__this_cpu_write(cpustat_tick_skip, kcpustat_tick_overlap());
-+	__account_process_tick(p, user_tick);
-+	__this_cpu_write(cpustat_tick_skip, 0);
-+}
-+
- /*
-  * Adjust tick based cputime random precision against scheduler runtime
-  * accounting.
+ 	ret = pcc_chan_reg_read(&pchan->error, &val);
+ 	if (ret)
+ 		return ret;
+-- 
+2.53.0
 
-
-
---=-Or0yFeXTAhh11HW8JQuY
-Content-Type: application/pgp-signature; name="signature.asc"
-Content-Description: This is a digitally signed message part
-
------BEGIN PGP SIGNATURE-----
-
-iHUEABYKAB0WIQTK1ph9OaYoND1R57zoeAEuJe36VgUCayAULQAKCRDoeAEuJe36
-VkH4AQCBze1gPqZSgf+QWyybeVfnwc6cpLfqTrl5fgQ/xY4VrgEA9SpSaFKeZzfP
-uZjmeY1I1rwuei1ve7yXgXh8H34HfAY=
-=NtMG
------END PGP SIGNATURE-----
-
---=-Or0yFeXTAhh11HW8JQuY--
