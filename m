@@ -1,100 +1,96 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.215.173
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797237275;
-	b=Cv53rLrULMdhKhhXojhLsN/Y2PvA11uH99ZdxjgDL6J+6kmNRxS78e1oXanN++6G9f54
-	 q8t/emt2am4pMbXTRS0PWphHUOYagVYNifgnN1fxXFuj6xCY6CNWFya89E8AAwfhBhzRD
-	 Ldqi4w9IRvvypt+6CjmMiEVJ7Z8wmYu5keWVeinbS8rtkqqiw093pAz8V80YWqZLGfBFz
-	 ipyIYfskLt3hMHHICn0+YmSaO0GD6jTbEccFsR2etUVfi1zJR6TYBS9YxcMjPKXj03a0L
-	 oGF5I/kOwi5yaZndQ9fdXNF60rQ0T3QMfTxw47gmySUOlSHOg4SY426lCGsB8wF2HLQ==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797237275;
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.45
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1797237345;
+	b=e51vbEo+7+xPVQHrhCYuT8+uDoL8RRykkAu7An8iRBWhOJPRtrK2w/CvuKeMRdyqnUgC
+	 Cu4MSMZpYDrn0XWgwhNgBuFAee4KgJJprmd9P066hy0bh54OhOFzLSJN2X4H/O6iT/Ap0
+	 xEgaTV6xnvH7wFEaTYdM5fJOvoHhwwkC0YJMgZjxzyXEyBNEuHMZzJZHioOzRRF11lF1j
+	 fkCukCObgTbnR3yd1EobgCcNWQsu5QGG9G3qqvNVFr++TxDOZPu1BBGi3EdlSmQhWSIWE
+	 24Ebx4mGV/BkvFWzUQXnkwed9DGsizVbCVXv56e7tUgJ5bbJ61ORt+LoIn89YLukxNw==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797237345;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
-	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
-	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
-	bh=QkBUF6HbeONPKxQmZsEaqH6elJqy0El6AmJ35sF6aIc=;
-	b=odlaiy8owFAeoZZneoxRvRmfnBWgEIjPPqf5KMOP1nhVRqV9h5YMw8P6PBKytyYKmDKx
-	 GsvIKFJHiYzgzMgrLK1gyMA0G3Kv3aAJiVT/oLJX81yN8CmeYfsrYd9KQXBFuJZlm0wRO
-	 d9Vpq3P3+M/6p+1TrDxhru+K7bg1PW+wTvHSs6LMjG7thjMFO7zhZ4e7T0Rw0F441tO/k
-	 6y/HWJfz4pCA2ZNt4GvkkRhHV5mMK+IM9Q6zeLEggtGDo70NNrgI1N9VqYywbRixRpNQ8
-	 UUuDyYKmOwfLAfxjVBOVa2PpU57TsB8dg3k/4ItDQxsjE+gZ22Oe0YetH5gQR9PX6Vg==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=0PWXCGIX;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.215.173
-Received: from mail-pg1-f173.google.com (mail-pg1-f173.google.com [209.85.215.173])
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 Date:From:To:Cc:Subject:In-Reply-To:References:Message-ID:
+	 MIME-Version:Content-Type:Content-Disposition:User-Agent;
+	bh=SPdGl8mhkZng54NPPNjUj1IJ2dqx40/UiVaKx99OGxc=;
+	b=srPnou6BuGdioKrgq5E0aYIHIt4uq11w7suuqANHrhda5/L3E8EDjJmeZQ9/GtQ9WJ26
+	 /ixMO3uvkgYwOUbkDr8/YOsUnZdALH905Q72ZVBA4I8GQczq1KXrZ0LSwtpX3W551qhwB
+	 3qOdCEjw4ja+/i51DBzu8Gk2QcKWheG34OLPfhQz6/UoXbCumfzXPeuShibCb7HweklLr
+	 alEF2apmMKtx5ZJCelc+dbLg2113VDMbxWkVpK6Hw4ODizXYkncPJAUv4IuqTrMhB7NTW
+	 cHReFC0M8FHI2LwG64i4xgn0BhyUN+U1jZRJflsaEVsujf3iY462Gh7o7Oh2ovqmh5w==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=chrisdown.name;
+	spf=pass smtp.mailfrom=chrisdown.name;
+	dkim=pass header.d=chrisdown.name header.i=@chrisdown.name header.a=rsa-sha256 header.s=google header.b=Kayyhq2g;
+	arc=none smtp.remote-ip=209.85.128.45
+Received: from mail-wm1-f45.google.com (mail-wm1-f45.google.com [209.85.128.45])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7D6CB606A32E
-	for <linux-kernel@vger.kernel.org>; Mon, 14 Dec 2026 08:34:35 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7D6CB606A32E
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4CABF606A327
+	for <linux-kernel@vger.kernel.org>; Mon, 14 Dec 2026 08:35:45 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4CABF606A327
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=chrisdown.name
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=chrisdown.name
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=0PWXCGIX
-Received: by mail-pg1-f173.google.com with SMTP id 41be03b00d2f7-ce1bf5f41deso320051a12.3
-        for <linux-kernel@vger.kernel.org>; Mon, 14 Dec 2026 00:34:35 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1797237275; cv=none;
-        d=google.com; s=arc-20260327;
-        b=b6df7Ah8pYBOlWi2eiIsKi/bVlESd+N3DW0rljbD+vTKl/GTD+h/sI8rmcIJMcH2nJ
-         CsN5ufvIzNH8oQl4SwtK91VmZcCMVNCOcVw3qnNRbKjeYnAHYFnCf+nIiKJ9VbRTM0jc
-         7i8N1B5WY6vLkCbPcr56qIawq9cG2f846lspWLOVRThdVgTg1nkhNZalLmpTMAkjilXY
-         RATm9Mgcq/zLiIJJUUEnGLIQFdMLa6nPemLzLd+tp2M3ZFeq2ShhO8BaX2bWuA8wS4/k
-         nJC8bPz2W49Js5Orx2e1zjvE6kXqvVMyAvJHuApupt+IWgjNLtiUU5R0S9sRMFHCs+PH
-         oD5A==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=content-transfer-encoding:cc:to:subject:message-id:date:from
-         :in-reply-to:references:mime-version:dkim-signature;
-        bh=QkBUF6HbeONPKxQmZsEaqH6elJqy0El6AmJ35sF6aIc=;
-        fh=v1DDfPiWRXTnFvtGNALvZi/gAMBqA9Qtdc/X0yjoVXo=;
-        b=ZVVUMVYLq3iDHZZ5ZWnCGDG+Fxpu5KOTe6ZeI38pyTkq/1HF/FFMhCvmu+Hc7+4YSE
-         gToUolF8LPakAyabaj3IzAhhTp2+TZnNONVvcgIgMYLjuEzIwExtSUsEJpz6+ZVgqUK7
-         EiSFhTkqE90nhipFxtYqRsTInnMfQBxnpVNjLl0O6I+lHYyIX+qkiPGFEokhh2pQQSf0
-         J8AEJ2tj0R1uRPO/6x18ww/xokpfUuhVl198AiVJ3mBRbfZd3zqjVXrdmBvQQe0+FvXh
-         0Q8B7fHzA2wHuCkzOZr+eCdUzMZa3M1Szw6nrv7Te79V3q7t7mW4+MTeRTRhZHDumtO0
-         sjeg==;
-        darn=vger.kernel.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
+	dkim=pass (1024-bit key, unprotected) header.d=chrisdown.name header.i=@chrisdown.name header.a=rsa-sha256 header.s=google header.b=Kayyhq2g
+Received: by mail-wm1-f45.google.com with SMTP id 5b1f17b1804b1-4bc1c346855so37335425e9.1
+        for <linux-kernel@vger.kernel.org>; Mon, 14 Dec 2026 00:35:45 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797237275; x=1797842075; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
+        d=chrisdown.name; s=google; t=1797237344; x=1797842144; darn=vger.kernel.org;
+        h=user-agent:content-disposition:content-type:mime-version:message-id
+         :references:in-reply-to:subject:cc:to:from:date:from:to:cc:subject
          :date:message-id:reply-to:content-type;
-        bh=QkBUF6HbeONPKxQmZsEaqH6elJqy0El6AmJ35sF6aIc=;
-        b=0PWXCGIXUMkxw/yJZSgafCH4z3lnxsvz4aIi7Mj+I9cK61XmTaq2G5Y6EKc39fl0i7
-         4Q+xTxjfDAzyAy8E5jg7u71Ke1cnr4e/XCLl/eCa+g0o+y5VUN/eK05+Joh4dcdXNXw0
-         7EYsEEo7xEtVxNoqG2Jy8ywmOcVaJd3fYBXpvjh49JWsFY7+fhLqVzBae1wuH25OPm+I
-         oBKAH39PnT2jH3U3RfqeGWeabfhSkR0sz15WahonJwjmYvDPj8bw2o2PFSdmxOPGZJTU
-         ZhxX9df5bKkrFD8xb2Otv53OT4EsHx0URWnLGuTLE1U3kAhOeefCO/xDqVjh0tiZXdSZ
-         c55w==
+        bh=SPdGl8mhkZng54NPPNjUj1IJ2dqx40/UiVaKx99OGxc=;
+        b=Kayyhq2gdogiOPnz/HhiRfm+v3Si+ZOnoLXHBfzmpNh0LoW4DpDejsHOZncEBN7RKm
+         zzvzDVvBQOU29j6jb10dBCOEAgiN9OwHRDFJBI/P4vlvtgiY2p52KnSFUKy+Y47Sb36m
+         CsnbmkLJTqwYp1Vrq+3cjWAWFncKZusC9/TQ4=
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797237275; x=1797842075;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:x-gm-gg
+        d=1e100.net; s=20260707; t=1797237344; x=1797842144;
+        h=user-agent:content-disposition:content-type:mime-version:message-id
+         :references:in-reply-to:subject:cc:to:from:date:x-gm-gg
          :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=QkBUF6HbeONPKxQmZsEaqH6elJqy0El6AmJ35sF6aIc=;
-        b=VbL9r7R/QX3Nkgo1RGtUJFW62/8WqHwz52JT0xfkxq174hqQSe1qsYUSkX8MUCSzze
-         YUArZXlHXwgcce1sRfW9dqJQz+L7AGsWNopt+1WKQbZhKVBGpk4F3oVK+IKMVJtomax1
-         u/0/VzUGJqY3x0PVWzYtK7dqlKzAA2QQ/t3F+pmGRHd4qBL4hW9QKBn8MtO6kqbvV/Hd
-         p2zozPL6uiQoUzsBXhcW7W116AWy4mFnIr9IdoJ9jjTIjcqZL9gun2RXPAHN+6Gy22U1
-         3fIv2wzj7xQpOKxnoVege0uxKUYVpFeS88MAh9Jmrnd9rgNuhCXKt5f6BlS/rMzHtGRw
-         uIRA==
-X-Forwarded-Encrypted: i=1; AL+hErE6YQM1gFarulEKg9hBLu5UIgu1GgKOd8pIjrg5126JexTc4LAQR2+cQXNnHiCySM5RIlDXzxOkwgND+04=@vger.kernel.org
-X-Gm-Message-State: AB4q+uFZHYxgU/Bwyl4RWweS7+24I4iU1QwoGD6s+CfrT7sYCtuxPtev
-	yJW/81yO/SET5OT0UkSnGPdyMtbo60Fpwose64ULmHG65pe37d0fqejdtYDWkIVCFlKxX+l4JQt
-	3ybkZXlr32VsNMf2HkxxfEgxyq9id2zI=
-X-Gm-Gg: AZFdTZchn/ICjJG75N1VUPpUOi4Gx+A+Qn1GXn2hG5G6Xr0EftXGLA6vvwc81md14ew
-	IjWAvFlapvAquNPhylSTEDbVhUMbnwAQkq+5a+st2aYP6uzUjG9BvIuh50PfNA8SnyahAlvd4G5
-	eT8AG5x2MEDaOJn1DOwizG8JkZVbg8gGVHB/X9R5+xpJoNgvoSR85lVYtpcEq2sgsRb6ew6PnGS
-	/dkgCFuaxQXiTMgYSJMLb0+SmjwYYkveEnMPxVyMRNHHip4omWZylnGZ3eshpJVvLlTrHLbx/dL
-	T98VfVW0JRHuCgUm4DaNFnP7cVhrVuBZ6WHL0FjTYv6IPvd0Wy2OlceV6J75i/wCD9evQ79n7j+
-	b5QnozwZYMahUJ8fplH9ZQxYPtRFtOvJWmwGG922ywxTTkImCLemxBSyvgPWLgyVq8wm+XA==
-X-Received: by 2002:a17:90b:3901:b0:3ac:b867:81df with SMTP id
- 98e67ed59e1d1-3b8ea011428mr4216707a91.39.1797237274744; Mon, 14 Dec 2026
- 00:34:34 -0800 (PST)
+        bh=SPdGl8mhkZng54NPPNjUj1IJ2dqx40/UiVaKx99OGxc=;
+        b=GO91iPW37KVAqPobtq4u6JlvI7WdAOdYv8W00ZqFF5wcoUxafbjclGqV9y8KQVpBRE
+         5ST5k/iX/qgrGOgWy10qtcMzUYVF5h79/Subd5PLjTRVnCtFr9OqtP2f6/KKgdMvumqV
+         YCVFzesRjesAx/pG+c3GvEraab7UOItZUj4faRTmzOBWWegKlUwuDSAs1tUFAXiChmp3
+         L3uB5/Z2z2HfOQkUQC89lOu+YTiIA1XDJebYfgtBPzLrXwgb0VIbrmq4mPIy2ZVHEBAt
+         pAvjlBBQU5EsycEb6fgrKB39eJv2nYlNKZ9DWYXdLHCa8mdBazjly1LJRPsrVQL1A0cQ
+         DP3A==
+X-Forwarded-Encrypted: i=1; AL+hErHYai9Q112Ut/wwQwo5WvE66L5BLbhgJquz9rqsWD7Cvjbs3/lPHv8ao/18OPovohcUu1Nux6vGFXS55x0=@vger.kernel.org
+X-Gm-Message-State: APuU4Z/+fvBir7k8FlePaneq9s9wUMuMEfljJVvzc+BpDZdGlStZwGBp
+	gFyZkhjj32wBlhfcNgLrNL1yJn68uR9LXfTIOi+3Ah/64Ry0IxMQNXJjUbF6767dKNw=
+X-Gm-Gg: AZFdTZclMsg8oNfouOIwFDHJVKkc0N3HhZm5a9Q0bMTVNRGbXFUQLwOljWGqzgvfCFD
+	3kA9+jz0wVz2twwhWm6eLTWxOkxBU9Lvih1KuEoSsLd+Mm184s0ZzalMVPH+Ntw7FhRpyTh/pbC
+	tprjfGmu9CzGWa/My5K42G0zQ+X3BNVKwSYPTR4IwAP4I2PqSbVfE1vkS7OyO3H7qIEePE9gifX
+	bUL79Pb3JwaYD9T8h+Ra8I52Yp3dEDJ1lzbyG3CF1crQS0AsFgrH6Z6Kh8t/ofY8G8TczTZ2H2C
+	ip+BP4oOGaBNfj3+xbSAh6yC4iKPDqpwZWGHniSnomaj2U1TeKVbQubw9tpdday1vJ7PnHJfPmL
+	H1OMfGxtr0Zhl671i1KYVhVnVFK48p9QfFNH/5/BCZCeuB3+4bYEN/wfLukVEdl/nYDXr5Ph6Zn
+	mY86UwI+aESsSQtJvaA/Inmcw0W2mDqqNlPVbFdfXLQPrC467RvLakmODirOLREJ1pwGnzPnAlv
+	Nd+y60ubegSKkMapsfddPN0mjkcP0S1JrM0U/S0T/YEDwN3O9lCnd6HHQkxGsGkMLwXpuC5eg0f
+	Yj9vIoKpdmEkPjMF5Em/cm4y7qfkOsOiuPFrnJBmTi8q7jRtot1BNl9xaMZTgs+OmbaNyQTK5x6
+	cxkJJW19YIy0DMvYyK5+xR7HKpLVbSsx1mhCS4n41TGjJljdFL7qjvirb1DANhG6cirAW9LvxaZ
+	CJQ50yFXGbfLGPqn0hXAcO/F7vjP/zI6UeDDAPMaITTEfAer62W8gEDOA=
+X-Received: by 2002:a05:600c:6298:b0:4bc:1e19:74d2 with SMTP id 5b1f17b1804b1-4bc368d8cd1mr93323895e9.35.1797237343700;
+        Mon, 14 Dec 2026 00:35:43 -0800 (PST)
+Received: from localhost ([169.150.197.53])
+        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bd815efcf1sm76090475e9.4.2026.12.14.00.35.42
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Mon, 14 Dec 2026 00:35:43 -0800 (PST)
+Date: Mon, 14 Dec 2026 08:35:40 +0000
+From: Chris Down <chris@chrisdown.name>
+To: "Mike Rapoport (Microsoft)" <rppt@kernel.org>
+Cc: Andrew Morton <akpm@linux-foundation.org>,
+ David Hildenbrand <david@kernel.org>, Muchun Song <muchun.song@linux.dev>,
+ Oscar Salvador <osalvador@suse.de>, Peter Xu <peterx@redhat.com>,
+ linux-kernel@vger.kernel.org, linux-mm@kvack.org,
+ Sashiko <sashiko-bot@kernel.org>
+Subject: Re: [PATCH RFC] userfaultfd: drop the temporary hugetlb folio from
+ UFFDIO_COPY
+In-Reply-To: <20261213-uffd-hugetlb-fault-in-v1-1-11c2f8393dff@kernel.org>
+References: <20261213-uffd-hugetlb-fault-in-v1-1-11c2f8393dff@kernel.org>
+Message-ID: <ax-qXA2y6f-XFZZw@chrisdown.name>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -104,109 +100,35 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <20261212091933.58467-1-baohua@kernel.org>
-In-Reply-To: <20261212091933.58467-1-baohua@kernel.org>
-From: Kairui Song <ryncsn@gmail.com>
-Date: Mon, 14 Dec 2026 16:33:56 +0800
-X-Gm-Features: Aa3M54p7pSsVjm0m6x1Ar2qc27357DBNSmxmceaiCbayh5Tln5f9Ia9EkJD9BGE
-Message-ID: <CAMgjq7DztGp0Byvm_Ri8U5OkE6VaRxyx_V3A1agjQt30NzBj-A@mail.gmail.com>
-Subject: Re: [PATCH] mm/mglru: reset the Bloom filter under mm_list->lock to
- avoid a memory leak
-To: "Barry Song (Xiaomi)" <baohua@kernel.org>
-Cc: akpm@linux-foundation.org, david@kernel.org, hannes@cmpxchg.org, 
-	mhocko@kernel.org, qi.zheng@linux.dev, shakeel.butt@linux.dev, 
-	axelrasmussen@google.com, yuanchu@google.com, weixugc@google.com, 
-	baoquan.he@linux.dev, baolin.wang@linux.alibaba.com, yuzhao@google.com, 
-	kaleshsingh@google.com, mason@kernel.org, stable@vger.kernel.org, 
-	linux-mm@kvack.org, linux-kernel@vger.kernel.org
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+User-Agent: Mutt/2.4.3 (cc9e3943) (2026-10-09)
 
-On Sat, Dec 12, 2026 at 5:19=E2=80=AFPM Barry Song (Xiaomi) <baohua@kernel.=
-org> wrote:
->
-> From: Chris Mason <mason@kernel.org>
->
-> reset_bloom_filter() leaks a Bloom filter if two page table walkers race
-> to allocate it for the same lruvec.
->
-> iterate_mm_list() picks the first walker of an iteration under
-> mm_list->lock, but that walker calls reset_bloom_filter() after dropping
-> the lock. lru_gen_del_mm() can move mm_state->head back to &mm_list->fifo
-> in between, which makes the next walker the first one too:
->
->     walker 1                          walker 2
->     =3D=3D=3D=3D=3D=3D=3D=3D                          =3D=3D=3D=3D=3D=3D=
-=3D=3D
->     iterate_mm_list()
->       spin_lock(&mm_list->lock)
->       first =3D true
->       spin_unlock(&mm_list->lock)
->       reset_bloom_filter()
->         filters[gen] =3D=3D NULL
->                                       iterate_mm_list()
->                                         first =3D true
->                                         reset_bloom_filter()
->                                           filters[gen] =3D=3D NULL
->                                           filters[gen] =3D bitmap_zalloc(=
-)
->         filters[gen] =3D bitmap_zalloc()
->
-> Nothing points to walker 2's filter after that, so it is never freed.
->
-> The fix used here is to call reset_bloom_filter() before dropping
-> mm_list->lock.
->
-> Fixes: 7f63cf2d9b9b ("mm: Multi-gen LRU: remove wait_event_killable()")
-> Cc: stable@vger.kernel.org
-> Signed-off-by: Chris Mason <mason@kernel.org>
-> Signed-off-by: David Hildenbrand (Arm) <david@kernel.org>
-> [Barry: Clarify the patch title to highlight the memory leak]
-> Signed-off-by: Barry Song (Xiaomi) <baohua@kernel.org>
-> ---
->  The patch was originally proposed by Chris and passed on to
->  Kairui and Barry by David.
->
->  mm/vmscan.c | 4 ++--
->  1 file changed, 2 insertions(+), 2 deletions(-)
->
-> diff --git a/mm/vmscan.c b/mm/vmscan.c
-> index 5f95176f7969..73ec56bdc4eb 100644
-> --- a/mm/vmscan.c
-> +++ b/mm/vmscan.c
-> @@ -3428,11 +3428,11 @@ static bool iterate_mm_list(struct lru_gen_mm_wal=
-k *walk, struct mm_struct **ite
->         if (*iter || last)
->                 reset_mm_stats(walk, last);
->
-> -       spin_unlock(&mm_list->lock);
-> -
->         if (mm && first)
->                 reset_bloom_filter(mm_state, walk->seq + 1);
->
-> +       spin_unlock(&mm_list->lock);
-> +
+Hi Mike,
 
-Hmm, the problem is, we will be allocating under mm_list->lock.
+Mike Rapoport (Microsoft) writes:
+>Instead of copying into a temporary folio, fault in the source with
+>fault_in_readable() and retry the copy with page faults disabled.
 
-We will have:
-mm_list->lock -> bitmap_zalloc() -> kmalloc_array() ->
-__alloc_pages_slowpath() -> read_mems_allowed_begin() ->
-__read_seqcount_begin() -> seqprop_sequence()
+I agree that this looks like the right direction.
 
-Here mems_allowed_seq is inited as:
-seqcount_spinlock_init(&p->mems_allowed_seq, &p->alloc_lock)
+The -ENOMEM isn't only for 1G pages, though. A 2M copy from a page cache
+source in a memcg with memory.max=2M now fails every time, where before it
+succeeded. That's a tight limit, so it doesn't change my view, but it may
+be worth saying in the commit message.
 
-And we have: SEQCOUNT_LOCKNAME(spinlock,     spinlock_t,      __SEQ_RT, spi=
-n).
+> /*
+>  * Can probably be eliminated, but still used by hugetlb_mfill_atomic_pte().
+>  */
+>-static struct folio *alloc_hugetlb_folio_vma(struct hstate *h,
 
-So it may grab alloc_lock, on RT I think.
+This comment is stale and should go though.
 
-However, we have alloc_lock -> mm_list->lock in:
-mem_cgroup_lru_gen_attach() -> task_lock(task) -> lru_gen_migrate_mm()
--> lru_gen_del_mm() -> spin_lock(&mm_list->lock)
+I've reproduced the issue and this fixes it. So with that removed:
 
-Or in kernel_clone().
+Reviewed-by: Chris Down <chris@chrisdown.name>
+Tested-by: Chris Down <chris@chrisdown.name>
 
-So, a deadlock. Maybe keep reset_bloom_filter() outside the lock and
-use cmpxchg() + bitmap_free() for the race instead?
+Thanks!
+
+Chris
