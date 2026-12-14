@@ -1,78 +1,48 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=43.163.128.54
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797243308;
-	b=0si0wOXbmqNzyuj3j9TV2fSuKbMA6ycxYxsvWh9UFdN+u6/e8zYyJhaFGobtY7wzgZY8
-	 8twdlqp5Jvi8jSDTQUXSdpYykg5aPEA2uAifZuenWAavcE0IIIhUTNZ4krjeVTwjDCsnB
-	 lYY2i+KPdRHGVkMApuDfAr1w9FycqJNgeJ0zr37ja74QgjoRvwPbekBzjyEOHkEAPNZ+F
-	 4D/6vXJMGjkXy5HKMXtAHxs0wqAzOfhf6vgaJbI8YmgkVqUPuQ+AlriaALnF1crALgBqv
-	 6KDAzfos1ya5ves0NPFKb20LeUiqEFhv3HUZIVesXR+CsKNv8gnaGqmQPoKuBBwVrhg==
+	t=1797243309;
+	b=Hxe/X3JRBo9RmiwvWnx4z3B4ZdhBINT5eO29O4v4ldqvDDeH0hUVnlKEdqzOUDqpig54
+	 Y4bb2PXIDOEY8imxTY+man7EgYmATgWB1qobZlTRkJcMzus0FMgJzmebgdDDITpEtMr5a
+	 xSJZwmfvga/ixtgdN6ZR3GBkX2obukuROrWmqjVCfRW9QL6n0jyxAKT3bd4wF6GPsfUBf
+	 w8O1hOZlEpJ0ZzbTuoaCE8WbmYI9Ja+FTyPaZEWTXgCCVxlUoLBJvryBhdh72cauCU6px
+	 9bZrdijJSI2/dX+HZC70I/6FUrSwWjtd/bmv8zRTOesvjCm4e8NcNBLzbi1YisCDEOw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797243308;
-	h=DMARC-Filter:DKIM-Signature:Received:X-QQ-mid:Message-ID:
-	 X-QQ-XMAILINFO:X-QQ-XMRINFO:From:To:Cc:Subject:Date:X-OQ-MSGID:
-	 X-Mailer:MIME-Version:Content-Transfer-Encoding;
-	bh=N8xXNNJGJl+8AfNdcfRs6u/FJnITbasquO5nvYOjYzE=;
-	b=UMq9mHb9jLWFraAo8Tm+gXN0hR7BHkCRnsYozcFJFmXbWiiH8bii3vZcIvmzyClwZRj/
-	 tYRvrfPLdWK06LfnTYtRIOUH1ApOoGj/740ahDp+qDSio8TuSI2kDT5/j0GzWqGQ6hiL1
-	 yPewVmOrrSEwxwf3RnikBd+gIO5F/3qO0h6aawmdnRIsmL3AbTq5MEHfR0d/AIvPD1Bra
-	 2nkVy9jdGzVLRoVCJUBZCE84d1uKEjF50SJEdSi15aWi6WDAH+my7O0j5XlgpvltEg6EC
-	 5g3XykMrlbI2UWMGK2wl/yx6KepnPJ+3C55vzXO/5xuMXSwOJqVD/Q/ZCnWJDa6MCdw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797243309;
+	h=Received:DKIM-Signature:From:Date:Subject:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding:Message-Id:References:In-Reply-To:To:Cc:
+	 X-Mailer:X-Developer-Signature:X-Developer-Key;
+	bh=tLBD51HjWYZZ2+ILJDMfk4Mrv8RR4E+2Z+M1TZKkkeQ=;
+	b=rbSVD5a2FZC6aFUARSwIybaJOk9aZ5e4XyxJWJIslmBmF97lanIzhA/YVbCKy/2TmqAK
+	 wDCiO+CEFCWu2Pccx38mHyA1NGSEOwxvP65A6YcleEnYS8nyn/C82vthCEHqs9coEFUoL
+	 5Fkv6EGgjfR9T6aN3aqr++z/RZiHLopGB8inpGerRHMTHGxT4yKq5PvjWbjqeVqaPK3n6
+	 ZdR0hG22WvlHcf/qa/t2+JsYmD5lIEMb3eHFIemdqkqzoRC+gUc+QMpeNkZtcaa0raLwN
+	 cDJyDEmb59WoZdGbpNlsVZKlTBR1BB0ITpBDFzkkKqMWjV+oafaTksZwWzbqN3TBpMA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=qq.com;
-	spf=pass smtp.mailfrom=qq.com;
-	dkim=pass header.d=qq.com header.i=@qq.com header.a=rsa-sha256 header.s=s201512 header.b=Ngc9spPv;
-	arc=none smtp.remote-ip=43.163.128.54
-Received: from xmbghk7.mail.qq.com (xmbghk7.mail.qq.com [43.163.128.54])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=LEm8zZ5t;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 51AAF606A680;
-	Mon, 14 Dec 2026 10:15:06 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 51AAF606A680
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=qq.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=qq.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CB05A606A695
+	for <linux-kernel@vger.kernel.org>; Mon, 14 Dec 2026 10:15:09 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=qq.com header.i=@qq.com header.a=rsa-sha256 header.s=s201512 header.b=Ngc9spPv
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qq.com; s=s201512;
-	t=1797243305; bh=N8xXNNJGJl+8AfNdcfRs6u/FJnITbasquO5nvYOjYzE=;
-	h=From:To:Cc:Subject:Date;
-	b=Ngc9spPvFB+QommvRi9uotU0HkYX20bHsO+hrLj9B8tk5sO3rw3DnQpzgjELXNOVa
-	 FpzastA80ze3MGxG+ulOaeCFlq4xa655DKlwC38UJEPZJNTE+G7LiNqlIRHuopOG4z
-	 AVNddbbW0e442agcx+J0wQqEB0nyUARACjw3L+PE=
-Received: from DESKTOP-6LNKCJL.localdomain ([111.199.66.152])
-	by newxmesmtplogicsvrsza53-0.qq.com (NewEsmtp) with SMTP
-	id 3BA0889C; Mon, 14 Dec 2026 18:14:58 +0800
-X-QQ-mid: xmsmtpt1797243298tewra0d23
-Message-ID: <tencent_69A770EE44BA7F15E94255F0D968242DA608@qq.com>
-X-QQ-XMAILINFO: NnYhxYSyuBnLmyMCnm3AfQb7FOxH2XPzT/nH236Ty9IAu5rQvNgNLsoIdMLniH
-	 Oo2853PMh4sqSE1cQYpdhS9QnJz/ZPfoU5BHblJjw9W+2GIuwdbjBQKuMii8MkgiKEWJ2qvrw6j0
-	 O5GXjhOsfrgVK2fG9m/fZBOkL15hXwJ7TDHq4wP8GXXMVMZ47BYIqMIexN1t64b9xQVPpx3pf5+8
-	 z+C6FO1jkNEjRWl8rEt6x3q4Z93FfIHER9I7RwUcqqYbo4voTndmWUjPKv0tDITN1LZbFE3LsJYk
-	 TeCpwNWzGnedfsx0SpPVyKvlzArOSYn5g6Lp223XjOKae/jUNlLcmZfQU0D2g7agCWTa5f2VKwLN
-	 lzBGHPJ/iSa4tVUcRBTYNEiV2Pg4tFx5sR9HHvJ2xLzW7pMQIBwgWPxyJPc0ygXrcjSGy59VqvET
-	 PKQJccv3ZUudkniqsha06b2NKOk0k+PRXG4iYqdSVPqMjMv2Y41BBYOzIJ/HKwFYUXJo7DYct+h0
-	 TvfclkJx1YmyjxxrR5qdaSMde1CLsCOm/NfS2+k8Sumbj428DYYFVK8kjOQmkItfiLGAIzQ2xcRn
-	 8tsSs7AHbJSwepADx9CfWvul9zIqx3TwMBG5xcpWwarqNlY0KErg9qgN2gJVq86a4dfdOn/TTLgj
-	 5Kcr0OydHnQJLJp4qt5u7LVPUvFeXKUKeR++aKqzqyiWj+mcVw1UN/MYQY+mt+keLzrl28NZ18Gk
-	 5aM4Lt2Nqa7P6tIiiC5iPFpqtK7sWQ9LuPN1rL+4QItLL/SzttLIlIFF8xgrIojPE6uQPrFqCC5b
-	 ba9AMatI1S6tyQ30MtIkBwsJkVgIRGhmb8TLpr3pWcY8y79otZ4b40Ye6YkLXLframDDNJ1D4nN+
-	 +9sl3OVHu17ZFcnyMrw4bbCm5TF8QrMoIeHHm4C1nDvB43CdmgBIjPLI/M2RA3PZ+MNZuvNp2SoQ
-	 c+hnu+m1Bi0EHccGAjQC49saBO6SLrYNQS/OvjBa9jt0RJynWh+QnQMYZ4wQvwSu5y1nIrWLklUw
-	 /YkMjTfHmD/uJzSDyj7nsQnbE/ifrde4z2+LXMkCB+vycOKx0w1eKhuQrxcW2dYWfwctDY5JtmEJ
-	 +PwjsvrZMvkEiNhepVQNOwZdNKwF6NlPW/YnaF
-X-QQ-XMRINFO: OWPUhxQsoeAVwkVaQIEGSKwwgKCxK/fD5g==
-From: Jingyi Sun <1045704958@qq.com>
-To: Ulf Hansson <ulfh@kernel.org>,
-	Bjorn Andersson <andersson@kernel.org>,
-	Konrad Dybcio <konradybcio@kernel.org>
-Cc: linux-pm@vger.kernel.org,
-	linux-arm-msm@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
-	Jingyi Sun <1045704958@qq.com>,
-	stable@vger.kernel.org
-Subject: [PATCH] pmdomain: qcom: cpr: avoid 32-bit overflow in cpr_interpolate()
-Date: Mon, 14 Dec 2026 18:14:56 +0800
-X-OQ-MSGID: <20261214101456.109465-1-1045704958@qq.com>
-X-Mailer: git-send-email 2.43.0
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=LEm8zZ5t
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 9AA351F01564;
+	Mon, 14 Dec 2026 10:14:57 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797243309;
+	bh=tLBD51HjWYZZ2+ILJDMfk4Mrv8RR4E+2Z+M1TZKkkeQ=;
+	h=From:Date:Subject:References:In-Reply-To:To:Cc;
+	b=LEm8zZ5t0c8l7IJXUd0lFItFGv+EuHJW3DgMzsGXyzqKBLRQ2uXy40toHqPAT//7V
+	 yTiYSSu6C3Tfk9OJLlI0iSuDFPHlEPIWZ9vuahfBYwBDlpKQZdS4JxTrj5TBi9Wo4n
+	 RwHdeay4g4esECNS2on3N5L3CzlPxUf4uQKyzPfnSuaOluJmfSwzMsvXghbRCfWAOm
+	 szsrEF12re2fkRb6lqYxjCFyG90J59mOGyxh5rqL3aJdu4cXpbhG7vWtGOoPPzQ7v6
+	 +21SMEitLkYXqUbXaHoLUC0fmyOaBj1yxdDDi8m2TnCixPxSTnEf4zB8G/kpsBl0+y
+	 qejxMTUeOzTfg==
+From: "Lorenzo Stoakes (ARM)" <ljs@kernel.org>
+Date: Mon, 14 Dec 2026 10:13:16 +0000
+Subject: [PATCH v2 08/13] MAINTAINERS: remove inactive slab reviewers
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -82,50 +52,88 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+Message-Id: <20261214-cleanup-inactive-mm-maintainers-v2-8-01225afefe67@kernel.org>
+References: <20261214-cleanup-inactive-mm-maintainers-v2-0-01225afefe67@kernel.org>
+In-Reply-To: <20261214-cleanup-inactive-mm-maintainers-v2-0-01225afefe67@kernel.org>
+To: Andrew Morton <akpm@linux-foundation.org>, 
+ Miaohe Lin <linmiaohe@huawei.com>, 
+ Naoya Horiguchi <nao.horiguchi@gmail.com>, Mike Rapoport <rppt@kernel.org>, 
+ Pasha Tatashin <pasha.tatashin@soleen.com>, 
+ Pratyush Yadav <pratyush@kernel.org>, Alexander Graf <graf@amazon.com>, 
+ David Hildenbrand <david@kernel.org>, John Hubbard <jhubbard@nvidia.com>, 
+ Peter Xu <peterx@redhat.com>, Xu Xin <xu.xin@linux.dev>, 
+ Chengming Zhou <chengming.zhou@linux.dev>, Kairui Song <kasong@tencent.com>, 
+ Barry Song <baohua@kernel.org>, Qi Zheng <qi.zheng@linux.dev>, 
+ Shakeel Butt <shakeel.butt@linux.dev>, 
+ Axel Rasmussen <axelrasmussen@google.com>, Yuanchu Xie <yuanchu@google.com>, 
+ Wei Xu <weixugc@google.com>, Baoquan He <baoquan.he@linux.dev>, 
+ Baolin Wang <baolin.wang@linux.alibaba.com>, Zi Yan <ziy@nvidia.com>, 
+ Matthew Brost <matthew.brost@intel.com>, 
+ Joshua Hahn <joshua.hahnjy@gmail.com>, Byungchul Park <byungchul@sk.com>, 
+ Gregory Price <gourry@gourry.net>, 
+ Ying Huang <ying.huang@linux.alibaba.com>, 
+ Alistair Popple <apopple@nvidia.com>, Michal Hocko <mhocko@kernel.org>, 
+ David Rientjes <rientjes@google.com>, Vlastimil Babka <vbabka@kernel.org>, 
+ Harry Yoo <harry@kernel.org>, Hao Li <hao.li@linux.dev>, 
+ Christoph Lameter <cl@gentwo.org>, 
+ Roman Gushchin <roman.gushchin@linux.dev>, Chris Li <chrisl@kernel.org>, 
+ Nhat Pham <nphamcs@gmail.com>, Youngjun Park <youngjun.park@lge.com>, 
+ "Liam R. Howlett" <liam@infradead.org>, Nico Pache <nico.pache@linux.dev>, 
+ Ryan Roberts <ryan.roberts@arm.com>, Dev Jain <dev.jain@arm.com>, 
+ Lance Yang <lance.yang@linux.dev>, Usama Arif <usama.arif@linux.dev>, 
+ Kiryl Shutsemau <kas@kernel.org>, Dennis Zhou <dennis@kernel.org>, 
+ Tejun Heo <tj@kernel.org>, Johannes Weiner <hannes@cmpxchg.org>, 
+ Yosry Ahmed <yosry@kernel.org>, Muchun Song <muchun.song@linux.dev>, 
+ Suren Baghdasaryan <surenb@google.com>, Pedro Falcato <pfalcato@suse.de>, 
+ Jann Horn <jannh@google.com>, Rik van Riel <riel@surriel.com>, 
+ Jason Gunthorpe <jgg@ziepe.ca>
+Cc: linux-mm@kvack.org, linux-kernel@vger.kernel.org, 
+ "Lorenzo Stoakes (ARM)" <ljs@kernel.org>, Roman Gushchin <roman@kernel.org>
+X-Mailer: b4 0.14.3
+X-Developer-Signature: v=1; a=openpgp-sha256; l=1072; i=ljs@kernel.org;
+ h=from:subject:message-id; bh=CT4KulkH/E4rGr8Z5Cw/Pe7YGnPR8s2x1XwxPBqeL+0=;
+ b=owGbwMvMwCV2fu7ZrsZH9SKMp9WSGLLlDzrs//c2PDbrk/un5JmVOmvef2OwCFWwslL+blz+4
+ n7Hiq6UjlIWBjEuBlkxRZbnX8T3B4mEzeu84O8GM4eVCWQIAxenAEwkdRbDP8u7bOZe7aVTrmwV
+ yBFnfW2bbldnlVn4kXnr7B5duWsWjxgZ7j+/aOub/urfkSUPXvWezL40Oefn9jaTkBTpzbIW8lf
+ vsgIA
+X-Developer-Key: i=ljs@kernel.org; a=openpgp;
+ fpr=E7F417BF5214569E89D04F46CF9DCD8A81E27F14
 
-In cpr_interpolate(), temp and temp_limit are declared as u64 and
-divided via div64_ul() and do_div(), but f_diff is unsigned long (in
-Hz) and both (uV_high - uV_low) and fdata->max_volt_scale are int.
+Over the past 12 months 333 series touched the slab entry, drawing 1,487
+replies.
 
-On 32-bit architectures where unsigned long is 32 bits, both products
-are evaluated in 32-bit arithmetic before widening to u64 and overflow
-whenever f_diff exceeds ~2.15 MHz (e.g. with f_diff = 100 MHz,
-uV_high - uV_low = 100,000 uV, and max_volt_scale = 2,000 uV/MHz,
-temp wraps to 4 uV instead of 33,967 uV and temp_limit wraps to
-2,431 uV instead of 200,000 uV).
+Roman Gushchin - 2 replies.
+Christoph Lameter - 7 replies.
+David Rientjes - 5 replies.
 
-Cast f_diff to u64 before multiplying so both intermediate products
-are computed in 64-bit arithmetic.
+Remove all three as reviewers.
 
-Fixes: bf6910abf548 ("power: avs: Add support for CPR (Core Power Reduction)")
-Cc: stable@vger.kernel.org
-Signed-off-by: Jingyi Sun <1045704958@qq.com>
+Acked-by: Harry Yoo (Meta) <harry@kernel.org>
+Acked-by: Vlastimil Babka (SUSE) <vbabka@kernel.org>
+Acked-by: Roman Gushchin <roman@kernel.org>
+Acked-by: David Rientjes <rientjes@google.com>
+Signed-off-by: Lorenzo Stoakes (ARM) <ljs@kernel.org>
 ---
- drivers/pmdomain/qcom/cpr.c | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ MAINTAINERS | 3 ---
+ 1 file changed, 3 deletions(-)
 
-diff --git a/drivers/pmdomain/qcom/cpr.c b/drivers/pmdomain/qcom/cpr.c
-index 4e86ffc85a5b..a8aa3d889979 100644
---- a/drivers/pmdomain/qcom/cpr.c
-+++ b/drivers/pmdomain/qcom/cpr.c
-@@ -1005,14 +1005,14 @@ static int cpr_interpolate(const struct corner *corner, int step_volt,
- 	if (f_high <= f_low || uV_high <= uV_low || f_high <= corner->freq)
- 		return corner->uV;
- 
--	temp = f_diff * (uV_high - uV_low);
-+	temp = (u64)f_diff * (uV_high - uV_low);
- 	temp = div64_ul(temp, f_high - f_low);
- 
- 	/*
- 	 * max_volt_scale has units of uV/MHz while freq values
- 	 * have units of Hz.  Divide by 1000000 to convert to.
- 	 */
--	temp_limit = f_diff * fdata->max_volt_scale;
-+	temp_limit = (u64)f_diff * fdata->max_volt_scale;
- 	do_div(temp_limit, 1000000);
- 
- 	uV = uV_high - min(temp, temp_limit);
+diff --git a/MAINTAINERS b/MAINTAINERS
+index 8da1cf9230b0..e980e1ad2a9e 100644
+--- a/MAINTAINERS
++++ b/MAINTAINERS
+@@ -17847,9 +17847,6 @@ MEMORY MANAGEMENT - SLAB ALLOCATOR
+ M:	Vlastimil Babka <vbabka@kernel.org>
+ M:	Harry Yoo <harry@kernel.org>
+ R:	Hao Li <hao.li@linux.dev>
+-R:	Christoph Lameter <cl@gentwo.org>
+-R:	David Rientjes <rientjes@google.com>
+-R:	Roman Gushchin <roman.gushchin@linux.dev>
+ L:	linux-mm@kvack.org
+ S:	Maintained
+ T:	git git://git.kernel.org/pub/scm/linux/kernel/git/mm/slab.git slab/for-next
+
 -- 
-2.43.0
+2.56.1
 
