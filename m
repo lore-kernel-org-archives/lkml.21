@@ -1,83 +1,84 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.171
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.44
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797270018;
-	b=S9s7NNflulaoFJo3nDBRevB/VfiPgHtVQT7PfUxri9rUtY93q6RsJcwV61zZ5dp5utwp
-	 sqd3pPwaICUy/9/TIOf5VzBoacKn/SBzKq+TVvBeVqedHgsgLaCOvOalfYUp7KZlPQE/5
-	 3SpD452V5K5NYZxg6LlxBlAmYNRApIJyo7cLdrrAI3KK+H+Q0Nf1FcxEMQcgQTnAf1R42
-	 jTH0j36sqfpWlCcAYXyL5wKB+0I0REnMe14IXNh1l6EVs/YpoxEwZ3W9zlkadyRgq8mKC
-	 VQ0pxGtCD8pQ5Si6sVce2oZOuIOVSlkr1qs4oA0RTIxMtOUg9RI6BV7Y7MbZHjOK58g==
+	t=1797270021;
+	b=jMym9fj2jcf3dxgwoVbklSb7NzXfZsniI0lx/KXEU5XTHWOku00n+B2JrACxITeXDvfi
+	 a5i55qzY6FfvinYWILO/hBdBJRVK2cR1Bkt8zZl+wj03fAWUj/UH/Xw/YCewW4UDKSXlJ
+	 tbaJEv7FukYBJX3TEBu6h8VMMnb8JCbQMtDYl8erLrrRKHCjaYQ5/lFf+gbOQx01DY23v
+	 jvc7cfTYx/MyPvpNbgd5txgPA4ObCX+mX2oOJWLcgfO86oKWUaCXt5HpT3GrgGn+G7N2G
+	 Nd0jyx1rC4f7mo25udT+9rR8SfFFisGCaVCyFPX6nXY9wEm74DLl8tziB6fKKRJMmtQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797270018;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797270021;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=LDyknIIPzGmASHhaWPNVq56/G2oLFk2h6jgOKaF+m2w=;
-	b=w30GuU9E+XSVPUOSLAn3i8v490P3p4httS0o7LUDQP/i86zBNuG0IuFjy93591VxeEe5
-	 Xn5E+soarPigxlv9yd5WvcnbJPobOGiflERv448exoTHZFH011QJk4J2OnFb8SCEeysLq
-	 7NgbOa8R2C96R0bskuu7/CDVmOxcKD79ZtbDYw6ikgexkWlfJon0eaSDpQ0R6S/rMm1GG
-	 ZRdSyUX0ac42WefVWJ8cpE15mccMKnqL2MommwaS54Ep7HR3RXfNNqCpgqWGLCey8F9Uq
-	 N57g2mJZcTl3stBRdtZBLR7aAoVkUwKgxsmd4ybYGE5FD9PjXVpskgRwCwIog3WCMuw==
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
+	 MIME-Version:Content-Transfer-Encoding;
+	bh=d3nHZ+8kNqaVWa8jVmtZa+Fb/mvEPfu4b5YX9qKW8Ec=;
+	b=bGqwmd8RaFotKGMueSmyZ8mHmwoGbas6CzB7bC9IQibJm9ffHeLr6YbeUHULawaJnfA2
+	 iNLcMGLh6EyjXQGaPC/uhZCpl/RxLvw7FwqnhHB2jN6t1hp5pruzlV8w0HzHMmHiO9vsl
+	 hJoxhSkOtsE1lvyozwVY0Ifbz85UlMNLWNTZVMZVSVn8HvuP+Kp35ofnHUdl1KKGHZG02
+	 O0y1iiS/sK05aWj5jR7g73Z+Spu3XdqnNi293+o2OL/W2DSeIpkB441uKM1c/PF4IgB5r
+	 bRmURYl6D9H+/ttRKGhXTjFwlXlEDQbLUyyAlbPWybKtwp/wPLr5/tfETOyyrzy0eqg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=K6xPiwQi;
-	arc=none smtp.remote-ip=74.125.82.171
-Received: from mail-dy1-f171.google.com (mail-dy1-f171.google.com [74.125.82.171])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=ZrGOshLu;
+	arc=none smtp.remote-ip=74.125.82.44
+Received: from mail-dl1-f44.google.com (mail-dl1-f44.google.com [74.125.82.44])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8589F606A31D
-	for <linux-kernel@vger.kernel.org>; Mon, 14 Dec 2026 17:40:18 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8589F606A31D
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4500B606A334
+	for <linux-kernel@vger.kernel.org>; Mon, 14 Dec 2026 17:40:21 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4500B606A334
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=K6xPiwQi
-Received: by mail-dy1-f171.google.com with SMTP id 5a478bee46e88-38a18d15c4cso1960761eec.1
-        for <linux-kernel@vger.kernel.org>; Mon, 14 Dec 2026 09:40:18 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=ZrGOshLu
+Received: by mail-dl1-f44.google.com with SMTP id a92af1059eb24-1b5d60183f9so5282505c88.1
+        for <linux-kernel@vger.kernel.org>; Mon, 14 Dec 2026 09:40:21 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797270017; x=1797874817; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=LDyknIIPzGmASHhaWPNVq56/G2oLFk2h6jgOKaF+m2w=;
-        b=K6xPiwQikVse+dvCZce9E7R05xEjugwPKXATcmnzRr9fXlQAA120iP3jItFsy/4/OA
-         bkwr+uMsJQE6gVfHP1lukUHEiov67ki5ISbiZyLu3ar24jdO6w8awI7QsN9+5mYhjILe
-         bFjc27zv06rPYLL6gwr51ZK9a15RK+nGPQoqvgLyzhzE77NNSI4Ji04C8UynB3sP+6PE
-         DigSAEvxMwa/N7Gh60V/7qYNhBtjThFh6rXvNsKrVuyXEMGX+cS74eZuqU/lWNqamtJ3
-         kc1ul2QdxJhB643cqbcWrRM+do+sDa53pPZkxvb+mhKcPCQ2Ckl8myhRbC3ykvEJ8XyT
-         yolg==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797270017; x=1797874817;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+        d=gmail.com; s=20260707; t=1797270020; x=1797874820; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=LDyknIIPzGmASHhaWPNVq56/G2oLFk2h6jgOKaF+m2w=;
-        b=DqyCQZZuFXGopFJDbRh305Alh5CFqPlhxMTO44k8MBsbwk6hBzDjl/Y4JDUcDHu3eD
-         H6q000rP4WEf8l9Q7TVV1VMMCa84H6NRR4aJszEnI91TZBt4QrY+PkegHplE59xv8zMD
-         iU4snF+8IZoBMgdx9L/Sxybw3CVj0h4OcU2oiTmYUUGxHlWUDK3KGJrwpBc8Oi6EdJE9
-         G5455rhEpDXaqX+FAoprOn10S+W9YfB8qlrOVzGodWXxW4Zm/TNnzCOAqTxaum3jLqyI
-         2jX8DDVJo6GEElKSd6uGZ31uC26TEEP79XVRJ9CJ0OWnAaNBSgUqXwjMSAKMlvEmU9Gb
-         DLfg==
-X-Forwarded-Encrypted: i=1; AL+hErHhdtDWcq3XA2lwLwqAXzGnKfmlf4jaTtMcPBx3F65RLS/xVf9HiPmtvHja+u4qD6qno6Phoxrb4AUc79A=@vger.kernel.org
-X-Gm-Message-State: AB4q+uEmIunwYOnWCrhS4lDsi3FT+P6GWdQNi5n+8WOsxYvmG4Qg6cIC
-	oJsA/IVf/o1kMY2ahsmh/ZYj8g1inIlCz/ua+kO5PRhOnKlmQVaEeTyH
-X-Gm-Gg: AZFdTZf1T/JShpaHi/YsXJz1ccLic8Yz5vcqnax8TphYeo/CvJpkRkQndHJCtFE4A/x
-	fbD9NtetOmRdW7C3Yf0CqRpYXZHQMTRlIpo6u0OV1Xca0iwJm8Q4sNvJKnu9GniZbjysZUlJ5xs
-	GFf8v4Lmv5ucgYESP0DLu90lDqkGG2ol4TJ8vBD9gjwhzwtNbpu3exHuTwCNmEe6+vXyOS2p21Q
-	4E99jxnsnte+yO2FfGyC4QIf2MIoEC3DEqMceVnFl6CtOEm4+up5gYtaernDywHsIQSBBf8cW9y
-	r11nvC4pxFoyc61Fi1k0Ncz1oAu/7KSWpoelbt4BfBL/+eBFE70qzxlx0b2awgtN7EdhuOoHvnN
-	62snzmOETJZBBko3AK4EJ2qroR2RAgBMjBfNUgO/D43Pq7hConwGx+UmEY6SbJ+q7lsscqr8pD4
-	m3HgZ7lbmbJID0MrF75hkTE8yVawuKXu57LGqu98IYW4qAYoqoUouxjJubpJUGozSc8KO6BlKcE
-	ZzdvgA/zN8+JDjT7K+aYrHsSEVpY9AIWJGbVdor0Z9f5Wt1D4IJsXhTtSOZRHiFPam52fEdZsia
-	MXIvLgqLMxVkKO7SK0eWo79nXf7O6KM3MUCVGMV3w1WVrggsdV14uM1QFUh9nvdNvCC7jOa3u45
-	p61STdDkGaDT2a1QbkXS/a7f2p52W6zDBzQ==
-X-Received: by 2002:a05:7300:3b28:b0:386:9ba8:2864 with SMTP id 5a478bee46e88-389f5fd6772mr9642163eec.0.1797270017329;
-        Mon, 14 Dec 2026 09:40:17 -0800 (PST)
+        bh=d3nHZ+8kNqaVWa8jVmtZa+Fb/mvEPfu4b5YX9qKW8Ec=;
+        b=ZrGOshLu55Dg50KkvtFbFuAQyGWje1aUs+2DYKU2VgAf0HzD+QTOFFmf33bmpCJKTS
+         fOAR6fY0VRpW+kOWKMIHkEBnzF+5rgxHYPrWwgAIApZ7WLeM1PPk0ZpPla35YgTwd04l
+         DwIukWdpzr16cjpEr51+OZxlUpbuyDcPun+5pSJrGJFm97j2gfo6br64C6adIl6wuGnL
+         jWyr44ElzxaToUGzmytuiz//IKAEHruXv9Sshizij1YlAVRxj4SdA5Q3jtQxHcK1PxUP
+         6l8+cyJdptdkCF/B/kzPyXoLB50ghrHFQ78gebBKImZxppair0MsVMyW5Rd+/EeI1Dub
+         wKQQ==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797270020; x=1797874820;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=d3nHZ+8kNqaVWa8jVmtZa+Fb/mvEPfu4b5YX9qKW8Ec=;
+        b=wxm+xSNSH9L5/bm8zI/eH55OnIt9fG+jExRTRe8zfTGJYwG8XCN1mLf4givoVrODlG
+         gFD8quMDp84dERD2WrSXlCoyeeitBaTSLQEtrSFIz+wUXuAHBTyOf7ExsoothXGhvYhX
+         /rBUr1T4qVykXzYADkq+HGUca+AHDs1V0zJwgaTcRnWVGeiAng2bvj6dPlD/LgYLLzRk
+         Kaetg7lSlsqcv5C5nCFpDEuB3jwGNH+MKgRwD4XN4jpRuRXXPTa2cZiblTgrTGpzndZt
+         bLRWy9YsDL0s94GpNW+t64vmPRIcSqDuU3P9m3wJrcPCe1sDnb8XNbIChq2le15cC2Ml
+         y9lw==
+X-Forwarded-Encrypted: i=1; AL+hErGlZgUALHv5lZ1XpTzvWzawyuLrduQczJ08G0Wo/Ip1mUcRej3wCthwE9Ja3EmIIf1ko90GSVjoo9R5Qic=@vger.kernel.org
+X-Gm-Message-State: AB4q+uGyhWWk9beySOHpo0DRBU7ue8sxiH4Rj7OUq9vkwdjAN6q5dI0/
+	IKfSoGU/FI8jqd7ox5ABm/AY269fEZ25+2V945HoWiLHJJCdvGVzI66D
+X-Gm-Gg: AZFdTZe0oDTqnHcZVhT55IEHbCxMx4co6rgDx5oVoW6rwkMNJGep6D09Z4IZ9rWTS/q
+	szvEC6CGPXMXujf29ng3RiBz9QsPsACGOQH91xBm6tikqeizOogkU/JtkW34wVyzfV1C6qpG3Fb
+	ITJ26Pu3S2IritwJ2Y1D0+TNTTOkhmPJbrVrEFF3ZK8rGscgeqLBecJni5PbEjbPROTcjH8emdj
+	OMHHZsTM9VR2GQ7yv2i16vZoR4bot/Xjz17cppwlEjKxmvlMN/Xcf9hQYi4tckKjqfn1PCpovL0
+	YpnNrxIaKG6DFKtUrHLH3QIvbGmVNNmZMjQA4BdcEA8sVR2MErlv6a8HJgRHYSj8HKaVhtz9Vvo
+	9ouOA+L420pcJZspm+kXWDFht97lM1OMsJq48ZrLUPn8RfU95D/2TBJWmzeQzjlZmay30JtrWR/
+	sePZrVfz4UFcF4XQ/EJmGe7YIYCpICuuq27pqEQ3ozvN82zaOMeWnPk+9qkEDEDq+wsc/lBz0VU
+	9YbTGp1alFyJhojnwA76/fl7f+/qU+fth3PEnKQwpA2CQZgidvRrWn5nzeJwO+TXw6UfsvvNpW4
+	TpDGvgbzWOTFueQhdIgz5lckExBn8csfNUHnCTdVDLK73Oo5dFoRnzW3P582H9khlxDSS6uXAfX
+	VS0ra+G5h8RTw5001jcETDFRJ4TMxDFj+kA==
+X-Received: by 2002:a05:7300:b584:b0:386:c6f9:b56d with SMTP id 5a478bee46e88-389f6341b3bmr9445494eec.16.1797270020358;
+        Mon, 14 Dec 2026 09:40:20 -0800 (PST)
 Received: from ubuntu ([110.9.142.4])
-        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-389f76dcca8sm26716819eec.20.2026.12.14.09.40.14
+        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-389f76dcca8sm26716819eec.20.2026.12.14.09.40.17
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Mon, 14 Dec 2026 09:40:16 -0800 (PST)
+        Mon, 14 Dec 2026 09:40:19 -0800 (PST)
 From: Sang-Heon Jeon <ekffu200098@gmail.com>
 To: Andrew Morton <akpm@linux-foundation.org>,
 	Baoquan He <baoquan.he@linux.dev>,
@@ -93,10 +94,12 @@ Cc: Frank van der Linden <fvdl@google.com>,
 	linux-mm@kvack.org,
 	Michal Hocko <mhocko@suse.com>,
 	Vlastimil Babka <vbabka@kernel.org>
-Subject: [PATCH 0/2] mm/cma, crash: fix wrong reserved CMA size in log messages
-Date: Tue, 15 Dec 2026 02:39:00 +0900
-Message-ID: <20261214174009.95841-1-ekffu200098@gmail.com>
+Subject: [PATCH 1/2] mm/cma: fix wrong reserved CMA size in log message
+Date: Tue, 15 Dec 2026 02:39:01 +0900
+Message-ID: <20261214174009.95841-2-ekffu200098@gmail.com>
 X-Mailer: git-send-email 2.53.0
+In-Reply-To: <20261214174009.95841-1-ekffu200098@gmail.com>
+References: <20261214174009.95841-1-ekffu200098@gmail.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -108,27 +111,35 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-Hello,
+cma_declare_contiguous_nid() prints the requested size, but the
+reserved area is rounded up to CMA_MIN_ALIGNMENT_BYTES.
 
-cma_declare_contiguous_nid() and reserve_crashkernel_cma() print the
-requested size, but the reserved area is rounded up to
-CMA_MIN_ALIGNMENT_BYTES. This series makes them print the size of the
-reserved area instead.
+For example, cma=128M on arm64 with 64K pages prints "Reserved 128 MiB"
+but reserves 512 MiB.
 
-Patch 1 fixes the message in cma_declare_contiguous_nid().
+So print the size of the reserved area instead of the requested size.
 
-Patch 2 fixes the message in reserve_crashkernel_cma().
+Fixes: c009da4258f9 ("mm, cma: support multiple contiguous ranges, if requested")
+Signed-off-by: Sang-Heon Jeon <ekffu200098@gmail.com>
+---
+ mm/cma.c | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-Sang-Heon Jeon (2):
-  mm/cma: fix wrong reserved CMA size in log message
-  crash: fix wrong reserved CMA size in log message
-
- kernel/crash_reserve.c | 2 +-
- mm/cma.c               | 4 ++--
- 2 files changed, 3 insertions(+), 3 deletions(-)
-
-
-base-commit: d0d65ff2e433e741c23715e8359c4a248d432179
+diff --git a/mm/cma.c b/mm/cma.c
+index de35cfc02340..a380df91417b 100644
+--- a/mm/cma.c
++++ b/mm/cma.c
+@@ -678,8 +678,8 @@ int __init cma_declare_contiguous_nid(phys_addr_t base,
+ 		pr_err("Failed to reserve %ld MiB\n",
+ 				(unsigned long)size / SZ_1M);
+ 	else
+-		pr_info("Reserved %ld MiB at %pa\n",
+-				(unsigned long)size / SZ_1M, &base);
++		pr_info("Reserved %lu MiB at %pa\n",
++			cma_get_size(*res_cma) / SZ_1M, &base);
+ 
+ 	return ret;
+ }
 -- 
 2.53.0
 
