@@ -1,52 +1,55 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797239287;
-	b=RIArOQEOlfM+3l2CZLP1bm64Z0fd+KQOVBnYQyRG3bEjgiyzAQ39GbqL4TCF4gwL2s9C
-	 pIbWb6feLlFlKPTWvtuuiMAdne0wuCi6u3oWQgCTPr4qoxIUcZgI+QFVJA9tgWm/rxjQx
-	 upX3gdz2+IsIqyyzs0ixcP1HcwcOb+wXW31VQAPrB0diXuAA8BIvcDptMB0vF1TTrWAdM
-	 ndw13YgELbA0h4e+qiyL0mkLnYDb5NnflDE/xN0iyxH0bS46q3CmyB24OPGTeZsQNKcRF
-	 8JavQNdsnKgsSgYN+PvbRcqX1IBIj9hQ6lD5PusdoHWQmyj0LuHIPDzm5JYkT5wn9VQ==
+	t=1797239285;
+	b=Eh2rH3axiIGsH3IaLWOOuiMBc44TpI8i98JwP4rmtmvi3DfSzd9MWbt5KGAXAGmqKkMN
+	 5m9UIMtK4cfU6ZS83t4Uounaj3KEe+1eMVgJL8lHc0xET6Xc4O/wI96LyxlS6zkWEnNlU
+	 RInL2Eo0MoDqS1fn1wgAqRkAvYULjPtTI8J4jtkx7JANNRqvx27XKuV5yw+0QM3iNK8F4
+	 8pUmjPGLy0M0TJCGUlqbF0B1KG+ss4fCDgsCEXHi7nOtixSrXUETo3nCLHOoe0Je5Xj7X
+	 Wu5r0xIb4eaNGEN6frd7LXlM3vReiH3VaUGxZKlWiUCT02aW3xDPxd1kIy+0Ecfz0qQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797239287;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797239285;
 	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
 	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=+v77oQZ0EySIRv77dZzq0RJsNMQxlATwu0roaqi6il4=;
-	b=LZ/3hQy/5myw1Eee7JELNmBPUVG1x+YBVpRnT6LSDDLiy2MVyEpUSWt8+Mm7wF/oxy8Z
-	 LK/RDHr1tryn4OyNhfBiFpITJL6c/rnR9/32c/E1g6cdsJr9WYv91qzRQnawpiV8TrKou
-	 wOW71iZ4+cphgDPigkCD4VXKEAp688nX7zv8ozsNrFF/XGCn0lTfGdysGG0sD3pHThvAP
-	 Nm+4SPshJZQhUAtCoGvocYd4QhGWpLgfxLc8SZAIIBIvOMi1YlSizoA/pS3oZNGJ+y/Of
-	 0WFXUaR3/dzN+TlXZDkTdXbiIh7ulEXT7ibVhYe3HMYEQ+PHAemDJvpU0xui0gnrQpQ==
+	bh=/yRUfgkYyze7mG4xGpGDRp85fOP8ZvlIlypc6W2wO7M=;
+	b=V13st1Qz94/GVp7knHFTXERVJSomLVFge3sQsxgDhORgUZ7Imn4G3hsdI4pdTgtZ42Lv
+	 GIeB43/lILgLKJopty2GEUAub/cNrgeV6kPkfFYp1n+JaockKBAFtTPMVRWcfhVGLZqxm
+	 h5NIInMiR6uvC2gGqBdo1mqndgaw81O4+ru5NjXUkg+frJuSmh4Z1LkSI2RTW+0lRKZ56
+	 /9f5dnn+p/ejWFsIerxC6TCDX89ef5o2+X7sxqJncCJY5wvCdn7GZRsk8YifZO1nOQF8K
+	 rR1fjHHRX6HzUALRWmDW/0iOBTS8Ph2EyfIyCY4cN3DQycZ0HkA7jAFJSS5veISYA3g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=YBf71Jyz;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=TNZ8beL2;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9E4466075CD8;
-	Mon, 14 Dec 2026 09:08:07 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C7D1C606A684;
+	Mon, 14 Dec 2026 09:08:05 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=YBf71Jyz
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id B30911F02803;
-	Mon, 14 Dec 2026 09:08:06 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=TNZ8beL2
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 042941F01D7D;
+	Mon, 14 Dec 2026 09:08:04 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797239287;
-	bh=+v77oQZ0EySIRv77dZzq0RJsNMQxlATwu0roaqi6il4=;
+	s=k20260515; t=1797239285;
+	bh=/yRUfgkYyze7mG4xGpGDRp85fOP8ZvlIlypc6W2wO7M=;
 	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=YBf71Jyz5LSPklt1GKy+vxcyDvVRnBN7F4prVJcPpn90T5jL8H3O4WgIcP0JXjtrK
-	 biF5127PCITUMg8ozlNiT0HkR7P2CrvMJV3AgVJ2taQxWNDOeLWjlKsFd+BWq5GWau
-	 4Yk0wAs5wnG6qAWTgjE5klLD3oQLPevDzAnDrDCMPZANbWDRB+7cMoIlnr2eUbb8Oi
-	 t938pf26hRW4lvm1xAM8P+cGdB15JvQmGuO8cLxQ0Xd92wNqsRmfevJgVlJw4o9ymZ
-	 9fIBhnV5HZTQtlml4m8RIGQME1VhV9VQQRpHtTICAntWuO7LFqpDGbyrsY+lxThyPx
-	 1gGuU3BstGiDw==
-Date: Mon, 14 Dec 2026 10:08:04 +0100
+	b=TNZ8beL2C0fKrg1ZdYtkCL+Kq6dA4jdVeNscQ6kosblDr6e6Tkwhtlu9ofY1FK1RZ
+	 A2ndF9Ma57DUyPTUQMeNp/UiHuJvOLpMlNXQ6gIL2z4wb7s7nO9+Ikrq8Dp1IVpkMR
+	 MycD9PrwZZZUqkS3suWQJzAVdrNqNVidp3ZPlVaQeSJ+c+rY3sDc3IveqRR6KJdgGE
+	 zgJSCJbXZc8f/8Z/KI159ZTnH+SHLmmvUnzopPeECLuprJqiuNP6wd1rV33N5jJ2mB
+	 QSVd7QjlJYUF6TQt666UEhjZvIl7YkMG89dB5ganL1ix476xBOJy37uy0nCMl2G7li
+	 GJHmDqfI/wjSw==
+Date: Mon, 14 Dec 2026 10:08:02 +0100
 From: Krzysztof Kozlowski <krzk@kernel.org>
 To: Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>
-Cc: Hans Verkuil <hverkuil@kernel.org>, linux-kernel@vger.kernel.org, 
-	Mauro Carvalho Chehab <mchehab@kernel.org>, linux-media@vger.kernel.org
-Subject: Re: [PATCH] media: cobalt: Flush queued work before unmapping bar1
-Message-ID: <20261214-fluffy-roadrunner-of-felicity-8d6ee4@quoll>
-References: <20261209215010.1108724-1-yuanfuxie@stu.pku.edu.cn>
+Cc: stable@vger.kernel.org, Eric Dumazet <edumazet@kernel.org>, 
+	Jakub Kicinski <kuba@kernel.org>, linux-kernel@vger.kernel.org, 
+	Andrew Lunn <andrew+netdev@lunn.ch>, Paolo Abeni <pabeni@redhat.com>, 
+	"David S. Miller" <davem@davemloft.net>, netdev@vger.kernel.org
+Subject: Re: [PATCH net] net: 7990: initialize devlock before requesting the
+ interrupt
+Message-ID: <20261214-fantastic-labrador-of-valor-cd5cf0@quoll>
+References: <20261211152502.1720141-1-yuanfuxie@stu.pku.edu.cn>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -58,97 +61,52 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset=utf-8
 Content-Disposition: inline
-In-Reply-To: <20261209215010.1108724-1-yuanfuxie@stu.pku.edu.cn>
+In-Reply-To: <20261211152502.1720141-1-yuanfuxie@stu.pku.edu.cn>
 
 
-On Thu, 10 Dec 2026 05:50:04 +0800, Yuanfu Xie wrote:
-> In cobalt_remove() and in the err_pci unwind of cobalt_probe()
-> (drivers/media/pci/cobalt/cobalt-driver.c), cobalt_free_msi() calls
-> free_irq() on the IRQF_SHARED handler cobalt_irq_handler. With
-> CONFIG_DEBUG_SHIRQ=y, free_irq() invokes the handler once; the handler
-> queues cobalt->irq_work_queue with queue_work()
-> (drivers/media/pci/cobalt/cobalt-irq.c:173). The unwind then runs
-> cobalt_pci_iounmap(), which unmaps cobalt->bar1 and clears it
-> (cobalt-driver.c:285-286), and destroys the workqueue only afterwards
-> (cobalt-driver.c:746 and :781), so destroy_workqueue() flushes the
-> already-queued work after bar1 is gone.
+On Fri, 11 Dec 2026 23:25:01 +0800, Yuanfu Xie wrote:
+> lance_open() registers lance_interrupt() as a shared interrupt handler
+> and only then initializes lp->devlock, while lance_interrupt() locks
+> lp->devlock as its very first action.
 > 
-> When the flushed cobalt_irq_work_handler runs after the unmap, it reads
-> COBALT_SYS_STAT_MASK through cobalt_read_bar1()
-> (drivers/media/pci/cobalt/cobalt-irq.c:213), which is an ioread32() on
-> the stale mapping, and the read faults. This is reached by unbinding the
-> device, which runs cobalt_remove(), or by a probe failure reaching
-> err_pci. The oops observed:
+> A shared interrupt line can deliver an interrupt as soon as
+> request_irq() returns.  lockdep then reports "trying to register
+> non-static key" for the zero-initialized lock (DEBUG_SPINLOCK reports
+> bad magic when lockdep is not enabled); on a production kernel the
+> zeroed lock is silently used and can be re-initialized by
+> spin_lock_init() while the handler holds it.
 > 
->   BUG: unable to handle page fault for address: ffffc90000900508
->   Oops: Oops: 0000 [#1] SMP KASAN NOPTI
->   Workqueue: cobalt-0 cobalt_irq_work_handler [cobalt]
->   RIP: 0010:ioread32+0x32/0x70
->   Call Trace:
->    <TASK>
->    process_one_work+0x5a7/0xcf0
->    ? __pfx_cobalt_irq_work_handler+0x10/0x10 [cobalt]
->    worker_thread+0x30f/0x5b0
->    kthread+0x1dc/0x220
->    </TASK>
->   CR2: ffffc90000900508
+> Move spin_lock_init(&lp->devlock) before request_irq().
 > 
-> Drain the work before bar1 is invalidated: in cobalt_remove(),
-> destroy_workqueue() now immediately follows cobalt_free_msi(), before
-> cobalt_s_bit_sysctrl() and cobalt_pci_iounmap(); in the err_pci path,
-> flush_workqueue() is added after cobalt_free_msi() and before
-> cobalt_pci_iounmap(), leaving the existing destroy_workqueue() at err_wq
-> for the earlier failure branches. The work queued by the free_irq()
-> spurious call is then completed while bar1 is still mapped. There is no
-> functional change on the success path.
+> Found by a static analysis of initialization order in network drivers.
 > 
-> Fixes: 85756a069c55 ("[media] cobalt: add new driver")
+> Trace (v7.3, handler invoked after request_irq() returned):
+> 
+>  INFO: trying to register non-static key.
+>  The code is fine but needs lockdep annotation, or maybe
+>  you didn't initialize this object before use?
+>  Call Trace:
+>   <TASK>
+>   register_lock_class
+>   __lock_acquire
+>   lock_acquire
+>   _raw_spin_lock
+>   lance_interrupt
+>   </TASK>
+> 
+> Fixes: 1da177e4c3f4 ("Linux-2.6.12-rc2")
+> Cc: stable@vger.kernel.org
 > Signed-off-by: Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>
 > ---
-> Tested on Linux 7.4-rc6 (292ac9b693fa), forensic kernel config with
-> KASAN, lockdep and CONFIG_DEBUG_SHIRQ, run in QEMU. The cobalt driver
-> does not correspond to a QEMU device, so probe and removal were driven
-> against a stand-in PCI device (q35 machine, pcie-root-port, e1000e
-> bound to cobalt via driver_override, module built out-of-tree from the
-> unmodified sources with cobalt(ignore_err=1)), together with an
-> environment stub module: it fakes register read values (kretprobes on
-> ioread8/ioread32 for the stand-in BAR range) and widens the teardown
-> window (when the second pci_iounmap return unmaps bar1 it requeues the
-> work and busy-waits, so the teardown thread stays inside the
-> iounmap-to-destroy_workqueue window; the stub only supplies the
-> environment and does not modify the driver). With the unpatched module
-> the oops below appeared in 3 out of 3 runs; the excerpt is from one of
-> them. With the patched module built from the same sources, the same
-> test runs to completion with no oops or warning and shuts down
-> normally; probe and removal behave as before. The patched module
-> builds against the same tree, and scripts/checkpatch.pl --strict
-> reports 0 errors and 0 warnings.
-> 
-> A reproducer is available privately on request.
-> 
-> [    3.718335] BUG: unable to handle page fault for address: ffffc90000900508
-> 	...
-> [    3.719742] Oops: Oops: 0000 [#1] SMP KASAN NOPTI
-> 	...
-> [    3.721024] Workqueue: cobalt-0 cobalt_irq_work_handler [cobalt]
-> [    3.721313] RIP: 0010:ioread32+0x32/0x70
-> 	...
-> [    3.725378] Call Trace:
-> [    3.725501]  <TASK>
-> 	...
-> [    3.725812]  process_one_work+0x5a7/0xcf0
-> 	...
-> [    3.726650]  ? __pfx_cobalt_irq_work_handler+0x10/0x10 [cobalt]
-> [    3.726935]  worker_thread+0x30f/0x5b0
-> 	...
-> [    3.727324]  kthread+0x1dc/0x220
-> 	...
-> [    3.728795]  </TASK>
-> 	...
-> [    3.729462] CR2: ffffc90000900508
-> ---
->  drivers/media/pci/cobalt/cobalt-driver.c | 3 ++-
+>  drivers/net/ethernet/amd/7990.c | 3 ++-
 >  1 file changed, 2 insertions(+), 1 deletion(-)
+> Tested on Linux v7.3 (KASAN+LOCKDEP+DEBUG_SPINLOCK debug build) with a kick
+> module that calls the unmodified lance_open() on a synthetic net_device and
+> invokes the registered interrupt handler after request_irq() returned: before
+> this change lockdep reports "trying to register non-static key" with
+> lance_interrupt in the stack (3/3); after it the same handler call is clean.
+> Builds with no new warnings vs the unpatched build; checkpatch is clean.
+> 
 > 
 
 You sent multiple independent patches, to multiple independent
