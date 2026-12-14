@@ -1,75 +1,72 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.70
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.161.71
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797272998;
-	b=J0H9qNzU88xOOdfbeYlR33sQsjccMOhK0Gbn8gkFcVXHsqHW2wt4xFMLvkvEjy//4l8/
-	 S+XX44O1ASCK9SDqygO7KlmPbqN/NEgKMpsYvRZLmXOgPPnjCWC2oTsheYHlwy57BsoRx
-	 G7lzGzPTJMPEHosFGwiyMd8JT5AsXd+61KiAtFlIKKmCDhpn/cgxug/XIfWUfCuCpVS05
-	 EYGHR9AvyP0pmiakdY6xdZBkeyxmvluvypr2XSmDrkpp+zgrTvHo8tdEj7CBd708aYSku
-	 Ke3a8dqsV/oHGF1oyfk7x3WMUQwYT/zcQZbk+l0DVC42ueC+d2HzdFvrei6eNkEhjHQ==
+	t=1797273018;
+	b=NaIqoNPntdPCXgKGRRvheFAMPSLyxmQnsoQTMb+wtywnALl6ymi4EqXcBLptQVEKdc7a
+	 nLiPK/mjgoWmAsX2nolRoFC7yu5J9LU6h/bm5LEH7274n8I3av1wGJbhsaOo0A88B8GJ7
+	 z+5V2bb2Vfdbit7pHSAR8Vn9U4mqSRInvx+lw7A3gyux2Y0sjjw7Ifp5BpOcYEYRILRoz
+	 V04BBaS6/2HQ6o48gKO3NA4AgJvZel0BR8og9hQGuPjIlMUUYYqXnFHp8BWTfncARdmC7
+	 3RkydDShypPznFS85XKdd0bxZj0db+i9WKC6XyLMniSw8o/+AlLeejgcYkEZ1sPwttA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797272998;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797273018;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Received:Date:In-Reply-To:
-	 Mime-Version:References:X-Mailer:Message-ID:Subject:From:To:Cc:
-	 Content-Type;
-	bh=HjdZo7ftNMxR/ONTzYcFhnMHPIoYueCQ0qI9nDJQ0C4=;
-	b=qzw3jsA5kH4YqB9dd7Omddz9waJQur5ZSJ83gQdvfhw/Unx9hpqZKUno1DhSAca69mTX
-	 RLio5DoIxTeqnFAhpAFFUoywHyZOd+VeKcPFFJCQTk88Pq+c+9uDRCVSTA6c99LG+jLlp
-	 /Sm8WmgZdK5keYcemhDk1BEudkrgdCXoHG1Y5RYNrcBrJCfo6VcR4MMYkGizgGVJXuvb5
-	 dEGxEHB/sITSTO7oAQP9WK4NDnf4VpV+RynqS7Wp4asKw8jfh5YPlYpGEBVkOfMZDeobl
-	 XikCJL/LSdVlspvKHzeLXVhHSo7pgcODfq9GpiKtDQMx7Zo5q1vG9zcYkxP5+3MNe4A==
+	 X-Gm-Message-State:X-Received:Date:Mime-Version:X-Mailer:Message-ID:
+	 Subject:From:To:Cc:Content-Type;
+	bh=gywPB5ihMJ9c2eP4HS0nIPFmBeML6/6aEX+dZ24iwLo=;
+	b=s+vGApKYzEc5zu/+y26j1EpONmlsCFgKgVbFjfOHFjFa7uCuHTiAQaSob8GwUwpCI/oB
+	 NnAJMQ8+dBgMD50MCoCUjiXMJMFCHXLdsD+LdtoMXCXTtZDc/4Osa2wgzKBPS/IGrSvYV
+	 tD9jJJ2LbLLynTQ8O4LoXiWKrT6HfSyqP1s4gSB6pIXqDtKFV8/uauSJOmhjg/kUP4Vo1
+	 vH3vkWgVKGS9Y861VQfhSl2opfmS1ecUe+3xp+5yZXbFzwJ0bLmAlbdQwNOUVK2xTOOh/
+	 TZX1hTG9XfdDTnTReFybjjbeZDss1cr+CZ9T8nvsvKSkusC3QdYuR6xpomLh+Vio+XQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=google.com;
-	spf=pass smtp.mailfrom=flex--irogers.bounces.google.com;
-	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=VDyR5H8K;
-	arc=none smtp.remote-ip=74.125.82.70
-Received: from mail-dl1-f70.google.com (mail-dl1-f70.google.com [74.125.82.70])
+	spf=pass smtp.mailfrom=flex--dmatlack.bounces.google.com;
+	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=aFJBWMN7;
+	arc=none smtp.remote-ip=209.85.161.71
+Received: from mail-oo1-f71.google.com (mail-oo1-f71.google.com [209.85.161.71])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A591C60A2637
-	for <linux-kernel@vger.kernel.org>; Mon, 14 Dec 2026 18:29:57 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A591C60A2637
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3F11D606A32C
+	for <linux-kernel@vger.kernel.org>; Mon, 14 Dec 2026 18:30:18 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3F11D606A32C
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=flex--irogers.bounces.google.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=flex--dmatlack.bounces.google.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=VDyR5H8K
-Received: by mail-dl1-f70.google.com with SMTP id a92af1059eb24-1b5d5f27b91so4329415c88.1
-        for <linux-kernel@vger.kernel.org>; Mon, 14 Dec 2026 10:29:57 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=aFJBWMN7
+Received: by mail-oo1-f71.google.com with SMTP id 006d021491bc7-719112c89f1so3159585eaf.1
+        for <linux-kernel@vger.kernel.org>; Mon, 14 Dec 2026 10:30:18 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=google.com; s=20260707; t=1797272997; x=1797877797; darn=vger.kernel.org;
-        h=content-type:cc:to:from:subject:message-id:references:mime-version
-         :in-reply-to:date:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=HjdZo7ftNMxR/ONTzYcFhnMHPIoYueCQ0qI9nDJQ0C4=;
-        b=VDyR5H8K5+PawVlOLH9zXyKbkZid7fsM3F/yDHfE9RpbhVIg/p+axhjjt8ZOLZ5JVk
-         snskrmjmKa99/4E0Wm4hjAwEX4sq3FhmuiouBu3LHEe+pIbJYxsEMia1dGSYewGbI3xu
-         DL92ddPukCst8Nqf69vs/lKT6excfPpbBYIMuVsHwxmOwf84qThscuxlOCQ+7px2b3hZ
-         NdzVGPz7hMqrl43r+Hx2k2xue5MfUhY9D+PUlofd4yqDcLvyx+eEC/+5REwq0uofgtIJ
-         r6Wf4DaxqEHvoHM0lLELFd/F3YvYKKohhl0fwYNGNyQd2kgR0YfQeOR6IlvyJpQrckRB
-         A6YA==
+        d=google.com; s=20260707; t=1797273017; x=1797877817; darn=vger.kernel.org;
+        h=content-type:cc:to:from:subject:message-id:mime-version:date:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=gywPB5ihMJ9c2eP4HS0nIPFmBeML6/6aEX+dZ24iwLo=;
+        b=aFJBWMN7/RWSrMiAZsKn+KA9CKTbayibd+PStN0auaes4D8JD0i57Dxtj7k7ZNqmWN
+         fVMn1qG73atG06mHMdeZ9UXg0FoRy+/tN9FqUQRxyJM7/jv6yrbKfCs904jsUCuYytHD
+         kqrLrYU4A2MaL2S/uLNaF4wv2SySLL+lEt67d1TWxkwj+Qi7x874QwLdpOR9LMhTwH8Y
+         tl6/PzjxZ64Ex/jiwsAs7int/2LHXfvM6eAPUx/CfAxAXyvGT/7N5ebIn1OMPjcCGJff
+         B5CpUtqGGgx0G+EJDXKiZ7zf2L07ZCpdtQhdiGxcfI5IEJIAckGGa2TtmfRUu5Aoj1Tg
+         2YiQ==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797272997; x=1797877797;
-        h=content-type:cc:to:from:subject:message-id:references:mime-version
-         :in-reply-to:date:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=HjdZo7ftNMxR/ONTzYcFhnMHPIoYueCQ0qI9nDJQ0C4=;
-        b=X7b280mt5uJU/1H3lrUJvJGxZZeFl24WrMSELTKN0OW8wg6t0ema5PsDrWqFbcNEr1
-         unXtXZn21ahJx7ZtOpqr2Msr0tiNsUsc7K3aAodrYRoH9iHKy7/gXlTBLZD9Hs5CZyN2
-         iGJZFcz5vAb905LgdOE7JKPzfZkbmTwFNDTL9PiFf1bUSNxMgW6zdlpaYpYykCAQUhfx
-         sAGyYt+KD2ZUAGG7RPKUzTTpp1D86VAgOmHmxFkHxIH6SitFKdyUW2kr6Q45bhbwbfh4
-         NSXu+em/hHG5HDXm7f2tMRfNHheE749AM+27RWP6hbIua0KtpfpCj3CfejI+R1KAG7f9
-         +V+Q==
-X-Forwarded-Encrypted: i=1; AL+hErFVsbvVrmS+g0KQ17s5gMupQwJ7r80P1C/MeKFz+VUeMM63rJuvDSKWHrP9s1bODwfh04D2pUkUDfaRnuc=@vger.kernel.org
-X-Gm-Message-State: APuU4Z/qkKFYsLEniMGMeVAKByJ3PZz4f/r6S6MagQ5lKe5/Y+3mqp/z
-	Pp5t8EDqSaXafnWR9H6XRZa9Y2QNVpPVUvv3Ew+f9fFeL+1EyxnAuWWUNIH91CFUc/Uo6sjcVTH
-	u39zZpwBJNg==
-X-Received: from dlgu12-n1.prod.google.com ([2002:a05:701a:cc0c:10b0:1b5:fdd0:604d])
- (user=irogers job=prod-delivery.src-stubby-dispatcher) by 2002:a05:701b:458e:10b0:1b2:6eef:3f32
- with SMTP id a92af1059eb24-1b6252ecdecmr4966404c88.37.1797272996431; Mon, 14
- Dec 2026 10:29:56 -0800 (PST)
-Date: Mon, 14 Dec 2026 10:29:19 -0800
-In-Reply-To: <20261214182919.602130-1-irogers@google.com>
+        d=1e100.net; s=20260707; t=1797273017; x=1797877817;
+        h=content-type:cc:to:from:subject:message-id:mime-version:date
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=gywPB5ihMJ9c2eP4HS0nIPFmBeML6/6aEX+dZ24iwLo=;
+        b=fidBqICbwf/Me/wjc5U+g3NPkXyxp0+vw7AI019MnggF2sOsGCCl+VCp1WcnhINxjb
+         YEhNixOpY9XoHUi4wr1VhMG/aNCY7HyzFJWUvrppLWnINh8MJUUbVi+4V4qFavcORl2i
+         7TgrfqQ3kjuTidGyvxZ0u086L+khNN+bzF3tQsTF2sixBKTWR7sIbqpiqrXHpZTs5gwl
+         tw7SjSC/TIUtYO5osfZPgnlW5eVTtZ0rCj/fGTnhNop3iW3Y2sFALuwfGM23YUqM1J/I
+         dvAWzK+hHuTMw0IUBFA2mqkPx5fSSglh6+cFXdmDeXoNVljGCnxy0HK2iDZNxVyGkeNf
+         +IoQ==
+X-Gm-Message-State: APuU4Z/CeCFVpBfVMvbaTds8IG1+xfUan5GgpNcNa0YRiVSUmeYoeSUF
+	uMgmscErLXdv0WBqZNz3DwHwD1Jazm1/kmJ3gZYMh+aaN5iEJEGG4qYC6RO+dL7aAbKUm6DhWh9
+	bFjEH4gMpgnuLa+mOhAVwJ5yl0PjMmarlVua5NIZqmgX+YC3TtCjmmwjORE9nwnZ+Mf2j5QmPok
+	X/QqcH7zRy97Ejz/+qE68UQZ2YkxUzSjDR2Y9KbaMDX1g4vQ9TlHtdf3w=
+X-Received: from jabgz17.prod.google.com ([2002:a05:6638:6b11:b0:61b:4440:6db8])
+ (user=dmatlack job=prod-delivery.src-stubby-dispatcher) by
+ 2002:a05:6820:2d0c:b0:71b:7929:cb62 with SMTP id 006d021491bc7-71c5fc1646bmr6835622eaf.27.1797273016742;
+ Mon, 14 Dec 2026 10:30:16 -0800 (PST)
+Date: Mon, 14 Dec 2026 18:29:19 +0000
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -79,296 +76,295 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 Mime-Version: 1.0
-References: <20261214182919.602130-1-irogers@google.com>
 X-Mailer: git-send-email 2.56.1.987.g2ec0ab4260-goog
-Message-ID: <20261214182919.602130-16-irogers@google.com>
-Subject: [PATCH v13 15/15] perf config: Add core.lazy-load-symbols config and
- CLI options
-From: Ian Rogers <irogers@google.com>
-To: Peter Zijlstra <peterz@infradead.org>, Ingo Molnar <mingo@redhat.com>, 
-	Arnaldo Carvalho de Melo <acme@kernel.org>, Namhyung Kim <namhyung@kernel.org>, Jiri Olsa <jolsa@kernel.org>, 
-	Adrian Hunter <adrian.hunter@intel.com>, James Clark <james.clark@linaro.org>, 
-	Alireza Haghdoost <haghdoost@uber.com>
-Cc: linux-perf-users@vger.kernel.org, linux-kernel@vger.kernel.org, 
-	Ian Rogers <irogers@google.com>
+Message-ID: <20261214182938.3188494-1-dmatlack@google.com>
+Subject: [PATCH v2 00/18] selftests/liveupdate: Add PCI Live Update selftests
+From: David Matlack <dmatlack@google.com>
+To: linux-kernel@vger.kernel.org, linux-kselftest@vger.kernel.org, 
+	linux-pci@vger.kernel.org, linux-riscv@lists.infradead.org, 
+	liveupdate@lists.linux.dev
+Cc: Albert Ou <aou@eecs.berkeley.edu>, Alexandre Ghiti <alex@ghiti.fr>, 
+	Alex Williamson <alex@shazbot.org>, Bjorn Helgaas <bhelgaas@google.com>, 
+	David Matlack <dmatlack@google.com>, Jacob Pan <jacob.pan@linux.microsoft.com>, 
+	Jason Gunthorpe <jgg@nvidia.com>, Jordan Richards <jordanrichards@google.com>, 
+	Josh Hilke <jrhilke@google.com>, Lukas Wunner <lukas@wunner.de>, Mike Rapoport <rppt@kernel.org>, 
+	Palmer Dabbelt <palmer@dabbelt.com>, Parav Pandit <parav@nvidia.com>, 
+	Pasha Tatashin <tatashin@kernel.org>, Paul Walmsley <pjw@kernel.org>, 
+	Pranjal Shrivastava <praan@google.com>, Pratyush Yadav <pratyush@kernel.org>, 
+	Samiullah Khawaja <skhawaja@google.com>, Shuah Khan <shuah@kernel.org>, 
+	Vipin Sharma <vipinsh@google.com>
 Content-Type: text/plain; charset="UTF-8"
 
-Previously only perf report, perf script, and perf top exposed
---lazy-load-symbols, and perfconfig had no knob to toggle
-symbol_conf.lazy_load_symbols for other subcommands.
+This series can be found on GitHub:
 
-Add:
-- core.lazy-load-symbols in tools/perf/util/config.c (documented in
-  perf-config.txt) so any perf subcommand can enable or disable lazy
-  symbol loading via perfconfig or PERF_CONFIG.
-- --[no-]lazy-load-symbols to perf annotate, perf c2c report, perf
-  diff, perf probe, perf trace, and perf bench internals symbols (along
-  with their documentation).
+  https://github.com/dmatlack/linux/tree/liveupdate/pci/base/selftests/v2
 
-Signed-off-by: Ian Rogers <irogers@google.com>
----
- tools/perf/Documentation/perf-annotate.txt | 5 +++++
- tools/perf/Documentation/perf-c2c.txt      | 5 +++++
- tools/perf/Documentation/perf-config.txt   | 6 ++++++
- tools/perf/Documentation/perf-diff.txt     | 5 +++++
- tools/perf/Documentation/perf-probe.txt    | 5 +++++
- tools/perf/Documentation/perf-trace.txt    | 5 +++++
- tools/perf/bench/symbols.c                 | 9 ++++++++-
- tools/perf/builtin-annotate.c              | 2 ++
- tools/perf/builtin-c2c.c                   | 2 ++
- tools/perf/builtin-diff.c                  | 2 ++
- tools/perf/builtin-probe.c                 | 2 ++
- tools/perf/builtin-trace.c                 | 2 ++
- tools/perf/tests/builtin-test.c            | 7 ++++---
- tools/perf/util/config.c                   | 3 +++
- 14 files changed, 56 insertions(+), 4 deletions(-)
+This series adds selftests for the PCI core support for Live Update,
+which is now in liveupdate.git's next branch [1]. Each test preserves a
+PCI device across a Live Update in a QEMU VM and checks that the PCI
+core keeps the device, and every bridge above it, running: same BDF and
+bus numbers, Bus Master Enable left set, and ARI Forwarding Enable and
+ACS controls adopted from the previous kernel. The tests run on x86_64
+(q35), arm64 (virt) and riscv64 (virt) as part of
+tools/testing/selftests/liveupdate/run-vmtests.sh.
 
-diff --git a/tools/perf/Documentation/perf-annotate.txt b/tools/perf/Documentation/perf-annotate.txt
-index d27eff28ba4f..48251acf66d3 100644
---- a/tools/perf/Documentation/perf-annotate.txt
-+++ b/tools/perf/Documentation/perf-annotate.txt
-@@ -147,6 +147,11 @@ include::itrace.txt[]
- --demangle-kernel::
- 	Demangle kernel symbol names to human readable form (for C++ kernels).
- 
-+--lazy-load-symbols::
-+	Read and demangle userspace ELF symbol names only when perf needs
-+	them. Use --no-lazy-load-symbols to read every symbol name eagerly.
-+	Can also be configured via core.lazy-load-symbols in perfconfig.
-+
- --percent-type::
- 	Set annotation percent type from following choices:
- 	  global-period, local-period, global-hits, local-hits
-diff --git a/tools/perf/Documentation/perf-c2c.txt b/tools/perf/Documentation/perf-c2c.txt
-index 7a0cf31be7ed..c6ac619618c2 100644
---- a/tools/perf/Documentation/perf-c2c.txt
-+++ b/tools/perf/Documentation/perf-c2c.txt
-@@ -154,6 +154,11 @@ REPORT OPTIONS
- --objdump=<path>::
-         Path to objdump binary.
- 
-+--lazy-load-symbols::
-+	Read and demangle userspace ELF symbol names only when perf needs
-+	them. Use --no-lazy-load-symbols to read every symbol name eagerly.
-+	Can also be configured via core.lazy-load-symbols in perfconfig.
-+
- C2C RECORD
- ----------
- The perf c2c record command setup options related to HITM cacheline analysis
-diff --git a/tools/perf/Documentation/perf-config.txt b/tools/perf/Documentation/perf-config.txt
-index e68d6bfa32c3..9d1e0a8a85f8 100644
---- a/tools/perf/Documentation/perf-config.txt
-+++ b/tools/perf/Documentation/perf-config.txt
-@@ -222,6 +222,12 @@ core.*::
- 	addr2line-timeout::
- 		Sets a timeout (in milliseconds) for parsing 'addr2line'
- 		output.  The default timeout is 5s.
-+	lazy-load-symbols::
-+		Read and demangle userspace ELF symbol names only when perf
-+		needs them, reducing memory use when samples reference only a
-+		small fraction of a binary's symbols. Defaults to 'false'. Can
-+		be overridden by --[no-]lazy-load-symbols on supported
-+		subcommands.
- 
- 	hybrid-merge::
- 		Merge matching events from all hybrid core PMUs into one display
-diff --git a/tools/perf/Documentation/perf-diff.txt b/tools/perf/Documentation/perf-diff.txt
-index 8e4a3f093135..688da8a3ea82 100644
---- a/tools/perf/Documentation/perf-diff.txt
-+++ b/tools/perf/Documentation/perf-diff.txt
-@@ -189,6 +189,11 @@ OPTIONS
- 	Enable hot streams comparison. Stream can be a callchain which is
- 	aggregated by the branch records from samples.
- 
-+--lazy-load-symbols::
-+	Read and demangle userspace ELF symbol names only when perf needs
-+	them. Use --no-lazy-load-symbols to read every symbol name eagerly.
-+	Can also be configured via core.lazy-load-symbols in perfconfig.
-+
- COMPARISON
- ----------
- The comparison is governed by the baseline file. The baseline perf.data
-diff --git a/tools/perf/Documentation/perf-probe.txt b/tools/perf/Documentation/perf-probe.txt
-index 2e5790325430..aa47b487f21b 100644
---- a/tools/perf/Documentation/perf-probe.txt
-+++ b/tools/perf/Documentation/perf-probe.txt
-@@ -154,6 +154,11 @@ OPTIONS
- 	Demangle kernel symbols. --no-demangle-kernel is also available
- 	for disabling kernel demangling.
- 
-+--lazy-load-symbols::
-+	Read and demangle userspace ELF symbol names only when perf needs
-+	them. Use --no-lazy-load-symbols to read every symbol name eagerly.
-+	Can also be configured via core.lazy-load-symbols in perfconfig.
-+
- In absence of -m/-x options, perf probe checks if the first argument after
- the options is an absolute path name. If its an absolute path, perf probe
- uses it as a target module/target user space binary to probe.
-diff --git a/tools/perf/Documentation/perf-trace.txt b/tools/perf/Documentation/perf-trace.txt
-index fabb37258751..92a5b584a626 100644
---- a/tools/perf/Documentation/perf-trace.txt
-+++ b/tools/perf/Documentation/perf-trace.txt
-@@ -237,6 +237,11 @@ the thread executes on the designated CPUs. Default is to monitor all CPUs.
- 	because the file may be huge. A time out is needed in such cases.
- 	This option sets the time out limit. The default value is 500 ms.
- 
-+--lazy-load-symbols::
-+	Read and demangle userspace ELF symbol names only when perf needs
-+	them. Use --no-lazy-load-symbols to read every symbol name eagerly.
-+	Can also be configured via core.lazy-load-symbols in perfconfig.
-+
- --sort-events::
- 	Do sorting on batches of events, use when noticing out of order events that
- 	may happen, for instance, when a thread gets migrated to a different CPU
-diff --git a/tools/perf/bench/symbols.c b/tools/perf/bench/symbols.c
-index c5043fc08198..0dcdd0976211 100644
---- a/tools/perf/bench/symbols.c
-+++ b/tools/perf/bench/symbols.c
-@@ -41,6 +41,8 @@ static const struct option options[] = {
- 		     "Number of incremental symbol appends per iteration (default: 200)"),
- 	OPT_BOOLEAN(0, "no-demangle", &no_demangle,
- 		    "Disable symbol demangling during ELF load"),
-+	OPT_BOOLEAN(0, "lazy-load-symbols", &symbol_conf.lazy_load_symbols,
-+		    "Read symbol names only when they are needed"),
- 	OPT_END()
- };
- 
-@@ -238,17 +240,21 @@ int bench_symbols(int argc, const char **argv)
- 	char exe_buf[PATH_MAX];
- 	const char *path;
- 	bool orig_demangle;
-+	bool orig_lazy = symbol_conf.lazy_load_symbols;
- 	bool skipped = false;
- 	int err;
- 
- 	argc = parse_options(argc, argv, options, bench_usage, 0);
- 	if (argc) {
- 		usage_with_options(bench_usage, options);
-+		symbol_conf.lazy_load_symbols = orig_lazy;
- 		exit(EXIT_FAILURE);
- 	}
- 
--	if (symbol__init(NULL) < 0)
-+	if (symbol__init(NULL) < 0) {
-+		symbol_conf.lazy_load_symbols = orig_lazy;
- 		return -1;
-+	}
- 
- 	orig_demangle = symbol_conf.demangle;
- 	if (no_demangle)
-@@ -268,6 +274,7 @@ int bench_symbols(int argc, const char **argv)
- 		err = do_synthetic_symbols_bench();
- 
- 	symbol_conf.demangle = orig_demangle;
-+	symbol_conf.lazy_load_symbols = orig_lazy;
- 	symbol__exit();
- 	return err;
- }
-diff --git a/tools/perf/builtin-annotate.c b/tools/perf/builtin-annotate.c
-index bbac3d391082..068fac3c6cd6 100644
---- a/tools/perf/builtin-annotate.c
-+++ b/tools/perf/builtin-annotate.c
-@@ -799,6 +799,8 @@ int cmd_annotate(int argc, const char **argv)
- 		    "Enable symbol demangling"),
- 	OPT_BOOLEAN(0, "demangle-kernel", &symbol_conf.demangle_kernel,
- 		    "Enable kernel symbol demangling"),
-+	OPT_BOOLEAN(0, "lazy-load-symbols", &symbol_conf.lazy_load_symbols,
-+		    "Read symbol names only when they are needed"),
- 	OPT_BOOLEAN(0, "show-total-period", &symbol_conf.show_total_period,
- 		    "Show a column with the sum of periods"),
- 	OPT_BOOLEAN('n', "show-nr-samples", &symbol_conf.show_nr_samples,
-diff --git a/tools/perf/builtin-c2c.c b/tools/perf/builtin-c2c.c
-index 403cdf06db49..9b57178513aa 100644
---- a/tools/perf/builtin-c2c.c
-+++ b/tools/perf/builtin-c2c.c
-@@ -3324,6 +3324,8 @@ static int perf_c2c__report(int argc, const char **argv)
- 		   "Specify disassembler style (e.g. -M intel for intel syntax)"),
- 	OPT_STRING(0, "objdump", &objdump_path, "path",
- 		   "objdump binary to use for disassembly and annotations"),
-+	OPT_BOOLEAN(0, "lazy-load-symbols", &symbol_conf.lazy_load_symbols,
-+		    "Read symbol names only when they are needed"),
- 	OPT_PARENT(c2c_options),
- 	OPT_END()
- 	};
-diff --git a/tools/perf/builtin-diff.c b/tools/perf/builtin-diff.c
-index 9fa8e900637b..3a75b30e5221 100644
---- a/tools/perf/builtin-diff.c
-+++ b/tools/perf/builtin-diff.c
-@@ -1296,6 +1296,8 @@ static const struct option options[] = {
- 		   "only consider symbols in these tids"),
- 	OPT_BOOLEAN(0, "stream", &pdiff.stream,
- 		    "Enable hot streams comparison."),
-+	OPT_BOOLEAN(0, "lazy-load-symbols", &symbol_conf.lazy_load_symbols,
-+		    "Read symbol names only when they are needed"),
- 	OPT_END()
- };
- 
-diff --git a/tools/perf/builtin-probe.c b/tools/perf/builtin-probe.c
-index a67b565278ae..66b70392bc33 100644
---- a/tools/perf/builtin-probe.c
-+++ b/tools/perf/builtin-probe.c
-@@ -596,6 +596,8 @@ __cmd_probe(int argc, const char **argv)
- 		    "Enable symbol demangling"),
- 	OPT_BOOLEAN(0, "demangle-kernel", &symbol_conf.demangle_kernel,
- 		    "Enable kernel symbol demangling"),
-+	OPT_BOOLEAN(0, "lazy-load-symbols", &symbol_conf.lazy_load_symbols,
-+		    "Read symbol names only when they are needed"),
- 	OPT_BOOLEAN(0, "cache", &probe_conf.cache, "Manipulate probe cache"),
- 	OPT_CALLBACK(0, "symfs", NULL, "directory[,layout]", SYMFS_HELP,
- 		     symbol__config_symfs),
-diff --git a/tools/perf/builtin-trace.c b/tools/perf/builtin-trace.c
-index 101511c79c63..56f231afc59a 100644
---- a/tools/perf/builtin-trace.c
-+++ b/tools/perf/builtin-trace.c
-@@ -5883,6 +5883,8 @@ int cmd_trace(int argc, const char **argv)
- 			"print the PERF_RECORD_SAMPLE PERF_SAMPLE_ info, for debugging"),
- 	OPT_UINTEGER(0, "proc-map-timeout", &proc_map_timeout,
- 			"per thread proc mmap processing timeout in ms"),
-+	OPT_BOOLEAN(0, "lazy-load-symbols", &symbol_conf.lazy_load_symbols,
-+		    "Read symbol names only when they are needed"),
- 	OPT_CALLBACK('G', "cgroup", &trace, "name", "monitor event in cgroup name only",
- 		     trace__parse_cgroups),
- 	OPT_INTEGER('D', "delay", &trace.opts.target.initial_delay,
-diff --git a/tools/perf/tests/builtin-test.c b/tools/perf/tests/builtin-test.c
-index 26e608167d9f..c88e96988a99 100644
---- a/tools/perf/tests/builtin-test.c
-+++ b/tools/perf/tests/builtin-test.c
-@@ -2468,17 +2468,18 @@ int cmd_test(int argc, const char **argv)
- 
- 	/*
- 	 * Isolate the test suite from the user's ~/.perfconfig to ensure
--	 * behavior isn't impacted by custom variables (e.g. core.hybrid-merge).
-+	 * behavior isn't impacted by custom variables (e.g. core.hybrid-merge
-+	 * or core.lazy-load-symbols).
- 	 * Setting PERF_CONFIG isolates the perf commands run by the shell
- 	 * tests, config_exclusive_filename does the same for this process.
--	 * Config values already read by main's perf_config are reset here, so
--	 * far only the hybrid-merge value is known to alter test output.
-+	 * Config values already read by main's perf_config are reset here.
- 	 */
- 	if (setenv("PERF_CONFIG", "/dev/null", 1) < 0)
- 		return -1;
- 	config_exclusive_filename = "/dev/null";
- 	perf_config__exit();
- 	symbol_conf.hybrid_merge = false;
-+	symbol_conf.lazy_load_symbols = false;
- 
- 	/* Unbuffered output */
- 	setvbuf(stdout, NULL, _IONBF, 0);
-diff --git a/tools/perf/util/config.c b/tools/perf/util/config.c
-index 83963e607506..214f3a331b55 100644
---- a/tools/perf/util/config.c
-+++ b/tools/perf/util/config.c
-@@ -493,6 +493,9 @@ static int perf_default_core_config(const char *var, const char *value)
- 	if (!strcmp(var, "core.addr2line-disable-warn"))
- 		symbol_conf.addr2line_disable_warn = perf_config_bool(var, value);
- 
-+	if (!strcmp(var, "core.lazy-load-symbols"))
-+		symbol_conf.lazy_load_symbols = perf_config_bool(var, value);
-+
- 	if (!strcmp(var, "core.hybrid-merge")) {
- 		/*
- 		 * Note, this is for sampling tools like perf report and top.
+[1] https://git.kernel.org/pub/scm/linux/kernel/git/liveupdate/linux.git/log/?h=next
+
+Why PCI-specific tests?
+-----------------------
+
+The PCI core support for Live Update is also exercised by the VFIO
+selftests in the VFIO Live Update series [2]
+(vfio_pci_liveupdate_uapi_test and vfio_pci_liveupdate_kexec_test).
+Those tests check that VFIO works across a Live Update. These tests
+check that the PCI core does, and both are needed.
+
+[2] https://lore.kernel.org/kvm/20261102153656.1431701-1-vipinsh@google.com/
+
+In the short term:
+
+  - The PCI core support is queued in liveupdate.git ahead of the
+    drivers that use it. These tests let it be tested in-tree, and by
+    anyone reviewing or changing it, without the rest of the VFIO and
+    iommufd Live Update support.
+
+  - Changes to the PCI core need fast, focused feedback. These tests run
+    on x86_64, arm64 and riscv64 in a few minutes, without any host
+    hardware, IOMMU setup, or VFIO userspace.
+
+In the long term:
+
+  - The guarantees for preserved devices belong to the PCI core, not to
+    any one driver: a preserved device and the bridges above it keep
+    their bus numbers, Bus Master Enable, ARI Forwarding Enable and ACS
+    controls. VFIO is only the first user of the PCI Live Update APIs,
+    and the guarantees must hold for every driver that preserves a
+    device. They should be tested at the layer that provides them, with
+    a driver that does nothing but call those APIs.
+
+  - Driver tests cannot isolate the PCI core. A failure could be in the
+    driver, iommufd, LUO, or the PCI core, and a pass only shows that
+    the driver did not notice a problem. A driver might even hide one,
+    e.g. by reprogramming the device after it is retrieved.
+
+  - The cases that matter to the PCI core depend on the topology and on
+    the next kernel's configuration, not on the device: endpoints on the
+    root bus or below root ports and switches, bridges shared with
+    non-preserved devices, and command lines that would renumber buses
+    or change ARI and ACS. Driver tests run on whatever hardware is at
+    hand, whereas these tests build each topology and configuration in
+    QEMU.
+
+  - Checking the end state is not enough. A device that loses Bus
+    Master Enable or gets reset partway through the Live Update can look
+    fine afterwards, but its DMA was interrupted. Tracing every config
+    write in QEMU catches these transient disruptions.
+
+  - The PCI core support will grow (e.g. preserving BARs and bridge
+    windows for P2PDMA, and preserving VFs), and changes to enumeration,
+    resource assignment, ACS, ARI, or the shutdown path can break Live
+    Update without touching drivers/pci/liveupdate.c. These tests give
+    PCI developers regression tests to run, and to extend with each new
+    guarantee.
+
+Series Overview
+---------------
+
+  1. Export liveupdate_register_file_handler() and
+     liveupdate_unregister_file_handler() so that the test driver can be
+     built as a module. This patch is also part of the VFIO [2] and
+     IOMMU [3] Live Update series (patch 1).
+
+  2. Fix vmtest.sh to report skipped tests to run-vmtests.sh as skipped
+     rather than passed (patch 2).
+
+  3. Make the liveupdate selftests Makefile build objects in $(OUTPUT)
+     rather than the source directory, and add a NOLIBC=1 mode that
+     builds the kexec tests and vmtest.sh's init process as static
+     binaries against nolibc. Use it to build vmtest.sh's binaries, so
+     that the Makefile is the only description of how the tests are
+     built (patches 3-5).
+
+  4. Extend vmtest.sh so that tests can be described by a
+     <test>.vmtest.sh file, which can set the test binary and its
+     arguments, kernel modules to build and load, extra QEMU arguments,
+     separate command lines for each kernel, and a host-side check to
+     run after the test passes in the VM. Make run-vmtests.sh run every
+     test defined in a subdirectory (patches 6-9).
+
+  5. Add a test-only driver, luo_pci_test_driver.ko, that binds to
+     devices through driver_override and hands out files that can be
+     preserved in a Live Update session. It lives in
+     tools/testing/selftests/liveupdate/modules/ and is built through
+     TEST_GEN_MODS_DIR (patch 10).
+
+  6. Add the test binary and the first test, which preserves an IGB
+     endpoint below a root port and binds another (the control) to the
+     test driver without preserving it. Add the Kconfig options that
+     the PCI tests need to the Live Update selftests' config files
+     (patch 11).
+
+  7. Trace PCI config writes in QEMU and check that none of them
+     disrupts a preserved device or a bridge above it between the end of
+     stage 1 and the end of stage 2. As a positive control, the trace
+     must show Bus Master Enable getting cleared on the control endpoint
+     during kexec (patch 12).
+
+  8. Add tests with an endpoint on the root bus and below a switch, one
+     per patch (patches 13-14).
+
+  9. Add tests that boot the next kernel with a configuration that would
+     change preserved devices if the PCI core did not adopt their state,
+     one per patch: pci=assign-busses, pci=hpbussize=16, pci=noari in
+     the first kernel only, and different pci=config_acs= in each
+     kernel. The ARI and ACS tests also check that the bridge above the
+     control endpoint does change, i.e. that the command line takes
+     effect (patches 15-18).
+
+[3] https://lore.kernel.org/linux-iommu/20261123044949.3610702-1-skhawaja@google.com/
+
+Building
+--------
+
+  make -C tools/testing/selftests/liveupdate
+
+builds the PCI test binary and the test driver along with the other
+Live Update tests. Like other selftests modules, the test driver is
+built against the running kernel by default, or against the kernel
+build directory given with KDIR=.
+
+Merge Plan
+----------
+
+This series applies on top of liveupdate.git's next branch [1], which
+has the PCI core support for Live Update that these tests exercise. It
+should be merged through liveupdate.git, the tree for PCI LIVE UPDATE in
+MAINTAINERS.
+
+Patch 1 is also part of the VFIO [2] and IOMMU [3] Live Update series.
+It can be dropped from whichever series is merged second.
+
+Testing
+-------
+
+All tests pass on x86_64, arm64 and riscv64 with run-vmtests.sh, along
+with the existing LUO tests. assign_busses is skipped on arm64 and
+riscv64, since pci=assign-busses only exists on x86, and QEMU's virt
+machine leaves bus numbers to the kernel there anyway:
+
+  SUMMARY: PASS=31 SKIP=2 FAIL=0
+
+Every patch builds without warnings with and without NOLIBC=1, and the
+test driver builds and installs from patch 10 onwards.
+
+To check that the tests detect breakage, they were also run against
+deliberately broken kernels:
+
+  - Clearing Bus Master Enable on preserved devices during kexec makes
+    pci/root_port fail on all three architectures, both in the next
+    kernel and in the trace check.
+
+  - Not preserving bus numbers in the next kernel makes pci/switch fail
+    on arm64 and riscv64, and pci/assign_busses and pci/hpbussize fail
+    on x86_64. The root port's bus numbers end up cleared, which both
+    the next kernel and the trace check catch.
+
+Future Work
+-----------
+
+Please see the PCI core Live Update Roadmap:
+
+  https://lore.kernel.org/linux-pci/20261001232133.560284-1-dmatlack@google.com/
+
+The plan is to extend these tests as new PCI core support for Live
+Update lands, e.g. checking that BARs and bridge windows are preserved
+once the PCI core preserves them. Testing that a device can keep
+performing DMA throughout a Live Update is left to the VFIO selftests,
+which exercise that path with a real driver.
+
+Changelog
+---------
+
+v2:
+ - Rebase onto the latest liveupdate.git next branch.
+ - Bind the test driver to devices with driver_override instead of an
+   ID table matching IGB devices.
+ - Rename the pci_vmtest_lib.sh helpers to say what they do, and add
+   pci_vmtest_expect_control_changes().
+ - Clarify the bus number checks and other commit messages and
+   comments.
+ - Build the NOLIBC=1 binaries with -fno-stack-protector (Pasha).
+ - Remove vmtest.sh's build output first so a workspace can be reused
+   for another architecture (Pasha).
+ - Add a Fixes tag to patch 2.
+ - Collect Pasha's Reviewed-by and Acked-by tags.
+
+v1: https://lore.kernel.org/linux-pci/20261202003955.3607156-1-dmatlack@google.com/
+
+
+David Matlack (17):
+  selftests/liveupdate: Exit with KSFT_SKIP when vmtest.sh skips a test
+  selftests/liveupdate: Build objects in $(OUTPUT)
+  selftests/liveupdate: Support building the kexec tests against nolibc
+  selftests/liveupdate: Build vmtest.sh's binaries with the Makefile
+  selftests/liveupdate: Support test definitions in vmtest.sh
+  selftests/liveupdate: Support kernel modules in vmtest.sh
+  selftests/liveupdate: Support a different command line for each kernel
+  selftests/liveupdate: Run tests in subdirectories from run-vmtests.sh
+  selftests/liveupdate: Add a test driver for PCI Live Update
+  selftests/liveupdate: pci: Add a test with an endpoint below a root
+    port
+  selftests/liveupdate: pci: Check PCI config writes with QEMU tracing
+  selftests/liveupdate: pci: Add a test with an endpoint on the root bus
+  selftests/liveupdate: pci: Add a test with an endpoint below a switch
+  selftests/liveupdate: pci: Test bus numbers with pci=assign-busses
+  selftests/liveupdate: pci: Test bus numbers with pci=hpbussize
+  selftests/liveupdate: pci: Test ARI Forwarding with pci=noari
+  selftests/liveupdate: pci: Test ACS with pci=config_acs
+
+Vipin Sharma (1):
+  liveupdate: Export symbols needed by modules
+
+ MAINTAINERS                                   |   2 +
+ kernel/liveupdate/luo_file.c                  |   2 +
+ tools/testing/selftests/liveupdate/.gitignore |   4 +
+ tools/testing/selftests/liveupdate/Makefile   |  25 +-
+ tools/testing/selftests/liveupdate/config     |   4 +
+ .../selftests/liveupdate/config.aarch64       |   1 +
+ .../selftests/liveupdate/config.riscv64       |   1 +
+ tools/testing/selftests/liveupdate/init.c     |  86 +-
+ .../selftests/liveupdate/modules/Makefile     |  20 +
+ .../liveupdate/modules/luo_pci_test_driver.c  | 278 ++++++
+ .../selftests/liveupdate/pci/acs.vmtest.sh    |  14 +
+ .../liveupdate/pci/assign_busses.vmtest.sh    |  16 +
+ .../liveupdate/pci/check_cfg_trace.py         | 239 +++++
+ .../liveupdate/pci/hpbussize.vmtest.sh        |  17 +
+ .../selftests/liveupdate/pci/luo_pci_test.c   | 845 ++++++++++++++++++
+ .../liveupdate/pci/luo_pci_test_driver.h      |  53 ++
+ .../selftests/liveupdate/pci/noari.vmtest.sh  |  13 +
+ .../liveupdate/pci/pci_vmtest_lib.sh          | 121 +++
+ .../liveupdate/pci/root_bus.vmtest.sh         |  13 +
+ .../liveupdate/pci/root_port.vmtest.sh        |   7 +
+ .../selftests/liveupdate/pci/switch.vmtest.sh |   8 +
+ .../selftests/liveupdate/run-vmtests.sh       |   9 +-
+ tools/testing/selftests/liveupdate/vmtest.sh  | 130 ++-
+ 23 files changed, 1866 insertions(+), 42 deletions(-)
+ create mode 100644 tools/testing/selftests/liveupdate/modules/Makefile
+ create mode 100644 tools/testing/selftests/liveupdate/modules/luo_pci_test_driver.c
+ create mode 100644 tools/testing/selftests/liveupdate/pci/acs.vmtest.sh
+ create mode 100644 tools/testing/selftests/liveupdate/pci/assign_busses.vmtest.sh
+ create mode 100755 tools/testing/selftests/liveupdate/pci/check_cfg_trace.py
+ create mode 100644 tools/testing/selftests/liveupdate/pci/hpbussize.vmtest.sh
+ create mode 100644 tools/testing/selftests/liveupdate/pci/luo_pci_test.c
+ create mode 100644 tools/testing/selftests/liveupdate/pci/luo_pci_test_driver.h
+ create mode 100644 tools/testing/selftests/liveupdate/pci/noari.vmtest.sh
+ create mode 100644 tools/testing/selftests/liveupdate/pci/pci_vmtest_lib.sh
+ create mode 100644 tools/testing/selftests/liveupdate/pci/root_bus.vmtest.sh
+ create mode 100644 tools/testing/selftests/liveupdate/pci/root_port.vmtest.sh
+ create mode 100644 tools/testing/selftests/liveupdate/pci/switch.vmtest.sh
+
+
+base-commit: 507b1167dcd868ab7ad0fdb92051a723aa4bb44d
 -- 
 2.56.1.987.g2ec0ab4260-goog
 
