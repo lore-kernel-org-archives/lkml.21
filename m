@@ -1,93 +1,79 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=40.107.159.121
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797230065;
-	b=1cjQZmFKhwbp3ilti7iYLT2AWuW3423pWthuQ8TM5McNcUmKAsAkbcDOYCTKC3jZpWs+
-	 WiQygGUoWu3y0h+AqIgj8y+IiXw0afRZ9QRoV6UqYAeo1Lkr9BQhxElW25z5XHbObma4J
-	 v6qLIa3lJoQAQ1s2GfCcDO82ZbspYbOcoudgXYrmEFQIShyNdmdd0NZdpjOn0FYkc1Rbi
-	 oz1B0TlKDwuSDLDwAEgDmLUu+KhX91333kpNew62ENRSgZdgmgX6Djpe5A2nUyt0CXQ7c
-	 RvS7CXxvr4BCuSFNWr2tIqogCU9oXHNb9k5Fy2Tt6DrvL++Vdegvw5eM8N8v1vYjcrw==
+	t=1797230068;
+	b=JjCFsB+YY2fDPMJrnbC05UIxU51DikSJmvzgc/gMq+ji9C4wz43mkYRQ+07e2b0tYj1s
+	 RlG37NmXA60ooRLT3oyjpf8I+02wAwKne4T80fqTmaFIpLfhAPCfp36vQRPlq5r3TKjFt
+	 DWqOLR9yGg3s/yGvMfmXPcNX/Wlo89csdYjj2GqB702aa+UWGydWlumGfMzR6f4oSv0Pc
+	 VtLeRQIYO3a/N4Ek27v/mYJJw78p86yHqRgbAyWm3ng3ticf3fHmX7jXLJ+uu2VRCrrrY
+	 3Ocl/3F/7N0LOZQOynZWJMW0sTefMvGAY5Viq/9krLTak0z9fl/ccTilf9wZCX43Mag==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797230065;
-	h=DMARC-Filter:DKIM-Signature:Received:Received:Message-ID:Date:
-	 User-Agent:Subject:To:Cc:References:Content-Language:From:In-Reply-To:
-	 Content-Type:Content-Transfer-Encoding:X-ClientProxiedBy:MIME-Version:
-	 X-MS-TrafficTypeDiagnostic:X-MS-PublicTrafficType:client-request-id:
-	 request-id:X-MS-Office365-Filtering-Correlation-Id:
-	 X-MS-Exchange-SenderADCheck:X-MS-Exchange-AntiSpam-Relay:
-	 X-Microsoft-Antispam:X-Microsoft-Antispam-Message-Info:
-	 X-Forefront-Antispam-Report:
-	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
-	 X-MS-Exchange-AntiSpam-MessageData-0:X-OriginatorOrg:
-	 X-MS-Exchange-CrossTenant-Network-Message-Id:
-	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
-	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
-	 X-MS-Exchange-CrossTenant-FromEntityHeader:
-	 X-MS-Exchange-CrossTenant-Id:X-MS-Exchange-CrossTenant-MailboxType:
-	 X-MS-Exchange-CrossTenant-UserPrincipalName:
-	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
-	bh=SiFOXWq/kdxzULLgGylgRynAe9OvyP0o8sckLvMrv94=;
-	b=R+BvfBWLKMYXjcfw/U5PPFkioXdL3fmWdFWFxF5py5goon4b30BcGe9g0Yqd7RIo4hQz
-	 TLoqYb+rezFydzhK287C3KpQJppzbQq8WPyGPYwpOCEyCGqfYdOWNVmfJr1W/Q9zFDx27
-	 g4gUMFIijonfcJGRQTIiRC7dljby/HxUguxRqTkgVwOjfn7maJxqNpiByc+r+//ay/dk0
-	 prni6cfT/BvCBAaNT8dgI9FHkp8dEB/20u7rMbO7KQQNFIF1XzpNG+kQ00fjIyginfgEH
-	 8KJE3dFf5f1hlqfFjU2/1wryAoao3FmwpbcgbH+FLyyjNNWBEmOIJVIp9tNHuuJyIlQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797230068;
+	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
+	 Content-Type:Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=ZR2vv+VKGRr7N9EjN663C6wyhdu8FgOgyWrkzIxAth4=;
+	b=fjkidqTxjs1HoFQYAP9DZtEIKLhVruiSWWf/T1zboHXygCubUH2BmeFZJ26CXLpl4bqe
+	 iCTS2Fj6MphMi1jTJczV/MaLVqQReB2dGSQc0fVpGzd0yQJa6wd+8GoQEF0ubDa39Hp4/
+	 /K+15fpJwwndRrc3cZxg0mcwzkjnkheVOoblD8xmW15t2NLvMm5j/xFGoHe0U6ZSEQBXJ
+	 Va8fvkRN5OI9c5goR9ma6pBZe80xPj1QXVLaIumkF8Oa3MuzOx6hU+6WSoJEAOZMxZXic
+	 mjTQnTnrMZeF5ACpwRdOsF56TNWeyLlClJqH4Ugl+vvDLlmmMjv99U0iLj/bkdaomqA==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=vaisala.com;
-	spf=pass smtp.mailfrom=vaisala.com;
-	dkim=pass header.d=vaisala.com header.i=@vaisala.com header.a=rsa-sha256 header.s=selector1 header.b=tGFc+Fim;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=40.107.159.121
-Received: from OSPPR02CU001.outbound.protection.outlook.com (mail-norwayeastazon11023121.outbound.protection.outlook.com [40.107.159.121])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=VRSgj6A4;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5DFCC606A6AD;
-	Mon, 14 Dec 2026 06:34:24 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5DFCC606A6AD
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=vaisala.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=vaisala.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6AACB60A2626
+	for <linux-kernel@vger.kernel.org>; Mon, 14 Dec 2026 06:34:28 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=vaisala.com header.i=@vaisala.com header.a=rsa-sha256 header.s=selector1 header.b=tGFc+Fim
-ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=MzHDkKzeRvrG3jVYfNB+yTi9mMqLl6PZnu1LFRphf3gn7WNRIjPZNrwtmTxE5ykG22Rzz+4yqrB8dnFyr5vR4Q5MGLcanHezCIiMNRgEw/dVIbazw2KpOati6BDHiM7eEEZbsCKshVb0nofPR/UOhhW+scMP1qXe02DdyoyTlYjFMzXQVU2XQVRbgHacLgA5+IPHPYpGz8qQy84VmsxToPbTboQCKj4fF80sq1a26zxQ6ZM1o2GpQcaBnlZUgp74j7azENrMykvVlxl719+kuyoG4furJYJnMPq2v9Qa8pqwrHG4sT/O2slO9s/Z70YnEZlh7cFINNcI7k5ML6J7RA==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
- s=arcselector10001;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=SiFOXWq/kdxzULLgGylgRynAe9OvyP0o8sckLvMrv94=;
- b=hyyQYjMcgkVDJtqCQNsDUr4MkX5YGmhb0yq9lIHs3ZUydtyksRe7PPimeExCJBhzcPMMlcF4PXNlvb5/7H+fRalXAn7IOYZakQESMpE8ukILEMrBvcg+TtHauRR1KMs1O8gQodqnktW3DK9t1uquGJPWMBsAOv3HM3sXobPLBeEjftuSUWQD2s9sT/GAwwXRr8uqlsellR27H2583qdANYidwU/G436+G+Wju0txb8JbdU/9kEoIHOZCICVC07aXVukObIQ46OotKC/CQzyRnYI7/woX98hkDpg/KeXAdcNp9QN2+bAfiBwhP2FVDWAB510BP3fySRqgSAVFGIqRzQ==
-ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
- smtp.mailfrom=vaisala.com; dmarc=pass action=none header.from=vaisala.com;
- dkim=pass header.d=vaisala.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=vaisala.com;
- s=selector1;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=SiFOXWq/kdxzULLgGylgRynAe9OvyP0o8sckLvMrv94=;
- b=tGFc+FimNP9PTkWRav4gaScDlWrf3B1d443+4Rg7SygzejdRD+u3iColHcj/nMWZ84yGZFvEeL4DJSmVaZqU6tF4ZxwroBxaIP8woiiJQDM4cJtTLcxRCjHugp/GAVAWk0//sua08xWWYqLxQGzQ96Rd1l6pjNnXsXhwvkI+ykkJvGluXHHQ7Lo8Ff8/j31UvRzG0ZhCE6pwq1HT/F8BvGrqMzXRLRNkDv7bodW6rsngtmcApaQcGvP4r7dvFy/C6YGuIFvqJ4bmO9G+1Pw/TsB4zhNM0ywfRpMbGFq+/zeZN2D9l9cjYQKo+wU1lUJmgwA4rWfaMKy2XcYMbVa7iw==
-Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
- header.d=none;dmarc=none action=none header.from=vaisala.com;
-Received: from AMBPR06MB107719.eurprd06.prod.outlook.com
- (2603:10a6:20b:819::9) by VI0PR06MB9372.eurprd06.prod.outlook.com with HTTP
- via P2P; Mon, 14 Dec 2026 06:34:19 +0000
-Received: from AMBPR06MB107719.eurprd06.prod.outlook.com
- ([fe80::6a5e:f07c:3763:6583]) by AMBPR06MB107719.eurprd06.prod.outlook.com
- ([fe80::6a5e:f07c:3763:6583%6]) with mapi id 15.21.0709.005; Mon, 14 Dec 2026
- 06:34:19 +0000
-Message-ID: <1b948244-06be-43a9-af5a-aa53ec0f5c71@vaisala.com>
-Date: Mon, 14 Dec 2026 08:34:17 +0200
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v2 0/4] serial: max310x: transmit path fixes
-To: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
- Jiri Slaby <jirislaby@kernel.org>
-Cc: linux-serial@vger.kernel.org, linux-kernel@vger.kernel.org,
- Hugo Villeneuve <hugo@hugovil.com>, stable@vger.kernel.org
-References: <20261117-max310x-tx-fixes-v2-0-b395126fd23d@vaisala.com>
-Content-Language: en-US
-From: Tapio Reijonen <tapio.reijonen@vaisala.com>
-In-Reply-To: <20261117-max310x-tx-fixes-v2-0-b395126fd23d@vaisala.com>
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 7bit
-X-ClientProxiedBy: GVX0EPF0009E4C4.SWEP280.PROD.OUTLOOK.COM
- (2603:10a6:158:401::675) To AMBPR06MB107719.eurprd06.prod.outlook.com
- (2603:10a6:20b:819::9)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=VRSgj6A4
+Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
+ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
+	t=1797230068;
+	b=Z01Fr49Z05C4dpwQnlIibLzQLWrQMKKNrDnXuNIeO1exg1in5YWGqJzXoZt8Ih6cpO/6
+	 RFw0Yej9/5ZrciC+3Ixo1TkUliPTy/TKfzTeqlWTEISP5jCZfyrcEoMyK7ArswTSMz8qT
+	 kN0+mRgErayN0xewfOOePVcTHUAbla6giWKP4NEvixyYK4cs9CWuHCej7ZTUq++CJ26Ie
+	 QPAorGcnebiIlMWuDSP0mKppiZSxTC4j0AOK7ljST4LUyp+4mCYpLBfsuyqueV5EF8BOd
+	 fyXhpZUQQulLKTH1ec1tFBELTbxWcj8m7KJE/7dM0wh/rx3iZcXtG/cNmXD3i6n6/gQ==
+ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
+	c=relaxed/relaxed; t=1797230068;
+	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
+	 Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=ZR2vv+VKGRr7N9EjN663C6wyhdu8FgOgyWrkzIxAth4=;
+	b=QcUdhIWgvR3H1ipJRpFly1/MD77yrTtqIT7FW3VcYvjA5PeMtEFeVG3WiEDYQZxQxtyu
+	 8d7s0j2NQ3xs4zPveNlSSjct0kHFMLL+OQYjuslqQWrpFtrJ2tleCEyKq15yO+7tK390q
+	 m5sDXDFYzAKcz1JOQ0S7HfMQc7Nc/1nRtBgHB65PcgZ1GKuImWNea2crqwIc6amcl0kGN
+	 iwOBF2QRvPFSiuPszgS43HjRbJz1F88Ifve/6TPXK7tlPOaUYkQXMyyiDvNpr5irxQyo3
+	 Shmvko7iSPwwKcN9gjiaJ7FvgzR3BsxHcy/4rkTyE5ZUNaa38FW4XkiigNhmUw7Athw==
+ARC-Authentication-Results: i=1; smtp.kernel.org; 
+	arc=none smtp.remote-ip=100.80.115.77
+Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	(No client certificate requested)
+	by smtp.kernel.org (Postfix) with ESMTPS id 536551F00936;
+	Mon, 14 Dec 2026 06:34:27 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797230068;
+	bh=ZR2vv+VKGRr7N9EjN663C6wyhdu8FgOgyWrkzIxAth4=;
+	h=From:Date:Subject:To:Cc:Reply-To;
+	b=VRSgj6A49Lvr2dRRR+UjHnXc1eflknSOIFhT821ShDd4EeL48QR9uCIkJvuaMq5tQ
+	 ty4joumEg24rTTTogNgeeh+oe4vCF90LPQB3dQtnzEVSRX72K5dhEAUbdakGdJ2O45
+	 q0qjP3vRw8WTSl82jYsCC06+EmzAnXrtMFqcSGoKh19Q0iowLI0FjqjgqOkHgB3Tw6
+	 tOmDtg3EjacFQxq5gzSzSPmy1r26kWMoD/86QIQ6B5HkBDYHDoHWoSDPrQ+2yDVmJB
+	 6kMGZPCebDsCO/l/DJLpa26hNee8m4AgZJWLe5Azu1570vZwKPFQG+0usBor2EtLkN
+	 VdM/hgdE0mbJg==
+Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
+	by lkml.kernel.org (Postfix) with ESMTP id D827D539BD;
+	Mon, 14 Dec 2026 06:34:26 +0000 (UTC)
+From: Yong Zhang via B4 Relay <devnull+zy349931.163.com@kernel.org>
+Date: Mon, 14 Dec 2026 14:34:24 +0800
+Subject: [PATCH v9] ASoC: qcom: q6apm: keep the SPF readiness wait but do
+ not log it
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -97,91 +83,235 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-X-MS-TrafficTypeDiagnostic: AMBPR06MB107719:EE_|VI0PR06MB9372:EE_
-X-MS-PublicTrafficType: Email
-client-request-id: 445cceb2-1aeb-467c-997b-a00dc33a731e
-request-id: 4fff46c6-d49d-4bf5-63f2-08df59ac4834
-X-MS-Office365-Filtering-Correlation-Id: 4fff46c6-d49d-4bf5-63f2-08df59ac4834
-X-MS-Exchange-SenderADCheck: 1
-X-MS-Exchange-AntiSpam-Relay: 0
-X-Microsoft-Antispam:
-	BCL:0;ARA:13230040|23010399003|376014|366016|1800799024|11063799006|56012099006|18002099003|22082099003|261028144727099003|261022105027099003|261021123027099003|261026140227099003|261026121527099003|10067099003;
-X-Microsoft-Antispam-Message-Info:
-	cVI4bTyYbI9aw299L1ijqijFeUx+ZBtory07xXMMWBQYHClXIxl9RgqcizkPUkOp9mdgm+xdiO2Yzpdg+RzvjRAaTpgdjyRjtXW8C6nbXeRrDe32LLXGTgQjq2HbgFZ3MS5yvu8ODMZ6pv2JbQfokUBUuGqtRujxwOxKr6FZ+cUVDlU734xL8a02XqQU3e4Ijm/vRiEMArLl7raZyR8CmqjKV3ZQNUtpGnn4rF33l8m8TqcipVi6ehdXfhJYb1CDlF4wXlReKnjW+6jCOArv83P8+UWYvkLA1LV/4aSQ/773UWwkU7yURB5aLbxaYCmgBU5TlnBRXHeS2uD6bUUHLc5yP14hJW14KjSV6W0IdsSQOncomCBEXMi8ouLbdRD07cNmNFFhyesYi8y7VW5uzljPeR33c2qEAeiKxFPwglNcW+9lwNiAfJQx4bhLOzYxhZCdbPg3dshhKQaf9+z4pDjJJ7Duo0yHfwoq3qhOJ8+dYFKE1TT9h2NVMFE4K/w23wcrtuStbG0Cg6AUajIenl+jl3FK23I7t8hNsxtoxg6ecb/Ct4nFLVuKkGPjCi0E4qpefh5Q3/OYtRbzFqO3zAkdqjkDxIPDhoqDFl6AY1RcrW43HTTLqwrQcIrLlYkeLN2aXtnv1EHHDI5c5UHM6svuBitC3YiUKm2rclWy4Ds=
-X-Forefront-Antispam-Report:
-	CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:;PTR:;CAT:NONE;SFS:(13230040)(23010399003)(376014)(366016)(1800799024)(11063799006)(56012099006)(18002099003)(22082099003)(261028144727099003)(261022105027099003)(261021123027099003)(261026140227099003)(261026121527099003)(10067099003);DIR:OUT;SFP:1102;
-X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
-X-MS-Exchange-AntiSpam-MessageData-0:
-	=?utf-8?B?MlR3M2RwcCtLbXlKOXd6OVlFVXZ6WGp3YWszR29tK25vNGdlWEdGME5NQ1Ry?=
- =?utf-8?B?YnBXM2pNMkRsTXRkWHdjcGk0VTV2TjJmNGxRRmdvcTZSc012R09XM2JmVmEw?=
- =?utf-8?B?cGFzMEkzMmVWRC9hL3JZRFkva2pXNDlIL0E1TktydUYveWVGeUxUT2dobEdL?=
- =?utf-8?B?VFR6SUlYRkdSY1l4M1JvakhZVFhRZkpaekYzNDNYUFFDTURvNjBpUUZTMjJu?=
- =?utf-8?B?VjJURTR4czh0clBzeFpXSU9sMUo2dmdWZDJZTERiaHNXMldFYUU1NDRnK2Z1?=
- =?utf-8?B?bXpPam8vVWZJeEt0UzU4NWpWVkI1MVU2RERKeG1iMWFhTjAzUjExTitxWERD?=
- =?utf-8?B?dHFqV0o2bE9zOEdlRkpZSVZWQXNmcGMwYjlTNmFXS01JK0haZGRvYnpZV01l?=
- =?utf-8?B?UkxFZi9xdzVOckdaVTlNWS9ZTDM1MExUaTd3WXFaNDZaYzdhUUMrYnpoSEM4?=
- =?utf-8?B?cmh0cHhjODhJZmVrZDF4alNnNnVhWE5HNUJ3eTJlZWJTMTZ1QmV3YllGS1d6?=
- =?utf-8?B?UE9vYWE3QTk3WkFRYjg1VnB2emhjV1p6WE1kVXhNT1krY0gvVzAxeTB2T1M3?=
- =?utf-8?B?cnl6d04rcWl5QzQ4WEtreU9QZTRPQXEvbHRJMlNTdjBVYjJWWW5SNzNYdHc5?=
- =?utf-8?B?cDdFRVdVcnBBVGJVSktvcjZTQURINGNoTENzRXRNRnhMMUcvY25KS2FHQ3h4?=
- =?utf-8?B?ZkdzbFpSQTFzQjhvK0xhT2lmZWMwNUtOaEp5SU1IR0FRdnN2ZmdGcXowN2g3?=
- =?utf-8?B?b2hlNEh4YnJjNUVLc2RTSUtQS0NnTENVY0tWK3F6ZkxqeElLVEI5cm52K09W?=
- =?utf-8?B?VU9ERmowZXdGb2htS0RIV3FxYU5XYXYxUXZqZ2NWQzJVZDJHaWVQUmxPRXhY?=
- =?utf-8?B?N2dmZWhmQlQ2UVdldHArYmdWd3RwRXNLdDV6RW50S1d3Zmp2dXpacTJVQlBN?=
- =?utf-8?B?bFBpVnRTZGxPc2ZzdWRoSzZwMFdKdS9iLzVYdlNPckNEcFBZL21ZY2JUVzJY?=
- =?utf-8?B?U05WN1UrM3IzN2lKMGJUOVZkRUdRS2dJMGZyUzd1Q0RyazhTT1MvaGVOZGhj?=
- =?utf-8?B?VTFzTTE1UFA0MTN2WEU0M0RORXNHOGZmZmx3K3RPL2l2dUtxSWpYeFR2Vzl0?=
- =?utf-8?B?TXRtUndMT1Y2UVprYzc1bG5XVTJiT01WOWxta0krSS9seTNPRW9JYVBvK1U0?=
- =?utf-8?B?VndlNWljQVFnQ2xHemJkcVdnTVVwOG8xMGUrSmNhM2FlZzQ1cHdzTm5paTkr?=
- =?utf-8?B?ckcwc2lyL0N0cU0vNVhHVDVqTTI4b0pJZXd6Mm1xQmdZYkZUY0t3QnM3c21T?=
- =?utf-8?B?R3JoTzFXNmFFN0N1VUxIRnNwZXowUURKV1YyTmhaVlltRFZqK2RHcTRpV0Nq?=
- =?utf-8?B?RC9TeXVRYmFXaDFJV0dzdElLMTFqZlJFV25Gck5CM005TDRJS0txSDVscmw5?=
- =?utf-8?B?czhrdlM0NDc5VUhRcEk5ci9jY2hJcWFRczBlK1JmN044MFhNRi8zNmJQZHN1?=
- =?utf-8?B?UlVJRlgyV1d1emp2NDQzbmpvMnNTQTlsQWVKMHR4eEhWcDQ2TTZxendibGF0?=
- =?utf-8?B?VDZZZ3U3Z1Z1L1ZYdlhxOXhWK0NxUWlZcDBsQTVMcnQ1ZlBxWm9iRU82UUE2?=
- =?utf-8?B?N2RtVFY0dDBpRGpDK09sWG1vb0VJcnNaL2ppZEE3Vk9uS1ZMK3RlZzhINERX?=
- =?utf-8?B?aEZYaFAyWlRpWlZGZjUyZmxJb1NFT2l3ZGlvUm5wSFhGTWZ2dVVNeDVjeGZh?=
- =?utf-8?B?WHo3c2NsM2xZVUQ0dmI1OE03RVRKRW1XMEwyZWZXMUk4bDI5andtQ25EQkY1?=
- =?utf-8?B?eC9iQldNUGtKZ1N1dml1NFJvejFMaDhwVkNFWnY0aVNsejMySFFhQldhcFVu?=
- =?utf-8?B?MjhyMGU0alh2TDYyVEs4SjRscW5KQmdVOVJlMGdwMm1NQzduMGVwcjJYRlNw?=
- =?utf-8?B?WFY5cGVPV0xkQmg1RTZKVG91c2x0a0k3U0o0OEVNUWJMTEYwcmdZa3JiVXE1?=
- =?utf-8?B?VEdyVHBqbytDazRQUHljMTVSMnk2UU5ZU0duZTVDbVNtMzBEVkl1RWNQVEtM?=
- =?utf-8?B?c3dsbVMxbG5vNjRDc29tWlVxaE0yUFpUeWg0K1NGK0ZBSS9COW1ONjZ2aTBa?=
- =?utf-8?B?QzRrNGlHbThucEpQOXlxWWxwOXhPOGs1WmNrdENiM0Y1MnU5aWY0cStkWnMy?=
- =?utf-8?B?Mkk1ejRveFlRVW4vWHh5bEtIL0F0YkgyOFFPZlZLVXNpMStaWVlmc2FER3Zz?=
- =?utf-8?B?R0ZITzhnYnFQWTVaWTFsamovV2RCRldHY0grZVJ5WW90akNqaUErL21qNUp1?=
- =?utf-8?B?bmRXS2dnMW5ONlJOdG94eVU5Qkl4SkpvRGc4QmM4bmdpbEFVMmtmYXJ6RXJL?=
- =?utf-8?Q?rcCCgWgaJr6nG1CI=3D?=
-X-OriginatorOrg: vaisala.com
-X-MS-Exchange-CrossTenant-Network-Message-Id: 4fff46c6-d49d-4bf5-63f2-08df59ac4834
-X-MS-Exchange-CrossTenant-AuthSource: AMBPR06MB107719.eurprd06.prod.outlook.com
-X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 14 Dec 2026 06:34:19.1201
- (UTC)
-X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
-X-MS-Exchange-CrossTenant-Id: 6d7393e0-41f5-4c2e-9b12-4c2be5da5c57
-X-MS-Exchange-CrossTenant-MailboxType: HOSTED
-X-MS-Exchange-CrossTenant-UserPrincipalName: 8fgALYeumTwxhWJJkwmoV/R3xkiy4jUn8qj/OUj78wezndfuq+xvZoVrAkqoT5T6uhvO0QZ8MVpO0yabg1ms5y9zDgvbjjbS+cdCvMqqDgc=
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: VI0PR06MB9372
+Content-Type: text/plain; charset="utf-8"
+Message-Id: <20261214-q6apm-silent-v9-1-111a9d6caf54@163.com>
+X-B4-Tracking: v=1; b=H4sIAAAAAAAA/33NSWrDQBCF4as0tVaFnqoHrXKPkEUP5bghlmy1E
+ QlGdw/2JjgQbR98/7tB56Vxh1HcYOG19TZPMIo4CCjHNH0wtgqjAC21U1pZvLh0PmFvnzxdMVW
+ biSgZIgWDgPPCh/b1yL29DwKOrV/n5ftRX819/Se0GlSYOVQqKefswqty5qXMJ7hnVrtHLSosZ
+ F3SJkpp4zOlPUqoUJdUs3SVuJhn6veoR4Ukucbi2fv45zXs0YAK64Fr8M54tvaXbtv2AyKt7Ei
+ SAQAA
+X-Change-ID: 20261214-q6apm-silent-ad4b555a3551
+To: andersson@kernel.org, srini@kernel.org, broonie@kernel.org
+Cc: linux-kernel@vger.kernel.org, Yong Zhang <zy349931@163.com>
+X-Mailer: b4 0.14.3
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1797230066; l=8097;
+ i=zy349931@163.com; s=20261214; h=from:subject:message-id;
+ bh=0qJ+I2UiyfKv1kE+Ano/m7urduEQFCXRxvionXHXeLA=;
+ b=gGJBigvogB0UOaMAsSu48hbfyhLw5qhD0TRNZ5imHcHkyBVaz0dnQPMA8g73sta6QtXnoVoUt
+ qLIvvushtxNDY4dMsJK8iM5MeuUrUUQPs9FiV4jb5hGofCx6TNU4SDC
+X-Developer-Key: i=zy349931@163.com; a=ed25519;
+ pk=hK76ZUNMQCDoS1asHLzFDYD4z4nK3TOXKcb30dSPTVI=
+X-Endpoint-Received: by B4 Relay for zy349931@163.com/20261214 with
+ auth_id=1867
+X-Original-From: Yong Zhang <zy349931@163.com>
+Reply-To: zy349931@163.com
+Content-Transfer-Encoding: 7bit
 
-Hi Greg, Jiri,
+From: Yong Zhang <zy349931@163.com>
 
-A gentle ping on this series of four max310x transmit path fixes:
+apm_probe() sends APM_CMD_GET_SPF_STATE and ignores the result.  That
+query is not dead code: it waits for the DSP's SPF service before the
+component and its DAIs are registered.  Boards that do not use q6prm,
+such as lemans-evk and monaco-evk, have no other readiness gate, and
+registering the DAIs early makes q6apm_dai_memory_map() fail with
+-ETIMEDOUT or -EINVAL, which snd_soc_bind_card() does not retry.
 
-  1/4 stops the transmit work from advancing the TX fifo past a
-      flush, after which tcdrain() never returns. Cc stable.
-  2/4 to 4/4 fix 33632215e1bb ("serial: max310x: drive RTS in
-      software when hardware delays are too short"), which is new
-      in v7.4: data could leave after RTS was released or before
-      it was asserted, and a flush could leave RTS asserted.
+While the DSP is still booting, the wait can time out, and the timeout is
+logged as an error on every such boot.  Keep the wait, but log the
+timeout of this one boot-time query at debug level.  The query from
+q6apm_is_adsp_ready() still logs timeouts as errors, so a DSP that stops
+responding after boot is still reported.
 
-There has been no review since v2 was posted on 2026-11-17.
+The reply to the probe-time query used to be dropped because the APR bus
+installed the service callback only after the probe returned.  That is
+fixed by "soc: qcom: apr: let drivers install their callback when
+ready"; with it, the query returns as soon as SPF answers and only the
+slow-boot case remains.
 
-The series still applies to tty-next as of today (9fad79584d4d). It
-and the max310x teardown fixes v2 of 2026-12-12 touch the same file
-and apply in either order.
+Fixes: 5477518b8a0e ("ASoC: qdsp6: audioreach: add q6apm support")
+Signed-off-by: Yong Zhang <zy349931@163.com>
+---
+Changes in v9:
+- EDITME: describe what is new in this series revision.
+- EDITME: use bulletpoints and terse descriptions.
+- Link to v8: https://lore.kernel.org/r/20261214-q6apm-silent-v8-1-dfed87637e44@163.com
 
-Is anything else needed from my side?
+Changes in v8:
+- EDITME: describe what is new in this series revision.
+- EDITME: use bulletpoints and terse descriptions.
+- Link to v7: https://lore.kernel.org/r/20261214-q6apm-silent-v7-1-50ed9c7e7799@163.com
 
-Thanks,
-Tapio
+Changes in v6:
+- EDITME: describe what is new in this series revision.
+- EDITME: use bulletpoints and terse descriptions.
+- Link to v5: https://lore.kernel.org/r/20261214-q6apm-silent-v5-1-2cadb06d5ec3@163.com
+
+Changes in v5:
+- EDITME: describe what is new in this series revision.
+- EDITME: use bulletpoints and terse descriptions.
+- Link to v4: https://lore.kernel.org/r/20261214-q6apm-silent-v4-1-c546a2390049@163.com
+
+Changes in v4:
+- EDITME: describe what is new in this series revision.
+- EDITME: use bulletpoints and terse descriptions.
+- Link to v3: https://lore.kernel.org/r/20261214-q6apm-silent-v3-1-be8d5cabbb68@163.com
+---
+ sound/soc/qcom/qdsp6/audioreach.c | 23 ++++++++++++++++++-----
+ sound/soc/qcom/qdsp6/audioreach.h |  6 ++++++
+ sound/soc/qcom/qdsp6/q6apm.c      | 36 ++++++++++++++++++++++++++----------
+ 3 files changed, 50 insertions(+), 15 deletions(-)
+
+diff --git a/sound/soc/qcom/qdsp6/audioreach.c b/sound/soc/qcom/qdsp6/audioreach.c
+index b682a6a7e..078adef7f 100644
+--- a/sound/soc/qcom/qdsp6/audioreach.c
++++ b/sound/soc/qcom/qdsp6/audioreach.c
+@@ -590,10 +590,12 @@ void *audioreach_alloc_graph_pkt(struct q6apm *apm,
+ }
+ EXPORT_SYMBOL_GPL(audioreach_alloc_graph_pkt);
+ 
+-int audioreach_send_cmd_sync(struct device *dev, gpr_device_t *gdev,
+-			     struct gpr_ibasic_rsp_result_t *result, struct mutex *cmd_lock,
+-			     gpr_port_t *port, wait_queue_head_t *cmd_wait,
+-			     struct gpr_pkt *pkt, uint32_t rsp_opcode)
++int audioreach_send_cmd_sync_common(struct device *dev, gpr_device_t *gdev,
++					   struct gpr_ibasic_rsp_result_t *result,
++					   struct mutex *cmd_lock, gpr_port_t *port,
++					   wait_queue_head_t *cmd_wait,
++					   struct gpr_pkt *pkt, uint32_t rsp_opcode,
++					   bool silent_timeout)
+ {
+ 
+ 	struct gpr_hdr *hdr = &pkt->hdr;
+@@ -620,7 +622,10 @@ int audioreach_send_cmd_sync(struct device *dev, gpr_device_t *gdev,
+ 		rc = wait_event_timeout(*cmd_wait, (result->opcode == hdr->opcode), 5 * HZ);
+ 
+ 	if (!rc) {
+-		dev_err(dev, "CMD timeout for [%x] opcode\n", hdr->opcode);
++		if (silent_timeout)
++			dev_dbg(dev, "CMD timeout for [%x] opcode\n", hdr->opcode);
++		else
++			dev_err(dev, "CMD timeout for [%x] opcode\n", hdr->opcode);
+ 		rc = -ETIMEDOUT;
+ 	} else if (result->status > 0) {
+ 		dev_err(dev, "DSP returned error[%x] %x\n", hdr->opcode, result->status);
+@@ -634,6 +639,14 @@ int audioreach_send_cmd_sync(struct device *dev, gpr_device_t *gdev,
+ 	mutex_unlock(cmd_lock);
+ 	return rc;
+ }
++int audioreach_send_cmd_sync(struct device *dev, gpr_device_t *gdev,
++			     struct gpr_ibasic_rsp_result_t *result, struct mutex *cmd_lock,
++			     gpr_port_t *port, wait_queue_head_t *cmd_wait,
++			     struct gpr_pkt *pkt, uint32_t rsp_opcode)
++{
++	return audioreach_send_cmd_sync_common(dev, gdev, result, cmd_lock, port,
++					       cmd_wait, pkt, rsp_opcode, false);
++}
+ EXPORT_SYMBOL_GPL(audioreach_send_cmd_sync);
+ 
+ int audioreach_graph_send_cmd_sync(struct q6apm_graph *graph, struct gpr_pkt *pkt,
+diff --git a/sound/soc/qcom/qdsp6/audioreach.h b/sound/soc/qcom/qdsp6/audioreach.h
+index 587f14ce7..fac562f43 100644
+--- a/sound/soc/qcom/qdsp6/audioreach.h
++++ b/sound/soc/qcom/qdsp6/audioreach.h
+@@ -1030,6 +1030,12 @@ int audioreach_send_cmd_sync(struct device *dev, gpr_device_t *gdev,
+ 			     struct mutex *cmd_lock, gpr_port_t *port,
+ 			     wait_queue_head_t *cmd_wait,
+ 			     struct gpr_pkt *pkt, uint32_t rsp_opcode);
++int audioreach_send_cmd_sync_common(struct device *dev, gpr_device_t *gdev,
++				    struct gpr_ibasic_rsp_result_t *result,
++				    struct mutex *cmd_lock, gpr_port_t *port,
++				    wait_queue_head_t *cmd_wait,
++				    struct gpr_pkt *pkt, uint32_t rsp_opcode,
++				    bool silent_timeout);
+ int audioreach_graph_send_cmd_sync(struct q6apm_graph *graph,
+ 				   struct gpr_pkt *pkt,
+ 				   uint32_t rsp_opcode);
+diff --git a/sound/soc/qcom/qdsp6/q6apm.c b/sound/soc/qcom/qdsp6/q6apm.c
+index 4cb597d73..38992a8ce 100644
+--- a/sound/soc/qcom/qdsp6/q6apm.c
++++ b/sound/soc/qcom/qdsp6/q6apm.c
+@@ -29,15 +29,22 @@ struct apm_graph_mgmt_cmd {
+ 
+ static struct q6apm *g_apm;
+ 
+-int q6apm_send_cmd_sync(struct q6apm *apm, struct gpr_pkt *pkt,
+-			uint32_t rsp_opcode)
++static int q6apm_send_cmd_sync_common(struct q6apm *apm, struct gpr_pkt *pkt,
++				      uint32_t rsp_opcode, bool may_timeout)
+ {
+ 	gpr_device_t *gdev = apm->gdev;
+ 
+ 	pkt->hdr.dest_domain = audioreach_gpr_dest_domain(gdev);
+ 
+-	return audioreach_send_cmd_sync(&gdev->dev, gdev, &apm->result, &apm->lock,
+-					NULL, &apm->wait, pkt, rsp_opcode);
++	return audioreach_send_cmd_sync_common(&gdev->dev, gdev, &apm->result,
++					      &apm->lock, NULL, &apm->wait, pkt,
++					      rsp_opcode, may_timeout);
++}
++
++int q6apm_send_cmd_sync(struct q6apm *apm, struct gpr_pkt *pkt,
++			uint32_t rsp_opcode)
++{
++	return q6apm_send_cmd_sync_common(apm, pkt, rsp_opcode, false);
+ }
+ 
+ static struct audioreach_graph *q6apm_get_audioreach_graph(struct q6apm *apm, uint32_t graph_id)
+@@ -142,24 +149,33 @@ static void q6apm_put_audioreach_graph(struct kref *ref)
+ }
+ 
+ 
+-static int q6apm_get_apm_state(struct q6apm *apm)
++static int q6apm_get_apm_state(struct q6apm *apm, bool quiet)
+ {
+ 	struct gpr_pkt *pkt __free(kfree) = audioreach_alloc_apm_cmd_pkt(0,
+ 								APM_CMD_GET_SPF_STATE, 0);
+ 	if (IS_ERR(pkt))
+ 		return PTR_ERR(pkt);
+ 
+-	q6apm_send_cmd_sync(apm, pkt, APM_CMD_RSP_GET_SPF_STATE);
++	/*
++	 * This query also serves as a DSP readiness check, and the DSP may
++	 * still be booting when it is sent; a timeout here is expected.
++	 */
++	q6apm_send_cmd_sync_common(apm, pkt, APM_CMD_RSP_GET_SPF_STATE, quiet);
+ 
+ 	return apm->state;
+ }
+ 
+ bool q6apm_is_adsp_ready(void)
+ {
+-	if (g_apm)
+-		return q6apm_get_apm_state(g_apm);
++	struct q6apm *apm = g_apm;
++
++	if (!apm)
++		return false;
++
++	if (q6apm_get_apm_state(apm, false))
++		return false;
+ 
+-	return false;
++	return apm->state > 0;
+ }
+ EXPORT_SYMBOL_GPL(q6apm_is_adsp_ready);
+ 
+@@ -906,7 +922,7 @@ static int apm_probe(gpr_device_t *gdev)
+ 	dev_set_drvdata(dev, apm);
+ 	g_apm = apm;
+ 
+-	q6apm_get_apm_state(apm);
++	q6apm_get_apm_state(apm, true);
+ 
+ 	ret = snd_soc_register_component(dev, &q6apm_audio_component, NULL, 0);
+ 	if (ret < 0) {
+
+---
+base-commit: 09a36f3815fa2b8b490d085bd52abe1817fe9b25
+change-id: 20261214-q6apm-silent-ad4b555a3551
+
+Best regards,
+-- 
+Yong Zhang <zy349931@163.com>
+
+
