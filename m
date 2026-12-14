@@ -1,59 +1,49 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=217.140.110.172
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797240368;
-	b=KkXgo2k7aY52E7lETfWEG4BE2F9/GfsuQPqny7BFNoPsBX12mV4qPB62jwTtujsyB8u7
-	 dG4scAX6oD3SjFPfVZHM5TjeKbdEsDhw00e/aDvQ4tIxCDIKxzB6yJW9JEik642dk42yL
-	 sD0WNqYG1WYM2kcohwaOIG8cj9RdoF8qH/ap6/gp2MjX6yoDNm07dCuCKwKNtfo1b/DIZ
-	 B6zWs87YdDSlbtJQEkFXXdMf1dx1DrM8UceDXSjioNOSEPCIECCGKtcgSQJD/YYnO7IEm
-	 dXOoeJFLRGRDcFCel8ewodWIgVIYy3FgSkCsggGgSgF5ykdygtkN2cM4JgNcxo6/RUA==
+	t=1797240385;
+	b=uETr22yfOY6OwF0Bq6k8x9AuXwLbblAQ3uMb94e4okHO7Set+B1UYvag4njnRWXeR1t5
+	 rBA4enZYO8FklG81HSD+JKU2+8E6+DqI6PylOdlnx91m2GBWL5gXXxyKFasiALdscUEXU
+	 W4HH0MU97slBTPy+d3q+AV8nlGQ2j2IHK5UesA8ThzvoFfxPu+zmt2XfoV/E4j9k2apca
+	 xo3Fp8rW+86thHbYmyxs2mHEiGFO4b4dGRovt7TpNAG4rTUeuTIOaRNKBHDQgKE0FtAJ3
+	 6vVOeox65Ea5FVCmvx0N8dDNhjm4jVu4sDCQBN+8c7WDh3i/W0jy02LqKwtWfyCkKiw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797240368;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=bhad84xvL8/3a7rLVNj2rzaeJjYTtddbujaWsYTN0MQ=;
-	b=M3UuuDdao6xw0E/ADwcbGQktj+ctbRKvokODndHxnl5OBCHGE4VzaxI+0DtmJzhd1GFh
-	 EBVQ49uzr2k0axoH+7y+HTRJWVwntvht0HFKvpoepdgSuiWRYsIXbdqCUKh4RRAPbt8CI
-	 yFExK8WQWDTF327gpkZxD77q7waTpCQqnF7L4Jk71WRvllngL5/5MwCz/Sui3XgNiQL27
-	 BsqPWyRGDrfRNFIUbTOdHwIHB07WHymLvJlHor64OFLY3aKLeMSSt4DFbCm6CROqLQSNN
-	 G6Bk/XDD0bemU6whrGK0q2eu8qx9DPKu8tsPZkO+LKd4+0yjdAtoP2GWzIJbdF8LqQA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797240385;
+	h=DMARC-Filter:Received:Received:DKIM-Signature:Message-ID:Date:
+	 MIME-Version:User-Agent:Subject:Content-Language:To:Cc:References:
+	 From:In-Reply-To:Content-Type:Content-Transfer-Encoding;
+	bh=OjCZxh45g5YI5XV+R86+nQ7lNkSKUw0KSStAs0maVxA=;
+	b=jSpmwcCxhx4WdS/Wv8R4ei4x4W+5iIGP8Pf2UnRZEYNETg6N6GDZoNuzS78zVeWw7veF
+	 /U/GdZxOMw4X4Syv6RXKoXSqdU+R9Zlb1hYP/AoVoAj9n/vvus0Ae5cLvw3PbT2zkoX5e
+	 jYXze8NjDA0BCBS0BFbx+c9m0hdVp0Mc74z8/RknEgkVN4MfvHLCq/RKySnDMveALW0Cp
+	 Y6Yi5Dq0b24yzZf4c3F9Ksiaao+mS3qU7jdmh8rxTrYWxGdqwSS+Xu75hYSLrKUKj/DTx
+	 jIM10ZbQJjmji5I2QUbu77KnIdKqCLPxA/rZ5mmuWUtgYgVFNLecr8F8+V0Zum0CmNA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=QrtzoAbW;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
-	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 120A5606A327;
-	Mon, 14 Dec 2026 09:26:07 +0000 (UTC)
+	dmarc=pass header.from=arm.com;
+	spf=pass smtp.mailfrom=arm.com;
+	dkim=pass header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=YkwspOFy;
+	arc=none smtp.remote-ip=217.140.110.172
+Received: from foss.arm.com (foss.arm.com [217.140.110.172])
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id C9E5C606A31D;
+	Mon, 14 Dec 2026 09:26:23 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C9E5C606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=arm.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=arm.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=QrtzoAbW
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id D46991F00936;
-	Mon, 14 Dec 2026 09:26:06 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797240367;
-	bh=bhad84xvL8/3a7rLVNj2rzaeJjYTtddbujaWsYTN0MQ=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=QrtzoAbWMPgupjJXYJuG05myL+iec5Qu70JEGXh63vwJrUolon6lWZHmoBFszGY4B
-	 9qWt7A/n4u1Z/N6i8AoWdzFHmfYpBBngekSh+LqxzLvLd86gAvUxf889jcThGBCzZO
-	 XVgAaEpSyKuxh2+DjLb1/bLNCmYg+HRannc8sblLE7wSytkOiOnmnRQcXacJmOHpgD
-	 +eOSSRjUNvlTx4PxICSlayrMeDZ/his987DJxKO021buNIuCu7Lr+045luHaUvngeM
-	 0FKUM/mAGM2M9ScldToK8/h9YfRZuKgaeg8dpxjp9xkNv8YCJq03bY2s8nzY/mJtpx
-	 FxC7t3v6SAH5w==
-Date: Mon, 14 Dec 2026 10:26:04 +0100
-From: Krzysztof Kozlowski <krzk@kernel.org>
-To: Tristram.Ha@microchip.com
-Cc: Woojung Huh <woojung.huh@microchip.com>, 
-	Dipinder Chhabra <dipinder_chhabra@dell.com>, Andrew Lunn <andrew@lunn.ch>, 
-	Vladimir Oltean <olteanv@gmail.com>, Rob Herring <robh@kernel.org>, 
-	Krzysztof Kozlowski <krzk+dt@kernel.org>, Conor Dooley <conor+dt@kernel.org>, 
-	"David S. Miller" <davem@davemloft.net>, Eric Dumazet <edumazet@kernel.org>, 
-	Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>, UNGLinuxDriver@microchip.com, 
-	netdev@vger.kernel.org, linux-kernel@vger.kernel.org, devicetree@vger.kernel.org
-Subject: Re: [PATCH net-next 01/11] dt-bindings: net: dsa: add Microchip KSZ
- IBA transport
-Message-ID: <20261214-durable-strict-booby-01a6a5@quoll>
-References: <20261211024928.12686-1-Tristram.Ha@microchip.com>
- <20261211024928.12686-2-Tristram.Ha@microchip.com>
+	dkim=pass (1024-bit key) header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=YkwspOFy
+Received: from usa-sjc-imap-foss1.foss.arm.com (unknown [10.121.207.14])
+	by usa-sjc-mx-foss1.foss.arm.com (Postfix) with ESMTP id F2003143D;
+	Mon, 14 Dec 2026 01:26:19 -0800 (PST)
+Received: from [10.57.35.112] (unknown [10.57.35.112])
+	by usa-sjc-imap-foss1.foss.arm.com (Postfix) with ESMTPSA id 0857C3F632;
+	Mon, 14 Dec 2026 01:26:18 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=simple/simple; d=arm.com; s=foss;
+	t=1797240382; bh=zEfc9RlrcOSTNhJT97ltZWa8/4q7gUx5+Th9VH4xYSE=;
+	h=Date:Subject:To:Cc:References:From:In-Reply-To:From;
+	b=YkwspOFyXHokKhWtKhU2J8qauNWXpOk6FfV34RO8e4U02mWVTrSZdPebq1jAaqlJF
+	 03NV+Ud2G9PuSpfg3aQborB8rFOsxGVBLtfz+eqrDGjqB2ML5F35EHH7SM09TDW5Cn
+	 kRTS9RnrXwLVMSWGt9wrNrJQxf9vrmkA6D/4rJ9Y=
+Message-ID: <cb07883e-3c8e-440c-b27d-3223b730bb01@arm.com>
+Date: Mon, 14 Dec 2026 09:26:17 +0000
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -63,119 +53,178 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
-Content-Disposition: inline
-In-Reply-To: <20261211024928.12686-2-Tristram.Ha@microchip.com>
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH v7 06/11] KVM: arm64: CCA: Destroy RTTs
+Content-Language: en-GB
+To: Kohei Enju <enju.kohei@fujitsu.com>, Steven Price <steven.price@arm.com>
+Cc: kvm@vger.kernel.org, kvmarm@lists.linux.dev,
+ Catalin Marinas <catalin.marinas@arm.com>, Marc Zyngier <maz@kernel.org>,
+ Will Deacon <will@kernel.org>, James Morse <james.morse@arm.com>,
+ Oliver Upton <oliver.upton@linux.dev>, Zenghui Yu <yuzenghui@huawei.com>,
+ linux-arm-kernel@lists.infradead.org, linux-kernel@vger.kernel.org,
+ Joey Gouly <joey.gouly@arm.com>, Alexandru Elisei
+ <alexandru.elisei@arm.com>, Christoffer Dall <christoffer.dall@arm.com>,
+ Fuad Tabba <tabba@google.com>, linux-coco@lists.linux.dev,
+ Ganapatrao Kulkarni <gankulkarni@os.amperecomputing.com>,
+ Gavin Shan <gshan@redhat.com>, Shanker Donthineni <sdonthineni@nvidia.com>,
+ Alper Gun <alpergun@google.com>, "Aneesh Kumar K . V"
+ <aneesh.kumar@kernel.org>, Emi Kisanuki <fj0570is@fujitsu.com>,
+ Vishal Annapurve <vannapurve@google.com>, WeiLin.Chang@arm.com,
+ Lorenzo Pieralisi <lpieralisi@kernel.org>
+References: <20261210110722.31693-1-steven.price@arm.com>
+ <20261210110722.31693-7-steven.price@arm.com>
+ <ax9J7bMhlX_y8Mn8@FCCLS0092175.localdomain>
+From: Suzuki K Poulose <suzuki.poulose@arm.com>
+In-Reply-To: <ax9J7bMhlX_y8Mn8@FCCLS0092175.localdomain>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 8bit
 
-On Thu, Dec 10, 2026 at 06:49:18PM -0800, Tristram.Ha@microchip.com wrote:
-> From: Tristram Ha <tristram.ha@microchip.com>
+On 14/12/2026 03:19, Kohei Enju wrote:
+> Hi Steve,
 > 
-> Describe a KSZ9897 managed through Microchip in-band access frames on
-> its DSA CPU-port Ethernet conduit.  Require a single CPU-port phandle and
-> document the optional management destination address and security
-> constraints.
+> I have some questions on realm_destroy_rtt_level(). I'm still getting
+> familiar with this series, so apologies if I've misunderstood anything.
 > 
-> Assisted-by: Codex:gpt-5
-
-Drop
-
-Please run scripts/checkpatch.pl on the patches and fix reported
-warnings. After that, run also 'scripts/checkpatch.pl --strict' on the
-patches and (probably) fix more warnings. Some warnings can be ignored,
-especially from --strict run, but the code here looks like it needs a
-fix. Feel free to get in touch if the warning is not clear.
-
-> Signed-off-by: Dipinder Chhabra <dipinder_chhabra@dell.com>
-> Signed-off-by: Tristram Ha <tristram.ha@microchip.com>
-> ---
->  .../bindings/net/dsa/microchip,ksz-iba.yaml   | 100 ++++++++++++++++++
-
-And please test your patches.
-
->  MAINTAINERS                                   |   1 +
->  2 files changed, 101 insertions(+)
->  create mode 100644 Documentation/devicetree/bindings/net/dsa/microchip,ksz-iba.yaml
+> On 12/10 11:07, Steven Price wrote:
+>> [...]
+>> +static int realm_destroy_rtt_level(struct realm *realm, int level,
+>> +				   unsigned long start, unsigned long end)
+>> +{
+>> +	ssize_t map_size;
+>> +	unsigned long next_addr;
+>> +
+>> +	if (WARN_ON(level > KVM_PGTABLE_LAST_LEVEL))
+>> +		return -EINVAL;
+>> +
+>> +	map_size = kvm_granule_size(level - 1);
+>> +	if (WARN_ON(!IS_ALIGNED(start, map_size)))
+>> +		return -EINVAL;
+>> +
+>> +	for (unsigned long addr = start; addr < end; addr = next_addr) {
+>> +		phys_addr_t rtt_granule;
+>> +		long ret;
+>> +		unsigned long align_addr = ALIGN(addr, map_size);
+>> +
+>> +		next_addr = ALIGN(addr + 1, map_size);
+>> +
+>> +		if (next_addr > end || align_addr != addr) {
 > 
-> diff --git a/Documentation/devicetree/bindings/net/dsa/microchip,ksz-iba.yaml b/Documentation/devicetree/bindings/net/dsa/microchip,ksz-iba.yaml
-> new file mode 100644
-> index 000000000000..88f90f72d757
-> --- /dev/null
-> +++ b/Documentation/devicetree/bindings/net/dsa/microchip,ksz-iba.yaml
-> @@ -0,0 +1,100 @@
-> +# SPDX-License-Identifier: (GPL-2.0-only OR BSD-2-Clause)
-> +%YAML 1.2
-> +---
-> +$id: http://devicetree.org/schemas/net/dsa/microchip,ksz-iba.yaml#
-> +$schema: http://devicetree.org/meta-schemas/core.yaml#
-> +
-> +title: Microchip KSZ9897 Ethernet switch accessed using IBA
-> +
-> +maintainers:
-> +  - Woojung Huh <Woojung.Huh@microchip.com>
-> +
-> +description:
-> +  The Microchip KSZ9897 supports an in-band access (IBA) protocol carried by
-> +  Ethernet frames. The switch is a platform-described DSA device. Its CPU
-> +  port's standard ethernet phandle identifies the conduit net device. The
-> +  switch must describe exactly one CPU port and that port must contain the
-> +  ethernet phandle. The controller and switch must have a fixed,
-> +  non-hot-pluggable connection dedicated to IBA. Board straps or boot firmware
-> +  must select that DSA CPU port as the switch's hardware IBA ingress port. The
-> +  driver verifies the selection and rejects registration on a mismatch. IBA
+> Can either of these conditions ever be true?
+> 
+> The initial call covers the entire IPA space, and both start and end are
+> aligned to kvm_granule_size(realm->start_level). Recursive calls also
+> cover an entire parent entry, and the top address returned by
+> RMI_RTT_DESTROY should preserve the required alignment.
+> 
+> Could we check that end is aligned as well as start on entry and drop
+> this partial-range handling?
 
-You keep describing schema and drivers. Don't. Encode schema as schema
-and drop driver references.
+That is a good suggestion. I believe this was originally written
+for "unmapping" the shared mappings by destroying the RTTs ;-) and
+thus the checks.
 
-> +  does not authenticate commands or replies, so the selected CPU-port link
-> +  must not be exposed to untrusted peers.
-> +
-> +allOf:
-> +  - $ref: dsa.yaml#/$defs/ethernet-ports
-> +
-> +properties:
-> +  compatible:
-> +    enum:
-> +      - microchip,ksz9897-iba
-> +      - microchip,ksz9896-iba
-> +      - microchip,ksz9567-iba
-> +      - microchip,ksz8567-iba
-> +      - microchip,ksz9477-iba
-> +      - microchip,ksz9563-iba
-> +      - microchip,ksz8563-iba
-> +
-> +  microchip,iba-destination-mac-address:
-> +    $ref: /schemas/types.yaml#/definitions/uint8-array
-> +    minItems: 6
-> +    maxItems: 6
-> +    description:
-> +      Valid unicast destination address used for IBA request frames. The
-> +      all-zero address and multicast addresses are invalid. If omitted, the
-> +      Microchip IBA default address 00:10:a1:ff:ff:ff is used.
-> +
-> +  mdio:
-> +    $ref: /schemas/net/mdio.yaml#
-> +
-> +required:
-> +  - compatible
-> +
-> +unevaluatedProperties: false
-> +
-> +examples:
-> +  - |
-> +    usb_eth: usb-ethernet {
-> +        compatible = "usb424,7801";
-> +
-> +        fixed-link {
-> +            speed = <1000>;
-> +            full-duplex;
-> +        };
-> +
-> +    };
+> 
+>> +			/*
+>> +			 * The target range is smaller than what this level
+>> +			 * covers, recurse deeper.
+>> +			 */
+>> +			ret = realm_destroy_rtt_level(realm, level + 1, addr,
+>> +						      min(next_addr, end));
+>> +			if (ret)
+>> +				return ret;
+>> +			if (next_addr >= end)
+>> +				break;
+>> +			continue;
+>> +		}
+>> +
+>> +		ret = realm_rtt_destroy(realm, addr, level,
+>> +					&rtt_granule, &next_addr);
+>> +		if (ret < 0)
+>> +			return ret;
+>> +
+>> +		switch (RMI_RESULT_STATUS(ret)) {
+>> +		case RMI_SUCCESS:
+>> +			free_rtt(rtt_granule);
+>> +			break;
+>> +		case RMI_ERROR_RTT:
+>> +			if (next_addr > addr) {
+>> +				/* Missing RTT, skip */
+>> +				break;
+>> +			}
+>> +			/*
+>> +			 * We destroy the RTT range for the full IPA space,
+>> +			 * after everything is unmapped. Also we descend down
+>> +			 * only if we cannot destroy a top level RTT. Thus RMM
+>> +			 * must be able to walk to the requested level. e.g., a
+>> +			 * block mapping exists at L1 or L2.
+>> +			 */
+>> +			if (WARN_ON(RMI_RESULT_DATA_LEVEL(ret) != level))
+>> +				return -EBUSY;
+> 
+> Can a shared block mapping still be present here?
+> kvm_realm_unmap_stage2_all() only unmaps private mappings.
+> 
+> Consider an L2 RTT with an RTTE_MAPPED_NS block entry followed by an
+> RTTE_TABLE pointing to an L3 RTT. The table entry keeps the L2 RTT live,
+> so we recurse to level 3. When we call RMI_RTT_DESTROY at the IPA of the
+> block, the walk finds a block rather than a table at L2.
+> 
+> As I read A5.6.8, RTTE_MAPPED_NS is a live RTTE even though it does
+> not keep the containing RTT live. I would therefore expect RMI_ERROR_RTT
+> with level 2 and top == addr, causing the WARN_ON() above.
+> 
+> Does it make sense to skip such shared block mappings here and continue
+> looking for child RTTs?
 
-Drop entire node, redundant.
+Good point. That is a valid scenario. But I think, ideally we should
+relax this in the RMM spec for RMI_RTT_DESTROY for "unprotected IPA"
+space, as there is no RTT to be destroyed *and* a MAPPED_NS RTTE doesn't
+contribute to the parent RTT liveness.
 
-All this fails tests, so not doing further/full review.
+YPSLW in RMM-v2.0-beta4:
 
-Best regards,
-Krzysztof
+"An RTT is live if, for any of its entries, the RTTE state is any of the 
+following:
+• RTTE_DATA
+• RTTE_NARCH_DEV
+• RTTE_TABLE
+• VSMMU
+"
+
+That said, we should skip such entries, only for the "unprotected IPA" 
+for now and retain the WARN_ON() for protected entries.
+
+Suzuki
+
+
+> 
+> Thanks,
+> Kohei
+> 
+>> +			if (WARN_ON(level == KVM_PGTABLE_LAST_LEVEL))
+>> +				return -EBUSY;
+>> +
+>> +			/*
+>> +			 * The table has active entries in it, recurse deeper
+>> +			 * and destroy the RTTs.
+>> +			 */
+>> +			next_addr = ALIGN(addr + 1, map_size);
+>> +			ret = realm_destroy_rtt_level(realm, level + 1, addr,
+>> +						      next_addr);
+>> +			if (ret)
+>> +				return ret;
+>> +			/*
+>> +			 * Now that the child RTTs are destroyed, retry at this
+>> +			 * level.
+>> +			 */
+>> +			next_addr = addr;
+>> +			break;
+>> +		default:
+>> +			WARN_ON(1);
+>> +			return -ENXIO;
+>> +		}
+>> +	}
+>> +
+>> +	return 0;
+>> +}
 
