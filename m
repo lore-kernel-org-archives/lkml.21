@@ -1,97 +1,139 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.177
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=170.10.133.124
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797261793;
-	b=MkoWrnPkRUcQh8c0RMlcANHnD3jrVhIuG1ChFVAs1Haqsm9XIX08VV3Ro+hdrf9ucG1R
-	 bdY1pzE8IEiEEhBCTCiCiF84g7Pfh1ls7YMx6FEKBB0h7RAAdYp5mJTBhZstyUTxnQ1Vo
-	 4bF+H9HuF+5HWJsrtlnx14e59djdrczZXG6mAtE3b3c9dJZEynMXR14K3u0bEPjeGGatR
-	 W3+U3/UoxJpPYbinQ8/4FOAagfA9ts7n4e4hWAmyejGj1attVuPjmHuD3XxpqJdlMBuX0
-	 /oEt88ecBSAKawsrfuTKy/y5AiQJMEQkxiHV7e+TGkHoFv2UOxknNXTwiyEyyVFjD/Q==
+	t=1797261893;
+	b=hDVhVLLzuPqEYhGt/VbGJYB3uOvS2SDAhxriyZMcHeQSd2OrsQ6nSpL8Vq4hH1Px8Zit
+	 iXLYMYXBuNf1kbv1djeAdOddLF6OtWGtH2R/x/HK0+D9pzBuxmNj9KuOTxA1Mex7/xRdB
+	 VbDnVp8402pcMqWk07hXZcUQ895YK9vbYl4b5xaCXab2kuqPXt+cRw5S7HKTTq6+dkLX5
+	 JWp/JLtMB07zSzUfVI3lAexTQTpksrmGLcC5Qt+4vl0eP1RgHjBZ6eSw956VxEMvXWBet
+	 eoG7n7NdQ9p8MKRcJFuV6IshED3+bXRifPCJSHs34BQQ+b9z483ya/igVa/y3ZUGCew==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797261793;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
-	 Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=fy4QqwPVF7fnquJ2vrjqrKxkI7g/oVr2yd6mZpmViAI=;
-	b=h7XD76FNhJ6wBr4456Ra7m9OOHALRLl44Z+s8w+kX+iMoY3AtPo61otk4STE9nucuiDU
-	 WuzXn2aL2y45DfdHPqx5rNuajIHXxbIHyd3Raf/ih3CF4i4ufoB5fJVO+Tb/grnyaoEdS
-	 kNVg2TdSM9Al5LHo050mjCrNGO5domdvOcySXhIEXc7icGzDWd4p6cQiOjpFoqVnH+6Yh
-	 pbZr7EXqQV1woDgpUUvQaZvzq2zYGjdCC5laQTFJEqrBKe7N07bgjGlg8dvGfypLb2d1A
-	 eHRBikPqYd7fhR6uh+qNd7fbYj3EjKN1bSKDYprudfdvRVF0UwZuToAQwXClGVPPqnw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797261893;
+	h=DMARC-Filter:DKIM-Signature:Received:X-MC-Unique:
+	 X-Mimecast-MFC-AGG-ID:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:X-Received:Received:Date:From:
+	 To:Cc:Subject:Message-ID:References:MIME-Version:Content-Type:
+	 Content-Disposition:In-Reply-To;
+	bh=v3ZxlCLKQww7owTOm5vPRAwHubSXUro/9OiRlB2Hdmk=;
+	b=nbwCfPUTn0y2/NEnvR2W0NumBJJzgqrJo05wtYBV3dtPJTH3rS1bLt2iMCLUZlq0j2OW
+	 YYHKyH5ERsjFKgg9LrSSpITUHaxHue4mMPs+0u3nILGInwxJAPDG4MfTP+EsbT7kzVaA+
+	 Lwdcx5OqHHr5oYKeu6fs4JJDI9XXfE+yeduBJiL3V+6RWIGwJe8wZXnbTJQeibR3+8eZr
+	 4zBqF6POlCKxFkbExY5BbhC2y09fVJcfgJ0cD/iqVBkkwWpEK0WjgicSMNT0PE/K9WQ2w
+	 Cczjx0FvtW95S7jkhdVIALoLpr0NM/PumYMkO3KI6ht54Lqy7H3FHAHzXzfu1XIHTIg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=t+qfMq68;
-	arc=none smtp.remote-ip=74.125.82.177
-Received: from mail-dy1-f177.google.com (mail-dy1-f177.google.com [74.125.82.177])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	dmarc=pass header.from=redhat.com;
+	spf=pass smtp.mailfrom=redhat.com;
+	dkim=pass header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=hudvpiGf;
+	dkim=pass header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=google header.b=VvHjXb0F;
+	arc=none smtp.remote-ip=170.10.133.124
+Received: from us-smtp-delivery-124.mimecast.com (us-smtp-delivery-124.mimecast.com [170.10.133.124])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CD026606A31D
-	for <linux-kernel@vger.kernel.org>; Mon, 14 Dec 2026 15:23:12 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org CD026606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D1E13606A32E
+	for <linux-kernel@vger.kernel.org>; Mon, 14 Dec 2026 15:24:52 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D1E13606A32E
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=redhat.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=redhat.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=t+qfMq68
-Received: by mail-dy1-f177.google.com with SMTP id 5a478bee46e88-387609bc451so120744eec.1
-        for <linux-kernel@vger.kernel.org>; Mon, 14 Dec 2026 07:23:12 -0800 (PST)
+	dkim=pass (1024-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=hudvpiGf;
+	dkim=pass (2048-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=google header.b=VvHjXb0F
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=redhat.com;
+	s=mimecast20190719; t=1797261891;
+	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
+	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
+	 in-reply-to:in-reply-to:references:references;
+	bh=v3ZxlCLKQww7owTOm5vPRAwHubSXUro/9OiRlB2Hdmk=;
+	b=hudvpiGfJT/qcRLZJRLbUt76TiEt2lBCO7BxjV0lk+yn5bfQC0+L/qLk39O6frBXYTZe55
+	UVjGug1+u3rc75qNJqQ0kiXJuUWVIHPN2cbywI4YCt51n5EZdL1SATVyts6ZhhV+6F/otu
+	cg3O+Edg5nCL5lrh59imaBlJtfpP2eI=
+Received: from mail-wr1-f71.google.com (mail-wr1-f71.google.com
+ [209.85.221.71]) by relay.mimecast.com with ESMTP with STARTTLS
+ (version=TLSv1.3, cipher=TLS_AES_256_GCM_SHA384) id
+ us-mta-664-vsxLCaBVN0uNwOCutJHj5g-1; Mon, 14 Dec 2026 15:24:49 +0000
+X-MC-Unique: vsxLCaBVN0uNwOCutJHj5g-1
+X-Mimecast-MFC-AGG-ID: vsxLCaBVN0uNwOCutJHj5g_1797261888
+Received: by mail-wr1-f71.google.com with SMTP id ffacd0b85a97d-4e1fecfe012so2413189f8f.3
+        for <linux-kernel@vger.kernel.org>; Mon, 14 Dec 2026 07:24:48 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797261792; x=1797866592; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=fy4QqwPVF7fnquJ2vrjqrKxkI7g/oVr2yd6mZpmViAI=;
-        b=t+qfMq68OezmXFQIFYXOwASMoHYZKjlUxIHuY/T4HJY5LEMjf1DawJsFGIBGchAgI4
-         Kh7HZMehQ4mqrDBdPMnIy5jS7FmKBC6viKYozIOuP/nf9sZJd6efhyPvWLrdLX6kAIFq
-         hUVv/F6kbVSKl5l9sj1oWEo9Ys731Vv3ScT08RkJxsHWty27HdV7OG7elUWDn8eLIty4
-         4LbsK8zFeOvCv09e4y2samn7NbZ0dsa+qcrlMIJNTuZXBOH5//SgFgkZMQNo9w+1C02H
-         39dF01IfVACCXafxJ07YlNMnu8k7eTCEnyAyaWW+xVG4Y0woA0JOLK4GFr+cL02J4UGB
-         5TUg==
+        d=redhat.com; s=google; t=1797261887; x=1797866687; darn=vger.kernel.org;
+        h=in-reply-to:content-disposition:content-type:mime-version
+         :references:message-id:subject:cc:to:from:date:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=v3ZxlCLKQww7owTOm5vPRAwHubSXUro/9OiRlB2Hdmk=;
+        b=VvHjXb0F3xKNz3X8osO35D1bHaXfnrs94rtE2IYTwMYlzwRRBviyrNB+7c3tPXBdjo
+         CGs6ZNcMoRX5Kjx8WraLlhX0jKN/u8UpvfdS0HLoeRF08J67C7NSjdQAr2aWnDhxvFoE
+         6Fk7PRrv+oE5CVqpVJUQXWtezVxO3kJw00z0U7JNQPfB29HSIS+v2QLO511RKSBP66um
+         5BNbf+FDwukmIAb8KpEIc/2DZTeHXI9j/8O1dUh52MimpWddmH74137FTukYts/Ji80M
+         UK6eQcC4TewlFW+khyJNJ2kaEuiWNKobQc+8ghXGhAYun5paQkVDmth9yTtoaRSSLG+D
+         zTYA==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797261792; x=1797866592;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=fy4QqwPVF7fnquJ2vrjqrKxkI7g/oVr2yd6mZpmViAI=;
-        b=tFAvfrEQvF9ZZT7NWLRSAhte9CL/CRAsyD9nIsvXKNT90JQny5u7BRVI18uocZwIoN
-         uoY9P2r5YieHLRWLy5a+Et6VVVojndlTu/SI0i3u7p4nD4zrb2ObZzRkfP3e6RmomvwY
-         4V71s29k8Yej2Voc2kelj/+MniVIkzRfdxH6vC2tNWErWGNRGTE8OX/12xoeGP8eICIk
-         eToW8Tahc9zWKw/8SLGGHlt4QFe3bntHuWlTx9lkFRqt3A/+s6Lc/QD4HZNBiisuelcc
-         BBk8uwEmCFyk69VOzlLB5SZr7ESL3zufWefr8B6ZBKeACPmaggxf05gG4DgcdHcsKMJ6
-         LLSg==
-X-Gm-Message-State: AB4q+uEvLR1bjpQDORCAVAhu8P+b30E+WHsMSUUceo9j4vk3EiV32vP+
-	crGUhWVTfZ6UPORfb6Np4/2DqyQRbNvCt2MK48rN84dh7dC42GfiHAmx
-X-Gm-Gg: AZFdTZcbqVtWByEK1jMHSmp4j4HpDQJxjW7B9lllMwgzUHEWaRrncOy1E0NUFvnYBUM
-	7OLc2fSYuX6WNxdLipyvx0DnJ5L1yvk2+BGl4ZZsIP7vZuUX/OGjPsSoeNjrr9+zFoDSuNmJ2iy
-	f2lP1visGpnq739lrBrCao+FoJTlqgHQCSxUtczLYS/UIEjQmhpZpIs4l2rHaipDeK3q7IyA0N8
-	gCkLZTZkcm7wF3wx57dd8HZMRNGLLksxxpn+lZwYM6nWWK6frNecCxVGj9PHE8XxLR8QDeFUgbB
-	p7Ies1OQWoKJ0tyfvW97ij5oyAdxLXeVuoLc4ii8LLIJ+jo79wH4Ljf21szJDJxGJKSU+0BbJIA
-	BSNSUpenyhKPu1zSrXgExrukd9W3VD7VdP4rrtUqmJ62i7YlwiUBa1uTMtZyUMZ40FvmTyGhS9w
-	b/TWlHv6kQH9L9WJFevuhFicnBUFMOSBZZL+25QgXNCCQ+ok+B7Tp34tcvbcnCAOS0fg/uCeZip
-	ZgCXxASWBGwBB+X0/IgyBEF2iA8Di2xQAq3S132UxRg6KU4Cdxja4YzFaKRxYN7yn1AqWCbzYcl
-	VJQ67pyINAu3+2opN2VcoLNqQ8tgYTlKznWtXk9kzbCF+NJuEKUPuH9MDuI0YtduXPgowMIcGw=
-	=
-X-Received: by 2002:a05:7300:dd45:b0:386:d9ab:5cf4 with SMTP id 5a478bee46e88-38a3705c27cmr231488eec.3.1797261791677;
-        Mon, 14 Dec 2026 07:23:11 -0800 (PST)
-Received: from localhost.localdomain ([2409:40e2:1a6:f1b7:68d4:9ba9:241e:fa09])
-        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-389f7714a03sm29618931eec.25.2026.12.14.07.23.07
+        d=1e100.net; s=20260707; t=1797261887; x=1797866687;
+        h=in-reply-to:content-disposition:content-type:mime-version
+         :references:message-id:subject:cc:to:from:date:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=v3ZxlCLKQww7owTOm5vPRAwHubSXUro/9OiRlB2Hdmk=;
+        b=rY/mnYDlUiQxZf72AqRUM4SiTdR10mM4gdNtJWJSFOoCb1mCF9uwlMDw8JtVIr+E1Y
+         vvZ+huWGtEHtP9Hvzl7EC9I1isMFjq9piUV9rsOX/ml9+WTa9YstFSrDtdPzTbeg1tme
+         RkbswpvZlXrhBS79lB6Bk9LPzzbkp+tSar5PCgyWH+WLTGkgNxB/9hGp5rlJtfNzSSvo
+         FE2SSlgOv42EisxQCmc6o8/fOHEVE5O5YCXwmfFdGF6pC0reSfKoy/gnAV2pvOijNJJu
+         x0lEoyXRVztl9yVQHd4pnrO50+9bqWKT63IIAHB0Dn0zzLzNxp/rStsUX7qKwoheazxH
+         l7yw==
+X-Gm-Message-State: AB4q+uH50fNzl1zgiHJjipwyoPsHXEdBfyZrOn3BA1wQ3/QoMofQsl+s
+	Xld4/5R6G5FZyz6iDKUYJ6wt7bBIjOkAcJGtamn68AbhYLIFHiO3aKtNe7DNj9fMAANDaKA6adp
+	crBaoTvzmUtQ+5RLcwHH9Yfbtm5ASVeQP/a3w2bXPmgE6L/Mii9vrt3yFoHH8P6Q5KA==
+X-Gm-Gg: AZFdTZebIc3CidNZcbdy4uSt4e5CUq08m+R33uN2vhz1UI0fJe/CtNahH80aokXHXnD
+	jiB7WgYTd5KOlfG0pkLkVpErLHX/gMOfXsPsQN+uLrCMCtBk+sYIY1JbR9jOI1HdSHDJVfRHsoy
+	rSRtUPNlILk8j2tbo3PRD9mOk28mq8sPIQas35TQpWgpdxJy2ZEEB7JTiq2aMwrZD1XYpyeKdfn
+	oB8tPFW5KteyICUUrpOrCHx/QBvnRIBAwzyTSo6cwRNfIL1xVMlfXZxgUaW+3biNwFAgdOoQZjS
+	37YMxzmyA4996oUf+7jsb1PKkxdHLIVOdczdzzFU1ze8cGjbT5igtiF1dSxQqkuxv75ATHXxPn5
+	EW2ZPzEor5KwpMCbpt7J8zJUP7xV/ehRvpbwURMz/4Wv1azu6fg6JnBuVlMNNgR7+BXOXRx53u7
+	zpR1gGe7JGGX7J1A==
+X-Received: by 2002:a05:6000:2f86:b0:4c6:e973:cf27 with SMTP id ffacd0b85a97d-4e55a7d9490mr10288625f8f.35.1797261887500;
+        Mon, 14 Dec 2026 07:24:47 -0800 (PST)
+X-Received: by 2002:a05:6000:2f86:b0:4c6:e973:cf27 with SMTP id ffacd0b85a97d-4e55a7d9490mr10288575f8f.35.1797261887157;
+        Mon, 14 Dec 2026 07:24:47 -0800 (PST)
+Received: from jlelli-thinkpadt14gen4.remote.csb ([151.29.61.168])
+        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4e64cc9ced4sm11074105f8f.43.2026.12.14.07.24.45
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Mon, 14 Dec 2026 07:23:11 -0800 (PST)
-From: Sourav Nayak <nonameblank007@gmail.com>
-To: ilpo.jarvinen@linux.intel.com
-Cc: linux-kernel@vger.kernel.org,
-	nonameblank007@gmail.com,
-	platform-driver-x86@vger.kernel.org,
-	Alessandro Sangiuliano <alex22_7@hotmail.com>,
-	Radhey Kalra <radheykalra901@gmail.com>
-Subject: [PATCH v6 4/4] platform/x86: hp-wmi: handle active platform profile in s2idle on Victus 15-fb0xxx (8A3D)
-Date: Mon, 14 Dec 2026 20:50:50 +0530
-Message-ID: <20261214152050.31388-5-nonameblank007@gmail.com>
-X-Mailer: git-send-email 2.56.1
-In-Reply-To: <20261214152050.31388-1-nonameblank007@gmail.com>
-References: <20261212174803.19785-1-nonameblank007@gmail.com>
- <20261214152050.31388-1-nonameblank007@gmail.com>
+        Mon, 14 Dec 2026 07:24:46 -0800 (PST)
+Date: Mon, 14 Dec 2026 16:24:43 +0100
+From: Juri Lelli <juri.lelli@redhat.com>
+To: Sebastian Andrzej Siewior <bigeasy@linutronix.de>
+Cc: linux-kernel@vger.kernel.org, cgroups@vger.kernel.org,
+	rcu@vger.kernel.org, linux-doc@vger.kernel.org,
+	Jonathan Corbet <corbet@lwn.net>,
+	Shuah Khan <skhan@linuxfoundation.org>,
+	Randy Dunlap <rdunlap@infradead.org>,
+	Ingo Molnar <mingo@redhat.com>,
+	Peter Zijlstra <peterz@infradead.org>,
+	Vincent Guittot <vincent.guittot@linaro.org>,
+	Dietmar Eggemann <dietmar.eggemann@arm.com>,
+	Steven Rostedt <rostedt@goodmis.org>,
+	Ben Segall <bsegall@google.com>, Mel Gorman <mgorman@suse.de>,
+	Valentin Schneider <vschneid@redhat.com>,
+	K Prateek Nayak <kprateek.nayak@amd.com>,
+	luca abeni <luca.abeni@santannapisa.it>,
+	Yuri Andriaccio <yurand2000@gmail.com>,
+	Yuri Andriaccio <yuri.andriaccio@santannapisa.it>,
+	"Paul E. McKenney" <paulmck@kernel.org>,
+	Frederic Weisbecker <frederic@kernel.org>,
+	Neeraj Upadhyay <neeraj.upadhyay@kernel.org>,
+	Joel Fernandes <joelagnelf@nvidia.com>,
+	Josh Triplett <josh@joshtriplett.org>,
+	Boqun Feng <boqun@kernel.org>, Uladzislau Rezki <urezki@gmail.com>,
+	Mathieu Desnoyers <mathieu.desnoyers@efficios.com>,
+	Lai Jiangshan <jiangshanlai@gmail.com>,
+	Zqiang <qiang.zhang@linux.dev>, Davidlohr Bueso <dave@stgolabs.net>,
+	Tejun Heo <tj@kernel.org>, Johannes Weiner <hannes@cmpxchg.org>,
+	Michal =?iso-8859-1?Q?Koutn=FD?= <mkoutny@suse.com>,
+	Qais Yousef <qyousef@layalina.io>,
+	John Ogness <john.ogness@linutronix.de>
+Subject: Re: [PATCH v6 6/7] Documentation/sched: Add fairserver to
+ sched-deadline
+Message-ID: <ayAKO81EMctajjE9@jlelli-thinkpadt14gen4.remote.csb>
+References: <20261211-sched_dl-v6-0-0ccc98cd8c98@linutronix.de>
+ <20261211-sched_dl-v6-6-0ccc98cd8c98@linutronix.de>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -101,87 +143,45 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261211-sched_dl-v6-6-0ccc98cd8c98@linutronix.de>
 
-Victus 15-fb00xxx (8A3D) model when put in s2idle state, It dosn't
-handle restoration of pre-suspend active platform profile readback on
-resume.
+Hello,
 
-The EC offset: 0x95 reads back 0x00 (balanced) while platform_profile
-reports pre-suspended state, e.g., 0x01 (performance)
+On 11/12/26 18:51, Sebastian Andrzej Siewior wrote:
 
-This breaks platform_profile to unregister by -ENVAL via
-platform_profile_victus_s_get_ec() being called by thermal_profile() in
-state of 0x00 readback of EC offset 0x95 when GPU CTGP/PPAB values are
-mismatched for pre-suspended profile.
+...
 
-Fix this by flag in thermal_profile_params, set true for affected board
-params (victus_s_ec_thermal_params) and in hp_wmi_resume_handler() call
-helper with !IS_ERR_OR_NULL(platform_profile_device) for safer check to
-not run on error or stale value by thermal_profile_setup() failing early
-and leaves active_platform_profile uninitialized and reactivate profile
-via platform_profile_victus_s_set_ec().
+>   A main difference between deadline bandwidth management and RT-throttling
+> - is that -deadline tasks have bandwidth on their own (while -rt ones don't!),
+> + is that -deadline tasks have bandwidth on their own (while real-time group
+> + scheduling has throttling and real-time task have throttling via the
+> + fair_server see below),
 
-Reported-by: Alessandro Sangiuliano <alex22_7@hotmail.com>
-Closes: https://lore.kernel.org/all/GVXPR03MB11525E27F42103778B0DA822CB7562@GVXPR03MB11525.eurprd03.prod.outlook.com/
-Tested-by: Radhey Kalra <radheykalra901@gmail.com>
-Tested-by: Alessandro Sangiuliano <alex22_7@hotmail.com>
-Signed-off-by: Sourav Nayak <nonameblank007@gmail.com>
----
- drivers/platform/x86/hp/hp-wmi.c | 19 +++++++++++++++++++
- 1 file changed, 19 insertions(+)
+This is a bit hard to parse. Maybe "(while -rt tasks don't: they are
+throttled by RT group scheduling, if enabled, or by the fair server, see
+below)"?
 
-diff --git a/drivers/platform/x86/hp/hp-wmi.c b/drivers/platform/x86/hp/hp-wmi.c
-index cf39cd99138b..eeaba33ad329 100644
---- a/drivers/platform/x86/hp/hp-wmi.c
-+++ b/drivers/platform/x86/hp/hp-wmi.c
-@@ -116,6 +116,7 @@ struct thermal_profile_params {
- 	u8 balanced;
- 	u8 low_power;
- 	u8 ec_tp_offset;
-+	bool restore_on_resume;
- };
- 
- static const struct thermal_profile_params victus_s_thermal_params = {
-@@ -130,6 +131,7 @@ static const struct thermal_profile_params victus_s_ec_thermal_params = {
- 	.balanced	= HP_VICTUS_THERMAL_PROFILE_DEFAULT,
- 	.low_power	= HP_VICTUS_THERMAL_PROFILE_QUIET,
- 	.ec_tp_offset	= HP_OMEN_EC_THERMAL_PROFILE_OFFSET,
-+	.restore_on_resume = true,
- };
- 
- static const struct thermal_profile_params omen_v1_thermal_params = {
-@@ -212,6 +214,13 @@ static const struct thermal_profile_params *hp_wmi_thermal_profile(void)
- 	return active_board_params->thermal_profile;
- }
- 
-+static bool hp_wmi_thermal_profile_restore_on_resume(void)
-+{
-+	const struct thermal_profile_params *params = hp_wmi_thermal_profile();
-+
-+	return params && params->restore_on_resume;
-+}
-+
- /* DMI board names of devices that should use the omen specific path for
-  * thermal profiles.
-  * This was obtained by taking a look in the windows omen command center
-@@ -2923,6 +2932,16 @@ static int hp_wmi_resume_handler(struct device *device)
- 				  hp_wmi_get_sw_state(HPWMI_WWAN),
- 				  hp_wmi_get_hw_state(HPWMI_WWAN));
- 
-+	if (!IS_ERR_OR_NULL(platform_profile_device) &&
-+	    hp_wmi_thermal_profile_restore_on_resume()) {
-+		int err;
-+
-+		guard(mutex)(&active_platform_profile_lock);
-+		err = platform_profile_victus_s_set_ec(active_platform_profile);
-+		if (err < 0)
-+			dev_warn(device, "Failed to restore platform profile (%d)\n", err);
-+	}
-+
- 	return 0;
- }
- 
--- 
-2.56.1
+...
 
+> + By default, the runtime is 50 ms and the period is 1000 ms. This reserves
+> + 5% of a CPU's time for fair-class tasks when they are runnable. Real-time
+> + tasks can use up to the remaining 95%. The reserved runtime is shared by
+> + fair-class tasks on that CPU; it is not a 50 ms guarantee for each
+> + individual task.
+
+It might be worth adding that the fair server is deferred, so it only
+kicks in when needed, which is the nice difference from the old RT
+throttling. Something like:
+
+ The fair server runs in deferred mode: time that fair-class tasks get
+ on their own (and idle time) is counted against its runtime, and the
+ server only runs when fair-class tasks have been starved long enough
+ that the remaining runtime barely fits before the end of the period.
+ Until then, and whenever no fair-class task is runnable, real-time
+ tasks run unthrottled; they can use the whole CPU if nothing else
+ needs it.
+
+Thanks,
+Juri
