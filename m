@@ -1,60 +1,60 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=79.135.106.119
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=109.224.244.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797247545;
-	b=1nt1o83evQmxqc8Q8RePTwYm9mRiw4Y1k+9nud37Jkc8DOOVXCCxnY1rm4yHGAAlepBJ
-	 WRakGgjKfmj4qSSM8icTS6/XDoOIobO/Eg82aj2Tt7hhdRs1b7HNoP4ZswktFOAOpi6iQ
-	 w7ouNf1Saz0dcvGO04JK9Y8sfi8Lmdocz41gVaenO08NeGB9AQx/hQ+SwAfQ7erZbyD/F
-	 tkTyJQex2d+78jm1Z2QNE09n/SerdIYLrhLHwqi7b2zNxHQ8X9g+ZtzXNwnElTTNE33sR
-	 uQ7UCv9Dk+FdFSnzyXC4DgaijHnpUWYwiY24Q4gHIdjH6l298MgclD/+GgW4Yn095hA==
+	t=1797247611;
+	b=r5VPP58oZreURw8Qs9OMIs8SBk3ODk5v72CkoZA36v5n0DK1J58DSzU3MX8juzjvqSOU
+	 02ieCZuY2yvLajfU/9NmFdLU50P2WnkvvsTspm+RgxHgvwD2rtUcXHlXXytZogI8vm6u5
+	 qOaW0NbwuMkQiTGdZG5M8Z8sn/MeiL+mz/Awdlyy2AsF+zs9geGlRHoCmKaFONNh5/Fr7
+	 3TIJeO3r3bSaFMSFKuonENUZn20VCfUzmPAsO2wMJmaoQqUWBisqsbLWIlzUePLapiUGr
+	 UeeMETYmhPA/WUwuIm+B/37ac1hHkrs5KjWjajhinnq1P+oCoodTEdh4KyXuCTyBiJA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797247545;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797247611;
 	h=DMARC-Filter:DKIM-Signature:Date:To:From:Cc:Subject:Message-ID:
 	 In-Reply-To:References:Feedback-ID:X-Pm-Message-ID:MIME-Version:
 	 Content-Type:Content-Transfer-Encoding;
-	bh=zHMCPS7/c2r49YTyU5lqWNX8pJHkWUnL52Osorcc3oY=;
-	b=cz6538McQZQk79Q/VURzjQrSTdQswOXaMiCWiR7vQRnWowJ5yKUZKOkh42Vnmxyi20on
-	 CoMvhFg/HWR2oiNZ90SI/+t0AU81ACb0gTHkyq3oOiI1Q+KJ96UMP8MaHbyhv2RCFlUDn
-	 ObXlYXys4YtlTFDigYeeD7r5qLq5fVkRfuDtNvkOkXhxc0MuiTiIULbfwhquwDd9Dhh7s
-	 RDGZzAwZXyq2Anz36ckBxN4blSGo7fQ0+aGZ4d30JxAPNAhymtkWmdrLcssRuG3vkeKt/
-	 GFNMEQ0K1XAj0ixoXG9y8wG+QmVLnzLF6EUOdtR5ZJKNXKq1ZFIuIHlJo08++wjKgeg==
+	bh=IxOVKIGn/o/WSo5+olfVUS1oHEm3JWd1Gs8UoHr0ngs=;
+	b=CJ/TKgMJ0W2fiqy19ymjuEesiheoNo20NKm0TPessem9xeTJxYnuQbu6CVZP61+UGTTu
+	 1RXZ/SKAjunEVjLqF1n4ElwmA+cWfTsPzL9RfRCb8mwnQWcnqvtsG2tgfk9TCCRmGzXg4
+	 JumI924+35o36i6yPElyExJrBkesxsbt8yZ5hcb3PNXgINb8I3mDK8h/glAISaOGMRKFi
+	 MCgqLdKhQJZ3h3U7n9+UPpXXBVDyWAcE0oINB//QS7gvQ7+c+pSwdLq/D/Irk5xd5LDwH
+	 WrQdh6HLspexjKqFlm+KJ98px4Bo7Ab9kJomCdGtcOThE1Jm2dnO8wgy0DiirKYWdFQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=protonmail.com;
 	spf=pass smtp.mailfrom=protonmail.com;
-	dkim=pass header.d=protonmail.com header.i=@protonmail.com header.a=rsa-sha256 header.s=protonmail3 header.b=OJoOGjYU;
-	arc=none smtp.remote-ip=79.135.106.119
-Received: from mail-106119.protonmail.ch (mail-106119.protonmail.ch [79.135.106.119])
+	dkim=pass header.d=protonmail.com header.i=@protonmail.com header.a=rsa-sha256 header.s=protonmail3 header.b=dCj3ovKx;
+	arc=none smtp.remote-ip=109.224.244.18
+Received: from mail-24418.protonmail.ch (mail-24418.protonmail.ch [109.224.244.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CD9C6606A6A9
-	for <linux-kernel@vger.kernel.org>; Mon, 14 Dec 2026 11:25:44 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org CD9C6606A6A9
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3016D606A681;
+	Mon, 14 Dec 2026 11:26:50 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3016D606A681
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=protonmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=protonmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=protonmail.com header.i=@protonmail.com header.a=rsa-sha256 header.s=protonmail3 header.b=OJoOGjYU
+	dkim=pass (2048-bit key) header.d=protonmail.com header.i=@protonmail.com header.a=rsa-sha256 header.s=protonmail3 header.b=dCj3ovKx
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=protonmail.com;
-	s=protonmail3; t=1797247542; x=1797506742;
-	bh=zHMCPS7/c2r49YTyU5lqWNX8pJHkWUnL52Osorcc3oY=;
+	s=protonmail3; t=1797247608; x=1797506808;
+	bh=IxOVKIGn/o/WSo5+olfVUS1oHEm3JWd1Gs8UoHr0ngs=;
 	h=Date:To:From:Cc:Subject:Message-ID:In-Reply-To:References:
 	 Feedback-ID:From:To:Cc:Date:Subject:Reply-To:Feedback-ID:
 	 Message-ID:BIMI-Selector;
-	b=OJoOGjYUcgYhWeLOhGcDIkeE7pcuBHgsI6DV4hZkCYctGoSWOfvB+Ch7kPH11XFaH
-	 QFrCQ6D8Ff0nuAPNA9jY0tpwgaKT3G8TDKYHUWmGN/P1Q1XUDjAMiOU0zlOanJPSKM
-	 W/kPG6RKmQgHKulRCAX9sekjEzstGgaLEQDu3uNMuFS03zuStKcqd4swt5tKTyk5xy
-	 EcVzTFecRYQepBUNQ7S/k81qgAKKBoQ53lWK+YWKj6CwnZrnAdyw+4Y+GY6E+vER8C
-	 I4o3AxbbMmY82n3MIzCfYtSoNLw/kuR6NaX2TV0ClyG/fLU99wENxGy5BEgiEivOS0
-	 fXdjqYF8fbrBg==
-Date: Mon, 14 Dec 2026 11:25:37 +0000
+	b=dCj3ovKxjGHLJrtT387nENA5Nj3hwR7mANiyw7rZWjiKXqpJBGmM/JlmKwlK2iVW2
+	 UapF8VCzXu3ccjhvZiszedc2jB8i7hHLj2zRRGDNlm+k0pfdqtSIRlaNJAAu5seMSa
+	 tdMRXLEKU10Wj+qhb2+kf7AX+Qe8JxSG7LQqhrb0SpRCSGUHWg+EwgjT6Lm4OYVEpI
+	 gEFtMRHwzFBSRYK1emjvk3RZqocqPL6wp3ay5nhMtkPhq9xYVGpOcM1eThLnY8pBB7
+	 KScJTET61+gxoCavLSFo00Onu2aOGFJpq1BATp4k1uq/yjJTZkF1/FlxD2iVGMqEDo
+	 5qMCJfc5Zrh4g==
+Date: Mon, 14 Dec 2026 11:26:43 +0000
 To: bengris32@protonmail.ch
 From: Roman Vivchar <rva333@protonmail.com>
 Cc: Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, Conor Dooley <conor+dt@kernel.org>, Matthias Brugger <matthias.bgg@gmail.com>, AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>, Lee Jones <lee@kernel.org>, Ulf Hansson <ulfh@kernel.org>, Matthias Brugger <mbrugger@suse.com>, devicetree@vger.kernel.org, linux-kernel@vger.kernel.org, linux-arm-kernel@lists.infradead.org, linux-mediatek@lists.infradead.org, mfd@lists.linux.dev, linux-pm@vger.kernel.org
-Subject: Re: [PATCH 4/5] pmdomain: mediatek: Add support for MT6797
-Message-ID: <WgtFZzztuTet4alqG0J9cFg3JfE52viFGxyfQ6Aj9cvJcOM8Mo5KLmFU4QVTbYEN2IrK7NTgwgN5NaksJ9_GITK-Miu2p06eAqEujyZhdZQ=@protonmail.com>
-In-Reply-To: <20261213-mt6797-power-domains-v1-4-2bb5854f6ed2@protonmail.ch>
-References: <20261213-mt6797-power-domains-v1-0-2bb5854f6ed2@protonmail.ch> <20261213-mt6797-power-domains-v1-4-2bb5854f6ed2@protonmail.ch>
+Subject: Re: [PATCH 5/5] arm64: dts: mediatek: mt6797: Switch to the new power domain binding
+Message-ID: <xSF10JLXrXxVNk-xtdmeRgfdSOBJRAYFH2Dbld9OTeUpzCyoImTNX-SIZ_nrBFxBwWShPJOTuP_LXORrN2W9OF7im2ds471idO5EjIKfBy4=@protonmail.com>
+In-Reply-To: <20261213-mt6797-power-domains-v1-5-2bb5854f6ed2@protonmail.ch>
+References: <20261213-mt6797-power-domains-v1-0-2bb5854f6ed2@protonmail.ch> <20261213-mt6797-power-domains-v1-5-2bb5854f6ed2@protonmail.ch>
 Feedback-ID: 173184497:user:proton
-X-Pm-Message-ID: f2a367b10923eba10e0d7aabc898fa31aaf290ee
+X-Pm-Message-ID: c81042f25cc911ef8b25b801b0275f889396d94d
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -72,19 +72,11 @@ ll+bengris32.protonmail.ch@kernel.org> wrote:
 
 > From: Ben Grisdale <bengris32@protonmail.ch>
 >=20
-> Define the MT6797 power domains for the mtk-pm-domains driver.
->=20
-> Compared to the legacy mtk-scpsys driver, this also adds the MFG and
-> MFG_COREx domains. The MFG_COREx domains have their SRAM power-down
-> bits in their own control registers, while their ACK bits, along with
-> the SRAM power-down and ACK bits for the main MFG domain, reside in a
-> shared MFG_SRAM_CON register.
->=20
-> The MFG domains are kept off by default because MFG and MFG_ASYNC
-> require the VGPU and GPU SRAM supplies, which are not yet supported
-> in the tree. Later patches will add MTK_SCPD_DOMAIN_SUPPLY to these
-> domains together with their regulators, but for now they are left
-> without it so that the driver can still probe on existing boards.
+> Describe SCPSYS as a syscon with the SPM power controller as a child
+> node, so that the power domains are handled by the new mtk-pm-domains
+> driver. MM is the parent of the VDEC, VENC, ISP and MJC domains, as in
+> the legacy driver, and MFG_ASYNC is the parent of MFG, which is in turn
+> the parent of the four MFG cores.
 >=20
 > Signed-off-by: Ben Grisdale <bengris32@protonmail.ch>
 > ---
