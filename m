@@ -1,112 +1,55 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.208.54
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=162.243.164.118
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797231692;
-	b=2TyHV4m0Q1ugDvLe3iCNhu37vLbVlVwTyIGdaE9UgNjxLbD/MvW2vsRHezggFc1EIzbv
-	 aHhkBTuOJ9kInu6f2Jf/qYB+UG1j1PYeO/aYmhjCLK4eAquZq/wginoYSfEfJ5mVz4rPB
-	 L/uVScFfeW3WyJ2zINW0OS18PffRtYfuPX7Y26D1NUdsSq82dZd83EYwMTaC3PkywsYWq
-	 mnd86c96mvzfnkvcR7q67DHP4/BdMUWrf2J5pk9xjVUsIxRG6hUBQSJ/XlAmn7d4ESkHH
-	 64yQ6+PjJHLiwWT6O3vwe8Pqo4k2yj4WWpMUZlbC6NKARNwwrfgThLhWnRqf5KU4xBQ==
+	t=1797231710;
+	b=zuOShSy83QnjNU6rPsdtN4snDzzPmL34jFZXHc+5Jmi5jziL/B6tyx2ijrqgFecGOt68
+	 shefmy8TkSf0ArUy6Q9H0Ma45ieAZBOES690BfH95Ie4dmSgPMFhPLD/WBydnRlyMHGik
+	 naeym6o0nu0CALawNqjLxo7U/Wfg1B3kvDP0bdd2QkEy2QdOdrir3kStP2A2dSwehzwMl
+	 BdV2LjEjkIHxIZMgH1qV8v8yknB1oWZuxgKHftR9g2fXRmIcyzqF1+w85yeOSPZq9vmDn
+	 6sUozm67F7A/qwSlrkU8M4CTFxYoIkdJxmYUfWc3JD3kZxnK0ORiza0WytOVW68790Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797231692;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
-	 MIME-Version:Content-Type:Content-Transfer-Encoding;
-	bh=05Bvbcw+y79NtsslHci9XO5KRzEnAvAI0p3o/ahuVuY=;
-	b=W2sz0pO0r32RMbvpprm62WHMyR4EUv3TnquZ2KSZQNMcgXcFM5sarF9NGlsdgmoagVgy
-	 QCBs0bnlx1jYTUgRDyh55u6NbcXZNJgEK+PmZO7LN7r5Qow+G+1j8W4cjvLRL5TEJFKIo
-	 n2hngD26D18DWWIiHnA6DeQdH0cSBGrQQIC+KVfGk5UM9uz0aVuGaAZWql9GuBPyeFWCS
-	 ihoIqBC08fGZW1cZkLw+X8V8vFHSKaKlr3OT09ZNZwEoTE6VEHlbixIRSEL8P/CyZh5a2
-	 suCusm68X7HYo/k7ow+RJb6iWCyHDEsZistH7Nln7PvCSMMJVQHEERmTPFvfK6YaKmA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797231710;
+	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
+	 Message-Id:X-Mailer:MIME-Version:Content-Transfer-Encoding:
+	 X-CM-TRANSID:X-Coremail-Antispam:X-CM-SenderInfo;
+	bh=Ruvt835GXZFebhWunEMcIs6w4+qkOBujkXBK+B2x1NI=;
+	b=O3lxz6UECWG/qhVHWOaWaWkhzdGGNRi1dylb9OHx2IZCmdFxuzaNPSGSyyesLxzBcbZm
+	 jaLVadb82hdp4tWN7sS8uLazZyK45OgDkpAXpma9fCHubtn7+m54hcwVCAZQLthVIpT/Z
+	 8cqXfi+voX5mzjOvEcDhvE7RD9fWl7bsrrrquMevyqO+tFF3jszgG0ZEeWR2TLRTl3Ti2
+	 SJlpwLKqGJURHbwz9lt4oCj6BHtw9i2zXw5zVZqRtxBuwUoeepQSVtWqezz+oUKgmj9bJ
+	 0jvcx9pXEQgHI5af1eJZjNSgV7VrU4dQNreDlBlzrKEmIU3M/oSmGiqiO+SXpL3KtHA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=vpRY+VJk;
-	arc=none smtp.remote-ip=209.85.208.54
-Received: from mail-ed1-f54.google.com (mail-ed1-f54.google.com [209.85.208.54])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
-	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 45C71606A330
-	for <linux-kernel@vger.kernel.org>; Mon, 14 Dec 2026 07:01:32 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 45C71606A330
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=vpRY+VJk
-Received: by mail-ed1-f54.google.com with SMTP id 4fb4d7f45d1cf-6c413d329e7so1653917a12.2
-        for <linux-kernel@vger.kernel.org>; Sun, 13 Dec 2026 23:01:32 -0800 (PST)
+	dmarc=pass header.from=stu.xidian.edu.cn;
+	spf=pass smtp.mailfrom=stu.xidian.edu.cn;
+	arc=none smtp.remote-ip=162.243.164.118
+Received: from zg8tmtyylji0my4xnjqumte4.icoremail.net (zg8tmtyylji0my4xnjqumte4.icoremail.net [162.243.164.118])
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id EBFC9606A327;
+	Mon, 14 Dec 2026 07:01:46 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org EBFC9606A327
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=stu.xidian.edu.cn
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=stu.xidian.edu.cn
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797231691; x=1797836491; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:mime-version:references
-         :in-reply-to:message-id:date:subject:cc:to:from:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=05Bvbcw+y79NtsslHci9XO5KRzEnAvAI0p3o/ahuVuY=;
-        b=vpRY+VJkj61TEtQxH6Ko2HIs2Lizlg+bk9T+mnPuLTvXdSMWA0RIrTg2BzRI057K6/
-         1Iw9KgXlKVPoRnR8QF43K+5u6p3Ar7UdjgbDf1XpIObLY2ziY6Y+teipHeH15ExZIKb7
-         SoaLKBvhrn+loLM13Rwb/HO1FwUtEDKcqJ9M08dIe+Kuzx9w+TuF20dK82A1AndZXu8i
-         C75bYhMF+dNGYkQQHW9Sc9W512pf/Hx+adrV3kkOOuoRxwYkzXHRbCtuyunXJcdTPDtu
-         9ZjZUzx0CGjGnOZ5veB4lwwnEnJ74mZIYdP3drDtk7gILdrFiqzDp8wJA2pvGlzchOzc
-         FO5A==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797231691; x=1797836491;
-        h=content-transfer-encoding:content-type:mime-version:references
-         :in-reply-to:message-id:date:subject:cc:to:from:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=05Bvbcw+y79NtsslHci9XO5KRzEnAvAI0p3o/ahuVuY=;
-        b=tA04y1jNsfZhKtqVoYyVPHBLM5rJY7eV1q7SQC0PrZpkw6pgWDHscJ82XFVyBW/s7w
-         9b+1ots6Zw0tz7S/5IHDsu4ArKdkbDTVf2vKHVMF0RUypGV7veBljlNBBoK6pAx9qnAs
-         l+w98NilKcV+10zs+ffPXf2E3oOyZOJ/PAr9b5O82+MpgP5cgf5sSLYRvW9C9wLCZuba
-         79Q3NEdANhzauqzJnyD1vjDd3yDP+ycY6JGDma0Nce77HFas71qurt0+DVZn5Nma2w7g
-         EwEC/X7sGNlZlVoiN8ypMJBhC9hcwuUtKuV+SbjZpoB+KhZUbmy0i4qSz7+Rb/CEAdHK
-         GRAA==
-X-Forwarded-Encrypted: i=1; AL+hErFBOHe2GksqDflgObf/5Q2sJOjk1pL4okFyf20zjYvKKi8UMjky5xBQmRrRuRcJMK+WbqoLSU4PpvH2yg8=@vger.kernel.org
-X-Gm-Message-State: AB4q+uFcvUZfFyKcNlYSVckuyWC2+4D9SaCaVZ8ktETt8GOxgzIZNsc0
-	D5+wupJYilrHn0+rAaS5d7L+7x0QSmtNZyG+zGCSweDwcNlj6syt7PWL
-X-Gm-Gg: AZFdTZcJ3vcgSvhFFQmMRxmrtgTz8xpfGz5kibSrUH4+OfnTspmU4PYILAC/4D/Bshr
-	hTYWxBsPn6+TLHryuHnHGOgNQ9A3tD/8ZLQId1rsUPZ3d8nQV2yM0ZrrHHNMKssXo05F23vxC0j
-	QwAuuhvUCtMaxQ1fXi8Cn+C7octNPGdEysWT30x/f5Ezknpxtzrh4olNOY3IULP5JAcq4w08IhI
-	643Ij6R+vtLnoqoc62qyOMVZK6KVk2KjwsvmIwbfjzu6ZT9J/ylE5r3CqrUUQQhPbT7t2HMSiIu
-	sU74P37JJCFXf5cxeGLU/oeZ+yP2eAuwj8FuZtyYaDRm+4GDlk0uxXcllOsxeTS3bNIZsVs5eW/
-	LX1pYr3kGUkRUAtTg8x0P0is+uZbhE5eJX7nCs3TH7vXwxBiUgr+2zSZRpQ4IcyEiKR0txORi9g
-	h/LsbMc0bebi0IOPJmzRfrgYj8bnqDGvCgM/xdNXFBrKh7a2vj8h0WVYgG/d3n3lx+N0WO4nzF+
-	ry8lOPPSbwS1kQjtutiO8g85KTrW3zFP0ejkCS7mf2SdCwZfwmRkBEtYsIkIG/zI4xcqdtAdelX
-	EaxHDv4DQzY2lVPW4ldSzNKwWJqLGLUc98eonVYf/wccGpKwFulpmRwjtXGcTWjCzg==
-X-Received: by 2002:a05:6402:cd91:b0:6c4:cc13:7f33 with SMTP id 4fb4d7f45d1cf-6c4cc13814amr1010402a12.24.1797231690543;
-        Sun, 13 Dec 2026 23:01:30 -0800 (PST)
-Received: from localhost.localdomain ([130.61.107.245])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4e64c6d97c4sm7467983f8f.29.2026.12.13.23.01.28
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sun, 13 Dec 2026 23:01:29 -0800 (PST)
-From: =?UTF-8?q?Adil=20H=C3=BCsrev=20Tepe?= <tadilhusrev@gmail.com>
-To: Alexey Minnekhanov <alexeymin@minlexx.ru>
-Cc: =?UTF-8?q?Adil=20H=C3=BCsrev=20Tepe?= <tadilhusrev@gmail.com>,
-	Sumit Semwal <sumit.semwal@linaro.org>,
-	Neil Armstrong <neil.armstrong@linaro.org>,
-	Jessica Zhang <jesszhan0024@gmail.com>,
-	David Airlie <airlied@gmail.com>,
-	Simona Vetter <simona@ffwll.ch>,
-	Maarten Lankhorst <maarten.lankhorst@linux.intel.com>,
-	Maxime Ripard <mripard@kernel.org>,
-	Thomas Zimmermann <tzimmermann@suse.de>,
-	Rob Herring <robh@kernel.org>,
-	Krzysztof Kozlowski <krzk+dt@kernel.org>,
-	Conor Dooley <conor+dt@kernel.org>,
-	Krzysztof Kozlowski <krzk@kernel.org>,
-	=?UTF-8?q?Uwe=20Kleine-K=C3=B6nig?= <u.kleine-koenig@baylibre.com>,
-	Michael McAllister <me@michaelmcallister.org>,
-	Krzysztof Kozlowski <krzysztof.kozlowski@oss.qualcomm.com>,
-	phone-devel@vger.kernel.org,
-	dri-devel@lists.freedesktop.org,
-	devicetree@vger.kernel.org,
-	linux-kernel@vger.kernel.org
-Subject: Re: [PATCH v6 1/2] dt-bindings: display: panel: novatek,nt36672a: Add NT36525 CSOT panel
-Date: Mon, 14 Dec 2026 10:01:27 +0300
-Message-ID: <20261214070127.1263971-1-tadilhusrev@gmail.com>
-X-Mailer: git-send-email 2.53.0
-In-Reply-To: <99a33718-1dab-400e-a920-17c0ddd59f26@minlexx.ru>
-References: <20261214-nt36525-v6-1-3f77e955d590@gmail.com> <99a33718-1dab-400e-a920-17c0ddd59f26@minlexx.ru>
+	d=stu.xidian.edu.cn; s=dkim; h=Received:From:To:Cc:Subject:Date:
+	Message-Id:MIME-Version:Content-Transfer-Encoding; bh=Ruvt835GXZ
+	FebhWunEMcIs6w4+qkOBujkXBK+B2x1NI=; b=YpvcS/MKW6Ne/uiO5uafl+vh4g
+	7KcFjeHRlF4DO+2svHnRmUewgrIGUV5N7Pwq3drDFDSToWPsDnyj0SLEgYqqEQef
+	IhIxRYZSxTEc+Qm7W+xgdfWEtpC81rYnV4e992+13QNk6tZX6qwxUMJSXGeHu+Xa
+	fdVKGJZF5A3qYGzzY=
+Received: from q.localdomain (unknown [113.200.174.117])
+	by hzbj-edu-front-3.icoremail.net (Coremail) with UTF8SMTPA id BbQMCkDmCZBDlB9rrUA+AA--.47837S2;
+	Mon, 14 Dec 2026 15:01:38 +0800 (CST)
+From: Shuo Qin <23159100078@stu.xidian.edu.cn>
+To: Mauro Carvalho Chehab <mchehab@kernel.org>
+Cc: Manu Abraham <abraham.manu@gmail.com>,
+	linux-media@vger.kernel.org,
+	stable@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	Bin Yu <byu@xidian.edu.cn>,
+	Cheng Wen <wencheng@xidian.edu.cn>,
+	XinCheng Wang <26031212453@stu.xidian.edu.cn>
+Subject: [PATCH] media: mantis: Keep and detach the Hopper frontend correctly
+Date: Mon, 14 Dec 2026 15:01:18 +0800
+Message-Id: <20261214070122.51492-1-23159100078@stu.xidian.edu.cn>
+X-Mailer: git-send-email 2.34.1
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -116,28 +59,74 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
+X-CM-TRANSID:BbQMCkDmCZBDlB9rrUA+AA--.47837S2
+X-Coremail-Antispam: 1UD129KBjvJXoW7uF4kCry8JFyDAFyxAr4UCFg_yoW8tw1DpF
+	Z8uryayay8tw4DWw4DAw4xWFn0y3Z3WF90k3WxC398Zrn5Jay7ur1Yqw1jq34DKFW8Za4S
+	vas8try3A3yqyF7anT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
+	9KBjDU0xBIdaVrnRJUUU9C14x267AKxVW8JVW5JwAFc2x0x2IEx4CE42xK8VAvwI8IcIk0
+	rVWrJVCq3wAFIxvE14AKwVWUJVWUGwA2ocxC64kIII0Yj41l84x0c7CEw4AK67xGY2AK02
+	1l84ACjcxK6xIIjxv20xvE14v26r1I6r4UM28EF7xvwVC0I7IYx2IY6xkF7I0E14v26r4j
+	6F4UM28EF7xvwVC2z280aVAFwI0_Gr1j6F4UJwA2z4x0Y4vEx4A2jsIEc7CjxVAFwI0_Gr
+	1j6F4UJwAac4AC62xK8xCEY4vEwIxC4wAS0I0E0xvYzxvE52x082IY62kv0487Mc02F40E
+	FcxC0VAKzVAqx4xG6I80ewAv7VC0I7IYx2IY67AKxVWUJVWUGwAv7VC2z280aVAFwI0_Jr
+	0_Gr1lOx8S6xCaFVCjc4AY6r1j6r4UM4x0Y48IcxkI7VAKI48JM4x0x7Aq67IIx4CEVc8v
+	x2IErcIFxwCY1x0262kKe7AKxVWUAVWUtwCY02Avz4vE14v_GF4l42xK82IYc2Ij64vIr4
+	1l4I8I3I0E4IkC6x0Yz7v_Jr0_Gr1lx2IqxVAqx4xG67AKxVWUJVWUGwC20s026x8GjcxK
+	67AKxVWUGVWUWwC2zVAF1VAY17CE14v26r1q6r43MIIYrxkI7VAKI48JMIIF0xvE2Ix0cI
+	8IcVAFwI0_Jr0_JF4lIxAIcVC0I7IYx2IY6xkF7I0E14v26r1j6r4UMIIF0xvE42xK8VAv
+	wI8IcIk0rVWUJVWUCwCI42IY6I8E87Iv67AKxVWUJVW8JwCI42IY6I8E87Iv6xkF7I0E14
+	v26r1j6r4UYxBIdaVFxhVjvjDU0xZFpf9x0JUD9NsUUUUU=
+X-CM-SenderInfo: ystrkmqrqqiluy6v33wo0lvxldqovvfxof0/1tbiAQUFCWsdXoAAiAACsq
 
-On 12/14/26 02:04, Alexey Minnekhanov wrote:
-> Isn't it a bit strange to drop "port" from common "required:" section,
-> and leave it required only for nt36672a fammily?
+vp3028_frontend_init() only stores the attached frontend in a local
+argument. mantis_dvb_init() then sees a NULL pointer, returns -ENOMEM
+and loses the allocation.
 
-It is a little awkward, agreed. The reason is backward compatibility:
-the existing binding made "port" required for every panel it describes,
-and I didn't want to relax that for the NT36672A-family panels already
-here - that would change their schema for no reason.
+Save the pointer in mantis->fe. If frontend registration fails, let
+dvb_frontend_detach() release the frontend and any DVB core state
+instead of calling the demodulator's release method directly. Clear
+the pointer so that the common error path skips unregistration.
 
-The NT36525 on the XCover5 has no OF graph: it's only a child node of
-the DSI host, whose binding doesn't require an output port, so it can't
-carry a "port". Hence the conditional - keep "port" required for the
-existing novatek,nt36672a compatibles, don't require it for the new one.
+Fixes: b3b961448f70 ("V4L/DVB (13795): [Mantis/Hopper] Code overhaul, add Hopper devices into the PCI ID list")
+Cc: stable@vger.kernel.org
+Co-developed-by: Bin Yu <byu@xidian.edu.cn>
+Signed-off-by: Bin Yu <byu@xidian.edu.cn>
+Co-developed-by: Cheng Wen <wencheng@xidian.edu.cn>
+Signed-off-by: Cheng Wen <wencheng@xidian.edu.cn>
+Signed-off-by: Shuo Qin <23159100078@stu.xidian.edu.cn>
+---
+ drivers/media/pci/mantis/hopper_vp3028.c | 1 +
+ drivers/media/pci/mantis/mantis_dvb.c    | 4 +---
+ 2 files changed, 2 insertions(+), 3 deletions(-)
 
-If the maintainers would rather it be uniform, the alternative is to
-drop "port" from the common required: list for the whole family and lean
-on panel-common / the DSI host binding, at the cost of loosening the
-requirement for the existing panels. Happy to go whichever way
-Krzysztof / Rob prefer.
+diff --git a/drivers/media/pci/mantis/hopper_vp3028.c b/drivers/media/pci/mantis/hopper_vp3028.c
+index ce1e8737b14b523472e305881db8a1c1681ce9ae..d24d3cf9543154c5f507a08fd5ce4b2d1ee51599 100644
+--- a/drivers/media/pci/mantis/hopper_vp3028.c
++++ b/drivers/media/pci/mantis/hopper_vp3028.c
+@@ -46,6 +46,7 @@ static int vp3028_frontend_init(struct mantis_pci *mantis, struct dvb_frontend *
+ 		msleep(250);
+ 		dprintk(MANTIS_ERROR, 1, "Probing for 10353 (DVB-T)");
+ 		fe = dvb_attach(zl10353_attach, &hopper_vp3028_config, adapter);
++		mantis->fe = fe;
+ 
+ 		if (!fe)
+ 			return -1;
+diff --git a/drivers/media/pci/mantis/mantis_dvb.c b/drivers/media/pci/mantis/mantis_dvb.c
+index 398e32f4469204e24517264d8274196d3add13ed..599f7837abdc6faf825995599a30f5435ab28d9c 100644
+--- a/drivers/media/pci/mantis/mantis_dvb.c
++++ b/drivers/media/pci/mantis/mantis_dvb.c
+@@ -222,9 +222,7 @@ int mantis_dvb_init(struct mantis_pci *mantis)
+ 			if (result) {
+ 				dprintk(MANTIS_ERROR, 1, "ERROR: Frontend registration failed");
+ 
+-				if (mantis->fe->ops.release)
+-					mantis->fe->ops.release(mantis->fe);
+-
++				dvb_frontend_detach(mantis->fe);
+ 				mantis->fe = NULL;
+ 				goto err5;
+ 			}
+-- 
+2.34.1
 
-Regards,
-Adil
