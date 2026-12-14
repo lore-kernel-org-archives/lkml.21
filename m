@@ -1,59 +1,53 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.127.230.115
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797248441;
-	b=Y3/6hFAk0EER0vIrd4rvy6pZ4Cww2UjzQvwX8A2ewhmjcp8JjP/s9dX29OAEefUPnfE1
-	 NXJYIJwdF+9r8q9RosW5149r7DKhrqQ7Ot/FKBh2XgKb2I8qvZu6Bdym9vn4tm/I+3SUj
-	 p71tDnLdCHd6sHuxE3LjQA/0+OtxcuCpVrp+hYlKsbCaBAUh1q5LiLxa395Wx5As22M7u
-	 6980t3mGuzAAYKlfQX1TheoqvEAtT1St3VnQn+Xmoa01aTkMzFagMjU6djXLEcWvMgLtk
-	 zCxK6aDvYlyWxz5zFA6MlCppokuhOlP1DOok327HMw1OWpVSSa2Q93jkPYyVb6lC9Qg==
+	t=1797248476;
+	b=H8ZWH4mudsAqHSwTAa4HHoapex52EPk7EYtovmmNfkQwXNRCQMvRcinJTkYTqgxTL5tM
+	 6eKdq5zfzHGMShOLvSxvNsSVmfT0R4ldlf11jCK+Ks5C+acC6Z+BoOEKujRFMJVXvfm3y
+	 8GqKLXAN5lm3fDX0723wNKNla80Tl5E1BR75PJ0/83N3SztnZP/rDeYzzC7MT8LEsTDCw
+	 duQM0MUdEfpGob+IkpzTqcn87mG+Wt9DLyIR0H9ZCOeU/oaShiZScDcTpSmAPPeTtzufR
+	 1Y6rLSC4k+4SyDGNtIyCy7YgxlqbFRRIzWPzZaOoElbNSd0h0QFPF9lWITOBPghvFNw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797248441;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To:
-	 X-Cookie;
-	bh=flG5Ucwp0ASoqzwXQbezZBtWlnOa76XtZG6VfWMSia8=;
-	b=shDyYLXyjaH9FXSXuoZw+t2BnWImZpUpC1JNBc5mwF1tyKOuSJXscDwPptLnnCW5Rzlr
-	 6qlByRtyvR/9x7OmqJ4IgsW1KR+aTnuiueuIKxg0gZxWx4wSOAO2Tl+Lwe8pzvle0w8bV
-	 IMLo2EqhhFCNxAi8SqHnvS5oKjNUdStQZaKVcD05u2uzCUVJ9DeN5gdlpOg/FtETM3zBF
-	 179pL0BuaUIi8zbO9bOqHEsfdvGoRJkt4PhFOjeqzoJXfHvk3n8rH4ek4EXaa5c0Qdd1j
-	 auaKURF86lTtKeh+Vh7t6MFtQUuT2Z18ZjL1e4NzQPDz02Rd86KjWLulUxP6+yw0uSw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797248476;
+	h=DMARC-Filter:DKIM-Signature:X-Lms-Return-Path:References:To:From:
+	 Subject:Mime-Version:Date:Content-Type:In-Reply-To:
+	 Content-Transfer-Encoding:User-Agent:Cc:Message-Id:X-Original-From;
+	bh=4sl7YKbw2jGwlNYjQIESaNc2w45BNkyHIpbyYGQbnGw=;
+	b=IR4C7KILsISJSitnZVChhMz0BuoDFLmMh6eNy1+GknQ5GBSkHoDwZB5NkqNrraimIEZS
+	 +2Dt+qORVlVM7Yu+yITY8JzCzFD4ClJLNzcrmbhfhpU+cDcCr69M/9KHePVyEQEl49r2A
+	 MZirpiGPPZ4yuNIrtUXErdWMT4gdwFHhT702uToljVCV2JK/34CxE3PrBKIrSPulJgJUz
+	 hgococAaQuEwJUmSp3L/B1LVZFI1+U/AVAghH30s05TDnL6C7JuTZAW4VfRIuVpLkvNew
+	 2CXnYbbLI5aSQprYxikzX9xbQjHbRnIACi2vObutWv9TXoqNNKsH5L7xtcCTiNLHx7A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Lz97Rc7W;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=bytedance.com;
+	spf=pass smtp.mailfrom=bytedance.com;
+	dkim=pass header.d=bytedance.com header.i=@bytedance.com header.a=rsa-sha256 header.s=2212171451 header.b=WTsPfUSO;
+	arc=none smtp.remote-ip=209.127.230.115
+Received: from va-1-115.ptr.blmpb.com (va-1-115.ptr.blmpb.com [209.127.230.115])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8669B606A31D;
-	Mon, 14 Dec 2026 11:40:41 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 63DF1606A327
+	for <linux-kernel@vger.kernel.org>; Mon, 14 Dec 2026 11:41:15 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 63DF1606A327
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=bytedance.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=bytedance.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Lz97Rc7W
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id AA95D1F00936;
-	Mon, 14 Dec 2026 11:40:38 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797248441;
-	bh=flG5Ucwp0ASoqzwXQbezZBtWlnOa76XtZG6VfWMSia8=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=Lz97Rc7WRu2/7N+9lyiT9aq8uyJIjZ60U9gQpetaOvvBwzr37lAVaV+GGukU8ohSm
-	 XGAYDeCXIRnl+dXjtTbnjuvoPNDfBxqoZlC/Au2Wh7IjHHm4j0VQlV4w/GBD+OCWu/
-	 9YxmUb8ZD7l59I4xWlGYpKecuvInawC2da9vzQSb2Q2j0mbOZy8IkOBE1fd1y/QilK
-	 lPJlF3CRWMZK1zM5RSQ/xRHDuI839e5L1q5ueTc1w47eqyimRRgcKQoSJ9SEBEmOii
-	 iPZ8vOB+6k0DPuOrcdHegz+bEpbOOmct/EdTUN4/9X2PJI5q05silQJvZOquuLu6se
-	 QeMPVXffg61vw==
-Date: Mon, 14 Dec 2026 11:40:36 +0000
-From: Mark Brown <broonie@kernel.org>
-To: venkat.yadlapati@yahoo.com
-Cc: Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>,
-	Conor Dooley <conor+dt@kernel.org>,
-	Matthias Brugger <matthias.bgg@gmail.com>,
-	AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>,
-	Leilk Liu <leilk.liu@mediatek.com>, linux-spi@vger.kernel.org,
-	devicetree@vger.kernel.org, linux-kernel@vger.kernel.org,
-	linux-arm-kernel@lists.infradead.org,
-	linux-mediatek@lists.infradead.org, phone-devel@vger.kernel.org
-Subject: Re: [PATCH] dt-bindings: spi: mediatek,spi-mt65xx: Add MT6983
-Message-ID: <d895f500-4b27-408d-b5d2-1c34361f4858@sirena.org.uk>
-References: <20261213-aries-spi-v1-1-24fa14a70412@yahoo.com>
+	dkim=pass (2048-bit key, unprotected) header.d=bytedance.com header.i=@bytedance.com header.a=rsa-sha256 header.s=2212171451 header.b=WTsPfUSO
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
+ s=2212171451; d=bytedance.com; t=1797248470; h=from:subject:
+ mime-version:from:date:message-id:subject:to:cc:reply-to:content-type:
+ mime-version:in-reply-to:message-id;
+ bh=4sl7YKbw2jGwlNYjQIESaNc2w45BNkyHIpbyYGQbnGw=;
+ b=WTsPfUSOTSamYj69lzjDePzJ2rgJGl9BYgG7W3Yr+GU7Zl9G6iP8rvqWOg2/ZWYVRq/kxy
+ IIY+J4zh9bFHDa8b7CyGU8ce9Vlfb+IlI8A2iUbzgohjFEASE/UJcV2TGCtRnamMS1xgPx
+ OcaZmbkHFCQeC7Y5NtMRjm5siKyy9ZdkcC0To1vPlDKj7e0MESfkDvRix+RSOGqtGdy6ft
+ rHx7IX9VU18eSwUzxjhMRh+eWVG8nCbM6AqNnWTmtWE47awAOnhNabDeaDueLLgV47fLE/
+ jCTI1pmJjPT1ahhb+ot0W4Jmlux4oNGPXemJoyqYICqlT5B20o95krLuR1c5tw==
+X-Lms-Return-Path: <lba+26b1fd5d4+610bff+vger.kernel.org+zhaogongyi@bytedance.com>
+References: <20261211061622.4912-1-zhaogongyi@bytedance.com> <20261211115428.4057c5a7@gandalf.local.home>
+To: "Steven Rostedt" <rostedt@goodmis.org>
+From: "Zhao Gongyi" <zhaogongyi@bytedance.com>
+Subject: Re: [PATCH v3] x86/unwind/orc: Avoid tracing the per-frame RCU read lock
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -62,45 +56,71 @@ List-Subscribe: <mailto:linux-kernel+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
-Content-Type: multipart/signed; micalg=pgp-sha512;
-	protocol="application/pgp-signature"; boundary="nli8nXWcwl3jfg5Z"
-Content-Disposition: inline
-In-Reply-To: <20261213-aries-spi-v1-1-24fa14a70412@yahoo.com>
-X-Cookie: You buttered your bread, now lie in it.
+Mime-Version: 1.0
+Date: Mon, 14 Dec 2026 19:40:42 +0800
+Content-Type: text/plain; charset=UTF-8
+In-Reply-To: <20261211115428.4057c5a7@gandalf.local.home>
+Content-Transfer-Encoding: 7bit
+User-Agent: Mozilla Thunderbird
+Cc: "Josh Poimboeuf" <jpoimboe@kernel.org>, 
+	"Peter Zijlstra" <peterz@infradead.org>, 
+	"Paul E . McKenney" <paulmck@kernel.org>, 
+	"Thomas Gleixner" <tglx@kernel.org>, "Ingo Molnar" <mingo@redhat.com>, 
+	"Borislav Petkov" <bp@alien8.de>, 
+	"Dave Hansen" <dave.hansen@linux.intel.com>, <x86@kernel.org>, 
+	"H. Peter Anvin" <hpa@zytor.com>, 
+	"Frederic Weisbecker" <frederic@kernel.org>, 
+	"Neeraj Upadhyay" <neeraj.upadhyay@kernel.org>, 
+	"Joel Fernandes" <joelagnelf@nvidia.com>, 
+	"Josh Triplett" <josh@joshtriplett.org>, "Boqun Feng" <boqun@kernel.org>, 
+	"Uladzislau Rezki" <urezki@gmail.com>, 
+	"Mathieu Desnoyers" <mathieu.desnoyers@efficios.com>, 
+	"Lai Jiangshan" <jiangshanlai@gmail.com>, 
+	"Zqiang" <qiang.zhang@linux.dev>, "Petr Pavlu" <petr.pavlu@suse.com>, 
+	"Sebastian Andrzej Siewior" <bigeasy@linutronix.de>, 
+	<linux-kernel@vger.kernel.org>, <rcu@vger.kernel.org>
+Message-Id: <8f79e79a-f805-4889-9331-1697b70b19d7@bytedance.com>
+X-Original-From: Zhao Gongyi <zhaogongyi@bytedance.com>
+
+Hi Steve,
+
+On 12/12/26 12:54 AM, Steven Rostedt wrote:
+> Is this really a fixes? What is actually broken here but some redundant
+> info.
+
+The problem is the cost of repeatedly walking the stack.
+
+With lockdep enabled and perf collecting callchains for 
+lock:lock_acquire, each frame of an ORC walk can trigger another stack 
+walk. Perf's recursion guard limits the nesting depth, but once the 
+inner walk completes, the next frame of the outer walk can trigger 
+another one.
+
+An NMI backtrace from a stalled CPU showed perf re-entering the unwinder 
+while KASAN was saving a stack trace.
+
+With the same workload in QEMU, I observed RCU stalls in 22 out of 50 
+runs on the baseline and none in 50 runs with this patch.
+
+I added the Fixes tag because 14daa3bca217 replaced preempt_disable() 
+with guard(rcu)() in unwind_next_frame(), introducing the lock 
+tracepoint on this path.
+
+I should have made the connection to the stalls clearer in the 
+changelog. I'll do that in v4.
 
 
---nli8nXWcwl3jfg5Z
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-Content-Transfer-Encoding: quoted-printable
+> The above looks like an AI slop comment. Do we really need to discuss perf here?
 
-On Sun, Dec 13, 2026 at 02:03:24PM +0530, Venkat Yadlapati via B4 Relay wro=
-te:
-> From: Venkat Yadlapati <venkat.yadlapati@yahoo.com>
->=20
-> The MT6983 (Dimensity 9000) SPI controllers are compatible with the
-> MT6991 ones.
+No. I'll keep the original comment about module unloading and leave the 
+perf details in the changelog.
 
-Please submit patches using subject lines reflecting the style for the
-subsystem, this makes it easier for people to identify relevant patches.
-Look at what existing commits in the area you're changing are doing and
-make sure your subject lines visually resemble what they're doing.
-There's no need to resubmit to fix this alone.
+> The above sounds a bit implementation specific. rcu_lock_map is an RCU
+> internal element, why expose it in the comment of how to use RCU?
 
---nli8nXWcwl3jfg5Z
-Content-Type: application/pgp-signature; name="signature.asc"
+Agreed. I'll drop the references to rcu_lock_map and the specific 
+tracepoints, and describe the usage constraints in terms of what the 
+caller can rely on.
 
------BEGIN PGP SIGNATURE-----
-
-iQEzBAABCgAdFiEEreZoqmdXGLWf4p/qJNaLcl1Uh9AFAmsf1bMACgkQJNaLcl1U
-h9CwfQf/TMNxyTv0CXSOJJWm8nIAQU2ASt/cviPxyKZgYLbGKwIk/6rDQ3SKXomq
-KiHCsj/u1Ay1cenHAEOX+lFiOyUUsp39FnLImlBbcK5A8zS2cSu21O40bYcDKFYm
-NrdRxphhW7ThNwK/MSoulZUgyJ2RNPsTAY6gLP+gq66MPN1NDpyAQHgIPXuVtOtU
-5k4Baai1OZi1ZBFFfEYgyxs8al4+RXvJXbc3/AzTjxowYhFtG/bLmiSE+ibvxWKv
-iX6lLHXetfJbW3Wv+2Xvoa2HlmLq84KsT/aLGeQHJCzL9DBs6jhGiGTkQYMSgxJE
-RL0EpM3c93KUvrmTsVJlxGA/ys49Xg==
-=k8Uk
------END PGP SIGNATURE-----
-
---nli8nXWcwl3jfg5Z--
+Thanks,
+Gongyi
