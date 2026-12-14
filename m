@@ -1,84 +1,84 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.172
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.176
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797251566;
-	b=3nUiG5ApRM1L39z3gTCizmvrf3S3+D7olksOSj1TM1gkb5Pv37R2dLA4bpJ8KwdO1xdT
-	 cJ1VIxwJOAyL9DDffi4DyO2AWnUH73T1P4r9/14femz9xQhxjiIyvkhWZjYzQn2pXFFek
-	 KaA3lpUNQBXVVd2Eu44pyiVJO5Il8XNvC2tYyGsBT2f0+x2D9OKwOAhCqCK7a4gzPtMEA
-	 4qbd7TsNSavy9JoQ76FCRin1iJThCQM8vP0nfqoSGlYj5Sv5hAp6CFvs+kq6auz17e0ZM
-	 1Y2//IAjA7RZVbvEmHBRzlVMtkm1UZtJPinz3/FJeiGJkU09rBG4QlH8M0Mbii+6DxA==
+	t=1797251569;
+	b=z3zdTTGw7sH54BjCBwdaBU1igXv9/e94B9i221UJ6LObRiP2bR3hJKDhoRRZsDjogGfQ
+	 rzCIz/RNTEQPSaMg3LJozSmah+nTVAiVDswXukcRykBAMVjH8vRh8qoDBCCTicGIxqCHl
+	 u5xUZdnSN2oWKKc+Rmqdj81OTm1toP1GKDfktBBO2sFGM57WUVHnnWPoOBe58DctRvH5s
+	 l/kowNqJlhabIKKAMcfB2ahg/SoBRvN6pXTCMhQCWCWT2FsrKSb2gJbvXPleAs9F69z4u
+	 fUS7c9WR9QJE8Py6oEvPfnp8kB1CADYG35imK/IPAG8QSatoyKs4Ufxu234sO5awQPw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797251566;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797251569;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
 	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=G5YvqSRnggb8IxjZRC5Ey3a7qh0KAXVexNW38TRKHJY=;
-	b=e6P5S+7ROQWUtlcMoLk7O9xXa/rpfF5tqCBrrL42Xe2G/FZBOXpw8pttc2p3o5L4bjBA
-	 Jq/uHAfaZO6dW/iicRKetnoFJH4owmlLFbMYecRxDOQsa2bLx6/Io/VS66vi1ueL3bSSI
-	 NEgkhH65vEtjYEQyrVp9wcc7totbNH0P473gLry3U/CA4FvbpIagk1YsgVL+tm5JE+7uW
-	 i8LBewyb5Nw68U7KqwNGcxXMNKl8fm5+kvfJTJkQJhAGB4204VJ3TgNu65jZW/oOdural
-	 X+O1BvBsx0SaquXc6yHyTfAF1cXshUu+D1AhN/AZNjd9FOcCqHPXrNO0w3Twd5AgvwA==
+	bh=CZ8u+0/+uTI5oAx+EzQX35T8aGTbH8WoV0umkGkvZuw=;
+	b=ZTZpMbRdwXPv8wHSWa1IOHQ51yiXr6ZTGnP155zE4SUaZpbHxzlhj0MRjZCYAls1FxJI
+	 sBP1ljDqw1S7ZbewxbEjci8NQ0tk6QT+FAvxTrUqM8csnzIwOmlqonfv6dv8ZIvPwqGPg
+	 za6CNmFNK5Gezefrber3R36h87B9L/DxPXaqHxDQ7UJeMDkCUtDVnelH496lvVFIIkWlK
+	 2+4KycKhe//WEAzZjzOC17RLtBU+EilySepuJMHSAne4n4HWs8pnVqgZJICl5kFIS8Mp3
+	 HNVtP4kQxgsnCYisgh51PGiaZhTubLxpJBtleDL2qD3jQNYbfYiNl+Mi/QJ/Mbi+onQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b="qEUba/Rl";
-	arc=none smtp.remote-ip=74.125.82.172
-Received: from mail-dy1-f172.google.com (mail-dy1-f172.google.com [74.125.82.172])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=rYvXJZgZ;
+	arc=none smtp.remote-ip=74.125.82.176
+Received: from mail-dy1-f176.google.com (mail-dy1-f176.google.com [74.125.82.176])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A50D3606A334
-	for <linux-kernel@vger.kernel.org>; Mon, 14 Dec 2026 12:32:45 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A50D3606A334
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AA875606A32D
+	for <linux-kernel@vger.kernel.org>; Mon, 14 Dec 2026 12:32:48 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org AA875606A32D
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=qEUba/Rl
-Received: by mail-dy1-f172.google.com with SMTP id 5a478bee46e88-33fb4680717so8162790eec.1
-        for <linux-kernel@vger.kernel.org>; Mon, 14 Dec 2026 04:32:45 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=rYvXJZgZ
+Received: by mail-dy1-f176.google.com with SMTP id 5a478bee46e88-33fb4680717so8162899eec.1
+        for <linux-kernel@vger.kernel.org>; Mon, 14 Dec 2026 04:32:48 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797251565; x=1797856365; darn=vger.kernel.org;
+        d=gmail.com; s=20260707; t=1797251568; x=1797856368; darn=vger.kernel.org;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=G5YvqSRnggb8IxjZRC5Ey3a7qh0KAXVexNW38TRKHJY=;
-        b=qEUba/RljwTCMvGajGfcd8/obeYnihLVwl2ZqkNxCoUl4brx4h8sA8oYaOMQxf3+wT
-         qTnC/J/B8y9PIs+Fy/n+Jz++PsIGg4xbJnSPKgFGEP5LhBbaqidGWhEaACnjzawvRcYE
-         jyVpJr97JEu1VwTPjJh0geKB8Op2ocPwUTZCWAjHHgdBNpKAzEved/tRHlsexIu0Egr9
-         0wm4TACSismfL5cujeH1mHWh2xs8pTaOmnEdn9P/7BkcxhRcatbo5n1PovlzeIpnJj1M
-         NFhs3QoUUn3FJtZ00M2ppKihRCSnyZ4AQFxYryBQDWgaGcvKIMm85bZN+0fb4PRq1rqC
-         QI3g==
+        bh=CZ8u+0/+uTI5oAx+EzQX35T8aGTbH8WoV0umkGkvZuw=;
+        b=rYvXJZgZPJU20GIbjTbTqcFNPPWED6u0Gh7j00qoFhk/BX0IKZDrGN3vtJxLLuYkHT
+         HLVyzYDa0q60+jRasn4PMw85Hryf/WbCpvZkWXAx8ZGTXVv4JukhKVBNXdVqOLL/ezLZ
+         PA4O+Fyh9ft6jq0a4mO7HJirWpji+OUXqGDz4xd56JULMAllePgoyzM6FV5pf+47zSNK
+         1l1oT5746WXl/AvaS5RI7JFo8ql6CAzo+jIlZKCeFJ44hsFNWpaQxVTJ4eAL1uwvbBpq
+         +yIm0SkRBUTxv6lw2rrhraPGMHe+045kBGccmCucxvX6FzlfIzRNCHE6U1KmExn6Xsdk
+         VesQ==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797251565; x=1797856365;
+        d=1e100.net; s=20260707; t=1797251568; x=1797856368;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
          :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=G5YvqSRnggb8IxjZRC5Ey3a7qh0KAXVexNW38TRKHJY=;
-        b=Vnoru5wY/GLP3AFMa/ZMHFUTDCuV8fYHyxJ5ACVWnFQz7MKSgRU6rCPKuqrdctFd6T
-         M27gRDD1oMnMYzr0VIySWuGav+rtZ5wuH/SpP5Ib6ZehixBF0YIdOVOhvZ7ZpUJKBpEC
-         lJisxBkdtpUcCT+VpxSNJWZOJ+fjue8r2ulJMJMXLAI3CF7DCxClQdX67yM2M1eA/vqZ
-         x0iX06G0HMi/mkYBBtHI1E2ouGe6cyErO5oIrW/3ett/mwLbq8046sBAY6cY/mpnnb4M
-         DkVWH/sZhd6pwdd+sX2BjzyAoI9x390FQtpljhZqwioEXE/RLJ/PNjkuVAno8OyZ8p4U
-         LUFg==
-X-Forwarded-Encrypted: i=1; AL+hErGKQylmoWJEEAm8E1SYNT8Jeykg5eq35FDDBaVHJCaz5wX75s1gKrb93+xP/L/fkXmQ5TLgVGNrSSX7BQY=@vger.kernel.org
-X-Gm-Message-State: APuU4Z/P6VHlCEWVoTVLThYXm6xeLeeDK+oXVZnoOqJnClLLoiIMWD+t
-	DE534Jt0q7y6UBsLUIYyweqls7V+Bvhoxk66jPxZnEdOip/Jl0KKfogU
-X-Gm-Gg: AZFdTZdI8Ee4qqkQjxokNZBz+HOuyGd94AWp/gqJ+QQ74BcpgUa4LmRMSOkXBQVzarj
-	mwPqGcqyeE2hFpe2j9/lwYJDIhsxwRgAClsajYkSdmeJeFzWkzJojHV2+XuwCwvt+CY7u/TFEdh
-	YSFAcXmzMIHbwnb2Z8K5lvJ6sc+86yNuDxJviW5xpaXA/4C6M40dfeoTJKEfTCTENRnXpDt36jc
-	ktwYhErmf9zGJscoGYHEQIAFuuoIBH/iPRV/1WUkDsp03IboSieKesoI9Zfz8mfFVh+t3QKwUiK
-	mDIZphvE0/FB7qC8HV5P4IgwF9Hts912s6UVkPb865P7ynUPd30SJ4PjWaxxxb1selfxO7k7Er0
-	v8JmF/F7m46CTJwZobVMP3SdDok49BXaWYBnDVYXOqVUWX1f5feu0M33L84o1V/FzZ/v4Inb3eG
-	ZantnBQRjekFfzpBtoDWXpcRVKCckrhjbnSgItly2jxW3wrO5eNj1rqVFRPm4iyFSE9EvCROSpR
-	ZJst/yNKU28MM0gpyMJ4TS6z2FSC0SNRX8qFz5lSKK4iRLtH4Wdw+Y5jM1q1ryHT52AA5+fxS2W
-	/K3vnG961MmpuEcjYiIA8OUe8zhpWpH4VLx1ipyTiGgqP57kuYETKeKr/nBSp4bMd+GIEZcnKJY
-	IDruG7JGZWWrmMXf/C3xo
-X-Received: by 2002:a05:7300:3b06:b0:387:3032:8cfe with SMTP id 5a478bee46e88-389fc956fccmr7280914eec.25.1797251564757;
-        Mon, 14 Dec 2026 04:32:44 -0800 (PST)
+        bh=CZ8u+0/+uTI5oAx+EzQX35T8aGTbH8WoV0umkGkvZuw=;
+        b=vEa6nUncA28yd8z5/rvzaUL8jtPUU8omQxRYRAg+RlFsLoP1H4HY+7EW/0UkGXXiwA
+         HuqJUSWn6v08gzQl2NBfpPez7dUQrtiNoVFiZJi4avdv1+nmU9yfZe84Nx7EtiMcQ+PY
+         de4gf7DH7v1n7asxCqGCbFoKseA3i3Zj0ijrroKo9FeJG3LmmuV+TKVdanuq32Tu9Q66
+         T0/uwb9JjdruXuwgCXl5lw9vOqK12D4SjYqE/77eK6JpHQwFrwsYTtnU+wQf/lhE0pki
+         f4PlgDcWHTXr/VXcCe/YH+MGhvYxWcUjWjlpZsolx7HpcJjnOUi+1jNfW/w7ubLJxbZt
+         1Rsg==
+X-Forwarded-Encrypted: i=1; AL+hErHdo1mXJ63idjmwGj037DVF5iTYSARYB1F/8ByvHRR1efus1pBKkPQnD7X8sRbzPrQ9lbr13Bu0Ois6VWE=@vger.kernel.org
+X-Gm-Message-State: AB4q+uGAF7Ba7MIHjy5ZV1ad0gkZLEgwIS+vI6xlmUUFHHtoD5M2zh/1
+	2hjFL/ZAe+0QR+dJFnsthiFDMY2v+4nJIzjUKx1KXsWFP4IQZkSKLxP+
+X-Gm-Gg: AZFdTZfG4p7tDx4bezfsuobfx5q2Uozt7npCV+RIXK4XFWmHs+AJj35Xm0jvmhQXb5Q
+	hKoKpJSNEbAn5S1SozidnaBeE+eElCyP2JyCqyn4D/7u3TTfJ00araLqpJ5dzdy+fSrhTPI6P5I
+	z8FwFySd5GMQ0D7XPag9nzQQi/lGAdLKqYYVqhT2eIJt9mDt28MwjzLWI8n/GLhSYGvvj7Z8ARQ
+	/kBCXqcsHOzQ2Ee3tFcTjPgou/LRvr927yL97joXaidA4tH/gNT5OTiYaNcUDh7WejZ1lrYE1GK
+	6mGB6ZD+xZQV5QsxP08kU05qn+deus3jRCaiIQ6xrX/jW7HMjbLA94PCGASELfv3WzSoQIRo429
+	kT0V2BGwxjpAMdnxEl+yueo8vCQBi6mhqhnQy5XkAPsKInLXtyq1bl8hIeTeMdfDujbYD6veu2f
+	8iQ9zHsnnNJKDjqGzfF2Z9NugT757fICfSoZ2wvL5DAlqRdGP/5RKOgB7lYCYwY0ziMusmFO9f5
+	+bPzy49etT3QBlrjTN76iT4LJY7tTKXKnAhiiXmvYCl4QdlPqX/SZUHtpFKPCJ1/fp1hWYHl80O
+	BSPT3ODj2aSArfEFLcu+KY1u7XL3Vnak5x/EX0VnT+TLuLm/u8GV0pgqzGOCFBmUf3E/nLzE5BA
+	=
+X-Received: by 2002:a05:7300:8184:b0:387:3d9a:d2d4 with SMTP id 5a478bee46e88-389fc93d683mr7765596eec.19.1797251567680;
+        Mon, 14 Dec 2026 04:32:47 -0800 (PST)
 Received: from localhost.localdomain ([96.44.128.241])
-        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-389f76daffdsm31531636eec.19.2026.12.14.04.32.43
+        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-389f76daffdsm31531636eec.19.2026.12.14.04.32.46
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Mon, 14 Dec 2026 04:32:44 -0800 (PST)
+        Mon, 14 Dec 2026 04:32:47 -0800 (PST)
 From: Weihong Guan <weihong.guan@gmail.com>
 To: Igor Paunovic <royalnet026@gmail.com>
 Cc: Tomeu Vizoso <tomeu@tomeuvizoso.net>,
@@ -102,12 +102,12 @@ Cc: Tomeu Vizoso <tomeu@tomeuvizoso.net>,
 	linux-arm-kernel@lists.infradead.org,
 	devicetree@vger.kernel.org,
 	linux-kernel@vger.kernel.org
-Subject: Re: [PATCH v2 08/11] accel/rocket: restore the NPU clock boot rate before powering the cores down
-Date: Mon, 14 Dec 2026 12:32:27 +0000
-Message-ID: <20261214123230.1896182-2-weihong.guan@gmail.com>
+Subject: Re: [PATCH v2 07/11] arm64: dts: rockchip: rk3588: add an OPP table for the NPU
+Date: Mon, 14 Dec 2026 12:32:29 +0000
+Message-ID: <20261214123230.1896182-4-weihong.guan@gmail.com>
 X-Mailer: git-send-email 2.47.3
-In-Reply-To: <20260922080114.44662-9-royalnet026@gmail.com>
-References: <20260922080114.44662-1-royalnet026@gmail.com> <20260922080114.44662-9-royalnet026@gmail.com>
+In-Reply-To: <20260922080114.44662-8-royalnet026@gmail.com>
+References: <20260922080114.44662-1-royalnet026@gmail.com> <20260922080114.44662-8-royalnet026@gmail.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -121,17 +121,12 @@ Content-Transfer-Encoding: 8bit
 
 Hi Igor,
 
-On an RK3588 laptop with mainline TF-A v2.16.0, on v7.4-rc6 with the
-series (report in reply to the cover): five governor cycles of raise,
-drop and power-off with three processes, and rmmod at 800 MHz, all
-ended on GPLL at 200 MHz with no reset. In those paths devfreq had
-already brought the clock down before the last core suspended, so the
-restore here found it at the boot rate; I couldn't make it do the
-lowering itself. With another driver that didn't restore the rate, a
-power-off at 400 MHz reset this board (in the cover reply). The
-shutdown hook wasn't tested.
+On an RK3588 laptop with mainline TF-A v2.16.0: pinned at 200, 400,
+600 and 800 MHz and through simple_ondemand (which also visited 700),
+the rail at 700 mV for 200-600 MHz and 750 mV at 800. The 900 MHz and
+1 GHz entries were deleted in my board's DT for the test and not run.
 
-Tested-by: Weihong Guan <weihong.guan@gmail.com> # RK3588, up to 800 MHz
+Tested-by: Weihong Guan <weihong.guan@gmail.com> # RK3588, 200-800 MHz
 
 Thanks,
 Weihong
