@@ -1,72 +1,102 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.161.69
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=198.37.111.173
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797271953;
-	b=UfytIPalEILTskTG4+GbgKy54KD0YfB7dTnhX/BEuEgISFEWVJ0IKLngXzf2XVCqzw+d
-	 /Ct0oCUEqKX29YyfRPQbnh6R51MDMZa6pcRjaoJi3kbT16S2FqQqpK6f2gHDbbg50j4X2
-	 g+fzv+NvdXfS6cGBrZvRqRTFsHExGvgQUMsHLdlQ/xBow5c8ZTNhI3L2hMzxWqHbmprZA
-	 iq9D+OcLsN2ZTkifXrxojimlgruInodBJmePWYM2yDFeQuhmuKa2bGdKKNvGcW5/8GFou
-	 7ZBTTpM1ksP6SSQuKdc7yEfVsfYjx8eZ/X42vR3xZN3H8z/rNsrTf/05wCrj6hliW8g==
+	t=1797271955;
+	b=1Vwnq5wf8z4egG1re61bpyQ14JZ7oLKrXZ6/N7kAR9RnpZAZIWCXLOmXlGQmVVAEgKK/
+	 PF7GvlxndyZfxvoGul6YfzZ66VBpn3yAyOsFMx6yPK9iSMJbAtphQFbhPjeg065ikv3dw
+	 EITyJealt/8JiOVNrxu97TpTxESC4BjTjL+xxq9npaT5kehRmecLfUhj6V4tSyXqYmh2v
+	 iJE6XRBWIsrSw7mhG0By7ViabzQc6gWleyu/pemNE6RNDKsM47MBlbGDlh94bhH+RPVhH
+	 z7diNDreAoTRokoft0VvsaWKEkn48yWk0Wsbe6/1o2NyXPwg7zzF6Ey5Kgu1umDLueA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797271953;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Received:Date:Mime-Version:
-	 X-Mailer:Message-ID:Subject:From:To:Cc:Content-Type;
-	bh=Ysi6RrfKaE953CgkTAG8g5xpsaMEmN+E4/u6v4eboQ0=;
-	b=375mM24QMj7h2phCWgiizEKfp5AbRrmd7qMkpnJGaRdV/av4mDVbA5hr2uxCwSUmce6U
-	 W1FSSkjDXh9osj1yVByPmO1ZqDoqjEIxtVlrClccsag9t0QG52Zp+6hX7dkRvrr9N9g8r
-	 7tSKoViH9cnIeSKKk6wRsiPeVsqmGfSKZRhH+M+Fs3oewA1O7G2EW//RxpPwRHHp/c/XS
-	 vZQrk8WS45QaCd97JYksLoN3uVrk03DImhB/zPYSvnggODII/FUJXk6Qd5Lf32tPinXeZ
-	 D8xx0VdOAaVAKZlaM5jjO6DUCMcmhrOuswN4DZPAFGMxg8L1ypDPDZ0BU4+FG1/T58w==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797271955;
+	h=DMARC-Filter:DKIM-Signature:Received:Message-ID:Subject:From:To:Cc:
+	 Date:In-Reply-To:References:Autocrypt:Content-Type:
+	 Content-Transfer-Encoding:User-Agent:MIME-Version;
+	bh=o+QfUmX2dMmUz/GfBR9Sg4KygPx6VGQuYuO1Gi0uld4=;
+	b=l9xwuys+OzVoSjYGRel5us6Y91+xbN5/mwGhAZmm4feyLiImyvXkLO1q/CUNDS3vPCNx
+	 8JuXMU3mncQNkuZpFGhBYhPruA6FtFw4FDIAQRCOXlVH8DUPnefL7xknf/n1IJA/911rE
+	 QnerQwG84f0UBPQ4PvpFbe3RB9FGfzO7uES1nhB1GgOnbfKky8rQ5cGcF3Lh9Yzznowt6
+	 waweZy1IB/8wk/OZxDYTRATjdRPsg5tIjky4kQh4Jr5K5VRucmJZtpOxi4fhc60sAqLI8
+	 iJGcDdA0HRiBYuqXMqvLMibXlT5R9M4UudstAIhnwBpw3ewFJYtonAJnHIVKYwahNRg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=google.com;
-	spf=pass smtp.mailfrom=flex--irogers.bounces.google.com;
-	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b="Dqnk4/e1";
-	arc=none smtp.remote-ip=209.85.161.69
-Received: from mail-oo1-f69.google.com (mail-oo1-f69.google.com [209.85.161.69])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	dmarc=pass header.from=HansenPartnership.com;
+	spf=pass smtp.mailfrom=HansenPartnership.com;
+	dkim=pass header.d=hansenpartnership.com header.i=@hansenpartnership.com header.a=rsa-sha256 header.s=20151216 header.b=qFfX8DKX;
+	arc=none smtp.remote-ip=198.37.111.173
+Received: from lamorak.hansenpartnership.com (lamorak.hansenpartnership.com [198.37.111.173])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BFC7E606A324
-	for <linux-kernel@vger.kernel.org>; Mon, 14 Dec 2026 18:12:32 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org BFC7E606A324
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=flex--irogers.bounces.google.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 144D8606A32D;
+	Mon, 14 Dec 2026 18:12:34 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 144D8606A32D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=HansenPartnership.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=HansenPartnership.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=Dqnk4/e1
-Received: by mail-oo1-f69.google.com with SMTP id 006d021491bc7-7044b48537dso3321892eaf.2
-        for <linux-kernel@vger.kernel.org>; Mon, 14 Dec 2026 10:12:32 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=google.com; s=20260707; t=1797271951; x=1797876751; darn=vger.kernel.org;
-        h=content-type:cc:to:from:subject:message-id:mime-version:date:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=Ysi6RrfKaE953CgkTAG8g5xpsaMEmN+E4/u6v4eboQ0=;
-        b=Dqnk4/e1QlzA8JcryONUjph+yibhPeGExK9uGwRY7DZKkT9a5S7MNRG82fjonJKCWS
-         4Lw+OAXT4OXp19hvhm+I1GntOxYL6rTvxnHCsJC8xngq/aLt/tAedHl/9spn9klMMVXE
-         oVzdMZW8wh6Qa4qnbfV0v2a2ASQ5S6wcXrFe3ytj40OmvIMMsuuRArGLErIPCvJtZDFE
-         cqk1yu01P+raOcGSjmAwn3p5+pumMtKo4VNRLB4Rq/MFQ8+nFyUHQbBJhmh8BDHOojGw
-         i4xxUmVx5J5GKiGpxO7b1SICVg1NpZpHYN3cxyHEaTY+C5w8faVgKjiE605wfoEr3CdA
-         Y3ww==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797271951; x=1797876751;
-        h=content-type:cc:to:from:subject:message-id:mime-version:date
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=Ysi6RrfKaE953CgkTAG8g5xpsaMEmN+E4/u6v4eboQ0=;
-        b=mx/2YXR9rwGRMWxu4MhpuZrW+F53RzTFnRxBfowYw1riURZD6PbdEDBbokDbJo/hKZ
-         HMetgylQHZDIvgPnUea5xjnCN/OHv6GAgaZjvImQWDrXg/ZPz+GDDMu3Z918CGl3CN+g
-         gc9oN9pqTKPCCrTJT6WKSnGgFRBy0fZfDBSo2PH1P3wJQHLhopihaPXxsoHuTY4MZWyJ
-         VfQ8f4UTNG7MEyn3OFOB9sXYMD0logaNzggYZyohO5qvkTY/J59mz01WloqbqhvVYb0T
-         5CpgfwyUy7nR1qccTyeRGrzfS/Prbg7Ol368bFJKpOfiq4Rpd7aWd0shvmI4XjFECa0s
-         XC2A==
-X-Forwarded-Encrypted: i=1; AL+hErGan9DSXpFTTpE/B3XJjsYPZoV+4qWuFs3o2EnPdjlAbEmEUCounxvwR6RN/rMYSwxMB4HY6pFh9O3Gf9U=@vger.kernel.org
-X-Gm-Message-State: APuU4Z/gBflMz5CbgtAacb1+hyrf/zzYBT1wKj9sqRh+9NW3YY40JEGD
-	UrMZUSZkPm/6DIULFatUgqx1vw4DohLIDThA9xGQN/wpiyFHSD96nKFTVOC4BFJdiY1Mn4h6zwe
-	dsXHgrR8AJg==
-X-Received: from oodz11.prod.google.com ([2002:a05:6820:c20b:b0:71b:7a0d:a879])
- (user=irogers job=prod-delivery.src-stubby-dispatcher) by 2002:a05:6820:3084:b0:71b:89ce:bb4b
- with SMTP id 006d021491bc7-71c5fc76808mr6232866eaf.88.1797271951216; Mon, 14
- Dec 2026 10:12:31 -0800 (PST)
-Date: Mon, 14 Dec 2026 10:12:26 -0800
+	dkim=pass (1024-bit key) header.d=hansenpartnership.com header.i=@hansenpartnership.com header.a=rsa-sha256 header.s=20151216 header.b=qFfX8DKX
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple;
+	d=hansenpartnership.com; s=20151216; t=1797271953;
+	bh=EPeU9LIoFH4ksjVaRHLTVVOX6PAMEWoS415Cw4pa4EA=;
+	h=Message-ID:Subject:From:To:Date:In-Reply-To:References:From;
+	b=qFfX8DKXVdjeppfOHN8Msn2beJjyr3dLLq6y3EyDMKZQp4134cY7jRrAG9irDBqTk
+	 d9bLUMQxVorFw4pgUD0vjJJsQq0PyQNsyFuXJ7RPkiuMsZZFwYF64CIJDij5ySmtMK
+	 6KXSMqpuaT24gP9f2RrXcD2SFmACxdKHCa4L3psw=
+Received: from lingrow.int.hansenpartnership.com (unknown [IPv6:2601:5c4:4300:d341::8309])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519MLKEM768 server-signature RSA-PSS (2048 bits) server-digest SHA256)
+	(No client certificate requested)
+	by lamorak.hansenpartnership.com (Postfix) with ESMTPSA id 3DC7B1C00A3;
+	Mon, 14 Dec 2026 13:12:33 -0500 (EST)
+Message-ID: <77858cf00a24057d0162c69af4a79308fb739ea8.camel@HansenPartnership.com>
+Subject: Re: [PATCH v2 24/32] KEYS: trusted: Verify embedded TPMKey policies
+From: James Bottomley <James.Bottomley@HansenPartnership.com>
+To: Jarkko Sakkinen <jarkko@kernel.org>, keyrings@vger.kernel.org
+Cc: linux-doc@vger.kernel.org, linux-integrity@vger.kernel.org, 
+	linux-kernel@vger.kernel.org, linux-security-module@vger.kernel.org, Alec
+ Brown	 <alec.r.brown@oracle.com>, Ard Biesheuvel <ardb@kernel.org>, "Daniel
+ P. Smith"	 <dpsmith@apertussolutions.com>, David Howells
+ <dhowells@redhat.com>, Dmitry Kasatkin <dmitry.kasatkin@gmail.com>, Eric
+ Snowberg <eric.snowberg@oracle.com>, James Morris	 <jmorris@namei.org>,
+ Jason Gunthorpe <jgg@ziepe.ca>, Jonathan Corbet	 <corbet@lwn.net>, Jonathan
+ McDowell <noodles@meta.com>, Justin Stitt	 <justinstitt@google.com>, Mimi
+ Zohar <zohar@linux.ibm.com>, Paul Moore	 <paul@paul-moore.com>, Peter Huewe
+ <peterhuewe@gmx.de>, Randy Dunlap	 <rdunlap@infradead.org>, Roberto Sassu
+ <roberto.sassu@huawei.com>, Ross Philipson <ross.philipson@gmail.com>,
+ "Serge E. Hallyn" <serge@hallyn.com>, Shuah Khan	
+ <skhan@linuxfoundation.org>
+Date: Mon, 14 Dec 2026 13:12:32 -0500
+In-Reply-To: <20261214021420.1799762-25-jarkko@kernel.org>
+References: <20261214021420.1799762-1-jarkko@kernel.org>
+	 <20261214021420.1799762-25-jarkko@kernel.org>
+Autocrypt: addr=James.Bottomley@HansenPartnership.com;
+ keydata=mQENBE58FlABCADPM714lRLxGmba4JFjkocqpj1/6/Cx+IXezcS22azZetzCXDpm2MfNE
+ lecY3qkFjfnoffQiw5rrOO0/oRSATOh8+2fmJ6el7naRbDuh+i8lVESfdlkoqX57H5R8h/UTIp6gn
+ 1mpNlxjQv6QSZbl551zQ1nmkSVRbA5TbEp4br5GZeJ58esmYDCBwxuFTsSsdzbOBNthLcudWpJZHU
+ RfMc0ew24By1nldL9F37AktNcCipKpC2U0NtGlJjYPNSVXrCd1izxKmO7te7BLP+7B4DNj1VRnaf8
+ X9+VIApCi/l4Kdx+ZR3aLTqSuNsIMmXUJ3T8JRl+ag7kby/KBp+0OpotABEBAAG0N0phbWVzIEJvd
+ HRvbWxleSA8SmFtZXMuQm90dG9tbGV5QEhhbnNlblBhcnRuZXJzaGlwLmNvbT6JAVgEEwEIAEICGw
+ MGCwkIBwMCBhUIAgkKCwQWAgMBAh4BAheAAhkBFiEE1WBuc8i0YnG+rZrfgUrkfCFIVNYFAml2ZBI
+ FCS3GUMIACgkQgUrkfCFIVNZKjQf/deRzlXZClKxTC/Ee2yEPqqS7mm/INUA49KdQQ5oIhSxkUBy0
+ 9J4qjMIo5F8ZFkFTqikBqeL35LKu7O7rn8WETfX8Bxvos3HUsl3jHo34DES4MUFIpoQPgtiLRGwLb
+ K0cVCAArR2u2qj4ABmTRrs1I1kvdjEw6gatOuXtEe/j5O2fvfzTq9GBr0Q3n2IAsFXi4hLlx6VPE8
+ tyWUZ8BWJKtih3JAeUiXFvASL3McV0rV9RnU0VbjEQEhSE7PMYhWpnDC9AyBb0lXJllQRvC3NSkUB
+ 8KVQgNNxRPss0WE/nBoZ4dFA42jTyzTz8lNylxZoAWV7WJb3QxVg4oCodRVrxxrQhSmFtZXMgQm90
+ dG9tbGV5IDxqZWpiQGtlcm5lbC5vcmc+iQFVBBMBCAA/AhsDBgsJCAcDAgYVCAIJCgsEFgIDAQIeA
+ QIXgBYhBNVgbnPItGJxvq2a34FK5HwhSFTWBQJgS5mYBQkbNYS9AAoJEIFK5HwhSFTWBpwIAL5Bk3
+ 5FB34U6iHmDzzgdCbxLTs43T/YQyJpcGIvopBvnI/fDY8oSG6Df64/O6B+1R+A8TDp6ZG5ysUWnCC
+ 6GuIaEHemBYkitMPglR6+sGCMQY7O0mlsPvdssvKK1KI9Bno4VU6ogaF2qVzefSqg1Djmf/DcsxWP
+ rI/jdJ8FB5AYR2rjIdDFc+zRdAJuavo1/anyY2wgpFh/3R8IOYAEfWV9nGgYkf9+tA4EIn1sxE0I3
+ L5oW2N3mbyRrkzuBwO8ztMCwqEPk7moWzhokcZqMXiAIahaZdkashJC+s2X2RZSGCy+g+pvY5NN4B
+ BVG5XwLgVBqbHMTcxE0fbmPqz+q6O0LEphbWVzIEJvdHRvbWxleSA8amVqYkBoYW5zZW5wYXJ0bmV
+ yc2hpcC5jb20+iQFXBBMBCABBFiEE1WBuc8i0YnG+rZrfgUrkfCFIVNYFAmODZ5ACGwMFCRs1hL0F
+ CwkIBwICIgIGFQoJCAsCBBYCAwECHgcCF4AACgkQgUrkfCFIVNZu0Af/TzvL2/NdgAcw9uN3x60H8
+ jc4QUq14VpxcFEFEMpcj1morkX/G93V+56HBBaXZj+yK8PhxIA/SIz+sU7C/0YvKuvzakP8ZX/7WJ
+ e32SOUtjfr/VTaqjIBzNj6OxLvZpmNbBw7s6DwhhNpHOWqJ/1ml+PtDRDV71IB58yVqQjp1xlNKVl
+ ZppcJ5908EJzsFnRIVjiQiDSKoppqB2BCibBbrWcln7CiWMyOC/cco6SIn6twH+f7+aivJ3xGcOE2
+ a9gBKF5rNi9TBoX9oyPmshv/TDmnohsVrH7AYXlGYfZTk15SWEiROh1QX8/uD9wl/gcIv5EDUpT/F
+ L2jzOsA5663bw==
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
+User-Agent: Evolution 3.56.2 
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -75,64 +105,48 @@ List-Subscribe: <mailto:linux-kernel+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
-Mime-Version: 1.0
-X-Mailer: git-send-email 2.56.1.987.g2ec0ab4260-goog
-Message-ID: <20261214181226.525799-1-irogers@google.com>
-Subject: [PATCH] drm/amd/display: Restore payload->reply on success in dce_aux_transfer_with_retries()
-From: Ian Rogers <irogers@google.com>
-To: Harry Wentland <harry.wentland@amd.com>, Leo Li <sunpeng.li@amd.com>, 
-	Alex Deucher <alexander.deucher@amd.com>, 
-	"=?UTF-8?q?Christian=20K=C3=B6nig?=" <christian.koenig@amd.com>, David Airlie <airlied@gmail.com>, 
-	Simona Vetter <simona@ffwll.ch>
-Cc: Rodrigo Siqueira <siqueira@igalia.com>, amd-gfx@lists.freedesktop.org, 
-	dri-devel@lists.freedesktop.org, linux-kernel@vger.kernel.org, 
-	Ian Rogers <irogers@google.com>, stable@vger.kernel.org
-Content-Type: text/plain; charset="UTF-8"
+MIME-Version: 1.0
 
-When a caller passes `payload->reply == NULL` to
-dce_aux_transfer_with_retries(), the function temporarily redirects
-`payload->reply` to its local stack variable `reply` and sets
-`payload_reply = false`. While the `fail:` path restores
-`payload->reply = NULL`, the `return true` success path leaves
-`payload->reply` pointing to the dead stack variable `reply` in the
-caller-owned `struct aux_payload`.
+On Mon, 2026-12-14 at 04:14 +0200, Jarkko Sakkinen wrote:
+[...]
 
-Restore `payload->reply = NULL` when `!payload_reply` on the success
-return path as well.
+> +	if (cmd->code =3D=3D TPM2_CC_POLICY_PASSWORD)
+> +		code =3D cpu_to_be32(TPM2_CC_POLICY_AUTH_VALUE);
+[...]
+> +	case TPM2_CC_POLICY_AUTH_VALUE:
+> +		if (cmd->len)
+> +			return -EINVAL;
+> +		policy->auth_mode =3D TPM2_POLICY_AUTH_VALUE;
+> +		break;
+> +	case TPM2_CC_POLICY_PASSWORD:
+> +		if (cmd->len)
+> +			return -EINVAL;
+> +		if (IS_ENABLED(CONFIG_TCG_TPM2_HMAC))
+> +			return -EOPNOTSUPP;
+> +		policy->auth_mode =3D TPM2_POLICY_AUTH_PASSWORD;
+> +		break;
 
-Fixes: 8ae5b1d78d4a ("drm/amd/display: Respect aux return values")
-Cc: stable@vger.kernel.org
-Signed-off-by: Ian Rogers <irogers@google.com>
----
-Found by GCC 15.2 (-Wdangling-pointer=2) on an x86_64 allyesconfig
-build; Gemini helped audit the warning and draft the patch.
+There's a confusion here which seems to permeate the patches.  I
+thought I covered it in section 4.3.1 of the key spec:
 
-Verified in QEMU (x86_64 + KASAN/UBSAN) via a temporary KUnit harness
-with a mocked dce_aux_transfer_raw() returning AUX_ACK: before the
-patch, dce_aux_transfer_with_retries() returned true with payload->reply
-still pointing to its dead stack variable (object_is_on_stack() ==
-true); after the patch, payload->reply is restored to NULL.
+https://www.hansenpartnership.com/draft-bottomley-tpm2-keys.html#section-4.=
+3.1
 
- drivers/gpu/drm/amd/display/dc/dce/dce_aux.c | 5 ++++-
- 1 file changed, 4 insertions(+), 1 deletion(-)
+TPM2_CC_POLICY_PASSWORD isn't a legal value for a TPMKey ASN.1 policy.
+The value is always TPM_CC_POLICY_AUTH_VALUE because that's what the
+policy must hash.  When that does appear in the policy, it's an
+implementation choice what actual policy command code to use because
+that depends on whether the implementation is using HMAC or simple
+passwords.
 
-diff --git a/drivers/gpu/drm/amd/display/dc/dce/dce_aux.c b/drivers/gpu/drm/amd/display/dc/dce/dce_aux.c
-index 4abf51c8ab52..ae959247b295 100644
---- a/drivers/gpu/drm/amd/display/dc/dce/dce_aux.c
-+++ b/drivers/gpu/drm/amd/display/dc/dce/dce_aux.c
-@@ -993,8 +993,11 @@ bool dce_aux_transfer_with_retries(struct ddc_service *ddc,
- 					payload->write_status_update = true;
- 					payload->length = 0;
- 					udelay(300);
--				} else
-+				} else {
-+					if (!payload_reply)
-+						payload->reply = NULL;
- 					return true;
-+				}
- 			break;
- 
- 			case AUX_TRANSACTION_REPLY_AUX_DEFER:
--- 
-2.56.1.987.g2ec0ab4260-goog
+In reality, since using policy costs way more than doing HMAC, usually
+a policy implementation is always using HMACs so there's no real
+choice.  This could be realised, with quite a bit of simplification, in
+the current code simply by making policy processing depend on
+CONFIG_TCG_HMAC, then you wouldn't need to thread the variable that
+sort of represents are we doing HMAC but seems to not quite reflect
+this in all cases leading to a couple of apparent bugs.
 
+Regards,
+
+James
