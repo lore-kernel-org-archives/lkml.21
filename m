@@ -1,123 +1,60 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=205.220.180.131
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=115.124.28.1
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797232714;
-	b=e/2uJM/2h35cg4Z+MA1YVmLfi7iuV7FLlrZ3xY+QAuiqMZtV02EcKqkE2as8z4dHg3T2
-	 Orcyl+ercn1+hiFX16XukdRmRRDwqJCv1nBR644N9udwc3JyfYKjuZWyIYZg97qVViPrM
-	 U0Ul8KhPqNx9xZLTriPNM75UyfFUFjbgv0mQnfhh+Blx6ISuQ6JR+Ip1vSlEHsm3YALx2
-	 LruU3hlW3WNgtO0j/X2LxtnSRr7PYQb6TerG20VJic7OIxtUAo/H3J4i1euBGHwi9toWz
-	 aAmTwOCsxkuECPWaJSR1a7EzlBJ5eLMRdgnk5dovnNH3GqWGsgd6EP7Pk6uPLuUhubA==
+	t=1797232741;
+	b=jp6yLbnF1P3GkVdZRVUALPdcduJU1jjcBvkDDqsAK0ASJSrwHpe53R0pelW5m1yQZUjj
+	 H5AgpZjeshCoIT4FindPrFyrsxBC6g+ovg8kkbaR87NKo1t68Zj69oQcVeWkewVXOlp7q
+	 m6WLGzY69VHE4xoQEsC1j5WVi36TKmw1TxBHBIKxP2AnpbPB0D9F39RHy27uG8D6qS/ve
+	 oQQNy+b56mrHYmxmsenUSAdCY3dcz7OBf4+qR+SaUUOdC+zerLjwIlR5ca0R763OMMsgy
+	 vc9oUi1xKrxKBhKdBeZAG84pb/7+yRrG53ewT6kc9VuQIykno2K0sviKlE9AriTcZ4Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797232714;
-	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:
-	 DKIM-Signature:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:X-Received:Received:From:To:Cc:
+	a=rsa-sha256; c=relaxed/relaxed; t=1797232741;
+	h=DMARC-Filter:DKIM-Signature:X-Alimail-AntiSpam:Received:From:To:Cc:
 	 Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
-	 Content-Type:Content-Transfer-Encoding:X-Proofpoint-Spam-Info:
-	 X-Proofpoint-Spam-Details-Enc:X-Proofpoint-GUID:X-Authority-Analysis:
-	 X-Proofpoint-ORIG-GUID:X-Proofpoint-Virus-Version:
-	 X-Proofpoint-Spam-Details;
-	bh=ppuFRcNCCZ9oaN3WmhMbNO1TgzkF3w6V6upZaKydOnk=;
-	b=2PxMWZVfYZfKXO3hpEee7v/7D2olRjp1zQ6MXwU8XlHPyFihCs1tPGjxr2K5ENy5yVR2
-	 2XsvCySjQ8byiMnxsVq12+1Gg3cXvcF93iWxhTiESqwzqrxgz+IBz3IR5jhnG6tmx0jGG
-	 Mejv76trLpylBiZOy9fpoVMkfHb7FZImDwqXhM+Hcytymnjin9YhOYea4f3RDdadUUc/g
-	 4xJan/4f8cbLS4IWlYj42RWQHzsKOqkvmwvTWHLSBid1RYjakPlQiBmjHq2cKFBTJDA5/
-	 dIs56js5bs5JZDe/aZYVT7J4eYguykv1hv9REQnBDcRL519fjg22ZTOGoi800omIT3g==
+	 Content-Transfer-Encoding;
+	bh=FPDHNp+Vh9ru7J7+rbQaJVuTcTBr2QoCWCr4aslL/50=;
+	b=4P6CyrNNOO3gz6A+UB5N1u9E+SAwGMJ2sKXOlmJ5F9LLLImusVXOyor9uG3ZzUyIYHk+
+	 1gDVMOrQZAA5F01+8TC2nZwC3f0EAKAP4sDjMRQHGnz4ObPfBqZUS3Ze5kD/DIZb1Fjzq
+	 eLeLZLni0YE21iErAoefsczrl7Sq86cJbI6nc/rsY2oMJddpYJe4ght2jdwEHNW158BTk
+	 7ORdhhP5BH3EQFqW8a6B/Gf9XJQgeSihvch+ypm84luDyOvCUBsQaE68LSrOHSGVZfAPp
+	 O4i0SrHHJgn6R/guGj1pVhRUtcgf72jjaqnJ6WEUOyUQQeCQ9UOodJtHRs33oVzeRuw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=oss.qualcomm.com;
-	spf=pass smtp.mailfrom=oss.qualcomm.com;
-	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=gypKznVJ;
-	dkim=pass header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=eq1wptf9;
-	arc=none smtp.remote-ip=205.220.180.131
-Received: from mx0b-0031df01.pphosted.com (mx0b-0031df01.pphosted.com [205.220.180.131])
+	dmarc=none header.from=xiaopeng.com;
+	spf=pass smtp.mailfrom=xiaopeng.com;
+	dkim=pass header.d=xiaopeng.com header.i=@xiaopeng.com header.a=rsa-sha256 header.s=default header.b=Gez4LnIs;
+	arc=none smtp.remote-ip=115.124.28.1
+Received: from out28-1.mail.aliyun.com (out28-1.mail.aliyun.com [115.124.28.1])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 09356606A329
-	for <linux-kernel@vger.kernel.org>; Mon, 14 Dec 2026 07:18:33 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 09356606A329
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.qualcomm.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oss.qualcomm.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7107F606A327;
+	Mon, 14 Dec 2026 07:18:59 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7107F606A327
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=xiaopeng.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=xiaopeng.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=gypKznVJ;
-	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=eq1wptf9
-Received: from pps.filterd (m0279870.ppops.net [127.0.0.1])
-	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BE3fLAS175452
-	for <linux-kernel@vger.kernel.org>; Mon, 14 Dec 2026 07:18:33 GMT
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
-	cc:content-transfer-encoding:content-type:date:from:in-reply-to
-	:message-id:mime-version:references:subject:to; s=qcppdkim1; bh=
-	ppuFRcNCCZ9oaN3WmhMbNO1TgzkF3w6V6upZaKydOnk=; b=gypKznVJi3P0f8u9
-	GR4o9NmIG03G2rfXv9bYtQnzEy6tyP6OdsTyTNcUjDOVsTjpHcQFU25xzbh+qBwZ
-	aSs6Fu+LeQ8U5cMGk9NOgQ9gvQnlQxE8Lx6fKAreF5cn1w89ob8TMoNxnkrWmifv
-	Wj72MSuVpmwl7IbeiapNFkq8vtTlCtlfHAgeULpoAeFOcW1UWUkNlOdTuETZ4z6O
-	6tx1oyvo1Bi46eYiwOUr5Jxn+VbMui3uv+CErlP3K039CHGJyb0EIMsGAYhgesN6
-	YxTn6mxmnjNKU2XuilFA7kVnqqW/39h06RXRzabx82efNtTHNjnkuBaAUGQyPiO3
-	Io5Rkg==
-Received: from mail-dy1-f198.google.com (mail-dy1-f198.google.com [74.125.82.198])
-	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jgyhkvthe-1
-	(version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
-	for <linux-kernel@vger.kernel.org>; Mon, 14 Dec 2026 07:18:32 +0000 (GMT)
-Received: by mail-dy1-f198.google.com with SMTP id 5a478bee46e88-33c35f5ca6cso5177171eec.1
-        for <linux-kernel@vger.kernel.org>; Sun, 13 Dec 2026 23:18:32 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=oss.qualcomm.com; s=google; t=1797232712; x=1797837512; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:mime-version:references
-         :in-reply-to:message-id:date:subject:cc:to:from:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=ppuFRcNCCZ9oaN3WmhMbNO1TgzkF3w6V6upZaKydOnk=;
-        b=eq1wptf9ij2VjSvhqBzVfxTBiFUVGKXMBEBC6p6R8PP0f2M1eEZxbkQWGpz5Vk/xvv
-         vvPv5NwYZwxMIMvPlJ6FZIJLGlkbQ6ApilEum1KKmaIJk8Xz9qJdM93gHxc1yIdSWA9+
-         Oz6jmXS5GZZ9pTvKT8wL506Mn/P5MAdrW0KGnbl83lbiVtpph8VXXhk/W3zi269fj2t2
-         rL9IrDyYVsxO2D3DKRxvhdcUFbXU2QWRCsGff/wauSheRjJ3dUJ46Z9S26d+SRVsVNwv
-         BMVzvk3uLNGexo/KDu2HgrHmHTJWdueHTcsA6fgRGltUC3j4mBjGPJbYKJWhMaWWjlg9
-         qbkg==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797232712; x=1797837512;
-        h=content-transfer-encoding:content-type:mime-version:references
-         :in-reply-to:message-id:date:subject:cc:to:from:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=ppuFRcNCCZ9oaN3WmhMbNO1TgzkF3w6V6upZaKydOnk=;
-        b=sRYpg4/fBBoQfm+JO39oUW3Y5MjnoOSx/3koDXHGnpC81G1NhZHHJrRp56VBmZsJ/Y
-         2eaXO0Ty4obAanpEgP70Hre38KRuUMvBgAzgS82QycnFP/g8+YO5yxVdFawzPRNK7/JR
-         RpujCA14/V0CR1acANdZ4hO1/JYm/n5grWAPArU3a79MQC4X3KoVxapa9if5QtP/EI+c
-         bMA+Uj4ympPUe8lPGW97WlAXuQINfQmNCdCJhGr5gIePYqf0YjJYJd7ZT5gP+Za0L4TQ
-         MbdS89Avup1c3sz7CHsG7FVQqRY7udu0LIn08au0nBClPbMGhtOBfxFlOW7nF7DFhWRh
-         FBrg==
-X-Forwarded-Encrypted: i=1; AL+hErEtHpsRv9HVm6h83uPjoPlrZhecrh82YHv26tpjg8CAuuWRzmFm4by0dRNmqThHLXg/oeChnCl+wIguUnw=@vger.kernel.org
-X-Gm-Message-State: APuU4Z87s337/uy0+DokuIUZVlzFIGwfrnzlIAyYNTk82Clw6PLVt26U
-	SsWP12+ioECYEJalD7AyUHh0mJV+Cyh+u00B+ZlheJPItkBGQZIZjopCpkDTbJcHLhyl4Egynhw
-	xkR3ktU2BEQTIegSS/cIBxcX+2UR/uFMzUTwgCweX1YgjsWEc3uUCxF1vk9MPOrzNMPQ=
-X-Gm-Gg: AZFdTZfFb0wSl/791aVclRkxMIaSGhB5QPCD2cOIB5wS4u8+Uw2JTDiUH3wd0NrULCv
-	cxyQKIyYuTiQOaqmMUAwAzlPsiYEBgRYqYYQf3w/q9Y5pASUlZzbr+YlqmlbRKU+E4QcqkozPvS
-	BTqp5C/slcwLcHxFuVt6Sd8Ae4i41M8b1GYn/R9WgfFfU3F7Q/P5iJFHSzNY8nSzovcp0CMvEGY
-	6rIKDgvDcVjbaogVk/CxgJfntMDQUscX+3Oyh5zM+dy+3eLT9JguvDcSIluYFhlgx0HS1rg/1e9
-	pKT6upDlH9Tsf4xfweLEnmycFUiUJfguEcs/6W7FtuDVShfdz7G88LciFB3HudM08ltUFmLawtH
-	j4g/pOIHfeWqB4Q+qH+Hw4bJbxs91tqHNQr1yxgGUvPbbITXr627z9Q3zAaXfabgkoBSq+juO/L
-	UqLc7I48hpEINlKhBpcavzo+Fb8gmk7eT8Xga0
-X-Received: by 2002:a05:7300:1485:b0:374:ba43:ae2e with SMTP id 5a478bee46e88-389f63c2acemr7218241eec.14.1797232711813;
-        Sun, 13 Dec 2026 23:18:31 -0800 (PST)
-X-Received: by 2002:a05:7300:1485:b0:374:ba43:ae2e with SMTP id 5a478bee46e88-389f63c2acemr7218200eec.14.1797232711217;
-        Sun, 13 Dec 2026 23:18:31 -0800 (PST)
-Received: from YUANJIEY2.qualcomm.com (i-global254.qualcomm.com. [199.106.103.254])
-        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-389f758ec66sm23461674eec.8.2026.12.13.23.18.24
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sun, 13 Dec 2026 23:18:30 -0800 (PST)
-From: Yuanjie Yang <yuanjie.yang@oss.qualcomm.com>
-To: dianders@chromium.org, neil.armstrong@linaro.org, jesszhan0024@gmail.com,
-        maarten.lankhorst@linux.intel.com, mripard@kernel.org,
-        tzimmermann@suse.de, airlied@gmail.com, simona@ffwll.ch,
-        andersson@kernel.org, konradybcio@kernel.org, abelvesa@kernel.org,
-        robh@kernel.org, krzk+dt@kernel.org, conor+dt@kernel.org
-Cc: dri-devel@lists.freedesktop.org, linux-arm-msm@vger.kernel.org,
-        devicetree@vger.kernel.org, linux-kernel@vger.kernel.org,
-        yuanjie.yang@oss.qualcomm.com, tingwei.zhang@oss.qualcomm.com
-Subject: [PATCH 2/2] arm64: dts: qcom: hamoa-advantech-som-db5830: Enable eDP
-Date: Mon, 14 Dec 2026 15:17:07 +0800
-Message-ID: <20261214-hamoa_come_edp-v1-2-a1e60279ce19@oss.qualcomm.com>
-X-Mailer: git-send-email 2.43.0
-In-Reply-To: <20261214-hamoa_come_edp-v1-0-a1e60279ce19@oss.qualcomm.com>
-References: <20261214-hamoa_come_edp-v1-0-a1e60279ce19@oss.qualcomm.com>
+	dkim=pass (1024-bit key) header.d=xiaopeng.com header.i=@xiaopeng.com header.a=rsa-sha256 header.s=default header.b=Gez4LnIs
+DKIM-Signature:v=1; a=rsa-sha256; c=relaxed/relaxed;
+	d=xiaopeng.com; s=default;
+	t=1797232736; h=From:To:Subject:Date:Message-ID:MIME-Version;
+	bh=FPDHNp+Vh9ru7J7+rbQaJVuTcTBr2QoCWCr4aslL/50=;
+	b=Gez4LnIsd8zGL+yQcD3zGrEncGlkbdViZwOJmkJw/LvUB9OrAFHXxFIqxP8Pgm7nKeHmHmKSGnZs88pGZ0ir5sfpKhQLfdsFHD3rDQzTd0L1Eo4LmWcPlL63cg52eS2AT2p/aAUHXFrxvYRflvMgD5l8aP2r1HbvMJcJowg1lqg=
+X-Alimail-AntiSpam:AC=CONTINUE;BC=0.04436657|-1;CH=green;DM=|CONTINUE|false|;DS=CONTINUE|ham_system_inform|0.0208201-0.000818836-0.978361;FP=7173170294575140602|0|0|0|0|-1|-1|-1;HT=maildocker-contentspam033024148021;MF=fangxy@xiaopeng.com;NM=1;PH=DS;RN=6;RT=6;SR=0;TI=SMTPD_---.kNLpYZ1_1797232735;
+Received: from localhost.localdomain(mailfrom:fangxy@xiaopeng.com fp:SMTPD_---.kNLpYZ1_1797232735 cluster:ay29)
+          by smtp.aliyun-inc.com;
+          Mon, 14 Dec 2026 15:18:55 +0800
+From: Fang Xieyan <fangxy@xiaopeng.com>
+To: jason.wessel@windriver.com,
+	danielt@kernel.org,
+	dianders@chromium.org
+Cc: kgdb-bugreport@lists.sourceforge.net,
+	linux-kernel@vger.kernel.org,
+	stable@vger.kernel.org
+Subject: [PATCH v2 2/2] kgdb: Fix rejection of zero-length 'M' and 'X' packets
+Date: Mon, 14 Dec 2026 15:18:52 +0800
+Message-ID: <20261214071852.78850-3-fangxy@xiaopeng.com>
+X-Mailer: git-send-email 2.50.1
+In-Reply-To: <20261214071852.78850-1-fangxy@xiaopeng.com>
+References: <20261214071852.78850-1-fangxy@xiaopeng.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -127,179 +64,97 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 8bit
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjE0MDAyOCBTYWx0ZWRfX/0Ic5g698mhd
- jJ+OBMiCRdRnA6GUEyGRnhI/Hbq0/Y66eJ7pMlb0LKVXXyz81X+bqAdPVD//I0WypiMo5hPrMlQ
- YsYUYxwqcixKYBtn0uT+EVDa/VAZQJQ=
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjE0MDAyOCBTYWx0ZWRfX3XwfE4ejHVWG
- wCZugwCPM3PIyLpS5jji4EZ8S9OGEcCwUuNpnCIvttq9KNBPK8Ee4Fu1AKN3zjMmrDtr3STqSkZ
- whYya4eKZsP/mf6XcrGM17KAMNBeUS7o+SNen0UZhatzc209Jaq37i1iWsrrmyogGeLSs+LznRo
- ZmGchoehJUwL+nPDomUoqIDBUUb85skb53MEGt778O1zIxssQdccir+Y51B/i12WIeFdR7LOVkZ
- tFFrYLnTi9u+rwk1xR7dV0hrsPHQJjpZX4eNCtjhJxZWnvfq1Y+L7HJUa6lTa8sEmAzyXAMtQlr
- NuKJdRqI0dL4FKhwx16FcARrXUU25btVlPeraXPMMap3XVz48sgyP6y2h28KTCQwJJDOdMkOe2L
- fJ3b/bmZ+im3F68N3sP91UeA5fGPLC1urxd9Fbyk5qxccvQZvfcWruiKc5R8Va0FGUAdbPJJN9V
- 3Sn9QI32c1MfaZlF85g==
-X-Proofpoint-GUID: 7Lolbc4h9j0sZw9cJYKOUnbK_bEvCX9G
-X-Authority-Analysis: v=2.4 cv=Uo72pOwB c=1 sm=1 tr=0 ts=6b1f9848 cx=c_pps
- a=wEP8DlPgTf/vqF+yE6f9lg==:117 a=JYp8KDb2vCoCEuGobkYCKw==:17
- a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10 a=s4-Qcg_JpJYA:10
- a=VkNPw1HP01LnGYTKEx00:22 a=u7WPNUs3qKkmUXheDGA7:22 a=gowsoOTTUOVcmtlkKump:22
- a=EUspDBNiAAAA:8 a=8fCLvRzxrTBRzoNViqoA:9 a=QEXdDO2ut3YA:10
- a=bBxd6f-gb0O0v-kibOvt:22
-X-Proofpoint-ORIG-GUID: 7Lolbc4h9j0sZw9cJYKOUnbK_bEvCX9G
-X-Proofpoint-Virus-Version: vendor=baseguard
- engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
- definitions=2026-12-14_01,2026-12-12_02,2025-10-01_01
-X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
- lowpriorityscore=0 adultscore=0 malwarescore=0 impostorscore=0 phishscore=0
- clxscore=1015 priorityscore=1501 suspectscore=0 spamscore=0 bulkscore=0
- classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
- reason=mlx scancount=1 engine=8.22.0-2612040000 definitions=main-2612140028
 
-The Advantech SOM-6820 routes eDP0 (EDP0_TX0/TX1 only) to a Chrontel
-CH7513 eDP-to-LVDS bridge, which feeds the LVDS port of the COMe
-connector on the SOM-DB5830 carrier board. The bridge is not described
-as a bridge node, since it is controlled over the AUX channel like an
-eDP panel and is handled by the generic edp-panel driver.
+write_mem_msg() refuses a packet whose header ends at the last received
+byte:
 
-Enable the eDP0 controller and PHY, describe the panel limited to two
-lanes at up to HBR, and add the supply regulator and the PWM backlight
-used for the LVDS panel.
+	if (ptr >= buf_end)
+		return -EINVAL;
 
-Signed-off-by: Yuanjie Yang <yuanjie.yang@oss.qualcomm.com>
+For "X0,0:" the ':' is the last byte received, so ptr reaches buf_end
+there and the check fires before the length is read. Writing zero bytes
+is a valid request, and gdb sends this packet to probe binary download
+support, so the error reply is wrong.
+
+Both branches bound the payload against (buf_end - ptr) cast to an
+unsigned long, which only holds while ptr <= buf_end, so the comparison
+stays. A header naming bytes that were never sent is still refused.
+
+Accept zero-length 'M' and 'X' packets.
+
+Reported-by: Douglas Anderson <dianders@chromium.org>
+Link: https://lore.kernel.org/all/20261207173304.21665-1-fangxy@xiaopeng.com/
+Fixes: 13962ef7021e ("kgdb: Fix buffer overflow in the 'M' and 'X' packet handlers")
+Cc: stable@vger.kernel.org
+Signed-off-by: Fang Xieyan <fangxy@xiaopeng.com>
 ---
- .../boot/dts/qcom/hamoa-advantech-som-db5830.dts   | 89 ++++++++++++++++++++++
- 1 file changed, 89 insertions(+)
 
-diff --git a/arch/arm64/boot/dts/qcom/hamoa-advantech-som-db5830.dts b/arch/arm64/boot/dts/qcom/hamoa-advantech-som-db5830.dts
-index e2c2a162c999..28c3dcafd89e 100644
---- a/arch/arm64/boot/dts/qcom/hamoa-advantech-som-db5830.dts
-+++ b/arch/arm64/boot/dts/qcom/hamoa-advantech-som-db5830.dts
-@@ -20,6 +20,15 @@ aliases {
- 		serial0 = &uart21;
- 	};
- 
-+	backlight: backlight {
-+		compatible = "pwm-backlight";
-+		pwms = <&pmk8550_pwm 0 5000000>;
-+		enable-gpios = <&pmc8380_3_gpios 4 GPIO_ACTIVE_HIGH>;
-+
-+		pinctrl-0 = <&edp_bl_en>, <&edp_bl_pwm>;
-+		pinctrl-names = "default";
-+	};
-+
- 	chosen {
- 		stdout-path = "serial0:115200n8";
- 	};
-@@ -53,6 +62,20 @@ dp1_connector_in: endpoint {
- 			};
- 		};
- 	};
-+
-+	vreg_lvds_panel: regulator-lvds-panel {
-+		compatible = "regulator-fixed";
-+
-+		regulator-name = "VLVDS_PANEL_PWR";
-+
-+		gpio = <&tlmm 70 GPIO_ACTIVE_HIGH>;
-+		enable-active-high;
-+
-+		pinctrl-0 = <&edp_reg_en>;
-+		pinctrl-names = "default";
-+
-+		regulator-boot-on;
-+	};
- };
- 
- &mdss {
-@@ -75,6 +98,44 @@ &mdss_dp1_out {
- 	link-frequencies = /bits/ 64 <1620000000 2700000000 5400000000 8100000000>;
- };
- 
-+&mdss_dp3 {
-+	/delete-property/ #sound-dai-cells;
-+
-+	pinctrl-0 = <&edp0_hpd_default>;
-+	pinctrl-names = "default";
-+
-+	status = "okay";
-+
-+	aux-bus {
-+		panel {
-+			compatible = "edp-panel";
-+
-+			backlight = <&backlight>;
-+			power-supply = <&vreg_lvds_panel>;
-+
-+			port {
-+				edp_panel_in: endpoint {
-+					remote-endpoint = <&mdss_dp3_out>;
-+				};
-+			};
-+		};
-+	};
-+};
-+
-+&mdss_dp3_out {
-+	data-lanes = <0 1>;
-+	link-frequencies = /bits/ 64 <1620000000 2700000000>;
-+
-+	remote-endpoint = <&edp_panel_in>;
-+};
-+
-+&mdss_dp3_phy {
-+	vdda-phy-supply = <&vreg_l3j_0p8>;
-+	vdda-pll-supply = <&vreg_l2j_1p2>;
-+
-+	status = "okay";
-+};
-+
- &pcie3_port0 {
- 	reset-gpios = <&tlmm 143 GPIO_ACTIVE_LOW>;
- 	wake-gpios = <&tlmm 145 GPIO_ACTIVE_LOW>;
-@@ -95,6 +156,27 @@ &pcie6a_port0 {
- 	wake-gpios = <&tlmm 154 GPIO_ACTIVE_LOW>;
- };
- 
-+&pmc8380_3_gpios {
-+	edp_bl_en: edp-bl-en-state {
-+		pins = "gpio4";
-+		function = "normal";
-+		power-source = <1>;
-+		input-disable;
-+		output-enable;
-+	};
-+};
-+
-+&pmk8550_gpios {
-+	edp_bl_pwm: edp-bl-pwm-state {
-+		pins = "gpio5";
-+		function = "func3";
-+	};
-+};
-+
-+&pmk8550_pwm {
-+	status = "okay";
-+};
-+
- &thermal_zones {
- 	gpuss-0-thermal {
- 		trips {
-@@ -162,6 +244,13 @@ trip-point0 {
- };
- 
- &tlmm {
-+	edp_reg_en: edp-reg-en-state {
-+		pins = "gpio70";
-+		function = "gpio";
-+		drive-strength = <16>;
-+		bias-disable;
-+	};
-+
- 	usb0_dp_hpd_default: usb0-dp-hpd-default-state {
- 		pins = "gpio122";
- 		function = "usb0_dp";
+Base: 292ac9b693fa0 (v7.4-rc6), on top of the patch before it.
 
+Regression, not new behaviour: before 13962ef7021e, write_mem_msg()
+compared nothing against buf_end, so "X0,0:" and "M0,0:" decoded zero
+bytes and got $OK; that commit set out to keep them valid.
+
+v1 deleted this check; Douglas Anderson asked to correct it instead, a
+static analyzer among his reasons, so it stays local rather than
+depending on remcom_in_len keeping pace with the NUL that get_packet()
+writes at buffer[count], gdbstub.c:138, which buf_end is built from at
+gdbstub.c:384.
+
+Testing, x86_64. Both images come from byte-identical .config files
+(defconfig + CONFIG_KASAN_GENERIC, CONFIG_KGDB_SERIAL_CONSOLE=y,
+CONFIG_KGDB_KDB unset), gcc 13.2.0, QEMU in TCG, BUFMAX 1024. The
+patched image's kernel/debug/gdbstub.c is blob ae493289126a, the
+post-image on this patch's index line.
+
+  image      packet                                  reply  splat
+  unpatched  "X0,0:"                                 $E22   no
+  unpatched  "M0,0:"                                 $E22   no
+  patched    "X0,0:"                                 $OK    no
+  patched    "M0,0:"                                 $OK    no
+  patched    "X<addr>,0x400:" with an 8-byte body    $E22   no
+  patched    "M<addr>,0x200:" with an 8-byte body    $E22   no
+  patched    "X<addr>,8:" no payload byte            $E22   no
+  patched    "M<addr>,8:" no payload byte            $E22   no
+  patched    "X<addr>,0x40:" 64 sent, last one 0x7d  $E22   no
+  patched    "X<addr>,0x384:" 900 well-formed bytes  $OK    no
+
+With the check corrected, a zero length fails neither branch bound, both
+decode loops test before their first read, and the flush is guarded by
+1/2. The guest resumed after every refusal. The 0x40 row declares as
+many bytes as it received, so what refuses it is the 0x7d escape read
+in kgdb_ebin2mem(), not the bound; the two no-payload rows are refused
+by that bound. The 900-byte row is what the first version of the parent
+patch rejected.
+
+Testing, gdb. That probe claim was checked against gdb 9.2 (Ubuntu
+9.2-0ubuntu1~20.04.2) and the same two images, not gdb source: writing
+back eight read bytes makes it send $Xffa000000001fc30,0:#f8, and it
+takes the same conclusion from E22 as from OK:
+
+	binary downloading supported by target
+	Support for the `X' packet is auto-detected, currently enabled.
+
+gdb only tests whether the reply is empty, so it copes either way; a
+client that reads the error code is the one that sees the defect.
+
+ kernel/debug/gdbstub.c | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/kernel/debug/gdbstub.c b/kernel/debug/gdbstub.c
+index 5612c71a4f16..ae493289126a 100644
+--- a/kernel/debug/gdbstub.c
++++ b/kernel/debug/gdbstub.c
+@@ -395,7 +395,7 @@ static int write_mem_msg(int binary)
+ 		 * ptr; 'X' decodes one byte per byte, and kgdb_ebin2mem() bounds
+ 		 * its extra 0x7d-escape reads against buf_end itself.
+ 		 */
+-		if (ptr >= buf_end)
++		if (ptr > buf_end)
+ 			return -EINVAL;
+ 
+ 		if (binary) {
 -- 
-2.43.0
+2.50.1
+
