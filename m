@@ -1,65 +1,71 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.246.84.56
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797244813;
-	b=cIdDLg22udtQMNSsQYLbFhMnJPEp3sUgjg+PM2uZT7IsLEfrku1a2h9YN5vUhbHLcZsw
-	 5FmHr0ohNrGupyCcSWsGnf5hISRw8EFvW8LTrrU/NUNLCDIyu8Kk7Vq/PTGEz4BzMCS0D
-	 iKQlbjvggBoyEEYf9sIAvGZLNiLgNF75c5XQqdjitT20dPjA93nz+a1yeZl9rMwWidfXj
-	 3SjeX4dv7FOajbGUv+kK67lHTDly3mgqEMqj/N7/KcXWRhFu6T2sn4NF0+zSRmsy+IKA8
-	 NtxjJRHSZIEKJjZL1AHtMQuVaPxUPqFVa4dnKuvRxxZJMBaM9NfwVd7ETlZamyvULSQ==
+	t=1797244809;
+	b=klAR80jsuzO1ycijTDi3uqHvjj9V04r5lfUKuwXt2fIFN6Sd3rLZG3uzZ1Apxcf1ysYD
+	 dlb1JAogmr1GbkT9xb0jgPPFU88jdYcwEny+DYx/I2j/z6wK4ZkFHUtEyY7W+4epOQ/sP
+	 xzIIJDEJMHqMilBocIr2MglVNCFZwwu2+MeGkk1pmp3+FvRk2Wa05TLl6vGWMnQcX9oQ/
+	 unW0ypq9yWhDJR6hqjlaXiaQmybm9jSc9sbVTAev3jui/wv3LILqpX/uxV4Cw3PbqgtU2
+	 RCAgojWghJ4ND0v6Gp5wU3UgC5irVphXe+4exDxemyTYdAOxlYGfbD41grKkHhzpgsw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797244813;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=UekcWuLjIo0+sfjl2Heke6iDs8Z6Xmf2RWJjsgx/5q8=;
-	b=cPGpG4WBVE6U/rgFuObBsOPO6c4BqAs+qpgd+rprtPzXU828EyXGpIPGoGLex3y/xv/7
-	 FaTq07egzqBzAFOhP21wDmSN9YzwAHoXFlfSoCFEUcgjVEtEtdnEZpvs0oUJtTyeNxSXP
-	 mwDXxNN8NjuhL5UH5NyFYFtvey+uHbdCypI6URSeR9LHWkEjwTvrsseEUxhwN01sO8+fs
-	 BjcetMqHSqRpBgw7cYG1EUWEJ3CFaWf52ffldghdnfT/HDOWcHk6bxqC6nTLA/qqZEwS1
-	 hMi7Ow65/ZkKT1fhG0foiGfD4L3pczlgnWmVJdrXGqvt9ULj8T0vuAyudB/v8B7h/hQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797244809;
+	h=DMARC-Filter:Received:Received:Received:DKIM-Signature:From:To:Cc:
+	 Subject:In-Reply-To:References:User-Agent:Date:Message-ID:
+	 MIME-Version:Content-Type:Content-Transfer-Encoding:
+	 X-Last-TLS-Session-Version;
+	bh=zibnovdKZGnYV5b7ihw1y7xTK5LDzoYmuN5/8aSTqbU=;
+	b=y1YDjYEIraSY9uDeGWgOUSfQ8WTIOEWhX3iqullHL1mLj4q0LtQ77T+QsWLhGo7Wulb1
+	 BLgEukUaVuyj6GPzdTrVjxkLWN+/7TMuEWf44AsMYQlwD9WcAEKAl7T6WpGoZrNxP83vu
+	 uc0VWf3GweXqUUCqOlCpkrUHwf3es/nGjGx5T+Q3TzpS6dvoh2T1hUH1VSd3HDLqhIYxe
+	 vKlI+cRWMd2titJO4Io6tPE8FoQUH8+14PeVFxpn+T2UIVXutQQ/6UiGRrpUSGcQ7y7JV
+	 VbULQTUm/6tAzoozdvt8xw1HFDJw7Nydzn6IQFwcK5sIMBQyApyAeKH+m31twvta03A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=kbvg3gcG;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=bootlin.com;
+	spf=pass smtp.mailfrom=bootlin.com;
+	dkim=pass header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=rFqaZ6cM;
+	arc=none smtp.remote-ip=185.246.84.56
+Received: from smtpout-02.galae.net (smtpout-02.galae.net [185.246.84.56])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5B256606A33F;
-	Mon, 14 Dec 2026 10:40:13 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AC0CC606A31D;
+	Mon, 14 Dec 2026 10:40:08 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org AC0CC606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=bootlin.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=bootlin.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=kbvg3gcG
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 99E451F00936;
-	Mon, 14 Dec 2026 10:40:10 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797244813;
-	bh=UekcWuLjIo0+sfjl2Heke6iDs8Z6Xmf2RWJjsgx/5q8=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=kbvg3gcGXszho+Pe+SOinIgn6/tkSH+0yJPFB0OqbDnvyOLNlWRf2Vx78/rfYzOlk
-	 UgypVJy/AeLkGB7AcFtJMeUNsDle4UeWGO37ub9El9EqPNx+a7GmqWiUcJkF+Rkdti
-	 DXhvnTE5WWwd4gY9GJTr3j+7YQ0BkZ6G8lF3O0xnrW9jiQZakwYmDgrFQopJbeguFM
-	 nIIHtgKAy/6mVud6bQpLFMCVmbF8Q27n28GQvz853ts6Ct2x1SXWe7+NrmWgNMJ5Q2
-	 41nB/cp8+UBtBrnKXD+v6ao1x133W1+1LEE6IVFvPtnB1iyQM1y/vAAaK3gYKJHzt9
-	 FGC8GydF/1JSg==
-Date: Mon, 14 Dec 2026 10:40:08 +0000
-From: Sudeep Holla <sudeep.holla@kernel.org>
-To: Wake Liu <wakel@google.com>,
-	Greg Kroah-Hartman <gregkh@linuxfoundation.org>
-Cc: "Rafael J . Wysocki" <rafael@kernel.org>,
-	Danilo Krummrich <dakr@kernel.org>, Johan Hovold <johan@kernel.org>,
-	Sudeep Holla <sudeep.holla@kernel.org>,
-	Yicong Yang <yangyicong@hisilicon.com>,
-	Catalin Marinas <catalin.marinas@arm.com>,
-	Dietmar Eggemann <dietmar.eggemann@arm.com>,
-	Pierre Gondois <pierre.gondois@arm.com>,
-	Jonathan Cameron <Jonathan.Cameron@huawei.com>,
-	Hanjun Guo <guohanjun@huawei.com>,
-	linux-arm-kernel@lists.infradead.org, driver-core@lists.linux.dev,
-	linux-kernel@vger.kernel.org
-Subject: Re: [PATCH] arch_topology: Always call cpu_smt_set_num_threads() at
- init
-Message-ID: <20261214-invaluable-vicugna-of-perfection-83fd4e@sudeepholla>
-References: <20261205133717.1004788-1-wakel@google.com>
- <20261207-opalescent-porcupine-of-pluck-3cfa1c@sudeepholla>
- <CAOcRiAFpLF9Y=OQTPJeDWJTnv6vMjccu8y_LAMvZojiNs3-cSA@mail.gmail.com>
+	dkim=pass (2048-bit key) header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=rFqaZ6cM
+Received: from smtpout-01.galae.net (smtpout-01.galae.net [212.83.139.233])
+	by smtpout-02.galae.net (Postfix) with ESMTPS id 3137E1A19EB;
+	Mon, 14 Dec 2026 10:40:07 +0000 (UTC)
+Received: from mail.galae.net (mail.galae.net [212.83.136.155])
+	by smtpout-01.galae.net (Postfix) with ESMTPS id F0F5060223;
+	Mon, 14 Dec 2026 10:40:06 +0000 (UTC)
+Received: from [127.0.0.1] (localhost [127.0.0.1]) by localhost (Mailerdaemon) with ESMTPSA id AFEB611ED2C68;
+	Mon, 14 Dec 2026 11:40:00 +0100 (CET)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=bootlin.com; s=dkim;
+	t=1797244806; h=from:subject:date:message-id:to:cc:mime-version:content-type:
+	 content-transfer-encoding:in-reply-to:references;
+	bh=zibnovdKZGnYV5b7ihw1y7xTK5LDzoYmuN5/8aSTqbU=;
+	b=rFqaZ6cMuRrmmjuTA717aW7eMp4L0qIMZRosIutQLKR8/oX2+XiWIr5djV2FWXIsQKQpFD
+	8Ou8G4Ob3CtAaFYDHmgE1rlpHXc2IFcbAiydnUw1H91sETyzKZJLyOP+uQxJy9mba4D5z9
+	k66RuEvTsP0Jnn5gYBNS0G2MZS8jmlL+qtq6+iccyaZoEWLZAJzbZRlOaU1eH1sq3NUnDY
+	z1yI/LSKjzV/csf56/5271s9XMYbDwlRbvhM4FaUba+M2q4JhfdnXAIKHWeLTyRALhv1a2
+	3yjKG+ifflp9Nq7i0y1TRxN6+eUK3w/3H2vqUWbO4uZedwi9TnIqyUG9HxP2kA==
+From: Miquel Raynal <miquel.raynal@bootlin.com>
+To: "Xinyu Wang" <xywang2018@pku.edu.cn>
+Cc: "Richard Weinberger" <richard@nod.at>,  "Vignesh Raghavendra"
+ <vigneshr@ti.com>,  linux-mtd@lists.infradead.org,
+  linux-kernel@vger.kernel.org,  stable@vger.kernel.org,
+  yuanfuxie@stu.pku.edu.cn
+Subject: Re: [PATCH] mtd: nand: mtk-ecc: disable the IRQ before gating the
+ clock
+In-Reply-To: <7a9fd12a.412d4.1a26a6d9c34.Coremail.xywang2018@pku.edu.cn>
+	(Xinyu Wang's message of "Sat, 12 Dec 2026 21:24:58 +0800
+	(GMT+08:00)")
+References: <7a9fd12a.412d4.1a26a6d9c34.Coremail.xywang2018@pku.edu.cn>
+User-Agent: mu4e 1.12.12; emacs 30.2
+Date: Mon, 14 Dec 2026 11:39:59 +0100
+Message-ID: <878q1sgn7k.fsf@bootlin.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -69,53 +75,20 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <CAOcRiAFpLF9Y=OQTPJeDWJTnv6vMjccu8y_LAMvZojiNs3-cSA@mail.gmail.com>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
+X-Last-TLS-Session-Version: TLSv1.3
 
-On Mon, Dec 14, 2026 at 01:20:25AM -0600, Wake Liu wrote:
-> Hi Sudeep,
->
-> On Mon, Dec 07, 2026 at 09:31:45AM +0000, Sudeep Holla wrote:
-> > I have a series of fixes that addressed a set of issues reported by
-> > sashiko [1]. Let me know they address the issue you are trying to here.
-> >
-> > [1] https://lore.kernel.org/all/20261111100331.2945297-1-sudeep.holla@kernel.org
->
-> Thanks for the pointer! Yes, your v4 series (specifically patch 3/4,
-> "arch_topology: Reset SMT state when topology is unavailable") addresses
-> the exact issue we hit on arm64 VMs without a DT cpu-map node, and your
-> series also cleans up the ACPI XArray leak and raw_capacity error path.
-> Please drop my patch in favor of yours.
->
+On 12/12/2026 at 21:24:58 +08, "Xinyu Wang" <xywang2018@pku.edu.cn> wrote:
 
-Thanks for having a look at it.
+> mtk_ecc_release() disables the ECC clock without disabling or synchronizi=
+ng
+> the interrupt that the ECC platform device requested in mtk_ecc_probe().
+> A pending ECC interrupt from the last operation can therefore run
+> mtk_ecc_irq() after the clock has been gated and read the ECC registers.
 
-> One note on urgency: I saw your follow-up asking Greg to queue this for
-> v7.5. Since this is hitting a real userspace sysfs ABI regression
-> (/sys/devices/system/cpu/smt/control returning "-1" instead of
-> "notsupported" and failing LTP sys_cpu_smt01), would it make sense to
-> queue the series for v7.4 fixes (and stable, given the Fixes tags)
-> instead of waiting for v7.5?
->
+Please group all the identical contributions in a single per-subsystem
+series.
 
-IMO it's fine as most of the fixes get backported if applicable, so merging
-it for v7.4 is not a hard requirement. We need to have it in -next for few
-days to see if it causes any regression.
-
-> One minor edge case I noticed while comparing: in init_cpu_topology(),
-> if both acpi_disabled is true and !of_have_populated_dt(),
-> parse_acpi_topology() returns 0 and parse_dt_topology() is skipped, so
-> cpu_smt_set_num_threads() would still not be called. That is unlikely on
-> real platforms and definitely shouldn't hold up v4, just mentioning it
-> in case you think it's worth a follow-up.
->
-
-Indeed, sashiko complained about that [1] but I don't want to add code to
-handle non-existent platform condition unnecessarily.
-
---
-Regards,
-Sudeep
-
-[1] https://sashiko.dev/#/bug/linux-753a4b43-692a-40e7-bad9-a1dab49763f2
+Thanks,
+Miqu=C3=A8l
