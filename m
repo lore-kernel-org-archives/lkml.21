@@ -1,99 +1,58 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.229.7
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=113.46.200.226
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797235281;
-	b=b8oIOSP8fe6uFR+wmvrq/PzzgAKPzXbDmWU+D8swklF/p+eUQqrjcJOadciLMFE2HqNb
-	 rA/9Gv0avwrUllz02SfocYdpxhKnayOfcseLHR4bzTFqs92TgLJBkPwBQU+ZT6NiY3ZHn
-	 lHUWEZBwng37A//KQEXvDgdBk1VBHenCNNYOAt8o5ngOwo35TnG0k3l6Qs4z1FiBG1m60
-	 iFCxQPOnNfpv2ar+WjhiI9Kr22B2SRafFkZxFvDIznrCKc3nrccSDqRoLQzGmhyreeDyP
-	 hpP8miJqq23WkrgFNpxnKk1iElprdMH9yz8nS+IXiOM4AV6U/UusBcYypgQm02lAIIQ==
+	t=1797235350;
+	b=xfeEvj+DH0IosZe6xCgwbSoS876OnGK2rSEE6vYBfy2n239YjKDuVqzvq3DqkOmZ1INq
+	 1jB+2tpJc7nS/5gD/o8RrlrKTCq8Tr+VQZHxYIWqTvOeZ8EPGfVlnC/SyVCF/Kv8TyRWC
+	 e1OkFjkiLBX4L2dNATof9bGqUV3v7bId64xvn04nApCvXT+9yMfqJIz4oO1Tjqaw+yG9v
+	 CMO3Y8AZZoE+nuc80lmtDlLyjLevHFWo80Y3hYGVf0JiJpCw9WQKasmzGU/LGft8c2APY
+	 4aF3ZYlOtKM2W5gNAIiVCao56Y75m2iTXkhYhYBpglUA6Fi1tV27LoqFyNCXTU4PCGg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797235281;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-Id:In-Reply-To:References:X-Mailer:
-	 MIME-Version:Content-Type:Content-Transfer-Encoding:
-	 X-Developer-Signature:X-Developer-Key;
-	bh=nLJiz7BvFcHxpllMElKmH9fKDOoqPyNww95cTY/ef44=;
-	b=hRP6GeV6CNxr9kFwQbrhvjEl5BZmEGeKbFDqqX+WAgVzMe9UmgV/XxGs93OHrh2LdRP9
-	 AR26eaun/QGwxILsrLF9CWPO+TpFr+YGjames1bqp5xvCKvM7PO1b37dpoK3L+WVtG2D8
-	 W42FoiP2sgqriNgOJ/k7OCW6NxInFMiBjFqTkt7zLpZi+gonKrCSFmY9BiwJEToyEP3ZZ
-	 oHAHBaRV/c+WBnlXucRp1HePPJSSJYgt4zCaVBFyqsvaE52Ea1umvNY3jzKhL7RHu93On
-	 Yg5pDKUzTjZmqnhWRaunqr0b4eBcxq/tGESxhkz14SOZ046CrAG0Nm9jnXPzg1a5ILw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797235350;
+	h=DMARC-Filter:dkim-signature:Received:Received:Received:Message-ID:
+	 Date:MIME-Version:User-Agent:Subject:To:References:From:In-Reply-To:
+	 Content-Type:Content-Transfer-Encoding:X-Originating-IP:
+	 X-ClientProxiedBy;
+	bh=TJqGMIH8P5S1QBsp4HS1pq34bOmpLX+4+i63zvGS9JM=;
+	b=pHPqN/twTnKdIqrGA61S8v7oU+I6EiZbI9AWuhGHW2q8o4qNoTpdFhFsxw3K6jwQHlr3
+	 webgsIJcQqkvHH4RgMjZLaSAEqAZIBgyzlI3kA/LyU94VA484uFKFcM479FkAgnH/7rEb
+	 tAnFx91eNwhkRl6w60u2C+k/iAwrqqcM9fupccV/p2rDqzgPaVYBiqsqzCle8JMy0FJt5
+	 HjoN0TMterJcVfnCgu1nc0YfDS8QC9eZ9FbQM3/YgGpy0jRXksT8mkstc4MMr77CBG/jF
+	 aATtWlMUkyevgPcNYzPFDVzAgAMuqG7gXoWd9mIxYjLnEkoczWUYeKj2+hiP2CE99Kw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=xWYNibts;
-	arc=none smtp.remote-ip=74.125.229.7
-Received: from mail-dy2-f7.google.com (mail-dy2-f7.google.com [74.125.229.7])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	dmarc=pass header.from=huawei.com;
+	spf=pass smtp.mailfrom=huawei.com;
+	dkim=pass header.d=huawei.com header.i=@huawei.com header.a=rsa-sha256 header.s=dkim header.b=UpOtJMtA;
+	arc=none smtp.remote-ip=113.46.200.226
+Received: from canpmsgout11.his.huawei.com (canpmsgout11.his.huawei.com [113.46.200.226])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2C3E8606A327
-	for <linux-kernel@vger.kernel.org>; Mon, 14 Dec 2026 08:01:21 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2C3E8606A327
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EF2FA606A31D;
+	Mon, 14 Dec 2026 08:02:28 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org EF2FA606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=huawei.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=huawei.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=xWYNibts
-Received: by mail-dy2-f7.google.com with SMTP id 5a478bee46e88-33e5ae86ff2so377967eec.0
-        for <linux-kernel@vger.kernel.org>; Mon, 14 Dec 2026 00:01:21 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797235280; x=1797840080; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:mime-version:references
-         :in-reply-to:message-id:date:subject:cc:to:from:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=nLJiz7BvFcHxpllMElKmH9fKDOoqPyNww95cTY/ef44=;
-        b=xWYNibtsnoc2zEaboIIfFpf7AYRM1HVWzRa0tiA9p/NzyvVERzaLMxVxNxdEOw9gyS
-         Eo3gzZf5uTmzArtuxVjpxhEqjw/A6X8DAKCDyDbxqi6nsYUYfrKgTNSNcGBpJNj9ibev
-         yOjqWjeS7XVhb2Uv8VazrcDezxDYWaM6FATtAb/Iy6JRcFvwdN4sMS/VAGgidDOlvCzt
-         VeX5vlIcoVWhA3+ZoCAfkSJbg/ynSlVtHIUflPAqsCMmVljUFDJ+BtmJeb2Vs2waQ6mX
-         w33qz/xto5j6CU4t9jO/UrReuMXbuALLF3I7KmxI9YjTpB2wHtiUwcI1XOO8P27SCYfd
-         dggQ==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797235280; x=1797840080;
-        h=content-transfer-encoding:content-type:mime-version:references
-         :in-reply-to:message-id:date:subject:cc:to:from:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=nLJiz7BvFcHxpllMElKmH9fKDOoqPyNww95cTY/ef44=;
-        b=pBz1NghnvDswaDNU+jvT3lN6n887NDGjFntq1HwpvPW4b5gLj5N5wnfOfGaOW1ps2/
-         tXls1yz29SrqykbeJWdvOqpvdOXy8lF77cv4gp0RQMHGI9r1rxWwNiq+9gTbbnH06n19
-         U4R6TDOymtZjOCbkRJeHH4WYJQVJNY4G48SWWzJTC1f0UcfyGYLDITY412tMAd+dHBQL
-         pGPtxybCHyNsfgMprOBiwz33fMboRwudcEp/k949m2n9gIH8asSqvVARAP44kriOnGc3
-         TiKCBTUE9PcCuYXMVGiK4nspKWBGrqo6sT2JmwUm6zMo7kJVjQDeaCjduz0du+YpoUzp
-         9+Qg==
-X-Forwarded-Encrypted: i=1; AL+hErHhhN8/UwaBm883gtqWL5Blc2tCSXf+s7tn8nKFJTO551kAsGXjuk8NgUoZSSiIlPE15y5wGvkszVqQxhU=@vger.kernel.org
-X-Gm-Message-State: APuU4Z/Zm7B5oAIPGmvFTKB4HksjAwv/mE8jPdFPTtq7YvCljJwXOJUz
-	L4sXJpkn4jol10ZbT8r9I6Sk7fpluFI8X/3MFuXUI4fywwy5tlvomAGX
-X-Gm-Gg: AZFdTZdiNLmwo43GnhZcROSZn/Ltw6keNa1QaZvkVyB26ydNJm+g6snmZyJbtRZoWSf
-	DCMmzxMw8FSddkz4yKxGPADCAoeIbo2pQxF4XMzlRj4CBaiZA9vPaHF1dQfT2qdbyYg2JLzlN3U
-	/UyCx3tpwy23NNbnIApFjx/gW/aoI0q26ZTTRTN9JnTkrpiMtoygXkzg4xKHWFpf3L3+IXlBw/P
-	6F7VcGpXKKpKhmu1tmEgLLLvWoOCr9ah/NfYJTu2Yu4sgbZMPEV+HpumdFMA1xiDhazgOdes09r
-	wK1yjl4XeVPpaINjmdzYurdcAzy40/c+uDnpMiAdxXvejmDTcJS66aDeYc2fdFT486ZMTSmLVX0
-	0Q9ltgvizTg8EccOitJJqrtyCPfPw18tph2GwUybUibMdTr7YZA3C3NfIrsddaypdNNP2pISOuU
-	H+K4EH2VTUySofBd1l4pGaeOHQEB4U1Vkl8Ax0n/GPBTsB6i6SiUx/aRqyHOFuTPs66gwdIY4Ui
-	n7CQKFcodKu1nbt05mvhr/b4CmH41XcVEDTULFncmAQk3LYJ7pKVgyqkvMh9Q3A+9B5bQG6MZs4
-	XGAjC7sr89YzyJNIVg3NGN/UMVv3cbnA6h2U50KQ3NRWZx2IvCjPujVTI1YHm8C0tBiM7rgUala
-	OmrmpTVOVuFd/NuYvNGKuehYLNMdrSNfbPCkXBR60L+EoV88jb91o
-X-Received: by 2002:a05:7300:72ce:b0:389:c077:ce9 with SMTP id 5a478bee46e88-389f6315cebmr7378193eec.10.1797235280179;
-        Mon, 14 Dec 2026 00:01:20 -0800 (PST)
-Received: from [10.54.241.192] ([108.241.87.207])
-        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-389f76ab3f0sm23375514eec.11.2026.12.14.00.01.16
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Mon, 14 Dec 2026 00:01:19 -0800 (PST)
-From: Ziqiang Xia <xiazq123666@gmail.com>
-To: Armin Wolf <W_Armin@gmx.de>, Hans de Goede <hansg@kernel.org>, 
- =?utf-8?q?Ilpo_J=C3=A4rvinen?= <ilpo.jarvinen@linux.intel.com>, 
- Guenter Roeck <linux@roeck-us.net>
-Cc: platform-driver-x86@vger.kernel.org, linux-kernel@vger.kernel.org, 
- linux-hwmon@vger.kernel.org
-Subject: Re: [PATCH v3 0/2] platform/x86: Add Emdoor Intel EWMI platform
- driver
-Date: Mon, 14 Dec 2026 00:01:14 -0800
-Message-Id: <20261214-emdoor-intel-wmi-v3-ping1-e7ee684ce5e0@gmail.com>
-In-Reply-To: <20261126-emdoor-intel-wmi-rfc-v3-0-7dfbb70f04a9@gmail.com>
-References: <20261126-emdoor-intel-wmi-rfc-v3-0-7dfbb70f04a9@gmail.com>
-X-Mailer: b4 0.16.0
+	dkim=pass (1024-bit key) header.d=huawei.com header.i=@huawei.com header.a=rsa-sha256 header.s=dkim header.b=UpOtJMtA
+dkim-signature: v=1; a=rsa-sha256; d=huawei.com; s=dkim;
+	c=relaxed/relaxed; q=dns/txt;
+	h=From;
+	bh=TJqGMIH8P5S1QBsp4HS1pq34bOmpLX+4+i63zvGS9JM=;
+	b=UpOtJMtAbcM/U6XELUHj/U4D0d7FooqRLL2xH7PsXumb1Kug5Fh5294K4UpCoIybVlibaGqvf
+	FsLZeOLZL2ldCXcN5fHUAK9AaSjWucco191c6Cz+dhKYrFTxJymEvBpfGmJoXPMpngj801XPKoM
+	0LjEwtDGeyHCxCoN5q2upww=
+Received: from mail.maildlp.com (unknown [172.19.163.214])
+	by canpmsgout11.his.huawei.com (SkyGuard) with ESMTPS id 4jnt0J2xFSzKm6C;
+	Mon, 14 Dec 2026 16:00:48 +0800 (CST)
+Received: from kwepemk200008.china.huawei.com (unknown [7.202.194.74])
+	by mail.maildlp.com (Postfix) with ESMTPS id D5D8C4057C;
+	Mon, 14 Dec 2026 16:02:20 +0800 (CST)
+Received: from [10.67.110.68] (10.67.110.68) by kwepemk200008.china.huawei.com
+ (7.202.194.74) with Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.2.2562.56; Mon, 14 Dec
+ 2026 16:02:18 +0800
+Message-ID: <300fb448-88cb-48c3-b058-41fd7ef48d9e@huawei.com>
+Date: Mon, 14 Dec 2026 16:02:17 +0800
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -103,20 +62,238 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1797235276; l=121;
- i=xiazq123666@gmail.com; s=20261113; h=from:subject:message-id;
- bh=nLJiz7BvFcHxpllMElKmH9fKDOoqPyNww95cTY/ef44=;
- b=wxLtN9g5untrJ+U/MOFop95fLmmxuCKgP7ZQk6d7USgOTSCg6l3nr15Q80h5t76WxiUZEzMXR
- ZM7fIuqhXx2AH07aYm756mGkGTIfH1N+4VhEUtdKVrqFFYHUuA20pFI
-X-Developer-Key: i=xiazq123666@gmail.com; a=ed25519;
- pk=mrJQOUoyemvqamFAwqXZF59Z8eZnI11ZI+BEtDNxq7Q=
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH v9 04/11] LoongArch: kexec_file: Load the other segments
+ with common helpers
+To: <catalin.marinas@arm.com>, <will@kernel.org>, <mark.rutland@arm.com>,
+	<chenhuacai@kernel.org>, <kernel@xen0n.name>, <maddy@linux.ibm.com>,
+	<mpe@ellerman.id.au>, <npiggin@gmail.com>, <chleroy@kernel.org>,
+	<ritesh.list@gmail.com>, <sshegde@linux.ibm.com>, <pjw@kernel.org>,
+	<palmer@dabbelt.com>, <aou@eecs.berkeley.edu>, <alex@ghiti.fr>,
+	<tglx@kernel.org>, <mingo@redhat.com>, <bp@alien8.de>,
+	<dave.hansen@linux.intel.com>, <hpa@zytor.com>, <robh@kernel.org>,
+	<saravanak@kernel.org>, <akpm@linux-foundation.org>, <baoquan.he@linux.dev>,
+	<rppt@kernel.org>, <pasha.tatashin@soleen.com>, <pratyush@kernel.org>,
+	<ben@cressey.dev>, <leitao@debian.org>, <mpilaniy@redhat.com>,
+	<yeoreum.yun@arm.com>, <coiby.xu@gmail.com>, <Yeking@Red54.com>,
+	<prudo@redhat.com>, <bradley.morgan@linux.dev>, <sourabhjain@linux.ibm.com>,
+	<blum@kernel.org>, <hbathini@linux.ibm.com>, <qirui.001@bytedance.com>,
+	<hui.wang@canonical.com>, <sohammetha01@gmail.com>, <guoren@kernel.org>,
+	<gaohan@iscas.ac.cn>, <ionut.nechita@windriver.com>,
+	<vishal.l.verma@intel.com>, <seanjc@google.com>, <ardb@kernel.org>,
+	<arnd@arndb.de>, <tzimmermann@suse.de>, <kas@kernel.org>,
+	<rick.p.edgecombe@intel.com>, <mhklinux@outlook.com>, <piliu@redhat.com>,
+	<shradhagupta@linux.microsoft.com>, <thuth@redhat.com>,
+	<ebiggers@kernel.org>, <me@linux.beauty>, <mclapinski@google.com>,
+	<graf@amazon.com>, <tangyouling@kylinos.cn>, <x86@kernel.org>,
+	<linux-arm-kernel@lists.infradead.org>, <loongarch@lists.linux.dev>,
+	<linuxppc-dev@lists.ozlabs.org>, <linux-riscv@lists.infradead.org>,
+	<linux-kernel@vger.kernel.org>, <devicetree@vger.kernel.org>,
+	<kexec@lists.infradead.org>
+References: <20261127100925.3019877-1-ruanjinjie@huawei.com>
+ <20261127100925.3019877-5-ruanjinjie@huawei.com>
+From: Jinjie Ruan <ruanjinjie@huawei.com>
+In-Reply-To: <20261127100925.3019877-5-ruanjinjie@huawei.com>
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: 8bit
+X-ClientProxiedBy: kwepems200001.china.huawei.com (7.221.188.67) To
+ kwepemk200008.china.huawei.com (7.202.194.74)
 
-Hi all,
 
-Gentle ping on this v3 series; please let me know if any further changes are needed.
+
+在 2026/11/27 18:09, Jinjie Ruan 写道:
+> Use the common segment helpers to load the elf core header and the initrd
+> instead of open coding them. The initrd and the command line come from
+> the image.
+> 
+> Cc: Huacai Chen <chenhuacai@kernel.org>
+> Cc: Andrew Morton <akpm@linux-foundation.org>
+> Cc: Baoquan He <baoquan.he@linux.dev>
+> Cc: Mike Rapoport <rppt@kernel.org>
+> Signed-off-by: Jinjie Ruan <ruanjinjie@huawei.com>
+> ---
+
+Hi Huacai, Xuerui,
+
+Do you agree with this rework? As Mike pointed out, your acked-by and
+reviewed-by are very much needed.
 
 Thanks,
-Ziqiang Xia
+Jinjie
+
+
+>  arch/loongarch/include/asm/kexec.h         |  3 +-
+>  arch/loongarch/kernel/kexec_efi.c          |  3 +-
+>  arch/loongarch/kernel/kexec_elf.c          |  3 +-
+>  arch/loongarch/kernel/machine_kexec_file.c | 71 +++++++---------------
+>  4 files changed, 25 insertions(+), 55 deletions(-)
+> 
+> diff --git a/arch/loongarch/include/asm/kexec.h b/arch/loongarch/include/asm/kexec.h
+> index 6be136e9f0a0..b000e97c95f6 100644
+> --- a/arch/loongarch/include/asm/kexec.h
+> +++ b/arch/loongarch/include/asm/kexec.h
+> @@ -51,8 +51,7 @@ int arch_kimage_file_post_load_cleanup(struct kimage *image);
+>  #define arch_kimage_file_post_load_cleanup arch_kimage_file_post_load_cleanup
+>  
+>  extern int load_other_segments(struct kimage *image,
+> -		unsigned long kernel_load_addr, unsigned long kernel_size,
+> -		char *initrd, unsigned long initrd_len, char *cmdline, unsigned long cmdline_len);
+> +		unsigned long kernel_load_addr, unsigned long kernel_size);
+>  #endif
+>  
+>  typedef void (*do_kexec_t)(unsigned long efi_boot,
+> diff --git a/arch/loongarch/kernel/kexec_efi.c b/arch/loongarch/kernel/kexec_efi.c
+> index 28a1d0420ba3..4824c47907ac 100644
+> --- a/arch/loongarch/kernel/kexec_efi.c
+> +++ b/arch/loongarch/kernel/kexec_efi.c
+> @@ -77,8 +77,7 @@ static void *efi_kexec_load(struct kimage *image,
+>  		/* Try to load additional data */
+>  		kernel_segment = &image->segment[kernel_segment_number];
+>  		ret = load_other_segments(image, kernel_segment->mem,
+> -					  kernel_segment->memsz, initrd,
+> -					  initrd_len, cmdline, cmdline_len);
+> +					  kernel_segment->memsz);
+>  		if (!ret)
+>  			break;
+>  
+> diff --git a/arch/loongarch/kernel/kexec_elf.c b/arch/loongarch/kernel/kexec_elf.c
+> index 1b6b64744c7f..6fda49de330f 100644
+> --- a/arch/loongarch/kernel/kexec_elf.c
+> +++ b/arch/loongarch/kernel/kexec_elf.c
+> @@ -83,8 +83,7 @@ static void *elf_kexec_load(struct kimage *image,
+>  
+>  	/* Load additional data */
+>  	kernel_segment = &image->segment[kernel_segment_number];
+> -	ret = load_other_segments(image, kernel_segment->mem, kernel_segment->memsz,
+> -				  initrd, initrd_len, cmdline, cmdline_len);
+> +	ret = load_other_segments(image, kernel_segment->mem, kernel_segment->memsz);
+>  	if (ret < 0)
+>  		goto out;
+>  
+> diff --git a/arch/loongarch/kernel/machine_kexec_file.c b/arch/loongarch/kernel/machine_kexec_file.c
+> index f16d9ab14726..00940f20b45e 100644
+> --- a/arch/loongarch/kernel/machine_kexec_file.c
+> +++ b/arch/loongarch/kernel/machine_kexec_file.c
+> @@ -115,19 +115,20 @@ static void cmdline_add_elfcorehdr(struct kimage *image, unsigned long *cmdline_
+>   * locations, this function will undo changes to the image and return non zero.
+>   */
+>  int load_other_segments(struct kimage *image,
+> -			unsigned long kernel_load_addr, unsigned long kernel_size,
+> -			char *initrd, unsigned long initrd_len, char *cmdline, unsigned long cmdline_len)
+> +			unsigned long kernel_load_addr, unsigned long kernel_size)
+>  {
+> -	int ret = 0;
+> +	struct kexec_buf kbuf = {
+> +		.image = image,
+> +		/* Don't allocate anything below the kernel */
+> +		.buf_min = kernel_load_addr + kernel_size,
+> +		.buf_max = ULONG_MAX,
+> +	};
+>  	unsigned long cmdline_tmplen = 0;
+>  	unsigned long initrd_load_addr = 0;
+>  	unsigned long orig_segments = image->nr_segments;
+> +	char *cmdline = image->cmdline_buf;
+>  	char *modified_cmdline = NULL;
+> -	struct kexec_buf kbuf = {};
+> -
+> -	kbuf.image = image;
+> -	/* Don't allocate anything below the kernel */
+> -	kbuf.buf_min = kernel_load_addr + kernel_size;
+> +	int ret = 0;
+>  
+>  	modified_cmdline = kzalloc(COMMAND_LINE_SIZE, GFP_KERNEL);
+>  	if (!modified_cmdline)
+> @@ -140,79 +141,51 @@ int load_other_segments(struct kimage *image,
+>  #ifdef CONFIG_CRASH_DUMP
+>  	/* Load elf core header */
+>  	if (image->type == KEXEC_TYPE_CRASH) {
+> -		void *headers;
+> -		unsigned long headers_sz;
+> -
+> -		ret = crash_prepare_headers(true, &headers, &headers_sz, NULL);
+> -		if (ret < 0) {
+> -			pr_err("Preparing elf core header failed\n");
+> +		ret = kexec_prepare_elf_core_header(image, true, NULL);
+> +		if (ret)
+>  			goto out_err;
+> -		}
+>  
+> -		kbuf.buffer = headers;
+> -		kbuf.bufsz = headers_sz;
+> -		kbuf.mem = KEXEC_BUF_MEM_UNKNOWN;
+> -		kbuf.memsz = headers_sz;
+>  		kbuf.buf_align = SZ_64K; /* largest supported page size */
+> -		kbuf.buf_max = ULONG_MAX;
+>  		kbuf.top_down = true;
+> +		kbuf.memsz = image->elf_headers_sz;
+>  
+> -		ret = kexec_add_buffer(&kbuf);
+> -		if (ret < 0) {
+> -			vfree(headers);
+> +		ret = kexec_add_elf_core_header(image, &kbuf);
+> +		if (ret)
+>  			goto out_err;
+> -		}
+> -
+> -		if (unlikely(image->elf_headers))
+> -			vfree(image->elf_headers);
+> -
+> -		image->elf_headers = headers;
+> -		image->elf_load_addr = kbuf.mem;
+> -		image->elf_headers_sz = headers_sz;
+> -
+> -		kexec_dprintk("Loaded elf core header at 0x%lx bufsz=0x%lx memsz=0x%lx\n",
+> -			      image->elf_load_addr, kbuf.bufsz, kbuf.memsz);
+>  
+>  		/* Add the mem=size@start parameter to the command line */
+>  		cmdline_add_mem(&cmdline_tmplen, modified_cmdline);
+>  
+>  		/* Add the elfcorehdr=size@start parameter to the command line */
+> -		cmdline_add_elfcorehdr(image, &cmdline_tmplen, modified_cmdline, headers_sz);
+> +		cmdline_add_elfcorehdr(image, &cmdline_tmplen, modified_cmdline,
+> +				       image->elf_headers_sz);
+>  	}
+>  #endif
+>  
+>  	/* Load initrd */
+> -	if (initrd) {
+> -		kbuf.buffer = initrd;
+> -		kbuf.bufsz = initrd_len;
+> -		kbuf.mem = KEXEC_BUF_MEM_UNKNOWN;
+> -		kbuf.memsz = initrd_len;
+> +	if (image->initrd_buf) {
+>  		kbuf.buf_align = 0;
+>  		/* within 1GB-aligned window of up to 32GB in size */
+>  		kbuf.buf_max = round_down(kernel_load_addr, SZ_1G) + (unsigned long)SZ_1G * 32;
+>  		kbuf.top_down = false;
+>  
+> -		ret = kexec_add_buffer(&kbuf);
+> -		if (ret < 0)
+> +		ret = kexec_add_initrd(image, &kbuf);
+> +		if (ret)
+>  			goto out_err;
+>  		initrd_load_addr = kbuf.mem;
+>  
+> -		kexec_dprintk("Loaded initrd at 0x%lx bufsz=0x%lx memsz=0x%lx\n",
+> -			      initrd_load_addr, kbuf.bufsz, kbuf.memsz);
+> -
+>  		/* Add the initrd=start,size parameter to the command line */
+>  		cmdline_add_initrd(image, &cmdline_tmplen, modified_cmdline, initrd_load_addr);
+>  	}
+>  
+> -	if (cmdline_len + cmdline_tmplen > COMMAND_LINE_SIZE) {
+> +	if (image->cmdline_buf_len + cmdline_tmplen > COMMAND_LINE_SIZE) {
+>  		pr_err("Appending command line exceeds COMMAND_LINE_SIZE\n");
+>  		ret = -EINVAL;
+>  		goto out_err;
+>  	}
+>  
+> -	memcpy(modified_cmdline + cmdline_tmplen, cmdline, cmdline_len);
+> -	cmdline = modified_cmdline;
+> -	image->arch.cmdline_ptr = (unsigned long)cmdline;
+> +	memcpy(modified_cmdline + cmdline_tmplen, cmdline, image->cmdline_buf_len);
+> +	image->arch.cmdline_ptr = (unsigned long)modified_cmdline;
+>  
+>  	return 0;
+>  
 
