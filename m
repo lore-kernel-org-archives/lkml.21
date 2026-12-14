@@ -1,69 +1,54 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=91.218.175.249
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
 	t=1797239282;
-	b=YAWZBCDHLIc6IJqAbTNc6XU5akiqkX9G63i6jfrihqGQDHj6ZdOd6EFpEYoydkBxrpGX
-	 KruiOnkzotkVxZYbyVknNmvNmy8sU3KJKMhts2WnMWRr41oW7lEj7JHmA6Yz24qDEDOa/
-	 lRS9TYcK3CrKr4DB5J+IvVSazOCa+9vM3lKjLchKxkDAADsaai9X/WWmscHHPSetX5S6Q
-	 HMw6mrvMC+SXsmQWK3uYVtXFqj0FZiGIfnAY43zyB6UZ21eSeHQl6QTd0j6Qqsw/r6Zwq
-	 YOYdWdhNVKjGr1YCn58OcbN4BnNW07LPloeJ3vEmzxW2v80N1sYdeQ5zIvS47Si537w==
+	b=UDj0I8XKBldEBhTfUPvcbbaaHCko0dr6AC6i2LetBCefxHIru0veWdQ+UmY5ZzD7Ev31
+	 Oj0AE9yfghJfLHkJZL3nMrCPGEP399GV8tPMEEEO873+nzWIsvaJTSQ4Ss4we8pZRtbAx
+	 7ESgbxyll0AKJkGLd2KhSnfzqL4sJkIqqSUctQy3Ih1U2W1RoR/Qq5+/tyzlNNgnUL9QD
+	 h6ruCuIno2Q8hBPGuLn+8e3NdOTsCuwG4SmN2XCaP6SOiekUQXBrialChS2K6grqoiGeU
+	 ZGGqVcmUDfgqckfr+XHwqpV2LlyRAl+ULENeA9OpNIRipEEhk9FQXUuqTD2tD8dxKTg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
 	a=rsa-sha256; c=relaxed/relaxed; t=1797239282;
-	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
-	 X-Mizu-Trace-ID:X-Migadu-Flow:Date:From:To:Cc:Subject:Message-ID:
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
 	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=kTFl0rY9vLnprEFnn8l9zZy5uPniMsk/yf+BxQqhfYo=;
-	b=3qmS75x1qBs7osLR9l7TG1ngpDMUlheGHje3x54tJwQ64tDU7Gw6KzvfuV6TpWUn4pfM
-	 9GjQUot5HiXjVmv8lljqZqS5bf/Dy61GFlS+Xe1een8+HwwYYfzw646NtioIeeBzkcoAa
-	 nchUnRgJAc7Dx5qHcea5soHWVu2nbczzH6bquxUWaybTqCFWewEysJouEpFoRFDroXINf
-	 ZOcqxae9NT5nKk4NQH/suUyTQtZLk3R3WoO82/R8wWc93opduNYaWS4mxGbV58FGf1OCX
-	 hXRCB+8NPNxujjE8Oh93sGMK7OiAw2YyzfMsl9Rkqx8d4BsFDisUqWMAPotyCItkJ3w==
+	bh=H7NvCY5/pxNpTJSWlHpU/Rb23pDxL4By5dKCuOuvVLU=;
+	b=yufdWmWoaTdf4dctsXRcjVEyVfWqNGqcnk1f0k+VnlZUvqPHuZ4AruweLH0BVXQ2p1c0
+	 Nqvc13cmaoGbAyKByu18gNGeaGptj8h+eDPRBgyC/jmPOrG3OgFSRulw2VjFi4RNaXxoa
+	 g6IBZsGQnEh2tOYK0FdpnDJVRKQHlUznK/gINh9DjIB/gcxJZq1NWlRjU88zsL1QNulJu
+	 p6G93AChC+pPt8U/06aHoqWbxKEu7WnjAnQeTxBinIVglmZBVOEWLtqAw0tr7qBH2o+qZ
+	 hK/kBYxFA1CMAXx91VV4y+hmZrNd7Ym2M07puP5BI0Py9tN5Th7IM7KAX7xiefP894A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.dev;
-	spf=pass smtp.mailfrom=linux.dev;
-	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=O8fDHFW6;
-	arc=none smtp.remote-ip=91.218.175.249
-Received: from mta0.migadu.com (out-249.mta0.migadu.com [91.218.175.249])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=of2GmEJm;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5F2EB6070439
-	for <linux-kernel@vger.kernel.org>; Mon, 14 Dec 2026 09:08:01 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5F2EB6070439
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C7D546072382;
+	Mon, 14 Dec 2026 09:08:02 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=O8fDHFW6
-X-Envelope-To: linux-kernel@vger.kernel.org
-DKIM-Signature: a=rsa-sha256; bh=TI7gmIyxhWICaE/3y1sDg3tKURJPX1qBB8kJpJAWB0A=;
- c=simple/simple; d=linux.dev;
- h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
- t=1797239279; v=1; x=1797844079;
- b=O8fDHFW67g4fLIhTm5hfZvFJaEUCP7HmmBS4emj1U8fJ6nDBROEprpOU3zbs2G9xsjhQfmmW
- 9CAcmJNOKtfl9kyV4lAk9TngpCU2zLAOOe08ky+ODEYFPXXh2G7v+ter7t++fZdHcUioe4URU+j
- OVhQFt31KbET5q1sldeJ6cek=
-X-Envelope-To: linux-kernel@vger.kernel.org
-Received: by smtp.migadu.com with ESMTPS id 1001adcd8b9e88b0;
-	Mon, 14 Dec 2026 09:07:59 +0000
-X-Mizu-Trace-ID: 1001adcd8b9e88b0
-X-Migadu-Flow: FLOW_OUT
-Date: Mon, 14 Dec 2026 10:07:56 +0100
-From: Richard Leitner <richard.leitner@linux.dev>
-To: Mathieu Poirier <mathieu.poirier@linaro.org>
-Cc: Peng Fan <peng.fan@oss.nxp.com>, 
-	Bjorn Andersson <andersson@kernel.org>, Frank Li <Frank.Li@nxp.com>, 
-	Sascha Hauer <s.hauer@pengutronix.de>, Pengutronix Kernel Team <kernel@pengutronix.de>, 
-	Fabio Estevam <festevam@gmail.com>, Peng Fan <peng.fan@nxp.com>, linux-remoteproc@vger.kernel.org, 
-	Lee Jones <lee@kernel.org>, imx@lists.linux.dev, linux-arm-kernel@lists.infradead.org, 
-	linux-kernel@vger.kernel.org, weinshec@holodeck2.de, stable@vger.kernel.org, 
-	richard.leitner@linux.dev
-Subject: Re: [PATCH] remoteproc: imx_rproc: revert channel freeing order in
- imx_rproc_free_mbox
-Message-ID: <ax-xZk8uih_LITbm@bombadil>
-References: <20261110-imx-rproc-free-mbox-v1-1-3e33ff98570d@linux.dev>
- <avMgJNyGez2Eyr3a@nxa18884-linux-1.ap.freescale.net>
- <awPmc_4VFkcpW0C_@bombadil>
- <CANLsYkx=M_TXN10qAcQC0be065TYnzfOae6E8ss-9DTj9MzogA@mail.gmail.com>
- <awaAMLAk8HJz9T7W@bombadil>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=of2GmEJm
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id E29121F02831;
+	Mon, 14 Dec 2026 09:08:01 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797239282;
+	bh=H7NvCY5/pxNpTJSWlHpU/Rb23pDxL4By5dKCuOuvVLU=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=of2GmEJmquUf23zE//9HI/SHSmhtRxN25vZgbKYLOosXjdYCgxJue6C8WLfQC0gbF
+	 ZW1TIjJpHFaeLBelUudMgFNIVmYQsmdJUo4rpeSrpPoHVCIX8J4Og0Z0FHwH74vLNP
+	 zLLY+jeUSwvTG/nAn6pnirBMFM+a7KyRllJElC6rZN6sR+TD+pwxJkxqkXOFBKO8Al
+	 saubw5HXv/HydQ4cNy0fVAxNwylZ1w4+WpKGVwmfv/HywcpE+fwqHdKvFGRKBJQ9aA
+	 Dw1QkbD7miKoLjNLBrNamuw/yPgd8kNYc4ER3FaoLETN1Tjgsooz7SQ4DVqJ0/YRGt
+	 drFa4ClPnRXtg==
+Date: Mon, 14 Dec 2026 10:07:59 +0100
+From: Krzysztof Kozlowski <krzk@kernel.org>
+To: Hao Jiang <haojiang@stu.pku.edu.cn>
+Cc: linux-media@vger.kernel.org, 
+	Jacopo Mondi <jacopo.mondi@ideasonboard.com>, Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>, 
+	Mauro Carvalho Chehab <mchehab@kernel.org>, linux-kernel@vger.kernel.org, 
+	Daniel Scally <dan.scally@ideasonboard.com>
+Subject: Re: [PATCH] media: rzv2h-ivc: free the IRQ in remove()
+Message-ID: <20261214-optimal-manatee-of-will-db2ecb@quoll>
+References: <20261212092523.2751465-1-haojiang@stu.pku.edu.cn>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -75,106 +60,116 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset=utf-8
 Content-Disposition: inline
-In-Reply-To: <awaAMLAk8HJz9T7W@bombadil>
+In-Reply-To: <20261212092523.2751465-1-haojiang@stu.pku.edu.cn>
 
-Hi
 
-Just a friendly reminder for this fix. Maybe we could still fit it in the 7.4
-release?
+On Sat, 12 Dec 2026 17:25:23 +0800, Hao Jiang wrote:
+> rzv2h_ivc_remove() tears the device down without freeing the interrupt
+> requested by rzv2h_ivc_runtime_resume().  The handler is normally
+> released by rzv2h_ivc_runtime_suspend(), which runs from an autosuspend
+> or from the runtime PM cleanup registered with devm_pm_runtime_enable().
+> That cleanup is pm_runtime_disable_action(): it first calls
+> pm_runtime_dont_use_autosuspend(), which goes through update_autosuspend()
+> -> rpm_idle() -> rpm_suspend() and can therefore power the device down
+> synchronously, and only then calls pm_runtime_disable().  Since
+> pm_runtime_autosuspend_expiration() returns 0 once use_autosuspend has
+> been cleared, that path enters rzv2h_ivc_runtime_suspend() and releases
+> the IRQ after remove() has returned.  It does so only while the device
+> has no runtime PM usage references left, however.
+> 
+> When the device is still in use at unbind time, for example while a V4L2
+> streaming call holds a pm_runtime_resume_and_get() reference, the usage
+> counter is non-zero and the devres rpm_idle() does not suspend.  remove()
+> then returns with the handler still registered, and the devres cleanup
+> that follows unmaps the MMIO region, frees the rzv2h_ivc structure and
+> clears the device drvdata, leaving the IRQ action pointing at a detached
+> device.
+> 
+> An interrupt delivered in that window enters rzv2h_ivc_isr() with the
+> device pointer as context.  dev_get_drvdata() then returns NULL and the
+> first statement of the handler, guard(spinlock)(&ivc->spinlock),
+> dereferences a NULL-plus-offset address.
+> 
+> The fault below was reproduced on Linux 7.4-rc6 (292ac9b693fa) and on
+> current mainline (07aa4b02beee) with the unmodified rzv2h-ivc module.
+> 
+> Release the IRQ in rzv2h_ivc_remove() before the video device and the
+> subdevice are destroyed, exactly once, and serialize the release
+> against the runtime PM callbacks: they can run concurrently with
+> remove() and both paths call free_irq().
+> 
+> Track with ivc->irq_requested whether the handler is currently
+> registered, and protect that state with a dedicated mutex.  It is set
+> after request_irq() succeeds in rzv2h_ivc_runtime_resume() and cleared
+> after every free_irq().  remove() and rzv2h_ivc_runtime_suspend()
+> release the handler through the same helper under that mutex, so
+> whichever path runs first frees it and the other one leaves it alone.
+> remove() sets ivc->removing under the mutex before it drops the
+> handler, and rzv2h_ivc_runtime_resume() returns early instead of
+> requesting the IRQ again once removing is set.  The runtime PM cleanup
+> can still power the device down afterwards, and free_irq() also waits
+> for a running handler.
+> 
+> Fixes: f0b3984d821b ("media: platform: Add Renesas Input Video Control block driver")
+> Reported-by: Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>
+> Signed-off-by: Hao Jiang <haojiang@stu.pku.edu.cn>
+> ---
+> Tested in QEMU on Linux 7.4-rc6 (292ac9b693fa) with CONFIG_KASAN=y,
+> CONFIG_DEBUG_SHIRQ=y and CONFIG_PROVE_LOCKING=y.  Without the patch the
+> fault reproduces in 3/3 runs.  With the patch it does not appear in 2/2
+> runs of the original unbind-while-in-use reproduction, in 2/2 runs of a
+> variant that runtime-suspends the device before unbinding, in 1/1 run of
+> a variant that pins the device suspended with runtime PM disabled, nor
+> in 10/10 cycles of a bind/unbind stress test that races a concurrent
+> runtime_suspend() against remove().  No attempt to release the IRQ twice
+> is logged, and the driver's line is gone from /proc/interrupts after
+> unbind.  The change applies unchanged to current mainline
+> (07aa4b02beee), where the driver is identical.  A reproducer is
+> available privately on request.
+> 
+> [   10.964660] Oops: general protection fault, probably for non-canonical address 0xdffffc00000001ac: 0000 [#1] SMP KASAN NOPTI
+> [   10.969754] KASAN: null-ptr-deref in range [0x0000000000000d60-0x0000000000000d67]
+> [   10.988864] Call Trace:
+> [   10.989536]  __kasan_check_byte+0x14/0x50
+> [   10.990129]  lock_acquire+0x106/0x2f0
+> [   10.990622]  _raw_spin_lock+0x2c/0x40
+> [   10.991513]  rzv2h_ivc_isr+0x26/0x70 [rzv2h_ivc]
+> [   10.992548]  __handle_irq_event_percpu+0x110/0x430
+> [   10.993521]  handle_irq_event+0x54/0xc0
+> [   10.993915]  handle_simple_irq+0xda/0x100
+> [   10.994711]  generic_handle_irq_safe+0x47/0x60
+> 
+>  drivers/media/platform/renesas/rzv2h-ivc/rzv2h-ivc-dev.c | 38 ++++++++++++++++++++++--
+>  drivers/media/platform/renesas/rzv2h-ivc/rzv2h-ivc.h     |  3 ++
+>  2 files changed, 39 insertions(+), 2 deletions(-)
 
-Or is there something still blocking this to get merged?
+You sent multiple independent patches, to multiple independent
+subsystems. The amount of these patches clearly suggest this was
+AI generated and most likely not tested.
 
-Thanks & regards;rl
+More importantly, you sent all this work without properly organizing
+relevant patches into patchsets. This makes reviewing difficult
+and might cause multiple reviewers to address the same issue.
+Replying to the entire set is impossible and requires handling each
+patch independently, instead of applying or discarding the set.
+Maintainers also won't see the bigger picture of your work. Quite
+worrying.
 
-On Wed, Nov 25, 2026 at 07:32:58AM +0100, Richard Leitner wrote:
-> On Mon, Nov 23, 2026 at 08:11:04AM -0600, Mathieu Poirier wrote:
-> > On Mon, 23 Nov 2026 at 01:09, Richard Leitner <richard.leitner@linux.dev> wrote:
-> > >
-> > > On Tue, Nov 10, 2026 at 09:46:12PM +0800, Peng Fan wrote:
-> > > > On Tue, Nov 10, 2026 at 01:29:08PM +0100, Richard Leitner wrote:
-> > > > >The imx_rproc driver is affected by a race condition in the shutdown
-> > > > >ordering in imx_rproc_free_mbox(). A received message might cause a
-> > > > >virtqueue_kick resulting in tx_ch access. When imx_rproc_free_mbox() is
-> > > > >triggered between the if (!priv->tx_ch) check and the mbox_send_message()
-> > > > >call in the imx_rproc_kick() function the mbox_send_message() then tries
-> > > > >to dereference a NULL pointer on the tx_ch (as seen in the call trace
-> > > > >below).
-> > > > >
-> > > > >Therefore fix this behaviour by first freeing the rx channel, so no new
-> > > > >messages are received and therefore no kicking on tx_ch can happen.
-> > > > >Afterwards release the tx channel.
-> > > > >
-> > > > >This problem was encountered on a fleet of i.MX8MP devices on about 1 in
-> > > > >500 system shutdowns, resulting in Oops below. This Oops was recorded
-> > > > >from a v7.3.0 kernel before the work-queue removal.
-> > > > >
-> > > > >    remoteproc remoteproc0: stopped remote processor imx8mp-cm7
-> > > > >    Unable to handle kernel NULL pointer dereference at virtual address 0000000000000008
-> > > > >    Internal error: Oops: 0000000096000004 [#1]  SMP
-> > > > >    CPU: 0 UID: 0 PID: 32710 Comm: kworker/0:1 Not tainted 7.3.0-XXX #1 PREEMPT
-> > > > >    Hardware name: XXX (DT)
-> > > > >    Workqueue: imx8mp-cm7 imx_rproc_vq_work [imx_rproc]
-> > > > >    pstate: 40000005 (nZcv daif -PAN -UAO -TCO -DIT -SSBS BTYPE=--)
-> > > > >    pc : mbox_send_message+0x8c/0x178
-> > > > >    lr : mbox_send_message+0x88/0x178
-> > > > >    sp : ffff8000897f3b70
-> > > > >    x29: ffff8000897f3b70 x28: ffff80007a07b248 x27: ffff0000d90e1a20
-> > > > >    x26: ffff80007a07b328 x25: ffff0000c1d31300 x24: ffff0000d90e1a40
-> > > > >    x23: 0000000000000001 x22: 0000000000000005 x21: ffff8000897f3ba4
-> > > > >    x20: 000000000000000b x19: ffff0000c1b24240 x18: 0000000000000000
-> > > > >    x17: ffff80006a453000 x16: ffff800081ac8000 x15: 0000000000000000
-> > > > >    x14: 0000000000000040 x13: 0000000000000228 x12: ffff0000c115a3e8
-> > > > >    x11: 0000000000000000 x10: 0000000000000001 x9 : ffff800080cd6570
-> > > > >    x8 : ffff8000897f3ba0 x7 : 0000000000000002 x6 : 0000000000000000
-> > > > >    x5 : 000000000000000c x4 : 0000000004400000 x3 : 0000000000000000
-> > > > >    x2 : 0000000000000000 x1 : ffff0000cb268000 x0 : 0000000000000000
-> > > > >    Call trace:
-> > > > >     mbox_send_message+0x8c/0x178 (P)
-> > > > >     imx_rproc_kick+0x50/0xc0 [imx_rproc]
-> > > > >     rproc_virtio_notify+0x3c/0xa0
-> > > > >     virtqueue_kick+0x4c/0x68
-> > > > >     rpmsg_recv_done+0x224/0x658 [virtio_rpmsg_bus]
-> > > > >     vring_interrupt+0xbc/0x158
-> > > > >     rproc_vq_interrupt+0x40/0xb0
-> > > > >     imx_rproc_notified_idr_cb+0x20/0x40 [imx_rproc]
-> > > > >     idr_for_each+0x74/0x100
-> > > > >     imx_rproc_vq_work+0x2c/0x40 [imx_rproc]
-> > > > >     process_one_work+0x194/0x520
-> > > > >     worker_thread+0x19c/0x320
-> > > > >     kthread+0x134/0x148
-> > > > >     ret_from_fork+0x10/0x20
-> > > > >    Code: 37f80574 aa1303e0 97ffff39 f9400a60 (39402001)
-> > > > >
-> > > > >Fixes: 99b142cf7191 ("remoteproc: imx_rproc: Request mbox channel later")
-> > > > >Cc: stable@vger.kernel.org
-> > > > >Signed-off-by: Richard Leitner <richard.leitner@linux.dev>
-> > > >
-> > > > LGTM:
-> > > >
-> > > > Reviewed-by: Peng Fan <peng.fan@nxp.com>
-> > > >
-> > > > BTW: would you plan to fix the other issue that sashiko reported
-> > > > regarding imx_rproc_xtr_mbox_init()?
-> > >
-> > > Thanks for the review and sorry for the late reply.
-> > >
-> > > Sure. Should this be a separate patch or added to a v2 of this series?
-> > >
-> > 
-> > Please send another revision with the fix.
-> 
-> As Peng pointed out, the sashiko finding is handled by a series from Lee.
-> 
-> See: https://lore.kernel.org/lkml/20261123172140.3547896-6-lee@kernel.org/
-> 
-> Therefore I will not send a v2 of this one. Please pick this patch (v1),
-> ideally as a fix for the next 7.4-rc. Thanks! :-)
-> 
-> regards;rl
-> 
-> > 
-> > > regards;rl
-> > >
-> > > >
-> > > > Regards
-> > > > Peng
+Please read kernel documentation BEFORE posting more work. It will
+explain you how to identify subsystems, how to organize your work per
+subsystem (so a patchset grouping multiple patches with a short cover
+letter), how to document the issue discovery method and what was
+or was not tested.
+
+It looks like you are doing the same approach as infamous last try from vulab.
+To remind: some maintainers marked everything from vulab as spam. Lesson to
+learn for you (my expectation was that you should NOT repeat known and obvious
+mistakes, but clearly doing any homework before posting thousands of emails is
+too much to ask).
+
+Best regards,
+Krzysztof
+
+
+
+
