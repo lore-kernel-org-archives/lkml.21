@@ -1,90 +1,90 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.161.52
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.210.48
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
 	t=1797237746;
-	b=RL7CmNRHyzSOk2v+P4bzOh/pcrYBW+fGjV+TO1pYGEPPYb+cK3IUxORidqjJWDqe8zyJ
-	 Nl7UohWwyMJRRjI/YXA6wlIwijclvnr4ctOgXrYzjCaYgnbWLtlHaoBjVQ6A3gPJCxF2o
-	 oGGIDqRUZjsyjDsAtwbfNwPu3O54VND+Xcf9tidFOj9KM51Z2Zg240KrBkUYWgtkErmrI
-	 pgP8DALRADyOCDJEUkGT7yASqMP1A639IgSIs8pkcYEH/HR3vhxg5ieyo6TxOu1zwG0Ay
-	 27SaggzNvK79k8j4IRmIgQ3sniPWVJxNAdenWfNEi/CW79ZOfOXaHwypz3xvR+ohAvQ==
+	b=I6c2PxWsWJ8pxp+5MM4pNRvtDecrBMNo+VHhGzbjYGBbSIUimxFhHBEhvZTWH5/u9vWH
+	 QiB/jkZQRyiMnaUdQloBavfLtoj1k4+BDZil72nvGcVYAHc5IEPxQdlWJfM60pSBDgDqi
+	 12dakPX7OqV8HcvBraaWfDSv650b9Qw6CfeKkEBMz0MZJ4ArC/Z7ab6rwfQ30CVOOMgCN
+	 PegVqMFfjAkzWhWxvoHWAKMs1qFYkGt1Dr+r9bGDlg2+J6CQ9aHR3XtG5gTv2Tf4frIR3
+	 2GpHC/9QqFlzyty237e7wufPetlVaDuZtMSOLBgXzGkD6KTNs1InZDUsB6+aruQNSow==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
 	a=rsa-sha256; c=relaxed/relaxed; t=1797237746;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:Date:Subject:
-	 MIME-Version:Content-Type:Content-Transfer-Encoding:Message-Id:
-	 References:In-Reply-To:To:Cc:X-Mailer;
-	bh=cd7v0qpF6tzafvJoffaEcuBfB9V7eEc1aMmoGEIb4qY=;
-	b=AT0dCImE11FS89/usK1zq/wT8tJ8or6Gtg0a0+aDhKOtkcQzI9iea+rUb0voxjqF3Qtr
-	 rPUJaV4gtTIqSoOU4xYQS/rd8cPsa5nNk2291zL5FUbXeyzJqvwjIT6q8HsuGxu1EM62q
-	 EGuOTsFf80/ERx94q0Fvdg8B3NolrhG12z2TwJ3vx3M/XdhXcgrycua2vSc4Wy6UCkfDP
-	 Q8Rv24YW4f5H/Y0wtUuRaviqaimA9z10+KWlAY7wpoxZfrTF0Rtx3t32yaBqFCh95ThlH
-	 R8xDJtHeGsRKtdN7BG5ETRjcu9iHCJR9ehGmYClbUmkEL/2P8in9IxNchtgGwxLJNuA==
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:Subject:Date:
+	 Message-Id:MIME-Version:Content-Type:Content-Transfer-Encoding:
+	 X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer;
+	bh=qJHsnQLFqLsMoxV11MoRUUxswOiVDOAep/8x4bcQO7w=;
+	b=2rOgwBuxzd5htIBUsFUSDBgccceT3UrWSluR5Wn/qGglgbD63Cr0hhJukxWHrNGJPUaT
+	 ndyUMwSvxkqBFIFlNZu5hn1+F/6uZU4ykpC7YxVtvUOyNif84L1bElyu0tF4OgFka5H/q
+	 OSWpNW8cw3+U6x9qsQHeRvOD+VgT/6m8H24ABxJsrHazVHhdpnDVRRqxQkz7B+5tT3ATb
+	 GHGubZQ52iU2pbdyUWgpREspxF5SFXNesLcrVXKteTLAAsxKHqhjNVehVfwTX8x8uqj9+
+	 BiPS4cQnMlX9xZaAdtgc3OmfxOcfcxB8Lpba4wRNLtC6NSe3aS5axz6D0wtS9PgrCAw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=odmyD4Vz;
-	arc=none smtp.remote-ip=209.85.161.52
-Received: from mail-oo1-f52.google.com (mail-oo1-f52.google.com [209.85.161.52])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Wf9v6Dj3;
+	arc=none smtp.remote-ip=209.85.210.48
+Received: from mail-ot1-f48.google.com (mail-ot1-f48.google.com [209.85.210.48])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 194B4606A330
-	for <linux-kernel@vger.kernel.org>; Mon, 14 Dec 2026 08:42:26 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 194B4606A330
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 51FE1606A327
+	for <linux-kernel@vger.kernel.org>; Mon, 14 Dec 2026 08:42:25 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 51FE1606A327
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=odmyD4Vz
-Received: by mail-oo1-f52.google.com with SMTP id 006d021491bc7-71af0656bedso1832860eaf.0
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Wf9v6Dj3
+Received: by mail-ot1-f48.google.com with SMTP id 46e09a7af769-8629fc8ad64so1836412a34.1
         for <linux-kernel@vger.kernel.org>; Mon, 14 Dec 2026 00:42:25 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797237745; x=1797842545; darn=vger.kernel.org;
-        h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
-         :content-type:mime-version:subject:date:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=cd7v0qpF6tzafvJoffaEcuBfB9V7eEc1aMmoGEIb4qY=;
-        b=odmyD4VzFL1N1lCxtlNYdqyVzStVdP+N7JuqZ13lB9sy6xg4meY2AMH6NMaxPo+UFu
-         pj1npUuJgbRwR6dNPzoh44eM8vkGf6KakNxFL77eLKTzBSXun+uxkLUyqi+dufd8ZuWN
-         ko682OLIlidB49QTJtRl9qEDGp7fxvFeH1tZpmxI+CFbVsciFuu6k98YTuO59UoG8j7t
-         nyCHTKUiv0QgS9zpk2k1zpT4niWM9X838xegRJseAsXkG1YycZFG/cEt4quW5d9If+AJ
-         eSYNiC0gpz2X8nzRESe97Au8Ex0e/l6ZEHMHT6P9Hevg00eui+ux3YYMopfHz7KSXWCK
-         Dk+A==
+        d=gmail.com; s=20260707; t=1797237744; x=1797842544; darn=vger.kernel.org;
+        h=cc:to:content-transfer-encoding:content-type:mime-version
+         :message-id:date:subject:from:from:to:cc:subject:date:message-id
+         :reply-to:content-type;
+        bh=qJHsnQLFqLsMoxV11MoRUUxswOiVDOAep/8x4bcQO7w=;
+        b=Wf9v6Dj3lsxzM8A+Pu4b1Yqp3SKdhDAb8tZGUlTeisJr8Yfvh0x/uL3Oxr2rxB3DrU
+         KPVB2nCRd09smQxwobLXi7XQX+MBDzjBks9DaQ9QYqxSJn4Dz7vgqQo2YRYF2j877o50
+         TKvPZalcUxoUA1EDij3Pi7TNb37lQ5tB239vJwbLRu3lAkmpFN5VKXdz6nnkUW1akiNc
+         ttQZj7L6cnc4VRfnwnXxlD4i/BgJoiNEdFyjfIgrUSM57zWmni3HPRbqxU1GuwjgbM/U
+         y3M5LEuKm0asKCuXm7rJPfjr1xBZT0XVfptO1IxbCmlxJckJoK8uJ5yvEKlD0I5C/Wq5
+         8c4w==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797237745; x=1797842545;
-        h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
-         :content-type:mime-version:subject:date:from:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=cd7v0qpF6tzafvJoffaEcuBfB9V7eEc1aMmoGEIb4qY=;
-        b=e0hEirvRU31ngpGSMnJOR1O95ygc1CbQ0BSfNZr2xl/9iBJceqqdxH/OCqMGEzS9iI
-         IHgjD+OADsgCRe4Mnrfq6ztxIYzs1vq3ZIPJ6/hilElMSKKDthqZruHUs55mQx2MuIQL
-         gqePy1n/quzrF/EasmW3x/S/dLCfoZzAHGYU583Hu28Ex89lAVbyjNXmE2M1JZ4VXieq
-         JNtfj2Tdqm8udHFa0Gl8Gzu0gv3JyUtaQjNEjfCM6CP3AB/nnTMf0aXTj2MYUUrPNdB/
-         I4FY99Vm6mjQsseVxIkbB2giir9awFzAStf8sOFZo1+aAkhdc8IUWka4qhaOQ2wbKKBo
-         caLQ==
-X-Gm-Message-State: APuU4Z8Yp6BcpCUv0uBIkzl3kNNCHo28y8KbAXl6/7UQDrItAuWn9lIe
-	TDI8ihuWrdeTr74yRFT4QWIaUr9Wo6UGP2e7XjunpaBSTTWnHTKaID7q
-X-Gm-Gg: AZFdTZdvnIpmu5EXchzBWKMwDIiDSXVKR6WrpRaToIktI42FOoAuI4PK7Uz/jQfLG4z
-	7jexwZfSBp2cDwflHyu3tuO6BV2HyEPocSq/O05Lx2Nqeztt5XQhYVqKh/KD+/yc9xzZqh7ajk6
-	eDE9XWiNcx7lBVJ3X3TlNDn5zIRYwRbqv6kp8TLGaNMFg/yrr341BT63XanimXXd3fHD02y0WKr
-	hgt8AgXzU8EzW6rVXKt2S7GueZUf3GYL1NmXa1c7h+N7Qy3bQuWYP1TEzmItxNMeoeRJ1tKUeSJ
-	YUQcLtWPBpCJN/iouqXAyXsi4kLcFZJ2QwnMrzJFAaKsTGKfV4vInhielqTlI4LtCWDo31Fli8r
-	/L9KeNcgN8FgRTogApg3LFOLj4XUJqahcH6Pn+T0VNUIKS0vEHvsOjxY8BlUbuwJRTwzGDft2/l
-	JxQd94jgQgHbygPqwuLdy5qrxRwSkXJxwjuvJJMuzj2+qS4ZGkCUEgdc+h3hj9lt9T3K//Zx08O
-	OL1tx1dXuENapdwT7R/iuDNbvTv+Pj1wDYmo0qul0amCpXA7yr2Z5UXJD1aSQwF5wSinw+9V9/E
-	D8/IrbJYW6PejemU4RVYGJQd/D2StClJFJBUeQrgSBi9iZfpT/gxtqeB9v8IbxdYnQmGxYIMj3l
-	2+NlXNeo2sTIrkJf45DPGkDtOTGo4V33BWpMau0KMd7GBt8EOkgMzc68I1Fh6aHrkS10DQQ1yU/
-	tBj1BRfOSYj9k1CYzQr8gDeyuqSdGttK/Qx7tVqBoXEJoCFmN9K0xFNKgmRC2hEaQfoLoNT9f3z
-	MXA
-X-Received: by 2002:a05:6820:1ca9:b0:71b:cfa4:c1c8 with SMTP id 006d021491bc7-71c5fb845c4mr6911301eaf.38.1797237745151;
-        Mon, 14 Dec 2026 00:42:25 -0800 (PST)
-Received: from [127.0.1.1] (174-29-20-82.hlrn.qwest.net. [174.29.20.82])
-        by smtp.gmail.com with ESMTPSA id 006d021491bc7-71c5dac5283sm6852446eaf.6.2026.12.14.00.42.24
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        d=1e100.net; s=20260707; t=1797237744; x=1797842544;
+        h=cc:to:content-transfer-encoding:content-type:mime-version
+         :message-id:date:subject:from:x-gm-gg:x-gm-message-state:from:to:cc
+         :subject:date:message-id:reply-to:content-type;
+        bh=qJHsnQLFqLsMoxV11MoRUUxswOiVDOAep/8x4bcQO7w=;
+        b=DgiPFUYKa/mqGYxPkPuoCAnt1SM9MPgFHuZ0gI29LhkSSXwtXIR0TOI8YFo8fLqzKS
+         otmz6PQx/bC6nyMAArfW8fcn48pnyua9Rq5HEdgRsA83tICv1/COHzeyU9r3hMf5RMUP
+         ZqC50JRHsfHpxt9KoSXNTmCInxrcAIhxF2gW1LgvCtZ7nvVzNiOKn4a+6lOXkGkLD7QF
+         gWtL5LsuT4X9uAul6JA/bO+8Khr0Dbke20i8E4Fd7+hdZD8PMOpFt1O/WS++Ihor5wol
+         F70jrUBPzjw+Ji2EK0PsHU11PvefkGTw79bWDToklTEhM3Aw6WgkUh+ENu9H3DXvgrp5
+         FhMA==
+X-Gm-Message-State: APuU4Z8DLa4AS3Kf+loGf4qAOcyNOW0mLvua7jwrwu1WPfq0n0yb7reS
+	TPbUfSUXdMan4PJkuZZxXrsYmFiYG62XisOQ1kfhel5PunnqUhE1n5nt
+X-Gm-Gg: AZFdTZf65FO7xw+6sFON7ctwZxBNbU30Rvtuw3tWJmFMuoN8ZVpNfW9+c3Zg+dyXVl/
+	kIoYSiomh65G2uSRADdwvo7uGbsgx2pLdM4LMdEYIBNmg1sde4L27j12Va7Q0cKFMm6daeOy47R
+	Dkf5NX4k89xCq09tC7vTiWq12UKexnuVXQ77+oueouIEd4SHlr2KYRbWqYv0H92fCEPjndiCS+X
+	taTGn+0fzxBaqz2URbCPFhXEeab+oRGbO8UYq9clkVR26LVK+wYrGw3p4OdkJCQ/hiV+tSJPdBZ
+	iOLnhO3m3xU97Ftt4Yi3hNIrlGZMCIFtA0S1/zUq1AQxHWyKRXSoIJwiGr6fUHQMYsiazI2N2k9
+	vZszuWWQuFJkzaOPj0yBepTTkfKFqcsuFGkYd4+Gg13L7fnQQJXOL+8EYdBDQpH1kIVDfuR9cdI
+	b7Jbl37OH0cZrYIq6JlsotyzHNwQ67JfvMG98xCIDI6/FhuyNlYEAKvuYJrvdAS5SIhiInALfWD
+	CS/OxIqYwMtLxHhZkSDID93OBn8bNOL0LPh8y/wGJODmphnQkjK5ZqK91BzQKN+4xLLrsZG64LY
+	dZWKN6xo6+kTbivLtsCQ1Ppv5h+8D/YtiynWOZ5tJIA8NR6GJMu8G9NxyuBmNNawDDkMpguYxM9
+	BwDFfKbfwcCCT1nIig9iYZSwxhfK2yaa2vG5mgCzhQ/gUy4/BZHjk2YgyKvoHuImub2PJMNKooi
+	dptLE9xxuAaRrmOUBmpupsIjtxKEj6kwBiQ3a3CsJ0PZ6IO9kOGASjAoR7GqeiCcRFDYmwUsQSH
+	bO2
+X-Received: by 2002:a05:6820:151a:b0:71c:4c8c:eef8 with SMTP id 006d021491bc7-71c621f5f50mr6146840eaf.5.1797237744160;
         Mon, 14 Dec 2026 00:42:24 -0800 (PST)
+Received: from [127.0.1.1] (174-29-20-82.hlrn.qwest.net. [174.29.20.82])
+        by smtp.gmail.com with ESMTPSA id 006d021491bc7-71c5dac5283sm6852446eaf.6.2026.12.14.00.42.22
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Mon, 14 Dec 2026 00:42:23 -0800 (PST)
 From: James Hilliard <james.hilliard1@gmail.com>
-Date: Mon, 14 Dec 2026 01:42:16 -0700
-Subject: [PATCH v13 01/12] serial: 8250: stop at the first unused RX
- trigger entry
+Subject: [PATCH v13 00/12] serial: 8250_dw: share RX trigger setup and
+ describe Allwinner UARTs
+Date: Mon, 14 Dec 2026 01:42:15 -0700
+Message-Id: <20261214-submit-h616-uart-fifo-v1-v13-0-e5ffcdff34d8@gmail.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -95,10 +95,19 @@ List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-Message-Id: <20261214-submit-h616-uart-fifo-v1-v13-1-e5ffcdff34d8@gmail.com>
-References: <20261214-submit-h616-uart-fifo-v1-v13-0-e5ffcdff34d8@gmail.com>
-In-Reply-To: <20261214-submit-h616-uart-fifo-v1-v13-0-e5ffcdff34d8@gmail.com>
+Content-Transfer-Encoding: 8bit
+X-B4-Tracking: v=1; b=H4sIAAAAAAAC/43U227jIBAA0F+J/LzE3I39tP+x6gOXwWGbWzHJp
+ qr67zs0qmo5XWslSxYxHMIwM2/NBDnB1AybtybDNU3pdMQBEz82jd/Z4wgkBfyh4ZRrRjkn08U
+ dUiE7zTS52FxITPFErox4ZaMPEZR3tMHl5wwx3T7sX0/3Ma79Db5Ur87Ypamc8uvH5ldW531uI
+ /69DT6UgLTCWeDgrPk5Hmzab/3p0NRtrvx/IY6QjVT1QlGphVpCYg7JFUggxI2OnjnjhWdLSM6
+ hbgWSCAXRAWUmBmr1ElJzqF+BFEJKOCmEBefiQ4z0F4TSCqTr0erFOiG1o34JdXNoLdgdQr4HL
+ k3QRj3GyMwhtQIZhJjECwncMSPdEurn0FqMeoREpKLXLFgwdgkx+iVxunb/jNb/ZPvoZOz6bzK
+ JzZKb4+wVqmZ3BBG8cEJ1jwFnfE6xNarmt7NRBau8oDTOqfd7QWZ4uWDNl3uVNs5OQPA7isMGs
+ zna0GlnhA9aR2WMNiYKB4F30su+c6HXXVcr+WNhyQDDZlfKeRradkxl+wz5CPvtKY/t+eLayR/
+ afTpebu39Q53TjhnG511byusWhxt8kyPcSjNvQMNmWc61bdk9MVxhxfwhIWHrOuV6bhWZNj0Eq
+ qwZsGK+deR3Tr6VnEayTxFKOkDFZLQ95hrtLKgBG8LT51ldtke/q43sHsX24QJE8/7+F7488mB
+ fBQAA
+X-Change-ID: 20261022-submit-h616-uart-fifo-v1-c5afcdfe5cb0
 To: Andy Shevchenko <andriy.shevchenko@linux.intel.com>, 
  =?utf-8?q?Ilpo_J=C3=A4rvinen?= <ilpo.jarvinen@linux.intel.com>, 
  Greg Kroah-Hartman <gregkh@linuxfoundation.org>, 
@@ -111,41 +120,262 @@ To: Andy Shevchenko <andriy.shevchenko@linux.intel.com>,
  Christian Marangi <ansuelsmth@gmail.com>
 Cc: linux-kernel@vger.kernel.org, linux-serial@vger.kernel.org, 
  devicetree@vger.kernel.org, linux-arm-kernel@lists.infradead.org, 
- linux-sunxi@lists.linux.dev, James Hilliard <james.hilliard1@gmail.com>
+ linux-sunxi@lists.linux.dev, James Hilliard <james.hilliard1@gmail.com>, 
+ Krzysztof Kozlowski <krzysztof.kozlowski@oss.qualcomm.com>
 X-Mailer: b4 0.17-dev
 
-Writing 4 or more to rx_trig_bytes on an Airoha AN7581 HSUART
-succeeds, but reading the value back returns -EOPNOTSUPP.
+DesignWare UART receive thresholds are one byte, one quarter full, one
+half full and two bytes below full. Describe this mapping in dwlib so
+CPR-described DW and LPSS ports use their actual FIFO depth when reporting
+or setting rx_trig_bytes. Widen the 8250 threshold tables, setter byte
+counts and sysfs parser to 16 bits to support larger DW FIFOs, including
+the 2 KiB configuration.
 
-The HSUART table defines only the 1-byte and 4-byte thresholds. The
-search skips over the two trailing zero entries and falls back to
-UART_FCR_R_TRIG_11. The getter rejects this encoding because its
-table entry is zero.
+Enable the same interface for Octeon, defaulting to its 64-byte FIFO
+when firmware omits the depth. If the supplied depth cannot be used
+for the trigger table, register the UART without the optional controls.
+Expose rx_trig_bytes for ports supplying both trigger callbacks, including
+port types without a static trigger table. Retain Octeon's special register
+accessors, optional-register probe bypass and existing DMA selection.
 
-Stop the search at the first zero entry so requests for 4 bytes or
-more select UART_FCR_R_TRIG_01, the 4-byte trigger.
+Reuse the same trigger setup for the Allwinner integrations. H616 has
+fixed 256-byte FIFOs without a readable FIFO-depth register. A523, A527
+and T527 have different depths across their UARTs and report each port's
+depth in the FIFO Clock Control register. Select the fixed platform-data
+depth when provided, otherwise read FCC, and validate the depth before
+building the threshold table.
 
-Fixes: 92a8133c44de ("serial: 8250: Add Airoha SoC UART and HSUART support")
+Dedicated compatibles select the Allwinner configuration without probing
+overlapping optional DesignWare registers. Keep PORT_16550A, configure
+automatic flow control, preserve BUSY-safe integer divisor programming
+and keep the UART clock gate enabled during termios changes. The sunxi
+setup uses PIO. Where the driver has to drain TX with interrupts
+disabled to clear BUSY, retain the 16-byte transmit batch while using
+the full FIFO depth for receive triggers.
+
+The first patch fixes RX trigger selection for the two-entry Airoha
+HSUART table before the series widens the sysfs input range. The rest
+of the series prepares setup error propagation and platform callbacks,
+shares the 8250 trigger conversion, enables callback-based sysfs controls
+and adds common DW setup and Allwinner bindings and driver support. The
+SoC DTS changes are deferred for a separate submission through the
+platform tree.
+
+This series applies to tty-next at c1bfad76b83c with the DesignWare
+BUSY-safe divisor fix v5 [2] and the RX trigger callback-lifetime fix
+v3 [3].
+
+[2] https://lore.kernel.org/r/20261204-submit-serial-8250-dw-divisor-v1-v5-1-722389dea6aa@gmail.com/
+[3] https://lore.kernel.org/r/20261210-submit-serial-8250-rxtrig-lifetime-v1-v3-1-967a51d48f23@gmail.com/
+
 Signed-off-by: James Hilliard <james.hilliard1@gmail.com>
 ---
- drivers/tty/serial/8250/8250_port.c | 3 ++-
- 1 file changed, 2 insertions(+), 1 deletion(-)
+Changes in v13:
+- Stop at the first unused RX trigger entry so requests for 4 bytes
+  or more on Airoha HSUART select the 4-byte trigger.
+- Serialize DW RX trigger reads with port reconfiguration. Reject reads
+  and writes if the port type is unknown or the FIFO is unavailable.
+- Keep the 16550A transmit batch and drain budget on Allwinner UARTs
+  that require the BUSY workaround.
+- Keep registering Octeon ports if the firmware FIFO size cannot be
+  represented in the RX trigger table.
+- Rebase on tty-next at c1bfad76b83c.
+- Link to v12: https://patch.msgid.link/20261211-submit-h616-uart-fifo-v1-v12-0-baf5da5c300f@gmail.com
 
-diff --git a/drivers/tty/serial/8250/8250_port.c b/drivers/tty/serial/8250/8250_port.c
-index 462441237a90..0d7ffdedf339 100644
---- a/drivers/tty/serial/8250/8250_port.c
-+++ b/drivers/tty/serial/8250/8250_port.c
-@@ -2993,7 +2993,8 @@ static int bytes_to_fcr_rxtrig(struct uart_8250_port *up, unsigned char bytes)
- 		return -EOPNOTSUPP;
- 
- 	for (i = 1; i < UART_FCR_R_TRIG_MAX_STATE; i++) {
--		if (bytes < conf_type->rxtrig_bytes[i])
-+		if (!conf_type->rxtrig_bytes[i] ||
-+		    bytes < conf_type->rxtrig_bytes[i])
- 			/* Use the nearest lower value */
- 			return (--i) << UART_FCR_R_TRIG_SHIFT;
- 	}
+Changes in v12:
+- Reject DW RX trigger writes after the serial core has released the port,
+  before taking a runtime PM reference or touching the FIFO control register.
+- Link to v11: https://patch.msgid.link/20261210-submit-h616-uart-fifo-v1-v11-0-fe3dc3b3570c@gmail.com
 
--- 
-2.53.0
+Changes in v11:
+- Rebase on tty-next with v3 of the RX trigger callback-lifetime fix.
+- Bound Moxa RX trigger writes by the physical 128-byte FIFO as well as
+  the configured FIFO size.
+- Enable runtime PM before publishing the DW port and hold it active
+  through registration so the first sysfs write can program the trigger.
+- Explain why the Allwinner UART setup keeps using PIO.
+- Link to v10: https://patch.msgid.link/20261204-submit-h616-uart-fifo-v1-v10-0-1a9fb4f79635@gmail.com
+
+Changes in v10:
+- Rebase on current tty-next and the rebased BUSY-safe divisor fix.
+- Kryštof Černý tested the CPR-derived thresholds on RK3328 with v8 [0].
+  Arun Iyengar tested v6 patches 1–7 on H616 [1].
+- Link to v9: https://patch.msgid.link/20261109-submit-h616-uart-fifo-v1-v9-0-3f03961dae8a@gmail.com
+
+[0] https://lore.kernel.org/r/873c22a2-fd3f-4927-a06f-16a73c30de86@gmail.com/
+[1] https://lore.kernel.org/r/179534023971.231108.3039673113639895699@gmail.com/
+
+Changes in v9:
+- Keep the conditional setup call and place its error check outside the
+  conditional in the preparatory patch, following Andy's review.
+- Use FIELD_MODIFY() to update the RX trigger field, converting the FCR
+  encoding back to its field value first.
+- Collect Andy's Reviewed-by for setup error propagation.
+- Link to v8: https://patch.msgid.link/20261105-submit-h616-uart-fifo-v1-v8-0-14024d2b184b@gmail.com
+
+Changes in v8:
+- Defer the H616 and A523 DTS changes for separate submission through the
+  platform tree, following Krzysztof's review.
+- Separate the dw8250_setup_port() return-type conversion and caller error
+  handling into a preparatory patch before the platform setup refactor,
+  following Andy's review.
+- Place the RX trigger table first in the hardware-configuration members
+  of dw8250_port_data, following Andy's review.
+- Group and comment the fixed-depth/FCC selection, and use the conditional
+  operator for Octeon's default FIFO depth, following Andy's review.
+- Carry Andy's Reviewed-by for the H616 driver configuration.
+- Link to v7: https://patch.msgid.link/20261103-submit-h616-uart-fifo-v1-v7-0-c9e248d685c1@gmail.com
+
+Changes in v7:
+- Rebase onto tty-next at 6628e7d4c6b2 (7.4-rc1), keeping the latest
+  posted DW divisor v4 and RX trigger lifetime prerequisites.
+- Keep the shared conversion internal to 8250_base now that both callers
+  are linked there.
+- Move callback-based sysfs exposure ahead of the common DW trigger setup.
+- Expose rx_trig_bytes when a port supplies both trigger callbacks, even
+  when its port type has no static threshold table.
+- Initialize Octeon's FIFO-relative thresholds from its fixed depth while
+  preserving register access and DMA selection.
+- Widen the 8250 RX trigger tables, setter callback and sysfs parser to
+  16-bit byte counts for the larger FIFO depths supported by DesignWare.
+- Move FIFO-relative threshold construction and the trigger callbacks
+  into dwlib, and use them for CPR-described DW and LPSS ports as well
+  as the Allwinner integrations, following Andy's review.
+- Share FIFO-depth validation and propagate setup failures through the
+  DW and LPSS probe paths before registering a port.
+- Keep the existing integer loop in the extracted conversion helper,
+  following Andy's review.
+- Use explicit fixed-depth and FCC-discovery branches in sunxi setup,
+  following Andy's review.
+- Clarify that FIFO-relative RX triggers are shared DesignWare behavior;
+  describe Allwinner FIFO discovery and register-layout details separately.
+- Link to v6: https://patch.msgid.link/20261102-submit-h616-uart-fifo-v1-v6-0-25afcb346b0c@gmail.com
+
+Changes in v6:
+- Export the shared RX trigger conversion in the SERIAL_8250 namespace
+  and explain how driver callbacks avoid new legacy port types.
+- Lead the H616 trigger description with the FIFO-relative mapping
+  and include array_size.h explicitly.
+- Name the trigger divisors and full-FIFO margin, reusing them for
+  FCC depth validation. Explain that the upper bound follows the
+  current byte-sized 8250 interface and can be widened with it.
+- Describe the fixed-depth platform-data field independently of sunxi.
+- Carry Ilpo's setup/helper review tags and Krzysztof's A523 binding ack.
+- Link to v5: https://patch.msgid.link/20261029-submit-h616-uart-fifo-v1-v5-0-53b433aebbf8@gmail.com
+
+Changes in v5:
+- Reject FIFO depths that cannot produce positive, byte-sized RX trigger
+  thresholds, report the invalid size and propagate setup errors to probe.
+- Add the A523 UART compatible and use it for the shared CPUX UART nodes,
+  including those inherited by the A527 and T527 boards.
+- Read the FIFO depth from FCC when sunxi platform data has no fixed
+  depth, preserving the fixed H616 configuration and FCC clock controls.
+- Explain why the per-port trigger table is derived from the FIFO depth;
+  use the same sunxi helper for the FCC-discovered A523-family ports.
+- Move the shared RX trigger conversion helper into 8250_port.c and
+  export it, following Ilpo's review; retain Andy's review tags.
+- Use FIELD_PREP() and an intermediate trigger value when building the
+  sunxi table, following Ilpo's review.
+- Select the DMA setup helper directly for the 64-bit-only Octeon
+  platform and match the single-line comment style, following Andy's review.
+- Carry Krzysztof's Acked-by for the unchanged H616 binding addition.
+- Link to v4: https://patch.msgid.link/20261027-submit-h616-uart-fifo-v1-v4-0-d37e018fd0a6@gmail.com
+
+Changes in v4:
+- Introduce common Allwinner setup helpers with the fixed FIFO depth
+  supplied by compatible-specific platform data.
+- Rebase onto tty-next at 6b4b543fa187 and the posted DW divisor v4 fix,
+  installing the BUSY-safe setter after platform setup.
+- Use an early return for FIFO-less DMA setup, following Andy's review.
+- Default to generic setup when platform data has no setup callback.
+- Select Octeon's optional-register discovery with IS_ENABLED() in its
+  setup helper, preserving the existing 32-bit and 64-bit behavior.
+- Extract the shared 8250 bytes-to-FCR conversion, including the
+  unsupported-table check, into a preparatory patch and use it for
+  H616, following Andy's review.
+- Set the fixed 256-byte FIFO depth in H616 platform data and omit
+  fifo-size from its binding and DTS, following Krzysztof's review.
+- Precompute the Allwinner RX thresholds during setup and retain the
+  sunxi FIFO-depth helper for filling the table. Use named FCR encodings
+  in the helper, following Jiri's review.
+- Share threshold-table initialization and callback assignment through
+  a sunxi RX trigger setup helper.
+- Group and comment the H616 trigger and RS485 setup.
+- Link to v3: https://patch.msgid.link/20261024-submit-h616-uart-fifo-v1-v3-0-286fc1b8c3c1@gmail.com
+
+Changes in v3:
+- Introduce a platform-data setup callback in a preparatory patch,
+  replacing skip_autocfg and preserving the existing Octeon setup.
+- Describe each H616 UART's FIFO capacity with the standard fifo-size DT
+  property and use the value already read by uart_read_port_properties().
+- Derive the Allwinner RX trigger thresholds from the FIFO depth.
+- Use an unsigned trigger index and conditional runtime PM guard,
+  preserving error propagation when the device cannot resume.
+- Rebase onto tty-next, replacing the earlier DMA prerequisites with the
+  posted RX trigger callback-lifetime fix.
+- Separate DMA enablement into follow-up work, retaining PIO operation
+  for the H616 FIFO configuration.
+- Link to v2: https://lore.kernel.org/r/20261023-submit-h616-uart-fifo-v1-v2-0-af0593504635@gmail.com
+
+Changes in v2:
+- Keep PORT_16550A and set the FIFO size, transmit load and capabilities
+  during setup, following Andy's review.
+- Select H616 setup through the matched platform-data pointer and remove
+  the type and DMA burst-size platform-data members.
+- Use get_rxtrig/set_rxtrig for the 1/64/128/254-byte receive thresholds,
+  with port locking and runtime PM around register updates. Keep the
+  standard half-full FCR default, selecting 128 bytes on H616.
+- Advertise UART_CAP_AFE so CRTSCTS enables hardware automatic flow control.
+- Rebase onto next-20261023 and declare the posted sun6i pause/lifetime
+  fixes and their prerequisites for DMA enablement.
+- Link to v1: https://lore.kernel.org/r/20261023-submit-h616-uart-fifo-v1-v1-0-e4a3bae2eba8@gmail.com
+
+To: Andy Shevchenko <andriy.shevchenko@linux.intel.com>
+To: Ilpo Järvinen <ilpo.jarvinen@linux.intel.com>
+To: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
+To: Jiri Slaby <jirislaby@kernel.org>
+To: Rob Herring <robh@kernel.org>
+To: Krzysztof Kozlowski <krzk+dt@kernel.org>
+To: Conor Dooley <conor+dt@kernel.org>
+Cc: linux-kernel@vger.kernel.org
+Cc: linux-serial@vger.kernel.org
+Cc: devicetree@vger.kernel.org
+
+---
+James Hilliard (12):
+      serial: 8250: stop at the first unused RX trigger entry
+      serial: 8250_dw: allow port setup to report errors
+      serial: 8250_dw: select port setup through platform data
+      serial: 8250: widen RX trigger byte counts to 16 bits
+      serial: 8250: share the RX trigger conversion helper
+      serial: 8250: expose RX trigger controls for custom callbacks
+      serial: 8250_dw: derive RX trigger thresholds from the FIFO depth
+      dt-bindings: serial: snps-dw-apb-uart: add Allwinner H616
+      serial: 8250_dw: configure the Allwinner H616 UART
+      dt-bindings: serial: snps-dw-apb-uart: add Allwinner A523
+      serial: 8250_dw: discover Allwinner A523 FIFO depths through FCC
+      serial: 8250_dw: configure RX trigger thresholds for Octeon
+
+ .../bindings/serial/snps-dw-apb-uart.yaml          |   2 +
+ drivers/tty/serial/8250/8250.h                     |   4 +-
+ drivers/tty/serial/8250/8250_dw.c                  | 149 ++++++++++++++++++---
+ drivers/tty/serial/8250/8250_dwlib.c               | 115 +++++++++++++++-
+ drivers/tty/serial/8250/8250_dwlib.h               |   4 +-
+ drivers/tty/serial/8250/8250_lpss.c                |   4 +-
+ drivers/tty/serial/8250/8250_mxpcie.c              |   5 +-
+ drivers/tty/serial/8250/8250_port.c                |  27 ++--
+ include/linux/serial_core.h                        |   2 +-
+ 9 files changed, 277 insertions(+), 35 deletions(-)
+---
+base-commit: c1bfad76b83cd66f588688f3bed274c497bd9677
+base-tree: https://git.kernel.org/pub/scm/linux/kernel/git/gregkh/tty.git tty-next
+change-id: 20261022-submit-h616-uart-fifo-v1-c5afcdfe5cb0
+prerequisite-change-id: 20261023-submit-serial-8250-dw-divisor-v1-5f1689ed05a8:v5
+prerequisite-patch-id: 17e55383e9d50a46fc5f93a8df2be4a8c7d0d067
+prerequisite-change-id: 20261024-submit-serial-8250-rxtrig-lifetime-v1-4fa940207ae5:v3
+prerequisite-patch-id: 11d3ff7d8296c899d88f7a9d810399040a2c9374
+
+Best regards,
+--  
+James Hilliard <james.hilliard1@gmail.com>
 
