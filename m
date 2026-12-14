@@ -1,81 +1,75 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.222.170
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=193.142.43.55
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797240716;
-	b=iF/tYxaToq6IrGUojB9+TZLlHFffUMr4AeszlDeO2x7/gWpxf6x0eu7ZlDu0OIKUWe1k
-	 +W3+M1OPbDYikg+hWinrpd/eHtvh1ltPbaeKnYi8oobCpXJrmOQGgutXOBlTLSPLl0oW5
-	 cwtpRIZqSexap7Q3QPyKGiMQ2ZVcE9lyfOl1RIKOrJKODVrFWYIGehpPQI6JR+4K6KYz7
-	 j9Mg0kD8NKWEHU5QVH3dtdPsBi+J4D6PDaJ9SG6DD0fPmGDl4rBOa3cavZA8cyzctO27P
-	 Nc7o7DMKFnYmSDjKIAIiP23cAq0RgnozNuYdHTmnu1UISpFlfbr2h2w9Lbo+TTWY3ZQ==
+	t=1797240738;
+	b=rZ0JqakJ5k6JZ5AVQMqTLqQqN+uOEzaDfsocbjf+kEeliQPH9225kPr3N0InAmss2Ty+
+	 nwHo9C7ymtPARVDwazMveu1HTO7epDF5Mng6sMxf7uh6cC/rpxeRiNBYYyNSd6xmpE8o7
+	 sKIb99R1AMOIksYSVFmfEm/MSzRoeMijMs+df531FG0LTu57s8NZMfES53+RQgUVQHajm
+	 nmdcxtFchPqiIhaKwqrOEFaBA5Jc0lP0iXRIdTi9QJjh7Uk72COf5RlDQ+J9uZEo4UHSd
+	 tktTEahpLFlMnbGdPjEGKMb0vAobhAGupBChLpHcMOag+apPzdFmM6u7obCPlRZnj8A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797240716;
-	h=DMARC-Filter:Received:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
-	 Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=j6q+F65c69Jo3EMo97Vqe7ffAaQy5UORNzMiufBgg7g=;
-	b=YYqxHqoFnaA0WCBb7C3u+Ug23PMnNMOYFfn02xacfbrNQ/rGAIpK5cLJdwJ5wa5pu9F2
-	 2ZUTudkLHRf6/usoRi4CWNDzsYpic/4dktfB2AnOrul4UBXZ8qUdNiRaMeG7GdpyK+wB6
-	 VZykRUletczeHfhXHBuhm2rZ21vImKDse10ixIjXtyrqZLaeRwYviHhXUtAsw960/3TBY
-	 eWlcbDZGxOn6v//XE6hoCfkMBfnjwld438YjVPVXuErCddqmiKwOSyeKqgyVizZTdJv4r
-	 fBJaF8efpcRDHv+a0oz70aDXcpBMx0rd71bNuaCKvN+T96V6QvKQl9y28To5PrYUSLw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797240738;
+	h=DMARC-Filter:Date:DKIM-Signature:DKIM-Signature:From:To:Cc:Subject:
+	 Message-ID:References:MIME-Version:Content-Type:Content-Disposition:
+	 Content-Transfer-Encoding:In-Reply-To;
+	bh=20E+Ah0z400cII2M8A90NAx4P9/HbAxH8c9EAY1wcrE=;
+	b=wLDIKYUxi4ejmR4KcDNJhnIBGL8lTuolNx418hdDit995FmEWRXzbLg1Yc1j6E6bB2XA
+	 eDRcD0tX8FUzzxBjoZT9EbbDTBoltQ/RISO+ux+hR6Ay5XVv1jWEGCGs651lMvb4NwluP
+	 b7kJNtk7Gh8EaarhqGqYRXpwOEwniUf+b6Fsyg8mkwtPQuDO/pdNWVlRIrHPLZfbpOJRO
+	 tNYmnWun3oNumPY3e396LT7jfcZnomTtu6hs15sWJ9LJcLMtq5N7z53bLnqkYBUqHTblY
+	 ppVMcWDzna/S2kjBHMSR1IvQX4oz5bCm5DsXBYt0E8NB+2zyVyGtDUY6ngoXM2IfD7A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=none header.from=telaak.dev;
-	spf=pass smtp.mailfrom=gmail.com;
-	arc=none smtp.remote-ip=209.85.222.170
-Received: from mail-qk1-f170.google.com (mail-qk1-f170.google.com [209.85.222.170])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	dmarc=pass header.from=linutronix.de;
+	spf=pass smtp.mailfrom=linutronix.de;
+	dkim=pass header.d=linutronix.de header.i=@linutronix.de header.a=rsa-sha256 header.s=2020 header.b=Es1sccOj;
+	dkim=pass header.d=linutronix.de header.i=@linutronix.de header.a=ed25519-sha256 header.s=2020e header.b=NEMONmf+;
+	arc=none smtp.remote-ip=193.142.43.55
+Received: from galois.linutronix.de (Galois.linutronix.de [193.142.43.55])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9F576606A31D
-	for <linux-kernel@vger.kernel.org>; Mon, 14 Dec 2026 09:31:55 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9F576606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=telaak.dev
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
-Received: by mail-qk1-f170.google.com with SMTP id af79cd13be357-94c649bfeb0so93657785a.3
-        for <linux-kernel@vger.kernel.org>; Mon, 14 Dec 2026 01:31:55 -0800 (PST)
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797240715; x=1797845515;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=j6q+F65c69Jo3EMo97Vqe7ffAaQy5UORNzMiufBgg7g=;
-        b=x3fcnMEf6Hc7X56qxQiw/mmW85Y0gAXVP4hjMxDWQq4T5syDYjmxiCJwivWRW+JrRx
-         kbrHTQwvM378RSla/u8mv33bGeXPoZesjE9U7zyWYobpoCIg1VCB4QRhDjuYVUnXMkej
-         DmV11QlfFJb9ZR7UMMGXElmOPHI31GrS76G681RUvFOSl0Q1jT5dBYVRU9IHSqKFu34M
-         czJPdpddibxAE37ugT2IoytwArACOSviHAvLZ9wi4aNh/bSqJFDxeKZb64ySrOWNZBKJ
-         KQgIXD6wt3U8tmIFZMGp9cawnHooypGVAuLbE/mG3usXabtoZTk9P3PvEhbwzmiJokS0
-         NJ1g==
-X-Forwarded-Encrypted: i=1; AL+hErHduSe5XKyhHCb84y6X9aPlUt+mkTHBG9uAqJK5D4p9O9dHpIQlws0Yy319guGK1RQ6JKAu2N4pRK0HGoY=@vger.kernel.org
-X-Gm-Message-State: APuU4Z8Kkmctk2C1//hsDAaZ2LLdIOuD9lZFxQWWeQHL6AIzlHAsmyIQ
-	jVZ4YHnZhoQGw6lvUEp5UlzpbZaFuVDnRKASO5EWyaUFs70Dky6wp3017Q8GFeDd
-X-Gm-Gg: AZFdTZfdQe1BVE/DCvsif+VEf2B7YwUi3Eyq8M0p2YJ7dnt24jms5Dn0/6EM+KDICMX
-	DVOTgA8w53B2L8teQiy37AU2pOLGylha1uoJYpBTZiXLpf352sVb4BXR0yQ7UKFJ3X3TH3UPIWi
-	sTW1C5XBeTIP+xnJ8B2iFjWD/vdW47hcFoZ4QIIgT3NnvfK1y0pimYEfYs5E7O0UfnEUnx/ttwu
-	7GjNa/qMJOLMeCtZEzMwwW1mTg7yPo/VQYA2unwR9zqEBABUhS4mLrdbKPfCMuBKEkjLhnyKI8E
-	1EyUnqw6niHNtYDUAsvijgXod93Mb09ZtM5J2E5DYOR9uFo1Qg87fsrRdnrNhCR03ull52lH5MX
-	Wdk6PKPwVCSEjFkPWNtraFLg3pI7h/ZPpaVmj5UNXDet0dGXUADwbOxjYGkjmEuYFjFM9aWj0AO
-	FqEduPPjhXUbDu+JEtYCHGFAuUaM5kYbVF6luCBRvHrw2JxZpOg5I2VKh5Yi//wjPb1khBsfe0R
-	vG9l2U2RlQckF1+M2ltxgG3Mr4AYKqUcjy+SJKvKfMTMGV5lWFx2Bu/MWP5GAG+LdcUAeRj/VU2
-	J+NisROXzZShBJX2igrOBUkCpi1cs5au07WfJkKc11T/tAVNXB/mpFhXBX36PSckGMVk7GZOlMM
-	m6+b4C6t1k38HU8qsFslhxletR7B06jvsqHj2XbDmqUJYmHUT0ETc7g==
-X-Received: by 2002:a05:620a:4544:b0:94a:d021:420e with SMTP id af79cd13be357-94b002298b7mr1076844285a.19.1797240714613;
-        Mon, 14 Dec 2026 01:31:54 -0800 (PST)
-Received: from localhost.localdomain ([71.68.170.161])
-        by smtp.gmail.com with ESMTPSA id af79cd13be357-94c2e4c8d42sm356384685a.33.2026.12.14.01.31.53
-        (version=TLS1_3 cipher=TLS_CHACHA20_POLY1305_SHA256 bits=256/256);
-        Mon, 14 Dec 2026 01:31:54 -0800 (PST)
-From: Joseph Telaak <joseph@telaak.dev>
-To: Andy Shevchenko <andriy.shevchenko@linux.intel.com>
-Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
-	Jiri Slaby <jirislaby@kernel.org>,
-	linux-kernel@vger.kernel.org,
-	linux-serial@vger.kernel.org
-Subject: Re: [PATCH] serial: 8250: Check THRE in the LSR on polled ports
-Date: Mon, 14 Dec 2026 04:31:52 -0500
-Message-ID: <20261214093152.59086-1-joseph@telaak.dev>
-X-Mailer: git-send-email 2.50.1
-In-Reply-To: <ax-ygBnSd5hm7Uy9@ashevche-desk.local>
-References: <20261211-serial-8250-polled-thre-v1-1-4ec23e18149f@telaak.dev> <ax0FbCZrYomZaZlt@ashevche-desk.local> <20261213212818.21672-1-joseph@telaak.dev> <ax-ygBnSd5hm7Uy9@ashevche-desk.local>
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C2497606A31D;
+	Mon, 14 Dec 2026 09:32:17 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C2497606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linutronix.de
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linutronix.de
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=linutronix.de header.i=@linutronix.de header.a=rsa-sha256 header.s=2020 header.b=Es1sccOj;
+	dkim=pass header.d=linutronix.de header.i=@linutronix.de header.a=ed25519-sha256 header.s=2020e header.b=NEMONmf+
+Date: Mon, 14 Dec 2026 10:32:14 +0100
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linutronix.de;
+	s=2020; t=1797240736;
+	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
+	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
+	 content-transfer-encoding:content-transfer-encoding:
+	 in-reply-to:in-reply-to:references:references;
+	bh=20E+Ah0z400cII2M8A90NAx4P9/HbAxH8c9EAY1wcrE=;
+	b=Es1sccOjyksM0dpT9ooitGHrSKq9q2FpIMth4NkJI92G3M8IrNY1Gu3RWy2UB9rmwssYnt
+	2xcDCFMpUJKv1Q143g+wPs5IX71Q6jBFVL/Zo+r9cwO3UzLX/+j9+Ir4J6oZh8lIrgkPoN
+	v80vpSCM8NABW27/LFf99WHs3fxBxISydcTbf+/FNKS5SlpGbTyRqixD+tRRC1Ls2IZmM/
+	TO/csjo87vpV2a3Ne0zFgLQp5lNcecepIYluLFqULES+2rD1jn5Ac6DOm2Bec/iuA+AMoE
+	r9lPsdFJJ3NF5Tspmz3A3918JNHCxwwhhD97gLAvvBkXCCUKNPpSFcgPlubeUw==
+DKIM-Signature: v=1; a=ed25519-sha256; c=relaxed/relaxed; d=linutronix.de;
+	s=2020e; t=1797240736;
+	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
+	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
+	 content-transfer-encoding:content-transfer-encoding:
+	 in-reply-to:in-reply-to:references:references;
+	bh=20E+Ah0z400cII2M8A90NAx4P9/HbAxH8c9EAY1wcrE=;
+	b=NEMONmf+q7nVqWqQmZpP2e1xmvhgCuVgnrBqT/Hc+Ztwis7Li040krrdyU9SPejFHJEHuC
+	+dCqLLiZ+SWXeCCw==
+From: Thomas =?utf-8?Q?Wei=C3=9Fschuh?= <thomas.weissschuh@linutronix.de>
+To: Arnd Bergmann <arnd@arndb.de>
+Cc: John Stultz <jstultz@google.com>, Thomas Gleixner <tglx@kernel.org>, 
+	Stephen Boyd <sboyd@kernel.org>, Miroslav Lichvar <mlichvar@redhat.com>, 
+	Nathan Chancellor <nathan@kernel.org>, Nick Desaulniers <ndesaulniers@google.com>, 
+	Bill Wendling <morbo@google.com>, Justin Stitt <justinstitt@google.com>, 
+	linux-kernel@vger.kernel.org, llvm@lists.linux.dev, kernel test robot <lkp@intel.com>, 
+	stable@vger.kernel.org
+Subject: Re: [PATCH] time: Gate the compat gettimeofday() definition behind
+ CONFIG_COMPAT
+Message-ID: <20261214102929-85185aea-d873-48bb-abde-27c9ec2b41fc@linutronix.de>
+References: <20261214-time-compat-ifdef-v1-1-3a1e230198f1@linutronix.de>
+ <2937a51c-5d42-477b-9898-1deddeb5b374@app.fastmail.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -85,16 +79,47 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+Content-Type: text/plain; charset=iso-8859-1
+Content-Disposition: inline
 Content-Transfer-Encoding: 8bit
+In-Reply-To: <2937a51c-5d42-477b-9898-1deddeb5b374@app.fastmail.com>
 
-On Mon, Dec 14, 2026 at 11:10:24AM +0200, Andy Shevchenko wrote:
-> Wait, it has ACPI tables as well as DT? Or I didn't get the last part in the
-> parentheses about ACPI.
+On Mon, Dec 14, 2026 at 10:05:04AM +0100, Arnd Bergmann wrote:
+> On Mon, Dec 14, 2026, at 09:12, Thomas Weiﬂschuh wrote:
+> > Compat system calls do not make sense without CONFIG_COMPAT. While the
+> > related CONFIG_COMPAT_32BIT_TIME has a similar name, it does not depend
+> > on CONFIG_COMPAT but can also be used on 32-bit systems.
+> > On a system with CONFIG_COMPAT=n and CONFIG_COMPAT_32BIT_TIME=y both the
+> > ENOSYS stub and the actual system call are defined.
+> >
+> > Clang with CONFIG_LTO_FULL detects this:
 
-Yes, both. The firmware's DSDT describes the PCI buses but not the
-UARTs, so the UARTs come from DT, where a serdev device sits on one of
-them. Their interrupt is a PCI interrupt routed by the DSDT's _PRT, and
-a DT node can't refer to that, so the ports have no IRQ and are polled.
+Of course I messed up the config name, this should be CONFIG_LTO_CLANG_FULL.
 
---
-Joseph
+> >   ld.lld: error: <unknown>:0: compat_sys_gettimeofday changed binding 
+> > to STB_GLOBAL
+> 
+> I haven't been able to reproduce this on i386_defconfig with
+> CONFIG_LTO_CLANG_FULL and using clang-22, but the patch makes sense.
+
+I was able to reproduce this on v7.4-rc7, with clang 23.1.7 and
+allnoconfig + CONFIG_LTO_CLANG_FULL=y + CONFIG_COMPAT_32BIT_TIME.
+
+> Is that the only such error you get with LTO?
+
+With the config above, yes. I did not try others. 
+I intend to send a patch to make this case more obvious, too.
+
+> > Gate the compat system call behind CONFIG_COMPAT again.
+> >
+> > Reported-by: kernel test robot <lkp@intel.com>
+> > Closes: 
+> > https://lore.kernel.org/oe-kbuild-all/20261212222403.fiNPujte-lkp@intel.com/
+> > Fixes: dce21fb3d570 ("time: Respect COMPAT_32BIT_TIME for old time type 
+> > functions")
+> > Cc: stable@vger.kernel.org
+> > Signed-off-by: Thomas Weiﬂschuh <thomas.weissschuh@linutronix.de>
+> 
+> Reviewed-by: Arnd Bergmann <arnd@arndb.de>
+
+Thanks!
