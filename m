@@ -1,109 +1,110 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=103.168.172.142
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797277077;
-	b=sA3tqizchmPiP6qtjTDgGBRi67E0ZgrKsw7kpQbs5g43H43mrEMFRQwGROE1aAxktyU6
-	 mCk+iCpa5vhb+I3qXbxx2xYY0azZlxWw2aDpjh/EJ6bysOKCiOWtIFsCgdtk8PziRXpVW
-	 9FixLhHPnqcThVdsst59x8WPoEoZjv8C9nu8yjpmiJmXv2z6Aia4BsSa0EoujTOe5f+9S
-	 awAFAHC3XWvTzsEZ5G67gQWl+h4ENp48GVBZotiwMOF2nvhKi/Bl6j2ogf2KeAlhvPKbz
-	 RnUF8k6Ca+9WDSxZEruzz2PGXIgdJGQwe5d9EnRGeiQla9r5PF99D2sr8LzHqGLcMPg==
+	t=1797277089;
+	b=nnbbIuTKLq288x2upF3cVvb9gm0LvWJSdjNy0kJ/LerFoYQVMSgKaWu3AcSP2e0wxQGh
+	 URjNmJE7x+TygsYZfiH98CURBSefAbnWuurPE6YTl02dJTt0Y2J8W+0dYA4xCmGMpchHU
+	 WQ991+RSntcfZSgK1DQK0D5jqEtV/xZu7NO0aEvquccUMsvbxNhGo08OM5Q0xMTCVjCVs
+	 wE6cW3lFxbZfzE81DDtf4yllzMqszwuglKnHIAQZyDioX47bXuVJunNj6JeUf9G3rVc5X
+	 gkTlrp3uE6l4HPL1nfXc9Eiap5s+y8hkMeYFQ8pJNG4fgoioblOsQAGkmBvXZUHSLRw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797277077;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797277089;
 	h=DMARC-Filter:Received:Received:DKIM-Signature:DKIM-Signature:
 	 X-DKIM2-Info:DKIM2-Signature:X-DKIM2-Info:Message-Instance:
 	 X-ME-Sender:X-ME-Proxy-Cause:X-ME-Proxy:Feedback-ID:Received:X-Mailer:
-	 MIME-Version:X-ThreadId:Date:From:To:Cc:Message-Id:Subject:
-	 Content-Type:Content-Transfer-Encoding;
-	bh=rbWeRrGOeFmybb50I8GvotjF2s4O7H5hRJggOc2Eets=;
-	b=us8L2f8YgS5k4logQrolfRwmzQ4AqeR57eKda4+CMlfHDfG/Ynbna3GC8KA3P7me+s8Z
-	 8wDeNf75AYpqLWNZxj69jdc93IO1z2HLsGcNByVBhIl9XjL+m9tmWHzujkAINQus38cXh
-	 3yOdmt+jetaGtK/5sFAFAgaxhaVnuoGioyo5q5rtV3Lx4uWIagYPpx1RdbJuWIZ7BbA+N
-	 vtJBWf2rC9plU0bAmyy7CF2xLqIjQDlQzNaGIU8wypWAMDSnLY+E9BRs6Nmp6kOWHGDQT
-	 s2Xcp/es/KaTBdcu/bMX3xvSGB6bZGgUpV6pJXcdIZ9O67V8J5Jfln8ZFm1NHXVRt1Q==
+	 MIME-Version:X-ThreadId:Date:From:To:Cc:Message-Id:In-Reply-To:
+	 References:Subject:Content-Type:Content-Transfer-Encoding;
+	bh=x+OTRhQ6Ki6jH6fSdDxIxvoQALpDRWuNXaPuSeok55c=;
+	b=C7xZFyqasgkwMDk4hieALENgAlgEO0K0o52zQwi0vfh5dOLdhncpfWrbTDcoRcS48iQn
+	 6y8VPpomBgxHdQWFiKaZs5jYo6MbsaPUFskc8RwihhhPahU1veumPG04GeWRVE6o0tdNp
+	 NC1cet2UGXg9rU58meI9wheDMt2m7kli+PIPJcIXkWVrFxycc067377P7enhgVRFU1paT
+	 ho/V/vNGkcctchfjjCQbf8fk7hCKE0sKA0GgDtqqEsbxoKFvE2XhrxBW251dOiuqlmnpk
+	 ZsidOwCadhDheom852MfiJ4Rzzm32UQABP1Jx2aAuY6+DADBgjttFih69U7At6j0rzg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=bacik.io;
 	spf=pass smtp.mailfrom=bacik.io;
-	dkim=pass header.d=bacik.io header.i=@bacik.io header.a=rsa-sha256 header.s=fm1 header.b=ZtwGtIao;
-	dkim=pass header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=hY0XMOV4;
+	dkim=pass header.d=bacik.io header.i=@bacik.io header.a=rsa-sha256 header.s=fm1 header.b=UCuKJlWB;
+	dkim=pass header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=VJ2xgdM9;
 	arc=none smtp.remote-ip=103.168.172.142
 Received: from flow-a7-smtp.messagingengine.com (flow-a7-smtp.messagingengine.com [103.168.172.142])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5E3AA606A327
-	for <linux-kernel@vger.kernel.org>; Mon, 14 Dec 2026 19:37:56 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5E3AA606A327
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4F71D606A31D
+	for <linux-kernel@vger.kernel.org>; Mon, 14 Dec 2026 19:38:09 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4F71D606A31D
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=bacik.io
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=bacik.io
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=bacik.io header.i=@bacik.io header.a=rsa-sha256 header.s=fm1 header.b=ZtwGtIao;
-	dkim=pass (2048-bit key, unprotected) header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=hY0XMOV4
+	dkim=pass (2048-bit key, unprotected) header.d=bacik.io header.i=@bacik.io header.a=rsa-sha256 header.s=fm1 header.b=UCuKJlWB;
+	dkim=pass (2048-bit key, unprotected) header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=VJ2xgdM9
 Received: from phl-compute-02.internal (phl-compute-02.internal [10.202.2.42])
-	by mailflow.phl.internal (Postfix) with ESMTP id 902CA1380330
-	for <linux-kernel@vger.kernel.org>; Mon, 14 Dec 2026 14:37:55 -0500 (EST)
+	by mailflow.phl.internal (Postfix) with ESMTP id 814EF138034A
+	for <linux-kernel@vger.kernel.org>; Mon, 14 Dec 2026 14:38:08 -0500 (EST)
 Received: from phl-imap-04 ([10.202.2.82])
-  by phl-compute-02.internal (MEProxy); Mon, 14 Dec 2026 14:37:55 -0500
+  by phl-compute-02.internal (MEProxy); Mon, 14 Dec 2026 14:38:08 -0500
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=bacik.io; h=cc
 	:cc:content-transfer-encoding:content-type:content-type:date
-	:date:from:from:in-reply-to:message-id:mime-version:reply-to
-	:subject:subject:to:to; s=fm1; t=1797277075; x=1797280675; bh=rb
-	WeRrGOeFmybb50I8GvotjF2s4O7H5hRJggOc2Eets=; b=ZtwGtIaosF2PWDIlIC
-	wLhWv7W+ZpwqzJ0jT57mD4wnjdwbGG3ar6JxuRcbmmALcFdgDsEognDOO4dyAEnd
-	1b9YnL82bvTVWYgAGj4dW7fP4KVi/3sYkiut32KDkOb5yVVqqAAaXN24WqnHn13q
-	PgGiTdC0kbghyzb/TXZ2G3Ya0WHz0w3MRnERL1FkxvC/d/2xjg6oD+7wpJew62Un
-	j6LhEWKW3qozYY/Uap6tIPk13tsItGmZYT/4DqcRzmaqJPa2iX9oeyp6JGUrOiTU
-	2Uvmm1mh1EBLdEpuRUDndN20UfmD/b6Gg8v0otwY7heVA8ZfrBO2m5LvWBNu5zza
-	uEnA==
+	:date:from:from:in-reply-to:in-reply-to:message-id:mime-version
+	:references:reply-to:subject:subject:to:to; s=fm1; t=1797277088;
+	 x=1797280688; bh=x+OTRhQ6Ki6jH6fSdDxIxvoQALpDRWuNXaPuSeok55c=; b=
+	UCuKJlWBqgFUL4WiAJ3K0t6we1t76d+Y9ZOb2rtBtkhknm/XAZcijq0Ut6Mrjn0K
+	UYFNhXePTK0JIYaT3VeqzzgRqESjcm5zNAFkJyPnc7D0xr4wvrWUl6wrr0+mF71W
+	hZaeo1Fk71h/FsEQ1VsQ7qfP7nm1XoJfwZFoz5/glwVXoBTV0QhsGL9o3mg9HFKT
+	1suKXR/ZejTOgqw91e3ek0GTwyf8dG4u2Ad7hoHgGnvISiBfNPwbgPK4Pw2Y6xLs
+	TRbZcUkJuszePBwHmK9HKcBR55BeERev+oCyaBrW23oeI+q67LwFvCzF81MJrveK
+	Qu87pPzYQo6IFDqgtLtP6g==
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=
 	messagingengine.com; h=cc:cc:content-transfer-encoding
 	:content-type:content-type:date:date:feedback-id:feedback-id
-	:from:from:in-reply-to:message-id:mime-version:reply-to:subject
-	:subject:to:to:x-me-proxy:x-me-sender:x-me-sender:x-sasl-enc; s=
-	fm1; t=1797277075; x=1797280675; bh=rbWeRrGOeFmybb50I8GvotjF2s4O
-	7H5hRJggOc2Eets=; b=hY0XMOV4iNJ4FTwypqc/qog1tjx9WWcXAwBqobl/2E6i
-	VZ5DjpeyeWpk0I1HP6m+Gn+Whvu1bA16Wj2vk+T41XjWNXO4R6mx0Hj7kNi3oVdF
-	vkKl2+S5D7hCf5CaynX2hkPcZRjvDUVOUY3pmiDzrPl/9vgEw9r9wAthVag2MMGa
-	uQj0an5HXLZn1stUJ/pX3AgvoffKgZ2Th0gz+KgbRW7WesgEK/Cs42sU7mKw/r4/
-	1EptsDIE90H/QZtJ4byfQghrpwkXOXdLArBTGpu7fneTlGiUDZEUdt7Y8XmXgWE/
-	bXJQS3sf5GeG4xhZka6dA98DAN1hQXF76pwRfT+cgA==
+	:from:from:in-reply-to:in-reply-to:message-id:mime-version
+	:references:reply-to:subject:subject:to:to:x-me-proxy
+	:x-me-sender:x-me-sender:x-sasl-enc; s=fm1; t=1797277088; x=
+	1797280688; bh=x+OTRhQ6Ki6jH6fSdDxIxvoQALpDRWuNXaPuSeok55c=; b=V
+	J2xgdM9nO59yEcOY8sj/7vkGL4Hq89SsYGKSU9Vwuz8uZRB9lJumtEc+AD4OAHcs
+	jWQvtfTbg4v09uKMMnu5UtHSfCSH6VIgadT4/jIlJoV6WjkkHwTkE5J7tFx/4slO
+	gMhDiO5/pEQHkEbFzPnAPCDzgeNUZ5EEFhYp71SwEpVS9REti54Wr4A28Daq/+H9
+	/RnEEZxcdxvkt3Eoz7HluPTDbPiTViPOdFAXRHV0wrUANBgrxinsQCTuDl7Gl1nY
+	FXLa86CON9m1Vs/t/IUJywaANK2n+tAkfjU7QErqUNE2fMpb8UM6uH83aFRLrnWj
+	EUfky7Nu3eXXgoidcUCRQ==
 X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
 	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
 	action=sign d=bacik.io a=rsa-sha256;
-DKIM2-Signature: i=1; m=1; t=1797277075; d=bacik.io;
+DKIM2-Signature: i=1; m=1; t=1797277088; d=bacik.io;
 	mf=PGpvc2VmQGJhY2lrLmlvPg==;
 	rt=PGxpbnV4LWtlcm5lbEB2Z2VyLmtlcm5lbC5vcmc+;
-	s=fm1:rsa-sha256:QyQyGANvnpyxUFcgIM7Qdanb+7tVqtGrVbvBFL4l+N3zGnS
-	6ENBLa/vvQc/+ZWFZtk1HIkQh/9w3OK3hWCKCtCLhc/bL/p5jajN99mWT09KaGra
-	IC2/Qrp1g7eKmcUGUGyV2oEu7e7FWIxbvtnch5B9fhwWD7C0RaL3IpoVUY3LwiMq
-	+DBaTXTWSpTdwkDnhkVHYkyGfQm9/8Psi3//2l8SUEmpWHRcx07q6SMk9oikoqNr
-	HMHlfvVQ13rZHl9nFTKjbE1AzNnGa/m95gP97+Oyeg8z6VYMHV6B6J/ve1Kly32w
-	0lVm+FNsf1yq04d9WHBiyWkPxadeKI/mKP8lmYg==;
+	s=fm1:rsa-sha256:XbXBJoRelK12xAUkhtasNg4U2Qj2m7uXDPX5kSPNf2lvPo6
+	NPQ2UODLd3kWR+UaUWUfNxilY2u86OBODO1D93O3CsrFeDboq4CflhofJRv83Qjh
+	i3SAvquwhgva+t+HIrmwD5QeCCOOxh2hIOOX6RzaXUOEbd/BTo/rYq8wzLB+PFol
+	w3B3kmSWIAcKdLB7AjCHCgBUYs3Q9MYP9PuIcDndAr3jJsF7Z2KZcCdsxLnpRfk9
+	C4OtfNT7W6jEZF3mke6tfu39C0PReLUzQ+9PHSw7H7iiSZMZRdgeblWS4NivGvm1
+	lvReg2huW/aNvteTpeOZLwDmpVeAs37ZgG408Jw==;
 X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
 	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
-	action=mi-m=1; hc=10;
+	action=mi-m=1; hc=12;
 	hn=cc,content-transfer-encoding,content-type,date,feedback-id,
-	from,message-id,mime-version,subject,to;
-Message-Instance: m=1; h=sha256:O7wgmH2XgQcdCW7Y2ddwAgSzwBVTzKZ38AmqUx4lCIA=:yRSTLqHEaC479iPx39jhQ0XlEzD5adL4ezpyAMyKC+E=;
-X-ME-Sender: <xms:kUUga6uNqxU0C8eNDVas1WmUrWJAy77PbNDYjfP21vn7zADuTcNWkA>
-    <xme:kUUga6THhRpKGLmVoeQUu3G9uJ2LkoCwWYhALzO2ArpZtU3ywcIAXmrZbfCjqbAvb
-    bf5ef7JngGLZX_Q1UafGXjVaTtLQT_b4u0yp5mu23Gy5loQLkalZC1K>
-X-ME-Proxy-Cause: dmFkZTEWvRVVS5Sb4EmbgsuNF7SwqrM4FgqQkF4MjAYn2pdQgmypYurncb1mGXih4m5ECC
-    IMlun66ugk25MhX4l6Gb9zixI2+H1CZuFBMKhxjXTz7J+yuYOcwCLcRUM1xyRTJX/jM4MC
-    Uvu1Qqp9yGXISHlQWgUFIOT3SANiMO5M8jpQHkhC8gn0nslkKfaFRNATCFAJQrUa0PC3nR
-    LW7Y7MZ3+Hfxwvsz6688A+N3T/TUh29ebOW74Z9ie2JUTXhCQqjcwiTSPBLWis/mFxXqji
-    4/JmSQVX8HNSb7+IefDaxhWkNP1wCQ287jk98t0hvIRr3LCdeOANtWsG4V/k8MxeAyHjrG
-    g8zU5JdETc9nj9JyX/Xw118uBNl7ppphv2ds9oaIoTTcrU19sizrIXi8iomcS6dGZwDZQO
-    ROLL1723QfkeXHTA54rFQsVEiNNf6DIlp9asL1Y1p9uOd2+jb+f1Sr84f5DsLmpSEtKg1v
-    di5XOyjF02wOEAHNrUqHJlmpA5DiziqwijQ8oIu95RUmR0fTksk0l9akZ/XIOpbu3/gl5g
-    ESezxxSeGAjOpbWxU1AbUSt/O3b7aMR3ZBt4B7mSjfjxVtKutdbuRgP4Cran+FVhSj3F20
-    FJz+CWTIOe/1Qq0b9PHbwKiF7pUqDv8y9gYNv4kC68rh9dXbg/VdHWrbx1XA
-X-ME-Proxy: <xmx:kUUga_xI_DWcQA8IvGUYcyAvrvlCeBPYYnn9SCuutwuNXrlequQfBA>
-    <xmx:kUUga8mwwEAuUr9ugcnOzTaHEqXjZ_owEPG4mH-GCFrZ-LAh6NcWdw>
-    <xmx:kUUga1bT-VScMVpMyaSRRG2z_YpmJZrywLPvQR7V1f3a9wd2B7ftGA>
-    <xmx:kUUga2EiE-dRACI9sI26TCvWnZ8xXgrzwaPLOwqubUfHmcgCowkPhw>
-    <xmx:k0Ugaz6I0JNNlg2GoVB-S6smWFYkDzousHfHqJELTtJRwkVhCd2SPil0>
+	from,in-reply-to,message-id,mime-version,references,subject,to;
+Message-Instance: m=1; h=sha256:ODz9f8GyTQQVFNfUa48Kt1U6jRyZGhKHEte6axc3AJw=:RjMAf5T/lsX0BmllSoQ1Uq08mLWI5+lB9C1Vh0tiU6g=;
+X-ME-Sender: <xms:oEUga5MtC1CljZJciLvBXSTRsL0Ga6O6-G4GnJs7gUtDePG1Lcrcgw>
+    <xme:oEUga2xNx3jaxesbg-pqLN_x-MvKg942guoKHmoPUy5FEVK_OFdNkDC32IjJmgk11
+    ECUGwScTdd_xKg9ttSECU0z2Z2t_ilKtpyijYIp0oGiDyLvymDuKPn->
+X-ME-Proxy-Cause: dmFkZTEsoPoeDMgEEHQd3wCCZnXHxzg+/S4G0AwmLm43pUqHff5KkAeQmibNveYl1BInQe
+    TyzCPlNAjcqBQISQrFuj4rUWbUm1TaJ9WCihjdNXHyUoZRUD/h167xzEgJdhwNqUSKfmoB
+    zKQYwkydWqHtkhsuOaFU77LETpnJTEvHshrU4EAzlbYvhcFoXdJJkGl7sGnOiQ6X5XHR4f
+    pkufqHT4COGXjugE6ndkrsB/6KHYHIMqo2Fp0Ix6NmOWYN2xuJ1lXk3VNda37ENp0ym3kn
+    ljH2G82rsOePcOjqIzQEnSLNl6OKEp6ndFm3zVX4GHBG4r+BQ9EOf2rCOLcVlZKzfjmXfa
+    i3rn8n8v/f+PUkbm1vfhFpcT89Q8/FR866e0SbyEbKATXjAptmgCQ/WGBCugg+pYPNTkNH
+    EeLP5kIn3hpsN6InpKMoWqkgdSjsDt9kS1csEXarzciHloBjEjK9UXr1Xy+a7Oyfezre/H
+    xGIYvdU8ANpu+8ISxnRX8UWMmvxrhRR05QGZYYMARXctqS7Q4ggRdPZr66c/HuJMkRkykF
+    eG6LCTbQ6YBsPl48olOXR7w+3SAtS70lozMYAOLwE0fLsXB1pCQsdkbwG5IBtuJu+o0ujj
+    KyTzgiDT4TksQUmP/qOhIjyLb3Iq6nSQeFkmqyEocwF0bwQ+C30khwCD5M7A
+X-ME-Proxy: <xmx:oEUga6ThbUvm36QzxNY5SiUtDXP9AWixkheyW1qEK0lLsgoCYkyfPA>
+    <xmx:oEUga1GgJdxvzwHdMPtRWpDMwrFOevKsmGW3V11JTyu9bPPC2Wg8Dg>
+    <xmx:oEUgaz4AiO8D8ZDMnO-55b7ucuVp8r7TqmqCwonu_aTjOd2Ubo1kIw>
+    <xmx:oEUgaymx1AfnFCHch1EBF3wSQth5cPJk1GzfCYDhG1QmQErlGyF9ww>
+    <xmx:oEUga6bsq3Q7KlZsWuRZr1ABe6chqICAtsAGTuy1WDVMn0rtaw5HYsRR>
 Feedback-ID: i236e4a9b:Fastmail
 Received: by mailuser.phl.internal (Postfix, from userid 501)
-	id 597CBB6006E; Mon, 14 Dec 2026 14:37:53 -0500 (EST)
+	id 1BB17B6006E; Mon, 14 Dec 2026 14:38:08 -0500 (EST)
 X-Mailer: MessagingEngine.com Webmail Interface
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
@@ -115,7 +116,7 @@ List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 X-ThreadId: AB-iJVyrODcZ
-Date: Mon, 14 Dec 2026 14:37:33 -0500
+Date: Mon, 14 Dec 2026 14:37:47 -0500
 From: "Josef Bacik" <josef@bacik.io>
 To: "Christian Brauner" <brauner@kernel.org>,
  "Alexander Viro" <viro@zeniv.linux.org.uk>
@@ -137,155 +138,248 @@ Cc: "Jan Kara" <jack@suse.cz>, "Jeff Layton" <jlayton@kernel.org>,
  linux-api@vger.kernel.org, linux-security-module@vger.kernel.org,
  netdev@vger.kernel.org, io-uring@vger.kernel.org,
  linux-kernel@vger.kernel.org
-Message-Id: <20261214-b4-ofd-seals-v1-0-568b92b95aa7@bacik.io>
-Subject: [PATCH RFC 00/13] fs: add seals to open files
+Message-Id: <20261214-b4-ofd-seals-v1-4-568b92b95aa7@bacik.io>
+In-Reply-To: <20261214-b4-ofd-seals-v1-0-568b92b95aa7@bacik.io>
+References: <20261214-b4-ofd-seals-v1-0-568b92b95aa7@bacik.io>
+Subject: [PATCH RFC 04/13] fs: add F_OFD_SEAL_META
 Content-Type: text/plain
 Content-Transfer-Encoding: 7bit
 
-Hello,
+A task that's only supposed to read and write a file may also be able to
+change its mode, owner, xattrs and so on, if it runs as the right user.
 
-If you pass an fd to another task, it can do a lot more with it than you
-might want.  It can open the file again through /proc/self/fd with a
-different mode, do any ioctl, fchmod() it, connect a socket to something
-else, or leave a directory with "..".  There's no way to tell it "this is a
-handle, use it, but don't change what it is".
+Add F_OFD_SEAL_META, which makes fchmod(), fchown(), fsetxattr() and
+everything else that uses the open file to change the inode fail with
+EPERM.  That includes things like F_SETPIPE_SZ and the seals of a memfd.
 
-I want this for cells [1], which get their files from whoever creates them,
-but I think it's useful for everybody who passes fds to something that they
-don't trust.  So this adds seals to struct file, a bit like those of a
-memfd.  Each of them takes something away from everybody who has the file,
-and nobody can remove it:
+fchmodat() and the like with an empty path already fail because of
+F_OFD_SEAL_REOPEN.  What's only in a single file system, such as
+FS_IOC_ENABLE_VERITY, still works.
 
-    F_OFD_SEAL_REOPEN    opening it again through /proc or an empty path
-    F_OFD_SEAL_FLAGS     changing its flags, except for O_NONBLOCK
-    F_OFD_SEAL_META      changing its inode, like with fchmod()
-    F_OFD_SEAL_IOCTL     all ioctls, except for a few that don't hurt
-    F_OFD_SEAL_BENEATH   leaving the directory
-    F_OFD_SEAL_ADDR      binding or connecting the socket
-    F_OFD_SEAL_SOCKOPT   changing the options of the socket
-    F_OFD_SEAL_SEAL      adding more seals
-
-There's also F_OFD_SEAL_ALL, which is all of them, and any that we add
-later.
-
-Landlock and seccomp are for tasks, so you'd have to set them up in every
-task that gets the file, and they can't tell it from the other files that
-the task has.
-
-FreeBSD has Capsicum and FD_RESOLVE_BENEATH for this, which are on the fd.
-The seals are in struct file, so dup(), SCM_RIGHTS and so on don't have to
-know about them.  The downside is that they're also for the task that adds
-them, so if that still wants to do any of this, it has to open the file
-twice.
-
-struct file grows from 176 to 184 bytes.  That's still three cache lines,
-but now ioctl(), sendto(), lookups that start at an fd and so on have to
-read the third one as well.
-
-I'd like to know what you think about the whole idea, and also about:
-
-- F_ADD_SEALS.  Bit 31 says that it's not about a memfd.  fcntl.h reserves
-  that for signed error codes, but it's never returned.  F_GET_SEALS has no
-  argument, so adding 0 seals is how you read them.  I can also add new
-  fcntl commands instead.
-
-- F_OFD_SEAL_ALL.  A newer kernel can have more seals, so a program that
-  uses this may break there.  Without it, you'd have to change all programs
-  for each new seal.
-
-- Who can add seals.  That's the user who opened the file, or CAP_SYS_ADMIN
-  in that user's namespace.
-
-- /proc/pid/map_files, which F_OFD_SEAL_REOPEN doesn't cover, because you
-  need CAP_CHECKPOINT_RESTORE for it and tracers use it.
-
-Patch 10 has the details of what each seal covers.  The selftests pass with
-KASAN and lockdep.
-
-[1] https://lore.kernel.org/all/20261105-b4-cells-v3-0-bc9095937a84@toxicpanda.com/
-
-This is against vfs.all.  Thanks,
-
-Josef
-
+Signed-off-by: Josef Bacik <josef@bacik.io>
 ---
-Josef Bacik (13):
-      fs: let F_ADD_SEALS seal open files
-      fs: add F_OFD_SEAL_REOPEN
-      fs: add F_OFD_SEAL_FLAGS
-      fs: add F_OFD_SEAL_META
-      fs: add F_OFD_SEAL_IOCTL
-      fs: take mount_lock in path_is_under() only if needed
-      fs: add F_OFD_SEAL_BENEATH
-      net: add F_OFD_SEAL_ADDR
-      net: add F_OFD_SEAL_SOCKOPT
-      Documentation: describe the seals of open files
-      selftests: test the seals of open files
-      selftests: test F_OFD_SEAL_BENEATH
-      selftests: test the seals of sockets
+ fs/fcntl.c                     | 15 +++++++++++----
+ fs/file_attr.c                 |  7 +++++++
+ fs/ofd_seals.c                 |  2 +-
+ fs/open.c                      |  5 +++++
+ fs/utimes.c                    |  3 +++
+ fs/write_streams.c             |  3 +++
+ fs/xattr.c                     | 11 +++++++++--
+ include/uapi/linux/ofd_seals.h |  2 ++
+ 8 files changed, 41 insertions(+), 7 deletions(-)
 
- Documentation/userspace-api/index.rst              |    1 +
- Documentation/userspace-api/ofd-seals.rst          |  260 +++++
- drivers/tty/tty_io.c                               |   12 +
- fs/Makefile                                        |    2 +-
- fs/autofs/autofs_i.h                               |    4 +
- fs/exec.c                                          |   13 +-
- fs/fcntl.c                                         |   63 +-
- fs/fhandle.c                                       |    4 +
- fs/file_attr.c                                     |    7 +
- fs/file_table.c                                    |    1 +
- fs/fuse/dev.c                                      |    5 +
- fs/ioctl.c                                         |   61 +-
- fs/namei.c                                         |  144 ++-
- fs/namespace.c                                     |   18 +-
- fs/ofd_seals.c                                     |  124 ++
- fs/open.c                                          |   15 +
- fs/overlayfs/params.c                              |    6 +
- fs/proc/fd.c                                       |    1 +
- fs/stat.c                                          |    4 +-
- fs/utimes.c                                        |    3 +
- fs/write_streams.c                                 |    3 +
- fs/xattr.c                                         |   11 +-
- include/linux/fs.h                                 |    2 +
- include/linux/namei.h                              |    5 +-
- include/linux/ofd_seals.h                          |   24 +
- include/linux/tty.h                                |    3 +
- include/uapi/linux/ofd_seals.h                     |   36 +
- io_uring/uring_cmd.c                               |    6 +
- kernel/sys.c                                       |    5 +
- net/socket.c                                       |   91 +-
- tools/testing/selftests/Makefile                   |    1 +
- tools/testing/selftests/ofd_seals/.gitignore       |    9 +
- tools/testing/selftests/ofd_seals/Makefile         |    7 +
- tools/testing/selftests/ofd_seals/addr.c           |  366 ++++++
- tools/testing/selftests/ofd_seals/beneath.c        | 1201 ++++++++++++++++++++
- tools/testing/selftests/ofd_seals/config           |   11 +
- tools/testing/selftests/ofd_seals/flags.c          |  414 +++++++
- tools/testing/selftests/ofd_seals/ioctl.c          |  446 ++++++++
- tools/testing/selftests/ofd_seals/meta.c           |  595 ++++++++++
- tools/testing/selftests/ofd_seals/ofd_seals_test.h |  357 ++++++
- tools/testing/selftests/ofd_seals/reopen.c         |  608 ++++++++++
- tools/testing/selftests/ofd_seals/seals.c          |  552 +++++++++
- tools/testing/selftests/ofd_seals/sock_util.h      |   68 ++
- tools/testing/selftests/ofd_seals/sockopt.c        |  453 ++++++++
- 44 files changed, 5990 insertions(+), 32 deletions(-)
- create mode 100644 Documentation/userspace-api/ofd-seals.rst
- create mode 100644 fs/ofd_seals.c
- create mode 100644 include/linux/ofd_seals.h
- create mode 100644 include/uapi/linux/ofd_seals.h
- create mode 100644 tools/testing/selftests/ofd_seals/.gitignore
- create mode 100644 tools/testing/selftests/ofd_seals/Makefile
- create mode 100644 tools/testing/selftests/ofd_seals/addr.c
- create mode 100644 tools/testing/selftests/ofd_seals/beneath.c
- create mode 100644 tools/testing/selftests/ofd_seals/config
- create mode 100644 tools/testing/selftests/ofd_seals/flags.c
- create mode 100644 tools/testing/selftests/ofd_seals/ioctl.c
- create mode 100644 tools/testing/selftests/ofd_seals/meta.c
- create mode 100644 tools/testing/selftests/ofd_seals/ofd_seals_test.h
- create mode 100644 tools/testing/selftests/ofd_seals/reopen.c
- create mode 100644 tools/testing/selftests/ofd_seals/seals.c
- create mode 100644 tools/testing/selftests/ofd_seals/sock_util.h
- create mode 100644 tools/testing/selftests/ofd_seals/sockopt.c
----
-base-commit: 4ee2c390d71c910f9d981bd18b895e6b85f572b4
-change-id: 20261214-b4-ofd-seals-491a8522e764
+diff --git a/fs/fcntl.c b/fs/fcntl.c
+index a53b3862c97eb..e90cf6437e243 100644
+--- a/fs/fcntl.c
++++ b/fs/fcntl.c
+@@ -474,15 +474,22 @@ static bool fcntl_sealed(struct file *filp, unsigned int cmd, unsigned long arg)
+ 	case F_SETSIG:
+ 		return file_sealed(filp, F_OFD_SEAL_FLAGS);
+ 	/*
+-	 * Taking a lease or a dnotify watch can change the owner and FASYNC.
+-	 * Giving one up is fine, because whoever breaks the lease waits for it.
++	 * Taking a lease or a dnotify watch can change the owner and FASYNC,
++	 * and a lease is on the inode.  Giving one up is fine, because whoever
++	 * breaks the lease waits for it.
+ 	 */
+ 	case F_SETLEASE:
+ 		return (int)arg != F_UNLCK &&
+-		       file_sealed(filp, F_OFD_SEAL_FLAGS);
++		       file_sealed(filp, F_OFD_SEAL_FLAGS | F_OFD_SEAL_META);
+ 	case F_NOTIFY:
+ 		return (arg & ~DN_MULTISHOT) &&
+ 		       file_sealed(filp, F_OFD_SEAL_FLAGS);
++	case F_SETPIPE_SZ:
++	case F_SET_RW_HINT:
++		return file_sealed(filp, F_OFD_SEAL_META);
++	case F_ADD_SEALS:
++		/* the seals of a memfd are on the inode */
++		return !(arg & F_SEAL_OFD) && file_sealed(filp, F_OFD_SEAL_META);
+ 	default:
+ 		return false;
+ 	}
+@@ -618,7 +625,7 @@ static long do_fcntl(int fd, unsigned int cmd, unsigned long arg,
+ 			return -EFAULT;
+ 		/* like F_SETLEASE, see fcntl_sealed() */
+ 		if (deleg.d_type != F_UNLCK &&
+-		    file_sealed(filp, F_OFD_SEAL_FLAGS))
++		    file_sealed(filp, F_OFD_SEAL_FLAGS | F_OFD_SEAL_META))
+ 			return -EPERM;
+ 		err = fcntl_setdeleg(fd, filp, &deleg);
+ 		break;
+diff --git a/fs/file_attr.c b/fs/file_attr.c
+index 3b249a0a6b36c..73a0a41b7eac2 100644
+--- a/fs/file_attr.c
++++ b/fs/file_attr.c
+@@ -7,6 +7,7 @@
+ #include <linux/export.h>
+ #include <linux/syscalls.h>
+ #include <linux/namei.h>
++#include <linux/ofd_seals.h>
+ 
+ #include "internal.h"
+ 
+@@ -334,6 +335,8 @@ int ioctl_setflags(struct file *file, unsigned int __user *argp)
+ 	unsigned int flags;
+ 	int err;
+ 
++	if (file_sealed(file, F_OFD_SEAL_META))
++		return -EPERM;
+ 	err = get_user(flags, argp);
+ 	if (!err) {
+ 		err = mnt_want_write_file(file);
+@@ -365,6 +368,8 @@ int ioctl_fssetxattr(struct file *file, void __user *argp)
+ 	struct file_kattr fa = {};
+ 	int err;
+ 
++	if (file_sealed(file, F_OFD_SEAL_META))
++		return -EPERM;
+ 	err = copy_fsxattr_from_user(&fa, argp);
+ 	if (!err) {
+ 		err = mnt_want_write_file(file);
+@@ -468,6 +473,8 @@ SYSCALL_DEFINE5(file_setattr, int, dfd, const char __user *, filename,
+ 		CLASS(fd, f)(dfd);
+ 		if (fd_empty(f))
+ 			return -EBADF;
++		if (file_sealed(fd_file(f), F_OFD_SEAL_META))
++			return -EPERM;
+ 
+ 		filepath = fd_file(f)->f_path;
+ 		path_get(&filepath);
+diff --git a/fs/ofd_seals.c b/fs/ofd_seals.c
+index 11589dbcaa221..7e5992043f182 100644
+--- a/fs/ofd_seals.c
++++ b/fs/ofd_seals.c
+@@ -19,7 +19,7 @@
+ #include <linux/user_namespace.h>
+ 
+ #define OFD_SEALS_FILE		(F_OFD_SEAL_REOPEN | F_OFD_SEAL_FLAGS | \
+-				 F_OFD_SEAL_SEAL)
++				 F_OFD_SEAL_META | F_OFD_SEAL_SEAL)
+ 
+ /*
+  * The seals that this kind of file takes.  A directory takes none, because
+diff --git a/fs/open.c b/fs/open.c
+index 132e5c2fa01e6..876fa2d0c9dd4 100644
+--- a/fs/open.c
++++ b/fs/open.c
+@@ -33,6 +33,7 @@
+ #include <linux/compat.h>
+ #include <linux/mnt_idmapping.h>
+ #include <linux/filelock.h>
++#include <linux/ofd_seals.h>
+ 
+ #include "internal.h"
+ 
+@@ -706,6 +707,8 @@ int chmod_common(const struct path *path, umode_t mode)
+ 
+ int vfs_fchmod(struct file *file, umode_t mode)
+ {
++	if (file_sealed(file, F_OFD_SEAL_META))
++		return -EPERM;
+ 	audit_file(file);
+ 	return chmod_common(&file->f_path, mode);
+ }
+@@ -890,6 +893,8 @@ int vfs_fchown(struct file *file, uid_t user, gid_t group)
+ {
+ 	int error;
+ 
++	if (file_sealed(file, F_OFD_SEAL_META))
++		return -EPERM;
+ 	error = mnt_want_write_file(file);
+ 	if (error)
+ 		return error;
+diff --git a/fs/utimes.c b/fs/utimes.c
+index e22664e4115f6..3bcb1ceefce1c 100644
+--- a/fs/utimes.c
++++ b/fs/utimes.c
+@@ -8,6 +8,7 @@
+ #include <linux/compat.h>
+ #include <asm/unistd.h>
+ #include <linux/filelock.h>
++#include <linux/ofd_seals.h>
+ #include "internal.h"
+ 
+ static bool nsec_valid(long nsec)
+@@ -113,6 +114,8 @@ static int do_utimes_fd(int fd, struct timespec64 *times, int flags)
+ 	CLASS(fd, f)(fd);
+ 	if (fd_empty(f))
+ 		return -EBADF;
++	if (file_sealed(fd_file(f), F_OFD_SEAL_META))
++		return -EPERM;
+ 	return vfs_utimes(&fd_file(f)->f_path, times);
+ }
+ 
+diff --git a/fs/write_streams.c b/fs/write_streams.c
+index da9d4a62d63b6..214d926722df9 100644
+--- a/fs/write_streams.c
++++ b/fs/write_streams.c
+@@ -7,6 +7,7 @@
+ #include <linux/file.h>
+ #include <linux/fs.h>
+ #include <linux/mount.h>
++#include <linux/ofd_seals.h>
+ #include <linux/slab.h>
+ #include <linux/uaccess.h>
+ #include <linux/write_streams.h>
+@@ -237,6 +238,8 @@ static int ioctl_write_stream_set(struct file *file,
+ 		return -EINVAL;
+ 	if (IS_IMMUTABLE(inode))
+ 		return -EPERM;
++	if (file_sealed(file, F_OFD_SEAL_META))
++		return -EPERM;
+ 	if (!inode_owner_or_capable(file_mnt_idmap(file), inode))
+ 		return -EPERM;
+ 
+diff --git a/fs/xattr.c b/fs/xattr.c
+index 49ac80432b0c2..e3c165947f61f 100644
+--- a/fs/xattr.c
++++ b/fs/xattr.c
+@@ -23,6 +23,7 @@
+ #include <linux/vmalloc.h>
+ #include <linux/posix_acl_xattr.h>
+ #include <linux/rhashtable.h>
++#include <linux/ofd_seals.h>
+ 
+ #include <linux/uaccess.h>
+ 
+@@ -701,8 +702,11 @@ static int do_setxattr(const struct mnt_idmap *idmap, struct dentry *dentry,
+ 
+ int file_setxattr(struct file *f, struct kernel_xattr_ctx *ctx)
+ {
+-	int error = mnt_want_write_file(f);
++	int error;
+ 
++	if (file_sealed(f, F_OFD_SEAL_META))
++		return -EPERM;
++	error = mnt_want_write_file(f);
+ 	if (!error) {
+ 		audit_file(f);
+ 		error = do_setxattr(file_mnt_idmap(f), f->f_path.dentry, ctx);
+@@ -1114,8 +1118,11 @@ removexattr(const struct mnt_idmap *idmap, struct dentry *d, const char *name)
+ 
+ static int file_removexattr(struct file *f, struct xattr_name *kname)
+ {
+-	int error = mnt_want_write_file(f);
++	int error;
+ 
++	if (file_sealed(f, F_OFD_SEAL_META))
++		return -EPERM;
++	error = mnt_want_write_file(f);
+ 	if (!error) {
+ 		audit_file(f);
+ 		error = removexattr(file_mnt_idmap(f),
+diff --git a/include/uapi/linux/ofd_seals.h b/include/uapi/linux/ofd_seals.h
+index 266567b4df603..7dfcfe38ef67f 100644
+--- a/include/uapi/linux/ofd_seals.h
++++ b/include/uapi/linux/ofd_seals.h
+@@ -20,6 +20,8 @@
+ #define F_OFD_SEAL_REOPEN	0x0002
+ /* the file status flags except for O_NONBLOCK, the owner and the signal stay */
+ #define F_OFD_SEAL_FLAGS	0x0004
++/* no fchmod(), fchown(), fsetxattr() and the like */
++#define F_OFD_SEAL_META		0x0040
+ /* no more seals can be added */
+ #define F_OFD_SEAL_SEAL		0x0080
+ 
+
