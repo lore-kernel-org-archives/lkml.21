@@ -1,89 +1,114 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=211.75.126.72
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797241332;
-	b=Arv6oGmZ6EJ2io6zBR5wBi/j8BKQx94jS1qlU6DppVZrQq9/G2nZkJwMhwIG+N997L/y
-	 9rTbpOq/B2ABfyTvb2hqDfwyslfmZlU69jRI4eiSRjN4pvn4kfhp/Uvt3qh/OUqJe2owE
-	 kGEcTjDu7tQPZ4lKZcINoH3YTA9wi4B4aZ87p3QmelSWwMwkVWkKdA1ml+8grOj06vlCz
-	 FduXVCE7BaXVIgs2QzNgivmt33jOiPaBvFMrCvlQUObHY/rXmBAqdxR2O+kfaluF8npLx
-	 9k6DD9VaEhTlgJrUd0/1zfDivnvZaRYnoO5e4ZEszsYabzThv1rI/KAlm/yuJRjdyBQ==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797241332;
-	h=DMARC-Filter:X-SpamFilter-By:DKIM-Signature:Received:Received:
-	 Received:Received:From:To:CC:Subject:Thread-Topic:Thread-Index:Date:
-	 Message-ID:References:In-Reply-To:Accept-Language:Content-Language:
-	 x-originating-ip:Content-Type:Content-Transfer-Encoding:MIME-Version;
-	bh=LvUADDd/ZwmAAHXna2AbdAnyDSY8gvCEBjSa5SCV8m0=;
-	b=QGTE/ovRbsm1nVXuY1Ni5ck7z5NYmV9X2IBCd7BKc5IV1mEj0z+MDxn52EDUGluWtzBJ
-	 dnDBE6euLxQoXd9dkNB2Sz9+09DKApR3BoVjQgdROFizL52jXMF/nF7eYzFdqJD/pzyui
-	 ei9TXyTyL8/SjCYng4/MZyw7vyf77oMwuRdCUqAYFeiEL5ul0iPRkEPZf+tKXxtVPH6vv
-	 hFXVtipzl3QBa7civGcnB/zRC91PWXe4lN4wXKQaAAzzLGZYIH/IsKLS7PbN6dMyyjjyt
-	 BuqALuEEQdn7fSSffJrSoN0oE0TprkIRMQUzslAQ+ImmH7+Q9CDRTmZdFCFoqkpFLew==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=realtek.com;
-	spf=pass smtp.mailfrom=realtek.com;
-	dkim=pass header.d=realtek.com header.i=@realtek.com header.a=rsa-sha256 header.s=dkim header.b=pQGCE2QW;
-	arc=none smtp.remote-ip=211.75.126.72
-Received: from rtits2.realtek.com.tw (rtits2.realtek.com [211.75.126.72])
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.201.3
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1797241383;
+	b=YuF4RDuI9oH8XE4mM0NctJFCFq/aJqmrJmvIU7GM2KgQGcVNxtdXr55vO/C+JzpS6Bxs
+	 KRZeGd/SUCuSuHWc0t0RlOCWkukDvj59v07yzhOIu9FFwlmKwgOdYj7DOnoMaE19vlqUX
+	 C7JGdoG4GGmd2oo3b2f6IdmE4/U6kxSK8mQzkWL4KNuNMSIFU609Sc2PHPFijDDf0kk0A
+	 V75gbua81/aukeHhosPuFez0ONXuqKfdYMRry5jtUVNNNulOUbaJWXHZSdbq2qlopLd49
+	 6ftTframZUaf5RJUkthCTC0hOt5Hcrg+IFOrXed6Jm2Isayx7oYusc8iDPwDYL/uIJQ==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797241383;
+	h=DMARC-Filter:DKIM-Signature:Received:Received:
+	 X-MS-Exchange-Authentication-Results:Received-SPF:Received:Received:
+	 Received:Received:From:To:CC:Subject:Date:Message-ID:X-Mailer:
+	 MIME-Version:Content-Transfer-Encoding:Content-Type:
+	 X-NV-OnPremToCloud:X-EOPAttributedMessage:X-MS-PublicTrafficType:
+	 X-MS-TrafficTypeDiagnostic:X-MS-Office365-Filtering-Correlation-Id:
+	 X-MS-Exchange-SenderADCheck:X-MS-Exchange-AntiSpam-Relay:
+	 X-Microsoft-Antispam:X-Microsoft-Antispam-Message-Info:
+	 X-Forefront-Antispam-Report:
+	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
+	 X-MS-Exchange-AntiSpam-MessageData-0:X-OriginatorOrg:
+	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
+	 X-MS-Exchange-CrossTenant-Network-Message-Id:
+	 X-MS-Exchange-CrossTenant-Id:
+	 X-MS-Exchange-CrossTenant-OriginalAttributedTenantConnectingIp:
+	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
+	 X-MS-Exchange-CrossTenant-FromEntityHeader:
+	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
+	bh=I1r51vrUUEOmYW0T5aCkF8fqfpVEBPsvLbHQz6DFcjE=;
+	b=P71UIfYKqvvjyk7hiq8xDyw2SPjT2jyh7ALHpNUctrbuXTS2ZYxxcv54FWuaq63x8kD4
+	 xoqrclljXqKvhaaJ6P0BHFiWD088bFhC0WFBm6ZQCgUtqfppLxQPBw5is+gMRqvuOOesW
+	 65C/n+vof/IimOjS5HTIDeF4XiIA0KMPoqA75wK+NmD2HCGrgbKZ+Ccz1LdZMZZ0ZJ2Ja
+	 XyfWoEwZx3eTcOj2dDlwkF4mZ5568ckhKDc7ELAWuST+0TlOmPJL1UrkjejbE2ssQhra/
+	 dBXHJJaHKOUVDaakUACuPCmby4/mD3SUMkOIkZXxme1+HHSYcufkXL66+xoxRJ9IbvQ==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=nvidia.com;
+	spf=fail smtp.mailfrom=nvidia.com;
+	dkim=pass header.d=Nvidia.com header.i=@Nvidia.com header.a=rsa-sha256 header.s=selector2 header.b=QgverUsr;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.201.3
+Received: from PH7PR06CU001.outbound.protection.outlook.com (mail-westus3azon11010003.outbound.protection.outlook.com [52.101.201.3])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 209E7606A31D;
-	Mon, 14 Dec 2026 09:42:11 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 209E7606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=realtek.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=realtek.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3247B606A31D;
+	Mon, 14 Dec 2026 09:43:02 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3247B606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=nvidia.com
+Authentication-Results: smtp.subspace.kernel.org; spf=fail smtp.mailfrom=nvidia.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=realtek.com header.i=@realtek.com header.a=rsa-sha256 header.s=dkim header.b=pQGCE2QW
-X-SpamFilter-By: ArmorX SpamTrap 5.80 with qID 6BE9ffLA32979102, This message is accepted by code: ctloc85258
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=realtek.com; s=dkim;
-	t=1797241301; bh=LvUADDd/ZwmAAHXna2AbdAnyDSY8gvCEBjSa5SCV8m0=;
-	h=From:To:CC:Subject:Date:Message-ID:References:In-Reply-To:
-	 Content-Type:Content-Transfer-Encoding:MIME-Version;
-	b=pQGCE2QWHHgu1V7W48d+qztIeFD7lFLKIw5VQ2cqdee4wHGQ4onU5YsWdbZ8LxxkC
-	 E3hDnKSMyLCZ/xM6VeCkgQeuBKKBOT2J7UaKlfBHuuWbGmvlY+6fwVLF9K/RuSunIh
-	 J3O+eAGh5ToicDbNJ/tAlnvRNtJqcvfwwJgi6HYq8570Z04+e4qN2nw9pMtpKcarkH
-	 enMr3m/TF5TUAVYuceIkO/qtM6OdCFuvmtx9y7pKBgNLZNy0lkwGUx06qe4mOwZ80O
-	 OEGSTy9CEfE0KTbQ1hZnYGMHdrd8lLIPSExQeGJlH9vR7FqW6VU4mtuW9GV15T22nB
-	 xpdAKLh+PeaXA==
-Received: from mail.realtek.com (rtkexhmbs03.realtek.com.tw[10.21.1.53])
-	by rtits2.realtek.com.tw (8.15.2/3.29/5.94) with ESMTPS id 6BE9ffLA32979102
-	(version=TLSv1.2 cipher=ECDHE-RSA-AES256-GCM-SHA384 bits=256 verify=FAIL);
-	Mon, 14 Dec 2026 17:41:41 +0800
-Received: from RTKEXHMBS01.realtek.com.tw (172.21.6.40) by
- RTKEXHMBS03.realtek.com.tw (10.21.1.53) with Microsoft SMTP Server
- (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.2.2562.58; Mon, 14 Dec 2026 17:41:42 +0800
-Received: from RTKEXHMBS06.realtek.com.tw (10.21.1.56) by
- RTKEXHMBS01.realtek.com.tw (172.21.6.40) with Microsoft SMTP Server
- (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.2.2562.58; Mon, 14 Dec 2026 17:41:41 +0800
-Received: from RTKEXHMBS06.realtek.com.tw ([fe80::e1b8:2185:22f1:b5e3]) by
- RTKEXHMBS06.realtek.com.tw ([fe80::e1b8:2185:22f1:b5e3%10]) with mapi id
- 15.02.2562.058; Mon, 14 Dec 2026 17:41:41 +0800
-From: Chih Kai Hsu <hsu.chih.kai@realtek.com>
-To: "netdev-bot+sashiko@kernel.org" <netdev-bot+sashiko@kernel.org>
-CC: "davem@davemloft.net" <davem@davemloft.net>, "kuba@kernel.org"
-	<kuba@kernel.org>, "netdev@vger.kernel.org" <netdev@vger.kernel.org>,
-	nic_swsd <nic_swsd@realtek.com>, "linux-kernel@vger.kernel.org"
-	<linux-kernel@vger.kernel.org>, "linux-usb@vger.kernel.org"
-	<linux-usb@vger.kernel.org>, "edumazet@google.com" <edumazet@google.com>,
-	"bjorn@mork.no" <bjorn@mork.no>, "pabeni@redhat.com" <pabeni@redhat.com>,
-	"andrew+netdev@lunn.ch" <andrew+netdev@lunn.ch>, "mail@birger-koblitz.de"
-	<mail@birger-koblitz.de>
-Subject: RE: [PATCH net-next v11 11/12] r8152: add TGPHY register access for
- RTL8157 and RTL8159
-Thread-Topic: [PATCH net-next v11 11/12] r8152: add TGPHY register access for
- RTL8157 and RTL8159
-Thread-Index: AQHdhuUUCcUe8fuXMkuryPLk6l0wELdYmJ2AgAOMv0A=
-Date: Mon, 14 Dec 2026 09:41:41 +0000
-Message-ID: <d1542cea0417450b893a8296fd95e4bf@realtek.com>
-References: <20261208072343.2411-12-nic_swsd@realtek.com>
- <179706560953.3148.11718265833877405467@kernel.org>
-In-Reply-To: <179706560953.3148.11718265833877405467@kernel.org>
-Accept-Language: zh-TW, en-US
-Content-Language: zh-TW
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: base64
+	dkim=pass (2048-bit key, unprotected) header.d=Nvidia.com header.i=@Nvidia.com header.a=rsa-sha256 header.s=selector2 header.b=QgverUsr
+ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
+ b=hWkhIpQACBZi7sSmJ/E+fZu3Mz7H9guBVMUafTK27WajJh+pBIJlFUbzPgLQ3QAYI7XtdBdn+1uRUO4gA+egcL9Nq8s7FdAaTBDizI5mnZTa6kl+oYSN6QcpubWuOf6JhCi/t+fW8Wej8XwEl/x951iMPdgmyGfPNP8qCMJXr+RYny05C3XsEiwzQh0iGLwXye0cHoEPFMnOttgG4eKQKOBrjWHmsYBkpkAYNRRCe9zemlM2SmPB9+kaiju0ZKwiHO0qyTfRPDqat5umJHyCr80MrTVq2NhhtiCD+V4BrQ9KuRl1FoNl/rXKBmZwX1TwrcLO96ThNJ75MJQvLjLHXw==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
+ s=arcselector10001;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
+ bh=I1r51vrUUEOmYW0T5aCkF8fqfpVEBPsvLbHQz6DFcjE=;
+ b=IqeytDLq5Mrd4wd4ofAUioM+CeWVfKinQQ63ySQ1t4sLSV+Oy0HDXWXAHh/gsULByBL2FH4TdDzkU5/LAxoWoRGyFt6DIgkU9PnFqVo57WQ9+4NMebvBkMe4HQZYym47nZl/wzXtviSyYzUjlolgO9huevuKHeufwP4uNmSonVfYFJWo+ICquMXS0TAi/w4DRWFXLBPvTWk73ELKDAo6x4Xw060Hl0drpDMFPNIlmOPbsFJDENipRP8FZUfgvdN0VjglAqlWOaIStyYxrvh5RW5AA5YKn7ZLMcZh1rXYbejSsaq2NkFhj6CzQ+6YBvk8Jed8QyYKgrGX7lGHrKCRYA==
+ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass (sender ip is
+ 216.228.117.161) smtp.rcpttodomain=lunn.ch smtp.mailfrom=nvidia.com;
+ dmarc=pass (p=reject sp=reject pct=100) action=none header.from=nvidia.com;
+ dkim=none (message not signed); arc=none (0)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=Nvidia.com;
+ s=selector2;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
+ bh=I1r51vrUUEOmYW0T5aCkF8fqfpVEBPsvLbHQz6DFcjE=;
+ b=QgverUsrPzxY/48LRBq5aJUTxQ4mYtBl/8v3vtL3sMhcxHVTAMMW7oZEz0kZYcOKpaX/EUA4FLuzqIK14+USx/Tj/SxSsRU0RpeUflUnYnn+JpTLwRvVEhKYMWS1DH+WADiNTxaMp2ulu8ybUgEL5xjUAJx3Hxnd4MF3mc8Yp0M+aX7ZK9xbnKfYnZHGw7jJds4G87bv6qh1dmvbsJd0hf6h2xDgUrQG1xGQ1G8u0BFZwKPltu8hDRV1SqWP4YhrRnVNmoIT5Vs1epdA3tqLKtbz57yWDel2pdhLgku4XgYtbdIkkGmCwWpfUqPxxuH50+MTKh1LzwVW/mqfiKugWQ==
+Received: from DS1PEPF00059362.NAMP220.PROD.OUTLOOK.COM
+ (2603:10b6:f:fc00::52f) by PH8PR12MB7421.namprd12.prod.outlook.com
+ (2603:10b6:510:22b::17) with Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.688.15; Mon, 14 Dec
+ 2026 09:42:57 +0000
+Received: from DSM2EPF00000011.namprd02.prod.outlook.com
+ (2603:10b6:f:fc00::20b) by DS1PEPF00059362.outlook.office365.com
+ (2603:10b6:f:fc00::52f) with Microsoft SMTP Server (version=TLS1_3,
+ cipher=TLS_AES_256_GCM_SHA384) id 15.21.709.10 via Frontend Transport; Mon,
+ 14 Dec 2026 09:42:56 +0000
+X-MS-Exchange-Authentication-Results: mx.microsoft.com 1; spf=pass (sender IP
+ is 216.228.117.161) smtp.mailfrom=nvidia.com; dkim=none (message not signed)
+ header.d=none;dmarc=pass action=none header.from=nvidia.com;
+Received-SPF: Pass (protection.outlook.com: domain of nvidia.com designates
+ 216.228.117.161 as permitted sender) receiver=protection.outlook.com;
+ client-ip=216.228.117.161; helo=mail.nvidia.com; pr=C
+Received: from mail.nvidia.com (216.228.117.161) by
+ DSM2EPF00000011.mail.protection.outlook.com (10.167.23.11) with Microsoft
+ SMTP Server (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
+ 15.21.731.6 via Frontend Transport; Mon, 14 Dec 2026 09:42:56 +0000
+Received: from rnnvmail203.nvidia.com (10.129.68.9) by mail.nvidia.com
+ (10.129.200.67) with Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.2.2562.58; Mon, 14 Dec
+ 2026 01:42:42 -0800
+Received: from rnnvmail205.nvidia.com (10.129.68.10) by rnnvmail203.nvidia.com
+ (10.129.68.9) with Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.2.2562.58; Mon, 14 Dec
+ 2026 01:42:41 -0800
+Received: from vdi.nvidia.com (10.127.8.10) by mail.nvidia.com (10.129.68.10)
+ with Microsoft SMTP Server id 15.2.2562.58 via Frontend Transport; Mon, 14
+ Dec 2026 01:42:37 -0800
+From: Tariq Toukan <tariqt@nvidia.com>
+To: Andrew Lunn <andrew+netdev@lunn.ch>, "David S. Miller"
+	<davem@davemloft.net>, Eric Dumazet <edumazet@kernel.org>, Jakub Kicinski
+	<kuba@kernel.org>, <netdev@vger.kernel.org>, Paolo Abeni <pabeni@redhat.com>,
+	Willem de Bruijn <willemb@google.com>
+CC: Carolina Jubran <cjubran@nvidia.com>, Gal Pressman <gal@nvidia.com>, "open
+ list" <linux-kernel@vger.kernel.org>, Shahar Shitrit <shshitrit@nvidia.com>,
+	Tariq Toukan <tariqt@nvidia.com>, Simon Horman <horms@kernel.org>, Mark Bloch
+	<mbloch@nvidia.com>, Saeed Mahameed <saeedm@nvidia.com>, Leon Romanovsky
+	<leon@kernel.org>, Dragos Tatulea <dtatulea@nvidia.com>
+Subject: [PATCH net-next V5 0/5] net/mlx5: Introduce mlx5_nodnic, a driver for DRAM-less NVIDIA Mellanox NIC functions
+Date: Mon, 14 Dec 2026 11:42:16 +0200
+Message-ID: <20261214094222.264902-1-tariqt@nvidia.com>
+X-Mailer: git-send-email 2.44.0
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -93,175 +118,309 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+Content-Transfer-Encoding: 8bit
+Content-Type: text/plain
+X-NV-OnPremToCloud: ExternallySecured
+X-EOPAttributedMessage: 0
+X-MS-PublicTrafficType: Email
+X-MS-TrafficTypeDiagnostic: DSM2EPF00000011:EE_|PH8PR12MB7421:EE_
+X-MS-Office365-Filtering-Correlation-Id: 703bdeb6-f972-4bb2-3fe2-08df59c6a1df
+X-MS-Exchange-SenderADCheck: 1
+X-MS-Exchange-AntiSpam-Relay: 0
+X-Microsoft-Antispam:
+	BCL:0;ARA:13230040|7416014|376014|1800799024|30052699003|36860700016|23010399003|82310400026|18002099003|10067099003|56012099006|261026140227099003|261028144727099003|261026121527099003|261102123227099003|261021123027099003|261021135927099003|261021121427099003|261022075727099003|261022105027099003|261009223027099003|6133799003|5023799004|11063799006|13003099007|3023799007;
+X-Microsoft-Antispam-Message-Info:
+	e9qyYVyW1g5/bgZV1Gxg5DIMS8FZspvoP9tOCr+LtvzgEEL0uMmuFzeIuK+dUV+0JRmHYhZWTNUzd+p7NF7XURWAU+6X3YPqpFzquGHx2n0K10efveaKnu2CKQJ1Jt/6RsRDgKvj8UQ0YeeDxgFF8ciRVbHoq6+zbbizrv+3IcvHFY+EI/F3eN616GCuTLNj9Zw5KyYDRKXZnQNWMxsXtiivfTha6p7qq/svbYBSyLO8Siwu8ZAVDBp7iSVcug2p81zqekLb4lFgOiPPQgqdl5oD9vJ2ZhC6IKu822OuPe+qmXOFsRP4D8kfPSnvoWz34P667JdaW46OGOS7dbtBad+OnhkOHCLcMyNdjC3XA6E8CEypKvPzXUYgevtZ6e/zvIgaSlruPN83LRPJJ39cHGA53napkuDEZQ95J44Vqra7kueXQtfJT9Ysdo9ucqFi2ufCTwvQpQLA1V1xcq1aJrzZA9oxs6nq/q3U5E8eriDuFzIZ3u1VV1z9FEkR3CtPEBDFZwdocAWNlak5RqLvFdJeEUAHXgeIDwxHBlSGTHF9XTYV1fTkrRVe6BgG5Fp0A1B6irMZGhOj3ENBlIYs455Iu+RvbzvHbL47MhbCecmy4UzovIde+2m+wx8sL4AL/zSIytte1dBiOp/SPxwMOOwusZ0WLFHmlPjXBbvqv55vd4A1Qh2cgUOo4TuJD6nBObL/VEnC+0VKjuMRJbRATw==
+X-Forefront-Antispam-Report:
+	CIP:216.228.117.161;CTRY:US;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:mail.nvidia.com;PTR:dc6edge2.nvidia.com;CAT:NONE;SFS:(13230040)(7416014)(376014)(1800799024)(30052699003)(36860700016)(23010399003)(82310400026)(18002099003)(10067099003)(56012099006)(261026140227099003)(261028144727099003)(261026121527099003)(261102123227099003)(261021123027099003)(261021135927099003)(261021121427099003)(261022075727099003)(261022105027099003)(261009223027099003)(6133799003)(5023799004)(11063799006)(13003099007)(3023799007);DIR:OUT;SFP:1101;
+X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
+X-MS-Exchange-AntiSpam-MessageData-0:
+	lgXP7LtgEcVmCbkf3ZChxQHDG4/Znfnsy9un61UTlVfPNasylKXll6i96Rt1GpKUnuwoKwmvqKYtlcXD9rudn1cqQ4tiThbSVt0IuQKPRkYdg45EFcEBcgrYmD43FT/hHePAATvST8DpUzhQPjrGesV6D6zOh1XiSFKnI23k9QBgzfEHT3mdrlITvbRgrlSbs6aqRHNsy44XXrL5FuphpJJBPuwR3RwPvK6VU/vklR5wJ7FykUFVh0b6JkpIdUnFDenng/v99z47MW5LlLNFOfAwPKrOlHwREruBInOfOR+/ENJ5s6xTHzEm9ItYhsI65Rq6CuM1JquTbb1117RfUvH4a0Q6isGE2pYx3Qi3fwMEsFXvw3CADLvzmBiRxtWq2sNShoYA+hQUB1/fXCASy5WvEX68dYqiVozJso5dRGJR+a+1KR5lYa7B5lZltHsR
+X-OriginatorOrg: Nvidia.com
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 14 Dec 2026 09:42:56.2787
+ (UTC)
+X-MS-Exchange-CrossTenant-Network-Message-Id: 703bdeb6-f972-4bb2-3fe2-08df59c6a1df
+X-MS-Exchange-CrossTenant-Id: 43083d15-7273-40c1-b7db-39efd9ccc17a
+X-MS-Exchange-CrossTenant-OriginalAttributedTenantConnectingIp: TenantId=43083d15-7273-40c1-b7db-39efd9ccc17a;Ip=[216.228.117.161];Helo=[mail.nvidia.com]
+X-MS-Exchange-CrossTenant-AuthSource:
+	DSM2EPF00000011.namprd02.prod.outlook.com
+X-MS-Exchange-CrossTenant-AuthAs: Anonymous
+X-MS-Exchange-CrossTenant-FromEntityHeader: HybridOnPrem
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: PH8PR12MB7421
 
-PiBUaGFuayB5b3UgZm9yIHlvdXIgY29udHJpYnV0aW9uISBTYXNoaWtvIEFJIHJldmlldyBmb3Vu
-ZCAzIHBvdGVudGlhbA0KPiBpc3N1ZShzKSB0byBjb25zaWRlci4NCj4gDQo+IENyaXRpY2FsOiAw
-IMK3IEhpZ2g6IDAgwrcgTWVkaXVtOiAzIMK3IExvdzogMA0KPiANCj4gSWYgeW91IGJlbGlldmUg
-bm9uZSBvZiB0aGUgaXNzdWVzIGFyZSBsZWdpdGltYXRlLCBwbGVhc2UgcmVwbHkgdG8gZWFjaCBp
-c3N1ZSBvZg0KPiBNZWRpdW0gc2V2ZXJpdHkgb3IgaGlnaGVyIGFuZCBleHBsYWluIHdoeSB0aGUg
-QUkgaXMgd3JvbmcuDQo+IElmIGFueSBvZiB0aGVtIGFyZSBsZWdpdGltYXRlIGFuZCB5b3UgcGxh
-biB0byByZXNwaW4sIHBsZWFzZSBsZXQgcGF0Y2h3b3JrIGtub3cNCj4gYnkgaW5jbHVkaW5nICJw
-dy1ib3Q6IGNyIiBhcyBhIHNlcGFyYXRlIGxpbmUgYXQgdGhlIGVuZCBvZiB5b3VyIHJlcGx5IChv
-bmUgc3VjaA0KPiByZXBseSBwZXIgc2VyaWVzIGlzIGVub3VnaCkuDQo+IA0KPiAtIFtNZWRpdW1d
-IE9uIFJUTDgxNTcvUlRMODE1OSAoUlRMX1ZFUl8xNiwgUlRMX1ZFUl8xN18qKSwgdGhpcyBwYXRj
-aA0KPiAgIHNlbmRzIFBIWSBhY2Nlc3NlcyB0aHJvdWdoIHJ0bF90Z3BoeV9hY2Nlc3MoKS4NCj4g
-LSBbTWVkaXVtXSBzZXRfY2FycmllcigpIG5vdyByZXR1cm5zIGVhcmx5IHdoZW4gdGhlIE1JSV9C
-TVNSIHJlYWQgZmFpbHMNCj4gICAoYGJtc3IgPSByODE1Ml9tZGlvX3JlYWQodHAsIE1JSV9CTVNS
-KTsgaWYgKGJtc3IgPCAwKSByZXR1cm47YCkuDQo+IC0gW01lZGl1bV0gcnRsX3BoeV9wYXRjaF9y
-ZXF1ZXN0KCkgbm93IGdpdmVzIHVwIG9uIHRoZSBmaXJzdCBmYWlsZWQgVEdQSFkNCj4gICByZWFk
-IG9mIE9DUF9QSFlfUEFUQ0hfU1RBVCBpbnNpZGUgaXRzIFBBVENIX1JFQURZIHBvbGwgKGByZXQg
-PeKApg0KPiANCj4gLS0NCj4gDQo+IHI4MTUyOiBhZGQgVEdQSFkgcmVnaXN0ZXIgYWNjZXNzIGZv
-ciBSVEw4MTU3IGFuZCBSVEw4MTU5DQo+IA0KPiBUaGlzIGFkZHMgYSBUR1BIWSBjb21tYW5kIGNo
-YW5uZWwgZm9yIFBIWSByZWdpc3RlciBhY2Nlc3Mgb24gUlRMODE1NyBhbmQNCj4gUlRMODE1OS4g
-QWNjZXNzZXMgZ28gdGhyb3VnaCBuZXcgcnRsX29wcy5waHlfcmVhZC9waHlfd3JpdGUgaG9va3Mu
-IEEgVEdQSFkNCj4gYWNjZXNzIGNhbiB0aW1lIG91dCwgc28gdGhlIFBIWSBhY2Nlc3NvcnMgbm93
-IHJldHVybiBpbnQsIGFuZCBzZXZlcmFsIGNhbGxlcnMNCj4gd2VyZSB1cGRhdGVkIHRvIGFjdCBv
-biBmYWlsdXJlcy4NCj4gDQo+ID4gZGlmZiAtLWdpdCBhL2RyaXZlcnMvbmV0L3VzYi9yODE1Mi5j
-IGIvZHJpdmVycy9uZXQvdXNiL3I4MTUyLmMgaW5kZXgNCj4gPiAzOTJiNzAxNWY0OTI1Li41MTBm
-MTk0NzQ1MGEyIDEwMDY0NA0KPiA+IC0tLSBhL2RyaXZlcnMvbmV0L3VzYi9yODE1Mi5jDQo+ID4g
-KysrIGIvZHJpdmVycy9uZXQvdXNiL3I4MTUyLmMNCj4gDQo+IFsgLi4uIF0NCj4gDQo+ID4gK3N0
-YXRpYyBpbnQgd2FpdF90Z3BoeV9jbWRfcmVhZHkoc3RydWN0IHI4MTUyICp0cCkgew0KPiA+ICsg
-ICAgIHUxNiBvY3BfZGF0YTsNCj4gPiArICAgICBpbnQgcmV0Ow0KPiA+ICsNCj4gPiArICAgICBy
-ZXQgPSByZWFkX3BvbGxfdGltZW91dChvY3BfcmVhZF93b3JkLCBvY3BfZGF0YSwNCj4gPiArICAg
-ICAgICAgICAgICAgICAgICAgICAgICAgICB0ZXN0X2JpdChSVEw4MTUyX0lOQUNDRVNTSUJMRSwN
-Cj4gJnRwLT5mbGFncykgfHwNCj4gPiArICAgICAgICAgICAgICAgICAgICAgICAgICAgICAhKG9j
-cF9kYXRhICYgVEdQSFlfQ01EX0JVU1kpLA0KPiA+ICsgICAgICAgICAgICAgICAgICAgICAgICAg
-ICAgIDIwMDAsIDIwMDAwLCBmYWxzZSwgdHAsDQo+ID4gKyAgICAgICAgICAgICAgICAgICAgICAg
-ICAgICAgTUNVX1RZUEVfVVNCLCBVU0JfVEdQSFlfQ01EKTsNCj4gPiArDQo+ID4gKyAgICAgaWYg
-KHJldCkNCj4gPiArICAgICAgICAgICAgIGRldl9lcnJfcmF0ZWxpbWl0ZWQoJnRwLT5pbnRmLT5k
-ZXYsICJUR1BIWSBjbWQgYnVzeQ0KPiA+ICsgdGltZW91dFxuIik7DQo+ID4gKw0KPiA+ICsgICAg
-IHJldHVybiB0ZXN0X2JpdChSVEw4MTUyX0lOQUNDRVNTSUJMRSwgJnRwLT5mbGFncykgPyAtRU5P
-REVWIDoNCj4gPiArcmV0OyB9DQo+ID4gKw0KPiA+ICtzdGF0aWMgaW50IHJ0bF90Z3BoeV9hY2Nl
-c3Moc3RydWN0IHI4MTUyICp0cCwgdTE2IGFkZHIsIHUxNiAqZGF0YSwNCj4gPiArYm9vbCB3cml0
-ZSkgew0KPiA+ICsgICAgIHUxNiBjbWQgPSAwOw0KPiA+ICsgICAgIGludCByZXQ7DQo+ID4gKw0K
-PiA+ICsgICAgIHJldCA9IHdhaXRfdGdwaHlfY21kX3JlYWR5KHRwKTsNCj4gPiArICAgICBpZiAo
-cmV0IDwgMCkNCj4gPiArICAgICAgICAgICAgIGdvdG8gb3V0Ow0KPiA+ICsNCj4gPiArICAgICBp
-ZiAod3JpdGUpIHsNCj4gPiArICAgICAgICAgICAgIGNtZCB8PSBUR1BIWV9DTURfV1I7DQo+ID4g
-KyAgICAgICAgICAgICBvY3Bfd3JpdGVfd29yZCh0cCwgTUNVX1RZUEVfVVNCLCBVU0JfVEdQSFlf
-REFUQSwNCj4gKmRhdGEpOw0KPiA+ICsgICAgIH0NCj4gPiArDQo+ID4gKyAgICAgb2NwX3dyaXRl
-X3dvcmQodHAsIE1DVV9UWVBFX1VTQiwgVVNCX1RHUEhZX0FERFIsIGFkZHIpOw0KPiA+DQo+ID4g
-LSAgICAgcmV0dXJuIGRhdGEgJiBjbGVhcjsNCj4gPiArICAgICBjbWQgfD0gVEdQSFlfQ01EX0JV
-U1k7DQo+ID4gKyAgICAgb2NwX3dyaXRlX3dvcmQodHAsIE1DVV9UWVBFX1VTQiwgVVNCX1RHUEhZ
-X0NNRCwgY21kKTsNCj4gDQo+IFtTZXZlcml0eTogTWVkaXVtXQ0KPiBJZiB0aGUgZmlyc3Qgd2Fp
-dF90Z3BoeV9jbWRfcmVhZHkoKSB0aW1lcyBvdXQsIHRoZSBjb21tYW5kIGlzIG5ldmVyIHBvc3Rl
-ZA0KPiBhbmQgUlRMODE1Ml9JTkFDQ0VTU0lCTEUgc3RheXMgY2xlYXIuIFdoYXQgaGFwcGVucyB0
-byB0aGUgbG9uZyBQSFkgd3JpdGUNCj4gc3RyZWFtcyB0aGF0IHN0aWxsIGlnbm9yZSB0aGUgcmV0
-dXJuIHZhbHVlPw0KPiANCj4gRm9yIGV4YW1wbGUsIHJ0bDgxNTJfZndfcGh5X3VuaW9uX2FwcGx5
-KCkgYW5kIHJ0bDgxNTJfZndfcGh5X25jX2FwcGx5KCkNCj4gYm90aCBkbyB0aGlzOg0KPiANCj4g
-ICAgICAgICBvY3BfcmVnX3dyaXRlKHRwLCBPQ1BfU1JBTV9BRERSLCBfX2xlMTZfdG9fY3B1KHBo
-eS0+ZndfcmVnKSk7DQo+ICAgICAgICAgZm9yIChpID0gMDsgaSA8IG51bTsgaSsrKQ0KPiAgICAg
-ICAgICAgICAgICAgb2NwX3JlZ193cml0ZSh0cCwgT0NQX1NSQU1fREFUQSwNCj4gX19sZTE2X3Rv
-X2NwdShkYXRhW2ldKSk7DQo+IA0KPiByODE1N19od19waHlfY2ZnKCkgYW5kIHI4MTU5X2h3X3Bo
-eV9jZmcoKSBhbHNvIGhhdmUgaGFyZC1jb2RlZA0KPiBPQ1BfU1JBTTJfREFUQSBydW5zIGxpa2Ug
-dGhpcy4NCj4gDQo+IEFmdGVyIGEgb25lLW9mZiB0aW1lb3V0LCB0aGUgZHJvcHBlZCB3b3JkIHNo
-aWZ0cyB0aGUgcmVzdCBvZiB0aGUgYXV0by1pbmNyZW1lbnQNCj4gcnVuIG9uZSBhZGRyZXNzIGxv
-dy4gVGhlIFBIWSBNQ1UgdGhlbiBydW5zIGEgc2hpZnRlZCBwYXRjaCBvciB1c2VzIHNoaWZ0ZWQN
-Cj4gY29lZmZpY2llbnRzLiBUaGUgZGV2aWNlIHN0YXlzIGFjY2Vzc2libGUsIGFuZA0KPiBydGw4
-MTUyX2FwcGx5X2Zpcm13YXJlKCkgc3RpbGwgcmVjb3JkcyB0aGUgZmlybXdhcmUgdmVyc2lvbiBh
-cyBsb2FkZWQuDQo+IA0KPiBUaGUgY29tbWl0IG1lc3NhZ2UgbGVhdmVzIHRoaXMgc2hpZnQgdG8g
-YSBmb2xsb3ctdXAuIEl0IGRvZXNuJ3QgY292ZXIgYSBzZWNvbmQNCj4gZWZmZWN0LiBJZiB0aGUg
-YnVzeSBiaXQgc3RheXMgc2V0LCB3aGljaCB0aGUgY29tbWl0IG1lc3NhZ2UgdHJlYXRzIGFzIGEg
-cGVyc2lzdGVudA0KPiBoYXJkd2FyZSBlcnJvciwgZXZlcnkgcmVtYWluaW5nIGFjY2VzcyBpbiB0
-aGUgc3RyZWFtIHdhaXRzIHRoZSBmdWxsIDIwIG1zIHBvbGwuDQo+IA0KPiBDb3VsZCBhIGZpcm13
-YXJlIGJsb2NrIG9mIGEgZmV3IHRob3VzYW5kIHdvcmRzIHRoZW4gaG9sZCB0cC0+Y29udHJvbCBm
-b3IgdGVucw0KPiBvZiBzZWNvbmRzIGZyb20gaHdfcGh5X3dvcmssIHJlc3VtZSBvciByZXNldF9y
-ZXN1bWU/IFRoYXQgd291bGQgYmxvY2sgdGhlDQo+IGV0aHRvb2wsIGlvY3RsIGFuZCBzdXNwZW5k
-IHBhdGhzIHRoYXQgbmVlZCB0aGUgbXV0ZXguDQo+IA0KPiBUaGUgb2xkIE9DUCBwYXRoIGhhZCBu
-byBidXN5IHdhaXQuIEEgZmFpbGVkIGNvbnRyb2wgdHJhbnNmZXIgbWFya2VkIHRoZSBkZXZpY2UN
-Cj4gaW5hY2Nlc3NpYmxlLCB3aGljaCBlbmRlZCB0aGUgc3RyZWFtIGVhcmx5Lg0KPiANCj4gQ291
-bGQgdGhlc2Ugc3RyZWFtcyBzdG9wIGF0IHRoZSBmaXJzdCBlcnJvciwgb3IgY291bGQgdGhlIHRp
-bWVvdXQgYmUgbGF0Y2hlZCBzbw0KPiBsYXRlciBhY2Nlc3NlcyBmYWlsIGZhc3Q/DQoNCg0KDQo+
-IA0KPiBbIC4uLiBdDQo+IA0KPiA+IEBAIC00NTk3LDM2ICs0NzY3LDUyIEBAIHN0YXRpYyBpbmxp
-bmUgdm9pZCBydGxfcmVzZXRfb2NwX2Jhc2Uoc3RydWN0DQo+ID4gcjgxNTIgKnRwKSAgc3RhdGlj
-IGludCBydGxfcGh5X3BhdGNoX3JlcXVlc3Qoc3RydWN0IHI4MTUyICp0cCwgYm9vbA0KPiA+IHJl
-cXVlc3QsIGJvb2wgd2FpdCkgIHsNCj4gDQo+IFsgLi4uIF0NCj4gDQo+ID4gLSAgICAgZm9yIChp
-ID0gMDsgd2FpdCAmJiBpIDwgNTAwMDsgaSsrKSB7DQo+ID4gLSAgICAgICAgICAgICB1MzIgb2Nw
-X2RhdGE7DQo+ID4gKyAgICAgaWYgKHJldCA8IDApDQo+ID4gKyAgICAgICAgICAgICByZXR1cm4g
-cmV0Ow0KPiA+DQo+ID4gLSAgICAgICAgICAgICBpZiAodGVzdF9iaXQoUlRMODE1Ml9JTkFDQ0VT
-U0lCTEUsICZ0cC0+ZmxhZ3MpKQ0KPiA+IC0gICAgICAgICAgICAgICAgICAgICByZXR1cm4gLUVO
-T0RFVjsNCj4gPiArICAgICBmb3IgKGkgPSAwOyB3YWl0ICYmIGkgPCA1MDAwOyBpKyspIHsNCj4g
-PiArICAgICAgICAgICAgIGlmICh0ZXN0X2JpdChSVEw4MTUyX0lOQUNDRVNTSUJMRSwgJnRwLT5m
-bGFncykpIHsNCj4gPiArICAgICAgICAgICAgICAgICAgICAgcmV0ID0gLUVOT0RFVjsNCj4gPiAr
-ICAgICAgICAgICAgICAgICAgICAgZ290byBlcnI7DQo+ID4gKyAgICAgICAgICAgICB9DQo+ID4N
-Cj4gPiAgICAgICAgICAgICAgIHVzbGVlcF9yYW5nZSgxMDAwLCAyMDAwKTsNCj4gPiAtICAgICAg
-ICAgICAgIG9jcF9kYXRhID0gb2NwX3JlZ19yZWFkKHRwLCBPQ1BfUEhZX1BBVENIX1NUQVQpOw0K
-PiA+IC0gICAgICAgICAgICAgaWYgKChvY3BfZGF0YSAmIFBBVENIX1JFQURZKSBeIGNoZWNrKQ0K
-PiA+ICsgICAgICAgICAgICAgcmV0ID0gb2NwX3JlZ19yZWFkKHRwLCBPQ1BfUEhZX1BBVENIX1NU
-QVQsICZvY3BfZGF0YSk7DQo+ID4gKyAgICAgICAgICAgICBpZiAocmV0IDwgMCkNCj4gPiArICAg
-ICAgICAgICAgICAgICAgICAgZ290byBlcnI7DQo+ID4gKyAgICAgICAgICAgICBlbHNlIGlmICgo
-b2NwX2RhdGEgJiBQQVRDSF9SRUFEWSkgXiBjaGVjaykNCj4gPiAgICAgICAgICAgICAgICAgICAg
-ICAgYnJlYWs7DQo+ID4gICAgICAgfQ0KPiANCj4gW1NldmVyaXR5OiBNZWRpdW1dDQo+IFNob3Vs
-ZCBhIHNpbmdsZSBmYWlsZWQgcmVhZCBvZiBPQ1BfUEhZX1BBVENIX1NUQVQgZW5kIHRoZSBQQVRD
-SF9SRUFEWQ0KPiBoYW5kc2hha2UgaGVyZT8NCj4gDQo+IEVsc2V3aGVyZSBpbiB0aGlzIHBhdGNo
-LCByODE1M19waHlfc3RhdHVzKCkgYW5kIHRoZSBCTUNSX1JFU0VUIHdhaXQgaW4NCj4gcnRsODE1
-Ml9zZXRfc3BlZWQoKSBrZWVwIHBvbGxpbmcgYWZ0ZXIgYSBmYWlsZWQgcmVhZC4gVGhpcyBsb29w
-IHN0b3BzIGF0IHRoZSBmaXJzdA0KPiBvbmUsIHJlbGVhc2VzIFBBVENIX1JFUVVFU1QgYW5kIHJl
-dHVybnMgdGhlIGVycm5vLg0KPiANCj4gT24gUlRMODE1Ny9SVEw4MTU5LCBvbmUgVEdQSFkgYnVz
-eSB0aW1lb3V0IGR1cmluZyB0aGlzIHBvbGwgbWFrZXMNCj4gcjgxNTdfaHdfcGh5X2NmZygpIGFu
-ZCByODE1OV9od19waHlfY2ZnKCkgcmV0dXJuIGVhcmx5Og0KPiANCj4gICAgICAgICBpZiAocnRs
-X3BoeV9wYXRjaF9yZXF1ZXN0KHRwLCB0cnVlLCB0cnVlKSkNCj4gICAgICAgICAgICAgICAgIHJl
-dHVybjsNCj4gDQo+IEJ5IHRoZW4sIHI4MTUzX2FsZHBzX2VuKHRwLCBmYWxzZSkgYW5kIHJ0bF9l
-ZWVfZW5hYmxlKHRwLCBmYWxzZSkgaGF2ZSBhbHJlYWR5DQo+IHR1cm5lZCBvZmYgQUxEUFMgYW5k
-IEVFRS4gTmVpdGhlciBpcyB0dXJuZWQgYmFjayBvbiwgYnV0DQo+IHRwLT5lZWVfZW4gc3RpbGwg
-cmVwb3J0cyBFRUUgYXMgZW5hYmxlZC4gcnRsX2dyZWVuX2VuKCksIHRoZSB1cHNfaW5mbw0KPiB1
-cGRhdGVzIGFuZCBzZXRfYml0KFBIWV9SRVNFVCkgYXJlIHNraXBwZWQgYXMgd2VsbC4NCj4gDQo+
-IFRoaXMgZWFybHkgcmV0dXJuIGFscmVhZHkgZXhpc3RlZCBmb3IgLUVUSU1FLCBidXQgYmVmb3Jl
-IHRoaXMgcGF0Y2ggdGhlIFBIWSByZWFkcw0KPiBvbiB0aGVzZSBjaGlwcyBjb3VsZCBub3QgZmFp
-bC4gVGhlIGNvZGUgZG9lc24ndCBzaG93IHdoZXRoZXIgYSBidXN5IHRpbWVvdXQNCj4gY2FuIGhh
-cHBlbiBicmllZmx5IHdoaWxlIHRoZSBQSFkgTUNVIGVudGVycyBwYXRjaCBtb2RlLCBzbyB0aGlz
-IGRlcGVuZHMgb24NCj4gaG93IHRoZSBoYXJkd2FyZSBiZWhhdmVzLg0KPiANCj4gWyAuLi4gXQ0K
-PiANCj4gPiBAQCAtNzI0MCw4ICs3NDgyLDEzIEBAIHN0YXRpYyB2b2lkIHNldF9jYXJyaWVyKHN0
-cnVjdCByODE1MiAqdHApICB7DQo+ID4gICAgICAgc3RydWN0IG5ldF9kZXZpY2UgKm5ldGRldiA9
-IHRwLT5uZXRkZXY7DQo+ID4gICAgICAgc3RydWN0IG5hcGlfc3RydWN0ICpuYXBpID0gJnRwLT5u
-YXBpOw0KPiA+ICsgICAgIGludCBibXNyOw0KPiA+DQo+ID4gLSAgICAgaWYgKHI4MTUyX21kaW9f
-cmVhZCh0cCwgTUlJX0JNU1IpICYgQk1TUl9MU1RBVFVTKSB7DQo+ID4gKyAgICAgYm1zciA9IHI4
-MTUyX21kaW9fcmVhZCh0cCwgTUlJX0JNU1IpOw0KPiA+ICsgICAgIGlmIChibXNyIDwgMCkNCj4g
-PiArICAgICAgICAgICAgIHJldHVybjsNCj4gPiArDQo+ID4gKyAgICAgaWYgKGJtc3IgJiBCTVNS
-X0xTVEFUVVMpIHsNCj4gDQo+IFtTZXZlcml0eTogTWVkaXVtXQ0KPiBDYW4gdGhpcyBlYXJseSBy
-ZXR1cm4gbGVhdmUgdGhlIFRYIHF1ZXVlIHN0b3BwZWQgd2hpbGUgdGhlIGNhcnJpZXIgaXMgb24/
-DQo+IA0KPiBUaGUgcmV0dXJuIGFsc28gc2tpcHMgdGhpcyBicmFuY2ggZnVydGhlciBkb3duIGlu
-IHNldF9jYXJyaWVyKCk6DQo+IA0KPiAgICAgICAgIH0gZWxzZSBpZiAobmV0aWZfcXVldWVfc3Rv
-cHBlZChuZXRkZXYpICYmDQo+ICAgICAgICAgICAgICAgICAgICBza2JfcXVldWVfbGVuKCZ0cC0+
-dHhfcXVldWUpIDwgdHAtPnR4X3FsZW4pIHsNCj4gICAgICAgICAgICAgICAgIG5ldGlmX3dha2Vf
-cXVldWUobmV0ZGV2KTsNCj4gICAgICAgICB9DQo+IA0KPiBDb25zaWRlciB0aGlzIHNlcXVlbmNl
-IG9uIFJUTDgxNTcvUlRMODE1OToNCj4gDQo+IGludHJfY2FsbGJhY2soKQ0KPiAgICAgbGluay1k
-b3duIHJlcG9ydCB3aGlsZSBuZXRpZl9jYXJyaWVyX29rKCkgaXMgdHJ1ZQ0KPiAgICAgbmV0aWZf
-c3RvcF9xdWV1ZSh0cC0+bmV0ZGV2KTsNCj4gICAgIHNldF9iaXQoUlRMODE1Ml9MSU5LX0NIRywg
-JnRwLT5mbGFncyk7DQo+IA0KPiBydGxfd29ya19mdW5jX3QoKQ0KPiAgICAgdGVzdF9hbmRfY2xl
-YXJfYml0KFJUTDgxNTJfTElOS19DSEcsICZ0cC0+ZmxhZ3MpDQo+ICAgICBzZXRfY2Fycmllcigp
-DQo+ICAgICAgICAgcjgxNTJfbWRpb19yZWFkKHRwLCBNSUlfQk1TUikgcmV0dXJucyAtRVRJTUVE
-T1VUDQo+ICAgICAgICAgcmV0dXJuOw0KPiANCj4gU3VwcG9zZSB0aGUgbGluayBjb21lcyBiYWNr
-IHVwIGJlZm9yZSBhbm90aGVyIGxpbmstZG93biBpbnRlcnJ1cHQuIExhdGVyDQo+IGludHJfY2Fs
-bGJhY2soKSBjYWxscyB0aGVuIHNlZSB0aGUgbGluayB1cCB3aXRoIHRoZSBjYXJyaWVyIG9uLiBU
-aGV5IGRvbid0DQo+IHNldCBSVEw4MTUyX0xJTktfQ0hHIGFnYWluLCBzbyBzZXRfY2Fycmllcigp
-IGRvZXNuJ3QgcnVuIGFnYWluLg0KPiANCj4gVGhlIG90aGVyIHdha2UgcGF0aHMgZG9uJ3Qgc2Vl
-bSB0byBoZWxwOg0KPiANCj4gLSByODE1Ml90eF9hZ2dfZmlsbCgpIGlzIG9ubHkgcmVhY2hlZCBm
-cm9tIHR4X2JvdHRvbSgpLCBhbmQgb25seSB3aXRoIGENCj4gICBub24tZW1wdHkgdHhfcXVldWUu
-DQo+IC0gVGhlIHN0YWNrIGRvZXNuJ3QgY2FsbCBzdGFydF94bWl0IG9uIGEgc3RvcHBlZCBxdWV1
-ZS4NCj4gLSBfcnRsODE1Ml9zZXRfcnhfbW9kZSgpIG9ubHkgcnVucyB3aGVuIHRoZSByeCBtb2Rl
-IGNoYW5nZXMuDQo+IA0KPiBXb3VsZCBUWCB0aGVuIHN0YWxsIHVudGlsIHJ0bDgxNTJfdHhfdGlt
-ZW91dCgpIGZpcmVzIGFuZCBjYWxscw0KPiB1c2JfcXVldWVfcmVzZXRfZGV2aWNlKCk/DQo+IA0K
-PiBUaGUgY29tbWl0IG1lc3NhZ2Ugc2F5cyAiYSBsYXRlciBvbmUgc2V0cyBSVEw4MTUyX0xJTktf
-Q0hHIGFnYWluIGlmIHRoZQ0KPiBjYXJyaWVyIGlzIHN0aWxsIG91dCBvZiBzdGVwIi4gSW4gdGhp
-cyBjYXNlIHRoZSBjYXJyaWVyIGFuZCB0aGUgbGluaw0KPiBhZ3JlZSwgYW5kIG9ubHkgdGhlIHF1
-ZXVlIHN0YXRlIGlzIG91dCBvZiBkYXRlLg0KDQpBbGwgdGhyZWUgY29tbWVudHMgY29tZSBmcm9t
-IGNoYW5naW5nIHRoZSBQSFkgYWNjZXNzb3JzIHRvIHJldHVybiBpbnQNCmFuZCB0ZWFjaGluZyBj
-YWxsZXJzIHRvIGFjdCBvbiB0aGUgZXJyb3IuIFRoZSBuZXh0IHZlcnNpb24gZHJvcHMgdGhhdCBj
-aGFuZ2UuDQpydGxfb3BzLnBoeV9yZWFkL3dyaXRlIGtlZXAgdGhlIHNhbWUgcHJvdG90eXBlcyBh
-cyBvbGQgb2NwX3JlZ19yZWFkL3dyaXRlDQosIHNvIHI4MTU3X3BoeV9yZWFkL3dyaXRlIGFyZSBu
-byBleGlzdGluZyBjYWxsZXIgY2hhbmdlLg0KDQpJbiB0aGUgbmV4dCB2ZXJzaW9uLCB3YWl0X3Rn
-cGh5X2NtZF9yZWFkeSgpIGxhdGNoZXMgUlRMODE1Ml9JTkFDQ0VTU0lCTEUgb24NCmEgdGltZW91
-dCwgbGlrZSByODE1OV93YWl0X2JhY2t1cF9yZXN0b3JlKCkuIExhdGVyIGFjY2Vzc2VzIHRoZW4g
-cmV0dXJuDQppbW1lZGlhdGVseS4gVGhlIHdhaXRpbmcgdGltZSBmb3IgYSBub3JtYWwgdGdwaHkg
-YWNjZXNzIGlzIGVub3VnaCBub3csIHNvIGEgdGltZW91dA0KaW5kaWNhdGVzIHRoZSBkZXZpY2Ug
-aXMgaW4gdHJvdWJsZTsgdGhlIGZvbGxvd2luZyBhY2Nlc3NlcyBhcmUgbWVhbmluZ2xlc3MuDQoN
-CkEgc3RyZWFtIGRvZXNuJ3QgcGF5IDIwIG1zIHBlciB3b3JkLCBhbmQgdGhlIHJlbWFpbmluZyB3
-cml0ZXMgYXJlIGRyb3BwZWQgDQppbnN0ZWFkIG9mIGxhbmRpbmcgYXQgc2hpZnRlZCBhZGRyZXNz
-ZXMuDQoNCkEgcHVyZSB0aW1lb3V0IGRvZXNuJ3QgcXVldWUgYSByZXNldCwgc28gdGhlIGRldmlj
-ZSBpcyB1bmF2YWlsYWJsZSB1bnRpbCBhIHJlcGx1Zy4NClRoaXMgcmVjb3Zlcnkgd29yayBzaG91
-bGQgYmUgZG9uZSB3aXRoIHI4MTU5X3dhaXRfYmFja3VwX3Jlc3RvcmUoKSBhbmQNCnRoZSBiYWNr
-dXAtcmVzdG9yZSB0aW1lb3V0IGluIHI4MTU3X3Vwc19lbigpIChpbiB0aGUgbGF0ZXIgcGF0Y2gp
-Lg0KDQo+IA0KPiAtLQ0KPiBTYXNoaWtvIEFJIHJldmlldyDCtw0KPiBodHRwczovL25ldGRldi1h
-aS5ib3RzLmxpbnV4LmRldi9zYXNoaWtvLyMvcGF0Y2hzZXQvMjAyNjEyMDgwNzIzNDMuMjQxMS0x
-LQ0KPiBuaWNfc3dzZCU0MHJlYWx0ZWsuY29tDQoNCkJlc3QgUmVnYXJkcywNCkNoaWgtS2FpDQot
-LS0NCnB3LWJvdDogY3INCg==
+Hi,
+
+This series by Shahar introduces mlx5_nodnic, a Linux driver for the
+NODNIC (No-DRAM NIC) hardware interface present in Mellanox/NVIDIA
+ConnectX-family ASICs since 2015.
+
+NODNIC is a first-class hardware capability.
+It defines a lightweight NIC function intended for contexts where local
+DRAM is unavailable or too costly: embedded controllers, management
+planes, pre-boot environments, or any resource-constrained instantiation
+of a ConnectX NIC. The hardware sends and receives ordinary Ethernet
+frames via SQs, RQs and CQs. There is no encapsulation, no private
+protocol, and no FW interposition: packets are forwarded as standard
+Ethernet between whatever peers are connected to the function. The
+interface is documented in the HW spec and has been in production in
+non-Linux OS drivers for over a decade.
+
+Where it is used today:
+- Embedded management controllers on ConnectX-class ASICs that need a
+  network path to the host without consuming a data-path PF.
+- Resource-constrained SoC integrations (no local DRAM) where a
+  minimal-footprint driver is required.
+- Pre-boot / early-OS environments (PXE, iSCSI boot) that need a NIC
+  without a full mlx5e stack.
+- BF4 management PFs (one concrete deployment): on BlueField-4 the
+  firmware exposes a NODNIC PF on the host side and a peer PF on the ARM
+  side, using standard vport forwarding to connect them. This provides
+  in-band Ethernet connectivity between the host and the DPU OS - SSH,
+  PXE, and any standard networking application work over it without any
+  special handling.
+
+Design notes:
+- The driver is separate from mlx5e rather than a mode within it.
+  NODNIC uses PCI Vendor Specific Capability (VSC) for command
+  operations - reads and writes over PCI config space - instead of the
+  DMA-based command interface used by mlx5_core. This is what makes
+  NODNIC usable in environments without reliable DMA access, and it
+  makes the two command paths fundamentally incompatible. Folding this
+  into mlx5e would mean carrying a second command transport and a second
+  resource model through code that is already dense.
+- A single SQ, RQ and shared CQ are exposed per function, with two MSI-X
+  vectors: the data vector fires on CQEs and drives both TX and RX
+  completions, and the event vector notifies on port state changes.
+  This is the hardware's model, not a driver simplification.
+- The driver exposes a plain netdev with no private uAPI, no ioctls and
+  no vendor-specific configuration surface. Everything is driven through
+  standard netdev and ethtool interfaces.
+- The code lives under drivers/net/ethernet/mellanox/mlx5/nodnic/ and
+  shares no paths with mlx5e, keeping the footprint small and the blast
+  radius of changes contained.
+
+for Sashiko:
+- Where possible we keep the design close to mlx5 (checksum, VSC API, RX
+  refill and else).
+- We don't implement suspend/resume flows at the moment.
+- We don't implement SW timestamps at the moment.
+- RX modes aren't needed and the driver doesn't implement
+  ndo_set_rx_mode.
+- For sizes and values reported by the device, we trust it to provide
+  reasonable values.
+- This series only wires the basic netdev stats (packets, bytes, and TX
+  drops).
+
+Regards,
+Tariq
+
+V5:
+- Change cq->num_entries type to be u32.
+- Change the type of size for ring allocation to be size_t.
+- Use netdev_WARN_ONCE() for the error in case of unknown CQE opcode.
+- Index the CQEs by entry when initializing their ownership, to avoid
+  int overflow in the offset.
+- Count CQE with unknown opcode for TX work.
+- Drop setting receive_filter_en as we don't use receive filters.
+
+V4:
+https://lore.kernel.org/all/20261203205721.4090361-1-tariqt@nvidia.com/
+Address the Sashiko AI review comments:
+- Fixed the working buffer allocation size and document the units of
+  device-reported sizes in nodnic_ifc.h.
+- Fixed incorrect ifc reserved_at_* fields.
+- Fix comment about tunnel checksum.
+
+V3:
+https://lore.kernel.org/all/20261126182448.707782-1-tariqt@nvidia.com/
+Address the Sashiko AI review comments:
+- Convert PCIBIOS error codes returned by the config space accessors to
+  errno.
+- Preserve the FW-reported CQ log_size when programming the CQ address.
+- Compute the UAR offset in 64 bits.
+- Enable NAPI only after the RQ is set up, fixing the open error unwind.
+- Disable the port when open fails. If the port cannot be disabled,
+  clear bus mastering before freeing DMA memory.
+- Use netif_txq_maybe_stop()/netif_txq_completed_wake() for TX flow
+  control.
+- NAPI poll: handle budget == 0, return budget when the TX limit is hit,
+  and update the CQ doorbell record on every poll.
+- Rate-limit the error CQE prints.
+- Use u64_stats_t for the counters, and read the TX byte count before
+  releasing the WQE slot. Also count error TX CQEs in the stats.
+- Restore the trailing newline in the Makefile.
+- Check pci_save_state() return value.
+- Change 1 << log_uar_page_size to 1U <<.
+- Add NET_IP_ALIGN to the RX headroom, so the IP header is 4-byte
+  aligned.
+- Restore bus mastering in mlx5_nodnic_enable_port(), just before
+  setting dma_en.
+- Return send slots to xmit (sq->cc update and queue wake) only after
+  the CQ consumer index has been written to the device at the end of
+  each poll.
+- Count received packets and bytes before the skb allocation, so packets
+  dropped on allocation failure are still included.
+- Restore PCI state even if FLR failed.
+- Remove the redundant CQ consumer index write from the arm function to
+  prevent overwriting a newer value after NAPI ownership is released.
+- Disable NAPI before stopping the TX queue to prevent completions from
+  waking it again, then quiesce the port after TX submissions have
+  stopped. Reorder activation to mirror the deactivation sequence in
+  reverse.
+- Fail queues opening if the device in fatal state.
+- In health polling, check first if the PCI channel is offline.
+
+> +	if (err) {
+> +		mlx5_nodnic_core_err(dev,
+> +				     "pcie_flr failed with error code %d\n",
+> +				     err);
+> +		return err;
+> +	}
+> +	pci_restore_state(dev->pdev);
+Could mlx5_nodnic_dev_init() in
+drivers/net/ethernet/mellanox/mlx5/nodnic/main.c restore saved PCI state
+on a reset error as well?
+
+[SS] A device that fails to come out of FLR is treated as failed and probe aborts,
+so there is nothing to restore it for.
+
+Would it be appropriate to hold pci_cfg_access_lock() across the
+save/reset/restore transaction in mlx5_nodnic_dev_init(), in
+drivers/net/ethernet/mellanox/mlx5/nodnic/main.c?
+
+[SS] pci_save_state() does not require the caller to hold pci_cfg_access_lock().
+
+> +	dseg->byte_count = cpu_to_be32(skb->len & 0x7FFFFFFF);
+> +	dseg->lkey = cpu_to_be32(sq->ring.lkey);
+> +	dma_addr = dma_map_single(sq->device, skb->data, skb->len,
+> +				  DMA_TO_DEVICE);
+Could mlx5_nodnic_tx_build_wqe_ds(), in
+drivers/net/ethernet/mellanox/mlx5/nodnic/tx.c, handle or reject nonlinear
+skbs before mapping the total length as one contiguous buffer?
+Pktgen with a positive fragment count and start_xmit mode constructs a
+fragmented payload and calls netdev_start_xmit() directly. This bypasses
+the ordinary feature-validation linearization despite scatter-gather
+offload not being advertised.
+Pktgen allocates full-packet linear capacity, so the demonstrated
+regression is not necessarily an out-of-allocation read. Instead, the
+device reads the unfilled linear payload region rather than the fragments,
+sending incorrect bytes and potentially uninitialized allocation contents.
+Could this path linearize the packet or map its fragments separately?
+
+[SS] The driver doesn't advertise NETIF_F_SG, so the stack linearizes skbs
+before they reach ndo_start_xmit. Only pktgen's start_xmit mode with frags
+set can hand us a fragmented skb, which bypasses that validation. That is
+a root-only test configuration, so we don't handle this case.
+
+> +	fatal_error = mlx5_nodnic_health_check_fatal_sensors(dev);
+> +
+> +	if (fatal_error && !health->fatal_error) {
+> +		mlx5_nodnic_core_err(dev, "fatal error detected: %s (%u)\n",
+> +				     mlx5_nodnic_fatal_error_str(fatal_error),
+> +				     fatal_error);
+> +		priv->health.fatal_error = fatal_error;
+> +		dev->state = NODNIC_DEVICE_STATE_INTERNAL_ERROR;
+> +		mlx5_nodnic_print_health_info(dev);
+> +		return;
+> +	}
+Can this fatal transition in mlx5_nodnic_poll_health(), in
+drivers/net/ethernet/mellanox/mlx5/nodnic/health.c, also exclude subsequent
+interface activation?
+If polling detects a fatal condition while the registered interface is
+down, an administrative interface-up request still reaches
+mlx5_nodnic_open() -> mlx5_nodnic_open_locked() in
+drivers/net/ethernet/mellanox/mlx5/nodnic/en_cfg.c. Neither function checks
+the fatal health state before mapping the UAR and programming the queues.
+mlx5_nodnic_activate_queues() in the same file can then restore bus
+mastering and enable the port if the hardware operations succeed. The
+VSC offline check does not reject firmware reset requests, NIC
+disablement, or NIC software reset based on the recorded health state.
+The open path holds priv->state_lock, but the timer does not participate
+in that serialization. Could the fatal transition be coordinated with
+open through process-context work and an activation guard, so this
+regression cannot permit hardware programming after fatal detection?
+
+[SS] Health monitoring here only detects and prints. Fatal-error handling is planned for a follow-up.
+
+What establishes completion of device DMA before cleanup releases the
+buffers after this fallback? pci_clear_master() neither reports PCI
+configuration-access failure nor explicitly waits for outstanding
+transactions, yet cleanup proceeds unconditionally.
+
+[SS] fallback is best effort.
+
+How will netpoll reclaim TX descriptors when an RX CQE is ahead of the
+send completions? Every zero-budget poll stops at the same RX CQE.
+During panic netconsole output, ordinary NAPI cannot be relied on to
+clear it. Once the SQ fills, diagnostic packets remain unsent; netpoll's
+bounded retries only defer them to a worker. This needs a TX progress
+mechanism that does not perform RX processing with a zero budget.
+
+[SS] RX and TX share a single CQ and the ring is consumed in order,
+so a zero-budget poll cannot reach TX CQEs behind an RX CQE without doing RX work
+
+V2:
+https://lore.kernel.org/all/20261008171821.660739-1-tariqt@nvidia.com/
+- Fix sparse warnings in the VSC accessors: use __be32 for the
+  big-endian accessors and drop the redundant le32 conversions, which
+  were also wrong on big-endian hosts (Simon Horman).
+- Cover letter: drop the devlink mention (Simon Horman).
+- Replace the open-coded bitfield macros in the VSC code with
+  GENMASK/BIT and FIELD_GET/u32_replace_bits, and turn the config space
+  accessor macros into functions.
+- Fix line wrapping reported by checkpatch --strict.
+- Add a MAINTAINERS entry for the driver.
+- Kconfig: select PAGE_POOL, fixing the build when it is not otherwise
+  enabled.
+- Drop inline from a function in a .c file.
+
+V1:
+https://lore.kernel.org/all/20260930125708.144767-1-tariqt@nvidia.com/
+
+Shahar Shitrit (5):
+  net/mlx5: nodnic: Introduce the mlx5_nodnic driver
+  net/mlx5: nodnic: Implement data path
+  net/mlx5: nodnic: Add TX/RX statistics
+  net/mlx5: nodnic: Add ethtool driver info
+  net/mlx5: nodnic: Add health monitoring
+
+ MAINTAINERS                                   |    9 +
+ drivers/net/ethernet/mellanox/Kconfig         |    1 +
+ drivers/net/ethernet/mellanox/Makefile        |    1 +
+ .../net/ethernet/mellanox/mlx5/nodnic/Kconfig |   19 +
+ .../ethernet/mellanox/mlx5/nodnic/Makefile    |    8 +
+ .../net/ethernet/mellanox/mlx5/nodnic/en.c    |  290 +++++
+ .../net/ethernet/mellanox/mlx5/nodnic/en.h    |  162 +++
+ .../ethernet/mellanox/mlx5/nodnic/en_cfg.c    | 1156 +++++++++++++++++
+ .../ethernet/mellanox/mlx5/nodnic/health.c    |  303 +++++
+ .../net/ethernet/mellanox/mlx5/nodnic/main.c  |  869 +++++++++++++
+ .../ethernet/mellanox/mlx5/nodnic/nodnic.h    |  131 ++
+ .../mellanox/mlx5/nodnic/nodnic_ifc.h         |  306 +++++
+ .../mellanox/mlx5/nodnic/nodnic_pci_vsc.c     |  347 +++++
+ .../mellanox/mlx5/nodnic/nodnic_pci_vsc.h     |   45 +
+ .../net/ethernet/mellanox/mlx5/nodnic/rx.c    |  174 +++
+ .../net/ethernet/mellanox/mlx5/nodnic/rx.h    |   25 +
+ .../net/ethernet/mellanox/mlx5/nodnic/tx.c    |  265 ++++
+ .../net/ethernet/mellanox/mlx5/nodnic/tx.h    |   65 +
+ 18 files changed, 4176 insertions(+)
+ create mode 100644 drivers/net/ethernet/mellanox/mlx5/nodnic/Kconfig
+ create mode 100644 drivers/net/ethernet/mellanox/mlx5/nodnic/Makefile
+ create mode 100644 drivers/net/ethernet/mellanox/mlx5/nodnic/en.c
+ create mode 100644 drivers/net/ethernet/mellanox/mlx5/nodnic/en.h
+ create mode 100644 drivers/net/ethernet/mellanox/mlx5/nodnic/en_cfg.c
+ create mode 100644 drivers/net/ethernet/mellanox/mlx5/nodnic/health.c
+ create mode 100644 drivers/net/ethernet/mellanox/mlx5/nodnic/main.c
+ create mode 100644 drivers/net/ethernet/mellanox/mlx5/nodnic/nodnic.h
+ create mode 100644 drivers/net/ethernet/mellanox/mlx5/nodnic/nodnic_ifc.h
+ create mode 100644 drivers/net/ethernet/mellanox/mlx5/nodnic/nodnic_pci_vsc.c
+ create mode 100644 drivers/net/ethernet/mellanox/mlx5/nodnic/nodnic_pci_vsc.h
+ create mode 100644 drivers/net/ethernet/mellanox/mlx5/nodnic/rx.c
+ create mode 100644 drivers/net/ethernet/mellanox/mlx5/nodnic/rx.h
+ create mode 100644 drivers/net/ethernet/mellanox/mlx5/nodnic/tx.c
+ create mode 100644 drivers/net/ethernet/mellanox/mlx5/nodnic/tx.h
+
+
+base-commit: a53bed0517b24acc34c90244e81c675f9afa6056
+-- 
+2.44.0
+
