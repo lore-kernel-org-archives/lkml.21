@@ -1,74 +1,74 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.197
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.167.198
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797227686;
-	b=dUcCZv47z6HnJpfQj95l+C3QgLXJfdoloozmaCN3KqyEh/X+B6X0zybtrk1EtT/p7igl
-	 vRMPAn92ZGYfQMjdUnHcwPGyFbe39XLqtTdWN5dm4HlY1KbzxaJ+8JIpCnGVk3IMB9ud5
-	 4e8oZqwXkBt9BHrm+D39zT9TOUlPIwZyWsoaxfP9kkl8nD0VhumAi/zqIBh5rByJR6tPi
-	 uc4IVGycR7GRYoNqx1P7kR6yu67psv8FMv6yeCj16W2ff9FocCzQyezI2W0bB2DaTfJl3
-	 ZOrbx6imWEg//UV7I+EV+sdU0ReFj9qEphG2FLK00RthpsZ94S+RkQUoiqNdoYMbVxQ==
+	t=1797227689;
+	b=mNw1/lIcbI6y+ta3DbK4RLA3R2Nan/1R+z1o3GIN10DEyBfGRO6SNopABw1rH/wXN7/V
+	 3IWuU0vV4dNrXCsJs/VLtmnAvIvIUhmMphtWin9Di0iIr3AkJw7HJLSqofQco3rFRBiFn
+	 Lp7HznYKhlaqFy4aO1QYquS2XTu99y9dvsqGirsDutOAjIHWFzHb900vXykiggsZGLeuh
+	 RNg5uURUzUM+NASBoYNuRN4TUpyA9v9awulaa0irPpL705YKBoDfj/NHXTdOzIO3iOOWL
+	 yCrsuc5Sh9p8xH8GcGX2AAT1jdfGJaa8Sqqk10p7us6yRpFavcMPO0lCmpQI9CSqBmQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797227686;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797227689;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Received:Date:In-Reply-To:
 	 Mime-Version:References:X-Mailer:Message-ID:Subject:From:To:Cc:
 	 Content-Type;
-	bh=4XPINcZL6rPuQ/yDPG9QkEQjoO1mMfmhFeoMMju8+fE=;
-	b=nYS2Gsm7SXpGCa/9RZp3k5LG1S9qeA+k5OvldoGzebzwiWrN0EqF0v4j9OcAY9X2m3qk
-	 YjwjHMr7IOrC53eqVi5XWez/DLmf6ozLJPt7Xjy8AYiuhJx/bY8b1jlnNNZyIOEgUIGOZ
-	 m4DRwOGNyQp37SMabGer0biGf58AW5TDwGFotWoC3HYD0tbZCxiZk8jjxO7DeZ57zfmt1
-	 +hY8CKn0G6+/IXpPAb7av1JqLjn5ThFIWLP+uUTDqHGYVrILoJuuXEPD2ZZKqEXtOGxk4
-	 2E5/NxUUDZ2CKQQbc+gWgiSlE0eNNNiLS/ewqRYnw/05+DNlI2voSOv0TZXBZvlrDUw==
+	bh=J+LjfoA2dq4U8SujPilqhqQSYMcZfB4xCxeSDBB7to8=;
+	b=C1U67X8JANA5alh3izQ37TPQgF8/teCXIJjtJzCBiYlI/QwVLAIux6z+octkMKnlBdFZ
+	 GXDDPAFyfzL/4rkgU9EAJYhcmi2T8P6DAsfCC2q/XCkHRJL0cDncrs1uAPm0dMXY3rCZ5
+	 CMj0AuCRb2V4MzVDd0j483lzqpUumc4H02efTfqJmVWUyVZHNC8g91tKGsiDHF73eV2bA
+	 rbS93qRTHtRvw3SZiRKNZ6YYKaJrJJcEOkwAK2mIGkKBSxhrW26xdppRoDgXjebnj0nlZ
+	 UqbrnWpAZ7CxM5dcJrO1nnpvEUkq2FNwVny0gs++Yhi1xWPb+7LRi8Bu8twjPl4TEgg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=google.com;
 	spf=pass smtp.mailfrom=flex--irogers.bounces.google.com;
-	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=pzljzC0M;
-	arc=none smtp.remote-ip=74.125.82.197
-Received: from mail-dy1-f197.google.com (mail-dy1-f197.google.com [74.125.82.197])
+	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=nPELw5V2;
+	arc=none smtp.remote-ip=209.85.167.198
+Received: from mail-oi1-f198.google.com (mail-oi1-f198.google.com [209.85.167.198])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DE9E0606A33A
-	for <linux-kernel@vger.kernel.org>; Mon, 14 Dec 2026 05:54:45 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org DE9E0606A33A
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 63A14606A33B
+	for <linux-kernel@vger.kernel.org>; Mon, 14 Dec 2026 05:54:48 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 63A14606A33B
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=flex--irogers.bounces.google.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=pzljzC0M
-Received: by mail-dy1-f197.google.com with SMTP id 5a478bee46e88-386a65fca25so4330460eec.0
-        for <linux-kernel@vger.kernel.org>; Sun, 13 Dec 2026 21:54:45 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=nPELw5V2
+Received: by mail-oi1-f198.google.com with SMTP id 5614622812f47-571bc0b66d7so3786882b6e.3
+        for <linux-kernel@vger.kernel.org>; Sun, 13 Dec 2026 21:54:48 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=google.com; s=20260707; t=1797227685; x=1797832485; darn=vger.kernel.org;
+        d=google.com; s=20260707; t=1797227687; x=1797832487; darn=vger.kernel.org;
         h=content-type:cc:to:from:subject:message-id:references:mime-version
          :in-reply-to:date:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=4XPINcZL6rPuQ/yDPG9QkEQjoO1mMfmhFeoMMju8+fE=;
-        b=pzljzC0Mo3SNVA6Ih99PkeLc3a5FxviwFFBmSj4FeWW4AfnTHtlKS9mk8QoiZVCcx9
-         8cgGUbPWWF6aYTA2H/Amz4jbDtJU2Zi36CDHylbEg5C7GTBv++L+rgLDGn0aEePiONd8
-         xOj1XVx09Mg72kRc5DjLMg2PhVZzbmrbxZDFtqpVRa+GTjv+WgGmhaJxQqNqiiXzysGs
-         FbCiu7vbEEGt/gR14fCPJ8ul1fDsNEFT5VXo0B/8PB9DEUYzUQ3/7syOe0RsZmDeakS2
-         2tUCjvyNflqyolT+tXuBUDzbMTuyoomT27gsSxS8TEBxEPkPivlDDECby5j3lTq+smas
-         npDQ==
+        bh=J+LjfoA2dq4U8SujPilqhqQSYMcZfB4xCxeSDBB7to8=;
+        b=nPELw5V27nX1W0WpeA2Ur+dItqPZEJC6a/u+nI3YyQiBaKkzaZhbllHo/HDC9TytIh
+         O4wXurngrYx5QO6Qvw2lEjdmCmyzzsZTDgdLPMDFtTXa7x/x6sDnLG77ash0NrGokveY
+         J83iKB0Xd7UXq8Dkm9AoU7U/si9oVnqvIguyzu7jqIr+7bJr3xyXbrCbwZDIzCMRTHAK
+         os2yIK46HRLMR3ikCxZKXCo0GHqONxxxMBi59kEQMgKkX+0DrcmI6LAnFyd9dpmmzcCt
+         7P3JGQzya0sAQwT3wRcGK5W9jGyRUWjylL5meRal4dIYZNZpfaBR35OrL5Hici617jGD
+         qOXw==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797227685; x=1797832485;
+        d=1e100.net; s=20260707; t=1797227687; x=1797832487;
         h=content-type:cc:to:from:subject:message-id:references:mime-version
          :in-reply-to:date:x-gm-message-state:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=4XPINcZL6rPuQ/yDPG9QkEQjoO1mMfmhFeoMMju8+fE=;
-        b=VRJjgPPabo+6zAYaUUa4V8aFMKnVDlGONZZqstGIbvuqksbzyAJBQh8ejdaBxWYnjo
-         nq0rP6RQmoS9zTXDGwkogacaRXCTVMR3aLXYj+OqELbTJe/jqBeZMxMFRU0s0LQyFgv5
-         gDAEMdevms/UjqovdNsBXCj78Q3Zw7NPZYM6TvOzAsnVp//OaOKBpYRZb3WjYdWOOIBF
-         IeKlslM7L57kMGZX0gd6WQg6t8Rc91h+jgrWLW2XjIPFedUyP+rNaLOjZNNBTcyyOl1C
-         NZ2nrNClZL+SS+WogovEWIR3ztk22F9KyPH/kM9Yw0cmcY+0JsiP2C/vTf93W/wldEfs
-         d1vQ==
-X-Forwarded-Encrypted: i=1; AL+hErHTUMgrVXZvbwQf8d9uACvmgBQq2EX8LwRZ59TE0/y+Qegp+T62A4STtGkvyJXTKekM8hHbGZ5lIHw4T6Q=@vger.kernel.org
-X-Gm-Message-State: AB4q+uGdutbUvb/KoEUK/DNPH4z5xn0dl/gpSOlbxSMt7Pd8XMdbFZaQ
-	mS0uuUGuiTvo0+a06M0RsDMHNuWVRfssQoPbtaUIfRnKaPZt0zyn9FoeL+hQJQCMNGgzBxDIGr0
-	ipn+cdGzBrA==
-X-Received: from dybpn10.prod.google.com ([2002:a05:7301:438a:b0:369:fbca:f649])
- (user=irogers job=prod-delivery.src-stubby-dispatcher) by 2002:a05:7300:3b1a:b0:386:b494:8642
- with SMTP id 5a478bee46e88-389fc90a273mr6125374eec.13.1797227684708; Sun, 13
- Dec 2026 21:54:44 -0800 (PST)
-Date: Sun, 13 Dec 2026 21:54:24 -0800
+        bh=J+LjfoA2dq4U8SujPilqhqQSYMcZfB4xCxeSDBB7to8=;
+        b=G6IclIKxlArZPtGCwBaSyDqwvqW+LzA4HfPzSfw8WOQMD7zldN6trPbL26dh0Mi6i7
+         6nbscipQdDQVEjcWugo4RxPhn/Ffd12W3MaSVXLXHo0NDYFcsS03MyeRbmRHHF+KpegE
+         VHbfS9QBcgOVC6RPt2UuOFuOIzpiGU5MwH+g8+YcS1Dga3AGyi97V0MUlkFPtm09FlHm
+         lTQ4f10RC75nGeGlXcqqsMUwlrtRKd1lTsRBapjE6zekVIkvDU7Nogv1TprY9uVM60bO
+         +FU0IGyXMauekWscaAUQ3MNTgRMhRVZH+PMMHtMqRbEEC468NGQxtySEsxOtNOO01PoN
+         MTmA==
+X-Forwarded-Encrypted: i=1; AL+hErF6cvkVcp48OhUdFVKueOUT14T4UF1qM7N7Ib+WSIGTteUp285i2bwtMYZYgmYu7SFXoklzig7Wnbeqtao=@vger.kernel.org
+X-Gm-Message-State: APuU4Z/W0BTohsk/TDdILsAEtYEagxoBkiUytJx8NcWZ2HjuZj1owBod
+	fiUP7Igs4xDfY7ajA2wKS/MCpEwHQxTtcPUbGwjFEld8VelL/i703O1xOJaRNjH3yw/DoKlStWE
+	FF4EkrPqPfQ==
+X-Received: from oijn3.prod.google.com ([2002:a05:6808:a03:b0:56e:1052:7268])
+ (user=irogers job=prod-delivery.src-stubby-dispatcher) by 2002:a05:6808:e82:b0:4b9:a8ac:479
+ with SMTP id 5614622812f47-57fe9a6f195mr6445038b6e.23.1797227686967; Sun, 13
+ Dec 2026 21:54:46 -0800 (PST)
+Date: Sun, 13 Dec 2026 21:54:25 -0800
 In-Reply-To: <20261214055428.1575757-1-irogers@google.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
@@ -81,9 +81,9 @@ Precedence: list
 Mime-Version: 1.0
 References: <20261214055428.1575757-1-irogers@google.com>
 X-Mailer: git-send-email 2.56.1.987.g2ec0ab4260-goog
-Message-ID: <20261214055428.1575757-3-irogers@google.com>
-Subject: [PATCH v1 2/6] perf stat bperf cgroup: Transpose events
- perf_event_array to per-CPU contiguous layout
+Message-ID: <20261214055428.1575757-4-irogers@google.com>
+Subject: [PATCH v1 3/6] perf stat bperf cgroup: Cache leaf-to-ancestor cgroup
+ mappings per CPU
 From: Ian Rogers <irogers@google.com>
 To: Peter Zijlstra <peterz@infradead.org>, Ingo Molnar <mingo@redhat.com>, 
 	Arnaldo Carvalho de Melo <acme@kernel.org>, Namhyung Kim <namhyung@kernel.org>
@@ -93,110 +93,409 @@ Cc: Song Liu <song@kernel.org>, Jiri Olsa <jolsa@kernel.org>,
 	Ian Rogers <irogers@google.com>
 Content-Type: text/plain; charset="UTF-8"
 
-Previously, the events BPF_MAP_TYPE_PERF_EVENT_ARRAY was indexed by
-`idx * num_cpus + cpu`, striding across `num_cpus * sizeof(void *)`
-bytes on every event read in the hot loop (e.g. a 1-2 KB stride on
-128-256 CPU servers, touching a separate cache line per event).
+On every cgroup switch, bperf_cgroup previously walked up to
+BPERF_CGROUP__MAX_LEVELS ancestors and performed a cgrp_idx hash lookup
+per level.
 
-Transpose the layout to `cpu * num_events + idx` so all event
-pointers for a CPU are packed contiguously (8 pointers per 64-byte
-cache line), and remove the now-unused `num_cpus` rodata variable.
+Because a cgroup's parent chain is immutable and cgrp_idx is populated
+before attaching on_cgrp_switch, add a per-CPU 2-way set-associative
+PERCPU_ARRAY cache (cgrp_ancestors, 256..2048 sets holding 512..4096
+leaf cgroups per CPU) mapping leaf cgroup IDs to their monitored
+ancestor indices. On cache hits, one leaf-ID lookup and one per-CPU
+array lookup replace the ancestor walk and hash lookups.
+
+Using a strictly per-CPU array avoids cross-CPU locking and LRU
+eviction races because on_cgrp_switch (IRQs disabled in
+prepare_task_switch()) and trigger_read (preempt disabled or hardirq
+IPI) never nest on the same CPU. Keep using
+bpf_get_current_ancestor_cgroup_id() on cgroup v2 misses for
+lockdown=confidentiality compatibility, re-checking leaf_id before
+caching to guard against concurrent task migration. Keep
+get_cgroup_v1_ancestor_id() __noinline to prevent CO-RE hoisting, and
+mark bperf_cgroup_count() __always_inline for the bpf-gcc verifier.
 
 Signed-off-by: Ian Rogers <irogers@google.com>
 ---
- tools/perf/util/bpf_counter_cgroup.c        |  7 +++----
- tools/perf/util/bpf_skel/bperf_cgroup.bpf.c | 11 +++++++----
- 2 files changed, 10 insertions(+), 8 deletions(-)
+ tools/perf/util/bpf_counter_cgroup.c        |   9 +
+ tools/perf/util/bpf_skel/bperf_cgroup.bpf.c | 218 ++++++++++++++++----
+ tools/perf/util/bpf_skel/bperf_cgroup.h     |  32 +++
+ 3 files changed, 218 insertions(+), 41 deletions(-)
 
 diff --git a/tools/perf/util/bpf_counter_cgroup.c b/tools/perf/util/bpf_counter_cgroup.c
-index 43eaa405c7b4..79ae64adb466 100644
+index 79ae64adb466..93936e5cc8d5 100644
 --- a/tools/perf/util/bpf_counter_cgroup.c
 +++ b/tools/perf/util/bpf_counter_cgroup.c
-@@ -47,7 +47,6 @@ static void setup_rodata(struct bperf_cgroup_bpf *sk, int evlist_size)
- {
- 	int map_size, total_cpus = cpu__max_cpu().cpu;
- 
--	sk->rodata->num_cpus = total_cpus;
- 	sk->rodata->num_events = evlist_size / nr_cgroups;
- 
- 	if (cgroup_is_v2("perf_event") > 0)
-@@ -99,7 +98,7 @@ static int bperf_load_program(struct evlist *evlist)
- 	struct cgroup *cgrp, *leader_cgrp;
- 	unsigned int i;
- 	struct perf_cpu cpu;
--	int total_cpus = cpu__max_cpu().cpu;
-+	int num_events;
- 	int map_fd, prog_fd, err;
- 
- 	set_max_rlimit();
-@@ -108,6 +107,7 @@ static int bperf_load_program(struct evlist *evlist)
- 		pr_err("Invalid cgroup or event count\n");
- 		return -EINVAL;
- 	}
-+	num_events = evlist__nr_entries(evlist) / nr_cgroups;
- 
- 	test_max_events_program_load();
- 
-@@ -146,7 +146,7 @@ static int bperf_load_program(struct evlist *evlist)
- 			map_fd = bpf_map__fd(skel->maps.events);
- 			perf_cpu_map__for_each_cpu(cpu, j, evsel->core.cpus) {
- 				int fd = FD(evsel, j);
--				__u32 idx = evsel->core.idx * total_cpus + cpu.cpu;
-+				__u32 idx = cpu.cpu * num_events + evsel->core.idx;
- 
- 				bpf_map_update_elem(map_fd, &idx, &fd, BPF_ANY);
- 			}
-@@ -180,7 +180,6 @@ static int bperf_load_program(struct evlist *evlist)
- 	 */
- 	{
- 		struct evsel *leader;
--		int num_events = evlist__nr_entries(evlist) / nr_cgroups;
- 
- 		evlist__for_each_entry(evlist, evsel) {
- 			leader = evlist__find_evsel(evlist, evsel->core.idx % num_events);
+@@ -58,6 +58,15 @@ static void setup_rodata(struct bperf_cgroup_bpf *sk, int evlist_size)
+ 	map_size = total_cpus * evlist_size / nr_cgroups;
+ 	bpf_map__set_max_entries(sk->maps.events, map_size);
+ 	bpf_map__set_max_entries(sk->maps.cgrp_idx, nr_cgroups);
++	/*
++	 * Per-CPU 2-way set-associative cache from leaf cgroup id to
++	 * monitored ancestor indices (512..4096 leaf cgroups per CPU).
++	 */
++	map_size = 256;
++	while (map_size < 2048 && map_size < nr_cgroups)
++		map_size <<= 1;
++	sk->rodata->cgrp_cache_mask = map_size - 1;
++	bpf_map__set_max_entries(sk->maps.cgrp_ancestors, map_size);
+ 	/* previous result is saved in a per-cpu array */
+ 	map_size = evlist_size / nr_cgroups;
+ 	bpf_map__set_max_entries(sk->maps.prev_readings, map_size);
 diff --git a/tools/perf/util/bpf_skel/bperf_cgroup.bpf.c b/tools/perf/util/bpf_skel/bperf_cgroup.bpf.c
-index 79be507e9518..db1593c27e80 100644
+index db1593c27e80..6d2ef9cc9f43 100644
 --- a/tools/perf/util/bpf_skel/bperf_cgroup.bpf.c
 +++ b/tools/perf/util/bpf_skel/bperf_cgroup.bpf.c
-@@ -10,7 +10,10 @@
- // NOTE: many of map and global data will be modified before loading
- //       from the userspace (perf tool) using the skeleton helpers.
+@@ -1,8 +1,8 @@
+ // SPDX-License-Identifier: (GPL-2.0-only OR BSD-2-Clause)
+ // Copyright (c) 2021 Facebook
+ // Copyright (c) 2021 Google
+-#include "bperf_cgroup.h"
+ #include "vmlinux.h"
++#include "bperf_cgroup.h"
+ #include <bpf/bpf_helpers.h>
+ #include <bpf/bpf_tracing.h>
+ #include <bpf/bpf_core_read.h>
+@@ -29,6 +29,14 @@ struct {
+ 	__uint(max_entries, 1);
+ } cgrp_idx SEC(".maps");
  
--// single set of global perf events to measure
-+/*
-+ * Single set of global perf events to measure, laid out contiguously per CPU
-+ * at [cpu * num_events, (cpu + 1) * num_events).
-+ */
++/* per-cpu 2-way set-associative cache from leaf cgroup id to ancestors */
++struct {
++	__uint(type, BPF_MAP_TYPE_PERCPU_ARRAY);
++	__uint(key_size, sizeof(__u32));
++	__uint(value_size, sizeof(struct bperf_cgrp_cache_set));
++	__uint(max_entries, 1);
++} cgrp_ancestors SEC(".maps");
++
+ // per-cpu event snapshots to calculate delta
  struct {
- 	__uint(type, BPF_MAP_TYPE_PERF_EVENT_ARRAY);
- 	__uint(key_size, sizeof(__u32));
-@@ -54,7 +57,6 @@ struct cgroup___old {
+ 	__uint(type, BPF_MAP_TYPE_PERCPU_ARRAY);
+@@ -57,12 +65,14 @@ struct cgroup___old {
  } __attribute__((preserve_access_index));
  
  const volatile __u32 num_events = 1;
--const volatile __u32 num_cpus = 1;
++const volatile __u32 cgrp_cache_mask;
  const volatile int use_cgroup_v2 = 0;
  
  int enabled = 0;
-@@ -146,6 +148,7 @@ static int bperf_cgroup_count(void)
- 	register int c = 0;
+ int perf_subsys_id = -1;
+ 
+-static inline __u64 get_cgroup_v1_ancestor_id(struct cgroup *cgrp, int level)
++/* Keep out-of-line so compilers do not hoist CO-RE relocations out of loops. */
++static __noinline __u64 get_cgroup_v1_ancestor_id(struct cgroup *cgrp, int level)
+ {
+ 	/* recast pointer to capture new type for compiler */
+ 	struct cgroup___new *cgrp_new = (void *)cgrp;
+@@ -77,33 +87,21 @@ static inline __u64 get_cgroup_v1_ancestor_id(struct cgroup *cgrp, int level)
+ 	}
+ }
+ 
+-static inline int get_cgroup_v1_idx(__u32 *cgrps, int size)
++static __always_inline __u32 get_cgroup_v1_idx(struct cgroup *cgrp, int level,
++					       __u32 *cgrps, __u32 size)
+ {
+-	struct task_struct *p = (void *)bpf_get_current_task();
+-	struct cgroup *cgrp;
+-	register int i = 0;
++	register __u32 i = 0;
+ 	__u32 *elem;
+-	int level;
+-	int cnt;
+-
+-	if (perf_subsys_id == -1) {
+-#if __has_builtin(__builtin_preserve_enum_value)
+-		perf_subsys_id = bpf_core_enum_value(enum cgroup_subsys_id,
+-						     perf_event_cgrp_id);
+-#else
+-		perf_subsys_id = perf_event_cgrp_id;
+-#endif
+-	}
+-	cgrp = BPF_CORE_READ(p, cgroups, subsys[perf_subsys_id], cgroup);
+-	level = BPF_CORE_READ(cgrp, level);
++	__u32 cnt;
+ 
+ 	for (cnt = 0; i < BPERF_CGROUP__MAX_LEVELS; i++) {
+ 		__u64 cgrp_id;
+ 
+-		if (i > level)
++		barrier_var(i);
++		if ((int)i > level)
+ 			break;
+ 
+-		// convert cgroup-id to a map index
++		/* convert cgroup-id to a map index */
+ 		cgrp_id = get_cgroup_v1_ancestor_id(cgrp, i);
+ 		elem = bpf_map_lookup_elem(&cgrp_idx, &cgrp_id);
+ 		if (!elem)
+@@ -117,19 +115,21 @@ static inline int get_cgroup_v1_idx(__u32 *cgrps, int size)
+ 	return cnt;
+ }
+ 
+-static inline int get_cgroup_v2_idx(__u32 *cgrps, int size)
++static __always_inline __u32 get_cgroup_v2_idx(__u32 *cgrps, __u32 size)
+ {
+-	register int i = 0;
++	register __u32 i = 0;
+ 	__u32 *elem;
+-	int cnt;
++	__u32 cnt;
+ 
+ 	for (cnt = 0; i < BPERF_CGROUP__MAX_LEVELS; i++) {
+-		__u64 cgrp_id = bpf_get_current_ancestor_cgroup_id(i);
++		__u64 cgrp_id;
+ 
++		barrier_var(i);
++		cgrp_id = bpf_get_current_ancestor_cgroup_id(i);
+ 		if (cgrp_id == 0)
+ 			break;
+ 
+-		// convert cgroup-id to a map index
++		/* convert cgroup-id to a map index */
+ 		elem = bpf_map_lookup_elem(&cgrp_idx, &cgrp_id);
+ 		if (!elem)
+ 			continue;
+@@ -142,30 +142,165 @@ static inline int get_cgroup_v2_idx(__u32 *cgrps, int size)
+ 	return cnt;
+ }
+ 
+-static int bperf_cgroup_count(void)
++/* Map leaf cgroup ID to a per-CPU 2-way cache set via 64-bit Fibonacci hash. */
++static __always_inline struct bperf_cgrp_cache_set *
++lookup_cgrp_cache_set(__u64 leaf_id)
+ {
+-	register __u32 idx = 0;  // to have it in a register to pass BPF verifier
+-	register int c = 0;
++	__u32 slot = (__u32)((leaf_id * 0x9e3779b97f4a7c15ULL) >> 32) &
++		     cgrp_cache_mask;
++
++	return bpf_map_lookup_elem(&cgrp_ancestors, &slot);
++}
++
++static __always_inline bool
++cgrp_cache_lookup(struct bperf_cgrp_cache_set *set, __u64 leaf_id,
++		  struct bperf_cgrp_ancestors *out, __u32 *cnt_out)
++{
++	__u32 cnt;
++
++	if (!set)
++		return false;
++
++	if (set->way[0].leaf_id == leaf_id) {
++		*out = set->way[0].anc;
++		set->victim = 1;
++	} else if (set->way[1].leaf_id == leaf_id) {
++		*out = set->way[1].anc;
++		set->victim = 0;
++	} else {
++		return false;
++	}
++
++	cnt = out->cnt;
++	*cnt_out = cnt > BPERF_CGROUP__MAX_LEVELS ?
++		   BPERF_CGROUP__MAX_LEVELS : cnt;
++	return true;
++}
++
++static __always_inline void
++cgrp_cache_insert(struct bperf_cgrp_cache_set *set, __u64 leaf_id,
++		  const struct bperf_cgrp_ancestors *anc)
++{
++	struct bperf_cgrp_cache_entry *entry;
++
++	if (!set)
++		return;
++
++	if (set->victim & 1) {
++		entry = &set->way[1];
++		set->victim = 0;
++	} else {
++		entry = &set->way[0];
++		set->victim = 1;
++	}
++	entry->leaf_id = leaf_id;
++	entry->anc = *anc;
++}
++
++/*
++ * Return monitored ancestor cgroup indices for the current task's leaf cgroup.
++ * Safe without locking because on_cgrp_switch (IRQs disabled) and trigger_read
++ * (preempt disabled / hardirq IPI) never nest on the same CPU.
++ */
++static __noinline __u32 get_cgroup_ancestors(struct bperf_cgrp_ancestors *out)
++{
++	struct bperf_cgrp_cache_set *set;
++	struct task_struct *p;
++	struct cgroup *cgrp;
++	__u64 leaf_id;
++	int level;
++	__u32 cnt;
++
++	if (use_cgroup_v2) {
++		leaf_id = bpf_get_current_cgroup_id();
++		if (leaf_id == 0)
++			return 0;
++
++		set = lookup_cgrp_cache_set(leaf_id);
++		if (cgrp_cache_lookup(set, leaf_id, out, &cnt))
++			return cnt;
++
++		{
++			struct bperf_cgrp_ancestors tmp = {};
++
++			/*
++			 * Use bpf_get_current_ancestor_cgroup_id() rather than
++			 * BPF_CORE_READ() so cgroup v2 stays compatible with
++			 * lockdown=confidentiality (which denies
++			 * bpf_probe_read_kernel()). Re-check leaf_id before
++			 * caching so concurrent task migration via
++			 * css_set_move_task() cannot poison the entry.
++			 */
++			tmp.cnt = get_cgroup_v2_idx(tmp.idx,
++						    BPERF_CGROUP__MAX_LEVELS);
++			if (bpf_get_current_cgroup_id() == leaf_id)
++				cgrp_cache_insert(set, leaf_id, &tmp);
++			*out = tmp;
++			return tmp.cnt;
++		}
++	}
++
++	p = (void *)bpf_get_current_task();
++	if (perf_subsys_id == -1) {
++#if __has_builtin(__builtin_preserve_enum_value)
++		perf_subsys_id = bpf_core_enum_value(enum cgroup_subsys_id,
++						     perf_event_cgrp_id);
++#else
++		perf_subsys_id = perf_event_cgrp_id;
++#endif
++	}
++	cgrp = BPF_CORE_READ(p, cgroups, subsys[perf_subsys_id], cgroup);
++	if (!cgrp)
++		return 0;
++
++	level = BPF_CORE_READ(cgrp, level);
++	if (level < 0)
++		return 0;
++
++	leaf_id = get_cgroup_v1_ancestor_id(cgrp, level);
++	if (leaf_id == 0)
++		return 0;
++
++	set = lookup_cgrp_cache_set(leaf_id);
++	if (cgrp_cache_lookup(set, leaf_id, out, &cnt))
++		return cnt;
++
++	{
++		struct bperf_cgrp_ancestors tmp = {};
++
++		tmp.cnt = get_cgroup_v1_idx(cgrp, level, tmp.idx,
++					    BPERF_CGROUP__MAX_LEVELS);
++		cgrp_cache_insert(set, leaf_id, &tmp);
++		*out = tmp;
++		return tmp.cnt;
++	}
++}
++
++static __always_inline int bperf_cgroup_count(void)
++{
++	register __u32 idx = 0;  /* to have it in a register to pass BPF verifier */
++	register __u32 c = 0;
  	struct bpf_perf_event_value val, delta, *prev_val, *cgrp_val;
  	__u32 cpu = bpf_get_smp_processor_id();
-+	__u32 base = cpu * num_events;
- 	__u32 cgrp_idx[BPERF_CGROUP__MAX_LEVELS];
- 	int cgrp_cnt;
+ 	__u32 base = cpu * num_events;
+-	__u32 cgrp_idx[BPERF_CGROUP__MAX_LEVELS];
+-	int cgrp_cnt;
++	struct bperf_cgrp_ancestors anc = {};
++	__u32 cgrp_cnt = 0;
  	__u32 key, cgrp;
-@@ -167,8 +170,8 @@ static int bperf_cgroup_count(void)
+ 	long err;
+ 
+-	if (use_cgroup_v2)
+-		cgrp_cnt = get_cgroup_v2_idx(cgrp_idx, BPERF_CGROUP__MAX_LEVELS);
+-	else
+-		cgrp_cnt = get_cgroup_v1_idx(cgrp_idx, BPERF_CGROUP__MAX_LEVELS);
++	if (enabled) {
++		cgrp_cnt = get_cgroup_ancestors(&anc);
++		if (cgrp_cnt > BPERF_CGROUP__MAX_LEVELS)
++			cgrp_cnt = BPERF_CGROUP__MAX_LEVELS;
++	}
+ 
+ 	for ( ; idx < BPERF_CGROUP__MAX_EVENTS; idx++) {
+ 		if (idx == num_events)
+ 			break;
+ 
+-		// XXX: do not pass idx directly (for verifier)
++		/* XXX: do not pass idx directly (for verifier) */
+ 		key = idx;
+-		// this is per-cpu array for diff
++		/* this is per-cpu array for diff */
+ 		prev_val = bpf_map_lookup_elem(&prev_readings, &key);
  		if (!prev_val)
  			continue;
- 
--		// read from global perf_event array
--		key = idx * num_cpus + cpu;
-+		/* read from global perf_event array */
-+		key = base + idx;
- 		err = bpf_perf_event_read_value(&events, key, &val, sizeof(val));
+@@ -176,18 +311,19 @@ static int bperf_cgroup_count(void)
  		if (err)
  			continue;
+ 
+-		if (enabled) {
++		if (enabled && cgrp_cnt > 0) {
+ 			delta.counter = val.counter - prev_val->counter;
+ 			delta.enabled = val.enabled - prev_val->enabled;
+ 			delta.running = val.running - prev_val->running;
+ 
+ 			for (c = 0; c < BPERF_CGROUP__MAX_LEVELS; c++) {
+-				if (c == cgrp_cnt)
++				barrier_var(c);
++				if (c >= cgrp_cnt)
+ 					break;
+ 
+-				cgrp = cgrp_idx[c];
++				cgrp = anc.idx[c];
+ 
+-				// aggregate the result by cgroup
++				/* aggregate the result by cgroup */
+ 				key = cgrp * num_events + idx;
+ 				cgrp_val = bpf_map_lookup_elem(&cgrp_readings, &key);
+ 				if (cgrp_val) {
+diff --git a/tools/perf/util/bpf_skel/bperf_cgroup.h b/tools/perf/util/bpf_skel/bperf_cgroup.h
+index 3fb84b19d39a..34c8bd3d2a4b 100644
+--- a/tools/perf/util/bpf_skel/bperf_cgroup.h
++++ b/tools/perf/util/bpf_skel/bperf_cgroup.h
+@@ -12,4 +12,36 @@
+ // max events per cgroup: arbitrary
+ #define BPERF_CGROUP__MAX_EVENTS  128
+ 
++/**
++ * struct bperf_cgrp_ancestors - Cached monitored ancestor cgroups for a leaf.
++ * @cnt: Number of valid entries in @idx (at most BPERF_CGROUP__MAX_LEVELS).
++ * @idx: Monitored cgroup map indices from root toward the leaf cgroup.
++ */
++struct bperf_cgrp_ancestors {
++	__u32 cnt;
++	__u32 idx[BPERF_CGROUP__MAX_LEVELS];
++};
++
++/**
++ * struct bperf_cgrp_cache_entry - One way of the per-CPU cgroup ancestor cache.
++ * @leaf_id: Leaf cgroup ID matching @anc (0 means empty slot).
++ * @anc:     Monitored ancestor cgroup indices for @leaf_id.
++ */
++struct bperf_cgrp_cache_entry {
++	__u64 leaf_id;
++	struct bperf_cgrp_ancestors anc;
++};
++
++/**
++ * struct bperf_cgrp_cache_set - 2-way set in the per-CPU cgroup ancestor cache.
++ * @way:    Two associative cache ways for this set.
++ * @victim: Next way index (0 or 1) to replace on a cache miss (2-way LRU).
++ * @pad:    Reserved alignment padding.
++ */
++struct bperf_cgrp_cache_set {
++	struct bperf_cgrp_cache_entry way[2];
++	__u32 victim;
++	__u32 pad;
++};
++
+ #endif /* __BPERF_CGROUP_H */
 -- 
 2.56.1.987.g2ec0ab4260-goog
 
