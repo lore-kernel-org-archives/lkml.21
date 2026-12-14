@@ -1,77 +1,91 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.161.41
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797214670;
-	b=1HxrnOm4ykhhT7scYgDAi4QIAmERNgCgHLyqnA0a+XbuHrAJpwsPepFW1JfA1jI/siDE
-	 V8ZdZNWzj8e4SDQx6LgOIHxSUs1Q8M/1TZeZoN4yKRWL1pbCAuFIHvkxPl+8JV5Kl8vQv
-	 4MDPaxmqPO6YO4qPmsSUTu3jb2DPTgF3Z7zMLV5zDx7MJDw74367Ej8fli4h1VLCTokdo
-	 n2QBDkG62zJp4h05tORgCXqk+KuUL33B8ofSIwjd7cM4nsSJFjLWbGK9iuG1LsVpzV3UI
-	 P54shleFCtaMNUFnbWG2fF+S+INEX9rroPxAOsDEm2aHyLej8mrilJ4d11oU83LJ4hw==
+	t=1797214665;
+	b=kf0KtmFk6BiYo0fB7UeLSY3jYrNYhqlPfDeOsjgsQ64k/kStsFI1xg2HYu4mZk8iMxU4
+	 QDxNdMvBqt7du83MiJb2Nfy405acgHapTu9ga2FL85lgLA6ZJLk59kgBz8x0toejvEpSS
+	 KAuy3b6MDE9sy5hCx5DEpsD1zAMonsl7S2CGURITkOyCjXmEEvY1ZOeR3AhZBxIvbY8y6
+	 jCwBaoE5PfbRfa4XADhq5cbIol5VDbkytaduZ8CVk5EpNUBtTVEuUAYpntUP+OvGNNXA3
+	 oTZ9tpU7HQAjHW5EbQQ+ecubM8b/cbM4k0pvrvHgRRPNldtzj/3PmOsTnmyxoNP+0kA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797214670;
-	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
-	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
-	bh=SjvzXZbGJ5O5dCC0JeN/4eT7P+zwleBdsbFYYjbg2v8=;
-	b=rfXzk74dpyqRVeiiZWSGrGrG4xl3Q4qWSgXrwF0UbyiClPD8M2wyZFPGKpRdx1tNV377
-	 sg7z9dYYijNmStVX3TD/CLrJHrFzSyA2baBDT695Wgda3+Zq0f3DHlZ+dD+NFT4oj8rv8
-	 R9DLBFtGnS2Ot8cdTH/xZ6UMgUYoz/I3jRWENq+Sb3UcQWWZweGE/Zbfv9se6UbjJeZ4w
-	 AtlPqE5penlXBFc2U8mBpCGD7o2OmGMym+ATSI+bY0PsuQtJmH5zNIjo4pPfXuuFITKBS
-	 RaCcb8qo5LnmmSejfjNQqNg+l0uFb+1NTQTGpaSiTch2YB9+J1sUE2BQgXTJjmYZjPg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797214665;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:Date:Subject:MIME-Version:Content-Type:Content-Transfer-Encoding:
+	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer;
+	bh=7wh1O87Q53nPXjgubz1lPAZOoqRS+nUPBxgZ3ioOR5Y=;
+	b=3gXGfIOm/4HbrHgwHZ3YlEyCbh04IkMZf5xxRNJpOP7N7+9xpHy+WWBlur7ihkL/unKy
+	 S2j+xr3krtoSdprvIOH/HQOllqTWRAV55JJXQPVHsCBfgYvOYYdNiXt50KyLsrHwca8qq
+	 4ocQUg4F8sdhc4V/dR/yRSDMwWpxVaQ7UBqSNpUMlbDXiffK9RHpsVzWspieYbQ8VAm6g
+	 L+vKjJU8oPUvC3cq6a7n7ZEUlSerAiZy591QgePzXfncURvYqChqUFuLhqI2CDU+3COIX
+	 qGF0HW39XA+R7gl1AolyCMToWQSoslzzTenyCo3zHnK43Jue38mnh1T8E6RS4oYJwJQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=VEWOnIFA;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=KSwNO9TH;
+	arc=none smtp.remote-ip=209.85.161.41
+Received: from mail-oo1-f41.google.com (mail-oo1-f41.google.com [209.85.161.41])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with UTF8SMTPS id 16828606B415;
-	Mon, 14 Dec 2026 02:17:50 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A8E0460A2621
+	for <linux-kernel@vger.kernel.org>; Mon, 14 Dec 2026 02:17:44 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A8E0460A2621
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=VEWOnIFA
-Received: by smtp.kernel.org (Postfix) with UTF8SMTPSA id 5479F1F01564;
-	Mon, 14 Dec 2026 02:17:49 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797214669;
-	bh=SjvzXZbGJ5O5dCC0JeN/4eT7P+zwleBdsbFYYjbg2v8=;
-	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=VEWOnIFAQSG06V7czxhVMuiRaC96Wo89y3nl1/eSNoQxVhkCD/gqfkhaKRTt/S2Yz
-	 9EunpfHHrje+C+S2u8WMUSeXDTrcDWN5FyrZAlkAGiswrMSrRx/bmeFhrzmv/CqQX+
-	 3/xF5WiiWa8fTpC0JeXd7y4AZeLhYAAJORhyDRZtPdeV5ZVilKlLsyzISF3Q23JOn3
-	 3KbgTrjctb6olSaCeJwuxrBSWE4rjl5oG36OBtfkfxnIwCDRt/1Eja6zSqFAu9EVLT
-	 Y26dPk+A/fia2TI7HOEOsnE6SlrNqAS8nVTVc/XiiBfu5NwghXDU3nw+ClQhGHdVAd
-	 e9LdIhPhN2Rbg==
-From: Jarkko Sakkinen <jarkko@kernel.org>
-To: keyrings@vger.kernel.org
-Cc: Jarkko Sakkinen <jarkko@kernel.org>,
-	linux-doc@vger.kernel.org,
-	linux-integrity@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
-	linux-security-module@vger.kernel.org,
-	Alec Brown <alec.r.brown@oracle.com>,
-	Ard Biesheuvel <ardb@kernel.org>,
-	"Daniel P. Smith" <dpsmith@apertussolutions.com>,
-	David Howells <dhowells@redhat.com>,
-	Dmitry Kasatkin <dmitry.kasatkin@gmail.com>,
-	Eric Snowberg <eric.snowberg@oracle.com>,
-	James Bottomley <James.Bottomley@HansenPartnership.com>,
-	James Morris <jmorris@namei.org>,
-	Jason Gunthorpe <jgg@ziepe.ca>,
-	Jonathan Corbet <corbet@lwn.net>,
-	Jonathan McDowell <noodles@meta.com>,
-	Justin Stitt <justinstitt@google.com>,
-	Mimi Zohar <zohar@linux.ibm.com>,
-	Paul Moore <paul@paul-moore.com>,
-	Peter Huewe <peterhuewe@gmx.de>,
-	Randy Dunlap <rdunlap@infradead.org>,
-	Roberto Sassu <roberto.sassu@huawei.com>,
-	Ross Philipson <ross.philipson@gmail.com>,
-	"Serge E. Hallyn" <serge@hallyn.com>,
-	Shuah Khan <skhan@linuxfoundation.org>
-Subject: [PATCH v2 20/32] tpm2-sessions: Decouple session HMACs from bus encryption
-Date: Mon, 14 Dec 2026 04:14:07 +0200
-Message-ID: <20261214021420.1799762-21-jarkko@kernel.org>
-X-Mailer: git-send-email 2.47.3
-In-Reply-To: <20261214021420.1799762-1-jarkko@kernel.org>
-References: <20261214021420.1799762-1-jarkko@kernel.org>
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=KSwNO9TH
+Received: by mail-oo1-f41.google.com with SMTP id 006d021491bc7-717080a2d50so3800476eaf.0
+        for <linux-kernel@vger.kernel.org>; Sun, 13 Dec 2026 18:17:44 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1797214664; x=1797819464; darn=vger.kernel.org;
+        h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
+         :content-type:mime-version:subject:date:from:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=7wh1O87Q53nPXjgubz1lPAZOoqRS+nUPBxgZ3ioOR5Y=;
+        b=KSwNO9THr2HdBwXdyCPyR2JxsowyAGlA2OUx4jDBTE48aPbGhUbxDwXXzMvUvraxyz
+         OtPP0ulKkCx6nbsLeyZJCRakU+P0dRJm9WFG1WDIYaUsREkBmXkOqDKvqqlhVOhRj67K
+         jp2lD8URp9wdtGuRnkTiXlULKfY2N6PLkBMulHi7pvwBQZBxMEMSn2yUNO4U9sr7wNxH
+         TPxC4wn+ue3WP/zdNStBRH9D3Ben4Ii632Ty2k2w1GnmAUVGrllH4cauYsreS5cKlf+c
+         8DCQTfUrk8x6Y4UmT9NUNwPFTijJP4V75dYik2NNrFyn2opEH6frdtWOh5FaqKmocNbZ
+         zUlg==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797214664; x=1797819464;
+        h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
+         :content-type:mime-version:subject:date:from:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=7wh1O87Q53nPXjgubz1lPAZOoqRS+nUPBxgZ3ioOR5Y=;
+        b=yReiQeitFfbDf/stpXcPljWW8qPmmnWr3FJKf2rNB1i3jtWpdsJxyuqz6ykNkuacOU
+         Cx1BZNZGXNvh1iyABQArsi6MJ2a+3VOXVEyMfTh5KmBF5iXwqvoaEb+SJNCQbDEtJD3i
+         mf2Y4/EpV52M7OA0hg0at40Abiecj8BqkKXFVoNW3n80QwbncRbb+YpYye9dBmPqJ+0z
+         /Sh/ZkFT+10XsPIf/7+xdlZ+XO67Zjf1qcJZuC/3CS26L0E9nBvUUzlLarimfeNYPliY
+         LK0RLccR3AmWTP/LrRWAkW153mUoIyEI7kvseldjkJ4iQKOZcneONDN4aTXKw3CS7SJS
+         hgHA==
+X-Forwarded-Encrypted: i=1; AL+hErHw9wUxklLq+Ko39mnetAnJeq5DLDRSLQJ7BODAlzC/Is/yBACqherPwwIfLUXxUQZsMor2Zusnwkq7W6E=@vger.kernel.org
+X-Gm-Message-State: APuU4Z/u+zgyPM2dtWSparjX1UikOmE0mOA69fFnvIrkrGa1JwL2ZOvp
+	tOtAIMrkcsYlT50fWDyNApWy8u+ZNuCWezAzRch6P/kfUCSS++6cmgihEuxRHjSz
+X-Gm-Gg: AZFdTZcldXdsqJxNx4aPw8vIIF6k8J1HDHZvPmrYuZcMZTyKONYag16gDHFnH29UNLX
+	opwntdpz9h3Egw5MAzHIpOOcN4WwpUA4EwDchIEuwUj3TSnJIahlnXznMV3s57vbs4wvOA9S+eM
+	nPfYmBggYAfmPCB66P+czMRDM+ttBNKzMD7Fjb0wCMgfl5NcRCc9Y8IFlHZep7HDbph0T8eUEuC
+	tNvqSuVAhU5z+jMKRPliZqFH1H8/iifrMzNF7sNCnC6oAbzPFjNd9PoXYDt2F0SQTlQm6oowyUd
+	ocIAsGdH4CnC4aacj/MlKLC4IJYIAXp7X76k3EQqWLkcC+dwYlsyechtr1GeXRistRyTuIRHqkB
+	NABUHNvGqdle0nD/CXlxXd2b7p26oTgvijncT+fHCtcw9tBNj+8Dk5e3YrvcEk8NIgkVGe3VVbx
+	b8/mluHFEyb8YHzd39mgA8bEpxIXyOOrQtE7h+T8lYYNuLa5rJiDNbqHuxIhzRAyw+6+dUwL1Ef
+	DwTkR7QxbaDL+lhVrTSp9jvebJa4OEUi1IB2Xi79bla3Xz6zIdYWxuahlgDmmtqURTHFH/rQ8sa
+	Y2+AYCYZMNbsxoV7qh4ZpiUUkga1g1a1P/9aDkOJTNoNEhOrIhMXvt6Raofuup6Vu/SpZLMSKZE
+	mxX6GXGo5RYlUG/TErBwR9lxiAzhiGUkUoRjatE2Of0IvpKbPBebvISqUmfefuURr311tAyMkgT
+	ax6zhHK3vpMjGmU61FqTzFwk4wyV2oaXSpnJqprAIQYGDPaPGIYbFHt60gswPvk39Q4bmP+8scY
+	8g=
+X-Received: by 2002:a05:6820:2016:b0:71b:7deb:6531 with SMTP id 006d021491bc7-71c623939famr5296834eaf.22.1797214663706;
+        Sun, 13 Dec 2026 18:17:43 -0800 (PST)
+Received: from [127.0.1.1] (174-29-20-82.hlrn.qwest.net. [174.29.20.82])
+        by smtp.gmail.com with ESMTPSA id 586e51a60fabf-4ff5acca8c2sm3954068fac.9.2026.12.13.18.17.42
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Sun, 13 Dec 2026 18:17:43 -0800 (PST)
+From: James Hilliard <james.hilliard1@gmail.com>
+Date: Sun, 13 Dec 2026 19:17:12 -0700
+Subject: [PATCH v3 13/19] i2c: rk3x: Restore dividers only for a prepared
+ clock increase
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -81,365 +95,104 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+Message-Id: <20261213-submit-clk-parent-abort-v1-v3-13-c1028917ac0d@gmail.com>
+References: <20261213-submit-clk-parent-abort-v1-v3-0-c1028917ac0d@gmail.com>
+In-Reply-To: <20261213-submit-clk-parent-abort-v1-v3-0-c1028917ac0d@gmail.com>
+To: Stephen Boyd <sboyd@kernel.org>, Brian Masney <bmasney+clk@redhat.com>, 
+ Jerome Brunet <jbrunet+clk@baylibre.com>
+Cc: linux-clk@vger.kernel.org, linux-kernel@vger.kernel.org, 
+ James Hilliard <james.hilliard1@gmail.com>, 
+ Andi Shyti <andi.shyti@kernel.org>, Wolfram Sang <wsa@kernel.org>, 
+ Heiko Stuebner <heiko@sntech.de>, Doug Anderson <dianders@chromium.org>, 
+ Max Schwarz <max.schwarz@online.de>, linux-arm-kernel@lists.infradead.org, 
+ linux-i2c@vger.kernel.org, linux-rockchip@lists.infradead.org
+X-Mailer: b4 0.17-dev
 
-PolicyAuthValue requires HMAC authorization even on systems without
-TPM bus protection. Build the name lookup and HMAC code independently
-of CONFIG_TCG_TPM2_HMAC. Keep salting and parameter encryption behind
-the option and skip unnecessary name lookups in trusted keys.
+When a clock rate increase is vetoed before the controller programs
+its dividers, ABORT still enables the peripheral clock and rewrites
+the tuning and divider registers. An earlier notifier may have vetoed
+the change, or this driver may have rejected the proposed timings.
 
-Use the session key only for salted sessions. Unsalted sessions use
-the object authorization value alone.
+Record the change only after validating the timings and before
+programming the new dividers. Restore the old settings only for its
+matching ABORT. Keep an enclosing change's dividers in place across
+nested notifications.
 
-Signed-off-by: Jarkko Sakkinen <jarkko@kernel.org>
+Fixes: 249051f49907 ("i2c: rk3x: handle dynamic clock rate changes correctly")
+Cc: Andi Shyti <andi.shyti@kernel.org>
+Cc: Wolfram Sang <wsa@kernel.org>
+Cc: Heiko Stuebner <heiko@sntech.de>
+Cc: Doug Anderson <dianders@chromium.org>
+Cc: Max Schwarz <max.schwarz@online.de>
+Cc: linux-arm-kernel@lists.infradead.org
+Cc: linux-i2c@vger.kernel.org
+Cc: linux-rockchip@lists.infradead.org
+Signed-off-by: James Hilliard <james.hilliard1@gmail.com>
 ---
- drivers/char/tpm/Kconfig                  |  2 +-
- drivers/char/tpm/tpm-chip.c               |  2 -
- drivers/char/tpm/tpm2-sessions.c          | 46 ++++++++++++-----------
- include/linux/tpm.h                       | 43 ++++-----------------
- security/keys/trusted-keys/trusted_tpm2.c | 17 ++++++---
- 5 files changed, 43 insertions(+), 67 deletions(-)
+ drivers/i2c/busses/i2c-rk3x.c | 17 ++++++++++++++---
+ 1 file changed, 14 insertions(+), 3 deletions(-)
 
-diff --git a/drivers/char/tpm/Kconfig b/drivers/char/tpm/Kconfig
-index c753cf230e96..b2f35c76c6b4 100644
---- a/drivers/char/tpm/Kconfig
-+++ b/drivers/char/tpm/Kconfig
-@@ -10,6 +10,7 @@ menuconfig TCG_TPM
- 	select CRYPTO
- 	select CRYPTO_HASH_INFO
- 	select CRYPTO_LIB_SHA256
-+	select CRYPTO_LIB_UTILS
- 	help
- 	  If you have a TPM security chip in your system, which
- 	  implements the Trusted Computing Group's specification,
-@@ -33,7 +34,6 @@ config TCG_TPM2_HMAC
- 	default n
- 	select CRYPTO_ECDH
- 	select CRYPTO_LIB_AESCFB
--	select CRYPTO_LIB_UTILS
- 	help
- 	  Setting this causes us to deploy a scheme which uses request
- 	  and response HMACs in addition to encryption for
-diff --git a/drivers/char/tpm/tpm-chip.c b/drivers/char/tpm/tpm-chip.c
-index 0be5dbfaa72e..19c2726038b9 100644
---- a/drivers/char/tpm/tpm-chip.c
-+++ b/drivers/char/tpm/tpm-chip.c
-@@ -222,9 +222,7 @@ static void tpm_dev_release(struct device *dev)
+diff --git a/drivers/i2c/busses/i2c-rk3x.c b/drivers/i2c/busses/i2c-rk3x.c
+index 9ec3beced9f9..7adeba691168 100644
+--- a/drivers/i2c/busses/i2c-rk3x.c
++++ b/drivers/i2c/busses/i2c-rk3x.c
+@@ -179,6 +179,7 @@ struct rk3x_i2c_soc_data {
+  * @clk: function clk for rk3399 or function & Bus clks for others
+  * @pclk: Bus clk for rk3399
+  * @clk_rate_nb: i2c clk rate change notify
++ * @clk_guard: clock change that installed temporary dividers
+  * @irq: irq number
+  * @t: I2C known timing information
+  * @lock: spinlock for the i2c bus
+@@ -202,6 +203,7 @@ struct rk3x_i2c {
+ 	struct clk *clk;
+ 	struct clk *pclk;
+ 	struct notifier_block clk_rate_nb;
++	struct clk_notifier_guard clk_guard;
+ 	int irq;
  
- 	kfree(chip->work_space.context_buf);
- 	kfree(chip->work_space.session_buf);
--#ifdef CONFIG_TCG_TPM2_HMAC
- 	kfree_sensitive(chip->auth);
--#endif
- 	kfree(chip);
- }
+ 	/* Settings */
+@@ -932,6 +934,9 @@ static int rk3x_i2c_clk_notifier_cb(struct notifier_block *nb, unsigned long
  
-diff --git a/drivers/char/tpm/tpm2-sessions.c b/drivers/char/tpm/tpm2-sessions.c
-index 3406c34fcce1..ffd3668d3496 100644
---- a/drivers/char/tpm/tpm2-sessions.c
-+++ b/drivers/char/tpm/tpm2-sessions.c
-@@ -130,6 +130,7 @@ struct tpm2_auth {
- 	/* saved session attributes: */
- 	u8 attrs;
- 	__be32 ordinal;
-+	bool salted;
- 
- 	/*
- 	 * memory for three authorization handles.  We know them by
-@@ -140,7 +141,6 @@ struct tpm2_auth {
- 	u16 name_size_tbl[AUTH_MAX_NAMES];
- };
- 
--#ifdef CONFIG_TCG_TPM2_HMAC
- /*
-  * Name Size based on TPM algorithm (assumes no hash bigger than 255)
-  */
-@@ -230,7 +230,6 @@ int tpm2_read_public(struct tpm_chip *chip, u32 handle, void *name)
- 	return name_size_alg;
- }
- EXPORT_SYMBOL_GPL(tpm2_read_public);
--#endif /* CONFIG_TCG_TPM2_HMAC */
- 
- /**
-  * tpm_buf_append_name() - Append a handle and store TPM name
-@@ -251,18 +250,15 @@ EXPORT_SYMBOL_GPL(tpm2_read_public);
- int tpm_buf_append_name(struct tpm_chip *chip, struct tpm_buf *buf,
- 			u32 handle, u8 *name, u16 name_size)
- {
--#ifdef CONFIG_TCG_TPM2_HMAC
- 	struct tpm2_auth *auth;
- 	int slot;
- 	int ret;
--#endif
- 
- 	if (!tpm2_chip_auth(chip)) {
- 		tpm_buf_append_handle(buf, handle);
- 		return 0;
- 	}
- 
--#ifdef CONFIG_TCG_TPM2_HMAC
- 	slot = (tpm_buf_length(buf) - TPM_HEADER_SIZE) / 4;
- 	if (slot >= AUTH_MAX_NAMES) {
- 		dev_err(&chip->dev, "too many handles\n");
-@@ -284,14 +280,11 @@ int tpm_buf_append_name(struct tpm_chip *chip, struct tpm_buf *buf,
- 	auth->session += 4;
- 	memcpy(auth->name[slot], name, name_size);
- 	auth->name_size_tbl[slot] = name_size;
--#endif
- 	return 0;
- 
--#ifdef CONFIG_TCG_TPM2_HMAC
- err:
- 	tpm2_end_auth_session(chip);
- 	return ret;
--#endif
- }
- EXPORT_SYMBOL_GPL(tpm_buf_append_name);
- 
-@@ -350,18 +343,15 @@ void tpm_buf_append_hmac_session(struct tpm_chip *chip, struct tpm_buf *buf,
- 				 u8 attributes, u8 *passphrase,
- 				 int passphrase_len)
- {
--#ifdef CONFIG_TCG_TPM2_HMAC
- 	u8 nonce[SHA256_DIGEST_SIZE];
- 	struct tpm2_auth *auth;
- 	u32 len;
--#endif
- 
- 	if (!tpm2_chip_auth(chip)) {
- 		tpm_buf_append_auth(chip, buf, passphrase, passphrase_len);
- 		return;
- 	}
- 
--#ifdef CONFIG_TCG_TPM2_HMAC
- 	/* The first write to /dev/tpm{rm0} will flush the session. */
- 	attributes |= TPM2_SA_CONTINUE_SESSION;
- 
-@@ -404,7 +394,6 @@ void tpm_buf_append_hmac_session(struct tpm_chip *chip, struct tpm_buf *buf,
- 	/* and put a placeholder for the hmac */
- 	tpm_buf_append_u16(buf, SHA256_DIGEST_SIZE);
- 	tpm_buf_append(buf, nonce, SHA256_DIGEST_SIZE);
--#endif
- }
- EXPORT_SYMBOL_GPL(tpm_buf_append_hmac_session);
- 
-@@ -564,6 +553,19 @@ static int tpm_buf_append_salt(struct tpm_buf *buf, struct tpm_chip *chip,
- 	crypto_free_kpp(kpp);
- 	return rc;
- }
-+#endif /* CONFIG_TCG_TPM2_HMAC */
+ 	switch (event) {
+ 	case PRE_RATE_CHANGE:
++		if (clk_notifier_is_prepared(&i2c->clk_guard, ndata))
++			return NOTIFY_STOP;
 +
-+static void tpm2_auth_hmac_init(struct hmac_sha256_ctx *hctx,
-+				const struct tpm2_auth *auth)
-+{
-+	if (auth->salted)
-+		hmac_sha256_init_usingrawkey(hctx, auth->session_key,
-+					     sizeof(auth->session_key) +
-+					     auth->passphrase_len);
-+	else
-+		hmac_sha256_init_usingrawkey(hctx, auth->passphrase,
-+					     auth->passphrase_len);
-+}
+ 		/*
+ 		 * Try the calculation (but don't store the result) ahead of
+ 		 * time to see if we need to block the clock change.  Timings
+@@ -942,18 +947,24 @@ static int rk3x_i2c_clk_notifier_cb(struct notifier_block *nb, unsigned long
+ 			return NOTIFY_STOP;
  
- /**
-  * tpm_buf_fill_hmac_session() - finalize the session HMAC
-@@ -595,10 +597,8 @@ int tpm_buf_fill_hmac_session(struct tpm_chip *chip, struct tpm_buf *buf)
- 	struct hmac_sha256_ctx hctx;
- 	int ret;
- 
--	if (!auth) {
--		ret = -EIO;
--		goto err;
--	}
-+	if (!auth)
-+		return IS_ENABLED(CONFIG_TCG_TPM2_HMAC) ? -EIO : 0;
- 
- 	/* save the command code in BE format */
- 	auth->ordinal = head->ordinal;
-@@ -679,6 +679,7 @@ int tpm_buf_fill_hmac_session(struct tpm_chip *chip, struct tpm_buf *buf)
- 	}
- 
- 	/* encrypt before HMAC */
-+#ifdef CONFIG_TCG_TPM2_HMAC
- 	if (auth->attrs & TPM2_SA_DECRYPT) {
- 		u16 len;
- 
-@@ -700,6 +701,7 @@ int tpm_buf_fill_hmac_session(struct tpm_chip *chip, struct tpm_buf *buf)
- 		/* reset p to beginning of parameters for HMAC */
- 		offset_p -= 2;
- 	}
-+#endif
- 
- 	sha256_init(&sctx);
- 	/* ordinal is already BE */
-@@ -713,9 +715,7 @@ int tpm_buf_fill_hmac_session(struct tpm_chip *chip, struct tpm_buf *buf)
- 	sha256_final(&sctx, cphash);
- 
- 	/* now calculate the hmac */
--	hmac_sha256_init_usingrawkey(&hctx, auth->session_key,
--				     sizeof(auth->session_key) +
--					     auth->passphrase_len);
-+	tpm2_auth_hmac_init(&hctx, auth);
- 	hmac_sha256_update(&hctx, cphash, sizeof(cphash));
- 	hmac_sha256_update(&hctx, auth->our_nonce, sizeof(auth->our_nonce));
- 	hmac_sha256_update(&hctx, auth->tpm_nonce, sizeof(auth->tpm_nonce));
-@@ -850,9 +850,7 @@ int tpm_buf_check_hmac_response(struct tpm_chip *chip, struct tpm_buf *buf,
- 	sha256_final(&sctx, rphash);
- 
- 	/* now calculate the hmac */
--	hmac_sha256_init_usingrawkey(&hctx, auth->session_key,
--				     sizeof(auth->session_key) +
--					     auth->passphrase_len);
-+	tpm2_auth_hmac_init(&hctx, auth);
- 	hmac_sha256_update(&hctx, rphash, sizeof(rphash));
- 	hmac_sha256_update(&hctx, auth->tpm_nonce, sizeof(auth->tpm_nonce));
- 	hmac_sha256_update(&hctx, auth->our_nonce, sizeof(auth->our_nonce));
-@@ -866,6 +864,7 @@ int tpm_buf_check_hmac_response(struct tpm_chip *chip, struct tpm_buf *buf,
- 	rc = 0;
- 
- 	/* now do response decryption */
-+#ifdef CONFIG_TCG_TPM2_HMAC
- 	if (auth->attrs & TPM2_SA_ENCRYPT) {
- 		/* need key and IV */
- 		tpm2_KDFa(auth->session_key, SHA256_DIGEST_SIZE
-@@ -883,6 +882,7 @@ int tpm_buf_check_hmac_response(struct tpm_chip *chip, struct tpm_buf *buf,
- 			       &buf->data[offset_p], len,
- 			       auth->scratch + AES_KEY_BYTES);
- 	}
-+#endif
- 
-  out:
- 	if ((auth->attrs & TPM2_SA_CONTINUE_SESSION) == 0) {
-@@ -924,6 +924,7 @@ void tpm2_end_auth_session(struct tpm_chip *chip)
- }
- EXPORT_SYMBOL(tpm2_end_auth_session);
- 
-+#ifdef CONFIG_TCG_TPM2_HMAC
- static int tpm2_parse_start_auth_session(struct tpm2_auth *auth,
- 					 struct tpm_buf *buf)
- {
-@@ -1027,6 +1028,7 @@ int tpm2_start_auth_session(struct tpm_chip *chip)
- 	}
- 
- 	auth->session = TPM_HEADER_SIZE;
-+	auth->salted = true;
- 
- 	buf = kzalloc(TPM_BUFSIZE, GFP_KERNEL);
- 	if (!buf) {
-diff --git a/include/linux/tpm.h b/include/linux/tpm.h
-index 2230ff848561..a333a89f854f 100644
---- a/include/linux/tpm.h
-+++ b/include/linux/tpm.h
-@@ -163,8 +163,8 @@ struct tpm_chip {
- 	u8 null_key_name[TPM2_NULL_NAME_SIZE];
- 	u8 null_ec_key_x[EC_PT_SZ];
- 	u8 null_ec_key_y[EC_PT_SZ];
--	struct tpm2_auth *auth;
- #endif
-+	struct tpm2_auth *auth;
- };
- 
- static inline enum tpm2_mso_type tpm2_handle_mso(u32 handle)
-@@ -294,11 +294,7 @@ static inline void tpm_buf_append_empty_auth(struct tpm_buf *buf, u32 handle)
- 
- static inline struct tpm2_auth *tpm2_chip_auth(struct tpm_chip *chip)
- {
--#ifdef CONFIG_TCG_TPM2_HMAC
- 	return chip->auth;
--#else
--	return NULL;
--#endif
- }
- 
- int tpm_buf_append_name(struct tpm_chip *chip, struct tpm_buf *buf,
-@@ -310,43 +306,18 @@ void tpm_buf_append_auth(struct tpm_chip *chip, struct tpm_buf *buf,
- 			 u8 *passphrase, int passphraselen);
- 
- #ifdef CONFIG_TCG_TPM2_HMAC
--
- int tpm2_start_auth_session(struct tpm_chip *chip);
--int tpm_buf_fill_hmac_session(struct tpm_chip *chip, struct tpm_buf *buf);
--int tpm_buf_check_hmac_response(struct tpm_chip *chip, struct tpm_buf *buf,
--				int rc);
--void tpm2_end_auth_session(struct tpm_chip *chip);
--int tpm2_read_public(struct tpm_chip *chip, u32 handle, void *name);
- #else
--#include <linux/unaligned.h>
--
- static inline int tpm2_start_auth_session(struct tpm_chip *chip)
- {
- 	return 0;
- }
--static inline void tpm2_end_auth_session(struct tpm_chip *chip)
--{
--}
--
--static inline int tpm_buf_fill_hmac_session(struct tpm_chip *chip,
--					    struct tpm_buf *buf)
--{
--	return 0;
--}
--
--static inline int tpm_buf_check_hmac_response(struct tpm_chip *chip,
--					      struct tpm_buf *buf,
--					      int rc)
--{
--	return rc;
--}
-+#endif
- 
--static inline int tpm2_read_public(struct tpm_chip *chip, u32 handle,
--				   void *name)
--{
--	put_unaligned_be32(handle, name);
--	return sizeof(u32);
--}
--#endif	/* CONFIG_TCG_TPM2_HMAC */
-+int tpm_buf_fill_hmac_session(struct tpm_chip *chip, struct tpm_buf *buf);
-+int tpm_buf_check_hmac_response(struct tpm_chip *chip, struct tpm_buf *buf,
-+				int rc);
-+void tpm2_end_auth_session(struct tpm_chip *chip);
-+int tpm2_read_public(struct tpm_chip *chip, u32 handle, void *name);
- 
- #endif
-diff --git a/security/keys/trusted-keys/trusted_tpm2.c b/security/keys/trusted-keys/trusted_tpm2.c
-index 69d31be1a71b..fc0ef9965a0d 100644
---- a/security/keys/trusted-keys/trusted_tpm2.c
-+++ b/security/keys/trusted-keys/trusted_tpm2.c
-@@ -265,6 +265,10 @@ static int tpm2_load_parent(struct tpm_chip *chip, u32 parent, u32 *handle,
- 
- 	if (tpm2_handle_mso(parent) != TPM2_MSO_PERMANENT) {
- 		*handle = parent;
-+		if (!IS_ENABLED(CONFIG_TCG_TPM2_HMAC)) {
-+			*name_size = 0;
-+			return 0;
+ 		/* scale up */
+-		if (ndata->new_rate > ndata->old_rate)
++		if (ndata->new_rate > ndata->old_rate) {
++			if (!clk_notifier_prepare(&i2c->clk_guard, ndata))
++				return NOTIFY_STOP;
+ 			rk3x_i2c_adapt_div(i2c, ndata->new_rate);
 +		}
- 		rc = tpm2_read_public(chip, parent, name);
- 		if (rc < 0)
- 			return rc;
-@@ -599,15 +603,16 @@ static int tpm2_unseal_cmd(struct tpm_chip *chip,
- 	u8 blob_name[TPM2_MAX_NAME_SIZE];
- 	struct tpm_buf *buf __free(kfree) = NULL;
- 	unsigned int data_len;
--	u16 blob_name_size;
-+	u16 blob_name_size = 0;
- 	u8 *data;
- 	int rc;
  
--	rc = tpm2_read_public(chip, blob_handle, blob_name);
--	if (rc < 0)
--		return rc;
--
--	blob_name_size = rc;
-+	if (IS_ENABLED(CONFIG_TCG_TPM2_HMAC)) {
-+		rc = tpm2_read_public(chip, blob_handle, blob_name);
-+		if (rc < 0)
-+			return rc;
-+		blob_name_size = rc;
-+	}
- 
- 	rc = tpm2_start_auth_session(chip);
- 	if (rc)
+ 		return NOTIFY_OK;
+ 	case POST_RATE_CHANGE:
++		clk_notifier_complete(&i2c->clk_guard, ndata);
++		if (clk_notifier_is_prepared(&i2c->clk_guard, ndata))
++			return NOTIFY_OK;
++
+ 		/* scale down */
+ 		if (ndata->new_rate < ndata->old_rate)
+ 			rk3x_i2c_adapt_div(i2c, ndata->new_rate);
+ 		return NOTIFY_OK;
+ 	case ABORT_RATE_CHANGE:
+-		/* scale up */
+-		if (ndata->new_rate > ndata->old_rate)
++		if (clk_notifier_complete(&i2c->clk_guard, ndata))
+ 			rk3x_i2c_adapt_div(i2c, ndata->old_rate);
+ 		return NOTIFY_OK;
+ 	default:
+
 -- 
-2.47.3
+2.53.0
 
