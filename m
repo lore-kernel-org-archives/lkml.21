@@ -1,66 +1,47 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797267011;
-	b=HIkOn6e0QUUeg7lm2Allc3NL91nckZq2sCo/hh0NCeIdZl5hJoWdNhYKFCFkMVN0qHNV
-	 mDLBY24nE50Mle3fUzdoWkWTZRTCBQ/bp5othQpR36zDECwS8ENn2I6zPm6G3MizQD33j
-	 O7+2rlbzEfG4LEaOdIrt/KzN/uhXb40qz5xuxBJ+56yPOwIzhFGgiLlvqq9ah7YL6T8XM
-	 rtkizDqo8ViKwy0iJ1ek8vhqahPBJhsa0H2qrHvLqXJbvjaSZIlnfyac8fu7hhWr+dby2
-	 ucgzB+umM2xYVUYH9544xaIlil8q4+d2kpnh+RkbOtyk5yd5S+fQ7lDK80Xp5iQzWAg==
+	t=1797267024;
+	b=Li/s9+xvtFegthMp4e1HW8d0tLVFGfHn4Da8g3wxu65NeJrqFwRjrzMj51Nx4wPK4ldD
+	 t2WryHVBVTOGQ7YhHIi0MVmWEBzxmK83EYcmwAV6ecxzDJOUhmCm3BsI1f6HlUiG0fQaF
+	 UMzayOzyb5cZkN4iGOwLs3XdU1Cj/I87WtZ9I1GmBmYGD6zOEiGftHPEATcAWwq1LGqdM
+	 SLpMpT5R5uVRFjXNrFR4gbkAwz4wZJSyS0X0DC86ds+mJgV90Aoc+Y2+1Hr041Hv3z4im
+	 gLXOHY8ksVmdoeEXHydRDUmXPew/WrjBj/ic7LsNIWbJJ7BPlTWQamixEL8INlFeRXA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797267011;
-	h=Received:DKIM-Signature:Received:Date:From:To:Cc:Subject:Message-ID:
-	 Reply-To:References:MIME-Version:Content-Type:Content-Disposition:
-	 Content-Transfer-Encoding:In-Reply-To;
-	bh=8IN2iOHZwBDTY9FFNQ5zfTMtmk35gjEYT7JfpvFyoGg=;
-	b=O5nzE24ZjLksaeWuj5OdE8KikuG824EltOkYphQD0c+kFMUJMHTRTh9X58cVHFpD8ud1
-	 TEPhM/hjwhbVZqNNyVPqf349ZSb82JouRdytMV3Sth7drGvZPMzA+iUvjmLY6J92jEfxT
-	 xUy0j6xoBn11DEV38Gc+QquDoKOCw8oKq9cvPubgMLUTRKmADtj0fMTyJbbQ7aDYvHkV3
-	 +dsOeQGueYEZcfb1kZ0n4TIDVEJ7sh9mo0U1P1xzswJ4InkF5pnQfa2c+/370/q0157sj
-	 UqU2dWxiojKx9Maqs/IML9aNo3mv7RRd+xCDtB+jKa4VxN48QzetYlTvamRunj8Ui8Q==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797267024;
+	h=Received:DKIM-Signature:Message-ID:Date:MIME-Version:User-Agent:
+	 Subject:To:Cc:References:From:Content-Language:Autocrypt:In-Reply-To:
+	 Content-Type:Content-Transfer-Encoding;
+	bh=R7NWDoHaWS8lVfyfFfmJ81cQm/fdrzQrM8N+pjl+wA4=;
+	b=GxU82jxa+ExmPtsdvIM6cP0/9dMp+INd1PnxixrOp+0fCp0MqpkgMi62/+UhBWqyAEk9
+	 XKQRoXUgXSCAFSK//Xrlvf4HxHkxxg88ipPr6SoN8+S9QZpn3RK9EeSKYIsVRGA1bkhrs
+	 Cq16pZ/S4aDyTF+AesXN1nbSZMjx1i5BO/g9jWROXfdDt8jnqJo2SlBukKLVF3eSykS6C
+	 ttwx1rHGQONwXMcHu2zH+iIPXFsF3iHLHjUDSBaqK4J5PnwDvSv0zebkWvhoE3V/0hQ0Y
+	 KF8zgEn7IriJfIsWBSZM33x2TxrK/qmO8nj8d/zDrjr2sqBWQpjVScbt92FTlOsxGhw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=kLKxRBpc;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=F59nLQm7;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C3D3A606A684;
-	Mon, 14 Dec 2026 16:50:11 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 867F9606A33E;
+	Mon, 14 Dec 2026 16:50:24 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=kLKxRBpc
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 586BF1F00936;
-	Mon, 14 Dec 2026 16:50:11 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=F59nLQm7
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 0ADE81F00936;
+	Mon, 14 Dec 2026 16:50:19 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797267011;
-	bh=8IN2iOHZwBDTY9FFNQ5zfTMtmk35gjEYT7JfpvFyoGg=;
-	h=Date:From:To:Cc:Subject:Reply-To:References:In-Reply-To;
-	b=kLKxRBpcPe578KR+5H+HCMzvoz8M4G1nefX6lsaQ3j4O1x3yYHG14YzBqNTerf9mK
-	 WUYZTvkxeKm9bOVeC+m3Mw0H/+LW1fzof1RjLBm++T/tKvEfPT24+DwHdsW7sCTZhg
-	 XQD15DycXd+7Ol0+9DtVsDERZr/kNd4DP8i/tO2/zvGJWvYp5a4D7XFz/LlVJcxhnh
-	 mDPzuhDUdt4r4aWRSyJvBZp26rwldQWYxIiLewmEyBwZiYN9Hdx0n6qA/D/Gu1aE1r
-	 aS2BVqfXFIC86A+V55augKXoEZzbn89wK/aDSuH3cZsLXwwXwYfuYQRvPgPG65Atq1
-	 iJLZ1f3VnYOTg==
-Received: by paulmck-ThinkPad-P17-Gen-1.home (Postfix, from userid 1000)
-	id 1CECBCE0A73; Mon, 14 Dec 2026 08:50:11 -0800 (PST)
-Date: Mon, 14 Dec 2026 08:50:11 -0800
-From: "Paul E. McKenney" <paulmck@kernel.org>
-To: KunWu Chan <kunwu.chan@gmail.com>
-Cc: Zqiang <qiang.zhang@linux.dev>, dave@stgolabs.net,
-	josh@joshtriplett.org, frederic@kernel.org,
-	neeraj.upadhyay@kernel.org, joelagnelf@nvidia.com, boqun@kernel.org,
-	urezki@gmail.com, rostedt@goodmis.org,
-	mathieu.desnoyers@efficios.com, jiangshanlai@gmail.com,
-	linux-kernel@vger.kernel.org, rcu@vger.kernel.org,
-	dwmw2@infradead.org
-Subject: Re: [PATCH v2 03/17] srcu: Try idle expedited GPs in the caller
-Message-ID: <cd090c71-29e4-42dd-a4a7-9f82f6e89b65@paulmck-laptop>
-Reply-To: paulmck@kernel.org
-References: <20261211135630.1294602-1-kunwu.chan@gmail.com>
- <20261211135630.1294602-4-kunwu.chan@gmail.com>
- <2faeb458ba11ed1e4434eb2d26bd946b3a81ce51@linux.dev>
- <CAN_Opa8iGu-LY+-u8HC-9ub0YKkCitR=ZTj0qfd-ZAL4UU6-Qw@mail.gmail.com>
- <9b10384c-21c3-420e-b1de-4f2697188c19@paulmck-laptop>
- <CAN_Opa9atQrSWXwNgAhehtbFjm8=tHKrTqXK6+HkhLujYmffog@mail.gmail.com>
+	s=k20260515; t=1797267024;
+	bh=R7NWDoHaWS8lVfyfFfmJ81cQm/fdrzQrM8N+pjl+wA4=;
+	h=Date:Subject:To:Cc:References:From:In-Reply-To;
+	b=F59nLQm7ak89zYcc1TbmgmcNPfpXxGllfUPND83mmU3UaetIn9tYU/iSVEbxsLEqk
+	 Sa7t3T/tnNvM71q9mr4dFZTW6WryQgxMZhvoLe+H9VbyY8Olz+0bcDnFRTKI0D0/QR
+	 Mp22BB+DU53aBjOllwv46RHbbgUVUB+/rQW4/34OUAJLA2fWMeiJ697sjZVvThdKGQ
+	 cM6lELu5UgZWyNgMN0s4Kbb472Vt0wVnuP/D6CQVggObpndM86jjAHUVm3wdLd7+HF
+	 a+pSGNB5KbxhUNiiJu3fFnFTQgfInBCCt/PfoyfZbioPcjOWYpTqHfrpVgMD/WE/6o
+	 sYVskuLVET3Lw==
+Message-ID: <ec77db77-4f99-4565-9008-4ea7e1ad8a38@kernel.org>
+Date: Mon, 14 Dec 2026 17:50:16 +0100
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -70,110 +51,109 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
-Content-Disposition: inline
-Content-Transfer-Encoding: 8bit
-In-Reply-To: <CAN_Opa9atQrSWXwNgAhehtbFjm8=tHKrTqXK6+HkhLujYmffog@mail.gmail.com>
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH v1 02/14] mm/userfaultfd: flush pending reclaim batch
+ before filling private shmem PTEs
+To: Ryan Roberts <ryan.roberts@arm.com>,
+ Catalin Marinas <catalin.marinas@arm.com>, Will Deacon <will@kernel.org>,
+ Mark Rutland <mark.rutland@arm.com>,
+ "Aneesh Kumar K.V" <aneesh.kumar@kernel.org>,
+ Andrew Morton <akpm@linux-foundation.org>, Nick Piggin <npiggin@gmail.com>,
+ Peter Zijlstra <peterz@infradead.org>, "Liam R. Howlett"
+ <liam@infradead.org>, Vlastimil Babka <vbabka@kernel.org>,
+ Mike Rapoport <rppt@kernel.org>, Michal Hocko <mhocko@suse.com>,
+ Lorenzo Stoakes <ljs@kernel.org>, Dev Jain <dev.jain@arm.com>,
+ Linu Cherian <linu.cherian@arm.com>
+Cc: linux-kernel@vger.kernel.org, linux-arm-kernel@lists.infradead.org,
+ linux-mm@kvack.org, stable@vger.kernel.org
+References: <20261214164156.176202-1-ryan.roberts@arm.com>
+ <20261214164156.176202-3-ryan.roberts@arm.com>
+From: "David Hildenbrand (Arm)" <david@kernel.org>
+Content-Language: en-US
+Autocrypt: addr=david@kernel.org; keydata=
+ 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
+ qIws/H2t
+In-Reply-To: <20261214164156.176202-3-ryan.roberts@arm.com>
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 7bit
 
-On Mon, Dec 14, 2026 at 02:16:52PM +0800, KunWu Chan wrote:
-> On Mon, Dec 14, 2026 at 11:59 AM Paul E. McKenney <paulmck@kernel.org> wrote:
-> >
-> > On Mon, Dec 14, 2026 at 10:28:14AM +0800, KunWu Chan wrote:
-> > > On Sat, Dec 12, 2026 at 11:15 AM Zqiang <qiang.zhang@linux.dev> wrote:
-> >
-> > [ . . . ]
-> >
-> > > > > +out_reschedule:
-> > > > > + /* Only the caller that started this GP can register here. */
-> > > > > + init_completion(completion);
-> > > > > + sup->srcu_gp_waiter = completion;
-> > > > > + /*
-> > > > > + * Queue the work after dropping the domain's raw spinlock. Both
-> > > > > + * mutexes still protect the handoff. This avoids the irq_work
-> > > > > + * relay, which can wait for a tick on systems without a self-IPI.
-> > > > > + */
-> > > > > + raw_spin_lock_irqsave_rcu_node(sup, flags);
-> > > > > + delay = srcu_get_delay(ssp);
-> > > > > + raw_spin_unlock_irqrestore_rcu_node(sup, flags);
-> > > > > + queue_delayed_work(rcu_gp_wq, &sup->work, !!delay);
-> > > > > + mutex_unlock(&sup->srcu_cb_mutex);
-> > > > > + mutex_unlock(&sup->srcu_gp_mutex);
-> > > > > + preempt_enable();
-> > > > > + wait_for_completion(completion);
-> > > > > + return poll_state_synchronize_srcu(ssp, cookie);
-> > > > > +
-> > > > > +out_cb:
-> > > > > + mutex_unlock(&sup->srcu_cb_mutex);
-> > > > > +out_gp:
-> > > > > + mutex_unlock(&sup->srcu_gp_mutex);
-> > > > > +out_preempt:
-> > > > > + preempt_enable();
-> > > > > + return false;
-> > > >
-> > > > Do we also use 'return poll_state_synchronize_srcu(ssp, cookie)' instead of 'return false' here ?
-> > >
-> > > Thanks Zqiang.
-> >
-> > What Kunwu said, nice catch!!!
-> >
-> > > Paul, could you please fold this into 03/17 on your dev branch
-> > > and add Zqiang's Suggested-by tag? I can send a fixup if that's
-> > > easier.
-> > >
-> > > Suggested-by: Zqiang <qiang.zhang@linux.dev>
-> > >
-> > >  out_preempt:
-> > >         preempt_enable();
-> > > -       return false;
-> > > +       return poll_state_synchronize_srcu(ssp, cookie);
-> > >  }
-> >
-> > I am curious to see if my testing will cause Zqiang's bug to happen,
-> > so please fold it in and send it in a new version of the full series,
-> > along with whatever else shows up in the meantime.
-> >
-> > We have plenty of time, given that Joel has already sent the pull
-> > request for the upcoming merge window.
-> >
+On 12/14/26 17:41, Ryan Roberts wrote:
+> Reclaim can clear a read-only PTE mapping that maps a shmem folio and
+> release the PTL while the TLB flush is still pending. For a MAP_PRIVATE
+> mapping, UFFDIO_COPY can fill that empty PTE with an anonymous page
+> containing data supplied by userspace. UFFDIO_ZEROPAGE can install the
+> zero page. Neither operation needs the old shmem folio's lock, so either
+> can complete before reclaim flushes the old translation.
 > 
-> Thanks, Paul. I'll leave some time for testing before sending
-> the full v3 series.
+> On x86 and arm64, a thread can therefore read the old shmem data even
+> after the ioctl has returned and another thread sees the new contents.
+> On arm64, installing the replacement PTE before the old translation has
+> been invalidated can also violate break-before-make requirements.
 > 
-> In the meantime, I'll fold the cookie recheck into 03/17 with
-> Zqiang's Suggested-by, test the change here, and address any
-> other issues that come up.
+> CPU 0 (reclaim)          CPU 1 (UFFD handler)     CPU 2 (reader)
+> =======================  =======================  ======================
+>                                                   Cache VA -> A (RO).
+> Clear the PTE for A.
+> Batch the TLB flush.
+> Drop the PTL.
+>                          UFFDIO_COPY takes PTL.
+>                          Find the PTE empty.
+>                          Install VA -> B.
+>                          Drop PTL and return.
+>                                                   Load VA through the
+>                                                   cached mapping to A.
 
-Sounds good, thank you!
+I think I argued somewhere already why we don't really care about it, and why i
+skipped this (and more similar things, like during UFFDIO_MOVE). In short:
+that's not how UFFD is used. UFFD users either zap or never fault in in the
+first place.
 
-							Thanx, Paul
+Otherwise your UFFDIO_COPY / MOVE / ZEROPAGE will just fail unpredictably.
 
-> Thanks , Kunwu
-> 
-> >                                                         Thanx, Paul
-> >
-> > > Thanks,
-> > > Kunwu
-> > >
-> > > > Thanks
-> > > > Zqiang
-> > > >
-> > > >
-> > > > > +}
-> > > > > +
-> > > > >  static void __synchronize_srcu(struct srcu_struct *ssp, bool do_norm)
-> > > > >  {
-> > > > >  struct rcu_synchronize rcu;
-> > > > > @@ -1716,6 +1856,10 @@ static void __synchronize_srcu(struct srcu_struct *ssp, bool do_norm)
-> > > > >  }
-> > > > >  might_sleep();
-> > > > >  check_init_srcu_struct(ssp, false);
-> > > > > +
-> > > > > + if (!do_norm && srcu_expedited_fastpath(ssp, &rcu.completion))
-> > > > > + return;
-> > > > > +
-> > > > >  init_completion(&rcu.completion);
-> > > > >  init_rcu_head_on_stack(&rcu.head);
-> > > > >  __call_srcu(ssp, &rcu.head, wakeme_after_rcu, do_norm);
-> > > > > --
-> > > > > 2.43.0
-> > > > >
+So I don't think we have to worry about this in the context of this series.
+
+-- 
+Cheers,
+
+David
