@@ -1,48 +1,110 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=195.135.223.130
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797243369;
-	b=Hy8Z3TOeEEqUsAsKCifB4rm1PYtAsgGz9AyEnmMpGCI5PEf7ZLAcvKvT0KpV3QYKaLTM
-	 EjvtFb2x7XL4xV7VsON/gWEHbzx1Zg/iBH5ZlB3uogA2ouzIFyabwXQC0CAbC3iD3B2UB
-	 p5cBiLTaiqJF/KFo1SeuwhjjWmzd3Jdv48VG2BGtItBZJSKrZrTF8cfEmItjPoAQcFJsO
-	 sMY6vAppzH0MQhQAKXRlFqKvr5INRnvL413kSD9ReCyJX2amu50V7cdsTyRVGloNIOH0e
-	 DDxYZr2Ax1rA3SXxHwEZhJkqLSQJ1+aBGHXg6bQw6Nj9OeYfdY/WcMG+B9SruPzzjIQ==
+	t=1797243388;
+	b=DqNcyLlPzqjzNHQdoEvXTPVCWaIaoVR6SjutvUL6rsQqGtkmoOapMvdu1dQEXOsn61zq
+	 1pDmhxjcSXmuj0Uib2+zfLA0xUaqZ1OxAqALfnIKejM8Yc848WUQowdo81bxbirpsKbEb
+	 onAZvXYbi4RyIgt6zmLOwr+YzUCPOOkPY9m35Le/3FYATG90NuR7J7Xia7cu+D7ii6GfH
+	 2LtHux5G7jc1NAY4E2HlY7P2nW1Y66vl+DBfN4NTpaqFUUAdRb7aER34nmLfGqmRCGHc0
+	 pp7SP4L5kIA2zgfqXxABpD6LyxcsCIP3bgnBytzw1l2zp2Az0HEZ+OVfBVkbKEYS91g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797243369;
-	h=Received:DKIM-Signature:From:Date:Subject:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding:Message-Id:References:In-Reply-To:To:Cc:
-	 X-Mailer:X-Developer-Signature:X-Developer-Key;
-	bh=328Zrnfv8+OxG8mL1xBOYfaM7C9TcgyTQzIrxQXS3kQ=;
-	b=YCvmM4tbVAWQMFVbkEWjvRv28hfZcQbjNZaXuJ2Z76IFL80+qegkBdmBsxj8fcXMskBV
-	 5J78QxnUJdzBhP0/ml8LyhX6l8qCU5uCnKoXgRU1buLncKx0M2Pq+GMVh7KyibDIdgE2Y
-	 FeeyQHAs7jphZHaartdocheUKjYU1SJZL4Q+s58WOv2KyJFZfCnAzbNq6nl0l8KAfVb/2
-	 7UZOsqopIu/F4WcGMzYY+d6I1HuPrP0+PhQzCm0UkHbYbPqLlx30w+8klNL8rLgJwqfNt
-	 tzsNncze9DAyikS0P1MVcrlOK78wWomyjVkuKkgfVvzEunREaCh3+AY97Ghin+Fv6qg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797243388;
+	h=DMARC-Filter:Received:DKIM-Signature:DKIM-Signature:DKIM-Signature:
+	 DKIM-Signature:Received:Received:Date:Message-ID:From:To:Cc:Subject:
+	 In-Reply-To:References:User-Agent:MIME-Version:Content-Type:
+	 X-Spamd-Result:X-Rspamd-Action:X-Rspamd-Server:X-Spam-Score:
+	 X-Spam-Level:X-Rspamd-Queue-Id:X-Spam-Flag;
+	bh=+2MS3aKfaHUDNevNB2NkvCG7VBNpXxKAnQbHk5KkTCc=;
+	b=2tvVUTKbPTVDIoPKBA0xGJ5vYvGU2KCa8sh6n5s2P7iSbvjHR/pJJj/+PWJzPvEU0LzK
+	 VWJaN6PI7//JGJTTAPOFSw/lvgAywFVYiGq2n3sKxBxQ/KrVPBC7PWwwdfS5F/15v8+Eu
+	 KLqRA6GMTSyAhgSGFlz6ED7lMHkOAVcmFLILwyo6dtfsNKg6dWgd3aRGfS8UVfNn8/khX
+	 RjNq8DuR/BRz4zsx+MDb+xQqws+5wgsqinA+2xH0kUwOwY+IjGEspDJhH6q5D3Ivldi63
+	 3S38gDnTPV+it2wvy7q74YVJUyyzgRuzPCvC/Pb9ITZGnluBWULAI7+FOeTGkz8z4RA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=kD+o8Ch1;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=suse.de;
+	spf=pass smtp.mailfrom=suse.de;
+	dkim=pass header.d=suse.de header.i=@suse.de header.a=rsa-sha256 header.s=susede2_rsa header.b=MlmV+ApK;
+	dkim=pass header.d=suse.de header.i=@suse.de header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=GsitbSdv;
+	dkim=pass header.d=suse.de header.i=@suse.de header.a=rsa-sha256 header.s=susede2_rsa header.b=MlmV+ApK;
+	dkim=neutral header.d=suse.de header.i=@suse.de header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=GsitbSdv;
+	arc=none smtp.remote-ip=195.135.223.130
+Received: from smtp-out1.suse.de (smtp-out1.suse.de [195.135.223.130])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8592D606A31D
-	for <linux-kernel@vger.kernel.org>; Mon, 14 Dec 2026 10:16:09 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 92C72606A327;
+	Mon, 14 Dec 2026 10:16:27 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 92C72606A327
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=suse.de
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=suse.de
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=kD+o8Ch1
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id D23B81F00936;
-	Mon, 14 Dec 2026 10:15:57 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797243369;
-	bh=328Zrnfv8+OxG8mL1xBOYfaM7C9TcgyTQzIrxQXS3kQ=;
-	h=From:Date:Subject:References:In-Reply-To:To:Cc;
-	b=kD+o8Ch1en/c3tjJiNPppQoKiHCc3OZ+aXUaG9E0XsLk2H5Rxngx2SkGjLn/OydeH
-	 xd8xQTfZpJTJhyU8r0faH5w9FRwJcnrqajQ6MgJNJV1OCUiDoTqU/YNRFu9yCYvBHj
-	 duVkuT8rz6Cl+TnPsUi0SCNwWnNEvDic+C1UUvBVO5SRUTOKrUqooZQNWY0zG3Q4jA
-	 Pb1zJbXsMt3QNV6Xrq7JF8d2Gr3X0LdzUxRAHlnVm6crdehe09Pvy1/ZyLkVDwJQqS
-	 8IK0Bti2nDi8RvVvJ+hXuNCtRblItayo/bG4LyTDDmCx8xDRjC0AEsE0Yv3tfxAkVP
-	 ZnmATFaxGoyYw==
-From: "Lorenzo Stoakes (ARM)" <ljs@kernel.org>
-Date: Mon, 14 Dec 2026 10:13:21 +0000
-Subject: [PATCH v2 13/13] MAINTAINERS: remove inactive rmap reviewer
+	dkim=pass (1024-bit key) header.d=suse.de header.i=@suse.de header.a=rsa-sha256 header.s=susede2_rsa header.b=MlmV+ApK;
+	dkim=pass header.d=suse.de header.i=@suse.de header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=GsitbSdv;
+	dkim=pass (1024-bit key) header.d=suse.de header.i=@suse.de header.a=rsa-sha256 header.s=susede2_rsa header.b=MlmV+ApK;
+	dkim=neutral header.d=suse.de header.i=@suse.de header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=GsitbSdv
+Received: from imap1.dmz-prg2.suse.org (imap1.dmz-prg2.suse.org [IPv6:2a07:de40:b281:104:10:150:64:97])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature RSA-PSS (4096 bits) server-digest SHA256)
+	(No client certificate requested)
+	by smtp-out1.suse.de (Postfix) with ESMTPS id 2FB4733CAC;
+	Mon, 14 Dec 2026 10:16:25 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=suse.de; s=susede2_rsa;
+	t=1797243385; h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
+	 mime-version:mime-version:content-type:content-type:
+	 in-reply-to:in-reply-to:references:references;
+	bh=+2MS3aKfaHUDNevNB2NkvCG7VBNpXxKAnQbHk5KkTCc=;
+	b=MlmV+ApK6FAkZrxsAc0SatwVlMjcERajScFaptKhYClTddAdO6k4J6M/V3HxWYHqkyChT0
+	ZXsqgs0ywQ96DxP63eHu4ZRaiXutOY8Qoy2ZLmilKxQ0hfZineP2oVi7OXizoj2Sq/b+67
+	VE2UVwfD9VFr+RFYVbgjliRMwbbdvmM=
+DKIM-Signature: v=1; a=ed25519-sha256; c=relaxed/relaxed; d=suse.de;
+	s=susede2_ed25519; t=1797243385;
+	h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
+	 mime-version:mime-version:content-type:content-type:
+	 in-reply-to:in-reply-to:references:references;
+	bh=+2MS3aKfaHUDNevNB2NkvCG7VBNpXxKAnQbHk5KkTCc=;
+	b=GsitbSdvNnBnBjgY8nvASZ8eVpOT6HFJeO+rQ1kZycPGlL4r7RnQoSbTFpvLEaGk48opqL
+	q3rcNmVFRtA/lrDw==
+Authentication-Results: smtp-out1.suse.de;
+	dkim=pass header.d=suse.de header.s=susede2_rsa header.b=MlmV+ApK;
+	dkim=pass header.d=suse.de header.s=susede2_ed25519 header.b=GsitbSdv
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=suse.de; s=susede2_rsa;
+	t=1797243385; h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
+	 mime-version:mime-version:content-type:content-type:
+	 in-reply-to:in-reply-to:references:references;
+	bh=+2MS3aKfaHUDNevNB2NkvCG7VBNpXxKAnQbHk5KkTCc=;
+	b=MlmV+ApK6FAkZrxsAc0SatwVlMjcERajScFaptKhYClTddAdO6k4J6M/V3HxWYHqkyChT0
+	ZXsqgs0ywQ96DxP63eHu4ZRaiXutOY8Qoy2ZLmilKxQ0hfZineP2oVi7OXizoj2Sq/b+67
+	VE2UVwfD9VFr+RFYVbgjliRMwbbdvmM=
+DKIM-Signature: v=1; a=ed25519-sha256; c=relaxed/relaxed; d=suse.de;
+	s=susede2_ed25519; t=1797243385;
+	h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
+	 mime-version:mime-version:content-type:content-type:
+	 in-reply-to:in-reply-to:references:references;
+	bh=+2MS3aKfaHUDNevNB2NkvCG7VBNpXxKAnQbHk5KkTCc=;
+	b=GsitbSdvNnBnBjgY8nvASZ8eVpOT6HFJeO+rQ1kZycPGlL4r7RnQoSbTFpvLEaGk48opqL
+	q3rcNmVFRtA/lrDw==
+Received: from imap1.dmz-prg2.suse.org (localhost [127.0.0.1])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature RSA-PSS (4096 bits) server-digest SHA256)
+	(No client certificate requested)
+	by imap1.dmz-prg2.suse.org (Postfix) with ESMTPS id AA01C1344F;
+	Mon, 14 Dec 2026 10:16:24 +0000 (UTC)
+Received: from dovecot-director2.suse.de ([2a07:de40:b281:106:10:150:64:167])
+	by imap1.dmz-prg2.suse.org with ESMTPSA
+	id OOEYH/jBH2tDHAAAD6G6ig
+	(envelope-from <tiwai@suse.de>); Mon, 14 Dec 2026 10:16:24 +0000
+Date: Mon, 14 Dec 2026 11:16:24 +0100
+Message-ID: <87o6ao5frb.wl-tiwai@suse.de>
+From: Takashi Iwai <tiwai@suse.de>
+To: Gui-Dong Han <hanguidong02@gmail.com>
+Cc: Takashi Iwai <tiwai@suse.com>,
+	Jaroslav Kysela <perex@perex.cz>,
+	linux-sound@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	Jia-Ju Bai <baijiaju1990@gmail.com>
+Subject: Re: [PATCH] ALSA: usb-audio: add missing memory barrier in snd_usb_lock_shutdown()
+In-Reply-To: <20261213150022.1700396-1-hanguidong02@gmail.com>
+References: <20261213150022.1700396-1-hanguidong02@gmail.com>
+User-Agent: Wanderlust/2.15.9 (Almost Unreal) Emacs/30.2 Mule/6.0
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -51,81 +113,80 @@ List-Subscribe: <mailto:linux-kernel+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-Message-Id: <20261214-cleanup-inactive-mm-maintainers-v2-13-01225afefe67@kernel.org>
-References: <20261214-cleanup-inactive-mm-maintainers-v2-0-01225afefe67@kernel.org>
-In-Reply-To: <20261214-cleanup-inactive-mm-maintainers-v2-0-01225afefe67@kernel.org>
-To: Andrew Morton <akpm@linux-foundation.org>, 
- Miaohe Lin <linmiaohe@huawei.com>, 
- Naoya Horiguchi <nao.horiguchi@gmail.com>, Mike Rapoport <rppt@kernel.org>, 
- Pasha Tatashin <pasha.tatashin@soleen.com>, 
- Pratyush Yadav <pratyush@kernel.org>, Alexander Graf <graf@amazon.com>, 
- David Hildenbrand <david@kernel.org>, John Hubbard <jhubbard@nvidia.com>, 
- Peter Xu <peterx@redhat.com>, Xu Xin <xu.xin@linux.dev>, 
- Chengming Zhou <chengming.zhou@linux.dev>, Kairui Song <kasong@tencent.com>, 
- Barry Song <baohua@kernel.org>, Qi Zheng <qi.zheng@linux.dev>, 
- Shakeel Butt <shakeel.butt@linux.dev>, 
- Axel Rasmussen <axelrasmussen@google.com>, Yuanchu Xie <yuanchu@google.com>, 
- Wei Xu <weixugc@google.com>, Baoquan He <baoquan.he@linux.dev>, 
- Baolin Wang <baolin.wang@linux.alibaba.com>, Zi Yan <ziy@nvidia.com>, 
- Matthew Brost <matthew.brost@intel.com>, 
- Joshua Hahn <joshua.hahnjy@gmail.com>, Byungchul Park <byungchul@sk.com>, 
- Gregory Price <gourry@gourry.net>, 
- Ying Huang <ying.huang@linux.alibaba.com>, 
- Alistair Popple <apopple@nvidia.com>, Michal Hocko <mhocko@kernel.org>, 
- David Rientjes <rientjes@google.com>, Vlastimil Babka <vbabka@kernel.org>, 
- Harry Yoo <harry@kernel.org>, Hao Li <hao.li@linux.dev>, 
- Christoph Lameter <cl@gentwo.org>, 
- Roman Gushchin <roman.gushchin@linux.dev>, Chris Li <chrisl@kernel.org>, 
- Nhat Pham <nphamcs@gmail.com>, Youngjun Park <youngjun.park@lge.com>, 
- "Liam R. Howlett" <liam@infradead.org>, Nico Pache <nico.pache@linux.dev>, 
- Ryan Roberts <ryan.roberts@arm.com>, Dev Jain <dev.jain@arm.com>, 
- Lance Yang <lance.yang@linux.dev>, Usama Arif <usama.arif@linux.dev>, 
- Kiryl Shutsemau <kas@kernel.org>, Dennis Zhou <dennis@kernel.org>, 
- Tejun Heo <tj@kernel.org>, Johannes Weiner <hannes@cmpxchg.org>, 
- Yosry Ahmed <yosry@kernel.org>, Muchun Song <muchun.song@linux.dev>, 
- Suren Baghdasaryan <surenb@google.com>, Pedro Falcato <pfalcato@suse.de>, 
- Jann Horn <jannh@google.com>, Rik van Riel <riel@surriel.com>, 
- Jason Gunthorpe <jgg@ziepe.ca>
-Cc: linux-mm@kvack.org, linux-kernel@vger.kernel.org, 
- "Lorenzo Stoakes (ARM)" <ljs@kernel.org>
-X-Mailer: b4 0.14.3
-X-Developer-Signature: v=1; a=openpgp-sha256; l=680; i=ljs@kernel.org;
- h=from:subject:message-id; bh=pIirZeBXgrRTLkZFFUlzFYOVQ6Am1JWlFgTBqkl0lAA=;
- b=owGbwMvMwCV2fu7ZrsZH9SKMp9WSGLLlDzpk3D2n+ntG5zXJLw4t88RUMpd9/Nc1U+3v5jIx2
- 5p5C7dWdZSyMIhxMciKKbI8/yK+P0gkbF7nBX83mDmsTCBDGLg4BWAimnsY/nC+POchvOyRWpqT
- 9mH9Lf7lxyyuC934pF+3yKJHTSuu9AvD/1LBVRYzw+5aTfZZxcQr9rv3yLxC1h1Wlxi/bvwe0LB
- fnAUA
-X-Developer-Key: i=ljs@kernel.org; a=openpgp;
- fpr=E7F417BF5214569E89D04F46CF9DCD8A81E27F14
+MIME-Version: 1.0 (generated by SEMI-EPG 1.14.7 - "Harue")
+Content-Type: text/plain; charset=US-ASCII
+X-Spamd-Result: default: False [-12.51 / 50.00];
+	SUSE_INTERNAL_BYPASS(-9.00)[];
+	BAYES_HAM(-3.00)[100.00%];
+	MID_CONTAINS_FROM(1.00)[];
+	NEURAL_HAM_LONG(-1.00)[-1.000];
+	R_DKIM_ALLOW(-0.20)[suse.de:s=susede2_rsa,suse.de:s=susede2_ed25519];
+	NEURAL_HAM_SHORT(-0.20)[-1.000];
+	MIME_GOOD(-0.10)[text/plain];
+	MX_GOOD(-0.01)[];
+	TO_MATCH_ENVRCPT_ALL(0.00)[];
+	DKIM_SIGNED(0.00)[suse.de:s=susede2_rsa,suse.de:s=susede2_ed25519];
+	FREEMAIL_TO(0.00)[gmail.com];
+	ARC_NA(0.00)[];
+	RBL_SPAMHAUS_BLOCKED_OPENRESOLVER(0.00)[2a07:de40:b281:104:10:150:64:97:from];
+	TO_DN_SOME(0.00)[];
+	MIME_TRACE(0.00)[0:+];
+	FREEMAIL_ENVRCPT(0.00)[gmail.com];
+	FREEMAIL_CC(0.00)[suse.com,perex.cz,vger.kernel.org,gmail.com];
+	RCVD_TLS_ALL(0.00)[];
+	RCVD_COUNT_TWO(0.00)[2];
+	FROM_EQ_ENVFROM(0.00)[];
+	FROM_HAS_DN(0.00)[];
+	RCPT_COUNT_FIVE(0.00)[6];
+	DNSWL_BLOCKED(0.00)[2a07:de40:b281:104:10:150:64:97:from];
+	RCVD_VIA_SMTP_AUTH(0.00)[];
+	RECEIVED_SPAMHAUS_BLOCKED_OPENRESOLVER(0.00)[2a07:de40:b281:106:10:150:64:167:received];
+	DKIM_TRACE(0.00)[suse.de:+];
+	DBL_BLOCKED_OPENRESOLVER(0.00)[imap1.dmz-prg2.suse.org:helo,imap1.dmz-prg2.suse.org:rdns,suse.de:dkim]
+X-Rspamd-Action: no action
+X-Rspamd-Server: rspamd2.dmz-prg2.suse.org
+X-Spam-Score: -12.51
+X-Spam-Level: 
+X-Rspamd-Queue-Id: 2FB4733CAC
+X-Spam-Flag: NO
 
-Over the past 12 months 224 series touched the rmap entry, drawing 1,106
-replies.
+On Sun, 13 Dec 2026 16:00:22 +0100,
+Gui-Dong Han wrote:
+> 
+> In snd_usb_lock_shutdown(), snd_refcount_get(&chip->usage_count) executes
+> a relaxed atomic_inc(&ref->count), which is unordered with respect to
+> accesses to other memory locations. On weakly ordered architectures such as
+> ARM64, RISC-V, LoongArch, and POWER, the subsequent
+> atomic_read(&chip->shutdown) checks can be reordered before the increment
+> of chip->usage_count becomes visible.
+> 
+> This allows the following store-buffering race with
+> __usb_audio_disconnect():
+> 
+>   CPU 0 (snd_usb_lock_shutdown)      CPU 1 (__usb_audio_disconnect)
+>   -----------------------------      ------------------------------
+>   atomic_inc(usage_count)            atomic_inc_return(shutdown)
+>   r0 = atomic_read(shutdown)         r2 = atomic_read(usage_count)
+>   r1 = atomic_read(shutdown)
+>   atomic_inc_return(active)
+> 
+>   Initially: usage_count = shutdown = 0
+>   Allowed under LKMM: r0 = r1 = r2 = 0
+> 
+> As a result, __usb_audio_disconnect() may disconnect the card and tear down
+> components while a concurrent caller of snd_usb_lock_shutdown() proceeds.
+> The subsequent atomic_inc_return(&chip->active) in snd_usb_autoresume()
+> does not prevent this race, because both atomic_read(&chip->shutdown)
+> checks occur before it and chip->shutdown is not rechecked afterward.
+> 
+> Add smp_mb__after_atomic() after snd_refcount_get(&chip->usage_count) to
+> order the increment before reading chip->shutdown, preventing this outcome
+> under LKMM (verified with herd7: Sometimes -> Never).
+> 
+> Fixes: 47ab15459382 ("ALSA: usb-audio: Avoid nested autoresume calls")
+> Signed-off-by: Gui-Dong Han <hanguidong02@gmail.com>
 
-Jann Horn - 3 replies.
+Applied to for-next branch.  Thanks.
 
-Remove them as a reviewer.
 
-Signed-off-by: Lorenzo Stoakes (ARM) <ljs@kernel.org>
----
- MAINTAINERS | 1 -
- 1 file changed, 1 deletion(-)
-
-diff --git a/MAINTAINERS b/MAINTAINERS
-index baeb266423b5..691804a91ec9 100644
---- a/MAINTAINERS
-+++ b/MAINTAINERS
-@@ -17804,7 +17804,6 @@ R:	Rik van Riel <riel@surriel.com>
- R:	Liam R. Howlett <liam@infradead.org>
- R:	Vlastimil Babka <vbabka@kernel.org>
- R:	Harry Yoo <harry@kernel.org>
--R:	Jann Horn <jannh@google.com>
- R:	Lance Yang <lance.yang@linux.dev>
- L:	linux-mm@kvack.org
- S:	Maintained
-
--- 
-2.56.1
-
+Takashi
