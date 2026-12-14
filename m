@@ -1,91 +1,66 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.161.48
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=54.204.34.129
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797214663;
-	b=QtkOpKh3Z9E2vAbpBRq4/u88UUY3WNZLDekHxwm/BdRrRhzWfEXf6vszTJj+dz5SgJMb
-	 9Ci8FoSqtMjutm1iXIOrK+RLNppDVBfJFZsYktR5mYqjlXi3+6dgUKqdFtSzHHddRw163
-	 WZXNfnO48Gq5XOLdHrl+dKb1qsV3NAKYSwTsGCbRURHqLe0DaHjNxB8JTnJX7XHFfsOZE
-	 Hcfjr1PXxM4VchjogfMKcoteb7F0PVVU9oLERD4iyNEnv6iXjIG3/KU2BhVDpnCNewtqD
-	 jWp+ozayFZSZLUwmeyI7KOXPYcBF4BsriJFaMV3MUBz4K1BIBWRiJ+SgW+nwMgloT0g==
+	t=1797214655;
+	b=N/CHAeXxg6iVhnJCKYsm9xR743mVGns69HXhBEUGNzNYO601tMUmGC1T97HpmBqafw7R
+	 eUwOBnMd9XbAPVgxaFpDSve+ywagb2c7GMfVo4zTMv4ehOHkrq13y3TTzJpmREBZF8AwQ
+	 tBwBrMEzBhoT/3NtNvSGco2KYFLPNK62Kf/EfzKCpOl97gW8G3i0t7auY/FFbjT15nkUC
+	 qwbOP8oGuetgMXYlN54YjkK5FqI+gMH0DEhLQrSdtdh+3Zz2vSFOGGgatSLafUWn+nwt4
+	 gLAkEDrilE6Bh/aAoFMHp40zHqrPN3MXjNz66pGyclmBz2LKMjF3VTU+Zn5OuoMexeg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797214663;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:Date:Subject:MIME-Version:Content-Type:Content-Transfer-Encoding:
-	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer;
-	bh=ZEXaOWbeqiQs5D/Pq01gQ2dYyAw5+L5Ma86LQ610Lm4=;
-	b=PivdZRT6gAkdnc7vyX5cbAtRBL3N+E7yjmIJx2WqKSrsaNgpX0/YMzTWTWkHWP/XSIZ0
-	 kbxJhcHiyvjyI4qPayUku+ko/7tqnKWc2CWKx8XPQxOoIotT7HTeloGKSounahBVXp4tr
-	 8NLZLKvToWO1YzLFKgvoj+rwU/iIxCn/+FqzusoA/5tu3OPWygZ5uAev57lSHhefpZPUb
-	 UDjFvafK6I1UhECZKrRVECjI9yGS+0duoB9OgEt9NB8RwYDqTaNgVxJ3saJMqkQvwsz/D
-	 Gs6qGTEsnU9f9vaRw+NONu2NAyCeNxEZKMeB2BghaOyUcnM3YY2Wu0jbhGPkvR/LQYg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797214655;
+	h=DMARC-Filter:DKIM-Signature:X-QQ-mid:X-QQ-Originating-IP:Received:
+	 X-QQ-SSF:X-QQ-GoodBg:X-BIZMAIL-ID:From:To:Cc:Subject:Date:Message-Id:
+	 X-Mailer:In-Reply-To:References:MIME-Version:
+	 Content-Transfer-Encoding:X-QQ-SENDSIZE:Feedback-ID:X-QQ-XMAILINFO:
+	 X-QQ-XMRINFO:X-QQ-RECHKSPAM;
+	bh=+sDPnO2g6CehuwDjgS/Q/rC/NlvV+eFDFtdR9UasBqE=;
+	b=QR5kTBt8RNTYf3mpb1Z27yQfwRTDcqbwmhXHFp96cZib56errid3o3OyuYbhajLySUE9
+	 zVOCZwc6eK8L9xlpQG2LUx4DcS+rIWfJ2ofvJlkUhOdmCGcNwgwmt69DaWOHIEgURC97y
+	 pvnXfiwlh0uSe7aH8kHLDVi9nwhWV9s6wdDrhcJtEVKr60VJCypPgWdrWM2wGANQ3FCHW
+	 p9AKW42wrgPQON+vIm2+EOXkwEUZ0+p/4I3DSXTfYX66grADIVDD4v71gSRn59UgCsFBE
+	 9UCLZC9i90+ntSTInlhfVmkaBkFx0fZMzKGW/Ippu9nF6jZGmLMT5Qoj1ojO5AeAA6g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=abtt0Mhx;
-	arc=none smtp.remote-ip=209.85.161.48
-Received: from mail-oo1-f48.google.com (mail-oo1-f48.google.com [209.85.161.48])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dmarc=pass header.from=uniontech.com;
+	spf=pass smtp.mailfrom=uniontech.com;
+	dkim=pass header.d=uniontech.com header.i=@uniontech.com header.a=rsa-sha256 header.s=onoh2408 header.b=daHMkBZp;
+	arc=none smtp.remote-ip=54.204.34.129
+Received: from smtpbguseast1.qq.com (smtpbguseast1.qq.com [54.204.34.129])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4D1D160A261A
-	for <linux-kernel@vger.kernel.org>; Mon, 14 Dec 2026 02:17:43 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4D1D160A261A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4956E606A699;
+	Mon, 14 Dec 2026 02:17:33 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4956E606A699
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=uniontech.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=uniontech.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=abtt0Mhx
-Received: by mail-oo1-f48.google.com with SMTP id 006d021491bc7-71c03f0e077so1225864eaf.0
-        for <linux-kernel@vger.kernel.org>; Sun, 13 Dec 2026 18:17:43 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797214662; x=1797819462; darn=vger.kernel.org;
-        h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
-         :content-type:mime-version:subject:date:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=ZEXaOWbeqiQs5D/Pq01gQ2dYyAw5+L5Ma86LQ610Lm4=;
-        b=abtt0MhxuQbj0/hT5XN7Om7C8W4VzkadMiveuc9GSSGAjNjumbDt64nW+6xu9Ck61c
-         YgmL7euZnk+m5r4dj76vY/Lg5Ettim1cFR1wK0YQoP1Zmt8gvAfUzxAWSAD0EBK1BUwZ
-         SZxfvQZBhGjPaWiBs/mLaQ5s0ecJi1B0ab9tmgXRbpQfFMvp0xMdxGoPz+uciCP4T5t0
-         9rSOTRGE4xCi5Jpu4FN5c3/R4sLftLrnDjx/WJ2+pCM/j+g79SZZTbdxLPH4xva+IlFx
-         t1PR35koYA7aqlMk+qSAMl819sr7M0lPt/Lqk8EGJ27Z6sMW3QykSKxPzWKdq2MTxVXg
-         x+sQ==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797214662; x=1797819462;
-        h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
-         :content-type:mime-version:subject:date:from:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=ZEXaOWbeqiQs5D/Pq01gQ2dYyAw5+L5Ma86LQ610Lm4=;
-        b=BiJXlvBgQbRkKEwJ6bi30skXpudhKok/FoowTfXTQ5dmQcCJ5GTewAAbfriDiDgsJN
-         iqfe9ytGP58c03uXAMLNMfjlAQOrIrZyB8T1YjVcdrF27ds73/7AQyNh+scXR0sO3+wq
-         L26uLK7MREEgUh7eUQLEx8zQ5P0rJdVkzCGkqCICDLUL23ogNT4jqXllf1XoEja1hy9n
-         NSCVWCBMg8qBJwjIYO5qMCBik1rj0CW/YCG99PfB0f4sKotV4NYY743p87gLDwph2P/f
-         v++EuOyg2ErfvVE381oC4aeawpdnhQl7Ggqb8IhOc53bMAg0csLVtJk3A509lEYIOT6a
-         q1aw==
-X-Forwarded-Encrypted: i=1; AL+hErELGpkwJ6Y2i5E93t90RuH+7UzLEvNl4sDdfbjRv54rKst0M1y0ipSeXxRVZLj9MebZ09wSTS2UbeplAL4=@vger.kernel.org
-X-Gm-Message-State: APuU4Z+SgE5C1tJe91xod3BdfhoQZaKUK8qU/RR5ZDkemhCY9J+vZsF0
-	sgc64p5Ya1RBXiw5jBivVLZmydcZF7n9D5guC+va7T7L0bXUYkDIta28
-X-Gm-Gg: AZFdTZeiCC0DJjhMmZkDtsYSNxUenYfGGt9p30Oo4hrc/UModS+84cQjGhC63iRwicS
-	QqEQ6EYF3IRP8rRmEwy4fj3xh8N6HYIuVaw8EzbHOTHBuFEfGqteckrgJNBTRxaRiPbbggCozx/
-	iT7T6YceXWdHIE2KNvzsEsP5uDdpebB1eWqSFFHkf9jdf6zSxTEw27BZc5Lztozvx9OIxa2ozgp
-	UzAZZVd8zvQGG+hQuc7YProoyJ284scekT1rodSLlWavYBOTcIFCZrraUd5VyqJSBnwwQa2MUCd
-	E6Kpbj3aNukBqTQNUP07tyaiks/BSd7WIkqie1K0TdDkmYsK+oaaVyIAKszJyGy6cjAHCFQKcyk
-	TmBhlxUZECVIT+gDVON/77VBL6QcsBfEOYh12YECE2sjuScE3M8XLxmgtD6vAYVuS7u9o7f9aMK
-	UK/yCoq5rhti/GIOCEJT1htv9jL2aAk/kbbSVtFCpx8NooCo51/0juCnrgY6rKZwGMVZD3+Mqyh
-	86tByY1H0KjoxytnWn/nuW2owD6WW6rvgEXAyhBJ/iDWXEh8Wv/hdXyUnwJ/AyjNF3THWn8MSbu
-	T4qVF/eftHWKL78qMiP0Gs+2V1J1UI35S3NbrQRxR2tb+brdnqXqitmG1VEdLTNfnkVH4PKt3Be
-	qnr2Fd+rqO6WCD+rW3AqC9ZqgrDjRmK4Qpwfy9ErG7tYc90NKMvQD/HLp2+Ys8XR86DLwyO405Y
-	JoJhH5XESQKrrp/sgfOHVrVrdv6g+INIOLMdjFADvqWjTiDRpEIQANPdMhUf+2E2YUXfpyxMuwL
-	7Q=
-X-Received: by 2002:a05:6820:61a:b0:71a:f99f:e9ca with SMTP id 006d021491bc7-71c623f619bmr5202111eaf.70.1797214662271;
-        Sun, 13 Dec 2026 18:17:42 -0800 (PST)
-Received: from [127.0.1.1] (174-29-20-82.hlrn.qwest.net. [174.29.20.82])
-        by smtp.gmail.com with ESMTPSA id 586e51a60fabf-4ff5acca8c2sm3954068fac.9.2026.12.13.18.17.41
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sun, 13 Dec 2026 18:17:41 -0800 (PST)
-From: James Hilliard <james.hilliard1@gmail.com>
-Date: Sun, 13 Dec 2026 19:17:11 -0700
-Subject: [PATCH v3 12/19] memory: tegra: Restore Tegra20 EMC timings only
- after preparation
+	dkim=pass (1024-bit key) header.d=uniontech.com header.i=@uniontech.com header.a=rsa-sha256 header.s=onoh2408 header.b=daHMkBZp
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=uniontech.com;
+	s=onoh2408; t=1797214152;
+	bh=+sDPnO2g6CehuwDjgS/Q/rC/NlvV+eFDFtdR9UasBqE=;
+	h=From:To:Subject:Date:Message-Id:MIME-Version;
+	b=daHMkBZpHJtOUJXPJEvJgmGsWcRCX3gM+zOWpkyFgUCrYVE4DpBwmLUeWJ2z9tm7T
+	 MHByN9eplL/ruttwzPEQyV7wsi2x326zZY8NBTcSWsLjj3DDGtgd0Mh5oH1ORmSw+c
+	 DZif9haCJYyWNAwqeatv3DJSlgTxsD23r2Pahuj8=
+X-QQ-mid: zesmtpgz5t1797214149tafa021d5
+X-QQ-Originating-IP: rE9rLOzvkdrHec+LCkLia9WU7g/LqgBc+1Habb0wUGI=
+Received: from localhost.localdomain ( [124.126.19.250])
+	by bizesmtp.qq.com (ESMTP) with 
+	id ; Mon, 14 Dec 2026 10:09:07 +0800 (CST)
+X-QQ-SSF: 0000000000000000000000000000000
+X-QQ-GoodBg: 1
+X-BIZMAIL-ID: 8427507612536534271
+From: xuehaolin@uniontech.com
+To: aahringo@redhat.com,
+	teigland@redhat.com
+Cc: gfs2@lists.linux.dev,
+	linux-kernel@vger.kernel.org,
+	stable@vger.kernel.org
+Subject: [PATCH v4 3/3] dlm: change _dlm_master_lookup() len to unsigned int
+Date: Mon, 14 Dec 2026 10:08:49 +0800
+Message-Id: <20261214020849.550590-4-xuehaolin@uniontech.com>
+X-Mailer: git-send-email 2.20.1
+In-Reply-To: <20261207020409.1423117-1-xuehaolin@uniontech.com>
+References: <20261207020409.1423117-1-xuehaolin@uniontech.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -95,98 +70,95 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-Message-Id: <20261213-submit-clk-parent-abort-v1-v3-12-c1028917ac0d@gmail.com>
-References: <20261213-submit-clk-parent-abort-v1-v3-0-c1028917ac0d@gmail.com>
-In-Reply-To: <20261213-submit-clk-parent-abort-v1-v3-0-c1028917ac0d@gmail.com>
-To: Stephen Boyd <sboyd@kernel.org>, Brian Masney <bmasney+clk@redhat.com>, 
- Jerome Brunet <jbrunet+clk@baylibre.com>
-Cc: linux-clk@vger.kernel.org, linux-kernel@vger.kernel.org, 
- James Hilliard <james.hilliard1@gmail.com>, 
- Thierry Reding <thierry.reding@kernel.org>, 
- Jonathan Hunter <jonathanh@nvidia.com>, Dmitry Osipenko <digetx@gmail.com>, 
- Krzysztof Kozlowski <krzk@kernel.org>, 
- Peter De Schrijver <pdeschrijver@nvidia.com>, linux-tegra@vger.kernel.org
-X-Mailer: b4 0.17-dev
+Content-Transfer-Encoding: 8bit
+X-QQ-SENDSIZE: 520
+Feedback-ID: zesmtpgz:uniontech.com:qybglogicsvrgz:qybglogicsvrgz6b-0
+X-QQ-XMAILINFO: OQhZ3T0tjf0aYNvHv3TBsBkXSaD5ZhIPeeHOpR8FeuaDaAjI+FtRE+/e
+	kadrEvdMeBKWoMsuG8zLKDelOSAFm7BRWtsgDXwL/1KZ0fSAQcidT4dLyQ49zgvYMDwOXPU
+	ienlB06NjQDdjD3m85t3ktS2OraQeVG/P/F2XWWbUwUOJIkE0J4+AvdhfvUoEbwL8BPE8gd
+	8T33y8vngg69gZzn0Y0gaMV7FxqJCtgQHbKVd+NdO0XdIZq3J8mWH2WvdCDErbjYIe3tkgV
+	zbV7SxofONSv8JFv5848rzj5nL26oc2myiisDJchnBVlNlIH1rTkiAJEcHMi6q1TkNFDo0l
+	ldWqD3FKRwwrFZUddSzbP0/prnO17rv2VJCfyAgJx8ilBJyT6ovuOs3p8KhOms28RuJqEbn
+	ky04ZAawuS5lJ5McqZhgXrnX1PipzTWTr4NwTQCiY7YyY9htF5rwbyZzkgJqB2dKC1T7FMc
+	PedTeDMyJno6KzrJn0uiCwBcAVdiPRTQITU5+OU2HDiau9h8RxjI6HZrRcLNcKDcInsya83
+	cmnumPNBUgs+8ZtRKu50x0mbQj1DlU88cuW04bXAXnpG49+SQbjExEcAu1OeOH6NK0CzkBI
+	jciArIDDGpqozx7DxAnEVrWgNaUZ1BCoF+xRNd0E+9TZwMYFdxtuNrjwxsKAqzBTBB+IdD7
+	eJT843dIU4gUCmpL8ptBgdAccPVzU55nP/rhAYs5w2/mxyetXqTaBIaBKsQucZcPQmzxP+k
+	rmYXQLHJIfi9BwLFS6xWL7gY6mnhjIHzSSrBpSOqGAXquL7aB+W0j3s5outInL250YYY9W/
+	Hcgh4IFKljwtPApz2DSRnyVdAQumfA7fRNxuEIeO7dvpsATcluXlpO1Yoiw/ScFWoe6JVYY
+	9WDYN6Fv+P8rbz8OYOc9R2Bs/wOZhoosMrS3iNwawiahH6C0x9Ye+V2khEVcgM4EkxKBTew
+	UqNMr+5G6F6sRnXcVMKUy7/iJ51fFTchvjTWkArd6cyjYWThGBzObef4Jx5fo2EDWIsFx9i
+	taDZGptOIrL7C93GhFs15o4c2r5sFe0w4w7PUxdPsTvwr+7uzbSlHNF/WJxXQ=
+X-QQ-XMRINFO: M/715EihBoGS47X28/vv4NpnfpeBLnr4Qg==
+X-QQ-RECHKSPAM: 0
 
-If an earlier clock notifier vetoes a rate change, or if the EMC has
-no timing for the proposed rate, the Tegra20 EMC can rewrite its shadow
-registers and force a timing update even though it staged nothing.
+From: xuehaolin <xuehaolin@uniontech.com>
 
-ABORT starts at the head of the notifier chain. Reserve the guard
-before programming the shadow registers and release it on a failed
-lookup. Restore the old timings only for a matching preparation.
+The len parameter of _dlm_master_lookup() is derived from
+le16_to_cpu(rc_in->rc_header.h_length) - sizeof(struct dlm_rcom)
+in receive_rcom_lookup().  If a short rcom message bypasses the
+midcomms length check, this subtraction produces a negative value
+(int), which passes the existing "len > DLM_RESNAME_MAXLEN" signed
+comparison and reaches jhash() as an approximately 4 GB unsigned
+length, triggering an out-of-bounds read.
 
-Keep waiting for the EMC handshake on POST. The timing helpers already
-log failures, so let other notifiers finish even on a lookup error
-during rollback or a handshake timeout.
+Change the len parameter of _dlm_master_lookup() and the public
+dlm_master_lookup() wrapper to unsigned int, and update the
+declaration in lock.h accordingly.  A negative value cast to
+unsigned int becomes a large positive number, which is caught by
+the existing "len > DLM_RESNAME_MAXLEN" check without needing an
+explicit "len < 0" guard.
 
-Fixes: 96e5da7c8424 ("memory: tegra: Introduce Tegra20 EMC driver")
-Cc: Thierry Reding <thierry.reding@kernel.org>
-Cc: Jonathan Hunter <jonathanh@nvidia.com>
-Cc: Dmitry Osipenko <digetx@gmail.com>
-Cc: Krzysztof Kozlowski <krzk@kernel.org>
-Cc: Peter De Schrijver <pdeschrijver@nvidia.com>
-Cc: linux-tegra@vger.kernel.org
-Signed-off-by: James Hilliard <james.hilliard1@gmail.com>
+Suggested-by: Alexander Aring <aahringo@redhat.com>
+Found by an internal automated security research pipeline (static
+analysis scan with automated triage and audit).  The fix was drafted
+within the same pipeline and is submitted after review by the human
+signer.  Reproduction was confirmed on a test VM with a kernel module
+demonstrating the out-of-bounds read.
+
+Fixes: e7fd41792fc0 ("[DLM] The core of the DLM for GFS2/CLVM")
+Cc: stable@vger.kernel.org
+Signed-off-by: xuehaolin <xuehaolin@uniontech.com>
 ---
- drivers/memory/tegra/tegra20-emc.c | 21 ++++++++++++++-------
- 1 file changed, 14 insertions(+), 7 deletions(-)
+ fs/dlm/lock.c | 4 ++--
+ fs/dlm/lock.h | 2 +-
+ 2 files changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/drivers/memory/tegra/tegra20-emc.c b/drivers/memory/tegra/tegra20-emc.c
-index 5a6af74d5384..39e395150e43 100644
---- a/drivers/memory/tegra/tegra20-emc.c
-+++ b/drivers/memory/tegra/tegra20-emc.c
-@@ -188,6 +188,7 @@ struct tegra_emc {
- 	struct tegra_mc *mc;
- 	struct icc_provider provider;
- 	struct notifier_block clk_nb;
-+	struct clk_notifier_guard clk_guard;
- 	struct clk *clk;
- 	void __iomem *regs;
- 	unsigned int dram_bus_width;
-@@ -312,26 +313,32 @@ static int tegra20_emc_clk_change_notify(struct notifier_block *nb,
+diff --git a/fs/dlm/lock.c b/fs/dlm/lock.c
+index c715e171bab7..544bfcacec27 100644
+--- a/fs/dlm/lock.c
++++ b/fs/dlm/lock.c
+@@ -1263,7 +1263,7 @@ static void __dlm_master_lookup(struct dlm_ls *ls, struct dlm_rsb *r, int our_no
+  */
  
- 	switch (msg) {
- 	case PRE_RATE_CHANGE:
-+		if (!clk_notifier_prepare(&emc->clk_guard, cnd))
-+			return NOTIFY_BAD;
-+
- 		err = emc_prepare_timing_change(emc, cnd->new_rate);
--		break;
-+		if (err)
-+			clk_notifier_complete(&emc->clk_guard, cnd);
-+		return notifier_from_errno(err);
- 
- 	case ABORT_RATE_CHANGE:
--		err = emc_prepare_timing_change(emc, cnd->old_rate);
--		if (err)
--			break;
-+		if (!clk_notifier_complete(&emc->clk_guard, cnd))
-+			return NOTIFY_DONE;
- 
--		err = emc_complete_timing_change(emc, true);
-+		if (!emc_prepare_timing_change(emc, cnd->old_rate))
-+			emc_complete_timing_change(emc, true);
- 		break;
- 
- 	case POST_RATE_CHANGE:
--		err = emc_complete_timing_change(emc, false);
-+		clk_notifier_complete(&emc->clk_guard, cnd);
-+		emc_complete_timing_change(emc, false);
- 		break;
- 
- 	default:
- 		return NOTIFY_DONE;
- 	}
- 
--	return notifier_from_errno(err);
-+	return NOTIFY_OK;
+ static int _dlm_master_lookup(struct dlm_ls *ls, int from_nodeid, const char *name,
+-			      int len, unsigned int flags, int *r_nodeid, int *result)
++			      unsigned int len, unsigned int flags, int *r_nodeid, int *result)
+ {
+ 	struct dlm_rsb *r = NULL;
+ 	uint32_t hash;
+@@ -1397,7 +1397,7 @@ static int _dlm_master_lookup(struct dlm_ls *ls, int from_nodeid, const char *na
  }
  
- static int load_one_timing_from_dt(struct tegra_emc *emc,
-
+ int dlm_master_lookup(struct dlm_ls *ls, int from_nodeid, const char *name,
+-		      int len, unsigned int flags, int *r_nodeid, int *result)
++		      unsigned int len, unsigned int flags, int *r_nodeid, int *result)
+ {
+ 	int rv;
+ 	rcu_read_lock();
+diff --git a/fs/dlm/lock.h b/fs/dlm/lock.h
+index c75975937331..7a6bc77e107e 100644
+--- a/fs/dlm/lock.h
++++ b/fs/dlm/lock.h
+@@ -29,7 +29,7 @@ void dlm_rsb_scan(struct timer_list *timer);
+ void resume_scan_timer(struct dlm_ls *ls);
+ 
+ int dlm_master_lookup(struct dlm_ls *ls, int from_nodeid, const char *name,
+-		      int len, unsigned int flags, int *r_nodeid, int *result);
++		      unsigned int len, unsigned int flags, int *r_nodeid, int *result);
+ 
+ int dlm_search_rsb_tree(struct rhashtable *rhash, const void *name,
+ 			unsigned int len, struct dlm_rsb **r_ret);
 -- 
-2.53.0
+2.43.0
 
