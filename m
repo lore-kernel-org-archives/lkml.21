@@ -1,67 +1,72 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=90.155.50.34
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=54.92.39.34
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797245645;
-	b=y1zzJpT8B/FWAMAQ/U6yN/JIdyGBk/UB4v6jjBVVJ26ANF5+CY+nUXouM5CjXVlYkH7G
-	 prfwHXxTlHoHEXafv3fSIAEnTAeLXTynSi/Xz/+oSFwspGxaqUhViDz18C50k/zGmhE2d
-	 YOcX2lQSMvbMIuUbhoMk2GFvMxJW86nCzzqvkRB/CY7chUNOlbOm4en+PPsyptER2gu/6
-	 JNRp2MW5hkVEIRKfmdGAUkXJPuu2aXdYU86X3D5W50vqwPNFwfcvN56sAK1w9DvYGUjmr
-	 dDQ4UQ8t2xq0iwcPkv+lcxz971g5ZdM/XYeXWsOXTaWtB/nmXBbKektEciEl2oStV2A==
+	t=1797245674;
+	b=npAa9Aj5MljRJYrEjPQMRlBbRPITTu5+dIXGQD6WbemVZSVO5bLKb+Jed5Dlg3qS0Kog
+	 MdzHVqQVTsQ0KlFzX9fp1EcqnGBopRDaY3B/NYS+qj8cBOplyhUfTpD0v5FA99Bt17o6b
+	 YNnwHYPECk2esQnBbKqeveNIfL+3evlFK+CukZhTfP57EztfPRMH8H1k0jubBwYp02gCB
+	 3tR4P9g7o5nyHn3KXutZPdLoHlHE16rMsqq5wLbpiT7KhXb2UNZluaQouJnTshgffRo3K
+	 u/wOUSdwlEdfSUWOEXl1VJnsHpvBs0O4o89WrjPoeGUXNx6bA23sl2ogZZ2sNoMQ75g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797245645;
-	h=DMARC-Filter:DKIM-Signature:Received:Received:Date:From:To:Cc:
-	 Subject:Message-ID:References:MIME-Version:Content-Type:
-	 Content-Disposition:In-Reply-To;
-	bh=hwkhL1nu+NLfSDoK187KU1Ou0chZlvi9Ea4j2utOg20=;
-	b=4m+t5yxMnKf6eAbwRHa3LCpthGqtC6fJC7xDkUolkJn6TDGs/2zor4JYym3M8ZI6i8sb
-	 cr4MXS0LyghkSy6lAYzHYuutV95nUqM3P+xWnKPxi111zxq5UKiwgt5IP3cbtzIOgBfRM
-	 f/ysDVws1CWYt43edVphQrtQcTX7fyu1aGm6a+EULTFihcPNtU5fmWW5PZfqfIFkeGJLI
-	 TjLmq6MbFKGy0RgNRjfLIBhuVx8FYAiOZEkInPBSAqs1EV/TjZ7GLBFeauQS3J6gkjjvB
-	 Xid485Tgx8nrpeDVrcrPDq6ukjzxwcxKIlSNDAhmFHburitTjdt3K4ONCPPFpumg3FA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797245674;
+	h=DMARC-Filter:DKIM-Signature:X-QQ-mid:X-QQ-Originating-IP:Received:
+	 X-QQ-SSF:X-QQ-GoodBg:X-BIZMAIL-ID:EX-QQ-RecipientCnt:From:To:Cc:
+	 Subject:Date:Message-Id:X-Mailer:In-Reply-To:References:MIME-Version:
+	 Content-Transfer-Encoding:X-QQ-SENDSIZE:Feedback-ID:X-QQ-XMAILINFO:
+	 X-QQ-XMRINFO:X-QQ-RECHKSPAM;
+	bh=5LgZEJ+Lvf/+A8nIRIN50gdk0uyu02ZHvCQaRFriLc0=;
+	b=Y35g3LLs8jzpx16T1KO2t/1BztjgPFq77maR5iiflGJBWxd032lE9AaaD8y02PLpjSJi
+	 QYTR/r7dL8X4zy2qiMyuRH699Y4TUM5qiwdzzJjsWfKX9W42EQ/ot1Rfgz4W41MUjxbWa
+	 ga7GxXOSY1K5FMbSVBBznOmrnRn280AusurO2fRv/gd/1C+buHmr5tmW2Fr+QMWD7AJdZ
+	 c2OHGR3oT3qnNQV1yzPGAqvKO6Lpz6mduClN0A8uBnZ8WrXX5yRZ41/6JFHGOe5hHkArj
+	 UXjSx8nikPwQDAPMFDnuZsF2eIbWhChneVIVnBYUByg/Ryhtp7GdIOJPtBQgC+BjN1A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=infradead.org;
-	spf=pass smtp.mailfrom=infradead.org;
-	dkim=pass header.d=infradead.org header.i=@infradead.org header.a=rsa-sha256 header.s=casper.20170209 header.b=HZ7eUSyp;
-	arc=none smtp.remote-ip=90.155.50.34
-Received: from casper.infradead.org (casper.infradead.org [90.155.50.34])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dmarc=pass header.from=uniontech.com;
+	spf=pass smtp.mailfrom=uniontech.com;
+	dkim=pass header.d=uniontech.com header.i=@uniontech.com header.a=rsa-sha256 header.s=onoh2408 header.b=JNCBuZa1;
+	arc=none smtp.remote-ip=54.92.39.34
+Received: from smtpbgjp3.qq.com (smtpbgjp3.qq.com [54.92.39.34])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CE82C606A338;
-	Mon, 14 Dec 2026 10:54:04 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org CE82C606A338
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=infradead.org
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=infradead.org
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8DB7D606A31D;
+	Mon, 14 Dec 2026 10:54:32 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8DB7D606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=uniontech.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=uniontech.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=infradead.org header.i=@infradead.org header.a=rsa-sha256 header.s=casper.20170209 header.b=HZ7eUSyp
-DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
-	d=infradead.org; s=casper.20170209; h=In-Reply-To:Content-Type:MIME-Version:
-	References:Message-ID:Subject:Cc:To:From:Date:Sender:Reply-To:
-	Content-Transfer-Encoding:Content-ID:Content-Description;
-	bh=hwkhL1nu+NLfSDoK187KU1Ou0chZlvi9Ea4j2utOg20=; b=HZ7eUSypzk2CTsnUnbaM5TB40p
-	mHIEb6P+UQyj6n6IbzV1SYZDxbqC+Jj44+oOyP2RKv38woxkv1+j9+AOc7S76BG71VS2OxOLPf906
-	GI+pDQasHDbAq+emuPCvpP8PfD+5rlRMlm74cvttWX3lWExzv2mGC6KjyQoqg3FCead9DcD7t0Obw
-	8xmA/+Xv5mYXSFx6TbIu9cxsgI2oOnUSgpLCq1d1vUQZaDxWhpaK+l5AkfdS7WQuwakaw1CGaIG8w
-	riadm6uQB1MTCt9m6JPP6sVe8tpGUCMSHooquFTYC1f7GTy619XRla5NNjzZL4dEUq6nU6hgcycA+
-	4Auop5Jg==;
-Received: from 77-249-17-252.cable.dynamic.v4.ziggo.nl ([77.249.17.252] helo=noisy.programming.kicks-ass.net)
-	by casper.infradead.org with esmtpsa (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xd3gv-0000000FYPv-20Zt;
-	Mon, 14 Dec 2026 10:54:01 +0000
-Received: by noisy.programming.kicks-ass.net (Postfix, from userid 1000)
-	id 0C029300454; Mon, 14 Dec 2026 11:54:01 +0100 (CET)
-Date: Mon, 14 Dec 2026 11:54:01 +0100
-From: Peter Zijlstra <peterz@infradead.org>
-To: Ian Rogers <irogers@google.com>
-Cc: Ingo Molnar <mingo@redhat.com>,
-	Arnaldo Carvalho de Melo <acme@kernel.org>,
-	Namhyung Kim <namhyung@kernel.org>, Jiri Olsa <jolsa@kernel.org>,
-	Adrian Hunter <adrian.hunter@intel.com>,
-	James Clark <james.clark@linaro.org>,
-	linux-perf-users@vger.kernel.org, linux-kernel@vger.kernel.org
-Subject: Re: [PATCH] perf/core: Fix stuck rotate_disable on fork()
- inheritance error
-Message-ID: <20261214105401.GN2668804@noisy.programming.kicks-ass.net>
-References: <20261214012919.263101-1-irogers@google.com>
+	dkim=pass (1024-bit key) header.d=uniontech.com header.i=@uniontech.com header.a=rsa-sha256 header.s=onoh2408 header.b=JNCBuZa1
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=uniontech.com;
+	s=onoh2408; t=1797245638;
+	bh=5LgZEJ+Lvf/+A8nIRIN50gdk0uyu02ZHvCQaRFriLc0=;
+	h=From:To:Subject:Date:Message-Id:MIME-Version;
+	b=JNCBuZa1yJL6djaKd2bOJUZkdhW3xVJlrI8eYEz6RwK3EU6jC0kUFrinoYk/1vJql
+	 1iPTAINPU8Ct6zOelF/2PkcDuNdiGBBKxf6/D2x/KfB3Vl4nP4PqRZgIUZFjdm0fIW
+	 Fr0oV1WRCifc7n5WNrFyjzp5vpNuO2j4+x3Hlq6I=
+X-QQ-mid: zesmtpsz1t1797245627t4ef5acad
+X-QQ-Originating-IP: 1aD1Z15yPyoX9ULIBRMRlky4nuVUykqTDLdEldoKWR4=
+Received: from localhost.localdomain ( [113.57.152.160])
+	by bizesmtp.qq.com (ESMTP) with 
+	id ; Mon, 14 Dec 2026 18:53:46 +0800 (CST)
+X-QQ-SSF: 0000000000000000000000000000000
+X-QQ-GoodBg: 1
+X-BIZMAIL-ID: 13144860503461005499
+EX-QQ-RecipientCnt: 10
+From: Jiangtao Liu <liujiangtao@uniontech.com>
+To: Marc Zyngier <maz@kernel.org>,
+	Thomas Gleixner <tglx@kernel.org>,
+	"Rafael J . Wysocki" <rafael@kernel.org>
+Cc: Radu Rendec <radu@rendec.net>,
+	Pavel Machek <pavel@kernel.org>,
+	Len Brown <lenb@kernel.org>,
+	linux-arm-kernel@lists.infradead.org,
+	linux-pm@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	kernel@uniontech.com
+Subject: [RFC PATCH v1 4/4] irqchip/gic-v3-its: Restore LPI tables after hibernation
+Date: Mon, 14 Dec 2026 18:52:10 +0800
+Message-Id: <20261214105210.669966-5-liujiangtao@uniontech.com>
+X-Mailer: git-send-email 2.20.1
+In-Reply-To: <20261214105210.669966-1-liujiangtao@uniontech.com>
+References: <20261214105210.669966-1-liujiangtao@uniontech.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -71,57 +76,209 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261214012919.263101-1-irogers@google.com>
+Content-Transfer-Encoding: 8bit
+X-QQ-SENDSIZE: 520
+Feedback-ID: zesmtpsz:uniontech.com:qybglogicsvrgz:qybglogicsvrgz5b-1
+X-QQ-XMAILINFO: M3vsSVZjMVo6YSBf/Vize0DUHQRCUv2nPB9ytCX0XcWmKLySpn9pjlBQ
+	Yk8HroCCvqT0s5EZsacPKwjur2/rL98eW+0Un1PURWWI/gHBm0+/OqjAfnbcJI88q/pOkZo
+	sOmVf1+9g1NWn1IN/3uiTP6xZFhAAJslt9Jsz/u2E4UaS06Cp4iKDYe88gA34iLD2iM1+qs
+	0RhoK74rqUC85/BDl/1/lFesgf5rpZM1/CUfIj5T6syUZ+UuNXexBUBrxyioxRe09hnDv9d
+	vG2ryxIEIsKheW3Vhvhne54BfowAK3lnZmbUZV05k8sVz2EPuJRzFjEyujnBC4qgYO5yRdn
+	gK+88D9bqlWaKfH336mKyfGEvdoWk9d+tf4Awr8h6TcZLLXfjMV1BfQJ1ef8Qkv6/SORWwR
+	OtLVebHsmMI0eNwvtWUEY5JQ3cjy21jG/EzjS6R6qstlTgmu0Z/oJ1R6liZB3ek1YPgk/t9
+	jLFyTS22GJNe+cZjbGhouu1Jd/xgvoyPDka9IjfZk1BaBzdR9GcGUtydHf+1Z4BDBvskE9L
+	iiWtZ4SY3+HoOvsObYw+ZK79puuZ2+Eoc5IHu3wyUYI0li4IF6DUnq2uiYkqO8nMM50Yc7j
+	jKVh50pYLusdAr+hgMFH2A0YOXkD/XCi9yWzF7BhIQFjbQ6n00RTUr5gTO17OdkqRxcw++7
+	tQLLDWWj1G1hCq/LdKHKwh33sAGVaIW9z8O3EhUVSsoyVy8Q6zjI6ki4TU0l9xGmxpBxz3Q
+	lukuBKeY2pJTjg8Fb5w+RjPd0m2UtVKSj6mAxzH2H0BJGqB1llLhpO3anG0vapVtLuaQDR1
+	tghqHZApT+nszyR/uwxR7UbVD02m/JuS6XB/xbMCEwpNS4mre0AlRgXQUYar3RdKiJIvmS6
+	plDQtEhfczA/0ismnFThjRiU7eT7wZNzjTnpx/5uXNG81lHmeaiMxYKkZw1pTCXSb0xFdLH
+	6kRUPn6u2ef/dzdudQw7j8lysUCuiu9mj4tLuIgeYCAhDoq3+PmXy75k5Ql1djgsRQ0kz8J
+	BY6zf4hg7h54lQa/jvHRc53SMx3Noqfrt0pH97nYJcGWj8GVvGxSj9oFoPDQO5hcyJwFjr1
+	GiGE46EuzKHvpAiRBBlwrJqJjiTru2bTATfFAymlRYzGe2hzWtTaHrNOgSK0Lp4ereu3+qS
+	mNJGSIgNKBzGYmc=
+X-QQ-XMRINFO: M/715EihBoGS47X28/vv4NpnfpeBLnr4Qg==
+X-QQ-RECHKSPAM: 0
 
-On Sun, Dec 13, 2026 at 05:29:19PM -0800, Ian Rogers wrote:
-> Before iterating parent_ctx->flexible_groups in
-> perf_event_init_context(), parent_ctx->rotate_disable is set to 1 so
-> rotate_ctx() will not modify the flexible_groups tree from interrupt
-> context while sleeping allocations run in inherit_task_group().
-> 
-> If inherit_task_group() returns an error while iterating
-> flexible_groups, jumping directly to out_unlock skips resetting
-> parent_ctx->rotate_disable to 0. Because the parent task survives the
-> failed fork(), rotate_ctx() permanently returns early for parent_ctx
-> until a subsequent fork() succeeds, starving overcommitted flexible
-> events on the parent while perf_rotate_context() continues to trigger
-> on every multiplexing tick.
-> 
-> Break out of the flexible_groups loop on error instead of jumping to
-> out_unlock so parent_ctx->rotate_disable is always cleared under
-> parent_ctx->lock, and guard the child_ctx cloning block with !ret.
-> 
-> Fixes: e7cc4865f0f3 ("perf/core: Fix event inheritance on fork()")
-> Cc: stable@vger.kernel.org
-> Signed-off-by: Ian Rogers <irogers@google.com>
-> ---
->  kernel/events/core.c | 4 ++--
->  1 file changed, 2 insertions(+), 2 deletions(-)
-> 
-> diff --git a/kernel/events/core.c b/kernel/events/core.c
-> index 0b015a868df6..daf710d8cda1 100644
-> --- a/kernel/events/core.c
-> +++ b/kernel/events/core.c
-> @@ -15311,7 +15311,7 @@ static int perf_event_init_context(struct task_struct *child, u64 clone_flags)
->  		ret = inherit_task_group(event, parent, parent_ctx,
->  					 child, clone_flags, &inherited_all);
->  		if (ret)
-> -			goto out_unlock;
-> +			break;
->  	}
->  
->  	raw_spin_lock_irqsave(&parent_ctx->lock, flags);
-> @@ -15319,7 +15319,7 @@ static int perf_event_init_context(struct task_struct *child, u64 clone_flags)
->  
->  	child_ctx = child->perf_event_ctxp;
->  
-> -	if (child_ctx && inherited_all) {
-> +	if (!ret && child_ctx && inherited_all) {
->  		/*
->  		 * Mark the child context as a clone of the parent
->  		 * context, or of whatever the parent is a clone of.
+The kernel loading a hibernation image may leave redistributors pointing
+at different LPI tables. Restoring the ITS alone then leaves software
+and hardware using different memory and can cause NVMe I/O timeouts.
 
-afaict inherit_task_group() already sets inherited_all to 0 if it fails.
+Quiesce all ITS instances before restoring initialized redistributors.
+Synchronize the shared property table even when its address is unchanged.
+Leave matching live pending tables alone. Otherwise wait for RWP before
+programming both bases and check them before enabling LPIs.
 
+Rebuild internal collections on the resume CPU with MAPC and INVALL.
+External collections are already mapped in the restored table. Send
+only INVALL for these, using the saved target for SYNC. Skip collections
+that were never mapped, including those excluded by Cavium 23144.
+
+Stop if the image's tables cannot be restored safely. Preserve the old
+per-ITS failure policy for other transitions and preallocated tables.
+
+The OpenCode AI assistant helped draft the restore logic and changelog
+and automate the QEMU tests.
+
+Signed-off-by: Jiangtao Liu <liujiangtao@uniontech.com>
+---
+ drivers/irqchip/irq-gic-v3-its.c | 117 +++++++++++++++++++++++++++++++++++----
+ 1 file changed, 105 insertions(+), 12 deletions(-)
+
+diff --git a/drivers/irqchip/irq-gic-v3-its.c b/drivers/irqchip/irq-gic-v3-its.c
+index 587ad9e..cbbacfd 100644
+--- a/drivers/irqchip/irq-gic-v3-its.c
++++ b/drivers/irqchip/irq-gic-v3-its.c
+@@ -31,6 +31,7 @@
+ #include <linux/percpu.h>
+ #include <linux/set_memory.h>
+ #include <linux/slab.h>
++#include <linux/suspend.h>
+ #include <linux/syscore_ops.h>
+ 
+ #include <linux/irqchip.h>
+@@ -5075,13 +5076,100 @@ err:
+ 	return err;
+ }
+ 
++static bool its_rd_lpi_bases_match(void __iomem *rbase, phys_addr_t pend_pa)
++{
++	u64 prop = gicr_read_propbaser(rbase + GICR_PROPBASER);
++	u64 pend = gicr_read_pendbaser(rbase + GICR_PENDBASER);
++
++	return GICR_PROPBASER_ADDRESS(prop) == gic_rdists->prop_table_pa &&
++	       GICR_PENDBASER_ADDRESS(pend) == pend_pa &&
++	       (prop & GICR_PROPBASER_IDBITS_MASK) == LPI_NRBITS - 1;
++}
++
++static int its_restore_rd_lpis(int cpu)
++{
++	void __iomem *rbase = gic_data_rdist_cpu(cpu)->rd_base;
++	struct page *page = gic_data_rdist_cpu(cpu)->pend_page;
++	phys_addr_t pend_pa;
++	u32 ctlr;
++	int ret;
++
++	if (!rbase || !page)
++		return -ENODEV;
++
++	pend_pa = page_to_phys(page);
++	ctlr = readl_relaxed(rbase + GICR_CTLR);
++	if (ctlr & GICR_CTLR_ENABLE_LPIS) {
++		/* Leave a live pending table alone, including on RES1 RDs. */
++		if (its_rd_lpi_bases_match(rbase, pend_pa))
++			return 0;
++
++		writel_relaxed(ctlr & ~GICR_CTLR_ENABLE_LPIS, rbase + GICR_CTLR);
++		dsb(sy);
++	}
++
++	ret = its_rd_wait_for_rwp(rbase, cpu, "before restoring LPI tables");
++	if (ret)
++		return ret;
++	ctlr = readl_relaxed(rbase + GICR_CTLR);
++	if (ctlr & GICR_CTLR_ENABLE_LPIS)
++		return -EBUSY;
++
++	gic_flush_dcache_to_poc(page_address(page), LPI_PENDBASE_SZ);
++	its_rd_program_lpis(rbase, pend_pa);
++	if (!its_rd_lpi_bases_match(rbase, pend_pa))
++		return -EIO;
++
++	writel_relaxed(ctlr | GICR_CTLR_ENABLE_LPIS, rbase + GICR_CTLR);
++	dsb(sy);
++	if (!(readl_relaxed(rbase + GICR_CTLR) & GICR_CTLR_ENABLE_LPIS))
++		return -EIO;
++
++	return 0;
++}
++
++static void its_restore_lpis(void)
++{
++	struct its_node *its;
++	int cpu, ret;
++
++	if (!gic_rdists->prop_table_va)
++		panic("GICv3: no LPI property table in restored image\n");
++
++	list_for_each_entry(its, &its_nodes, entry) {
++		ret = its_force_quiescent(its->base);
++		if (ret)
++			panic("ITS@%pa: cannot quiesce for image restore: %d\n",
++			      &its->phys_base, ret);
++	}
++
++	/* The image can replace the contents without changing the address. */
++	gic_flush_dcache_to_poc(gic_rdists->prop_table_va, LPI_PROPBASE_SZ);
++
++	/* CPU hotplug skips RDs marked as already initialized in the image. */
++	for_each_possible_cpu(cpu) {
++		if (!(gic_data_rdist_cpu(cpu)->flags & RD_LOCAL_LPI_ENABLED))
++			continue;
++
++		ret = its_restore_rd_lpis(cpu);
++		if (ret)
++			panic("GICv3: CPU%d: cannot restore LPI tables: %d\n",
++			      cpu, ret);
++	}
++}
++
+ static void its_restore_enable(void *data)
+ {
++	bool restore_lpis = hibernation_syscore_restoring() &&
++		!(gic_rdists->flags & RDIST_FLAGS_RD_TABLES_PREALLOCATED);
+ 	struct its_node *its;
+-	int ret;
+ 
+ 	raw_spin_lock(&its_lock);
++	if (restore_lpis)
++		its_restore_lpis();
++
+ 	list_for_each_entry(its, &its_nodes, entry) {
++		struct its_collection *col = &its->collections[smp_processor_id()];
+ 		void __iomem *base;
+ 		int i;
+ 
+@@ -5095,12 +5183,16 @@ static void its_restore_enable(void *data)
+ 		 *
+ 		 * Firmware resuming with the ITS enabled is terminally broken.
+ 		 */
+-		WARN_ON(readl_relaxed(base + GITS_CTLR) & GITS_CTLR_ENABLE);
+-		ret = its_force_quiescent(base);
+-		if (ret) {
+-			pr_err("ITS@%pa: failed to quiesce on resume: %d\n",
+-			       &its->phys_base, ret);
+-			continue;
++		if (!restore_lpis) {
++			int ret;
++
++			WARN_ON(readl_relaxed(base + GITS_CTLR) & GITS_CTLR_ENABLE);
++			ret = its_force_quiescent(base);
++			if (ret) {
++				pr_err("ITS@%pa: failed to quiesce on resume: %d\n",
++				       &its->phys_base, ret);
++				continue;
++			}
+ 		}
+ 
+ 		gits_write_cbaser(its->cbaser_save, base + GITS_CBASER);
+@@ -5124,13 +5216,14 @@ static void its_restore_enable(void *data)
+ 		writel_relaxed(its->ctlr_save, base + GITS_CTLR);
+ 
+ 		/*
+-		 * Reinit the collection if it's stored in the ITS. This is
+-		 * indicated by the col_id being less than the HCC field.
+-		 * CID < HCC as specified in the GIC v3 Documentation.
++		 * Only internal collections need MAPC. External mappings survive
++		 * in the restored table. Collections skipped for Cavium 23144
++		 * have no SYNC target and must not receive INVALL.
+ 		 */
+-		if (its->collections[smp_processor_id()].col_id <
+-		    GITS_TYPER_HCC(gic_read_typer(base + GITS_TYPER)))
++		if (col->col_id < GITS_TYPER_HCC(gic_read_typer(base + GITS_TYPER)))
+ 			its_cpu_init_collection(its);
++		else if (restore_lpis && col->target_address != ~0ULL && valid_col(col))
++			its_send_invall(its, col);
+ 	}
+ 	raw_spin_unlock(&its_lock);
+ }
