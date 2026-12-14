@@ -1,47 +1,47 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=217.140.110.172
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797266558;
-	b=tlQ5mWd4JQimlbsKdnpvj+Hkw9xeWz3dSpHw1gub/Y0VbplzPqW8PjQn47rTOcirx2IA
-	 ZJFEGj64Altf9xP3ecIUZYXYF0ZLUrPTyXBP66WeiPNL2RMwZsPEaLQXFuMe8S9nKIUaY
-	 MvrLAyHplPmb4saM0HDwfWuj6Pxsv5qREalR5hyweUHGxw8TlVQhaSMmMouiN623gI1DF
-	 /HNLhG98DGBHFFW1CWnincM7Jc2w55CID15ImdTYp43GFNmD1iQKXGRXV13F0FRWMrOIo
-	 9psXxWINPK6+STunKbeB+r1sGKJTexBBWPkuGFSz0k19kFFsvH6ilW67dwdmm6KgGrw==
+	t=1797266564;
+	b=TNxTTFUIwOdnC85gZ375wWRlR5y+ivAEfLPVbX61+fW5XyWsuCuxnh8IPKfVGpvEjQ/9
+	 Q8hw1qhdMwk6u2U0OajvB1tcQ8RonGnKatouL7VFpDS/B30Ablx4Ffgoet9/iaCGgGHcX
+	 Z/dDsWVVdgQiPR52b1bfdosLzov/Dn+DSaAcOCUcfrm1vgoRCgMvdPAByAB6XoXkGppUx
+	 UqpzR2S458WEuglfqEeXvoNPBs6XXYc8anGSSuMjzsK1HYXUvfeL2V1UL4bjt2vbUvAt8
+	 0FLKAskWeCJkZl3GutudFibVZolaM0WxYv4PkP7eEOj/jaAm1cswEMsSEKm+dBTC+xQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797266558;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797266564;
 	h=DMARC-Filter:Received:Received:DKIM-Signature:From:To:Cc:Subject:
 	 Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
 	 Content-Transfer-Encoding;
-	bh=Dx5aiF+TIeVa6+J9UJG+Pq1ncctzeFxtrcUBKqzl9Is=;
-	b=3+fgExafLnQlTqBoZdDCTuDwA3w2869lh/DmnTmgzM576Gj0v8lPhrAs7F1VWcLE39ui
-	 6sCRw2+qvhaZ+9rzshtOhcvnDaXQ3sNldMjTADi0NI8U9pYwlYBxjPratzr1j0LmXB9Rh
-	 Fy1YaFJFNPErLozsncZqaAJZA3eEufkbj4vEtZWiYHNKc9OjBOGefB2d8OtR3KZahpqsQ
-	 +HeJ690PZVBREs9NUptKNjE01WGIT14mr84NANP69A8wPZNyoPIuIXRIXYnd5Pe3NciZp
-	 GnuRVLETuKW8E9NKbasnJQd0W7Ca8H2TeNQCOVaBkyDaAVEqOFoC/DjBhRpLbQVz9ag==
+	bh=ZLsdT7FnRASmWRiu+PFF3kCA4LSa3A5RIoPWEqnx794=;
+	b=HFQmAUeknDw0j1jKY4WLXtsKHU8PU0gWFi6LmwaNvv04wlbRBGckj3UztEo6vwzEcVR+
+	 9d8oQgK9OEuYUcQFU+pUPokSdN9/HjM5WkjqOBV6IvuR22liJF+8k/X+6KTjDlS9lnvDJ
+	 WaybQBIFx7SePSV6b3OikKE0a6R47Z6NM0XtFFws0vGPpUJwhlFoYqvIuOt7WrBg1ug41
+	 iiq6hQRNlGvY7p9XMfR0uou3s0itKJI4wDvf0pntwb/fid3xPAqa+/QFIiqFrZ37KPs+6
+	 RkZGfRlbaX/8Nj1a5W1e3vyFPSWi07S9gvxxeZzOeSVYb/pthw0CBJUolDGcHt0XB+A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=arm.com;
 	spf=pass smtp.mailfrom=arm.com;
-	dkim=pass header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=VTNktwTn;
+	dkim=pass header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=Sg5MLhL0;
 	arc=none smtp.remote-ip=217.140.110.172
 Received: from foss.arm.com (foss.arm.com [217.140.110.172])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id F3B4560A2626
-	for <linux-kernel@vger.kernel.org>; Mon, 14 Dec 2026 16:42:37 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org F3B4560A2626
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 87D10606A681;
+	Mon, 14 Dec 2026 16:42:43 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 87D10606A681
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=arm.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=arm.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=VTNktwTn
+	dkim=pass (1024-bit key) header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=Sg5MLhL0
 Received: from usa-sjc-imap-foss1.foss.arm.com (unknown [10.121.207.14])
-	by usa-sjc-mx-foss1.foss.arm.com (Postfix) with ESMTP id 89D791476;
-	Mon, 14 Dec 2026 08:42:34 -0800 (PST)
+	by usa-sjc-mx-foss1.foss.arm.com (Postfix) with ESMTP id 39B591758;
+	Mon, 14 Dec 2026 08:42:40 -0800 (PST)
 Received: from e144440.cambridge.arm.com (e144440.arm.com [10.2.199.104])
-	by usa-sjc-imap-foss1.foss.arm.com (Postfix) with ESMTPSA id CABB63F628;
-	Mon, 14 Dec 2026 08:42:34 -0800 (PST)
+	by usa-sjc-imap-foss1.foss.arm.com (Postfix) with ESMTPSA id 5F7693F628;
+	Mon, 14 Dec 2026 08:42:40 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=simple/simple; d=arm.com; s=foss;
-	t=1797266557; bh=P1JzoxDij49od3mcno/rfPHtPEP30gL0+Cfjq8cIzVU=;
+	t=1797266562; bh=sim9CiESVIFodaa5VauJYk/eVngkZfnozSZF+G8NNuQ=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References:From;
-	b=VTNktwTnXiXnF3SkEWZolOJcKE13kG7pgdJCehKsGglaQv32VCck6rcJA8agHOKlw
-	 SVphO5RgmkxDv2DtiVLZwY97O9G5/NG0dNeEjEultUE+O0vZY12cWyHy4nu/wtSSII
-	 S+ohL91h6TMhftsFXuxRwwEQZ3QsLW1AfukYrOyw=
+	b=Sg5MLhL0+pud7jsEbpJS+L/dVAwZHGQca/6hhJ6OdNW8IlgQ23bL7cbrkMHkDeE9b
+	 TVgVruK6a69Nk02cM9OjllVjJ5AuCgaz5HfFqqJb0DfBijU7BXyK0caZoV1q+KU8aZ
+	 IeyTOE7LXVjGcSXVD/tgGjHhXMx6N7Xa4DlIlW60=
 From: Ryan Roberts <ryan.roberts@arm.com>
 To: Catalin Marinas <catalin.marinas@arm.com>,
 	Will Deacon <will@kernel.org>,
@@ -61,10 +61,11 @@ To: Catalin Marinas <catalin.marinas@arm.com>,
 Cc: Ryan Roberts <ryan.roberts@arm.com>,
 	linux-kernel@vger.kernel.org,
 	linux-arm-kernel@lists.infradead.org,
-	linux-mm@kvack.org
-Subject: [PATCH v1 09/14] mm: Track pending mmu_gather flushes per-VMA for break-before-make
-Date: Mon, 14 Dec 2026 16:41:49 +0000
-Message-ID: <20261214164156.176202-10-ryan.roberts@arm.com>
+	linux-mm@kvack.org,
+	stable@vger.kernel.org
+Subject: [PATCH v1 11/14] arm64/mm: Preserve contiguous PTE layout on reclaim rollback
+Date: Mon, 14 Dec 2026 16:41:51 +0000
+Message-ID: <20261214164156.176202-12-ryan.roberts@arm.com>
 X-Mailer: git-send-email 2.43.0
 In-Reply-To: <20261214164156.176202-1-ryan.roberts@arm.com>
 References: <20261214164156.176202-1-ryan.roberts@arm.com>
@@ -79,223 +80,83 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-On arm64, installing a present entry can require a TLB flush to satisfy
-break-before-make. The range check uses the mm-wide pending count, so a
-gather operating on one VMA can trigger an unnecessary flush when a
-fault installs an entry in another.
+Reclaim can reinstall an aligned batch of ordinary PTEs as contiguous
+PTEs without invalidating the old translations.
 
-Track pending mmu_gather flushes per-VMA and use that count for the BBM
-range check. Enable this on architectures that require BBM and which
-flush at VMA boundaries, where the count can be dropped after the flush.
+For example, on a system with 4K pages and without BBML3, a task caches
+a 4K translation for one page of an aligned 64K lazyfree folio mapped
+with ordinary PTEs. The system enters reclaim (either via vmscan or
+MADV_PAGEOUT). try_to_unmap_one() clears all 16 PTEs, then rolls back
+because the folio has an extra reference. set_ptes() reinstalls the
+mapping as a contiguous block while the old 4K translation is still
+cached. When the task resumes, a TLB miss on another page in the block
+can fill a 64K translation that overlaps the cached 4K translation.
 
-The extra 4 byte atomic_t variable is added to the end of 'struct
-vm_area_struct', which was previously padding (for defconfig at least),
-so the struct's size does not grow.
+Preserve the old layout on rollback. After unfolding any partial edge
+blocks, have the clear sample PTE_CONT from the first whole block, if
+one exists. Restore whole contiguous blocks and write ordinary PTEs
+directly for a batch with no contiguous blocks left. The restore can
+then reuse any cached translations without an extra TLB invalidation.
 
+Fixes: 354dffd29575c ("mm: support batched unmap for lazyfree large folios during reclamation")
+Cc: <stable@vger.kernel.org>
 Signed-off-by: Ryan Roberts <ryan.roberts@arm.com>
 ---
- arch/Kconfig                      |  3 +++
- include/asm-generic/tlb.h         | 25 +++++++++++++++++++++++++
- include/linux/mm_inline.h         | 12 +++++++++++-
- include/linux/mm_types.h          |  3 +++
- mm/mmu_gather.c                   | 11 +++++++++++
- mm/vma_exec.c                     |  2 +-
- mm/vma_init.c                     |  3 +++
- tools/testing/vma/include/stubs.h |  4 ++++
- 8 files changed, 61 insertions(+), 2 deletions(-)
+ arch/arm64/include/asm/pgtable.h | 10 ++++++++++
+ arch/arm64/mm/contpte.c          | 18 +++++++++++++++++-
+ 2 files changed, 27 insertions(+), 1 deletion(-)
 
-diff --git a/arch/Kconfig b/arch/Kconfig
-index d06e2e264a05..003b143263d2 100644
---- a/arch/Kconfig
-+++ b/arch/Kconfig
-@@ -539,6 +539,9 @@ config MMU_GATHER_NO_FLUSH_CACHE
- config MMU_GATHER_MERGE_VMAS
- 	bool
- 
-+config VMA_TLB_FLUSH_PENDING
-+	def_bool ARCH_NEEDS_TLB_FLUSH_FOR_BBM && !MMU_GATHER_MERGE_VMAS
-+
- config MMU_GATHER_NO_GATHER
- 	bool
- 
-diff --git a/include/asm-generic/tlb.h b/include/asm-generic/tlb.h
-index 8adcb60f4b37..b1dfc045fa80 100644
---- a/include/asm-generic/tlb.h
-+++ b/include/asm-generic/tlb.h
-@@ -338,6 +338,10 @@ struct mmu_gather {
- 	unsigned int page_size;
- #endif
- #endif
-+
-+#ifdef CONFIG_VMA_TLB_FLUSH_PENDING
-+	struct vm_area_struct	*vma;
-+#endif
- };
- 
- void tlb_flush_mmu(struct mmu_gather *tlb);
-@@ -503,6 +507,25 @@ static inline unsigned long tlb_get_unmap_size(struct mmu_gather *tlb)
- 	return 1UL << tlb_get_unmap_shift(tlb);
- }
- 
-+#ifdef CONFIG_VMA_TLB_FLUSH_PENDING
-+static inline void tlb_track_vma(struct mmu_gather *tlb, struct vm_area_struct *vma)
-+{
-+	WARN_ON(tlb->vma);
-+	tlb->vma = vma;
-+	atomic_inc(&vma->tlb_flush_pending);
-+}
-+
-+static inline void tlb_untrack_vma(struct mmu_gather *tlb, struct vm_area_struct *vma)
-+{
-+	WARN_ON(tlb->vma != vma);
-+	tlb->vma = NULL;
-+	atomic_dec(&vma->tlb_flush_pending);
-+}
-+#else
-+static inline void tlb_track_vma(struct mmu_gather *tlb, struct vm_area_struct *vma) {}
-+static inline void tlb_untrack_vma(struct mmu_gather *tlb, struct vm_area_struct *vma) {}
-+#endif
-+
- /*
-  * In the case of tlb vma handling, we can optimise these away in the
-  * case where we're doing a full MM flush.  When we're doing a munmap,
-@@ -513,6 +536,7 @@ static inline void tlb_start_vma(struct mmu_gather *tlb, struct vm_area_struct *
- 	if (tlb->fullmm)
- 		return;
- 
-+	tlb_track_vma(tlb, vma);
- 	tlb_update_vma_flags(tlb, vma);
- #ifndef CONFIG_MMU_GATHER_NO_FLUSH_CACHE
- 	flush_cache_range(vma, vma->vm_start, vma->vm_end);
-@@ -531,6 +555,7 @@ static inline void tlb_end_vma(struct mmu_gather *tlb, struct vm_area_struct *vm
- 	 * this.
- 	 */
- 	tlb_flush_mmu_tlbonly(tlb);
-+	tlb_untrack_vma(tlb, vma);
- }
- 
- static inline void tlb_free_vmas(struct mmu_gather *tlb)
-diff --git a/include/linux/mm_inline.h b/include/linux/mm_inline.h
-index 89b54b880f20..ebdf8c12c1c4 100644
---- a/include/linux/mm_inline.h
-+++ b/include/linux/mm_inline.h
-@@ -813,6 +813,16 @@ static inline bool mm_tlb_flush_pending(const struct mm_struct *mm)
- 	return atomic_read(&mm->tlb_flush_pending);
- }
- 
-+/* As with mm_tlb_flush_pending(), query after taking the relevant PTL. */
-+static inline bool vma_tlb_flush_pending(const struct vm_area_struct *vma)
-+{
-+#ifdef CONFIG_VMA_TLB_FLUSH_PENDING
-+	return atomic_read(&vma->tlb_flush_pending);
-+#else
-+	return mm_tlb_flush_pending(vma->vm_mm);
-+#endif
-+}
-+
- static inline bool mm_tlb_flush_nested(const struct mm_struct *mm)
- {
- 	/*
-@@ -866,7 +876,7 @@ static inline void sync_tlb_flush_for_bbm_range(struct vm_area_struct *vma,
- 						unsigned long start, unsigned long size)
- {
- #ifdef CONFIG_ARCH_NEEDS_TLB_FLUSH_FOR_BBM
--	if (unlikely(mm_tlb_flush_pending(vma->vm_mm)))
-+	if (unlikely(vma_tlb_flush_pending(vma)))
- 		flush_tlb_range(vma, start, start + size);
- #endif
- }
-diff --git a/include/linux/mm_types.h b/include/linux/mm_types.h
-index 2db9b6b6bf1d..45e37d6c2f07 100644
---- a/include/linux/mm_types.h
-+++ b/include/linux/mm_types.h
-@@ -1113,6 +1113,9 @@ struct vm_area_struct {
- #ifdef __HAVE_PFNMAP_TRACKING
- 	struct pfnmap_track_ctx *pfnmap_track_ctx;
- #endif
-+#ifdef CONFIG_VMA_TLB_FLUSH_PENDING
-+	atomic_t tlb_flush_pending;
-+#endif
- } __randomize_layout;
- 
- /* Clears all bits in the VMA flags bitmap, non-atomically. */
-diff --git a/mm/mmu_gather.c b/mm/mmu_gather.c
-index e4f57cba833b..a63b01f24438 100644
---- a/mm/mmu_gather.c
-+++ b/mm/mmu_gather.c
-@@ -439,6 +439,10 @@ static void __tlb_gather_mmu(struct mmu_gather *tlb, struct mm_struct *mm,
- 	tlb->fully_unshared_tables = 0;
- 	__tlb_reset_range(tlb);
- 	inc_tlb_flush_pending(tlb->mm);
-+
-+#ifdef CONFIG_VMA_TLB_FLUSH_PENDING
-+	tlb->vma = NULL;
-+#endif
- }
- 
- /**
-@@ -489,6 +493,7 @@ void tlb_gather_mmu_fullmm(struct mmu_gather *tlb, struct mm_struct *mm)
- void tlb_gather_mmu_vma(struct mmu_gather *tlb, struct vm_area_struct *vma)
- {
- 	tlb_gather_mmu(tlb, vma->vm_mm);
-+	tlb_track_vma(tlb, vma);
- 	tlb_update_vma_flags(tlb, vma);
- 	if (vma_is_hugetlb(vma))
- 		/* All entries have the same size. */
-@@ -541,5 +546,11 @@ void tlb_finish_mmu(struct mmu_gather *tlb)
- #ifndef CONFIG_MMU_GATHER_NO_GATHER
- 	tlb_batch_list_free(tlb);
- #endif
-+
-+#ifdef CONFIG_VMA_TLB_FLUSH_PENDING
-+	if (tlb->vma)
-+		tlb_untrack_vma(tlb, tlb->vma);
-+#endif
-+
- 	dec_tlb_flush_pending(tlb->mm);
- }
-diff --git a/mm/vma_exec.c b/mm/vma_exec.c
-index 1ae5ee2b1ea6..b97f021f8c00 100644
---- a/mm/vma_exec.c
-+++ b/mm/vma_exec.c
-@@ -74,7 +74,7 @@ int relocate_vma_down(struct vm_area_struct *vma, unsigned long shift)
- 		goto err_unacct;
+diff --git a/arch/arm64/include/asm/pgtable.h b/arch/arm64/include/asm/pgtable.h
+index 8bd036b379f1..a7bced9b9b8f 100644
+--- a/arch/arm64/include/asm/pgtable.h
++++ b/arch/arm64/include/asm/pgtable.h
+@@ -1713,6 +1713,16 @@ static __always_inline void set_ptes(struct mm_struct *mm, unsigned long addr,
  	}
- 
--	tlb_gather_mmu(&tlb, mm);
-+	tlb_gather_mmu_vma(&tlb, vma);
- 	next = vma_next(&vmi);
- 	if (new_end > old_start) {
- 		/*
-diff --git a/mm/vma_init.c b/mm/vma_init.c
-index d661f229a734..d43db68507ef 100644
---- a/mm/vma_init.c
-+++ b/mm/vma_init.c
-@@ -80,6 +80,9 @@ static void vm_area_init_from(const struct vm_area_struct *src,
- #ifdef __HAVE_PFNMAP_TRACKING
- 	dest->pfnmap_track_ctx = NULL;
- #endif
-+#ifdef CONFIG_VMA_TLB_FLUSH_PENDING
-+	atomic_set(&dest->tlb_flush_pending, 0);
-+#endif
  }
  
- #ifdef __HAVE_PFNMAP_TRACKING
-diff --git a/tools/testing/vma/include/stubs.h b/tools/testing/vma/include/stubs.h
-index 59c124bc3451..b552a426702c 100644
---- a/tools/testing/vma/include/stubs.h
-+++ b/tools/testing/vma/include/stubs.h
-@@ -419,6 +419,10 @@ static inline void tlb_gather_mmu(struct mmu_gather *tlb, struct mm_struct *mm)
- {
- }
- 
-+static inline void tlb_gather_mmu_vma(struct mmu_gather *tlb, struct vm_area_struct *vma)
++#define restore_ptes restore_ptes
++static __always_inline void restore_ptes(struct mm_struct *mm, unsigned long addr,
++				pte_t *ptep, pte_t pte, unsigned int nr)
 +{
++	if (pte_valid_cont(pte))
++		contpte_set_ptes(mm, addr, ptep, pte, nr);
++	else
++		__set_ptes(mm, addr, ptep, pte, nr);
 +}
 +
- static inline void update_hiwater_rss(struct mm_struct *mm)
+ static inline void pte_clear(struct mm_struct *mm,
+ 				unsigned long addr, pte_t *ptep)
  {
+diff --git a/arch/arm64/mm/contpte.c b/arch/arm64/mm/contpte.c
+index be78d8602e51..a00a724c63a0 100644
+--- a/arch/arm64/mm/contpte.c
++++ b/arch/arm64/mm/contpte.c
+@@ -501,8 +501,24 @@ pte_t contpte_get_and_clear_full_ptes(struct mm_struct *mm,
+ 				unsigned long addr, pte_t *ptep,
+ 				unsigned int nr, int full)
+ {
++	unsigned long first = ALIGN(addr, CONT_PTE_SIZE);
++	unsigned long end = addr + nr * PAGE_SIZE;
++	bool cont = false;
++	pte_t pte;
++
+ 	contpte_try_unfold_partial(mm, addr, ptep, nr);
+-	return __get_and_clear_full_ptes(mm, addr, ptep, nr, full);
++
++	/*
++	 * Whole blocks in a restorable batch have the same PTE_CONT value.
++	 * Sample the first whole block to record the layout left by unfolding.
++	 */
++	if (first < ALIGN_DOWN(end, CONT_PTE_SIZE)) {
++		pte = __ptep_get(ptep + PFN_DOWN(first - addr));
++		cont = pte_valid_cont(pte);
++	}
++
++	pte = __get_and_clear_full_ptes(mm, addr, ptep, nr, full);
++	return cont ? pte_mkcont(pte) : pte_mknoncont(pte);
  }
+ EXPORT_SYMBOL_GPL(contpte_get_and_clear_full_ptes);
+ 
 -- 
 2.43.0
 
