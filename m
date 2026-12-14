@@ -1,103 +1,92 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.42
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.179
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797267782;
-	b=VXhl0lX5FnZO+fUDSKrPksr/6Mme8GIUV/abIkXrLQvSBhlLuQ/8p8A5SH6sLSCHh24w
-	 4sOJqudyHygHkHCQ0RWsi0cCD2X5F53GqhZH0MICTqIxe+28auno6zjsmFLJRUfIlj+kS
-	 Q6DRvkEkF3b0ak02QqtKRoX+BtRJ+FpSMiu2JFcfpH564u5+h/D+zI+G6Itd0tMi61ULY
-	 Dz2wReJaa5z3Zng5UWqoOF1G3+FlRwLv8mZQTa73tbT8sF/XG8kqXoW5I6pFDPt6YO+VD
-	 PfBPA2IMmU9g0O2W/mqhVfSQTBoHhhel0BMA1rwsSNhXgojTtW3uvEqbvGk5y3xo7oA==
+	t=1797267791;
+	b=4gWQO8F7Epfyppv25NCncfuL0P6TiJRqdvEFUFCBnnoCacDDbErStQQJA9x5DqNHcraQ
+	 kLThH6T4d39QeNLtRmZx0n4YqOXBWTUtLDIq6tbyyA6dzjvNJXeZkZlcjmjEA7zTEJ0MO
+	 w7QR1K9D5JJfJne/izE1iH3rk5Pubh3X1pST/dUstNtVg+0gZRjNDAtkGz4DWgx4TaL3d
+	 N/bU7o3yts7D0d/aMUOizwS44UVRV4SDD2dq9LtYJjxml6N4/Z8ExLkYvudCY1uNBD+UC
+	 6di1+H03sk+LG10S7YM9G+AQZQzo3MEc0U4cA7vho6UPg7cAeMJRgMqJOUh5MGk2HVA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797267782;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797267791;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
-	 MIME-Version:Content-Type:Content-Transfer-Encoding;
-	bh=cHcKiskTNUk07tSRDvxVgEeC/qWMOBK0BJlQxPvlJL0=;
-	b=IXSNjWm/bKNvNjQpVIkXajAI/zz1DxGPcS+fYVjtYd0e1zY+0twAFJImiPgwO4OD0O8a
-	 13rsbQIx5qJeRKU2COhJwkIZ4MWunYLF+MiOIFSHjHAh8qY9rFhvtoRpGZzwTrWKYIf9h
-	 bOI+xAGvcEceML74ok0Xc9v70Wn7a6RhGiteiyhU3OxiEIAAnwYZcPp0yEadUcH/Txdmy
-	 LDkqA5fY4XeK3owgE9V3qZQjTTYK8VV1q/NR2klVE7sHQkH1RGFMYatIet1K890CcqjqB
-	 KYq3Da7FfesHF0PzoeaqexzOUqD8CExGSlF8K31DeEyOBKd1IPzjClSYojqx0HBkNgA==
+	 From:To:Cc:Subject:Date:Message-ID:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=eVVIMi1OP7TrA9VP04Fu0obU3zh4RybT7HOo/ovzYHk=;
+	b=k6LXBz5H5Ex+nRtbQHxxLnuNvQDoTTOGDBG+FzDDHeKaAHCWM89CLItEZTeRbSeNO3Bp
+	 GomZFE5d2wyS2317yZehXR1iC9CCX1yvglrmYmOaqAMGeMZqCiIrZ6NzxKaknkiAmqGo5
+	 Ux7yAkqTxvVa66sUttUqbtI4+FGMJC0wLdpdmKDsiGzSazZ7SeLCSA646hIae0wittVR+
+	 +ZgpXohtPNuSwsnlst4bNvfw2d0n+SAPgvK2riI4vDbcnBKd2uwb45d/Pl3mP2oOTEz9P
+	 89izGp5hGtVhaSlU1oXdV7ZSjVXXTOSf8a1XnA6aOviM7DHLcbLGTERpyOBWkFwL0zg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=OQGkNKMG;
-	arc=none smtp.remote-ip=74.125.82.42
-Received: from mail-dl1-f42.google.com (mail-dl1-f42.google.com [74.125.82.42])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=s0VckHo9;
+	arc=none smtp.remote-ip=209.85.221.179
+Received: from mail-vk1-f179.google.com (mail-vk1-f179.google.com [209.85.221.179])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5FCAC606A33A
-	for <linux-kernel@vger.kernel.org>; Mon, 14 Dec 2026 17:03:02 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5FCAC606A33A
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1DB35606A32F
+	for <linux-kernel@vger.kernel.org>; Mon, 14 Dec 2026 17:03:11 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 1DB35606A32F
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=OQGkNKMG
-Received: by mail-dl1-f42.google.com with SMTP id a92af1059eb24-1b5d5f5a5adso6703296c88.1
-        for <linux-kernel@vger.kernel.org>; Mon, 14 Dec 2026 09:03:02 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=s0VckHo9
+Received: by mail-vk1-f179.google.com with SMTP id 71dfb90a1353d-5f0207f83a3so149246e0c.0
+        for <linux-kernel@vger.kernel.org>; Mon, 14 Dec 2026 09:03:10 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797267781; x=1797872581; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:mime-version:references
-         :in-reply-to:message-id:date:subject:cc:to:from:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=cHcKiskTNUk07tSRDvxVgEeC/qWMOBK0BJlQxPvlJL0=;
-        b=OQGkNKMGV34VUt0Muefl1Vfqy8Ec9DiVsGOXqdC1SoFNaKRwd3Amiq/yOVlTMi/TAN
-         AEE6oe764vNtMqLSFUwoTjmA62xvMiwJYEdyma/0d5xOTH5vEKBeQHLc1ho5N1OHq/yB
-         lxR41WIOclx6uDIgVWlMDoYC/YN/Ts3VySh2G5UA2gKS/5bOf70rZa36b0PTLYahV1Gu
-         iOY/IEBH70yVtpBS6VWN7uc//Qx3pTrB8gmL1hJIG3p9C+yVtlYxK/AfxFhh1x8/E8pp
-         SkWLqGXa4OevspriOhzo/SFzL19HLXQHrNEJGzeLUKU2/v8fqg+DdKh0KOBtmxNs/r0M
-         ROJA==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797267781; x=1797872581;
-        h=content-transfer-encoding:content-type:mime-version:references
-         :in-reply-to:message-id:date:subject:cc:to:from:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+        d=gmail.com; s=20260707; t=1797267790; x=1797872590; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:mime-version:message-id:date
+         :subject:cc:to:from:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=cHcKiskTNUk07tSRDvxVgEeC/qWMOBK0BJlQxPvlJL0=;
-        b=Ms2fL/s+ABB6bgcJXDb9qo+6k18e7SZvXzW2+/41EoJIH/uIfKGYye9UxWngmArLYP
-         3U1ca/zgCGvp7reizYCcRNlmx/o5XBjIdL7ttI93O3VnM4hgdNKUad9+ScRxUywVF4/b
-         R9wmGjPJhV16xtP1Bp/Iej8XhbKuEx3AQveri7CVEs0fkjLOR0IkYsadwxGePRVI4Z2V
-         W2RNATDzu60ucueTj5NlByhaBl9QLU5/CnUP70riBJvVfwgRnlN2AVxWBPRb+0Gt64Oa
-         AefNjRZHFiWOSpCnvImPrdWqA+b9BJNXr1tpun1sVK4TLDd0BHi3VyJmnPzihoMZAgWC
-         OGGA==
-X-Forwarded-Encrypted: i=1; AL+hErEtvxRCtwVskp/5rp/aJ/lGOzvzk+wm4izR/F2H3ZqdDiKQxqk9ePvfCg3u4221SW5Arq4L2Pz4YiohKzs=@vger.kernel.org
-X-Gm-Message-State: AB4q+uEuFa6D8PF0UUqfGyxFK1yAdGac3IG+8kzNPqYw47eFtat6wHl0
-	WaVdt2+M/h4QRV5x4c4jf7xsBngF88R1i3vOdyUt7InhNZVlsUVudoGy
-X-Gm-Gg: AZFdTZfdR76Ll0RlVgTZ3x/bgcv6jNUEWVCEV6qP8EOdzNJ2eooPtFI0h4CrpEq1VqV
-	tOaXlx1B2yxYbY2L7Y7C3964NiI6+ANjP23VRY03daEz+rXRnh7COYnwFIlOZyP9C1F8Vm72Szb
-	+kipHt8lGiHjEROaAAsCWHiAhHgdTSoNWn1lMAhOwC1F9KQJwQo8ocH0x9a+YBGAaVelNBoBsPd
-	v0XABwv5WT5KzfOTTu+XqW00ehkm4+XtNuZdOr2yOXunkr/AmTb+decKCm3j0nXGNrB5nXng9TE
-	k4+qMnOiOVED8ZacgT/MywogAmkD6JrNqq5zmGLT/YYJfoEGuDMo8SZzid/95mwi2lOS3vSPHqR
-	/ADMd+1VIb+s+SdlnqEvLUBwzcYjeDlux3928j1Nlwb/1Y8iLFdo6V7gtkGhutc3TE6h0VVEq/G
-	S21aQZ9Z5bfKG1me6nhTQTrAbZ9ZVRw36cOmS0KxPYAAGdrW+6F9Gt5V3orK1eTl4tDpdSf5jRI
-	pSjWDk7CPJ9Ajg3lCBAAXC01v9FyErOATrTtqc+52LKGdfexWrDlWz0p/ltmarYuUb1/ykYyTKc
-	EaJDfDzFtbi8FDmOIe3eymw=
-X-Received: by 2002:a05:7300:5410:b0:386:a1ae:6762 with SMTP id 5a478bee46e88-389f63fc98emr9621641eec.36.1797267781309;
-        Mon, 14 Dec 2026 09:03:01 -0800 (PST)
-Received: from unix.. ([181.229.23.179])
-        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-389f770a967sm29795295eec.26.2026.12.14.09.02.58
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Mon, 14 Dec 2026 09:03:00 -0800 (PST)
-From: =?UTF-8?q?Iv=C3=A1n=20Ezequiel=20Rodriguez?= <ivanrwcm25@gmail.com>
-To: linux-riscv@lists.infradead.org
-Cc: Paul Walmsley <pjw@kernel.org>,
-	Palmer Dabbelt <palmer@dabbelt.com>,
-	Albert Ou <aou@eecs.berkeley.edu>,
-	Alexandre Ghiti <alex@ghiti.fr>,
-	Deepak Gupta <debug@rivosinc.com>,
-	Zong Li <zong.li@sifive.com>,
-	Jisheng Zhang <jszhang@kernel.org>,
-	Shuah Khan <shuah@kernel.org>,
-	linux-kselftest@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
-	stable@vger.kernel.org
-Subject: [PATCH v4 2/2] selftests/riscv: shadow stack must not leak on a failed clone3
-Date: Mon, 14 Dec 2026 14:02:50 -0300
-Message-ID: <20261214170250.341275-3-ivanrwcm25@gmail.com>
-X-Mailer: git-send-email 2.43.0
-In-Reply-To: <20261214170250.341275-1-ivanrwcm25@gmail.com>
-References: <20261214170250.341275-1-ivanrwcm25@gmail.com>
+        bh=eVVIMi1OP7TrA9VP04Fu0obU3zh4RybT7HOo/ovzYHk=;
+        b=s0VckHo9WvqGccmjiVcbxcvoOb0cSJeF9D6dpta9fJaYRJVAVFI3Oj2cccGmcm9Slz
+         zZUkQvZemRfIxcuh30IWZXdpnIj4ipEDGY0QTeCAbzqFGofvnyRPqPS0OydVWTIdsD6i
+         mi6V+K7Wdub/HYnMDFEltR4rHn5cFKB1483VID9zI+zkQhRm+gSPcwYEUakJEXQR+OzT
+         YlZeoxwJvdlxWV8Gyady4KZNxNsXOPC21lfhKDJrfik1oX2Lc9FgttFWG3V9uh0o0HFD
+         PO31Pk9j/+1IzJsAaZN0lRLJz0qOhpoX4ajx8v/yEuVzpfMMzxez3wXJnyxS4pkEHpUK
+         Nckw==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797267790; x=1797872590;
+        h=content-transfer-encoding:content-type:mime-version:message-id:date
+         :subject:cc:to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=eVVIMi1OP7TrA9VP04Fu0obU3zh4RybT7HOo/ovzYHk=;
+        b=M/A2F9wkcno+bw6KH+u/lo6ahy9Ljw0pTdQ4T0q/xMKAuRIZAlFhrFCn89vRQyuFeZ
+         rFo3UsGmMtX6Fv3yQuHKxWiZeh8GFP/aEn/kxZRYx9nUpj6Z53UJ0zBzEcFQNKvTAmat
+         d7rvSImM7AsZY8hrupLjP9l2HNVqqBUGGGDCCYrq4ck8sMrCuDzK6LjGOs7lrabdnQYk
+         ASQJutgqLt9GnD5gX23G7U8V11GG/2fXZ2vC7/QCfzysx0FLMUIQhRhXRfkTyIJchHmV
+         acufPUy1CkZgD6ixEO5ENKfqnh0Ace3HznxhYFYNcjhwI7jjntNrkdUxEwIsc5T4tOm4
+         pl7w==
+X-Forwarded-Encrypted: i=1; AL+hErHpbo6UN1LuFy7p4sc/suUYWDNcJBZm+uerAAhxBpiJard47QuKiQ3Lg3nqFZt8bFYp7Oz528dgJfI8WyI=@vger.kernel.org
+X-Gm-Message-State: AB4q+uEgyM3YmJjmjvHkzTJDbFFEy7+82BhptOyURHGGrBC/zAK3soZe
+	u8ZKjvVqdAOAt8H64ZccSlZiwWmDFVyaYAE9bBvaAP8YF3l38iYu1RDU
+X-Gm-Gg: AZFdTZdTt/6tRzRWnwn5/Lt01rpDq/lCZD/Oy+tn18LfXYFrQ+Q5eBh+mFe5xQ4uxui
+	DZBMNV70gtIFII1vjdfD04cSbcH5OhTI//iOF1BUZ0Su1q+cj/LoD0mAynG/YSvXONErsNnLzfY
+	04HujiBhWXULlSL5L0GypoI8vTviu2rgZgdE07REZ0juAC4yCQPmE4WG6HbEnCc+6MJ//lvQz10
+	T50ap8FxrT+ImhdtQXqhbQn7MKBUwYDj5PO2hzQNKIbsX3ZW2fufQHsjLiyryRUpAi9n7/ziU8w
+	upeCJVCjCSgyGnda+moAoN530Pms1o856qnQRCQgifzUKaKDDoim9ZRxzSvZTY+1p2vw1Xy/RBV
+	83Ij0N/i4ksIS08md/yFUqmKUNJbKLNA/Q33UpCRor91YOYWd4kJo50djqv0AvajcDHVQ8BQzFn
+	+XBaGY3nd6MrQWFV/22EG+r2NVyooOLJKkcguWRxFfc8Mg79NPA44obZkuFdYzD3CRN0d14Koie
+	zKEYh+/phiKuNSLWcRUyRS+6rq498T7BgmgVDUuYivpnFi4CbN1UDV2ApavCsQ75TDrUBjFvEO1
+	hEwlCGYO14QImWrarmRlfz+ua3VkGVxHrbk=
+X-Received: by 2002:a05:6122:630d:20b0:5f0:42dd:c464 with SMTP id 71dfb90a1353d-5f19ee60b7emr227753e0c.2.1797267789075;
+        Mon, 14 Dec 2026 09:03:09 -0800 (PST)
+Received: from localhost ([70.8.223.26])
+        by smtp.gmail.com with UTF8SMTPSA id a1e0cc1a2514c-9a147993861sm2264120241.4.2026.12.14.09.03.07
+        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+        Mon, 14 Dec 2026 09:03:08 -0800 (PST)
+From: <petegeeg@gmail.com>
+To: "Gao Xiang" <xiang@kernel.org>, "Chao Yu" <chao@kernel.org>
+Cc: "Yue Hu" <zbestahu@gmail.com>, "Jingbo Xu" <jefflexu@163.com>,
+ "Sandeep Dhavale" <dhavale@google.com>, "Hongbo Li" <hongbohbli@tencent.com>,
+ "Chunhai Guo" <guochunhai@vivo.com>, <linux-erofs@lists.ozlabs.org>,
+ <linux-kernel@vger.kernel.org>, <stable@vger.kernel.org>
+Subject: [PATCH] erofs: keep the current DAX mode on remount
+Date: Mon, 14 Dec 2026 10:48:20 -0500
+Message-ID: <20261214154820.44712be10df586d7@gmail.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -110,218 +99,50 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Same clone3 bad-pidfd check as the arm64 GCS selftest.
+Remounting an EROFS filesystem with dax=always on a device without DAX
+support makes reads of uncompressed, non-inline regular files that were
+not yet cached fail with -EOPNOTSUPP, and their mmap faults raise SIGBUS.
+mount(8) does this when it reapplies dax=always from /etc/fstab after the
+initial mount turned DAX off. erofs_fc_reconfigure() copies new_sbi->opt
+into sbi->opt without the mount-time DAX checks (a DAX-capable device, a
+block size equal to PAGE_SIZE and no inode_share), so DAX_ALWAYS is set
+even when sbi->dif0.dax_dev is NULL. Keep the mounted DAX mode on remount
+and log an info message when a remount asks to change it, as is already
+done for domain_id.
 
-Signed-off-by: Iván Ezequiel Rodriguez <ivanrwcm25@gmail.com>
+Fixes: 06252e9ce05b ("erofs: dax support for non-tailpacking regular file")
+Cc: stable@vger.kernel.org
+Assisted-by: Gemini:gemini-4-neon
+Signed-off-by: Peter Graham <petegeeg@gmail.com>
 ---
-Changes in v4:
-- Resend with the riscv fix. No code change from v3.
+Tested on v7.4-rc7 in arm64 QEMU with an fstab dax=always remount
+through mount(8), remount,dax=always, remount,dax=never, remount,ro,
+nouser_xattr and a file-backed mount. Applies to erofs/dev and linux-next.
+A minimal reproducer is available privately to maintainers on request.
+ fs/erofs/super.c | 10 ++++++++++
+ 1 file changed, 10 insertions(+)
 
-v3: https://lore.kernel.org/linux-riscv/20261028154315.1272705-5-ivanrwcm25@gmail.com/
-
- tools/testing/selftests/riscv/cfi/Makefile    |   5 +-
- .../selftests/riscv/cfi/shstk-clone-pidfd.c   | 173 ++++++++++++++++++
- 2 files changed, 177 insertions(+), 1 deletion(-)
- create mode 100644 tools/testing/selftests/riscv/cfi/shstk-clone-pidfd.c
-
-diff --git a/tools/testing/selftests/riscv/cfi/Makefile b/tools/testing/selftests/riscv/cfi/Makefile
-index 418b4b5325a5..dbecb1fd3b82 100644
---- a/tools/testing/selftests/riscv/cfi/Makefile
-+++ b/tools/testing/selftests/riscv/cfi/Makefile
-@@ -13,10 +13,13 @@ endif
+diff --git a/fs/erofs/super.c b/fs/erofs/super.c
+index e550d00bc..178a608ba 100644
+--- a/fs/erofs/super.c
++++ b/fs/erofs/super.c
+@@ -917,6 +917,16 @@ static int erofs_fc_reconfigure(struct fs_context *fc)
+ 	if (new_sbi->domain_id)
+ 		erofs_info(sb, "ignoring reconfiguration for domain_id.");
  
- 
- ifeq ($(shell $(CC) $(CFLAGS) -nostdlib -xc /dev/null -o /dev/null > /dev/null 2>&1; echo $$?),0)
--TEST_GEN_PROGS := cfitests
-+TEST_GEN_PROGS := cfitests shstk-clone-pidfd
- 
- $(OUTPUT)/cfitests: cfitests.c shadowstack.c
- 	$(CC) -o $@ $(CFLAGS) $(LDFLAGS) $^
-+
-+$(OUTPUT)/shstk-clone-pidfd: shstk-clone-pidfd.c
-+	$(CC) -o $@ $(CFLAGS) $(LDFLAGS) $^
- else
- 
- $(shell echo "Toolchain doesn't support CFI, skipping CFI kselftest." >&2)
-diff --git a/tools/testing/selftests/riscv/cfi/shstk-clone-pidfd.c b/tools/testing/selftests/riscv/cfi/shstk-clone-pidfd.c
-new file mode 100644
-index 000000000000..1f16d9c513e6
---- /dev/null
-+++ b/tools/testing/selftests/riscv/cfi/shstk-clone-pidfd.c
-@@ -0,0 +1,173 @@
-+// SPDX-License-Identifier: GPL-2.0
-+/*
-+ * clone3(CLONE_VM|CLONE_PIDFD) with an unwritable pidfd pointer must
-+ * not leak a shadow-stack VMA. copy_thread() maps one, then put_user()
-+ * fails and copy_process() calls exit_thread(). Without HAVE_EXIT_THREAD
-+ * that free is a no-op and the VMA stays in the parent's mm.
-+ *
-+ * After enabling the shadow stack, do not return from main(): libc
-+ * frames above that point have no shadow-stack entries.
-+ */
-+#define _GNU_SOURCE
-+
-+#include <errno.h>
-+#include <linux/prctl.h>
-+#include <linux/sched.h>
-+#include <sched.h>
-+#include <signal.h>
-+#include <stdint.h>
-+#include <stdio.h>
-+#include <stdlib.h>
-+#include <string.h>
-+#include <sys/mman.h>
-+#include <sys/syscall.h>
-+#include <sys/wait.h>
-+#include <unistd.h>
-+
-+#include "../../kselftest.h"
-+#include "cfi_rv_test.h"
-+
-+#ifndef __NR_clone3
-+#define __NR_clone3 435
-+#endif
-+
-+#ifndef PR_GET_SHADOW_STACK_STATUS
-+#define PR_GET_SHADOW_STACK_STATUS	74
-+#endif
-+#ifndef PR_SET_SHADOW_STACK_STATUS
-+#define PR_SET_SHADOW_STACK_STATUS	75
-+#endif
-+#ifndef PR_SHADOW_STACK_ENABLE
-+#define PR_SHADOW_STACK_ENABLE		(1UL << 0)
-+#endif
-+
-+#define NCLONE			16
-+#define STACK_SIZE		(64 * 1024)
-+
-+static int count_ss_vmas(void)
-+{
-+	FILE *f;
-+	char line[256];
-+	int vmas = 0;
-+
-+	f = fopen("/proc/self/smaps", "r");
-+	if (!f)
-+		ksft_exit_fail_msg("fopen /proc/self/smaps: %s\n",
-+				   strerror(errno));
-+
-+	while (fgets(line, sizeof(line), f)) {
-+		if (!strncmp(line, "VmFlags:", 8) && strstr(line, " ss"))
-+			vmas++;
-+	}
-+	fclose(f);
-+	return vmas;
-+}
-+
-+/*
-+ * Raw ecall: the child resumes on an empty shadow stack, so a libc
-+ * return after clone3 would fault.
-+ */
-+static long clone_pidfd(void *stack, size_t stack_size, int *pidfd_ptr)
-+{
-+	struct clone_args args = {
-+		.flags = CLONE_VM | CLONE_PIDFD,
-+		.pidfd = (uint64_t)(uintptr_t)pidfd_ptr,
-+		.exit_signal = SIGCHLD,
-+		.stack = (uint64_t)(uintptr_t)stack,
-+		.stack_size = stack_size,
-+	};
-+	register long num __asm__("a7") = __NR_clone3;
-+	register long ret __asm__("a0") = (long)&args;
-+	register long sz __asm__("a1") = sizeof(args);
-+	int st;
-+
-+	asm volatile("ecall"
-+		     : "+r"(ret)
-+		     : "r"(num), "r"(sz)
-+		     : "memory", "cc");
-+	if (ret == 0) {
-+		register long n __asm__("a7") = __NR_exit;
-+		register long e __asm__("a0") = 0;
-+
-+		asm volatile("ecall" : : "r"(n), "r"(e) : "memory");
-+		__builtin_unreachable();
-+	}
-+	if (ret < 0)
-+		return ret;
-+	if (waitpid((pid_t)ret, &st, 0) < 0)
-+		return -errno;
-+	if (!WIFEXITED(st) || WEXITSTATUS(st) != 0)
-+		return 1;
-+	return 0;
-+}
-+
-+int main(void)
-+{
-+	void *stack;
-+	void *bad_pidfd;
-+	unsigned long ss_mode = 0;
-+	long rc;
-+	int pidfd = -1;
-+	int vmas0, vmas1;
-+	int i, n_efault = 0;
-+
-+	ksft_print_header();
-+
-+	stack = mmap(NULL, STACK_SIZE, PROT_READ | PROT_WRITE,
-+		     MAP_PRIVATE | MAP_ANONYMOUS | MAP_STACK, -1, 0);
-+	if (stack == MAP_FAILED)
-+		ksft_exit_fail_msg("mmap stack: %s\n", strerror(errno));
-+
-+	bad_pidfd = mmap(NULL, 4096, PROT_NONE,
-+			 MAP_PRIVATE | MAP_ANONYMOUS, -1, 0);
-+	if (bad_pidfd == MAP_FAILED)
-+		ksft_exit_fail_msg("mmap pidfd page: %s\n", strerror(errno));
-+
-+	rc = my_syscall5(__NR_prctl, PR_GET_SHADOW_STACK_STATUS, &ss_mode,
-+			 0, 0, 0);
-+	if (rc == -ENOSYS || rc == -EINVAL || rc == -EOPNOTSUPP)
-+		ksft_exit_skip("shadow stack not available: %ld\n", rc);
-+	if (rc)
-+		ksft_exit_fail_msg("PR_GET_SHADOW_STACK_STATUS: %ld\n", rc);
-+
-+	if (!(ss_mode & PR_SHADOW_STACK_ENABLE)) {
-+		rc = my_syscall5(__NR_prctl, PR_SET_SHADOW_STACK_STATUS,
-+				 PR_SHADOW_STACK_ENABLE, 0, 0, 0);
-+		if (rc == -EOPNOTSUPP || rc == -EINVAL || rc == -EBUSY)
-+			ksft_exit_skip("cannot enable shadow stack: %ld\n",
-+				       rc);
-+		if (rc)
-+			ksft_exit_fail_msg("PR_SET_SHADOW_STACK_STATUS: %ld\n",
-+					   rc);
++	/* The DAX mode is decided when the filesystem is mounted. */
++	if ((new_sbi->opt.mount_opt ^ sbi->opt.mount_opt) &
++	    (EROFS_MOUNT_DAX_ALWAYS | EROFS_MOUNT_DAX_NEVER)) {
++		erofs_info(sb, "ignoring reconfiguration for dax.");
++		new_sbi->opt.mount_opt &= ~(EROFS_MOUNT_DAX_ALWAYS |
++					    EROFS_MOUNT_DAX_NEVER);
++		new_sbi->opt.mount_opt |= sbi->opt.mount_opt &
++			(EROFS_MOUNT_DAX_ALWAYS | EROFS_MOUNT_DAX_NEVER);
 +	}
 +
-+	rc = clone_pidfd(stack, STACK_SIZE, &pidfd);
-+	if (rc == -ENOSYS || rc == -EINVAL || rc == -EPERM)
-+		ksft_exit_skip("clone3 valid pidfd unavailable: %s\n",
-+			       strerror(-rc));
-+
-+	ksft_set_plan(3);
-+
-+	ksft_test_result(rc == 0 && pidfd >= 0,
-+			 "clone3 valid pidfd (rc=%ld pidfd=%d)\n",
-+			 rc, pidfd);
-+	if (pidfd >= 0)
-+		close(pidfd);
-+
-+	vmas0 = count_ss_vmas();
-+
-+	for (i = 0; i < NCLONE; i++) {
-+		rc = clone_pidfd(stack, STACK_SIZE, bad_pidfd);
-+		if (rc == -EFAULT)
-+			n_efault++;
-+	}
-+	ksft_test_result(n_efault == NCLONE,
-+			 "clone3 bad pidfd returns -EFAULT x%d\n", NCLONE);
-+
-+	vmas1 = count_ss_vmas();
-+	ksft_test_result(vmas1 == vmas0,
-+			 "no shadow-stack VMA leak (%d -> %d)\n",
-+			 vmas0, vmas1);
-+
-+	ksft_finished();
-+}
+ 	if (test_opt(&new_sbi->opt, POSIX_ACL))
+ 		fc->sb_flags |= SB_POSIXACL;
+ 	else
 -- 
-2.43.0
+2.53.0
 
