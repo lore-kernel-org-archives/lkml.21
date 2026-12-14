@@ -1,75 +1,146 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.197
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797291887;
-	b=Wd46S1F9NWsAMxRQkDB+OvGGdKcyKqAde1ZsuiWhD2sncYCafsqI7R+n1RIfP/CXXl3y
-	 o50J8TvjK/tDOo9xLqExAZM/KPOPUtobQ5E1lNUJUaT3eDMKBRkRfbU9XauiCvFp9W306
-	 pBF0tGxrtNpzGdX1qGFsXOMxiNSebQGn51vVqRuEiCYot5+C3S++5EYGxV6qDbMK9Abaq
-	 hW9DW7p74QMwa3o++JcJOKuXX6V1lIApOG8EupnJ754KoZknyNzmpqO6wjp3/Wjwwk47r
-	 lkswr8WLrGK0P/WDhqgD7QeJMdbjJw9Hk2yxPHl3PD6/2anl13h4yXJ+tX1TvGqIdLQ==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797291887;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Received:Date:In-Reply-To:
-	 Mime-Version:References:X-Mailer:Message-ID:Subject:From:To:Cc:
-	 Content-Type;
-	bh=JHOYw87AQ9UYf1yKb/68GWH1ydZI31ViphJRnCZSZnU=;
-	b=sjI59IDfwCQwVzzhfXFK+D3si+Mlho7R/YkNXT2FQkG1KmxsR1wkqr0qw6KjWMNsDXLl
-	 fbvQ2Dk9DEJForhrq70vdDlzyie9npI8MUcZlENZg20rJJ+5OZcJbTH6+nlndKSPQUD2E
-	 pTTDbACv5TAdH/hQyVKGp7GuciQJmPfJRcOEqZjd5Z34TLuZjONSi9R6blyTE3bOpkukv
-	 snyxiRgVeWx5YxadSEaUqsYJLhEulMZbFyK3wwOS9pLKn8ZQiqMJXxgq0h475Fdc83TCh
-	 5nk8Irl6VePyps/QGn7TqZsX4NNzqpUk/JQe/4m0fGpBpHV/TDtCuikq7JQz0Ur5A6g==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=google.com;
-	spf=pass smtp.mailfrom=flex--irogers.bounces.google.com;
-	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=XGSRVIWG;
-	arc=none smtp.remote-ip=74.125.82.197
-Received: from mail-dy1-f197.google.com (mail-dy1-f197.google.com [74.125.82.197])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=192.198.163.18
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1797291906;
+	b=OvRKGciIHmYy+yThhn8vKrQvcF6+AtSNvp8gDkJygTNyTY5UPJIT2mjvaur88QeSzeZZ
+	 pCBivQW4zK7VwRNbHbCDIwItWYjPxfIDE40S0QHrqEw+X/dbamfiWzQBY+qCC9pLChw17
+	 1bPaCq9jDeaMj8G/f3bvh7R617DEJfSTUU2W2Xgbrfx7VYODmR+ZSp8m54nVHwwHjvPaE
+	 x9paND1mBkAY2kq0Dnn9SXkgWQu0hVmYKG0Kn2IGnIFjnXA/XjFq6/dBvgRU5uHi//BeF
+	 kjEaxOwMJTQrHKv4uEVW9mAEMPE8Y6mQAUqovJizfq/Tj+qi/UG5/nCPJh6g/Hx99Uw==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797291906;
+	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
+	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
+	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Received:Received:
+	 Received:Received:Received:Date:From:To:CC:Subject:Message-ID:
+	 References:Content-Type:Content-Disposition:In-Reply-To:
+	 X-ClientProxiedBy:MIME-Version:X-MS-PublicTrafficType:
+	 X-MS-TrafficTypeDiagnostic:X-MS-Office365-Filtering-Correlation-Id:
+	 X-MS-Exchange-SenderADCheck:X-MS-Exchange-AntiSpam-Relay:
+	 X-Microsoft-Antispam:X-Microsoft-Antispam-Message-Info:
+	 X-Forefront-Antispam-Report:
+	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
+	 X-MS-Exchange-AntiSpam-MessageData-0:X-Exchange-RoutingPolicyChecked:
+	 X-MS-Exchange-CrossTenant-Network-Message-Id:
+	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
+	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
+	 X-MS-Exchange-CrossTenant-FromEntityHeader:
+	 X-MS-Exchange-CrossTenant-Id:X-MS-Exchange-CrossTenant-MailboxType:
+	 X-MS-Exchange-CrossTenant-UserPrincipalName:
+	 X-MS-Exchange-Transport-CrossTenantHeadersStamped:X-OriginatorOrg;
+	bh=OEJs7baQKMf9RAYFc0Y+u7pjLdWAykbqUgxS2cVZI/M=;
+	b=Fi/IQq/9BAKYYQ/oYA81EMrG3FBeJExJe2449AuHgRE+P9+84KgyKudH/8F/kHRY44im
+	 AojtL+bsJquxQbfYRS96k5UMOLr5mv6i+zPQ9olHkEYdRSPXvkLEZvGR3QTh7T4t4ZipK
+	 dxi0zxGIZnlFeMzx+3r+DLAcFEpaY8RKtE2RbNX85WN8IJtbnb8VUA/8o9khQKFx/iOLC
+	 3ytYhblNUT07wEi0kL1ywrbrSsp0P2/Amhb1QcUv25L8ySOrTq0ZeGQuLppkuAYZ1cvFX
+	 /Grm90xKVyaDkAmBcRtpxaiePWk+ByIy1EwGWaKikSjgGTpZg/mmfjlZFHG2XS4izXw==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=intel.com;
+	spf=pass smtp.mailfrom=intel.com;
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=D4vYRhvH;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=192.198.163.18
+Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.18])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 985D5606A32E
-	for <linux-kernel@vger.kernel.org>; Mon, 14 Dec 2026 23:44:45 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 985D5606A32E
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=flex--irogers.bounces.google.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9CC2F606A322;
+	Mon, 14 Dec 2026 23:45:04 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9CC2F606A322
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=XGSRVIWG
-Received: by mail-dy1-f197.google.com with SMTP id 5a478bee46e88-384c78aa0dbso122075eec.0
-        for <linux-kernel@vger.kernel.org>; Mon, 14 Dec 2026 15:44:45 -0800 (PST)
+	dkim=pass (2048-bit key, unprotected) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=D4vYRhvH
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=google.com; s=20260707; t=1797291885; x=1797896685; darn=vger.kernel.org;
-        h=content-type:cc:to:from:subject:message-id:references:mime-version
-         :in-reply-to:date:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=JHOYw87AQ9UYf1yKb/68GWH1ydZI31ViphJRnCZSZnU=;
-        b=XGSRVIWGNgtNQITXlcCfsCJ6xOpu8/exyniJzlcH7lDhmOgE2Hpp9VoOCueAisQvCm
-         tLC5lCFCiZXeay4bJoYEn14/ULmr/TSj9iIBBDnSEK8UqxpvVSXfKZ2pi7k3Qii6vxu1
-         hanRp6P6QKnX4W3KtaPfAR9VFHlUm38RL7L1ZX4xYDcXiV2ubFWF9x3ZLkBno/h4ZESu
-         4YAaYuDmz8rhcyzDzXYLi/OcPz/b8q0LIf6dXFdgBNyiUUipS9gmGiYfKQ6zSDx/3DHo
-         91togJbmWuF3e9lV7dmEorsKHwA664u7day4PCUVKXoZuMlkpSc1qMzsvE3iuW2+bi/p
-         Wqrg==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797291885; x=1797896685;
-        h=content-type:cc:to:from:subject:message-id:references:mime-version
-         :in-reply-to:date:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=JHOYw87AQ9UYf1yKb/68GWH1ydZI31ViphJRnCZSZnU=;
-        b=boIVTqLsNmH6668ftXaeVtJ/0SzI3S8k68uszDq/F/+j6lo6R0GOxl5kL+q4WRRCIq
-         F3Yp0BZAzZIg2X4rU6xsR+rIv1qTST4EJCN6iEBl/r1NxVxBCy5XyMjBsacEcB7vMUfj
-         u/uOM43hflSs2bQHM/repUPoJO0ZYHU89MuZDEExp0YnTjpY9d9FH9nAXELR2XmxFHpO
-         whdau8wbVpVxUArjwPcogG1+vbJ6Z/ZFAg4ZRCQ37ZmOK+Tuci27us7esifjvQLdvKQe
-         ajNxjZD/pVP5wm50QhBt+dkidXzWMwINCQFYoo2hrCt2H72PBiLMKdqZDSa5eHNIOS/B
-         +cQA==
-X-Forwarded-Encrypted: i=1; AL+hErGVbvOLK402la4crRjfUfJTQV0rDA1u/xtjrNHT8keb8MbkA9lVe/USWQQIIdki1F8b2C32JqZvCnBQYsg=@vger.kernel.org
-X-Gm-Message-State: AB4q+uGV7+R6EH3SV1gM0B9eYMlW3iXZCnOMyJFDgCvTWKKWKu640I5x
-	qmAETPAAQk8YWxPLTuHVXXmm6GMoX3GwbWOgQgUKpqIvznYhJwJwYBw8OXmWg7OBKd8+nQMGdo7
-	IceE4zrxCWQ==
-X-Received: from dybgp19.prod.google.com ([2002:a05:7301:2113:b0:38a:4271:bc])
- (user=irogers job=prod-delivery.src-stubby-dispatcher) by 2002:a05:7300:7304:b0:383:1bfc:f1c0
- with SMTP id 5a478bee46e88-389fc98423fmr8687863eec.32.1797291884325; Mon, 14
- Dec 2026 15:44:44 -0800 (PST)
-Date: Mon, 14 Dec 2026 15:44:35 -0800
-In-Reply-To: <20261214234435.2843203-1-irogers@google.com>
+  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
+  t=1797291904; x=1828827904;
+  h=date:from:to:cc:subject:message-id:references:
+   in-reply-to:mime-version;
+  bh=OEJs7baQKMf9RAYFc0Y+u7pjLdWAykbqUgxS2cVZI/M=;
+  b=D4vYRhvHSJbicWoDL83Nncv7gnZEcT41YyQLPSMuhzOZXyBBcSmGaJY8
+   f4WSFZDJAP2xv+ojzfb1z1nAcw18Lozu30b+428+um7jAmvIPPfOr7N/J
+   SqsJdFhbzh+G32CFYfq7XY0NDfisc7OR7KU4KGGDigYz4Q+AQ75T7xRzF
+   mnkBmhWd3W5uieMa7h2r8hEZqY8wNnLJD8jWbpIwy9gccdaF5bAoass+i
+   rgQg2+BMh1hnAjio+dvKAiivS3Msulgz5KMRdrlGQ4ghQLN3+Prei7mzW
+   W3xdN/FBWs4XzByiH0cu6ycAZZUFprbhndQ/AzEm4LnMXIhCR3QC5RuVu
+   g==;
+X-CSE-ConnectionGUID: 238SNTrZSH6fEdPMb8fukA==
+X-CSE-MsgGUID: M04bQDNZRXaml0cUFdaZGw==
+X-IronPort-AV: E=McAfee;i="6800,10657,11996"; a="6328506"
+X-IronPort-AV: E=Sophos;i="6.29,101,1794902400"; 
+   d="scan'208";a="6328506"
+Received: from fmviesa011.fm.intel.com ([10.60.135.151])
+  by fmvoesa112.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 14 Dec 2026 15:44:58 -0800
+X-CSE-ConnectionGUID: IwpFxfvVT3ik1xVz/1aElw==
+X-CSE-MsgGUID: 0MD2AYloQTuCLbEeLZyboQ==
+X-ExtLoop1: 1
+X-IronPort-AV: E=Sophos;i="6.29,101,1794902400"; 
+   d="scan'208";a="18530187"
+Received: from orsmsx901.amr.corp.intel.com ([10.22.229.23])
+  by fmviesa011.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 14 Dec 2026 15:44:57 -0800
+Received: from ORSMSX901.amr.corp.intel.com (10.22.229.23) by
+ ORSMSX901.amr.corp.intel.com (10.22.229.23) with Microsoft SMTP Server
+ (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
+ 15.2.2562.58; Mon, 14 Dec 2026 15:44:57 -0800
+Received: from ORSEDG903.ED.cps.intel.com (10.7.248.13) by
+ ORSMSX901.amr.corp.intel.com (10.22.229.23) with Microsoft SMTP Server
+ (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
+ 15.2.2562.58 via Frontend Transport; Mon, 14 Dec 2026 15:44:57 -0800
+Received: from DM1PR04CU001.outbound.protection.outlook.com (52.101.61.18) by
+ edgegateway.intel.com (134.134.137.113) with Microsoft SMTP Server
+ (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
+ 15.2.2562.58; Mon, 14 Dec 2026 15:44:57 -0800
+ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
+ b=AtBh1yGTB+5A+/vdSVI8IzzPTvYkRf5aw6yiTcHpxJomul+oemaW0yl1RjHeqsn3D9DxIBCyfw+bMIuXrbWXA6vzjn33hWWLGICv5d67T6Nf7aMRzLIQjjTqaCj3Sh384zbIDBJsE6fmtBuvvPuQ4QD0tRr5NGsFiXW2pPV8/3FzQVUYu97IP7oFBQQodyCT4Nk2t7/X5e5eHtMyTjIwD4phu1Dwd6c2/1uBQzGfXqDFZg+ONpOx1UK+hMpGWOzZdVqhUDZGRcIh2Qtr6f7WaekJgxvX8Y5qNU62KPn1w0v+bQ6EWaBU/Bcevs0bRJ85V2ucMZfdnG9zALo2ou567Q==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
+ s=arcselector10001;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
+ bh=OEJs7baQKMf9RAYFc0Y+u7pjLdWAykbqUgxS2cVZI/M=;
+ b=Ok/A4J3tHF/ededRDCsqBGIvha3HzBIwXpAwjpkbiOTOgwWLwDoyq2bqowd/wQoKQP9diaZThO7Dsa501+3FqVmHyAfWw84AEPpx7ONkIZe8bsJF7JI0GYBjEesTvPrcwcdBujXdiCq+hYh7ckrSDeA1Bab4WegcFKEDko6T7L2GI34/fp/bEGBbWCA7+L9tP+VUj/YyHhjMkE2Vk8PMBD41Md4kH33j+dFGZMLbYChayg6HFa7B8nZeqnBM6ajWbFHmU9n4OwF5STCa9hngJSZxP1aDly7fa5SijGixFU8/Sz+pUH4sITkcbaWRSyxxVLR2XAbBz8/WBfsf9G+MtA==
+ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
+ smtp.mailfrom=intel.com; dmarc=pass action=none header.from=intel.com;
+ dkim=pass header.d=intel.com; arc=none
+Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
+ header.d=none;dmarc=none action=none header.from=intel.com;
+Received: from CH3PR11MB435924.namprd11.prod.outlook.com
+ (2603:10b6:610:34a::8) by MW4PR11MB6569.namprd11.prod.outlook.com
+ (2603:10b6:303:1e1::14) with Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.709.9; Mon, 14 Dec
+ 2026 23:44:52 +0000
+Received: from CH3PR11MB435924.namprd11.prod.outlook.com
+ ([fe80::1696:c90e:60af:a0cd]) by CH3PR11MB435924.namprd11.prod.outlook.com
+ ([fe80::1696:c90e:60af:a0cd%5]) with mapi id 15.21.0709.009; Mon, 14 Dec 2026
+ 23:44:52 +0000
+Date: Mon, 14 Dec 2026 15:44:49 -0800
+From: Peter Fang <peter.fang@intel.com>
+To: Xu Yilun <yilun.xu@linux.intel.com>
+CC: "Edgecombe, Rick P" <rick.p.edgecombe@intel.com>, "pbonzini@redhat.com"
+	<pbonzini@redhat.com>, "kas@kernel.org" <kas@kernel.org>, "seanjc@google.com"
+	<seanjc@google.com>, "dave.hansen@linux.intel.com"
+	<dave.hansen@linux.intel.com>, "kvm@vger.kernel.org" <kvm@vger.kernel.org>,
+	"Li, Xiaoyao" <xiaoyao.li@intel.com>, "linux-coco@lists.linux.dev"
+	<linux-coco@lists.linux.dev>, "Hunter, Adrian" <adrian.hunter@intel.com>,
+	"Reshetova, Elena" <elena.reshetova@intel.com>,
+	"linux-kernel@vger.kernel.org" <linux-kernel@vger.kernel.org>,
+	"mingo@redhat.com" <mingo@redhat.com>, "binbin.wu@linux.intel.com"
+	<binbin.wu@linux.intel.com>, "tony.lindgren@linux.intel.com"
+	<tony.lindgren@linux.intel.com>, "jgg@nvidia.com" <jgg@nvidia.com>,
+	"nik.borisov@suse.com" <nik.borisov@suse.com>, "hpa@zytor.com"
+	<hpa@zytor.com>, "Mehta, Sohil" <sohil.mehta@intel.com>, "tglx@kernel.org"
+	<tglx@kernel.org>, "Gao, Chao" <chao.gao@intel.com>, "bp@alien8.de"
+	<bp@alien8.de>, "Maloor, Kishen" <kishen.maloor@intel.com>, "x86@kernel.org"
+	<x86@kernel.org>
+Subject: Re: [PATCH v3 2/8] x86/virt/tdx: Add interface to check quoting
+ capabilities
+Message-ID: <ayB_cbexLHjCvL23@intel.com>
+References: <20261204182022.324230-1-peter.fang@intel.com>
+ <20261204182022.324230-3-peter.fang@intel.com>
+ <a47f44487d2cb6995f92ca0c273410b7425e3c69.camel@intel.com>
+ <axpJJm3BxXQGbWhD@intel.com>
+ <ax+0Qh8uHvCa8aUy@yilunxu-OptiPlex-7050>
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <ax+0Qh8uHvCa8aUy@yilunxu-OptiPlex-7050>
+X-ClientProxiedBy: BY3PR03CA0028.namprd03.prod.outlook.com
+ (2603:10b6:a03:39a::33) To CH3PR11MB435924.namprd11.prod.outlook.com
+ (2603:10b6:610:34a::8)
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -78,719 +149,122 @@ List-Subscribe: <mailto:linux-kernel+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
-Mime-Version: 1.0
-References: <20261214234435.2843203-1-irogers@google.com>
-X-Mailer: git-send-email 2.56.1.987.g2ec0ab4260-goog
-Message-ID: <20261214234435.2843203-4-irogers@google.com>
-Subject: [PATCH v5 3/3] perf tests: Add NVMe PMU event parsing test
-From: Ian Rogers <irogers@google.com>
-To: Peter Zijlstra <peterz@infradead.org>, Ingo Molnar <mingo@redhat.com>, 
-	Arnaldo Carvalho de Melo <acme@kernel.org>, Namhyung Kim <namhyung@kernel.org>, Jiri Olsa <jolsa@kernel.org>, 
-	Ian Rogers <irogers@google.com>
-Cc: Christoph Hellwig <hch@infradead.org>, Daniel Wagner <dwagner@suse.de>, Yuzhuo Jing <yuzhuo@google.com>, 
-	Adrian Hunter <adrian.hunter@intel.com>, James Clark <james.clark@linaro.org>, 
-	Tomas Glozar <tglozar@redhat.com>, Michael Jeanson <mjeanson@efficios.com>, 
-	Dmitrii Dolgov <9erthalion6@gmail.com>, Alexandre Chartre <alexandre.chartre@oracle.com>, 
-	Leo Yan <leo.yan@arm.com>, German Gomez <german.gomez@arm.com>, 
-	Anubhav Shelat <ashelat@redhat.com>, linux-perf-users@vger.kernel.org, 
-	linux-nvme@lists.infradead.org, linux-kernel@vger.kernel.org
-Content-Type: text/plain; charset="UTF-8"
+MIME-Version: 1.0
+X-MS-PublicTrafficType: Email
+X-MS-TrafficTypeDiagnostic: CH3PR11MB435924:EE_|MW4PR11MB6569:EE_
+X-MS-Office365-Filtering-Correlation-Id: 05a008c3-76c8-4027-172e-08df5a3c3fc3
+X-MS-Exchange-SenderADCheck: 1
+X-MS-Exchange-AntiSpam-Relay: 0
+X-Microsoft-Antispam: BCL:0;ARA:13230040|23010399003|366016|1800799024|376014|7416014|22082099003|18002099003|10067099003|261021121427099003|261026121527099003|261026140227099003|261102123227099003|261022075727099003|261102124527099003|261022105027099003|261028144727099003|261009223027099003|6133799003|4143699003|11063799006|56012099006;
+X-Microsoft-Antispam-Message-Info: Pqb6BY3DVjXJOUFrTgEXlyaO2O4e+PMSCEYL6K/s1sgSiWxtciz8vkTjwMtm/zqNvTni1/fNWzLcwduTUB50vPnX+zaf3lgGzU8LWsgMMg1AcSPqWF964ui/MYAovcrSjKaUtjtRNk3EDO0gsahlKXOWxVfYQ+u5K3XkylDMN3RHx2gkssAamx3HZzpPup4sgJA1MQ8Il1LJrOUMPKhF/uL8RvQMA/2LFBAnrAg9BafovrM9d3smb4h9Gn/5yQJzpm1DOSC3EgvXDXbJFwrH5SClypKQnuZ0sWcUD3yHWIPSFipOnR9RjULBYngE+pBtQrI9FMtbFOkxm2WvoUQWymtSagyx/WJJ/wE/xfGHHmcwNeAFp0iBUkHGnoxAXYxex5wdHmcf9YbxpJsUbb93AMN15dXX1sEiMU25XEIfAhwe7+NEZtqhdlXCZ9JC+LgeO26rWRV8AM1yE9M2e6VUZaeJ6GuujSwpKc7lAiojS6s/wUQYUfWSgsxBsqRJ/ec2IG5IMx88NxER0ASXbPGVWjaCFPcH+OIHgeKoman9N0Bp6uAlN3+lUaqNGenZj2etCci32BFUtK1iAnM1iMnyFbANlJRn5bPGlzprQ1b4G2FuG1RdgLI7LHr9FiEKajfpFOGwtz5Uij+kbYjmw72LamYbYAZdvwV8YRBrZ6+ISjA=
+X-Forefront-Antispam-Report: CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:CH3PR11MB435924.namprd11.prod.outlook.com;PTR:;CAT:NONE;SFS:(13230040)(23010399003)(366016)(1800799024)(376014)(7416014)(22082099003)(18002099003)(10067099003)(261021121427099003)(261026121527099003)(261026140227099003)(261102123227099003)(261022075727099003)(261102124527099003)(261022105027099003)(261028144727099003)(261009223027099003)(6133799003)(4143699003)(11063799006)(56012099006);DIR:OUT;SFP:1101;
+X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
+X-MS-Exchange-AntiSpam-MessageData-0: =?us-ascii?Q?ftQhqClaGPq3b97YXJN/ySdQ3JhK7ZVqoqxahpQESVmoPA0LwVvu6ZHv+sSP?=
+ =?us-ascii?Q?lAouvFTktPcOgF1jAGIpbx2Z+qzxIeAJkvCKv3nPTUz04N5HCTzEAbvmPcV7?=
+ =?us-ascii?Q?vsUvXDUtVEsGQ0A2szviLs1LAV2OQ8AuiralNMeNHtermf2xF0nI8X44Tbpg?=
+ =?us-ascii?Q?CQTwd3Bs8axlNVnG9k6OmRbYmesOnHpEzthrIYuV/x+gQsEo9u9tJmTpDxAv?=
+ =?us-ascii?Q?+rmTz08GWDPC86GGoQIxmjrzKEl0ktXoxV+XEdkUNsvhr2PdxTES7ij3vTsn?=
+ =?us-ascii?Q?lnDwdllF66o0G3TK11OU/Xy1UHt/CNat/XXSmQJmubA8c3ixUH+st4k8/Zor?=
+ =?us-ascii?Q?BaQ6WdzndMVtGdQjxHkfZ/nk3XLvxmDnhsS+tzOyHWi+3uy4V0rbUFrcq6He?=
+ =?us-ascii?Q?2aRXKhBZgKU5NmQVJGzzrkQM26x+kPE0+lSDvp5tFy1mYx/Z9rvc2V74XkId?=
+ =?us-ascii?Q?pMVAxhvZ5EydNk/vc4jxY+HRm/CvJqIkZXqAkEioI9kIJcUGvfXsOkFaRwg8?=
+ =?us-ascii?Q?zL2Oo8cDN3ZFdoJQyr930snZe9lGDopVvoNX5qG7WrlmfFYmLNPzrUx8c4yS?=
+ =?us-ascii?Q?BC4Q8C9ZOltxyK0w4huLO5HtSRJ/PO5weec9x1KDayKgbCjtLXXiTNT5LYcY?=
+ =?us-ascii?Q?MFrZCzqD9mhAL5w3Q+l+DSIGr5nVJcz/6GqK28V4zEE4pUtW30IYI0LM7D8N?=
+ =?us-ascii?Q?Ygus6dbV/nP9ulQOBcia1xo5d/C51I2JdcjkGw9ARHdpNZ2i0mBqqD5GbtOt?=
+ =?us-ascii?Q?hecCUb16eM0HK+QxPclFJsHAb4/dhAHUhpUZjoIWkdt7z3bbwhl9VmTjlMQ3?=
+ =?us-ascii?Q?ut1YFMuB7LmpI96AaV+lVq7OyWBkes8btH9sGndo6F0iJMLjJ0Mek9j2QfrX?=
+ =?us-ascii?Q?SD+am2xpt1v/RAFLk4MzqdaCMycyHyVdq88WduT8/fBH7IVxzCMilqvylRF4?=
+ =?us-ascii?Q?GkUV8reKIwWtYXrIRTOF8yNnYWOvDSapD9cco21J4D5LLkddMozcjrjwt3Lr?=
+ =?us-ascii?Q?izy0UXI1MNOn5hDSE4CtDcdyAei3YCC8+vbOLmuWzFuRazmryQlvAUcaTNMD?=
+ =?us-ascii?Q?fWlYPHlf5LAY0dmJ08AR2rE7xp4x8FYiI62w9CeKHF2YXuO1EsbKL8gZKxcc?=
+ =?us-ascii?Q?XeUqVablr5rTcE0d8r5zJvK8IE2R7Y05aq6fpi1yIv9RmLh8TcBJRpLbJbMn?=
+ =?us-ascii?Q?CkLaZcxdtfW5CEK+0TI5Gsd3DKZBPEsHWw4eOiJB97MRi/LzL5VNEoBvScDR?=
+ =?us-ascii?Q?r3qibf6+cpD3cDszBHgz186QSiNc53o5ug62KwhcfX9FwcKrVVWcqbzogtM2?=
+ =?us-ascii?Q?vDNk4EfiCwOEoYuI+uJ0/oJDCFxPEzUIWMPWKLMNZ0sN9GDw1zleMqRCew9A?=
+ =?us-ascii?Q?74x7+4kj1OC/v4bMfSaTs4FYS0amrcI0LxRgMqPdlenlJWWgGtFnB8u0kCHW?=
+ =?us-ascii?Q?qhfcGDT2dzOiPAASNL9cpMqAgblqvWk0J30GJkb8svwD0Y0wmrgbDqNbWQWg?=
+ =?us-ascii?Q?QF4nyp68ZgJbjdgAps5KHMbs9Ui7sAXADquBYZ1Nj6Wlqn5g1UTP3Br2oT4a?=
+ =?us-ascii?Q?qulEgxa8BlEa3kb+fdNio3DE6jxwJSbA+dqimu+6LHNZXutvvQUD5BXpdU/S?=
+ =?us-ascii?Q?ShhzGZs2i9ueRb5FJsupk0DqagKjPYe6yPwbVFriJIWZfRRZnmkFYdNtKY0Y?=
+ =?us-ascii?Q?EhBZuP3ACRfBi44V9jWHu45dzxc1q4R4bmyAQCuGof56sflQB+wwQxsd5Bl8?=
+ =?us-ascii?Q?ID5MR7PDxQ=3D=3D?=
+X-Exchange-RoutingPolicyChecked: EcsmEmxzM0o1GbiPiCSULPS4KL7z+q4Ez/W09U0TUYL8rIbhQMoDiTyfXPIPSocOK1L29pHbs4oLJvqcKDl3hdFD3Y/ckMCjS3nZHtpY1P6fEvu59P15WNNa57l1hd33V3s33n3Glft6r3eK8fw6pVKcJy+JNS+sUjeKSC3E7bl5Jz2/DTPttTh2lv6Jsm+v9uGSL9zg0e1Jdhk8rM+cXeLRN4y2Uo63J/RcpFX1dZM33EXV8Wacly/cijjghEySTDgkwd+4TlEjQc/V1pB5VfifsRSBbpFsweR3zHQTmkzFpgZlOux6WO8/cgx6eloDeMeC9Ng4u1kSEbuLIo5BMg==
+X-MS-Exchange-CrossTenant-Network-Message-Id: 05a008c3-76c8-4027-172e-08df5a3c3fc3
+X-MS-Exchange-CrossTenant-AuthSource: CH3PR11MB435924.namprd11.prod.outlook.com
+X-MS-Exchange-CrossTenant-AuthAs: Internal
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 14 Dec 2026 23:44:52.5394
+ (UTC)
+X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
+X-MS-Exchange-CrossTenant-Id: 46c98d88-e344-4ed4-8496-4ed7712e255d
+X-MS-Exchange-CrossTenant-MailboxType: HOSTED
+X-MS-Exchange-CrossTenant-UserPrincipalName: VRvZLzZkJgZe+Q+1ZwmkPqNC6+emyx2ROdWiKLNA7HH13CcftvFbfkDmwoJxwq0EnayblUUM948LN+6oRX1/oQ==
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: MW4PR11MB6569
+X-OriginatorOrg: intel.com
 
-Introduce a unit test suite for the NVMe tool PMU event parser. The test
-registers a mock test NVMe PMU ('nvme_a_test_nvme_pmu' with alias
-'nvme1234') and verifies:
-- Event parsing without a PMU prefix and with both PMU name and alias.
-- Event config encoding, unit, and scale across SMART, Endurance, FDP,
-  Error, and ZNS log events (including Kelvin temperature scaling and
-  512000B SMART/Endurance data unit scaling).
-- Support for 'event=<name>', raw 'config=0x...', and 'name=' qualifiers.
-- Clean rejection of unknown event names, invalid raw configs, duplicate
-  event terms, and unsupported string terms where term->config is NULL.
-- Proper errno propagation, threads->err_thread preservation, and
-  evsel enable/disable handling without ioctl failures on character
-  device descriptors, plus TEST_SKIP reporting when built without
-  libnvme.
-- Uncore / system-wide CPU and thread map propagation (under '-C' and
-  multi-thread maps), NULL core.fd read safety, evsel__fallback()
-  skipping, and broken group leader handling.
+On Mon, Dec 14, 2026 at 05:17:54PM +0800, Xu Yilun wrote:
+> > 
+> > I think the shape would look something like:
+> > 
+> > static __init int init_tdx_module(void)
+> > {
+> >         int ret;
+> > 
+> >         ret = get_tdx_sys_info(&tdx_sysinfo);
+> >         if (ret)
+> >                 return ret;
+> > 
+> >         ...
+> > 
+> >         ret = init_tdx_module_extensions();
+> >         if (ret)
+> >                 goto err_reset_pamts;
+> > 
+> >         get_tdx_sys_info_quote(&tdx_sysinfo.quote);
+> > 
+> >         pr_info("%lu KB allocated for PAMT\n", tdmrs_count_pamt_kb(&tdx_tdmr_list));
+> > 
+> > out_put_tdxmem:
+> >         ...
+> > }
+> > 
+> > I feel a tad uneasy about this because it leaks a bit of extension
+> > details into the main init flow.
+> 
+> If we don't do that, then we need to expose a dedicated kAPI just like
+> what tdx_quoting_enabled() is doing.
+> 
+> We need to explain why a dedicated kAPI is needed, punting the timing
+> concern to KVM is not a good one. One reason in my mind is to avoid
+> misreading the optional metadata (and get 0) when it is not supported,
+> The reason sounds weak to me, more over it requires all following new
+> features (e.g. Trusted I/O) work that way.
+> 
+> So I lean to let the TDX core cache the metadata.
 
-Signed-off-by: Ian Rogers <irogers@google.com>
----
- tools/perf/tests/Build          |   1 +
- tools/perf/tests/builtin-test.c |   1 +
- tools/perf/tests/nvme_pmu.c     | 596 ++++++++++++++++++++++++++++++++
- tools/perf/tests/tests.h        |   1 +
- tools/perf/util/pmus.c          |   5 +
- tools/perf/util/pmus.h          |   1 +
- 6 files changed, 605 insertions(+)
- create mode 100644 tools/perf/tests/nvme_pmu.c
+Yeah I don't disagree. Just expressing my concerns. I haven't thought of
+a better pattern yet. So not burdening KVM with yet another kAPI sounds
+good to me.
 
-diff --git a/tools/perf/tests/Build b/tools/perf/tests/Build
-index ce36ee23a5e9..e1f36c54078d 100644
---- a/tools/perf/tests/Build
-+++ b/tools/perf/tests/Build
-@@ -73,6 +73,7 @@ perf-test-y += symbols.o
- perf-test-y += symbol-lazy.o
- perf-test-y += util.o
- perf-test-y += hwmon_pmu.o
-+perf-test-y += nvme_pmu.o
- perf-test-y += tool_pmu.o
- perf-test-y += subcmd-help.o
- perf-test-y += kallsyms-split.o
-diff --git a/tools/perf/tests/builtin-test.c b/tools/perf/tests/builtin-test.c
-index 26e608167d9f..1b110c09e872 100644
---- a/tools/perf/tests/builtin-test.c
-+++ b/tools/perf/tests/builtin-test.c
-@@ -124,6 +124,7 @@ static struct test_suite *generic_tests[] = {
- 	&suite__pmu,
- 	&suite__pmu_events,
- 	&suite__hwmon_pmu,
-+	&suite__nvme_pmu,
- 	&suite__tool_pmu,
- 	&suite__dso_data,
- 	&suite__perf_evsel__roundtrip_name_test,
-diff --git a/tools/perf/tests/nvme_pmu.c b/tools/perf/tests/nvme_pmu.c
-new file mode 100644
-index 000000000000..fd43a293e258
---- /dev/null
-+++ b/tools/perf/tests/nvme_pmu.c
-@@ -0,0 +1,596 @@
-+// SPDX-License-Identifier: (LGPL-2.1 OR BSD-2-Clause)
-+#include "nvme_pmu.h"
-+
-+#include <errno.h>
-+#include <fcntl.h>
-+#include <inttypes.h>
-+#include <stdio.h>
-+#include <string.h>
-+#include <unistd.h>
-+#include <internal/threadmap.h>
-+#include <internal/xyarray.h>
-+#include <linux/compiler.h>
-+#include <linux/kernel.h>
-+#include <linux/list.h>
-+#include <linux/string.h>
-+#include <perf/evsel.h>
-+#include <perf/threadmap.h>
-+
-+#include "counts.h"
-+#include "debug.h"
-+#include "evlist.h"
-+#include "evsel.h"
-+#include "parse-events.h"
-+#include "pmus.h"
-+#include "target.h"
-+#include "tests.h"
-+#include "thread_map.h"
-+
-+#ifdef HAVE_LIBNVME_SUPPORT
-+#include <libnvme.h>
-+#include <perf/cpumap.h>
-+
-+#define NVME_SMART(size, field) \
-+	NVME_CONFIG(NVME_LOG_SMART, size, offsetof(struct nvme_smart_log, field))
-+#define NVME_ENDURANCE(size, field) \
-+	NVME_CONFIG(NVME_LOG_ENDURANCE, size, offsetof(struct nvme_endurance_group_log, field))
-+#define NVME_FDP(size, field) \
-+	NVME_CONFIG(NVME_LOG_FDP, size, offsetof(struct nvme_fdp_stats_log, field))
-+#define NVME_ERROR(size, field) \
-+	NVME_CONFIG(NVME_LOG_ERROR, size, offsetof(struct nvme_error_log_page, field))
-+#define NVME_ZNS(size, field) \
-+	NVME_CONFIG(NVME_LOG_ZNS, size, offsetof(struct nvme_zns_changed_zone_log, field))
-+
-+enum test_encoding_mode {
-+	TEST_ENCODING_NAME,
-+	TEST_ENCODING_ALIAS_PMU,
-+	TEST_ENCODING_EVENT_TERM,
-+	TEST_ENCODING_RAW_CONFIG,
-+	TEST_ENCODING_WITH_NAME_QUALIFIER,
-+};
-+
-+static const struct test_event {
-+	const char *name;
-+	const char *unit;
-+	double scale;
-+	uint64_t config;
-+} test_events[] = {
-+	{
-+		"smart_temperature",
-+		"K",
-+		1.0,
-+		NVME_SMART(2, temperature),
-+	},
-+	{
-+		"smart_data_units_read",
-+		"B",
-+		512000.0,
-+		NVME_SMART(16, data_units_read),
-+	},
-+	{
-+		"endurance_percent_used",
-+		"",
-+		1.0,
-+		NVME_ENDURANCE(1, percent_used),
-+	},
-+	{
-+		"endurance_data_units_read",
-+		"B",
-+		512000.0,
-+		NVME_ENDURANCE(16, data_units_read),
-+	},
-+	{
-+		"fdp_hbmw",
-+		"B",
-+		1.0,
-+		NVME_FDP(16, hbmw),
-+	},
-+	{
-+		"error_count",
-+		"",
-+		1.0,
-+		NVME_ERROR(8, error_count),
-+	},
-+	{
-+		"zns_nrzid",
-+		"",
-+		1.0,
-+		NVME_ZNS(2, nrzid),
-+	},
-+};
-+
-+static int do_test(size_t i, bool with_pmu, enum test_encoding_mode mode)
-+{
-+	struct evlist *evlist = evlist__new();
-+	struct evsel *evsel;
-+	struct parse_events_error err;
-+	int ret;
-+	char str[128];
-+	bool found = false;
-+
-+	if (!evlist) {
-+		pr_err("evlist allocation failed\n");
-+		return TEST_FAIL;
-+	}
-+
-+	if (!with_pmu) {
-+		strlcpy(str, test_events[i].name, sizeof(str));
-+	} else {
-+		switch (mode) {
-+		case TEST_ENCODING_NAME:
-+			snprintf(str, sizeof(str), "nvme_a_test_nvme_pmu/%s/",
-+				 test_events[i].name);
-+			break;
-+		case TEST_ENCODING_ALIAS_PMU:
-+			snprintf(str, sizeof(str), "nvme1234/%s/", test_events[i].name);
-+			break;
-+		case TEST_ENCODING_EVENT_TERM:
-+			snprintf(str, sizeof(str), "nvme_a_test_nvme_pmu/event=%s/",
-+				 test_events[i].name);
-+			break;
-+		case TEST_ENCODING_RAW_CONFIG:
-+			snprintf(str, sizeof(str), "nvme_a_test_nvme_pmu/config=0x%" PRIx64 "/",
-+				 test_events[i].config);
-+			break;
-+		case TEST_ENCODING_WITH_NAME_QUALIFIER:
-+			snprintf(str, sizeof(str),
-+				 "nvme_a_test_nvme_pmu/%s,name=custom_nvme_event/",
-+				 test_events[i].name);
-+			break;
-+		default:
-+			ret = TEST_FAIL;
-+			goto out_put;
-+		}
-+	}
-+
-+	pr_debug("Testing '%s'\n", str);
-+	parse_events_error__init(&err);
-+	ret = parse_events(evlist, str, &err);
-+	if (ret) {
-+		pr_debug("FAILED %s:%d failed to parse event '%s', err %d\n",
-+			 __FILE__, __LINE__, str, ret);
-+		parse_events_error__print(&err, str);
-+		ret = TEST_FAIL;
-+		goto out;
-+	}
-+
-+	ret = TEST_OK;
-+	if (with_pmu ? (evlist__nr_entries(evlist) != 1)
-+		     : (evlist__nr_entries(evlist) < 1)) {
-+		pr_debug("FAILED %s:%d Unexpected number of events for '%s' of %d\n",
-+			 __FILE__, __LINE__, str, evlist__nr_entries(evlist));
-+		ret = TEST_FAIL;
-+		goto out;
-+	}
-+
-+	evlist__for_each_entry(evlist, evsel) {
-+		if (!evsel->pmu || !evsel->pmu->name ||
-+		    strcmp(evsel->pmu->name, "nvme_a_test_nvme_pmu"))
-+			continue;
-+
-+		if (evsel->core.attr.config != test_events[i].config) {
-+			pr_debug("FAILED %s:%d Unexpected config for '%s', %"
-+				 PRIu64 " != %" PRIu64 "\n",
-+				 __FILE__, __LINE__, str,
-+				 (uint64_t)evsel->core.attr.config,
-+				 test_events[i].config);
-+			ret = TEST_FAIL;
-+			goto out;
-+		}
-+		if (!evsel->unit || strcmp(evsel->unit, test_events[i].unit) != 0 ||
-+		    evsel->scale != test_events[i].scale) {
-+			pr_debug("FAILED %s:%d Unexpected unit/scale for '%s', '%s'/%g != '%s'/%g\n",
-+				 __FILE__, __LINE__, str,
-+				 evsel->unit ?: "(null)", evsel->scale,
-+				 test_events[i].unit, test_events[i].scale);
-+			ret = TEST_FAIL;
-+			goto out;
-+		}
-+		if (mode == TEST_ENCODING_WITH_NAME_QUALIFIER &&
-+		    strcmp(evsel__name(evsel), "custom_nvme_event") != 0) {
-+			pr_debug("FAILED %s:%d Unexpected custom name '%s'\n",
-+				 __FILE__, __LINE__, evsel__name(evsel));
-+			ret = TEST_FAIL;
-+			goto out;
-+		}
-+		found = true;
-+	}
-+
-+	if (!found) {
-+		pr_debug("FAILED %s:%d Didn't find nvme event '%s' in parsed evsels\n",
-+			 __FILE__, __LINE__, str);
-+		ret = TEST_FAIL;
-+	}
-+
-+out:
-+	parse_events_error__exit(&err);
-+out_put:
-+	evlist__put(evlist);
-+	return ret;
-+}
-+
-+static int test__nvme_pmu(bool with_pmu)
-+{
-+	struct perf_pmu *pmu = perf_pmus__add_test_nvme_pmu("nvme1234", "a_test_nvme_pmu");
-+	int ret = TEST_OK;
-+
-+	if (!pmu)
-+		return TEST_FAIL;
-+
-+	for (size_t i = 0; i < ARRAY_SIZE(test_events); i++) {
-+		ret = do_test(i, with_pmu, TEST_ENCODING_NAME);
-+		if (ret != TEST_OK)
-+			break;
-+
-+		if (with_pmu) {
-+			ret = do_test(i, with_pmu, TEST_ENCODING_ALIAS_PMU);
-+			if (ret != TEST_OK)
-+				break;
-+
-+			ret = do_test(i, with_pmu, TEST_ENCODING_EVENT_TERM);
-+			if (ret != TEST_OK)
-+				break;
-+
-+			ret = do_test(i, with_pmu, TEST_ENCODING_RAW_CONFIG);
-+			if (ret != TEST_OK)
-+				break;
-+
-+			ret = do_test(i, with_pmu, TEST_ENCODING_WITH_NAME_QUALIFIER);
-+			if (ret != TEST_OK)
-+				break;
-+		}
-+	}
-+
-+	list_del(&pmu->list);
-+	perf_pmu__delete(pmu);
-+	return ret;
-+}
-+
-+static int test__nvme_pmu_invalid_terms(struct test_suite *test __maybe_unused,
-+					int subtest __maybe_unused)
-+{
-+	static const char * const invalid_events[] = {
-+		"nvme_a_test_nvme_pmu/nonexistent_event/",
-+		"nvme_a_test_nvme_pmu/call-graph=fp/",
-+		"nvme_a_test_nvme_pmu/config=0xffffffff/",
-+		"nvme_a_test_nvme_pmu/name=only_name/",
-+		"nvme_a_test_nvme_pmu/smart_temperature,error_count/",
-+		"nvme_a_test_nvme_pmu/smart_temperature=2/",
-+	};
-+	struct perf_pmu *pmu = perf_pmus__add_test_nvme_pmu("nvme1234", "a_test_nvme_pmu");
-+	int ret = TEST_OK;
-+
-+	if (!pmu)
-+		return TEST_FAIL;
-+
-+	for (size_t i = 0; i < ARRAY_SIZE(invalid_events); i++) {
-+		struct evlist *evlist = evlist__new();
-+		struct parse_events_error err;
-+		int parse_ret;
-+
-+		if (!evlist) {
-+			ret = TEST_FAIL;
-+			break;
-+		}
-+		parse_events_error__init(&err);
-+		parse_ret = parse_events(evlist, invalid_events[i], &err);
-+		if (parse_ret == 0 || list_empty(&err.list)) {
-+			pr_debug("FAILED %s:%d Unexpected parse result %d for invalid event '%s'\n",
-+				 __FILE__, __LINE__, parse_ret, invalid_events[i]);
-+			parse_events_error__exit(&err);
-+			evlist__put(evlist);
-+			ret = TEST_FAIL;
-+			break;
-+		}
-+		parse_events_error__exit(&err);
-+		evlist__put(evlist);
-+	}
-+
-+	list_del(&pmu->list);
-+	perf_pmu__delete(pmu);
-+	return ret;
-+}
-+
-+static int test__nvme_pmu_open_and_enable(struct test_suite *test __maybe_unused,
-+					  int subtest __maybe_unused)
-+{
-+	struct perf_pmu *pmu = perf_pmus__add_test_nvme_pmu("nvme1234", "a_test_nvme_pmu");
-+	struct evlist *evlist = NULL;
-+	struct perf_thread_map *threads = NULL;
-+	struct evsel *evsel;
-+	struct parse_events_error err;
-+	int ret = TEST_FAIL, open_ret, devnull_fd;
-+
-+	if (!pmu)
-+		return TEST_FAIL;
-+
-+	evlist = evlist__new();
-+	if (!evlist)
-+		goto out;
-+
-+	parse_events_error__init(&err);
-+	open_ret = parse_events(evlist, "nvme_a_test_nvme_pmu/smart_temperature/", &err);
-+	parse_events_error__exit(&err);
-+	if (open_ret)
-+		goto out;
-+
-+	evsel = evlist__first(evlist);
-+	threads = thread_map__new_by_tid(getpid());
-+	if (!evsel || !threads)
-+		goto out;
-+
-+	/* Sampling must be rejected with errno == EINVAL and err_thread untouched. */
-+	threads->err_thread = -1;
-+	evsel->core.attr.sample_period = 100;
-+	errno = 0;
-+	open_ret = evsel__open_per_thread(evsel, threads);
-+	if (open_ret != -EINVAL || errno != EINVAL || threads->err_thread != -1) {
-+		pr_debug("FAILED %s:%d Unexpected sampling open result %d errno %d err_thread %d\n",
-+			 __FILE__, __LINE__, open_ret, errno, threads->err_thread);
-+		goto out;
-+	}
-+	evsel->core.attr.sample_period = 0;
-+
-+	/* Missing /dev/nvme1234 must set errno == ENOENT and leave err_thread == -1. */
-+	errno = 0;
-+	open_ret = evsel__open_per_thread(evsel, threads);
-+	if (open_ret != -ENOENT || errno != ENOENT || threads->err_thread != -1) {
-+		pr_debug("FAILED %s:%d Unexpected missing-dev open result %d errno %d err_thread %d\n",
-+			 __FILE__, __LINE__, open_ret, errno, threads->err_thread);
-+		goto out;
-+	}
-+
-+	/*
-+	 * Character device fds reject PERF_EVENT_IOC_ENABLE/DISABLE with -ENOTTY;
-+	 * verify NVMe enable/disable bypasses perf_event ioctls, leaves
-+	 * never-enabled reads uncounted (ena == 0, run == 0), and propagates
-+	 * NVMe log read errors from disable to read.
-+	 */
-+	devnull_fd = open("/dev/null", O_RDONLY | O_CLOEXEC);
-+	if (devnull_fd < 0)
-+		goto out;
-+	*(int *)xyarray__entry(evsel->core.fd, 0, 0) = devnull_fd;
-+	evsel->disabled = true;
-+
-+	if (evsel__alloc_counts(evsel) < 0)
-+		goto out;
-+	if (evsel__nvme_pmu_read(evsel, 0, 0) != 0 ||
-+	    perf_counts(evsel->counts, 0, 0)->ena != 0 ||
-+	    perf_counts(evsel->counts, 0, 0)->run != 0) {
-+		pr_debug("FAILED %s:%d never-enabled NVMe read reported counted\n",
-+			 __FILE__, __LINE__);
-+		goto out;
-+	}
-+	if (evsel__disable(evsel) != 0 || !evsel->disabled ||
-+	    evsel__disable_cpu(evsel, 0) != 0) {
-+		pr_debug("FAILED %s:%d inactive evsel__disable failed\n", __FILE__, __LINE__);
-+		goto out;
-+	}
-+	if (evsel__enable(evsel) != 0 || evsel->disabled ||
-+	    evsel__enable_cpu(evsel, 0) != 0) {
-+		pr_debug("FAILED %s:%d evsel__enable failed\n", __FILE__, __LINE__);
-+		goto out;
-+	}
-+	if (evsel__disable(evsel) != -ENOTTY ||
-+	    evsel__nvme_pmu_read(evsel, 0, 0) != -ENOTTY) {
-+		pr_debug("FAILED %s:%d active disable read error was not propagated\n",
-+			 __FILE__, __LINE__);
-+		goto out;
-+	}
-+
-+	/*
-+	 * Verify mixed groups of NVMe and software events split cleanly rather
-+	 * than leaving the software event as a non-leader PERF_FORMAT_GROUP member.
-+	 */
-+	evlist__for_each_entry(evlist, evsel)
-+		evsel__close(evsel);
-+	evlist__put(evlist);
-+	evlist = evlist__new();
-+	if (!evlist)
-+		goto out;
-+
-+	parse_events_error__init(&err);
-+	open_ret = parse_events(evlist, "{nvme_a_test_nvme_pmu/smart_temperature/,faults}", &err);
-+	parse_events_error__exit(&err);
-+	if (open_ret || evlist__nr_entries(evlist) != 2) {
-+		pr_debug("FAILED %s:%d Unexpected mixed group parse result %d nr %d\n",
-+			 __FILE__, __LINE__, open_ret, evlist__nr_entries(evlist));
-+		goto out;
-+	}
-+	evlist__for_each_entry(evlist, evsel) {
-+		if (!evsel__is_group_leader(evsel) || evsel->core.nr_members != 1) {
-+			pr_debug("FAILED %s:%d Mixed group event '%s' was not split\n",
-+				 __FILE__, __LINE__, evsel__name(evsel));
-+			goto out;
-+		}
-+	}
-+
-+	ret = TEST_OK;
-+out:
-+	if (evlist) {
-+		evlist__for_each_entry(evlist, evsel)
-+			evsel__close(evsel);
-+		evlist__put(evlist);
-+	}
-+	perf_thread_map__put(threads);
-+	list_del(&pmu->list);
-+	perf_pmu__delete(pmu);
-+	return ret;
-+}
-+
-+static int test__nvme_pmu_scoping_and_fallback(struct test_suite *test __maybe_unused,
-+					       int subtest __maybe_unused)
-+{
-+	struct perf_pmu *pmu = perf_pmus__add_test_nvme_pmu("nvme1234", "a_test_nvme_pmu");
-+	struct evlist *evlist = NULL;
-+	struct perf_thread_map *threads = NULL;
-+	struct evsel *evsel, *leader, *member;
-+	struct parse_events_error err;
-+	struct target target = { .cpu_list = "1" };
-+	char msg[128], orig_name[128];
-+	pid_t pids[2] = { getpid(), getpid() };
-+	int ret = TEST_FAIL, parse_ret, open_ret;
-+
-+	if (!pmu)
-+		return TEST_FAIL;
-+
-+	/*
-+	 * Verify is_uncore + system_wide keeps NVMe events under -C 1 and
-+	 * collapses multi-thread targets to a single dummy thread.
-+	 */
-+	evlist = evlist__new();
-+	if (!evlist)
-+		goto out;
-+
-+	parse_events_error__init(&err);
-+	parse_ret = parse_events(evlist, "nvme_a_test_nvme_pmu/smart_temperature/", &err);
-+	parse_events_error__exit(&err);
-+	if (parse_ret || evlist__nr_entries(evlist) != 1)
-+		goto out;
-+
-+	if (evlist__create_maps(evlist, &target) < 0)
-+		goto out;
-+
-+	if (evlist__nr_entries(evlist) != 1) {
-+		pr_debug("FAILED %s:%d NVMe event was dropped under -C 1\n", __FILE__, __LINE__);
-+		goto out;
-+	}
-+	evsel = evlist__first(evlist);
-+	if (!evsel->core.system_wide || !evsel->core.is_pmu_uncore ||
-+	    perf_cpu_map__nr(evsel->core.cpus) != 1 ||
-+	    perf_cpu_map__cpu(evsel->core.cpus, 0).cpu != 0) {
-+		pr_debug("FAILED %s:%d Unexpected NVMe CPU/system_wide maps\n", __FILE__, __LINE__);
-+		goto out;
-+	}
-+
-+	/* Multi-thread user map must collapse to 1 dummy thread for NVMe. */
-+	threads = perf_thread_map__new_array(2, pids);
-+	if (!threads)
-+		goto out;
-+	perf_evlist__set_maps(evlist__core(evlist),
-+			      evlist__core(evlist)->user_requested_cpus, threads);
-+	if (perf_thread_map__nr(evsel->core.threads) != 1) {
-+		pr_debug("FAILED %s:%d Expected 1 dummy thread, got %d\n",
-+			 __FILE__, __LINE__, perf_thread_map__nr(evsel->core.threads));
-+		goto out;
-+	}
-+
-+	/* Unopened / :R-like NULL core.fd read must fail cleanly without crashing. */
-+	if (evsel__alloc_counts(evsel) < 0)
-+		goto out;
-+	if (evsel__nvme_pmu_read(evsel, 0, 0) != -EINVAL) {
-+		pr_debug("FAILED %s:%d Expected -EINVAL on NULL core.fd read\n",
-+			 __FILE__, __LINE__);
-+		goto out;
-+	}
-+
-+	/* evsel__fallback() must not mutate NVMe event names. */
-+	strlcpy(orig_name, evsel__name(evsel), sizeof(orig_name));
-+	if (evsel__fallback(evsel, &target, EOPNOTSUPP, msg, sizeof(msg)) ||
-+	    evsel__fallback(evsel, &target, EACCES, msg, sizeof(msg)) ||
-+	    strcmp(evsel__name(evsel), orig_name) != 0) {
-+		pr_debug("FAILED %s:%d evsel__fallback mutated NVMe event '%s'\n",
-+			 __FILE__, __LINE__, evsel__name(evsel));
-+		goto out;
-+	}
-+
-+	/* Broken NVMe group leader must cause NVMe member open to fail with -EINVAL. */
-+	evlist__put(evlist);
-+	evlist = evlist__new();
-+	if (!evlist)
-+		goto out;
-+
-+	parse_events_error__init(&err);
-+	parse_ret = parse_events(evlist,
-+		"{nvme_a_test_nvme_pmu/smart_temperature/,nvme_a_test_nvme_pmu/smart_power_cycles/}",
-+		&err);
-+	parse_events_error__exit(&err);
-+	if (parse_ret || evlist__nr_entries(evlist) != 2)
-+		goto out;
-+
-+	leader = evlist__first(evlist);
-+	member = evlist__last(evlist);
-+	leader->supported = false;
-+	errno = 0;
-+	open_ret = evsel__open_per_thread(member, threads);
-+	if (open_ret != -EINVAL || errno != EINVAL) {
-+		pr_debug("FAILED %s:%d Expected -EINVAL for broken NVMe group leader, got %d (%d)\n",
-+			 __FILE__, __LINE__, open_ret, errno);
-+		goto out;
-+	}
-+
-+	ret = TEST_OK;
-+out:
-+	if (evlist) {
-+		evlist__for_each_entry(evlist, evsel)
-+			evsel__close(evsel);
-+		evlist__put(evlist);
-+	}
-+	perf_thread_map__put(threads);
-+	list_del(&pmu->list);
-+	perf_pmu__delete(pmu);
-+	return ret;
-+}
-+
-+static int test__nvme_pmu_without_pmu(struct test_suite *test __maybe_unused,
-+				      int subtest __maybe_unused)
-+{
-+	return test__nvme_pmu(/*with_pmu=*/false);
-+}
-+
-+static int test__nvme_pmu_with_pmu(struct test_suite *test __maybe_unused,
-+				   int subtest __maybe_unused)
-+{
-+	return test__nvme_pmu(/*with_pmu=*/true);
-+}
-+
-+#else
-+
-+static int test__nvme_pmu_without_pmu(struct test_suite *test __maybe_unused,
-+				      int subtest __maybe_unused)
-+{
-+	return TEST_SKIP;
-+}
-+
-+static int test__nvme_pmu_with_pmu(struct test_suite *test __maybe_unused,
-+				   int subtest __maybe_unused)
-+{
-+	return TEST_SKIP;
-+}
-+
-+static int test__nvme_pmu_invalid_terms(struct test_suite *test __maybe_unused,
-+					int subtest __maybe_unused)
-+{
-+	return TEST_SKIP;
-+}
-+
-+static int test__nvme_pmu_open_and_enable(struct test_suite *test __maybe_unused,
-+					  int subtest __maybe_unused)
-+{
-+	return TEST_SKIP;
-+}
-+
-+static int test__nvme_pmu_scoping_and_fallback(struct test_suite *test __maybe_unused,
-+					       int subtest __maybe_unused)
-+{
-+	return TEST_SKIP;
-+}
-+
-+#endif
-+
-+static struct test_case tests__nvme_pmu[] = {
-+	TEST_CASE_REASON("Parsing without PMU name", nvme_pmu_without_pmu, "not compiled in"),
-+	TEST_CASE_REASON("Parsing with PMU name", nvme_pmu_with_pmu, "not compiled in"),
-+	TEST_CASE_REASON("Rejecting invalid event terms", nvme_pmu_invalid_terms,
-+			 "not compiled in"),
-+	TEST_CASE_REASON("Open error handling and enable/disable", nvme_pmu_open_and_enable,
-+			 "not compiled in"),
-+	TEST_CASE_REASON("Scoping, fallback, and group leaders",
-+			 nvme_pmu_scoping_and_fallback, "not compiled in"),
-+	{	.name = NULL, }
-+};
-+
-+struct test_suite suite__nvme_pmu = {
-+	.desc = "NVMe PMU",
-+	.test_cases = tests__nvme_pmu,
-+};
-diff --git a/tools/perf/tests/tests.h b/tools/perf/tests/tests.h
-index 1cef7de18183..de22d62ab571 100644
---- a/tools/perf/tests/tests.h
-+++ b/tools/perf/tests/tests.h
-@@ -135,6 +135,7 @@ DECLARE_SUITE(syscall_openat_tp_fields);
- DECLARE_SUITE(pmu);
- DECLARE_SUITE(pmu_events);
- DECLARE_SUITE(hwmon_pmu);
-+DECLARE_SUITE(nvme_pmu);
- DECLARE_SUITE(tool_pmu);
- DECLARE_SUITE(attr);
- DECLARE_SUITE(dso_data);
-diff --git a/tools/perf/util/pmus.c b/tools/perf/util/pmus.c
-index bcd4ada7805e..c54ed73614b7 100644
---- a/tools/perf/util/pmus.c
-+++ b/tools/perf/util/pmus.c
-@@ -953,6 +953,11 @@ struct perf_pmu *perf_pmus__add_test_hwmon_pmu(const char *hwmon_dir,
- 	return hwmon_pmu__new(&other_pmus, hwmon_dir, sysfs_name, name);
- }
- 
-+struct perf_pmu *perf_pmus__add_test_nvme_pmu(const char *sysfs_name, const char *name)
-+{
-+	return nvme_pmu__new(&other_pmus, sysfs_name, name);
-+}
-+
- struct perf_pmu *perf_pmus__fake_pmu(void)
- {
- 	static struct perf_pmu fake = {
-diff --git a/tools/perf/util/pmus.h b/tools/perf/util/pmus.h
-index 0d55edb3f2fc..2045d4cf44d1 100644
---- a/tools/perf/util/pmus.h
-+++ b/tools/perf/util/pmus.h
-@@ -37,6 +37,7 @@ struct perf_pmu *perf_pmus__add_test_pmu(int test_sysfs_dirfd, const char *name)
- struct perf_pmu *perf_pmus__add_test_hwmon_pmu(const char *hwmon_dir,
- 					       const char *sysfs_name,
- 					       const char *name);
-+struct perf_pmu *perf_pmus__add_test_nvme_pmu(const char *sysfs_name, const char *name);
- struct perf_pmu *perf_pmus__fake_pmu(void);
- struct perf_pmu *perf_pmus__find_core_pmu(void);
- 
--- 
-2.56.1.987.g2ec0ab4260-goog
+> 
+> > The lack of "ret =" is intentional to
+> > cover modules that don't support quoting.
+> 
+> But it escapes the case where the module supports quoting but doesn't
+> implement the quoting metadata right, which is cared by all other
+> metadata reading.
 
+Isn't that a TDX module bug though? Does the kernel need to handle it?
+
+> 
+> > I also tried putting it in
+> > init_tdx_module_extensions() but it looked worse to me.
+> > 
+> > But then KVM would just use tdx_sysinfo->quote.xyz. That looks much
+> > cleaner to me.
+> > 
+> > Yilun is this what you had in mind?
+> 
+> Yes.
+
+Thanks!
