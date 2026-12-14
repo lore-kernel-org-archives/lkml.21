@@ -1,49 +1,49 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=217.140.110.172
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797256283;
-	b=hSbTrV6ln9HsglDZG9XScDumIBZBMdWvP+PvuMrrzU8WQ1ST7WOB0jmUHPrwojT1Fxun
-	 oir6yYIxw5G6eWJnYfTloL7ypfdsJYNBJGiZ+8Bo5pmIfL3W42rOx1tv8xKk+iiFEMLo1
-	 R35JV7KZWttsRp7sLWc2u88EzDQisIVTsut1yltbjaA93RNOxI/4DgZSP9j2yb4n0Vas+
-	 5vsIu48YzlhD0/j0FM4A1rqilL0X+z8C9OohoHyormAXO+OrdpnwWBDqRAQ3jIHQCXiZn
-	 ZGXiLgG+5Pyh45QN8cjV7AeI1DxipEoPdx5H5OZzMpDXRa7cD5QXTGEbIeCBdblot1w==
+	t=1797256330;
+	b=vLA/odAAM13ftvHGX4NZBIt3SS/9Zd6bXwrAL6OSFqP/bhvgSY7dvN8J+axPMOWpzSgl
+	 XVTpIhEeDNeCdKDwqsB3OOLUguDxIj76YznFD6Lmm/eI/pYWybU/6+aZqi+jUPaWHA2rf
+	 mfY+mcJGICN3p+rSaKnKD+DHO+GEtEL+YNfCOZxaQsnb3MGy3qqWd8ZX/l8A6lFBSZe2Y
+	 E2xxBNtNBuY1cuPVkPBB94Xwrq8866j7n8z/B1vc38cv7+K18mBb6QrYSYY70F8tNkqY8
+	 fFCgnRYFwTstunYb9MC3+KAwOjl0rJ/gGYZYDk+0rZUcYC1/uTvew7zH8auh0LRzl2g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797256283;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797256330;
 	h=DMARC-Filter:Received:Received:DKIM-Signature:Message-ID:Date:
 	 MIME-Version:User-Agent:Subject:To:Cc:References:From:
 	 Content-Language:In-Reply-To:Content-Type:Content-Transfer-Encoding;
-	bh=gVXVjIoZTsikjzYbtgGubn9EVYrFZ8rrGBvFpYwL9fA=;
-	b=Ybf5cPqZynIdzGO4Nvm8/oVo+JfBUx3DuBVxnuGKxPE1+HPwIHpYR/71JEfYVhtcG7gy
-	 bHp97zlxuHBCLtBGYJglUp/B01EFFOf5MOifEwZkqNXMUio9DeBvnVf+sQT3zzVKk76uO
-	 wVkyevSDR/J3HrSOGB53tCgCY0r7yoKJxK/hd+80gs3UT5MNYpiOSm9p41r/vOLFP6Ntc
-	 E7lh1XRIOD6inDJfGG7ExITfVDxt1g9DtN5PmZSuBHKcV5u/A3ieJ+jLqpri1uVequ1ep
-	 MrfAOARnRDaDyftAvO+pbksnPjN8dzqESz6ckMfU1nCGs3CaSU5FAzvr9wYUvajR9vw==
+	bh=ivlx0aPe/BqS0pPzjz0sRJDERYf+4qPQPb4Un6UQLys=;
+	b=B2vEbTbT3bf4y1wR/3nrAY9W8TInmd1njz/8Phcn/322OuuZm/oTsm5kBwv+hJNmbTI4
+	 JsW+1lCjxwCAmhP52BTfuGpt7gpU8eGjb2fW1nixRKDg4A8mIBQJ+DAu9qDqNFnSzEGb1
+	 quweApidyT/saGZ54zv3EUP+bM+kHP+O9dZW9DVhNk0zXMC5sdk3wSjDaKM+5vFZ9gwua
+	 Ohor8E9l7unA2KYqBF/vvzHWPL4OkNJKLeY+Yj6GpkM4UTZnan9a3efDpSsEzsfbhTUSN
+	 sZukFULKnuUkBEfjUgdWrnYhq3UK+QgjrEfEU9GQj2F3sNUxzhV1SsFxSxokrXH45Nw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=arm.com;
 	spf=pass smtp.mailfrom=arm.com;
-	dkim=pass header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=Fw9x0LCq;
+	dkim=pass header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=N4447fFF;
 	arc=none smtp.remote-ip=217.140.110.172
 Received: from foss.arm.com (foss.arm.com [217.140.110.172])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id F2693606A327;
-	Mon, 14 Dec 2026 13:51:21 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org F2693606A327
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id B0829606A31D;
+	Mon, 14 Dec 2026 13:52:09 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B0829606A31D
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=arm.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=arm.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=Fw9x0LCq
+	dkim=pass (1024-bit key) header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=N4447fFF
 Received: from usa-sjc-imap-foss1.foss.arm.com (unknown [10.121.207.14])
-	by usa-sjc-mx-foss1.foss.arm.com (Postfix) with ESMTP id 332AB143D;
-	Mon, 14 Dec 2026 05:51:18 -0800 (PST)
+	by usa-sjc-mx-foss1.foss.arm.com (Postfix) with ESMTP id 5A452143D;
+	Mon, 14 Dec 2026 05:52:06 -0800 (PST)
 Received: from [10.57.34.193] (unknown [10.57.34.193])
-	by usa-sjc-imap-foss1.foss.arm.com (Postfix) with ESMTPSA id 608563F632;
-	Mon, 14 Dec 2026 05:51:16 -0800 (PST)
+	by usa-sjc-imap-foss1.foss.arm.com (Postfix) with ESMTPSA id 25B533F9A2;
+	Mon, 14 Dec 2026 05:52:02 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=simple/simple; d=arm.com; s=foss;
-	t=1797256280; bh=kXu6UuvrpTCnO5jR5gkjxe+5ghvj4HBn2Wtkknqvzpw=;
+	t=1797256329; bh=BS0qNHYhcxq5RZ4VjRybcnPdxYMvYKk1MjvNbnCHdTA=;
 	h=Date:Subject:To:Cc:References:From:In-Reply-To:From;
-	b=Fw9x0LCqLRe6/J7jGvWZO1/uH9PI8waXpnIdTItS/jieml1ZrlG2zFJvgC0GNDkRi
-	 ENy1MsZfcM2nizg7uh0R1QxiofsIzdoWUnv+rg7zOQGmX1gsi/7tKqKnD5eMidJn8z
-	 C7chBue1wmwAj3HMEJAIs9PuZacBHR7dWjSWoRgc=
-Message-ID: <381ee90f-1589-46aa-acc2-a7f09a719240@arm.com>
-Date: Mon, 14 Dec 2026 13:51:14 +0000
+	b=N4447fFFC0A9inZ3C8XybexY5Y/q+gZh6Yi76g/5EnUvbJBrLJBHnbHDngmhqS4X5
+	 c1VaaSfBtzXrtehScSZZc3ZPSgsKPwdAYkHY8FM2EF5keiaW6E0Fi4Qo4hrpEv8/+A
+	 umgBoz/lCRh6uQJ8sdbaojEE1VBdYdqDSUzmOIGI=
+Message-ID: <94091fe5-5c55-463d-9746-256cc7b742ca@arm.com>
+Date: Mon, 14 Dec 2026 13:52:02 +0000
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -54,10 +54,11 @@ List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v7 06/11] KVM: arm64: CCA: Destroy RTTs
-To: Suzuki K Poulose <suzuki.poulose@arm.com>,
- Kohei Enju <enju.kohei@fujitsu.com>
+Subject: Re: [PATCH v7 11/11] KVM: arm64: CCA: Add Realm stage-2 MMU
+ operations
+To: Kohei Enju <enju.kohei@fujitsu.com>
 Cc: kvm@vger.kernel.org, kvmarm@lists.linux.dev,
+ Suzuki K Poulose <suzuki.poulose@arm.com>,
  Catalin Marinas <catalin.marinas@arm.com>, Marc Zyngier <maz@kernel.org>,
  Will Deacon <will@kernel.org>, James Morse <james.morse@arm.com>,
  Oliver Upton <oliver.upton@linux.dev>, Zenghui Yu <yuzenghui@huawei.com>,
@@ -70,139 +71,68 @@ Cc: kvm@vger.kernel.org, kvmarm@lists.linux.dev,
  Alper Gun <alpergun@google.com>, "Aneesh Kumar K . V"
  <aneesh.kumar@kernel.org>, Emi Kisanuki <fj0570is@fujitsu.com>,
  Vishal Annapurve <vannapurve@google.com>, WeiLin.Chang@arm.com,
- Lorenzo Pieralisi <lpieralisi@kernel.org>
+ Lorenzo Pieralisi <lpieralisi@kernel.org>,
+ Jonathan Cameron <jonathan.cameron@oss.qualcomm.com>
 References: <20261210110722.31693-1-steven.price@arm.com>
- <20261210110722.31693-7-steven.price@arm.com>
- <ax9J7bMhlX_y8Mn8@FCCLS0092175.localdomain>
- <cb07883e-3c8e-440c-b27d-3223b730bb01@arm.com>
+ <20261210110722.31693-12-steven.price@arm.com>
+ <ax9GfB2FzFtkRe9h@FCCLS0092175.localdomain>
 From: Steven Price <steven.price@arm.com>
 Content-Language: en-GB
-In-Reply-To: <cb07883e-3c8e-440c-b27d-3223b730bb01@arm.com>
+In-Reply-To: <ax9GfB2FzFtkRe9h@FCCLS0092175.localdomain>
 Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 8bit
+Content-Transfer-Encoding: 7bit
 
-On 14/12/2026 09:26, Suzuki K Poulose wrote:
-> On 14/12/2026 03:19, Kohei Enju wrote:
->> Hi Steve,
+On 14/12/2026 01:39, Kohei Enju wrote:
+> On 12/10 11:07, Steven Price wrote:
+>> From: Suzuki K Poulose <suzuki.poulose@arm.com>
 >>
->> I have some questions on realm_destroy_rtt_level(). I'm still getting
->> familiar with this series, so apologies if I've misunderstood anything.
+>> Register the Realm stage-2 MMU operations now that the RMM mapping
+>> and unmapping helpers are available. Route unmapping through the
+>> RMM, and use the Realm-specific fault handler for Realm memory faults.
 >>
->> On 12/10 11:07, Steven Price wrote:
->>> [...]
->>> +static int realm_destroy_rtt_level(struct realm *realm, int level,
->>> +                   unsigned long start, unsigned long end)
->>> +{
->>> +    ssize_t map_size;
->>> +    unsigned long next_addr;
->>> +
->>> +    if (WARN_ON(level > KVM_PGTABLE_LAST_LEVEL))
->>> +        return -EINVAL;
->>> +
->>> +    map_size = kvm_granule_size(level - 1);
->>> +    if (WARN_ON(!IS_ALIGNED(start, map_size)))
->>> +        return -EINVAL;
->>> +
->>> +    for (unsigned long addr = start; addr < end; addr = next_addr) {
->>> +        phys_addr_t rtt_granule;
->>> +        long ret;
->>> +        unsigned long align_addr = ALIGN(addr, map_size);
->>> +
->>> +        next_addr = ALIGN(addr + 1, map_size);
->>> +
->>> +        if (next_addr > end || align_addr != addr) {
+>> The RMM handles TLB invalidation when stage-2 mappings change, so
+>> the host has no separate TLB flush to perform. Realm stage-2 does
+>> not support access flags, including for shared IPAs.
 >>
->> Can either of these conditions ever be true?
+>> Realm teardown destroys non-root RTTs through RMI, so the Realm
+>> stage-2 destruction callback frees only the root RTT pages.
 >>
->> The initial call covers the entire IPA space, and both start and end are
->> aligned to kvm_granule_size(realm->start_level). Recursive calls also
->> cover an entire parent entry, and the top address returned by
->> RMI_RTT_DESTROY should preserve the required alignment.
->>
->> Could we check that end is aligned as well as start on entry and drop
->> this partial-range handling?
+>> Signed-off-by: Suzuki K Poulose <suzuki.poulose@arm.com>
+>> Signed-off-by: Steven Price <steven.price@arm.com>
+>> Reviewed-by: Jonathan Cameron <jonathan.cameron@oss.qualcomm.com>
 > 
-> That is a good suggestion. I believe this was originally written
-> for "unmapping" the shared mappings by destroying the RTTs ;-) and
-> thus the checks.
+> I have a few questions and comments below, but this looks good to me either way.
+> Reviewed-by: Kohei Enju <enju.kohei@fujitsu.com>
+> 
+>> [...]
+>> @@ -2753,6 +2786,10 @@ int kvm_handle_guest_abort(struct kvm_vcpu *vcpu)
+>>  	VM_BUG_ON(ipa >= kvm_phys_size(mmu));
+>>  
+>>  	if (esr_fsc_is_access_flag_fault(esr)) {
+>> +		if (WARN_ON_ONCE(kvm_vm_is_realm(kvm))) {
+> 
+> How about adding a short comment above the WARN_ON_ONCE() explaining why
+> a stage-2 access flag fault is unexpected for Realms? That detail is
+> already in the commit message, so this might be considered redundant, but
+> it would be helpful for readers.
 
-As Suzuki says this was originally a much more generic function. Given
-it's now exclusively for tearing down the whole address space we don't
-need these checks and can simplify things. Thanks for the suggestion.
+No that's a good idea - it's a pain having to find a commit message that
+understand the code - much better to have it as a comment as well.
 
->>
->>> +            /*
->>> +             * The target range is smaller than what this level
->>> +             * covers, recurse deeper.
->>> +             */
->>> +            ret = realm_destroy_rtt_level(realm, level + 1, addr,
->>> +                              min(next_addr, end));
->>> +            if (ret)
->>> +                return ret;
->>> +            if (next_addr >= end)
->>> +                break;
->>> +            continue;
->>> +        }
->>> +
->>> +        ret = realm_rtt_destroy(realm, addr, level,
->>> +                    &rtt_granule, &next_addr);
->>> +        if (ret < 0)
->>> +            return ret;
->>> +
->>> +        switch (RMI_RESULT_STATUS(ret)) {
->>> +        case RMI_SUCCESS:
->>> +            free_rtt(rtt_granule);
->>> +            break;
->>> +        case RMI_ERROR_RTT:
->>> +            if (next_addr > addr) {
->>> +                /* Missing RTT, skip */
->>> +                break;
->>> +            }
->>> +            /*
->>> +             * We destroy the RTT range for the full IPA space,
->>> +             * after everything is unmapped. Also we descend down
->>> +             * only if we cannot destroy a top level RTT. Thus RMM
->>> +             * must be able to walk to the requested level. e.g., a
->>> +             * block mapping exists at L1 or L2.
->>> +             */
->>> +            if (WARN_ON(RMI_RESULT_DATA_LEVEL(ret) != level))
->>> +                return -EBUSY;
->>
->> Can a shared block mapping still be present here?
->> kvm_realm_unmap_stage2_all() only unmaps private mappings.
->>
->> Consider an L2 RTT with an RTTE_MAPPED_NS block entry followed by an
->> RTTE_TABLE pointing to an L3 RTT. The table entry keeps the L2 RTT live,
->> so we recurse to level 3. When we call RMI_RTT_DESTROY at the IPA of the
->> block, the walk finds a block rather than a table at L2.
->>
->> As I read A5.6.8, RTTE_MAPPED_NS is a live RTTE even though it does
->> not keep the containing RTT live. I would therefore expect RMI_ERROR_RTT
->> with level 2 and top == addr, causing the WARN_ON() above.
->>
->> Does it make sense to skip such shared block mappings here and continue
->> looking for child RTTs?
+>> +			ret = -EINVAL;
 > 
-> Good point. That is a valid scenario. But I think, ideally we should
-> relax this in the RMM spec for RMI_RTT_DESTROY for "unprotected IPA"
-> space, as there is no RTT to be destroyed *and* a MAPPED_NS RTTE doesn't
-> contribute to the parent RTT liveness.
-> 
-> YPSLW in RMM-v2.0-beta4:
-> 
-> "An RTT is live if, for any of its entries, the RTTE state is any of the
-> following:
-> • RTTE_DATA
-> • RTTE_NARCH_DEV
-> • RTTE_TABLE
-> • VSMMU
-> "
-> 
-> That said, we should skip such entries, only for the "unprotected IPA"
-> for now and retain the WARN_ON() for protected entries.
+> This is very minor, but is there any particular reason to return -EINVAL
+> here? If not, I think -EFAULT would be more consistent with the earlier
+> unsupported FSC handling.
 
-I'll update the code to skip shared blocks.
+No specific reason. I'll change it to be more consistent.
 
 Thanks,
 Steve
+
+>> +			goto out_unlock;
+>> +		}
+>>  		handle_access_fault(vcpu, fault_ipa);
+>>  		ret = 1;
+>>  		goto out_unlock;
 
