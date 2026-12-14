@@ -1,98 +1,96 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=40.107.162.18
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797287627;
-	b=Oz7+Gbuv11/S2IL0MYhFtXFYWiqNOJGEbjZpX9Pd5qmS2labwZ9cJ2dXFaGdhDfxXBNi
-	 FX8kGiw2hzR87AZ+hhZGAbO9a7aLNhXEGZZzUQSVfJzeMrTwORwp4VOgokj/xzZ71QpJ1
-	 hxOF9r6RGfsDQ4QL+pAtcBo+XDrqYLAHRpBUwRVYUyenOFs7YrT643Kt8b8vYKASn3EKk
-	 qukg4RmalxLab8365PygROWfCPXnLtnC7QRkqqI6pd3Nck1xR7hCpwoMxrUNynZIlwWEZ
-	 GoELs6hD2WVUY3aBN+1oWcZdwDrX9EsJWAzXPdUXqxVUfiC276CbY7JLuNXdGsTBE9A==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797287627;
-	h=DMARC-Filter:DKIM-Signature:Received:Received:Date:From:To:Cc:
-	 Subject:Message-ID:References:Content-Type:Content-Disposition:
-	 In-Reply-To:X-ClientProxiedBy:MIME-Version:X-MS-TrafficTypeDiagnostic:
-	 X-MS-PublicTrafficType:client-request-id:request-id:
-	 X-MS-Office365-Filtering-Correlation-Id:X-MS-Exchange-SenderADCheck:
-	 X-MS-Exchange-AntiSpam-Relay:X-Microsoft-Antispam:
-	 X-Microsoft-Antispam-Message-Info:X-Forefront-Antispam-Report:
-	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
-	 X-MS-Exchange-AntiSpam-MessageData-0:X-OriginatorOrg:
-	 X-MS-Exchange-CrossTenant-Network-Message-Id:
-	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
-	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
-	 X-MS-Exchange-CrossTenant-FromEntityHeader:
-	 X-MS-Exchange-CrossTenant-Id:X-MS-Exchange-CrossTenant-MailboxType:
-	 X-MS-Exchange-CrossTenant-UserPrincipalName:
-	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
-	bh=vQNpw+f4ZpYudH2a7dDD/aDVH3Pk26V5JWt2KAIWLvM=;
-	b=WeADeUsUlPvPvxANCuqUENsIOLh7pWcdB7s199RGilFtkAle759B61nrScwYAgg0ZHdH
-	 tkcJExhn2M0nMneZOS4gLKeE4ZbehcZ1c1NTert6BBA3ha6dqo1gtKC0mYSGhsFGjBDui
-	 ODTC/rcdaD7hCIWuIajGfXL7VpAFBuKqc8zAZw6GFS7TnLn6UHnLdoHoRq0qKhA7eAkZU
-	 s9l3buCYbIanChKghFNfrtD07e7inXfOJEnLaJZQIbEF7WMoQJu1jghAWEj5rGLI0I7YK
-	 e9Bw0f6LacMpKzWBbFOWqMUT7rYPAigs2pMi+1wpixmI4kUM5shUTVjo7dD9NkZdl+w==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=oss.nxp.com;
-	spf=pass smtp.mailfrom=oss.nxp.com;
-	dkim=pass header.d=NXP1.onmicrosoft.com header.i=@NXP1.onmicrosoft.com header.a=rsa-sha256 header.s=selector1-NXP1-onmicrosoft-com header.b=dBHGPd+2;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=40.107.162.18
-Received: from PA4PR04CU001.outbound.protection.outlook.com (mail-francecentralazon11013018.outbound.protection.outlook.com [40.107.162.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.172
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1797287655;
+	b=fYFucxwbJCBe3jauUnzoUdZZtszs+9Uy8yhEh7B2bN7cCHhjCs020KxomfQEIaMnsBsh
+	 PCekbcacfXQGNqFMUi70n1vn1KLbX+dUUTrJtWQbxZ947gzMxzGNtoVTpuy4V6Ey1i4tt
+	 Yz+MDbMh2U5pOlAEbM9+i+Urv4v7YwOo9syjJKlEQZCLemAP2/AYs2gj/jWpibee5L+EB
+	 95naYBWye5Kfb4hjNZQqO7oPeZRQrtreZ5e8jxMQ9mXxhZDY7a2zeaK4UQts8sBZCWKXU
+	 ByQeVLX0M4vNxwFiEPQwpIUswfisKI7c3EYC2zx8O/izDzxLcvvhZMCJWuQ5eDyIFIw==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797287655;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-Id:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=g65JPte2tYV5urn5M6pIgWRTzdNy4SoNKE4/xBF/SfQ=;
+	b=hyZGdw84YgqOoPvKIUfByX0ilgZFuRyBMOuBdYqyUBBHz3vTTSg9huyqXxILUGjL6E/O
+	 qqQvUnifDhcsM6JanMkcKqrrgDxyYiXE69wN5/GgTpOhKGxJW5kFk7//vNYDvmKKyk1yu
+	 PD8ay2mpiTMjdXN0IxRb7SZw4J+qlTI7vKSjNAQjLHAKtblyOEc5bh+qh3MLYdN6hZ/IN
+	 ga5VnQW7/SFbjGi+F+OGBRnY4P2PJJ6S8aVu6H3vGfLcKBxE2GgGVrIY2j8P+Yhkmk3Qm
+	 Nb+u8bYoHgQy4w2zpSaYgs/57OCiuNT/PThx4vua9nBEBu23r5i5mSkTodj9OOrKaNw==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=vwQm4YdB;
+	arc=none smtp.remote-ip=74.125.82.172
+Received: from mail-dy1-f172.google.com (mail-dy1-f172.google.com [74.125.82.172])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8E5C8606A31D;
-	Mon, 14 Dec 2026 22:33:46 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8E5C8606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.nxp.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oss.nxp.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7E58C606A321
+	for <linux-kernel@vger.kernel.org>; Mon, 14 Dec 2026 22:34:14 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7E58C606A321
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=NXP1.onmicrosoft.com header.i=@NXP1.onmicrosoft.com header.a=rsa-sha256 header.s=selector1-NXP1-onmicrosoft-com header.b=dBHGPd+2
-ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=HaOV/SPmoSxguHXDuOQE8tWFl3gjVTBRnfc1RV/xoBgwlHv0i80M0xZiPGbQRjITnz6F6/j/fKMQ8Nr9OR/fwvXCl34eSo7p5f8QGQ0kh4TPSSZuSLKvSErbw7vntg5aWJFhUp7bNxigSj36ZbCbPCePx4XeCvHNrTnrYEVQLHvIbH7mGNn8hQnX5EZ/QO0lM4wnQSvgafAy7fqadfm89OJQRepumMj3tc5V0zkioJDs6w4ok+JlqCPauEIIX+eWgPfyoFleK4+6Ec2gCwJll3UJgkKFFo/bN7TfCgvYS+wVIyOqqN/mZ+M3ciKwhFJ1aL1UYhdT76CcYDQELuxAaw==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
- s=arcselector10001;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=vQNpw+f4ZpYudH2a7dDD/aDVH3Pk26V5JWt2KAIWLvM=;
- b=QMObVWWz9sruIWnqfb7NLaaQ8PyMBq7kEWSFGihLLtsHuB/CS4o6+RQ0+1vI59AiphbCfyUVZOa5fhOukpwt4biQsZjBxnh5EBXEH/yp4cPus5etjRwLxTtj1okKNNo9KvW2rHpv57PDSIvSyWq3u8BPoggRr3BOCgv8FZn1QM/VXRrxutNVxCDyBbLZ+EPVHC51F5mZ6HPbXfL9X0KU9s+DXNIsxt+o6l1YEiwhLxQLthdx8/frUAvwlBLo0UMqVT7gDNeR+GToZ6NPwt296zyhitpGcQdLAXmYkN1QKbr3sK0NUF4hvUD5N7NvOde4xvIotlOctUypROjMVhFSEQ==
-ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
- smtp.mailfrom=oss.nxp.com; dmarc=pass action=none header.from=oss.nxp.com;
- dkim=pass header.d=oss.nxp.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=NXP1.onmicrosoft.com;
- s=selector1-NXP1-onmicrosoft-com;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=vQNpw+f4ZpYudH2a7dDD/aDVH3Pk26V5JWt2KAIWLvM=;
- b=dBHGPd+2O6CmlajK6U1WbTdkdIU/XLL2Fbh/B4EdLD+u6BLcicsvB5KX+t0nzC3jAcl8tArTuO8ytqMdN82lQ2xOfb9vDF5z2ToR0eyviPAV6C0i5YinnqTJNQ8Nu9puF6plmbz7uwacGXORoF4LwWF9TkKpvcabzTPSLOo6A2MAxFomdyRgIoduxKO5nTsk7AXfqfFsajHXPzvg0yZajz0qn6zcrTwzcwjx4/GIQav5q/DA2iZ3TSz5HxJkXMbtBfMgksI6eajhEI+5kOxm6xdNdaiOIKPTD1SFW6TqVxA8qbaWWKzPdwCPJ4rdMnkDn3KSuEglu4oQkg7JCvG/xg==
-Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
- header.d=none;dmarc=none action=none header.from=oss.nxp.com;
-Received: from MI3PR04MB12438.eurprd04.prod.outlook.com (2603:10a6:290:76::14)
- by GV1PR04MB10128.eurprd04.prod.outlook.com with HTTP via P2P; Mon, 14 Dec
- 2026 22:33:40 +0000
-Received: from MI3PR04MB12438.eurprd04.prod.outlook.com
- ([fe80::c715:c32:8bb1:b70b]) by MI3PR04MB12438.eurprd04.prod.outlook.com
- ([fe80::c715:c32:8bb1:b70b%4]) with mapi id 15.21.0709.014; Mon, 14 Dec 2026
- 22:33:40 +0000
-Date: Mon, 14 Dec 2026 17:33:34 -0500
-From: Frank Li <Frank.li@oss.nxp.com>
-To: Nickolay Goppen <setotau@mainlining.org>
-Cc: Vinod Koul <vkoul@kernel.org>, Frank Li <Frank.Li@kernel.org>,
-	Jonathan Corbet <corbet@lwn.net>,
-	Shuah Khan <skhan@linuxfoundation.org>,
-	Randy Dunlap <rdunlap@infradead.org>,
-	Miquel Raynal <miquel.raynal@bootlin.com>,
-	Richard Weinberger <richard@nod.at>,
-	Vignesh Raghavendra <vigneshr@ti.com>, dmaengine@vger.kernel.org,
-	linux-doc@vger.kernel.org, linux-kernel@vger.kernel.org,
-	linux-arm-msm@vger.kernel.org, linux-mtd@lists.infradead.org
-Subject: Re: [PATCH v3 2/3] mtd: nand: qpic: use the bam_dma control-word
- preparation flag
-Message-ID: <ayBuvoWqLtbn5_F8@lizhi-Precision-Tower-5810>
-References: <20261211-qcom-bam-dma-immediate-v3-0-16e37f15a672@mainlining.org>
- <20261211-qcom-bam-dma-immediate-v3-2-16e37f15a672@mainlining.org>
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261211-qcom-bam-dma-immediate-v3-2-16e37f15a672@mainlining.org>
-X-ClientProxiedBy: CPH0EPF000005E5.DNKP307.PROD.OUTLOOK.COM
- (2603:10a6:388::63b) To MI3PR04MB12438.eurprd04.prod.outlook.com
- (2603:10a6:290:76::14)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=vwQm4YdB
+Received: by mail-dy1-f172.google.com with SMTP id 5a478bee46e88-386bd881d39so76926eec.1
+        for <linux-kernel@vger.kernel.org>; Mon, 14 Dec 2026 14:34:14 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1797287653; x=1797892453; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=g65JPte2tYV5urn5M6pIgWRTzdNy4SoNKE4/xBF/SfQ=;
+        b=vwQm4YdBhjFkvd51TxxqeNlt/rztNtDGLYclLH2BRMcrArjggm7WYAXqTDa2XHDmY9
+         c7C7rUwAVbz9GqAfEq9BSMJnJ1yYtxWPlXpvKQvgPa8G4mYkETl5TVghteJwNQpKA3d9
+         TwT24ZvEtw/MK9Vxz2EwCQuRZFSqECuGHG18Y+9/8xQHh1u0deK/MW9T8y3IsjVpbrwt
+         qbt4C7Mx26U/Rr+of/BvXW1JC7vnzCJEE1NOmV/R+jwqqlxOISGuAmKqp0jgqdyiuTXK
+         3TPpnjXDarqYTtTA03QxLLSxqYuLdQbmA8xmkpp0fLzYltyEJyE905ZAHQXa5H4Dtmhy
+         JaUA==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797287653; x=1797892453;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=g65JPte2tYV5urn5M6pIgWRTzdNy4SoNKE4/xBF/SfQ=;
+        b=dJvFt6p4iN8U5x3wrD2UrPBz5z7jQ/ghQLzvpsCsDdjmUo60OidV0AEgha3NzLmi49
+         //ZxpwMRQd76p7d86RtPo8JkTue3siltwBrbstzJ0kPAtb3xHBqw25VrOT4qUsoBRyes
+         pRXWygr1XxHuvtD6RQfxeGm0bHmsNp8SqTnHVwiFGxIdlBkgtE+gM9/Jts+W49GyaEDu
+         vlic1bxriD9t3BC/Jd2oqOIw9H4GskYpJvn83v+vA4uXifYDXcPkxRveIC2hH8ZBhThY
+         LT0eCjCKYcqPr8+QAyruggi0U8FJn6txFeJUF89FtPdcI/ihokJktPkCtEG2/wSdcE5Y
+         7Mdg==
+X-Forwarded-Encrypted: i=1; AL+hErE2BXKouHkx1hL5VpY20pLk2xVLVB6KrnBz0IHuVL+YMbe7do5O/PejON1/dmHclD7YQA/JLWcpju+KFQ0=@vger.kernel.org
+X-Gm-Message-State: AB4q+uH4/BD8lkZsrMQ19z3EZoqhedhAIDn3KT0K1yVFWMsSBSmBfSp1
+	SWHUnlBlesy9TGOWXrwionf/ddk7jHGYqZ/P2cUMxzYmjs7w58ifeGXo
+X-Gm-Gg: AZFdTZf/Uis/2nymPgF2FV2WneIOx0eq1mojjWp/uEvMsMnGAX1l9Jz/dp9SV1wlvFY
+	RKxrjld6AJULnxr0fp7+UcIeLATZ92i+GFWURrPQYFRzT+7Zt1KiEPFKPdFJG0nnV1NtgNHcLVN
+	DPnKEASFuxmfUXYjoRbEwnx0iSi41wH3rNxHRUDxP6dqCDFS5h4EgVtqiEQzPAfPzG5Qgh78DxD
+	/o/Tj3gbTjf6r2T/nQHLaex9QQEJ4dzvgn1weu2Ejz/maxM9rANfisuj4TcYai6ZKqleBhrF+6p
+	eD/g9UwlVYr/ziItrKrCFycUyx2C8GSHUciW1QHUrGLQ03QXBNYKkMnmjDhijONvsTBs25CEWkZ
+	qcWH7GTbMBga0vQlHzCoWLf1ys6ntU3sREOO1I72sykgh2o7PMud1eNFHuqCHywEMzM/gOVrwzG
+	u/1VT6cg93yMZb2RlBJ4cCpxw2XEw556ek5eWzEztpn5v4LkCWLSNKYtS7pT3CsFL0DUDIz99CW
+	9etRTrMBCC0uuDnb4VmLJG0Xg6BYzTylAUCWq3mShsxiKuYoo4eWlau7yH+fnPghT5Jl9IAugz6
+	5/nRl/kLKTKQ38Qku9csH4Y/Sfri7xdxA3UQlseqDIdFNl9lCWO06vOqLcYWOFL1PTPt86MzW5r
+	I6CqyRcp2l6nmTTx82wXnspItU5z4xJhl33coQA==
+X-Received: by 2002:a05:7300:4350:b0:387:4d80:eebf with SMTP id 5a478bee46e88-389fc804ef9mr9830401eec.5.1797287653411;
+        Mon, 14 Dec 2026 14:34:13 -0800 (PST)
+Received: from FKXX2DL94F.bytedance.net ([72.29.204.230])
+        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-389f772f97asm31182257eec.28.2026.12.14.14.34.12
+        (version=TLS1_3 cipher=TLS_CHACHA20_POLY1305_SHA256 bits=256/256);
+        Mon, 14 Dec 2026 14:34:12 -0800 (PST)
+From: Yifan Feng <evanfengff@gmail.com>
+To: Namjae Jeon <linkinjeon@kernel.org>,
+	Hyunchul Lee <hyc.lee@gmail.com>
+Cc: Baolin Liu <liubaolin12138@163.com>,
+	DaeMyung Kang <charsyam@gmail.com>,
+	ntfs@lists.linux.dev,
+	linux-fsdevel@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	Yifan Feng <evanfengff@gmail.com>
+Subject: [PATCH] ntfs: apply the mount options of a remount
+Date: Mon, 14 Dec 2026 14:34:09 -0800
+Message-Id: <20261214223409.44282-1-evanfengff@gmail.com>
+X-Mailer: git-send-email 2.39.3 (Apple Git-146)
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -102,102 +100,142 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-X-MS-TrafficTypeDiagnostic: MI3PR04MB12438:EE_|GV1PR04MB10128:EE_
-X-MS-PublicTrafficType: Email
-client-request-id: d6d8ad59-1796-4dbf-9217-cafa3522fb3e
-request-id: a3c1543e-dd66-45b7-96ed-08df5a324d45
-X-MS-Office365-Filtering-Correlation-Id: a3c1543e-dd66-45b7-96ed-08df5a324d45
-X-MS-Exchange-SenderADCheck: 1
-X-MS-Exchange-AntiSpam-Relay: 0
-X-Microsoft-Antispam:
-	BCL:0;ARA:13230040|366016|23010399003|1800799024|376014|7416014|19092799006|18002099003|22082099003|10067099003|56012099006|261102123227099003|261022105027099003|261028144727099003|261026140227099003|261021135927099003|261021121427099003|261021123027099003|261009223027099003|11063799006|4143699003;
-X-Microsoft-Antispam-Message-Info:
-	MWbtgGGCjXiqxkc89V/07Eix2K4K8yw054t96Ap5JRCw4P0KIBwJpn/cbatt7HFt0izr5l6c+PIx/1Mxcpn0khEW5eKkLM5R6yS34c0cUfam9FyGIW0nI8IdwmuLq5frhZbqnbE0CTliM/vdjXxQgkdLvL3pxb//1DHpThB3Xk1OcUZ6ArjKnxpxnqTGi5d8gN+2btJy+iZpBo0Z+Md0iSMEo9aAROLr4pusqJU26n94BvFPOV3pdMPiFwtOyGdZA0y1zvZ82cFrOznydS8uA1a2NPUHnozne5hrij0L2fjyDZbZxykGIhj4gm5PluvwjuPoba/RmpepTHnSxNX6V/awlhuT56lyvwdmpYXKZKXnpa8GlO6FMRRjmklequ8YdKEkk1qNVulV7EW8KnJo8tdLM0Nr5g6AYJvq/T45EOog9bsFzcd6TUlj38xplEdZjkyDvsciooNbNr7qsY45cbQ+JSWwvd+WQ/Rby2RQZqp3UEFwmJn3VGJAssSeBCM13WQa/1PX1sljO42w45/ZD2ZsQ18LssnBBcyRkMveY3X8QWb1ih6fz2sMDWJ4ZW5ZtwE3jiW+Q33PQElX/b3aevO8hs6egHfdMBXq94EkTkDRUtV/2lwbiTRF0VRfKE69EINqmlJoF+O0kl8c+daSdv8pxMDm85onDGf3SLMe9WQ=
-X-Forefront-Antispam-Report:
-	CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:;PTR:;CAT:NONE;SFS:(13230040)(366016)(23010399003)(1800799024)(376014)(7416014)(19092799006)(18002099003)(22082099003)(10067099003)(56012099006)(261102123227099003)(261022105027099003)(261028144727099003)(261026140227099003)(261021135927099003)(261021121427099003)(261021123027099003)(261009223027099003)(11063799006)(4143699003);DIR:OUT;SFP:1101;
-X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
-X-MS-Exchange-AntiSpam-MessageData-0:
-	=?us-ascii?Q?+tgeMrp5NrY3AJeb4COPbTBb3/F4hCMiFN/rnpaOEgM+Xf47gzG6j/GPtLKa?=
- =?us-ascii?Q?3Fl1CntcVElkasZFagObuaLoTbVuDcJkYJOIRAZIbDnPGgfF4xwDuxMHr8EN?=
- =?us-ascii?Q?WxcP4Zu1iRdvcwZrxT/iDA5TTP7u69m71QU5R5tD54qupfh39JPUWUsP/DgV?=
- =?us-ascii?Q?Qr++3imPNuCUhPQ5GuccNO8ehNipkKy7nm8b+l+dFK++IlT/ueDO7zV46q4Q?=
- =?us-ascii?Q?fLrXHmsyz3SsEFuGxKM8I2w7+1P7Kua2sjd6/gdJ913+pKSF78AiwskIlVAE?=
- =?us-ascii?Q?7up6xJkCoEwd6vRkqXj2whEFpsp/DAtAGfGSfxSPMVpxAzQZJ3hi/J/hakLg?=
- =?us-ascii?Q?Vd8pbMC6IR+jKR8PTN+Foh+SvMM8C+fky79XSFZ3VNB/4hOvWhBdrmIsJ4o3?=
- =?us-ascii?Q?VI8mncnY6wiAWe0VT9Rmos52oF6IKoBD916+1K7nPL/IuhwSt7ozv/gW0m9o?=
- =?us-ascii?Q?xEsYyj6ERZzwFQWlqSRCRXCKzBw0HWvJoXrqVzF6356yf9Jfuyp1zcNeEo9b?=
- =?us-ascii?Q?07k3ZUnbeiYHuv0SOAtHgkSAHwtziQab+dtEon6tyIZZ5WNzaF1Ez3pXQu4K?=
- =?us-ascii?Q?uRZYi5wodQ97BMOfKQ6hlGOPSPNHTFn58a+ac4kWvvCMWp/+/eHx/nReMLss?=
- =?us-ascii?Q?VfIJlbQxcquzdawsVyP9YtcYp2XV/jrw8Y4/HdynKytpM+52TZNg4V4Gi7wK?=
- =?us-ascii?Q?YE9+7QqimGHijcu+aXTV0rJy/zk26AsXQOLgiDE90fweMzMu8JMYmsixLG4d?=
- =?us-ascii?Q?T+jrpdqlSUCTE/VdzTM0S3TRDBBxhcdq+05OICeXjM2kvKYofsfvpbas3gn/?=
- =?us-ascii?Q?5LNh+EZ/hKS2mqmwQS4m1vr9BskzJkkDYKJlu4jMce+KzglagQuEG95y/FlN?=
- =?us-ascii?Q?s7KXl13n3xQdLrwis2l7RmFbHPw1rHUxz+JH3yMr4RiZ63T9hU/e7BOTM/EJ?=
- =?us-ascii?Q?Sy0vp0zbBSRPRANqUPyOhb6dJCt2HNGl7IBEo0cMhOoJUnR0JRLrVCLMUTTR?=
- =?us-ascii?Q?HU9yH/g/ZUMdvQuUKtFTRmdUHtC0ctJaZCcKjHRUbR3TEQQ6szpcS2GEFKn7?=
- =?us-ascii?Q?ludeq0736qYgm5x+E1JcFWLeWOw3ZG/728rO47ZcNRMr75AByNJCQPLv+Qn9?=
- =?us-ascii?Q?0USWkK/QVRXwHzeldtPhxQ+KCxfNTJV4PG91P9V/eaumtrfCRVuLBU8oR3MR?=
- =?us-ascii?Q?XOhoNra9CKzdgBMhzQa/N8ww6E9t6h8xHW68x+8oPCyO8/mAgcRioRTA+FUo?=
- =?us-ascii?Q?Zm9bpQcqATyP85ZMJ2x8Bgfwzjx4ApvwTEIkal7bTYGxYdaCeC6hU2DX4cCh?=
- =?us-ascii?Q?4Qp5iYa8J2BGD7neRVkJ5qrhhhFaD1sakJsqiLplybVAY75kS42uvQO7CN9T?=
- =?us-ascii?Q?AWwjWrgMnEJcr1uf8u/uuvY9JqO36nyHJrnUWFcsWI28XN8U8VQksuy9VGrR?=
- =?us-ascii?Q?zBigNOrX7R8ufOVZuLOwLw01pWLM0HCzWTe5lp3pZb8/nVCFceQtMrNCowrW?=
- =?us-ascii?Q?3O+Ks/upQf0tI4OzKzzAnERgNvWQ5Db+udwftyxIAj9qTbAA8SWBNIyAwaGZ?=
- =?us-ascii?Q?OSNDXlqu/smdzOzhX/8FJU1AHGIK9m8FSwLMCYtg/llMiuyBDhpMXRe81m7t?=
- =?us-ascii?Q?QWEaaa35gULGLaTrj8DgsxtXsFlBajXzcfkgIuhxSHc7nsGuG/i6QRVLMNsw?=
- =?us-ascii?Q?uRf19QkC7IGG+YkV5sGakFGOQCfslbz72PS+01MhnorTMhWfuXTsOIID6d1e?=
- =?us-ascii?Q?PToKg2YPqcFxsHrUXKQfC3HikBUquS02Hc1z34xmVQqd/+MeaHDR?=
-X-OriginatorOrg: oss.nxp.com
-X-MS-Exchange-CrossTenant-Network-Message-Id: a3c1543e-dd66-45b7-96ed-08df5a324d45
-X-MS-Exchange-CrossTenant-AuthSource: MI3PR04MB12438.eurprd04.prod.outlook.com
-X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 14 Dec 2026 22:33:40.1697
- (UTC)
-X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
-X-MS-Exchange-CrossTenant-Id: 686ea1d3-bc2b-4c6f-a92c-d99c5c301635
-X-MS-Exchange-CrossTenant-MailboxType: HOSTED
-X-MS-Exchange-CrossTenant-UserPrincipalName: 5k6QAHmEyO+5ghOW6fvK9bluTOYFD04kcILzJnwsT4NmDsRxTPQQyiFl2DAukrVnuQ0/4RoQU+fmGyK4DR8g4UWcLuSHdjU6pkbkrhfx2Fqt35CqsYg0jRjXX6MIF+lM
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: GV1PR04MB10128
+Content-Transfer-Encoding: 8bit
 
-On Fri, Dec 11, 2026 at 12:13:07AM +0300, Nickolay Goppen wrote:
-> Switch the qpic NAND driver from the generic DMA_PREP_CMD flag to
-> BAM_DMA_PREP_CMD, the driver-private flag bam_dma defines for its
-> control words.  The flag is passed through dmaengine_prep_slave_sg()
-> unchanged and is interpreted by the bam_dma driver only.
->
-> No functional change.
->
-> Signed-off-by: Nickolay Goppen <setotau@mainlining.org>
-> ---
+A remount parses its options into a new struct ntfs_volume, which
+ntfs_reconfigure() never reads.  So a remount accepts every option and
+applies none of them:
 
-Reviewed-by: Frank Li <Frank.Li@nxp.com>
+  # mount -t ntfs /dev/vda /mnt
+  # mount -o remount,uid=1000,windows_names /dev/vda /mnt
+  # grep -c 'uid=1000.*windows_names' /proc/mounts
+  0
+  # touch /mnt/PRN
+  # ls /mnt
+  PRN
 
->  drivers/mtd/nand/qpic_common.c | 4 ++--
->  1 file changed, 2 insertions(+), 2 deletions(-)
->
-> diff --git a/drivers/mtd/nand/qpic_common.c b/drivers/mtd/nand/qpic_common.c
-> index e97043b866d2..c7f02fbc6bfa 100644
-> --- a/drivers/mtd/nand/qpic_common.c
-> +++ b/drivers/mtd/nand/qpic_common.c
-> @@ -279,7 +279,7 @@ int qcom_prep_bam_dma_desc_cmd(struct qcom_nand_controller *nandc, bool read,
->
->  		if (flags & NAND_BAM_NWD) {
->  			ret = qcom_prepare_bam_async_desc(nandc, nandc->cmd_chan,
-> -							  DMA_PREP_FENCE | DMA_PREP_CMD);
-> +							  DMA_PREP_FENCE | BAM_DMA_PREP_CMD);
->  			if (ret)
->  				return ret;
->  		}
-> @@ -574,7 +574,7 @@ int qcom_submit_descs(struct qcom_nand_controller *nandc)
->
->  		if (bam_txn->cmd_sgl_pos > bam_txn->cmd_sgl_start) {
->  			ret = qcom_prepare_bam_async_desc(nandc, nandc->cmd_chan,
-> -							  DMA_PREP_CMD);
-> +							  BAM_DMA_PREP_CMD);
->  			if (ret)
->  				goto err_unmap_free_desc;
->  		}
->
-> --
-> 2.56.1
->
+Start the context of a remount from the options of the mounted volume
+and copy the parsed options to the volume at the end of
+ntfs_reconfigure().  uid, gid and the masks then apply to the inodes
+that are read after the remount.
+
+The character set and the case sensitivity cannot change while the
+volume is mounted.  Accept them with the value in use, which mount(8)
+passes on every remount, and refuse another value, as
+streams_interface and mft_zone_multiplier do.
+
+Fixes: 6251f0b0de7d ("ntfs: update super block operations")
+Signed-off-by: Yifan Feng <evanfengff@gmail.com>
+---
+On ntfs-next (b327e561ac1e). Tested in QEMU (arm64) on a volume made by
+mkntfs. Before: of 62 option cases, 40 were accepted by a remount and
+not applied. After: the options are applied, shown in /proc/mounts and
+take effect (owner and mode of a file without stored Linux metadata,
+system files in listings, the windows_names check, discards on
+truncate, allocation of holes, setfacl after remount,acl); 6 cases are
+refused on purpose (iocharset, nocase, streams_interface). A remount
+without options and "mount -o remount,ro <dir>", which passes all
+printed options, keep every option. A refused remount changes nothing.
+Remounts in a loop while three processes use the volume, and all of
+the above on a kernel with KASAN and lockdep: no report.
+Inodes that are in memory, the root directory among them, keep their
+owner and mode until they are read again; ntfs3 behaves the same way.
+Found and written with the help of an AI coding assistant.
+
+ fs/ntfs/super.c | 50 +++++++++++++++++++++++++++++++++++++++++++++++++
+ 1 file changed, 50 insertions(+)
+
+diff --git a/fs/ntfs/super.c b/fs/ntfs/super.c
+index c091825e2c70..dd0bb7fcc3ef 100644
+--- a/fs/ntfs/super.c
++++ b/fs/ntfs/super.c
+@@ -168,6 +168,14 @@ static int ntfs_parse_param(struct fs_context *fc, struct fs_parameter *param)
+ 		break;
+ 	case Opt_nls:
+ 	case Opt_charset:
++		if (fc->purpose == FS_CONTEXT_FOR_RECONFIGURE) {
++			if (!strcmp(param->string,
++				    NTFS_SB(fc->root->d_sb)->nls_map->charset))
++				break;
++			ntfs_warning(fc->root->d_sb,
++				     "Cannot change iocharset on remount.");
++			return -EINVAL;
++		}
+ 		if (vol->nls_map)
+ 			unload_nls(vol->nls_map);
+ 		vol->nls_map = load_nls(param->string);
+@@ -295,6 +303,30 @@ static int ntfs_parse_param(struct fs_context *fc, struct fs_parameter *param)
+ 	return 0;
+ }
+ 
++static const unsigned int ntfs_option_flags[] = {
++	NV_ShowSystemFiles, NV_CaseSensitive, NV_SysImmutable,
++	NV_ShowHiddenFiles, NV_HideDotFiles, NV_CheckWindowsNames, NV_Discard,
++	NV_DisableSparse, NV_NativeSymlinkRel, NV_SymlinkNative,
++	NV_StreamsWindows,
++};
++
++static void ntfs_copy_options(struct ntfs_volume *to,
++			      const struct ntfs_volume *from)
++{
++	int i;
++
++	to->uid = from->uid;
++	to->gid = from->gid;
++	to->fmask = from->fmask;
++	to->dmask = from->dmask;
++	to->on_errors = from->on_errors;
++	to->mft_zone_multiplier = from->mft_zone_multiplier;
++	to->preallocated_size = from->preallocated_size;
++	for (i = 0; i < ARRAY_SIZE(ntfs_option_flags); i++)
++		assign_bit(ntfs_option_flags[i], &to->flags,
++			   test_bit(ntfs_option_flags[i], &from->flags));
++}
++
+ static int ntfs_sync_volume_dirty_state(struct ntfs_volume *vol);
+ 
+ static int ntfs_reconfigure(struct fs_context *fc)
+@@ -305,6 +337,11 @@ static int ntfs_reconfigure(struct fs_context *fc)
+ 
+ 	ntfs_debug("Entering with remount");
+ 
++	if (NVolCaseSensitive(fc->s_fs_info) != NVolCaseSensitive(vol)) {
++		ntfs_warning(sb, "Cannot change case sensitivity on remount.");
++		return -EINVAL;
++	}
++
+ 	err = sync_filesystem(sb);
+ 	if (err) {
+ 		ntfs_warning(sb, "Failed to sync the filesystem.");
+@@ -415,6 +452,17 @@ static int ntfs_reconfigure(struct fs_context *fc)
+ 		}
+ 	}
+ 
++	ntfs_copy_options(vol, fc->s_fs_info);
++	if (fc->sb_flags & SB_POSIXACL)
++		sb->s_flags |= SB_POSIXACL;
++	if (NVolDisableSparse(vol))
++		vol->preallocated_size = 0;
++	if (NVolDiscard(vol) && !bdev_max_discard_sectors(sb->s_bdev)) {
++		ntfs_warning(sb,
++			"Discard requested but device does not support discard.  Discard disabled.");
++		NVolClearDiscard(vol);
++	}
++
+ 	ntfs_debug("Done.");
+ 	return 0;
+ }
+@@ -3008,6 +3056,8 @@ static int ntfs_init_fs_context(struct fs_context *fc)
+ 
+ 	NVolSetShowHiddenFiles(vol);
+ 	NVolSetCaseSensitive(vol);
++	if (fc->purpose == FS_CONTEXT_FOR_RECONFIGURE)
++		ntfs_copy_options(vol, NTFS_SB(fc->root->d_sb));
+ 	init_rwsem(&vol->mftbmp_lock);
+ 	init_rwsem(&vol->lcnbmp_lock);
+ 	mutex_init(&vol->volume_label_lock);
+
+base-commit: b327e561ac1e6a63d6a718ea05534089d68a1534
+-- 
+2.39.3 (Apple Git-146)
+
