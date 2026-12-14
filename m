@@ -1,79 +1,73 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797282166;
-	b=wToGqEl5ZapFmsq53J0IrF7/KdizRyF2DV8GBWrEK3qOPDO5wjUbWAPDmnWrBoStujvT
-	 fkA601/xj08KuM9C+pTvXkbbvecvKXHPrtu1rqBvoqzpAzQtbWxiz+h3+11v4NU1/7p9S
-	 H89Ni0MQ1tTt7F1FFvlz39hHeyrD4IBUodQHUh/4RlsD1y5q4h8qLa+Eiwrcxyrd7ZFuw
-	 tu/o3p2BPZ+wqOZpmQShTsSIgEFplh/pXGZk/5CW/NutftJRY4dfVHoMn+fib6Lm1koSe
-	 L0oM+rUE/bWJex/c64hiKVak7mciKy162TJOc6N67oicqMV+LWmcJcK5WKUDgtcnRmw==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797282166;
-	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
-	 Content-Type:Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=0HjA7QuIMzngMc3OyHM3N+5TU8es7wojG3mSq/Hf1QE=;
-	b=ofpGmvMxk+MllCm8MnPrAUZ5PaYNSk1WnOwmmHd5DmID/1Km1ij8fvjp9PnNqdrJt3cr
-	 /rr5nEtUR2vOjAsIocMBZnCVaAV6UNdiwKBXGUbHUhBLBaPKo5YVwDwtRq5h5RWPRT7Dk
-	 35e6dp/MeNbjye/tMshjkFmKeyYMEs1NtbXz2kftZQK4UD+aFWJbnzy1dDAUesxdmwJ0h
-	 cEddmhnSLhZ2VKE/49KcAj+MmwFcaQlnay0QR0zcKV+3sAsYtUQ0ivrht3NRCULpo094A
-	 sokVRID+PpCw3mU7FISSZMu9fu+OcpOftBKi68HAunHK9uJnn5aREafAtDlBV2aI79Q==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=XtqedDcq;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1797282369;
+	b=qh2Xu6+kePUcuMTetwut+z+zUYzrmL0XNxVMWn/LdJZClcnivkKAioyYAavyxY/S0GvX
+	 DaF3baXmvTW2GD0FDi6izac1eWqu5DliU4+Dvce0IFr5cmqscJLqx7W0dymJFL8NKZ4mk
+	 uAoeprMvjpdzGzZgjN+FmodKYBjfiMl01SkLnSNRy6MH84MWHXrEcJyZzCT7239DBiV8g
+	 i61E0RQWzURhR1Z6a0vngTwTz5fEOgcxiRafN87ZjBg8DDckaoEm7l3Gi+EtJ48G75+5I
+	 xRitZDbQ+i509nAVWg1svS30srXL6V3e5RTJz4ctBBFpL9keVl25ZaoMmXv4GCssBAA==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797282369;
+	h=Received:DKIM-Signature:Received:Received:X-ME-Sender:
+	 X-ME-Proxy-Cause:X-ME-Proxy:Feedback-ID:Received:X-Mailer:
+	 MIME-Version:X-ThreadId:Date:From:To:Cc:Message-Id:In-Reply-To:
+	 References:Subject:Content-Type:Content-Transfer-Encoding;
+	bh=3lp/k8lYkZ2tvhBuPc324D6OSnBYilf1cVopyNqOpvY=;
+	b=mLDAZco5l//2PyKcf+j8obg2ED/dXu98NsmnBEQEkq8JdRQFNLyw9lZbGMoKGCCl0IqD
+	 zKOzPHZafkkD9yyWfJhVniz5ssbMQ+KU0rtRRewsc2FAgy2WwpB3PalKEcGGJcnUa38fp
+	 wga7wvjtB76locbEEpHVkT/1Jp4CmoqLOOJvwewKtp6LgB/3g8GOqo1R53waS7mjBd3X3
+	 ZgXtgv9FuTggiphlVO77RlXuBe655CNEh9YQIhVFR3eRvSdZFRHs9Tpb+llr2F12Ib+fx
+	 Yw/GGsn/oxwh2GvUPAOyEW/mjPw1o0a4dqBK7Z4he3NForWeEjwWUVDIPbCllbQVkXQ==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="f/nZ2ecZ";
+	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DDA4E606A31F;
-	Mon, 14 Dec 2026 21:02:46 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DC858606A31D
+	for <linux-kernel@vger.kernel.org>; Mon, 14 Dec 2026 21:06:09 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=XtqedDcq
-Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
-ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1797282166;
-	b=WZ4cgICtYCFQXrr/SgFT1cckzxBrPdw9TX5TMkv6Koj9rKRzBAGutXfId6GXZpKevVMu
-	 Oyp7mHbYlVu0cLPGl4d6bMexMNlm5C+k1hWlCZuikEoKax/STCAAUP/9PBe54hQTFECzx
-	 pNodAMPPkhAarOfI1bbCr6ojZ5hSPWWu7u0NhzogYHzsL05xnX8Ezv9aqyo3Dr/ZKDLBb
-	 RmjMM2l/2Y8HY/bf+ncukTkURrHT8uWrocZHi0dSDSWtTbsMBXnvBUFsFDpJTxVjFeS+X
-	 Errf6m+MhciBOi/RpJPRXz0spGB1/w6G/QLqCflol6Hx3qqQReKDmEhEbin88IFj03A==
-ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1797282166;
-	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
-	 Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=0HjA7QuIMzngMc3OyHM3N+5TU8es7wojG3mSq/Hf1QE=;
-	b=fwogY9JwCiwDZaQZcH+JjjhwARQnhCILftaZ+8/TWYotQ2tnLEV8gBmp4sCAj5PvnyBH
-	 mfpTuTAYsTJsZEuFwLzk3UZ6nujz5QuItPgGR6o26woA+rAVmbbHMuSmBAPVxCsMFYEJS
-	 8MirkGfehIlo1GZg0BDGGCALgHDfQnfaQk5PJbvZGKUmeNSDpZ+GuEVt3YxffHNKYroHQ
-	 YZRrIugH1RoJvffE4YeOOGBpVFZ8Ztl0FuBjnIYIyHEarcGoNE43rK1ZBS2JmlRjZEjIu
-	 HiBRW0EkF20BnzFkqzGNWzCrMUPhxHCQMGFCI91BMU0NEMBP5VK3U6U6BGTKAFTeccg==
-ARC-Authentication-Results: i=1; smtp.kernel.org; 
-	arc=none smtp.remote-ip=100.80.115.77
-Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
-	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id DE0071F00936;
-	Mon, 14 Dec 2026 21:02:45 +0000 (UTC)
+	dkim=pass (2048-bit key, unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=f/nZ2ecZ
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id B73181F01564;
+	Mon, 14 Dec 2026 21:06:08 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797282166;
-	bh=0HjA7QuIMzngMc3OyHM3N+5TU8es7wojG3mSq/Hf1QE=;
-	h=From:Date:Subject:To:Cc:Reply-To;
-	b=XtqedDcqt/Y8ONihocK57eZfBPQy5GrHsLHv8wyjV7AG2W/G8tE/C1PlAZtG9ccEQ
-	 Pz3MFuyu3hCfn4uPGeT4jZxdAdZDySerhLtWWgE7/V8QR/jwPZVLAy45shOjHgSs+L
-	 3c6DIjyBKy7+o4VMb1Ad8Pco+2zlOljHjGPkLG7/98fNcRaxphWTYaFJPuUxQSvW3B
-	 nE/IzHPGSS84yKEDA2wQn9r4g0DtutxSbMWG/N4BYYJlqONsr8e8rmsdIn57buTCKL
-	 ZAYrVlNnGKesC7uzOTCbASbh4/gfg9RXS8WsNR3Nbs4ej7Ukg48aSJt76CFV9RT7Jx
-	 0fVo5/xO75aLw==
-Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id 3E5D553D1D;
-	Mon, 14 Dec 2026 21:02:45 +0000 (UTC)
-From: Zijie Zhao via B4 Relay <devnull+zzjas98.gmail.com@kernel.org>
-Date: Mon, 14 Dec 2026 15:02:45 -0600
-Subject: [PATCH] media: meson-ge2d: Limit bytesperline to avoid sizeimage
- overflow
+	s=k20260515; t=1797282369;
+	bh=3lp/k8lYkZ2tvhBuPc324D6OSnBYilf1cVopyNqOpvY=;
+	h=Date:From:To:Cc:In-Reply-To:References:Subject;
+	b=f/nZ2ecZACcowJmQbkOBTfJ/LucCnMibyvAexPCucsskrssB1ZGMfau07exZH9vGN
+	 60bCktGxzbj+QeGZn5SYtb8BCHfSf2A8HiZ/5UUow1rM0nSwP3G5aBVDMvwaLJLe0c
+	 GZMcoUCpT6DSxmi0DYHRx3zbtG8wy8xeD9rCzDFUCjzwSwirmlpdOBlpg614+7a6Ie
+	 N8nggKwhlJEXlgI1OfB/uSLs80Vmrj4ICJ8xZqfMK6QMEGNhDlYYEx/lbHN/mV2dY2
+	 gcpeeQK+ErQN8v2apSq+E2L4OqlnRPTmX3+hYAdM7GkjOLviR5ZR62rLGPVrTBToTb
+	 O9Ppy8918GeAw==
+Received: from ams-compute-02.internal (ams-compute-02.internal [10.64.2.62])
+	by mailfauth.ams.internal (Postfix) with ESMTP id 191A7198003A;
+	Mon, 14 Dec 2026 16:06:07 -0500 (EST)
+Received: from ams-imap-11 ([10.64.2.31])
+  by ams-compute-02.internal (MEProxy); Mon, 14 Dec 2026 16:06:07 -0500
+X-ME-Sender: <xms:O1oga690qquE4AidHVYP4lI7LOy7zzr7Seeh30S4YKlh132GM4QCdQ>
+    <xme:O1oga1i8S2v06K_7oln5YUx8Hqx-pvOPSNhxkejXrUkWsQjxb14RS-BvJrJcQJJMg
+    6GJQS5qXqTdA24haHrwNOJ9eLXJvHsNneHTOmrUJjLMLe8rBpzCtkrS>
+X-ME-Proxy-Cause: dmFkZTEmjNR7TrVRmt4jaJtEgxofu1bsn3XAKV5w7oy8Of+eAHu5mWNVt8M0nNWhA72gh3
+    1vgath4cfbkSrHXZU8OYGaXI9/QJa3zxMXRqXUKEzNd/jj6d8Pp5wRVV/k5P8gKAAQJWYr
+    XaOsoIlLB8Ke7+6OO9YBe0E5ez7k5iGBRX0t5D1ThiRqWkKRzB6CxpXX7rntmENIISlnsa
+    cGD606MxzbqC/MgZukmc2YT0PwuylpcHAeb1CZN4g8RcEsjn8pPeks1ONsd+3IcFflyb2s
+    S8bPUMUsImdfoswfIIMVAi4/lMt4UqzCV20jAvmS/vAYhQIwdbrvug+2Bpl/exu2bKetZr
+    4huMx86VAutqgWVOYQyLXoIVxjkogutvu3WkBsn/ppqr89ao8qeEPx2qEfh4B9EugYRxqx
+    q9XNzo5XZ/pazvXQN/vP+PipzJjiIwSLTFLWnfv6c3OhObkvF3/EIa97c7ym9dxdnHoAtK
+    kbEaXxCbBR3U3Im2K1vxdcA2FLAuKjCYVWUm+4jMyDuJ6bbRN8hO/foRi7sde2znK2iLjd
+    H+R/Fa8MRrnoNkIdbKI9qAz2CTaLhY+uMZkdyTmubLPTqP22sgMQVmhiMI8gmvooZlS8xX
+    Tilg3mq1oin4J8UBAA+tWi6YEsXUobhwW6iuwnzbUq7rRDGKPh6WOdIWUwFA
+X-ME-Proxy: <xmx:P1oga5m0_7fLlklwMkMHiHe7irGaHjDdXc29YptO8hW4YnCnNNMxGg>
+    <xmx:P1oga8wRJEPljs2WPWcfzN1pKWSAmmueiLcgw-grvNCYgdvkhaKlTg>
+    <xmx:P1oga23lDmT2fxw-kIdMFc93QUsjychWJyn3iC7ftuCWpmVzp4M3-g>
+    <xmx:P1ogawD71hd_Wq5cuC3pNWuu3ncbUIrmFcCtnU9ggr8O6Za-KnhFVw>
+    <xmx:P1ogaz8x-mFAgTyz0WQbD7djbisy3MbjbU3j3yc9hDKubzy7RekSqKHw>
+Feedback-ID: ice86485a:Fastmail
+Received: by mailuser.ams.internal (Postfix, from userid 501)
+	id BB209F80093; Mon, 14 Dec 2026 16:06:03 -0500 (EST)
+X-Mailer: MessagingEngine.com Webmail Interface
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -83,126 +77,88 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261214-kbug-l2265-v1-1-0f12a5c627a2@gmail.com>
-X-B4-Tracking: v=1; b=H4sIAHRZIGsC/6tWKk4tykwtVrJSqFYqSi3LLM7MzwNyDHUUlJIzE
- vPSU3UzU4B8JSMDIzNDI0MT3eyk0nTdHCMjM1PdlNRkQ2NzQwtLI6NEJaCGgqLUtMwKsGHRsRB
- +cWlSVmpyCcgEpdpaAAtwpaxuAAAA
-X-Change-ID: 20261214-kbug-l2265-dec13718922a
-To: Neil Armstrong <neil.armstrong@linaro.org>, 
- Mauro Carvalho Chehab <mchehab@kernel.org>
-Cc: Hans Verkuil <hverkuil@kernel.org>, Kevin Hilman <khilman@baylibre.com>, 
- Jerome Brunet <jbrunet@baylibre.com>, 
- Martin Blumenstingl <martin.blumenstingl@googlemail.com>, 
- linux-media@vger.kernel.org, linux-amlogic@lists.infradead.org, 
- linux-arm-kernel@lists.infradead.org, linux-kernel@vger.kernel.org, 
- stable@vger.kernel.org, Zijie Zhao <zzjas98@gmail.com>
-X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1797282165; l=3518;
- i=zzjas98@gmail.com; s=20261209; h=from:subject:message-id;
- bh=B1IqG7sCcuZZA7IueEe7054uNJEqlK+3R1+cR5pi90k=;
- b=r3WN+iUuXCT/QVmtpxSU7QBVCpzgCesFBrgeypia9vQeqhFdvUNnYOTpcsE/LXpFVn4u3DBqJ
- E/lu0LBYoDNB2V7OkXzu05DZ6ykEd5tvX2fjfgx2qQPA7g3BAm0HOxP
-X-Developer-Key: i=zzjas98@gmail.com; a=ed25519;
- pk=HjBxYGLAafapgD/ZkFAPuZPQft4Em3KsG+24pbfhdm4=
-X-Endpoint-Received: by B4 Relay for zzjas98@gmail.com/20261209 with
- auth_id=1816
-X-Original-From: Zijie Zhao <zzjas98@gmail.com>
-Reply-To: zzjas98@gmail.com
+X-ThreadId: AiPFGCIMIPrJ
+Date: Mon, 14 Dec 2026 22:05:43 +0100
+From: "Ard Biesheuvel" <ardb@kernel.org>
+To: "Josh Poimboeuf" <jpoimboe@kernel.org>
+Cc: x86@kernel.org, "Jason A . Donenfeld" <Jason@zx2c4.com>,
+ "Eric Biggers" <ebiggers@kernel.org>, linux-kernel@vger.kernel.org,
+ live-patching@vger.kernel.org, "Peter Zijlstra" <peterz@infradead.org>,
+ "Joe Lawrence" <joe.lawrence@redhat.com>, "Song Liu" <song@kernel.org>,
+ "Catalin Marinas" <catalin.marinas@arm.com>, "Will Deacon" <will@kernel.org>,
+ linux-arm-kernel@lists.infradead.org, "Mark Rutland" <mark.rutland@arm.com>,
+ "Nathan Chancellor" <nathan@kernel.org>, "Nicolas Schier" <nsc@kernel.org>,
+ "Herbert Xu" <herbert@gondor.apana.org.au>,
+ "Miroslav Benes" <mbenes@suse.cz>, "Petr Mladek" <pmladek@suse.com>
+Message-Id: <d2b3a383-4a9e-4258-be9a-19e8fb3443f4@app.fastmail.com>
+In-Reply-To: <ayBGqsQXvSn9X1B_@jpoimboe>
+References: <cover.1797232818.git.jpoimboe@kernel.org>
+ <3485a8b7230a5d23eb51d1c3884085161be1be80.1797232818.git.jpoimboe@kernel.org>
+ <5e4da3da-62f8-40db-9995-a54c28217795@app.fastmail.com>
+ <ayBGqsQXvSn9X1B_@jpoimboe>
+Subject: Re: [PATCH v5 09/22] crypto: arm64: Move data to .rodata
+Content-Type: text/plain
 Content-Transfer-Encoding: 7bit
 
-From: Zijie Zhao <zzjas98@gmail.com>
-
-TRY_FMT/S_FMT accept any bytesperline from user space and compute
-sizeimage as height * bytesperline in 32 bits. With a large stride the
-product wraps, so the vb2 plane is allocated much smaller than the area
-described by the stride and height programmed into the GE2D, which then
-reads or writes past the end of the buffer.
-
-Limit bytesperline on both queues to what the stride register can hold
-and to the largest value whose product with the height fits sizeimage,
-and round it up to the 8 byte unit the stride is programmed in.
-
-Found by a static analysis tool.
-
-Fixes: 59a635327ca7 ("media: meson: Add M2M driver for the Amlogic GE2D Accelerator Unit")
-Cc: stable@vger.kernel.org
-Signed-off-by: Zijie Zhao <zzjas98@gmail.com>
----
-The fix and the changelog were drafted with AI assistance (Claude Code,
-with a second review by OpenAI Codex), then reviewed by the submitter.
-
-Testing:
-- Compile-tested on x86_64 (allmodconfig, W=1):
-  drivers/media/platform/amlogic/meson-ge2d/ge2d.o; no new warnings.
-- checkpatch.pl --strict: no errors or warnings.
----
- drivers/media/platform/amlogic/meson-ge2d/ge2d.c | 24 ++++++++++++++++++++----
- 1 file changed, 20 insertions(+), 4 deletions(-)
-
-diff --git a/drivers/media/platform/amlogic/meson-ge2d/ge2d.c b/drivers/media/platform/amlogic/meson-ge2d/ge2d.c
-index c5dc03905ce0..efbfbf3d00f9 100644
---- a/drivers/media/platform/amlogic/meson-ge2d/ge2d.c
-+++ b/drivers/media/platform/amlogic/meson-ge2d/ge2d.c
-@@ -35,6 +35,7 @@
- 
- #define MAX_WIDTH	8191
- #define MAX_HEIGHT	8191
-+#define MAX_STRIDE	(FIELD_MAX(GE2D_STRIDE_SIZE) * 8)
- 
- /*
-  * Missing features:
-@@ -560,6 +561,20 @@ static int vidioc_s_selection(struct file *file, void *priv,
- 	return ret;
- }
- 
-+/*
-+ * The stride is programmed in units of 8 bytes and sizeimage must be able to
-+ * hold height lines of it.
-+ */
-+static u32 ge2d_stride(u32 stride, const struct ge2d_fmt *fmt, u32 width,
-+		       u32 height)
-+{
-+	u32 min_stride = ALIGN((width * fmt->depth) >> 3, 8);
-+	u32 max_stride = round_down(min(MAX_STRIDE, U32_MAX / max(height, 1U)),
-+				    8);
-+
-+	return ALIGN(clamp(stride, min_stride, max_stride), 8);
-+}
-+
- static void vidioc_setup_cap_fmt(struct ge2d_ctx *ctx, struct v4l2_pix_format *f)
- {
- 	struct ge2d_frame *frm_out = get_frame(ctx, V4L2_BUF_TYPE_VIDEO_OUTPUT);
-@@ -582,8 +597,8 @@ static int vidioc_try_fmt_cap(struct file *file, void *priv, struct v4l2_format
- 
- 	fmt_cap.pixelformat = fmt->fourcc;
- 
--	fmt_cap.bytesperline = max(f->fmt.pix.bytesperline,
--				   ALIGN((fmt_cap.width * fmt->depth) >> 3, 8));
-+	fmt_cap.bytesperline = ge2d_stride(f->fmt.pix.bytesperline, fmt,
-+					   fmt_cap.width, fmt_cap.height);
- 
- 	fmt_cap.sizeimage = max(f->fmt.pix.sizeimage,
- 				fmt_cap.height * fmt_cap.bytesperline);
-@@ -654,8 +669,9 @@ static int vidioc_try_fmt_out(struct file *file, void *priv, struct v4l2_format
- 	if (f->fmt.pix.height > MAX_HEIGHT)
- 		f->fmt.pix.height = MAX_HEIGHT;
- 
--	f->fmt.pix.bytesperline = max(f->fmt.pix.bytesperline,
--				      ALIGN((f->fmt.pix.width * fmt->depth) >> 3, 8));
-+	f->fmt.pix.bytesperline = ge2d_stride(f->fmt.pix.bytesperline, fmt,
-+					      f->fmt.pix.width,
-+					      f->fmt.pix.height);
- 
- 	f->fmt.pix.sizeimage = max(f->fmt.pix.sizeimage,
- 				   f->fmt.pix.height * f->fmt.pix.bytesperline);
-
----
-base-commit: 8fd1cd28e9f96e85d2381a046ba2519dbd46c606
-change-id: 20261214-kbug-l2265-dec13718922a
-
-Best regards,
---  
-Zijie Zhao <zzjas98@gmail.com>
 
 
+On Mon, 14 Dec 2026, at 21:50, Josh Poimboeuf wrote:
+> On Mon, Dec 14, 2026 at 01:14:45PM +0100, Ard Biesheuvel wrote:
+>> (cc the other libcrypto co-maintainers)
+>> 
+>> Full thread for this patch starts at
+>> 3485a8b7230a5d23eb51d1c3884085161be1be80.1797232818.git.jpoimboe@kernel.org
+>> 
+>> On Mon, 14 Dec 2026, at 08:28, Josh Poimboeuf wrote:
+>> > Data embedded in .text pollutes i-cache and confuses objtool and other
+>> > tools that try to disassemble it.  Move it to .rodata.
+>> >
+>> 
+>> I agree with the patch in principle but this justification is bogus.
+>> 
+>> The data object in question is 64-byte aligned, so it never shares an
+>> I-cache line with actual code.
+>> 
+>> As Peter also noted, the ELF psABI for AArch64 defines mapping symbols
+>> that mark code and data regions in executable sections. Teaching
+>> objtool to parse those seems like a more future proof approach here,
+>
+> In fact, patch 15 already does that (so technically this one isn't
+> needed I believe)
+>
+
+We'd still need to update this code to actually emit the mapping
+symbols, no?
+
+>> rather than tweaking the code to placate the tool (which is something
+>> we should really stop doing imho).
+>
+> This was not "placating the tool", this was intended to improve the code
+> (bogus as the justification may have been).
+>
+
+Fair enough.
+
+>> However, I do agree that explicitly putting data in a code section
+>> like this driver does is something that should be avoided, for the
+>> mere reason that it does not *need* to be there (and who knows
+>> which instructions those SHA constants disassemble to).
+>> 
+>> As Will points out, touching the perlasm we incorporate from
+>> OpenSSL/Cryptogams is best avoided in general, but there is prior
+>> art for tweaks such as this one, so I don't think that is a
+>> showstopper here.
+>> 
+>> Given that this code is incorporated into the same module that
+>> carries the generic fallback (since the SHA-2 instructions are
+>> optional in the architecture), we might just as well replace
+>> those references with sha256_K[]/sha512_K[] (assuming Eric is on
+>> board with that) and move the #ifndef __KERNEL__ to the module's
+>> own tables are omitted from the build.
+>
+> This code expects the data to be NULL-terminated, so unless we tweak the
+> perlasm algorithms, we'd need to change sha256_K[] and sha512_K[] to be
+> NULL-terminated (which should be fine AFAICT).
+>
+
+I'd completely missed that, tbh.
