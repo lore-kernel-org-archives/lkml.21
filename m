@@ -1,49 +1,62 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=217.140.110.172
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.127.230.113
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797252534;
-	b=C1ybYywIRKsMg8ul09Y+OaHMv0B2fJ/UmvDjxVYot5ASh6yE0mKSOVcErhM2ot4gWkVV
-	 Zqicw/AJ67SXLPEo9wOB2a/ZsSSXMuZ52N2c7odJC2elVsn32mNOV4Lb7OaFsJycBsqoC
-	 Ll4QIgqo904GKU2XIBOlg0+mUNYVWcrERI78Tiai/H+gwbQQzQ/h33TMdDYtdieE0QYwB
-	 c0TLSJaELBz/NesMBs5wnJSXZqgP8tOi9KtZSWi1P1jqoIPuquNisn8ZsihILrvN88CL6
-	 bib1e2QwmV74zva3dGXhG6JXj9ZPN5N9ZVQqQKYcVwJU9S8YEV3edygCTsOZL+Dysmw==
+	t=1797252557;
+	b=bpdxcAxYXCu8+flJv7vC0xm2XvtRw/cMWpKBXkYGCIQI7rjaty3lca2nfvH3T8B52U69
+	 pfwTp5xLPTQPg6C0xFQZkVuSN9RctDVa4jkosfUzhiJicmOkothZOHaR2pqVLSHNdeWuw
+	 w934T6gofI7s3K72bvKCtMsdlBkNRowqvSvOzyDOR72u9iKS0N1uidUkArGfgOrWIWqk4
+	 n5xZH8gO0XmMrcSZ0mmueH/Hzm+O9Cl5eyVlz49u7cQW6m0ek1Usc1dD4O3TjXLXoCkWt
+	 d19P1MbiebX9M2sHka5EHebgkCy7dpJgszG4VrY4EzYdlGBO6HIEyqux7VK3wAxDxLA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797252534;
-	h=DMARC-Filter:Received:Received:DKIM-Signature:Message-ID:Date:
-	 MIME-Version:User-Agent:Subject:To:Cc:References:Content-Language:
-	 From:In-Reply-To:Content-Type:Content-Transfer-Encoding;
-	bh=KUuLx6e3rzGEJZG68c2IJC7be8VQSZ2GlP9z2ThR8GI=;
-	b=FCxmUxsAM05wvDZexp9OE/m/lUKFu8gb0shS5sF8wKMf7/mlc41ikQT7AnMV5bZelZbU
-	 6mjeHHyJz5rYOuEo5cUQ8nshRZhShJlzEB+ElK9vREABc4yDhohGUCEjp66NhPRuxRNu6
-	 MiANiT4mXSj8/S27vDP4p9diaUdsHQ0FwcHsQVz2xcBkTl1vDb8XqhV5XVB9vwzyU3wGT
-	 4EPX/6BXzlByiprctSmxxL+dgN/qOS+J0fTAjvDPHY5yFKs4MtDRsCk0H5Jvph9yH3Ktp
-	 L/nKnXr32RwPbNovydYPtxX2Y0vMd+6RIaYjlqtq7cr0GO0kUzfJ3h56XWGWsug+d6g==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797252557;
+	h=DMARC-Filter:DKIM-Signature:To:Message-Id:Content-Type:Cc:Date:
+	 X-Mailer:X-Original-From:X-Lms-Return-Path:Subject:
+	 Content-Transfer-Encoding:From:Mime-Version;
+	bh=C5+xXPbsUHCXHfGNyDMjT37yLZoo6XFh83uu25G1hO4=;
+	b=Bfm7eF2JxTqaHJHd0noPJ/MJO+822uFDexdSpc2QQsL2/nlLTH9zoq5qhNieUHNKu2J9
+	 +z0RDrnwZCASo3rAU3fna+R1vGIKD/XLZdPRQOR9rI37Ofi5ijo/AjXgu4Fjox7wjd+l+
+	 Lcj4lr+lFHE9FTnLD0/ROls4emVpVuw1xJ5gybWduV1JTb6o06irPMrzc6npyMYsxaSLc
+	 t158/BzmRoJIknOp4PL2LGUDxfede6/CIg6oh07ZtR0yxbHWY+MXPtc190Ljsgr2BHPed
+	 xuGWodFKaM5ZmG6Ka2J9xhpBJ1aWN2oxANMyBCjP43WKATi8uD+MRRtwOQ5nhVoNlgg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=arm.com;
-	spf=pass smtp.mailfrom=arm.com;
-	dkim=pass header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=kgwZ0RQV;
-	arc=none smtp.remote-ip=217.140.110.172
-Received: from foss.arm.com (foss.arm.com [217.140.110.172])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 5831B606A31D;
-	Mon, 14 Dec 2026 12:48:52 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5831B606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=arm.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=arm.com
+	dmarc=pass header.from=bytedance.com;
+	spf=pass smtp.mailfrom=bytedance.com;
+	dkim=pass header.d=bytedance.com header.i=@bytedance.com header.a=rsa-sha256 header.s=2212171451 header.b=Lys6kbxf;
+	arc=none smtp.remote-ip=209.127.230.113
+Received: from va-1-113.ptr.blmpb.com (va-1-113.ptr.blmpb.com [209.127.230.113])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	(No client certificate requested)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C45D0606A31D
+	for <linux-kernel@vger.kernel.org>; Mon, 14 Dec 2026 12:49:15 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C45D0606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=bytedance.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=bytedance.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=kgwZ0RQV
-Received: from usa-sjc-imap-foss1.foss.arm.com (unknown [10.121.207.14])
-	by usa-sjc-mx-foss1.foss.arm.com (Postfix) with ESMTP id 0347E143D;
-	Mon, 14 Dec 2026 04:48:49 -0800 (PST)
-Received: from [10.57.20.196] (unknown [10.57.20.196])
-	by usa-sjc-imap-foss1.foss.arm.com (Postfix) with ESMTPSA id 0DE033F628;
-	Mon, 14 Dec 2026 04:48:46 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=simple/simple; d=arm.com; s=foss;
-	t=1797252531; bh=kzrZW60kqeOXCA08WU0Y9nK3/DFRXWocAnnQkFXn490=;
-	h=Date:Subject:To:Cc:References:From:In-Reply-To:From;
-	b=kgwZ0RQVwpDqUY7AgREv5GgwVMxuB0qRuHDL7PwWW7ApPke7cn/H1HFGiw3P+9oBx
-	 WX08Ox9uJJBQXqheWnbuMJIKpSgL/lliMpB3UtBuffDkvsGb+Xmc6mTtE1Ci8QrxVo
-	 tDyScmHwFTfq8kMnjtGTH24HMd8DrVdbQ1zS4cNU=
-Message-ID: <e21b4201-5727-4f96-85e5-d7661ffbd78b@arm.com>
-Date: Mon, 14 Dec 2026 12:48:44 +0000
+	dkim=pass (2048-bit key) header.d=bytedance.com header.i=@bytedance.com header.a=rsa-sha256 header.s=2212171451 header.b=Lys6kbxf
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
+ s=2212171451; d=bytedance.com; t=1797252551; h=from:subject:
+ mime-version:from:date:message-id:subject:to:cc:reply-to:content-type:
+ mime-version:in-reply-to:message-id;
+ bh=C5+xXPbsUHCXHfGNyDMjT37yLZoo6XFh83uu25G1hO4=;
+ b=Lys6kbxfy8lyz+YFxgfb6ol/h1foWRlCUWGOzMvqjump29t2cS6xwuckmYI5NUrU2o6f4e
+ tYcGZgTjOIMPx5NKaMWtNf9a43drSorgvlp+R+ZygLB1zhwN4VA7rP2DrCS0TLSQP3A6wX
+ 3kXoT5G51nKNzGis2EqH8hoOiewBwRtUzpqxKO5oNNhb9LZmlGxaAOVuIS3hzZwdE/6BxQ
+ kuBCaEg24SWYmhuQDDPL65YpmV6sYnv017GoDUznFcyBzFTC9yygctgIWNM9TZcRaAtbfL
+ Z3Q5c/R4XUyZsPcOqKz/TSNLS+48VfPFALLWGDd0Me0UBKQ7MKbycXcOtaQ/pw==
+To: "Christian Brauner" <brauner@kernel.org>, "Jan Kara" <jack@suse.cz>, 
+	"Tejun Heo" <tj@kernel.org>, "Alexander Viro" <viro@zeniv.linux.org.uk>
+Message-Id: <20261214124906.60735-1-zhujia.zj@bytedance.com>
+Content-Type: text/plain; charset=UTF-8
+Cc: <linux-fsdevel@vger.kernel.org>, <cgroups@vger.kernel.org>, 
+	<linux-mm@kvack.org>, <linux-kernel@vger.kernel.org>, 
+	"Jia Zhu" <zhujia.zj@bytedance.com>
+Date: Mon, 14 Dec 2026 20:49:06 +0800
+X-Mailer: git-send-email 2.39.5 (Apple Git-154)
+X-Original-From: Jia Zhu <zhujia.zj@bytedance.com>
+X-Lms-Return-Path: <lba+26b1fe5c5+626cc5+vger.kernel.org+zhujia.zj@bytedance.com>
+Subject: [PATCH] writeback: yield wb_switch_rwsem in process_inode_switch_wbs()
+Content-Transfer-Encoding: 7bit
+From: "Jia Zhu" <zhujia.zj@bytedance.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -52,113 +65,122 @@ List-Subscribe: <mailto:linux-kernel+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH 17/20 v4] energy model: Add a get previous state function
-To: Vincent Guittot <vincent.guittot@linaro.org>
-Cc: qyousef@layalina.io, christian.loehle@arm.com, peterz@infradead.org,
- kprateek.nayak@amd.com, sched-ext@lists.linux.dev, changwoo@igalia.com,
- bsegall@google.com, rostedt@goodmis.org, dietmar.eggemann@arm.com,
- arighi@nvidia.com, void@manifault.com, linux-pm@vger.kernel.org,
- vschneid@redhat.com, mgorman@suse.de, mingo@redhat.com,
- pierre.gondois@arm.com, sshegde@linux.ibm.com, kayracizmeci@gmail.com,
- tim.c.chen@linux.intel.com, elif.topuz@arm.com, qiliang.yuan@linux.dev,
- tj@kernel.org, linux-kernel@vger.kernel.org, rafael@kernel.org,
- juri.lelli@redhat.com
-References: <20261211141119.1442608-1-vincent.guittot@linaro.org>
- <20261211141119.1442608-18-vincent.guittot@linaro.org>
-Content-Language: en-US
-From: Lukasz Luba <lukasz.luba@arm.com>
-In-Reply-To: <20261211141119.1442608-18-vincent.guittot@linaro.org>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 7bit
+Mime-Version: 1.0
 
-Hi Vincent,
+process_inode_switch_wbs() holds bdi->wb_switch_rwsem for read across an
+entire isw batch, keeping it held across mid-loop cond_resched() and any
+preemption between unlocking the wb list_locks and up_read().
 
-On 12/11/26 14:11, Vincent Guittot wrote:
-> Instead of parsing the entire EM table everytime, add a function to get the
-> previous state.
-> 
-> Will be used in the scheduler feec() function.
-> 
-> Signed-off-by: Vincent Guittot <vincent.guittot@linaro.org>
-> Acked-by: Rafael J. Wysocki (Intel) <rafael@kernel.org>
-> ---
->   include/linux/energy_model.h | 32 ++++++++++++++++++++++++++++++++
->   1 file changed, 32 insertions(+)
-> 
-> diff --git a/include/linux/energy_model.h b/include/linux/energy_model.h
-> index c909a8ba22e8..89cf109cbca6 100644
-> --- a/include/linux/energy_model.h
-> +++ b/include/linux/energy_model.h
-> @@ -224,6 +224,26 @@ em_pd_get_efficient_state(struct em_perf_state *table,
->   	return max_ps;
->   }
->   
-> +static inline int
-> +em_pd_get_previous_state(struct em_perf_state *table,
-> +			 struct em_perf_domain *pd, int idx)
+On busy storage/container colocation and short-lived container hosts, a
+batch of up to 126 inodes with many dirty folios can be rescheduled or
+preempted repeatedly while scanning i_pages. The accumulated runqueue
+delays keep wb_switch_rwsem held for seconds, or even trigger hung-task
+warnings under heavy CPU contention, stalling sync_inodes_sb() writers,
+subsequent switch workers, and cgroup_writeback_umount().
 
-Please generate the comment with description of these fields.
-We have that style for our API in the header.
+When need_resched() is set with inodes remaining, break out of the loop,
+drop both list_locks and wb_switch_rwsem under preempt_disable(),
+finalize the processed chunk, and cond_resched() before resuming.
 
-> +{
-> +	unsigned long pd_flags = pd->flags;
-> +	int min_ps = pd->min_perf_state;
-> +	struct em_perf_state *ps;
-> +	int i;
-> +
-> +	for (i = idx - 1; i >= min_ps; i--) {
-> +		ps = &table[i];
+4-vCPU KVM (PREEMPT_LAZY, 8 ms dm-delay, 8 CPU hogs, 10 ms syncfs):
 
-This one is a bit dangerous, since we always use our
-internal stuff to avoid some mistakes in API.
+                                        Before           After
+  sched_switch holding read lock            49               0
+  wb_switch_rwsem hold p99/max   5.9 / 12.8 ms    0.7 / 1.6 ms
+  sync_inodes_sb() wait p99/max  3.0 / 17.3 ms        3 / 3 us
 
-I would recommend to compare 'idx' with the 'pd->max_perf_state'
-before the loop, just to make sure...
+Signed-off-by: Jia Zhu <zhujia.zj@bytedance.com>
+---
+ fs/fs-writeback.c | 44 ++++++++++++++++++++++++++------------------
+ 1 file changed, 26 insertions(+), 18 deletions(-)
 
-> +		if (pd_flags & EM_PERF_DOMAIN_SKIP_INEFFICIENCIES &&
-> +		    ps->flags & EM_PERF_STATE_INEFFICIENT)
-> +			continue;
-> +		return i;
-> +	}
-> +
-> +	return -1;
-
-Hmm in the scheduler code we would check against 'i<0'
-error, so I would suggest to keep the style for this header
-and 'return -EINVAL;'
-
-> +}
-> +
->   /**
->    * em_cpu_energy() - Estimates the energy consumed by the CPUs of a
->    *		performance domain
-> @@ -375,6 +395,18 @@ static inline struct em_perf_domain *em_pd_get(struct device *dev)
->   {
->   	return NULL;
->   }
-> +static inline int
-> +em_pd_get_efficient_state(struct em_perf_state *table,
-> +			  struct em_perf_domain *pd, unsigned long max_util)
-> +{
-> +	return 0;
-> +}
-
-That is odd, since 0 would the valid state for existing EM.
-Why we cannot return the -EINVAL ?
-Do you need this in fair.c even if there is no CONFIG_ENERGY_MODEL?
-
-> +static inline int
-> +em_pd_get_previous_state(struct em_perf_state *table,
-> +			 struct em_perf_domain *pd, int idx)
-> +{
-> +	return -1;
-
-I would prefer to align with other functions there, so:
-return -EINVAL
-I can see you check 'if (i < 0)' so should be OK with this
-error code.
-
-Regards,
-Lukasz
+diff --git a/fs/fs-writeback.c b/fs/fs-writeback.c
+index 15260cf2a29b0..1f6da3b9eeaed 100644
+--- a/fs/fs-writeback.c
++++ b/fs/fs-writeback.c
+@@ -524,17 +524,14 @@ static void process_inode_switch_wbs(struct bdi_writeback *new_wb,
+ {
+ 	struct backing_dev_info *bdi = inode_to_bdi(isw->inodes[0]);
+ 	struct bdi_writeback *old_wb = isw->inodes[0]->i_wb;
+-	unsigned long nr_switched = 0;
+-	struct inode **inodep;
++	struct inode **inodep = isw->inodes;
++	struct inode **donep = isw->inodes;
++	unsigned long nr_switched;
+ 
+ 	/*
+ 	 * If @inode switches cgwb membership while sync_inodes_sb() is
+ 	 * being issued, sync_inodes_sb() might miss it.  Synchronize.
+-	 */
+-	down_read(&bdi->wb_switch_rwsem);
+-
+-	inodep = isw->inodes;
+-	/*
++	 *
+ 	 * By the time control reaches here, RCU grace period has passed
+ 	 * since I_WB_SWITCH assertion and all wb stat update transactions
+ 	 * between unlocked_inode_to_wb_begin/end() are guaranteed to be
+@@ -544,7 +541,10 @@ static void process_inode_switch_wbs(struct bdi_writeback *new_wb,
+ 	 * gives us exclusion against all wb related operations on @inode
+ 	 * including IO list manipulations and stat updates.
+ 	 */
+-relock:
++again:
++	nr_switched = 0;
++	down_read(&bdi->wb_switch_rwsem);
++
+ 	if (old_wb < new_wb) {
+ 		spin_lock(&old_wb->list_lock);
+ 		spin_lock_nested(&new_wb->list_lock, SINGLE_DEPTH_NESTING);
+@@ -558,31 +558,39 @@ static void process_inode_switch_wbs(struct bdi_writeback *new_wb,
+ 		if (inode_do_switch_wbs(*inodep, old_wb, new_wb))
+ 			nr_switched++;
+ 		inodep++;
+-		if (*inodep && need_resched()) {
+-			spin_unlock(&new_wb->list_lock);
+-			spin_unlock(&old_wb->list_lock);
+-			cond_resched();
+-			goto relock;
+-		}
++		if (*inodep && need_resched())
++			break;
+ 	}
+ 
+ 	wb_io_lists_depopulated(old_wb);
++	/*
++	 * Release wb_switch_rwsem before enabling preemption so a pending
++	 * reschedule on spin_unlock() does not preempt us with the read lock
++	 * still held.
++	 */
++	preempt_disable();
+ 	spin_unlock(&new_wb->list_lock);
+ 	spin_unlock(&old_wb->list_lock);
+-
+ 	up_read(&bdi->wb_switch_rwsem);
++	preempt_enable();
+ 
+ 	if (nr_switched) {
+ 		wb_wakeup(new_wb);
+ 		wb_put_many(old_wb, nr_switched);
+ 	}
+ 
+-	for (inodep = isw->inodes; *inodep; inodep++) {
+-		struct super_block *sb = (*inodep)->i_sb;
++	for (; donep < inodep; donep++) {
++		struct super_block *sb = (*donep)->i_sb;
+ 
+-		iput(*inodep);
++		iput(*donep);
+ 		cgroup_writeback_unpin(sb);
+ 	}
++
++	if (*inodep) {
++		cond_resched();
++		goto again;
++	}
++
+ 	wb_put(new_wb);
+ 	kfree(isw);
+ 	atomic_dec(&isw_nr_in_flight);
+-- 
+2.39.5 (Apple Git-154)
