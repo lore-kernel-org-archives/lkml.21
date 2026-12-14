@@ -1,115 +1,54 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=103.168.172.148
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797246565;
-	b=XpIhhwpxux9MzHEjhOrW5sYFeNUdx83EE5nIND5QAVtGOCl59hjEVAj8VaA0sz4iunGs
-	 sSm9kaeOytK2r4H5vmPePD4Yhtr/l7zPYVsJpX+oMRIRj8hp8+LNU+4Xh9ZqM5ImmVUJj
-	 ZXOVReQoRDvGm3yuLNbrpaqMnDKhn1mmc6qDeaaWppOimZz2wzQ1vHpiFwBXJRHgxSgNj
-	 trepaBGyghGpgmN1iFJ5HeGnrvx2svWi6xYYNNJgL0B8ZM9X+ooL9IRI661grg24x6rED
-	 nMe+AIK1mhUe4yW9sbpnTaxaHOVGlf0LfANtDsBxFCSo2pNeG90Tmd2SQiUk5EpnVew==
+	t=1797246585;
+	b=oh+Akk0W92SdzrQ62v/5fhYdYF2HcVLT6MwuEXkZQauwsVkH9SLqUC9i7sqLP1YmEc2Y
+	 zvw5LAmRCwXTSg1ssrEQaTZ5e+j6YAnxoQCPnRtTiHjGziXRo6gQLcMeduHRsYqiN+huo
+	 N02Qv5ohE2S8ial9yu7twL8GhH5/OAhvoswCTc8j3GIz49wJi9DKo/Wnt3OWXZ9To0rJn
+	 KswnLwmenqPsMrVOPrYaCM+OM64YU0ASXJf12xlIHy3vwUrut3+qihqBx+zpEDwgEWaAy
+	 vIHRog00qpfqwlSu7YDsU0o+tABT6PQvsZpkjWMwCmsa36b+XU6UQHr/3kmRHH0eVUw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797246565;
-	h=DMARC-Filter:Received:Received:DKIM-Signature:DKIM-Signature:
-	 X-DKIM2-Info:DKIM2-Signature:X-DKIM2-Info:Message-Instance:
-	 X-ME-Sender:X-ME-Received:X-ME-Proxy-Cause:X-ME-Proxy:Feedback-ID:
-	 Received:Message-ID:Date:MIME-Version:User-Agent:From:Subject:To:Cc:
-	 References:Content-Language:In-Reply-To:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=UnwV1bXGNlgty6OYom/Y6zdefsu+PJyvVQoOsiywT4w=;
-	b=TP1EXOflhxh+kHH221rL8DM1YUNoJYdIJEkAw6JeYNHb1M0L/VIRzlhjg9tVnaMfAmqh
-	 L+AFX71HN2lrFjJoL6aHdsuDtMnYp30o2xSd7i05OJGQSP0ste0RMVmUUwil7K+hE9K0D
-	 1/JBPBK7jAhTj+gQOvm23GkvQdAuZTo4nhf/2at206cLzIoi9njdyHjVpTIIjYC6jZJ4p
-	 gLPm+jg3fBL0ig3gse9doSIWhYOZCk12b4WJTe8pIB0qhK9JRagmcbx9IkT0cgly5h01i
-	 xKrSF7BsdlUUh7VVqw2kzLW1iCoAeAeVtAHJ/fR9kC94tLldUBbOProxi6HhgkaeKhg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797246585;
+	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
+	 MIME-Version:Content-Transfer-Encoding;
+	bh=dcoEPGOqEh2ADh1wfbIfovuFkZuyGPWi1drjsoheizA=;
+	b=pKeJh28Zjk4AZow/R7eaBcqSaKkkB9sX3dQ80KvazXkqDqWJu8Jc3Fn8aChSZJcm8pBy
+	 +Y87Ez+3wuJLOrM7XsHfS/pAMxZbL1T2S6T67Vt5r6NBhXQ3WiHRtZUM8whpRHsqPWW6v
+	 U7Cf2V8P1Pb6tTlAoOTKGycRo3GANA+CjvxoWzNXKESnZth5hMldpGEdf+o2/4iAAq2tO
+	 DQdbI2ibbrYocAb4kZW/BKwAGbgTHrIVLF++blGSy//LI+ySTjAK55uqKEko0hn6habOL
+	 8YnA77BDS4iG3B3WSt8nvj3QQFx9x6ef4NP4uGvhXhECeficmcNtakvDuExSzJbofYQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=none header.from=vdwaa.nl;
-	spf=pass smtp.mailfrom=vdwaa.nl;
-	dkim=pass header.d=vdwaa.nl header.i=@vdwaa.nl header.a=rsa-sha256 header.s=fm2 header.b=ImmqY0jR;
-	dkim=pass header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=0Qblblor;
-	arc=none smtp.remote-ip=103.168.172.148
-Received: from fout-a5-smtp.messagingengine.com (fout-a5-smtp.messagingengine.com [103.168.172.148])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=jPcEQyDb;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 05185606B0F2
-	for <linux-kernel@vger.kernel.org>; Mon, 14 Dec 2026 11:09:23 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 05185606B0F2
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=vdwaa.nl
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=vdwaa.nl
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3E45E606BB46
+	for <linux-kernel@vger.kernel.org>; Mon, 14 Dec 2026 11:09:45 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=vdwaa.nl header.i=@vdwaa.nl header.a=rsa-sha256 header.s=fm2 header.b=ImmqY0jR;
-	dkim=pass (2048-bit key, unprotected) header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=0Qblblor
-Received: from phl-compute-06.internal (phl-compute-06.internal [10.202.2.46])
-	by mailfout.phl.internal (Postfix) with ESMTP id EF981EC027D
-	for <linux-kernel@vger.kernel.org>; Mon, 14 Dec 2026 06:09:22 -0500 (EST)
-Received: from phl-frontend-03 ([10.202.2.162])
-  by phl-compute-06.internal (MEProxy); Mon, 14 Dec 2026 06:09:22 -0500
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=vdwaa.nl; h=cc
-	:cc:content-transfer-encoding:content-type:content-type:date
-	:date:from:from:in-reply-to:in-reply-to:message-id:mime-version
-	:references:reply-to:subject:subject:to:to; s=fm2; t=1797246562;
-	 x=1797332962; bh=UnwV1bXGNlgty6OYom/Y6zdefsu+PJyvVQoOsiywT4w=; b=
-	ImmqY0jRLpmm6K9VrDXXQ3XpZdGunsy0WmwW5yZgGb2oenqOSMUwdwZOBOuR4+ZF
-	KR2W2gOdAud+tVX6VwO7OULPlOqS9xz/2HZvS4kST2zf2Dj3mzv3/t267BP9Fp0L
-	4GT2xqSR8hAKibEk00xw6tTugzbEeD5CKyO1nVvkwIr1UHK8gZPL4cyNrVD106ft
-	l+9RF2J6R6EV5NSQfAdlyIL+2btlwiKORmu+D/ix/cuaUhpLBAYp6n9J12jNTTF5
-	xZJyOW4yXyTYMp2j1FahEHGlNxc2/wo7zDirRXOJ8B+trNo8uylLqQ4FhnkWpbEC
-	F5uboX2NyLf1VOqGrR/RmA==
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=
-	messagingengine.com; h=cc:cc:content-transfer-encoding
-	:content-type:content-type:date:date:feedback-id:feedback-id
-	:from:from:in-reply-to:in-reply-to:message-id:mime-version
-	:references:reply-to:subject:subject:to:to:x-me-proxy
-	:x-me-sender:x-me-sender:x-sasl-enc; s=fm1; t=1797246562; x=
-	1797332962; bh=UnwV1bXGNlgty6OYom/Y6zdefsu+PJyvVQoOsiywT4w=; b=0
-	QblblorDieBe7c8ejVgBO50ZhiWlh0WEJKvHF2VQj5I4JhvZdKDJx4gURNNZp2Y4
-	NxVqSytMZWZnIL40DFDtI9x806oSlXQWCQalz/ArTDyUDttk8Ha8e+Rj6EqQqwvz
-	eyJIfVMB4F4pvXkX4ia1LjtuzSuGcqT0mUSSWcwfEISJvDkifPYqd5Ttk9TLbpcl
-	7tVw8q/IFR/1RxGnGMsSbNEPwGDgkdWyfFR4BszmDbokWRFxqbPWqYCmMLUqL+oJ
-	CyvNyIeEL/eB8Y4EL8MrrsjMd38UG6hMN591MG1mfUhAbXvWe4XqdApQiX9ejv2m
-	rYZ1+zhzv6g5x7k6BKWMw==
-X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
-	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
-	action=sign d=vdwaa.nl a=rsa-sha256;
-DKIM2-Signature: i=1; m=1; t=1797246562; d=vdwaa.nl;
-	mf=PGplbGxlQHZkd2FhLm5sPg==;
-	rt=PGxpbnV4LWtlcm5lbEB2Z2VyLmtlcm5lbC5vcmc+;
-	s=fm2:rsa-sha256:JLH1ioQe7Eu5iamcPhyqVtRcedJjs0UzKRGWXCvX43U0CS7
-	uSB8Vbrqgq2jkFDWksKN5MoncaXn5GAlD1GBfv/Y1D3nAl/6tg+cMIog3FRGpT8N
-	kILDy+gyqe5QdKOkJ4dX4Nzmas7OliuolKVHYQ1aBCpTgIyLp3kk/aXpjq8xp1Sc
-	GBUEgNe6msLRfzdYxJjZS6qbtN9nDuBjMBROtYhJrDogrQfJlHBckJnTKeykrVS2
-	qfnFTKGE/JPAwKZj40kghmJCOIdQtD1LpAJL4+ewlGG30Ula/pCb+IVrelkzS1A3
-	aLw7aL6mj+ApDtLDrTGZrB3937C+LG2/SxgST+g==;
-X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
-	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
-	action=mi-m=1; hc=14;
-	hn=cc,content-language,content-transfer-encoding,content-type,
-	date,feedback-id,from,in-reply-to,message-id,mime-version,
-	references,subject,to,user-agent;
-Message-Instance: m=1; h=sha256:9oPm3DXsr1Dwq5COO+7rAhpOTz28nZK+RAfNHEqOWvE=:ztGd+33QMXGvH2jnHLH5aFg7Y9Ce0Mi8BzwBnl8bl2w=;
-X-ME-Sender: <xms:Ys4fa8pnl8AjX3nJj6goK7cnW5Rg9EV4PPGV71sjqEiypTY1jzOPwg>
-    <xme:Ys4fa9nLHnHjhWJ9WCNVyq6lRwsgSdlYUabuB78iwLLXBhn8ulnrzXk8RHMYuzXb4
-    y3Hbo8ov05BrjUQpksJ81baB3HTnz1HAFBSZ7rNlUTQ0Nv1FBdtMyEf>
-X-ME-Received: <xmr:Ys4fawM4Vv3fT6ER1ri8uMKEIi5QpgvF6mHVDkGxbo5sjP53NL_wPrUEYjolTuikIA>
-X-ME-Proxy-Cause: dmFkZTFEXbLUMFeUyJuZO4zgN6T3JY5Ipa/FAYwE/7fixm3znG1PciCOy37J4oHpanOzvA
-    QYJzU1MUzxqUwYejwLVgGenWI+p1DlSnfp5TCefI0E/aYVStLn1AWigA0JxLVYg7TIVcve
-    lNbKUAL3C0S6zJMZpJqZSen3Bj4ZfdZF0VcQVxGq9gmKvpG6l0w575EJ/3KbbrHpD6puwR
-    u/D397BL4W5kEhSJ8Ng+1VyDYGbmkCk7Z57vspmBFqRaSJoiEbFYleAsfJ/aPmRNmHBJ1h
-    ZufIowdEQPj6hk+AnbCHA8/Mar6+Rgv9Gih/0nOR5EROjJvBT3SaDQfYS6LiVeCmdDKMjJ
-    CBXpVjMTjTlDaatURJCQ0/HDZjHjKVvBk4DkeBfFrlI1kzQWMeTgoWe61VQAGomjyZUFRs
-    +WgFDDrLbYdRtXR1+YYU4pMWH+xP3/HufY3l84g9yllLHdFOhYGA0S+fuh34cd3CAify3v
-    U5zKjQSd5d1OseNjE+AIEWWGvq8KQ70PVbbV3e2bB6LwozfdHITwHatR4Je/tD05WF97hX
-    S6C4kaZyuAT2cf26MGsKa5Bfo8pJp6wgC6EKN7Y9mfuz6ZleRaD6JHMvVttqjBhMNBcqTs
-    yi1BgELKiARNVMgHprM5YebT0/J8GiMmGd1csRKyrs6Pqf/Z3Etsc1fhFryA
-X-ME-Proxy: <xmx:Ys4fa5OPmo8-hgfDu6S1qlbruAI4BfjVr3uCo417CUl4mGeUZqNvJw>
-    <xmx:Ys4fa5gPlcKaVW9mNM-Az5qm_mWn6RyguxS7DHP9OQBxUBC0AyWbDQ>
-    <xmx:Ys4fa-uhSYTZIgTV7dmcwRQqJz4ShUj-jPVdd63aS_0H8hwKz3yh6A>
-    <xmx:Ys4fa3TnK9HE9ate2FNFJ9TW0R4tp1DlhlOZfxg6qUupRMaLC9O5yg>
-    <xmx:Ys4fa0ES3eg_NpkaknhElzHILMKsGfa4gXNKn6ZR9lULyB15wXkQS8jc>
-Feedback-ID: i2d0446dd:Fastmail
-Received: by mail.messagingengine.com (Postfix) with ESMTPA; Mon,
- 14 Dec 2026 06:09:21 -0500 (EST)
-Message-ID: <227691ed-289c-4774-be48-5995510c2343@vdwaa.nl>
-Date: Mon, 14 Dec 2026 12:09:07 +0100
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=jPcEQyDb
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 32A5C1F00936;
+	Mon, 14 Dec 2026 11:09:44 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797246585;
+	bh=dcoEPGOqEh2ADh1wfbIfovuFkZuyGPWi1drjsoheizA=;
+	h=From:To:Cc:Subject:Date;
+	b=jPcEQyDbEtD5mA9WtbrnZwyC5IEqjBqSo5OCsZ3n85j9NRjrR1AJLFgQIrLB1Jdb2
+	 28CEKiojPvZPbrhrkJ94qYJzfClOAG7nR23Pqa630sAoOwgQp6rMislgn8TlpePtn9
+	 464JNTfBCzg/tBoKq2suqjlzSLcmCQ+fXw03i+iL2ndA/jQMejLpfelwR4XYaAyUyg
+	 6Tcx+L/52guyHPDAUcE/QRAQ28kOfeNU1Z/Q0tfoy9DSg7fIEsCr/3CsIf+XiSOcn4
+	 neg2386Q8TyWs2XFlM3Jv0CcmyWcDl7qptRcdwRU8qYdt726LPUyKNzIxNwVNtCj5H
+	 3aNU/30MMOP2Q==
+From: Chao Yu <chao@kernel.org>
+To: jaegeuk@kernel.org
+Cc: linux-f2fs-devel@lists.sourceforge.net,
+	linux-kernel@vger.kernel.org,
+	Chao Yu <chao@kernel.org>,
+	kernel test robot <lkp@intel.com>
+Subject: [PATCH] f2fs: cache: use refcount_t for f2fs_cached_block.refcount
+Date: Mon, 14 Dec 2026 11:09:34 +0000
+Message-ID: <20261214110933.3293047-2-chao@kernel.org>
+X-Mailer: git-send-email 2.56.1.987.g2ec0ab4260-goog
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -119,56 +58,133 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-From: Jelle van der Waa <jelle@vdwaa.nl>
-Subject: Re: [PATCH] platform/x86: acer-wmi-battery: Enable health mode on
- Predator PA08-I51
-To: David Melikidze <mezigore@gmail.com>, Hans de Goede <hansg@kernel.org>,
- =?UTF-8?Q?Ilpo_J=C3=A4rvinen?= <ilpo.jarvinen@linux.intel.com>
-Cc: Armin Wolf <W_Armin@gmx.de>, platform-driver-x86@vger.kernel.org,
- linux-kernel@vger.kernel.org
-References: <20261212135513.55822-1-mezigore@gmail.com>
-Content-Language: en-US
-In-Reply-To: <20261212135513.55822-1-mezigore@gmail.com>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 7bit
+Content-Transfer-Encoding: 8bit
 
-On 12/12/26 14:55, David Melikidze wrote:
-> The Acer Predator Atlas 8 handheld (PA08-I51) supports the battery
-> health mode. Add it to the DMI table so the charge limit can be set
-> without the force module parameter.
-> 
-> Tested on a PA08-I51 (BIOS V1.05) with the charger connected at 87%:
-> selecting Long_Life in charge_types stops charging (status "Not
-> charging", current 0 A); selecting Standard resumes charging at about
-> 3.35 A.
-> 
-> This patch was prepared with an LLM coding assistant (opencode with
-> Claude Opus 5.5); I reviewed it and tested it on the device.
-> 
-> Signed-off-by: David Melikidze <mezigore@gmail.com>
-> ---
->   drivers/platform/x86/acer-wmi-battery.c | 6 ++++++
->   1 file changed, 6 insertions(+)
-> 
-> diff --git a/drivers/platform/x86/acer-wmi-battery.c b/drivers/platform/x86/acer-wmi-battery.c
-> index 431f1bdc6..f7cb3a245 100644
-> --- a/drivers/platform/x86/acer-wmi-battery.c
-> +++ b/drivers/platform/x86/acer-wmi-battery.c
-> @@ -381,6 +381,12 @@ static const struct dmi_system_id acer_wmi_battery_health_mode_table[] __initcon
->   			DMI_MATCH(DMI_PRODUCT_NAME, "Nitro AN517-54"),
->   		},
->   	},
-> +	{
-> +		.matches = {
-> +			DMI_MATCH(DMI_SYS_VENDOR, "Acer"),
-> +			DMI_MATCH(DMI_PRODUCT_NAME, "Predator PA08-I51"),
-> +		},
-> +	},
->   	{
->   		.matches = {
->   			DMI_MATCH(DMI_SYS_VENDOR, "Acer"),
+From: Chao Yu <chao@kernel.org>
 
-Thanks!
+Kernel test robot reports a coccinelle warning:
 
-Reviewed-by: Jelle van der Waa <jelle@vdwaa.nl>
+  fs/f2fs/cache.c:147:5-24: WARNING: atomic_dec_and_test variation before object free at line 148.
+
+Convert f2fs_cached_block->refcount from atomic_t to refcount_t and
+initialize the radix tree reference with refcount_set(&e->refcount, 1)
+upon insertion in f2fs_insert_cache(), so that refcount_inc()/
+refcount_add()/refcount_dec()/refcount_dec_and_test()/
+refcount_sub_and_test() can be used for reference counting and
+saturation protection.
+
+Fixes: 4e80250bcfbc ("f2fs: cache: implement metadata cache")
+Reported-by: kernel test robot <lkp@intel.com>
+Closes: https://lore.kernel.org/oe-kbuild-all/20261212215246.InZo46N3-lkp@intel.com/
+Signed-off-by: Chao Yu <chao@kernel.org>
+---
+ fs/f2fs/cache.c | 24 ++++++++++--------------
+ fs/f2fs/cache.h |  3 ++-
+ 2 files changed, 12 insertions(+), 15 deletions(-)
+
+diff --git a/fs/f2fs/cache.c b/fs/f2fs/cache.c
+index f22acf3e51ff..543ae8d3beae 100644
+--- a/fs/f2fs/cache.c
++++ b/fs/f2fs/cache.c
+@@ -127,15 +127,12 @@ void f2fs_start_cache_writeback(struct f2fs_cached_block *entry)
+ 
+ static void f2fs_cache_pin(struct f2fs_cached_block *entry)
+ {
+-	atomic_add(F2FS_CACHE_PIN_BIAS, &entry->refcount);
++	refcount_add(F2FS_CACHE_PIN_BIAS, &entry->refcount);
+ }
+ 
+ static void f2fs_cache_unpin(struct f2fs_cached_block *entry)
+ {
+-	int ref = atomic_sub_return(F2FS_CACHE_PIN_BIAS, &entry->refcount);
+-
+-	WARN_ON_ONCE(ref < 0);
+-	if (!ref)
++	if (refcount_sub_and_test(F2FS_CACHE_PIN_BIAS, &entry->refcount))
+ 		f2fs_free_cache(entry);
+ }
+ 
+@@ -158,13 +155,13 @@ void f2fs_end_cache_writeback(struct f2fs_cached_block *entry)
+ 	f2fs_cache_unpin(entry);
+ }
+ 
+-static int f2fs_cache_refcount(struct f2fs_cached_block *entry)
++static unsigned int f2fs_cache_refcount(struct f2fs_cached_block *entry)
+ {
+-	return atomic_read(&entry->refcount);
++	return refcount_read(&entry->refcount);
+ }
+ 
+ /* the number of regular references, excluding the temporary ones */
+-static int f2fs_cache_users(struct f2fs_cached_block *entry)
++static unsigned int f2fs_cache_users(struct f2fs_cached_block *entry)
+ {
+ 	return f2fs_cache_refcount(entry) & (F2FS_CACHE_PIN_BIAS - 1);
+ }
+@@ -184,13 +181,12 @@ static void f2fs_free_cache(struct f2fs_cached_block *entry)
+ 
+ void f2fs_cache_get(struct f2fs_cached_block *entry)
+ {
+-	atomic_inc(&entry->refcount);
++	refcount_inc(&entry->refcount);
+ }
+ 
+ static bool f2fs_cache_put(struct f2fs_cached_block *entry)
+ {
+-	WARN_ON_ONCE(!f2fs_cache_refcount(entry));
+-	if (atomic_dec_and_test(&entry->refcount)) {
++	if (refcount_dec_and_test(&entry->refcount)) {
+ 		f2fs_free_cache(entry);
+ 		return true;
+ 	}
+@@ -225,7 +221,7 @@ static struct f2fs_cached_block *f2fs_create_cache(
+ 	}
+ 	entry->index = index;
+ 
+-	atomic_set(&entry->refcount, 0);
++	refcount_set(&entry->refcount, 0);
+ 	if (!IS_COMPRESS_CACHE(cache))
+ 		entry->next_entry = NULL;
+ 	else
+@@ -260,7 +256,7 @@ static struct f2fs_cached_block *f2fs_insert_cache(
+ 		f2fs_bug_on(cache->sbi, ret);
+ 
+ 		/* radix tree referenced cache entry */
+-		f2fs_cache_get(e);
++		refcount_set(&e->refcount, 1);
+ 		f2fs_bug_on(cache->sbi, !list_empty(&e->list));
+ 		list_add_tail(&e->list, &cache->lru_list);
+ 		cache->num_entries++;
+@@ -488,7 +484,7 @@ static void f2fs_do_truncate_cache(struct f2fs_cached_block *entry,
+ 	entry->cache = NULL;
+ 	cache->num_entries--;
+ 
+-	atomic_dec(&entry->refcount);
++	refcount_dec(&entry->refcount);
+ 	f2fs_bug_on(cache->sbi, !f2fs_cache_refcount(entry));
+ 
+ 	f2fs_bug_on(cache->sbi, list_empty(&entry->list));
+diff --git a/fs/f2fs/cache.h b/fs/f2fs/cache.h
+index cd017c1b188f..5f5e1612ffd0 100644
+--- a/fs/f2fs/cache.h
++++ b/fs/f2fs/cache.h
+@@ -13,6 +13,7 @@
+ #include <linux/spinlock.h>
+ #include <linux/wait.h>
+ #include <linux/types.h>
++#include <linux/refcount.h>
+ 
+ struct f2fs_rwsem;
+ struct f2fs_io_info;
+@@ -29,7 +30,7 @@ struct f2fs_cached_block {
+ 	unsigned long index;		/* key in radix tree, (meta/compress: pba, node: nid) */
+ 	unsigned long state;		/* cache entry state (e.g., Dirty, UpToDate) */
+ 	void *data;			/* blocksize-aligned memory (4KB or 16KB) */
+-	atomic_t refcount;		/* reference count */
++	refcount_t refcount;		/* reference count */
+ };
+ 
+ struct f2fs_sb_info;
+-- 
+2.49.0
+
