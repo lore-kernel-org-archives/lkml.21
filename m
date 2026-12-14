@@ -1,42 +1,56 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=159.226.251.25
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=91.218.175.160
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797230313;
-	b=WeVw1IfVNVw/rY85rAnClet295gOypsJay9ZTC8VNXaAyW0UPgqmDRIXm8crUPxD5Rn+
-	 SR2/G0HjAe6wI9YS4bXS2ncb1+eS6d58Ebs8t68CTAnbqs/CX5EkEK9Dk+KYPXDJBW23d
-	 s5r2dbtgWgvcxj5LsOaIHVeoUSxvthsaiu3Hp40fwSFo+8U8AMT3SkQr2od/1M3Hn+CNU
-	 TyFE4T5K1U3uSnS3nkEC0vgDkDlvQAuJro0ZKo6R5vHjFTuIeFNavGl1/vWhHXMTk6XVp
-	 TXfAnwQLoMdgDd6l0VcEzuKvo5EMneFz8IIMiX/hdjInsEXGRYg86LYYi0PlbKN8MVA==
+	t=1797230328;
+	b=bJ2tqEVV0ZvSAlacXOKHwK1t98OQpH4ZXfBp90MR9X1qy+BC/YVhH8fBD95sjPaFHafY
+	 bIn1N138cZDbXZGYZ/r5ipiNLEOvfYOd3Cvt6FNDNxJwgXAom8q7Um66dnTwWGiO0UqK6
+	 LzDIT/keQu5Qv2SO4HUddvvtWQLPP3rYn6hLZDVO4w4m7WOyleKG3kB80MsBy14EmI4CD
+	 p9jV2rybxEpBIwILjiPYLSeLPtcVLa9hB9Rfv+EPM2NB9VsuWzZRy09Gt56//zTfkl0Zb
+	 duksocAZoLxzimezuULAr2eRF+0ygb7/xOksrelvTiCeuW8w2j+MZ+okAw0/ruk3vKQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797230313;
-	h=DMARC-Filter:Received:From:Date:Subject:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding:Message-Id:References:In-Reply-To:To:Cc:
-	 X-Mailer:X-CM-TRANSID:X-Coremail-Antispam:X-Originating-IP:
-	 X-CM-SenderInfo;
-	bh=1fLDx44d/YZjWClJn4o0EGpVOoauvsQuafRxhzPiYzY=;
-	b=sz/lCx/yFXq6zRRiLW/fFgwBzju45xPzJvc9FrtlFPy0x+z4zk+NtCpZIwL7/qHxBd5l
-	 LWpSyGSAZRHuUSwNdKUY1qGO3ScfDdPu6Jn12lMw/Vy0d5Qkgq/nzWZAt4965M7tMWFuE
-	 cr08eAc+4A1bikrrerHeUz6+lVT9WxxnOZCYWq4LPfDBmiOK3L8buOmJTI5tB19wwIDBM
-	 ixvo5ixGJNTAG3KYXh9K97Zm2/EM+I8/a9sQzsI2J44IuZ6mKG45ZOuhl3YLdXhbB8nau
-	 1PI9IVuC6bT3eAZJhVvnzKhup3XYicBs3ApDsOYLMo9P6anBUKR1qq1640dRRrpuFPw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797230328;
+	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
+	 X-Mizu-Trace-ID:X-Migadu-Flow:From:Subject:Date:Message-Id:
+	 MIME-Version:Content-Type:Content-Transfer-Encoding:X-B4-Tracking:To:
+	 Cc:X-Mailer;
+	bh=up7fjKwl0qz/RSMHIePspnN5UipsckQdZ/hvhlvX6Ls=;
+	b=I/cUzV1n/4lngH68z5YIx8TgDSW2lj3b8F8U+YVBjLC3dNUyZwytb8r1wDHk5CiVXx48
+	 Yg/Nxp0IMUtXoYaK8bLNRIEd76zKDqI34WR6AA+FzANX/j5CYF4RjNdG2NsBxBz9eYmMb
+	 /HwHeabJAJLnAy1zNoPttVIX0o5N/qqc1rgy43nJkPIC6wiAl+cPf/IFD5ozfXFx9+zer
+	 7AlIntKEzLPaqGCQKstY8LkaowfaE5xBEgZHfE/danNTTGn2jgjGB+uYjAojKTdJipznz
+	 1Ft1AyKUUsae3IPncmBXQ+86X/a9kZCwFbSV/KoOh5VT79jclDR/AwQvdIHx1oagU3w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=none header.from=iscas.ac.cn;
-	spf=pass smtp.mailfrom=iscas.ac.cn;
-	arc=none smtp.remote-ip=159.226.251.25
-Received: from cstnet.cn (smtp25.cstnet.cn [159.226.251.25])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	dmarc=pass header.from=linux.dev;
+	spf=pass smtp.mailfrom=linux.dev;
+	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=HaediPid;
+	arc=none smtp.remote-ip=91.218.175.160
+Received: from mta0.migadu.com (out-160.mta0.migadu.com [91.218.175.160])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 91B97606A31D;
-	Mon, 14 Dec 2026 06:38:31 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 91B97606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=iscas.ac.cn
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=iscas.ac.cn
-Received: from edelgard.fodlan.icenowy.me (unknown [112.94.100.186])
-	by APP-05 (Coremail) with SMTP id zQCowAAXsrc3jR9rv409Aw--.1685S7;
-	Mon, 14 Dec 2026 14:31:25 +0800 (CST)
-From: Icenowy Zheng <zhengxingda@iscas.ac.cn>
-Date: Mon, 14 Dec 2026 14:31:17 +0800
-Subject: [PATCH 05/12] mailbox: th1520: remove the hardcoded 0x4000 offset
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3E2AC606A6AA
+	for <linux-kernel@vger.kernel.org>; Mon, 14 Dec 2026 06:38:45 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3E2AC606A6AA
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=HaediPid
+X-Envelope-To: linux-kernel@vger.kernel.org
+DKIM-Signature: a=rsa-sha256; bh=DsTDeT8NhtLJpak3ss7JLMztbMI3qTanI5nb9oxFJvU=;
+ c=simple/simple; d=linux.dev;
+ h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
+ t=1797230324; v=1; x=1797835124;
+ b=HaediPidqP2AiDDzotIh3VYkBjYrQHT4yQYxtURY8dCz6Dfv37xDbhqw4AfoBmGPz6DnDzLY
+ ardAvr/Jct5wCWQYM+DD9mKUO6xymCMttFsJr2UTKwJp5HDfQ1+xGocCDtrHcbdZIhNTQeFQ99l
+ gJvDmyiqwUOUA9Sb4uWDX9ww=
+X-Envelope-To: linux-kernel@vger.kernel.org
+Received: by smtp.migadu.com with ESMTPS id 87af1b486e053e20;
+	Mon, 14 Dec 2026 06:38:44 +0000
+X-Mizu-Trace-ID: 87af1b486e053e20
+X-Migadu-Flow: FLOW_OUT
+From: Qiliang Yuan <qiliang.yuan@linux.dev>
+Subject: [PATCH 0/2] scsi: avoid an RCU barrier on every SCSI host release
+Date: Mon, 14 Dec 2026 01:38:35 -0500
+Message-Id: <20261214-feat-scsi-host-release-barrier-v1-0-439a35c3899f@linux.dev>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -48,128 +62,44 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-Message-Id: <20261214-mailbox-th1520-add-a210-v1-5-248d1d2eb083@iscas.ac.cn>
-References: <20261214-mailbox-th1520-add-a210-v1-0-248d1d2eb083@iscas.ac.cn>
-In-Reply-To: <20261214-mailbox-th1520-add-a210-v1-0-248d1d2eb083@iscas.ac.cn>
-To: Drew Fustini <fustini@kernel.org>, Guo Ren <guoren@kernel.org>, 
- Fu Wei <wefu@redhat.com>, Jassi Brar <jassisinghbrar@gmail.com>, 
- Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, 
- Conor Dooley <conor+dt@kernel.org>, 
- Michal Wilczynski <m.wilczynski@samsung.com>, 
- Paul Walmsley <pjw@kernel.org>, Palmer Dabbelt <palmer@dabbelt.com>, 
- Albert Ou <aou@eecs.berkeley.edu>, Alexandre Ghiti <alex@ghiti.fr>, 
- Han Gao <gaohan@iscas.ac.cn>
-Cc: linux-riscv@lists.infradead.org, linux-kernel@vger.kernel.org, 
- devicetree@vger.kernel.org, Icenowy Zheng <uwu@icenowy.me>, 
- Icenowy Zheng <zhengxingda@iscas.ac.cn>
-X-Mailer: b4 0.15.0
-X-CM-TRANSID:zQCowAAXsrc3jR9rv409Aw--.1685S7
-X-Coremail-Antispam: 1UD129KBjvJXoWxJF4kWFWkWF4UAw4DCw4xtFb_yoWrGF18pF
-	13uFWSkF4rJF13WFWDtw17Awn5Aw1IqayrZwnIkw17A3sxAry5JF10kFWFgry8JF92vrWa
-	ya98AF1xGFWDJaDanT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
-	9KBjDU0xBIdaVrnRJUUUmq14x267AKxVWrJVCq3wAFc2x0x2IEx4CE42xK8VAvwI8IcIk0
-	rVWrJVCq3wAFIxvE14AKwVWUJVWUGwA2048vs2IY020E87I2jVAFwI0_JF0E3s1l82xGYI
-	kIc2x26xkF7I0E14v26ryj6s0DM28lY4IEw2IIxxk0rwA2F7IY1VAKz4vEj48ve4kI8wA2
-	z4x0Y4vE2Ix0cI8IcVAFwI0_tr0E3s1l84ACjcxK6xIIjxv20xvEc7CjxVAFwI0_Gr1j6F
-	4UJwA2z4x0Y4vEx4A2jsIE14v26F4UJVW0owA2z4x0Y4vEx4A2jsIEc7CjxVAFwI0_GcCE
-	3s1le2I262IYc4CY6c8Ij28IcVAaY2xG8wAqx4xG64xvF2IEw4CE5I8CrVC2j2WlYx0E2I
-	x0cI8IcVAFwI0_Jr0_Jr4lYx0Ex4A2jsIE14v26r1j6r4UMcvjeVCFs4IE7xkEbVWUJVW8
-	JwACjcxG0xvY0x0EwIxGrwACjI8F5VA0II8E6IAqYI8I648v4I1lFIxGxcIEc7CjxVA2Y2
-	ka0xkIwI1lc7CjxVAaw2AFwI0_GFv_Wryl42xK82IYc2Ij64vIr41l4I8I3I0E4IkC6x0Y
-	z7v_Jr0_Gr1lx2IqxVAqx4xG67AKxVWUJVWUGwC20s026x8GjcxK67AKxVWUGVWUWwC2zV
-	AF1VAY17CE14v26r4a6rW5MIIYrxkI7VAKI48JMIIF0xvE2Ix0cI8IcVAFwI0_JFI_Gr1l
-	IxAIcVC0I7IYx2IY6xkF7I0E14v26r4UJVWxJr1lIxAIcVCF04k26cxKx2IYs7xG6r1j6r
-	1xMIIF0xvEx4A2jsIE14v26r1j6r4UMIIF0xvEx4A2jsIEc7CjxVAFwI0_Gr1j6F4UJbIY
-	CTnIWIevJa73UjIFyTuYvjTRNdb1DUUUU
-X-CM-SenderInfo: x2kh0wp0lqwv3d6l2u1dvotugofq/
+X-B4-Tracking: v=1; b=H4sIAOuOH2sC/x3NQQqDQAxG4atI1gbMtAzYq4iL0fnVgGhJRATx7
+ h26fJvv3eQwhdOnuslwquu+lZC6onFJ2wzWXJpCE6IEefOEdLCPrrzsfrBhRXLwkKw4xllibFv
+ IkF8NFeRrmPT6D7r+eX5tQ4RkcAAAAA==
+To: "James E.J. Bottomley" <James.Bottomley@HansenPartnership.com>, 
+ "Martin K. Petersen" <mkp@kernel.org>
+Cc: Bart Van Assche <bvanassche@acm.org>, linux-scsi@vger.kernel.org, 
+ linux-kernel@vger.kernel.org, Qiliang Yuan <qiliang.yuan@linux.dev>
+X-Mailer: b4 0.13.0
 
-The MMIO resource assignment of the SoC device tree overfits the SoC
-memory map without any consideration of the mailbox internal structures,
-thus the "remote-icu0" address points to the start of the 2nd mailbox
-instead of the intended channel for sending interrupt to that mailbox.
-Then in the driver the address is offseted with 0x4000 to get the real
-address of the intended channel. This overfit would prevent the driver
-from supporting other mailboxes in TH1520 or mailboxes in a newer SoC,
-A210.
+Releasing a SCSI host waits for an RCU barrier, even though only hosts
+that ran error handling have a callback to wait for. This makes every
+host removal slower, for example an iSCSI logout or a virtio-scsi
+unplug.
 
-However, by happy coincidence, the offset could be removed without
-hurting the operation of the first mailbox:
+Patch 1 makes scsi_debug wait for its own RCU callbacks on module exit,
+which it currently gets only through the host release barrier. Patch 2
+calls rcu_barrier() only for hosts that queued an error handling
+callback.
 
-- Each mailbox in the SoC is sized 0x4000, and duplicated in the memory
-  map for TEE/REE access control. The first copy is assigned wholly to
-  the world that the mailbox belongs to for receive and the second copy
-  have individual channels assigned for different worlds for sending.
-- The 2nd mailbox, E902, belongs to the same world of the 1st mailbox,
-  C910T. So that the page at 0x0 and 0x4000 not only points to the same
-  register block, but also have the same access control assignment. This
-  means that both pages are interchangeable.
+Removing one scsi_debug host gets 31% faster and removing sixteen
+hosts in one write 33% faster.
 
-Remove the 0x4000 offset for compatibility with further mailboxes.
-
-Testing with unmodified devicetree from v7.4-rc5 shows no regression on
-GPU activation and system reboot.
-
-Signed-off-by: Icenowy Zheng <zhengxingda@iscas.ac.cn>
+Signed-off-by: Qiliang Yuan <qiliang.yuan@linux.dev>
 ---
- drivers/mailbox/mailbox-th1520.c | 20 ++++++--------------
- 1 file changed, 6 insertions(+), 14 deletions(-)
+Qiliang Yuan (2):
+      scsi: scsi_debug: wait for error injection RCU callbacks on exit
+      scsi: core: skip rcu_barrier() for hosts that never ran error handling
 
-diff --git a/drivers/mailbox/mailbox-th1520.c b/drivers/mailbox/mailbox-th1520.c
-index f908b2c0a54b8..3195803b10ef7 100644
---- a/drivers/mailbox/mailbox-th1520.c
-+++ b/drivers/mailbox/mailbox-th1520.c
-@@ -373,7 +373,7 @@ static struct mbox_chan *th1520_mbox_xlate(struct mbox_controller *mbox,
- }
- 
- static void __iomem *th1520_map_mmio(struct platform_device *pdev,
--				     char *res_name, size_t offset)
-+				     char *res_name)
- {
- 	void __iomem *mapped;
- 	struct resource *res;
-@@ -385,8 +385,7 @@ static void __iomem *th1520_map_mmio(struct platform_device *pdev,
- 		return ERR_PTR(-EINVAL);
- 	}
- 
--	mapped = devm_ioremap(&pdev->dev, res->start + offset,
--			      resource_size(res) - offset);
-+	mapped = devm_ioremap(&pdev->dev, res->start, resource_size(res));
- 	if (!mapped) {
- 		dev_err(&pdev->dev, "Failed to map resource: %s\n", res_name);
- 		return ERR_PTR(-ENOMEM);
-@@ -438,27 +437,20 @@ static int th1520_mbox_probe(struct platform_device *pdev)
- 	if (ret)
- 		return ret;
- 
--	/*
--	 * The address mappings in the device tree align precisely with those
--	 * outlined in the manual. However, register offsets within these
--	 * mapped regions are irregular, particularly for remote-icu0.
--	 * Consequently, th1520_map_mmio() requires an additional parameter to
--	 * handle this quirk.
--	 */
- 	priv->local_icu[TH_1520_MBOX_ICU_KERNEL_CPU0] =
--		th1520_map_mmio(pdev, "local", 0x0);
-+		th1520_map_mmio(pdev, "local");
- 	if (IS_ERR(priv->local_icu[TH_1520_MBOX_ICU_KERNEL_CPU0]))
- 		return PTR_ERR(priv->local_icu[TH_1520_MBOX_ICU_KERNEL_CPU0]);
- 
--	priv->remote_icu[0] = th1520_map_mmio(pdev, "remote-icu0", 0x4000);
-+	priv->remote_icu[0] = th1520_map_mmio(pdev, "remote-icu0");
- 	if (IS_ERR(priv->remote_icu[0]))
- 		return PTR_ERR(priv->remote_icu[0]);
- 
--	priv->remote_icu[1] = th1520_map_mmio(pdev, "remote-icu1", 0x0);
-+	priv->remote_icu[1] = th1520_map_mmio(pdev, "remote-icu1");
- 	if (IS_ERR(priv->remote_icu[1]))
- 		return PTR_ERR(priv->remote_icu[1]);
- 
--	priv->remote_icu[2] = th1520_map_mmio(pdev, "remote-icu2", 0x0);
-+	priv->remote_icu[2] = th1520_map_mmio(pdev, "remote-icu2");
- 	if (IS_ERR(priv->remote_icu[2]))
- 		return PTR_ERR(priv->remote_icu[2]);
- 
+ drivers/scsi/hosts.c      | 3 ++-
+ drivers/scsi/scsi_debug.c | 3 +++
+ drivers/scsi/scsi_error.c | 1 +
+ include/scsi/scsi_host.h  | 3 +++
+ 4 files changed, 9 insertions(+), 1 deletion(-)
+---
+base-commit: 0c2bc7e77f8a46125d6da37a048612fe7dd4be24
+change-id: 20261214-feat-scsi-host-release-barrier-d16699e1bd30
 
+Best regards,
 -- 
-2.56.1
+Qiliang Yuan <qiliang.yuan@linux.dev>
 
