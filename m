@@ -1,85 +1,88 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.198.163.10
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797242604;
-	b=yYsDyNQGpjXwKEVqjaM//sQ5pDvzVsOVc5fcdNHQKBImTGtx1D18KWoMd1kdwJpePiT9
-	 eLiMVU6xdfJRKmuWH61/zQD17HafyiY1t5ldiUsPCckGzjpEI0+22tay6zIfmiV/yq2cA
-	 QLHpNGqMehwidQj+lIR4aiQVHF38K7CCdUuXfwahXKZvbCbcq62X1wcXEJewmNQUsIGwZ
-	 jCxDxG2ikLnE/Vvzu01KOvGvNrm5fLJTa62eR1inALtzhjIt9pBXO/VMTXfnJmygdwrgq
-	 TBTCe89Q7gRr2C9SWJ2cNwCdcSB0DfdBpxNf3h9aEZiRu3JhlMp63kVvZXFT3yx+udg==
+	t=1797242630;
+	b=3TtsO7l309YWsP7YIsP07YU8cdBz2YXswmLMY7TEquXdWJf08DC4BGpX6iGEtaYC72bf
+	 9Qw6ArLvkUNfdeM53b3h6d4nlTodafNjULsCHWeh4quGTJXAo69IMslpEyJLy8r6SOwIi
+	 26k+CoxbbGv6FAQuCRX6xqglsNWCwXE5LQ7kzdO1DEdxPZ7UarJfmKXX7I9g50oc1wUE3
+	 veqFfnzwWacuJBioOLS+CHWSRKf/9t4wldIY3Z2Oq2bIB1zBc0ppNkwrSyKGsZFdZhVpq
+	 IikLHrCUZpKuJ9Vp3NdN9L+NKWHexzJl18uetmQjnSlvS5U7Ih7PhWsZiHg8OPiFFGQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797242604;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=mOFkMU2iZ0yZZyiLugjCTPzx9xyxeg3kIGJ1It0bGuw=;
-	b=h5ypwZF0vJD4spyAbCjnephhwq1Yfapxv5sF480UTtZjPYNJY+v6O4sM2/PuAWsoaLbm
-	 yYXWzDVIGLGa5Hc1zYbdC5NEgHBtQWConR2dvgdj07Lf4r4pmGhawFu8tVH0TZmIYPxL5
-	 QSh5D/jPpCrnLk+jehmH19cjUJknNJvmewRxI3oXEMowHhyE5xWZsETCJ4ecA6Gj/k5z+
-	 gh98CD//53iH0Cmd2XUhdEAQtkZ5U8mq0+TN0ZPQLMq11odImfUuW2wiDv5hZgFHph5Un
-	 u2Ym3YEp3DEtyGym6TONVc2jEGYIvm/rtgzM6yirn8pa85VbhV1hbIpHGyQEFagTvpg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797242630;
+	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
+	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
+	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:From:Date:To:cc:
+	 Subject:In-Reply-To:Message-ID:References:MIME-Version:Content-Type;
+	bh=3vjd+eep56/PpDoqZS+FaTvxEI4bv5tudDGUP5GjoE0=;
+	b=ovJ+vEUOz11HQyq7+C/2oKok06TMvH4Xy6GM7c3s7ayvMjC1Vl2nBIWmq5sr2aSqWXke
+	 PG28zi3Vs/A5K24oNby+oZIi0GZWOxgjAUVsjy7jAkdoEgIlp+IppG6b3+ew8tG2UVNwG
+	 Vd0XwDjke1FBgeO63atubbWqiYVZzx5g2qtGuosXxMOOwwgrVjuwr1r3V1NCr/SMx3MaB
+	 OYycisK1rptFTaPW1u5J8V++f7LdVoDgikxmi9E0VAdro9EAZ+QD1w2lsiH6/TPVFCodH
+	 fNDfdbCauUOELwkefVAW9W3GGQaTW95YQFmLMGWm14NAYMPBI3olgP3spR+Ubq8D5bw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=NbtfANcs;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=linux.intel.com;
+	spf=pass smtp.mailfrom=linux.intel.com;
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=SviW4XCQ;
+	arc=none smtp.remote-ip=192.198.163.10
+Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.10])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CAA7C606A31D;
-	Mon, 14 Dec 2026 10:03:24 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D36BA606A31D;
+	Mon, 14 Dec 2026 10:03:49 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D36BA606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.intel.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.intel.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=NbtfANcs
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 67D641F00936;
-	Mon, 14 Dec 2026 10:03:11 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797242604;
-	bh=mOFkMU2iZ0yZZyiLugjCTPzx9xyxeg3kIGJ1It0bGuw=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=NbtfANcs23Fdh1zoZDm3DCLZp3BiPqe6B7v3KtndH0ykqJ+7DGWBS+2+pKc73FYMB
-	 Rk1MPDoB1pFDAHIAtkBHa9dCZaxvqgup6t8BcH7vYSA7g4YEBxsO5O2ZXqJtQtByBp
-	 VyI2+zAIzEB9nz1+CkBkS6au5eR0QK/9N+WF8hu5so/qSXTG3qdv+cFvmcyzAxNDff
-	 TQhpGqkdR77ebCAprZGvFHzdma3NpeRmz/xynqmNHMwA0ce7iM13o9855qjIiRgIb+
-	 X5iL8j3S9AaQskd0SPRZEeOyRS2Os0dsekdYDf2BqHZirDBzi9SAPiNz5Lv39sQcX9
-	 9/YhU+8hBmzCg==
-Date: Mon, 14 Dec 2026 10:03:08 +0000
-From: "Lorenzo Stoakes (ARM)" <ljs@kernel.org>
-To: Steven Rostedt <rostedt@goodmis.org>
-Cc: Borislav Petkov <bp@alien8.de>, Chris Down <chris@chrisdown.name>, 
-	Andrew Morton <akpm@linux-foundation.org>, "Liam R. Howlett" <liam@infradead.org>, 
-	Jeff Xu <jeffxu@google.com>, David Hildenbrand <david@kernel.org>, 
-	Vlastimil Babka <vbabka@kernel.org>, Jann Horn <jannh@google.com>, Pedro Falcato <pfalcato@suse.de>, 
-	Mike Rapoport <rppt@kernel.org>, Suren Baghdasaryan <surenb@google.com>, 
-	Michal Hocko <mhocko@suse.com>, Kees Cook <kees@kernel.org>, Andrey Vagin <avagin@gmail.com>, 
-	Alexander Mikhalitsyn <alexander@mihalicyn.com>, Shuah Khan <shuah@kernel.org>, Oleg Nesterov <oleg@redhat.com>, 
-	Masami Hiramatsu <mhiramat@kernel.org>, Peter Zijlstra <peterz@infradead.org>, 
-	Jiri Olsa <jolsa@kernel.org>, Thomas Gleixner <tglx@kernel.org>, 
-	Ingo Molnar <mingo@redhat.com>, Dave Hansen <dave.hansen@linux.intel.com>, 
-	"H. Peter Anvin" <hpa@zytor.com>, Andy Lutomirski <luto@kernel.org>, 
-	Catalin Marinas <catalin.marinas@arm.com>, Will Deacon <will@kernel.org>, 
-	Mark Rutland <mark.rutland@arm.com>, Huacai Chen <chenhuacai@kernel.org>, 
-	WANG Xuerui <kernel@xen0n.name>, Paul Walmsley <pjw@kernel.org>, 
-	Palmer Dabbelt <palmer@dabbelt.com>, Albert Ou <aou@eecs.berkeley.edu>, 
-	Alexandre Ghiti <alex@ghiti.fr>, Heiko Carstens <hca@linux.ibm.com>, 
-	Vasily Gorbik <gor@linux.ibm.com>, Alexander Gordeev <agordeev@linux.ibm.com>, 
-	Christian Borntraeger <borntraeger@linux.ibm.com>, Sven Schnelle <svens@linux.ibm.com>, 
-	Vincenzo Frascino <vincenzo.frascino@arm.com>, Paul Moore <paul@paul-moore.com>, 
-	James Morris <jmorris@namei.org>, "Serge E. Hallyn" <serge@hallyn.com>, 
-	Jonathan Corbet <corbet@lwn.net>, Randy Dunlap <rdunlap@infradead.org>, linux-mm@kvack.org, 
-	linux-hardening@vger.kernel.org, linux-kselftest@vger.kernel.org, linux-doc@vger.kernel.org, 
-	linux-security-module@vger.kernel.org, linux-trace-kernel@vger.kernel.org, x86@kernel.org, 
-	linux-arm-kernel@lists.infradead.org, loongarch@lists.linux.dev, linux-riscv@lists.infradead.org, 
-	linux-s390@vger.kernel.org, linux-kernel@vger.kernel.org, kernel-team@meta.com, 
-	sashiko-bot@kernel.org, Jiri Olsa <olsajiri@gmail.com>
-Subject: Re: [PATCH v4 0/4] mseal sysmap: Choose system mapping sealing at
- boot
-Message-ID: <ax-7G6j0FSo5NoCF@gremlin>
-References: <cover.1796862702.git.chris@chrisdown.name>
- <20261210004620.GDaxn2XBext3fuAx1Q@fat_crate.local>
- <20261209203133.6942f991@robin>
- <20261210015921.GGaxoHed-JVVbEFUVN@fat_crate.local>
- <20261210092313.78d1a4a0@gandalf.local.home>
- <axq_lF4hftlq50IK@gremlin>
- <20261211114524.5ce24fe2@gandalf.local.home>
- <axw2Y8yWLYpODdz-@gremlin>
- <20261211140704.755b7980@gandalf.local.home>
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=SviW4XCQ
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
+  t=1797242630; x=1828778630;
+  h=from:date:to:cc:subject:in-reply-to:message-id:
+   references:mime-version;
+  bh=3vjd+eep56/PpDoqZS+FaTvxEI4bv5tudDGUP5GjoE0=;
+  b=SviW4XCQgw3q1qHDCSt0Kzn8x7BWDexQA5KA/0jBHefKySyaFsHBlMIR
+   gBwhaFEGsOGQ8bHYn/FbFlbCgHWSXxaUsxkJGKS/2BBt9dbDkhhG3KmD/
+   MCj2fkqdkYILLy+moUCK59/N3ClGUQpZQMd+0vkqBC7NoaIgp/iiAKn9a
+   HQ+OkGMrkrQJLp86CXsw22CdAxZiLyawB/NOE1NFO2jwFVKE2tAH9u6OR
+   E8Mas1Iw4oBJheacHfWtDqi9VHMyhEsVjmtM92BS2XV8AwgJdYChP2p+S
+   11p4LpnhPPqSdcMtU5dhVuzd/N9mYEYrgUs+vvqIo3A46IStPRNZS/t2d
+   g==;
+X-CSE-ConnectionGUID: CB9lxfmLRxGwGw0NjnVsSg==
+X-CSE-MsgGUID: pfAzdmKIRO2FfaRJeqvYuQ==
+X-IronPort-AV: E=McAfee;i="6800,10657,11995"; a="6148246"
+X-IronPort-AV: E=Sophos;i="6.29,98,1794902400"; 
+   d="scan'208";a="6148246"
+Received: from orviesa008.jf.intel.com ([10.64.159.148])
+  by fmvoesa104.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 14 Dec 2026 02:03:49 -0800
+X-CSE-ConnectionGUID: /VdXJTGpT6qTI+haA+Wy6A==
+X-CSE-MsgGUID: kGZV6PIkT4e4suDhiVGoBA==
+X-ExtLoop1: 1
+X-IronPort-AV: E=Sophos;i="6.29,98,1794902400"; 
+   d="scan'208";a="16348061"
+Received: from ijarvine-mobl1.ger.corp.intel.com (HELO localhost) ([10.245.245.177])
+  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 14 Dec 2026 02:03:42 -0800
+From: =?UTF-8?q?Ilpo=20J=C3=A4rvinen?= <ilpo.jarvinen@linux.intel.com>
+Date: Mon, 14 Dec 2026 12:03:38 +0200 (EET)
+To: Lee Jones <lee@kernel.org>
+cc: LKML <linux-kernel@vger.kernel.org>, 
+    "Derek J. Clark" <derekjohn.clark@gmail.com>, 
+    =?ISO-8859-15?Q?Thomas_Wei=DFschuh?= <linux@weissschuh.net>, 
+    Andy Shevchenko <andriy.shevchenko@linux.intel.com>, 
+    Basavaraj Natikar <Basavaraj.Natikar@amd.com>, 
+    Dmitry Torokhov <dmitry.torokhov@gmail.com>, 
+    Hans de Goede <hansg@kernel.org>, 
+    Harshit Mogalapalli <harshit.m.mogalapalli@oracle.com>, 
+    Jorge Lopez <jorge.lopez2@hp.com>, Kees Cook <kees+treewide@kernel.org>, 
+    Kuppuswamy Sathyanarayanan <sathyanarayanan.kuppuswamy@linux.intel.com>, 
+    Linus Walleij <linusw@kernel.org>, 
+    Mario Limonciello <mario.limonciello@amd.com>, 
+    Mark Pearson <mpearson-lenovo@squebb.ca>, 
+    Muhammad Bilal <meatuni001@gmail.com>, platform-driver-x86@vger.kernel.org, 
+    Rong Zhang <i@rong.moe>, Shyam Sundar S K <Shyam-sundar.S-k@amd.com>
+Subject: Re: [PATCH v2 00/10] platform/x86: Fix lifetime, bounds, overflow,
+ and IRQ ordering bugs
+In-Reply-To: <20261213161447.3225155-1-lee@kernel.org>
+Message-ID: <5a15376d-4119-f833-97f5-700ddafad8ce@linux.intel.com>
+References: <20261213161447.3225155-1-lee@kernel.org>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -89,77 +92,79 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261211140704.755b7980@gandalf.local.home>
+Content-Type: multipart/mixed; boundary="8323328-67688019-1797242618=:1197"
 
-On Fri, Dec 11, 2026 at 02:07:04PM -0500, Steven Rostedt wrote:
-> On Fri, 11 Dec 2026 18:19:26 +0000
-> "Lorenzo Stoakes (ARM)" <ljs@kernel.org> wrote:
->
-> > > Well, for me, the AI patches I get are mostly bug fixes, so Sashiko has
-> > > been a very good reviewer on those. Because what happens is that the bug
-> > > fix being sent to me can cause another bug, and Sashiko usually catches
-> > > that.
-> >
-> > Yeah that might explain some of the difference in experience
-> > here. Obviously get plenty of those too in mm, but also feature series as
-> > well.
->
-> mm is also a much bigger subsystem than tracing is so I can imagine you see
-> a lot more crap than I do. I've been very lucky as it's basically 3 to 1
+  This message is in MIME format.  The first part should be readable text,
+  while the remaining parts are likely unreadable without MIME-aware tools.
 
-Yeah, I think people seem to target mm for some reason for a lot of this stuff
-too :)
+--8323328-67688019-1797242618=:1197
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: QUOTED-PRINTABLE
 
-> signal to noise for me with the AI patches. The bugs they find are
-> legitimate bugs. That's probably because there's a lot of rarely used
-> tracing features that have a lot of bugs in them when used excessively.
-> Specifically the histogram and synthetic events (which really need a full
-> rewrite, and I may even use AI to do that! ;-)
+On Sun, 13 Dec 2026, Lee Jones wrote:
 
-Yup we're seeing 'certain' areas of mm we knew were iffy getting actually very
-valid fixes, so alongside the slop there's some good being done there.
+> These issues were reported by Sashiko.
+>=20
+> This series addresses ten Critical and High severity reports across
+> platform/x86 drivers, rebased onto linux-next.  The fixes cover devres
+> and SMU error handling in amd/pmc, attribute store error propagation,
+> integer overflow, sysfs kobj lifetime, and alignment padding in
+> hp-bioscfg, probe/remove IRQ ordering in lenovo-yogabook, and error
+> teardown in x86-android-tablets.
+>=20
+> v1 =3D> v2:
+>  - Rebase onto latest linux-next
+>  - hp-bioscfg (patch 3): refactor ATTRIBUTE_PROPERTY_STORE() and
+>    store_password_instance() to use __free(kfree) and early error exits
+>    per Ilpo Jarvinen
+>  - lenovo-yogabook (patch 8): move yogabook_remove() into an
+>    error_remove: unwind label per Ilpo Jarvinen
+>=20
+> Cc: "Derek J. Clark" <derekjohn.clark@gmail.com>
+> Cc: "Ilpo J=C3=A4rvinen" <ilpo.jarvinen@linux.intel.com>
+> Cc: "Thomas Wei=C3=9Fschuh" <linux@weissschuh.net>
+> Cc: Andy Shevchenko <andriy.shevchenko@linux.intel.com>
+> Cc: Basavaraj Natikar <Basavaraj.Natikar@amd.com>
+> Cc: Dmitry Torokhov <dmitry.torokhov@gmail.com>
+> Cc: Hans de Goede <hansg@kernel.org>
+> Cc: Harshit Mogalapalli <harshit.m.mogalapalli@oracle.com>
+> Cc: Jorge Lopez <jorge.lopez2@hp.com>
+> Cc: Kees Cook <kees+treewide@kernel.org>
+> Cc: Kuppuswamy Sathyanarayanan <sathyanarayanan.kuppuswamy@linux.intel.co=
+m>
+> Cc: Linus Walleij <linusw@kernel.org>
+> Cc: Mario Limonciello <mario.limonciello@amd.com>
+> Cc: Mark Pearson <mpearson-lenovo@squebb.ca>
+> Cc: Muhammad Bilal <meatuni001@gmail.com>
+> Cc: platform-driver-x86@vger.kernel.org
+> Cc: Rong Zhang <i@rong.moe>
+> Cc: Shyam Sundar S K <Shyam-sundar.S-k@amd.com>
+>=20
+> Lee Jones (10):
+>   platform/x86/amd: pmc: Release devres group before pci_dev_put()
+>   platform/x86/amd: pmc: Check SMU command errors when fetching DRAM
+>     address
+>   platform/x86: hp-bioscfg: Propagate negative instance ID on attribute
+>     store
+>   platform/x86: hp-bioscfg: Avoid integer overflow in
+>     audit_log_entries_show()
+>   platform/x86: hp-bioscfg: Store sysfs kobj only after
+>     sysfs_create_group()
+>   platform/x86: hp-bioscfg: Account for alignment padding in
+>     hp_get_integer_from_buffer()
+>   platform/x86: lenovo-yogabook: Free IRQ before yogabook_remove()
+>   platform/x86: lenovo-yogabook: Request IRQ after yogabook_probe()
+>   platform/x86: x86-android-tablets: Avoid use-after-free of adap->dev
+>     on error
+>   platform/x86: x86-android-tablets: Put local pinctrl on error in
+>     Lenovo codec init
 
->
-> I usually send Linus fixes in two or maybe three release candidates. Now I'm
-> sending a list of fixes *every* rc release! That has never been the case
-> before.
->
-> It does make my workload higher, but I actually like the fact that bugs are
-> being fixed. Even if they are for rarely used features. I'm working on making
-> them more known and using them more.
+Hi,
 
-One hopes the fix wave will calm down, time will tell...
-
-But valid AI stuff != slop.
-
->
->
-> > > Please take some time off and relax. You deserve it. It really sounds like
-> > > this is taking a toll on you and I do care about how *you* feel.
-> >
-> > Thanks that's kind of you to say. Sorry if I sound irate here, I mean I am
-> > irate, but at the schloppers more than anything/anybody else...
->
-> Hey no problem, I fully understand your frustration.
-
-Thanks :) Will buy you a pint at $NEXT_CONF :)
-
->
-> BTW, completely off topic, but I did order your book and received the
-> digital copy of it, but when am I supposed to get the hard copy?
-
-Ah well yeah :) Let me say that I am as eager as anybody to get the hardback,
-and sorry to everybody who pre-ordered and is still waiting.
-
-So we're currently still in the edit (though making good progress), and hope to
-get things sorted early next year.
-
-Hopefully you should have access to the early access PDF which has the full
-text, albeit unedited.
-
-Thanks for buying the book :)
+Since these are largely independent, I did now take non-hp-bioscfg=20
+changes from this series. Muhammad has a few comments on the hp-bioscfg=20
+ones.
 
 --
-Cheers, Lorenzo
+ i.
+--8323328-67688019-1797242618=:1197--
