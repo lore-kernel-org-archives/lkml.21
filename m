@@ -1,57 +1,57 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797242314;
-	b=pupNzDCD/Sy9vnXT2lbq43UAEIhLSbtBI5CDNZgk9+QpxdlA40jpWWhp48F+kWXMuXf+
-	 EYDo6nSwBIoIi3YpaouEb+TYzXGhUXyFFVWXzqd/nk8xjImcOHmxPVptPaE31UsXdmfvn
-	 tcn5WuhYXnIjIefIBEYSeBjLK4mQpzUrUUlNDSIxnj63QLqGO5EXvUu6EJ30mNBeefObs
-	 EcC4DmEFStt0beHwFT1PEeeQ+mIWWV/kCzK5dh65qSI+M2FNaYudCEAzH9ARVc7PcuIna
-	 uNoFtKcV4M3VJotkC8PCEao5XWBr6Pn7R4JA501SYaBQUIVZw9TPFeiXfohonytNzmA==
+	t=1797242315;
+	b=TPpoKY7/cmIy+2wchbN6KZ2Uz+/o/Kb8eoR928bZjJVQiU+ZBXFinL20OGdKQZu1xgsm
+	 jkROeJgsRoOKRDj2d8w4Hwhud1LseaZ28HR+bEz4JyL1zg43CPeJBFGU4EYcypT5HICzl
+	 FjoXvKV9eqQkUEVqlPbJzC93takhHYnj98tkrJOfU2YKf3M8JhLbl2AcM2Frg0e8ZhTPd
+	 nvDSqQlJL450ZIAq+3W9eUBASM3/bbcHjCpLJIP0w6l5PdkCSmfQYA8QAfeYHyeY+PlL1
+	 E7ABybFxw5uK96DOR2KD10yK7YIyGWJd24dW2BiGAVkFPLVoMAdW2HeYoZYK21pt5qg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797242314;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797242315;
 	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
 	 In-Reply-To:References:X-sashiko-severity:Content-Type:
 	 Content-Transfer-Encoding:MIME-Version;
-	bh=o2Jm3DdZLx+8hw9DjmFtFYA8b2oxiDVJY4OwdbIkXSo=;
-	b=f6DKqHJeEpEur5Eza52Q6hr1i8GfoDI1UtYAOQoewm68LXDsGHQ1uNEiAKHxP/Cnv3Fv
-	 wEr0QEg90ur/O2q7YKLo+olbsdb8OBmwbD3lZ/qWvNFwksHvCEambWUBJt0Ig4bP3dHOD
-	 ADY0W1HrwSffmxD0Pz6UzR3wJ+9fOLZYrUKAg34ctotyEArHGKLb/9yTyTzk2AZtV4x/x
-	 KEr+11gRgdJpLczB3w6OjD0/k4V+AeSWbdHdA5czgG03WcihBlomTFnOJo9ZDW318ASAS
-	 BPlS9G8Gqe2Iy9MSp1yUEXV29dY1m3AGrTA3IyBazYGYPAqZtulikAF22LjUw+bABAg==
+	bh=j36rfaAsKi2wghVUZ61LMCpHhLhGwV+gBK1YO3BNQqQ=;
+	b=Ery1tDbg8huNZ+rlPfxGuNaLuWDRT4lJpYd98ygGJy9xFl0oWC+oQT4Wcff4W295ZqFE
+	 EsFo6ozy24KakKjs2iAvGR+yRvwf4Cp8GfzJzJvPZYgmpgyTsUzL7rZ7BvrpWXjRrqFEz
+	 y9Lm93pNZdWss9yh8QH9R8AdisHwpvpAEm49IfVJVfUhJkzgLKv8M/zyL+385MDdK+58F
+	 IrZnqDHHpNHPcOIBZwz+lgDC2rR0RixlqJc8PjIgP0Y/uaCqKyB0OAXeo54jcUW2mwk+R
+	 gEll3rCaf5321ZPYWD9raX9RmL/8rJ+Pmeco1mqS5YrtrYNh+SwKyu/joiS0GZeG7Kw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Fj8iI2ar;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=b2eVhurr;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C94C5606A31D;
-	Mon, 14 Dec 2026 09:58:34 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C304B606A334;
+	Mon, 14 Dec 2026 09:58:35 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Fj8iI2ar
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id C40D51F01563;
-	Mon, 14 Dec 2026 09:58:33 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=b2eVhurr
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 040B11F01563;
+	Mon, 14 Dec 2026 09:58:34 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797242314;
-	bh=o2Jm3DdZLx+8hw9DjmFtFYA8b2oxiDVJY4OwdbIkXSo=;
+	s=k20260515; t=1797242315;
+	bh=j36rfaAsKi2wghVUZ61LMCpHhLhGwV+gBK1YO3BNQqQ=;
 	h=Subject:From:To:Cc:Date:In-Reply-To:References;
-	b=Fj8iI2areL9KTPEZixQAebRgiE4ibeIZ1UKTCf0pOh4FMKvDI8SdMkxqeGhQdjZzR
-	 SHmwWIv+g+R2u0ltukHWRRozkHZGqT2vFSyXRxMBR01gI57Uv6ldWWyNzmSv230UyY
-	 INDP372uzer3/ycTCvMrdiTCrX7qolrmCBmCJjgVApeVKKjFBB+tqGel7gsDE7Cx8z
-	 EIUd/MnhzVe7737dcpYJ5QYhqiahp49lA59EtKUCsGzVWeyBYwmI/AxVsigXQiXOOO
-	 go+PVxkTclOXI9ZEdKlMuyCp6MXf8YTaZV8KOixhjmXErzwVy/dvhJ59zYqi6FYBoi
-	 hZipmDBhhA1Fw==
-Subject: Re: [PATCH net-next v6 2/3] amt: bound the source-state work of one
- Membership Update
+	b=b2eVhurrehjZVjhGZUSufWCY3LoS21B35KUZPPLcuP7pHxoMeIwuC36k9dnrezSPW
+	 ujTD6uXt1JW9OIr3JhvxfvHwGnep67y0o0LI5e4VLpHs7XHOmlv4D/uS1EQxJR8jrc
+	 g74bG4MTN3vKQs5FMNG9tc4n79B8cBS7R/GCFfOlSnKc+K+kUI2dW+HPvM22Agwe7i
+	 j1ZGMi1JBLME4YSy/t9VpMQmf0bLTmFcXoZ7XTF5U5R3J6j9I+Dvp2FzPQ3DzOhrFq
+	 uwMMqlw8AUI2sZcrGH2Lkj6Tf7h7ncoiqhO2YqVVziz8VUb7tuBOL0pxIaNd9SeY2p
+	 EXll+1gld0p+Q==
+Subject: Re: [PATCH net-next v6 3/3] amt: make the per-tunnel group and source
+ limits configurable
 From: netdev-bot+sashiko@kernel.org
 To: omar@blockcast.net
 Cc: ap420073@gmail.com, andrew+netdev@lunn.ch, davem@davemloft.net,
  edumazet@kernel.org, kuba@kernel.org, pabeni@redhat.com,
  netdev@vger.kernel.org, linux-kernel@vger.kernel.org, horms@kernel.org,
  willemb@google.com
-Date: Mon, 14 Dec 2026 09:58:33 +0000
-Message-ID: <179724231333.3136.7859767765424325292@kernel.org>
-In-Reply-To: <20261210091732.4091243-3-omar@blockcast.net>
-References: <20261210091732.4091243-3-omar@blockcast.net>
+Date: Mon, 14 Dec 2026 09:58:34 +0000
+Message-ID: <179724231455.3136.4045464550964859399@kernel.org>
+In-Reply-To: <20261210091732.4091243-4-omar@blockcast.net>
+References: <20261210091732.4091243-4-omar@blockcast.net>
 X-sashiko-severity: Medium
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 8bit
@@ -76,140 +76,139 @@ If any of them are legitimate and you plan to respin, please let patchwork
 know by including "pw-bot: cr" as a separate line at the end of your reply
 (one such reply per series is enough).
 
-- [Medium] amt_report_budget() allows twice the cost of a one-record-per-
-  group refresh.
-- [Low] This patch has no Fixes: tag, even though its commit message
-  describes a remotely triggerable bug: an authenticated AMT gateway can…
+- [Medium] With small configured limits, amt_report_budget()
+  (drivers/net/amt.c:2214-2222) can fall below the cost of a single…
+- [Low] amt_tunnel_expire() (drivers/net/amt.c:1471-1518) holds the
+  device-wide amt->lock with BHs disabled across…
 
 --
 
-amt: bound the source-state work of one Membership Update
+amt: make the per-tunnel group and source limits configurable
 
-This patch charges each group record of an IGMPv3/MLDv2 Membership Update
-for the walks over its group's buckets and sources and for its per-source
-lookups. It stops applying records once the total goes over twice the cost
-of refreshing every group the tunnel may hold. The budget is enforced in
-amt_igmpv3_report_handler() and amt_mldv2_report_handler().
-
-> Found by review (Sashiko), not seen at runtime; a gateway that completes
-> the Request and Query exchange can send such an Update.
->
-> Assisted-by: LLM
-> Signed-off-by: Omar Ramadan <omar@blockcast.net>
-
-[Severity: Low]
-Should this patch carry Fixes: tags? The commit message describes a remote
-gateway causing unbounded softirq work under tunnel->lock. Stable
-backporters will need to know which kernels are affected.
-
-Two commits introduced the per-record loop with ip_mc_may_pull() as its
-only bound:
-
-  amt_igmpv3_report_handler():
-    bc54e49c140b ("amt: add multicast(IGMP) report message handler")
-
-  amt_mldv2_report_handler():
-    b75f7095d4d4 ("amt: add mld report message handler")
-
-So perhaps:
-
-Fixes: bc54e49c140b ("amt: add multicast(IGMP) report message handler")
-Fixes: b75f7095d4d4 ("amt: add mld report message handler")
-
-The earlier patch in this series, "amt: make the A-B source walk linear",
-has no Fixes: tag either. The patch "amt: make the per-tunnel group and
-source limits configurable" does not add them.
+This adds IFLA_AMT_MAX_GROUPS and IFLA_AMT_MAX_SOURCES, so the per-tunnel
+group and source limits of a relay can be set when the link is created.
+They are capped at 512 and 4096. Source lookups are now charged by chain
+length, and amt_report_budget() is capped at the cost of one MTU-sized
+legitimate report.
 
 > diff --git a/drivers/net/amt.c b/drivers/net/amt.c
-> index 79d68bcc7ccfd..f24964831e87e 100644
+> index f24964831e87e..5382c84222cc8 100644
 > --- a/drivers/net/amt.c
 > +++ b/drivers/net/amt.c
-> @@ -2157,11 +2157,45 @@ static void amt_igmpv2_leave_handler(struct amt_dev *amt, struct sk_buff *skb,
 
 [ ... ]
 
-> +static u64 amt_rec_cost(const struct amt_dev *amt,
-> +			const struct amt_tunnel_list *tunnel,
-> +			const struct amt_group_node *gnode, u16 nsrcs)
-> +{
-> +	u32 nr_sources = gnode ? gnode->nr_sources : 0;
+>  static u64 amt_report_budget(const struct amt_dev *amt)
+>  {
+> -	return 2 * ((u64)AMT_REC_WALKS *
+> -		    ((u64)amt->max_groups * amt->hash_buckets +
+> -		     2 * amt->max_sources) +
+> -		    (u64)AMT_REC_LOOKUPS * amt->max_sources);
+> +	u64 mtu = max_t(u64, READ_ONCE(amt->dev->mtu), ETH_DATA_LEN);
+> +	u64 srcs = min_t(u64, amt->max_sources, mtu / sizeof(__be32));
+> +	u64 recs = mtu / sizeof(struct igmpv3_grec);
 > +
-> +	if (!gnode && tunnel->nr_groups >= amt->max_groups)
-> +		return amt->max_groups;
-> +
-> +	return (u64)AMT_REC_WALKS * (amt->hash_buckets + nr_sources + nsrcs) +
-> +	       (u64)AMT_REC_LOOKUPS * nsrcs;
-> +}
-
-[ ... ]
-
-> +static u64 amt_report_budget(const struct amt_dev *amt)
-> +{
-> +	return 2 * ((u64)AMT_REC_WALKS *
-> +		    ((u64)amt->max_groups * amt->hash_buckets +
-> +		     2 * amt->max_sources) +
-> +		    (u64)AMT_REC_LOOKUPS * amt->max_sources);
-> +}
-
-[ ... ]
-
-> @@ -2194,6 +2228,13 @@ static void amt_igmpv3_report_handler(struct amt_dev *amt, struct sk_buff *skb,
->  		memset(&host, 0, sizeof(union amt_addr));
->  		host.ip4 = saddr;
->  		gnode = amt_lookup_group(tunnel, &group, &host, false);
-> +		work += amt_rec_cost(amt, tunnel, gnode, nsrcs);
-> +		if (work > budget) {
-> +			netdev_dbg(amt->dev,
-> +				   "Membership Update over work budget, %u of %u records ignored\n",
-> +				   ngrec - i, ngrec);
-> +			break;
-> +		}
+> +	return min(2 * amt_report_cost(amt, amt->max_groups, amt->max_sources),
+> +		   amt_report_cost(amt, recs, srcs));
+>  }
 
 [Severity: Medium]
-Can this budget cut short a legitimate State-Change report?
+Can this budget drop below the cost of one legitimate group record when
+the new limits are set very low?
 
-amt_rec_cost() charges every record for an existing or admissible group at
-least AMT_REC_WALKS * hash_buckets = 7 * 256 = 1792. With the defaults,
-amt_report_budget() returns:
+Both bounds assume a report names at most max_sources record sources. A
+gateway doesn't know the relay's limits, though, and amt_rec_cost() still
+charges every source the record lists:
 
-  2 * (7 * (32 * 256 + 2 * 128) + 8 * 128) = 120320
+	return (u64)AMT_REC_WALKS * (amt->hash_buckets + nr_sources + nsrcs) +
+	       (u64)AMT_REC_LOOKUPS * amt_lookup_cost(amt) * nsrcs;
 
-igmpv3_send_cr() and mld_send_cr() emit an ALLOW and a BLOCK record for
-every group with pending source changes. If all 32 groups change, the
-report has 64 records, and the bucket walks alone cost 64 * 1792 = 114688.
+Take IFLA_AMT_MAX_GROUPS=1 and IFLA_AMT_MAX_SOURCES=1, a relay limited to
+one (S,G) per tunnel. The first bound is 2 * (7 * (256 + 2) + 8) = 3628,
+and min() picks it.
 
-Across those records the stored-source term is at most 7 * 2 * 128 = 1792,
-and each record source adds 7 + 8 = 15. So once the report names more
-than 256 sources in total, work goes over budget. The break above then
-drops the remaining records, usually the ALLOW/BLOCK records of the last
-groups. With exactly 256 sources, work == budget and the report is still
-accepted.
+One IGMPv3 record for the tunnel's existing group (nr_sources=1) that
+lists S sources costs 7 * (256 + 1 + S) + 8 * S = 1799 + 15 * S. That is
+over budget once S >= 122, and a 1500-byte report can carry about 367
+sources in one record. With max_groups=2 and max_sources=1 the budget is
+7212, and S >= 361 exceeds it.
 
-One example is a full tunnel (128 sources, 4 per INCLUDE group) with a
-host that tracks some sources the relay refused at its cap. A source swap
-that names 257 sources loses its last record.
+In those cases amt_igmpv3_report_handler() reaches this check on the
+first record:
 
-The IGMPv3 payload for that is 8 + 64 * 8 + 257 * 4 = 1548 bytes. That
-fits on a gateway whose amt device gets a jumbo underlay MTU
-(dev->mtu = stream_dev->mtu - AMT_GW_HLEN). Another gateway
-implementation could also send it fragmented.
+		if (work > budget) {
+			...
+			break;
+		}
 
-The robustness retransmissions carry the same records and get cut at the
-same point. The lost changes only take effect at the next periodic
-current-state report. amt_mldv2_report_handler() truncates the same way.
+It then ignores that record and every later one, including IS_IN, TO_IN
+and BLOCK records that would refresh or remove state. The MLDv2 report
+handler behaves the same way. Without the budget, amt_add_srcs() would
+have stopped adding at max_sources, and the group timer would still have
+been refreshed.
 
-The commit message says:
+amt_newlink() accepts any non-zero value up to the policy maximum, so this
+patch makes such a configuration possible. The defaults are not affected:
+the budget there is 120320, and the largest MTU-sized record costs about
+8.2K.
 
-  A report that refreshes the whole tunnel uses half of that; a larger
-  one is truncated
-
-Does that estimate cover this two-records-per-group form?
-
-The later patch "amt: make the per-tunnel group and source limits
-configurable" gives the same result at the defaults. Its
-amt_report_budget() returns min(120320, 337920) = 120320.
+Should the first bound allow for records that list more sources than
+max_sources?
 
 [ ... ]
+
+> @@ -3652,8 +3686,10 @@ static int amt_newlink(struct net_device *dev,
+>  
+>  	spin_lock_init(&amt->lock);
+>  	seqcount_spinlock_init(&amt->key_seq, &amt->lock);
+> -	amt->max_groups = AMT_MAX_GROUP;
+> -	amt->max_sources = AMT_MAX_SOURCE;
+> +	amt->max_groups = nla_get_u32_default(data[IFLA_AMT_MAX_GROUPS], 0) ?:
+> +			  AMT_MAX_GROUP;
+> +	amt->max_sources = nla_get_u32_default(data[IFLA_AMT_MAX_SOURCES], 0) ?:
+> +			   AMT_MAX_SOURCE;
+
+[Severity: Low]
+With the higher ceilings, does amt_tunnel_expire() now hold amt->lock for
+much longer?
+
+amt_tunnel_expire() does the whole teardown under the device-wide lock,
+with BHs disabled:
+
+	spin_lock_bh(&amt->lock);
+	...
+	rcu_read_lock();
+	list_del_rcu(&tunnel->list);
+	amt->nr_tunnels--;
+	amt_clear_groups(tunnel);
+	rcu_read_unlock();
+	spin_unlock_bh(&amt->lock);
+
+amt_clear_groups() walks all AMT_HSIZE group buckets. For each group,
+amt_del_group() walks the group's 256 source buckets and destroys each
+source. It takes source_gc_lock once per source and once per group.
+
+At 512 groups and 4096 sources, that goes from about 8K bucket visits and
+about 160 source_gc_lock round trips to about 131K bucket visits and up to
+about 4600 round trips, roughly 16x.
+
+Meanwhile other CPUs spin on amt->lock in Request handling, new-tunnel
+creation on the Update path, event enqueue and key rotation.
+
+A remote gateway can fill its tunnel to the configured limits and then go
+silent, which forces this expiry. amt_report_budget() only bounds the
+work of one Membership Update, not this path.
+
+amt_dev_stop() already does the same teardown after dropping amt->lock:
+
+		spin_unlock_bh(&amt->lock);
+		...
+		cancel_delayed_work_sync(&tunnel->gc_wq);
+		amt_clear_groups(tunnel);
+
+Could amt_tunnel_expire() also call amt_clear_groups() after dropping
+amt->lock, once list_del_rcu() has run and tunnel->dead is set? How that
+interacts with amt_dev_stop() would need checking.
 
 -- 
 Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261210091732.4091243-1-omar%40blockcast.net
