@@ -1,57 +1,61 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797274642;
-	b=z+jtV+wUNYzWi6HHvidnR0qZanVkNi7NyIQg4IzcThKk4x2hxFNHqbuGKy0hTtS0l61u
-	 9C11+BYEBNE/VjagY4G1WO34csNihmd++SyUH/vOUGdZOZDDChGD2yhE+FoaNAyB8F6nn
-	 9nOpBE8IImB47ElIv3+HR4dOEq05ROpM23Cid+vXBG7Utcexh3PFBachDb3M5vTW1l125
-	 SFJwK712fWAgHj54p1ahBJWpsq87wIxVxBJzzJNoAQCwYWGoYw2UkPDztMjHDfDIIatOF
-	 31YlcHqPFh0ve1ujEurhdwvDOj1unQRLvOczt1YB5GN1NjRlH7ubo0LHvuZlEvxCykA==
+	t=1797274685;
+	b=mwxQ1rOkH6XfTg3Q6njRIvWvNsE9zTAoxVaAGrTmqWD3xMuj852AJ5QOliYnGxuDjTuC
+	 xn7HpOoOoJHKaITekpO0fLftwAJu23TbKZExzGyBTZWrlZz7S0GPWeqZVbu+qXyqfssZD
+	 G7WgqumFkca710CYt+zRQUfh5flL1k2WqZRxgFFHaxmBoEbrKaUUFNTtJvFV4+moKPA7D
+	 Lp9XVl4HaAroDwAYStyF45J5ZmkuPS0CEiExRTWyRwt6oruo+LKswWT60Ip18r/Pt1El/
+	 4mWFll3wqFZ8sTTlPY6A4NQJYfTUFcSzFFsw1VOyzKsi8CLnThfJl4wH4Yraq9aZNiQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797274642;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-Id:
-	 In-Reply-To:References:X-Mailer:Mime-Version:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=R7TcJs5IyuNps+XU0R5cN8KLxkla2EDRjmz/WpWHgNc=;
-	b=iA8LX5g/ZFxCD58Yo3/RyV9of/U6YCuoTiJgbU35j62oKd2g0dWdtltMmr55YvJLubrk
-	 5D0uyOYgsTfEbBVEFdomJ5A3SpsrBTWxnzUhwJZe99rID7Urk6irtwKK0JuTN6hSWbKn3
-	 fEAyADW5lzUOm1HSEe1AyVuyN0az7mCsZsszt25xhUBCHyVDQS93ppmdroIEQ/4Za49Zm
-	 h29gRywPbi4KxR6Y7rej5dlog6bAKoGs1SDRFiuPQ7aDa1tLtnvQIsYL8SijlGPVhnXQq
-	 ZqmA7Fq7j5NUBud2sU2I/LZhhbzWUvZ2QDk1yH2zv1WuNdSQXHgrc75JtIbDmQ3siYA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797274685;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
+	 MIME-Version:Date;
+	bh=YFY0cpXqgOwztD+QbFUtMADZE8QSBAIlWjJzK0A9XAg=;
+	b=OD6uNmew2Jox7Vq4MFtvBeqo4ju3HQ0WBfiKxA5Jtk2wqr/wgx9netqRIZDdwZab9Iio
+	 gx8qzum/HeoFM9nL1Zvyq0B0c/z+cJyW1qLVaSzSlrf6DqtON02syicg2BqMLlzdwCNPT
+	 pJhS8w4PxHsBSgGKHD1ygEIXzkhacJH3vsS3p2QkPRkMQTq8pVKmWj6luQnRHoTlW6kow
+	 BU4ZDz5TmxrXoE3XDN621SDgMEAbZ53teAiD7nLgHBNxu8518De2USq5ZPZyRMVvrw4di
+	 FNajBTZGmNuVw2DFLGTOG6d3tDV0YPYjhrLFn5iVIEhmFl7UX4nzR/74b90Qd0wZyEQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=qPluA5B8;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ThtUyk6P;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EFA38606A31D;
-	Mon, 14 Dec 2026 18:57:21 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4D142606A31D;
+	Mon, 14 Dec 2026 18:58:05 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=qPluA5B8
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 3A6371F00936;
-	Mon, 14 Dec 2026 18:57:21 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=linux-foundation.org; s=korg; t=1797274641;
-	bh=R7TcJs5IyuNps+XU0R5cN8KLxkla2EDRjmz/WpWHgNc=;
-	h=Date:From:To:Cc:Subject:In-Reply-To:References;
-	b=qPluA5B8Bj5StW3EZtbPr/IEFqKANbnGhjmHhzqaeqM9yQew+zcAkMqCj4p7bVrX2
-	 hr0cUhP42bxz38QobDO+c6IBYhPybXWcO1yYT2hW8J1RA+uZbXnabYB9uVD1o71UN8
-	 B1P+3OJL/teyQDbDgRBTqeYLFkMnAA8tvybtO/wA=
-Date: Mon, 14 Dec 2026 10:57:20 -0800
-From: Andrew Morton <akpm@linux-foundation.org>
-To: Heiko Carstens <hca@linux.ibm.com>
-Cc: David Hildenbrand <david@kernel.org>, Lorenzo Stoakes <ljs@kernel.org>,
- Uladzislau Rezki <urezki@gmail.com>, Mike Rapoport <rppt@kernel.org>,
- Alexander Gordeev <agordeev@linux.ibm.com>, Vasily Gorbik
- <gor@linux.ibm.com>, Gerald Schaefer <gerald.schaefer@linux.ibm.com>,
- linux-mm@kvack.org, linux-kernel@vger.kernel.org,
- linux-s390@vger.kernel.org
-Subject: Re: [PATCH v2] mm/vmalloc: Acquire init_mm read lock in
- vread_iter()
-Message-Id: <20261214105720.8bba26739b704f6482180ecd@linux-foundation.org>
-In-Reply-To: <20261214183458.976462-1-hca@linux.ibm.com>
-References: <20261214183458.976462-1-hca@linux.ibm.com>
-X-Mailer: Sylpheed 3.8.0beta1 (GTK+ 2.24.33; x86_64-pc-linux-gnu)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ThtUyk6P
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 601011F00936;
+	Mon, 14 Dec 2026 18:58:04 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797274685;
+	bh=YFY0cpXqgOwztD+QbFUtMADZE8QSBAIlWjJzK0A9XAg=;
+	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+	b=ThtUyk6Pwzq5nev+/eTU9dzpjAUY6PB3QHz9wjBDBRK8tpIxt+D20DqvwM4SDG67X
+	 SIeHwIm1mASq9AS9ZM4tYW9A0gDWjmclvt1J2CssXCJukcfEN9gYsKBBtD81jEPaC4
+	 B/E8041DkSFYlm6ja6Br/5fD0TYCgUUwj2qIMoGMzl9r3WGPZQCnPMk65ri0Co6B+7
+	 35X8MGRDz2BN/1YyLnyakmXasfcYSIIXaO412b/BbNW6pwO8OiBPg5Ck+RtKg4Ht2B
+	 k2MknrUO9F8eqYSLta3BONlqNXDi0oKNme0v0sch0w1VTCRA4C1k0qZB4Rph5B56Xr
+	 Zx8zTzS6VO48w==
+Message-ID: <sashiko-outbox-269315@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH RFC 10/10] namespace: don't allow page faults under
+ namespace_sem
+Reply-To: sashiko-reviews@lists.linux.dev
+To: "Christian Brauner" <brauner@kernel.org>, "Peter Zijlstra" <peterz@infradead.org>, "Jan
+ Kara" <jack@suse.cz>
+Cc: "Josef Bacik" <josef@toxicpanda.com>, "Chris Mason" <mason@kernel.org>, "Thomas
+ Gleixner" <tglx@kernel.org>, x86@kernel.org, linux-mm@kvack.org, linux-rt-devel@lists.linux.dev, "David
+ Hildenbrand" <david@kernel.org>, "Michal Hocko" <mhocko@suse.com>, "Alexander
+ Viro" <viro@zeniv.linux.org.uk>, bpf@vger.kernel.org, "Linus Torvalds" <torvalds@linux-foundation.org>, linux-kernel@vger.kernel.org
+In-Reply-To: <20261214-work-lockdep-nofault-v1-10-0c9180dc78a5@kernel.org>
+References: <20261214-work-lockdep-nofault-v1-0-0c9180dc78a5@kernel.org>
+ <20261214-work-lockdep-nofault-v1-10-0c9180dc78a5@kernel.org>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -60,57 +64,78 @@ List-Subscribe: <mailto:linux-kernel+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
-Mime-Version: 1.0
-Content-Type: text/plain; charset=US-ASCII
-Content-Transfer-Encoding: 7bit
+MIME-Version: 1.0
+Date: Mon, 14 Dec 2026 18:58:03 +0000
 
-On Mon, 14 Dec 2026 19:34:58 +0100 Heiko Carstens <hca@linux.ibm.com> wrote:
+Thank you for your contribution! Sashiko AI review found 2 potential
+issues to consider:
+- [Medium] fs/namespace: lockdep_set_nofault() splats on sleepable BPF
+  LSM hooks
+- [Low] fs/namespace: nofault namespace_sem splats on
+  btrfs_search_slot() tracing
+--
 
-> Reading /proc/kcore calls vread_iter(), which walks kernel page tables
-> via vmalloc_to_page() -> __vmalloc_to_page() without holding any lock.
-> 
-> Concurrent page table modifications, e.g. via set_memory(), can lead to
-> use-after-free races when page tables are collapsed / freed.
-> 
-> This was reported by Sashiko [1] on a patch series which enables large
-> vmalloc mappings for s390:
+commit 0631a39e9f5a74cd05766effda3cbfb6b80da3c2
+Author: Christian Brauner <brauner@kernel.org>
 
-Seems this also affects x86:
+namespace: don't allow page faults under namespace_sem
 
-"A race needs a concurrent set_memory_rox(), such as a BPF program pack
-or a module load, to collapse a vmalloc range while someone reads
-/proc/kcore"
+This commit marks namespace_sem with lockdep_set_nofault() in mnt_init()
+so lockdep catches page faults taken while namespace_sem is held.
 
+> diff --git a/fs/namespace.c b/fs/namespace.c
+> index 25e196c051263..7f15b4f206f4d 100644
+> --- a/fs/namespace.c
+> +++ b/fs/namespace.c
+> @@ -6481,6 +6481,8 @@ void __init mnt_init(void)
+>  {
+>  	int err;
+> =20
+> +	lockdep_set_nofault(&namespace_sem);
+> +
+>  	mnt_cache =3D kmem_cache_create("mnt_cache", sizeof(struct mount),
+>  			0, SLAB_HWCACHE_ALIGN|SLAB_PANIC|SLAB_ACCOUNT, NULL);
 
-> "
-> __set_memory() holds only init_mm.mmap_lock, while /proc/kcore reads
-> live vmalloc and module areas through read_kcore_iter() -> vread_iter()
-> -> aligned_vread_iter() -> vmalloc_to_page() without taking
-> init_mm.mmap_lock.  Live initialized areas such as BPF program packs
-> (alloc_new_pack()) call set_memory_rox() while visible to vread_iter().
-> 
-> CPU0 (set_memory_rox)              CPU1 (/proc/kcore)
-> __set_memory()                     read_kcore_iter() -> vread_iter()
->   mmap_write_lock(&init_mm)          aligned_vread_iter()
->   ...                                  __vmalloc_to_page()
->   collapse_pmd_page()                    pmd = pmd_offset(pud, addr)
->                                          ptep = pte_offset_kernel(pmd, addr)
->     pmdp_replace_kernel(pmdp, ...)
->     vmem_pte_free(pmd_deref(old))
->                                          pte = ptep_get(ptep)
->                                            <-- use-after-free
-> "
-> 
-> Address this by acquiring the mmap read lock of init_mm in vread_iter().
-> This pairs with the write lock held in the page table collapse paths (e.g.
-> cpa_collapse_large_pages()), similar to what x86 __text_poke() does via
-> poke_vmalloc_pages() when walking vmalloc pages.
-> 
-> [1] https://lore.kernel.org/all/sashiko-outbox-252751@kernel.org/
-> 
-> Fixes: 41d88484c71c ("x86/mm/pat: restore large ROX pages after fragmentation")
+[Severity: Medium]
+Will lockdep_set_nofault(&namespace_sem) trigger a lockdep splat on any
+sleepable bpf lsm program attached to sb_statfs or sb_show_options, even
+when the program does not read user memory?
 
-I'm thinking no cc:stable.  Race is tiny and /proc/kcore is 0400 and
-requires CAP_SYS_RAWIO.
+Both hooks remain in sleepable_lsm_hooks and run under namespace_sem,
+such as in do_statmount() -> security_sb_statfs().  On entry,
+__bpf_prog_enter_sleepable_recur() and __bpf_prog_enter_sleepable()
+unconditionally call might_fault() before running the program:
 
+kernel/bpf/trampoline.c:__bpf_prog_enter_sleepable_recur() {
+	...
+	rcu_read_lock_trace();
+	migrate_disable();
+	might_fault();
+	...
+}
 
+__might_fault() calls might_lock_read(&current->mm->mmap_lock), so even a
+sleepable program that never touches user memory will hit an invalid wait
+context splat and disable lockdep, contradicting the commit message.
+
+[Severity: Low]
+Can sleepable bpf tracing programs attached to btrfs_search_slot() also
+trigger a lockdep wait-context splat under namespace_sem?
+
+Reading /proc/<pid>/mounts or calling statmount() on a non-top-level
+btrfs subvolume holds namespace_sem across btrfs_show_options() ->
+btrfs_get_subvol_name_from_objectid() -> btrfs_search_backwards() ->
+btrfs_search_slot().
+
+Because btrfs_search_slot() is in the error-injection list and not in
+btf_non_sleepable_error_inject, check_attach_sleepable() allows sleepable
+tracing programs to attach to it.
+
+Entering the sleepable trampoline calls might_fault(), which triggers an
+invalid wait context splat and disables lockdep; those programs can also
+call faulting helpers like bpf_copy_from_user() while namespace_sem is
+held.
+
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261214-work-lockd=
+ep-nofault-v1-0-0c9180dc78a5@kernel.org?part=3D10
