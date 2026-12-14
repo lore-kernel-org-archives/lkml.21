@@ -1,58 +1,105 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=113.46.200.217
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.51
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797234432;
-	b=LlpL82RMyRYxOYCiVtwNJEiDlULX0evfIKxN7QbTcQS7W0JIuJ8U35QiUU4w5JWoZetF
-	 0hT4ZwqJgX/0yqOJHDdiIazbuMoDa8/CGr+3mR6WDVKWx4FrDLZBfVNcO0SgNuxDO3AaV
-	 OOEaCLgAVVL3kW3hNPS/t/QbqZueEVCjqHphmoNllHiBrmjIJYemaBoSK/tysppP6oslN
-	 tIregCu0Zi6Lo7D2GQNgwo+EOuM2h/ErU4tTR8WZbhf5WlGPhbr7GQej2UFZdphtmUxC8
-	 af5UWUh/QrSoOKneezNJchO1JO2WfTcI/f7ivZBpa1KDmlzfs4IooOm/YsMcsi2fl6A==
+	t=1797234435;
+	b=2eb9MXx6gg/btO8sq4VGmY9NyRpj5uKETH8bllSx5ZYMrRxviMspHvyme5F9B9c5a2fs
+	 ZDNY7Uto34sVqOxGerG9N4/vAM9QrIJFl6IJ264r3lylbVXR+/WnOm+HoT48QtqPhrsN3
+	 Tj1TE+QDgX4nzGqJ4T7mMs4LI7llcWvk0kkaGU9j5Iur34gUTRXBglRCud035pr59e1Gy
+	 iYs1+Oek+c9PaWMCl/3ry4AxG1epC3dlAXDBduInjW8vVo4js9lu51uIqn7Yju7oKEWB/
+	 V1ycLSsPGGi+xIUdByLVW2nXqUmfRVQxw9z9nUWgnaMFU5ZBiQLtwAoi/JWJiVSwuZA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797234432;
-	h=DMARC-Filter:dkim-signature:Received:Received:Received:Message-ID:
-	 Date:MIME-Version:User-Agent:Subject:To:CC:References:From:
-	 In-Reply-To:Content-Type:Content-Transfer-Encoding:X-Originating-IP:
-	 X-ClientProxiedBy;
-	bh=V6n7Ax5TFQwDipuRoK4hFmbWs+LdmGVxdbimFqntPC8=;
-	b=xOCqKNVqXsNQI/QGHgvcaOocqxkLF3h3ZhZTWwITXVwrUIV/g2D220Kgqnd0QaK5YmUt
-	 OCZvvZ1H5c88vrrAKv7HY36hB5P2Z7ogjbP45VsxvzHHKM4qQ0Jf1rY9euRIV6uWh7ra4
-	 TOpnpu58vVimq5V10ATNwRslPxDdPTPeKxT7oHz7M4veFKCeRht0RPbrNrLZfelyRLexz
-	 UwvpnyJUVHMnpCExH1uM0PbgyBiFkHGyK/jzTegBN5yS5VZKxZ8OXQ/Z30idoPWyWIBam
-	 XXTZvM8O9md4iKrkMujBhXVm+72zXqNPoWl3NG4uKOcdegod1vUDT97ZLUZz2RWg7iQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797234435;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
+	 MIME-Version:Content-Transfer-Encoding;
+	bh=pfGEgRAXd8iZ9u7eAFDn4506lKNxvTfPPtVdXoanVA0=;
+	b=V1hpZEcPAKlwSTUD5kw3uEhD6rXWHVD/z3pr06Fp1XG6wzPijG3J94W3FiEkFmB5VwV0
+	 bix+r5ikHPCZBwvgoAkKvGwW1Uz5cWKVigHpY+zvKHX3ZXsPOqyFBm3tOp9CLUn91Cdu+
+	 /zWsIMiUB6/+aGkp0fFlLB1VBERX8AQwBLZbqRTFqk0vjDrxwq6bKesfmHrOcuzCNICUr
+	 k0Vi/Ben/tEb7E5zvyInv8u9a6j/Yo0wUDGTpE9k7+G6a6pvJ2XVU5ks/8F9IzZqczM/j
+	 vVS4rLDCF+2mwoC4oeQa4k7s8hHGTTakgU7C3ILIOx71DztjfH9hjgt0pGby7jqX/jg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=huawei.com;
-	spf=pass smtp.mailfrom=huawei.com;
-	dkim=pass header.d=huawei.com header.i=@huawei.com header.a=rsa-sha256 header.s=dkim header.b=Rrc76Vmh;
-	arc=none smtp.remote-ip=113.46.200.217
-Received: from canpmsgout02.his.huawei.com (canpmsgout02.his.huawei.com [113.46.200.217])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=MNMP2jgC;
+	arc=none smtp.remote-ip=209.85.128.51
+Received: from mail-wm1-f51.google.com (mail-wm1-f51.google.com [209.85.128.51])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5D437606A33B;
-	Mon, 14 Dec 2026 07:47:11 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5D437606A33B
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=huawei.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=huawei.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3D3D2606A339
+	for <linux-kernel@vger.kernel.org>; Mon, 14 Dec 2026 07:47:15 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3D3D2606A339
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=huawei.com header.i=@huawei.com header.a=rsa-sha256 header.s=dkim header.b=Rrc76Vmh
-dkim-signature: v=1; a=rsa-sha256; d=huawei.com; s=dkim;
-	c=relaxed/relaxed; q=dns/txt;
-	h=From;
-	bh=V6n7Ax5TFQwDipuRoK4hFmbWs+LdmGVxdbimFqntPC8=;
-	b=Rrc76VmhNO8GXzxZl6PM8B4TUpwyeBD/ClIUAohRt25kXbwsUCNVLpAX++L57Hk5wzK6zz3iH
-	Zrvo+kFcy3toF9bE7ZxgPNSoZzBNkI0uadK1XivSZHnyA+5JaVXxdTztGEohK70loZ8SbJKV8QY
-	BlBOpo3qHfmznXjyilCNpYk=
-Received: from mail.maildlp.com (unknown [172.19.162.197])
-	by canpmsgout02.his.huawei.com (SkyGuard) with ESMTPS id 4jnsfW1ByGzcb1P;
-	Mon, 14 Dec 2026 15:45:23 +0800 (CST)
-Received: from kwepemk200008.china.huawei.com (unknown [7.202.194.74])
-	by mail.maildlp.com (Postfix) with ESMTPS id 82C1E4057D;
-	Mon, 14 Dec 2026 15:47:03 +0800 (CST)
-Received: from [10.67.110.68] (10.67.110.68) by kwepemk200008.china.huawei.com
- (7.202.194.74) with Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.2.2562.56; Mon, 14 Dec
- 2026 15:46:59 +0800
-Message-ID: <e49c49f1-c63d-4c93-b19f-5a93e96b7b45@huawei.com>
-Date: Mon, 14 Dec 2026 15:46:58 +0800
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=MNMP2jgC
+Received: by mail-wm1-f51.google.com with SMTP id 5b1f17b1804b1-4bc1c346855so36742325e9.1
+        for <linux-kernel@vger.kernel.org>; Sun, 13 Dec 2026 23:47:15 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1797234434; x=1797839234; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=pfGEgRAXd8iZ9u7eAFDn4506lKNxvTfPPtVdXoanVA0=;
+        b=MNMP2jgCbq9f1xwcEw/Giij2TTe+gF9Rd0Yah2Ts77q3s364Re/ifndLCxrqGyEKrI
+         OsOVgIH3B3xjUUivI0236gnfcUjFST66KVM5uwO89nDi4OgjELR6BTDJ4JrPoePnWg0b
+         2O0BLEeMMRh5UkOOjNhJx0NkfDUTjqSA7j924Y8PoTIkdUrDXZzv9evj6C4zC9IRDoKd
+         MUauNo+hQdE4y2tV4YUGfD8XACc/1IJQCm3zQxHv1ZFpErljspG2oyuewIE8u6/IkROF
+         4g89qqCzrXaCIutwilQNT1zcbeI6K45VOOVM6IFR/Y/b2i4YS7u3bTEByIz77sB4lAR5
+         Y6NA==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797234434; x=1797839234;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=pfGEgRAXd8iZ9u7eAFDn4506lKNxvTfPPtVdXoanVA0=;
+        b=U0I8J7ZkEcySspzZsjmwbINjUhG8QNnvbeY2kDS5WpZZeDm5T9ayQjigrJL6eWb+HD
+         YzKuJ/av11m8i+wb/lpp0hv5TSo0p848ItGfM0vuMO0/5TvTINU+5gc177IX305naOFj
+         oNYyPGTGSbzHEgRnUHA1QoVuXPtRYuGNGVnEKhJHFJkHc6kFD3NPQQOle4qGbRvIWEy5
+         EZjcW40+FAjYVx7uGr+Z5VbeB1RyMFysLkUmNSBWHsEw6bgSiv1HnPJhVkNW2Cs/ZPPg
+         szf8cVxPbqSsSrmcke3MxFz2ebAcGGuzfvTpqbu/jWY0czIWuh8Ho+1Y4Vm9Sb5PJL5T
+         0+EQ==
+X-Forwarded-Encrypted: i=1; AL+hErHEOVmcZHhKyleawhi8XfgYsmNMOYj8ifkSkPuUEAg3+ZpWpNfHOLwWQ0HquSS7VS/VIFylZ5uqXgHXwSY=@vger.kernel.org
+X-Gm-Message-State: APuU4Z9Ax4KHf8iK+o5EkdHqmV1FHBL+kqiLGGQiN/RmZClWTL/vYfig
+	2a0G1/qz58E7g28VlApxcbg7vcJDfwSPaeVpZ7gfcWm4aKzLzMIzX/G5EC1lFFpmZms=
+X-Gm-Gg: AZFdTZcqkURNpQd4h0CRy1fAZvFJQ8pH6mTEkiRpGIAPP0pBW6ond7bQ8fAgAqgxD8E
+	nDdTsmam7sVgvg8xJw/hV6+HnOxWzahijtBvbDTqtyFYmFJz3rC7II/SpK0PiVB0mSirc6RbC6O
+	Unqcr0OHr7nrMG7O+/DRwXOOXYYudJ0p0abRAgF+DOXsEjMFA8AirQYwOQKODDfenkDkbQnoiRC
+	CYa8fgRJVOaCpnsShhytfIPLSdGd5d2YwuykKeKIFS09/SvSXHDSX17kGvHAgGCfvkJztJf6i3v
+	Uv9X0+s9NmHBvJUMfF8FSzdq3ScI1ytB05FwVlLOh7OSkvXicOqX7SBYQmYfU07JoaXSM3n7ov0
+	+WuJPwznAZWaEq6N5Ukc5eNklj5umEcW1014wgD3ed/QcCrnAN6nM/ug1eLAGc9I/wSxkpsVV57
+	eJO3jIVzi0I5SgZMqinTSPL9bLqCAht+tWzfWshOHUZCFlTLuEoa4Bj9l8aIITruRT63QoyoTOu
+	fDn/EGo7myqugPAnBiRLIjNYgRnzUdZQw5jtcnwyaE5S7N3ysvG1A0quzPER/tnydCDna5waNcz
+	oMdLoI6HUh4GGVFJoxoCViMNgKovPZsta0YUWf+5L/B/FL8rWNy9zbxvLufMVVvHJKbWycyUbGC
+	WJbByns006HBsxIWuHWpO0DRVF2PpFi5euedMlBjpwL44jJ0ZVtFc6sPdERZFObAlMa4/zcMNyQ
+	ik3pTGxxStJH8Ouh0Y
+X-Received: by 2002:a05:600c:4f83:b0:4bc:1aec:987e with SMTP id 5b1f17b1804b1-4bc368b45f7mr82879145e9.20.1797234433644;
+        Sun, 13 Dec 2026 23:47:13 -0800 (PST)
+Received: from navid-pc ([2a01:4b00:a856:6220::a10])
+        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4e64c2091ecsm8644186f8f.9.2026.12.13.23.47.13
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Sun, 13 Dec 2026 23:47:13 -0800 (PST)
+From: Navid Ghahremani <ghahramani.navid@gmail.com>
+To: Andrew Lunn <andrew@lunn.ch>
+Cc: linux-arm-kernel@lists.infradead.org,
+	arnd@arndb.de,
+	stefandoesinger@gmail.com,
+	krzk@kernel.org,
+	Heiner Kallweit <hkallweit1@gmail.com>,
+	Russell King <linux@armlinux.org.uk>,
+	"David S. Miller" <davem@davemloft.net>,
+	Eric Dumazet <edumazet@kernel.org>,
+	Jakub Kicinski <kuba@kernel.org>,
+	Paolo Abeni <pabeni@redhat.com>,
+	linux-kernel@vger.kernel.org,
+	netdev@vger.kernel.org
+Subject: Re: [PATCH v2 15/24] net: mdio: Add ZTE ZX279128S MDIO controller
+Date: Mon, 14 Dec 2026 07:47:12 +0000
+Message-ID: <20261214074712.1277898-1-ghahramani.navid@gmail.com>
+X-Mailer: git-send-email 2.56.1
+In-Reply-To: <595371a9-6b7b-4ad9-985e-66f0e659f4a1@lunn.ch>
+References: <20261014072109.1759502-1-ghahramani.navid@gmail.com> <20261014072109.1759502-16-ghahramani.navid@gmail.com> <595371a9-6b7b-4ad9-985e-66f0e659f4a1@lunn.ch>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -62,96 +109,32 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v9 00/11] kexec: Rework segment loading and fix CMA
- retries
-To: Mike Rapoport <rppt@kernel.org>
-CC: <catalin.marinas@arm.com>, <will@kernel.org>, <mark.rutland@arm.com>,
-	<chenhuacai@kernel.org>, <kernel@xen0n.name>, <maddy@linux.ibm.com>,
-	<mpe@ellerman.id.au>, <npiggin@gmail.com>, <chleroy@kernel.org>,
-	<ritesh.list@gmail.com>, <sshegde@linux.ibm.com>, <pjw@kernel.org>,
-	<palmer@dabbelt.com>, <aou@eecs.berkeley.edu>, <alex@ghiti.fr>,
-	<tglx@kernel.org>, <mingo@redhat.com>, <bp@alien8.de>,
-	<dave.hansen@linux.intel.com>, <hpa@zytor.com>, <robh@kernel.org>,
-	<saravanak@kernel.org>, <akpm@linux-foundation.org>, <baoquan.he@linux.dev>,
-	<pasha.tatashin@soleen.com>, <pratyush@kernel.org>, <ben@cressey.dev>,
-	<leitao@debian.org>, <mpilaniy@redhat.com>, <yeoreum.yun@arm.com>,
-	<coiby.xu@gmail.com>, <Yeking@Red54.com>, <prudo@redhat.com>,
-	<bradley.morgan@linux.dev>, <sourabhjain@linux.ibm.com>, <blum@kernel.org>,
-	<hbathini@linux.ibm.com>, <qirui.001@bytedance.com>,
-	<hui.wang@canonical.com>, <sohammetha01@gmail.com>, <guoren@kernel.org>,
-	<gaohan@iscas.ac.cn>, <ionut.nechita@windriver.com>,
-	<vishal.l.verma@intel.com>, <seanjc@google.com>, <ardb@kernel.org>,
-	<arnd@arndb.de>, <tzimmermann@suse.de>, <kas@kernel.org>,
-	<rick.p.edgecombe@intel.com>, <mhklinux@outlook.com>, <piliu@redhat.com>,
-	<shradhagupta@linux.microsoft.com>, <thuth@redhat.com>,
-	<ebiggers@kernel.org>, <me@linux.beauty>, <mclapinski@google.com>,
-	<graf@amazon.com>, <tangyouling@kylinos.cn>, <x86@kernel.org>,
-	<linux-arm-kernel@lists.infradead.org>, <loongarch@lists.linux.dev>,
-	<linuxppc-dev@lists.ozlabs.org>, <linux-riscv@lists.infradead.org>,
-	<linux-kernel@vger.kernel.org>, <devicetree@vger.kernel.org>,
-	<kexec@lists.infradead.org>
-References: <20261127100925.3019877-1-ruanjinjie@huawei.com>
- <179717188470.3624414.12619726060857444333.b4-review@b4>
-From: Jinjie Ruan <ruanjinjie@huawei.com>
-In-Reply-To: <179717188470.3624414.12619726060857444333.b4-review@b4>
-Content-Type: text/plain; charset="UTF-8"
 Content-Transfer-Encoding: 8bit
-X-ClientProxiedBy: kwepems100002.china.huawei.com (7.221.188.206) To
- kwepemk200008.china.huawei.com (7.202.194.74)
 
+Hi Andrew,
 
+A follow-up on the MDC clock. I measured what I could, but I have not
+looked at MDC on the wire yet.
 
-在 2026/12/13 22:24, Mike Rapoport 写道:
-> Hi Jinjie,
+The 100 MHz work clock really is four times the 25 MHz one. With the
+UART divisor left alone, switching the UART clock mux from 25 to
+100 MHz moved the baud rate that decodes cleanly from 115200 to 460800.
 
-Hi Mike,
+For MDIO I held the bus lock and read register 2 of the PHY at address
+8 in batches of 1000, polling the start and done bits directly. With
+the LSP1 divider field at 39, the median read took 29.484 microseconds
+with command bit 12 clear and 29.486 with it set. With the divider at
+79 both took 58.722 microseconds. The PHY ID 0x84b9 read back the same
+every time. The driver itself is a bit slower, because it polls every
+10 microseconds. Afterwards I put the divider and command registers
+back and unloaded the test module.
 
-> 
->> ARM64, LoongArch, RISC-V, x86 and Powerpc build the elf core header
->> and place it together with the initrd and the DTB with almost identical
->> code.
->>
->> This series reworks that path into common helpers that the architectures
->> reuse, and fixes the CMA page and elf core header leaks in the arm64
->> and LoongArch placement retry loops.
->>
->> The patch organization is as follows:
->>
->> - Patch 1 moves the release of the elf core header into the generic
->>   post-load cleanup, so that the architectures no longer free it
->>   themselves.
->>
->> - Patch 2 adds the common helpers for reuse.
->>
->> - Patches 3-7 convert arm64, LoongArch, RISC-V, X86 and Powerpc to
->>   reuse the common helpers
->>
->> - Patches 8-11 fix the CMA pages leaked by the retry loops and
->>   the loop that makes no progress
->>
->> Tested with kexec_file_load() on arm64, LoongArch, RISC-V, X86 and
->> Powerpc under QEMU, including the CMA retry paths, loading a crash
->> kernel and booting the second kernel, with the agent help.
->>
->> This series is also available at:
->>         https://github.com/ruanjinjie-eng/linux/tree/kexec_rework_cma_bugfx_v9
-> 
-> I didn't dig into all the details yet, but the approach seems good to
-> me.
-> 
-> There are a few nits in some patches and they are still missing acks
-> from arch maintainers.
+So doubling the divider doubles the read time, and bit 12 makes no
+difference. The old comment that calls bit 12 an MDC divider looks
+wrong. 100 MHz divided by 40 would give 2.5 MHz, but the read time
+alone does not prove that, because I do not know how much of it is the
+frame and how much is the controller. I will say that in the driver
+and measure MDC on the wire before I send the networking series again.
 
-In my opinion, the main issue is the inaccurate bugfix no_cma comments.
-The discussion in v8 has determined that the elf core header reservation
-keeps in architecture (generalize it when do ARM64 crash hotplug). I
-will chase the arch maintainer to give some acks.
-
-Link: https://lore.kernel.org/all/awgmlnibFRpjgG2a@kernel.org/
-
-Thanks,
-Jinjie
-
-> 
-
+Best regards,
+Navid
