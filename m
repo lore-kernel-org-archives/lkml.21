@@ -1,57 +1,57 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797259549;
-	b=VVbSkjq+5dTlFL8HbPYk1+Q6rJMpoRCyWX5fzz2B8j3ci3PgvlH18tBcLxGYywn6/Xzm
-	 liuMkdyiiqzm6ibkQcLZNQdEDqTpJ1TEpGLXdguYeTqgZvz6VlRKwieEqeOy6/zt8Lz/0
-	 ACa94tKqgeyYrMOC3iIh4GMjcWJ7MTdhl/IuWRjomrXLugx76eSGc1CMjOMpnEXhDqcOd
-	 d4uHRqYsAZpKZXC234KHvJGeBRuF/xR8Im0cI79Vgae6wRI1lqgLrkMVw8/dvqTbPSHW/
-	 shLZqZfVcznWLkWAVlyJuCdjVhuulKxqXPSo31LAuIliV2Z88HlEsGoSVNILsoVMTdA==
+	t=1797259556;
+	b=Bu4hLFud6r6r07sK2rCmLSfpwuAPDdQNDHO3ROpgxxshcPwOdlXRnI6cgF2Hma/pkp86
+	 7O5Y2wNcPjZuW04oN0mAcvHUiyhNzw2l8JXDFhfv05q9ISOt3kEq7FJUfZRLrHqnSSR9/
+	 buwq8rDjQFupqZB4r3hMvxI9Tfb3t4KWHzCmF9Qy2SwTrgoAHCVRHvUHa7+Tj9N8/VR7O
+	 jTL097NjDb34MWxqSfMEtPVNFlVekv/VpYnb3dlduWzpEZa3F/b7mvW7uLYpmIgLApkVH
+	 OZl3k+bEX4jt3jkcBQ0RhQkWe7/dGo12567bjVu+nLLxN6s4Re1SdfuM5ZMUJe33vjQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797259549;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797259556;
 	h=Received:DKIM-Signature:From:To:Cc:In-Reply-To:References:Subject:
 	 Message-Id:Date:MIME-Version:Content-Type:Content-Transfer-Encoding:
 	 X-Mailer;
-	bh=61kxkuFfqHwJ+co25OqYNqUvL0nojuZPxGubOlUINE0=;
-	b=K3pptXUIfFesG7FWir3z1QOkCl+eHHenEG1WeR4p3Emsp9XB1Rn+GEQ+mBdmbyTxtujz
-	 c8QJvoxsTRC05jpkExTUgvpyyaKe2f3WjgphyuUHyAsK4lQ+DrbjOBFnSyKlfBX1w/TBc
-	 yhpYCUZMrlnlvSDnI6fF5q3FPPa43NZM7epoXQweA0JOb12aJXd+maGUQW4wOLJhtb5Ao
-	 OVzelAuzh/enm9ZYSQtXBFlSRoU3z9yYfAqMtJHK80/Odhdzh7EGfjpM4iyDP0YKA3hq6
-	 MKoV5199TBEaJZ8yR81Fq4GlCcSzSeM5iXuBuCJIXP4alzJzmxqrDxpbOkezOQwqlZA==
+	bh=uspa/m/b9BfXsIksJz06jZTaFhKRuEr6eIoeBItIdIs=;
+	b=RjkrbEsiUDQuZdfL8IE1619pLpu/cFr7yZeb9+aOHZe7Rf6GzbgRDSia2MseQv4mtlHV
+	 2ClpD6KRWi5dRx4Z352ECtM83jtA117JPVLRKa0hEAmFPYM6i8QS6kYlKDk3HDiuWclKd
+	 fcuv33uRWD/FycCzfkNSU34+E2O01qgV9a++SVPuIMgU0ZCbTed0gFVw4cA/gSrb0LGzC
+	 mF3xwSGU5Y3hiQG8Ry+5MUfVRDOCGMLvHm+q2vWrTOVY2BFVst2sx5qeYYo1lo8ihm3D7
+	 ZSxjHhI7VQElWxGE9lrKUab/JH37x8QzcQ9tzXiP9YeeNBPGflYExjzvlMTVq78XfXA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=XYUDBh1Y;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=AOk2GbjP;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A415860A5BDA;
-	Mon, 14 Dec 2026 14:45:49 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8837F60A6F63;
+	Mon, 14 Dec 2026 14:45:56 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=XYUDBh1Y
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 439A91F00936;
-	Mon, 14 Dec 2026 14:45:46 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=AOk2GbjP
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 88D471F01569;
+	Mon, 14 Dec 2026 14:45:53 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797259549;
-	bh=61kxkuFfqHwJ+co25OqYNqUvL0nojuZPxGubOlUINE0=;
+	s=k20260515; t=1797259556;
+	bh=uspa/m/b9BfXsIksJz06jZTaFhKRuEr6eIoeBItIdIs=;
 	h=From:To:Cc:In-Reply-To:References:Subject:Date;
-	b=XYUDBh1YhhCANlxf9W97y3iKbJCOyWmeI7cuEYlSWBl7kLSWzE0VUUoBj8xNZpc53
-	 66w5Tc6e4tVvqzBaMkZhROVeo3L7X3MRvewLLnvC4js7NUwDFoz0SXrM/ZOGRM8P8D
-	 EYXJZVRgeYrOIkjMYK5TGtnPxkwGXayjQ5VnqvObu+ruvxUvJ3uIMDAJl9bn952c/P
-	 2/eShxIO2Ftp4/esfXtxL+SG3BdOmAOrj9jcTM1k8sCdYNYGURZBj8c/94ObeuWBGu
-	 M9Ak1tgk04b8CvVWzt0ZbKTpb7KnNth2BvTtqjB9/XRLdza4N3BRYc5NHvGvJy7iLg
-	 TfErAXw5QaSbw==
+	b=AOk2GbjP4zAZEef4hjqd+M6hBdHzK0dC6KncI8QuZCyLI/R8184I12oTvUJ0Gu/NH
+	 pLk12dA3mcArkQP/KaX1EQux/CrStMaSNtmVMwtbUYYLu0zPB5m2XVxU4etfVKfug1
+	 Ze8BHUYjNDbBYb5cK7k2u7JzOqsL4+BJkQS8SCSJXCvKUIDIfq3kocrm+6Kdj0Y/WL
+	 YDUHEeFqZwXTKXrmxxyMXQ39n5SfVqqam8fmdyrjExqR+wnH/FUpk0a8GeP51TXRvC
+	 MvuOFmNTz57jKKlpkQaBtcN9r2vrzvM+Trg7ZmtLJArE289BzsE6w0XFB1osVTm5Rz
+	 FD+enbst2kI0g==
 From: Carlos Maiolino <cem@kernel.org>
-To: Josef Bacik <josef@bacik.io>
-Cc: "Darrick J. Wong" <djwong@kernel.org>, Christoph Hellwig <hch@lst.de>, 
- Dave Chinner <dgc@kernel.org>, Jan Kara <jack@suse.cz>, 
- Amir Goldstein <amir73il@gmail.com>, Daejun Park <daejun7.park@samsung.com>, 
- linux-xfs@vger.kernel.org, linux-fsdevel@vger.kernel.org, 
- linux-kernel@vger.kernel.org
-In-Reply-To: <20261210-b4-xfs-fadvise-v1-0-2386dc16f74f@bacik.io>
-References: <20261210-b4-xfs-fadvise-v1-0-2386dc16f74f@bacik.io>
-Subject: Re: [PATCH 0/2] xfs: don't take the IOLOCK for POSIX_FADV_WILLNEED
-Message-Id: <179725954592.531644.17086686837565465160.b4-ty@kernel.org>
-Date: Mon, 14 Dec 2026 15:45:45 +0100
+To: linux-xfs@vger.kernel.org, Zheng Shuhao <viennaoffh@gmail.com>
+Cc: linux-kernel@vger.kernel.org, hch@infradead.org, djwong@kernel.org, 
+ hemanth.selam@gmail.com, shinsj4653@gmail.com, 
+ syzbot+e7f24354da9f7915bc54@syzkaller.appspotmail.com, 
+ stable@vger.kernel.org
+In-Reply-To: <179725308284.18692.16181336781417994929@gmail.com>
+References: <179725308284.18692.16181336781417994929@gmail.com>
+Subject: Re: [PATCH v4 RESEND] xfs: fix slab-use-after-free in
+ xrep_newbt_free()
+Message-Id: <179725955300.531644.15558839368611924165.b4-ty@kernel.org>
+Date: Mon, 14 Dec 2026 15:45:53 +0100
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -65,24 +65,21 @@ Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
 X-Mailer: b4 0.14.3
 
-On Fri, 11 Dec 2026 11:19:50 -0500, Josef Bacik wrote:
-> On xfs, posix_fadvise(POSIX_FADV_WILLNEED) and readahead(2) take the
-> IOLOCK, so a large buffered write to the same file can hold them up for
-> seconds.  The lock is there to keep readahead from racing with hole punch,
-> but readahead has the invalidate_lock for that nowadays, so patch 2
-> removes it.
+On Mon, 14 Dec 2026 20:58:02 +0800, Zheng Shuhao wrote:
+> A failed deferred operation can shut down the filesystem and free
+> deferred items referenced by autoreaps. During repair unwind,
+> xrep_newbt_free() can then call xfs_alloc_commit_autoreap() on a stale
+> pointer from the junkit cleanup path, causing a slab-use-after-free.
 > 
-> Patch 1 fixes an old bug in xfs_fs_commit_blocks(), which readahead could
-> hit as well without the IOLOCK.
+> Transaction teardown cancels any remaining deferred items, so remove the
+> autoreap commit from the junkit cleanup path.
 > 
 > [...]
 
 Applied to for-next, thanks!
 
-[1/2] xfs: take the MMAPLOCK in xfs_fs_commit_blocks()
-      commit: e735d7fcc69b09c1c90133d5688253ab672656e9
-[2/2] xfs: don't take the IOLOCK for POSIX_FADV_WILLNEED
-      commit: 4544bb18ff1c78fa444adba4aa2653f7dd5d14d4
+[1/1] xfs: fix slab-use-after-free in xrep_newbt_free()
+      commit: ec03b3c568859f6418ccdfc19aea5cd3b9e779e7
 
 Best regards,
 -- 
