@@ -1,61 +1,85 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=115.124.28.76
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=211.75.126.72
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797237962;
-	b=KxP989SVUJm0vMOE3K6dJ5p0ca/rwS+GHcrZGZl8tJUCdclhYWHKmxrdtXtHY6c7nZ3+
-	 RIQ3H97CwznjV/F1KLh3Q+GFmU7lGw5FcC1S0Fvv89jh8OnHGox/ZNIIRBErV47Odb4D0
-	 u1bSM0xxrqiaixNlMIpRImAw2gx7jcHGKTaoHYDdWMCdWEr2ezH3GfAqmMHmiEUG+xLpl
-	 PsRCKI0uRVICGTsO6pZ4TYjhLUiPvYRjFj55mOvzYiOON3bSfLqgTZN9bJYyqkN9a9rxj
-	 HRqjvQcmz0bX6mLqgb6KpP4kbx44ZG6zpaGbLaKmefC0ZBXl49G5jwLhTC0e1OmRgdw==
+	t=1797237983;
+	b=s0w2bfJ/nDEoPjeoJr1BrYNOX+rIjMm9NDvil+1h/LWboIDTGmSKP84EreeIb5BXJA1I
+	 QfXonMi89RTxMOXqfzk+nNTYBOE5FvMc809HGVLpkRxeNZ51ZJEB83i83oQj7JbhsVnmL
+	 MwjniXPlKcaU5dvgiyi3LZNajXeodTJjzW8s5mSV7IFI24bGnkaKUoNd3JFen78IO8SbS
+	 xNCriVd2bQ8nX9ELkkj8ukkYSyiAZ50RXVfw9h401vauG1kkGhOm8/CXBpFwSc5FvsTBb
+	 5omhls9CEQRKT1hy1ZH4KhUWsw+NNfqJY7hisNOOKCwl7Q6+FOtLhu9GWlmZ0Z8s04w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797237962;
-	h=DMARC-Filter:DKIM-Signature:X-Alimail-AntiSpam:Received:From:To:Cc:
-	 Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=ziYtUwqxBFxnVXhhjmTQiK/HxWfyTjCuJrNoFnyAk7Y=;
-	b=MjSo2xZpQPlhun/MGeTG3HqZU1YRXaqDuskd94XuF/jCMySMeff51yohB36eVmE7NfqV
-	 zQYyjaKAocCiSLvxClqZBSB+PZIu69BmBaZF/yyWUnbD18XiTY8grxu1e+f6ftIFL/nK1
-	 +s134WKPtPO163GVPNEmdQJdGhwicJR4/oNZ/NQWXWHS24wfxdbYRwzjGFNMh3VOyiFSY
-	 tuREAFpusM/PFCC+lmigZuEQLItST+iCF6wcbajEa5YiSylDu0HczzLycewvWzACXwqrF
-	 SaF+3s+0cKlmf0xQ9Z1ycGiUA02UBjFOJU0Py2c0AspLmFYDHkIotZ+sxXRArXWhNfA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797237983;
+	h=DMARC-Filter:X-SpamFilter-By:DKIM-Signature:Received:Received:
+	 Received:From:To:CC:Subject:Thread-Topic:Thread-Index:Date:Message-ID:
+	 References:In-Reply-To:Accept-Language:Content-Language:
+	 x-originating-ip:Content-Type:Content-Transfer-Encoding:MIME-Version;
+	bh=p2pZPZLOkxsMEAKqQ4lhWm5tM6TMPWAZ1NkwZGoi9g4=;
+	b=kl8wsOz2bZOPDkSysU6s6/KSVucZQ6zqEUcpxkfLDSvM6lAMbG8KfFQwwfkO1U/TAz+S
+	 WXKriPBWnFmtJI8DdIktKm4EaRBMX1Jb7k3l2S7Hpqml9bjwZO1srK8eMbp4WuXqmGv0l
+	 xOVYf0gfW9+MsrXPlCkJ2W0kdwFnWBFe8WF2hBszr7uv90D5MxwNyqzmt4kixb9v/Hqme
+	 3M+j96kMLntMOmZkfdEqK/HpJAiDnz9BAlEZWAS61/ldxWw4w1kpdS64WbqHTD2B7zMus
+	 z+Ev7VNbrqMA0ePk/KofKrD25EglsyyCeSRIHM0tpKVq1vTiRMpQr0s68E5S+6xHYeg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=none header.from=xiaopeng.com;
-	spf=pass smtp.mailfrom=xiaopeng.com;
-	dkim=pass header.d=xiaopeng.com header.i=@xiaopeng.com header.a=rsa-sha256 header.s=default header.b="V/hBlpeA";
-	arc=none smtp.remote-ip=115.124.28.76
-Received: from out28-76.mail.aliyun.com (out28-76.mail.aliyun.com [115.124.28.76])
+	dmarc=pass header.from=realtek.com;
+	spf=pass smtp.mailfrom=realtek.com;
+	dkim=pass header.d=realtek.com header.i=@realtek.com header.a=rsa-sha256 header.s=dkim header.b="Lq/D6aW3";
+	arc=none smtp.remote-ip=211.75.126.72
+Received: from rtits2.realtek.com.tw (rtits2.realtek.com [211.75.126.72])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8196E606A327;
-	Mon, 14 Dec 2026 08:45:59 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8196E606A327
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=xiaopeng.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=xiaopeng.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D8F0E606A31D;
+	Mon, 14 Dec 2026 08:46:22 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D8F0E606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=realtek.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=realtek.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=xiaopeng.com header.i=@xiaopeng.com header.a=rsa-sha256 header.s=default header.b=V/hBlpeA
-DKIM-Signature:v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=xiaopeng.com; s=default;
-	t=1797237957; h=From:To:Subject:Date:Message-ID:MIME-Version;
-	bh=ziYtUwqxBFxnVXhhjmTQiK/HxWfyTjCuJrNoFnyAk7Y=;
-	b=V/hBlpeAiMDMSCe5ZQ0N7P+SakxztzuooGQ+R+x6oTB3aYfZy2SLotyX7Qu5nPaRgysmFNrV1VEIUFUazW4eOTme49TmPcxhT3u8tZC4+7iA7/bn6gMm3drCawWpOXjmCOGwLHBzpEjN/jijP7oIf2Tb6LIIkVVD1Hmzv1YTMhA=
-X-Alimail-AntiSpam:AC=CONTINUE;BC=0.07561092|-1;CH=green;DM=|CONTINUE|false|;DS=CONTINUE|ham_regular_dialog|0.0160388-0.000654204-0.983307;FP=7449749244173512083|0|0|0|0|-1|-1|-1;HT=maildocker-contentspam033024148021;MF=zhugl3@xiaopeng.com;NM=1;PH=DS;RN=7;RT=7;SR=0;TI=SMTPD_---.kNL.UvV_1797237956;
-Received: from DESKTOP-UL5U09E.xiaopeng.local(mailfrom:zhugl3@xiaopeng.com fp:SMTPD_---.kNL.UvV_1797237956 cluster:ay29)
-          by smtp.aliyun-inc.com;
-          Mon, 14 Dec 2026 16:45:57 +0800
-From: Guanglei Zhu <zhugl3@xiaopeng.com>
-To: Wim Van Sebroeck <wim@linux-watchdog.org>,
-	Guenter Roeck <linux@roeck-us.net>
-Cc: linux-watchdog@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
-	Joel Stanley <joel@jms.id.au>,
-	Andrew Jeffery <andrew@codeconstruct.com.au>,
-	Liu Chao <liuc63@xiaopeng.com>
-Subject: [PATCH v2] watchdog: aspeed: bound the pretimeout before scaling it
-Date: Mon, 14 Dec 2026 16:45:56 +0800
-Message-ID: <20261214084556.59287-1-zhugl3@xiaopeng.com>
-X-Mailer: git-send-email 2.43.0
-In-Reply-To: <20261211101656.1859897-1-zhugl3@xiaopeng.com>
-References: <20261211101656.1859897-1-zhugl3@xiaopeng.com>
+	dkim=pass (2048-bit key, unprotected) header.d=realtek.com header.i=@realtek.com header.a=rsa-sha256 header.s=dkim header.b=Lq/D6aW3
+X-SpamFilter-By: ArmorX SpamTrap 5.80 with qID 6BE8jkYM32941971, This message is accepted by code: ctloc85258
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=realtek.com; s=dkim;
+	t=1797237946; bh=p2pZPZLOkxsMEAKqQ4lhWm5tM6TMPWAZ1NkwZGoi9g4=;
+	h=From:To:CC:Subject:Date:Message-ID:References:In-Reply-To:
+	 Content-Type:Content-Transfer-Encoding:MIME-Version;
+	b=Lq/D6aW3yVqSmaYu7Wk2iQIy/oa+99dYwdvxihHfj8lIZZ2JKgtGCQKHi4M1qHRZO
+	 Hd9o07mjyvMsAlWSHvLEaWG0M716Bch8MJ1FHXWLJUlK00mnWT2+UAvA0KgwjS61jJ
+	 UzMzU0kQxCMGre+mQ8spDGVqMB+76bUXNQhdCEHEeNxc2xxI5rNLyRqmm53ofDa8SW
+	 J5v+rfTNt1xgnmqkDo6AoJJ59kHjZW1UVUFQC+zVgocsafJ8v6VSVcYavar6o36Kse
+	 BjBIAEtKaqs57ikC7oPydB8sWhUB73TfiJ+cwctEP6Tfz0D1Yaq4v+mFxsq8UK+DJD
+	 WLwmJuHMhZV0w==
+Received: from mail.realtek.com (rtkexhmbs03.realtek.com.tw[10.21.1.53])
+	by rtits2.realtek.com.tw (8.15.2/3.29/5.94) with ESMTPS id 6BE8jkYM32941971
+	(version=TLSv1.2 cipher=ECDHE-RSA-AES256-GCM-SHA384 bits=256 verify=FAIL);
+	Mon, 14 Dec 2026 16:45:46 +0800
+Received: from RTKEXHMBS06.realtek.com.tw (10.21.1.56) by
+ RTKEXHMBS03.realtek.com.tw (10.21.1.53) with Microsoft SMTP Server
+ (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
+ 15.2.2562.58; Mon, 14 Dec 2026 16:45:45 +0800
+Received: from RTKEXHMBS06.realtek.com.tw ([fe80::e1b8:2185:22f1:b5e3]) by
+ RTKEXHMBS06.realtek.com.tw ([fe80::e1b8:2185:22f1:b5e3%10]) with mapi id
+ 15.02.2562.058; Mon, 14 Dec 2026 16:45:45 +0800
+From: Chih Kai Hsu <hsu.chih.kai@realtek.com>
+To: "netdev-bot+sashiko@kernel.org" <netdev-bot+sashiko@kernel.org>
+CC: "davem@davemloft.net" <davem@davemloft.net>, "kuba@kernel.org"
+	<kuba@kernel.org>, "netdev@vger.kernel.org" <netdev@vger.kernel.org>,
+	nic_swsd <nic_swsd@realtek.com>, "linux-kernel@vger.kernel.org"
+	<linux-kernel@vger.kernel.org>, "linux-usb@vger.kernel.org"
+	<linux-usb@vger.kernel.org>, "edumazet@google.com" <edumazet@google.com>,
+	"bjorn@mork.no" <bjorn@mork.no>, "pabeni@redhat.com" <pabeni@redhat.com>,
+	"andrew+netdev@lunn.ch" <andrew+netdev@lunn.ch>, "mail@birger-koblitz.de"
+	<mail@birger-koblitz.de>
+Subject: RE: [PATCH net-next v11 04/12] r8152: fix flow control for
+ RTL8156/RTL8156B/RTL8157/RTL8159
+Thread-Topic: [PATCH net-next v11 04/12] r8152: fix flow control for
+ RTL8156/RTL8156B/RTL8157/RTL8159
+Thread-Index: AQHdhuUSytCADjeF1EeyDnDABKyjubdYmJaAgAOnttA=
+Date: Mon, 14 Dec 2026 08:45:45 +0000
+Message-ID: <97c1570d1edc41c2a7493528a9e19da6@realtek.com>
+References: <20261208072343.2411-5-nic_swsd@realtek.com>
+ <179706560378.3148.14227234412715073355@kernel.org>
+In-Reply-To: <179706560378.3148.14227234412715073355@kernel.org>
+Accept-Language: zh-TW, en-US
+Content-Language: zh-TW
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: base64
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -65,73 +89,102 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
 
-The driver stores the pretimeout of the watchdog in the interrupt field
-of the control register as a number of 1MHz ticks:
-
-    u32 actual = pretimeout * WDT_RATE_1MHZ;
-    ...
-    wdt->ctrl |= ((actual << s) & m) | WDT_CTRL_WDT_INTR;
-
-The field is narrower than the register: 20 bits on the AST2500 and 22
-bits on the AST2600 and the AST2700.  The pretimeout comes from user
-space, and the core only checks that it stays below the timeout of the
-watchdog.  The timeout itself may be as large as UINT_MAX / 1000 seconds,
-because the driver advertises max_hw_heartbeat_ms.
-
-A pretimeout that does not fit the field is truncated by the shift and
-the mask.  On the AST2500 any value of 2 seconds or more programs a
-threshold below 1.05 seconds, while wdd->pretimeout still reports the
-value that was asked for, so the interrupt fires much earlier than the
-user asked for.
-
-Reject a pretimeout that the field cannot hold, as the watchdog API
-expects, instead of programming a truncated threshold.
-
-Fixes: 9ec0b7e06835 ("watchdog: aspeed: Enable pre-timeout interrupt")
-Cc: stable@vger.kernel.org
-Signed-off-by: Guanglei Zhu <zhugl3@xiaopeng.com>
----
- drivers/watchdog/aspeed_wdt.c | 14 +++++++++++++-
-
-Changes since v1, which was applied with a Fixes tag:
-
- - Bound the pretimeout by what the interrupt field can hold instead of
-   by max_hw_heartbeat_ms, and return -EINVAL for a larger value instead
-   of clamping it.  On the AST2500 the clamped value was still truncated
-   to a threshold of 81 ms.
- - State the widths of the field instead of calling it 32 bits wide.
- - Correct the note below the diffstat: v1 claimed a compile test in an
-   x86-64 allmodconfig build, which does not include this driver.
-
-Compiled in an arm64 allmodconfig build (zero warnings).  The thresholds
-written for a range of pretimeouts were replayed with the expressions of
-the function in a userspace program.  No AST2500 board was available and
-the change was not exercised at runtime.
-
-diff --git a/drivers/watchdog/aspeed_wdt.c b/drivers/watchdog/aspeed_wdt.c
-@@ -229,10 +229,22 @@
- 				     unsigned int pretimeout)
- {
- 	struct aspeed_wdt *wdt = to_aspeed_wdt(wdd);
--	u32 actual = pretimeout * WDT_RATE_1MHZ;
-+	u32 actual;
- 	u32 s = wdt->cfg->irq_shift;
- 	u32 m = wdt->cfg->irq_mask;
- 
-+	/*
-+	 * The pretimeout is stored in the interrupt field of the control
-+	 * register as a number of 1MHz ticks, and the field is narrower
-+	 * than the register: 20 bits on the AST2500 and 22 bits on the
-+	 * AST2600 and AST2700.  The shift and the mask below truncate
-+	 * anything wider, and the interrupt then fires much earlier than
-+	 * the user asked for.
-+	 */
-+	if (pretimeout > ((m >> s) / WDT_RATE_1MHZ))
-+		return -EINVAL;
-+
-+	actual = pretimeout * WDT_RATE_1MHZ;
- 	wdd->pretimeout = pretimeout;
- 	wdt->ctrl &= ~m;
- 	if (pretimeout)
+PiBUaGFuayB5b3UgZm9yIHlvdXIgY29udHJpYnV0aW9uISBTYXNoaWtvIEFJIHJldmlldyBmb3Vu
+ZCAxIHBvdGVudGlhbA0KPiBpc3N1ZShzKSB0byBjb25zaWRlci4NCj4gDQo+IENyaXRpY2FsOiAw
+IMK3IEhpZ2g6IDAgwrcgTWVkaXVtOiAxIMK3IExvdzogMA0KPiANCj4gSWYgeW91IGJlbGlldmUg
+bm9uZSBvZiB0aGUgaXNzdWVzIGFyZSBsZWdpdGltYXRlLCBwbGVhc2UgcmVwbHkgdG8gZWFjaCBp
+c3N1ZSBvZg0KPiBNZWRpdW0gc2V2ZXJpdHkgb3IgaGlnaGVyIGFuZCBleHBsYWluIHdoeSB0aGUg
+QUkgaXMgd3JvbmcuDQo+IElmIGFueSBvZiB0aGVtIGFyZSBsZWdpdGltYXRlIGFuZCB5b3UgcGxh
+biB0byByZXNwaW4sIHBsZWFzZSBsZXQgcGF0Y2h3b3JrIGtub3cNCj4gYnkgaW5jbHVkaW5nICJw
+dy1ib3Q6IGNyIiBhcyBhIHNlcGFyYXRlIGxpbmUgYXQgdGhlIGVuZCBvZiB5b3VyIHJlcGx5IChv
+bmUgc3VjaA0KPiByZXBseSBwZXIgc2VyaWVzIGlzIGVub3VnaCkuDQo+IA0KPiAtIFtNZWRpdW1d
+IE9uIFJUTDgxNTcvUlRMODE1OSwgYHJ0bF9mY19wYXVzZV9wa3RfZW4oKWANCj4gICAoZHJpdmVy
+cy9uZXQvdXNiL3I4MTUyLmMsIGNhc2UgUlRMX1ZFUl8xNi9SVExfVkVSXzE3KSBjbGVhcnMgU0xP
+VF9FTuKApg0KPiANCj4gLS0NCj4gDQo+IHI4MTUyOiBmaXggZmxvdyBjb250cm9sIGZvciBSVEw4
+MTU2L1JUTDgxNTZCL1JUTDgxNTcvUlRMODE1OQ0KPiANCj4gVGhpcyBjb21taXQgbW92ZXMgdGhl
+IHBlci1jaGlwIGZsb3cgY29udHJvbCBzZXR1cCBpbnRvIGEgbmV3IGhlbHBlciwNCj4gcnRsX2Zj
+X3BhdXNlX3BrdF9lbigpLiBWRVJfMTAvMTEgbm93IGdldCB0aGUgRkMgdGltZXIgYW5kDQo+IEZM
+T1dfQ1RSTF9QQVRDSF9PUFQgc2V0dXAuIFZFUl8xNi8xNyBnZXQgYSBwZXItc3BlZWQgcGF1c2Ug
+cGFja2V0IGxpbWl0DQo+IHRocm91Z2ggdGhlIG5ldyBQTEFfUEFVU0VfTElNSVQgcmVnaXN0ZXIs
+IHByb2dyYW1tZWQgZnJvbQ0KPiBydGw4MTU2X2VuYWJsZSgpLCBhbmQgU0xPVF9FTiBpbiBQTEFf
+UkNSIGlzIG5vdyBjbGVhcmVkIGZvciB0aGVtIGFzIHdlbGwuDQo+IA0KPiA+IGRpZmYgLS1naXQg
+YS9kcml2ZXJzL25ldC91c2IvcjgxNTIuYyBiL2RyaXZlcnMvbmV0L3VzYi9yODE1Mi5jIGluZGV4
+DQo+ID4gMTUxNzc1M2Y4NDNlZi4uZTU4YjAxMGM3MzRhZCAxMDA2NDQNCj4gPiAtLS0gYS9kcml2
+ZXJzL25ldC91c2IvcjgxNTIuYw0KPiA+ICsrKyBiL2RyaXZlcnMvbmV0L3VzYi9yODE1Mi5jDQo+
+IA0KPiBbIC4uLiBdDQo+IA0KPiA+IEBAIC01OTYxLDYgKzU5NjYsMTA1IEBAIHN0YXRpYyB2b2lk
+IHI4MTUyYl9lbnRlcl9vb2Ioc3RydWN0IHI4MTUyICp0cCkNCj4gPiAgICAgICAgICAgICAgICAg
+ICAgICAgICAgUkNSX0FQTSB8IFJDUl9BTSB8IFJDUl9BQik7ICB9DQo+ID4NCj4gPiArc3RhdGlj
+IHZvaWQgcnRsX2ZjX3BhdXNlX3BrdF9lbihzdHJ1Y3QgcjgxNTIgKnRwLCB1MTYgc3BlZWQpIHsN
+Cj4gDQo+IFsgLi4uIF0NCj4gDQo+ID4gKyAgICAgY2FzZSBSVExfVkVSXzE2Og0KPiA+ICsgICAg
+IGNhc2UgUlRMX1ZFUl8xNzoNCj4gPiArICAgICAgICAgICAgIG9jcF93b3JkX2Nscl9iaXRzKHRw
+LCBNQ1VfVFlQRV9QTEEsIFBMQV9SQ1IsIFNMT1RfRU4pOw0KPiA+ICsNCj4gPiArICAgICAgICAg
+ICAgIG51bV9wYXVzZV9wa3RzID0gMHhhOw0KPiA+ICsgICAgICAgICAgICAgcmF0aW8gPSAxMDAw
+MDsNCj4gPiArDQo+ID4gKyAgICAgICAgICAgICBpZiAoc3BlZWQgJiBfMTBicHMpIHsNCj4gPiAr
+ICAgICAgICAgICAgICAgICAgICAgcmF0aW8gLz0gMTA7DQo+ID4gKyAgICAgICAgICAgICB9IGVs
+c2UgaWYgKHNwZWVkICYgXzEwMGJwcykgew0KPiA+ICsgICAgICAgICAgICAgICAgICAgICByYXRp
+byAvPSAxMDA7DQo+ID4gKyAgICAgICAgICAgICB9IGVsc2UgaWYgKHNwZWVkICYgXzEwMDBicHMp
+IHsNCj4gPiArICAgICAgICAgICAgICAgICAgICAgcmF0aW8gLz0gMTAwMDsNCj4gPiArICAgICAg
+ICAgICAgIH0gZWxzZSBpZiAoc3BlZWQgJiBfMjUwMGJwcykgew0KPiA+ICsgICAgICAgICAgICAg
+ICAgICAgICByYXRpbyAvPSAyNTAwOw0KPiA+ICsgICAgICAgICAgICAgfSBlbHNlIGlmIChzcGVl
+ZCAmIF81MDAwYnBzKSB7DQo+ID4gKyAgICAgICAgICAgICAgICAgICAgIHJhdGlvIC89IDUwMDA7
+DQo+ID4gKyAgICAgICAgICAgICB9IGVsc2UgaWYgKHNwZWVkICYgXzEwMDAwYnBzKSB7DQo+ID4g
+KyAgICAgICAgICAgICAgICAgICAgIHJhdGlvIC89IDEwMDAwOw0KPiA+ICsgICAgICAgICAgICAg
+fSBlbHNlIHsNCj4gPiArICAgICAgICAgICAgICAgICAgICAgLyogTGluayBkb3duLCBvciBhIHJh
+dGUgdGhlIGRyaXZlciBkb2VzIG5vdA0KPiBhZHZlcnRpc2UNCj4gPiArICAgICAgICAgICAgICAg
+ICAgICAgICogKDUwMCBvciAxMjUwIE1iaXQvcykuIERpc2FibGUgdGhlIGxpbWl0OyB0aGUgbmV4
+dA0KPiA+ICsgICAgICAgICAgICAgICAgICAgICAgKiBsaW5rIHVwIHByb2dyYW1zIGl0IGFnYWlu
+Lg0KPiA+ICsgICAgICAgICAgICAgICAgICAgICAgKi8NCj4gPiArICAgICAgICAgICAgICAgICAg
+ICAgZGV2X2RiZygmdHAtPmludGYtPmRldiwNCj4gPiArICAgICAgICAgICAgICAgICAgICAgICAg
+ICAgICAiTm8ga25vd24gbGluayBzcGVlZCAoMHglMDR4KSwgcGF1c2UNCj4gbGltaXQgZGlzYWJs
+ZWRcbiIsDQo+ID4gKyAgICAgICAgICAgICAgICAgICAgICAgICAgICAgc3BlZWQpOw0KPiA+ICsg
+ICAgICAgICAgICAgICAgICAgICBvY3Bfd29yZF9jbHJfYml0cyh0cCwgTUNVX1RZUEVfUExBLA0K
+PiBQTEFfUEFVU0VfTElNSVQsDQo+ID4gKyAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAg
+ICAgICAgIFBBVVNFX0xJTUlUX0VOKTsNCj4gPiArICAgICAgICAgICAgICAgICAgICAgYnJlYWs7
+DQo+ID4gKyAgICAgICAgICAgICB9DQo+IA0KPiBbU2V2ZXJpdHk6IE1lZGl1bV0NCj4gRG9lcyB0
+aGlzIGZhbGxiYWNrIGJyYW5jaCBsZWF2ZSB0aGUgZGV2aWNlIHdpdGggU0xPVF9FTiBjbGVhcmVk
+IGFuZCBubyBwYXVzZQ0KPiBsaW1pdD8NCj4gDQo+IFRoZSBSVExfVkVSXzE2L1JUTF9WRVJfMTcg
+Y2FzZSBjbGVhcnMgU0xPVF9FTiBpbiBQTEFfUkNSIGJlZm9yZSB0aGUNCj4gc3BlZWQgZGVjb2Rl
+LCB3aGF0ZXZlciB0aGUgc3BlZWQuIElmIG5vbmUgb2YgdGhlIF8xMGJwcyB0byBfMTAwMDBicHMg
+Yml0cyBpcw0KPiBzZXQsIHRoaXMgYnJhbmNoIGNsZWFycyBQQVVTRV9MSU1JVF9FTiBhbmQgYnJl
+YWtzLiBTTE9UX0VOIHN0YXlzIGNsZWFyZWQuDQo+IA0KPiBUaGUgY29tbWl0IG1lc3NhZ2Ugc2F5
+cyB0aGF0IHdpdGggU0xPVF9FTiBjbGVhciAiYSBwYXVzZSBmcmFtZSBpcyBzZW50IGVhY2gNCj4g
+dGltZSB0aGUgcGF1c2UgdGltZXIgZXhwaXJlcyIuIElmIFBBVVNFX0xJTUlUX0VOIGlzIG9mZiB0
+b28sIGRvZXMgYW55dGhpbmcgc3RpbGwNCj4gY2FwIHRoZSBudW1iZXIgb2YgcGF1c2UgZnJhbWVz
+PyBUaGlzIGxvb2tzIGxpa2UgdGhlICJrZWVwIHNlbmRpbmcgcGF1c2UNCj4gZnJhbWVzIGluZGVm
+aW5pdGVseSIgY29uZGl0aW9uIHRoZSBwYXRjaCBpcyBtZWFudCB0byBmaXguDQo+IEJlZm9yZSB0
+aGlzIHBhdGNoLCBWRVJfMTYvMTcgbmV2ZXIgY2xlYXJlZCBTTE9UX0VOLiBUaGUgb25seSB3cml0
+ZXIgd2FzIHRoZQ0KPiBWRVJfMTIuLlZFUl8xNSBibG9jayBpbiByODE1Nl9pbml0KCkuDQo+IA0K
+PiBUaGUgY29tbWl0IG1lc3NhZ2Ugc2F5cyB0aGlzIGNhc2UgZGlzYWJsZXMgdGhlIGxpbWl0ICJy
+YXRoZXIgdGhhbiBwcm9ncmFtbWVkDQo+IGZyb20gYSBndWVzc2VkIHNwZWVkIi4gSXQgZG9lc24n
+dCBtZW50aW9uIHRoYXQgU0xPVF9FTiBzdGF5cyBjbGVhcmVkLg0KPiANCj4gVGhpcyBpcyB0aGUg
+b25seSBwbGFjZSB0aGUgVkVSXzE2LzE3IGxpbWl0IGlzIHNldC4gcnRsODE1Nl9lbmFibGUoKSBw
+YXNzZXMgdGhlDQo+IHJhdyBQTEFfUEhZU1RBVFVTIHZhbHVlIGFuZCBkb2VzIG5vdCBjaGVjayBM
+SU5LX1NUQVRVUyBvciB3aGV0aGVyIGFueQ0KPiByYXRlIGJpdCBpcyBzZXQ6DQo+IA0KPiAgICAg
+c3BlZWQgPSBydGw4MTUyX2dldF9zcGVlZCh0cCk7DQo+IA0KPiAgICAgaWYgKHRwLT52ZXJzaW9u
+ID49IFJUTF9WRVJfMTYpDQo+ICAgICAgICAgcnRsX2ZjX3BhdXNlX3BrdF9lbih0cCwgc3BlZWQp
+Ow0KPiANCj4gVGhlIGNhbGxlcnMgb2YgZW5hYmxlIGdldCBsaW5rIHN0YXRlIGZyb20gb3RoZXIg
+c291cmNlcy4gc2V0X2NhcnJpZXIoKSByZWFkcw0KPiBNSUlfQk1TUiBhbmQgY2FsbHMgZW5hYmxl
+IG9ubHkgb24gYSBjYXJyaWVyLW9uIHRyYW5zaXRpb246DQo+IA0KPiAgICAgaWYgKHI4MTUyX21k
+aW9fcmVhZCh0cCwgTUlJX0JNU1IpICYgQk1TUl9MU1RBVFVTKSB7DQo+ICAgICAgICAgaWYgKCFu
+ZXRpZl9jYXJyaWVyX29rKG5ldGRldikpIHsNCj4gICAgICAgICAgICAgdHAtPnJ0bF9vcHMuZW5h
+YmxlKHRwKTsNCj4gDQo+IHJ0bDgxNTJfcG9zdF9yZXNldCgpIGFuZCB0aGUgY29hbGVzY2UgYW5k
+IE1UVSBkaXNhYmxlL2VuYWJsZSBwYXRocyBvbmx5IGNoZWNrDQo+IHRoZSBjYWNoZWQgY2Fycmll
+ciBzdGF0ZToNCj4gDQo+ICAgICBpZiAobmV0aWZfY2Fycmllcl9vayhuZXRkZXYpKSB7DQo+ICAg
+ICAgICAgbXV0ZXhfbG9jaygmdHAtPmNvbnRyb2wpOw0KPiAgICAgICAgIHRwLT5ydGxfb3BzLmVu
+YWJsZSh0cCk7DQo+IA0KPiBTdXBwb3NlIGVuYWJsZSBydW5zIHdoaWxlIFBMQV9QSFlTVEFUVVMg
+c2hvd3Mgbm8ga25vd24gcmF0ZSBiaXQgYnV0IHRoZQ0KPiBsaW5rIGlzIHVwLCBvciB0aGUgbGlu
+ayBpcyBhdCA1MDAgb3IgMTI1MCBNYml0L3MuIFRoZSBkZXZpY2Ugd291bGQgdGhlbiBrZWVwDQo+
+IFNMT1RfRU4gY2xlYXJlZCB3aXRoIFBBVVNFX0xJTUlUX0VOIG9mZiB1bnRpbCB0aGUgbmV4dCBj
+YXJyaWVyIG9mZi9vbg0KPiB0cmFuc2l0aW9uLiBUaGUgc2FtZSBsb2dpYyBpcyBzdGlsbCBpbiBw
+bGFjZSBhdCB0aGUgZW5kIG9mIHRoZSBzZXJpZXMsIHdoZXJlDQo+IHJ0bF9mY19wYXVzZV9wa3Rf
+ZW4oKSBpcyBjYWxsZWQgZnJvbSBydGw4MTU3X2VuYWJsZSgpLg0KPiANCj4gV291bGQgaXQgYmUg
+YmV0dGVyIHRvIGNsZWFyIFNMT1RfRU4gb25seSBvbiB0aGUgcGF0aCB0aGF0IHByb2dyYW1zDQo+
+IFBMQV9QQVVTRV9MSU1JVCwgb3IgdG8gcmVzdG9yZSBTTE9UX0VOIGluIHRoaXMgYnJhbmNoPw0K
+DQpJJ2xsIG1vdmUgdGhlIFNMT1RfRU4gY2xlYXIgdG8gcmlnaHQgYmVmb3JlIFBMQV9QQVVTRV9M
+SU1JVCBpcyBwcm9ncmFtbWVkLg0KDQo+IA0KPiA+ICsNCj4gPiArICAgICAgICAgICAgIGxvZzJf
+cmF0aW8gPSBpbG9nMihyYXRpbyk7DQo+ID4gKyAgICAgICAgICAgICBudW1fcGF1c2VfcGt0cyAt
+PSBsb2cyX3JhdGlvOw0KPiANCj4gWyAuLi4gXQ0KPiANCj4gLS0NCj4gU2FzaGlrbyBBSSByZXZp
+ZXcgwrcNCj4gaHR0cHM6Ly9uZXRkZXYtYWkuYm90cy5saW51eC5kZXYvc2FzaGlrby8jL3BhdGNo
+c2V0LzIwMjYxMjA4MDcyMzQzLjI0MTEtMS0NCj4gbmljX3N3c2QlNDByZWFsdGVrLmNvbQ0KDQpC
+ZXN0IFJlZ2FyZHMsDQpDaGloLUthaQ0K
