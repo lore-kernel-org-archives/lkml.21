@@ -1,51 +1,51 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=158.69.130.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797259129;
-	b=25BHEeFVMagFJZ/EZ0fYZ5aCoyfUMyCYI/u3vihqPnRpu4xDbiXSM8K1v5f7oY+WtJYn
-	 PepEjuJUoVVbU94yZoBf0FZLBOyqJhz7XxMdTVJ/yHSbPbxdrHfWGpMBjWgPNC9TNUQXe
-	 nbuatTxMbJGUVFhLtedzKesVYv2BP6MS6JRvw5aaBVAQrpkp2umU4ZdoLbaK8ZlL8uJJe
-	 w5iXP5DQklRS7Vl0q02r6SPRHl/2Yd891gL93oaEAyNWdrLeOFFfo3LEhDlAarhl6gEgl
-	 7DCZurvzNg8evlC2dKtBI/VsaIB/GIdovUSRElOBolbtCYOboWXJ/jlajQz/4xi8kEA==
+	t=1797259126;
+	b=Wmb6QQxFM0SnGz2nbXsAjmmcD5eBUOqIOigjd89brsH7+/40/roGaRqKW5RJ+AZflS2R
+	 r0fzrLdNOXrkiXuHkuDi0uGL3sikyl4h0b3TRsvekmAB2SpKzRLVr6HbSR1EPFhNwUxQQ
+	 hC6EPXROk8ShOmKgHwfgBlnwpKiNlM6qJA3frg+PPYjtvGCdzicCD5EYq0OsdgL8y0SZv
+	 Lbbc/SQXlx4CEj1ZbPUm4ArAbfRtCsxFyWBHXf7q5WwLOvolSLyFiXsgSO5qM31mAm/2o
+	 X654ArDVeMSaUIOTeHVL/VkK5RcURdSb7mz1gHRP4i8u62z5LO6d1HMrcx5RQg2Cn6w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797259129;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797259126;
 	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
 	 Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
 	 Content-Transfer-Encoding;
-	bh=1QSiirqGZok8n0eI2b6tjwmZ/3iJjrw2QOvtZGZ4AGw=;
-	b=Pj/fm5euI5oSN1w6B1/Ff1Oldc/xNZx3FusKqJWyWpPKUAo5Ib3W3U0pYIf8BSNHjZ28
-	 fVYFkIYFeeSuwnJwZTtQZKmsWBQhvx80Z7JcYHz0eg0MCHEtpb3U+TRI8+k7Bq/yALbIO
-	 5deuKaUKDVZWc1fzoKyK7z2K1rSy1BISsKd0v10YEbtr7GMhjWcYqjvBdTQTD6X/krC5z
-	 rhAslu/2WXxK/aR5qZufinDVHcV7lhvsS74KzNrMwO0pRcbFljtczGCPcpN35M9WMdpVM
-	 MCPNvQi7Fs70KwiPzxSKCAWodwOuETDGiqur3W5Uxj+2a409MCVeA3Zy+vA67RCAcWQ==
+	bh=7/EbD8rF9Di1tFSIzD3oKOeb9N51KHkLxys52xH6bps=;
+	b=kVKsZ2m1tV5tPnWKUGPiWTOHHChSTvWeNK5RCfbr0PUzKVOr0lMEaQndjgpyob6MR+oZ
+	 J/9p4MfcZvwaHtnx/NGzj2X+IooUwOmqGZKyha85jDSbEuiUEe+iFD7t+VwZVoMofc+0J
+	 v7UDqXAQ/B9sxwohn8pfJKOQ0w4/+Y2fRwOfxNpFHLkvil1Ypr3zDm1pkMhPYircgE17X
+	 zkRVbLT5UKQ7lXete2lW0PT5GIXC9KGr3NdpAXLxHu7uL0dWR277VYpduQoQd6rYxkVYU
+	 jTtauTawo8UZXlzWOX/fTtrHKyaYUZWrrvV5CxSpfBsADbOaIfGxht1F3axR21YWOCw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=efficios.com;
 	spf=pass smtp.mailfrom=efficios.com;
-	dkim=pass header.d=efficios.com header.i=@efficios.com header.a=rsa-sha256 header.s=smtpout1 header.b="glugrB/e";
+	dkim=pass header.d=efficios.com header.i=@efficios.com header.a=rsa-sha256 header.s=smtpout1 header.b=prHfLKkk;
 	arc=none smtp.remote-ip=158.69.130.18
 Received: from smtpout.efficios.com (smtpout.efficios.com [158.69.130.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id ABE6260A2608
-	for <linux-kernel@vger.kernel.org>; Mon, 14 Dec 2026 14:38:48 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org ABE6260A2608
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1FECF606A32C
+	for <linux-kernel@vger.kernel.org>; Mon, 14 Dec 2026 14:38:45 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 1FECF606A32C
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=efficios.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=efficios.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=efficios.com header.i=@efficios.com header.a=rsa-sha256 header.s=smtpout1 header.b=glugrB/e
+	dkim=pass (2048-bit key) header.d=efficios.com header.i=@efficios.com header.a=rsa-sha256 header.s=smtpout1 header.b=prHfLKkk
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=efficios.com;
-	s=smtpout1; t=1797259121;
-	bh=1QSiirqGZok8n0eI2b6tjwmZ/3iJjrw2QOvtZGZ4AGw=;
+	s=smtpout1; t=1797259118;
+	bh=7/EbD8rF9Di1tFSIzD3oKOeb9N51KHkLxys52xH6bps=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References:From;
-	b=glugrB/ecBI18GO5sKwI9P1EaWVtNwJyAbpAEzoIFz0frEZIwDiudkimLpMt5+fKS
-	 fNSf/Vm3gYarxUJNS7apS6gVZa02GSl9wt9KuqKnaGp6LRGcog4LbeQpCuzzbVQUkO
-	 QIJxHEMavXv81EeZyDjJbn2vnX6nhPLIsV6xiAiN+vA/JK2J5HHaVfsArn2fGLK/l5
-	 qweD4/gTHBxhdpb6UrfcrvbZyuqcDtLbmS+TdfVv/EVPWPQ6cMLCRB5EfjLuWgpvcP
-	 tjg92pYsbk5uvnxjIr2+bxdhGnvmMSnNut4+qdvk+mMAJweoFcSBwZlXLGLgVpozOO
-	 YZKwOn/9Vo+9Q==
+	b=prHfLKkkhatAOstAC9tvn0SLYdoh8nsGhfeKSuAZJW11vfpYM2LS013bQCGVdLDIq
+	 TKY5++QKv5FUmC7J6V0eQ359EyL5hquXuVk87EpGpljVrxOb1BvKbWrZzk1Ub35P7S
+	 qqq6xH1wDMpjjX8kJMyPFke7y+ngAsnn8bbDxOXh4/8Z4nE532hnr+IJ32lHB3tuob
+	 RlkoL4UWM6YG16LfJCrwr8+krKwzqOqrbtObYObdWB+wpLxNC79VO5mHM4Y+WLJS6L
+	 2yNm0dyc6Y0jTXUZqjEc1v+cx4OGrA3OHQVPvCsRth3TZU+RVtJGDWFx4o06Lg8JaO
+	 fA5hFBD05vXhw==
 Received: from thinkos.internal.efficios.com (mtl.efficios.com [216.120.195.104])
-	by smtpout.efficios.com (Postfix) with ESMTPSA id 4jp2qP3fTzzgNF;
-	Mon, 14 Dec 2026 09:38:41 -0500 (EST)
+	by smtpout.efficios.com (Postfix) with ESMTPSA id 4jp2qL5szgzfQR;
+	Mon, 14 Dec 2026 09:38:38 -0500 (EST)
 From: Mathieu Desnoyers <mathieu.desnoyers@efficios.com>
 To: sashiko-reviews@lists.linux.dev
 Cc: Mathieu Desnoyers <mathieu.desnoyers@efficios.com>,
@@ -54,12 +54,12 @@ Cc: Mathieu Desnoyers <mathieu.desnoyers@efficios.com>,
 	hannes@cmpxchg.org,
 	mkoutny@suse.com,
 	linux-kernel@vger.kernel.org
-Subject: Re: [PATCH v15 43/58] sched/deadline: Check the runtime of a task that comes back runnable
-Date: Mon, 14 Dec 2026 09:38:26 -0500
-Message-ID: <20261214143837.763930-25-mathieu.desnoyers@efficios.com>
+Subject: Re: [PATCH v15 02/58] sched/deadline: Hold a reference on the deadline donor of a boosted task
+Date: Mon, 14 Dec 2026 09:38:03 -0500
+Message-ID: <20261214143837.763930-2-mathieu.desnoyers@efficios.com>
 X-Mailer: git-send-email 2.47.3
-In-Reply-To: <sashiko-outbox-264216@kernel.org>
-References: <cover.1797008330.git.mathieu.desnoyers@efficios.com> <e6088c93719acc3a1f5c2e8f83f0c900c9fc4393.1797008330.git.mathieu.desnoyers@efficios.com> <sashiko-outbox-264216@kernel.org>
+In-Reply-To: <sashiko-outbox-264111@kernel.org>
+References: <cover.1797008330.git.mathieu.desnoyers@efficios.com> <76e70e9d1ade105c3d65bce68ac3f2891f58a0fe.1797008330.git.mathieu.desnoyers@efficios.com> <sashiko-outbox-264111@kernel.org>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -71,18 +71,22 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-> Can keeping (flags & ENQUEUE_CLASS) here cause enqueue_dl_entity()
-> to drop the runtime debt fitted by dl_setattr_period() later in this
-> series?
+> Can dl_set_donor() leave a non-deadline task in dl_sched_class with
+> dl_se->pi_se pointing to itself?
 
-Yes. update_dl_entity() works on values scaled down by DL_SCALE. On a
-period that dl_setattr_period() has just fitted, the rounding can find
-an overflow. The check then starts a new period, and the debt is lost.
+By reading, the steps hold, under two conditions. First, the fallback
+must make p the donor of O. That needs DL_DONOR_TRIES failed reads in a
+row, each one because another CPU changed the donor of p. Second, O must
+then block on a lock that p holds, while p waits on a lock that O holds.
+That is a deadlock.
 
-In v16, patch 48 will run this check on dl_new_params alone, and drop
-ENQUEUE_CLASS from the condition. A task that comes back to the class
-with the same parameters gets the flag set. __setparam_dl() clears it
-once dl_setattr_period() has fitted the period.
+For a PI futex, the chain walk finds the deadlock and returns -EDEADLK.
+remove_waiter() then sets the donor of p again, from its own top waiter.
+So the state does not last. A kernel rt_mutex does not detect the
+deadlock, but the kernel is then deadlocked anyway.
+
+So this is a short-lived state, on a deadlock only. v16 does not change
+this.
 
 Thanks,
 
