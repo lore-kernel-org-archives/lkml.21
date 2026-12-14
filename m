@@ -1,56 +1,56 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797239287;
-	b=rbC5puGohhhtB3xKrv/3kwgal3meUTsWB+eMEFdG0FjKu80nvzG6bQMAZLHgcAAZ10Dv
-	 X6sa2LFlu9cckC/kAhnuONuqDJU91T0JqCywRkGF6Z7DJ1q2tw63FVGBUYGqC3dQjm0KJ
-	 1DxDSJwmk2V21j578d9BS3BLud8APQFZ2N5obU/fexw+Ywp5f7h5/3MZ0en0ddVFgSZ3/
-	 Q6G29o25nrS7Q4OWO2S8J1/Smot+vY2q+HZw3uLh93pQDFKuoXp69MaY8O43DoX5wS2GJ
-	 7UShT+mJSYV7kpME8raVKMqlBd4YmgR8YUoxFAdYGoaW9/PNGXXOVpKga8P6qOL5uHQ==
+	t=1797239285;
+	b=FhOW4zrhk7fhcupop1O6iu89EbaiwjfN7uK9jfpDeNXRGgy1yFxrotEIaIdxL1SG79gF
+	 aHR8lDfCi/fSWDEjDeZY1+KsZhXIK1XFTVdCBj6HF07DeiNG+YYToazoOqSXrUa5ecaq6
+	 nD4xhlecSJmFDlPIofvypgd79EMQ0pfwLDfbpya1+swx8IxG4ZxsmkBoHEcswAkUJ2MJm
+	 I15pvDFVphSPTwHZjCGzHu7+EspwwKde/2wIPcUh/iQlRlScGN76jgvzds9Cg32388NVN
+	 ZuRDd7qaJ4fRvIvfZLD57jZF9g6DJzyCGKaGdXV2j9y2ypg0qT5buRVacxEY+mmXF6Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797239287;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797239285;
 	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
 	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=GpdNIautbIXGcAmxwZ+MKSHHo+AzGKiL1RmMp+djueg=;
-	b=BiNUN9cZfpKaiNiX0zvESuJIy1Sg+DR3CKvxtQrmZjKX2aaQws0MTZATfZ2vaPUvO2Nk
-	 I4MShZhN8m4aF3UsBeAn5iVOOyLZfwxixSqnh7XA2TU1BGzq68SJ35wnwOGGrCOwNk+BK
-	 AaW7SrWoL4Lv1bAHB6bCEqgfaUcGWU0Hu5/I+dvaUE3XfTBQfKUiyO4VS1KQjkqfbNoum
-	 EuJUBRGplt9me6e3NOFuFilY1+UMDFT9G2whbb7xlaPNCYVgJ51JhPENTLZBBQEPKOoCv
-	 LW0q9SCMbsT3H8ib2x66B+/955r/kfmdU8/JO9BbjuxiY5chqPJS54+q0X1HE23qwIg==
+	bh=9EnGZdMVKO5tmxO/kZKnFQJjxo4CXDdd54WaOPwfuZo=;
+	b=rJz9qXEG47oW095tOOLXW3ESMwWd0s7JTj/SH2DdfTo9zlRP2qRAaEtTXGwto3kkW+kP
+	 M7TXCt9rA6eg5g5vreov51Qsq9QPx9Bh6GFXdwYtxLQkvxaitJYZgHKiNnie13Zt22g4G
+	 QihMoBR5u2F+cBAFXYL5Juz8FKkuJJY+4yhm6F9WY1UWX9g+TIe3Dz1hUaM5PoDAwOKJO
+	 o4x0FUziD/XG1Db2YOvlqz4QLOOTyj89lRKbVmFuBM0KI+hn9uDWslj3hLxiORmMWtPvf
+	 3+nE7+X8B2PPvzUen3I/B2JnNVNif+GpKqmr4W7qY+QHOZvBsrSnMjyma1UgmNbg4NQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Vif2xabR;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=RfAnIhpg;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 059D860753D2;
-	Mon, 14 Dec 2026 09:08:07 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9C73C6074079
+	for <linux-kernel@vger.kernel.org>; Mon, 14 Dec 2026 09:08:05 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Vif2xabR
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 472FF1F01D69;
-	Mon, 14 Dec 2026 09:08:06 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=RfAnIhpg
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id C48A61F02810;
+	Mon, 14 Dec 2026 09:08:04 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797239286;
-	bh=GpdNIautbIXGcAmxwZ+MKSHHo+AzGKiL1RmMp+djueg=;
+	s=k20260515; t=1797239285;
+	bh=9EnGZdMVKO5tmxO/kZKnFQJjxo4CXDdd54WaOPwfuZo=;
 	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=Vif2xabRRVDFlzgeg/vfjtxOhRcULp0rbdvQvXLjccgJOJ2sXB4EfCC4Bft4oLonm
-	 IA8x9ox35ZRe/6dWIIfo6pFh0MhHgHjlurJf8lFW2yRQhuUWBDt4xE5nu92ezv92mP
-	 mMLsVXmSLMotQCSP7z+SGvFIzJuqbKAp4AwOEZJ1yIqtqfuueFXYVpa8XzswIrveA4
-	 Nx1fQAxuxB4qRGvy+Sc/qXRdlaDYQvWqIKCkfyDqqMOUmbqMeQa6zCsZ45w51iFPTu
-	 OiCMxIa2IPPjCM/YXAcZN1YVkgZsjpq9kjMqWdOfYzrw0fsEtzaWe6uMf/5lEWmFnM
-	 0Aua475OUY8JA==
-Date: Mon, 14 Dec 2026 10:08:04 +0100
+	b=RfAnIhpgFxZVLmTU1UmbpDuUECuXWjsZEAIzQQp5fyTuFIqXnv0QrZAr5MFRc7fGs
+	 SvvK81hme4t6leM/YPYg4AiP5qHoVqHp/YScBEsrO7yXuB53x6V2uWyThcGWj5ecdN
+	 NjFgkRVTwxrmgwxlfX7dWgOVDEGPim807Arm9OIsXWzjhtCIuNykiDa9bTO3dEEmM6
+	 pw1dkYH1fgyJJ1mDCm0HK/ySPEuHNyNCX/zov2xVsVOBvFfUoIMFTjf3FHo5bwZU1w
+	 LnTMMxyHDHnAaxRuDIlsl2BHcfF7l+TTOJ0sAFtOr8yBm71L/sTCr4O3ddMFVB3438
+	 jJqJCOyKW3VwQ==
+Date: Mon, 14 Dec 2026 10:08:02 +0100
 From: Krzysztof Kozlowski <krzk@kernel.org>
 To: Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>
-Cc: Vladimir Oltean <olteanv@gmail.com>, linux-kernel@vger.kernel.org, 
-	Jakub Kicinski <kuba@kernel.org>, netdev@vger.kernel.org, Eric Dumazet <edumazet@kernel.org>, 
-	Oleksij Rempel <o.rempel@pengutronix.de>, "David S. Miller" <davem@davemloft.net>, 
-	Kees Cook <kees+treewide@kernel.org>, Paolo Abeni <pabeni@redhat.com>, Andrew Lunn <andrew@lunn.ch>, 
-	Vivien Didelot <vivien.didelot@gmail.com>
-Subject: Re: [PATCH net] net: dsa: ar9331: free parent IRQ before removing
- IRQ domain
-Message-ID: <20261214-shiny-fascinating-goat-b7741e@quoll>
-References: <20261210080153.4191709-1-yuanfuxie@stu.pku.edu.cn>
+Cc: Maxime Ripard <mripard@kernel.org>, Simona Vetter <simona@ffwll.ch>, 
+	Maarten Lankhorst <maarten.lankhorst@linux.intel.com>, Rob Herring <robh@kernel.org>, 
+	Boris Brezillon <boris.brezillon@collabora.com>, dri-devel@lists.freedesktop.org, 
+	David Airlie <airlied@gmail.com>, linux-kernel@vger.kernel.org, 
+	Steven Price <steven.price@arm.com>, =?utf-8?Q?Adri=C3=A1n?= Larumbe <adrian.larumbe@collabora.com>, 
+	Thomas Zimmermann <tzimmermann@suse.de>
+Subject: Re: [PATCH] drm/panfrost: request the GPU irq after perfcnt is set up
+Message-ID: <20261214-amusing-boobook-of-wonder-7b1bca@quoll>
+References: <20261211191950.2235879-1-yuanfuxie@stu.pku.edu.cn>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -62,108 +62,84 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset=utf-8
 Content-Disposition: inline
-In-Reply-To: <20261210080153.4191709-1-yuanfuxie@stu.pku.edu.cn>
+In-Reply-To: <20261211191950.2235879-1-yuanfuxie@stu.pku.edu.cn>
 
 
-On Thu, 10 Dec 2026 16:01:51 +0800, Yuanfu Xie wrote:
-> ar9331_sw_irq_init() requests the threaded interrupt ar9331_sw_irq with
-> devm_request_threaded_irq() and only afterwards creates priv->irqdomain.
-> Both teardown paths, ar9331_sw_remove() and the err_remove_irq rollback
-> of ar9331_sw_probe(), call irq_domain_remove(priv->irqdomain) while the
-> parent interrupt is still armed: the devm action that frees it runs only
-> after probe/remove returns, in devres_release_all(). irq_domain_remove()
-> frees the irq_domain object, so from that call until the driver is fully
-> torn down the handler can run against freed memory.
+On Sat, 12 Dec 2026 03:19:49 +0800, Yuanfu Xie wrote:
+> panfrost_device_init() calls panfrost_gpu_init() at
+> drivers/gpu/drm/panfrost/panfrost_device.c:312 and
+> panfrost_perfcnt_init() at :324.  panfrost_gpu_init() ends by
+> registering panfrost_gpu_irq_handler() with
+> devm_request_irq(..., IRQF_SHARED, ...) at panfrost_gpu.c:543, and it
+> leaves the perfcnt and clean-cache interrupts unmasked
+> (panfrost_gpu.c:91-94).  pfdev->perfcnt is only assigned in
+> panfrost_perfcnt_init() at panfrost_perfcnt.c:412, so between :543 and
+> :324 the handler can run with pfdev->perfcnt == NULL.
 > 
-> When the parent interrupt fires in that window, ar9331_sw_irq() reads
-> the switch interrupt status and then calls
-> irq_find_mapping(priv->irqdomain, 0), which reads the revmap_size field
-> of the already freed domain. With a KASAN kernel this reports a
-> slab-use-after-free: a 4-byte read of the kmalloc-512 irq_domain object
-> freed through irq_domain_remove().
+> The last gate before the perfcnt code is the if (!state) test at
+> panfrost_gpu.c:34, and state is a read of GPU_INT_STAT, not a
+> driver-owned flag, so a set GPU_IRQ_CLEAN_CACHES_COMPLETED bit reaches
+> panfrost_perfcnt_clean_cache_done() (panfrost_perfcnt.c:62), which
+> calls complete(&pfdev->perfcnt->dump_comp) through a NULL pointer.
+> complete() takes the lock embedded in the completion, so the fault
+> happens in interrupt context on a low address and takes the IRQ stack
+> down with it; a log excerpt is below the --- line.
 > 
-> Found by a static analysis of remove() ordering in network drivers.
+> Split the IRQ request out of panfrost_gpu_init() into
+> panfrost_gpu_init_irq() and call it after panfrost_perfcnt_init().
+> The soft reset, the feature probing and the power-on stay in
+> panfrost_gpu_init(), so the features that panfrost_perfcnt_init()
+> sizes its buffer from are still set up before it runs.  A failure in
+> panfrost_gpu_init_irq() unwinds through the existing out_perfcnt
+> label, and none of the earlier failure points has requested an IRQ,
+> so no path calls free_irq() on a line that was never requested.
 > 
-> Reproducing this needed error injection and a widened window: with an
-> out-of-tree stub MDIO bus, dsa_register_switch() made to fail, and a
-> 3 s delay after the return from irq_domain_remove(), a KASAN kernel
-> under QEMU reports the use-after-free in 3 of 3 runs. With this patch
-> the same run no longer does. Not exercised on hardware with DSA
-> registered.
-> 
->   BUG: KASAN: slab-use-after-free in __irq_resolve_mapping+0x64/0x210
->   Read of size 4 at addr ffff888007e90108 by task irq/26-ar9331_s/83
->   Call Trace:
->    __irq_resolve_mapping+0x64/0x210
->    ar9331_sw_irq+0x137/0x180 [ar9331]
->    irq_thread_fn+0x45/0xb0
->    irq_thread+0x28f/0x4b0
->   ...
->   Allocated by task 82:
->    irq_domain_create_linear.constprop.0+0x9f/0xe0 [ar9331]
->    ar9331_sw_probe+0x16d/0x450 [ar9331]
->   Freed by task 82:
->    kfree+0x324/0x510
->    ar9331_sw_probe+0x3ec/0x450 [ar9331]
->   The buggy address belongs to the object at ffff888007e90000
-> 
-> Create the IRQ domain before requesting the interrupt and store the
-> parent IRQ number in priv->irq. In ar9331_sw_remove(), unregister the
-> switch first, quiesce the MIB delayed work with
-> disable_delayed_work_sync() instead of cancel_delayed_work_sync() so
-> the work can no longer be re-armed, then devm_free_irq() the parent
-> interrupt, and remove the IRQ domain last. The err_remove_irq rollback
-> path frees the IRQ the same way before removing the domain. Apart from
-> that, only the teardown order changes.
-> 
-> Fixes: ec6698c272de ("net: dsa: add support for Atheros AR9331 built-in switch")
+> Fixes: 7786fd108777 ("drm/panfrost: Expose performance counters through unstable ioctls")
 > Signed-off-by: Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>
 > ---
-> Tested on Linux 7.4-rc6 (292ac9b693fa) in QEMU on x86_64 with a
-> KASAN-enabled debug kernel that does not build CONFIG_NET_DSA. The
-> ar9331 driver was compiled unchanged from the tree; an out-of-tree
-> stub MDIO bus driver registered an mdio_device so that
-> ar9331_sw_probe() ran, and dsa_register_switch() was made to return an
-> error there so the probe took the err_remove_irq rollback path. An
-> out-of-tree device-tree stub fired the parent interrupt line every
-> 5 ms, the MDIO stub reported a pending PHY interrupt on every status
-> read, and a debug module delayed the return from irq_domain_remove()
-> by 3 s to widen the window. Before the patch, this run hit the KASAN
-> slab-use-after-free below in 3 of 3 runs. After the patch, with the
-> ar9331 module as the only change, the same run showed no KASAN or
-> warning output; probe still failed at dsa_register_switch() as before
-> and teardown completed. Normal operation of the driver with a working
-> DSA registration was not exercised, because the test kernel does not
-> build CONFIG_NET_DSA. The patched driver builds, and checkpatch
-> --strict reports no issues on the patch. The kernel selftests were not
-> run.
+> Log excerpt (11-unpatched-final.log), with the register dump, the "?"
+> frames, the <TASK> part after </IRQ> and the other lines between these
+> frames omitted:
 > 
-> A reproducer is available privately on request.
+>  Oops: general protection fault, probably for non-canonical address 0xdffffc000000001a: 0000 [#1] SMP KASAN NOPTI
+>  KASAN: null-ptr-deref in range [0x00000000000000d0-0x00000000000000d7]
+>  CPU: 1 UID: 0 PID: 86 Comm: insmod Tainted: G           O        7.4.0-rc6 #2 PREEMPT(lazy)
+>  Call Trace:
+>   <IRQ>
+>   __kasan_check_byte+0x14/0x50
+>   lock_acquire+0x106/0x2f0
+>   _raw_spin_lock_irqsave+0x40/0x60
+>   complete+0x22/0xe0
+>   panfrost_gpu_irq_handler+0x16b/0x190 [panfrost]
+>   __handle_irq_event_percpu+0x115/0x430
+>   handle_irq_event+0x59/0xc0
+>   handle_simple_irq+0xdf/0x100
+>   resend_irqs+0xac/0xe0
+>   tasklet_action_common+0x187/0x200
+>   handle_softirqs+0x133/0x5f0
+>   </IRQ>
+>  Kernel panic - not syncing: Fatal exception in interrupt
 > 
-> [   17.149443] BUG: KASAN: slab-use-after-free in __irq_resolve_mapping+0x64/0x210
-> [   17.149454] Read of size 4 at addr ffff888007e90108 by task irq/26-ar9331_s/83
-> 	...
-> [   17.149483] Call Trace:
-> [   17.149550]  __irq_resolve_mapping+0x64/0x210
-> [   17.149560]  ar9331_sw_irq+0x137/0x180 [ar9331]
-> [   17.149613]  irq_thread_fn+0x45/0xb0
-> [   17.149631]  irq_thread+0x28f/0x4b0
-> 	...
-> [   17.149768] Allocated by task 82:
-> [   17.149809]  irq_domain_create_linear.constprop.0+0x9f/0xe0 [ar9331]
-> [   17.149820]  ar9331_sw_probe+0x16d/0x450 [ar9331]
-> 	...
-> [   17.150058] Freed by task 82:
-> [   17.150087]  kfree+0x324/0x510
-> [   17.150093]  ar9331_sw_probe+0x3ec/0x450 [ar9331]
-> 	...
-> [   17.150317] The buggy address belongs to the object at ffff888007e90000
-> [   17.150317]  which belongs to the cache kmalloc-512 of size 512
-> [   17.150322] The buggy address is located 264 bytes inside of
-> [   17.150322]  freed 512-byte region [ffff888007e90000, ffff888007e90200)
-> ---
->  drivers/net/dsa/qca/ar9331.c | 28 ++++++++++++++++++----------
->  1 file changed, 18 insertions(+), 10 deletions(-)
+> Tested on 7.4-rc6 with KASAN, lockdep and DEBUG_SPINLOCK, using the
+> unmodified panfrost driver built out of tree and bound to a stub platform
+> device that provides a Mali DT node, a fixed clock, three named pseudo IRQs
+> and a 64K RAM window as its register file.  The stub kept GPU_INT_STAT bit
+> 17 set and a kretprobe held the probe thread for 4 s right after the IRQ
+> request, so a GPU interrupt arrived inside the window: 3/3 runs hit the
+> same signature, and the excerpt above is one of them.  With this change
+> the same harness gave no report in 2/2 runs and the device finished
+> probing ([drm] Initialized panfrost 1.7.0).
+> The RAM window and the set bit 17 are test scaffolding, so the runs show
+> the consequence of the ordering, not a natural hardware event.  The change
+> also builds as a module against 7.4-rc6 with W=1 and with default options
+> without new warnings, and applies to master b3b75d4f18c4.
+> 
+> The reproducer is available privately on request.
+> 
+>  drivers/gpu/drm/panfrost/panfrost_device.c |  4 ++++
+>  drivers/gpu/drm/panfrost/panfrost_gpu.c    | 11 +++++++++--
+>  drivers/gpu/drm/panfrost/panfrost_gpu.h    |  1 +
+>  3 files changed, 14 insertions(+), 2 deletions(-)
 > 
 
 You sent multiple independent patches, to multiple independent
