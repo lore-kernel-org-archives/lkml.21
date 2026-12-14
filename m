@@ -1,123 +1,75 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=205.220.168.131
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.198.163.14
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797253627;
-	b=0tnMZGVYpfT9NNL3vPEkpdKVnCetxBFD4pEONVFyxtd1AFTaOTdmziJYgBKQTreHx68k
-	 ZSzMc6lHvLkjA/I8cnN4Dk1xsUMiuNG80yAmt+Jm+vr1UU/fHbH0ifOMgKv2uvXoOqbr9
-	 YUqtcwmKscNpk7ycmU8mkYayad1QbdwcesWLK6/WY4ZFed4B2q9iYleQB+8tdB0cTWt0g
-	 7igoJhzHkVepBrBaZV8x5P2DqC7/EAXVvVSjMsAl9coNLzJSX/z69nGKrWKiGOYdS1SbP
-	 AZsT12HywZaOLfwfNZQLr866X3RABaM1v9wKUSqO6qHqCb0jKO1pMl+AIhscyFPLjLg==
+	t=1797253648;
+	b=SjTzQwOaYeeE+SqJ0m01FrP42UAUGQhE5hzx3pzKLGIlHSb3JCOflJD49THQ4MxCHrUa
+	 VhoEdXICGzYRumBNKqkBbP4rtKE/a44O/W5IyR/KnfaEII6xNFVN/+M4c5g7V1/fdgUzY
+	 TOTlFd8XGD7J5J5CTNollRJzdJYapsA099jtA7JLCBLgSxUqql96aLtUAEpwQK6WY7iwA
+	 +oU2vwllThxpoKCvTnkJWKZDptxDD3OtFbg+JTJ/fnclHSg2J23hL2R4guIFx/e8UD1n9
+	 8Ug1tI6yNl8puwS7FXr35CgSMI2QSHOep/NRcAWJzWQJUsGjiLBUQeLkjSHNWcu+F9w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797253627;
-	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:
-	 DKIM-Signature:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:X-Received:Received:Date:From:
-	 To:Cc:Subject:Message-ID:References:MIME-Version:Content-Type:
-	 Content-Disposition:In-Reply-To:X-Authority-Analysis:
-	 X-Proofpoint-GUID:X-Proofpoint-ORIG-GUID:
-	 X-Proofpoint-Spam-Details-Enc:X-Proofpoint-Spam-Info:
-	 X-Proofpoint-Virus-Version:X-Proofpoint-Spam-Details;
-	bh=9fud7WKectelakvgHmg4Y15vqhiVmsABQKHoJu5yc9Q=;
-	b=IvczkgmJFE/L0RfACOFuRSznzJsj4UihsKu1RLTMA1VLDLxYdDTGVPTM+AA37OLvOT4Y
-	 GZSeMJbheG/Asjg7wjfFDiZ3WBrl6A6ac3NAXUE4lyqmNlIKzn/YV7cLyUeYffiWEj0MO
-	 +72wZ9UQJuWvSrHyMssVj5O6PDboPjIMPb+Xw8MY/EDDypvIPNQ1imydoi+IjuK6KAa0Y
-	 vEb5s0Ll23huvciSXwwoeabOfkSrluT+vzUje0RGX99whc5UMo57kv8qwR3asW/z1rTPN
-	 lRK9Ldn/Myv06l9KZ6S3GlO2Kmg/ttfHI3wrRBHtOlEuNhoiCHUuul8Wqqt/mx+96Ag==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797253648;
+	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
+	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
+	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:From:Date:To:cc:
+	 Subject:In-Reply-To:Message-ID:References:MIME-Version:Content-Type;
+	bh=iGEvPL3tFkuE+DiZIokEL6cNeuIA2zWzt9Mk2CW40dA=;
+	b=Ejl6jAimMs9pbken1yX63e8yJFs4MZzIJJfp5eTZHUo4SZVdDF1EyDLY22Aw2lTRvymP
+	 oBIJaEQFOFTM07mLneNEAHFv/QzqntBNj8UZufrKO0wPFZRuT4rxA0J74Vmp5+MjUoU5N
+	 padHFD/C66PqWO99YJP7dRHBgYgyTX5F9dXiZuSROU+fI+03j/c1IdPweHzHAORtkhpnd
+	 biZfGMoIWD2jBYQJEDL1ssnWv4leT6tY0Mda7VPnlILIYt8zVJE9ZPhhzoesPXwUcgLUk
+	 xLhuCVclz3YTgSKxpqnSHpytNr9MW6VjGlGXLl/vwVR7qrxVD6BajowIAti4WVbr4tA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=oss.qualcomm.com;
-	spf=pass smtp.mailfrom=oss.qualcomm.com;
-	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=oLgASlHB;
-	dkim=pass header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=CfMcupzF;
-	arc=none smtp.remote-ip=205.220.168.131
-Received: from mx0a-0031df01.pphosted.com (mx0a-0031df01.pphosted.com [205.220.168.131])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dmarc=pass header.from=linux.intel.com;
+	spf=pass smtp.mailfrom=linux.intel.com;
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=PGyjvI1d;
+	arc=none smtp.remote-ip=192.198.163.14
+Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.14])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D85A1606A31D
-	for <linux-kernel@vger.kernel.org>; Mon, 14 Dec 2026 13:07:06 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D85A1606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.qualcomm.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oss.qualcomm.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A9F56606A31D;
+	Mon, 14 Dec 2026 13:07:27 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A9F56606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.intel.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.intel.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=oLgASlHB;
-	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=CfMcupzF
-Received: from pps.filterd (m0279865.ppops.net [127.0.0.1])
-	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BEBHEFY1586977
-	for <linux-kernel@vger.kernel.org>; Mon, 14 Dec 2026 13:07:06 GMT
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
-	cc:content-type:date:from:in-reply-to:message-id:mime-version
-	:references:subject:to; s=qcppdkim1; bh=9fud7WKectelakvgHmg4Y15v
-	qhiVmsABQKHoJu5yc9Q=; b=oLgASlHBOi7VmUjm/zk6z4Mz7SyXp3ku0eDwrczW
-	G57UVTcsEbO9G9bUmPkFSFLEhmfLMb1gzAWsWapZdPsqmqsQeg5MXQxCfLyFVBnn
-	wyMqEbpPjHSv5QD76pOjGvZMYiIW3tKLtgkjug0uU+luejb/dUNaBMfO5fOsaQar
-	/QyP0vmGd+XEW5dZXVWaUffXSQFuk5lUD3Buy0rkbrw0lJ52KhZc7mK6aUkiph5B
-	8l6vvEtdImXkL5mxt5oYKOR2FL3Qzg9hyOknHUFfOCrTKiiD9TPboKY3sNynK3ke
-	zlpOe6hkOnrl1lnHhWvjMnz828tyrB7GhZoUYpR17QKJQw==
-Received: from mail-yw1-f198.google.com (mail-yw1-f198.google.com [209.85.128.198])
-	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jje988na0-1
-	(version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
-	for <linux-kernel@vger.kernel.org>; Mon, 14 Dec 2026 13:07:05 +0000 (GMT)
-Received: by mail-yw1-f198.google.com with SMTP id 00721157ae682-8b0d978e4faso54864717b3.0
-        for <linux-kernel@vger.kernel.org>; Mon, 14 Dec 2026 05:07:05 -0800 (PST)
+	dkim=pass (2048-bit key, unprotected) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=PGyjvI1d
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=oss.qualcomm.com; s=google; t=1797253625; x=1797858425; darn=vger.kernel.org;
-        h=in-reply-to:content-disposition:content-type:mime-version
-         :references:message-id:subject:cc:to:from:date:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=9fud7WKectelakvgHmg4Y15vqhiVmsABQKHoJu5yc9Q=;
-        b=CfMcupzFRYyzSBStQvxlkS63Dxr/KaSLtb4ZyshlZghSkl917OUdDW/qdgkvOpT2Vp
-         7rEXSjtk/JIf+2l3hq6MhsixmVfZYGDt1vsP20zERg0YD7eh9jFSdcD1fMLB2C5bkQ3X
-         s1uMWo3MhhZ81K+O37syYRk5r6HDO0XQaudbzGFGzDmzHAHJE2PdBnUjxl0Qkv5Pt694
-         pcWTWWNizFT73k4WycmcBfE4SeZFIx0Sl8xsG85Pq2LoWi0q0WGDcT0RRR6e2OamyoZc
-         TjkKXdMT+YKLF4YPOT+8WmCAy3Ul79bekeisArV5gk+5WgY+DZZrKgjXrWHy3QrVFZ+J
-         A+bg==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797253625; x=1797858425;
-        h=in-reply-to:content-disposition:content-type:mime-version
-         :references:message-id:subject:cc:to:from:date:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=9fud7WKectelakvgHmg4Y15vqhiVmsABQKHoJu5yc9Q=;
-        b=gVgJZMsTffBJVqSfhuZ1K0qLdGxdFt7IF5vnYAGkpKtKVAjNeblTkoh318GhucW6uR
-         ETooZl1Y0NdSw8fEPq4Lwnbh6FPdjFtVSz4Zr9VzvMLZL4MOxgdV100E+zqHSCpX0/11
-         HueTpsIaUtbivQ0xdD4JhYNugFVuanquEN0L4EXVk12fvJg01k1aqY6wuzySV3r4A3iG
-         kEVVVvQt/QFdqLDmJpSY4GEMnwMtqS7+8lotyia0IALnZr33V09vdHKVninX1KdvbwIu
-         25k5uoDD5640FI3ukhdqMyzV/S0D6kcewfKug5KmPVuw/RCukitq1GpmtMiYW7K0eHhk
-         +7JQ==
-X-Forwarded-Encrypted: i=1; AL+hErHrLViGVZpkwI8JXLy5xIcNsAEHst6BcExKX/UWRWh7dsAKiNWd1aRm8OZVBwj9ty2P7nk13JTiPTxFnaM=@vger.kernel.org
-X-Gm-Message-State: AB4q+uE+Tsf1HZNhGaNulXDDfUkZUnOC4mNJ9XWZpekHCbxA9rUQ3Dxi
-	li0lOEMWku1LVlTF7uhG0C7fRKf2EEJSUGQsKqmTU1eSSOAk9aFk2nHfqrL9w0HNhJMZC2HJiVb
-	CP0j/5HXZEHyg08SSvtfbpttu5+Fv7kJLOBdXDcKYho3jkMB4DEgXxMEl9aRfWQovCV4eUNYk96
-	A=
-X-Gm-Gg: AZFdTZcSBIchafHmKuUPC95oLNsyLZJlEwyUvj1ktWrpXl5yILRNciO4xak9O3kaVZU
-	Wv5BsvyzMTTm66ygl2IX8bEdqWEY37dYZVjxSY5E+mKJbbfFl9gELAe+ie2sWKroUm/ftShTsUA
-	exz31xhJ9PwNmhRnKrHvJ205uySJMnE9hMCabncvrHvJeSXnRhrDe/ANJRhidC3NmdVA/5ymtOH
-	czkmioYBv6H37vYKM9pvSaiLN1azhrepvjn/QRGBCFVABO2DsDI2q3WxPNS5K+i/8klCKUBE/3s
-	+nXf7OxG5oTuQcNrf38lxM5ia22w0LHs68mJdTVflXZVhNEyKU8qg7widKb99o3MvLanIVf05Fo
-	O1jzba+VPmSWdZWsdNKTL9KMP9EcNlxjSjO1rznroVFzkMs0pVpDsYoPzJVZFi/94RQnrfqwM
-X-Received: by 2002:a05:690c:97:b0:8b4:c1ef:79d2 with SMTP id 00721157ae682-8b772714004mr33478147b3.40.1797253624911;
-        Mon, 14 Dec 2026 05:07:04 -0800 (PST)
-X-Received: by 2002:a05:622a:14cb:b0:536:72b4:b84a with SMTP id d75a77b69052e-55ea9d8b8e8mr131857981cf.42.1797253219097;
-        Mon, 14 Dec 2026 05:00:19 -0800 (PST)
-Received: from oss.qualcomm.com ([82.77.161.26])
-        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bc27c0cb9dsm257807075e9.2.2026.12.14.05.00.17
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Mon, 14 Dec 2026 05:00:18 -0800 (PST)
-Date: Mon, 14 Dec 2026 15:00:16 +0200
-From: Abel Vesa <abel.vesa@oss.qualcomm.com>
-To: Yuanjie Yang <yuanjie.yang@oss.qualcomm.com>
-Cc: dianders@chromium.org, neil.armstrong@linaro.org, jesszhan0024@gmail.com,
-        maarten.lankhorst@linux.intel.com, mripard@kernel.org,
-        tzimmermann@suse.de, airlied@gmail.com, simona@ffwll.ch,
-        andersson@kernel.org, konradybcio@kernel.org, abelvesa@kernel.org,
-        robh@kernel.org, krzk+dt@kernel.org, conor+dt@kernel.org,
-        dri-devel@lists.freedesktop.org, linux-arm-msm@vger.kernel.org,
-        devicetree@vger.kernel.org, linux-kernel@vger.kernel.org,
-        tingwei.zhang@oss.qualcomm.com
-Subject: Re: [PATCH 2/2] arm64: dts: qcom: hamoa-advantech-som-db5830: Enable
- eDP
-Message-ID: <jcdexxbiz5ezdto2u4javgewpm7yus7gukyam3wivuic63qga2@pnef23ebte5n>
-References: <20261214-hamoa_come_edp-v1-0-a1e60279ce19@oss.qualcomm.com>
- <20261214-hamoa_come_edp-v1-2-a1e60279ce19@oss.qualcomm.com>
+  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
+  t=1797253647; x=1828789647;
+  h=from:date:to:cc:subject:in-reply-to:message-id:
+   references:mime-version;
+  bh=iGEvPL3tFkuE+DiZIokEL6cNeuIA2zWzt9Mk2CW40dA=;
+  b=PGyjvI1dJYRZdEhjXDSVdUYDhoqcLacXmPPFWH//vOOaNmLhuHYr7WOj
+   6zXnPl8CppsC3JdpCcJ8KVlnmiF4D2LMSw7mINDibfz/rcfIIS0HdAQkv
+   AgOmOForOu83tk/+6yFjkGYXOMzpgmJl6YTaC6hl9tfiJWpqQcgmkUQOp
+   d03D2ffCwvg0BncoqWvBfjRJ4qq31lLGCAXhSrNWJhB0xqkKnLDsdlzXu
+   mnglgTeE9HMo+MGCQCs0oPsKDtm7X8zHp74PBlwKVS4hnNaA4X8Sbh4bu
+   9HRNwpgi8NZ8CJWXP+/CchYLZ/tbSs/PCHdrDymhKdjTAt3aXT4GDMIL2
+   A==;
+X-CSE-ConnectionGUID: awwqHCjjRViDA4dbLmL3Dg==
+X-CSE-MsgGUID: 6NL/8IsvQmChwspDOfX+2w==
+X-IronPort-AV: E=McAfee;i="6800,10657,11996"; a="6247678"
+X-IronPort-AV: E=Sophos;i="6.29,100,1794902400"; 
+   d="scan'208";a="6247678"
+Received: from fmviesa010.fm.intel.com ([10.60.135.150])
+  by fmvoesa108.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 14 Dec 2026 05:07:27 -0800
+X-CSE-ConnectionGUID: UG5ipQW6TUSg5nXbnF8dHQ==
+X-CSE-MsgGUID: mrokjJkpS76CcWqHhR9drg==
+X-ExtLoop1: 1
+X-IronPort-AV: E=Sophos;i="6.29,100,1794902400"; 
+   d="scan'208";a="17240585"
+Received: from ijarvine-mobl1.ger.corp.intel.com (HELO localhost) ([10.245.245.177])
+  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 14 Dec 2026 05:07:24 -0800
+From: =?UTF-8?q?Ilpo=20J=C3=A4rvinen?= <ilpo.jarvinen@linux.intel.com>
+Date: Mon, 14 Dec 2026 15:07:20 +0200 (EET)
+To: Rsplwe <i@rsplwe.com>
+cc: Hans de Goede <hansg@kernel.org>, W_Armin@gmx.de, qby140326@gmail.com, 
+    platform-driver-x86@vger.kernel.org, LKML <linux-kernel@vger.kernel.org>
+Subject: Re: [PATCH 2/2] platform/x86: bitland-mifs-wmi: Add quirk support
+ for MECHREVO MRID6
+In-Reply-To: <tencent_650DD3C49A1412F97AD296E496CF5484A90A@qq.com>
+Message-ID: <a5e951ba-efb2-cbe5-2d2b-55590b4903a1@linux.intel.com>
+References: <20260810044751.43045-1-i@rsplwe.com> <tencent_650DD3C49A1412F97AD296E496CF5484A90A@qq.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -127,49 +79,180 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261214-hamoa_come_edp-v1-2-a1e60279ce19@oss.qualcomm.com>
-X-Authority-Analysis: v=2.4 cv=b9gncdGx c=1 sm=1 tr=0 ts=6b1fe9fa cx=c_pps
- a=g1v0Z557R90hA0UpD/5Yag==:117 a=SpMlU7X97J/MInrigadoqw==:17
- a=kj9zAlcOel0A:10 a=pUM-KoujPXoA:10 a=s4-Qcg_JpJYA:10
- a=VkNPw1HP01LnGYTKEx00:22 a=u7WPNUs3qKkmUXheDGA7:22 a=Um2Pa8k9VHT-vaBCBUpS:22
- a=EUspDBNiAAAA:8 a=G49hyfSoZsOx8YbeFBUA:9 a=CjuIK1q_8ugA:10
- a=MFSWADHSvvjO3QEy5MdX:22
-X-Proofpoint-GUID: I0G7vWYU7977JjzZq6rw4q08ZSpGYIYb
-X-Proofpoint-ORIG-GUID: I0G7vWYU7977JjzZq6rw4q08ZSpGYIYb
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjE0MDA1MiBTYWx0ZWRfXzgjbmNt0ZaMC
- LVbamDkEXHw9VQa+OrQjWydKbOCmA8sFiW5w12s/LFJH1GHW/bNm4KGr1IfQQQpF7mNb7exP3cp
- r7l9LMwTqpi58ZZSWN+n5ZKs2OwfZs7jngpgPcWzXjBAi1sVqOVBH/092WQ01YnuEEmPjr7ssKN
- zFsM0kxtvYKy+ZO3K/Y1+BL4guJNswq4+K7szrAToH+PN9zc8uYt3N/jf/kIm+CJPvBWZVd/vwy
- Hr6VHKn2S/ZQVzVBfHuJqR0j0hKRYi3HZ/FhP3SG/Juoow9ZizEYz08OdfKa8RdK1gyzpAXC8FJ
- suGJZ7WZ1Hx50jCRGv9i9et/Gqf56SkuQLASNPlV+ehIqBLixU0yhyci9nOOtOCTTkmVl4fyYE+
- +7uZ3Tnw4LLj4Buo/irzU1+/XO1fpGKptcoXFmtXegVRnDcOiaJdLTKzELTfJRG7i6XZ4sSY4Ll
- rqtwd5oWr/PXApZqPNA==
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjE0MDA1MiBTYWx0ZWRfX9WtKSYKrVt1L
- Q7In4nr57ZKBbZwQMqTR2BBiTa+8vifetUmgSk/yPXP2vT4aHC7sJdsSBouSkfUkYbULqGKKJ+K
- K11xUBV5OuGJ4g4+2gdcSuR1Znl22vs=
-X-Proofpoint-Virus-Version: vendor=baseguard
- engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
- definitions=2026-12-14_03,2026-12-12_02,2025-10-01_01
-X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
- phishscore=0 adultscore=0 bulkscore=0 spamscore=0 clxscore=1015
- lowpriorityscore=0 malwarescore=0 priorityscore=1501 impostorscore=0
- suspectscore=0 classifier=typeunknown authscore=0 authtc= authcc=
- route=outbound adjust=0 reason=mlx scancount=1 engine=8.22.0-2612040000
- definitions=main-2612140052
+Content-Type: text/plain; charset=US-ASCII
 
-On 26-12-14 15:17:07, Yuanjie Yang wrote:
-> The Advantech SOM-6820 routes eDP0 (EDP0_TX0/TX1 only) to a Chrontel
-> CH7513 eDP-to-LVDS bridge, which feeds the LVDS port of the COMe
-> connector on the SOM-DB5830 carrier board. The bridge is not described
-> as a bridge node, since it is controlled over the AUX channel like an
-> eDP panel and is handled by the generic edp-panel driver.
-> 
-> Enable the eDP0 controller and PHY, describe the panel limited to two
-> lanes at up to HBR, and add the supply regulator and the PWM backlight
-> used for the LVDS panel.
-> 
-> Signed-off-by: Yuanjie Yang <yuanjie.yang@oss.qualcomm.com>
+On Mon, 10 Aug 2026, Rsplwe wrote:
 
-Reviewed-by: Abel Vesa <abel.vesa@oss.qualcomm.com>
+> Add DMI-based quirks for MECHREVO MRID6 laptops.
+> 
+> The MRID6 firmware does not implement the WMI_PP_FULL_SPEED profile
+> and its WMI_FN_SYSTEM_AC_TYPE method always returns 0, making the AC
+> adapter type check unreliable.
+> 
+> Use machine-specific quirks to:
+> - map WMI_PP_PERFORMANCE as the highest performance profile
+> - skip the AC type validation for performance modes
+> - hide unsupported balanced-performance/full-speed distinctions
+> 
+> This allows platform profile switching to work correctly on affected
+> systems.
+> 
+> Signed-off-by: Rsplwe <i@rsplwe.com>
+
+We need your real name or we won't be able to apply a patches. For more 
+information see:
+
+  Documentation/process/submitting-patches.rst
+
+> ---
+>  drivers/platform/x86/bitland-mifs-wmi.c | 62 +++++++++++++++++++++++--
+>  1 file changed, 57 insertions(+), 5 deletions(-)
+> 
+> diff --git a/drivers/platform/x86/bitland-mifs-wmi.c b/drivers/platform/x86/bitland-mifs-wmi.c
+> index e2652d1a1bf7..5dff4f4d923b 100644
+> --- a/drivers/platform/x86/bitland-mifs-wmi.c
+> +++ b/drivers/platform/x86/bitland-mifs-wmi.c
+> @@ -14,6 +14,7 @@
+>  #include <linux/dev_printk.h>
+>  #include <linux/device.h>
+>  #include <linux/device/devres.h>
+> +#include <linux/dmi.h>
+>  #include <linux/err.h>
+>  #include <linux/hwmon.h>
+>  #include <linux/init.h>
+> @@ -153,6 +154,11 @@ struct bitland_fan_notify_data {
+>  	u16 speed;
+>  };
+>  
+> +struct bitland_mifs_quirk {
+> +	bool no_full_speed;
+> +	bool skip_ac_type;	/* EC always returns 0 for AC type */
+> +};
+> +
+>  struct bitland_mifs_wmi_data {
+>  	struct wmi_device *wdev;
+>  	struct mutex lock;		/* Protects WMI calls */
+> @@ -162,6 +168,28 @@ struct bitland_mifs_wmi_data {
+>  	struct device *hwmon_dev;
+>  	struct device *pp_dev;
+>  	enum platform_profile_option saved_profile;
+> +	struct bitland_mifs_quirk *quirk;
+> +};
+> +
+> +static struct bitland_mifs_quirk bitland_quirk_mrid6 = {
+> +	.no_full_speed = true,
+> +	.skip_ac_type = true,
+> +};
+> +
+> +static const struct dmi_system_id bitland_quirks[] = {
+> +	{
+> +		/*
+> +		 * MECHREVO MRID6: does not implement WMI_PP_FULL_SPEED,
+> +		 * its top profile is WMI_PP_PERFORMANCE; WMI_FN_SYSTEM_AC_TYPE
+> +		 * always returns 0, so the adapter type check is meaningless.
+> +		 */
+> +		.matches = {
+> +			DMI_MATCH(DMI_BOARD_VENDOR, "MECHREVO"),
+> +			DMI_MATCH(DMI_BOARD_NAME, "MRID6"),
+> +		},
+> +		.driver_data = (void *)&bitland_quirk_mrid6,
+> +	},
+> +	{}
+>  };
+>  
+>  static int bitland_mifs_wmi_call(struct bitland_mifs_wmi_data *data,
+> @@ -209,7 +237,10 @@ static int laptop_profile_get(struct device *dev,
+>  		*profile = PLATFORM_PROFILE_BALANCED;
+>  		break;
+>  	case WMI_PP_PERFORMANCE:
+> -		*profile = PLATFORM_PROFILE_BALANCED_PERFORMANCE;
+> +		if (data->quirk && data->quirk->no_full_speed)
+> +			*profile = PLATFORM_PROFILE_PERFORMANCE;
+> +		else
+> +			*profile = PLATFORM_PROFILE_BALANCED_PERFORMANCE;
+
+I don't see this being provided by anyone else's work yet, so please 
+rebase this on top of the new bitland platform profile definitions code 
+so you can avoid those extra if ()s.
+
+>  		break;
+>  	case WMI_PP_QUIET:
+>  		*profile = PLATFORM_PROFILE_LOW_POWER;
+> @@ -236,6 +267,10 @@ static int bitland_check_performance_capability(struct bitland_mifs_wmi_data *da
+>  	if (!power_supply_is_system_supplied())
+>  		return -EOPNOTSUPP;
+>  
+> +	/* Some ECs never report a meaningful AC type (always 0), skip it */
+> +	if (data->quirk && data->quirk->skip_ac_type)
+> +		return 0;
+> +
+>  	ret = bitland_mifs_wmi_call(data, &input, &output);
+>  	if (ret)
+>  		return ret;
+> @@ -267,6 +302,8 @@ static int laptop_profile_set(struct device *dev,
+>  		val = WMI_PP_BALANCED;
+>  		break;
+>  	case PLATFORM_PROFILE_BALANCED_PERFORMANCE:
+> +		if (data->quirk && data->quirk->no_full_speed)
+> +			return -EOPNOTSUPP;
+>  		ret = bitland_check_performance_capability(data);
+>  		if (ret)
+>  			return ret;
+> @@ -276,7 +313,10 @@ static int laptop_profile_set(struct device *dev,
+>  		ret = bitland_check_performance_capability(data);
+>  		if (ret)
+>  			return ret;
+> -		val = WMI_PP_FULL_SPEED;
+> +		if (data->quirk && data->quirk->no_full_speed)
+> +			val = WMI_PP_PERFORMANCE;
+> +		else
+> +			val = WMI_PP_FULL_SPEED;
+>  		break;
+>  	default:
+>  		return -EOPNOTSUPP;
+> @@ -289,11 +329,17 @@ static int laptop_profile_set(struct device *dev,
+>  
+>  static int platform_profile_probe(void *drvdata, unsigned long *choices)
+>  {
+> +	struct bitland_mifs_wmi_data *data = drvdata;
+> +
+>  	set_bit(PLATFORM_PROFILE_LOW_POWER, choices);
+>  	set_bit(PLATFORM_PROFILE_BALANCED, choices);
+> -	set_bit(PLATFORM_PROFILE_BALANCED_PERFORMANCE, choices);
+> -	set_bit(PLATFORM_PROFILE_PERFORMANCE, choices);
+> -
+> +	if (data->quirk && data->quirk->no_full_speed) {
+> +		/* No separate balanced-performance tier; performance is the top mode */
+> +		set_bit(PLATFORM_PROFILE_PERFORMANCE, choices);
+> +	} else {
+> +		set_bit(PLATFORM_PROFILE_BALANCED_PERFORMANCE, choices);
+> +		set_bit(PLATFORM_PROFILE_PERFORMANCE, choices);
+> +	}
+>  	return 0;
+>  }
+>  
+> @@ -815,6 +861,7 @@ static int bitland_mifs_wmi_probe(struct wmi_device *wdev, const void *context)
+>  		.default_label = ":" LED_FUNCTION_KBD_BACKLIGHT,
+>  		.devname_mandatory = true,
+>  	};
+> +	const struct dmi_system_id *match;
+>  	int ret;
+>  
+>  	drv_data = devm_kzalloc(&wdev->dev, sizeof(*drv_data), GFP_KERNEL);
+> @@ -829,6 +876,11 @@ static int bitland_mifs_wmi_probe(struct wmi_device *wdev, const void *context)
+>  
+>  	dev_set_drvdata(&wdev->dev, drv_data);
+>  
+> +	/* Apply machine-specific quirks */
+> +	match = dmi_first_match(bitland_quirks);
+> +	if (match && match->driver_data)
+> +		drv_data->quirk = match->driver_data;
+> +
+>  	if (dev_type == BITLAND_WMI_EVENT) {
+>  		/* Register input device for hotkeys */
+>  		drv_data->input_dev = devm_input_allocate_device(&wdev->dev);
+> 
+
+-- 
+ i.
+
