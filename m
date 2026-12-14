@@ -1,79 +1,66 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797267475;
-	b=V+I7pFm+o8m68jkHflslz+K7RNoPPM12r3dgJVqA3JbLfoiL9jzNWMYOi8sxKTA9J3+L
-	 6FDq5TEJUcsb0A5Dri2cc1NPWK+94jCQVlbl5gxN/l9tbm6qjp2EchwHdrSgkzRkehptM
-	 8AGcKMnTIECYnhKdRVInpqOPNDntA8nyvR0qhKfG7Ba6Go7oZ80HIM4Yke0NLBxpPV7Ub
-	 rX/ZjWdXEV0IOIFpMB3E2KmcGP8lWhapR+TsCG7Zn4DEfuyMdr/5AyxR2BIHZseXrqq/n
-	 jFaD3eC3GxBZSFK9oujizFhoUFNop/o025FugOfOO3Y30kJBjiWUeaD5q/LE/YeC2Jg==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797267475;
-	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
-	 Content-Type:Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=1vfVBHSYxTfdzzQjb3xmvx3nJ681z6RiQNasm4ky/z0=;
-	b=ChO4VrkJWEnaXYRD7DNTO+Km+j0I7CvWF6N4n+bu6gV5Oj6HnIbUh/jZy9F3yQ6zrW4v
-	 aDzgvfbzAuYe5nk/3u2EAZZDtkf+1BrDsObo7RRkz+xwma2YP3oJIK0P6i29LRJXVpaM5
-	 c8DEIkV5R90YLOF1FcJWPbAqR4JkPhBFH1/NRKKzP3G2VLrkHDF56n75GcDldvmInevSK
-	 SQs2aOCytYASFeFDDpTJnRQkue5TKb4d9h72G3YdyBAn7B5mON5vKN9clpR2wezj9xTpu
-	 cFGYKfrgVi8KSdzqHN/YC8yzzzEiw7RNG9R3IsAVZU2uRvahJ/NThDA8yQp5h/iLbRQ==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="HpN/0M/V";
-	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
-	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 638E0606A688;
-	Mon, 14 Dec 2026 16:57:55 +0000 (UTC)
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=HpN/0M/V
-Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
-ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1797267475;
-	b=YxPT3ccITrLh48b8sK+mA0R0ZD9TPeXfHjeoyIkFzFDBhN+6iXZM7wsbNk358e9Ic1lO
-	 RfuKP/OZYam2iOewHSInFoa6KC68wxxwnzkv89Zr2TdK9hheblv3C3FMJnAX8uFu1dxeE
-	 +rSpi/67hrrqrcUCxQfWTE4IWRG2ZO3cRRYiVJ7dF9NRnKdfnLpdW+2Ky3GUG7DaDbnDM
-	 NbTaR6omdhKNLYbHxexqD/iscDErmYGYi+4sk3mITdhMyTYiaeiNKiTSISHULfmu6pG54
-	 jYOjmiFV0VgCHHOQYLBx1QBNOLPXI/cUSmjBgxKkL8Mm90rZYYNTUkZ0Jm4ALwRUUXg==
-ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1797267475;
-	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
-	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=1vfVBHSYxTfdzzQjb3xmvx3nJ681z6RiQNasm4ky/z0=;
-	b=aiL+6OihgPvmLEACI8/v6qv89Pjin4HNC00evDCp9qL8o5N6aH1mIk38Ki7d9PKN+T6V
-	 FK5JWKg13DFt9PTHa744riTIO7ZT3gTcyH3BKh5bGuzmjapOnhBRzk72zhJVW6jz2+CPe
-	 5bBDD27KjBVYP9Jf1eLAU1jqifo0KxYwTvyb+ZVQGqsgkM04gvphHnT3vB2NNUx3/1PLT
-	 LMiB5y4ebcwp0RwKSNmnQEydd+betgLT5PYAb0KvsxgmrLRkxImhKBfBzmysKVT0cyPHa
-	 1Z/4T+mVwdGSjzo5pKwckg3FbP+XAK4pfQjcLcBoJLj58nJ4eez2nhPFc3bdyhlD6qg==
-ARC-Authentication-Results: i=1; smtp.kernel.org; 
-	arc=none smtp.remote-ip=100.80.115.77
-Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=199.89.1.14
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1797267487;
+	b=RWI1Wlnhax/V29jrzXUBS36XnMqqEUfPYoJiJ7MLWy3VUGXiB6VK9McNnzP9KDyfYOa3
+	 pYiZWN/PoFiHki4b08ThYRuVjKYaZ6hr4Ta4Nu1cFgp5940ruhG4ZrzM4WPv41ENk5aG+
+	 fs1ToQPXlB8UDQWQVZBi56nzTfEygl1dcoRTpEgFesWrV11jv+Q+xUz1Rf5P+PbE8mUXD
+	 cl49+oAR0KoufxmczqkRnIxf9etlFuiW3QCcW8O9Eyca7GYP/AiHTdMksAAfIRqUsiiiQ
+	 g2LHY08UuE197WU8bbAorQHFMun5HR4pzPo9C/yhrSXhWf3E2odBu6YuihgMQuHt48A==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797267487;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Virus-Scanned:Received:
+	 Received:Message-ID:Date:MIME-Version:User-Agent:Subject:To:Cc:
+	 References:Content-Language:From:In-Reply-To:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=GKQd+gX9kOEUXoSRY4m9BYZZdD+gAtyzmnISnxWf7Pg=;
+	b=0qqLHTAjZn81tAn+CPwniFhpGZFCJI18SUbooRULXgxh5nGHaTuX6vaUwj8lJSR2uGiF
+	 3CbiGh6zJ89kPaLbjYKOryxPCpmJ74HnoN1XsUk5OFQTPHkEgSyMtuRJqnrK8zZtENgFh
+	 YnLPyuMDHVnsvcEg3JXkR60qucGWd9+jOWi6/mlqs94EYk51YsJPlQ22uwPG8QMCqrOOG
+	 8dLPh6DcBYAUqOX0xmgsaOzQ/9z1DiXkGm4hZBTvvCbuZeBe2MpfllyDaRbKS0yWo68zx
+	 jEVqipiqsduBBZXlkISM/bgHPO1BWqZV0o6SaPBpJY7TqbtwQzn3vcKbXS82C/3pDMQ==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=acm.org;
+	spf=pass smtp.mailfrom=acm.org;
+	dkim=pass header.d=acm.org header.i=@acm.org header.a=rsa-sha256 header.s=mr01 header.b=0rJRFkbj;
+	arc=none smtp.remote-ip=199.89.1.14
+Received: from 011.lax.mailroute.net (011.lax.mailroute.net [199.89.1.14])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id E09C91F01566;
-	Mon, 14 Dec 2026 16:57:53 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797267475;
-	bh=1vfVBHSYxTfdzzQjb3xmvx3nJ681z6RiQNasm4ky/z0=;
-	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
-	b=HpN/0M/V/sp8T9R78CRMmy0xygEdXs2M+OkucEDLhrTBxlkFArvZEeJprL07OZBMM
-	 4LDrR1m5TG6KymgfEwujb6PCFAp+7UFM6IEUPNOfPYbEXRwWe9RUA+aWKj0EWhpmuu
-	 HeviXB8mcpA8+dx4NeNhedqGlQrHTA4+B42HQvjzSvN2Jhd8BOnraB4M1mebpMcp43
-	 GezX0t97ZsVkAQWM1XQFSmxJ0MfkwwhX4eGaPj8ZKiTssVnENIK5dP40/rc3UXr3ZS
-	 dtVl8VMmXMQ9TF1NEz38JHs+ABJK3UWdsst2H/CNMCnOINDyUhwXJCn9D/7QHvQPx6
-	 UP9kWpzOdcbHQ==
-Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id 6ADF653C75;
-	Mon, 14 Dec 2026 16:57:53 +0000 (UTC)
-From: Bryam Vargas via B4 Relay <devnull+hexlabsecurity.proton.me@kernel.org>
-Date: Mon, 14 Dec 2026 11:57:54 -0500
-Subject: [PATCH mt76 3/4] wifi: mt76: mt792x: do not reset the USB device
- during a system sleep
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 95194606A327;
+	Mon, 14 Dec 2026 16:58:06 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 95194606A327
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=acm.org
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=acm.org
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key, unprotected) header.d=acm.org header.i=@acm.org header.a=rsa-sha256 header.s=mr01 header.b=0rJRFkbj
+Received: from localhost (localhost [127.0.0.1])
+	by 011.lax.mailroute.net (Postfix) with ESMTP id 4jp5wG0sRRz1XM0nl;
+	Mon, 14 Dec 2026 16:58:06 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=acm.org; h=
+	content-transfer-encoding:content-type:content-type:in-reply-to
+	:from:from:content-language:references:subject:subject
+	:user-agent:mime-version:date:date:message-id:received:received;
+	 s=mr01; t=1797267482; x=1799859483; bh=GKQd+gX9kOEUXoSRY4m9BYZZ
+	dD+gAtyzmnISnxWf7Pg=; b=0rJRFkbjibU2MuRBxwrllOrOefB7mbKGVQoRCrqP
+	0JS/z/TDxY59DdLD4V4yrS+jdpOMknDtdtg7Mj7LJECp2xWwQgNypUhRTj9E/wEB
+	hetUaUbRO2HRGM4xu5Bm2HXWU856IrgLGLaUuo6xtyWr9wOnRtbyxGHNqiCO1CQV
+	wSyIj6dJ3buIvg+eEe0GVZmv5LnkVBuXIJNDf+1y1hz5dlqdZxXg63B/0EONFXhQ
+	c+wVvNpkxxzxB6QgLJj68ACz/RHsplblt5bqArHJM2oHwdWRusvpmueGmZuqeedI
+	uEsFdJ2beGs+n5SDPDutp4WGNXZ6lyImRjODsDVAVEps9A==
+X-Virus-Scanned: by MailRoute
+Received: from 011.lax.mailroute.net ([127.0.0.1])
+ by localhost (011.lax [127.0.0.1]) (mroute_mailscanner, port 10029) with LMTP
+ id 7l5rxRtHC92r; Mon, 14 Dec 2026 16:58:02 +0000 (UTC)
+Received: from [100.80.227.187] (unknown [104.135.182.43])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
+	(No client certificate requested)
+	(Authenticated sender: bvanassche@acm.org)
+	by 011.lax.mailroute.net (Postfix) with ESMTPSA id 4jp5wB1kVzz1XM6Ht;
+	Mon, 14 Dec 2026 16:58:02 +0000 (UTC)
+Message-ID: <efe20593-8835-4e7d-84f6-7055355ee394@acm.org>
+Date: Mon, 14 Dec 2026 08:58:01 -0800
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -83,154 +70,127 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261214-b4-disp-5716648d-v1-3-1a1f97cb997e@proton.me>
-References: <20261214-b4-disp-5716648d-v1-0-1a1f97cb997e@proton.me>
-In-Reply-To: <20261214-b4-disp-5716648d-v1-0-1a1f97cb997e@proton.me>
-To: Lorenzo Bianconi <lorenzo@kernel.org>, 
- Ryder Lee <ryder.lee@mediatek.com>, Felix Fietkau <nbd@nbd.name>
-Cc: linux-arm-kernel@lists.infradead.org, 
- AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>, 
- linux-kernel@vger.kernel.org, Rosen Penev <rosenp@gmail.com>, 
- linux-mediatek@lists.infradead.org, linux-wireless@vger.kernel.org, 
- Shayne Chen <shayne.chen@mediatek.com>, 
- Matthias Brugger <matthias.bgg@gmail.com>, 
- Sean Wang <sean.wang@mediatek.com>
-X-Mailer: b4 0.15.2
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1797267471; l=6420;
- i=hexlabsecurity@proton.me; s=default; h=from:subject:message-id;
- bh=dHkMvEpPvyU8K5A1vfDQ177VAo/DA/dEeFbexFswNNQ=;
- b=BYE1vDAA9labEkAwDuQ25Bvw2VuWpxzKuwSOA/zvWxVUjuYR47YnbajDdpiPZC28ONL/tZQbQ
- +NwOBuPKNO2BGYbAySYujrW/E+NR+dl7E0vWBWFuFvXukXK8cObDo64
-X-Developer-Key: i=hexlabsecurity@proton.me; a=ed25519;
- pk=xw1AhCtQdvuoQc+bOQIYy9o8G++cp4/VniI2G/tc3G8=
-X-Endpoint-Received: by B4 Relay for hexlabsecurity@proton.me/default with
- auth_id=893
-X-Original-From: Bryam Vargas <hexlabsecurity@proton.me>
-Reply-To: hexlabsecurity@proton.me
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH v1] scsi: sd: validate mode data before MODE SELECT
+To: Jiacheng Xu <jiacheng.98@bytedance.com>, linux-scsi@vger.kernel.org
+Cc: "James E.J. Bottomley" <James.Bottomley@HansenPartnership.com>,
+ "Martin K. Petersen" <mkp@kernel.org>, linux-kernel@vger.kernel.org
+References: <20261214080807.1646-1-jiacheng.98@bytedance.com>
+ <20261214082207.71688-1-jiacheng.98@bytedance.com>
+Content-Language: en-US
+From: Bart Van Assche <bvanassche@acm.org>
+In-Reply-To: <20261214082207.71688-1-jiacheng.98@bytedance.com>
+Content-Type: text/plain; charset=UTF-8; format=flowed
 Content-Transfer-Encoding: 7bit
 
-From: Bryam Vargas <hexlabsecurity@proton.me>
+On Mon, Dec 14, 2026 at 16:22:07 +0800, Jiacheng Xu wrote:
 
-A control request that keeps failing marks the bus hung and queues a
-USB device reset. During a system sleep, that reset can be lost. When
-the request fails in the chip reset queued by a failed suspend, the
-device is suspended, and usb_lock_device_for_reset() refuses a
-suspended device. When it fails in the resume callback, the PM core
-holds the device lock while the callback runs, and
-usb_lock_device_for_reset() gives up after 1 s. The callback runs
-longer than that when the chip does not answer the HIF resume command
-either. Nothing queues another reset, so the bus stays marked hung and
-every register access is a no-op from then on.
+Since this is a revised version of your previous patch, please label the
+next submission [PATCH v2] (or [PATCH v3]), send it as a new thread
+rather than in reply to the previous version, and include a brief
+changelog below the "---" line. Also please regenerate the patch with
+git format-patch, as the diffstat currently shows 15 insertions instead
+of 17.
 
-When the reset does get the lock, it unbinds the driver while the
-system is still resuming. wiphy_unregister() calls device_del() on the
-wiphy device with the RTNL held. The PM core holds that device's lock
-while wiphy_resume() waits for the RTNL, so the two can deadlock.
+ > cache_type_store() uses a 64-byte stack buffer for MODE SENSE data. It
+ > limits the MODE SELECT payload length to the buffer size, but calculates
+ > the payload pointer independently from the mode header and block
+ > descriptor lengths.
+ >
+ > A malformed MODE SENSE(6) response with a length of 68 bytes, a
+ > four-byte header, and no block descriptor makes the current code pass
+ > 64 bytes from buffer + 4 to scsi_mode_select(). This reads four bytes
+ > past the end of the stack buffer.
 
-Queue the reset work on the freezable workqueue, so it runs after the
-system sleep is over. Outside a system sleep, nothing changes.
+It is worth mentioning the unsigned underflow case here too: if
+data.length < data.header_length + data.block_descriptor_length, the
+u32 subtraction wraps so len becomes sizeof(buffer) while buffer_data
+can point past the 64-byte stack buffer, causing stack out-of-bounds
+writes to buffer_data[0] and buffer_data[2] as well as an out-of-bounds
+read in scsi_mode_select().
 
-Fixes: 161596f033e8 ("wifi: mt76: mt7921u: escalate broken USB transport to device reset")
-Signed-off-by: Bryam Vargas <hexlabsecurity@proton.me>
----
-Test setup as in the cover letter. "Before" is mt76 0519add28b3a,
-"after" adds this patch. Each case was also run with a test build that
-queues the work on system_long_wq (same result as "before"), and with
-4/4 on top (same result as "after"). With 4/4 on top, the model in the
-third case was set to stop answering MCU commands too.
+ > Fixes: 6bdaa1f17dd3 ("[SCSI] allow displaying and setting of cache 
+type via sysfs")
+ > Signed-off-by: Jiacheng Xu <jiacheng.98@bytedance.com>
 
-A system sleep (s2idle, pm_test "devices"), three cases:
+Please also consider adding Cc: stable@vger.kernel.org.
 
-  the model does not answer the suspend command, and the suspend
-  callback fails with -110:
-      before:  the chip reset queued by the failed suspend runs while
-               the device is suspended. Its first register read fails
-               with -EHOSTUNREACH, the bus is marked hung and the USB
-               reset is queued; usb_lock_device_for_reset() returns
-               -EHOSTUNREACH. No port reset in the 70 s after the
-               resume, and the chip id register reads 0
-      after:   the reset work calls usb_lock_device_for_reset() 0.05 ms
-               after "Restarting tasks: Starting". It returns 0, the
-               port is reset, the driver probes again and the new
-               interface reads the chip id
+ > diff --git a/drivers/scsi/sd.c b/drivers/scsi/sd.c
+ > index 
+dc45df819c426a01615eeaf8ee23a3c6094bbf7c..9291e794f8ad170dfd1774b546b56ae0b763f4d1 
+100644
+ > --- a/drivers/scsi/sd.c
+ > +++ b/drivers/scsi/sd.c
+ > @@ -268,10 +269,22 @@ cache_type_store(struct device *dev, struct 
+device_attribute *attr,
+ >  	if (scsi_mode_sense(sdp, 0x08, 8, 0, buffer, sizeof(buffer), 
+SD_TIMEOUT,
+ >  			    sdkp->max_retries, &data, NULL))
+ >  		return -EINVAL;
+ > -	len = min_t(size_t, sizeof(buffer), data.length - data.header_length -
+ > -		  data.block_descriptor_length);
+ > -	buffer_data = buffer + data.header_length +
+ > -		data.block_descriptor_length;
+ > +	avail = min_t(size_t, data.length, sizeof(buffer));
+ > +	if (data.header_length > avail)
+ > +		return -EINVAL;
+ > +
+ > +	offset = data.header_length;
+ > +	avail -= data.header_length;
+ > +	if (data.block_descriptor_length > avail)
+ > +		return -EINVAL;
+ > +
+ > +	offset += data.block_descriptor_length;
+ > +	avail -= data.block_descriptor_length;
+ > +	if (avail < 3)
+ > +		return -EINVAL;
+ > +
+ > +	buffer_data = buffer + offset;
+ > +	len = avail;
+ >  	buffer_data[2] &= ~0x05;
+ >  	buffer_data[2] |= wce << 2 | rcd;
+ >  	sp = buffer_data[0] & 0x80 ? 1 : 0;
 
-  the model answers the suspend command, and after that it answers no
-  vendor request and no MCU command. The first vendor request in the
-  resume callback times out, the bus is marked hung, the reset is
-  queued, and the callback then waits 3 s for the HIF resume command:
-      before:  usb_lock_device_for_reset() returns -EBUSY 1.008 s after
-               the reset was queued. No port reset in the next 60 s,
-               and the chip id register reads 0
-      after:   the reset runs after the tasks are restarted, and the
-               device comes back as above
+A few comments on this hunk:
 
-  the model stops answering only vendor requests, so the callback
-  returns 1 ms after it queued the reset. A test hook holds the PM
-  core's thread for 5 s at the start of wiphy_resume():
-      before:  the reset work gets the device lock and unbinds the
-               driver. It blocks in device_del(), called from
-               wiphy_unregister(). After the 5 s, the PM core's thread
-               blocks on the first lock in wiphy_resume(). The resume
-               does not finish (the test's watchdog fires after 90 s
-               and shows both tasks blocked)
-      after:   the reset runs after the tasks are restarted, the
-               resume finishes, and the device comes back
+1. If data.length > sizeof(buffer) (including the 68-byte example in the
+    commit message), clamping avail to sizeof(buffer) prevents the
+    out-of-bounds read, but still sends a truncated mode parameter list
+    to scsi_mode_select(). Since cache_type_store() requests only the
+    Caching mode page (20 bytes) with DBD set, shouldn't a response with
+    data.length > sizeof(buffer) be rejected with -EINVAL instead?
 
-In the second case, mac80211 cannot start the driver again in the
-resume, and wiphy_resume() gives two warnings: "Hardware became
-unavailable upon resume" in ieee80211_reconfig(), and the warning in
-drv_stop() when the interface is then closed. Both happen before and
-after this patch.
+2. Because data.header_length is __u8 and data.block_descriptor_length
+    is __u16, their sum cannot overflow size_t (at most 255 + 65535).
+    This check can be simplified, for example:
 
-I could not reproduce the deadlock without the hook. I ran the last
-case 20 times with no hook and without this patch: 5 times on mt76
-0519add28b3a, and 15 on wireless-next cf8d283d5db6 (5 of them with
-pm_async off). Each time, the reset work got the device lock about
-16 ms after it was queued, wiphy_resume() had returned by then, and
-the device came back. With hold times of 10, 30, 100 and 300 ms
-instead of 5 s (3 runs each, on wireless-next), 10 ms gave no
-deadlock, and 30 ms and longer deadlocked every time.
+	offset = data.header_length + data.block_descriptor_length;
+	if (data.length > sizeof(buffer) || offset > data.length ||
+	    data.length - offset < 3)
+		return -EINVAL;
+	buffer_data = buffer + offset;
+	len = data.length - offset;
 
-What this patch does not change: the chip reset queued by a failed
-suspend still runs during the sleep and marks the bus hung there (seen
-in the first case, before and after). The next two are by reading, not
-run. A reset that finds the device lock held for over 1 s outside a
-sleep is still dropped. And only mt76's own work waits for the thaw,
-so if this work handed a reset to usb_queue_reset_device() just before
-the freeze, that reset runs as before.
+    (Or using avail = min_t(size_t, data.length, sizeof(buffer)) if
+    clamping is intentional.)
 
-Outside a system sleep, the freezable workqueue runs the work as
-before. The two 4/4 cases queue the reset with no sleep (at probe, and
-with the interface up). They were also run with this patch alone: the
-port is reset and the driver probes again, as before.
----
- drivers/net/wireless/mediatek/mt76/mt792x_usb.c | 9 +++++++--
- 1 file changed, 7 insertions(+), 2 deletions(-)
+    Note also that scsi_cdl_enable() in drivers/scsi/scsi.c has the same
+    validation pattern (commit 3d676e458fe0). Factoring this into a
+    shared helper (e.g., in include/scsi/scsi_device.h) in a follow-up
+    patch would avoid duplicating it while keeping this fix easy to
+    backport to older stable trees that lack scsi_cdl_enable().
 
-diff --git a/drivers/net/wireless/mediatek/mt76/mt792x_usb.c b/drivers/net/wireless/mediatek/mt76/mt792x_usb.c
-index 4d4933601655..32ab9139527d 100644
---- a/drivers/net/wireless/mediatek/mt76/mt792x_usb.c
-+++ b/drivers/net/wireless/mediatek/mt76/mt792x_usb.c
-@@ -36,9 +36,14 @@ static void mt792xu_reset_work(struct work_struct *work)
- 
- static void mt792xu_queue_usb_reset(struct mt792x_dev *dev, int err)
- {
--	/* schedule_work() fails once the teardown has disabled the work */
-+	/* Use the freezable workqueue so that the reset does not run during
-+	 * a system sleep: a suspended device is not reset, and until the
-+	 * resume is over, the PM core holds the locks that the reset and its
-+	 * unbind need. queue_work() fails once the teardown has disabled
-+	 * the work.
-+	 */
- 	if (!atomic_xchg(&dev->usb_reset_pending, 1) &&
--	    schedule_work(&dev->usb_reset_work))
-+	    queue_work(system_freezable_wq, &dev->usb_reset_work))
- 		dev_warn(dev->mt76.dev,
- 			 "USB transport access failed (%d), queueing device reset\n",
- 			 err);
+3. Since buffer_data skips over data.block_descriptor_length bytes and
+    len excludes them, buffer_data does not contain any block
+    descriptors. However, data.block_descriptor_length (and data.longlba)
+    are left unchanged when calling scsi_mode_select(), which copies them
+    into the outgoing MODE SELECT parameter header. If a device ignores
+    DBD and returns a non-zero block_descriptor_length,
+    cache_type_store() will send a malformed MODE SELECT parameter list
+    (with the mode page where block descriptors are expected). Clearing
+    data.block_descriptor_length and data.longlba alongside
+    data.device_specific = 0 (or in a separate patch) would avoid that.
 
--- 
-2.56.1
+Thanks,
 
-
+Bart.
