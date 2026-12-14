@@ -1,111 +1,64 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.218.41
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797233252;
-	b=NuL6bIzYnePhWEvDbq7ASyk5TIfOSqBJbOFPLCJ+hGGOfDtCPD2htncXods89T0qe2Am
-	 g/dNej0DVn4runB81PULiX5CsPoYrZWCTqCw0J9z5ox3p4IOLp+HJATzR6FXlBGLpDdTp
-	 p9KPfn3q4haqEXnc0ITy61PtvRuvlSm87y1H8bcXEWNrcAB9eD6YhzUBsLrARQVb932lz
-	 ljropB5yRXno9iwBeNeOQenhFm6OqILjgLc7VPOWZ6WWricSoE0ZcJiTudwGckB0uQVMX
-	 WVB1qE8xbsAuNaayCpXBDXiIH9HJKwAJ2w2SG77haj/6vzD82vihdTpZloZrCkUDg+g==
+	t=1797233334;
+	b=dqH/xBF+x5VZEEKAuTt7UGwMkSouomjoivcV2H1JvWxuNt/LlKAMw5N8gyt15klSe7Lu
+	 ahIjTZNdgl0CR4gAyQpKWW7lahBkktvv/Hpm5NnJwgmfBFCsYbL2Dosf/iUGXyCaRCw9S
+	 Ktcs8QnFcG9bwMYLJpjy4+0+gtuJeVuG6As+bvkjMBIAFLQPNqQIgwjk6OSKbl0eest1V
+	 VqrRMz8IvTT2otgwLBiW6naLt34Ji9DT57A8tmrI3H19n3NTY3JOnxfB3UBfrGfzo74EI
+	 0VXiFErn8KfrfTL7rGRLoNeBvGzdTMFamwPRUaIdUe0eukCiZFW8oUpGU9LseZbVQoQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797233252;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
-	 MIME-Version:Content-Type:Content-Transfer-Encoding;
-	bh=BKO2oKikH5OGmbyNOw3G2kkqazKZx2eytpm30qg/bHI=;
-	b=sUOjiutgPJcCRMajtKM1AGQtjvSvBx80FFVSa/qupa9Li/KAfyXCq0TdDtjFx2kHcjme
-	 tD1COakFyI7f82NbJqQURq+ycHZ7r7pAHSxZOCtdY9c5YoapiDbK894n3MoV+kB5pg5Hk
-	 YjJxtF04OfJDZ6G5VSFr06VeeGX07jMepy389m7UxxoAXYeecU73GEuX69jJZ85jTwWA1
-	 V4Am8SwpsBAxYj63QhYkLvYVUvKHsHOxJCifZ4gRAEoCNzXA6EeMS2lqhCJl5IgjiRQNd
-	 zSOl4q6HQKPSoZEnVkekQM6rsyGN3cPU6qBxCJdRiCcoYRWSY3w8BGMdiWf51/WSH0Q==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797233334;
+	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
+	 MIME-Version:Content-Transfer-Encoding;
+	bh=AjXBAz+TJYvs2FZpISyB2g4Ap6HHhv8uwAKb1pTX+lI=;
+	b=qHN9d9efwANcGeUPUGabwln/Hz5JiHgbu9y1cuU0oj1Gi31pCOk51CPQUfk1vyJ3ZsR6
+	 8mHtM0Axpekj5rha/HoN7SHj5AaYr6j+iZi9NCkEg/hQvukUXiHzRvq/SmiG9jASnvX3I
+	 jgt05qTxfCf6juuVVQ5kC5LLbxNQ3GilOpCHkawNe+gC+oxf1ErytNpk7oyxEaqlBS/qT
+	 Gvet71IfkkgIR5dRJBIg3C9VKL07OH2t4+eAOHgeKbVMviL9uCdjMkFCDFqRsZJ/qou4j
+	 hKzE21v1Z/RopQ1xxRJd8dXfn30OkcibQd9Y6xJySKNZUb+viOA0yhtSirztCBbmXqg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=aQXsbT+M;
-	arc=none smtp.remote-ip=209.85.218.41
-Received: from mail-ej1-f41.google.com (mail-ej1-f41.google.com [209.85.218.41])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="f+/slNVv";
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DA410606A6A1
-	for <linux-kernel@vger.kernel.org>; Mon, 14 Dec 2026 07:27:31 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org DA410606A6A1
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 05158606A31D;
+	Mon, 14 Dec 2026 07:28:54 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=aQXsbT+M
-Received: by mail-ej1-f41.google.com with SMTP id a640c23a62f3a-c55d67e5a29so439168366b.3
-        for <linux-kernel@vger.kernel.org>; Sun, 13 Dec 2026 23:27:31 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797233250; x=1797838050; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:mime-version:references
-         :in-reply-to:message-id:date:subject:cc:to:from:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=BKO2oKikH5OGmbyNOw3G2kkqazKZx2eytpm30qg/bHI=;
-        b=aQXsbT+Md6UoZEjxjIrJyZQrvAww9b5nfEYC7aSz5UQWEI2dcTWYWFU7X3wNenZh4M
-         E/6Wd0ADWG70nSGbfs+0uTWLkWKRhQ5lwV2BmwwuwSNSdpsAV+vM8EXQZsWVAQjlLpaP
-         UWtBHr+6P/fzzgFWsv1n6faYHjmjRkyO6nBAuAqH8RKePdJeUVHwQgzqPnfJz0VM9QBD
-         b3WVhGoFSK49bSvaRZZ4XUeeis2Nbf3G6n2L0OD9sK/IsV/IQfLKTEoG1cbBq0OBj0HJ
-         lxygNXLxi5vAWKTbm0gnPSyo6Ll82cnDhQ4tk6JDm/dOei8a25Ea4Tq/82EBaFQKJaXY
-         vjaA==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797233250; x=1797838050;
-        h=content-transfer-encoding:content-type:mime-version:references
-         :in-reply-to:message-id:date:subject:cc:to:from:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=BKO2oKikH5OGmbyNOw3G2kkqazKZx2eytpm30qg/bHI=;
-        b=wib1GSvIMB1Po2qaOK7KHd+Wutt+2Ypw/3k5LXCnmb3Gt1PVrvYPCfjIcC8uhBqYEs
-         0CAGWwHImUqIrSfWSWvdpJICrFu2LhyavQ7wde8S2RFRVVnxY25nmcTudbvq9SBIQIhf
-         pqCYjoR/PZAs+yZUVNwACdWrdzBaWFy9SKLQTPO26+aZPHbtXqDThJrVvBESSQ+mnBhS
-         lfpN+pM8ca/uHyOxmk1N2t1rskBqzPwxCF9xC4LZKJstEeqTF5l2KqB8LnX0jXhxFYFE
-         gVn0N3lgJcYlBiVRlnm7GsO3lKacieplOkgVID5ML6lDudpFoEA8B58i9InMyz0HXMLJ
-         G+Aw==
-X-Forwarded-Encrypted: i=1; AL+hErGTogQq0n/vUwft4s2bUoUZzCKEVj57W8/C5g0VxtVoPB1onq/Wue9l6XtXIO8vNv1MCyW4dffnrHCP5F4=@vger.kernel.org
-X-Gm-Message-State: AB4q+uFcFX+0oIevM9SGsjIJeG43Woq/trn6ucPojnrTidugkM0BozR6
-	4K2JfJh/wAgzBX3uknu1M59iz6oNFCG9LzK7kPma9KE8OKmcqV3LpLqG
-X-Gm-Gg: AZFdTZfcGSn69YNQkgtWd6dSzJDPtpU3tfEY4h6YJaTwO/SRrxE6/o9si7fH0IbfBpP
-	XjaoF6NPxdbSmpicH2TFysUvydJTbpLbQmPmvPOEPS8dYOQ7jFncWDp2toLq0nVK3rH0wywGsZY
-	PN+2NvzwVpzqEWZzGr5rNfA0DyLv0cTenmTIY8GpsWDJm9q2FGNgV3iXJaNFGVz1xbSJuDMEkXr
-	Ht7+Aru5AKVU7x/mnsVm0E+WdcaMmUv2tk5KQ9LTk8ERnhwgaTskL7odcQBzqhzhp2/pqWXdtF7
-	HAijhcj5kXfQEisJsCrwsbvsoartw4D929OT/DZSwpD8r/+W9yV0qcHPgoocX/YXaleyt+K+W8Q
-	7FYTQArcy7GEJmRgEFaimQtac8dpnHPDM+U25450eUYLvsSv5+EPVGGCgqfUrPTUjmSJ2zYpz2h
-	wHjA95JOQX29CAHvuwp+BPlHP7E0Zs6wlE8bE0ciyD3/t4JT/YR12ZX8trS32ezo4oBiknuj1DA
-	dJnAzaLuEPrbrw1uZqHix16dKMC9ECrbifaZ9x8qB0KwYbnmeT/Md6WhDxds/mQAFrrYDp524QH
-	2jZhWjz9Ie01tUJgYjj7eFsRlw==
-X-Received: by 2002:a17:907:9408:b0:c55:8b99:e60b with SMTP id a640c23a62f3a-c55eddb114dmr365688666b.48.1797233249609;
-        Sun, 13 Dec 2026 23:27:29 -0800 (PST)
-Received: from localhost ([2a02:8071:50c4:c600:bfe9:2afd:b7e0:2df])
-        by smtp.gmail.com with ESMTPSA id a640c23a62f3a-c56017fe359sm145637666b.75.2026.12.13.23.27.25
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sun, 13 Dec 2026 23:27:29 -0800 (PST)
-From: Wadim Mueller <wafgo01@gmail.com>
-To: Alessio Ferri <alessio.ferri@mythread.it>
-Cc: anand.gore@broadcom.com,
-	arend.vanspriel@broadcom.com,
-	bcm-kernel-feedback-list@broadcom.com,
-	brcm80211-dev-list.pdl@broadcom.com,
-	brcm80211@lists.linux.dev,
-	conor+dt@kernel.org,
-	devicetree@vger.kernel.org,
-	florian.fainelli@broadcom.com,
-	johannes@sipsolutions.net,
-	krzk+dt@kernel.org,
-	kursad.oney@broadcom.com,
+	dkim=pass (2048-bit key, unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=f+/slNVv
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 50E801F00936;
+	Mon, 14 Dec 2026 07:28:53 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797233333;
+	bh=AjXBAz+TJYvs2FZpISyB2g4Ap6HHhv8uwAKb1pTX+lI=;
+	h=From:To:Cc:Subject:Date;
+	b=f+/slNVvKU8LlBr9midrRL6PwMYx9JQCi/RqjGQo6AFhju7SYmEJGytD8KIn8AC5u
+	 ZraTnKCKzZi9kWpKXOf/QDNORNjLMDaAzo27VNZDu4+NYHjGDpKCgQLHza6kJVHZfT
+	 JNWljglj2VaGzyBjdFLd9UDJqqIqlvxOZzW2xWCzmP9D4JRxqsIMVT7bIQ/3dK7qaH
+	 CFFzj2Lqyd4zwYvhizxG2HMdLWPG5w5psvV89V4Yx1jOeCpTh3ml2Q8JqVylTA56UR
+	 t7h5F0TTzc+wKgJIpPUKAaPgT6Z8qMTdO/oUNVXac+MLuCXLOo199IvN0TNIB62yfc
+	 3IQ+8D3MoW7ZQ==
+From: Josh Poimboeuf <jpoimboe@kernel.org>
+To: x86@kernel.org
+Cc: linux-kernel@vger.kernel.org,
+	live-patching@vger.kernel.org,
+	Peter Zijlstra <peterz@infradead.org>,
+	Joe Lawrence <joe.lawrence@redhat.com>,
+	Song Liu <song@kernel.org>,
+	Catalin Marinas <catalin.marinas@arm.com>,
+	Will Deacon <will@kernel.org>,
 	linux-arm-kernel@lists.infradead.org,
-	linux-kernel@vger.kernel.org,
-	linux-pm@vger.kernel.org,
-	linux-wireless@vger.kernel.org,
-	robh@kernel.org,
-	ulfh@kernel.org,
-	william.zhang@broadcom.com,
-	zajec5@gmail.com
-Subject: Re: [RFC PATCH 00/25] wifi: brcmax: Add driver for the BCM47622 802.11ax MAC
-Date: Mon, 14 Dec 2026 08:27:21 +0100
-Message-ID: <20261214072724.2754410-1-wafgo01@gmail.com>
+	Mark Rutland <mark.rutland@arm.com>,
+	Nathan Chancellor <nathan@kernel.org>,
+	Nicolas Schier <nsc@kernel.org>,
+	Herbert Xu <herbert@gondor.apana.org.au>,
+	Miroslav Benes <mbenes@suse.cz>,
+	Petr Mladek <pmladek@suse.com>
+Subject: [PATCH v5 00/22] objtool/klp: Port klp-build to arm64
+Date: Sun, 13 Dec 2026 23:27:52 -0800
+Message-ID: <cover.1797232818.git.jpoimboe@kernel.org>
 X-Mailer: git-send-email 2.56.1
-In-Reply-To: <20261213165920.492db17b@fedora>
-References: <20261213113411.2139181-1-wafgo01@gmail.com> <20261213165920.492db17b@fedora>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -115,35 +68,118 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Hi Alessio,
+This is basically just a rebase of v4.  I hope to merge this set soon if
+there are no objections.
 
-On Sun, 13 Dec 2026 16:59:20 +0100, Alessio Ferri wrote:
-> if you share a mmio trace (or a mmio-like trace) from the proprietary
-> wl with me plus your nvram, I can try to generate the proper
-> calibration code, so it will actually works on other devices.
+----
 
-Thanks, this sounds very useful. Before I collect data, some questions:
+Port objtool and the klp-build tooling (for building livepatch modules)
+to arm64.
 
-- What exactly do you need in the trace? Every register write in order
-  (addr, value, read or write) from wl load up to "radio up", and again
-  for one channel change? Or also the PHY table and radio accesses
-  (they go through indirect address/data registers)?
-- How did you trace on bcm4352/4360? I guess mmiotrace on x86 with
-  PCIe. Here the d11 cores are inside an ARM SoC and wl.ko is a closed
-  module for a 4.1 kernel, so there is no mmiotrace. I would need to
-  hook the vendor register accessors myself. If you have a tool for
-  this, please tell me.
-- Today I have register, PHY table and radio dumps of the running
-  vendor driver after init and per channel, not a write trace. Is this
-  already enough for a first step?
-- Which NVRAM values do you use? I can send the WLAN related part
-  (pa*, rxgains, tssi, etc.) off-list, without secrets.
+Note this doesn't bring all the objtool bells and whistles to arm64, nor
+any of the CFG reverse engineering.  This only adds the bare minimum
+needed for 'objtool --checksum'.
 
-And where is your code for bcm4352/4360, so I can see how you turn
-the trace into calibration code?
+And note that objtool still doesn't get enabled at all for normal arm64
+kernel builds, so this doesn't affect any users other than those running
+klp-build directly.
 
-Thanks,
-Wadim
+Based on tip/master.
+
+v5:
+- Rebase
+- Fix abs_and_addressable test
+
+v4: https://lore.kernel.org/cover.1786230311.git.jpoimboe@kernel.org
+- Replace "objtool: Allow empty alternatives" with "arm64: Remove unnecessary empty alternatives" [Peter]
+- Add "objtool/klp: Fix .kcfi_traps special section extraction" [Joe]
+- Fix vmlinux.o objtool options leaking in from Makefile.lib [Sashiko]
+- Tighten jump-to-end-of-function check [Sashiko]
+- Drop unneeded linux/kconfig.h include [Sashiko]
+- Fix bisectability issue with is_mapping_sym()/is_data_mapping_sym() [Sashiko]
+- Add missing ALLOW_ERROR_INJECTION() to arm64 syscall macro [Sashiko]
+
+v3: https://lore.kernel.org/cover.1778642120.git.jpoimboe@kernel.org
+- Too many changes to list.  Did a lot of testing and fixed a bunch of
+  issues (many of which have already been merged in tip/objtool/core).
+
+v2: https://lore.kernel.org/cover.1773787568.git.jpoimboe@kernel.org
+- patches 1-2 were merged, rebase on tip/master
+- improve commit message for "objtool: Extricate checksum calculation from validate_branch()"
+- add review tags
+
+v1: https://lore.kernel.org/cover.1772681234.git.jpoimboe@kernel.org
+
+Josh Poimboeuf (22):
+  klp-build: Reject patches to init/*.c
+  objtool/klp: Fix abs_and_addressable test for arm64
+  arm64: Annotate intra-function calls
+  arm64: Fix EFI linking with -fdata-sections
+  arm64: Rename TRAMP_VALIAS -> TRAMP_VALIAS_ASM in asm-offsets
+  arm64: vdso: Discard .discard.* sections
+  arm64: Annotate special section entries
+  arm64: Remove unnecessary empty alternatives
+  crypto: arm64: Move data to .rodata
+  objtool: Allow setting --mnop without --mcount
+  kbuild: Only run objtool if there is at least one command
+  objtool: Ignore jumps to the end of the function for checksum runs
+  objtool: Refactor elf_add_data() to use a growable data buffer
+  objtool: Reuse string references
+  objtool: Prevent kCFI hashes from being decoded as instructions
+  objtool/klp: Add arm64 support for prefix/PFE detection
+  objtool/klp: Filter arm64 mapping symbols in find_symbol_by_offset()
+  objtool/klp: Don't correlate arm64 mapping symbols
+  objtool/klp: Clone inline alternative replacements
+  objtool/klp: Introduce objtool for arm64
+  klp-build: Support cross-compilation
+  klp-build: Add arm64 syscall patching macro
+
+ arch/arm64/Kconfig                            |   2 +
+ arch/arm64/include/asm/alternative-macros.h   |  27 ++-
+ arch/arm64/include/asm/asm-bug.h              |   2 +
+ arch/arm64/include/asm/asm-extable.h          |  21 +-
+ arch/arm64/include/asm/assembler.h            |   4 +-
+ arch/arm64/include/asm/jump_label.h           |   2 +
+ arch/arm64/kernel/asm-offsets.c               |   7 +-
+ arch/arm64/kernel/entry.S                     |  10 +-
+ arch/arm64/kernel/proton-pack.c               |  12 +-
+ arch/arm64/kernel/vdso/vdso.lds.S             |   1 +
+ arch/arm64/kernel/vmlinux.lds.S               |   2 +-
+ arch/x86/boot/startup/Makefile                |   2 +-
+ include/linux/annotate.h                      |  14 +-
+ include/linux/livepatch_helpers.h             |  20 ++
+ include/linux/objtool_types.h                 |   1 +
+ lib/crypto/arm64/sha2-armv8.pl                |  18 +-
+ scripts/Makefile.build                        |   4 +-
+ scripts/Makefile.lib                          |  52 ++--
+ scripts/Makefile.vmlinux_o                    |  18 +-
+ scripts/livepatch/klp-build                   |  24 +-
+ tools/include/linux/objtool_types.h           |   1 +
+ tools/objtool/Makefile                        |   4 +
+ tools/objtool/arch/arm64/Build                |   2 +
+ tools/objtool/arch/arm64/decode.c             | 177 ++++++++++++++
+ .../arch/arm64/include/arch/cfi_regs.h        |  11 +
+ tools/objtool/arch/arm64/include/arch/elf.h   |  15 ++
+ .../objtool/arch/arm64/include/arch/special.h |  21 ++
+ tools/objtool/arch/arm64/special.c            |  30 +++
+ tools/objtool/arch/x86/include/arch/elf.h     |   2 +
+ tools/objtool/builtin-check.c                 |   5 -
+ tools/objtool/check.c                         |  52 ++--
+ tools/objtool/elf.c                           | 175 ++++++++------
+ tools/objtool/include/objtool/elf.h           |  47 +++-
+ tools/objtool/klp-diff.c                      | 228 ++++++++++++++++--
+ tools/objtool/klp-symid.c                     |   2 +-
+ .../generic/fixtures/abs_and_addressable.c    |  11 +-
+ 36 files changed, 832 insertions(+), 194 deletions(-)
+ create mode 100644 tools/objtool/arch/arm64/Build
+ create mode 100644 tools/objtool/arch/arm64/decode.c
+ create mode 100644 tools/objtool/arch/arm64/include/arch/cfi_regs.h
+ create mode 100644 tools/objtool/arch/arm64/include/arch/elf.h
+ create mode 100644 tools/objtool/arch/arm64/include/arch/special.h
+ create mode 100644 tools/objtool/arch/arm64/special.c
+
+-- 
+2.56.1
+
