@@ -1,21 +1,21 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=213.95.11.211
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797238138;
-	b=B2hLFGp8hNE6xqBd39L6NvFEpvHmvEVMVoA1CwTGmL9UjFGE8VVpl/6ish6AXzx2/Xet
-	 e2dM/L1lzKnjrfBf5NbGEoputPZaUyR2JSUAL4yG51q7ZGcS4RP9m3+XwGjzZ3fa37vln
-	 MA1IEB0yRgWyUTfjKJXuScCPmj5kNBPCixJ5+3VYmcOEFvz6T2TmJZRXvwsgm7n1KOcQ0
-	 zzjO+wMRAk66A5DScOqWRH6ahmKwJY2FgDde4CQqYR3Ped+hpxaHNECBJr5eXfUAWAKj8
-	 vss7exZrpijxJOOVydIwmd8BOvuNP8w5+e1gkcPyseb0u0WJoHzoNAYtHOhX7imGfHw==
+	t=1797238230;
+	b=L4gKj2DB+ozqV9URhoTLMd6i1+Z8oqBk84VWO94z2k+jDI0MAxQc5Rr4URWbiV0BwLBb
+	 9XT8Lrt3OzkF7IUsiWrI75GqbB5YOGFFOsQkfd4QpepuRs3AmW8vWHmgVsmN0fKI31BID
+	 wW376CyIATfoUYr0+t1JZKzXvVFBWwNEHesrwYQD5Z4H07etlHZo3bh6VeJ7A/L7fOL3m
+	 5W0KoBCuy7XeJnfZy+lFHv3JMZ95LnImPcrEn9C0tUrNBchoajD9M/o7hcWvxv4k+t1k+
+	 Wje/z6zxN0MelPrNqRtu/ngbmqHVfX+95xgq9v0aQtiYZS0sV5YEOsKo/6pEmaxJxhg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797238138;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797238230;
 	h=DMARC-Filter:Received:Date:From:To:Cc:Subject:Message-ID:References:
 	 MIME-Version:Content-Type:Content-Disposition:In-Reply-To:User-Agent;
-	bh=CvUGuH3vmzpY76VsBXuO6MT26Twkwp9bTaRek3TTF+0=;
-	b=tcvBoRschvsoN0ColNOuWIQXFQI/2rRv3OY/fsb4IzdQ4VY4peR+sw/MQXR0otLtV+w+
-	 jUnSBbiGgj6uSXTOEuhyWOaXwKG8/G2A/+98VoMbll/maULxTXYj4IGLe1fDIe2UCJF/z
-	 r51xAg6JgFFf/VwVZlKsFjET+XoPiUEszV+WD7pySG13dqDj/iLuFta3hjRFuO+AE8V/t
-	 ffYm+UlEMMUyj/9/u/xrLuTlF7kk0y/3H08jwlTG4cozDuhZuxfPVbi4wAlnFYgZ7p5Jm
-	 eW5vdQnaWiaEmfgtVLYA86sOeL6InfPR7y7SGxXgqMpq3sheem+WcE1ALxkboc4qWRw==
+	bh=pouGHjPfUlwSMJwodXDzQecdK16cZTCejzBR8oEiWzk=;
+	b=lyoITH+D2SW1MfBGQqgZhuSJFSQiebD2sXQkCGlsgLXQEBQwwi/5gb/5ljnNgsvzUSvk
+	 pcVJNmdgLERt49Ym2pZ0zxZbANLILWOiSZ3QYQ4OoG1kUwFG7mqKNmhLU+0PB0UKkcxS+
+	 73vsW+9nVzKyIVgCBAMq4Sqan2paPStGux77dzQbXXw11QAYAPyRlyRYibjEXFij765Qt
+	 xtYLAWDWR9E6ckaeVk9Z7+z++z3LaNNBj+d6J2AXq1B65qpZY00KUMDz/22HOP4B30Y9l
+	 yb9Oq408ncL2YOSVD5Gj3dhyFFjyJHgYmwgIUVC8Is0NV7Y/L9K65glDQsWw51yWXeQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=lst.de;
 	spf=pass smtp.mailfrom=lst.de;
@@ -23,14 +23,14 @@ ARC-Authentication-Results: i=1; smtp.subspace.kernel.org;
 Received: from verein.lst.de (verein.lst.de [213.95.11.211])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0E8C1606A31D;
-	Mon, 14 Dec 2026 08:48:57 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0E8C1606A31D
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AE563606A31D;
+	Mon, 14 Dec 2026 08:50:29 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org AE563606A31D
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=lst.de
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=lst.de
 Received: by verein.lst.de (Postfix, from userid 2407)
-	id 8C1F168C7B; Mon, 14 Dec 2026 09:48:53 +0100 (CET)
-Date: Mon, 14 Dec 2026 09:48:53 +0100
+	id 67EDA68C7B; Mon, 14 Dec 2026 09:50:26 +0100 (CET)
+Date: Mon, 14 Dec 2026 09:50:26 +0100
 From: Christoph Hellwig <hch@lst.de>
 To: Viacheslav Dubeyko <slava@dubeyko.com>
 Cc: Christoph Hellwig <hch@lst.de>, glaubitz@physik.fu-berlin.de,
@@ -38,10 +38,9 @@ Cc: Christoph Hellwig <hch@lst.de>, glaubitz@physik.fu-berlin.de,
 	linux-kernel@vger.kernel.org, vdubeyko@coreweave.com,
 	brauner@kernel.org, linux-xfs@vger.kernel.org,
 	"Darrick J. Wong" <djwong@kernel.org>
-Subject: Re: [PATCH v6 02/11] iomap: add
- iomap_dio_fallback_buffered_write() helper
-Message-ID: <20261214084853.GA10118@lst.de>
-References: <20261211010633.502503-1-slava@dubeyko.com> <20261211010633.502503-3-slava@dubeyko.com> <20261211081926.GB28433@lst.de> <c8de37533031916402df59833a93cd772d38a0d1.camel@dubeyko.com>
+Subject: Re: [PATCH v6 01/11] iomap: add iomap_dio_end_io() helper
+Message-ID: <20261214085026.GA10752@lst.de>
+References: <20261211010633.502503-1-slava@dubeyko.com> <20261211010633.502503-2-slava@dubeyko.com> <20261211081743.GA28433@lst.de> <bffa4a4e70b859e9c1a28dad0d50c934c938508f.camel@dubeyko.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -53,14 +52,32 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-In-Reply-To: <c8de37533031916402df59833a93cd772d38a0d1.camel@dubeyko.com>
+In-Reply-To: <bffa4a4e70b859e9c1a28dad0d50c934c938508f.camel@dubeyko.com>
 User-Agent: Mutt/1.5.17 (2007-11-01)
 
-On Fri, Dec 11, 2026 at 02:27:17PM -0800, Viacheslav Dubeyko wrote:
-> Yeah, you read my mind. :) It was exactly what I was thinking about
-> during v6 preparation. Let me split it on iomap related and HFS/HFS+
-> related patch series. Are you OK if I prepare HFS/HFS+ series without
-> iomap helpers and then modify the HFS/HFS+ code in iomap series?
+On Fri, Dec 11, 2026 at 02:20:16PM -0800, Viacheslav Dubeyko wrote:
+> On Fri, 2026-12-11 at 09:17 +0100, Christoph Hellwig wrote:
+> > As mentioned multiple times, I'd much prefer this to be called
+> > directly
+> > from the core dio code if no ->end_io handler is set for writes.
+> 
+> I am happy to follow your suggestion if you would like to share more
+> details with me. Could you please explain your vision more clear? :)
 
-That's fine too if you're otherwise ready for this merge window.
+Something like the whiteboarding below to wire it up, plus marking
+the helper static and then dropping the iomap_dio_ops for exfat and
+ext2.
 
+diff --git a/fs/iomap/direct-io.c b/fs/iomap/direct-io.c
+index f00b0841fdd0..b24aa7e446d9 100644
+--- a/fs/iomap/direct-io.c
++++ b/fs/iomap/direct-io.c
+@@ -120,6 +120,8 @@ ssize_t iomap_dio_complete(struct iomap_dio *dio)
+ 
+ 	if (dops && dops->end_io)
+ 		ret = dops->end_io(iocb, dio->size, ret, dio->flags);
++	else if (dio->flags & IOMAP_DIO_NEED_SYNC)
++		iomap_dio_end_io(iocb, dio->size, ret, dio->flags);
+ 	if (should_report_dio_fserror(dio->error))
+ 		fserror_report_io(file_inode(iocb->ki_filp),
+ 				  iomap_dio_err_type(dio), offset, dio->size,
