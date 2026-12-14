@@ -1,47 +1,47 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797238430;
-	b=YSZ+sr6it+d6LJ23DXQXKGgmnQ1QB9bKF9IHYu+dT81K1XFzGiP826kaX5mTLmkm5jR0
-	 WSy3bssA/8K6lMyftTcIzcY9qETcQkgg0lXXNLOTwd5rDP0xuya6WpCNRTUopse5EcaSd
-	 MQKOTVRR2SfCCi1ukYQz310SBMNcEsEkcEmekzV8RoOtJmi7u+mKop+lYqT4hX9cMXN68
-	 Twy9+BLKuagH9AEGfcGAFv3+3Bq+zWR0esy/yP2+MBo/VAuFLvWz03wUbSEZa88m35/Z0
-	 ziGK4M9RchNZRz+i6F7jWJUOh7+sIAKGP3dhCO2fmUBltIuYDcaP4Uti5P91pDDkVEw==
+	t=1797238512;
+	b=I1zMP7UcveB4G7mXO+F99x/uclzaoUsNyk2+9wWgSVLA0SqHus3mMH8Jf3Lk+0wI8Wds
+	 Axb228cI4/FmBXo8j5/rLMo71s2E9VqeY4SDPGWeUxttnjehSZPlh10785T1iIiASskVL
+	 Aguy/p8QCFLPpb3yGtDVcrkAIQGYIJy+DoIwE1UwMkG/obc1spBfhhDYpOg6iOfVWiMKN
+	 08HZ6gNXfDXSRWnIaCjDYT024ZrnSz8Xe5JvJq/pd8FqqV5ITGvEwOjsb2Oz34nqqaJWy
+	 WUuLThNuI6KT6yr2Lk8GXXHo9CYIOg7yxZ96rpvC/wBms+ZFRETCk48Rxet2o+IPQrQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797238430;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797238512;
 	h=Received:DKIM-Signature:Message-ID:Date:MIME-Version:User-Agent:
 	 Subject:To:Cc:References:From:Content-Language:Autocrypt:In-Reply-To:
 	 Content-Type:Content-Transfer-Encoding;
-	bh=ar2L4ZzIS/xtVyXDwKZ7RMSJ/46lLtsktUmCSqTPYRs=;
-	b=PuaLSbft666Hmc9SHugwQTgSUKEvsyxtHOTw3o50I3givnObKOm1Im65cC70Hka3hp85
-	 ErnTjFGJdifUMdMhAWaWYSgFnmAvk8TlTD5yPTXkUUH2DraLBk/xGiQBlKtJYyuB55yuA
-	 p15S05JE2eqDxYHfjtZd7rPJWPCN9lm5HCU86o5TJmC7yL+55aazbfmRKAyYrOvifH1rD
-	 TdD5iChr5rbRwU0jt4QYGPUtq6eyWG7eu71nCh/wF1HGPhRnNGPt+Z8Q0kP8fZRgwj+dC
-	 sZNfrBbOB4t/E25Wr/H4abMPCgQpbER+rouTn3cKRVGvk7pELTqIrVUtC9bvY6Fz1rg==
+	bh=1/3H1+s/WZQdsXnroMxg088k05VmjL5qSMrckzlzyEA=;
+	b=2nYlgRm9eq0fn6wLn45b2frHLy/PFayib22pWnm93v0CAJpsu4auN/Uz9vdzxmwJhnwS
+	 KxpV43Uj8/L2hKBAQcq9TWL5nwTCH9hN+1gkbevQ3DTyXG152u6mZl5BwF69n3BrmS2g8
+	 mSHra/ZmhLQin/u7D/tGFDrDDMZBZe43Yv0Vi6qSnXXofJ/YtYFCxEkAQCPrzmNKMof7t
+	 AOU9Wf6s4h2TaOWMdDXy7vX0+el5OUwgPFzLIJkjZFswDqxZMdu6srGcI+FnjyLvbbE9v
+	 almV3mSzp3YYPmLEje0afYIbYRJ6NbtO/5HwXMR6IneSiKhZ4shgPMe7LNPNRNnxmxg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=akVy8qIp;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=MLoBorAm;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5B185606A32F;
-	Mon, 14 Dec 2026 08:53:50 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 579B0606A31D;
+	Mon, 14 Dec 2026 08:55:12 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=akVy8qIp
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id C69C01F00936;
-	Mon, 14 Dec 2026 08:53:46 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=MLoBorAm
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 898451F01563;
+	Mon, 14 Dec 2026 08:55:08 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797238430;
-	bh=ar2L4ZzIS/xtVyXDwKZ7RMSJ/46lLtsktUmCSqTPYRs=;
+	s=k20260515; t=1797238512;
+	bh=1/3H1+s/WZQdsXnroMxg088k05VmjL5qSMrckzlzyEA=;
 	h=Date:Subject:To:Cc:References:From:In-Reply-To;
-	b=akVy8qIplB7pb2/rB2yBCCzz0YDB91ikqEUvAfvo59h4qxUitXqldMVPD6QGzkGf8
-	 GEcB854+4HnwZJR9RDAcysh5L6P7v5X5hUW6VgEk2kDVS57bQOeUu5+MBB0NzqqS3n
-	 4IlHd7g44k2qmzHvmQZ+YJf7PNdNAI/Sup5fhOCmiEWP1Pp4ZmWV5jezLcL7Alyx8D
-	 WnAsD+QLqiQxoZuSTBQxtiPubtJsZFpSDytKJwViLFnwE59GQuGV8ug4l8i1ANtYKr
-	 YXczHL0jWUslpXW9gzYu52x26lo1DHOWiWMOmcponREH0VHYIi/5BT5mjNP55M/9AO
-	 PmJPf8OuXPIxA==
-Message-ID: <74158880-75b4-408c-97fd-b93d768cda5d@kernel.org>
-Date: Mon, 14 Dec 2026 09:53:44 +0100
+	b=MLoBorAmPqUvCElQNjYSKW7EoQIbYkMk9CZd7iaIgM54U33JRk5YLuD9gjokDR2b8
+	 4tmbtFq2n+9EMdPCuCiDt4FtVMzq9bCPF/YWpJdbSoupB8CtFLF0hRs/KkiDG5K/P7
+	 3i5kwp8cc4IzEqru7ZVR0KNdjHEsXKZWabbIckwfiwoMcbo5e9DLGBy9kHWRtsNNM1
+	 HuNwSh4vZT2RshyMI/xtjEi0bTsfbOciBKtBfVA+r3K1/OEWMrGEsa3iu8lIW7w6aY
+	 VrQbetQjxiN1dWmHAurqtpKU6xpjPo6JkV/eaRA0XyuECDtR2p/PEiryycT4LAqVes
+	 n4Zn8nCHtZ4Dw==
+Message-ID: <59e0d98b-b326-4700-b897-8974a031a061@kernel.org>
+Date: Mon, 14 Dec 2026 09:55:06 +0100
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -59,8 +59,8 @@ To: Yong Zhang <zy349931@163.com>, andersson@kernel.org,
 Cc: abelvesa@kernel.org, robh@kernel.org, krzk+dt@kernel.org,
  conor+dt@kernel.org, linux-arm-msm@vger.kernel.org,
  devicetree@vger.kernel.org, linux-kernel@vger.kernel.org
-References: <20261213171731.26596-1-zy349931@163.com>
- <20261213172722.9618-1-zy349931@163.com>
+References: <20261213172722.9618-1-zy349931@163.com>
+ <20261213210227.26684-1-zy349931@163.com>
 From: Krzysztof Kozlowski <krzk@kernel.org>
 Content-Language: en-US
 Autocrypt: addr=krzk@kernel.org; keydata=
@@ -106,26 +106,27 @@ Autocrypt: addr=krzk@kernel.org; keydata=
  K9bCVaboTA2T77QYkRcRJYSsO1alGX0ome/hMLD1daXlkrNUp1HWa3K4iytLRXjCSIorWiGs
  n+q3krnpXu3TFkA8qtOFZMdnIiFuiq1yLT8hptsV5xh1TA2nsVvSYiaCr3q4s4BKjS/KrLDb
  qoxzw8ISjdUp4pA85vb6YLCmb39NgidD+7PmAr65lBNveIFynTgsja1rRQ4=
-In-Reply-To: <20261213172722.9618-1-zy349931@163.com>
+In-Reply-To: <20261213210227.26684-1-zy349931@163.com>
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 7bit
 
-On 13/12/2026 18:27, Yong Zhang wrote:
-> The TX SoundWire controller at 6d30000 has one output port, so adding it
-> to the port tables shifts the DAI indexes by one.  The capture links still
-> point at <&swr2 0>, which now selects that output port instead of the first
-> input port, so they no longer reach the microphone.  Point them at
-> <&swr2 1>, matching the port order introduced by the sm8550.dtsi change.
+On 13/12/2026 22:02, Yong Zhang wrote:
+> Hi,
 > 
-> The sm8550.dtsi part of this fix is already in your tree as commit
-> 0d3ab4b8d41e ("arm64: dts: qcom: sm8550: fix the swr2 port configuration");
-> v3 only carries the four board files on top of it, so that it applies
-> cleanly.  Feel free to fold it into that commit.
+> This change is meant to be folded into 0d3ab4b8d41e ("arm64: dts: qcom:
+> sm8550: fix the swr2 port configuration"), together with the four boards,
+> so it does not need a Fixes: tag and will not stay as a separate commit
+> with the same subject.  You are right that the revision notes belong below
+> the tear-off line; sorry about that.
 > 
-> The same change is used on the Xiaomi Pad 6S Pro (sm8550) and capture
-> works there.
 
-NAK, stop spamming!
+Can you stop pasting here LLM junk or sending LLM generated crap
+postings? This is beyond comprehension. You sent 30 different patchsets,
+all half-duplicating  each other, not following basic concepts of
+upstreaming. All because your Slop tool told you you can.
+
+NO, YOU CANT! Stop using LLM slop tools because you will only annoy
+community.
 
 Best regards,
 Krzysztof
