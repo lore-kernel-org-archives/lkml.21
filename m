@@ -1,79 +1,79 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797273919;
-	b=I0tyPINOqnFjuG2MkJByonbqa2bErHWMRg8hCOocqTvSCrGsMdhk0YZ7IUjs3kfrxojO
-	 GRhNzVqDDRXB3GAl6gGGkYN5uMgebOK2QyIvjBojKbUV0K6x0AlJEqFPEmfWfolmswSxB
-	 U49nAvTIDs0GC+zd+PMqdGVanlluw6ZpeDrSFcqY56vr0o0zGVTfED+HOLVLTz8hlP9Zp
-	 KV+0+2IHVzLIAU5hpYrM5KcfBIlSr0hcq/cV19skNdqmI6AYr1tTNOOi5Wl0eVVIM1Ej9
-	 lIueZEd2i3ic88fA4QnRoFU86XI0KiHOGidBNH+qYeahXEQuIdq3A3tqCb2hDn+pU/A==
+	t=1797273918;
+	b=nd6HPZTNC6V/zZfgTd1SdkLYdSH1Lg41n7Mm/yyElfOhLOQ092nbhzGFbyINiOR0xwci
+	 kd77OXg1foENl4/1PKiytoXYjdRlgDfPZTEe5ppoIBVQ6jPjsXUkIm2X9kfVHQ5vtqao0
+	 Um/CliNuzxoCAR7hDEctKe2JNc6/L5V0wNlYS1rcHZeZp+ZitOUTBe7PInFhmyqw0eaxU
+	 O1MrB4sVfg3VlZqQ/Q8wmX9NlSlXjmjUFpVVw2tUxfZEJ1Bblol21rPeWDMGMxCgZglQs
+	 E1nY+amW4PNcc4KglS3G89S1kx8/UgAm3gbDXG7Tn/eRUspjsywucKrQ57eJMJKL6CQ==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797273919;
-	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
-	 Content-Type:Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=VYMegqKM5HjPdw0jrK0crzgJ2CqT4vnQ53GCI3ZB45k=;
-	b=spRXxWeXUQguDySpi99S8GUyFEOKdVnZmboSZRwkuLzqamsnWHHkSfBglGlBSOptDOfk
-	 Qk23fmMUrogRFzng0fKKi3/ybCg1MZrLURCoZMja4Okn5/2UdsuNde2SvVseTb6K4ijW7
-	 85uMHm0D2qQB3wBPZYu1dhKWpYGM0MQGKs6hO3DzdzD74X3milwlMYZWUAH9G4oZ7h7MX
-	 XEkxr5VfEJG/U/n4fO6ZNP8p0ynzshaqpjAZVJUDbgvRSqAYaQATti2YYOkZQrULy6L3P
-	 CFcWMTITU/zC6oycMRlQv06SOpBDkMkax/qg4U0DMk7Mpozu+vtyBjh6HygBHaVeH8Q==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797273918;
+	h=Received:DKIM-Signature:Received:From:Subject:Date:Message-Id:
+	 MIME-Version:Content-Type:Content-Transfer-Encoding:X-B4-Tracking:
+	 X-Change-ID:To:Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:
+	 X-Endpoint-Received:X-Original-From:Reply-To;
+	bh=9EXGZjef8EYXMm9ExG8HEAtcLnIxu+YCc2qSbi1aBx8=;
+	b=KD3s5wsAe2Eo+wf8O/2tcdhPhK8gIvnAN1Olbfx7+SPWqGXtG5sC+ynt8O/eeH1lbCBE
+	 wORqe5Z5qU4yOSXVDWp8KP9JYF4lXmoVZdkpvKgGZyyGkTzLQBlr4Eb3sEGqnc5CQDT8y
+	 Vdri3u2Q9nVzcIeToqqxizqtSOabss8Fx3Qi1uG2nL0c1ppjIsrLm/TrA/W3ePEzVxur1
+	 6h9cOeorrAtNPIdOt1KICIMU8+20pHpJ+roAyw6G4AOtbi1a6TnmvieuMZ7CHsPr26uq+
+	 bGoxSrQ3Nqf+yZOYkzXuqj87FF5xvQmARE2MY3mGGHwgZVh47EUCrWvyHXrojMQBOVg==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=e0WxGZ7w;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=oU0kYcDi;
 	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 74B39606A339;
-	Mon, 14 Dec 2026 18:45:19 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8E378606A322;
+	Mon, 14 Dec 2026 18:45:18 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=e0WxGZ7w
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=oU0kYcDi
 Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
 ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1797273919;
-	b=HevZ2L6sz0kKSpKRmP8RTBgWaqRkum7P6pxGJq1Q7hN7az6fcbMVhwA5lDsUksH5s2N/
-	 3xwparsZ6JEByDLbx/O0O8Zj9ThMYAuLfxN0uOdYt3Hp5VrgVACGvBHzrAGjYWRFrUQIc
-	 23NFKS37hpF2zDuXXuImQ96aiiolL6uFgITabYCGNs6RkyJskkIejiGOXj4Wy0SU+X4Af
-	 YRaJn851mbRDzNY+s/6skX8NF6zhSamCGH3NgNRJ22LLsFXr37ppgDWQGcyW/8WJYe3Vm
-	 Rnt+pRbrj044HqMINT905jS6KekweQNpZ48rAo5tfXzOdgbZvxwbiK1YnjeRvV+JbzQ==
+	t=1797273918;
+	b=rWgzckrP8Xe++jau9x0MBxo46RS9NAgWmUIPqD0Rxms+qY9Q5oW1se9UScF3/wOQYi2W
+	 q6RExfjoRO1NjbNCSltpATTQWXnVt8oNTDbMyK42xAkxgl7Gs5wUwV2t+235HtuXdPBS/
+	 8f3JDNwHXYRyKy7C0X6lxzgaMnHYYT8RAhU4ts4F6eoAuH4qQVh2wBaQbvX7ryz/G1kGU
+	 87XeUT0rOqDTb8LIfP5Tma1dk+nOaS+hUzlhn864Sfzt/jPjjUYDHVSvSA56UAj4ML94t
+	 xkVf6uVsPewKrRZahMGxJO1ttFARzpmYhwJAGM+GL6/wVnoUJeodAaZgwDVgWyXgT1w==
 ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1797273919;
-	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
-	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=VYMegqKM5HjPdw0jrK0crzgJ2CqT4vnQ53GCI3ZB45k=;
-	b=MKcSUiMkk1xzp8bJUM25sPzXQwmiWNKY7NKMw3wzq3EW/Tr47YD8G0mPNnQdAB+EO/U1
-	 XHbYyU5yKe2czj/ozmbdjAhA03wdUe21fQbzCzC8i4HAzKvUWvWYClEhJneiQS87V69uG
-	 OajQVB4P3DqSJ5eO9BRKGzj/OVzV7BysNQfA+TEfMYf3y3N3WszPxlyTb1jKZ4CpoYL9n
-	 nFyi52UpKVindkC/1V0dFFs3xZJA76TtGmGezI9jElmBrfblvdYQHwTcqC1Af2YSbM22L
-	 ejvwq2n1XJpUMbLK/A8fuYahxsCoL8M/W80M+xBQnf58+7QoBWUOMkI9hJ0PyiAua/Q==
+	c=relaxed/relaxed; t=1797273918;
+	h=DKIM-Signature:Received:From:Subject:Date:Message-Id:MIME-Version:
+	 Content-Type:Content-Transfer-Encoding:X-B4-Tracking:X-Change-ID:To:
+	 Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To;
+	bh=9EXGZjef8EYXMm9ExG8HEAtcLnIxu+YCc2qSbi1aBx8=;
+	b=Wd6neLQw+/SvVVzpIezVoq6rYgq2GGQTVw7Ets76HGVdwXjW06Hz/1UMgqCxUWFlTme9
+	 AOhIHX0tSfNADXpMxBmE1pJLKP7Hf3qxvHOlXuaRG4EXHn2tWteS7Qb1wpxfenrG2qvzi
+	 FHkQaIwQO/jIOvDcOR+LKN5mxG91RxQ9GfNvR95XtS++Uy9qj6bjWnNF55BZRDXwNNYYw
+	 QUlcJ+fXCpZVai4lkyF7qLf0sLWEcBdoRv2+U7FXRi4NDUnt/aYCHrlNGCLqJhW697OLA
+	 MQJbj+NlrdL5Xmdl5seeJcL3r474R7kZSX2SY/x/ByOIdHANdoZdGYH/SSN5XJVxrMA==
 ARC-Authentication-Results: i=1; smtp.kernel.org; 
 	arc=none smtp.remote-ip=100.80.115.77
 Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id 79CC21F01566;
-	Mon, 14 Dec 2026 18:45:18 +0000 (UTC)
+	by smtp.kernel.org (Postfix) with ESMTPS id 92B721F01564;
+	Mon, 14 Dec 2026 18:45:17 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797273919;
-	bh=VYMegqKM5HjPdw0jrK0crzgJ2CqT4vnQ53GCI3ZB45k=;
-	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
-	b=e0WxGZ7w417WjlxC42bhzek1aYgiz0/Wa6pz9HlCt7/es7Iw/+l76C2lal1lDBC39
-	 3FaBjklTUrHURcA75k2MePRzW9bLZ1qXLTLeKXdI8kTlDi+Hc8Ksx6UDAATJZ7rpoG
-	 fnS+a+aNS+e5lkFeYV/zRq+rtZe3EGCJEBUPRxzzTSUDKhY1B5H4dunhgUrWlYSPIi
-	 EWHyNqFqHgUtcLAzYnvJGyyPYKKBFIa10nXRa235w32opLpJ2zfxrePFqKr/WmnsVo
-	 KBABQ8QUM8AsqmVtC0ka85FecOgXwEZz4bmzFcGCqdGHgkyWhdVYKBgbEHJM8GvlFc
-	 XOf2UPVpdRsuA==
+	s=k20260515; t=1797273918;
+	bh=9EXGZjef8EYXMm9ExG8HEAtcLnIxu+YCc2qSbi1aBx8=;
+	h=From:Subject:Date:To:Cc:Reply-To;
+	b=oU0kYcDiegLrpFqXlsjmiXlZsr0CvK4ppPbPUPi6EvxeJqib5gcpu2YwyAmc9SO/i
+	 oI23bUAG7b12q+fXMcuTdtG1d1IfIrUPDD4Mb7u6ri+bPxBgmr0fCzyiHtuvt7/Hxg
+	 Pk6MZSxO/ULjV5YS+Sh88AlXe2buJuoU/4pmZw1jZ2DyeHbwTFOKaAgfvgBiIYpC9W
+	 ri/UXJ0QuGivYJRF7N6HuaunTgFHZv5CuHFTTQdxuBu+Ttp765Bx516m2LrFmuEli8
+	 DTizGWtNSjM5KkUKyLpdubPljGaa10Tn+RTAltMbJkg75D/qzkze+2qO5j4u2LEwUY
+	 8XZbKmr5poFFQ==
 Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id 09B7953CDD;
-	Mon, 14 Dec 2026 18:45:18 +0000 (UTC)
+	by lkml.kernel.org (Postfix) with ESMTP id 22E3253CD9;
+	Mon, 14 Dec 2026 18:45:17 +0000 (UTC)
 From: Tobias Wiesing via B4 Relay <devnull+tobias.hueske.digital@kernel.org>
-Date: Mon, 14 Dec 2026 19:45:15 +0100
-Subject: [PATCH net 2/2] selftests/net: packetdrill: add a TSecr test for
- ACKs of a request socket
+Subject: [PATCH net 0/2] tcp: TSecr of ACKs sent by a request socket
+Date: Mon, 14 Dec 2026 19:45:13 +0100
+Message-Id: <20261214-tsecr-reqsk-ack-v1-0-de83533e284d@hueske.digital>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -84,82 +84,58 @@ List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261214-tsecr-reqsk-ack-v1-2-de83533e284d@hueske.digital>
-References: <20261214-tsecr-reqsk-ack-v1-0-de83533e284d@hueske.digital>
-In-Reply-To: <20261214-tsecr-reqsk-ack-v1-0-de83533e284d@hueske.digital>
+Content-Transfer-Encoding: 7bit
+X-B4-Tracking: v=1; b=H4sIADk5IGsC/yWMwQrCQAwFf6XkbKAbtaC/Ih5qfNVYWDXZilD67
+ 656nIGZmQJuCNo3MzleFnbPFdKqIb32+QK2c2WSVrokacMloM6OZ4zc68itDCrrpFvtdlSrh2O
+ w9+94oIxCx7+M6XSDlu+LluUDaJNWRHgAAAA=
+X-Change-ID: 20261214-tsecr-reqsk-ack-02fc231c5c69
 To: Eric Dumazet <edumazet@kernel.org>, 
  Neal Cardwell <ncardwell@google.com>, Kuniyuki Iwashima <kuniyu@google.com>, 
  "David S. Miller" <davem@davemloft.net>, Jakub Kicinski <kuba@kernel.org>, 
  Paolo Abeni <pabeni@redhat.com>, Willem de Bruijn <willemb@google.com>, 
  Simon Horman <horms@kernel.org>, Shuah Khan <shuah@kernel.org>
 Cc: netdev@vger.kernel.org, linux-kernel@vger.kernel.org, 
- linux-kselftest@vger.kernel.org, Tobias Wiesing <tobias@hueske.digital>
+ linux-kselftest@vger.kernel.org, stable@vger.kernel.org, 
+ Tobias Wiesing <tobias@hueske.digital>
 X-Mailer: b4 0.15.2
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1797273916; l=2015;
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1797273916; l=1155;
  i=tobias@hueske.digital; s=20261214; h=from:subject:message-id;
- bh=G4+oik5+1Chbcp9op0R+elRWKp0RwdMwg9maJLRqHdw=;
- b=zsiOd5bpUI2RF3JAZVixW/15WaKaNLP1+MD3cxstX8U/o4Iuin4mKGjaKgHkH+w+BBIU2pzLp
- VTV5hovgwovCHO6EDv81EiSE6JSekNkuFSIQv4TKFKd3DKy0Q7CFZXe
+ bh=kxCLGfjC7QtPWz3nlbcBswZaAB4caE1Y15AjWLdNL8M=;
+ b=BdvEAr++FUd9kt82X+SjvFB/0ccM0VAfUy2OyoNZSzHytmYGg8YTHhlFtEohHiAZeIVPbXLbx
+ gShrx83v2h5CVA9bFFCcr16A28jGXtKD3cIbz8FblviL8FBOw1JjgNQ
 X-Developer-Key: i=tobias@hueske.digital; a=ed25519;
  pk=lB2Y4ypQoRXtPVaWuTqeApFTGBeNRUtOBOkAd6ysrGE=
 X-Endpoint-Received: by B4 Relay for tobias@hueske.digital/20261214 with
  auth_id=1877
 X-Original-From: Tobias Wiesing <tobias@hueske.digital>
 Reply-To: tobias@hueske.digital
-Content-Transfer-Encoding: 7bit
 
-From: Tobias Wiesing <tobias@hueske.digital>
+A request socket answers an out-of-window segment, a keepalive probe
+for example, with an ACK whose TSval tcp_check_req() does not know, and
+drops the peer's echo of it since 3ba075278c11. With TCP_DEFER_ACCEPT,
+Apache's default on Linux, the request then waits for the end of the
+defer period, 31 s or more, whenever a keepalive probe reaches the idle
+connection first.
 
-A request socket held in SYN_RECV by TCP_DEFER_ACCEPT answers a
-keepalive probe with an ACK that carries a new TSval. Data that echoes
-it must complete the connection.
+Patch 1 records that TSval, patch 2 adds a packetdrill test that fails
+without it (ipv4, ipv4-mapped-ipv6, ipv6) and passes with it, run in
+virtme-ng on 7.4-rc7.
 
-Without the previous patch the data is dropped and accept() returns
-EAGAIN, for ipv4, ipv4-mapped-ipv6 and ipv6.
-
-Signed-off-by: Tobias Wiesing <tobias@hueske.digital>
 ---
+Tobias Wiesing (2):
+      tcp: record the TSval of ACKs sent by a request socket
+      selftests/net: packetdrill: add a TSecr test for ACKs of a request socket
+
+ net/ipv4/tcp_ipv4.c                                |  9 ++++++-
+ net/ipv6/tcp_ipv6.c                                |  9 ++++++-
  .../net/packetdrill/tcp_ts_tsecr_reqsk_ack.pkt     | 30 ++++++++++++++++++++++
- 1 file changed, 30 insertions(+)
+ 3 files changed, 46 insertions(+), 2 deletions(-)
+---
+base-commit: 548a0565220f0d095aa203f03f0c84dd33f5cebc
+change-id: 20261214-tsecr-reqsk-ack-02fc231c5c69
 
-diff --git a/tools/testing/selftests/net/packetdrill/tcp_ts_tsecr_reqsk_ack.pkt b/tools/testing/selftests/net/packetdrill/tcp_ts_tsecr_reqsk_ack.pkt
-new file mode 100644
-index 00000000000..0910fdf367d
---- /dev/null
-+++ b/tools/testing/selftests/net/packetdrill/tcp_ts_tsecr_reqsk_ack.pkt
-@@ -0,0 +1,30 @@
-+// SPDX-License-Identifier: GPL-2.0
-+//
-+// A request socket answers an out-of-window segment, such as a keepalive
-+// probe, with an ACK that carries a new TSval. A segment that echoes it
-+// must pass the TSecr check of the request socket.
-+
-+`./defaults.sh`
-+
-+    0 socket(..., SOCK_STREAM|SOCK_NONBLOCK, IPPROTO_TCP) = 3
-+   +0 setsockopt(3, SOL_SOCKET, SO_REUSEADDR, [1], 4) = 0
-+   +0 setsockopt(3, SOL_TCP, TCP_DEFER_ACCEPT, [5], 4) = 0
-+   +0 bind(3, ..., ...) = 0
-+   +0 listen(3, 1) = 0
-+
-+   +0 < S 0:0(0) win 20000 <mss 1000,sackOK,TS val 100 ecr 0>
-+   +0 > S. 0:0(0) ack 1 <mss 1460,sackOK,TS val 100 ecr 100>
-+
-+// TCP_DEFER_ACCEPT drops the bare ACK: the request stays in SYN_RECV.
-+  +.1 < . 1:1(0) ack 1 win 20000 <nop,nop,TS val 200 ecr 100>
-+
-+// A keepalive probe, one byte below the window, gets an ACK with a newer TSval.
-+  +.1 < . 0:0(0) ack 1 win 20000 <nop,nop,TS val 300 ecr 100>
-+   +0 > . 1:1(0) ack 1 <nop,nop,TS val 300 ecr 100>
-+
-+// Data that echoes that TSval completes the connection.
-+  +.1 < P. 1:11(10) ack 1 win 20000 <nop,nop,TS val 400 ecr 300>
-+   +0 accept(3, ..., ...) = 4
-+   +0 read(4, ..., 10) = 10
-+   +0 close(4) = 0
-+   +0 close(3) = 0
-
--- 
-Git-157)
+Best regards,
+--  
+Tobias Wiesing <tobias@hueske.digital>
 
 
