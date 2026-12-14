@@ -1,51 +1,96 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=114.242.206.163
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=95.215.58.114
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797213802;
-	b=BmjSXaDS6r+KVN04py7anFmpdNeqL5QvgsHPNk/TwLZDEqXOtiX+RYPqGGoKs3/K0P5E
-	 FkSSiyJrheqyZVqZDK1rOropqW9aQ28louNAF0GkWLJQ98CegvjVdETdNDWXsmD/1JrAM
-	 c3IEt03bGXXJEpJS308ZzpnEUqJUhtqH013tvIqpdbWLExB2G6Kt2a06oOqabgymdjDv4
-	 yU2nVcj9LoYtbkT5/0K0mXLW79+8sEE44F3H0qEQU9ZiZ3MG6fQk2Nbbkvz+G+bBtXmNm
-	 0XDNVV+8s61plIdH/eHq+7u2imzw5aPoPLF1lO+kFbRXgz1AuIYX6AfYxSj0+VhhkxQ==
+	t=1797213822;
+	b=cy/ccD4JFpj411sjovGE0cBASe2Z8k7ejBhrMkh5Zv3rbK+lmQRmH8zFOcT2owWmuOmS
+	 dnMZ8Vled1IB2VHRaqML/a00/FqPTln5O3DAzVqcu0APu3mLbiZ9lJBAAY3kGKvToMeyL
+	 O4uL4SRsMERN6Q+V+a8hZyYpRV9/3/IWDCrDYkN6KuqWoMx9KJQ4NM4cUH0OuQnpUHUvJ
+	 f5ZekhJ4Pyz/3ceHYTsC9QVO9d1EYj9+J0q0yjxqScmhbtgi+rQbPPuWjEoHoXEuwfyRK
+	 MLdIVNLbDvj8B5Q/oodWXJtTMKwR94dwmqW49C4MfxakYwQnfkZe/7p4lM0thnuA9eQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797213802;
-	h=DMARC-Filter:Received:Received:Subject:To:Cc:References:From:
-	 Message-ID:Date:User-Agent:MIME-Version:In-Reply-To:Content-Type:
-	 Content-Language:Content-Transfer-Encoding:X-CM-TRANSID:
-	 X-CM-SenderInfo:X-Coremail-Antispam;
-	bh=FbchK//tuZlY04QDi7eERm2dP1MZrnM4qOMiYHJpLjQ=;
-	b=WgR4TatZ2q7NgiIvYMAWuYC0cXBTlhWHZ3KY0aWUGN/oo6JKS3KGeQzy57doDO1tTjqS
-	 5jmIzLCPIYkqu8TKfVuR9aMiE2ohDXTxuuETvRbuufpF1Kcxwo4KvvcL3T0zcox2JApJh
-	 JhuxPd68h+E8DDPD/6HpvdfXOfbJHp+dV/eVhHve/EtPJQTALHJ3DT73YgFqWt6eGTL1u
-	 UIOSZP/a2WTX2DmWHO5MVGY+E9Dpqr2y0u4MMTfq+oG+4Qkcp2yhU/Myt6JBe3D+MnPZq
-	 CTvRnIn+62WoE5UCzVLBSQ4nVjhA31FMsB4VmLU6HO71R1pFAbhtRpZQscQcTjOdaqQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797213822;
+	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
+	 X-Mizu-Trace-ID:X-Migadu-Flow:From:To:Cc:Subject:Date:Message-ID:
+	 X-Mailer:In-Reply-To:References:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=jtL2YK73k3+r4mH51n3XwmeR9HX9R8fByM3e/K94a1Q=;
+	b=3a7TMExSarYjniWZPwevw0oY1tDRA6xais5Y/9CAUuB/fGaQSKGMPO+YQKAKwUvWYjQ1
+	 yZtm5xp/NQEjhwtm0/8norKQ8haUZyNKbE7rPzbotSgkGWMPbVJLAUGl4n8vG8e/RdE/q
+	 AwiuujThKDKeaDxpXC9c8uWoQ+9ld28NqB94qrtYZ57XGoUHfmEKQQheHNg99cM6Omhpb
+	 7H1miwls1P/aSdo7TslwwTIU4mK8m7F2z1bnCRXmN/uS66WQ8qzk1JaLsb1WGend8V0Wg
+	 xExLT2u5FkkYcvoT+9xPmvEFX56JBqo701FcudOXv4SYm2KI9o22reMWdfqJgev9VwA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=none header.from=loongson.cn;
-	spf=pass smtp.mailfrom=loongson.cn;
-	arc=none smtp.remote-ip=114.242.206.163
-Received: from mail.loongson.cn (mail.loongson.cn [114.242.206.163])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 1A964606A327;
-	Mon, 14 Dec 2026 02:03:20 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 1A964606A327
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=loongson.cn
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=loongson.cn
-Received: from loongson.cn (unknown [10.20.42.62])
-	by gateway (Coremail) with SMTP id _____8BxLNJnTh9ruEQoAA--.45664S3;
-	Mon, 14 Dec 2026 10:03:19 +0800 (CST)
-Received: from [127.0.0.1] (unknown [127.0.0.1])
-	by front1 (Coremail) with SMTP id qMiowJAx2c1lTh9rvYo8AA--.52933S2;
-	Mon, 14 Dec 2026 10:03:19 +0800 (CST)
-Subject: Re: [PATCH] LoongArch: KVM: Add a vCPU check block condition
-To: Xianglai Li <lixianglai@loongson.cn>, loongarch@lists.linux.dev,
- linux-kernel@vger.kernel.org, kvm@vger.kernel.org
-Cc: Tianrui Zhao <zhaotianrui@loongson.cn>,
- Huacai Chen <chenhuacai@kernel.org>, WANG Xuerui <kernel@xen0n.name>
-References: <20261210090206.3696467-1-lixianglai@loongson.cn>
- <20261210090206.3696467-2-lixianglai@loongson.cn>
-From: Bibo Mao <maobibo@loongson.cn>
-Message-ID: <27380d63-96a8-7500-545b-c75ec191ca3f@loongson.cn>
-Date: Mon, 14 Dec 2026 10:04:22 +0800
-User-Agent: Mozilla/5.0 (X11; Linux loongarch64; rv:68.0) Gecko/20100101
- Thunderbird/68.7.0
+	dmarc=pass header.from=linux.dev;
+	spf=pass smtp.mailfrom=linux.dev;
+	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=ex6QbJi8;
+	arc=none smtp.remote-ip=95.215.58.114
+Received: from mta1.migadu.com (out-114.mta1.migadu.com [95.215.58.114])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	(No client certificate requested)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6C87B606A32E
+	for <linux-kernel@vger.kernel.org>; Mon, 14 Dec 2026 02:03:41 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6C87B606A32E
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=ex6QbJi8
+X-Envelope-To: linux-kernel@vger.kernel.org
+DKIM-Signature: a=rsa-sha256; bh=jCA+B5huQeBhdXtNi3NoLFNk5HRJxkVixGmYfL6fvus=;
+ c=simple/simple; d=linux.dev;
+ h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
+ t=1797213819; v=1; x=1797818619;
+ b=ex6QbJi8PwbC1F/MQLHjLzcYc+1AJo0wUbiOfbhvPBpLO9e66o8QpbsWF6EVqr8+KSIIf8RL
+ lDCy0GamQjJkaRA5+Rtv+1PpA+H061DVor88kdfkW49Iq2Af0/8X+UFYTtc+kv0fQi5AhgvJFCe
+ XhKmc3/aCHuODeLP4obFYl9Y=
+X-Envelope-To: linux-kernel@vger.kernel.org
+Received: by smtp.migadu.com with ESMTPS id 1c7f67e454d46f4d;
+	Mon, 14 Dec 2026 02:03:38 +0000
+X-Mizu-Trace-ID: 1c7f67e454d46f4d
+X-Migadu-Flow: FLOW_OUT
+From: Xuanqiang Luo <xuanqiang.luo@linux.dev>
+To: netdev@vger.kernel.org,
+	Simon Horman <horms@kernel.org>,
+	David Laight <david.laight.linux@gmail.com>,
+	Gang Yan <gang.yan@linux.dev>
+Cc: "David S . Miller" <davem@davemloft.net>,
+	Eric Dumazet <edumazet@kernel.org>,
+	Jakub Kicinski <kuba@kernel.org>,
+	Paolo Abeni <pabeni@redhat.com>,
+	Alexei Starovoitov <ast@kernel.org>,
+	Daniel Borkmann <daniel@iogearbox.net>,
+	John Fastabend <john.fastabend@gmail.com>,
+	Andrii Nakryiko <andrii@kernel.org>,
+	Eduard Zingerman <eddyz87@gmail.com>,
+	Kumar Kartikeya Dwivedi <memxor@gmail.com>,
+	Martin KaFai Lau <martin.lau@linux.dev>,
+	Song Liu <song@kernel.org>,
+	Yonghong Song <yonghong.song@linux.dev>,
+	Jiri Olsa <jolsa@kernel.org>,
+	Emil Tsalapatis <emil@etsalapatis.com>,
+	Ihor Solodrai <ihor.solodrai@linux.dev>,
+	Matthieu Baerts <matttbe@kernel.org>,
+	Mat Martineau <martineau@kernel.org>,
+	Geliang Tang <geliang@kernel.org>,
+	David Ahern <dsahern@kernel.org>,
+	Ido Schimmel <idosch@nvidia.com>,
+	Stanislav Fomichev <sdf@fomichev.me>,
+	Neal Cardwell <ncardwell@google.com>,
+	Kuniyuki Iwashima <kuniyu@google.com>,
+	Pablo Neira Ayuso <pablo@netfilter.org>,
+	Florian Westphal <fw@strlen.de>,
+	Phil Sutter <phil@nwl.cc>,
+	bpf@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	mptcp@lists.linux.dev,
+	netfilter-devel@vger.kernel.org,
+	coreteam@netfilter.org,
+	Xuanqiang Luo <luoxuanqiang@kylinos.cn>
+Subject: [PATCH net-next v2 3/6] ipv4: raw: do not use skb_header_pointer() in icmp_filter()
+Date: Mon, 14 Dec 2026 11:01:40 +0900
+Message-ID: <20261214020143.1677305-4-xuanqiang.luo@linux.dev>
+X-Mailer: git-send-email 2.43.0
+In-Reply-To: <20261214020143.1677305-1-xuanqiang.luo@linux.dev>
+References: <20261214020143.1677305-1-xuanqiang.luo@linux.dev>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -55,74 +100,103 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-In-Reply-To: <20261210090206.3696467-2-lixianglai@loongson.cn>
-Content-Type: text/plain; charset=utf-8; format=flowed
-Content-Language: en-US
 Content-Transfer-Encoding: 8bit
-X-CM-TRANSID:qMiowJAx2c1lTh9rvYo8AA--.52933S2
-X-CM-SenderInfo: xpdruxter6z05rqj20fqof0/
-X-Coremail-Antispam: 1Uk129KBj93XoW7ZrW3Gr4fJFyrCry5Aw17XFc_yoW8WFy7pF
-	WkC3Wq9w48Kry7Gw12qa4j9rs8Z3ykGr1xuFZ2y34FkF1qqr1Fqr48K39FyFy5G34rta1I
-	vF4Yk3WY9a1UA3cCm3ZEXasCq-sJn29KB7ZKAUJUUUU5529EdanIXcx71UUUUU7KY7ZEXa
-	sCq-sGcSsGvfJ3Ic02F40EFcxC0VAKzVAqx4xG6I80ebIjqfuFe4nvWSU5nxnvy29KBjDU
-	0xBIdaVrnRJUUUv0b4IE77IF4wAFF20E14v26r1j6r4UM7CY07I20VC2zVCF04k26cxKx2
-	IYs7xG6rWj6s0DM7CIcVAFz4kK6r1Y6r17M28lY4IEw2IIxxk0rwA2F7IY1VAKz4vEj48v
-	e4kI8wA2z4x0Y4vE2Ix0cI8IcVAFwI0_JFI_Gr1l84ACjcxK6xIIjxv20xvEc7CjxVAFwI
-	0_Gr0_Cr1l84ACjcxK6I8E87Iv67AKxVW8JVWxJwA2z4x0Y4vEx4A2jsIEc7CjxVAFwI0_
-	Gr0_Gr1UM2AIxVAIcxkEcVAq07x20xvEncxIr21l57IF6xkI12xvs2x26I8E6xACxx1l5I
-	8CrVACY4xI64kE6c02F40Ex7xfMcIj6xIIjxv20xvE14v26r126r1DMcIj6I8E87Iv67AK
-	xVWUJVW8JwAm72CE4IkC6x0Yz7v_Jr0_Gr1lF7xvr2IY64vIr41lc7I2V7IY0VAS07AlzV
-	AYIcxG8wCF04k20xvY0x0EwIxGrwCFx2IqxVCFs4IE7xkEbVWUJVW8JwC20s026c02F40E
-	14v26r1j6r18MI8I3I0E7480Y4vE14v26r106r1rMI8E67AF67kF1VAFwI0_JF0_Jw1lIx
-	kGc2Ij64vIr41lIxAIcVC0I7IYx2IY67AKxVWUJVWUCwCI42IY6xIIjxv20xvEc7CjxVAF
-	wI0_Jr0_Gr1lIxAIcVCF04k26cxKx2IYs7xG6r1j6r1xMIIF0xvEx4A2jsIE14v26r1j6r
-	4UMIIF0xvEx4A2jsIEc7CjxVAFwI0_Jr0_GrUvcSsGvfC2KfnxnUUI43ZEXa7IU82g43UU
-	UUU==
 
+From: Xuanqiang Luo <luoxuanqiang@kylinos.cn>
 
+raw_local_deliver() is called for every IPv4 packet delivered locally.
 
-On 2026/12/10 下午5:02, Xianglai Li wrote:
-> When a vCPU still has unhandled interrupts, it should not enter the block
-> state. The following describes an abnormal case fixed by this patch:
-> 
-> When an IPI interrupt is asserted, the vCPU should not enter the idle state
-> otherwise, the secondary core will fail to start.
-> 
-> Signed-off-by: Xianglai Li <lixianglai@loongson.cn>
-> ---
-> Cc: Tianrui Zhao <zhaotianrui@loongson.cn>
-> Cc: Bibo Mao <maobibo@loongson.cn>
-> Cc: Huacai Chen <chenhuacai@kernel.org>
-> Cc: WANG Xuerui <kernel@xen0n.name>
-> 
->   arch/loongarch/kvm/vcpu.c | 12 ++++++++++--
->   1 file changed, 10 insertions(+), 2 deletions(-)
-> 
-> diff --git a/arch/loongarch/kvm/vcpu.c b/arch/loongarch/kvm/vcpu.c
-> index 76afd386abd2..ab48ec22b3af 100644
-> --- a/arch/loongarch/kvm/vcpu.c
-> +++ b/arch/loongarch/kvm/vcpu.c
-> @@ -373,10 +373,18 @@ static int kvm_handle_exit(struct kvm_run *run, struct kvm_vcpu *vcpu)
->   	return RESUME_GUEST;
->   }
->   
-> +static inline bool kvm_vcpu_has_pending_interrupts(struct kvm_vcpu *vcpu)
-> +{
-> +	unsigned long estat = kvm_read_hw_gcsr(LOONGARCH_CSR_ESTAT);
-> +
-> +	estat &= CSR_ESTAT_IS;
-> +	return !!vcpu->arch.irq_pending || !!estat;
-> +}
-> +
->   int kvm_arch_vcpu_runnable(struct kvm_vcpu *vcpu)
->   {
-> -	return !!(vcpu->arch.irq_pending) &&
-> -		vcpu->arch.mp_state.mp_state == KVM_MP_STATE_RUNNABLE;
-> +	return kvm_vcpu_has_pending_interrupts(vcpu) &&
-> +		(vcpu->arch.mp_state.mp_state == KVM_MP_STATE_RUNNABLE);
->   }
->   
->   bool kvm_arch_vcpu_in_kernel(struct kvm_vcpu *vcpu)
-> 
-Reviewed-by: Bibo Mao <maobibo@loongson.cn>
+icmp_filter() passes the address of a local struct icmphdr to
+skb_header_pointer(). Once inlined, this forces a stack canary
+(CONFIG_STACKPROTECTOR_STRONG=y) into raw_local_deliver(), although
+only ICMP packets matching a raw socket need the filter.
+
+Prefer pskb_may_pull(), as commit a14d93179045 ("ipv6: do not use
+skb_header_pointer() in icmpv6_filter()") did for IPv6.
+
+skb->data already points to the transport header here.
+
+skb->head can change, reload iph pointer in raw_v4_input().
+
+$ scripts/bloat-o-meter -t vmlinux.old vmlinux.new
+add/remove: 0/0 grow/shrink: 0/1 up/down: 0/-95 (-95)
+Function                                     old     new   delta
+raw_local_deliver                            648     553     -95
+Total: Before=24076890, After=24076795, chg -0.00%
+
+Reviewed-by: Simon Horman <horms@kernel.org>
+Signed-off-by: Xuanqiang Luo <luoxuanqiang@kylinos.cn>
+---
+ net/ipv4/raw.c | 25 ++++++++++++++-----------
+ 1 file changed, 14 insertions(+), 11 deletions(-)
+
+diff --git a/net/ipv4/raw.c b/net/ipv4/raw.c
+index f33a9dfc5309..87b8ec42ca8a 100644
+--- a/net/ipv4/raw.c
++++ b/net/ipv4/raw.c
+@@ -140,16 +140,14 @@ EXPORT_SYMBOL_GPL(raw_v4_match);
+  *	0 - deliver
+  *	1 - block
+  */
+-static int icmp_filter(const struct sock *sk, const struct sk_buff *skb)
++static int icmp_filter(const struct sock *sk, struct sk_buff *skb)
+ {
+-	struct icmphdr _hdr;
+ 	const struct icmphdr *hdr;
+ 
+-	hdr = skb_header_pointer(skb, skb_transport_offset(skb),
+-				 sizeof(_hdr), &_hdr);
+-	if (!hdr)
++	if (!pskb_may_pull(skb, sizeof(*hdr)))
+ 		return 1;
+ 
++	hdr = (const struct icmphdr *)skb->data;
+ 	if (hdr->type < 32) {
+ 		__u32 data = raw_sk(sk)->filter.data;
+ 
+@@ -166,8 +164,7 @@ static int icmp_filter(const struct sock *sk, const struct sk_buff *skb)
+  * RFC 1122: SHOULD pass TOS value up to the transport layer.
+  * -> It does. And not only TOS, but all IP header.
+  */
+-static int raw_v4_input(struct net *net, struct sk_buff *skb,
+-			const struct iphdr *iph, int hash)
++static int raw_v4_input(struct net *net, struct sk_buff *skb, int hash)
+ {
+ 	int sdif = inet_sdif(skb);
+ 	struct hlist_head *hlist;
+@@ -178,13 +175,20 @@ static int raw_v4_input(struct net *net, struct sk_buff *skb,
+ 	hlist = &raw_v4_hashinfo.ht[hash];
+ 	rcu_read_lock();
+ 	sk_for_each_rcu(sk, hlist) {
++		const struct iphdr *iph = ip_hdr(skb);
++
+ 		if (!raw_v4_match(net, sk, iph->protocol,
+ 				  iph->saddr, iph->daddr, dif, sdif))
+ 			continue;
+ 
+ 		delivered = 1;
+-		if ((iph->protocol != IPPROTO_ICMP || !icmp_filter(sk, skb)) &&
+-		    ip_mc_sf_allow(sk, iph->daddr, iph->saddr,
++		if (iph->protocol == IPPROTO_ICMP) {
++			if (icmp_filter(sk, skb))
++				continue;
++			/* icmp_filter() might have changed skb->head. */
++			iph = ip_hdr(skb);
++		}
++		if (ip_mc_sf_allow(sk, iph->daddr, iph->saddr,
+ 				   skb->dev->ifindex, sdif)) {
+ 			struct sk_buff *clone;
+ 
+@@ -208,8 +212,7 @@ int raw_local_deliver(struct sk_buff *skb, int protocol)
+ {
+ 	struct net *net = dev_net(skb->dev);
+ 
+-	return raw_v4_input(net, skb, ip_hdr(skb),
+-			    raw_hashfunc(net, protocol));
++	return raw_v4_input(net, skb, raw_hashfunc(net, protocol));
+ }
+ 
+ static void raw_err(struct sock *sk, struct sk_buff *skb, u32 info)
+-- 
+2.43.0
 
