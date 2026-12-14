@@ -1,82 +1,83 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=148.163.158.5
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=104.30.0.68
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797241714;
-	b=eti/LAggPzbJtAfLR2qpG5JjlzHeSP4RJWJnJ8pPnA0ycilHsfQSzdCRCX4YFD0SzARG
-	 CJEjW+uzLDA1hwrqUZtn29TtByWAxGz55xr4VBM+PRYTVeftJltAha4rF0ofqxo7TAIPt
-	 4jAbAbfRYJ5m733MlBZofnOTmYgFwDKM1sqCNR9pR8eKaIkquk+dwQD9l4Y5vPZB4a1Vh
-	 NN+2INwg74RJEwmZy4kliuxtYu6tFB1iY30P5T3YVDcDvlCspjy9imV24wD6KU7y42+Z+
-	 zw7Wsklc/QD62UcDK3tG/8dkvuCxHAbm8IFbX2U6YBSHGIq39ysQ7OwUxG9TmaUA0AQ==
+	t=1797241734;
+	b=PZa4PVwvH5oB2WBrvMiYT9VuQ7zdkNhMVzjiQ946TNp17SxhwGz2bOIFCNEnKpv6igNW
+	 WNE6Wz0U2jilePI1/DFJANmCIO5trqRXJOPsVB2aqOU3waqCF7zRw4tiHND1M6tSe9YPo
+	 YocceJHycQ66oWNP6mrKYy65licGKloowhoukZb3ultCgpWS6hj+z45k4kNRZPeNPL5ia
+	 iKl0G2y6xh/7bgWw+hi+u2/K+m8UkQ7yHZbr7glLLzFDd1Zioy1hBhXQxYdEQp8pGBbB2
+	 7dGLxmoMjbKAViSpQO9RbKM8dJRkotiUBE1je3xqLXxWP9Qy0o/UyAJm9k9jb6D4sfQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797241714;
-	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:Received:
-	 Received:Received:Received:Received:From:Date:Subject:MIME-Version:
-	 Content-Type:Content-Transfer-Encoding:Message-Id:X-B4-Tracking:
-	 X-Change-ID:To:Cc:X-Mailer:X-TM-AS-GCONF:X-Proofpoint-ORIG-GUID:
-	 X-Proofpoint-Spam-Info:X-Proofpoint-Spam-Details-Enc:
-	 X-Authority-Analysis:X-Proofpoint-GUID:X-Proofpoint-Virus-Version:
-	 X-Proofpoint-Spam-Details;
-	bh=9X0iIDPnJNQrM6/E5smvoB8H6evlgVh9WySwKc2TVBg=;
-	b=URTpITueuSeafUjtzR1dUY7BSHHvCFoGNRi0bK7RqWbO0Wm+mVf5IhxhWGQaxDMa7rO/
-	 2zHXX50EO0bt9LDBvyVCnCpB+l1TKXEi9FcKh+9t+X7d3bKDIYVcfWEEUOUZoyNq4Xvvg
-	 3y2aP1gfDRxYrYju0HFry/ZAScwiE2TxkAPSGNeTxxtup+DqM7JWOJ56lEEC1TshLG5Pi
-	 5yGhTCSu8xBSaNvBQ+vdXHY/XagmMpJGiyr8Ui3KptWNI6K2aGAltotDn4lo9bUD6ymrA
-	 pHJap6NLB9aZWfHVZw3bmVa5VXie60SM9z9kZOMvEBMvdM0T5GsV2mIEPdcpqWbR5Hw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797241734;
+	h=DMARC-Filter:DKIM2-Signature:Message-Instance:DKIM-Signature:
+	 DKIM-Signature:Feedback-ID:From:Message-ID:Date:Subject:To:References:
+	 In-Reply-To:MIME-Version:Content-Type:Content-Transfer-Encoding;
+	bh=s7bNT3KgS57JAFKS2nUCJ0+k26zqQkPrDmPimj3nuw8=;
+	b=HDNDI/3eqcF5zRzcTubtzJWojzZvNCaHN2WEtfr6XDxPd4KupIQcYTE7hL5TW/+pEI3k
+	 fryNoZzGMvmWroQ1Wat+lC4IkpxKPiI26SQi1TFX8RoqqwhP1XOj3TS/cGy5gvrLoJlHr
+	 PP31OSeJsLz4pUJaL6CeNpgVrr68L8XM4LUq2PjXzbrJ6xaa+1tmEwKKri86Qxgdv1uqX
+	 dsM9+bzBtAV4t5v+vOPUPxzFptLeqtkL8r3YX1TqEVRyOQ+lM64t6lz9IeG3EsBpXTIWH
+	 ze2FdEDA124w7XXGtX2fWBcyVBgsInSPZtwvSCk6pPHh3svtCG+sFF+fOpG69uy8JLQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.ibm.com;
-	spf=pass smtp.mailfrom=linux.ibm.com;
-	dkim=pass header.d=ibm.com header.i=@ibm.com header.a=rsa-sha256 header.s=pp1 header.b=L41M83k8;
-	arc=none smtp.remote-ip=148.163.158.5
-Received: from mx0b-001b2d01.pphosted.com (mx0b-001b2d01.pphosted.com [148.163.158.5])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	dmarc=pass header.from=talkjune.com;
+	spf=pass smtp.mailfrom=cf-bounce.talkjune.com;
+	dkim=pass header.d=talkjune.com header.i=@talkjune.com header.a=rsa-sha256 header.s=cf-bounce header.b=atLC38yM;
+	dkim=pass header.d=cloudflare-email.net header.i=@cloudflare-email.net header.a=rsa-sha256 header.s=cf2024-1 header.b=HTK12GAf;
+	arc=none smtp.remote-ip=104.30.0.68
+Received: from a-gi.cloudflare-email.net (a-gi.cloudflare-email.net [104.30.0.68])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7BC4B606A31D;
-	Mon, 14 Dec 2026 09:48:33 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7BC4B606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.ibm.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.ibm.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 086FC606A31D
+	for <linux-kernel@vger.kernel.org>; Mon, 14 Dec 2026 09:48:52 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 086FC606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=talkjune.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=cf-bounce.talkjune.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=ibm.com header.i=@ibm.com header.a=rsa-sha256 header.s=pp1 header.b=L41M83k8
-Received: from pps.filterd (m0353725.ppops.net [127.0.0.1])
-	by mx0a-001b2d01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BE7V7bo3859330;
-	Mon, 14 Dec 2026 09:48:16 GMT
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=ibm.com; h=cc
-	:content-transfer-encoding:content-type:date:from:message-id
-	:mime-version:subject:to; s=pp1; bh=9X0iIDPnJNQrM6/E5smvoB8H6evl
-	gVh9WySwKc2TVBg=; b=L41M83k8nDny6slMrPEn1zr3+nkMENU3wywbt4+V3ui1
-	fUUhKvwIKXAD8WDS0xXkdjAAs73Mg/J5LKX64ehHE5FYBWjQVMR9Zklfyu7PjVVL
-	7hgtv1JD91AEhb/NZslyi+YE3IQpOQZIlC1Hj10ficIwVBfQR0rAHdkVYbeHD3vA
-	U6EebzoMijB0AFlPr90uuq8ffuquDcOYOcDBb2N87KDYYzMVx3fgNGXM9rOPPZnQ
-	ibmr0VJ1YxaM/NjvNvpYfUSwCqKzFXx6keD8PSEAiehfJQw07EM49Szm3hjmILyd
-	j8vtcNb9OHgCpiIxYbh4+8S/2lrojAGU89CADlhyhQ==
-Received: from ppma13.dal12v.mail.ibm.com (dd.9e.1632.ip4.static.sl-reverse.com [50.22.158.221])
-	by mx0a-001b2d01.pphosted.com (PPS) with ESMTPS id 4jgygfg3un-1
-	(version=TLSv1.3 cipher=TLS_AES_256_GCM_SHA384 bits=256 verify=NOT);
-	Mon, 14 Dec 2026 09:48:16 +0000 (GMT)
-Received: from pps.filterd (ppma13.dal12v.mail.ibm.com [127.0.0.1])
-	by ppma13.dal12v.mail.ibm.com (8.18.1.11/8.18.1.11) with ESMTP id 6BE7YeQU3630396;
-	Mon, 14 Dec 2026 09:48:15 GMT
-Received: from smtprelay04.dal12v.mail.ibm.com ([172.16.1.6])
-	by ppma13.dal12v.mail.ibm.com (PPS) with ESMTPS id 4jhjtgc627-1
-	(version=TLSv1.2 cipher=ECDHE-RSA-AES256-GCM-SHA384 bits=256 verify=NOT);
-	Mon, 14 Dec 2026 09:48:15 +0000 (GMT)
-Received: from smtpav03.wdc07v.mail.ibm.com (smtpav03.wdc07v.mail.ibm.com [10.39.53.230])
-	by smtprelay04.dal12v.mail.ibm.com (8.14.9/8.14.9/NCO v10.0) with ESMTP id 6BE9mESx32637638
-	(version=TLSv1/SSLv3 cipher=DHE-RSA-AES256-GCM-SHA384 bits=256 verify=OK);
-	Mon, 14 Dec 2026 09:48:14 GMT
-Received: from smtpav03.wdc07v.mail.ibm.com (unknown [127.0.0.1])
-	by IMSVA (Postfix) with ESMTP id 3A88C58066;
-	Mon, 14 Dec 2026 09:48:14 +0000 (GMT)
-Received: from smtpav03.wdc07v.mail.ibm.com (unknown [127.0.0.1])
-	by IMSVA (Postfix) with ESMTP id 2335658064;
-	Mon, 14 Dec 2026 09:48:11 +0000 (GMT)
-Received: from [9.68.17.252] (unknown [9.68.17.252])
-	by smtpav03.wdc07v.mail.ibm.com (Postfix) with ESMTP;
-	Mon, 14 Dec 2026 09:48:10 +0000 (GMT)
-From: Mete Durlu <meted@linux.ibm.com>
-Date: Mon, 14 Dec 2026 10:47:53 +0100
-Subject: [PATCH] cpu/hotplug: Reject hotplug state changes for
- non-hotpluggable CPUs
+	dkim=pass (2048-bit key, unprotected) header.d=talkjune.com header.i=@talkjune.com header.a=rsa-sha256 header.s=cf-bounce header.b=atLC38yM;
+	dkim=pass (2048-bit key, unprotected) header.d=cloudflare-email.net header.i=@cloudflare-email.net header.a=rsa-sha256 header.s=cf2024-1 header.b=HTK12GAf
+DKIM2-Signature: i=1; m=1; t=1797241733; d=talkjune.com; mf=PGIxYXVrYmM1
+	bzJ2bG5tNmI2aHp1M2V4YWxlM3Nyb2h5NGk0cGY1dzRlNnpwZ3d6bDU0Y2FAY2YtYm91bmNl
+	LnRhbGtqdW5lLmNvbT4=; rt=PGxpbnV4LWtlcm5lbEB2Z2VyLmtlcm5lbC5vcmc+; s=
+	cf-bounce:rsa-sha256:akdTGZtJwZM+j/nDluCxmz4pY457vtTRoFgrtpS1AGm4r92VG4Ul
+	EcURPx+f0ySp0E3AOU8bl3zi5xj/vg4yQjBVKocZXLBM2QiiunF+maTl8R7DgjQOKmHrU3ZG
+	+ZTxzUF7xbO7NzwhNTND76XNuGdaxeveKPSvBjKVJRvJs6WT1JPHyO+tMyUVdeQw8o3uskP8
+	Smbtzb3VyxmKK/0dsKSqIeW6AaZowzo83BjeBrPHHBFIXeHfnh/9XakAP9JpEYjYJn364i01
+	05bU7ucrAuouA1yl5vo96ihT0R8J1CIH0woALKfuClFv/KLvgfW7ZkoaGJtPyCWmaE/pONPi
+	UQ==;
+Message-Instance: m=1; h=sha256:tFWrxkbKHov3NJjUbTqlrvqOfCDIjihb+UQ1SZ2F
+	5D4=:Yz8QJq784//Aoi/0DuLCMBgaMsbiGHWrdRY+A74Iu9Y=;
+DKIM-Signature: v=1; a=rsa-sha256; s=cf-bounce; d=talkjune.com; c=relaxed/relaxed;
+	h=In-Reply-To:References:To:Subject:Date:From:Feedback-ID:from:reply-to:cc
+	:resent-date:resent-from:resent-to:resent-cc:list-id:list-help
+	:list-unsubscribe:list-unsubscribe-post:list-subscribe:list-post
+	:list-owner:list-archive:otp-token:otp-token; t=1797241733; x=1797846533; bh=
+	s7bNT3KgS57JAFKS2nUCJ0+k26zqQkPrDmPimj3nuw8=; b=atLC38yM1rQqNR/3j/+6Wo9D8mr
+	F6mNZ+1fOAWvlxKBiVCbDPcuJagvDhFTKRRDP5FtuOaxbYbWaNS/2uxCEM99o245XQwujj98B+A
+	+0mpAB5dYIuOnBDZI3/r0CGhVXMmv298wY7h+ZROky1IRHWhCjimkMU96fi6G/4DYCu33ruEF7N
+	07SK21tQVem9vLWvKP8HBOAKIJTbw3hK7WzqtT4+yzGG1iuSUyg0HlHEbulQ/j+7KQySjJg82Jd
+	/XlcfQM8JAijnBO67rnX82yEjYpXVGYdN4EJoQ3rVTgAxQZbSCaWMELvuurN6Xw89WrrilWaAAk
+	vAsCTem1Qz8r+3w==;
+DKIM-Signature: v=1; a=rsa-sha256; s=cf2024-1; d=cloudflare-email.net; c=relaxed/relaxed;
+	h=In-Reply-To:References:To:Subject:Date:From:Feedback-ID:from:reply-to:cc
+	:resent-date:resent-from:resent-to:resent-cc:list-id:list-help
+	:list-unsubscribe:list-unsubscribe-post:list-subscribe:list-post
+	:list-owner:list-archive:otp-token:otp-token; t=1797241733; x=1797846533; bh=
+	s7bNT3KgS57JAFKS2nUCJ0+k26zqQkPrDmPimj3nuw8=; b=HTK12GAfDSQv7f2WovqFVWkPOAm
+	SkD2bNTIK0ALkudW48a5sY1du4mOIajdR7CXVdKKbeQRdVMCm/UEs3fMalBUxk52ybCnbPbxTUS
+	Bs8zjOhsfsNua9dDewx8PvVwmaQnGtJQnGALeIqizwwlFRc3J0sjja1AmWWtH0asy3845/a/Zt+
+	mSrxE3Ly0lQfrOkP4vcvhZ5cfQZH0DB4h8HIHxROeCmT1s8yLHs7InPGiu8I3qW9oC0wMhZAEJ+
+	9SXWD+la4pAuaWSrP1j9hxBnvEmWPM3oKvRt4xIAiO4POGq71LSWxQZLhtKQxtx4JHexxw2XwbH
+	7I1V8/aWj7yXvRw==;
+Feedback-ID: talkjune.com:5:3:Cloudflare
+From: "Mar Dominguez" <mar@talkjune.com>
+Message-ID: <nuisk1s7VzNwHiE3VZ2Vk1FpLShzLsYOs47p@talkjune.com>
+Date: Mon, 14 Dec 2026 09:48:49 +0000
+Subject: [PATCH v4 4/5] RDMA/rtrs-srv: do not send more than the read data
+ to the client
+To: "Md. Haris Iqbal" <haris.iqbal@ionos.com>, "Jack Wang" <jinpu.wang@ionos.com>, "Jason
+ Gunthorpe" <jgg@ziepe.ca>, "Leon Romanovsky" <leon@kernel.org>, linux-rdma@vger.kernel.org, linux-kernel@vger.kernel.org
+References: <zmpgofQkCOtOIrcT7sR8l11xAqG8ktqrwjRI@talkjune.com>
+In-Reply-To: <zmpgofQkCOtOIrcT7sR8l11xAqG8ktqrwjRI@talkjune.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -86,137 +87,79 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-Message-Id: <20261214-fix_target_state_hotpluggable-v1-1-486e9fd55899@linux.ibm.com>
-X-B4-Tracking: v=1; b=H4sIAAAAAAAC/x3MQQqDMBBG4avIrA04wUrtVYqEaH/jgKgkowji3
- Q1dfov3LkqIgkSf4qKIQ5KsSwaXBQ2TXwKM/LLJVrZhy7UZ5XTqY4C6pF7hplW3eQ/B9zMM1+3
- AbfMeK7woP7aIHPz/3+6+H/Jqv4dvAAAA
-X-Change-ID: 20261214-fix_target_state_hotpluggable-149c1968f0e5
-To: Thomas Gleixner <tglx@kernel.org>, Peter Zijlstra <peterz@infradead.org>,
-        Alexander Gordeev <agordeev@linux.ibm.com>
-Cc: Heiko Carstens <hca@linux.ibm.com>, Vasily Gorbik <gor@linux.ibm.com>,
-        Christian Borntraeger <borntraeger@linux.ibm.com>,
-        Ingo Molnar <mingo@redhat.com>, Borislav Petkov <bp@alien8.de>,
-        Dave Hansen <dave.hansen@linux.intel.com>,
-        "H. Peter Anvin" <hpa@zytor.com>,
-        Szabina Korbai <szkorbai@linux.ibm.com>, linux-kernel@vger.kernel.org,
-        linux-s390@vger.kernel.org, x86@kernel.org,
-        Mete Durlu <meted@linux.ibm.com>
-X-Mailer: b4 0.14.3
-X-TM-AS-GCONF: 00
-X-Proofpoint-ORIG-GUID: q0AZxqXsIxX1-DKKOO6rlK3SZI1pzADP
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjE0MDAzNyBTYWx0ZWRfX6qj4d6B99okO
- T669BCvgmUIHseUwF8ZsSRs3ahlFYP6zkSW04aGt8yXyHcZku0jnIwW+Rrv0cDGlNHbHZj+npTG
- SUQjnYdneVec8WoCqfrIY6Kx3HYR2yo=
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjE0MDAzNyBTYWx0ZWRfX+QU4LMJobGal
- izDNVO3G6Dob+8sCviu4H3T90s7sLoJwhI4u1U0Z0TFsqAafjFueiGoRU9dRxvs6L2HyYUWPa7i
- YgIUhE3HpzfIsEGlNhxqDyCB3iGyLsn0f9ZGhQmf4u3KhUlgUrSzyy1ld/5MSQH5o8IdyF8zFD0
- 9wjAlhg3aFh/ZOhf38mKqQfSPQf8kPXpj+QRWjjqJgWswocqXqVtib44Nsr758YZAzCg3QJh8xc
- spyaQUGiTxZATHB+eCvIV6/l0hoRdLTlXu9VpBJu5tun2LxQ4mVD9YvpUl8e7jFrEY8ODotfSUL
- i2sg00/4nB3GmC7g+Sv1zCQdYhs8G/JHfQuxnc+VDl5wlu4vLmzuFBzH4xOfmqt2wAJLYj6+TH9
- KB5mC4SK07luFdSmIB6J2cy9xrY+gEMGwLwkRvlJg5hCKNDkLujUFENgUMyG0+XsM7e2ZIIAIQB
- E+8aq8G3iLm6OotssGA==
-X-Authority-Analysis: v=2.4 cv=PdVqFShd c=1 sm=1 tr=0 ts=6b1fbb60 cx=c_pps
- a=AfN7/Ok6k8XGzOShvHwTGQ==:117 a=AfN7/Ok6k8XGzOShvHwTGQ==:17
- a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10 a=VkNPw1HP01LnGYTKEx00:22
- a=RnoormkPH1_aCDwRdu11:22 a=V8glGbnc2Ofi9Qvn3v5h:22 a=VnNF1IyMAAAA:8
- a=1xz42M-pVZvHE76a_b4A:9 a=QEXdDO2ut3YA:10
-X-Proofpoint-GUID: q0AZxqXsIxX1-DKKOO6rlK3SZI1pzADP
-X-Proofpoint-Virus-Version: vendor=baseguard
- engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
- definitions=2026-12-14_02,2026-12-12_02,2025-10-01_01
-X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
- impostorscore=0 phishscore=0 malwarescore=0 priorityscore=1501 spamscore=0
- lowpriorityscore=0 suspectscore=0 clxscore=1011 bulkscore=0 adultscore=0
- classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
- reason=mlx scancount=1 engine=8.22.0-2612040000 definitions=main-2612140037
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 
-The per-CPU hotplug state attributes (state/target/fail) are created for
-every registered CPU device, regardless of whether the architecture
-marked that CPU as hotpluggable.  While the regular "online" attribute
-is only writable for hotpluggable CPUs, target_store() accepts writes
-for any registered CPU and invokes cpu_up()/cpu_down() on it, bypassing
-the architecture's decision and allowing non-hotpluggable CPUs to be
-taken offline or brought online.
+process_read() reads data_len =3D off - usr_len bytes into the start of
+the chunk, and rdma_write_sg() then writes desc[0].len bytes from the
+start of the chunk to the client. desc[0].len is only checked against
+max_chunk_size, so a READ that asks for a few bytes but gives a long
+descriptor gets back the rest of the chunk as well: its own request
+headers and whatever earlier requests of the session left there.
 
-Check cpu->hotpluggable in target_store() and reject the write
-if the CPU cannot be hotplugged, mirroring the behaviour of the
-regular CPU online/offline interface.
+A client sets desc[0].len to the length of the buffer it registered for
+the data, which is data_len (rtrs_clt_read_req()). Reject a READ whose
+descriptor is longer than the data the server reads for it. The length
+checked is the one in the copy of the descriptor that process_read()
+keeps, which is the one the answer is built from.
 
-Fixes: 757c989b9994 ("cpu/hotplug: Make target state writeable")
-Reported-by: Szabina Korbai <szkorbai@linux.ibm.com>
-Signed-off-by: Mete Durlu <meted@linux.ibm.com>
+A rejected READ closes the path. That is what already happened to a
+descriptor longer than max_chunk_size, which rdma_write_sg() refused and
+rtrs_srv_resp_rdma() answered by closing the path; and with
+always_invalidate the MR of the chunk has been invalidated by now, so no
+answer would follow a bare return.
+
+Tested with a KUnit test (x86_64, stand-in ib_device): a 512-byte READ
+with desc[0].len 131072 made the server post an RDMA write of 131072
+bytes, 130520 of them a marker the test had left in the chunk before
+the request. With this patch the request is rejected and the path is
+closed. Not tested on RDMA hardware or with rxe.
+
+Sashiko's AI review of an earlier rtrs-srv patch had already described
+this case:
+
+Link: https://sashiko.dev/#/patchset/20260612-master-v1-1-70cde5c6fdc9@gmai=
+l.com
+
+Found and written with an LLM coding assistant.
+
+Fixes: 9cb837480424 ("RDMA/rtrs: server: main functionality")
+Cc: stable@vger.kernel.org
+Signed-off-by: Mar Dominguez <mar@talkjune.com>
 ---
-Architectures can mark a subset of CPUs as non-hotpluggable,
-preventing regular hotplug opertions involving those CPUs.
-In its current state hotplug state attribute "target" does not account
-for that criteria and allows non-hotpluggable CPUs to be (un)hotplugged.
+ drivers/infiniband/ulp/rtrs/rtrs-srv.c | 9 ++++++++-
+ 1 file changed, 8 insertions(+), 1 deletion(-)
 
-Given that CPU 0 is unhotpluggable on both s390 and x86 intel;
-
-$ echo 0 > /sys/devices/system/cpu/cpu0/hotplug/target
-
-On s390 this leads to unexpected memory free operations and dumps stack;
-
-[   48.605747]  [<0000037985f7aca0>] vfree.part.0+0x150/0x2a0
-[   48.605749] ([<0000037985f7ac9c>] vfree.part.0+0x14c/0x2a0)
-[   48.605750]  [<0000037985bd64ee>] __cpu_die+0x14e/0x1d0
-[   48.605753]  [<0000037985c1c4ce>] takedown_cpu+0xee/0x170
-[   48.605755]  [<0000037985c1d0dc>] cpuhp_invoke_callback+0x11c/0x510
-[   48.605758]  [<0000037985c1d55e>] __cpuhp_invoke_callback_range+0x8e/0x1d0
-[   48.605761]  [<0000037986c1902a>] _cpu_down.constprop.0+0x16a/0x4b0
-[   48.605763]  [<0000037985c1f322>] __cpu_down_maps_locked+0x32/0x40
-[   48.605766]  [<0000037985c3ce3e>] work_for_cpu_fn+0x2e/0x50
-[   48.605768]  [<0000037985c41dd0>] process_one_work+0x1d0/0x410
-[   48.605770]  [<0000037985c437f6>] worker_thread+0x1f6/0x3d0
-[   48.605772]  [<0000037985c4f7dc>] kthread+0x12c/0x150
-[   48.605773]  [<0000037985bbd008>] __ret_from_fork+0x48/0x180
-[   48.605775]  [<0000037986c247fa>] ret_from_fork+0xa/0x30
-[   48.605777] Last Breaking-Event-Address:
-[   48.605778]  [<0000037985c1afaa>] __warn_printk+0x10a/0x120
-[   48.605780] ---[ end trace 0000000000000000 ]---
-
-On my x86 intel laptop, offlining does not seem to be causing
-anything, but hotplugging CPU0 again caused a hang. Couldn't capture a
-dmesg output but journalctl shows;
-
-kernel: CPU0 failed to report alive state
-
-and
-
-kernel: watchdog: BUG: soft lockup - CPU#12 stuck for 22s! [ServiceWorker t:563977]
-
-Introduce a check for cpu->hotpluggable in target_store() and reject the
-write if the CPU cannot be hotplugged, mirroring the behaviour of the
-regular CPU online/offline interface.
-
-Not sure if this is the best way to tackle this, another option would be
-to fully remove the "target" from the attribute group for CPUs marked
-non-hotpluggable. I just chose the least invasive way.
-
-Thank you!
----
- kernel/cpu.c | 3 +++
- 1 file changed, 3 insertions(+)
-
-diff --git a/kernel/cpu.c b/kernel/cpu.c
-index 376d297a6292..52a021fe8c86 100644
---- a/kernel/cpu.c
-+++ b/kernel/cpu.c
-@@ -2736,9 +2736,12 @@ static ssize_t target_store(struct device *dev, struct device_attribute *attr,
- 			    const char *buf, size_t count)
- {
- 	struct cpuhp_cpu_state *st = per_cpu_ptr(&cpuhp_state, dev->id);
-+	struct cpu *cpu_device = container_of(dev, struct cpu, dev);
- 	struct cpuhp_step *sp;
- 	int target, ret;
- 
-+	if (!cpu_device->hotpluggable)
-+		return -EINVAL;
- 	ret = kstrtoint(buf, 10, &target);
- 	if (ret)
- 		return ret;
-
+diff --git a/drivers/infiniband/ulp/rtrs/rtrs-srv.c b/drivers/infiniband/ul=
+p/rtrs/rtrs-srv.c
+index ba8bbe0d65..26657bdfe1 100644
+--- a/drivers/infiniband/ulp/rtrs/rtrs-srv.c
++++ b/drivers/infiniband/ulp/rtrs/rtrs-srv.c
+@@ -1086,6 +1086,14 @@ static void process_read(struct rtrs_srv_con *con,
+ 		pr_debug("rtrs-srv: Invalid usr_len %zu > off %u\n", usr_len, off);
+ 		return;
+ 	}
++	data_len =3D off - usr_len;
++	if (sg_cnt && le32_to_cpu(desc.len) > data_len) {
++		rtrs_err_rl(s,
++			    "Processing read request failed, descriptor length %u exceeds data =
+length %zu\n",
++			    le32_to_cpu(desc.len), data_len);
++		close_path(srv_path);
++		return;
++	}
+ 	rtrs_srv_get_ops_ids(srv_path);
+ 	rtrs_srv_update_rdma_stats(srv_path->stats, off, READ);
+ 	id =3D srv_path->ops_ids[buf_id];
+@@ -1095,7 +1103,6 @@ static void process_read(struct rtrs_srv_con *con,
+ 	id->sg_cnt	=3D sg_cnt;
+ 	id->need_inval	=3D need_inval;
+ 	id->desc	=3D desc;
+-	data_len =3D off - usr_len;
+ 	data =3D page_address(srv->chunks[buf_id]);
+ 	ret =3D ctx->ops.rdma_ev(srv->priv, id, data, data_len,
+ 			   data + data_len, usr_len);
+--=20
+2.53.0
 
 
