@@ -1,48 +1,48 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=140.207.15.114
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
 	t=1797245812;
-	b=irGngIahoKh+mPqSACdvdV9SGSSN8+8DKJtaoRfp6d/ANmlbNcF3wSfwmcAa6yaq+5S5
-	 DjG/b37D9b12A9UBaJ19wSI+o2uHUQxoGcIbUNlnSLscmAKSKiuvitGpbpfQ0PHbSWjq7
-	 7J7CnA+j5XK6Z5DKm2CqcVjjqH3sykDAs+kAD/ElLvHI9Dc7QqeAwQSQxE6jIaFxy9M5p
-	 XmRnBnSOx0ZYCOjQAxWKaIorodouXJFqfQK2y50qvreUVc9BeYPhZptigoKWwIHg0gpoU
-	 Etj3wPp2VoUKgqX0Nc0tIrFxb6Rmr+C9xGLEQQgHcbHiM14avHjDuRhkEJsEoe/ywPg==
+	b=t+dkTsCXROUIutcvfqm1twX/eEaImwhrltr9nGWxHmQWdBvHFIptfFVXaS9urDKupLl3
+	 m2Ci663uvOxEcSMjK+zZbxurn5qGzrOUTAtcr0eQw1EV8Go4RICcYh122b+Bhp3lBBk8u
+	 wWP4Rq5ViGpWkFA5isso3CcHY0lslhCtbz2i08WjEERkoqWtNozSGb//fPkBGpidhdSLh
+	 txF1ljgSee0v7qFQCTRaN51xuP3zfEU9MTCypc3hqDkC/TAhWr0yKo4gOW5mwX+myX5t/
+	 DIzSl3Ux9/BJndcDKVhHHq3L+glL4BNhXbIvp6ermLA9mSklM7lr7XzrJvDbUE8M1uQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
 	a=rsa-sha256; c=relaxed/relaxed; t=1797245812;
 	h=DMARC-Filter:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:
 	 X-Mailer:In-Reply-To:References:MIME-Version:
 	 Content-Transfer-Encoding;
-	bh=fu+fXSOvY0OK3zXsGAHxRsaBzEsTctCP+jam3BoMw20=;
-	b=z+ZnNhBs6fAIcqPSVuXIRo5MRzgiRePP1rdyHm65Ad6VrB0c/MVrF12Kpu6TAAZze8bw
-	 xdmgjaw7n2tQmaG1L41CoXhuSrvpTP+j05nBhbBQe3o2n4cPUCii7Ps8UnZ9u/ci5p6i8
-	 edIC83K1yap9A6pCU22fIptd7hRfsuz08QUbT/Uk5leT8riBrzqwxdj/+BNmUlb/A7xNg
-	 MJeADZITMIg6i9BKvSKXPyG1q+ygHR81Dkg+wBdcTHiJLBGrXjWO8+/ofaK66/A8ORI1z
-	 OsGW3FVss67JiktK3P5pgzIy8NQGhJfoa1zCtMO1f7SVQBrAylcBvnH0go5cS7WoEzg==
+	bh=mbKjKGTtTchx2BCgpqT+vmXJBuTokIUTPWQUUhB5Fjg=;
+	b=gIwQAVah/KR6eJUNwlhRWqWyTUyVid43OTdZR/DoYXmdyxtkULMxrKlbjbEQIeHFudav
+	 VWVI3KaXKNAFsxSELdC5aNNsv9iAt5i4hoJK4vluMvQbX4Ffpc/jb5EKkkSALlCPIAqag
+	 O+bqxuAHnmHnEW6P7zGiJISb6VX2naXX1S70MAf+yedZHTPO1du/avMwuN0C6ukUrCvMT
+	 fI4ZQQvUDWpUSpp4oIql/aRi+l8o/3+6tQVpHd3sbElugd1VnLYHB8v9ZC1NWwshexBCH
+	 Qn0DGw4N1X3uN0m3L+Dky8kHmDqTOu7y3hiEcALj7t/N9tEqMOMyYcGHHJTW3w+Zwqg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=cixtech.com;
 	spf=pass smtp.mailfrom=cixtech.com;
-	dkim=pass header.d=cixtech.com header.i=@cixtech.com header.a=rsa-sha256 header.s=smtp-int header.b=Q2lPqKFr;
+	dkim=pass header.d=cixtech.com header.i=@cixtech.com header.a=rsa-sha256 header.s=smtp-int header.b=hBu97LA6;
 	arc=none smtp.remote-ip=140.207.15.114
 Received: from smtp.cixtech.com (smtp.cixtech.com [140.207.15.114])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6609E606A689;
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6607C606A688;
 	Mon, 14 Dec 2026 10:56:51 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6609E606A689
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6607C606A688
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=cixtech.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=cixtech.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=cixtech.com header.i=@cixtech.com header.a=rsa-sha256 header.s=smtp-int header.b=Q2lPqKFr
+	dkim=pass (2048-bit key) header.d=cixtech.com header.i=@cixtech.com header.a=rsa-sha256 header.s=smtp-int header.b=hBu97LA6
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=cixtech.com;
 	s=smtp-int; t=1797245917;
-	bh=fu+fXSOvY0OK3zXsGAHxRsaBzEsTctCP+jam3BoMw20=;
+	bh=mbKjKGTtTchx2BCgpqT+vmXJBuTokIUTPWQUUhB5Fjg=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References:From;
-	b=Q2lPqKFrS3A1S9rUmvtvzt5pwElo5BoMzeIuaZyUOaNgo7j2BvqJKF+waEXTO2ZZB
-	 5TWa2Z0ofioJV6b/qAworfkcFu4ZWlE2fR/ErbkOXGq9AWzKRXwyrPMJor0Pvd9yf2
-	 dFijsY53NkDVGUbrAPNtUoMpYE/xl2iQfQe8U4Qj4iaFh1xbZ0Cs+J72tCeI3LrXHe
-	 3LEjUXyNT4EwGEbMZ0L+OG80TJVqYuhIBsqfSevz1lKluwOnPJBt4kUEJQJTVM1gRb
-	 ezivcDTOd05fNVSDDIHb31xq3/uRRyxTBNm6awmkL9Zkwp4Ps5hjd6PdSUt0oXJe5T
-	 B5Kalmtr6xEcA==
+	b=hBu97LA6JBkExJc19vZOwpBPkXfQGQdVsUIaeToE+Ex1N8k70cQNQWOiB5oa4oLEz
+	 A5mbBVm71+u7pJ7v3bWbHqmRfsVyf/T/MRW11Z8dqj/Yw9fJXsLTZUzIVV1+nnVdzs
+	 woItKPLdAB6wCXI8IS81yj7U/BYqVAFrq2yo9CLa+1BbDWXfLvGztXlzYE5/xjmQ/F
+	 enlNyy5VZDHfdgeporZcg5+NTZL12L5wpdU3omqgRsG9iR9XQB84D9xc2qH4EUPtzS
+	 ajH+jHKDdklUiKRmuZeY4Tk9Ar4Xp+UG+IAlXKZ9GjXU4Am+j51kXSvG9S5CT4oIgy
+	 cksc3nUJaVOtg==
 From: Jelly Jia <jelly.jia@cixtech.com>
 To: vkoul@kernel.org,
 	Frank.Li@kernel.org,
@@ -56,9 +56,9 @@ Cc: devicetree@vger.kernel.org,
 	linux-arm-kernel@lists.infradead.org,
 	linux-kernel@vger.kernel.org,
 	jelly.jia@cixtech.com
-Subject: [PATCH v8 02/15] dmaengine: arm-dma350: Fix source trigger bit
-Date: Mon, 14 Dec 2026 18:56:19 +0800
-Message-ID: <20261214105632.1938335-3-jelly.jia@cixtech.com>
+Subject: [PATCH v8 03/15] dmaengine: arm-dma350: Check DMA mask setup errors
+Date: Mon, 14 Dec 2026 18:56:20 +0800
+Message-ID: <20261214105632.1938335-4-jelly.jia@cixtech.com>
 X-Mailer: git-send-email 2.54.0
 In-Reply-To: <20261214105632.1938335-1-jelly.jia@cixtech.com>
 References: <20261214105632.1938335-1-jelly.jia@cixtech.com>
@@ -75,35 +75,34 @@ Content-Transfer-Encoding: 8bit
 
 From: Jelly Jia <Jelly.Jia@cixtech.com>
 
-CH_CTRL_USESRCTRIGIN is the source trigger enable bit in CH_CTRL and must
-use bit 25, not bit 26 which is the destination trigger enable bit
-(CH_CTRL_USEDESTRIGIN).
+The controller's address width is used to configure its DMA mask. If
+dma_set_mask_and_coherent() fails, continuing probe leaves the device
+registered with an unsupported DMA address configuration.
 
-The constant has no users yet, but enabling the source trigger input
-would silently enable the destination trigger input instead, breaking
-any transfer that waits for a peripheral request. Fix it before the
-first user arrives.
+Check the return value and fail probe before allocating DMA resources.
 
 Fixes: 5d099706449d ("dmaengine: Add Arm DMA-350 driver")
 Reviewed-by: Frank Li <Frank.Li@nxp.com>
 Signed-off-by: Jelly Jia <Jelly.Jia@cixtech.com>
 ---
- drivers/dma/arm-dma350.c | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ drivers/dma/arm-dma350.c | 4 +++-
+ 1 file changed, 3 insertions(+), 1 deletion(-)
 
 diff --git a/drivers/dma/arm-dma350.c b/drivers/dma/arm-dma350.c
-index ef305a61de36..27c19c279901 100644
+index 27c19c279901..8f1146086754 100644
 --- a/drivers/dma/arm-dma350.c
 +++ b/drivers/dma/arm-dma350.c
-@@ -63,7 +63,7 @@
+@@ -553,7 +553,9 @@ static int d350_probe(struct platform_device *pdev)
+ 	dw = 1 << FIELD_GET(DMA_CFG_DATA_WIDTH, reg);
+ 	aw = FIELD_GET(DMA_CFG_ADDR_WIDTH, reg) + 1;
  
- #define CH_CTRL			0x0c
- #define CH_CTRL_USEDESTRIGIN	BIT(26)
--#define CH_CTRL_USESRCTRIGIN	BIT(26)
-+#define CH_CTRL_USESRCTRIGIN	BIT(25)
- #define CH_CTRL_DONETYPE	GENMASK(23, 21)
- #define CH_CTRL_REGRELOADTYPE	GENMASK(20, 18)
- #define CH_CTRL_XTYPE		GENMASK(11, 9)
+-	dma_set_mask_and_coherent(dev, DMA_BIT_MASK(aw));
++	ret = dma_set_mask_and_coherent(dev, DMA_BIT_MASK(aw));
++	if (ret)
++		return dev_err_probe(dev, ret, "failed to set DMA mask\n");
+ 	coherent = device_get_dma_attr(dev) == DEV_DMA_COHERENT;
+ 
+ 	dmac = devm_kzalloc(dev, struct_size(dmac, channels, nchan), GFP_KERNEL);
 -- 
 2.54.0
 
