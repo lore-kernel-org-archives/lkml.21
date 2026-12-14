@@ -1,113 +1,100 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.47
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797236418;
-	b=IG3YbiErHqV+tZSBALpGeDJZwc+VHbMX5MdGUCsDbF2zXIxhPTOJg/Mt7dTtBsVTQ+nm
-	 SbAQzVDdjhXNvX48EU1DCX8yCXx7c4hJr8ZTYMspm4UG3hGnB97zMn7x1cj6bxt2u4r3T
-	 aiobthOMipYyuaax39BJTMllPU9ak4urR6lnVfB0t9f8lLMcOG8FYOnNptq6CgX43U6HR
-	 10ROjceoDn0T8+IHVC+dJ4xjbjsvcW17K4IgjTfdviugCKgPnLNRrQQcVTHAGA39Hh8OM
-	 omQa2UPKAztxR/y3zdFlcwxPM2TIqcZi4gZkd/pt/pEej2V9fE8pQ4eYF4E7mTtFoMQ==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797236418;
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.208.43
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1797236423;
+	b=oiYFkptfgEgpd0t12Y5HClXZXyYEe+CRjGLl9iaVhXT8yu44QRVC8Bbb/Q4hYK7briIs
+	 MAGSFFoNX+B52wICVy0/QpQdudV2jab+XWHxHUFeljvkEc6OYaQ8VEElfiGq+pFUlSQvH
+	 lAO4rX+h7i3ykxhUr5kSCiEH1RfSDBFY1TzEZzQB4yXGvtkvN8w72/Pxmplt27xOIFv8E
+	 eZAL+ClvXc/Ll1rvOqB6CgqJ7toiZLEdVevvvpszcBsDAK8Nlx6uYv/ykdioqImwpZ/sd
+	 X1UxaNzq1mr9kb0CAFXGQAJFPqABEJudmssH24y475HqMhNRmyHIFuzRbmx6QsbfKug==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797236423;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Date:From:To:Cc:Subject:Message-ID:References:MIME-Version:
-	 Content-Type:Content-Disposition:Content-Transfer-Encoding:
-	 In-Reply-To;
-	bh=Am81rvVjWIN+VmmQBAwJDld/ivE64vLDpyD6mtv8FW0=;
-	b=RpvZ137LkU0iNdv3CY/17V95lfHII0cPhpqZfOUCB18FVKs2JcApksii1OcFoksx/SWi
-	 JMmcDBP8Ga3whhN1uVseXjAyYVn5B5bjshHT2SLHnPuWw9IygSrwfjddFOBfjhx8/YDZE
-	 DBZM+b7RD5+6i+IbGO/Y7Eenyj4poE/gWcDaOYtXrjvesSDL8kif986rr6Mg8CmnbJCsa
-	 DY/L1vXqkWv71f21djE0TuHV0G4S87uiRim0N3Wp4CEebkbeoTtYh29CMSKq6iuXE3Kp7
-	 Y3rIzU4JR4QCVa6gpbb2aiJ2SqxTYa6CnWm+qBQDZuNwSCP+8H85oLA13ShcWDQRYAg==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=pereq.eu;
-	spf=pass smtp.mailfrom=cryspen.com;
-	dkim=pass header.d=pereq.eu header.i=@pereq.eu header.a=rsa-sha256 header.s=google header.b=MxJEr6C6;
-	arc=none smtp.remote-ip=209.85.128.47
-Received: from mail-wm1-f47.google.com (mail-wm1-f47.google.com [209.85.128.47])
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
+	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
+	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
+	bh=uygSItDMfysgDjknkV2EoTsnfrpuc06gtWF7hiyd6Tg=;
+	b=pVcAozYP26HMQhDdXAta5qCrv8a4YxH9JgOtI4NzjQtzgFGATFsR2kRVDaOsyiGcDa5F
+	 SGHfFGp2VBw1q49CFYYr11tTPRBE9S+9wHJdTx7g55H1y/9Q4gLiDbnfY8g7KIw7WFvxl
+	 1KVDrQPMesDNXNc75bLMJoUjDBRGhR77XwMjwPbmIW+LE98eE5So2QzlzEtC7L3o+YkDZ
+	 6XyxBq1v9j4ViiQ0AG2GULjJejNt1WatB+teaQzNUvbicjLCHDFDcxKZfVzqL/iX6cmTt
+	 7aB3xAVsTBIabJy2mf7gmSIvlSnFTUWffzySlbEZ3IHDTkHcX9vjSn+VYg0HO4TuVkQ==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Qys94Bpp;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.208.43
+Received: from mail-ed1-f43.google.com (mail-ed1-f43.google.com [209.85.208.43])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 142A2606A32F
-	for <linux-kernel@vger.kernel.org>; Mon, 14 Dec 2026 08:20:17 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 142A2606A32F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=pereq.eu
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=cryspen.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8B9FA606A32E
+	for <linux-kernel@vger.kernel.org>; Mon, 14 Dec 2026 08:20:23 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8B9FA606A32E
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=pereq.eu header.i=@pereq.eu header.a=rsa-sha256 header.s=google header.b=MxJEr6C6
-Received: by mail-wm1-f47.google.com with SMTP id 5b1f17b1804b1-4bc1c346855so37159005e9.1
-        for <linux-kernel@vger.kernel.org>; Mon, 14 Dec 2026 00:20:17 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Qys94Bpp
+Received: by mail-ed1-f43.google.com with SMTP id 4fb4d7f45d1cf-6b167ffd132so5053411a12.1
+        for <linux-kernel@vger.kernel.org>; Mon, 14 Dec 2026 00:20:23 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1797236422; cv=none;
+        d=google.com; s=arc-20260327;
+        b=fveIiKiwqx2yVMxpwemGo7cttctKs8WFnd1e9P/8x7K4HG1LUo6vU+U07qNUo2OAkE
+         Q5NlKm1hWK+Xeh+62a0ND2dHdKMItqsCbEv0RnNBZiQJcoqk4J6lkoiuUVoFsIoiR/PS
+         oQl1F9dr/rkp2KWdetCUPAURY+51tc4B1eyfsfNoNibUB+ykycDODvT2Y0qgQpl8w21/
+         QIaLm+jYsUjWd5prpEhqrDMC2g+d0g6awbafPd/0fwv8UoA+hm2DpAXI7NVGIDlgU+aY
+         6G0xPP7nFuihZYRSMWF6ojManpBwUvDiC4cRRZl67h3vV1tN6grgHcs2b+y1etq58Z5s
+         So+g==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=content-transfer-encoding:cc:to:subject:message-id:date:from
+         :in-reply-to:references:mime-version:dkim-signature;
+        bh=uygSItDMfysgDjknkV2EoTsnfrpuc06gtWF7hiyd6Tg=;
+        fh=4kFOAIZcr+kiAdj9wGLWri1myv8WqAgNuDI1S1ghaes=;
+        b=RlbkLslc9VECq624Irz8JNSKQNhN0SyYSsHz7DApuUHOUCsS8MfXMreAFUFsj8zNQp
+         ai6R0qcws1ZZ/5WzhFHVHHehWCx3nMuxfEcvXrtrkktrbmHGZk4Z/8RpszyfvGfMu358
+         9aGHG/eHwgRwTV6HEyk5bbx3FJzzKtSOxi5uKyFvcTpjI6QDB+dTcEkw9KoD8/wC+j8U
+         ibecPZs4T6vyxaHM6VHsfqV2ctcRlwqqS3RM9+6wILFiQSAsSOGH13hP3CIeygS7aKFG
+         UmUnXFo+IDu33HE5fjeNwP3j5st0aPFJ8GtBS7Bts5d1vjnq4fQVAHeHmyE0Lvg+73jU
+         beTA==;
+        darn=vger.kernel.org
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=pereq.eu; s=google; t=1797236416; x=1797841216; darn=vger.kernel.org;
-        h=in-reply-to:content-transfer-encoding:content-disposition
-         :content-type:mime-version:references:message-id:subject:cc:to:from
-         :date:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=Am81rvVjWIN+VmmQBAwJDld/ivE64vLDpyD6mtv8FW0=;
-        b=MxJEr6C6IbsGtamwFRyyP5R7j3Nq43r5514XOjxiC2H7WlluGeLJsMMhoPSXohefYQ
-         GX4BNqwrsPitQyc2qO0tnHZztVXdNIDtdsBmleau1o1B37nkL568e+140iUg++XRCxlF
-         8K1qybk9xadMW6DUV6Zk/Adz7KVdgTNijso9nrofOjf+CwuGM4YEM9gZsHEYF9N2yFOi
-         11wKQsXl0yOD+AAMPYANxeYOqZnTmK9lpz76bUUqC/IJdkNDxFCamGgAbqJ1FT2p5fdL
-         MEJ72VAWvDA7GGmw8qvhmU+HPSAFpzMhzzxhznd5NCby4UYRGLXWNFZtypIynEPL/s5w
-         MMJw==
+        d=gmail.com; s=20260707; t=1797236422; x=1797841222; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=uygSItDMfysgDjknkV2EoTsnfrpuc06gtWF7hiyd6Tg=;
+        b=Qys94BppGEMmP87CgjjSM28ulGw1j/j7X5eQmbNmhemFNm4XdAXfcMvg6NYa2ZFHBJ
+         DLHV/1lb3zE2GFaHxbnowZHS3Zg0f6NeP98WOJCrxpRjp9HrXMIOTplAeCbgjUihYXoC
+         cYjheiJRYiDDsaFkn7oTEtlV99x0hODOxT0Tqcg7ENPTooIiKxP9rf8fMwdjk7gshKEy
+         ezBiq+xnUmpC7L1b5i2slnlscx+nxy2eSEaHZDVSsyXvVGZkTZFueLDYDY+vYdMpatua
+         e1RQ+RGVgpxEo3TMUMMGxGSFiU8NsQw3z9k4I4j6JhnCf3BF2LbvheXP0l6JmRIAwFh3
+         amfw==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797236416; x=1797841216;
-        h=in-reply-to:content-transfer-encoding:content-disposition
-         :content-type:mime-version:references:message-id:subject:cc:to:from
-         :date:x-gm-gg:x-gm-message-state:from:to:cc:subject:date:message-id
-         :reply-to:content-type;
-        bh=Am81rvVjWIN+VmmQBAwJDld/ivE64vLDpyD6mtv8FW0=;
-        b=EiuuD/a/FDdCkz2joGdPbfcbjNQK6b86vATdYdiTGIt1WeHT1ccb2W2ldcWJZ1lYv6
-         cWeMEq+33LaXb8agjCRDz/BQyA1SZHJq3PBMj+ERzzNFI0b/iq/cOhsrn42EXph3P4UH
-         D5UPeV1JhBKLktITcOYXhJ5sBZdv0FDEK6buk4zAJt6EJ3+Yoqt0LX8av4N0/4Fw5SUl
-         zGMrJN8UFhofSDuj2t21Cf3dc1Hs8uBhmxyZPp0a6ZVxHg+Od2xmolU23na1tj4rQEht
-         3xUovaIv8ypughwkEHen0i3vCczSgIQBpryHeZhODSUlcwEorTOfe46lJPjGAJUAuqJ+
-         5HMA==
-X-Forwarded-Encrypted: i=1; AL+hErELinw4Copg1Gjk1rNFq79a+5CHW66eAsMSJUG1psyrRRiLFiR0UJQT2wjGROlrIAIies4wJj8OwVbTd0U=@vger.kernel.org
-X-Gm-Message-State: APuU4Z9H4CEFuwhuvK3VWcncLFIhEJGG3npEUCY1hwu6xqxc57nh+gVS
-	qQdl4JQpnUM2ihNeUfZeP1iDU1cIj+Q0tTFF7c0e3c+IQkCl3VcfEaxF53QfmuL23Mo=
-X-Gm-Gg: AZFdTZeAGg5lQpR2Kfi4UX/QkQ35hdshlL+kcmnEoqZHMGvjPkHtxxiu0h1b/8/S8Hj
-	bK3e3ZfLP9BPIcZgSE6he3P4DWgfQzDvsBiyo+7hgFhysVHppRd4Vq0N3q52Pj0l/41yraXlYFo
-	jehqMHS5qfbeqJDZ2C7lLAtPUxlVBYvkRxERn6Fv+vTKaIbvXTNvRo8ozNHInqGknVSDfLx1f/Z
-	7qDIykHzZzf9kD3RwSVDvzwDsk4sXoaCMai+gYFarvSHM0lc8T3VLo/kCkOGHHEudSU/K1yaNXs
-	tO1kqVrgAkaTMluoLK9ecgtAVL8NoHIxm/GREUX1u6SSgksShLtHTlVUzzhHa5mO3jNImN8MAvc
-	0llkU8Y3f1Bv8RfNV7ylNr9qVDOUbwBokcVw8CagAsbWlxzKL5Sx97P5vboL3y9XY/zThsb61Wz
-	oamRb5b+slXhdmc+VgUrnV9WtAga2/Ej5vAeE7VnPjSBlJeKJmOyuxkQ22jeaFzmmKBpmw8tpnn
-	pPmcJMEtjEpMQ5xroX1XQtiBlQXVitEHpEL4LvxSx78sjIWMzQf5xe+pzKbD9/XwIoDvuWXT0bA
-	ESE6img0NqLL78B0qxQv
-X-Received: by 2002:a05:600c:83c5:b0:4bc:8888:bf00 with SMTP id 5b1f17b1804b1-4bc88d50b1dmr69130935e9.24.1797236416275;
-        Mon, 14 Dec 2026 00:20:16 -0800 (PST)
-Received: from localhost ([2c0f:3d00:6be:8900:2be5:31ba:2a22:f6a6])
-        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bc2a4960absm340366405e9.8.2026.12.14.00.20.14
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Mon, 14 Dec 2026 00:20:15 -0800 (PST)
-Date: Mon, 14 Dec 2026 11:20:12 +0300
-From: Dan Carpenter <dan@pereq.eu>
-To: Marc Zyngier <maz@kernel.org>
-Cc: Oliver Upton <oupton@kernel.org>, Fuad Tabba <fuad.tabba@linux.dev>,
-	Joey Gouly <joey.gouly@arm.com>,
-	Steffen Eiden <seiden@linux.ibm.com>,
-	Suzuki K Poulose <suzuki.poulose@arm.com>,
-	Zenghui Yu <yuzenghui@huawei.com>,
-	Catalin Marinas <catalin.marinas@arm.com>,
-	Will Deacon <will@kernel.org>, Mark Rutland <mark.rutland@arm.com>,
-	Marcelo Tosatti <mtosatti@redhat.com>,
-	Rusty Russell <rusty@rustcorp.com.au>,
-	James Morse <james.morse@arm.com>,
-	Eric Auger <eric.auger@redhat.com>,
-	Sebastian Ott <sebott@redhat.com>,
-	Paolo Bonzini <pbonzini@redhat.com>,
-	Sean Christopherson <seanjc@google.com>,
-	Shuah Khan <shuah@kernel.org>, Karthik Bhargavan <karthik@pereq.eu>,
-	=?iso-8859-1?Q?Cl=E9ment?= Blaudeau <clement@cryspen.com>,
-	linux-arm-kernel@lists.infradead.org, kvmarm@lists.linux.dev,
-	linux-kernel@vger.kernel.org, kvm@vger.kernel.org,
-	linux-kselftest@vger.kernel.org, stable@vger.kernel.org
-Subject: Re: [PATCH v4 4/9] KVM: arm64: Discard a pending SError when
- resetting a vcpu
-Message-ID: <ax-mvMly54-SVYQ_@stanley.mountain>
-References: <20261204-double_exception_v4-v4-0-523921511673@pereq.eu>
- <20261204-double_exception_v4-v4-4-523921511673@pereq.eu>
- <86ld62wre6.wl-maz@kernel.org>
+        d=1e100.net; s=20260707; t=1797236422; x=1797841222;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=uygSItDMfysgDjknkV2EoTsnfrpuc06gtWF7hiyd6Tg=;
+        b=wGsRiX9P2ZGs74PFborwMbPMXcKZdTff2G9pJrqby08NwttuL58m1TDos0uqkTzE+o
+         7pabiCDHJGl24iY3Tvhp9XZZaIrbdJGYibsZT2tQjS2ZGsVqStzgKVQL9+KnoZtw+WDG
+         LHPNkI10jjx1EGfLXfLxuiEL+ef12jKSqJVrLquWIEHp2KUmfLAoFAvsdzYda+H2SAzt
+         mp+2Z3zVArC7VB4qVFkJCkTskJTrzTt7+iqWk6iz+1K/qRoicZL2BTz1JUVMv8HL+ogM
+         u1SfpCVuWVixerp8LnBWuvujsbwvUPwwnHFfgLs8iHF5zfy9JxrCHbdKMEKI4QOkq15C
+         HHog==
+X-Forwarded-Encrypted: i=1; AL+hErFkK981YkPNE93kv8XJUQ4/AZxpJpDEde020q/P7Ai4BWNiu6mNcm+tRaWnOJ9FNKkjyY5HPz39TZ0a1N4=@vger.kernel.org
+X-Gm-Message-State: APuU4Z91PyniOMdUUhCkeYTRuNOrUK/wzh93rki4T/VRXlf/NSpwipBv
+	Sb52NUpXVYSJV15G3fhAv2jGgz6RForzY6Kf+19Ns26DpvVpZ4t5FSMoHcric3jEuD8YHD/cT7Z
+	RoEo4IYW6byARgAPJZe6b8yQDv4mOArwNIdnY
+X-Gm-Gg: AZFdTZci8bJMC7+w7jha2LW5i/fzeyULUZUd7v2WmeTJ/3nKSB/dUq963KZ2AfKTkkA
+	ZwhAkLLZ8O23C9lG76iAYbaa4d8co5Cicng4zmC7s67oMeQNbiWyGbj+yPY7Z4XGrKPDHidvGPe
+	Q2EiZ+qiwQCuDo/rRt9uFUb+PIgQucNJKbligtPkXHP6LrgA11x298seaXKLS5IY6W6wMAcwAHZ
+	VagvCTluQba/N5xn5WHwvbLh6QkzkYmsVS45F5jsLyWsoaLvQo9QD0eXLZsY4hUTdxXhWR+vG8F
+	6MWgd3o6EyNuDfeVNQza99qMjOwZF70SnhT7K4csKMRx4iQM1+NPFcaNTk2pffbfbzzYmJfN0/y
+	7i+TwvUwed6GNIoDiFfIHpsIfp1QQX7TSWKEcZyajbOZblKmHnkQTdLBOoC0btEI3tFWxGQ==
+X-Received: by 2002:a17:907:2d29:b0:c51:5f6:cf70 with SMTP id
+ a640c23a62f3a-c55ed8d892bmr406931966b.1.1797236421798; Mon, 14 Dec 2026
+ 00:20:21 -0800 (PST)
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -117,90 +104,139 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
-Content-Disposition: inline
-Content-Transfer-Encoding: 8bit
-In-Reply-To: <86ld62wre6.wl-maz@kernel.org>
+References: <20261213-marvel-pal-rendezvous-fix-v2-0-3d848b6ea719@gmail.com> <20261213-marvel-pal-rendezvous-fix-v2-1-3d848b6ea719@gmail.com>
+In-Reply-To: <20261213-marvel-pal-rendezvous-fix-v2-1-3d848b6ea719@gmail.com>
+From: Magnus Lindholm <linmag7@gmail.com>
+Date: Mon, 14 Dec 2026 09:20:10 +0100
+X-Gm-Features: Aa3M54pmFdceLBPclCUg_6wMn_uOg4DxcKz9xzfx2rXMYEhmTYLhI25bBt1F_sM
+Message-ID: <CA+=Fv5SUVjsUo2BSbJOGzW05kwgzwT__wEgSCE9xzF=H1GFtsA@mail.gmail.com>
+Subject: Re: [PATCH v2 1/2] alpha: marvel: clear the console CPU rendezvous flag
+To: Matt Turner <mattst88@gmail.com>
+Cc: Richard Henderson <richard.henderson@linaro.org>, linux-alpha@vger.kernel.org, 
+	linux-kernel@vger.kernel.org, linux-doc@vger.kernel.org
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
 
-On Sun, Dec 06, 2026 at 12:00:17PM +0000, Marc Zyngier wrote:
-> On Fri, 04 Dec 2026 08:48:08 +0000,
-> Dan Carpenter <dan@pereq.eu> wrote:
-> > 
-> > Resetting a vcpu with the KVM_ARM_VCPU_INIT ioctl keeps a pending
-> > SError.  We used to rely on vcpu_reset_hcr() to clear the SError but
-> > commit f1ff3fc5209a ("KVM: arm64: unify code to prepare traps") changed
-> > it to only reset HCR_EL2 before the vcpu's very first KVM_RUN.
-> > 
-> > If we reboot a guest while there is a pending SError then KVM delivers
-> > it to the freshly booted guest.
-> > 
-> > Clear HCR_EL2.VSE in kvm_reset_vcpu().
-> > 
-> > Fixes: f1ff3fc5209a ("KVM: arm64: unify code to prepare traps")
-> > Cc: stable@vger.kernel.org
-> > Reviewed-by: Steffen Eiden <seiden@linux.ibm.com>
-> > Signed-off-by: Dan Carpenter <dan@pereq.eu>
-> > ---
-> > v4: no change
-> > v3: no change
-> > v2: new patch
-> > ---
-> >  arch/arm64/kvm/reset.c | 3 +++
-> >  1 file changed, 3 insertions(+)
-> > 
-> > diff --git a/arch/arm64/kvm/reset.c b/arch/arm64/kvm/reset.c
-> > index 26081d273408..4b1917b48edc 100644
-> > --- a/arch/arm64/kvm/reset.c
-> > +++ b/arch/arm64/kvm/reset.c
-> > @@ -204,6 +204,9 @@ void kvm_reset_vcpu(struct kvm_vcpu *vcpu)
-> >  	/* Reset system registers */
-> >  	kvm_reset_sys_regs(vcpu);
-> >  
-> > +	/* Discard a pending SError */
-> > +	vcpu->arch.hcr_el2 &= ~HCR_EL2_VSE;
-> > +
-> 
-> It isn't obvious to me why that should be the case.  SError can be
-> level-triggered (see R_KTWMT), and therefore keeps being asserted.
-> I also don't see a requirement in the architecture for an SError to go
-> away, even if it is edge-triggered (as it would when it comes to the
-> memory subsystem).
-> 
+Hi Matt,
 
-This patch is not based on testing, it's just that I was looking at what
-should be cleared and took a maximalist approach.  The specs say this is
-implementation defined in:
-https://documentation-service.arm.com/static/6abbf41c6db85c5e6614c06a
 
-R_KTWMT
-  When any of the following apply, an SError exception behaves like an
-  edge-triggered interrupt:
+On Mon, Dec 14, 2026 at 2:28=E2=80=AFAM Matt Turner <mattst88@gmail.com> wr=
+ote:
+>
+> The SRM console leaves a CPU rendezvous flag set in its shared area at
+> physical 0x140 when it boots the OS. While it is set, the UNIX PALcode's
+> interval timer handler checks it every 128 ticks: the primary CPU (the
+> one named at physical 0x100) sends RBOX_INT<23> to the other CPUs in the
+> console's bitmap, and every other CPU acknowledges RBOX_INT<23> and then
+> spins in PALcode until RBOX_INT<22> (HALT) or <23> is set again.
+>
+> So a secondary CPU stops at an arbitrary instruction on its own 128th
+> tick, until the primary's 128th tick releases it. On an ES47 the two
+> ticks are about 1 ms apart, once every 129 ms. If the primary is
+> meanwhile spinning with interrupts disabled on something the parked CPU
+> holds, it never takes that tick and both CPUs hang for good. The parked
+> CPU ignores the CMM's HALT, no machine check is logged, and the CMM
+> eventually reports "EV7 n ... needs to be reset". A parent reaping
+> CLONE_VM children with wait4() on both CPUs of an ES47 reliably gets
+> there: one CPU parks inside wait4's tasklist_lock read section while the
+> other spins in write_lock_irq(&tasklist_lock) from release_task(),
+> exit_notify() or copy_process().
+>
+> The console's show_version() sets the flag during power-on
+> initialization to
+>
+>         !!(vg_controllers || mc_controllers || datafire_found)
+>
+> that is, when it found a graphics controller, a Memory Channel adapter
+> or a Digi DataFire SYNC 2000 card (PCI IDs 114f:0021 and 114f:0022).
+> There is no test of the OS type, and machines without one of those
+> devices never have the flag set. The ES47 used here has a Radeon 7500 on
+> AGP (1002:5157, subsystem 1002:013a), which the console's probe table
+> counts in vg_controllers.
+>
+> Clear the flag from marvel_init_arch(), before the interval timer
+> starts. No CPU can be parked yet, so there is nothing to release. Only
+> SMP kernels need it.
+>
+> The console computes the flag only during power-on initialization, so
+> once it has been cleared, halting to SRM and booting again starts both
+> CPUs with it still clear.
+>
+> With the flag cleared this way, an ES47 ran the workload above for 30
+> minutes on both CPUs. Without it, the same machine hangs within about
+> 30 seconds, and writing 1 back to 0x140 on a running machine wedges it
+> again.
+>
+> Signed-off-by: Matt Turner <mattst88@gmail.com>
+> ---
+>  arch/alpha/kernel/core_marvel.c | 35 +++++++++++++++++++++++++++++++++++
+>  1 file changed, 35 insertions(+)
+>
+> diff --git a/arch/alpha/kernel/core_marvel.c b/arch/alpha/kernel/core_mar=
+vel.c
+> index d2e1e45cdf1e..f534de843bb6 100644
+> --- a/arch/alpha/kernel/core_marvel.c
+> +++ b/arch/alpha/kernel/core_marvel.c
+> @@ -444,11 +444,46 @@ marvel_specify_io7(char *str)
+>  }
+>  __setup("io7=3D", marvel_specify_io7);
+>
+> +/*
+> + * The console leaves a CPU rendezvous flag at offset 0x140 in its share=
+d
+> + * area. While it is set, the PALcode parks every secondary CPU at an
+> + * arbitrary instruction on its 128th interval-timer tick, until the pri=
+mary's
+> + * own 128th tick. Clear it before the timer starts, when no CPU can be =
+parked
+> + * yet.
+> + *
+> + * The PALcode finds the area through a base address at offset 0x1a8 of =
+its
+> + * per-CPU scratch area, which Linux cannot read. The UNIX PALcode never
+> + * writes that slot, so the console sets it. Console V7.3 on an ES47 set=
+s it
+> + * to 0, so the area starts at physical 0, and the other fields read the=
+re
+> + * (the primary CPU ID at 0x100, the CPU bitmap offset at 0x130) agree.
+> + */
+> +#define MARVEL_CONSOLE_RENDEZVOUS      0x140UL
+> +
+> +static void __init
+> +marvel_clear_console_rendezvous(void)
+> +{
+> +       unsigned long *flag =3D phys_to_virt(MARVEL_CONSOLE_RENDEZVOUS);
+> +       unsigned long old;
+> +
+> +       if (!IS_ENABLED(CONFIG_SMP))
+> +               return;
+> +
+> +       old =3D READ_ONCE(*flag);
+> +       if (!old)
+> +               return;
+> +
+> +       pr_info("marvel: clearing console CPU rendezvous flag (%lx)\n", o=
+ld);
+> +       WRITE_ONCE(*flag, 0);
+> +       mb();   /* the store reaches memory before the timer starts */
+> +}
+> +
+>  void __init
+>  marvel_init_arch(void)
+>  {
+>         struct io7 *io7;
+>
+> +       marvel_clear_console_rendezvous();
+> +
+>         /* With multiple PCI busses, we play with I/O as physical addrs. =
+ */
+>         ioport_resource.end =3D ~0UL;
+>
+>
+> --
+> 2.56.1
+>
 
-  • The SError exception is due to an External abort generated by the
-    memory system that is taken asynchronously.
-  • FEAT_DoubleFault is implemented.
+Thanks for the update, for this patch:
 
-  Otherwise, it is IMPLEMENTATION DEFINED whether the SError exception
-  behaves like an edge-triggered interrupt or a level-sensitive interrupt.
-  This might vary according to the source of the SError exception.
-
-So we could implement it either way.  But I feel like clearing the SError
-makes more sense, otherwise eventually we'll want to add a new way to
-clear them between runs.  For example, there are ways that a guest could
-trigger a crash on the next guest boot on the vcpu which could be
-annoying.
-
-[ AI wrote this paragraph ]  Or imagine we have flaky RAM.  A write from
-the guest fails asynchronously while the guest has SErrors masked.  The
-host takes the SError and KVM passes it on to the guest as a virtual
-SError, but the flaky RAM took down the VM.  We reboot the VM but it has
-to reboot again to clear the SError.
-
-The only downside of clearing the SErrors is that if we have a device
-which is continuously failing then maybe we'd want to keep that.  But
-in that situation, hopefully, the device would trigger a new SError for
-the new boot.
-
-regards,
-dan carpenter
-
+Reviewed-by: Magnus Lindholm <linmag7@gmail.com>
