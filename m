@@ -1,49 +1,47 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=213.95.11.211
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797232825;
-	b=wQBMW52w4eEVSiVwYiaMadp0qS0925jVKza1BmsB7eUknEQHBgLbMpQiNK8msr7IygMv
-	 Fz4ZZD6cohgvcuo1MiKnaTswLBLZRqSB1fNt/C5YbfHYKDZg3TWC9npA6ciV5dG3uidpv
-	 oT7CA4Awbis7y6/6VhIhy5/bEgakAEtzEf/U3XFQmULK9CRmWceXpE6/GoMaFT05amQNT
-	 b4js0MyE0YsbFBjN2gw2eYEQnugBzBeA4gwN2jlWQTDePq1ukr4uXi3dDeauFi7Qyg/2g
-	 DfhFgA09/M+AbICHIQzkhSMsAaAT2BOlwQALCt558kHNWpbDabUdxqmf6SElzgPOocQ==
+	t=1797232897;
+	b=xEfHbVvwinogokT1pqallXCgYUJjR2crPJmlZHvNbqgCQWtMl2iQCb3rTjvljJOyHK4o
+	 65ChvXUoPq5p6CAbHQkuUhhF/gbOlsoZD9UpnpRCfyJyDOSx/vIby9Vjz808R7bkuZSP9
+	 Ffs0Q5bc3Ff0wus/gSPgSxL+atF99eZdOYilt6KhK5pNozGhhHuTWdkS3NDCyXsvWHzgm
+	 ybzrzqIhX/3Xex7doGLzejk6FhLcsnW+zgU5ynzdcSSxd6e+wsWgvfy0hQKQOHI23Psvd
+	 +51WHmDTNLXt/ZnZwHS5FoY2Xic+BnrK56zpsK1HHFQtbszgiYahbppqxpydzNXVeHw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797232825;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=LjNY05qQXwiw1+ACqDpVTC/Q+nM+Bsd9cmrvLGeywzU=;
-	b=J7GxSn+cCAqoQBagNSWKwddlSWSa1csGlOYBEdiPkpXhRAkS4eGfQ3OeFh24T9K7Rq+g
-	 FyL2WuNKuX2Bd/0EUVGKJWZVs7k6QjPm39jR9j8W3kI9Ujho6IjRYBtR77RRUWkeDqF47
-	 juP8n5E7mMz9Y1CEpB+nY8KO28U4wpXD6LP1gOTfbk9gt+So9KnVBbDGl44x0LkfKgIFA
-	 ShA6fLFEI+Vdjf/07vh2nwhP1GalKnSRE1V/PokSo/fX2HnO6PvNiv4dvPh9R7QyowsFB
-	 NGRLwoWruyL9eaHODqYMDymeNe4oCKWuw8cR/0M+NQPBM+wI9+O3S7Md3LzrOCCGpwg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797232897;
+	h=DMARC-Filter:Received:Date:From:To:Cc:Subject:Message-ID:References:
+	 MIME-Version:Content-Type:Content-Disposition:In-Reply-To:User-Agent;
+	bh=qgoKVfdIK1TOtE8x9lHumffJny4Cy46OmyoeApSFbdg=;
+	b=VUQwnu2fy4PHrL1fX53q07NI8awV2pem76TCnMWHBYhu6CNrjmnhiWCJqydfTtzoCod3
+	 g3UEO9pgFLehCaumBZBRwiLl950+LkYFaDQYGoP3z4+/TFUpZUJmX63twqhmv/ZmmEbxp
+	 rq1pQnUgZ4SeRNdzPdvb0MM2bda12RhzUNM6t9q0X8JfQI76F6it3PqHSPOULxHujeYxq
+	 DU8t+TaXrD5aVRYXTx0SWi0GgZR1pBpMbi3U3yZBjpopYe/RirRBN1y1OetanCWBynPLt
+	 Xq/de0OdMM42Tr83ffRb6i9cfJzPEaUhrFnSn33xdEh/nIu8ltzCu+b+chSNiJmSMXA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=knfPwZzw;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=lst.de;
+	spf=pass smtp.mailfrom=lst.de;
+	arc=none smtp.remote-ip=213.95.11.211
+Received: from verein.lst.de (verein.lst.de [213.95.11.211])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6730A606A31D;
-	Mon, 14 Dec 2026 07:20:25 +0000 (UTC)
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=knfPwZzw
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 5E0831F00936;
-	Mon, 14 Dec 2026 07:20:24 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1797232825;
-	bh=LjNY05qQXwiw1+ACqDpVTC/Q+nM+Bsd9cmrvLGeywzU=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=knfPwZzwrGRijUfsC8oIKtQJhbNqJSpbpCmUrUil0ByA5wWJSaLb6+5Q2kkXcUVen
-	 nmmvBfkgK7Ho/V0qmWDCPapy+j6LlMnvfuANmbYbwlJOSqAvSZRDhwgFP0Q17VploZ
-	 CZB+gaDtzGwLL4U8pdDHyODUDa7eXsOvpFXIblJU=
-Date: Mon, 14 Dec 2026 08:19:11 +0100
-From: Greg KH <gregkh@linuxfoundation.org>
-To: "Gali, Devendar" <devegali@amd.com>
-Cc: arnd@arndb.de, linux-kernel@vger.kernel.org, linux-pci@vger.kernel.org
-Subject: Re: [RFC] misc: PCIe driver applying a DT overlay for AMD FPGA PCIe
- endpoints
-Message-ID: <2026121448-overfull-singing-38ba@gregkh>
-References: <543323c8-a9cd-4fc1-a714-c99a9c3899d5@amd.com>
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A89E3606A31D;
+	Mon, 14 Dec 2026 07:21:36 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A89E3606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=lst.de
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=lst.de
+Received: by verein.lst.de (Postfix, from userid 2407)
+	id 0E0A768CFE; Mon, 14 Dec 2026 08:21:32 +0100 (CET)
+Date: Mon, 14 Dec 2026 08:21:31 +0100
+From: Christoph Hellwig <hch@lst.de>
+To: David Matlack <dmatlack@google.com>
+Cc: Jens Axboe <axboe@kernel.dk>, Christoph Hellwig <hch@lst.de>,
+	Alex Williamson <alex@shazbot.org>, Josh Hilke <jrhilke@google.com>,
+	Keith Busch <kbusch@kernel.org>, Sagi Grimberg <sagi@grimberg.me>,
+	linux-nvme@lists.infradead.org, kvm@vger.kernel.org,
+	linux-kselftest@vger.kernel.org, linux-doc@vger.kernel.org,
+	linux-kernel@vger.kernel.org
+Subject: Re: [PATCH v2] vfio: selftests: Add NVMe driver
+Message-ID: <20261214072131.GA8257@lst.de>
+References: <20261204015203.318020-1-jrhilke@google.com> <20261204082456.GA17602@lst.de> <20261204091115.6a24dd76@shazbot.org> <20261211161142.GA26447@lst.de> <DNI4AKYE1PJ0.31TGFTR8ZY1E0@google.com> <1d84211d-e593-4e2a-9c46-6241ae889c48@kernel.dk> <DNI4ZZ9P0FC7.1U8ED3BZ4FCMD@google.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -55,52 +53,15 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-In-Reply-To: <543323c8-a9cd-4fc1-a714-c99a9c3899d5@amd.com>
+In-Reply-To: <DNI4ZZ9P0FC7.1U8ED3BZ4FCMD@google.com>
+User-Agent: Mutt/1.5.17 (2007-11-01)
 
-On Mon, Dec 14, 2026 at 12:03:22PM +0530, Gali, Devendar wrote:
-> Hi all,
-> 
-> I would like early feedback on the design of a new PCIe driver before I send
-> patches. The code is ready, but I would rather settle the architecture first
-> than iterate on a patch set built on a model you may not accept.
+On Fri, Dec 11, 2026 at 11:06:17AM -0800, David Matlack wrote:
+> NVMe is a standard PCIe device that is present on almost every modern
+> server across Intel, AMD, and ARM64, and supports both DMA and MSI-X.
+> Without it, most bare-metal machines, especially AMD and ARM64 hosts
+> without Mellanox NICs or NV GPUs, simply can't run vfio_pci_driver_test
+> or KVM's irq_test at all.
 
-For kernel code, we want to see stuff that works first, as that way you
-have created something that actually solves your problem, without
-wasting all of our time debating design.
+The kernel tree is still not the right place for this.
 
-If you really want to debate design before sending code, then work with
-your coworkers at your company, as that's all of your job to do this
-thing, not us, right?  Why trust us, who don't care if you have a driver
-for your hardware at all, to take the time out of reviewing the 2000+
-patches we get a day to work on design for a device we will never
-actually use on our own?
-
-Not trying to be snide here at all, but really, do a first pass of what
-you think will work here, get your coworkers to review and test it, and
-then send it for review by the community.  This is nothing new, you all
-have been doing this for decades.
-
-One tiny comment though:
-
-> a. Allocates MSI-X vectors (up to 32) and exposes them as a
->      linear IRQ domain, so overlay children can use it as interrupt- parent.
-> b. Gets a device tree overlay (DTBO) and applies it with
->      of_overlay_fdt_apply() to the endpoint's PCIe OF node. In order of
->      preference, it comes from:
->        - an xz-compressed DTBO in BAR1 (a BRAM in the FPGA),
->        - an uncompressed DTBO in BAR1,
->        - a reference DTBO embedded in the module (fallback only).
-
-Why in the world does a PCI device need a device tree?  That's not how
-PCI works.  Yes, you are a fpga device that can be "anything", but
-really, this is odd.
-
-> d. Calls of_platform_default_populate() so the children bind to their
->      existing drivers.
-
-platform devices can not be on dynamic busses.  Full-stop.  Please do
-this right by using the aux-bus.
-
-thanks,
-
-greg k-h
