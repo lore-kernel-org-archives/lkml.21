@@ -1,63 +1,47 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=198.137.202.133
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797238254;
-	b=vr1sr0vgx81pJ4VC3OcXWv9vRNHKYSmh7HWqyhVsf2WJuDc7rqo/BsxT1G+AVD+UJpgp
-	 BXbZzKRS19BP1HKVaCiAqbzmRTBmqnxGKoU2luDkFUW9tamff7yGm8o1/xqZ0IaH2SWJr
-	 7rUFNBEhlw+2fertIN2wVlTeuJSL9tAVm5za0B8yOPg+8W0MK6Zwt1zlvHWt4PMXM/j6l
-	 UKXvX5/o5IG6CUBuqA5KKBNiPDYwU7qtcH5hjJbHvsB63rYO2/kpRisBStqxAN7wOC/Xf
-	 AloHcEB4NsZMU07uewrxXTr6aUgWIghs8odJwqpWOux9kwyg6QqHoE83SGwF3W5mVjA==
+	t=1797238265;
+	b=Raa+3M85t1aB9j8sLl8ZtAH7ZdQKsrvSQ/O8kilRbXlZMtuxjdqaSby90nQFlo0MJvXm
+	 j6NB8DlebKRpNWF+9dCgaU4Aqwzlyr3rITpIzAaAMW0i2JGhj/5mHjZdVtDOA5LQ+0H1T
+	 1wclR2Au7RLxZ49Gx4oRrcKBzW286DVVnfxPGWk320L5QUtuE/pNCAuizXwjSk6kaT+0C
+	 lDSh0GAQy+IXzvJfUOKCa4LxcWIrit/wEFCwP/0hlE1vpqtrG3e4UA91SxO4MVaZfYWSS
+	 xrjtPMoAR6SbbNrmWnnHtt0UwQYwqQcW7XYinquQlqOUq3NjcmBr6fVuybU4j24YzQA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797238254;
-	h=DMARC-Filter:DKIM-Signature:Received:Date:From:To:Cc:Subject:
-	 Message-ID:References:MIME-Version:Content-Type:Content-Disposition:
-	 In-Reply-To:X-SRS-Rewrite;
-	bh=ydQMPDfJ6BJvDEel/V+Z+RNviVZqYJvqyVcowj9S03g=;
-	b=N2+QNWn0dZYb0/eIlT1CNLhy3ruYjhtClk7pUDdLKdD3RvDJUH8yXw/rRfi8AMGdOLts
-	 uTLdSzttHOQBAWMHMCKP1sVHepJ+Ff1jmaOXWWQdiNM3arf99hQH+pSTZc1GhJVzIEzt9
-	 jDKojMTWVI+EdToZkcQ3Ylryo0oYx9x41Vgd7+RshcwJVhmJtowEBWih8SHWbUh5LH0ji
-	 8BhIJihcUz1a7y5OCTGyc2ufeY6JHi/7Y7etAZ1YmXKcXhCMLQ1J2hi2JLA7naCgYyrPu
-	 cpkEFXLFAKLhbHDifSUMptSrXwxThj3W3ZkIo8R4E8UzicfJCVV1AqTPrQS/nPHMdSg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797238265;
+	h=Received:DKIM-Signature:Message-ID:Date:MIME-Version:User-Agent:
+	 Subject:To:Cc:References:From:Content-Language:Autocrypt:In-Reply-To:
+	 Content-Type:Content-Transfer-Encoding;
+	bh=1vir9uL5znIMHl/J18GlQjFom5RXM38c5v8ojQ1okL0=;
+	b=zdz8VWfX5t6uJ5qlGHSxcJ7Mzw6HBjCXz/MJA4xERx2F1y8sYUI1fZtNT1+zWvDUPNUt
+	 IH/GVHv5/1vF5O9jSPe3bDXYnoscmpZmi4t8yjeX1aQTFhYxuZKiuYwheEIWPEI82JKq1
+	 frRRSNorelll2jsy549QUP6JgCKeHIZrX2TKVZPJ5JLyOtcGsD3AK4uTkg3l49+anj2If
+	 84e2LPv99PFhphGBsnoiKfcnm2d8pYhcJ0ojjCKboJtrBHZuDS8Hmav9cuy3PYXoeMLvJ
+	 OBjVMk6tm0BumMT0kPjtdfmk2Baqzx9IAULTUJs76sIQbfcuG015AoVqYBBdt578duQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=infradead.org;
-	spf=pass smtp.mailfrom=bombadil.srs.infradead.org;
-	dkim=pass header.d=infradead.org header.i=@infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=L82sInIO;
-	arc=none smtp.remote-ip=198.137.202.133
-Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=DLrmBIvc;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0F096606A31D;
-	Mon, 14 Dec 2026 08:50:53 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0F096606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=infradead.org
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=bombadil.srs.infradead.org
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8D18C606A31D
+	for <linux-kernel@vger.kernel.org>; Mon, 14 Dec 2026 08:51:05 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=infradead.org header.i=@infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=L82sInIO
-DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
-	d=infradead.org; s=bombadil.20210309; h=In-Reply-To:Content-Type:MIME-Version
-	:References:Message-ID:Subject:Cc:To:From:Date:Sender:Reply-To:
-	Content-Transfer-Encoding:Content-ID:Content-Description;
-	bh=ydQMPDfJ6BJvDEel/V+Z+RNviVZqYJvqyVcowj9S03g=; b=L82sInIO2RR1kZRM7UNLpFdqwI
-	HAONnKEd8tHWr0q0I6cGvdVdk/qKxn6QKUANewFQq7Jd6iksTkCwKwgqlBDCrby9Z1kyJbshF7x8/
-	aNJjHd3Y7tSgirliWseRdu+tBOrkKdcdb10Az2In0r5j6s6krusb11KZJZhrVS5xjvu7JtsciT3TQ
-	5L9huGn+RESPi0UvGoL5vad4BUn/VISkHxOvwuqqUnFXkuxSWA4J8x1I1jFElbYo5vlovXNOxtCJ7
-	qSqpBMUAvE4G7VCIvrzOSegA16XvdD+JrvfwAnnYL6QE9KurOEax97I+dSfEmN1SdXypxiGQLAAME
-	2rXR7DqQ==;
-Received: from hch by bombadil.infradead.org with local (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xd1ll-00000006lTi-1vSC;
-	Mon, 14 Dec 2026 08:50:53 +0000
-Date: Mon, 14 Dec 2026 00:50:53 -0800
-From: Christoph Hellwig <hch@infradead.org>
-To: Eric Biggers <ebiggers@kernel.org>
-Cc: Andrew Morton <akpm@linux-foundation.org>,
-	Mimi Zohar <zohar@linux.ibm.com>,
-	Roberto Sassu <roberto.sassu@huawei.com>,
-	Dmitry Kasatkin <dmitry.kasatkin@gmail.com>,
-	linux-integrity@vger.kernel.org, linux-crypto@vger.kernel.org,
-	linux-kernel@vger.kernel.org, Dan Carpenter <dan@pereq.eu>
-Subject: Re: [PATCH] lib, integrity: Move digsig.c into security/integrity/
-Message-ID: <ax-t7ddcpvIGnyAO@infradead.org>
-References: <20261208231336.1002897-1-ebiggers@kernel.org>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=DLrmBIvc
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 8B7A61F00936;
+	Mon, 14 Dec 2026 08:51:02 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797238265;
+	bh=1vir9uL5znIMHl/J18GlQjFom5RXM38c5v8ojQ1okL0=;
+	h=Date:Subject:To:Cc:References:From:In-Reply-To;
+	b=DLrmBIvcbWAT5ecpPLj3zLy3zhsKtIRDUFCWBN2McFIKr1pm+RnGVbdn8Fds3495P
+	 6aSOrjCI5QnxuKuD2d3wb7L+sIzJTGSewfTqhBKXl5v2Zw9YXLtXh2ki2qgg9rUmbc
+	 af/zt9yUAca8KJqXLAjXrzit8forDpFRgcLgS9LSdDXQuYmo+Gr6ppViDujOO82n9g
+	 zu/1v9HLFjDojOwcWSEvp2ayL6SL9ku/XSlo/bSX3LMO+V6nZL4r34mRlLCM6bYYmF
+	 JNtw3RvGIBzgPFRWpoBCI9nl4Jx2lml2o7e2lTUh4xTbFRKT4m5k1g1MEeubfFxJ9p
+	 cTjXhnUVjuJJA==
+Message-ID: <e6b5e7aa-e09a-4cf6-9e6a-644e76323206@kernel.org>
+Date: Mon, 14 Dec 2026 09:51:00 +0100
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -67,21 +51,97 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261208231336.1002897-1-ebiggers@kernel.org>
-X-SRS-Rewrite: SMTP reverse-path rewritten from <hch@infradead.org> by bombadil.infradead.org. See http://www.infradead.org/rpr.html
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH v13 1/3] dt-bindings: display/msm: dsi-controller: allow
+ runtime reparenting
+To: Yong Zhang <zy349931@163.com>, konradybcio@kernel.org
+Cc: linux-kernel@vger.kernel.org
+References: <20261214-rcg-v7-v13-0-be20967942fe@163.com>
+ <20261214-rcg-v7-v13-1-be20967942fe@163.com>
+From: Krzysztof Kozlowski <krzk@kernel.org>
+Content-Language: en-US
+Autocrypt: addr=krzk@kernel.org; keydata=
+ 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
+In-Reply-To: <20261214-rcg-v7-v13-1-be20967942fe@163.com>
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 7bit
 
-On Tue, Dec 08, 2026 at 11:13:05PM +0000, Eric Biggers wrote:
-> The unowned file lib/digsig.c presents itself as a generic digital
-> signature verification library.  However, it's actually an
-> implementation of the IMA/EVM-specific obsolete v1 IMA/EVM signature
-> format.  It is a high-level keyring consumer (not something that belongs
-> in lib/crypto/), and it uses hardcoded SHA-1 hashing and a bespoke
-> implementation of RSA PKCS#1 v1.5 on top of the MPI library.  (Note that
-> both of these algorithms are obsolete.)
+On 14/12/2026 09:03, Yong Zhang wrote:
+> The DSI hosts on sm8550, sm8650 and sar2130p can take the DISPCC byte and
+> pixel source clocks plus the PHY PLL clocks, and reparent the source
+> clocks once the PHY has been enabled.  Add those clocks as optional
+> clocks for these compatibles.
+> 
+> Both forms stay valid: the legacy six-clock form with
+> assigned-clock-parents, and the new ten-clock form which does not need
+> them.  The clocks property accepts exactly one of the two counts, so a
+> partial list is rejected.
+> 
+> The assigned-clocks description still applies to the legacy form, so it
+> is left unchanged.
 
-Yes, please!
+7 patchsets within 8 hours, all incorrectly addressed.
 
-Acked-by: Christoph Hellwig <hch@lst.de>
+STOP! Damn STOP!
 
+Please use scripts/get_maintainers.pl to get a list of necessary people
+and lists to CC. It might happen, that command when run on an older
+kernel, gives you outdated entries. Therefore please be sure you base
+your patches on recent Linux kernel.
+
+Tools like b4 or scripts/get_maintainer.pl provide you proper list of
+people, so fix your workflow. Tools might also fail if you work on some
+ancient tree (don't, instead use mainline) or work on fork of kernel
+(don't, instead use mainline). Just use b4 and everything should be
+fine, although remember about `b4 prep --auto-to-cc` if you added new
+patches to the patchset.
+
+You missed at least devicetree list (maybe more), so this won't be
+tested by automated tooling. Performing review on untested code might be
+a waste of time.
+
+Please kindly resend and include all necessary To/Cc entries.
+
+Best regards,
+Krzysztof
