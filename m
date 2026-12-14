@@ -1,61 +1,64 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=198.137.202.133
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=45.79.88.28
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797263686;
-	b=dIG6+wfh/9r4bw7Zr2qrqwWyP5hric6s1IQaybY2MHmSGNFLgBPVDp4QY0d6+c+jNNs5
-	 Ea9IdNASYCKBNM1CS+AfZmqa6/n5rDI9kD0gRUuVDUvcte40amxvaBXsM8EnkiEjEO5vK
-	 pUpriHtj8Yn52ImjykAoYVnqgAXFgSaH6sMtiJVc5YBOn+qIgJpB4M8yc1ZaQU1Ezc2qI
-	 ErziFfFf4gLb+myn0ntaaQz2Ne+O01xQWnqHmu3OQJ1Q+0o/C1uN3x+AkfHOMKXFWa1Ww
-	 IW4HyBKegGffeC7SEXgGEEljSRxofxASjUsVmXc27RQmIPvFvQ+wVPhcl98HJhKoaQA==
+	t=1797263737;
+	b=KzeimPqCqS7K3idzLJuNb8X6WhKkg1RZkoR6zfCQv1X/yFFP6UrgBrNsb1wVIS4Lslks
+	 dxZdVVLOpTp3NWHP9EopzVrVjryJMCjUhXYUwRcYls3NbRgg0MlQAPq78H96uXa1RAAdB
+	 gWvgzv6JT06xVReK1PLsg13JR1WNQyrgh0/3k0O5Dvr0lLNNBk+9ME9cmvFNfFbVm83jp
+	 blAHDVq3Ncg2Oyn5vAbJxTsjVv79dDwNNWLGGNM+X8DzUn7arnuPIKB55gqxoVc5MAYnJ
+	 FGjODeHS+CLZGQzJEDaqaLGSDJvvfIiPs0M+zHQX0krEZZbtHPoumUp4mrnl8/KEY1A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797263686;
-	h=DMARC-Filter:DKIM-Signature:Received:Date:From:To:Cc:Subject:
-	 Message-ID:References:MIME-Version:Content-Type:Content-Disposition:
-	 In-Reply-To;
-	bh=S5xihTHD7ZpRbFJVXHDMZDvUTG2sSlOXcFZK1QPMzhA=;
-	b=sX5+B4mA6y/YvCybJVtSFrDtTuG4iYVZb/oGCTDYUrWfIbfk6TsQZKbeJj8G+GTHb6Vg
-	 d9b8wlwKIAAQAfcfcAj7kohA2H0ZKljyRzYFvPc1KZSAHUiVv26YxaV4dBut9WsRKkzge
-	 KtqwaBlZH1eCstOrWw/wlKErSndAVtolLgwoM4bXBUwlmbiMH59fpy9g59Au+BiwNoDLw
-	 Xzhy6u17FqGHC+0svoI1cco3gS72Rkc7XPREUltRcgiiaGpFH6D0Zz4UEPntKJTGT8CEs
-	 YzrtThKmjVHgILDWt5yX9qvse1FR8mKnlCbevGM1JyQzJfI9jmagd7mg8NMbH3EwQvA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797263737;
+	h=DMARC-Filter:DKIM-Filter:DKIM-Signature:Received:From:To:Cc:Subject:
+	 In-Reply-To:References:Date:Message-ID:MIME-Version:Content-Type;
+	bh=nCuWeO58GkWwRJIDtiCz61AvYM7xbD7//AnPA2vvxV4=;
+	b=3ZE93xQUbFmu7ghr45E9OlMHp1nhoYY/zPiAM6yTfTrQ/kUqL/nBXYG+4RrGmUnpX9Mc
+	 hUCtapjtCv4pN+PzyFad7Ck3/dckTHmYCs55eCyEbD1hcR6+ts/hZ/fNcFDs+5hBHHa2L
+	 /vcs5cp6RyxT7kW00RSxjjl+5WbDYE02iRiD/NYVdOqibzXC0g07twz23JPNUozIrWQEa
+	 teJdnj82kKqBeGAjcfhekFI3dwiKJxshLOLKJfxySs80iOfOmDIeb984xFJh29F8e/H56
+	 4oB+Ke6uyR3e4tUj35Nl2mAP+YcfiifgtT/rgJBPBCSnaVmb60ZnjSedPdmhpD9gjMg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=infradead.org;
-	spf=pass smtp.mailfrom=infradead.org;
-	dkim=pass header.d=infradead.org header.i=@infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=kpY5ukna;
-	arc=none smtp.remote-ip=198.137.202.133
-Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
+	dmarc=pass header.from=lwn.net;
+	spf=pass smtp.mailfrom=lwn.net;
+	dkim=pass header.d=lwn.net header.i=@lwn.net header.a=rsa-sha256 header.s=20201203 header.b=Sh1d7T4W;
+	arc=none smtp.remote-ip=45.79.88.28
+Received: from ms.lwn.net (ms.lwn.net [45.79.88.28])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7C5DE606A31D
-	for <linux-kernel@vger.kernel.org>; Mon, 14 Dec 2026 15:54:46 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7C5DE606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=infradead.org
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=infradead.org
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4A12A606A31D;
+	Mon, 14 Dec 2026 15:55:37 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4A12A606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=lwn.net
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=lwn.net
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=infradead.org header.i=@infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=kpY5ukna
-DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
-	d=infradead.org; s=bombadil.20210309; h=In-Reply-To:Content-Type:MIME-Version
-	:References:Message-ID:Subject:Cc:To:From:Date:Sender:Reply-To:
-	Content-Transfer-Encoding:Content-ID:Content-Description;
-	bh=S5xihTHD7ZpRbFJVXHDMZDvUTG2sSlOXcFZK1QPMzhA=; b=kpY5uknaPYz9gCD8m8EpUA6Arm
-	6NmWw7i491gis6XHDHWi981cqnw/SUxFNuY1RNzDrNZycoazQa+0UYRftRYnvpHOob19D04r32tAb
-	pm1/Zm+zzPuraRLwTryDWFSIbpUpZA9URXDh6DTU26y6ptN6wWxNR+5vpRtSftBnh1tJkoGUOZ4CK
-	pFIeKKzwQEwO9zitfHgSyyUQFn5T4SUNsGvFxS/Pjp1CtUH4p1Z5/qGEBWL+FNFDOmJ4dUIbAMSte
-	8diDFwKvRAQ2a7xrIKH24lw4ox8K5I8GzvlLKpOnqXxjhurcmsDSWOwI/zCKuYJ8mlbZ2dIkD40Fu
-	bvJ6LKTg==;
-Received: from [38.23.173.19] (helo=localhost)
-	by bombadil.infradead.org with esmtpsa (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xd8Nx-000000087Lw-1yBx;
-	Mon, 14 Dec 2026 15:54:45 +0000
-Date: Mon, 14 Dec 2026 10:54:44 -0500
-From: "Liam R. Howlett" <liam@infradead.org>
-To: "JongHyuk Kim(MalHyuk)" <malhyuk97@gmail.com>
-Cc: Andrew Morton <akpm@linux-foundation.org>, 
-	maple-tree@lists.infradead.org, linux-mm@kvack.org, linux-kernel@vger.kernel.org
-Subject: Re: maple_tree: mas_prev_setup()/mas_find_rev_setup() can return a
- node pointer as the entry
-Message-ID: <2x4h5bpxidvfn7nxnq76vi53xejliwx2mpqksao32i3b4wgylb@qwibrr4vu5bh>
-References: <20261212150825.178168-1-malhyuk97@gmail.com>
+	dkim=pass (2048-bit key, unprotected) header.d=lwn.net header.i=@lwn.net header.a=rsa-sha256 header.s=20201203 header.b=Sh1d7T4W
+DKIM-Filter: OpenDKIM Filter v2.11.0 ms.lwn.net 4A3D7410D8
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=lwn.net; s=20201203;
+	t=1797263736; bh=nCuWeO58GkWwRJIDtiCz61AvYM7xbD7//AnPA2vvxV4=;
+	h=From:To:Cc:Subject:In-Reply-To:References:Date:From;
+	b=Sh1d7T4WQYOyoYwEgqO9aAz/Q0lE3aLuTDDtH/bEt5PLXiEIvH4VTLTFHbcj+4Bvb
+	 y4IBpcOvoT73ItQ4Y3uhPa4rdgyCI5VDrwb/2JCtdQRahkHztd13RzvhVV6DjLteUY
+	 ysRyXx0SfYasILkXnkDCcmm/9A0riso07EI6x8hpmuWj1DbGOr31Q6fH8szyE/WYiq
+	 LaE87wdE1kWrsX4tGg1tRjCLrwk7MaSA23X+b2sWiRTrCMxo53A6gwwS/fyChtjHIv
+	 XGdVQoOsaZTFDyAYhxjwG+zsNgrLqKGleV8jZgiaeI4mgOTQnP7R4uHNjtlf7EUyJ7
+	 AQ1zFU+VJJVVQ==
+Received: from localhost (unknown [IPv6:2601:280:4600:9f::1fe])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange ECDHE (prime256v1) server-signature ECDSA (prime256v1) server-digest SHA256)
+	(No client certificate requested)
+	by ms.lwn.net (Postfix) with ESMTPSA id 4A3D7410D8;
+	Mon, 14 Dec 2026 15:55:36 +0000 (UTC)
+From: Jonathan Corbet <corbet@lwn.net>
+To: Weijie Yuan <wy@wyuan.org>, Chen-Yu Yeh <chenyou910331@gmail.com>
+Cc: alexs@kernel.org, dzm91@hust.edu.cn, si.yanteng@linux.dev,
+ linux-doc@vger.kernel.org, linux-kernel@vger.kernel.org
+Subject: Re: [PATCH v2 00/13] docs/zh_TW: process: add translations of 13
+ documents
+In-Reply-To: <ax93PbuIcWfS9Y0C@wyuan.org>
+References: <20261123110637.172045-1-chenyou910331@gmail.com>
+ <axFX9FWlnpyuoXUd@wyuan.org> <ax93PbuIcWfS9Y0C@wyuan.org>
+Date: Mon, 14 Dec 2026 08:55:35 -0700
+Message-ID: <87pkv3x3ew.fsf@trenco.lwn.net>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -65,28 +68,25 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261212150825.178168-1-malhyuk97@gmail.com>
+Content-Type: text/plain
 
-On 26/12/13 12:08AM, JongHyuk Kim(MalHyuk) wrote:
-> Hi Liam,
+Weijie Yuan <wy@wyuan.org> writes:
 
-Hello.
+> If nothing else happens, I will send the merged version of these two
+> series to Jon by Wednesday at the latest, to avoid getting too close to
+> the merge window.
 
-Please update your mailing address for me as I am no longer at Oracle.
+It's already too close to the merge window, really; I've already settled
+docs-next for this cycle.  I really prefer to see larger changes before
+-rc6, and try to stop the flow entirely after -rc7.
 
-> 
-> While looking at the reverse-iterator side of e8a71f284ba7 ("maple_tree:
-> fix rcu reader NULL dereference after the tree is emptied"), I think the
-> setup functions have a related issue that the series did not touch.
-> 
-> In mas_prev_setup() and mas_find_rev_setup() the walk is done once and
-> then the root is read a second time to produce the entry:
-...
+If you get me something quickly I'll consider it, but please do not
+delay.
 
-Yes, I am aware and have a fix that I've tested as part of a larger
-series.  I will add you as the reporter and will Cc you on the patch.
+Also, FWIW, I had somehow been expecting this work to come via Alex's
+tree.  It doesn't *have* to be that way, certainly, but it's good to
+know what the actual organization is.
 
 Thanks,
-Liam
+
+jon
