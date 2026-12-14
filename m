@@ -1,78 +1,48 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=43.163.128.49
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797243280;
-	b=2jt4qFHRA2mWfQJyp9pqvacnx3gXC130ewXj/Q2n2y2JGOp4vkG154cCWErWKyuhpEuA
-	 T92YflX74ZeBQY2b7pGA6+ejJajfsFemrIdPV6J0Ut6EuwmEBUWREgnmkYUEZfeLd5QtE
-	 P3QXkpAmr6DsC5J/WvK7DTsjpwKMjKcZNDWtCeidJpmVQXyDCEUM8eQ14PUQIkCQ82l+/
-	 /Xkid9ZC3z+eo9lQ1AdxUKFUNJVbKpWcl60HfVFk/+dC+LnPKRgzp/SBQFHhcl002dQzR
-	 +8Kt3V4UwVcjQaB1bdyFwZgPlKhEW2hyPt00JBkJ7Q6XMrux5+RSROTSBaC7bdyFyfg==
+	t=1797243285;
+	b=gND4uDjibfhPhyXeoZ3c31uqWC4GwtuIzxGIIe+DZIgvulQrrej0WF+dq1nPWRCurPD4
+	 NKlTUWwr/IQzh4FxuI2wNzrQiGtxeMp+S5vTH0P96NfQLL4xS2mFsyRvI/QwN0eQBoD/C
+	 WXxP+lPL1rkzdTVVTITBO+MSrfjd1D5JE9t817diSSGpAfkR6YvD0Y27NvD2AzSc2tzDc
+	 F7DsD25tDhkdasUzTX/rWKDMGaycXQ/9cDXWFhPanpwJwF8dTcCXVv+QpSxzhvxvkvggZ
+	 oL2BVbsvgpzmb/ldJgU6u0bXUC22I9/Nk6sgXGU9DPG9TRGyU/yLFi9J0aUuvcKxxJw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797243280;
-	h=DMARC-Filter:DKIM-Signature:Received:X-QQ-mid:Message-ID:
-	 X-QQ-XMAILINFO:X-QQ-XMRINFO:From:To:Cc:Subject:Date:X-OQ-MSGID:
-	 X-Mailer:MIME-Version:Content-Transfer-Encoding;
-	bh=yNGIkaFZrWwM4LUv90k05hSflE9eZNT1d2Mt2e+MN0M=;
-	b=mySlZ8IfJ95EGJW+OzUU74gS2PQu3WDydIcPGmPVWVmGAEQoiJMV+TT4gO5qpnUDoA5S
-	 6f9PdjimQAizrCtKazmWgNerF6UoILofC3WF8yk9hGxcySK0ZX0Vi/hf3EsacqVPoz76k
-	 btuxn6OZlarX8AQLtbNMSTo8xGBa2jsLdPjZv+3wkragqRuzE2tjSFPtvn44AdJdVaK0v
-	 VkFB88UKWC8OGKLyczf43ovUJwNhACqCjfMIiYYLy6erl6qutkmY5Wi59zrMOymveb2Xq
-	 fz3lmZMwbZ/kZQy0fNfEkG6sU8xBwkoA6vG6KrJeuAUmXEnjoTpewcK2TSd+U9UZuXw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797243285;
+	h=Received:DKIM-Signature:From:Date:Subject:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding:Message-Id:References:In-Reply-To:To:Cc:
+	 X-Mailer:X-Developer-Signature:X-Developer-Key;
+	bh=htIXVR8ctGC6g4IX45RkyAi+NYaiaQUvw+jX738jrsY=;
+	b=OlQhIJjcxmnrTHJY7SBywwzz8hrs9uaGKxS/fZEzvGe1wlByjvTxvuVpZwu52qylQ27b
+	 nZE/bFwBz5CXbdWi0sh+x9aYazx3D0yLiX8mY7IZVKmQyfJEABgY1SFwxhPerBLlQV8vD
+	 3mp4+KywGk5U0RFKnQGOF370gi2LzkrBt0qBluAmcUGc6N5GcGBNpltJkuusogBMhA+SU
+	 6msSWYJBVfL2MWMtRi004+O5v7SH+KNVB3jvK15epJi7ep9gcjPa0niHQba27JJIm1hmU
+	 b1FyneOj+V/ak4GwBN/n3sXlJvjUfiaf+m6K47mZJ2+2qCsD82k9UXewhfhVact9ZfQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=qq.com;
-	spf=pass smtp.mailfrom=qq.com;
-	dkim=pass header.d=qq.com header.i=@qq.com header.a=rsa-sha256 header.s=s201512 header.b=ms8t3sy8;
-	arc=none smtp.remote-ip=43.163.128.49
-Received: from xmbghk7.mail.qq.com (xmbghk7.mail.qq.com [43.163.128.49])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=BWpBvxvc;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3AED9606A327;
-	Mon, 14 Dec 2026 10:14:38 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3AED9606A327
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=qq.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=qq.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C8D2D606A32F
+	for <linux-kernel@vger.kernel.org>; Mon, 14 Dec 2026 10:14:45 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=qq.com header.i=@qq.com header.a=rsa-sha256 header.s=s201512 header.b=ms8t3sy8
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qq.com; s=s201512;
-	t=1797243277; bh=yNGIkaFZrWwM4LUv90k05hSflE9eZNT1d2Mt2e+MN0M=;
-	h=From:To:Cc:Subject:Date;
-	b=ms8t3sy8tRpsQCl1+EfDxPrq1rTc+dsYBgwroTlKNJyGdsEpew09QzOO22p+tAvOM
-	 t/1FbMcABwpLTpMio06xVX/qmWrBbqGKj+D8+EVYzlH2DP4g5yXGSFAP/63eFPBsJx
-	 jaIer/HDhYvXWwra4Zad92vSx81NMo8Mhw/ET6Ik=
-Received: from DESKTOP-6LNKCJL.localdomain ([111.199.66.152])
-	by newxmesmtplogicsvrszb43-0.qq.com (NewEsmtp) with SMTP
-	id 39D06AD4; Mon, 14 Dec 2026 18:14:29 +0800
-X-QQ-mid: xmsmtpt1797243269tm2baizwl
-Message-ID: <tencent_66672DB6A7D1EE57BA0D15B642CFF0456808@qq.com>
-X-QQ-XMAILINFO: OVFdYp27KdlJ36INDcNSd9uH2l+K/mLoMXM2zy9b8M1DGn+1vs9TbPRvv4rdgv
-	 6b1rUa7vajuACFpzCRIn+/urVCJvQJg0GsskZIKhrosAt8V3hE8E0/Q4exlM+MjW8xrOuupT/AqN
-	 k3nI9QT5d7n+t3GrMD06ZpbkXecV2d/SFoGTzxjih6cSdfPfbyOA7DHtl2VeWRPERzSGWehiyScQ
-	 xNHdo/joyNMp3+QXVb+8pWIOb0D9Q6O9r6964Wv6Yzcwjyv+SIwv84VGJpdhrVBVKEuHxvfRjX94
-	 9THC+A2M+ut5E5CZt874Bx76KlQM8WQdEx9KoFt7m9595zVn9GFQoYrgUi+/0YKTXs8SL4Zzzxdd
-	 6LGUKfbzEy1TpGxh+KDbbT8QY7Q9iVjAUbk5GxwTF6B/l2IgQVUmGgrN1+3zVnHpCwLBw0cLHgjM
-	 42OMRIcjO+em4x5mrvg+h9rlRM82nqCWiXNo9ufepyJMHsI2hr3+MY6A6StlHi8GwpyFFm6sWY+r
-	 +hhDtJG+g7iUqmvmdneRdfh0XXtDmWQeAEvgmjpNje5DxdoUAqTwZEchwo7KsV3auk+zUpZVTG60
-	 GR2IFo+1C0Nvier+sFw58a72wU/nC7jKmkCjknQasAnxsaiHrXmSEAXau/Es+rcynrmldbjT0xaz
-	 JgJuWqdXI20BHhSaCEqODgZTPNg9wDZqD4hID4MsGz048rN90H1eLajuInplLpBAy5/bgbhEzd9U
-	 to4vKWMJuAoKswSMNnWj6wS/1j6t3QT3gAVpB4PyNvLv/JrdFzAa8IB69O6XwG1sasqTXw3tSgLI
-	 1GKYdmlf+HO6q9KIFwvtF7wHnF1kTaN39X4Vepr2RI256rSan1DJWcH0Jjf5ttdJUjfEKRWZY1FG
-	 HaMouUjy4KJCh/JG+AKdEDP7U8xcsPzpYqgJkXZtfBtcOAy5IcXMTu4PEUG1oC4wVqKq2jjk+oHc
-	 d+xA9GbhLMueQ+W0fa9+BlhNnAbvHnsyMUqy5EXm37LJ1H7iBpT2NHIDKSMiaEcg41CoIC4BwH/S
-	 KKOciXKCJjFlR381EWvW2bpZYSWdAN7gRMVazRPxsHMe9aW6+4g7wijOHbrPY/WoG1s9fL7APvRV
-	 ibRent
-X-QQ-XMRINFO: NS+P29fieYNwqS3WCnRCOn9D1NpZuCnCRA==
-From: Jingyi Sun <1045704958@qq.com>
-To: Andrew Morton <akpm@linux-foundation.org>,
-	Jan Kara <jack@suse.cz>,
-	Matthew Wilcox <willy@infradead.org>
-Cc: linux-mm@kvack.org,
-	linux-fsdevel@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
-	Jingyi Sun <1045704958@qq.com>,
-	stable@vger.kernel.org
-Subject: [PATCH] mm/page-writeback: avoid 32-bit overflow in node_dirty_limit()
-Date: Mon, 14 Dec 2026 18:14:26 +0800
-X-OQ-MSGID: <20261214101426.109344-1-1045704958@qq.com>
-X-Mailer: git-send-email 2.43.0
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=BWpBvxvc
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 9EF3A1F00936;
+	Mon, 14 Dec 2026 10:14:33 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797243285;
+	bh=htIXVR8ctGC6g4IX45RkyAi+NYaiaQUvw+jX738jrsY=;
+	h=From:Date:Subject:References:In-Reply-To:To:Cc;
+	b=BWpBvxvcrhFki4RusiQLVIuSv6hLkalANAq9Z4Drho2pFZKGsQqvcy+F/Y1jIw9J/
+	 7Krq9ygumh3srm73rS44c3u4efJZ9c7A5CFfp8Us9V47x0W2CkE/dYCubehwkGtDaE
+	 UtHVa7mO56gu+x42wKvZb3HY5X/FfYDIyIF/TeoQjndIaUNbWPpv6MZHz+54izeFDJ
+	 JPTIRIeEhcyrLNDfBsypCzNIZoufZ9CwQr/3ZBqmJF9WES77seDR0e7QCCLJUFygj5
+	 iCxxamRMtPhu2Fcx+9kxcwOljKwdLB8efy0fb8MsWKE1ieEDtJPNjdCZplRjCrd7Zt
+	 H3DznXIRnFpvg==
+From: "Lorenzo Stoakes (ARM)" <ljs@kernel.org>
+Date: Mon, 14 Dec 2026 10:13:14 +0000
+Subject: [PATCH v2 06/13] MAINTAINERS: remove inactive swap reviewer
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -82,46 +52,82 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+Message-Id: <20261214-cleanup-inactive-mm-maintainers-v2-6-01225afefe67@kernel.org>
+References: <20261214-cleanup-inactive-mm-maintainers-v2-0-01225afefe67@kernel.org>
+In-Reply-To: <20261214-cleanup-inactive-mm-maintainers-v2-0-01225afefe67@kernel.org>
+To: Andrew Morton <akpm@linux-foundation.org>, 
+ Miaohe Lin <linmiaohe@huawei.com>, 
+ Naoya Horiguchi <nao.horiguchi@gmail.com>, Mike Rapoport <rppt@kernel.org>, 
+ Pasha Tatashin <pasha.tatashin@soleen.com>, 
+ Pratyush Yadav <pratyush@kernel.org>, Alexander Graf <graf@amazon.com>, 
+ David Hildenbrand <david@kernel.org>, John Hubbard <jhubbard@nvidia.com>, 
+ Peter Xu <peterx@redhat.com>, Xu Xin <xu.xin@linux.dev>, 
+ Chengming Zhou <chengming.zhou@linux.dev>, Kairui Song <kasong@tencent.com>, 
+ Barry Song <baohua@kernel.org>, Qi Zheng <qi.zheng@linux.dev>, 
+ Shakeel Butt <shakeel.butt@linux.dev>, 
+ Axel Rasmussen <axelrasmussen@google.com>, Yuanchu Xie <yuanchu@google.com>, 
+ Wei Xu <weixugc@google.com>, Baoquan He <baoquan.he@linux.dev>, 
+ Baolin Wang <baolin.wang@linux.alibaba.com>, Zi Yan <ziy@nvidia.com>, 
+ Matthew Brost <matthew.brost@intel.com>, 
+ Joshua Hahn <joshua.hahnjy@gmail.com>, Byungchul Park <byungchul@sk.com>, 
+ Gregory Price <gourry@gourry.net>, 
+ Ying Huang <ying.huang@linux.alibaba.com>, 
+ Alistair Popple <apopple@nvidia.com>, Michal Hocko <mhocko@kernel.org>, 
+ David Rientjes <rientjes@google.com>, Vlastimil Babka <vbabka@kernel.org>, 
+ Harry Yoo <harry@kernel.org>, Hao Li <hao.li@linux.dev>, 
+ Christoph Lameter <cl@gentwo.org>, 
+ Roman Gushchin <roman.gushchin@linux.dev>, Chris Li <chrisl@kernel.org>, 
+ Nhat Pham <nphamcs@gmail.com>, Youngjun Park <youngjun.park@lge.com>, 
+ "Liam R. Howlett" <liam@infradead.org>, Nico Pache <nico.pache@linux.dev>, 
+ Ryan Roberts <ryan.roberts@arm.com>, Dev Jain <dev.jain@arm.com>, 
+ Lance Yang <lance.yang@linux.dev>, Usama Arif <usama.arif@linux.dev>, 
+ Kiryl Shutsemau <kas@kernel.org>, Dennis Zhou <dennis@kernel.org>, 
+ Tejun Heo <tj@kernel.org>, Johannes Weiner <hannes@cmpxchg.org>, 
+ Yosry Ahmed <yosry@kernel.org>, Muchun Song <muchun.song@linux.dev>, 
+ Suren Baghdasaryan <surenb@google.com>, Pedro Falcato <pfalcato@suse.de>, 
+ Jann Horn <jannh@google.com>, Rik van Riel <riel@surriel.com>, 
+ Jason Gunthorpe <jgg@ziepe.ca>
+Cc: linux-mm@kvack.org, linux-kernel@vger.kernel.org, 
+ "Lorenzo Stoakes (ARM)" <ljs@kernel.org>
+X-Mailer: b4 0.14.3
+X-Developer-Signature: v=1; a=openpgp-sha256; l=797; i=ljs@kernel.org;
+ h=from:subject:message-id; bh=iU3vJPUCyDzP80/8fnWGoiXppjP2NwoBaR0TQYXXjno=;
+ b=owGbwMvMwCV2fu7ZrsZH9SKMp9WSGLLlD9q3HSkMei74LqfUqtPv3l5Ty+WpOf0Hjzge3yB94
+ pfkCZm1HaUsDGJcDLJiiizPv4jvDxIJm9d5wd8NZg4rE8gQBi5OAZjIhUZGhivcuzZO9pz2+tRx
+ m8RPmW+qHh694nq7i7fC8kaOleaKnJWMDCvbXIz2fnLQc9mxJmJu+5NA08RPT5/w6Tzc9O//uZn
+ ff/EAAA==
+X-Developer-Key: i=ljs@kernel.org; a=openpgp;
+ fpr=E7F417BF5214569E89D04F46CF9DCD8A81E27F14
 
-In node_dirty_limit(), when vm_dirty_bytes is set, the expression
-DIV_ROUND_UP(vm_dirty_bytes, PAGE_SIZE) * node_memory /
-global_dirtyable_memory() multiplies two page counts in unsigned long
-arithmetic before dividing.
+Over the past 12 months 354 series touched the swap entry, drawing 1,568
+replies.
 
-On 32-bit systems (including single-node UMA machines, since
-node_dirty_ok() is called from get_page_from_freelist()), even modest
-configurations overflow 32-bit unsigned long. For example, with
-200,000 dirtyable pages (~800 MiB) and vm.dirty_bytes = 100 MiB
-(25,600 pages), 25,600 * 200,000 wraps modulo 2^32 and yields 4,125
-pages (~16 MiB) instead of 25,600 pages (and can collapse to 0 when
-the product is near a multiple of 2^32).
+Kemeng Shi - no replies.
 
-Use mul_u64_u64_div_u64() to avoid intermediate multiplication
-overflow on both 32-bit and 64-bit architectures.
+Remove them as a reviewer.
 
-Fixes: a756cf590853 ("mm: try to distribute dirty pages fairly across zones")
-Cc: stable@vger.kernel.org
-Signed-off-by: Jingyi Sun <1045704958@qq.com>
+Acked-by: Barry Song <baohua@kernel.org>
+Acked-by: Chris Li <chrisl@kernel.org>
+Signed-off-by: Lorenzo Stoakes (ARM) <ljs@kernel.org>
 ---
- mm/page-writeback.c | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ MAINTAINERS | 1 -
+ 1 file changed, 1 deletion(-)
 
-diff --git a/mm/page-writeback.c b/mm/page-writeback.c
-index 0694ec4098f6..e2ee17f18f81 100644
---- a/mm/page-writeback.c
-+++ b/mm/page-writeback.c
-@@ -441,8 +441,8 @@ static unsigned long node_dirty_limit(struct pglist_data *pgdat)
- 	unsigned long dirty;
- 
- 	if (vm_dirty_bytes)
--		dirty = DIV_ROUND_UP(vm_dirty_bytes, PAGE_SIZE) *
--			node_memory / global_dirtyable_memory();
-+		dirty = mul_u64_u64_div_u64(DIV_ROUND_UP(vm_dirty_bytes, PAGE_SIZE),
-+					    node_memory, global_dirtyable_memory());
- 	else
- 		dirty = vm_dirty_ratio * node_memory / 100;
- 
+diff --git a/MAINTAINERS b/MAINTAINERS
+index 022648fadf97..e7569cdce0e7 100644
+--- a/MAINTAINERS
++++ b/MAINTAINERS
+@@ -17877,7 +17877,6 @@ MEMORY MANAGEMENT - SWAP
+ M:	Andrew Morton <akpm@linux-foundation.org>
+ M:	Chris Li <chrisl@kernel.org>
+ M:	Kairui Song <kasong@tencent.com>
+-R:	Kemeng Shi <shikemeng@huaweicloud.com>
+ R:	Nhat Pham <nphamcs@gmail.com>
+ R:	Baoquan He <baoquan.he@linux.dev>
+ R:	Barry Song <baohua@kernel.org>
+
 -- 
-2.43.0
+2.56.1
 
