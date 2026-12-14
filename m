@@ -1,59 +1,57 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=162.243.161.220
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797270115;
-	b=YL7lRy87Jfg+Fvj/L/Hn6FiLygAQdEUJTDvJ2xs/AvaQwee/rpCFdzbbB8cRHGaAv4+h
-	 JR+P7Lp3vyRX4wY698vODi5crwINWdv0P822Q3S7WQvxLBLNJNPPCn3LKnllkZdjcfdhn
-	 aUJs35xpvRvrXvZzkAB0BQM1M/XpRgRtpoghC+SEXuMtjmGG7Wc3ZbiS8GSlH+RRSC6rM
-	 DTSnzhZYgNFtavvDUxiZSbQIB45dVPHYObY0yjQ3EZshpe/LH96oTHKtC03Sn3/vvR/tU
-	 O3OvpSm5H7EmPCGK/ewNOpOI8nPzpFDCk/Xtct3ejzDdDZBwqSJT7E+M3mh8VGTU4ew==
+	t=1797270169;
+	b=n1azuJUAG/LpywGuj3uQHX1+tHiWqw3Ts3VYW99wdnrt11F8anaDKBWGXGD4ZDVpw7QX
+	 MMBgCYHk2jguL8OoNPLiFzIwHra6un5lu6wAFTYIR2k82FnaBfsmcyrLncwUIxoQpKIr2
+	 HzLiwmKKCi/agsBSlAbkfQHcKRk+k7I4ee12hSadG3Op2huEXA6hr9OddMurlzfRqWQUe
+	 nCrzgUH63X0FXC9aleynimecNy6hMu1OnFKKOR7zy9XzRMmkqBx6B2A8gHs+Gkcx3M9aQ
+	 F5BN9ltHUDI87/fd4hXaFOI3lQAoPfQ/VgQhdjnFxdnoJ7T+ty8HwKyNFLbWZbdJlzw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797270115;
-	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
-	 Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding:
-	 X-CM-TRANSID:X-Coremail-Antispam:X-CM-SenderInfo;
-	bh=BpB1xo4kdAfq5ezsF+szRYyGPmj24wtHnjSHzJzvLfY=;
-	b=2H8j8ZWFA36EoNNb7GmFG+NiEjKIe+muHOaYDRwl8sb2a7yoZG3dvveP8SM5bo0S41A0
-	 lVzncRCGt1qeefH7a+nfdoiT0NSBxeo5EY0I6G6CO58RArjBND5ZKd42e+8JRs+npyl7r
-	 0HoUean1WpQ4UnUuNgrh78MPfAspm4HFiuuzjUXG//7ye+nv4PYpobr5sxxFgqoYOWFPt
-	 FuoxEX+9Z/lRFYmDFUfkMLcKTB/XMZ6AKsRNsdc0UwRSRnpZKPwxU2D0nDIPCdIDVov7d
-	 9jjq48JFyyjLE62c2U6l5CYswN3rYaDEy1GByRwKUvqWkfxTMX/Dpwui48XsHA6C3lQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797270169;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
+	 MIME-Version:Date;
+	bh=jxgWQT/bNuLMJTIkDpqKMz27RD/eCPlMUoWxWrwh5Ts=;
+	b=a7SyAKhl6qTZZozY1UESEH87m9r2MaAP32sQVzLU/93D+OISbykH4YSXWu973ojNSQxg
+	 6P19Cp5wQ3nmcbUiDYJlX9GGOUYOvXqWAlOFukHfLnw5pZC4a9MgcP4B7DaLqd1xbqNwW
+	 7FRQG7Yg/Or0uWCIV8hQUAsEwtbyGMLAv2fP8sUUVlamPoVctC7ODalZn7mVgdvx5+u/m
+	 lKvDyXCZ0O19Dc+9AQdNzvruKSu7Oko9pYC7WiOPhLEoH9AhsHWyhKbpGfsWfIGt9z0OY
+	 o+3sPUwnoQ9HrQBn8sD4JOUryEeb+bYrWFDAQe+zemjtr/R0bU/5qIoZPYdt4sJ4cRA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=mails.tsinghua.edu.cn;
-	spf=pass smtp.mailfrom=mails.tsinghua.edu.cn;
-	dkim=pass header.d=mails.tsinghua.edu.cn header.i=@mails.tsinghua.edu.cn header.a=rsa-sha256 header.s=dkim header.b=I7pBkWTb;
-	arc=none smtp.remote-ip=162.243.161.220
-Received: from zg8tmtyylji0my4xnjeumjiw.icoremail.net (zg8tmtyylji0my4xnjeumjiw.icoremail.net [162.243.161.220])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 0A0A5606A329;
-	Mon, 14 Dec 2026 17:41:51 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0A0A5606A329
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=mails.tsinghua.edu.cn
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=mails.tsinghua.edu.cn
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ELUfvxE4;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	(No client certificate requested)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C2BE9606A31D;
+	Mon, 14 Dec 2026 17:42:49 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=mails.tsinghua.edu.cn header.i=@mails.tsinghua.edu.cn header.a=rsa-sha256 header.s=dkim header.b=I7pBkWTb
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=mails.tsinghua.edu.cn; s=dkim; h=Received:From:To:Cc:Subject:
-	Date:Message-ID:MIME-Version:Content-Transfer-Encoding; bh=BpB1x
-	o4kdAfq5ezsF+szRYyGPmj24wtHnjSHzJzvLfY=; b=I7pBkWTbFSzes/pep+H2w
-	wYbtl1x16YL/zLrHEqivXdUXGvcuBO8RUJr/0bHSeFBpxnVnRjiSLO5vH7H/y5G+
-	DauOYKcXkd/AxCLpptQLsNKngOy37U+r9LDARR1/kdQ/xpMvqbb916OJ13qTLtpa
-	seq+n7ok4FLllcx47rHZRE=
-Received: from jbt.. (unknown [59.66.223.33])
-	by web1 (Coremail) with SMTP id yAQGZQBn3T1EKiBrqZyFAw--.37455S2;
-	Tue, 15 Dec 2026 01:41:34 +0800 (CST)
-From: Baiting Jiang <jbt24@mails.tsinghua.edu.cn>
-To: Andrew Lunn <andrew+netdev@lunn.ch>,
-	"David S . Miller" <davem@davemloft.net>,
-	Eric Dumazet <edumazet@kernel.org>,
-	Jakub Kicinski <kuba@kernel.org>,
-	Paolo Abeni <pabeni@redhat.com>
-Cc: netdev@vger.kernel.org,
-	Moritz Fischer <mdf@kernel.org>,
-	linux-kernel@vger.kernel.org,
-	Baiting Jiang <jbt24@mails.tsinghua.edu.cn>
-Subject: [PATCH net 0/2] net: nixge: fix ring release UAF and TX buffer leak
-Date: Tue, 15 Dec 2026 01:41:21 +0800
-Message-ID: <20261214174123.3822696-1-jbt24@mails.tsinghua.edu.cn>
-X-Mailer: git-send-email 2.43.0
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ELUfvxE4
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 525A81F01564;
+	Mon, 14 Dec 2026 17:42:49 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797270169;
+	bh=jxgWQT/bNuLMJTIkDpqKMz27RD/eCPlMUoWxWrwh5Ts=;
+	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+	b=ELUfvxE4Q5ooPVIzooy4EhjjqcrlQo1nhpF1UuCkVIrBKSCvRQUDdp5NLhg+voLlR
+	 SaKjq+1uiAyCIXexGzRnRoY1jjdHKMUqtbrWql+WAOYN3rJXwppIbye50lHUXlEvkg
+	 VEruyBn/PZOo09U254GhMeTDiilQYy63SAA65OHvRlApdXp2cGBAELDuY2KokA/iyw
+	 AA96r7c0ZhxQmZi7C0kQanWRSY70V5ezRUOyghvrJptCauzsEK1pQOxuleCPw424oA
+	 KXSsyDA5ddJ7eYstsQ9anCdV3hhORUc3wwXSe8y5Z6+6rtDjEa5CvygF6tw3ZkduLA
+	 /CRv34pWzmHxA==
+Message-ID: <sashiko-outbox-269184@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH v16 58/58] sched/debug: Keep a dl server write out of a
+ root domain rebuild
+Reply-To: sashiko-reviews@lists.linux.dev
+To: "Mathieu Desnoyers" <mathieu.desnoyers@efficios.com>
+Cc: linux-rt-devel@lists.linux.dev, tj@kernel.org, hannes@cmpxchg.org, mkoutny@suse.com, linux-kernel@vger.kernel.org
+In-Reply-To: <826e1c1143b3d2562a7f73b25bde7a1285a59d59.1797258820.git.mathieu.desnoyers@efficios.com>
+References: <cover.1797258819.git.mathieu.desnoyers@efficios.com>
+ <826e1c1143b3d2562a7f73b25bde7a1285a59d59.1797258820.git.mathieu.desnoyers@efficios.com>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -63,54 +61,78 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-X-CM-TRANSID:yAQGZQBn3T1EKiBrqZyFAw--.37455S2
-X-Coremail-Antispam: 1UD129KBjvJXoW7AF18Ww43Cry8CF45uw1DAwb_yoW8XF4DpF
-	Wakw4akr1UArZ2yrsxZa1rAFyrAa1rWFyUWr48Jw4fZFn8CFy8tr4vyFyjyrykuF4xJa12
-	vw47WF1fCF1UZ3JanT9S1TB71UUUUUDqnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
-	9KBjDU0xBIdaVrnRJUUU9C14x267AKxVW8JVW5JwAFc2x0x2IEx4CE42xK8VAvwI8IcIk0
-	rVWrJVCq3wAFIxvE14AKwVWUJVWUGwA2ocxC64kIII0Yj41l84x0c7CEw4AK67xGY2AK02
-	1l84ACjcxK6xIIjxv20xvE14v26ryj6F1UM28EF7xvwVC0I7IYx2IY6xkF7I0E14v26r4j
-	6F4UM28EF7xvwVC2z280aVAFwI0_Gr1j6F4UJwA2z4x0Y4vEx4A2jsIEc7CjxVAFwI0_Gr
-	1j6F4UJwAac4AC62xK8xCEY4vEwIxC4wAS0I0E0xvYzxvE52x082IY62kv0487Mc02F40E
-	FcxC0VAKzVAqx4xG6I80ewAv7VC0I7IYx2IY67AKxVWUXVWUAwAv7VC2z280aVAFwI0_Jr
-	0_Gr1lOx8S6xCaFVCjc4AY6r1j6r4UM4x0Y48IcxkI7VAKI48JM4x0x7Aq67IIx4CEVc8v
-	x2IErcIFxwCY1x0262kKe7AKxVWUtVW8ZwCY02Avz4vE14v_GwCF04k20xvY0x0EwIxGrw
-	CFx2IqxVCFs4IE7xkEbVWUJVW8JwC20s026c02F40E14v26r1j6r18MI8I3I0E7480Y4vE
-	14v26r106r1rMI8E67AF67kF1VAFwI0_Jw0_GFylIxkGc2Ij64vIr41lIxAIcVC0I7IYx2
-	IY67AKxVWUJVWUCwCI42IY6xIIjxv20xvEc7CjxVAFwI0_Gr0_Cr1lIxAIcVCF04k26cxK
-	x2IYs7xG6r1j6r1xMIIF0xvEx4A2jsIE14v26r1j6r4UMIIF0xvEx4A2jsIEc7CjxVAFwI
-	0_Gr0_Gr1UYxBIdaVFxhVjvjDU0xZFpf9x0JU4yxiUUUUU=
-X-CM-SenderInfo: hmewjko6pdxz3vow2x5qjk3toohg3hdfq/1tbiAgQBDGsfrQiv2QADsv
+Date: Mon, 14 Dec 2026 17:42:48 +0000
 
-nixge_hw_dma_bd_release() in drivers/net/ethernet/ni/nixge.c has two
-bugs on ring teardown and init-failure rollback: it leaves freed ring
-pointers dangling, and it frees priv->tx_skb without unmapping and
-freeing in-flight TX buffers. The sibling Xilinx AXI DMA driver fixed
-the same class of issue in commit 0c20cb4cfb40 ("net: axienet: free
-outstanding TX buffers in axienet_dma_bd_release()").
+Thank you for your contribution! Sashiko AI review found 1 potential
+issue to consider:
+- [Low] sched_ext: missing Fixes trailer for commit 97e1c7d467d0
+--
 
-Patch 1 resets priv->rx_bd_v, priv->tx_skb, and priv->tx_bd_v to NULL
-after freeing each buffer so a failed reopen cannot walk or double-free
-stale rings. Patch 2 unmaps and frees all TX_BD_NUM slots in cyclic
-order from priv->tx_bd_ci before freeing priv->tx_skb.
+commit 02791c06715b822dd551bdcda9215cf20270eca7
+Author: Mathieu Desnoyers <mathieu.desnoyers@efficios.com>
 
-The TX teardown leak was found by a formal verification tool under
-development, and the dangling ring pointers were found by AI-assisted
-code inspection. Both fixes were validated against unmodified nixge.c
-with an out-of-tree ARCH=um KUnit + KASAN test (available on request)
-and compile-tested with W=1 on i386 and sparc64; no physical NI XGE
-hardware is available for runtime testing. AI tools also assisted with
-the local KUnit test and drafting the commit messages; I reviewed the
-driver code, both fixes, and the test results.
+> sched/debug: Keep a dl server write out of a root domain rebuild
+>
+> A write to the runtime or period file of a dl server in debugfs is an
+> admission. dl_server_apply_params() tests the new bandwidth against the
+> total_bw of the root domain. The enable and the disable of sched_ext
+> admit server bandwidth too, when they attach the ext or fair server.
+>
+> CPU hotplug and a change of a cpuset partition rebuild the root
+> domains. A rebuild clears their total_bw, then walks the task list to
+> count the deadline tasks again. In between, total_bw lacks the tasks.
+> So the admission of a task takes cpuset_mutex, or dl_accounting_mutex
+> without cpusets, as the rebuild does. The server admissions take
+> neither lock. Inside a rebuild, they can go wrong in two ways:
+> - An admission can pass where it should fail. The root domain then
+>   holds more bandwidth than its limit, and its deadline tasks can miss
+>   their deadlines.
+> - A CPU passes through def_root_domain during a rebuild. An admission
+>   there is tested against the wrong root domain, and can fail. When the
+>   disable of sched_ext fails to attach the fair server, an RT task can
+>   starve the fair tasks of that CPU.
+>
+> A test kept CPUs 6-7 in a partition root. In a loop, it made and
+> unmade a partition root of CPU 7 below it. Meanwhile, it enabled and
+> disabled scx_simple 300 times. Deadline tasks filled the root domain of
+> CPUs 0-5, and the enable attaches a server on each CPU. So no enable
+> should pass. The kernel was tip sched/core with "sched/deadline: Clear
+> the default root domain in a rebuild of the accounting". In 2 guests of 8
+> CPUs, 292 and 295 enables passed. One disable warned "failed to
+> re-attach fair_server on CPU 6". With this patch, no enable passed.
+> With room left in the root domain, all 300 enables and disables passed,
+> with no warning. Lockdep reported nothing.
+>
+> Fix this by taking cpuset_lock(), then dl_accounting_lock(), around the
+> server admissions. They do not wait for a cpuset attach, unlike
+> __sched_setscheduler(): an attach moves tasks, not servers.
+>
+> The lock order holds:
+> - The debugfs write holds no lock when it takes them.
+> - sched_ext takes them under scx_enable_mutex. Its enable already takes
+>   cgroup_mutex there, and cpuset_mutex nests inside cgroup_mutex.
+> - No holder of cpuset_mutex waits for the disable work.
+>
+> Older trees need cpuset_lock() only. Before "sched/deadline: Rebuild
+> the root domains' accounting from the task list", only cpusets rebuilt
+> the accounting. Trees without commit e7b63427fdb4 ("sched_ext:
+> Auto-register/unregister dl_server reservations") need only the
+> debugfs part.
+>
+> Fixes: d741f297bcea ("sched/fair: Fair server interface")
+> Fixes: e7b63427fdb4 ("sched_ext: Auto-register/unregister dl_server reser=
+vations")
+> Signed-off-by: Mathieu Desnoyers <mathieu.desnoyers@efficios.com>
+> Cc: stable@vger.kernel.org
 
-Baiting Jiang (2):
-  net: nixge: clear ring pointers in nixge_hw_dma_bd_release()
-  net: nixge: unmap and free in-flight TX skbs on ring release
+[Severity: Low]
+The early fair_server attach loop in scx_root_disable() was introduced
+after e7b63427fdb4 ("sched_ext: Auto-register/unregister dl_server
+reservations").  Should this also include:
 
- drivers/net/ethernet/ni/nixge.c | 55 ++++++++++++++++++++-------------
- 1 file changed, 33 insertions(+), 22 deletions(-)
+  Fixes: 97e1c7d467d0 ("sched_ext: Attach fair_server before tasks fall bac=
+k to fair on disable")
 
--- 
-2.43.0
-
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/cover.1797258819.gi=
+t.mathieu.desnoyers@efficios.com?part=3D58
