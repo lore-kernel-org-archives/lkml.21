@@ -1,55 +1,55 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797239281;
-	b=qgfXS5ELbAgL5YDmPbLxwO+XnVd6IT7BZvSNvvKvgMRpmuF6VtxfWVah0/iZUSxnYKnV
-	 vjQFXoba8t2ehbUXtc5MFowD2WagJKuo4LdJNNiKzoAUtW2HitOOGw+gszUex0fpr26zq
-	 XJHVdQEKSxFVKcfB7X4WD67fbExcnu+g0DzhLwzZrdCkbUGPKoLYbSKDJtTqvwhRjhunV
-	 15OWzwQ13QrKBUgS01kxwEwA8eKjUQLCtG6HpL2B/3uT2Vv2h0xLA5+HLk+v5BzZ+kZ9a
-	 HGt63BJroXq94k4ZpSPapKRPsAIN4R1moK82g2814DrBXb2PXbf9ckvyIlJjwpZoJ6A==
+	t=1797239286;
+	b=KJEj63a3tZALdhoaW7pOClawJJP5Jd96bpFtbtNqeh5zlh9jOwxrZIlb/RxR4/K0iz9S
+	 mk0dP7dDvm0p+e+6FQ07pbqWGAj7xNNwwihumb+TAqwrbK4SV1QZnFRIfGKC77j3MQzf2
+	 6YUD/hL5N+dk3MnuU6bG5W2MMZ0JhM/WJUJdCQpOrjjNFrEhJh9wi9aQRdvthQEoy1vdS
+	 X5T4eEgFkKpWuk+HKqofiogiSRXjeZktcBu8+qqH+HEPc35w7cCLP53mTEAAP4oTgJQRo
+	 ZwblfrJVd1lC9reIKEHwnShMp0SDJgkmUhos7/m/EucjqFySdNezXTZ8iuhFBFRHs7w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797239281;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797239286;
 	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
 	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=rNQQSOzbqwLogLED0YILUjIPSn5a+N6MvWbXoz2HEeQ=;
-	b=Vn/xPloz8HLhDmlFXShup3s0jM0kd6QUDWLMV0WcY7ZykkaNDVHFOImDq2gwdR671yQ6
-	 8YAVmZLpGQ59HjSxp4W/vj/9lOVT13K1U8R/REDr5CUQtwIxNm095hPbg/8jXwQZNF+at
-	 /fVd5iL9r0O6686OI/L2sMK+UPfmiNiov5ffIN3km1JZBPc/T/7FwAsN8nZCs61Px3JRf
-	 muASYaqplOISnI0ofV1Gc0eIuFSfUmCACeThsg7Ni07nJf0ljwokvaR25MOSs0Z8G51oi
-	 8VmjhPUWrcKezpnhY63mfbkOG2cd5s82s9qV6yEsZ0bemFgAOmnv94y9rJ8Xh9bHfbw==
+	bh=FGKXX/ADaKkoRX5zORGUZk+wPFuR+QZLS3Qgs3LMZn4=;
+	b=w1LxGmAh/JdUjllpzjw60OY2XvosGRoGHeGSby/8/5ce8rpv6D1A3iVVnXJdk3BltP1c
+	 2ejf1b8DqRbiFWbAPOm37XPohKtPoAFtZqa2YUl1rZe0bs5XWBbGwl3xe5rlUjWBsx/n3
+	 lo7zVLmOeii7RcwqDxCHHWR5IHErVV2mFELgqm8G3kRySA5SrYvmBNmgAlZxzSH/D2GZp
+	 w+MhAQATpWF3tlS8Rml0+2lkZZtKSBTDggYBpIOttgHw4HRX32VbyO9JWg9FsvHslyMl4
+	 NQa5yLdKShI4pwnnd8nbEnlKZtfX6ymv5QhAAmyOq4hLCKstIhZ2Om1jiUEymTgWoqA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=d5TnQ+b9;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=c1l8OqSa;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 50C1F607042B;
-	Mon, 14 Dec 2026 09:08:01 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7EB866074AAE;
+	Mon, 14 Dec 2026 09:08:06 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=d5TnQ+b9
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id C52201F02811;
-	Mon, 14 Dec 2026 09:08:00 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=c1l8OqSa
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id B8F121F01822;
+	Mon, 14 Dec 2026 09:08:05 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797239281;
-	bh=rNQQSOzbqwLogLED0YILUjIPSn5a+N6MvWbXoz2HEeQ=;
+	s=k20260515; t=1797239286;
+	bh=FGKXX/ADaKkoRX5zORGUZk+wPFuR+QZLS3Qgs3LMZn4=;
 	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=d5TnQ+b9GCOCpNinIHRSSvhDviRV3CoM+jtw5rlXrkyuJvSWjGvSwzr07FIf8KgDp
-	 xyyg9dku2SxZglqmOC4mmPkyE+ZPTKl09jD0/N7AVLiUQyoVfEgGFWhGbov/yRJwE/
-	 NO4YK0kv6WX3EI7Z1BW8/njU51sMy/lD1dH17DI1o8eaSiC/UzxyYeR1Mrgm4qmWGt
-	 RDFJfAPAGrtZ1zoaxxtBYw0oR4LNlLdSuL/TiiXdHRjE1/tAz3wxmAtdnfW/p8jnfU
-	 5cLr5bJ0u278XurqF8VKC+ylTvmtVk4aeTpXBQDzTpG/hCiFbPrmG3Ex8IgXpwvA2f
-	 rO8AznZ/ZBAjQ==
-Date: Mon, 14 Dec 2026 10:07:58 +0100
+	b=c1l8OqSa3xrbdJMYv52F/NLHZmZOdmu5JqNlfJnT/ZW1XmfuqylJ8cpPDaxBVhfq0
+	 sSWagRJUnCI3rlk/6y7Ra/0PUwvH2AZajexeAeVpzAts/rKhU/bnP+93WbQSbNWRe+
+	 aofF4ij5cEC7ZPRZ3NsIPzu7xD0/Jaf31oGI2d8Ix89yGnLA6+nkXsnCZS+tuYoVFd
+	 bK9k0Y0oaMyxIZe5HCWF0eBjtUI5OLk0DznBRdMicWGXw5MdFOLQa/QiDH8b+TTnRB
+	 uk8fXvjSW4x0g5714z1DHO3yoGrlw+pRpkWN+6ya8+sRtZx7k9gysiX3tx7pMcnLJH
+	 WYJANQOj+yTWw==
+Date: Mon, 14 Dec 2026 10:08:03 +0100
 From: Krzysztof Kozlowski <krzk@kernel.org>
-To: Hao Jiang <haojiang@stu.pku.edu.cn>
-Cc: Abel Vesa <abelvesa@kernel.org>, 
-	Konrad Dybcio <konradybcio@kernel.org>, linux-arm-msm@vger.kernel.org, 
-	Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>, linux-kernel@vger.kernel.org, 
-	Bjorn Andersson <andersson@kernel.org>
-Subject: Re: [PATCH] soc: qcom: smp2p: disable the IRQ before removing the
- irq domain
-Message-ID: <20261214-asp-of-weird-criticism-ea0435@quoll>
-References: <20261212092835.2753082-1-haojiang@stu.pku.edu.cn>
+To: Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>
+Cc: Andrew Morton <akpm@linux-foundation.org>, davem@davemloft.net, 
+	Eric Dumazet <edumazet@kernel.org>, Andrew Lunn <andrew+netdev@lunn.ch>, 
+	Alexandre Bounine <alexandre.bounine@idt.com>, linux-kernel@vger.kernel.org, stable@vger.kernel.org, 
+	Paolo Abeni <pabeni@redhat.com>, Jakub Kicinski <kuba@kernel.org>, netdev@vger.kernel.org
+Subject: Re: [PATCH net] rionet: initialize per-net state before
+ register_netdev
+Message-ID: <20261214-woodoo-careful-wrasse-d1a4d9@quoll>
+References: <20261211145715.1650779-1-yuanfuxie@stu.pku.edu.cn>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -61,61 +61,80 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset=utf-8
 Content-Disposition: inline
-In-Reply-To: <20261212092835.2753082-1-haojiang@stu.pku.edu.cn>
+In-Reply-To: <20261211145715.1650779-1-yuanfuxie@stu.pku.edu.cn>
 
 
-On Sat, 12 Dec 2026 17:28:35 +0800, Hao Jiang wrote:
-> qcom_smp2p_remove() destroys every inbound irq_domain with
-> irq_domain_remove() while the threaded IRQ installed by
-> qcom_smp2p_probe() is still registered. The IRQ is devres-managed and is
-> only released by devres_release_all() after qcom_smp2p_remove() returns,
-> so an interrupt in that window wakes qcom_smp2p_intr(), which calls
-> qcom_smp2p_notify_in() and then irq_find_mapping() on the freed
-> irq_domain, reading domain->revmap_size from freed memory.
+On Fri, 11 Dec 2026 22:57:14 +0800, Yuanfu Xie wrote:
+> rionet_add_dev() registers the net_device before it initializes the
+> per-net state that rionet_open() depends on: register_netdev() happens
+> inside rionet_setup_netdev() (drivers/net/rionet.c:527), while
+> INIT_LIST_HEAD(&nets[netid].peers), spin_lock_init(&nets[netid].lock)
+> and the nact/ndev assignments run only afterwards, at
+> drivers/net/rionet.c:590-593.  nets[] is zero-initialized at boot, so
+> in the window between registration and those four lines
+> nets[netid].peers.next is NULL and nets[netid].lock is an unstructured
+> zeroed spinlock.
 > 
-> The same ordering exists in the probe rollback path. When
-> dev_pm_set_wake_irq() fails, set_wake_irq_fail/unwind_interfaces removes
-> the domains while the IRQ requested earlier in qcom_smp2p_probe() is
-> still installed, so the same use-after-free is reachable from there.
+> register_netdev() releases RTNL before it returns and the device is
+> visible to userspace at that point, so a concurrent dev_open() reaches
+> rionet_open() in that window.  rionet_open() takes
+> nets[netid].lock with spin_lock_irqsave() and walks nets[netid].peers
+> with list_for_each_entry() (drivers/net/rionet.c:354-358): with
+> CONFIG_DEBUG_SPINLOCK the zeroed lock makes the first
+> spin_lock_irqsave() a bad-magic BUG, and the NULL peers.next makes the
+> loop read peer->rdev at address 0x10, a kernel oops on any kernel.
 > 
-> A KASAN report in qcom_smp2p_intr() from the removal path is included
-> below.  Stop the interrupt before the domains are destroyed, in
-> qcom_smp2p_remove() and in the set_wake_irq_fail rollback of
-> qcom_smp2p_probe(), where the IRQ is known to be registered: disable
-> the IRQ after dev_pm_clear_wake_irq() and before the first
-> irq_domain_remove().  disable_irq() keeps qcom_smp2p_intr() from being
-> invoked while the domains are being torn down and also waits for a
-> handler that is already running, so qcom_smp2p_notify_in() can no
-> longer call irq_find_mapping() on a freed domain.  The IRQ stays
-> devres-managed by devm_request_threaded_irq(), so devres_release_all()
-> still releases it and no explicit free_irq() is needed.
+> Found by a static analysis of probe() ordering in network drivers.
 > 
-> Fixes: 1a561c521ba9 ("soc: qcom: smp2p: Add wakeup capability to SMP2P IRQ")
-> Reported-by: Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>
-> Signed-off-by: Hao Jiang <haojiang@stu.pku.edu.cn>
+> From a v7.3 KASAN + lockdep test kernel with the unmodified rionet
+> module and a test module that holds register_netdev() for 1500 ms and
+> runs dev_open() in that window:
+> 
+>  BUG: spinlock bad magic on CPU#1, repro/78
+>   lock: nets+0x18/0x360 [rionet], .magic: 00000000, .owner: <none>/-1, .owner_cpu: 0
+>   rionet_open+0x1db/0x2c0 [rionet]
+>   __dev_open+0x231/0x460
+>   netif_open+0xba/0x110
+>   dev_open+0x5c/0x100
+>   trigger_thread+0xf3/0x180 [rio_stub]
+>  BUG: KASAN: null-ptr-deref in rionet_open+0x20a/0x2c0 [rionet]
+>  Read of size 8 at addr 0000000000000010 by task repro/78
+>  BUG: kernel NULL pointer dereference, address: 0000000000000010
+>  Oops: Oops: 0000 [#1] SMP KASAN NOPTI
+> 
+> Move the four initializations before rionet_setup_netdev() so the
+> net_device is never registered against partially initialized state,
+> and clear nets[netid].ndev on the setup failure path so no dangling
+> net_device pointer is left behind.
+> 
+> Fixes: 2fb717ec3ec7 ("rapidio/rionet: rework to support multiple RIO master ports")
+> Cc: stable@vger.kernel.org
+> Signed-off-by: Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>
 > ---
-> Tested in QEMU on 7.4.0-rc6 (CONFIG_KASAN=y, CONFIG_DEBUG_SHIRQ=y,
-> CONFIG_QCOM_SMP2P=m).  Without the change, 4/4 runs report the
-> slab-use-after-free below; with the change applied, 1/1 run completes
-> with no KASAN report, while the interrupt is still injected into the
-> remove() window.  The remove() window was widened in the test environment
-> only; the driver source and the module under test were not changed.  The
-> set_wake_irq_fail rollback is compile-tested only, as the stub device
-> always probes successfully.  A reproducer is available privately on
-> request.
+>  drivers/net/rionet.c | 11 ++++++-----
+>  1 file changed, 6 insertions(+), 5 deletions(-)
 > 
->  [   11.244653] BUG: KASAN: slab-use-after-free in __irq_resolve_mapping+0x5f/0x210
->  [   11.244679] Read of size 4 at addr ffff88800bfce908 by task irq/26-qcom_smp/80
->  [   11.244745] Call Trace:
->  [   11.244874]  __irq_resolve_mapping+0x5f/0x210
->  [   11.244893]  qcom_smp2p_intr+0x3c7/0x980 [smp2p]
->  [   11.245380] Allocated by task 79:
->  [   11.245479]  qcom_smp2p_probe+0x4e7/0xd10 [smp2p]
->  [   11.245762] Freed by task 87:
->  [   11.245824]  qcom_smp2p_remove+0x57/0xe0 [smp2p]
+> Tested in a QEMU guest on a v7.3 KASAN + lockdep kernel with an
+> unmodified rionet module built out of tree together with the rapidio
+> core (the guest has no RapidIO hardware).  A test module registers a
+> fake rio_mport and rio_dev, which reaches rionet_add_dev(), and holds
+> register_netdev() for 1500 ms with a kretprobe while another thread
+> runs dev_open() on the already registered net_device: the spinlock
+> bad-magic BUG, the KASAN null-ptr-deref in rionet_open() and the Oops
+> above appeared in 5/5 runs without the patch; with this patch applied
+> the same test gave no report in 2/2 runs and dev_open() returned 0.
+> The window in the unmodified code is only the version printk between
+> register_netdev() and the four lines, so without the kretprobe hold
+> the trigger was not attempted; the report above needs
+> CONFIG_DEBUG_SPINLOCK for the bad-magic BUG, the NULL deref and Oops
+> do not.  No rionet selftests exist, so none were run.  Both module
+> builds are warning-free at W=1 apart from two toolchain/pahole
+> environment messages.  The order is the same on master
+> b83b037f934ea2bc, where the patch applies; checkpatch --strict is
+> clean.
 > 
->  drivers/soc/qcom/smp2p.c |    7 +++++++
->  1 file changed, 7 insertions(+)
+> A reproducer is available privately on request.
+> 
 
 You sent multiple independent patches, to multiple independent
 subsystems. The amount of these patches clearly suggest this was
