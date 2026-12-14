@@ -1,54 +1,60 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.70.43.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797278561;
-	b=4O6zLNmZ6bO9DtCmc07S3lWaxdxcP5wZ5+wXw88OFS7TDDtUVLnEo/1ZhXG7lKb5vR4W
-	 QVK0lkjBfqSjJIefr/AZ8kdoLXVWhymqcqc5fQiYxf//n0tVS1tDGoLpyXEbEYiGE3dgv
-	 nomlWxY5WZRTlmAwA7jSeCfDtzPNY7xnJaxAyhXorQWQ+mtMIu2X1zByhHvuJL3cxXTu3
-	 pb+7YNzBTDFymxrztHV6EqasvLPd+ND6kCAio0udc7aW/kJAoafEJohj/9WOHxB24n3jQ
-	 tbM0SV8w2U+l4hCpv/QupEHtpKpN6Uro2fx5JFDeOt6bEMqD6aFiXInL8vqYja0ZL3Q==
+	t=1797278572;
+	b=T8BCc+5URy50h9uVaPqpVAgOWMLikVOoIR4BT0lcnk5Igs+45sUhz/ybD4a0+SvgKXC4
+	 KTxsptt7o39HV0FkxBDJBno2CvZZnt8TsXGngtH5vvTMsqfCW3FtrROGwPYjojNdoBm38
+	 nudAhs+iElEC8VjZIcPUTshJVgO/4vT8HH+wcZWgx22u4gv0yiPPXQtzKemXFttVoMPDC
+	 XZMDPqpNMHiqNnnzqokCVDwdeNWhjw39AFEqrg33ri/KOO0uphFAld6c00NM8MYlA6l0b
+	 ZlwAkD/sGGS89yVy80uZ7wgLQapL3K9K1Xwn2s8Lb0SwXJGRQpzVt+xZbGamxt7R9cw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797278561;
-	h=Received:DKIM-Signature:Date:From:To:cc:Subject:In-Reply-To:
-	 Message-ID:References:MIME-Version:Content-Type;
-	bh=ux+nqkFCeSKxkqeVROCxLi/9lYVOnyVYON8K8c5TZIM=;
-	b=iKMwNn1e8LewFUb8vt0B6RiGh4ZMwGk+G792HxaZBCCulzDxzagHrrgH5wb9DYvlSr5U
-	 1EBStz8UHzMHsvGjwcjdybbDdwsAYrKd8eQ+A7GA6YqR3Da5sHqos7mQfhvFVxJAVve6m
-	 To9GhNhJdcaeqIJuyfXG4SdPDsrQ6Wiw426vPJIRHecquSIUjnSYeQF5htG3jH7e3tIEB
-	 JcMDvcrYCQIIaHsEu796oX17V3xoZAOcVQ80r1UxHtOFVtW5SM6GFUz56sawAk6Ksh1QV
-	 YfRZKDssPzEEuPZ1LhfVoQ3KxquYXaUj2ZI3ACGT4V/DR9hklVShTieccpfBLvJY7NQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797278572;
+	h=DMARC-Filter:DKIM-Signature:Date:To:From:Cc:Subject:Message-ID:
+	 In-Reply-To:References:Feedback-ID:X-Pm-Message-ID:MIME-Version:
+	 Content-Type:Content-Transfer-Encoding;
+	bh=+pSx5D4PW7+tWRKEqsO42J9CqSyws7lac4LKHqxu7o4=;
+	b=xOwlTkQ6X8a/CWFRgQsP6VIM18AzUt49789GnyJrj/Z2qsbyUsgXhMi4CHecgiZpA+Zb
+	 7x6EDb15StymVfQjzAqsZxe+JmDyTfK889k1L20BdbOcu/dl8RxOhrQxVS75lu2iOK88+
+	 ccTx1rep0loLNZkBsb1JC58U1kz/XkQhY9+oKTsRwXH40Vl7SCIl5GpAl8zshD43ByyDI
+	 sruYilj2q21De8fCnB1O64JS9jKVO0EGjxz5Tv9do6Ew/O5hCGuDaUdal1ybokexxgkKt
+	 ccxxPq4B1t8P52Ib+zzM+fRsdUZRrfsyJ9WgZf8i4YV3xOzNpwPM8kjWBj2RGuD7jGw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=JbZypx2j;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=empyreal.works;
+	spf=pass smtp.mailfrom=empyreal.works;
+	dkim=pass header.d=empyreal.works header.i=@empyreal.works header.a=rsa-sha256 header.s=protonmail2 header.b=fWExFVA+;
+	arc=none smtp.remote-ip=185.70.43.18
+Received: from mail-4318.protonmail.ch (mail-4318.protonmail.ch [185.70.43.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3E997606A324;
-	Mon, 14 Dec 2026 20:02:41 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D93B0606A322
+	for <linux-kernel@vger.kernel.org>; Mon, 14 Dec 2026 20:02:50 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D93B0606A322
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=empyreal.works
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=empyreal.works
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=JbZypx2j
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 7247B1F01564;
-	Mon, 14 Dec 2026 20:02:40 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797278561;
-	bh=ux+nqkFCeSKxkqeVROCxLi/9lYVOnyVYON8K8c5TZIM=;
-	h=Date:From:To:cc:Subject:In-Reply-To:References;
-	b=JbZypx2jwdj3LjrTKRs0qB1+tezcRrJEsP8QXf/UtAdMPLntgKtHqIyhj5os6r0Mg
-	 vPrNnfudueAg8Bd/oKe080Bz0U45K8gFVUlq6ODXT1v9I2qbfe06n/OQxY0qHpRcwv
-	 KtHI+eP3kxpydzbLqkHU0GN1RUFtz3e/GxGQSZFwK+oI+7Or9JYUlRnFgNiXvQYgOW
-	 G+Ne1zfxi+8LbbkFuqCycbafIDiXkTXKFfSuEWZGw/nlYTjpGU6jfhTD20OFJUTvJO
-	 MRyd/XJ/Y+sLPp95nYOJkiyPznEHFLZH4yEvDolRXepM+sA2887/zd+dGLtEziJWCt
-	 WFniP8rk2ZtHA==
-Date: Mon, 14 Dec 2026 21:02:38 +0100 (CET)
-From: Jiri Kosina <jikos@kernel.org>
-To: Emfox Zhou <emfox@debian.org>
-cc: Even Xu <even.xu@intel.com>, Xinpeng Sun <xinpeng.sun@intel.com>, 
-    Benjamin Tissoires <bentiss@kernel.org>, linux-input@vger.kernel.org, 
-    linux-kernel@vger.kernel.org
-Subject: Re: [PATCH v7 0/2] HID: intel-thc-hid: PRD tables under a drain
-In-Reply-To: <20261117105427.319242-1-emfox@debian.org>
-Message-ID: <7122q876-6705-7124-3s6o-1r7q113p5qqo@xreary.bet>
-References: <20261117105427.319242-1-emfox@debian.org>
+	dkim=pass (2048-bit key, unprotected) header.d=empyreal.works header.i=@empyreal.works header.a=rsa-sha256 header.s=protonmail2 header.b=fWExFVA+
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=empyreal.works;
+	s=protonmail2; t=1797278568; x=1797537768;
+	bh=+pSx5D4PW7+tWRKEqsO42J9CqSyws7lac4LKHqxu7o4=;
+	h=Date:To:From:Cc:Subject:Message-ID:In-Reply-To:References:
+	 Feedback-ID:From:To:Cc:Date:Subject:Reply-To:Feedback-ID:
+	 Message-ID:BIMI-Selector;
+	b=fWExFVA+rlWBW/B5BQHDDvaMPt72z+T8NRFq3nA99P2vejVr//umj0HsvN0e7BY5u
+	 Huk4UoGTkvknzxdUycLD64VMjZ4cqow5/3L1T9S8ndXt1PACsi3eU75yZlMVJZwChH
+	 5Dpph/GorsFHofyyILq+lk4JFNkq75zvW3byfFqUUvvPl2nKxDKiate5z/HiDWJ0rV
+	 EAAJdtaDee1NLWQkyzbwziwqM4jEtnj4aIwM5I5llPOJrqZRUzoMNtpexr2k0HV4xR
+	 xtIqZZpUscmxfRatXOTovfQztmhWObhNBc0RQQxfOvhMTAK68UBkhm/jQk+Lqz8Xnt
+	 R55IqTIW1CyLw==
+Date: Mon, 14 Dec 2026 20:02:41 +0000
+To: Guenter Roeck <linux@roeck-us.net>, Wim Van Sebroeck <wim@linux-watchdog.org>
+From: Andrei Rusu de Castro <arc@empyreal.works>
+Cc: linux-watchdog@vger.kernel.org, linux-kernel@vger.kernel.org
+Subject: [PATCH v2] watchdog: sp5100_tco: stop active timer across system sleep
+Message-ID: <20261214-sp5100-tco-sleep-v2-8f1d4a70@empyreal.works>
+In-Reply-To: <226c0702-6239-4974-aeb0-24ad1bed460d@roeck-us.net>
+References: <20261214-sp5100-tco-sleep-4e81b2c9@empyreal.works> <sashiko-outbox-269223@kernel.org> <226c0702-6239-4974-aeb0-24ad1bed460d@roeck-us.net>
+Feedback-ID: 182420409:user:proton
+X-Pm-Message-ID: 6a105b163653a95f64be723bf9830b83306bdd37
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -58,44 +64,194 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=US-ASCII
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 
-On Tue, 17 Nov 2026, Emfox Zhou wrote:
+sp5100_tco defines no system-sleep callbacks, so an armed hardware
+watchdog keeps counting through suspend-to-idle with nothing to ping it
+and resets the system once the sleep outlasts the heartbeat timeout.
+Platform firmware can also clear the watchdog PM decode and resolution
+bits during system sleep, leaving the timer disabled or misconfigured
+after resume.
 
-> The PRD tables lose capacity when a frame is left unread, and a drain can
-> reach a ring that a reset already rewound. Rebuild the tables before the
-> engine that reads them starts, hold every path that stops an engine or
-> moves its pointers under the lock the drain takes, and stop the drain from
-> treating an empty read as a frame.
-> 
-> Patch 1 does the ring side in the core. Patch 2 fixes the two callers that
-> go by the buffer instead of the length they were given.
-> 
-> Changes in v7:
-> 
->   - The two Fixes: trailers the second patch was missing, pointed out in
->     review.
-> 
-> Link to v6: https://lore.kernel.org/r/20261117102711.270303-1-emfox@debian.org
+Add suspend and resume callbacks that stop an active timer before sleep
+and, on resume, re-enable the watchdog PM registers across both EFCH
+MMIO and legacy I/O-port layouts (sp5100, sb800, and efch), verify that
+the hardware is enabled, restore the reset action bit and configured
+timeout, and restart the timer if the watchdog was active.
 
-Even Xu, we could make use of your review of this set as well, thanks.
+Signed-off-by: Andrei Rusu de Castro <arc@empyreal.works>
+---
+v2:
+  - Re-enable PM watchdog registers on resume for the sp5100, sb800, and
+    efch I/O-port layouts in addition to efch_mmio (Guenter Roeck / Sashiko=
+).
+  - Propagate region-reservation, ioremap(), EFCH_PM_DECODEEN_WDT_TMREN
+    readback, and SP5100_WDT_DISABLED errors from sp5100_tco_resume()
+    instead of ignoring them.
+ drivers/watchdog/sp5100_tco.c | 133 ++++++++++++++++++++++++++++++++++
+ 1 file changed, 133 insertions(+)
 
-> 
-> Emfox Zhou (2):
->   HID: intel-thc-hid: intel-thc: restore PRD table capacity
->   HID: intel-thc-hid: quickspi, quicki2c: skip an empty read
-> 
->  .../intel-quicki2c/pci-quicki2c.c             |  3 +
->  .../intel-quickspi/pci-quickspi.c             |  3 +
->  .../intel-thc-hid/intel-thc/intel-thc-dma.c   | 89 ++++++++++++++++++-
->  .../intel-thc-hid/intel-thc/intel-thc-dma.h   |  8 ++
->  4 files changed, 99 insertions(+), 4 deletions(-)
-> 
-> 
-> base-commit: aebb7274476403040d582c61478df8f4a7bf9cd3
-> 
-
--- 
-Jiri Kosina
-SUSE Labs
+diff --git a/drivers/watchdog/sp5100_tco.c b/drivers/watchdog/sp5100_tco.c
+index 88f38a3e4021..abdbeba93c7a 100644
+--- a/drivers/watchdog/sp5100_tco.c
++++ b/drivers/watchdog/sp5100_tco.c
+@@ -619,6 +619,7 @@ static int sp5100_tco_probe(struct platform_device *pde=
+v)
+ =09watchdog_stop_on_reboot(wdd);
+ =09watchdog_stop_on_unregister(wdd);
+ =09watchdog_set_drvdata(wdd, tco);
++=09platform_set_drvdata(pdev, tco);
+=20
+ =09ret =3D sp5100_tco_setupdevice(dev, wdd);
+ =09if (ret)
+@@ -635,10 +636,142 @@ static int sp5100_tco_probe(struct platform_device *=
+pdev)
+ =09return 0;
+ }
+=20
++/*
++ * Nothing pings the watchdog while the system sleeps, so stop an active
++ * timer across sleep. Platform firmware can reset the watchdog PM decode =
+and
++ * resolution bits across sleep, leaving the timer disabled or at a differ=
+ent
++ * resolution on wake, so re-enable the layout's PM registers before resto=
+ring
++ * the action bit, timeout, and running state.
++ */
++static int sp5100_tco_suspend(struct device *dev)
++{
++=09struct sp5100_tco *tco =3D dev_get_drvdata(dev);
++
++=09if (watchdog_active(&tco->wdd))
++=09=09return tco_timer_stop(&tco->wdd);
++
++=09return 0;
++}
++
++static int sp5100_tco_reenable_mmio(struct device *dev)
++{
++=09void __iomem *addr;
++=09int ret =3D 0;
++=09u8 val;
++
++=09if (!request_mem_region_muxed(EFCH_PM_ACPI_MMIO_PM_ADDR,
++=09=09=09=09      EFCH_PM_ACPI_MMIO_PM_SIZE,
++=09=09=09=09      "sp5100_tco")) {
++=09=09dev_err(dev, "Memory region 0x%08x already in use\n",
++=09=09=09EFCH_PM_ACPI_MMIO_PM_ADDR);
++=09=09return -EBUSY;
++=09}
++
++=09addr =3D ioremap(EFCH_PM_ACPI_MMIO_PM_ADDR, EFCH_PM_ACPI_MMIO_PM_SIZE);
++=09if (!addr) {
++=09=09dev_err(dev, "Address mapping failed\n");
++=09=09ret =3D -ENOMEM;
++=09=09goto out;
++=09}
++
++=09val =3D efch_read_pm_reg8(addr, EFCH_PM_DECODEEN);
++=09if (!(val & EFCH_PM_DECODEEN_WDT_TMREN))
++=09=09efch_update_pm_reg8(addr, EFCH_PM_DECODEEN, 0xff,
++=09=09=09=09    EFCH_PM_DECODEEN_WDT_TMREN);
++
++=09val =3D efch_read_pm_reg8(addr, EFCH_PM_DECODEEN);
++=09if (!(val & EFCH_PM_DECODEEN_WDT_TMREN)) {
++=09=09dev_err(dev, "Failed to enable the timer\n");
++=09=09ret =3D -EFAULT;
++=09=09goto out;
++=09}
++
++=09tco_timer_enable_mmio(addr);
++
++out:
++=09if (addr)
++=09=09iounmap(addr);
++
++=09release_mem_region(EFCH_PM_ACPI_MMIO_PM_ADDR,
++=09=09=09   EFCH_PM_ACPI_MMIO_PM_SIZE);
++
++=09return ret;
++}
++
++static int sp5100_tco_reenable(struct device *dev, struct sp5100_tco *tco)
++{
++=09int ret =3D 0;
++=09u8 val;
++
++=09if (tco->tco_reg_layout =3D=3D efch_mmio)
++=09=09return sp5100_tco_reenable_mmio(dev);
++
++=09if (!request_muxed_region(SP5100_IO_PM_INDEX_REG,
++=09=09=09=09  SP5100_PM_IOPORTS_SIZE, "sp5100_tco")) {
++=09=09dev_err(dev, "I/O address 0x%04x already in use\n",
++=09=09=09SP5100_IO_PM_INDEX_REG);
++=09=09return -EBUSY;
++=09}
++
++=09if (tco->tco_reg_layout =3D=3D efch) {
++=09=09val =3D sp5100_tco_read_pm_reg8(EFCH_PM_DECODEEN);
++=09=09if (!(val & EFCH_PM_DECODEEN_WDT_TMREN))
++=09=09=09sp5100_tco_update_pm_reg8(EFCH_PM_DECODEEN, 0xff,
++=09=09=09=09=09=09  EFCH_PM_DECODEEN_WDT_TMREN);
++
++=09=09val =3D sp5100_tco_read_pm_reg8(EFCH_PM_DECODEEN);
++=09=09if (!(val & EFCH_PM_DECODEEN_WDT_TMREN)) {
++=09=09=09dev_err(dev, "Failed to enable the timer\n");
++=09=09=09ret =3D -EFAULT;
++=09=09=09goto out;
++=09=09}
++=09}
++
++=09tco_timer_enable(tco);
++
++out:
++=09release_region(SP5100_IO_PM_INDEX_REG, SP5100_PM_IOPORTS_SIZE);
++=09return ret;
++}
++
++static int sp5100_tco_resume(struct device *dev)
++{
++=09struct sp5100_tco *tco =3D dev_get_drvdata(dev);
++=09int ret;
++=09u32 val;
++
++=09ret =3D sp5100_tco_reenable(dev, tco);
++=09if (ret)
++=09=09return ret;
++
++=09val =3D readl(SP5100_WDT_CONTROL(tco->tcobase));
++=09if (val & SP5100_WDT_DISABLED) {
++=09=09dev_err(dev, "Watchdog hardware is disabled\n");
++=09=09return -ENODEV;
++=09}
++
++=09if (action)
++=09=09val |=3D SP5100_WDT_ACTION_RESET;
++=09else
++=09=09val &=3D ~SP5100_WDT_ACTION_RESET;
++=09writel(val, SP5100_WDT_CONTROL(tco->tcobase));
++
++=09tco_timer_set_timeout(&tco->wdd, tco->wdd.timeout);
++
++=09if (watchdog_active(&tco->wdd))
++=09=09return tco_timer_start(&tco->wdd);
++
++=09return tco_timer_stop(&tco->wdd);
++}
++
++static DEFINE_SIMPLE_DEV_PM_OPS(sp5100_tco_pm_ops, sp5100_tco_suspend,
++=09=09=09=09sp5100_tco_resume);
++
+ static struct platform_driver sp5100_tco_driver =3D {
+ =09.probe=09=09=3D sp5100_tco_probe,
+ =09.driver=09=09=3D {
+ =09=09.name=09=3D TCO_DRIVER_NAME,
++=09=09.pm=09=3D pm_sleep_ptr(&sp5100_tco_pm_ops),
+ =09},
+ };
+=20
+--=20
+2.56.0
 
