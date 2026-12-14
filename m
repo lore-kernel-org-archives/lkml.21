@@ -1,100 +1,80 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=40.93.195.24
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797250686;
-	b=C03HxyoGiGL8EBYS8/g5o9T2BFqVVqU9g8Yp9+KgyqCvrGEkALOSQKsih7ndiFolHMOP
-	 1AuatR3WyU1NfITYvrs53bg1kSJJ8It0vQAMeLudrNBSjVuyc2i8+Y1+lyAcfdh+Adx2v
-	 Axxag3qC5zIUXl4HYSJXlEl7mKBKiEc3QTyJpGj/wKaWMaOE2h04SlvDI4MRabYbPjmvN
-	 DtcG8AkhGH1n14EkF+oCwgXiOmbwzys4yA4NCEyj6mw9VCc/X7e8fTmhOQK7R7yLNz6Yg
-	 9G4KJiIkZRuUhq9kDD0gGCHbU7j3v55BS8EN9lLkWbJQ6f9/bLalelsu01Vn4aNIIwQ==
+	t=1797250699;
+	b=2gqgoOdcsVrP4u9YleLUWo7aS/u96IwDeCpSkdPM8huXr/q0yBFHKuxOAVWTC//Abua/
+	 TPH4shu4bJfTfBk1SKWJ/anizBo047wE7sKmf2wiMrP1FojVWuAOajpa0wNRtk9B3tOpW
+	 1pxHScspuysl30zL8l7VGbkIKjMMIfKAxLv0ZQVytSsInemqkrYf51U3F5JInA0fWUCm7
+	 edYzBAn/r2t5IZMFxX0X00Xpowbr5d9EwAJwb+ndcA0b47yxZXdqNIYh+HLwXIKoEmcap
+	 k9vtwQZdfxH0nMmULKuEcTlhjaFnZ6BhTNkjkefjex0yYh41yfZflXylIBRQ5K00wdw==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797250686;
-	h=DMARC-Filter:DKIM-Signature:Received:Received:Date:From:To:Cc:
-	 Subject:Message-ID:References:Content-Type:Content-Disposition:
-	 In-Reply-To:X-ClientProxiedBy:MIME-Version:X-MS-PublicTrafficType:
-	 X-MS-TrafficTypeDiagnostic:X-MS-Office365-Filtering-Correlation-Id:
-	 X-MS-Exchange-SenderADCheck:X-MS-Exchange-AntiSpam-Relay:
-	 X-Microsoft-Antispam:X-Microsoft-Antispam-Message-Info:
-	 X-Forefront-Antispam-Report:
-	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
-	 X-MS-Exchange-AntiSpam-MessageData-0:X-OriginatorOrg:
-	 X-MS-Exchange-CrossTenant-Network-Message-Id:
-	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
-	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
-	 X-MS-Exchange-CrossTenant-FromEntityHeader:
-	 X-MS-Exchange-CrossTenant-Id:X-MS-Exchange-CrossTenant-MailboxType:
-	 X-MS-Exchange-CrossTenant-UserPrincipalName:
-	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
-	bh=Xc8TkVyfwz9dJj5uwUjiJGyZX5J0B4DnnG+3OVQLmkA=;
-	b=R87DSpvdrXs1HN0/8KrfD38t6vRXLzhHpYXKhJNjTNXZiRhV7srBOrj4j1aYXVit5GwL
-	 W10thUhvCR38HGtAwkSW5CsR3/+Xwyv9FDYnC7YiqUfL6zaiuRtMc4SK6rxtB2I9da14W
-	 2SW172yqbwwdrJdW9u1GTj8J0sM741z15oQG+xTlGfNATIazIX/mue/8dfWa806JDCVHT
-	 k+P3WcbFyOkVrzJCKmWdGjKH+tfsU0lGAi/AnI9u+nYDizEJdwgXTJZuN7+WKWwIyDKAZ
-	 2TVOAp0cgEK023oSC8RZgkNXVS+ROMf6kGgm4ugXKztlhwtZzBsWK6JBaMj1oX8Ygrw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797250699;
+	h=Received:DKIM-Signature:Received:From:Subject:Date:Message-Id:
+	 MIME-Version:Content-Type:Content-Transfer-Encoding:X-B4-Tracking:
+	 X-Change-ID:To:Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:
+	 X-Endpoint-Received:X-Original-From:Reply-To;
+	bh=oe1D+pOeXK6mExL3wJj4wAP1RRgXIEBM3O4YIG08bUE=;
+	b=vEeDQvnuy58HEnLGAEPz8RC6V0BugRXQpg+lzj1M1rfcCjjGxKt/yxQPc8uazaVrlNrY
+	 EK+bNlbgeTFtSZ1QYQZrDg+xHDcv1m8aYRDMbIB7NrlLHkDtCDgg55TRi1TSwS1meuGzd
+	 vqgu3uYqEelx06Q8K9dSGw/Mv8w18MimzGWRlchRl5qLJNr2FhQZhJE1ajncuIxW+G9jm
+	 1yfDYSu+vTAjceMdOyw8vo5lCIReLx2yuXrSrg5sUxtWUg8Hu7Izj44vttHS8/njMtxc9
+	 eZzItd1Co0ihnDHxj2kt3Ru1RQ2uW10B5uakdRECbV7bp2YYCnD+R0PfRSYM4Rp8uGg==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=nvidia.com;
-	spf=fail smtp.mailfrom=nvidia.com;
-	dkim=pass header.d=Nvidia.com header.i=@Nvidia.com header.a=rsa-sha256 header.s=selector2 header.b=GFekY+1t;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=40.93.195.24
-Received: from SN4PR2101CU001.outbound.protection.outlook.com (mail-southcentralusazon11012024.outbound.protection.outlook.com [40.93.195.24])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=HOmKGdLI;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2A631606A31D;
-	Mon, 14 Dec 2026 12:18:05 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2A631606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=nvidia.com
-Authentication-Results: smtp.subspace.kernel.org; spf=fail smtp.mailfrom=nvidia.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 54A54606A31D;
+	Mon, 14 Dec 2026 12:18:19 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=Nvidia.com header.i=@Nvidia.com header.a=rsa-sha256 header.s=selector2 header.b=GFekY+1t
-ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=hEkohEPUHDZtkrIYlzOQ8dZ8mIXVB5A30+dM/T4R5bqpt9iwPvnSdgpwTnkm1qSiDhX1A9BfnVPqXtOQ1Fg3rSQvb3REvv/CxCvlIzL8TWrvsRJ5E5wBYlNuxlbb6T4MLg8zUEmUjWjbkW4n6PXi4lpl60YxVrgJnQsmfBxJituMOzD6GG0JCGPhCcJ02wTmqZanf8pFqbQ1rOG2ArnsrHp0VAWrxu3EAIRElD7pTfOQLS7bu7MvPeXZytCHQJzLIRwEVQXTZGCoH2Ukym6VB6r00L+Zs7iZKMbPHCdsOROoe+1iVdRp0zrNNUmNQ7rw8BMWAd2wuN1EN+NiuDJSwQ==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
- s=arcselector10001;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=Xc8TkVyfwz9dJj5uwUjiJGyZX5J0B4DnnG+3OVQLmkA=;
- b=XdlSHjS2J0Z2bEI6BV8dPHlK6PRXciybfwipV2EGGLtKUDfJC/nzlQgz/sNsm2gu9d/jnzSHU3RCPVBlPTz1cP7LfnMiZN4XZuGD5UIzPNRXi8NW9gznp9COs/AonJfn/kPOtcm56AqkitqQj08TKQzPwpEWR1ysGtwMbZbf8H4QYTN+Pmcw1OA10GPxcpc0U4z0d5CkngKj6EYMbTCX1cS0OzopCBvFZQ76W/BpKSuOVrJArI3cs1ITA6WlUFw47iOHDtYvxfyijPE1clnZMPHmS4Kb6LFpVwI0w3JISU1LUX5FrAQitC/WMVnh51YkN9AI2oy9JjlsP/N9NmQLTQ==
-ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
- smtp.mailfrom=nvidia.com; dmarc=pass action=none header.from=nvidia.com;
- dkim=pass header.d=nvidia.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=Nvidia.com;
- s=selector2;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=Xc8TkVyfwz9dJj5uwUjiJGyZX5J0B4DnnG+3OVQLmkA=;
- b=GFekY+1tOyWQDCcB5UGHJjrr7yUgHFbRLcOvKZzjr9RrWMZtvwUERvHdm0DJQlwMmUoJbMT7H+KM+cYRLoP+IQcuskiqqkc7Wj3KrW8q3hA6BYa+mS0frf/aV5S+K+JPUbXtiARG1M7/Cx8JKLKzJ85I7NSlssey3Ums7Sqqe38/07NnlrS8yvtarrrmSNf9K1IUyFMouvikyPgR8hAZJc+CQ/cPnnWPuLp6cwg0z5DbCHZKKJ+ERWtnrFgo37kIfFhcSPXDESGxfFatNDlUWN3+v/7IsLcaU/6f9wvdbgbY1LP1oICg5dObrfN5EAFYxf6rbRDhPtqc+qCkF07ESg==
-Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
- header.d=none;dmarc=none action=none header.from=nvidia.com;
-Received: from LV8PR12MB9407.namprd12.prod.outlook.com (2603:10b6:408:1f9::13)
- by BL1PR12MB5993.namprd12.prod.outlook.com (2603:10b6:208:399::9) with
- Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.709.9; Mon, 14 Dec
- 2026 12:18:02 +0000
-Received: from LV8PR12MB9407.namprd12.prod.outlook.com
- ([fe80::208b:424e:47e9:8a96]) by LV8PR12MB9407.namprd12.prod.outlook.com
- ([fe80::208b:424e:47e9:8a96%4]) with mapi id 15.21.0688.013; Mon, 14 Dec 2026
- 12:18:02 +0000
-Date: Mon, 14 Dec 2026 14:17:53 +0200
-From: Ido Schimmel <idosch@nvidia.com>
-To: Ralf Lici <ralf@mandelbit.com>
-Cc: netdev@vger.kernel.org, David Ahern <dsahern@kernel.org>,
-	"David S. Miller" <davem@davemloft.net>,
-	Eric Dumazet <edumazet@kernel.org>,
-	Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>,
-	Willem de Bruijn <willemb@google.com>,
-	Simon Horman <horms@kernel.org>, linux-kernel@vger.kernel.org,
-	Antonio Quartulli <antonio@mandelbit.com>,
-	David Ahern <dahern@nvidia.com>,
-	Andrea Mayer <andrea.mayer@uniroma2.it>
-Subject: Re: [PATCH net-next v3 4/4] ipv6: keep a superseded pcpu dst working
- until its holders notice
-Message-ID: <20261214121753.GA1131791@shredder>
-References: <cover.1796977900.git.ralf@mandelbit.com>
- <76117ed025ec6c2e2d6ec287803709ee7a8e69ee.1796977900.git.ralf@mandelbit.com>
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <76117ed025ec6c2e2d6ec287803709ee7a8e69ee.1796977900.git.ralf@mandelbit.com>
-X-ClientProxiedBy: TL2P290CA0019.ISRP290.PROD.OUTLOOK.COM
- (2603:1096:950:3::14) To LV8PR12MB9407.namprd12.prod.outlook.com
- (2603:10b6:408:1f9::13)
+	dkim=pass (2048-bit key, unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=HOmKGdLI
+Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
+ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
+	t=1797250698;
+	b=XUNNWM/Ss4lbLjNE+FBA5JbwCBZpQLC9dSKm/xl5G5oompiK3iqL8hhhvcVpxKfw5DCa
+	 8fLQrKprJJxnMY7i3HxoRjv5XuEJjkQQZle2NGMR0BgGk2nNb6vdZzhmxYvdGeSZHkTdk
+	 7XxjMxa2IAzVgb5JWQ6iTymleeVUxSRVUOkQOE8InENmdwD1WnYulRSVo5tgftF1NlyEB
+	 TIY5UGK5jKUvE/Koe7M7omLfAm4qO4rgyZNziddgMWS3xdEd0Jn3EcnFXEDgY4fqNSFlH
+	 S4kX/xKi4LDdkBgKc7j8+KsYXH+gWTYRRygmNulqPASHtM938cVUSdKxa9MjIa5rvfg==
+ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
+	c=relaxed/relaxed; t=1797250698;
+	h=DKIM-Signature:Received:From:Subject:Date:Message-Id:MIME-Version:
+	 Content-Type:Content-Transfer-Encoding:X-B4-Tracking:X-Change-ID:To:
+	 Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To;
+	bh=oe1D+pOeXK6mExL3wJj4wAP1RRgXIEBM3O4YIG08bUE=;
+	b=ipNMw+RiOIst8bJ2cRVCibN0Jx7xmc7HaxFoXdTMctClh4NSLBADIpIyth2sevPyR6ti
+	 FpsJlqMYMBsZbt0DUnC1yNouaIafXRMnfPFvsd9y4SFem/vnjx3QZw+5O+8SvprTE9pm/
+	 kRcjFy1sG6nFHpEZ4ZikVnoEYO/bV480Fe0V2BaTwrutjQt8elaTOhyDwtfRJCGUYir9u
+	 V6gbs7WwMTgCP34erKdT40TiLkWr5P7XXe2II1ns1QjnYzwndBodFA/eXPHzIpwLdPMUu
+	 N0mAOtWIF45G+aUp0Z6aMhaVuUVmc7CSPkpcPaiT0Gam87JRBRVST6n8zLDuYX0ulhA==
+ARC-Authentication-Results: i=1; smtp.kernel.org; 
+	arc=none smtp.remote-ip=100.80.115.77
+Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	(No client certificate requested)
+	by smtp.kernel.org (Postfix) with ESMTPS id 470FD1F01564;
+	Mon, 14 Dec 2026 12:18:18 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797250698;
+	bh=oe1D+pOeXK6mExL3wJj4wAP1RRgXIEBM3O4YIG08bUE=;
+	h=From:Subject:Date:To:Cc:Reply-To;
+	b=HOmKGdLIqZ9AmKExEyETitrLZhyL8ZRa5s9/XkLnz5PTW0Jssjob08Lwl6Hl99v9r
+	 hv7quncUAuDYh6ZIqH+a/9x2hRe/1dYK9P6F2L7g7N+/IhNFSQAvLSMJDmDDmcYpQw
+	 JiGjwxp252kW3LspdU6dQ8IiaDbgEl/u7kcENBON58GdcVySf+jXTMTaRb1qcCyrYA
+	 hATZMNtJANJL0FiD9sHPKi4cseEKzw0tO7AfkrAw9d1vLkbdPN4M30MqPYzcG0PAQl
+	 vZbe+4L0eH4pvq6+oF3cvyozku+XUQYdOQkOfDFPfPf8LHQdURsGd6V5dPGgMvzi5j
+	 Z6XYA2yFBMBlw==
+Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
+	by lkml.kernel.org (Postfix) with ESMTP id 98AC253B79;
+	Mon, 14 Dec 2026 12:18:17 +0000 (UTC)
+From: Xiubo Li via B4 Relay <devnull+xiubo.li.clyso.com@kernel.org>
+Subject: [PATCH v4 0/5] libceph: support pg_upmap_primary (the read
+ balancer)
+Date: Mon, 14 Dec 2026 13:18:08 +0100
+Message-Id: <20261214-b4-libceph-upmap-primary-v4-0-a8a00522c8cd@clyso.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -104,90 +84,142 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-X-MS-PublicTrafficType: Email
-X-MS-TrafficTypeDiagnostic: LV8PR12MB9407:EE_|BL1PR12MB5993:EE_
-X-MS-Office365-Filtering-Correlation-Id: fd8a35c2-4a45-46a2-cbe9-08df59dc4c4a
-X-MS-Exchange-SenderADCheck: 1
-X-MS-Exchange-AntiSpam-Relay: 0
-X-Microsoft-Antispam:
-	BCL:0;ARA:13230040|366016|23010399003|376014|7416014|1800799024|18002099003|22082099003|10067099003|261026140227099003|261022105027099003|261028144727099003|11063799006|56012099006|4143699003;
-X-Microsoft-Antispam-Message-Info:
-	nGjI7cCBUDpwWGJB96l7ZfyPUGNXMnu5SdV8pCGRv75YczXG5pp2bPIBXtITvDNx+NIf0j6J630nxlFVuYMu0mpTQpoTCn5GNU3BTtbw+MJ/Ef+8aiKfKBESK6CeYOhWYavtE6VlYN0SI6fxwgBDZYdkoos0wymtRY43sAcVyr0NHW0ZUdF72H3H/+rcwDB31747pnO3gaT3L6K9jaTjdRR1AJoF+YdbMJGpHHPk6SSiffw9FVCLsUYUekPg1SooP5hzGZxO4t2o5tWKmiT32katDSh+BHfP/x6VnCeRvWryU64MJLMS62BSb02J+eANYx+Fu+WMf+R1iA0nbJRJatvwOg6ueQy8VyC3i1qSKz3wFEAauPe7PSiDWoACT4PEYEADotsNG2VSWrn70qFW3HhBELcZPDl29ZHdqWGwpFRgNY2q34DkkOsUdK8uJJWn00RU9ynzpLniwzFuwVg1/NPL/YUczdSbT9HP0gNb/mfwnaAb1OTCyRItcjc37PwCv4/cdUILmfFVioHhfkdtmwUB8plccshQg1zV4g6lr5CW/gwLlyQbpnwIUyqwcElNkC6RdDXV+wjmT7Mggqt+jvVCcIYJ9B+ND8iboJoOvfCllkBo+Ibd1Sy3XidmNsw3DTFtwEwhkpbc0wnxoyqbnCnFLFPOqBnSbb03j4h1da8=
-X-Forefront-Antispam-Report:
-	CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:LV8PR12MB9407.namprd12.prod.outlook.com;PTR:;CAT:NONE;SFS:(13230040)(366016)(23010399003)(376014)(7416014)(1800799024)(18002099003)(22082099003)(10067099003)(261026140227099003)(261022105027099003)(261028144727099003)(11063799006)(56012099006)(4143699003);DIR:OUT;SFP:1101;
-X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
-X-MS-Exchange-AntiSpam-MessageData-0:
-	=?us-ascii?Q?4qZBqZiDNNcmeMImGACu8sRIQHrv9endqhok/XmqRlbr5Irol4pVS99K63Ki?=
- =?us-ascii?Q?noGhW+26Ed8t/+4DxaFmj1gd74lJNrpldN7W3V9n7726dsTU8k/C0FmBfG2z?=
- =?us-ascii?Q?LaFolmOe//yFHf5NuENIjBy+Mvf82Yvg6/cahP3VzTq5v7qT1VoPl/80r+rF?=
- =?us-ascii?Q?G+iqo4uYX7tFucUN2HUCFTrbQkEPWDBHpOAQxMunymaqZaSuUr1Ci/LDBuWp?=
- =?us-ascii?Q?//rDtwMu0Ueua7nReEVpzJ9pJuKqgpPB5Z72tUei7SUgUbE6jAg4U1ZeMPk1?=
- =?us-ascii?Q?g/XRJqxpgvDdkpB7H3SOByH2Y2HC08xpcVGhK21i64JckfRcaYoRUSq+jm1D?=
- =?us-ascii?Q?icZd0nbBUqzd1NOwyZT5vEUNqcIknNbP0a7pkmvQTk/5lkmPHcuVy1iuT6LP?=
- =?us-ascii?Q?uLXOAgV/ADVUSPyVkW1uDKLKkwJCVEkwtyYNvl6HIi4swP33LTsMRJR3ATjA?=
- =?us-ascii?Q?mJ93ph0qI+abpQCs4AEVTYREYJ7NNTQ35HIis/8OOHmNSFSgBS1ZGdU9e2Wt?=
- =?us-ascii?Q?qP+7sTUYBZF0VfK7JZor4+pF3B11KMkBj+pw+uBCLx+m1uTglYWVJ37DqhN1?=
- =?us-ascii?Q?JB+Rfmk/5ja9NA2Q0yyF717ABuY62XC5wa684GmWr4ja+us1p1GTPN97vpZr?=
- =?us-ascii?Q?+mkwrzd9DPNKnhvhevga0rVfoPDAu3i281YFSRXoFmLX25YXjG8Hy7J6wk8c?=
- =?us-ascii?Q?hOfM2R1iYysvYoNHvhvmNrsvgICbOyuiJk4GPJW133vpYa+lge84j7vMif81?=
- =?us-ascii?Q?+5U0YKv4wuD3vuIVCQnZvhABjABNHOzOM1IGoRQIyEv/0vHSOP985O4CwUPA?=
- =?us-ascii?Q?UlccOi3M7gaJSzRKDlg/KcqqSW3cC5RMShRjSwzazCY+hfa1/aWMmchaTIWc?=
- =?us-ascii?Q?9dvbbpz6oGg01ZIhgU7Iky1cq/fqUHuGu98V0fIj8x1uz4L29ZVvNu/oJgV+?=
- =?us-ascii?Q?ZHPSwe4yaAKn7MCkIWGHkHif2S0g/ekaywlbqsecUQN6NzHAhzOKzk0PVhno?=
- =?us-ascii?Q?ChNytRu4BRFmWJV1vv03i8sERMSahWaNQXfOn78WGHw5nFiO2rqn/EOgtomI?=
- =?us-ascii?Q?vNYP73OLA79EJoNVLAtvN8OqBaGKTy00v9UIC1g6Dwt8A/vflwQ8L61stq1F?=
- =?us-ascii?Q?aEZVXE3w3HlanAebFo5vnpqeTJ+e3A2B+3D3psI2xw8RmF/iBLp60Z8qR7ZA?=
- =?us-ascii?Q?Bl+3ehfSiObeVUdYH6Uy3X7pheZVIJZOEZyoGr6oOKwQ8Xy4Nykv6BwJk9MX?=
- =?us-ascii?Q?OCOLIiYcg1sryRIldi0L2QUiXTVrpWRO8fKrI2aY46TuFdLOFfyGbPm0r9Yh?=
- =?us-ascii?Q?yHOz5BSeSr4+gA0WFNyS9vJCgtNLPWg6ibZsdjPcL+A+incR5L/QISMt1F0G?=
- =?us-ascii?Q?4seYsAcjO23YiS53N2SB0tN0TNAs3oFEjAQ7g8hKvOsAnxuN3l5e2nJh9JO6?=
- =?us-ascii?Q?zK1A9czY1TYCvf4g8GmgoGv2eoNkhdaXPAYB/xzxqTSdl0tPk8yr5FweI+51?=
- =?us-ascii?Q?CBdrpJvGcdCMp8asVbHf3qxXUgct79AlO1vUZO5RD5SNBRPJkxLE6ZnFvF0M?=
- =?us-ascii?Q?yDARXiSMjbMr1H5dSk0iEoYfDqbBnnL/OFTBuDQs2YTz1ZWgaBv7QeyApR+d?=
- =?us-ascii?Q?SeuJHyQjzE0euvOjdVN/iYMS+r/PKhiZB2+yCeqCO9kHuZWekT1voFvtkDYp?=
- =?us-ascii?Q?gZKFaOqnDY8HgUp99o0ZVv7pJoGxJ9Zn4fuUnYPRbtbEHN8A?=
-X-OriginatorOrg: Nvidia.com
-X-MS-Exchange-CrossTenant-Network-Message-Id: fd8a35c2-4a45-46a2-cbe9-08df59dc4c4a
-X-MS-Exchange-CrossTenant-AuthSource: LV8PR12MB9407.namprd12.prod.outlook.com
-X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 14 Dec 2026 12:18:01.9924
- (UTC)
-X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
-X-MS-Exchange-CrossTenant-Id: 43083d15-7273-40c1-b7db-39efd9ccc17a
-X-MS-Exchange-CrossTenant-MailboxType: HOSTED
-X-MS-Exchange-CrossTenant-UserPrincipalName: tclFDB2QmpFaxMn9//5vw9LQWiprxMOKDkz3ZivhFcMr7nI0TBnsjfMoCiFq81G2baBSpYZOb/kA8Nw9n+1M2w==
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: BL1PR12MB5993
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+X-B4-Tracking: v=1; b=H4sIAAAAAAAC/43OTQrCMBAF4KtI1kYyk7ZWV95DXORnYiPWhkSLR
+ Xp3m7pQXIjLB2++Nw+WKHpKbLt4sEi9T767TKFYLphp1OVI3NspMxRYAUjBdcHPXhsKDb+FVgU
+ eom9VHPjGmY3VStdViWw6D5Gcv8/0/vDK6aZPZK7Zy43Gp2sXh3m7h9z7Y6YHLjgWay2UtEggd
+ +Y8pG5lupblmR7fEAr5A8IJqhWUFp1ZS6i/IfkBwa+PZIas0GQdVIV2n9A4jk9neVtkZAEAAA=
+ =
+X-Change-ID: 20261130-b4-libceph-upmap-primary-9fc9dbab8652
+To: Ilya Dryomov <idryomov@gmail.com>, Alex Markuze <amarkuze@redhat.com>, 
+ Viacheslav Dubeyko <slava@dubeyko.com>
+Cc: ceph-devel@vger.kernel.org, linux-kernel@vger.kernel.org, 
+ Xiubo Li <xiubo.li@clyso.com>
+X-Mailer: b4 0.15.2
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1797250693; l=5905;
+ i=xiubo.li@clyso.com; s=20260625; h=from:subject:message-id;
+ bh=rCZBnwR5h9n/7M2Td+u0pWNxDcCtO0DowCLoBhyZXao=;
+ b=Hu9HlUb3VYVu9l+eLx2BRQqHRAnP9vAHEUFPlAPqVVKFfa2txQv1MQH/+zH14n2HLZ2KV9LEm
+ ufKyxlqtWjmBmSywRVV0cgaB514z7rQ90k6aVxZPZdENMRBK4oBoGsx
+X-Developer-Key: i=xiubo.li@clyso.com; a=ed25519;
+ pk=V3NGr0AgAopiUhaLY51ipBkLN5LlcLhjOEfLEq1RoZ8=
+X-Endpoint-Received: by B4 Relay for xiubo.li@clyso.com/20260625 with
+ auth_id=840
+X-Original-From: Xiubo Li <xiubo.li@clyso.com>
+Reply-To: xiubo.li@clyso.com
 
-On Fri, Dec 11, 2026 at 10:37:44AM +0100, Ralf Lici wrote:
-> diff --git a/net/ipv6/route.c b/net/ipv6/route.c
-> index c77c209afef2..03ecb26c1f9d 100644
-> --- a/net/ipv6/route.c
-> +++ b/net/ipv6/route.c
-> @@ -1495,14 +1495,16 @@ static struct rt6_info *rt6_get_pcpu_route(const struct fib6_result *res)
->  	pcpu_rt = this_cpu_read(*res->nh->rt6i_pcpu);
->  
->  	if (pcpu_rt && pcpu_rt->sernum && !rt6_is_valid(pcpu_rt)) {
-> -		struct rt6_info *prev, **p;
-> +		struct fib6_info *from;
-> +		struct rt6_info **p;
->  
->  		p = this_cpu_ptr(res->nh->rt6i_pcpu);
->  		/* Paired with READ_ONCE() in __fib6_drop_pcpu_from() */
-> -		prev = xchg(p, NULL);
-> -		if (prev) {
-> -			dst_dev_put(&prev->dst);
-> -			dst_release(&prev->dst);
-> +		if (try_cmpxchg(p, &pcpu_rt, NULL)) {
+Since reef, the mgr read balancer ("ceph balancer mode read" or
+"upmap-read") and "ceph osd pg-upmap-primary" choose the primary of
+each PG explicitly, so that reads, which normally go to the primary,
+are spread evenly over the OSDs.
 
-If you need a v4, then please update the comment in
-__fib6_drop_pcpu_from() which currently says:
+Kernel clients cannot take part today.  libceph does not decode
+pg_upmap_primary and does not advertise SERVER_REEF, the feature the
+monitors require from every client once the OSDMap holds such an
+entry.  So "ceph osd set-require-min-compat-client reef" is refused
+while kernel clients are connected, and a kernel client can neither
+mount CephFS nor map an rbd image on a cluster that already uses the
+read balancer:
 
-"Paired with xchg() in rt6_get_pcpu_route()"
+  libceph: RADOS feature set mismatch: server's required > my supported 0x2f018fb87aa4aafe, missing 0x80000000
+  libceph: mon0 (2)127.0.0.1:17300 missing required protocol features
 
-> +			from = unrcu_pointer(xchg(&pcpu_rt->from, NULL));
-> +			fib6_info_release(from);
-> +			rt6_uncached_list_add(pcpu_rt);
-> +			dst_release(&pcpu_rt->dst);
->  		}
->  
->  		pcpu_rt = NULL;
+Patches 1 to 3 fix older libceph problems that a changing primary
+makes easier to hit.  Patch 1 resends a balanced or localized read on
+any new interval, as the replica drops it otherwise, also when only
+the up set changes.  Patch 2 keeps osdmap_set_max_osd() from leaving
+the OSD arrays shorter than max_osd on -ENOMEM.  Patch 3 asks for a
+full map when an incremental fails to apply half way, instead of
+routing requests with the half updated map or taking a pool missing
+from it as deleted.  Patch 4 decodes the mappings from full and
+incremental maps and applies them the way OSDMap::_apply_upmap() does.
+Patch 5 advertises SERVER_REEF, which towards clients only selects the
+OSDMap encodings that carry pg_upmap_primary.
+
+Tested with the series applied to a 7.2-based tree, built as the
+libceph, ceph and rbd modules, against a 3-OSD tentacle cluster:
+CephFS mounts and rbd maps work with the read balancer on, the
+kernel's pg_upmap_primary entries follow the cluster through full and
+incremental maps, and all I/O of a PG goes to the chosen primary.
+Without entries, krbd fio and an IO500 run show no difference from the
+unpatched modules.  The read balancer numbers are in patch 5.
+
+---
+Changes in v4:
+- Patch 1: also resend a replica read when only the peering
+  constraints of a stretch pool change (Alex).  They are now decoded
+  from pg_pool_t and compared in ceph_is_new_interval(); the monitor
+  does not bump the force resend epoch on "ceph osd pool stretch set".
+- Patch 3: ceph_osdc_wait_map_valid() keeps the result of the wait in
+  a long (Alex).  In v3 ceph_wait_for_latest_osdmap() returned -1
+  after a wait without a timeout, so rbd failed to break the lock of a
+  dead client after blocklisting it.
+- Patch 3: ceph_write_iter() no longer fails a write on the FULL
+  flags of an invalid map (Alex).  If they say full, it waits for the
+  full map, before taking the inode lock and for up to mount_timeout,
+  and goes on without the check if none came;
+  ceph_osdc_abort_requests() ends the wait.
+- Patch 3: ceph_wait_for_latest_osdmap() waits for the full map only
+  for what is left of its timeout.
+- Patch 1: the new pg_pool_t fields are decoded within the pool's own
+  length.
+- Patch 4 only names an unused parameter __unused; patches 2 and 5 are
+  unchanged.
+- Link to v3: https://patch.msgid.link/20261210-b4-libceph-upmap-primary-v3-0-8d0bedf164bf@clyso.com
+
+Changes in v3:
+- New patch 2: osdmap_set_max_osd() allocates all four arrays before
+  it changes the map, so that -ENOMEM does not leave them shorter than
+  max_osd (found while reviewing patch 3, older than this series).
+- Patch 3 (v2 patch 2): while the map is invalid, do not take a pool
+  missing from it as deleted (Alex).  The pool checks wait for the
+  full map, kick_requests() links a request whose pool is missing to
+  the homeless OSD so it is scanned again,
+  ceph_wait_for_latest_osdmap() waits for the full map, and
+  calc_target() forgets the acting set of a target whose pool is
+  missing.  Without this, I/O to an existing pool whose new_pools
+  entry failed to decode got ENOENT: reads returned zeroes, writes
+  failed and the rbd header watch was lost.
+- Patch 3: also while the map is invalid, do not take an older full
+  map, do not tell monc that the map is up to date, and do not fail
+  writes with abort_on_full on FULL flags of the invalid map.
+- Patches 4 and 5 are v2 patches 3 and 4, unchanged.
+- Rebased onto the current testing branch.
+- Link to v2: https://patch.msgid.link/20261203-b4-libceph-upmap-primary-v2-0-8a15d2fc7318@clyso.com
+
+Changes in v2:
+- New patch 1: resend replica reads on a new interval, also when the
+  acting set does not change (Alex).
+- New patch 2: get a full osdmap after failing to apply an
+  incremental, instead of keeping a partially applied map (Alex).
+- Patches 3 and 4 are v1 patches 1 and 2; patch 3 only tab-aligns a
+  comment in osdmap.h.
+- Link to v1: https://patch.msgid.link/20261130-b4-libceph-upmap-primary-v1-0-247b0a3d2e13@clyso.com
+
+---
+Xiubo Li (5):
+      libceph: resend replica reads on a new interval
+      libceph: don't leave the OSD arrays half resized on -ENOMEM
+      libceph: get a full osdmap after failing to apply an incremental
+      libceph: decode and apply pg_upmap_primary mappings
+      libceph: advertise SERVER_REEF
+
+ fs/ceph/file.c                     |  28 +++++-
+ include/linux/ceph/ceph_features.h |   4 +-
+ include/linux/ceph/osd_client.h    |   4 +
+ include/linux/ceph/osdmap.h        |  18 ++++
+ net/ceph/ceph_common.c             |  29 +++++-
+ net/ceph/debugfs.c                 |  12 ++-
+ net/ceph/osd_client.c              | 176 +++++++++++++++++++++++++++++++------
+ net/ceph/osdmap.c                  | 175 +++++++++++++++++++++++++++++++++---
+ 8 files changed, 400 insertions(+), 46 deletions(-)
+---
+base-commit: 27102e1331bc102fb241ecd79091024b605a566d
+change-id: 20261130-b4-libceph-upmap-primary-9fc9dbab8652
+
+Best regards,
+--  
+Xiubo Li <xiubo.li@clyso.com>
+
+
