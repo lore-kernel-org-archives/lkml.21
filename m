@@ -1,57 +1,93 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.228
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797275715;
-	b=KBBR0ZaSpXWQy0R2358HyqhFP2xwxCFguED8y+6DsUswgZLm3VgdEWF3almvqNRTjGhZ
-	 DAMkz8ukDG7ssFzoeuAv2dzYCq/v7neuAD2HNZuUdh0g1kef52ngIVNpXlJ3aCtmScYDF
-	 4kjJariVB+ddZqHOtcDnIcFCSfU6GAb0Iw9bHRveAPFHY2CCQkgW/bFimfXNKJ+VTAvc0
-	 kpjQuUNdyPwP5znIM1jFwnN4Uw0Mv2mZhDVzW2iNUfyj/qyMNYzWscQVCMyuvObdbACon
-	 E2CyRdN90QfHs7HwC3PEoKlybqNcuNL85a5tK/ffrlaLLegdK2VMlu4lwhbg6KMjXdA==
+	t=1797275719;
+	b=nqsBi5lsv4nj3HCJuK+XwvZXkN5zGX8IdZ9rQvQWtU8mJ4gDB9maQ8Df/kRedxopht4f
+	 wxjI1i5AUvLjkQz2qWikMVI8w5pbfDuGUcCmAbSkBFlIV9TUzHVKldRd+UgnQ/oKur2Bi
+	 MzysJ4iwMFnWnzOyEoeKp9a4W9qRgAzoG8FJSBrMNocQKlb7Iq+NiCKX7vFtCgyFCaKJa
+	 7uLicmlob2QywFHU6JKGro7CIhULRdnEhEUy8ECnJZohn8XmjBKw8TqH42leX0j+vhu+S
+	 yw5ROuOxf6ATje0kmfupBlze6OctekbEu3DtGhLFkNSXz96jQNrell1b9AT1UceOKqg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797275715;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
-	 MIME-Version:Date;
-	bh=KCg7D1S9BqiWvQgAS0885mswqAd9NIvUMjpjxyKiwKQ=;
-	b=PRPlHLiKVLR6ClFZSr+WH9/cw9pbN4eimEdBJqQ9OvgE4ycAgE/mrLU4DmUL5sDjCzlV
-	 09c2M5ErX8eWhZOKtrLfnv5Io4igizpOCxI5iz0ME79/DC+CKfyZ1/G9oqAdEQ6+p76/j
-	 iQiEmwnx2YexMU9jL445c0fMvhz63PnMUPkq2qBQyn7DOgdGaJfOZUQoTxKJ/Q7c7cnFi
-	 gJgU+Hmy++NlOmzt24GFYgn+vBAtnrLLf4gLCPwdNzJeKb0K4i1403vl7nLMxB7e5eglk
-	 ZAenar4RPl51KKOQaSJwIB5uSYnVHjssMQx+7obAYFm9+U5SrmMVtZtcoCqwqnoWrhQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797275719;
+	h=DMARC-Filter:Received:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:X-Relaying-Domain:
+	 X-CFilter-Loop:Received:DKIM-Signature:X-Forwarded-Encrypted:
+	 X-Received:X-Received:MIME-Version:References:In-Reply-To:From:Date:
+	 X-Gm-Features:Message-ID:Subject:To:Cc:X-DetectorID-Processed:
+	 Content-Type;
+	bh=Lr2qBMbfA9goSzlznu3o7+JshGsdwmcEwbHLAWn22qs=;
+	b=q3r3eEW/sNV5NYNpF8JTA2fAF7SVejr8F9hEFUfjXZWh0sDHzNm0IqoL7V8C+f91n+1S
+	 3zZZgQnQcN015Vm365l2lU8da/Cr/m2c+M0S9qRt4q+CJOwYUOI3EV7FtSFMYzVWn5S8U
+	 S2EdzS/rRcTwlPdkbrmhRT4Xs6ln+4eNUendLu/OsJ1WFvPqMjwJunZz1Kdl1SsKrXWzD
+	 xBe6rk2fvHU1pKj1R75HiPu5LUj2ztFJMEHVZ3DSPuqnLDzgt2xe3oenwqGJbM6Z0d4Jm
+	 hbt4l+9BZ6Aso0h7/OGmhTqoRFJ9ETTRhao0MQL3DQeDEhdzNhW02eX1SwZUNsOK/8A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=M69DfAVM;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=broadcom.com;
+	spf=fail smtp.mailfrom=broadcom.com;
+	dkim=pass header.d=broadcom.com header.i=@broadcom.com header.a=rsa-sha256 header.s=google header.b=S06FjZNY;
+	arc=none smtp.remote-ip=209.85.128.228
+Received: from mail-yw1-f228.google.com (mail-yw1-f228.google.com [209.85.128.228])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8C53260A2611;
-	Mon, 14 Dec 2026 19:15:15 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6AAC8606A6AF
+	for <linux-kernel@vger.kernel.org>; Mon, 14 Dec 2026 19:15:19 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6AAC8606A6AF
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=broadcom.com
+Authentication-Results: smtp.subspace.kernel.org; spf=fail smtp.mailfrom=broadcom.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=M69DfAVM
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id C8F421F0156B;
-	Mon, 14 Dec 2026 19:15:14 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797275715;
-	bh=KCg7D1S9BqiWvQgAS0885mswqAd9NIvUMjpjxyKiwKQ=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=M69DfAVMbgr9r54rVrLZgrlYTtsAHWVgsv+QVmwRhoZpeaLj76gsIHvVqXeQJTYn/
-	 BVCh88qdxoco78hhVSJY/psowKo6GQO4s/sIdH4mOlXmwhw1WhMLnoVa+rksIyeuT/
-	 Wr3OwGV7E6o27zN7dIOGTtJbfCIW+FhWLboGEhHeuVW2rlcCa9eOLLpqLfIsAynwFC
-	 ecSME7BQqKl2exKD6x5hMD4LZWYUYxrvDQ0j0nl9HnG0JJ6K6Q4Uhv4NTB++WGPU5+
-	 yIsjbvT2F1Vhmmp0F0O5eKgL7IVIVm8tIvXD4gI5fhvgCM8z9A9Fw8L32dM2WT1ubJ
-	 e5E2QklwRjujw==
-Message-ID: <sashiko-outbox-269346@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v3 15/16] net: ipa: add hw config describing IPA v2.x
- hardware
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Nickolay Goppen" <setotau@mainlining.org>
-Cc: dmaengine@vger.kernel.org, devicetree@vger.kernel.org, linux-rt-devel@lists.linux.dev, robh@kernel.org, conor+dt@kernel.org, vkoul@kernel.org, Frank.Li@kernel.org, linux-kernel@vger.kernel.org
-In-Reply-To: <20261213-qcom-ipa2-support-v3-15-1f3397d83fa1@mainlining.org>
-References: <20261213-qcom-ipa2-support-v3-0-1f3397d83fa1@mainlining.org>
- <20261213-qcom-ipa2-support-v3-15-1f3397d83fa1@mainlining.org>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+	dkim=pass (1024-bit key) header.d=broadcom.com header.i=@broadcom.com header.a=rsa-sha256 header.s=google header.b=S06FjZNY
+Received: by mail-yw1-f228.google.com with SMTP id 00721157ae682-8b7a47e4595so1376407b3.0
+        for <linux-kernel@vger.kernel.org>; Mon, 14 Dec 2026 11:15:19 -0800 (PST)
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797275718; x=1797880518;
+        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
+         :references:mime-version:dkim-signature:x-gm-gg:x-gm-message-state
+         :from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=Lr2qBMbfA9goSzlznu3o7+JshGsdwmcEwbHLAWn22qs=;
+        b=WGpCseRCNdpcJjrjmz1GNSKL36z7rwyXQA79TGboyozDsMoiJ9OWLJSSFaqglUscwz
+         0d23oj/EqkGWF1e76SZwzWd+EuyjoBzKZZBC7TaB+KdQFZwODvL7VsxMRT3XnzS/zjxm
+         wofKykbqbjWtAxrLg+zKeuDKWbgt87q4HTeo2Tin40mjIBn9YoU1ckGvPjxC78xlOwND
+         Fag3GunnrolYNIbsIfc6VBlpwEpeUfG3cv/Ufn7HpP7m3MW4cJQUqDFBmm0wZsWhBaKw
+         WDy1G2LOllAABN9Kn59sfPJiq22TZUo2d2cq1poHFyUGJG0zgoYJ735u2/LHMwWpXjYT
+         kALA==
+X-Forwarded-Encrypted: i=1; AL+hErFYpV0udO0C0lROPwfrSKQRFrJLTwmlNbV8Jz0uc3TXwXpwkV4lHaRmQ3GwgBVCL+I798TzCnE2Annoy6I=@vger.kernel.org
+X-Gm-Message-State: AB4q+uGj5U82wEuv/nv5XZZM6QhGtrd39DL7HtzvIUG988dlMLTgMI6o
+	vTJJ+kpvUobDDAVhSIRz3CC1k5zCQrMMJkT8JT8h4RGIZ6KRJFfhKf9a88W9ysukY75fYQpe0VE
+	ISSV/VORYqG5BtyixHXYJKWPLHsvLsOxWXwbk1F6teX6aoLqtND59w1U56FmQ/HE6qWk8ncPuz7
+	ysr5DsgGplHBAh2To4kdHlsORTTtx1ZbJMy/AyqWdFjUMQDKD9BYJ8M7rVqHz1FxebJpDzHonw2
+	JalcFOTmDqL3Bnct39RvOElW6Sl
+X-Gm-Gg: AZFdTZfMy5OpZPFdEGsqHPfut0SHCOv35PchZxvNgL5u0rhYHYg+Ra5l2PVsSkT2+aE
+	6AeRGFNX3b8RufezcqSZtxrCoX0MJB43ZMQrZtq2mzcSf0J6DkDpiNUnncSBvmcBRJWvmTBF5JX
+	nkDHumk6cLFmCW4j7XqFN2BdohOqo3NRs1B4rDDPGb/J/6x2BlZMhGoQjs9bfJopyWcAmlMJjIj
+	6P1LYUqGahIHDOWoS9PI1fD87//QBLrLr4vV/RQUZjPgF0zAPJDzy5ZTpIvMZvKGut8QouoUKi3
+	xbqYY/nZ43mTKdw7K+/VYP8sf04SXpbWGDJbOjnJv2ZetLlAPpLfKoLdlb3SYqcQaNiuQa/Fh0T
+	pEyxFaLdkkr4Wekt61gGTnxVn6po1hRhM7fI5w9vmMAJySWSLAQcVhP93zU2CDhMP+tUP
+X-Received: by 2002:a05:690c:a86:b0:8b0:e13c:2852 with SMTP id 00721157ae682-8b7a0ba6b05mr4375877b3.7.1797275717935;
+        Mon, 14 Dec 2026 11:15:17 -0800 (PST)
+Received: from smtp-us-east1-p01-i01-si01.dlp.protect.broadcom.com ([144.49.247.127])
+        by smtp-relay.gmail.com with ESMTPS id 00721157ae682-8b77b7e9c49sm713267b3.25.2026.12.14.11.15.17
+        for <linux-kernel@vger.kernel.org>
+        (version=TLS1_2 cipher=ECDHE-ECDSA-AES128-GCM-SHA256 bits=128/128);
+        Mon, 14 Dec 2026 11:15:17 -0800 (PST)
+X-Relaying-Domain: broadcom.com
+X-CFilter-Loop: Reflected
+Received: by mail-ua1-f69.google.com with SMTP id a1e0cc1a2514c-9a16cc41974so130192241.0
+        for <linux-kernel@vger.kernel.org>; Mon, 14 Dec 2026 11:15:17 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=broadcom.com; s=google; t=1797275717; x=1797880517; darn=vger.kernel.org;
+        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
+         :references:mime-version:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=Lr2qBMbfA9goSzlznu3o7+JshGsdwmcEwbHLAWn22qs=;
+        b=S06FjZNYXnQNq+ZKlsHdWUc1TrORFkeHhqTytMyEVC3mjvmye/dw7olfApY6xDWtOu
+         zMtiBQ19+ZOzgBDuNmVm2fdZacqIpJuV0jH2h9dcO+jfooh6A9cIZR1ipbjC5InN2QF8
+         YEevEZ9Y5QhxQ5MAT2kkAk/0cvbId49ta7tz8=
+X-Forwarded-Encrypted: i=1; AL+hErHDGu8G5pp9u8TSI4UEXoMA5HzUqW3hedJE4mwH4SGdI/rjc0j2xe3mhmjPhqXDDQnddGzdf3+8fnlwUaU=@vger.kernel.org
+X-Received: by 2002:a05:6102:4423:b0:7c4:613b:2e22 with SMTP id ada2fe7eead31-7dbbd3ffa31mr1514137.10.1797275717462;
+        Mon, 14 Dec 2026 11:15:17 -0800 (PST)
+X-Received: by 2002:a05:6102:4423:b0:7c4:613b:2e22 with SMTP id
+ ada2fe7eead31-7dbbd3ffa31mr1503137.10.1797275717040; Mon, 14 Dec 2026
+ 11:15:17 -0800 (PST)
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -61,252 +97,149 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Mon, 14 Dec 2026 19:15:14 +0000
+References: <20261208070013.24933-1-jerrin.shaji-george@broadcom.com>
+ <43522704-a79e-42f4-a77f-f018bdbd8152@app.fastmail.com> <ax79TPglCJCb-l2_@willie-the-truck>
+In-Reply-To: <ax79TPglCJCb-l2_@willie-the-truck>
+From: Jerrin Shaji George <jerrin.shaji-george@broadcom.com>
+Date: Mon, 14 Dec 2026 11:14:50 -0800
+X-Gm-Features: Aa3M54rp-Fz2t8lMCwGUVJ8xDmKT4pYPJeOU2EhyBD39Y91Q1AcFqfNGyIOgWN8
+Message-ID: <CACKNADXDs2qCVdfD0EOYM_taWREiGw54fHQQq__eCEFFMOXBQA@mail.gmail.com>
+Subject: Re: [PATCH v2 0/2] vmw_balloon: Add arm64 support
+To: Will Deacon <will@kernel.org>
+Cc: Arnd Bergmann <arnd@arndb.de>, Greg Kroah-Hartman <gregkh@linuxfoundation.org>, 
+	Catalin Marinas <catalin.marinas@arm.com>, Cyprien Laplace <cyprien.laplace@broadcom.com>, 
+	Keerthana K <keerthana.kalyanasundaram@broadcom.com>, 
+	Ajay Kaher <ajay.kaher@broadcom.com>, Alexey Makhalov <alexey.makhalov@broadcom.com>, 
+	Broadcom internal kernel review list <bcm-kernel-feedback-list@broadcom.com>, Mark Rutland <mark.rutland@arm.com>, 
+	linux-kernel@vger.kernel.org, virtualization@lists.linux.dev, x86@kernel.org, 
+	linux-arm-kernel@lists.infradead.org
+X-DetectorID-Processed: b00c1d49-9d2e-4205-b15f-d015386d3d5e
+Content-Type: multipart/signed; protocol="application/pkcs7-signature"; micalg=sha-256;
+	boundary="000000000000b7fab706629cdcf2"
 
-Thank you for your contribution! Sashiko AI review found 5 potential
-issues to consider:
-- [High] net: ipa: bam_poll_work() error recovery causes BQL BUG_ON and
-  races
-- [Medium] net: ipa: link failure when QCOM_IPA=3Dy and QCOM_BAM_DMA=3Dm
-- [Medium] net: ipa: v2.x AP_MODEM_RX status_enable forces high-order
-  atomic copies
-- [Medium] net: ipa: v2.x AP_MODEM_TX emits unused TX statuses discarded
-  by AP_LAN_RX
-- [Low] net: ipa: ipa_v2_pipe_count_check() checks channel_id and only
-  warns
---
+--000000000000b7fab706629cdcf2
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
 
-commit dde0af35bf8a69fb6cd19385605db919a5380bd7
-Author: Nickolay Goppen <setotau@mainlining.org>
+On Sun, Dec 13, 2026 at 12:17=E2=80=AFPM Will Deacon <will@kernel.org> wrot=
+e:
+>
+> Completely agreed. There's no need for us to bend over to a broken
+> interface for new functionality, so please fix your hypervisor if you
+> want this to work.
 
-net: ipa: add hw config describing IPA v2.x hardware
+Hi Arnd, Will,
 
-This commit adds configuration data and device tree compatible matches for
-IPA v2.5 and v2.6L hardware, updates COMP_CFG and suspend interrupt handling
-for v2.x, validates v2.6L pipe counts, and exposes v2.x version and MAP
-offload strings in sysfs.
+Thanks for reviewing the series. Before we change the hypervisor,
+would it address your concern if the hypervisor implemented the SMCCC
+vendor hypervisor UID call returning a VMware UUID, and the driver
+checked it with arm_smccc_hypervisor_has_uuid() before using the
+existing HVC #0x86 interface?
 
-> diff --git a/drivers/net/ipa/Makefile b/drivers/net/ipa/Makefile
-> index f644dbe9242e9..acb603e26a759 100644
-> --- a/drivers/net/ipa/Makefile
-> +++ b/drivers/net/ipa/Makefile
-> @@ -7,7 +7,7 @@ IPA_REG_VERSIONS	:=3D	2.6L 3.1 3.5.1 4.2 4.5 4.7 4.9 4.11=
- 5.0 5.5
->  # Some IPA versions can reuse another set of GSI register definitions.
->  GSI_REG_VERSIONS	:=3D	3.1 3.5.1 4.0 4.5 4.9 4.11 5.0
-> =20
-> -IPA_DATA_VERSIONS	:=3D	3.1 3.5.1 4.2 4.5 4.7 4.9 4.11 5.0 5.2 5.5
-> +IPA_DATA_VERSIONS	:=3D	2.5 2.6L 3.1 3.5.1 4.2 4.5 4.7 4.9 4.11 5.0 5.2 5=
-.5
+Thanks,
+Jerrin
 
-[Severity: Medium]
-Does building with CONFIG_QCOM_IPA=3Dy and CONFIG_QCOM_BAM_DMA=3Dm fail to =
-link
-vmlinux with undefined references to bam_dma_poll() and
-bam_dma_set_config()?
+--000000000000b7fab706629cdcf2
+Content-Type: application/pkcs7-signature; name="smime.p7s"
+Content-Transfer-Encoding: base64
+Content-Disposition: attachment; filename="smime.p7s"
+Content-Description: S/MIME Cryptographic Signature
 
-In commit "net: ipa: add support for using BAM as a DMA transport", bam.o is
-linked unconditionally into ipa.o and calls bam_dma_poll() and
-bam_dma_set_config().  In include/linux/dma/qcom_bam_dma.h, those
-declarations are guarded by IS_ENABLED(CONFIG_QCOM_BAM_DMA), which is true
-when QCOM_BAM_DMA=3Dm.  Unlike QCOM_AOSS_QMP, CONFIG_QCOM_IPA in
-drivers/net/ipa/Kconfig is missing a "depends on QCOM_BAM_DMA ||
-QCOM_BAM_DMA=3Dn" dependency (or IS_REACHABLE() in the header).
-
-> diff --git a/drivers/net/ipa/data/ipa_data-v2.5.c b/drivers/net/ipa/data/=
-ipa_data-v2.5.c
-> new file mode 100644
-> index 0000000000000..dc7e358eb9a51
-> --- /dev/null
-> +++ b/drivers/net/ipa/data/ipa_data-v2.5.c
-
-[ ... ]
-
-> +	[IPA_ENDPOINT_AP_MODEM_TX] =3D {
-> +		.ee_id		=3D GSI_EE_AP,
-> +		.channel_id	=3D 4,
-> +		.endpoint_id	=3D 4,
-> +		.channel_name	=3D "ap_modem_tx",
-> +		.toward_ipa	=3D true,
-> +		.channel =3D {
-> +			.tre_count	=3D 256,
-> +			.event_count	=3D 256,
-> +			.tlv_count	=3D 8,
-> +		},
-> +		.endpoint	=3D {
-> +			.config	=3D {
-> +				.checksum	=3D false,
-> +				.qmap		=3D true,
-> +				.status_enable	=3D true,
-> +				.tx =3D {
-> +					/* v2.x firmware: status generation
-> +					 * to the AP LAN consumer only.
-> +					 */
-> +					.status_endpoint =3D
-> +						IPA_ENDPOINT_AP_LAN_RX,
-> +				},
-> +			},
-> +		},
-> +	},
-
-[Severity: Medium]
-Does setting status_enable =3D true on IPA_ENDPOINT_AP_MODEM_TX (here and in
-ipa_data-v2.6L.c) emit TX status elements that AP_LAN_RX always discards?
-
-ipa_endpoint_status() programs STATUS_EN=3D1 and STATUS_ENDP=3D2, so hardwa=
-re
-writes a 32-byte status element to AP_LAN_RX for every uplink packet routed
-to MODEM_LAN_RX.  In ipa_endpoint_status_parse(), ipa_endpoint_status_skip()
-sees STATUS_DST_ENDPOINT !=3D endpoint->endpoint_id and skips every entry,
-causing continuous wasted BAM DMA transfers, NAPI status parsing, and 8 KiB
-page replenishment churn on AP_LAN_RX.
-
-Unless v2.x hardware or modem firmware requires STATUS_EN=3D1 on AP_MODEM_T=
-X,
-setting status_enable to false here would avoid this overhead while keeping
-status_enable on AP_LAN_RX itself.
-
-> +	[IPA_ENDPOINT_AP_MODEM_RX] =3D {
-> +		.ee_id		=3D GSI_EE_AP,
-> +		.channel_id	=3D 5,
-> +		.endpoint_id	=3D 5,
-> +		.channel_name	=3D "ap_modem_rx",
-> +		.toward_ipa	=3D false,
-> +		.channel =3D {
-> +			.tre_count	=3D 256,
-> +			.event_count	=3D 256,
-> +			.tlv_count	=3D 8,
-> +		},
-> +		.endpoint	=3D {
-> +			.config =3D {
-> +				.checksum	=3D false,
-> +				.qmap		=3D true,
-> +				.aggregation	=3D false,
-> +				/* Parse the prepended statuses; this also
-> +				 * recognizes tag-process (IPA_COOKIE) packets.
-> +				 */
-> +				.status_enable	=3D true,
-> +				.rx =3D {
-> +					/* Modem maximum aggregate (63 * 512). */
-> +					.buffer_size	=3D 32768,
-> +				},
-> +			},
-> +		},
-> +	},
-
-[Severity: Medium]
-Can setting status_enable =3D true with a 32 KiB buffer_size on
-IPA_ENDPOINT_AP_MODEM_RX (here and in ipa_data-v2.6L.c) force high-order
-GFP_ATOMIC copies and inflate skb->truesize on every downlink frame?
-
-In ipa_endpoint_trans_complete(), status_enable diverts every completed
-buffer to ipa_endpoint_status_parse() -> ipa_endpoint_skb_copy() instead of
-zero-copy ipa_endpoint_skb_build().  Large QMAP aggregates up to 32256 bytes
-exceed PAGE_SIZE, forcing order-3 or order-4 GFP_ATOMIC allocations and
-full-buffer memcpy() in NAPI softirq before freeing the DMA page, which is
-prone to drops under memory fragmentation.
-
-In addition, ipa_endpoint_status_parse() passes unused space from the
-soon-freed 32 KiB DMA page as extra to ipa_endpoint_skb_copy(), which adds
-it to skb->truesize.  Because the copied skb does not retain the DMA page,
-small packets get charged up to ~32 KiB of phantom truesize, inflating
-sk_rmem_alloc and shrinking TCP receive windows.
-
-> diff --git a/drivers/net/ipa/ipa_main.c b/drivers/net/ipa/ipa_main.c
-> index a29c416d901fc..59afb9f365a3d 100644
-> --- a/drivers/net/ipa/ipa_main.c
-> +++ b/drivers/net/ipa/ipa_main.c
-
-[ ... ]
-
-> +	for_each_set_bit(endpoint_id, ipa->defined, ipa->endpoint_count) {
-> +		u32 id =3D ipa->endpoint[endpoint_id].channel_id;
-> +
-> +		if (id > channel_id)
-> +			channel_id =3D id;
-> +	}
-> +
-> +	if (channel_id >=3D pipe_count)
-> +		dev_warn(ipa->dev, "channel %u out of range (hardware has %u pipes)\n",
-> +			 channel_id, pipe_count);
-> +}
-> +
->  /**
->   * ipa_config() - Configure IPA hardware
->   * @ipa:	IPA pointer
-> @@ -551,6 +590,7 @@ static int ipa_config(struct ipa *ipa, const struct i=
-pa_data *data)
->  	int ret;
-> =20
->  	ipa_hardware_config(ipa, data);
-> +	ipa_v2_pipe_count_check(ipa);
-
-[Severity: Low]
-Should ipa_v2_pipe_count_check() validate endpoint_id rather than
-channel_id, and return an error from ipa_config() on a mismatch?
-
-Per-pipe MMIO registers such as ENDP_INIT_CTRL and ENDP_INIT_CFG are indexed
-by endpoint_id, not the BAM channel_id.  Because ipa_v2_pipe_count_check()
-only logs a warning and ipa_endpoint_config() marks all IPA_ENDPOINT_MAX
-endpoints available on versions below v3.5, probe continues into
-ipa_endpoint_setup() and writes out-of-range pipe offsets that can spill
-into adjacent register blocks.
-
-[ ... ]
-
-> @@ -663,6 +703,18 @@ static int ipa_firmware_load(struct device *dev)
->  }
-> =20
->  static const struct of_device_id ipa_match[] =3D {
-> +	{
-> +		.compatible	=3D "qcom,msm8996-ipa",
-> +		.data		=3D &ipa_data_v2_5,
-> +	},
-> +	{
-> +		.compatible	=3D "qcom,msm8953-ipa",
-> +		.data		=3D &ipa_data_v2_6L,
-> +	},
-> +	{
-> +		.compatible	=3D "qcom,sdm630-ipa",
-> +		.data		=3D &ipa_data_v2_6L,
-> +	},
-
-[Severity: High]
-Enabling these IPA v2.5 and v2.6L compatibles activates the BAM transport
-added in commit "net: ipa: add support for using BAM as a DMA transport".
-Can bam_poll_work() error recovery trigger a BQL BUG_ON() and race with live
-TX/RX producers?
-
-On IPA_ENDPOINT_AP_MODEM_TX, if dmaengine_prep_slave_single() returns NULL
-under memory pressure or dmaengine_submit() fails, bam_trans_commit() jumps
-to err: and sets channel->err_pending before updating trans->byte_count or
-calling gsi_trans_tx_committed() and gsi_trans_tx_queued().  bam_poll_work()
-then calls bam_channel_trans_cancel(), which promotes transactions up to
-free_id - 1 (including the failed transaction and any unqueued batched TX
-transactions) to pending and cancels them.  When NAPI invokes
-bam_channel_update() -> gsi_trans_tx_completed(), trans->byte_count -
-channel->compl_byte_count underflows u32 and hits BUG_ON() in
-dql_completed().
-
-bam_poll_work() also runs without stopping the netdev TX queue, disabling RX
-replenishment, or serializing against ipa_channel_trans_alloc() and
-bam_trans_commit():
-
-CPU0 (bam_poll_work)              CPU1 (TX/RX producer)
-bam_channel_trans_cancel()
-                                  ipa_channel_trans_alloc()
-                                    /* advances free_id */
-  ipa_trans_move_pending(...)
-  ipa_channel_trans_cancel_pending()
-                                  ipa_trans_skb_add() / bam_trans_commit()
-  <NAPI>
-    ipa_trans_free()  <-- use-after-free / DMA-unmap race
-
-Finally, bam_poll_work() calls dmaengine_terminate_sync() ->
-bam_dma_terminate_all() -> bam_chan_init_hw() on an active BAM pipe without
-stopping the IPA hardware engine first, violating bam_dma_terminate_all()'s
-contract.
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261213-qcom-ipa2-=
-support-v3-0-1f3397d83fa1@mainlining.org?part=3D15
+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
+tJVewHuOmXgWQxNWV7Oiszu1d9xAcqyj65s1PrEIIaHnxEM3eTK+teecLEy8QymZjjDTrCHg4x36
+2AczdlQAIiq5TSAucGja5VP8g1zTnfL/RAxEZvLS471GABptArolXY2hMVHdVEYcTduZlu8aHARc
+phXveOB5/l3bPqpMVf2aFalv4ab733Aw6cPuQkbtwpMFifp9Y3s/0HGBfADomK4OeDTDJfuvCp8g
+a907E48SjOJBGkh6c6B3ace2XH+CyB7+WBsoK6hsrV5twAXSe7frgP4lN/4Cm2isQl3D7vXM3PBQ
+ddI2aZzmewTfbgZptt4KCUhZh+t7FGB6ZKppQ++Rx0zsGN1s71MtjJnhXvJyPs9UyL1n7KQPTEX/
+07kwIwdMjxC/hpbZmVq0mVccpMy7FYlTuiwFD+TEnhmxGDTVTJ267fcfrySVBHioA7vugeXaX3yL
+SqGQdCWnsz5LyCxWvcfI7zjiXJLwefechLp0LWEBIH5+0fJPB1lfiy1DUutGDJTh9WZHeXfVVFsf
+rSQ3y0VaTqBESMjYsJnFFYQJ9tZJScBluOYacW6gqPGC6EU+bNYC1wpngwVayaQQMIIGqzCCBJOg
+AwIBAgIMPhWz7TvgaemfZoJJMA0GCSqGSIb3DQEBCwUAMFIxCzAJBgNVBAYTAkJFMRkwFwYDVQQK
+ExBHbG9iYWxTaWduIG52LXNhMSgwJgYDVQQDEx9HbG9iYWxTaWduIEdDQyBSNiBTTUlNRSBDQSAy
+MDIzMB4XDTI1MDcyOTE1MDEyM1oXDTI3MDczMDE1MDEyM1owgewxCzAJBgNVBAYTAlVTMRMwEQYD
+VQQIEwpDYWxpZm9ybmlhMREwDwYDVQQHEwhTYW4gSm9zZTEZMBcGA1UEYRMQTlRSVVMrREUtNjYx
+MDExNzEVMBMGA1UEBBMMU2hhamkgR2VvcmdlMQ8wDQYDVQQqEwZKZXJyaW4xFjAUBgNVBAoTDUJS
+T0FEQ09NIElOQy4xKTAnBgNVBAMMIGplcnJpbi5zaGFqaS1nZW9yZ2VAYnJvYWRjb20uY29tMS8w
+LQYJKoZIhvcNAQkBFiBqZXJyaW4uc2hhamktZ2VvcmdlQGJyb2FkY29tLmNvbTCCASIwDQYJKoZI
+hvcNAQEBBQADggEPADCCAQoCggEBALEshEPVB42Nx7znlkld6mdO9o5aLvCo8UddRY82LT1qGen0
+TsRJt5DEKh709nHmIHw3zNZpIH8rb6r4a4V/6k81uNfzDAmFvZS9aFZoJpLzJmtzU6dRFPMHQ21u
+xkRPbdOxGXyMdGKftNY5URsTq9//msSE879GGbxkZgt99GZHVLc7u5PyI7tJVHgQtWocziM4TcYM
+UBhVd4hdsy5lIoKCYYTxWaOci/ubYq4pBrUHnh4tIMKvHyxSSofRGxkfcsJFgBc6dpmgPV3VTVy0
+9gSfxJqUOuv9KPyMMZgObCih6BBv5rhjgW+seqiRSFxDnjpEMgx6hOlqX9f4AQFVHBUCAwEAAaOC
+AeQwggHgMA4GA1UdDwEB/wQEAwIFoDAMBgNVHRMBAf8EAjAAMIGTBggrBgEFBQcBAQSBhjCBgzBG
+BggrBgEFBQcwAoY6aHR0cDovL3NlY3VyZS5nbG9iYWxzaWduLmNvbS9jYWNlcnQvZ3NnY2NyNnNt
+aW1lY2EyMDIzLmNydDA5BggrBgEFBQcwAYYtaHR0cDovL29jc3AuZ2xvYmFsc2lnbi5jb20vZ3Nn
+Y2NyNnNtaW1lY2EyMDIzMGUGA1UdIAReMFwwCQYHZ4EMAQUDAzALBgkrBgEEAaAyASgwQgYKKwYB
+BAGgMgoDAjA0MDIGCCsGAQUFBwIBFiZodHRwczovL3d3dy5nbG9iYWxzaWduLmNvbS9yZXBvc2l0
+b3J5LzBBBgNVHR8EOjA4MDagNKAyhjBodHRwOi8vY3JsLmdsb2JhbHNpZ24uY29tL2dzZ2NjcjZz
+bWltZWNhMjAyMy5jcmwwKwYDVR0RBCQwIoEgamVycmluLnNoYWppLWdlb3JnZUBicm9hZGNvbS5j
+b20wEwYDVR0lBAwwCgYIKwYBBQUHAwQwHwYDVR0jBBgwFoAUACk2nlx6ug+vLVAt26AjhRiwoJIw
+HQYDVR0OBBYEFNzwlIsT9G1gvlN4ZOxVZ7f4sXZHMA0GCSqGSIb3DQEBCwUAA4ICAQAtTYRRcLyf
+LMvrD9X6SJ9UZZS4lgzWxoHEwfB1/CRT/psbN0XeIpxt0xizQOgRhO3HtUXW4eCXJwHkkHhwC9cf
+LGZATJH5ylsg50WBC268I4jAlx610gdnmBX4xlJhuqZZvyhKXbyB9KaZjyHPJOhpbyS7ng/L1Hz3
+AbkyBj4Il5LQIBG8HULDlUYmDXtzZUa+OcZhsYQp0O1j+sLG2jCSMM3d6q/VnPn2AKWd3r/SjCSI
+DHIyCiCZDUZNoNh+yWV5MEvLmD5qPvv0MUkWu1I9GQmgJheGqVWCEmF/T5vnYDmztgZ/rhTILUb4
+7Ie0RK91y1hHj2gaNqY5uA4mPMM+CAN56o+bgicZ1eVyjxdf/timEkfZKsj37HHIwgdHFEyiveu1
+5ITN7xWQg8a2Q+Ld4HL45WzMWAXuDSJjFpDdyY6WuWoHOlRFHvPAXd4yeNGrh6+WlAaps9qL3lHj
+ngnA2OU+Qp0SdBjQ+xiR2axG6cTCYq3UiweEn76j0ggkdcETSHaGr8zG9MQhGJU4tHzv9oHvhqmi
+uISITvK33cxCY572OYyWqYPrcpzjBmoRBhcBPF3VBU10MquxE/wI15PGYBRSwKhd7+UcBOnskP9K
+XcLEu/gKuSOZ0Dw9nDx627ZkPeoZ6VWzZ6kSY2K9FQHSIFOtxJ41KNVDbG40jnt7VzGCAlcwggJT
+AgEBMGIwUjELMAkGA1UEBhMCQkUxGTAXBgNVBAoTEEdsb2JhbFNpZ24gbnYtc2ExKDAmBgNVBAMT
+H0dsb2JhbFNpZ24gR0NDIFI2IFNNSU1FIENBIDIwMjMCDD4Vs+074Gnpn2aCSTANBglghkgBZQME
+AgEFAKCBxzAvBgkqhkiG9w0BCQQxIgQgLSAy+troiFpICnpxh0TtU7eWCwsnWUX3H9CCYSdFfFow
+GAYJKoZIhvcNAQkDMQsGCSqGSIb3DQEHATAcBgkqhkiG9w0BCQUxDxcNMjYxMjE0MTkxNTE3WjBc
+BgkqhkiG9w0BCQ8xTzBNMAsGCWCGSAFlAwQBKjALBglghkgBZQMEARYwCwYJYIZIAWUDBAECMAoG
+CCqGSIb3DQMHMAsGCSqGSIb3DQEBBzALBglghkgBZQMEAgEwDQYJKoZIhvcNAQEBBQAEggEAkB/a
+jPiz2xJhEM4CkD5CwhsemmlpaTrNHWDRlfsCPa0luT8YHl5mT6/W3yJxDTeL1FUzMOZPUa2+gVoA
+BVcYHDUoeC1V49XoFTLvKo070gejUAEStZKthRyKFKRVaIVOZMsoze7M+54UZTpaom6MVxeMMucR
+Q2z3OCrpriSsxMtPx0+wzPLUYQXw5FhZyBNWIdxyBgpRBHQtcjvoPn3SwfgV+nB4RF/PjxmXGMiC
+yGkKA/XPibC5rRo19r1/tuhkYI43Te6GGPC7+TeNSYxaDOf+Z82eXkDg6pxHDx8fUgCKZXm0Kvds
+UOQ0Yr0BA1SXM76+B7yaX3I5gBTTktOCuw==
+--000000000000b7fab706629cdcf2--
