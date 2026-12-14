@@ -1,89 +1,89 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.41
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.41
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797236450;
-	b=TUqSS+aJckdGQxh+D2ylhCXHqiKz7mfT+UIfmcGgG+e5vVLmQkR+8tgArztQzR/vMFnI
-	 FRqMCOwyTd5WX/ZmIyBKYVO548+jPMKYECtkrX0SgB/tktcjhtphhzASJUryO+Ca6WMr/
-	 Pzf2MbYCsjOKbh07PePwGFIEi1hMMndptmmfI7JCx73bY7Wn0yVn0ajTowtYQILG8gyiY
-	 X8uNRT8tteEY6WUIVM8vJYpj5dHjVdVYxrfZ+S/x1JAl+Hrmshct0/CEHod7FJMOGzIyc
-	 kp/GgZ9wixd3MJIeH/DS/EQzaStr1Ww4AQ/U/QGyyDAbdUMVopBPMhuJzfgxFrLd4Eg==
+	t=1797236452;
+	b=GvsxxAI0pLxuwo5b8o2wt8MEbV0WH+9EII2OCUbsZA0Sa81nSqp8at6ADt9CiXQpc3tY
+	 vsXSs+Ktk/5zA7DP50PBAYGnVE/YK79f3MAPB2TMzp6/7/ZVlhTiGKTNgxGbQOGFc94xc
+	 8qHimPd1z+psraXnrf0kQ7xdEBXmUm9SxfAU20C/vEVe3FPAdo0k8mom+wI1CQY/Kx4Z7
+	 ovgUn9MX6nKfhCeSEU5P5SnZbrtstxR4UB6y8Rz1TYx+H9OwEbCOcSHFvnArMWDRVgzeh
+	 3YxOQVoGV5CCgPF/ReknS628GadO3sfiwDk2kShUYPFC9NbFF7SWqQIZIt6ZhEiW7gQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797236450;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797236452;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
 	 Date:Message-ID:In-Reply-To:References:From:Subject:To:Cc:
 	 MIME-Version:Content-Type:Content-Disposition:User-Agent;
-	bh=AUtX93h6SmSyrtOF77sUizP1FwDiFTS4dQkB4pGz610=;
-	b=pTID7GWjdHThs/LidF7pk+5Oi6JeytMvYbfB/kJeXFNpts/XdzD8vmgwrGCLXIrlMBzb
-	 m27iIWt9qNXJ0np4mj5cyaldoWqwAEtMrvOZYw+oMxwARQSYapwotJOzVrYCzqAKjxW1S
-	 wyamhQv3aY9tQMcqHUe2PeDx4PjOZ/n+cnoxXUjCJt4bcnWu8rgPBjQCL+7CWlbMGRieh
-	 PNJbmhrkyLp/4VtjKAvojogX4gy/wiYQAYID8WK8s2TYbj/DpDevDkF2okbjactq+qiaq
-	 +xjrt4bs3uKLUmqllE7EKXv+VEMObYlerlWd8JuC6/j16S6SMhVqIFvqY7JeRTgmEyA==
+	bh=HMfZR76B8uYV0v35hX3S+LPlXQltoOPpJU0vaeToO1k=;
+	b=DrHMxwD8o9ILr2WdQcr9Kb8FO1xBY9m/TbrB2w6TMRICDUIgd3U8bJGFFu43w+HfmqRS
+	 /vxciwZn3+FpK6h82GgF/NuKTw+44DerGcqF4q6l8nEB3U9fD1buPNqVs0f3st6ADUwH0
+	 RBzOIw11XOPN01B6W01kXdXAQkZTvd7Kfi49ZG7aR5dtyU1PmP+TmaPBo7RsF5NAK91tU
+	 ljnXiK3B6bQN0vHsxvP7dbb38a1C+9xPk3gU+O/PLcDkzNEf8O3keNOngseCEilervaNJ
+	 ZDAfWstZCqTPW/b8wTJdGq8XZlJYAnrbwrusYtoksSQb2dZYx+F77q+vzNKtxkkwcSg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=chrisdown.name;
 	spf=pass smtp.mailfrom=chrisdown.name;
-	dkim=pass header.d=chrisdown.name header.i=@chrisdown.name header.a=rsa-sha256 header.s=google header.b=q51qDtom;
-	arc=none smtp.remote-ip=209.85.128.41
-Received: from mail-wm1-f41.google.com (mail-wm1-f41.google.com [209.85.128.41])
+	dkim=pass header.d=chrisdown.name header.i=@chrisdown.name header.a=rsa-sha256 header.s=google header.b=Z9ULWIEC;
+	arc=none smtp.remote-ip=209.85.221.41
+Received: from mail-wr1-f41.google.com (mail-wr1-f41.google.com [209.85.221.41])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 372D1606A32E
-	for <linux-kernel@vger.kernel.org>; Mon, 14 Dec 2026 08:20:50 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 372D1606A32E
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4C24D606A32D
+	for <linux-kernel@vger.kernel.org>; Mon, 14 Dec 2026 08:20:52 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4C24D606A32D
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=chrisdown.name
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=chrisdown.name
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=chrisdown.name header.i=@chrisdown.name header.a=rsa-sha256 header.s=google header.b=q51qDtom
-Received: by mail-wm1-f41.google.com with SMTP id 5b1f17b1804b1-4bc1c346855so37166095e9.1
-        for <linux-kernel@vger.kernel.org>; Mon, 14 Dec 2026 00:20:49 -0800 (PST)
+	dkim=pass (1024-bit key) header.d=chrisdown.name header.i=@chrisdown.name header.a=rsa-sha256 header.s=google header.b=Z9ULWIEC
+Received: by mail-wr1-f41.google.com with SMTP id ffacd0b85a97d-49412eb1474so1657948f8f.3
+        for <linux-kernel@vger.kernel.org>; Mon, 14 Dec 2026 00:20:52 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=chrisdown.name; s=google; t=1797236448; x=1797841248; darn=vger.kernel.org;
+        d=chrisdown.name; s=google; t=1797236451; x=1797841251; darn=vger.kernel.org;
         h=user-agent:content-disposition:content-type:mime-version:cc:to
          :subject:from:references:in-reply-to:message-id:date:from:to:cc
          :subject:date:message-id:reply-to:content-type;
-        bh=AUtX93h6SmSyrtOF77sUizP1FwDiFTS4dQkB4pGz610=;
-        b=q51qDtomGkB++E8tPvFcHuWZvl4UhHVt8/MNDSgB0+oah3gRwrPEegmeojLsf17ZZc
-         z8rlgWk9FK7Ab6f0DCSsJoYaMKLyj78hhRbk8vOxNbIhgKamOGx3eJ0p6pJpz0sH1BzR
-         jKgGDqcHcC7bFSK2Rrkg/Kp6ABL/weyRWowhs=
+        bh=HMfZR76B8uYV0v35hX3S+LPlXQltoOPpJU0vaeToO1k=;
+        b=Z9ULWIECcDRnBP26EF448IUlJl2okJScjpqTbpdFMoGAC/3Qge9CJvU3PAE+bNFKQv
+         cMYF9KyPGjJGrBxh3Wi1KE6ybI3gpYgV7BLA0sAgfLU9rdHacPKvTsMTJdxxYfDoTY3g
+         YJ92Z2E7UYHqEYM0yCjRPXFvWLwPoYN4yg8Fo=
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797236448; x=1797841248;
+        d=1e100.net; s=20260707; t=1797236451; x=1797841251;
         h=user-agent:content-disposition:content-type:mime-version:cc:to
          :subject:from:references:in-reply-to:message-id:date:x-gm-gg
          :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=AUtX93h6SmSyrtOF77sUizP1FwDiFTS4dQkB4pGz610=;
-        b=oiMGaX6jRDN5xAv8v8qVtPSmmyIZPERCGrSbii9UvrnV2qTdevlWIx1oHIUelmK7I8
-         bX/8p4BnekQcl//ASd+tAw1E6vgKqcjjK9JowGZKfF7Y/fwSlXXbij+3C1Cc3c01yExZ
-         adFjn+1gfwo9cC+PPLm0+XHyE06n0c18HkKv0XR8MUHenUeTk84oJyEc52aP7NcHBS+E
-         x6BUuvAKpFF8JV2f6QRA3BtcED49KhPKXiq7DZClV+4tmI1hD5b51i3tLHWwhfCcVETx
-         WadzBlcBO4V/Uy7D8PXv5vzyCllxip4h7cDo/vNlgsNRwYZeTWwlsedYdRgI3wrj8j5q
-         LHNg==
-X-Forwarded-Encrypted: i=1; AL+hErExyS9llD5UqpmyGm3IeeRQG+2ViloPiGvObayDI8wHBRKXk5zfkbv//RG2b3sTxB+fOGoe5pUfQGO66Ik=@vger.kernel.org
-X-Gm-Message-State: APuU4Z9un46WswTB3AaOusa8fdmllnfxWdfz54kDQ6rXPIpXpRrd56GF
-	i1BaA+q8/HNssaSqo1st55BPLgJhpEQVTftiQH22bLQ01JFbTUexfQiueUWlsCqfoyU=
-X-Gm-Gg: AZFdTZc3hnRPy7qW26xEc8yYy4h+ukL5Gi70L9xHA83I17/jg9GsSKuzaOMIchKS8Dp
-	bEx6NbOfxvl2Neg1VGyK3Foz7JhAsNhvRFH7GYKAV63CcArd6AMEenK6Uql3Ataqxr5oOBPvmMa
-	sHVidyl4AyZOiU9IJ+kIpGc3Ox4l0yqr72aUB2wKCeF33J4HYHxV+GUC9+yqJE600+5hYqhOHdd
-	rFcdup+GAwVBpwzlZlcdj3E1Nk4Wl4Kv6DHr+X+g0AQKbOQPvAmNv/DGJsyB7jzWR2kEAjAGoJD
-	lr0e+fBTrD54ucufsKLdk1HYRbaiTtnX8JmDoK/JslJIc7D22c6tqSaw+89NzJ4hk/cbS7SV3J5
-	JH1dIORjG+05TazSdaUN844sojgCVdaNyRsjVADg+RYrjr2Viqvk87RJ7MdywSbfbznmo2y8WNX
-	dXDxfdkaYKpbZdGY5oRNrJwgzn3c/Ym6DFGsSGNrCJDC9Z3OQX0FEd/cjDvELHG/Q2exweeUPe1
-	fylQKzODIU2i+GhAixEUnEqFDJuCLn5ztRlIV/QIPebbimraRXsDlQNQExBGMAoQxasbGcPvSSG
-	kkqDQ2WKwOn+WzXFazDrxylsRJNeTeWcCptDWXY1Qjqu25tQFJAG3SBqrqiUJCR4IUf3yQPlw2s
-	9PUMbu4WrG6GNm0gdZUg4Q7lyE9roddsksiO08PM1RA04U/N82b679lZYiU7V+0DMxOkxZOfyJG
-	fE9CVE+YtJOxbbD15qQ0XCii0HdUWZSh9DpqPVfgA15kN4SAXKSjPfQ6g=
-X-Received: by 2002:a05:600c:6748:b0:4bd:8449:7903 with SMTP id 5b1f17b1804b1-4bd84497fbdmr20779875e9.28.1797236448560;
-        Mon, 14 Dec 2026 00:20:48 -0800 (PST)
+        bh=HMfZR76B8uYV0v35hX3S+LPlXQltoOPpJU0vaeToO1k=;
+        b=ITieGYWcmDxTDZIpLv4SLsPNjW4uzRsUdSolZjItlCty3h+0AjJB0eJEEAu8IIJ+TZ
+         S4vunDZ4A4xAF7tM7fBdWM5sdJD7PmBGJraeY1OBwelrvTpSXhNohIXWHgvv4HxF3fHr
+         wyFnp04DYFtu/HvfBFMTOvoy3tQzWKh/Oh44AmLrohOgoM8v+mPni0YMVH7PmLFU1ZgK
+         hRgde8dTIkkqzY/84q1EuzZtNvUolfI4UBHHLFFz1Py4mfMTQ8QH6UN2qQ7w+vSG6GUo
+         2ONBoPsN8ufFaQYkEn20fFuaL1nHbHdPuBtEthx/oBQ0+Sff23U71oA6GLD6eTqit9YB
+         4cdA==
+X-Forwarded-Encrypted: i=1; AL+hErHGOcNq5Tnv3cFIkwy++MDmvWOvWRmCwNCxbULlZCffLbwk5JkCV3b9V2tgq8SDL7OcntigFJATPskR7NI=@vger.kernel.org
+X-Gm-Message-State: AB4q+uFz+6jG6yfIcraircV9VuwkHwF05fJYD/d6cGlT6VPlh8/4xVvN
+	sit2w4o7yOBWxeo1Zy+M02Ipt1r3/bMpwJHFzOBvsdvkkCP5gdqvwD+zcUd9bTZkKDA=
+X-Gm-Gg: AZFdTZcJ83mOxA4fbknx4BGJKr7u7eMaptRn12RqXLKxz9BdBQpnuwFQzja/ttYPIw8
+	xnyMVdDOiUfsoj6RMKZEcp88Wnr+TjYMtyHqhBexm2iOAZsrvQ98LiJsNpyyuzUmy8PHGWTflr8
+	rNBPDSgp20PsHKNDNHf3nEXYZUQvo56t722DUzgKucGeH8HI14Pr1fkovrND8Yo3YiKCxqz5Ym/
+	/QlDz0igQ0D+6DW92quamllGgoswl6R1TOQcuyOBKxQmMVCXnd4Y9zHj6lO3pKwFuOrmghPhwfQ
+	H2+jKrSuF3kZRcV6aemJJkm0/NlSkRjhjaQ2rla5VD/DaaJWz0TohraNHEXRqRjk8TcIIi2x7wf
+	O5+x1qp8m0WDdDmZ6bbKcD0d/L5knIqVASf1RzBqsLaYD83qt+LWOXFw515X1asY/SW1uuhm2Xv
+	pT5k4hHiHihfSHR7hDG5A/mG7/Tp8F+EBuNIJdWUsvaX3Z5YDw9tLTm3rXoFKvlllhd+X0BEntN
+	vwyMUTwTMWSc/6O0ovYUW5/qjZs5TZyYZJoKEslCiMcDwyfm5dVho/9XoojgnaYYn+pbGewxLxs
+	HsHSypZf/vEbdAeThIprj9OO86fIshq9dZf03KQdLy3teorkLpk8/US4566wwNCgGZpfYW5n+IT
+	obDJ+D4D6dce1gAdTY4N799Rg+u+euQdB3Um2Xl8aIXbbDgz8nL66kecLulC1M73cYJqaOBVNYk
+	nTwbD95773mrias/cWlizQkMCnU20nKq4FR3exTfRqR7vvjLD+wCaYNPM=
+X-Received: by 2002:a05:6000:27dc:b0:4dc:aa9a:aedb with SMTP id ffacd0b85a97d-4e4e68ac920mr7070197f8f.52.1797236450619;
+        Mon, 14 Dec 2026 00:20:50 -0800 (PST)
 Received: from localhost ([169.150.197.53])
-        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bc2a4960absm340412545e9.8.2026.12.14.00.20.47
+        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4e64a1528b3sm8835179f8f.4.2026.12.14.00.20.49
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Mon, 14 Dec 2026 00:20:47 -0800 (PST)
-Date: Mon, 14 Dec 2026 08:20:45 +0000
-Message-ID: <7c7782c0c86b54ae2259f5833c52ab08e36a0f76.1797236338.git.chris@chrisdown.name>
+        Mon, 14 Dec 2026 00:20:50 -0800 (PST)
+Date: Mon, 14 Dec 2026 08:20:47 +0000
+Message-ID: <f5ba3a23fceb81df08a3fad2db5ab987cfd96e48.1797236338.git.chris@chrisdown.name>
 In-Reply-To: <cover.1797236338.git.chris@chrisdown.name>
 References: <cover.1797236338.git.chris@chrisdown.name>
 From: Chris Down <chris@chrisdown.name>
-Subject: [PATCH 2/3] sched/psi: Mind cachelines when laying out psi_group
+Subject: [PATCH 3/3] sched/psi: Inline psi_group_change()
 To: Johannes Weiner <hannes@cmpxchg.org>,
     Suren Baghdasaryan <surenb@google.com>,
     Ingo Molnar <mingo@redhat.com>,
@@ -113,95 +113,64 @@ Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
 User-Agent: Mutt/2.4.3 (cc9e3943) (2026-10-09)
 
-During psi_group_change() we read parent, pcpu and enabled from the
-first cacheline of struct psi_group, the pending bit of avgs_work from
-the second and rtpoll_states from the eleventh. The first one also holds
-avgs_lock.
+psi_task_change() and psi_task_switch() call psi_group_change() for each
+level of the hierarchy affected by a task state change.
 
-Let's keep fields the scheduler will access in the first cacheline by
-moving pcpu, enabled, rtpoll_states and avgs_work up behind parent:
+Force psi_group_change() inline so GCC can specialise it for each
+caller. For example, when psi_task_switch() sets TSK_ONCPU for the
+incoming task, the clear and set masks are known at compile time and GCC
+can eliminate both loops over their bits.
 
-    struct psi_group *         parent;               /*     0     8 */
-    struct psi_group_cpu *     pcpu;                 /*     8     8 */
-    bool                       enabled;              /*    16     1 */
-    u32                        rtpoll_states;        /*    20     4 */
-    u64                        rtpoll_min_period;    /*    24     8 */
-    struct delayed_work        avgs_work;            /*    32    88 */
-    struct mutex               avgs_lock;            /*   120    24 */
+GCC keeps the helper out of line with a plain inline because it is
+relatively large and has five call sites. This is called pretty
+frequently, so small savings here add up a lot.
 
-rtpoll_min_period also comes along so that avgs_work is split in the
-right place, because its work_struct, which has the pending bit, ends
-the first cacheline and its timer starts the second. The timer wheel
-writes to the list pointers of a pending timer when a neighbour is
-removed, which would otherwise dirty the cacheline for every CPU.
+This costs about 1.3k of text. From bloat-o-meter on
+kernel/sched/build_utility.o on x86_64 with GCC 16.2.1, without the
+string constants which only moved:
 
-Struct size overall in practice remains the same (at 768 bytes) on my
-system.
+    Function                                     old     new   delta
+    psi_task_switch                              730    1707    +977
+    psi_task_change                              256     760    +504
+    psi_cgroup_restart                           283     567    +284
+    test_states                                    -     201    +201
+    psi_task_switch.cold                           -     171    +171
+    psi_task_change.cold                           -      82     +82
+    psi_trigger_destroy                          585     601     +16
+    prepare_to_wait_event                        355     339     -16
+    collect_percpu_times                         980     948     -32
+    psi_group_change.cold                         88       -     -88
+    psi_group_change                             727       -    -727
+    Total: Before=164409, After=165766, chg +0.83%
 
-To see the difference the groups have to be cold, so I had one task wake
-1500 others in turn through pipes on one CPU, each of them in a cgroup
-of its own nine levels deep. On my i9-14900HX, the median round trip
-went from 5815 ns to 5622 ns.
+With clang 23.1.5 the same three functions grow by about 2.0k.
+
+On my i9-14900HX with both tasks pinned to one CPU, each in a cgroup
+five levels deep, the median went from 1864 ns to 1815 ns for "perf
+bench sched pipe -l 500000 -G <cgroup>,<cgroup>".
 
 Signed-off-by: Chris Down <chris@chrisdown.name>
 ---
- include/linux/psi_types.h | 26 +++++++++++++++++---------
- 1 file changed, 17 insertions(+), 9 deletions(-)
+ kernel/sched/psi.c | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/include/linux/psi_types.h b/include/linux/psi_types.h
-index dd10c22299ab..3ca9aafcb127 100644
---- a/include/linux/psi_types.h
-+++ b/include/linux/psi_types.h
-@@ -158,23 +158,33 @@ struct psi_trigger {
- };
+diff --git a/kernel/sched/psi.c b/kernel/sched/psi.c
+index 1201b947e130..1a2333cda8ff 100644
+--- a/kernel/sched/psi.c
++++ b/kernel/sched/psi.c
+@@ -788,9 +788,9 @@ static void record_times(struct psi_group_cpu *groupc, u64 now)
+ #define for_each_group(iter, group) \
+ 	for (typeof(group) iter = group; iter; iter = iter->parent)
  
- struct psi_group {
--	struct psi_group *parent;
--	bool enabled;
-+	/* 1st cacheline read by the scheduler on every task state change */
- 
--	/* Protects data used by the aggregator */
--	struct mutex avgs_lock;
-+	struct psi_group *parent ____cacheline_aligned_in_smp;
- 
- 	/* Per-cpu task state & time tracking */
- 	struct psi_group_cpu __percpu *pcpu;
- 
-+	bool enabled;
-+
-+	u32 rtpoll_states;
-+	u64 rtpoll_min_period;
-+
-+	/*
-+	 * Aggregator work control. The scheduler checks whether the work
-+	 * is pending. Keep its timer out of the 1st cacheline, as the
-+	 * timer wheel writes to it when other timers come and go.
-+	 */
-+	struct delayed_work avgs_work;
-+
-+	/* Protects data used by the aggregator */
-+	struct mutex avgs_lock;
-+
- 	/* Running pressure averages */
- 	u64 avg_total[NR_PSI_STATES - 1];
- 	u64 avg_last_update;
- 	u64 avg_next_update;
- 
--	/* Aggregator work control */
--	struct delayed_work avgs_work;
--
- 	/* Unprivileged triggers against N*PSI_FREQ windows */
- 	struct list_head avg_triggers;
- 	u32 avg_nr_triggers[NR_PSI_STATES - 1];
-@@ -196,8 +206,6 @@ struct psi_group {
- 	/* Configured RT polling triggers */
- 	struct list_head rtpoll_triggers;
- 	u32 rtpoll_nr_triggers[NR_PSI_STATES - 1];
--	u32 rtpoll_states;
--	u64 rtpoll_min_period;
- 
- 	/* Total stall times at the start of RT polling monitor activation */
- 	u64 rtpoll_total[NR_PSI_STATES - 1];
+-static void psi_group_change(struct psi_group *group, int cpu,
+-			     unsigned int clear, unsigned int set,
+-			     u64 now, bool wake_clock)
++static __always_inline void psi_group_change(struct psi_group *group, int cpu,
++					     unsigned int clear, unsigned int set,
++					     u64 now, bool wake_clock)
+ {
+ 	struct psi_group_cpu *groupc;
+ 	unsigned int t, m;
 -- 
 2.56.1
 
