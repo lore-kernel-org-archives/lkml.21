@@ -1,92 +1,61 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.214.178
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=13.77.154.182
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797268704;
-	b=a8VF0tek6sRJfIpeyi1OSXH1MDdfkIg41GwIshYzWxT6ktOWYWAO6oMkM1RUgX/+m1zh
-	 bQEvjDSWjY6vnxEKy6YfguuRJA+IOTFoxbALu1Z0wjDx27qHPJbg6WqlvUE9JNs0doat6
-	 /zLEIkMHV2oFMh8y9MLGZmG5d2d7eRlSqWhz0uWauJT5phhhxvXPwYdnFLCwUhFnzdrv0
-	 H0QVnD4r3lUW4Z9/TyIAqI7ZEuZmGBPBcVImFi7R47f/NHrxM7Ny+uDjVnr+nk8tC69m0
-	 ce0v3hV4X+K6DmpS1csOcUGoQnYFabhkOaP7FWQiv9UqJhdGx35EPXPgC0EQw5cdIFw==
+	t=1797268718;
+	b=MpkzY42AV5HuzujyV9BpG0MVvB8nMZ0Wu3/XKn9O9R1P0YKDergRZiGwLpZstf3sdxZy
+	 QJOMoqP2XHrv14rdQQTZWbM/A7X1xHIUGmecQ09cOfE05Rgtw+9F34MxM4mBv+9E/5AM0
+	 hbvXQhkR4kU9bhrVVAvyyWVQgdvN4cEAIfMHhXB5oSDLw3Q6czXqj3OzKvonjvNpjAJyG
+	 2yr621nsH3az821N1kY8D1r1zfDd8WrxhxzY8ztU0box6Uzul9AiISiubrFReZ0M0WMiN
+	 djScWl6w7+BbZ3HcXzKjpGt560jWHcYB03+f9vPAZCM4mrP05OH6MZqSnSLfJh7iYug==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797268704;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=oPSUd4luxXQc3k/JiJmaM3f1iNcLAjb4GXQeNZGKPuA=;
-	b=wSExcki2ioCWaaQQSHEu54Ou6enA1drDE6dJIlEyTcU0pv5CLlH+nmjEiP8seZ3h2ilU
-	 pzGrIrmyiybr53l0TogB6ONSZ9O/CRdyLe6jUsxWEJwhOU+crGZ/8umbCCVCBywmXzhjm
-	 DaaJLNkeWetWzFCbPpvq3waKB1WW9rk5J6mxbaAOIH9ahr//s99hJU4e415M+KsgjTITQ
-	 5Xe/2EhnexWXHZ02Oq9woH7TU1HiDY+kpkm8Vb7SDRruCBz3p7URdhArQAn6hvyJ2fyau
-	 OOAP8BrZeteMFnwu5T8UzqsdRHxR4kf4467am3yyVuo+4XCwugdEl3sPEkPku01S5wg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797268718;
+	h=DMARC-Filter:Received:DKIM-Filter:DKIM-Signature:Date:From:To:Cc:
+	 Subject:Message-ID:References:MIME-Version:Content-Type:
+	 Content-Disposition:In-Reply-To:X-Spam-Status:X-Spam-Checker-Version;
+	bh=piIQHco/72FL/3WIuW0/feMe5S+orQE6oBD440cLErM=;
+	b=lVpURLfMfh9uROZmE/wgeUS8J0wYn42HgX6UALoXu0izJm5SQhFxJlTHwEoLDhsQuLG9
+	 XlSKpgq3q/7h2fpkh177NzgRJL4wIWwItX4j1//2smeFPNZzuxYHZPomr55tlgQ172tFR
+	 cmGzNUtYUxCtGw97MsNJ1LES4EnwzNtihwwA31ae+S+qIX1wSRiLH2evXLrbXChqViQYZ
+	 WAQR4Z3FtNH30zVs3yaJ//4NklkP7pXnjZohI7jwZV5MUSjHqVxahv+D29+CaTHA7WKE9
+	 xBJGEespWEJwJOt1/jh5IkFdBPBUpk+KOb/2dLT9gASDOVtBR1bAs592sP2i7Er6ECQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=utv4WrII;
-	arc=none smtp.remote-ip=209.85.214.178
-Received: from mail-pl1-f178.google.com (mail-pl1-f178.google.com [209.85.214.178])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
-	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D9D76606A31D
-	for <linux-kernel@vger.kernel.org>; Mon, 14 Dec 2026 17:18:23 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D9D76606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	dmarc=pass header.from=linux.microsoft.com;
+	spf=pass smtp.mailfrom=linux.microsoft.com;
+	dkim=pass header.d=linux.microsoft.com header.i=@linux.microsoft.com header.a=rsa-sha256 header.s=default header.b=Y43ntomO;
+	arc=none smtp.remote-ip=13.77.154.182
+Received: from linux.microsoft.com (linux.microsoft.com [13.77.154.182])
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 0DDEE606A31D;
+	Mon, 14 Dec 2026 17:18:37 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0DDEE606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.microsoft.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.microsoft.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=utv4WrII
-Received: by mail-pl1-f178.google.com with SMTP id d9443c01a7336-2f03920c477so29027835ad.2
-        for <linux-kernel@vger.kernel.org>; Mon, 14 Dec 2026 09:18:23 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797268703; x=1797873503; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=oPSUd4luxXQc3k/JiJmaM3f1iNcLAjb4GXQeNZGKPuA=;
-        b=utv4WrIIj1xdt8Lk8MdV11ABrY9/BAvMmNPRle7H5uz/Pwxa7UwFIJorGfjQ62c4ze
-         uRYqS2AQCFgR5KUjm7FJebfQvM4XjLsin/Cy0IDK/TTT0L3lac91D9cN9gESiasv67uo
-         yP2xTDul/7FhCMCwyLKrJmgHYhgQC3sEmpT4B61/aRzVYeMFSBiECvI1GYbGrAqBk/kE
-         Fj+ntJpc3KTvtebfWq5L0lAS3LgjncEAXAyQ26ehrXY4HD0d7GD2nuWKDtjfOhDyV3+i
-         GQ7mwieRlaKLtS2BnfRM6csOBwf0SO0fEdlkf0duBEipRoSo4vXGxrRJAl5ZOrynAqd6
-         C+Cw==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797268703; x=1797873503;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=oPSUd4luxXQc3k/JiJmaM3f1iNcLAjb4GXQeNZGKPuA=;
-        b=DzNlaNUHiwKDU8c+UFKi408amf/Emh7bwy0fy2kQnFT0GWz8XH+m9P/xz94IDoU9eq
-         Hqh5y72HXKWQfKkhHkLw0F9/WGqGbDt0+7ahIQCpMYHgcPi9pyzfxVKY2YfEuns/gJFv
-         NmrM7CUfHkjGACNdDues5Z1Bk7nlhN1wrkX1qXE9IirhnspBLzMQfaVz01WM9w2KV7Y+
-         2Pzx35ViQmQEeu0u2oCdoWF0X2FKDj1Py1IEyt9UPwOaywiyPyUJLntg4sDMUb8kJ5dw
-         Kuai3NaxhpjX5avNjCzSlbCci8rTvYbBTGwerSathm2l1x0bbxt7y04JCdY8Jt97VkxS
-         f2zg==
-X-Forwarded-Encrypted: i=1; AL+hErG4XgZHvCqiI/UPdOKavwcwiyve9V2ce5uR4fWGb40wYuX8Tb6+9aRpt4uLwZn7p402v6EN4IlBVlNH+I8=@vger.kernel.org
-X-Gm-Message-State: AB4q+uFcgY3Rwd5fc63XbvdNTOsamp2CzJ/9jXnyn/c7e2A/z7F6RLJm
-	urP5BFvDvy6y9MYBmsrf2GRjk8C4UxZL89+J2HCqiJ/UYPJOxeymStvUxzLxpeVjpkUl3A==
-X-Gm-Gg: AZFdTZd+mIXqup2CZghlbFu1bda5LLRo2rHrAhYFi35nUOS6pZ4Hp55RhQwphaiGAwa
-	UTQt1qVu1J9GwCkBN8sNbhI8Zo52SHJNZoGurJ/KkxiB6EZw4nWgZl+50BNvgKs0IBrf6wo0I5F
-	O0RZdzPV6pyHR/eetA1xm+ReueLWR9PfhH+N3E6+3NNmU+296JeUzQ9KNGyv1cTGusCUpTzETpx
-	pdkvTKghx4aTUrds4zGTMl8k1faSOG6J5Pji2tfYSY3iOoUEyJHyGhh/XPfkEWsMcjeFf2ecmUl
-	P1eAAvZsctoBEwnVTLQJqhn95dYV8fbh6oPUBX0Tyx0MXgmgwtYsjJCdNocG9WMwrxUSID2ijm5
-	wF69N7tZjfqEZO2gfVNq3Ge+vcH0S9Vg+y+22F/1iyru77pKSeBYOIZqYegnOt6kfo7uJihb/0v
-	vCot8vD68KnOo4uTZtw1AdhKtVKAigFag1zII1ChrvW2iU3ZeZizJMkilD7+DzITMdOnkgzDCEu
-	8vY429PeCZqO0GE09RL5pNmY4EyflrLCMAufkkScNmdV0bPmBO/IAK8XEURUxBd/1dOvFXsHgBw
-	gUhV0Q0Ji0ttkTo=
-X-Received: by 2002:a17:902:c948:b0:2ed:1cf0:4cda with SMTP id d9443c01a7336-2f4a91f5c37mr60526685ad.8.1797268703118;
-        Mon, 14 Dec 2026 09:18:23 -0800 (PST)
-Received: from dell ([185.220.238.209])
-        by smtp.gmail.com with ESMTPSA id d9443c01a7336-2f4b30b581bsm48836975ad.38.2026.12.14.09.18.20
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Mon, 14 Dec 2026 09:18:22 -0800 (PST)
-From: Yuansheng Yang <0xbeac@gmail.com>
-To: Loic Poulain <loic.poulain@oss.qualcomm.com>
-Cc: wcn36xx@lists.infradead.org,
-	linux-wireless@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
-	stable@vger.kernel.org
-Subject: [PATCH] wifi: wcn36xx: Clear DXE control block pointers on free
-Date: Tue, 15 Dec 2026 01:18:18 +0800
-Message-ID: <20261214171818.68072-1-0xbeac@gmail.com>
-X-Mailer: git-send-email 2.53.0
+	dkim=pass (1024-bit key) header.d=linux.microsoft.com header.i=@linux.microsoft.com header.a=rsa-sha256 header.s=default header.b=Y43ntomO
+Received: from localhost (unknown [167.220.232.102])
+	by linux.microsoft.com (Postfix) with ESMTPSA id C45CF20B7168;
+	Mon, 14 Dec 2026 09:18:30 -0800 (PST)
+DKIM-Filter: OpenDKIM Filter v2.11.0 linux.microsoft.com C45CF20B7168
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linux.microsoft.com;
+	s=default; t=1797268711;
+	bh=piIQHco/72FL/3WIuW0/feMe5S+orQE6oBD440cLErM=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To:From;
+	b=Y43ntomOsaNYOO+7+S1AdH0h5roubRDz4KprRHfiaxe7Eb48esJZ2NEql1GTknwd0
+	 Q4CI+Rj2ORcEt8C+O/R7G5f+Jy4dzp5MNcZ3J6dl6WTycW+QRzG37tcZdlcCxIb1ps
+	 2P9IJhWQD1VdV6vfbPZ8UCOhF4pGRoO+X1ER2ifQ=
+Date: Tue, 15 Dec 2026 01:18:34 +0800
+From: Yu Zhang <zhangyu1@linux.microsoft.com>
+To: Mukesh R <mrathor@linux.microsoft.com>
+Cc: linux-hyperv@vger.kernel.org, linux-kernel@vger.kernel.org, 
+	iommu@lists.linux.dev, linux-arch@vger.kernel.org, jgg@nvidia.com, 
+	jacob.pan@linux.microsoft.com, haiyangz@microsoft.com, wei.liu@kernel.org, decui@microsoft.com, 
+	tglx@kernel.org, mingo@redhat.com, bp@alien8.de, dave.hansen@linux.intel.com, 
+	x86@kernel.org, hpa@zytor.com, joro@8bytes.org, will@kernel.org, 
+	robin.murphy@arm.com, arnd@arndb.de
+Subject: Re: [PATCH V5 5/5] x86/hyperv: Implement root partition IOMMU kernel
+ only driver
+Message-ID: <awo7im5i36tpiykbpwupsiabn4zxlilu4sm2zjysyklyzzxn6a@ii6p7dluonyq>
+References: <20261211014556.972667-1-mrathor@linux.microsoft.com>
+ <20261211014556.972667-6-mrathor@linux.microsoft.com>
+ <h3sn6752hs7sszg4g25e3k2iwnrlkxslzjp7v4irshbx3xin3r@rx5eillllrtr>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -96,50 +65,70 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <h3sn6752hs7sszg4g25e3k2iwnrlkxslzjp7v4irshbx3xin3r@rx5eillllrtr>
 
-wcn36xx_dxe_free_ctl_block() frees every node along ch->head_blk_ctl
-without clearing ch->head_blk_ctl or ch->tail_blk_ctl.
+On Tue, Dec 15, 2026 at 12:18:46AM +0800, Yu Zhang wrote:
+> On Thu, Dec 10, 2026 at 05:45:56PM -0800, Mukesh R wrote:
+> > Add a new file to implement a kernel only virtual IOMMU that works
+> > on Microsoft Hyper-V hypervisor (aka MSHV) in privileged VMs aka
+> > root VMs. The hypervisor claims the IOMMU upon boot, and this driver
+> > communicates with it for creating and deleting paging domains, attaching
+> > of devices, mapping and unmapping of pages, etc. During boot, hypervisor
+> > automatically creates identity and blocked domains, so there is no need
+> > to do hypercalls to create them. This is a kernel only driver and only
+> > supported on baremetal root (and not L1VH root) without any guest passthru
+> 
+> Nit: "baremetal root" sounds a bit contradictory since the root partition
+> still runs on top of Hyper-V. Could we just use "root partition (and not
+> L1VH)"?
+> 
+> > support. Support for guest device passthru will be added incrementally.
+> > 
+> > Signed-off-by: Mukesh R <mrathor@linux.microsoft.com>
+> > Reviewed-by: Jacob Pan <jacob.pan@linux.microsoft.com>
+> > ---
+> >  arch/x86/kernel/pci-dma.c            |   2 +
+> >  drivers/iommu/hyperv/Kconfig         |  13 +
+> >  drivers/iommu/hyperv/Makefile        |   1 +
+> >  drivers/iommu/hyperv/hv-iommu-root.c | 620 +++++++++++++++++++++++++++
+> >  include/asm-generic/mshyperv.h       |   3 +
+> >  include/linux/hyperv.h               |   6 +
+> >  6 files changed, 645 insertions(+)
+> >  create mode 100644 drivers/iommu/hyperv/hv-iommu-root.c
+> > 
+> > diff --git a/arch/x86/kernel/pci-dma.c b/arch/x86/kernel/pci-dma.c
+> > index 75cf8f6ae8cd..560d8a4f6e1d 100644
+> > --- a/arch/x86/kernel/pci-dma.c
+> > +++ b/arch/x86/kernel/pci-dma.c
+> > @@ -8,6 +8,7 @@
+> >  #include <linux/gfp.h>
+> >  #include <linux/pci.h>
+> >  #include <linux/amd-iommu.h>
+> > +#include <linux/hyperv.h>
+> >  
+> >  #include <asm/proto.h>
+> >  #include <asm/dma.h>
+> > @@ -103,6 +104,7 @@ void __init pci_iommu_alloc(void)
+> >  	gart_iommu_hole_init();
+> >  	amd_iommu_detect();
+> >  	detect_intel_iommu();
+> > +	hv_root_iommu_detect();
+> >  	swiotlb_init(x86_swiotlb_enable, x86_swiotlb_flags);
+> >  }
+> 
+> IIUC, on Intel platforms, even if "intel_iommu=off" is used,
+> detect_intel_iommu() eventually will read the intercepted DRHD
+> register in dmar_validate_one_drhd(), which returns all 0xFFs
+> in the root partition). So "intel_iommu = off" does not really
+> matter.
+> 
+> And for AMD platforms, amd_iommu_detect() only checks the ACPI
+> IVRS table without probing its registers, so  "amd_iommu=off"
+> may be useful - but still not kinda annoying.
 
-If wcn36xx_dxe_alloc_ctl_blks() fails after freeing a channel ring, or if
-wcn36xx_start() fails after a previous wcn36xx_stop() freed the rings, a
-subsequent wcn36xx_dxe_free_ctl_blks() call walks and frees the dangling
-pointers:
+Sorry for the typo. I meant still kinda annoying. :( 
 
-  BUG: KASAN: slab-use-after-free in wcn36xx_dxe_free_ctl_blks
-  Read of size 8
-  Call Trace:
-   wcn36xx_dxe_free_ctl_blks
-
-Clear ch->head_blk_ctl and ch->tail_blk_ctl to NULL after freeing the
-chain.
-
-Fixes: 8e84c2582169 ("wcn36xx: mac80211 driver for Qualcomm WCN3660/WCN3680 hardware")
-Cc: stable@vger.kernel.org
-Signed-off-by: Yuansheng Yang <0xbeac@gmail.com>
----
-Notes:
-  Compile-tested with `make W=1 drivers/net/wireless/ath/wcn36xx/dxe.o`
-  (0 warnings). Reproduced the KASAN slab-use-after-free and double-free
-  in QEMU/KASAN across two consecutive cleanup calls, and verified 10/10
-  iterations pass cleanly with head_blk_ctl/tail_blk_ctl NULL after fix.
- drivers/net/wireless/ath/wcn36xx/dxe.c | 3 +++
- 1 file changed, 3 insertions(+)
-
-diff --git a/drivers/net/wireless/ath/wcn36xx/dxe.c b/drivers/net/wireless/ath/wcn36xx/dxe.c
-index 801f1218ef8..4899fb82195 100644
---- a/drivers/net/wireless/ath/wcn36xx/dxe.c
-+++ b/drivers/net/wireless/ath/wcn36xx/dxe.c
-@@ -64,6 +64,9 @@ static void wcn36xx_dxe_free_ctl_block(struct wcn36xx_dxe_ch *ch)
- 		kfree(ctl);
- 		ctl = next;
- 	}
-+
-+	ch->head_blk_ctl = NULL;
-+	ch->tail_blk_ctl = NULL;
- }
- 
- static int wcn36xx_dxe_allocate_ctl_block(struct wcn36xx_dxe_ch *ch)
--- 
-2.53.0
-
+B.R.
+Yu
