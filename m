@@ -1,81 +1,58 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=148.163.158.5
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=113.46.200.218
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797230111;
-	b=fmPVDQCVD+w7Z9GIbpcJPJinr5Kaai36YGOht0TGD3ESKJUQcSRLsSsd2wQAuxKo8Bnz
-	 3jIZ7Sn4kYPiVaSVqE2WF9at18T8kVcrHZ8iZjTPCyWMfwg9KgfwXs3UcGA8K325dGizr
-	 iYZ6UH0j4tMumV5aRookdnkD2lc7ViWuqGlbgBVq8kndhkVFVxq9jFiucTrFVY6MdA13i
-	 toyXV4tAi6nnvpdtKWgtNz0sD0NCPYiubT3GChQ8m1tEVkI3HYo0tDCAKaWeodBwl/gtT
-	 a0yqTXkMCfO2ZPaihgfysQ15FdqZoP1FuvlJfkkizhDJ39oIZarYqIHMtCkzxT5jkqQ==
+	t=1797230248;
+	b=Qyc3y+SzjRAqTZ8dkdXDbHfHOVDNZcxHQjNsbUSaZnUkqKVv40zAbVVZS4mMfGCU0x9s
+	 1wKAuFLEKmPwXZ/nd+i0lu3KRu0N0/8mUDpZEr0lhbC2VH3vep3tJlet96/XO5L4m/Ct4
+	 pcJVDUmTo6DIXeTNiKi771gs8A4+D0UA5oNtBh99gMb7yLPixL2uxlvriVQ2mM2h9wPYb
+	 Yss0clnJVELGBpYoX4TKpNNMxEDGSe02Xbjpau+yV6knIlcX3pvjxAzjBUsjL/QXdhB7n
+	 Prc7v8j/LzI22Sk7ZEzUj1CIYBn3aWQV4IlY5dXuZmH4c0KpcNA8G5DnrSF/F0n9Asw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797230111;
-	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:Received:
-	 Received:Received:Received:Received:Message-ID:Date:MIME-Version:
-	 User-Agent:Subject:From:To:Cc:References:Content-Language:In-Reply-To:
-	 Content-Type:Content-Transfer-Encoding:X-TM-AS-GCONF:
-	 X-Proofpoint-Reinject:X-Proofpoint-ORIG-GUID:X-Proofpoint-Spam-Info:
-	 X-Proofpoint-Spam-Details-Enc:X-Authority-Analysis:X-Proofpoint-GUID:
-	 X-Proofpoint-Virus-Version:X-Proofpoint-Spam-Details;
-	bh=n3DMYiJgtCQAyrUBEso7xdoWms429IIHjpe5VFO4Yoc=;
-	b=wFpTfWCPfYmyiTF6HcAt/GtnKnzPtB1kCwf6THjtaU1Wy4eYsgn7ZmB/uznTfNmzmtuR
-	 HkN1evDswwu/PvFiyzVAhHs7aji8dDYqaIVCBfqVQ/vOeIJS8b6b7rKaf/6oDuokv3kvM
-	 tU4lnQmMGSbL2TtO5owsajOJ7ZYdW9Ay1O7vSZUv48FYa16Sv5CtRXwhNYpiV/DZWgNI2
-	 UJUC2ZC8W6fwMT+YrILhPN/z0lBn2Jl4rTuAuAIDBYp4KlfzsYouIWivG2csYzq+ZBKKc
-	 DK2nt6UUvMn+jD9vrWanv0Y7yaBDu7ubAS4lYkLppC9tWfJQjQu3qeW/+a5NW06030w==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797230248;
+	h=DMARC-Filter:dkim-signature:Received:Received:Received:Message-ID:
+	 Date:MIME-Version:User-Agent:Subject:To:CC:References:From:
+	 In-Reply-To:Content-Type:Content-Transfer-Encoding:X-Originating-IP:
+	 X-ClientProxiedBy;
+	bh=R6Xt1A4+J9udHwPTlvFGFAhshNi2a9jVm1ziZGDX/CU=;
+	b=e0TVAEISGo2betfNkSQSZNbcg3pdYeZ9STMAWwVNpANVrUjluGgVBlc27BuOE+wXKTj+
+	 rV2P5y3y+rq5WrZaBAaaxDDEKMKe4w1GWsPocQHNGBYHPzAeNlD1lrVdMQinfhzV4z1lM
+	 pI5g12RVR0wEiR3vLRbZcMPH5WQHqKg2hgu0fo89yaGSIi5FfA8ibiO1USnXcchdP/dAS
+	 R9xmUR9373PMlC2QTQK6xpKWRmkEn/HoO8pw8yo/Dk7CFhpxLbScgQYoBxRGgl2eygta+
+	 LcRp8s/PuBdaEGLUzASlc0TdIboARgJ26IyPiY2fnqIe/uGYxFPUCIFgRVpTOR+CqZA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.ibm.com;
-	spf=pass smtp.mailfrom=linux.ibm.com;
-	dkim=pass header.d=ibm.com header.i=@ibm.com header.a=rsa-sha256 header.s=pp1 header.b=UoTRNM1E;
-	arc=none smtp.remote-ip=148.163.158.5
-Received: from mx0b-001b2d01.pphosted.com (mx0b-001b2d01.pphosted.com [148.163.158.5])
+	dmarc=pass header.from=huawei.com;
+	spf=pass smtp.mailfrom=huawei.com;
+	dkim=pass header.d=huawei.com header.i=@huawei.com header.a=rsa-sha256 header.s=dkim header.b="4pZ32J/q";
+	arc=none smtp.remote-ip=113.46.200.218
+Received: from canpmsgout03.his.huawei.com (canpmsgout03.his.huawei.com [113.46.200.218])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A6CCE606A68D;
-	Mon, 14 Dec 2026 06:35:10 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A6CCE606A68D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.ibm.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.ibm.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0379B606A31D;
+	Mon, 14 Dec 2026 06:37:26 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0379B606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=huawei.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=huawei.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=ibm.com header.i=@ibm.com header.a=rsa-sha256 header.s=pp1 header.b=UoTRNM1E
-Received: from pps.filterd (m0353725.ppops.net [127.0.0.1])
-	by mx0a-001b2d01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BE40M8P3369484;
-	Mon, 14 Dec 2026 06:34:53 GMT
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=ibm.com; h=cc
-	:content-transfer-encoding:content-type:date:from:in-reply-to
-	:message-id:mime-version:references:subject:to; s=pp1; bh=n3DMYi
-	JgtCQAyrUBEso7xdoWms429IIHjpe5VFO4Yoc=; b=UoTRNM1EoD1yOh8zSGCFj1
-	k4RTLXxVzoyPcg0pbPeLfmCp+slQF9opoXegvPAI34VYLQAGhlRJfCmZV7Ue0g/4
-	wTgnSzqMthZenozsFfij0Ce/uxnKorrcEu8lxKRxT2M+oBbGHdLKOSjxsFpJ9dxh
-	zFmDfCy+3gbPSNYEx7pqqJSZqk61tajPgipCtPd/xrObJh06R4d0T4iH7DPsa/BE
-	ZpRdDbwDUX94cOF+E65lfk18iaGuTwlfs/49YdVXKqKL76XYPxQYfBLlekMKBBZA
-	p+YBxmmsi4ZGT4SnTm6Rqhsf/QldWFD87eu4QjOyZAMjKK6ocdFYOxQum4S/DeUA
-	==
-Received: from ppma21.wdc07v.mail.ibm.com (5b.69.3da9.ip4.static.sl-reverse.com [169.61.105.91])
-	by mx0a-001b2d01.pphosted.com (PPS) with ESMTPS id 4jgygffftj-1
-	(version=TLSv1.3 cipher=TLS_AES_256_GCM_SHA384 bits=256 verify=NOT);
-	Mon, 14 Dec 2026 06:34:52 +0000 (GMT)
-Received: from pps.filterd (ppma21.wdc07v.mail.ibm.com [127.0.0.1])
-	by ppma21.wdc07v.mail.ibm.com (8.18.1.11/8.18.1.11) with ESMTP id 6BE3nsFt1769050;
-	Mon, 14 Dec 2026 06:34:51 GMT
-Received: from smtprelay02.dal12v.mail.ibm.com ([172.16.1.4])
-	by ppma21.wdc07v.mail.ibm.com (PPS) with ESMTPS id 4jhhkjktja-1
-	(version=TLSv1.2 cipher=ECDHE-RSA-AES256-GCM-SHA384 bits=256 verify=NOT);
-	Mon, 14 Dec 2026 06:34:51 +0000 (GMT)
-Received: from smtpav06.dal12v.mail.ibm.com (smtpav06.dal12v.mail.ibm.com [10.241.53.105])
-	by smtprelay02.dal12v.mail.ibm.com (8.14.9/8.14.9/NCO v10.0) with ESMTP id 6BE6Yoiv14615116
-	(version=TLSv1/SSLv3 cipher=DHE-RSA-AES256-GCM-SHA384 bits=256 verify=OK);
-	Mon, 14 Dec 2026 06:34:50 GMT
-Received: from smtpav06.dal12v.mail.ibm.com (unknown [127.0.0.1])
-	by IMSVA (Postfix) with ESMTP id 54C435805E;
-	Mon, 14 Dec 2026 06:34:50 +0000 (GMT)
-Received: from smtpav06.dal12v.mail.ibm.com (unknown [127.0.0.1])
-	by IMSVA (Postfix) with ESMTP id C995658043;
-	Mon, 14 Dec 2026 06:34:44 +0000 (GMT)
-Received: from [9.43.55.196] (unknown [9.43.55.196])
-	by smtpav06.dal12v.mail.ibm.com (Postfix) with ESMTP;
-	Mon, 14 Dec 2026 06:34:44 +0000 (GMT)
-Message-ID: <bf23b643-2e46-4b19-9709-d6a4704ca060@linux.ibm.com>
-Date: Mon, 14 Dec 2026 12:04:42 +0530
+	dkim=pass (1024-bit key, unprotected) header.d=huawei.com header.i=@huawei.com header.a=rsa-sha256 header.s=dkim header.b=4pZ32J/q
+dkim-signature: v=1; a=rsa-sha256; d=huawei.com; s=dkim;
+	c=relaxed/relaxed; q=dns/txt;
+	h=From;
+	bh=R6Xt1A4+J9udHwPTlvFGFAhshNi2a9jVm1ziZGDX/CU=;
+	b=4pZ32J/qa34UHOn6Uos/ianjQhSn+SYd7wvnis35sm2/NgMYeOHkp7opqdCgRrvDyRgNqd3+i
+	6urMLN0nHhULOs2sy/it+Rl3UpoPgWDMiOq17ar67R/spoLtI5JLqhSWxh4nvW9LpO+oU3Wti1K
+	OpJR1gyGIojrVE+TefFU67Q=
+Received: from mail.maildlp.com (unknown [172.19.162.144])
+	by canpmsgout03.his.huawei.com (SkyGuard) with ESMTPS id 4jnr6441whzpTKJ;
+	Mon, 14 Dec 2026 14:35:40 +0800 (CST)
+Received: from kwepemo200009.china.huawei.com (unknown [7.202.195.26])
+	by mail.maildlp.com (Postfix) with ESMTPS id 8A8974056E;
+	Mon, 14 Dec 2026 14:37:16 +0800 (CST)
+Received: from [10.174.185.4] (10.174.185.4) by kwepemo200009.china.huawei.com
+ (7.202.195.26) with Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.2.2562.56; Mon, 14 Dec
+ 2026 14:37:15 +0800
+Message-ID: <6e2e475d-6e95-4baf-a531-5b76d8e992b7@huawei.com>
+Date: Mon, 14 Dec 2026 14:37:14 +0800
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -86,121 +63,93 @@ List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH RFC net v5 00/10] net/iucv: serialize the HiperSockets
- receive path with the socket lock
-From: Hidayath Khan <hidayath@linux.ibm.com>
-To: hexlabsecurity@proton.me, Paolo Abeni <pabeni@redhat.com>,
-        "David S. Miller" <davem@davemloft.net>,
-        Willem de Bruijn <willemb@google.com>,
-        Alexandra Winter <wintera@linux.ibm.com>,
-        Jakub Kicinski <kuba@kernel.org>, Eric Dumazet <edumazet@kernel.org>
-Cc: netdev@vger.kernel.org, linux-kernel@vger.kernel.org,
-        Nagamani PV <nagamani@linux.ibm.com>, linux-s390@vger.kernel.org,
-        Simon Horman <horms@kernel.org>,
-        Thorsten Winkler <twinkler@linux.ibm.com>
-References: <20261203-b4-disp-8029c32d-v5-0-0bce531e20d0@proton.me>
- <b2b5d697-8f1b-43a1-9a10-fc68f361c885@linux.ibm.com>
-Content-Language: en-GB
-In-Reply-To: <b2b5d697-8f1b-43a1-9a10-fc68f361c885@linux.ibm.com>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 8bit
-X-TM-AS-GCONF: 00
-X-Proofpoint-Reinject: loops=2 maxloops=12
-X-Proofpoint-ORIG-GUID: -bRC6sDbgKS9OKHxU7YDeNiTNCWjwKl4
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjE0MDAyNSBTYWx0ZWRfX1xG/EQcswcPZ
- LqSE+8dtxqXyuqCC+D8le62mVT8ZH/xTVemvFtyTwg7eLBgpm3lI0XJ4e2gLMjYHF6AIsSLxMsb
- 3arIDd2H5sW6IUb99heSA83RkEdATtE=
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjE0MDAyNSBTYWx0ZWRfX5OQ+EPMtJ0TQ
- Lhmzzgum0ypHBuQ/0Y2Vyk35Wj9yI6mCubFy6h0qBAjtZv9ikSGWMnW9t0P6oMh67SmZ4bZ7I/r
- /5REA0E635/dolVVy87addA4tc+iXYdL8LOGqJdBCaJsrWb0QfF/q781UUjr3RpnYdtwmaqcUbB
- ugmCrEhxmf5VrWZiGx/uXHGvEA50LSwDFcRDiXxSEBG6i7IRJ9o81rG3tpdffSKAGgACZQN49Qw
- pMPZVZIn10kkiNjdZs/gshIL6tRsxab09HWMNKF0FJ87dP7Tde5KBuSVKaEknvH+4e2qU4Rc6pX
- otWPdaqDYavRBDjLwafl1I5j9t5SXzFGfK7V65Prhrd5WemeDR64G/5AgZQWgCqXab09Y1VbDZq
- Ju+3W1dKo0QJA8I0G6G90qCmcC1R3bSZ+WDz0iEbbQ1vidTq2IunPH4I9sz0VLJMMCmaboexKZt
- nL9KWOClFNtxct8z6jQ==
-X-Authority-Analysis: v=2.4 cv=PdVqFShd c=1 sm=1 tr=0 ts=6b1f8e0c cx=c_pps
- a=GFwsV6G8L6GxiO2Y/PsHdQ==:117 a=GFwsV6G8L6GxiO2Y/PsHdQ==:17
- a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10 a=VkNPw1HP01LnGYTKEx00:22
- a=RnoormkPH1_aCDwRdu11:22 a=V8glGbnc2Ofi9Qvn3v5h:22 a=P0o1KPyy8yAg6YeyuSUA:9
- a=3ZKOabzyN94A:10 a=QEXdDO2ut3YA:10
-X-Proofpoint-GUID: kyVuNG1xJo-5lWWV6JA1qoHGkglHC6no
-X-Proofpoint-Virus-Version: vendor=baseguard
- engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
- definitions=2026-12-14_01,2026-12-12_02,2025-10-01_01
-X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
- impostorscore=0 phishscore=0 malwarescore=0 priorityscore=1501 spamscore=0
- lowpriorityscore=0 suspectscore=0 clxscore=1015 bulkscore=0 adultscore=0
- classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
- reason=mlx scancount=1 engine=8.22.0-2612040000 definitions=main-2612140025
+Subject: Re: [PATCH v2 0/2] mm: memfd_luo: pick up seals added after preserve
+ at freeze
+To: Pasha Tatashin <tatashin@kernel.org>
+CC: <rppt@kernel.org>, <pasha.tatashin@soleen.com>, <pratyush@kernel.org>,
+	<shuah@kernel.org>, <akpm@linux-foundation.org>, <linux-mm@kvack.org>,
+	<kexec@lists.infradead.org>, <linux-kernel@vger.kernel.org>,
+	<linux-kselftest@vger.kernel.org>, <hewenliang4@huawei.com>
+References: <20261130023247.2728481-1-longwei27@huawei.com>
+ <179721961025.2127881.7900370718141885444.b4-review@b4>
+From: "longwei (I)" <longwei27@huawei.com>
+In-Reply-To: <179721961025.2127881.7900370718141885444.b4-review@b4>
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
+X-ClientProxiedBy: kwepems500002.china.huawei.com (7.221.188.17) To
+ kwepemo200009.china.huawei.com (7.202.195.26)
 
+Hi Pasha,
 
-On 11/12/26 6:38 pm, Hidayath Khan wrote:
-> Hi Bryam,
->
-> Here is my review of v5, patch by patch.
->
-> I also went through the Sashiko findings: of the six on v1, the
-> missing Fixes: tags, the parked reader's -ENOTCONN, the stray frames
-> charged to the control budget, and the SO_MSGLIMIT-in-IUCV_BOUND
-> budget mismatch are all closed in v5 - the last one by 1/10, which
-> takes one of the 2 options Sashiko proposed. The repeated-SHT one is
-> covered by 2/2 of the net pair. The refused-SYN child leak is
-> pre-existing and out of scope for this series; it is covered by a
-> fix we are holding until stage 1 lands. The v4 AI review items are
-> in your v5 changelogs as fixed. Nothing unaddressed remains that I
-> can find.
->
-> Per patch review:
->
-> 1/10 - no comments from me. Alexandra has reviewed it, and my runs
->     cover it: on the z/VM guest the option was refused with the SYN
->     still unanswered in 128 of 130 cycles.
-> 2/10 - no comments.
-> 3/10 - no comments. Verified on hardware, z/VM guest: prompt -EPIPE
->     in 595 of 595 cycles.
-> 4/10 - one note. This also changes the classic z/VM transport -
->     recvmsg() and the sendmsg() memory wait are shared code. My runs
->     were HiperSockets only. I will run a classic IUCV test between
->     two guests before this drops the RFC tag.
-> 5/10 - looks fine.
-> 6/10 - no race left that I can see. (For later, not for this
->     series: deferring all frames while the socket is owned would
->     make 7/10 unnecessary.)
-> 7/10 - no comments. Verified on hardware, LPARs: 59779 cycles,
->     0 misses.
-> 8/10 - in iucv_sock_recv_skb(), when the state is IUCV_DISCONN but
->     sk_receive_queue is not empty, please read what is queued before
->     returning -ENOTCONN. Your mdelay test shows a call that returns
->     -ENOTCONN while a byte is queued, and the next calls then return
->     the byte and EOF - the reader should get the byte first.
-> 9/10 - no comments.
-> 10/10 - no comments. 
+Thanks for the suggestion. I agree with the general direction: consistent=
+ly restricting what can be done to a preserved memfd would remove this cl=
+ass of corner cases altogether, instead of chasing each of them individua=
+lly.
 
-Hi Bryam,
+Looking at the current tree, much of this is already in place: SHMEM_F_MA=
+PPING_FROZEN (set at preserve, cleared at unpreserve or, across kexec, at=
+ finish) already makes ftruncate, fallocate and writes past EOF fail with=
+ -EPERM while a memfd is preserved. So the remaining gaps are seals added=
+ after preserve, and in-range writes / writable mappings.
 
-Two comments I missed in my review.
+Before I start on an implementation, a few points to confirm:
 
-4/10: I agree with Sashiko's MSG_PEEK report on this patch: the wait
-should end on a new skb, as in __skb_wait_for_more_packets(), not on
-a non-empty queue.
+Should in-range writes and writable mappings also be blocked while preser=
+ved, or stay allowed? The folios are already captured at preserve, so lat=
+er in-range writes would be carried over naturally; I want to know whethe=
+r the intended invariant covers content as well, or only properties like =
+size and seals.
 
-9/10: Please use the same pattern as TX_NOTIFY_DELAYED_OK:
+Should F_ADD_SEALS on a preserved memfd return -EPERM for all seals? Note=
+ that adding F_SEAL_WRITE already fails today with -EBUSY because preserv=
+e holds references on the folios; if the frozen check comes first, that e=
+rrno becomes -EPERM. I'd lean toward -EPERM for consistency with the othe=
+r frozen-path failures, unless you prefer otherwise.
 
-     if (atomic_dec_return(&iucv->pendings) <= 0)
-         iucv_sock_wake_msglim(sk);
+Since the restriction rides on the same frozen flag, it would also apply =
+after retrieve() until finish(), like the existing restrictions. I assume=
+ that interval is intended for seals too, and will make the selftest cove=
+r it; please confirm.
 
-so a sender waiting on pendings is woken (Sashiko's report on this
-patch).
+For implementation I would put the check in memfd_add_seals() itself, key=
+ed on the shmem frozen flag (generic shmem state, so no LUO internals lea=
+k into mm/memfd.c). Any preference against that?
 
-On the Sashiko findings on the linux-s390 list, which I had missed:
-the v1 to v4 findings about stage 1 are fixed in v5. On v5, apart
-from the two above and the 8/10 one I already asked for in the
-review, the rest are annotations or performance points, or need a
-forged frame, so I would leave them out of stage 1.
+Once the scope is clear, I'll replace the freeze-time re-sampling patch w=
+ith one that rejects these operations while preserved, and convert the se=
+lftest to a non-kexec case in liveupdate.c as you suggested.
+
+I've also replied to Mike's review of the current patches separately and =
+mentioned this direction.
 
 Thanks,
-Hidayath
+Long Wei
 
->
-> Thanks,
-> Hidayath
+=E5=9C=A8 2026/12/14 11:40, Pasha Tatashin =E5=86=99=E9=81=93:
+>> A seal added to a memfd after the memfd was preserved with a liveupdat=
+e
+>> session is accepted without any error, but the seal is silently gone o=
+nce
+>> the kexec handover is over: the retrieved memfd no longer has it.
+>=20
+> Thanks for catching this!
+>=20
+> I think the right approach is that once a memfd is preserved, we should=
+=20
+> not allow altering most of its properties or performing most file=20
+> operations, such as resizing and punching holes; adding seals should be=
+=20
+> disallowed as well.
+>=20
+> There are many corner cases that become much easier if we consistently =
+
+> limit what can be done while a file is preserved (from=20
+> LIVEUPDATE_SESSION_PRESERVE_FD until FINISH after kexec or cancel on=20
+> unpreserve).
+>=20
+> That also means the test doesn't need a new kexec selftest binary, we=20
+> can add a non-kexec test case in liveupdate.c verifying that F_ADD_SEAL=
+S=20
+> returns -EPERM while preserved and succeeds again after unpreserve.
+>=20
+
