@@ -1,72 +1,107 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.167.200
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797273374;
-	b=dtFAwnYUoYBbMGkwUDzrBO0J/pH88yKKvrcy/elTtbv1tHL5pQAlPArB6irxP/hcukGF
-	 Ck6GAm6zHWpbnJXyHBbMdHIO6ly6RLMSEQY/zj9oO1ovStgyVZJ9X3NpEppaXuHd7rJRP
-	 klGpGFlHd2S1JHuUsSIGFM9FxcAbkwOLUBzJ1KAchqk63N9er0MJAeB9xw58NowEfAkje
-	 WxYeTA8kN8h1jaPaWaxNHhYdAql4NyKcGyWRUMiQXgk/YMSoqAJ2LPD6i7TFPvt+Bc2ab
-	 DqJ1MAOkksKdkYp/4U05hVUTfQVXaHwiR4wkDkTDdcAuvS524wbQpeGm7DbY6e/XApg==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797273374;
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.221.173
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1797273413;
+	b=veOc2geKfbiUN6xWP4TVm3eJWUmBBN4+KKr2pUKLRTsFM9V9HLg1BZseeIOy4+DWTqL/
+	 YxO90RlNjBmmYUMeibX7uJFiXWWYMToA7SMU3fTDSuEUOQpSL4d+N7PwA8TL4zKd89rCA
+	 EpcLh2paGxS7J3a35n5n0H3aVC/BpPucgU4foT0YQVXL0TuD/WYAvtGkdgwXLtu4e7/gy
+	 H+EJTTOYVxuWJB433k20QSYOllExKW5FRTFrDSQEeMbRvKgbO1CXpf5mQ0HgySenxve5F
+	 3UQNQ3kRUYa4SbqDhzF6B0G9xXvU9Hd+33i5jrnYjpV9CvcbUzOgM5SQsTOj62Qs6Ew==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797273413;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Received:Date:Mime-Version:
-	 X-Mailer:Message-ID:Subject:From:To:Cc:Content-Type;
-	bh=BQGHTrJNnwo0OvViShAsufFhLE/Zx8Jh/bq7QLsz6YE=;
-	b=EPw6UROJBhWDkMe/Nn2puIZvM9Pvo4zpuxclw4OAbjEBjAmibm/fh2wze5d+Uk9oBT4T
-	 n/U9NvU74VyVJoszus4GKWbCa8JZi6hDHDFjXSE79dx40hXTU3VDUwTeHAyjv7pa6qm1m
-	 V43soC/K509I2Cic1mPlZdZsPcO/4LLn48HvU8dPo6u01fLlhZ/fU48c7GEH6qb/HAbwd
-	 jdahUloQD6kef9/WqA0iVoTiQmv5PGfm0OWmcRu5EzCVvM758SY5yiSYvse1CF6648uU7
-	 hwXq7GKPERZTEv+1lB+xM+ri5xgeHynevWUs5+UpY2ejpLJsMqbTiL5HGofE0QFwXfw==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=google.com;
-	spf=pass smtp.mailfrom=flex--irogers.bounces.google.com;
-	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=ETqQor7U;
-	arc=none smtp.remote-ip=209.85.167.200
-Received: from mail-oi1-f200.google.com (mail-oi1-f200.google.com [209.85.167.200])
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 Received:MIME-Version:From:Date:X-Gm-Features:Message-ID:Subject:To:
+	 Cc:Content-Type:Content-Disposition:Content-Transfer-Encoding:
+	 X-Attachment-Id;
+	bh=A3OpADTMnY77EByLl4GHE30epA5vXq5vfU4tbqFVuS0=;
+	b=YcuaF4N/j9+z/p3SpPdQ9ei7t+4/GeOgWB2ETmpyLxXaEfOWRf2AvJ7+/3eSWdY9DSI/
+	 KE77Xvkv+6dWs5gqHu2WSRi2DGaRj+9se5f2vlb+lrNZM60vN+Mxr341WWB3t5pkoonjQ
+	 0an9bwrt2+3N6Fn4c32qVurPDojNdG36od7CEeRpuEhN6hbinNCFtH+VgqIxTXqHkZwNm
+	 kiUVLH6oQxIk5g/xDSMt8+bkCO9DPI9Xk1z0DGIp4cjeX7VZrrGkJf6zQut+9ycIyeCVJ
+	 r5ps2UFvZu5riHkB6iCwBiGpUd4deChvX8XOoNN520HESnRRbf/Eh8XjqJfznOxQBgA==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=ByK3rKpZ;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.221.173
+Received: from mail-vk1-f173.google.com (mail-vk1-f173.google.com [209.85.221.173])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1E6ED606A31D
-	for <linux-kernel@vger.kernel.org>; Mon, 14 Dec 2026 18:36:13 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 1E6ED606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=flex--irogers.bounces.google.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 60423606A31D
+	for <linux-kernel@vger.kernel.org>; Mon, 14 Dec 2026 18:36:53 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 60423606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=ETqQor7U
-Received: by mail-oi1-f200.google.com with SMTP id 5614622812f47-57fc242db57so2285798b6e.2
-        for <linux-kernel@vger.kernel.org>; Mon, 14 Dec 2026 10:36:13 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=ByK3rKpZ
+Received: by mail-vk1-f173.google.com with SMTP id 71dfb90a1353d-5f19b5ddf98so204453e0c.0
+        for <linux-kernel@vger.kernel.org>; Mon, 14 Dec 2026 10:36:53 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1797273412; cv=none;
+        d=google.com; s=arc-20260327;
+        b=mypbS8WFu0IEKZxzQG2i+JLExc03mbd8CGynUjyanym+El2K0TO+b/Z6GE2a2hHmfq
+         QjuPhfaqJcVj8PwqQ+Ry1r40Jn1Bg65z8Mdeyggnp8QthFXPtDW5I3enQJd1g3JOpNII
+         zUB8y32gTdmgxO/on1YCgwLFc/tLENNXNQJfjb99QlPZoBLg+iEWh+r/8fVEudc4sO5V
+         +9z1y2BpFInCCnn4iZ32DikpXyalpAK4Q1UprZX342+HHrtlttSvO93AlnYf50jYIOLK
+         EPR3OOFG/CpXMkLbaR8ArFgqkVAIkewxEjvP+w9AxnIZ6sRKo+yifBTUSqUdpc51Okor
+         J9xQ==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=content-transfer-encoding:content-disposition:cc:to:subject
+         :message-id:date:from:mime-version:dkim-signature;
+        bh=A3OpADTMnY77EByLl4GHE30epA5vXq5vfU4tbqFVuS0=;
+        fh=AGQJWCow8GEHDRDmkxM3P7Zh4D7y/qmSfDG2DRGJj2E=;
+        b=VTJTtV5ObaVPmDwp6iqIaPIJ15GO1oKUdkV2yubeFMPRthgnNmS3o3EmeU8wxfl/B7
+         k7c7zWGZCeOvVo1rWAAMdaf5QVo3+PY0ZWjcxAZc3ADrKVjxbbiD+b6SVbhk3AHoNx0a
+         hr0zTlGOKNGwEu+7y3sZFWMsr+1X3V3lJgdZgDwk1lOUK2AySzH3cfRJkkkHHRITPQQL
+         tW20t71m03VOp6Z7RQ/4glvvfl418f7lxmSHUPsYvjuQrKl1zxlhcs4vuC8ZhQWv2OhE
+         wNfIyl8GcZ7A6UZ3zzKVqxnNiGVnuMBD6dQ0BVy9Y4dUU+wlZQkw5m/Gzs+FkSB4oIis
+         NVRw==;
+        darn=vger.kernel.org
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=google.com; s=20260707; t=1797273373; x=1797878173; darn=vger.kernel.org;
-        h=content-type:cc:to:from:subject:message-id:mime-version:date:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=BQGHTrJNnwo0OvViShAsufFhLE/Zx8Jh/bq7QLsz6YE=;
-        b=ETqQor7UnoCkKyaKP4at5GAFTpOnRDyWG35lRFgDDiy31bOka02ohRUcyF+qzd20Va
-         tV5qXP2YkqnpYyglAVs/9hZp1bRVCigY5XRnEOJwJYbFIqkTlPoiX95dyaA5TLslIpl6
-         YfE4YP6w26nos9KkOZuxuE3FC46RfMCNgGM9DkLwfMg5liBZhKP3pJ2trXm5g3ENDFyn
-         Ng1ROMaY1TXc2bJExab0DArJL6gbK/dztpFy8pCNpKGvym9mMGGUsr2IgeOBKab4rF5u
-         bh2R54Ps3JEBpdYFtRZtiA9Fg7GxyUQnvm9kNrj/LJxC60N/GwyzfFFXVf6FlTgYrXCC
-         Dpxw==
+        d=gmail.com; s=20260707; t=1797273412; x=1797878212; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-disposition:content-type:cc:to
+         :subject:message-id:date:from:mime-version:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=A3OpADTMnY77EByLl4GHE30epA5vXq5vfU4tbqFVuS0=;
+        b=ByK3rKpZKraSygJ+Ni9ouDBWJOjHqO3DTKug0xWkLlYgYYiB6yTL506lIoXrnbu8cO
+         vSYnUzY9Fq8M50ROe/B2jLuvPUP62itTgMBYn5rE/vXNH0VwXmZRxlRWzl1MogbHv5AX
+         OtS+ftgTnHDfi9YWWqHFsywqRvAX6mW3685ivI2DfZGdSnXX7KHnuoBn+gXgNbYjtRik
+         Phqk0tt9qd+EHFwmakRV+zdRANvDZKuMtFVkX4TVYXB3R+vLcRZ6m/jSVFDRRklpSDRx
+         jED4lMyOTmK9FYl9tK2hGfdBLxmPcNwnaIR03IrlcEtXTV30aCN5Y/P4S5641prgYalq
+         WdsA==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797273373; x=1797878173;
-        h=content-type:cc:to:from:subject:message-id:mime-version:date
+        d=1e100.net; s=20260707; t=1797273412; x=1797878212;
+        h=content-transfer-encoding:content-disposition:content-type:cc:to
+         :subject:message-id:date:from:mime-version:x-gm-gg
          :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=BQGHTrJNnwo0OvViShAsufFhLE/Zx8Jh/bq7QLsz6YE=;
-        b=suO77ptrc2FOtCrQcitZZVP8Ljp5JM1wtQsBK5Y4KEu/uFxOG5ku84ATKDMnVwnXzy
-         fiFzMq3/f+r5TNXoRlXpZHQNFY3L7CEFPaxJBkpY8V0hyChXTWUZHsXo58OvG/Uu+PQb
-         knp6A9M+B/nJtTgI8UNxRdVvNSCq3HipC0OWj263OxQ0ZFV/dCh/9aRwDZGIVhKtV5g5
-         mHFduoXC8G8J5Ll8J5S+EJ+0UJ0n4LjVDyJcqyE0WF2ssKL1NjB7/6Edo8Mol8k0zsWz
-         hjyf5rXsl+Ekb3waXKd+2JUXoeRdiHo1yTeNWXvHJtvNYLB/3ukFV1oaK9tU+GqWdi5F
-         7oGw==
-X-Forwarded-Encrypted: i=1; AL+hErFg+3XqqImztaYtvxns6Eo0qj+gt5tjKgj5w1iDfWQUTO7juQ0ryiuv71UaehGL0qrWH/tQ6UdZql6ZOSY=@vger.kernel.org
-X-Gm-Message-State: APuU4Z8+ox8CehDM64JjbZxHCIX62q7RU8+CIeBGu0+QiHHLLIvDan01
-	JliREj8xMjlKJVC2mvMrjfmlGmyQ3XNRtz2CJKH7PQaKuV/ti8iu8T7YzH0U16KqNYV2RNg2fNT
-	AvRmzUjr0kw==
-X-Received: from oibkm12-n2.prod.google.com ([2002:a05:6808:668c:20b0:502:5cd6:b03a])
- (user=irogers job=prod-delivery.src-stubby-dispatcher) by 2002:a05:6808:1807:b0:4b9:a88b:888e
- with SMTP id 5614622812f47-57fe9e33a43mr7484911b6e.36.1797273372820; Mon, 14
- Dec 2026 10:36:12 -0800 (PST)
-Date: Mon, 14 Dec 2026 10:36:00 -0800
+        bh=A3OpADTMnY77EByLl4GHE30epA5vXq5vfU4tbqFVuS0=;
+        b=sUDRhoR6VO4nOyypUgnSitX9UZB1R9tinBssAQLv6Olg4qZVdJz5JtTZQE6VKpE4iR
+         AQqqGUpVsGyOBB/i2Oupem5Q2y8ZEcSD4WIaXFrjxPXrgyy0ywQZTWNnXio1geytmguT
+         WGDrzQ7Vmx22C5GMCU9bn55kontBqIvZ/7SB0AFtn9PZMZyAolU7kKIl7uF2lCXraWc2
+         NmEZ8zkHfTfn9CX996P2HW55Ly+VtgTV1fGIJWfdJgE0/Zn8s4ZRvhn+urqfJAT9vrJY
+         Dzcj1EfzBZGR8XqUC0h4lyRT1niV4PwpPifidDI3lMt8R4Ocn0pJLh/6pxlulH7zlYx2
+         daLA==
+X-Forwarded-Encrypted: i=1; AL+hErElELUPrhvRaUt6/c50fqufK7/XVZ6plNoi7R6QkkKxGs1pzAoLf9jTJQjMcgb6dwMFnJleu9+4YHHtETM=@vger.kernel.org
+X-Gm-Message-State: AB4q+uEtYATzwUAvA/SnLnBIWbW5GqgYJBC6sTK17QnJixKp7hca0fs5
+	6dn8so4bRWwAyj9BtmFGqr3I3eOzAatVZi2euD7AewEg08FjrYh2FFEvOkSvhZFP4jCeleKuoeB
+	sxzI0qHnte5qVeye23KumZ5T0XX76b+s=
+X-Gm-Gg: AZFdTZeGUZf1bBZh24yaoTDzQ2tygGm7VJurgHsGeyi2S+p1vaszxn++uu5VmEIKwaJ
+	bdMJOmSrMP1d25pw7AVkkK2t2ceQwS3slfvHZHTOfPidB+hiMoH1DqCMT2iPpf5TPoV4Mt6WhSJ
+	MQVPqk4uG1u+wDCBL061aVLZr3gyJXs+gpuG4XDAtxej//xqyOL0gm3Jler0OXhYh6N4CKkAa8Q
+	YVDi+eupGpjYOQFBE7CDGFPPrQYNjDfLDlE5iuloIeuO/WRLiqQabB7WgJavu4U9jfEOjVyB2GV
+	jwAnemzUGIrwmFciwfRd+y/Osdy5PDScjBOlRUcTLQlrWI3gL8ZbsC1GRj/iW1KFy+rPII6VrJC
+	lSZWUAMCXVdjetgyBQmCv//zzYYG+t9FVnnbcmVwta6Gl/T549kiHR/iyXLhWf8LvxvKBGn4Ya0
+	nUfmacJGxGK8cq/owda/bnLsYVagqG4/R0syhZmCCPQFAhArQTFmw2eUekjovX8vidIc8KXkGwd
+	A==
+X-Received: by 2002:ac5:c5aa:0:b0:5f0:45ac:37df with SMTP id
+ 71dfb90a1353d-5f19ef52a90mr269661e0c.4.1797273412448; Mon, 14 Dec 2026
+ 10:36:52 -0800 (PST)
+Received: from 77377267392 named unknown by gmailapi.google.com with HTTPREST;
+ Mon, 14 Dec 2026 10:36:51 -0800
+Received: from 77377267392 named unknown by gmailapi.google.com with HTTPREST;
+ Mon, 14 Dec 2026 10:36:47 -0800
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -75,223 +110,86 @@ List-Subscribe: <mailto:linux-kernel+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
-Mime-Version: 1.0
-X-Mailer: git-send-email 2.56.1.987.g2ec0ab4260-goog
-Message-ID: <20261214183601.638975-1-irogers@google.com>
-Subject: [PATCH v3] perf pmu-events: Replace backup filename filters with git warning
-From: Ian Rogers <irogers@google.com>
-To: Peter Zijlstra <peterz@infradead.org>, Ingo Molnar <mingo@redhat.com>, 
-	Arnaldo Carvalho de Melo <acme@kernel.org>, Namhyung Kim <namhyung@kernel.org>
-Cc: Jiri Olsa <jolsa@kernel.org>, Adrian Hunter <adrian.hunter@intel.com>, 
-	James Clark <james.clark@linaro.org>, linux-perf-users@vger.kernel.org, 
-	linux-kernel@vger.kernel.org, Ian Rogers <irogers@google.com>
-Content-Type: text/plain; charset="UTF-8"
+MIME-Version: 1.0
+From: David <volcmen@gmail.com>
+Date: Mon, 14 Dec 2026 10:36:51 -0800
+X-Gm-Features: Aa3M54reqSZ5WlHQCSPmr4fEjBheWkwQ5b4O122DrH6NSQYLQ9fcGb9j3VSlegU
+Message-ID: <CAP_gZfKz6hLTsYB2r+32i3FYnRcGL+v12-MnfhHjsokRBvnQRA@mail.gmail.com>
+Subject: [PATCH v3] Bluetooth: btintel: Avoid completing an exception dump
+ without payload
+To: linux-bluetooth@vger.kernel.org
+Cc: Kiran K <kiran.k@intel.com>, Marcel Holtmann <marcel@holtmann.org>, 
+	Luiz Augusto von Dentz <luiz.dentz@gmail.com>, linux-kernel@vger.kernel.org
+Content-Type: text/x-patch; charset="utf-8"
+Content-Disposition: attachment
+Content-Transfer-Encoding: base64
+X-Attachment-Id: 6e3f89c6cb409f0f_0
 
-Commit 16660006a740 ("perf pmu-events: Ignore backup and non-event JSON
-files in metric.py"), commit 2937df2a860c ("perf jevents: Replace ftw()
-with in-memory tree map and ignore backups"), and commit 112d990b7c28
-("perf build: Avoid copying pmu-events JSON files into OUTPUT") added
-hardcoded filename heuristics to skip multi-dot backup copies and git
-mergetool backup files ("*_{BACKUP,BASE,LOCAL,REMOTE}_<pid>.json").
-
-As James Clark pointed out during review, hardcoded backup-filename
-patterns are fragile and incomplete compared to letting git report
-untracked files in a dirty worktree. Simplify the filtering and replace
-those heuristics with a git worktree warning:
-- Drop _MERGETOOL_BACKUP_RE and the multi-dot filename check from
-  metric.IsValidJsonFilename(), keeping only the minimal structural and
-  bisect guards (hidden dotfiles, os.path.isfile(), isinstance(data,
-  list), metricgroups.json, GENERATED_JSON_NAMES for leftover in-tree
-  generated files, and IsValidDirName()'s dot check so directory names
-  stay valid C identifiers in file_name_to_table_name()).
-- Drop the matching backup-filename -not -name clauses from
-  FIND_SRC_EXPR in tools/perf/pmu-events/Build.
-- Add _warn_untracked_files() in tools/perf/pmu-events/jevents.py to
-  query tracked files from the git index via "git ls-files -z -- <archs>"
-  when starting_dir is inside a git worktree (skipped for arch="none"
-  to avoid duplicate warnings, and silently doing nothing outside git
-  or when no files are tracked), and diff the exact set of source JSON
-  files collected by scan_arch_tree() (plus existing mapfile.csv files)
-  against that index set. Diffing against tracked paths avoids a second
-  working-tree walk, catches gitignored files and untracked directory
-  symlinks that scan_arch_tree() still compiles in, and matches
-  os.scandir()'s os.fsdecode() encoding.
-
-For example, if an untracked backup file is left in the tree, jevents.py
-emits on stderr (truncating with "(and N more)" past five files):
-
-  Warning: untracked files in pmu-events/arch included in pmu-events.c:
-    x86/skylake/cache.bak.json
-    Remove stray/backup files or 'git add' new ones.
-
-Suggested-by: James Clark <james.clark@linaro.org>
-Link: https://lore.kernel.org/linux-perf-users/039d27d9-4385-43eb-ae07-3e903770b198@linaro.org/
----
-Changes in v3 (addressing Sashiko AI review on v2):
-https://lore.kernel.org/linux-perf-users/20261211223254.4134887-1-irogers@google.com/
-- Query tracked paths from the git index via "git ls-files -z -- *archs"
-  (returning early if empty) and diff included_files against tracked
-  rather than running "git ls-files --others --exclude-standard". This
-  avoids re-walking the working tree, catches gitignored files (e.g.
-  *.spdx.json, compile_commands.json, or global *.bak.json excludes) and
-  files reached through untracked directory symlinks, and uses
-  os.fsdecode() for exact matching with os.scandir() (converting via
-  errors='replace' only when formatting stderr).
-- Check os.path.isfile() before adding {arch}/mapfile.csv to
-  included_src_files.
-
-Changes in v2 (addressing Sashiko AI review on v1):
-https://lore.kernel.org/linux-perf-users/20261211201727.3622792-1-irogers@google.com/
-- Collect the exact relative paths selected by scan_arch_tree() (plus
-  {arch}/mapfile.csv) so _warn_untracked_files() stays consistent with
-  depth, --model, os.path.isfile(), and --gen-dir filtering.
-- Keep metric.IsValidDirName()'s '.' check (and FIND_SRC_EXPR's
-  -not -path '$(SRC_DIR)/*.*/*') so dotted directory names cannot
-  produce invalid C identifiers in file_name_to_table_name().
-
-Notes:
-- Per Documentation/process/coding-assistants.rst and
-  Documentation/process/generated-content.rst, this patch was drafted
-  with AI assistance from Jetski under the author's direction and
-  verified locally (libpmu-events.a, mypy-pmu-events,
-  pylint-pmu-events, metric_test.py, jevents_bad_key.sh, checkpatch.pl,
-  and untracked-file warning tests covering gitignored files, untracked
-  directory symlinks, non-UTF-8 filenames, --model filtering, >4-level
-  depth, non-hidden dangling symlinks, dotted directories, --gen-dir
-  vs. standalone extra-metrics.json, untracked copy inside a git repo,
-  >5-file truncation, arch="none", non-git directories, and missing git
-  binary).
-
- tools/perf/pmu-events/Build      |  4 +--
- tools/perf/pmu-events/jevents.py | 48 ++++++++++++++++++++++++++++++++
- tools/perf/pmu-events/metric.py  | 13 ++-------
- 3 files changed, 52 insertions(+), 13 deletions(-)
-
-diff --git a/tools/perf/pmu-events/Build b/tools/perf/pmu-events/Build
-index 8bcf7223ed73..1d5668d527b7 100644
---- a/tools/perf/pmu-events/Build
-+++ b/tools/perf/pmu-events/Build
-@@ -72,9 +72,7 @@ JEVENTS_FLAGS_STR := $(NO_JEVENTS):$(JEVENTS_ARCH):$(JEVENTS_MODEL):$(JEVENTS_CO
- SRC_DIR		:= pmu-events/arch
- GEN_DIR		:= $(OUTPUT)pmu-events/gen
- FIND_SRC_EXPR	:= \( -type f -o -type l \) -not -name '.*' -not -path '*/.*' \
--		   -not -path '$(SRC_DIR)/*.*/*' -not -name '*.*.json' \
--		   -not -name '*_BACKUP_*.json' -not -name '*_BASE_*.json' \
--		   -not -name '*_LOCAL_*.json' -not -name '*_REMOTE_*.json' \
-+		   -not -path '$(SRC_DIR)/*.*/*' \
- 		   -not -name 'legacy-cache.json' -not -name 'extra-metrics.json' \
- 		   -not -name 'extra-metricgroups.json' \
- 		   \( -name '*.json' -o -name '*.csv' \)
-diff --git a/tools/perf/pmu-events/jevents.py b/tools/perf/pmu-events/jevents.py
-index cd3286779799..83b6b6cef4aa 100755
---- a/tools/perf/pmu-events/jevents.py
-+++ b/tools/perf/pmu-events/jevents.py
-@@ -8,6 +8,7 @@ import importlib
- import json
- import metric
- import os
-+import subprocess
- import sys
- from typing import (Callable, Dict, NamedTuple, Optional, Sequence, Set, TextIO,
-                     Tuple)
-@@ -92,6 +93,39 @@ _valid_keys: Set[str] = {
- }
- 
- 
-+def _warn_untracked_files(starting_dir: str, archs: Sequence[str],
-+                          included_files: Set[str]) -> None:
-+  """Warn on stderr if any included files under starting_dir are untracked in git."""
-+  if not archs or not included_files:
-+    return
-+  try:
-+    result = subprocess.run(
-+        ['git', '-C', os.path.abspath(starting_dir), 'ls-files', '-z',
-+         '--', *archs],
-+        stdout=subprocess.PIPE,
-+        stderr=subprocess.DEVNULL,
-+        check=False,
-+    )
-+  except OSError:
-+    return
-+  if result.returncode != 0 or not result.stdout:
-+    return
-+  tracked = {os.fsdecode(raw) for raw in result.stdout.split(b'\0') if raw}
-+  untracked = sorted(included_files - tracked)
-+  if untracked:
-+    shown = ', '.join(
-+        os.fsencode(p).decode('utf-8', errors='replace') for p in untracked[:5]
-+    )
-+    extra = f' (and {len(untracked) - 5} more)' if len(untracked) > 5 else ''
-+    print(
-+        f'Warning: untracked files in {starting_dir} included in '
-+        f'pmu-events.c:\n'
-+        f'  {shown}{extra}\n'
-+        f"  Remove stray/backup files or 'git add' new ones.",
-+        file=sys.stderr,
-+    )
-+
-+
- def _parents_match_model(parents: Sequence[str], model_arg: str) -> bool:
-   """Return True if directory components match the --model filter."""
-   if model_arg == 'all':
-@@ -2308,6 +2342,20 @@ struct pmu_table_entry {
-   for arch in archs:
-     scan_arch_tree(arch, f'{_args.starting_dir}/{arch}', (), skip_src_generated)
- 
-+  if _args.arch != 'none':
-+    included_src_files: Set[str] = set()
-+    for arch in archs:
-+      for filename in arch_std_files[arch]:
-+        included_src_files.add(f'{arch}/{filename}')
-+      for parents, files in arch_model_files[arch].items():
-+        prefix = '/'.join((arch,) + parents)
-+        for filename in files:
-+          included_src_files.add(f'{prefix}/{filename}')
-+      if (arch not in ('common', 'test') and
-+          os.path.isfile(f'{_args.starting_dir}/{arch}/mapfile.csv')):
-+        included_src_files.add(f'{arch}/mapfile.csv')
-+    _warn_untracked_files(_args.starting_dir, archs, included_src_files)
-+
-   if _args.gen_dir:
-     if _args.gen_manifest or _args.gen_file:
-       gen_rel_paths: list[str] = []
-diff --git a/tools/perf/pmu-events/metric.py b/tools/perf/pmu-events/metric.py
-index 3328675a1fb0..e6e5bf506e9b 100644
---- a/tools/perf/pmu-events/metric.py
-+++ b/tools/perf/pmu-events/metric.py
-@@ -21,10 +21,6 @@ GENERATED_JSON_NAMES = frozenset({
-     'extra-metricgroups.json',
- })
- 
--# Backup files created by git mergetool end in .json and would otherwise look
--# like valid topic tables.
--_MERGETOOL_BACKUP_RE = re.compile(r'_(?:BACKUP|BASE|LOCAL|REMOTE)_\d+\.json$')
--
- 
- def IsValidDirName(name: str) -> bool:
-   """Return True if a directory under arch/ should be traversed."""
-@@ -32,16 +28,13 @@ def IsValidDirName(name: str) -> bool:
- 
- 
- def IsValidJsonFilename(name: str, skip_generated: bool = False) -> bool:
--  """Return True if filename looks like a PMU event/metric JSON table.
-+  """Return True if filename is a non-hidden PMU event/metric JSON table.
- 
--  Skips hidden dotfiles (including Emacs '.#*' lockfiles), multi-dot backup
--  copies (e.g. 'cache.bak.json', 'cache.orig.json'), git mergetool backups,
--  and optionally generated filenames when scanning checked-in sources.
-+  Skips hidden dotfiles (including Emacs '.#*' lockfiles) and optionally
-+  generated filenames when scanning checked-in sources.
-   """
-   if name.startswith('.') or not name.endswith('.json'):
-     return False
--  if name.count('.') != 1 or _MERGETOOL_BACKUP_RE.search(name):
--    return False
-   if skip_generated and name in GENERATED_JSON_NAMES:
-     return False
-   return True
-
-base-commit: fa2e9e0dc1aa2df3815889cea0307bf73abc50a7
--- 
-2.56.1.987.g2ec0ab4260-goog
-
+RnJvbTogdm9sY21lbiA8dm9sY21lbkBnbWFpbC5jb20+CgpidGludGVsX2RpYWdub3N0aWNzKCkg
+c3RhcnRzIGEgZGV2Y29yZWR1bXAgYmVmb3JlIGNsb25pbmcgdGhlIGV4Y2VwdGlvbgpldmVudC4g
+SWYgc2tiX2Nsb25lKCkgZmFpbHMsIGhjaV9kZXZjZF9hcHBlbmQoKSByZXR1cm5zIC1FTk9NRU0u
+IFRoZQpkcml2ZXIgaWdub3JlcyB0aGF0IGVycm9yIGFuZCBzdGlsbCBjYWxscyBoY2lfZGV2Y2Rf
+Y29tcGxldGUoKS4gSWYgdGhlCmNvbXBsZXRpb24gYWxsb2NhdGlvbiBzdWNjZWVkcywgdGhlIGR1
+bXAgd29ya2VyIGNhbiBtYXJrIGEgaGVhZGVyLW9ubHkKZHVtcCBhcyBjb21wbGV0ZS4KCkNsb25l
+IHRoZSBldmVudCBiZWZvcmUgc3RhcnRpbmcgYSBkdW1wLiBGcmVlIHRoZSBjbG9uZSBpZiBpbml0
+aWFsaXphdGlvbgpmYWlscy4gT25jZSBwYXNzZWQgdG8gaGNpX2RldmNkX2FwcGVuZCgpLCB0aGUg
+Y2xvbmUgYmVsb25ncyB0byB0aGUgZHVtcApBUEkgZXZlbiBvbiBmYWlsdXJlLiBSZXF1ZXN0IGFu
+IGFib3J0IGlmIGFwcGVuZCBvciBjb21wbGV0aW9uIGZhaWxzLgpUaGUgYWJvcnQgaXMgYmVzdCBl
+ZmZvcnQgc2luY2UgaXQgY2FuIGFsc28gZmFpbCB1bmRlciBtZW1vcnkgcHJlc3N1cmUuCktlZXAg
+Zm9yd2FyZGluZyB0aGUgb3JpZ2luYWwgZXZlbnQgdG8gdGhlIEJsdWV0b290aCBzdGFjay4KClRl
+c3RlZCB0aGUgZHJpdmVyIGZ1bmN0aW9ucyBpbiBhIGd1ZXN0IHdpdGggYSBzeW50aGV0aWMgSW50
+ZWwgZXhjZXB0aW9uCmV2ZW50IGFuZCB0aGUgSENJIHF1ZXVlIHdvcmtlcnMgcGF1c2VkLiBXaXRo
+IGNsb25lIGZhaWx1cmUgaW5qZWN0ZWQsCnRoZSBvcmlnaW5hbCBkcml2ZXIgcXVldWVkIElOSVQg
+YW5kIENPTVBMRVRFIHdpdGhvdXQgYSBwYXlsb2FkLiBUaGUKcGF0Y2hlZCBkcml2ZXIgcXVldWVk
+IG5laXRoZXIuIEJvdGggZm9yd2FyZGVkIHRoZSBvcmlnaW5hbCBldmVudC4KVGhlIHN1Y2Nlc3Mg
+Y2FzZSBxdWV1ZWQgSU5JVCwgcGF5bG9hZCBhbmQgQ09NUExFVEUgaW4gYm90aCB2ZXJzaW9ucy4K
+Ck9wZW5BSSBDb2RleCBhc3Npc3RlZCB3aXRoIHRoZSBhbmFseXNpcywgaW1wbGVtZW50YXRpb24s
+IGd1ZXN0IHRlc3QKYW5kIGNvbW1pdCBtZXNzYWdlLgoKRml4ZXM6IGQ1MzU5YTdmNTgzYSAoIkJs
+dWV0b290aDogYnRpbnRlbDogRGlyZWN0IGV4Y2VwdGlvbiBldmVudCB0byBibHVldG9vdGggc3Rh
+Y2siKQpTaWduZWQtb2ZmLWJ5OiB2b2xjbWVuIDx2b2xjbWVuQGdtYWlsLmNvbT4KLS0tCnYzOiBS
+ZXNlbmQgYWZ0ZXIgbGluZSB3cmFwcGluZyBicm9rZSB0aGUgaHVuayBoZWFkZXJzIGluIHYyIG9u
+IHRoZQptYWlsaW5nIGxpc3QuIE5vIGNvZGUgY2hhbmdlcy4KCnYyOiBSZXNlbmQgd2l0aCBpbnRh
+Y3QgdGFicyBhbmQgbGluZSBicmVha3MgYWZ0ZXIgdGhlIG1haWwgY2xpZW50CndyYXBwZWQgdGhl
+IHYxIGRpZmYuIE5vIGNoYW5nZSB0byB0aGUgaW50ZW5kZWQgY29kZS4KCkJhc2VkIG9uIGJsdWV0
+b290aC5naXQgYjg4OTc3OTJkNzk1LiBCdWlsdCB0aGUgb3JpZ2luYWwgYW5kIG1vZGlmaWVkCmJ0
+aW50ZWwgbW9kdWxlcyBhZ2FpbnN0IEFyY2ggTGludXggNy4zLjctemVuMS0xLXplbiBoZWFkZXJz
+LiBUaGUgZ3Vlc3QKcmFuIHRoZSBzYW1lIFplbiBrZXJuZWwgd2l0aCBpdHMgcGFja2FnZWQgQmx1
+ZXRvb3RoIGNvcmUuIEEgdGVzdCBtb2R1bGUKY29tcGlsZWQgdGhlIHJlbGV2YW50IGZ1bmN0aW9u
+cyBmcm9tIGJvdGggcmV2aXNpb25zLCBpbmplY3RlZCBmYWlsdXJlcwphdCBjYWxsIHNpdGVzIGFu
+ZCBjaGVja2VkIHRoZSByZWFsIGR1bXAgYW5kIHJlY2VpdmUgcXVldWVzLiBJbml0aWFsaXphdGlv
+biwKYXBwZW5kIGFuZCBjb21wbGV0aW9uIGZhaWx1cmUgY2FzZXMgd2VyZSBhbHNvIGNoZWNrZWQu
+IFRoZSB0ZXN0IHN0b3BzCmJlZm9yZSBkdW1wIHByb2Nlc3NpbmcuIE5vIHBoeXNpY2FsIGNvbnRy
+b2xsZXIgZmF1bHQgd2FzIGluZHVjZWQuCgpUaGlzIGNhbWUgb3V0IG9mIGEgc2VwYXJhdGUgaW52
+ZXN0aWdhdGlvbiBvZiBBWDIxMCBkaXNjb25uZWN0cy4KVGhlcmUgaXMgbm8gZXZpZGVuY2UgdGhh
+dCB0aGlzIGVycm9yIGNhdXNlZCB0aGUgZGlzY29ubmVjdHMuCgogZHJpdmVycy9ibHVldG9vdGgv
+YnRpbnRlbC5jIHwgMzkgKysrKysrKysrKysrKysrKysrKysrKysrKysrKystLS0tLS0tLQogMSBm
+aWxlIGNoYW5nZWQsIDMxIGluc2VydGlvbnMoKyksIDggZGVsZXRpb25zKC0pCgpkaWZmIC0tZ2l0
+IGEvZHJpdmVycy9ibHVldG9vdGgvYnRpbnRlbC5jIGIvZHJpdmVycy9ibHVldG9vdGgvYnRpbnRl
+bC5jCmluZGV4IDRjYzUyNzMuLmU0M2NlNTcgMTAwNjQ0Ci0tLSBhL2RyaXZlcnMvYmx1ZXRvb3Ro
+L2J0aW50ZWwuYworKysgYi9kcml2ZXJzL2JsdWV0b290aC9idGludGVsLmMKQEAgLTQxNjIsOSAr
+NDE2MiwzNiBAQAogfQogRVhQT1JUX1NZTUJPTF9HUEwoYnRpbnRlbF9jb25maWd1cmVfc2V0dXAp
+OwogCitzdGF0aWMgaW50IGJ0aW50ZWxfZHVtcF9leGNlcHRpb24oc3RydWN0IGhjaV9kZXYgKmhk
+ZXYsIHN0cnVjdCBza19idWZmICpza2IpCit7CisJc3RydWN0IHNrX2J1ZmYgKmNsb25lOworCWlu
+dCBlcnI7CisKKwkvKiBEbyBub3Qgc3RhcnQgYSBkdW1wIHVubGVzcyB0aGUgZXhjZXB0aW9uIHBh
+eWxvYWQgaXMgYXZhaWxhYmxlLiAqLworCWNsb25lID0gc2tiX2Nsb25lKHNrYiwgR0ZQX0FUT01J
+Qyk7CisJaWYgKCFjbG9uZSkKKwkJcmV0dXJuIC1FTk9NRU07CisKKwllcnIgPSBoY2lfZGV2Y2Rf
+aW5pdChoZGV2LCBza2ItPmxlbik7CisJaWYgKGVycikgeworCQlrZnJlZV9za2IoY2xvbmUpOwor
+CQlyZXR1cm4gZXJyOworCX0KKworCS8qIGhjaV9kZXZjZF9hcHBlbmQoKSBjb25zdW1lcyB0aGUg
+Y2xvbmUgZXZlbiBvbiBmYWlsdXJlLiAqLworCWVyciA9IGhjaV9kZXZjZF9hcHBlbmQoaGRldiwg
+Y2xvbmUpOworCWlmICghZXJyKQorCQllcnIgPSBoY2lfZGV2Y2RfY29tcGxldGUoaGRldik7CisJ
+aWYgKGVycikKKwkJaGNpX2RldmNkX2Fib3J0KGhkZXYpOworCisJcmV0dXJuIGVycjsKK30KKwog
+c3RhdGljIGludCBidGludGVsX2RpYWdub3N0aWNzKHN0cnVjdCBoY2lfZGV2ICpoZGV2LCBzdHJ1
+Y3Qgc2tfYnVmZiAqc2tiKQogewogCXN0cnVjdCBpbnRlbF90bHYgKnRsdiA9ICh2b2lkICopJnNr
+Yi0+ZGF0YVs1XTsKKwlpbnQgZXJyOwogCiAJaWYgKHNrYi0+bGVuIDwgNSArIHNpemVvZigqdGx2
+KSArIHNpemVvZih0bHYtPnZhbFswXSkpCiAJCWdvdG8gcmVjdl9mcmFtZTsKQEAgLTQxNzgsMTQg
+KzQyMDUsMTAgQEAKIAljYXNlIElOVEVMX1RMVl9GQVRBTF9FWENFUFRJT046CiAJY2FzZSBJTlRF
+TF9UTFZfREVCVUdfRVhDRVBUSU9OOgogCWNhc2UgSU5URUxfVExWX1RFU1RfRVhDRVBUSU9OOgot
+CQkvKiBHZW5lcmF0ZSBkZXZjb3JlZHVtcCBmcm9tIGV4Y2VwdGlvbiAqLwotCQlpZiAoIWhjaV9k
+ZXZjZF9pbml0KGhkZXYsIHNrYi0+bGVuKSkgewotCQkJaGNpX2RldmNkX2FwcGVuZChoZGV2LCBz
+a2JfY2xvbmUoc2tiLCBHRlBfQVRPTUlDKSk7Ci0JCQloY2lfZGV2Y2RfY29tcGxldGUoaGRldik7
+Ci0JCX0gZWxzZSB7Ci0JCQlidF9kZXZfZXJyKGhkZXYsICJGYWlsZWQgdG8gZ2VuZXJhdGUgZGV2
+Y29yZWR1bXAiKTsKLQkJfQotCWJyZWFrOworCQllcnIgPSBidGludGVsX2R1bXBfZXhjZXB0aW9u
+KGhkZXYsIHNrYik7CisJCWlmIChlcnIpCisJCQlidF9kZXZfZXJyX3JhdGVsaW1pdGVkKGhkZXYs
+ICJJbnRlbCBleGNlcHRpb24gZHVtcCBmYWlsZWQgKCVkKSIsIGVycik7CisJCWJyZWFrOwogCWRl
+ZmF1bHQ6CiAJCWJ0X2Rldl9lcnIoaGRldiwgIkludmFsaWQgZXhjZXB0aW9uIHR5cGUgJTAyWCIs
+IHRsdi0+dmFsWzBdKTsKIAl9Cg==
