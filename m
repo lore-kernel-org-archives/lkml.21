@@ -1,79 +1,98 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797211270;
-	b=BLfQqCT2+1auVDoXGBm8OhYuS24jUDQFxX7L8VtcLnu1fL/W+QXQnbEXFfIQOjoYWu83
-	 aqYijGchHRp8CgYD9/HChDTOpHqlKBn1aHro6HmWIaHliw4dOn23lPVm9FPdZK8qirtHa
-	 bTL2D9FmaChA0Rq+0O8ZHXrE1IEVzaPnXan1vj3CGnusyOmr0NGSghZKUqK2YlEN1mVQH
-	 /6aDjQmJgQ/wSIEQuYrhrXlhSgoq6yfXka0DstXLsjhtPDpdtS/S6tPQLWCH6HGZn8XRs
-	 45klE6eK1+slMMJaEWk8i/Ajcv7cd8bcb0Qdcafux+dQ10+yISDTlyh4womyRTzBrUw==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797211270;
-	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
-	 Content-Type:Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=3+a1OU3l9DdF+o2R07wQbq7elrdiYVfb5BGGy6N1v2k=;
-	b=Dlf0LdJkbFISK+lhsRNjycnGOiwojVINfTnnIE/qpwE2MkfUPGjEv48ybIYfN5OqeovE
-	 eTeJ8+PQKaeStKJ3kCT8hQ0dOs44Uax/+uttMjbDUxAI26n21Ifaz3g6rtOPYlyDOw87V
-	 a9b2dcER+RxK2kOAFcrzVtlmt2HUp1K6+0vUJcy0HNpO1uNVN7yfBaZdfxSJUccqo6k7m
-	 2CI8t1r4fnHkw/SBiHgm7HUrw5gbLbTZPldmJaOV2maBd+4J99ed29Sqxon11a1rYO7qi
-	 uyx/EvnnhmBc1idGy5j5ZoODqFqtm/ohXJ5rTLZMTGVUUoX4rnVOjIJpRLM5rE5XPAw==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=RdUpQVHl;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
-	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 337CE606A6AF
-	for <linux-kernel@vger.kernel.org>; Mon, 14 Dec 2026 01:21:10 +0000 (UTC)
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=RdUpQVHl
-Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
-ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1797211269;
-	b=b9qdI6laAz2cMah6LKGaeM/lswiCr62Dv+CsXq1kRJGgqdaVrfHKUj5WCQuqCOLONoXk
-	 NLPSpAFQHTbNxfhiaIcyIr3oZdkg8Ky52Ayv+/H/G3pxnOpAyLw7IPJ/bKYPAkm2X9p4X
-	 9ffj+XmWYqomUHkUyxNISs5+DD3BzP8euz+kAD3m6jqOWGTWNteOlz9a6VHRgmRi0Zio4
-	 iRefbs/LHu2qazlJgJxpBLc0R39pwhGmAQHzl6SfEgRwHjOX5JQ2D3HNGQP5GVjrSp0ID
-	 1ixCeoQAkS3NGOGYwiJgBSEHpLTL2Lpx4Qh8DcJUxqlYsePObak9mzeaKob24byF7RQ==
-ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1797211269;
-	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
-	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=3+a1OU3l9DdF+o2R07wQbq7elrdiYVfb5BGGy6N1v2k=;
-	b=HV1UOo/jIZIxKrerTk4auTq/iBpjcHQhWVi52j+HuaLxZyYsP2uUdOm7spfNodQoLQAg
-	 QRaGAMsJngjNGg7nnoW+Jw5G4TRuTmW5gFROLJTahAoRJv2sLnvfvHwTSRi0BLmTFWB2N
-	 SPbzNxSNEu0rJpkwAWGZEkve5uVpbeREL3l0kyjloZu1ZzphHyAe53TB7p4HPb32JLfuU
-	 /AiL7a3pOAm5UdURIODrIaQQeCQCSCye27dyAzyH723EZNxT3WagYKASPEkfTiAUhxed6
-	 MrspQlqNV6gVSKoaolAHoLTlguQ+zzSyWNb5AoOEB5m+XOlWkwKwVZO/0a5skM1/9KA==
-ARC-Authentication-Results: i=1; smtp.kernel.org; 
-	arc=none smtp.remote-ip=100.80.115.77
-Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.210.182
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1797211271;
+	b=VzoCZMpuPpDvpDu8UR6O+EcZAddpoteuHkSqqxZ9yx0veIAiqHjIBPeStF7zT6jlTud6
+	 uM+OZi8LkeKq4UP1teOUzXkF+XHgWqocq3urccdTKW3mXmgaKn0uw8hOnmDZkbrr6N0Ug
+	 PYCfPZ1ty9NdaqnomrzG0NVe36TMkER9MrT9EHzfBQxbedAHcIWKGsTLJ+QBMKI1AtK71
+	 Va11Cn7bVFn241CxHq5nYy9DeB5UrqesoolKFtZf2hpWnAU3pTOdcWLN5nNtuw4lLIjR0
+	 iJgLBNEoiH9PTQ3jqB5JjgLaoT72GzpLMKfMBZMC+ERX1qEoO1magowtqMl0O7ZY8tQ==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797211271;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:In-Reply-To:References:
+	 Content-Type:Content-Transfer-Encoding:MIME-Version;
+	bh=RTHyhGNstM/CkCYAzjNIxy/wBV6GGLr926vi2+Ii0Qo=;
+	b=HNmdOghEiJWW1WibmXudJygXQ9OPwGFwcusBEPtho9yZaKeIXMe5Stqo1NXawlxY8w6e
+	 4Zrl8jF1Uaj56a39pi7uqsMPXDY4WBAxN1NUp1dZLWmOuhO718fhXQ+ntpPSufiFsFU/l
+	 K2HhaLxcZm2S71/UT483huTiT2uaSZ0WbaPCJe4kS1QpxLnQSVGsup8CtFbT9YYAMLcxG
+	 TzqgfsKrO4PmV6+M0mMRhcDaNtvvNvkk7DERyNBvUbPqwxgISby1UjPZ4gUcjB9zwgjSl
+	 Tn8SzJzlzTsanCoNyGemIBGGJk4ls0siYAVmlp20Y69RFNTCB0ktUknVQGi2+JHFPxQ==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=iTPkpyFy;
+	arc=none smtp.remote-ip=209.85.210.182
+Received: from mail-pf1-f182.google.com (mail-pf1-f182.google.com [209.85.210.182])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id 4B88A1F0156E;
-	Mon, 14 Dec 2026 01:21:08 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797211269;
-	bh=3+a1OU3l9DdF+o2R07wQbq7elrdiYVfb5BGGy6N1v2k=;
-	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
-	b=RdUpQVHlU4mZJ001YwCwljfZ3PEO5RPxo4nb1tNNWdCZSvk4sFuQ1zFNUTI9zNot+
-	 An4amfq97UUtdTjWsKIM1NN4YA7BJ7dhargIty1pxjuLgjJfuFggX/AtT9YjG8Hscm
-	 yDMBpKDYu+yK8TxPMpdyH2cJ02087sPbupN5J05QvAh/CvTW6SE6+Aq+fpdAxqQrm5
-	 SiVC11aRlNms8s/iRVyWld7OwsU9YZtGHFqk4MZHs2ZI+nOpRp9vFRdnNzMkERwDzu
-	 MmQ8CAQfxpbAwtKWkqj5x2zCT0SWtaYA75mbJyOvLmrn5dtl6bANYbAEq7WJ2fro62
-	 JzX0QX9Npl6Lg==
-Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id A6D9E53838;
-	Mon, 14 Dec 2026 01:21:07 +0000 (UTC)
-From: Yong Zhang via B4 Relay <devnull+zy349931.163.com@kernel.org>
-Date: Mon, 14 Dec 2026 09:21:06 +0800
-Subject: [PATCH v8 5/6] drm/msm/dsi: reparent the DISPCC link clocks at
- runtime
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 33E4A606A6BA
+	for <linux-kernel@vger.kernel.org>; Mon, 14 Dec 2026 01:21:11 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 33E4A606A6BA
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=iTPkpyFy
+Received: by mail-pf1-f182.google.com with SMTP id d2e1a72fcca58-8b2382bf051so1277656b3a.3
+        for <linux-kernel@vger.kernel.org>; Sun, 13 Dec 2026 17:21:11 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1797211270; x=1797816070; darn=vger.kernel.org;
+        h=mime-version:content-transfer-encoding:content-type:references
+         :in-reply-to:message-id:date:subject:cc:to:from:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=RTHyhGNstM/CkCYAzjNIxy/wBV6GGLr926vi2+Ii0Qo=;
+        b=iTPkpyFyXnZGgqwMQ3uY/lFZVSPReCxGf/QvvPDCRveeHDjWpeg9YFNzXhoQPeVdj4
+         jxvZ1YUhtl3Hxa+a+KBL6T7n0sVMO3Z5xChi++Z7OR2dmGLN8ty2ybOzUxCMVd9g59Nz
+         cfLWkUuGhPC86+HjkYz3nP5oCvwaIwya2gan7RZB2tnScFFB+e77SAg08pzk+3oDaooA
+         rojkwFvVzgBE2dNfh0k4msMgwjoZnJ2AedPZSKEhUZeM+KqF3aZBmhyz64Sp6usIPsUi
+         9ycQsa0DY2srBnab0VjnQfp10Ql+a77ZSer212mMeyjY179x5mbVRFmTtiELIb07DUg+
+         PWug==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797211270; x=1797816070;
+        h=mime-version:content-transfer-encoding:content-type:references
+         :in-reply-to:message-id:date:subject:cc:to:from:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=RTHyhGNstM/CkCYAzjNIxy/wBV6GGLr926vi2+Ii0Qo=;
+        b=z/Q2iXjCRJJEglMziQxIdlAO8kLDUSLGpLs+0mUI2XjLPjyPhXhPYjs6P3mWTTwrSk
+         KVjq5bkazFZcw9GwsjQdtllt5X22tg7J4CgLfn6v7NGK00LYKvDyTKkIQNXy5n7han8K
+         JMRjXkoaq097OHXwSqv7kXbhqEm8oI2WsUady9WpaCcrQ5Pq5ETYoEyNJ3F6hHyw+1TQ
+         1Wkj2D/kWN6ncLgJvaZJlrsUILtRhkgIHS1WRsoK/VgcIwnr+iZUk9QQpKOUNjb3mi22
+         JVFqYOScxW3/KGv30M+KX37/3F1erDLf/ueQOqMKeexJx3Jiks2eaFb3ZOZ5GCDqR9hK
+         cSmg==
+X-Forwarded-Encrypted: i=1; AL+hErF6xcIfmJaUJhrH89MwtKSAgQmOUKCytKUxXp2lodxFmCicYgW3BD5zRkcssocGhKaRhkv0C3aPVoebzbc=@vger.kernel.org
+X-Gm-Message-State: AB4q+uHnZqG/Xn1K2ZVgdbFJpovUKYFRvSOPWHvhNF1tjTyj3xZufxYZ
+	gJIjZ8kB7b8OIZh4MeqLp+Tv5GWXwyCu03wV6SGVvcEBXcHu/sAjYwOg
+X-Gm-Gg: AZFdTZeDg4k+LcDpViNSY/URQzRIDf56ic/1tvY/cT08kVZKaTaESOkpHPo5F/4UO/q
+	qaaTuvFYUn5hbimd1rrmldKu8IDYwHAIreytPYv2X13lvcvX6HsaruJtXeR0BPhyCXjoo23uk1C
+	+C3b84nQxs8oBjVwl2mAwWhQkR4kamo+WqvLlFJ/pXOcIeAnqM87HvDA1TZmKjecZqyHKDhG8Cu
+	in5YhSh/Kl5FGyoXN+lqCx+E5VFqPpH9UnSt1IYcHxUJJLds2U68ZDezXIoZ2MLvDDdlAR8DAhL
+	bvbBGzisKU5hjy2+NYRS/1PEHb1YlcSEmP+UGsv63JWFGs04Wxs2gByaud4uVNSKxuSeiBoiAEO
+	FdeUtwp/t0nH8q+1H1E1xTgmuZ7OVvXNUwHLnT0XRCKNaPbyY9RRl4NAvb1AUu/gj6CZSVJ+vqB
+	kEYtSiJm5N9VlFF/+/MIRrUTJdf45VcW7IAPgQHMG6p1yZDeyKZWbGdRJ5Mc4/5ezvq5VXGDfrt
+	U3ZKQXjI05KhcUcNkAXhLEdQhmmrUj7q+//F+H7OS/p6yXchlpaD9GaqQKsFKae3Zcd/x9D5TmM
+	qoR0CJTRiAvt6fs2ou7iNFwC4CpDhFYfCk61Hyp/zNHH5aj4oXe4fJVc4JsdDxU5vp/ftg22My/
+	cYk5/xe9Q4Nk0Prgc7AT82MlCuTYlTRI8l00=
+X-Received: by 2002:a05:6a00:2999:b0:8a0:683b:f662 with SMTP id d2e1a72fcca58-8e9e809910dmr3245492b3a.5.1797211270434;
+        Sun, 13 Dec 2026 17:21:10 -0800 (PST)
+Received: from [192.168.0.254] (KD059138194111.ppp-bb.dion.ne.jp. [59.138.194.111])
+        by smtp.gmail.com with ESMTPSA id d2e1a72fcca58-8ea4535d066sm2060593b3a.37.2026.12.13.17.21.09
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Sun, 13 Dec 2026 17:21:10 -0800 (PST)
+From: Lee Youngjoon <getfeus@gmail.com>
+To: Pengyu Luo <mitltlatltl@gmail.com>,
+ Heikki Krogerus <heikki.krogerus@linux.intel.com>,
+ Greg Kroah-Hartman <gregkh@linuxfoundation.org>
+Cc: linux-usb@vger.kernel.org, linux-kernel@vger.kernel.org
+Subject: [PATCH v3 2/2] usb: typec: ucsi: gaokun: Forward HPD low on a switch
+ to USB only
+Date: Mon, 14 Dec 2026 09:59:50 +0900
+Message-ID: <179720998845.513.9107295685391571966.gaokun-hpd-v3-2@gmail.com>
+In-Reply-To: <179720998844.513.1797595033302301904.gaokun-hpd-v3@gmail.com>
+References: <179720998844.513.1797595033302301904.gaokun-hpd-v3@gmail.com>
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: base64
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -83,228 +102,73 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261214-rcg-v7-v8-5-a404ce074255@163.com>
-References: <20261214-rcg-v7-v8-0-a404ce074255@163.com>
-In-Reply-To: <20261214-rcg-v7-v8-0-a404ce074255@163.com>
-To: konradybcio@kernel.org
-Cc: Yong Zhang <zy349931@163.com>, linux-kernel@vger.kernel.org
-X-Mailer: b4 0.14.3
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1797211264; l=7986;
- i=zy349931@163.com; s=20261214; h=from:subject:message-id;
- bh=VeXhBOUlxko/QX75zQHUHcItm8Hs8qDS5CWyMzgniBE=;
- b=lI1htWMenejc62RUunMwaLdzMwJEbbW3uYARD5PXJOFdRu+w/fIqWO1qE878y8FlWkUHlDRvS
- 3hb5wi8vA1bAyHuQaWgIrJe7/HVlyDOn/LkshCtnhv3NS8PCAO6TMn2
-X-Developer-Key: i=zy349931@163.com; a=ed25519;
- pk=hK76ZUNMQCDoS1asHLzFDYD4z4nK3TOXKcb30dSPTVI=
-X-Endpoint-Received: by B4 Relay for zy349931@163.com/20261214 with
- auth_id=1867
-X-Original-From: Yong Zhang <zy349931@163.com>
-Reply-To: zy349931@163.com
-Content-Transfer-Encoding: 7bit
 
-From: Yong Zhang <zy349931@163.com>
-
-The DISPCC byte and pixel RCGs can only be reparented to the DSI PHY
-PLLs while the PLLs are running, and the PLLs are held in reset until
-they are prepared.  The device tree assigns the parents at probe time,
-when the PHY is still off, so the mux update cannot complete and the RCG
-keeps its previous parent.  Rate changes then fail with:
-
-  disp_cc_mdss_pclk0_clk_src: rcg didn't update its configuration.
-  disp_cc_mdss_byte0_clk_src: rcg didn't update its configuration.
-
-Move the reparenting to dsi_link_clk_set_rate_6g().  The RCGs are marked
-with CLK_OPS_PARENT_ENABLE, so the clock framework enables the PLL around
-the mux update and around the later rate changes, after programming the
-PLL itself.  The clocks are fetched optionally, so platforms that still
-use assigned-clock-parents are not affected; the v2.9 and v2.10 hosts
-check that all four clocks are present.
-
-A bonded DSI slave is clocked by the PLLs of the clock master.  Its
-device tree points the PLL clocks at the master PHY, so no cross-host
-pointer is needed.
-
-Tested on the Xiaomi Pad 6S Pro (sm8550), which uses bonded DSI: the
-display comes up, the RCG update messages are gone and no PLL lock
-failure is logged.
-
-Signed-off-by: Yong Zhang <zy349931@163.com>
----
- drivers/gpu/drm/msm/dsi/dsi.h      |   1 -
- drivers/gpu/drm/msm/dsi/dsi_cfg.c  |   2 +-
- drivers/gpu/drm/msm/dsi/dsi_host.c | 101 +++++++++++++++++++++++--------------
- 3 files changed, 63 insertions(+), 41 deletions(-)
-
-diff --git a/drivers/gpu/drm/msm/dsi/dsi.h b/drivers/gpu/drm/msm/dsi/dsi.h
-index 93c028a12..abf917453 100644
---- a/drivers/gpu/drm/msm/dsi/dsi.h
-+++ b/drivers/gpu/drm/msm/dsi/dsi.h
-@@ -98,7 +98,6 @@ int msm_dsi_host_init(struct msm_dsi *msm_dsi);
- int msm_dsi_runtime_suspend(struct device *dev);
- int msm_dsi_runtime_resume(struct device *dev);
- int dsi_link_clk_set_rate_6g(struct msm_dsi_host *msm_host);
--int dsi_link_clk_set_rate_6g_v2_9(struct msm_dsi_host *msm_host);
- int dsi_link_clk_set_rate_v2(struct msm_dsi_host *msm_host);
- int dsi_link_clk_enable_6g(struct msm_dsi_host *msm_host);
- int dsi_link_clk_enable_v2(struct msm_dsi_host *msm_host);
-diff --git a/drivers/gpu/drm/msm/dsi/dsi_cfg.c b/drivers/gpu/drm/msm/dsi/dsi_cfg.c
-index da3fe6824..ef4250713 100644
---- a/drivers/gpu/drm/msm/dsi/dsi_cfg.c
-+++ b/drivers/gpu/drm/msm/dsi/dsi_cfg.c
-@@ -285,7 +285,7 @@ static const struct msm_dsi_host_cfg_ops msm_dsi_6g_v2_host_ops = {
- };
- 
- static const struct msm_dsi_host_cfg_ops msm_dsi_6g_v2_9_host_ops = {
--	.link_clk_set_rate = dsi_link_clk_set_rate_6g_v2_9,
-+	.link_clk_set_rate = dsi_link_clk_set_rate_6g,
- 	.link_clk_enable = dsi_link_clk_enable_6g,
- 	.link_clk_disable = dsi_link_clk_disable_6g,
- 	.clk_init_ver = dsi_clk_init_6g_v2_9,
-diff --git a/drivers/gpu/drm/msm/dsi/dsi_host.c b/drivers/gpu/drm/msm/dsi/dsi_host.c
-index 78f0fd259..65585fde6 100644
---- a/drivers/gpu/drm/msm/dsi/dsi_host.c
-+++ b/drivers/gpu/drm/msm/dsi/dsi_host.c
-@@ -267,6 +267,7 @@ int dsi_clk_init_v2(struct msm_dsi_host *msm_host)
- int dsi_clk_init_6g_v2(struct msm_dsi_host *msm_host)
- {
- 	struct platform_device *pdev = msm_host->pdev;
-+	struct device *dev = &pdev->dev;
- 	int ret = 0;
- 
- 	msm_host->byte_intf_clk = msm_clk_get(pdev, "byte_intf");
-@@ -274,8 +275,35 @@ int dsi_clk_init_6g_v2(struct msm_dsi_host *msm_host)
- 		ret = PTR_ERR(msm_host->byte_intf_clk);
- 		pr_err("%s: can't find byte_intf clock. ret=%d\n",
- 			__func__, ret);
-+		return ret;
- 	}
- 
-+	/*
-+	 * The DISPCC byte and pixel RCGs can only be reparented to the DSI PHY
-+	 * PLLs while the PLLs run, so platforms that reparent them at runtime
-+	 * provide these clocks explicitly.  Older platforms rely on
-+	 * assigned-clock-parents and do not have them.
-+	 */
-+	msm_host->byte_src_clk = devm_clk_get_optional(dev, "byte_src");
-+	if (IS_ERR(msm_host->byte_src_clk))
-+		return dev_err_probe(dev, PTR_ERR(msm_host->byte_src_clk),
-+				     "failed to get byte_src clock\n");
-+
-+	msm_host->pixel_src_clk = devm_clk_get_optional(dev, "pixel_src");
-+	if (IS_ERR(msm_host->pixel_src_clk))
-+		return dev_err_probe(dev, PTR_ERR(msm_host->pixel_src_clk),
-+				     "failed to get pixel_src clock\n");
-+
-+	msm_host->dsi_pll_byte_clk = devm_clk_get_optional(dev, "dsi_pll_byte");
-+	if (IS_ERR(msm_host->dsi_pll_byte_clk))
-+		return dev_err_probe(dev, PTR_ERR(msm_host->dsi_pll_byte_clk),
-+				     "failed to get dsi_pll_byte clock\n");
-+
-+	msm_host->dsi_pll_pixel_clk = devm_clk_get_optional(dev, "dsi_pll_pixel");
-+	if (IS_ERR(msm_host->dsi_pll_pixel_clk))
-+		return dev_err_probe(dev, PTR_ERR(msm_host->dsi_pll_pixel_clk),
-+				     "failed to get dsi_pll_pixel clock\n");
-+
- 	return ret;
- }
- 
-@@ -288,25 +316,11 @@ int dsi_clk_init_6g_v2_9(struct msm_dsi_host *msm_host)
- 	if (ret)
- 		return ret;
- 
--	msm_host->byte_src_clk = devm_clk_get(dev, "byte_src");
--	if (IS_ERR(msm_host->byte_src_clk))
--		return dev_err_probe(dev, PTR_ERR(msm_host->byte_src_clk),
--				     "can't get byte_src clock\n");
--
--	msm_host->dsi_pll_byte_clk = devm_clk_get(dev, "dsi_pll_byte");
--	if (IS_ERR(msm_host->dsi_pll_byte_clk))
--		return dev_err_probe(dev, PTR_ERR(msm_host->dsi_pll_byte_clk),
--				     "can't get dsi_pll_byte clock\n");
--
--	msm_host->pixel_src_clk = devm_clk_get(dev, "pixel_src");
--	if (IS_ERR(msm_host->pixel_src_clk))
--		return dev_err_probe(dev, PTR_ERR(msm_host->pixel_src_clk),
--				     "can't get pixel_src clock\n");
--
--	msm_host->dsi_pll_pixel_clk = devm_clk_get(dev, "dsi_pll_pixel");
--	if (IS_ERR(msm_host->dsi_pll_pixel_clk))
--		return dev_err_probe(dev, PTR_ERR(msm_host->dsi_pll_pixel_clk),
--				     "can't get dsi_pll_pixel clock\n");
-+	if (!msm_host->byte_src_clk || !msm_host->pixel_src_clk ||
-+	    !msm_host->dsi_pll_byte_clk || !msm_host->dsi_pll_pixel_clk) {
-+		dev_err(dev, "missing DISPCC or DSI PHY PLL clocks\n");
-+		return -ENOENT;
-+	}
- 
- 	return 0;
- }
-@@ -386,6 +400,35 @@ int dsi_link_clk_set_rate_6g(struct msm_dsi_host *msm_host)
- 	long rounded_byte_clk_rate;
- 	int ret;
- 
-+	/*
-+	 * The DISPCC byte and pixel RCGs can only be reparented to the DSI PHY
-+	 * PLLs while the PLLs are running.  The RCGs are marked with
-+	 * CLK_OPS_PARENT_ENABLE, so the clock framework enables the PLL around
-+	 * the mux update and, later, around the rate changes, after it has
-+	 * programmed the PLL itself.
-+	 */
-+	if (msm_host->byte_src_clk && msm_host->dsi_pll_byte_clk) {
-+		ret = clk_set_parent(msm_host->byte_src_clk,
-+				     msm_host->dsi_pll_byte_clk);
-+		if (ret) {
-+			dev_err(&msm_host->pdev->dev,
-+				"Failed to parent byte_src -> dsi_pll_byte: %d\n",
-+				ret);
-+			return ret;
-+		}
-+	}
-+
-+	if (msm_host->pixel_src_clk && msm_host->dsi_pll_pixel_clk) {
-+		ret = clk_set_parent(msm_host->pixel_src_clk,
-+				     msm_host->dsi_pll_pixel_clk);
-+		if (ret) {
-+			dev_err(&msm_host->pdev->dev,
-+				"Failed to parent pixel_src -> dsi_pll_pixel: %d\n",
-+				ret);
-+			return ret;
-+		}
-+	}
-+
- 	rounded_byte_clk_rate = clk_round_rate(msm_host->byte_clk,
- 					       msm_host->byte_clk_rate);
- 	if (rounded_byte_clk_rate < 0) {
-@@ -428,26 +471,6 @@ int dsi_link_clk_set_rate_6g(struct msm_dsi_host *msm_host)
- 	return 0;
- }
- 
--int dsi_link_clk_set_rate_6g_v2_9(struct msm_dsi_host *msm_host)
--{
--	struct device *dev = &msm_host->pdev->dev;
--	int ret;
--
--	/*
--	 * DSI PHY PLLs have to be enabled to allow reparenting to them, so
--	 * cannot use assigned-clock-parents.
--	 */
--	ret = clk_set_parent(msm_host->byte_src_clk, msm_host->dsi_pll_byte_clk);
--	if (ret)
--		dev_err(dev, "Failed to parent byte_src -> dsi_pll_byte: %d\n", ret);
--
--	ret = clk_set_parent(msm_host->pixel_src_clk, msm_host->dsi_pll_pixel_clk);
--	if (ret)
--		dev_err(dev, "Failed to parent pixel_src -> dsi_pll_pixel: %d\n", ret);
--
--	return dsi_link_clk_set_rate_6g(msm_host);
--}
--
- int dsi_link_clk_enable_6g(struct msm_dsi_host *msm_host)
- {
- 	int ret;
-
--- 
-2.56.1
-
-
+VGhlIEVDIGNhbiBkZXNjcmliZSBhIFVTQi1vbmx5IHBvcnQgd2l0aCBhIHZhbGlkIENDIG9yaWVu
+dGF0aW9uLiBJZgpzdWNoIGFuIHVwZGF0ZSBjYXJyaWVzIEhQRCBsb3cgaW1tZWRpYXRlbHkgYWZ0
+ZXIgYSBEUCBoaWdoLCB0aGUgU1ZJRApoYXMgYWxyZWFkeSBjaGFuZ2VkIHRvIFVTQl9TSURfUEQs
+IGJ1dCB0aGUgcG9ydCBpcyBzdGlsbCBhdHRhY2hlZC4KTmVpdGhlciB0aGUgRFAgbm9yIHRoZSBw
+aHlzaWNhbCBkZXRhY2ggcGF0aCBpbmZvcm1zIHRoZSBIUEQgYnJpZGdlLgoKUmVwbGF5aW5nIDA5
+IDE5IGZvbGxvd2VkIGJ5IDA1IDA5IGFzIHRoZSB0d28gRUMgYnl0ZXMgZm9yIG9uZSBwb3J0Cmxl
+YXZlcyB0aGUgYnJpZGdlIGNvbm5lY3RlZC4gQm90aCByZXBvcnRzIGhhdmUgYmVlbiBzZWVuIHNl
+cGFyYXRlbHkKb24gaGFyZHdhcmUuIFRoZSB0cmFuc2l0aW9uIGJldHdlZW4gdGhlbSB3YXMgc2lt
+dWxhdGVkLgoKRm9yd2FyZCBhbiBleHBsaWNpdCBsb3cgaW4gVVNCLW9ubHkgbW9kZSB3aXRoIGEg
+dmFsaWQgb3JpZW50YXRpb24KaWYgdGhlIGJyaWRnZSBsYXN0IHNhdyBoaWdoLiBSZW1lbWJlciB0
+aGF0IGxvdyB1bnRpbCB0aGUgbmV4dCBEUCBoaWdoCm9yIGRldGFjaCBzbyBhIHN1YnNlcXVlbnQg
+RFAgbG93IGNhbm5vdCByZXBlYXQgdGhlIGRpc2Nvbm5lY3QuIEtlZXAKZm9yd2FyZGluZyB0aGUg
+Zmlyc3QgRFAgbG93IG9uIGEgbmV3IGF0dGFjaG1lbnQgYW5kIHJlcGVhdGVkIERQIGhpZ2hzLApp
+bmNsdWRpbmcgSFBEIElSUXMuCgpMZWF2ZSBhIFVTQiByZXBvcnQgd2l0aCBIUEQgaGlnaCBhbmQg
+YW4gYXR0YWNoZWQgcG9ydCB3aXRoIG5vIG11eAphbG9uZS4gTmVpdGhlciBwcm92aWRlcyB0aGUg
+ZXhwbGljaXQgZGlzY29ubmVjdCB1c2VkIGhlcmUuCgpTaWduZWQtb2ZmLWJ5OiBMZWUgWW91bmdq
+b29uIDxnZXRmZXVzQGdtYWlsLmNvbT4KLS0tClRoaXMgaXMgdGhlIHByZXZlbnRpdmUgZm9sbG93
+LXVwIHRvIHBhdGNoIDEuIFRoZSBFQyByZXBvcnQgYWxvbmUKZG9lcyBub3QgdGVsbCB1cyBob3cg
+bG9uZyBVU0Itb25seSBtb2RlIHdpbGwgbGFzdC4gQSByZXR1cm4gdG8KRFAgaGlnaCBhZnRlciBh
+IFVTQi1vbmx5IGxvdyB0aGVyZWZvcmUgcmVwb3J0cyBhIG5ldyBjb25uZWN0aW9uLgoKVGhlIHRl
+c3Qgc2VxdWVuY2UgMDkgMTkgLT4gMDUgMDkgLT4gMDkgMDkgLT4gMDkgMTkgbW9kZWxzIERQIGhp
+Z2gsClVTQi1vbmx5IGxvdywgRFAgbG93IGFuZCBEUCBoaWdoLiBUaGUgZXhwZWN0ZWQgYnJpZGdl
+IG5vdGlmaWNhdGlvbnMKYXJlIGhpZ2gsIGxvdywgaGlnaC4gVGhlIG11eCBhbmQgUEFOIGFja25v
+d2xlZGdlbWVudCBzdGlsbCBydW4KZm9yIGVhY2ggdXBkYXRlLiBObyBVU0IgMyBzcGVlZCBvciBQ
+SFkgcmVjb3ZlcnkgY2xhaW0gaXMgbWFkZS4KCk9wZW5BSSBDb2RleCBhc3Npc3RlZCB3aXRoIGNv
+ZGUsIHRlc3RpbmcsIGxvZyBhbmFseXNpcyBhbmQgd3JpdGluZy4KCiBkcml2ZXJzL3VzYi90eXBl
+Yy91Y3NpL3Vjc2lfaHVhd2VpX2dhb2t1bi5jIHwgNDEgKysrKysrKysrKysrKysrLS0tLS0tCiAx
+IGZpbGUgY2hhbmdlZCwgMzAgaW5zZXJ0aW9ucygrKSwgMTEgZGVsZXRpb25zKC0pCgpkaWZmIC0t
+Z2l0IGEvZHJpdmVycy91c2IvdHlwZWMvdWNzaS91Y3NpX2h1YXdlaV9nYW9rdW4uYyBiL2RyaXZl
+cnMvdXNiL3R5cGVjL3Vjc2kvdWNzaV9odWF3ZWlfZ2Fva3VuLmMKaW5kZXggMWZlM2ExOGE1MzEx
+ZWFkNzExODUzNTMxYzdkMGEzOGQ1ZWY0YjA3MC4uNTZmNmU3MzUxMGZhNjMxMTk0ODk3NjczNTIx
+ZDdmOWMwMGNhMGM3YiAxMDA2NDQKLS0tIGEvZHJpdmVycy91c2IvdHlwZWMvdWNzaS91Y3NpX2h1
+YXdlaV9nYW9rdW4uYworKysgYi9kcml2ZXJzL3VzYi90eXBlYy91Y3NpL3Vjc2lfaHVhd2VpX2dh
+b2t1bi5jCkBAIC0xMDQsNiArMTA0LDcgQEAgc3RydWN0IGdhb2t1bl91Y3NpX3BvcnQgewogCXU4
+IGhwZF9zdGF0ZTsKIAl1OCBocGRfaXJxOwogCWJvb2wgaHBkX2Nvbm5lY3RlZDsKKwlib29sIGhw
+ZF9sb3dfaW5fdXNiOwogfTsKIAogc3RydWN0IGdhb2t1bl91Y3NpIHsKQEAgLTMwNSw2ICszMDYs
+MzMgQEAgc3RhdGljIGludCBnYW9rdW5fdWNzaV9yZWZyZXNoKHN0cnVjdCBnYW9rdW5fdWNzaSAq
+dWVjLCBpbnQgZXhwZWN0ZWQpCiAJcmV0dXJuIGlkeCArIDE7CiB9CiAKK3N0YXRpYyB2b2lkIGdh
+b2t1bl91Y3NpX25vdGlmeV9ocGQoc3RydWN0IGdhb2t1bl91Y3NpX3BvcnQgKnBvcnQpCit7CisJ
+Ym9vbCBkZXRhY2hlZCwgdXNiX29ubHk7CisKKwlkZXRhY2hlZCA9IHBvcnQtPmNjeCA9PSBVU0JD
+X0NDWF9OT05FICYmIHBvcnQtPm11eCA9PSBVU0JDX01VWF9OT05FOworCXVzYl9vbmx5ID0gcG9y
+dC0+bXV4ID09IFVTQkNfTVVYX1VTQl8yTCAmJgorCQkgICAocG9ydC0+Y2N4ID09IFVTQkNfQ0NY
+X05PUk1BTCB8fCBwb3J0LT5jY3ggPT0gVVNCQ19DQ1hfUkVWRVJTRSk7CisKKwkvKiBBIG5ldyBw
+YXJ0bmVyIG11c3Qgc3RpbGwgZ2V0IGl0cyBmaXJzdCBEUCByZXBvcnQsIGV2ZW4gaWYgbG93LiAq
+LworCWlmIChkZXRhY2hlZCkKKwkJcG9ydC0+aHBkX2xvd19pbl91c2IgPSBmYWxzZTsKKworCWlm
+IChwb3J0LT5zdmlkID09IFVTQl9UWVBFQ19EUF9TSUQpIHsKKwkJLyogQSBEUCBsb3cgbWF5IGZv
+bGxvdyB0aGUgc2FtZSBkaXNjb25uZWN0IHJlcG9ydGVkIGluIFVTQiBtb2RlLiAqLworCQlpZiAo
+IXBvcnQtPmhwZF9zdGF0ZSAmJiBwb3J0LT5ocGRfbG93X2luX3VzYikKKwkJCXJldHVybjsKKwl9
+IGVsc2UgaWYgKCghZGV0YWNoZWQgJiYgIXVzYl9vbmx5KSB8fCBwb3J0LT5ocGRfc3RhdGUgfHwg
+IXBvcnQtPmhwZF9jb25uZWN0ZWQpIHsKKwkJcmV0dXJuOworCX0KKworCXBvcnQtPmhwZF9jb25u
+ZWN0ZWQgPSBwb3J0LT5ocGRfc3RhdGU7CisJcG9ydC0+aHBkX2xvd19pbl91c2IgPSB1c2Jfb25s
+eTsKKwlkcm1fYXV4X2hwZF9icmlkZ2Vfbm90aWZ5KCZwb3J0LT5icmlkZ2UtPmRldiwKKwkJCQkg
+IHBvcnQtPmhwZF9zdGF0ZSA/IGNvbm5lY3Rvcl9zdGF0dXNfY29ubmVjdGVkIDoKKwkJCQkgIGNv
+bm5lY3Rvcl9zdGF0dXNfZGlzY29ubmVjdGVkKTsKK30KKwogc3RhdGljIHZvaWQgZ2Fva3VuX3Vj
+c2lfaGFuZGxlX3VzYl9tb2RlKHN0cnVjdCBnYW9rdW5fdWNzaV9wb3J0ICpwb3J0KQogewogCXN0
+cnVjdCBnYW9rdW5fdWNzaSAqdWVjID0gcG9ydC0+dWNzaTsKQEAgLTMyNywxNyArMzU1LDggQEAg
+c3RhdGljIHZvaWQgZ2Fva3VuX3Vjc2lfaGFuZGxlX3VzYl9tb2RlKHN0cnVjdCBnYW9rdW5fdWNz
+aV9wb3J0ICpwb3J0KQogCWlmIChyZXQpCiAJCWRldl9lcnIodWVjLT5kZXYsICJmYWlsZWQgdG8g
+c2V0IG11eCAlZFxuIiwgcmV0KTsKIAotCS8qIEEgcGh5c2ljYWwgZGV0YWNoIGNhbiBjbGVhciB0
+aGUgRFAgU1ZJRCB0b2dldGhlciB3aXRoIEhQRC4gKi8KLQlpZiAocG9ydC0+YnJpZGdlICYmCi0J
+ICAgIChwb3J0LT5zdmlkID09IFVTQl9UWVBFQ19EUF9TSUQgfHwKLQkgICAgIChwb3J0LT5ocGRf
+Y29ubmVjdGVkICYmIHBvcnQtPmNjeCA9PSBVU0JDX0NDWF9OT05FICYmCi0JICAgICAgcG9ydC0+
+bXV4ID09IFVTQkNfTVVYX05PTkUgJiYgIXBvcnQtPmhwZF9zdGF0ZSkpKSB7Ci0JCXBvcnQtPmhw
+ZF9jb25uZWN0ZWQgPSBwb3J0LT5ocGRfc3RhdGU7Ci0JCWRybV9hdXhfaHBkX2JyaWRnZV9ub3Rp
+ZnkoJnBvcnQtPmJyaWRnZS0+ZGV2LAotCQkJCQkgIHBvcnQtPmhwZF9zdGF0ZSA/Ci0JCQkJCSAg
+Y29ubmVjdG9yX3N0YXR1c19jb25uZWN0ZWQgOgotCQkJCQkgIGNvbm5lY3Rvcl9zdGF0dXNfZGlz
+Y29ubmVjdGVkKTsKLQl9CisJaWYgKHBvcnQtPmJyaWRnZSkKKwkJZ2Fva3VuX3Vjc2lfbm90aWZ5
+X2hwZChwb3J0KTsKIAogCWdhb2t1bl9lY191Y3NpX3dyaXRlX3Bhbl9hY2sodWVjLT5lYywgQklU
+KGlkeCkpOwogfQo=
