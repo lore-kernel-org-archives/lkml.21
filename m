@@ -1,95 +1,100 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=67.231.156.173
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797229136;
-	b=F+/2oR6IWnhovqFNglSEhcawedp7mnOvc4DqlkJbjygtbRzTqtYvfDeBFYCgwE/aSKPG
-	 W/znD5Uk5AjGc61Aq5HhgwePsmZ++MEzU58SfmaBq8m9+gRCUofZdv8wcljbuS21c4JO9
-	 1IM6h42Pt9NQ+PqG9qyh/InXkPzIMVOD9jucbJPB0s15zaiRMxaP84aUXrmkBm4CE/0m2
-	 HfX9VmxV6NTqorG7XQIrg4VQ3eM3rx2jin6ldDmJEkkOlUIM4XqWVzfmfIFf3c5zO9czr
-	 /kQfkNp5obcMCWlmvn6ivi1Q5v3JphxrfCMLmginIM1LP1NBcvVnRh0G9C8vshq4g8w==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797229136;
-	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:Received:
-	 Received:From:To:CC:Subject:Date:Message-ID:X-Mailer:In-Reply-To:
-	 References:MIME-Version:Content-Transfer-Encoding:Content-Type:
-	 X-Proofpoint-Spam-Info:X-Authority-Analysis:
-	 X-Proofpoint-Spam-Details-Enc:X-Proofpoint-GUID:
-	 X-Proofpoint-ORIG-GUID:X-Proofpoint-Virus-Version;
-	bh=jcYVArLM9RB8lVnjujPtHgB9G6yls2dMN/5YBXoi++A=;
-	b=CkPZnpfAoy5oexgXQiGeSFkbJgha/zBBktbPGocwgqWyoa24wHYKA3dxaLil2T/Ea633
-	 I4KU3DxKgSQyC02CjGiA+c6thCgbIpKvnAxmNl/dyxm1857sdxNAC1r6bBEfRo5TUXat7
-	 VMiSQgiM2eUVpNw6fTSTxtsGhCpKKK9LEl7kpQRZi5qbv4acS44cO2TtoRBOgpAw60+sG
-	 AhFPkj3CcWLcxtRf9o0RkYMcE/5m8cEyLh6vYj8oXH9To0HHtJ3OqNGsVSSjYz1u/qmZi
-	 rZzAO6B5HTl4hUrMvUqdkPi9UgfP8IoBjyuWMQJD92+dExotC1CqcMMi8ZlJssoQzFA==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=marvell.com;
-	spf=pass smtp.mailfrom=marvell.com;
-	dkim=pass header.d=marvell.com header.i=@marvell.com header.a=rsa-sha256 header.s=pfpt0220 header.b=j+w7mJ44;
-	arc=none smtp.remote-ip=67.231.156.173
-Received: from mx0b-0016f401.pphosted.com (mx0b-0016f401.pphosted.com [67.231.156.173])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.208.42
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1797229179;
+	b=A1nwH3MYn91vauAjLnvu+u62RXnxCUH3GWIaBG1npvCsBmipYPfgXi5bruc5rEjwiVok
+	 p1fifbgrJPjuGYVzQp+hpgUjd5rgwzVM104M1KSgNwzaEpxHu13O3Naregp5C0sdG7WZX
+	 zOwls1lc21G+vvSOmVg4DjPmde4OvItxT3g0boFxhOh6GjfnHdT0O1YQBwg/QaQ5aIWKO
+	 gV0epEdnZ7vDqFbvR0I4JN1uixcTxjx5ezzj/FMx6z+auyI5YowMbMxJLbfj9/8VQ9mbL
+	 ueVHtKIcrMNKycG0WMTu7QW6VBkQvrfjeULlYVVlK1IKChakdKEHWs2l+wrQlqG6xkQ==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797229179;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
+	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
+	 Message-ID:Subject:To:Cc:Content-Type;
+	bh=pL7yg51kaTRO1WRBr3U0DIBHB1Fyrk7YrF2dYg/Ncqw=;
+	b=F2TWjRDi14HamPKFoemKjeZXNyUQS7hMx7dzAbxjs4KiVsN+/4Es61IXc+8mAKoH2jIs
+	 5ddCxmEfxRhUcVBfbr0MVOc085sta65wwYBUQJXICcFt3UsD/rPovZ+0hAzBvdw936/h9
+	 AvqM01bB4KtsbC/5N6NVE0Ng9TKx1GW0QOiN6l+FPtqz4Ei5yhoGTn3E5iJnToC7oDsNy
+	 i22F2H64+Hxx51IKL+snAl0NcMNgPCJt14TEUtvKPAaWCo2Aldnv36w4nM+EH85heuNyC
+	 tB8235Y2O5n2Bmfm7YVFwnW1KHLiq+l0nZCuQVli8lKwaqaxa5hAC4z0T5mIc/cDxqg==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=clyso.com;
+	spf=pass smtp.mailfrom=clyso.com;
+	dkim=pass header.d=clyso.com header.i=@clyso.com header.a=rsa-sha256 header.s=google header.b=R5NwBCBL;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.208.42
+Received: from mail-ed1-f42.google.com (mail-ed1-f42.google.com [209.85.208.42])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C60D8606A327;
-	Mon, 14 Dec 2026 06:18:55 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C60D8606A327
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=marvell.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=marvell.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 95915606A327
+	for <linux-kernel@vger.kernel.org>; Mon, 14 Dec 2026 06:19:38 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 95915606A327
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=clyso.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=clyso.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=marvell.com header.i=@marvell.com header.a=rsa-sha256 header.s=pfpt0220 header.b=j+w7mJ44
-Received: from pps.filterd (m0045851.ppops.net [127.0.0.1])
-	by mx0b-0016f401.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BE3djSB2031246;
-	Sun, 13 Dec 2026 22:18:23 -0800
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=marvell.com; h=
-	cc:content-transfer-encoding:content-type:date:from:in-reply-to
-	:message-id:mime-version:references:subject:to; s=pfpt0220; bh=j
-	cYVArLM9RB8lVnjujPtHgB9G6yls2dMN/5YBXoi++A=; b=j+w7mJ44D0xA7RfT8
-	CvRA9HGGBUiRxO+ORM6y92KMS1ZoORZRVHKjyYDjaq1cgei5N3GfviWvaQBfljQF
-	kT433HgCLVXyg5TT4GsH5/EL/4nxxmoSC2mnlHP3tDWOvYvHethmywb4r6fSxeNX
-	9Q/fgkbVbfwmA1KSMC4FsBdHsIlSvX24JngR93f8LZxCscmVklMDeDyO68SgtgAQ
-	DdcUl09aC0HlW8NEf6zZKCyiKdyaDQdscYuSu8s/uZboR5SjZR5DyrKrI5oUaRtf
-	f51q1DSLPeJ+WFRf2uxxpwiyin6klb1GFbwVQrmUPmThAanEcEoX1FrlLuoXSzaF
-	MtkaA==
-Received: from dc5-exch05.marvell.com ([199.233.59.128])
-	by mx0b-0016f401.pphosted.com (PPS) with ESMTPS id 4jh6nmbycr-1
-	(version=TLSv1.2 cipher=ECDHE-RSA-AES256-GCM-SHA384 bits=256 verify=NOT);
-	Sun, 13 Dec 2026 22:18:23 -0800 (PST)
-Received: from DC5-EXCH05.marvell.com (10.69.176.209) by
- DC5-EXCH05.marvell.com (10.69.176.209) with Microsoft SMTP Server
- (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.2.2562.17; Sun, 13 Dec 2026 22:18:21 -0800
-Received: from maili.marvell.com (10.69.176.80) by DC5-EXCH05.marvell.com
- (10.69.176.209) with Microsoft SMTP Server id 15.2.2562.17 via Frontend
- Transport; Sun, 13 Dec 2026 22:18:21 -0800
-Received: from nitinsj-apex-workbox.marvell.com (unknown [10.28.40.177])
-	by maili.marvell.com (Postfix) with ESMTP id B9D233F7055;
-	Sun, 13 Dec 2026 22:18:16 -0800 (PST)
-From: <nshettyj@marvell.com>
-To: <netdev@vger.kernel.org>, <linux-kernel@vger.kernel.org>
-CC: Nitin Shetty J <nshettyj@marvell.com>,
-        Sunil Goutham
-	<sgoutham@marvell.com>,
-        Geetha sowjanya <gakula@marvell.com>,
-        "Ratheesh
- Kannoth" <rkannoth@marvell.com>,
-        Subbaraya Sundeep <sbhatta@marvell.com>,
-        Bharat Bhushan <bbhushan2@marvell.com>,
-        Andrew Lunn <andrew+netdev@lunn.ch>,
-        "David S. Miller" <davem@davemloft.net>,
-        Eric Dumazet <edumazet@kernel.org>, Jakub Kicinski <kuba@kernel.org>,
-        Paolo Abeni <pabeni@redhat.com>,
-        "Alexei
- Starovoitov" <ast@kernel.org>,
-        Daniel Borkmann <daniel@iogearbox.net>,
-        "Jesper Dangaard Brouer" <hawk@kernel.org>,
-        John Fastabend
-	<john.fastabend@gmail.com>,
-        Stanislav Fomichev <sdf@fomichev.me>
-Subject: [PATCH net-next 2/2] octeontx2-pf: handle XDP prog attach and XSK pool enable/disable in any order
-Date: Tue, 15 Dec 2026 05:46:49 +0530
-Message-ID: <20261215001650.323570-3-nshettyj@marvell.com>
-X-Mailer: git-send-email 2.53.0
-In-Reply-To: <20261215001650.323570-1-nshettyj@marvell.com>
-References: <20261215001650.323570-1-nshettyj@marvell.com>
+	dkim=pass (2048-bit key) header.d=clyso.com header.i=@clyso.com header.a=rsa-sha256 header.s=google header.b=R5NwBCBL
+Received: by mail-ed1-f42.google.com with SMTP id 4fb4d7f45d1cf-6c2fa8129ccso2608062a12.3
+        for <linux-kernel@vger.kernel.org>; Sun, 13 Dec 2026 22:19:38 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1797229177; cv=none;
+        d=google.com; s=arc-20260327;
+        b=GeSsSkcWytaA2rJU/sJuYdfAFUqvd7tnjRkluQrjdjilt8Wz6MiDFZcM4bBJIS2qKy
+         zTQOz0pJ3RoZ/DsK+st5WFqyJVKCYIgzuAePy/drGH8Od9DxRTbwWvI8F6+6iKMzJFaN
+         LLmVWSXICOptiG3O7OeRhGdjILkvi0OfrUQnKmz4gzFCDn36U414AG5OYAUXZl66Amhh
+         dDTplkQz/TefHkuqxAzJWpVl2p55eS52aT1d8BH4mwb6Mvmy7jkCs1QbIu8KyMgpUqlE
+         e2fGVbSrTIhe2Ca0GBmjRWRgvxeSErOpRV9Ol+GHoo8S/k3Eb6tn6UDUkZE0oUkRI0Yy
+         giFA==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=cc:to:subject:message-id:date:from:in-reply-to:references
+         :mime-version:dkim-signature;
+        bh=pL7yg51kaTRO1WRBr3U0DIBHB1Fyrk7YrF2dYg/Ncqw=;
+        fh=k++GAKksZWkNIfSE0bmyxB5zvH6Fiw5o7em8TZezc0Q=;
+        b=IGEq4Yp0Q2QrnC/SFEuS26mtJD7nKdUHuhCl+oFFC0Nau126PH0sIgwKo7AbR3BbTx
+         c1UVcVKdmezbdrKZmBrd209GWu1Joa4JCKOZpIsigKgHETpKKmxf3QNTU5HVeaF97kyE
+         o8q6OWBRXDElAbHbnUgwOJif4wvR6RG0HCX+R2a21T+q/fdCYW5izJkacuOE1u5NGOpI
+         fVBMRNNE+4NWReGOreoKvNvXz1C7XrCIFkb24+rgSMaESRyMEbL4nqjeZSAOkBl6ycWN
+         34EBy4OGj0+rSh8jV7Q22or1A0LnXAWNuqWVmwz5VkV4pOpFOVoYopq4EfZZJZkO5kZs
+         bXWg==;
+        darn=vger.kernel.org
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=clyso.com; s=google; t=1797229177; x=1797833977; darn=vger.kernel.org;
+        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
+         :references:mime-version:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=pL7yg51kaTRO1WRBr3U0DIBHB1Fyrk7YrF2dYg/Ncqw=;
+        b=R5NwBCBLV2hF3k/B7IWNIFgPtTbTFmlZ7NbN+NVglnI0s+1q80UaZtB/rD4KynmTaY
+         Ogauk0W52MEihdNGZki8gCdwr9cXObLXag9Ijk5iVh29HOY5raj2+mVgA1xfLKBM7FCl
+         KFid+Zg5pymMf+RjNraRlM0jdoNAuCPzzz+UIdPQaDwvH0I/RnfOJ2mexAjw7xu4wIn4
+         tzOWetD3NPb0IuUV1XpCYeuWbwxFSbcZ7MAbqxgQSWYlGEbQ/tdp8kYLVCFSo+nG20QK
+         LKQmx+hf2vEoId/jvSUx1Z9SDAaywuaAZh7/M9E4rC0j6U3HCU62AKpznDtoIjpOe7RQ
+         IhDA==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797229177; x=1797833977;
+        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
+         :references:mime-version:x-gm-gg:x-gm-message-state:from:to:cc
+         :subject:date:message-id:reply-to:content-type;
+        bh=pL7yg51kaTRO1WRBr3U0DIBHB1Fyrk7YrF2dYg/Ncqw=;
+        b=JGgpNWUhQsQQBxrz7Y7XxIswawdtY2XbKLTaTG+hjNG4kxE4XC9N4vJiegYNNCphTy
+         LDK1rrC96BlsiIifPvK53t7V4CjNwhWwDJKSBTlfVkoaUTPgD69bBP0rGtA2QF/SwzjK
+         q3KMy5J54wg+wn1laihfVNkCu0q370zWAJFkpeUQOjZuQ+Or672hWfsd6keosHwQUAop
+         Jg2RH406E8i+QCPQ2eCaww4c3SxMB+Xy3MhcIYoUtaYSeR79bzfioY3ioouJQ7KtOmV4
+         BGAkPRm+h6FjGRw2TVG/RGNwvvqRHO0AxemAeIQkM8sN1rFDkRBXn9hhXE23glTbfQBH
+         rwuA==
+X-Forwarded-Encrypted: i=1; AL+hErGJLaHkqY8+plC0vhPDd+g4m68SxXLqVvPNS3MISOPaawR2VdyFwwWvI1ZvbyqJp1tEysoj6gGlCIGbEyE=@vger.kernel.org
+X-Gm-Message-State: AB4q+uHXQaK1A2rfdlO34cigcRAhWPE5z7wt6ovEznUmrY+Lxdai8401
+	aAJZkfHTM2vZCp0vu3H7/dptsX1c8h4zXVINiMTorPYNMdcUq8Oc7PBa2xcZ9C+daKV0Bes1CNG
+	VacZnO2AaNSroONOZ396Q6SFfSDowfUkW6lfGdVh7ig==
+X-Gm-Gg: AZFdTZfewWw4ZjMa+/X0P/7hGzocKH9UZh2mJbEIj/5frIa7S0II40UDInzSnanUCry
+	CM3fjbESwNl2yzWGCQUgYvtufW7EZeEESFUEE9ygHVde5sv1nXqQNNnwvFum8xHpyv4i2dx16fY
+	GJ0d1aSH0w1wjvSQ7h1u1hbZiOKAlP3OY2GZOuvjTKLXv05Ux9BWUCEDKPOZM5YCmipGjxERwxN
+	pIuHZPG2eQtOXW5I5LDikcrkYgWDH1m2LU9KM5nqIcE8oskxi7SP5Q3CUod0ZklCPt9JRJ0513u
+	G+0hYQ4sQsuSffHMuk636+1MKL3Z5JcB3XJ7kaw1eQHgpNxpYeFnSzGjbQ1HOSr11dxdOGReI7k
+	1zB01ca/bY0i74Bsrd00a0v7hf3iXpXV1v/AhhR3OQEB1RY7WNby9gINV37CHYcJ2/CRWRB1eSx
+	iAAKgHp+D5E/Zqh2xCQJdVoM+8SDA=
+X-Received: by 2002:a05:6402:c74f:b0:6bc:2073:15d5 with SMTP id
+ 4fb4d7f45d1cf-6c36887744amr2607547a12.3.1797229176874; Sun, 13 Dec 2026
+ 22:19:36 -0800 (PST)
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -99,333 +104,98 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-Content-Type: text/plain
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjE0MDAyNCBTYWx0ZWRfXzdZtbOZG7rZ/
- 20BadrXyr5tkYlHSjoaucn0JuX4SpUKRPK10ZFaDYoqFFEc9zkabOR0Mw7zDtwy5ZCcroYfMQdA
- G5f7fUTkhEzKomCFvN8V46TanHgPz3k=
-X-Authority-Analysis: v=2.4 cv=IfcSymqa c=1 sm=1 tr=0 ts=6b1f8a2f cx=c_pps
- a=rEv8fa4AjpPjGxpoe8rlIQ==:117 a=rEv8fa4AjpPjGxpoe8rlIQ==:17
- a=pUM-KoujPXoA:10 a=VkNPw1HP01LnGYTKEx00:22 a=l0iWHRpgs5sLHlkKQ1IR:22
- a=QXcCYyLzdtTjyudCfB6f:22 a=M5GUcnROAAAA:8 a=tpdBDx1RVIwKulNnAv8A:9
- a=OBjm3rFKGHvpk9ecZwUJ:22
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjE0MDAyNCBTYWx0ZWRfX1nKe0CP4YgTm
- Qs9d7iR7WRAxYI1oJ6/aLPF8A5pKoEjD/QtR8gnpJ1dpNaroWxXdALxSNUDIog1WRCcqrw4Polq
- /GNfLDbhCMj5sfKiqoEq0SmEhM03rUaZYH0abPwSR+cwQY4WrIq/u5hpgSkYY/6Fksx5kKQtdb3
- WPT4i/XwkL4x6lbDhZzUC3zKGA9BV6yeUrRamTW/0usnHK9/XFfQCiAbX2IMWk2zBQAOdN+5ZmN
- NtZzzWRB04pedjtV8hQIVGyKhWtE826b6NZCx2IZZsYEkV1BY4PcW3URc9Vjfa9X4ftghIxpxHv
- p5TtafDdPVmc6ymLDTN1COsHKnApGBlkFG/bcElr2MfTJKoene+y41N6NPbgMP48a7uELK1bEYS
- 5tnIvwzH1X98uM0CsY67KEzyT/4aQvj66/VD/ixm7/vqxIGZ++SP9lmzW4QXyRQ1T6BUNKEuZRs
- 9LcKoR+Sub44r988Mdg==
-X-Proofpoint-GUID: sR1RRV-r9JEIHLaIm1Wd0VHuy_JO3D0P
-X-Proofpoint-ORIG-GUID: sR1RRV-r9JEIHLaIm1Wd0VHuy_JO3D0P
-X-Proofpoint-Virus-Version: vendor=baseguard
- engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
- definitions=2026-12-14_01,2026-12-12_02,2025-10-01_01
+References: <20261210-kbug-l033-v2-1-e3d4fa4c8310@gmail.com>
+In-Reply-To: <20261210-kbug-l033-v2-1-e3d4fa4c8310@gmail.com>
+From: Xiubo Li <xiubo.li@clyso.com>
+Date: Mon, 14 Dec 2026 07:19:22 +0100
+X-Gm-Features: Aa3M54pK7bMx0i8TJ_j2UUGymW0X7n5eknbJn9nsTokNiHaNmPqOmza9e_gpkCY
+Message-ID: <CAOJNxRL9ZmyHx9ABp7quWqVM9sPy5eTiL5vboohiVUzWhd0cNQ@mail.gmail.com>
+Subject: Re: [PATCH v2] ceph: do not copy unset bytes into snapshot file handles
+To: anhnh.4work@gmail.com
+Cc: Ilya Dryomov <idryomov@gmail.com>, Alex Markuze <amarkuze@redhat.com>, 
+	Viacheslav Dubeyko <slava@dubeyko.com>, "Yan, Zheng" <zyan@redhat.com>, ceph-devel@vger.kernel.org, 
+	linux-kernel@vger.kernel.org, stable@vger.kernel.org
+Content-Type: text/plain; charset="UTF-8"
 
-From: Nitin Shetty J <nshettyj@marvell.com>
+Hi Anh,
 
-Add support for attaching an XDP program and enabling or disabling an
-AF_XDP pool in any order. A queue runs in zero-copy mode only when an
-AF_XDP pool is bound to it and an XDP program is loaded.
+On Thu, Dec 10, 2026, Anh Nguyen Hoang wrote:
+> fanotify allocates its buffer for this 28-byte handle with kmalloc()
+> and does not clear it. A FAN_REPORT_FID event for such a directory
+> then carries 8 bytes of old kernel memory in parent_ino and copies
+> them to user space.
 
-When the interface is up and a program is loaded, stop and reopen the
-interface on pool enable and disable. This sets up the pools, auras, RQs
-and XDP send queues again for the new pool type. Since the whole
-interface is restarted, carrier drops and traffic stops on all queues
-for a short time. Otherwise only update the zero-copy state and the DMA
-mapping.
+I tested this with and without the patch, KASAN kernel booted with
+init_on_alloc=0, CephFS from a vstart cluster, nfsd in the same VM.
 
-The fill ring may be populated after the bind, so if not enough buffers
-are available while setting up the RQ, post what is available and let
-NAPI refill the rest instead of failing the open. Since NAPI only runs
-on an interrupt, kick it at the end of otx2_open() for the zero-copy
-queues that still need buffers.
+Without the patch, 20 FAN_OPEN events each for d/.snap and d/.snap/s1,
+as root and as uid 1000 with an inode mark: in 70 of the 80 events
+parent_ino held a kernel direct-map address, in the other 10 some
+other leftover heap bytes:
 
-While a pool is bound but no XDP program is loaded, zero-copy is not
-active on the queue. Return -EINVAL from ndo_xsk_wakeup() in that state
-instead of kicking NAPI, which cannot make progress without an XDP send
-queue.
+  ino=10000000001 snapid=ffffffffffffffff parent_ino=ffff888109242800
+  ino=10000000001 snapid=2                parent_ino=ffff888109130d00
 
-Signed-off-by: Nitin Shetty J <nshettyj@marvell.com>
----
- .../marvell/octeontx2/nic/otx2_common.c       |  16 +-
- .../marvell/octeontx2/nic/otx2_common.h       |   2 +-
- .../marvell/octeontx2/nic/otx2_ethtool.c      |   2 +-
- .../ethernet/marvell/octeontx2/nic/otx2_pf.c  |  14 +-
- .../ethernet/marvell/octeontx2/nic/otx2_xsk.c | 138 +++++-------------
- 5 files changed, 64 insertions(+), 108 deletions(-)
+So what reaches user space is mostly a kernel pointer; it may be
+worth saying so in the changelog.
 
-diff --git a/drivers/net/ethernet/marvell/octeontx2/nic/otx2_common.c b/drivers/net/ethernet/marvell/octeontx2/nic/otx2_common.c
-index 4286fe275b57..3e928f70a11c 100644
---- a/drivers/net/ethernet/marvell/octeontx2/nic/otx2_common.c
-+++ b/drivers/net/ethernet/marvell/octeontx2/nic/otx2_common.c
-@@ -1631,6 +1631,7 @@ int otx2_rq_aura_pool_init(struct otx2_nic *pfvf)
- 	struct otx2_pool *pool;
- 	int err, ptr, num_ptrs;
- 	dma_addr_t bufptr;
-+	u32 refill;
- 
- 	num_ptrs = pfvf->qset.rqe_cnt;
- 
-@@ -1663,11 +1664,16 @@ int otx2_rq_aura_pool_init(struct otx2_nic *pfvf)
- 		for (ptr = 0; ptr < num_ptrs; ptr++) {
- 			err = otx2_alloc_rbuf(pfvf, pool, &bufptr, pool_id, ptr);
- 			if (err) {
--				if (pool->xsk_pool) {
--					while (ptr)
--						xsk_buff_free(pool->xdp[--ptr]);
--				}
--				return -ENOMEM;
-+				if (!pool->xsk_pool)
-+					return -ENOMEM;
-+
-+				refill = min_t(u32, num_ptrs - ptr, U16_MAX);
-+				if (refill < num_ptrs - ptr)
-+					netdev_warn(pfvf->netdev,
-+						    "RQ %d: %d buffers missing, refilling at most %u\n",
-+						    pool_id, num_ptrs - ptr, refill);
-+				pfvf->qset.cq[pool_id].pool_ptrs = refill;
-+				break;
- 			}
- 
- 			pfvf->hw_ops->aura_freeptr(pfvf, pool_id,
-diff --git a/drivers/net/ethernet/marvell/octeontx2/nic/otx2_common.h b/drivers/net/ethernet/marvell/octeontx2/nic/otx2_common.h
-index 2a7add07d7e2..01dce0a52e11 100644
---- a/drivers/net/ethernet/marvell/octeontx2/nic/otx2_common.h
-+++ b/drivers/net/ethernet/marvell/octeontx2/nic/otx2_common.h
-@@ -595,7 +595,7 @@ struct otx2_nic {
- 
- static inline bool otx2_xsk_zc_active(struct otx2_nic *pfvf, u32 qidx)
- {
--	return pfvf->af_xdp_zc_qidx &&
-+	return pfvf->xdp_prog && pfvf->af_xdp_zc_qidx &&
- 	       test_bit(qidx, pfvf->af_xdp_zc_qidx);
- }
- 
-diff --git a/drivers/net/ethernet/marvell/octeontx2/nic/otx2_ethtool.c b/drivers/net/ethernet/marvell/octeontx2/nic/otx2_ethtool.c
-index 71295c6ab1bc..be0a1878168a 100644
---- a/drivers/net/ethernet/marvell/octeontx2/nic/otx2_ethtool.c
-+++ b/drivers/net/ethernet/marvell/octeontx2/nic/otx2_ethtool.c
-@@ -938,7 +938,7 @@ static int otx2_get_rxfh(struct net_device *dev,
- 	}
- 
- 	for (idx = 0; idx < rss->rss_size; idx++) {
--		/* Ignore if the rx queue is AF_XDP zero copy enabled */
-+		/* Ignore if AF_XDP zero copy is active on the queue */
- 		if (otx2_xsk_zc_active(pfvf, rss->ind_tbl[idx]))
- 			continue;
- 		indir[idx] = rss->ind_tbl[idx];
-diff --git a/drivers/net/ethernet/marvell/octeontx2/nic/otx2_pf.c b/drivers/net/ethernet/marvell/octeontx2/nic/otx2_pf.c
-index cb602a4adcfb..43899d628a06 100644
---- a/drivers/net/ethernet/marvell/octeontx2/nic/otx2_pf.c
-+++ b/drivers/net/ethernet/marvell/octeontx2/nic/otx2_pf.c
-@@ -2178,6 +2178,11 @@ int otx2_open(struct net_device *netdev)
- 
- 	otx2_do_set_rx_mode(pf);
- 
-+	for (qidx = 0; qidx < pf->hw.rx_queues; qidx++) {
-+		if (otx2_xsk_zc_active(pf, qidx) && qset->cq[qidx].pool_ptrs)
-+			otx2_xsk_wakeup(netdev, qidx, XDP_WAKEUP_RX);
-+	}
-+
- 	return 0;
- 
- err_disable_rxtx:
-@@ -2921,6 +2926,7 @@ static int otx2_xdp_setup(struct otx2_nic *pf, struct bpf_prog *prog)
- 	struct net_device *dev = pf->netdev;
- 	bool if_up = netif_running(pf->netdev);
- 	struct bpf_prog *old_prog;
-+	int err;
- 
- 	if (prog && dev->mtu > MAX_XDP_MTU) {
- 		netdev_warn(dev, "Jumbo frames not yet supported with XDP\n");
-@@ -2949,8 +2955,12 @@ static int otx2_xdp_setup(struct otx2_nic *pf, struct bpf_prog *prog)
- 		xdp_features_clear_redirect_target(dev);
- 	}
- 
--	if (if_up)
--		otx2_open(pf->netdev);
-+	if (if_up) {
-+		err = otx2_open(pf->netdev);
-+		if (err)
-+			netdev_err(dev, "Failed to reopen interface after XDP program change: %d, interface is down\n",
-+				   err);
-+	}
- 
- 	return 0;
- }
-diff --git a/drivers/net/ethernet/marvell/octeontx2/nic/otx2_xsk.c b/drivers/net/ethernet/marvell/octeontx2/nic/otx2_xsk.c
-index ba1048052322..04e7f4a20aad 100644
---- a/drivers/net/ethernet/marvell/octeontx2/nic/otx2_xsk.c
-+++ b/drivers/net/ethernet/marvell/octeontx2/nic/otx2_xsk.c
-@@ -33,89 +33,6 @@ int otx2_xsk_pool_alloc_buf(struct otx2_nic *pfvf, struct otx2_pool *pool,
- 	return 0;
- }
- 
--static int otx2_xsk_ctx_disable(struct otx2_nic *pfvf, u16 qidx, int aura_id)
--{
--	struct nix_cn10k_aq_enq_req *cn10k_rq_aq;
--	struct npa_aq_enq_req *aura_aq;
--	struct npa_aq_enq_req *pool_aq;
--	struct nix_aq_enq_req *rq_aq;
--
--	if (test_bit(CN10K_LMTST, &pfvf->hw.cap_flag)) {
--		cn10k_rq_aq = otx2_mbox_alloc_msg_nix_cn10k_aq_enq(&pfvf->mbox);
--		if (!cn10k_rq_aq)
--			return -ENOMEM;
--		cn10k_rq_aq->qidx = qidx;
--		cn10k_rq_aq->rq.ena = 0;
--		cn10k_rq_aq->rq_mask.ena = 1;
--		cn10k_rq_aq->ctype = NIX_AQ_CTYPE_RQ;
--		cn10k_rq_aq->op = NIX_AQ_INSTOP_WRITE;
--	} else {
--		rq_aq = otx2_mbox_alloc_msg_nix_aq_enq(&pfvf->mbox);
--		if (!rq_aq)
--			return -ENOMEM;
--		rq_aq->qidx = qidx;
--		rq_aq->sq.ena = 0;
--		rq_aq->sq_mask.ena = 1;
--		rq_aq->ctype = NIX_AQ_CTYPE_RQ;
--		rq_aq->op = NIX_AQ_INSTOP_WRITE;
--	}
--
--	aura_aq = otx2_mbox_alloc_msg_npa_aq_enq(&pfvf->mbox);
--	if (!aura_aq)
--		goto fail;
--
--	aura_aq->aura_id = aura_id;
--	aura_aq->aura.ena = 0;
--	aura_aq->aura_mask.ena = 1;
--	aura_aq->ctype = NPA_AQ_CTYPE_AURA;
--	aura_aq->op = NPA_AQ_INSTOP_WRITE;
--
--	pool_aq = otx2_mbox_alloc_msg_npa_aq_enq(&pfvf->mbox);
--	if (!pool_aq)
--		goto fail;
--
--	pool_aq->aura_id = aura_id;
--	pool_aq->pool.ena = 0;
--	pool_aq->pool_mask.ena = 1;
--
--	pool_aq->ctype = NPA_AQ_CTYPE_POOL;
--	pool_aq->op = NPA_AQ_INSTOP_WRITE;
--
--	return otx2_sync_mbox_msg(&pfvf->mbox);
--
--fail:
--	otx2_mbox_reset(&pfvf->mbox.mbox, 0);
--	return -ENOMEM;
--}
--
--static void otx2_clean_up_rq(struct otx2_nic *pfvf, int qidx)
--{
--	struct otx2_qset *qset = &pfvf->qset;
--	struct otx2_cq_queue *cq;
--	struct otx2_pool *pool;
--	u64 iova;
--
--	/* If the DOWN flag is set SQs are already freed */
--	if (pfvf->flags & OTX2_FLAG_INTF_DOWN)
--		return;
--
--	cq = &qset->cq[qidx];
--	if (cq)
--		otx2_cleanup_rx_cqes(pfvf, cq, qidx);
--
--	pool = &pfvf->qset.pool[qidx];
--	iova = otx2_aura_allocptr(pfvf, qidx);
--	while (iova) {
--		iova -= OTX2_HEAD_ROOM;
--		otx2_free_bufs(pfvf, pool, iova, pfvf->rbsize);
--		iova = otx2_aura_allocptr(pfvf, qidx);
--	}
--
--	mutex_lock(&pfvf->mbox.lock);
--	otx2_xsk_ctx_disable(pfvf, qidx, qidx);
--	mutex_unlock(&pfvf->mbox.lock);
--}
--
- int otx2_xsk_pool_enable(struct otx2_nic *pf, struct xsk_buff_pool *pool, u16 qidx)
- {
- 	u16 rx_queues = pf->hw.rx_queues;
-@@ -130,30 +47,50 @@ int otx2_xsk_pool_enable(struct otx2_nic *pf, struct xsk_buff_pool *pool, u16 qi
- 		return err;
- 
- 	set_bit(qidx, pf->af_xdp_zc_qidx);
--	otx2_clean_up_rq(pf, qidx);
--	/* Reconfigure RSS table as 'qidx' cannot be part of RSS now */
--	otx2_set_rss_table(pf, DEFAULT_RSS_CONTEXT_GROUP, NULL);
--	/* Kick start the NAPI context so that receiving will start */
--	return otx2_xsk_wakeup(pf->netdev, qidx, XDP_WAKEUP_RX);
-+
-+	if (!(pf->flags & OTX2_FLAG_INTF_DOWN) && pf->xdp_prog) {
-+		otx2_stop(pf->netdev);
-+		err = otx2_open(pf->netdev);
-+		if (err) {
-+			netdev_err(pf->netdev,
-+				   "Failed to reopen interface after binding XSK pool on queue %u: %d, interface is down\n",
-+				   qidx, err);
-+			clear_bit(qidx, pf->af_xdp_zc_qidx);
-+			xsk_pool_dma_unmap(pool, DMA_ATTR_SKIP_CPU_SYNC |
-+					   DMA_ATTR_WEAK_ORDERING);
-+			return err;
-+		}
-+	}
-+
-+	return 0;
- }
- 
- int otx2_xsk_pool_disable(struct otx2_nic *pf, u16 qidx)
- {
--	struct net_device *netdev = pf->netdev;
--	struct xsk_buff_pool *pool;
--	struct otx2_snd_queue *sq;
-+	struct xsk_buff_pool *xsk_pool;
-+	int err;
- 
--	pool = xsk_get_pool_from_qid(netdev, qidx);
--	if (!pool)
-+	xsk_pool = xsk_get_pool_from_qid(pf->netdev, qidx);
-+	if (!xsk_pool)
- 		return -EINVAL;
- 
--	sq = &pf->qset.sq[qidx + pf->hw.tx_queues];
--	sq->xsk_pool = NULL;
--	otx2_clean_up_rq(pf, qidx);
-+	if ((pf->flags & OTX2_FLAG_INTF_DOWN) || !pf->xdp_prog) {
-+		clear_bit(qidx, pf->af_xdp_zc_qidx);
-+		xsk_pool_dma_unmap(xsk_pool,
-+				   DMA_ATTR_SKIP_CPU_SYNC | DMA_ATTR_WEAK_ORDERING);
-+		return 0;
-+	}
-+
-+	otx2_stop(pf->netdev);
- 	clear_bit(qidx, pf->af_xdp_zc_qidx);
--	xsk_pool_dma_unmap(pool, DMA_ATTR_SKIP_CPU_SYNC | DMA_ATTR_WEAK_ORDERING);
--	/* Reconfigure RSS table as 'qidx' now need to be part of RSS now */
--	otx2_set_rss_table(pf, DEFAULT_RSS_CONTEXT_GROUP, NULL);
-+	xsk_pool_dma_unmap(xsk_pool,
-+			   DMA_ATTR_SKIP_CPU_SYNC | DMA_ATTR_WEAK_ORDERING);
-+
-+	err = otx2_open(pf->netdev);
-+	if (err)
-+		netdev_err(pf->netdev,
-+			   "Failed to reopen interface after unbinding XSK pool on queue %u: %d, interface is down\n",
-+			   qidx, err);
- 
- 	return 0;
- }
-@@ -178,6 +115,9 @@ int otx2_xsk_wakeup(struct net_device *dev, u32 queue_id, u32 flags)
- 	if (queue_id >= pf->hw.rx_queues || queue_id >= pf->hw.tx_queues)
- 		return -EINVAL;
- 
-+	if (!otx2_xsk_zc_active(pf, queue_id))
-+		return -EINVAL;
-+
- 	cq_poll = &qset->napi[queue_id];
- 	if (!cq_poll)
- 		return -EINVAL;
--- 
-2.53.0
+With the patch, parent_ino and hash are 0 in all 80 events, and the
+handle equals the one name_to_handle_at() returns.  A handle with a
+parent (d/.snap/s1/sub) is the same with and without the patch.
 
+> This changes the handle that NFSv4 LOOKUP returns for these two
+> directories. [...] After a server update, a Linux
+> client gets a different handle from its next LOOKUP, drops the
+> dentry and detaches any mount on it, once.
+
+Confirmed as described.  Without the patch an NFSv4.2 LOOKUP returned
+parent_ino == ino for d/.snap and d/.snap/s1, READDIR on d/.snap
+returned 0 for s1, and "ls -l d/.snap" detached a mount on
+d/.snap/s1; NFSv3 returned 0.  With the patch all of them are 0 and
+the mount stays.
+
+I also tried the case you did not test: an NFSv4.2 client stays
+mounted while the server goes from the unpatched to the patched
+ceph.ko (nfsd stopped, cephfs remounted, nfsd started, dentries
+dropped on the server).  The client's old handle (parent_ino == ino)
+still worked: stat of d/.snap/s1 succeeded and the mount on it was
+still there.  The next "ls -l d/.snap" switched the handle to 0 and
+detached the mount, once; a new mount on it then stayed.
+
+=========================
+
+Not caused by this patch, but found while testing it: decoding a
+handle of a .snap directory on a cold cache fails and leaks a dentry.
+On a fresh mount, open_by_handle_at() with the handle of d/.snap
+(the bytes name_to_handle_at() returns) gets -ESTALE, and the umount
+then hits
+
+  BUG: Dentry ...{i=10000000001,n=.snap}  still in use (1) [unmount of
+ceph ceph]
+  VFS: Busy inodes after unmount of ceph (ceph)
+  kernel BUG at fs/super.c:731!
+
+This happens the same way without and with the patch.  The debug
+log shows where the dentry goes:
+
+  ceph_handle_snapdir: ENOENT on snapdir 000000009facd9c7 '.snap', linking to
+    snapdir 00000000ea6015a7 10000000001.ffffffffffffffff. Spliced
+dentry 0000000084356b83
+  ceph_lookup: result=000000009facd9c7
+
+d_splice_alias() in ceph_handle_snapdir() returns the existing
+(disconnected) alias of the snapdir inode that fh_to_dentry made, but
+ceph_finish_lookup() then returns req->r_dentry instead of that alias,
+so the alias's reference is never dropped and the lookup does not
+return the dentry exportfs expects.  nfsd gets there too: after the
+server update above, the client's GETATTR on the old handles left the
+same .snap dentry in use, and the server's cephfs umount hit the same
+BUG.  I will look at that one separately.
+
+For this patch:
+
+Tested-by: Xiubo Li <xiubo.li@clyso.com>
+Reviewed-by: Xiubo Li <xiubo.li@clyso.com>
+
+Thanks,
+Xiubo
