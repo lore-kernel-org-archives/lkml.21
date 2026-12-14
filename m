@@ -1,69 +1,94 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=198.175.65.13
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.219.50
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797274245;
-	b=w06fN/OMorNRqWFK3rFpLLfNUzJCI8TZWnf7pYkkGwwC7YR2Ygpr8I+CQeQTbiaB6C4s
-	 COMBnyybW5aSZEemDWtfnzKu0Sw46t/nc9EhMuHqG+BGghFIVux20AHKzHtHr1kwVYbiW
-	 iCLJVETKLvv3VRiE4rzNyANssHbaH4OfcaoMsRiaVP3T0TyBXPrznBhFJ8dw/vFAtSJNb
-	 4NvhvlrZjVgZ515edMGeC9ytzOR3aG5W4wtIMbOdogi0WxExVCB62XnLy3C9mQ5Dwcqe6
-	 2GEuJ8PCusETGyu8roUXW039SkLCaQwgkCF8IjcDbXgQczxj4l1iA8K9h0zFEF7bJnQ==
+	t=1797274299;
+	b=WcmqV3LtorJwm+OYdKDj6a+LkLKfIvf83bnO5ljYd6+47/rr8QI3C8CL5WOr9zH7d4aQ
+	 dxezF/jtMygsijwt49LQbJ829/mnD0dZUkn5MG0fpmQzrjOnFlO8EDP6fvIj+uI/DhdqE
+	 C8MCcIOr/Rx5kjFBhdqktZ/1/dH1Ulhie8jhjBXbr0sRyXWydCc7Y0o1cq+tU4zHaNTKq
+	 NtLaE3GDC6QuuK9eVaD8S070IeW5MJD0bkpL5esdyhiCwMHW5Di8HHtZhvmos8wLl25ey
+	 624FtTVM6yY5gKtNnlb+VQ2I9RHTkkVjFV4Af6tqIPRknnivMyT4tTAgh6B4D92gUzw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797274245;
-	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
-	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
-	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Message-ID:Date:
-	 MIME-Version:User-Agent:Subject:To:Cc:References:From:
-	 Content-Language:Autocrypt:In-Reply-To:Content-Type:
+	a=rsa-sha256; c=relaxed/relaxed; t=1797274299;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
 	 Content-Transfer-Encoding;
-	bh=1Ih5bZBL+W1wyqvcdfGXf5OCUkGu10ZUNBaxrITFfCk=;
-	b=A1GuKXvCuPfetq8zWBmr0/ebgDS2JrTfA/8KlQllCZ0LdOzQ+ue+PZNCt8GYSKV80NyH
-	 cxU4zSU3rv+VlwFO2L/zx24+UK8haFKkEff+bFDPx08sEwWXW4ioAY6HNkNee2DtPdZ/z
-	 uM966hajr5LeJ/R8kfQLKrkj5zsQ+IRZCvyVgafA0eYNyCB6o8CBUlGuyEy+Ibt0qWmK8
-	 Nz0P3PA+ZiJkMJYal3cLnKURbrN4h65rBop8OeGFn4WdtnO9FScXWJ2u39M6bsBpQe6Or
-	 c8q+JNDdgoGzVpY2sNodX9zs98elJ/bo3Xp6acVxHTfLNJ9xOvfzZDKZWKEDpQHAMsQ==
+	bh=LFlGYTjkzmEVY95ZFJqD9J3CYtzDygsDzEjawRYMDqg=;
+	b=5GWZHo7+AQ7WUFBv0b6kMfnRA2Z8zQaOwxgSjEWfoMYaJkIqK6Qocs+c1Ul8xn7UA76S
+	 2ILVnIk5U00WXg5k7NxIgBYlJpi5p92hp63kGz26wcRRXNfis6Z4rV8R0dD8h3SngE6AW
+	 hadRgPgahXvc46H/qup8N5AgH/uY7yo/HkdH47l4iy9ULMcBww/pBwOafs0PDwUf/xOeP
+	 f/lVPJuDfzUZxryIowOShBEY3ERoxMNPWaYiwJDd/nEPyCBvq4kpH22IbVtys1oGYIs6A
+	 lf5B5WrihYpy+n5jjEVNZ+9ZRg8zo+MQMZ7Y5ZvKS8lmED6ADclGXLBxZ+HipuLcnxg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=intel.com;
-	spf=pass smtp.mailfrom=intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=R3uPRTLk;
-	arc=none smtp.remote-ip=198.175.65.13
-Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.13])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=PpCXvgVh;
+	arc=none smtp.remote-ip=209.85.219.50
+Received: from mail-qv1-f50.google.com (mail-qv1-f50.google.com [209.85.219.50])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 21B1C606A31F
-	for <linux-kernel@vger.kernel.org>; Mon, 14 Dec 2026 18:50:44 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 21B1C606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B42C5606A31F
+	for <linux-kernel@vger.kernel.org>; Mon, 14 Dec 2026 18:51:38 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B42C5606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=R3uPRTLk
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=PpCXvgVh
+Received: by mail-qv1-f50.google.com with SMTP id 6a1803df08f44-92123f02faeso36294266d6.1
+        for <linux-kernel@vger.kernel.org>; Mon, 14 Dec 2026 10:51:38 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1797274245; x=1828810245;
-  h=message-id:date:mime-version:subject:to:cc:references:
-   from:in-reply-to:content-transfer-encoding;
-  bh=1Ih5bZBL+W1wyqvcdfGXf5OCUkGu10ZUNBaxrITFfCk=;
-  b=R3uPRTLkarVhBGaRmD3oSit8BEWLirXAVUEWLi7rO1kzSvPVcn+mSjDL
-   7Xw8ce6kacnG+7ulXkMvQeemYDRs/z2imRC6/Ddl6TQkLFFL4cM30zvtB
-   tUQiYT9GeLwxsBAo6D3zyGLkTTiKFpsqLpvoo1b9NfBKGLA3yKhxrAkDU
-   Ypw1i4o4w3StvMfkXKkYQwiaNQt3wT5FKSTTn7DYx2nNvKVYgjpzFvGir
-   DF72O91j30OI3F1QsONb2LmOh+uah+rwqALak5BtVjMap8fOmqs/NN8+V
-   NlyM7Ag3i73poC2+zEIEK+CS8+lB6ByB+Wg0LktiS5wuIi+EddpQbHYpL
-   w==;
-X-CSE-ConnectionGUID: 0FLxpdzfR8GZF/jx0JSdOw==
-X-CSE-MsgGUID: 6Lfi3A4cROO82hkXeDRQfg==
-X-IronPort-AV: E=McAfee;i="6800,10657,11996"; a="6227246"
-X-IronPort-AV: E=Sophos;i="6.29,101,1794902400"; 
-   d="scan'208";a="6227246"
-Received: from orviesa004.jf.intel.com ([10.64.159.144])
-  by orvoesa105.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 14 Dec 2026 10:50:45 -0800
-X-CSE-ConnectionGUID: CVY1dWXTQuqphl4MEJDZdA==
-X-CSE-MsgGUID: vf3xlANdTcOH5yyjnfn5rg==
-X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="6.29,101,1794902400"; 
-   d="scan'208";a="16534539"
-Received: from sghuge-mobl2.amr.corp.intel.com (HELO [10.125.109.235]) ([10.125.109.235])
-  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 14 Dec 2026 10:50:44 -0800
-Message-ID: <c4752b94-cb0c-448e-a656-4ead4228895d@intel.com>
-Date: Mon, 14 Dec 2026 10:50:41 -0800
+        d=gmail.com; s=20260707; t=1797274298; x=1797879098; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=LFlGYTjkzmEVY95ZFJqD9J3CYtzDygsDzEjawRYMDqg=;
+        b=PpCXvgVh0pCxsfrTFgG3eC3hKJKmP0MpJCbGpSXKTm60Jt8TkpDFJs63QV47iH6oMq
+         BLJkP2tIerCwqAlkzSilB2A3lrku2YzdX3H/lW/bpIYxegq1ElzC3pu5KHvysY/hsi/a
+         xqP0ydbB93knyfNBBTSLgHws7KTC8/LCE173XEexhTEsqDHGpaAdKg/zC7ZT7kd4aYZh
+         WH8sSzQ9ZYceODV/vZ02y2Rac4iryJQs0rb+D0JOWbY4knR2czzUNaCAW28cDIv5wBzq
+         cWPRT0egmwNhYFTe9i3qAxibq4nVO1aqepyPhj0yW4v4x7/t+Ti9VKkV+Rl7hYQ+MamF
+         wD9g==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797274298; x=1797879098;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=LFlGYTjkzmEVY95ZFJqD9J3CYtzDygsDzEjawRYMDqg=;
+        b=ya0RwviY53IKLlINXs0WY0EKnk/mBC5966iwekJEKOX3KuflUzIGtx3ZeUED8Sg3/U
+         mh32Kt2EcH/nQuQMVN2t9tVWrCGUiWGK3ePdEJNCYvFxvlR4+0jFezubSOOPIPreKZfl
+         kka4BRBMqG56Q9xCqfbfRzCmVHGxd6qkUzcA+grDJ1rsykP5B+z0V8GSxgeWgV6EwZ00
+         q2pm29no+VG5GEh8lmnRhNDLxNCLdWZTThPEqNG0K8HB2R555j3afO5Im6CviaLyOsmg
+         kcQpsi27gR49VY4H0fL0nwzC29TXm/66ZsPzy/nTrWnFRzwSwjFyQ6tE6rbUK3Bi1cmx
+         PahQ==
+X-Forwarded-Encrypted: i=1; AL+hErGoFv6U86dFzGLAzScCKrGR5+QbUmw8OA3L5UdsiR4XVuEib6a8oUlOtlftBjlfv1tdy3OuF/0RAA9N1L0=@vger.kernel.org
+X-Gm-Message-State: AB4q+uF0sZct10bubA9RPUWF+qgZ0RV13ozEGY00XH2FphnfZ8r7a3CC
+	+A8M1qgSLhT+Z8oXIawEl/flZ3gH/RDoIkAMX1DU+f9HCk8ZqoNpTb3k
+X-Gm-Gg: AZFdTZfec1kUJGTH6y1piCO5XACnVA/a1RzYfiXW2MFCZblIT6bkRSC3vInXY0tBNgy
+	E3hXAOGMUBGFyiTMIEPdx8do4UBRlMxfyBJEpt8Vva9Fqq/8V7ibp5vSK8ZaDqMRZoHZrOWaiuI
+	5PUgx1Y0n6gk16ZbckUzQcBTmeXd1ML+OpRPl27PK7aFK3s/mGQctrXg9jI49+bHTyO8iHBtwsc
+	XNvbbtdCREZWzkB4UOutQG/F8DOvZi8zyvlAGVKtbKTkFmJORX7lJ4vGz1UPwa2SRqcWmGOSM/y
+	H5E0qD9BcwXoG6tW89o+92DPVsfPgiXqx3t+BXpO1ap5/Lxqs1VqXQICCfKsqdfqqMiNIDuRwjZ
+	NhH8rB2NmmygfrolWFZWpmPeoAW8tNSDsHvoPqrhxhVtoLHYkQBTGBODMSHv2UJqdAdklA4PN1b
+	CjpDyXeJNje8P+zBdTlgqaBvt+XAKehy9ZlvxHObnDdBpvU/NB4dwBHO3LjUBmyLTbCJf2itVE4
+	/L1zMn+UTwhxtKoCA6JYwrxaUWdC9s1+To1ItFXxBsZBNBNrgWyvJKogeL4ANgeRfz/BRotXMvI
+	N60gwRq3QqkKFtyTW5lJ0ALRujHCZq74Nq6segVsfKW+ToD6TTpTXoqYA9f56IVfRP3a+J/DV6N
+	MpWsWfq8hvEID
+X-Received: by 2002:a05:6214:4882:b0:923:b679:718c with SMTP id 6a1803df08f44-923fc110ed1mr132375366d6.26.1797274297490;
+        Mon, 14 Dec 2026 10:51:37 -0800 (PST)
+Received: from localhost.localdomain ([2601:197:80:4a36:74c4:4f9d:76ae:108b])
+        by smtp.gmail.com with ESMTPSA id 6a1803df08f44-9240795af58sm41755226d6.2.2026.12.14.10.51.36
+        (version=TLS1_3 cipher=TLS_CHACHA20_POLY1305_SHA256 bits=256/256);
+        Mon, 14 Dec 2026 10:51:37 -0800 (PST)
+From: Bryan DiMaio <bryan.dimaio@gmail.com>
+To: Thinh Nguyen <Thinh.Nguyen@synopsys.com>,
+	Greg Kroah-Hartman <gregkh@linuxfoundation.org>
+Cc: linux-usb@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	Bryan DiMaio <bryan.dimaio@gmail.com>,
+	stable@vger.kernel.org
+Subject: [PATCH] usb: dwc2: gadget: fix isochronous target frame check at frame number wrap
+Date: Mon, 14 Dec 2026 13:51:19 -0500
+Message-ID: <20261214185119.58929-1-bryan.dimaio@gmail.com>
+X-Mailer: git-send-email 2.54.0
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -73,103 +98,136 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v2] x86/cpu: Use prefetcht0 for prefetch() on 64-bit
-To: Martin Leitner-Ankerl <martin.ankerl@gmail.com>, x86@kernel.org,
- tglx@kernel.org, mingo@redhat.com, bp@alien8.de, dave.hansen@linux.intel.com
-Cc: hpa@zytor.com, peterz@infradead.org, ak@linux.intel.com,
- nathan@kernel.org, ndesaulniers@google.com, morbo@google.com,
- justinstitt@google.com, joe@dama.to, youling.tang@linux.dev,
- llvm@lists.linux.dev, linux-kernel@vger.kernel.org,
- Youling Tang <tangyouling@kylinos.cn>, Nikolay Borisov <nik.borisov@suse.com>
-References: <20261213065042.1586041-1-martin.ankerl@gmail.com>
-From: Dave Hansen <dave.hansen@intel.com>
-Content-Language: en-US
-Autocrypt: addr=dave.hansen@intel.com; keydata=
- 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
-In-Reply-To: <20261213065042.1586041-1-martin.ankerl@gmail.com>
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 7bit
+Content-Transfer-Encoding: 8bit
 
-On 12/12/26 22:50, Martin Leitner-Ankerl wrote:
-> x86-64 does not define ARCH_HAS_PREFETCH, so prefetch() from
-> <linux/prefetch.h> is just __builtin_prefetch(). The kernel builds with
-> -mno-sse, and clang before 24 then drops __builtin_prefetch() without a
-> warning, while gcc emits prefetcht0. An x86-64 defconfig vmlinux has 8
-> prefetcht0 with clang 23.1.6, all from inline assembly, and 62 with gcc
-> 16.2.1. LLVM 24 fixes this with "[X86] Use prefetcht0/1/2/nta in 64-bit
-> mode without SSE" [1]. Also prefetch_range() is empty on x86-64 with any
-> compiler, it needs ARCH_HAS_PREFETCH.
-> 
-> For clang before 24, give x86-64 its own prefetch(), a prefetcht0 in
-> inline assembly, which every x86-64 CPU has. gcc and newer clang keep
-> __builtin_prefetch(). Define ARCH_HAS_PREFETCH for 64-bit too. Not the
-> 32-bit alternative: it becomes prefetchnta on CPUs with SSE, a
-> non-temporal prefetch, which would change what gcc builds emit today.
-> 
-> Afterwards clang's vmlinux has 55 prefetcht0, the new ones in 32
-> functions, e.g. __blk_mq_alloc_requests(), prepend_path(), __alloc_skb(),
-> tcp_ack() and the receive paths of e1000, tg3, sky2, r8169 and forcedeth.
-> gcc's code is the same as before, object by object. With gcc,
-> prefetch_range() adds 16 prefetcht0 to hfi1's receive functions and 8 to
-> scsi_debug, which a defconfig does not build. Youling Tang proposed to
-> define ARCH_HAS_PREFETCH in <linux/prefetch.h> instead [2].
-> 
-> Joe Damato measured an mlx5 receive path with this patch on 6.16 and
-> clang 21.1.7 [3]: Xeon Gold 6548N, ConnectX-7 at 200G, 24 queues, XDP_TX
-> at 18 Mpps of 678 B packets. The two prefetcht0 per packet are the
-> existing net_prefetch() in mlx5e_skb_from_cqe_mpwrq_linear():
-> 
->                            before  after
->   cycles/packet              2423   2046  -16%
->   L3 misses/packet           2.12   0.57
->   softirq, % of 24 cores     47.3   38.4
-> 
-> In a KVM guest with one CPU on a Ryzen 9 7950X at a fixed 4.5 GHz,
-> clang 22.1.8, 6 boots per kernel, io_uring IOPOLL reads from null_blk
-> take 2.3% less time per call and getcwd() 40 directories deep 1.3%
-> less.
-It's a NAK from me until the AI spew is excised from this changelog.
+dwc2_gadget_target_frame_elapsed() decides whether an isochronous
+request's target (micro)frame has passed using hs_ep->frame_overrun,
+which dwc2_gadget_incr_frame_num() sets only on the one increment that
+wraps target_frame past DSTS_SOFFN_LIMIT. The next increment clears it
+again.
 
-Please make it readable for humans.
+When requests are queued ahead of the bus, target_frame wraps before
+the bus frame number does. With bInterval 1 at high speed and the bus
+at, say, 0x3ffe, the target goes 0x3fff, then 0 (frame_overrun set),
+then 1 (frame_overrun cleared). For target 1 the check becomes
+"current_frame >= target_frame", 0x3ffe >= 1, so the request is taken
+as elapsed and given back with -ENODATA although its frame is still
+ahead. The same happens to every target until the bus frame number
+wraps too.
+
+Compare modulo the frame number range instead: the target has elapsed
+when the current frame is at it or less than half the range past it,
+which is what the frame_overrun branch already meant. frame_overrun
+then has no reader, so remove it.
+
+Seen with the UAC2 function on a Raspberry Pi 5 (BCM2712, dwc2 in
+buffer DMA mode) running high-bandwidth isochronous endpoints (two
+624-byte transactions per microframe: 32 channels at 88.2 and 96 kHz).
+A trace of u_audio's completions showed one pair of -ENODATA givebacks
+on the OUT endpoint and, within 6 us, one on the IN endpoint, at the
+first frame number wrap after each stream start, at the same two target
+frames every time; the next pairs came at multiples of 2.048 s (the
+microframe number's period). In a USB audio round trip this is an
+8-sample step at 96 kHz during the first seconds of every stream.
+
+With this change, on the same hardware (Raspberry Pi kernel 6.18.34,
+where this function and dwc2_gadget_incr_frame_num() are identical to
+mainline), 40 stream starts each at 96 and 88.2 kHz read one round-trip
+level throughout every start, where the unpatched kernel stepped on
+most of them. A userspace model of both versions of the function, fed
+targets ahead of and behind the bus across a wrap, shows the old one
+misjudging targets one ahead of a wrapped bus and the new one none,
+with identical results away from the wrap.
+
+The bug was located, and this change written, with the help of an AI
+coding assistant (Anthropic's Claude), working from traces and
+measurements taken on the hardware above; the submitter reviewed and
+tested it.
+
+Fixes: 381fc8f82289 ("usb: dwc2: gadget: Add Incomplete ISO IN/OUT Interrupt handlers")
+Cc: stable@vger.kernel.org
+Signed-off-by: Bryan DiMaio <bryan.dimaio@gmail.com>
+---
+ drivers/usb/dwc2/core.h   |  2 --
+ drivers/usb/dwc2/gadget.c | 24 ++++++++++--------------
+ 2 files changed, 10 insertions(+), 16 deletions(-)
+
+diff --git a/drivers/usb/dwc2/core.h b/drivers/usb/dwc2/core.h
+index 54c040da0..859311553 100644
+--- a/drivers/usb/dwc2/core.h
++++ b/drivers/usb/dwc2/core.h
+@@ -106,7 +106,6 @@ struct dwc2_hsotg_req;
+  * @last_load: The offset of data for the last start of request.
+  * @size_loaded: The last loaded size for DxEPTSIZE for periodic IN
+  * @target_frame: Targeted frame num to setup next ISOC transfer
+- * @frame_overrun: Indicates SOF number overrun in DSTS
+  *
+  * This is the driver's state for each registered endpoint, allowing it
+  * to keep track of transactions that need doing. Each endpoint has a
+@@ -147,7 +146,6 @@ struct dwc2_hsotg_ep {
+ 	unsigned int            wedged:1;
+ 	unsigned int            target_frame;
+ #define TARGET_FRAME_INITIAL   0xFFFFFFFF
+-	bool			frame_overrun;
+ 
+ 	dma_addr_t		desc_list_dma;
+ 	struct dwc2_dma_desc	*desc_list;
+diff --git a/drivers/usb/dwc2/gadget.c b/drivers/usb/dwc2/gadget.c
+index adc3df0ca..de7d604d0 100644
+--- a/drivers/usb/dwc2/gadget.c
++++ b/drivers/usb/dwc2/gadget.c
+@@ -110,7 +110,7 @@ static inline bool using_desc_dma(struct dwc2_hsotg *hsotg)
+  * @hs_ep: The endpoint
+  *
+  * This function will also check if the frame number overruns DSTS_SOFFN_LIMIT.
+- * If an overrun occurs it will wrap the value and set the frame_overrun flag.
++ * If an overrun occurs it will wrap the value.
+  */
+ static inline void dwc2_gadget_incr_frame_num(struct dwc2_hsotg_ep *hs_ep)
+ {
+@@ -121,12 +121,8 @@ static inline void dwc2_gadget_incr_frame_num(struct dwc2_hsotg_ep *hs_ep)
+ 		limit >>= 3;
+ 
+ 	hs_ep->target_frame += hs_ep->interval;
+-	if (hs_ep->target_frame > limit) {
+-		hs_ep->frame_overrun = true;
++	if (hs_ep->target_frame > limit)
+ 		hs_ep->target_frame &= limit;
+-	} else {
+-		hs_ep->frame_overrun = false;
+-	}
+ }
+ 
+ /**
+@@ -1348,20 +1344,20 @@ static bool dwc2_gadget_target_frame_elapsed(struct dwc2_hsotg_ep *hs_ep)
+ 	struct dwc2_hsotg *hsotg = hs_ep->parent;
+ 	u32 target_frame = hs_ep->target_frame;
+ 	u32 current_frame = hsotg->frame_number;
+-	bool frame_overrun = hs_ep->frame_overrun;
+ 	u16 limit = DSTS_SOFFN_LIMIT;
+ 
+ 	if (hsotg->gadget.speed != USB_SPEED_HIGH)
+ 		limit >>= 3;
+ 
+-	if (!frame_overrun && current_frame >= target_frame)
+-		return true;
+-
+-	if (frame_overrun && current_frame >= target_frame &&
+-	    ((current_frame - target_frame) < limit / 2))
+-		return true;
++	if (target_frame == TARGET_FRAME_INITIAL)
++		return false;
+ 
+-	return false;
++	/*
++	 * Frame numbers wrap at limit, so compare modulo the frame number
++	 * range: the target has elapsed when the current frame is at it or
++	 * less than half the range past it.
++	 */
++	return ((current_frame - target_frame) & limit) < (limit + 1) / 2;
+ }
+ 
+ /*
+-- 
+2.54.0 (Apple Git-157)
+
