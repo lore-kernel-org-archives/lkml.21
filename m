@@ -1,69 +1,72 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=115.124.30.113
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=111.22.67.137
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797215567;
-	b=OrjCF6CBEIlGkbrCcXVZdNUyzZw33eLMLJlu9OWuGUzvz7psN6XDmL5xkkejTQwF9yKr
-	 VaXwDQhNa7+zn9pzblF3nsIJ81Br9RvLQXk72G9jjWsUCGmS+QSvjBtv6Qd1s3ymUbxbn
-	 BeaO1BZ4P3LBdaOw14RzMJMeSw3aoleOfDSSkUOHnTesHvCCdR2A4ou6pWLXH/zebIbf9
-	 SohFYqd801i/9Hg6zRSJYI5E6OAmesJZcnTT5ha0CQ8zN8zyFCAjkQxpLb2ZCzIAfOugy
-	 qUsp3iFW7mhPnhpqBntcU2rmJE0Nqd9zIy2o52PS0M2i8pbS326b5Cqs9V1qggmPznw==
+	t=1797215608;
+	b=3CQVNd0eVbgLiTqv2Rd1bO6qAhUGKcIZvwzdqrXpKpB2ux8ej9SmeBtyjdmNZjZdkpx3
+	 RjMZbRAfxG+CwWyW/A1up939iXFgl3qy3nCWIk63Ru64Jw7SZdZz+gZ+4TlkgBZGlLwZ2
+	 LALmDN35rEgGMPS4LDYcdE6jvy2499xj8F/DFVtPZLCWsrY7cIGOFu5e5TNidmnirmeFF
+	 4hhTW+L9Vjbe+TR3aZRbzyU2s6eaxKV4fytvrt9XPEXprmGdMNvpJVI+jSvsE7nuk1ODz
+	 EmH3H0nmApslaPGYrt04TdJqDsnZr7aKbhhZkLxwKFZrceR2N49KDuz8mnmmR6uP6Ew==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797215567;
-	h=DMARC-Filter:DKIM-Signature:X-Alimail-AntiSpam:Received:From:To:Cc:
-	 Subject:Date:Message-ID:X-Mailer:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=xhDVPKPhQ635MC4cguDy3GePH2Fro9TLi9PePxGQHa8=;
-	b=r5+nw3e073jFRs4imUM6aq35WPhhr+XgqydN7f4xC6v9enYxXhTi2qLGZR0kXIh9yvaT
-	 W6arXA71ZQd6K1t2jhnPLkbzjHpeBtITbrV6qdGh3l+/1FgaMepb5sO6MAeQVVeEHGz0N
-	 yDpF45M55MyZ12gX1BtUG2ySRHHNezr1NWpE8OJuFd7Xb3MJYG5h9N7l95ImVEuaYR6Wr
-	 sCSszj+Ax5+MhNFWV0u8ZOMZZ3y+0UFcJgxY1gtcRAU/Vqqrf3BtGrDnB1b/smAT8bMzr
-	 Zx+tje6wIHiMax/Uw05wcxTUl5VcSzrOk+lcJHqii5ssI7jeICSr29NXeG3GDtY/Nrw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797215608;
+	h=DMARC-Filter:DKIM-Signature:X-RM-TagInfo:X-RM-SPAM-FLAG:Received:
+	 X-RM-TRANSID:X-RM-TagInfo:X-RM-SPAM-FLAG:Received:X-RM-TRANSID:From:
+	 To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
+	 MIME-Version:Content-Transfer-Encoding;
+	bh=PVCQzVEXraxkaht8PH2+LuRYwCsmFs7xllLDGUL3Y1A=;
+	b=yfN2cBzDW3sn4NatWBM/vGuz2qK0zJggA7cSRyVLh0ylxPB01ZHEctopH30UMubYTrDP
+	 bGl/A+dIj203ozcDOlSJEcS2tMHIVlCeThGyRP4yLTgHNcEpJe245ESWdZYWvPSv+de7+
+	 Y6KX1EwrqLPek8up9wvIGJFe31K375+C5J+WmtuJz9via3TWUl7LL+i2Taw3aMEr8TR83
+	 mwiC88xdpgmMueD2S8H3p3Yq6PvFrHjnBc0H6NGRMNACQ6/seLlNM4hUEkU5Kkg5IIhmo
+	 Abm6EZjep9eDJdUORDDrOlwuOWI3qjM/Eb8RPkQAEmdgPQJizxw60DLYkPTj6GFSOqQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.alibaba.com;
-	spf=pass smtp.mailfrom=linux.alibaba.com;
-	dkim=pass header.d=linux.alibaba.com header.i=@linux.alibaba.com header.a=rsa-sha256 header.s=default header.b=GQj+9Sqz;
-	arc=none smtp.remote-ip=115.124.30.113
-Received: from out30-113.freemail.mail.aliyun.com (out30-113.freemail.mail.aliyun.com [115.124.30.113])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
-	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 90C9F606A31D;
-	Mon, 14 Dec 2026 02:32:45 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 90C9F606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.alibaba.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.alibaba.com
+	dmarc=pass header.from=cmss.chinamobile.com;
+	spf=pass smtp.mailfrom=cmss.chinamobile.com;
+	dkim=pass header.d=cmss.chinamobile.com header.i=@cmss.chinamobile.com header.a=rsa-sha256 header.s=default header.b=iUet7bjt;
+	arc=none smtp.remote-ip=111.22.67.137
+Received: from cmccmta4.chinamobile.com (cmccmta4.chinamobile.com [111.22.67.137])
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id D8859606A327;
+	Mon, 14 Dec 2026 02:33:25 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D8859606A327
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=cmss.chinamobile.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=cmss.chinamobile.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=linux.alibaba.com header.i=@linux.alibaba.com header.a=rsa-sha256 header.s=default header.b=GQj+9Sqz
-DKIM-Signature:v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=linux.alibaba.com; s=default;
-	t=1797215557; h=From:To:Subject:Date:Message-ID:MIME-Version;
-	bh=xhDVPKPhQ635MC4cguDy3GePH2Fro9TLi9PePxGQHa8=;
-	b=GQj+9SqzPXwkVhvBT3vJly3y3qCCap9uJLnI98Rvd3qtZffk8HpKwGkbTfJKifuKqiCCrED1y99PXzvzQivRRv3z/w/fJngjRKw9ibedZcxFFAtnmcmc18vtXwfJeaWpmHur0cqF9cNdkVKAkktEMXtC28pEzaQkQ5nSqLWmMEk=
-X-Alimail-AntiSpam:AC=PASS;BC=-1|-1;BR=01201311R431e4;CH=green;DM=||false|;DS=||;FP=0|-1|-1|-1|0|-1|-1|-1;HT=maildocker-contentspam033037033178;MF=jiangtianfeng@linux.alibaba.com;NM=1;PH=DS;RN=17;SR=0;TI=SMTPD_---0XH3H5S5_1797215544;
-Received: from h68d07384.sqa.eu95.tbsite.net(mailfrom:jiangtianfeng@linux.alibaba.com fp:SMTPD_---0XH3H5S5_1797215544 cluster:ay36)
-          by smtp.aliyun-inc.com;
-          Mon, 14 Dec 2026 10:32:35 +0800
-From: Jiangtian Feng <jiangtianfeng@linux.alibaba.com>
-To: peterz@infradead.org,
-	mingo@redhat.com,
-	acme@kernel.org,
-	namhyung@kernel.org
-Cc: mark.rutland@arm.com,
-	alexander.shishkin@linux.intel.com,
-	jolsa@kernel.org,
-	irogers@google.com,
-	adrian.hunter@intel.com,
-	james.clark@linaro.org,
-	alexander.deucher@amd.com,
-	akpm@linux-foundation.org,
-	thomas.falcon@intel.com,
-	tmricht@linux.ibm.com,
-	linux-perf-users@vger.kernel.org,
+	dkim=pass (1024-bit key, unprotected) header.d=cmss.chinamobile.com header.i=@cmss.chinamobile.com header.a=rsa-sha256 header.s=default header.b=iUet7bjt
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+	d=cmss.chinamobile.com; s=default; l=0;
+	h=from:subject:message-id:to:cc:mime-version;
+	bh=47DEQpj8HBSa+/TImW+5JCeuQeRkm5NMpJWZG3hSuFU=;
+	b=iUet7bjttBlIyRpqYP+u3l/EgaLRlBJVrb8OKgddJgw/QNGLVFvjainxp7BFxG4xgwaUDNNd78NTK
+	 fr0fzMyawiGDSKzmlULonigjPStvhvaPJMwefBBrHQ1zd4Y42JyV0oD58k/vKARSCQL5xRamHYkp06
+	 g6kMulYdasMChW6Q=
+X-RM-TagInfo: emlType=0                                       
+X-RM-SPAM-FLAG:00000000
+Received:from spf.mail.chinamobile.com (unknown[10.188.0.87])
+	by rmmx-syy-dmz-app08-12008 (RichMail) with SMTP id 2ee86b1f556d611-96b8b;
+	Mon, 14 Dec 2026 10:33:17 +0800 (CST)
+X-RM-TRANSID:2ee86b1f556d611-96b8b
+X-RM-TagInfo: emlType=0                                       
+X-RM-SPAM-FLAG:00000000
+Received:from desktop-c950f82eaac8410e-20260515094303939 (unknown[10.55.1.71])
+	by rmsmtp-syy-appsvr02-12002 (RichMail) with SMTP id 2ee26b1f556bf81-67650;
+	Mon, 14 Dec 2026 10:33:17 +0800 (CST)
+X-RM-TRANSID:2ee26b1f556bf81-67650
+From: Mingbing Zhai <zhaimingbing@cmss.chinamobile.com>
+To: Amit Shah <amit@kernel.org>
+Cc: Mingbing Zhai <zhaimingbing@cmss.chinamobile.com>,
+	"Michael S. Tsirkin" <mst@redhat.com>,
+	Arnd Bergmann <arnd@arndb.de>,
+	"Greg Kroah-Hartman" <gregkh@linuxfoundation.org>,
+	Rusty Russell <rusty@rustcorp.com.au>,
+	"Jiaming Fan" <fan.jiaming@hotmail.com>,
+	virtualization@lists.linux.dev,
 	linux-kernel@vger.kernel.org,
-	Jiangtian Feng <jiangtianfeng@linux.alibaba.com>
-Subject: [PATCH] perf: Retry unsupported implicit guest filtering
-Date: Mon, 14 Dec 2026 10:32:22 +0800
-Message-ID: <20261214023222.613168-1-jiangtianfeng@linux.alibaba.com>
-X-Mailer: git-send-email 2.47.3
+	stable@vger.kernel.org
+Subject: [PATCH v2] virtio_console: treat the ports as unplugged after a failed restore
+Date: Mon, 14 Dec 2026 10:33:13 +0800
+Message-ID: <20261214023313.477-1-zhaimingbing@cmss.chinamobile.com>
+X-Mailer: git-send-email 2.53.0.windows.1
+In-Reply-To: <20261209071029.1626-1-zhaimingbing@cmss.chinamobile.com>
+References: <20261209071029.1626-1-zhaimingbing@cmss.chinamobile.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -75,295 +78,91 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-When a PMU does not support guest exclusion, the PMU feature probe sets
-missing_features.exclude_guest and evsel__disable_missing_features()
-clears exclude_guest and exclude_host. However,
-evsel__detect_missing_features() does not check this flag, so an affected
-event can fail with EINVAL without using the existing fallback.
+virtcons_freeze() frees the virtqueues, but the ports keep their
+in_vq/out_vq pointers.  If virtcons_restore() then fails in
+init_vqs(), the driver stays bound and those pointers dangle.
 
-Check the PMU flag in the retry condition and clear only implicit
-host/guest exclusions. The cleared attributes bound the fallback to one
-retry. Preserve explicit :G/:H/:GH requests even when another missing
-feature triggers the retry, so fallback cannot silently change the
-requested measurement scope.
+Mark the ports unplugged in the restore error path, like unplug_port()
+does: the buffer paths already bail out on !port->portdev.  Make
+remove_vqs() idempotent and skip the freeze() teardown when it has
+already run.  Also guard port_fops_splice_write(), which lacks a
+portdev check even on the plain unplug path.
 
-Keep exclude_GH tied to explicit event modifiers so implicit GH defaults
-combined with other modifiers cannot suppress the fallback.
-
-Qoder, an AI coding assistant, identified the missing retry and helped
-prepare and validate this fix.
-
-Fixes: 3b193a57baf1 ("perf tools: Detect missing kernel features properly")
-Signed-off-by: Jiangtian Feng <jiangtianfeng@linux.alibaba.com>
+Fixes: 2b8f41d84699 ("virtio: console: Add freeze and restore handlers to support S4")
+Cc: stable@vger.kernel.org
+Signed-off-by: Mingbing Zhai <zhaimingbing@cmss.chinamobile.com>
 ---
- tools/perf/tests/parse-events.c | 109 ++++++++++++++++++++++++++++++--
- tools/perf/util/evsel.c         |   8 ++-
- tools/perf/util/parse-events.c  |   2 +-
- 3 files changed, 113 insertions(+), 6 deletions(-)
+On Wed, Dec 09, 2026 at 04:48:15PM +0200, Michael S. Tsirkin wrote:
+> Quite intrusive. A simpler way to handle this?
 
-diff --git a/tools/perf/tests/parse-events.c b/tools/perf/tests/parse-events.c
-index 5f6f95c8a5b4..4b1ecbfb8d09 100644
---- a/tools/perf/tests/parse-events.c
-+++ b/tools/perf/tests/parse-events.c
-@@ -5,6 +5,7 @@
- #include "evlist.h"
- #include <api/fs/fs.h>
- #include "tests.h"
-+#include "util.h"
- #include "debug.h"
- #include "pmu.h"
- #include "pmus.h"
-@@ -400,6 +401,7 @@ static int test__checkevent_exclude_host_modifier(struct evlist *evlist)
- 	evlist__for_each_entry(evlist, evsel) {
- 		TEST_ASSERT_EVSEL("wrong exclude guest", !evsel->core.attr.exclude_guest, evsel);
- 		TEST_ASSERT_EVSEL("wrong exclude host", evsel->core.attr.exclude_host, evsel);
-+		TEST_ASSERT_EVSEL("wrong exclude_GH", evsel->exclude_GH, evsel);
- 	}
- 	return test__checkevent_symbolic_name(evlist);
- }
-@@ -415,10 +417,44 @@ static int test__checkevent_exclude_guest_modifier(struct evlist *evlist)
- 	evlist__for_each_entry(evlist, evsel) {
- 		TEST_ASSERT_EVSEL("wrong exclude guest", evsel->core.attr.exclude_guest, evsel);
- 		TEST_ASSERT_EVSEL("wrong exclude host", !evsel->core.attr.exclude_host, evsel);
-+		TEST_ASSERT_EVSEL("wrong exclude_GH", evsel->exclude_GH, evsel);
- 	}
- 	return test__checkevent_symbolic_name(evlist);
- }
- 
-+static int test__implicit_gh(struct evlist *evlist)
-+{
-+	struct evsel *evsel = evlist__first(evlist);
-+
-+	TEST_ASSERT_EVSEL("wrong implicit exclude_GH", !evsel->exclude_GH, evsel);
-+	TEST_ASSERT_EVSEL("wrong implicit exclude guest",
-+			  !evsel->core.attr.exclude_guest, evsel);
-+	TEST_ASSERT_EVSEL("wrong implicit exclude host",
-+			  evsel->core.attr.exclude_host, evsel);
-+	return test__checkevent_symbolic_name(evlist);
-+}
-+
-+static int test__group_implicit_gh(struct evlist *evlist)
-+{
-+	struct evsel *evsel;
-+
-+	TEST_ASSERT_EVLIST("wrong number of entries",
-+			   evlist__nr_entries(evlist) == (2 * num_core_entries(evlist)),
-+			   evlist);
-+	TEST_ASSERT_EVLIST("wrong number of groups",
-+			   evlist__nr_groups(evlist) == num_core_entries(evlist),
-+			   evlist);
-+
-+	evlist__for_each_entry(evlist, evsel) {
-+		TEST_ASSERT_EVSEL("wrong implicit exclude_GH", !evsel->exclude_GH, evsel);
-+		TEST_ASSERT_EVSEL("wrong implicit exclude guest",
-+				  !evsel->core.attr.exclude_guest, evsel);
-+		TEST_ASSERT_EVSEL("wrong implicit exclude host",
-+				  evsel->core.attr.exclude_host, evsel);
-+	}
-+	return TEST_OK;
-+}
-+
- static int test__checkevent_symbolic_alias_modifier(struct evlist *evlist)
- {
- 	struct evsel *evsel = evlist__first(evlist);
-@@ -1283,6 +1319,16 @@ static int test__group5(struct evlist *evlist __maybe_unused)
- 	return TEST_OK;
- }
- 
-+static int test__explicit_gh_evlist(struct evlist *evlist)
-+{
-+	struct evsel *evsel;
-+
-+	evlist__for_each_entry(evlist, evsel) {
-+		TEST_ASSERT_EVSEL("wrong exclude_GH", evsel->exclude_GH, evsel);
-+	}
-+	return TEST_OK;
-+}
-+
- static int test__group_gh1(struct evlist *evlist)
- {
- 	struct evsel *evsel = NULL, *leader;
-@@ -1325,7 +1371,7 @@ static int test__group_gh1(struct evlist *evlist)
- 		TEST_ASSERT_EVSEL("wrong leader", evsel__has_leader(evsel, leader), evsel);
- 		TEST_ASSERT_EVSEL("wrong group_idx", evsel__group_idx(evsel) == 1, evsel);
- 	}
--	return TEST_OK;
-+	return test__explicit_gh_evlist(evlist);
- }
- 
- static int test__group_gh2(struct evlist *evlist)
-@@ -1370,7 +1416,7 @@ static int test__group_gh2(struct evlist *evlist)
- 		TEST_ASSERT_EVSEL("wrong leader", evsel__has_leader(evsel, leader), evsel);
- 		TEST_ASSERT_EVSEL("wrong group_idx", evsel__group_idx(evsel) == 1, evsel);
- 	}
--	return TEST_OK;
-+	return test__explicit_gh_evlist(evlist);
- }
- 
- static int test__group_gh3(struct evlist *evlist)
-@@ -1415,7 +1461,7 @@ static int test__group_gh3(struct evlist *evlist)
- 		TEST_ASSERT_EVSEL("wrong leader", evsel__has_leader(evsel, leader), evsel);
- 		TEST_ASSERT_EVSEL("wrong group_idx", evsel__group_idx(evsel) == 1, evsel);
- 	}
--	return TEST_OK;
-+	return test__explicit_gh_evlist(evlist);
- }
- 
- static int test__group_gh4(struct evlist *evlist)
-@@ -1460,7 +1506,7 @@ static int test__group_gh4(struct evlist *evlist)
- 		TEST_ASSERT_EVSEL("wrong leader", evsel__has_leader(evsel, leader), evsel);
- 		TEST_ASSERT_EVSEL("wrong group_idx", evsel__group_idx(evsel) == 1, evsel);
- 	}
--	return TEST_OK;
-+	return test__explicit_gh_evlist(evlist);
- }
- 
- static int test__leader_sample1(struct evlist *evlist)
-@@ -1972,6 +2018,7 @@ struct evlist_test {
- 	const char *name;
- 	bool (*valid)(void);
- 	int (*check)(struct evlist *evlist);
-+	bool implicit_gh;
- };
- 
- static const struct evlist_test test__events[] = {
-@@ -2532,6 +2579,43 @@ static const struct evlist_test test__events_pmu[] = {
- 	},
- };
- 
-+static const struct evlist_test test__gh_events[] = {
-+	{
-+		.name = "instructions:u",
-+		.check = test__implicit_gh,
-+		.implicit_gh = true,
-+	},
-+	{
-+		.name = "{cpu-cycles,instructions}:u",
-+		.check = test__group_implicit_gh,
-+		.implicit_gh = true,
-+	},
-+	{
-+		.name = "instructions:G",
-+		.check = test__checkevent_exclude_host_modifier,
-+	},
-+	{
-+		.name = "instructions:H",
-+		.check = test__checkevent_exclude_guest_modifier,
-+	},
-+	{
-+		.name = "{cpu-cycles,cache-misses:G}:H",
-+		.check = test__group_gh1,
-+	},
-+	{
-+		.name = "{cpu-cycles,cache-misses:H}:G",
-+		.check = test__group_gh2,
-+	},
-+	{
-+		.name = "{cpu-cycles:G,cache-misses:H}:u",
-+		.check = test__group_gh3,
-+	},
-+	{
-+		.name = "{cpu-cycles:G,cache-misses:H}:uG",
-+		.check = test__group_gh4,
-+	},
-+};
-+
- struct terms_test {
- 	const char *str;
- 	int (*check)(struct parse_events_terms *terms);
-@@ -2548,6 +2632,9 @@ static int test_event(const struct evlist_test *e)
- {
- 	struct parse_events_error err;
- 	struct evlist *evlist;
-+	bool saved_exclude_gh = exclude_GH_default;
-+	bool saved_perf_host = perf_host;
-+	bool saved_perf_guest = perf_guest;
- 	int ret;
- 
- 	if (e->valid && !e->valid()) {
-@@ -2561,6 +2648,11 @@ static int test_event(const struct evlist_test *e)
- 		return TEST_FAIL;
- 	}
- 	parse_events_error__init(&err);
-+	if (e->implicit_gh) {
-+		exclude_GH_default = true;
-+		perf_host = false;
-+		perf_guest = true;
-+	}
- 	ret = __parse_events(evlist, e->name, /*pmu_filter=*/NULL,
- 			     /*cputype_filter=*/false, &err, /*fake_pmu=*/false,
- 			     /*warn_if_reordered=*/true,
-@@ -2576,6 +2668,9 @@ static int test_event(const struct evlist_test *e)
- 	}
- 	parse_events_error__exit(&err);
- 	evlist__put(evlist);
-+	exclude_GH_default = saved_exclude_gh;
-+	perf_host = saved_perf_host;
-+	perf_guest = saved_perf_guest;
- 
- 	return ret;
- }
-@@ -2655,6 +2750,11 @@ static int test__events2(struct test_suite *test __maybe_unused, int subtest __m
- 	return test_events(test__events, ARRAY_SIZE(test__events));
- }
- 
-+static int test__gh_modifiers(struct test_suite *test __maybe_unused, int subtest __maybe_unused)
-+{
-+	return test_events(test__gh_events, ARRAY_SIZE(test__gh_events));
-+}
-+
- static int test_term(const struct terms_test *t)
- {
- 	struct parse_events_terms terms;
-@@ -2952,6 +3052,7 @@ static struct test_case tests__parse_events[] = {
- 			 "no aliases in sysfs"),
- 	TEST_CASE("Parsing of aliased events", pmu_events_alias2),
- 	TEST_CASE("Parsing of terms (event modifiers)", terms2),
-+	TEST_CASE("Parsing of implicit and explicit GH modifiers", gh_modifiers),
- 	{	.name = NULL, }
- };
- 
-diff --git a/tools/perf/util/evsel.c b/tools/perf/util/evsel.c
-index d060fca8090f..bed592791268 100644
---- a/tools/perf/util/evsel.c
-+++ b/tools/perf/util/evsel.c
-@@ -2572,7 +2572,8 @@ static void evsel__disable_missing_features(struct evsel *evsel)
- 		evsel->open_flags &= ~(unsigned long)PERF_FLAG_FD_CLOEXEC;
- 	if (perf_missing_features.mmap2)
- 		evsel->core.attr.mmap2 = 0;
--	if (evsel->pmu && evsel->pmu->missing_features.exclude_guest)
-+	if (!evsel->exclude_GH && evsel->pmu &&
-+	    evsel->pmu->missing_features.exclude_guest)
- 		evsel->core.attr.exclude_guest = evsel->core.attr.exclude_host = 0;
- 	if (perf_missing_features.lbr_flags)
- 		evsel->core.attr.branch_sample_type &= ~(PERF_SAMPLE_BRANCH_NO_FLAGS |
-@@ -2943,6 +2944,11 @@ static bool evsel__detect_missing_features(struct evsel *evsel, struct perf_cpu
- 	errno = old_errno;
- 
- check:
-+	if ((evsel->core.attr.exclude_guest || evsel->core.attr.exclude_host) &&
-+	    !evsel->exclude_GH && evsel->pmu &&
-+	    evsel->pmu->missing_features.exclude_guest)
-+		return true;
-+
- 	if ((evsel->core.attr.defer_callchain || evsel->core.attr.defer_output) &&
- 	    perf_missing_features.defer_callchain)
- 		return true;
-diff --git a/tools/perf/util/parse-events.c b/tools/perf/util/parse-events.c
-index f3ba70d4f76b..ab8e79b3197b 100644
---- a/tools/perf/util/parse-events.c
-+++ b/tools/perf/util/parse-events.c
-@@ -1815,7 +1815,7 @@ static int parse_events__modifier_list(struct parse_events_state *parse_state,
- 		int eH = group ? evsel->core.attr.exclude_host : 0;
- 		int eG = group ? evsel->core.attr.exclude_guest : 0;
- 		int exclude = eu | ek | eh;
--		int exclude_GH = eG | eH;
-+		int exclude_GH = evsel->exclude_GH;
- 
- 		if (mod.user) {
- 			if (!exclude)
+Reuse the unplug state: the restore error path marks the ports
+unplugged, and the existing !port->portdev checks do the rest.
+pm_freezing stays set across a failed restore, so TX needs nothing
+(Jiaming Fan's pm_freezing idea would work too, but is redundant).
 
-base-commit: 09a36f3815fa2b8b490d085bd52abe1817fe9b25
+ drivers/char/virtio_console.c | 18 +++++++++++++++++-
+ 1 file changed, 17 insertions(+), 1 deletion(-)
+
+diff --git a/drivers/char/virtio_console.c b/drivers/char/virtio_console.c
+index 69046ae583ba..80aee982d371 100644
+--- a/drivers/char/virtio_console.c
++++ b/drivers/char/virtio_console.c
+@@ -935,6 +935,9 @@ static ssize_t port_fops_splice_write(struct pipe_inode_info *pipe,
+ 	};
+ 	unsigned int occupancy;
+ 
++	if (!port->portdev)
++		return -ENODEV;
++
+ 	/*
+ 	 * Rproc_serial does not yet support splice. To support splice
+ 	 * pipe_to_sg() must allocate dma-buffers and copy content from
+@@ -1962,6 +1965,9 @@ static void remove_vqs(struct ports_device *portdev)
+ 	struct virtqueue *vq;
+ 	bool multiport = use_multiport(portdev);
+ 
++	if (!portdev->in_vqs)
++		return;
++
+ 	virtio_device_for_each_vq(portdev->vdev, vq) {
+ 		struct port_buffer *buf;
+ 		unsigned int len;
+@@ -1987,6 +1993,8 @@ static void remove_vqs(struct ports_device *portdev)
+ 	portdev->vdev->config->del_vqs(portdev->vdev);
+ 	kfree(portdev->in_vqs);
+ 	kfree(portdev->out_vqs);
++	portdev->in_vqs = NULL;
++	portdev->out_vqs = NULL;
+ }
+ 
+ static void virtcons_remove(struct virtio_device *vdev)
+@@ -2188,6 +2196,9 @@ static int virtcons_freeze(struct virtio_device *vdev)
+ 
+ 	portdev = vdev->priv;
+ 
++	if (!portdev->in_vqs)
++		return 0;
++
+ 	/*
+ 	 * Block TX paths (put_chars, __send_to_port) before resetting the
+ 	 * device and tearing down virtqueues.  This prevents races with
+@@ -2245,8 +2256,13 @@ static int virtcons_restore(struct virtio_device *vdev)
+ 	portdev = vdev->priv;
+ 
+ 	ret = init_vqs(portdev);
+-	if (ret)
++	if (ret) {
++		list_for_each_entry(port, &portdev->ports, list)
++			port->portdev = NULL;
++		portdev->in_vqs = NULL;
++		portdev->out_vqs = NULL;
+ 		return ret;
++	}
+ 
+ 	virtio_device_ready(portdev->vdev);
+ 
 -- 
-2.47.3
+2.53.0.windows.1
+
+
 
