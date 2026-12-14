@@ -1,56 +1,53 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797239272;
-	b=Nt64NeW4haDM1iAbLVcKbarQEAmd3KCJi9gl0bP5q2UEmIyYPFURgQogViUxIDdtoRZU
-	 VFAz7u4UTsFYa7RPPk87+Tau/bn64wQfbw0skjsPQFC3MRFa489aGyCL5wLhzTlQMKXUr
-	 Fq1EAvOY18LKvQHdGcr+SFtc/BRPnlI7omCJac098muizfg6/fXMXv/XIfXKAtcTKwx4M
-	 f+vYcixBPzM5/3Xrc00Tcz2cP21KerkUfo7aqHb9wvsK2fd5UxOgooxiBMrgrO0Stb5J9
-	 ib51UKuP1soR5/BXPFZwZem69l8gEheCfVSnkT18pR4LsjIAnUQsNyk3N0IQuEuIkfA==
+	t=1797239274;
+	b=RBm78NC8grMC3//LrfdiqDn0aYR0gVy7A+Iq5wtKCEHkRvvEq1aB7BmUVOQPtariWTvu
+	 PU+s4rzgLUl86+88LZCZQcbfJeSOsbYeU+97m5ttfoZVYZAPot6Y7mUt3b7QNeNOc3Ir8
+	 fZtEZDh71BMbb0bcR41DQrGT0iIFdPlfEN6ELFPW7MeuaCiu5bmBdwJPRcEyAQ+9J8t7E
+	 NxITj/vDZRTlP2eDwgmsLDuqpuSbM7++3KxeEMnYUD1eQsM1zScayQ7DAFACMron5Vd2k
+	 xSfYQBPiZPzIihuy39qivEm4k2JfXDSTNQkwZYo2kLLQpVd+HpjTl08r4Sm9PZ793BA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797239272;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797239274;
 	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
 	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=GwPH6cxQHaFq64FkPfQU6/oM4T/X4N99MSzM0ZkA22g=;
-	b=3darF3IBb9SmVPJuhaWoU1ACivlNdB7S1tUrorxzZvJoIeuz2S36t7cFobXeGW2Gh6ES
-	 Gg1Y3n8ZSNWP9z10jfWtDFmtdrePMjjG3/HjAsLviFtQnkAANFt6I1IP18zwHbxGeLRLz
-	 ppP8v5FcA8oK3SMBDVPAsKTJj211RlSSC5bEabciNXLVdykI/YYk0cw/RGzX6JBE5ZQMP
-	 uF45OaOwgC2Q8ndNHbq1gSRt/qo6Fmp1ROqCY4qLogz10y4NipuGMNyl9zH3mx+zqzgYQ
-	 35AF6fBTRrJs878BpUZN866mB6g6hy/wo8BUSWem3oCx2neokbelXeDLOk43J/lvQiA==
+	bh=F+iqd0HH8fWFys+2LP5w7Wkx2b6EXDxmJ4lAED07Zd0=;
+	b=RUIgjbVBgCzC4OtktF7coVAGPhVfA6iU+TxwCTXleX8n6/lZUWwv+Ue4zBZjbGYWYmOS
+	 Ro31gGfImOeeewACPQYh7jGZTrcxpoAubWTNESLppSylZktIF7BbnuGYZZ7OZfAzDagut
+	 JWx3IeNyacuu2sKTqVVbySREF//YLL9EMCBmrNLtaUYOYvRCB+/ZE8pmwhoU9QKb95umu
+	 woVQDDYiGRuegy8xLTYWDvOBcETEx0TY4UTUWFAf/iRAVQjwrsYwoBnkpkLZO+WtZgVM2
+	 2NxxTdH73vMUifBHRfxF0XXcZPwsZSh8plSHQ6gvlHmsDP4rUWTzX1pQ8gGzc4PFFlA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=AGPdhDpu;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=S+bK+NUp;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 64553606A6B8;
-	Mon, 14 Dec 2026 09:07:52 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7FCA760A6F5B;
+	Mon, 14 Dec 2026 09:07:54 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=AGPdhDpu
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 9E0F51F0156B;
-	Mon, 14 Dec 2026 09:07:51 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=S+bK+NUp
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id B5B0E1F01D67;
+	Mon, 14 Dec 2026 09:07:53 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797239272;
-	bh=GwPH6cxQHaFq64FkPfQU6/oM4T/X4N99MSzM0ZkA22g=;
+	s=k20260515; t=1797239274;
+	bh=F+iqd0HH8fWFys+2LP5w7Wkx2b6EXDxmJ4lAED07Zd0=;
 	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=AGPdhDpuzmyPbUDt20ce/7mqRIB/MTEZi8KRN7hJn8ik8umoXGraWbkTfeGDmPZys
-	 6AYW2ZpUGgP3fB1NEOmlinpadoWptob0C/leRZVxij9Qt0MlxTxJLMiSqE1xmI1DUE
-	 V/u89dAxJVNxzFjlVQnm5cMIqsogwYu3UNw8H7JNg7Bixh5b7kiZQA2qMR09srX5bi
-	 /EDrotMZDErwkctURzsSsOmQas5sHIUhfZtsVsPolKpCQaH+LBvkbDbkONrPqpHPG4
-	 k1jnOsMpmBa3WppvrY/4mY2NbidmSJBp4RLnGMeOSjgSfcI97iHW30bgMZWyp8Fl35
-	 j5EhjoRUHnPDQ==
-Date: Mon, 14 Dec 2026 10:07:49 +0100
+	b=S+bK+NUpWBcLJ9UNUcUCz/ekytr3hVc/UFGyTer1NHzsi99Rno+/0YpnNGgg2Bdjz
+	 SawNJcn9Fb8Kuy0Q61scoCxXti8100ZgbC2fevPWw92vanERCrgAK+b4JCe2UQxmfx
+	 629IXJTtGyDIMhGYThEYvfO8YsMEvkzQQdya43vwkDPtj57TvRlyX2VoGbi4xR1h7e
+	 elAVRq+oDLtbDd56SlW+A4jKr0pC018RC2e1zfP6ApOOTsAI0AmmU5YSXfAfpwlYB9
+	 Vi/35eqgvuw6f//bUTMyJxHJR9Xhw3tb7a2W8CJxDOLV4dZDf2leD4qctCMUEnDuUx
+	 ZFYoSIuvJ5UZw==
+Date: Mon, 14 Dec 2026 10:07:51 +0100
 From: Krzysztof Kozlowski <krzk@kernel.org>
-To: Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>
-Cc: Simona Vetter <simona@ffwll.ch>, linux-kernel@vger.kernel.org, 
-	Thomas Zimmermann <tzimmermann@suse.de>, linux-arm-kernel@lists.infradead.org, 
-	dri-devel@lists.freedesktop.org, David Airlie <airlied@gmail.com>, stable@vger.kernel.org, 
-	Laurent Pinchart <laurent.pinchart@ideasonboard.com>, Maxime Ripard <mripard@kernel.org>, 
-	Maarten Lankhorst <maarten.lankhorst@linux.intel.com>, Tomi Valkeinen <tomi.valkeinen@ideasonboard.com>, 
-	Michal Simek <michal.simek@amd.com>
-Subject: Re: [PATCH] drm: xlnx: zynqmp_dpsub: fix the audio drvdata lookup
-Message-ID: <20261214-pragmatic-black-eagle-baaaac@quoll>
-References: <20261214082922.2497339-1-yuanfuxie@stu.pku.edu.cn>
+To: Hao Jiang <haojiang@stu.pku.edu.cn>
+Cc: Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>, linux-input@vger.kernel.org, 
+	linux-kernel@vger.kernel.org, Dmitry Torokhov <dmitry.torokhov@gmail.com>
+Subject: Re: [PATCH] Input: max8997-haptic: cancel work before releasing
+ resources
+Message-ID: <20261214-inescapable-rustling-aardvark-f73b65@quoll>
+References: <20261212093039.2754117-1-haojiang@stu.pku.edu.cn>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -62,35 +59,70 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset=utf-8
 Content-Disposition: inline
-In-Reply-To: <20261214082922.2497339-1-yuanfuxie@stu.pku.edu.cn>
+In-Reply-To: <20261212093039.2754117-1-haojiang@stu.pku.edu.cn>
 
 
-On Mon, 14 Dec 2026 16:29:22 +0800, Yuanfu Xie wrote:
-> snd_soc_register_card() overwrites the DP device's driver data with the
-> snd_soc_card while it exposes the ALSA control and PCM devices, so the
-> volume read/write callbacks and dp_dai_hw_params()/hw_free(), which
-> fetch the zynqmp_dpsub pointer with dev_get_drvdata(), operate on the
-> wrong object while the card is being registered.
+On Sat, 12 Dec 2026 17:30:39 +0800, Hao Jiang wrote:
+> max8997_haptic_remove() unregisters the input device, puts the regulator and
+> frees the chip without cancelling chip->work first.  chip->work is normally
+> cancelled by max8997_haptic_close(), which the input core calls when the last
+> user closes the device.  If the input device was inhibited before the platform
+> device is unbound, input_close_device() skips dev->close() entirely, so that
+> cancel_work_sync() never runs.  A work item queued earlier by the ff-memless
+> timer can still be running inside max8997_write_reg() when the chip and the
+> regulator reference are released; when it resumes, it calls
+> max8997_haptic_enable() and uses the freed regulator, which is a
+> use-after-free.
 > 
-> Store the dpsub backpointer in the card's private data and read it back
-> from component->card and rtd->card in the callbacks instead.
+> The report below was captured on 7.4-rc6 with a synthetic MAX8997 MFD device
+> model.  debugobjects reports that the work_struct was freed while active, and
+> the KASAN stack names max8997_haptic_play_effect_work as the user of the freed
+> regulator and max8997_haptic_remove() as the free path.
 > 
-> Fixes: 3ec5c1579305 ("drm: xlnx: zynqmp_dpsub: Add DP audio support")
-> Cc: stable@vger.kernel.org
-> Signed-off-by: Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>
+> Call cancel_work_sync(&chip->work) after input_unregister_device() and before
+> regulator_put() and kfree(chip).  input_unregister_device() removes the only
+> source of new work items: evdev_cleanup() flushes the force-feedback effects
+> through input_flush_device(), and input_ff_destroy() shuts the ff-memless
+> timer down synchronously, so the cancel only has to wait for work queued
+> before the unregistration.  The call cannot deadlock: the remove path does
+> not hold chip->mutex, and the work item never re-queues itself.  On the
+> normal close path the extra cancel is a no-op.
+> 
+> Fixes: 104594b01ce7 ("Input: add driver support for MAX8997-haptic")
+> Reported-by: Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>
+> Signed-off-by: Hao Jiang <haojiang@stu.pku.edu.cn>
 > ---
+> Tested in QEMU on Linux 7.4-rc6 (292ac9b693fa, CONFIG_KASAN=y,
+> CONFIG_DEBUG_OBJECTS=y, CONFIG_DEBUG_SHIRQ=y) with a synthetic MAX8997 MFD
+> device model: without this change the use-after-free reproduces 3/3 times;
+> with it the same sequence produces no KASAN report and no debugobjects
+> warning (2/2 runs).  The same test makes a pre-existing teardown gap visible:
+> because dev->close() is skipped, max8997_haptic_disable() never runs and
+> regulator_put() warns with enable_count != 0 (drivers/regulator/core.c:2678).
+> That is a separate issue on the inhibited-unbind path, not something this
+> minimal change can address.  A reproducer is available privately on request.
 > 
-> Compile-tested (default and W=1) with the patch on v7.3
-> (c03c1a14507d), with the required ASoC and clock options enabled; no
-> new warnings.  The patch applies to v7.4-rc6 (292ac9b693fa) and to the
-> master snapshot b3b75d4f18c4.  Runtime testing was not possible: the
-> shared test kernel cannot link the module, and reaching
-> zynqmp_audio_init() needs a ZynqMP DP device with clocks, resets and
-> DMA.  checkpatch --strict is clean.
+> [   15.981804] ODEBUG: free active (active state 0) object: 00000000ae7829de object type: work_struct hint: max8997_haptic_play_effect_work+0x0/0x360 [max8997_haptic]
+> [   16.960344] BUG: KASAN: slab-use-after-free in regulator_enable+0x82/0xf0
+> [   16.960365] Read of size 8 at addr ffff88800b883b90 by task kworker/1:1/42
+> [   16.960423] Workqueue: events max8997_haptic_play_effect_work [max8997_haptic]
+> ...
+> [   16.960601]  regulator_enable+0x82/0xf0
+> [   16.960691]  max8997_haptic_play_effect_work+0x2b5/0x360 [max8997_haptic]
+> [   16.960774]  process_one_work+0x5a2/0xcf0
+> ...
+> [   16.961049] Allocated by task 82:
+> [   16.961109]  create_regulator+0x82/0x250
+> [   16.961135]  max8997_haptic_probe+0x28e/0x4a0 [max8997_haptic]
+> ...
+> [   16.961332] Freed by task 107:
+> [   16.961396]  _regulator_put.part.0+0x46/0xa0
+> [   16.961409]  regulator_put+0x2c/0x40
+> [   16.961420]  max8997_haptic_remove+0x3f/0x80 [max8997_haptic]
+> [   16.961446]  unbind_store+0xac/0xb0
 > 
->  drivers/gpu/drm/xlnx/zynqmp_dp_audio.c | 21 +++++++++++----------
->  1 file changed, 11 insertions(+), 10 deletions(-)
-> 
+>  drivers/input/misc/max8997_haptic.c |    1 +
+>  1 file changed, 1 insertion(+)
 
 You sent multiple independent patches, to multiple independent
 subsystems. The amount of these patches clearly suggest this was
