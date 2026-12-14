@@ -1,89 +1,62 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.219.51
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=220.197.31.5
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797218887;
-	b=PcfYFOfGdK1BRMZChWHKI79d0/+HnvpM1lj/2ElmqZ9vV5mUKQmLUDr+cGtlM8I0aMl5
-	 XqQRP2FFXMXcKbLztErtp/LIBBsCLVGBnrXhFYt7ttrwnxUtZ/cx/NXMblDQQxFnbthfO
-	 jK5dj5jbFB3i8VTtOClhBIfII8+BrgeaL8jPCu+fBPWuuIvVw1kG4U6hH1ZDbG+7tRNEF
-	 O9UhUMC6x9y5AvbK0StCv8Dr0RIbpjECvAbXaXiB3vPL9TJR+El7iWSLv/9YqFIg8Zzbr
-	 cIs98VeSlRWS9m+8zIhr8T+NI6uIo9rlXDcta9xlzmOM7lOxPCXzkT61CL1La3XYDYA==
+	t=1797218889;
+	b=ZWcImNU6nIApLDxhcvO9ZN7dzF7AJ2w/vevIjcvcgNU9xVQi/6U/MIWy3YwWCBewqUzL
+	 420bqvR65r3pGU8EUypp3fwJq3yD7gUpZ39sSLAmWvQtITQtYnGqkPUwlT/0wkF/0IIfn
+	 J9gjd2zHj7nqyfDfa+YRQBdRR79DeQvtBSVN3Em+88m68eiStK3eHRVVDEJmpUiDu+KOu
+	 7VFgompRncnpdg/yE/Qd9HhzGnqD2JFn+NBusnFgvGL+PSNbQXchif3iRPjnOB32d9fF+
+	 RHYzkhUL6JrSwdEPkydvrn5+x3t5JUY6vQYjmn1l8P9gtl6gAOQJWkVRZqgbdqFUR/Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797218887;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Message-ID:Date:MIME-Version:User-Agent:Subject:To:Cc:References:
-	 Content-Language:From:In-Reply-To:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=uCbxhtEFsJMI6BrmSDXH74hg69CtLSdRZrl0OZ/VriI=;
-	b=Z2U6/ijlWTacVHjOPSZDXKNgRDwBshlk1QCN2Wmi+b5y+Au1T+E7Fc1d3xO2yKgTjw2r
-	 BXyPBHDM6OZgwYiS6SghxsgOowaUcuVW8htxV18MFaaMO/WBfE7t5THk1uGMKNVRA+wTw
-	 4w3Fa5O1v9dsTxqIkBOLyZnOcF6GgYgFcSJ+mVyLKAikelaqeC54+N08UqNjO4Y+SZ402
-	 AEmzncDdBNqWSURuE9glJxrU7Yjvod1PbxiFnrDutCAu6SzgEndmJmGfPYuq8UVNHoEQd
-	 m0jfSkOtzTAZWVvHxDoGlv5yMlIUXZtgXlx/HHwhYAXUnxfVmr4sQJ8l6CQTVGKqv4g==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797218889;
+	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
+	 Message-Id:X-Mailer:MIME-Version:Content-Transfer-Encoding:
+	 X-CM-TRANSID:X-Coremail-Antispam:X-CM-SenderInfo;
+	bh=fBK8JsGsJEotO3gtdtnJurc+zVeyxrei/qrDGtAAPSQ=;
+	b=oK0lMU6yIwf5vRe/syWto0gF5BZgoDmJEk4gIFrRXmZy8ijXU6EY6OpYK9rdbVnpZEXP
+	 lHbRA5DM1B/qcQLTbgiaUqeF1XlYyIfYRj+89GXb3FeYltcFKxJi9XPH8cD//ESxsCwgt
+	 s5vks8sUl6spiAoXBn5LtFBx712BE+xlTVtoYjaKWtMybhxJ35sYDG4WFOip+gVWAuQap
+	 GlMshmFyNUigLt18Uuybtb3S5fL4pY0nzqjLO1/wf7rEoycWGeBcjXXpTcgkq6dpm3vxa
+	 dUKw8NCAxi5bRWk8q03NT42w1rlgvg2eaoo9i8QSLKuH6kFUyGj2jwnIPd1NK+ZK4FQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b="WTlP/Md9";
-	arc=none smtp.remote-ip=209.85.219.51
-Received: from mail-qv1-f51.google.com (mail-qv1-f51.google.com [209.85.219.51])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	dmarc=pass header.from=163.com;
+	spf=pass smtp.mailfrom=163.com;
+	dkim=pass header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=hRg+nOja;
+	arc=none smtp.remote-ip=220.197.31.5
+Received: from m16.mail.163.com (m16.mail.163.com [220.197.31.5])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 04609606A31D
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3D2D2606A32C
 	for <linux-kernel@vger.kernel.org>; Mon, 14 Dec 2026 03:28:06 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 04609606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3D2D2606A32C
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=163.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=163.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=WTlP/Md9
-Received: by mail-qv1-f51.google.com with SMTP id 6a1803df08f44-921d1820958so31300716d6.1
-        for <linux-kernel@vger.kernel.org>; Sun, 13 Dec 2026 19:28:06 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797218886; x=1797823686; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:in-reply-to:from
-         :content-language:references:cc:to:subject:user-agent:mime-version
-         :date:message-id:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=uCbxhtEFsJMI6BrmSDXH74hg69CtLSdRZrl0OZ/VriI=;
-        b=WTlP/Md9pfzbfMklhk0jvoM4qWheMof+JP81RCFQ7RcpwpEcvqXtkgi7lb92CxUNa6
-         4nLFOpd5vDvcAgVwiqoTodjTaNkENJvRh3PC58mG9mY61PtdTMeBUA3DFKP6WPYScBKj
-         okU8DC0HxGijn6AlgU5mWfpH5l2ve+WgOljjCyKDaKx+N/RJHv+23Kgk2RSYpV9THckk
-         eICOPar6AD6AisFPZVuwgoFAkbqRlkKDufknqgXbYgfNS8qvDZns82XdyVWbgTZ0cc3J
-         KG8Gvm7fp486DBELHdYVGtda/LQnG6vfxM/R/55XNTh2XtKezAI48sPM4EcAMjZyvAjt
-         hSeg==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797218886; x=1797823686;
-        h=content-transfer-encoding:content-type:in-reply-to:from
-         :content-language:references:cc:to:subject:user-agent:mime-version
-         :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=uCbxhtEFsJMI6BrmSDXH74hg69CtLSdRZrl0OZ/VriI=;
-        b=URtsRV5XYvzdJ0Cl+1CrikIP4CjfSEeOTrXHqhsMF98J4nRRiGldHrgkxDq29lJmkb
-         5NbegCWgNOBg6g/H29/1W3LIjCX2qwKEN8EYZFzykTFPwc1NWW1AeG6VB7n3eljlwuK1
-         AEfG8ybyOi8xhr78ksb+UnPC/pKayYeOTTL/367TdksUjG4MAEHbd7xAj05VHZHa6Oug
-         zFntjQSfYKbKHlZjchiRNZzZH/0Md1jSSLvx5UZVUdH74q0lx+Ymm/ui+INVNiudS1aT
-         qG2finHfLW9TGNCZB7UCbG1nosc9MkltX2ccw+8VWh5Pulx0fayJNjmwHYetAHs2TjN+
-         yXJQ==
-X-Forwarded-Encrypted: i=1; AL+hErHITqFZdFeszZxpGMT81M/cwiUVBrTebn0Py+36RjpXd05Davqn4hfZvHDqYkFwQ7NSbcIse4VqjqszxHY=@vger.kernel.org
-X-Gm-Message-State: AB4q+uGKmHQyiXRLenPvGvml8aAwWVPBTErmtGuW5tVaNxLELNbr74lH
-	SdgbWqJnL6KRQV4LrZjUbOLkP1RaFREh3ZI5YCnROGFA4X77HEQj+Fhd
-X-Gm-Gg: AZFdTZcA0x3o+T8DPQ25MC44J9JvZMUUIvMwnL/RK2xyBDX1wvdD/u2NLuDIlMqPM9q
-	hQmDkDqOyVjKGL++K/bJdkiRWvBXFt7N1JlxaoM+Z947lGTGSA+9wBeMQch/EgPNHd3MK/2jlfo
-	jZ5541TKZjDXzBr3NuZfNfkf9ZDqlpA/ed4AXtCRWFC0j2BkcbOGAq1JYbmTNW4P0gH8N/zCDOP
-	/5gTH+Dyy4+lEYkrpxU1wG2PS5jC6wg3ZEPrxnux28o/rt53no2bRPO3gNiBFYyeucZ+c5s8Mqk
-	QmQvp2ziI3HeNdlvCTJmNf6hmS/RwDBesMKe5xZ8hejvyn7t3N3Xignj1fZ4N55FjDj1Ycug0Kv
-	P3dHtMOltDYwW0sjZJwX5q+6DPIPrWO4qU6iadOZgEl7gtELfTrkCPW7IwN43dFYkYjvkP66Jmt
-	2OfyN3K/CI3LNRrlrgxDssg5tzyswULtjyT8rdFNpOSUAuk+LBpmFtmetHkkhSR/ibEy+Ywbxv9
-	dic2CpLFFnJGDjP5NKTa2MF9YtOzfADdXY3cMm05apMANoYYN4LdHSExN4rE6qZjCb44zsAcZY8
-	DS2XBySOPvct5VITJMh7GqIO+MGQyBop4u0PxhWAfyXsM+fCWkaGEhQahCuPStsYeu9CkTLT9vD
-	zMPe35IWX1sirVC5KxcYCO15dxAGc5TG3UfEjmARLXZAy2prRC9wP/w==
-X-Received: by 2002:a05:6214:3003:b0:921:4321:f5d6 with SMTP id 6a1803df08f44-923f3e5931emr110257006d6.34.1797218885790;
-        Sun, 13 Dec 2026 19:28:05 -0800 (PST)
-Received: from ?IPV6:2600:4040:5abf:f200::9dd? ([2600:4040:5abf:f200::9dd])
-        by smtp.gmail.com with ESMTPSA id 6a1803df08f44-9240795af58sm26776976d6.2.2026.12.13.19.28.05
-        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
-        Sun, 13 Dec 2026 19:28:05 -0800 (PST)
-Message-ID: <bf94b11c-e901-41b0-9026-a7f6fd1a30bd@gmail.com>
-Date: Sun, 13 Dec 2026 22:28:04 -0500
+	dkim=pass (1024-bit key) header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=hRg+nOja
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=163.com;
+	s=s110527; h=From:To:Subject:Date:Message-Id:MIME-Version; bh=fB
+	K8JsGsJEotO3gtdtnJurc+zVeyxrei/qrDGtAAPSQ=; b=hRg+nOjaUNGYyHXyoh
+	S/bzY3PPLckfljrs4xbbbWi0coNZzXf54Nsl6DBXih7+PO38kwW7FRGUq2gog4uG
+	Xdb1CXZCRdSJzmLm1Evb03JevdcYR1dNJBGqvtFI5I9oc++No+2VSMZP6EIAXTx1
+	q8TKoNO0OkajHq7kSDYmy+0y4=
+Received: from localhost.localdomain (unknown [])
+	by gzga-smtp-mtada-g0-4 (Coremail) with SMTP id _____wDnF2IRYh9rNea6Pg--.63261S2;
+	Mon, 14 Dec 2026 11:27:15 +0800 (CST)
+From: oushixiong1025@163.com
+To: Thomas Zimmermann <tzimmermann@suse.de>
+Cc: Dave Airlie <airlied@redhat.com>,
+	Sean Paul <sean@poorly.run>,
+	Maarten Lankhorst <maarten.lankhorst@linux.intel.com>,
+	Maxime Ripard <mripard@kernel.org>,
+	David Airlie <airlied@gmail.com>,
+	Simona Vetter <simona@ffwll.ch>,
+	dri-devel@lists.freedesktop.org,
+	linux-kernel@vger.kernel.org,
+	Shixiong Ou <oushixiong@kylinos.cn>
+Subject: [PATCH 1/2] [RFC] drm/plane-damage-worker: Add helper for deferred plane damage
+Date: Mon, 14 Dec 2026 11:27:11 +0800
+Message-Id: <20261214032712.270540-1-oushixiong1025@163.com>
+X-Mailer: git-send-email 2.25.1
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -93,178 +66,468 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v2] power: supply: surface_battery: report the UEFI
- battery limit
-To: Emfox Zhou <emfox@debian.org>, Sebastian Reichel <sre@kernel.org>,
- Maximilian Luz <luzmaximilian@gmail.com>
-Cc: linux-pm@vger.kernel.org, platform-driver-x86@vger.kernel.org,
- linux-kernel@vger.kernel.org
-References: <20261214023745.1772069-1-emfox@debian.org>
-Content-Language: en-US
-From: Haipeng Lin <jimmie.lin@gmail.com>
-In-Reply-To: <20261214023745.1772069-1-emfox@debian.org>
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 7bit
+Content-Transfer-Encoding: 8bit
+X-CM-TRANSID:_____wDnF2IRYh9rNea6Pg--.63261S2
+X-Coremail-Antispam: 1Uf129KBjvAXoWfGFWxAF47KF18Aw4xtF13Arb_yoW8WF45Ao
+	WfXa1avw10kwn5XFZ8uF48G3WrZFWkCF45Aw43Wr4v93WkXw1YyFWYgr1YkFWxAr1Fkr1D
+	Ja4aqF4Sy3WYya93n29KB7ZKAUJUUUU8529EdanIXcx71UUUUU7v73VFW2AGmfu7bjvjm3
+	AaLaJ3UbIYCTnIWIevJa73UjIFyTuYvjxU2ku4UUUUU
+X-CM-SenderInfo: xrxvxxx0lr0wirqskqqrwthudrp/xtbC4RM-TmsfYhPYaQAA33
 
-On 12/13/26 9:37 PM, Emfox Zhou wrote:
-> The Surface UEFI battery limit is a firmware setting: when it is enabled
-> the EC stops charging at 50%, when it is disabled it charges to 100%.  The
-> setting can only be changed in UEFI setup; the OS cannot change it.
-> 
-> Read the enable flag once at probe and report the state as a read-only
-> charge type: Long Life when enabled and Standard when disabled.  Do not
-> advertise charge_types, which UPower would interpret as a writable charge
-> threshold.  If the UEFI variable is absent or cannot be read, return
-> -ENODATA from the property so the battery uevent is not failed.
-> 
-> Tested on a Surface Pro 8 (disabled: Standard; the EC discharges to 50%)
-> and a Surface Pro 11 (Snapdragon, X1P-64) test reports both states as
-> Standard/Long Life.
-> 
-> Signed-off-by: Emfox Zhou <emfox@debian.org>
-> ---
-> 
-> Changes in v2:
-> - Read the UEFI variable once at probe instead of on each property access.
-> - Return only 0, -ENODATA, or -ENODEV, so a missing variable cannot fail the battery uevent.
-> - Drop charge_types/CHARGE_TYPES so UPower does not treat it as a writable threshold.
-> - Drop the unrelated BAT_PROT event change.
-> Link: https://lore.kernel.org/all/20261212093809.505987-1-emfox@debian.org/
-> 
->  drivers/power/supply/Kconfig           |  1 +
->  drivers/power/supply/surface_battery.c | 56 ++++++++++++++++++++++++++
->  2 files changed, 57 insertions(+)
-> 
-> diff --git a/drivers/power/supply/Kconfig b/drivers/power/supply/Kconfig
-> index ee7dc5f26..49b34e118 100644
-> --- a/drivers/power/supply/Kconfig
-> +++ b/drivers/power/supply/Kconfig
-> @@ -1117,6 +1117,7 @@ config BATTERY_ACER_A500
->  config BATTERY_SURFACE
->  	tristate "Battery driver for 7th-generation Microsoft Surface devices"
->  	depends on SURFACE_AGGREGATOR_REGISTRY
-> +	depends on EFI
->  	help
->  	  Driver for battery devices connected via/managed by the Surface System
->  	  Aggregator Module (SSAM).
-> diff --git a/drivers/power/supply/surface_battery.c b/drivers/power/supply/surface_battery.c
-> index dac19932c..b64590dc1 100644
-> --- a/drivers/power/supply/surface_battery.c
-> +++ b/drivers/power/supply/surface_battery.c
-> @@ -7,6 +7,7 @@
->   */
->  
->  #include <linux/unaligned.h>
-> +#include <linux/efi.h>
->  #include <linux/jiffies.h>
->  #include <linux/kernel.h>
->  #include <linux/module.h>
-> @@ -108,6 +109,41 @@ SSAM_DEFINE_SYNC_REQUEST_CL_W(ssam_bat_set_btp, __le32, {
->  	.command_id      = 0x04,
->  });
->  
-> +/*
-> + * The Surface UEFI battery limit is a UEFI variable, not an SSAM request: the
-> + * EC only implements the policy and exposes the resulting state through the
-> + * protection event.  The variable holds a single enable flag; the limit itself
-> + * is fixed at 50% by the firmware.
-> + */
-> +#define SPWR_BATTERY_LIMIT_GUID \
-> +	EFI_GUID(0x41d9f172, 0xa9e9, 0x4f9f, 0x81, 0xa9, 0x13, 0x3e, 0x2d, \
-> +		 0x59, 0x02, 0xd4)
-> +#define SPWR_BATTERY_LIMIT_NAME	u"BatteryLimitEnable"
-> +
-> +static int spwr_battery_get_uefi_limit(bool *enabled)
-> +{
-> +	efi_guid_t guid = SPWR_BATTERY_LIMIT_GUID;
-> +	efi_char16_t name[] = SPWR_BATTERY_LIMIT_NAME;
-> +	unsigned long size = 16;
-> +	u32 attr;
-> +	u8 data[16];
-> +	efi_status_t status;
-> +	int ret;
-> +
-> +	ret = efivar_lock();
-> +	if (ret)
-> +		return -ENODATA;
-> +
-> +	status = efivar_get_variable(name, &guid, &attr, &size, data);
-> +	efivar_unlock();
-> +
-> +	if (status != EFI_SUCCESS || size < sizeof(u64))
-> +		return -ENODATA;
-> +
-> +	*enabled = get_unaligned_le64(data) != 0;
-> +	return 0;
-> +}
-> +
->  
->  /* -- Device structures. ---------------------------------------------------- */
->  
-> @@ -134,6 +170,9 @@ struct spwr_battery_device {
->  	struct spwr_bix bix;
->  	struct spwr_bst bst;
->  	u32 alarm;
-> +
-> +	bool limit_supported;
-> +	bool limit_enabled;
->  };
->  
->  
-> @@ -438,6 +477,7 @@ static const enum power_supply_property spwr_battery_props_chg[] = {
->  	POWER_SUPPLY_PROP_CHARGE_NOW,
->  	POWER_SUPPLY_PROP_CAPACITY,
->  	POWER_SUPPLY_PROP_CAPACITY_LEVEL,
-> +	POWER_SUPPLY_PROP_CHARGE_TYPE,
->  	POWER_SUPPLY_PROP_MODEL_NAME,
->  	POWER_SUPPLY_PROP_MANUFACTURER,
->  	POWER_SUPPLY_PROP_SERIAL_NUMBER,
-> @@ -456,6 +496,7 @@ static const enum power_supply_property spwr_battery_props_eng[] = {
->  	POWER_SUPPLY_PROP_ENERGY_NOW,
->  	POWER_SUPPLY_PROP_CAPACITY,
->  	POWER_SUPPLY_PROP_CAPACITY_LEVEL,
-> +	POWER_SUPPLY_PROP_CHARGE_TYPE,
->  	POWER_SUPPLY_PROP_MODEL_NAME,
->  	POWER_SUPPLY_PROP_MANUFACTURER,
->  	POWER_SUPPLY_PROP_SERIAL_NUMBER,
-> @@ -580,6 +621,15 @@ static int spwr_battery_get_property(struct power_supply *psy, enum power_supply
->  			status = -ENODATA;
->  		break;
->  
-> +	case POWER_SUPPLY_PROP_CHARGE_TYPE:
-> +		if (!bat->limit_supported) {
-> +			status = -ENODATA;
-> +			break;
-> +		}
-> +		val->intval = bat->limit_enabled ? POWER_SUPPLY_CHARGE_TYPE_LONGLIFE
-> +						 : POWER_SUPPLY_CHARGE_TYPE_STANDARD;
-> +		break;
-> +
->  	case POWER_SUPPLY_PROP_VOLTAGE_MIN_DESIGN:
->  		value = get_unaligned_le32(&bat->bix.design_voltage);
->  		if (value != SPWR_BATTERY_VALUE_UNKNOWN)
-> @@ -776,6 +826,10 @@ static int spwr_battery_register(struct spwr_battery_device *bat)
->  
->  	mutex_unlock(&bat->lock);
->  
-> +	bat->limit_supported = !spwr_battery_get_uefi_limit(&bat->limit_enabled);
-> +	if (!bat->limit_supported)
-> +		dev_dbg(&bat->sdev->dev, "UEFI battery limit not available\n");
-> +
->  	bat->psy_desc.external_power_changed = spwr_external_power_changed;
->  
->  	switch (get_unaligned_le32(&bat->bix.power_unit)) {
-> @@ -875,6 +929,8 @@ static struct ssam_device_driver surface_battery_driver = {
->  };
->  module_ssam_device_driver(surface_battery_driver);
->  
-> +MODULE_IMPORT_NS("EFIVAR");
-> +
->  MODULE_AUTHOR("Maximilian Luz <luzmaximilian@gmail.com>");
->  MODULE_DESCRIPTION("Battery driver for Surface System Aggregator Module");
->  MODULE_LICENSE("GPL");
-> 
-> base-commit: 292ac9b693fa0ccb541abb54c60a8507507ce364
+From: Shixiong Ou <oushixiong@kylinos.cn>
 
-Tested-by: Haipeng Lin <jimmie.lin@gmail.com> # Surface Pro 11 (Snapdragon)
+Drivers for displays on slow serial buses cannot upload framebuffer
+damage synchronously from their plane's atomic_update(): the transfer
+may block for milliseconds and stall the atomic commit of the whole
+display pipeline.
+
+Add a plane damage worker that accumulates damage rectangles of a
+plane, merges them into a single bounding box and uploads the result
+from a workqueue at most once per display refresh cycle. The worker
+holds a reference on the framebuffer, enters the DRM device, acquires
+CPU access and maps the framebuffer for the flush callback, so drivers
+do not have to track the lifetime of the framebuffer or of plane-state
+mappings.
+
+Signed-off-by: Shixiong Ou <oushixiong@kylinos.cn>
+---
+ Documentation/gpu/drm-kms.rst             |   9 +
+ drivers/gpu/drm/Makefile                  |   1 +
+ drivers/gpu/drm/drm_plane_damage_worker.c | 267 ++++++++++++++++++++++
+ include/drm/drm_plane_damage_worker.h     | 114 +++++++++
+ 4 files changed, 391 insertions(+)
+ create mode 100644 drivers/gpu/drm/drm_plane_damage_worker.c
+ create mode 100644 include/drm/drm_plane_damage_worker.h
+
+diff --git a/Documentation/gpu/drm-kms.rst b/Documentation/gpu/drm-kms.rst
+index 8988fd64369b..f4dade4a9212 100644
+--- a/Documentation/gpu/drm-kms.rst
++++ b/Documentation/gpu/drm-kms.rst
+@@ -409,6 +409,15 @@ Plane Damage Tracking Functions Reference
+ .. kernel-doc:: include/drm/drm_damage_helper.h
+    :internal:
+ 
++Plane Damage Worker
++-------------------
++
++.. kernel-doc:: drivers/gpu/drm/drm_plane_damage_worker.c
++   :export:
++
++.. kernel-doc:: include/drm/drm_plane_damage_worker.h
++   :internal:
++
+ Plane Panic Feature
+ -------------------
+ 
+diff --git a/drivers/gpu/drm/Makefile b/drivers/gpu/drm/Makefile
+index 2c6bc093a923..6e227493abc5 100644
+--- a/drivers/gpu/drm/Makefile
++++ b/drivers/gpu/drm/Makefile
+@@ -151,6 +151,7 @@ drm_kms_helper-y := \
+ 	drm_gem_framebuffer_helper.o \
+ 	drm_kms_helper_common.o \
+ 	drm_modeset_helper.o \
++	drm_plane_damage_worker.o \
+ 	drm_plane_helper.o \
+ 	drm_probe_helper.o \
+ 	drm_self_refresh_helper.o \
+diff --git a/drivers/gpu/drm/drm_plane_damage_worker.c b/drivers/gpu/drm/drm_plane_damage_worker.c
+new file mode 100644
+index 000000000000..3079c64695fb
+--- /dev/null
++++ b/drivers/gpu/drm/drm_plane_damage_worker.c
+@@ -0,0 +1,267 @@
++// SPDX-License-Identifier: GPL-2.0 OR MIT
++/*
++ * Copyright (c) 2026 KylinSoft Co., Ltd.
++ */
++
++#include <linux/container_of.h>
++#include <linux/dma-direction.h>
++#include <linux/iosys-map.h>
++#include <linux/jiffies.h>
++#include <linux/math64.h>
++#include <linux/minmax.h>
++#include <linux/spinlock.h>
++#include <linux/workqueue.h>
++
++#include <drm/drm_crtc.h>
++#include <drm/drm_damage_helper.h>
++#include <drm/drm_device.h>
++#include <drm/drm_drv.h>
++#include <drm/drm_fourcc.h>
++#include <drm/drm_framebuffer.h>
++#include <drm/drm_gem_framebuffer_helper.h>
++#include <drm/drm_plane.h>
++#include <drm/drm_plane_damage_worker.h>
++
++/* Fallback pacing interval for display modes without a pixel clock */
++#define DRM_PLANE_DAMAGE_WORKER_DEFAULT_PERIOD	msecs_to_jiffies(16)
++
++static void drm_plane_damage_worker_accumulate(struct drm_plane_damage_worker *worker,
++					       const struct drm_rect *clip)
++{
++	worker->clip.x1 = min(worker->clip.x1, clip->x1);
++	worker->clip.y1 = min(worker->clip.y1, clip->y1);
++	worker->clip.x2 = max(worker->clip.x2, clip->x2);
++	worker->clip.y2 = max(worker->clip.y2, clip->y2);
++}
++
++/*
++ * The worker never flushes more often than about once per display refresh
++ * cycle. Track the refresh period from the CRTC's adjusted mode and use it
++ * as the delay for the delayed work.
++ */
++static void drm_plane_damage_worker_update_period(struct drm_plane_damage_worker *worker,
++						  const struct drm_plane_state *plane_state)
++{
++	const struct drm_display_mode *mode;
++	u64 period_us;
++
++	if (!plane_state->crtc || !plane_state->crtc->state)
++		return;
++
++	mode = &plane_state->crtc->state->adjusted_mode;
++	if (!mode->clock || !mode->htotal || !mode->vtotal)
++		return;
++
++	/* period = htotal * vtotal / pixel-clock, in microseconds */
++	period_us = (u64)mode->htotal * mode->vtotal * 1000;
++	do_div(period_us, mode->clock);
++
++	WRITE_ONCE(worker->period,
++		   max_t(unsigned long, usecs_to_jiffies(period_us), 1));
++}
++
++/*
++ * Determine the visible area of the plane in framebuffer coordinates. This
++ * mirrors the geometry that drm_atomic_helper_damage_iter_init() reports
++ * for full-plane updates, so the two never disagree on what a full update
++ * covers.
++ */
++static void drm_plane_damage_worker_full_clip(const struct drm_plane_state *plane_state,
++					      struct drm_rect *clip)
++{
++	struct drm_rect src = drm_plane_state_src(plane_state);
++
++	clip->x1 = src.x1 >> 16;
++	clip->y1 = src.y1 >> 16;
++	clip->x2 = (src.x2 >> 16) + !!(src.x2 & 0xFFFF);
++	clip->y2 = (src.y2 >> 16) + !!(src.y2 & 0xFFFF);
++}
++
++static void drm_plane_damage_worker_flush_work(struct work_struct *work)
++{
++	struct drm_plane_damage_worker *worker =
++		container_of(work, struct drm_plane_damage_worker, work.work);
++	struct iosys_map map[DRM_FORMAT_MAX_PLANES];
++	struct iosys_map data[DRM_FORMAT_MAX_PLANES];
++	struct drm_framebuffer *fb;
++	struct drm_rect clip;
++	unsigned long flags;
++	int idx, ret;
++
++	spin_lock_irqsave(&worker->lock, flags);
++	worker->scheduled = false;
++	if (!worker->pending) {
++		spin_unlock_irqrestore(&worker->lock, flags);
++		return;
++	}
++	fb = worker->fb;
++	clip = worker->clip;
++	worker->pending = false;
++	worker->fb = NULL;
++	spin_unlock_irqrestore(&worker->lock, flags);
++
++	if (!drm_dev_enter(worker->dev, &idx))
++		goto out_put_fb;
++
++	ret = drm_gem_fb_begin_cpu_access(fb, DMA_FROM_DEVICE);
++	if (ret)
++		goto out_dev_exit;
++
++	ret = drm_gem_fb_vmap(fb, map, data);
++	if (ret)
++		goto out_end_cpu_access;
++
++	worker->flush(worker, fb, data, &clip);
++
++	drm_gem_fb_vunmap(fb, map);
++out_end_cpu_access:
++	drm_gem_fb_end_cpu_access(fb, DMA_FROM_DEVICE);
++out_dev_exit:
++	drm_dev_exit(idx);
++out_put_fb:
++	drm_framebuffer_put(fb);
++}
++
++/**
++ * drm_plane_damage_worker_init - Initialize a plane damage worker
++ * @worker: The worker to initialize
++ * @dev: The DRM device that the worker flushes to
++ * @flush: Callback that uploads the given damage area of a framebuffer
++ *
++ * Initializes @worker for use with the plane's atomic_update()
++ * implementation. The pacing interval is set to a default that is updated
++ * from the current display mode by drm_plane_damage_worker_update().
++ */
++void drm_plane_damage_worker_init(struct drm_plane_damage_worker *worker,
++				  struct drm_device *dev,
++				  drm_plane_damage_worker_flush_t flush)
++{
++	spin_lock_init(&worker->lock);
++	INIT_DELAYED_WORK(&worker->work, drm_plane_damage_worker_flush_work);
++	worker->dev = dev;
++	worker->flush = flush;
++	worker->period = DRM_PLANE_DAMAGE_WORKER_DEFAULT_PERIOD;
++	worker->fb = NULL;
++	worker->pending = false;
++	worker->scheduled = false;
++}
++EXPORT_SYMBOL(drm_plane_damage_worker_init);
++
++/**
++ * drm_plane_damage_worker_cleanup - Stop a plane damage worker
++ * @worker: The worker to clean up
++ *
++ * Cancels a pending flush and waits for an ongoing flush to finish. Any
++ * damage that has not been flushed yet is dropped and the worker's
++ * reference on the framebuffer is released.
++ *
++ * Call this function from the driver's suspend and teardown paths. After
++ * cleanup, the worker can be used again; drm_plane_damage_worker_update()
++ * re-activates it on the next plane update.
++ */
++void drm_plane_damage_worker_cleanup(struct drm_plane_damage_worker *worker)
++{
++	struct drm_framebuffer *fb = NULL;
++	unsigned long flags;
++
++	cancel_delayed_work_sync(&worker->work);
++
++	spin_lock_irqsave(&worker->lock, flags);
++	if (worker->pending) {
++		fb = worker->fb;
++		worker->pending = false;
++		worker->fb = NULL;
++	}
++	worker->scheduled = false;
++	spin_unlock_irqrestore(&worker->lock, flags);
++
++	if (fb)
++		drm_framebuffer_put(fb);
++}
++EXPORT_SYMBOL(drm_plane_damage_worker_cleanup);
++
++/**
++ * drm_plane_damage_worker_update - Record plane damage for asynchronous flushing
++ * @worker: The plane damage worker
++ * @old_plane_state: Old plane state of the atomic update
++ * @plane_state: New plane state of the atomic update
++ *
++ * Call this function from the plane's atomic_update() implementation
++ * instead of uploading the damaged area synchronously. The worker
++ * accumulates the damage of the plane's current framebuffer and uploads it
++ * asynchronously, at most once per display refresh cycle.
++ *
++ * If the atomic update switches to a new framebuffer, the whole visible
++ * area is marked as damaged and any damage pending for the old framebuffer
++ * is dropped.
++ *
++ * This function must be called in a context that can schedule a worker.
++ * The refresh period for pacing the flushes is taken from the adjusted mode
++ * of the new CRTC state (plane_state->crtc->state), so callers must pass
++ * plane state whose CRTC state has already been updated. With
++ * drm_atomic_helper_commit(), this is the case inside atomic_update().
++ */
++void drm_plane_damage_worker_update(struct drm_plane_damage_worker *worker,
++				    const struct drm_plane_state *old_plane_state,
++				    const struct drm_plane_state *plane_state)
++{
++	struct drm_framebuffer *fb = plane_state->fb;
++	struct drm_framebuffer *old_fb = NULL;
++	struct drm_rect clip;
++	bool full_update = false;
++	bool schedule = false;
++	unsigned long period = 0;
++	unsigned long flags;
++
++	if (!fb || !plane_state->visible) {
++		spin_lock_irqsave(&worker->lock, flags);
++		if (worker->pending) {
++			old_fb = worker->fb;
++			worker->pending = false;
++			worker->fb = NULL;
++		}
++		worker->scheduled = false;
++		spin_unlock_irqrestore(&worker->lock, flags);
++		cancel_delayed_work(&worker->work);
++		if (old_fb)
++			drm_framebuffer_put(old_fb);
++		return;
++	}
++
++	drm_plane_damage_worker_update_period(worker, plane_state);
++
++	if (!old_plane_state || old_plane_state->fb != fb) {
++		full_update = true;
++		drm_plane_damage_worker_full_clip(plane_state, &clip);
++	} else if (!drm_atomic_helper_damage_merged(old_plane_state,
++						    plane_state, &clip)) {
++		return;
++	}
++
++	spin_lock_irqsave(&worker->lock, flags);
++	if (worker->pending && worker->fb == fb && !full_update) {
++		drm_plane_damage_worker_accumulate(worker, &clip);
++	} else {
++		if (worker->pending) {
++			old_fb = worker->fb;
++			worker->pending = false;
++			worker->fb = NULL;
++		}
++		drm_framebuffer_get(fb);
++		worker->fb = fb;
++		worker->clip = clip;
++		worker->pending = true;
++	}
++	if (!worker->scheduled) {
++		worker->scheduled = true;
++		schedule = true;
++		period = READ_ONCE(worker->period);
++	}
++	spin_unlock_irqrestore(&worker->lock, flags);
++
++	if (schedule)
++		queue_delayed_work(system_long_wq, &worker->work, period);
++	if (old_fb)
++		drm_framebuffer_put(old_fb);
++}
++EXPORT_SYMBOL(drm_plane_damage_worker_update);
+diff --git a/include/drm/drm_plane_damage_worker.h b/include/drm/drm_plane_damage_worker.h
+new file mode 100644
+index 000000000000..ba37b559ba02
+--- /dev/null
++++ b/include/drm/drm_plane_damage_worker.h
+@@ -0,0 +1,114 @@
++/* SPDX-License-Identifier: GPL-2.0 OR MIT */
++/*
++ * Copyright (c) 2026 KylinSoft Co., Ltd.
++ */
++
++#ifndef DRM_PLANE_DAMAGE_WORKER_H_
++#define DRM_PLANE_DAMAGE_WORKER_H_
++
++#include <linux/spinlock_types.h>
++#include <linux/types.h>
++#include <linux/workqueue.h>
++
++#include <drm/drm_rect.h>
++
++struct drm_device;
++struct drm_framebuffer;
++struct drm_plane_state;
++struct iosys_map;
++
++struct drm_plane_damage_worker;
++
++/**
++ * typedef drm_plane_damage_worker_flush_t - flushes a damage rectangle to
++ * the device
++ * @worker: the plane damage worker
++ * @fb: the framebuffer that contains the damage
++ * @data: the framebuffer's kernel mapping, one entry per plane; each entry
++ *        points at the plane's pixel data with the plane's offset within its
++ *        buffer object already applied
++ * @clip: the damage rectangle in framebuffer coordinates
++ *
++ * The callback uploads the given rectangle of @fb to the display device. It
++ * runs in the context of %system_long_wq and may block, for example on USB or
++ * SPI transfers. The callback must not retain @fb or @data after returning;
++ * the worker releases the mapping and the reference on @fb.
++ */
++typedef void (*drm_plane_damage_worker_flush_t)(struct drm_plane_damage_worker *worker,
++						struct drm_framebuffer *fb,
++						struct iosys_map *data,
++						const struct drm_rect *clip);
++
++/**
++ * struct drm_plane_damage_worker - deferred flushing of plane damage
++ *
++ * A plane damage worker collects the damage of a display plane from atomic
++ * plane updates and uploads the damaged area to the display device
++ * asynchronously. It is meant for drivers that update the device over
++ * slow, serial interfaces (such as USB or SPI), where uploading the damage
++ * synchronously from the plane's atomic_update() would stall the commit
++ * for a long time.
++ *
++ * The worker keeps at most one pending flush per display refresh cycle:
++ * damage that is recorded while a flush is pending or in progress is
++ * accumulated into the pending flush instead of scheduling more work. The
++ * pending rectangle is merged with the newly recorded damage, so the device
++ * always receives the area that changed, but never more often than about
++ * once per refresh cycle. Uploading is bounded in this way even if the
++ * user space submits damage at a higher rate than the driver can keep up
++ * with; the flush always picks up the most recent damage.
++ *
++ * The worker holds a reference on the framebuffer while damage is pending.
++ * During a flush it enters the DRM device, acquires CPU access to the
++ * framebuffer and maps it into kernel address space. Drivers therefore
++ * neither have to keep a mapping of the plane state around nor track the
++ * lifetime of the framebuffer themselves.
++ *
++ * The worker operates on GEM framebuffers only; during a flush it maps the
++ * framebuffer with drm_gem_fb_vmap(). It is intended for single-plane
++ * framebuffers, because the flush callback receives one mapping per plane
++ * but not the number of planes. Drivers obtain their private state from
++ * the flush callback via container_of() on the embedded worker.
++ *
++ * Drivers embed an instance of this structure into their device structure
++ * and initialize it by calling drm_plane_damage_worker_init(). From the
++ * plane's atomic_update() implementation, call
++ * drm_plane_damage_worker_update() with the old and new plane state instead
++ * of flushing synchronously.
++ *
++ * Call drm_plane_damage_worker_cleanup() before suspending or when tearing
++ * down the device. It synchronizes with a running flush and releases the
++ * worker's reference on the framebuffer. After cleanup, the worker can be
++ * used again; new calls to drm_plane_damage_worker_update() will re-activate
++ * it.
++ */
++struct drm_plane_damage_worker {
++	/**
++	 * @dev: the DRM device that the worker flushes to
++	 */
++	struct drm_device *dev;
++
++	/**
++	 * @flush: driver callback that uploads a damage rectangle
++	 */
++	drm_plane_damage_worker_flush_t flush;
++
++	/* private: */
++	spinlock_t lock;
++	struct delayed_work work;
++	unsigned long period; /* minimum interval between flushes, in jiffies */
++	struct drm_framebuffer *fb; /* current framebuffer; referenced while damage is pending */
++	struct drm_rect clip; /* accumulated damage */
++	bool pending;
++	bool scheduled;
++};
++
++void drm_plane_damage_worker_init(struct drm_plane_damage_worker *worker,
++				  struct drm_device *dev,
++				  drm_plane_damage_worker_flush_t flush);
++void drm_plane_damage_worker_cleanup(struct drm_plane_damage_worker *worker);
++void drm_plane_damage_worker_update(struct drm_plane_damage_worker *worker,
++				    const struct drm_plane_state *old_plane_state,
++				    const struct drm_plane_state *plane_state);
++
++#endif
+-- 
+2.25.1
+
+
+No virus found
+		Checked by Hillstone Network AntiVirus
+
