@@ -1,78 +1,78 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797220612;
-	b=4A0DJXg99p34qItHR/O7S1o9u0hOeR2BigZsDSoz48t9Plnaqc551c21AMHi5eK3QV7F
-	 ey1K8ALPoIrFRaq7zol3wg2UVkAHXbFFwcwJdH0Vymj5T0QJBO0G/4OGL0SA8VskRnBeZ
-	 qQvuNe6aznj0DGGrXFlIjm43rPhaGv/OORlj6BjxEINlDd0E3wD9+ggAnyoJdsOvx2zQL
-	 fLEeuhLLUo6DEVULEXdwSixLEX+0HgmxCN6gtFaYMAUbBhSigybIPGcTYacVuWAq8+R2v
-	 e4Gb3tJSGPqCcpDYisoAJfTERZVOHFIr3foX8HywmShuaZNu3Mffy5VKFdhFRh0ENqQ==
+	t=1797220671;
+	b=2K0wvjU1u64pDq2c87NJfVO6nEEToNMqaMX6jHBmz267oIycF73L1wEsLXwSOw92YSNv
+	 zOrRaOWnO8jaQnky5iF/9+9ZqH9xw+5bbGeaZQWy8bepsSlJj58PD6aZbLVQcXbL4pOLu
+	 QtWXftnqDWvNpIVMYbcKV2nfHi4K6eljgg5y0oZdGfmCBMAQ387Jwr7wdGb5AfPyC9Idh
+	 2kOLrY2tpmMlkkpUaqsX8HkvewMjJ8OtPEG2J6PGYD9rbSWPOXQvwJj1Q7JLSniUH5TYl
+	 1d4oNWhzdV2Dye40M2bu5BhdS/nM0Mmnt++RUujzf1H/Q9fWTAKpZCKsuSYxwBqaSDA==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797220612;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797220671;
 	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
-	 Content-Type:Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
+	 Content-Type:Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
 	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
 	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=YxSVq2oCdwnQuaPrgsdel/VDGqD9C/GmL2Q86I05LFY=;
-	b=uRi7ijja4EHeN9eMUERgXvvLBUMOOdczXH4vXbowOzZHzKLilKJQdSnBG0waad1jDzXQ
-	 4ckf9dXMCBowYXaYVZg36iLQ7a6uD1+e1PmKSBj+eD7uXZxYWvXMwmTM+MrsovYdQpVIZ
-	 6NG/8+oz9s33mdQWmFtIxMD0BiO1nlQhgLJHCE3FaiwE/f1o88qSbAl9E+uoxbOE43DOT
-	 +QPJ7Unb/KvrxpvwtW381mdGaFscJlOWMK8JGpyGwEc32DASRLg6+kh0pw4TAGbz+yDdT
-	 x0Sxr0zu1yOQ5vdTtd1y4urTmQ/IV+MBpg1+x2dS4rdsV6khNJfopQ/Z2d8P2B8LNCw==
+	bh=WRfEc+yR2WaA5vM53SaLoKaBnTILKV68P4avbWiKjP8=;
+	b=XvZ0K32yFaKxHvwWZTJpY6f4i9Bxfnct+67SJdusmQLu4InAHggBmFvNh76tv3Djm6gc
+	 WCOSlkistzLXOD21rbSER0/sl6fckg3Z+LpdjPQcQrgCmCLa9zzCn2fS/mSvXs12eE/fE
+	 AElDYJ0MWAXGXdpoPsMHY2TTYOHggS3LZQKk2sumC/qr5m/4xGGGUfY+JPwWGgVOLH5Ps
+	 eAfvbONOiqBqLlhMuUFSl0iVER0yCjeeU+RXh6HYJ2H8EHa5JhfW1gdVi35zJYVrQD5XM
+	 ce4vFjy9Wj1dUrfobd7T9j7f3OnOgcEJqbFF+vwBLWUddC3jWnyyRbUuH31bdtEb+Zw==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Qm9WMbOy;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=BAkb9zDo;
 	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 65A54606A339;
-	Mon, 14 Dec 2026 03:56:52 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1D075606A31D;
+	Mon, 14 Dec 2026 03:57:50 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Qm9WMbOy
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=BAkb9zDo
 Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
 ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1797220612;
-	b=Q3JK8GxsUqIxuA7bmQ6dTsXzejXGhbILqbJvJqXKVNa71TU1y66zl9RY0JBHjmNsR4XO
-	 yr53evuXGvN1N8jpy4Hu7AxApRPo801y0yvUh3Ayf6sLTGtvH8tyCICgwPUsck6T01UNe
-	 UWBWxT8q7dJAT/T5/EuojhtSWWlkdmnq0WKpprUTcPoshrEfVDvG6rc8bQndXenvKrGIH
-	 9a9tbRoTqfa6AS0Z9SJUWkFnq7Qv3KNhM/mJEe0HGi3FBOnfddjyjIR+1zsxoqwj7EPds
-	 N1f3ZdKxxk3wXQFL2kwyTp/TDttntC/xlu2WILvOBJoEsikjcffGjGRbzcPlGtiXaLA==
+	t=1797220670;
+	b=v8C3ny4fCiLUuINLr2cmXdIyleIbrdUgWNZzXGmZiqlEUzT2pZUknth5tf4vzBvWpwqd
+	 B40LqZIFDBFvghESWYugWyqlT9DnelHCbQUvBdKtZ1y4k10EWarhMLzPy3Oi8twKZXEie
+	 SBJ5Wmp63eRRagiTtuAOdlfJmJvhnqr+Ii6JBXkMF2VVmgIr51f9ScCbOFMHRgrGfMmPh
+	 e5k+YpMxB+ZHZlePfC51rVHqnupbzEEPM+vIYJvMy43RHyP4BF6D66BOts9XYMJrW/Z5w
+	 OcKRVnDgCSGGo7yDZZEor4IDetA6qkZPfwWjNGzq1wNouzf6V3rS3KDZRflwdmyD45A==
 ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1797220612;
+	c=relaxed/relaxed; t=1797220670;
 	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
-	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
+	 Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
 	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
 	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=YxSVq2oCdwnQuaPrgsdel/VDGqD9C/GmL2Q86I05LFY=;
-	b=yarodF+M394spT+Vee2Om4SpS74/tT1OjrH8NhaIBSuqrhVbqbgXrNN4xcpTlormo0ez
-	 P6BGSy1TBzXOt2yhJoaL/pavjuDOWqtPDo605RXjyyOjfxKIcNtLpmVwMYM0qRza9AuA6
-	 RW/EVmg3k5rUe5QxQvjcnehGF0aGgrJdr59iV29iL1Cfvf59tvI46XjazbUIcPLAkijFY
-	 1btVMIHeHVxcApxC8xKJ5tjb/iK6buL0snCbnl0TxuiGfaP5l0++Rg8VE+juZbhLwHvry
-	 ENPAKipsfkyE9SQHS7QAU1Y5TMMvhrMOSxWAvhi21F+1Tsp66iRTiQys8wPAu0t7t2g==
+	bh=WRfEc+yR2WaA5vM53SaLoKaBnTILKV68P4avbWiKjP8=;
+	b=hzaMJB5Jlk3XlLy1KF0sI6l2RJ/34DNwPIBnZ5dbmGyj6oyiTc/esvA4srzbdctGtjlO
+	 xQ8bsJu0dwql4bsXrFhswJwRq2vDW3VErW+tkhh9w7rqiWbgY6KEmlb9sdrS9XRqXqYV9
+	 OQLp22z6xcIoPNA61X8LNieU7g44cK8fKYtZL/qZFibbEGC2zKjk/vkI7DdcIAfj5WZWR
+	 n2NdWM7PGqdCAApZKDo0D+Puk+hrjK8VrTi2xdu9UhNEi+A4otjjll6yNmhvNMMOJVXxj
+	 zXSeRvZIa0JAxDVApMpgrKTcbCki6ZPL8Obmv4HDIfIUcBQoafgeGA0AvfKAa4SVtLA==
 ARC-Authentication-Results: i=1; smtp.kernel.org; 
 	arc=none smtp.remote-ip=100.80.115.77
 Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id 6D4CE1F01564;
-	Mon, 14 Dec 2026 03:56:51 +0000 (UTC)
+	by smtp.kernel.org (Postfix) with ESMTPS id A00D31F01563;
+	Mon, 14 Dec 2026 03:57:49 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797220612;
-	bh=YxSVq2oCdwnQuaPrgsdel/VDGqD9C/GmL2Q86I05LFY=;
-	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
-	b=Qm9WMbOyu1ev9nDpXhyeFuqcHCfOyq9eimix9oszqU2HCoDRQrhnSZRkqepEsO0Z3
-	 mgDgquHXGhNsxLnBWziBHOisQ4JfChMmgIhxoJuX7uKmJFswyFAKK21yS48w0o2V2S
-	 FUo4UIw5TrNu2DunBNzYmypaPlV3CThNf0iSRp9hlTi/QuY5AgCGosdbYDlTYDLtlh
-	 Vo+WV4GpBoTDielgq4gn68sJHqkNetxv+Lhl3uju783WaXzlSeN71UvaRptyllJ5HR
-	 y2V/1ImPkH3dzmAZDASPL8SSo1i/xwYh5UZNvT4BHx5bvKoCEzm3x0jMs3Zt0tv3nf
-	 Snl2KKv+M0WPQ==
+	s=k20260515; t=1797220670;
+	bh=WRfEc+yR2WaA5vM53SaLoKaBnTILKV68P4avbWiKjP8=;
+	h=From:Date:Subject:To:Cc:Reply-To;
+	b=BAkb9zDoIBi1Qx3BP/we0Ukd9TDA5nmZn3WQzaixcFYEsCjLPlFwZvspINpfDoaKp
+	 8wJoqT7T5t27PdqF+SnkaJRc8uRuB1OlA1tY1k9ceVcN/xTBOEscYPIQlxS4P6IKK2
+	 wLlucyJ9txGncFvkoPb446GIzJJmw4AOJXRWV1Lxbnf/PwQ+FkCJAbgGHW0MdYY+dM
+	 MfhXZX9Y9bKHEE5KeMA21+j8n6IJ4GB0EuRdXpasovBW+8UuhBJZ2zntj7KX2TbLf0
+	 6XsVrvs3D2silUEeKDTeE2rwbOnNpX71Qb3c7h/tLbjdj4/oLYaHuXfD1DRuqPVSdS
+	 LoGBPJX+1e9og==
 Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id EDCB453916;
-	Mon, 14 Dec 2026 03:56:50 +0000 (UTC)
-From: Hermes Wu via B4 Relay <devnull+Hermes.wu.ite.com.tw@kernel.org>
-Date: Mon, 14 Dec 2026 11:56:46 +0800
-Subject: [PATCH v2 2/6] media: i2c: it6625: add a pixel rate control
+	by lkml.kernel.org (Postfix) with ESMTP id 3047653909;
+	Mon, 14 Dec 2026 03:57:49 +0000 (UTC)
+From: Samridh via B4 Relay <devnull+samridh.modal.com@kernel.org>
+Date: Sun, 13 Dec 2026 22:57:36 -0500
+Subject: [PATCH] fuse: advance the file position of async direct I/O
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -83,129 +83,132 @@ List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261214-upstream-it6625-link-freq-fix-v2-2-0054c464554d@ite.com.tw>
-References: <20261214-upstream-it6625-link-freq-fix-v2-0-0054c464554d@ite.com.tw>
-In-Reply-To: <20261214-upstream-it6625-link-freq-fix-v2-0-0054c464554d@ite.com.tw>
-To: Hermes Wu <Hermes.Wu@ite.com.tw>, 
- Mauro Carvalho Chehab <mchehab@kernel.org>, 
- Hans Verkuil <hverkuil+cisco@kernel.org>
-Cc: linux-media@vger.kernel.org, linux-kernel@vger.kernel.org, 
- Hermes Wu <Hermes.wu@ite.com.tw>
-X-Mailer: b4 0.14.2
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1797220609; l=3425;
- i=Hermes.wu@ite.com.tw; s=20241230; h=from:subject:message-id;
- bh=PPYeXzzV0boV2/ce0a2US/bYUMRgGRZ0frrawDnSXfo=;
- b=EWA5Z/c15PWSAAgb9xCsu+a2aA5PtIyFDi5Yx40xNRpDnHOzDKNegwWO11+zBBXmpON9Jy1bM
- DiixjOcmvCsDejFbYO/gqgzLa/GPhudbWQtchO2OPZBjmFcWZQWB3JN
-X-Developer-Key: i=Hermes.wu@ite.com.tw; a=ed25519;
- pk=qho5Dawp2WWj9CGyjtJ6/Y10xH8odjRdS6SXDaDAerU=
-X-Endpoint-Received: by B4 Relay for Hermes.wu@ite.com.tw/20241230 with
- auth_id=310
-X-Original-From: Hermes Wu <Hermes.wu@ite.com.tw>
-Reply-To: Hermes.wu@ite.com.tw
+Message-Id: <20261213-samridh-fuse-async-dio-pos-v1-1-290d1ea29082@modal.com>
+X-B4-Tracking: v=1; b=H4sIADBpH2sC/yXMwQqDMAwA0F+RnA2YKrL5K+Kha9OZwVpp5piI/
+ 263Hd/l7aCchRWGaofMb1FJsYDqCtxs451RfDGYxvRkqEW1zyx+xrAqo9UtOvSScEmKPVFjLlf
+ bBRegBEvmIJ9fPk5/63p7sHt9RziOE92uYYV+AAAA
+X-Change-ID: 20261213-samridh-fuse-async-dio-pos-6110289a4fcf
+To: Miklos Szeredi <miklos@szeredi.hu>
+Cc: fuse-devel@lists.linux.dev, linux-fsdevel@vger.kernel.org, 
+ linux-kernel@vger.kernel.org, Hang Zhengyang <hang.zhengyang1010@gmail.com>, 
+ Jens Axboe <axboe@kernel.dk>, io-uring@vger.kernel.org, 
+ stable@vger.kernel.org, Samridh <samridh@modal.com>
+X-Mailer: b4 0.16.0
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1797220669; l=3755;
+ i=samridh@modal.com; s=20261208; h=from:subject:message-id;
+ bh=0Plj/gQtCEuIqQQz5I68KF5p4Iv7BFDMqUmBF501g0Y=;
+ b=reQrQ2Oej4Pz6UpHSQb7soAKHOmt1hhbgfAgHPlr/4OpmMujaw6i6RL1kTVAgT6LVcQIy5Eb3
+ 9PVErzJnKtCC+vC9uRyQv/fGvBmwuoip/XSwj0/y0wmcPNSxSdFSTYO
+X-Developer-Key: i=samridh@modal.com; a=ed25519;
+ pk=I3ItLRmIPxYynrapgTe5NRG+jJC28D50c6S+4At2r4I=
+X-Endpoint-Received: by B4 Relay for samridh@modal.com/20261208 with
+ auth_id=1789
+X-Original-From: Samridh <samridh@modal.com>
+Reply-To: samridh@modal.com
 Content-Transfer-Encoding: 7bit
 
-From: Hermes Wu <Hermes.wu@ite.com.tw>
+From: Samridh <samridh@modal.com>
 
-Some CSI-2 receivers, such as rkisp1, sun6i-mipi-csi2 and qcom-camss,
-read V4L2_CID_PIXEL_RATE from the transmitter directly instead of using
-v4l2_get_link_freq(). The driver has no such control, so it can't be
-used with them.
+fuse_direct_read_iter() and fuse_direct_write_iter() don't advance
+iocb->ki_pos for an async kiocb. fuse_aio_complete() also calls
+->ki_complete() without updating it. The block layer and iomap advance
+ki_pos before completing a request.
 
-Add a read-only V4L2_CID_PIXEL_RATE control that follows the pixel clock
-the firmware reports for the HDMI input. In split mode each output port
-carries half of the image, so the control reports half of that rate.
-Input-change updates clear the control when no stable input is
-observed.
+io_uring reads and writes at offset -1 take the new file position from
+ki_pos. On virtiofs with cache=never, two 4 KiB io_uring writes at the
+end of a 64 KiB file leave it at 68 KiB instead of 72 KiB. The second
+write lands on top of the first.
 
-Signed-off-by: Hermes Wu <Hermes.wu@ite.com.tw>
+Advance ki_pos by the number of bytes transferred in both paths.
+
+I wrote this patch with help from an AI coding assistant (Claude Code),
+then reviewed and tested it.
+
+Fixes: bcba24ccdc82 ("fuse: enable asynchronous processing direct IO")
+Fixes: 23c94e1cdcbf ("fuse: Switch to using async direct IO for FOPEN_DIRECT_IO")
+Cc: stable@vger.kernel.org
+Signed-off-by: Samridh <samridh@modal.com>
 ---
- drivers/media/i2c/it6625.c | 35 +++++++++++++++++++++++++++++++++--
- 1 file changed, 33 insertions(+), 2 deletions(-)
+Hang Zhengyang's patch [1] fixes the io_uring side. Each patch applies
+without the other. This one alone fixes extending writes and the
+async_dio=0 path. Queued requests also need [1].
 
-diff --git a/drivers/media/i2c/it6625.c b/drivers/media/i2c/it6625.c
-index 62bb8bd91077cf032f8c00ab4459c35329c3866d..34d3c44d1b30e39f9870e9da63658e2c4666a35e 100644
---- a/drivers/media/i2c/it6625.c
-+++ b/drivers/media/i2c/it6625.c
-@@ -336,6 +336,7 @@ struct it6625 {
- 	struct v4l2_ctrl *ctrl_audio_sampling_rate;
- 	struct v4l2_ctrl *ctrl_audio_present;
- 	struct v4l2_ctrl *ctrl_audio_type;
-+	struct v4l2_ctrl *ctrl_pixel_rate;
- 
- 	struct delayed_work hpd_delayed_work;
- 
-@@ -1169,6 +1170,25 @@ static int it6625_audio_event(struct it6625 *it6625)
- 	return ret;
+I tested with a program that compares io_uring reads and writes at
+offset -1 with read(2) and write(2). On a libfuse passthrough with
+direct_io, 30 of 34 cases fail on mainline. With this patch alone none
+fail when async_dio is off and 22 fail when it is on. With this patch
+and [1] none fail, and the same holds on virtiofs.
+
+[1] https://lore.kernel.org/io-uring/20261206093438.2059689-1-hang.zhengyang1010@gmail.com/
+---
+ fs/fuse/file.c | 19 +++++++++++++++++--
+ 1 file changed, 17 insertions(+), 2 deletions(-)
+
+diff --git a/fs/fuse/file.c b/fs/fuse/file.c
+index c64b2a8b5e04..7d55413b8bca 100644
+--- a/fs/fuse/file.c
++++ b/fs/fuse/file.c
+@@ -659,6 +659,17 @@ static ssize_t fuse_get_res_by_io(struct fuse_io_priv *io)
+ 	return io->bytes < 0 ? io->size : io->bytes;
  }
  
 +/*
-+ * Pixel rate on each output port: the pixel clock the firmware measures
-+ * on the HDMI input, halved in split mode where each port carries half
-+ * of the image; 0 without a stable input.
++ * The submitter doesn't advance ki_pos for a queued request, so do it here,
++ * like the other direct I/O implementations do before ->ki_complete().
 + */
-+static int it6625_s_ctrl_pixel_rate(struct v4l2_subdev *sd)
++static void fuse_aio_ki_complete(struct fuse_io_priv *io, ssize_t res)
 +{
-+	struct it6625 *it6625 = sd_to_6625(sd);
-+	u64 pclk = 0;
-+
-+	if (!no_signal(it6625)) {
-+		scoped_guard(mutex, &it6625->it6625_lock)
-+			pclk = it6625_get_pclk(it6625);
-+	}
-+
-+	return v4l2_ctrl_s_ctrl_int64(it6625->ctrl_pixel_rate,
-+				      div_u64(pclk, it6625->port_num));
++	if (res > 0)
++		io->iocb->ki_pos = io->offset + res;
++	io->iocb->ki_complete(io->iocb, res);
 +}
 +
- static int it6625_v4l2_sd_ctrl_update(struct v4l2_subdev *sd)
+ static void fuse_aio_invalidate_worker(struct work_struct *work)
  {
- 	int ret;
-@@ -1177,7 +1197,11 @@ static int it6625_v4l2_sd_ctrl_update(struct v4l2_subdev *sd)
- 	if (ret)
- 		return ret;
+ 	struct fuse_io_priv *io = container_of(work, struct fuse_io_priv, work);
+@@ -668,7 +679,7 @@ static void fuse_aio_invalidate_worker(struct work_struct *work)
+ 	pgoff_t end = (io->offset + res - 1) >> PAGE_SHIFT;
  
--	return it6625_audio_event(sd_to_6625(sd));
-+	ret = it6625_audio_event(sd_to_6625(sd));
-+	if (ret)
-+		return ret;
-+
-+	return it6625_s_ctrl_pixel_rate(sd);
+ 	invalidate_inode_pages2_range(mapping, start, end);
+-	io->iocb->ki_complete(io->iocb, res);
++	fuse_aio_ki_complete(io, res);
+ 	kref_put(&io->refcnt, fuse_io_release);
  }
  
- static int it6625_enable_stream_locked(struct it6625 *it6625, bool enable)
-@@ -1410,6 +1434,10 @@ static void it6625_irq_format_change(struct it6625 *it6625)
- 	};
- 	int ret;
+@@ -728,7 +739,7 @@ static void fuse_aio_complete(struct fuse_io_priv *io, int err, ssize_t pos)
+ 			return;
+ 		}
  
-+	ret = it6625_s_ctrl_pixel_rate(sd);
-+	if (ret)
-+		v4l2_dbg(1, debug, sd, "Failed to update the pixel rate");
-+
- 	/* the audio rate is only valid while the video is stable */
- 	it6625_audio_event(it6625);
+-		io->iocb->ki_complete(io->iocb, res);
++		fuse_aio_ki_complete(io, res);
+ 	}
  
-@@ -2169,7 +2197,7 @@ static int it6625_v4l2_init_controls(struct v4l2_subdev *sd)
- 	struct it6625 *it6625 = sd_to_6625(sd);
- 	struct v4l2_ctrl_handler *hdl = &it6625->hdl;
+ 	kref_put(&io->refcnt, fuse_io_release);
+@@ -1834,6 +1845,8 @@ static ssize_t fuse_direct_read_iter(struct kiocb *iocb, struct iov_iter *to)
  
--	v4l2_ctrl_handler_init(hdl, 4);
-+	v4l2_ctrl_handler_init(hdl, 5);
+ 	if (!is_sync_kiocb(iocb)) {
+ 		res = __fuse_direct_IO(iocb, to, true);
++		if (res > 0)
++			iocb->ki_pos += res;
+ 	} else {
+ 		struct fuse_io_priv io = FUSE_IO_PRIV_SYNC(iocb);
  
- 	it6625->ctrl_5v_detect =
- 		v4l2_ctrl_new_std(hdl, NULL, V4L2_CID_DV_RX_POWER_PRESENT,
-@@ -2185,6 +2213,9 @@ static int it6625_v4l2_init_controls(struct v4l2_subdev *sd)
- 		v4l2_ctrl_new_std_menu(hdl, NULL, V4L2_CID_DV_RX_AUDIO_TYPE,
- 				       V4L2_DV_RX_AUDIO_TYPE_ONE_BIT, 0,
- 				       V4L2_DV_RX_AUDIO_TYPE_LPCM);
-+	it6625->ctrl_pixel_rate =
-+		v4l2_ctrl_new_std(hdl, NULL, V4L2_CID_PIXEL_RATE, 0, INT_MAX, 1,
-+				  0);
- 	if (hdl->error) {
- 		v4l2_err(sd, "Failed to initialize controls");
- 		v4l2_ctrl_handler_free(hdl);
+@@ -1858,6 +1871,8 @@ static ssize_t fuse_direct_write_iter(struct kiocb *iocb, struct iov_iter *from)
+ 		task_io_account_write(res);
+ 		if (!is_sync_kiocb(iocb)) {
+ 			res = __fuse_direct_IO(iocb, from, exclusive);
++			if (res > 0)
++				iocb->ki_pos = pos + res;
+ 		} else {
+ 			struct fuse_io_priv io = FUSE_IO_PRIV_SYNC(iocb);
+ 
 
--- 
-2.34.1
+---
+base-commit: a316cba8eb36442d3a7a9d077cae2ff0d23d5942
+change-id: 20261213-samridh-fuse-async-dio-pos-6110289a4fcf
+
+Best regards,
+--  
+Samridh <samridh@modal.com>
 
 
