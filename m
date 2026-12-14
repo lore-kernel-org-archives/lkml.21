@@ -1,56 +1,53 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797239281;
-	b=W3PjqPr3o1S33CQM80t1900VLAXzrnZuUZxmVEGajn+kuZ9dMeCC+qDuVs7Xgt4rVzxM
-	 OsltNDS/cGETLWwzmA5tPVDb+HmWryfuthh4RY863tOcbXzH467q3BqIXng5pV+quZ9Pa
-	 r502+y8xUKBg/z0/gXqPQ62WFppzMeKXuEwLip/yJHa9bmls1J+welWhVWWVlFaWr/npU
-	 IHDTwK0nJamR991b4UNgY/HOTir78YIeJbLlMzRkA48r6cnVtn9CKhzz3f9sZfDdIkQfW
-	 sOS4sLKB7SOGVjTM855zqfKmixBMvPG05I6cInk3TCsFaojn8FNKZPt9tdf0vmgOnrw==
+	t=1797239280;
+	b=EAcXX70gIn+NvH3zkOhiQI68Aku31pmMAVrScbN+sC9+2+cuth7tLiqZKRZaaRReEmIe
+	 5taezoqzPpoFT8pwpcOQZPPX2Npoim75ArDiTWezzwHj/DR9nC5HMGapEBHvp3G9KJZdk
+	 dUKp3XmgCcMF/I8y2cLYnnkLHSLWg43jIbjU+ihtJd77VGRZWKrR+Kz5phOGg/qN9iD4W
+	 +7GWfzFN1UxTtS984G/cspq7AeVi/dshtCDjrQsRyBN1D4pmRuob2zNtJqrpZEvICp7Vy
+	 C6UoI3kFy3B80VicoBoQHTeX/Pi14DIf+ip5qd11EHSnbcEjBGbs5bOANqK3iuqqSfg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797239281;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797239280;
 	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
 	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=SkCdbeAMRFpS7r252pHrj7w33lyUrnePdOvRJEtljPQ=;
-	b=ZJ3S6C9bRUsAdgtcnh6v4+6AQWCZPUK2Igo4bpw0NUitDVxmqirHSjpR/uYQMMr5F1S6
-	 j47aXdcReCb/L/8BRYL2xTi+KrtijvKSjMbQQBYlCSrfiO0Odaqqp8Pavz8qwhh9AB4+O
-	 HpCJ0MQcYFAHf8Gf0jD0LZ92V7kbrt2lbw7ObBn08ObyxH2JB0j7cVYtVgtfFX5louEvi
-	 2RD0cfIy/rygGqNliKvSQv0ZuZiLPIrDZXotO9SSbz9962dtA02kVutMcG3V3Yurrjlys
-	 /vFg0A7EWUh06yTZ8ADysWsjpvR/HWFFNHIrTFALV6uiH3iOB93R3ghPJqW5pNhLm3w==
+	bh=OB5TID4LQ6ftxvKclPg31Xjhn12qllqESg/Jds89kwI=;
+	b=BGEhyLmbEvtD2xs3etTvXNryXl7cqp6/gnHo4RyqcY8ZbBU0Oanv+h9rfBHwKi+hAE9x
+	 AoUm5AZgux0/m4S8vJCBVePOKoRFAWSIEFBVb56qTQPU1wKJS3JHSKblIvjVf+HcQ9hVL
+	 gR3fkcRND+C6rhzxMlBd3djjuZWxmX6rP3NTnogDcsoOIwHf6PKMH1b9G6jPpXxz7qOAw
+	 Widv0iP9/i/tX9tWQwZnoJ1/1uWknhGFvrwLuw/KwZ9GgjyQrBZHpC36StUiJRy0arsxF
+	 e82jWVDqeLPHRFKMqsp9J3PYIoJvJBHy+5mG6B/fqaf4dFXkam+AAZD67J35CtuO0VQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=H86KJo2s;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Ms08GLv5;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5174E607042E;
-	Mon, 14 Dec 2026 09:08:01 +0000 (UTC)
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=H86KJo2s
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id C55971F02812;
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1AEF4606F0FA;
 	Mon, 14 Dec 2026 09:08:00 +0000 (UTC)
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Ms08GLv5
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 6C6241F02808;
+	Mon, 14 Dec 2026 09:07:59 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797239281;
-	bh=SkCdbeAMRFpS7r252pHrj7w33lyUrnePdOvRJEtljPQ=;
+	s=k20260515; t=1797239279;
+	bh=OB5TID4LQ6ftxvKclPg31Xjhn12qllqESg/Jds89kwI=;
 	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=H86KJo2sLe3pw/J37sNZ0hSyv+0V7glCz2H1pRpuNq+ljLB88sCVAAUDH0yxTq0VY
-	 HaA/k1tT/H+H8ypihPL2YUlpTsvA+IcYnWhPgNRdTbCzKFip5krfJzV/LH1UR0diwx
-	 6/BPDIH04cI029B0rlaA1wrMmQXRWc3s2EXZgY+3Tn+CXMTobEf994jS9JgFv2PykG
-	 2GEFmGkEs6/2/b6kWagpWLBduOK+X+Ya6KQWccRnWV5seV3Hdu3xeYYl9qeCn4t1+p
-	 e7+BHEZ4e38lZcR9V1ScUWblfEf4sWoZ0Bb/j9yUqfINuwggDo0tY+0kxndNIW0dg4
-	 I6GMUUzpVtdHw==
-Date: Mon, 14 Dec 2026 10:07:58 +0100
+	b=Ms08GLv5BNaqHcXhKkuDSJm0Uh7jTGQhd6tBOgWIM5TsD+Dby+j82tMBVc9HyYbqB
+	 Kv6SjfQbYisuGxkVwNGPdxMYcfVZNd1DUqfabAeFhVV8aZKeLnKrjMEd1Pn/nx17vH
+	 pBl00RnFCtBwIOMWLvp5lfBBHo//zj9xYSYGP3OAAXSYlNCMGSF6O4X8ka5+eY3HSl
+	 gRr+pXdXmudRmwhUvVRN5yuyNxM01DmG3ii7T8D5zbtw5HKz3iI08whwMH0TCsc9Wh
+	 y+lNwAJF+90jOMMxPv+mVjxsrR0EDrth1ao87Er4QdqLqSUrkn9rpcYxapLXQYoqir
+	 pBaXYUZpa7o4Q==
+Date: Mon, 14 Dec 2026 10:07:57 +0100
 From: Krzysztof Kozlowski <krzk@kernel.org>
-To: Hao Jiang <haojiang@stu.pku.edu.cn>
-Cc: Mark Brown <broonie@kernel.org>, linux-kernel@vger.kernel.org, 
-	linux-arm-kernel@lists.infradead.org, Alain Volmat <alain.volmat@foss.st.com>, 
-	Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>, linux-spi@vger.kernel.org, 
-	linux-stm32@st-md-mailman.stormreply.com, Maxime Coquelin <mcoquelin.stm32@gmail.com>, 
-	Alexandre Torgue <alexandre.torgue@foss.st.com>
-Subject: Re: [PATCH] spi: stm32: disable the IRQ before releasing the DMA
- channels
-Message-ID: <20261214-industrious-red-bear-9bbeef@quoll>
-References: <20261212092855.2753230-1-haojiang@stu.pku.edu.cn>
+To: Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>
+Cc: linux-crypto@vger.kernel.org, "David S. Miller" <davem@davemloft.net>, 
+	Vladimir Zapolskiy <vz@mleia.com>, stable@vger.kernel.org, linux-kernel@vger.kernel.org, 
+	Herbert Xu <herbert@gondor.apana.org.au>, linux-samsung-soc@vger.kernel.org
+Subject: Re: [PATCH] crypto: s5p-sss: init tasklets before requesting the IRQ
+Message-ID: <20261214-smoky-judicious-caracara-ef8d7b@quoll>
+References: <20261212034427.2879391-1-yuanfuxie@stu.pku.edu.cn>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -62,82 +59,76 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset=utf-8
 Content-Disposition: inline
-In-Reply-To: <20261212092855.2753230-1-haojiang@stu.pku.edu.cn>
+In-Reply-To: <20261212034427.2879391-1-yuanfuxie@stu.pku.edu.cn>
 
 
-On Sat, 12 Dec 2026 17:28:55 +0800, Hao Jiang wrote:
-> stm32_spi_remove() releases the DMA channels while the threaded interrupt
-> handler registered by probe is still active: devm_request_threaded_irq() is
-> only unwound by the devres release that runs after ->remove() returns. An
-> interrupt that arrives between dma_release_channel(ctrl->dma_tx) and that
-> release still reaches stm32h7_spi_irq_thread() -> stm32h7_spi_disable(), which
-> calls dmaengine_terminate_async(spi->dma_tx) and dereferences the released
-> struct dma_chan. On a provider that drops its per-channel resources or the
-> channel object in device_free_chan_resources(), this is a slab-use-after-free.
+On Sat, 12 Dec 2026 11:44:26 +0800, Yuanfu Xie wrote:
+> s5p_aes_probe() requests the feed control interrupt at
+> drivers/crypto/s5p-sss.c:2221 and initialises pdata->tasklet and
+> pdata->hash_tasklet only afterwards (:2234 and :2247). The action is
+> published inside request_threaded_irq(): __setup_irq() stores it at
+> kernel/irq/manage.c:1796 before the call returns. The natural window is
+> only the rest of that setup and a few assignments, but
+> s5p_aes_interrupt() can run while both tasklets are still zeroed.
 > 
-> Reproduced on Linux 7.4-rc6 built with CONFIG_KASAN=y: the threaded handler
-> runs after dma_release_channel() has returned, with the IRQ still registered.
+> pdata comes from devm_kzalloc_obj() (:2142), so hash_tasklet.func is
+> NULL. When FCINTSTAT reports HDONEINT or HPARTINT, s5p_aes_interrupt()
+> sets hx_end and calls tasklet_schedule(&dev->hash_tasklet) (:752-753).
+> tasklet_schedule() only tests TASKLET_STATE_SCHED, so the zeroed tasklet
+> is queued and tasklet_action_common() calls t->func(t->data) through a
+> NULL pointer. The fault is in interrupt context, so the oops is followed
+> by a kernel panic even with panic_on_oops=0. Reaching this needs one of
+> those status bits set when the line is unmasked, for example left over
+> from a warm reboot, kexec or a rebind.
 > 
-> Stop the interrupt before the DMA channels are released: in
-> stm32_spi_remove(), after spi_unregister_controller() has returned, after
-> spi->cfg->disable() and the runtime PM calls, and immediately before the
-> dma_release_channel() calls, disable the IRQ on spi->irq.  The disable is
-> deliberately after spi_unregister_controller(): that call unregisters the
-> child SPI devices, and their ->remove() callbacks may still perform SPI
-> transfers which wait for completion from this threaded handler
-> (spi_transfer_wait() waits up to len * 8 / speed_hz * 2 + 200 ms);
-> disabling the IRQ earlier would make such transfers time out.  The DMA
-> channels are still valid between spi_unregister_controller() and the
-> first dma_release_channel(), so the handler can run safely there.  The
-> handler stays registered with devm_request_threaded_irq(), so
-> devres_release_all() still releases it after remove() returns;
-> disable_irq() keeps stm32h7_spi_irq_thread() from being invoked while the
-> DMA channels are going away and waits for a hardirq or threaded handler
-> that is already running.  No explicit free_irq() is needed.
+> With the unmodified driver on 7.4-rc6 (KASAN and lockdep), an interrupt
+> delivered in that window produces:
 > 
+>  BUG: kernel NULL pointer dereference, address: 0000000000000000
+>  #PF: supervisor instruction fetch in kernel mode
+>  Oops: Oops: 0010 [#1] SMP KASAN NOPTI
+>  RIP: 0010:0x0
+>  Call Trace:
+>   <TASK>
+>   tasklet_action_common+0x187/0x200
+>   handle_softirqs+0x133/0x5f0
+>   run_ksoftirqd+0x33/0x60
+>   smpboot_thread_fn+0x156/0x490
+>   kthread+0x1dc/0x220
+>   ret_from_fork+0x3ca/0x530
+>   ret_from_fork_asm+0x1a/0x30
+>   </TASK>
 > 
-> Fixes: 6f486556abe3 ("spi: stm32: renaming of spi_master into spi_controller")
-> Reported-by: Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>
-> Signed-off-by: Hao Jiang <haojiang@stu.pku.edu.cn>
+> Initialise both tasklets, both queues, platform_set_drvdata() and s5p_dev
+> before the interrupt is requested. The hash tasklet and queue are
+> initialised unconditionally: the handler schedules them whenever hx_end
+> is set, regardless of pdata->use_hash, so leaving them inside the use_hash
+> branch would still leave them zeroed when the hash algorithms are not
+> registered. Kill both tasklets unconditionally on probe failure and
+> removal for the same reason.
+> 
+> Fixes: c2afad6c6105 ("crypto: s5p-sss - Add HASH support for Exynos")
+> Cc: stable@vger.kernel.org
+> Signed-off-by: Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>
 > ---
-> Tested in QEMU on Linux 7.4-rc6 (CONFIG_KASAN=y, CONFIG_KASAN_INLINE unset,
-> CONFIG_DEBUG_SHIRQ=y, SMP). The DMA channel and its provider are modelled
-> by a test module because QEMU has no STM32 DMA controller; the spi-stm32
-> driver itself is unmodified. Without the patch the KASAN report appears in
-> 5/5 runs; with disable_irq() placed after spi_unregister_controller() and
-> before the first dma_release_channel() the same test shows no KASAN report
-> in 1/1 run and completes normally, while the remove() window is still
-> widened and the fake interrupt is still raised every 150 ms inside it (the
-> interrupts are discarded because the IRQ is disabled); the handler is still
-> entered during remove before the disable point. Builds with zero new
-> warnings and checkpatch.pl --no-tree --terse is clean. A reproducer is
-> available privately on request.
+>  drivers/crypto/s5p-sss.c | 27 +++++++++++++--------------
+>  1 file changed, 13 insertions(+), 14 deletions(-)
 > 
+> Tested in a QEMU guest on a 7.4-rc6 debug kernel with KASAN and lockdep,
+> with s5p-sss built unmodified from that tree and bound to a stub platform
+> device that reports HDONEINT. The natural window is a few instructions
+> wide; a kretprobe on devm_request_threaded_irq stretched it to 2 s so the
+> interrupt could land in it, and no run without the kretprobe was tried.
+> The unmodified module oopsed and panicked in tasklet_action_common() in all
+> five runs: four with CONFIG_CRYPTO_DEV_EXYNOS_HASH forced on for the build,
+> one with it off. With this patch applied the test raised 11 interrupts in
+> each of two runs, three of them in the window with the option on and four
+> with it off; both completed with no report. The unpatched and patched
+> modules built without new warnings on 7.4-rc6, with W=1 and with the
+> default flags; checkpatch --strict is clean. The patch applies to master
+> b3b75d4f18c4 and the order is unchanged there.
 > 
-> Default model, the freed per-channel resource is touched from the driver's
-> threaded handler (the report function is the test DMA provider callback):
-> 
-> Frames marked [test_env] in the reports below are from the test helper
-> module that models the missing hardware; they are not part of the driver
-> under test.
-> 
-> [    9.920091] BUG: KASAN: slab-use-after-free in terminate_all+0x47/0x60 [test_env]
-> [    9.920114] Write of size 4 at addr ffff88800beaca00 by task irq/26-spi_stm3/81
-> [    9.920332]  stm32h7_spi_disable+0xc0/0x1a0 [spi_stm32]
-> [    9.920360]  stm32h7_spi_irq_thread+0x1ae/0x430 [spi_stm32]
-> [    9.920909]  dma_chan_put+0x196/0x210
-> [    9.920924]  dma_release_channel+0x60/0x150
-> [    9.920940]  stm32_spi_remove+0xdf/0x180 [spi_stm32]
-> 
-> When the provider frees the struct dma_chan itself, the report is in the
-> driver:
-> [   10.279893] BUG: KASAN: slab-use-after-free in stm32h7_spi_disable+0x95/0x1a0 [spi_stm32]
-> [   10.279922] Read of size 8 at addr ffff888007d40840 by task irq/26-spi_stm3/81
-> [   10.280134]  stm32h7_spi_disable+0x95/0x1a0 [spi_stm32]
-> [   10.280161]  stm32h7_spi_irq_thread+0x1ae/0x430 [spi_stm32]
-> 
->  drivers/spi/spi-stm32.c |    3 +++
->  1 file changed, 3 insertions(+)
+> A reproducer is available privately on request.
 > 
 
 You sent multiple independent patches, to multiple independent
