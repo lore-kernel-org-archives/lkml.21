@@ -1,61 +1,93 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=166.125.252.92
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.215.178
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797223340;
-	b=wEqZJyUIPyL0yXiubCMAk7QZzno1WXfvk+9FIBXpSzVUsgN0JRMuFCgm1Grbz8XMdN9c
-	 6toVliOTOxU51p+0n/6/K3MpB4YotobskrE8czUqNagYsiwEGQooiNrxrB2I5G8lxdWI/
-	 VjRUEsAkZfBCU5KcpV1XDFCqOzOdEz/I1/xsQmgzxme3VPdYQitxA/C/3aexhdage9vNL
-	 ejTJJ/g+kE2+KvdKsfZRBCGGEWeCulTpOzH4M6u5xBcBCtR1TNqhG9hIToUUp+0Ckinio
-	 qmgJ2w0Fcm2HPIzWN0fSs9Nfsj2r9p909ipVgxNs+XECgDI48UUXl/2ejlRFnMjDcoQ==
+	t=1797223443;
+	b=iD+ijSM7MF8c7qOZaMcrgxnCIKWLXoGQFE5SqdHaTggax9BYkCNqUt62mU83iObWyOBD
+	 LctIJLI4neP7FC00ksJLD6zQCqxwKLNh4pUrhcRuD8+xAtAo/GL9nzJKBbdIU13t3PcGh
+	 8BpB43Addybj4qVbo6KYmpOGphH1LGXvPb/u/4IT13E8Hj/4OWTnTqjoaOUIQf+6kz6uH
+	 vpwNNY3JEwc8O9/UCzmGblBbORxVILeAiVWTtVH9/0vJl7l6gI6hsfhuoz08lCZGuuVt1
+	 BhPZkYBfpRrv1IN8SXnVXYki0d/ItHKAiLk2hRlBrwSSy33OuWW0V+jUHRJYY/1ZoeA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797223340;
-	h=DMARC-Filter:DKIM-Signature:X-AuditID:Date:From:To:Cc:Subject:
-	 Message-ID:References:MIME-Version:Content-Type:Content-Disposition:
-	 In-Reply-To:User-Agent:X-Brightmail-Tracker:X-Brightmail-Tracker:
-	 X-CFilter-Loop;
-	bh=sPL7LyLMjxiUl69I32HjacSd0yVK6zZXa1PQPC0YTu0=;
-	b=SgQX7+mq/XRZWB9wjrmw8Xus0j9VVM01xVtYqt/ssg/H7vEyWVBbFP68l4ycOfbwiHJM
-	 1zncwyi0m8DFoSlL+dUO6o79Aa8Lp+PLBSIzIvCdgDf7e05aedL+HSHUi+pUdnd18JT2b
-	 d6VjzBgqjdZvp4ynWZk02cRthXNMAGHNk1B37CinkA7QBQ0UpslQMkurRtb7ILdCcqlwS
-	 tcNEfuuZiChfrG9LP4FYs9lUHyyaxDzxxpLBr6xyj/8xstFfw941C5+pq2Uk6m1hQWlyZ
-	 ACE85iLHxzCx85nl/Iwj3jT1NPU4wh+mdfIfHwPNj5lf1pcZ+PRdOdVA0XOBpIH9CtQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797223443;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=0UnAjUTz/icWoqUnNr1sP9dUoYFC+Inr23hCb3Kl4/8=;
+	b=qzPgVqw+Li/plqVb4X17mU6LVM9BWHKDIVaeQkILYmDIr4ouppIL0Un2leOek8wPKSuo
+	 5HLpYwUyoQNG9iiFA4qG/RVqkQZ9MtEjbYnEi89aRJsOWe0qaxzQIxDKn7rmfixl562T9
+	 poBCVVOh0twzqLfDKLu0XFcjYiV0GdIa4bIYMDnyYNAbmxeyx+gMOSXEmgx7dGuAZlsoH
+	 Dy8/Y8oep1DYuOul/h2uJsNyDNNHKlFrbqxKlMR+t2bXoMFyQvlPXLXQV2UiDNpKvS7Gz
+	 OqscG9jdZbKlcrilxmoSQ0MDSyfqeCfd8k5PfmC9cy10Tm+52RuBgNQb3UE8lOOu1vw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=sk.com;
-	spf=pass smtp.mailfrom=sk.com;
-	dkim=pass header.d=sk.com header.i=@sk.com header.a=rsa-sha256 header.s=skhy1 header.b=IZQBlPop;
-	arc=none smtp.remote-ip=166.125.252.92
-Received: from invmail4.hynix.com (exvmail4.skhynix.com [166.125.252.92])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 87EB3606A31D
-	for <linux-kernel@vger.kernel.org>; Mon, 14 Dec 2026 04:42:16 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 87EB3606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=sk.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=sk.com
+	dmarc=pass header.from=linaro.org;
+	spf=pass smtp.mailfrom=linaro.org;
+	dkim=pass header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=X7Yc9PHN;
+	arc=none smtp.remote-ip=209.85.215.178
+Received: from mail-pg1-f178.google.com (mail-pg1-f178.google.com [209.85.215.178])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	(No client certificate requested)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B4B82606A31D
+	for <linux-kernel@vger.kernel.org>; Mon, 14 Dec 2026 04:44:02 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B4B82606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linaro.org
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linaro.org
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=sk.com header.i=@sk.com header.a=rsa-sha256 header.s=skhy1 header.b=IZQBlPop
-DKIM-Signature: v=1; a=rsa-sha256; d=sk.com; s=skhy1; c=relaxed/relaxed;
-	q=dns/txt; i=@sk.com; t=1797223328; x=1799815328;
-	h=From:Sender:Reply-To:Subject:Date:Message-ID:To:Cc:MIME-Version:Content-Type:
-	Content-Transfer-Encoding:Content-ID:Content-Description:Resent-Date:Resent-From:
-	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:In-Reply-To:References:List-Id:
-	List-Help:List-Unsubscribe:List-Subscribe:List-Post:List-Owner:List-Archive;
-	bh=sPL7LyLMjxiUl69I32HjacSd0yVK6zZXa1PQPC0YTu0=;
-	b=IZQBlPopA+h4vHN8YFTLlN49vdKbvgjTD8Az8HmnfyQYcOSZgE3MJMKzBp6A7oHm
-	rtvEWAVmsEtTw0w/xJ4VwNiOKnPsO7GzZObKZLmMHpq2AmBPgKcKq0tgUGTm6cGM
-	/MmBd3m6MD85jQ7LIZXiYRYiLKLMcewdQdmZZ09mtYLwdtI7SUanDXVnQAEvvaIn
-	agvDJldGr2V4SRnkd4ANe3pjz7ZYh0MZPB/Mjnng+qBEjb+sYnwvvXrmK6Rw5fZp
-	5cNbfC8ptKv+wtV2gBPwNW7VzfscHsYDjo6WzgkdEmlnVJVe9OwrJUMcwrQwx+vU
-	BU74DPhfEum7Nj9WCSPu/Q==;
-X-AuditID: a67dfc5b-3ebff70000009fae-90-6b1f73a07e09
-Date: Mon, 14 Dec 2026 13:42:07 +0900
-From: Byungchul Park <byungchul@sk.com>
-To: Peter Zijlstra <peterz@infradead.org>
-Cc: mingo@redhat.com, will@kernel.org, boqun@kernel.org, longman@redhat.com,
-	max.byungchul.park@gmail.com, ysk@kzalloc.com, yeoreum.yun@arm.com,
-	kernel_team@skhynix.com, linux-kernel@vger.kernel.org
-Subject: Re: [PATCH] locking/lockdep: prevent various lockdep assertions when
- lockdep_off()'ed
-Message-ID: <20261214044207.GA7774@system.software.com>
-References: <20261210042209.61301-1-byungchul@sk.com>
- <20261210083306.GF2668564@noisy.programming.kicks-ass.net>
+	dkim=pass (2048-bit key) header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=X7Yc9PHN
+Received: by mail-pg1-f178.google.com with SMTP id 41be03b00d2f7-ce1b8d16c31so350851a12.1
+        for <linux-kernel@vger.kernel.org>; Sun, 13 Dec 2026 20:44:02 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=linaro.org; s=google; t=1797223442; x=1797828242; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=0UnAjUTz/icWoqUnNr1sP9dUoYFC+Inr23hCb3Kl4/8=;
+        b=X7Yc9PHNmevgwUminHPsidUnxX4B4GyzYxUctNEJ6EhVcTUiM2JHTYQ7KNhEoDygQG
+         gSVkJBlRneUU4XFZnc4zYCU8tgqCtxpM6jPCZ5c2xtfErMDUT1bNvweffTmaDO9tosYQ
+         TqVO9G7NSiAJgqCcEFcZ4eH5GUKlxftsjjMUTNHzdxWtfQqp17fy0It4mY38a6qAcMVn
+         8BZV5KZSsey0Q4WlxWrA0SGRo+RMpbsesnatdL/XMxwpHMRkgHLJNFnKQXOoEPotfw8l
+         8H0pDAz5fh/Bgkm5kli9TW3MQ28EJ4YOq1x1GeHugWrRp1/EJohSJ+cFytQakGKgIdwF
+         TC2Q==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797223442; x=1797828242;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=0UnAjUTz/icWoqUnNr1sP9dUoYFC+Inr23hCb3Kl4/8=;
+        b=RWvHGT5imt+SDYXNV2K0cyGw4J0BiDUD6Fk05ZtQf8luN8Uxtl8/RlNE4kbgOwQ2ci
+         48QRE/oK2ZGKCnV41Vxiw9MH8g+ZDUeFbEhtNT+s1PtPHswgPnzNqQH5A2Skt4Ya2uyw
+         YQEIc4ietcpa1yV+QQw/SYt06bR78+Uhksf4X0DAPBqmltDdnBTqv2Lur2Q+ROBqSOqu
+         G7O9IY3eUPpsFn9cjWhwdyAWVYz7M258J3Yqj0otxmGJGw+uGpfa40sWjE+MsMyiE1LY
+         wJj7JhUEzAoPSCTyOPONfKmtNSqvHPipliCJJDjDS+kRO749wSI2/Y/Gn0m4+6adFvD9
+         k7lg==
+X-Forwarded-Encrypted: i=1; AL+hErGo63k/K5h3XGB9GytnBws+GDpwEG/sBLCiSL0QR2Sw+SAhXzFXyAfEhK8PDrkWKS1Q5XsGIGJAH5DOtvw=@vger.kernel.org
+X-Gm-Message-State: APuU4Z/UMNRsj1YNSN0lSzNIyKpZghgYp6YPHhFfDeTi6y16jS1orLRc
+	tH8ozbM0yYjMGusXqky81JpIqToGXXh1ZX0YFDUq7vCKiBNUmysaghNiBwzz/tnEBbDASjCRNhc
+	irrn+3AY=
+X-Gm-Gg: AZFdTZe6+4Lvg6C4oO1nm+IIWG5HvtmMRbbLW5GsUuqmu9sbo4d5HZhEoitD/k/g1fi
+	B3FKc3KbGttw0oLgZf64OaGcfZ+vKFQG5VUErO2/SB4atKyuAPWq8attgxGH4VuxD1CNoT1v4yL
+	raELqdx2ArT95oZMJ0oRhSHsmpqRhf2ZmjN75xTMlgFFAf/6bzKCTJUbwrHeBRcBzeE17Q81gLL
+	OFbEJwIFgULrUGgo1Fc/Xu8QoJtDacECBxaQ2m61FWHU3Z539k19Qw8cX1FMhEMCBb3RI7DHjFU
+	jqf0ZBoPKXw+6rJRQ2B2IXTV53pb03JL/PP8UbOByMuBDg8eiitLLaH2oji5EToAp260MCP7U2S
+	0MiXdg52L6EfLAVhM7m8nZuftBii8pVbfWdUkHj9wtmXqPkTC3RFqd9k2Bx/LnzNbfUkWQ7oFry
+	1A+96oo6X6+PFtrf5/Z/KtccJaN6Hc5x6P72YzW4ZMpHUd1M6xGiJ9/yTpgCcnWRiMbgj/k1K+y
+	7yy6R7rgQql4qhYVrcH19w8q1p3vizdHa1bGm86s7Qew9/NYUKlPEOcoHbNfGL35ufaSC3sUb3D
+	nebh/c9MIuBAU/mu7tDxqE1eOdIIUA==
+X-Received: by 2002:a05:6a21:e113:b0:425:b22e:f0ce with SMTP id adf61e73a8af0-425b22ef775mr499131637.32.1797223441849;
+        Sun, 13 Dec 2026 20:44:01 -0800 (PST)
+Received: from localhost ([122.172.83.31])
+        by smtp.gmail.com with ESMTPSA id 41be03b00d2f7-ce1bbbcda97sm2186571a12.10.2026.12.13.20.44.00
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Sun, 13 Dec 2026 20:44:01 -0800 (PST)
+From: Viresh Kumar <viresh.kumar@linaro.org>
+To: Damien Le Moal <dlemoal@kernel.org>,
+	Niklas Cassel <cassel@kernel.org>
+Cc: Viresh Kumar <viresh.kumar@linaro.org>,
+	linux-ide@vger.kernel.org,
+	linux-kernel@vger.kernel.org
+Subject: [PATCH V2] MAINTAINERS: Drop entry for pata_arasan_cf
+Date: Mon, 14 Dec 2026 10:13:56 +0530
+Message-ID: <31c43a37e5ad6a9cc0544c4c60c2d478a883d363.1797223386.git.viresh.kumar@linaro.org>
+X-Mailer: git-send-email 2.53.0
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -65,50 +97,44 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261210083306.GF2668564@noisy.programming.kicks-ass.net>
-User-Agent: Mutt/1.9.4 (2018-02-28)
-X-Brightmail-Tracker: H4sIAAAAAAAAA+NgFnrOLMWRmVeSWpSXmKPExsXC9ZZnoe6CYvlsg43PRSxWbNzJaHF51xw2
-	i9PHTrBYXJjYy2px6cACJovjvQeYLFrumFrM/WJo8WX1KjYHTo8189YweuycdZfdY/MKLY9N
-	qzrZPBb+fsHs8X7fVTaPz5vkAtijuGxSUnMyy1KL9O0SuDL+LDrHUvCfreLE7a3MDYy3WLsY
-	OTkkBEwkJlzeygxjf5y6nAnEZhFQlTi1qo8NxGYTUJe4ceMnWI2IgKbEyrb7YHFmgVOMEjtm
-	14LYwgIJEi83HgKr4RUwlzjetJsFxBYSKJI4vPIgE0RcUOLkzCcsEL1aEjf+vQSKcwDZ0hLL
-	/3GAhDkF3CV23F3OCGKLCihLHNh2HKiEC+i0A2wSq94+ZoS4U1Li4IobLBMYBWYhGTsLydhZ
-	CGMXMDKvYhTKzCvLTczMMdHLqMzLrNBLzs/dxAgM/mW1f6J3MH66EHyIUYCDUYmH90S/XLYQ
-	a2JZcWXuIUYJDmYlEd5tYvLZQrwpiZVVqUX58UWlOanFhxilOViUxHmNvpWnCAmkJ5akZqem
-	FqQWwWSZODilGhgrWKf+X9fSubPHaoJI95XNdziVkowX/K+7m2gvbV1idWXNBL6fqsvN2Wpa
-	LbMuGK34tfv7iUTXay4NNWlGTzXNTQpT3s4UXvXeR3TaQ+fQcyUrEn0WXbRpyL+8ZA/DiruC
-	um9lZWMkQtcZ7Ko5OXduhy7ngqU6J2IefJ6+adINe94j9z7+4bypxFKckWioxVxUnAgA+6tu
-	NHoCAAA=
-X-Brightmail-Tracker: H4sIAAAAAAAAA+NgFjrHLMWRmVeSWpSXmKPExsXC5WfdrLugWD7bYPtzVosVG3cyWhyee5LV
-	4vKuOWwWp4+dYLG4MLGX1eLSgQVMFsd7DzBZtNwxtZj7xdDiy+pVbA5cHmvmrWH02DnrLrvH
-	5hVaHptWdbJ5LPz9gtnj/b6rbB6LX3xg8vi8SS6AI4rLJiU1J7MstUjfLoEr48+icywF/9kq
-	TtzeytzAeIu1i5GTQ0LAROLj1OVMIDaLgKrEqVV9bCA2m4C6xI0bP5lBbBEBTYmVbffB4swC
-	pxgldsyuBbGFBRIkXm48BFbDK2AucbxpNwuILSRQJHF45UEmiLigxMmZT1ggerUkbvx7CRTn
-	ALKlJZb/4wAJcwq4S+y4u5wRxBYVUJY4sO040wRG3llIumch6Z6F0L2AkXkVo0hmXlluYmaO
-	qV5xdkZlXmaFXnJ+7iZGYCgvq/0zcQfjl8vuhxgFOBiVeHgd/ESzhVgTy4orcw8xSnAwK4nw
-	bhOTzxbiTUmsrEotyo8vKs1JLT7EKM3BoiTOO6f0X5aQQHpiSWp2ampBahFMlomDU6qBcbXU
-	crYHbgea42/57GXPX7pluf475UV9MdPfbykq3s+2PTr57evHXbcjSlScHjxeGyYt/yJm0pe1
-	W/y4HU9E7LFZ1LZ77s8itcmxbCck+mfJyk3Vr0mwlk0/yvvtWpTyP1EnEw+5s1n23wU9XhQd
-	EXfy5I6psTLhuZvaduFAYPohrSN6vyttlViKMxINtZiLihMBCpdW22ECAAA=
-X-CFilter-Loop: Reflected
+Content-Transfer-Encoding: 8bit
 
-On Thu, Dec 10, 2026 at 09:33:06AM +0100, Peter Zijlstra wrote:
-> On Thu, Dec 10, 2026 at 01:22:09PM +0900, Byungchul Park wrote:
-> > lockdep provides APIs for assertion only if lockdep is enabled at the
-> > moment asserting to avoid unnecessary confusion, using the following
-> > condition, debug_locks && !this_cpu_read(lockdep_recursion).
-> >
-> > However, lockdep_{off,on}() are also used for disabling and enabling
-> > lockdep for a simular purpose.  Add !lockdep_recursing(current) that is
-> > updated by lockdep_{off,on}() to the condition so that the assertions
-> > are aware of !__lockdep_enabled if lockdep_off()'ed.
-> 
-> Where is this a problem? Basically every instance of lockdep_off() is a
-> horrible hack. We should not legitimize them.
+I no longer have access to the hardware or time to maintain this
+driver. Drop the entry for pata_arasan_cf.
 
-I found some cases that cause problems.  However, I understand what you
-mean.  I won't legitimize them.  Thanks.
+Signed-off-by: Viresh Kumar <viresh.kumar@linaro.org>
+---
+V2: Drop the entry itself and add .h to libata.
 
-	Byungchul
+ MAINTAINERS | 8 +-------
+ 1 file changed, 1 insertion(+), 7 deletions(-)
+
+diff --git a/MAINTAINERS b/MAINTAINERS
+index 93abbb315065..6ac0e8c9b935 100644
+--- a/MAINTAINERS
++++ b/MAINTAINERS
+@@ -15215,13 +15215,6 @@ Q:	http://patchwork.linuxtv.org/project/linux-media/list/
+ T:	git git://linuxtv.org/mkrufky/tuners.git
+ F:	drivers/media/dvb-frontends/lgdt3305.*
+ 
+-LIBATA PATA ARASAN COMPACT FLASH CONTROLLER
+-M:	Viresh Kumar <vireshk@kernel.org>
+-L:	linux-ide@vger.kernel.org
+-S:	Maintained
+-F:	drivers/ata/pata_arasan_cf.c
+-F:	include/linux/pata_arasan_cf_data.h
+-
+ LIBATA PATA FARADAY FTIDE010 AND GEMINI SATA BRIDGE DRIVERS
+ M:	Linus Walleij <linusw@kernel.org>
+ L:	linux-ide@vger.kernel.org
+@@ -15255,6 +15248,7 @@ F:	Documentation/devicetree/bindings/ata/
+ F:	drivers/ata/
+ F:	include/linux/ata.h
+ F:	include/linux/libata.h
++F:	include/linux/pata_arasan_cf_data.h
+ 
+ LIBETH COMMON ETHERNET LIBRARY
+ M:	Alexander Lobakin <aleksander.lobakin@intel.com>
+-- 
+2.53.0
+
