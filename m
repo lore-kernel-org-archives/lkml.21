@@ -1,75 +1,81 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.199
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.222.178
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797268763;
-	b=3N378NlXerMxbkbDco9zR/DTmiLSxlnGauN8HDiuBZbrSfPn+ELjufLD0KrYzZ4RESDR
-	 Xk/xhaD3551Nszx+ZNTP2c5CJupi4mH/ROfccbuEJBu1Dceeqe5JWhftiIVPgs6O0b+Qf
-	 18wQZRQVecqFephfAujDhU+hdV663cigiYFsuNNstwwJT9O/LvZ5/u1JTTA5g2kMPhl3S
-	 8NIgllUnid+Y2fDDX2pA6HeUT6gWy9s84RXjTqmhx8NI4pEr/qVAxduVfDiGn4DpcKfWV
-	 /pqbGIy7SOPQk9TgAIhFAM0dreU5y9s8hi3g2IBcVsxJrC8or6BhQUUHbQcAZTFfBTQ==
+	t=1797268794;
+	b=ay7EigUHlAAmPiB6EPRzO3Or86lPzEcKdVY1rFFdgj3U+D2U78u9oY8jy8LgJAELp8UH
+	 M5Zl/CtPN0FXHr2uk8SpJZFqC85ROcLGNWUEVzF6rpK+RIe7KvJcQeuWBf9wPklz0Bq7N
+	 xKyzF8hyZ9rpxcx+X7Ss1rMd2hijW9PDEwBBOdEyCeNoXepvz1g3yQri3VLn+RWJuZiCI
+	 +4v1NeTByjT3QyCKu3Cq3tYCJqiFT/9oYUY61041FEddZVtgdFwtoZztPIAzTudRm9LPx
+	 XrfkhofYMyT4O6mN+XpxZQN9Q1QohYcJ6Yn78098/Sj4UWpeO+kPW33RiLcUgwrX0tQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797268763;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Received:Date:In-Reply-To:
-	 Mime-Version:References:X-Mailer:Message-ID:Subject:From:To:Cc:
-	 Content-Type;
-	bh=EgD4zXt7QUWnrUGaXd5e6dK1dbcrPB0MFWUnSyQQoig=;
-	b=tdGCwWQFYezv0P+MyiBeJMW1nRdsksc75V34M/VieL6oYZywu14dTs254YIA5vtF48oN
-	 HCV5yXyZHGBOH3d7yMrP0Idpzzl/x5jo/8iI3de/7MJ8F/TlzN3xUG5eDk9aZHMNrlV/g
-	 b9P1BrlEdiUG2M6tJN3h7mK5qYoIfVYK41yRhrJ6m8FpVxp0yDPJYcHJuuC63G7XssJRB
-	 X9vAmsfxrGIU8Sa5YpGa6dAmQOdXZtJG82Aq2t7jq8UElUaNJgfJx56BI2nld+Yln6KwL
-	 vH0X9VBSjWzpuwF3XdLn5LfL3xz5OqjgLC7qXSLCXfQAhbiSo3BK3UmHE6hOGpDKXFw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797268794;
+	h=DMARC-Filter:Received:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
+	 Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=HfBTC7JrX0EBehEh0vmO9aHRH6M7pgBHATua6EhZMaI=;
+	b=i+qj2sBEQ63VvwjnaDDoOq4ZwLjoPg4EvNfcgw0ri6npM08JamXB3q/amR1E2zuR3WBT
+	 odiE1ZfDgDFN/6Sj2MDwWRzcyBqNpg7o/Q0bvFj8vq4+YCYm1+LD2jIxBKx9nAAQB+UOL
+	 qyjOnyY3pBfsmPIfQD+DbSvJzhkbN18sIXerEMinrJ80ajdPJfhTnpNg2On4GK2E7minA
+	 quwtsmitee3Ld/00UZDmOM7jZU8xG0AlgkdtnXQp15llXhNCfgVOc6rxpJq3r5nXgTgjG
+	 ZxKMkrHpPrxqRDR6hT+HC4/jj/1OSMimQPY0u5j4R6PTsI7GJJ/LRbEixlOMj2mvVXw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=google.com;
-	spf=pass smtp.mailfrom=flex--irogers.bounces.google.com;
-	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=oYrlLC+a;
-	arc=none smtp.remote-ip=74.125.82.199
-Received: from mail-dy1-f199.google.com (mail-dy1-f199.google.com [74.125.82.199])
+	dmarc=none header.from=telaak.dev;
+	spf=pass smtp.mailfrom=gmail.com;
+	arc=none smtp.remote-ip=209.85.222.178
+Received: from mail-qk1-f178.google.com (mail-qk1-f178.google.com [209.85.222.178])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6CCB260A3816
-	for <linux-kernel@vger.kernel.org>; Mon, 14 Dec 2026 17:19:23 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6CCB260A3816
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=flex--irogers.bounces.google.com
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=oYrlLC+a
-Received: by mail-dy1-f199.google.com with SMTP id 5a478bee46e88-33c35f5ca6cso5899099eec.1
-        for <linux-kernel@vger.kernel.org>; Mon, 14 Dec 2026 09:19:23 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=google.com; s=20260707; t=1797268762; x=1797873562; darn=vger.kernel.org;
-        h=content-type:cc:to:from:subject:message-id:references:mime-version
-         :in-reply-to:date:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=EgD4zXt7QUWnrUGaXd5e6dK1dbcrPB0MFWUnSyQQoig=;
-        b=oYrlLC+aryRukXTgFAWDHrdC5BfYrNgOl+2B87HwkkBM5Wz3/Wn2qS3bFXMFVtmwqg
-         4fEzFfjYzzvpms2kcevA9akZ2Gr8I9ZrQfbLiSvxi9agbbJSkukbga6kCfAlnnH+aw34
-         Z7DpfYFfq7ZtllfxetPGVCfHqW2k5PbAKnb33g+zzjWOyQlc3s2tgY65GmXxJ2ObuQAh
-         jBFLvuPurrH4astaBQAFe2RXBtU+hBqCKYwPDyjQnHIFlQ56RBHXN+KEurtXnuUNQ+OR
-         xEIxKp15Sxs271sIyCP8EGlxUC/q/eQst8R8edpxlLx6acZWf0xuYL4o+h+QI53zu64l
-         2yBg==
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4466E606A329
+	for <linux-kernel@vger.kernel.org>; Mon, 14 Dec 2026 17:19:54 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4466E606A329
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=telaak.dev
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+Received: by mail-qk1-f178.google.com with SMTP id af79cd13be357-94c96db5e9aso119545485a.3
+        for <linux-kernel@vger.kernel.org>; Mon, 14 Dec 2026 09:19:54 -0800 (PST)
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797268762; x=1797873562;
-        h=content-type:cc:to:from:subject:message-id:references:mime-version
-         :in-reply-to:date:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=EgD4zXt7QUWnrUGaXd5e6dK1dbcrPB0MFWUnSyQQoig=;
-        b=0WQQq7n46JTqDN7xLM7cSfn2MkfIDXTRUBgVQfN6/dkXjjSb+J6+8xRozCI0xKc1xr
-         +RhW3Jd6tHOR9763AcfPSR4QvSSAkmuZ84/5LWTinM0emB7Vxxv+kRWnrSnk4+9ft+Tk
-         TWzR14+jOSRZTp9J5fhxbnm0qYxXfBxPtAl1YlgJsDVa+9HHAYpWrDT6KwA71gAnYp93
-         EF/6BB35oUA7i3Gmj32LBFAlYA6QDW1sogSfwt/GqGHza4do/PhD7j29VwG5eLTnX3tc
-         yb8B0vyuDKaWMCGrhPYi9w01NKgTwYf62UqrpQ4byD9IIvRDfn/AwkvJhxrw7dOkHs+F
-         PCGg==
-X-Forwarded-Encrypted: i=1; AL+hErEdBTUvCCX961Oy8+Ke+jSo4VcwFvIhf1xY6B+C7ZDGyYdDQPYXEzIZWaOdWP2G3TD0JNfzwAsPzkmuEIg=@vger.kernel.org
-X-Gm-Message-State: AB4q+uGt4WhkggkTjokSutX+CjdPbJtaG/bmILW6czPVwzlDNYFgUZwc
-	XJAppeCGX3yMtnMFw4OES6SG1SzkfO3cjWOvCBL4au3324VMgY0ewwDlfWmo0qqffj+EoKCk7gg
-	do/Dar6J/Zg==
-X-Received: from dyq13-n1.prod.google.com ([2002:a05:693c:a78d:10b0:38a:e73:b79a])
- (user=irogers job=prod-delivery.src-stubby-dispatcher) by 2002:a05:7301:5792:b0:36e:b3e6:ebe7
- with SMTP id 5a478bee46e88-389f643c1b9mr10089493eec.26.1797268762233; Mon, 14
- Dec 2026 09:19:22 -0800 (PST)
-Date: Mon, 14 Dec 2026 09:18:43 -0800
-In-Reply-To: <20261214171845.152676-1-irogers@google.com>
+        d=1e100.net; s=20260707; t=1797268793; x=1797873593;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=HfBTC7JrX0EBehEh0vmO9aHRH6M7pgBHATua6EhZMaI=;
+        b=f4jjJdDi0z9ZxoNwCekBgin+8D/lPaOdsHxIbLXTRQLkZ+9HPKjtQ1y+//VhztjTXn
+         ekYFBrROJcubVLR39bQNgVcE9LrsWjgHJ9jZF+WjPjEB7sgIU/2oc43+6jR/hXvEP1JG
+         iqRROY8/qAabGpHz2NFqr+4x4Q12C0BxVRfom0kHYtT5j4b/bxCkJat7mkcMT5FkN5iA
+         ouvUXU9G34NjOXxfonqRxRdGqkD/LZkG1KW6WEOMoe2FulLLMfjSI8vUHeHBGzwBUZqt
+         JvNcmwnFM84Crw2etZyeYu5nLdeT9WkBhXXvQlDOmlOApZl5Cu3z7n8r5se2ETPgsqq0
+         MrWQ==
+X-Forwarded-Encrypted: i=1; AL+hErE7WH1Ajp/g5FKBFCMHSP8bMqA8a9/0Px5d6XiH1dOg+/6KAW9zS16IkwD778BG3K0x+naxTUpEdp/GHhk=@vger.kernel.org
+X-Gm-Message-State: APuU4Z9knjTcEjwE+2/Bl5lhoMcR3GvktHcitNp3uTi6WphWphZKPPLs
+	zGt6ni7zkGVyJviVFW/tnIpRkuC2c+GziLtvo2pHK+zmUoTd55pjD7wZzGO1j0ki
+X-Gm-Gg: AZFdTZcWsAXvlJ8PoM2pnY85f6T6im6QSax7q122Dlu7EOGb1/O/i7Za3fuGd5stdkF
+	/fZZHelvW8OJucgbqSNyK2f1kD/6kedXsGoP3pU7vVHtB89BEbdIHbHZNAR41Xj/Dat6kHZraWI
+	JS+sE8OVBN+TryieB7JLJeKuVpeerOVdfOvpl2gVZbvlZqZQb/plcm76TXsj+9NihqGQvsFTrDN
+	bPXSsLSucppQVpRysISz9gzOyouzr8IWgROJ7THIW+ZJPFBpEy2bhWqBSY30Fyr8j2h4eB6b0pc
+	Sxj5QiYAgOI2JVdAF6hPs7Hb73VsOa6pOkAf/Paz7gujWR0wIqUBm1fwK4JUa/uckOjCruvOl7b
+	wbMZnDPUCAWkol74GmgYV3cxvELutGdfB5WfAyvOkdh7JZZTog6kNWJ9rHtgM9MgF1EnwnVKx6P
+	tTRqZenmsts46xeYSOhB3ogoGhy6iZoN5zjn1ROK/Yv0+P5gFsNxIBhNO82fklI9+nC7dLDIWKQ
+	DOLfGQn1q9TsmIcJ4DnsFhNTdQr3WgxdK7LmQbgXXYhcBRctZZ9fZPG0gtA/I1IuKtM4WpWSOU4
+	XZaP2GJP/+78HeepGgfkcv/f9P+J+FSizvxBzouP4wM9cmf+rH4jzT/2GbTFKhAaeDIt46WGO7K
+	QHDLfYLd0I7curJi9XEx3jb+fMxIiwvFKFUJIg+4uM1GoHaWWDuWu
+X-Received: by 2002:a05:620a:414d:b0:949:5c1d:c9ea with SMTP id af79cd13be357-94afdeded8emr1389941985a.71.1797268792994;
+        Mon, 14 Dec 2026 09:19:52 -0800 (PST)
+Received: from localhost.localdomain ([71.68.170.161])
+        by smtp.gmail.com with ESMTPSA id af79cd13be357-94c27327115sm447731885a.24.2026.12.14.09.19.52
+        (version=TLS1_3 cipher=TLS_CHACHA20_POLY1305_SHA256 bits=256/256);
+        Mon, 14 Dec 2026 09:19:52 -0800 (PST)
+From: Joseph Telaak <joseph@telaak.dev>
+To: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
+Cc: Andy Shevchenko <andriy.shevchenko@linux.intel.com>,
+	Jiri Slaby <jirislaby@kernel.org>,
+	linux-kernel@vger.kernel.org,
+	linux-serial@vger.kernel.org
+Subject: Re: [PATCH] serial: 8250: Check THRE in the LSR on polled ports
+Date: Mon, 14 Dec 2026 12:19:51 -0500
+Message-ID: <20261214171951.84166-1-joseph@telaak.dev>
+X-Mailer: git-send-email 2.50.1
+In-Reply-To: <2026121420-ice-parcel-6020@gregkh>
+References: <20261211-serial-8250-polled-thre-v1-1-4ec23e18149f@telaak.dev> <ax0FbCZrYomZaZlt@ashevche-desk.local> <20261213212818.21672-1-joseph@telaak.dev> <ax-ygBnSd5hm7Uy9@ashevche-desk.local> <20261214093152.59086-1-joseph@telaak.dev> <2026121420-ice-parcel-6020@gregkh>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -78,156 +84,17 @@ List-Subscribe: <mailto:linux-kernel+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
-Mime-Version: 1.0
-References: <20261214171845.152676-1-irogers@google.com>
-X-Mailer: git-send-email 2.56.1.987.g2ec0ab4260-goog
-Message-ID: <20261214171845.152676-15-irogers@google.com>
-Subject: [PATCH v3 14/16] perf test: Make the CPUID matching test architecture independent
-From: Ian Rogers <irogers@google.com>
-To: Peter Zijlstra <peterz@infradead.org>, Ingo Molnar <mingo@redhat.com>, 
-	Arnaldo Carvalho de Melo <acme@kernel.org>, Namhyung Kim <namhyung@kernel.org>, Jiri Olsa <jolsa@kernel.org>, 
-	Ian Rogers <irogers@google.com>, Adrian Hunter <adrian.hunter@intel.com>, 
-	James Clark <james.clark@linaro.org>
-Cc: John Garry <john.garry@linux.dev>, Leo Yan <leo.yan@arm.com>, 
-	linux-perf-users@vger.kernel.org, linux-kernel@vger.kernel.org
-Content-Type: text/plain; charset="UTF-8"
+MIME-Version: 1.0
+Content-Transfer-Encoding: 8bit
 
-The arm64 CPUID matching test called strcmp_cpuid_str(), whose arm64
-MIDR comparison was only built for arm64. Now that strcmp_cpuid_str()
-is given the ELF machine of the CPUIDs and all of its comparisons are
-in util/header.c, the test can run on every architecture.
+On Mon, Dec 14, 2026 at 05:53:37PM +0100, Greg Kroah-Hartman wrote:
+> You can't hang platform devices off of a pci device, sorry.  Please fix
+> the firmware to be sane.
 
-Move the test from arch/arm64/tests to tests, as a "CPUID matching"
-suite with an "arm64 MIDR" test case. Include "dwarf-regs.h" so
-EM_AARCH64 and EM_RISCV are defined on older <elf.h> headers.
+Got it. This is a weird embedded box and the vendor firmware doesn't
+describe anything hanging off the UARTs, so I put them in DT and that's
+why they're polled. I'll go about it a different way. Please drop this
+patch.
 
-Signed-off-by: Ian Rogers <irogers@google.com>
----
- tools/perf/arch/arm64/include/arch-tests.h    |  1 -
- tools/perf/arch/arm64/tests/Build             |  1 -
- tools/perf/arch/arm64/tests/arch-tests.c      |  4 ----
- tools/perf/tests/Build                        |  1 +
- tools/perf/tests/builtin-test.c               |  1 +
- .../perf/{arch/arm64 => }/tests/cpuid-match.c | 20 ++++++++++++++-----
- tools/perf/tests/tests.h                      |  1 +
- 7 files changed, 18 insertions(+), 11 deletions(-)
- rename tools/perf/{arch/arm64 => }/tests/cpuid-match.c (73%)
-
-diff --git a/tools/perf/arch/arm64/include/arch-tests.h b/tools/perf/arch/arm64/include/arch-tests.h
-index 474d7cf5afbd..2b3834a5ddbb 100644
---- a/tools/perf/arch/arm64/include/arch-tests.h
-+++ b/tools/perf/arch/arm64/include/arch-tests.h
-@@ -4,7 +4,6 @@
- 
- struct test_suite;
- 
--int test__cpuid_match(struct test_suite *test, int subtest);
- extern struct test_suite *arch_tests[];
- 
- #endif
-diff --git a/tools/perf/arch/arm64/tests/Build b/tools/perf/arch/arm64/tests/Build
-index d44c9de92d42..bd15c6bbc1b2 100644
---- a/tools/perf/arch/arm64/tests/Build
-+++ b/tools/perf/arch/arm64/tests/Build
-@@ -2,4 +2,3 @@ perf-test-y += regs_load.o
- perf-test-$(CONFIG_DWARF_UNWIND) += dwarf-unwind.o
- 
- perf-test-y += arch-tests.o
--perf-test-y += cpuid-match.o
-diff --git a/tools/perf/arch/arm64/tests/arch-tests.c b/tools/perf/arch/arm64/tests/arch-tests.c
-index 74932e72c727..ad16b4f8f63e 100644
---- a/tools/perf/arch/arm64/tests/arch-tests.c
-+++ b/tools/perf/arch/arm64/tests/arch-tests.c
-@@ -3,13 +3,9 @@
- #include "tests/tests.h"
- #include "arch-tests.h"
- 
--
--DEFINE_SUITE("arm64 CPUID matching", cpuid_match);
--
- struct test_suite *arch_tests[] = {
- #ifdef HAVE_DWARF_UNWIND_SUPPORT
- 	&suite__dwarf_unwind,
- #endif
--	&suite__cpuid_match,
- 	NULL,
- };
-diff --git a/tools/perf/tests/Build b/tools/perf/tests/Build
-index ce36ee23a5e9..4bf4468084df 100644
---- a/tools/perf/tests/Build
-+++ b/tools/perf/tests/Build
-@@ -46,6 +46,7 @@ perf-test-y += stat.o
- perf-test-y += event_update.o
- perf-test-y += event-times.o
- perf-test-y += expr.o
-+perf-test-y += cpuid-match.o
- perf-test-y += backward-ring-buffer.o
- perf-test-y += sdt.o
- perf-test-y += is_printable_array.o
-diff --git a/tools/perf/tests/builtin-test.c b/tools/perf/tests/builtin-test.c
-index 26e608167d9f..7ee3f44d97d5 100644
---- a/tools/perf/tests/builtin-test.c
-+++ b/tools/perf/tests/builtin-test.c
-@@ -195,6 +195,7 @@ static struct test_suite *generic_tests[] = {
- 	&suite__subcmd_help,
- 	&suite__kallsyms_split,
- 	&suite__namespaces,
-+	&suite__cpuid_match,
- 	NULL,
- };
- 
-diff --git a/tools/perf/arch/arm64/tests/cpuid-match.c b/tools/perf/tests/cpuid-match.c
-similarity index 73%
-rename from tools/perf/arch/arm64/tests/cpuid-match.c
-rename to tools/perf/tests/cpuid-match.c
-index b073ac33ea9b..68c9058e5768 100644
---- a/tools/perf/arch/arm64/tests/cpuid-match.c
-+++ b/tools/perf/tests/cpuid-match.c
-@@ -1,13 +1,13 @@
- // SPDX-License-Identifier: GPL-2.0
- #include <linux/compiler.h>
--#include <elf.h>
-+#include <stddef.h>
- 
--#include "arch-tests.h"
--#include "tests/tests.h"
-+#include "dwarf-regs.h"
-+#include "tests.h"
- #include "util/header.h"
- 
--int test__cpuid_match(struct test_suite *test __maybe_unused,
--			     int subtest __maybe_unused)
-+static int test__cpuid_match_arm64(struct test_suite *test __maybe_unused,
-+				   int subtest __maybe_unused)
- {
- 	/* midr with no leading zeros matches */
- 	if (strcmp_cpuid_str(EM_AARCH64, "0x410fd0c0", "0x00000000410fd0c0"))
-@@ -36,3 +36,13 @@ int test__cpuid_match(struct test_suite *test __maybe_unused,
- 
- 	return 0;
- }
-+
-+static struct test_case tests__cpuid_match[] = {
-+	TEST_CASE("arm64 MIDR", cpuid_match_arm64),
-+	{ .name = NULL, }
-+};
-+
-+struct test_suite suite__cpuid_match = {
-+	.desc = "CPUID matching",
-+	.test_cases = tests__cpuid_match,
-+};
-diff --git a/tools/perf/tests/tests.h b/tools/perf/tests/tests.h
-index 1cef7de18183..9818583138a5 100644
---- a/tools/perf/tests/tests.h
-+++ b/tools/perf/tests/tests.h
-@@ -208,6 +208,7 @@ DECLARE_SUITE(uncore_event_sorting);
- DECLARE_SUITE(subcmd_help);
- DECLARE_SUITE(kallsyms_split);
- DECLARE_SUITE(namespaces);
-+DECLARE_SUITE(cpuid_match);
- 
- /*
-  * PowerPC and S390 do not support creation of instruction breakpoints using the
--- 
-2.56.1.987.g2ec0ab4260-goog
-
+--
+Joseph
