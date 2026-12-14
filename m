@@ -1,74 +1,49 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.246.84.56
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=217.140.110.172
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797248808;
-	b=TTrpd/iDb5cjTWjFxwU4euRvhg3z/pukrelUvSni+089qJYxySF6VFpEC/FH8hKiUcHT
-	 qEmQu0kC2JCHBxjBW4+3pI49rjFSwlWhA7o/K6PUJHCtkUUf5QJv6ydjh+sGThRzaBJYb
-	 CDWKj8RDKMrHTUTGuPha7W5gjFgP+dI+E8MbpJkkNveRysFv9id1Jgr13pOsJx61XVJ5c
-	 xnbtfkARuhbEW2fVuchbBHQzQKLav85KYydo3awecb3c6tZiwb538AjJexzv9nB7rC495
-	 Zwxvxyo3xPB27utuM4WXZvCbsaS8SzM0FMxPhK7o2oGLwCMnUQ4ovGXJxXbLTyUAnAA==
+	t=1797248811;
+	b=vxl1u68U141eKsd1uz91hCZXyIkef2a0FPwW95mIx9DFoDxP0/kaaeP/tjtxUOcocVbk
+	 FcVeRwcGxMKAu68+D3SqEqN3sCwB6FLyrvoFnUQHac5pjq+zP2PeNUP0q7Sk3tLrR+44D
+	 8Own9ub7sm1IMYrZqA+D1YZ7on8P1YnFvDjmooZX7TWle2OuJjvGau1QIOevAgxxk+yxU
+	 IxHpVKb64AJPt3jg6wb+rEZpg2XcWS1gSEqx8439umiIFBY2oU1BOUA83eZZsS/MkDv9g
+	 bzFqVq9rnq330uTyJaLkRxNG1OtnNdzL0xcdIdxaJCkWOHFMgFytC20DVmFRUUORCcA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797248808;
-	h=DMARC-Filter:Received:Received:Received:DKIM-Signature:Message-ID:
-	 Subject:From:To:Cc:Date:In-Reply-To:References:Content-Type:
-	 Content-Transfer-Encoding:User-Agent:MIME-Version:
-	 X-Last-TLS-Session-Version;
-	bh=9G15lowTa1/bKSELQtAE5llKf1iRs+7nHu3qTl/XYqg=;
-	b=UpqFBUOtPhbJ9rMc78gRlH9eO/N7NY8ejGns21EOcQ6Y1p7r7xa8aNbFO0cTC7xoPxL/
-	 brQ+Oxpo8b2gZQKujJzFo2zTl+0jnIwrZx0LkryxxL0vci+wWGybmYeYdzs846YCjSLtU
-	 Uw/RCmxwiwbVLRa8whgBO/Tf+zg1yLGyDbUQjI4Tp8t+0D9cNTzLe4t91/7yN8EuuEJY8
-	 +heQ+FahDDQKAE/9DrMWfjKmobNgvlIamk5dW2NPWeLQSNeUZn6Gswx0LyjDhMPuTU3JM
-	 emQw8lW51hUWdtDGNOUuEj5mDeKH6j6dVyzWsTIPrVaUqcDaKIis9FRiJhXnp6hqjLA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797248811;
+	h=DMARC-Filter:Received:Received:DKIM-Signature:Message-ID:Date:
+	 MIME-Version:User-Agent:Subject:To:Cc:References:Content-Language:
+	 From:In-Reply-To:Content-Type:Content-Transfer-Encoding;
+	bh=u97WDT6g5wmK7VK4B7UdQS+EMs9JimP4xZq8VOuInHA=;
+	b=pmvcc1Vk5kKf7AQ85Xfm7Ozspy2EGz4BIED9vLFJgShTD2ADnV2SKALEjaup0fxxZpgR
+	 VB3s1snPBvVMRkj89FyC2DHtwV/mQRZU57Snp3j6swy3XA7+x1wvXM7BoIeydOgmtA9KF
+	 lmls7bxmE0Eu8UDk+Rk68pxkr6j0swI6wRs+pExU4xnrb5jn6Yud0dyl514xCjsi4Gks1
+	 dXMpfJSnQW4tl3QAYq0kuxhFDgXdDXOIN65tAyKCyVZPfTxTC/4N1dc2zBVKVqMemm/gE
+	 F+Bl9pYsZjfWnfH/LL0zbOrxVBh1mwpQz5/zhSn/WisAeACc+4Om2GSPlJQInhBrktA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=bootlin.com;
-	spf=pass smtp.mailfrom=bootlin.com;
-	dkim=pass header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=CmeKZ9Gt;
-	arc=none smtp.remote-ip=185.246.84.56
-Received: from smtpout-02.galae.net (smtpout-02.galae.net [185.246.84.56])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
-	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B85B1606A32D;
-	Mon, 14 Dec 2026 11:46:47 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B85B1606A32D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=bootlin.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=bootlin.com
+	dmarc=pass header.from=arm.com;
+	spf=pass smtp.mailfrom=arm.com;
+	dkim=pass header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b="AD/Hd3lU";
+	arc=none smtp.remote-ip=217.140.110.172
+Received: from foss.arm.com (foss.arm.com [217.140.110.172])
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 9C946606A329;
+	Mon, 14 Dec 2026 11:46:49 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9C946606A329
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=arm.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=arm.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=CmeKZ9Gt
-Received: from smtpout-01.galae.net (smtpout-01.galae.net [212.83.139.233])
-	by smtpout-02.galae.net (Postfix) with ESMTPS id E47EF1A19FE;
-	Mon, 14 Dec 2026 11:46:45 +0000 (UTC)
-Received: from mail.galae.net (mail.galae.net [212.83.136.155])
-	by smtpout-01.galae.net (Postfix) with ESMTPS id AA40660223;
-	Mon, 14 Dec 2026 11:46:45 +0000 (UTC)
-Received: from [127.0.0.1] (localhost [127.0.0.1]) by localhost (Mailerdaemon) with ESMTPSA id 7E5D211ED2D75;
-	Mon, 14 Dec 2026 12:46:36 +0100 (CET)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=bootlin.com; s=dkim;
-	t=1797248800; h=from:subject:date:message-id:to:cc:mime-version:content-type:
-	 content-transfer-encoding:in-reply-to:references;
-	bh=9G15lowTa1/bKSELQtAE5llKf1iRs+7nHu3qTl/XYqg=;
-	b=CmeKZ9Gt2vpvKiN+dCh1wQBWo7lQv/VsUmvfrkZSbI/d24JBtXclJzBlNhS0hU03rND8ML
-	J3cjq8yb7Fyha7w5u523+kp555oXWxiBwabbIHMoNbyJavI9yrI3qSeWZr1EEQAx/G4Vqs
-	8+snCV6Whc2+UjA9f6FSJUkIB3/Kzq+4qIlJnzLaRCh/Bl6c7RxgudxGPnTo5/Vv6LUrTe
-	ASk1nsxIZlQyIidocsDrnb5YIs5RD3vn11wVxVuZQIibYfNI809mdYdf90JsmBJjjDt2my
-	fqLVz5TfZ2PHNmC5YjOZJUWu1c3H2Odfg36BVQ5TRtboiRNDEXS6fIliuG3LGw==
-Message-ID: <e8c83ffc29a8b516e3bdfad248d0b313af92d7cd.camel@bootlin.com>
-Subject: Re: [PATCH v8 1/2] dt-bindings: mailbox: add Marvell MHU
-From: Paul Cercueil <paul.cercueil@bootlin.com>
-To: Krzysztof Kozlowski <krzk@kernel.org>
-Cc: Jassi Brar <jassisinghbrar@gmail.com>, Rob Herring <robh@kernel.org>, 
- Krzysztof Kozlowski	 <krzk+dt@kernel.org>, Conor Dooley
- <conor+dt@kernel.org>, Thomas Petazzoni	 <thomas.petazzoni@bootlin.com>,
- Sunil Kovvuri Goutham <sgoutham@marvell.com>, 	gregory.clement@bootlin.com,
- maxime.chevallier@bootlin.com, 	thomas.richard@bootlin.com,
- devicetree@vger.kernel.org, 	linux-kernel@vger.kernel.org, George Cherian
- <gcherian@marvell.com>, Sujeet Baranwal <sbaranwal@marvell.com>
-Date: Mon, 14 Dec 2026 12:46:34 +0100
-In-Reply-To: <20261214-girlish-avocet-of-luxury-ade61b@quoll>
-References: <20261211114750.102115-1-paul.cercueil@bootlin.com>
-	 <20261214-girlish-avocet-of-luxury-ade61b@quoll>
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
-User-Agent: Evolution 3.56.2-0+deb13u1 
+	dkim=pass (1024-bit key, unprotected) header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=AD/Hd3lU
+Received: from usa-sjc-imap-foss1.foss.arm.com (unknown [10.121.207.14])
+	by usa-sjc-mx-foss1.foss.arm.com (Postfix) with ESMTP id F19681476;
+	Mon, 14 Dec 2026 03:46:45 -0800 (PST)
+Received: from [10.0.154.42] (e121487-lin.cambridge.arm.com [10.0.154.42])
+	by usa-sjc-imap-foss1.foss.arm.com (Postfix) with ESMTPSA id 0B5883F632;
+	Mon, 14 Dec 2026 03:46:45 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=simple/simple; d=arm.com; s=foss;
+	t=1797248808; bh=I4UxrIcmbRqud/IOgqmsLNRXOPu+G3R/MohymTnXtLI=;
+	h=Date:Subject:To:Cc:References:From:In-Reply-To:From;
+	b=AD/Hd3lUmYILsdTL8IL4pjADFml08viRdJ9LwZcTi7xuHKT0sBB04ak2OkYalJOeW
+	 3vgb+gObF/BSgSktFsG0yvGpCRoivEkZ6HiuJj/+xtlD1fMUD8tQ31ke6816pC/FI8
+	 QUbQPyLBwL0o+m7b3IaacR0so5qVq9eulv8+ekbE=
+Message-ID: <f411f718-3f4f-4451-9f17-1edfc4263150@arm.com>
+Date: Mon, 14 Dec 2026 11:46:43 +0000
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -78,24 +53,77 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-X-Last-TLS-Session-Version: TLSv1.3
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH] serial: mps2-uart: unregister the UART port on removal
+To: Lingfei Cheng <chenglingfei@foxmail.com>,
+ Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
+ Jiri Slaby <jirislaby@kernel.org>
+Cc: Liviu Dudau <liviu.dudau@arm.com>, Sudeep Holla
+ <sudeep.holla@kernel.org>, Lorenzo Pieralisi <lpieralisi@kernel.org>,
+ linux-serial@vger.kernel.org, linux-arm-kernel@lists.infradead.org,
+ linux-kernel@vger.kernel.org, Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>,
+ stable@vger.kernel.org, arnd@kernel.org, paul.gortmaker@windriver.com
+References: <tencent_07BB8FE7242EFF8704B2050C5A2751740305@qq.com>
+Content-Language: en-GB
+From: Vladimir Murzin <vladimir.murzin@arm.com>
+In-Reply-To: <tencent_07BB8FE7242EFF8704B2050C5A2751740305@qq.com>
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 7bit
 
-Le lundi 14 d=C3=A9cembre 2026 =C3=A0 11:03 +0100, Krzysztof Kozlowski a =
-=C3=A9crit=C2=A0:
-> On Fri, Dec 11, 2026 at 12:47:49PM +0100, Paul Cercueil wrote:
-> > From: George Cherian <gcherian@marvell.com>
-> >=20
-> > Marvell Message Handling Unit is a mailbox controller present in
-> > Marvell OcteonTx and OcteonTX2 SoC family.
-> >=20
-> > Signed-off-by: George Cherian <gcherian@marvell.com>
-> > Co-developed-by: Sujeet Baranwal <sbaranwal@marvell.com>
-> > Signed-off-by: Sujeet Baranwal <sbaranwal@marvell.com>
-> > Signed-off-by: Paul Cercueil <paul.cercueil@bootlin.com>
-> > ---
->=20
-> Reviewed-by: Krzysztof Kozlowski <krzysztof.kozlowski@oss.qualcomm.com>
+On 12/12/26 12:21, Lingfei Cheng wrote:
+> The MPS2 UART driver suppresses the sysfs bind and unbind attributes,
+> but its platform device can still be removed. Without a remove
+> callback, devres frees the mps2_uart_port while the UART port remains
+> registered. A subsequent open of the tty can dereference the freed port.
+> 
+>   BUG: KASAN: slab-use-after-free in uart_port_activate+0x76/0x180
+>   Call Trace:
+>    uart_port_activate+0x76/0x180
+>    tty_port_open+0x152/0x280
+>    uart_open+0x39/0x80
+>    tty_open+0x26a/0xe40
+>    chrdev_open+0x1d9/0x500
+>    do_dentry_open+0x490/0xcc0
+> 
+> Call uart_remove_one_port() before devres releases the port and remove
+> the corresponding entry from ports_idr so that the port number can be
+> reused.
+> 
+> Fixes: ce87122911f8 ("serial: mps2-uart: make driver explicitly non-modular")
+> Cc: stable@vger.kernel.org
+> Reported-by: Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>
+> Signed-off-by: Lingfei Cheng <chenglingfei@foxmail.com>
+> ---
+> Tested on Linux v7.4-rc6 (292ac9b693fa) in QEMU with a synthetic
+> platform device. Without the fix, opening the tty after device removal
+> triggered a KASAN slab-use-after-free in uart_port_activate(), followed
+> by a page fault in mps2_uart_startup().
+> 
+> With the fix, the tty node disappeared after device removal and open()
+> returned ENOENT in all three runs. Repeated device registration and
+> removal cycled through ttyMPS1, ttyMPS2 and ttyMPS0, confirming that
+> the port number could be reused.
+> 
+> A reproducer is available privately on request.
+> 
 
-Terribly sorry, I missed it on my v9. My mistake.
+I'd like to clarify a few things:
 
--Paul
+- This driver is only used on a NOMMU platform, where any code
+  can write to any memory location, so the security impact of
+  this issue is likely minimal
+
+- The only platform that uses this driver is deprecated and
+  scheduled for removal [1], with the driver to be removed
+  afterwards
+
+Remove callback was dropped by ce87122911f8 ("serial: mps2-uart: make driver
+explicitly non-modular") following report [2] from Paul, so if that is real
+issue then other drivers could suffer form that as well. What has been done
+to trigger platform device removal?
+
+Cheers
+Vladimir
+
+[1] https://lore.kernel.org/linux-arm-kernel/20260908152808.3928630-12-arnd@kernel.org/
+[2] https://lore.kernel.org/linux-arm-kernel/CAP=VYLopd8erCP9J9cTyZ+YubafKjWi3bHQp-swmyfyn2eZ_Ww@mail.gmail.com/
