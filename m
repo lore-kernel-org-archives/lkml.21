@@ -1,62 +1,57 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=83.223.78.233
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797242157;
-	b=HuwyHvqnwcM92MEvd6/fIddJXwcFvVaKOKMs2fwVcdXEPxyXoX0h6D5nMe1yD59HRVYm
-	 C2DjQidPNCZt2ZKFjkQcAd7eQvpie4Gljz74McPXbOpkUDX/Lzzbt2Xo1r2mQ0363vh3f
-	 qL+uKoJd1tuBM3mx1kzOiTlXUd6ckV7MRJeONRHDGHl3RPWvqm9NuSDa+zIw1hywCvMhI
-	 4ERUt2cF2juN1fja1NsNvnyaSzm3PjsOnBwkkD9g7z6dn9Gn4XdXi1AGSv+zbkAkj5umg
-	 yUdnQG/Gzu3+xWGViuaqLGBwKWGvpRFIQZ4RgJ08fPTWLahSP5dY2zQ0zysbzTB8l6g==
+	t=1797242178;
+	b=qV6xUzqC+GBv27w1AdEyWLCNBHvNV4SRts6AgOiuIuOJv7XZs2Xxc2NBrPGLx7JsJxur
+	 6oJCHWBJQCOxzM6i/esvM2mZcyvT7GwvqP7H373EPiyUGTVEIcCws7LbnIpalNTLwUb0h
+	 +LVhIwnzDKN22n+M8ccbcfigVZg/PuZdbXisLy7UL1794g7dylmKrUaf/31kV50vw485a
+	 edBJPMe0SOxRplTElzIvzU7izjfufHAUBpaW3dPewxU584nOL1UUpFEkFeOm2teJnhsAf
+	 /PAgNRqJxYwT+xVTZBT5WKlCwHxUAglrQ1O8MW+uvRwy6NpQjiXfDqFbDhLvaYJjF3A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797242157;
-	h=DMARC-Filter:Received:Received:Date:From:To:Cc:Subject:Message-ID:
+	a=rsa-sha256; c=relaxed/relaxed; t=1797242178;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
 	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=dL6N6ksOlHQNhtR3EMe8NXBQDu9YYpsB397qa+CZYcU=;
-	b=tx8nhtyGELVJvnJYyIOSWReEU2grZZsle/1VNppG2tbf18D8XoaM4obEhRNCLi0SxMjQ
-	 hNqn+4elexzSsj7CKEwnHm3yzmb9QCukA/dIAzoaQ55RBRTJ9SeMHlwwfngDT3OTuZEuF
-	 iUX3KMgmUmURzSv0N8HSiY9QIVHn4/PILidhGuJfaLihalA76qTYXc8tS1q9WkEydDOmH
-	 6ywMutyFOTNMWkfOZduxxQs5nh2C6rWvbtcjk6sumKWd2oFjVzYXbeaVNgh8WppSwV7z1
-	 +waWDSHphZU8YWcn5UdyRc8qYRa1UB3JFFWoOt739LGsx4jjnIE/apu702BFSqIzwfQ==
+	bh=IQIuMY5YdEW+r8mAaRCuKtimDPW/xJQe/sphzFfL3Dc=;
+	b=zTm/9vExOoDVUpUoRVWOu97Gf6XKktE4QTN0xI6m4eTy3BPpZcWdoSQX7LhjpJI17ahz
+	 7aB0lJSrmm1axzSdxQkyHbD2NaxSm2DIiS0OongqxVVUvPHU600wDmulHsKHlRdVM3dP8
+	 48P9P3e/Wn2NHd0t8PsQi1sTbBuVZ2VxPmK0wrEhawFxAsiXEcM0jJg/TzTGgEN8e85Fz
+	 69kxOwPvgz/PgHHDA+faKiOq+0eKTqeFqOXaX+8BCM3EUBq7Iq0eusQ8S6dGJqltJVPsu
+	 dBuTGl/B6UpO9FcU7CbLFywGX0PKx9CbEGFdDimGYpyDBWsIq/PoeZAas+S+ubktSzA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=none header.from=wunner.de;
-	spf=pass smtp.mailfrom=wunner.de;
-	arc=none smtp.remote-ip=83.223.78.233
-Received: from mailout2.hostsharing.net (mailout2.hostsharing.net [83.223.78.233])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=QStn7WbT;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 06A24606A327;
-	Mon, 14 Dec 2026 09:55:55 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 06A24606A327
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=wunner.de
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=wunner.de
-Received: from h08.hostsharing.net (h08.hostsharing.net [IPv6:2a01:37:1000::53df:5f1c:0])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange x25519 server-signature ECDSA (secp384r1) server-digest SHA384
-	 client-signature ECDSA (secp384r1) client-digest SHA384)
-	(Client CN "*.hostsharing.net", Issuer "Thawte G5 TLS ECC P-384 SHA384 2022 CA2" (verified OK))
-	by mailout2.hostsharing.net (Postfix) with ESMTPS id 8C0396C7;
-	Mon, 14 Dec 2026 10:55:47 +0100 (CET)
-Received: by h08.hostsharing.net (Postfix, from userid 100393)
-	id 84DB96018CF1; Mon, 14 Dec 2026 10:55:47 +0100 (CET)
-Date: Mon, 14 Dec 2026 10:55:47 +0100
-From: Lukas Wunner <lukas@wunner.de>
-To: Eric Biggers <ebiggers@kernel.org>
-Cc: Jarkko Sakkinen <jarkko@kernel.org>, keyrings@vger.kernel.org,
-	linux-crypto@vger.kernel.org, linux-kernel@vger.kernel.org,
-	linux-security-module@vger.kernel.org,
-	David Howells <dhowells@redhat.com>,
-	"David S. Miller" <davem@davemloft.net>,
-	Herbert Xu <herbert@gondor.apana.org.au>,
-	Ignat Korchagin <ignat@linux.win>, James Morris <jmorris@namei.org>,
-	Marek =?iso-8859-1?Q?Beh=FAn?= <kabel@kernel.org>,
-	Paul Moore <paul@paul-moore.com>,
-	"Serge E. Hallyn" <serge@hallyn.com>
-Subject: Re: [PATCH v3] KEYS: keyctl: Introduce optional
- CONFIG_ASYMMETRIC_KEY_PKEY
-Message-ID: <ax-9I9cPMVvCongk@wunner.de>
-References: <20261212232652.4115402-1-jarkko@kernel.org>
- <ax5wT1ZmN5pjNR4C@wunner.de>
- <20261214032500.GA2112@sol>
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B0B82606A31D;
+	Mon, 14 Dec 2026 09:56:18 +0000 (UTC)
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=QStn7WbT
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 928AF1F00936;
+	Mon, 14 Dec 2026 09:56:17 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797242178;
+	bh=IQIuMY5YdEW+r8mAaRCuKtimDPW/xJQe/sphzFfL3Dc=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=QStn7WbTOZ6dySSr3gI8GPM7Wi/10X96wpgrLzfFfF3JJOGMfj2owl/Pc8e4eqLBp
+	 mKCKrkEGz3CHBRTcAjUIS8IO17vSLPd9+te8/z6TogLb878bxIq2SyL3JYpma/HswP
+	 PBUo/ZYeMyHeZ4Bz7TKwAkfqv9dsqXJiOAsJi11I9TMeqfbqEDqMHHTVdPQcKh4CyV
+	 YgyHXXoV3aZNLjdmgezfPAQNrBjDYrIXP6ak4cGy8U7xpte/9ydCVm58a9buVaSxrI
+	 rj17ydeWS2EmfmK8OGU9TVUCBfhHCOaRbpyoi6eqriwB1I8ALMcO4zUgIp1CXVyuSB
+	 L8MzI1d/98AcA==
+Date: Mon, 14 Dec 2026 10:56:14 +0100
+From: Krzysztof Kozlowski <krzk@kernel.org>
+To: Fil Dunsky <filipp.dunsky@gmail.com>
+Cc: Miquel Raynal <miquel.raynal@bootlin.com>, 
+	Richard Weinberger <richard@nod.at>, Vignesh Raghavendra <vigneshr@ti.com>, 
+	Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, 
+	Conor Dooley <conor+dt@kernel.org>, Philipp Zabel <p.zabel@pengutronix.de>, 
+	linux-mtd@lists.infradead.org, Markus Elfring <Markus.Elfring@web.de>, 
+	devicetree@vger.kernel.org, linux-kernel@vger.kernel.org
+Subject: Re: [PATCH v15 0/4] Add Cortina Systems CS7542 NAND controller
+ support
+Message-ID: <20261214-screeching-dolphin-of-peace-1cc9fe@quoll>
+References: <20261212-b4-cs7542-nand-v15-0-178a2b9d060e@gmail.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -66,29 +61,57 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
+Content-Type: text/plain; charset=utf-8
 Content-Disposition: inline
-In-Reply-To: <20261214032500.GA2112@sol>
+In-Reply-To: <20261212-b4-cs7542-nand-v15-0-178a2b9d060e@gmail.com>
 
-On Sun, Dec 13, 2026 at 07:25:00PM -0800, Eric Biggers wrote:
-> TURRIS_SIGNING_KEY is a separate key type that doesn't use
-> ASYMMETRIC_KEY_TYPE or ASYMMETRIC_PUBLIC_KEY_SUBTYPE.  So, KEYCTL_PKEY
-> can't depend on or select ASYMMETRIC_PUBLIC_KEY_SUBTYPE.
+On Sat, Dec 12, 2026 at 09:34:31AM +0300, Fil Dunsky wrote:
+> This series adds programmed I/O support for the CS7542 NAND controller.
+> The driver supports a single 8-bit target on either chip select,
+> on-host Hamming ECC in the existing Almond+ layout, software ECC and
+> raw data. It uses the NAND operation parser to issue complete transfers.
 > 
-> Also, enabling TURRIS_SIGNING_KEY shouldn't silently enable asymmetric
-> keyctl() operations or CRYPTO_AKCIPHER.
+> This revision is for review on top of the two MTD core changes in [1].
+> In particular, the controller relies on the MTD owner reference covering
+> both device callbacks. The unregister change in that RFC concerns a
+> separate error path. Please consider the dependency when reviewing the
+> driver. The common API is still under discussion.
 > 
-> Having a hidden KEYCTL_PKEY symbol selected by each provider, as this
-> patch does, is the right design here.
+> Changes in v15
+> - Translate the NOR window through both levels of ranges. NOR and
+>   serial flash remain in the binding. Use a single example showing
+>   the CPU address translation for NOR chip select zero.
+> - Use nand_get_data_buf() to invalidate the cache at detach.
+> - Leave binding and unbinding enabled. Stop new operations and retain
+>   chip state for existing MTD users without private module references.
+> - Add module author information.
+> 
+> The series was built for ARM and the binding was checked with valid
+> and invalid DT examples. On a Securifi Almond+ a RAM kernel found the
+> 512 MiB S34ML04G1. Unbinding removed all 16 read-only partitions and
+> rebinding restored them. The first 16 KiB of the U-Boot and calibration
+> partitions matched the samples taken before unbind.
+> 
+> These tests used the local board DT and providers. The final RAM run
+> also included a separate experimental fw_devlink change to avoid
+> redundant proxy links when the NVMEM provider returns. An earlier run
+> without it restored the partitions but logged device link errors for
+> already bound network devices. Neither the driver nor the binding
+> requires that change. No writes or open-file teardown were exercised
+> in the board rebind test. Virtual concatenation was disabled.
+> 
+> OpenAI Codex helped review the v14 feedback, draft the changes and
+> this cover letter, check the binding and run the board tests.
+> 
+> [1] https://lore.kernel.org/all/20261212-mtd-callbacks-v1-0-66268d573fdc@gmail.com/
+> Link to v14: https://lore.kernel.org/all/20261209-b4-cs7542-nand-v14-0-4f422ea36109@gmail.com/
 
-Understood, thanks for the explanation.
+You are sending three bigger patchsets every day. I started ignoring
+them and will ignore. Just way too much noise.
 
-Aside from splitting out the cleanups, this is
-Reviewed-by: Lukas Wunner <lukas@wunner.de>
+If you need DT acks, please reduce this ping pong to reasonable amounts
+(e.g. by iterating with Sashiko ONLY ONE patchset, not three or five!)
 
-The patch may cause breakage for iwd users who don't know that they need
-to enable an extra Kconfig item now.  I'm not sure if that's okay.
+Best regards,
+Krzysztof
 
-Thanks,
-
-Lukas
