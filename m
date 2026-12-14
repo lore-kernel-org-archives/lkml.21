@@ -1,103 +1,103 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=170.10.133.124
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=170.10.129.124
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797256976;
-	b=bWahGn8WktNyfLdu+iCVAVepJtpe6iUu6y9P+kibiUoRv0659Lg+Yzy3QFUHvGngmhm1
-	 g1YafeLPo8vIQY4mRbXF3CMexNO6CuCR7wHivHe8+Lhq1CxUn91Y8VBwpyOKR5ii+IT11
-	 ixxb8vZyCqlZPSLYPjWiG9BLOArwkkrwfDX4X0YmpkK2cCUv5S/u6bchMroLS7031uAxh
-	 OqW/tFPNUM7baqiUjLcEmaXTcnMcJU6yfuct3lBW6rRKkm6Z3aUoo1ouf45IFuw7EH66g
-	 gBoxOvz9igGAq01Lo/yuvTFgikqwwqwcg3OefHaeS1DfNX4VtW12pd9njzse8FFI9uw==
+	t=1797256979;
+	b=4g7RHeaXeNVWC2y2OFfoabHcHXk3m8lO2j0B7JY0Myz+rJqWLxN+CTYdY6+BkiWmb/Yq
+	 Ld1cogqo5TnFFWIf+n2xwq51+yp+aGQdrS5LynbTxncYnW9wB5W+oL7H/vskfcbbekWkK
+	 VrTdWzzswQaoGvBVRIUdkAxQ1e3bBJeXZVngTU2Qy36kb75CAs+8xBkiUruqARKYVKn4w
+	 3eCq2sGWyeXQH19E0RSjSrCcH9GRfTNOSC17mOLPV6N9jGt6eUEkdWHF8ISFWjOuPu02X
+	 5dskSb847eTeO0dlAT0Z/mlFt74WyOg0AfZFSvfB1hLfudnNHF2xvDZkueR+kaYwt/Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797256976;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797256979;
 	h=DMARC-Filter:DKIM-Signature:Received:X-MC-Unique:
 	 X-Mimecast-MFC-AGG-ID:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Gm-Message-State:X-Gm-Gg:X-Received:X-Received:Received:Date:From:
 	 To:Cc:Subject:Message-ID:References:MIME-Version:Content-Type:
 	 Content-Disposition:In-Reply-To:X-Mailer:X-Mutt-Fcc;
-	bh=aeiqXaAXOAgGF3gvRi+Opo2M0dt0WB+X6xvW8mEuQAg=;
-	b=vI+oJfnlWVCIEZm6fWUHz8JYwFXJyr74ucjcWKSIcmTbm+Q6O9cblJekvwPI8LAVsMbF
-	 kMdJ99JFUCUh8xpsl3LzEOKKUcgG8Wvm0zvTs3cNYS+5RRllqYsPXem/7G97kJzEhB+4r
-	 dMt2tLFLpzuQFPx5IMjv9JjsUuWVdgSUET4rqGj8ROdaJlllqNza23CLu7Lbiyx3Ocjok
-	 W2aA6p6oWNygklkRjOLPY3LauxN9zvoZY+1kyT8axx40Yb1fzrIV7QukwP9fFdEOyf12j
-	 Tn74kdxbyVcXDxJLor1YrXgpu7rxztfRo54+RURTizEX89RctEir8WIe8xfLOG2GEsg==
+	bh=ZfytlPydjaH098Pt+Ix7UOG2nRnqAqR2gmn5uAYEz0g=;
+	b=zK8CeDgAKwEvk9Y6cuPh1YnCr7H+qVjAY+887+XLwJMI5Yzbr473dxcSyLDl2EwAtGKf
+	 Ezj+qINclxJB+czu5qBMSR5Dnmhc3cYAVuQ3ua2ZwCw9XppVk44Yun+Ehai4wpcxP0aIG
+	 sDSYtYIu8ZSGzVo2vGgoDCeyHEWuveP96RMDJsVhj+lXoHdYvO4uOECppn1fvXgNI+MIY
+	 8VpMKUYfBz+vqO0J3kqSdHshMTfrq7mcpDIjAxWNZ7W5OciN0mYJ5/6TccxtgUKsOGAhw
+	 rTSbKwSKtg2weNjQAwpMth+oY3m6NMdZhP5199ofYf3++8AGTaeT86wGJyf25DlNv6g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=redhat.com;
 	spf=pass smtp.mailfrom=redhat.com;
-	dkim=pass header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=erla7o2L;
-	dkim=pass header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=google header.b=WFp6i20C;
-	arc=none smtp.remote-ip=170.10.133.124
-Received: from us-smtp-delivery-124.mimecast.com (us-smtp-delivery-124.mimecast.com [170.10.133.124])
+	dkim=pass header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=OIv5GNQ6;
+	dkim=pass header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=google header.b=RAe9Q2Mq;
+	arc=none smtp.remote-ip=170.10.129.124
+Received: from us-smtp-delivery-124.mimecast.com (us-smtp-delivery-124.mimecast.com [170.10.129.124])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id ED16C606A32F
-	for <linux-kernel@vger.kernel.org>; Mon, 14 Dec 2026 14:02:55 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org ED16C606A32F
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1DA97606A336
+	for <linux-kernel@vger.kernel.org>; Mon, 14 Dec 2026 14:02:59 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 1DA97606A336
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=redhat.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=redhat.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=erla7o2L;
-	dkim=pass (2048-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=google header.b=WFp6i20C
+	dkim=pass (1024-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=OIv5GNQ6;
+	dkim=pass (2048-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=google header.b=RAe9Q2Mq
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=redhat.com;
-	s=mimecast20190719; t=1797256975;
+	s=mimecast20190719; t=1797256978;
 	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
 	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
 	 in-reply-to:in-reply-to:references:references;
-	bh=aeiqXaAXOAgGF3gvRi+Opo2M0dt0WB+X6xvW8mEuQAg=;
-	b=erla7o2LHjnEBTTRirZA8rhL0MuUUsLTmukykGRVEFEzdcuAYHY9AYGqEKfhzl56zgAqsR
-	wU1mNsXEycabaiw+Q+Sdrn+aUnf9w0pkWJYB+3s/2LKS8rEqdDenUKflzG2H29KrQwtrJB
-	pDUqBTk0u3gIosRJewOdmKY9ZiB9lLc=
-Received: from mail-lf1-f71.google.com (mail-lf1-f71.google.com
- [209.85.167.71]) by relay.mimecast.com with ESMTP with STARTTLS
+	bh=ZfytlPydjaH098Pt+Ix7UOG2nRnqAqR2gmn5uAYEz0g=;
+	b=OIv5GNQ6gmEa30zx3W1DTS0nc/T3Q72/6T45XZfRB85C0ZHs7IiUhY5+dI4mFBZwpH89qr
+	u2W2Gx6yMu6ksuIeN7i1rh+3RyfQuTH4BO39Q9WCUJeNKj33Bq3tWPirytjuYGY53Zyiij
+	lFf/wZf7ecB9M/odnOm5jz1fUnwy0Jo=
+Received: from mail-wm1-f70.google.com (mail-wm1-f70.google.com
+ [209.85.128.70]) by relay.mimecast.com with ESMTP with STARTTLS
  (version=TLSv1.3, cipher=TLS_AES_256_GCM_SHA384) id
- us-mta-680-OHB-mIEEMw6-vnvBiHtbUw-1; Mon, 14 Dec 2026 14:02:51 +0000
-X-MC-Unique: OHB-mIEEMw6-vnvBiHtbUw-1
-X-Mimecast-MFC-AGG-ID: OHB-mIEEMw6-vnvBiHtbUw_1797256970
-Received: by mail-lf1-f71.google.com with SMTP id 2adb3069b0e04-5be48f8ead6so1125798e87.1
-        for <linux-kernel@vger.kernel.org>; Mon, 14 Dec 2026 06:02:51 -0800 (PST)
+ us-mta-269-iz27ht_BPlSIEoXcXuxang-1; Mon, 14 Dec 2026 14:02:56 +0000
+X-MC-Unique: iz27ht_BPlSIEoXcXuxang-1
+X-Mimecast-MFC-AGG-ID: iz27ht_BPlSIEoXcXuxang_1797256975
+Received: by mail-wm1-f70.google.com with SMTP id 5b1f17b1804b1-4bca7de6f4dso11513755e9.3
+        for <linux-kernel@vger.kernel.org>; Mon, 14 Dec 2026 06:02:56 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=redhat.com; s=google; t=1797256970; x=1797861770; darn=vger.kernel.org;
+        d=redhat.com; s=google; t=1797256975; x=1797861775; darn=vger.kernel.org;
         h=in-reply-to:content-disposition:content-type:mime-version
          :references:message-id:subject:cc:to:from:date:from:to:cc:subject
          :date:message-id:reply-to:content-type;
-        bh=aeiqXaAXOAgGF3gvRi+Opo2M0dt0WB+X6xvW8mEuQAg=;
-        b=WFp6i20Chk51E/O6XuoSf8ECykx8RNPi3T274yNIyxLzJCukH2OE93S7ZemH/LpVn+
-         XxcfXgrbwflXezOwP5kBURvGqg1WLj8neNBkymkgIV6PtH2A+ySjhC79Ic2oWPWGxJ3U
-         5MMmx8EcduqUtVr5bwxSYCgu4q5ViZbL0S5YQnK+HM4NY/2CKHkrb5kIFICW4+0BlLGf
-         LqsQyz2sKMz64qkDaw7AmaI7odSFd59ZS5y8RvUUDyO49x+cU6XhJeCFsF7hXH3tp8Yz
-         yYd+KClVcGJmCCR8OSxqQuZPQDkp5bXpfwrYNXnFTysQpxMsEYv+4uEjxhTZojKBHjJr
-         UbdQ==
+        bh=ZfytlPydjaH098Pt+Ix7UOG2nRnqAqR2gmn5uAYEz0g=;
+        b=RAe9Q2Mqw5gC0vFfiwCxOnOT+YrNmnVh9T3z2ZKgnv3Izy0L1rAjMgwfOmUc4/aR7n
+         Onwwd/Al7MIRuttMlFRaL4YSy+ewxfKOAO3YpE1tuCbrgp5fcmGLZxooDsB9yB9xk6zA
+         TbJrKvJK7Qcwlp/tlTOQPYl/QcrvsrtPlOPkYmlVfHlCbPx4lcYjJJJWTc5fXcvPuHJB
+         qRM54nB4rICMDZhf+Uy21+8CiZ6FbFuHmyz+fxXxb8/MR7M5CtgAKqYKvLy36rqgC53+
+         TJw/Tped98Ous6bC4te5sVWST3/9uHNuLwyZLa39Mfw63seXeRGgZ1DBcgUzj5l+UcZ8
+         6lCQ==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797256970; x=1797861770;
+        d=1e100.net; s=20260707; t=1797256975; x=1797861775;
         h=in-reply-to:content-disposition:content-type:mime-version
          :references:message-id:subject:cc:to:from:date:x-gm-gg
          :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=aeiqXaAXOAgGF3gvRi+Opo2M0dt0WB+X6xvW8mEuQAg=;
-        b=FY/imEsF4oyNZBVULRk+PER8PrSYB93hrsfRiJ2L+e5RMf8JZRhkiSnLdtXZu2XxyM
-         e5qPKwNGrZ9+mPC0WRzBm/FGywQyXoN4rpI7rxXlA2cXeREY2BqJDkGgpbTn7E67Ilme
-         DfnmZmUbuapUupioS0sD22csrLE11pDI70cSl/5w2J30ih7CQeDt52+wWDm25THPp7J7
-         dQ0y5IRe5e5jvSp2K2JjvNf7MvaHhdyRnqyHoxVGj3XykiIYHI5XriUgF6i/NnbNsDdB
-         xCjXUY4QFo2mNZc653rN6DZMA4aZp0KAmSZ5tN0pNlIZA+kVKea4/jiQ3O8T7ThON7qs
-         LHYg==
-X-Gm-Message-State: AB4q+uGI9CQdbNkZqDIt2jTcsrjrL/LWMUOo2f4GgHdcgnIwO5T9db8z
-	wuUeR9Q7bEa43zrsgos+wYG1J/V8HH33x8/BsQELTCrWQnUKQoxdBA/NZanjkkdnb5BhijKaBlw
-	Om4GYjcUZRWz+vY59ojXSuBcYk1Bh2Jb2UJqS7xnPJgiS2dwoEsdjEJZImeedS5t8oyQmcfxNGP
-	mamiTb75f52cidW5ix1caGBIzgxF+JV94L5CDidUToyp8=
-X-Gm-Gg: AZFdTZeAzOYR7tXbQx4bkc8VOeOgKQhCZEzuR+4ch2T0BWh0gA+0Ki1oEviZ2pTDjqM
-	1SRePVVTw5SuNTvjB/AiwUoIbUw5bhZHz/n3/1CH1SFpsbhbTC/uRCww7MSOTw8pRY2RrLL9qFw
-	yfoQdizSTVr+/kq3yoVhJHhJJMV665SkXo1Sqw76D8dzDji7bgpGiVJVJWRZ7hVVUzl0mLsIku8
-	4ycguzYaU2GPOFouZcl7KqMYRYsvXlxKoA0RUhB09oK8SEkSi2FCv2N4xhLSpP+xdzc3BsptIId
-	TfzpoYq1TbuessKywOiNLskS/ys49Q1UhU504vQpl1cPJnj7MSRwBzZsnsa0TMalerA5y1yIpRb
-	vAdH4IDUBybXbnRuaQDJLh8US8JyHq9s+qmZ3MiWwLg==
-X-Received: by 2002:a05:6512:3988:b0:5c4:ffcb:e05e with SMTP id 2adb3069b0e04-5c5189b59f4mr1403449e87.67.1797256969660;
-        Mon, 14 Dec 2026 06:02:49 -0800 (PST)
-X-Received: by 2002:a05:6512:3988:b0:5c4:ffcb:e05e with SMTP id 2adb3069b0e04-5c5189b59f4mr1403337e87.67.1797256968455;
-        Mon, 14 Dec 2026 06:02:48 -0800 (PST)
+        bh=ZfytlPydjaH098Pt+Ix7UOG2nRnqAqR2gmn5uAYEz0g=;
+        b=MnoIv1a5HMcn3ILPq40TVpuhZKyDQUwBkKH/6EckI0UumH2INFcPG4GzoVaHKTQ/BL
+         nIyBGSbvuX6OyFmrZtluVmhR8hJFrPawyNibOGNMcXdcoJ0dBw2weqcjq/sOH6OoY2Ij
+         mhnE7t9+p55HqryDjSy5pPH8c+JatZxc+QX5PU8I10QtoQOS1IlkmH1bGtGPwCmMvhYR
+         L1WvUEUIx2oJWHpAnj0B6m3Rb9WZYUt4QXqCdTWK9zvRNd01DpxYBib8oAXz1IszZFKo
+         sbSmiaAXeIUtDJxwf0rPIlClmsbVW6+c4etiK0jez32sovdfSvTOgd55LGBKABd9VM6p
+         YA2A==
+X-Gm-Message-State: APuU4Z+T5vjfiWyGgjPMp+728GMhrWuhIvNqlrHW19V3Sq9O37qk1gRC
+	30xnk6TW0ILTyVXXjFUrv/3qtZT5xlAcBjruaK5MugE5ajcYVnjYaAt3VV20qFTIn3gP/jSr2NV
+	FT9ti0n5/8NK7V8jU3YklwS9Vy6iPCh+eHGgyiOvbDrH6m5xO+5hvXNOmzFpNj4+YE41FnYZflN
+	8dlKNh3wpxmMreNi3jvMZLSCu9rzBvMxt7bct5FZ5Ys54=
+X-Gm-Gg: AZFdTZejJFuC6CJqnP1B9P+0SVs2YtWSRYooTpv/nGiXW/i5WbJcHLBXEDyKnxMOYmz
+	A2cFWVDCeNYoN+jQI309rPYR4lHLKV5vtxfE1lTzvwt+axton65Qggl7vahshTu/wvGyOKJUkAo
+	4EOpoqXKhp+JQwPUQP23762BVzjv36SaHyi0f2Ir6xALQO1QFygfkjXURbzy7iiupYMHuqV2p5f
+	pTIYQfuYFGYfCtyJVstXMlRivCbsIFqauodvL4r3cwKqGYyuW0v2fFkCSPu0yHmm//6fuyAZqPi
+	hd2GEXtZx61/TuGrKoMUodEYmvXMDNRb+EAK69DCBloviqmknZgyPwGl24ftGpiCcd4GgBp3JpZ
+	b34amuATS5x+oKG+WjR/zoh/fsBavZUFeJbtsH5uxWg==
+X-Received: by 2002:a05:600c:4e08:b0:4bc:2d18:a4a with SMTP id 5b1f17b1804b1-4bc368921aamr111596595e9.18.1797256974602;
+        Mon, 14 Dec 2026 06:02:54 -0800 (PST)
+X-Received: by 2002:a05:600c:4e08:b0:4bc:2d18:a4a with SMTP id 5b1f17b1804b1-4bc368921aamr111595805e9.18.1797256974134;
+        Mon, 14 Dec 2026 06:02:54 -0800 (PST)
 Received: from redhat.com ([2a0d:6fc0:150f:6100:c23f:506:dd23:b586])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4e64c6d989esm11575317f8f.32.2026.12.14.06.02.44
+        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bd897ce769sm843845e9.15.2026.12.14.06.02.49
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Mon, 14 Dec 2026 06:02:47 -0800 (PST)
-Date: Mon, 14 Dec 2026 09:02:43 -0500
+        Mon, 14 Dec 2026 06:02:53 -0800 (PST)
+Date: Mon, 14 Dec 2026 09:02:48 -0500
 From: "Michael S. Tsirkin" <mst@redhat.com>
 To: linux-kernel@vger.kernel.org
 Cc: Andrew Morton <akpm@linux-foundation.org>,
@@ -117,26 +117,25 @@ Cc: Andrew Morton <akpm@linux-foundation.org>,
 	Matthew Wilcox <willy@infradead.org>,
 	Miaohe Lin <linmiaohe@huawei.com>, Zi Yan <ziy@nvidia.com>,
 	linux-mm@kvack.org, virtualization@lists.linux.dev,
-	Ruben Hakobyan <hruben@meta.com>,
+	Dan Williams <dan.j.williams@intel.com>,
+	Dave Hansen <dave.hansen@intel.com>,
+	David Hildenbrand <david@redhat.com>,
+	Konrad Rzeszutek Wilk <konrad.wilk@oracle.com>,
+	Luiz Capitulino <lcapitulino@redhat.com>,
+	Michal Hocko <mhocko@kernel.org>,
+	Nitesh Narayan Lal <nitesh@redhat.com>,
+	Oscar Salvador <osalvador@suse.de>,
+	Pankaj Gupta <pagupta@redhat.com>,
+	Paolo Bonzini <pbonzini@redhat.com>,
+	Rik van Riel <riel@surriel.com>, Vlastimil Babka <vbabka@suse.cz>,
+	Wei Wang <wei.w.wang@intel.com>,
+	Yang Zhang <yang.zhang.wz@gmail.com>, wei qi <weiqi4@huawei.com>,
+	"Rafael J. Wysocki" <rafael@kernel.org>,
+	Pavel Machek <pavel@kernel.org>, Len Brown <lenb@kernel.org>,
 	Alexander Duyck <alexander.h.duyck@linux.intel.com>,
-	Jason Wang <jasowangio@gmail.com>,
-	Eugenio =?utf-8?B?UMOpcmV6?= <eperezma@redhat.com>,
-	Xuan Zhuo <xuanzhuo@linux.alibaba.com>,
-	Miguel Ojeda <ojeda@kernel.org>, Boqun Feng <boqun@kernel.org>,
-	Gary Guo <gary@garyguo.net>,
-	=?utf-8?B?QmrDtnJu?= Roy Baron <bjorn3_gh@protonmail.com>,
-	Benno Lossin <lossin@kernel.org>,
-	Andreas Hindborg <a.hindborg@kernel.org>,
-	Alice Ryhl <aliceryhl@google.com>, Trevor Gross <tmgross@umich.edu>,
-	Danilo Krummrich <dakr@kernel.org>,
-	Daniel Almeida <daniel.almeida@collabora.com>,
-	Tamir Duberstein <tamird@kernel.org>,
-	Alexandre Courbot <acourbot@nvidia.com>,
-	Onur =?utf-8?B?w5Z6a2Fu?= <work@onurozkan.dev>,
-	rust-for-linux@vger.kernel.org
-Subject: [PATCH v12 02/11] virtio_balloon: submit reported pages as
- individual buffers
-Message-ID: <39aa33d991a37f2f6e99c5922c852dec281394e7.1797256779.git.mst@redhat.com>
+	Mel Gorman <mgorman@techsingularity.net>, linux-pm@vger.kernel.org
+Subject: [PATCH v12 03/11] hibernation: clear PG_reported before saving image
+Message-ID: <6bc7abf52926173ef5a085c2cac09fc99fe0cd4c.1797256779.git.mst@redhat.com>
 References: <3865fc6f563e6cab30e216b472be00003630fe9a.1797256779.git.mst@redhat.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
@@ -153,128 +152,55 @@ In-Reply-To: <3865fc6f563e6cab30e216b472be00003630fe9a.1797256779.git.mst@redhat
 X-Mailer: git-send-email 2.51.2.2891.g4157995a80.dirty
 X-Mutt-Fcc: =sent
 
-The virtio_balloon driver reports a scatter-gather list of free pages
-to the VMM so it may discard unused pages.
+Free buddy pages are excluded from the hibernation image, but the struct
+page entries containing their PG_reported flags are saved.  If
+PG_reported is set, then after resume, page reporting will never report
+these pages. But this is wrong: the restore kernel may have written to
+these free pages while loading the image. So if we don't re-report,
+the host will not know these are free.
 
-For an arm64 kernel with 64 KiB pages, the default reporting and
-allocation orders allow entries ranging from 2 MiB to 512 MiB. If the
-report contains a sufficient number of large entries, we will end up
-with a descriptor chain that represents over 4 GiB of memory. This
-violates virtio spec, which says:
-	Drivers MUST NOT add a descriptor chain longer than $2^{32}$ bytes in total;
+Clear the flag on save.
 
-Specifically, submitting $2^{32}$ or more breaks Rust-VMM.
-
-Submit each reported page as a separate virtqueue buffer instead of one
-buffer with an sg list of all pages.  This also avoids indirect
-descriptor allocation (kmalloc in the reporting path).
-
-To avoid multiple buffers causing interrupt storms, keep callbacks
-disabled while we wait for an event.
-
-TODO: as an alternative, keep using virtqueue_enable_cb_delayed
-but add buffers after there's space in the ring.
-
-Note: if the virtqueue is broken, wait_event on
-virtqueue_get_buf hangs.  This is a pre-existing issue:
-the old single-buffer code had the same hang.
-Besides, no one removed virtio balloon with surprise removal
-(which would trigger broken) anyway, no point.
-
-Reported-by: Ruben Hakobyan <hruben@meta.com>
-Tested-by: Ruben Hakobyan <hruben@meta.com>
-Fixes: b0c504f15471 ("virtio-balloon: add support for providing free page reports to host")
-Cc: Alexander Duyck <alexander.h.duyck@linux.intel.com>
+Fixes: 36e66c554b5c ("mm: introduce Reported pages")
+Cc: Andrea Arcangeli <aarcange@redhat.com>
+Cc: Dan Williams <dan.j.williams@intel.com>
+Cc: Dave Hansen <dave.hansen@intel.com>
+Cc: David Hildenbrand <david@redhat.com>
+Cc: Konrad Rzeszutek Wilk <konrad.wilk@oracle.com>
+Cc: Luiz Capitulino <lcapitulino@redhat.com>
+Cc: Matthew Wilcox <willy@infradead.org>
+Cc: Michal Hocko <mhocko@kernel.org>
+Cc: Nitesh Narayan Lal <nitesh@redhat.com>
+Cc: Oscar Salvador <osalvador@suse.de>
+Cc: Pankaj Gupta <pagupta@redhat.com>
+Cc: Paolo Bonzini <pbonzini@redhat.com>
+Cc: Rik van Riel <riel@surriel.com>
+Cc: Vlastimil Babka <vbabka@suse.cz>
+Cc: Wei Wang <wei.w.wang@intel.com>
+Cc: Yang Zhang <yang.zhang.wz@gmail.com>
+Cc: wei qi <weiqi4@huawei.com>
 Signed-off-by: Michael S. Tsirkin <mst@redhat.com>
-Message-ID: <02257263433b001cd0a55a52486857df81dd4246.1793057483.git.mst@redhat.com>
+Message-ID: <e3cf069554b2e274599c8f89016e81ad4228b7af.1797253228.git.mst@redhat.com>
 ---
- drivers/virtio/virtio_balloon.c | 59 +++++++++++++++++++++++++--------
- 1 file changed, 45 insertions(+), 14 deletions(-)
+ kernel/power/snapshot.c | 5 +++++
+ 1 file changed, 5 insertions(+)
 
-diff --git a/drivers/virtio/virtio_balloon.c b/drivers/virtio/virtio_balloon.c
-index b30a0ca262926..eb84ed9d93cb5 100644
---- a/drivers/virtio/virtio_balloon.c
-+++ b/drivers/virtio/virtio_balloon.c
-@@ -205,25 +205,53 @@ static int virtballoon_free_page_report(struct page_reporting_dev_info *pr_dev_i
- 	struct virtio_balloon *vb =
- 		container_of(pr_dev_info, struct virtio_balloon, pr_dev_info);
- 	struct virtqueue *vq = vb->reporting_vq;
--	unsigned int unused, err;
-+	unsigned int i, err = 0;
+diff --git a/kernel/power/snapshot.c b/kernel/power/snapshot.c
+index d5dba0e50b2eb..2b32d882da5c4 100644
+--- a/kernel/power/snapshot.c
++++ b/kernel/power/snapshot.c
+@@ -1274,6 +1274,11 @@ static void mark_free_pages(struct zone *zone)
+ 		list_for_each_entry(page, free_list, buddy_list) {
+ 			unsigned long i;
  
- 	/* We should always be able to add these buffers to an empty queue. */
--	err = virtqueue_add_inbuf(vq, sg, nents, vb, GFP_NOWAIT);
-+	for (i = 0; i < nents; i++) {
-+		struct scatterlist one;
- 
--	/*
--	 * In the extremely unlikely case that something has occurred and we
--	 * are able to trigger an error we will simply display a warning
--	 * and exit without actually processing the pages.
--	 */
--	if (WARN_ON_ONCE(err))
--		return err;
-+		sg_init_table(&one, 1);
-+		sg_set_page(&one, sg_page(&sg[i]), sg[i].length,
-+			    sg[i].offset);
-+		err = virtqueue_add_inbuf(vq, &one, 1, &sg[i], GFP_NOWAIT);
- 
--	virtqueue_kick(vq);
-+		/*
-+		 * In the extremely unlikely case that something has occurred
-+		 * and we are able to trigger an error we will simply display
-+		 * a warning and exit without actually processing the pages.
-+		 */
-+		if (WARN_ON_ONCE(err)) {
-+			nents = i;
-+			break;
-+		}
-+	}
- 
--	/* When host has read buffer, this completes via balloon_ack */
--	wait_event(vb->acked, virtqueue_get_buf(vq, &unused));
-+	if (nents) {
-+		unsigned int unused;
- 
--	return 0;
-+		virtqueue_kick(vq);
++			/*
++			 * Free page contents are not preserved across hibernation.
++			 */
++			ClearPageReported(page);
 +
-+		/* When host has read buffer, this completes via balloon_ack. */
-+		i = 0;
-+		wait_event(vb->acked, ({
-+			for (;;) {
-+				virtqueue_disable_cb(vq);
-+				while (virtqueue_get_buf(vq, &unused))
-+					i++;
-+
-+				/* Stop waiting if device used all that we added. */
-+				if (i >= nents)
-+					break;
-+
-+				if (virtqueue_enable_cb_delayed_max(vq))
-+					break;
-+			}
-+			i >= nents;
-+		}));
-+	}
-+
-+	return err;
- }
- 
- static void set_page_pfns(struct virtio_balloon *vb,
-@@ -655,8 +683,11 @@ static int init_vqs(struct virtio_balloon *vb)
- 	if (virtio_has_feature(vb->vdev, VIRTIO_BALLOON_F_FREE_PAGE_HINT))
- 		vb->free_page_vq = vqs[VIRTIO_BALLOON_VQ_FREE_PAGE];
- 
--	if (virtio_has_feature(vb->vdev, VIRTIO_BALLOON_F_REPORTING))
-+	if (virtio_has_feature(vb->vdev, VIRTIO_BALLOON_F_REPORTING)) {
- 		vb->reporting_vq = vqs[VIRTIO_BALLOON_VQ_REPORTING];
-+		/* We re-enable callbacks after add, when we want them. */
-+		virtqueue_disable_cb(vb->reporting_vq);
-+	}
- 
- 	return 0;
- }
+ 			pfn = page_to_pfn(page);
+ 			for (i = 0; i < (1UL << order); i++) {
+ 				if (!--page_count) {
 -- 
 MST
 
