@@ -1,91 +1,49 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.218.53
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=217.140.110.172
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797244971;
-	b=P7ecvXEuUftFhYP4Jig39DwY/GA/7ITeWn1OM0Q0dsGD+QT97l1M3xXd5kO9LNFaFoZO
-	 zrHk57D4Aq85QSKDes8PLO+5qLM4bBJTUL7oCGrPhL8Mz15/j+VcmwSl4k/eRGv7QTX8l
-	 pQKssSswL3Gb5xRHk8BqqXoAdl2NpSW3wIP7r5ClHPI5DibDlbbJ25TPCGWF6pQuNu8i2
-	 tvpuTBWiT56ZrSXVOOTECRnJYRzUHM0NJMMOAQtVxchI/cstsWSRxuM1PLpAMcV53wWCs
-	 6yvZjQqP8x5YGuP/hbACyBYwbh88BI7Ir904gVmcWHG2TAIMGwxU4cyL81tlobebipg==
+	t=1797244982;
+	b=gGf7iqQIBynRrMxnpNUCJzcySzZ0yuqf/YHk6QGc1UEzCyp92r2df7ZAAN76GpfKeLIu
+	 pJOkz4F+vUpEMl9BUShcEoDJB/wXiH2u/jjWjIgq9sd1bjhnMYMsXCg5vpFZc7zLAtx8V
+	 UIEgLI6LOWrPgcODypD7BvJpCAlne1kB0JRO6GXY2z7TaN0kDasxkr7Gkm6Vv6ShuaxLy
+	 93IcHhcZ/p8FYHUIhqV02PIeFUNdbytzy+42ZBCkeZWjS/VldYNM2s12svh6cQtKC39CZ
+	 iXgkc8O5HuvGnL7rfWv7gZlC8R2PYHhD+JKhcwYa3JKBuK6QLYoMilnBfXyKlrIGZHA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797244971;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=VsadZCEXN0jUYxuZ0kmutgDo/uOQp2v+oC6adfNrAjE=;
-	b=f8PbOCs3SG9pe2rswpuiWRj5RYUQTHsXo8SkhUDIRLOL8B8M/IzB++NREsMtZA5yFy7M
-	 AYATpkh7cresHUJHdqNGwnUbM/Jg7MEPX4+PdTn66i57a0rhIxsm9SRQsQU74Q82zQTkp
-	 GCHj6boJ0ft6AZaFrOnYQy9RnfxBdetqjgwj4PUo7tV9jhEFwzrRX9XpMaeXIRtInAN0g
-	 Df2Hujft6PcF+K36E5OJmw9FUuj8xZdeOBT9ckbMdB7UATbSevyWkBah2W9t3vgBh7ONe
-	 wGsOEqZMqZgW3+ps92upz4sGeyWfDfHDYlwavWiMf8UOstyLMh0PQO4tflI3BiqHnLw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797244982;
+	h=DMARC-Filter:Received:Received:DKIM-Signature:Message-ID:Date:
+	 MIME-Version:User-Agent:Subject:To:Cc:References:Content-Language:
+	 From:In-Reply-To:Content-Type:Content-Transfer-Encoding;
+	bh=nR0zDKs54RMNDwc++/K3J169O9LvJdjTqS+lgGk/J8M=;
+	b=MIVmUJznXWoA0m0BjPShFXabUDAjDe48VC+LtaEWTzZO3R/yx+0lchske2ylj5IqbVOy
+	 rGPcHH2lgZKFd77Wckud4bvZHAhk89fSJ4ue0wD4c1pjTktj4dDdkggmMqVUAfENsouf4
+	 K9dN3AtZzk2lwDi6Uu2mvS5enVe05L7FVN8RkxqLsgd3VVrrmVvz5JxXOAOmcqZS51kfx
+	 QKXRu3FFOM/34KiMV1SANLd93F79D7dgvY+BLnGBOCE4tnrPLJtllIFXW5iXmwozmcj/a
+	 mAgDaUGUJZaKM/z/KGTituPdb+AnhuQ0LFrSZk1XZplINqDLlWD7xh1sx+g/5UTxIQg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=WU+XF2Qc;
-	arc=none smtp.remote-ip=209.85.218.53
-Received: from mail-ej1-f53.google.com (mail-ej1-f53.google.com [209.85.218.53])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
-	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7D75E606A329
-	for <linux-kernel@vger.kernel.org>; Mon, 14 Dec 2026 10:42:51 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7D75E606A329
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	dmarc=pass header.from=arm.com;
+	spf=pass smtp.mailfrom=arm.com;
+	dkim=pass header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=JMnflVxO;
+	arc=none smtp.remote-ip=217.140.110.172
+Received: from foss.arm.com (foss.arm.com [217.140.110.172])
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id F3209606A31D
+	for <linux-kernel@vger.kernel.org>; Mon, 14 Dec 2026 10:42:58 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org F3209606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=arm.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=arm.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=WU+XF2Qc
-Received: by mail-ej1-f53.google.com with SMTP id a640c23a62f3a-c516a574bffso516940966b.3
-        for <linux-kernel@vger.kernel.org>; Mon, 14 Dec 2026 02:42:51 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797244970; x=1797849770; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=VsadZCEXN0jUYxuZ0kmutgDo/uOQp2v+oC6adfNrAjE=;
-        b=WU+XF2Qce/UInB+g12uOph4VsTCxWRQdxEu4owKHit67ACIuvzoZuGX2gAeT6EfMEK
-         f70Wn4LutBFn7Du3h0eEvusBtDggx/b0LxrV/iCQAW8bctHw1GbhITzFfPiXNp+m/LnH
-         J2H4E0dDiVxjzFzfX1aOjf6EYjGz6edcXeu3fG94PSK2G4MbQKlGMIT+ppQDbQIYrYX0
-         iSNeRjPYFYH7W5ooSdkAZ1r1ZP3sneWSix+DOKO//wtibwq1wy7FKAUy2NdQqWZO0cT/
-         TBy+x7/3kOE7mxsvILCYvfoeg7Da/SxbH0IW6Z3LEdweg/q3qBNTDl2tRU3n1uRfbF6c
-         ZekQ==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797244970; x=1797849770;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=VsadZCEXN0jUYxuZ0kmutgDo/uOQp2v+oC6adfNrAjE=;
-        b=gKMK86J8UOOnPOEcM9zYohnWYuNPvvBm01sgoBcLEc0FUGoIPanAkCHuSgKSh5mPmA
-         ij75Sckd6Xok5AbP45Sjqcp8FrmgvutXp7jZx965eOwIJKoENyMcaoz1/ycoR7xOB1ou
-         iSwvPLQCkVsnVyMPysn3qR3uyGVk6a0ZCNcsCsNOQRScldKn61NLLZkohp3kDg7eysM9
-         baZNVWuvtAgtLMF5Vb99GxU0yT3xGKi9eOedODFAzRuIx5H5oIPrflVtmGiHjBlRn93H
-         +rG6bAjIM/F4WVytpHTUgY6HUeHiH2aLlS23LDBzEoEQXHvw757/ASBJo0kiGM1O4bna
-         KhLg==
-X-Forwarded-Encrypted: i=1; AL+hErH0DHQPeCzxTAhA+vCJ1P0yFjjS8CMGyYZ9ygnrQ3XbsTQVYrYM061x7vRwqqIlrbtCUQcL2Yiban0lFzI=@vger.kernel.org
-X-Gm-Message-State: AB4q+uH8Jg+AGPGhxMq0qjyLzxSMrr5jFgDvhy8YVAfzqoCoDDFgHsAj
-	mb2lkn9dTmvsffn5H+arr6kFl9YR9zYkBa/uNGwjrKJsWX8Gt3L5Exq4ss4kNxKbTlrirQ==
-X-Gm-Gg: AZFdTZfSzPGpQKZ1SJ/f0o4PDFelXMLhpYkCHjd3Wt/cD9WkGmFmTS1TL/juZl6kSCL
-	w9ifzJ9PfDNc7v4OMW4pYR6Uoy123tbCjKYQjvvZLg2GhYvBuLxS4A6xPLJ1TLG5FQNfttCArcC
-	bDWW/joRzpGWqKmVIV42ibN0GHBcruE9wePQ9hjnLfAN4M0Xl7bZtJTPizgkhfV0MynvlY85o1L
-	ln+eKS/ncIS3U2C6thd1LjmbUiX3B0ljpH+0dpK5L0a4jYgWIviKHtdUEk9gk8bA4oX55o2N1K8
-	n2tnbqTChRWU8AZbT+oShHq4zK8QzAHGA8h4+cXnNLwiOGcc0WANC+t8ZSLgaWrHKOpFcrXjVsX
-	3imd25uxtwBn84ThMaZS8Ia6Q4q818ytTABs9bp9oDR3WAU2Vz7m+IcCApUoIYKKZKy3sEbAnCL
-	nM5odN86RCQsepKMm5ajG/NHkpDaXJZouciF8T7xjXcemV06YliCFEjxP21dyu2R7GLt9oAl3TN
-	dco9H1kZXIWnDzuyV2moVLjkNqInlqCfCZ77HhuxLwL1U35CYueVYCsyNJUU95PqNz1T0doH7pB
-	2TBWBjW7xJb6uRbUwoKF5vRCp3u40NT/8Q1UaWWyLZNZaIHYdnun5YRjcpPiwDDjYPpEwKle
-X-Received: by 2002:a17:907:519a:b0:c55:83d9:9817 with SMTP id a640c23a62f3a-c55f397dd13mr349371266b.9.1797244969730;
-        Mon, 14 Dec 2026 02:42:49 -0800 (PST)
-Received: from localhost.localdomain (173.242.112.181.16clouds.com. [173.242.112.181])
-        by smtp.gmail.com with ESMTPSA id a640c23a62f3a-c56017a3cdasm166324566b.41.2026.12.14.02.42.47
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Mon, 14 Dec 2026 02:42:49 -0800 (PST)
-From: VeroFess <coderzeng@gmail.com>
-To: Trond Myklebust <trondmy@kernel.org>,
-	Anna Schumaker <anna@kernel.org>
-Cc: linux-nfs@vger.kernel.org,
-	linux-kernel@vger.kernel.org
-Subject: [PATCH] NFSv4.1: Fix error propagation in referring_call_exists()
-Date: Mon, 14 Dec 2026 18:42:41 +0800
-Message-ID: <20261214104241.215502-1-coderzeng@gmail.com>
-X-Mailer: git-send-email 2.43.0
+	dkim=pass (1024-bit key, unprotected) header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=JMnflVxO
+Received: from usa-sjc-imap-foss1.foss.arm.com (unknown [10.121.207.14])
+	by usa-sjc-mx-foss1.foss.arm.com (Postfix) with ESMTP id 27E64143D;
+	Mon, 14 Dec 2026 02:42:49 -0800 (PST)
+Received: from [10.211.55.3] (unknown [10.57.92.49])
+	by usa-sjc-imap-foss1.foss.arm.com (Postfix) with ESMTPSA id 0BD313F86F;
+	Mon, 14 Dec 2026 02:42:47 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=simple/simple; d=arm.com; s=foss;
+	t=1797244971; bh=f/v0PJ0foHG6LnivYCgHIV8A8n255sNsQ/j5HeYC+Qc=;
+	h=Date:Subject:To:Cc:References:From:In-Reply-To:From;
+	b=JMnflVxOWpgj1v2JIRtxKymSyNT6neFgt3ZCy26yijCHOJVAnkGSwtvbrQ2OF5qy8
+	 36ZR5OoCTW6EdgqElNmePSwRSNHxKtV8E6u7/zm0JvjJoMqDo6PgzW21nVeFgkS871
+	 2YQ1UGyotshAdfz79MX61mfjYgakjc46iG4ak3qk=
+Message-ID: <5b965479-1461-484d-a92e-7d1a8e10a9f3@arm.com>
+Date: Mon, 14 Dec 2026 10:42:45 +0000
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -95,70 +53,87 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+User-Agent: Thunderbird Daily
+Subject: Re: [PATCH RFC v1 0/6] arm_mpam,resctrl: expose MPAM MBW_MAX hard
+ limit
+To: Fenghua Yu <fenghuay@nvidia.com>,
+ Reinette Chatre <reinette.chatre@intel.com>, Tony Luck
+ <tony.luck@intel.com>, James Morse <james.morse@arm.com>,
+ Will Deacon <will@kernel.org>, Dave Martin <Dave.Martin@arm.com>,
+ Catalin Marinas <catalin.marinas@arm.com>,
+ Shaopeng Tan <tan.shaopeng@fujitsu.com>, Chen Yu <yu.c.chen@intel.com>,
+ Babu Moger <babu.moger@amd.com>, Drew Fustini <fustini@kernel.org>,
+ Vikram Sethi <vsethi@nvidia.com>, Shanker Donthineni
+ <sdonthineni@nvidia.com>, Newton Liu <newtonl@nvidia.com>,
+ Richard Cheng <icheng@nvidia.com>
+Cc: linux-kernel@vger.kernel.org, linux-arm-kernel@lists.infradead.org
+References: <20261109212937.1409570-1-fenghuay@nvidia.com>
+ <10d97df6-ccfc-4025-9773-0ebe7421cbaf@arm.com>
+ <f9fd7a4c-392f-41ae-b4ee-def859f4ab86@nvidia.com>
+Content-Language: en-US
+From: Ben Horgan <ben.horgan@arm.com>
+In-Reply-To: <f9fd7a4c-392f-41ae-b4ee-def859f4ab86@nvidia.com>
+Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-From: Haibo Zeng <coderzeng@gmail.com>
+Hi Fenghua,
 
-Commit 8618289c4655 ("NFSv4: Fix a sleep in atomic context in
-nfs4_callback_sequence()") changed referring_call_exists() from bool to
-int so nfs4_callback_sequence() can check for negative errors and
-return NFS4ERR_DELAY, but left the trailing '< 0' comparison on the
-nfs4_slot_wait_on_seqid() assignment.
+On 09/12/2026 00:29, Fenghua Yu wrote:
+> Hi, Ben,
+> 
+> On 11/17/26 05:43, Ben Horgan wrote:
+>> Hi Fenghua,
+>>
+>> On 09/11/2026 21:29, Fenghua Yu wrote:
+>>> This series exposes the ARM MPAM MBW_MAX HARDLIM bit through resctrl.
+>>> The MBA schemata line sets the maximum bandwidth. HARDLIM selects
+>>> whether that maximum is a hard limit. It is a per-domain 0/1 value, not
+>>> another percentage, so it is a separate control on the MBA resource
+>>> rather than a second bandwidth percentage.
+>>>
+>>> MPAMF_MBW_IDR.MAX_LIM reports how the implementation encodes that limit.
+>>> When the probed value is 0, this kernel treats HARDLIM as read/write.
+>>> When MAX_LIM is nonzero, or the platform has no hard-limit control, the
+>>> schemata line is omitted.
+>>>
+>>> The line follows the MSC, the same way the bandwidth line does. A cache
+>>> MSC uses cache ids:
+>>>
+>>>            MB:1=100;2=100
+>>>     MB_MAXHLM:1=0;2=0
+>>>
+>>> A memory-level MSC uses NUMA node ids:
+>>>
+>>>            MB_NODE:0=100;1=100
+>>>     MB_MAXHLM_NODE:0=0;1=0
+>>>
+>>> Please advise if "MB_MAXHLM" on cache ids and "MB_MAXHLM_NODE" on
+>>> NUMA ids meet the new naming conventions.
+>>
+>> It doesn't look to match the naming convention to me.
+>>
+>> I was expecting: <resource_type>_<scope>_<control>_<control_param>.
+>>
+> 
+> So is hardlimit name on numa node "MB_NODE_MAXHLM" OK for you?
 
-When a referring CB_SEQUENCE arrives while the referenced forechannel
-call is still in flight and nfs4_slot_wait_on_seqid() returns
--ETIMEDOUT, '< 0' evaluates to 1. The loop breaks out on 'if (status)
-goto out;', and 'return status < 0 ? status : found;' returns a
-non-negative result instead of -ETIMEDOUT. nfs4_callback_sequence()
-then continues processing the callback rather than returning
-NFS4ERR_DELAY as intended by RFC 8881 Section 2.10.6.3.
+To fit that pattern it would need an underscore between the MAX and the HLM.
 
-Drop '< 0' and store the return value of nfs4_slot_wait_on_seqid() in
-status.
+I wonder if using 'HARD' rather than 'HLM' makes the meaning of the configuration clearer. What do you think?
 
-Found by static analysis (Invar Verifier).
+Thanks,
 
-Fixes: 8618289c4655 ("NFSv4: Fix a sleep in atomic context in nfs4_callback_sequence()")
-Cc: stable@vger.kernel.org
-Signed-off-by: Haibo Zeng <coderzeng@gmail.com>
----
-Invar Verifier excerpt (ensures: wait_err < 0 ==> return < 0):
-  error[E0401]: function postcondition (`ensures`) violated in `referring_call_exists`
-    --> fs/nfs/callback_proc.c:525:2
-  524 | out:
-  525 |     return status < 0 ? status : found;
-      |     ^^^^^^ postcondition fails (status == 1 after `< 0` conversion)
-     = trace:
-         |- fs/nfs/callback_proc.c:483  enter referring_call_exists(..., nrclists=1)
-         |- :515  status = nfs4_slot_wait_on_seqid(...) < 0  [-ETIMEDOUT -> 1]
-         |- :518  true   if (status) -> goto out
-         \- :525  fail   return status < 0 ? status : found
+Ben
 
-Tested on 7.4.0-rc6 in QEMU over an NFSv4.1 backchannel proxy:
-- Forechannel reply released after 0.10s (< 0.50s timeout): referring
-  CB_SEQUENCE returns NFS4_OK before and after.
-- Forechannel reply held past 0.50s (-ETIMEDOUT): CB_SEQUENCE returned
-  NFS4_OK before and returns NFS4ERR_DELAY (10008) after; retrying
-  CB_SEQUENCE once the forechannel reply completes returns NFS4_OK.
-
- fs/nfs/callback_proc.c | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
-
-diff --git a/fs/nfs/callback_proc.c b/fs/nfs/callback_proc.c
-index f9362f740..b8066b568 100644
---- a/fs/nfs/callback_proc.c
-+++ b/fs/nfs/callback_proc.c
-@@ -513,7 +513,7 @@ static int referring_call_exists(struct nfs_client *clp,
- 			ref = &rclist->rcl_refcalls[j];
- 			spin_unlock(lock);
- 			status = nfs4_slot_wait_on_seqid(tbl, ref->rc_slotid,
--					ref->rc_sequenceid, HZ >> 1) < 0;
-+					ref->rc_sequenceid, HZ >> 1);
- 			spin_lock(lock);
- 			if (status)
- 				goto out;
-
-base-commit: ba92c8e1771d5abde20da68570e7a5b1a2c63f1f
--- 
-2.43.0
+> 
+>> Reinette asked you your view on this here:
+>> https://lore.kernel.org/all/e13cf2e7-3956-4069-ac43-c65e874c6109@intel.com/
+>>
+> I will add boolean type for hardlimit in RFC v2.
+> 
+> [SNIP]
+> 
+> Thanks.
+> 
+> -Fenghua
 
