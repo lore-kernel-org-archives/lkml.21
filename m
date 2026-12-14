@@ -1,107 +1,61 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=195.135.223.131
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797243154;
-	b=vn3jp5yaNN3ug6gKofJkMKoUSdRz4XX2IHELEvkykZByzROdHSvwFH0/lu/YA4sX0Gow
-	 +k8k3pFeGhRbIRMJbwYkGi415jpSFrmWMuZQ8vG8KbVWWOFZxIoegxAakU4W7kD75Wnsl
-	 PvePfc0b4scT2Nwb/FHbeGlq/0QiusJbEiq89kK34JYXRRtRt20OTzM+um6kfzIeoKLrq
-	 UQveB9ydRq16NWx+QQwLmjpjX8m2uV9Qoq5pkfDt0XsgOsAfdQ0wlGMQRI/4MQBAMUg1P
-	 glbqa+AQo3y2MrXHtlypayD9fbeFyo6iEkjt0N8STcA1bcK4G+UHNPbyLOszPeqUF+Q==
+	t=1797243162;
+	b=4dLRIiyEgRIqWIxtrljlOKkj7OccWEW3C5oJRn+GIiHWUTdzFbh9tWX1xOca3s0cV6IT
+	 5bi/561lxW3bLeScj6orMy5Zelm3Ib9IHrXVqRL08CLgMFJB+PrO5u8YjTsfN7NRmDPSs
+	 vbumrSD1/51ipUZ3X6UHKO2UefAC9YAeZ1GeoFwGf1PMGwNVa4uI4P92eg9W013meC6Om
+	 TiGok3+1SyTzNNW1HjxSC80SdeU9ufDV/I82j0rvAceukm67rXomSsPn62aI4UysZy2iY
+	 5YawuC1jvkLWBmeIDclOeb6eCqIhTEuoDA5par8rX5fN/qdlMvFkY9ZCRybme1Kvf7A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797243154;
-	h=DMARC-Filter:Received:DKIM-Signature:DKIM-Signature:DKIM-Signature:
-	 DKIM-Signature:Received:Received:Date:Message-ID:From:To:Cc:Subject:
-	 In-Reply-To:References:User-Agent:MIME-Version:Content-Type:
-	 X-Spam-Flag:X-Spam-Score:X-Spamd-Result:X-Spam-Level;
-	bh=rISePDjg3DTMoo6Fqze0dJe7QwH1trK+ZZlgWart0D0=;
-	b=fbRk/l5Y0oqWMjpCjakQ0v50skRbyJ0eABMXqBjYMkbHFKQ+4HgkVFHqlRQ+jG6E4IFU
-	 xBvdzSZW6fU+ZPp66FNmqf+5VLwHREBwvOFbRDj+2/xtWvs0DTysgHgLDsbvxkHHe5oKL
-	 kVDIm4/j7opt4BplTpap1Hzf4Y6Z3Iyv8ywfDUpJPat9LFxl/rF3D2gYpyl1E6zTsmhNC
-	 4akMB3Gsl0cAxasihHqC1xs41WCRUS5SxEDpog0V/9XjbQ6gjKusfNekhxQAwiqSEcoBD
-	 euSx9AKtkrP5SnMEKl7ogMZzJQ9xQs7BFj9O9ZttuqZzYpJElbErVY7aI4XrxYcAMkQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797243162;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=7k2Ba/ecwfECq5tFCVSUb8kYNHQVvI+6zj2c23hGn+o=;
+	b=uY0B++g7swYUGH0fNjPTIK8IcTzhRmz2W6jc1CApn7OuzcQjbSbCcKQaZS+wvErLSd5J
+	 FbdW14/djEQsWx+5r79JohLmoibv+ruI1mDAm6VVicpicMQozfT0/5vIEAJTktFhnndVt
+	 7x+nXW56r4/MFA2Y9HT0j6mP6+7DxMKjIgvGFeehlW13dub1uXBPES/TGV9wdekumLkgL
+	 xUfYNlp0egghM7D6quAcuS7ncIvz4QoyEbNuS5fnUTq+9YHfXBA2e81ys+Wl/u/CeN5dt
+	 Tt1zyIQ2sZJ8ADfEJblXyK3O2b61Jt4pOZ/IWTjdP3ajQdLiqsG+ziszZBtyUK7IEsw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=suse.de;
-	spf=pass smtp.mailfrom=suse.de;
-	dkim=pass header.d=suse.de header.i=@suse.de header.a=rsa-sha256 header.s=susede2_rsa header.b="VYPso//R";
-	dkim=pass header.d=suse.de header.i=@suse.de header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=RMDnM9Fn;
-	dkim=pass header.d=suse.de header.i=@suse.de header.a=rsa-sha256 header.s=susede2_rsa header.b=C3BP3fqU;
-	dkim=neutral header.d=suse.de header.i=@suse.de header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=JiEjt+F6;
-	arc=none smtp.remote-ip=195.135.223.131
-Received: from smtp-out2.suse.de (smtp-out2.suse.de [195.135.223.131])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=hXDE48kd;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EFB7E606A329;
-	Mon, 14 Dec 2026 10:12:33 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org EFB7E606A329
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=suse.de
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=suse.de
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EC278606A31D;
+	Mon, 14 Dec 2026 10:12:41 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=suse.de header.i=@suse.de header.a=rsa-sha256 header.s=susede2_rsa header.b=VYPso//R;
-	dkim=pass header.d=suse.de header.i=@suse.de header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=RMDnM9Fn;
-	dkim=pass (1024-bit key) header.d=suse.de header.i=@suse.de header.a=rsa-sha256 header.s=susede2_rsa header.b=C3BP3fqU;
-	dkim=neutral header.d=suse.de header.i=@suse.de header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=JiEjt+F6
-Received: from imap1.dmz-prg2.suse.org (unknown [10.150.64.97])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature RSA-PSS (4096 bits) server-digest SHA256)
-	(No client certificate requested)
-	by smtp-out2.suse.de (Postfix) with ESMTPS id CD940201A1;
-	Mon, 14 Dec 2026 10:12:30 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=suse.de; s=susede2_rsa;
-	t=1797243152; h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
-	 mime-version:mime-version:content-type:content-type:
-	 in-reply-to:in-reply-to:references:references;
-	bh=rISePDjg3DTMoo6Fqze0dJe7QwH1trK+ZZlgWart0D0=;
-	b=VYPso//R6iS974VzRQA+c8/GRoW64pNqj4HdRIgQdfLv4y08hK4/bMUq7OodH1dgeKuflH
-	cgNXkoDIXXwl4pJCLeyadQlsKQCfnVOtiMYfuI1J6+vhp4kW+9p6HCTElO8mGupWBoshZT
-	geqUzCJSbC0uOMBSLYlJLWUF7cDE87w=
-DKIM-Signature: v=1; a=ed25519-sha256; c=relaxed/relaxed; d=suse.de;
-	s=susede2_ed25519; t=1797243152;
-	h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
-	 mime-version:mime-version:content-type:content-type:
-	 in-reply-to:in-reply-to:references:references;
-	bh=rISePDjg3DTMoo6Fqze0dJe7QwH1trK+ZZlgWart0D0=;
-	b=RMDnM9Fni7XfYH52nhjOhc3p7mCl8wM0hrllp6+HL0ef9d+UYuMWJcZYmFYhqBYZzKsLGQ
-	VjoOKqnuqKDD3HDQ==
-Authentication-Results: smtp-out2.suse.de;
-	none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=suse.de; s=susede2_rsa;
-	t=1797243150; h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
-	 mime-version:mime-version:content-type:content-type:
-	 in-reply-to:in-reply-to:references:references;
-	bh=rISePDjg3DTMoo6Fqze0dJe7QwH1trK+ZZlgWart0D0=;
-	b=C3BP3fqUZHpzRmDGMHSxe7oxD1KCepRKyQX5JDpNHQiUtF+PvOoEfgiQkcUExoW3w2gUzz
-	MGFYYLgHs465N5ZeW/k7d3njgN1G2wRQ1N0R5pAxZ07TwmTsJutp5elXURpfKI4otpPSNO
-	K/EZtt3rW+iNn23fNoUgDwLJOpzxpnU=
-DKIM-Signature: v=1; a=ed25519-sha256; c=relaxed/relaxed; d=suse.de;
-	s=susede2_ed25519; t=1797243150;
-	h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
-	 mime-version:mime-version:content-type:content-type:
-	 in-reply-to:in-reply-to:references:references;
-	bh=rISePDjg3DTMoo6Fqze0dJe7QwH1trK+ZZlgWart0D0=;
-	b=JiEjt+F6mp4NJ6h5dbAtPYAM2+rEydMx5LCTWA8ExBwRZu/vJHtX9sPKPdVH48ZrLwc2b/
-	HcnqJk/QjZsTSaCg==
-Received: from imap1.dmz-prg2.suse.org (localhost [127.0.0.1])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature RSA-PSS (4096 bits) server-digest SHA256)
-	(No client certificate requested)
-	by imap1.dmz-prg2.suse.org (Postfix) with ESMTPS id 89C721344F;
-	Mon, 14 Dec 2026 10:12:30 +0000 (UTC)
-Received: from dovecot-director2.suse.de ([2a07:de40:b281:106:10:150:64:167])
-	by imap1.dmz-prg2.suse.org with ESMTPSA
-	id ZNhEGA7BH2vQFAAAD6G6ig
-	(envelope-from <tiwai@suse.de>); Mon, 14 Dec 2026 10:12:30 +0000
-Date: Mon, 14 Dec 2026 11:12:29 +0100
-Message-ID: <87se005fxu.wl-tiwai@suse.de>
-From: Takashi Iwai <tiwai@suse.de>
-To: Joas Antonio dos Santos <joasantonio108@gmail.com>
-Cc: tiwai@suse.com,
-	perex@perex.cz,
-	linux-sound@vger.kernel.org,
-	linux-kernel@vger.kernel.org
-Subject: Re: [PATCH] ALSA: hda: hdmi: Protect channel-map put against runtime detach
-In-Reply-To: <20261211125217.14049-1-joasantonio108@gmail.com>
-References: <20261211125217.14049-1-joasantonio108@gmail.com>
-User-Agent: Wanderlust/2.15.9 (Almost Unreal) Emacs/30.2 Mule/6.0
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=hXDE48kd
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id A7B341F01564;
+	Mon, 14 Dec 2026 10:12:40 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797243161;
+	bh=7k2Ba/ecwfECq5tFCVSUb8kYNHQVvI+6zj2c23hGn+o=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=hXDE48kdLBz4Ls1DVDfH86a+Fr4vODi60llaxmqXNjW3GLYPcxj66BvFI8EnSXHNY
+	 4svwDoeDzI0rSS1qQOgaUu7jUZC4pRSU3gzZNc4e+uJ9HOFWLrWK0Q3J4Ezp55fECu
+	 Ed2ch+oNF1Pmw089z1wcFiBClKoYlM6+HqAcgfw9SoV/PnNANo6jygrcEvAnCbs+aj
+	 2nk91wTauS9lxF4m1zXoF4j7nBI37WNEUWrEKNxF9bVE5TS+eVUsNKqAEJ/E3UkZyS
+	 XV93VdJ3nDYzqavpOHA9k2T6LR95Wplke23ut0pC8dh6+Vk2dkvZMH5S9l4JrqOAhL
+	 hBeyYBDBjdg5Q==
+Date: Mon, 14 Dec 2026 11:12:38 +0100
+From: Krzysztof Kozlowski <krzk@kernel.org>
+To: Hefei <3066883572@qq.com>
+Cc: dri-devel@lists.freedesktop.org, devicetree@vger.kernel.org, 
+	linux-kernel@vger.kernel.org, linux-input@vger.kernel.org, linux-leds@vger.kernel.org, 
+	linux-fbdev@vger.kernel.org, neil.armstrong@linaro.org, jesszhan0024@gmail.com, 
+	airlied@gmail.com, simona@ffwll.ch, maarten.lankhorst@linux.intel.com, 
+	mripard@kernel.org, tzimmermann@suse.de, robh@kernel.org, krzk+dt@kernel.org, 
+	conor+dt@kernel.org, dmitry.torokhov@gmail.com, lee@kernel.org, danielt@kernel.org, 
+	jingoohan1@gmail.com, pavel@kernel.org, griffin@kroah.com, rydberg@bitmath.org, 
+	deller@gmx.de
+Subject: Re: [PATCH v7 2/6] dt-bindings: input: add Jadard JD9365TX
+ touchscreen
+Message-ID: <20261214-quaint-holistic-boa-cf512d@quoll>
+References: <tencent_C93E80ACC0BEB9083D9EE87E575073C67D09@qq.com>
+ <20261211032431.586-1-3066883572@qq.com>
+ <tencent_5D0711763EDDFFF2A1E28C577DF859497F0A@qq.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -110,75 +64,64 @@ List-Subscribe: <mailto:linux-kernel+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0 (generated by SEMI-EPG 1.14.7 - "Harue")
-Content-Type: text/plain; charset=US-ASCII
-X-Spam-Flag: NO
-X-Spam-Score: -12.30
-X-Spamd-Result: default: False [-12.30 / 50.00];
-	SUSE_INTERNAL_BYPASS(-9.00)[];
-	BAYES_HAM(-3.00)[100.00%];
-	MID_CONTAINS_FROM(1.00)[];
-	NEURAL_HAM_LONG(-1.00)[-1.000];
-	NEURAL_HAM_SHORT(-0.20)[-1.000];
-	MIME_GOOD(-0.10)[text/plain];
-	RCVD_VIA_SMTP_AUTH(0.00)[];
-	FREEMAIL_ENVRCPT(0.00)[gmail.com];
-	MIME_TRACE(0.00)[0:+];
-	ARC_NA(0.00)[];
-	TO_DN_SOME(0.00)[];
-	FREEMAIL_TO(0.00)[gmail.com];
-	DKIM_SIGNED(0.00)[suse.de:s=susede2_rsa,suse.de:s=susede2_ed25519];
-	TO_MATCH_ENVRCPT_ALL(0.00)[];
-	FROM_HAS_DN(0.00)[];
-	RCPT_COUNT_FIVE(0.00)[5];
-	FROM_EQ_ENVFROM(0.00)[];
-	RCVD_COUNT_TWO(0.00)[2];
-	RCVD_TLS_ALL(0.00)[];
-	DBL_BLOCKED_OPENRESOLVER(0.00)[imap1.dmz-prg2.suse.org:helo]
-X-Spam-Level: 
+MIME-Version: 1.0
+Content-Type: text/plain; charset=utf-8
+Content-Disposition: inline
+In-Reply-To: <tencent_5D0711763EDDFFF2A1E28C577DF859497F0A@qq.com>
 
-On Fri, 11 Dec 2026 13:52:17 +0100,
-Joas Antonio dos Santos wrote:
+On Fri, Dec 11, 2026 at 11:24:27AM +0800, Hefei wrote:
+> Document the in-cell I2C touch companion used on JD9365TX modules.
+> Many FPCs omit the interrupt line; boards may still wire one.
 > 
-> hdmi_chmap_ctl_put() checks substream->runtime and then reloads it to
-> read the stream state.  Final PCM close clears and frees the runtime
-> under pcm->open_mutex, while the control callback holds only
-> controls_rwsem:
+> Signed-off-by: Hefei <3066883572@qq.com>
+> ---
+>  .../input/touchscreen/jadard,jd9365tx.yaml    | 63 +++++++++++++++++++
+>  MAINTAINERS                                   |  6 ++
+>  2 files changed, 69 insertions(+)
+>  create mode 100644 Documentation/devicetree/bindings/input/touchscreen/jadard,jd9365tx.yaml
 > 
->   Control PUT                         Final PCM close
->   -----------                         ---------------
->   snd_ctl_elem_write()
->     down_read(controls_rwsem)
->     hdmi_chmap_ctl_put()
->       check substream->runtime
->                                       lock(pcm->open_mutex)
->                                       snd_pcm_release_substream()
->                                         snd_pcm_detach_substream()
->                                           substream->runtime = NULL
->                                           kfree(runtime)
->                                       unlock(pcm->open_mutex)
->       substream->runtime->state
->         NULL or freed-pointer access
->     up_read(controls_rwsem)
-> 
-> Commit bb4834d5242c ("ALSA: pcm: Protect channel-map reads against
-> runtime detach") fixed this for the generic pcm_chmap_ctl_get(), but the
-> HDMI codecs replace the put callback of the same control with
-> hdmi_chmap_ctl_put(), which has the same pattern and was not converted.
-> 
-> Copy the stream state under open_mutex, as the generic get does.  Use
-> trylock with -EBUSY for the same reason: snd_pcm_dev_disconnect() takes
-> open_mutex before removing controls under controls_rwsem.
-> 
-> Fixes: d45e6889ee69 ("ALSA: hda - Provide the proper channel mapping for generic HDMI driver")
-> Cc: stable@vger.kernel.org
-> Signed-off-by: Joas Antonio dos Santos <joasantonio108@gmail.com>
+> diff --git a/Documentation/devicetree/bindings/input/touchscreen/jadard,jd9365tx.yaml b/Documentation/devicetree/bindings/input/touchscreen/jadard,jd9365tx.yaml
+> new file mode 100644
+> index 0000000..a49a558
+> --- /dev/null
+> +++ b/Documentation/devicetree/bindings/input/touchscreen/jadard,jd9365tx.yaml
+> @@ -0,0 +1,63 @@
+> +# SPDX-License-Identifier: (GPL-2.0-only OR BSD-2-Clause)
+> +%YAML 1.2
+> +---
+> +$id: http://devicetree.org/schemas/input/touchscreen/jadard,jd9365tx.yaml#
+> +$schema: http://devicetree.org/meta-schemas/core.yaml#
+> +
+> +title: Jadard JD9365TX in-cell touchscreen
+> +
+> +maintainers:
+> +  - Hefei <3066883572@qq.com>
+> +
+> +description: |
 
-Applied to for-next branch now.
-If you have a further fix (e.g. suggestion from Sashiko), please
-submit an incremental fix.
+Do not need '|' unless you need to preserve formatting.
 
+Reviewed-by: Krzysztof Kozlowski <krzysztof.kozlowski@oss.qualcomm.com>
 
-thanks,
+<form letter>
+This is an automated instruction, just in case, because many review
+tags are being ignored. If you know the process, just skip it entirely
+(please do not feel offended by me posting it here - no bad intentions
+intended, no patronizing, I just want to avoid wasted efforts). If you
+do not know the process, here is a short explanation:
 
-Takashi
+Please add Acked-by/Reviewed-by/Tested-by tags when posting new
+versions of patchset, under or above your Signed-off-by tag, unless
+patch changed significantly (e.g. new properties added to the DT
+bindings). Tag is "received", when provided in a message replied to you
+on the mailing list. Tools like b4 can help here ('b4 trailers -u ...').
+However, there's no need to repost patches *only* to add the tags. The
+upstream maintainer will do that for tags received on the version they
+apply.
+
+https://elixir.bootlin.com/linux/v6.15/source/Documentation/process/submitting-patches.rst#L591
+</form letter>
+
+Best regards,
+Krzysztof
+
