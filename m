@@ -1,48 +1,98 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.167.43
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797273577;
-	b=J9gZ/uA1vcus3b5I6cjYhpA+UZrLEY9Gdv00sEnSM4HGWRU8eyRwp1UvhYwgzdRNj7j/
-	 9Uh4sFJ9mT1hgNiMtMaWaZZHSGTFw84MxOfojX8CymQzEjtgImaP3NWMMk/PIhusRG/kl
-	 CY5M09LY5zjssrLUA9ifZ+c74nGOoZpbesygc40hZ+JSYmxzpwHMz1iXiqeRJCCUEOD7V
-	 2N8GDrORvQeMoZFu5MaVotFGQ4nW8qSm5xSU44XM0o+gTjLLmAE+fO1DbMoVM+ITrD0Nf
-	 LesqQVhqbRUn/ToB0jyCQRlhn7dFG0D4VCKkWtSKCohsOg+X9pu1j4i21oDqnZgl9Dw==
+	t=1797273658;
+	b=CksSV+AOzcNz4wqcE0fvFCLLYRqltQVxOuCnwdLv5Z+wNGsK7nh+2SNHJVLkzyD09EOK
+	 8J3dDZE5nqqA18faaOTSpYOZPF0cCXZ16NMTTSH0farBaTyyhDXw0t4lGb468WfCeJkOB
+	 aja+u/nvlatNiFY8DSZbk05d9dOxYAZXh4GwwT7L16YstGWLBnlMSroGNlLlqMHz9Y7q9
+	 1AtsyQNmnBqhfIJFTeMXxy8Vig/ZSFWDoLlCkvkVOzRgfLBmAN/g67O1okP2WqoG3mKyP
+	 k1jTjJFiREqGykBNKD/2pd3+Z/lIsgEiifDZWj197DKjjR/cunXbFSRhv4iQoQ5iZHg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797273577;
-	h=Received:DKIM-Signature:From:Date:Subject:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding:Message-Id:References:In-Reply-To:To:Cc:
-	 X-Mailer:X-Developer-Signature:X-Developer-Key;
-	bh=eoLgawF6+9TCKCq03cFe5BeOw9mayPIUGtHYhMgFFbs=;
-	b=3mXTcOkyqF8RNF3GTD/VcKfF0hm58jyOHJKqlXyxQGId6Tn+mVxmCQ2wI8BHbXtFbHuL
-	 lI8XN22Ms84XTaE0n1XbnyyldF4W4xVlSZxuoM7c49mWXYETkrjAPIJsWgOieQADdyP9O
-	 trg/zPxs5rerA6CB22uoqWyjLNxgYLRIEeLEp1Np01TMrhi/8EZRaF1pwDOxR0FNhq+pO
-	 gwXC+BxWCu6rlMgcb1m5c01mqFnzHAWAST7tgGeckaVH6eKFbVj8KJG12ola0gHVytH9V
-	 Fi3Pb7AoFE9c5qYL4Xqc9fn6dMiHw9jOCz1/6lHNZ4r4FCFRwXlADRNcVAzTBifSh+Q==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797273658;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=jgM1Ho50/0lReI2zA7oIIMJUYAbFlx/npYi3Sj50dcA=;
+	b=JFRc39WJ70vZ2y2cRMd3pcU87FyDFTPlbVawyUoJXjdEb94+pGbwdC43IkJzt5pqYh1E
+	 D7G0LNE2oiFLCpZ5fG4tR0y9xKhI+sUWT0bvFaVWspfXhnc3tLNFcEcisC8HnF96fvJVS
+	 wcdrfoq/5wb/aE1JD2RyufpxnpQpQkLtjnRlpWrWNFCq94vhalRhpgTqYc4Mrwqw0XQjh
+	 VyrRBqLCGxOmthLhqwk44hWGXDZSganoW35t6Al4HTvDuiEuhuQUdMjIsuit4N1cBkEkC
+	 BmFzKgVUjKIUwRg9nwhuxPCKBGAbwZcLyAOVx30lTtZ8Zy4iD1Dbo/CGQYTgS9uYeMQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Moio3WQu;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=RqH0J3T5;
+	arc=none smtp.remote-ip=209.85.167.43
+Received: from mail-lf1-f43.google.com (mail-lf1-f43.google.com [209.85.167.43])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 80B10606A327;
-	Mon, 14 Dec 2026 18:39:37 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E4F7A606A31D
+	for <linux-kernel@vger.kernel.org>; Mon, 14 Dec 2026 18:40:57 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E4F7A606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Moio3WQu
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 3CB121F01569;
-	Mon, 14 Dec 2026 18:39:33 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797273577;
-	bh=eoLgawF6+9TCKCq03cFe5BeOw9mayPIUGtHYhMgFFbs=;
-	h=From:Date:Subject:References:In-Reply-To:To:Cc;
-	b=Moio3WQujCG5jqwZIQTiq7yMn6XQriRzMXZot31x2zC+yiAJ8YeoCFyWccNhLSrVs
-	 nXH4FR4qtZXqwPPkugL2lOV+y4ekG+LUluMARSSOG3+zUIN5AtrdCAds0ADMn8tzzA
-	 2jOPWYUx2ImWGDP4K5BpYauT/LIClBFbN+EZhyGIXJI1/Ql9ebx12IdwotlVSGmHTc
-	 mEPdDtre4FiIIdvVm1CC+hXSqT/7V+oyaDc9/jbcc1eAMxUA3lVrMyLPg0z8sG5bO/
-	 Q8ePJVMzIaeTJXVkY4HSIBPoFxRtpbLBKO1JW8L3vGSE1OQwA0vj67zQrI3IsetmG3
-	 2z/dqXZc38EUQ==
-From: Christian Brauner <brauner@kernel.org>
-Date: Mon, 14 Dec 2026 19:38:22 +0100
-Subject: [PATCH RFC 09/10] lockdep/selftests: test the page fault wait type
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=RqH0J3T5
+Received: by mail-lf1-f43.google.com with SMTP id 2adb3069b0e04-5c0a520df2eso2564422e87.0
+        for <linux-kernel@vger.kernel.org>; Mon, 14 Dec 2026 10:40:57 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1797273656; x=1797878456; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=jgM1Ho50/0lReI2zA7oIIMJUYAbFlx/npYi3Sj50dcA=;
+        b=RqH0J3T5uCFpQV7vs9GJ5jKyTXhRyRmhYX22t2rdpxEGRGQwptXfkn5kWroO68VYZU
+         zEJneNw6avp7lwNBFK1Q6IhZWpYML8ciq/z/cEZtcNlrLnA85kUDJUKJXrNhFy9iZ6gP
+         koumpKstGfu9WLqUZ+HBuhj0MWV0lzKFDCd87nmwU1dtoFJgXYoLzf17ZNpMxZ+HHNwT
+         PSt/O17jGSZPWmleCXvkkZ/VIczFEBZq8yx700bA8TjRuHeEu6IfBDCkCsDp/fgPYBVF
+         DqonVIXKtHS42+mQukDCkReUh33F7eggSCqb0FBPpLoWkFXqDmIUJ1J/0eYGA7Q7rmPM
+         x5eA==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797273656; x=1797878456;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=jgM1Ho50/0lReI2zA7oIIMJUYAbFlx/npYi3Sj50dcA=;
+        b=abBkSGt8NmOcFnpFQS4jgzMrbV3IiC0r4SBG9VqK9W3w528VkbgmnMs1bUzTjlN8jH
+         Ggke5YfKMj1C2DZhoNYt+zLDWYyXrDlOugtq1Ubt4Lt9+K7yrLUGphbmJ3zZNBkEnRrK
+         9HMcpNCLBbbDIh07DSwniEGAJhm9OMKRxReCtrI53siOUCTlEhboSbvhv9nrF4W8U0+8
+         vMp+F6eclJUr6+NG3W1uS/9tvCFnpGABs/rjobaMHBjrrAGTBV1ephxbNe85qKZI2Jku
+         LnOT7DfDOcF+HGZh7KN4eEWKO67eB7L5vIm3BPcw0MGOkepL/eKl3PPTL7ZP4LIdjWio
+         Nl/w==
+X-Forwarded-Encrypted: i=1; AL+hErF95qSRQbXWSfViirb2ipJCT3EvlWErDsapdXUfETsKJMHm3G6M9EJisci6QdzRwDu6vRGXT5jxUVdYeCs=@vger.kernel.org
+X-Gm-Message-State: AB4q+uEc+qv9pMy/8mrVmnNy+RKrcQbaZTd4nPXVO6hQ/TzwYZxb6mcH
+	yTzyujFOyn5c7rKSSyY/314bHjuNkudutnYVhjE26mSFpCI7462Q6hTd
+X-Gm-Gg: AZFdTZciUqcDjf3Amx0wXvQHlgoybKCgDIuX5fdeqz/dIa7pIgANVtpuEy+TVIVD/GK
+	/Dnm+tC302XrfCDDDJI9fMdJZuG7SH/cxvHydmws5EI1k5SriZgFgLR0dNrPCRGOT+tXBdH9rPA
+	7wP3wkExpcQOj/07SZizcUIQUnPpXpG/ERHoQYIQ0iPaC3RLFACco25+0ia/4FkOeX4E4timFsh
+	sYPHdZfInDqj0ZuzpENejKBLionSOuRW2CPTKenN7LZt+YdeyOOa+4Ix7YBHayx1EH3JAtdEvnj
+	VnaCkQdUBckW3QNoqVmvQGirkDZBUccJaWDOAJ6fWfzLrDVoCxzVXLG24Byp10e+a2UuPwo9nNz
+	5vRiQKoZW2Xa8ZE3olp1Al5/HrIvYMcFb6ksDFdhlypM2+IXG8HwjGRU+uTdNdukswBLxwcnhyC
+	JTvyoQWQgx2hfoKX1K7xfccC3GDbxgZU1tmhFm6cJwmW4QvkJV9nLWvAzKuZ1oVZtJo77bpfxvY
+	F6ygpbte+gfwyFtyrSMtm5Ppn9ad6knxtWuGsUob9bfuYNDtoU7tDgtVKIRifXcVUq8EVX6HnsX
+	zJJ/aDYfz3U68KlP3ozekHEDQMso22SZLE270/0Z0/AFpHTkD0JrB9I+SNmY668sHJLcPtvYT6S
+	z
+X-Received: by 2002:a05:6512:3d8e:b0:5bf:cf80:aa76 with SMTP id 2adb3069b0e04-5c518175d78mr1770716e87.0.1797273655781;
+        Mon, 14 Dec 2026 10:40:55 -0800 (PST)
+Received: from localhost.localdomain (nat-239-161.ksat.no. [192.146.239.161])
+        by smtp.gmail.com with ESMTPSA id 38308e7fff4ca-3b5bf5a5be4sm13610331fa.27.2026.12.14.10.40.54
+        (version=TLS1_3 cipher=TLS_CHACHA20_POLY1305_SHA256 bits=256/256);
+        Mon, 14 Dec 2026 10:40:55 -0800 (PST)
+From: Odin Bjerke <od.bjerke@gmail.com>
+To: Catalin Marinas <catalin.marinas@arm.com>,
+	Will Deacon <will@kernel.org>,
+	Masami Hiramatsu <mhiramat@kernel.org>,
+	Oleg Nesterov <oleg@redhat.com>,
+	Peter Zijlstra <peterz@infradead.org>
+Cc: Mark Rutland <mark.rutland@arm.com>,
+	linux-arm-kernel@lists.infradead.org,
+	linux-trace-kernel@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	Odin Bjerke <od.bjerke@gmail.com>
+Subject: [BUG] arm64: uprobes: simulated instructions leave PSTATE.BTYPE stale
+Date: Mon, 14 Dec 2026 19:40:47 +0100
+Message-ID: <20261214184053.7427-1-od.bjerke@gmail.com>
+X-Mailer: git-send-email 2.50.1
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -52,238 +102,199 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-Message-Id: <20261214-work-lockdep-nofault-v1-9-0c9180dc78a5@kernel.org>
-References: <20261214-work-lockdep-nofault-v1-0-0c9180dc78a5@kernel.org>
-In-Reply-To: <20261214-work-lockdep-nofault-v1-0-0c9180dc78a5@kernel.org>
-To: Peter Zijlstra <peterz@infradead.org>, Jan Kara <jack@suse.cz>, 
- linux-fsdevel@vger.kernel.org
-Cc: Josef Bacik <josef@toxicpanda.com>, Chris Mason <mason@kernel.org>, 
- linux-kernel@vger.kernel.org, Thomas Gleixner <tglx@kernel.org>, 
- x86@kernel.org, linux-arm-kernel@lists.infradead.org, 
- linux-riscv@lists.infradead.org, linux-mm@kvack.org, 
- linux-rt-devel@lists.linux.dev, David Hildenbrand <david@kernel.org>, 
- Michal Hocko <mhocko@suse.com>, Alexander Viro <viro@zeniv.linux.org.uk>, 
- bpf@vger.kernel.org, Linus Torvalds <torvalds@linux-foundation.org>, 
- "Christian Brauner (Amutable)" <brauner@kernel.org>
-X-Mailer: b4 0.17-dev-79e7b
-X-Developer-Signature: v=1; a=openpgp-sha256; l=5448; i=brauner@kernel.org;
- h=from:subject:message-id; bh=mwtuXjxR2cY1oCiXWDtyDKLXGNtECM4d4HsJul8SIZ4=;
- b=owEBbQKS/ZANAwAKAY6wVtU+7LEtAcsmYgBrIDe3YNw4lFI2uslZY91JYcgsWzQY/XwSYXwT/
- 20/lJpZWGuJAjMEAAEKAB0WIQTtu2ty45EtvVdSETCOsFbVPuyxLQUCayA3twAKCRCOsFbVPuyx
- LQ+OD/4s2tRYmWp4ltPFuVulJktjtA6BJmVuLWDF6jAJ3c3HzeVR1V3rhPeYr5p2Qg57Eg4zy5y
- tt6VLWT0iOAuyQqvT/ZrVeLuYRJaq30YVbBxOfIHin9wcW5vWGL9mD/NL6KG+xTeR6wsiMgEjPv
- XPVKfo/jPIh32sn9jKMs8MPcb9IhSf2Qk3LZOZ7LrEDF+5+d4wcLl+iEqf9bo5ei8kdx2HOuGYl
- 43/dr6AQmFhMXj2jT2+bObm1m3SYdbj6UWCEdZekZWdwnVlpq66QESJz064f5A7CZjE8QozOryj
- Hq+yhaZaAbeQcPhiasU1mxgCtZP4lJiWdvOA69+ANzIJLnXxahYI++cjydyr2HhKiVE1r9sL2mo
- 9x+MbFlmsEL+HezqgSDz2Xozu3RO6Wy6c/j5pkJkYUCtTG95thye4o2eKL5wW+Bn3rriYWCk3UT
- QhqEEZtne9WtoCYuDiLzVWAh2uC1oycLwZKFSbUjok8/NpAULNqy7ezEUNtJnn2cXd5eH/jSU/h
- Vfh/Ho8vooo9AjrDnbvaQMhjQ1f1VQXK0LGzw/N2sCf45UtL7na7aZ62QAymVkFlN7IUJQExrpu
- UGqBwT+0kE01AK6fDE/SSe2ltWD7YrYk1hvAKRTl5/0fZ6y2ivdTJK4wuqkL0vhtS1ps7zQzEM8
- TAKRUMTxDuTppZw==
-X-Developer-Key: i=brauner@kernel.org; a=openpgp;
- fpr=4880B8C9BD0E5106FC070F4F7B3C391EFEA93624
+Content-Transfer-Encoding: 8bit
 
-Make sure that a lock marked with lockdep_set_nofault() behaves like a
-sleeping lock that doesn't allow page faults:
+Hi,
 
-- it can be taken under a mutex but not under a spinlock
-- a mutex and another marked lock can be taken under it
-- a lock that needs LD_WAIT_FAULT can be taken under a mutex
-- but not under the marked lock, not with another mutex in between and
-  not when the marked lock was taken with a trylock
-- a trylock of a lock that needs LD_WAIT_FAULT is fine
-- marking a lock whose class is registered already works
+On arm64 with BTI, a uprobe on an instruction that the kernel
+simulates, rather than steps out of line, can make the probed task die
+with SIGILL. The simulation updates the PC, but leaves PSTATE.BTYPE as
+it was when the probed instruction was reached. If that was by an
+indirect branch, and the simulated instruction passes control into a
+guarded page at an instruction that isn't a valid landing pad for that
+BTYPE, the task takes a Branch Target exception.
 
-An rwsem with LD_WAIT_FAULT stands in for mmap_lock.
+A probed empty callback is enough: an atexit() handler in a program
+built without BTI, on a distribution whose libc is built with BTI, such
+as Debian 13, gets SIGILL in exit(). It was first noticed with BPF
+programs attached to uprobes, and reproduces with a trace event alone.
+This has been possible since BTI support for userspace, in v5.8, and
+reproduces on v7.4-rc7.
 
-Signed-off-by: Christian Brauner (Amutable) <brauner@kernel.org>
+For uprobes, arch_uprobe_skip_sstep() simulates NOP, B, BL, B.cond,
+CBZ, CBNZ, TBZ, TBNZ, ADR, ADRP, BR, BLR and RET. Executing any of these
+but BR and BLR would have set BTYPE to 0, as stepping them out of line
+in an unguarded slot does. Commit 0537c4cd71e3 ("arm64: BTI: Reset
+BTYPE when skipping emulated instructions") fixed the same omission for
+instructions emulated on a trap, in arm64_skip_faulting_instruction(),
+which simulate_nop() uses. The other simulate_*() handlers weren't
+changed.
+
+The reproducer, target.c, calls a lone RET, in a page without PROT_BTI,
+with BLR from a page that it maps PROT_BTI. It needs root, a CPU with
+BTI, CONFIG_ARM64_BTI and CONFIG_UPROBE_EVENTS, a C compiler and
+objdump.
+
+$ cat target.c
+/*
+ * caller() calls callee() with BLR from a PROT_BTI page. callee() is a lone
+ * RET in a page without PROT_BTI. Prints "returned" if the call returns.
+ *
+ * Build without BTI, so that only caller()'s page is guarded:
+ *   cc -O2 -mbranch-protection=none -o target target.c
+ */
+#include <stdio.h>
+#include <unistd.h>
+#include <sys/mman.h>
+
+#ifndef PROT_BTI
+#define PROT_BTI 0x10
+#endif
+
+void caller(void (*fn)(void));
+void callee(void);
+
+/* 64K apart: each on a page of its own, whatever the page size. */
+__asm__(
+	"	.text\n"
+	"	.balign	65536\n"
+	"	.globl	caller\n"
+	"	.type	caller, %function\n"
+	"caller:\n"
+	"	hint	34\n"				/* bti c */
+	"	stp	x29, x30, [sp, #-16]!\n"
+	"	blr	x0\n"				/* BTYPE = 0b10 */
+	"	ldp	x29, x30, [sp], #16\n"		/* callee's RET returns here */
+	"	ret\n"
+	"	.size	caller, . - caller\n"
+	"	.balign	65536\n"
+	"	.globl	callee\n"
+	"	.type	callee, %function\n"
+	"callee:\n"
+	"	ret\n"					/* the probed instruction */
+	"	.size	callee, . - callee\n");
+
+int main(void)
+{
+	if (mprotect((void *)caller, getpagesize(),
+		     PROT_READ | PROT_EXEC | PROT_BTI)) {
+		perror("mprotect(PROT_BTI)");
+		return 1;
+	}
+	caller(callee);
+	puts("returned");
+	return 0;
+}
+$ cat repro.sh
+#!/bin/sh
+# Runs ./target without, then with, a uprobe on callee's RET. Run as root.
+set -eu
+cd "$(dirname "$0")"
+cc -O2 -mbranch-protection=none -o target target.c
+off=$(objdump -dF target |
+	sed -n 's/^[0-9a-f]* <callee> (File Offset: \(0x[0-9a-f]*\)):$/\1/p')
+
+t=/sys/kernel/tracing
+[ -e $t/uprobe_events ] || mount -t tracefs nodev $t
+
+echo "without a probe:"
+./target
+
+echo "with a probe on callee's RET, at file offset $off:"
+echo "p:bti_repro $PWD/target:$off" >> $t/uprobe_events
+e=$t/events/uprobes/bti_repro
+trap 'echo 0 > $e/enable; echo "-:bti_repro" >> $t/uprobe_events' EXIT
+echo 1 > $e/enable
+status=0
+./target || status=$?
+echo "exit status $status"
+grep bti_repro $t/uprobe_profile
+$ sudo ./repro.sh
+without a probe:
+returned
+with a probe on callee's RET, at file offset 0x30000:
+Illegal instruction
+exit status 132
+  /arm64-uprobes-btype/target bti_repro                                                  1
+
+With debug.exception-trace=1, the kernel logs:
+
+    target[138]: unhandled exception: undefined instruction in target[2000c,420000+1000]
+    CPU: 0 UID: 0 PID: 138 Comm: target Not tainted 7.4.0-rc7 #1 PREEMPT(full)
+    Hardware name: linux,dummy-virt (DT)
+    pstate: 00001800 (nzcv daif -PAN -UAO -TCO -DIT +SSBS BTYPE=-c)
+    pc : 000000000042000c
+
+The PC is the LDP after the BLR in the guarded caller, where the
+simulated RET returned with BTYPE still 0b10 from the BLR.
+
+Two related points, which the fix below doesn't address:
+
+- simulate_br_blr() doesn't set BTYPE as BR or BLR would, so a probed
+  indirect branch's target is checked against the stale BTYPE, and
+  with the fix, not at all. BR's value would depend on the register and
+  on whether the BR's page is guarded.
+
+- kprobes shares the handlers, through arch_simulate_insn(), but with
+  CONFIG_ARM64_BTI_KERNEL every indirect branch target is a BTI or
+  PACIxSP, which kprobes steps, so I know of no trigger there. Clearing
+  BTYPE in the handlers, rather than in arch_uprobe_skip_sstep(), would
+  cover both.
+
+The output above is from mainline v7.4-rc7, arm64 defconfig plus FTRACE
+and UPROBE_EVENTS, not tainted, in QEMU 11.1.3 (-accel hvf -cpu host)
+on an Apple M3 Pro, which has BTI:
+
+    $ cat /proc/version
+    Linux version 7.4.0-rc7 (root@619d2a380482) (gcc (Debian 14.2.0-19) 14.2.0, GNU ld (GNU Binutils for Debian) 2.44) #1 SMP PREEMPT_DYNAMIC Mon Dec 14 17:57:21 UTC 2026
+    $ uname -mi
+    aarch64 unknown
+
+With the fix, the probed target prints "returned". The atexit() case
+was found on the same machine, in Docker Desktop's VM (7.0.14-linuxkit)
+with Debian 13 userspace.
+
+Thanks
+
+-- >8 --
+Subject: [PATCH] arm64: uprobes: Reset BTYPE when simulating an instruction
+
+A uprobe on an instruction the kernel simulates (B, BL, B.cond, CBZ,
+CBNZ, TBZ, TBNZ, ADR, ADRP, BR, BLR, RET) leaves PSTATE.BTYPE as it
+was when the probed instruction was reached. Executing the
+instruction would have changed it, to 0 for all but BR and BLR. If
+the probed instruction was reached by an indirect branch, and passes
+control into a guarded page at an instruction that isn't a
+compatible landing pad, the task takes a Branch Target exception and
+gets SIGILL. A uprobe on a RET in a non-BTI callback that returns to
+a BTI-enabled caller is enough.
+
+Reset BTYPE before simulating the instruction, as
+commit 0537c4cd71e3 ("arm64: BTI: Reset BTYPE when skipping emulated
+instructions") does for instructions emulated on a trap.
+
+Fixes: 8ef8f360cf30 ("arm64: Basic Branch Target Identification support")
+Cc: stable@vger.kernel.org
+Signed-off-by: Odin Bjerke <od.bjerke@gmail.com>
 ---
- lib/locking-selftest.c | 162 +++++++++++++++++++++++++++++++++++++++++++++++++
- 1 file changed, 162 insertions(+)
+ arch/arm64/kernel/probes/uprobes.c | 7 +++++++
+ 1 file changed, 7 insertions(+)
 
-diff --git a/lib/locking-selftest.c b/lib/locking-selftest.c
-index c3d976c801bb..a84b5b1a3dad 100644
---- a/lib/locking-selftest.c
-+++ b/lib/locking-selftest.c
-@@ -2643,6 +2643,166 @@ static void wait_context_tests(void)
- 	pr_cont("\n");
- }
+diff --git a/arch/arm64/kernel/probes/uprobes.c b/arch/arm64/kernel/probes/uprobes.c
+index 1e6ac47..3175b9d 100644
+--- a/arch/arm64/kernel/probes/uprobes.c
++++ b/arch/arm64/kernel/probes/uprobes.c
+@@ -117,6 +117,13 @@ bool arch_uprobe_skip_sstep(struct arch_uprobe *auprobe, struct pt_regs *regs)
+ 	insn = le32_to_cpu(auprobe->insn);
+ 	addr = instruction_pointer(regs);
  
-+/*
-+ * A lock marked with lockdep_set_nofault() is a sleeping lock: it can be
-+ * taken wherever a mutex can and other sleeping locks can be taken under it.
-+ * A lock that needs LD_WAIT_FAULT can't. mutex_A is the marked lock, mutex_B
-+ * is a plain mutex and rwsem_A stands in for mmap_lock. reset_locks() resets
-+ * all three after each test.
-+ */
-+static void nofault_locks_init(void)
-+{
-+	lockdep_set_nofault(&mutex_A);
-+	lockdep_set_wait_type(&rwsem_A, LD_WAIT_FAULT);
-+}
++	/*
++	 * The probed instruction is not executed, so PSTATE.BTYPE still holds
++	 * the value it was reached with. Clear it, as executing the instruction
++	 * would have done (BR and BLR would have set it, which is not emulated).
++	 */
++	regs->pstate &= ~PSR_BTYPE_MASK;
 +
-+static void nofault_in_mutex(void)
-+{
-+	nofault_locks_init();
-+	mutex_lock(&mutex_B);
-+	mutex_lock(&mutex_A);
-+	mutex_unlock(&mutex_A);
-+	mutex_unlock(&mutex_B);
-+}
-+
-+static void mutex_in_nofault(void)
-+{
-+	nofault_locks_init();
-+	mutex_lock(&mutex_A);
-+	mutex_lock(&mutex_B);
-+	mutex_unlock(&mutex_B);
-+	mutex_unlock(&mutex_A);
-+}
-+
-+static void nofault_in_nofault(void)
-+{
-+	nofault_locks_init();
-+	lockdep_set_nofault(&mutex_B);
-+	mutex_lock(&mutex_A);
-+	mutex_lock(&mutex_B);
-+	mutex_unlock(&mutex_B);
-+	mutex_unlock(&mutex_A);
-+}
-+
-+static void nofault_in_spinlock(void)
-+{
-+	nofault_locks_init();
-+	spin_lock(&lock_A);
-+	mutex_lock(&mutex_A);
-+	mutex_unlock(&mutex_A);
-+	spin_unlock(&lock_A);
-+}
-+
-+static void fault_in_mutex(void)
-+{
-+	nofault_locks_init();
-+	mutex_lock(&mutex_B);
-+	down_read(&rwsem_A);
-+	up_read(&rwsem_A);
-+	mutex_unlock(&mutex_B);
-+}
-+
-+static void fault_in_nofault(void)
-+{
-+	nofault_locks_init();
-+	mutex_lock(&mutex_A);
-+	down_read(&rwsem_A);
-+	up_read(&rwsem_A);
-+	mutex_unlock(&mutex_A);
-+}
-+
-+static void fault_in_mutex_in_nofault(void)
-+{
-+	nofault_locks_init();
-+	mutex_lock(&mutex_A);
-+	mutex_lock(&mutex_B);
-+	down_read(&rwsem_A);
-+	up_read(&rwsem_A);
-+	mutex_unlock(&mutex_B);
-+	mutex_unlock(&mutex_A);
-+}
-+
-+static void fault_in_trylocked_nofault(void)
-+{
-+	nofault_locks_init();
-+	if (mutex_trylock(&mutex_A)) {
-+		down_read(&rwsem_A);
-+		up_read(&rwsem_A);
-+		mutex_unlock(&mutex_A);
-+	}
-+}
-+
-+static void fault_trylock_in_nofault(void)
-+{
-+	nofault_locks_init();
-+	mutex_lock(&mutex_A);
-+	if (down_read_trylock(&rwsem_A))
-+		up_read(&rwsem_A);
-+	mutex_unlock(&mutex_A);
-+}
-+
-+static void nofault_after_use(void)
-+{
-+	lockdep_set_wait_type(&rwsem_A, LD_WAIT_FAULT);
-+
-+	/* Register the class before the lock is marked. */
-+	mutex_lock(&mutex_A);
-+	mutex_unlock(&mutex_A);
-+	lockdep_set_nofault(&mutex_A);
-+
-+	mutex_lock(&mutex_A);
-+	down_read(&rwsem_A);
-+	up_read(&rwsem_A);
-+	mutex_unlock(&mutex_A);
-+}
-+
-+static void nofault_tests(void)
-+{
-+	printk("  --------------------------------------------------------------------------\n");
-+	printk("  | page fault wait type tests |\n");
-+	printk("  --------------------------------------------------------------------------\n");
-+
-+	print_testname("nofault mutex in mutex");
-+	dotest(nofault_in_mutex, SUCCESS, LOCKTYPE_MUTEX);
-+	pr_cont("\n");
-+
-+	print_testname("mutex in nofault mutex");
-+	dotest(mutex_in_nofault, SUCCESS, LOCKTYPE_MUTEX);
-+	pr_cont("\n");
-+
-+	print_testname("nofault mutex in nofault mutex");
-+	dotest(nofault_in_nofault, SUCCESS, LOCKTYPE_MUTEX);
-+	pr_cont("\n");
-+
-+	print_testname("nofault mutex in spinlock");
-+	dotest(nofault_in_spinlock, FAILURE, LOCKTYPE_MUTEX);
-+	pr_cont("\n");
-+
-+	print_testname("fault in mutex");
-+	dotest(fault_in_mutex, SUCCESS, LOCKTYPE_MUTEX);
-+	pr_cont("\n");
-+
-+	print_testname("fault in nofault mutex");
-+	dotest(fault_in_nofault, FAILURE, LOCKTYPE_MUTEX);
-+	pr_cont("\n");
-+
-+	print_testname("fault in mutex in nofault mutex");
-+	dotest(fault_in_mutex_in_nofault, FAILURE, LOCKTYPE_MUTEX);
-+	pr_cont("\n");
-+
-+	print_testname("fault in trylocked nofault mutex");
-+	dotest(fault_in_trylocked_nofault, FAILURE, LOCKTYPE_MUTEX);
-+	pr_cont("\n");
-+
-+	print_testname("fault trylock in nofault mutex");
-+	dotest(fault_trylock_in_nofault, SUCCESS, LOCKTYPE_MUTEX);
-+	pr_cont("\n");
-+
-+	print_testname("fault in mutex marked after use");
-+	dotest(nofault_after_use, FAILURE, LOCKTYPE_MUTEX);
-+	pr_cont("\n");
-+}
-+
- static void local_lock_2(void)
- {
- 	local_lock(&local_A);	/* IRQ-ON */
-@@ -2950,6 +3110,8 @@ void locking_selftest(void)
- 	if (IS_ENABLED(CONFIG_PROVE_RAW_LOCK_NESTING))
- 		wait_context_tests();
+ 	if (auprobe->api.handler)
+ 		auprobe->api.handler(insn, addr, regs);
  
-+	nofault_tests();
-+
- 	local_lock_tests();
- 
- 	print_testname("hardirq_unsafe_softirq_safe");
-
--- 
-2.53.0
-
