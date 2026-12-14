@@ -1,74 +1,74 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.161.69
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.161.70
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797211030;
-	b=qK7s25Xzqc5yxHRnRqpaMiux7foD0DTqj9kd0oRbCa0+3M16yyw7SYjNx0vcS10WIJaF
-	 nd6rjsvPSuybaQUVkPTTiwybxlRBJLGEUVCnckZmMafzSx3akWUkikStr2oYPSaOJzFqK
-	 EpMykPMe4OGnNz8MOqulpXgid7GYlzRPkk4dqJGDV40thCCyYtfGLv3yFSf/XKoWW55a+
-	 P2+s3v59ax99+1yVS9BevKfwk2kV5wEMzVv3yv56bFxV+7jaRgULtIceRCFQ562mmtze1
-	 L/vU1SfiRMW/J6f7dHHJ/WiBsM8aqRffTR5tZb0asTPIbY/DaIKnBM4q12HDUkZL1tA==
+	t=1797211021;
+	b=YNtIXfsLaaobZDTWi+pt2Y9JErTk4Qp9Q7WTR9F6JL+ADDFh5fsS+qHghz8Bw1gDtDRj
+	 W9owan0VroiLLQaO33ctxfrVmdbd1YReCMTMxcB3NIaRV2/j3gUALsW87v2dTCXXPFTcD
+	 2FIGmDrEGUxCPAY4bMWJ9i69QO9uGaQhWGT94CNzYqNlczfb7TrNiNd/v+/g7RQl+FE0Q
+	 GhOH2jm+Yp7qLd2sWJFeuydrepYl4IZx8YtCPpmqUJ8iN33LS4prylLU+ulEvFDohfsoX
+	 LFsIokfvD9pwpWOLrEtE2itsOZl3WQc8S4naQO014CBPvXg2PJKccsUcC4MQGAJ4F7g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797211030;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797211021;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Received:Date:In-Reply-To:
 	 Mime-Version:References:X-Mailer:Message-ID:Subject:From:To:Cc:
 	 Content-Type;
-	bh=9sirKY4ZOCmyNflZnk4y+qi4Ui57IjqwdCJzGGhaEAI=;
-	b=megHAGoQB+uz+tPnfeO9NB0b1Fs5CQB9L1Hb7UIHU8PIdBOsiVtZNNA0NWXvxznaGvHJ
-	 8dcIWb68m+dNAHP0itoQsyGrdAy71zgOqBWm3jLx4Z1oWVkF0xBJCiiq4lPesSo5wba4C
-	 3VuHsId2rMgxqmbJdwRXV2TzkVO5k91hhC2ohYeLo9SxBaQl9Yn3ZpZ+ZfINHcNkD6jy0
-	 VeaYVtP1WHHlJx0MjYvtMkHe7M36RbjS/qAEzMYHEqKP8fy5dRFbSeJ6FfU+S9GTaqr1p
-	 p9HKoGAwnTTvxUtcgbZVU06vl9DECFgH+A6Sl5r6Wfw2f1CSdOzM59VB1qdxCtKoWBQ==
+	bh=YVwoiTMTy2EeqmivEjjE4mKbtLwI+B4Mvm3CnuFF0HY=;
+	b=wFEGQ2382eXcPOQ8qPgf/R5+NxL43K0aJZewmqCaL8RerrHxApw7nyFpy4NPqTbiZmKH
+	 edd8a0PA+0XKGtLXHNo06fZNLgAmKaNr/is7J7iDFh7t+LDiXP+UBWnelwvqqqTSeXeKr
+	 N4LaYwZeDAe9GpnraWSSAvXtjDXVDgca4bhjOynilj82Iss0vfj2ckdhA/nx+6ucf1OOk
+	 tZoAO3kgtCnsAz6Y1Sq6R3lLVjR3hCd41XbozmaVWZUDVl5wMpwoVBE2ZzuiCx5/GDUZ1
+	 hK08GJNFW4+G165TYP2RoWpIs42TBE6jdkXMm2ItqqTm+sY2JhqA0+0Rzixk/X4Lkuw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=google.com;
 	spf=pass smtp.mailfrom=flex--skhawaja.bounces.google.com;
-	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=VRSFB6XF;
-	arc=none smtp.remote-ip=209.85.161.69
-Received: from mail-oo1-f69.google.com (mail-oo1-f69.google.com [209.85.161.69])
+	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=ZPLJ0pO4;
+	arc=none smtp.remote-ip=209.85.161.70
+Received: from mail-oo1-f70.google.com (mail-oo1-f70.google.com [209.85.161.70])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D8E42606B661
-	for <linux-kernel@vger.kernel.org>; Mon, 14 Dec 2026 01:17:09 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D8E42606B661
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DEE5B60A5BC6
+	for <linux-kernel@vger.kernel.org>; Mon, 14 Dec 2026 01:17:00 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org DEE5B60A5BC6
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=flex--skhawaja.bounces.google.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=VRSFB6XF
-Received: by mail-oo1-f69.google.com with SMTP id 006d021491bc7-7044b48537dso2527527eaf.2
-        for <linux-kernel@vger.kernel.org>; Sun, 13 Dec 2026 17:17:09 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=ZPLJ0pO4
+Received: by mail-oo1-f70.google.com with SMTP id 006d021491bc7-71c17d920f9so1883511eaf.2
+        for <linux-kernel@vger.kernel.org>; Sun, 13 Dec 2026 17:17:00 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=google.com; s=20260707; t=1797211029; x=1797815829; darn=vger.kernel.org;
+        d=google.com; s=20260707; t=1797211020; x=1797815820; darn=vger.kernel.org;
         h=content-type:cc:to:from:subject:message-id:references:mime-version
          :in-reply-to:date:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=9sirKY4ZOCmyNflZnk4y+qi4Ui57IjqwdCJzGGhaEAI=;
-        b=VRSFB6XFcOrFRR+Wdc3cm/kCEohpgDjRqMhOTmmp9nupc7/JRL8guiEOpFBThoXagL
-         v7BZdmuo989aA+8g0FSzGGl7Sq4tRsgC9tXt0UypIhaaqKNnQ0NV1OMo/JMp2TpxAvIt
-         NNLnnPGl+A43J42Yuw3rre8UBVsybpzKoB7R25BL9Wc9uTpN1XG6kbeG1+7uDb3kPtk0
-         BTgVTxkRykJ9d6mzsQ/YL0lb/ux320uaYRD9tC4lU0mfISG9zGeRD2E9KpGHavus0rq+
-         R7qGS6zEUh4M4ipZL00LcqjsbI/h4bLGrJ1MGa2EFkNYA9aEv7YShVCntToRZBMoFygX
-         WH6Q==
+        bh=YVwoiTMTy2EeqmivEjjE4mKbtLwI+B4Mvm3CnuFF0HY=;
+        b=ZPLJ0pO4mytFxNW+ydawOtYV6Swfd+yinEDKNCex9r9RK/qIQS+sQg+S9/lx3gF9f3
+         1d7lgG4jumI8kyEKJU0ogBMSM4BBAWPkDXNlkdMf+qeFlusbM/5pfmgaJR6ncWJ6Ytra
+         9n9b3TJvkNt6nLcEn1wv4RyH82m1ncAchV3tzyj0uTlHM3NhgckuJvcWNubQetM5ya3V
+         hWI6owmGdi3h8R4lTiBKT8cI23pNzWwms1VuGonlCT3nSlkUEMpExUbQk81yUIduE09T
+         +sy7C5+Bw2mhMsgrityC0wfILAkesYt+35hVgHAEhGhVu9JclTPAu46EIsy5b6z+FX8u
+         yFAg==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797211029; x=1797815829;
+        d=1e100.net; s=20260707; t=1797211020; x=1797815820;
         h=content-type:cc:to:from:subject:message-id:references:mime-version
          :in-reply-to:date:x-gm-message-state:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=9sirKY4ZOCmyNflZnk4y+qi4Ui57IjqwdCJzGGhaEAI=;
-        b=cTzL6A97KDKWM/oAbqO/DzaRRm+BCTSVfH0WO3rdGeUry5uVT7fdxI30v6VHzH7nHJ
-         Vi9XXkqT0O83WlusJeDvsjf2RvtBQuZbgi/CxjH2gHeGgr8e+usRLEaoQV7KdxGon7iS
-         PoqJlbgc4OYiopnOh5JltJT6asUMOTDJLf4xsDEFrbM7LZYdbPRPOUHtyWaEhmYBI//U
-         4oCYaSEB7/VuF8VYjslF/l1tEq4j1GoRoaIVxULZvrDwqCKuBYF+Et122B7LZAh4EKYa
-         YIc/aPeJe4/01/wQ1I6P9VtFVjbJN/pJKh+FYpmc/aAsNMydq7AxmyQfu/jvM7N+xK/E
-         YWCw==
-X-Forwarded-Encrypted: i=1; AL+hErGrHsBSZs2GSxKemoYoH/iMlC962WCG63kl/4O6lUSK4FgMo2d/IGQiDv3o9nzPwqQ4FqELjUmuwhZ3ikQ=@vger.kernel.org
-X-Gm-Message-State: APuU4Z9X17ccJ6gkFr/9pNSsSVOTDsL0XgOsOrY8B6slZ4SzEhT04vMp
-	iTV/7XfS63Qg89JvyxD576TsV0fWF1KIbnvm1UXCEJ8jn2qqqiW/KG78f1t/ky5jRwsSGokNbAC
-	nZi50AJ735b4qow==
-X-Received: from jaom1.prod.google.com ([2002:a02:c881:0:b0:61a:f549:ec2b])
+        bh=YVwoiTMTy2EeqmivEjjE4mKbtLwI+B4Mvm3CnuFF0HY=;
+        b=Hs79aFc/64b6PFKv+JuP6VCbmqL9OLmZlQsPc8hClT5XPnU+5nq4KLNsh2iNtRZrtc
+         wEG46hCRzK1qdrrQAs14JsUf6AAqOs4ue0pRl5wNPrISxZnerR/xnFc37KasFYj1fFQy
+         TF/g/fCzSUOTjSbPoulEaV+UFe4iV37c8yne114JaDLmXqigpJs/3KmyFgSFGLmby5GU
+         WvKXoFEREY5sRFE3QTd7UFol0pAyvSVIV6HeCln+5o8IKgyUgLUgTqgkPLl4RSxaplGo
+         WRt4v7JgBFbT/+gJQCWQOoI1XRz2mfPQlfsWYYo4l5nrVk837zm6UzVeEexWaJaE3DKl
+         Dbcw==
+X-Forwarded-Encrypted: i=1; AL+hErEAS9eFXi1dOYa9sKXlvlpQpYjgdCKVw4fB45dEHZUEjVkx1/DTu3CCYMYoSNA3NyUqIInbTZBWeIWsHug=@vger.kernel.org
+X-Gm-Message-State: APuU4Z8Y6WWXsD2ZYcDICiGR5oxJCRcjMEUqWG5addkofYPrx0iwYNwN
+	8WrKrev6Qi1B5/YIvKcy90d1OE8OPeFLgvdylGOu80cpVSb/pDnNda27ke1P0b/0+bMSvY4K0g6
+	Yy5PCoaFhaL6lCw==
+X-Received: from iosv21.prod.google.com ([2002:a5d:9955:0:b0:9ea:1230:d414])
  (user=skhawaja job=prod-delivery.src-stubby-dispatcher) by
- 2002:a05:6820:6ae4:b0:71b:5db3:f1d4 with SMTP id 006d021491bc7-71c5fbc807dmr5579588eaf.34.1797211028624;
- Sun, 13 Dec 2026 17:17:08 -0800 (PST)
-Date: Mon, 14 Dec 2026 01:16:45 +0000
+ 2002:a05:6820:998:b0:71a:f167:1cc5 with SMTP id 006d021491bc7-71c62397423mr5347858eaf.38.1797211019535;
+ Sun, 13 Dec 2026 17:16:59 -0800 (PST)
+Date: Mon, 14 Dec 2026 01:16:37 +0000
 In-Reply-To: <20261214011648.1324877-1-skhawaja@google.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
@@ -81,118 +81,148 @@ Precedence: list
 Mime-Version: 1.0
 References: <20261214011648.1324877-1-skhawaja@google.com>
 X-Mailer: git-send-email 2.56.1.987.g2ec0ab4260-goog
-Message-ID: <20261214011648.1324877-16-skhawaja@google.com>
-Subject: [PATCH v9 15/18] iommufd: Implement ioctl to mark HWPT for preservation
+Message-ID: <20261214011648.1324877-8-skhawaja@google.com>
+Subject: [PATCH v9 07/18] iommu/vt-d: Implement device and iommu
+ preserve/unpreserve ops
 From: Samiullah Khawaja <skhawaja@google.com>
 To: Joerg Roedel <joro@8bytes.org>, Will Deacon <will@kernel.org>, 
 	Lu Baolu <baolu.lu@linux.intel.com>, Jason Gunthorpe <jgg@ziepe.ca>, 
 	David Woodhouse <dwmw2@infradead.org>
-Cc: YiFei Zhu <zhuyifei@google.com>, Samiullah Khawaja <skhawaja@google.com>, 
-	Pranjal Shrivastava <praan@google.com>, Robin Murphy <robin.murphy@arm.com>, 
+Cc: Samiullah Khawaja <skhawaja@google.com>, Robin Murphy <robin.murphy@arm.com>, 
 	Kevin Tian <kevin.tian@intel.com>, Alex Williamson <alex@shazbot.org>, Shuah Khan <shuah@kernel.org>, 
 	iommu@lists.linux.dev, linux-kernel@vger.kernel.org, kvm@vger.kernel.org, 
 	Pratyush Yadav <pratyush@kernel.org>, Pasha Tatashin <pasha.tatashin@soleen.com>, 
 	David Matlack <dmatlack@google.com>, Andrew Morton <akpm@linux-foundation.org>, 
-	Vipin Sharma <vipinsh@google.com>, Ankit Soni <Ankit.Soni@amd.com>, 
+	Pranjal Shrivastava <praan@google.com>, Vipin Sharma <vipinsh@google.com>, Ankit Soni <Ankit.Soni@amd.com>, 
 	Nicolin Chen <nicolinc@nvidia.com>, John Starks <dev@jstarks.net>
 Content-Type: text/plain; charset="UTF-8"
 
-From: YiFei Zhu <zhuyifei@google.com>
+Add implementation of the device and iommu preservation in a separate
+file. Also set the device and iommu preserve/unpreserve ops in the
+struct iommu_ops.
 
-Userspace provides a token to mark the HWPT for preservation. Note that
-this token is not the LUO token that is used to preserve the iommufd.
-Once all the required HWPT are marked for preservation, the user can
-preserve the iommufd into LUO. The iommufd will preserve the HWPTs that
-are marked for preservation.
+Preservation is refused for devices where ATS is supported. Carrying an
+active ATS configuration across kexec would require adopting the ATS
+state in the PCI core and in the context entries, and handling the
+disable-to-enable, enable-to-disable and STU mismatch cases for a live
+device.
 
-The marked HWPTs are tracked using a new XArray mark protected by a new
-liveupdate mutex. This mutex will also be used during iommufd
-preservation to protect against any race with the mark preserve ioctl.
+Note that the preserved iommu root table, context table and device pasid
+table will need cleanup as devices do not go through the release flow
+during kexec. So the stale entries need to be removed during shutdown.
+This is done in the next commit.
 
-The HWPT token will be used during restore to identify this HWPT. The
-restoration logic is not implemented and will be added later.
-
-Signed-off-by: YiFei Zhu <zhuyifei@google.com>
 Signed-off-by: Samiullah Khawaja <skhawaja@google.com>
-Reviewed-by: Pranjal Shrivastava <praan@google.com>
 Reviewed-by: Lu Baolu <baolu.lu@linux.intel.com>
 ---
- MAINTAINERS                             |  1 +
- drivers/iommu/iommufd/Makefile          |  1 +
- drivers/iommu/iommufd/iommufd_private.h | 12 ++++
- drivers/iommu/iommufd/liveupdate.c      | 75 +++++++++++++++++++++++++
- drivers/iommu/iommufd/main.c            | 11 ++++
- include/uapi/linux/iommufd.h            | 31 ++++++++++
- 6 files changed, 131 insertions(+)
- create mode 100644 drivers/iommu/iommufd/liveupdate.c
+ MAINTAINERS                      |   8 +
+ drivers/iommu/intel/Makefile     |   1 +
+ drivers/iommu/intel/iommu.c      |   9 +-
+ drivers/iommu/intel/iommu.h      |  13 ++
+ drivers/iommu/intel/liveupdate.c | 253 +++++++++++++++++++++++++++++++
+ include/linux/kho/abi/iommu.h    |  29 ++++
+ 6 files changed, 311 insertions(+), 2 deletions(-)
+ create mode 100644 drivers/iommu/intel/liveupdate.c
 
 diff --git a/MAINTAINERS b/MAINTAINERS
-index b6cdab832bd9..8928e3670769 100644
+index f4e578c99feb..b6cdab832bd9 100644
 --- a/MAINTAINERS
 +++ b/MAINTAINERS
-@@ -14218,6 +14218,7 @@ M:	Samiullah Khawaja <skhawaja@google.com>
- R:	Pranjal Shrivastava <praan@google.com>
- L:	iommu@lists.linux.dev
- S:	Maintained
-+F:	drivers/iommu/iommufd/liveupdate.c
- F:	drivers/iommu/liveupdate.c
- F:	include/linux/iommu-liveupdate.h
- F:	include/linux/kho/abi/iommu.h
-diff --git a/drivers/iommu/iommufd/Makefile b/drivers/iommu/iommufd/Makefile
-index 67207914bb6e..cfd5b4b14ccb 100644
---- a/drivers/iommu/iommufd/Makefile
-+++ b/drivers/iommu/iommufd/Makefile
-@@ -12,6 +12,7 @@ iommufd-y := \
+@@ -13696,6 +13696,14 @@ S:	Supported
+ T:	git git://git.kernel.org/pub/scm/linux/kernel/git/iommu/linux.git
+ F:	drivers/iommu/intel/
  
- iommufd-$(CONFIG_IOMMUFD_NOIOMMU) += hwpt_noiommu.o
- iommufd-$(CONFIG_IOMMUFD_TEST) += selftest.o
-+iommufd-$(CONFIG_IOMMU_LIVEUPDATE) += liveupdate.o
++INTEL IOMMU LIVEUPDATE (VT-d)
++M:	Samiullah Khawaja <skhawaja@google.com>
++M:	Lu Baolu <baolu.lu@linux.intel.com>
++L:	iommu@lists.linux.dev
++S:	Maintained
++T:	git git://git.kernel.org/pub/scm/linux/kernel/git/iommu/linux.git
++F:	drivers/iommu/intel/liveupdate.c
++
+ INTEL IPU BRIDGE
+ M:	Sakari Ailus <sakari.ailus@linux.intel.com>
+ M:	Dan Scally <dan.scally@ideasonboard.com>
+diff --git a/drivers/iommu/intel/Makefile b/drivers/iommu/intel/Makefile
+index ada651c4a01b..d38fc101bc35 100644
+--- a/drivers/iommu/intel/Makefile
++++ b/drivers/iommu/intel/Makefile
+@@ -6,3 +6,4 @@ obj-$(CONFIG_INTEL_IOMMU_DEBUGFS) += debugfs.o
+ obj-$(CONFIG_INTEL_IOMMU_SVM) += svm.o
+ obj-$(CONFIG_IRQ_REMAP) += irq_remapping.o
+ obj-$(CONFIG_INTEL_IOMMU_PERF_EVENTS) += perfmon.o
++obj-$(CONFIG_IOMMU_LIVEUPDATE) += liveupdate.o
+diff --git a/drivers/iommu/intel/iommu.c b/drivers/iommu/intel/iommu.c
+index 1a44c438603c..395a19613aee 100644
+--- a/drivers/iommu/intel/iommu.c
++++ b/drivers/iommu/intel/iommu.c
+@@ -16,6 +16,7 @@
+ #include <linux/crash_dump.h>
+ #include <linux/dma-direct.h>
+ #include <linux/dmi.h>
++#include <linux/iommu-liveupdate.h>
+ #include <linux/memory.h>
+ #include <linux/pci.h>
+ #include <linux/pci-ats.h>
+@@ -56,8 +57,6 @@ static int rwbf_quirk;
+  */
+ int intel_iommu_tboot_noforce;
  
- obj-$(CONFIG_IOMMUFD) += iommufd.o
- obj-$(CONFIG_IOMMUFD_DRIVER) += iova_bitmap.o
-diff --git a/drivers/iommu/iommufd/iommufd_private.h b/drivers/iommu/iommufd/iommufd_private.h
-index 86549f1e4080..e330ee6759b7 100644
---- a/drivers/iommu/iommufd/iommufd_private.h
-+++ b/drivers/iommu/iommufd/iommufd_private.h
-@@ -44,6 +44,11 @@ struct iommufd_ctx {
- 	struct file *file;
- 	struct xarray objects;
- 	struct xarray groups;
+-#define ROOT_ENTRY_NR (VTD_PAGE_SIZE/sizeof(struct root_entry))
+-
+ /*
+  * Take a root_entry and return the Lower Context Table Pointer (LCTP)
+  * if marked present.
+@@ -4080,6 +4079,12 @@ const struct iommu_ops intel_iommu_ops = {
+ 	.is_attach_deferred	= intel_iommu_is_attach_deferred,
+ 	.def_domain_type	= device_def_domain_type,
+ 	.page_response		= intel_iommu_page_response,
 +#ifdef CONFIG_IOMMU_LIVEUPDATE
-+#define IOMMUFD_OBJ_LIVEUPDATE_MARK XA_MARK_1
-+	/* @liveupdate_mutex: Protects the preservation of HWPTs. */
-+	struct mutex liveupdate_mutex;
++	.preserve_device	= intel_iommu_preserve_device,
++	.unpreserve_device	= intel_iommu_unpreserve_device,
++	.preserve_iommu		= intel_iommu_preserve,
++	.unpreserve_iommu	= intel_iommu_unpreserve,
 +#endif
- 	wait_queue_head_t destroy_wait;
- 	struct rw_semaphore ioas_creation_lock;
- 	struct maple_tree mt_mmap;
-@@ -393,6 +398,9 @@ struct iommufd_hwpt_paging {
- 	bool auto_domain : 1;
- 	bool enforce_cache_coherency : 1;
- 	bool nest_parent : 1;
-+#ifdef CONFIG_IOMMU_LIVEUPDATE
-+	u64 liveupdate_token;
-+#endif
- 	/* Head at iommufd_ioas::hwpt_list */
- 	struct list_head hwpt_item;
- 	struct iommufd_sw_msi_maps present_sw_msi;
-@@ -738,6 +746,10 @@ void iommufd_vdevice_abort(struct iommufd_object *obj);
- int iommufd_hw_queue_alloc_ioctl(struct iommufd_ucmd *ucmd);
- void iommufd_hw_queue_destroy(struct iommufd_object *obj);
+ };
+ 
+ static void quirk_iommu_igfx(struct pci_dev *dev)
+diff --git a/drivers/iommu/intel/iommu.h b/drivers/iommu/intel/iommu.h
+index 5b3d234ae265..a6c0ed55db30 100644
+--- a/drivers/iommu/intel/iommu.h
++++ b/drivers/iommu/intel/iommu.h
+@@ -552,6 +552,8 @@ struct root_entry {
+ 	u64     hi;
+ };
+ 
++#define ROOT_ENTRY_NR (VTD_PAGE_SIZE / sizeof(struct root_entry))
++
+ /*
+  * low 64 bits:
+  * 0: present
+@@ -1305,6 +1307,17 @@ static inline int iopf_for_domain_replace(struct iommu_domain *new,
+ 	return 0;
+ }
  
 +#ifdef CONFIG_IOMMU_LIVEUPDATE
-+int iommufd_hwpt_liveupdate_mark_preserve(struct iommufd_ucmd *ucmd);
++int intel_iommu_preserve_device(struct device *dev,
++				struct iommu_device_ser *device_ser);
++void intel_iommu_unpreserve_device(struct device *dev,
++				   struct iommu_device_ser *device_ser);
++int intel_iommu_preserve(struct iommu_device *iommu,
++			 struct iommu_hw_ser *iommu_ser);
++void intel_iommu_unpreserve(struct iommu_device *iommu,
++			    struct iommu_hw_ser *iommu_ser);
 +#endif
 +
- #ifdef CONFIG_IOMMUFD_TEST
- int iommufd_test(struct iommufd_ucmd *ucmd);
- void iommufd_selftest_destroy(struct iommufd_object *obj);
-diff --git a/drivers/iommu/iommufd/liveupdate.c b/drivers/iommu/iommufd/liveupdate.c
+ #ifdef CONFIG_INTEL_IOMMU_SVM
+ void intel_svm_check(struct intel_iommu *iommu);
+ struct iommu_domain *intel_svm_domain_alloc(struct device *dev,
+diff --git a/drivers/iommu/intel/liveupdate.c b/drivers/iommu/intel/liveupdate.c
 new file mode 100644
-index 000000000000..39c2045b5e1a
+index 000000000000..89335c2b9259
 --- /dev/null
-+++ b/drivers/iommu/iommufd/liveupdate.c
-@@ -0,0 +1,75 @@
++++ b/drivers/iommu/intel/liveupdate.c
+@@ -0,0 +1,253 @@
 +// SPDX-License-Identifier: GPL-2.0-only
 +
 +/*
@@ -200,164 +230,324 @@ index 000000000000..39c2045b5e1a
 + * Author: Samiullah Khawaja <skhawaja@google.com>
 + */
 +
-+#define pr_fmt(fmt) "iommufd: " fmt
++#define pr_fmt(fmt)    "DMAR: liveupdate: " fmt
 +
-+#include <linux/file.h>
-+#include <linux/iommufd.h>
++#include <linux/kexec_handover.h>
 +#include <linux/liveupdate.h>
++#include <linux/iommu-liveupdate.h>
++#include <linux/module.h>
++#include <linux/pci.h>
 +
-+#include "iommufd_private.h"
++#include "iommu.h"
++#include "../iommu-pages.h"
 +
-+int iommufd_hwpt_liveupdate_mark_preserve(struct iommufd_ucmd *ucmd)
++/* 2 tables per bus in scalable mode with upper table at odd bit */
++#define CONTEXT_TABLE_PRESERVED_BIT(bus, devfn) (((bus) << 1) + ((devfn) >> 7))
++static bool is_context_table_preserved(struct intel_iommu *iommu,
++				       struct iommu_hw_ser *ser,
++				       u8 bus, u8 devfn)
 +{
-+	struct iommu_hwpt_liveupdate_mark_preserve *cmd = ucmd->cmd;
-+	struct iommufd_ctx *ictx = ucmd->ictx;
-+	XA_STATE(xas, &ictx->objects, 0);
-+	struct iommufd_hwpt_paging *hwpt;
-+	struct iommufd_object *obj;
-+	bool marked = false;
-+	int rc = 0;
++	return test_bit(CONTEXT_TABLE_PRESERVED_BIT(bus, devfn),
++			(unsigned long *)&ser->intel.context_tables_bitmap[0]);
++}
 +
-+	if (cmd->flags || cmd->__reserved)
-+		return -EOPNOTSUPP;
++static void unpreserve_context_table(struct intel_iommu *iommu,
++				     struct iommu_hw_ser *ser,
++				     u8 bus, u8 devfn)
++{
++	struct context_entry *context;
 +
-+	hwpt = iommufd_get_hwpt_paging(ucmd, cmd->hwpt_id);
-+	if (IS_ERR(hwpt))
-+		return PTR_ERR(hwpt);
++	if (!is_context_table_preserved(iommu, ser, bus, devfn))
++		return;
 +
-+	mutex_lock(&ictx->liveupdate_mutex);
++	/*
++	 * In the Intel IOMMU driver, context tables are never freed once they
++	 * are allocated during runtime, as they can be shared across multiple
++	 * devices. So taking the iommu lock here to protect against concurrent
++	 * allocations inside iommu_context_addr() should be enough. Once the
++	 * address is read, it is safe to use it without holding the lock.
++	 */
++	spin_lock(&iommu->lock);
++	context = iommu_context_addr(iommu, bus, devfn, 0);
++	spin_unlock(&iommu->lock);
++	if (context) {
++		iommu_unpreserve_pages(context);
++		clear_bit(CONTEXT_TABLE_PRESERVED_BIT(bus, devfn),
++			  (unsigned long *)&ser->intel.context_tables_bitmap[0]);
++	}
++}
 +
-+	xa_lock(&ictx->objects);
++static int preserve_context_table(struct intel_iommu *iommu,
++				  struct iommu_hw_ser *ser,
++				  u8 bus, u8 devfn)
++{
++	struct context_entry *context;
++	int ret;
 +
-+	/* PRI use cases are not supported. */
-+	if (hwpt->common.fault) {
-+		rc = -EOPNOTSUPP;
-+		goto out_unlock;
++	/*
++	 * The check and set of the context_tables_bitmap below is not atomic.
++	 * This is fine as the IOMMU core serializes the preserve_device() and
++	 * unpreserve() callbacks using the lock of its liveupdate FLB object.
++	 * That lock is private to the IOMMU core, so it cannot be asserted here.
++	 */
++	if (is_context_table_preserved(iommu, ser, bus, devfn))
++		return 0;
++
++	spin_lock(&iommu->lock);
++	context = iommu_context_addr(iommu, bus, devfn, 0);
++	spin_unlock(&iommu->lock);
++
++	/*
++	 * Intel IOMMU context tables are never freed by the driver once
++	 * allocated. It is safe to access the context pointer outside of the
++	 * iommu->lock.
++	 */
++	if (context) {
++		ret = iommu_preserve_pages(context);
++		if (ret)
++			return ret;
++
++		set_bit(CONTEXT_TABLE_PRESERVED_BIT(bus, devfn),
++			(unsigned long *)&ser->intel.context_tables_bitmap[0]);
 +	}
 +
-+	xas_for_each_marked(&xas, obj, ULONG_MAX, IOMMUFD_OBJ_LIVEUPDATE_MARK) {
-+		struct iommufd_hwpt_paging *hwpt_marked;
++	return 0;
++}
 +
-+		if (WARN_ON_ONCE(obj->type != IOMMUFD_OBJ_HWPT_PAGING))
++static void unpreserve_iommu_context_tables(struct intel_iommu *iommu,
++					    struct iommu_hw_ser *ser)
++{
++	int i;
++
++	for (i = 0; i < ROOT_ENTRY_NR; i++) {
++		unpreserve_context_table(iommu, ser, i, 0);
++
++		if (!sm_supported(iommu))
 +			continue;
 +
-+		hwpt_marked = to_hwpt_paging(container_of(obj, struct iommufd_hw_pagetable, obj));
++		unpreserve_context_table(iommu, ser, i, 0x80);
++	}
++}
 +
-+		if (hwpt_marked == hwpt)
-+			marked = true;
++static int preserve_iommu_context_tables(struct device_domain_info *info)
++{
++	struct iommu_hw_ser *iommu_ser;
++	struct intel_iommu *iommu;
++	int ret;
++	int i;
 +
-+		if (hwpt_marked->liveupdate_token == cmd->hwpt_token) {
-+			if (hwpt_marked == hwpt)
-+				goto out_unlock;
++	/* IOMMU for this device should already be preserved. */
++	iommu = info->iommu;
++	iommu_ser = iommu_preserved_state(&iommu->iommu);
++	if (!iommu_ser)
++		return -EINVAL;
 +
-+			rc = -EADDRINUSE;
-+			goto out_unlock;
-+		}
++	/*
++	 * We could do preservation of context tables only for the bus of this
++	 * device, but these devices can have PCI aliases, so context tables for
++	 * those will also require preservation. Also unpreserve would require
++	 * some kind of refcounting where the context table will only be
++	 * unpreserved when the last device associated with it is unpreserved.
++	 *
++	 * This introduces unnecessary complication with minimum benefits as the
++	 * unpreserved context tables will probably be recreated by the next
++	 * kernel as these are all active devices. We follow simpler approach by
++	 * just preserving the currently active context tables.
++	 */
++	for (i = 0; i < ROOT_ENTRY_NR; i++) {
++		ret = preserve_context_table(iommu, iommu_ser, i, 0);
++		if (ret)
++			return ret;
++
++		if (!sm_supported(iommu))
++			continue;
++
++		ret = preserve_context_table(iommu, iommu_ser, i, 0x80);
++		if (ret)
++			return ret;
 +	}
 +
-+	__xa_set_mark(&ictx->objects, hwpt->common.obj.id, IOMMUFD_OBJ_LIVEUPDATE_MARK);
-+
-+	if (marked)
-+		pr_warn_ratelimited("Overwriting HWPT liveupdate token from: %llu to %llu\n",
-+				    hwpt->liveupdate_token, cmd->hwpt_token);
-+	hwpt->liveupdate_token = cmd->hwpt_token;
-+
-+out_unlock:
-+	xa_unlock(&ictx->objects);
-+	mutex_unlock(&ictx->liveupdate_mutex);
-+	iommufd_put_object(ictx, &hwpt->common.obj);
-+	return rc;
++	return 0;
 +}
-diff --git a/drivers/iommu/iommufd/main.c b/drivers/iommu/iommufd/main.c
-index a4b3a379d2a8..6c583cd1c75d 100644
---- a/drivers/iommu/iommufd/main.c
-+++ b/drivers/iommu/iommufd/main.c
-@@ -333,6 +333,9 @@ static int iommufd_fops_open(struct inode *inode, struct file *filp)
- 	init_rwsem(&ictx->ioas_creation_lock);
- 	xa_init_flags(&ictx->objects, XA_FLAGS_ALLOC1 | XA_FLAGS_ACCOUNT);
- 	xa_init(&ictx->groups);
-+#ifdef CONFIG_IOMMU_LIVEUPDATE
-+	mutex_init(&ictx->liveupdate_mutex);
-+#endif
- 	ictx->file = filp;
- 	mt_init_flags(&ictx->mt_mmap, MT_FLAGS_ALLOC_RANGE);
- 	init_waitqueue_head(&ictx->destroy_wait);
-@@ -395,6 +398,9 @@ static int iommufd_fops_release(struct inode *inode, struct file *filp)
- 	 * iommufd_object_tombstone_user()
- 	 */
- 	xa_destroy(&ictx->objects);
-+#ifdef CONFIG_IOMMU_LIVEUPDATE
-+	mutex_destroy(&ictx->liveupdate_mutex);
-+#endif
- 
- 	WARN_ON(!xa_empty(&ictx->groups));
- 
-@@ -440,6 +446,7 @@ union ucmd_buffer {
- 	struct iommu_hwpt_alloc hwpt;
- 	struct iommu_hwpt_get_dirty_bitmap get_dirty_bitmap;
- 	struct iommu_hwpt_invalidate cache;
-+	struct iommu_hwpt_liveupdate_mark_preserve mark_preserve;
- 	struct iommu_hwpt_set_dirty_tracking set_dirty_tracking;
- 	struct iommu_ioas_alloc alloc;
- 	struct iommu_ioas_allow_iovas allow_iovas;
-@@ -523,6 +530,10 @@ static const struct iommufd_ioctl_op iommufd_ioctl_ops[] = {
- 		 __reserved),
- 	IOCTL_OP(IOMMU_VIOMMU_ALLOC, iommufd_viommu_alloc_ioctl,
- 		 struct iommu_viommu_alloc, out_viommu_id),
-+#ifdef CONFIG_IOMMU_LIVEUPDATE
-+	IOCTL_OP(IOMMU_HWPT_LIVEUPDATE_MARK_PRESERVE, iommufd_hwpt_liveupdate_mark_preserve,
-+		 struct iommu_hwpt_liveupdate_mark_preserve, hwpt_token),
-+#endif
- #ifdef CONFIG_IOMMUFD_TEST
- 	IOCTL_OP(IOMMU_TEST_CMD, iommufd_test, struct iommu_test_cmd, last),
- #endif
-diff --git a/include/uapi/linux/iommufd.h b/include/uapi/linux/iommufd.h
-index f6591c42ad5c..f4a97bbf4ec6 100644
---- a/include/uapi/linux/iommufd.h
-+++ b/include/uapi/linux/iommufd.h
-@@ -60,6 +60,7 @@ enum {
- 	IOMMUFD_CMD_IOAS_NOIOMMU_GET_PA = 0x95,
- 	IOMMUFD_CMD_GET_RECOMMENDED_RESERVATIONS = 0x96,
- 	IOMMUFD_CMD_IOAS_RESERVE_IOVAS = 0x97,
-+	IOMMUFD_CMD_HWPT_LIVEUPDATE_MARK_PRESERVE = 0x98,
- };
- 
- /**
-@@ -1471,4 +1472,34 @@ struct iommu_ioas_reserve_iovas {
- };
- #define IOMMU_IOAS_RESERVE_IOVAS \
- 	_IO(IOMMUFD_TYPE, IOMMUFD_CMD_IOAS_RESERVE_IOVAS)
 +
 +/**
-+ * struct iommu_hwpt_liveupdate_mark_preserve - ioctl(IOMMU_HWPT_LIVEUPDATE_MARK_PRESERVE)
-+ * @size: sizeof(struct iommu_hwpt_liveupdate_mark_preserve)
-+ * @flags: Must be 0
-+ * @hwpt_id: HW pagetable ID to preserve for liveupdate
-+ * @__reserved: Must be 0
-+ * @hwpt_token: Token to identify this hwpt upon restore
++ * intel_iommu_preserve_device() - Intel IOMMU callback to preserve device state
++ * @dev: Target device
++ * @device_ser: Struct to populate with serialized device state
 + *
-+ * The target HWPT will be preserved during iommufd preservation.
-+ * Only file-based memory mappings (e.g. memfd) are supported for HWPTs marked
-+ * for preservation. Mapping anonymous memory into a preserved HWPT will result
-+ * in a failure during the preservation phase.
-+ *
-+ * The hwpt_token is provided by userspace. If userspace enters a token
-+ * already in use within this iommufd, -EADDRINUSE is returned from this ioctl.
-+ *
-+ * Note: There is no 'unmark' operation, so any HWPTs pooled in userspace that
-+ * are marked for preservation must be destroyed after use.
++ * Return: 0 on success, or negative error code.
 + */
-+struct iommu_hwpt_liveupdate_mark_preserve {
-+	__u32 size;
-+	__u32 flags;
-+	__u32 hwpt_id;
-+	__u32 __reserved;
-+	__aligned_u64 hwpt_token;
-+};
-+#define IOMMU_HWPT_LIVEUPDATE_MARK_PRESERVE \
-+	_IO(IOMMUFD_TYPE, IOMMUFD_CMD_HWPT_LIVEUPDATE_MARK_PRESERVE)
++int intel_iommu_preserve_device(struct device *dev,
++				struct iommu_device_ser *device_ser)
++{
++	struct device_domain_info *info = dev_iommu_priv_get(dev);
++	int ret;
 +
- #endif
++	if (!dev_is_pci(dev)) {
++		dev_err(dev, "Cannot preserve non-PCI device\n");
++		return -EOPNOTSUPP;
++	}
++
++	if (dev_is_real_dma_subdevice(dev))
++		return -EOPNOTSUPP;
++
++	if (!info || !info->domain)
++		return -EINVAL;
++
++	if (info->ats_supported)
++		return -EOPNOTSUPP;
++
++	/*
++	 * intel_iommu_preserve() is only called once per IOMMU, when the first
++	 * device behind it is preserved. The context tables are allocated on
++	 * demand as devices are probed, so new context tables might have been
++	 * allocated since then. Preserve all the currently allocated context
++	 * tables every time a device is preserved, so the context tables of the
++	 * device being preserved are always covered.
++	 */
++	ret = preserve_iommu_context_tables(info);
++	if (ret)
++		return ret;
++
++	device_ser->attachment.attachment_id = domain_id_iommu(info->domain,
++							       info->iommu);
++	return 0;
++}
++
++/**
++ * intel_iommu_unpreserve_device() - Intel IOMMU callback to unpreserve device state
++ * @dev: Target device
++ * @device_ser: Struct containing serialized device state
++ */
++void intel_iommu_unpreserve_device(struct device *dev,
++				   struct iommu_device_ser *device_ser)
++{
++	/*
++	 * The context tables preserved during device preservation, in the
++	 * preserve_device() callback, might be shared with other devices, so
++	 * those are unpreserved in the iommu unpreserve() callback. So this
++	 * callback is kept empty.
++	 *
++	 * Once device PASID tables are preserved, the unpreservation of PASID
++	 * tables will be added here.
++	 */
++}
++
++/**
++ * intel_iommu_preserve() - Intel IOMMU callback to preserve hardware state
++ * @iommu_dev: Generic IOMMU device handle
++ * @ser: Struct to populate with serialized hardware state
++ *
++ * Return: 0 on success, or negative error code.
++ */
++int intel_iommu_preserve(struct iommu_device *iommu_dev,
++			 struct iommu_hw_ser *ser)
++{
++	struct intel_iommu *iommu;
++	int ret;
++
++	iommu = container_of(iommu_dev, struct intel_iommu, iommu);
++
++	ret = iommu_preserve_pages(iommu->root_entry);
++	if (ret)
++		return ret;
++
++	ser->intel.sm_enabled = sm_supported(iommu);
++	ser->intel.phys_addr = iommu->reg_phys;
++	ser->intel.root_table = __pa(iommu->root_entry);
++	ser->type = IOMMU_SER_TYPE_INTEL;
++	ser->token = ser->intel.phys_addr;
++
++	return 0;
++}
++
++/**
++ * intel_iommu_unpreserve() - Intel IOMMU callback to unpreserve hardware state
++ * @iommu_dev: Generic IOMMU device handle
++ * @ser: Struct containing serialized hardware state
++ */
++void intel_iommu_unpreserve(struct iommu_device *iommu_dev,
++			    struct iommu_hw_ser *ser)
++{
++	struct intel_iommu *iommu;
++
++	iommu = container_of(iommu_dev, struct intel_iommu, iommu);
++
++	unpreserve_iommu_context_tables(iommu, ser);
++	iommu_unpreserve_pages(iommu->root_entry);
++}
+diff --git a/include/linux/kho/abi/iommu.h b/include/linux/kho/abi/iommu.h
+index c643776b292d..e9910af7a634 100644
+--- a/include/linux/kho/abi/iommu.h
++++ b/include/linux/kho/abi/iommu.h
+@@ -11,6 +11,7 @@
+ #include <linux/bits.h>
+ #include <linux/compiler.h>
+ #include <linux/kho/abi/block.h>
++#include <linux/math.h>
+ #include <linux/types.h>
+ 
+ /**
+@@ -90,12 +91,14 @@
+ /**
+  * enum iommu_type_ser - Type of the IOMMU being preserved
+  * @IOMMU_SER_TYPE_INVALID: Invalid type of IOMMU
++ * @IOMMU_SER_TYPE_INTEL: Intel VT-d IOMMU
+  *
+  * IOMMU type is stored in the IOMMU HW state to differentiate between various
+  * IOMMU HWs.
+  */
+ enum iommu_type_ser {
+ 	IOMMU_SER_TYPE_INVALID,
++	IOMMU_SER_TYPE_INTEL,
+ };
+ 
+ #define IOMMU_SER_FLAG_DELETED	BIT(0)
+@@ -174,18 +177,44 @@ struct iommu_device_ser {
+ 	u64 reserved[2];
+ } __packed;
+ 
++/* There are maximum 256 buses, so maximum 512 context tables */
++#define VTD_PRESERVED_BITMAP_LONGS  DIV_ROUND_UP(512, BITS_PER_LONG_LONG)
++
++/**
++ * struct iommu_intel_ser - Serialized state of an Intel IOMMU instance
++ * @features: Bitmask of Intel IOMMU specific features
++ * @sm_enabled: Whether the IOMMU was used in scalable mode
++ * @padding: Padding
++ * @phys_addr: Physical address of the IOMMU register base
++ * @root_table: Physical address of the root entry table
++ * @context_tables_bitmap: Bitmap representing the context tables that are
++ * preserved.
++ */
++struct iommu_intel_ser {
++	u32 features;
++	u8 sm_enabled;
++	u8 padding[3];
++	u64 phys_addr;
++	u64 root_table;
++	u64 context_tables_bitmap[VTD_PRESERVED_BITMAP_LONGS];
++} __packed;
++
+ /**
+  * struct iommu_hw_ser - Serialized state of an IOMMU instance
+  * @hdr: Common object header
+  * @token: Unique token to identify the IOMMU instance
+  * @type: IOMMU type serialized state belongs to
+  * @reserved: Reserved for future common fields.
++ * @intel: Intel specific serialization data
+  */
+ struct iommu_hw_ser {
+ 	struct iommu_hdr_ser hdr;
+ 	u64 token;
+ 	u64 type;
+ 	u64 reserved[2];
++	union {
++		struct iommu_intel_ser intel;
++	};
+ } __packed;
+ 
+ /**
 -- 
 2.56.1.987.g2ec0ab4260-goog
 
