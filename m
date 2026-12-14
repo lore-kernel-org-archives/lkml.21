@@ -1,80 +1,93 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=170.10.133.124
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=148.163.156.1
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797253570;
-	b=OUOGBRkwG/o/de7WntAoZzQEMMVMHxRJLZQpkwu+kjpCkQOMnStnW5PPUVesV8YZipZf
-	 TcAjY7ZoSMr2Gh2xB3nLXsjU11qebRPO7Tp9SuUrurt2Tkqs3wIqsHyF+aTe6SSdpwMG3
-	 6zjp2geHNQ0vZ5j1aYJZocoJTssVxM94EYZ7wFauSZiNAxggoOqMpu57/9Ir6NtQ2kSdA
-	 7gyd2PinPHR44p+IcuvcN8abwwL62bGHZ19w/nodJrbn+fLVgYEBJtWlsLXg4lkJCeOiD
-	 Lv988uD9Im8DLijqMGK5UJudIyfSQVn7RsasYITpof2PWeF8WbXw77bL6kLhSzZNGBQ==
+	t=1797253572;
+	b=RKAIhtx5fdXoGq9jTgzAqZXxm2+YVJ1XdlfTg67HGBCFnOrqogEgApmD0c7v45U2ymcf
+	 55EZ7Xolj7RWkufJdrq6IwPNTrS15RsMKUABZVlcsdCW+qrtuj7BbC80RKTSmeUUXDXAT
+	 ZOqcAUK0DRUYiPvEh+5yPcPjKHt9lhdQ+N9RScUNC//v/+NOSOwFypb0kiZc74GID/Szz
+	 ZJO+xOpvyPqTK0lhNm5ZdUDi3fM0Md6KN31Gn1gR0oeR0bycJw5hi1pzDs6qmc7vqHPhF
+	 eb2X7HOmjvG8tycGKoh9q9oDqsn7aes2vdOg7EqDOEZVZSFHoGnKLOul8V7BOQfO6AA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797253570;
-	h=DMARC-Filter:DKIM-Signature:Received:X-MC-Unique:
-	 X-Mimecast-MFC-AGG-ID:Received:Received:Received:Date:From:To:Cc:
-	 Subject:Message-ID:References:MIME-Version:Content-Type:
-	 Content-Disposition:In-Reply-To:X-Scanned-By;
-	bh=+KhKsgKRLjvqHqsEEQ1att8fNLgdStabWZYUGuiiLLM=;
-	b=4ZNKx8eFCG3XaerIZIH5Dl19ZC9D/wO7YvMOU02fORk2ElRkQYmTedntl8Cql+4hK8XT
-	 7CSzFh5eZqrZo+oCsUbI7nvcvEYZE+PwTCOWkzDFan9AMB3MdJdF/qPzh0HBo3ZypAzLB
-	 ezLS1KYf30EMpV3CUc65xSIMWK1yUX0HOUb/OZFGVEDEI5ZBOPWDPbkWgH3Vx9YLZ19XE
-	 CYGm+uCJnaeiOdXoacvQiG07R7/M9Z8ds2SA/gWHAsr5XYm9tK6idnCdWfYD5nRa+uIiQ
-	 k7nebxB5e9RZ9SDhsj1EbvXiqtCdukG3bmONSTM77gzk1g8U5vlNwgtFeUZ07jVfRmg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797253572;
+	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:Received:
+	 Received:Received:Received:Received:From:To:Cc:Subject:Date:
+	 Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding:X-TM-AS-GCONF:X-Proofpoint-Reinject:
+	 X-Proofpoint-Spam-Info:X-Proofpoint-GUID:X-Authority-Analysis:
+	 X-Proofpoint-ORIG-GUID:X-Proofpoint-Spam-Details-Enc:
+	 X-Proofpoint-Virus-Version:X-Proofpoint-Spam-Details;
+	bh=fneTM+60CqiMDrTrCUfAzodX29lemg5OKkd5WbYUxq0=;
+	b=jIJ97d0xbWKbt3sP0IPww4S+01HW75IhrBegObzf+fhp632aZXnZoM2IAsLeb1fSkNiI
+	 DTOx0PMIDvUIcN8YWOFbIDpR9p7ag2MTNAT+Mgv+V/ArgQTFEDXiU1B/7p6S3qiqe65kp
+	 eJDtSystmgE4HKyPKJ1Z1ZeDlAOf8Z1mePt+NHo82Ac2gfQW3TbepDdiQnR3GoJSluZit
+	 UGkcAdYO5zpvo/sKlz16V5vh8MNLVOLzn6G8XmisDSH/47NnVSAHZkzmS1mJmSa9B5SS3
+	 jqtgYy69A+H36qmUyc5B4DFM9b5MWU3IbULPSf/23kywbD3GRatLJJmcMFGmPNBX9tQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=redhat.com;
-	spf=pass smtp.mailfrom=redhat.com;
-	dkim=pass header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=gcrmI0Rg;
-	arc=none smtp.remote-ip=170.10.133.124
-Received: from us-smtp-delivery-124.mimecast.com (us-smtp-delivery-124.mimecast.com [170.10.133.124])
+	dmarc=pass header.from=linux.ibm.com;
+	spf=pass smtp.mailfrom=linux.ibm.com;
+	dkim=pass header.d=ibm.com header.i=@ibm.com header.a=rsa-sha256 header.s=pp1 header.b=q6wY0gap;
+	arc=none smtp.remote-ip=148.163.156.1
+Received: from mx0a-001b2d01.pphosted.com (mx0a-001b2d01.pphosted.com [148.163.156.1])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DE94E606A327
-	for <linux-kernel@vger.kernel.org>; Mon, 14 Dec 2026 13:06:08 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org DE94E606A327
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=redhat.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=redhat.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 66CD6606A338
+	for <linux-kernel@vger.kernel.org>; Mon, 14 Dec 2026 13:06:12 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 66CD6606A338
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.ibm.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.ibm.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=gcrmI0Rg
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=redhat.com;
-	s=mimecast20190719; t=1797253567;
-	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
-	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
-	 in-reply-to:in-reply-to:references:references;
-	bh=+KhKsgKRLjvqHqsEEQ1att8fNLgdStabWZYUGuiiLLM=;
-	b=gcrmI0RgF2g0g/ZL0BTBkb/eXTbSXBojbPZ8E/7XnyQ0AJYPupn2YRhlW35QWHHUNuXiO8
-	jTM3HqGD3KgPg53SJdlxxmYKB7iww6/VI8BWaGF+g8Mr++BSy/CJeAUVU7wijXbH7GEkih
-	kdpXr4Vca1RqeGE+mANFgrJPKsYChBc=
-Received: from mx-prod-mc-01.mail-002.prod.us-west-2.aws.redhat.com
- (ec2-54-186-198-63.us-west-2.compute.amazonaws.com [54.186.198.63]) by
- relay.mimecast.com with ESMTP with STARTTLS (version=TLSv1.3,
- cipher=TLS_AES_256_GCM_SHA384) id us-mta-132-YDLs5WVRNaqxM1OCYRuMCg-1; Mon,
- 14 Dec 2026 13:06:01 +0000
-X-MC-Unique: YDLs5WVRNaqxM1OCYRuMCg-1
-X-Mimecast-MFC-AGG-ID: YDLs5WVRNaqxM1OCYRuMCg_1797253560
-Received: from mx-prod-int-01.mail-002.prod.us-west-2.aws.redhat.com (mx-prod-int-01.mail-002.prod.us-west-2.aws.redhat.com [10.30.177.4])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
-	(No client certificate requested)
-	by mx-prod-mc-01.mail-002.prod.us-west-2.aws.redhat.com (Postfix) with ESMTPS id 4D798195608F;
-	Mon, 14 Dec 2026 13:05:59 +0000 (UTC)
-Received: from onestero-thinkpadp1gen7.tpbc.csb (headnet03.pony-001.prod.rdu2.dc.redhat.com [10.4.224.30])
-	by mx-prod-int-01.mail-002.prod.us-west-2.aws.redhat.com (Postfix) with SMTP id 479B830002D3;
-	Mon, 14 Dec 2026 13:05:55 +0000 (UTC)
-Received: by onestero-thinkpadp1gen7.tpbc.csb (nbSMTP-1.00) for uid 13628
-	oleg@redhat.com; Mon, 14 Dec 2026 14:05:58 +0100 (CET)
-Date: Mon, 14 Dec 2026 14:05:54 +0100
-From: Oleg Nesterov <oleg@redhat.com>
-To: Tejun Heo <tj@kernel.org>
-Cc: Johannes Weiner <hannes@cmpxchg.org>,
-	Michal =?iso-8859-1?Q?Koutn=FD?= <mkoutny@suse.com>,
-	cgroups@vger.kernel.org, linux-kernel@vger.kernel.org,
-	linux-mm@kvack.org, bpf@vger.kernel.org,
-	linux-fsdevel@vger.kernel.org,
-	Zhan Xusheng <zhanxusheng@xiaomi.com>
-Subject: Re: [PATCH 01/13] sched/signal: Add helpers for using signal_struct
- to refer to a process
-Message-ID: <ax_psgvWUO5g8MqB@redhat.com>
-References: <20261212013028.2105011-1-tj@kernel.org>
- <20261212013028.2105011-2-tj@kernel.org>
+	dkim=pass (2048-bit key) header.d=ibm.com header.i=@ibm.com header.a=rsa-sha256 header.s=pp1 header.b=q6wY0gap
+Received: from pps.filterd (m0353729.ppops.net [127.0.0.1])
+	by mx0a-001b2d01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BEBUBuc3997063;
+	Mon, 14 Dec 2026 13:06:03 GMT
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=ibm.com; h=cc
+	:content-transfer-encoding:content-type:date:from:in-reply-to
+	:message-id:mime-version:references:subject:to; s=pp1; bh=fneTM+
+	60CqiMDrTrCUfAzodX29lemg5OKkd5WbYUxq0=; b=q6wY0gapyOzhTI3tRNvEXM
+	1p9AQUAQX2efOxJpenTh09RLl6QYOKoOcxGuSoFaj51HSnBgAgBCtV4DHu+wT0MN
+	rsj7kWWh0NleAj0Gbci8pKS4VQmG3ElvHT0DCt+BiI3X4Mfxs0YAEuxCSCQ/eZmR
+	LcCpjLvtIsYAxyttcTcl+R37jVIHPrv/d0OhqXYD1842MXyT+3fNyYp2BGVQ5Xbj
+	IKsvuYAIimBIUxNnAqhi6LC1Zo7lMdwVnHwMLbxL6lqc1m+AYEJjNbGxfrKs0kLB
+	TLH9cAw/RsGXQyOMbxW1DgBYM0m/YYj9Y3XhVKlKK1ENeMta/M3YW6bMKnkNNRJQ
+	==
+Received: from ppma22.wdc07v.mail.ibm.com (5c.69.3da9.ip4.static.sl-reverse.com [169.61.105.92])
+	by mx0a-001b2d01.pphosted.com (PPS) with ESMTPS id 4jgyem9a2q-1
+	(version=TLSv1.3 cipher=TLS_AES_256_GCM_SHA384 bits=256 verify=NOT);
+	Mon, 14 Dec 2026 13:06:02 +0000 (GMT)
+Received: from pps.filterd (ppma22.wdc07v.mail.ibm.com [127.0.0.1])
+	by ppma22.wdc07v.mail.ibm.com (8.18.1.11/8.18.1.11) with ESMTP id 6BEBJfn7083151;
+	Mon, 14 Dec 2026 13:06:01 GMT
+Received: from smtprelay03.wdc07v.mail.ibm.com ([172.16.1.70])
+	by ppma22.wdc07v.mail.ibm.com (PPS) with ESMTPS id 4jhgyvd20u-1
+	(version=TLSv1.2 cipher=ECDHE-RSA-AES256-GCM-SHA384 bits=256 verify=NOT);
+	Mon, 14 Dec 2026 13:06:01 +0000 (GMT)
+Received: from smtpav01.dal12v.mail.ibm.com (smtpav01.dal12v.mail.ibm.com [10.241.53.100])
+	by smtprelay03.wdc07v.mail.ibm.com (8.14.9/8.14.9/NCO v10.0) with ESMTP id 6BED56m524904360
+	(version=TLSv1/SSLv3 cipher=DHE-RSA-AES256-GCM-SHA384 bits=256 verify=OK);
+	Mon, 14 Dec 2026 13:05:06 GMT
+Received: from smtpav01.dal12v.mail.ibm.com (unknown [127.0.0.1])
+	by IMSVA (Postfix) with ESMTP id 3F99658062;
+	Mon, 14 Dec 2026 13:06:00 +0000 (GMT)
+Received: from smtpav01.dal12v.mail.ibm.com (unknown [127.0.0.1])
+	by IMSVA (Postfix) with ESMTP id A4AAD58061;
+	Mon, 14 Dec 2026 13:05:56 +0000 (GMT)
+Received: from Linuxdev.damusercontent.com (unknown [9.43.93.123])
+	by smtpav01.dal12v.mail.ibm.com (Postfix) with ESMTP;
+	Mon, 14 Dec 2026 13:05:56 +0000 (GMT)
+From: Madhavan Srinivasan <maddy@linux.ibm.com>
+To: linuxppc-dev <linuxppc-dev@lists.ozlabs.org>,
+        Michael Ellerman <mpe@ellerman.id.au>,
+        Nicholas Piggin <npiggin@gmail.com>,
+        "Christophe Leroy (CS GROUP)" <chleroy@kernel.org>,
+        Srikar Dronamraju <srikar@linux.ibm.com>
+Cc: Ritesh Harjani <ritesh.list@gmail.com>,
+        Shrikanth Hegde <sshegde@linux.ibm.com>, linux-kernel@vger.kernel.org
+Subject: Re: [PATCH v2 0/7] powerpc/numa: Enable coregroup support for shared LPARs
+Date: Mon, 14 Dec 2026 18:35:54 +0530
+Message-ID: <179725330886.40760.3523208435338647290.b4-ty@linux.ibm.com>
+X-Mailer: git-send-email 2.56.1
+In-Reply-To: <20261210055039.876844-9-srikar@linux.ibm.com>
+References: <20261210055039.876844-9-srikar@linux.ibm.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -84,50 +97,64 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261212013028.2105011-2-tj@kernel.org>
-X-Scanned-By: MIMEDefang 3.4.1 on 10.30.177.4
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 8bit
+X-TM-AS-GCONF: 00
+X-Proofpoint-Reinject: loops=2 maxloops=12
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjE0MDA1MSBTYWx0ZWRfX5wVAYhKnICJr
+ i14nJZImA1DphDv9VLABmooMx3B+lRLEdLjKYQr+sQ4Rtpwsk4p4mGlrk2laKZOnmBDG4XeKIqv
+ WSfgGwiod/w2EQqL3XkVZAN6BxHt+7A=
+X-Proofpoint-GUID: dXUtJKbzHRw5ZCZG2awOfe2U5U0BZ9SB
+X-Authority-Analysis: v=2.4 cv=Z4N5j3RA c=1 sm=1 tr=0 ts=6b1fe9bb cx=c_pps
+ a=5BHTudwdYE3Te8bg5FgnPg==:117 a=5BHTudwdYE3Te8bg5FgnPg==:17
+ a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10 a=VkNPw1HP01LnGYTKEx00:22
+ a=RnoormkPH1_aCDwRdu11:22 a=uAbxVGIbfxUO_5tXvNgY:22 a=VwQbUJbxAAAA:8
+ a=Mv6gk2MvYrTHHLz2zuoA:9 a=QEXdDO2ut3YA:10
+X-Proofpoint-ORIG-GUID: NmxL-B3NuiikFFXH-_j9LAe7IVpsqGEF
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjE0MDA1MSBTYWx0ZWRfX2mRzjAedQ/JF
+ kunHJpY7dg5/eimEc1wYbgg4nSnFtQG1lpM/QrPxN0G2i1NijvZZ+OfFFcU52UbZvXCKQYJquCg
+ DpWwxkgUSu56lYCyWs1ElzLEGNTHty5VpkWhQTsZQj/c4FignXdlBGAFmsDIcEmBofsUsY3rHvs
+ 6h9DT5KXneYhY5/gj3I4xLEnWWHXJ1OsDSQAlHb3Ag8a0aKbbRDIzlAuHgqwuSp/1qLWjTjK8aS
+ fdl+BOFsHMSKrHXaYZucu8vyxwyvX5LrrX27rvgtRqdRhD17Ogotw1vRaMYMIcsL92H3YgCdyT4
+ c0/JJv3pqsFhspbZsZPSJz64u1DZsSz2lVZkZrNxV+BcbW9nUy+kb3/f9oF5g4C/dzJJD+yCJKv
+ 4U9kD7wqvsnhQEWWaazDbHwrhdtez+thoEALIMYPZYrt6yU1Z+ymdgorwy9tciBg96SYszUxVhV
+ hx/Cfje68sHM77TxYpg==
+X-Proofpoint-Virus-Version: vendor=baseguard
+ engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
+ definitions=2026-12-14_03,2026-12-12_02,2025-10-01_01
+X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
+ lowpriorityscore=0 clxscore=1015 malwarescore=0 phishscore=0 adultscore=0
+ suspectscore=0 impostorscore=0 priorityscore=1501 spamscore=0 bulkscore=0
+ classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
+ reason=mlx scancount=1 engine=8.22.0-2612040000 definitions=main-2612140051
 
-On 12/11, Tejun Heo wrote:
->
-> signal_struct is shared by all threads of a process and lasts as long as the
-> thread group does, but nothing uses it to refer to a process. Only the tasks
-> of the thread group hold references on it, put_signal_struct() is static to
-> fork.c, and there is no way to get from one to the leader.
->
-> cgroup is going to track which cgroup a process is in through its
-> signal_struct and walk the processes of a cgroup through them. Prepare for
-> it by adding the helpers it needs.
->
-> - get_signal_struct() and put_signal_struct(), now available outside fork.c,
->   to pin the signal_struct a walk is at.
->
-> - signal_get_leader() for the leader with a reference, or NULL if it was
->   reaped.
->
-> Signed-off-by: Tejun Heo <tj@kernel.org>
-> Cc: Oleg Nesterov <oleg@redhat.com>
+On Thu, 10 Dec 2026 11:20:39 +0530, Srikar Dronamraju wrote:
+> Coregroup topology is currently disabled for shared LPARs even when
+> coregroup information is available through the associativity hierarchy.
+> 
+> The associativity hierarchy differs between shared and dedicated LPARs.
+> For dedicated LPARs, a coregroup level is present when the hierarchy
+> extends beyond primary_domain_index + 1. For shared LPARs, the hierarchy
+> has one fewer level and coregroup information is available when it
+> extends beyond primary_domain_index.
+> 
+> [...]
 
-Tejun, this is the only patch in this series I can understand ;)
-And it looks obviously fine to me.
+Applied to powerpc/next.
 
-Acked-by: Oleg Nesterov <oleg@redhat.com>
+[1/7] powerpc/numa: Remove redundant coregroup enablement
+      https://git.kernel.org/powerpc/c/c773abb11ed561315a63ed7b22fb88930a957bf5
+[2/7] powerpc/numa: Consolidate VPHN associativity lookup
+      https://git.kernel.org/powerpc/c/ddbc9c4bcd69fff58349cf883cd6853b20993538
+[3/7] powerpc/numa: Factor out coregroup availability check
+      https://git.kernel.org/powerpc/c/f1c5bed16066c02b4f2ce1b6b38812ba8782aee7
+[4/7] powerpc/numa: Allow coregroup detection when NUMA is disabled
+      https://git.kernel.org/powerpc/c/c85110dd1c262171f2c396f8e82f2d133a22d5b0
+[5/7] powerpc/numa: Consolidate associativity lookup in parse_numa_properties
+      https://git.kernel.org/powerpc/c/6dd1ff21e2f81f2dbbe5f804e2095e0dd9cdecde
+[6/7] powerpc/numa: Extract CPU associativity processing into separate function
+      https://git.kernel.org/powerpc/c/ba6b78c97bef62d7f3c4a89620c60174c0f7dfdf
+[7/7] powerpc/numa: Enable coregroup support for shared LPARs
+      https://git.kernel.org/powerpc/c/5daf196f49da6bb50539b609fce12f363f1ff2cf
 
-
-> +static inline struct task_struct *signal_get_leader(struct signal_struct *sig)
-> +{
-> +	struct task_struct *leader;
-> +
-> +	guard(rcu)();
-> +	leader = pid_task(sig->pids[PIDTYPE_TGID], PIDTYPE_TGID);
-> +	if (leader)
-> +		get_task_struct(leader);
-> +	return leader;
-
-Or simply
-
-	return get_pid_task(sig->pids[PIDTYPE_TGID], PIDTYPE_TGID);
-
-Oleg.
-
+cheers
