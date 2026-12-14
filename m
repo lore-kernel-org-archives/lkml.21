@@ -1,62 +1,54 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797273983;
-	b=Im4NKtKzaV8ruE53LJHvVu2bQAYZV0LYheo2/qrD2ZKyZgY19UQo5HmISxAeoY6YbyS0
-	 Usm/zx8BOF88HsfEThCT6rV4YXt3v07FrwqDa6b7tcXV1JMt04L8knqmgP56Ky6yuRAnx
-	 NmAcTgHKm6NWx1OSaED6lCp2wFuTl3neoFHQ5PY3Vx9aIIc+8JVDH74/1gya/uVjp0fZb
-	 MpO2eSMO4vINV5N8Dm83Ay0gvMax5r4i9evflXrCdLcG9s2jGtFKXnwjsDDe7z+q0Ntwr
-	 OatQ60SpyWz0jAR+PGm4Hoo3gBX5svmzoW6PL0MR+P4G+9Lo45wPFictXSKFdiuuFYw==
+	t=1797274109;
+	b=Rb74L+Vb2caJ7ec3tAJ8/ccQ0imsHtOuVhJ2JcR0CRx01iheP4Ek83JtzHEgmynSWys+
+	 4zRE4W1sLT9slfTC+4xzPsWZCEUbA/sH+itdcuolvXiw+Dp31o35Y5Qk9YllC6FLioI55
+	 qxjmUGz2QCskltcwmxh6YeQHfR/WUre62vx95t+/ZTQbVJEMrRpqf6I9G1Zix1sfvqT3+
+	 ke3l66hxA4BLLH58Cp14L0+pwlxV4df4wqHu1mPLc0C3e+ksYDkt6sxuvLDtcussf1Re6
+	 I+/iullpCvU5eVVvMrGNP7nHguTbDGlt22a0CBel6lGr027b1l1pVoHqMeccjeW2S2g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797273983;
-	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:
-	 In-Reply-To:References:Auto-Submitted:Content-Type:
-	 Content-Transfer-Encoding:MIME-Version;
-	bh=sS9FIrfW22SIhehTvpH3rdvmtslwIeEYozBr0OvaZe8=;
-	b=VGqyyiPqfpOqOp+wXPGqtvPqz34UnjvYtX0djcSpjaMXVJ6Z1njICNxSjG1FokrosowH
-	 2GBYoP0TgP4CJzyklixFuPs550JVO8AvRoz1pELZWBAHDVBhXn9QqbsXj9Qzt/hxT1SWS
-	 HisLfakY7GzgEW4MmwQzfZ2DrIdHRxYCvIVpCyeSxLrKLT4CLB0kL+nhIwG1xvhHHbD5p
-	 xI/5fRaky9lD2KmbpsE1oZAx2HrlF4VnG1ZnX8AUqViOIuOLkKbYQh/1ieE2cccl4qnoW
-	 oV4BbSCz+kHgg9kjMwgOdoCnBMkn3THnrwFHyO49LR4JztCOcO7UkBFGGyri601SN8A==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797274109;
+	h=Received:DKIM-Signature:Received:X-Gm-Message-State:X-Received:
+	 MIME-Version:References:In-Reply-To:From:Date:
+	 X-Gmail-Original-Message-ID:X-Gm-Features:Message-ID:Subject:To:Cc:
+	 Content-Type:Content-Transfer-Encoding;
+	bh=D5S/UeaOWwdAJeC3+Ib1QHXQ92ugkIZdM6m+WU9NnDM=;
+	b=viKdBHHZaXeDeDjyRhEdWccu8KfqUp18bWVhpnekSnjo0JXIT+rJPq5Je8YnO0GjkEq6
+	 74/F4a5rE1oP9GwlA8Leu5PFBkx4rAtVbGo2UWpnvheQI9YmZBHMZt6ggr8nk2qfbX/6h
+	 rQgto6u9StNzTDSmpFGeK1BQw9a8iSa1mAuKGQUhUGKbKSR7D8yZSTUqBQENPDYhYC6iB
+	 7ESsdjCOHO3n7McZuC9m/ZqKPc029ZpNZoPNh/X2PD1DN7ZyL7S+000r5QI7B0mPyyn9O
+	 VDrnuiz3LTwW551CfK0Yyn7peiFWwIBCCXD9G2QLS6MJWiMEdT8ZTW/Km4/VKnJvWZw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=nsmEYN8m;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=CCjU9r9H;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5132C606A31D;
-	Mon, 14 Dec 2026 18:46:23 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4F071606A685
+	for <linux-kernel@vger.kernel.org>; Mon, 14 Dec 2026 18:48:29 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=nsmEYN8m
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 760F11F0156B;
-	Mon, 14 Dec 2026 18:46:22 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=CCjU9r9H
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 245781F0156D
+	for <linux-kernel@vger.kernel.org>; Mon, 14 Dec 2026 18:48:29 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797273983;
-	bh=sS9FIrfW22SIhehTvpH3rdvmtslwIeEYozBr0OvaZe8=;
-	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=nsmEYN8mNKJOEwkArySHj3z2zgVOI/Bl3NngvZB+Pi8dQMzv5m4ZFRvSxsKyc/SL3
-	 Au9oVsxkXVPUKDiZgzs3cRlZYdMqP+Zcs+J/Vib5FV+O/FreFq3bPRxcWwFBH2Sq1b
-	 zO6f58OlgAhteb53BNGbdH1o3ymt9rqJs6C3HaDxjfqiea2IYaV6dG+YbBTa33+Nvy
-	 6ZDCBxqph3vSq/TXff+f/K4JjWF74aQPagC1RV2i/lXpPiCDxMnO5V0y0aY8T++eYO
-	 cr6nxWF/lSOjBQZs/OFE7oYJH4JbSRiKrwkH7cicZJ8DzwITKyI49ZhRoZU8zJoUw4
-	 LEN0RtosANiAg==
-From: netdev-bot+sinfo@kernel.org
-To: Tobias Wiesing <tobias@hueske.digital>
-Cc: Eric Dumazet <edumazet@kernel.org>, Neal Cardwell <ncardwell@google.com>,
- Kuniyuki Iwashima <kuniyu@google.com>,
- "David S. Miller" <davem@davemloft.net>, Jakub Kicinski <kuba@kernel.org>,
- Paolo Abeni <pabeni@redhat.com>, Willem de Bruijn <willemb@google.com>,
- Simon Horman <horms@kernel.org>, Shuah Khan <shuah@kernel.org>,
- netdev@vger.kernel.org, linux-kernel@vger.kernel.org,
- linux-kselftest@vger.kernel.org, stable@vger.kernel.org
-Subject: Re: [PATCH net 0/2] tcp: TSecr of ACKs sent by a request socket
-Date: Mon, 14 Dec 2026 18:46:22 +0000
-Message-ID: <179727398202.3294.6896413585056627462@kernel.org>
-In-Reply-To: <20261214-tsecr-reqsk-ack-v1-0-de83533e284d@hueske.digital>
-References: <20261214-tsecr-reqsk-ack-v1-0-de83533e284d@hueske.digital>
-Auto-Submitted: auto-generated
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
+	s=k20260515; t=1797274109;
+	bh=D5S/UeaOWwdAJeC3+Ib1QHXQ92ugkIZdM6m+WU9NnDM=;
+	h=References:In-Reply-To:From:Date:Subject:To:Cc;
+	b=CCjU9r9HWUlgoAcWQWBQkY6dc2qsaCODsDOngI57kllvo/dZ7Rcbd6uaNo45Ootjx
+	 oEqnmKOeQ0k4uq8sWGBjlRX5RgQzxTgMxcnnj/+6fLzIhIGOjsadKHoIusfD9qk5LD
+	 6vlNfCZBcESWxV5YDqwrnVQ99KyYBTp/bO7W4a/1q2h17ZcyH/0be3W+dPSyHfK1UP
+	 bIyVocxdAJW+COskXB6DlEGFbdSnb+S+1tk6Y1DP9DwQZ1+KxWsmw3vzSTNjyw9Dh0
+	 5etPWKsA9yi3oNkU/N0RpZf8X4b+4fOjfCye47Nm/H2aqjn5UZdT0ArRw0Q2j6YVyZ
+	 rogpsybvGhq3Q==
+Received: by mail-qk1-f177.google.com with SMTP id af79cd13be357-93f22a8515eso305216085a.2
+        for <linux-kernel@vger.kernel.org>; Mon, 14 Dec 2026 10:48:29 -0800 (PST)
+X-Gm-Message-State: APuU4Z+/JveS0mNAouldVp3wWSWlfz8Z20muomLs+v/EywXpkQ+CDWe4
+	EmWIG/S4DOhb4S6AfRoyTZkE/MP/lPQtepQVuB4ZVdgbU9U4nP41ncSnf2gdLZKtADjlVXNPy2w
+	TzwzT2jx+KyhydmHtMaKuQzKcwobSLEY=
+X-Received: by 2002:a05:620a:470d:b0:944:dbd:8253 with SMTP id
+ af79cd13be357-94afdeb2f9dmr1534340785a.59.1797274107442; Mon, 14 Dec 2026
+ 10:48:27 -0800 (PST)
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -66,22 +58,61 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+References: <20261208212023.2149318-1-song@kernel.org> <CAPhsuW6FLmAtYBzUWWJ71UeqPR1wn4jHF88cUOvPisU++74GzA@mail.gmail.com>
+In-Reply-To: <CAPhsuW6FLmAtYBzUWWJ71UeqPR1wn4jHF88cUOvPisU++74GzA@mail.gmail.com>
+From: Song Liu <song@kernel.org>
+Date: Mon, 14 Dec 2026 10:48:15 -0800
+X-Gmail-Original-Message-ID: <CAPhsuW6G_AH7ShP5Q+M9p=-9vHAU0pTSkVOM4rv02sXVbDo8uQ@mail.gmail.com>
+X-Gm-Features: Aa3M54ox9IkJoEbD2MuokoXFheEUfWjK0Ri2gVGrjvuR0lQMuXEWo_VUAoc42pM
+Message-ID: <CAPhsuW6G_AH7ShP5Q+M9p=-9vHAU0pTSkVOM4rv02sXVbDo8uQ@mail.gmail.com>
+Subject: Re: [PATCH v4 00/31] Move notrace from inline to __always_inline
+To: linux-kernel@vger.kernel.org, linux-trace-kernel@vger.kernel.org, 
+	linux-arch@vger.kernel.org, live-patching@vger.kernel.org, 
+	mhiramat@kernel.org, rostedt@goodmis.org
+Cc: mark.rutland@arm.com, peterz@infradead.org, ojeda@kernel.org, 
+	david.laight.linux@gmail.com, kernel-team@meta.com, 
+	Thomas Gleixner <tglx@kernel.org>, Ingo Molnar <mingo@redhat.com>, Borislav Petkov <bp@alien8.de>, 
+	Dave Hansen <dave.hansen@linux.intel.com>, "H. Peter Anvin" <hpa@zytor.com>, x86@kernel.org, 
+	Juergen Gross <jgross@suse.com>, Alexei Starovoitov <ast@kernel.org>, Daniel Borkmann <daniel@iogearbox.net>, 
+	Andrii Nakryiko <andrii@kernel.org>, bpf@vger.kernel.org, 
+	"Paul E. McKenney" <paulmck@kernel.org>, Frederic Weisbecker <frederic@kernel.org>, rcu@vger.kernel.org, 
+	Tejun Heo <tj@kernel.org>, Dennis Zhou <dennis@kernel.org>, Will Deacon <will@kernel.org>, 
+	Boqun Feng <boqun@kernel.org>, Catalin Marinas <catalin.marinas@arm.com>, 
+	linux-arm-kernel@lists.infradead.org, 
+	Madhavan Srinivasan <maddy@linux.ibm.com>, Michael Ellerman <mpe@ellerman.id.au>, 
+	Nicholas Piggin <npiggin@gmail.com>, Christophe Leroy <chleroy@kernel.org>, linuxppc-dev@lists.ozlabs.org, 
+	Huacai Chen <chenhuacai@kernel.org>, WANG Xuerui <kernel@xen0n.name>, loongarch@lists.linux.dev, 
+	Russell King <linux@armlinux.org.uk>, Thomas Bogendoerfer <tsbogend@alpha.franken.de>, 
+	linux-mips@vger.kernel.org, Yoshinori Sato <ysato@users.sourceforge.jp>, 
+	Rich Felker <dalias@libc.org>, John Paul Adrian Glaubitz <glaubitz@physik.fu-berlin.de>, linux-sh@vger.kernel.org, 
+	Arnd Bergmann <arnd@arndb.de>, Guo Ren <guoren@kernel.org>, linux-csky@vger.kernel.org, 
+	Michal Simek <monstr@monstr.eu>, 
+	"James E.J. Bottomley" <James.Bottomley@hansenpartnership.com>, Helge Deller <deller@gmx.de>, 
+	linux-parisc@vger.kernel.org, Paul Walmsley <pjw@kernel.org>, 
+	Palmer Dabbelt <palmer@dabbelt.com>, Albert Ou <aou@eecs.berkeley.edu>, 
+	Alexandre Ghiti <alex@ghiti.fr>, linux-riscv@lists.infradead.org, 
+	Chris Zankel <chris@zankel.net>, Max Filippov <jcmvbkbc@gmail.com>, 
+	David Hildenbrand <david@kernel.org>, linux-mm@kvack.org, Marc Zyngier <maz@kernel.org>, 
+	Anup Patel <anup@brainfault.org>, linux-pm@vger.kernel.org
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
 
-Hi!
+On Wed, Dec 9, 2026 at 11:24=E2=80=AFAM Song Liu <song@kernel.org> wrote:
+>
+> Hi Masami,
+>
+> Could you please review this version?
+>
+> Hi Steven,
+>
+> How should we proceed from here? We are already at 7.4-rc6. Shall
+> we add this to linux-next soon?
 
-This is an automated message. This series looks like a fix, but its
-commit messages seem to be missing some information:
+Hi Steven and Masami,
 
- - How the issue was discovered, e.g. hit in production, hit during
-   development, syzbot report, manual code inspection, LLM or static
-   analysis tool scan.
+Could you please share your thoughts on the plan for this work? If we
+decide to delay the set, maybe we should land some of these
+s/inline/__always_inline/ changes soon?
 
-Please do not repost the series just to address the above. Instead,
-reply to this email with the missing information, so that reviewers
-can take it into account.
-
-*IMPORTANT*: If you do repost (for other reasons) - please include
-the relevant info in the cover letter or commit messages.
--- 
-The evaluation is done by an LLM so it may be wrong, if you think
-that is the case please reply and explain.
+Thanks,
+Song
