@@ -1,87 +1,55 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.46
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797263506;
-	b=gto2uKpOO3aGLfKkfGkFfCiFbIsjqIesdnjhTq0vl1rUZJWAN2zUlc1/Z2VHoRiibmMH
-	 d5tmM7Fy5D2m/KXV79tYPG75HWQ9n9Ghi1s5TLLpomhTCm+TzlTiGD4KMb01ZvO0VFdIO
-	 yhPkdxRDVlgQK1YWGxV0woCAY7fXMxz5EHPYXljF9l/sOLjo4aSToCDSpx1AbBa5uZuAY
-	 kVmyVuldwtWILk+omb48YvEkHOIGifqKxhRcr5IBxj2Y3od3e29aT/WdJoOgccjAGWRHS
-	 xJhwuzYvjilbXBM4G0FL8rEkUbZsW7rSYTaEQ0AdZDdVEQkxLdfkizQq/gtwdEdbHLA==
+	t=1797263519;
+	b=xqPHVpx5s6IIkuFmjqUOyQk2GRbFvmY+NNDcLDyvYKDao5WaZR+qJe8ZWXQ72wWYDUbo
+	 gVn/mlxrQyTxcUKw/FxvwbPzLLbQASXhdtTHHLSYfCFxJi7zd22C0fOGJq5u3olA6yhXw
+	 AEx46sKm8WYOVvwX6HEyQJNPFCiJ6uINS0pNbEasYq7x9jyEXoJAL/vmqPOQLMfde/mYZ
+	 fYIbiMYW000dBfkqnFP1sT3nJxUPTbrFISDLhisKPkiWLaJEe3d3FghNlSN4x18VPxpSa
+	 p+V1iBk5kc7gk7JN8cWCfqNLIxaNovYc3JFuUwirVhI4a9LBsAvpQNM5KocHqYugA8A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797263506;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Message-ID:Date:MIME-Version:User-Agent:Subject:To:Cc:References:
-	 Content-Language:From:In-Reply-To:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=VdktwR4eLw5owfvGClwatdYZX9PbAtmR8R6snArSl98=;
-	b=RbsXTbTlhJ/H5iig4H5r4xRhC6SWLgllrsJSKoy5S/2EsoJEEgX5IwhEwhfG5T04NXZ9
-	 xNPW7XyzRGYzRKbcocKFBDH9S4ArAnLg73gQ8N9buWLmRjHQLNk8hKAT511XowqI8Cuex
-	 le02w8gcBee1cS53WfCqutTY1AKyDsNJzR3d8wMwvL2rEdROsFP0X8zWEQKGinFNHya5h
-	 xUpfgeF5WeVAE7Ci19beqy2jrLg1lACjjuSGv/lJVj6F+N8ygRr5btttbonWTCWdtB8aU
-	 f3A8RXZgtpkyVph2aK51+6XNmRQmrVT4ulU3yfJ1DHadTvC6Wx1SV8oQkVru+WIx/3w==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797263519;
+	h=Received:DKIM-Signature:Received:X-Forwarded-Encrypted:
+	 X-Gm-Message-State:X-Received:MIME-Version:References:In-Reply-To:
+	 From:Date:X-Gmail-Original-Message-ID:X-Gm-Features:Message-ID:
+	 Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
+	bh=dBtO4Ul0YukoOBd1YQRAkgnlXs51o3saICMRsq+539w=;
+	b=PrhzU84B+PVUMffTHFGTTx4loRpKy7lVOmCPzPgSE7n4//qmodArlYV65EpYXCrKPYD3
+	 69K2WDG8njzgRQSn9Gt2hUmOuRptqgbFtxCEn9H93P0SbAHeoJNSAuDcWWbTE5RIIDmsp
+	 Yj8kfRuvO0YrfOeJG17fWSxMnVbz3SMm8FRkRQqqzBdHeGAwNjlQVJlRhQ49GVs4ahNZp
+	 vBfr6FCpymFoGwycZJg4sm5nuFZgGmyYFGDP+U03eC3ACjBFg05QBrjxDU/jUI7TmmrFJ
+	 ztxP/O4EeGfKco1/qN33DRvl1vSrjWMkr4k3URbhB7U/4f+F+IUKoxmIgL4ZCLVIs2Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=method-b.uk;
-	spf=pass smtp.mailfrom=method-b.uk;
-	dkim=pass header.d=method-b.uk header.i=@method-b.uk header.a=rsa-sha256 header.s=google header.b=i+Q9GUAJ;
-	arc=none smtp.remote-ip=209.85.128.46
-Received: from mail-wm1-f46.google.com (mail-wm1-f46.google.com [209.85.128.46])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=fYNyPvpm;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3EA74606A329
-	for <linux-kernel@vger.kernel.org>; Mon, 14 Dec 2026 15:51:46 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3EA74606A329
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=method-b.uk
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=method-b.uk
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 20E87606A31D
+	for <linux-kernel@vger.kernel.org>; Mon, 14 Dec 2026 15:51:58 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=method-b.uk header.i=@method-b.uk header.a=rsa-sha256 header.s=google header.b=i+Q9GUAJ
-Received: by mail-wm1-f46.google.com with SMTP id 5b1f17b1804b1-4a1fbd52ab6so28028685e9.0
-        for <linux-kernel@vger.kernel.org>; Mon, 14 Dec 2026 07:51:45 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=method-b.uk; s=google; t=1797263504; x=1797868304; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:in-reply-to:from
-         :content-language:references:cc:to:subject:user-agent:mime-version
-         :date:message-id:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=VdktwR4eLw5owfvGClwatdYZX9PbAtmR8R6snArSl98=;
-        b=i+Q9GUAJ3xU+QeHSB6GVnPXXyEHl4NvZ3NGo0UXyG90RbIHctRgmenw/qRkoFTt+E5
-         gCCvqNpDhEJlkojkTmg1LgYM1FR6Rvho9Iy3jh5xjjejX1cH/zGOlkDErCjvOu/Ykr2E
-         gbEQKFJCRPHHI6nRGdGRvZJpeDL+HjxdGl1MA=
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797263504; x=1797868304;
-        h=content-transfer-encoding:content-type:in-reply-to:from
-         :content-language:references:cc:to:subject:user-agent:mime-version
-         :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=VdktwR4eLw5owfvGClwatdYZX9PbAtmR8R6snArSl98=;
-        b=LyGxpfbA9k8lAwpJy00SLZSy5HdVKqXGDScfDdHiPyz1IixR/VoCqHIB4TWRwOEqg4
-         BKq2RivYug7KiPkN/DWtlLYxdZHaN8HvAuggD8RqRfUDoztMXU8CH15ddyXTUcZbZ8SB
-         V/E6KiyS6a3t44hqoHlx6srZ9ELPciazGaZ8SumIdi7thcqBjrlE/29hNY62rVSbmSBB
-         KtOk0XPN5nJmqIVfzS+lHUT9NwErYmCiEnCnfIgCk48XJ/PopwZXrIUbzxa5hMDED89j
-         Yqirz0A19hC9XkJJIavDhri4SpyZu3iK05L8ZUWTL0wj8LzbmtCOdD3vUMleULoSLs4b
-         GHuw==
-X-Forwarded-Encrypted: i=1; AL+hErG/0fOU1xeXQr/yxGZ8yqTBVRhNE2U/F7MyEGhllYD/TPSf38HNhXiWI9winKb5ttQUPk3+TkBEDwFO3bE=@vger.kernel.org
-X-Gm-Message-State: APuU4Z/EpepfKGcDMtD+ip/dy1RPuxuJvtW5oTkrGkP3oIcwbId06ttf
-	z5NuWLjaM90RSozRrxOLs/rMbz/JBH8V3CvmCqXpVcsqQ937e8yNDKE8WCtm3GrqQyRtpB5GwTq
-	p0YNb7neGmA==
-X-Gm-Gg: AZFdTZejmpaaGGx/GeFpq0qaO2xdcnz8dMDnlkHH3uULp9cBI33155OcuSIm7V+GtPO
-	IhG3PMAg+Uvq8pM1r2KGxYTLU8BEsSF9Dc8hVYT2wv2DU/Nc4RsmB6Ahl4Vxp4uoE1Tuud0bjas
-	33pS8Nc4OS4tjuHZ3F9TstxMHtAaTFJigGqaM2O6TNHS1XFP8SGMHP4oUCntbl3NQ1AZG4R1yYM
-	z05/a8nrHspimla9SsvgT/xgF4wInNeopgH6figgPIJBqeLm1TglMr/q1P4lXJfRn+3PKvIg5UF
-	DW41Kqco4JZvJ6NL70bHP5aSQFXtM+y9W2rYUzhm0PjUtQX+JkqjSTJuqT+I/sk8MHIQfkcCB5K
-	ue4j03PjMiE7DNkCuwhpTWV29eU6yLONxV9hBuNwl0ega/OKKeSydpDXr6F+NUOsXGmpfPeALuT
-	4nzvWGMmOQvcs5qZv2VjwRjWNi85NwaaeSrIXMI4z1HOdgEDZOMlB0C/EjcwXmy2x4RmdwNrUPZ
-	wygfuChsLeTIZH426WQoCOtNDf1Xme1p5frK8R1J7NMouUVthZrslfvej0YXDXKvbDQG06YQY4U
-	aTWN0R4ng892/WhI2+sbDtfhcyXFT0lJRWCTc16J5mr/Vsg7aK89+tvcWlUPCg3poNMRDkQgf11
-	rvkpyuKEhd6185B3/76noqppPpd7GdXs+KGebZc5qiSY=
-X-Received: by 2002:a05:600c:4f83:b0:4bb:5c5c:8130 with SMTP id 5b1f17b1804b1-4bc368754a5mr113560755e9.5.1797263504159;
-        Mon, 14 Dec 2026 07:51:44 -0800 (PST)
-Received: from [192.168.1.182] ([193.9.15.111])
-        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bc28ae4e83sm324195495e9.3.2026.12.14.07.51.43
-        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
-        Mon, 14 Dec 2026 07:51:43 -0800 (PST)
-Message-ID: <9adf8bde-1dfd-4b5a-9120-2c1efc5ac3ff@method-b.uk>
-Date: Mon, 14 Dec 2026 15:51:42 +0000
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=fYNyPvpm
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id B8BDB1F01569
+	for <linux-kernel@vger.kernel.org>; Mon, 14 Dec 2026 15:51:58 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797263518;
+	bh=dBtO4Ul0YukoOBd1YQRAkgnlXs51o3saICMRsq+539w=;
+	h=References:In-Reply-To:From:Date:Subject:To:Cc;
+	b=fYNyPvpmBKGzNOIOdAbCho0Gt6A1BBkjEjtsZhLRZvqZZl2HRu3quLJouvP0m4t8r
+	 8+5hkS96CTdgphNR2M3o3VJ1UQ/KIYI+6vJLYel6+AQMKJYvA3G+up5nmYgJ4ooY5o
+	 pu/D0fUBaXtae5fR/as1IYBdTOS/ncbx8dIX+NDcpbgBxU3hDdYwXFLLP0neGjAyBa
+	 2p0aBxsLjt/x8G5ywewxsmgQ0zRC6rMrfJfJGg57HF6YxpcpOll1sntkXcQwNVQ09r
+	 /NTM7YNqLp1qbF33kxMU5a991n/xd/mMjxSZ6AhEpdEZYfQ085q88OlOUy6RTwwpjX
+	 ldVMSqfpYGafg==
+Received: by mail-ej1-f48.google.com with SMTP id a640c23a62f3a-c55d67e5a29so528276766b.3
+        for <linux-kernel@vger.kernel.org>; Mon, 14 Dec 2026 07:51:58 -0800 (PST)
+X-Forwarded-Encrypted: i=1; AL+hErFzCKkXyolWszj4ypuy0fLb+9pZL1TlGlNfqu6eISi4wryyrW8gtEQD9nOrWu5FQLHm/44n3FmqaQjVL58=@vger.kernel.org
+X-Gm-Message-State: AB4q+uHCXWxpKuNf5cCk9acdaFcC78/GAPnL6z9lQco9sLLCOqTSO65k
+	KXhrZO2VHtsXZObJ/R3atGuIgHhpFtCJaaOdS9FdsKgm38EMn62pIRRaeCftxk7R4mXiP1JDac7
+	08dlFuzdZoXwZsXll5qxkWxd9uKaQdOs=
+X-Received: by 2002:a17:907:7293:b0:c55:7bd0:6418 with SMTP id
+ a640c23a62f3a-c55edb0e2e6mr541562466b.22.1797263517654; Mon, 14 Dec 2026
+ 07:51:57 -0800 (PST)
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -91,112 +59,187 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH] 9p: fix data corruption with writeback caching during
- concurrent stat
-To: Dominique Martinet <asmadeus@codewreck.org>,
- David Howells <dhowells@redhat.com>
-Cc: Thorsten Leemhuis <regressions@leemhuis.info>,
- Pierre Barre <pierre@barre.sh>, ericvh@kernel.org, lucho@ionkov.net,
- linux_oss@crudebyte.com, v9fs@lists.linux.dev, linux-kernel@vger.kernel.org,
- Linux kernel regressions list <regressions@lists.linux.dev>
-References: <20251227083751.715152-1-pierre@barre.sh>
- <1667424.1771432276@warthog.procyon.org.uk>
- <e2c960ca-7b29-45e1-b650-849fc357f8b0@method-b.uk>
- <av2r8RSBGsPlDPPG@codewreck.org>
- <e1ebced6-011d-497e-88c2-349fa5e2a54f@leemhuis.info>
- <9e81be06-d779-47c4-8058-85ec4da66688@method-b.uk>
- <axhzQFYqapjVVEUZ@codewreck.org>
-Content-Language: en-US
-From: Michael Mulqueen <mike@method-b.uk>
-In-Reply-To: <axhzQFYqapjVVEUZ@codewreck.org>
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 7bit
+References: <20261213-zswap-pools-xa-irq-v3-1-ae34b0074e4f@gmail.com>
+In-Reply-To: <20261213-zswap-pools-xa-irq-v3-1-ae34b0074e4f@gmail.com>
+From: Yosry Ahmed <yosry@kernel.org>
+Date: Mon, 14 Dec 2026 07:51:45 -0800
+X-Gmail-Original-Message-ID: <CAO9r8zPop5S72P5oz1dtBB91bHadxcnY8Un2Dfq02pqkEg1GHQ@mail.gmail.com>
+X-Gm-Features: Aa3M54rXBieIn7mGv1m9a5kUrGR4DS-ap4eZFWZJJgBZo6Cj1Jpta6LUw512rbg
+Message-ID: <CAO9r8zPop5S72P5oz1dtBB91bHadxcnY8Un2Dfq02pqkEg1GHQ@mail.gmail.com>
+Subject: Re: [PATCH v3] mm/zswap: make zswap_pools xarray lock IRQ-safe
+To: Masaharu Noguchi <nogunix@gmail.com>
+Cc: Johannes Weiner <hannes@cmpxchg.org>, Nhat Pham <nphamcs@gmail.com>, 
+	Chengming Zhou <chengming.zhou@linux.dev>, Andrew Morton <akpm@linux-foundation.org>, 
+	Jianyue Wu <wujianyue000@gmail.com>, linux-mm@kvack.org, linux-kernel@vger.kernel.org, 
+	syzbot+8c0d16449ca24f4c9d82@syzkaller.appspotmail.com, 
+	Kairui Song <ryncsn@gmail.com>, Shakeel Butt <shakeel.butt@linux.dev>
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
 
-Hi Dominique,
+On Sat, Dec 12, 2026 at 10:13=E2=80=AFPM Masaharu Noguchi <nogunix@gmail.co=
+m> wrote:
+>
+> zswap_pools is currently initialized with XA_FLAGS_LOCK_BH and updated
+> via xa_alloc_bh() and xa_erase_bh(), assuming __zswap_pool_empty() only
+> runs in softirq or process context.
+>
+> However, when zswap_invalidate() is invoked from __remove_mapping() ->
+> __swap_cache_do_del_folio() -> __swap_cluster_free_entries() ->
+> swap_range_free(), the caller holds swap_cluster_info::lock via
+> swap_cluster_get_and_lock_irq() with hardirqs disabled.  If
+> zswap_entry_free() drops the last reference to a decommissioned pool in
+> this path, percpu_ref_put() invokes __zswap_pool_empty() synchronously
+> with hardirqs disabled.  Calling xa_erase_bh() then invokes
+> spin_unlock_bh() -> __local_bh_enable_ip(), triggering
+> lockdep_assert_irqs_enabled() in kernel/softirq.c.
+>
+> Convert zswap_pools to XA_FLAGS_LOCK_IRQ, use xa_alloc_irq() in
+> zswap_pool_create(), and use xa_lock_irqsave() / __xa_erase() /
+> xa_unlock_irqrestore() in __zswap_pool_empty() so erasing preserves the
+> caller's IRQ state.
+>
+> Reported-by: syzbot+8c0d16449ca24f4c9d82@syzkaller.appspotmail.com
+> Closes: https://syzkaller.appspot.com/bug?extid=3D8c0d16449ca24f4c9d82
+> Fixes: 2732acda82c9 ("mm, swap: use swap cache as the swap in synchronize=
+ layer")
+> Signed-off-by: Masaharu Noguchi <nogunix@gmail.com>
 
-Thanks. The hang reproducer is below.
+Please do not send too many versions in close succession, especially
+to just enable the changelog. It's fine to note that the changelog
+needs to be updated in the next version but not send it right away.
 
-It runs 16 concurrent O_APPEND writers against one file on a cache=mmap
-mount while another thread stats it, and prints "completed without
-hang" if it gets through. On unpatched v7.4-rc6 it hangs with all 16
-writers in the D state, with one waiting on writeback:
+Yeah I think it's possible for this scenario to happen, although it's
+not very common to have multiple pools at runtime which is the only
+way this can happen AFAICT. We can fix it as suggested in this patch
+by disabling IRQs when accessing the zswap pools xarray, but I worry
+about having IRQs disabled when zswap_invalidate() is called. That's a
+lot of work to do with IRQs off and I am not sure if it's actually
+required.
 
-  [<0>] folio_wait_bit_common+0x134/0x360
-  [<0>] folio_wait_bit_killable+0x18/0x30
-  [<0>] folio_wait_writeback_killable+0x2b/0xa0
-  [<0>] netfs_perform_write+0x138/0xaf0 [netfs]
-  [<0>] netfs_buffered_write_iter_locked+0xf6/0x120 [netfs]
-  [<0>] netfs_file_write_iter+0xd6/0x1a0 [netfs]
-  [<0>] v9fs_file_write_iter+0x1b/0x40 [9p]
+(Adding Kairui and Shakeel)
 
-and the other 15 are queued behind it in netfs_start_io_write().
+Does __remove_mapping() actually need to use
+swap_cluster_get_and_lock_irq() to begin with? Or is it just
+__memcg1_swapout() for the swapcache folios?
 
-The requested patches will follow shortly.
+(Separately, seems like __remove_mapping() needs a completely separate
+path and/or helper for the swapcache folios)
 
---- concurrent-hang-repro.py ---
-#!/usr/bin/env python3
-# Run as root; needs diod.
-import os, shutil, socket, subprocess, tempfile, threading, time
-
-base = tempfile.mkdtemp(prefix="p9h.")
-exp = base + "/export"
-mnt = base + "/mnt"
-os.mkdir(exp)
-os.mkdir(mnt)
-
-s = socket.socket()
-s.bind(("127.0.0.1", 0))
-port = s.getsockname()[1]
-s.close()
-srv = subprocess.Popen(
-    ["diod", "-f", "-n", "-l", f"127.0.0.1:{port}", "-e", exp],
-    stderr=subprocess.DEVNULL)
-for _ in range(100):
-    if srv.poll() is not None:
-        raise SystemExit("diod exited")
-    try:
-        socket.create_connection(("127.0.0.1", port), 0.2).close()
-        break
-    except OSError:
-        time.sleep(0.05)
-else:
-    srv.terminate()
-    raise SystemExit("diod failed to start")
-
-opts = (f"trans=tcp,port={port},version=9p2000.L,msize=524288,cache=mmap,"
-        f"aname={exp},uname=root,access=any,ignoreqv")
-subprocess.run(["mount", "-t", "9p", "-o", opts, "127.0.0.1", mnt],
-               check=True)
-log = mnt + "/app.log"
-
-
-def poll():
-    while True:
-        try:
-            os.stat(log)
-        except OSError:
-            pass
-        time.sleep(0.05)
-
-
-threading.Thread(target=poll, daemon=True).start()
-
-for _ in range(24):
-    try:
-        os.unlink(log)
-    except FileNotFoundError:
-        pass
-    open(log, "w").close()
-    subprocess.run(
-        ["sh", "-c",
-         f"seq 1000 | xargs -P16 -I@ sh -c 'echo xxxxxxxx >> {log}'"])
-
-print("completed without hang", flush=True)
-subprocess.run(["umount", "-l", mnt], stderr=subprocess.DEVNULL)
-srv.terminate()
-shutil.rmtree(base, ignore_errors=True)
-
-Cheers,
-Mike
-
+> ---
+> Note: An LLM (Gemini) was used to help analyze the report and draft the
+> patch and commit message; all changes were reviewed, verified (W=3D1 buil=
+d
+> and ARCH=3Dum lockdep test), and signed off by the submitter.
+> ---
+> Changes in v3:
+> - Point Fixes: tag to 2732acda82c9 ("mm, swap: use swap cache as the swap
+>   in synchronize layer"), since __zswap_pool_empty() already used
+>   spin_lock_bh() before the xarray conversion (reported by Sashiko).
+> - Link to v2: https://lore.kernel.org/r/20261212-zswap-pools-xa-irq-v2-1-=
+ce8a498b9797@gmail.com
+>
+> Changes in v2:
+> - Fix typo in Closes: URL (appspotmail.com -> appspot.com).
+> - Link to v1: https://lore.kernel.org/r/20261212-zswap-pools-xa-irq-v1-1-=
+361b5247d372@gmail.com
+> ---
+>  mm/zswap.c | 26 +++++++++++++++-----------
+>  1 file changed, 15 insertions(+), 11 deletions(-)
+>
+> diff --git a/mm/zswap.c b/mm/zswap.c
+> index ae19e301fced..c36503ad8aa0 100644
+> --- a/mm/zswap.c
+> +++ b/mm/zswap.c
+> @@ -163,13 +163,14 @@ struct zswap_pool {
+>
+>  /*
+>   * Live pools keyed by id (1..ZSWAP_MAX_POOL_ID).  XA_FLAGS_ALLOC1 keeps=
+ id 0
+> - * reserved so it is never handed to a live pool.  XA_FLAGS_LOCK_BH make=
+s the
+> - * xa_lock softirq-safe: it is taken from __zswap_pool_empty(), which ru=
+ns from
+> - * a percpu_ref release callback in softirq context.
+> + * reserved so it is never handed to a live pool.  XA_FLAGS_LOCK_IRQ mak=
+es the
+> + * xa_lock IRQ-safe: it is taken from __zswap_pool_empty(), which can ru=
+n from
+> + * percpu_ref_put() in hardirq-disabled context (e.g., zswap_invalidate(=
+) under
+> + * swap_cluster_info::lock) as well as softirq context.
+>   */
+>  #define ZSWAP_FIRST_POOL_ID 1
+>  #define ZSWAP_MAX_POOL_ID U8_MAX
+> -static DEFINE_XARRAY_FLAGS(zswap_pools, XA_FLAGS_ALLOC1 | XA_FLAGS_LOCK_=
+BH);
+> +static DEFINE_XARRAY_FLAGS(zswap_pools, XA_FLAGS_ALLOC1 | XA_FLAGS_LOCK_=
+IRQ);
+>  static struct zswap_pool __rcu *zswap_current_pool;
+>
+>  /* Global LRU lists shared by all zswap pools. */
+> @@ -347,12 +348,12 @@ static struct zswap_pool *zswap_pool_create(char *c=
+ompressor)
+>
+>         /*
+>          * Publish only after the pool is fully built, so lockless walker=
+s
+> -        * never see a half-initialized pool.  The _bh variant pairs with=
+ the
+> -        * softirq-context xa_lock taken in __zswap_pool_empty().
+> +        * never see a half-initialized pool.  The _irq variant pairs wit=
+h the
+> +        * IRQ-safe xa_lock taken in __zswap_pool_empty().
+>          */
+> -       ret =3D xa_alloc_bh(&zswap_pools, &id, pool,
+> -                         XA_LIMIT(ZSWAP_FIRST_POOL_ID, ZSWAP_MAX_POOL_ID=
+),
+> -                         GFP_KERNEL);
+> +       ret =3D xa_alloc_irq(&zswap_pools, &id, pool,
+> +                          XA_LIMIT(ZSWAP_FIRST_POOL_ID, ZSWAP_MAX_POOL_I=
+D),
+> +                          GFP_KERNEL);
+>         if (ret) {
+>                 if (ret =3D=3D -EBUSY)
+>                         pr_err("cannot allocate pool id (max %d live pool=
+s)\n",
+> @@ -436,12 +437,15 @@ static void __zswap_pool_release(struct work_struct=
+ *work)
+>  static void __zswap_pool_empty(struct percpu_ref *ref)
+>  {
+>         struct zswap_pool *pool;
+> +       unsigned long flags;
+>
+>         pool =3D container_of(ref, typeof(*pool), ref);
+>
+>         WARN_ON(pool =3D=3D rcu_access_pointer(zswap_current_pool));
+>
+> -       xa_erase_bh(&zswap_pools, pool->idx);
+> +       xa_lock_irqsave(&zswap_pools, flags);
+> +       __xa_erase(&zswap_pools, pool->idx);
+> +       xa_unlock_irqrestore(&zswap_pools, flags);
+>
+>         INIT_RCU_WORK(&pool->release_rwork, __zswap_pool_release);
+>         queue_rcu_work(system_percpu_wq, &pool->release_rwork);
+> @@ -499,7 +503,7 @@ static struct zswap_pool *zswap_pool_find_get(char *c=
+ompressor)
+>         unsigned long id;
+>
+>         /*
+> -        * __zswap_pool_empty() can erase from zswap_pools in softirq whi=
+le we
+> +        * __zswap_pool_empty() can erase from zswap_pools concurrently w=
+hile we
+>          * walk.  rcu_read_lock() keeps the walk consistent and each pool=
+ alive
+>          * across tryget().  xa_for_each()'s own RCU does not span the lo=
+op body.
+>          */
+>
+> ---
+> base-commit: b83b037f934ea2bca81cc159e11e6814bb435ac7
+> change-id: 20261212-zswap-pools-xa-irq-9b8e74c959e7
+>
+> Best regards,
+> --
+> Masaharu Noguchi <nogunix@gmail.com>
+>
