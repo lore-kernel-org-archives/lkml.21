@@ -1,75 +1,103 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.200
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=198.37.111.173
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797268758;
-	b=EmrIal30RXi8dIy4MvyuX4cYLIBIkpF6ySOYIbFDIRs4zYBraGXOKNVYP9/rCRN+3brY
-	 dMmbiNbiqPMht39RHwHSygQW+DGzlkAjioGPPv3fGdcfll3dSaQX7BPzBkiNs/gXFaDkT
-	 sBSCxdr4JTONaIheveTl4VyP2O39amTcgQaMZ7wY17M89Kk0DJ58+lzl5p49rQ5ID3XlN
-	 mUJ4AZRSQs3JS62rNhpIPb1zVo5Sle8ootakt8mr6prFUo96CQ070hm0hJcxZG0FVSIhD
-	 XM8sWfwVa4nk4UG794Lgq0LCHR68xMSz6hrwaerPk7FCFECgNAUvsC0POKUxYepIP2A==
+	t=1797268761;
+	b=kDt3Ndvhi5EBpMBi8WnSNuWCx/swuYZ3XEElXkKf/2D3upD5TkFHdo0clXD+BFk/D2nS
+	 Jl4wFolizCotyYA6ppkvBlRSpk7TvgM+wYsVnGuqA3Kz+ndWcgPvirXH80kR4mb0SNLN0
+	 WvtnEtK3csAYANgitPCt5fO0SyhK6DEAhVmv0s3gYQGzBC3LuNQc2oO9Qp+o/1Zh1C6zw
+	 Ht8fkZmHBRaEv5KVWMc49ar2R29oQlB+4xGhXp02KcN3SqZldyi+IaAEOSeK/XId5k+2Y
+	 AelmuzZVHHs5BXZTaufW40Tw/jl6GvjPFa8j0fxC4YBvFFQNHqZOY4mu8YGLwFm/CKA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797268758;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Received:Date:In-Reply-To:
-	 Mime-Version:References:X-Mailer:Message-ID:Subject:From:To:Cc:
-	 Content-Type;
-	bh=jSFfyqtfZJenMcni69tX5byeDdBuNFwe8YgykLDNEOM=;
-	b=WRvnJkcs4DLL6vSET3XJ+SmsXNKRV9uQBfFijVKUMt6fr3rIZO1mryLdXAhVzIpYu/AR
-	 XmaPBLNM9ho10TwrrFpWqtDaXMYf8HUmmnSZqcif0qI+ePZMQUHtvlCKYIu59RNzpL4Bt
-	 U79gWegdEp/8qwrWTwOsV9aIrYLZ0S+e7G92fyeojqmJ2AR2RdCqbosYPlc+5ZViAJQSv
-	 mhldAs93/2Hf9yPFPMapZ0CF7OCQvbYpBJuBON15Rujiw1wuagYUkqxaLVrH9TqQmeePA
-	 Gs0e0merRy+XuVOT4makUAHQ16l5C3tS7P84M2m2yn+RuxY1p+A1HcIsiZk5eljkLpA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797268761;
+	h=DMARC-Filter:DKIM-Signature:Received:Message-ID:Subject:From:To:Cc:
+	 Date:In-Reply-To:References:Autocrypt:Content-Type:
+	 Content-Transfer-Encoding:User-Agent:MIME-Version;
+	bh=yBDc0VkmQaqhDUmUmq8N/UqEBOHd0/267Rjr1vcJRoI=;
+	b=xFEhaHFxzYcFEQGH0gLiFyFMl44b6Fhd34zIco4pX8FPM/F/1Nr95JNWvaxtWKJhck/S
+	 zjc2yDeS/rbHcBptcjR6wPXp1fSKJaO74LioWfEkOiqHoa8P0xlOt1rRtOz9IfZSlYQCO
+	 CEqeKB53GKEkt7BRn8nzdBTLSJNmIhqGIDe8TCOHyTwBmtEGM1/T2HpVhaquOty+ol/h3
+	 G43IiKYSkTcKhcGAuoLcTHPlASWgucj6+6WP8t6m8p2OKsBwiLzq5Wv54V3Y8I70SW7Pg
+	 P06CKKGAf/coevIH2ZuGdiDny3KOpWv+lLpytRg1aFTlkkUmaixN3UyB+TdYEC/OPkA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=google.com;
-	spf=pass smtp.mailfrom=flex--irogers.bounces.google.com;
-	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=eok42TPI;
-	arc=none smtp.remote-ip=74.125.82.200
-Received: from mail-dy1-f200.google.com (mail-dy1-f200.google.com [74.125.82.200])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	dmarc=pass header.from=HansenPartnership.com;
+	spf=pass smtp.mailfrom=HansenPartnership.com;
+	dkim=pass header.d=hansenpartnership.com header.i=@hansenpartnership.com header.a=rsa-sha256 header.s=20151216 header.b=h1zZ+tVe;
+	arc=none smtp.remote-ip=198.37.111.173
+Received: from lamorak.hansenpartnership.com (lamorak.hansenpartnership.com [198.37.111.173])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 535C560A2615
-	for <linux-kernel@vger.kernel.org>; Mon, 14 Dec 2026 17:19:17 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 535C560A2615
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=flex--irogers.bounces.google.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 42E0D60A2605;
+	Mon, 14 Dec 2026 17:19:20 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 42E0D60A2605
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=HansenPartnership.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=HansenPartnership.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=eok42TPI
-Received: by mail-dy1-f200.google.com with SMTP id 5a478bee46e88-386a0f79047so4525746eec.1
-        for <linux-kernel@vger.kernel.org>; Mon, 14 Dec 2026 09:19:17 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=google.com; s=20260707; t=1797268756; x=1797873556; darn=vger.kernel.org;
-        h=content-type:cc:to:from:subject:message-id:references:mime-version
-         :in-reply-to:date:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=jSFfyqtfZJenMcni69tX5byeDdBuNFwe8YgykLDNEOM=;
-        b=eok42TPI/YWI58RtIzwKp4rHgxH+w+Ivxk5PM5XpufrgGFVlb65EWc34z3AsJivxFY
-         QkkEmfAua6yLRQ0ZiAZ3M0ArOeP9WnU4DtXUwbS9mnNOfk4LBe3ZN1Ywi07CS31ruSkW
-         gwZyhgl7HNy5ou6ziVQcyZBihTsnpBF6PbJb3im4bN6m+dfWRwhCFm8O1qpB5dNul6qw
-         uckmLNsxVVaSmLrCBk+C123FHPz3vyY86xQO3YUdHojverjP38ScfaUmb9JMLkYImYgl
-         pUR6QO6++/Gir8TTcsjR6e9yu836ifjDWXZ21NKLKNUbGWQGT2PLBtEbfkq6+bsw1onk
-         u97A==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797268756; x=1797873556;
-        h=content-type:cc:to:from:subject:message-id:references:mime-version
-         :in-reply-to:date:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=jSFfyqtfZJenMcni69tX5byeDdBuNFwe8YgykLDNEOM=;
-        b=QqC8TaU06jLpHBfrNRGnS0q98o7qJEgi8MYPr9EMh24nomGSZUspH+ndxiRoi3mfdI
-         TtK6OHF7vifPuEEPzitQ3OCd1wdV32r2VmH8baAsqNE1abNbLef63/rCeOdVqwXjyqqe
-         G0s3e6lJwbR7GX9ry/lrY5NGofxtYSPjRX5ruAc+I/+NIfP+S178YhfbEvUbEoEFQYjv
-         df+1MX+UXE90Lrl8+C5bmnKgBIWFiKdQvsALnwcwVi7mCu56ZhxPzH4yEX6YjC2RJIUt
-         A0aFrPvVMaKG4If7zrmCX4lcS7NiRg957VRXPUxE/UHit6clKToefdagl6tGtZbJUb61
-         M4WQ==
-X-Forwarded-Encrypted: i=1; AL+hErGj+OpBonWyWWUpOhVUXG75E/16LIBk+CYU+v5x6jd1mcaLNC2nBvTMoQ73YR7kGb8eqHW/uc5b2+n+/IE=@vger.kernel.org
-X-Gm-Message-State: AB4q+uFgAYvrk8aCV91E4N0bgcEc9PE9PcSNzz9fc9lBkPQHHZicdL9T
-	ZejIzVcbDvpcHgqK7aG5425rxDgLrJT5G1xwh9klyPYIrlgYAKj3kG+uEXb9sa7Q3Rtfwe+Ie/2
-	z2HVk4lJ+/A==
-X-Received: from dyff2.prod.google.com ([2002:a05:693c:8042:b0:353:7f27:8a45])
- (user=irogers job=prod-delivery.src-stubby-dispatcher) by 2002:a05:7300:b505:b0:387:58bf:9f57
- with SMTP id 5a478bee46e88-389f63c86d1mr9188175eec.17.1797268756139; Mon, 14
- Dec 2026 09:19:16 -0800 (PST)
-Date: Mon, 14 Dec 2026 09:18:40 -0800
-In-Reply-To: <20261214171845.152676-1-irogers@google.com>
+	dkim=pass (1024-bit key) header.d=hansenpartnership.com header.i=@hansenpartnership.com header.a=rsa-sha256 header.s=20151216 header.b=h1zZ+tVe
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple;
+	d=hansenpartnership.com; s=20151216; t=1797268759;
+	bh=yBDc0VkmQaqhDUmUmq8N/UqEBOHd0/267Rjr1vcJRoI=;
+	h=Message-ID:Subject:From:To:Date:In-Reply-To:References:From;
+	b=h1zZ+tVe9KI4BcrTXwBkF7c+zLbulSEUV960/EiLPrmVu8FNtK89dyIwXTbOJ8VwQ
+	 bOzvf0JzAx8EOne7Gv8f16UNo5kkoN1Re23j5gSbOSuVWCLUb56CwZaVk1LUH4VMey
+	 8U1J7MCagW/Ukoe5eGEBwvZlq6luKAVr4Cu5YMwM=
+Received: from lingrow.int.hansenpartnership.com (unknown [IPv6:2601:5c4:4300:d341::8309])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519MLKEM768 server-signature RSA-PSS (2048 bits) server-digest SHA256)
+	(No client certificate requested)
+	by lamorak.hansenpartnership.com (Postfix) with ESMTPSA id 741F71C01FE;
+	Mon, 14 Dec 2026 12:19:18 -0500 (EST)
+Message-ID: <32a8d3f585f08d3f19a591c456fc6cf597627dd8.camel@HansenPartnership.com>
+Subject: Re: [PATCH v2 13/32] tpm2-sessions: Authenticate the session
+ attributes in the response
+From: James Bottomley <James.Bottomley@HansenPartnership.com>
+To: Jarkko Sakkinen <jarkko@kernel.org>, keyrings@vger.kernel.org
+Cc: linux-doc@vger.kernel.org, linux-integrity@vger.kernel.org, 
+	linux-kernel@vger.kernel.org, linux-security-module@vger.kernel.org, Alec
+ Brown	 <alec.r.brown@oracle.com>, Ard Biesheuvel <ardb@kernel.org>, "Daniel
+ P. Smith"	 <dpsmith@apertussolutions.com>, David Howells
+ <dhowells@redhat.com>, Dmitry Kasatkin <dmitry.kasatkin@gmail.com>, Eric
+ Snowberg <eric.snowberg@oracle.com>, James Morris	 <jmorris@namei.org>,
+ Jason Gunthorpe <jgg@ziepe.ca>, Jonathan Corbet	 <corbet@lwn.net>, Jonathan
+ McDowell <noodles@meta.com>, Justin Stitt	 <justinstitt@google.com>, Mimi
+ Zohar <zohar@linux.ibm.com>, Paul Moore	 <paul@paul-moore.com>, Peter Huewe
+ <peterhuewe@gmx.de>, Randy Dunlap	 <rdunlap@infradead.org>, Roberto Sassu
+ <roberto.sassu@huawei.com>, Ross Philipson <ross.philipson@gmail.com>,
+ "Serge E. Hallyn" <serge@hallyn.com>, Shuah Khan	
+ <skhan@linuxfoundation.org>
+Date: Mon, 14 Dec 2026 12:19:17 -0500
+In-Reply-To: <20261214021420.1799762-14-jarkko@kernel.org>
+References: <20261214021420.1799762-1-jarkko@kernel.org>
+	 <20261214021420.1799762-14-jarkko@kernel.org>
+Autocrypt: addr=James.Bottomley@HansenPartnership.com;
+ keydata=mQENBE58FlABCADPM714lRLxGmba4JFjkocqpj1/6/Cx+IXezcS22azZetzCXDpm2MfNE
+ lecY3qkFjfnoffQiw5rrOO0/oRSATOh8+2fmJ6el7naRbDuh+i8lVESfdlkoqX57H5R8h/UTIp6gn
+ 1mpNlxjQv6QSZbl551zQ1nmkSVRbA5TbEp4br5GZeJ58esmYDCBwxuFTsSsdzbOBNthLcudWpJZHU
+ RfMc0ew24By1nldL9F37AktNcCipKpC2U0NtGlJjYPNSVXrCd1izxKmO7te7BLP+7B4DNj1VRnaf8
+ X9+VIApCi/l4Kdx+ZR3aLTqSuNsIMmXUJ3T8JRl+ag7kby/KBp+0OpotABEBAAG0N0phbWVzIEJvd
+ HRvbWxleSA8SmFtZXMuQm90dG9tbGV5QEhhbnNlblBhcnRuZXJzaGlwLmNvbT6JAVgEEwEIAEICGw
+ MGCwkIBwMCBhUIAgkKCwQWAgMBAh4BAheAAhkBFiEE1WBuc8i0YnG+rZrfgUrkfCFIVNYFAml2ZBI
+ FCS3GUMIACgkQgUrkfCFIVNZKjQf/deRzlXZClKxTC/Ee2yEPqqS7mm/INUA49KdQQ5oIhSxkUBy0
+ 9J4qjMIo5F8ZFkFTqikBqeL35LKu7O7rn8WETfX8Bxvos3HUsl3jHo34DES4MUFIpoQPgtiLRGwLb
+ K0cVCAArR2u2qj4ABmTRrs1I1kvdjEw6gatOuXtEe/j5O2fvfzTq9GBr0Q3n2IAsFXi4hLlx6VPE8
+ tyWUZ8BWJKtih3JAeUiXFvASL3McV0rV9RnU0VbjEQEhSE7PMYhWpnDC9AyBb0lXJllQRvC3NSkUB
+ 8KVQgNNxRPss0WE/nBoZ4dFA42jTyzTz8lNylxZoAWV7WJb3QxVg4oCodRVrxxrQhSmFtZXMgQm90
+ dG9tbGV5IDxqZWpiQGtlcm5lbC5vcmc+iQFVBBMBCAA/AhsDBgsJCAcDAgYVCAIJCgsEFgIDAQIeA
+ QIXgBYhBNVgbnPItGJxvq2a34FK5HwhSFTWBQJgS5mYBQkbNYS9AAoJEIFK5HwhSFTWBpwIAL5Bk3
+ 5FB34U6iHmDzzgdCbxLTs43T/YQyJpcGIvopBvnI/fDY8oSG6Df64/O6B+1R+A8TDp6ZG5ysUWnCC
+ 6GuIaEHemBYkitMPglR6+sGCMQY7O0mlsPvdssvKK1KI9Bno4VU6ogaF2qVzefSqg1Djmf/DcsxWP
+ rI/jdJ8FB5AYR2rjIdDFc+zRdAJuavo1/anyY2wgpFh/3R8IOYAEfWV9nGgYkf9+tA4EIn1sxE0I3
+ L5oW2N3mbyRrkzuBwO8ztMCwqEPk7moWzhokcZqMXiAIahaZdkashJC+s2X2RZSGCy+g+pvY5NN4B
+ BVG5XwLgVBqbHMTcxE0fbmPqz+q6O0LEphbWVzIEJvdHRvbWxleSA8amVqYkBoYW5zZW5wYXJ0bmV
+ yc2hpcC5jb20+iQFXBBMBCABBFiEE1WBuc8i0YnG+rZrfgUrkfCFIVNYFAmODZ5ACGwMFCRs1hL0F
+ CwkIBwICIgIGFQoJCAsCBBYCAwECHgcCF4AACgkQgUrkfCFIVNZu0Af/TzvL2/NdgAcw9uN3x60H8
+ jc4QUq14VpxcFEFEMpcj1morkX/G93V+56HBBaXZj+yK8PhxIA/SIz+sU7C/0YvKuvzakP8ZX/7WJ
+ e32SOUtjfr/VTaqjIBzNj6OxLvZpmNbBw7s6DwhhNpHOWqJ/1ml+PtDRDV71IB58yVqQjp1xlNKVl
+ ZppcJ5908EJzsFnRIVjiQiDSKoppqB2BCibBbrWcln7CiWMyOC/cco6SIn6twH+f7+aivJ3xGcOE2
+ a9gBKF5rNi9TBoX9oyPmshv/TDmnohsVrH7AYXlGYfZTk15SWEiROh1QX8/uD9wl/gcIv5EDUpT/F
+ L2jzOsA5663bw==
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
+User-Agent: Evolution 3.56.2 
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -78,246 +106,17 @@ List-Subscribe: <mailto:linux-kernel+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
-Mime-Version: 1.0
-References: <20261214171845.152676-1-irogers@google.com>
-X-Mailer: git-send-email 2.56.1.987.g2ec0ab4260-goog
-Message-ID: <20261214171845.152676-12-irogers@google.com>
-Subject: [PATCH v3 11/16] perf pmu-events: Pass e_machine to find_core_*_table()
-From: Ian Rogers <irogers@google.com>
-To: Peter Zijlstra <peterz@infradead.org>, Ingo Molnar <mingo@redhat.com>, 
-	Arnaldo Carvalho de Melo <acme@kernel.org>, Namhyung Kim <namhyung@kernel.org>, Jiri Olsa <jolsa@kernel.org>, 
-	Ian Rogers <irogers@google.com>, Adrian Hunter <adrian.hunter@intel.com>, 
-	James Clark <james.clark@linaro.org>
-Cc: John Garry <john.garry@linux.dev>, Leo Yan <leo.yan@arm.com>, 
-	linux-perf-users@vger.kernel.org, linux-kernel@vger.kernel.org
-Content-Type: text/plain; charset="UTF-8"
+MIME-Version: 1.0
 
-find_core_events_table() and find_core_metrics_table() found tables by
-an architecture name, such as from perf_env__arch(), that has to match
-the pmu-events architecture directory name, for example "riscv" rather
-than the "riscv64" from uname.
+On Mon, 2026-12-14 at 04:14 +0200, Jarkko Sakkinen wrote:
+> The response HMAC covers the attributes returned by the TPM. Using
+> the command attributes instead assumes that the two bytes are always
+> identical. Use the byte read from the response for HMAC verification.
 
-Instead find tables by the ELF machine of the CPUID's architecture,
-using the e_machine recorded in struct pmu_events_map. The test and
-common tables are found with EM_NONE.
+Actually, there's a security reason for the current behaviour: the TPM
+isn't allowed to change the attributes in a response, so if it tries
+the hmac should fail, which is why the command attributes are used.
 
-Signed-off-by: Ian Rogers <irogers@google.com>
----
- tools/perf/pmu-events/empty-pmu-events.c | 10 ++++++----
- tools/perf/pmu-events/jevents.py         | 10 ++++++----
- tools/perf/pmu-events/pmu-events.h       |  9 +++++++--
- tools/perf/tests/expand-cgroup.c         |  3 ++-
- tools/perf/tests/parse-metric.c          |  3 ++-
- tools/perf/tests/pmu-events.c            | 11 ++++++-----
- tools/perf/util/tool_pmu.c               |  3 ++-
- 7 files changed, 31 insertions(+), 18 deletions(-)
+Regards,
 
-diff --git a/tools/perf/pmu-events/empty-pmu-events.c b/tools/perf/pmu-events/empty-pmu-events.c
-index 15ee39eb6ecd..6556095bb7d2 100644
---- a/tools/perf/pmu-events/empty-pmu-events.c
-+++ b/tools/perf/pmu-events/empty-pmu-events.c
-@@ -5973,23 +5973,25 @@ const struct pmu_metrics_table *pmu_metrics_table__default(void)
- 	return NULL;
- }
- 
--const struct pmu_events_table *find_core_events_table(const char *arch, const char *cpuid)
-+const struct pmu_events_table *find_core_events_table(uint16_t e_machine, const char *cpuid)
- {
- 	for (const struct pmu_events_map *tables = &pmu_events_map[0];
- 	     tables->arch;
- 	     tables++) {
--		if (!strcmp(tables->arch, arch) && !strcmp_cpuid_str(tables->cpuid, cpuid))
-+		if (pmu_events_map__e_machine_matches(tables, e_machine) &&
-+		    !strcmp_cpuid_str(tables->cpuid, cpuid))
- 			return &tables->event_table;
- 	}
- 	return NULL;
- }
- 
--const struct pmu_metrics_table *find_core_metrics_table(const char *arch, const char *cpuid)
-+const struct pmu_metrics_table *find_core_metrics_table(uint16_t e_machine, const char *cpuid)
- {
- 	for (const struct pmu_events_map *tables = &pmu_events_map[0];
- 	     tables->arch;
- 	     tables++) {
--		if (!strcmp(tables->arch, arch) && !strcmp_cpuid_str(tables->cpuid, cpuid))
-+		if (pmu_events_map__e_machine_matches(tables, e_machine) &&
-+		    !strcmp_cpuid_str(tables->cpuid, cpuid))
- 			return &tables->metric_table;
- 	}
- 	return NULL;
-diff --git a/tools/perf/pmu-events/jevents.py b/tools/perf/pmu-events/jevents.py
-index 046e02fcac0e..44aaf5ee27f1 100755
---- a/tools/perf/pmu-events/jevents.py
-+++ b/tools/perf/pmu-events/jevents.py
-@@ -2072,23 +2072,25 @@ const struct pmu_metrics_table *pmu_metrics_table__default(void)
- \treturn NULL;
- }
- 
--const struct pmu_events_table *find_core_events_table(const char *arch, const char *cpuid)
-+const struct pmu_events_table *find_core_events_table(uint16_t e_machine, const char *cpuid)
- {
- \tfor (const struct pmu_events_map *tables = &pmu_events_map[0];
- \t     tables->arch;
- \t     tables++) {
--\t\tif (!strcmp(tables->arch, arch) && !strcmp_cpuid_str(tables->cpuid, cpuid))
-+\t\tif (pmu_events_map__e_machine_matches(tables, e_machine) &&
-+\t\t    !strcmp_cpuid_str(tables->cpuid, cpuid))
- \t\t\treturn &tables->event_table;
- \t}
- \treturn NULL;
- }
- 
--const struct pmu_metrics_table *find_core_metrics_table(const char *arch, const char *cpuid)
-+const struct pmu_metrics_table *find_core_metrics_table(uint16_t e_machine, const char *cpuid)
- {
- \tfor (const struct pmu_events_map *tables = &pmu_events_map[0];
- \t     tables->arch;
- \t     tables++) {
--\t\tif (!strcmp(tables->arch, arch) && !strcmp_cpuid_str(tables->cpuid, cpuid))
-+\t\tif (pmu_events_map__e_machine_matches(tables, e_machine) &&
-+\t\t    !strcmp_cpuid_str(tables->cpuid, cpuid))
- \t\t\treturn &tables->metric_table;
- \t}
- \treturn NULL;
-diff --git a/tools/perf/pmu-events/pmu-events.h b/tools/perf/pmu-events/pmu-events.h
-index 3d1b2090f67f..31fb58d8623a 100644
---- a/tools/perf/pmu-events/pmu-events.h
-+++ b/tools/perf/pmu-events/pmu-events.h
-@@ -4,6 +4,7 @@
- 
- #include <stdbool.h>
- #include <stddef.h>
-+#include <stdint.h>
- 
- struct perf_pmu;
- 
-@@ -136,8 +137,12 @@ const struct pmu_events_table *perf_pmu__find_events_table(struct perf_pmu *pmu)
- const struct pmu_events_table *perf_pmu__default_core_events_table(void);
- const struct pmu_metrics_table *pmu_metrics_table__find(void);
- const struct pmu_metrics_table *pmu_metrics_table__default(void);
--const struct pmu_events_table *find_core_events_table(const char *arch, const char *cpuid);
--const struct pmu_metrics_table *find_core_metrics_table(const char *arch, const char *cpuid);
-+/*
-+ * Find the core events or metrics table for a CPUID of the architecture with
-+ * ELF machine @e_machine. The test and common tables use EM_NONE.
-+ */
-+const struct pmu_events_table *find_core_events_table(uint16_t e_machine, const char *cpuid);
-+const struct pmu_metrics_table *find_core_metrics_table(uint16_t e_machine, const char *cpuid);
- int pmu_for_each_core_event(pmu_event_iter_fn fn, void *data);
- int pmu_for_each_core_metric(pmu_metric_iter_fn fn, void *data);
- 
-diff --git a/tools/perf/tests/expand-cgroup.c b/tools/perf/tests/expand-cgroup.c
-index 04d62611766a..f5e092e8bb48 100644
---- a/tools/perf/tests/expand-cgroup.c
-+++ b/tools/perf/tests/expand-cgroup.c
-@@ -10,6 +10,7 @@
- #include "pfm.h"
- #include "target.h"
- #include <subcmd/parse-options.h>
-+#include <elf.h>
- #include <stdio.h>
- #include <stdlib.h>
- #include <string.h>
-@@ -178,7 +179,7 @@ static int expand_metric_events(void)
- 	evlist = evlist__new();
- 	TEST_ASSERT_VAL("failed to get evlist", evlist);
- 
--	pme_test = find_core_metrics_table("testarch", "testcpu");
-+	pme_test = find_core_metrics_table(EM_NONE, "testcpu");
- 	ret = metricgroup__parse_groups_test(evlist, pme_test, metric_str,
- 					     /*cputype_filter=*/false);
- 	if (ret < 0) {
-diff --git a/tools/perf/tests/parse-metric.c b/tools/perf/tests/parse-metric.c
-index 872d9a7aa72f..6f91e64a4123 100644
---- a/tools/perf/tests/parse-metric.c
-+++ b/tools/perf/tests/parse-metric.c
-@@ -1,5 +1,6 @@
- // SPDX-License-Identifier: GPL-2.0
- #include <linux/compiler.h>
-+#include <elf.h>
- #include <errno.h>
- #include <string.h>
- #include <perf/cpumap.h>
-@@ -91,7 +92,7 @@ static int __compute_metric(const char *name, struct value *vals,
- 	perf_evlist__set_maps(evlist__core(evlist), cpus, NULL);
- 
- 	/* Parse the metric into metric_events list. */
--	pme_test = find_core_metrics_table("testarch", "testcpu");
-+	pme_test = find_core_metrics_table(EM_NONE, "testcpu");
- 	err = metricgroup__parse_groups_test(evlist, pme_test, name,
- 					     /*cputype_filter=*/false);
- 	if (err)
-diff --git a/tools/perf/tests/pmu-events.c b/tools/perf/tests/pmu-events.c
-index 59e96101ea33..743210cd613f 100644
---- a/tools/perf/tests/pmu-events.c
-+++ b/tools/perf/tests/pmu-events.c
-@@ -4,6 +4,7 @@
- #include "pmu.h"
- #include "pmus.h"
- #include "tests.h"
-+#include <elf.h>
- #include <errno.h>
- #include <pthread.h>
- #include <stdbool.h>
-@@ -454,7 +455,7 @@ static int test__pmu_event_table(struct test_suite *test __maybe_unused,
- {
- 	const struct pmu_events_table *sys_event_table =
- 		find_sys_events_table("pmu_events__test_soc_sys");
--	const struct pmu_events_table *table = find_core_events_table("testarch", "testcpu");
-+	const struct pmu_events_table *table = find_core_events_table(EM_NONE, "testcpu");
- 	int map_events = 0, expected_events, err;
- 
- 	/* ignore 3x sentinels */
-@@ -509,7 +510,7 @@ static int __test_core_pmu_event_aliases(const char *pmu_name, int *count)
- 	struct perf_pmu_test_event const **test_event_table;
- 	struct perf_pmu *pmu;
- 	int res = 0;
--	const struct pmu_events_table *table = find_core_events_table("testarch", "testcpu");
-+	const struct pmu_events_table *table = find_core_events_table(EM_NONE, "testcpu");
- 
- 	if (!table)
- 		return -1;
-@@ -564,7 +565,7 @@ static int __test_uncore_pmu_event_aliases(struct perf_pmu_test_pmu *test_pmu)
- 	const struct pmu_events_table *events_table;
- 	int res = 0;
- 
--	events_table = find_core_events_table("testarch", "testcpu");
-+	events_table = find_core_events_table(EM_NONE, "testcpu");
- 	if (!events_table)
- 		return -1;
- 
-@@ -1213,8 +1214,8 @@ static int run_lookup_checks(void)
- 	const char *desc;
- 	int matched, err;
- 
--	etest = find_core_events_table("testarch", "testcpu");
--	mtest = find_core_metrics_table("testarch", "testcpu");
-+	etest = find_core_events_table(EM_NONE, "testcpu");
-+	mtest = find_core_metrics_table(EM_NONE, "testcpu");
- 	if (!etest || !mtest)
- 		return TEST_FAIL;
- 
-diff --git a/tools/perf/util/tool_pmu.c b/tools/perf/util/tool_pmu.c
-index 6054d5d5aece..d09361999b82 100644
---- a/tools/perf/util/tool_pmu.c
-+++ b/tools/perf/util/tool_pmu.c
-@@ -14,6 +14,7 @@
- #include <api/io.h>
- #include <internal/threadmap.h>
- #include <perf/threadmap.h>
-+#include <elf.h>
- #include <fcntl.h>
- #include <strings.h>
- 
-@@ -718,6 +719,6 @@ struct perf_pmu *tool_pmu__new(void)
- 		perf_pmu__delete(tool);
- 		return NULL;
- 	}
--	tool->events_table = find_core_events_table("common", "common");
-+	tool->events_table = find_core_events_table(EM_NONE, "common");
- 	return tool;
- }
--- 
-2.56.1.987.g2ec0ab4260-goog
-
+James
