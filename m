@@ -1,105 +1,89 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=74.125.224.45
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797244519;
-	b=5f7RZyXOSlvx0xNkEfePu5VuJShyXjWlM6+wwN8mSUBoFuAjDWswhvFxHh8FUeqBQ9yo
-	 YXrgQldc74nqP34RusEnTX4mdKClVQBJDT93JYdV7OQsIunx1tQHt6vZyoBMslH7qSKZG
-	 uFO7uW2QRVHUBH7lqHMGPBP2zusTG8AKY/CeZ3tpKdrQhQWAkWI3bP/i3aHfAjAuY/2jn
-	 GMWx93HTEaZD7XDsiBNECS7eUv7nNNI2O/9eSeiN7Mtg9Fhkm5xbRnftbnjBhpZ/mTYMp
-	 MAo0eJU+FKeZqlBI8jTq0gXeqgEw2fHgjkBT3+YYurqDasU3rVXa919mKIXRTsml7Ew==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797244519;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 In-Reply-To:References:MIME-Version:From:Date:X-Gm-Features:
-	 Message-ID:Subject:To:Content-Type;
-	bh=G4yxwFohJMHddGwzoPT08bc/8tQY1MlaHJZtVqLodSU=;
-	b=DCSk369CY3IiUZ96PmglWBtUI0v91bVnGYOW8mpKZhwuSO3UU54W95MInP12u7j1ubhK
-	 DhCNYlkYwxzYuWvsKsOJTN4GpALBbjKDdVCJBCxp4OC+H/mIr6myT7WdHy3ZNOhoztCto
-	 v95f1dla7K97DYnaoyoZu23VaxqTjZMgnJnfrRD5onAmwb543Z3koadPgUQdIG6RXPAhe
-	 JOkgk4O0FplS56mWGv4Ccj/88e/g3tG+WX+qQXIp12FFX8dWsQ6EQkyydJrv3ozslHInU
-	 dJw+06ojKAeEEHI+fgd5F1maqByFW/bKvD4l3UWMcvWhh/Udbs+xcN2bwptMHznyWdQ==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=SA2wx9zU;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=74.125.224.45
-Received: from mail-yx1-f45.google.com (mail-yx1-f45.google.com [74.125.224.45])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=212.227.126.130
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1797244528;
+	b=i9/t2B8n1dOTduc/aWVVpbw+Dktv6tE3yHd9iV4AfcZc4v/r4RGmAX/GLzaoXH18I73g
+	 brWYMT0e+Y8/jjyjOiNRWUx1jwrXtgW9ioCoxsez195rKT/9j2DJz7ftCR859gVxDwzwE
+	 dYTGjEP3h0Tsw6Bylnr0/bGd7VaGQ1ak7IaJ3Lv2mgIkOfwyE1/rQkctVlfjy7nzmvxDP
+	 YAu/dmX+G1Ybsky9mEE8IEckvL8tr1+91lNEsgdVAcgLeIfKyZ4Vznq3k6E+C1UdjTgJK
+	 K5BLtSXAh6Zob7+rjjA4lwZr+5PupWYLSniy7Vkg6o53x9gV7AMpY8liSyg0Uz0765A==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797244528;
+	h=DMARC-Filter:DKIM2-Signature:Message-Instance:DKIM-Signature:
+	 X-UI-Sender-Class:Received:From:To:Cc:Subject:Date:Message-ID:
+	 X-Mailer:In-Reply-To:References:MIME-Version:
+	 Content-Transfer-Encoding:X-Provags-ID:X-Spam-Flag:UI-OutboundReport;
+	bh=b2bq5bu0+403j6gW+sE5XtIyIZfXK2xccTa+LnH2IEc=;
+	b=p093OdBerXgC9jSFiw+e0WuZyesRV2ycQ4Kemu4z/5ra3V/z4deFZ2MBiP3B5M1jOxAd
+	 Y/Nv0YFtZeT1ireDfdvWV38wNPwzmiepUfKGVqGAbCafUXX6U7xGmlsoWoiHLlQSKwjYS
+	 4TJz/8WDg6k78dmzAFTk9940rgYmwgK0UEOigBMpxFR6gJiuw9oAsIymNQeBTS9WFmtc9
+	 VRkE0tdQ5ZjMdEXzQxkPFbQkRc/b1nF9REHwTRxlNyopruzG8wX4PYq/ikf/2AZNeje4R
+	 GvYEAJSgM0sAi4z9diP7oSq7XHHE/fkmyesnLgKULqIWo4FoL5Z8DBZepqr5S1iMaRw==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=jonasjelonek.de;
+	spf=pass smtp.mailfrom=jonasjelonek.de;
+	dkim=pass header.d=jonasjelonek.de header.i=jonas@jonasjelonek.de header.a=rsa-sha256 header.s=s1-ionos header.b=P8d2l1il;
+	arc=none smtp.remote-ip=212.227.126.130
+Received: from mout.kundenserver.de (mout.kundenserver.de [212.227.126.130])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange ECDHE (prime256v1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B94AB606A327
-	for <linux-kernel@vger.kernel.org>; Mon, 14 Dec 2026 10:35:18 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B94AB606A327
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D6A20606A32D
+	for <linux-kernel@vger.kernel.org>; Mon, 14 Dec 2026 10:35:27 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D6A20606A32D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=jonasjelonek.de
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=jonasjelonek.de
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=SA2wx9zU
-Received: by mail-yx1-f45.google.com with SMTP id 956f58d0204a3-67dc7eb1442so2707075d50.0
-        for <linux-kernel@vger.kernel.org>; Mon, 14 Dec 2026 02:35:18 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1797244518; cv=none;
-        d=google.com; s=arc-20260327;
-        b=eon3LJgjGpQBGvkCvrJstPvnZ01vrM+vA5Q/fqbq+PGAgGODqf7ufiYF+Z1nstEqQP
-         4WsuaUpAwnZBzZjBt096GqLkADMUpsTcWD3NwEODfzxUwp/zG/Q2UQdAs3W3E8/YcCQC
-         SkZ/HbhT2rATGx5CFOsRTDOndbnE4Ko5d9hf00ok1YjMxdlcPxhe+9EGRg6AoSa6xTBi
-         4JwvACspr4ZWd3NFegwKGyE3u/2UOrVGTUCLL6+cK4JtF6BAFvnfa4O1AHLxTBNtlz8J
-         zXCpftxIn4NBnCKd9Svb3RJAs/Vu0+65tufuoqcwa04d4lrNhvgCNK07KSJAU8nU+drT
-         8aPg==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=to:subject:message-id:date:from:mime-version:references:in-reply-to
-         :dkim-signature;
-        bh=G4yxwFohJMHddGwzoPT08bc/8tQY1MlaHJZtVqLodSU=;
-        fh=c0gwOZeihrsRBB3BwInI/ecLWHyqXpNVhcSwZGk4GNw=;
-        b=YFBBA4JMTtE7y0Q8n49J/D/tjB2Hmnv4rCs/M7SR4aBQYdfPDsSSjCc0ErWhSwPrSw
-         lNTxEIws62pNhwvzOSWjKx7Q5AekTmV5ny2qxF8M0X1KqJ2PU5QuYPR4Mre9VqiAkA0U
-         4LGW89gEG1MT8A3amdxTS/h5GG1M7gcpiJTLJkcsZ6w5OFzPs3f4FYut7rGc9UixL/I9
-         D4dVdyEC8WCi0qbwqOlEznUy2rR2KF3etle2asip8bYf4YnhYj2wyjF33dOoVAny8C0a
-         CX4LM1VoP7rbvDgZK05cXPfc2bfgVdB9aWBGnQA2sSK5jpAhqF2d/0yXWVlOgp8bZZZI
-         NFgQ==;
-        darn=vger.kernel.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797244518; x=1797849318; darn=vger.kernel.org;
-        h=content-type:to:subject:message-id:date:from:mime-version
-         :references:in-reply-to:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=G4yxwFohJMHddGwzoPT08bc/8tQY1MlaHJZtVqLodSU=;
-        b=SA2wx9zU34fjFABmD4rH8p8nH0xShxuktoIK7HKWvEc4EXGr+g6HyMEuyfULclEhcF
-         XHv8fLHA0BC8ED68i24JIBRMvxS9LGKo8czu5z1lJbbA8qUk39DNd3mGeH4b6rarC8CE
-         OE9RPMzh9s9kNNNxWHzqrY7F1BkbGCmXhALGTWYTuxEcp9/uYFRF3zIkCgc5v7m0gsxY
-         K86n28ofm4QiPFYkOmPjbWKm8l1hzWGuYoUecTlxCLble4ft+7ATAFvb3owT0iYCvHyM
-         t0qQfZpnAinigRUQS05JD9gPpuLALJu2/8G1NdtSXx4EytmDPmzxEmU/2x+NrpfSqqKZ
-         sAZA==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797244518; x=1797849318;
-        h=content-type:to:subject:message-id:date:from:mime-version
-         :references:in-reply-to:x-gm-gg:x-gm-message-state:from:to:cc
-         :subject:date:message-id:reply-to:content-type;
-        bh=G4yxwFohJMHddGwzoPT08bc/8tQY1MlaHJZtVqLodSU=;
-        b=xcrv06N2Qtp9ryPWsENiPU1w3m5LPF0f+F16sD3/QO0ceTzo7XZmEyVyWROQH/EnLn
-         6NUAPdAPB3cLijsAtfbXPxz9r4RLufak4czihGQhyucHbkQ4sxR9S1KqCY1UKb5TkFOx
-         A3tigayxm6TWM38xBQq5FkOIY9kldCbdw3rUFaYQjTbzBciJx0ogD4UDhlprI79NPEwZ
-         smcj0KUSu93San/gpbo80WgEJ4bsmM0EBu6LfFj1PNbnaIAcIGT2OwLKUEql5XQx288R
-         IAMvStw4WqgLuQDYOZoqGOq4ZyNHN6XtiD8BFd7bJeby1UsVkpVlNV2ZPfURHOkD7vN0
-         VymA==
-X-Forwarded-Encrypted: i=1; AL+hErErm4nuZc42hpIZNGQTP89nUwkToT4Z/SAWs/RsULFrdwPSCcXPu7zcvK2GJcRv8pnLvS6WtLv4/8cU5XU=@vger.kernel.org
-X-Gm-Message-State: AB4q+uE6OqLob9TALCHMwJjJEghLOXhvSnnueNqi30N65X8neJkKwfj/
-	wPIxbJ82P+7G3QFGHM7BzAsZ7uT8OlPinOMcI5CsKJHtohGuYXG0qHPNKIS/82M+QR/nq5Luofa
-	9zqG/JEbeARjekrl9aSxb0KPEurBzOHg=
-X-Gm-Gg: AZFdTZev5gikxEoDHwt13xXcdDIRv7xqi8ZrzzFA0Y5lW8pLa+UDIb9xaBkiwpK7IOf
-	IxinkYsUbXLNc1NEhaa1zEaFsF5m+scKkYe5S4SG4TK9+8543DvVF/qFQBJm8dlqSkDrJPTrVEl
-	4tXxaxtT5hH2GsEjQP1REpGYGQK9yh9q3e72XLSJ8AlSy699mBecznBZRxC8ch+AS0vP3LtQ/5P
-	Oy+CZcFHyPh+8XgcNm5NsE1tHap53sMtGQQpVUNyeb57q2B1eWRz7i+K2H6sFeEP6YtxsWo+gZM
-	Y8eacoVLpj85tSAIAnEyDiVwdBpvCd8S8UWqovJCNWPnmjXBlxfv5TjEu6pEQw3SBgFtRYEn1q5
-	5WJG3Ii4svNuJNOcFSfYuzYzsMkWl/Uo97RU2q9IJ5Kf0j3bFbwpxZJb4qt+OwjBg3ktxG917lI
-	RpsRkW64OhTnJ6bVBsuGBt5L/iW16lspfPoJtmmnz1QFl5AqKgDx9k7kqVCDG3WXtrAxk8ZmA+t
-	YUj1MG4eWY20VZpX5iHKyk8MbQhr307Br97Z80T
-X-Received: by 2002:a05:690e:b86:b0:680:46e4:252 with SMTP id
- 956f58d0204a3-6806448730amr3245569d50.31.1797244517686; Mon, 14 Dec 2026
- 02:35:17 -0800 (PST)
-Received: from 1087654160852 named unknown by gmailapi.google.com with
- HTTPREST; Mon, 14 Dec 2026 05:35:17 -0500
-In-Reply-To: <179724010937.3294.15993087010437518104@kernel.org>
-References: <20261214091700.500-1-luob87709@gmail.com> <179724010937.3294.15993087010437518104@kernel.org>
+	dkim=pass (2048-bit key, unprotected) header.d=jonasjelonek.de header.i=jonas@jonasjelonek.de header.a=rsa-sha256 header.s=s1-ionos header.b=P8d2l1il
+DKIM2-Signature:  i=1; m=1; t=1797244525;
+ mf=PGpvbmFzQGpvbmFzamVsb25lay5kZT4=;
+ rt=PGxpbnV4LWtlcm5lbEB2Z2VyLmtlcm5lbC5vcmc+;
+ d=jonasjelonek.de;
+ s=s1-ionos:rsa-sha256:MiQS9SXcehUhxt9FUzTJldIYzfYc
+   XwqQVX3AGmWnVsTLlX1OF7IJRxfeVp1cR6gsAaon6rodUFtNLN7NhbEA0l/7Rvaa8pANhJxp7g7
+   ved26VuBW+Cqtv7eKZ7VBCE8U+40JA0VE+i1TbGUi3kS0ERrMPl8PkxHPAkUIicCw0ChdsB4NdW
+   Q/n6CAX4rSjj+njGY14t4wsTYOFwrIRuLwGNNzzVB0p/ZkxY+D7Dqp8GcMIOIkoULi2M7WP8ybE
+   fSsUqjNty7DCKZgmfYStu+hsQRMn87BCfjtJr97SCjEN/Ca+YA0IYFvdRLruiiHJ+AopH6cyD3c
+   heLezwL5Y5f+6g==;
+Message-Instance:  m=1;
+ h=sha256:
+   bmsfJhHZy1Ba8cSFocLA1EGIvBF3y+BDjrnB/nhx3mQ=:
+   6NMoZ/oeQZfTrBitu7s+jM/LD7cs8olnH1mhUnlWZww=,
+  sha512:
+   HgPjD0v1RqUfH+oZVbQJ6bn/Vyg8HAwdsHkpdR0tVWaKLyEMstUIDKd7RhNuG89C+0PFEqTqHMDiEu4c/GaITg==:
+   9ZrRpkx/RUbaanhwZOCWq6l1YiDx5EJfBYckeWnc3gg8NUO52CqJB4g7WgXGh4zLK9PYNi+mVEInk0hp3RWTqA==;
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=jonasjelonek.de;
+	s=s1-ionos; t=1797244497; x=1797849297; i=jonas@jonasjelonek.de;
+	bh=b2bq5bu0+403j6gW+sE5XtIyIZfXK2xccTa+LnH2IEc=;
+	h=X-UI-Sender-Class:From:To:Cc:Subject:Date:Message-ID:In-Reply-To:
+	 References:MIME-Version:Content-Transfer-Encoding:cc:
+	 content-transfer-encoding:content-type:date:from:message-id:
+	 mime-version:reply-to:subject:to;
+	b=P8d2l1il2+ndeG3U/q7nY7mFD1DSYUjnM/a6epsScIBMqYcbpPD491gPbtC9Eqnn
+	 XYW3Fo6Um2nswwzqs3960+awmb78eJc69j1pru3+JGfLs7nEEZ9eAeWFboetPf9Hn
+	 5pQ3Y8Ys7nXANuflIJ/2g73au3cxleEmfL3LMrDUpSvOG9CsAl2nZNXZ0KUpS4tbN
+	 1YPsUC8UhT8Xqz7YAc6jPIcX5zOfQq0UQSSk6owzSY9fjcM4TlFTl692Rg3rFtHtu
+	 w12innFnvV8M95EIkh9afGB7bnIDkn2DJpraticbG83CUa+cK1GGLtVKsqDzhKBab
+	 fQCwIa5wh1zWjhWb8Q==
+X-UI-Sender-Class: 55c96926-9e95-11ee-ae09-1f7a4046a0f6
+Received: from client.hidden.invalid by mrelayeu.kundenserver.de (mreue010
+ [213.165.67.97]) with ESMTPSA (Nemesis) id 1M89bP-1xXqSY0xoB-005Fze; Mon, 14
+ Dec 2026 11:34:57 +0100
+From: Jonas Jelonek <jonas@jonasjelonek.de>
+To: Chris Packham <chris.packham@alliedtelesis.co.nz>,
+	Andi Shyti <andi.shyti@kernel.org>,
+	Rob Herring <robh@kernel.org>,
+	Krzysztof Kozlowski <krzk+dt@kernel.org>,
+	Conor Dooley <conor+dt@kernel.org>
+Cc: linux-i2c@vger.kernel.org,
+	devicetree@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	Jonas Jelonek <jonas@jonasjelonek.de>
+Subject: [PATCH 2/5] i2c: rtl9300: extract adapter registration helper
+Date: Mon, 14 Dec 2026 10:34:36 +0000
+Message-ID: <20261214103439.870334-3-jonas@jonasjelonek.de>
+X-Mailer: git-send-email 2.53.0
+In-Reply-To: <20261214103439.870334-1-jonas@jonasjelonek.de>
+References: <20261214103439.870334-1-jonas@jonasjelonek.de>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -109,34 +93,163 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-From: bin luo <luob87709@gmail.com>
-Date: Mon, 14 Dec 2026 05:35:17 -0500
-X-Gm-Features: Aa3M54rxwG-G0i6BOg2K17uRAf14dRocS9yqYZ7Ph-k8trPbNkBzDxLhQMwt0HE
-Message-ID: <CALa7h7F0z9KJ5rCV3LN2Jzkwr-e9-YcQHDJ44L642c-FXN4paQ@mail.gmail.com>
-Subject: Re: [PATCH net] mac802154: disable beacon and scan work synchronously
- during teardown
-To: netdev-bot+sinfo@kernel.org, Bin Luo <luob87709@gmail.com>, 
-	Alexander Aring <alex.aring@gmail.com>, Stefan Schmidt <stefan@datenfreihafen.org>, 
-	Miquel Raynal <miquel.raynal@bootlin.com>, "David S. Miller" <davem@davemloft.net>, 
-	Eric Dumazet <edumazet@kernel.org>, Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>, 
-	Simon Horman <horms@kernel.org>, linux-wpan@vger.kernel.org, netdev@vger.kernel.org, 
-	linux-kernel@vger.kernel.org
-Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
+X-Provags-ID: V03:K1:N5vBneYcCWu1TT8oRqtJzNqotwNuW6rve+YdkmOhGAHeBReTpME
+ JIpWyh8urLoA8s8ALW3vlHqt6B+Qxxklwou8OHpjdMLN9xdzhTuK/C8KF2MWEACKTaEmlYy
+ D4SQ25Ng0BIPR0/oMYGNCamCaV8DgLt2ieSl8IMbGyyB/XyTsVUKeIwWphoDLfAi/UmD8db
+ iVjapnRYZeTUoNt+GE/0A==
+X-Spam-Flag: NO
+UI-OutboundReport: notjunk:1;M01:P0:Cw4JFd8WqvQ=;BB2UeW3Er/4Ta6A2NvCuq9MpWVo
+ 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
 
-Hi,
+RTL9330 support will need to register an adapter on the controller node
+rather than on an SDA channel node. Keeping adapter setup inside the
+channel loop would require duplicating the clock and adapter setup for
+that layout.
 
-This issue was discovered by a static analysis scan for delayed-work /
-reference-transfer lifecycle inconsistencies across net/mac802154,
-followed by manual code inspection comparing commit f89a03c1e1db
-("mac802154: Cancel scan work synchronously during hardware teardown")
-against local->beacon_work.
+Extract the shared setup into a helper taking the bus node and SDA number,
+while retaining the existing channel-node layout and clock behavior.
 
-It was then reproduced and verified on an unmodified kernel in QEMU KVM
-(KASAN + PROVE_LOCKING + DEBUG_OBJECTS_TIMERS) using mac802154_hwsim
-and nl802154 by deleting a radio with active periodic beacons
-(reproducing ODEBUG: free active on mac802154_beacon_worker in 5/10
-rounds before the fix, and 0/30 rounds plus start/stop/restart
-functional tests passing after the fix).
+Signed-off-by: Jonas Jelonek <jonas@jonasjelonek.de>
+=2D--
+ drivers/i2c/busses/i2c-rtl9300.c | 56 +++++++++++++++++++-------------
+ 1 file changed, 33 insertions(+), 23 deletions(-)
 
-Thanks,
-Bin Luo
+diff --git a/drivers/i2c/busses/i2c-rtl9300.c b/drivers/i2c/busses/i2c-rtl=
+9300.c
+index a9570a37b87f..39186d127ede 100644
+=2D-- a/drivers/i2c/busses/i2c-rtl9300.c
++++ b/drivers/i2c/busses/i2c-rtl9300.c
+@@ -465,13 +465,43 @@ static int rtl9607_i2c_init(struct rtl9300_i2c *i2c)
+ 	return regmap_field_write(i2c->fields[F_EXT_SCK_5MS], 1);
+ }
+=20
++static int rtl9300_i2c_add_adapter(struct rtl9300_i2c *i2c,
++				   struct rtl9300_i2c_chan *chan,
++				   struct device_node *node, u32 sda_num)
++{
++	const struct rtl9300_i2c_drv_data *drv_data =3D device_get_match_data(i2=
+c->dev);
++	struct i2c_adapter *adap =3D &chan->adap;
++	struct device *dev =3D i2c->dev;
++	u32 clock_freq;
++	int ret;
++
++	ret =3D of_property_read_u32(node, "clock-frequency", &clock_freq);
++	if (ret)
++		clock_freq =3D I2C_MAX_STANDARD_MODE_FREQ;
++
++	chan->sda_num =3D sda_num;
++	chan->i2c =3D i2c;
++	drv_data->config_clock(clock_freq, chan);
++
++	adap->owner =3D THIS_MODULE;
++	adap->algo =3D &rtl9300_i2c_algo;
++	adap->quirks =3D &rtl9300_i2c_quirks;
++	adap->retries =3D 3;
++	adap->dev.parent =3D dev;
++	i2c_set_adapdata(adap, chan);
++	adap->dev.of_node =3D node;
++	snprintf(adap->name, sizeof(adap->name), "%s SDA%d\n", dev_name(dev), sd=
+a_num);
++
++	return devm_i2c_add_adapter(dev, adap);
++}
++
+ static int rtl9300_i2c_probe(struct platform_device *pdev)
+ {
+ 	struct device *dev =3D &pdev->dev;
+ 	struct rtl9300_i2c *i2c;
+ 	const struct rtl9300_i2c_drv_data *drv_data;
+ 	struct reg_field fields[F_NUM_FIELDS];
+-	u32 clock_freq, scl_num, sda_num;
++	u32 scl_num, sda_num;
+ 	int ret, i =3D 0;
+=20
+ 	i2c =3D devm_kzalloc_obj(dev, *i2c);
+@@ -529,35 +559,15 @@ static int rtl9300_i2c_probe(struct platform_device =
+*pdev)
+ 	i =3D 0;
+ 	for_each_child_of_node_scoped(dev->of_node, child) {
+ 		struct rtl9300_i2c_chan *chan =3D &i2c->chans[i];
+-		struct i2c_adapter *adap =3D &chan->adap;
+=20
+ 		ret =3D of_property_read_u32(child, "reg", &sda_num);
+ 		if (ret)
+ 			return ret;
+=20
+-		ret =3D of_property_read_u32(child, "clock-frequency", &clock_freq);
+-		if (ret)
+-			clock_freq =3D I2C_MAX_STANDARD_MODE_FREQ;
+-
+-		chan->sda_num =3D sda_num;
+-		chan->i2c =3D i2c;
+-
+-		drv_data->config_clock(clock_freq, chan);
+-
+-		adap =3D &i2c->chans[i].adap;
+-		adap->owner =3D THIS_MODULE;
+-		adap->algo =3D &rtl9300_i2c_algo;
+-		adap->quirks =3D &rtl9300_i2c_quirks;
+-		adap->retries =3D 3;
+-		adap->dev.parent =3D dev;
+-		i2c_set_adapdata(adap, chan);
+-		adap->dev.of_node =3D child;
+-		snprintf(adap->name, sizeof(adap->name), "%s SDA%d\n", dev_name(dev), s=
+da_num);
+-		i++;
+-
+-		ret =3D devm_i2c_add_adapter(dev, adap);
++		ret =3D rtl9300_i2c_add_adapter(i2c, chan, child, sda_num);
+ 		if (ret)
+ 			return ret;
++		i++;
+ 	}
+=20
+ 	return 0;
+=2D-=20
+2.53.0
+
