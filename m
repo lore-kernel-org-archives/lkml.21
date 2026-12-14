@@ -1,51 +1,54 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=13.77.154.182
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797290732;
-	b=dc2hS78Vz2Pz/wgSAKC/ug+ai0rBycHuWDgLl633GiFRW/MeRQsCeAXJw+Ldn70awqHz
-	 EZW2YBJ77T3eC3gbIkIChL5pt4vdvMBHkhdip1Sjf8axFFU3PM+y7zIylm6+6dTYLGU+p
-	 nFps0b6gYMJHDIevZ44OAUyZdJcaJJLW+eorAKYAfjRWSuIGnCw9GQJQS8LCFZEhxdZol
-	 kaXTcQVec9GR/5LfK9MsCVP3tAd0cONmzf/aKsT+xhZBdV1vw7aMD9c3BSNbF2T9kSXj2
-	 nYbIPVLJ9E0jRqEdbm2wgAig/iN6wHXIMID4nomn7Re3RucBNoH9tKxWRr/F8kjCCGw==
+	t=1797290901;
+	b=DAN3Vgbac4+cbV0w9HDdnGWj3jAtn96fR4NDyUY2ohFO1D+S28CMBotNl5vtj1/6xllR
+	 dD0VGbbvL10qa/EgWjwrVoj/Td1/W+f2gV2BFwUfmVNP9t/Wur5vraWEhJcyrpgyQq2bY
+	 Vu00ZjXqV8fD5N7j3ZxkAklTaFXxSXMMqk+AJFM5GHX7yhArhprDUbz6/9w6N9EsQLSZN
+	 bg5G0MTcN9zGkMYXq2RtTRqOOb5caYFEDE6sliY1x/VtB6NGX6W5u9AN0Dv6k5TjWrU3S
+	 NDDW1xeK4D4kKNp5AKvdHxlWmSD3Qh0PFez1ZBeu6Q4RqvbxAGDLS6j/FcUjsadRqMQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797290732;
-	h=DMARC-Filter:Received:DKIM-Filter:DKIM-Signature:From:Date:Subject:
-	 MIME-Version:Content-Type:Content-Transfer-Encoding:Message-Id:
-	 References:In-Reply-To:To:Cc:X-Mailer:X-Developer-Signature:
-	 X-Developer-Key:X-Spam-Status:X-Spam-Checker-Version;
-	bh=92S4egK6H61xXHK+NEY6EFXe8YhD0cG6HnZrk0LMm/A=;
-	b=uyEmQ/FXCqB+SjJadVYeQh80gWOC79VSFo7bYspkXNz43XWOLETWVukpPXspl++vwXIC
-	 j+IBTlsbN/g7OpC3ZM5obgz5sdl8uC4InU6P7oOvJfurOB8QkfYkqrT3RkeS9/4psBbPr
-	 RSVlyZIb6Vz4gicLEWo5KK2iZoghG4ae4CywKgzl0H9TLz8JmyQh+dqUATw/9aumBl0/8
-	 JNeb2C8VRS69kkhIujehTVSQuh7u9OLmaSx+V/dbkXfrDuylkWTIjHj9q9tHyqtnpxUvC
-	 AXhqaBLjGoJxCxmNqhUTXsi0CbopnO9K0L9zZ7wstcx+1aH1c+X5b/KGKrjszVbdcFQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797290901;
+	h=Received:DKIM-Signature:Date:From:To:cc:Subject:In-Reply-To:
+	 Message-ID:References:MIME-Version:Content-Type;
+	bh=prteqSh7x7mXk04gajOl5JJqCAu6I8Wk6CgrcyniAV0=;
+	b=SuDWHA19d4CICGT1tndw1y/qSr3JEBGTYUGsDbUVDEeaUUyjbbFCG+eTxz48wmzEbPXF
+	 jxta/QujVjAjjtvBX1rLawE1TOQI2UEZEpGPdU7hVUGTWtXMQbEH8hV3QYE2UqVhy8Ba4
+	 Q2sehSoPjC0MdvahtHD+bX+tuFvLT33yQZjSPxZLg/Nw1ZYFWVCu3KJ9RLfAYU96dvTZC
+	 QtW5lfo9aWcRV75ZnjNe8equOnsP3m3X6l2MepWwd6JFs6F4gdKZySmb1BRu3Keo5ajjU
+	 0Uj8FyzoJTRkBXFdxS3MZyTp4YcioY0fuaQbn7DU0XMa9uwXFUbXpCV6IjxaNs1UJgg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.microsoft.com;
-	spf=pass smtp.mailfrom=linux.microsoft.com;
-	dkim=pass header.d=linux.microsoft.com header.i=@linux.microsoft.com header.a=rsa-sha256 header.s=default header.b=bwbY196j;
-	arc=none smtp.remote-ip=13.77.154.182
-Received: from linux.microsoft.com (linux.microsoft.com [13.77.154.182])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id F2979606A332;
-	Mon, 14 Dec 2026 23:25:31 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org F2979606A332
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.microsoft.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.microsoft.com
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=hdnxxeUQ;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	(No client certificate requested)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CE45D606A31D;
+	Mon, 14 Dec 2026 23:28:21 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linux.microsoft.com header.i=@linux.microsoft.com header.a=rsa-sha256 header.s=default header.b=bwbY196j
-Received: from tdc1963028431.internal.cloudapp.net (unknown [4.206.51.9])
-	by linux.microsoft.com (Postfix) with ESMTPSA id 7FFFD20B716D;
-	Mon, 14 Dec 2026 15:25:24 -0800 (PST)
-DKIM-Filter: OpenDKIM Filter v2.11.0 linux.microsoft.com 7FFFD20B716D
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linux.microsoft.com;
-	s=default; t=1797290725;
-	bh=92S4egK6H61xXHK+NEY6EFXe8YhD0cG6HnZrk0LMm/A=;
-	h=From:Date:Subject:References:In-Reply-To:To:Cc:From;
-	b=bwbY196jkFGU961izQOwcMR7veparB5k0ySlYVLjARm43aTFrlAZQs6yu7V/L6yPE
-	 m+f09HJGeNTI/Wy6aGQ9YMy+bAm4TUmm8Vmeo+L0+B3m8DYgQ+B9FGPsuGJM3sSviG
-	 8rYNuus0f0sEqWFse4wMbtE08d2x/TYDrHcqWVXs=
-From: Kameron Carr <kameroncarr@linux.microsoft.com>
-Date: Mon, 14 Dec 2026 23:25:19 +0000
-Subject: [PATCH v2 2/2] arm64: hyperv: Handle hypercall timeouts in CCA
- Realms
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=hdnxxeUQ
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id CFD7E1F01564;
+	Mon, 14 Dec 2026 23:28:20 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797290901;
+	bh=prteqSh7x7mXk04gajOl5JJqCAu6I8Wk6CgrcyniAV0=;
+	h=Date:From:To:cc:Subject:In-Reply-To:References;
+	b=hdnxxeUQyh52MON5uAMiZ8lMJ1z6rLE1A3tFd+uYshai1PvMHCedaNNBVt1gOG5bE
+	 AoywqXzxbwFAgcO6VTIhlagKWIuuMV5DFeVSFzsWfBdIMFsmWhn/FDVVM0eh781kmL
+	 XMjqoFXGWjmECadfAQ3QB267ybwYaoARRFvGSjQeH2EMven6Hg2Vhr0/uoZhqqegz5
+	 kl6L080nnvFwpaNas0D9zh4xOihBOm3CGOkjYDcjr8L/V8B2eXejWohSKeoPq+Zh53
+	 XkDcdrJNu6o5wpXjP07Nf5jgs8MHF+Yw3iHPDoD+bKPjVEow9YS5VE9o+ZS1nYdNwQ
+	 phfoltTAVO7ww==
+Date: Tue, 15 Dec 2026 00:28:18 +0100 (CET)
+From: Jiri Kosina <jikos@kernel.org>
+To: Jens Axboe <axboe@kernel.dk>
+cc: Benjamin Tissoires <bentiss@kernel.org>, linux-kernel@vger.kernel.org, 
+    linux-input@vger.kernel.org
+Subject: Re: [PATCH RFC] HID: hidraw: don't block on later segments in
+ readv()
+In-Reply-To: <a3ab8ee7-8b9a-4145-9acc-9baa804f3990@kernel.dk>
+Message-ID: <34noq418-5os1-oop0-3011-736o56q64r1o@xreary.bet>
+References: <1n6n4093-15rn-r4ns-1pn3-653s56o33n45@xreary.bet> <a3ab8ee7-8b9a-4145-9acc-9baa804f3990@kernel.dk>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -55,94 +58,46 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-Message-Id: <20261214-hv-rsi-hypercall-timeout-v2-2-872d382a3fe4@linux.microsoft.com>
-References: <20261214-hv-rsi-hypercall-timeout-v2-0-872d382a3fe4@linux.microsoft.com>
-In-Reply-To: <20261214-hv-rsi-hypercall-timeout-v2-0-872d382a3fe4@linux.microsoft.com>
-To: Haiyang Zhang <haiyangz@microsoft.com>, Wei Liu <wei.liu@kernel.org>, 
- Dexuan Cui <decui@microsoft.com>, Catalin Marinas <catalin.marinas@arm.com>, 
- Will Deacon <will@kernel.org>, Mark Rutland <mark.rutland@arm.com>, 
- Michael Kelley <mhklinux@outlook.com>, 
- Mukesh R <mrathor@linux.microsoft.com>
-Cc: linux-hyperv@vger.kernel.org, linux-arm-kernel@lists.infradead.org, 
- linux-kernel@vger.kernel.org, 
- Kameron Carr <kameroncarr@linux.microsoft.com>
-X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1797290728; l=2266;
- i=kameroncarr@linux.microsoft.com; s=20260918; h=from:subject:message-id;
- bh=bzOD21LmTymi23SX6ghPgNPXTQ732K8Fjj5NwUF9OXg=;
- b=YvXatQrhHMnBodLf98bBk2kTWK8joSM9t5z3nnOyvxaEjYX7IV3E/EpvHtMjTGr7P7MS34ZPc
- O3F3qa4pIHiC4863vB8xOF7x1804ueqlIeU+iVngRaLfUxew/CXoaGw
-X-Developer-Key: i=kameroncarr@linux.microsoft.com; a=ed25519;
- pk=koyQZrf1YWnqoNpw6BC3YdQv4sDWYNgQ+5NFCk56aQk=
+Content-Type: text/plain; charset=US-ASCII
 
-Typically when a hypercall runs for too long, Hyper-V returns to the
-guest without advancing the guest's program counter. The guest
-re-executes the hypercall after handling any pending interrupts, and the
-hypercall continues where it left off.
+On Mon, 14 Dec 2026, Jens Axboe wrote:
 
-This is not possible in CoCo VMs, where Hyper-V cannot control the
-guest's program counter. Hyper-V instead returns HV_STATUS_TIMEOUT, and
-the guest must reissue the hypercall. Currently, hv_rsi_host_call()
-returns the timeout to its caller as an error which could result in a
-BUG_ON(), etc.
+> > Since cdda2ee22fa5 ("HID: hidraw: convert read to read_iter"),
+> > hidraw_read() loops over the iovec segments and calls hidraw_read_report()
+> > for each.
+> >
+> > After a segment has been filled, the next call could potentially sleep
+> > waiting for another report, so a blocking readv() with several segments
+> > does not return the data it has already consumed until either more input
+> > arrives, the device is removed or a signal is delivered, which breaks
+> > userspace expectation.
+> 
+> I don't think that's new. 
 
-Make hv_rsi_host_call() implement the same timeout handling logic as TDX
-and SEV-SNP hypercalls. Interrupts must be disabled, because the caller
-is using the CPU's rsi_host_call structure.
+And I think you are right :)
 
-Suggested-by: Michael Kelley <mhklinux@outlook.com>
-Suggested-by: Mukesh R <mrathor@linux.microsoft.com>
-Signed-off-by: Kameron Carr <kameroncarr@linux.microsoft.com>
----
- arch/arm64/hyperv/hv_core.c | 25 ++++++++++++++++++++++---
- 1 file changed, 22 insertions(+), 3 deletions(-)
+> Before the conversion hidraw only had
+> ->read(), so readv() went through do_loop_readv_writev(), which calls
+> ->read() once per segment and only stops early on a short read. Each of
+> those calls is a blocking read that waits for a report, so a readv()
+> with several segments waited for one report per segment then too. The
+> loop in hidraw_read() was added to keep that, it does the same thing
+> do_loop_readv_writev() did.
+> 
+> Hence I think this is a change to how readv() on hidraw has always
+> behaved, and not really a fix. Whether you want that change is of course
+> up to you, just listing what I think it does!
 
-diff --git a/arch/arm64/hyperv/hv_core.c b/arch/arm64/hyperv/hv_core.c
-index b8eff75..f041a2f 100644
---- a/arch/arm64/hyperv/hv_core.c
-+++ b/arch/arm64/hyperv/hv_core.c
-@@ -29,16 +29,35 @@
-  * Must be called with interrupts disabled, so that @hostcall cannot be
-  * reused by an interrupt handler on this CPU.
-  *
-+ * Hyper-V may return HV_STATUS_TIMEOUT, then the hypercall must be
-+ * reissued.
-+ *
-  * Return: the hypercall status
-  */
- static u64 hv_rsi_host_call(struct rsi_host_call *hostcall)
- {
-+	u64 control = hostcall->gprs[1];
-+	u64 status;
-+
- 	lockdep_assert_irqs_disabled();
- 
--	if (rsi_host_call(virt_to_phys(hostcall)) != RSI_SUCCESS)
--		return HV_STATUS_INVALID_HYPERCALL_INPUT;
-+	for (;;) {
-+		if (rsi_host_call(virt_to_phys(hostcall)) != RSI_SUCCESS)
-+			return HV_STATUS_INVALID_HYPERCALL_INPUT;
- 
--	return hostcall->gprs[0];
-+		status = hostcall->gprs[0];
-+		if (!hv_result_timeout(status))
-+			return status;
-+
-+		if (hv_repcount(control)) {
-+			control &= ~HV_HYPERCALL_REP_START_MASK;
-+			control |= (u64)hv_repcomp(status) <<
-+				   HV_HYPERCALL_REP_START_OFFSET;
-+		}
-+
-+		hostcall->gprs[0] = HV_FUNC_ID;
-+		hostcall->gprs[1] = control;
-+	}
- }
- 
- /*
+Yup, I agree. This behavior only occured to me when I was taking a second 
+look at the read_iter conversion.
+
+I'll give it a little bit more thought (Benjamin, any comments?), but in 
+case I'll be merging it, I totally agree that the Fixes: tag should go, 
+and it would.
+
+Thanks,
 
 -- 
-2.45.4
+Jiri Kosina
+SUSE Labs
 
