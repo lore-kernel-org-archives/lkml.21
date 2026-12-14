@@ -1,65 +1,100 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=95.215.58.42
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797244038;
-	b=WkaEgapIGqIIiFih98Igsf4OOEL6dFwWww1lp04+ThqNLxlmwd8mCqfkG5mYW2xkcGx2
-	 Aj71TTnv8QwOdBJPTsyxousrL6dPhnuosmCfCqy34gmAH8hfEScVIXxVW1x69mkwaCdeL
-	 FVbOlbCZR6OkGj0q1fFqZTMkm6KyQFBpZb2PoLBfXbwJ2NEUeWVWkOwgQCF2zyGBgraZK
-	 U38sU2fTHjniswJ8roohu4ZVeRHvV8/PmHtbPY3H0gVufejcv0HvXmb1zY6+JznAijSep
-	 Bo21hrGHCmcFRd2/UnBiZlnp9gQ4D/d55lwSjIQwlq1A5IbiUX8lDkrPPelkmW6DoAg==
+	t=1797244135;
+	b=iI2jAh3HIZkIAh1FhKJ7Yw+32u9z6WsTQ5RDG+ouqmbDyUwCBYWVFLGGiZUf1ZS0uT5U
+	 P0pPxmUv+j5cBYTzY1k0xCoQqZTbhEolhKu9Tta6+K4A9aBSAQZc9yyWKlY5GQC772HC1
+	 ttJGcDnDnYP7t9qmCCH9Drm5UIy9SrCgbfZ7heOF3r9IGaE5wOXjpWCQYjHFxJmk7lStR
+	 RPAr0hLKX6NCXKm7p2+R8Y+mgL677Wy1gT+EvLfmpxs/XguyieqB44u8AlqecStFrBfO+
+	 nnuQCff859iHT4Kkuaf4Wuv6rlaFGMbrYOjaV/lNM4xbee1brZ8mpGoDsDfD2zAUEMw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797244038;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	a=rsa-sha256; c=relaxed/relaxed; t=1797244135;
+	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
+	 X-Mizu-Trace-ID:X-Migadu-Flow:Date:From:To:Cc:Subject:Message-ID:
 	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=neR8R1dQjZdS/mLFIV23vUpMSHwbXKDFnVB5EqTJQLo=;
-	b=kfUG5sdEc7bggEXVofopbkfT345Eec/zy3JdhqmfQbqejPIVFveFAMyh5wjQ0sa2k1QH
-	 WYfUzstTw8XsBUrkcGBi5k4gA5SN8MzdEJNIN943VY9TUE0HKO4Ibv91FfrHxf2UbqkFC
-	 H1w/YefDiePs5Jbc8N0svcmD5o8WdCE6+/8zRxboFhoy7V2TA0V6HkJ1aBvGqj3PNDqKv
-	 hVyi3tWYr9x+JFWBHPyZEOPKHB0cCPtMWgsxtmoUtgTPb+1qWq5Ltyh8zgIgpzXODoI3h
-	 OZDyom7D8OS3irGzmg7a3rkgOQ3id3/3cM/rS8jH4mRJRsGp6T+872agoKfkLjzqupQ==
+	bh=zvNJXUvxb4w9aPMHZFFsZtZ3Fd1J7Q+EkA+PUMojLAA=;
+	b=ZpHOUUEGYbj4wFKLC734gBzxeg3NqshjCP4uEreJgJmWqSrGlKNpA6eP3AsQ5Dxa9EiI
+	 cCuY4akoHFmHu82ojOf/K+Nxs89P0Kk8ZMA1qlh0nwnC8Ljg9A2vZLlyO7IJuoKDkithu
+	 B0tUrKFhxfTsVD2iH0LYkLPYc0Xy3vOYMDXsJ8gy9li4DdcYV1hs9FThqgKRP0vkZwfOG
+	 J92cfQZFsgGNqfeIVMFLoP75iuNmQq3byJmEIWMOIQVr18yQ/1rzGTDlHvqffUhmChldo
+	 mlLmhgz3LNBxfy44ZCo4tRRkog/Ji7lus+upKVmz1txomwqZghJC5y/GHyeGhPSWpJQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ceW57iPB;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=linux.dev;
+	spf=pass smtp.mailfrom=linux.dev;
+	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=ViikmKv5;
+	arc=none smtp.remote-ip=95.215.58.42
+Received: from mta1.migadu.com (out-42.mta1.migadu.com [95.215.58.42])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 97957606A31D;
-	Mon, 14 Dec 2026 10:27:18 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 75E7B606A31D
+	for <linux-kernel@vger.kernel.org>; Mon, 14 Dec 2026 10:28:54 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 75E7B606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ceW57iPB
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 32D9D1F01563;
-	Mon, 14 Dec 2026 10:27:17 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797244038;
-	bh=neR8R1dQjZdS/mLFIV23vUpMSHwbXKDFnVB5EqTJQLo=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=ceW57iPBojgxtVa8QA9n+63RCtBFO+ahWEot5f/2d30FJUlQJLyOS8OUuYPOAluLL
-	 +lBxP7pCyRfkUV48FN6rPEWjpEj8uCjP/LzNL9IGU2NCPr0tRxyVSqAgFpvimiQPiP
-	 NjvCbk5r4U0mE9cITvJ7RH72ZKgUHvzWWNRPcEwIlyApPH1BUpfAolJL81hAQW80cB
-	 jS4bd9Z+eDqdLySd956G0AttKcmqyzNU29FgeqLk+GsoJeGgD3ctT+9YmdAFXT0iUK
-	 D/bt1/XtJiPgwcewFBiiKF39UMnO2vsBogVZtnLHGOimUW3Ut3pSgI2Bc1H1ltPKr3
-	 HVRQoxp51AUaA==
-Date: Mon, 14 Dec 2026 11:27:15 +0100
-From: Krzysztof Kozlowski <krzk@kernel.org>
-To: Nabige Aala <nabige.aala@oss.qualcomm.com>
-Cc: Vinod Koul <vkoul@kernel.org>, 
-	Neil Armstrong <neil.armstrong@linaro.org>, Manivannan Sadhasivam <mani@kernel.org>, 
-	Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, 
-	Conor Dooley <conor+dt@kernel.org>, Bjorn Andersson <andersson@kernel.org>, 
-	Rob Clark <robin.clark@oss.qualcomm.com>, Dmitry Baryshkov <lumag@kernel.org>, 
-	Abhinav Kumar <abhinav.kumar@linux.dev>, Jessica Zhang <jesszhan0024@gmail.com>, 
-	Sean Paul <sean@poorly.run>, Marijn Suijten <marijn.suijten@somainline.org>, 
-	Maarten Lankhorst <maarten.lankhorst@linux.intel.com>, Maxime Ripard <mripard@kernel.org>, 
-	Thomas Zimmermann <tzimmermann@suse.de>, David Airlie <airlied@gmail.com>, 
-	Simona Vetter <simona@ffwll.ch>, Kuogee Hsieh <quic_khsieh@quicinc.com>, 
-	Shawn Guo <shengchao.guo@oss.qualcomm.com>, Ritesh Kumar <ritesh.kumar@oss.qualcomm.com>, 
-	Mahadevan P <mahadevan.p@oss.qualcomm.com>, linux-arm-msm@vger.kernel.org, linux-phy@lists.infradead.org, 
-	devicetree@vger.kernel.org, linux-kernel@vger.kernel.org, dri-devel@lists.freedesktop.org, 
-	freedreno@lists.freedesktop.org
-Subject: Re: [PATCH v5 04/10] dt-bindings: display/msm: Document Nord MDSS
-Message-ID: <20261214-humorous-hairy-albatross-dfdaa3@quoll>
-References: <20261211-nord-drv-dt-v5-0-e33a86730caa@oss.qualcomm.com>
- <20261211-nord-drv-dt-v5-4-e33a86730caa@oss.qualcomm.com>
+	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=ViikmKv5
+X-Envelope-To: linux-kernel@vger.kernel.org
+DKIM-Signature: a=rsa-sha256; bh=szXqv5Khw1OcdTeDGyKuQbJEP8RAwXruf5SooGRnxMg=;
+ c=simple/simple; d=linux.dev;
+ h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
+ t=1797244132; v=1; x=1797848932;
+ b=ViikmKv5XSMFYUbrCwLZ/XwyPJMG3rXKvVKTzxeEYvtrv4piWyGRkisqkYOPX9SC7YVS6F2R
+ mtIJQZw3OyetIDrdtEcLg6uzv4uRsulQK6fWdYCQlpRCahUU72w/Ux/NSHBOJAsyG8nRuiUd1pi
+ 7ggAxyp1oM+LgdaN4SPyAmd8=
+X-Envelope-To: linux-kernel@vger.kernel.org
+Received: by mta12.migadu.com with ESMTPS id 69f45cb3aca6c4b8;
+	Mon, 14 Dec 2026 10:28:51 +0000
+X-Mizu-Trace-ID: 69f45cb3aca6c4b8
+X-Migadu-Flow: FLOW_OUT
+Date: Mon, 14 Dec 2026 18:28:46 +0800
+From: Baoquan He <baoquan.he@linux.dev>
+To: "Lorenzo Stoakes (ARM)" <ljs@kernel.org>
+Cc: Andrew Morton <akpm@linux-foundation.org>,
+	Miaohe Lin <linmiaohe@huawei.com>,
+	Naoya Horiguchi <nao.horiguchi@gmail.com>,
+	Mike Rapoport <rppt@kernel.org>,
+	Pasha Tatashin <pasha.tatashin@soleen.com>,
+	Pratyush Yadav <pratyush@kernel.org>,
+	Alexander Graf <graf@amazon.com>,
+	David Hildenbrand <david@kernel.org>,
+	John Hubbard <jhubbard@nvidia.com>, Peter Xu <peterx@redhat.com>,
+	Xu Xin <xu.xin@linux.dev>,
+	Chengming Zhou <chengming.zhou@linux.dev>,
+	Kairui Song <kasong@tencent.com>, Barry Song <baohua@kernel.org>,
+	Qi Zheng <qi.zheng@linux.dev>,
+	Shakeel Butt <shakeel.butt@linux.dev>,
+	Axel Rasmussen <axelrasmussen@google.com>,
+	Yuanchu Xie <yuanchu@google.com>, Wei Xu <weixugc@google.com>,
+	Baolin Wang <baolin.wang@linux.alibaba.com>,
+	Zi Yan <ziy@nvidia.com>, Matthew Brost <matthew.brost@intel.com>,
+	Joshua Hahn <joshua.hahnjy@gmail.com>,
+	Byungchul Park <byungchul@sk.com>,
+	Gregory Price <gourry@gourry.net>,
+	Ying Huang <ying.huang@linux.alibaba.com>,
+	Alistair Popple <apopple@nvidia.com>,
+	Michal Hocko <mhocko@kernel.org>,
+	David Rientjes <rientjes@google.com>,
+	Vlastimil Babka <vbabka@kernel.org>, Harry Yoo <harry@kernel.org>,
+	Hao Li <hao.li@linux.dev>, Christoph Lameter <cl@gentwo.org>,
+	Roman Gushchin <roman.gushchin@linux.dev>,
+	Chris Li <chrisl@kernel.org>, Nhat Pham <nphamcs@gmail.com>,
+	Youngjun Park <youngjun.park@lge.com>,
+	"Liam R. Howlett" <liam@infradead.org>,
+	Nico Pache <nico.pache@linux.dev>,
+	Ryan Roberts <ryan.roberts@arm.com>, Dev Jain <dev.jain@arm.com>,
+	Lance Yang <lance.yang@linux.dev>,
+	Usama Arif <usama.arif@linux.dev>, Kiryl Shutsemau <kas@kernel.org>,
+	Dennis Zhou <dennis@kernel.org>, Tejun Heo <tj@kernel.org>,
+	Johannes Weiner <hannes@cmpxchg.org>,
+	Yosry Ahmed <yosry@kernel.org>, Muchun Song <muchun.song@linux.dev>,
+	Suren Baghdasaryan <surenb@google.com>,
+	Pedro Falcato <pfalcato@suse.de>, Jann Horn <jannh@google.com>,
+	Rik van Riel <riel@surriel.com>, Jason Gunthorpe <jgg@ziepe.ca>,
+	linux-mm@kvack.org, linux-kernel@vger.kernel.org
+Subject: Re: [PATCH v2 06/13] MAINTAINERS: remove inactive swap reviewer
+Message-ID: <ax_E3gE-AKI1KhOc@fedora>
+References: <20261214-cleanup-inactive-mm-maintainers-v2-0-01225afefe67@kernel.org>
+ <20261214-cleanup-inactive-mm-maintainers-v2-6-01225afefe67@kernel.org>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -69,25 +104,41 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
+Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-In-Reply-To: <20261211-nord-drv-dt-v5-4-e33a86730caa@oss.qualcomm.com>
+In-Reply-To: <20261214-cleanup-inactive-mm-maintainers-v2-6-01225afefe67@kernel.org>
 
-On Fri, Dec 11, 2026 at 04:23:48PM +0530, Nabige Aala wrote:
-> From: Mahadevan P <mahadevan.p@oss.qualcomm.com>
+On 12/14/26 at 10:13am, Lorenzo Stoakes (ARM) wrote:
+> Over the past 12 months 354 series touched the swap entry, drawing 1,568
+> replies.
 > 
-> Nord has a new MDSS 12.1 revision with DPU 1499A and two independent,
-> DP-only display interface controllers (no DSI), which no existing
-> schema describes. Add a dedicated qcom,nord-mdss binding to document.
+> Kemeng Shi - no replies.
 > 
-> Signed-off-by: Mahadevan P <mahadevan.p@oss.qualcomm.com>
-> Signed-off-by: Nabige Aala <nabige.aala@oss.qualcomm.com>
+> Remove them as a reviewer.
+> 
+> Acked-by: Barry Song <baohua@kernel.org>
+> Acked-by: Chris Li <chrisl@kernel.org>
+> Signed-off-by: Lorenzo Stoakes (ARM) <ljs@kernel.org>
 > ---
->  .../bindings/display/msm/qcom,nord-mdss.yaml       | 409 +++++++++++++++++++++
->  1 file changed, 409 insertions(+)
+>  MAINTAINERS | 1 -
+>  1 file changed, 1 deletion(-)
 
-Reviewed-by: Krzysztof Kozlowski <krzysztof.kozlowski@oss.qualcomm.com>
+Acked-by: Baoquan He <baoquan.he@linux.dev>
 
-Best regards,
-Krzysztof
-
+> 
+> diff --git a/MAINTAINERS b/MAINTAINERS
+> index 022648fadf97..e7569cdce0e7 100644
+> --- a/MAINTAINERS
+> +++ b/MAINTAINERS
+> @@ -17877,7 +17877,6 @@ MEMORY MANAGEMENT - SWAP
+>  M:	Andrew Morton <akpm@linux-foundation.org>
+>  M:	Chris Li <chrisl@kernel.org>
+>  M:	Kairui Song <kasong@tencent.com>
+> -R:	Kemeng Shi <shikemeng@huaweicloud.com>
+>  R:	Nhat Pham <nphamcs@gmail.com>
+>  R:	Baoquan He <baoquan.he@linux.dev>
+>  R:	Barry Song <baohua@kernel.org>
+> 
+> -- 
+> 2.56.1
+> 
