@@ -1,96 +1,94 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.214.173
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.214.180
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797219668;
-	b=0cOjSjv72OsLljGOnIFH5Sa6/V73GTv029EJVeSlMKqzfXGvjhEHBVYqalzhISTv6Ov9
-	 OgrBs2VjcyypWoW8Sr09DFO/5b/nJ7WZadbmMk5UPKsCwhiju8L7Dw3DJ2VthMshxN7eB
-	 1CcV2XieYKKdT+ARgtAmN+rztyIwdtpe2bgmhA7Iw6YjpX6/PA6pEeq2vLY3tOgTdS+M6
-	 dYurRYMjB42FXTt0JHiiR9zPtqkaY5H+4LIvParGKVv0wh3KNec/O2x1FBezrvgJ2i6HB
-	 dg3JwI9kkF35y9pJ6J5/8SMB40lRDpc9pU6bpFz3aRx2xqjCy4p+Vhq5SGZSViPeELg==
+	t=1797219797;
+	b=Kxhf4CjvAiRJ5JKouoFml1IVufMu/X/bWMc1AumnZdE53/OJJqdcz5CdSppy8ssIdFNt
+	 qbl+88V3T0ys9LzT1AYbhSlIBE7PrcjBH01/T2dFlgk/z9dJXI5A/tlq5Hpc8nVThgC2N
+	 U3pEr7i/pZz4cbM7E0+sJo7hNbApPZNJHCLlcxp5uAhNs0GPgqs8LLO4rmiKShZK55+2O
+	 uNbunyrHDUQfOkW9Rt0DbhrQjP/aqv+g/H4DlnH8TCm4Pq7Ft9rDJ2A5qG5qudIOUUrHF
+	 zvii/Un0ZjCDEilRKFsjI4t1Oow1RP57f1GeaCbBctUYvnZB6/vG8EOzhE4mXjkOkcQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797219668;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797219797;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=GK/3zoIm4I6vkZCztz8TH8ziPJP3dmHCQI9JKZRTQMQ=;
-	b=lWW1VTbR1utKmPI7RMX1DjnmPsxP3O6cqsL8e5Sru6oveH0C/EV+93MgTbOSsftsAseI
-	 C6JBEUCzQ4HARUHbBcua3bU9gttmEaOzVI/uJxLdR3NcGOcWxCUf9R2jdID9sxuovpWph
-	 EH6VRI9mBMfXb3WH5/FUgoXEivAnRJoElGlH5g4kCrA3C6OJtsumg+IwLTBLILKCZRGD5
-	 bB+PM0D2G3wL5T0o1fd+Z/6uyuEaLNS7Ud57YHBI3OLTSXXOFnHL0KQ+AQF/WqFN6lbgN
-	 +oyM63kXNFLL2VPKPGYZnh3OHVhd7vipQriPz65ah9QaDm7gWT9VZyuBp8QanG6+F9g==
+	 Date:From:To:Cc:Subject:Message-ID:References:MIME-Version:
+	 Content-Type:Content-Disposition:In-Reply-To;
+	bh=cy//C7BHG8TQTNU71RxNYRGPMHSbl8PNXuL4KcqW7IY=;
+	b=cJP4S4oJaozDF7wEkDJ3KtIr4yBl+Neej15wZ1/ZHdhJvDpQH5E/fZsqe1xX/xZD2FNg
+	 cqyibEfCbUlQoqttvhYUy38wBuQC15jX8Tj30mChecf70UcLz2NPkg3zdUwPqQ5s9zve1
+	 uX1BkvIXdypdrI4Bjo5W6ofTW2EkTuNaGG5qLvACvqlCx/60gaebFsJyknTZDk0QACS8F
+	 XpKqzcfphakgZmZHvJG4LeBEiGEGobuSquraIAxiFPj3omRJvTVFQKp3cy/5zVAIK1wIh
+	 61OAS6kKTY3Jxp75wTy/SmwsxrsHzqvgofYAEui9RgSoaO34/u7HvjO7KeKi5wHN5TQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=H2C4bkaU;
-	arc=none smtp.remote-ip=209.85.214.173
-Received: from mail-pl1-f173.google.com (mail-pl1-f173.google.com [209.85.214.173])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=TjeXHC6o;
+	arc=none smtp.remote-ip=209.85.214.180
+Received: from mail-pl1-f180.google.com (mail-pl1-f180.google.com [209.85.214.180])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 70802606A31D
-	for <linux-kernel@vger.kernel.org>; Mon, 14 Dec 2026 03:41:08 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 70802606A31D
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B3151606A31D
+	for <linux-kernel@vger.kernel.org>; Mon, 14 Dec 2026 03:43:16 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B3151606A31D
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=H2C4bkaU
-Received: by mail-pl1-f173.google.com with SMTP id d9443c01a7336-2f037bc348dso23102595ad.0
-        for <linux-kernel@vger.kernel.org>; Sun, 13 Dec 2026 19:41:08 -0800 (PST)
+	dkim=pass (2048-bit key, unprotected) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=TjeXHC6o
+Received: by mail-pl1-f180.google.com with SMTP id d9443c01a7336-2f07a960666so25560705ad.1
+        for <linux-kernel@vger.kernel.org>; Sun, 13 Dec 2026 19:43:16 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797219668; x=1797824468; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=GK/3zoIm4I6vkZCztz8TH8ziPJP3dmHCQI9JKZRTQMQ=;
-        b=H2C4bkaU+vFXLi1A5vT5K50sFWzoxC5DsRu/92zMiWFCyYUdR4YYoQtDq48epOBNyh
-         0qSbDPcJKg1btxpaBIesibdWUz8UebMXz1izd1kSuo1WlOdSJPdCpp2DSYuDgr9aGMon
-         Ry12MwLj/JOL67AWpUeWRaP1I44YVusXrW2GKplkBGdBNNmsNccCQXeycHCEdUFu64iP
-         zuYeVx40thXd1CghEZ5stMG2lY219e+tKiYtBVpaE+9k2KVCCWozUrWqPqR1u8ERH0GA
-         phOcEh8AeOHZJirUSFvtGHulTAhHK0hslI0SQ/Q+kNDk+HHym4cEXhY6VI7sneTPWTJh
-         hYYw==
+        d=gmail.com; s=20260707; t=1797219796; x=1797824596; darn=vger.kernel.org;
+        h=in-reply-to:content-disposition:content-type:mime-version
+         :references:message-id:subject:cc:to:from:date:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=cy//C7BHG8TQTNU71RxNYRGPMHSbl8PNXuL4KcqW7IY=;
+        b=TjeXHC6ojagvdOT9toHb+LWXvJJGFDUpUkyZb4DvSps4dCL2ITyG6XNEbTc8qfpy/c
+         D6tzZ+y/gIIng7kGX9yIq1I3q0+4+wjaSQjmJImQ/4/Y/Vrc1vVJheCk2oOkEnPljcfr
+         uIJ6c3F2BhloZwq//jwEqeUcmkgbUD+onR/3HfO7osAIxuIB3qePU6l+AkomsCNJRWhC
+         4i1DX6XOb39b0PLlcbFT5J1Z1J/UocPs7dV1UkjGuU+1vFl/4J+yM47JkLFE3Bu9sw4l
+         277IyqGo7Mn2P6OpYzEYBTrstB7rtuesdXBoOWqqw0Ai7ZNEz4Q5KJX9iHIInhLoiyg3
+         vEuA==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797219668; x=1797824468;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=GK/3zoIm4I6vkZCztz8TH8ziPJP3dmHCQI9JKZRTQMQ=;
-        b=Ie5/DqJa2AnLokHWF0Xtv7iL6u7ITCRCX6sf19kXI1GleH6k0fYHMSluBcQSuCBlU5
-         fi6Efdl3148W8v/oIpG6hwXk1TJfAEyktbU04dDSCQqiAxMmt6WxqT7Kzl2T+qp2MhNr
-         QfitVgsGW3NF/CZ8zVxx2YMl5bpne+pAV8b2mNkJQBijzklgXsVfHCQQOpl1wHRdJqGM
-         IoEOsWrLqF6P1+u+ClNCIc+H/BSrObFaoO6lPUGnqgEq3+Qv1UqhP//6KD/o/YMRuf0S
-         22pHTKjqOogL9NHmrXMMNdneCdvMOr7ZksZcfJytTTgJVL+1KKcgoC1s+XpDrPainyx4
-         Tihw==
-X-Forwarded-Encrypted: i=1; AL+hErHJzVLQp/XlwZ9F0p4JJ9cYrYEWc1MBL0oSoWFdZnuqGe5BqFWq+ke/xKUSjTz6XNKgywuCFLz7UxZHxlA=@vger.kernel.org
-X-Gm-Message-State: APuU4Z9MHKxnQG68wI4XwZsZOv4Dy+/2j0+HLgkK7x4AcWEMlIpqvWha
-	caoc6GaEcHZPHoNcAHjihtHAqTa1ttjOdMxxwL3tMMHC4Ikizx5RGp2z
-X-Gm-Gg: AZFdTZfKP/nBqRe0VaKSM0DT/MqsZ1KXCe+0N92X6ZjglLXXPlydwr5NmoeZm+MInlY
-	qGYE+mnVsEU/LNyeWboHQPs7qLw9ihPNXQSjpfmqhfetJYq3woKieNvxMgIsO90XlzNcvwO/IB/
-	LON6gI9pDc/5NULzC+AeEMZMLSicJV0j3LZN09GWHJ8mK/RRYLZ4k1HkF6gpGzumf4AwMAdY3QZ
-	vQHEH+IJAGmIxJxTF2bR03QoS/l1uQ9VXYCDlnDT00jtfaBD8zid5xAr6M8BOmJm0PV6+rS3Yk2
-	iO0z0FHX5NwIbwgjQIzZF9mzY5prX816O2vFImd4CW2kIRYCOSVyknOCcMjmSgqsd0HGIFP2bug
-	GfuZ80A9bK0HkOae0KkJlwzDlX7PMImx2fF0iTBGScxNjS49Z7Hml+V8mdgy/I9ZiKNMwpN+C0w
-	eOEsrWW5tsZgUg0eVykyxzf0JPhzaqFnNDob0Ni+2H3z9aIEEPSSBpPY2KaVvJ+i4Ia8apT4y3m
-	4D321xAn7KCEzw59sMlSXjNsW2GbwUQvKS11kjJ93UIo6CbnUxYd8DXjdVvpTFRTora6JqZmK9J
-	p2nNlIAXggZHb9KJZE9jRH5YjSeaWDsHKG6c5NTbeO9APiBV/Nc=
-X-Received: by 2002:a17:902:f607:b0:2ef:f2b9:d1ea with SMTP id d9443c01a7336-2f49f558e0fmr43727475ad.39.1797219667672;
-        Sun, 13 Dec 2026 19:41:07 -0800 (PST)
-Received: from localhost.localdomain ([2a09:bac5:55f0:137d::1f1:20d])
-        by smtp.gmail.com with ESMTPSA id d9443c01a7336-2f4b3b71ef2sm27994105ad.55.2026.12.13.19.41.02
-        (version=TLS1_3 cipher=TLS_CHACHA20_POLY1305_SHA256 bits=256/256);
-        Sun, 13 Dec 2026 19:41:07 -0800 (PST)
-From: Ding Feng <dingf3ng@gmail.com>
-To: Jarkko Sakkinen <jarkko@kernel.org>,
-	David Howells <dhowells@redhat.com>
-Cc: Ridong Chen <ridong.chen@linux.dev>,
-	Paul Moore <paul@paul-moore.com>,
-	James Morris <jmorris@namei.org>,
-	"Serge E . Hallyn" <serge@hallyn.com>,
-	keyrings@vger.kernel.org,
-	linux-security-module@vger.kernel.org,
-	linux-kernel@vger.kernel.org
-Subject: [PATCH v2] KEYS: don't stop at a shortcut when looking for nested keyrings
-Date: Mon, 14 Dec 2026 11:40:52 +0800
-Message-ID: <20261214034052.28465-1-dingf3ng@gmail.com>
-X-Mailer: git-send-email 2.56.1
+        d=1e100.net; s=20260707; t=1797219796; x=1797824596;
+        h=in-reply-to:content-disposition:content-type:mime-version
+         :references:message-id:subject:cc:to:from:date:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=cy//C7BHG8TQTNU71RxNYRGPMHSbl8PNXuL4KcqW7IY=;
+        b=ufmBXtD9d+Q6UbZEJy0nc7cge4zlzozA/sr5UDqwQOkbods/yrAdPHPm+PncPkeF0o
+         ESc9KmEtt77CzWpKYnMyHoyFFHS/5t6QyR/syLy/us5o/b934Mv6j1U/Rj4fyfqQsxLD
+         WB9+HOYKTyRQmq6PkzjE90ckWkcmuBXu1w6MSbI5nV5FFSOtBYUbEYlnrJFXYm1yqyAg
+         J3WIdu98yHOMustaUKtkd1lKFkIES8N3u72HDl74dcOj+aew/ejY994ZpwevNLEhl6Cd
+         MQOtFSa2ufx6Zg0OxbQOd0n/FHHGwe1ATpdcBi9/PZelRnC6C8NTOZZfzdNjR32Ket8p
+         CfqA==
+X-Forwarded-Encrypted: i=1; AL+hErGMZvn6Sgy4uZ2FHFvtjrxn8sdMSKDzz4lRNT2J+05ApiiTGqpZQutjYHDgcIRR8ZNy33IdtG0sli0QLnA=@vger.kernel.org
+X-Gm-Message-State: AB4q+uFYiOfVeJ4K+kqEJXEMgXsiOq7UehXZkIUUFzTs7vMD9wLbefF9
+	C/cjuhJHIuj0bkHHIXWjZdERuRkFaIwTpJ1uo26pkAMYYVOvlz5qjsHD
+X-Gm-Gg: AZFdTZeI+0LLLgIh5slOBUB/30Icv/gy/v+sQc8+t9ugPqzJW5xtDZQHZqNrl0Drchc
+	ZVrGW9B58kMpHicxHUWGeTJ6bYiGFX3AXyWYeeUXP+xVLvSEZdUwixzi/PI1yUtBxICyqt84CD1
+	fx49kkk3krsRWlbWSboFB3TAF6OcW6zCEPzKV67mzYrajhMbPRL7SqF65cXQlX7cvphmZ3K2cO4
+	VB2ONtta6yu8rqi0sGthnqZXsWytF8wt+oXGbOKyN5KcK51EtACin1cpBiAt4H+vFAFnFfVrpHl
+	NskPzX7fPAM5Z4B07z8SND/x9YYJ6Wr5QztQqwoId2bDwUoPEIwQwoRg6lHvT8Jt+hgePruR0j6
+	L6UeLBcuUrl7KxNC/9LSxK2E0lt1RzsQClxZ9POOX/R4vdU/GH4bgYOnBQf6RnVlAw5WNYabGMf
+	vmG98Y5oFKz1HKlceNzAun5/OvUBkK2ycxbWoa6GlgUq8Onjf7yU9NwpVVRHVV+Bwcb5sFINT4x
+	fkEIzQVEPOJeExPOBVdrrPB+VkVQD0pxphCwIIgJEM372cn/IlxLJBdncckS/gwynvAIUeP6K1p
+	kql/CFD1BhLxbuBeHJ/IXoMywpJCAXKij3rJOVeD2OFO+PSuehmQR0azoqbXE3D/Og==
+X-Received: by 2002:a17:903:18a:b0:2ed:118e:7fa3 with SMTP id d9443c01a7336-2f4a92d7b88mr40666755ad.39.1797219795928;
+        Sun, 13 Dec 2026 19:43:15 -0800 (PST)
+Received: from localhost.localdomain ([240e:b8f:1df9:a600:c693:b19f:ada0:748])
+        by smtp.gmail.com with ESMTPSA id d9443c01a7336-2f4b30788c3sm28333615ad.16.2026.12.13.19.43.13
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Sun, 13 Dec 2026 19:43:15 -0800 (PST)
+Date: Mon, 14 Dec 2026 11:43:09 +0800
+From: Vernon Yang <vernon2gm@gmail.com>
+To: kernel test robot <lkp@intel.com>
+Cc: "Lorenzo Stoakes (ARM)" <ljs@kernel.org>, 
+	oe-kbuild-all@lists.linux.dev, linux-kernel@vger.kernel.org, 
+	Andrew Morton <akpm@linux-foundation.org>, Linux Memory Management List <linux-mm@kvack.org>
+Subject: Re: mm/khugepaged.c:735:52: sparse: sparse: cast truncates bits from
+ constant value (80000000000000 becomes 0)
+Message-ID: <1dfdbf43-2081-4b55-baba-644c39c89e7d@gmail.com>
+References: <20261213110650.vnxiuV7u-lkp@intel.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -100,60 +98,49 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261213110650.vnxiuV7u-lkp@intel.com>
 
-search_nested_keyrings() scans the slots of a keyring's root node for
-nested keyrings. When a slot holds a shortcut, it descends into it. On the
-way back up to the root it assumes that it came from slot 0 and that
-nothing is left to scan, so it ignores the slots after the shortcut. Nested
-keyrings in those slots are missed, and so are their keys.
+On Sun, Dec 13, 2026 at 11:07:57AM +0100, kernel test robot wrote:
+> tree:   https://git.kernel.org/pub/scm/linux/kernel/git/torvalds/linux.git master
+> head:   09a36f3815fa2b8b490d085bd52abe1817fe9b25
+> commit: 9ee6e52616a3231a34236220fb901675fda40291 mm: move drivers/char/mem.c to mm/char-mem.c
+> date:   9 weeks ago
+> config: arm-randconfig-r2304-20261213 (https://download.01.org/0day-ci/archive/20261213/20261213110650.vnxiuV7u-lkp@intel.com/config)
+> compiler: clang version 17.0.6 (https://github.com/llvm/llvm-project 6009708b4367171ccdbf4b5905cb6a803753fe18)
+> sparse: v0.6.5-rc1-360-g56b9aef7
+> reproduce (this is a W=1 build): (https://download.01.org/0day-ci/archive/20261213/20261213110650.vnxiuV7u-lkp@intel.com/reproduce)
+>
+> If you fix the issue in a separate patch/commit (i.e. not just a new version of
+> the same patch/commit), kindly add following tags
+> | Fixes: 9ee6e52616a3 ("mm: move drivers/char/mem.c to mm/char-mem.c")
+> | Reported-by: kernel test robot <lkp@intel.com>
+> | Closes: https://lore.kernel.org/oe-kbuild-all/20261213110650.vnxiuV7u-lkp@intel.com/
+>
+> sparse warnings: (new ones prefixed by >>)
+> >> mm/khugepaged.c:735:52: sparse: sparse: cast truncates bits from constant value (80000000000000 becomes 0)
+>    mm/khugepaged.c:1738:52: sparse: sparse: cast truncates bits from constant value (80000000000000 becomes 0)
+>
+> vim +735 mm/khugepaged.c
+>
+> [...]
+>
+> :::::: The code at line 735 was first introduced by commit
+> :::::: 05620419776ab07f1d057bdca5be846f263df1fd mm: khugepaged: skip lazy-free folios
 
-About 17 links to keys with similar index hashes are enough to create such
-a shortcut. KEYCTL_SEARCH then does not find the keys in a missed keyring,
-and operations that need possession of them can fail with EACCES.
+I can stably reproduce this issue locally.
 
-Keyrings are either in the root node itself or below its slot 0, which is
-followed before the scan starts. Skip any other shortcut or node that the
-root points to.
+It was introduced by commit f2950706871c ("ARM: 8108/1: mm: Introduce
+{pte,pmd}_isset and {pte,pmd}_isclear"); LKP points to 9ee6e52616a3 only
+because that commit modified mm/Makefile and triggered a full sparse
+scan of mm/, while 05620419776a just is the commit that first introduced
+pte_dirty() in mm/khugepaged.c.
 
-Fixes: 4a74da044ec9 ("security/keys: fix slab-out-of-bounds in key_task_permission")
-Cc: stable@vger.kernel.org
-Signed-off-by: Ding Feng <dingf3ng@gmail.com>
----
-v2: Reworded the commit message and dropped its last two paragraphs, as Jarkko
-asked. No change to the code.
-v1: https://lore.kernel.org/all/20261213005534.9426-1-dingf3ng@gmail.com/
+I have submitted a fix patch to fix it, as follows:
 
-This is for v7.4 and stable only. Commit 75b037b3eb6d ("KEYS: Replace
-assoc_array with rhashtable") in linux-next removes this loop.
+https://lore.kernel.org/linux-mm/20261214033359.1231222-1-vernon2gm@gmail.com/
 
-Tested on v7.4-rc6 in QEMU with 200 keyrings that each hold a nested keyring
-and 17 such links. In three runs the search missed the key in 8, 3 and 13 of
-the 200 keyrings without the patch, and in none with it.
-
-Our verification tool and the AI coding assistant Claude helped to find this.
-Claude was also used to write the patch, the test and this text.
-
- security/keys/keyring.c | 5 +++--
- 1 file changed, 3 insertions(+), 2 deletions(-)
-
-diff --git a/security/keys/keyring.c b/security/keys/keyring.c
-index 357f563..7ed2016 100644
---- a/security/keys/keyring.c
-+++ b/security/keys/keyring.c
-@@ -785,9 +785,10 @@ ascend_to_node:
- 		ptr = READ_ONCE(node->slots[slot]);
- 
- 		if (assoc_array_ptr_is_meta(ptr)) {
--			if (node->back_pointer ||
--			    assoc_array_ptr_is_shortcut(ptr))
-+			if (node->back_pointer)
- 				goto descend_to_node;
-+			/* Only root slot 0 can lead to keyrings. */
-+			continue;
- 		}
- 
- 		if (!keyring_ptr_is_keyring(ptr))
--- 
-2.56.1
-
+--
+Cheers,
+Vernon
