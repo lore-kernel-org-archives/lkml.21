@@ -1,105 +1,80 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.218.45
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797282407;
-	b=JkajAhM+ajLP176w74p1B5E2vXGAOn+NI1HjA0kdTSFQ0AMD+BAl6ebz3KE7VoCYcLFP
-	 r199VmSiBq7f+6+HqvflHJJEI9ol2D1TI4WPVfaTwO9IYaQCbkYT10GgyvJUr545Kc0vt
-	 pFJe3I6PwpoRI5i/6TEI1mhCan54AFj5xkYKp2XXh+q66lj86ApoaU8P8upKzD2YaY0s8
-	 tArNWK4fpVL1CfIlbuvD3YBQyvt2peaAw3PQKgxaUxt4mlouI2qQCZ9otUwg8wtAjtL6Q
-	 kG/LMCTpVRA+EJjoIXcIj8Wy7bRqRIMwFPTYyM4ULAWaxk3iqJ/Gtfa/hiByMnJ6XpQ==
+	t=1797282415;
+	b=lNwJ/yDPUh4N6radUPdlW7MLmZOA0JjrX50d9QOYYx2YIvEzghUVaG+4CKq0DiZ2Xp91
+	 kd0yTXVFg5k5ph/Z47tzIk+06qV23igfSLPC3gcaVc9QmrO5HjsoBTLs5QnFpMPqeGW1L
+	 GhfFs1ZBnxShIN4OJ8IpSxY6ocY7fQNC5p1DDK8hY7BM8rCVlYTA/gAl2dv8js2qXpylH
+	 HtU2hA2U/4WPYCXCO+5F1V1DSyOsFC9wuol6vmZxlBv8By/9p5kA7Cx+1SUHI1meNAAJJ
+	 03w67LMz4D+6/gvMV7w5089ferQWXVFWZR9rioAFYSQiyCz7Iw5zonuGStox3Iq3SUA==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797282407;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 In-Reply-To:References:MIME-Version:From:Date:X-Gm-Features:
-	 Message-ID:Subject:To:Cc:Content-Type;
-	bh=2altbcMPeGqgmb3NuF2VNpAC5a75R1nDzBQnYmrnANg=;
-	b=prNAkL2nS0jqwhXhcuvUKXbIUPLbsoOuxO9THv5KQJszMiOojqEN6FDLscS/RGWUVae5
-	 5gIXzhy37XMlWFX/BKqqzZZGbNy9obpNSc3mehnA+AnqTjb5EzD+UAGWsvEEpDeaCk/Z/
-	 jd+HoeWvN72DWdlddQz2MhClGBA0pY+8ckFhaWBmigJ3KS2g/d/4rXjitozeyY8vmGr2E
-	 BEdQyzziwx0hNou0xzyIoNd59nWcSvO6Wky3/qVfoZcm4eSlOJX7lFeynFYpzvaz7AsXi
-	 F6+i0OkjpTHiZd6bnB8D5Ak/xRkI4HbN+96xP2HiREa+VnWkG5DPpsRh4yIjE9YyXRg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797282415;
+	h=Received:DKIM-Signature:Received:From:Subject:Date:Message-Id:
+	 MIME-Version:Content-Type:Content-Transfer-Encoding:X-B4-Tracking:
+	 X-Change-ID:To:Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:
+	 X-Endpoint-Received:X-Original-From:Reply-To;
+	bh=GcrFEvJT22i8DD1SN6JOsRzcGDDyc/jlGYO0hTQRq4c=;
+	b=AJ532sTNsWB7v3cDyrc59xEahRWMJbXp0JLxox1khPsuB81d/B19gGGoVtajeFJMTl9+
+	 bgOOfjgexxvDEnj0p5ZmwtTowEx9pQ2XKVTsT5vkutZA9lXh+FI28zpeH8ikzwZBZoTg6
+	 xE6fExIX/VNVK1FIXqhptHaApQ+X0TL6moI9PzLMqJCAIO/E9nkXUrzIMJHyRrfKt9LfM
+	 qmfKVIMoo1s6UB45HuuohAAWUzC5MMsBU3BVKRjPNUQ7vhPg17zfE21qtDKJcNi7n0iQE
+	 FErHDVNWpRlMUEzBTlAxihTZKpvsdnksuH4NLj+RppOiowynv3nU/hwdeavpFY48oYQ==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=n45rACWl;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.218.45
-Received: from mail-ej1-f45.google.com (mail-ej1-f45.google.com [209.85.218.45])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=X1GIZka9;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	(No client certificate requested)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A5ACA606A31D;
+	Mon, 14 Dec 2026 21:06:55 +0000 (UTC)
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=X1GIZka9
+Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
+ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
+	t=1797282415;
+	b=jj5f50DBrCIGzby+LZ24X6eq/JnDMcsBxaxy8YXfwuSQ+XooW1hjwI1GOiVo2kRGYtQv
+	 ZbzMlGWWtQ0q5ymk6KxYBTwEmwZexieIn8OcjEMAGkwcm4LV3yPjuhhvAVbfE/UCF5KwK
+	 ikrTjvjfHOhtL0APi9Zq5c5ygj0yf5Zd+YSU2yWeH+3LAht42MlwulvSZqiR4JHdbNeJ2
+	 H4a8kpgwtIvdrpv1rH3b5tEZZ1uXzwpZVEnHtPrvF+EKe3Rr9r0T0Q/AKYesecWD1D/I5
+	 /FzqAbGc7Rlhzn/rPDUDchES3lChF1C3uhSrFWsOHSLAwsKRP0+eOd/DuUQwGc4mvyw==
+ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
+	c=relaxed/relaxed; t=1797282415;
+	h=DKIM-Signature:Received:From:Subject:Date:Message-Id:MIME-Version:
+	 Content-Type:Content-Transfer-Encoding:X-B4-Tracking:X-Change-ID:To:
+	 Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To;
+	bh=GcrFEvJT22i8DD1SN6JOsRzcGDDyc/jlGYO0hTQRq4c=;
+	b=IeCoBsq6yG8Xxh6S8ecwpkZhhp5B4WKWWY0+oNBF6innpgsTydJSS5ul7+eHac5JYna4
+	 qcSNBVkkoj3rFG/Fs/xt3GJgHbfSsb2W6TogyYTkvs/+BQivPgSy1li7A5R/PJ29wHPIc
+	 +iZAcY8tL/pzWwp/f6sgRw231/Y/s7wb9dy8TVkh4/xZa9mqQ0WVtSaOqkj9UzgO4Bnhi
+	 +A7KD0cpjC3uonsgpmmeOi3rWlHqQ7PUQGJa1JqKW7qvns1rtmtHZ+RIuTEyuJfywovWT
+	 k1AEdbmBgUpsShCXZJ5OZfRzv1DVPtzpwNMhwpMZjKatqExc3dxMgSuMRQARspyzglQ==
+ARC-Authentication-Results: i=1; smtp.kernel.org; 
+	arc=none smtp.remote-ip=100.80.115.77
+Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D6F79606A31F
-	for <linux-kernel@vger.kernel.org>; Mon, 14 Dec 2026 21:06:46 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D6F79606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=n45rACWl
-Received: by mail-ej1-f45.google.com with SMTP id a640c23a62f3a-c526cd606f0so10416466b.3
-        for <linux-kernel@vger.kernel.org>; Mon, 14 Dec 2026 13:06:46 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1797282405; cv=none;
-        d=google.com; s=arc-20260327;
-        b=CG1rSeTEfj2OrLKwQUmfsSorqCPnTyy1b/YdecgxcRTO+1gXoZRyIMCC5UNtV/C/O2
-         FIUS8vL1sluEnxtrel0apgILb6TyqTnfFV0HtrO/4A4mw/hy80EfvwHJI1xgHPMxjEK4
-         0p9NdiYTaQLrQUQ5JHUbcYUpcOx5ahf1iifUkF8b5U9ezSP1ILZ13Bn/OHuOSfevTd/E
-         AMj5ssDGLpjyqarEtAHSWUhSoxRhgLR9dWlF5XH3PgUwTcY02Y2whz2PgY0nFARA3v7I
-         hjVzIFhQa55+oVpgdHOfo+MCxgo9ajS+HkhYa/aFF4I9DqFhaUNx9AePHLnvGFQ8ZkNN
-         UV/w==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=cc:to:subject:message-id:date:from:mime-version:references
-         :in-reply-to:dkim-signature;
-        bh=2altbcMPeGqgmb3NuF2VNpAC5a75R1nDzBQnYmrnANg=;
-        fh=m2R0m2WUjWf6v9ugasVsLXAPVDVAukUBlem6sEz8Pug=;
-        b=QpATOyT2Lyd/lYqXB1dFTWaFKgArsikcAmb0dL6QqFL0IzpTq3AeQG5KLmSd/WOdEs
-         sy8bLKU9ebOrC+/Lm14n0SoiHqZBBy4j+GOnn9tuo+Kh07CCbL5wqxAKNynt0gejsrN1
-         OFq+cC3Vj2mVOneTz7+Poiiy6P63FioPC/GjXOqOw2vRK6OsyVBGQp/jbQrAmvT7EdFG
-         Qb1rzcFH96sIHG5YpJo7Y9ASKhPgQx7inKhspZtfQd+CRR5/U9kaw/Jho5WdSYe+Pzki
-         3cv8UaGgn7syj0OUuPgSbzNxCOLEXk0ZhipIppOwqgNhRXs/Sr6I6XRgX6JrviWsZuZZ
-         4Dkw==;
-        darn=vger.kernel.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797282405; x=1797887205; darn=vger.kernel.org;
-        h=content-type:cc:to:subject:message-id:date:from:mime-version
-         :references:in-reply-to:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=2altbcMPeGqgmb3NuF2VNpAC5a75R1nDzBQnYmrnANg=;
-        b=n45rACWleJYPYE0SlUvzcogeKcXEu9DqG6Xg5uwegKhqvcDrRP8VY31+LmbuarfYRa
-         BD9IIdaBBqztPktrmo19bZEZgiZJ2hJWiGxrTJ2dRz38l8c7FkYUNjb7veMjU/6YXHyB
-         FC5i6aw042BrPhAPNvIPLKFT37vWS89fYHjUE2zDh3EP1kyg88OekkhAogFz7OR293MK
-         48N5iCeww99E8w6w3CbeDNynH2UUlLKfGyEXaCNhBkUY6cITHRgPV2B8Ftz0ezVuYC87
-         mTYs0ohJLUPcTwNbBoQbIXdSH8YGy/73GhOpa+hB173UN52SKQYOOd9ewVhpKFdlaLsh
-         NNiQ==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797282405; x=1797887205;
-        h=content-type:cc:to:subject:message-id:date:from:mime-version
-         :references:in-reply-to:x-gm-gg:x-gm-message-state:from:to:cc
-         :subject:date:message-id:reply-to:content-type;
-        bh=2altbcMPeGqgmb3NuF2VNpAC5a75R1nDzBQnYmrnANg=;
-        b=gHiOrWM3REZWgkpHGz6LATGcd9eUyTmrNl6flI5tI1OQx7w1PXFSDIgzv2Zke4dfR5
-         w8sDAtaFGHHOU7FzKl37OR2+4tasqjPk+QW9cZjwmjoa2pVq+45hnyl+P1o6pgj93qxj
-         ObbOfPigRpB8H/WDDehojPc9UCoYshZZ8/4g1+eqXJ7hbDBXRSjyuwVdAX563z27bhwS
-         8QbcrgXHMFCWHRGyqTMX1BZCYWeegif+4z4b9vEcvSjKnPXfOdvMvSthyzZZzqJOv4Yj
-         Hg4/EvvQBzIZ9agQKOQfDSL0Gq+y2NKR9HcYrERJJtgZrkikwNsu+j3xbHru6SyOp0L5
-         4Tww==
-X-Forwarded-Encrypted: i=1; AL+hErF3WIvH4JOnrU+KM4LoPeZBKraCcLFUVkB2FRzuciIkBdARMRmjUZSWjGrQwtwJNeFbWCScpwnHpjU2EA4=@vger.kernel.org
-X-Gm-Message-State: AB4q+uEVk+2Foj9fDra+zaurJ4oM2BAyxXeyeQy1LtO/kqzETuHk4TtC
-	sgZBdsd/Rcc+JWbOvWiJnA7MvWg49g48e1alOZ1H/WKErfwP+uVKE1WcvlckNQKRhgng/G3liZ+
-	BVdaGs8+lV3MinUxiqouBAZDphs/Phyo=
-X-Gm-Gg: AZFdTZfMNH1XtMX9QRQEI6uUVRiUhzfxmd/r16idLSocdotBWq9oyF+4qkA5zE7sZE2
-	s+4oIhep7q+rf4elsitZNWfRmyhYuSa0pUe+JA45WBCOKeqKciaBxo1MIXgMvLepv8gwyDrvmg4
-	W5sTJsWw39Xg9jN5oxFqKySDwiaxWQJMGiNwtmcw0++tgpP7j6Gbd1rXfDJTAx4USIXaZcp0euk
-	kiZ32R5EGODbYY09hj7mgciqFdnSMyYU/wsq4abuf3pYE1sWGxNZUNQYfmstHiJFAWKE/+vBBtm
-	zI9lDEdVYOHD/tE2aJFV4tyEVkKred+1d0WNFzhqH27LSQuJ9zpJVO/3DktPbwA8MQMSkqFAo8F
-	5Ei9wdXvZ6ZOPc08id2C14n+JmzQYuq1j4GE=
-X-Received: by 2002:a17:907:3d8c:b0:c55:ce7f:e2f7 with SMTP id
- a640c23a62f3a-c55f3853377mr446429766b.13.1797282405109; Mon, 14 Dec 2026
- 13:06:45 -0800 (PST)
-Received: from 77377267392 named unknown by gmailapi.google.com with HTTPREST;
- Mon, 14 Dec 2026 21:06:44 +0000
-In-Reply-To: <e8903060-5276-4d5a-9050-4f8e6dee3f24@kernel.org>
-References: <CAFvbL31N71EaUp8GLj8YLUyHAEstQvm8m-YkNdQ2=80cwxAR0g@mail.gmail.com>
- <5a7cf04f-170c-4bd2-8597-f4dbd1b17bc5@kernel.org> <CAFvbL30ERBFCh98LXnT6xMw_S82EZQOmMbgYMMj1yaBgV8F=6w@mail.gmail.com>
- <e8903060-5276-4d5a-9050-4f8e6dee3f24@kernel.org>
+	by smtp.kernel.org (Postfix) with ESMTPS id ACA9B1F01565;
+	Mon, 14 Dec 2026 21:06:54 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797282415;
+	bh=GcrFEvJT22i8DD1SN6JOsRzcGDDyc/jlGYO0hTQRq4c=;
+	h=From:Subject:Date:To:Cc:Reply-To;
+	b=X1GIZka9/9umD28QacYRUJ56anRcSmqei3YY8JcOJpueY5Zu0xsqA8vKmUURzNsNV
+	 xDEiRAbdSKMrjyVN/mtT/JCMrAcheoyiSx6raIQkiMicFfkiCAvWNxI6MDB217pNin
+	 +AbvDwleH4cn93XSjVIJz2iieOEjjTCw6AgOAg+MwePAKTmaDJB+5pAOYPgBrAAh+q
+	 JqC7j0eGKOpKWisVelcSaEOTNL3hbuEMDhBbCjqzgUE6Re2+hGyFZ4PognXP/ZH30j
+	 TaRoWUNZdWb2gc4/OOn4GXeg2bHdazkq/M5CJLDKpLMaGIlN4enhIfxjd9RW+YAGS+
+	 7QDppL7Dy+ktQ==
+Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
+	by lkml.kernel.org (Postfix) with ESMTP id 397F453D27;
+	Mon, 14 Dec 2026 21:06:54 +0000 (UTC)
+From: Igor Velkov via B4 Relay <devnull+iav.iav.lv@kernel.org>
+Subject: [PATCH net-next v12 0/5] net: phy: postpone PHY interrupts during
+ sleep with MAC-managed PM
+Date: Mon, 14 Dec 2026 21:06:46 +0000
+Message-Id: <20261214-b4-phylib-mac-pm-irq-v3-v12-0-8fef3c4163a2@iav.lv>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -109,72 +84,126 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-From: Davi <daviazevedopessanha@gmail.com>
-Date: Mon, 14 Dec 2026 21:06:44 +0000
-X-Gm-Features: Aa3M54qiynCKXMDZXL2LagZ4jQpJRy-UJ8a770A8qjjhZYhq5cq5m-p8iiFJwdA
-Message-ID: <CAFvbL31cFBrfsoE2RpEVRM4rwx0MyR121H0a0aFrSQ2qVaWr+Q@mail.gmail.com>
-Subject: Re: [RFC PATCH] ACPI: x86: Override I2CD status on VAIO VJFE69F11X-B0321H
-To: hansg@kernel.org
-Cc: rafael@kernel.org, lenb@kernel.org, linux-acpi@vger.kernel.org, 
-	linux-kernel@vger.kernel.org, heikki.krogerus@linux.intel.com
-Content-Type: text/plain; charset="UTF-8"
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+X-B4-Tracking: v=1; b=H4sIAAAAAAAC/4XS22rEIBAG4FdZvK5FHQ+xV32P0guPXWE3myZBd
+ lny7p3mJkkhqYigg5/Dj08ypL6kgbydnqRPtQzl1uKGi5cTCWfXfiVaIh4QwYTmTFjqJe3Oj0v
+ x9OoC7a609N+0As1a6SgTD1pmgre7PuVyn+kP0qaRtuk+kk+snMsw3vrH/GaFuf6vjpNRZZlhU
+ mUQnL0XV18vdQarXCHA9xH5i3gnwEPO1skNohYExz6iEPE+R69c9ibCBtFrBPYRjQhDQCgGwYs
+ tYtbIQSYGkdj4JkvAZrTYIM0KEQedNIgkmw3TyVjNt5nYFQJsH7GIGG8DBOsCYhuEs0XBZV/hm
+ AkV2UITpYHM/zB8zZgDhs9/xaZGRTDMLrlM0/QDRpen7vICAAA=
+X-Change-ID: 20261029-b4-phylib-mac-pm-irq-v3-f656d4e1c64f
+To: Andrew Lunn <andrew@lunn.ch>, Heiner Kallweit <hkallweit1@gmail.com>, 
+ Russell King <linux@armlinux.org.uk>, 
+ "David S. Miller" <davem@davemloft.net>, Eric Dumazet <edumazet@kernel.org>, 
+ Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>
+Cc: Thomas Gleixner <tglx@kernel.org>, linux-pm@vger.kernel.org, 
+ Maxime Chevallier <maxime.chevallier@bootlin.com>, 
+ Lukas Wunner <lukas@wunner.de>, 
+ "Rafael J. Wysocki" <rafael.j.wysocki@intel.com>, 
+ Wei Fang <wei.fang@nxp.com>, 
+ =?utf-8?q?Niklas_S=C3=B6derlund?= <niklas.soderlund@ragnatech.se>, 
+ Paul Barker <paul@pbarker.dev>, 
+ Florian Fainelli <florian.fainelli@broadcom.com>, 
+ Doug Berger <opendmb@gmail.com>, 
+ Thangaraj Samynathan <Thangaraj.S@microchip.com>, 
+ Shenwei Wang <shenwei.wang@nxp.com>, 
+ Haoning Cheng <Haoning.CHENG@cn.bosch.com>, 
+ Willem de Bruijn <willemb@google.com>, netdev@vger.kernel.org, 
+ linux-arm-kernel@lists.infradead.org, linux-rockchip@lists.infradead.org, 
+ linux-kernel@vger.kernel.org, Igor Velkov <iav@iav.lv>
+X-Mailer: b4 0.14.3
+X-Developer-Signature: v=1; a=openpgp-sha256; l=4004; i=iav@iav.lv;
+ h=from:subject:message-id;
+ bh=5T8+nf89wPlx18SCHTKFaJAQ28VTkZRNTfECV2EJ0qI=;
+ b=owGbwMvMwCVmNH1q96v4SmbG02pJDNkKUVnrTPVTSzw/Hw+4rXI7pJeZxSd5fv5ducpF9eeOz
+ oisbPzUUcrCIMbFICumyDLhkMatjCVX//p7mD+AmcPKBDKEgYtTACYyL4+R4e3TOoGql6YuwQHq
+ PM49nbZPNEy/ejU9zlT6uPOBsXr8LYb/vqGsRZ5ruKxiX2yzvV2VoXoheOv56yVz32Xf1Dhe+52
+ bBQA=
+X-Developer-Key: i=iav@iav.lv; a=openpgp;
+ fpr=90C228DA68A4D5FD4F4837E03297958BEA5F7903
+X-Endpoint-Received: by B4 Relay for iav@iav.lv/default with auth_id=1060
+X-Original-From: Igor Velkov <iav@iav.lv>
+Reply-To: iav@iav.lv
 
-Hi Hans,
+When the MAC driver manages PHY PM, phylib does not postpone PHY
+interrupts during a sleep transition, and the PHY driver's handler can
+read the MDIO bus while the MAC has it powered down. On Helios64
+(dwmac-rk, RTL8211F) s2idle without Wake-on-LAN hung or reset the board
+10 of 10 times:
 
-Thank you for the suggestion.
+  watchdog: CPU0: Watchdog detected hard LOCKUP on cpu 1
 
-I had already tried restoring the BIOS defaults earlier today, but I
-repeated the procedure following your instructions to make sure.
+Patches 1-4 fix the existing postponing: a lost flag update, three
+paths that unbalance the line, a failed phy_suspend(), and a lost rerun
+behind a nested threaded irqchip. They come from code inspection and
+Sashiko review; none was reproduced. Patch 5 postpones the interrupts
+of MAC-managed PHYs and keeps a wake line that a postponed interrupt
+disabled usable in the noirq phase.
 
-Unfortunately, the touchpad still does not work under Windows 11.
+Thomas, patch 5 reads irqd_irq_disabled() and irqd_is_wakeup_armed()
+from phylib. Would you rather have a helper in the irq core?
 
-I also previously tried the BIOS Battery Storage Mode to disconnect
-battery power, without success.
+Tested with v11 on net-next d61ae230f2f0; v10 on 7.4-rc5 gave the same
+results in longer series:
+- Helios64: without Wake-on-LAN, 5 of 5 s2idle cycles suspended and
+  resumed; with it, a magic packet woke the board 2 of 2, and under a
+  flood of magic packets a postponed packet aborted the suspend 5 of 5,
+  2 of them after the interface went down and up.
+- ODROID-HC4 (dwmac-meson8b, RTL8211F behind mdio-mux-meson-g12a):
+  under the flood a postponed packet aborted the suspend and was
+  replayed after stmmac_resume() 5 of 5, 2 of them after down and up;
+  without packets 2 of 2 slept until the RTC alarm. Hibernation: under
+  the flood 1 of 1 aborted, without it 1 of 1 restored.
+- Without the series, Helios64 hung or reset 10 of 10, and ODROID-HC4
+  slept through the packets 5 of 5.
+Haoning Cheng tested v5 on i.MX6 (fec).
 
-The touchpad used to work under a previous Windows installation on
-this same notebook.
+Not covered: closing or opening the interface while the MDIO bus is
+powered down; races with other users requesting or freeing a shared
+line; a MAC-managed PHY behind a nested threaded irqchip cannot wake
+the system after a postponed interrupt. On a level-triggered wake line,
+a PHY that keeps a link interrupt asserted aborts every suspend unless
+its driver masks it in its suspend callback; on an edge-triggered line,
+a magic packet during the transition does not abort it.
 
-The requested acpidump is now available in Bugzilla as attachment #2165528:
-https://bugzilla.redhat.com/attachment.cgi?id=2165528
+Changes in v12:
+- patch 5 commit message: phy_interrupt() reports no wakeup only while
+  it postpones; a level-triggered wake line still asserted wakes the
+  system, an edge consumed during the transition may not; a shared line
+  gives its other users no interrupts until the complete callback
+  (Sashiko on v11)
+- patch 5 comments: the noirq wake line "can" wake the system
+- rebased on net-next 5522001ea087: PM ops in the style of
+  f1c42c4dd54f ("net: phy: convert mdio_bus_phy_pm_ops to
+  DEFINE_SIMPLE_DEV_PM_OPS()"), without __maybe_unused (patches 2, 5)
+- Link to v11: https://lore.kernel.org/r/20261207-b4-phylib-mac-pm-irq-v3-v11-0-599e85d37092@iav.lv
 
-Is there anything else you would recommend testing to narrow down the cause?
+Changes in v11:
+- net-next instead of net (Maxime)
+- shorter commit messages, with how each bug was found and tested
+- comments on irq_pm_lock, the direct handler call and MAC-managed
+  postponing (Sashiko on v10)
+- Link to v10: https://lore.kernel.org/r/20261202-b4-phylib-mac-pm-irq-v3-v10-0-2f938d473f17@iav.lv
 
-Thank you for your assistance.
+---
+Igor Velkov (5):
+      net: phy: move irq_suspended and irq_rerun out of the bitfield
+      net: phy: fix three paths that unbalance a postponed PHY interrupt line
+      net: phy: stop postponing PHY interrupts when phy_suspend() fails
+      net: phy: run a postponed PHY interrupt handler directly on resume
+      net: phy: postpone PHY interrupts during sleep with MAC-managed PM
 
-Regards,
-Davi
+ drivers/net/phy/phy.c        |  38 +++++++++--
+ drivers/net/phy/phy_device.c | 150 ++++++++++++++++++++++++++++++++++++-------
+ include/linux/phy.h          |  33 ++++++++--
+ 3 files changed, 187 insertions(+), 34 deletions(-)
+---
+base-commit: 5522001ea087422dccd05018e1b7ec9dc1060cd7
+change-id: 20261029-b4-phylib-mac-pm-irq-v3-f656d4e1c64f
 
-On Mon, 14 Dec 2026 21:50:10 +0100, Hans de Goede <hansg@kernel.org> wrote:
-> Hi,
->
-> On 14-Dec-26 21:44, Davi wrote:
-> > Hi Hans,
-> >
-> > Thank you for looking into this.
-> >
-> > I've generated the requested acpidump. It is ready for upload to
-> > Bugzilla #2597506.
-> >
-> > An additional update: the touchpad also fails under Windows 11.
->
-> Ah, ok well then the problem is likely broken bios settings.
->
-> Sometimes the layout of the bios settings in nvram changes
-> after a bios update and the bios updated fails to clear nvram
-> making a mess of things.
->
-> The fix typically is to enter your bios setup screen (e.g.
-> press F1, Del or Esc early during boot) and the select
-> "load setup defaults", follow by "save and exit".
->
-> If you need secure-boot disabled you may need to re-disable
-> secureboot after this and sometimes yoy may also need to
-> manually restore the boot order.
->
-> Restoring the boot-order may involve needing to boot Fedora
-> from a livecd and then run "efibootmgr -c" to re-add
-> the Fedora EFI bootmgr entry.
->
-> Regards,
->
-> Hans
+Best regards,
+-- 
+Igor Velkov <iav@iav.lv>
+
+
