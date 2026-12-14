@@ -1,61 +1,75 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.69
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797272221;
-	b=HopvYiTJceZrUpXqTz9FpD5obhi+skFcSGKcb/9/V3fTvmbXo8AAdzLSz8ZFuW5/gdg9
-	 mcKOnf7udvWHmDVcm0lXvwddL3JGEJYvRIcHD+lYZ1ro7oM45SpVNsMXnJ/5PL8cU8NSB
-	 bq3MgCLZHkUWfDQz7KdM1HhC9kP+OtqTlmPkzOIoVdFayiqL2WIgpIRZHlAaODcC+Cl67
-	 BAfuPojRe4gUhkUGtfwVVJI7XTCsnVKvSKMN/qmHMrKBLcS8Lht7L59l/2RE0+8herDch
-	 D2JHoTXWRP2UETKi1eD5gaUNz1YnC/SKynlEAjhp/v+jmEbbxojQJYDVqeb6kc3w0WQ==
+	t=1797272268;
+	b=fLFIon9HOvuzcy0GuWLvuw9DvBMBdE7TaZOwEmMVny3eW/pleYqUJPIASXALofar0KK4
+	 myvD3iI+IHXL6t5gPPqybaEqtt+8vIa0BadKRk4S054L5FoflhYiWLrW9F8L1DrX0/0Vu
+	 azKyX35b4SqxzRXc9hemeHrB2RjWo6ct7lUxwb39waH2UMVAo3AtdBF2VRs1hJnXCzpMj
+	 Z/Oh4Dy3AnPflNyuNErzK0DDnS+zZJPZRqMzwRL4mkzEJ2YqDb7PGO8yUuvx8NlUpBA0S
+	 2v+osE40CZfoqqgSsm74tDLkL6YmrW65siCQ42jmF7AlHgiGNkUfrEo8Vm8eElQ+SKA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797272221;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=bLcr2EGeunCT3flJMwjZ52SDRT3eSSTdhnWytWhvzh4=;
-	b=n79onHvw2h+GZFB2W1bxKdrOcQSoTBKtYZVkESBXDLXt+tNuWbXpv2WZ20D9z+GaEB1V
-	 +yhSbuJ5k6DznsDD6MnVsDUGS9Qxdyon4GCFDb+Xo9XTlPD9iLSCTVZ/rFpuzxL0IsVXE
-	 UGzxtDvtJLWPO/ZYGGowLlmSj7z7KdnoHvhRYSZc1OvDHHMYOZNrnqZGsTMvjw0Ld+aUz
-	 3ztGJndxx+jf0Xadr7FKAGDuF/wj/jekMTKpjGJV/rcmrpM5eqTOKdUangFLrKAtw6ibq
-	 ZHWdBgBBlCymgdeHDjdaKd4aFUV54xvsDdV5id6uIqVR+awWXJudRuUNJECLABTBZnA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797272268;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Received:Date:In-Reply-To:
+	 Mime-Version:References:X-Mailer:Message-ID:Subject:From:To:Cc:
+	 Content-Type;
+	bh=GiEHJ+ODr1KObD70CpTDGtH9YXUGMSFdKjQcitstTwc=;
+	b=cIn/3qf8qUacT6mDd4cEtpGRAWizS649g8cRrLFcNBed8tRd5F6721rclYprhbw6fzWW
+	 +vNZoPHYqw7aHfRZuWfjkkTrbfKNf+Tvs9T26+uuxTsPdmpC+A7zKTI299PJZbfAPcUjX
+	 tYmTJfWkKNt5NQNDFTECQBz+AEgswR1H7qw0aNXB65fSQqIvMlVvuHPGzi4PxBWYFKRGl
+	 IQ+4RiGL0gC9yDOqYkFqB6B40vgrPRoWNNtN/D820IV3Ub8H+fTWTPqVP/Aa4yTMSxCNN
+	 NT71UP5uKmL8OAC4/7XOI8yG4eCz25De69NZKql6bdtm36HbzkYpUpwHXzPaKNkK6+g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=joF34vnP;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=google.com;
+	spf=pass smtp.mailfrom=flex--aliceryhl.bounces.google.com;
+	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=AeGQQLXt;
+	arc=none smtp.remote-ip=209.85.221.69
+Received: from mail-wr1-f69.google.com (mail-wr1-f69.google.com [209.85.221.69])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D56A4606A31D;
-	Mon, 14 Dec 2026 18:17:01 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A8F91606A321
+	for <linux-kernel@vger.kernel.org>; Mon, 14 Dec 2026 18:17:47 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A8F91606A321
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=flex--aliceryhl.bounces.google.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=joF34vnP
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 74E051F01564;
-	Mon, 14 Dec 2026 18:16:58 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797272221;
-	bh=bLcr2EGeunCT3flJMwjZ52SDRT3eSSTdhnWytWhvzh4=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=joF34vnPtbG9eZXhFjP+Oa7A3kH51lom2rGAq2XefMiHFt8MwkISIEPOAAl9hbGeP
-	 AzaVI6wVERhLC33vJ3PHfz5Zzu/A6dE0D0sN7Y3rOlU3K870oz7LHJcLWR2EWdh0aa
-	 hwyyk7e9vb4ZrnVyAypDHYnvR4NXVq/4jC64WSSAKgQm81raK8z8fWuPYIs/Nn8oBT
-	 zHQh7BXGQJ6M1GwDz+zv3SgOxukrROCK0AnmG+oqMCd0i1blTFeePoceKoW3lvANEk
-	 O++XVkproFSaNbwOyh6o8fA7/Tm3gXw8nVHGYEg+X/OsnUIVukwVP8/qK8QCIdMgHE
-	 AKpzaikup3Xww==
-Date: Mon, 14 Dec 2026 18:16:54 +0000
-From: Will Deacon <will@kernel.org>
-To: Srirangan Madhavan <smadhavan@nvidia.com>
-Cc: Conor Dooley <conor@kernel.org>, mark.rutland@arm.com,
-	lpieralisi@kernel.org, sudeep.holla@kernel.org, jic23@kernel.org,
-	catalin.marinas@arm.com, andre.przywara@arm.com,
-	aneesh.kumar@kernel.org, Souvik.Chakravarty@arm.com,
-	treding@nvidia.com, jonathanh@nvidia.com, bence.csokas@arm.com,
-	linux-arm-kernel@lists.infradead.org, linux-kernel@vger.kernel.org,
-	linux-tegra@vger.kernel.org,
-	Jonathan Cameron <jonathan.cameron@oss.qualcomm.com>
-Subject: Re: [PATCH v5 2/2] cache: add SMCCC-backed cache invalidate provider
-Message-ID: <ayAylhX3Y6nUOp_b@willie-the-truck>
-References: <20261021224557.1827361-1-smadhavan@nvidia.com>
- <20261021224557.1827361-3-smadhavan@nvidia.com>
- <20261029-feline-monastery-07bf67308136@spud>
- <3f6f1b81-a696-465d-9a6a-9531aca16a2c@nvidia.com>
+	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=AeGQQLXt
+Received: by mail-wr1-f69.google.com with SMTP id ffacd0b85a97d-4925ef75fc4so2005914f8f.1
+        for <linux-kernel@vger.kernel.org>; Mon, 14 Dec 2026 10:17:47 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=google.com; s=20260707; t=1797272266; x=1797877066; darn=vger.kernel.org;
+        h=content-type:cc:to:from:subject:message-id:references:mime-version
+         :in-reply-to:date:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=GiEHJ+ODr1KObD70CpTDGtH9YXUGMSFdKjQcitstTwc=;
+        b=AeGQQLXtp8BCTxDhCFMnoN32qyNAtfZhzawVgOldg9UX84TsptjTh7j9xIK6D7PhkL
+         MswcbigQ8ZEGFyNtzrfCB+SoSMBbhzVzBvmHR9rIm0C8e3R41wJ47yIvSAq90EXGs0O/
+         jSMl46h9bhT3MzOmiEGc2OSUDVV7gPBKhLK/lmwRqKPT3IwQqY3GciS+D7/imvqygjNG
+         0Y9ryQ1LqH9mmzvv3wRkCIdVE0KrlDcm8gznQr/mJIq6bkSQhKC0xrMMs0kB6TGFU/sO
+         0G3O+giQD11Cu5FKFJz82UjJ2B3985M5D3ME6akebKf6fJeHRZPqMBKXl6jyUFT2DwzU
+         OlOA==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797272266; x=1797877066;
+        h=content-type:cc:to:from:subject:message-id:references:mime-version
+         :in-reply-to:date:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=GiEHJ+ODr1KObD70CpTDGtH9YXUGMSFdKjQcitstTwc=;
+        b=cUOuT29tmgHXnfU8HhpE14kEIK0MbRiumyw14Wn09WyG9lHe8Mf4lsAv7wZYC1zAKw
+         zH/r4ONuntS3Sg8Zn2f6s+Bp7UspPBgmSgKusendpwRWq7ye+yZ5NrTPH2A7+sGce0IY
+         AoBKNFinIjsh292wOgT1VlK1Y6oiAu7pFtuE/WsEsxERcK+Oki5gVhkIGT2GnYkIaneA
+         I1jw/d3dwRKNQvoW0+dOtJP0Lv0FcAi+VtNBdPLk5JMiruB6rFvQzC2qIgZPhDJk3DUg
+         zM4O9iee4mAXiCiy1GEKSZ2+Q6AjTlFU/HgwDuBBfyzt+eCt4JAHLz1hDVSm9AJya/7z
+         /0TQ==
+X-Forwarded-Encrypted: i=1; AL+hErEBp4WhT2Rbu6IpQAKVT36xyGIZmcIRrUDYhZ3zaWfQsExgors7LV7d/ghBhkszESkKWRKwWtunxIeskCI=@vger.kernel.org
+X-Gm-Message-State: AB4q+uFDIwQqAm6HrPmzVWFH+vCIxDBumEbQxtHKUfcEK2xPjwe+zn9u
+	+WUBMCvzarEe4TBGb4cpWFSs4cAo1vQkuIHjkTn6DGXFnLGWFs875BG9duHKfOY4WpzwrB2+3p2
+	B8teZ7Z7puoT3kg7CuQ==
+X-Received: from wrjd4.prod.google.com ([2002:adf:e2c4:0:b0:48f:c51a:3a5f])
+ (user=aliceryhl job=prod-delivery.src-stubby-dispatcher) by
+ 2002:a05:6000:4285:b0:488:7496:15b5 with SMTP id ffacd0b85a97d-4e4e837ecc8mr11878910f8f.47.1797272265590;
+ Mon, 14 Dec 2026 10:17:45 -0800 (PST)
+Date: Mon, 14 Dec 2026 18:17:44 +0000
+In-Reply-To: <20261210-b4-mark_failed-v3-0-a5dbafa06de5@collabora.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -64,39 +78,31 @@ List-Subscribe: <mailto:linux-kernel+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <3f6f1b81-a696-465d-9a6a-9531aca16a2c@nvidia.com>
+Mime-Version: 1.0
+References: <20261210-b4-mark_failed-v3-0-a5dbafa06de5@collabora.com>
+X-Mailer: git-send-email 2.56.1.987.g2ec0ab4260-goog
+Message-ID: <20261214181744.1219519-1-aliceryhl@google.com>
+Subject: Re: [PATCH v3 0/2] drm/tyr: unmap regions out-of-sync with gpuvm
+From: Alice Ryhl <aliceryhl@google.com>
+To: Deborah Brouwer <deborah.brouwer@collabora.com>
+Cc: Alice Ryhl <aliceryhl@google.com>, Danilo Krummrich <dakr@kernel.org>, 
+	Daniel Almeida <daniel.almeida@collabora.com>, David Airlie <airlied@gmail.com>, 
+	Simona Vetter <simona@ffwll.ch>, dri-devel@lists.freedesktop.org, 
+	rust-for-linux@vger.kernel.org, linux-kernel@vger.kernel.org, 
+	sunke@kylinos.cn, Daniel Almeida <daniel.almeida@kernel.org>, 
+	Sami Tolvanen <samitolvanen@google.com>, Alvin Sun <alvin.sun@linux.dev>
+Content-Type: text/plain; charset="UTF-8"
 
-On Tue, Dec 08, 2026 at 11:36:50AM -0800, Srirangan Madhavan wrote:
-> On 10/29/26 4:21 PM, Conor Dooley wrote:
-> > I acked this on v3, but I don't see it here or a reason for why it
-> > isn't. Ultimately, you're only harming yourself but still.
-> > 
-> > 
-> > Unless the arm64 guys pipe up and expect me to take this,
-> > Acked-by: Conor Dooley<conor.dooley@microchip.com>
-> > because it's so tied to arm architectural stuff.
-> > 
-> > Cheers,
-> > Conor.
-> 
-> Hi Conor,
-> 
-> I'm sorry about that, and apologies for the slow reply. I dropped the tags
-> on patch 2 in v4 because moving it onto the SMCCC bus changed how the
-> provider is discovered and probed. The v4 cover letter noted that, but it
-> didn't name your ack and v5 didn't carry the note forward. Thanks for acking
-> it again, I'll carry it from now on.
-> 
-> Will, Catalin: Conor would prefer this to go through arm64, since it is tied
-> to the Arm SMCCC interface, and the SMCCC bus it uses came in through the
-> arm64 tree. Would you be able to take both patches?
-> Let me know which route is better and I'll follow.
+On Thu, 10 Dec 2026 13:40:33 -0700, Deborah Brouwer wrote:
+> This series prepares for the introduction of the vm_bind ioctl [1]
+> by keeping track of regions that may be out of sync with
+> gpuvm and allowing these regions to be unmapped.
+>
+> [1] [PATCH v7 00/10] drm/tyr: add VM and BO ioctl support
+> https://lore.kernel.org/rust-for-linux/20261122-tyr-ioctls-v7-0-3a2af624b992@linux.dev/
+>
+> Signed-off-by: Deborah Brouwer <deborah.brouwer@collabora.com>
 
-I'm not taking this without an ack from the Arm side. I hate that this
-spec exists, but if Arm want it implemented then they need to review the
-code.
+Applied to drm-rust-next. Thanks!
 
-Will
+Alice
