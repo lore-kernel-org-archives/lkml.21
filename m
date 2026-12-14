@@ -1,96 +1,96 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=74.125.82.52
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797244834;
-	b=ecKEDovoNtTACQ83gW0GiLG3IflNZG6rfAgQrDCUe7yxvK6JleB7U6Wu3g85EH6oMR51
-	 n8WSwc/bznbItjfLkhjLTLHxn2nE8omckjNDMrm1ba+wpdykFp/egUbjTrUMGkABUbz9u
-	 5VvDNGPdo978/yVRl7oHl9QSyF5yJTOu/HUwqsBxJEDPP3BBFP4zfb20wGABcVUVnWMoj
-	 qFjPr1FQWEIxGlu5qx2slbT2Di81KwbtBzG8K39s/gTAkSbRaqQXL4OQxXBM05Cmcq/4d
-	 /jLlxsOPnGPfOmAMV2EY9Bp8QFqigZXZXuYwfzk7EJyTOpJZxW8FiXN62pm27NTsfrQ==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797244834;
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.218.43
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1797244852;
+	b=4ClKHpN2jCkuSAy7U0fIzWfiyd8JIWFH11CD5S4o0XVh9bubMuwhT0wJgwV1qlAMnPsN
+	 9JrXDzbDbob36fYgBhFjUpJlD+EV91bTj/17FFZy/FVX4YVqy4pDMhqd3dyFzQNFKfTzF
+	 drZznbRVaQPTDaeLs9hJZRfA0WMoy/PJzC7ypE43Bin0Qhk8BUxhd9TVyRc+GNABmLnla
+	 Bve/kER0QA0Ia1HtemRneiCDunh7DX1ZqZKZqCchEJPAEesiXbyUQ3jox6HPCthL0vCaA
+	 4v5DeLtTQwKdxWWSW5uo42EUDKFvkQ8op15+J7xMeRhT/UBrRBU4UWvt7autyRaGQXA==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797244852;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
-	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
-	 Message-ID:Subject:To:Cc:Content-Type;
-	bh=ur5coUvphmu30smayD7wCz15ZNg2bT7PcH9OWVK9ma8=;
-	b=4/hQxpRBK+fLnmwb2CLnZL9fJ9tu3PkrnEURsiHRqRwnR5KJgq1tfvaytvwVWMFCMMnJ
-	 8VvMi2RIHYxYXRrLjYMZoRSAl1LofmWNTo25KvgzrNBj3oKa2shhdoH9JWkxM2RJ2oj3n
-	 +E8JblmV9CGpsDnlev7xzzF/Hi28NUbdliCgj3bpYFhD6lJJJ2XvKjjq4d0F+gqACR6y5
-	 +7V6o8y0ZDbSrS6rD6RT26p4YIlvsC7YgP4ewivn1DYVqvcSEzZM8y5VWgDjZ5bVVmYm8
-	 v08wDXV9VrgfO33fKiaec2PDosqK2TrlaHYGLZNdsJ/5q+SqsPIrYfnnZQxgafCKFGw==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=none header.from=0x0f.com;
-	spf=pass smtp.mailfrom=0x0f.com;
-	dkim=pass header.d=0x0f.com header.i=@0x0f.com header.a=rsa-sha256 header.s=google header.b=TuyhzK97;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=74.125.82.52
-Received: from mail-dl1-f52.google.com (mail-dl1-f52.google.com [74.125.82.52])
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=uVl+g//LDpcvxSsoaWJ8MgpgpBW//bY93vzTVuDLwrE=;
+	b=aZNXgQC8N98IVbF5tRi7WIYRbZ2CTx08qFuaI0qh2j1ZH3jEbosOJciLITsDk8wJBU18
+	 LvHVQLl3EePvtg0FLh45d/BeGrXAevoNXjzojTrKawKuVsH1WUhL63VfnK37aQMOInSZi
+	 uVgauMgGqHJqpJD1/leeogd/ysDLgy+kuAkD2oHsem6b9MHy/9mauBl9JA+RNrJl/vtlt
+	 /uOHJe/e2DpsoJayQjem3q6t6dgJHAiPOcFZNNEQkLGzbq9vgq2tvYaudP3zAwVwgIWoK
+	 9iQ3dxEjeVZI4LV3RcH3RpCO2jrc8W6uaMeEKG4Xec2K4sMdfyeRDcWNkGsRusLrHRw==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=umhqCMy7;
+	arc=none smtp.remote-ip=209.85.218.43
+Received: from mail-ej1-f43.google.com (mail-ej1-f43.google.com [209.85.218.43])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A31CE606A31D
-	for <linux-kernel@vger.kernel.org>; Mon, 14 Dec 2026 10:40:33 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A31CE606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=0x0f.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=0x0f.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B618D606A31D
+	for <linux-kernel@vger.kernel.org>; Mon, 14 Dec 2026 10:40:51 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B618D606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=0x0f.com header.i=@0x0f.com header.a=rsa-sha256 header.s=google header.b=TuyhzK97
-Received: by mail-dl1-f52.google.com with SMTP id a92af1059eb24-1b6202bd026so408186c88.0
-        for <linux-kernel@vger.kernel.org>; Mon, 14 Dec 2026 02:40:33 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1797244833; cv=none;
-        d=google.com; s=arc-20260327;
-        b=lyY51D+JRI/dUqMq+oskKSZYrzTBlFkTbcXZHAldmCPMEs2yyhbd4wOrsrRP6ndSnu
-         JeRJ375FyQ4UBmuL6ECfm16lMGZ4FpNIFm4AgQPjpElZDYgKYRrxLmMJTcdYTtNOZ1P1
-         QS4jHJHMt/bD1wyoWcBTyHZH2KnJq87ZlpUP9QNruyRBzcKBTUFA3Ot7KVZ9jSxLDCe7
-         P8giGIhgmZkSOAuNpO56h8zVf63jOUuboKhe4BwCZ9oUaFvI60J8AFB6h/hHCfqEW066
-         RkIzizPesytKsgZ+E25fAu4NPNDLYTNGtDBkFY6lNCi5KwTO3npPQE4UzDwgb3meGTTO
-         zuIg==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=cc:to:subject:message-id:date:from:in-reply-to:references
-         :mime-version:dkim-signature;
-        bh=ur5coUvphmu30smayD7wCz15ZNg2bT7PcH9OWVK9ma8=;
-        fh=3PQPmVSWpMpKAUxBrjEg4jCjJWTCI+0ygyEYxBs4VwE=;
-        b=dWEXrCaN04w601hlST4liJlevJcnYtGG/lS1mLMTm3BM4ygFsHO3rWxLnDUAiQJjty
-         ggnlNCqlJx6rCoZSd8uaN/QNnskQUAQvBir5WOxNoSuzthHZb71JEx3isMalpqoXF/xY
-         pLTgLHJmmDN9fz3TEL3waEBSg/DIgSeUv9XGAsDDY0skrIG497wXT0u8MMIlTCazlC88
-         Y2UWwDSo142YrqveX7YPoE+GbCMz8Opw0IBFRjGJTF6PYNohA0xeXROHAaxZ+klkGSFT
-         EfSMUnPKLzGU6y03vfpeJC/9wy+w+D4hkuBs1iQdB4/9OueeXCOqVe2nNwgy7+yk0Txn
-         Fkxw==;
-        darn=vger.kernel.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=umhqCMy7
+Received: by mail-ej1-f43.google.com with SMTP id a640c23a62f3a-c516a192844so436783066b.1
+        for <linux-kernel@vger.kernel.org>; Mon, 14 Dec 2026 02:40:51 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=0x0f.com; s=google; t=1797244833; x=1797849633; darn=vger.kernel.org;
-        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
-         :references:mime-version:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=ur5coUvphmu30smayD7wCz15ZNg2bT7PcH9OWVK9ma8=;
-        b=TuyhzK97FFsJCPkT+8SCh9CofZdGw44WrxMKNK/7jOQmDsoT5asA4zKrpZNuGGWxxB
-         iFny+7vDcKz82BFXb5tomYXSmg6CRTOG5senb36tRnaqo0gg3NMpQK9xeO4amuBh2u66
-         biYPxioNjf6h2bvdmRwpReDXq39D0pCH3Ilew=
+        d=gmail.com; s=20260707; t=1797244850; x=1797849650; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=uVl+g//LDpcvxSsoaWJ8MgpgpBW//bY93vzTVuDLwrE=;
+        b=umhqCMy7nR0djSu7MZNi0PlN2oFyBa7qhGPQHiyAwSZ3SN7K+BJBgKQLlhjBP59KLC
+         MMn8Yc3PR+8Vqho56//7gqhCHAcsyLuTOysK38/2+l3Ys22uTVaJRtpje8mzTGNbHpg6
+         YeVou1iRBeOoD3izII87/4y0y3GCnw9ByPFyoHT8KTWyuk+/iR4KF5AiozJbTV0c1GSn
+         /Ooq+tGkwm0iv7w6XF3S1lRI3qOc4ITyClP7FX53uPket2tZxoR/NfGcmdaeRiXT3rgu
+         u3mmiJEYzdcTbxMMp2NO+zAY8gSEwBRkhpjGFgASeK4oGeuD4Wk+HUaFBUO7h9OulW3I
+         X+yA==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797244833; x=1797849633;
-        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
-         :references:mime-version:x-gm-gg:x-gm-message-state:from:to:cc
-         :subject:date:message-id:reply-to:content-type;
-        bh=ur5coUvphmu30smayD7wCz15ZNg2bT7PcH9OWVK9ma8=;
-        b=bO3DIw0RTwUoVZILHCeGKGrhoRt2Vo+jEGbA6Tof/yed3TgwtelcMCvyIlXMFvRABE
-         ySj0dZvMLQ3ppN4LWSBzxmg9P6GZBZyWCBMqIzCoMy815uhJH/vNItG4j7G752j6h3qJ
-         yONu6LhnvTcNxk58oL1kMsuYEN4K6ZVy/OIRpnULykzhnlgizlNuYpfwLUirIaynq5F+
-         ILXZON5faVuVDwy45HhmEkl6QRItZDj+CK7srZVG/D2itvaIpBAoO+58NTAPh+0Kxk9d
-         gs2H8shOcRM9RlfGtWuqTrjiHuo8RL+nxLUIGa5ZG97lQqJywA0fLB3qTXm6jwuMbN61
-         B0dA==
-X-Forwarded-Encrypted: i=1; AL+hErGE5Ua5lFX2vhvwMaVNe8hziyICUBdC2U5kPGKU5n6sBgnRCrgWU/ad3Z7Z0256d63TJIe5yNPwmVtIjOc=@vger.kernel.org
-X-Gm-Message-State: APuU4Z+q6BtWnRUeaAt+C+NmoSuLVXP6n/D0yNUXDitWBPIAp3L/+Sf3
-	lcfijFWPfFm3CIEPFqogaM+EQqlQMuApcWaLiYUaBHejmj2dQG9vUH3czQwsyeDHh+I4MW1lN/8
-	abVzvSV5zIUu6veJYUYSBhLpQTaBUqkWPr7SyavDJ0A==
-X-Gm-Gg: AZFdTZeqUjZ9REsQDzFJuR1dhAQJDpHZ7aazLIFSFddyqqKDfW/j2DQInLBmjen3LnN
-	8D6/T7EEluoo8NykM13Q05MC12xCCCNkS4rZ1qlkkdFG9InSoDlXO8VpIxSziQcU6X9x7VIQk/r
-	9QzdLk5f0aPYra2wXgWAM+StEK63BvK+e3SrvCDzcc3eB62/XUkIs6emOQ1cqn347G0/FN5GivQ
-	EIzOrx7c9AMmU2aDyFcCv179cOcVrZrqhlEoamxWNqhBGyGcLGotOySDim+sPFtMJnG/F16pu/T
-	2Fsk3J43tDxFxN+8cczozrriNNbuZhBe3gX7YmLllfUuNZVALKi3CirQubUpYczfZZ13SVuauyx
-	3ZY/rhbyEyq4EFE1E7tgpzCHg5UjDenbLSO2jog4PP/SeCEuIrKcMUkzwmV9I
-X-Received: by 2002:a05:7022:6a3:b0:1b6:1dbb:59cc with SMTP id
- a92af1059eb24-1b621461e09mr9187265c88.20.1797244832647; Mon, 14 Dec 2026
- 02:40:32 -0800 (PST)
+        d=1e100.net; s=20260707; t=1797244850; x=1797849650;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=uVl+g//LDpcvxSsoaWJ8MgpgpBW//bY93vzTVuDLwrE=;
+        b=Y+b/S827CX4LaHKDdapeWYbdwn7ZFWLF9auvYH+cSmeVdnshTJsQIcL6SiwbUkSMbV
+         sh/qWUjfDHpUdbSnTnpWunG6cMldnfpSpcd3LcYgNC11jbXhmPYpbJgSDgwRj9G2L0hg
+         g0XUZ2e4JU9tMZZaLeuEcBk5C3A22IOVcrHR+Kh92uowj9sof/LYxDD7iV37SLO6D+3F
+         rhS8pPx7mnynjcyMgwIjMUEeULl+GelQ4EjgE2xCdE9nc9FormKo3Av2mRoD7Y1EX3+C
+         pEodckSMQ9oLI8+7w73pu62RUORJzi7//HCR69oPFOj2H4TNssv5SySi0YPJD4nHIZFy
+         HizA==
+X-Forwarded-Encrypted: i=1; AL+hErG+M43nE5byi7PiElUZNPBiZz/tV/g2c32ycrp/9Mm+O/L/BJwayVd1olPK8pVDFSi6DtiNFuDYuwgMcQg=@vger.kernel.org
+X-Gm-Message-State: APuU4Z/t2QlGe45tJRDDIToBwHozlmtK0wucsGVXt/7zyKBu6HU8OBGG
+	rVSMStfaOzaQOa23XBAk5Q3Yt6abHqhQ73F/qp3rq5TqsQfpMV/vVinr
+X-Gm-Gg: AZFdTZcDRBF3P3PcPrzCcnf4tNZmn4ne5xOzLyUbaus7Jclie/95ab+Mej9h7OSpqIw
+	Dk7ZibEv4Odr0CQfwioznxRDmDKtOmewxax14ye2winu+A4Bdf4ssJk5LN5D1sOPvSy8QE14QlI
+	jemypl3B3CIs/+Mz/7Tdf/lz4wC17X2uoj0S0UEKdhlTP2qS40jCzhyNOnnnTqYtbuofXkrRZef
+	BuNpcoc2RaxhgKAEiaAoEpCTB1jfHYLU74EICIFMsTaRWWJWCrIHQ1SH9xWntNHaoxw/DpGlddJ
+	kAYvULFhpI1yce2oGyc/mjHNlgPGl32cl+QRGXt1AOOc2lYsDkg/G7rwHMHTE2tn1fINiw0KoE5
+	FTV7T35ZkSuR8SmV4UTElGKUeqDtNHssnD6v1XV3fU4nHAPGgz7q6j2w3iwiorzR1LIJof12//B
+	GLp0GI/lCnAVaGiMLUT2VW20+LFkv+qxapuWJFUngcIwjdW0q5S5lJhWJOZqeIdDIzpHww167mJ
+	O4qxe+kpB18TF0Qr1owIHakj1qOLG+iCip3r69cHi3nA1DDKFkRINgFKkvRKulQRh1n++oV1duE
+	JimyKZsitdCxCRWpbJwk9TS366ooRdn8S6JVlRX/hROhFC9A5Jp0L0zo4g2zk57kY3K12YtKr2v
+	j7EPC5UbwrmfCMstMCg==
+X-Received: by 2002:a17:907:859c:b0:c55:9069:319c with SMTP id a640c23a62f3a-c55edd7c5e2mr374842966b.31.1797244849791;
+        Mon, 14 Dec 2026 02:40:49 -0800 (PST)
+Received: from localhost.localdomain (173.242.112.181.16clouds.com. [173.242.112.181])
+        by smtp.gmail.com with ESMTPSA id a640c23a62f3a-c56016813c7sm159382866b.9.2026.12.14.02.40.46
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Mon, 14 Dec 2026 02:40:49 -0800 (PST)
+From: VeroFess <coderzeng@gmail.com>
+To: Chuck Lever <cel@kernel.org>,
+	Jeff Layton <jlayton@kernel.org>
+Cc: NeilBrown <neil@brown.name>,
+	Olga Kornievskaia <okorniev@redhat.com>,
+	Dai Ngo <Dai.Ngo@oracle.com>,
+	Tom Talpey <tom@talpey.com>,
+	linux-nfs@vger.kernel.org,
+	linux-kernel@vger.kernel.org
+Subject: [PATCH] NFSD: Fix nfs module refcount leak in nfsd4_interssc_connect()
+Date: Mon, 14 Dec 2026 18:40:16 +0800
+Message-ID: <20261214104016.215453-1-coderzeng@gmail.com>
+X-Mailer: git-send-email 2.43.0
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -100,45 +100,72 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <20261213072819.2694518-1-shingekinocore@gmail.com>
-In-Reply-To: <20261213072819.2694518-1-shingekinocore@gmail.com>
-From: Daniel Palmer <daniel@0x0f.com>
-Date: Mon, 14 Dec 2026 19:40:20 +0900
-X-Gm-Features: Aa3M54qhNKDWux4Ohp6Xvhf-WQtj23XeaZXJkfmZhSE0FuRc_ag_WNXR71JHiFc
-Message-ID: <CAFr9PXnWc6HvDyfL8MVpYNWAidGSqe_BcjNzs_FXdkXAw6aO7g@mail.gmail.com>
-Subject: Re: [PATCH] m68k: bitops: Use the builtin __fls() on 68020+
-To: Tzu-Ching Yang <shingekinocore@gmail.com>
-Cc: Geert Uytterhoeven <geert@linux-m68k.org>, linux-m68k@lists.linux-m68k.org, 
-	Finn Thain <fthain@linux-m68k.org>, Yury Norov <yury.norov@gmail.com>, 
-	Rasmus Villemoes <linux@rasmusvillemoes.dk>, Arnd Bergmann <arnd@arndb.de>, linux-arch@vger.kernel.org, 
-	Greg Ungerer <gerg@linux-m68k.org>, linux-kernel@vger.kernel.org
-Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: 8bit
 
-Hi Tzu-Ching,
+From: Haibo Zeng <coderzeng@gmail.com>
 
-On Sun, 13 Dec 2026 at 16:28, Tzu-Ching Yang <shingekinocore@gmail.com> wrote:
+nfsd4_interssc_connect() calls get_fs_type("nfs") before allocating
+dev_name, running nfsd4_ssc_setup_dul(), and checking for an existing
+(*nsui)->nsui_vfsmount. Only the vfs_kern_mount() branch drops
+type->owner with module_put(). If dev_name allocation fails, if
+nfsd4_ssc_setup_dul() returns an error, or if (*nsui)->nsui_vfsmount
+is already populated on a repeat inter-server COPY from the same source
+server, the function returns without releasing the nfs module
+reference.
 
-> I have no 68020+ hardware. The ffs and bitops KUnit tests pass under
-> QEMU with GCC 8 to 16. Finn, could you run them and find_bit_benchmark
-> before and after on one of your Macs?
+Move get_fs_type("nfs") right before vfs_kern_mount(). Keep status
+initialized to nfserr_nodev for the !dev_name error path, and call
+nfsd4_ssc_cancel_dul() if get_fs_type("nfs") fails.
 
-I boot tested this on 68030/68040/68060 and it seems to work.
-It is a tiny bit slower (measured on 68060):
+Found by static analysis (Invar Verifier).
 
-Before:
-  [   66.040000] find_last_bit:               129455001 ns, 163993 iterations
+Fixes: ce0887ac96d3 ("NFSD add nfs4 inter ssc to nfsd4_copy")
+Cc: stable@vger.kernel.org
+Signed-off-by: Haibo Zeng <coderzeng@gmail.com>
+---
+Verification summary:
+  Entry:    nfsd4_interssc_connect() (fs/nfsd/nfs4proc.c:1864)
+  Property: get_fs_type("nfs") (:1914) paired with module_put(type->owner) (:1932)
+  Path:     !dev_name (:1920), setup_dul err (:1925), or cached nsui_vfsmount (:1927) -> exit
 
-After:
-  [   65.960000] find_last_bit:               131886874 ns, 163324 iterations
+Tested on 7.4.0-rc6 in QEMU with inter_copy_offload_enable=Y across
+four back-to-back inter-server COPY calls: /sys/module/nfs/refcnt went
+5 -> 6 -> 7 -> 8 -> 9 before this patch and 5 -> 6 -> 6 -> 6 -> 6 with
+it applied.
 
-(I did this a few times, all of the runs were close to these numbers)
+ fs/nfsd/nfs4proc.c | 10 +++++++---
+ 1 file changed, 7 insertions(+), 3 deletions(-)
 
-For "does it still boot":
+diff --git a/fs/nfsd/nfs4proc.c b/fs/nfsd/nfs4proc.c
+index 627a7201d..eb4fafdee 100644
+--- a/fs/nfsd/nfs4proc.c
++++ b/fs/nfsd/nfs4proc.c
+@@ -1911,9 +1911,6 @@ nfsd4_interssc_connect(struct nl4_server *nss, struct svc_rqst *rqstp,
+ 	snprintf(raw_data, raw_len, NFSD42_INTERSSC_MOUNTOPS, ipaddr);
+ 
+ 	status = nfserr_nodev;
+-	type = get_fs_type("nfs");
+-	if (!type)
+-		goto out_free_rawdata;
+ 
+ 	/* Set the server:<export> for the vfs_kern_mount call */
+ 	dev_name = kzalloc(len + 5, GFP_KERNEL);
+@@ -1927,6 +1924,13 @@ nfsd4_interssc_connect(struct nl4_server *nss, struct svc_rqst *rqstp,
+ 	if ((*nsui)->nsui_vfsmount)
+ 		goto out_done;
+ 
++	type = get_fs_type("nfs");
++	if (!type) {
++		status = nfserr_nodev;
++		nfsd4_ssc_cancel_dul(nn, *nsui);
++		goto out_free_devname;
++	}
++
+ 	/* Use an 'internal' mount: SB_KERNMOUNT -> MNT_INTERNAL */
+ 	ss_mnt = vfs_kern_mount(type, SB_KERNMOUNT, dev_name, raw_data);
+ 	module_put(type->owner);
 
-Tested-by: Daniel Palmer <daniel@thingy.jp> # MVME147 (030), LC475
-(040), Amiga 4000 (060)
+base-commit: 2d775f3bede520b963e0321c89f8d2a63465d42d
+-- 
+2.43.0
 
-
-Cheers,
-
-Daniel
