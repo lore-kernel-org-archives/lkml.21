@@ -1,96 +1,62 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.218.41
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797261057;
-	b=L5OZCHhVszUbKFJKHakgLlZDLa0DEWZCXUdPMpLixk+GPrFja3oF+lJQ7JTuFvxPOjnH
-	 wKzXEybj9PVEFju/E53QkV9SsZdF5dQTyH/8QMxBU3o0HSHNEOb14PcFFg5wt0pccU8hs
-	 m1LIT3wFvVAtN5wqOT5blw1qln/OH5wkTmAELUniyDw7Gh0e7GhMrq8KLGlk+pAPRSNm7
-	 9+UXu2ih+trwMT0zgB/UsiAbkAVd7PQSBRsSwpNPt66sMqt1oNeJyIpfgKnOvJC839qGk
-	 wIffXhfE4VukTWXjqCuzOhbxEI6rNfeHLiXH18aGFB4Lc0Jbk4/CPxRZPT0tqCHEQdg==
+	t=1797261064;
+	b=jW9zw0AzwdWSILdCboob6e9+3coKE219vWhhHULUqks2WGhTF+mqosJxlW1o7sPG4L5I
+	 aFOF78u+9z7kfVTtPKqckxW9bpk9JLllwH+1HAUm75Ja6pztk7nTQnRgPKvdKQi8m8SgS
+	 tsSs+v+rOEMBz28Ub88o3qULMeJkKeSiyzZiN+NIjZUlsKdqJhae30AvXyWYkYiGt6Nek
+	 x+r1jOvax2BinidU6Xd+3HaPxA28FOv3NMKmb+YqcAtHn21NVqtrJDEgt2NZ9Qi7WBCF3
+	 vMAC57x6klkc/ZYpYzUdBYMf3xHfoBxbyXfqr4P/BbrwoMG2Hf76umIGgYmKXDvHCmg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797261057;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=gMPzYOwlFYRXesDMhC8wRwkqZ521Fmk7nQALxLoQ/9o=;
-	b=hzJXASQDdyy908vhSOzLe8fFtbQRmduy+7ssZqiME0ctL8BTCbupcV99dcuUXe/X9V5m
-	 7YujjBEakcG/C1ekt1b/PokgkURNtrvYmhU8m2F5dl0i+8akKMwiuOOXHuA1OIuZsxzVu
-	 LTlCsI8NJ5fTHc2DxF30SEuAb1XwGH/GaTkBvIsL1JCTpZWkHmiWI4YXmQSnK53SC7qHe
-	 XGGeQXnxAggYbFjcAHIADeTaU3L3oaP1iDk9erO0MRhQq8PPRuRL5Ba03YYVYVkq0/86w
-	 myPyQBeB98goAy7RafMNj2nh/R8UTuLMZp9Qfs2XJ1wZmW42edCHRCco8TSc+1K2YHQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797261064;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To:
+	 X-Cookie;
+	bh=5807pDalHSi+8WrJ+CyP5UtCud1pZcK5EPmVWDzsOLE=;
+	b=jAa0BSqYXO5t12Xib/Qw0eADOlF5Vv86EKFCq9H8p6E2d6erKir64NN5yz6HmRIwnaCa
+	 i6+wfhCETUMU0k8tj92lVDyvkQw9KF4OCiMf0sTVy4pMc7sTcyxKIikOtRIafKGImvH7z
+	 TN0PKgglBjg/MOtOVOm22AXtYYxKk4PW1u+C/62Tsb8tAJTJ4zS/LeO+X67inYtYWvoYx
+	 crk5bYXyeKT7G+NYbzYkYDnvTgj4WPBONd233rRMjidU104H2j5SEFWsMgP9Dnnj7UYL+
+	 85+5neihPxdYQzIOtDjMzs8ad3xWeE5MOvZU0syaddEqPh+7Y/McAVcdE7kRBCM0Shg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=0OBE7PXP;
-	arc=none smtp.remote-ip=209.85.218.41
-Received: from mail-ej1-f41.google.com (mail-ej1-f41.google.com [209.85.218.41])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=h5URheHv;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E2B3A606A33C
-	for <linux-kernel@vger.kernel.org>; Mon, 14 Dec 2026 15:10:56 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E2B3A606A33C
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3FC19606A338;
+	Mon, 14 Dec 2026 15:11:04 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=0OBE7PXP
-Received: by mail-ej1-f41.google.com with SMTP id a640c23a62f3a-c55ca0025c1so631915966b.0
-        for <linux-kernel@vger.kernel.org>; Mon, 14 Dec 2026 07:10:56 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797261055; x=1797865855; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=gMPzYOwlFYRXesDMhC8wRwkqZ521Fmk7nQALxLoQ/9o=;
-        b=0OBE7PXPZRc9GMKNqTvwTJpLkB27LOlUjfvHwaJOIP+tVkap1OzR5FzLjDkstehGZb
-         z4KxYkFmcTQUy6BDsnYvzE4zUABt7b2ehCZxVixTNYyNe6gcedSWGJ66qPn5axjYKgg4
-         JLr/0liUijurjX6Wo/FqVHFVD22JdfVz6RQ064jkq+yFAZvliP6b+5GUpYrGPpRKRTSA
-         nDvEwIMQfURBnU7nXLiAmSahavRLKeWmRqUeAs+aj+6g8iqGV7nVvJRF5R9cHtrbZMm5
-         Nq/YEvLR5IV00OXMZHwaZY4jslNMg/E3CxICsP3oCngyJBNgh6Ion+X//LBQSf9L/zUa
-         H2qw==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797261055; x=1797865855;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=gMPzYOwlFYRXesDMhC8wRwkqZ521Fmk7nQALxLoQ/9o=;
-        b=BlVqzLeQsE3+KeWaHU2vBn+Gm/ql5LZNOi7KUOob5mrkOSqT17+jihJsUlBN4zwmoB
-         EHIA38r8TtCab61og6BNGRr4/ufSAZCJqUBCxR/JVdjYxjd4iTc3erPfxTL68EV5PZ7I
-         UH6FtZVOKoDc7xiy2oUnG5vjHrBQTA0uD0sB2dztQV8H/zsjYafV3o6CgAQALUxFkZlR
-         am7/XgIXtFyNDrJ2/Q9ww+Dg1dAbyIDum/ConZbHEIyiW36Kj7v5BbnhM5EyvJXCRfcA
-         Ns10Tiz/F7r4dNmPMKYG28SNYQpGQhc1nsXnPbwIlU8QMD1b2swcJuasi/U9/Z7wiO6c
-         WZvQ==
-X-Forwarded-Encrypted: i=1; AL+hErEt9Imf2DJ0XOuPH5l3/q/eCRBLCrCfe7A9U/fvymsNatpDrbfwTfn0q9Qp6Qj1HRfsWRQyYMCWk8ADKSA=@vger.kernel.org
-X-Gm-Message-State: AB4q+uFOwsBoDl+LKkkNS1pc3sdrqvFo4dl9GQHZmNgnWbKwbXA0MgC7
-	f56DybYsVpx54wfvlFmWz2a4VLkBshpmLOB+2l2xqs5lyr921v4Saalw
-X-Gm-Gg: AZFdTZdPp7ghHKegrIeaqfPashcgDHwoHAt5/vP4EnU2dDG63gvALjTlcxUpbqlS2ov
-	/Oo9gDot1E2oynruVnH7R/CQ+5W6CcAVNj3MjozSoynun+8H4z2BRdqfStAFekNqTNnsPWzVFdh
-	7+RmBhylzWEQ/HRwQAi5jT0DLhUKCSTAQzp52wtOW6kulVfCkk6JCALurIRnIaSiCLgDoBMAjXx
-	fjyWEa4FiwoCWeDeoMT5rz+BK/+AwEiqbCR8yntwoPYaYFsMdbRLtCMnATuS+VzH3rPmwnNChmj
-	YNxoawii9/5OkMzXtDfPRdZRbF0Gqe0MsYK6KcLbVhCb9Yyhyfs+YWE4CSBJI7+A+v9hUA/3uPE
-	dA/2Pzo3Hv6YriizifjgCoe8J8UqpB45sbENf2PaALnDMpvvl+3iuGvfSveohVcmvm4BilOO4RC
-	LdTogpM86q86WkLgdJPmJ9j24DW8ydRe8m48qmfnEST2uEIDhfzkbstHQgL7zpxdzu/ZyTOk2cl
-	9xkpTStKSqOIeRznQMSO4rFy02F3wlvSNGJuflzjeFsSsVprqybTaq3W2uzcKe5eqtQyK8axfxW
-	1xF/ESCUrbEYgu8sBjUyke0OWBWQLOTFodGDxUa84ADV8ra/T3/okIvlu4Hn7Hoj+9mVJmcLhIE
-	TzIJr8IfD0A==
-X-Received: by 2002:a17:906:c113:b0:c55:8349:bceb with SMTP id a640c23a62f3a-c55f38649cbmr460085066b.12.1797261054434;
-        Mon, 14 Dec 2026 07:10:54 -0800 (PST)
-Received: from xeon ([188.163.112.69])
-        by smtp.gmail.com with ESMTPSA id a640c23a62f3a-c56017b68c3sm190639066b.55.2026.12.14.07.10.52
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Mon, 14 Dec 2026 07:10:53 -0800 (PST)
-From: Svyatoslav Ryhel <clamor95@gmail.com>
-To: Lee Jones <lee@kernel.org>,
-	Daniel Thompson <danielt@kernel.org>,
-	Jingoo Han <jingoohan1@gmail.com>,
-	Helge Deller <deller@gmx.de>,
-	Svyatoslav Ryhel <clamor95@gmail.com>
-Cc: dri-devel@lists.freedesktop.org,
-	linux-fbdev@vger.kernel.org,
-	linux-kernel@vger.kernel.org
-Subject: [PATCH v5] video: backlight: lm3533: Support getting LED sources from DT
-Date: Mon, 14 Dec 2026 17:10:34 +0200
-Message-ID: <20261214151034.46226-1-clamor95@gmail.com>
-X-Mailer: git-send-email 2.53.0
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=h5URheHv
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 8D4F91F00936;
+	Mon, 14 Dec 2026 15:11:01 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797261063;
+	bh=5807pDalHSi+8WrJ+CyP5UtCud1pZcK5EPmVWDzsOLE=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=h5URheHvwugt+vmXtANZmjvdoztmHb2CbEshBRe4q9Ia0fFaEG51bI6/huHYXevBB
+	 a3/3esiN99zZjvHCAp3gWUHTKWJ7SPyIoYxDp7ohRx1nWZFxqfx7BDDcZrWQ9vLi1v
+	 cK51inwwL899R1nkkGuqEFDVTLVyo5GBTdYExHCCXQiCHNxEZnrS9KhFktYu9Dfvgs
+	 7hrGj2z8umbC1Y4YMkTjB5koyeoFLxvCBmx0+b0Fc5+2BZ3h1CxXxJCu6WV0r/bjWj
+	 O9qJM+ZmhdJy/Ewu8AHVXIZ5OzMRbRgvqVqzPkgapRxGPcsD3ChaSVq+xQpoTrZ9Lk
+	 qwg3DgcW99Jxw==
+Date: Mon, 14 Dec 2026 15:10:59 +0000
+From: Mark Brown <broonie@kernel.org>
+To: Charles Keepax <ckeepax@opensource.cirrus.com>
+Cc: Laurentiu Mihalcea <laurentiumihalcea111@gmail.com>,
+	Liam Girdwood <lgirdwood@gmail.com>,
+	Linus Walleij <linusw@kernel.org>,
+	Bartosz Golaszewski <brgl@kernel.org>,
+	Sebastian Krzyszkowiak <sebastian.krzyszkowiak@puri.sm>,
+	elena.popa@nxp.com, cosmin.stoica@nxp.com,
+	patches@opensource.cirrus.com, linux-sound@vger.kernel.org,
+	linux-kernel@vger.kernel.org, linux-gpio@vger.kernel.org
+Subject: Re: [PATCH v2 2/2] ASoC: wm8962: add GPIO interrupt controller
+ support
+Message-ID: <1fe88db1-d9ec-4806-91d9-ddd9ef3b5419@sirena.org.uk>
+References: <20261210135627.1031-1-laurentiumihalcea111@gmail.com>
+ <20261210135627.1031-3-laurentiumihalcea111@gmail.com>
+ <ayAB3ZP2qu7jsiwW@opensource.cirrus.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -100,126 +66,52 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Content-Type: multipart/signed; micalg=pgp-sha512;
+	protocol="application/pgp-signature"; boundary="7+1AuK6y6Gwz0+3r"
+Content-Disposition: inline
+In-Reply-To: <ayAB3ZP2qu7jsiwW@opensource.cirrus.com>
+X-Cookie: You buttered your bread, now lie in it.
 
-Add support for the standard `led-sources` device tree property to
-configure the mapping between control banks and physical high-voltage LED
-(HVLED) outputs.
 
-Reviewed-by: Daniel Thompson (RISCstar) <danielt@kernel.org>
-Signed-off-by: Svyatoslav Ryhel <clamor95@gmail.com>
----
-This was part of the original LM3533 controller DT/OF conversion patchset,
-but it appears to have been accidentally separated during the final iteration.
-Therefore, I am sending it as a follow-up.
+--7+1AuK6y6Gwz0+3r
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
 
-Changes in v2:
-- leds: switch to macros in regmap_update_bits() calls to apply 0xff mask
-  since regmap writes may cause unwanted writing.
+On Mon, Dec 14, 2026 at 02:49:01PM +0000, Charles Keepax wrote:
+> On Thu, Dec 10, 2026 at 03:56:27PM +0200, Laurentiu Mihalcea wrote:
+> > From: Laurentiu Mihalcea <laurentiu.mihalcea@nxp.com>
 
-Changes in v3:
-- leds part moved into a separate patchset
-- switched to dev_err_probe()
-- for loop moved out of if condition
+> > +config SND_SOC_WM8962_IRQ
+> > +	bool "GPIO interrupt support for WM8962"
+> > +	depends on SND_SOC_WM8962 && GPIOLIB
+> > +	select GPIOLIB_IRQCHIP
+> > +	help
+> > +	  Say yes to enable GPIO interrupt support for the WM8962 codec.
 
-Changes in v4:
-- all code consolidated in lm3533_bl_setup()
-- adjusted error messages
+> Apologies appreciate this is probably mostly my fault but I think
+> it's probably ok to not have an extra Kconfig here. I think the
+> other changes mean this is now basically a no-op if no one
+> requests an IRQ. And probably better to build a couple extra bits
+> in than have to worry about maintaining the driver with and
+> without the IRQ support.
 
-Changes in v5:
-- platform devices's dev passed to lm3533_bl_setup() for DT parsing
-- adjusted format specifier for led_strings[i]
----
- drivers/video/backlight/lm3533_bl.c | 46 +++++++++++++++++++++++++++--
- 1 file changed, 44 insertions(+), 2 deletions(-)
+Yes, that's probably sensible - I've already applied this based on your
+previous review, if someone could send a change to drop this that'd be
+good.  Not the end of the world if it stays.
 
-diff --git a/drivers/video/backlight/lm3533_bl.c b/drivers/video/backlight/lm3533_bl.c
-index fd6e7f4f1f61c..022424e89edca 100644
---- a/drivers/video/backlight/lm3533_bl.c
-+++ b/drivers/video/backlight/lm3533_bl.c
-@@ -7,6 +7,7 @@
-  * Author: Johan Hovold <jhovold@gmail.com>
-  */
- 
-+#include <linux/bits.h>
- #include <linux/module.h>
- #include <linux/init.h>
- #include <linux/platform_device.h>
-@@ -21,6 +22,7 @@
- #define LM3533_HVCTRLBANK_COUNT		2
- #define LM3533_BL_MAX_BRIGHTNESS	255
- 
-+#define LM3533_REG_OUTPUT_CONF1		0x10
- #define LM3533_REG_CTRLBANK_AB_BCONF	0x1a
- #define   CTRLBANK_AB_BCONF_ALS(n)	BIT(2 * (n))
- #define   CTRLBANK_AB_BCONF_MODE(n)	BIT(2 * (n) + 1)
-@@ -233,9 +235,13 @@ static const struct attribute_group *lm3533_bl_attribute_groups[] = {
- 	NULL,
- };
- 
--static int lm3533_bl_setup(struct lm3533_bl *bl)
-+static int lm3533_bl_setup(struct device *dev, struct lm3533_bl *bl)
- {
- 	int ctrlbank = lm3533_bl_get_ctrlbank_id(bl);
-+	u32 led_strings[LM3533_HVCTRLBANK_COUNT] = { };
-+	u32 output_cfg_val = 0;
-+	u32 output_cfg_mask = 0;
-+	int num_leds;
- 	int ret;
- 
- 	ret = regmap_assign_bits(bl->regmap, LM3533_REG_CTRLBANK_AB_BCONF,
-@@ -243,6 +249,42 @@ static int lm3533_bl_setup(struct lm3533_bl *bl)
- 	if (ret)
- 		return ret;
- 
-+	/*
-+	 * If led-sources property is not set then either this Control Bank uses
-+	 * its default HVLED or is not linked to any HVLED at all.
-+	 */
-+	num_leds = device_property_count_u32(dev, "led-sources");
-+	if (num_leds > LM3533_HVCTRLBANK_COUNT)
-+		return dev_err_probe(dev, -EINVAL,
-+				     "number of LED sources %d exceeds maximum %d\n",
-+				     num_leds, LM3533_HVCTRLBANK_COUNT);
-+
-+	if (num_leds < 0)
-+		num_leds = 0;
-+
-+	if (num_leds > 0) {
-+		ret = device_property_read_u32_array(dev, "led-sources", led_strings, num_leds);
-+		if (ret)
-+			return dev_err_probe(dev, ret, "failed to get led-sources\n");
-+	}
-+
-+	for (int i = 0; i < num_leds; i++) {
-+		if (led_strings[i] >= LM3533_HVCTRLBANK_COUNT)
-+			return dev_err_probe(dev, -EINVAL,
-+					     "HVLED index exceeds maximum 1: %u\n",
-+					     led_strings[i]);
-+
-+		output_cfg_val |= ctrlbank << led_strings[i];
-+		output_cfg_mask |= BIT(led_strings[i]);
-+	}
-+
-+	if (num_leds) {
-+		ret = regmap_update_bits(bl->regmap, LM3533_REG_OUTPUT_CONF1,
-+					 output_cfg_mask, output_cfg_val);
-+		if (ret)
-+			return ret;
-+	}
-+
- 	ret = lm3533_ctrlbank_set_max_current(&bl->cb, bl->max_current);
- 	if (ret)
- 		return ret;
-@@ -320,7 +362,7 @@ static int lm3533_bl_probe(struct platform_device *pdev)
- 
- 	device_property_read_u32(&pdev->dev, "ti,pwm-config-mask", &bl->pwm);
- 
--	ret = lm3533_bl_setup(bl);
-+	ret = lm3533_bl_setup(&pdev->dev, bl);
- 	if (ret)
- 		return ret;
- 
--- 
-2.53.0
+--7+1AuK6y6Gwz0+3r
+Content-Type: application/pgp-signature; name="signature.asc"
 
+-----BEGIN PGP SIGNATURE-----
+
+iQEzBAABCgAdFiEEreZoqmdXGLWf4p/qJNaLcl1Uh9AFAmsgBwIACgkQJNaLcl1U
+h9ArtAf/Xe4mmaadW6Ba23uJXRsdx3OVvuHOg+2eUEqxjbLt0LLpIrsnmzGe8pU3
+wTuMhxvNcBM8V4o/Z88f8+RjWQKAuwQpk6UCeWTybmiNQ/0tlrURJybLO2LsrZqH
+/h1bqh8t6jrIva3sXVQwSowe6mYUKCAp6f4qrCFEEGpFy+5S0APqfOp8oG+udIS8
+ZR5PzJF74F5IkHNakr8G0++AY59J+ztvzQBGNYBaDZkIUqwINwzwD0Q8iIZiEIHq
+b+VT2UhRuInjcYuftafg1+Crgja+3mLfrfnN+fdzy0ST5Ac2PaRXc6MmgEmxaipj
+xCdQ6tzxddlY0xrM17V9eukSFAhQKw==
+=r02s
+-----END PGP SIGNATURE-----
+
+--7+1AuK6y6Gwz0+3r--
