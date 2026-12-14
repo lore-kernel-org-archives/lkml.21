@@ -1,51 +1,58 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=114.242.206.163
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=156.147.51.102
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797217177;
-	b=Jm2/Jwjhlm97J8xYttL+j4OkIfWOJEPpclfumV/7uNZ+a5NJdGh3aKlyBDt6pxzx2IAH
-	 vpg8tnhv/l7MKjBoTU5acsJlcMDvNpAtzQ5KOgxL8Za/xOD9U1BNTuZyqMCPpTwUmpkrn
-	 G9Sq1aJ/AgB/fM+t6CmU7FCDXdzeAgpznZ7skWcUyZmjgvqeb7k0j5G07jah4Y8XlfC/F
-	 tBhBNGokHRjGXJN4XCFBw9yD9qKa4qHmb1VyumaCcHyJB26EoRVnxoCFgBAidtGUMZ7dK
-	 v0Ey9pRsTaOLsVkv+JOi4bU1MnMcv/TckygldblbN60VZmGhQPNBbiiSMoRoV+kCjhQ==
+	t=1797217211;
+	b=Oh4OBS62JOC0sBgVXHbOLZI/AxQVKac2hnKlSpMS29IJx7DxyJSTA/twWCM5xuaw94Qk
+	 f5XqZO0sDaEmDVTPyRotXOU9F2QajE1GbtD82uRatsQyl9jFgMT3w2eOHXq4PvDEeAFog
+	 pyXQ41LIYT2y3M9D8v/I06h4LcYnqHngfsxQX0Xw4/11A+iWEqnC2GB6MZQK6/mpbCKJB
+	 cTOdf4X9cIvCPc5cJLIBYMrF16k7X9OOQCgPoOag/0HtNtMAO/XRGTc1Go+FKOzvCE69A
+	 nLIU6+RHzGYyTwLlzg5qjbv+Itx8qwZOrZeGywawZ5mt90lS9oTw//Y83qV/GOsKQig==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797217177;
-	h=DMARC-Filter:Received:Received:Subject:To:Cc:References:From:
-	 Message-ID:Date:User-Agent:MIME-Version:In-Reply-To:Content-Type:
-	 Content-Language:Content-Transfer-Encoding:X-CM-TRANSID:
-	 X-CM-SenderInfo:X-Coremail-Antispam;
-	bh=Qh8NsKBXJzxWpXaJUYoB2ihcjmr+XGddx6yfIwEDR9M=;
-	b=Bg78jhSX6d6dgGuAtg0xpMgNKJ6BI8EaKt4O5yxfWxqtsVAJTHdbdWgPyKWaeG0jfkBr
-	 1NXvmlmlM++RM7MNpnt5i0+AlQ4vbIphq2nqnvPZ4R+ZRbMonTjb1Vb18bc1vf2/1JwA9
-	 F4kpWPo7Hs01QyXCZbtbHPJ2IVCAqSTFDSPY+6peeFPH0gi0p4rLEWahde1GvafonDnAg
-	 mwt/2dJhVs5JQAEIY0HkR0kIOIMstTATawvtiNEQJ5y2MtXM1EiOSd74Ha9mzMkQfM8UJ
-	 w5AfMwBReYEgZCRMlE5HXEzmOvo399Q6lr0v/QSZvD8mjEiNqKD+1NAaHgOfIPXOqOA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797217211;
+	h=DMARC-Filter:Received:X-Original-SENDERIP:X-Original-MAILFROM:From:
+	 To:Cc:Subject:Date:Message-Id:X-Mailer:In-Reply-To:References:
+	 MIME-Version:Content-Transfer-Encoding;
+	bh=hHa5UxWDbKnLwhakNkukfG/LyZOthioc8QuJXyNRt/w=;
+	b=u/yhS9HEcv13q64f/Bwd3I8J21/ypILwozK7qXV8zfjiDDw5V4pYL64jrxqi68kd9PSv
+	 Zn7JZUjYU/ontdvZbvN+PlpiAhf3j2xv1qG9pCFTJr/OtVrwx85L5CSSQLDVbrCnqyMpx
+	 IomM86XK/HNwcz+upaYxLTQasXDtLKSdJElTTXpmoLymr990zIXc5PkeSSAePPew4t6ns
+	 eFs95akb9SRgGm8MIY1UKff+nRlJH44FAmTVKRNGCjpgqlNrwLXOVrFnutQJeu5txytMc
+	 eTLFa/SthQxmcfbqB4b5bUPd7tDSPTdxGHpzTj3hocKAoTz4T/BUmHleeJV+Gjli3XQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=none header.from=loongson.cn;
-	spf=pass smtp.mailfrom=loongson.cn;
-	arc=none smtp.remote-ip=114.242.206.163
-Received: from mail.loongson.cn (mail.loongson.cn [114.242.206.163])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id A195B606A327;
-	Mon, 14 Dec 2026 02:59:36 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A195B606A327
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=loongson.cn
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=loongson.cn
-Received: from loongson.cn (unknown [10.20.42.62])
-	by gateway (Coremail) with SMTP id _____8AxX9OUWx9rskcoAA--.45569S3;
-	Mon, 14 Dec 2026 10:59:33 +0800 (CST)
-Received: from [127.0.0.1] (unknown [127.0.0.1])
-	by front1 (Coremail) with SMTP id qMiowJCxf8+RWx9r0pE8AA--.54827S2;
-	Mon, 14 Dec 2026 10:59:31 +0800 (CST)
-Subject: Re: [PATCH] LoongArch: KVM: Add a vCPU check block condition
-To: Xianglai Li <lixianglai@loongson.cn>, loongarch@lists.linux.dev,
- linux-kernel@vger.kernel.org, kvm@vger.kernel.org
-Cc: Tianrui Zhao <zhaotianrui@loongson.cn>,
- Huacai Chen <chenhuacai@kernel.org>, WANG Xuerui <kernel@xen0n.name>
-References: <20261210090206.3696467-1-lixianglai@loongson.cn>
- <20261210090206.3696467-2-lixianglai@loongson.cn>
-From: Bibo Mao <maobibo@loongson.cn>
-Message-ID: <1cb55503-3837-1291-f62a-1028b6d8ed7f@loongson.cn>
-Date: Mon, 14 Dec 2026 11:00:35 +0800
-User-Agent: Mozilla/5.0 (X11; Linux loongarch64; rv:68.0) Gecko/20100101
- Thunderbird/68.7.0
+	dmarc=pass header.from=lge.com;
+	spf=pass smtp.mailfrom=lge.com;
+	arc=none smtp.remote-ip=156.147.51.102
+Received: from lgeamrelo03.lge.com (lgeamrelo03.lge.com [156.147.51.102])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+	(No client certificate requested)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2DADD606A32E
+	for <linux-kernel@vger.kernel.org>; Mon, 14 Dec 2026 03:00:09 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2DADD606A32E
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=lge.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=lge.com
+Received: from unknown (HELO yjaykim-PowerEdge-T330.lge.net) (10.177.112.156)
+	by 156.147.51.102 with ESMTP; 14 Dec 2026 12:00:02 +0900
+X-Original-SENDERIP: 10.177.112.156
+X-Original-MAILFROM: youngjun.park@lge.com
+From: Youngjun Park <youngjun.park@lge.com>
+To: Andrew Morton <akpm@linux-foundation.org>,
+	linux-mm@kvack.org
+Cc: Youngjun Park <youngjun.park@lge.com>,
+	Johannes Weiner <hannes@cmpxchg.org>,
+	Chris Li <chrisl@kernel.org>,
+	Kairui Song <kasong@tencent.com>,
+	Nhat Pham <nphamcs@gmail.com>,
+	Baoquan He <baoquan.he@linux.dev>,
+	Barry Song <baohua@kernel.org>,
+	Shakeel Butt <shakeel.butt@linux.dev>,
+	Yosry Ahmed <yosry.ahmed@linux.dev>,
+	Lian Wang <lianux.mm@gmail.com>,
+	linux-kernel@vger.kernel.org
+Subject: [PATCH v13 1/2] mm: swap: skip swap devices above the memcg max swap priority
+Date: Mon, 14 Dec 2026 11:59:55 +0900
+Message-Id: <20261214025956.3098618-2-youngjun.park@lge.com>
+X-Mailer: git-send-email 2.34.1
+In-Reply-To: <20261214025956.3098618-1-youngjun.park@lge.com>
+References: <20261214025956.3098618-1-youngjun.park@lge.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -55,77 +62,152 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-In-Reply-To: <20261210090206.3696467-2-lixianglai@loongson.cn>
-Content-Type: text/plain; charset=utf-8; format=flowed
-Content-Language: en-US
 Content-Transfer-Encoding: 8bit
-X-CM-TRANSID:qMiowJCxf8+RWx9r0pE8AA--.54827S2
-X-CM-SenderInfo: xpdruxter6z05rqj20fqof0/
-X-Coremail-Antispam: 1Uk129KBj93XoW7AF47uF17ur4fur4rGrW5CFX_yoW8ArW7pF
-	WkC3Z09r4rKry7GwnFqw1q9Fs0v3ykGF1fuFZ2y34Fkr1qqr1Fqr40grZFqFy5G34rta1I
-	vFs5K3WY9a1UA3cCm3ZEXasCq-sJn29KB7ZKAUJUUUUr529EdanIXcx71UUUUU7KY7ZEXa
-	sCq-sGcSsGvfJ3Ic02F40EFcxC0VAKzVAqx4xG6I80ebIjqfuFe4nvWSU5nxnvy29KBjDU
-	0xBIdaVrnRJUUUB0b4IE77IF4wAFF20E14v26r1j6r4UM7CY07I20VC2zVCF04k26cxKx2
-	IYs7xG6rWj6s0DM7CIcVAFz4kK6r1j6r18M28lY4IEw2IIxxk0rwA2F7IY1VAKz4vEj48v
-	e4kI8wA2z4x0Y4vE2Ix0cI8IcVAFwI0_Gr0_Xr1l84ACjcxK6xIIjxv20xvEc7CjxVAFwI
-	0_Gr0_Cr1l84ACjcxK6I8E87Iv67AKxVW8JVWxJwA2z4x0Y4vEx4A2jsIEc7CjxVAFwI0_
-	Gr0_Gr1UM2kKe7AKxVWUXVWUAwAS0I0E0xvYzxvE52x082IY62kv0487Mc804VCY07AIYI
-	kI8VC2zVCFFI0UMc02F40EFcxC0VAKzVAqx4xG6I80ewAv7VC0I7IYx2IY67AKxVWUXVWU
-	AwAv7VC2z280aVAFwI0_Gr0_Cr1lOx8S6xCaFVCjc4AY6r1j6r4UM4x0Y48IcVAKI48JMx
-	k0xIA0c2IEe2xFo4CEbIxvr21l42xK82IYc2Ij64vIr41l4I8I3I0E4IkC6x0Yz7v_Jr0_
-	Gr1l4IxYO2xFxVAFwI0_Jw0_GFylx2IqxVAqx4xG67AKxVWUJVWUGwC20s026x8GjcxK67
-	AKxVWUGVWUWwC2zVAF1VAY17CE14v26r126r1DMIIYrxkI7VAKI48JMIIF0xvE2Ix0cI8I
-	cVAFwI0_Jr0_JF4lIxAIcVC0I7IYx2IY6xkF7I0E14v26r1j6r4UMIIF0xvE42xK8VAvwI
-	8IcIk0rVWUJVWUCwCI42IY6I8E87Iv67AKxVW8JVWxJwCI42IY6I8E87Iv6xkF7I0E14v2
-	6r4j6r4UJbIYCTnIWIevJa73UjIFyTuYvjxU2L05UUUUU
 
-Does this patch need to be backport to stable version?
-If it need, maybe Cc: stable@vger.kernel.org need be added.
+To allow per-cgroup swap device selection, make the allocation paths
+skip swap devices above a per-memcg maximum priority. The per-CPU cached
+cluster is shared by all memcgs, so the fast path uses it only if its
+device is within the limit.
 
-Regards
-Bibo Mao
+If no device within the limit has space, a large folio fails with
+-ENOMEM instead of -E2BIG, as splitting it would not help.
 
-On 2026/12/10 下午5:02, Xianglai Li wrote:
-> When a vCPU still has unhandled interrupts, it should not enter the block
-> state. The following describes an abnormal case fixed by this patch:
-> 
-> When an IPI interrupt is asserted, the vCPU should not enter the idle state
-> otherwise, the secondary core will fail to start.
-> 
-> Signed-off-by: Xianglai Li <lixianglai@loongson.cn>
-> ---
-> Cc: Tianrui Zhao <zhaotianrui@loongson.cn>
-> Cc: Bibo Mao <maobibo@loongson.cn>
-> Cc: Huacai Chen <chenhuacai@kernel.org>
-> Cc: WANG Xuerui <kernel@xen0n.name>
-> 
->   arch/loongarch/kvm/vcpu.c | 12 ++++++++++--
->   1 file changed, 10 insertions(+), 2 deletions(-)
-> 
-> diff --git a/arch/loongarch/kvm/vcpu.c b/arch/loongarch/kvm/vcpu.c
-> index 76afd386abd2..ab48ec22b3af 100644
-> --- a/arch/loongarch/kvm/vcpu.c
-> +++ b/arch/loongarch/kvm/vcpu.c
-> @@ -373,10 +373,18 @@ static int kvm_handle_exit(struct kvm_run *run, struct kvm_vcpu *vcpu)
->   	return RESUME_GUEST;
->   }
->   
-> +static inline bool kvm_vcpu_has_pending_interrupts(struct kvm_vcpu *vcpu)
-> +{
-> +	unsigned long estat = kvm_read_hw_gcsr(LOONGARCH_CSR_ESTAT);
-> +
-> +	estat &= CSR_ESTAT_IS;
-> +	return !!vcpu->arch.irq_pending || !!estat;
-> +}
-> +
->   int kvm_arch_vcpu_runnable(struct kvm_vcpu *vcpu)
->   {
-> -	return !!(vcpu->arch.irq_pending) &&
-> -		vcpu->arch.mp_state.mp_state == KVM_MP_STATE_RUNNABLE;
-> +	return kvm_vcpu_has_pending_interrupts(vcpu) &&
-> +		(vcpu->arch.mp_state.mp_state == KVM_MP_STATE_RUNNABLE);
->   }
->   
->   bool kvm_arch_vcpu_in_kernel(struct kvm_vcpu *vcpu)
-> 
+No limit can be set yet, so there is no functional change. The next
+patch adds the interface to set it.
+
+Signed-off-by: Youngjun Park <youngjun.park@lge.com>
+---
+ mm/swapfile.c | 48 ++++++++++++++++++++++++++++++++++++++++--------
+ 1 file changed, 40 insertions(+), 8 deletions(-)
+
+diff --git a/mm/swapfile.c b/mm/swapfile.c
+index bad1e45878cc..2f5674324b68 100644
+--- a/mm/swapfile.c
++++ b/mm/swapfile.c
+@@ -1427,11 +1427,19 @@ static bool get_swap_device_info(struct swap_info_struct *si)
+ 	return true;
+ }
+ 
++/* SWAP_PRIO_MAX, the highest swap priority, means no limit. */
++#define SWAP_PRIO_MAX	SHRT_MAX
++
++static inline short folio_max_swap_prio(struct folio *folio)
++{
++	return SWAP_PRIO_MAX;
++}
++
+ /*
+  * Fast path try to get swap entries with specified order from current
+  * CPU's swap entry pool (a cluster).
+  */
+-static bool swap_alloc_fast(struct folio *folio)
++static bool swap_alloc_fast(struct folio *folio, short max_prio)
+ {
+ 	unsigned int order = folio_order(folio);
+ 	struct swap_cluster_info *ci;
+@@ -1441,10 +1449,11 @@ static bool swap_alloc_fast(struct folio *folio)
+ 	/*
+ 	 * Once allocated, swap_info_struct will never be completely freed,
+ 	 * so checking it's liveness by get_swap_device_info is enough.
++	 * The cluster is shared by all memcgs, so check the limit as well.
+ 	 */
+ 	si = this_cpu_read(percpu_swap_cluster.si[order]);
+ 	offset = this_cpu_read(percpu_swap_cluster.offset[order]);
+-	if (!si || !offset || !get_swap_device_info(si))
++	if (!si || !offset || si->prio > max_prio || !get_swap_device_info(si))
+ 		return false;
+ 
+ 	ci = swap_cluster_lock(si, offset);
+@@ -1461,13 +1470,15 @@ static bool swap_alloc_fast(struct folio *folio)
+ }
+ 
+ /* Rotate the device and switch to a new cluster */
+-static void swap_alloc_slow(struct folio *folio)
++static void swap_alloc_slow(struct folio *folio, short max_prio)
+ {
+ 	struct swap_info_struct *si, *next;
+ 
+ 	spin_lock(&swap_avail_lock);
+ start_over:
+ 	plist_for_each_entry_safe(si, next, &swap_avail_head, avail_list) {
++		if (si->prio > max_prio)
++			continue;
+ 		/* Rotate the device and switch to a new cluster */
+ 		plist_requeue(&si->avail_list, &swap_avail_head);
+ 		spin_unlock(&swap_avail_lock);
+@@ -1497,11 +1508,28 @@ static void swap_alloc_slow(struct folio *folio)
+ 	spin_unlock(&swap_avail_lock);
+ }
+ 
++static bool swap_avail_within(short max_prio)
++{
++	struct swap_info_struct *si;
++	bool ret = false;
++
++	spin_lock(&swap_avail_lock);
++	if (!plist_head_empty(&swap_avail_head)) {
++		/* The last device has the lowest priority */
++		si = plist_last_entry(&swap_avail_head, struct swap_info_struct,
++				      avail_list);
++		ret = si->prio <= max_prio;
++	}
++	spin_unlock(&swap_avail_lock);
++
++	return ret;
++}
++
+ /*
+  * Discard pending clusters in a synchronized way when under high pressure.
+  * Return: true if any cluster is discarded.
+  */
+-static bool swap_sync_discard(void)
++static bool swap_sync_discard(short max_prio)
+ {
+ 	bool ret = false;
+ 	struct swap_info_struct *si, *next;
+@@ -1509,7 +1537,7 @@ static bool swap_sync_discard(void)
+ 	spin_lock(&swap_lock);
+ start_over:
+ 	plist_for_each_entry_safe(si, next, &swap_active_head, list) {
+-		if (!(si->flags & SWP_PAGE_DISCARD))
++		if (!(si->flags & SWP_PAGE_DISCARD) || si->prio > max_prio)
+ 			continue;
+ 		spin_unlock(&swap_lock);
+ 		if (get_swap_device_info(si)) {
+@@ -1807,6 +1835,7 @@ int folio_alloc_swap(struct folio *folio)
+ {
+ 	unsigned int order = folio_order(folio);
+ 	unsigned int size = 1 << order;
++	short max_prio = folio_max_swap_prio(folio);
+ 
+ 	VM_BUG_ON_FOLIO(!folio_test_locked(folio), folio);
+ 	VM_BUG_ON_FOLIO(!folio_test_uptodate(folio), folio);
+@@ -1831,12 +1860,12 @@ int folio_alloc_swap(struct folio *folio)
+ 
+ again:
+ 	local_lock(&percpu_swap_cluster.lock);
+-	if (!swap_alloc_fast(folio))
+-		swap_alloc_slow(folio);
++	if (!swap_alloc_fast(folio, max_prio))
++		swap_alloc_slow(folio, max_prio);
+ 	local_unlock(&percpu_swap_cluster.lock);
+ 
+ 	if (!order && unlikely(!folio_test_swapcache(folio))) {
+-		if (swap_sync_discard())
++		if (swap_sync_discard(max_prio))
+ 			goto again;
+ 	}
+ 
+@@ -1856,6 +1885,9 @@ int folio_alloc_swap(struct folio *folio)
+ 		return -ENOSPC;
+ 	if (mem_cgroup_get_folio_swap_margin(folio) <= 0)
+ 		return -ENOMEM;
++	/* Splitting does not help if no device within the limit has space */
++	if (order && max_prio != SWAP_PRIO_MAX && !swap_avail_within(max_prio))
++		return -ENOMEM;
+ 
+ 	return order ? -E2BIG : -ENOMEM;
+ }
+-- 
+2.48.1
 
