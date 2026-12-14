@@ -1,54 +1,53 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=162.243.164.118
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797231710;
-	b=zuOShSy83QnjNU6rPsdtN4snDzzPmL34jFZXHc+5Jmi5jziL/B6tyx2ijrqgFecGOt68
-	 shefmy8TkSf0ArUy6Q9H0Ma45ieAZBOES690BfH95Ie4dmSgPMFhPLD/WBydnRlyMHGik
-	 naeym6o0nu0CALawNqjLxo7U/Wfg1B3kvDP0bdd2QkEy2QdOdrir3kStP2A2dSwehzwMl
-	 BdV2LjEjkIHxIZMgH1qV8v8yknB1oWZuxgKHftR9g2fXRmIcyzqF1+w85yeOSPZq9vmDn
-	 6sUozm67F7A/qwSlrkU8M4CTFxYoIkdJxmYUfWc3JD3kZxnK0ORiza0WytOVW68790Q==
+	t=1797231716;
+	b=KCbgyfIzcoupSwll1+gcBUieR5UnX7lG7iA3ifqfuCjQgl4DZ/GXYqDtqw4P032JJpSW
+	 hSAjo/tyiyW3CUOQ44SnGUU66Q/TyaP52wtxn2/Wvrh2KUMp0WEVDm/HYDWmF7671pzu8
+	 HeanUhRjvjxru84aL/+MZnteo37K025cOFzOHWtljgcvXr2gDOxYAU4sOGx/srPfZ49hK
+	 2ohy8eIfXhx30g6rywnuutfg6pdttUjEKQ1HZHEMjiT1tlARif9gRLnmW9smZbBukGcGE
+	 PzGC+AtycFw0TlEZDAtU4wNGl2+IqCA2t+91LveVlK/G+HuqvGsz2L2qvN1Tz8iRc8A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797231710;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797231716;
 	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
 	 Message-Id:X-Mailer:MIME-Version:Content-Transfer-Encoding:
 	 X-CM-TRANSID:X-Coremail-Antispam:X-CM-SenderInfo;
-	bh=Ruvt835GXZFebhWunEMcIs6w4+qkOBujkXBK+B2x1NI=;
-	b=O3lxz6UECWG/qhVHWOaWaWkhzdGGNRi1dylb9OHx2IZCmdFxuzaNPSGSyyesLxzBcbZm
-	 jaLVadb82hdp4tWN7sS8uLazZyK45OgDkpAXpma9fCHubtn7+m54hcwVCAZQLthVIpT/Z
-	 8cqXfi+voX5mzjOvEcDhvE7RD9fWl7bsrrrquMevyqO+tFF3jszgG0ZEeWR2TLRTl3Ti2
-	 SJlpwLKqGJURHbwz9lt4oCj6BHtw9i2zXw5zVZqRtxBuwUoeepQSVtWqezz+oUKgmj9bJ
-	 0jvcx9pXEQgHI5af1eJZjNSgV7VrU4dQNreDlBlzrKEmIU3M/oSmGiqiO+SXpL3KtHA==
+	bh=WWUXplV4ij71PlVA77B8UwVCqsPC0oANiuZyCRNSsl0=;
+	b=YOHEb9ErkCY6TEFiyuGAD7puTguUSb3yx+d9pCVfz4xBjZPB2G+83iKCCGXPfx327CIv
+	 0Q6FWtcFDp6ZH+KD6hlmNMHwUvBOd0VXQz438+18+ca3eFHo6Ql4HMaJoOfD7GnR9qxef
+	 TtYNpxYLeZL/PBw42a3JHEB6TKrdoA7pXI94Pr72tr2iW+lVoT2qFyzV8rS20S+TprSx/
+	 +Ifk83Ip72QTUy583uK8gIMTVx2Mc7yhFhgsVusDZOKiGJvfgAADyCSuCYrIv3tPR5wEU
+	 xdK+2VLDaoGmRkMR33nSD3rFqd7xELBhgPRRJiGLDBFBIMcFqH0Nl8EjIbXFMTlgwVQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=stu.xidian.edu.cn;
 	spf=pass smtp.mailfrom=stu.xidian.edu.cn;
 	arc=none smtp.remote-ip=162.243.164.118
 Received: from zg8tmtyylji0my4xnjqumte4.icoremail.net (zg8tmtyylji0my4xnjqumte4.icoremail.net [162.243.164.118])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id EBFC9606A327;
-	Mon, 14 Dec 2026 07:01:46 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org EBFC9606A327
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 52BC1606A330;
+	Mon, 14 Dec 2026 07:01:55 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 52BC1606A330
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=stu.xidian.edu.cn
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=stu.xidian.edu.cn
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
 	d=stu.xidian.edu.cn; s=dkim; h=Received:From:To:Cc:Subject:Date:
-	Message-Id:MIME-Version:Content-Transfer-Encoding; bh=Ruvt835GXZ
-	FebhWunEMcIs6w4+qkOBujkXBK+B2x1NI=; b=YpvcS/MKW6Ne/uiO5uafl+vh4g
-	7KcFjeHRlF4DO+2svHnRmUewgrIGUV5N7Pwq3drDFDSToWPsDnyj0SLEgYqqEQef
-	IhIxRYZSxTEc+Qm7W+xgdfWEtpC81rYnV4e992+13QNk6tZX6qwxUMJSXGeHu+Xa
-	fdVKGJZF5A3qYGzzY=
+	Message-Id:MIME-Version:Content-Transfer-Encoding; bh=WWUXplV4ij
+	71PlVA77B8UwVCqsPC0oANiuZyCRNSsl0=; b=JQKhhD2pSBHynhrNSCZjPjxRYQ
+	927q1fuXo4udD5ALNAqe75xs3Qc+6i1/bCuGWkQUC//eUIEyBpqWE+9wZ0GvtcMB
+	b4ag1lrBq4/YihFbM2mlb6hRS3lPvWDtlYPTF5yF36hsdt0NbrHEbfhdd5zLAQ4/
+	95jpLTg5XSUF1937U=
 Received: from q.localdomain (unknown [113.200.174.117])
-	by hzbj-edu-front-3.icoremail.net (Coremail) with UTF8SMTPA id BbQMCkDmCZBDlB9rrUA+AA--.47837S2;
-	Mon, 14 Dec 2026 15:01:38 +0800 (CST)
+	by hzbj-edu-front-3.icoremail.net (Coremail) with UTF8SMTPA id BbQMCkDmCZBDlB9rrUA+AA--.47837S3;
+	Mon, 14 Dec 2026 15:01:44 +0800 (CST)
 From: Shuo Qin <23159100078@stu.xidian.edu.cn>
-To: Mauro Carvalho Chehab <mchehab@kernel.org>
-Cc: Manu Abraham <abraham.manu@gmail.com>,
-	linux-media@vger.kernel.org,
-	stable@vger.kernel.org,
+To: "James E . J . Bottomley" <James.Bottomley@HansenPartnership.com>,
+	"Martin K . Petersen" <mkp@kernel.org>
+Cc: linux-scsi@vger.kernel.org,
 	linux-kernel@vger.kernel.org,
 	Bin Yu <byu@xidian.edu.cn>,
 	Cheng Wen <wencheng@xidian.edu.cn>,
 	XinCheng Wang <26031212453@stu.xidian.edu.cn>
-Subject: [PATCH] media: mantis: Keep and detach the Hopper frontend correctly
-Date: Mon, 14 Dec 2026 15:01:18 +0800
-Message-Id: <20261214070122.51492-1-23159100078@stu.xidian.edu.cn>
+Subject: [PATCH] scsi: mvsas: Only unmap memory resources for the extra BAR
+Date: Mon, 14 Dec 2026 15:01:19 +0800
+Message-Id: <20261214070122.51492-2-23159100078@stu.xidian.edu.cn>
 X-Mailer: git-send-email 2.34.1
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
@@ -60,73 +59,72 @@ List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-X-CM-TRANSID:BbQMCkDmCZBDlB9rrUA+AA--.47837S2
-X-Coremail-Antispam: 1UD129KBjvJXoW7uF4kCry8JFyDAFyxAr4UCFg_yoW8tw1DpF
-	Z8uryayay8tw4DWw4DAw4xWFn0y3Z3WF90k3WxC398Zrn5Jay7ur1Yqw1jq34DKFW8Za4S
-	vas8try3A3yqyF7anT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
-	9KBjDU0xBIdaVrnRJUUU9C14x267AKxVW8JVW5JwAFc2x0x2IEx4CE42xK8VAvwI8IcIk0
-	rVWrJVCq3wAFIxvE14AKwVWUJVWUGwA2ocxC64kIII0Yj41l84x0c7CEw4AK67xGY2AK02
-	1l84ACjcxK6xIIjxv20xvE14v26r1I6r4UM28EF7xvwVC0I7IYx2IY6xkF7I0E14v26r4j
-	6F4UM28EF7xvwVC2z280aVAFwI0_Gr1j6F4UJwA2z4x0Y4vEx4A2jsIEc7CjxVAFwI0_Gr
-	1j6F4UJwAac4AC62xK8xCEY4vEwIxC4wAS0I0E0xvYzxvE52x082IY62kv0487Mc02F40E
-	FcxC0VAKzVAqx4xG6I80ewAv7VC0I7IYx2IY67AKxVWUJVWUGwAv7VC2z280aVAFwI0_Jr
-	0_Gr1lOx8S6xCaFVCjc4AY6r1j6r4UM4x0Y48IcxkI7VAKI48JM4x0x7Aq67IIx4CEVc8v
-	x2IErcIFxwCY1x0262kKe7AKxVWUAVWUtwCY02Avz4vE14v_GF4l42xK82IYc2Ij64vIr4
-	1l4I8I3I0E4IkC6x0Yz7v_Jr0_Gr1lx2IqxVAqx4xG67AKxVWUJVWUGwC20s026x8GjcxK
-	67AKxVWUGVWUWwC2zVAF1VAY17CE14v26r1q6r43MIIYrxkI7VAKI48JMIIF0xvE2Ix0cI
-	8IcVAFwI0_Jr0_JF4lIxAIcVC0I7IYx2IY6xkF7I0E14v26r1j6r4UMIIF0xvE42xK8VAv
-	wI8IcIk0rVWUJVWUCwCI42IY6I8E87Iv67AKxVWUJVW8JwCI42IY6I8E87Iv6xkF7I0E14
-	v26r1j6r4UYxBIdaVFxhVjvjDU0xZFpf9x0JUD9NsUUUUU=
-X-CM-SenderInfo: ystrkmqrqqiluy6v33wo0lvxldqovvfxof0/1tbiAQUFCWsdXoAAiAACsq
+X-CM-TRANSID:BbQMCkDmCZBDlB9rrUA+AA--.47837S3
+X-Coremail-Antispam: 1UD129KBjvJXoW7CF1fZw15uFWkXr1ktryftFb_yoW8uryxpF
+	WfWa4UCrZrtFyqgw4DGa4jgF15Ka4vkrZ0kFWfu3sxZFnrZFy2yr1xKFWDAas0yw1ktr15
+	tFn8tFyUuFWUta7anT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
+	9KBjDU0xBIdaVrnRJUUUmC14x267AKxVW5JVWrJwAFc2x0x2IEx4CE42xK8VAvwI8IcIk0
+	rVWrJVCq3wAFIxvE14AKwVWUJVWUGwA2048vs2IY020E87I2jVAFwI0_Jr4l82xGYIkIc2
+	x26xkF7I0E14v26r1I6r4UM28lY4IEw2IIxxk0rwA2F7IY1VAKz4vEj48ve4kI8wA2z4x0
+	Y4vE2Ix0cI8IcVAFwI0_JFI_Gr1l84ACjcxK6xIIjxv20xvEc7CjxVAFwI0_Gr0_Cr1l84
+	ACjcxK6I8E87Iv67AKxVW8Jr0_Cr1UM28EF7xvwVC2z280aVCY1x0267AKxVW8Jr0_Cr1U
+	M2vYz4IE04k24VAvwVAKI4IrM2AIxVAIcxkEcVAq07x20xvEncxIr21l5I8CrVACY4xI64
+	kE6c02F40Ex7xfMcIj6xIIjxv20xvE14v26r1j6r18McIj6I8E87Iv67AKxVWUJVW8JwAm
+	72CE4IkC6x0Yz7v_Jr0_Gr1lF7xvr2IYc2Ij64vIr41lF7I21c0EjII2zVCS5cI20VAGYx
+	C7MxkF7I0En4kS14v26r126r1DMxkIecxEwVAFwVW8CwCF04k20xvY0x0EwIxGrwCFx2Iq
+	xVCFs4IE7xkEbVWUJVW8JwC20s026c02F40E14v26r1j6r18MI8I3I0E7480Y4vE14v26r
+	106r1rMI8E67AF67kF1VAFwI0_JF0_Jw1lIxkGc2Ij64vIr41lIxAIcVC0I7IYx2IY67AK
+	xVWUJVWUCwCI42IY6xIIjxv20xvEc7CjxVAFwI0_Gr0_Cr1lIxAIcVCF04k26cxKx2IYs7
+	xG6r1j6r1xMIIF0xvEx4A2jsIE14v26r1j6r4UMIIF0xvEx4A2jsIEc7CjxVAFwI0_Gr0_
+	Gr1UYxBIdaVFxhVjvjDU0xZFpf9x0JUIJPiUUUUU=
+X-CM-SenderInfo: ystrkmqrqqiluy6v33wo0lvxldqovvfxof0/1tbiAQUFCWsdXoAAiAADsr
 
-vp3028_frontend_init() only stores the attached frontend in a local
-argument. mantis_dvb_init() then sees a NULL pointer, returns -ENOMEM
-and loses the allocation.
+mvs_ioremap() maps a memory resource for regs_ex, but stores the raw port
+address when the extra BAR is an I/O resource. The 64xx removal path
+unconditionally passes that address to iounmap(), which warns about the
+invalid mapping. The main-BAR validation failure path has the same issue.
 
-Save the pointer in mantis->fe. If frontend registration fails, let
-dvb_frontend_detach() release the frontend and any DVB core state
-instead of calling the demodulator's release method directly. Clear
-the pointer so that the common error path skips unregistration.
+Only unmap regs_ex when the extra BAR is a memory resource. Keep the
+existing port access convention and the 94xx offset aliases unchanged.
 
-Fixes: b3b961448f70 ("V4L/DVB (13795): [Mantis/Hopper] Code overhaul, add Hopper devices into the PCI ID list")
-Cc: stable@vger.kernel.org
 Co-developed-by: Bin Yu <byu@xidian.edu.cn>
 Signed-off-by: Bin Yu <byu@xidian.edu.cn>
 Co-developed-by: Cheng Wen <wencheng@xidian.edu.cn>
 Signed-off-by: Cheng Wen <wencheng@xidian.edu.cn>
 Signed-off-by: Shuo Qin <23159100078@stu.xidian.edu.cn>
 ---
- drivers/media/pci/mantis/hopper_vp3028.c | 1 +
- drivers/media/pci/mantis/mantis_dvb.c    | 4 +---
- 2 files changed, 2 insertions(+), 3 deletions(-)
+ drivers/scsi/mvsas/mv_64xx.c | 3 ++-
+ drivers/scsi/mvsas/mv_init.c | 3 ++-
+ 2 files changed, 4 insertions(+), 2 deletions(-)
 
-diff --git a/drivers/media/pci/mantis/hopper_vp3028.c b/drivers/media/pci/mantis/hopper_vp3028.c
-index ce1e8737b14b523472e305881db8a1c1681ce9ae..d24d3cf9543154c5f507a08fd5ce4b2d1ee51599 100644
---- a/drivers/media/pci/mantis/hopper_vp3028.c
-+++ b/drivers/media/pci/mantis/hopper_vp3028.c
-@@ -46,6 +46,7 @@ static int vp3028_frontend_init(struct mantis_pci *mantis, struct dvb_frontend *
- 		msleep(250);
- 		dprintk(MANTIS_ERROR, 1, "Probing for 10353 (DVB-T)");
- 		fe = dvb_attach(zl10353_attach, &hopper_vp3028_config, adapter);
-+		mantis->fe = fe;
+diff --git a/drivers/scsi/mvsas/mv_64xx.c b/drivers/scsi/mvsas/mv_64xx.c
+index 1f2b61de8c6326624fda0e4bdded4f77f5c4ae0b..b382568c43822ad8576589dbefda5921ab465b4f 100644
+--- a/drivers/scsi/mvsas/mv_64xx.c
++++ b/drivers/scsi/mvsas/mv_64xx.c
+@@ -414,7 +414,8 @@ static int mvs_64xx_ioremap(struct mvs_info *mvi)
+ static void mvs_64xx_iounmap(struct mvs_info *mvi)
+ {
+ 	mvs_iounmap(mvi->regs);
+-	mvs_iounmap(mvi->regs_ex);
++	if (pci_resource_flags(mvi->pdev, 2) & IORESOURCE_MEM)
++		mvs_iounmap(mvi->regs_ex);
+ }
  
- 		if (!fe)
- 			return -1;
-diff --git a/drivers/media/pci/mantis/mantis_dvb.c b/drivers/media/pci/mantis/mantis_dvb.c
-index 398e32f4469204e24517264d8274196d3add13ed..599f7837abdc6faf825995599a30f5435ab28d9c 100644
---- a/drivers/media/pci/mantis/mantis_dvb.c
-+++ b/drivers/media/pci/mantis/mantis_dvb.c
-@@ -222,9 +222,7 @@ int mantis_dvb_init(struct mantis_pci *mantis)
- 			if (result) {
- 				dprintk(MANTIS_ERROR, 1, "ERROR: Frontend registration failed");
- 
--				if (mantis->fe->ops.release)
--					mantis->fe->ops.release(mantis->fe);
--
-+				dvb_frontend_detach(mantis->fe);
- 				mantis->fe = NULL;
- 				goto err5;
- 			}
+ static void mvs_64xx_interrupt_enable(struct mvs_info *mvi)
+diff --git a/drivers/scsi/mvsas/mv_init.c b/drivers/scsi/mvsas/mv_init.c
+index 5abc17a2e26109d2f0a5be17fe28259198ffc2f0..e015e8aa4a5bff07fcd4ca1eafe1a9b25d0621f4 100644
+--- a/drivers/scsi/mvsas/mv_init.c
++++ b/drivers/scsi/mvsas/mv_init.c
+@@ -299,7 +299,8 @@ int mvs_ioremap(struct mvs_info *mvi, int bar, int bar_ex)
+ 	res_start = pci_resource_start(pdev, bar);
+ 	res_len = pci_resource_len(pdev, bar);
+ 	if (!res_start || !res_len) {
+-		iounmap(mvi->regs_ex);
++		if (res_flag_ex & IORESOURCE_MEM)
++			iounmap(mvi->regs_ex);
+ 		mvi->regs_ex = NULL;
+ 		goto err_out;
+ 	}
 -- 
 2.34.1
 
