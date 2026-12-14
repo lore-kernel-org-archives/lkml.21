@@ -1,99 +1,57 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=136.175.108.94
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=216.40.44.15
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797277465;
-	b=MEHs3qWogDJhfgTAsFwDOBo07Swsi1R4ChyHqsqCXk9rUVx19Ex+7zpXOhe1RvtfQv6X
-	 oIwMQtvFwZ++gNosrrpVyzjDfYx4ZLX9CX6E699PtuWotf43mGU7pXSLnEFG6AGrfI3MT
-	 qcK5PcvRvpxoXbDNLejoU+AA1uDR96figFJGXNAfZUlmCSmLnHgGasyB8WasSGqoyIXtO
-	 hx/LGQOmJbx8YEZCV3D1ey1/6fhnrSF9gKM4PayHnFVuSu5vEb02/yeHORWgH/17n/Hdi
-	 ljkOf38NsZIYH/BJuazVtOLn8DsvwYYHhy4QF+38bZXrCKqrZeOnfSPNLLax1TeYwSg==
+	t=1797277705;
+	b=Zp1QeGQjp7poKRYqe7gy+dcNFAt/Lm2QOEC2I62klBmeIcydUX47XUpZFSiyHy6cgPg3
+	 SXl3F3EAyu/ScvgaQ4R/MZLPMELgd3SrXKOmf2rH50r6+r/hR+L3FBC2EoLoo9kwPqEf+
+	 9grpugGEfujNHIN7A4jI/UISsyfIuppov34Zw60KWurVzX53jSynlNqDUsVfPd0hnlEtw
+	 ukfshC3zsnKIIUx6r5BlBOpFBq8ozkH3f2G9TfwpXcoA4Aal9DwFfen8LSWuz5hbaXNnA
+	 iClkj3ylHWF5y8RGvEtepuIs8QSYQaAen1sZRGnIc1AAi4mM7TbWwMdKZ2Ezr1Klc7w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797277465;
-	h=DMARC-Filter:Received:X-Zone-Loop:X-Originating-IP:DKIM-Signature:
-	 Date:From:To:Cc:Subject:Message-ID:References:MIME-Version:
-	 Content-Type:Content-Disposition:Content-Transfer-Encoding:
-	 In-Reply-To:X-Authenticated-Id;
-	bh=Tjok6xUzvWqBrwfP11MTtqsSACXjwv8djo0YXA+DkWQ=;
-	b=2glnmIqLons1f+cXj4MReq3r+eQSHa0FvG5u2YoNVT5cyAjY7jTwHoZ7fPxE71U61kWM
-	 YczYobwWE/SMvjGRUJt5SinwaCEGMYtBLY8GDXHrVzBzHjJGnoQfmhUQRMVk3tPYOQANW
-	 MMZaabSGfje7+ctpR8p6LZgKyYYI5KRO6Cqlfz8Y53bmYEQ30fstAHXfPkTWfUEez4dPQ
-	 tmc0ogaW1Fu9WZCdqW2upGLL60H3GjgCmUXegIUXV015ha8nYG8uoC4T74VLxhzl4o0Yc
-	 blLsC+mujGsB9QCVc94DxcdDeYLz2FT6aMR0REolx2kwOVgFjakqfJG8AMK5GLsvr5Q==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797277705;
+	h=DMARC-Filter:Received:Received:Date:From:To:Cc:Subject:Message-ID:
+	 In-Reply-To:References:X-Mailer:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding:X-Rspamd-Queue-Id:X-Stat-Signature:
+	 X-Spam-Status:X-Rspamd-Server:X-Session-Marker:X-Session-ID:
+	 DKIM-Signature:X-HE-Tag:X-HE-Meta;
+	bh=mcuSqmIW9SN1toaUoehCun+f8YkKX2J0YzjBdUv77jU=;
+	b=Fc2oELe3AMXPUTu1Q9WVBp5pfKCEgasOvRiVVSp72+7Fxt9HzsQaVrflFRPhQdAlQ7aI
+	 jzfXumjjtum0NxM4B5dPO8OOsCj/ZodIWrxIZAtUVcaCxCvt1jqnk+k12zKs5UDmnQs8V
+	 xNxGiFtbngLkvznlokp2XywI5xAM1dYCpohYN4sHwGyZTi7++yoIgoQvQ9sZrc7MSXFc8
+	 dvD6n5AddUoqVdtUwVnBMV70bTIAolDl9WV50YRfemBjj6oiftA8y7jfEs1/1wJ3X+znO
+	 aDi8bAcg0q+cOYBxQA2gZITbhnpLs+f1iwuMOgLi2JxTNyX710Ts3zZN9d4SBR6gmNQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=wii.dev;
-	spf=pass smtp.mailfrom=wii.dev;
-	dkim=pass header.d=wii.dev header.i=@wii.dev header.a=rsa-sha256 header.s=x header.b=WmRJKiDx;
-	arc=none smtp.remote-ip=136.175.108.94
-Received: from mail-108-mta94.mxroute.com (mail-108-mta94.mxroute.com [136.175.108.94])
+	dmarc=pass header.from=goodmis.org;
+	spf=pass smtp.mailfrom=goodmis.org;
+	dkim=pass header.d=goodmis.org header.i=@goodmis.org header.a=rsa-sha256 header.s=dkim1 header.b=GaUuVzl7;
+	arc=none smtp.remote-ip=216.40.44.15
+Received: from relay.hostedemail.com (smtprelay0015.hostedemail.com [216.40.44.15])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 13522606A32C
-	for <linux-kernel@vger.kernel.org>; Mon, 14 Dec 2026 19:44:24 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 13522606A32C
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=wii.dev
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=wii.dev
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E7250606A31D;
+	Mon, 14 Dec 2026 19:48:23 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E7250606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=goodmis.org
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=goodmis.org
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=wii.dev header.i=@wii.dev header.a=rsa-sha256 header.s=x header.b=WmRJKiDx
-Received: from filter006.mxroute.com ([136.175.111.3] filter006.mxroute.com)
- (Authenticated sender: mN4UYu2MZsgR)
- by mail-108-mta94.mxroute.com (ZoneMTA) with ESMTPSA id 1a276158d91000d084.02b
- for <linux-kernel@vger.kernel.org>
- (version=TLSv1.3 cipher=TLS_AES_256_GCM_SHA384);
- Mon, 14 Dec 2026 19:44:13 +0000
-X-Zone-Loop: 5de96f0891291e55579426c1bafe43290980d50020e6
-DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed; d=wii.dev;
-	s=x; h=In-Reply-To:Content-Transfer-Encoding:Content-Type:MIME-Version:
-	References:Subject:Cc:To:From:Date:Sender:Reply-To:Content-ID:
-	Content-Description:Resent-Date:Resent-From:Resent-Sender:Resent-To:Resent-Cc
-	:Resent-Message-ID; bh=Tjok6xUzvWqBrwfP11MTtqsSACXjwv8djo0YXA+DkWQ=; b=WmRJKi
-	DxQL4RRSgG60Qtu27+OJhk+pAyvWsJHRz4Qa4jB7W+NvnZ6jXliRsrqnZoDFffXSDhd/uk6Zym9oZ
-	Lyr7WglcRr5U8fW7YgqS95tJCYOQtaG7faVWVf7kgEDbPYZcxDhbRTVOXM0mhEzIF8gTbpX1gZuv8
-	XXTR7RmRsWqpEeIxzyC4VcF4OcQGkbTadZDsEkp1C/CkvjdoFl1y10HyxQZaMKGr8osyEkCeMjyu0
-	RebIaOOXTMofxUgWFzOl7/TluSOXNb0W3oEQhF1IFdaXiHqL1eJpjP5t7K+9eX6hiE+ZnKj2bhstY
-	lQJCQiu/AiqMeEMOzRWsz7tjL6UA==;
-Date: Mon, 14 Dec 2026 19:44:00 +0000
-From: Richard Patel <ripatel@wii.dev>
-To: =?iso-8859-1?Q?Bj=F6rn_T=F6pel?= <bjorn@kernel.org>
-Cc: "David S. Miller" <davem@davemloft.net>,
-	Eric Dumazet <edumazet@kernel.org>,
-	Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>,
-	Willem de Bruijn <willemb@google.com>,
-	Alexei Starovoitov <ast@kernel.org>,
-	Daniel Borkmann <daniel@iogearbox.net>,
-	Jesper Dangaard Brouer <hawk@kernel.org>,
-	John Fastabend <john.fastabend@gmail.com>,
-	Andrii Nakryiko <andrii@kernel.org>,
-	Eduard Zingerman <eddyz87@gmail.com>,
-	Kumar Kartikeya Dwivedi <memxor@gmail.com>,
-	Nikolay Aleksandrov <razor@blackwall.org>,
-	Andrew Lunn <andrew+netdev@lunn.ch>,
-	Ilias Apalodimas <ilias.apalodimas@linaro.org>,
-	Magnus Karlsson <magnus.karlsson@intel.com>,
-	Maciej Fijalkowski <maciej.fijalkowski@intel.com>,
-	Donald Hunter <donald.hunter@gmail.com>,
-	Alexander Duyck <alexanderduyck@fb.com>,
-	Saeed Mahameed <saeedm@nvidia.com>,
-	Tariq Toukan <tariqt@nvidia.com>, Mark Bloch <mbloch@nvidia.com>,
-	Leon Romanovsky <leon@kernel.org>, Shuah Khan <shuah@kernel.org>,
-	Jonathan Corbet <corbet@lwn.net>, netdev@vger.kernel.org,
-	bpf@vger.kernel.org, Simon Horman <horms@kernel.org>,
-	Stanislav Fomichev <sdf@fomichev.me>,
-	Martin KaFai Lau <martin.lau@linux.dev>, Song Liu <song@kernel.org>,
-	Yonghong Song <yonghong.song@linux.dev>,
-	Jiri Olsa <jolsa@kernel.org>,
-	Emil Tsalapatis <emil@etsalapatis.com>,
-	Ihor Solodrai <ihor.solodrai@linux.dev>, David Wei <dw@davidwei.uk>,
-	Tao Cui <cuitao@kylinos.cn>, linux-kernel@vger.kernel.org,
-	kernel-team@meta.com,
-	"Mike Marciniszyn (Meta)" <mike.marciniszyn@gmail.com>,
-	linux-rdma@vger.kernel.org, linux-kselftest@vger.kernel.org,
-	Shuah Khan <skhan@linuxfoundation.org>,
-	Randy Dunlap <rdunlap@infradead.org>, linux-doc@vger.kernel.org
-Subject: Re: [PATCH net-next v2 11/15] net/mlx5e: Receive into XDP-only
- memory providers
-Message-ID: <ayBHAKDbK14wQLl+@wii.dev>
-References: <20261204162723.755897-1-bjorn@kernel.org>
- <20261204162723.755897-12-bjorn@kernel.org>
+	dkim=pass (1024-bit key, unprotected) header.d=goodmis.org header.i=@goodmis.org header.a=rsa-sha256 header.s=dkim1 header.b=GaUuVzl7
+Received: from omf19.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay09.hostedemail.com (Postfix) with ESMTP id 2EA0B804F6;
+	Mon, 14 Dec 2026 19:48:22 +0000 (UTC)
+Received: from [HIDDEN] (Authenticated sender: rostedt@goodmis.org) by omf19.hostedemail.com (Postfix) with ESMTPA id 4C9D720025;
+	Mon, 14 Dec 2026 19:48:20 +0000 (UTC)
+Date: Mon, 14 Dec 2026 14:48:18 -0500
+From: Steven Rostedt <rostedt@goodmis.org>
+To: <petegeeg@gmail.com>
+Cc: "Masami Hiramatsu" <mhiramat@kernel.org>, "Mathieu Desnoyers"
+ <mathieu.desnoyers@efficios.com>, <linux-trace-kernel@vger.kernel.org>,
+ <linux-kernel@vger.kernel.org>, <stable@vger.kernel.org>, Tom Zanussi
+ <zanussi@kernel.org>
+Subject: Re: [PATCH] tracing: Compare field offset in compatible_field()
+Message-ID: <20261214144818.0b75886c@gandalf.local.home>
+In-Reply-To: <20261214154811.0b25605f2f163195@gmail.com>
+References: <20261214154811.0b25605f2f163195@gmail.com>
+X-Mailer: Claws Mail 3.20.0git84 (GTK+ 2.24.33; x86_64-pc-linux-gnu)
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -103,108 +61,44 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=iso-8859-1
-Content-Disposition: inline
-Content-Transfer-Encoding: 8bit
-In-Reply-To: <20261204162723.755897-12-bjorn@kernel.org>
-X-Authenticated-Id: ripatel@wii.dev
+Content-Type: text/plain; charset=US-ASCII
+Content-Transfer-Encoding: 7bit
+X-Rspamd-Queue-Id: 4C9D720025
+X-Stat-Signature: meqwxqa9r5t1zyyz3n93tamjg9ofst1c
+X-Rspamd-Server: rspamout03
+X-Session-Marker: 726F737465647440676F6F646D69732E6F7267
+X-Session-ID: U2FsdGVkX1+gieYDr0G2kuewTHWll3zKBceSBC4+5w0=
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=goodmis.org; h=date:from:to:cc:subject:message-id:in-reply-to:references:mime-version:content-type:content-transfer-encoding; s=dkim1; bh=mcuSqmIW9SN1toaUoehCun+f8YkKX2J0YzjBdUv77jU=; b=GaUuVzl74E6pcIag0WiWhLNYz8aWSoJuwrAMp9nzRT9O18wdkT8Wylb9iOWp+kEtrW3B9DwfsEI7ihKOvTkbc8iadcrL0E61uLyz+5GwhZNBb/8odUa7I9X1OlFeSh9ZoG3OTS9cajVYrl90OPVsPral+nBIz4nT6gBq8TxcGQc=
+X-HE-Tag: 1797277700-796350
+X-HE-Meta: U2FsdGVkX19nnoKWocwsTCWG/cPQTfEYzTaqcCYYFgot+j7EdYCi5danZdDh2QRHPWN5x6EXSA0Ye95b4NbaIEsH7M6HxapHX5eIklv7u07vZfnoGkYsHmYWlZi4gdykip5ntEtiAg/nq7rKFVwpGlHoxgAAyzZIWjnh1zov03644KXAudMrKadLAQ/baAHFJ3mwzy2ZdpzQCJPE+Rlk7oV7TDjjtPwH+cbM5I9pLZ6a86vBUgCmW/oDnA4e/qkhONMOZfmYfpfI82ZZMnc+0kURxSr4WEzISvMx0GGqGkpBoGh1oHl/E3KVA5s0FmcJfTKxhFVs97mg3G8387LzCVZBXp4hzAzvJt20hpUh32F7T0Q8Pr1D1g==
 
-On Fri, Dec 04, 2026 at 05:27:16PM +0100, Björn Töpel wrote:
-> Let striding RQs with a program take XDP-only providers, and accept
-> queue restarts with one, as other providers refuse XDP. Binds on the
-> cyclic RQ fail, as it would spin on a short FILL ring.
-> [...] 
-> At MTU 1500, the linear RQ puts one packet per 4 KiB chunk. The
-> nonlinear RQ puts every byte in fragments, so its head reaches the
-> socket only with metadata. A bind or unbind pauses all channels
-> briefly.
+On Mon, 14 Dec 2026 10:48:11 -0500
+<petegeeg@gmail.com> wrote:
 
-TLDR on mlx5e, explicit return vs XDP_ZEROCOPY:
-- 38% fewer L1d cache misses, +4-5% throughput (rxdrop, l2fwd)
-- 2.4x lower l2fwd p99 RTT @ 4Mpps
-- slight perf regression for rxdrop 64B packets (~10Mpps vs ~13Mpps)
-- fixes a bug where RX overload causes TX starvation
+> Named histogram triggers shared across events whose identically named
+> fields sit at different record offsets silently record wrong values.
+> When a second event attaches to an existing named histogram,
+> hist_register_trigger() reuses named_data->private_data directly, so
+> the second event's records are read with the first event's
+> ftrace_event_field descriptors.  compatible_field() checks name, type,
+> size, and is_signed, but not field->offset, so sharing a named
+> histogram on pid across sched:sched_waking and sched:sched_stat_runtime
+> records comm bytes as pid.  Compare field->offset in compatible_field()
+> so mismatched cross-event named triggers are rejected with -EINVAL.
+> 
+> Fixes: 5463bfda327b ("tracing: Add support for named hist triggers")
+> Cc: stable@vger.kernel.org
+> Assisted-by: Gemini:gemini-4-neon
+> Signed-off-by: Peter Graham <petegeeg@gmail.com>
 
-Test env:
-- ConnectX-5 100GbE (fw 16.35.1012, rx_striding_rq on)
-- in KVM guest E5-2667v4 3.2 GHz Broadwell-EP
-- External load generator & PTP timestamper (73.3Mpps peak) on same L2
-- CPU mitigations enabled
+I don't know of anyone that uses named triggers and I'm wondering if we
+should just deprecate it instead of fixing it.
 
-"patched"  = xsk-explicit-return-v2 (a32020630d6d) vs
-"baseline" = e5ba10df689a.
+It's one thing if someone sends a bug report/fix that discovered it via
+using the code, it's completely different when it's discovered by the new
+AI onslaught because it's something that can be fixed. I rather just remove
+it than fix it.
 
-Modes:
-- baseline legacy-copy:  net-next XDP_COPY mode
-- baseline legacy-zc:    net-next XDP_ZEROCOPY mode
-- patched  legacy-zc:    yours    XDP_ZEROCOPY mode
-- patched  explicit-4k:  yours    XDP_UMEM_EXPLICIT_RETURN 4K  chunks
-- patched  explicit-64k: yours    XDP_UMEM_EXPLICIT_RETRUN 64K chunks w MAP_HUGETLB
+The commit this fixes is 10 years old and nobody complained before.
 
-single core throughput (busy-poll)
-
-	rxdrop 64B:
-	- baseline legacy-copy:   6.270 +/- 0.346 Mpps (450 cyc/pkt, IPC 1.91, 5.05% L1d miss)
-	- baseline legacy-zc:    10.518 +/- 0.514 Mpps (245 cyc/pkt, IPC 2.02, 5.37% L1d miss)
-	- patched  legacy-zc:    12.924 +/- 0.317 Mpps (247 cyc/pkt, IPC 2.07, 5.27% L1d miss)
-	- patched  explicit-4k:  10.364 +/- 0.326 Mpps (311 cyc/pkt, IPC 2.03, 4.62% L1d miss)
-	- patched  explicit-64k:  9.111 +/- 0.072 Mpps (328 cyc/pkt, IPC 1.41, 3.29% L1d miss 16.00 pkts/chunk)
-
-	rxdrop 1024B / 1500B (explicit-64k beat every mode):
-	- explicit-64k: 51.60 Gbps (6.178 Mpps, 3.52% L1d miss) /
-		        52.44 Gbps (4.312 Mpps, 3.28% L1d miss)
-	- patched legacy-zc: 49.15 Gbps (5.885 Mpps) / 49.92 Gbps (4.105 Mpps)
-
-	l2fwd 64B / 1500B (explicit return beat classic legacy-zc):
-	- baseline legacy-copy:  0.448 Mpps /  4.74 Gbps (0.389 Mpps)
-	- baseline legacy-zc:    3.951 Mpps / 40.51 Gbps (3.331 Mpps)
-	- patched  legacy-zc:    5.689 Mpps / 41.01 Gbps (3.372 Mpps)
-	- patched  explicit-4k:  5.779 Mpps / 42.76 Gbps (3.517 Mpps)
-	- patched  explicit-64k: 5.943 Mpps / 41.09 Gbps (3.379 Mpps, 3.45% L1d miss)
-
-l2fwd RTT (timestamped by HW at load-generator, 64B packets)
-
-       Unloaded:
-       - baseline legacy-copy:  min 4.16 us | p50 7.15 us | p99 10.46 us
-       - baseline legacy-zc:    min 3.92 us | p50 6.02 us | p99  9.84 us
-       - patched  legacy-zc:    min 3.87 us | p50 4.66 us | p99  7.36 us
-       - patched  explicit-4k:  min 3.90 us | p50 4.66 us | p99  8.57 us
-       - patched  explicit-64k: min 3.89 us | p50 4.67 us | p99  7.35 us
-
-       Probe tail latency with packet flood background load:
-       - 2 Mpps: explicit-64k      p50 5.26 / p99  9.32 us
-              vs patched legacy-zc     5.42 /     12.62 us
-
-       - 4 Mpps: explicit-64k      p50 6.64 / p99 10.18 / p99.9 113.4 us
-              vs patched legacy-zc     7.09 /     24.69 /       536.7 us
-       
-       - 8 Mpps: explicit-64k      p50   133.7 / p99   163.5 us
-              vs patched legacy-zc     1,123   /     1,711 us 
-         (not counting drops, lots of drops here)
-
-The 8 Mpps drop issue is quite interesting. 
-
-With XDP_ZEROCOPY busy polling, there's a livelock-type bug in l2fwd:
-- XDP TX ring fills up
-- so app cannot clean XDP RX ring (since no free TX ring slot)
-- so app kicks NAPI via sendto()
-- XDP RX ring fills up
-- kernel cannot post to XDP RX -> calls xsk_buff_free() to drop ->
-  returns buffers to HW RX ring
-- kernel shovels HW RX descriptors around without posting new stuff to
-  XDP RX
-- kernel does not have enough time to clean TX (which fixes the spin)
-(I think, at least, this is my plausible diagnosis)
-
-XDP_UMEM_EXPLICIT_RETURN, there's not any such buffer-ownership ping-
-pong between HW and XDP rings, so it's naturally resistant:
-- XDP TX ring fills up
-- so app cannot clean XDP RX ring
-- so app kicks NAPI via sendto()
-- XDP/HW RX ring fills up
-- NIC drops RX packets with 0 CPU time
-- kernel has ample CPU time to clean TX
-
-Nice work!
-
-Tested-by: Richard Patel <ripatel@wii.dev>
+-- Steve
