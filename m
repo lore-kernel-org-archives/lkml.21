@@ -1,80 +1,61 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=111.22.67.151
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797232199;
-	b=aZv1408YUlH8bH+LmcFSVzLkJqP86fgI0rFzTdqnqXkttw1Hr429XSCIzpHVBtADDkkC
-	 RcgHyVq4Su0n3Kh5VHbJSGEbwlbmZ8HO7cll93V4rwDihI+9bo9Xg6XGuvhxmtO0SF6pR
-	 x2P8mt3sef78DG5ncMjMbJF5LRoe344gLHvRvqH4FpP/XM6wHE65nPAmgM+VBKJX9OJn8
-	 9cIItm0D8K160h8sW/xDd45SvUljBX2+zaqgxYzcz3YrdUYevxl65I72cpOlVRpx6SzV9
-	 rwK43sLhBfyzDEocdbkPkUn78r3KMLe5HpMZfWpe/b9U5Y8Kn8V6wqFyBaQMiSUByrg==
+	t=1797232209;
+	b=bcPZGa5nefAJK3mgB7QCz13+d0k69HW57FY1YZvN1nEDfviUHQ8MuGZ+IpiKl+yBaZNj
+	 igKvLdTLwNYs8/qFtyobbzlkTgLu8w8+bomvXkkDEtLCrjqjAX7RCWMEndn5dHysFgB+v
+	 3IPdwId0hdcYCwJDYTA/qOfZ1VYdHSHIOmIUvB6ubmr7GBADADSpRdjeXEyNF4ChD4yi8
+	 BzsGrcbpdQcmCK9YNA5VDiNuXCv4pzbj0RK5xUwmOLigj6IN/4vp8PA4sNf7Y7l+2RAOP
+	 4mThmBNkq1w3BxihwY6u0HmqiUOSA8uxHWDMmSi5bA0DIRRBfN73Kq8xdYe4zKGv/lw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797232199;
-	h=DMARC-Filter:DKIM-Signature:X-RM-TagInfo:X-RM-SPAM-FLAG:Received:
-	 X-RM-TRANSID:X-RM-TagInfo:X-RM-SPAM-FLAG:Received:X-RM-TRANSID:From:
-	 To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
-	 MIME-Version:Content-Type:Content-Transfer-Encoding;
-	bh=ReWEkgjNUkTshNJMQNI8y6rB8VsKYN5gIZ5tmla0JJ8=;
-	b=Phd/h07rXyaZkiVsAnks0PqHIKO9+VBMTrxcHHiOx7fh0KqXTo+MlHRetaXKimmz4sm0
-	 bd1c/TspufTWu0O8uGOFsDGldRlsXiX0RxTsFJlbGcQSJm24nn8QgTqmjigVlBOxgMubS
-	 QrdOiVDQ8T5zSF/dViQFrcqwpTEDrUMnqtrujAJZoUI9w5nfsnzadqJF3EX4jlOLpXETf
-	 Y5UTB64Aq/+OR8CM+xpjRTA6Y1cZsxmU8wPw/2A8mgKsC2FzDmNtAxUr+SJoNqwjvnbwL
-	 DzKWCufXsvVUsNGgpJwyg9uctV+P1x3bsGeQGtnTkCQUKQeB2rNeZjN7QjnCCOLOrhA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797232209;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=bkTZrZHJsc2FzLb1g0bdYO2WZrQxAfNFWoF76A4WMck=;
+	b=DVmgMEVQSu5/dNebgEC/Ga1THy3/mlMsumk7mJz13cmKbMpowpHBvVTug0sn5AFtjFRc
+	 LuwNRlgAEnCruFSJdulMVzzL1daIGQtULcpLohRp3d1nS4amK886VxX0zcAE7i/K6Wh+g
+	 VT/N3MGwNrNJUTn0R3bgpHs3vPZLii5IstLvoFpxofaNO0jUbCmuAM7SL+14yFOgTVKu2
+	 fMW70z9IZkymfRa6e0w2eYQu7tgKiuwD6uPzXBaEsw5JzJ6+h7tgNGpBYdHjmI885TYC+
+	 6PTq+/ZuI2kJAXquMn8rXBoKLRNZzaUGHtch2rXwC/WT6A9C/b5JaApiRjAkcdaPiqg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=cmss.chinamobile.com;
-	spf=pass smtp.mailfrom=cmss.chinamobile.com;
-	dkim=pass header.d=cmss.chinamobile.com header.i=@cmss.chinamobile.com header.a=rsa-sha256 header.s=default header.b=IrP3Cvv+;
-	arc=none smtp.remote-ip=111.22.67.151
-Received: from cmccmta8.chinamobile.com (cmccmta8.chinamobile.com [111.22.67.151])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id BB8C5606A31D;
-	Mon, 14 Dec 2026 07:09:56 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org BB8C5606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=cmss.chinamobile.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=cmss.chinamobile.com
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=XlwlS6Dc;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	(No client certificate requested)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 307F8606A31D;
+	Mon, 14 Dec 2026 07:10:08 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=cmss.chinamobile.com header.i=@cmss.chinamobile.com header.a=rsa-sha256 header.s=default header.b=IrP3Cvv+
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=cmss.chinamobile.com; s=default; l=0;
-	h=from:subject:message-id:to:cc:mime-version;
-	bh=47DEQpj8HBSa+/TImW+5JCeuQeRkm5NMpJWZG3hSuFU=;
-	b=IrP3Cvv+KoxM/WIr5f6DeH8XOYk89rxYE6zrRxcr3BgEkND/1GygPOcuMp/aPGUZBd2RDSMd+IzLL
-	 R9L52ZJ3nENd1/YVwk+3UROkRAhzanBI6TfYwKWxNMtUKcehsG+n7A7LvZ86w6fIqgbisg0suNr3gr
-	 4ZV69DHoRt34mq1E=
-X-RM-TagInfo: emlType=0                                       
-X-RM-SPAM-FLAG:00000000
-Received:from spf.mail.chinamobile.com (unknown[10.188.0.87])
-	by rmmx-syy-dmz-app02-12002 (RichMail) with SMTP id 2ee26b1f963d374-35884;
-	Mon, 14 Dec 2026 15:09:50 +0800 (CST)
-X-RM-TRANSID:2ee26b1f963d374-35884
-X-RM-TagInfo: emlType=0                                       
-X-RM-SPAM-FLAG:00000000
-Received:from openEuler-24.03.03 (unknown[8.153.199.75])
-	by rmsmtp-syy-appsvr07-12007 (RichMail) with SMTP id 2ee76b1f962925b-22429;
-	Mon, 14 Dec 2026 15:09:50 +0800 (CST)
-X-RM-TRANSID:2ee76b1f962925b-22429
-From: Haishuang Yan <yanhaishuang@cmss.chinamobile.com>
-To: netdev@vger.kernel.org
-Cc: "Michael S. Tsirkin" <mst@redhat.com>,
-	Jason Wang <jasowangio@gmail.com>,
-	=?UTF-8?q?Eugenio=20P=C3=A9rez?= <eperezma@redhat.com>,
-	Xuan Zhuo <xuanzhuo@linux.alibaba.com>,
-	Andrew Lunn <andrew+netdev@lunn.ch>,
-	"David S. Miller" <davem@davemloft.net>,
-	Eric Dumazet <edumazet@kernel.org>,
-	Jakub Kicinski <kuba@kernel.org>,
-	Paolo Abeni <pabeni@redhat.com>,
-	Alexei Starovoitov <ast@kernel.org>,
-	Daniel Borkmann <daniel@iogearbox.net>,
-	Jesper Dangaard Brouer <hawk@kernel.org>,
-	John Fastabend <john.fastabend@gmail.com>,
-	Stanislav Fomichev <sdf@fomichev.me>,
-	virtualization@lists.linux.dev,
-	bpf@vger.kernel.org,
-	linux-kernel@vger.kernel.org
-Subject: Re: [PATCH net v2 0/3] virtio_net: restore the receive filters and XDP on resume
-Date: Sun, 13 Dec 2026 23:09:26 -0800
-Message-ID: <20261214070929.42151-1-yanhaishuang@cmss.chinamobile.com>
-X-Mailer: git-send-email 2.43.0
-In-Reply-To: <20261212140643.47640-1-yanhaishuang@cmss.chinamobile.com>
-References: <20261212140643.47640-1-yanhaishuang@cmss.chinamobile.com>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=XlwlS6Dc
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id BE9EB1F01564;
+	Mon, 14 Dec 2026 07:10:06 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797232208;
+	bh=bkTZrZHJsc2FzLb1g0bdYO2WZrQxAfNFWoF76A4WMck=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=XlwlS6DcDjtkdbINlf8PIpZwSQnhd+JE/KAEC8+ujWiey0OjLirrpYZ6e1bjeBTY0
+	 MAoQMSiBfZVeQ4movgJEw8ihcYuK7b72JOQl7+kr0Yt0RQVMOiiukQ+Qc81wENwCn9
+	 6VlrxOPrk8t4xb+YLYq8nSLmCUqTB6+l2/1DW9tBfVB/OvuqG9WQZF3dmngr1NacHm
+	 BlGk+rhzC4jWZbhcriPcA6VOSYdVOBqMJKnMDWJRNNBx45XySYGs+/KqiuLcDI6xtr
+	 zCVXqg8jeYs9Pi1jHfuZ/j4McZZqyPU+JWx5U/2nHoPsTnokRIq1YuEE/LTmnHtixi
+	 KcgQPb9hdAyrQ==
+Date: Mon, 14 Dec 2026 09:10:03 +0200
+From: Mike Rapoport <rppt@kernel.org>
+To: Alexander Gordeev <agordeev@linux.ibm.com>
+Cc: Heiko Carstens <hca@linux.ibm.com>, Sven Schnelle <svens@linux.ibm.com>,
+	Vasily Gorbik <gor@linux.ibm.com>,
+	Christian Borntraeger <borntraeger@linux.ibm.com>,
+	Gerald Schaefer <gerald.schaefer@linux.ibm.com>,
+	linux-kernel@vger.kernel.org, linux-s390@vger.kernel.org
+Subject: Re: [PATCH v3 07/19] s390/vmem: Use generic page table allocators
+ for vmem page tables
+Message-ID: <ax-WS4bh27T7kXfC@kernel.org>
+References: <20261207150127.1701117-1-hca@linux.ibm.com>
+ <20261207150127.1701117-8-hca@linux.ibm.com>
+ <179692144863.4191794.15200932864109670458.b4-review@b4>
+ <20261211145847.9023B0e-hca@linux.ibm.com>
+ <ax5-7Xrok9Iq7WnD@kernel.org>
+ <d3c88135-c3ac-4ff4-83a0-3a4ccc64e946-agordeev@linux.ibm.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -84,14 +65,83 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 8bit
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <d3c88135-c3ac-4ff4-83a0-3a4ccc64e946-agordeev@linux.ibm.com>
 
-Sashiko's review of patches 2 and 3 is right: the VLAN push does
-nothing when 8021q.ko is not loaded, e.g. on a VLAN-filtering bridge
-port (reproduced), and the kept XDP program leaks on some restore
-failures. I'll send v3.
+On Sun, Dec 13, 2026 at 06:11:58PM +0100, Alexander Gordeev wrote:
+> On Sun, Dec 13, 2026 at 01:18:05PM +0200, Mike Rapoport wrote:
+> > On Fri, Dec 11, 2026 at 03:58:47PM +0100, Heiko Carstens wrote:
+> > > Hi Mike,
+> > > 
+> > > > > +static void __ref vmem_crst_free(unsigned long *table)
+> > > > > +{
+> > > > > +	if (slab_is_available())
+> > > > > +		crst_table_free(&init_mm, table);
+> > > > > +	else
+> > > > > +		memblock_free(table, PAGE_SIZE << CRST_ALLOC_ORDER);
+> > > > > +}
+> > > > 
+> > > > My bot found this:
+> > > > 
+> > > >   The slab path here is missing pagetable_dtor(). Every table freed through it
+> > > >   leaks CRST_ALLOC_ORDER pages of NR_PAGETABLE accounting. This happens when
+> > > >   try_free_pmd/pud/p4d_table() run during memory hot-remove or DCSS unload, and
+> > > >   after patch 15 also on every collapse_pud_page().
+> > > >   
+> > > >   crst_table_free() can also receive a reserved boot-time table that was never
+> > > >   constructed, so the destructor must run only on the non-reserved path. For
+> > > >   example:
+> > > >   
+> > > >   	if (!slab_is_available()) {
+> > > >   		memblock_free(table, PAGE_SIZE << CRST_ALLOC_ORDER);
+> > > >   		return;
+> > > >   	}
+> > > >   	ptdesc = virt_to_ptdesc(table);
+> > > >   	if (pagetable_is_reserved(ptdesc))
+> > > >   		free_reserved_pages(ptdesc_page(ptdesc), CRST_ALLOC_ORDER);
+> > > >   	else
+> > > >   		pagetable_dtor_free(ptdesc);
+> > > > 
+> > > > and I think it's right.
+> > > 
+> > > Any chance you applied this series on a tree without:
+> > > 
+> > > commit fb1f52bca3cc18ab9b78c3d2144e59eb964c1ae1
+> > > Author:     Muchun Song <muchun.song@linux.dev>
+> > > AuthorDate: Fri Oct 30 16:37:59 2026 +0800
+> > > Commit:     Andrew Morton <akpm@linux-foundation.org>
+> > > CommitDate: Tue Dec 1 20:10:48 2026 -0800
+> > > 
+> > >     mm: remove pagetable_dtor_free()
+> > > 
+> > > With that patch your bot should be wrong. I was looking for
+> > > pagetable_dtor_free(), and couldn't find it, that's why I ask :)
+> > >
+> > > This series is based on linux-next 20261204.
+> > 
+> > For me b4 applied it on an earlier tree that didn't have Muchun's commit.
+> 
+> FWIW, the Muchun's commit hash changed from fb1f52bca3cc to 41102f527778.
+> Any chance you re-run your bot with the series on top of 41102f527778,
+> or better on top of the whole Muchun series?
 
-pw-bot: cr
+Re-ran it with v3 on top of s390/features merged with 41ee3769aa8c, the bot
+is happy this time :)
+ 
+> commit 41ee3769aa8ce03a17025371fae62f4c5bccc1de
+> Author: Muchun Song <muchun.song@linux.dev>
+> Date:   2026-10-30 16:38:00 +0800
+> 
+>     mm: remove redundant pagetable_dtor() calls
+> 
+>     pagetable_free() now runs pagetable_dtor() for constructed page tables.
+>     Calling the destructor immediately before freeing the page table therefore
+>     duplicates the lifecycle handling at each caller.
+> 
+>     Remove the redundant calls and let pagetable_free() handle the destructor.
+>     No functional change is intended.
 
-
+-- 
+Sincerely yours,
+Mike.
