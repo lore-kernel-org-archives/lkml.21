@@ -1,111 +1,65 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.216.54
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797275219;
-	b=M86aUmoOmqteokdHsP04AUasCsEx0KpdJOYkCY50dDLexcgfq48JaHK04HCKlswsiE5Y
-	 mixy4uXk+SCGV6PegFFeWMqx4HgSqxrYjowsOEnqRT40yDkCzQQFkGEkIzF3EAqdiglpB
-	 XKxEP1cNWU+EQsuJkebP5WAnWKOrq0O0u6VPoq5aOJ74AAAJu3DmPLOD1AmIyfeZGLEVo
-	 CzwBO5lEDVCrptOmBTQ2GfgdA4yV3UU67VDXhldfIAV/UCRgfoD9Ml/mgvO8XqYFlZ9/T
-	 ZxctvJ2i0H5nvGefJUSP+cIrvw14bnlN/bBIAFXYMb6wIHqREXJ8lvSGAjhete4e/Ug==
+	t=1797275214;
+	b=eVyooUFc4qRHDgN4hdUWhws5vNzQLBJTHSWKEAvQx5GjL+4DzLekprkKYeFTzZtgL+Jx
+	 x2YVpq2HKASWerVSOKw0bNVORJDv8IuG5TsN3mJxh8pO16nUx71UYD96VQjci8ZvofGf/
+	 P1LIO1u7rixBsN+OuDJVAB8lpnURTh0xB4dkTe89SFH/mhAECu+AaU9fWxWUq0OmEmOVP
+	 1xknY/4o6PW/QhVf1EFy4FHvk7sIqgUDbqZBfPo/Se3cGOGyQKWMXU/nbwXWUDjbCrtLi
+	 IxPlL+7N73P+PvqeHU5rFE1OtHLQdTNdgsiTh8u0hEyE9bgJjB92ciXBuwhmfxan7+Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797275219;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-Id:X-Mailer:In-Reply-To:References:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=gqjHEQo+Xk200wQsy5aLXFS1nGQhpXfzNi2Lt83tCJQ=;
-	b=2Fyk4Vdf3OVo3K4WifT1SnLhz44as2hAVnysPAPPkDbcA3we9DMFyNoEteTSEyqexygy
-	 y1xmGSVT001xBAnagEeDYEGU4/BFzFskZSiAvrpITSskQ1lLMonKrsqh63rXAVJS7Z05m
-	 tszVcu3EJTCqP5SatuUH5bVhiT9J+1NCASDbKKQoVN5T5RghBgM4u31ZJclqO4JtCvg9/
-	 /whsr2pzrsS0zKlzf7KaQYPCpZVAR1hxWovYIqSZQqhcpEAFRgcUMB7IzW71/2j+I7AMg
-	 6/xctVK/hfRUa08wJtVgU8YMyVxGmI7Kn8CsLROup848YxiMp4O8iS4cZIe0K0vEVnw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797275214;
+	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
+	 In-Reply-To:References:X-sashiko-severity:Content-Type:
+	 Content-Transfer-Encoding:MIME-Version;
+	bh=0ApQqRDbldPtjPCyr8Lnvwkiuy0yCyJ3egwlbHGfM7k=;
+	b=dX8cXMfvV/n2cd0cG5LHyF2DHN+fu3yEhe8lqTFr+sk8WZhDOSIZu8MjSqDGD/4mWYXr
+	 VdOVLicmdXQhiwRuNPqpeDmrbQ624zGbG5Pi6UmrwENmLevuop7Xo5nyM3p57puqN2Lvm
+	 8guJmGeiR15aCcsBdMO93dqBZ/qqqfio6x+/1ewLtvckxe6252LSJ5QrI6PvR9Qu8Eia/
+	 1K6snB19F1f29i37qu/iPUt9g5eGNKTnfiF6C2FDYEeAtohG4ZA+Yu9CmUU+P6o64NR16
+	 l7LrvDViRBLBDo3Cw0weA0w10banlGz/depIz3ymrBs5uSV3Nx0LQmidE760Ovdu50g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=zpDKq9Sd;
-	arc=none smtp.remote-ip=209.85.216.54
-Received: from mail-pj1-f54.google.com (mail-pj1-f54.google.com [209.85.216.54])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=HRqosoUb;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5B2A1606A324
-	for <linux-kernel@vger.kernel.org>; Mon, 14 Dec 2026 19:06:59 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5B2A1606A324
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C7073606A33C;
+	Mon, 14 Dec 2026 19:06:54 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=zpDKq9Sd
-Received: by mail-pj1-f54.google.com with SMTP id 98e67ed59e1d1-3b501791bb5so1700411a91.1
-        for <linux-kernel@vger.kernel.org>; Mon, 14 Dec 2026 11:06:59 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797275219; x=1797880019; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=gqjHEQo+Xk200wQsy5aLXFS1nGQhpXfzNi2Lt83tCJQ=;
-        b=zpDKq9SdBWGXgThmqJ3MgwKwvOU2C4zrYdwsTaBl4Cxhh3dj7PQYxG4zho95Bnxv1L
-         D7KQ6ylwm2U8yF0a2M+X3m6pf7q2jyKNavUM6FV7cTzExcZ9yAiC3c6psD1Yvk22wQUA
-         stCmD4YV+a/hj28NtF+6HOkszgBb4LWa+Yn9kN2w1yU1R1nSC6OERgCctTWVOz7kTvRl
-         9LqlUwzwR7DYTwsozm8GS5DXaKo8l4t3RXvWaYxbi1Fjs1fWY/0VAY8/Eb9+xG9itVMG
-         wRlpFAMF+LNOocOe1qGEbLbGV4zFE35VJBj9ieAxSwy5GWC2r6AonJ7Q9amVCtg6ccT0
-         Wx1A==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797275219; x=1797880019;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=gqjHEQo+Xk200wQsy5aLXFS1nGQhpXfzNi2Lt83tCJQ=;
-        b=ZR4IrlEGcRZvS+q/BwEMDtkbWwbNNoyKTtuwvyDit7QhipNMerS4Io7maE/rjJ4kul
-         ZAxE8UzK5wdlYOpFEOJAfBmVts7g506rvyngaKAjrL3GtP+dMn86Wb/SNJNEEnPI0MfD
-         RTjaSx+0TUfff92h8bEgNsnikrXeOokJUdqzy7nkOF/nl8xFF7PSWboAShZAZUrRLk9i
-         S+bcsQmAiheUDHPiIycqNJFqg0pTpl94/IisUBp6T9dnTaPJM5wLGqrIfiAkGfu8trw0
-         +mSAutJ1MIP8VhAwk29v3Zn1KmIg9fdcueYMqs+wPShL2kicLCbtltcinTyZ+b61OWgk
-         pvwA==
-X-Forwarded-Encrypted: i=1; AL+hErG0N38OCFiP2/y4+LVSpz6AnH3qJblJ1UGD7/GhNLoMomBP3KfGBIbcftAW6m1pffrmRQCL4uJVUsE2I6A=@vger.kernel.org
-X-Gm-Message-State: AB4q+uFBtUhkO/qvtTkB37XbyyXVTWm3Yrfk3CTi5UDK5Pg47A9ZAneZ
-	XByNNVSyP0n9zl82vOrlY1wLZKLdQ3NpPdKiG26SA36AC5djX4zdSUvS
-X-Gm-Gg: AZFdTZfJVb7SSyKU/rzVesrnD/UYDOwAP92TdTNfg3O2vbbIiZOIn9lWb4l9/dME/71
-	Hn8LzQVJ512kbYeuPmDhJX51CMZJ3six9O1QVwcghtoAeakH6hQFojPr9pBx+FxO7r+4mg1/Fex
-	qcezOaHSECDwi6ncOKAc/mlL19YrgGFQU7NjrGguDhqQzIouclOaaZL+I/aHhVnjMESKiAdLZA5
-	vG9AhK4dmlBXmKSaweUhwemh51//Y71Inf6wY3MrZ7i/4CSQ2FqBS5sNihf8+8wX6OFfC3rfsN2
-	iuN8bzSqVRoI8XmQUXUdRqvzDtPy9OeyoOE8fEJ7ohnqCClQuXlK4KmawlW1zskTWMLJVzKVVwV
-	1Iq6Z7OqjcKpcylMXQr3pG+Nscrp4cP4HC09Gy1n6RtHNgWgAAKsx+fnPa0BGS9czfoqxmGvWRb
-	wvPGXzMrnWb/jSQG753LUvZ8P4tNMILBCraLDvNQgqfV8cm1OKCg2cQGUtQNhjTlpB1UOC3MJQ6
-	lypImJoV51bg8qE91gRsl3nWncIjbQtK0wsfph6G+IKf4XMChTQM+hh50EqyL46BFOmVYH474VZ
-	m0yiUZyVNeJ/CiQwCDZ8spTAYkb+PdVQEQlk5sWQ27TdcJ2cD29j/orF89Xzm11141xlVOxq6Zw
-	cvLAiybbqrwZqmVF251cUil1/LbzYfg==
-X-Received: by 2002:a17:90b:268f:b0:3b4:22d:e066 with SMTP id 98e67ed59e1d1-3b8e03f7823mr6296167a91.5.1797275217784;
-        Mon, 14 Dec 2026 11:06:57 -0800 (PST)
-Received: from Inspiron-14-5420.. ([2402:e280:21c6:671:86e6:5008:374c:ddd9])
-        by smtp.gmail.com with ESMTPSA id d2e1a72fcca58-8eed2ba55basm746871b3a.22.2026.12.14.11.06.51
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Mon, 14 Dec 2026 11:06:57 -0800 (PST)
-From: "Hemendra M. Naik" <hemendranaik@gmail.com>
-To: netdev-bot+sashiko@kernel.org
-Cc: ast@fiberby.net,
-	davem@davemloft.net,
-	donald.hunter@gmail.com,
-	edumazet@kernel.org,
-	hemendranaik@gmail.com,
-	horms@kernel.org,
-	j.koeppeler@tu-berlin.de,
-	jhs@mojatatu.com,
-	jiri@resnulli.us,
-	kuba@kernel.org,
-	linux-kernel@vger.kernel.org,
-	linux-kselftest@vger.kernel.org,
-	liuhangbin@kylinos.cn,
-	netdev@vger.kernel.org,
-	pabeni@redhat.com,
-	shuah@kernel.org,
-	tahiliani@nitk.edu.in,
-	toke@redhat.com,
-	vishy0777@gmail.com
-Subject: Re: [PATCH net-next v11 1/4] net/sched: sch_fq_pie: add per-flow statistics via class ops
-Date: Tue, 15 Dec 2026 00:36:48 +0530
-Message-Id: <20261214190648.9946-1-hemendranaik@gmail.com>
-X-Mailer: git-send-email 2.34.1
-In-Reply-To: <179649826042.3148.1503525650306575001@kernel.org>
-References: <179649826042.3148.1503525650306575001@kernel.org>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=HRqosoUb
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 154D11F01564;
+	Mon, 14 Dec 2026 19:06:53 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797275214;
+	bh=0ApQqRDbldPtjPCyr8Lnvwkiuy0yCyJ3egwlbHGfM7k=;
+	h=Subject:From:To:Cc:Date:In-Reply-To:References;
+	b=HRqosoUb0n3LWg2vPdMxl4GxqXJdrl34n3aNY+sgDmFCJvvuRV7gGMUPewRlAm26h
+	 wu33TqC1yV7BCSV1dqhDPfzlfyRRogpQzDkayQaOWjfWy+6XPBqGlo+YxU9QMCdhiJ
+	 WkOwUggUtLFQkErq6YDtTNLK+8KqkVw6RLnZp4BOTAGyaFI/uO0xW7GfaELBGhkjlt
+	 yzSGgyIDIHpTjX6F17R0tfGCbIzBFJY+QVtqXXSCygrw/ajDgXzAUHmclBNo/nr9Yf
+	 NTT4O0EsyoJSBC9gDvTCvkNQHFpGxumeI3jzf9BjKzf01egsQD0h77dsgeUGxEBTD5
+	 D0fK+ZRH1evig==
+Subject: Re: [PATCH net-next 2/4] leds: trigger: netdev: flush pending sw work
+ before calling hw_control_set()
+From: netdev-bot+sashiko@kernel.org
+To: paul.louvel@bootlin.com
+Cc: andrew@lunn.ch, olteanv@gmail.com, davem@davemloft.net,
+ edumazet@kernel.org, kuba@kernel.org, pabeni@redhat.com, robh@kernel.org,
+ krzk+dt@kernel.org, conor+dt@kernel.org, Frank.Li@nxp.com, lee@kernel.org,
+ pavel@kernel.org, griffin@kroah.com, linusw@kernel.org, brgl@kernel.org,
+ woojung.huh@microchip.com, UNGLinuxDriver@microchip.com,
+ maxime.chevallier@bootlin.com, miquel.raynal@bootlin.com,
+ thomas.petazzoni@bootlin.com, pascal.eberhard@se.com, netdev@vger.kernel.org,
+ devicetree@vger.kernel.org, linux-leds@vger.kernel.org,
+ linux-kernel@vger.kernel.org, linux-gpio@vger.kernel.org
+Date: Mon, 14 Dec 2026 19:06:52 +0000
+Message-ID: <179727521263.3136.17041073388656536114@kernel.org>
+In-Reply-To: <20261210-lan9303-leds-feature-v1-2-9919377d2b93@bootlin.com>
+References: <20261210-lan9303-leds-feature-v1-2-9919377d2b93@bootlin.com>
+X-sashiko-severity: High
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 8bit
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -115,24 +69,184 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
 
-Hi,
+Thank you for your contribution! Sashiko AI review found 3 potential
+issue(s) to consider.
 
-Please find our reply to the review comment below.
+Critical: 0 · High: 1 · Medium: 0 (1) · Low: 2
 
-> Would clamping with min_t(u64, READ_ONCE(flow->vars.prob), MAX_PROB)
-> before the shift be enough here? Or should pie_calculate_probability()
-> cap prob at MAX_PROB itself? That would also cover pie_dump_stats() in
-> sch_pie.c, which appears to use the same shift.
+If you believe none of the issues are legitimate, please reply to each
+issue of Medium severity or higher and explain why the AI is wrong.
+If any of them are legitimate and you plan to respin, please let patchwork
+know by including "pw-bot: cr" as a separate line at the end of your reply
+(one such reply per series is enough).
 
-Confirmed - pie_dump_stats() does this exact unclamped shift today, so
-fixing only fq_pie's new path would diverge from pie's established,
-shipped behavior for the same computation. We'd rather propose the
-clamp against sch_pie.c directly and mirror it into fq_pie once that
-lands, rather than fork the two apart in this series.
+- [High] leds: trigger: netdev: deadlock from flush_work() under
+  rtnl_lock()
+- [Low] The patch fixes a generic bug but carries no Fixes: tag (and no
+  Cc: stable).
+- [Low] The commit message understates and obscures the bug, and it
+  breaks the LED subsystem subject convention.
 
-The rest of the comments will be addressed in v12.
+Pre-existing issues:
+- [Medium] This problem wasn't introduced by this patch, but
+  set_baseline_state() in drivers/leds/trigger/ledtrig-netdev.c ignores…
 
-Thanks,
-Hemendra
+--
+
+leds: trigger: netdev: flush pending sw work before calling hw_control_set()
+
+This patch changes set_baseline_state(). Before it calls hw_control_set(),
+it now stops the software blink timer and flushes the LED core's
+set_brightness_work. Without this, a leftover software brightness update
+can overwrite the hardware offload setting.
+
+> leds: trigger: netdev: flush pending sw work before calling hw_control_set()
+>
+> Before an LED was offloaded to hardware, it might have controlled via
+> software and scheduled a brigthness work.
+> If a driver use the same bit for enabling hardware offload or gpio for
+> software control, it might execute just after hw_control_set() has been
+> called, and erase the setting.
+
+[Severity: Low]
+This isn't a bug, but I have a few comments on the commit message.
+
+The LED subsystem convention is to capitalize the description after the
+prefix, for example:
+
+leds: trigger: netdev: Flush pending sw work before calling hw_control_set()
+
+There are some typos: "brigthness", "it might have controlled" (missing
+"been"), and "If a driver use".
+
+Is the problem really limited to drivers that share a bit between offload
+and software control? The hw_control_set kernel-doc in include/linux/leds.h
+says:
+
+    Deactivate hardware blink control by setting brightness to LED_OFF via
+    the brightness_set() callback.
+
+So a stale brightness_set() or brightness_set_blocking() call that runs
+after hw_control_set() would undo the offload on any driver that follows
+this contract. For example, qca8k_led_brightness_set() in
+drivers/net/dsa/qca/qca8k-leds.c writes to the same field that
+hw_control_set programs for rule control:
+
+    val = QCA8K_LED_ALWAYS_OFF;
+    if (brightness)
+        val = QCA8K_LED_ALWAYS_ON;
+
+Could the changelog also describe the triggering sequence? First the LED
+blinks in software (rx/tx via led_blink_set_oneshot()). Then a mode
+attribute write or NETDEV_UP switches it to hw control.
+
+> Disable software blink and flush any remaining work before calling
+> hw_control_set().
+>
+> Signed-off-by: Paul Louvel (Schneider Electric) <paul.louvel@bootlin.com>
+
+[Severity: Low]
+Should this have a Fixes: tag and Cc: stable? The bare hw_control_set()
+call in set_baseline_state() came in with:
+
+Fixes: 7c145a34ba6e ("leds: trigger: netdev: add support for LED hw control")
+
+Since that commit, netdev_led_attr_store() (which recomputes hw_control
+through can_hw_control()) or netdev_trig_notify() on NETDEV_UP can move a
+software-blinking LED to hw control. netdev_led_attr_store() cancels only
+trigger_data->work. It does not touch led_cdev->blink_timer or
+set_brightness_work, so a leftover oneshot tick can still run after
+hw_control_set():
+
+led_timer_function()
+  led_set_brightness_nosleep()
+    brightness_set() or queue_work(set_brightness_work)
+
+That puts the LED back under software control while "offloaded" still
+reads 1.
+
+In-tree drivers such as qca8k are affected too, not only the lan9303 driver
+added later in this series. Without the tag, stable kernels won't pick up
+this fix automatically.
+
+> diff --git a/drivers/leds/trigger/ledtrig-netdev.c b/drivers/leds/trigger/ledtrig-netdev.c
+> index 870b374fd9c48..21543303a7159 100644
+> --- a/drivers/leds/trigger/ledtrig-netdev.c
+> +++ b/drivers/leds/trigger/ledtrig-netdev.c
+> @@ -88,6 +88,8 @@ static void set_baseline_state(struct led_netdev_data *trigger_data)
+>  
+>  	/* Already validated, hw control is possible with the requested mode */
+>  	if (trigger_data->hw_control) {
+> +		led_stop_software_blink(led_cdev);
+> +		flush_work(&led_cdev->set_brightness_work);
+>  		led_cdev->hw_control_set(led_cdev, trigger_data->mode);
+>  
+>  		return;
+
+[Severity: High]
+Can this deadlock while rtnl_lock is held? set_baseline_state() runs
+under rtnl_lock() when it is called from netdev_trig_notify() and from
+device_name_store() via set_device_name(). With this patch it now
+waits on leds_wq with rtnl held.
+
+leds_wq is a single ordered workqueue shared by every LED class
+device. leds_init() creates it with alloc_ordered_workqueue("leds", 0),
+and led_classdev_register_ext() assigns it to led_cdev->wq. So
+flush_work() on this LED's set_brightness_work also waits for any
+unrelated LED work queued ahead of it.
+
+One cycle looks reachable with igc LEDs (CONFIG_IGC_LEDS, runtime PM
+set to auto):
+
+  1. Runtime PM moves the igc device to RPM_SUSPENDING and calls
+     igc_runtime_suspend() -> __igc_shutdown(). That path then
+     blocks in rtnl_lock(), which is held by step 3.
+
+  2. The leds_wq worker runs set_brightness_delayed() for an igc LED.
+     igc_led_brightness_set_blocking() -> igc_led_set() calls
+     pm_runtime_get_sync(). rpm_resume() then sleeps until the
+     RPM_SUSPENDING transition from step 1 completes.
+
+  3. NETDEV_UP arrives for another netdev-triggered LED, such as a
+     PHY or DSA LED, and sets trigger_data->hw_control to true. That
+     LED still has a set_brightness_work queued on leds_wq behind the
+     igc one from software mode. With rtnl_lock() held,
+     set_baseline_state() calls flush_work() on that work and waits
+     behind step 2.
+
+Step 1 waits on step 3, step 3 waits on step 2, and step 2 waits on
+step 1. That wedges rtnl system-wide, along with every blocking LED
+brightness update, until reboot.
+
+Before this patch nothing flushed set_brightness_work under rtnl, so
+this dependency is new. Because leds_wq is ordered, flush_work() also
+makes lockdep record a rtnl_lock -> leds_wq dependency.
+
+Would cancel_work_sync() be enough here? It removes this LED's queued
+work without waiting for unrelated items ahead of it. The pending
+LED_SET_BRIGHTNESS* bits in led_cdev->work_flags would then need
+clearing so a later run doesn't replay them. It would still wait if
+this LED's own work is already running, though. Or does the
+stop/flush need to move out of the rtnl-held paths entirely?
+
+[Severity: Medium]
+This isn't a bug introduced by this patch, but should the return value of
+hw_control_set() be checked here? The kernel-doc in include/linux/leds.h
+says:
+
+    Return 0 on success, a negative error number on flags apply fail.
+
+lan9303_hw_control_set() can return regmap or preset-lookup errors, for
+example. When that happens, trigger_data->hw_control stays true and
+"offloaded" reports 1. set_baseline_state() then returns without falling
+back to software control, so the LED is left uncontrolled.
+
+The patch doesn't make this worse. Every caller (netdev_led_attr_store(),
+netdev_trig_notify() and set_device_name()) already runs
+cancel_delayed_work_sync(&trigger_data->work) first, so the end state on
+failure is the same either way. The unchecked return dates back to commit
+7c145a34ba6e.
+
+-- 
+Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261210-lan9303-leds-feature-v1-0-9919377d2b93%40bootlin.com
