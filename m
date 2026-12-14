@@ -1,57 +1,56 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797239281;
-	b=HVLuWrQhRELoMEa2blmhutCI5jMqhlc6Oi+LcYBeiZAVIcc5j5PC+Whd6FcN2Gdl9tC/
-	 5jJn7SMv6pl5kbkwZDPDHSnKla641qzfIyn+NPA0xshQvZJafnkrP8/OXZztXsIVbtSRQ
-	 F+dIk1ebQhyQ20wvNm7Yq47jlmBMYunwRdxCXfF+M7kQMl1AgWUsDF3rOtXp+wg2PuQmI
-	 YiwazLlvDiZM3B3CskHzZ0nSOXyqNoBh1g0+aRZkLLzAs+cUZ6gJ4LIxOZ8PYVFueYVIQ
-	 oEfhOc37f5CTiZqY4LYm0JRyr6oqzpIK50dOsKnutA9SnxX0j4Lk5yOKDODH2cFGjnA==
+	t=1797239282;
+	b=l4VrpzYf1xbndd5hu+hEnNkqOtNylvRlkpJQv0nMfjqPZGGA5YohcaH6JmoofT1V+PNY
+	 LkdmhJ9l4VrP7PEascdAdW0G6wNvRAy0NBaRGTGF+I6nbFJaVL2+J7/TgmrGCn/zmjLw6
+	 30F8ocTz0mZIQZp2wodo1sVGW20AExXru3G/TX5BaPFQa/MQvmINFSEGzRKbpJgEGGVtx
+	 GJjdjpka6IkY7MkZr+Luww2vOfhMOdYtOrO2z3B0CN0+yagHoPV8r3WHFLSwYCA0847Ik
+	 h+IhTSBVSZUxPC/wO+tUZ871h9OWP4a2l5+DN7DIQZzkwQ7Sv9BYQq0AYPI106mTNgg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797239281;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797239282;
 	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
 	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=THObr/mg8dNXxXVfH9H64ZPRYK2CXsW3AR0e/pZId4Y=;
-	b=1mee+bd5YlTPrl6Ka4rcG0VT4jRS8UjR0j6OxoZleJnu/hi08QUuQA3hyzWwxxd5Xdgu
-	 q4AA4VdEYYLeQFgw2fCEy4YG9TqEEDBcmaHe0nr/OuqBGaqhiSsPJ068e360qIYBKfEax
-	 k4sxJQL3HwAmKo6/DAXMgEfpPDE+5bDrcMve7ZgyxuKOfLGKU/v6vjbkqM3CX8H1Qn1Vp
-	 zfHU/D0LO7OJwdtIb9sEfHwD3TiOq+hsWPp570y3eRwU5F92tDtOLfcSTtVwD8JpGQlE6
-	 yS95HDALOZ7gEqdqarSR2RuIkUS9yP+9wRdM2YW5jlAST0DfBKK20C2pHQNktCQicrA==
+	bh=rhSKP8bGNxRwIZjuX1L3hAq5sK2xMTpzxQemi/6klBg=;
+	b=D9SmZ7f8lLcnnKTQBE6LUUJa8SBTAPkME+bqq0F5UnP75jqurlLxwXQF63MqCKBnwWoq
+	 qwfkwd56UH8IaqcGX7vdrtRJgHTzp1f24aECoQ2M8X9rMvtKjy4y2bcMN5GIIYU2KWMZ5
+	 5aNMjhU4ZLhq3Tt4sLcv3ziK5ta+0neHSyPWh43MFusdESJjGuGLhd68yK71STfMIveYO
+	 rUw4ijB88udbUkjMJrQ2eEFzf1FBpvnf24jmeC3cn1RE43avHmRSBaannCOJbuCXkegmi
+	 0Cu4Q4vBFNMbTcN7KfoBnQClRBj7giiTIgJSB+20+QadCd4M53jpLmCrPNvZ4MnfhyQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=QjKYIScN;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Dc4AidbO;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E67266070409;
-	Mon, 14 Dec 2026 09:08:00 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3D36D607188E;
+	Mon, 14 Dec 2026 09:08:02 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=QjKYIScN
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 23A5D1F01579;
-	Mon, 14 Dec 2026 09:07:59 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Dc4AidbO
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 71C941F02812;
+	Mon, 14 Dec 2026 09:08:01 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797239280;
-	bh=THObr/mg8dNXxXVfH9H64ZPRYK2CXsW3AR0e/pZId4Y=;
+	s=k20260515; t=1797239282;
+	bh=rhSKP8bGNxRwIZjuX1L3hAq5sK2xMTpzxQemi/6klBg=;
 	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=QjKYIScNcApQV/FN7zTJ9+fe7acuEwX9dDSYX9XkUcb2/WlDJ1JiFU5NPGFFyP0wl
-	 /EZ7IVnYSGbECHsNtmTiMnj1KJRCYRFgPcxVIHFBJG6lXKTryz42nXgVM6Bp0+rOOk
-	 20fSPvk5a+TdMdAVwRxrhgWI4sItlkuk8P3siTa1xyPAc7W6j1muvm7EnuPhnMbhp6
-	 /7N31o89OT9hK5f0H981Kq7UCvNAgay51ctkk+fCX5baR9hJUznoR1EAzQ6EYOe++C
-	 9RNtrZUNyDnuTKANbWdUeDKsENJezcVci7Mu732X03Iy5kr1GjoXOSBj41K1NrSYmy
-	 wrRm5lDWtGpvg==
-Date: Mon, 14 Dec 2026 10:07:58 +0100
+	b=Dc4AidbOuqwyRHyvOHbUuUWA9hTbcau6+jzwOYO4g4TtKe5nJtKXmE22Q16N6TMJr
+	 fFXvSrj17bo1aSPZO85x5wIqDHWjzCXEyCD6u77hS648cg+v1kXaoqQCdQDKX7rLP2
+	 8iIWdlm+y04N2voDBzjAzZoSpct39iUsBPBBT5JqY5ILQjJvPPG+D70LFyThvHJFcq
+	 sEXES3Yl4labKxjJurug1+aswUgtlYTzAhXRCqEjq6feDXFv4yxau9iJCg6E8x/xD1
+	 ZXWKJ4RRvy0zX2hARN/i+o4h1x5RFkk+2F5EQE551EFhr79i7qGURreO+ENDiwy63S
+	 UKQJqgRJCt8hQ==
+Date: Mon, 14 Dec 2026 10:07:59 +0100
 From: Krzysztof Kozlowski <krzk@kernel.org>
 To: Hao Jiang <haojiang@stu.pku.edu.cn>
-Cc: "David S. Miller" <davem@davemloft.net>, 
-	Jakub Kicinski <kuba@kernel.org>, Andrew Lunn <andrew+netdev@lunn.ch>, linux-omap@vger.kernel.org, 
-	netdev@vger.kernel.org, Roger Quadros <rogerq@kernel.org>, 
-	Paolo Abeni <pabeni@redhat.com>, Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>, 
-	linux-kernel@vger.kernel.org, Siddharth Vadapalli <s-vadapalli@ti.com>, 
-	Eric Dumazet <edumazet@kernel.org>
-Subject: Re: [PATCH net] net: davinci_emac: unregister the netdev before DMA
- teardown
-Message-ID: <20261214-furious-copperhead-of-wonder-d9eca4@quoll>
-References: <20261212093129.2754599-1-haojiang@stu.pku.edu.cn>
+Cc: Mauro Carvalho Chehab <mchehab@kernel.org>, 
+	linux-media@vger.kernel.org, linux-kernel@vger.kernel.org, 
+	Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>, linux-stm32@st-md-mailman.stormreply.com, 
+	Alexandre Torgue <alexandre.torgue@foss.st.com>, linux-arm-kernel@lists.infradead.org, 
+	Maxime Coquelin <mcoquelin.stm32@gmail.com>
+Subject: Re: [PATCH] media: stm32-dma2d: manage the m2m device lifetime with
+ devres
+Message-ID: <20261214-dramatic-ancient-bug-cac0d7@quoll>
+References: <20261212092733.2752538-1-haojiang@stu.pku.edu.cn>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -63,71 +62,73 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset=utf-8
 Content-Disposition: inline
-In-Reply-To: <20261212093129.2754599-1-haojiang@stu.pku.edu.cn>
+In-Reply-To: <20261212092733.2752538-1-haojiang@stu.pku.edu.cn>
 
 
-On Sat, 12 Dec 2026 17:31:29 +0800, Hao Jiang wrote:
-> davinci_emac_remove() destroys priv->txchan and priv->rxchan, destroys the
-> CPDMA controller, and only then calls unregister_netdev().  The net device
-> is still registered and up while its DMA channels are gone, so a packet
-> transmitted in that window reaches emac_dev_xmit() (ndo_start_xmit) and
-> cpdma_chan_submit(priv->txchan) takes the lock of a freed struct
-> cpdma_chan.  priv->txchan is not cleared and cpdma_chan_destroy() frees the
-> channel immediately with devm_kfree(), so the access is a use-after-free.
+On Sat, 12 Dec 2026 17:27:33 +0800, Hao Jiang wrote:
+> dma2d_remove() releases the mem2mem device before the video device is
+> unregistered and before the interrupt is freed. v4l2_m2m_release() frees
+> struct v4l2_m2m_dev, but /dev/videoN remains registered until the
+> following video_unregister_device() call, and the IRQ stays requested
+> until devres_release_all() runs after remove() returns.
 > 
-> The driver is only usable on DaVinci/OMAP3 ARM platforms
-> (CONFIG_COMPILE_TEST builds it elsewhere but does not run it), and the
-> window requires a transmit to overlap an unbind, so ordinary testing does
-> not hit it.  Found by a static analysis of device removal ordering in
-> network drivers and validated by reproducing the use-after-free in QEMU on
-> 7.4-rc6 with the unmodified driver.  The kernel is not modified: the driver
-> is bound to a fake platform device created by a loadable module, and the
-> remove path is held open after cpdma_ctlr_destroy() from the test
-> environment so that the network stack can transmit inside that window.
+> A userspace open() that races with the removal still succeeds, and
+> dma2d_open() stores the freed m2m_dev pointer in the new context; the
+> matching close() then calls v4l2_m2m_cancel_job(), which takes
+> spin_lock_irqsave(&m2m_dev->job_spinlock) on freed memory. An interrupt
+> arriving in the same window makes dma2d_isr() call v4l2_m2m_job_finish()
+> on the freed m2m_dev as well.
 > 
-> Call unregister_netdev() before the DMA channels and the controller are
-> destroyed.  unregister_netdev() closes the device synchronously:
-> dev_deactivate_many() stops the qdisc and synchronizes with outstanding
-> transmits, ndo_stop() stops the queues and frees the IRQs, and IFF_UP is
-> cleared before it returns.  After that no path can reach ndo_start_xmit()
-> and the channels can be destroyed.  The change only moves one statement,
-> adds no locking, and remove() runs in process context.
+> Fix this by tying the m2m device lifetime to the device lifetime instead
+> of releasing it by hand in the middle of teardown.  Create the m2m device
+> before requesting the interrupt and register v4l2_m2m_release() as a
+> devres action with devm_add_action_or_reset().  Devres actions are
+> released in reverse order of registration, so the interrupt is freed
+> before the m2m device, while video_unregister_device() in dma2d_remove()
+> runs even earlier and removes the video node before either is released;
+> v4l2_open() therefore rejects new opens with -ENODEV and no context can
+> reference the freed m2m_dev.  Delete the manual v4l2_m2m_release() from
+> dma2d_remove() and from the probe error paths.  An interrupt delivered
+> while the video device is being unregistered still sees a valid m2m_dev,
+> so no new race window is introduced.
 > 
-> Fixes: 3ef0fdb2342c ("net: davinci_emac: switch to new cpdma layer")
+> Fixes: 002e8f0d5927 ("media: stm32-dma2d: STM32 DMA2D driver")
 > Reported-by: Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>
 > Signed-off-by: Hao Jiang <haojiang@stu.pku.edu.cn>
 > ---
-> Tested in QEMU on 7.4.0-rc6 (CONFIG_KASAN=y, CONFIG_DEBUG_SHIRQ=y) with a
-> fake davinci_emac platform device that supplies an MMIO window, a fixed
-> clock, one fake IRQ and a zero-descriptor CPDMA pool; the driver source and
-> the module under test were not changed, only the test environment was.  The
-> remove() path was held open after cpdma_ctlr_destroy() by a kretprobe in
-> the test environment only, and one packet was queued through
-> dev_queue_xmit() from another CPU inside that window.  Without this patch
-> the KASAN report below appears in 3 of 3 boots.  With the patch the same
-> run completes with no report in 2 of 2 boots: the netdev is already down
-> when the window opens (flags 0x1002) and dev_queue_xmit() returns
-> NET_XMIT_DROP without entering emac_dev_xmit().  A reproducer is available
-> privately on request.
+> Tested in QEMU on Linux 7.4-rc6 (292ac9b693fa) with CONFIG_KASAN=y,
+> CONFIG_DEBUG_SHIRQ=y and CONFIG_DEBUG_OBJECTS=y: without the patch the
+> KASAN report below appears on 3/3 runs; with this patch applied to the
+> same kernel and the same workload the same unbind still reaches the
+> widened removal window, the racing open() is rejected because the video
+> device is already unregistered, and no report appears (1/1).  The
+> unpatched module was re-run with the same harness to confirm the trigger
+> still reproduces.  The driver and its v4l2-mem2mem dependency were built
+> from that tree.
+> A reproducer is available privately on request.
 > 
-> Frames marked [test_env] in the reports below are from the test helper
-> module that models the missing hardware; they are not part of the driver
-> under test.
+> [   11.947734] BUG: KASAN: slab-use-after-free in _raw_spin_lock_irqsave+0x3b/0x60
+> [   11.947750] Read of size 1 at addr ffff88800c5f4a30 by task sh/73
+> [   11.947768] CPU: 1 UID: 0 PID: 73 Comm: sh Tainted: G           O        7.4.0-rc6 #2 PREEMPT(lazy)
+> [   11.947785] Call Trace:
+> [   11.947796]  <TASK>
+> [   11.947976]  v4l2_m2m_cancel_job+0x97/0x320 [v4l2_mem2mem]
+> [   11.948080]  v4l2_m2m_ctx_release+0xd/0x30 [v4l2_mem2mem]
+> [   11.948119]  dma2d_release+0x5f/0xa0 [stm32_dma2d]
+> [   11.948133]  v4l2_release+0x12b/0x1a0
+> [   11.948147]  __fput+0x1f1/0x4b0
+> [   11.948190]  __x64_sys_close+0x50/0x90
+> [   11.948288] Allocated by task 83:
+> [   11.948327]  v4l2_m2m_init+0x45/0x1c0 [v4l2_mem2mem]
+> [   11.948355]  dma2d_probe+0x349/0x4a0 [stm32_dma2d]
+> [   11.948491] Freed by task 91:
+> [   11.948526]  kfree+0x31f/0x500
+> [   11.948534]  dma2d_remove+0x4b/0xa0 [stm32_dma2d]
+> [   11.948609] The buggy address is located 560 bytes inside of
+> [   11.948609]  freed 1024-byte region [ffff88800c5f4800, ffff88800c5f4c00)
 > 
-> [    9.051143] BUG: KASAN: slab-use-after-free in _raw_spin_lock_irqsave+0x3b/0x60
-> [    9.051161] Read of size 1 at addr ffff88800a6d6c90 by task repro/83
-> [...]
-> [    9.051430]  cpdma_chan_submit+0x97/0x120 [ti_cpsw_common]
-> [    9.051563]  emac_dev_xmit+0xde/0x2f0 [davinci_emac]
-> [    9.051587]  dev_hard_start_xmit+0xd0/0x3a0
-> [    9.051607]  sch_direct_xmit+0x199/0x490
-> [    9.051706]  __dev_queue_xmit+0xabc/0x1ce0
-> [    9.051944]  trigger_fn+0x327/0x350 [test_env]
-> [    9.052538]  cpdma_chan_destroy+0xa6/0x100 [ti_cpsw_common]
-> [    9.052566]  davinci_emac_remove+0x61/0xe0 [davinci_emac]
-> 
->  drivers/net/ethernet/ti/davinci_emac.c | 4 ++--
->  1 file changed, 2 insertions(+), 2 deletions(-)
+>  drivers/media/platform/st/stm32/dma2d/dma2d.c | 28 +++++++++++++++++----------
+>  1 file changed, 18 insertions(+), 10 deletions(-)
 
 You sent multiple independent patches, to multiple independent
 subsystems. The amount of these patches clearly suggest this was
