@@ -1,101 +1,95 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.167.48
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797276799;
-	b=lbB/l7fBY77vYyMTOoRoa9ZYnKZO3G0/rT+UEalzh0V7i5+eOMEZ5Xa5Z4MrYJ1WrDrF
-	 DESTgjBuS2XKMkS+1X82Jiy5KKw+pN2QB6uOttZJHCEut2p3QuMgzSi2UpdGK37bbwOpg
-	 fD/RPTJdEiXhzwEzoKpcjPi6LWu6sl/T5opQI/WPFdO70NhDP393jG/MWpg8sSSxeTMWe
-	 7RsjxtQ6KeOcbNnz5Hiub1+UPZPOJAjKp65r8aHn0upTSJHHUTbekYDzAL99ICXvYRrB6
-	 qPb9Tph5UT25dp69vF9DrtDYFZ+znTEgbAkUExnXuyU5BLAULUbDGnv4oH8tYdRqj7w==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797276799;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
-	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
-	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
-	bh=iDP4sKJePHxOr3f+C+77c9g4XNB+GuJyuNksMTcoHbk=;
-	b=ReCv+FgTuDC2dMT5Ko5BUhxa+enfY9nYAIeyX9CSWjotfgBjgaACpbJVLGZH7u5HcnCI
-	 eaiISrxPzXUdkXJt7LwmlSlgjPQQjm2aKVD8akpahR1dxR5w0Gl2QQL4XCDLUexiC/L2V
-	 feDz3Llxyhb1sF2aTpdAZJ+Fx1JYNxV+XQGBCLna0HauLOm8kBBia5WvKMyssoSmBzi++
-	 2Yi1Sc6P2ziA7vZg5IXLkz4yeh/PFh4D9AG6Z8RRFnlD2p9VqsmwYt5R0O/CCEajZT+GI
-	 UQRsafCzxh7z9IES7+h9eZdQnRR5QLQUarRSzMy3O3/g2YYZRu+yTRHBPrf5scw8CfA==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b="SlfvYe/X";
-	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.167.48
-Received: from mail-lf1-f48.google.com (mail-lf1-f48.google.com [209.85.167.48])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=198.175.65.15
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1797276808;
+	b=uQTc6k+mnkjPb2a2oRvXKMSirSisI6AQ6PZRfqBwXHCSMT1aHDEGPuBmDkQ/UWD0c8Gc
+	 CGzS8tk327EjZmSUkmD78tffP9GvzyRbJVruhPW08YRi6oq5kxPOO+tpNPB18MRPbfWUO
+	 AlQTlNydzcBuTQCSQRwMiTS0J0HSJzbNZbowQIfS67kyI12zrqUnQ4xla8tJA0Xgfbwrl
+	 GsU1T9kywD8Q+lod+BhsVFmH7dYoN+zLwdGszCs1bHf3JJpmG8kVfgafpB7OzeswdzA+O
+	 ImTxT4QqPpcDavmFoFOTZ04kVPXi0D80WLReFFnDvwuV25yDdKRiob+lY3/i6kjLu1w==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797276808;
+	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
+	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
+	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:From:To:Cc:Subject:
+	 Date:Message-ID:X-Mailer:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=emG/ZNPSo62O/5TxDUX59PVqCmhcEm9yWo1y0RH3Nn0=;
+	b=cJtiTJYKVearWxDJERgaTE1DcGR69mXdAyjbKj2Bws41UT+a1069vG31G8TcVcFMhsyC
+	 nbClmWO7mYszrsn+fmMS6O+ASYhI+OwR/Qh1lNehKdG/8duQECrlQvcfHBh1/YEjEdD+9
+	 nI6I2Hjxm9N8LNPUm+gb+Z6FbiVFiS7GEW6B6E6BIR8nxOuaobRyAVmGdt5HRdPSkRPWz
+	 IvrhZ9QaIqW4/1OHNpcpFtBys7U0eH/2PN6H68kMeNEEjti1f494qXY7q2ionRicJxzy1
+	 kXm+mtUqUw0WXUMWUc3COgCvGhlgFS6FwW7w/hKxH8byewm2PROAacfDnWwd9Lus0ww==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=linux.intel.com;
+	spf=pass smtp.mailfrom=linux.intel.com;
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=IJQujrbl;
+	arc=none smtp.remote-ip=198.175.65.15
+Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.15])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9A18F606A31D
-	for <linux-kernel@vger.kernel.org>; Mon, 14 Dec 2026 19:33:18 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9A18F606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 31818606A31D;
+	Mon, 14 Dec 2026 19:33:27 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 31818606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.intel.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.intel.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=SlfvYe/X
-Received: by mail-lf1-f48.google.com with SMTP id 2adb3069b0e04-5be4fea434bso377893e87.1
-        for <linux-kernel@vger.kernel.org>; Mon, 14 Dec 2026 11:33:18 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1797276797; cv=none;
-        d=google.com; s=arc-20260327;
-        b=NojCNgbT2Nf1UztSnU58QgHyjRVCJvnjcnrttpOnSCy0KTJzYKoYACddVGxIWysdvh
-         QMkTxGytjKZK4j3VdMwUp9dFd2OC693Kba6gzJ5ANXFAytq8jBNHHGsFWnp9drdX1H++
-         RkOoZiAFo0Rp0euASWxMkU5OgxgFh0YrcqDmB7Nf/nj/ELpElC9MLMceSFgoktxD4mFL
-         X6ihvD43AJocOVD9xsc/0VHMEh963N4eTsEuOC3SoxUI8WmMMRlKA94yv/vZzykh5XXb
-         sMa+yY6ATx8b6CFRerpQhCzw/QbCA3YwFxiEtaHmONUoz1M9Gpe/T1cGyUqbiWnCpt0N
-         wZ+w==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=content-transfer-encoding:cc:to:subject:message-id:date:from
-         :in-reply-to:references:mime-version:dkim-signature;
-        bh=iDP4sKJePHxOr3f+C+77c9g4XNB+GuJyuNksMTcoHbk=;
-        fh=5y3GDNQYdEoptxRJdg5BKw6RBCg4uCT5hn33jf75OSc=;
-        b=MYCaZPFDIbnYuYleej9i2Og9K4KJq/0ednTNCJHsUdSDDs3m0Yvntbb5uzi3+gVari
-         yuc1YQNwku9xWMdARWvW2GS56iS0TibDA/mqTgb4QyfEhsq73f91W199WEtERaY8cI/V
-         6jk68heqsMqE2m4JqQqN9PyMvNubJt1FlE35UGiohL2O9Nuy8EWI2ICrZ4ZliO+SCyUy
-         z+hEfiwjdWsBvZb9tGiyHZQMpRaBMAFmMVbfqhLWKVYYZCBCEFUcP9zcWt1iO6G9+qK7
-         Ewv2g7xTUCpQ+pPvyRtpEptBJqcVr2rs8qnXx7YWC4lggkNqTSo+wM6vQdRsZJXuoN/Z
-         NcDw==;
-        darn=vger.kernel.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=IJQujrbl
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797276797; x=1797881597; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=iDP4sKJePHxOr3f+C+77c9g4XNB+GuJyuNksMTcoHbk=;
-        b=SlfvYe/XHhMfdRxWrusU3Z3MxZdfPTlPHR+LMxANZgATngHARsKfeta6LoIUy3WB7D
-         rsYq6g1oaiGlP+ce8ARocaah0SFHWMoWNXtaRyH0c1FQ/X2LLp9Eq3yO3AwGIV4abnrc
-         37yPCA5dKjCRubszSlM++uV3lL27Ft97ImaPHgYjexLIFMGkpwVgxQTVXcw2Y9t/gaUY
-         sD2JTqlTSw5/2/lVWJwzjajo7WvaIZf/YSBPktpks4k83kX5jbFnu11aSmM1jlMNcPBZ
-         xBQTgBvDv8Q18n1CPgYK9E7IE1nay1eq8NSN9QQhxdVeN7nm5/6mg5mVCm6hcm7+/b9y
-         nWxQ==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797276797; x=1797881597;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=iDP4sKJePHxOr3f+C+77c9g4XNB+GuJyuNksMTcoHbk=;
-        b=FDBKZ2krj/eX2nlMWnV1VQKHr9AY8G2VZS9IOL77zVDwOYIqHbOgoAbaRBQ6ozKGgX
-         95OB3CQohGIC1pHijdGWbHnXQwx+oEtYoNghwCPZxnNSGso2xTbyr071LAxOqIp90waS
-         Xkn0LopZ7Z9uDrZzQ6tCjg4OCWf+fiBAaI2D9Iw3eod5vkiq/vZEcyv4SIjPivDQy7FY
-         HRXdAaieAVsOpQA5eom9qXm27UYPC1eTDxonFAbquWT0O+ur/n5HoD666wFdcSfH8DVn
-         zQI8raXkQbXTNMUR+uoi2YW2ouU+nS39SozLsQnHeD+pGfaGFYpj5bnHz7/jSPJ0xZQu
-         VY/Q==
-X-Forwarded-Encrypted: i=1; AL+hErEo4sFI/p5IoFFcmLfQV3SSZnVLWfFgBuEi6371zAWFvEI1+LSMc4KEGoEFKleFztCaBazxf0RIIXeVMkI=@vger.kernel.org
-X-Gm-Message-State: AB4q+uEcvi8L8fb+I8ODSvPCiCnY6oO180ADfodDhxJY1eCKEEYfsd86
-	NLZIiX7ye2c2r6lWTCvieigLVV/ZtbJBYwSsBn4nrqYCxUOGTpnF10Uxi+2i7JVoOBN6VwKxBVk
-	/pdsbkHplbFBA8M4bC0t4hXZZKz3AOYM=
-X-Gm-Gg: AZFdTZeEH0VibcEZGhF5yiUy/6wTZwmEWWsVFLuFarmD08cubWbCLsB4y9h61iyVWJ/
-	WCse0TCiResV1ad4jwiYDmws0gVESZMCMlTld9v2l+lwoc9GGJVD+0zDHHxCsKIbqHhw2tPGjzK
-	n9ALWbFZC3PQqWN83sHEji5oA4sSSY5FKcxYDIniHQlx7QzzdvDzzQvrje/M08t3gUe+pbKoI5w
-	jHVqKaB2A45md5NLGme8KCL86suW1rO/6jhyowMPXP1BQXx7aZdkRKebQhSQ7yXkQPY+oq3bjpE
-	exbkfNrOCuMxQOv6nbiWhf4RNXyGJ1mtThJhB2/SVubw+Lus3MPCuW+82ruwun5vEtbuV6JUfdq
-	puW52N+KxpbpkC9dT7F5KXKfvSFvnYJ7emMBhuXry9WvG0YyMWWX1JLLsv0vxEo5dOTSAh/70Ko
-	yhioprORmGc16LFIeYkSYeBFrs3pMhxLZ55Nb/z21LhMNfotChBVQ/+MnKLxFu2TDRIXN5
-X-Received: by 2002:a05:6512:ac1:b0:5c3:a4f0:a70f with SMTP id
- 2adb3069b0e04-5c53e8bee14mr6623e87.8.1797276796705; Mon, 14 Dec 2026 11:33:16
- -0800 (PST)
+  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
+  t=1797276808; x=1828812808;
+  h=from:to:cc:subject:date:message-id:mime-version:
+   content-transfer-encoding;
+  bh=emG/ZNPSo62O/5TxDUX59PVqCmhcEm9yWo1y0RH3Nn0=;
+  b=IJQujrblbq9kNqCujodNWnwl+eANBiNfnAqGovK+A+dK5jKp71dFJ1e/
+   DWXANfbMFsuHfM7+JAOPU6cuCvLaQwHF7pd8dcEYKlO8LKo7pLdw7Bre5
+   kOooPEgkRwLTfXP/RqWNGdSdR3nj3NecCJxTxipoWMTNOhhco5c3uMj/4
+   10d3AB3X+fewuJ37ESMcb92ysKL72yW/YYlci71mh04VHcjQ9UFRTNN5y
+   8fTjuZU0SVDGC63siYukfPKTQYnvDnbXH2LFpsS+xFkldMsvZhqq7/5Xn
+   nzGd1Sg/oTyBjkQqOnIeyW8RinpzA/REy902SWjev6aco8ipL4C2IqJ7Y
+   w==;
+X-CSE-ConnectionGUID: CLXOkM/9REuo9xOuSZIzWA==
+X-CSE-MsgGUID: o8TAxeCeQlmadhTZEZOM4g==
+X-IronPort-AV: E=McAfee;i="6800,10657,11996"; a="6329707"
+X-IronPort-AV: E=Sophos;i="6.29,101,1794902400"; 
+   d="scan'208";a="6329707"
+Received: from fmviesa013.fm.intel.com ([10.60.135.153])
+  by orvoesa107.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 14 Dec 2026 11:33:27 -0800
+X-CSE-ConnectionGUID: 3sU5xrFiQi2w4NdR2hasFA==
+X-CSE-MsgGUID: SO4hPgomSwy5atKDdu2Q5Q==
+X-ExtLoop1: 1
+X-IronPort-AV: E=Sophos;i="6.29,101,1794902400"; 
+   d="scan'208";a="18741083"
+Received: from ijarvine-mobl1.ger.corp.intel.com (HELO localhost) ([10.245.245.177])
+  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 14 Dec 2026 11:33:19 -0800
+From: =?UTF-8?q?Ilpo=20J=C3=A4rvinen?= <ilpo.jarvinen@linux.intel.com>
+To: linux-pci@vger.kernel.org,
+	Bjorn Helgaas <bhelgaas@google.com>,
+	Lorenzo Pieralisi <lorenzo.pieralisi@arm.com>,
+	Rob Herring <robh@kernel.org>,
+	=?UTF-8?q?Krzysztof=20Wilczy=C5=84ski?= <kw@linux.com>,
+	Alex Deucher <alexander.deucher@amd.com>,
+	=?UTF-8?q?Christian=20K=C3=B6nig?= <christian.koenig@amd.com>,
+	Jani Nikula <jani.nikula@linux.intel.com>,
+	Joonas Lahtinen <joonas.lahtinen@linux.intel.com>,
+	Rodrigo Vivi <rodrigo.vivi@intel.com>,
+	Tvrtko Ursulin <tursulin@ursulin.net>,
+	Matthew Brost <matthew.brost@intel.com>,
+	=?UTF-8?q?Thomas=20Hellstr=C3=B6m?= <thomas.hellstrom@linux.intel.com>,
+	=?UTF-8?q?Micha=C5=82=20Winiarski?= <michal.winiarski@intel.com>,
+	=?UTF-8?q?Ville=20Syrj=C3=A4l=C3=A4?= <ville.syrjala@linux.intel.com>,
+	David Airlie <airlied@gmail.com>,
+	Simona Vetter <simona@ffwll.ch>,
+	dri-devel@lists.freedesktop.org,
+	amd-gfx@lists.freedesktop.org,
+	intel-gfx@lists.freedesktop.org,
+	intel-xe@lists.freedesktop.org,
+	Anthony Pighin <anthony.pighin@nokia.com>
+Cc: linux-kernel@vger.kernel.org,
+	=?UTF-8?q?Ilpo=20J=C3=A4rvinen?= <ilpo.jarvinen@linux.intel.com>
+Subject: [PATCH v3 00/16] PCI: Resource release fixes and improvements
+Date: Mon, 14 Dec 2026 21:32:43 +0200
+Message-ID: <20261214193310.1954-1-ilpo.jarvinen@linux.intel.com>
+X-Mailer: git-send-email 2.47.3
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -105,50 +99,99 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <20261214104354.200832-1-sshegde@linux.ibm.com> <20261214104354.200832-9-sshegde@linux.ibm.com>
-In-Reply-To: <20261214104354.200832-9-sshegde@linux.ibm.com>
-From: Matt Turner <mattst88@gmail.com>
-Date: Mon, 14 Dec 2026 14:33:04 -0500
-X-Gm-Features: Aa3M54oLIwqXpxFXLXud_jHduqYUPtvXPEP3MtsecIvneUd-HHQYn1QE-WCYtKg
-Message-ID: <CAEdQ38E0=UcSrYWYeAOGqNZzFnMmNCp85zvc3sowpeBxZVs1_g@mail.gmail.com>
-Subject: Re: [PATCH v4 8/9] powerpc/cacheinfo: Move to generic cacheinfo
-To: Shrikanth Hegde <sshegde@linux.ibm.com>
-Cc: maddy@linux.ibm.com, linuxppc-dev@lists.ozlabs.org, 
-	linux-kernel@vger.kernel.org, gregkh@linuxfoundation.org, rafael@kernel.org, 
-	dakr@kernel.org, johan@kernel.org, driver-core@lists.linux.dev, 
-	mingo@kernel.org, peterz@infradead.org, tglx@kernel.org, 
-	sudeep.holla@kernel.org, christophe.leroy@csgroup.eu, kprateek.nayak@amd.com, 
-	srikar@linux.ibm.com, tim.c.chen@linux.intel.com, yu.c.chen@intel.com, 
-	ritesh.list@gmail.com, jhladky@redhat.com, blum@kernel.org, 
-	venkat88@linux.ibm.com, samir@linux.ibm.com
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
 
-On Mon, Dec 14, 2026 at 5:45=E2=80=AFAM Shrikanth Hegde <sshegde@linux.ibm.=
-com> wrote:
-> @@ -6,10 +6,11 @@
->   * Copyright (C) 2010 IBM Corporation
->   */
->
-> -
->  #define pr_fmt(fmt) "mobility: " fmt
->
-> +#include <linux/cacheinfo.h>
->  #include <linux/cpu.h>
-> +#include <linux/cpuhplock.h>
+Hi all,
 
-<linux/cpu.h> already includes <linux/cpuhplock.h>. The removed blank
-line above pr_fmt is unrelated to this patch.
+Releasing a PCI resource does not care what resides underneath it. A
+released bridge window takes its children along, including regions
+requested by drivers, which can corrupt the resource tree once the
+window and its resources are assigned elsewhere.
 
-> @@ -367,20 +367,20 @@ void post_mobility_fixup(void)
->        * We don't want CPUs to go online/offline while the device
->        * tree is being updated.
->        */
-> -     cpus_read_lock();
->
-> +     cpus_read_lock();
->       /*
->        * It's common for the destination firmware to replace cache
+This series makes pci_release_resource() refuse resources with children
+and adds pci_release_resource_tree() that releases only PCI resources.
+The check and the release are done under resource_lock, which the
+resource core now exposes. Exposing resource_lock is probably the most
+debatable part; an alternative to this would be to pass check and
+release callbacks to a new resource core function.
 
-This separates the comment from the cpus_read_lock() call it
-describes. I think the original layout should stay.
+The first 5 patches are related fixes.
+
+The most immediate effect of these changes is for driver initiated BAR
+resizes, which could fail if there are any extra resources underneath
+the one to be resized. My impression is that this is not the case with
+any of the GPU drivers using BAR resize but it would be good still that
+GPU people take a look and test as needed.
+
+The series is a prerequisite for sizing already assigned bridge windows.
+
+
+The resource fitting and assignment algorithm race conditions due to
+insufficient locking are out-of-scope. Besides what's already on
+pci/resource to improve locking, I've unsubmitted series to bring
+pci_assign_resource() and pci_bus_alloc_resource() under res_setup_lock,
+and some PCI host bridge scanning pci_rescan_remove_lock improvements
+in another series.
+
+v3 is largely just fixing corner cases related to IORESOURCE_PCI_FIXED
+handling, which itself is already a corner case.
+
+v3 is based on top of pci/resources (to avoid sashiko from flagging
+already solved locking issues).
+
+v3:
+- Based on top of pci/resource due to locks added there
+- Release PCI_FIXED resources during rollback to allow release succeed
+- Propagate release error better
+- Add error handling to pci_release_resource() call just in case (it
+  shouldn't fail; see the race fixes series note above)
+- Always fail BAR resize on pci_dev_resource alloc failure to ensure
+  rollback can restore resources as they were (drops old patch 3)
+- Ensure window is disabled on rollback claim failures (new patch 1)
+- Two new asserts, one required moving pci_res_setup_lock() into
+  drivers/pci/pci.h
+- Note about break statement and nested loops
+
+v2:
+- Add a patch to prevent destruction of IORESOURCE_PCI_FIXED resources
+- Do not restore old BAR size if it wasn't changed
+- In release_leaf_resource() pass release_child=false instead of true
+  because it's more logical (no functional impact)
+- Tweaks to changelog text + one more Fixes tag
+
+
+Ilpo Järvinen (16):
+  PCI: Disable bridge window that cannot be reclaimed on BAR resize
+    rollback
+  PCI: Release all resources before restoring them in BAR resize
+    rollback
+  PCI: Set new BAR Size only after releasing the BARs for BAR resize
+  PCI: Consistently use Header Type to detect bridge headers
+  resource: Check that the resource is in the tree when releasing it
+  resource, kunit: Add test for releasing a resource not in the tree
+  resource: Add release_leaf_resource()
+  resource, kunit: Add test for release_leaf_resource()
+  PCI: Do not release resources with children in pci_release_resource()
+  resource: Rename next_resource() and for_each_resource()
+  resource: Make resource_lock and resource tree traversal available
+  resource: Add release_resource_locked()
+  PCI: Split pci_resource_post_release() out of pci_release_resource()
+  PCI: Add iterators for devices and resources in bus windows
+  PCI: Keep the range of fixed resources when releasing them
+  PCI: Release only PCI resources when releasing a resource tree
+
+ drivers/pci/bus.c       |  36 ++++++++++
+ drivers/pci/pci.h       |  34 ++++++++++
+ drivers/pci/setup-bus.c | 124 ++++++++++++++++++++++------------
+ drivers/pci/setup-res.c | 144 ++++++++++++++++++++++++++++++++++++++--
+ include/linux/ioport.h  |  23 +++++++
+ kernel/resource.c       |  75 +++++++++++++++------
+ kernel/resource_kunit.c |  44 ++++++++++++
+ 7 files changed, 411 insertions(+), 69 deletions(-)
+
+
+base-commit: ef77ff91a784e178526a29aabadf4d8518566959
+-- 
+2.47.3
+
