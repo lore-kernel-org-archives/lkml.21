@@ -1,57 +1,60 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=115.124.28.194
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=115.124.28.148
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
 	t=1797236561;
-	b=cGZDQLfUG1+1Yr06Ti0evgUIYLkhIbwSRaoE0F3PxH7CFw5sILqWTnXzU+7lTYWUU/OR
-	 OVAyeYG59prkZIEwWAMQO8XPHTdT6EgV1DK5wMSbXJI/GeGJuUCT2RCtV1RXhxH3DiMA8
-	 ylD8617MH9sdDGohWIJ+pd8bYgVHUOIF6LZQSBrQ0i/atzzJtP7GuEInSEMvmO7yOXGGJ
-	 jIa/WeX7fvabq3WaYw5bOoW5Bmt+3Ybgokgh9JayxL93LCx04qKA674iJc5giAWCtpNEw
-	 3za39KjgWahCKx27KsifvqvBQj2g9RVqn80HasGwIJYS2G00E7kgYHkhNNEcfZpQy2g==
+	b=qubDRJ++mL9PvZ33NjvKehAQ8UKt8jzl/mEUQtnMyA8Kw9N08vm2++/fpg10fxH/9SWt
+	 7IfRm/jtmHaBnl5cCWnUFDNaE3XWoojpZVxQmS92Vj1iHrGPTnF+xwyepc4vZXoPBj7zO
+	 pSID1iDk+OcuNItPWE2ewfFxmG8T4cxsmrQIM6Hrn1H75aSuMS5znelLtpKQph3Mny8Uo
+	 9Vc//dA42LaM+9bodEQg0BdkI4YxZzBfV3u+N4iFree7jedVlyozMWjISjyz1FfmqpDKi
+	 PEfzYm/Ut/2s5cVZFXFnpABoLFBMHV37wNes36JX0R0pX4Y0v7DyWaVuM8DnBObbxpA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
 	a=rsa-sha256; c=relaxed/relaxed; t=1797236561;
 	h=DMARC-Filter:DKIM-Signature:X-Alimail-AntiSpam:Received:From:To:Cc:
 	 Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
 	 Content-Transfer-Encoding;
-	bh=Yax80pz2mMrfTkhBtGh9kZesn0Nl21YLv/+6Src/OlE=;
-	b=IHNvh5whW6vggahCHk7KWdt9Q7ReFqAoR0PHOYrywjZGStxKKKRL9QTQWcKX9+Fol1Qy
-	 zD2Hm/333bZCvn3e8Jzv6MWW7FojUljbLvvgRZe223m6esKeDUzUOBieRnFQoTgYLdqgW
-	 MB4nCCkjmXewY4H/2YHMTx6xOzm0drqtFrnfcj24qs/aI+yy7jo3jINhAHaDlDTXOJADT
-	 4B0MXdsY0K6sQwNuGWpkwD+wIyLk7rLMpEfSbMnwsnldxRMSOpboH+P9+x+xVQwzoezU/
-	 Cxx0a5TJARTEQw8l1F4P6vxi5TSQNiYcZ+rEXc1D/jtFV/b4V38x+Nuzsds5BE0982Q==
+	bh=xWLYH+UnQkOjTop9DCAl7vJ4gCC4UJHLOeljGX1958U=;
+	b=0Kl3qVIIq75/Gwg7uK63xToKXrROnmNlHzyVLSThhT24/aqfz5Ki+Iq1u9T4skjp7c7V
+	 RulC6NeFhOs1vcEh+gr5j3Lt29PBlI6dt+8yj01uKXdZis/2XNENgNQ3/8hFKvcbf/QGd
+	 WEn2wLByIAeYV2Ec4Da36SKumiNBxeBWNZRn995yqWvdbvZK2X+bY8Dqi7oFIVp92/h7b
+	 /HxFidK+nRBweDYezjLQ7XZQxt+yDdDgc2jsw89y6eMumrkPX0hzMrV4gUetGAuVrIOrv
+	 IKh4uf3yVF2YmLV4cIbTrf6EoSdbZhu8x7bnJO4kaU9deXKi0kjGD2w6cON5RI4h0AQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=none header.from=xiaopeng.com;
 	spf=pass smtp.mailfrom=xiaopeng.com;
-	dkim=pass header.d=xiaopeng.com header.i=@xiaopeng.com header.a=rsa-sha256 header.s=default header.b=qn8geVxX;
-	arc=none smtp.remote-ip=115.124.28.194
-Received: from out28-194.mail.aliyun.com (out28-194.mail.aliyun.com [115.124.28.194])
+	dkim=pass header.d=xiaopeng.com header.i=@xiaopeng.com header.a=rsa-sha256 header.s=default header.b=e0CiRYYw;
+	arc=none smtp.remote-ip=115.124.28.148
+Received: from out28-148.mail.aliyun.com (out28-148.mail.aliyun.com [115.124.28.148])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BF23C606A6A7;
-	Mon, 14 Dec 2026 08:22:40 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org BF23C606A6A7
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EF1AE606A69F;
+	Mon, 14 Dec 2026 08:22:39 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org EF1AE606A69F
 Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=xiaopeng.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=xiaopeng.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=xiaopeng.com header.i=@xiaopeng.com header.a=rsa-sha256 header.s=default header.b=qn8geVxX
+	dkim=pass (1024-bit key) header.d=xiaopeng.com header.i=@xiaopeng.com header.a=rsa-sha256 header.s=default header.b=e0CiRYYw
 DKIM-Signature:v=1; a=rsa-sha256; c=relaxed/relaxed;
 	d=xiaopeng.com; s=default;
-	t=1797236553; h=From:To:Subject:Date:Message-ID:MIME-Version;
-	bh=Yax80pz2mMrfTkhBtGh9kZesn0Nl21YLv/+6Src/OlE=;
-	b=qn8geVxXfIk0W5OYip0zfRJc6H6WpKQ1nNqLtTqhUrg38xtu0h8ivw94859yiu0FYvn0flRfhbIFGHMmZzgjOyj+hY5LhzTR5uTg4Ivl2rQIAy+ZUm3TdvopN9MXsCZXXAm0ImzjO4WoHn5SWaRFpCJz+t7rUWdFMrumvZ4PsYo=
-X-Alimail-AntiSpam:AC=CONTINUE;BC=0.07445618|-1;CH=green;DM=|CONTINUE|false|;DS=CONTINUE|ham_alarm|0.0370996-0.00246958-0.960431;FP=1102102320236739751|0|0|0|0|-1|-1|-1;HT=maildocker-contentspam033037032112;MF=zhugl3@xiaopeng.com;NM=1;PH=DS;RN=3;RT=3;SR=0;TI=SMTPD_---.kNO.av0_1797236552;
-Received: from DESKTOP-UL5U09E.xiaopeng.local(mailfrom:zhugl3@xiaopeng.com fp:SMTPD_---.kNO.av0_1797236552 cluster:ay29)
+	t=1797236551; h=From:To:Subject:Date:Message-ID:MIME-Version;
+	bh=xWLYH+UnQkOjTop9DCAl7vJ4gCC4UJHLOeljGX1958U=;
+	b=e0CiRYYweSOhOGIaiAEUjBLBelLS5zCCkBpEZQAqiN2h0NRiC5X/yUWo5sxzuRTaZ94mcQSVBwdU1RmfDq4kzZ0AsE9ERraldd2e73C30Dru2KtsJmFLKkvB4U39RDicMN0vqroyCZN2608TSWz28ZwlkJfgZLjwXo0umzu6JDU=
+X-Alimail-AntiSpam:AC=CONTINUE;BC=0.1962228|-1;CH=green;DM=|CONTINUE|false|;DS=CONTINUE|ham_system_inform|0.0349191-0.000897419-0.964184;FP=16646188359112320326|0|0|0|0|-1|-1|-1;HT=maildocker-contentspam033037032112;MF=zhugl3@xiaopeng.com;NM=1;PH=DS;RN=6;RT=6;SR=0;TI=SMTPD_---.kNOjZH8_1797236550;
+Received: from DESKTOP-UL5U09E.xiaopeng.local(mailfrom:zhugl3@xiaopeng.com fp:SMTPD_---.kNOjZH8_1797236550 cluster:ay29)
           by smtp.aliyun-inc.com;
-          Mon, 14 Dec 2026 16:22:32 +0800
+          Mon, 14 Dec 2026 16:22:31 +0800
 From: Guanglei Zhu <zhugl3@xiaopeng.com>
-To: Alexandre Belloni <alexandre.belloni@bootlin.com>
-Cc: linux-rtc@vger.kernel.org,
-	linux-kernel@vger.kernel.org
-Subject: [PATCH v2] rtc: ds1307: take the day of the week from the date for rx8130
-Date: Mon, 14 Dec 2026 16:22:32 +0800
-Message-ID: <20261214082232.52708-1-zhugl3@xiaopeng.com>
+To: Andi Shyti <andi.shyti@kernel.org>,
+	Krzysztof Kozlowski <krzk@kernel.org>
+Cc: linux-i2c@vger.kernel.org,
+	linux-samsung-soc@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	Liu Chao <liuc63@xiaopeng.com>
+Subject: Re: [PATCH] i2c: exynos5: reject a zero clock frequency
+Date: Mon, 14 Dec 2026 16:22:30 +0800
+Message-ID: <20261214082230.52678-1-zhugl3@xiaopeng.com>
 X-Mailer: git-send-email 2.43.0
-In-Reply-To: <20261211090607.1807148-1-zhugl3@xiaopeng.com>
-References: <20261211090607.1807148-1-zhugl3@xiaopeng.com>
+In-Reply-To: <20261211101651.1859804-1-zhugl3@xiaopeng.com>
+References: <20261211101651.1859804-1-zhugl3@xiaopeng.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -63,83 +66,10 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-The rx8130 stores the day of the week as a bit position rather than as
-a BCD value:
+A correction to the note below the diffstat of this patch.  It says that
+the change was verified by compiling an x86-64 allmodconfig kernel.
+That build does not compile this driver, so the statement was wrong.
 
-        /* rx8130 is bit position, not BCD */
-        if (ds1307->type == rx_8130)
-                regs[DS1307_REG_WDAY] = 1 << t->tm_wday;
-
-rtc_valid_tm() does not check tm_wday, so the value that userspace
-passes through RTC_SET_TIME reaches the shift unchanged.  The shift is
-performed on the int constant 1, so a negative value, or one of 32 or
-more, shifts by at least the width of the operand, which is undefined
-behaviour.
-
-The RTC core leaves tm_wday unchecked on purpose: userspace is not
-required to populate it, and ds1307_get_time() itself returns -1 when
-the weekday register of an rx8130 reads 0.  Refusing such a value breaks
-a tool that reads the time and writes it back unchanged.
-
-Take the day of the week from the validated date instead, as pl031 does,
-whenever the value names no bit of the register.  The other chips take
-the day of the week as a BCD value and are not affected.
-
-Fixes: 204756f01672 ("rtc: ds1307: Fix wday settings for rx8130")
-Cc: stable@vger.kernel.org
-Signed-off-by: Guanglei Zhu <zhugl3@xiaopeng.com>
----
- drivers/rtc/rtc-ds1307.c | 18 +++++++++++++++++-
- 1 file changed, 17 insertions(+), 1 deletion(-)
-
-Derive the day of the week from the date when tm_wday names no bit of
-the register, instead of failing the call with EINVAL.  Rejecting the
-value broke RTC_SET_TIME for callers that leave tm_wday unset and made a
-read-modify-write fail when the weekday register reads 0.
-
-Tested in QEMU with i2c-stub: RTC_SET_TIME with tm_wday of -1 and of 9 now succeeds and reads back 1 for 2026-12-14 (a Monday), and the time read with a cleared weekday register can be written straight back.  Compiled in an x86-64 allmodconfig build (zero warnings).
-
-diff --git a/drivers/rtc/rtc-ds1307.c b/drivers/rtc/rtc-ds1307.c
-index 8ab28cc2f..03c474aab 100644
---- a/drivers/rtc/rtc-ds1307.c
-+++ b/drivers/rtc/rtc-ds1307.c
-@@ -337,6 +337,7 @@ static int ds1307_set_time(struct device *dev, struct rtc_time *t)
- 	const struct chip_desc *chip = &chips[ds1307->type];
- 	int		result;
- 	int		tmp;
-+	int		wday = t->tm_wday;
- 	u8		regs[7];
- 
- 	dev_dbg(dev, "%s secs=%d, mins=%d, "
-@@ -356,12 +357,27 @@ static int ds1307_set_time(struct device *dev, struct rtc_time *t)
- 		return -EINVAL;
- #endif
- 
-+	/*
-+	 * The rx8130 takes the day of the week as a bit position, and the
-+	 * RTC core does not check tm_wday: userspace is not required to
-+	 * populate it, and ds1307_get_time() returns -1 when the weekday
-+	 * register reads 0.  Take the day of the week from the validated
-+	 * date for any value that names no bit of the register, as pl031
-+	 * does, instead of rejecting the call.
-+	 */
-+	if (ds1307->type == rx_8130 && (wday < 0 || wday > 6)) {
-+		struct rtc_time calc_tm;
-+
-+		rtc_time64_to_tm(rtc_tm_to_time64(t), &calc_tm);
-+		wday = calc_tm.tm_wday;
-+	}
-+
- 	regs[DS1307_REG_SECS] = bin2bcd(t->tm_sec);
- 	regs[DS1307_REG_MIN] = bin2bcd(t->tm_min);
- 	regs[DS1307_REG_HOUR] = bin2bcd(t->tm_hour);
- 	/* rx8130 is bit position, not BCD */
- 	if (ds1307->type == rx_8130)
--		regs[DS1307_REG_WDAY] = 1 << t->tm_wday;
-+		regs[DS1307_REG_WDAY] = 1 << wday;
- 	else
- 		regs[DS1307_REG_WDAY] = bin2bcd(t->tm_wday + 1);
- 	regs[DS1307_REG_MDAY] = bin2bcd(t->tm_mday);
--- 
-2.43.0
-
+The change has now been compiled in an arm64 allmodconfig build (zero
+warnings).  The path it changes has still not been exercised at runtime,
+as the note says: it requires the Exynos platform clock setup.
