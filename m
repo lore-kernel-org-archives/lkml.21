@@ -1,80 +1,49 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=198.175.65.17
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=217.140.110.172
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797256206;
-	b=EwTgYE2fbYYytaG3tA/DsYuLEtjmbJ4i4Zv+6zK/6QBKfKrx/bvCmjtFa5CNzVB1zUt7
-	 26h2Vj/x0cfDUecjeAyyABFDHQLi5Rl1reg/JDhHO0H3SpAOWU6tSx9xGXtdptoVeugKc
-	 62SSOAsRBBOZ/2GChIfli409RYIrGg941I2+Hzk6B2VIoOgNapomeZwn+0e3qd0hksHXu
-	 WEyPFxAZXc/09SWd0mg+rnYjw4SY+L8zoCkCoWDAG9cdNbqLhOPuuv49kkYgvseDw3lwQ
-	 +T8SflGQUlZqgy1A68mpC847qr5yioA5d25VfcE3OCq6qm8ykj+0EFsxGdxebr3Il6Q==
+	t=1797256283;
+	b=hSbTrV6ln9HsglDZG9XScDumIBZBMdWvP+PvuMrrzU8WQ1ST7WOB0jmUHPrwojT1Fxun
+	 oir6yYIxw5G6eWJnYfTloL7ypfdsJYNBJGiZ+8Bo5pmIfL3W42rOx1tv8xKk+iiFEMLo1
+	 R35JV7KZWttsRp7sLWc2u88EzDQisIVTsut1yltbjaA93RNOxI/4DgZSP9j2yb4n0Vas+
+	 5vsIu48YzlhD0/j0FM4A1rqilL0X+z8C9OohoHyormAXO+OrdpnwWBDqRAQ3jIHQCXiZn
+	 ZGXiLgG+5Pyh45QN8cjV7AeI1DxipEoPdx5H5OZzMpDXRa7cD5QXTGEbIeCBdblot1w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797256206;
-	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
-	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
-	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:From:To:Cc:Subject:
-	 Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
-	 Content-Type:Content-Transfer-Encoding;
-	bh=KDSaWKIx7uD5Pg4Va1iCqoxRggs0+RU+O1oJD4nN1YM=;
-	b=XEl5d7a68+vu7xtD1vfRrd2gPUgVl2JR0dRx2KmrM8UjoFt0oI2ItosWlR8G6sSGWgPs
-	 z1nyTlUxlxI5T13f0D0cisBbMuXJ5g2Lk0a+03k4Avr0Uy0t04YdXQITCUczwwnjY03Vj
-	 kwgpX5Ep0z08vZgkBEk0u47euvrWFL0m3GTYqk1nBbSI0Ena1ACnNsSy/55PorEf1hObD
-	 ml1LbTjp9iC+JfNp+7ySbInh8FsN5FqNDnAlSDEWS+9DcQGpYLxI1eINYY5AMW25UAEc+
-	 Vh2bnk+UeZM0ficYFSf5kiPQUghpHCtM5+NQ3RefMntb5MIzaSIpCmdYXPq8NmujM9g==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797256283;
+	h=DMARC-Filter:Received:Received:DKIM-Signature:Message-ID:Date:
+	 MIME-Version:User-Agent:Subject:To:Cc:References:From:
+	 Content-Language:In-Reply-To:Content-Type:Content-Transfer-Encoding;
+	bh=gVXVjIoZTsikjzYbtgGubn9EVYrFZ8rrGBvFpYwL9fA=;
+	b=Ybf5cPqZynIdzGO4Nvm8/oVo+JfBUx3DuBVxnuGKxPE1+HPwIHpYR/71JEfYVhtcG7gy
+	 bHp97zlxuHBCLtBGYJglUp/B01EFFOf5MOifEwZkqNXMUio9DeBvnVf+sQT3zzVKk76uO
+	 wVkyevSDR/J3HrSOGB53tCgCY0r7yoKJxK/hd+80gs3UT5MNYpiOSm9p41r/vOLFP6Ntc
+	 E7lh1XRIOD6inDJfGG7ExITfVDxt1g9DtN5PmZSuBHKcV5u/A3ieJ+jLqpri1uVequ1ep
+	 MrfAOARnRDaDyftAvO+pbksnPjN8dzqESz6ckMfU1nCGs3CaSU5FAzvr9wYUvajR9vw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.intel.com;
-	spf=pass smtp.mailfrom=linux.intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=KJdgQijw;
-	arc=none smtp.remote-ip=198.175.65.17
-Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.17])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
-	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4489F606A327;
-	Mon, 14 Dec 2026 13:50:06 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4489F606A327
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.intel.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.intel.com
+	dmarc=pass header.from=arm.com;
+	spf=pass smtp.mailfrom=arm.com;
+	dkim=pass header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=Fw9x0LCq;
+	arc=none smtp.remote-ip=217.140.110.172
+Received: from foss.arm.com (foss.arm.com [217.140.110.172])
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id F2693606A327;
+	Mon, 14 Dec 2026 13:51:21 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org F2693606A327
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=arm.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=arm.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=KJdgQijw
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1797256206; x=1828792206;
-  h=from:to:cc:subject:date:message-id:in-reply-to:
-   references:mime-version:content-transfer-encoding;
-  bh=KDSaWKIx7uD5Pg4Va1iCqoxRggs0+RU+O1oJD4nN1YM=;
-  b=KJdgQijwGmB3japa0kgJi/sLU7iAyVMVLJsHIvk+B3ne+5sBXW54IpC8
-   ZsuNcwHQCBstNEiHt1mYMqKl4ZqezQDLMEW0e1NuCRiOXpn0ivhRf9Ajy
-   SrT4t49aBx23IwCcPXtRoXLM0YeD8XBK/xEEM4eYThk1KNvyydLE6Ru5A
-   c3xC2c76AHy83UP53cjsQRodcuNYfvjBab+UpY2CaoN04OyeBSRukzjmR
-   1jeAA9WHtZUTSGbjLzjUOul0oq5qpT+6/XTPK2D/Hg0NlKSDZD28gnNJg
-   NJbgJ40sbXCIeary94ZVNkg33o4rA9dBdjMCNdHutJkttMR4z/8mDQF81
-   g==;
-X-CSE-ConnectionGUID: EHe/j23bRM2YuRYbOk9Lhg==
-X-CSE-MsgGUID: dzcrqCapSdWuGxaEyolTlA==
-X-IronPort-AV: E=McAfee;i="6800,10657,11996"; a="6278301"
-X-IronPort-AV: E=Sophos;i="6.29,100,1794902400"; 
-   d="scan'208";a="6278301"
-Received: from orviesa010.jf.intel.com ([10.64.159.150])
-  by orvoesa109.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 14 Dec 2026 05:50:04 -0800
-X-CSE-ConnectionGUID: JUo0zF4wT/2vMTKUNqI7mA==
-X-CSE-MsgGUID: sJLYtInaR7WUCpoAlm+dkQ==
-X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="6.29,100,1794902400"; 
-   d="scan'208";a="8164539"
-Received: from yungchua-desk.itwn.intel.com ([10.227.8.136])
-  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 14 Dec 2026 05:50:02 -0800
-From: Bard Liao <yung-chuan.liao@linux.intel.com>
-To: linux-sound@vger.kernel.org,
-	vkoul@kernel.org
-Cc: vinod.koul@linaro.org,
-	linux-kernel@vger.kernel.org,
-	pierre-louis.bossart@linux.dev,
-	peter.ujfalusi@linux.intel.com,
-	bard.liao@intel.com
-Subject: [PATCH v3 RESEND 5/5] soundwire: stream: Fix bandwidth leak in multi-link aggregation failure
-Date: Mon, 14 Dec 2026 21:49:44 +0800
-Message-ID: <20261214134944.166619-6-yung-chuan.liao@linux.intel.com>
-X-Mailer: git-send-email 2.43.0
-In-Reply-To: <20261214134944.166619-1-yung-chuan.liao@linux.intel.com>
-References: <20261214134944.166619-1-yung-chuan.liao@linux.intel.com>
+	dkim=pass (1024-bit key) header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=Fw9x0LCq
+Received: from usa-sjc-imap-foss1.foss.arm.com (unknown [10.121.207.14])
+	by usa-sjc-mx-foss1.foss.arm.com (Postfix) with ESMTP id 332AB143D;
+	Mon, 14 Dec 2026 05:51:18 -0800 (PST)
+Received: from [10.57.34.193] (unknown [10.57.34.193])
+	by usa-sjc-imap-foss1.foss.arm.com (Postfix) with ESMTPSA id 608563F632;
+	Mon, 14 Dec 2026 05:51:16 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=simple/simple; d=arm.com; s=foss;
+	t=1797256280; bh=kXu6UuvrpTCnO5jR5gkjxe+5ghvj4HBn2Wtkknqvzpw=;
+	h=Date:Subject:To:Cc:References:From:In-Reply-To:From;
+	b=Fw9x0LCqLRe6/J7jGvWZO1/uH9PI8waXpnIdTItS/jieml1ZrlG2zFJvgC0GNDkRi
+	 ENy1MsZfcM2nizg7uh0R1QxiofsIzdoWUnv+rg7zOQGmX1gsi/7tKqKnD5eMidJn8z
+	 C7chBue1wmwAj3HMEJAIs9PuZacBHR7dWjSWoRgc=
+Message-ID: <381ee90f-1589-46aa-acc2-a7f09a719240@arm.com>
+Date: Mon, 14 Dec 2026 13:51:14 +0000
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -84,165 +53,156 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH v7 06/11] KVM: arm64: CCA: Destroy RTTs
+To: Suzuki K Poulose <suzuki.poulose@arm.com>,
+ Kohei Enju <enju.kohei@fujitsu.com>
+Cc: kvm@vger.kernel.org, kvmarm@lists.linux.dev,
+ Catalin Marinas <catalin.marinas@arm.com>, Marc Zyngier <maz@kernel.org>,
+ Will Deacon <will@kernel.org>, James Morse <james.morse@arm.com>,
+ Oliver Upton <oliver.upton@linux.dev>, Zenghui Yu <yuzenghui@huawei.com>,
+ linux-arm-kernel@lists.infradead.org, linux-kernel@vger.kernel.org,
+ Joey Gouly <joey.gouly@arm.com>, Alexandru Elisei
+ <alexandru.elisei@arm.com>, Christoffer Dall <christoffer.dall@arm.com>,
+ Fuad Tabba <tabba@google.com>, linux-coco@lists.linux.dev,
+ Ganapatrao Kulkarni <gankulkarni@os.amperecomputing.com>,
+ Gavin Shan <gshan@redhat.com>, Shanker Donthineni <sdonthineni@nvidia.com>,
+ Alper Gun <alpergun@google.com>, "Aneesh Kumar K . V"
+ <aneesh.kumar@kernel.org>, Emi Kisanuki <fj0570is@fujitsu.com>,
+ Vishal Annapurve <vannapurve@google.com>, WeiLin.Chang@arm.com,
+ Lorenzo Pieralisi <lpieralisi@kernel.org>
+References: <20261210110722.31693-1-steven.price@arm.com>
+ <20261210110722.31693-7-steven.price@arm.com>
+ <ax9J7bMhlX_y8Mn8@FCCLS0092175.localdomain>
+ <cb07883e-3c8e-440c-b27d-3223b730bb01@arm.com>
+From: Steven Price <steven.price@arm.com>
+Content-Language: en-GB
+In-Reply-To: <cb07883e-3c8e-440c-b27d-3223b730bb01@arm.com>
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-From: David Lin <david.lin@intel.com>
+On 14/12/2026 09:26, Suzuki K Poulose wrote:
+> On 14/12/2026 03:19, Kohei Enju wrote:
+>> Hi Steve,
+>>
+>> I have some questions on realm_destroy_rtt_level(). I'm still getting
+>> familiar with this series, so apologies if I've misunderstood anything.
+>>
+>> On 12/10 11:07, Steven Price wrote:
+>>> [...]
+>>> +static int realm_destroy_rtt_level(struct realm *realm, int level,
+>>> +                   unsigned long start, unsigned long end)
+>>> +{
+>>> +    ssize_t map_size;
+>>> +    unsigned long next_addr;
+>>> +
+>>> +    if (WARN_ON(level > KVM_PGTABLE_LAST_LEVEL))
+>>> +        return -EINVAL;
+>>> +
+>>> +    map_size = kvm_granule_size(level - 1);
+>>> +    if (WARN_ON(!IS_ALIGNED(start, map_size)))
+>>> +        return -EINVAL;
+>>> +
+>>> +    for (unsigned long addr = start; addr < end; addr = next_addr) {
+>>> +        phys_addr_t rtt_granule;
+>>> +        long ret;
+>>> +        unsigned long align_addr = ALIGN(addr, map_size);
+>>> +
+>>> +        next_addr = ALIGN(addr + 1, map_size);
+>>> +
+>>> +        if (next_addr > end || align_addr != addr) {
+>>
+>> Can either of these conditions ever be true?
+>>
+>> The initial call covers the entire IPA space, and both start and end are
+>> aligned to kvm_granule_size(realm->start_level). Recursive calls also
+>> cover an entire parent entry, and the top address returned by
+>> RMI_RTT_DESTROY should preserve the required alignment.
+>>
+>> Could we check that end is aligned as well as start on entry and drop
+>> this partial-range handling?
+> 
+> That is a good suggestion. I believe this was originally written
+> for "unmapping" the shared mappings by destroying the RTTs ;-) and
+> thus the checks.
 
-When preparing a multi-link aggregation stream, a failure on a subsequent
-link during _sdw_prepare_stream() causes the stream preparation to fail.
-However, the bandwidth allocated on the preceding successful links is never
-released, causing a cumulative bandwidth leak.
+As Suzuki says this was originally a much more generic function. Given
+it's now exclusively for tearing down the whole address space we don't
+need these checks and can simplify things. Thanks for the suggestion.
 
-Fix this by saving a snapshot of each bus's parameters before making any
-modifications. In case of failure, we iterate through the stream's master
-list and restore each bus to its original parameter state, ensuring an
-atomic rollback and preventing any bandwidth leaks.
+>>
+>>> +            /*
+>>> +             * The target range is smaller than what this level
+>>> +             * covers, recurse deeper.
+>>> +             */
+>>> +            ret = realm_destroy_rtt_level(realm, level + 1, addr,
+>>> +                              min(next_addr, end));
+>>> +            if (ret)
+>>> +                return ret;
+>>> +            if (next_addr >= end)
+>>> +                break;
+>>> +            continue;
+>>> +        }
+>>> +
+>>> +        ret = realm_rtt_destroy(realm, addr, level,
+>>> +                    &rtt_granule, &next_addr);
+>>> +        if (ret < 0)
+>>> +            return ret;
+>>> +
+>>> +        switch (RMI_RESULT_STATUS(ret)) {
+>>> +        case RMI_SUCCESS:
+>>> +            free_rtt(rtt_granule);
+>>> +            break;
+>>> +        case RMI_ERROR_RTT:
+>>> +            if (next_addr > addr) {
+>>> +                /* Missing RTT, skip */
+>>> +                break;
+>>> +            }
+>>> +            /*
+>>> +             * We destroy the RTT range for the full IPA space,
+>>> +             * after everything is unmapped. Also we descend down
+>>> +             * only if we cannot destroy a top level RTT. Thus RMM
+>>> +             * must be able to walk to the requested level. e.g., a
+>>> +             * block mapping exists at L1 or L2.
+>>> +             */
+>>> +            if (WARN_ON(RMI_RESULT_DATA_LEVEL(ret) != level))
+>>> +                return -EBUSY;
+>>
+>> Can a shared block mapping still be present here?
+>> kvm_realm_unmap_stage2_all() only unmaps private mappings.
+>>
+>> Consider an L2 RTT with an RTTE_MAPPED_NS block entry followed by an
+>> RTTE_TABLE pointing to an L3 RTT. The table entry keeps the L2 RTT live,
+>> so we recurse to level 3. When we call RMI_RTT_DESTROY at the IPA of the
+>> block, the walk finds a block rather than a table at L2.
+>>
+>> As I read A5.6.8, RTTE_MAPPED_NS is a live RTTE even though it does
+>> not keep the containing RTT live. I would therefore expect RMI_ERROR_RTT
+>> with level 2 and top == addr, causing the WARN_ON() above.
+>>
+>> Does it make sense to skip such shared block mappings here and continue
+>> looking for child RTTs?
+> 
+> Good point. That is a valid scenario. But I think, ideally we should
+> relax this in the RMM spec for RMI_RTT_DESTROY for "unprotected IPA"
+> space, as there is no RTT to be destroyed *and* a MAPPED_NS RTTE doesn't
+> contribute to the parent RTT liveness.
+> 
+> YPSLW in RMM-v2.0-beta4:
+> 
+> "An RTT is live if, for any of its entries, the RTTE state is any of the
+> following:
+> • RTTE_DATA
+> • RTTE_NARCH_DEV
+> • RTTE_TABLE
+> • VSMMU
+> "
+> 
+> That said, we should skip such entries, only for the "unprotected IPA"
+> for now and retain the WARN_ON() for protected entries.
 
-The lane assignments are stored in the port runtimes rather than in
-bus->params, so they are not restored with the snapshot. Reset the lanes of
-the stream to 0 during the rollback so that they match the restored
-lane_used_bandwidth. Otherwise, the stale lanes would be used by the port
-computation of other streams on the same bus. Skip this when the parameters
-were not updated, as the lanes are still valid in that case.
+I'll update the code to skip shared blocks.
 
-A previous prepare can also leave a stale lane behind, because
-_sdw_deprepare_stream() resets p_rt->lane only when the lane's used
-bandwidth drops to zero. Reset the lanes of the stream being prepared in
-sdw_compute_bus_params() when no multi-lane is selected.
-
-Keep curr_bank and next_bank when restoring the snapshot. The failure may
-happen after the register bank has already been switched, and restoring the
-old values would make them differ from the hardware.
-
-Fixes: 7a30292ffa2a ("soundwire: generic_bandwidth_allocation: select data lane")
-Cc: stable@vger.kernel.org
-Signed-off-by: David Lin <david.lin@intel.com>
-Co-developed-by: Bard Liao <yung-chuan.liao@linux.intel.com>
-Signed-off-by: Bard Liao <yung-chuan.liao@linux.intel.com>
-Reviewed-by: Péter Ujfalusi <peter.ujfalusi@linux.intel.com>
----
- drivers/soundwire/bus.h                       |  3 ++
- .../soundwire/generic_bandwidth_allocation.c  | 14 +++++++
- drivers/soundwire/stream.c                    | 40 +++++++++++++++++--
- 3 files changed, 53 insertions(+), 4 deletions(-)
-
-diff --git a/drivers/soundwire/bus.h b/drivers/soundwire/bus.h
-index 44e4f5193917..476387b70472 100644
---- a/drivers/soundwire/bus.h
-+++ b/drivers/soundwire/bus.h
-@@ -155,6 +155,8 @@ struct sdw_slave_runtime {
-  *
-  * @bus: Bus handle
-  * @stream: Stream runtime handle
-+ * @params_backup: Snapshot of original bus parameters saved before stream
-+ * preparation, used for rollback recovery on failure.
-  * @direction: Data direction for Master
-  * @ch_count: Number of channels handled by the Master for
-  * this stream, can be zero.
-@@ -166,6 +168,7 @@ struct sdw_slave_runtime {
- struct sdw_master_runtime {
- 	struct sdw_bus *bus;
- 	struct sdw_stream_runtime *stream;
-+	struct sdw_bus_params params_backup;
- 	enum sdw_data_direction direction;
- 	unsigned int ch_count;
- 	struct list_head slave_rt_list;
-diff --git a/drivers/soundwire/generic_bandwidth_allocation.c b/drivers/soundwire/generic_bandwidth_allocation.c
-index 9bacde2c67a1..214a1be6c33e 100644
---- a/drivers/soundwire/generic_bandwidth_allocation.c
-+++ b/drivers/soundwire/generic_bandwidth_allocation.c
-@@ -656,6 +656,20 @@ static int sdw_compute_bus_params(struct sdw_bus *bus,
- 		list_for_each_entry(m_p_rt, &m_rt->port_list, port_node) {
- 			m_p_rt->lane = m_lane;
- 		}
-+	} else if (prepare) {
-+		/* Clear stale lane assignments when preparing on lane 0. */
-+		list_for_each_entry(m_rt, &bus->m_rt_list, bus_node) {
-+			if (m_rt->stream != stream)
-+				continue;
-+
-+			list_for_each_entry(m_p_rt, &m_rt->port_list, port_node)
-+				m_p_rt->lane = 0;
-+
-+			list_for_each_entry(s_rt, &m_rt->slave_rt_list, m_rt_node)
-+				list_for_each_entry(s_p_rt, &s_rt->port_list, port_node)
-+					s_p_rt->lane = 0;
-+			break;
-+		}
- 	}
- 
- 	if (!mstr_prop->default_frame_rate || !mstr_prop->default_row)
-diff --git a/drivers/soundwire/stream.c b/drivers/soundwire/stream.c
-index a02fd71719e0..ae46f32fccf5 100644
---- a/drivers/soundwire/stream.c
-+++ b/drivers/soundwire/stream.c
-@@ -1497,21 +1497,26 @@ static int _sdw_prepare_stream(struct sdw_stream_runtime *stream,
- 			       bool update_params)
- {
- 	struct sdw_master_runtime *m_rt;
-+	struct sdw_slave_runtime *s_rt;
-+	struct sdw_port_runtime *p_rt;
- 	struct sdw_bus *bus;
- 	struct sdw_master_prop *prop;
--	struct sdw_bus_params params;
- 	int ret;
- 
-+	/* Pre-pass: snapshot original bus parameters for all masters */
-+	list_for_each_entry(m_rt, &stream->master_list, stream_node)
-+		m_rt->params_backup = m_rt->bus->params;
-+
- 	/* Prepare  Master(s) and Slave(s) port(s) associated with stream */
- 	list_for_each_entry(m_rt, &stream->master_list, stream_node) {
- 		bus = m_rt->bus;
- 		prop = &bus->prop;
--		memcpy(&params, &bus->params, sizeof(params));
- 
- 		/* TODO: Support Asynchronous mode */
- 		if ((prop->max_clk_freq % stream->params.rate) != 0) {
- 			dev_err(bus->dev, "Async mode not supported\n");
--			return -EINVAL;
-+			ret = -EINVAL;
-+			goto restore_params;
- 		}
- 
- 		if (update_params) {
-@@ -1562,7 +1567,34 @@ static int _sdw_prepare_stream(struct sdw_stream_runtime *stream,
- 	return ret;
- 
- restore_params:
--	memcpy(&bus->params, &params, sizeof(params));
-+	/*
-+	 * Revert all managers to their snapshotted original parameters.
-+	 * Any manager that was not modified will safely revert to its own original state.
-+	 */
-+	list_for_each_entry(m_rt, &stream->master_list, stream_node) {
-+		enum sdw_reg_bank curr_bank = m_rt->bus->params.curr_bank;
-+		enum sdw_reg_bank next_bank = m_rt->bus->params.next_bank;
-+
-+		m_rt->bus->params = m_rt->params_backup;
-+		/* The hardware bank may already have been switched */
-+		m_rt->bus->params.curr_bank = curr_bank;
-+		m_rt->bus->params.next_bank = next_bank;
-+
-+		/*
-+		 * The lane_used_bandwidth of this stream was reverted above, so clear its
-+		 * lanes too; a stale lane would be used by other streams' port computation.
-+		 */
-+		if (!update_params)
-+			continue;
-+
-+		list_for_each_entry(p_rt, &m_rt->port_list, port_node)
-+			p_rt->lane = 0;
-+
-+		list_for_each_entry(s_rt, &m_rt->slave_rt_list, m_rt_node)
-+			list_for_each_entry(p_rt, &s_rt->port_list, port_node)
-+				p_rt->lane = 0;
-+	}
-+
- 	return ret;
- }
- 
--- 
-2.43.0
+Thanks,
+Steve
 
