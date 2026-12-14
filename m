@@ -1,65 +1,74 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.198
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797291594;
-	b=2BIb06P8B/9F5QTlG2XEtRilm2uP8qloc5de3U6dnrwnnrQz++PljfVGa0Pmnz954TEn
-	 k3jM0CA8mz09c1wRVi1SOEapfop7zjN5PdwwYT0abwXfJ4s2zWjvVirOxW7lFZRwx5q1N
-	 GUCw9Pzdj+GIsgRAloIjLG2Pa5MupMyNrKtJPTREFRSgXFbq7r987aQvDE3+XkGvvsGAT
-	 4prL6e4/GnpbGANCoHtkN/TSj725Ycc0C7W1wvnMPF41Tlc5yGsIw7sglvTFkj6Z/KPOx
-	 5rKgcEWo9XOyI6YzJzakOTDjO9EHr9NBkNR5oyfMMImcNrVJODYeFTENJ66CT6P8OCA==
+	t=1797291601;
+	b=ekcI5Og8bvO9O6/0Q0i1AlyrVvHCmEZnrA391F3THX0pUDBslUIq3HutpbyQk80y7dfc
+	 d53RNnD/e9r8Myptqv3c7VUQ0iJNYEZ+CyYAK9fAurv+rtila6tG/B+MWLq3aLg1B6Fzm
+	 bOE/I8g1vM3mi2J5KWfUATd/u3EZythCsOB6KW57JuH9uH3uIW0zuLur0HJskzye3nyRW
+	 7/CcK0K+ym+9N+aCKLcIiJY/bQiZxa1h/bkD1z177JPdo/I9o7E5THeWv+X4hHqlycYOx
+	 NU2xS9jRQuCq5PBpXYOmxHzbdDSgATSWITpfNVwyhSLDJfYD9x1oH1RwhdJZGB1clXg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797291594;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=SqYMW8pGiaGUAcb6PzarBi31xW2IEEsW/XSYSdC0YdM=;
-	b=LnsVer0DwBS4otZT7CL7YVJr31USONeOUVI334Vrt/WGbbOvL6X2ueXcwA01gMXfo+JK
-	 H30vDRHqDZGSr/pmk3C4kVtXWn3C6fj6QrNsxHyCzzGyHRhMoYr+vuC6Z7FgaziUpB8Ix
-	 F73Yum0/3afiHFFbn6Lmyfod7seRrz6aUFMKJ5urec4uYVoyrPMWysHXW1HybikKWUo5I
-	 MxzoAHJLny27Xngtcer0CRUY1iEL9RaLACi5wAjzqmt2f5TAFgCnUsE95bIbpTZcYRUs+
-	 yc5FOk5UYFkj5h5ZClr3BbW7SzDfOKiXP8wZ4iSgIoC3mjEVHPPkcRS3Wh/i1ineyDw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797291601;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Gm-Message-State:X-Received:Date:In-Reply-To:Mime-Version:
+	 References:X-Mailer:Message-ID:Subject:From:To:Cc:Content-Type;
+	bh=QjLakJH7jMujgmik/xBkXp3/eEwRKy3LgenvKi4tOzs=;
+	b=S5y9o4uTcO+dSI3bt88QuJwbpjNVfIgfEbSTeIJHducjf7HHGIMRfq9IT1QCW9lX0MOu
+	 EaX/bYn9mDDx4FcMq3Tcj8paWQKbUPhSB+znKgbcolq1lJUi+l+IxciI2lo5H27k6PywJ
+	 fkCBpzMCvVCTn+X1/pw+tRlbnXT34Ek7imVjjixAKaYch5fZocHP+ZniEKMOP+cNiIj/e
+	 3VEyRqdwu6JrYQz87yuEciFHk9RoPdIwk1hjmXKy/ApjyxrV2oXHzUZ8rR88/EeV+GLcM
+	 enqYsNsD/WZDlldyEeld1SCC5kvptFFBI+L8eO14CQQ5g/IIYgyNd+/dnYscs8xvh2Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=hh1yRao5;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=google.com;
+	spf=pass smtp.mailfrom=flex--irogers.bounces.google.com;
+	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b="Jh6yI/at";
+	arc=none smtp.remote-ip=74.125.82.198
+Received: from mail-dy1-f198.google.com (mail-dy1-f198.google.com [74.125.82.198])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 57382606A327;
-	Mon, 14 Dec 2026 23:39:54 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 227A2606A6BC
+	for <linux-kernel@vger.kernel.org>; Mon, 14 Dec 2026 23:40:00 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 227A2606A6BC
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=flex--irogers.bounces.google.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=hh1yRao5
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 2CD151F01805;
-	Mon, 14 Dec 2026 23:39:49 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797291593;
-	bh=SqYMW8pGiaGUAcb6PzarBi31xW2IEEsW/XSYSdC0YdM=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=hh1yRao5iuxKbJcrN6+fI27hv3tCI6rkvfwYsbK2pIEBuyNjpOM4sjUxEBxRN6nHA
-	 qAHEm2PQY61fdq03Atl/S+fWId1wicjCFaH64Xo1FASWZRKI8neOyTIel9SbhahU3M
-	 r9qdh8ODpnSi7ckXBO2KmjEftXNsqHJIdtWt3F9IitRcu/IJ02Mxs+vuNZIa74X/ut
-	 5027lePN/F2STsyJ4yNzkCnljZBjHwzrEi3gplFUSTPOcowERSQEMJtU4kQbCXgcGS
-	 KmPyA0GYU+7QvdyTg7b9a8YUGoHhT++i50fqK7u65IRc4vhFOlUwPL8Jx+MTyPl4zN
-	 EJqV66YOtzpXA==
-Date: Tue, 15 Dec 2026 00:39:47 +0100
-From: Christian Brauner <brauner@kernel.org>
-To: Linus Torvalds <torvalds@linux-foundation.org>
-Cc: Peter Zijlstra <peterz@infradead.org>, Jan Kara <jack@suse.cz>, 
-	linux-fsdevel@vger.kernel.org, Josef Bacik <josef@toxicpanda.com>, 
-	Chris Mason <mason@kernel.org>, linux-kernel@vger.kernel.org, Thomas Gleixner <tglx@kernel.org>, 
-	x86@kernel.org, linux-arm-kernel@lists.infradead.org, 
-	linux-riscv@lists.infradead.org, linux-mm@kvack.org, linux-rt-devel@lists.linux.dev, 
-	David Hildenbrand <david@kernel.org>, Michal Hocko <mhocko@suse.com>, 
-	Alexander Viro <viro@zeniv.linux.org.uk>, bpf@vger.kernel.org
-Subject: Re: [PATCH RFC 00/10] lockdep: don't allow page faults under marked
- locks
-Message-ID: <20261215-degradieren-barrikaden-beflissen-1e23cab20140@brauner>
-References: <20261214-work-lockdep-nofault-v1-0-0c9180dc78a5@kernel.org>
- <CAHk-=wiQFc7A=Eyzr0Ua82mPoDkdvh=j_PwbXp1dy+45NpUixg@mail.gmail.com>
- <20261214-relikt-mahlt-entzug-3b9aa0297eaf@brauner>
- <CAHk-=whAPMSs+1E=q4YWuek9JNNgh-ECNT3uV_dve9BuKetqaA@mail.gmail.com>
- <20261214-privat-gepard-beunruhigen-2b625f5924da@brauner>
- <CAHk-=whxFoJnzA8hTBxYnJ6DAQFz65JjunYQQe1r-rCTyJQzcg@mail.gmail.com>
- <20261215-viermal-tonfolgen-wertbrief-c74089a9b28a@brauner>
- <CAHk-=wiga0c0GSkx4ZEGN86BT=aE-83K9Pyy+u-==MavJuhPtQ@mail.gmail.com>
+	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=Jh6yI/at
+Received: by mail-dy1-f198.google.com with SMTP id 5a478bee46e88-389fc8cd3c2so110995eec.1
+        for <linux-kernel@vger.kernel.org>; Mon, 14 Dec 2026 15:40:00 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=google.com; s=20260707; t=1797291599; x=1797896399; darn=vger.kernel.org;
+        h=content-type:cc:to:from:subject:message-id:references:mime-version
+         :in-reply-to:date:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=QjLakJH7jMujgmik/xBkXp3/eEwRKy3LgenvKi4tOzs=;
+        b=Jh6yI/atUb++tHdtfEygAuHvz+kTXonBS0PbManXx4IgY+o9sHc0gx+jtgkfHLrBZR
+         6ckOJOrTnnDpwvk3tQfJ2/XNI3tuHgQyT3lqLNj3k249/bj9XUFIHgQLzMuwSqCkUayz
+         h4oJybvBFSypcs/x1WvN5Bkmc3UBdzQcCOU+eaN9yEOoXPbrjjMnJI+/FumY7t9ntpWN
+         g8reypRk4EjvK4iZjmAWbAiWvW46aYrSmb62+CBBHAIg12YIq533FVa6KuHBlPcImwbC
+         g5y0/ZuO6M1FwyDQvotR4c5281IJN2S9xzqHyyPGj9T6qqJ36HR0ffs9uowVMmXoJDiU
+         KWeA==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797291599; x=1797896399;
+        h=content-type:cc:to:from:subject:message-id:references:mime-version
+         :in-reply-to:date:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=QjLakJH7jMujgmik/xBkXp3/eEwRKy3LgenvKi4tOzs=;
+        b=jpm7Iymw+9I7WCucbHPU+b5e/8Wc0ixQVP39+NI+udbFLJOyvBrbMqtmvwyKuO+Zon
+         zxl+oSXMxCeY0lZ2bKit+ZorlYIjOcyGLhjeXlehMtZxu0+511ln2fFrFrrX0+FvQdOZ
+         oddnyTZQPGRb719yasFvuI4wr4gIISSkn6L8LnMHFvftw/9py0O70sPQdNjWMr+9IvaN
+         R6yZ7dxmDTMnKVxX9c5QmYW690igywQa9Kl1jqqimX8HWN781LBjiafuIOUjyBd/qEUd
+         KL/hFO1Ht17YfWJBwhfipwSA3Mk9FKMONczR6bsCwv34Q8mcaXdGPgKJdBibO6kYYAyt
+         CuAw==
+X-Gm-Message-State: APuU4Z9k0SX+f7ZGIYLpoapLhjQ0PIBngWRHpHYrbzRzTwy5LfxnTt6S
+	cZo1/CmA4igRNav/A4Vfk8MzS8hFmkLnEV+sF10RHbpTxlIKg2xLdSXLsz9L+ZhzVolbWlVFPv0
+	FEl+zFqdP0gl9WlVAqf/Ok1tj9B0sB0GHh/SgKyirFauP7Wa1Uwlwu3pnKIL0aOvQYxV+sK/yEJ
+	gnLTcPx/a3FGzwSMxYomEzLXG+u7q9eLiPs4We5XX2V+LHCmRZKg==
+X-Received: from dloo7-n2.prod.google.com ([2002:a05:7023:a47:20b0:1b6:2cad:1916])
+ (user=irogers job=prod-delivery.src-stubby-dispatcher) by 2002:a05:701a:cbd1:20b0:19a:20d3:a3d6
+ with SMTP id a92af1059eb24-1b6250e5d46mr5296742c88.1.1797291598915; Mon, 14
+ Dec 2026 15:39:58 -0800 (PST)
+Date: Mon, 14 Dec 2026 15:39:28 -0800
+In-Reply-To: <20261214233929.2816999-1-irogers@google.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -68,25 +77,139 @@ List-Subscribe: <mailto:linux-kernel+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
-Content-Disposition: inline
-In-Reply-To: <CAHk-=wiga0c0GSkx4ZEGN86BT=aE-83K9Pyy+u-==MavJuhPtQ@mail.gmail.com>
+Mime-Version: 1.0
+References: <20261214233929.2816999-1-irogers@google.com>
+X-Mailer: git-send-email 2.56.1.987.g2ec0ab4260-goog
+Message-ID: <20261214233929.2816999-11-irogers@google.com>
+Subject: [RFC PATCH v2 10/11] tools/unwind: Decode DWARF CFI in target
+ endianness in verify_unwind
+From: Ian Rogers <irogers@google.com>
+To: linux-kernel@vger.kernel.org, linux-trace-kernel@vger.kernel.org, 
+	jremus@linux.ibm.com, dylanbhatch@google.com
+Cc: linux-perf-users@vger.kernel.org, peterz@infradead.org, 
+	jpoimboe@kernel.org, rostedt@goodmis.org, mingo@redhat.com, acme@kernel.org, 
+	namhyung@kernel.org, mark.rutland@arm.com, alexander.shishkin@linux.intel.com, 
+	jolsa@kernel.org, adrian.hunter@intel.com, james.clark@linaro.org, 
+	nathan@kernel.org, ndesaulniers@google.com, morbo@google.com, 
+	justinstitt@google.com, llvm@lists.linux.dev, pjw@kernel.org, 
+	palmer@dabbelt.com, aou@eecs.berkeley.edu, alex@ghiti.fr, 
+	linux-riscv@lists.infradead.org, hca@linux.ibm.com, gor@linux.ibm.com, 
+	agordeev@linux.ibm.com, borntraeger@linux.ibm.com, svens@linux.ibm.com, 
+	linux-s390@vger.kernel.org, wnliu@google.com, Ian Rogers <irogers@google.com>
+Content-Type: text/plain; charset="UTF-8"
 
-On Mon, Dec 14, 2026 at 03:36:00PM -0800, Linus Torvalds wrote:
-> On Mon, 14 Dec 2026 at 15:13, Christian Brauner <brauner@kernel.org> wrote:
-> >
-> > On Mon, Dec 14, 2026 at 03:08:56PM -0800, Linus Torvalds wrote:
-> > > Look what it also points out based on reading your notes:
-> > >
-> > >  - exec_update_lock: proc_ns_readlink() copies the name out with
-> > > readlink_copy() while holding the target's exec_update_lock. name[] is
-> > > already a stack buffer, so the fix is to move one line after
-> > > up_read(). Christian's planned lockdep marking of this lock would
-> >
-> > I already fixed that.
-> 
-> Yeah, the point was not that it was a bug - the point was that the
-> tool ended up able to flag it.
+From: Jens Remus <jremus@linux.ibm.com>
 
-Right, nice.
+kernel/unwind/dwarf_cfi.c defines native-endian cfi_get_u16/u32/u64
+using __builtin_memcpy (guarded with #ifndef).  When tools/unwind
+compiles dwarf_cfi.c verbatim into verify_unwind, running on a host
+whose byte order differs from the target ELF under inspection (such as
+an s390 host verifying an x86_64, aarch64, or riscv64 ELF, or an x86_64
+host verifying an s390x ELF) causes dwarf_cfi.c to decode multi-byte
+fields in host byte order instead of target byte order.
+
+In tools/unwind, introduce host_set_target_endianness() and provide
+overriding cfi_get_u16/u32/u64 helpers that load the value with memcpy()
+and convert it from little- or big-endian, selected at run time.  Set
+the byte order per file from the ELF in verify_unwind.cpp.
+
+Signed-off-by: Jens Remus <jremus@linux.ibm.com>
+[irogers: moved the kernel/unwind/dwarf_cfi.c #ifndef guards into the
+ core interpreter series]
+Signed-off-by: Ian Rogers <irogers@google.com>
+---
+ tools/unwind/dwarf_cfi_host.c  | 38 ++++++++++++++++++++++++++++++++++
+ tools/unwind/dwarf_cfi_host.h  |  8 +++++++
+ tools/unwind/verify_unwind.cpp |  1 +
+ 3 files changed, 47 insertions(+)
+
+diff --git a/tools/unwind/dwarf_cfi_host.c b/tools/unwind/dwarf_cfi_host.c
+index abcda641a14d..25e87e8e6310 100644
+--- a/tools/unwind/dwarf_cfi_host.c
++++ b/tools/unwind/dwarf_cfi_host.c
+@@ -6,6 +6,7 @@
+  * direct kmem noinstr path.
+  */
+ 
++#include <endian.h>
+ #include <stdbool.h>
+ #include <stddef.h>
+ #include <stdint.h>
+@@ -16,6 +17,43 @@
+ 
+ static const struct host_vma_seg *g_segs;
+ static size_t g_nsegs;
++static bool g_target_le = true;
++
++void host_set_target_endianness(bool le)
++{
++	g_target_le = le;
++}
++
++/*
++ * The inspected ELF's byte order may differ from the host's, so override the
++ * native accessors of kernel/unwind/dwarf_cfi.c.
++ */
++static inline u16 cfi_get_u16(const u8 *p)
++{
++	u16 val;
++
++	memcpy(&val, p, sizeof(val));
++	return g_target_le ? le16toh(val) : be16toh(val);
++}
++#define cfi_get_u16 cfi_get_u16
++
++static inline u32 cfi_get_u32(const u8 *p)
++{
++	u32 val;
++
++	memcpy(&val, p, sizeof(val));
++	return g_target_le ? le32toh(val) : be32toh(val);
++}
++#define cfi_get_u32 cfi_get_u32
++
++static inline u64 cfi_get_u64(const u8 *p)
++{
++	u64 val;
++
++	memcpy(&val, p, sizeof(val));
++	return g_target_le ? le64toh(val) : be64toh(val);
++}
++#define cfi_get_u64 cfi_get_u64
+ 
+ void host_set_vma_segs(const struct host_vma_seg *segs, size_t nsegs)
+ {
+diff --git a/tools/unwind/dwarf_cfi_host.h b/tools/unwind/dwarf_cfi_host.h
+index 55676bc880b1..718be7093ab7 100644
+--- a/tools/unwind/dwarf_cfi_host.h
++++ b/tools/unwind/dwarf_cfi_host.h
+@@ -34,6 +34,14 @@ struct host_vma_seg {
+ 
+ void host_set_vma_segs(const struct host_vma_seg *segs, size_t nsegs);
+ 
++/**
++ * host_set_target_endianness() - Select the byte order used to decode CFI data
++ * @le: True when the inspected ELF is little-endian, false for big-endian.
++ *
++ * The ELF under inspection may differ in byte order from the host.
++ */
++void host_set_target_endianness(bool le);
++
+ #ifdef __cplusplus
+ }
+ #endif
+diff --git a/tools/unwind/verify_unwind.cpp b/tools/unwind/verify_unwind.cpp
+index 5bdfe0e04b14..0cc8d364e5b7 100644
+--- a/tools/unwind/verify_unwind.cpp
++++ b/tools/unwind/verify_unwind.cpp
+@@ -600,6 +600,7 @@ static int verifyFile(const char *path, const VerifyOptions &opts)
+ 		errs() << "Unsupported architecture in " << path << "\n";
+ 		return 1;
+ 	}
++	host_set_target_endianness(Obj.isLittleEndian());
+ 
+ 	StringRef eh_bytes, eh_hdr_bytes, orc_bytes, orc_ip_bytes;
+ 	uint64_t eh_vma = 0, eh_hdr_vma = 0, orc_ip_vma = 0;
+-- 
+2.56.1.987.g2ec0ab4260-goog
+
