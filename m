@@ -1,121 +1,62 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=205.220.180.131
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797228898;
-	b=KsRBzsXAJKWRo3YMYjX6LcWwUGlnZJacbIN+e2KgHBbf368qEaDr7n0KKE/YELCIvDmj
-	 7coMsuHHf0m/kIuYXLaKedcpa0vxShpQPoxm5o4TQqEtHU580QNpetK+dIsvEI9ssOdUi
-	 b2Fxc9KG4Wg6yEB1R68mXtU4X+xOLZKjDzY4XwIQFVcvI65nPro88w7z3EEL1ArRkAdfk
-	 vgHH8NVFoJEDdmYrn47gAs5ckSnvU6TO3B4rihTNrg2NZ8IY85/A5gHWib/UdvzLyF6x7
-	 s4kGEQgSYP59IW2biI/tnRMIhPGkYTWyVuyrhFX27rNtNH3QT3MZm3pPF6WuLrsP6ig==
+	t=1797228915;
+	b=j9TzHr1smEZCl6tURsWB4U9whUQo8IWzyqEavsNcHmYqBkxihHeL2ruA/FhXbC3/6uHF
+	 XPVBOW87b5rQOxEe6rcc5HcVyLqn7VFNWf2XLU40DVfNBmDdT1RxkwPqTKdmXZrSJgk+R
+	 3BDg9AQhJunANmJlIbLO/9XsOs6u7CqaL77YqPazLkdYrepV7SfqxRf71jC7LGDFp97hk
+	 YwK79jNVYs9Ste/m3EJ/8kHfeKFhS74z7y5Qh33csIp9AsJpqdpQX5DrjAy4upZybk1he
+	 ITbWttSZ1NTnskfel517QaDU1zOpj36IQtyO8bcBPdXtiIn2nzwuVN0OSLA+dAWFerQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797228898;
-	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:
-	 DKIM-Signature:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:X-Received:Received:Date:From:
-	 To:Cc:Subject:Message-ID:References:MIME-Version:Content-Type:
-	 Content-Disposition:In-Reply-To:X-Proofpoint-Spam-Details-Enc:
-	 X-Authority-Analysis:X-Proofpoint-GUID:X-Proofpoint-Spam-Info:
-	 X-Proofpoint-ORIG-GUID:X-Proofpoint-Virus-Version:
-	 X-Proofpoint-Spam-Details;
-	bh=XDiRCYxdaQZ/Zg7uc1tN2rWUTk3h9ppMqmWZ4T7ZM8E=;
-	b=kaJyefvO9ndHmbiGYh3i3bTa8vL24vm0WrfkqWq9YMsVKmabBK/y9ERRndgAoYi87yP5
-	 kgXhB2on6/gv+S7wW+guNPL1j5D4xUqeDysyNcTyDxWUE8HK55yvsnCkz3Nna2Q1cgoa+
-	 rMW7OS+dIKZfe9ZBOcXSdYZgb/bxTonI92Qr357XRNWo0iW2GaDEPadgRzxKdVYYJE6jf
-	 RAHrDNpO/1Am6WDM6M1OleA7M4MYaHg/iHO8rDo5zGf8cTqz3dTgPw28HYpcPjgrpwLBj
-	 W+ndaeRMEMb//r73h+LrtGukMFNRBIH3GMZlR1RaGqk/jg04K25RprOP/DkNbfbVXCg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797228915;
+	h=Received:DKIM-Signature:Message-ID:Subject:From:To:Cc:Date:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
+	 User-Agent:MIME-Version;
+	bh=+usKUwCNYoDPd0uhjKSALs5dkaNqzHCA+Zxs/qhjam4=;
+	b=y0vLTb9Fcidf/YtBtmYNn5r/7/tyJ24vOYcC+pE6x8mhxl69GnZYOlrpF0JPCv3IDzM4
+	 nC4Q1qQLcbm5cEZqF7c5lXsZRTsQuBpEu3eAMM3rCbHXiFfkZ5cs4OMMVJXbHKgQ3K/b1
+	 HMNuU1BNvsk0l4/a1IpaOgcY1T9WVVjyDDL8rITv25wGHBzkFXOnqpINtGKnbeE15bYmr
+	 HC+lvubHzM0Tp3EhkrPHrn0T2VuumtPFfRo2oF4MsBwo7AiRo4+7jSJleiqOZ7W1kXkWa
+	 u6TJ59mYnmt1d50voUt/yujY4s40KMXqIirerPtSwP4ETHR7QIfRxvzJOrgcYydTgrw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=oss.qualcomm.com;
-	spf=pass smtp.mailfrom=oss.qualcomm.com;
-	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=J8f68ViT;
-	dkim=pass header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=Y3rYHEJd;
-	arc=none smtp.remote-ip=205.220.180.131
-Received: from mx0b-0031df01.pphosted.com (mx0b-0031df01.pphosted.com [205.220.180.131])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=CY6Xb+Rp;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8B882606A32C
-	for <linux-kernel@vger.kernel.org>; Mon, 14 Dec 2026 06:14:57 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8B882606A32C
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.qualcomm.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oss.qualcomm.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7B22B606A32F;
+	Mon, 14 Dec 2026 06:15:15 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=J8f68ViT;
-	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=Y3rYHEJd
-Received: from pps.filterd (m0279873.ppops.net [127.0.0.1])
-	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BE3fBBQ2326514
-	for <linux-kernel@vger.kernel.org>; Mon, 14 Dec 2026 06:14:56 GMT
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
-	cc:content-type:date:from:in-reply-to:message-id:mime-version
-	:references:subject:to; s=qcppdkim1; bh=XDiRCYxdaQZ/Zg7uc1tN2rWU
-	Tk3h9ppMqmWZ4T7ZM8E=; b=J8f68ViTJWl/LroxBdiGaTPIvH9R4OURc1FGQL9U
-	Z8HdzHb0S/fDs3YwB7Zf8b8jW6zA8tEoqXaQocTZr/aj+vb/jbVnbjboyo3ZpV/2
-	tOEjbNWYfLi8s8R+s8tZD3D1jgc80MlOjnl8Q1bsS7+CHt8sM12jIj59GdtxnYnJ
-	XxBz3ojUK74cRLZY6iPT4s+KDR5CHS/XmIIjntfoz5krerllBgQkfAfvzeCm9OBs
-	iHiFhb/xz5LlrORQQAKrbhMAlqqnAG2zlge6RAxBg5d3BuSdm4PVbR9UnVGFSIKM
-	nNOEu/Qp+a7MpY2OcUJStnFL2RBHw3q/6H/4OCBUtbE/ug==
-Received: from mail-dy1-f200.google.com (mail-dy1-f200.google.com [74.125.82.200])
-	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jgyfrmmda-1
-	(version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
-	for <linux-kernel@vger.kernel.org>; Mon, 14 Dec 2026 06:14:56 +0000 (GMT)
-Received: by mail-dy1-f200.google.com with SMTP id 5a478bee46e88-3425098ae4bso3964563eec.0
-        for <linux-kernel@vger.kernel.org>; Sun, 13 Dec 2026 22:14:56 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=oss.qualcomm.com; s=google; t=1797228895; x=1797833695; darn=vger.kernel.org;
-        h=in-reply-to:content-disposition:content-type:mime-version
-         :references:message-id:subject:cc:to:from:date:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=XDiRCYxdaQZ/Zg7uc1tN2rWUTk3h9ppMqmWZ4T7ZM8E=;
-        b=Y3rYHEJdC4TmDqfsP2tYJiAr5YNQQff2KPlUdChaDqwTYHyQAOZGmSKWO4B6XW1/Ka
-         OY8SNJWcV++kAdDWxcd6JlotIj4xbUCahWw0/jp7XzL1zTJXglD39Ujgbh2m6i7zUZNa
-         Fb2S4gEC/OEAA0UB6EOwMnxTbu/Xgsaje7ZhBfJHmUqCpR/SqtqB/Sj2kFG/MGruLC15
-         VJJoH8lCR5r7Zibhej3XnLwZ30xjToYHgPghq532QWVWV+pvymImyUwsLthMbZdnfbhk
-         1tHTEy1RFflrmV5XY1O2yCVS4SVtCdGijMMpI/EsJWosZy8Iy3Av/td2xJe9jUkp52Qj
-         8JVg==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797228895; x=1797833695;
-        h=in-reply-to:content-disposition:content-type:mime-version
-         :references:message-id:subject:cc:to:from:date:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=XDiRCYxdaQZ/Zg7uc1tN2rWUTk3h9ppMqmWZ4T7ZM8E=;
-        b=fdPlcLUKW/QDsZSANNpND2PHZfif4sR1yYh2MWdW8I+f1jpVqBVHI2uebY347KpfBk
-         kPvPfcQZq1MeIUqK9uXY/BTNzL0vsYvDDyTI8/Gcy0+55/3M1WnLNl/Bg8VKyWYerVOP
-         EuWJ22qn0lAkAgvadbrTNo8F8U/ktCvBKRE/adltbGLDA8JlDhLNA2sC6CB7Ai5Hv/Pu
-         3xE/KtN5nwpUqOELbBgtxjVl3PvjFp8W2V/u3Hu2Vjnjh9P1hgsgbu8Bfx2Bqxk64amw
-         Rn1zynYvH8ItYXl+0sSDH/swLyysh9QH6PRGRXpfGnPY+n8pqFS9Xm8Ojg55HmPrAEOx
-         PWkQ==
-X-Forwarded-Encrypted: i=1; AL+hErFhtIj/v8U2tDEeHL8fSLqAfrggCDtzh99i+weT734w5/oNhaJcGAe+oMQCrglYuH04vuTK/tj+VSEubCw=@vger.kernel.org
-X-Gm-Message-State: AB4q+uE5ho2Ldmq7eSvPAdHKxYuERE1FN9n0WTuAIMmhLoKB+R+lVyTl
-	ymUANRL20mZGGl0N9ONF97tCN+dkFbcez9mYKkGz+z8PnD49zl1aViVwj5UQnxiZubS/u0z2OzT
-	PvfdiU21JWuWg7tbUSY1jrV0S4/bHqsw/sEqWtUxXKuJfeNI1z6RBs0IjsnlOGI/E/dA=
-X-Gm-Gg: AZFdTZfeRIjYIoqUxCNsnzpsN4zgmOMD1WovrJMq04pMsgIb7tay2iYWL0eq39Kr47p
-	d77eG+AkB7oSsSiw1z1ykr6JImPveMahU+ANG2rW34l0bYZq52NWjp4jWrTnAS0CMjZ9PHToc45
-	g57v7XRlCNUnJ0Rb/xbXQyFlTVS9qhaajlhvltxIMSUxqpMzmiTyqISfsQnIbVEeCirXJOZc5It
-	A2E+Kv6p89gi27MW8O8St8Vd9KikIUaqUzz36SCRvmhN6DwKc3trXzvKQX9FlcrVbFy+OdtjmxP
-	Cy5vZGN/v+Snc59RNeAKjLvgshjBICUy4po+X4UCLfBq451w2C3SG8C29T9VNcPYJwE7o2LtFx5
-	0E+26cRDv202PTtF2DAqQnuxvaBC7B92FtCzoXVVnLRljP+hzANt9M04ZyJ1wzv7YKCqi5AsD/P
-	9LTvPIjn9xEY/V1PVG6Z28FYRTelU=
-X-Received: by 2002:a05:7300:e789:b0:386:6c8e:b4f7 with SMTP id 5a478bee46e88-389f4c872a0mr10102671eec.12.1797228895108;
-        Sun, 13 Dec 2026 22:14:55 -0800 (PST)
-X-Received: by 2002:a05:7300:e789:b0:386:6c8e:b4f7 with SMTP id 5a478bee46e88-389f4c872a0mr10102635eec.12.1797228894446;
-        Sun, 13 Dec 2026 22:14:54 -0800 (PST)
-Received: from QCOM-aGQu4IUr3Y (i-global052.qualcomm.com. [199.106.103.52])
-        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-389f7729041sm28339139eec.27.2026.12.13.22.14.50
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sun, 13 Dec 2026 22:14:53 -0800 (PST)
-Date: Mon, 14 Dec 2026 14:14:48 +0800
-From: Shawn Guo <shengchao.guo@oss.qualcomm.com>
-To: Ajay Kumar Nandam <ajay.nandam@oss.qualcomm.com>
-Cc: Srinivas Kandagatla <srini@kernel.org>, Mark Brown <broonie@kernel.org>,
-        Liam Girdwood <lgirdwood@gmail.com>, Jaroslav Kysela <perex@perex.cz>,
-        Takashi Iwai <tiwai@suse.com>,
-        Mohit Sharma <mohit.sharma@oss.qualcomm.com>,
-        Prasad Kumpatla <prasad.kumpatla@oss.qualcomm.com>,
-        linux-sound@vger.kernel.org, linux-arm-msm@vger.kernel.org,
-        linux-kernel@vger.kernel.org
-Subject: Re: [PATCH v2 0/3] ASoC: qcom: qdsp6: Fix audio after an ADSP restart
-Message-ID: <ax-JWLN5Dc_jIU6l@QCOM-aGQu4IUr3Y>
-References: <20261130075333.43354-1-shengchao.guo@oss.qualcomm.com>
- <e6afc75e-c599-412f-890c-649049abcf32@oss.qualcomm.com>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=CY6Xb+Rp
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 858C11F01563;
+	Mon, 14 Dec 2026 06:15:14 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797228915;
+	bh=+usKUwCNYoDPd0uhjKSALs5dkaNqzHCA+Zxs/qhjam4=;
+	h=Subject:From:To:Cc:Date:In-Reply-To:References;
+	b=CY6Xb+RpBqKTHJbXapCKNFQ/Z1VW6pruf42k/AquZNIs1tOszYDkfCfxWUjVm7128
+	 mRloDO2opaseEHODFhR3SvMJQREl5D6L3+JxdIktwt0PZ2uQTGN/YrGCn0l04we65W
+	 jBEEiInJeVD4pYa4f+iRhxD0Nyl2pxK9zUx1FzuNOIo/S0PGvheFQiX/KJcGlLVKKa
+	 JWs5u+rJ4k6oGlEwqRFL5QLqeh1s1eC6mOjM0uFQBvf+lJb14BIe7CLMjAK1pMBBgk
+	 BFAPxnLjdXtaCXYjMc/kMfu17917uh3XdGsjxFeL3ziawUiUsibHldOzD2av1uL4Kf
+	 YaFLPnCpGy/jw==
+Message-ID: <d3fd994ae22d8c92f8c571165b192aebc2115214.camel@kernel.org>
+Subject: Re: [PATCH net v4] net/rds: do not leave ic->i_cm_id pointing at a
+ freed cm_id
+From: Allison Henderson <achender@kernel.org>
+To: netdev-bot+sashiko@kernel.org, piyus@iiitd.ac.in
+Cc: jgg@ziepe.ca, leon@kernel.org, davem@davemloft.net, edumazet@kernel.org,
+  kuba@kernel.org, pabeni@redhat.com, willemb@google.com,
+ linux-rdma@vger.kernel.org,  netdev@vger.kernel.org, horms@kernel.org,
+ rds-devel@oss.oracle.com,  ssantosh@kernel.org, avinash.repaka@oracle.com,
+ linux-kernel@vger.kernel.org,  kapil@presceralabs.ai
+Date: Sun, 13 Dec 2026 23:15:13 -0700
+In-Reply-To: <179709341270.3148.1046200164678046956@kernel.org>
+References: <20261208162436.291968-1-piyus@iiitd.ac.in>
+	 <179709341270.3148.1046200164678046956@kernel.org>
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
+User-Agent: Evolution 3.52.3-0ubuntu1.1 
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -125,214 +66,285 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <e6afc75e-c599-412f-890c-649049abcf32@oss.qualcomm.com>
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjE0MDAyNCBTYWx0ZWRfX6/u17JeeFbVb
- ITrrMT7oldA/1GorSgSER4ousDlL/1+RnO6IEWKCBt2AvqCcqqGspIu4A5gXmfLdRnneC9kR6A3
- GB/X7cDDqVYpmRG3+DQL4VDGSRX7c8y/V81DQeoJPjIH7Qhwd8W+0BG2n2ekUzqL2pthlok9Ee/
- 2fuNNT/AoZNRIiLmIph0199wykmuzaXkHLgH6k15sHzt7HBZiVbQ3jEH1CcZ1poSP3rHEBJUuGZ
- QZA7PlDw9qNeJ6QphQA4oDDMloFDDH68xpUuJZ7Y9y0AzzhSH2EYe1CBISp699uhkgT4tbDmqgC
- RMFF0i7WBZ6FAjzNZSpKFlZuikxAoKOmT7G/GuiXXqgNBukUcQ2fRe+Wco4LHLFwE88qcu/FXN4
- PLdzlufgVNjUZrco7MxgrzrS0KDY40AG5pRPVieyAOmYgJUjnSmbn1PbiesbqCucL3oNMORH1Nh
- jDNQvWekobJ2gqi99/g==
-X-Authority-Analysis: v=2.4 cv=AMzCycPh c=1 sm=1 tr=0 ts=6b1f8960 cx=c_pps
- a=PfFC4Oe2JQzmKTvty2cRDw==:117 a=b9+bayejhc3NMeqCNyeLQQ==:17
- a=kj9zAlcOel0A:10 a=pUM-KoujPXoA:10 a=s4-Qcg_JpJYA:10
- a=VkNPw1HP01LnGYTKEx00:22 a=u7WPNUs3qKkmUXheDGA7:22 a=rJkE3RaqiGZ5pbrm-msn:22
- a=EUspDBNiAAAA:8 a=MZsbh01-Yzh68rFe9m4A:9 a=CjuIK1q_8ugA:10
- a=6Ab_bkdmUrQuMsNx7PHu:22
-X-Proofpoint-GUID: Ql1cZUuAfpuGXcjsU6ETqB0kk-G8_I7K
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjE0MDAyNCBTYWx0ZWRfX6wp7lQPYcXZb
- SomtxL5PIWMYDDPEMCZXiDWqRIQDyJotgBnO7gKtf7jDacvYH+Vzt9zKv1CgiJBO8tDLy24AGRr
- J/PSUV/XfBo50RH9qI3i4Zq7KGXrZFw=
-X-Proofpoint-ORIG-GUID: Ql1cZUuAfpuGXcjsU6ETqB0kk-G8_I7K
-X-Proofpoint-Virus-Version: vendor=baseguard
- engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
- definitions=2026-12-14_01,2026-12-12_02,2025-10-01_01
-X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
- adultscore=0 suspectscore=0 priorityscore=1501 impostorscore=0 bulkscore=0
- lowpriorityscore=0 spamscore=0 clxscore=1015 phishscore=0 malwarescore=0
- classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
- reason=mlx scancount=1 engine=8.22.0-2612040000 definitions=main-2612140024
 
-On Tue, Dec 01, 2026 at 04:25:41PM +0530, Ajay Kumar Nandam wrote:
+On Sat, 2026-12-12 at 16:36 +0000, netdev-bot+sashiko@kernel.org wrote:
+> Thank you for your contribution! Sashiko AI review found 3 potential
+> issue(s) to consider.
+>=20
+> Critical: 0 =C2=B7 High: 1 (1) =C2=B7 Medium: 2 =C2=B7 Low: 0
+>=20
+> If you believe none of the issues are legitimate, please reply to each
+> issue of Medium severity or higher and explain why the AI is wrong.
+> If any of them are legitimate and you plan to respin, please let patchwor=
+k
+> know by including "pw-bot: cr" as a separate line at the end of your repl=
+y
+> (one such reply per series is enough).
+>=20
+> - [High] The patch is tagged Fixes:/Cc: stable for the KASAN slab-use-
+>   after-free reached through rds_release -> rds_ib_flush_mrs ->=E2=80=A6
+> - [Medium] The NULL test that this patch adds to rds_ib_post_reg_frmr()
+>   does not keep ib_post_send() off a NULL QP.
+> - [Medium] The patch builds a lockless publish/consume scheme for
+>   ic->i_cm_id: WRITE_ONCE() in rds_ib_conn_path_connect() (ib_cm.c:1005)=
+=E2=80=A6
+>=20
+> Pre-existing issues:
+> - [High] This problem wasn't introduced by this patch, but the patch's
+>   clear-before-free scheme does nothing for two other unlocked readers=E2=
+=80=A6
+>=20
+> --
+>=20
+> net/rds: do not leave ic->i_cm_id pointing at a freed cm_id
+>=20
+> This patch adds rdma_destroy_id_and_clear(), which clears the caller's
+> cm_id pointer under the id's handler_mutex before destroying it. RDS now
+> uses it wherever it destroys ic->i_cm_id. The FRMR paths take a single
+> READ_ONCE() snapshot of ic->i_cm_id, and rds_ib_post_reg_frmr() gains a
+> NULL test. The target is a KASAN slab-use-after-free reached through
+> rds_release()->rds_ib_flush_mrs().
+>=20
+> > diff --git a/net/rds/ib_cm.c b/net/rds/ib_cm.c
+> > index 16bfeaaf3b974..8ed802aaa463b 100644
+> > --- a/net/rds/ib_cm.c
+> > +++ b/net/rds/ib_cm.c
+>=20
+> [ ... ]
+>=20
+> > @@ -990,24 +991,27 @@ int rds_ib_conn_path_connect(struct rds_conn_path=
+ *cp)
+> >  	else
+> >  #endif
+> >  		handler =3D rds_rdma_cm_event_handler;
+> > -	ic->i_cm_id =3D rdma_create_id(&init_net, handler, conn,
+> > -				     RDMA_PS_TCP, IB_QPT_RC);
+> > -	if (IS_ERR(ic->i_cm_id)) {
+> > -		ret =3D PTR_ERR(ic->i_cm_id);
+> > -		ic->i_cm_id =3D NULL;
+> > +	cm_id =3D rdma_create_id(&init_net, handler, conn,
+> > +			       RDMA_PS_TCP, IB_QPT_RC);
+> > +	if (IS_ERR(cm_id)) {
+> > +		ret =3D PTR_ERR(cm_id);
+> >  		rdsdebug("rdma_create_id() failed: %d\n", ret);
+> >  		goto out;
+> >  	}
+> > +	/* Publish only a valid cm_id: the FRMR paths in ib_rdma.c and
+> > +	 * ib_frmr.c read ic->i_cm_id without a lock and test it for NULL
+> > +	 * only, so they must never see an error pointer.
+> > +	 */
+> > +	WRITE_ONCE(ic->i_cm_id, cm_id);
+>=20
+> [Severity: Medium]
+>=20
+> The comment here says lockless readers consume ic->i_cm_id. Is
+> WRITE_ONCE() enough to publish the new cm_id to them?
+>=20
+> __rdma_create_id() initializes the object: kzalloc zeroes ->qp, then a
+> series of plain stores follow. Only the IS_ERR() test sits between that
+> and this store, and WRITE_ONCE() gives no store-store ordering.
+>=20
+> On arm64 or POWER, rds_ib_get_mr() running on another CPU could see the
+> new pointer before the zeroing of ->qp is visible:
+>=20
+>     i_cm_id =3D ic ? READ_ONCE(ic->i_cm_id) : NULL;
+>     if (!i_cm_id || !i_cm_id->qp) {
+>=20
+> It would then treat stale slab contents as a non-NULL qp. From there it
+> would continue into
+> rds_ib_reg_frmr()->rds_ib_map_frmr()->rds_ib_post_reg_frmr()->ib_post_sen=
+d().
+> rds_ib_get_mr() is reachable from sendmsg/setsockopt without a
+> connection state check, so it can run while the connection is in
+> RDS_CONN_CONNECTING.
+>=20
+> rds_ib_cm_handle_connect() uses the same unordered store.
+>=20
+> Should these use smp_store_release() or rcu_assign_pointer(), paired
+> with an acquire or dependency-ordered load? This is speculative, because
+> a lot of code in __rdma_create_id() runs before the publish.
 
-[...]
+I think sashiko is correct here. If you respin as the shortened patch descr=
+ibed
+in the v4 thread, this complaint will likely come back with it. smp_store_r=
+elease()
+at the two publish sites should take care of it.
 
-> Hi Shawn
+Thanks for working on this!
+Allison
 
-Hi Ajay,
+>=20
+> [ ... ]
+>=20
+> > @@ -1178,7 +1181,16 @@ void rds_ib_conn_path_shutdown(struct rds_conn_p=
+ath *cp)
+> >  		if (ic->i_recvs)
+> >  			rds_ib_recv_clear_ring(ic);
+> > =20
+> > -		rdma_destroy_id(ic->i_cm_id);
+> > +		/* Clear the pointer before freeing what it points at, so a
+> > +		 * reader that loads it from here on sees NULL instead of a
+> > +		 * dangling pointer.  rds_ib_get_mr(), rds_ib_post_reg_frmr()
+> > +		 * and rds_ib_post_inv() read ic->i_cm_id without holding
+> > +		 * anything that excludes this teardown, so a reader that
+> > +		 * loaded it just before can still use it after the free.
+> > +		 * The CM event handler sees no change: for this id it runs
+> > +		 * entirely before the clear or not at all.
+> > +		 */
+> > +		rdma_destroy_id_and_clear(&ic->i_cm_id);
+>=20
+> [Severity: High]
+>=20
+> This is tagged Fixes: and Cc: stable for the KASAN report in
+> rds_ib_unreg_frmr(). Does it close the use-after-free, or only make the
+> window smaller?
+>=20
+> rds_ib_get_mr(), rds_ib_post_reg_frmr() and rds_ib_post_inv() each take
+> a READ_ONCE() snapshot and then dereference ->qp. None of them takes
+> id_priv->handler_mutex or anything else that this teardown takes.
+>=20
+> A reader that loads a non-NULL pointer and is then preempted can still
+> dereference the cm_id after _destroy_id() has freed id_priv. Both paths
+> are preemptible: the flush path runs under pool->flush_lock (a mutex),
+> and the get_mr path runs from sendmsg/setsockopt.
+>=20
+> The KASAN read was at offset 0x10. That is ->qp, the field these readers
+> still load from the snapshot.
+>=20
+> The QP lifetime also looks uncovered. Earlier in this same function:
+>=20
+>     if (ic->i_cm_id->qp)
+>         rdma_destroy_qp(ic->i_cm_id);
+>=20
+> and rdma_destroy_qp() does:
+>=20
+>     mutex_lock(&id_priv->qp_mutex);
+>     ib_destroy_qp(id_priv->id.qp);
+>     id_priv->id.qp =3D NULL;
+>     mutex_unlock(&id_priv->qp_mutex);
+>=20
+> This happens well before ic->i_cm_id is cleared, under a mutex the RDS
+> readers never take.
+>=20
+> rds_ib_post_reg_frmr() can still run after
+> rds_ib_conn_path_shutdown_check_wait() has passed. RDS_IN_XMIT does not
+> cover __rds_rdma_map(), and the reader only adjusts i_fastreg_wrs and
+> i_fastreg_inuse_count after check_wait has sampled them.
+>=20
+> Can such a reader pass the new !i_cm_id->qp test and then call
+> ib_post_send() on a freed QP?
+>=20
+> The changelog acknowledges the first race. However, the kernel-doc for
+> the new exported rdma_destroy_id_and_clear() says:
+>=20
+>     Code that reads *idp without a lock sees NULL from then
+>     on rather than a pointer to freed memory.
+>=20
+> That only holds for loads made after the clear.
+>=20
+> Does the stable fix need real exclusion between the FRMR paths and
+> teardown? That could be a lock, or an SRCU-style grace period before the
+> QP and the cm_id are freed.
+>=20
+> > =20
+> >  		/*
+> >  		 * Move connection back to the nodev list.
+> > @@ -1186,7 +1198,6 @@ void rds_ib_conn_path_shutdown(struct rds_conn_pa=
+th *cp)
+> >  		if (ic->rds_ibdev)
+> >  			rds_ib_remove_conn(ic->rds_ibdev, conn);
+> > =20
+> > -		ic->i_cm_id =3D NULL;
+> >  		ic->i_pd =3D NULL;
+> >  		ic->i_send_cq =3D NULL;
+> >  		ic->i_recv_cq =3D NULL;
+>=20
+> [Severity: High]
+>=20
+> This is a pre-existing issue, not one introduced by this patch. The
+> clear-before-free scheme doesn't help two other unlocked readers of
+> ic->i_cm_id, and the new comment above doesn't list them.
+>=20
+> rds_ib_conn_info_visitor() in net/rds/ib.c runs from
+> getsockopt(RDS_INFO_IB_CONNECTIONS) through rds_for_each_conn_info(),
+> which only holds rcu_read_lock():
+>=20
+>     if (rds_conn_state(conn) =3D=3D RDS_CONN_UP) {
+>         struct rds_ib_device *rds_ibdev;
+>=20
+>         rdma_read_gids(ic->i_cm_id, (union ib_gid *)&iinfo->src_gid,
+>                        (union ib_gid *)&iinfo->dst_gid);
+>=20
+>         rds_ibdev =3D ic->rds_ibdev;
+>         ...
+>         iinfo->max_send_sge =3D rds_ibdev->max_sge;
+>=20
+> rds6_ib_conn_info_visitor() has the same pattern.
+>=20
+> rds_conn_shutdown() can move the path out of RDS_CONN_UP right after
+> that check and then run rds_ib_conn_path_shutdown(). There,
+> rdma_destroy_id_and_clear() frees the cm_id and sets ic->i_cm_id to
+> NULL, and rds_ib_remove_conn() sets ic->rds_ibdev to NULL. No
+> synchronize_rcu() runs before either of these.
+>=20
+> Can the visitor then pass NULL or a freed cm_id to rdma_read_gids(), and
+> dereference a NULL rds_ibdev? rds_info_getsockopt() has no capability
+> check, so any local user can reach this.
+>=20
+> Should these visitors be covered too, or at least named in the comment?
+>=20
+> > diff --git a/net/rds/ib_frmr.c b/net/rds/ib_frmr.c
+> > index 8397aa4a17ac8..358916c07c9c7 100644
+> > --- a/net/rds/ib_frmr.c
+> > +++ b/net/rds/ib_frmr.c
+>=20
+> [ ... ]
+>=20
+> > @@ -164,7 +165,22 @@ static int rds_ib_post_reg_frmr(struct rds_ib_mr *=
+ibmr)
+> >  			IB_ACCESS_REMOTE_WRITE;
+> >  	reg_wr.wr.send_flags =3D IB_SEND_SIGNALED;
+> > =20
+> > -	ret =3D ib_post_send(ibmr->ic->i_cm_id->qp, &reg_wr.wr, NULL);
+>=20
+> [ ... ]
+>=20
+> > +	i_cm_id =3D READ_ONCE(ibmr->ic->i_cm_id);
+> > +	if (!i_cm_id || !i_cm_id->qp) {
+> > +		rds_transition_frwr_state(ibmr, FRMR_IS_INUSE, FRMR_IS_STALE);
+> > +		ret =3D -ENODEV;
+> > +		goto out_inc;
+> > +	}
+> > +
+> > +	ret =3D ib_post_send(i_cm_id->qp, &reg_wr.wr, NULL);
+>=20
+> [Severity: Medium]
+>=20
+> i_cm_id->qp is loaded once for the test and again for ib_post_send().
+>=20
+> rds_ib_conn_path_shutdown() calls rdma_destroy_qp() while ic->i_cm_id is
+> still published. rdma_destroy_qp() frees the QP and then sets id->qp to
+> NULL under qp_mutex, which this path doesn't hold.
+>=20
+> Can the test pass and the reload then return NULL, so that
+> ib_post_send() dereferences qp->device? The reload could also return the
+> freed QP.
+>=20
+> rds_ib_post_inv() has the same check and reload, with the i_fastreg_wrs
+> spin loop in between:
+>=20
+>     if (!i_cm_id || !i_cm_id->qp || !frmr->mr)
+>         goto out;
+>     ...
+>     ret =3D ib_post_send(i_cm_id->qp, s_wr, NULL);
+>=20
+> The rds_ib_get_mr() change snapshots ic->i_cm_id because "the teardown
+> can clear ic->i_cm_id between two loads of it". Yet ->qp, which the same
+> teardown clears earlier, is still loaded twice in both functions.
+>=20
+> Before this patch the post had no check at all, so this isn't a new
+> crash. Still, the new test doesn't keep ib_post_send() away from a NULL
+> QP, which is what the changelog's "rds_ib_post_reg_frmr() gets the NULL
+> test" suggests.
+>=20
 
-Sorry for the late reply!
-
-> I have been working independently on the same clock-controller lifetime
-> issue after an ADSP restart, and I took a slightly different approach.
-> 
-> In my case, the clock-controller device is still destroyed and recreated.
-> During the new provider's probe(), before the provider is marked bound, I
-> re-add the consumer links using device_link_add(...,
-> DL_FLAG_AUTOPROBE_CONSUMER). The links are therefore dormant when probe()
-> returns, and device_links_driver_bound() subsequently picks up the consumers
-> for reprobe. I have validated this across repeated ADSP restart cycles on
-> Kodiak & Glymur setups.
-> 
-> I saw your comment that you tried re-adding the device link but the consumer
-> was not automatically reprobed. Do you remember where in the provider
-> lifecycle you added the link? I'm wondering whether the difference is that
-> mine is added from inside the provider's probe() before it returns.
-> 
-> below is my patch so you can compare the two approaches.
-
-Thanks for sharing the patch.
-
-I didn't re-add the link from the provider.  What I tested was the
-initial fw_devlink link pointing at the clock controller instead of the
-remoteproc device.  With that, the consumers get unbound when the DSP
-stops, but nothing re-creates the link for the new controller device, so
-they are never probed again.  Your patch fills exactly that gap.
-
-However, it only works for consumers that are already unbound when the
-link gets added.  With the stock fw_devlink link to the remoteproc
-device, the consumers stay bound across the DSP stop.  When your link is
-added from the new provider's probe, device_link_init_status() puts it
-in DORMANT (supplier probing, consumer bound), device_links_driver_bound()
-moves it to AVAILABLE, and driver_deferred_probe_add() is a no-op for an
-already bound consumer.  The consumer keeps the clk handles it got from
-the old provider, which are on clk_nodrv_ops by then.  On the next stop,
-device_links_unbind_consumers() only unbinds consumers of ACTIVE links,
-so it isn't unbound then either.
-
-I tested your patch on Nord.  The sound card comes back after an ADSP
-restart, but playback still fails:
-
-  pcm1681 0-004c: Failed to enable sck: -6
-  pcm1681 0-004c: ASoC error (-6): at snd_soc_pcm_component_pm_runtime_get() on pcm1681.0-004c
-
-After the restart, pcm1681's only link on the DSP side is the boot-time
-one to the remoteproc device, and the codec is still bound to its driver:
-
-  # ls /sys/class/devlink | grep 0-004c
-  i2c:0-004c--platform:sound
-  platform:4c00000.remoteproc--i2c:0-004c
-  platform:f100000.pinctrl--i2c:0-004c
-  platform:regulator-3p3-dac--i2c:0-004c
-  platform:regulator-5p0-dac--i2c:0-004c
-  regulator:regulator.32--i2c:0-004c
-  regulator:regulator.33--i2c:0-004c
-  # readlink /sys/bus/i2c/devices/0-004c/driver
-  ../../../../../../../bus/i2c/drivers/pcm1681
-
-On your Kodiak/Glymur setups, are the consumers actually unbound when
-the ADSP stops, and if so, what unbinds them?  I'd like to understand why
-it works there.
-
-> Signed-off-by: Ajay Kumar Nandam <ajay.nandam@oss.qualcomm.com>
-> ---
->  sound/soc/qcom/qdsp6/q6dsp-lpass-clocks.c | 53 ++++++++++++++++++++++
->  1 file changed, 53 insertions(+)
-> 
-> diff --git a/sound/soc/qcom/qdsp6/q6dsp-lpass-clocks.c
-> b/sound/soc/qcom/qdsp6/q6dsp-lpass-clocks.c
-> index 94d96130245e..3cafdfee4e7e 100644
-> --- a/sound/soc/qcom/qdsp6/q6dsp-lpass-clocks.c
-> +++ b/sound/soc/qcom/qdsp6/q6dsp-lpass-clocks.c
-> @@ -8,6 +8,7 @@
->  #include <linux/device.h>
->  #include <linux/platform_device.h>
->  #include <linux/of.h>
-> +#include <linux/of_platform.h>
->  #include <linux/slab.h>
->  #include <dt-bindings/sound/qcom,q6dsp-lpass-ports.h>
->  #include "q6dsp-lpass-clocks.h"
-> @@ -126,6 +127,55 @@ static struct clk_hw *q6dsp_of_clk_hw_get(struct
-> of_phandle_args *clkspec,
->  	return ERR_PTR(-ENOENT);
->  }
-> 
-> +/*
-> + * Recreate provider-owned clock links after an audio DSP restart.
-> fw_devlink
-> + * creates these links only for the provider instance seen during boot.
-> + */
-> +static void q6dsp_link_consumers(struct platform_device *pdev)
-> +{
-> +	struct device_node *prov_np = pdev->dev.of_node;
-> +	struct device_node *cnp = NULL;
-> +
-> +	for_each_node_with_property(cnp, "clocks") {
-> +		struct device_link *link;
-> +		struct of_phandle_args args;
-> +		struct platform_device *cdev;
-> +		bool refs_this = false;
-> +		int i, n;
-> +
-> +		/* A disabled node is never populated as a device; skip it. */
-> +		if (!of_device_is_available(cnp))
-> +			continue;
-> +
-> +		n = of_count_phandle_with_args(cnp, "clocks", "#clock-cells");
-> +		for (i = 0; i < n; i++) {
-> +			if (of_parse_phandle_with_args(cnp, "clocks",
-> +						       "#clock-cells", i, &args))
-> +				continue;
-> +			if (args.np == prov_np)
-> +				refs_this = true;
-> +			of_node_put(args.np);
-> +			if (refs_this)
-> +				break;
-> +		}
-> +		if (!refs_this)
-> +			continue;
-> +
-> +		cdev = of_find_device_by_node(cnp);
-> +		if (!cdev)
-> +			continue;
-
-of_find_device_by_node() only finds platform devices.  pcm1681 is an
-I2C device, so no link is created for it at all, and the same goes for
-any SoundWire or SPI consumer.
-
-There are also a couple of more general concerns:
-
- - Even when it works, every consumer of a DSP clock (macros, LPI
-   pinctrl, codecs, and with them the sound card) is torn down and
-   probed again on every DSP restart.
-
- - It walks the whole device tree on every provider probe, redoing in
-   one driver what fw_devlink does in the driver core.
-
-That's why my series keeps the clock controller device alive across DSP
-restarts instead.  The consumers' clk handles then stay valid, and
-q6dsp_clock_dsp_up() requests the clocks they had prepared again once
-the DSP is back.
-
-Shawn
-
-> +
-> +		/* Persistent managed link; probe ordering only, not runtime PM. */
-> +		link = device_link_add(&cdev->dev, &pdev->dev,
-> +				       DL_FLAG_AUTOPROBE_CONSUMER);
-> +		if (!link)
-> +			dev_warn(&pdev->dev, "failed to link clock consumer %s\n",
-> +				 dev_name(&cdev->dev));
-> +
-> +		put_device(&cdev->dev);	/* of_find_device_by_node() ref */
-> +	}
-> +}
-> +
->  int q6dsp_clock_dev_probe(struct platform_device *pdev)
->  {
->  	struct q6dsp_cc *cc;
-> @@ -180,6 +230,9 @@ int q6dsp_clock_dev_probe(struct platform_device *pdev)
-> 
->  	dev_set_drvdata(dev, cc);
-> 
-> +	/* Recreate links while they are still dormant for autoprobe. */
-> +	q6dsp_link_consumers(pdev);
-> +
->  	return 0;
->  }
->  EXPORT_SYMBOL_GPL(q6dsp_clock_dev_probe);
-> -- 
-> 2.43.0
