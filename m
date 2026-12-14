@@ -1,44 +1,44 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797233364;
-	b=WcgqSS7Syc/ut9/EM5PbhlWl6B7jQe2BzeR9K8HbOAxrfdRU37K8kHMuW/eMc16cScw3
-	 cRu5Z3U5ldBpD1kq1NHo9sdGPZRTT3gWOGWALd7z+ZzvqK3bi20AvWhOt6qDVd6qMYsn8
-	 3KpZLMAIznuN8ZywR04rLspSyLFwpUeD2k/L2zHCqakICtXS4XtrL/pgQvH34Na7vZ5iJ
-	 CGj/EJdtu5h90HYG6OTlEku8Uu6t8+5gYwgQEzlov+SvZijUBpTAZ3MH4jXBKJ8jcbzHo
-	 redhpUzuFLT17DUxrQMvsRfMnBDfJJkOtVXwhJivbwx+KJ8E7u2HS015AsGbS0J782g==
+	t=1797233361;
+	b=ri/hIBlbLXpt8gd+GuavWU1wU/tnmav6x58ah2MlI7ZVdgR+mPYIIimd9dcD32Je4b30
+	 avBBkNDVe/lSQGSs75Znol3HMxGFwLh7KKfPlGV5XSwiQk5kGiX1AYI8S9Lk3Z+s7lcz4
+	 D/EuGiRJ+DhFOG5XSMADe7Oh7i/owsCEodGpPw0TS9RPlXRWNf7DSrpYb0ma3amEenKKB
+	 ItgYSw5sjFp9847SFSqSXrsFmGDAWTcm9LAT/o/aID0TUi9AlYY3bA0fZS5HG68JIbAEV
+	 po0vhQ8cHFnupF1NQl19zMebqIuGP4Q9xKqj2IbUeB2nDUlJQ8uNEjTeFLJc8P21vEg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797233364;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797233361;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
-	bh=I8Sc3XIMOnHe/biVQX0GMpqF35G3ytiEE3r7miTMZv8=;
-	b=x+chZ59kZuv/Xcx9HtN/yyjXRfZrkYpDvDaRHRNx4g5BtMDzlnau2NrEYbJtRo0V0p4q
-	 EvqurWHYM41rnco7khRmupOIfedXjxo3IsQyRMPucy5zJsb0ZMVCKNKaJiF2vsn0gmAI6
-	 pXl8yMEQacuVAgahbpMFo4QeLwwxGQpfBckVPa+Bbh8KaUjQ+wqYeWDIG6Ba9ikp64t7s
-	 tqdGUcNzz8kHQzxwJwQHALkdibTiFCy5CXTnfpzx0ojYgIYrOO97ePp8u0mWruSGIRNq6
-	 eQoqBkSLy8t3IEZmv1Xf78qQHpHoTDk3KYp9hqLBKJZcUfHbS7beOjuzq8fZ2wTBrgg==
+	bh=JDGqJMk7nRmTzjCXLwordJuH/LEFDjg4U1pOunjx/rg=;
+	b=j5aENkxaJ1vTe6GLHzpzKxfRlInKu+ws8iPNDAhAy9sydmgfKYwSNo8jLEGqAdrtNuOH
+	 mmUDXIvp9vt7h575KcNG1lSAnivaw1RNMbYJhfyfWvz7pFGp/RVOFtZwHwslryM8OjdmK
+	 5dYP7hKmzPQvrw9nLRCwtWA6keRGA7dfZFp5wvoz1yvKR90zuQGv0I7tu974Djekv0B5h
+	 3yH24+MgdtyV3wcmUvG7orajSU4W6fEfOGZrI4+M0mcV3UVQK3NcEWxNXio4UWhoP6kpA
+	 O2qJBVaQp1+toc7oGrPu/lAgWtP9lHNz++obsGr6GpU829DAhFk1fJYHwIwSGim5Uxg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=aHtTM87F;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=OcpThVZ1;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A57BC606D31B;
-	Mon, 14 Dec 2026 07:29:24 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4BAA5606BD14;
+	Mon, 14 Dec 2026 07:29:21 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=aHtTM87F
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id C6B591F01568;
-	Mon, 14 Dec 2026 07:29:23 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=OcpThVZ1
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 60FCF1F01576;
+	Mon, 14 Dec 2026 07:29:20 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797233364;
-	bh=I8Sc3XIMOnHe/biVQX0GMpqF35G3ytiEE3r7miTMZv8=;
+	s=k20260515; t=1797233360;
+	bh=JDGqJMk7nRmTzjCXLwordJuH/LEFDjg4U1pOunjx/rg=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=aHtTM87F80LBATuWvbPz+J3Hy+jwrVPM69msuyaX/NsHAEQFYWR9wbrknpHCd7cgD
-	 ZFB7CRID05R26JvZ6zoE+IF681qzBngVSWBF+na4tQiLc/aVlike6mOIhMnr9REtKd
-	 rslCrs6C6N1gab2dxPVjkSxcOz5OB5NsC7w5rxpwyC5Vs9eRASDBEt7D3KAj5ocxqG
-	 3x3mfosGfx9xesEitG/LugiTuutoampZQWEm+Li7uqrOm2vKfG6f6RLp4pv4zWkPSQ
-	 w+6hnJcj3OZnoT9DIPdBY+weFfd89QPKx6Uk3VIZ+KypBkqo365aJdTjRjjGEwzMus
-	 CnToxP6SpTbtA==
+	b=OcpThVZ1S+v5tNh8IpX6F06sID1l6mV+e+OpBcYQfAhrrdrUqaDsfeHjrQFahqcli
+	 0Nk+o+hlSBhXnol7rTUb+lKiayWvad68BRL4CRsCIVpaiNBTuXEqxJxYGVV992zfVX
+	 VGHZFlFOo1OYdnCKN1NAB0qtw5LURacgdvOa22XhAaOMWS50fTUUTGE6ET5GuUzEoa
+	 OxJtL3QHgRIjcfTr/gea5UU8dSbl51Ue5nJ4L+O0TJvRRFXzv26L80K4nB4DQTwEja
+	 GUGH1dJRAiBdyas5M+ZaKIbDlbo3E0i8RswCZP6dknFZib1m/t28y3pOeKbp3nr8J6
+	 aRyUVl2bKKhjA==
 From: Josh Poimboeuf <jpoimboe@kernel.org>
 To: x86@kernel.org
 Cc: linux-kernel@vger.kernel.org,
@@ -55,9 +55,9 @@ Cc: linux-kernel@vger.kernel.org,
 	Herbert Xu <herbert@gondor.apana.org.au>,
 	Miroslav Benes <mbenes@suse.cz>,
 	Petr Mladek <pmladek@suse.com>
-Subject: [PATCH v5 20/22] objtool/klp: Introduce objtool for arm64
-Date: Sun, 13 Dec 2026 23:28:35 -0800
-Message-ID: <c493962ac97a361fb48bf1cfa700b6f9bf02c1c8.1797232818.git.jpoimboe@kernel.org>
+Subject: [PATCH v5 15/22] objtool: Prevent kCFI hashes from being decoded as instructions
+Date: Sun, 13 Dec 2026 23:28:30 -0800
+Message-ID: <9fbf28099385484207d2b92d6d2a53b63a1bfaa3.1797232818.git.jpoimboe@kernel.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <cover.1797232818.git.jpoimboe@kernel.org>
 References: <cover.1797232818.git.jpoimboe@kernel.org>
@@ -71,353 +71,104 @@ List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261214072835.rWMZtxH5jEYgHUWNm3riy38nx3u0ycgfIgaZfmZAOqk@z>
+Message-ID: <20261214072830.hrx0mohlMgWRR6mho60yNi_IL9IhQc6RcZQ0iGezNUM@z>
 
-Add basic support for arm64 on objtool.  Only "objtool klp" subcommands
-are currently supported.
+On arm64 with CONFIG_CFI=y, Clang places a 4-byte kCFI type hash
+immediately before each address-taken function entry.  Since these
+hashes are in the text section, objtool tries to decode them, leading to
+unpredictable results (e.g., ""unannotated intra-function call").
+
+arm64 toolchains use mapping symbols to annotate boundaries between code
+and data.  Use those to just mark such "instructions" as NOP so objtool
+ignores them.
 
 Acked-by: Song Liu <song@kernel.org>
 Signed-off-by: Josh Poimboeuf <jpoimboe@kernel.org>
 ---
- arch/arm64/Kconfig                            |   2 +
- tools/objtool/Makefile                        |   4 +
- tools/objtool/arch/arm64/Build                |   2 +
- tools/objtool/arch/arm64/decode.c             | 177 ++++++++++++++++++
- .../arch/arm64/include/arch/cfi_regs.h        |  11 ++
- tools/objtool/arch/arm64/include/arch/elf.h   |  15 ++
- .../objtool/arch/arm64/include/arch/special.h |  21 +++
- tools/objtool/arch/arm64/special.c            |  30 +++
- 8 files changed, 262 insertions(+)
- create mode 100644 tools/objtool/arch/arm64/Build
- create mode 100644 tools/objtool/arch/arm64/decode.c
- create mode 100644 tools/objtool/arch/arm64/include/arch/cfi_regs.h
- create mode 100644 tools/objtool/arch/arm64/include/arch/elf.h
- create mode 100644 tools/objtool/arch/arm64/include/arch/special.h
- create mode 100644 tools/objtool/arch/arm64/special.c
+ tools/objtool/check.c               | 14 ++++++++++++++
+ tools/objtool/include/objtool/elf.h | 23 +++++++++++++++++++++++
+ 2 files changed, 37 insertions(+)
 
-diff --git a/arch/arm64/Kconfig b/arch/arm64/Kconfig
-index dc4292f29a7fb..8e1e9ce8a2260 100644
---- a/arch/arm64/Kconfig
-+++ b/arch/arm64/Kconfig
-@@ -211,9 +211,11 @@ config ARM64
- 	select HAVE_HW_BREAKPOINT if PERF_EVENTS
- 	select HAVE_IOREMAP_PROT
- 	select HAVE_IRQ_TIME_ACCOUNTING
-+	select HAVE_KLP_BUILD
- 	select HAVE_LIVEPATCH
- 	select HAVE_MOD_ARCH_SPECIFIC
- 	select HAVE_NMI
-+	select HAVE_OBJTOOL
- 	select HAVE_PERF_EVENTS
- 	select HAVE_PERF_EVENTS_NMI if ARM64_PSEUDO_NMI
- 	select HAVE_PERF_REGS
-diff --git a/tools/objtool/Makefile b/tools/objtool/Makefile
-index db99c4759b2c3..59bb8a3a05109 100644
---- a/tools/objtool/Makefile
-+++ b/tools/objtool/Makefile
-@@ -11,6 +11,10 @@ ifeq ($(SRCARCH),loongarch)
- 	BUILD_ORC	   := y
- endif
+diff --git a/tools/objtool/check.c b/tools/objtool/check.c
+index 59cf39ced21fe..16bd06c3cd571 100644
+--- a/tools/objtool/check.c
++++ b/tools/objtool/check.c
+@@ -437,6 +437,8 @@ static int decode_instructions(struct objtool_file *file)
  
-+ifeq ($(SRCARCH),arm64)
-+	ARCH_HAS_KLP := y
-+endif
+ 	for_each_sec(file->elf, sec) {
+ 		struct instruction *insns = NULL;
++		struct symbol *map_sym;
++		bool is_data = false;
+ 		u8 prev_len = 0;
+ 		u8 idx = 0;
+ 
+@@ -463,6 +465,8 @@ static int decode_instructions(struct objtool_file *file)
+ 		if (!strcmp(sec->name, ".init.text") && !opts.module)
+ 			sec->init = true;
+ 
++		map_sym = list_first_entry(&sec->symbol_list, struct symbol, list);
 +
- ifeq ($(ARCH_HAS_KLP),y)
- 	HAVE_XXHASH = $(shell printf "$(pound)include <xxhash.h>\nXXH3_state_t *state;int main() {}" | \
- 		      $(HOSTCC) $(HOSTCFLAGS) -xc - -o /dev/null -lxxhash 2> /dev/null && echo y || echo n)
-diff --git a/tools/objtool/arch/arm64/Build b/tools/objtool/arch/arm64/Build
-new file mode 100644
-index 0000000000000..d24d5636a5b84
---- /dev/null
-+++ b/tools/objtool/arch/arm64/Build
-@@ -0,0 +1,2 @@
-+objtool-y += decode.o
-+objtool-y += special.o
-diff --git a/tools/objtool/arch/arm64/decode.c b/tools/objtool/arch/arm64/decode.c
-new file mode 100644
-index 0000000000000..47658c76e1af0
---- /dev/null
-+++ b/tools/objtool/arch/arm64/decode.c
-@@ -0,0 +1,177 @@
-+// SPDX-License-Identifier: GPL-2.0-or-later
+ 		for (offset = 0; offset < sec_size(sec); offset += insn->len) {
+ 			if (!insns || idx == INSN_CHUNK_MAX) {
+ 				insns = calloc(INSN_CHUNK_SIZE, sizeof(*insn));
+@@ -487,6 +491,16 @@ static int decode_instructions(struct objtool_file *file)
+ 
+ 			prev_len = insn->len;
+ 
++			/* Use mapping symbols to skip data in text sections */
++			sec_for_each_sym_from(sec, map_sym) {
++				if (map_sym->offset > offset)
++					break;
++				if (is_mapping_sym(map_sym))
++					is_data = is_data_mapping_sym(map_sym);
++			}
++			if (is_data)
++				insn->type = INSN_NOP;
 +
-+#include <stdio.h>
-+#include <stdlib.h>
-+#include <objtool/check.h>
-+#include <objtool/disas.h>
-+#include <objtool/elf.h>
-+#include <objtool/arch.h>
-+#include <objtool/warn.h>
-+#include <objtool/builtin.h>
-+
-+const char *arch_reg_name[CFI_NUM_REGS] = {};
-+
-+int arch_ftrace_match(const char *name)
-+{
-+	return 0;
-+}
-+
-+s64 arch_insn_adjusted_addend(struct instruction *insn, struct reloc *reloc)
-+{
-+	return reloc_addend(reloc);
-+}
-+
-+bool arch_callee_saved_reg(unsigned char reg)
-+{
-+	return false;
-+}
-+
-+int arch_decode_hint_reg(u8 sp_reg, int *base)
-+{
-+	exit(-1);
-+}
-+
-+const char *arch_nop_insn(int len)
-+{
-+	exit(-1);
-+}
-+
-+const char *arch_ret_insn(int len)
-+{
-+	exit(-1);
-+}
-+
-+int arch_decode_instruction(struct objtool_file *file, const struct section *sec,
-+			    unsigned long offset, unsigned int maxlen,
-+			    struct instruction *insn)
-+{
-+	u32 ins;
-+
-+	if (maxlen < 4) {
-+		ERROR_INSN(insn, "can't decode instruction");
-+		return -1;
-+	}
-+
-+	/* arm64 instructions are always LE, thus no bswap_if_needed() */
-+	ins = le32toh(*(u32 *)(sec->data->d_buf + offset));
-+
-+	/*
-+	 * These are the bare minimum needed for static branch detection and
-+	 * checksum calculations.
-+	 */
-+	if (ins == 0xd503201f) {
-+		/* NOP: static branch */
-+		insn->type = INSN_NOP;
-+	} else if ((ins & 0xfc000000) == 0x14000000) {
-+		/* B: static branch, intra-TU sibling call */
-+		insn->type = INSN_JUMP_UNCONDITIONAL;
-+		insn->immediate = sign_extend64(ins & 0x03ffffff, 25);
-+	} else if ((ins & 0xfc000000) == 0x94000000) {
-+		/* BL: intra-TU call */
-+		insn->type = INSN_CALL;
-+		insn->immediate = sign_extend64(ins & 0x03ffffff, 25);
-+	} else if ((ins & 0xff000000) == 0x54000000) {
-+		/* B.cond: intra-TU sibling call */
-+		insn->type = INSN_JUMP_CONDITIONAL;
-+		insn->immediate = sign_extend64((ins >> 5) & 0x7ffff, 18);
-+	} else if ((ins & 0x7e000000) == 0x34000000) {
-+		/* CBZ/CBNZ: intra-TU sibling call */
-+		insn->type = INSN_JUMP_CONDITIONAL;
-+		insn->immediate = sign_extend64((ins >> 5) & 0x7ffff, 18);
-+	} else if ((ins & 0x7e000000) == 0x36000000) {
-+		/* TBZ/TBNZ: intra-TU sibling call */
-+		insn->type = INSN_JUMP_CONDITIONAL;
-+		insn->immediate = sign_extend64((ins >> 5) & 0x3fff, 13);
-+	} else {
-+		insn->type = INSN_OTHER;
-+	}
-+
-+	insn->len = 4;
-+	return 0;
-+}
-+
-+size_t arch_jump_opcode_bytes(struct objtool_file *file, struct instruction *insn,
-+			      unsigned char *buf)
-+{
-+	u32 ins;
-+
-+	ins = le32toh(*(u32 *)(insn->sec->data->d_buf + insn->offset));
-+
-+	switch (insn->type) {
-+	case INSN_JUMP_UNCONDITIONAL:
-+	case INSN_CALL:
-+		ins &= ~0x03ffffff;
-+		break;
-+	case INSN_JUMP_CONDITIONAL:
-+		if ((ins & 0xff000000) == 0x54000000)
-+			ins &= ~0x00ffffe0;		   /* B.cond */
-+		else if ((ins & 0x7e000000) == 0x34000000)
-+			ins &= ~0x00ffffe0;		   /* CBZ/CBNZ */
-+		else
-+			ins &= ~0x0007ffe0;		   /* TBZ/TBNZ */
-+		break;
-+	default:
-+		break;
-+	}
-+
-+	ins = htole32(ins);
-+	memcpy(buf, &ins, 4);
-+	return 4;
-+}
-+
-+u64 arch_adjusted_addend(struct reloc *reloc)
-+{
-+	return reloc_addend(reloc);
-+}
-+
-+unsigned long arch_jump_destination(struct instruction *insn)
-+{
-+	return insn->offset + (insn->immediate << 2);
-+}
-+
-+bool arch_pc_relative_reloc(struct reloc *reloc)
-+{
-+	switch (reloc_type(reloc)) {
-+	case R_AARCH64_PREL64:
-+	case R_AARCH64_PREL32:
-+	case R_AARCH64_PREL16:
-+	case R_AARCH64_LD_PREL_LO19:
-+	case R_AARCH64_ADR_PREL_LO21:
-+	case R_AARCH64_ADR_PREL_PG_HI21:
-+	case R_AARCH64_ADR_PREL_PG_HI21_NC:
-+	case R_AARCH64_JUMP26:
-+	case R_AARCH64_CALL26:
-+	case R_AARCH64_CONDBR19:
-+	case R_AARCH64_TSTBR14:
-+		return true;
-+	default:
-+		return false;
-+	}
-+}
-+
-+void arch_initial_func_cfi_state(struct cfi_init_state *state)
-+{
-+	state->cfa.base = CFI_UNDEFINED;
-+}
-+
-+unsigned int arch_reloc_size(struct reloc *reloc)
-+{
-+	switch (reloc_type(reloc)) {
-+	case R_AARCH64_ABS64:
-+	case R_AARCH64_PREL64:
-+		return 8;
-+	case R_AARCH64_PREL16:
-+		return 2;
-+	default:
-+		return 4;
-+	}
-+}
-+
-+#ifdef DISAS
-+int arch_disas_info_init(struct disassemble_info *dinfo)
-+{
-+	return disas_info_init(dinfo, bfd_arch_aarch64,
-+			       bfd_mach_arm_unknown, bfd_mach_aarch64,
-+			       NULL);
-+}
-+#endif /* DISAS */
-diff --git a/tools/objtool/arch/arm64/include/arch/cfi_regs.h b/tools/objtool/arch/arm64/include/arch/cfi_regs.h
-new file mode 100644
-index 0000000000000..49c81cbb6646d
---- /dev/null
-+++ b/tools/objtool/arch/arm64/include/arch/cfi_regs.h
-@@ -0,0 +1,11 @@
-+/* SPDX-License-Identifier: GPL-2.0-or-later */
-+#ifndef _OBJTOOL_ARCH_CFI_REGS_H
-+#define _OBJTOOL_ARCH_CFI_REGS_H
-+
-+/* These aren't actually used for arm64 */
-+#define CFI_BP 0
-+#define CFI_SP 0
-+#define CFI_RA 0
-+#define CFI_NUM_REGS 2
-+
-+#endif /* _OBJTOOL_ARCH_CFI_REGS_H */
-diff --git a/tools/objtool/arch/arm64/include/arch/elf.h b/tools/objtool/arch/arm64/include/arch/elf.h
-new file mode 100644
-index 0000000000000..418b90885c501
---- /dev/null
-+++ b/tools/objtool/arch/arm64/include/arch/elf.h
-@@ -0,0 +1,15 @@
-+/* SPDX-License-Identifier: GPL-2.0-or-later */
-+#ifndef _OBJTOOL_ARCH_ELF_H
-+#define _OBJTOOL_ARCH_ELF_H
-+
-+#define R_NONE		R_AARCH64_NONE
-+#define R_ABS64		R_AARCH64_ABS64
-+#define R_ABS32		R_AARCH64_ABS32
-+#define R_DATA32	R_AARCH64_PREL32
-+#define R_DATA64	R_AARCH64_PREL64
-+#define R_TEXT32	R_AARCH64_PREL32
-+#define R_TEXT64	R_AARCH64_PREL64
-+
-+#define ARCH_HAS_INLINE_ALTS 1
-+
-+#endif /* _OBJTOOL_ARCH_ELF_H */
-diff --git a/tools/objtool/arch/arm64/include/arch/special.h b/tools/objtool/arch/arm64/include/arch/special.h
-new file mode 100644
-index 0000000000000..8ae804a83ea49
---- /dev/null
-+++ b/tools/objtool/arch/arm64/include/arch/special.h
-@@ -0,0 +1,21 @@
-+/* SPDX-License-Identifier: GPL-2.0-or-later */
-+#ifndef _OBJTOOL_ARCH_SPECIAL_H
-+#define _OBJTOOL_ARCH_SPECIAL_H
-+
-+#define EX_ENTRY_SIZE 12
-+#define EX_ORIG_OFFSET 0
-+#define EX_NEW_OFFSET 4
-+
-+#define JUMP_ENTRY_SIZE 16
-+#define JUMP_ORIG_OFFSET 0
-+#define JUMP_NEW_OFFSET 4
-+#define JUMP_KEY_OFFSET 8
-+
-+#define ALT_ENTRY_SIZE 12
-+#define ALT_ORIG_OFFSET 0
-+#define ALT_NEW_OFFSET 4
-+#define ALT_FEATURE_OFFSET 8
-+#define ALT_ORIG_LEN_OFFSET 10
-+#define ALT_NEW_LEN_OFFSET 11
-+
-+#endif /* _OBJTOOL_ARCH_SPECIAL_H */
-diff --git a/tools/objtool/arch/arm64/special.c b/tools/objtool/arch/arm64/special.c
-new file mode 100644
-index 0000000000000..5a6424a59e1c5
---- /dev/null
-+++ b/tools/objtool/arch/arm64/special.c
-@@ -0,0 +1,30 @@
-+// SPDX-License-Identifier: GPL-2.0-or-later
-+#include <objtool/special.h>
-+
+ 			/*
+ 			 * By default, "ud2" is a dead end unless otherwise
+ 			 * annotated, because GCC 7 inserts it for certain
+diff --git a/tools/objtool/include/objtool/elf.h b/tools/objtool/include/objtool/elf.h
+index 34572d8fccc6b..6dfb695ec2df9 100644
+--- a/tools/objtool/include/objtool/elf.h
++++ b/tools/objtool/include/objtool/elf.h
+@@ -297,6 +297,26 @@ static inline bool is_notype_sym(struct symbol *sym)
+ 	return sym->type == STT_NOTYPE;
+ }
+ 
 +/*
-+ * On arm64 a zero-length replacement means the alternative has a callback,
-+ * whose address is stored in the replacement offset.  It must be preserved.
++ * ARM64 mapping symbols ($d, $x, $a, __pi_$d, etc) which mark transitions
++ * between code and data.
 + */
-+bool arch_alt_ignore_new_reloc(struct section *sec, unsigned long offset)
++static inline bool is_mapping_sym(struct symbol *sym)
 +{
-+	return false;
++	return is_notype_sym(sym) && strchr(sym->name, '$');
 +}
 +
-+bool arch_support_alt_relocation(struct special_alt *special_alt,
-+				 struct instruction *insn,
-+				 struct reloc *reloc)
++static inline bool is_data_mapping_sym(struct symbol *sym)
 +{
-+	return true;
++	const char *dollar;
++
++	if (!is_notype_sym(sym))
++		return false;
++
++	dollar = strchr(sym->name, '$');
++	return dollar && dollar[1] == 'd';
 +}
 +
-+struct reloc *arch_find_switch_table(struct objtool_file *file,
-+				     struct instruction *insn,
-+				     unsigned long *table_size)
-+{
-+	return NULL;
-+}
+ static inline bool is_global_sym(struct symbol *sym)
+ {
+ 	return sym->bind == STB_GLOBAL;
+@@ -509,6 +529,9 @@ static inline void set_sym_next_reloc(struct reloc *reloc, struct reloc *next)
+ #define sec_for_each_sym(sec, sym)					\
+ 	list_for_each_entry(sym, &sec->symbol_list, list)
+ 
++#define sec_for_each_sym_from(sec, sym)					\
++	list_for_each_entry_from(sym, &sec->symbol_list, list)
 +
-+const char *arch_cpu_feature_name(int feature_number)
-+{
-+	return NULL;
-+}
+ #define sec_prev_sym(sym)						\
+ 	sym->sec && sym->list.prev != &sym->sec->symbol_list ?		\
+ 	list_prev_entry(sym, list) : NULL
 -- 
 2.56.1
 
