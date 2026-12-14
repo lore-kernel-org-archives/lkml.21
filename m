@@ -1,60 +1,60 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=13.77.154.182
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797284067;
-	b=uYtXjxQKbiZiBGA5F8zZ86Zha4NLkX3M6U81sBI19IssSGee+mcEyX4lqS4AmLB/X914
-	 Ni38WOzToE17LRnbQIt01qbE3GX6OGY48320Voe06KbE451GD/ISmuZnO0/TZ/cK6+euq
-	 GyD45wMQXqLLdIv0d5iDef7sNIoDpxWEdsB9I78CHsVBh475SRrVxwoTMdEt8o/8fNVMr
-	 CXwYcdGGpbk0S0hIAMiwQCdR22OXqITBqCk0Zl1x7jR5dVAnNn+Rxoi0wbz75Up9iEnZn
-	 WWJu8Zj7LX/s/d6dBK4LUEK6r6mXvHZbx5CTCXVB8nEzOP1tvgxAhLCDNlCsvpDf6MQ==
+	t=1797284082;
+	b=SfH8r5BR/md1M4+vR0TtwKA4h3gaYvy3yaRsYwxHRClpYywQRZIovLiL6TbWc2ot17fb
+	 sXbqeORVgTcs4TaFIDC8L/qrecwrr5Bl30pDTs+DknG6Bu7vcwaH86roEMO2vE1h4W3Np
+	 FQ2Tr6RTm5bVfRQlvFEFrrersB6NCpbvjTNMK9ioJLwgqA0jro590UNNAGlTK0eubRW2X
+	 aS47Qv7VRmXEjzjhdc8mtP7GkH0vV2MamIfq06bTw9wIVTKWaIQ9ksHdd7cYoB3VMtmU3
+	 XU8fn5SLE4I9+K+bDZtXuYOwFi4RK+qBCKFzI4wm6hK2yj4F60yQ54onDyfHnPoWgpQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797284067;
-	h=DMARC-Filter:Received:DKIM-Filter:DKIM-Signature:From:To:Cc:Subject:
-	 Date:Message-Id:X-Mailer:MIME-Version:Content-Transfer-Encoding:
-	 X-Spam-Status:X-Spam-Checker-Version;
-	bh=LJixHmc9pXcXUblKjdqLu4nLAGw5YIpnnuzjuWv7o5w=;
-	b=vTYcvYy1MjwUMLWllEDSkdeC62s2ndk0aBqE+5EuoiufOUgKze90dBvaeQIKC/pRNYd8
-	 b9nI0QPB+xYaWZX3H7hIfpW62e8lZeOxNYPttGEc0r53gy9XBVoqWHWzN1cxj2TI5CPGi
-	 EH3aQwUPsVfsw9fPDhvYSMQ7jOfRZX9Yylj4dPrLFFpJx6AhJ3/77a+HPzC+/bFIxWMFD
-	 AJMx7O3z/O6CtfUOcY7oC8Mv1mmPI7U3lPz4/yEUAN0ajwzWJNvkiyfzcP7qw3CyA6fp9
-	 JTRwgNgXT1DgKawbkR85WbTz5glad3+MX9BWNGHq4sJPFhmC1F7N3KEcyHXesi8vYpg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797284082;
+	h=Received:DKIM-Signature:Date:From:To:cc:Subject:In-Reply-To:
+	 Message-ID:References:MIME-Version:Content-Type;
+	bh=8cms0nOy+jksuIPJCiqH6EWcC20r0Ib5uXTG31QZrE4=;
+	b=ZHGe4/pKOIlBKzsOw3ql6BkX/rzBq3yS/8bmxbu5HbqSIJNhdzkItxIzSrXPWKJuZ3vD
+	 mTUw6dsQYBagygX3y9MoX9geX38x3QoOiHHCZ6l6Up+8/CJ2uriLEMkT/W00WcGHggeDy
+	 zqCwYlHiFSCGqKGthvbc6KIlZCL7Sh+/PnVz0JpO5/zmCpCFzAPfOzqhx/Z/OGslyYl0S
+	 agP2XOov07pzl8OB1eFPRgKruNzeHG9prfHS/g0Wj5JMlKZiBPsIoUhGlvo/NVKr4bQnD
+	 DikTuJiwdvhT6zQEw+Kdji9UP0CCduEjeDE6QC1ClIK9B0NShhfA5Xs4eqHZcxmHXMA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.microsoft.com;
-	spf=pass smtp.mailfrom=linux.microsoft.com;
-	dkim=pass header.d=linux.microsoft.com header.i=@linux.microsoft.com header.a=rsa-sha256 header.s=default header.b=bOG58CZB;
-	arc=none smtp.remote-ip=13.77.154.182
-Received: from linux.microsoft.com (linux.microsoft.com [13.77.154.182])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 4951A606A6A0;
-	Mon, 14 Dec 2026 21:34:16 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4951A606A6A0
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.microsoft.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.microsoft.com
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=RsAsYUNP;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	(No client certificate requested)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9DD4E606A696;
+	Mon, 14 Dec 2026 21:34:42 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=linux.microsoft.com header.i=@linux.microsoft.com header.a=rsa-sha256 header.s=default header.b=bOG58CZB
-Received: from UbuntuVM-22.efytirfs5hsengjwslc1ligxab.xx.internal.cloudapp.net (unknown [20.112.67.58])
-	by linux.microsoft.com (Postfix) with ESMTPSA id 5248920B7168;
-	Mon, 14 Dec 2026 13:34:09 -0800 (PST)
-DKIM-Filter: OpenDKIM Filter v2.11.0 linux.microsoft.com 5248920B7168
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linux.microsoft.com;
-	s=default; t=1797284049;
-	bh=LJixHmc9pXcXUblKjdqLu4nLAGw5YIpnnuzjuWv7o5w=;
-	h=From:To:Cc:Subject:Date:From;
-	b=bOG58CZBiylstVu876ExIEvm1iAKB0IG3cOfWTsOEDzeKKFmaWb8cEebxuuT1Hb9x
-	 nFeMRZQmTqEeXofiaJuo5A5+N2ANJMeXv+vCfPIk4yGL+6pKAESgXKP9/x1Z+FL08t
-	 HRYIAWPJB9dE4UpVyxjvm23Ic1iawifFidN/CIo8=
-From: Hardik Garg <hargar@linux.microsoft.com>
-To: Haiyang Zhang <haiyangz@microsoft.com>,
-	Wei Liu <wei.liu@kernel.org>,
-	Dexuan Cui <decui@microsoft.com>,
-	Michael Kelley <mhklinux@outlook.com>
-Cc: Naman Jain <namjain@linux.microsoft.com>,
-	Saurabh Sengar <ssengar@linux.microsoft.com>,
-	Roman Kisel <romank@linux.microsoft.com>,
-	linux-hyperv@vger.kernel.org,
-	linux-kernel@vger.kernel.org
-Subject: [PATCH] mshv_vtl: Manage per-CPU register page with its own hotplug state
-Date: Mon, 14 Dec 2026 21:33:58 +0000
-Message-Id: <20261214213358.547122-1-hargar@linux.microsoft.com>
-X-Mailer: git-send-email 2.34.1
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=RsAsYUNP
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id E99F61F00936;
+	Mon, 14 Dec 2026 21:34:41 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797284082;
+	bh=8cms0nOy+jksuIPJCiqH6EWcC20r0Ib5uXTG31QZrE4=;
+	h=Date:From:To:cc:Subject:In-Reply-To:References;
+	b=RsAsYUNPSPjVh1r98oEbUUamT7lyDIv/WlsHpLmq68Kg21LDl/wxdOD+4EEOWNvK1
+	 owaUBHMqqz4ErXu2MjqB1NNRuLajRnmyHOf2+ZEmx1WUlXiETktGr5TCeIahhtALNm
+	 r7eF5rAaV2wEVMm+MLjFXTNlJSYstWLeW4NEKzEryff+zmJ7cNgM7ReXk1nQ6rIpfM
+	 BqA3AacZYAUO1dNLg5bM0vmsiWISdqbZReSPspatZp89I2cAog7Uie2OyfbUEDEjdL
+	 90w5ZbDqHqSnP6SjXO5Te1uYTVe7cae29P2/9FzVzCA5+90j+lLQWcXQjV4xLKkEB8
+	 K3AyG04negsMQ==
+Date: Mon, 14 Dec 2026 22:34:39 +0100 (CET)
+From: Jiri Kosina <jikos@kernel.org>
+To: Siarhei Vishniakou <svv@google.com>
+cc: Dmitry Torokhov <dmitry.torokhov@gmail.com>, 
+    Benjamin Tissoires <bentiss@kernel.org>, Ping Cheng <ping.cheng@wacom.com>, 
+    Jason Gerecke <jason.gerecke@wacom.com>, 
+    Jason Gerecke <killertofu@gmail.com>, Jonathan Corbet <corbet@lwn.net>, 
+    Shuah Khan <skhan@linuxfoundation.org>, 
+    Randy Dunlap <rdunlap@infradead.org>, Henrik Rydberg <rydberg@bitmath.org>, 
+    linux-input@vger.kernel.org, linux-doc@vger.kernel.org, 
+    linux-kernel@vger.kernel.org
+Subject: Re: [PATCH v2 0/3] Input: add ABS_TWIST and support it in HID and
+ Wacom
+In-Reply-To: <20261126024337.4168845-1-svv@google.com>
+Message-ID: <6op990o6-12p8-p400-1o0r-94q748r5r01s@xreary.bet>
+References: <20261126024337.4168845-1-svv@google.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -64,297 +64,70 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Content-Type: text/plain; charset=US-ASCII
 
-When the hypervisor provides an intercept page, mshv_vtl_alloc_context()
-sets up a register page on each CPU as it comes online. If allocating or
-enabling the page fails, it only warns, and the CPU comes online without
-a register page. The global mshv_has_reg_page is set as soon as setup
-succeeds on any CPU, and MSHV_CAP_REGISTER_PAGE returns it to user
-space. One flag cannot describe an operation that can succeed on some
-CPUs and fail on others. User space checks the capability once and then
-maps the register page of every CPU, so it gets SIGBUS on a CPU without
-one. Commit 874194a8de75 ("mshv_vtl: Check per-CPU register page before
-mmap") turned the NULL pointer dereference on that path into SIGBUS, but
-the capability still reports a register page that a CPU does not have.
+On Wed, 25 Nov 2026, Siarhei Vishniakou wrote:
 
-Move register-page setup to its own CPUHP_AP_ONLINE_DYN hotplug state
-with startup and teardown callbacks, and track each CPU's overlay state
-(disabled, enabled, or pinned):
+> Some styli can report rotation along their long ("barrel") axis,
+> commonly referred to as "twist". While the HID specification defines
+> this usage as HID_DG_TWIST (0x000d0041) in the Digitizers page, there is
+> currently no corresponding evdev axis code to expose it to userspace.
+> 
+> Because evdev has no MSC_SCAN equivalent for axes, drivers and OEMs
+> currently work around this by mapping stylus twist onto unrelated axes
+> such as ABS_Z or ABS_RZ. As a result, userspace input stacks must
+> maintain device-specific workarounds to know which axis carries twist.
+> 
+> This series introduces a dedicated ABS_TWIST (0x1d) axis for single-tool
+> devices such as styli and wires it up in the HID subsystem:
+> 
+> 1. Input: Define ABS_TWIST (0x1d) in input-event-codes.h, add its name
+>    to hid-debug.c, and document its semantics in event-codes.rst.
+> 2. HID: Map HID_DG_TWIST (0x000d0041) to ABS_TWIST in hid-input, compute
+>    its resolution in units/radian, and add KUnit test coverage.
+> 3. HID: wacom: Report un-offset pen twist on ABS_TWIST (zero at top/-Y)
+>    while keeping the shifted ABS_Z axis (zero at left/-X) for backwards
+>    compatibility with existing applications.
+> 
+> v1: https://lore.kernel.org/linux-input/20261110020632.4003499-1-svv@google.com/
+> 
+> Changes in v2:
+> - Rebased onto v7.4-rc4 (8d7fe9885c62, including hid-for-linus-2026112301).
+> - Patch 1 (Dmitry):
+>   - Moved ABS_TWIST directly below ABS_SND_PROFILE in event-codes.rst.
+>   - Expanded event-codes.rst with precise value semantics: clockwise
+>     rotation when viewed down the barrel toward the surface, zero when
+>     the neutral reference faces the top (-Y, north) of the surface,
+>     support for both non-negative [0, 360) and signed [-180, 180)
+>     full-revolution ranges with wraparound, units/radian resolution,
+>     and the distinction from ABS_MT_ORIENTATION.
+> - Patch 2:
+>   - No changes.
+> - Patch 3 (Jason):
+>   - Added comments explaining the forced angular resolution_code in
+>     wacom_map_usage(), the order-dependent double-mapping in
+>     wacom_wac_pen_usage_mapping(), and explicit ABS_Z emission in
+>     wacom_wac_pen_event().
+>   - Emit un-offset twist (zero at top/-Y, matching ABS_TWIST
+>     documentation and HID_DG_TWIST) on ABS_TWIST across all three pen
+>     rotation paths, while preserving the +1/4 revolution offset (zero at
+>     left/-X) on legacy ABS_Z.
+> 
+> Testing:
+> Hardware-tested with a Wacom Intuos Pro and Art Pen 2 (HID_GENERIC
+> path): verified ABS_TWIST reports 0 when the barrel button points to the
+> top (-Y) edge, increases clockwise when viewed from eraser toward tip,
+> tracks ABS_Z with a constant +450 (+90 deg) offset, resets cleanly to 0
+> on proximity exit, and exposes min -900, max 899, resolution 287.
+> 
+> Siarhei Vishniakou (3):
+>   Input: add ABS_TWIST event code
+>   HID: input: map Digitizers Twist usage to ABS_TWIST
+>   HID: wacom: report ABS_TWIST alongside ABS_Z for pen twist
 
-- While the driver loads, a hypervisor that provides the intercept page
-  may still reject HV_X64_REGISTER_REG_PAGE, and user space can fall
-  back to hypercalls. If setup fails on any online CPU, the hotplug core
-  rolls back earlier CPUs via teardown, which disables their overlays.
-  Pages whose overlays were disabled are freed while any page whose
-  disable hypercall failed stays pinned, the state is removed, and
-  mshv_has_reg_page stays false. Drop the WARN() calls on setup failure
-  so unsupported hypervisors do not trigger panic_on_warn, and log a
-  single message on fallback.
-- Only when every online CPU succeeds is mshv_has_reg_page published.
-  After that, the state stays installed, so a CPU brought online later
-  fails to come online if its register page cannot be set up. Reuse
-  per_cpu->run in mshv_vtl_alloc_context() so retrying a failed online
-  does not leak the previously allocated run page.
-- On CPU offline after enablement, teardown marks the page no longer
-  ready for new faults before disabling the overlay, and retains
-  per_cpu->reg_page so existing user mappings keep their backing page
-  and a CPU coming back online can reuse the same page. When the driver
-  is removed or fails later in init (hv_vtl_remove_synic()), wait for
-  in-flight faults via synchronize_rcu() before freeing disabled pages
-  across all possible CPUs.
+Now in hid.git#for-7.5/abs-twist, thanks.
 
-In mshv_vtl_fault(), check both mshv_has_reg_page and the per-CPU
-enabled state (using acquire/release ordering) under an RCU read lock
-before taking the page reference, and keep the NULL check for the
-hotplug window.
-
-Fixes: 7bfe3b8ea6e3 ("Drivers: hv: Introduce mshv_vtl driver")
-Reported-by: Michael Kelley <mhklinux@outlook.com>
-Closes: https://lore.kernel.org/all/SN6PR02MB4157E82658A24F00691EEC8BD4832@SN6PR02MB4157.namprd02.prod.outlook.com/
-Link: https://lore.kernel.org/linux-hyperv/SN6PR02MB4157CF364DA2C0CC657A6DCBD450A@SN6PR02MB4157.namprd02.prod.outlook.com/
-Signed-off-by: Hardik Garg <hargar@linux.microsoft.com>
----
- drivers/hv/mshv_vtl_main.c | 150 +++++++++++++++++++++++++++++++------
- 1 file changed, 127 insertions(+), 23 deletions(-)
-
-diff --git a/drivers/hv/mshv_vtl_main.c b/drivers/hv/mshv_vtl_main.c
-index 6c1ae645b402..79c8313567a6 100644
---- a/drivers/hv/mshv_vtl_main.c
-+++ b/drivers/hv/mshv_vtl_main.c
-@@ -84,9 +84,16 @@ struct mshv_vtl {
- 	u64 id;
- };
- 
-+enum mshv_vtl_reg_page_state {
-+	MSHV_VTL_REG_PAGE_DISABLED = 0,
-+	MSHV_VTL_REG_PAGE_ENABLED,
-+	MSHV_VTL_REG_PAGE_PINNED,
-+};
-+
- struct mshv_vtl_per_cpu {
- 	struct mshv_vtl_run *run;
- 	struct page *reg_page;
-+	enum mshv_vtl_reg_page_state reg_page_state;
- };
- 
- /* SYNIC_OVERLAY_PAGE_MSR - internal, identical to hv_synic_simp */
-@@ -164,7 +171,7 @@ mshv_ioctl_check_extension(void __user *user_arg)
- 	case MSHV_CAP_CORE_API_STABLE:
- 		return 0;
- 	case MSHV_CAP_REGISTER_PAGE:
--		return mshv_has_reg_page;
-+		return READ_ONCE(mshv_has_reg_page);
- 	case MSHV_CAP_VTL_RETURN_ACTION:
- 		return mshv_vsm_capabilities.return_action_available;
- 	case MSHV_CAP_DR6_SHARED:
-@@ -214,21 +221,38 @@ static struct mshv_vtl_run *mshv_vtl_cpu_run(int cpu)
- 	return *per_cpu_ptr(&mshv_vtl_per_cpu.run, cpu);
- }
- 
-+/*
-+ * Return the register page only while its hypervisor overlay is enabled.
-+ * Existing mappings keep their backing page across CPU offline/re-online,
-+ * though user space must not rely on register contents while a CPU is
-+ * offline.
-+ */
- static struct page *mshv_vtl_cpu_reg_page(int cpu)
- {
--	return *per_cpu_ptr(&mshv_vtl_per_cpu.reg_page, cpu);
-+	struct mshv_vtl_per_cpu *per_cpu = per_cpu_ptr(&mshv_vtl_per_cpu, cpu);
-+
-+	/* Pairs with smp_store_release() in mshv_vtl_reg_page_online(). */
-+	if (smp_load_acquire(&per_cpu->reg_page_state) !=
-+	    MSHV_VTL_REG_PAGE_ENABLED)
-+		return NULL;
-+
-+	return READ_ONCE(per_cpu->reg_page);
- }
- 
--static void mshv_vtl_configure_reg_page(struct mshv_vtl_per_cpu *per_cpu)
-+static int mshv_vtl_reg_page_online(unsigned int cpu)
- {
-+	struct mshv_vtl_per_cpu *per_cpu = this_cpu_ptr(&mshv_vtl_per_cpu);
- 	struct hv_register_assoc reg_assoc = {};
- 	union hv_synic_overlay_page_msr overlay = {};
--	struct page *reg_page;
-+	struct page *reg_page = per_cpu->reg_page;
-+	int ret;
- 
--	reg_page = alloc_page(GFP_KERNEL | __GFP_ZERO | __GFP_RETRY_MAYFAIL);
-+	/* Reuse the page of a CPU coming back online; user space may map it. */
- 	if (!reg_page) {
--		WARN(1, "failed to allocate register page\n");
--		return;
-+		reg_page = alloc_page(GFP_KERNEL | __GFP_ZERO |
-+				      __GFP_RETRY_MAYFAIL);
-+		if (!reg_page)
-+			return -ENOMEM;
- 	}
- 
- 	overlay.enabled = 1;
-@@ -236,15 +260,67 @@ static void mshv_vtl_configure_reg_page(struct mshv_vtl_per_cpu *per_cpu)
- 	reg_assoc.name = HV_X64_REGISTER_REG_PAGE;
- 	reg_assoc.value.reg64 = overlay.as_uint64;
- 
--	if (hv_call_set_vp_registers(HV_VP_INDEX_SELF, HV_PARTITION_ID_SELF,
--				     1, input_vtl_zero, &reg_assoc)) {
--		WARN(1, "failed to setup register page\n");
--		__free_page(reg_page);
--		return;
-+	ret = hv_call_set_vp_registers(HV_VP_INDEX_SELF, HV_PARTITION_ID_SELF,
-+				       1, input_vtl_zero, &reg_assoc);
-+	if (ret) {
-+		if (!per_cpu->reg_page)
-+			__free_page(reg_page);
-+		if (READ_ONCE(mshv_has_reg_page))
-+			pr_warn("%s: CPU %u: failed to setup register page: %d\n",
-+				__func__, cpu, ret);
-+		return ret;
- 	}
- 
--	per_cpu->reg_page = reg_page;
--	mshv_has_reg_page = true;
-+	if (!per_cpu->reg_page)
-+		WRITE_ONCE(per_cpu->reg_page, reg_page);
-+	/* Publish after the page is zeroed and registered with the hypervisor. */
-+	smp_store_release(&per_cpu->reg_page_state, MSHV_VTL_REG_PAGE_ENABLED);
-+
-+	return 0;
-+}
-+
-+static int mshv_vtl_reg_page_offline(unsigned int cpu)
-+{
-+	struct mshv_vtl_per_cpu *per_cpu = this_cpu_ptr(&mshv_vtl_per_cpu);
-+	struct hv_register_assoc reg_assoc = {
-+		.name = HV_X64_REGISTER_REG_PAGE,
-+	};
-+	int ret;
-+
-+	if (!per_cpu->reg_page ||
-+	    per_cpu->reg_page_state == MSHV_VTL_REG_PAGE_DISABLED)
-+		return 0;
-+
-+	/* Withdraw fault readiness before disabling the hypervisor overlay. */
-+	WRITE_ONCE(per_cpu->reg_page_state, MSHV_VTL_REG_PAGE_PINNED);
-+
-+	ret = hv_call_set_vp_registers(HV_VP_INDEX_SELF, HV_PARTITION_ID_SELF,
-+				       1, input_vtl_zero, &reg_assoc);
-+	if (ret) {
-+		pr_warn("%s: CPU %u: failed to disable the register page: %d\n",
-+			__func__, cpu, ret);
-+		return 0;
-+	}
-+
-+	WRITE_ONCE(per_cpu->reg_page_state, MSHV_VTL_REG_PAGE_DISABLED);
-+
-+	return 0;
-+}
-+
-+static void mshv_vtl_free_disabled_reg_pages(void)
-+{
-+	unsigned int cpu;
-+
-+	for_each_possible_cpu(cpu) {
-+		struct mshv_vtl_per_cpu *per_cpu =
-+			per_cpu_ptr(&mshv_vtl_per_cpu, cpu);
-+
-+		if (per_cpu->reg_page &&
-+		    per_cpu->reg_page_state == MSHV_VTL_REG_PAGE_DISABLED) {
-+			__free_page(per_cpu->reg_page);
-+			per_cpu->reg_page = NULL;
-+		}
-+	}
- }
- 
- static void mshv_vtl_synic_enable_regs(unsigned int cpu)
-@@ -343,19 +419,18 @@ static int mshv_vtl_alloc_context(unsigned int cpu)
- {
- 	struct mshv_vtl_per_cpu *per_cpu = this_cpu_ptr(&mshv_vtl_per_cpu);
- 
--	per_cpu->run = (struct mshv_vtl_run *)__get_free_page(GFP_KERNEL | __GFP_ZERO);
-+	if (!per_cpu->run)
-+		per_cpu->run = (struct mshv_vtl_run *)__get_free_page(GFP_KERNEL | __GFP_ZERO);
- 	if (!per_cpu->run)
- 		return -ENOMEM;
- 
--	if (mshv_vsm_capabilities.intercept_page_available)
--		mshv_vtl_configure_reg_page(per_cpu);
--
- 	mshv_vtl_synic_enable_regs(cpu);
- 
- 	return 0;
- }
- 
- static int mshv_vtl_cpuhp_online;
-+static int mshv_vtl_cpuhp_reg_page;
- 
- static int hv_vtl_setup_synic(void)
- {
-@@ -373,11 +448,42 @@ static int hv_vtl_setup_synic(void)
- 
- 	mshv_vtl_cpuhp_online = ret;
- 
-+	if (!mshv_vsm_capabilities.intercept_page_available)
-+		return 0;
-+
-+	/*
-+	 * The hypervisor may not support the register page even though it
-+	 * provides the intercept page. User space can do without it, so fall
-+	 * back to hypercalls if setup fails on any online CPU.
-+	 */
-+	ret = cpuhp_setup_state(CPUHP_AP_ONLINE_DYN,
-+				"hyperv/vtl/reg_page:online",
-+				mshv_vtl_reg_page_online,
-+				mshv_vtl_reg_page_offline);
-+	if (ret < 0) {
-+		/* Safe: mshv_has_reg_page was never true, so no mappings exist. */
-+		mshv_vtl_free_disabled_reg_pages();
-+		pr_info("%s: register page not available: %d\n", __func__, ret);
-+		return 0;
-+	}
-+
-+	mshv_vtl_cpuhp_reg_page = ret;
-+	/* Publish after all online CPUs have set up per_cpu->reg_page. */
-+	smp_store_release(&mshv_has_reg_page, true);
-+
- 	return 0;
- }
- 
- static void hv_vtl_remove_synic(void)
- {
-+	if (mshv_vtl_cpuhp_reg_page) {
-+		WRITE_ONCE(mshv_has_reg_page, false);
-+		cpuhp_remove_state(mshv_vtl_cpuhp_reg_page);
-+		mshv_vtl_cpuhp_reg_page = 0;
-+		/* Wait for in-flight mshv_vtl_fault() calls to finish get_page(). */
-+		synchronize_rcu();
-+		mshv_vtl_free_disabled_reg_pages();
-+	}
- 	cpuhp_remove_state(mshv_vtl_cpuhp_online);
- 	hv_setup_vmbus_handler(vmbus_isr);
- }
-@@ -918,15 +1024,13 @@ static vm_fault_t mshv_vtl_fault(struct vm_fault *vmf)
- 
- 	if (cpu >= nr_cpu_ids || !cpu_online(cpu))
- 		return VM_FAULT_SIGBUS;
--	/*
--	 * CPU Hotplug is not supported in VTL2 in OpenHCL, where this kernel driver exists.
--	 * CPU is expected to remain online after above cpu_online() check.
--	 */
- 
-+	guard(rcu)();
- 	if (real_off == MSHV_RUN_PAGE_OFFSET) {
- 		page = virt_to_page(mshv_vtl_cpu_run(cpu));
- 	} else if (real_off == MSHV_REG_PAGE_OFFSET) {
--		if (!mshv_has_reg_page)
-+		/* Pairs with smp_store_release() in hv_vtl_setup_synic(). */
-+		if (!smp_load_acquire(&mshv_has_reg_page))
- 			return VM_FAULT_SIGBUS;
- 		page = mshv_vtl_cpu_reg_page(cpu);
- 	} else {
-
-base-commit: 5195e9cbd13d14fc0ae29b4ae57399b690caa7fa
 -- 
-2.34.1
+Jiri Kosina
+SUSE Labs
 
