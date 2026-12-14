@@ -1,79 +1,100 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.160.54
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797210129;
-	b=1aAUoa+SLgYKSQq5vK1EKl3UvN4ZjCNGragu51uVVJzogdh8oN0VLaIVIBwOjt5zonRz
-	 MZLLp1Fs7Tic5CilQ/X8NUF/w2OunVRettyYMMLqTkUixuwxQpWVwyUbrJN3Rwd10r0z7
-	 56TvMqEPoHxH2GTJvr0RehLHRMGaKO/X2tCyCBebjYd7Vd7BBdRvninaxFTwVZ5H4tiMp
-	 GqbbMG0An9SqgmfK4MbSgIc4DgimcYIvX4O9narR1+lex3OfFPhIcqQFj91f2f/e14+7Z
-	 8fVPlx/0ftS5l3VoaxC/ldGOGjBLPe9FHrfBiVQdP+h1beFTs5STivQ0eEp7DNAIx6g==
+	t=1797210294;
+	b=ndN/S4YQ63p9AMmW5bn1lFWDZ8KDJgaQKXWmpS7HOmT9p4R1C5EQTd0RHgd0WmbWh4P3
+	 lnLegC9TlQaMOeIRjUOl+2jcNag9G4pYErPZOAFeMFmF2iJg3aX4FECA3zMHxUezwfBoH
+	 A/uX6k6/1XFaubs7JvyoK8krKv2ASMk0IDx51A2rmye9mXiboPeWwx+qmnlweE8WSXXOb
+	 6ZbQriCUUqW4Y2zmeeGPs/T5QRX4XBkVnhvLgxqJnQGVZLpDlJxpIk0LzKIbb9xmi5bys
+	 Tjy2NbbNiX6Imrn0vJDinpAFKZ5VkTQu3ODYoXJwRjMIlz9kPguzy1oMtMg58EgaLlw==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797210129;
-	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
-	 Content-Type:Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=KVre/WIrdyAKDtmUj9r15Mrxv2iNIx3c0WWzxtpbajM=;
-	b=zB9GicSlvO5Nj4b7p6BYPIl2M/T7Yc2XGh2gJdaGy39p1VM75MhUb9yrN7KiBoAqHAJY
-	 qaFZtdjOX6r2YOGhASU/wAKFMwIBA5jiX5ZdVuSKcnyimgqkfIG4N/t0KHb0GbT1XewDs
-	 NHSLq4BVmser0nnmvFWlDYKo1kGzMjBkL4uf3kZq3i8vZd2mTyQm4GF1WxlK80+CBYdzI
-	 ruE+/0gaK3fdkHgbMmXnepUPyYC+L7kl6Fx7UwJcNtespqdnoHjgB/eej8SGgC6XbllKH
-	 efJCEM8/FbzlQODzSjJ2ZCH2kSOXth/lzcd+976ZBoiR7d1vSME1zxod8OYn3iKLyPg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797210294;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
+	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
+	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
+	bh=awNBXerKGQrZZopDNDEIQYjU9orn174QTkFfyTuWqhw=;
+	b=XRNN92DCSyc5XYlsZ21vs7KgnGzjTCR0J+MF9TxWu1K4vS3NC6Xo1sMPJMkhTNDCbnHn
+	 oFPmg4ktYJ87EwB8JFmtQFdBksqo9xc0kVAmgsV7cVZnlcwEp392A2F9HrM+8CAnwLU9D
+	 DMIuGaVLxAAnaMjTKnKrC8xeuGUJfdIOdQjlqI/ovixLZD2FsBTkTEaY+/W3BacW8k6tG
+	 y8MBZKQLGzj5uqst97Iq7Pz87PwL3Da6666WQC+sxPU60tjC9T4ESvBis1H0sAxA4A+AP
+	 gfsmu0gVgyYVAsVb/fVpWJ3Xj+QXfCTNnDBLdJ9rZvGJj9RsRvPs2m5syJ8SotgCLpQ==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=X5KvF9Mq;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
-	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 694E7606A31D
-	for <linux-kernel@vger.kernel.org>; Mon, 14 Dec 2026 01:02:09 +0000 (UTC)
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=X5KvF9Mq
-Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
-ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1797210129;
-	b=ywdlU9KNXgyZN5cfItMVLLhBQo1GAmBh0lNGKqQb0are+GwmHkZixOJunvrIT8cYJIYC
-	 OoWacVyn87OLxGmV0RX3aWkMs7moQLNJCACFRzmtktkA/a8E2349P9HkebsYivrOnw5Ot
-	 +Yr5+8vAxg+R0OtIV+FxhwCmO1IH1xuVMo81jrtbrRzN74+NLqe2mGT51ObEySJxAL+83
-	 wwE6a0e0dg7Zk9akW74Wiv4GLiffieGWP5SJqPCBw5nIGIdn1AJXOcdd2jO12f6AG+zW7
-	 lEEJT63nYFNqpAcZRHUnmxAZgyy2O68H24thS3ANMjK5lyg+fiZnmYBNHjBFftCsKig==
-ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1797210129;
-	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
-	 Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=KVre/WIrdyAKDtmUj9r15Mrxv2iNIx3c0WWzxtpbajM=;
-	b=SqnE1/vhiFMpR9ffop6sMcpMzKQVPTfnD+9vEkld2pzg2ABBm2fcX29RX2PDwUrzL7vf
-	 v7bL0SdSXhKDlVNDUZRe21gWi2FY7gCh6LHEoZF5DoQM9LbAlmYhfvRkUVfCooXpdowQw
-	 hS26D+ltfJ4k5izY1Jk3XoL2SWTjkdleZhuE4Ezn/FjAeDaKaKGC+DHtkoBc07nSmfB9+
-	 1v3TXhBeC/xGbSY+E9f7jbnU5HWOZonc13+C1c1jj3x5M8CwvC9gBSbturxUBqtArThVE
-	 iiOTn1Tp/evQ4bdDH6lgrGELrL5QJdIsyi3V0et6DNbZRh4IVXlPB+DlJEDyCbRrHOA==
-ARC-Authentication-Results: i=1; smtp.kernel.org; 
-	arc=none smtp.remote-ip=100.80.115.77
-Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b="xqV/nmXf";
+	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.160.54
+Received: from mail-oa1-f54.google.com (mail-oa1-f54.google.com [209.85.160.54])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id 47FF91F01563;
-	Mon, 14 Dec 2026 01:02:08 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797210129;
-	bh=KVre/WIrdyAKDtmUj9r15Mrxv2iNIx3c0WWzxtpbajM=;
-	h=From:Date:Subject:To:Cc:Reply-To;
-	b=X5KvF9Mqk12xPFye9x+z4e7NB/NGL/XYoVKjqw1asROYfxf5eUGqJ1734u0EDxw01
-	 MXxeN46QbfUliDYxHUmr9fQhNQHWNzZrOr9vw+DjriIq6dOBzeEx1L65vd8JOE6c5l
-	 XTWfwKldhqDkq4lMmDeOOyPP7eWR4d7bNBQFcCCmgAWbPISQwSUtyZehEOVGFKd7Fk
-	 4KV+5ZtPjxgUUhI2Cd5Y3FsfYKDS4sEM5k5zMV1UJTu5k6y4JW6W95BT386PWY7Mvr
-	 BE0Fn39+NmEzPNH7owtccmCS6mLrZ+QW9g/BZe/T3D8M0gnTFeXO6Vtqj2GmD46Qxl
-	 Kyh62iUdzJvDA==
-Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id 9E45D537FB;
-	Mon, 14 Dec 2026 01:02:07 +0000 (UTC)
-From: Yong Zhang via B4 Relay <devnull+zy349931.163.com@kernel.org>
-Date: Mon, 14 Dec 2026 09:02:05 +0800
-Subject: [PATCH v3] ASoC: qcom: q6apm: don't log an expected SPF state
- timeout
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4C9FE606A31D
+	for <linux-kernel@vger.kernel.org>; Mon, 14 Dec 2026 01:04:54 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4C9FE606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=xqV/nmXf
+Received: by mail-oa1-f54.google.com with SMTP id 586e51a60fabf-4b563403c7eso579877fac.1
+        for <linux-kernel@vger.kernel.org>; Sun, 13 Dec 2026 17:04:54 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1797210293; cv=none;
+        d=google.com; s=arc-20260327;
+        b=iBzLRN/utDEI2opGZyh2f2Be8FuEaWh7xSLkgd8R6xPajNntqgwp4CKjdJkN/CDgVJ
+         XsE+EP5xOQRqOuNmQrQi5Ex0O4+Es1dFmPKqFVCiXTaDBMcm24P/nc7gjGCQT/sJ/mIS
+         f0vYcvrQYKKy85QQ/40fz+huYbewandeX6FuRAvJl21w8rt+NOa+QFmCFFlR/yZqTU+G
+         0IUSYvY66oybLTS/zh5VPOVj1JRZRDeOrNRxzqnOXTxlNKDx4Zjr6z8dzFH2EBuHxrrp
+         0wZYjNmqB3C9Bgj7nP6M3Wi95v1IPTfzL3B2preydIuJGQUJ3owds6ZbGugHWbOzi3LB
+         OLXQ==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=content-transfer-encoding:cc:to:subject:message-id:date:from
+         :in-reply-to:references:mime-version:dkim-signature;
+        bh=awNBXerKGQrZZopDNDEIQYjU9orn174QTkFfyTuWqhw=;
+        fh=Ug2MB2Nvy2tpIczODslujcaQhWHegpdgLLOCDn+2F4g=;
+        b=eTAhet4gfEAUaO2RA4cPkBBT/w87ekJD1JNeczBttOa4o1V541n/xw4dxA8aU+NdDL
+         9+Cx/VGiIIDLvVMu3HvzinFtLk+pQj2jA/Hx6JiZp5C6a5Hj+cGXU4X/wtzA6N1iuoHT
+         +9BPnJSGA6fPBiJk3pdV8YsJE8366yUB4DYeRjieQwxvP9XAc/6a1DDJq00zp1MU4coe
+         hG4k0b7107Mjn/U3b7aew2JxRWBcdfiQSdEMmCdFOVDZlaJ6kco4FEl/yTmEobQ762Zn
+         7galYuN9IGl2xcu3Flv11fG32USMWc6lWANjly+SAmlYd+VJQHrE6J13ymmWgDZfoHPm
+         iKhQ==;
+        darn=vger.kernel.org
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1797210293; x=1797815093; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=awNBXerKGQrZZopDNDEIQYjU9orn174QTkFfyTuWqhw=;
+        b=xqV/nmXfNiSdjO+N8v6BLZPkSX4nXo2TiaQojUKPeeJSOkZy2FzF5l0B+80q8w/SSe
+         shfeMbkrHy5XQgyZzBL+wt45zKzcqpWmYEv4m3sBrBnhBhInIojxgoDij9jJr4dh8mQs
+         01Kq8nNuy4zE3HAwD7KR0lzKrFRAvZ3ERa+WwCwdn4KFmDhf7IyorqKc82KGI28Ifv9F
+         2bwazinj5v3UH28/IZKjEnrJTO5Zlcb3AwX5neCJX3+s2E1F0Gypix8vW5EzrCdOOFCy
+         HE27aOwBejuNc9IvvRq+7gVLGYObAzZEcK+iebqCEMmn49fdikxRe1bb5xWD0mX/0Hrx
+         LN1g==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797210293; x=1797815093;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=awNBXerKGQrZZopDNDEIQYjU9orn174QTkFfyTuWqhw=;
+        b=iOQY0IuOSsK/fkPExR0TNo52sPsgnEpeiwkmtV7IuZMkf1RkFrE/x/MnZbtD0df02n
+         Ad0A/k8mUCfPZ/4jRB5T2WsBiUEIqSh5HAygcvWdP0OqQ8XerPHhxEGUZJfeZjfsP6iP
+         kV2vuWxsn+qbHVwCf5E3BWk7117Uc1sy/+8+ANeAhURNVc22PB9x0OoHwyqw+gKOrnw2
+         ZqYO9gd6DmmLYP8sZqgZsITF/o/zoAPAMbmJhzamF/g1icE3IV4aQj8/ugYNxr9of2Cc
+         Swqe/tmlgabI2jYRusNZpJmGx5rTjxfsAyb5mPMisjJiFY0nA6h3z0LjQURV+RqTTwFm
+         dWaw==
+X-Forwarded-Encrypted: i=1; AL+hErHKhbPFClaFwi0GsCU2SZWcPJBuBLyygbFshZ6/VmKn4MOcEDnEPK6z9mxEkddzUvFoWfk0can1U7D+8Qw=@vger.kernel.org
+X-Gm-Message-State: APuU4Z+Syay8WZ5vCxTyWKCqPU1OofnWgAa5Vh9GexTVE8Zkw639iOu+
+	9IO6G5z96kiNHJ3qq1kocLiVpX6sJg+yhzvl+GeF2B+Qk99hRyzsO4ZVmCTosUy7ffiDdyPcaa+
+	tIDjiYd7I5xbVMSuhOxJpzETMpFWshc0=
+X-Gm-Gg: AZFdTZeFHDqRUCdFsiDqmlvV/pYmh+8+ull9vMgWY995vHZrUQGV1b8giEDRJZ0qUNH
+	FV/YRxJhj9InJDp0MtsyH61AEtfkYGMF1TOznv5QKF2qAXTi+q6ZQ0dhBvUAOv8dsmuMt74HkvS
+	W3FByH84Bq40CkQbYMJ/2WSiTKHQ1zp7mnUe7hxIsOhdAcF5QmWNX69THXd6q5TNW1mJ3MREcO8
+	FkqZRb82bKiKXf1tKAzHRc8JCt9+1SIxMom5N/Ki6MoinYpgBr6Syp58Z2E6rY4JwoS2pZRNxiL
+	+cnAlPrU78Vo03uOfgbhMkAim6CJVdZRVzEGNbtjbJFmXgjaVES2BT5IlXt303xnuV32b9QEQET
+	RFug/QrX9obS/7vhdXERA+KKLsbqK8WBwjrmu3PHbfONsIbO/TwY0fq9UzgwKSaHP0d5Wpv3t
+X-Received: by 2002:a05:6870:2c86:b0:48f:e0f6:c46a with SMTP id
+ 586e51a60fabf-4fef4e96ab9mr5193623fac.56.1797210293203; Sun, 13 Dec 2026
+ 17:04:53 -0800 (PST)
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -83,237 +104,106 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261214-q6apm-silent-v3-1-be8d5cabbb68@163.com>
-X-B4-Tracking: v=1; b=H4sIAAAAAAAA/x3MwQmEMBAF0FaGfzawiY6HtCJ7iGZ0BzS6iYgg9
- i74CngXimSVAk8XshxadE3wVFeE4RfSJEYjPMF9XGudbcy/Ddtiis6SdhNi0zNzqJktKsKWZdT
- z7brvfT/lBkxfXgAAAA==
-X-Change-ID: 20261214-q6apm-silent-ad4b555a3551
-To: broonie@kernel.org, andersson@kernel.org, srini@kernel.org
-Cc: linux-kernel@vger.kernel.org, Yong Zhang <zy349931@163.com>
-X-Mailer: b4 0.14.3
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1797210126; l=8729;
- i=zy349931@163.com; s=20261214; h=from:subject:message-id;
- bh=peDTjJnyeQ40kse6GHEDDt6OJ3+609w0WscFDqd6agI=;
- b=crxr4aXcPF2Ck59Tt385ve9PbJ1RnoyK3nL84z64ljxWyqNrWbEwfVTttJu8Cw6jQ5R8CKCX4
- QqhWKcV79nwDVyGKVDrNwnC/E0Y4GttmCmHs+sXw9+pssh2v6aZMEYk
-X-Developer-Key: i=zy349931@163.com; a=ed25519;
- pk=hK76ZUNMQCDoS1asHLzFDYD4z4nK3TOXKcb30dSPTVI=
-X-Endpoint-Received: by B4 Relay for zy349931@163.com/20261214 with
- auth_id=1867
-X-Original-From: Yong Zhang <zy349931@163.com>
-Reply-To: zy349931@163.com
-Content-Transfer-Encoding: 8bit
+References: <20261203-smsm-null-mbox-v2-0-b4b6e224b127@atlr-engineering.com> <20261203-smsm-null-mbox-v2-1-b4b6e224b127@atlr-engineering.com>
+In-Reply-To: <20261203-smsm-null-mbox-v2-1-b4b6e224b127@atlr-engineering.com>
+From: Jassi Brar <jassisinghbrar@gmail.com>
+Date: Sun, 13 Dec 2026 20:04:41 -0500
+X-Gm-Features: Aa3M54p-L6bkRjFtVGQHB0pzPrLZNSTCJmH1r8L_VIYnWkylIxkl6IUPVU7tunc
+Message-ID: <CABb+yY3z26CsDA7zgiidg3+juegz9qmduepHV+9Ln9RkrMXScg@mail.gmail.com>
+Subject: Re: [PATCH v2 1/2] mailbox: Add mbox_request_channel_optional()
+To: arapaille@atlr-engineering.com
+Cc: Bjorn Andersson <andersson@kernel.org>, Konrad Dybcio <konradybcio@kernel.org>, 
+	Abel Vesa <abelvesa@kernel.org>, Luca Weiss <luca@lucaweiss.eu>, linux-arm-msm@vger.kernel.org, 
+	linux-kernel@vger.kernel.org, Konrad Dybcio <konrad.dybcio@oss.qualcomm.com>
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
 
-From: Yong Zhang <zy349931@163.com>
+On Thu, Dec 3, 2026 at 4:57=E2=80=AFAM Alexandre Rapaille via B4 Relay
+<devnull+arapaille.atlr-engineering.com@kernel.org> wrote:
+>
+> From: Alexandre Rapaille <arapaille@atlr-engineering.com>
+>
+> Some clients have mailboxes for only some of their 'mboxes' indexes and
+> fall back to another doorbell for the rest. mbox_request_channel() logs
+> an error for each missing or empty entry before the client can fall back.
+>
+> Add an _optional variant that returns NULL for such an entry, like the
+> other *_get_optional() helpers.
+>
+> Suggested-by: Konrad Dybcio <konrad.dybcio@oss.qualcomm.com>
+> Signed-off-by: Alexandre Rapaille <arapaille@atlr-engineering.com>
+> ---
+>  drivers/mailbox/mailbox.c      | 62 ++++++++++++++++++++++++++++++------=
+------
+>  include/linux/mailbox_client.h |  1 +
+>  2 files changed, 45 insertions(+), 18 deletions(-)
+>
+> diff --git a/drivers/mailbox/mailbox.c b/drivers/mailbox/mailbox.c
+> index efacd24a085d..2702367a34d0 100644
+> --- a/drivers/mailbox/mailbox.c
+> +++ b/drivers/mailbox/mailbox.c
+> @@ -408,24 +408,8 @@ int mbox_bind_client(struct mbox_chan *chan, struct =
+mbox_client *cl)
+>  }
+>  EXPORT_SYMBOL_GPL(mbox_bind_client);
+>
+> -/**
+> - * mbox_request_channel - Request a mailbox channel.
+> - * @cl: Identity of the client requesting the channel.
+> - * @index: Index of mailbox specifier in 'mboxes' property.
+> - *
+> - * The Client specifies its requirements and capabilities while asking f=
+or
+> - * a mailbox channel. It can't be called from atomic context.
+> - * The channel is exclusively allocated and can't be used by another
+> - * client before the owner calls mbox_free_channel.
+> - * After assignment, any packet received on this channel will be
+> - * handed over to the client via the 'rx_callback'.
+> - * The framework holds reference to the client, so the mbox_client
+> - * structure shouldn't be modified until the mbox_free_channel returns.
+> - *
+> - * Return: Pointer to the channel assigned to the client if successful.
+> - *             ERR_PTR for request failure.
+> - */
+> -struct mbox_chan *mbox_request_channel(struct mbox_client *cl, int index=
+)
+> +static struct mbox_chan *__mbox_request_channel(struct mbox_client *cl, =
+int index,
+> +                                               bool optional)
+>  {
+>         struct fwnode_reference_args fwspec;
+>         struct fwnode_handle *fwnode;
+> @@ -451,6 +435,8 @@ struct mbox_chan *mbox_request_channel(struct mbox_cl=
+ient *cl, int index)
+>         ret =3D fwnode_property_get_reference_args(fwnode, "mboxes", "#mb=
+ox-cells",
+>                                                  0, index, &fwspec);
+>         if (ret) {
+> +               if (optional && ret =3D=3D -ENOENT)
+> +                       return NULL;
+>
+I'd rather not add a new exported API just to suppress the dev_err()
+from mbox_request_channel().
+The noisy error log is a regression from commit 8da4988b6e64
+("mailbox: Use dev_err when there is error"), which unconditionally
+upgraded the original dev_dbg() to dev_err().
+It affects other existing fallback callers too (qcom_smp2p, qcom_smd,
+mtk_crtc), not just qcom_smsm.
 
-APM_CMD_GET_SPF_STATE is also used as a DSP readiness check.  prm_probe()
-sends it and defers when the DSP is not ready; apm_probe() calls it as
-well but ignores the result.  While the DSP is still booting the query
-times out, which is expected and not actionable, but it is logged as an
-error on every boot:
+In adition:
+* Unlike clk/gpio/reset/phy, mailbox consumer APIs (mbox_send_message,
+mbox_flush, mbox_client_txdone, etc...) are *not* NULL-safe no-ops, so
+returning NULL from an _optional() helper breaks the usual
+expectations and invites NULL dereferences.
+* Even qcom_smsm immediately converts NULL back to -ENOENT, showing
+the tri-state return isn't actually useful there.
 
-  qcom-apm gprsvc:service:2:1: CMD timeout for [1001021] opcode
+Please fix the root cause instead: in mbox_request_channel(), use
+dev_dbg() when fwnode_property_get_reference_args() returns -ENOENT
+(keeping dev_err() for actual parse errors like -EINVAL), and let
+clients decide whether a missing entry is an error or an expected
+fallback. That fixes all optional/fallback callers without expanding
+the exported API.
 
-Add audioreach_send_cmd_sync_may_timeout(), which logs the timeout at
-debug level, and use it for the SPF state query.  The existing helper and
-all other call sites are unchanged.  The five second wait is kept; a
-delay before the query was tried and did not help.
-
-Tested on the Xiaomi Pad 6S Pro (sm8550): the message is gone and audio
-playback and capture still work.
-
-Signed-off-by: Yong Zhang <zy349931@163.com>
----
- ...asoc-qcom-q6apm-silent-spf-state-timeout.msg.en | 17 +++++++++++
- send-rcg-v7.sh                                     | 20 +++++++++++++
- sound/soc/qcom/qdsp6/audioreach.c                  | 34 ++++++++++++++++++----
- sound/soc/qcom/qdsp6/audioreach.h                  |  5 ++++
- sound/soc/qcom/qdsp6/q6apm.c                       | 22 ++++++++++++--
- 5 files changed, 90 insertions(+), 8 deletions(-)
-
-diff --git a/q6apm/0009-asoc-qcom-q6apm-silent-spf-state-timeout.msg.en b/q6apm/0009-asoc-qcom-q6apm-silent-spf-state-timeout.msg.en
-new file mode 100644
-index 000000000..28f7bdbe3
---- /dev/null
-+++ b/q6apm/0009-asoc-qcom-q6apm-silent-spf-state-timeout.msg.en
-@@ -0,0 +1,17 @@
-+ASoC: qcom: q6apm: don't log an expected SPF state timeout
-+
-+APM_CMD_GET_SPF_STATE is also used as a DSP readiness check.  prm_probe()
-+sends it and defers when the DSP is not ready; apm_probe() calls it as
-+well but ignores the result.  While the DSP is still booting the query
-+times out, which is expected and not actionable, but it is logged as an
-+error on every boot:
-+
-+  qcom-apm gprsvc:service:2:1: CMD timeout for [1001021] opcode
-+
-+Add audioreach_send_cmd_sync_may_timeout(), which logs the timeout at
-+debug level, and use it for the SPF state query.  The existing helper and
-+all other call sites are unchanged.  The five second wait is kept; a
-+delay before the query was tried and did not help.
-+
-+Tested on the Xiaomi Pad 6S Pro (sm8550): the message is gone and audio
-+playback and capture still work.
-diff --git a/send-rcg-v7.sh b/send-rcg-v7.sh
-new file mode 100755
-index 000000000..507e7175f
---- /dev/null
-+++ b/send-rcg-v7.sh
-@@ -0,0 +1,20 @@
-+#!/bin/sh
-+# 通过 kernel.org web endpoint 发送 rcg v7（6 补丁系列）
-+set -e
-+cd "$HOME/kb4" || exit 1
-+git checkout b4/rcg-v7
-+
-+echo "== sending rcg v7 =="
-+b4 send --use-web-endpoint \
-+  --to robin.clark@oss.qualcomm.com lumag@kernel.org \
-+  --to andersson@kernel.org --to konradybcio@kernel.org \
-+  --cc dmitry.baryshkov@oss.qualcomm.com \
-+  --cc abhinav.kumar@linux.dev --cc jesszhan0024@gmail.com \
-+  --cc sean@poorly.run --cc marijn.suijten@somainline.org \
-+  --cc airlied@gmail.com --cc simona@ffwll.ch \
-+  --cc sboyd@kernel.org --cc bmasney+clk@redhat.com \
-+  --cc jbrunet+clk@baylibre.com \
-+  --cc robh@kernel.org --cc krzk+dt@kernel.org --cc conor+dt@kernel.org \
-+  --cc linux-arm-msm@vger.kernel.org --cc dri-devel@lists.freedesktop.org \
-+  --cc freedreno@lists.freedesktop.org --cc devicetree@vger.kernel.org \
-+  --cc linux-clk@vger.kernel.org --cc linux-kernel@vger.kernel.org
-diff --git a/sound/soc/qcom/qdsp6/audioreach.c b/sound/soc/qcom/qdsp6/audioreach.c
-index b682a6a7e..76e6e1824 100644
---- a/sound/soc/qcom/qdsp6/audioreach.c
-+++ b/sound/soc/qcom/qdsp6/audioreach.c
-@@ -590,10 +590,12 @@ void *audioreach_alloc_graph_pkt(struct q6apm *apm,
- }
- EXPORT_SYMBOL_GPL(audioreach_alloc_graph_pkt);
- 
--int audioreach_send_cmd_sync(struct device *dev, gpr_device_t *gdev,
--			     struct gpr_ibasic_rsp_result_t *result, struct mutex *cmd_lock,
--			     gpr_port_t *port, wait_queue_head_t *cmd_wait,
--			     struct gpr_pkt *pkt, uint32_t rsp_opcode)
-+static int audioreach_send_cmd_sync_common(struct device *dev, gpr_device_t *gdev,
-+					   struct gpr_ibasic_rsp_result_t *result,
-+					   struct mutex *cmd_lock, gpr_port_t *port,
-+					   wait_queue_head_t *cmd_wait,
-+					   struct gpr_pkt *pkt, uint32_t rsp_opcode,
-+					   bool silent_timeout)
- {
- 
- 	struct gpr_hdr *hdr = &pkt->hdr;
-@@ -620,7 +622,10 @@ int audioreach_send_cmd_sync(struct device *dev, gpr_device_t *gdev,
- 		rc = wait_event_timeout(*cmd_wait, (result->opcode == hdr->opcode), 5 * HZ);
- 
- 	if (!rc) {
--		dev_err(dev, "CMD timeout for [%x] opcode\n", hdr->opcode);
-+		if (silent_timeout)
-+			dev_dbg(dev, "CMD timeout for [%x] opcode\n", hdr->opcode);
-+		else
-+			dev_err(dev, "CMD timeout for [%x] opcode\n", hdr->opcode);
- 		rc = -ETIMEDOUT;
- 	} else if (result->status > 0) {
- 		dev_err(dev, "DSP returned error[%x] %x\n", hdr->opcode, result->status);
-@@ -634,8 +639,27 @@ int audioreach_send_cmd_sync(struct device *dev, gpr_device_t *gdev,
- 	mutex_unlock(cmd_lock);
- 	return rc;
- }
-+int audioreach_send_cmd_sync(struct device *dev, gpr_device_t *gdev,
-+			     struct gpr_ibasic_rsp_result_t *result, struct mutex *cmd_lock,
-+			     gpr_port_t *port, wait_queue_head_t *cmd_wait,
-+			     struct gpr_pkt *pkt, uint32_t rsp_opcode)
-+{
-+	return audioreach_send_cmd_sync_common(dev, gdev, result, cmd_lock, port,
-+					       cmd_wait, pkt, rsp_opcode, false);
-+}
- EXPORT_SYMBOL_GPL(audioreach_send_cmd_sync);
- 
-+int audioreach_send_cmd_sync_may_timeout(struct device *dev, gpr_device_t *gdev,
-+					 struct gpr_ibasic_rsp_result_t *result,
-+					 struct mutex *cmd_lock, gpr_port_t *port,
-+					 wait_queue_head_t *cmd_wait,
-+					 struct gpr_pkt *pkt, uint32_t rsp_opcode)
-+{
-+	return audioreach_send_cmd_sync_common(dev, gdev, result, cmd_lock, port,
-+					       cmd_wait, pkt, rsp_opcode, true);
-+}
-+EXPORT_SYMBOL_GPL(audioreach_send_cmd_sync_may_timeout);
-+
- int audioreach_graph_send_cmd_sync(struct q6apm_graph *graph, struct gpr_pkt *pkt,
- 				   uint32_t rsp_opcode)
- {
-diff --git a/sound/soc/qcom/qdsp6/audioreach.h b/sound/soc/qcom/qdsp6/audioreach.h
-index 587f14ce7..4e3415d0b 100644
---- a/sound/soc/qcom/qdsp6/audioreach.h
-+++ b/sound/soc/qcom/qdsp6/audioreach.h
-@@ -1030,6 +1030,11 @@ int audioreach_send_cmd_sync(struct device *dev, gpr_device_t *gdev,
- 			     struct mutex *cmd_lock, gpr_port_t *port,
- 			     wait_queue_head_t *cmd_wait,
- 			     struct gpr_pkt *pkt, uint32_t rsp_opcode);
-+int audioreach_send_cmd_sync_may_timeout(struct device *dev, gpr_device_t *gdev,
-+					 struct gpr_ibasic_rsp_result_t *result,
-+					 struct mutex *cmd_lock, gpr_port_t *port,
-+					 wait_queue_head_t *cmd_wait,
-+					 struct gpr_pkt *pkt, uint32_t rsp_opcode);
- int audioreach_graph_send_cmd_sync(struct q6apm_graph *graph,
- 				   struct gpr_pkt *pkt,
- 				   uint32_t rsp_opcode);
-diff --git a/sound/soc/qcom/qdsp6/q6apm.c b/sound/soc/qcom/qdsp6/q6apm.c
-index 4cb597d73..67dd7d34a 100644
---- a/sound/soc/qcom/qdsp6/q6apm.c
-+++ b/sound/soc/qcom/qdsp6/q6apm.c
-@@ -29,17 +29,29 @@ struct apm_graph_mgmt_cmd {
- 
- static struct q6apm *g_apm;
- 
--int q6apm_send_cmd_sync(struct q6apm *apm, struct gpr_pkt *pkt,
--			uint32_t rsp_opcode)
-+static int q6apm_send_cmd_sync_common(struct q6apm *apm, struct gpr_pkt *pkt,
-+				      uint32_t rsp_opcode, bool may_timeout)
- {
- 	gpr_device_t *gdev = apm->gdev;
- 
- 	pkt->hdr.dest_domain = audioreach_gpr_dest_domain(gdev);
- 
-+	if (may_timeout)
-+		return audioreach_send_cmd_sync_may_timeout(&gdev->dev, gdev,
-+							   &apm->result, &apm->lock,
-+							   NULL, &apm->wait, pkt,
-+							   rsp_opcode);
-+
- 	return audioreach_send_cmd_sync(&gdev->dev, gdev, &apm->result, &apm->lock,
- 					NULL, &apm->wait, pkt, rsp_opcode);
- }
- 
-+int q6apm_send_cmd_sync(struct q6apm *apm, struct gpr_pkt *pkt,
-+			uint32_t rsp_opcode)
-+{
-+	return q6apm_send_cmd_sync_common(apm, pkt, rsp_opcode, false);
-+}
-+
- static struct audioreach_graph *q6apm_get_audioreach_graph(struct q6apm *apm, uint32_t graph_id)
- {
- 	struct audioreach_graph_info *info;
-@@ -149,7 +161,11 @@ static int q6apm_get_apm_state(struct q6apm *apm)
- 	if (IS_ERR(pkt))
- 		return PTR_ERR(pkt);
- 
--	q6apm_send_cmd_sync(apm, pkt, APM_CMD_RSP_GET_SPF_STATE);
-+	/*
-+	 * This query also serves as a DSP readiness check, and the DSP may
-+	 * still be booting when it is sent; a timeout here is expected.
-+	 */
-+	q6apm_send_cmd_sync_common(apm, pkt, APM_CMD_RSP_GET_SPF_STATE, true);
- 
- 	return apm->state;
- }
-
----
-base-commit: 09a36f3815fa2b8b490d085bd52abe1817fe9b25
-change-id: 20261214-q6apm-silent-ad4b555a3551
-
-Best regards,
--- 
-Yong Zhang <zy349931@163.com>
-
-
+Thanks
+Jassi
