@@ -1,57 +1,61 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=115.124.28.76
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797237917;
-	b=2oo8nEI0zgChaTA3b0q4Xg4WoIJKskA39lZBYrZ2d5AcUA4sHErqdoSYKSBmOUq4MvwY
-	 y0Bn+R+IuuVt2sFbpmMNwE94RzGPHd8xZXYq2reFrZ/ENCDHIIgoXtobueRwyNcIB511p
-	 9C/hUeBxcS3Y0/FuVsTJ4igAnRKDEvmGWKuiidGwxmA+jZgmYGkcXkQV4zmS2G1LETeRN
-	 w/xKMwkBGXCCY1kYaymsoBzUSFT+LenFkoDxvcp1YVe6e3kD80a5ktmQ07PHJnrCiVJyD
-	 t7Ne76zEOG0KeWYMOH9Cqtk0OOj8/JtY6A7lkq0rQcXJwbvW9H2xI8BrcTWVUyAZS1w==
+	t=1797237962;
+	b=KxP989SVUJm0vMOE3K6dJ5p0ca/rwS+GHcrZGZl8tJUCdclhYWHKmxrdtXtHY6c7nZ3+
+	 RIQ3H97CwznjV/F1KLh3Q+GFmU7lGw5FcC1S0Fvv89jh8OnHGox/ZNIIRBErV47Odb4D0
+	 u1bSM0xxrqiaixNlMIpRImAw2gx7jcHGKTaoHYDdWMCdWEr2ezH3GfAqmMHmiEUG+xLpl
+	 PsRCKI0uRVICGTsO6pZ4TYjhLUiPvYRjFj55mOvzYiOON3bSfLqgTZN9bJYyqkN9a9rxj
+	 HRqjvQcmz0bX6mLqgb6KpP4kbx44ZG6zpaGbLaKmefC0ZBXl49G5jwLhTC0e1OmRgdw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797237917;
-	h=Received:DKIM-Signature:Date:From:X-X-Sender:To:cc:Subject:
-	 In-Reply-To:Message-ID:References:User-Agent:MIME-Version:
-	 Content-Type;
-	bh=zLCcz+ZM8xfGS5W0TEv1j1p1Xh19n95XVoz1rToosL8=;
-	b=v/aRb3SdFrSsV2bNCtz0Htwd+xsc48zZMI1qHx+k6Za959VVStLxjFmAsJXle6H1U3Lp
-	 j3sIjO/yzhfzuARIm2uywRoWItLgyU4cVmEnHhCtELxRgGq5+otsKgP42HwsHQ2Mj+t0+
-	 oHLIaT2spF2ccjpbiPty8964UpsdISDJpzoRocvRLrfLMYavyO57OXXT45lyzAT5qixNz
-	 Svi92Sgi2n8Eagg+cMl2wnHVT1G82v0zNelP4nFs2kvLxlFBcF5nAe+1W+01QhmobNTd8
-	 r+mwCRVrjEXG66MhknxlZeAcUu57SZrfxzhlDhch/xC5AvbgqPpojblyUm/Pfp/8u+Q==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797237962;
+	h=DMARC-Filter:DKIM-Signature:X-Alimail-AntiSpam:Received:From:To:Cc:
+	 Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=ziYtUwqxBFxnVXhhjmTQiK/HxWfyTjCuJrNoFnyAk7Y=;
+	b=MjSo2xZpQPlhun/MGeTG3HqZU1YRXaqDuskd94XuF/jCMySMeff51yohB36eVmE7NfqV
+	 zQYyjaKAocCiSLvxClqZBSB+PZIu69BmBaZF/yyWUnbD18XiTY8grxu1e+f6ftIFL/nK1
+	 +s134WKPtPO163GVPNEmdQJdGhwicJR4/oNZ/NQWXWHS24wfxdbYRwzjGFNMh3VOyiFSY
+	 tuREAFpusM/PFCC+lmigZuEQLItST+iCF6wcbajEa5YiSylDu0HczzLycewvWzACXwqrF
+	 SaF+3s+0cKlmf0xQ9Z1ycGiUA02UBjFOJU0Py2c0AspLmFYDHkIotZ+sxXRArXWhNfA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=HbOygIDn;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=none header.from=xiaopeng.com;
+	spf=pass smtp.mailfrom=xiaopeng.com;
+	dkim=pass header.d=xiaopeng.com header.i=@xiaopeng.com header.a=rsa-sha256 header.s=default header.b="V/hBlpeA";
+	arc=none smtp.remote-ip=115.124.28.76
+Received: from out28-76.mail.aliyun.com (out28-76.mail.aliyun.com [115.124.28.76])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7D455606A33C;
-	Mon, 14 Dec 2026 08:45:17 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8196E606A327;
+	Mon, 14 Dec 2026 08:45:59 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8196E606A327
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=xiaopeng.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=xiaopeng.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=HbOygIDn
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 8EE331F01568;
-	Mon, 14 Dec 2026 08:45:16 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797237917;
-	bh=zLCcz+ZM8xfGS5W0TEv1j1p1Xh19n95XVoz1rToosL8=;
-	h=Date:From:To:cc:Subject:In-Reply-To:References;
-	b=HbOygIDnaLBYKqjZAppvkFpvCMzFzPbYjYep5727KvHcDso4Ezm/gfmBcGVMrqG/6
-	 qPodjz5YmBQjvPohdRvEWvkYRGO32t4rB/QrWyKI4UgRAoSvosutDJw8HWTAQZuNYd
-	 lD9/sDNhF/OLofPbz/zIauPm+DR43coTQjU6Z8Cylf+DVMrVlBcM3aQMIDMoMwCbpU
-	 WXvRinPYZ4SmT88Bir0Br/xEB7GfsVY9ahaddktczFjvNI9VYCY83YQEnehs78ZmrF
-	 IMN64bgvcjSlPB7G+kwhBbGTN6YRIbW0XvhHGvctffSSCq8kt7RGvrEoH7ldp9aNiA
-	 k183DQcwckhpw==
-Date: Mon, 14 Dec 2026 09:45:15 +0100 (CET)
-From: Miroslav Benes <mbenes@kernel.org>
-X-X-Sender: mbenes@pobox.suse.cz
-To: Song Liu <song@kernel.org>
-cc: live-patching@vger.kernel.org, jpoimboe@kernel.org, pmladek@suse.com, 
-    joe.lawrence@redhat.com, Dylan Hatch <dylanbhatch@google.com>, 
-    Andrew Morton <akpm@linux-foundation.org>, linux-kernel@vger.kernel.org
-Subject: Re: [PATCH v2 0/3] livepatch: Handle split-off parts of functions
-In-Reply-To: <CAPhsuW7S1J2=_E-ix=kbAuBaoSc-ObYT3rvFPBJgeDFLjAh=DQ@mail.gmail.com>
-Message-ID: <alpine.LSU.2.21.2612140944200.17696@pobox.suse.cz>
-References: <20261209203906.800579-1-song@kernel.org> <alpine.LSU.2.21.2612111337230.16314@pobox.suse.cz> <CAPhsuW7S1J2=_E-ix=kbAuBaoSc-ObYT3rvFPBJgeDFLjAh=DQ@mail.gmail.com>
-User-Agent: Alpine 2.21 (LSU 202 2017-01-01)
+	dkim=pass (1024-bit key, unprotected) header.d=xiaopeng.com header.i=@xiaopeng.com header.a=rsa-sha256 header.s=default header.b=V/hBlpeA
+DKIM-Signature:v=1; a=rsa-sha256; c=relaxed/relaxed;
+	d=xiaopeng.com; s=default;
+	t=1797237957; h=From:To:Subject:Date:Message-ID:MIME-Version;
+	bh=ziYtUwqxBFxnVXhhjmTQiK/HxWfyTjCuJrNoFnyAk7Y=;
+	b=V/hBlpeAiMDMSCe5ZQ0N7P+SakxztzuooGQ+R+x6oTB3aYfZy2SLotyX7Qu5nPaRgysmFNrV1VEIUFUazW4eOTme49TmPcxhT3u8tZC4+7iA7/bn6gMm3drCawWpOXjmCOGwLHBzpEjN/jijP7oIf2Tb6LIIkVVD1Hmzv1YTMhA=
+X-Alimail-AntiSpam:AC=CONTINUE;BC=0.07561092|-1;CH=green;DM=|CONTINUE|false|;DS=CONTINUE|ham_regular_dialog|0.0160388-0.000654204-0.983307;FP=7449749244173512083|0|0|0|0|-1|-1|-1;HT=maildocker-contentspam033024148021;MF=zhugl3@xiaopeng.com;NM=1;PH=DS;RN=7;RT=7;SR=0;TI=SMTPD_---.kNL.UvV_1797237956;
+Received: from DESKTOP-UL5U09E.xiaopeng.local(mailfrom:zhugl3@xiaopeng.com fp:SMTPD_---.kNL.UvV_1797237956 cluster:ay29)
+          by smtp.aliyun-inc.com;
+          Mon, 14 Dec 2026 16:45:57 +0800
+From: Guanglei Zhu <zhugl3@xiaopeng.com>
+To: Wim Van Sebroeck <wim@linux-watchdog.org>,
+	Guenter Roeck <linux@roeck-us.net>
+Cc: linux-watchdog@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	Joel Stanley <joel@jms.id.au>,
+	Andrew Jeffery <andrew@codeconstruct.com.au>,
+	Liu Chao <liuc63@xiaopeng.com>
+Subject: [PATCH v2] watchdog: aspeed: bound the pretimeout before scaling it
+Date: Mon, 14 Dec 2026 16:45:56 +0800
+Message-ID: <20261214084556.59287-1-zhugl3@xiaopeng.com>
+X-Mailer: git-send-email 2.43.0
+In-Reply-To: <20261211101656.1859897-1-zhugl3@xiaopeng.com>
+References: <20261211101656.1859897-1-zhugl3@xiaopeng.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -61,41 +65,73 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: multipart/mixed; boundary="-2146828000-942693459-1797237915=:17696"
+Content-Transfer-Encoding: 8bit
 
-  This message is in MIME format.  The first part should be readable text,
-  while the remaining parts are likely unreadable without MIME-aware tools.
+The driver stores the pretimeout of the watchdog in the interrupt field
+of the control register as a number of 1MHz ticks:
 
----2146828000-942693459-1797237915=:17696
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: QUOTED-PRINTABLE
+    u32 actual = pretimeout * WDT_RATE_1MHZ;
+    ...
+    wdt->ctrl |= ((actual << s) & m) | WDT_CTRL_WDT_INTR;
 
-On Fri, 11 Dec 2026, Song Liu wrote:
+The field is narrower than the register: 20 bits on the AST2500 and 22
+bits on the AST2600 and the AST2700.  The pretimeout comes from user
+space, and the core only checks that it stays below the timeout of the
+watchdog.  The timeout itself may be as large as UINT_MAX / 1000 seconds,
+because the driver advertises max_hw_heartbeat_ms.
 
-> Hi Miroslav,
->=20
-> On Fri, Dec 11, 2026 at 4:45=E2=80=AFAM Miroslav Benes <mbenes@kernel.org=
-> wrote:
-> [...]
-> >
-> > this is a lot and before we (I) dive into it I have a question about th=
-e
-> > approach. It reminds me of a patch I submitted 5 years ago (uhm, almost
-> > precisely)
-> > https://lore.kernel.org/live-patching/20211210124449.21537-1-mbenes@sus=
-e.cz/
->=20
-> This does look like a potential fix for the problem. I am not sure whethe=
-r
-> the final solution will be simpler than this set though. This is because =
-this
-> set contains the logic that matches <func> to <func>.cold (and more);
-> while the earlier set didn't have this logic. OTOH, I think it is better =
-to
-> do the <func> to <func>.xxx matching at build time.
+A pretimeout that does not fit the field is truncated by the shift and
+the mask.  On the AST2500 any value of 2 seconds or more programs a
+threshold below 1.05 seconds, while wdd->pretimeout still reports the
+value that was asked for, so the interrupt fires much earlier than the
+user asked for.
 
-Ok, so if you want to try it and work on it, feel free to take the patch=20
-over for sure. I am curious about the result.
+Reject a pretimeout that the field cannot hold, as the watchdog API
+expects, instead of programming a truncated threshold.
 
-Miroslav
----2146828000-942693459-1797237915=:17696--
+Fixes: 9ec0b7e06835 ("watchdog: aspeed: Enable pre-timeout interrupt")
+Cc: stable@vger.kernel.org
+Signed-off-by: Guanglei Zhu <zhugl3@xiaopeng.com>
+---
+ drivers/watchdog/aspeed_wdt.c | 14 +++++++++++++-
+
+Changes since v1, which was applied with a Fixes tag:
+
+ - Bound the pretimeout by what the interrupt field can hold instead of
+   by max_hw_heartbeat_ms, and return -EINVAL for a larger value instead
+   of clamping it.  On the AST2500 the clamped value was still truncated
+   to a threshold of 81 ms.
+ - State the widths of the field instead of calling it 32 bits wide.
+ - Correct the note below the diffstat: v1 claimed a compile test in an
+   x86-64 allmodconfig build, which does not include this driver.
+
+Compiled in an arm64 allmodconfig build (zero warnings).  The thresholds
+written for a range of pretimeouts were replayed with the expressions of
+the function in a userspace program.  No AST2500 board was available and
+the change was not exercised at runtime.
+
+diff --git a/drivers/watchdog/aspeed_wdt.c b/drivers/watchdog/aspeed_wdt.c
+@@ -229,10 +229,22 @@
+ 				     unsigned int pretimeout)
+ {
+ 	struct aspeed_wdt *wdt = to_aspeed_wdt(wdd);
+-	u32 actual = pretimeout * WDT_RATE_1MHZ;
++	u32 actual;
+ 	u32 s = wdt->cfg->irq_shift;
+ 	u32 m = wdt->cfg->irq_mask;
+ 
++	/*
++	 * The pretimeout is stored in the interrupt field of the control
++	 * register as a number of 1MHz ticks, and the field is narrower
++	 * than the register: 20 bits on the AST2500 and 22 bits on the
++	 * AST2600 and AST2700.  The shift and the mask below truncate
++	 * anything wider, and the interrupt then fires much earlier than
++	 * the user asked for.
++	 */
++	if (pretimeout > ((m >> s) / WDT_RATE_1MHZ))
++		return -EINVAL;
++
++	actual = pretimeout * WDT_RATE_1MHZ;
+ 	wdd->pretimeout = pretimeout;
+ 	wdt->ctrl &= ~m;
+ 	if (pretimeout)
