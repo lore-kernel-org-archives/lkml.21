@@ -1,103 +1,67 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=210.61.82.184
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797234503;
-	b=pPgRhT93IW27bv+17bngfAJRQRidgT8jTdsmskQkcaI+KUTjuty3TvLSSPO02ZolNn2d
-	 YMuVBg6NcPulTTuCMkM94VpSf3Ccd00EY1nVreBZ8rq2+9pgVSZaqGmHBcCPYaLv9vmbS
-	 ycmXNVOeK7JCv426hwxYPgiHu+C/c3HXdsWpelb3u9KN9eDIKlh5BZU48SFXElZSu3pGs
-	 iwPYyoiBkS0CqYEP3gDsZM38Frx1FuIXMJjcI+JszJUGG8JCh9QrDJIbymDnOb4p0eru6
-	 tvCGjbokK8kQz+RkeG1D4cTAokCH+XFEWq7SB2ohSZsFdm+w7qKzuMIbc6qhfWz1H/A==
+	t=1797234514;
+	b=UBtaDk1Ek4R/wYoJlTwebVwn6MOMONrkEjf52ZVYiidM7kDp/FOAYsgHug6m1F+eZVTG
+	 pjBl8OWdv1OiG3ScoIFW4rOBJonzp4Jpk9p+Z9Lp/DpD1tFSds6y4ZV6VWL/x789wSbWM
+	 FuLQa1tsj55J9fXy1Srp8M2YK8W86tAzdO7FW3HMvcT7GXXudxnUijhIeJqoPyargwQao
+	 LxAOTZpIBtwE4ETTeYaX15Ae43DaBs/mOIuUnPkU44IecOO6ZOjAalgctzGGvRT5NuxF+
+	 UA2hCc4Vt5VpAvH89EAdYCHZrvuVl7874oT8DHaUm+8cQWGVB1Ez8vNQNRqKw6R47iQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797234503;
-	h=DMARC-Filter:X-UUID:DKIM-Signature:X-CID-P-RULE:X-CID-O-INFO:
-	 X-CID-META:X-CID-BVR:X-CID-BAS:X-CID-FACTOR:X-CID-RHF:X-UUID:Received:
-	 Received:Received:Message-ID:Subject:From:To:CC:Date:In-Reply-To:
-	 References:Content-Type:Content-Transfer-Encoding:User-Agent:
-	 MIME-Version:X-MTK;
-	bh=9nDZDBCEpJmpjt+QrawN+5sKhShObxkMNTWciXCmVos=;
-	b=zzSVeM/1axzlNgqNXevsCXljwdRPeIr61h+sXnGMARcVQSCdeNjb5j2my6JgwVXrXcJW
-	 U6XlxSzGLmRETsjMUB8UfCOCKOxMocrhkgecLtHqHWn8Q7r4LuU8EEU3YJjt1F2iNgGQP
-	 PzgYtXp/C79W6/p0W+bro6VQwDYbGTLV16lF6WFP0MvNbhoM0QD8VhnP6ha0TtfJ2kGJ9
-	 hCeyRRcie6EeuZ2OLvyDBzG3woXl/LFqiw+H2UOP9IFzuCxLJMOwUkx1Rf+rHW++c6Bqf
-	 HLNrGb/jvahxz4vi59j3V7kh72OsCvrx5pjYWfP9FCZ23XOq9FnDY8KdvrGCzRiqmYA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797234514;
+	h=Received:DKIM-Signature:Received:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=DTUzMmnualhVatB2sGjVJ2AbNDt8lCJsl4ycNfwqJbk=;
+	b=e5Xf+2CsF66NsUl04jG5U2Hmobqv2bZVSyTrgkLgEAht3XEb0y8EvXTVdH2dIeQf+7Su
+	 bvHekgQxQNz7mdXaVLpxOKcGzKLuIRnIQLevqnA4IRwsYK6OIGbKgax48edqz8Jqd2lbK
+	 BI4QJeK7HQp0lYDK0++xm+YzZhAdN49OJApPKMA8pM4HbYhnPWrYSPZ3d+FdPhM/er4/m
+	 UvQe6zKRZanUef8o/ljyTHvqPj08iR44jGlX5W4s3REhVvNj34wcUy5V5r7XlUGaLiyNZ
+	 dWXfOSef24amDulxYptaZHWTOxRFGZb90QfvK3/FodfJBrKXJjUA6dm33Esoq+SVoOA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=mediatek.com;
-	spf=pass smtp.mailfrom=mediatek.com;
-	dkim=pass header.d=mediatek.com header.i=@mediatek.com header.a=rsa-sha256 header.s=dk header.b=X1N4D7bM;
-	arc=none smtp.remote-ip=210.61.82.184
-Received: from mailgw02.mediatek.com (unknown [210.61.82.184])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=jtera2PG;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E6B9A606A33E;
-	Mon, 14 Dec 2026 07:48:21 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E6B9A606A33E
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=mediatek.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=mediatek.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 06727606A33C;
+	Mon, 14 Dec 2026 07:48:33 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=mediatek.com header.i=@mediatek.com header.a=rsa-sha256 header.s=dk header.b=X1N4D7bM
-X-UUID: b8732f72f79211f1a7aecdb2598be72c-20261214
-DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed; d=mediatek.com; s=dk;
-	h=MIME-Version:Content-Transfer-Encoding:Content-Type:References:In-Reply-To:Date:CC:To:From:Subject:Message-ID; bh=9nDZDBCEpJmpjt+QrawN+5sKhShObxkMNTWciXCmVos=;
-	b=X1N4D7bMPTJcLQzkxh7jpSsbQ5fsTHtyFfUTGSCXQwo/ZvUgGxos2iq0nK8WTQkloXVDkjfkE+9lvb4vg044pToC678rA8CnE0khjbHMK4MDRz1XvPofSt0w9CZ+r+JBhnyjwRTQ8LMz/xy9H+uIEeJSeqOD8Qh6nqsJzfbUTIc=;
-X-CID-P-RULE: Release_Ham
-X-CID-O-INFO: VERSION:1.3.22,REQID:3b64762c-7d1e-4be2-a95e-0ad97189b42c,IP:0,U
-	RL:0,TC:0,Content:0,EDM:0,RT:0,SF:0,FILE:0,BULK:0,RULE:Release_Ham,ACTION:
-	release,TS:0
-X-CID-META: VersionHash:d36851b,CLOUDID:85d5c765-4590-48ff-b272-d50ba242e6dc,B
-	ulkID:nil,BulkQuantity:0,SF:80|81|82|83|102|160|836|865|888|898,TC:-5,Cont
-	ent:0|15|50|99,EDM:-3,IP:nil,URL:0,File:130|132|133,RT:0,Bulk:nil,QS:nil,B
-	EC:nil,COL:0,OSI:0,OSA:0,AV:0,LES:1,SPR:NO,DKR:0,DKP:0,BRR:0,BRE:0,ARC:0
-X-CID-BVR: 2,SSN|SDN
-X-CID-BAS: 2,SSN|SDN,0,_
-X-CID-FACTOR: TF_CID_SPAM_SNR
-X-CID-RHF: D41D8CD98F00B204E9800998ECF8427E
-X-UUID: b8732f72f79211f1a7aecdb2598be72c-20261214
-Received: from mtkmbs13n1.mediatek.inc [(172.21.101.193)] by mailgw02.mediatek.com
-	(envelope-from <peter.wang@mediatek.com>)
-	(Generic MTA with TLSv1.2 ECDHE-RSA-AES256-GCM-SHA384 256/256)
-	with ESMTP id 2030362274; Mon, 14 Dec 2026 15:48:15 +0800
-Received: from mtkmbs11n2.mediatek.inc (172.21.101.187) by
- mtkmbs10n1.mediatek.inc (172.21.101.34) with Microsoft SMTP Server
- (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.2.2562.56; Mon, 14 Dec 2026 15:48:14 +0800
-Received: from [10.233.130.16] (10.233.130.16) by mtkmbs11n2.mediatek.inc
- (172.21.101.73) with Microsoft SMTP Server id 15.2.2562.56 via Frontend
- Transport; Mon, 14 Dec 2026 15:48:14 +0800
-Message-ID: <a0827350a615e476df937e52aae33fc5d8bbaa59.camel@mediatek.com>
-Subject: Re: [PATCH v13 03/15] ufs: unipro: Move Tx/Rx FSM state definitions
- to unipro.h
-From: Peter Wang <peter.wang@mediatek.com>
-To: Larisa Grigore <larisa.grigore@oss.nxp.com>, Alim Akhtar
-	<alim.akhtar@samsung.com>, Bart Van Assche <bvanassche@acm.org>, Bean Huo
-	<beanhuo@micron.com>, Stanley Jhu <stanleyjhu@google.com>, "James E.J.
- Bottomley" <James.Bottomley@HansenPartnership.com>, "Martin K. Petersen"
-	<mkp@kernel.org>, Adrian Hunter <adrian.hunter@intel.com>, Asutosh Das
-	<quic_asutoshd@quicinc.com>, Can Guo <quic_cang@quicinc.com>, Pedro Sousa
-	<pedrom.sousa@synopsys.com>, Sai Krishna Potthuri
-	<sai.krishna.potthuri@amd.com>, Ajay Neeli <ajay.neeli@amd.com>, "Manivannan
- Sadhasivam" <mani@kernel.org>, Peter Griffin <peter.griffin@linaro.org>,
-	Krzysztof Kozlowski <krzk@kernel.org>, Chaotian Jing
-	<chaotian.jing@mediatek.com>, Stanley Jhu <chu.stanley@gmail.com>, Yoshihiro
- Shimoda <yoshihiro.shimoda.uh@renesas.com>, Heiko Stuebner <heiko@sntech.de>,
-	Orson Zhai <orsonzhai@gmail.com>, Baolin Wang
-	<baolin.wang@linux.alibaba.com>, Chunyan Zhang <zhang.lyra@gmail.com>,
-	Matthias Brugger <matthias.bgg@gmail.com>, AngeloGioacchino Del Regno
-	<angelogioacchino.delregno@collabora.com>, NXP S32 Linux Team <s32@nxp.com>,
-	Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>,
-	Conor Dooley <conor+dt@kernel.org>
-CC: <linux-scsi@vger.kernel.org>, <linux-kernel@vger.kernel.org>,
-	<linux-arm-msm@vger.kernel.org>, <linux-samsung-soc@vger.kernel.org>,
-	<linux-arm-kernel@lists.infradead.org>, <linux-mediatek@lists.infradead.org>,
-	<linux-renesas-soc@vger.kernel.org>, <linux-rockchip@lists.infradead.org>,
-	<imx@lists.linux.dev>, <devicetree@vger.kernel.org>, <eballetb@redhat.com>,
-	"Frank Li" <Frank.Li@nxp.com>
-Date: Mon, 14 Dec 2026 15:48:14 +0800
-In-Reply-To: <20261211-b4-ufs-s32n7-v13-3-9c196a0a00a8@oss.nxp.com>
-References: <20261211-b4-ufs-s32n7-v13-0-9c196a0a00a8@oss.nxp.com>
-	 <20261211-b4-ufs-s32n7-v13-3-9c196a0a00a8@oss.nxp.com>
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
-User-Agent: Evolution 3.52.3-0ubuntu1.1 
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=jtera2PG
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 914781F01567;
+	Mon, 14 Dec 2026 07:48:33 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797234513;
+	bh=DTUzMmnualhVatB2sGjVJ2AbNDt8lCJsl4ycNfwqJbk=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=jtera2PGuM1XYES5sSKjGvFpFRIJjMhovskBlfJF6Syl5Iped/i/Ykzw3DDgHVok5
+	 m/iK5hu2UKdfa5jeFnMiOzyxVpbCCzmwvo46ZlSTw+kwJcjHUG3lBdIIOUgze0Y4aN
+	 RX3wj2nNpklQYmbNSscxyZwUquO5KwMgmIKXDfk+GFWKsqgRvk/jXDivyUW+I4ilef
+	 5ljGrmE/75+2kAFEwbQ9Smhj61s9kBXeYtNsNHTVyOBpnSl9A8P07byeqEB24xeh41
+	 KHcn5J3qpuGVyB49VzOxYUzwM6Fbx0jNWgmw5nhfZHBf8HMYjMqORtZqBGx9C/n6Q6
+	 H+QjB8tTsXGMA==
+Received: from johan by xi.lan with local (Exim 4.100.2)
+	(envelope-from <johan@kernel.org>)
+	id 1xd0nO-0000000AAhr-3kAy;
+	Mon, 14 Dec 2026 08:48:30 +0100
+Date: Mon, 14 Dec 2026 08:48:30 +0100
+From: Johan Hovold <johan@kernel.org>
+To: Danilo Krummrich <dakr@kernel.org>
+Cc: Tzung-Bi Shih <tzungbi@kernel.org>,
+	Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
+	"Rafael J. Wysocki" <rafael@kernel.org>,
+	Jonathan Corbet <corbet@lwn.net>,
+	Shuah Khan <skhan@linuxfoundation.org>,
+	Randy Dunlap <rdunlap@infradead.org>,
+	Bartosz Golaszewski <brgl@kernel.org>,
+	Linus Walleij <linusw@kernel.org>,
+	Philipp Zabel <p.zabel@pengutronix.de>, driver-core@lists.linux.dev,
+	linux-kernel@vger.kernel.org, linux-gpio@vger.kernel.org,
+	Laurent Pinchart <laurent.pinchart@ideasonboard.com>,
+	Jason Gunthorpe <jgg@nvidia.com>
+Subject: Re: [PATCH v17 0/4] drivers/base: Introduce revocable
+Message-ID: <ax-fTqnkq-EmLz3d@hovoldconsulting.com>
+References: <20261207033612.161242-1-tzungbi@kernel.org>
+ <DNJX5S13KZMP.14QF81CT8YGMG@kernel.org>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -107,33 +71,33 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-X-MTK: N
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <DNJX5S13KZMP.14QF81CT8YGMG@kernel.org>
 
-On Fri, 2026-12-11 at 10:41 +0100, Larisa Grigore wrote:
-> Move the Tx/Rx FSM state definitions from ufshcd-dwc.h to
-> include/ufs/unipro.h.
->=20
-> These state values are UniPro/M-PHY related and are not specific to
-> the DesignWare UFS host controller implementation, so unipro.h is a
-> more appropriate location for sharing them.
->=20
-> As part of this move, drop the driver-private TX_FSM_HIBERN8 define
-> in
-> ufs-hisi and ufs-qcom and repoint their Hibern8 checks at the shared
-> UFS_TX_STATE_HIBERN8 enum constant. This is a no-op change.
->=20
-> Since the definitions become visible to every user of the shared
-> header, prefix the enum constants with UFS_ (e.g. RX_STATE_HIBERN8
-> becomes UFS_RX_STATE_HIBERN8) to avoid polluting the global
-> namespace,
-> and update the existing AMD Versal2 users accordingly.
->=20
-> This also prepares for using these definitions in a subsequent
-> commit.
->=20
-> Reviewed-by: Frank Li <Frank.Li@nxp.com>
-> Signed-off-by: Larisa Grigore <larisa.grigore@oss.nxp.com>
-> Reviewed-by: Bart Van Assche <bvanassche@acm.org>
-> ---
+[ +CC: Laurent and Jason ]
 
-Reviewed-by: Peter Wang <peter.wang@mediatek.com>
+On Sun, Dec 13, 2026 at 10:23:02PM +0100, Danilo Krummrich wrote:
+> On Mon Dec 7, 2026 at 4:36 AM CET, Tzung-Bi Shih wrote:
+> > Tzung-Bi Shih (4):
+> >   revocable: Revocable resource management
+> >   revocable: Add KUnit test cases
+> >   gpio: Leverage revocable for accessing struct gpio_chip
+> >   reset: Leverage revocable for accessing struct reset_controller_dev
+> 
+> I'd like to pick this for this cycle, Bartosz, Philipp I assume gpio and reset
+> can go next cycle?
+
+I don't think this is ready yet. The interface and implementation does
+not have any Reviewed-by tags and the macros that change control flow
+stand out a mile.
+
+My concerns were mostly with the API and implementation, but I haven't
+had time to look at the reworked interface since the revert.
+
+Others had more fundamental issues with the idea, not sure if anything
+has changed on that front since the updated interface. If the impression
+was that this is not going to go anywhere, that may explain why people
+haven't really paid attention to this yet.
+
+Johan
