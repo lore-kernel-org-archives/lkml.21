@@ -1,54 +1,55 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
 	t=1797239280;
-	b=MmBeUbdf+3a1uwB+lk0DWsNJ56cxlKHLno3ic/evnJgBbXg1o9zgGBqUZ0PlZL/HicpA
-	 8rB2tTWo6OEzMmTlF/iHHPHfnoFbC16o5uOHVKb7DKVfE15Grg5BtHyHLPYZSIad8ZfBO
-	 uj/Fc2VTPYpTXJ15478UlMmW/9VGwFKAbpxRif4TV8wIhzdsUDIETwAzIUh9HjcySNxky
-	 DXBP6NuJOAgZIMiFYSbdOR59oZz3Z5ftRwZzEuv5USd4N0YGk07rpHF+LK8pt+gk0Mc4Z
-	 DFfrz8ryoB7CqZQLQLQAfsUrwgwdba//nBvkRQP0kcDT8Ahh5nc/xuReiUBFgDgCQLg==
+	b=lFQ65ysUnMh/nRUbeu1ndrI4ayo91S6tSUx8wlAU0ZCMSNjC5SsBmWO0a0kMTqq5boFk
+	 uJGywHA4t6BEBHq2Tx+Vo4G1YC9Y+34DwJwlAaUvWKg7H0D8Qy15PkFWLWOYRb82zx6PC
+	 u531ifu7E/s7wQpXyEhv20wLrhSCoyrNMEFgC/b7oXBnhu89MMPecC7Ufp0n/AdSPLC3N
+	 NWWAkUySfwBAqBHOr0rW4iRK133Koahld6HakzPd7Q2nAAa9eIjXDfEtHvJRw8SLuiUl4
+	 Cc4VaWIhpZwrQLU3Bfib63An3H1yq0LQ7n3AOd3ZwgXG72XuHz5tpKVyguUSeWn1psg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
 	a=rsa-sha256; c=relaxed/relaxed; t=1797239280;
 	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
 	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=/nl/hA3rkPerA4lr//M9UgFD/zseKHmlkmmu0Z6XCQY=;
-	b=bSwoLtbHwkdnaP3w6rAJxt5DLk3JOdnkxosg7vlZwDStjM8QCnJw8R7EHMqApTlcVEIn
-	 45TBEPz6FN+5BdL04NAmX/9Ps+xjUQ9Ohvvuiy3xAVIvNECLYpxgLYDbi5FC/hVuwabFt
-	 eMDoVeE2+s8B7KGfnzL8l0y0/9lS1RObfxf8518NbmSFKfwrhQhL0O56N6psaLlJM82du
-	 f7MfmaXonenzxpCWdr5w+tUGIxnPwztaDp8Lii4A+qguQm3JmY/VwfaahVXraqDSDzO2S
-	 iJdRVxOgPXEMttq1loEzOiYkvPnEBw4NnBTISBLBm43Xmvm1oF3C2304ApjZMQqBYxA==
+	bh=y3AEhUQDebz9fJomPpM5a4R6jfWCQlo/Qc5Omv8/Vxk=;
+	b=y9KmwOgC+wUM+rBHlaScBBSlxMJgtu7IDWdvg6TKizcJcp+3PT6x15z5xMAr5uCcGLkR
+	 ZJxqtKj6qmtuwow8bhJnnnBKdkf+otADj8RfF1xxIFo4j1CDOtyFMahHcYtHbNq57RQWP
+	 vHlBI2OaC+RE4g+gXx9ZJdBY/oxIcH4GDfcinkrp+U+sU6aB3aVmiaaXEe/ezF2R63HKJ
+	 6joy0VjwrDzXkLRP6vyGrdE7RP4sDyd+s6BAnP736M/S2O/hJqYPDdKpiXi5GF9fWFkwm
+	 jk76kJPg60Fx8ztIiR6KY3xisIbj8bacfJqOakWrY7uphg5WlbTLFHoqUOSS/AhAbCg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Yc+XoevE;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=nzOdW7Om;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1AE5E606F0F6;
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1ADD8606F0F5;
 	Mon, 14 Dec 2026 09:08:00 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Yc+XoevE
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 82E831F0281F;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=nzOdW7Om
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 6841B1F02807;
 	Mon, 14 Dec 2026 09:07:59 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797239280;
-	bh=/nl/hA3rkPerA4lr//M9UgFD/zseKHmlkmmu0Z6XCQY=;
+	s=k20260515; t=1797239279;
+	bh=y3AEhUQDebz9fJomPpM5a4R6jfWCQlo/Qc5Omv8/Vxk=;
 	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=Yc+XoevEoovIzL8DTl+UrqwzJJ1ymQQMqRSjo7z7qZrw0Q9x+0qW7lk10yisaTi0N
-	 iZz+kMhXMkwHXh4TE6+sYi6fvFJfe3JlJYOuAFCVCDopcJ0kcZPH0URb01C+HXMmZ0
-	 PrlH6WRuiTdXlL23V22g/if7NJH5nFZiC5NHZ1JdjWCZ9vKbtsPhhi+LEH0q/gfN/h
-	 XIY0C+HaLq0m1RRttL0FHa/g3ga/rhv5U2//J+s9SSAUIc4bcfw5XNHLaZLUXzlzdK
-	 mRfWYKTmc1717PDsqnXR0EkCpr2+pznoR7+eXgPKwQh0/tXImWot56l1GH1tElSs7y
-	 uSd1O9ynuTiOQ==
+	b=nzOdW7OmiiDE20qz8D7oi1sxsgAHmcsPZiM8FvJlIE8XyECD8Tke9Rs3yB0LQSo5U
+	 uG/cHv9B3EKTdz67MzRP3ZERlVE+NButlghRugYokGZsyv+EuHbmBeGjsKm76lZtq7
+	 xIJccDAQkoI7bEqeiZMm9TAqja7K/ioSuzhCwDd5FwQH6RAM3sy3v2akpenVVG4HjE
+	 2CaPNM8kakKGDVWnAs+W5VsKLP6m802V3K89bF4lF0jF/atUucTcbAOg7JkVEdI5HU
+	 mDjGoN8akq1QFJddAAa/KGRJVRmP4xVXJ8v6qe+je6KsY+luEQp/5Z7uKrUybfAt6T
+	 acSR072cjWWxQ==
 Date: Mon, 14 Dec 2026 10:07:57 +0100
 From: Krzysztof Kozlowski <krzk@kernel.org>
-To: Hao Jiang <haojiang@stu.pku.edu.cn>
-Cc: linux-renesas-soc@vger.kernel.org, Magnus Damm <magnus.damm@gmail.com>, 
-	Mauro Carvalho Chehab <mchehab@kernel.org>, Geert Uytterhoeven <geert+renesas@glider.be>, 
-	linux-kernel@vger.kernel.org, Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>, 
-	linux-media@vger.kernel.org, Nikita Yushchenko <nikita.yoush@cogentembedded.com>
-Subject: Re: [PATCH] media: rcar-jpu: free the IRQ before releasing m2m_dev
-Message-ID: <20261214-awesome-space-raptor-52feb1@quoll>
-References: <20261211135143.2257865-1-haojiang@stu.pku.edu.cn>
+To: Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>
+Cc: herbert@gondor.apana.org.au, stable@vger.kernel.org, vz@mleia.com, 
+	linux-kernel@vger.kernel.org, davem@davemloft.net, linux-samsung-soc@vger.kernel.org, 
+	linux-crypto@vger.kernel.org
+Subject: Re: [PATCH v2] crypto: s5p-sss: init tasklets before requesting the
+ IRQ
+Message-ID: <20261214-topaz-chowchow-of-finesse-dddecb@quoll>
+References: <20261212034427.2879391-1-yuanfuxie@stu.pku.edu.cn>
+ <20261212-b175-v2-v2-1-fc367613427c@stu.pku.edu.cn>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -60,75 +61,79 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset=utf-8
 Content-Disposition: inline
-In-Reply-To: <20261211135143.2257865-1-haojiang@stu.pku.edu.cn>
+In-Reply-To: <20261212-b175-v2-v2-1-fc367613427c@stu.pku.edu.cn>
 
 
-On Fri, 11 Dec 2026 21:51:43 +0800, Hao Jiang wrote:
-> jpu_remove() releases the mem2mem device while the interrupt handler is
-> still registered.  jpu_probe() requests jpu_irq_handler() with
-> devm_request_irq(), so the handler is only released by
-> devres_release_all() after jpu_remove() returns, while jpu_remove()
-> calls v4l2_m2m_release(jpu->m2m_dev) first; that function just kfree()s
-> the struct v4l2_m2m_dev.  The interrupt is not disabled in between and
-> the removal path takes no lock shared with the hardirq handler.
+On Sat, 12 Dec 2026 21:53:26 +0800, Yuanfu Xie wrote:
+> s5p_aes_probe() requests the feed control interrupt at
+> drivers/crypto/s5p-sss.c:2221 and initialises pdata->tasklet and
+> pdata->hash_tasklet only afterwards (:2234 and :2247). The action is
+> published inside request_threaded_irq(): __setup_irq() stores it at
+> kernel/irq/manage.c:1796 before the call returns. The natural window is
+> only the rest of that setup and a few assignments, but
+> s5p_aes_interrupt() can run while both tasklets are still zeroed.
 > 
-> An interrupt delivered in that window runs jpu_irq_handler() ->
-> v4l2_m2m_get_curr_priv(), which locks m2m_dev->job_spinlock and reads
-> m2m_dev->curr_ctx.  Both accesses hit the freed allocation; the handler
-> then returns after reading a NULL curr_ctx.
+> pdata comes from devm_kzalloc_obj() (:2142), so hash_tasklet.func is
+> NULL. When FCINTSTAT reports HDONEINT or HPARTINT, s5p_aes_interrupt()
+> sets hx_end and calls tasklet_schedule(&dev->hash_tasklet) (:752-753).
+> tasklet_schedule() only tests TASKLET_STATE_SCHED, so the zeroed tasklet
+> is queued and tasklet_action_common() calls t->func(t->data) through a
+> NULL pointer. The fault is in interrupt context, so the oops is followed
+> by a kernel panic even with panic_on_oops=0. Reaching this needs one of
+> those status bits set when the line is unmasked, for example left over
+> from a warm reboot, kexec or a rebind.
 > 
-> A KASAN report from Linux 7.4-rc6 (292ac9b693fa) is included below, and
-> the same report reproduces on current mainline (07aa4b02beee) with the
-> unmodified rcar_jpu module.
+> With the unmodified driver on 7.4-rc6 (KASAN and lockdep), an interrupt
+> delivered in that window produces:
 > 
-> Free the IRQ before v4l2_m2m_release().  devm_free_irq() removes the
-> action registered by probe() and waits for any in-flight handler, so
-> once it returns the handler can no longer reach m2m_dev.  It also drops
-> the devres entry, so devres_release_all() will not free the IRQ a
-> second time.  The arguments mirror probe()'s registration
-> (&pdev->dev, platform_get_irq(pdev, 0), jpu), and a successful probe
-> guarantees that the IRQ was requested.
+>  BUG: kernel NULL pointer dereference, address: 0000000000000000
+>  #PF: supervisor instruction fetch in kernel mode
+>  Oops: Oops: 0010 [#1] SMP KASAN NOPTI
+>  RIP: 0010:0x0
+>  Call Trace:
+>   <TASK>
+>   tasklet_action_common+0x187/0x200
+>   handle_softirqs+0x133/0x5f0
+>   run_ksoftirqd+0x33/0x60
+>   smpboot_thread_fn+0x156/0x490
+>   kthread+0x1dc/0x220
+>   ret_from_fork+0x3ca/0x530
+>   ret_from_fork_asm+0x1a/0x30
+>   </TASK>
 > 
-> Fixes: 2c42cdbaec56 ("[media] V4L2: platform: Add Renesas R-Car JPEG codec driver")
-> Reported-by: Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>
-> Signed-off-by: Hao Jiang <haojiang@stu.pku.edu.cn>
+> Initialise both tasklets, both queues, platform_set_drvdata() and s5p_dev
+> before the interrupt is requested. The hash tasklet and queue are
+> initialised unconditionally: the handler schedules them whenever hx_end
+> is set, regardless of pdata->use_hash, so leaving them inside the use_hash
+> branch would still leave them zeroed when the hash algorithms are not
+> registered. Kill both tasklets unconditionally on probe failure and
+> removal for the same reason, but only after the algorithms that can
+> reach them are unregistered: tasklet_kill() does not stop a later
+> tasklet_schedule(), so a request still reachable through the registered
+> ahash algorithms could reschedule the hash tasklet after the kill and
+> the callback would then run after pdata has been freed. The probe error
+> path already unwinds in that order, err_hash unregisters the ahash
+> algorithms before err_algs kills the tasklets.
+> 
+> Fixes: c2afad6c6105 ("crypto: s5p-sss - Add HASH support for Exynos")
+> Cc: stable@vger.kernel.org
+> Signed-off-by: Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>
 > ---
-> Tested in QEMU on Linux 7.4-rc6 (292ac9b693fa) and on current mainline
-> (07aa4b02beee), with CONFIG_KASAN=y, CONFIG_DEBUG_SHIRQ=y and
-> CONFIG_PROVE_LOCKING=y, using a stub platform device that supplies MMIO,
-> IRQ and clock resources; only the test environment was modified and the
-> rcar_jpu module under test was unmodified.  In the test environment only,
-> the remove() window was widened with a kretprobe.  Without the patch the
-> report reproduces in 3/3 runs on 7.4-rc6 and in 1/1 run on mainline; with
-> the patch applied it does not appear in 2/2 runs, although the fake
-> interrupt is still delivered inside the same removal window in every run.
+> Changes in v2:
+> - In s5p_aes_remove(), kill hash_tasklet only after
+>   crypto_unregister_ahashes(), so no hash request can reschedule it between
+>   the kill and the unregister.
+> - Keep the v1 reorder: both tasklets and the hash queue are initialized
+>   before devm_request_threaded_irq().
+> 
+> Link to v1: https://lore.kernel.org/r/20261212034427.2879391-1-yuanfuxie@stu.pku.edu.cn
+> 
+> Testing: v2 was re-run with the probe-window PoC: the trigger fired inside the widened window and the v2 module produced no target signature (the v1 base still oopsed in tasklet_action_common()). The remove path is not exercised by this PoC.
+> 
 > A reproducer is available privately on request.
-> 
-> [    8.911100] BUG: KASAN: slab-use-after-free in _raw_spin_lock_irqsave+0x3b/0x60
-> [    8.911120] Read of size 1 at addr ffff88800bbb0230 by task rcarjpu_env_kic/80
-> [    8.911146] CPU: 1 UID: 0 PID: 80 Comm: rcarjpu_env_kic Tainted: G           O        7.4.0-rc6 #2 PREEMPT(lazy)
-> [    8.911179] Call Trace:
-> [    8.911186]  <IRQ>
-> [    8.911364]  _raw_spin_lock_irqsave+0x3b/0x60
-> [    8.911432]  v4l2_m2m_get_curr_priv+0x1c/0x60 [v4l2_mem2mem]
-> [    8.911477]  jpu_irq_handler+0xc1/0x470 [rcar_jpu]
-> [    8.911568]  handle_simple_irq+0xda/0x100
-> ...
-> [    8.912262] Allocated by task 81:
-> [    8.912329]  v4l2_m2m_init+0x45/0x1c0 [v4l2_mem2mem]
-> [    8.912373]  jpu_probe+0x197/0x810 [rcar_jpu]
-> ...
-> [    8.912592] Freed by task 91:
-> [    8.912644]  kfree+0x31f/0x500
-> [    8.912655]  jpu_remove+0x4b/0x60 [rcar_jpu]
-> ...
-> [    8.912759] The buggy address belongs to the object at ffff88800bbb0000
-> [    8.912759]  which belongs to the cache kmalloc-1k of size 1024
-> [    8.912769] The buggy address is located 560 bytes inside of
-> [    8.912769]  freed 1024-byte region [ffff88800bbb0000, ffff88800bbb0400)
-> 
->  drivers/media/platform/renesas/rcar_jpu.c | 1 +
->  1 file changed, 1 insertion(+)
+> ---
+>  drivers/crypto/s5p-sss.c | 27 +++++++++++++--------------
+>  1 file changed, 13 insertions(+), 14 deletions(-)
 > 
 
 You sent multiple independent patches, to multiple independent
