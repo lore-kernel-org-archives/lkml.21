@@ -1,64 +1,73 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797261526;
-	b=goNwESNHzoEq87sm5x4ivK0EmYC2eBf8JybOfisVklb6DkCuQB6qSxnl0x1LHOUlWxDW
-	 ZFWfar7h1yyoEqGGvHyHquFcG4hxAfXoWk5ymcvb3paaNBh0WcotAZ/JyIL1ywMYdgm4l
-	 eySMp9ydPVxS/6XBWFGgeieCFlKv32fobWvLsFWzb8eCPtzoJrOxrF1uzfAc6W0xDew4S
-	 fA41m+duvQIeCrQFK1TIv1vrjkbLOcPz4/wfUv2paRk0K998o9qK7KBd0CdCUVWoVTwju
-	 xXQwwOrFq5p3qc42Sn7KoNgrqqdpLAITO0vja8Zm1GQHAcyC8ZERApaI2GBIILyEuWg==
+	t=1797261540;
+	b=Ha39xLCYJ7vpSMC5YHvOXsix6Gxqtvkq683+4Hd9W9hQJ6sdxtK05Tgika1raD2dvwB/
+	 Fsvd2M7hfzOOVzZsXEu0pJaLiSh8EI5l0iQZpqRHigHo5p4mDDC2fItlI4q2zIq0nTwKr
+	 OK8SSzWJuSb4+xF6kk3X01zlq6OflvOhi0+QNau+tsXd1Tc9vPUtURxKRn8C8AwXNiWDY
+	 7Dn2aLM9HZbvYKHonibFRMDFwUTMy9h0sX8YCW4W3qT4/+TNHMNFHMP0I/aWVwGF0YwuC
+	 W+z7h8QFQXhkbe6ATo/OoqaRV1HULpqYQ0+5sTIhnFNjTRaYz7YqtgGn5TKj+xWUqUw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797261526;
-	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
-	 In-Reply-To:References:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=IJbgkhOmeYB4stPsuh64L4t23ZSjMK9QHG1HDwc50go=;
-	b=cYhcmvorlhjLSbhQ68Y1bdU27FzAvGUALJ9eI7xjs8kCRosRGqqIoLHezEzP+D3Hc2JE
-	 dc3cBSJ2C6SorUVHrtTNmM9MYnyTpLgc7qKzlt5t+fXx3+INEOyT//v44huUdW64NHaFs
-	 OafRps/GXoj/en1HG5Tg0xjH2GpHXCoE3ti6kDAbT06uXra7PSA5LfIY6mNc9A77YaQ1z
-	 GLesIeyyxcovpc1K9YIr96KLobdzg6dcaD3nCfgEluxnM1wPr1e90oJKCYzUdhz3uw0sZ
-	 PXscLUYX1Ph/3Z8DM17eng/YCdukn+MqXpQ2/sDRZvCe8JA2JuYnE+n9oD+Sp82ZP9A==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797261540;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:
+	 Content-Transfer-Encoding:In-Reply-To;
+	bh=QlO9CYq6QcOj1TTMlzE26avCIvV60r2rDrThTKrs5m8=;
+	b=rY34P9O/wWcFMHiIK+Nz9RVgzw4QtvIjWR64Y/FVSz/6UaNg0CCYqU7f2CfM61nMNd9p
+	 8bv+au5YLs5gtOmkkArl9FU7hOCipVlUUt7yPLAqb1S6muZafFaztcDlWtfTxNkOPgjyC
+	 sSZ+H82+T/+zACL4gdLT0WS2ymOckr6BjLH+aXZLg1MHKMMgV2Lz4EwMjWs6ptL1EKisA
+	 5V95gJ+wPNjoREBkP8vynmvCmFLISdL66OLUUAJMqh2dU7bQodMdDl0KSXew560DARC3t
+	 q/Q0ygrkiXxD0cXC9TUR70P6/Y1kXNbDzir597QVkZWDNlso5b1dpszMkZ7oGSqHLrg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=cFcRSx6n;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="Yj8K/7lL";
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4E48B606A329;
-	Mon, 14 Dec 2026 15:18:46 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0C3D4606A327;
+	Mon, 14 Dec 2026 15:18:59 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=cFcRSx6n
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 8236A1F0156B;
-	Mon, 14 Dec 2026 15:18:43 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Yj8K/7lL
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 358421F01564;
+	Mon, 14 Dec 2026 15:18:56 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797261525;
-	bh=IJbgkhOmeYB4stPsuh64L4t23ZSjMK9QHG1HDwc50go=;
-	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=cFcRSx6n2RSnoe/2yHeZX/HiCXm/62DQ+zs5hn4CmlKxWg+dlrHdqb/n6qQd8+7JZ
-	 veVnCvbo8ZxPuQunYbW0xBE38YEDl0LwkH753p9AgLyYcsAiM52abgE9yf1wzut+TM
-	 uLg9lf2svY6uhKM6alLIJsLi57Xr45XNhpi0kXba6HO7i4HkwSLs9okCuVGVXgb4tC
-	 o1HsMzD+XNS9i+XfRjh27otpaTJQwy0+gjzj75gXxPTQPNwLnj5D/K3O7lBvOHr+z+
-	 fRsbk+kAEaiTw4I2qlXk+dSjfBP3UwLph28tZafkZS5JSv0AWzJpuH2gxs1cHqAiYx
-	 nJdDJ+ilxGk/g==
-From: Will Deacon <will@kernel.org>
-To: Robin Murphy <robin.murphy@arm.com>,
-	"Joerg Roedel (AMD)" <joro@8bytes.org>,
-	Xuheng Li <xuheng@cs.columbia.edu>
-Cc: catalin.marinas@arm.com,
-	mark.rutland@arm.com,
-	kernel-team@android.com,
-	Will Deacon <will@kernel.org>,
-	Mostafa Saleh <smostafa@google.com>,
-	linux-arm-kernel@lists.infradead.org,
-	iommu@lists.linux.dev,
-	linux-kernel@vger.kernel.org,
-	Jason Gunthorpe <jgg@ziepe.ca>
-Subject: Re: [PATCH v2] iommu/arm-smmu-v3: Invalidate a new level-1 stream table descriptor
-Date: Mon, 14 Dec 2026 15:17:09 +0000
-Message-ID: <179724955660.322018.212562909212699569.b4-ty@kernel.org>
-X-Mailer: git-send-email 2.47.3
-In-Reply-To: <20261110-smmu-l1std-cfgi-v2-1-dabcae9a593c@cs.columbia.edu>
-References: <20261110-smmu-l1std-cfgi-v2-1-dabcae9a593c@cs.columbia.edu>
+	s=k20260515; t=1797261539;
+	bh=QlO9CYq6QcOj1TTMlzE26avCIvV60r2rDrThTKrs5m8=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=Yj8K/7lLdS+AXqOz8uU+xML+6gsvu4XmIKmTr7g6SPTI9QCpe7PSWK7uV81GNJnHi
+	 ALRacvzdtnqgtSLc+rQXxvuluO0i1q45nqQVIZL49d3ETjlCmYp7BOvkqvnVAZ1t0V
+	 7ngqVOc2qP6MzIbhTiWZ3bFLOBuCK6+ronkIunCIRosJslVvBa02q/VNNEU3vz+8mI
+	 ZsGJrthTQXFrg36MeiCg40fSWAyQompZDWnyIgHj0LycLt/J0UvFUdUXFdXVBubhwd
+	 J6RFVrDLWOcBsiGpOjT5iYbjGt0fI0gvh82odOgTPUTgI1d6A6JUSn3uchPBhmv9jI
+	 lQeZVeDisaK1w==
+Date: Mon, 14 Dec 2026 15:18:53 +0000
+From: Lee Jones <lee@kernel.org>
+To: Andy Shevchenko <andriy.shevchenko@linux.intel.com>
+Cc: Ilpo =?iso-8859-1?Q?J=E4rvinen?= <ilpo.jarvinen@linux.intel.com>,
+	Rong Zhang <i@rong.moe>, LKML <linux-kernel@vger.kernel.org>,
+	"Derek J. Clark" <derekjohn.clark@gmail.com>,
+	Thomas =?iso-8859-1?Q?Wei=DFschuh?= <linux@weissschuh.net>,
+	Basavaraj Natikar <Basavaraj.Natikar@amd.com>,
+	Dmitry Torokhov <dmitry.torokhov@gmail.com>,
+	Hans de Goede <hansg@kernel.org>,
+	Harshit Mogalapalli <harshit.m.mogalapalli@oracle.com>,
+	Jorge Lopez <jorge.lopez2@hp.com>,
+	Kees Cook <kees+treewide@kernel.org>,
+	Kuppuswamy Sathyanarayanan <sathyanarayanan.kuppuswamy@linux.intel.com>,
+	Linus Walleij <linusw@kernel.org>,
+	Mario Limonciello <mario.limonciello@amd.com>,
+	Mark Pearson <mpearson-lenovo@squebb.ca>,
+	Muhammad Bilal <meatuni001@gmail.com>,
+	platform-driver-x86@vger.kernel.org,
+	Shyam Sundar S K <Shyam-sundar.S-k@amd.com>
+Subject: Re: [PATCH v2 00/10] platform/x86: Fix lifetime, bounds, overflow,
+ and IRQ ordering bugs
+Message-ID: <20261214151853.GJ4353@kernel.org>
+References: <20261213161447.3225155-1-lee@kernel.org>
+ <ad5d19e59c99d0f3d1a4abeb26535a11e9692b49.camel@rong.moe>
+ <20261214104950.GE4353@kernel.org>
+ <060de669-e9bd-e5be-c7f8-8841182cb511@linux.intel.com>
+ <ax_Rap_4d4wAprke@ashevche-desk.local>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -68,31 +77,34 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
+Content-Type: text/plain; charset=iso-8859-1
+Content-Disposition: inline
 Content-Transfer-Encoding: 8bit
+In-Reply-To: <ax_Rap_4d4wAprke@ashevche-desk.local>
 
-On Tue, 10 Nov 2026 15:16:19 +0000, Xuheng Li wrote:
-> arm_smmu_init_l2_strtab() allocates a level-2 stream table when the first
-> master in its range is added, and makes the level-1 descriptor valid. It
-> issues no invalidation, and the attach that follows sends only the leaf
-> form of CMD_CFGI_STE.
+On Mon, 14 Dec 2026, Andy Shevchenko wrote:
+
+> On Mon, Dec 14, 2026 at 12:51:16PM +0200, Ilpo Järvinen wrote:
+> > On Mon, 14 Dec 2026, Lee Jones wrote:
+> > > On Mon, 14 Dec 2026, Rong Zhang wrote:
+> > > > On Sun, 2026-12-13 at 16:13 +0000, Lee Jones wrote:
 > 
-> IHI 0070 5.1.1 requires the non-leaf form of CMD_CFGI_STE when an L1STD
-> changes, including when an inactive descriptor with Span == 0 becomes
-> active. An SMMU that cached the inactive descriptor can keep terminating
-> the master's transactions as if its StreamID were invalid.
+> ...
 > 
-> [...]
+> > > > Hmm, you didn't keep tags from v1. FWIW, my tags are still applicable.
+> > > 
+> > > Yes, looks like a missed a few tags.
+> > > 
+> > > Apologies for this.  I'll go collect them up and resend.
+> > 
+> > Okay, if that's the case, it's better you send the entire series in v3 so 
+> > I can replace them all.
+> 
+> Note, `b4` is capable of taking tags from previous rounds if nothing changes.
 
-Applied to iommu (arm/smmu/updates), thanks!
+Interesting, I didn't know that.
 
-[1/1] iommu/arm-smmu-v3: Invalidate a new level-1 stream table descriptor
-      https://git.kernel.org/iommu/c/074498002da6
+Sounds risky though - I'll follow-up with v3, as requested.
 
-Cheers,
 -- 
-Will
-
-https://fixes.arm64.dev
-https://next.arm64.dev
-https://will.arm64.dev
+Lee Jones
