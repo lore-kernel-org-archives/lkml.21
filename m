@@ -1,57 +1,59 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797221002;
-	b=XCnyjCpQFzyeDXDgPu8V04UwXNvZ5n19kMuS8X/D1+Y2+wsn0kuglS++KJPoYmpu5l80
-	 xY3gp3mvKSXraQ8dSRwlKppaXFNUv1Ur3TvSYIss6+o2hlJ9zka/GzZbtnDjpqmZEcRnk
-	 A7f9Xsyp9PrtPXjVEuNCpHbu99rC04qjRUN9gjmg9ryJzpVxnUC1rRSAzxo0pgxC8cKG8
-	 G/y0bFaTVPQEGay/lXwnaMuwkKJFhp4GD/k7gzDRK8dF39QvPxyOHc4RRFdfrfK1nXHTt
-	 MkZBlmWcfVWNfz5wtbjggzFxI9FdvoDi0RgG1JOMefe3VKFeNon4UARtQNN5bSofFGA==
+	t=1797221018;
+	b=VOG9HrWHMce4O4oltFxve8UgkktHEnMd2adp5UFKN0aISPfA8B/XBx7PNh5r/z0XfcJC
+	 WBkAO7ybtu1yfTe9GzInSHmJIqwprmRGqsvAliD0aWpCYxiEN0fia/B4LimHQ0tGYCr2T
+	 r84eBoG3bEy5U6+x3wZaQNe93xq3mVrhHzsEh+TlL5Z8IJGtjGVoVIY0vsK80y5w+shlF
+	 2OmcJqYFUtLYe9BxadwQZ0rQ9t8It69m/wAk6nsPAAGEw+I/ivxgvjQ9ceprDfz2ugfJt
+	 OQUJ1WHlHW3rE7tgnEBSKtiQFV8/kcUzVv+ukVvBIK0OT0Z0SH3d05CfIdKkQZcT+EA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797221002;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=2P8+qe/298ZRmol6/Oz4K2Br4KmNv6t+a4ZrwYSC81k=;
-	b=oehdbgsF5P7xtKXVtQ+sdKYY9VN75QOAj7owJQYEkTUMZzFyZ1WrszE/45RwTA+fkMch
-	 CYYTmrZjl2crkgXdGgF61cPenqvSj8D6kzLiGOKT74B6FeiINw1M7cD29igQTqeKnJo/Z
-	 /N5Ok+rCSWqyCszuRHPpQxaE9FbHTZu1Jhzh4Kxc/WeNZTMi5NL6eRsMe8n84XQv0LGEd
-	 geY6OjvtJZ90fxgt+wYSqAw25mh0Rx/XUBQoahZqOuF3rkd5HRptYSk+ab/JHbBkT39m5
-	 QAisrKNajGS9HaKTMfHBkfugYOWgfFkbwHlDvKCvZt0Cq1W9YG4NUq6Wc0Mc9QtJV9Q==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797221018;
+	h=Received:DKIM-Signature:Received:Date:From:To:Cc:Subject:Message-ID:
+	 Reply-To:References:MIME-Version:Content-Type:Content-Disposition:
+	 In-Reply-To;
+	bh=sLPV/VTzuXcRb32P+C14O0DzC9tySSW0sulo9GbtuW4=;
+	b=o8Wg++xokv7UUr0dym/lY9y2BGZ1Kbsr6ZjXIORhPlWSqTLsDBhBMYPz2PbaQgXmOH7I
+	 4F/0A837wWeSjD1lxKZ3SucOjj5sgo0uAhgRqrqSgzZI1msFC2TbKhUoLBhr/1xhj67jo
+	 YoYJLknrOMdIWQXIy3aJSm9PzRV6vsqUTyCNHsV3jDnW5iMcwRVaa5+FPdjj6BUAvbr6E
+	 VNWsVgeEmxke8W3pUQ1F5dsfnirYTK5aef7bcrUTmnkVfekTYeG5SQF3fM+kGBkLsiY+h
+	 1wkFLjaMI26f4JVNP9U9tPsBvCkeJqwAxx/TJECuRqHVIz5A2HQQCTa/KWs/y4heomw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="m/wvPvF3";
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=J74BnA2m;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7A78B606A31D;
-	Mon, 14 Dec 2026 04:03:22 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D74A3606A31D;
+	Mon, 14 Dec 2026 04:03:38 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=m/wvPvF3
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 635151F01563;
-	Mon, 14 Dec 2026 04:03:21 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=J74BnA2m
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 5A3DB1F00936;
+	Mon, 14 Dec 2026 04:03:38 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797221002;
-	bh=2P8+qe/298ZRmol6/Oz4K2Br4KmNv6t+a4ZrwYSC81k=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=m/wvPvF3bc3TYxJE0AH46jkRZfSWAwXePMnketpTmZHxf5NLrZ7HLnqnxyUaX2QNT
-	 grzq7vPhmT39Xz9Mj6+JTo0BVMZAnoieQHNGLc7QXUPVcbHUngIw9cIZFLRra7RhnC
-	 SzzViPqkoBlsnqwzOPWRP/bpH4rCxEYfTwQjgkTqdhVjIWEWQmNw5TUJfg+ryudw2T
-	 nCp336+x/79SZYSvHNEXSaZM+uPAbe/bwhAAw+6m30YZgN+nSCzL/r3maT5ssKXmsm
-	 QhiILv6B3Gw61hSurvksUV0EZ3t1G545GJY3yIzmGYWXc0F/9zh5N4aLuA0H8dofiM
-	 um7R2oU/Oc6Ag==
-Date: Sun, 13 Dec 2026 22:03:18 -0600
-From: Bjorn Andersson <andersson@kernel.org>
-To: Jesse Casco <jesse.casco@gmail.com>
-Cc: Krzysztof Kozlowski <krzk@kernel.org>, 
-	Konrad Dybcio <konrad.dybcio@oss.qualcomm.com>, Sibi Sankar <sibi.sankar@oss.qualcomm.com>, 
-	Catalin Marinas <catalin.marinas@arm.com>, Will Deacon <will@kernel.org>, linux-arm-msm@vger.kernel.org, 
-	linux-arm-kernel@lists.infradead.org, linux-kernel@vger.kernel.org
-Subject: Re: [PATCH] arm64: defconfig: Build the Qualcomm CPUCP mailbox
- driver in
-Message-ID: <ax9n8_gHPYOMItaC@zenbook>
-References: <20261204173950.21188-1-jesse.casco@gmail.com>
- <c5c7b9f4-6aab-4216-acc5-b25bb6ef3ceb@kernel.org>
- <20261208011413.3515-1-jesse.casco@gmail.com>
+	s=k20260515; t=1797221018;
+	bh=sLPV/VTzuXcRb32P+C14O0DzC9tySSW0sulo9GbtuW4=;
+	h=Date:From:To:Cc:Subject:Reply-To:References:In-Reply-To;
+	b=J74BnA2mfoBzKSZ+bGU0fH2KHXGwMWI8rHGs/2bTul9l361JCY908e575CYAiHjtD
+	 H3kEHCEalcyE8z82YKJ2PREzdcy02G5ZrLc4oU5ZudI7nedoGNhDbCRJjNc3bXyecV
+	 gYVTLePe576eixfob1YruBIb+zZ7dhSB7B+NARVPsPmVgTNLAP4tQSWabKztq3wpGz
+	 O4QUvheLwzNUTNnwXYLv61qEtU+VqfIQiGYXYbP1y6o2aJP6pOZ2Lc6csoeHwUxvrZ
+	 TAdEyfD0j7u9XW0S94xJEunnhVbX1Bl0xqRGce9hsN3YlT6KsV3apupNRO+gcfyWWL
+	 wg/6shqOfVuzw==
+Received: by paulmck-ThinkPad-P17-Gen-1.home (Postfix, from userid 1000)
+	id 179AFCE08E8; Sun, 13 Dec 2026 20:03:38 -0800 (PST)
+Date: Sun, 13 Dec 2026 20:03:38 -0800
+From: "Paul E. McKenney" <paulmck@kernel.org>
+To: Zqiang <qiang.zhang@linux.dev>
+Cc: frederic@kernel.org, neeraj.upadhyay@kernel.org, jfern@kernel.org,
+	boqun@kernel.org, rcu@vger.kernel.org, linux-kernel@vger.kernel.org
+Subject: Re: [PATCH] rcutorture: Remove redundant fwd_prog_tasks NULL check
+ in cleanup
+Message-ID: <ad23fc67-ff7b-4dea-9e8c-94b2d8bcf55a@paulmck-laptop>
+Reply-To: paulmck@kernel.org
+References: <20261211152302.140098-1-qiang.zhang@linux.dev>
+ <88e4e3c1-1e87-4187-b941-d74de80569a8@paulmck-laptop>
+ <b4b16194aff074a5f99f2eef42f572babe486111@linux.dev>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -63,38 +65,62 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-In-Reply-To: <20261208011413.3515-1-jesse.casco@gmail.com>
+In-Reply-To: <b4b16194aff074a5f99f2eef42f572babe486111@linux.dev>
 
-On Mon, Dec 07, 2026 at 08:14:13PM -0500, Jesse Casco wrote:
-> On 05/12/2026 04:18, Krzysztof Kozlowski wrote:
-> > defconfig does not fix the issue, because any user or any distro will
-> > set it to module and experience the same. The drivers should be simply
-> > fixed or made non-modules.
+On Sat, Dec 12, 2026 at 01:48:39AM +0000, Zqiang wrote:
+> > 
+> > On Fri, Dec 11, 2026 at 11:23:02PM +0800, Zqiang wrote:
+> > 
+> > > 
+> > > The rcu_torture_fwd_prog_cleanup() checks "!rcu_fwds || !fwd_prog_tasks"
+> > >  before stopping the forward-progress kthreads. however, the
+> > >  forward-progress initialization assigns rcu_fwds only after both
+> > >  rfp and fwd_prog_tasks have been successfully allocated, if either
+> > >  allocation fails, fwd_progress is reset to 0 and rcu_fwds is not
+> > >  published. therefore, whenever rcu_fwds is non-NULL, the fwd_prog_tasks
+> > >  must also be non-NULL.
+> > >  
+> > >  This commit therefore remove fwd_prog_tasks NULL check.
+> > >  
+> > >  Signed-off-by: Zqiang <qiang.zhang@linux.dev>
+> > > 
+> > This added overhead only happens once per run of a stress test, far from
+> > anything resembling a fastpath. Might it be better to retain the extra
+> > test in order to be more robust with respect to possible future changes
+> > to the initialization code?
 > 
-> Fair point. What I see on the A16 is that once cpuidle is running,
-> SCMI Performance replies no longer raise the mailbox interrupt, while
-> Base protocol replies still do. Whether that's the CPUCP firmware, only
-> Qualcomm can say.
+> Ok, got it. I only made this modification from a logical perspective ;-) .
+
+No objections to logic!  But the objective universe sometimes chooses
+to behave in an illogical manner, so we always need to be ready.  ;-)
+
+							Thanx, Paul
+
+> Thanks
+> Zqiang
 > 
-
-Yes, there was a firmware bug which in some occurrences breaks SCMI perf
-when this isn't brought up prior to the first cpuidle invocation. It
-seems the fix did not make it into some versions of the firmware.
-
-> Until then, would making QCOM_CPUCP_MBOX bool be acceptable? Its only
-> in-tree consumers are SCMI nodes that carry only the performance
-> protocol. If not, I'll drop this patch.
-> 
-
-One reasonable question to ask is if we should invoke cpuidle during
-"early" boot of the system. We're clearly (hopefully) not going to hit
-any deeper idle states while the system is half-initialized and actively
-booting.
-
-If the answer was "no", then it would seem to have the side effect of
-working around this issue.
-
-Regards,
-Bjorn
-
-> Jesse
+> > 
+> >  Thanx, Paul
+> > 
+> > > 
+> > > ---
+> > >  kernel/rcu/rcutorture.c | 2 +-
+> > >  1 file changed, 1 insertion(+), 1 deletion(-)
+> > >  
+> > >  diff --git a/kernel/rcu/rcutorture.c b/kernel/rcu/rcutorture.c
+> > >  index d56f168e7faa..40d164aaac83 100644
+> > >  --- a/kernel/rcu/rcutorture.c
+> > >  +++ b/kernel/rcu/rcutorture.c
+> > >  @@ -4297,7 +4297,7 @@ static void rcu_torture_fwd_prog_cleanup(void)
+> > >  int i;
+> > >  struct rcu_fwd *rfp;
+> > >  
+> > >  - if (!rcu_fwds || !fwd_prog_tasks)
+> > >  + if (!rcu_fwds)
+> > >  return;
+> > >  for (i = 0; i < fwd_progress; i++)
+> > >  torture_stop_kthread(rcu_torture_fwd_prog, fwd_prog_tasks[i]);
+> > >  -- 
+> > >  2.48.1
+> > >
+> >
