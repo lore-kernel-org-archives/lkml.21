@@ -1,108 +1,76 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=170.10.129.124
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=51.210.91.48
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797249851;
-	b=nhmu/oVspd5AmE11jPfcgLeLMIHeMl+0ZC2BVRNN9BkM4Hhax+lWgk0seflr3DnRJPVA
-	 72GzP7HGGCUAIZ2CpkNmUOp7oVD43MD3BXxKOZmvqZnl9ROVZTnqSaTQvflCr/r46Fp8A
-	 EzqjuhTgYgj4dg31iWNTnyJnEQ8/NpDxTu/ffa6GX/mI4hzTTuzFlHXiwvRdDwF6mjtL+
-	 vnh8QMtz5D3eeVaoqjzKfOtaehT2kHHsOL2W/sHjzjkvq/1uQOqtYr1NILU3IXynpGl55
-	 euXrVrO0UIJOUzP5y/0LbJSLCL5/LAbnyWeGJ2n7ysZAEAxhldmXamNmtaHbWqgUkWw==
+	t=1797249874;
+	b=so/Y1vhZvkU6YKJ6olm1rmG7DXfanlfoV9yza4820yg72bEsIUkgJn7l0D20Urvd7b9O
+	 87Um6BV2z7ZvxUm0AG6dffu0xWSxTvq+OwhgBWr8WR/NFvRVM8vEwbRj0Mmcb0mBw7cyt
+	 lzTMUhAdBpQtna6Ay4fGIUZV/Mfz2Zbc2IT9BONh6KXOc1zFPOKu+WzxEdcLVeYYfe2wW
+	 dHLTj8b4Hghn2cwUVtl2OplU9D7CL/vSlAf3A2Ci3NeSIVjsiBXguTagFAm8SGHrAWNmf
+	 Bp0WwlnTwxMlV7/k29lpnwDbH4rFp6SIGkdDJtJMr3o5gkdDF+tMmVnjbURGflVgSFw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797249851;
-	h=DMARC-Filter:DKIM-Signature:Received:X-MC-Unique:
-	 X-Mimecast-MFC-AGG-ID:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
-	 X-Received:Received:Message-ID:Date:MIME-Version:User-Agent:Subject:
-	 To:Cc:References:Content-Language:From:In-Reply-To:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=wI9K+qrN3zBJaCrYOt/17EpGUz0uf3f83QeAwfCXhuA=;
-	b=fs6wpQyrdD739yX3UA9U5eJHKnnab4B68DwWHruD3WrdR3cbG9Z1iz8NrLbe3JhY6ZrF
-	 SPY3AM+r9cS2gByGhOjyxv2AqR4fWoOV4viG2nU/O4SxDzPRKwuDyEjzTN6s0w2rn31ny
-	 yVF70pzHz6je22ow0eSvnBIA9OGQMdw/R1aP80tjH81NI3+caUiCQzUv+dHp9ojzNQLa8
-	 BIXDklymphBKPy3Tp5+OGuND0AUzHXih8/5AlwpPSL8ln6z+B853YSI7crR3wdJn9uNVd
-	 rSQyIgCPU6lAz5ZkytfZDAvAZf6NY39lFym4U+IGGBtx8DqtbjIFvrBcBMhmWPVjL7w==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797249874;
+	h=DMARC-Filter:Received:Received:Received:Received:X-OVh-ClientIp:From:
+	 To:Cc:Subject:Date:Message-ID:In-Reply-To:References:MIME-Version:
+	 Content-Transfer-Encoding:Content-Type:x-ovh-tracer-id:X-VR-SPAMSTATE:
+	 X-VR-SPAMSCORE:X-VR-SPAMCAUSE:DKIM-Signature;
+	bh=m0bp9Te7dnavRNccoc1DDAxjZe1e8Mk9NdJoA47hW8U=;
+	b=geSqj6C54H0eifmX6+Ch5kXAkESYQYWRoZ1IgWz31KzDs4snouqiVrovEI++Ex6hUhu4
+	 lhzSbEjYBjrxHawelEXFgxZfkkv1zkLoRsatJ8wWewIXBe6lL1yr+vLUjYk9vjkwX5lq5
+	 YiPtDtcMpuSOV6jv60HxKwv2Dx8S6BLGqytBuOdIbVCb7j4aBNRiDpWF1I/8eYEHsN2A4
+	 0be4bdtAPhjDz+fYejPHSTpvigYdfCkL0keBxw5NhF+xqjis0QACWj68KLZIYK7UGaJEg
+	 WAZMgTnMK/8GDSM6wQHU3S+quvINCbmbin21DUOz78jCyer6R3cULo6yfYRMqav/ExA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=redhat.com;
-	spf=pass smtp.mailfrom=redhat.com;
-	dkim=pass header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b="F1R/gDsA";
-	dkim=pass header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=google header.b=THdgpTtx;
-	arc=none smtp.remote-ip=170.10.129.124
-Received: from us-smtp-delivery-124.mimecast.com (us-smtp-delivery-124.mimecast.com [170.10.129.124])
+	dmarc=none header.from=pixelcluster.dev;
+	spf=pass smtp.mailfrom=pixelcluster.dev;
+	dkim=pass header.d=pixelcluster.dev header.i=@pixelcluster.dev header.a=rsa-sha256 header.s=ovhmo-selector-1 header.b=wjUTGC9c;
+	arc=none smtp.remote-ip=51.210.91.48
+Received: from smtpout9.mo539.mail-out.ovh.net (smtpout9.mo539.mail-out.ovh.net [51.210.91.48])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2FEEB606A31D
-	for <linux-kernel@vger.kernel.org>; Mon, 14 Dec 2026 12:04:10 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2FEEB606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=redhat.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=redhat.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9D428606A31D
+	for <linux-kernel@vger.kernel.org>; Mon, 14 Dec 2026 12:04:33 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9D428606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=pixelcluster.dev
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=pixelcluster.dev
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=F1R/gDsA;
-	dkim=pass (2048-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=google header.b=THdgpTtx
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=redhat.com;
-	s=mimecast20190719; t=1797249851;
-	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
-	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
-	 content-transfer-encoding:content-transfer-encoding:
-	 in-reply-to:in-reply-to:references:references;
-	bh=wI9K+qrN3zBJaCrYOt/17EpGUz0uf3f83QeAwfCXhuA=;
-	b=F1R/gDsAuSv6vJM4hNJQYuV/o7Fx1XyNuAtiNj8sFQ53sk3c8MMH63IFmViHLU+Dd9EdKa
-	y3JERRFu/sv0s3dQjz5d4pGGANJ4IdYTh6pG/y7GYHKZjXC0SV9xaNty5rhxxIIJxqZuSe
-	B0b1whYvmHu+IKao6swRzChVBQTAZEw=
-Received: from mail-wm1-f71.google.com (mail-wm1-f71.google.com
- [209.85.128.71]) by relay.mimecast.com with ESMTP with STARTTLS
- (version=TLSv1.3, cipher=TLS_AES_256_GCM_SHA384) id
- us-mta-271-ndOxfT0OOg-l6BVSGJFX4Q-1; Mon, 14 Dec 2026 12:04:08 +0000
-X-MC-Unique: ndOxfT0OOg-l6BVSGJFX4Q-1
-X-Mimecast-MFC-AGG-ID: ndOxfT0OOg-l6BVSGJFX4Q_1797249847
-Received: by mail-wm1-f71.google.com with SMTP id 5b1f17b1804b1-4bc070a980bso16755885e9.1
-        for <linux-kernel@vger.kernel.org>; Mon, 14 Dec 2026 04:04:08 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=redhat.com; s=google; t=1797249847; x=1797854647; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:in-reply-to:from
-         :content-language:references:cc:to:subject:user-agent:mime-version
-         :date:message-id:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=wI9K+qrN3zBJaCrYOt/17EpGUz0uf3f83QeAwfCXhuA=;
-        b=THdgpTtxDhpCliOEvge7GFOr3CaYaTyr1WoCHTYl4FRumMUytRMrrWhmDQHBAmsHvA
-         DqQZGJC934LBOXCbDWG6Y+sWZxZZFeCg/geI69ghpqJs2vKOT50wjfGW/jKobd3NP4hi
-         LjceoL/Tv2JPy2X+c8N10h32/xLpjyrbsN+z0MUSFo2dAHM7+eeVnpfuFhT+uXvCpCd5
-         R/FdaZ3ajNidmNv3oYxQPHI7tE6zZ8LvrUH2yFw8ejoZQO+Xi2bzbSlb74WGExl0pYbx
-         nnLmsgLW2ff7PmbMPS4BZZOMnf394W1g0EmHS12tMgjqzpyqGmGTVFBis+RM6/csnQlL
-         eTvw==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797249847; x=1797854647;
-        h=content-transfer-encoding:content-type:in-reply-to:from
-         :content-language:references:cc:to:subject:user-agent:mime-version
-         :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=wI9K+qrN3zBJaCrYOt/17EpGUz0uf3f83QeAwfCXhuA=;
-        b=DxFyVG/fbjTgdGwQh2ZjOX2OPx6V++AaGsYEHOoAlcJl/+In+h0QSPDMQfsbZ4xcSK
-         Fdg19D0Tti7Uli83tTXBbHfokZzl0yMq2xxb0F06YXCiknc/t7qx33yvQOzuUf6PHmJx
-         i34qgoJaw/r89MyhSgoFxXOxglZAxDtJfVQRuzh37KRZwPCagjSvhs9qwR9qkJ2JMlJx
-         v2ieuQt+zSp1Vw9MdYvD1HOvlW4SSf9hwNSYto99VfPMYpF0yK3eke6wX0Ko+hNvK0hw
-         2GiixfnbPmR/Bb+EdWtZQbhkxwtF0G4yjLSa2W64pktb9EojCwnEUSWOQcaJuGTTGNME
-         IgIQ==
-X-Forwarded-Encrypted: i=1; AL+hErFtfZVsflexvUL0iNxVkd8ujNHS8CRLmKnBEKGlUdsHO3mmiHhNQ5F7jxb3leaKeRQMQSGD0+2nhheaYqM=@vger.kernel.org
-X-Gm-Message-State: APuU4Z+NSbg7RIO3i1yTQbqKYtL1giKKxKvXAu6qtb30iryqhAnTq2x9
-	5DebzOmUmZH1fkG0GCWUhTJWLuqHB1B2IKNwc4E5Ax3/YviMc1AEo4L107V7DGidDN+jkFmQ1ev
-	sp+fNcjdWzzIPhsETd1R/wiCpAVsa+vWASeLpRu6FNiWSMuFyDDatj1FkOGizj7H+uA==
-X-Gm-Gg: AZFdTZfFLwDaDKfPXArDAtYy5ItHDdhDSeogs+zXybl84194mMvi553tWAVundyVr1y
-	BtLkO4vfPKOmv9MC7JZXGb5l83ded4kXVf/ix8ArTfaQ/H3Jel5UV90sROppPVQgWwlZVZLACNS
-	p0cXI3pBk1x223ZE4KPvgBqyEucXIiZoldWfae73lgke9JwQAtUU5vxO8yRCbJ3/E5wIoa1OLE7
-	OA2Ui0qlCVcMGYINdZMYh69V+GFNfJXxtq2jYYqBj9i3FsGL7A0J+YaZxIweSHn4IsYKmpdgduJ
-	xNhyuEnDkGxyBi+ZDMUeVktDjvkf3MZSfqYZ1/NYhnCHJ0IUqONE12tZ37X/E+ckiMjzx6GWySi
-	MfXI/RqAyJySTAy6qxLHETzMXsCfhuD54DelgFBQVuPFcLL8LQGYEd2w5/avtCQeZMxxuB339cC
-	ebi6nOX3l4LlcQzR06jHWMXXUnTIPOG0gDF6y3bFCsey5v
-X-Received: by 2002:a05:600c:3e0e:b0:4bc:309d:86a8 with SMTP id 5b1f17b1804b1-4bc34d424e1mr114706915e9.9.1797249846689;
-        Mon, 14 Dec 2026 04:04:06 -0800 (PST)
-X-Received: by 2002:a05:600c:3e0e:b0:4bc:309d:86a8 with SMTP id 5b1f17b1804b1-4bc34d424e1mr114706515e9.9.1797249846305;
-        Mon, 14 Dec 2026 04:04:06 -0800 (PST)
-Received: from [192.168.88.30] (ip231-128-192-82.pool-bba.aruba.it. [82.192.128.231])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4e64c209b4asm9831544f8f.16.2026.12.14.04.04.05
-        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
-        Mon, 14 Dec 2026 04:04:05 -0800 (PST)
-Message-ID: <da3b02cc-ef08-4c7e-a4e6-75bbf002a8b0@redhat.com>
-Date: Mon, 14 Dec 2026 13:04:04 +0100
+	dkim=pass (2048-bit key, unprotected) header.d=pixelcluster.dev header.i=@pixelcluster.dev header.a=rsa-sha256 header.s=ovhmo-selector-1 header.b=wjUTGC9c
+Received: from director6.derp.mail-out.ovh.net (director6.derp.mail-out.ovh.net [79.137.60.226])
+	by mo539.mail-out.ovh.net (Postfix) with ESMTPS id 4jnzPP5tKyz43Jy;
+	Mon, 14 Dec 2026 12:04:25 +0000 (UTC)
+Received: from director6.derp.mail-out.ovh.net (director6.derp.mail-out.ovh.net. [127.0.0.1])
+        by director6.derp.mail-out.ovh.net (inspect_sender_mail_agent) with SMTP
+        for <arunpravin.paneerselvam@amd.com>; Mon, 14 Dec 2026 12:04:25 +0000 (UTC)
+Received: from mta7.priv.ovhmail-u1.ea.mail.ovh.net (unknown [10.110.54.215])
+	by director6.derp.mail-out.ovh.net (Postfix) with ESMTPS id 4jnzPP4r4lz45x0;
+	Mon, 14 Dec 2026 12:04:25 +0000 (UTC)
+Received: from pixelcluster.dev (unknown [10.1.6.0])
+	(Authenticated sender: nat@pixelcluster.dev)
+	by mta7.priv.ovhmail-u1.ea.mail.ovh.net (Postfix) with ESMTPSA id DA16CB82238;
+	Mon, 14 Dec 2026 12:04:24 +0000 (UTC)
+Authentication-Results:garm.ovh; auth=pass (GARM-95G001c73b1e3f-eeeb-4990-91e3-299c3c54a34a,
+                    6F401B2A3A5E10C823EF55039F5B36B10068E647) smtp.auth=nat@pixelcluster.dev
+X-OVh-ClientIp:141.95.41.139
+From: Natalie Vock <nat@pixelcluster.dev>
+To: intel-xe@lists.freedesktop.org, dri-devel@lists.freedesktop.org,
+ Matthew Brost <matthew.brost@intel.com>
+Cc: Carlos Santa <carlos.santa@intel.com>, Ryan Neph <ryanneph@google.com>,
+ Arun Pravin <arunpravin.paneerselvam@amd.com>,
+ Matthew Auld <matthew.auld@intel.com>,
+ Maarten Lankhorst <maarten.lankhorst@linux.intel.com>,
+ Maxime Ripard <mripard@kernel.org>, Thomas Zimmermann <tzimmermann@suse.de>,
+ David Airlie <airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>,
+ linux-kernel@vger.kernel.org,
+ Thomas =?UTF-8?B?SGVsbHN0csO2bQ==?= <thomas.hellstrom@linux.intel.com>,
+ Niranjana Vishwanathapura <niranjana.vishwanathapura@intel.com>
+Subject:
+ Re: [PATCH v8 06/29] drm/ttm/pool: Keep chunks self-aligned when resuming an
+ interrupted restore
+Date: Mon, 14 Dec 2026 13:04:24 +0100
+Message-ID: <8lVuIgB_R5Cuyiv-tp7AJA@pixelcluster.dev>
+In-Reply-To: <20261211065042.961733-7-matthew.brost@intel.com>
+References:
+ <20261211065042.961733-1-matthew.brost@intel.com>
+ <20261211065042.961733-7-matthew.brost@intel.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -112,126 +80,108 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH] net: dsa: qca8k: Fix EEE_CTRL_LPI_EN bit definition
-To: Tomasz Figa <tomasz.figa@gmail.com>, netdev-bot+sashiko@kernel.org
-Cc: netdev@vger.kernel.org, linux-kernel@vger.kernel.org,
- ansuelsmth@gmail.com, andrew@lunn.ch, olteanv@gmail.com,
- davem@davemloft.net, edumazet@kernel.org, kuba@kernel.org
-References: <20261206174843.34371-1-tomasz.figa@gmail.com>
- <179683144895.3148.8337214551887910303@kernel.org>
- <CA+Ln22GxG6gxNxsegcyLwFXXFyzWTaJFqoVDcmnPvuKB3h+JDw@mail.gmail.com>
-Content-Language: en-US
-From: Paolo Abeni <pabeni@redhat.com>
-In-Reply-To: <CA+Ln22GxG6gxNxsegcyLwFXXFyzWTaJFqoVDcmnPvuKB3h+JDw@mail.gmail.com>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 8bit
+Content-Transfer-Encoding: quoted-printable
+Content-Type: text/plain; charset="utf-8"
+x-ovh-tracer-id: 15801160768850846012
+X-VR-SPAMSTATE: OK
+X-VR-SPAMSCORE: -100
+X-VR-SPAMCAUSE: dmFkZTF5Ydvj0BzbZCneoCT8RQ5zamXonlQ1zVdgrTbgWAmm0j/eI4K4oFRzv7u+hUQ58Kz9gNhsRAiD6Ht7vj5N6ixmrTAJ6uiu+sj/JD3Nh/y9c/xJLXDlNadDH2Wm+SBWH67hGTOyK8t+tDdy2DIYpwL32SW4H1WNEKL9W4KmlVBfuaZMQis1vBlivrHLcOydrEXFUhvq3WjFUf+XfPQ0/7V71yoZ2qieHHaDq45gypaZ9MCSIgkd9KsSUankMF9w3QNasytpyf8+wxObA++VJf3900FtdHY18rB0sG1Ui42pAaQmTu41E5NQxqrKKR5tyQSwbBTTsbDrOO2iCbfmKmNTYa2VyefNpmC5cLPGfFLY2gIX+LvWVMxbdVH8broCZDS+kvy1oAaQZn11av0EdWbaIL90RXf3woKLw+C34pFApqVCrgWcRQK1pyU9rwKWQwS9AFg/hD5aJhu9NsR1Wy6jfLiWXUPdBGDZ/5uHBXpkc1wbIqTNpCh5nYFzpapsTRFSKUjhDpK7nznFVHrhDC6Jqt41P71XTQt2gc6/tVfOXHvmMCCrg/SfHnot/LjFrkn8H5ogR9qvXx57s99nGU5VRcobyGW1MCU+w5TblYTuN1kVCrlUjpLz2kc9ON2aVFDTMOm+lrR58OQwmVs4aVVhSEH9sCYSPuEKXFUDrT4MuA
+DKIM-Signature: a=rsa-sha256; bh=m0bp9Te7dnavRNccoc1DDAxjZe1e8Mk9NdJoA47hW8U=;
+ c=relaxed/relaxed; d=pixelcluster.dev; h=From; s=ovhmo-selector-1;
+ t=1797249866; v=1;
+ b=wjUTGC9cU2I3p6ijQ4i6+ZJ8lg+j8gGxtajgr9gv27TUW/YtLjgoz23ypP4LvBpLW8Jw9c+R
+ Uz0Vle14FIqWx/Jqho8qi+WlcceBnL2FB1ftOq4h0d1hnEaGKfGxv9gqKg90DZyAofk5HDqrttN
+ mbXPCm5pGGtGwWYFHLj0xvALUQhfLwHbN3QNiqelCUT/Z3z2HeUXrnctUab0PPQR0dkQm5FR7Do
+ W1qq7BG7IfIK2OhAcxUw03dJMaBsj1hGh4lJRGVS/hxNJ/KI82F7KnFPXeZKU+E4KULlvT4VhFp
+ zNMvfO3OfHiNrJ0DbBr+nRMScDRk2ENNU01qr3I1AiwuQ==
 
-On 12/13/26 07:15, Tomasz Figa wrote:
-> 2026年12月10日(木) 0:50 <netdev-bot+sashiko@kernel.org>:
->>
->> Thank you for your contribution! Sashiko AI review found 2 potential
->> issue(s) to consider.
->>
->> Critical: 0 · High: 0 · Medium: 1 · Low: 1
->>
->> If you believe none of the issues are legitimate, please reply to each
->> issue of Medium severity or higher and explain why the AI is wrong.
->> If any of them are legitimate and you plan to respin, please let patchwork
->> know by including "pw-bot: cr" as a separate line at the end of your reply
->> (one such reply per series is enough).
->>
->> - [Medium] The new macro BIT(2 + (_i) * 2) has no port range limit.
->> - [Low] The patch fixes a long-standing, user-visible bug, but the commit
->>    message has no Fixes: tag and no stable Cc.
->>
->> --
->>
->> net: dsa: qca8k: Fix EEE_CTRL_LPI_EN bit definition
->>
->> This patch turns QCA8K_REG_EEE_CTRL_LPI_EN() from a bit index into a
->> BIT() mask, because qca8k_set_mac_eee() uses the result directly as a
->> mask. It also moves the fixed offset of 2 out of the argument expression
->> to address a checkpatch warning.
->>
->>> diff --git a/drivers/net/dsa/qca/qca8k.h b/drivers/net/dsa/qca/qca8k.h
->>> index 9563388930325..c33871f63cb28 100644
->>> --- a/drivers/net/dsa/qca/qca8k.h
->>> +++ b/drivers/net/dsa/qca/qca8k.h
->>> @@ -174,7 +174,7 @@
->>>
->>>   /* EEE control registers */
->>>   #define QCA8K_REG_EEE_CTRL                           0x100
->>> -#define  QCA8K_REG_EEE_CTRL_LPI_EN(_i)                       ((_i + 1) * 2)
->>> +#define  QCA8K_REG_EEE_CTRL_LPI_EN(_i)                       BIT(2 + (_i) * 2)
->>
->> [Severity: Low]
->> Should this patch have a Fixes: tag and go to net?
->>
->> The old definition has not changed since the driver was first added:
->>
->> Fixes: 6b93fb46480a ("net-next: dsa: add new driver for qca8xxx family")
->>
->> qca8k_set_mac_eee() uses the macro value directly as a mask:
->>
->>          u32 lpi_en = QCA8K_REG_EEE_CTRL_LPI_EN(port);
->>          ...
->>          if (eee->eee_enabled)
->>                  reg |= lpi_en;
->>          else
->>                  reg &= ~lpi_en;
->>
->> With the old macro, port 1 gives 0x4, port 2 gives 0x6, and so on. None
->> of these masks reach the per-port bits BIT(4)..BIT(12). So ethtool
->> --set-eee has never set the real per-port LPI bits on any kernel that has
->> this driver.
->>
->> Without a Fixes: tag, stable trees may not pick up the fix.
-> 
-> Fair enough, happy to resend with a Fixes: tag if needed.
+On Friday, 11 December 2026 07:50 Matthew Brost wrote:
+> __ttm_pool_alloc() fills a tt with a non-increasing order walk starting
+> at MAX_PAGE_ORDER, so every order-k chunk lands at a 2^k-aligned offset
+> in the tt. ttm_pool_restore_and_alloc() however may be interrupted
+> (e.g. -EINTR from ttm_pool_restore_commit()) and later resume
+> __ttm_pool_alloc() at a non-zero offset. The walk then restarts at
+> MAX_PAGE_ORDER, bounded only by the number of remaining pages, and can
+> place a large chunk at an unaligned offset (e.g. an order-9 chunk at
+> offset 256 after an order-8 fallback).
+>=20
+> That is harmless today, but upcoming defragmentation support relies on
+> chunks being self-aligned to borrow whole chunks from an old tt at the
+> same offset. Cap the starting order by the alignment of the offset being
+> resumed at, which keeps the invariant at negligible cost: at worst an
+> interrupted restore misses a single larger order.
+>=20
+> Cc: Carlos Santa <carlos.santa@intel.com>
+> Cc: Ryan Neph <ryanneph@google.com>
+> Cc: Natalie Vock <nat@pixelcluster.dev>
+> Cc: Arun Pravin <arunpravin.paneerselvam@amd.com>
+> Cc: Matthew Auld <matthew.auld@intel.com>
+> Cc: Maarten Lankhorst <maarten.lankhorst@linux.intel.com>
+> Cc: Maxime Ripard <mripard@kernel.org>
+> Cc: Thomas Zimmermann <tzimmermann@suse.de>
+> Cc: David Airlie <airlied@gmail.com>
+> Cc: Simona Vetter <simona@ffwll.ch>
+> Cc: dri-devel@lists.freedesktop.org
+> Cc: linux-kernel@vger.kernel.org
+> Cc: Thomas Hellstr=C3=B6m <thomas.hellstrom@linux.intel.com>
+> Signed-off-by: Matthew Brost <matthew.brost@intel.com>
+> Reviewed-by: Niranjana Vishwanathapura <niranjana.vishwanathapura@intel.c=
+om>
+> ---
+>  drivers/gpu/drm/ttm/ttm_pool.c | 14 +++++++++++++-
+>  1 file changed, 13 insertions(+), 1 deletion(-)
+>=20
+> diff --git a/drivers/gpu/drm/ttm/ttm_pool.c b/drivers/gpu/drm/ttm/ttm_poo=
+l.c
+> index 1b5bea248bc6..e12ec266c289 100644
+> --- a/drivers/gpu/drm/ttm/ttm_pool.c
+> +++ b/drivers/gpu/drm/ttm/ttm_pool.c
+> @@ -964,6 +964,8 @@ static int __ttm_pool_alloc(struct ttm_pool *pool, st=
+ruct ttm_tt *tt,
+>  		.page_caching =3D tt->caching,
+>  		.allow_pools =3D true,
+>  	};
+> +	pgoff_t off =3D tt->num_pages - alloc->remaining_pages;
+> +	unsigned int start_order =3D MAX_PAGE_ORDER;
+>  	gfp_t gfp_flags =3D GFP_USER;
+>  	pgoff_t caching_divide;
+>  	struct page *p;
+> @@ -985,7 +987,17 @@ static int __ttm_pool_alloc(struct ttm_pool *pool, s=
+truct ttm_tt *tt,
+> =20
+>  	it.gfp_flags =3D gfp_flags;
+> =20
+> -	for (it.order =3D ttm_pool_alloc_find_order(MAX_PAGE_ORDER, alloc);
+> +	/*
+> +	 * Keep chunks self-aligned (an order-k chunk at a 2^k-aligned offset):
+> +	 * the order walk below is non-increasing, so that holds as long as it
+> +	 * starts at an order @off is aligned to. @off is only non-zero when
+> +	 * resuming an interrupted restore, which would otherwise restart at
+> +	 * MAX_PAGE_ORDER and could place a large chunk at an unaligned offset.
+> +	 */
 
-Since this was broken from day-1, the patch basically enables a feature and
-is IMHO net-next material. Tag not needed.
+This somewhat of a more general comment and applies to more of the
+series, but the comments in a lot of places are fairly wordy but end up
+mostly just re-explaining what the code does (I'm assuming you used
+LLMs for a lot of this series?).
 
->>
->> [Severity: Medium]
->> What happens with this macro for port 0 and port 6?
->>
->> The macro has no range limit. Port 0 maps to BIT(2) of QCA8K_REG_EEE_CTRL
->> and port 6 maps to BIT(14). Ports 0 and 6 are MAC-only CPU/SerDes ports
->> with no internal PHY.
->>
->> The vendor layout appears to define per-PHY-port LPI bits only for ports
->> 1-5 (bits 4, 6, 8, 10 and 12). Nothing in the tree documents BIT(2) or
->> BIT(14) as LPI enables.
->>
->> These ports can reach this path. qca8k_switch_ops sets:
->>
->>          .support_eee            = dsa_supports_eee,
->>          .set_mac_eee            = qca8k_set_mac_eee,
->>
->> dsa_supports_eee() returns true for every port. qca8k_phylink_mac_ops
->> does not implement mac_enable_tx_lpi, so the only thing
->> dsa_user_set_eee() checks before calling set_mac_eee is whether the port
->> has a phydev:
->>
->> net/dsa/user.c:dsa_user_set_eee() {
->>          ...
->>          if (!phylink_mac_implements_lpi(ds->phylink_mac_ops)) {
->>                  /* Port's PHY and MAC both need to be EEE capable */
->>                  if (!dev->phydev)
->>                          return -ENODEV;
->>                  ...
->>                  ret = ds->ops->set_mac_eee(ds, dp->index, e);
->>          ...
->> }
->>
->> Take a user port on port 6 (or port 0) that has an external SGMII/RGMII
-> 
-> Given that those are CPU ports, is that even possible?
-> 
-> In any case, I think that should be a separate patch adding a bound
-> check to qca8k_set_mac_eee(), if really necessary.
-I agree that should be a separate patch.
+=46or example, this comment here could simply be replaced with
+/* Defragmentation relies on page offsets being aligned to their size */
+and convey more useful information (the reason why placing chunks at an
+unaligned offset matters in the first place wasn't mentioned in the
+original comment at all!)
 
-/P
+Natalie
+
+> +	if (off)
+> +		start_order =3D min_t(unsigned int, start_order, __ffs(off));
+> +
+> +	for (it.order =3D ttm_pool_alloc_find_order(start_order, alloc);
+>  	     alloc->remaining_pages;
+>  	     it.order =3D ttm_pool_alloc_find_order(it.order, alloc)) {
+>  		/* Acquire a page (pool / system) for this order. */
+>=20
+
+
+
+
