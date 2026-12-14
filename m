@@ -1,59 +1,59 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797255124;
-	b=UpJtMFIuWdbO5aCYAca/dUizjbNDtjeSn/PuTHbvX34QD4IoEU5gshg5gvDkorTa4hzp
-	 jbtih+Vk2dxqaw2mnvwR1g+h2/R7BYYY7y31fbYU8f1DDfgSYy9NZVM8X9PVIQC8LAvvH
-	 1WgM+BxzUtKgSo/6iXnVShI7eyt49XvXYiNvq0yxtHszfHVVWBpwr0JT0XTd8cZXogYs7
-	 xLm+S5o7UVzHVgNHYYgzTN7/tal/AyL6fdBZeR0NZZD1EJulPOTgvIJKIm4Y9PhtJZn+V
-	 YlyK8+TKLIuo4gQpOk1lZ3L6KrIBlO8CTwygwFJeQIoM86/8MlGqSR6jQ6M1m2xPiig==
+	t=1797255131;
+	b=MVOxzFGGKlJFnayamLHzc3Ra7gELMI8G/GLQsFW6w8Pfb5Sf2r/miw8alHe+6agAoQXC
+	 BpcYwSbGTtZ0jp3fNDD6AjPjZvDcGG/5WSk166FhWkIjijDCS4gNbjhZ9woHL/vCHcNuW
+	 EENG/bLgaOsbsj5hNvaZ7PzIlktaa0+ZcZs6/ipMbqyJ8YIZoFO7UA1P/WQzgqTqS3v6A
+	 Fmb9TQAh+OcOdlZjfd9/S2/FvJ8aqvZEY6RJHL1gHHmotj+9DQwzZXxTjytUm4Z7M9g+y
+	 EDYolpe0SIx8K2/58Iemss/dx7Elk2TnXuYZkJvRXNmU5K/hexyiXRny4aVO3TY/q3Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797255124;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797255131;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:
 	 In-Reply-To:References:Auto-Submitted:Content-Type:
 	 Content-Transfer-Encoding:MIME-Version;
-	bh=sS9FIrfW22SIhehTvpH3rdvmtslwIeEYozBr0OvaZe8=;
-	b=KoS0n3pgXI1tIezqnnCsXrllUumBLdiKvOtCJK20qje6WolSTxyg92IrbxtpAExLEsrm
-	 TKlZhgt4i9NSa/ohn3qaPYuPvhPK/bENX1SqNxLJ70xw3QZZFcQUcFjfILmFQtve5x/Kx
-	 U1oqR6bsHGENuqRpBZQHK033xP+JF/Z0i3AGwI13UNkXKa3FpK1kHSjzb4wSyDmAnuqxD
-	 B/fWfMJ/H3ObQSNAwhLmQk5iSa9K4yxrXtYhX9T0d55mC/6jjsBzMagTbZ3OOzCGIbMkJ
-	 FJ7yxpHpXk+L+59EP7GUt1q/T9ycnCsTwr+EcJ6YeEqz93SE7SDDRiqlsG9DlGbCMXg==
+	bh=Uwqp7Bz8a5D3/B2xkBHbhP2Bh4hQYQFs0RxyAqY1Gn8=;
+	b=BrxcBfGMcK55BtWokeZXH5oFie9U6G9C76dZOIq3G6laiNEYU2mH3XrrFMi3IJO86bXu
+	 itTyFz7Zov5tW9lDRYtPJT0OSAYXE4chOHNgpUPy7t8qvTQpo8ngTucNy6cXeHoJUYUa3
+	 8Db+iC/Dq0A66w33urTAKcXKB1ILg0TZjGk1luF6/CG/bxz0DPCFV8om2mHFHiHytV6B9
+	 KNhJPPyXGIv9xs6o30PdKEnt5xW1lnNLoaBGn/+pRQu+40fWQ2UQDzUKkNEGv60br7kxz
+	 pfE8X1xGxCg7YSK6kN5jllbbOxH9jaLnzATYZGgeNRGPJhmv7IouYuLIicYaw9dgoPw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=k98eIzEm;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=mvzP4ogr;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 55383606A33B;
-	Mon, 14 Dec 2026 13:32:04 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DF46B606A31D;
+	Mon, 14 Dec 2026 13:32:11 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=k98eIzEm
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 59BC51F01564;
-	Mon, 14 Dec 2026 13:32:03 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=mvzP4ogr
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id DA5221F01568;
+	Mon, 14 Dec 2026 13:32:10 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797255124;
-	bh=sS9FIrfW22SIhehTvpH3rdvmtslwIeEYozBr0OvaZe8=;
+	s=k20260515; t=1797255131;
+	bh=Uwqp7Bz8a5D3/B2xkBHbhP2Bh4hQYQFs0RxyAqY1Gn8=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=k98eIzEmuRJkwpHjZ7AyOTlVnjYAlXSuQB9LsKdfqyoVCX4iiMbNCQdtN24NxcjsD
-	 4ke+2wF/W7G1xRLow0k9en9VlmImBhl+2GN6b3k4kaqWJtIlG9jtfyO4pMntM4e1Js
-	 dUkWihh6U+hfYEcBJaJJFwZBsLRy8e/N0NJRGqILXUECk4NaZrBqbbiJXc21oCcTbD
-	 np2SvTHioQSy8l6cHyuSbIRRE5x2Vrr8JV3hwbFHDVmtTpyXObg8s7utXaAKWVV8Vj
-	 z6PISg3Phf+0FXBlf03vqtdeZ0USwYhVaJ7s9H3aI2JFXeD2zX3vt8aZVrRfQdBIzU
-	 3ArlvioOhSX9g==
+	b=mvzP4ogrRU2jCzx8bARvjTyp87VoGL5qGClREGF9V0vr2MDk4UGrTm05YnUAy87Px
+	 DLHRpQJhBRRpDRJXVakbPNpmFkfXENP5/TEglCRfJ6t+CLmoMNxoqgNtJw23ueNWav
+	 tzPqtNvmVRb91r7y/Y64QdHj0g5wXvTSShJQuP/1pAStEdo+Qc1EEbhonYJrXE5Llm
+	 nTHv1UjsDQU6PPNAUvdjy3z7OjRQL5nEWoDq59oHqmczmKc/oivDbhXnUZK0MXoInu
+	 eMglFCPaiqRS6cUDrrUHFmqTovM49XM3MJK3w5ntrNZ3RnvXtqNaFT8Ho1O+1XTZJS
+	 YJ1YdDvzDbe2w==
 From: netdev-bot+sinfo@kernel.org
 To: Ziheng Wei <zihengw03@163.com>
-Cc: Tony Nguyen <anthony.l.nguyen@intel.com>,
- Przemek Kitszel <przemyslaw.kitszel@intel.com>,
+Cc: Raju Rangoju <Raju.Rangoju@amd.com>,
+ Prashanth Kumar K R <PrashanthKumar.K.R@amd.com>,
  Andrew Lunn <andrew+netdev@lunn.ch>, "David S. Miller" <davem@davemloft.net>,
  Eric Dumazet <edumazet@kernel.org>, Jakub Kicinski <kuba@kernel.org>,
- Paolo Abeni <pabeni@redhat.com>, intel-wired-lan@lists.osuosl.org,
- netdev@vger.kernel.org, linux-kernel@vger.kernel.org
-Subject: Re: [PATCH net] e1000e: clear buffer_info on ring setup failure and
- guard ring free
-Date: Mon, 14 Dec 2026 13:32:02 +0000
-Message-ID: <179725512287.3294.656355044144112895@kernel.org>
-In-Reply-To: <20261214132621.227871-1-zihengw03@163.com>
-References: <20261214132621.227871-1-zihengw03@163.com>
+ Paolo Abeni <pabeni@redhat.com>, netdev@vger.kernel.org,
+ linux-kernel@vger.kernel.org
+Subject: 
+ Re: [PATCH net v2] net: amd-xgbe: clear skb after freeing on RX error path
+Date: Mon, 14 Dec 2026 13:32:10 +0000
+Message-ID: <179725513041.3294.3828997969619151689@kernel.org>
+In-Reply-To: <20261214132926.228160-1-zihengw03@163.com>
+References: <20261214132926.228160-1-zihengw03@163.com>
 Auto-Submitted: auto-generated
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
@@ -72,9 +72,9 @@ Hi!
 This is an automated message. This series looks like a fix, but its
 commit messages seem to be missing some information:
 
- - How the issue was discovered, e.g. hit in production, hit during
-   development, syzbot report, manual code inspection, LLM or static
-   analysis tool scan.
+ - What hardware the change was tested on. For driver fixes please
+   mention the device (and if relevant firmware version) used for
+   testing, or say that the change was not tested on real hardware.
 
 Please do not repost the series just to address the above. Instead,
 reply to this email with the missing information, so that reviewers
