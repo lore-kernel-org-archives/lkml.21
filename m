@@ -1,78 +1,78 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
 	t=1797209398;
-	b=VMDJMwa8rX0ThI7Mr7lQ5/DEaIy/UwkxkPO1iGLWUvplhxEtkIoQ9Uam/6Z3LpSTHSOS
-	 +bUqy5dxRVNQnRCPaUleNw61F1R+B1aMWipi+8DFZ1+SaKZatkkn0L6yJ8BAr13Gz9HOY
-	 O75tprvwXnQg1k4Vmn5P5ee9ZmlmMVECYl1fojC4VkgKqbw7fIEWclD/2qUrKOBnegbuk
-	 xzgz1S3sDYcGSweAeJh3/G6tHQR6PiPGmUcZmYTeyD5AldjiL+HG0obqjy7OepyaE3REH
-	 gVJG4DenQexhByPcKl/jTDNNSTB0tQP6QhvjrwuVWGrqDaDDHbkFkhZhe3mvk2iyZ2g==
+	b=tZqKM3zPxoYP76QOW8B7I5jzy8F8d8ax10dS173/5Y075RkIjKaaLjFjPYqQujZMZsPq
+	 MEKTwe5MwHrBljL+lv6KBSG8LiGrRvoKy9mDXIfXChjKD6/Gf9MU+Gz20qxoJS1JdgxpP
+	 BvWQtzmN1m1dFLaPYww4t8kVYrxJpQfqQA9od6ej1fLDFSlESuIw2dWFq3Hl97xsW+C6b
+	 pMi/WUIiQmRlaQiTYgAjyO2qN/3jEOB4N7oVEa5eHPSF673+0kquEmHoQBdrI6YThiJ7q
+	 rHqmC/vLRwTZlRUawi8AF63nHI64BlRowJ1seVRENTgAdv3ERyFQfT9DV6FWALhj5aQ==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
 	a=rsa-sha256; c=relaxed/relaxed; t=1797209398;
 	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
 	 Content-Type:Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
 	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
 	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=lYnaCI4SP4KNhUzlKIzSQ9dPAVbSAFHTVOj24VQJbfY=;
-	b=ll5VPlsKYz5p7/x/aBdycUc8sHOdLbznXt4YEKyQ++IVgaH90LsPVoFYJ6tXgxuYW2u8
-	 XQMB2OzKShK6+uw/dreJCK7LSe7sP8ESbBSzXVDgM/pO+BnmOTghTkCQHAdwH9e+/ujiL
-	 1ySKnVqX133POlyiaG7e13PgQyCZ23lT+WwUY90MiL7LmcNPVvjyaS4WlfgJuhlq1FoTk
-	 +4OotVtKvTWO/f0dj1A17RqI6BCq2Jwtk+fAlFI1AENsf6R8V9oI65mP6U31YdI1Jp1P0
-	 t/aL3Cl0K7YO3ROUTMeP1d4CYdMhLF7MXxrkp1bpHAfTD1iWNKbRHVnUpfMzOyMNkbQ==
+	bh=3+a1OU3l9DdF+o2R07wQbq7elrdiYVfb5BGGy6N1v2k=;
+	b=k1FkbQiAJq+7ufCrd4m+YuYz7mv9i3ATC9rHRJTFW5P7XDkQEuO6MKDthkRJadSuIdkA
+	 NRi7CG9EO7Bpcp9eFRbU+PizQGyzRHnynB5O28UMByGNfKK0w7Ezpol8xMUm3WazH3k2S
+	 Xgcewr3AXjl7KA59A4YyuqwWWWebAR2JU5hAZKnzV/LSigyx5pHovljRUHVL+NB7bscUj
+	 5tQqE/TLw2I51NwQQG9zZmyMKdJoPo95VzJb5jLlSDECrXTrVDug9BrVKVDiiDkV7jTyZ
+	 bCgciwicP3fBGDUKfD/lxRJpzQ2n8FY10gSizsMiVXOe8JzojnytEu03Ntvl3bfXw4A==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=IbaCfjho;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ReIbUXPA;
 	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 46823606A32E
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C355A606A691
 	for <linux-kernel@vger.kernel.org>; Mon, 14 Dec 2026 00:49:58 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=IbaCfjho
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ReIbUXPA
 Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
 ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
 	t=1797209398;
-	b=VYGCNbVc9c+qwYNYulcKL57bhn/weudDu7nkxhKg/e1AAmHr5f0u5++v1hSfn/No7Suf
-	 8tev+nNhtx6d6YwhMLfyuBkCe0EGDSZzka01PDQ71wyZoT5a0fMoCIYnQZF5oFdmXZ5TT
-	 f1C1owd0VstxvvztST3Nia/WGcU5Os3x9pzAtf88Ns8iEBiB735CFxi3+7B7sZGrHq/Eo
-	 di4WK5NWnBdh+Tw7FNkvVGp7GBJ0wFP7FaaTCEEXTf8q3UyvLH3X2E0RFuNFDVG+7Gns5
-	 3smvArU6JXkh1MG+rVu4g320CwOTkbifWEuCxPdIpRVYuNid7U1dh0kFozWyeAOH7qg==
+	b=SUiipi9ldUnUeythoHnk9vvIVC5zJdZVFM4tm0HRrycRLIzd/41oNPqTml6kAdcUiOiN
+	 JPNxuYHmEOY4sFF8SBeDHehcXrkRAV+YILMZafqSxpvn014fep5qD9+7N9UT09MZdYuMB
+	 GaBN6U92CpzKcD7Nf4xc4dTvqH9FGC30cYBfTw0rbghTvkMaAEyDnJMX9q9jEiGsUC48E
+	 dZPndHrqRSXDIku08OXcKHee+lObChkDlVAYeJ5YdYpiiW5EV2S811fNO5+/bShrarVQd
+	 gtXNQ5SM+4RJYbP9lRi0IIRXfuhMCUkdo97XED2tm6NDXWmImM7Blj9NP3E7a7h7nnw==
 ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
 	c=relaxed/relaxed; t=1797209398;
 	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
 	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
 	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
 	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=lYnaCI4SP4KNhUzlKIzSQ9dPAVbSAFHTVOj24VQJbfY=;
-	b=3XncNSHbZigFIJ7geh5+EUL6f9hb9P6TQXcry56yi3mmyPpGTo4hw9prcE+J972owvpH
-	 dXzrOqNaeAG3JuHGiRrEwxuphmU3+wx2FGAZQXdgONPmXhREaI/1yLhNffAFuy1FVaL8U
-	 72MJP1ff37I4pdzKOydIG9L23c5+o6NQ3E2GByheipyMIGaeqS8cvU7tt4dnS572yhsvc
-	 L5jZKJ1BlEjfHqNmCAEaahr72ILrvmv69F1xEISxfol1nmgqWo+g1PrXLRjPaJpp6Zwc7
-	 lBep76FQfrL6Jxur/3RIAicOW8ZznLTLXRw3IvY2beKHNn81MYukR1aCbGbRz5X9mPQ==
+	bh=3+a1OU3l9DdF+o2R07wQbq7elrdiYVfb5BGGy6N1v2k=;
+	b=o70C2SD091KvxrLZT3wIYyzPx0nd5AfYDGw8rjUdXRma1Q7puy/LllCrsBRfY1OwA+vs
+	 FHV7A9QQtRw9oQzYuri11ZOXjYj7Kzpbi5eKd7Qzp0kuFKdVh1B1WqYWHbkoNn14iJwp1
+	 ms5YIv4XD0bKdpFs+JoQyWFfqpt9JKolkeDRkoIDwKHoLJ4ZPEk/a/V1GjtQbtrCS5+Y5
+	 /zpoGTfvtbK/sgCWDx8NV3qTGzTTP7HtK1WIgM0Dlk6DUAcqOr9RIXqzkuSa9i3CAD5/5
+	 weThGA2GjW+b//GszAyc2DMmJ2xOmKURHvKhkg/XNv+/LrYbhCsetAk2Ygkv3FM0FJQ==
 ARC-Authentication-Results: i=1; smtp.kernel.org; 
 	arc=none smtp.remote-ip=100.80.115.77
 Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id EF2481F01568;
+	by smtp.kernel.org (Postfix) with ESMTPS id CE2EF1F00936;
 	Mon, 14 Dec 2026 00:49:56 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
 	s=k20260515; t=1797209398;
-	bh=lYnaCI4SP4KNhUzlKIzSQ9dPAVbSAFHTVOj24VQJbfY=;
+	bh=3+a1OU3l9DdF+o2R07wQbq7elrdiYVfb5BGGy6N1v2k=;
 	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
-	b=IbaCfjho2cm5OeqJzOkrSHHq+yyBWz7JZHy38n4z4Go4Pl3WYuXQcgiY+u9I+MqgN
-	 2MvAO30hYC1qQeI/IPHsTmHsIz7E39pJK+oBrB8Q7ghMVvL8Qh9GywVZF4CK5urQv5
-	 BqyKxv9OPr7cYAX4jCoBA4zd9zvBN7AXLt0kQ8RZB9xBtcFArnEQT0VLBWGAsk9A5n
-	 54gf8biYIoqjX1MQ52pb/hYr2NLNDDujbQN1Rta9UnibMrE2AL7jnUSV8gLapmKPRk
-	 Wh1IDvyuHpo3dcNmNzA9obVytYd5RWnMq9Ml2A+dRHfgTKdLYT76ThZy6XVVr4Iery
-	 ACHYue4Vg0++w==
+	b=ReIbUXPAEIvoBDIaZkvpRkmKB/tdzclTupmdMCX+C8cPCRj3LIraogm29Ecjdktob
+	 arLS/dCq9tpI5XKitM+2auGsfcsykwvoo5MusoBHCcIxnStX13TXrcE0WZNt4Bu4fM
+	 jCne+kdspy02Mz7nQ93UwPaoog35+grpFcv/FZuwYpp1oiCjXCDjYhC43PDpVMpfuW
+	 Tv4fXKNXI54vqnp+fAI8Ir4duJleiYOxlu2uGdM8Kgl5bbWlnrcL3ZY+qXePzdjDBt
+	 nrxi40CG/70IhhHhLwiJojlZl3gvy9VVLJ/sOAIXBrAuQafKkNm/eEd5JHTiT9YMN9
+	 koNZOWKfMMcaA==
 Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id 7D2E053807;
+	by lkml.kernel.org (Postfix) with ESMTP id 4AAD753803;
 	Mon, 14 Dec 2026 00:49:56 +0000 (UTC)
 From: Yong Zhang via B4 Relay <devnull+zy349931.163.com@kernel.org>
-Date: Mon, 14 Dec 2026 08:49:57 +0800
-Subject: [PATCH v7 6/6] arm64: dts: qcom: reparent the DSI link clocks at
+Date: Mon, 14 Dec 2026 08:49:56 +0800
+Subject: [PATCH v7 5/6] drm/msm/dsi: reparent the DISPCC link clocks at
  runtime
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
@@ -84,17 +84,17 @@ List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261214-rcg-v7-v7-6-b9e0a38adbf9@163.com>
+Message-Id: <20261214-rcg-v7-v7-5-b9e0a38adbf9@163.com>
 References: <20261214-rcg-v7-v7-0-b9e0a38adbf9@163.com>
 In-Reply-To: <20261214-rcg-v7-v7-0-b9e0a38adbf9@163.com>
 To: konradybcio@kernel.org
 Cc: Yong Zhang <zy349931@163.com>, linux-kernel@vger.kernel.org
 X-Mailer: b4 0.14.3
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1797209393; l=9036;
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1797209393; l=7986;
  i=zy349931@163.com; s=20261214; h=from:subject:message-id;
- bh=LYPWWKbn2mFxx8UUI55J6FVYh6DQCMDDjYCXZXkta5M=;
- b=dqlLsUJHVVHD1dAj8iKFnhL0kR1TLHZj9n1ur/4hNvXiH455YWtrcflalbFPW31DQ1Zs5FF2F
- rX7nszxyXqLD6ElgyQy1q3RweMyRow5GySuoO1PAHNLri/7gCoEBlIf
+ bh=VeXhBOUlxko/QX75zQHUHcItm8Hs8qDS5CWyMzgniBE=;
+ b=GMV8HYjdqcFMysdCkzUbH9mEdkMW2rvfZoF7iaGMaY33UDEKI/lTjN4k5uOWgTtSpebuLjnqJ
+ qMFgDk+2ZV7CHGjOTCoeta1VCJ6pecGl5+wDzL91PH3AjEB0inJ91CO
 X-Developer-Key: i=zy349931@163.com; a=ed25519;
  pk=hK76ZUNMQCDoS1asHLzFDYD4z4nK3TOXKcb30dSPTVI=
 X-Endpoint-Received: by B4 Relay for zy349931@163.com/20261214 with
@@ -105,253 +105,204 @@ Content-Transfer-Encoding: 7bit
 
 From: Yong Zhang <zy349931@163.com>
 
-The DISPCC byte and pixel RCGs are reparented at runtime now, after the
-DSI PHY PLLs have been enabled, because the mux update cannot complete
-while the PLLs are off.  Drop the assigned-clock-parents from the DSI
-nodes of sm8550, sm8650 and sar2130p and pass the PHY PLL clocks and the
-RCG clocks to the DSI host instead.
+The DISPCC byte and pixel RCGs can only be reparented to the DSI PHY
+PLLs while the PLLs are running, and the PLLs are held in reset until
+they are prepared.  The device tree assigns the parents at probe time,
+when the PHY is still off, so the mux update cannot complete and the RCG
+keeps its previous parent.  Rate changes then fail with:
 
-The bonded dual-DSI board that pointed the slave's link clocks at the
-master PHY (sm8650-ayaneo-pocket-s2) provides the master PHY PLL clocks
-for its slave host now, which the DSI driver picks up through the
-per-host clocks.
+  disp_cc_mdss_pclk0_clk_src: rcg didn't update its configuration.
+  disp_cc_mdss_byte0_clk_src: rcg didn't update its configuration.
 
-The new device trees need a kernel with the runtime reparenting: an older
-kernel ignores the additional clocks and, without the
-assigned-clock-parents, leaves the RCGs on their reset parent.  The DTB
-and the kernel are built and shipped together.
+Move the reparenting to dsi_link_clk_set_rate_6g().  The RCGs are marked
+with CLK_OPS_PARENT_ENABLE, so the clock framework enables the PLL around
+the mux update and around the later rate changes, after programming the
+PLL itself.  The clocks are fetched optionally, so platforms that still
+use assigned-clock-parents are not affected; the v2.9 and v2.10 hosts
+check that all four clocks are present.
 
-Tested on the Xiaomi Pad 6S Pro (sm8550): the display and its clocks
-work as before.
+A bonded DSI slave is clocked by the PLLs of the clock master.  Its
+device tree points the PLL clocks at the master PHY, so no cross-host
+pointer is needed.
+
+Tested on the Xiaomi Pad 6S Pro (sm8550), which uses bonded DSI: the
+display comes up, the RCG update messages are gone and no PLL lock
+failure is logged.
 
 Signed-off-by: Yong Zhang <zy349931@163.com>
 ---
- arch/arm64/boot/dts/qcom/sar2130p.dtsi             | 32 ++++++++++++++--------
- arch/arm64/boot/dts/qcom/sm8550.dtsi               | 32 ++++++++++++++--------
- .../boot/dts/qcom/sm8650-ayaneo-pocket-s2.dts      | 15 ++++++++--
- arch/arm64/boot/dts/qcom/sm8650.dtsi               | 32 ++++++++++++++--------
- 4 files changed, 73 insertions(+), 38 deletions(-)
+ drivers/gpu/drm/msm/dsi/dsi.h      |   1 -
+ drivers/gpu/drm/msm/dsi/dsi_cfg.c  |   2 +-
+ drivers/gpu/drm/msm/dsi/dsi_host.c | 101 +++++++++++++++++++++++--------------
+ 3 files changed, 63 insertions(+), 41 deletions(-)
 
-diff --git a/arch/arm64/boot/dts/qcom/sar2130p.dtsi b/arch/arm64/boot/dts/qcom/sar2130p.dtsi
-index cc4077005..60f99ae21 100644
---- a/arch/arm64/boot/dts/qcom/sar2130p.dtsi
-+++ b/arch/arm64/boot/dts/qcom/sar2130p.dtsi
-@@ -2228,20 +2228,24 @@ mdss_dsi0: dsi@ae94000 {
- 					 <&dispcc DISP_CC_MDSS_PCLK0_CLK>,
- 					 <&dispcc DISP_CC_MDSS_ESC0_CLK>,
- 					 <&dispcc DISP_CC_MDSS_AHB_CLK>,
--					 <&gcc GCC_DISP_HF_AXI_CLK>;
-+					 <&gcc GCC_DISP_HF_AXI_CLK>,
-+					 <&mdss_dsi0_phy DSI_PIXEL_PLL_CLK>,
-+					 <&mdss_dsi0_phy DSI_BYTE_PLL_CLK>,
-+					 <&dispcc DISP_CC_MDSS_BYTE0_CLK_SRC>,
-+					 <&dispcc DISP_CC_MDSS_PCLK0_CLK_SRC>;
- 				clock-names = "byte",
- 					      "byte_intf",
- 					      "pixel",
- 					      "core",
- 					      "iface",
--					      "bus";
-+					      "bus",
-+					      "dsi_pll_pixel",
-+					      "dsi_pll_byte",
-+					      "byte_src",
-+					      "pixel_src";
+diff --git a/drivers/gpu/drm/msm/dsi/dsi.h b/drivers/gpu/drm/msm/dsi/dsi.h
+index 93c028a12..abf917453 100644
+--- a/drivers/gpu/drm/msm/dsi/dsi.h
++++ b/drivers/gpu/drm/msm/dsi/dsi.h
+@@ -98,7 +98,6 @@ int msm_dsi_host_init(struct msm_dsi *msm_dsi);
+ int msm_dsi_runtime_suspend(struct device *dev);
+ int msm_dsi_runtime_resume(struct device *dev);
+ int dsi_link_clk_set_rate_6g(struct msm_dsi_host *msm_host);
+-int dsi_link_clk_set_rate_6g_v2_9(struct msm_dsi_host *msm_host);
+ int dsi_link_clk_set_rate_v2(struct msm_dsi_host *msm_host);
+ int dsi_link_clk_enable_6g(struct msm_dsi_host *msm_host);
+ int dsi_link_clk_enable_v2(struct msm_dsi_host *msm_host);
+diff --git a/drivers/gpu/drm/msm/dsi/dsi_cfg.c b/drivers/gpu/drm/msm/dsi/dsi_cfg.c
+index da3fe6824..ef4250713 100644
+--- a/drivers/gpu/drm/msm/dsi/dsi_cfg.c
++++ b/drivers/gpu/drm/msm/dsi/dsi_cfg.c
+@@ -285,7 +285,7 @@ static const struct msm_dsi_host_cfg_ops msm_dsi_6g_v2_host_ops = {
+ };
  
- 				power-domains = <&rpmhpd RPMHPD_MMCX>;
+ static const struct msm_dsi_host_cfg_ops msm_dsi_6g_v2_9_host_ops = {
+-	.link_clk_set_rate = dsi_link_clk_set_rate_6g_v2_9,
++	.link_clk_set_rate = dsi_link_clk_set_rate_6g,
+ 	.link_clk_enable = dsi_link_clk_enable_6g,
+ 	.link_clk_disable = dsi_link_clk_disable_6g,
+ 	.clk_init_ver = dsi_clk_init_6g_v2_9,
+diff --git a/drivers/gpu/drm/msm/dsi/dsi_host.c b/drivers/gpu/drm/msm/dsi/dsi_host.c
+index 78f0fd259..65585fde6 100644
+--- a/drivers/gpu/drm/msm/dsi/dsi_host.c
++++ b/drivers/gpu/drm/msm/dsi/dsi_host.c
+@@ -267,6 +267,7 @@ int dsi_clk_init_v2(struct msm_dsi_host *msm_host)
+ int dsi_clk_init_6g_v2(struct msm_dsi_host *msm_host)
+ {
+ 	struct platform_device *pdev = msm_host->pdev;
++	struct device *dev = &pdev->dev;
+ 	int ret = 0;
  
--				assigned-clocks = <&dispcc DISP_CC_MDSS_BYTE0_CLK_SRC>,
--						  <&dispcc DISP_CC_MDSS_PCLK0_CLK_SRC>;
--				assigned-clock-parents = <&mdss_dsi0_phy DSI_BYTE_PLL_CLK>,
--							 <&mdss_dsi0_phy DSI_PIXEL_PLL_CLK>;
+ 	msm_host->byte_intf_clk = msm_clk_get(pdev, "byte_intf");
+@@ -274,8 +275,35 @@ int dsi_clk_init_6g_v2(struct msm_dsi_host *msm_host)
+ 		ret = PTR_ERR(msm_host->byte_intf_clk);
+ 		pr_err("%s: can't find byte_intf clock. ret=%d\n",
+ 			__func__, ret);
++		return ret;
+ 	}
  
- 				operating-points-v2 = <&mdss_dsi_opp_table>;
- 
-@@ -2324,20 +2328,24 @@ mdss_dsi1: dsi@ae96000 {
- 					 <&dispcc DISP_CC_MDSS_PCLK1_CLK>,
- 					 <&dispcc DISP_CC_MDSS_ESC1_CLK>,
- 					 <&dispcc DISP_CC_MDSS_AHB_CLK>,
--					 <&gcc GCC_DISP_HF_AXI_CLK>;
-+					 <&gcc GCC_DISP_HF_AXI_CLK>,
-+					 <&mdss_dsi1_phy DSI_PIXEL_PLL_CLK>,
-+					 <&mdss_dsi1_phy DSI_BYTE_PLL_CLK>,
-+					 <&dispcc DISP_CC_MDSS_BYTE1_CLK_SRC>,
-+					 <&dispcc DISP_CC_MDSS_PCLK1_CLK_SRC>;
- 				clock-names = "byte",
- 					      "byte_intf",
- 					      "pixel",
- 					      "core",
- 					      "iface",
--					      "bus";
-+					      "bus",
-+					      "dsi_pll_pixel",
-+					      "dsi_pll_byte",
-+					      "byte_src",
-+					      "pixel_src";
- 
- 				power-domains = <&rpmhpd RPMHPD_MMCX>;
- 
--				assigned-clocks = <&dispcc DISP_CC_MDSS_BYTE1_CLK_SRC>,
--						  <&dispcc DISP_CC_MDSS_PCLK1_CLK_SRC>;
--				assigned-clock-parents = <&mdss_dsi1_phy DSI_BYTE_PLL_CLK>,
--							 <&mdss_dsi1_phy DSI_PIXEL_PLL_CLK>;
- 
- 				operating-points-v2 = <&mdss_dsi_opp_table>;
- 
-diff --git a/arch/arm64/boot/dts/qcom/sm8550.dtsi b/arch/arm64/boot/dts/qcom/sm8550.dtsi
-index 03f6d40ed..0b4d3abd6 100644
---- a/arch/arm64/boot/dts/qcom/sm8550.dtsi
-+++ b/arch/arm64/boot/dts/qcom/sm8550.dtsi
-@@ -4294,20 +4294,24 @@ mdss_dsi0: dsi@ae94000 {
- 					 <&dispcc DISP_CC_MDSS_PCLK0_CLK>,
- 					 <&dispcc DISP_CC_MDSS_ESC0_CLK>,
- 					 <&dispcc DISP_CC_MDSS_AHB_CLK>,
--					 <&gcc GCC_DISP_HF_AXI_CLK>;
-+					 <&gcc GCC_DISP_HF_AXI_CLK>,
-+					 <&mdss_dsi0_phy DSI_PIXEL_PLL_CLK>,
-+					 <&mdss_dsi0_phy DSI_BYTE_PLL_CLK>,
-+					 <&dispcc DISP_CC_MDSS_BYTE0_CLK_SRC>,
-+					 <&dispcc DISP_CC_MDSS_PCLK0_CLK_SRC>;
- 				clock-names = "byte",
- 					      "byte_intf",
- 					      "pixel",
- 					      "core",
- 					      "iface",
--					      "bus";
-+					      "bus",
-+					      "dsi_pll_pixel",
-+					      "dsi_pll_byte",
-+					      "byte_src",
-+					      "pixel_src";
- 
- 				power-domains = <&rpmhpd RPMHPD_MMCX>;
- 
--				assigned-clocks = <&dispcc DISP_CC_MDSS_BYTE0_CLK_SRC>,
--						  <&dispcc DISP_CC_MDSS_PCLK0_CLK_SRC>;
--				assigned-clock-parents = <&mdss_dsi0_phy DSI_BYTE_PLL_CLK>,
--							 <&mdss_dsi0_phy DSI_PIXEL_PLL_CLK>;
- 
- 				operating-points-v2 = <&mdss_dsi_opp_table>;
- 
-@@ -4389,20 +4393,24 @@ mdss_dsi1: dsi@ae96000 {
- 					 <&dispcc DISP_CC_MDSS_PCLK1_CLK>,
- 					 <&dispcc DISP_CC_MDSS_ESC1_CLK>,
- 					 <&dispcc DISP_CC_MDSS_AHB_CLK>,
--					 <&gcc GCC_DISP_HF_AXI_CLK>;
-+					 <&gcc GCC_DISP_HF_AXI_CLK>,
-+					 <&mdss_dsi1_phy DSI_PIXEL_PLL_CLK>,
-+					 <&mdss_dsi1_phy DSI_BYTE_PLL_CLK>,
-+					 <&dispcc DISP_CC_MDSS_BYTE1_CLK_SRC>,
-+					 <&dispcc DISP_CC_MDSS_PCLK1_CLK_SRC>;
- 				clock-names = "byte",
- 					      "byte_intf",
- 					      "pixel",
- 					      "core",
- 					      "iface",
--					      "bus";
-+					      "bus",
-+					      "dsi_pll_pixel",
-+					      "dsi_pll_byte",
-+					      "byte_src",
-+					      "pixel_src";
- 
- 				power-domains = <&rpmhpd RPMHPD_MMCX>;
- 
--				assigned-clocks = <&dispcc DISP_CC_MDSS_BYTE1_CLK_SRC>,
--						  <&dispcc DISP_CC_MDSS_PCLK1_CLK_SRC>;
--				assigned-clock-parents = <&mdss_dsi1_phy DSI_BYTE_PLL_CLK>,
--							 <&mdss_dsi1_phy DSI_PIXEL_PLL_CLK>;
- 
- 				operating-points-v2 = <&mdss_dsi_opp_table>;
- 
-diff --git a/arch/arm64/boot/dts/qcom/sm8650-ayaneo-pocket-s2.dts b/arch/arm64/boot/dts/qcom/sm8650-ayaneo-pocket-s2.dts
-index 48fbf0650..cb4de399d 100644
---- a/arch/arm64/boot/dts/qcom/sm8650-ayaneo-pocket-s2.dts
-+++ b/arch/arm64/boot/dts/qcom/sm8650-ayaneo-pocket-s2.dts
-@@ -1229,8 +1229,19 @@ &mdss_dsi0_phy {
- &mdss_dsi1 {
- 	vdda-supply = <&vreg_l3i_1p2>;
- 
--	assigned-clock-parents = <&mdss_dsi0_phy DSI_BYTE_PLL_CLK>,
--				 <&mdss_dsi0_phy DSI_PIXEL_PLL_CLK>;
 +	/*
-+	 * DSI1 is the slave, its link is clocked by the PHY PLLs of DSI0.
++	 * The DISPCC byte and pixel RCGs can only be reparented to the DSI PHY
++	 * PLLs while the PLLs run, so platforms that reparent them at runtime
++	 * provide these clocks explicitly.  Older platforms rely on
++	 * assigned-clock-parents and do not have them.
 +	 */
-+	clocks = <&dispcc DISP_CC_MDSS_BYTE1_CLK>,
-+		 <&dispcc DISP_CC_MDSS_BYTE1_INTF_CLK>,
-+		 <&dispcc DISP_CC_MDSS_PCLK1_CLK>,
-+		 <&dispcc DISP_CC_MDSS_ESC1_CLK>,
-+		 <&dispcc DISP_CC_MDSS_AHB_CLK>,
-+		 <&gcc GCC_DISP_HF_AXI_CLK>,
-+		 <&mdss_dsi0_phy DSI_PIXEL_PLL_CLK>,
-+		 <&mdss_dsi0_phy DSI_BYTE_PLL_CLK>,
-+		 <&dispcc DISP_CC_MDSS_BYTE1_CLK_SRC>,
-+		 <&dispcc DISP_CC_MDSS_PCLK1_CLK_SRC>;
++	msm_host->byte_src_clk = devm_clk_get_optional(dev, "byte_src");
++	if (IS_ERR(msm_host->byte_src_clk))
++		return dev_err_probe(dev, PTR_ERR(msm_host->byte_src_clk),
++				     "failed to get byte_src clock\n");
++
++	msm_host->pixel_src_clk = devm_clk_get_optional(dev, "pixel_src");
++	if (IS_ERR(msm_host->pixel_src_clk))
++		return dev_err_probe(dev, PTR_ERR(msm_host->pixel_src_clk),
++				     "failed to get pixel_src clock\n");
++
++	msm_host->dsi_pll_byte_clk = devm_clk_get_optional(dev, "dsi_pll_byte");
++	if (IS_ERR(msm_host->dsi_pll_byte_clk))
++		return dev_err_probe(dev, PTR_ERR(msm_host->dsi_pll_byte_clk),
++				     "failed to get dsi_pll_byte clock\n");
++
++	msm_host->dsi_pll_pixel_clk = devm_clk_get_optional(dev, "dsi_pll_pixel");
++	if (IS_ERR(msm_host->dsi_pll_pixel_clk))
++		return dev_err_probe(dev, PTR_ERR(msm_host->dsi_pll_pixel_clk),
++				     "failed to get dsi_pll_pixel clock\n");
++
+ 	return ret;
+ }
  
- 	qcom,dual-dsi-mode;
- 	qcom,sync-dual-dsi;
-diff --git a/arch/arm64/boot/dts/qcom/sm8650.dtsi b/arch/arm64/boot/dts/qcom/sm8650.dtsi
-index 86fbb0fd6..c3af670d3 100644
---- a/arch/arm64/boot/dts/qcom/sm8650.dtsi
-+++ b/arch/arm64/boot/dts/qcom/sm8650.dtsi
-@@ -5771,18 +5771,22 @@ mdss_dsi0: dsi@ae94000 {
- 					 <&dispcc DISP_CC_MDSS_PCLK0_CLK>,
- 					 <&dispcc DISP_CC_MDSS_ESC0_CLK>,
- 					 <&dispcc DISP_CC_MDSS_AHB_CLK>,
--					 <&gcc GCC_DISP_HF_AXI_CLK>;
-+					 <&gcc GCC_DISP_HF_AXI_CLK>,
-+					 <&mdss_dsi0_phy DSI_PIXEL_PLL_CLK>,
-+					 <&mdss_dsi0_phy DSI_BYTE_PLL_CLK>,
-+					 <&dispcc DISP_CC_MDSS_BYTE0_CLK_SRC>,
-+					 <&dispcc DISP_CC_MDSS_PCLK0_CLK_SRC>;
- 				clock-names = "byte",
- 					      "byte_intf",
- 					      "pixel",
- 					      "core",
- 					      "iface",
--					      "bus";
-+					      "bus",
-+					      "dsi_pll_pixel",
-+					      "dsi_pll_byte",
-+					      "byte_src",
-+					      "pixel_src";
+@@ -288,25 +316,11 @@ int dsi_clk_init_6g_v2_9(struct msm_dsi_host *msm_host)
+ 	if (ret)
+ 		return ret;
  
--				assigned-clocks = <&dispcc DISP_CC_MDSS_BYTE0_CLK_SRC>,
--						  <&dispcc DISP_CC_MDSS_PCLK0_CLK_SRC>;
--				assigned-clock-parents = <&mdss_dsi0_phy DSI_BYTE_PLL_CLK>,
--							 <&mdss_dsi0_phy DSI_PIXEL_PLL_CLK>;
+-	msm_host->byte_src_clk = devm_clk_get(dev, "byte_src");
+-	if (IS_ERR(msm_host->byte_src_clk))
+-		return dev_err_probe(dev, PTR_ERR(msm_host->byte_src_clk),
+-				     "can't get byte_src clock\n");
+-
+-	msm_host->dsi_pll_byte_clk = devm_clk_get(dev, "dsi_pll_byte");
+-	if (IS_ERR(msm_host->dsi_pll_byte_clk))
+-		return dev_err_probe(dev, PTR_ERR(msm_host->dsi_pll_byte_clk),
+-				     "can't get dsi_pll_byte clock\n");
+-
+-	msm_host->pixel_src_clk = devm_clk_get(dev, "pixel_src");
+-	if (IS_ERR(msm_host->pixel_src_clk))
+-		return dev_err_probe(dev, PTR_ERR(msm_host->pixel_src_clk),
+-				     "can't get pixel_src clock\n");
+-
+-	msm_host->dsi_pll_pixel_clk = devm_clk_get(dev, "dsi_pll_pixel");
+-	if (IS_ERR(msm_host->dsi_pll_pixel_clk))
+-		return dev_err_probe(dev, PTR_ERR(msm_host->dsi_pll_pixel_clk),
+-				     "can't get dsi_pll_pixel clock\n");
++	if (!msm_host->byte_src_clk || !msm_host->pixel_src_clk ||
++	    !msm_host->dsi_pll_byte_clk || !msm_host->dsi_pll_pixel_clk) {
++		dev_err(dev, "missing DISPCC or DSI PHY PLL clocks\n");
++		return -ENOENT;
++	}
  
- 				operating-points-v2 = <&mdss_dsi_opp_table>;
+ 	return 0;
+ }
+@@ -386,6 +400,35 @@ int dsi_link_clk_set_rate_6g(struct msm_dsi_host *msm_host)
+ 	long rounded_byte_clk_rate;
+ 	int ret;
  
-@@ -5868,18 +5872,22 @@ mdss_dsi1: dsi@ae96000 {
- 					 <&dispcc DISP_CC_MDSS_PCLK1_CLK>,
- 					 <&dispcc DISP_CC_MDSS_ESC1_CLK>,
- 					 <&dispcc DISP_CC_MDSS_AHB_CLK>,
--					 <&gcc GCC_DISP_HF_AXI_CLK>;
-+					 <&gcc GCC_DISP_HF_AXI_CLK>,
-+					 <&mdss_dsi1_phy DSI_PIXEL_PLL_CLK>,
-+					 <&mdss_dsi1_phy DSI_BYTE_PLL_CLK>,
-+					 <&dispcc DISP_CC_MDSS_BYTE1_CLK_SRC>,
-+					 <&dispcc DISP_CC_MDSS_PCLK1_CLK_SRC>;
- 				clock-names = "byte",
- 					      "byte_intf",
- 					      "pixel",
- 					      "core",
- 					      "iface",
--					      "bus";
-+					      "bus",
-+					      "dsi_pll_pixel",
-+					      "dsi_pll_byte",
-+					      "byte_src",
-+					      "pixel_src";
++	/*
++	 * The DISPCC byte and pixel RCGs can only be reparented to the DSI PHY
++	 * PLLs while the PLLs are running.  The RCGs are marked with
++	 * CLK_OPS_PARENT_ENABLE, so the clock framework enables the PLL around
++	 * the mux update and, later, around the rate changes, after it has
++	 * programmed the PLL itself.
++	 */
++	if (msm_host->byte_src_clk && msm_host->dsi_pll_byte_clk) {
++		ret = clk_set_parent(msm_host->byte_src_clk,
++				     msm_host->dsi_pll_byte_clk);
++		if (ret) {
++			dev_err(&msm_host->pdev->dev,
++				"Failed to parent byte_src -> dsi_pll_byte: %d\n",
++				ret);
++			return ret;
++		}
++	}
++
++	if (msm_host->pixel_src_clk && msm_host->dsi_pll_pixel_clk) {
++		ret = clk_set_parent(msm_host->pixel_src_clk,
++				     msm_host->dsi_pll_pixel_clk);
++		if (ret) {
++			dev_err(&msm_host->pdev->dev,
++				"Failed to parent pixel_src -> dsi_pll_pixel: %d\n",
++				ret);
++			return ret;
++		}
++	}
++
+ 	rounded_byte_clk_rate = clk_round_rate(msm_host->byte_clk,
+ 					       msm_host->byte_clk_rate);
+ 	if (rounded_byte_clk_rate < 0) {
+@@ -428,26 +471,6 @@ int dsi_link_clk_set_rate_6g(struct msm_dsi_host *msm_host)
+ 	return 0;
+ }
  
--				assigned-clocks = <&dispcc DISP_CC_MDSS_BYTE1_CLK_SRC>,
--						  <&dispcc DISP_CC_MDSS_PCLK1_CLK_SRC>;
--				assigned-clock-parents = <&mdss_dsi1_phy DSI_BYTE_PLL_CLK>,
--							 <&mdss_dsi1_phy DSI_PIXEL_PLL_CLK>;
- 
- 				operating-points-v2 = <&mdss_dsi_opp_table>;
- 
+-int dsi_link_clk_set_rate_6g_v2_9(struct msm_dsi_host *msm_host)
+-{
+-	struct device *dev = &msm_host->pdev->dev;
+-	int ret;
+-
+-	/*
+-	 * DSI PHY PLLs have to be enabled to allow reparenting to them, so
+-	 * cannot use assigned-clock-parents.
+-	 */
+-	ret = clk_set_parent(msm_host->byte_src_clk, msm_host->dsi_pll_byte_clk);
+-	if (ret)
+-		dev_err(dev, "Failed to parent byte_src -> dsi_pll_byte: %d\n", ret);
+-
+-	ret = clk_set_parent(msm_host->pixel_src_clk, msm_host->dsi_pll_pixel_clk);
+-	if (ret)
+-		dev_err(dev, "Failed to parent pixel_src -> dsi_pll_pixel: %d\n", ret);
+-
+-	return dsi_link_clk_set_rate_6g(msm_host);
+-}
+-
+ int dsi_link_clk_enable_6g(struct msm_dsi_host *msm_host)
+ {
+ 	int ret;
 
 -- 
 2.56.1
