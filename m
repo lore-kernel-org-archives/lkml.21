@@ -1,54 +1,54 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
 	t=1797239282;
-	b=UDj0I8XKBldEBhTfUPvcbbaaHCko0dr6AC6i2LetBCefxHIru0veWdQ+UmY5ZzD7Ev31
-	 Oj0AE9yfghJfLHkJZL3nMrCPGEP399GV8tPMEEEO873+nzWIsvaJTSQ4Ss4we8pZRtbAx
-	 7ESgbxyll0AKJkGLd2KhSnfzqL4sJkIqqSUctQy3Ih1U2W1RoR/Qq5+/tyzlNNgnUL9QD
-	 h6ruCuIno2Q8hBPGuLn+8e3NdOTsCuwG4SmN2XCaP6SOiekUQXBrialChS2K6grqoiGeU
-	 ZGGqVcmUDfgqckfr+XHwqpV2LlyRAl+ULENeA9OpNIRipEEhk9FQXUuqTD2tD8dxKTg==
+	b=ggRY9Jjhhaxl8tQ8XrmgxTe/yIjA6KMyGq90rjuoaId0QiJ6JJqd+5jKnp8oRe5ZX5OP
+	 JdwS7Uggc34LQTJFN3dlK5LVv+lvyFyCJYK2NhjNkiPAlW37LKU2fGJW0KSzPfuc9GhxS
+	 YJsxobdzaLfZ2m3GF5iBNP//GbIdXt8Gmw6d3lUIOkyZMl8B+85Yqu3uuWI2wOhoTjHoM
+	 L+mbuFrbybKc8TpCAiDI0FZujcjdkoQvjssKF8iIbz8/9KqtntiL60CugO/SU6+LeAzaS
+	 E/36YC7x2Jw3e9aa9eyilmY6UGluMhm1dDa+inEyXsNXAO+zqE50Z0pVMebYBwFWK6g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
 	a=rsa-sha256; c=relaxed/relaxed; t=1797239282;
 	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
 	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=H7NvCY5/pxNpTJSWlHpU/Rb23pDxL4By5dKCuOuvVLU=;
-	b=yufdWmWoaTdf4dctsXRcjVEyVfWqNGqcnk1f0k+VnlZUvqPHuZ4AruweLH0BVXQ2p1c0
-	 Nqvc13cmaoGbAyKByu18gNGeaGptj8h+eDPRBgyC/jmPOrG3OgFSRulw2VjFi4RNaXxoa
-	 g6IBZsGQnEh2tOYK0FdpnDJVRKQHlUznK/gINh9DjIB/gcxJZq1NWlRjU88zsL1QNulJu
-	 p6G93AChC+pPt8U/06aHoqWbxKEu7WnjAnQeTxBinIVglmZBVOEWLtqAw0tr7qBH2o+qZ
-	 hK/kBYxFA1CMAXx91VV4y+hmZrNd7Ym2M07puP5BI0Py9tN5Th7IM7KAX7xiefP894A==
+	bh=1bpFAZpJEmY3+lYV71bWkZcbq94ZYRs2km7PSJ5f9Yo=;
+	b=UataSdItZRz68UPcPamcDXXMd/q0AUt60MsLXuqyWhlK+9FnLe8E0N0iH0gOpPrP2jJA
+	 rSAEW9sI5iWpsuGYp/z4m8JLz1cQ9kwaa3BLMJgPkhSDtnPhzah3HqumWxTccQNp7LUJs
+	 6TihNlc+JSeF4E01W8rIndBzeWT6mlmUobMzgsBUVkTvckUXkqescUiNS4MPSIB3yaSpB
+	 Ejf90Mh+Yp8znv2u4DZLw4tMhsFLvqiYIQHeZ97J+P03kAGNgmNkyBdtaUEEL6sNZ6nPL
+	 UL2ydfGtthEOQ1a8ZCDyb+ue/pylgE+wdVv42tdGgBqvcvh+F2R1rSDCsrsCvuzeQ4Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=of2GmEJm;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=kKlEj0Bs;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C7D546072382;
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C1D8660A263D;
 	Mon, 14 Dec 2026 09:08:02 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=of2GmEJm
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id E29121F02831;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=kKlEj0Bs
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 2E8C71F02833;
 	Mon, 14 Dec 2026 09:08:01 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
 	s=k20260515; t=1797239282;
-	bh=H7NvCY5/pxNpTJSWlHpU/Rb23pDxL4By5dKCuOuvVLU=;
+	bh=1bpFAZpJEmY3+lYV71bWkZcbq94ZYRs2km7PSJ5f9Yo=;
 	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=of2GmEJmquUf23zE//9HI/SHSmhtRxN25vZgbKYLOosXjdYCgxJue6C8WLfQC0gbF
-	 ZW1TIjJpHFaeLBelUudMgFNIVmYQsmdJUo4rpeSrpPoHVCIX8J4Og0Z0FHwH74vLNP
-	 zLLY+jeUSwvTG/nAn6pnirBMFM+a7KyRllJElC6rZN6sR+TD+pwxJkxqkXOFBKO8Al
-	 saubw5HXv/HydQ4cNy0fVAxNwylZ1w4+WpKGVwmfv/HywcpE+fwqHdKvFGRKBJQ9aA
-	 Dw1QkbD7miKoLjNLBrNamuw/yPgd8kNYc4ER3FaoLETN1Tjgsooz7SQ4DVqJ0/YRGt
-	 drFa4ClPnRXtg==
-Date: Mon, 14 Dec 2026 10:07:59 +0100
+	b=kKlEj0BsS5djiVJig8Duq1tT/Han/ztaqSbHQDkOcJUAe5JJ1f81alF88reMcQXXk
+	 zdfJpMjLDulX1iPLEva7dMytGeCuR2AC0HD3MSxETrF/bbMAAVz3lU5e/lc6GFuvp1
+	 LZ55CaSWK5HY7XcSefXM4ekiCiPmNOp4bZCbb4jBJLJW5wr/WAHt1UW0Qn4gykpHlc
+	 YaumT0Kpvyh0FTSvx7bn2NUlUiZzJ0BcRQTgPKA6dTzLygd/0raH/nHKXchJ0h2E1B
+	 LK9gP/nsFvvQwdvCRp+eshQDiY/cPm5cjqoUfOTzaIB5s1y1/sEZXf5daEF7Fz/jvW
+	 0VfxLQPPTCzlQ==
+Date: Mon, 14 Dec 2026 10:08:00 +0100
 From: Krzysztof Kozlowski <krzk@kernel.org>
-To: Hao Jiang <haojiang@stu.pku.edu.cn>
-Cc: linux-media@vger.kernel.org, 
-	Jacopo Mondi <jacopo.mondi@ideasonboard.com>, Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>, 
-	Mauro Carvalho Chehab <mchehab@kernel.org>, linux-kernel@vger.kernel.org, 
-	Daniel Scally <dan.scally@ideasonboard.com>
-Subject: Re: [PATCH] media: rzv2h-ivc: free the IRQ in remove()
-Message-ID: <20261214-optimal-manatee-of-will-db2ecb@quoll>
-References: <20261212092523.2751465-1-haojiang@stu.pku.edu.cn>
+To: Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>
+Cc: hansg@kernel.org, stable@vger.kernel.org, jorge.lopez2@hp.com, 
+	linux@weissschuh.net, linux-kernel@vger.kernel.org, 
+	platform-driver-x86@vger.kernel.org, ilpo.jarvinen@linux.intel.com
+Subject: Re: [PATCH] platform/x86: hp-bioscfg: allocate password data before
+ publishing
+Message-ID: <20261214-amazing-serpent-of-serendipity-7cfedf@quoll>
+References: <20261212074003.3136197-1-yuanfuxie@stu.pku.edu.cn>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -60,88 +60,81 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset=utf-8
 Content-Disposition: inline
-In-Reply-To: <20261212092523.2751465-1-haojiang@stu.pku.edu.cn>
+In-Reply-To: <20261212074003.3136197-1-yuanfuxie@stu.pku.edu.cn>
 
 
-On Sat, 12 Dec 2026 17:25:23 +0800, Hao Jiang wrote:
-> rzv2h_ivc_remove() tears the device down without freeing the interrupt
-> requested by rzv2h_ivc_runtime_resume().  The handler is normally
-> released by rzv2h_ivc_runtime_suspend(), which runs from an autosuspend
-> or from the runtime PM cleanup registered with devm_pm_runtime_enable().
-> That cleanup is pm_runtime_disable_action(): it first calls
-> pm_runtime_dont_use_autosuspend(), which goes through update_autosuspend()
-> -> rpm_idle() -> rpm_suspend() and can therefore power the device down
-> synchronously, and only then calls pm_runtime_disable().  Since
-> pm_runtime_autosuspend_expiration() returns 0 once use_autosuspend has
-> been cleared, that path enters rzv2h_ivc_runtime_suspend() and releases
-> the IRQ after remove() has returned.  It does so only while the device
-> has no runtime PM usage references left, however.
+On Sat, 12 Dec 2026 15:40:02 +0800, Yuanfu Xie wrote:
+> hp_init() publishes the string, integer, enumeration and ordered-list
+> attributes to sysfs before the password attributes are populated.  The
+> current_value store callback of a published attribute calls
+> hp_set_attribute(), which dereferences bioscfg_drv.password_data in
+> hp_get_password_instance_for_type(); the same store callback then calls
+> hp_clear_all_credentials(), which dereferences the same pointer.
 > 
-> When the device is still in use at unbind time, for example while a V4L2
-> streaming call holds a pm_runtime_resume_and_get() reference, the usage
-> counter is non-zero and the devres rpm_idle() does not suspend.  remove()
-> then returns with the handler still registered, and the devres cleanup
-> that follows unmaps the MMIO region, frees the rzv2h_ivc structure and
-> clears the device drvdata, leaving the IRQ action pointing at a detached
-> device.
+> hp_alloc_password_data() runs after the other attribute types, outside
+> the mutex taken by hp_init_bios_attributes(), and sets
+> bioscfg_drv.password_instances_count before assigning
+> bioscfg_drv.password_data.  A write that lands between the two
+> assignments iterates over a non-zero instance count with a NULL
+> password_data pointer and crashes in strcmp():
 > 
-> An interrupt delivered in that window enters rzv2h_ivc_isr() with the
-> device pointer as context.  dev_get_drvdata() then returns NULL and the
-> first statement of the handler, guard(spinlock)(&ivc->spinlock),
-> dereferences a NULL-plus-offset address.
+>   BUG: KASAN: null-ptr-deref in strcmp+0x21/0x60
+>   Read of size 1 at addr 0000000000000000 by task sh/77
 > 
-> The fault below was reproduced on Linux 7.4-rc6 (292ac9b693fa) and on
-> current mainline (07aa4b02beee) with the unmodified rzv2h-ivc module.
+>   Call Trace:
+>    <TASK>
+>    strcmp+0x21/0x60
+>    hp_get_password_instance_for_type+0x5d/0x90 [hp_bioscfg]
+>    hp_set_attribute+0x32/0x140 [hp_bioscfg]
+>    current_value_store+0xfc/0x1c0 [hp_bioscfg]
+>    kernfs_fop_write_iter+0x1d7/0x280
+>    vfs_write+0x602/0x7d0
+>    ksys_write+0xc9/0x160
+>    do_syscall_64+0x116/0x5f0
+>    entry_SYSCALL_64_after_hwframe+0x77/0x7f
+>    </TASK>
 > 
-> Release the IRQ in rzv2h_ivc_remove() before the video device and the
-> subdevice are destroyed, exactly once, and serialize the release
-> against the runtime PM callbacks: they can run concurrently with
-> remove() and both paths call free_irq().
+> On a kernel without KASAN the same access is a NULL pointer dereference
+> oops.
 > 
-> Track with ivc->irq_requested whether the handler is currently
-> registered, and protect that state with a dedicated mutex.  It is set
-> after request_irq() succeeds in rzv2h_ivc_runtime_resume() and cleared
-> after every free_irq().  remove() and rzv2h_ivc_runtime_suspend()
-> release the handler through the same helper under that mutex, so
-> whichever path runs first frees it and the other one leaves it alone.
-> remove() sets ivc->removing under the mutex before it drops the
-> handler, and rzv2h_ivc_runtime_resume() returns early instead of
-> requesting the IRQ again once removing is set.  The runtime PM cleanup
-> can still power the device down afterwards, and free_irq() also waits
-> for a running handler.
+> Allocate the password data before the first hp_init_bios_attributes()
+> call and drop the HPWMI_PASSWORD_TYPE case from
+> hp_alloc_attributes_data() so the data is not allocated twice.  On
+> allocation failure, unwind through the existing
+> err_release_attributes_data path.
 > 
-> Fixes: f0b3984d821b ("media: platform: Add Renesas Input Video Control block driver")
-> Reported-by: Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>
-> Signed-off-by: Hao Jiang <haojiang@stu.pku.edu.cn>
+> That path calls hp_exit_sure_start_attributes(), which passed
+> bioscfg_drv.sure_start_attr_kobj to sysfs_remove_group() without a NULL
+> check.  At that point the kobject is still NULL and sysfs_remove_group()
+> dereferences kobj->sd.  Guard it the way
+> hp_exit_secure_platform_attributes() already does; this also covers the
+> pre-existing error path taken when kset_create_and_add("authentication")
+> fails.
+> 
+> Fixes: 8646a3b5ee3a ("platform/x86: hp-bioscfg: passwdobj-attributes")
+> Fixes: 63e8f906e94e ("platform/x86: hp-bioscfg: surestart-attributes")
+> Cc: stable@vger.kernel.org
+> Signed-off-by: Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>
 > ---
-> Tested in QEMU on Linux 7.4-rc6 (292ac9b693fa) with CONFIG_KASAN=y,
-> CONFIG_DEBUG_SHIRQ=y and CONFIG_PROVE_LOCKING=y.  Without the patch the
-> fault reproduces in 3/3 runs.  With the patch it does not appear in 2/2
-> runs of the original unbind-while-in-use reproduction, in 2/2 runs of a
-> variant that runtime-suspends the device before unbinding, in 1/1 run of
-> a variant that pins the device suspended with runtime PM disabled, nor
-> in 10/10 cycles of a bind/unbind stress test that races a concurrent
-> runtime_suspend() against remove().  No attempt to release the IRQ twice
-> is logged, and the driver's line is gone from /proc/interrupts after
-> unbind.  The change applies unchanged to current mainline
-> (07aa4b02beee), where the driver is identical.  A reproducer is
-> available privately on request.
+> Tested on Linux v7.3 (KASAN + LOCKDEP) as an out-of-tree build of the
+> v7.3 sources, verbatim.  The natural race window is a single kzalloc()
+> inside hp_alloc_password_data(); the runs below widen it, using a kprobe
+> module that stalls inside that allocation, and an ACPI table providing
+> the HP WMI GUIDs so that module load reaches the point where attributes
+> are published.  With the unpatched driver, a concurrent write to a
+> published current_value attribute during module load crashed the kernel
+> in strcmp() via hp_get_password_instance_for_type() on every run (3/3);
+> with this patch applied, the same setup runs clean (no KASAN report, no
+> oops).  On torvalds/master e844957d87c0 the patch applies with git am
+> and passes checkpatch --strict; it was not runtime-tested there (the
+> runtime evidence was gathered on v7.3, c03c1a14507d; b83b037f934e and
+> e844957d87c0 carry identical blobs for the touched files).  A
+> reproducer is available privately on request.
 > 
-> [   10.964660] Oops: general protection fault, probably for non-canonical address 0xdffffc00000001ac: 0000 [#1] SMP KASAN NOPTI
-> [   10.969754] KASAN: null-ptr-deref in range [0x0000000000000d60-0x0000000000000d67]
-> [   10.988864] Call Trace:
-> [   10.989536]  __kasan_check_byte+0x14/0x50
-> [   10.990129]  lock_acquire+0x106/0x2f0
-> [   10.990622]  _raw_spin_lock+0x2c/0x40
-> [   10.991513]  rzv2h_ivc_isr+0x26/0x70 [rzv2h_ivc]
-> [   10.992548]  __handle_irq_event_percpu+0x110/0x430
-> [   10.993521]  handle_irq_event+0x54/0xc0
-> [   10.993915]  handle_simple_irq+0xda/0x100
-> [   10.994711]  generic_handle_irq_safe+0x47/0x60
+>  drivers/platform/x86/hp/hp-bioscfg/bioscfg.c              | 7 ++++---
+>  drivers/platform/x86/hp/hp-bioscfg/surestart-attributes.c | 5 +++--
+>  2 files changed, 7 insertions(+), 5 deletions(-)
 > 
->  drivers/media/platform/renesas/rzv2h-ivc/rzv2h-ivc-dev.c | 38 ++++++++++++++++++++++--
->  drivers/media/platform/renesas/rzv2h-ivc/rzv2h-ivc.h     |  3 ++
->  2 files changed, 39 insertions(+), 2 deletions(-)
 
 You sent multiple independent patches, to multiple independent
 subsystems. The amount of these patches clearly suggest this was
