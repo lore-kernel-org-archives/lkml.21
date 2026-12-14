@@ -1,49 +1,81 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=217.140.110.172
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=68.232.153.233
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797258641;
-	b=o0EqrWiN+u1JSdWR1Tjqt7EtYxmxiNiRg7GDMiaL836itRrahREPzJzDIlLZjp6+ehQU
-	 UqlC0YipUjDEenVwzhl/6OL09NQguwibBUvTwV1vEIucr+3cEUGNngXuZWJ+h49lWBLU/
-	 gncxlGkEZshlmenB5h3OaIiEebs16BMltuZpkTO2BZDvAOCbe76QYAqogByiEmJqNsBl4
-	 69QlIe4quuCatTLGtmXetYUrYWgwDLw9+lOHk3B3LIlGdhP11Ojcw2+MuDIV6T+MHe4iA
-	 bsIWLaMWFj0EJknUZk0GKZL/ONnrTOffvG3JVz4MgQwODDs52cIlT+2kXYepamo9b+w==
+	t=1797258656;
+	b=m+NJEv0DlTRiPnKsXmewqQouPgpWDEeCQ/wdj/lfXar6kPJq+0lgCQ3DOKkHBeVLP2ZO
+	 i4u2uRaNcdYP47/6SlrOG0S0nU8aTjZWSmWGSL/tUcxpQBShDuhAk+rv3emEk6O4jLs/p
+	 L4SqFRM97dNVcDFucFsLMB8ed1BgG/86lrEz2/9uOBpipRwueyeqpHQSV4KCkX6RkdeO+
+	 x2XTpBy988eqMH/lCTIIW1M6uHEblg/Spzbbwr/CEL7ahj48jfU+wmO36j+adARW+ktq2
+	 nTRniB5csKvhpPshSV+L+bgOfN/9dYnhkrVU1oX7JiCc/wZOpq16gcXYZoB46UGlbyQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797258641;
-	h=DMARC-Filter:Received:Received:DKIM-Signature:Message-ID:Date:
-	 MIME-Version:User-Agent:Subject:To:Cc:References:Content-Language:
-	 From:In-Reply-To:Content-Type:Content-Transfer-Encoding;
-	bh=XB31uBBc3c4v/NajtgiyCpVa2fHzJEEr56/TZGCj58U=;
-	b=SMZtVvl/GV2KcCCY9tiHjqYE1JdtMlFoQTlRpYVpk1pJQPMiR7IRqzpQPBzmFilteKH8
-	 gKt2gKf+FqcDGNMTmVj0/Ng7bLOyvQd+QMiTj0jsGrKFef+Lup8dxB0oj8cmvfCIN5dRu
-	 NZQ0Vn75cVSFNUToOjIky5Mkfti00iN5SaPYYtE9JCuwQokgo9AGRHajY1Cl9fnHp/rop
-	 3GhmqvNdVHYCiAZZDZOh8c3j/yzkIjATt3qp9CAYoiljncTdrYTKMyhshla1KDaUEdw2s
-	 yaPYRFOfrSuGQA3Fek9HS/t9FootAythaAS7WjlQDFT36Iin3odGH4ufJ+0hGcWV9Gw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797258656;
+	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
+	 X-IronPort-AV:X-Amp-Result:Received:Received:Received:Date:From:To:CC:
+	 Subject:Message-ID:References:MIME-Version:Content-Type:
+	 Content-Disposition:In-Reply-To;
+	bh=iVkRzve9neMX9z5Ix2GhLb54AxP4Zuz37Gn+Okt0ypA=;
+	b=rDCDUxRkYZ/HTaNHmO8Cf/kw+QredQLcWEITEt+zOgwBH4I1dzVWSNyR48CJqr43MPtL
+	 7xKh+7/zC46f2rgAELr/7UHJYVvuQl0pHtogdjOokCYXE3aITo4E2DVT3jPSqfoAplmfg
+	 VnzirusaEukLGlOE8FOByyWY/gw5ZcneRAx/nGYmUd0mAl+cm2CSpdiwkmaGPLCKsq9RS
+	 bi/1nkth9nRX/N9hc6FuP3c7btu0HWuhgd8OiZZEiWBTceTB3S81lg9QNoKmwA2TFDgcC
+	 oK8Fh9371T/YVNvLOMThZgJpAmyAVxXK91Dy0AtgXS4n0h1GzHcr1lVI5t7thbyfocw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=arm.com;
-	spf=pass smtp.mailfrom=arm.com;
-	dkim=pass header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=URQFK9Bo;
-	arc=none smtp.remote-ip=217.140.110.172
-Received: from foss.arm.com (foss.arm.com [217.140.110.172])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 683B2606A329;
-	Mon, 14 Dec 2026 14:30:39 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 683B2606A329
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=arm.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=arm.com
+	dmarc=pass header.from=microchip.com;
+	spf=pass smtp.mailfrom=microchip.com;
+	dkim=pass header.d=microchip.com header.i=@microchip.com header.a=rsa-sha256 header.s=mchp header.b=1lZcCX4F;
+	arc=none smtp.remote-ip=68.232.153.233
+Received: from esa.microchip.iphmx.com (esa.microchip.iphmx.com [68.232.153.233])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	(No client certificate requested)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 97F41606A31D;
+	Mon, 14 Dec 2026 14:30:55 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 97F41606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=microchip.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=microchip.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=URQFK9Bo
-Received: from usa-sjc-imap-foss1.foss.arm.com (unknown [10.121.207.14])
-	by usa-sjc-mx-foss1.foss.arm.com (Postfix) with ESMTP id 632C1143D;
-	Mon, 14 Dec 2026 06:30:36 -0800 (PST)
-Received: from [10.57.20.196] (unknown [10.57.20.196])
-	by usa-sjc-imap-foss1.foss.arm.com (Postfix) with ESMTPSA id 2A4BD3F628;
-	Mon, 14 Dec 2026 06:30:33 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=simple/simple; d=arm.com; s=foss;
-	t=1797258639; bh=aX58nyW/bBhbbdu1JKVeTmd+8lcchl9hblLDeOE4UN4=;
-	h=Date:Subject:To:Cc:References:From:In-Reply-To:From;
-	b=URQFK9Bo+JR9lNTEvh20vOMBIANVTx3SrQ+CQ7lYIN+PP+xPhO85Z6GzUPuqmfpG9
-	 cenv9WFWcu2smhACpB+d8UeiUYM7jA2e9CMeIFJr4TBJSTWZW2qjmTvbpcoQsAXVSH
-	 1H/Lxma5kRumLELX8tn62DyrBHFPxs1ulSibgkxs=
-Message-ID: <7d23f67b-603c-408d-a987-68b66daa4139@arm.com>
-Date: Mon, 14 Dec 2026 14:30:30 +0000
+	dkim=pass (2048-bit key, unprotected) header.d=microchip.com header.i=@microchip.com header.a=rsa-sha256 header.s=mchp header.b=1lZcCX4F
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple;
+  d=microchip.com; i=@microchip.com; q=dns/txt; s=mchp;
+  t=1797258655; x=1828794655;
+  h=date:from:to:cc:subject:message-id:references:
+   mime-version:in-reply-to;
+  bh=s/mRwham3rltPah/6p72DHURqEeoOMc638BJfrt8wuA=;
+  b=1lZcCX4FO/NTB4jVx/mJ9nRiTOlAXnK2FRZmbOpP4zqqADXtISU8YNpC
+   XGHy3ix08PT0ahroXMMcaT+dS/rIPLeFgyjnCLCITMGe3GGZq9qeNZPW7
+   zir0KYDXEAqTStbcNHJYLMN1XH39TOUOXVSFweGhXRutaz96fKGhXgoQz
+   bizqZlYKWubYT6Bb9HBcmbKp6sXqFhfNnFwdn4HFaDKhHgLrP/dpPRdA3
+   aDdyWQOSztKQS8+f9FAYEPTj2yTkNn8JHcrTFy9x7BEmnuoSL1PONAanW
+   cZYzBnY1E5LJusMTaCHFwn2LwAlKwAGez3uWjM4F329337X/XZgBQfjk0
+   Q==;
+X-CSE-ConnectionGUID: 7vm9hkwkSDe7/PAQ35fYQw==
+X-CSE-MsgGUID: Q+rYN3x5Q6a+6uS0C1psBQ==
+X-IronPort-AV: E=Sophos;i="6.29,100,1794898800"; 
+   d="scan'208";a="299296896"
+X-Amp-Result: SKIPPED(no attachment in message)
+Received: from unknown (HELO email.microchip.com) ([170.129.1.10])
+  by esa5.microchip.iphmx.com with ESMTP/TLS/ECDHE-RSA-AES128-GCM-SHA256; 14 Dec 2026 07:30:54 -0700
+Received: from chn-vm-ex02.mchp-main.com (10.10.85.144) by
+ chn-vm-ex04.mchp-main.com (10.10.85.152) with Microsoft SMTP Server
+ (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_128_GCM_SHA256) id
+ 15.1.2507.58; Mon, 14 Dec 2026 07:30:53 -0700
+Received: from DEN-DL-M70577.microsemi.net (10.10.85.11) by
+ chn-vm-ex02.mchp-main.com (10.10.85.144) with Microsoft SMTP Server id
+ 15.1.2507.58 via Frontend Transport; Mon, 14 Dec 2026 07:30:51 -0700
+Date: Mon, 14 Dec 2026 15:30:50 +0100
+From: Daniel Machon <daniel.machon@microchip.com>
+To: Alex Guo <alexguo1023@gmail.com>
+CC: "Chester A. Unal" <chester.a.unal@arinc9.com>, Daniel Golle
+	<daniel@makrotopia.org>, Andrew Lunn <andrew@lunn.ch>, Vladimir Oltean
+	<olteanv@gmail.com>, "David S. Miller" <davem@davemloft.net>, Eric Dumazet
+	<edumazet@kernel.org>, Jakub Kicinski <kuba@kernel.org>, Paolo Abeni
+	<pabeni@redhat.com>, Matthias Brugger <matthias.bgg@gmail.com>,
+	AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>,
+	<netdev@vger.kernel.org>, <linux-kernel@vger.kernel.org>,
+	<linux-arm-kernel@lists.infradead.org>, <linux-mediatek@lists.infradead.org>
+Subject: Re: [PATCH net] net: dsa: mt7530: skip multicast entries in
+ mt7530_port_fdb_dump()
+Message-ID: <20261214143050.fwl6wsrf3ervxxdk@DEN-DL-M70577.microsemi.net>
+References: <179665763555.1182088.8020433850367911296@gmail.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -53,72 +85,27 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH 17/20 v4] energy model: Add a get previous state function
-To: Vincent Guittot <vincent.guittot@linaro.org>
-Cc: qyousef@layalina.io, christian.loehle@arm.com, peterz@infradead.org,
- kprateek.nayak@amd.com, sched-ext@lists.linux.dev, changwoo@igalia.com,
- bsegall@google.com, rostedt@goodmis.org, dietmar.eggemann@arm.com,
- arighi@nvidia.com, void@manifault.com, linux-pm@vger.kernel.org,
- vschneid@redhat.com, mgorman@suse.de, mingo@redhat.com,
- pierre.gondois@arm.com, sshegde@linux.ibm.com, kayracizmeci@gmail.com,
- tim.c.chen@linux.intel.com, elif.topuz@arm.com, qiliang.yuan@linux.dev,
- tj@kernel.org, linux-kernel@vger.kernel.org, rafael@kernel.org,
- juri.lelli@redhat.com
-References: <20261211141119.1442608-1-vincent.guittot@linaro.org>
- <20261211141119.1442608-18-vincent.guittot@linaro.org>
- <e21b4201-5727-4f96-85e5-d7661ffbd78b@arm.com>
- <CAKfTPtA9sASa8Cp2dBkcER9Vu+Ptt+jafuoSSLWKH0f9XW1NpQ@mail.gmail.com>
-Content-Language: en-US
-From: Lukasz Luba <lukasz.luba@arm.com>
-In-Reply-To: <CAKfTPtA9sASa8Cp2dBkcER9Vu+Ptt+jafuoSSLWKH0f9XW1NpQ@mail.gmail.com>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 7bit
+Content-Type: text/plain; charset="us-ascii"
+Content-Disposition: inline
+In-Reply-To: <179665763555.1182088.8020433850367911296@gmail.com>
 
-
-
-On 12/14/26 14:11, Vincent Guittot wrote:
-> On Mon, 14 Dec 2026 at 13:48, Lukasz Luba <lukasz.luba@arm.com> wrote:
->>
->> Hi Vincent,
->>
->> On 12/11/26 14:11, Vincent Guittot wrote:
->>> Instead of parsing the entire EM table everytime, add a function to get the
->>> previous state.
->>>
->>> Will be used in the scheduler feec() function.
->>>
->>> Signed-off-by: Vincent Guittot <vincent.guittot@linaro.org>
->>> Acked-by: Rafael J. Wysocki (Intel) <rafael@kernel.org>
-
-[snip]
-
->>> +static inline int
->>> +em_pd_get_efficient_state(struct em_perf_state *table,
->>> +                       struct em_perf_domain *pd, unsigned long max_util)
->>> +{
->>> +     return 0;
->>> +}
->>
->> That is odd, since 0 would the valid state for existing EM.
->> Why we cannot return the -EINVAL ?
+> mt7530_port_fdb_dump() walks the whole ARL table and reports every
+> entry whose port map contains the port. Since MDB support was added,
+> mt7530_port_mdb_add() installs multicast groups as static entries in
+> the same ARL table, so these groups are also reported through the
+> unicast FDB dump.
 > 
-> Yes probably
+> This happens whenever a multicast group is offloaded to a port, e.g.
+> with "bridge mdb add dev br0 port swp0 grp 239.1.1.1" or by IGMP/MLD
+> snooping: the group address then shows up in "bridge fdb show" as a
+> static FDB entry of that port.
 > 
->> Do you need this in fair.c even if there is no CONFIG_ENERGY_MODEL?
+> Skip multicast addresses in the dump, as done for b53 in commit
+> d42bce414d1c ("net: dsa: b53: skip multicast entries for fdb_dump()").
 > 
-> find_energy_efficient_cpu() ->
-> find_pd_cost()->em_pd_get_efficient_state();
-> em_pd_get_previous_state()
-> and find_energy_efficient_cpu() -> find_pd_cost() are always compiled
-> but behind the static key sched_energy_present
-> 
+> Fixes: 5a30833b9a16 ("net: dsa: mt7530: support MDB and bridge flag operations")
+> Signed-off-by: Alex Guo <alexguo1023@gmail.com>
 
-Thanks for the confirmation.
-Yes, I have seen that code, but wasn't sure if that would
-be always compiled. Let me review that code.
+LGTM.
 
-BTW, in general I'm supporting your idea from the patch set,
-to look a bit more deeply for a better CPU candidate in EAS,
-not only the one with highest spare capacity in the PD.
-I will try to do experiments with the power meters.
+Reviewed-by: Daniel Machon <daniel.machon@microchip.com>
