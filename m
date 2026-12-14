@@ -1,101 +1,107 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=fail smtp.remote-ip=209.85.222.178
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=fail;
-	t=1797238848;
-	b=DvtFaiNCTvpAKU0SiL2RoADyNhfOhgp+my0oGn35mMWpBGDgTsCPGNsOX0fayUo/Vtge
-	 tBw9CLpi2HnvDK730lvps1WXpuwPjlCWgEFmugV1J8+uo+6hqI48f3tshdfSkLfYYhJy1
-	 U0beD64LFrhb87mZrBt3sVEiaOUlvJ6ACqEJoUfFk29+pOmhBNgTUTwuPkK0DSntvDkqo
-	 1IVCIGMvmxLEw9R/cTlVn8fKPmdM97BT9MH+HVyqEhZHdgBtaXi1u/Via6W7N/kQ1i+Gp
-	 +D0+flEzVVjLm/3Vz4gYMEth4y1T/ETLywTNl6WVyqFnqcymTVLyAZt4/n5fUnOx/Eg==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797238848;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=170.10.129.124
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1797238868;
+	b=UKFJ0EV1vhiWph8ElXNCUGg6uW8fjdiEWqo2Fyq7SnE7eAxJGroLosF78uHv44nE+qeT
+	 agoV8W2JQAiSs3AnL36mTvsAJOTCpWxtDphmYXbmUlkJPkNfvDDbCsU0huEh2Kz6krrKa
+	 LNEgPUOXUcIRfCwjrZXHrT8MV9x8kmjRGx/7peh9tPYZROf3N+zwLkI36oKid5Gp9v8bB
+	 YPkf/fRmBDnh4SRBVNkcmPnGKuclpkpfThaj9FCWqcThytwytI6aaU9qwSF6VGNbNycBH
+	 MOoLQQiuueiHpRKRCI/0nvuz5oFwJ2xVBEx0gN8AvSqrgHHm96OoU5Dhvg8D8YdCasw==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797238868;
+	h=DMARC-Filter:DKIM-Signature:Received:X-MC-Unique:
+	 X-Mimecast-MFC-AGG-ID:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
-	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
-	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
-	bh=7e34nmnMXI0bM5HOelehneJmJESr+KV/aLvT2r1Ta04=;
-	b=M0iufNnfwEv6A4pmgtM0yPajReAK/vdbFi7VQkdmU8n+vdO9O2EhssCtJ3y2DOSDScD8
-	 nr4zlh/GFJYZRjrJby+U+WfTjXtzGyn2ddaroXmGgLXLZG+zIH5GQzbprGiXDnaNzcEui
-	 1MeXBnVCdHbsE71S5m4173mG81k6XzWWuEwWAA4EA+TRF13hMUPOSvNUsnz4K1At8ccJ9
-	 KKpVZwlUoDyeVJkEBhJnlnCsyXbZbWKVyIBrrygvVOISPAJQuoGIXTsZAs6WxZtcoVl8R
-	 /j7DA47dscdbuV9q69cKZehQQLKAEFvqozY0PveWXTXAB12zG2EV1L+eCwKZ3jLzORA==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=K3ONsJIv;
-	arc=fail smtp.remote-ip=209.85.222.178
-Received: from mail-qk1-f178.google.com (mail-qk1-f178.google.com [209.85.222.178])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 X-Received:Received:Message-ID:Date:MIME-Version:User-Agent:Subject:
+	 To:Cc:References:Content-Language:From:In-Reply-To:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=TaTtph8uLHiTZBjGjh6sK95k/UB7GAC5nPlODsj7jIU=;
+	b=twTiltOlKypMHsqI9tdLmrWOJhhGkiu+BWHa635KLu9WYsAjQiH2Whr7EsXtXhAYecJB
+	 l/3xKTZMOgLbbdbBIJ2drsEcGichyeo/yN2x4iv3RIrnkZ4cPyTBzegqXtSl61FxjWmtf
+	 e2+aRnbXi9RGxz0T7NK4pPah9E/S1MbdHRYqNFonZkT33zh61Tsgwet0YXopQp8EGcCjK
+	 KKFRQx1mmb+JTKjgAHH8Z74uFYbfs7BRjNYWlC2tmUAIXZFlnzT16msMzTMvesjWrVqVx
+	 UYpTX2VqCGFcfESnenK+vNjv3akVxujjMa5pnL9JBYh4OyMAugZMA9ADnYP4JL8qaUg==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=redhat.com;
+	spf=pass smtp.mailfrom=redhat.com;
+	dkim=pass header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b="hB/G1UBE";
+	dkim=pass header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=google header.b=XysgLDoW;
+	arc=none smtp.remote-ip=170.10.129.124
+Received: from us-smtp-delivery-124.mimecast.com (us-smtp-delivery-124.mimecast.com [170.10.129.124])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1C7D5606A31D
-	for <linux-kernel@vger.kernel.org>; Mon, 14 Dec 2026 09:00:47 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 1C7D5606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8F441606A329
+	for <linux-kernel@vger.kernel.org>; Mon, 14 Dec 2026 09:01:07 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8F441606A329
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=redhat.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=redhat.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=K3ONsJIv
-Received: by mail-qk1-f178.google.com with SMTP id af79cd13be357-949589c1495so276709585a.3
-        for <linux-kernel@vger.kernel.org>; Mon, 14 Dec 2026 01:00:47 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1797238847; cv=none;
-        d=google.com; s=arc-20260327;
-        b=raVjhnpcxUKfRX4q5gFgOw/ixBe7kWQdiOpT3/MbBImEEp/5X3db4lRjDKwzaeeD3d
-         EnXhvFo1KOkPG1Bnh/PKYJyERFAzPpL0RpFCzFp3CnRM47sJTyApW5hBqVI46X3aMO8x
-         ecbBWiy8sSn1K3JYCIz2FXeOfVtZCgGoTSeo5RJe1z7XmSvfA3jT3n9sQNO9k2uPeWWW
-         lvvjiT860WEpx9XHYvpRQEE5wvAucBVvG4JDHNdzpWwqZOiGfb6TQ0yJPHfWK5L6kR2J
-         O4HDOrx5pxUNbspw+2gY9dxC+MJy/5BXXLFAD3bAZjD188Nuole5SvktFl0zrLyAFNax
-         4tOQ==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=content-transfer-encoding:cc:to:subject:message-id:date:from
-         :in-reply-to:references:mime-version:dkim-signature;
-        bh=7e34nmnMXI0bM5HOelehneJmJESr+KV/aLvT2r1Ta04=;
-        fh=CcyOEVpDiVyFHFetG5ISCdHO/MPUCAxBUfI3xNcBbWA=;
-        b=D3CVqxE1WJlWDXNm8DzQ+wI6PkUE8MdjbguNUlpRGjlo18DxvgWKFlaG9RsPn3rFRL
-         kZeTf4EXGbeMallZkETwvhBhd3Ey+40dt9F2mH1F/d/6X3cysmpA8VNE5cdqLX7iV2u1
-         fZLwl/3N7WNhYh9a4O+gKkENz59mtOwfpHE5hARIbd3ExSwlWr2/jQQBichQVu1LQ85h
-         VwqqBw1ymLqX90g5HewxBzK4sAv6FMiA3jR27Eo6LPAnF7ZsoJEMQ/qv2Q5Pl2LXGzyy
-         tstyHQlnr1whk1bzpyt6wHcv06JrLk4dp9m4+huIICTWer2yu4gFHhz7k4TsmmtEBXON
-         v5Sw==;
-        darn=vger.kernel.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
+	dkim=pass (1024-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=hB/G1UBE;
+	dkim=pass (2048-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=google header.b=XysgLDoW
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=redhat.com;
+	s=mimecast20190719; t=1797238866;
+	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
+	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
+	 content-transfer-encoding:content-transfer-encoding:
+	 in-reply-to:in-reply-to:references:references;
+	bh=TaTtph8uLHiTZBjGjh6sK95k/UB7GAC5nPlODsj7jIU=;
+	b=hB/G1UBEDX6oTelNJybokeR0pF64XP0euTKaJcywkUjNx8EGmWnP/mkUhnbr2pTZ9bPijq
+	qyJZE5P4vr+ZiUv4gR+Kc6SQgrM7cY991vMl2Sj6E2FhCZq+KhoOQeRjwCrdcX2/Fw2ndU
+	xWe4i6cuYjQjzKGWvf6tXm9zDI9IlBg=
+Received: from mail-pf1-f197.google.com (mail-pf1-f197.google.com
+ [209.85.210.197]) by relay.mimecast.com with ESMTP with STARTTLS
+ (version=TLSv1.3, cipher=TLS_AES_256_GCM_SHA384) id
+ us-mta-657-MRC9JevfOQ2vLtwuYSETnQ-1; Mon, 14 Dec 2026 09:01:05 +0000
+X-MC-Unique: MRC9JevfOQ2vLtwuYSETnQ-1
+X-Mimecast-MFC-AGG-ID: MRC9JevfOQ2vLtwuYSETnQ_1797238864
+Received: by mail-pf1-f197.google.com with SMTP id d2e1a72fcca58-8bfe396acb4so2192752b3a.1
+        for <linux-kernel@vger.kernel.org>; Mon, 14 Dec 2026 01:01:04 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797238847; x=1797843647; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=7e34nmnMXI0bM5HOelehneJmJESr+KV/aLvT2r1Ta04=;
-        b=K3ONsJIvGj+nsMtiLThg0fdcKFi76uTR5rtfVY60E1mo4xuZMYW6EWurUVRpIuB0BR
-         vS2Bg9Fj3SLATcf5py44r0uAqexSyKg7wH7EhiEjGI4cB1ShHNhlEjkVS5qkkZFPbS9K
-         iaO8w08kGcp1BDFRUx9W080T0YSST5NGeX4wbxxqV1yEovBsU4toCVjOfmb+pYaBGkvt
-         7eMrYuOYq2nsLfPAp+qOsK5Hpiq8Fysb04jNLF7317ZSytmo6/J0gWHigVCuiecUYLI8
-         6evkb2hijsmM1roMf6dwIW0qG1TBA9InhovCuzd/kBeTMJIIUeRAMJEdA2aAfJtpt3Dp
-         I7Pg==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797238847; x=1797843647;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+        d=redhat.com; s=google; t=1797238864; x=1797843664; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:in-reply-to:from
+         :content-language:references:cc:to:subject:user-agent:mime-version
+         :date:message-id:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=7e34nmnMXI0bM5HOelehneJmJESr+KV/aLvT2r1Ta04=;
-        b=Sjtdmf4VjKNm223nWc/vwg/duKw4Qyt00RR3rzbCLUEciBiH0a18yXObrxfcAjcSkL
-         I7iIQB8Ll3thkpT1JYjq9TyCHNyn9RuXdKHKnlRA2Ww3bwG8Hl8u1QsyfhZcuWTGtL9c
-         jBacje5NW0HzCcb4bBM5OiPEagzCYD5jNDULCvNpx8UMzZz74Mkx5D42QdrC5lIuVgKL
-         n0xTc3tTKb1Fi38nUvWcCvKqbdMZoLS8XcKqlowQiI6ydPA72I+1JgxRpU2WP6hyo1KX
-         8cuJblw/WwYbhERXuaTjNiKiuSeIYP5b/dgTXnrMH9YpyJSD4enc3AOmHyvzMNXR6aMc
-         Y56A==
-X-Forwarded-Encrypted: i=1; AL+hErHcaLrJxDdC32tiMoaer8iWCtXMBeVpt59xpypAPYF3BU4+mrONizSUR1BTpwMOc0zpoejGNZgCDzLEcts=@vger.kernel.org
-X-Gm-Message-State: APuU4Z+Q7i2FLa73tbzGkDPWpFe+0lfdkUPHozTnXtykjGKA/UY6/tz8
-	OUMdP81HVh0f+MqdH4PBHNuBfaXyjxo+LkJ7gWeNytuYPfDxJP8PfCtAEeeX8zyFyEZieaeYRUR
-	r59ViC4IqI4vKUtO+UJb+QKSdKUoiV10=
-X-Gm-Gg: AZFdTZdoPQGiEXF4LvOXkW14R5oYTykG58BKTExggBmo1YPUCOFXBkteZozFEGjpAEb
-	RvlzFzPRsPQ9KdfXaRMNpbg8giHyKITL8RUCwdF45MFinzO2H5SK8d3tc6QQeL8mnRusCKSVNup
-	LADMCtfRAWbpt4mGtGm4dWMoCv6DAvV49wx9kv4xULM1Fv0c8Q3zXlC6I/XybpMAWlwVZYeOuJO
-	ef5oof66VhJ8sK93739kVnExGWxhdVZD2KTwIzrVTOsba3glAfBA3Sj7CI6imRaP8V7wYWzY0mB
-	n/5kmI7gji1qNFEVCzWrovXKO/+/G7gxqcntSc+l520Yl9LIhStlyFi8uJIgCCpZDa5evibtR2R
-	WnanF+NR9dukZIcfFFfHUL+ZM7XrfHoPk+fn9frN4kUCkT5EdVXnwUvEcJt7tBn80iA2j8n+QkW
-	uw7R3OGsjFEApOW0U6GxTny26SDvTazt3WdC9RYAMzc8TcqS4CJJvA9Mk=
-X-Received: by 2002:a05:620a:480e:b0:947:7857:bb7c with SMTP id
- af79cd13be357-94b003a7f4dmr1148324385a.33.1797238847003; Mon, 14 Dec 2026
- 01:00:47 -0800 (PST)
+        bh=TaTtph8uLHiTZBjGjh6sK95k/UB7GAC5nPlODsj7jIU=;
+        b=XysgLDoWVzxbABnF3BQ2xxK6V0/0m6uKPDwTTjdbF3kt0V0TclKnB/mTUgSjWl+L6Q
+         kCW3VcKD7UpZPclcIhHmQgrwt9GfSFX8VqdZLQ+8M8Z4VSqccmKYcqGpzpXEyd9X1e5S
+         fFQDGOpwMbSb4OPEXJW0HLkqr8OyjJ0XlXKcGCvC3ut3jX0m8rueKOGedhR8Kq9Mqe/Y
+         3u1+RQTeeu4erpQdLqSlc8seHX+ndTTG1BdFym82sjIF+cpRz0nC5NM2wv3yvNW9e0mY
+         XS9DM4wLuU2OKQhPanA5bCyUpDHUp8tibcMqcGSL/Q2ouA4tf5HcVMTPUBMIyTsycChn
+         7OOQ==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797238864; x=1797843664;
+        h=content-transfer-encoding:content-type:in-reply-to:from
+         :content-language:references:cc:to:subject:user-agent:mime-version
+         :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=TaTtph8uLHiTZBjGjh6sK95k/UB7GAC5nPlODsj7jIU=;
+        b=iXTCJd3LK0FF2vCgyRx56f4eDPg3hCeqKpaBqU/sA3KaQRMnLpeUdbdFzQ6yFivnJ7
+         bDcvR/iVQDLRYLyRvGXEJsXPE/Dai+3O/9l34ALCRBnrokuWOvKzVdx27oyBkoOhVBAE
+         pZMe0S4u6RPyxTzxGJ86NCSBxplU9j/M74FV+ozzZmI6FcQgdFC6pAgpWifQgGmbbzbU
+         QE0iqnICnxi6vtUkRC1dVjbm5U3RtDgpYOX4Tz+TtjxGgpYOiKsYyoi8QvTIAVtUFtH4
+         GmXL9JmRssCwVP0fh6i+THQCGBaO4R6KOoA50rFN7pUKxhUXBIJCuH8qH3RRQ2mSKKKc
+         zeBA==
+X-Forwarded-Encrypted: i=1; AL+hErHFALJCDAUOAedXbo9K3YW8ZCDDnQKGzwdi+sgPT350Ux1Jijs+hkzLjXHjbgV8E1DGBY4foNiq0d7269I=@vger.kernel.org
+X-Gm-Message-State: AB4q+uFCM1yhsMedPgATEA3XXcjH/8VzHggxTQf9ZTtenZiLvDahUmxr
+	Amu+k+H+wyOfCnFHJg9W71dVBi3Wrux7qvL5bO9pFmrAQwX+hC/U/Rfyjs6WUs6F7zb/XvPUbFW
+	5/wrgZjD/vtHHw8ttoD7zZvCPL05Dap+dRPNYhGrD/vf2GXTd3/dV9joQkEu+/QpVTQ==
+X-Gm-Gg: AZFdTZenGSemU6OZ/gPNibn1vpBYBGcwmzmdc8mWKKFDpns1x4obMzaCrVYSUvBkoGw
+	vPiNdkHPBZkm1955HYrlNmCWofVt+MfkZIIMDKoB5FpmDpwZDWqwYZRceNP3YEKXchznL6XQcVb
+	0oLEPheNDyz3bQqzkCe7DUQOg9Sce9X9gre64zASBfn8BIRsIh9kofBPxt3iaewdyOllJhLJwTd
+	M2MXEfrySa6d9llS7Iu6odQv98oKKnJA/lBu8gfGsOAFSdpSGIlyEYyyqQaWcyaBso65iFj/fUv
+	ouBQgeBzT+dOobYCAaJmCJ8YOFNpBXfZgrqFvqHYGxIfC8kbIvpaR3HdfZJkAtA5qpvwZqWbdVi
+	FgxM2Lwzvq60f9cO7dViJspTNDlA62JZIL7X+LmIo8mC0ShD3aF+gJHeP/cIIR+eXbRxt
+X-Received: by 2002:a05:6a00:194b:b0:8b5:9654:d340 with SMTP id d2e1a72fcca58-8e983e3919bmr4818387b3a.33.1797238863814;
+        Mon, 14 Dec 2026 01:01:03 -0800 (PST)
+X-Received: by 2002:a05:6a00:194b:b0:8b5:9654:d340 with SMTP id d2e1a72fcca58-8e983e3919bmr4818343b3a.33.1797238863260;
+        Mon, 14 Dec 2026 01:01:03 -0800 (PST)
+Received: from [10.76.99.122] ([115.110.236.142])
+        by smtp.gmail.com with ESMTPSA id d2e1a72fcca58-8ea44d937bbsm3090430b3a.30.2026.12.14.01.00.58
+        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+        Mon, 14 Dec 2026 01:01:02 -0800 (PST)
+Message-ID: <22329986-0c34-4a90-889b-850e5227fbc9@redhat.com>
+Date: Mon, 14 Dec 2026 14:30:57 +0530
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -105,69 +111,78 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <20261214082318.3538175-1-guozh23@xiaopeng.com>
-In-Reply-To: <20261214082318.3538175-1-guozh23@xiaopeng.com>
-From: Max Filippov <jcmvbkbc@gmail.com>
-Date: Mon, 14 Dec 2026 01:00:33 -0800
-X-Gm-Features: Aa3M54ri04pWxaW6b2zjwYO-Rw8y36r4sFCLXygSI9zuDSim--c_h3H6bZYd83I
-Message-ID: <CAMo8BfKm6vcOJgPwqG=GGiAH9rTAHWODEZDWFKEqodYwh_Awdw@mail.gmail.com>
-Subject: Re: [PATCH] clk: cdce706: reject a divider rate that has no usable parent
-To: Guo Zihao <guozh23@xiaopeng.com>
-Cc: Stephen Boyd <sboyd@kernel.org>, Brian Masney <bmasney+clk@redhat.com>, 
-	Jerome Brunet <jbrunet+clk@baylibre.com>, Michael Turquette <mturquette@linaro.org>, 
-	linux-clk@vger.kernel.org, linux-kernel@vger.kernel.org, 
-	stable@vger.kernel.org
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH 2/2] selftests/liveupdate: Test ENOTTY for foreign ioctls
+ with a NULL argument
+To: Chris Down <chris@chrisdown.name>, Mike Rapoport <rppt@kernel.org>,
+ Pratyush Yadav <pratyush@kernel.org>, pasha.tatashin@soleen.com
+Cc: Shuah Khan <shuah@kernel.org>, Shuah Khan <skhan@linuxfoundation.org>,
+ Pasha Tatashin <tatashin@kernel.org>, linux-kselftest@vger.kernel.org,
+ kexec@lists.infradead.org, linux-kernel@vger.kernel.org,
+ linux-api@vger.kernel.org, kernel-team@meta.com
+References: <cover.1796710977.git.chris@chrisdown.name>
+ <0067006dae21492b44e9862a1a4430e933bbcbb4.1796710977.git.chris@chrisdown.name>
+Content-Language: en-US
+From: Mukesh Pilaniya <mpilaniy@redhat.com>
+In-Reply-To: <0067006dae21492b44e9862a1a4430e933bbcbb4.1796710977.git.chris@chrisdown.name>
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 7bit
 
-On Mon, Dec 14, 2026 at 12:23=E2=80=AFAM Guo Zihao <guozh23@xiaopeng.com> w=
-rote:
->
-> cdce706_divider_determine_rate() searches the dividers that bring the PLL
-> frequency into its supported range:
->
->         unsigned long best_diff =3D rate;
->         unsigned long best_div =3D 0;
->         ...
->         for (div =3D CDCE706_PLL_FREQ_MIN / rate; best_diff &&
->              div <=3D CDCE706_PLL_FREQ_MAX / rate; ++div) {
->                 ...
->                 if (diff < best_diff) {
->                         best_diff =3D diff;
->                         best_div =3D div;
->                 }
->         }
->
->         div =3D best_div;
->         hwd->div =3D div;
->         ...
->         req->rate =3D req->best_parent_rate / div;
->
-> best_div is only written when the loop finds a candidate.  A rate above
-> CDCE706_PLL_FREQ_MAX makes both bounds of the loop zero, so the loop make=
-s
-> no usable iteration, best_div stays zero, and the rate request divides by
-> zero at the end.
->
-> Return an error when no divider was found.
->
-> A userspace copy of the function, asked for 400 MHz, is reported by UBSan=
-:
->
->   runtime error: division by zero
->
-> A request for 1 MHz picks divider 100 and is unaffected.
->
-> Fixes: 0c7665c35602 ("clk: TI CDCE706 clock synthesizer driver")
-> Cc: stable@vger.kernel.org
-> Reviewed-by: Guanglei Zhu <zhugl3@xiaopeng.com>
-> Signed-off-by: Guo Zihao <guozh23@xiaopeng.com>
+On 08/12/26 11:53 am, Chris Down wrote:
+> Check that another driver's command whose number falls inside the ioctl
+> table of /dev/liveupdate or of a session fd fails with ENOTTY when its
+> argument is NULL, and that a known command with a NULL argument still
+> fails with EFAULT.
+> 
+> Signed-off-by: Chris Down <chris@chrisdown.name>
+Reviewed-by: Mukesh Pilaniya <mpilaniy@redhat.com>
+
 > ---
->  drivers/clk/clk-cdce706.c | 2 ++
->  1 file changed, 2 insertions(+)
+>  tools/testing/selftests/liveupdate/liveupdate.c | 17 ++++++++++++++++-
+>  1 file changed, 16 insertions(+), 1 deletion(-)
+> 
+> diff --git a/tools/testing/selftests/liveupdate/liveupdate.c b/tools/testing/selftests/liveupdate/liveupdate.c
+> index 3e5a29b070f5..f3d4589d3915 100644
+> --- a/tools/testing/selftests/liveupdate/liveupdate.c
+> +++ b/tools/testing/selftests/liveupdate/liveupdate.c
+> @@ -534,12 +534,18 @@ TEST_F(liveupdate_device, preserve_many_files)
+>  #define LUO_NR_BELOW_SESSION_BASE	(LIVEUPDATE_CMD_SESSION_BASE - 1)
+>  #define LUO_NR_MAX			_IOC_NRMASK
+>  
+> +/* Hmm, it's another driver's command, but with a familiar number! */
+> +#define LUO_FOREIGN_CMD(nr)		_IO('T', (nr))
+> +
+>  /*
+>   * Test Case: Unknown IOCTL Numbers
+>   *
+>   * Verifies that command numbers outside the ioctl tables of /dev/liveupdate
+>   * and of a session fd fail with ENOTTY, not EINVAL, which is reserved for a
+> - * known command with a bad argument.
+> + * known command with a bad argument. Also verifies that a command whose
+> + * number is in the table, but whose type is not LUO's, fails with ENOTTY
+> + * even when its argument cannot be read, while a known command with the
+> + * same argument still fails with EFAULT.
+>   */
+>  TEST_F(liveupdate_device, unknown_ioctl_number)
+>  {
+> @@ -567,6 +573,15 @@ TEST_F(liveupdate_device, unknown_ioctl_number)
+>  			buf), 0);
+>  	EXPECT_EQ(errno, ENOTTY);
+>  
+> +	EXPECT_LT(ioctl(self->fd1,
+> +			LUO_FOREIGN_CMD(LIVEUPDATE_CMD_CREATE_SESSION), NULL), 0);
+> +	EXPECT_EQ(errno, ENOTTY);
+> +	EXPECT_LT(ioctl(session_fd,
+> +			LUO_FOREIGN_CMD(LIVEUPDATE_CMD_SESSION_PRESERVE_FD), NULL), 0);
+> +	EXPECT_EQ(errno, ENOTTY);
+> +	EXPECT_LT(ioctl(session_fd, LIVEUPDATE_SESSION_GET_NAME, NULL), 0);
+> +	EXPECT_EQ(errno, EFAULT);
+> +
+>  	ASSERT_EQ(close(session_fd), 0);
+>  }
+>  
 
-Reviewed-by: Max Filippov <jcmvbkbc@gmail.com>
+-- 
+Regards,
+Mukesh Pilaniya
 
---=20
-Thanks.
--- Max
