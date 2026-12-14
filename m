@@ -1,80 +1,86 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=92.121.32.54
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797244816;
-	b=psFiPKtlzlH676kLbo+IvQ0490I/xBg9cecwpkIt05fO4zFZOcaUHvYexcDXEKFGl9zs
-	 l2RVOhH4VAwnOXsReeaP5MH7Ureg42XdtTDx1lkSuKpxVn25a2RdreLDaHSRsktZt0kiQ
-	 HHLedBRoA1ran+Urs+Rt7mexltbJVQOlpUVfEGDb0m4Vzk4xZpmZT/58DgVWLD7DIK24j
-	 VWxI1xZCzF3NuAZfyi9m7x25GJBz/PWyT/fV8VuG/N3i5cFdT7VHtpgOy/CHD0E7HKz8K
-	 ALbwAPsCYpjrdG+Q5ah+mXxBsbrjyfkaLTy9ixK9lVZ5Qj+2FyRJCGiAhUhiwPCqRCQ==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797244816;
-	h=DMARC-Filter:Received:X-Virus-Scanned:Received:Received:DKIM-Filter:
-	 DKIM-Signature:Received:From:To:Cc:Subject:Date:Message-Id:X-Mailer:
-	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
-	bh=EP/3SuB+MhAjw5+EtzZP+WIPpF3W7N4Q1NkPptyXaT0=;
-	b=M3C+qR+IewcTpjIDYdOSPMpf6ZV4SGWboI5tyIUH+7tKrp7W2J69k0bHqtBKGTc0YXxr
-	 nUyIP9S9NC54vxAsLitlGatLRvI6Z1F7QXi3m1ZqhUdLuzSVl7L3wHYtwhFDtKvNsg0UO
-	 GolVJ01x5M/5RpAR2tJIkTZ3Ai8vxdUptWkKGLreiOW6kxaDDrBHoRlZ8vH1fxYuF7kcB
-	 FH+iRZ8PnA00b0JibqCReHeUqAVKoljy45Vx4RGfEDWxmFuDznwKzqBHxi0623wTNW2Ux
-	 ky/3922NpTDbSoJY8HlXcAsNwT58WB4JWuSdObRfrDOvX9UlgcuuO6tYDWo+87duMcw==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=nxp.com;
-	spf=pass smtp.mailfrom=nxp.com;
-	dkim=pass header.d=nxp.com header.i=@nxp.com header.a=rsa-sha256 header.s=nselector2 header.b=U2CL2N87;
-	arc=none smtp.remote-ip=92.121.32.54
-Received: from inva129.nxp.com (inva129.nxp.com [92.121.32.54])
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1797244814;
+	b=ZeiSP2d+KAKx8Vttui/XG6fF1u5Qxvzp9wtnA6z30GfBpvNn014Z3bnWg+kRaEoLXjRx
+	 gVHgGD1YNfRlpkmz6IqVAsHT0/byv8Kbvn+J4dNvlDOLAK8RDk7fvlsYs7g1LXmBQwPH0
+	 cKzIUAZCwmcqBpnjYSFbvwmfk0Oysm3Vr3F5RRMDSJvZaSNq2Lebz7x0vN6mcZOI4s08x
+	 /dynmwLEwv0pVTqhtUBZOPl9ItfJnhEWj+2XxI6FcQRI0eVbKzYe+8dG8SQOtO4CyEGDl
+	 c8COobgE1Vz+NkiwUvAMXzhASt70YJFEX80ROjemQybnQqZYaHaF1GUzHT1jCwFmIow==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797244814;
+	h=Received:DKIM-Signature:Received:From:To:Cc:Subject:Date:Message-ID:
+	 Content-Type:Content-Transfer-Encoding:MIME-Version:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To;
+	bh=08XUBjweaaAPnPJ5Bn7GuevejxNMFvOLkr6+1K9EzGY=;
+	b=yZUaTkRIhmn4aW/S3v0KTJTuYTTkJPlDW6b+YxrQFLNHhMaj1Ytd+thjsD3aXbsVTCOk
+	 euclMvD+YiAx3CuAafqvSy0LizgVwG9VkXoAfviibSCwZSbMPXsYCParUgMObaVABevzq
+	 JRWGjX3ZHrKa5Qb9ta5i5OHEe0Kc0/TLiFg/ITuqgacHgTqwc/at9KTJQ9WWPM1MyEJFU
+	 qmGBzlVK4gjUyJUuq4ExGk6JZZW95cfXHOScluuarLTYv4AbfmHTIBtCHwZ/yYkc9VApM
+	 slZpFLHkzq+Ag6WkuGaOXTV22zKBacPkZGC7VgCGtFYYKWR8t7riKcvlwmUmna4BiRw==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=I4kR5vSS;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	(No client certificate requested)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3881C606A68B;
+	Mon, 14 Dec 2026 10:40:13 +0000 (UTC)
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=I4kR5vSS
+Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
+ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
+	t=1797244813;
+	b=eE4rY/Vuk9YQKZ/EQfWeOJ5QWhODC94bkl7/H7r6FlC6AxqgwB8e3GI3IP3C1XOyymtK
+	 iwsa/DU50QY6CeWFlpZQZOqa+3OvXBkghHr7XZYIkvTGfHEPE8PRSDyvxYQpagV2jEG7G
+	 wGP1l0xMNQ8HlHRsZhWfhBGM/qOK4aMpGgkH8tx03wQB/fiHSTEO9UV9jAGVmYTqpRZPG
+	 dW9D2BgNX3xPhZYt4muLonEHXsqkXCOO5H/HGac6h8Qr7b85rq53ObHLaV9qVfQlu2RmP
+	 IiXdVwty+O+g9ydm0CJ+Bn+HMA4etBdXtMcv+0QJXltTFLc6Dmpx/mgp8txiRAzcpQA==
+ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
+	c=relaxed/relaxed; t=1797244813;
+	h=DKIM-Signature:Received:From:To:Cc:Subject:Date:Message-ID:
+	 Content-Type:Content-Transfer-Encoding:MIME-Version:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To;
+	bh=08XUBjweaaAPnPJ5Bn7GuevejxNMFvOLkr6+1K9EzGY=;
+	b=Q+kCf/dPHBoftlcomlHe/vaWoJm2BUHY1oHhJ6Yqj4MSAMDfwJ+CHTpX+JzoIaehI5C1
+	 skEmmovpO0maydFDkDaCaeUZrPzT9mkk61GhpZhUWg7HicrdJAgEBN2I4+GJ2Sd698sxP
+	 m21QENkCSRsOXwqT2XYzZrlK3CPAR4cyf7U2YrhsxYEZ2ybBp8anMAz17MoqrrcwAtMZO
+	 SmUpBvk0KOLPfIziJHbPINEGKaDElL4i25OR1J8L8JC0UuxzRCfDtY7Kcg8qdgy/XuTMd
+	 K0ZZfrRNGcez+6pOK+/pQBDLEnrzKaboG9FfCe7Cg9qxrCFj8coW9TC8iCmfmOTPl0Q==
+ARC-Authentication-Results: i=1; smtp.kernel.org; 
+	arc=none smtp.remote-ip=100.80.115.77
+Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3ABA3606A699;
-	Mon, 14 Dec 2026 10:40:15 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3ABA3606A699
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=nxp.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=nxp.com
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=nxp.com header.i=@nxp.com header.a=rsa-sha256 header.s=nselector2 header.b=U2CL2N87
-Received: from localhost (localhost [127.0.0.1])
-	by inva129.nxp.com (Postfix) with ESMTP id 59EF36000087;
-	Mon, 14 Dec 2026 11:40:08 +0100 (CET)
-X-Virus-Scanned: amavis at nxp.com
-Received: from inva129.nxp.com ([127.0.0.1])
- by localhost (inva129.nxp.com [127.0.0.1]) (amavis, port 10024) with ESMTP
- id CRg6Pte2hUGx; Mon, 14 Dec 2026 11:40:07 +0100 (CET)
-Received: from aprdc01srsp001v.ap-rdc01.nxp.com (aprdc01srsp001v.ap-rdc01.nxp.com [165.114.16.16])
-	by inva129.nxp.com (Postfix) with ESMTP id E1DE46000094;
-	Mon, 14 Dec 2026 11:40:06 +0100 (CET)
-DKIM-Filter: OpenDKIM Filter v2.11.0 inva129.nxp.com E1DE46000094
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=nxp.com;
-	s=nselector2; t=1797244807;
-	bh=EP/3SuB+MhAjw5+EtzZP+WIPpF3W7N4Q1NkPptyXaT0=;
-	h=From:To:Cc:Subject:Date:In-Reply-To:References:From;
-	b=U2CL2N87bsljXNc0Zp1SIl4X4vQSqci5VygFN9ULC6emNObPmB9k/+m1Rr1FGT8Tv
-	 wO6R8ADhwRv1YR6Ggb+KxGfr31DhbgUrmEjIKTCnH5Ekg7+0P2HZcoAy932Y593ND5
-	 SUcx4oyA9aW17zfmxxHlnerU9B2cwqxk6ENSu1zBANJ2v8Wyenabn0vVBIW0ZNlP3O
-	 +nVwGPmhlY4FKGmMeIg/hsmpePtayHTjmtfNKsXIGgWGNHqC6SxSy0K+6ENVvUeZpK
-	 vOJD+lRSqHLQN70cd9KXCGUWuS618DlFyC0TVFwcROQnVbwaryTopu2PKYK2Uy/0+o
-	 pZTKsCmwoyuyA==
-Received: from lsv031125.swis.in-blr01.nxp.com (lsv031125.swis.in-blr01.nxp.com [10.12.177.172])
-	by aprdc01srsp001v.ap-rdc01.nxp.com (Postfix) with ESMTP id 1D2D018000BA;
-	Mon, 14 Dec 2026 18:40:03 +0800 (+08)
-From: Shiv Prakash Gupta <shivprakash.gupta@nxp.com>
-To: andi.shyti@kernel.org,
-	robh@kernel.org,
-	krzk+dt@kernel.org,
-	conor+dt@kernel.org,
-	peda@lysator.liu.se,
-	linux-i2c@vger.kernel.org,
-	devicetree@vger.kernel.org,
-	linux-kernel@vger.kernel.org
-Cc: vikash.bansal@nxp.com,
-	priyanka.jain@nxp.com,
-	Shiv Prakash Gupta <shivprakash.gupta@nxp.com>
-Subject: [PATCH v4 2/2] i2c: mux: Add NXP PCA9641 I2C bus master arbiter driver
-Date: Mon, 14 Dec 2026 16:09:54 +0530
-Message-Id: <20261214103954.6091-3-shivprakash.gupta@nxp.com>
-X-Mailer: git-send-email 2.34.1
-In-Reply-To: <20261214103954.6091-1-shivprakash.gupta@nxp.com>
-References: <20261214103954.6091-1-shivprakash.gupta@nxp.com>
+	by smtp.kernel.org (Postfix) with ESMTPS id 6AB651F01563;
+	Mon, 14 Dec 2026 10:40:12 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797244813;
+	bh=08XUBjweaaAPnPJ5Bn7GuevejxNMFvOLkr6+1K9EzGY=;
+	h=From:To:Cc:Subject:Date:Reply-To;
+	b=I4kR5vSSmkyVsGpCvv8mOiWoc0neOX4OJXuczqN1EasyNTJY5hiHhzrOl7CbXNjFe
+	 NUph3lT9C6CIWxuZmS2M2qUJHttqsEo+VJmm/sRqRRRdaggtALogeNljXze3f1SVQg
+	 w/q2/fl8quNXkiyBktbmwVilcmHxfD8jP3gKcvuQ9MWWPW6ypxIviWuJkkr/c1z/1O
+	 61IT+J9AOjQVi0UdfciSvajuGW19aaqwmPR2wlXGKQMbE8M2lK70P2dmiMsiwAWt8p
+	 lggHh6rfiAjM8so/7oP7PERz15HwUfoeJOYG2uFKPuRGlwWau1otKJcKltP7ggvQNV
+	 U6g6FVIAqNePQ==
+Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
+	by lkml.kernel.org (Postfix) with ESMTP id C0CD953B0C;
+	Mon, 14 Dec 2026 10:40:11 +0000 (UTC)
+From: Bin Luo via B4 Relay <devnull+luob87709.gmail.com@kernel.org>
+To: Neill Kapron <nkapron@google.com>, 
+ Greg Kroah-Hartman <gregkh@linuxfoundation.org>
+Cc: linux-usb@vger.kernel.org, linux-kernel@vger.kernel.org, 
+ stable@vger.kernel.org
+Subject: [PATCH v8] usb: gadget: f_uac1_legacy: fix playback_work and
+ endpoint teardown races
+Date: Mon, 14 Dec 2026 18:40:09 +0800
+Message-ID: <20261214104009.2928-1-luob87709@gmail.com>
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 8bit
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -84,556 +90,719 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+X-Mailer: b4 0.16.0
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1797244809; l=22648;
+ i=luob87709@gmail.com; h=from:subject:message-id;
+ bh=WX/hkCnrEOR5LwpJNAwNj9fvtSk5DkdilIgEZR+Shi8=;
+ b=/BhsippxxTBtiFfd8c14DfqLcJ9MWlvl8gRLTtDmfmm7pP1cTW0jgtDQczIfoSzvMLrFNJI+4
+ QJTOiIO6eldDaeqs0k33RmCUOeXIghSqx6aRyWAsZz2woMmpZP0s3UW
+X-Developer-Key: i=luob87709@gmail.com; a=ed25519;
+ pk=qac/JyfPpjPD91IsbcZY5AvHG2LdM5meIPeVzh4kuN0=
+X-Endpoint-Received: by B4 Relay for luob87709@gmail.com/default with
+ auth_id=1739
+X-Original-From: Bin Luo <luob87709@gmail.com>
+Reply-To: luob87709@gmail.com
 
-Add a driver for the NXP PCA9641 2-to-1 I2C bus master arbiter.
+From: Bin Luo <luob87709@gmail.com>
 
-The PCA9641 allows two upstream I2C masters to share a single downstream
-slave bus using a lock/grant protocol: a master asserts LOCK_REQ, waits
-for LOCK_GRANT, sets BUS_CONNECT to close the switch, performs
-transactions, then clears LOCK_REQ to release the bus.
+Even after commit 212960cede37 ("usb: gadget: f_uac1_legacy: fix copy_buf
+lifetime on queue handoff and free"),
+drivers/usb/gadget/function/f_uac1_legacy.c still has several lifecycle,
+locking, and request-leak bugs around playback_work, out_ep, and copy_buf:
 
-The driver supports interrupt-assisted arbitration when INT0/INT1 is
-connected to a GPIO. The interrupt is requested as an exclusive hard IRQ
-that is disabled while idle and armed only in select_chan(). The handler
-disables the line and wakes the waiter, which always re-reads LOCK_GRANT.
-Polling mode is used when no usable interrupt is configured.
+1. f_audio_disable() is an empty stub and f_audio_unbind() only frees
+   descriptors without disabling audio->out_ep, draining in-flight OUT
+   requests, or cancelling audio->playback_work.  In f_audio_free(),
+   cancel_work_sync(&audio->playback_work) and the unlocked play_queue /
+   copy_buf cleanup run without first disabling out_ep or waiting for
+   active OUT completions, allowing an in-flight OUT completion to race
+   on audio->copy_buf or re-schedule playback_work after
+   cancel_work_sync() and access the freed f_audio / closed ALSA card.
 
-Signed-off-by: Shiv Prakash Gupta <shivprakash.gupta@nxp.com>
+2. Queued OUT requests completing with a non-zero status (e.g.
+   -ESHUTDOWN) or failing usb_ep_queue() / f_audio_buffer_alloc() leak
+   req->buf and req (and f_audio_set_alt(alt == 1) ignores
+   usb_ep_enable() errors and leaks requests on failure).
+
+3. In f_audio_set_alt() for alt == 0, audio->copy_buf and
+   audio->play_queue are accessed without holding audio->lock and
+   without disabling out_ep.  Likewise, f_audio_out_ep_complete() reads,
+   copies into, and updates audio->copy_buf outside audio->lock, racing
+   with concurrent f_audio_set_alt() / f_audio_unbind() / f_audio_free()
+   on another CPU.
+
+4. f_audio_out_ep_complete() runs in USB completion context (with IRQs
+   potentially disabled) but uses spin_lock_irq()/spin_unlock_irq()
+   instead of spin_lock_irqsave()/spin_unlock_irqrestore().
+
+Fix these issues by:
+- Introducing a struct f_audio_req wrapper (recording the creation
+  generation), a dedicated f_audio_out_complete() callback for OUT
+  requests, an out_ep_users counter with a base reference held from
+  f_audio_bind() until f_audio_teardown_out_ep(), and an out_reqs_live
+  counter synchronized with wake_up_var()/wait_var_event().  Holding a
+  base reference on out_ep_users avoids per-packet wake_up_var() calls
+  on the streaming path while ensuring f_audio_unbind()/f_audio_free()
+  wait for concurrent f_audio_set_alt(), f_audio_disable(), and
+  f_audio_out_ep_complete() callers before disabling out_ep, draining
+  out_reqs_live, freeing descriptors, and freeing audio.
+- Pinning out_ep via f_audio_out_ep_get()/f_audio_out_ep_put() across
+  f_audio_set_alt() and f_audio_disable(), disabling out_ep
+  synchronously in f_audio_disable_out_ep(), keeping usb_ep_queue()
+  outside audio->lock (avoiding recursive lock deadlocks on PIO UDCs
+  that give back requests synchronously), setting out_ep_enabled = true
+  and as_alt = 1 under audio->lock only after usb_ep_enable(out_ep)
+  succeeds, protecting audio->as_alt reads in f_audio_get_alt() with
+  audio->lock, and returning -ESHUTDOWN from the setup loop if out_ep is
+  disabled concurrently.
+- Protecting all audio->copy_buf accesses and play_queue insertions
+  with spin_lock_irqsave(&audio->lock, flags) while keeping
+  f_audio_buffer_alloc(), schedule_work(&audio->playback_work) (called
+  before usb_ep_queue() while audio is pinned), and usb_ep_queue()
+  outside audio->lock, avoiding rollover on oversized packets or empty
+  copy_buf, handling concurrent rollover after unlocked allocation, and
+  gating GFP_ATOMIC allocation retries with a 100 ms alloc_backoff
+  window cleared on expiry so a transient allocation failure neither
+  drains the OUT request pool nor suffers 32-bit jiffies wraparound.
+- Disabling out_ep in f_audio_disable(), f_audio_unbind(),
+  f_audio_free(), and f_audio_set_alt(), waiting for out_ep_users == 0
+  and out_reqs_live == 0, cancelling/disabling audio->playback_work, and
+  draining remaining play_queue/copy_buf buffers under audio->lock
+  before gaudio_cleanup() and kfree(audio).
+
+Tested in QEMU KVM (v7.4-rc4, KASAN + LOCKDEP + DEBUG_OBJECTS_WORK)
+using usbip-vudc + vhci_hcd + snd-dummy + g_audio across 32 cycles in
+four suites (repeated alt=1/alt=0/alt=0, alt=0 + immediate unload,
+disconnect/unload while out_ep active, and live ISO OUT streaming +
+buffer rollover + disconnect/unload), all passing with 0 KASAN,
+0 ODEBUG, and 0 Lockdep warnings.
+
+Fixes: c6994e6f067c ("USB: gadget: add USB Audio Gadget driver")
+Fixes: 8778eb0927dd ("usb: gadget: function: fix missing spinlock in f_uac1_legacy")
+Cc: stable@vger.kernel.org
+Signed-off-by: Bin Luo <luob87709@gmail.com>
 ---
- MAINTAINERS                         |   7 +
- drivers/i2c/muxes/Kconfig           |  15 +
- drivers/i2c/muxes/Makefile          |   1 +
- drivers/i2c/muxes/i2c-mux-pca9641.c | 464 ++++++++++++++++++++++++++++
- 4 files changed, 487 insertions(+)
- create mode 100644 drivers/i2c/muxes/i2c-mux-pca9641.c
+Changes in v8:
+- Remove the v7 deferred usb_ep_disable() mechanism (out_ep_submitting /
+  out_ep_disable_pending) and always disable out_ep synchronously in
+  f_audio_disable_out_ep(), eliminating the race between deferred
+  usb_ep_disable() and a subsequent f_audio_set_alt(alt == 1) or
+  reset_config(), and removing the extra per-packet lock round-trip.
+- Hold a base reference (1) on audio->out_ep_users from f_audio_bind()
+  until f_audio_teardown_out_ep() so streaming completions transition
+  >=1 -> >=2 -> >=1 without calling wake_up_var() on every packet.
+- Guard alloc_retry_jiffies with a bool alloc_backoff flag cleared once
+  the 100 ms backoff expires, preventing 32-bit jiffies wraparound.
 
-diff --git a/MAINTAINERS b/MAINTAINERS
-index 0382e6e5f600..f1a4b40de8d1 100644
---- a/MAINTAINERS
-+++ b/MAINTAINERS
-@@ -20306,6 +20306,13 @@ L:	linux-i3c@lists.infradead.org
- S:	Maintained
- F:	Documentation/devicetree/bindings/i3c/nxp,p3h2840.yaml
- 
-+NXP PCA9641 I2C BUS MASTER ARBITER DRIVER
-+M:	Shiv Prakash Gupta <shivprakash.gupta@nxp.com>
-+L:	linux-i2c@vger.kernel.org
-+S:	Maintained
-+F:	Documentation/devicetree/bindings/i2c/nxp,pca9641.yaml
-+F:	drivers/i2c/muxes/i2c-mux-pca9641.c
-+
- NXP PF5300/PF5301/PF5302 PMIC REGULATOR DEVICE DRIVER
- M:	Woodrow Douglass <wdouglass@carnegierobotics.com>
- S:	Maintained
-diff --git a/drivers/i2c/muxes/Kconfig b/drivers/i2c/muxes/Kconfig
-index 6d2f66810cdc..57d2ae8b30f7 100644
---- a/drivers/i2c/muxes/Kconfig
-+++ b/drivers/i2c/muxes/Kconfig
-@@ -64,6 +64,21 @@ config I2C_MUX_PCA9541
- 	  This driver can also be built as a module.  If so, the module
- 	  will be called i2c-mux-pca9541.
- 
-+config I2C_MUX_PCA9641
-+	tristate "NXP PCA9641 I2C Master Arbiter"
-+	help
-+	  If you say yes here you get support for the NXP PCA9641
-+	  2-to-1 I2C bus master arbiter.
-+
-+	  The PCA9641 arbitrates between two upstream I2C masters competing
-+	  for a single downstream slave bus using a lock/grant ownership
-+	  model. The driver waits for ownership by polling or, when an
-+	  interrupt line is described and usable, by using the INT0/INT1
-+	  output. Atomic I2C transfers are not supported.
-+
-+	  This driver can also be built as a module.  If so, the module
-+	  will be called i2c-mux-pca9641.
-+
- config I2C_MUX_PCA954x
- 	tristate "NXP PCA954x/PCA984x and Maxim MAX735x/MAX736x I2C Mux/switches"
- 	depends on GPIOLIB || COMPILE_TEST
-diff --git a/drivers/i2c/muxes/Makefile b/drivers/i2c/muxes/Makefile
-index 4b24f49515a7..a50df4013224 100644
---- a/drivers/i2c/muxes/Makefile
-+++ b/drivers/i2c/muxes/Makefile
-@@ -12,6 +12,7 @@ obj-$(CONFIG_I2C_MUX_LTC4306)	+= i2c-mux-ltc4306.o
- obj-$(CONFIG_I2C_MUX_MLXCPLD)	+= i2c-mux-mlxcpld.o
- obj-$(CONFIG_I2C_MUX_MULE)	+= i2c-mux-mule.o
- obj-$(CONFIG_I2C_MUX_PCA9541)	+= i2c-mux-pca9541.o
-+obj-$(CONFIG_I2C_MUX_PCA9641)	+= i2c-mux-pca9641.o
- obj-$(CONFIG_I2C_MUX_PCA954x)	+= i2c-mux-pca954x.o
- obj-$(CONFIG_I2C_MUX_PINCTRL)	+= i2c-mux-pinctrl.o
- obj-$(CONFIG_I2C_MUX_REG)	+= i2c-mux-reg.o
-diff --git a/drivers/i2c/muxes/i2c-mux-pca9641.c b/drivers/i2c/muxes/i2c-mux-pca9641.c
-new file mode 100644
-index 000000000000..150444421dad
---- /dev/null
-+++ b/drivers/i2c/muxes/i2c-mux-pca9641.c
-@@ -0,0 +1,464 @@
-+// SPDX-License-Identifier: GPL-2.0
-+/*
-+ * I2C bus master arbiter driver for the NXP PCA9641
-+ *
-+ * Copyright (C) 2026 Shiv Prakash Gupta <shivprakash.gupta@nxp.com>
-+ * Based on i2c-mux-pca9541.c by Guenter Roeck <linux@roeck-us.net>
-+ *
-+ * Datasheet: https://www.nxp.com/docs/en/data-sheet/PCA9641.pdf
-+ */
-+
-+#include <linux/atomic.h>
-+#include <linux/bitops.h>
-+#include <linux/completion.h>
-+#include <linux/delay.h>
-+#include <linux/device.h>
-+#include <linux/i2c.h>
-+#include <linux/i2c-mux.h>
-+#include <linux/interrupt.h>
-+#include <linux/irq.h>
+Changes in v7:
+- Drop audio->lock before calling usb_ep_queue() to avoid recursive
+  deadlocks on synchronous PIO UDCs (e.g. at91_udc, net2280).
+- Pin out_ep/descriptors/audio with out_ep_users across f_audio_set_alt()
+  and f_audio_disable() and remove the unlocked audio->out_ep read at
+  the top of f_audio_set_alt().
+- Call schedule_work(&audio->playback_work) before usb_ep_queue() in
+  f_audio_out_ep_complete() and add allocation-failure backoff.
+
+Changes in v6:
+- Clear audio->out_ep = NULL atomically under audio->lock before
+  disabling/waiting in teardown, skip rollover on oversized packets or
+  empty copy_buf, handle concurrent rollover after unlocked allocation,
+  and return -ESHUTDOWN on concurrent disable in f_audio_set_alt().
+
+Changes in v5:
+- Rebase onto gregkh/usb.git usb-next (above ba4bbac98e65 and
+  212960cede37) preserving bound_here on f_audio_bind() failure.
+
+Changes in v2-v4:
+- Track live OUT requests via struct f_audio_req and out_reqs_live with
+  wake_up_var()/wait_var_event(), protect copy_buf/play_queue/as_alt
+  under audio->lock, track per-request generation, and cancel/disable
+  playback_work before cleanup and free.
+
+ drivers/usb/gadget/function/f_uac1_legacy.c | 439 +++++++++++++++++---
+ 1 file changed, 374 insertions(+), 65 deletions(-)
+
+diff --git a/drivers/usb/gadget/function/f_uac1_legacy.c b/drivers/usb/gadget/function/f_uac1_legacy.c
+index a376d3c5e949..76a0ac72e117 100644
+--- a/drivers/usb/gadget/function/f_uac1_legacy.c
++++ b/drivers/usb/gadget/function/f_uac1_legacy.c
+@@ -11,6 +11,8 @@
+ #include <linux/module.h>
+ #include <linux/device.h>
+ #include <linux/atomic.h>
 +#include <linux/jiffies.h>
-+#include <linux/ktime.h>
-+#include <linux/module.h>
-+#include <linux/preempt.h>
-+#include <linux/workqueue.h>
++#include <linux/wait_bit.h>
+ 
+ #include "u_uac1_legacy.h"
+ 
+@@ -271,6 +273,15 @@ static void f_audio_buffer_free(struct f_audio_buf *audio_buf)
+ }
+ /*-------------------------------------------------------------------------*/
+ 
++struct f_audio;
 +
-+#define PCA9641_ID		0x00
-+#define PCA9641_CONTR		0x01
-+#define PCA9641_RT		0x03
-+#define PCA9641_INT_STATUS	0x04
-+#define PCA9641_INT_MSK		0x05
-+
-+#define PCA9641_CTL_LOCK_REQ	BIT(0)
-+#define PCA9641_CTL_LOCK_GRANT	BIT(1)
-+#define PCA9641_CTL_BUS_CONNECT	BIT(2)
-+
-+#define PCA9641_INTS_BUS_LOST	BIT(1)
-+#define PCA9641_INTS_LOCK_GRANT	BIT(2)
-+#define PCA9641_INTS_ARB	(PCA9641_INTS_BUS_LOST | PCA9641_INTS_LOCK_GRANT)
-+#define PCA9641_MSK_ALL		GENMASK(6, 0)
-+#define PCA9641_MSK_GRANT_ONLY	(PCA9641_MSK_ALL & ~PCA9641_INTS_LOCK_GRANT)
-+
-+#define PCA9641_ID_MAGIC	0x38
-+#define PCA9641_POLL_US		1000
-+#define PCA9641_IRQ_CHECK_MS	50
-+#define PCA9641_RECOVERY_MS	100
-+
-+struct pca9641 {
-+	struct i2c_client *client;
-+	struct completion grant;
-+	struct delayed_work recovery_work;
-+	atomic_t irq_fired;
-+	int irq;
-+	bool selected;
-+	bool release_pending;
-+	bool irq_cleanup_pending;
++struct f_audio_req {
++	struct f_audio *audio;
++	struct usb_ep *ep;
++	struct usb_request *req;
++	unsigned int gen;
 +};
 +
-+/* The mux core holds the parent adapter lock around select and deselect. */
-+static int pca9641_reg_write(struct i2c_client *client, u8 reg, u8 val)
-+{
-+	union i2c_smbus_data data = { .byte = val };
+ struct f_audio {
+ 	struct gaudio			card;
+ 
+@@ -281,6 +292,13 @@ struct f_audio {
+ 	struct usb_ep			*out_ep;
+ 
+ 	spinlock_t			lock;
++	bool				out_ep_enabled;
++	bool				out_ep_tearing_down;
++	bool				alloc_backoff;
++	unsigned int			out_ep_gen;
++	unsigned long			alloc_retry_jiffies;
++	atomic_t			out_ep_users;
++	atomic_t			out_reqs_live;
+ 	struct f_audio_buf *copy_buf;
+ 	struct work_struct playback_work;
+ 	struct list_head play_queue;
+@@ -318,12 +336,118 @@ static void f_audio_playback_work(struct work_struct *data)
+ 	f_audio_buffer_free(play_buf);
+ }
+ 
+-static int f_audio_out_ep_complete(struct usb_ep *ep, struct usb_request *req)
++static void f_audio_req_free(struct f_audio_req *areq)
+ {
+-	struct f_audio *audio = req->context;
++	atomic_t *live = &areq->audio->out_reqs_live;
 +
-+	return __i2c_smbus_xfer(client->adapter, client->addr, client->flags,
-+				I2C_SMBUS_WRITE, reg, I2C_SMBUS_BYTE_DATA,
-+				&data);
++	kfree(areq->req->buf);
++	usb_ep_free_request(areq->ep, areq->req);
++	kfree(areq);
++	if (atomic_dec_and_test(live))
++		wake_up_var(live);
 +}
 +
-+static int pca9641_reg_read(struct i2c_client *client, u8 reg)
++static struct usb_ep *f_audio_out_ep_get(struct f_audio *audio)
 +{
-+	union i2c_smbus_data data;
-+	int ret;
++	struct usb_ep *out_ep = NULL;
++	unsigned long flags;
 +
-+	ret = __i2c_smbus_xfer(client->adapter, client->addr, client->flags,
-+			       I2C_SMBUS_READ, reg, I2C_SMBUS_BYTE_DATA,
-+			       &data);
-+	return ret ?: data.byte;
-+}
-+
-+/* No atomic transfers: the arbiter can wait for an external master. */
-+static bool pca9641_cannot_sleep(void)
-+{
-+	return irqs_disabled() ||
-+	       (IS_ENABLED(CONFIG_PREEMPT_COUNT) && !preemptible());
-+}
-+
-+/* Retain failure state because the mux core may discard deselect errors. */
-+static int pca9641_release_bus(struct pca9641 *data)
-+{
-+	struct i2c_client *client = data->client;
-+	int ret;
-+
-+	ret = pca9641_reg_write(client, PCA9641_CONTR, 0);
-+	if (ret)
-+		ret = pca9641_reg_write(client, PCA9641_CONTR, 0);
-+	data->release_pending = !!ret;
-+	if (ret)
-+		dev_err_ratelimited(&client->dev,
-+				    "Failed to release bus: %d\n", ret);
-+	return ret;
-+}
-+
-+static int pca9641_mask_irqs(struct pca9641 *data)
-+{
-+	struct i2c_client *client = data->client;
-+	int ret;
-+
-+	data->irq_cleanup_pending = true;
-+	ret = pca9641_reg_write(client, PCA9641_INT_MSK, PCA9641_MSK_ALL);
-+	if (ret)
-+		return ret;
-+
-+	ret = pca9641_reg_write(client, PCA9641_INT_STATUS, PCA9641_INTS_ARB);
-+	if (!ret)
-+		data->irq_cleanup_pending = false;
-+	return ret;
-+}
-+
-+/* Retry failed cleanup even if no transfer follows; a peer may be waiting. */
-+static void pca9641_schedule_recovery(struct pca9641 *data)
-+{
-+	if (data->release_pending || data->irq_cleanup_pending)
-+		queue_delayed_work(system_freezable_wq, &data->recovery_work,
-+				   msecs_to_jiffies(PCA9641_RECOVERY_MS));
-+}
-+
-+static void pca9641_recovery_work(struct work_struct *work)
-+{
-+	struct pca9641 *data = container_of(to_delayed_work(work),
-+					   struct pca9641, recovery_work);
-+	struct i2c_client *client = data->client;
-+	int ret;
-+
-+	i2c_lock_bus(client->adapter, I2C_LOCK_SEGMENT);
-+	if (data->irq_cleanup_pending) {
-+		ret = pca9641_mask_irqs(data);
-+		if (ret)
-+			dev_err_ratelimited(&client->dev,
-+					    "Failed to mask/clear IRQ: %d\n", ret);
++	spin_lock_irqsave(&audio->lock, flags);
++	if (!audio->out_ep_tearing_down && audio->out_ep) {
++		atomic_inc(&audio->out_ep_users);
++		out_ep = audio->out_ep;
 +	}
-+	if (data->release_pending)
-+		pca9641_release_bus(data);
-+	pca9641_schedule_recovery(data);
-+	i2c_unlock_bus(client->adapter, I2C_LOCK_SEGMENT);
++	spin_unlock_irqrestore(&audio->lock, flags);
++
++	return out_ep;
 +}
 +
-+/* No I2C access here (waiter holds the lock); disable the level IRQ first. */
-+static irqreturn_t pca9641_irq_handler(int irq, void *dev_id)
++static void f_audio_out_ep_put(struct f_audio *audio)
 +{
-+	struct pca9641 *data = dev_id;
++	atomic_t *users = &audio->out_ep_users;
 +
-+	if (!atomic_xchg(&data->irq_fired, 1))
-+		disable_irq_nosync(irq);
-+	complete(&data->grant);
-+
-+	return IRQ_HANDLED;
++	if (atomic_dec_and_test(users))
++		wake_up_var(users);
 +}
 +
-+/* Slow-bus irqchips may sleep or do I2C in bus-lock callbacks; poll instead. */
-+static bool pca9641_irq_usable(unsigned int irq)
++static void f_audio_disable_out_ep(struct f_audio *audio,
++				   struct usb_ep *out_ep)
 +{
-+	unsigned int type = irq_get_trigger_type(irq);
-+	struct irq_data *d = irq_get_irq_data(irq);
-+	struct irq_chip *chip;
++	unsigned long flags;
 +
-+	if (!d || (type != IRQ_TYPE_LEVEL_LOW && type != IRQ_TYPE_EDGE_FALLING))
-+		return false;
++	spin_lock_irqsave(&audio->lock, flags);
++	audio->out_ep_enabled = false;
++	audio->as_alt = 0;
++	audio->out_ep_gen++;
++	spin_unlock_irqrestore(&audio->lock, flags);
 +
-+	while (d) {
-+		chip = irq_data_get_irq_chip(d);
-+		if (!chip || chip->irq_bus_lock || chip->irq_bus_sync_unlock)
-+			return false;
-+#ifdef CONFIG_IRQ_DOMAIN_HIERARCHY
-+		d = d->parent_data;
-+#else
++	usb_ep_disable(out_ep);
++}
++
++static void f_audio_teardown_out_ep(struct f_audio *audio)
++{
++	struct usb_ep *out_ep;
++	unsigned long flags;
++	bool drop_base = false;
++
++	spin_lock_irqsave(&audio->lock, flags);
++	audio->out_ep_enabled = false;
++	audio->as_alt = 0;
++	audio->out_ep_gen++;
++	if (!audio->out_ep_tearing_down && audio->out_ep) {
++		audio->out_ep_tearing_down = true;
++		drop_base = true;
++	}
++	spin_unlock_irqrestore(&audio->lock, flags);
++
++	if (drop_base)
++		f_audio_out_ep_put(audio);
++
++	wait_var_event(&audio->out_ep_users,
++		       atomic_read(&audio->out_ep_users) == 0);
++
++	spin_lock_irqsave(&audio->lock, flags);
++	out_ep = audio->out_ep;
++	audio->out_ep = NULL;
++	spin_unlock_irqrestore(&audio->lock, flags);
++
++	if (out_ep)
++		usb_ep_disable(out_ep);
++	wait_var_event(&audio->out_reqs_live,
++		       atomic_read(&audio->out_reqs_live) == 0);
++}
++
++static void f_audio_free_playback_buffers(struct f_audio *audio)
++{
++	struct f_audio_buf *play_buf, *tmp;
++	struct f_audio_buf *copy_buf;
++	unsigned long flags;
++	LIST_HEAD(to_free);
++
++	spin_lock_irqsave(&audio->lock, flags);
++	list_splice_init(&audio->play_queue, &to_free);
++	copy_buf = audio->copy_buf;
++	audio->copy_buf = NULL;
++	spin_unlock_irqrestore(&audio->lock, flags);
++
++	list_for_each_entry_safe(play_buf, tmp, &to_free, list) {
++		list_del(&play_buf->list);
++		f_audio_buffer_free(play_buf);
++	}
++	if (copy_buf)
++		f_audio_buffer_free(copy_buf);
++}
++
++static void f_audio_out_ep_complete(struct usb_ep *ep, struct usb_request *req)
++{
++	struct f_audio_req *areq = req->context;
++	struct f_audio *audio = areq->audio;
+ 	struct usb_composite_dev *cdev = audio->card.func.config->cdev;
+-	struct f_audio_buf *copy_buf = audio->copy_buf;
++	struct f_audio_buf *copy_buf;
++	struct f_audio_buf *new_buf = NULL;
+ 	struct f_uac1_legacy_opts *opts;
++	unsigned long flags;
++	bool schedule_playback = false;
+ 	int audio_buf_size;
+ 	int err;
+ 
+@@ -331,43 +455,126 @@ static int f_audio_out_ep_complete(struct usb_ep *ep, struct usb_request *req)
+ 			    func_inst);
+ 	audio_buf_size = opts->audio_buf_size;
+ 
+-	if (!copy_buf)
+-		return -EINVAL;
++	spin_lock_irqsave(&audio->lock, flags);
++	if (!audio->out_ep_enabled || audio->out_ep_gen != areq->gen) {
++		spin_unlock_irqrestore(&audio->lock, flags);
++		goto drop_req;
++	}
+ 
++	if (req->actual > audio_buf_size)
++		goto requeue_locked;
++
++	copy_buf = audio->copy_buf;
+ 	/* Copy buffer is full, add it to the play_queue */
+-	if (audio_buf_size - copy_buf->actual < req->actual) {
+-		spin_lock_irq(&audio->lock);
++	if (copy_buf && copy_buf->actual &&
++	    audio_buf_size - copy_buf->actual < req->actual) {
+ 		list_add_tail(&copy_buf->list, &audio->play_queue);
+ 		audio->copy_buf = NULL;
+-		spin_unlock_irq(&audio->lock);
++		copy_buf = NULL;
++		schedule_playback = true;
++	}
++
++	if (copy_buf) {
++		if (req->actual <= audio_buf_size - copy_buf->actual) {
++			memcpy(copy_buf->buf + copy_buf->actual, req->buf,
++			       req->actual);
++			copy_buf->actual += req->actual;
++		}
++		goto requeue_locked;
++	}
++
++	if (audio->alloc_backoff) {
++		if (time_before(jiffies, audio->alloc_retry_jiffies))
++			goto requeue_locked;
++		audio->alloc_backoff = false;
++	}
++
++	spin_unlock_irqrestore(&audio->lock, flags);
++
++	if (schedule_playback) {
+ 		schedule_work(&audio->playback_work);
+-		copy_buf = f_audio_buffer_alloc(audio_buf_size);
+-		if (IS_ERR(copy_buf))
+-			return -ENOMEM;
++		schedule_playback = false;
++	}
++
++	new_buf = f_audio_buffer_alloc(audio_buf_size);
++	if (IS_ERR(new_buf))
++		new_buf = NULL;
++
++	spin_lock_irqsave(&audio->lock, flags);
++	if (!audio->out_ep_enabled || audio->out_ep_gen != areq->gen) {
++		spin_unlock_irqrestore(&audio->lock, flags);
++		if (new_buf)
++			f_audio_buffer_free(new_buf);
++		goto drop_req;
++	}
++
++	if (!new_buf) {
++		audio->alloc_retry_jiffies = jiffies + msecs_to_jiffies(100);
++		audio->alloc_backoff = true;
++	} else {
++		audio->alloc_backoff = false;
+ 	}
+ 
+-	memcpy(copy_buf->buf + copy_buf->actual, req->buf, req->actual);
+-	copy_buf->actual += req->actual;
+-	audio->copy_buf = copy_buf;
++	copy_buf = audio->copy_buf;
++	if (copy_buf && copy_buf->actual &&
++	    audio_buf_size - copy_buf->actual < req->actual && new_buf) {
++		list_add_tail(&copy_buf->list, &audio->play_queue);
++		audio->copy_buf = new_buf;
++		new_buf = NULL;
++		schedule_playback = true;
++	} else if (new_buf && !copy_buf) {
++		audio->copy_buf = new_buf;
++		new_buf = NULL;
++	}
++	copy_buf = audio->copy_buf;
++	if (copy_buf && req->actual <= audio_buf_size - copy_buf->actual) {
++		memcpy(copy_buf->buf + copy_buf->actual, req->buf,
++		       req->actual);
++		copy_buf->actual += req->actual;
++	}
++
++requeue_locked:
++	atomic_inc(&audio->out_ep_users);
++	spin_unlock_irqrestore(&audio->lock, flags);
++
++	if (schedule_playback)
++		schedule_work(&audio->playback_work);
++	if (new_buf)
++		f_audio_buffer_free(new_buf);
+ 
+ 	err = usb_ep_queue(ep, req, GFP_ATOMIC);
+-	if (err)
++	if (err) {
+ 		ERROR(cdev, "%s queue req: %d\n", ep->name, err);
++		f_audio_req_free(areq);
++	}
++	f_audio_out_ep_put(audio);
++	return;
+ 
+-	return 0;
++drop_req:
++	f_audio_req_free(areq);
++}
++
++static void f_audio_out_complete(struct usb_ep *ep, struct usb_request *req)
++{
++	struct f_audio_req *areq = req->context;
+ 
++	switch (req->status) {
++	case 0:
++		f_audio_out_ep_complete(ep, req);
 +		break;
-+#endif
++	default:
++		f_audio_req_free(areq);
++		break;
++	}
+ }
+ 
+ static void f_audio_complete(struct usb_ep *ep, struct usb_request *req)
+ {
+ 	struct f_audio *audio = req->context;
+-	struct usb_ep *out_ep = audio->out_ep;
+ 
+ 	switch (req->status) {
+ 	case 0:
+-		if (ep == out_ep) {
+-			f_audio_out_ep_complete(ep, req);
+-		} else if (audio->set_con) {
++		if (audio->set_con) {
+ 			struct usb_audio_control *con = audio->set_con;
+ 			u8 type = con->type;
+ 			u32 data;
+@@ -603,7 +810,7 @@ static int f_audio_set_alt(struct usb_function *f, unsigned intf, unsigned alt)
+ {
+ 	struct f_audio		*audio = func_to_audio(f);
+ 	struct usb_composite_dev *cdev = f->config->cdev;
+-	struct usb_ep *out_ep = audio->out_ep;
++	struct usb_ep *out_ep;
+ 	struct usb_request *req;
+ 	struct f_uac1_legacy_opts *opts;
+ 	int req_buf_size, req_count, audio_buf_size;
+@@ -630,54 +837,134 @@ static int f_audio_set_alt(struct usb_function *f, unsigned intf, unsigned alt)
+ 		}
+ 		return 0;
+ 	} else if (intf == audio->as_intf) {
++		unsigned long flags;
++
++		out_ep = f_audio_out_ep_get(audio);
++		if (!out_ep)
++			return -ENODEV;
++
+ 		if (alt == 1) {
++			struct f_audio_buf *copy_buf;
++			bool schedule_playback = false;
++			unsigned int gen;
++
++			f_audio_disable_out_ep(audio, out_ep);
++
+ 			err = config_ep_by_speed(cdev->gadget, f, out_ep);
+ 			if (err)
+-				return err;
++				goto out_put_ep;
+ 
+-			usb_ep_enable(out_ep);
+-			audio->copy_buf = f_audio_buffer_alloc(audio_buf_size);
+-			if (IS_ERR(audio->copy_buf)) {
+-				audio->copy_buf = NULL;
+-				return -ENOMEM;
++			copy_buf = f_audio_buffer_alloc(audio_buf_size);
++			if (IS_ERR(copy_buf)) {
++				err = PTR_ERR(copy_buf);
++				goto out_put_ep;
+ 			}
+ 
++			err = usb_ep_enable(out_ep);
++			if (err) {
++				f_audio_buffer_free(copy_buf);
++				goto out_put_ep;
++			}
++
++			spin_lock_irqsave(&audio->lock, flags);
++			if (audio->out_ep_tearing_down) {
++				spin_unlock_irqrestore(&audio->lock, flags);
++				usb_ep_disable(out_ep);
++				f_audio_buffer_free(copy_buf);
++				err = -ENODEV;
++				goto out_put_ep;
++			}
++			if (audio->copy_buf) {
++				list_add_tail(&audio->copy_buf->list,
++					      &audio->play_queue);
++				schedule_playback = true;
++			}
++			audio->copy_buf = copy_buf;
++			audio->out_ep_enabled = true;
++			audio->alloc_backoff = false;
++			audio->as_alt = 1;
++			gen = ++audio->out_ep_gen;
++			spin_unlock_irqrestore(&audio->lock, flags);
++
++			if (schedule_playback)
++				schedule_work(&audio->playback_work);
++
+ 			/*
+ 			 * allocate a bunch of read buffers
+ 			 * and queue them all at once.
+ 			 */
+ 			for (i = 0; i < req_count && err == 0; i++) {
++				struct f_audio_req *areq;
++
+ 				req = usb_ep_alloc_request(out_ep, GFP_ATOMIC);
+-				if (req) {
+-					req->buf = kzalloc(req_buf_size,
+-							GFP_ATOMIC);
+-					if (req->buf) {
+-						req->length = req_buf_size;
+-						req->context = audio;
+-						req->complete =
+-							f_audio_complete;
+-						err = usb_ep_queue(out_ep,
+-							req, GFP_ATOMIC);
+-						if (err)
+-							ERROR(cdev,
+-							"%s queue req: %d\n",
+-							out_ep->name, err);
+-					} else
+-						err = -ENOMEM;
+-				} else
++				if (!req) {
++					err = -ENOMEM;
++					break;
++				}
++				req->buf = kzalloc(req_buf_size, GFP_ATOMIC);
++				if (!req->buf) {
++					usb_ep_free_request(out_ep, req);
++					err = -ENOMEM;
++					break;
++				}
++				areq = kzalloc_obj(*areq, GFP_ATOMIC);
++				if (!areq) {
++					kfree(req->buf);
++					usb_ep_free_request(out_ep, req);
+ 					err = -ENOMEM;
++					break;
++				}
++				areq->audio = audio;
++				areq->ep = out_ep;
++				areq->req = req;
++				areq->gen = gen;
++				req->length = req_buf_size;
++				req->context = areq;
++				req->complete = f_audio_out_complete;
++
++				spin_lock_irqsave(&audio->lock, flags);
++				if (!audio->out_ep_enabled ||
++				    audio->out_ep_gen != gen) {
++					spin_unlock_irqrestore(&audio->lock,
++							       flags);
++					kfree(req->buf);
++					usb_ep_free_request(out_ep, req);
++					kfree(areq);
++					err = -ESHUTDOWN;
++					break;
++				}
++				atomic_inc(&audio->out_reqs_live);
++				spin_unlock_irqrestore(&audio->lock, flags);
++
++				err = usb_ep_queue(out_ep, req, GFP_ATOMIC);
++				if (err) {
++					ERROR(cdev, "%s queue req: %d\n",
++					      out_ep->name, err);
++					f_audio_req_free(areq);
++					break;
++				}
+ 			}
+ 
++			if (err)
++				f_audio_disable_out_ep(audio, out_ep);
+ 		} else {
+-			struct f_audio_buf *copy_buf = audio->copy_buf;
+-			if (copy_buf) {
++			struct f_audio_buf *copy_buf;
++
++			f_audio_disable_out_ep(audio, out_ep);
++
++			spin_lock_irqsave(&audio->lock, flags);
++			copy_buf = audio->copy_buf;
++			audio->copy_buf = NULL;
++			if (copy_buf)
+ 				list_add_tail(&copy_buf->list,
+-						&audio->play_queue);
+-				audio->copy_buf = NULL;
++					      &audio->play_queue);
++			spin_unlock_irqrestore(&audio->lock, flags);
++
++			if (copy_buf)
+ 				schedule_work(&audio->playback_work);
+-			}
+ 		}
+-		audio->as_alt = alt;
++out_put_ep:
++		f_audio_out_ep_put(audio);
+ 	}
+ 
+ 	return err;
+@@ -690,18 +977,33 @@ static int f_audio_get_alt(struct usb_function *f, unsigned intf)
+ 
+ 	if (intf == audio->ac_intf)
+ 		return audio->ac_alt;
+-	else if (intf == audio->as_intf)
+-		return audio->as_alt;
+-	else
+-		ERROR(cdev, "%s:%d Invalid Interface %d!\n",
+-		      __func__, __LINE__, intf);
++	if (intf == audio->as_intf) {
++		unsigned long flags;
++		u8 alt;
++
++		spin_lock_irqsave(&audio->lock, flags);
++		alt = audio->as_alt;
++		spin_unlock_irqrestore(&audio->lock, flags);
++		return alt;
 +	}
 +
-+	return true;
-+}
++	ERROR(cdev, "%s:%d Invalid Interface %d!\n",
++	      __func__, __LINE__, intf);
+ 
+ 	return -EINVAL;
+ }
+ 
+ static void f_audio_disable(struct usb_function *f)
+ {
+-	return;
++	struct f_audio *audio = func_to_audio(f);
++	struct usb_ep *out_ep;
 +
-+static void pca9641_irq_start(struct pca9641 *data)
-+{
-+	reinit_completion(&data->grant);
-+	atomic_set(&data->irq_fired, 0);
-+	enable_irq(data->irq);
-+}
++	out_ep = f_audio_out_ep_get(audio);
++	if (!out_ep)
++		return;
 +
-+/* Leave exactly one disable held; balance the handler's disable if it ran. */
-+static void pca9641_irq_stop(struct pca9641 *data)
-+{
-+	disable_irq(data->irq);
-+	if (atomic_xchg(&data->irq_fired, 0))
-+		enable_irq(data->irq);
-+}
++	f_audio_disable_out_ep(audio, out_ep);
++	f_audio_out_ep_put(audio);
+ }
+ 
+ /*-------------------------------------------------------------------------*/
+@@ -792,9 +1094,15 @@ f_audio_bind(struct usb_configuration *c, struct usb_function *f)
+ 					NULL);
+ 	if (status)
+ 		goto fail;
 +
-+/* Wait for ownership; the hardware status, not the IRQ, is authoritative. */
-+static int pca9641_wait_grant(struct pca9641 *data, ktime_t deadline,
-+			      bool irq_armed)
-+{
-+	struct i2c_client *client = data->client;
-+	unsigned long wait;
-+	s64 remaining;
-+	int ctrl;
++	audio->out_ep_tearing_down = false;
++	atomic_set(&audio->out_ep_users, 1);
+ 	return 0;
+ 
+ fail:
++	audio->out_ep = NULL;
++	audio->out_ep_tearing_down = false;
++	atomic_set(&audio->out_ep_users, 0);
+ 	/* Only tear down the ALSA devices if this bind opened them; the */
+ 	if (bound_here) {
+ 		gaudio_cleanup(&audio->card);
+@@ -952,16 +1260,10 @@ static void f_audio_free(struct usb_function *f)
+ {
+ 	struct f_audio *audio = func_to_audio(f);
+ 	struct f_uac1_legacy_opts *opts;
+-	struct f_audio_buf *buf, *tmp;
+-
+-	cancel_work_sync(&audio->playback_work);
+-	list_for_each_entry_safe(buf, tmp, &audio->play_queue, list) {
+-		list_del(&buf->list);
+-		f_audio_buffer_free(buf);
+-	}
+-	if (audio->copy_buf)
+-		f_audio_buffer_free(audio->copy_buf);
+ 
++	f_audio_teardown_out_ep(audio);
++	disable_work_sync(&audio->playback_work);
++	f_audio_free_playback_buffers(audio);
+ 	gaudio_cleanup(&audio->card);
+ 	opts = container_of(f->fi, struct f_uac1_legacy_opts, func_inst);
+ 	kfree(audio);
+@@ -972,6 +1274,11 @@ static void f_audio_free(struct usb_function *f)
+ 
+ static void f_audio_unbind(struct usb_configuration *c, struct usb_function *f)
+ {
++	struct f_audio *audio = func_to_audio(f);
 +
-+	for (;;) {
-+		ctrl = pca9641_reg_read(client, PCA9641_CONTR);
-+		if (ctrl < 0)
-+			return ctrl;
-+		if (ctrl & PCA9641_CTL_LOCK_GRANT)
-+			return 0;
-+
-+		remaining = ktime_us_delta(deadline, ktime_get());
-+		if (remaining <= 0)
-+			return -ETIMEDOUT;
-+
-+		if (irq_armed && !atomic_read(&data->irq_fired)) {
-+			/* Periodically check for a lost or miswired IRQ. */
-+			wait = usecs_to_jiffies(min_t(s64, remaining,
-+						      PCA9641_IRQ_CHECK_MS * 1000));
-+			wait_for_completion_timeout(&data->grant, max(1UL, wait));
-+		} else {
-+			usleep_range(PCA9641_POLL_US, PCA9641_POLL_US + 500);
-+		}
-+	}
-+}
-+
-+static int pca9641_select_chan(struct i2c_mux_core *muxc, u32 chan)
-+{
-+	struct pca9641 *data = i2c_mux_priv(muxc);
-+	struct i2c_client *client = data->client;
-+	int ret, cleanup_ret, ctrl;
-+	bool irq_armed = false;
-+	ktime_t deadline;
-+
-+	/* Deselect may run even when select fails; neither may sleep here. */
-+	if (pca9641_cannot_sleep())
-+		return -EOPNOTSUPP;
-+
-+	data->selected = false;
-+	if (data->release_pending) {
-+		ret = pca9641_release_bus(data);
-+		if (ret) {
-+			pca9641_schedule_recovery(data);
-+			return ret;
-+		}
-+	}
-+
-+	ret = pca9641_mask_irqs(data);
-+	if (ret) {
-+		pca9641_schedule_recovery(data);
-+		return ret;
-+	}
-+
-+	/* RT=0 disables the reserve timer; release explicitly after STOP. */
-+	ret = pca9641_reg_write(client, PCA9641_RT, 0);
-+	if (ret)
-+		return ret;
-+
-+	if (data->irq > 0) {
-+		pca9641_irq_start(data);
-+		irq_armed = true;
-+		/* Arm before requesting ownership; BUS_LOST remains masked. */
-+		data->irq_cleanup_pending = true;
-+		ret = pca9641_reg_write(client, PCA9641_INT_MSK,
-+					PCA9641_MSK_GRANT_ONLY);
-+	}
-+
-+	if (!ret) {
-+		deadline = ktime_add_ms(ktime_get(),
-+					jiffies_to_msecs(max(1, client->adapter->timeout)));
-+		/* Clear optional disconnect, priority and initialization controls. */
-+		data->release_pending = true;
-+		ret = pca9641_reg_write(client, PCA9641_CONTR, PCA9641_CTL_LOCK_REQ);
-+		if (!ret)
-+			ret = pca9641_wait_grant(data, deadline, irq_armed);
-+	}
-+
-+	if (irq_armed) {
-+		pca9641_irq_stop(data);
-+		cleanup_ret = pca9641_mask_irqs(data);
-+		if (cleanup_ret) {
-+			dev_err_ratelimited(&client->dev,
-+					    "Failed to mask/clear IRQ: %d\n", cleanup_ret);
-+			if (!ret)
-+				ret = cleanup_ret;
-+		}
-+	}
-+	if (ret)
-+		goto release;
-+
-+	ret = pca9641_reg_write(client, PCA9641_CONTR,
-+				PCA9641_CTL_LOCK_REQ | PCA9641_CTL_BUS_CONNECT);
-+	if (ret)
-+		goto release;
-+
-+	ctrl = pca9641_reg_read(client, PCA9641_CONTR);
-+	if (ctrl < 0) {
-+		ret = ctrl;
-+		goto release;
-+	}
-+	if ((ctrl & (PCA9641_CTL_LOCK_REQ | PCA9641_CTL_LOCK_GRANT |
-+		     PCA9641_CTL_BUS_CONNECT)) !=
-+	    (PCA9641_CTL_LOCK_REQ | PCA9641_CTL_LOCK_GRANT |
-+	     PCA9641_CTL_BUS_CONNECT)) {
-+		ret = -EIO;
-+		goto release;
-+	}
-+
-+	data->selected = true;
-+	return 0;
-+
-+release:
-+	if (data->release_pending)
-+		pca9641_release_bus(data);
-+	pca9641_schedule_recovery(data);
-+	return ret;
-+}
-+
-+static int pca9641_release_chan(struct i2c_mux_core *muxc, u32 chan)
-+{
-+	struct pca9641 *data = i2c_mux_priv(muxc);
-+	int ret;
-+
-+	if (pca9641_cannot_sleep())
-+		return -EOPNOTSUPP;
-+
-+	/* The mux core calls deselect even after a failed select. */
-+	if (!data->selected)
-+		return 0;
-+
-+	data->selected = false;
-+	ret = pca9641_release_bus(data);
-+	if (ret)
-+		pca9641_schedule_recovery(data);
-+	return ret;
-+}
-+
-+/* Called only when no downstream transfer can be in progress. */
-+static void pca9641_cleanup(struct pca9641 *data)
-+{
-+	struct i2c_client *client = data->client;
-+	int ret;
-+
-+	/* Cancel outside the parent lock: recovery may be waiting for it. */
-+	cancel_delayed_work_sync(&data->recovery_work);
-+
-+	/* Linux IRQ is already disabled at idle. Never re-enable on removal. */
-+	i2c_lock_bus(client->adapter, I2C_LOCK_SEGMENT);
-+	ret = pca9641_mask_irqs(data);
-+	if (ret)
-+		ret = pca9641_mask_irqs(data);
-+	if (ret)
-+		dev_warn(&client->dev, "Failed to mask/clear IRQ: %d\n", ret);
-+	pca9641_release_bus(data);
-+	i2c_unlock_bus(client->adapter, I2C_LOCK_SEGMENT);
-+}
-+
-+static int pca9641_probe(struct i2c_client *client)
-+{
-+	struct i2c_adapter *adap = client->adapter;
-+	struct i2c_mux_core *muxc;
-+	int id, ret, release_ret;
-+	struct pca9641 *data;
-+
-+	if (!i2c_check_functionality(adap, I2C_FUNC_SMBUS_BYTE_DATA))
-+		return -EOPNOTSUPP;
-+
-+	id = i2c_smbus_read_byte_data(client, PCA9641_ID);
-+	if (id < 0)
-+		return dev_err_probe(&client->dev, id, "Failed to read ID\n");
-+	if (id != PCA9641_ID_MAGIC)
-+		return dev_err_probe(&client->dev, -ENODEV,
-+				     "Unexpected ID 0x%02x\n", id);
-+
-+	muxc = i2c_mux_alloc(adap, &client->dev, 1, sizeof(*data),
-+			     I2C_MUX_ARBITRATOR, pca9641_select_chan,
-+			     pca9641_release_chan);
-+	if (!muxc)
-+		return -ENOMEM;
-+
-+	data = i2c_mux_priv(muxc);
-+	data->client = client;
-+	data->irq = -1;
-+	init_completion(&data->grant);
-+	INIT_DELAYED_WORK(&data->recovery_work, pca9641_recovery_work);
-+	atomic_set(&data->irq_fired, 0);
-+	i2c_set_clientdata(client, muxc);
-+
-+	i2c_lock_bus(adap, I2C_LOCK_SEGMENT);
-+	ret = pca9641_mask_irqs(data);
-+	release_ret = pca9641_release_bus(data);
-+	if (!ret)
-+		ret = release_ret;
-+	if (!ret)
-+		ret = pca9641_reg_write(client, PCA9641_RT, 0);
-+	i2c_unlock_bus(adap, I2C_LOCK_SEGMENT);
-+	if (ret) {
-+		pca9641_cleanup(data);
-+		return dev_err_probe(&client->dev, ret,
-+				     "Failed to initialize arbiter\n");
-+	}
-+
-+	if (client->irq > 0 && !pca9641_irq_usable(client->irq)) {
-+		dev_warn(&client->dev,
-+			 "Unsupported IRQ provider or trigger, polling instead\n");
-+	} else if (client->irq > 0) {
-+		ret = devm_request_irq(&client->dev, client->irq,
-+				       pca9641_irq_handler,
-+				       IRQF_NO_AUTOEN | IRQF_NO_THREAD,
-+				       dev_name(&client->dev), data);
-+		if (ret == -EPROBE_DEFER)
-+			return ret;
-+		if (ret)
-+			dev_warn(&client->dev,
-+				 "Failed to request IRQ (%d), polling instead\n", ret);
-+		else
-+			data->irq = client->irq;
-+	}
-+
-+	ret = i2c_mux_add_adapter(muxc, 0, 0);
-+	if (ret) {
-+		pca9641_cleanup(data);
-+		return ret;
-+	}
-+
-+	return 0;
-+}
-+
-+static void pca9641_remove(struct i2c_client *client)
-+{
-+	struct i2c_mux_core *muxc = i2c_get_clientdata(client);
-+	struct pca9641 *data = i2c_mux_priv(muxc);
-+
-+	i2c_mux_del_adapters(muxc);
-+	pca9641_cleanup(data);
-+}
-+
-+static const struct i2c_device_id pca9641_id[] = {
-+	{ .name = "pca9641" },
-+	{ }
-+};
-+MODULE_DEVICE_TABLE(i2c, pca9641_id);
-+
-+static const struct of_device_id pca9641_of_match[] = {
-+	{ .compatible = "nxp,pca9641" },
-+	{ }
-+};
-+MODULE_DEVICE_TABLE(of, pca9641_of_match);
-+
-+static struct i2c_driver pca9641_driver = {
-+	.driver = {
-+		.name = "pca9641",
-+		.of_match_table = pca9641_of_match,
-+	},
-+	.probe = pca9641_probe,
-+	.remove = pca9641_remove,
-+	.id_table = pca9641_id,
-+};
-+module_i2c_driver(pca9641_driver);
-+
-+MODULE_AUTHOR("Shiv Prakash Gupta <shivprakash.gupta@nxp.com>");
-+MODULE_DESCRIPTION("NXP PCA9641 I2C bus master arbiter driver");
-+MODULE_LICENSE("GPL");
++	f_audio_teardown_out_ep(audio);
++	cancel_work_sync(&audio->playback_work);
++	f_audio_free_playback_buffers(audio);
+ 	usb_free_all_descriptors(f);
+ }
+ 
+@@ -993,6 +1300,8 @@ static struct usb_function *f_audio_alloc(struct usb_function_instance *fi)
+ 	mutex_unlock(&opts->lock);
+ 	INIT_LIST_HEAD(&audio->play_queue);
+ 	spin_lock_init(&audio->lock);
++	atomic_set(&audio->out_ep_users, 0);
++	atomic_set(&audio->out_reqs_live, 0);
+ 
+ 	audio->card.func.bind = f_audio_bind;
+ 	audio->card.func.unbind = f_audio_unbind;
 -- 
-2.34.1
+2.43.0
+
+
 
