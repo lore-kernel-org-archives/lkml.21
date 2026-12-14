@@ -1,57 +1,67 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=109.224.244.25
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=68.232.154.123
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797255492;
-	b=cSZRtkyDwslVtEoUePCGazdynttiLCLKqIgPe/XxFrzQ0rD7Jx5cJUK/m9QqeA7+XbB3
-	 lCMoAlc6FBdJzwQBRYFcBF1u2GjfI7gtqRMSxqZjXR36F7aFIlKwDCFy5BGU7DVnUDJ4H
-	 ZXG2PdRlfdYEXorixXXo8GeS6bk6tHNIf+r3aqIG9pErqbP9jlGCDigzmTCnoWz2g+3R2
-	 8Bs2gA7ySk0/KcBbNoZck7tcw/HnuyNRc0RDZWDI8ipnkWQnAtKUcad/DGFm7yTiXxiJs
-	 QyefjUkir1hzxVgC1Ggm5FcW5Q6PASIukr7EjKC/QxRjiFVaM+duehMDOPo3JbbLusA==
+	t=1797255507;
+	b=yaFPs8qiG8Dp2Bt1EEvsmYMdDp1fFDFaXoXCnFDDriVQcGGmXirFo0Mx4wFxrt9q1W2s
+	 C4D3muHPecYh/iVCE0AOjIR0JVc5bpLO1K68WpPaHWYuF4KrNcIm9SboSk7b4kw72PdVw
+	 ZKW+P/wwQP/tjCteV7wKhfvPjkIn1a87bUurgrMGDuqL0ru1JnEgOFOA8ObPkJH3oVmTg
+	 018k/YstPNpHAcXYSbxr7XPXea78K09WI6Oo5+YRyJgmJAcww9xQRDfHMf2GQ0aWq/VxI
+	 MqZo6DXjPuNoUJPeaqXzmN7aIg9f5idcojknqlrm3gxo8ldOPSP1Zkq6A0ybUT59Lkw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797255492;
-	h=DMARC-Filter:DKIM-Signature:Date:To:From:Cc:Subject:Message-ID:
-	 Feedback-ID:X-Pm-Message-ID:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=9omPZQTepG6dsK/gbSFoF1FGDtXI4QJRfbr+A4DmtXk=;
-	b=uzqCNSTIyjnN6W80iM0kGYedymqK6eJ6929bU+A8bwBVi1L0Pcmk0KdBNMisxwR5yCUf
-	 0hCRCGIQPEIELE49fTpzOMLvpXIlpkPsJWI2ynpuUeZs75TCeaa2LPiMf/aiNimy6QB37
-	 PkYQ29H2iy5XWoGNn7A1KpRCTgGcbxvFQ+mN9ypZMFiwZW9whpWeX2kgaOLs94ifVp4Ca
-	 XSFg0zu5aJizodFiKOtlTy5ZZw4wpKAXIv6eyvW99jiz5cqDGxp3V8xfz9grZT324njx+
-	 A7AKMFmK+CqYdck64qUlLZjeT70q59W2wce+HCsfnQ7qOC4CzWfb1knVonJJfsXuL5w==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797255507;
+	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
+	 X-IronPort-AV:X-Amp-Result:Received:Received:Received:MIME-Version:
+	 Content-Transfer-Encoding:Content-Type:Date:Message-ID:From:To:
+	 Subject:CC:X-Mailer:References:In-Reply-To;
+	bh=kkGa6L6vkOSGAvxdxAtCchWet+IdSoAsPNyCmdhd7rE=;
+	b=JbxUQrYfRSYbXGX5gI+ck60MoxmUzsOzAr1zveIoJw5hrnM54nt0YIdCcGa6PfNxabaC
+	 Vnj3/LBe1h8zE7ZrsMUBSdvbFbj8EuCkiT3QWimVrwTLKD1XC9SQlYuUgXguAJ5zgJ+pe
+	 L/7VRaTld2TRSXItI/LIww4FH6SM7g0kLg159TKhdZ+aK61OEsWyQFnlJOHLyJ/GSifJI
+	 X0meg+IzTo32fT4nmvaAccUDu2Bu5Gg/oUX3sajqdUwkZrv55DHY37m5q2NaGqkDHIJVH
+	 awT9s5eyhWMC8mcUGfeb+MYbjYJhjqjt9w0U/cKDQXo7H3a2nKcBcOypK72IJ3w+QJA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=proton.me;
-	spf=pass smtp.mailfrom=proton.me;
-	dkim=pass header.d=proton.me header.i=@proton.me header.a=rsa-sha256 header.s=protonmail2 header.b=OYSagG7S;
-	arc=none smtp.remote-ip=109.224.244.25
-Received: from mail-24425.protonmail.ch (mail-24425.protonmail.ch [109.224.244.25])
+	dmarc=pass header.from=microchip.com;
+	spf=pass smtp.mailfrom=microchip.com;
+	dkim=pass header.d=microchip.com header.i=@microchip.com header.a=rsa-sha256 header.s=mchp header.b=ZR5VMSbE;
+	arc=none smtp.remote-ip=68.232.154.123
+Received: from esa.microchip.iphmx.com (esa.microchip.iphmx.com [68.232.154.123])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A4E09606A32E
-	for <linux-kernel@vger.kernel.org>; Mon, 14 Dec 2026 13:38:11 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A4E09606A32E
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=proton.me
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=proton.me
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3A685606A327;
+	Mon, 14 Dec 2026 13:38:27 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3A685606A327
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=microchip.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=microchip.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=proton.me header.i=@proton.me header.a=rsa-sha256 header.s=protonmail2 header.b=OYSagG7S
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=proton.me;
-	s=protonmail2; t=1797255489; x=1797514689;
-	bh=9omPZQTepG6dsK/gbSFoF1FGDtXI4QJRfbr+A4DmtXk=;
-	h=Date:To:From:Cc:Subject:Message-ID:Feedback-ID:From:To:Cc:Date:
-	 Subject:Reply-To:Feedback-ID:Message-ID:BIMI-Selector;
-	b=OYSagG7S/yPTZg38/3w02mp2rkAlYYChhb1VOmpGWSHCjQruvx4ci6Tlmp477JI19
-	 mCW9hl3fDj/YNcnSNBZnwW5bGOKVXsQBbpLQmPWSJrLGb5fAPXPqzRZAsiSf3KxxsS
-	 5VM4fUxs+lGJ8dbUOUEzF1qPYiNcZRprEa31DYvNCK5a6rISf1m3mPfkWnsMm9zxoM
-	 RVXLNxmM0m3Rl3U2D86463ItcQX49bnlos9G/DIyX9pDBwmBxhrjoXqUaQ7t06lcrh
-	 7B1cSebQdq+Y0+dmdEXmZDM4et3qzojuZzebUzDtBhUQrDynAPqmJ6z8yadJihuXzo
-	 kUwfv8C68mNSw==
-Date: Mon, 14 Dec 2026 13:38:05 +0000
-To: "axboe@kernel.dk" <axboe@kernel.dk>
-From: contectforbusiness@proton.me
-Cc: "linux-block@vger.kernel.org" <linux-block@vger.kernel.org>, "linux-kernel@vger.kernel.org" <linux-kernel@vger.kernel.org>
-Subject: [PATCH 2/2] sbitmap: add KUnit tests for batch and shallow allocation
-Message-ID: <tUCDx4Ks4BgP5e9K_Csn4a6ZDuPuf6XddHzGqjyJ0HJJXkakGCu94PCV_tB1mugKXKICYNNpVYYzOiZqCoPTOBMD9L9PGiPhEhleauEpEKM=@proton.me>
-Feedback-ID: 147676893:user:proton
-X-Pm-Message-ID: 89960132e6b31e59057e02d54c54d1b42d6ed49c
+	dkim=pass (2048-bit key, unprotected) header.d=microchip.com header.i=@microchip.com header.a=rsa-sha256 header.s=mchp header.b=ZR5VMSbE
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple;
+  d=microchip.com; i=@microchip.com; q=dns/txt; s=mchp;
+  t=1797255507; x=1828791507;
+  h=mime-version:content-transfer-encoding:date:message-id:
+   from:to:subject:cc:references:in-reply-to;
+  bh=kkGa6L6vkOSGAvxdxAtCchWet+IdSoAsPNyCmdhd7rE=;
+  b=ZR5VMSbEs6qPI0lJiiTXh95Offme/yeeUM7z//QZMX+zedf6JKILDw5T
+   e1hFviBBK+gywpjRcTOZoOYhxmYA4JKHCpRZMHuvnYCU+sV1jxszLhgCw
+   VjD4UCtzAIKvZIxjg9VI+gAuyyuQ5engewFX5bSVKVm2oNAxkBsh714Wo
+   h/G1byMa9OklljMLTCsaDA8ewQIosxmQ9uMt79e6AmmOiQCKBDjRt+25N
+   Cu47MIoTglQHlEjk1AN2TBb9ubXExGmnfIpjPVBN6TChuVK2CvYxx8Am8
+   Fk+i3Uy4DrwEUiHGC5khfu/rQeize1CtTP4+IJLxELUbl80c97yE5AaSo
+   g==;
+X-CSE-ConnectionGUID: UcrfTzXASCOAy8KDyN4+YQ==
+X-CSE-MsgGUID: FPtJVfOxRoWWufB2iIggGg==
+X-IronPort-AV: E=Sophos;i="6.29,100,1794898800"; 
+   d="scan'208";a="234891571"
+X-Amp-Result: SKIPPED(no attachment in message)
+Received: from unknown (HELO email.microchip.com) ([170.129.1.10])
+  by esa6.microchip.iphmx.com with ESMTP/TLS/ECDHE-RSA-AES128-GCM-SHA256; 14 Dec 2026 06:38:26 -0700
+Received: from chn-vm-ex04.mchp-main.com (10.10.85.152) by
+ chn-vm-ex02.mchp-main.com (10.10.85.144) with Microsoft SMTP Server
+ (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_128_GCM_SHA256) id
+ 15.1.2507.58; Mon, 14 Dec 2026 06:38:25 -0700
+Received: from localhost (10.10.85.11) by chn-vm-ex04.mchp-main.com
+ (10.10.85.152) with Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_128_GCM_SHA256) id 15.1.2507.58 via Frontend
+ Transport; Mon, 14 Dec 2026 06:38:25 -0700
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -61,222 +71,76 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
+Content-Type: text/plain; charset="UTF-8"
+Date: Mon, 14 Dec 2026 14:38:18 +0100
+Message-ID: <DNKHWHZZSMRA.2OW235QQ7QMDU@microchip.com>
+From: =?utf-8?q?Jens_Emil_Schulz_=C3=98stergaard?=
+	<jensemil.schulzostergaard@microchip.com>
+To: Colin Foster <colin.foster@in-advantage.com>,
+	=?utf-8?q?Jens_Emil_Schulz_=C3=98stergaard?=
+	<jensemil.schulzostergaard@microchip.com>
+Subject: Re: [PATCH v2 2/5] mfd: ocelot: Select the chip through match data
+CC: Lee Jones <lee@kernel.org>, <UNGLinuxDriver@microchip.com>, Rob Herring
+	<robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, Conor Dooley
+	<conor+dt@kernel.org>, Richard Cochran <richardcochran@gmail.com>,
+	<mfd@lists.linux.dev>, <linux-kernel@vger.kernel.org>,
+	<netdev@vger.kernel.org>, <devicetree@vger.kernel.org>
+X-Mailer: aerc 0.21.0
+References: <20261204-mfd-ocelot-add-lan9645x-support-v2-0-d0b811aebfbf@microchip.com> <20261204-mfd-ocelot-add-lan9645x-support-v2-2-d0b811aebfbf@microchip.com> <axxjaB_euYx3rEcq@colin-ia-desktop>
+In-Reply-To: <axxjaB_euYx3rEcq@colin-ia-desktop>
 
-Add a KUnit suite covering the batch-allocation edge cases fixed bythe prec=
-eding patch and the shallow-depth distribution:
+On Fri Dec 11, 2026 at 9:56 PM CET, Colin Foster wrote:
+> Hi Jens,
+>
+> On Fri, Dec 04, 2026 at 01:02:37PM +0100, Jens Emil Schulz =C3=98stergaar=
+d wrote:
+>> The SPI interface bootstrap, the chip reset and the child devices are
+>> hardcoded for the VSC7512. Pass the chip through the SPI and OF match
+>> data, and select the serial interface configuration target, its
+>> registers, the IF_CFGSTAT readback value, the padding byte calculation,
+>> the soft reset register and the child devices with a switch on the
+>> chip. This prepares for adding the LAN9645x switch family.
+>>=20
+>> The VSC7512 soft reset defines get a VSC7512 prefix. The reset is
+>> polled with regmap_read_poll_timeout(), which returns at the first
+>> failed read instead of retrying until the timeout.
+>>=20
+>> The chip numbers start at 1, so the probe fails for a device bound
+>> without match data. Otherwise there is no functional change.
+>>=20
+>> Signed-off-by: Jens Emil Schulz =C3=98stergaard <jensemil.schulzostergaa=
+rd@microchip.com>
+>
+> For the VSC7512
+>
+> Tested-by: Colin Foster <colin.foster@in-advantage.com>
+>
+> Also, FYI: this might be somenthing you'll see.
+> https://lore.kernel.org/all/87a599dsy7.fsf@prevas.dk/
 
-- depth=3D1 batch allocation of the only (last) bit;
-- allocating the last free bit of a full-width word;
-- allocating when every word has only its last bit free;
-- a full BITS_PER_LONG batch request (nr_tags =3D=3D BITS_PER_LONG);
-- rejection of nr_tags <=3D 0 and nr_tags > BITS_PER_LONG;
-- shallow allocation summing to the requested shallow_depth for
-=C2=A0 uneven geometries (depth=3D7/shift=3D2/shallow=3D4 and, on 64-bit,
-=C2=A0 depth=3D100/shift=3D6/shallow=3D10).
+Thank you for testing the patches and the heads up. I had not seen that ser=
+ies.
+We handle the reset problem in patch 4 here. LAN9645x uses 15 padding bytes
+out of reset.
 
-These are new tests in a suite that does not exist yet; the cases
-fail on the unfixed code (except the invalid-nr_tags guard, which
-already passes on x86-64) and pass with the fix.
+Before the reset, we configure padding bytes to 15 in the SI. This way,
+whenever the reset hits the configured padding bytes stays the same. The
+register reads 0 in either endianess, so that does not need special care.
 
-The test must be built-in (=3Dy), not a module, because
-__sbitmap_queue_get_batch() is not exported; do not add an export
-just for the test. Config fragment:
+Unfortunately this trick does not work for VSC7512, if it comes out of rese=
+t
+configured with 0 padding bytes.
 
-CONFIG_KUNIT=3Dy
-CONFIG_SBITMAP=3Dy
-CONFIG_SBITMAP_KUNIT_TEST=3Dy
+>
+> I never got around to updating the patch, and I believe the MDIO work
+> was dropped. It doesn't have any real observable effect on the
+> functionality, but is probably worth a clean up. If you're performing a
+> SPI reset, you might come across it.
+>
+> Thanks again for the contributions!
+>
+> Colin Foster
 
-Testing: on unfixed code these cases fail (pass:2 fail:5);
-with [PATCH 1/2] all pass (pass:7 fail:0) -- QEMU run
-https://github.com/thisisforlearn/kproof/actions/runs/48776777043.
-
-Signed-off-by: Vaibhav Agarwal <contectforbusiness@proton.me>
----
-
-diff --git a/lib/Kconfig.debug b/lib/Kconfig.debug
-index 2d22638..322618a 100644
---- a/lib/Kconfig.debug
-+++ b/lib/Kconfig.debug
-@@ -3571,6 +3571,23 @@ config GLOB_KUNIT_TEST
-
-=C2=A0 =C2=A0If unsure, say N
-
-+config SBITMAP_KUNIT_TEST
-+ tristate "KUnit test for sbitmap queue allocation" if !KUNIT_ALL_TESTS
-+ depends on KUNIT
-+ select SBITMAP
-+ default KUNIT_ALL_TESTS
-+ help
-+ =C2=A0Enable this option to test sbitmap queue allocation at runtime.
-+
-+ =C2=A0This test suite verifies the correctness of
-+ =C2=A0__sbitmap_queue_get_batch() and sbitmap_queue_get_shallow(),
-+ =C2=A0including edge cases for the last bit of a word, a full-word
-+ =C2=A0batch request, and uneven word depths with a shallow depth.
-+ =C2=A0The test must be built-in (=3Dy), not a module, because
-+ =C2=A0__sbitmap_queue_get_batch() is not exported.
-+
-+ =C2=A0If unsure, say N.
-+
-=C2=A0config PRANDOM_KUNIT_TEST
-=C2=A0 tristate "KUnit test for prandom" if !KUNIT_ALL_TESTS
-=C2=A0 depends on KUNIT
-diff --git a/lib/tests/Makefile b/lib/tests/Makefile
-index df0537e..294b219 100644
---- a/lib/tests/Makefile
-+++ b/lib/tests/Makefile
-@@ -47,6 +47,7 @@ obj-$(CONFIG_PRANDOM_KUNIT_TEST) +=3D random32_kunit.o
-=C2=A0obj-$(CONFIG_PRINTF_KUNIT_TEST) +=3D printf_kunit.o
-=C2=A0obj-$(CONFIG_RANDSTRUCT_KUNIT_TEST) +=3D randstruct_kunit.o
-=C2=A0obj-$(CONFIG_SCANF_KUNIT_TEST) +=3D scanf_kunit.o
-+obj-$(CONFIG_SBITMAP_KUNIT_TEST) +=3D sbitmap_kunit.o
-=C2=A0obj-$(CONFIG_SEQ_BUF_KUNIT_TEST) +=3D seq_buf_kunit.o
-=C2=A0obj-$(CONFIG_SLUB_KUNIT_TEST) +=3D slub_kunit.o
-=C2=A0obj-$(CONFIG_TEST_SORT) +=3D test_sort.o
-diff --git a/lib/tests/sbitmap_kunit.c b/lib/tests/sbitmap_kunit.c
-new file mode 100644
-index 0000000..8f338aa
---- /dev/null
-+++ b/lib/tests/sbitmap_kunit.c
-@@ -0,0 +1,139 @@
-+// SPDX-License-Identifier: GPL-2.0-only
-+/*
-+ * Test cases for sbitmap queue allocation.
-+ */
-+
-+#include <kunit/test.h>
-+#include <linux/log2.h>
-+#include <linux/numa.h>
-+#include <linux/sbitmap.h>
-+#include <linux/slab.h>
-+
-+static void sbitmap_get_batch_depth1_last_bit(struct kunit *test)
-+{
-+ struct sbitmap_queue sbq;
-+ unsigned int offset =3D 0xdead;
-+
-+ KUNIT_ASSERT_EQ(test, sbitmap_queue_init_node(&sbq, 1, -1, false,
-+ =C2=A0 =C2=A0 =C2=A0GFP_KERNEL, NUMA_NO_NODE), 0);
-+ KUNIT_EXPECT_EQ(test, __sbitmap_queue_get_batch(&sbq, 1, &offset), 1UL);
-+ KUNIT_EXPECT_EQ(test, offset, 0U);
-+ sbitmap_queue_free(&sbq);
-+}
-+
-+static void sbitmap_get_batch_last_bit_full_word(struct kunit *test)
-+{
-+ struct sbitmap_queue sbq;
-+ unsigned int offset;
-+
-+ KUNIT_ASSERT_EQ(test, sbitmap_queue_init_node(&sbq, BITS_PER_LONG,
-+ =C2=A0 =C2=A0 =C2=A0ilog2(BITS_PER_LONG), false, GFP_KERNEL,
-+ NUMA_NO_NODE), 0);
-+ /* Only the last bit of the word is free. */
-+ sbq.sb.map[0].word =3D (1UL << (BITS_PER_LONG - 1)) - 1;
-+ KUNIT_EXPECT_EQ(test, __sbitmap_queue_get_batch(&sbq, 1, &offset), 1UL);
-+ KUNIT_EXPECT_EQ(test, offset, (unsigned int)(BITS_PER_LONG - 1));
-+ sbitmap_queue_free(&sbq);
-+}
-+
-+static void sbitmap_get_batch_last_bit_each_word(struct kunit *test)
-+{
-+ struct sbitmap_queue sbq;
-+ unsigned int offset;
-+
-+ /* depth=3D8, shift=3D2: only bits 3 and 7 are free. */
-+ KUNIT_ASSERT_EQ(test, sbitmap_queue_init_node(&sbq, 8, 2, false,
-+ =C2=A0 =C2=A0 =C2=A0GFP_KERNEL, NUMA_NO_NODE), 0);
-+ sbq.sb.map[0].word =3D 0x77;
-+ sbq.sb.map[1].word =3D 0x77;
-+ KUNIT_EXPECT_EQ(test, __sbitmap_queue_get_batch(&sbq, 1, &offset), 1UL);
-+ KUNIT_EXPECT_TRUE(test, offset =3D=3D 3 || offset =3D=3D 7);
-+ sbitmap_queue_free(&sbq);
-+}
-+
-+static void sbitmap_get_batch_full_word(struct kunit *test)
-+{
-+ struct sbitmap_queue sbq;
-+ unsigned int offset;
-+
-+ KUNIT_ASSERT_EQ(test, sbitmap_queue_init_node(&sbq, BITS_PER_LONG,
-+ =C2=A0 =C2=A0 =C2=A0ilog2(BITS_PER_LONG), false, GFP_KERNEL,
-+ NUMA_NO_NODE), 0);
-+ KUNIT_EXPECT_EQ(test,
-+ __sbitmap_queue_get_batch(&sbq, BITS_PER_LONG, &offset),
-+ ~0UL);
-+ KUNIT_EXPECT_EQ(test, offset, 0U);
-+ sbitmap_queue_free(&sbq);
-+}
-+
-+static void sbitmap_get_batch_invalid_nr_tags(struct kunit *test)
-+{
-+ struct sbitmap_queue sbq;
-+ unsigned int offset;
-+
-+ KUNIT_ASSERT_EQ(test, sbitmap_queue_init_node(&sbq, BITS_PER_LONG,
-+ =C2=A0 =C2=A0 =C2=A0ilog2(BITS_PER_LONG), false, GFP_KERNEL,
-+ NUMA_NO_NODE), 0);
-+ KUNIT_EXPECT_EQ(test, __sbitmap_queue_get_batch(&sbq, 0, &offset), 0UL);
-+ KUNIT_EXPECT_EQ(test, __sbitmap_queue_get_batch(&sbq, -1, &offset), 0UL);
-+ KUNIT_EXPECT_EQ(test,
-+ __sbitmap_queue_get_batch(&sbq, BITS_PER_LONG + 1,
-+ =C2=A0&offset),
-+ 0UL);
-+ sbitmap_queue_free(&sbq);
-+}
-+
-+static void sbitmap_get_shallow_uneven_words(struct kunit *test)
-+{
-+ struct sbitmap_queue sbq;
-+ int n =3D 0, nr;
-+
-+ /* depth=3D7, shift=3D2 (word depths 4, 3), shallow_depth=3D4. */
-+ KUNIT_ASSERT_EQ(test, sbitmap_queue_init_node(&sbq, 7, 2, false,
-+ =C2=A0 =C2=A0 =C2=A0GFP_KERNEL, NUMA_NO_NODE), 0);
-+ sbitmap_queue_min_shallow_depth(&sbq, 4);
-+ while ((nr =3D sbitmap_queue_get_shallow(&sbq, 4)) >=3D 0 && n < 16)
-+ n++;
-+ KUNIT_EXPECT_EQ(test, n, 4);
-+ sbitmap_queue_free(&sbq);
-+}
-+
-+#if BITS_PER_LONG =3D=3D 64
-+static void sbitmap_get_shallow_uneven_words_large(struct kunit *test)
-+{
-+ struct sbitmap_queue sbq;
-+ int n =3D 0, nr;
-+
-+ /* depth=3D100, shift=3D6 (word depths 64, 36), shallow_depth=3D10. */
-+ KUNIT_ASSERT_EQ(test, sbitmap_queue_init_node(&sbq, 100, 6, false,
-+ =C2=A0 =C2=A0 =C2=A0GFP_KERNEL, NUMA_NO_NODE), 0);
-+ sbitmap_queue_min_shallow_depth(&sbq, 10);
-+ while ((nr =3D sbitmap_queue_get_shallow(&sbq, 10)) >=3D 0 && n < 32)
-+ n++;
-+ KUNIT_EXPECT_EQ(test, n, 10);
-+ sbitmap_queue_free(&sbq);
-+}
-+#endif
-+
-+static struct kunit_case sbitmap_kunit_test_cases[] =3D {
-+ KUNIT_CASE(sbitmap_get_batch_depth1_last_bit),
-+ KUNIT_CASE(sbitmap_get_batch_last_bit_full_word),
-+ KUNIT_CASE(sbitmap_get_batch_last_bit_each_word),
-+ KUNIT_CASE(sbitmap_get_batch_full_word),
-+ KUNIT_CASE(sbitmap_get_batch_invalid_nr_tags),
-+ KUNIT_CASE(sbitmap_get_shallow_uneven_words),
-+#if BITS_PER_LONG =3D=3D 64
-+ KUNIT_CASE(sbitmap_get_shallow_uneven_words_large),
-+#endif
-+ {}
-+};
-+
-+static struct kunit_suite sbitmap_kunit_test_suite =3D {
-+ .name =3D "sbitmap",
-+ .test_cases =3D sbitmap_kunit_test_cases,
-+};
-+
-+kunit_test_suite(sbitmap_kunit_test_suite);
-+
-+MODULE_DESCRIPTION("Test cases for sbitmap queue allocation");
-+MODULE_LICENSE("GPL");
+Thanks,
+Emil
