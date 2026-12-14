@@ -1,83 +1,112 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=104.30.0.68
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=205.220.168.131
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797241734;
-	b=PZa4PVwvH5oB2WBrvMiYT9VuQ7zdkNhMVzjiQ946TNp17SxhwGz2bOIFCNEnKpv6igNW
-	 WNE6Wz0U2jilePI1/DFJANmCIO5trqRXJOPsVB2aqOU3waqCF7zRw4tiHND1M6tSe9YPo
-	 YocceJHycQ66oWNP6mrKYy65licGKloowhoukZb3ultCgpWS6hj+z45k4kNRZPeNPL5ia
-	 iKl0G2y6xh/7bgWw+hi+u2/K+m8UkQ7yHZbr7glLLzFDd1Zioy1hBhXQxYdEQp8pGBbB2
-	 7dGLxmoMjbKAViSpQO9RbKM8dJRkotiUBE1je3xqLXxWP9Qy0o/UyAJm9k9jb6D4sfQ==
+	t=1797241736;
+	b=aYAMBaaDRpvGoVnmraEdRQbWFiRECTB/Gbs+dMnBvWUGZo3+eIRFo1GAi99ty+t8tISq
+	 qXfyT0MTUs8c2Kndziwcx4Vp7bXRh05e6mtq6BTFZ0QiXJrhCMqN3UltINQXGW+SFisUK
+	 tkVJs7dxdZzQBgUQ5BRTwRuCYaidXfaW+B3jjOSDuDLd2moISmplI8Tc/sL3Ao9RCKn5v
+	 0glAFCnaJsoi9fwigL/N8C2jxUSxiXGvwO8pG2H39VG2bF3qw4xBJjZ/g/Hab9OZf8gku
+	 rw5sSx5g99tSHNRpJl4znmt2ci3QEGvFZwG+S8drhLyjBqWU8KykbKO4Y1rb0kG9xsg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797241734;
-	h=DMARC-Filter:DKIM2-Signature:Message-Instance:DKIM-Signature:
-	 DKIM-Signature:Feedback-ID:From:Message-ID:Date:Subject:To:References:
-	 In-Reply-To:MIME-Version:Content-Type:Content-Transfer-Encoding;
-	bh=s7bNT3KgS57JAFKS2nUCJ0+k26zqQkPrDmPimj3nuw8=;
-	b=HDNDI/3eqcF5zRzcTubtzJWojzZvNCaHN2WEtfr6XDxPd4KupIQcYTE7hL5TW/+pEI3k
-	 fryNoZzGMvmWroQ1Wat+lC4IkpxKPiI26SQi1TFX8RoqqwhP1XOj3TS/cGy5gvrLoJlHr
-	 PP31OSeJsLz4pUJaL6CeNpgVrr68L8XM4LUq2PjXzbrJ6xaa+1tmEwKKri86Qxgdv1uqX
-	 dsM9+bzBtAV4t5v+vOPUPxzFptLeqtkL8r3YX1TqEVRyOQ+lM64t6lz9IeG3EsBpXTIWH
-	 ze2FdEDA124w7XXGtX2fWBcyVBgsInSPZtwvSCk6pPHh3svtCG+sFF+fOpG69uy8JLQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797241736;
+	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:
+	 DKIM-Signature:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:X-Received:Received:Message-ID:
+	 Date:MIME-Version:User-Agent:Subject:To:Cc:References:
+	 Content-Language:From:In-Reply-To:Content-Type:
+	 Content-Transfer-Encoding:X-Proofpoint-GUID:X-Authority-Analysis:
+	 X-Proofpoint-ORIG-GUID:X-Proofpoint-Spam-Details-Enc:
+	 X-Proofpoint-Spam-Info:X-Proofpoint-Virus-Version:
+	 X-Proofpoint-Spam-Details;
+	bh=TyFH5zo2AdROaYM6D1STIydcLtD3TW12l7JpkMWX8ug=;
+	b=eV8NPlAeZ703VCKTn2YCyaMcT9SRcDD6Mi+ibwvzU+O4f9JZ9uY2Oyli4LIEruFka/63
+	 Z95gfn+FdbQfO2mBZ9q0/nsN+rpbDuaXO72x7FP97X8OiUZQfQe57/U7ipEA9YXUePv0+
+	 qG/kz686awUMgGrHgK4oxQsXwDf5T4fNn7X4YqWl7yxXmAytynhCl1NmXx58iawA64Fqn
+	 9mDEWvt9YHUM/MGOdg1qgDQsKjq4+qIn25x6ghkVTnbCA8psx4bEpqyMTi6UV9QrXlQCw
+	 1UCj15tLlTdLNIbVCOq7Iwp197oAM141VD+wf4fHj7dW7ijDS6Vr9xbHO9Ps6E9ppRw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=talkjune.com;
-	spf=pass smtp.mailfrom=cf-bounce.talkjune.com;
-	dkim=pass header.d=talkjune.com header.i=@talkjune.com header.a=rsa-sha256 header.s=cf-bounce header.b=atLC38yM;
-	dkim=pass header.d=cloudflare-email.net header.i=@cloudflare-email.net header.a=rsa-sha256 header.s=cf2024-1 header.b=HTK12GAf;
-	arc=none smtp.remote-ip=104.30.0.68
-Received: from a-gi.cloudflare-email.net (a-gi.cloudflare-email.net [104.30.0.68])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	dmarc=pass header.from=oss.qualcomm.com;
+	spf=pass smtp.mailfrom=oss.qualcomm.com;
+	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=T4Q9AEFt;
+	dkim=pass header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=iKt3OgQL;
+	arc=none smtp.remote-ip=205.220.168.131
+Received: from mx0a-0031df01.pphosted.com (mx0a-0031df01.pphosted.com [205.220.168.131])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 086FC606A31D
-	for <linux-kernel@vger.kernel.org>; Mon, 14 Dec 2026 09:48:52 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 086FC606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=talkjune.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=cf-bounce.talkjune.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1AF92606A330
+	for <linux-kernel@vger.kernel.org>; Mon, 14 Dec 2026 09:48:55 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 1AF92606A330
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.qualcomm.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oss.qualcomm.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=talkjune.com header.i=@talkjune.com header.a=rsa-sha256 header.s=cf-bounce header.b=atLC38yM;
-	dkim=pass (2048-bit key, unprotected) header.d=cloudflare-email.net header.i=@cloudflare-email.net header.a=rsa-sha256 header.s=cf2024-1 header.b=HTK12GAf
-DKIM2-Signature: i=1; m=1; t=1797241733; d=talkjune.com; mf=PGIxYXVrYmM1
-	bzJ2bG5tNmI2aHp1M2V4YWxlM3Nyb2h5NGk0cGY1dzRlNnpwZ3d6bDU0Y2FAY2YtYm91bmNl
-	LnRhbGtqdW5lLmNvbT4=; rt=PGxpbnV4LWtlcm5lbEB2Z2VyLmtlcm5lbC5vcmc+; s=
-	cf-bounce:rsa-sha256:akdTGZtJwZM+j/nDluCxmz4pY457vtTRoFgrtpS1AGm4r92VG4Ul
-	EcURPx+f0ySp0E3AOU8bl3zi5xj/vg4yQjBVKocZXLBM2QiiunF+maTl8R7DgjQOKmHrU3ZG
-	+ZTxzUF7xbO7NzwhNTND76XNuGdaxeveKPSvBjKVJRvJs6WT1JPHyO+tMyUVdeQw8o3uskP8
-	Smbtzb3VyxmKK/0dsKSqIeW6AaZowzo83BjeBrPHHBFIXeHfnh/9XakAP9JpEYjYJn364i01
-	05bU7ucrAuouA1yl5vo96ihT0R8J1CIH0woALKfuClFv/KLvgfW7ZkoaGJtPyCWmaE/pONPi
-	UQ==;
-Message-Instance: m=1; h=sha256:tFWrxkbKHov3NJjUbTqlrvqOfCDIjihb+UQ1SZ2F
-	5D4=:Yz8QJq784//Aoi/0DuLCMBgaMsbiGHWrdRY+A74Iu9Y=;
-DKIM-Signature: v=1; a=rsa-sha256; s=cf-bounce; d=talkjune.com; c=relaxed/relaxed;
-	h=In-Reply-To:References:To:Subject:Date:From:Feedback-ID:from:reply-to:cc
-	:resent-date:resent-from:resent-to:resent-cc:list-id:list-help
-	:list-unsubscribe:list-unsubscribe-post:list-subscribe:list-post
-	:list-owner:list-archive:otp-token:otp-token; t=1797241733; x=1797846533; bh=
-	s7bNT3KgS57JAFKS2nUCJ0+k26zqQkPrDmPimj3nuw8=; b=atLC38yM1rQqNR/3j/+6Wo9D8mr
-	F6mNZ+1fOAWvlxKBiVCbDPcuJagvDhFTKRRDP5FtuOaxbYbWaNS/2uxCEM99o245XQwujj98B+A
-	+0mpAB5dYIuOnBDZI3/r0CGhVXMmv298wY7h+ZROky1IRHWhCjimkMU96fi6G/4DYCu33ruEF7N
-	07SK21tQVem9vLWvKP8HBOAKIJTbw3hK7WzqtT4+yzGG1iuSUyg0HlHEbulQ/j+7KQySjJg82Jd
-	/XlcfQM8JAijnBO67rnX82yEjYpXVGYdN4EJoQ3rVTgAxQZbSCaWMELvuurN6Xw89WrrilWaAAk
-	vAsCTem1Qz8r+3w==;
-DKIM-Signature: v=1; a=rsa-sha256; s=cf2024-1; d=cloudflare-email.net; c=relaxed/relaxed;
-	h=In-Reply-To:References:To:Subject:Date:From:Feedback-ID:from:reply-to:cc
-	:resent-date:resent-from:resent-to:resent-cc:list-id:list-help
-	:list-unsubscribe:list-unsubscribe-post:list-subscribe:list-post
-	:list-owner:list-archive:otp-token:otp-token; t=1797241733; x=1797846533; bh=
-	s7bNT3KgS57JAFKS2nUCJ0+k26zqQkPrDmPimj3nuw8=; b=HTK12GAfDSQv7f2WovqFVWkPOAm
-	SkD2bNTIK0ALkudW48a5sY1du4mOIajdR7CXVdKKbeQRdVMCm/UEs3fMalBUxk52ybCnbPbxTUS
-	Bs8zjOhsfsNua9dDewx8PvVwmaQnGtJQnGALeIqizwwlFRc3J0sjja1AmWWtH0asy3845/a/Zt+
-	mSrxE3Ly0lQfrOkP4vcvhZ5cfQZH0DB4h8HIHxROeCmT1s8yLHs7InPGiu8I3qW9oC0wMhZAEJ+
-	9SXWD+la4pAuaWSrP1j9hxBnvEmWPM3oKvRt4xIAiO4POGq71LSWxQZLhtKQxtx4JHexxw2XwbH
-	7I1V8/aWj7yXvRw==;
-Feedback-ID: talkjune.com:5:3:Cloudflare
-From: "Mar Dominguez" <mar@talkjune.com>
-Message-ID: <nuisk1s7VzNwHiE3VZ2Vk1FpLShzLsYOs47p@talkjune.com>
-Date: Mon, 14 Dec 2026 09:48:49 +0000
-Subject: [PATCH v4 4/5] RDMA/rtrs-srv: do not send more than the read data
- to the client
-To: "Md. Haris Iqbal" <haris.iqbal@ionos.com>, "Jack Wang" <jinpu.wang@ionos.com>, "Jason
- Gunthorpe" <jgg@ziepe.ca>, "Leon Romanovsky" <leon@kernel.org>, linux-rdma@vger.kernel.org, linux-kernel@vger.kernel.org
-References: <zmpgofQkCOtOIrcT7sR8l11xAqG8ktqrwjRI@talkjune.com>
-In-Reply-To: <zmpgofQkCOtOIrcT7sR8l11xAqG8ktqrwjRI@talkjune.com>
+	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=T4Q9AEFt;
+	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=iKt3OgQL
+Received: from pps.filterd (m0279867.ppops.net [127.0.0.1])
+	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BE8BZN01569096
+	for <linux-kernel@vger.kernel.org>; Mon, 14 Dec 2026 09:48:55 GMT
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
+	cc:content-transfer-encoding:content-type:date:from:in-reply-to
+	:message-id:mime-version:references:subject:to; s=qcppdkim1; bh=
+	TyFH5zo2AdROaYM6D1STIydcLtD3TW12l7JpkMWX8ug=; b=T4Q9AEFtbyJlAzgq
+	s4JuRqZedzH8ZIXcoDT3oCkJYsZ99HmNZX1xJaOP9eSq8vXe89wP/Dyp6tY1rY+x
+	mcqrc7CN99o6Z2rSu5ma4ca9z2yGHCQ9kw84bdidn9/TxJgBERRt39LIdIVI9I2S
+	1IKYxYjUI3AZhXE4KhadN0Z+87kntBPDVDr/c4fLD7o6uBymrJYdJhI4sHzzkLrl
+	qR1jTt0hSHRtM88+kNGBIwqtpFPk0ZoZZjRbxh8/1dQEb1jKWezriwgIXV7GAX6F
+	6npF0k0b0md9TF6dvcpmOPf1e94VA7p78pom5dq54f/nh2HEBy6EvKuhwRgKaxN/
+	jyKq+Q==
+Received: from mail-qt1-f199.google.com (mail-qt1-f199.google.com [209.85.160.199])
+	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jjcqw0cud-1
+	(version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
+	for <linux-kernel@vger.kernel.org>; Mon, 14 Dec 2026 09:48:55 +0000 (GMT)
+Received: by mail-qt1-f199.google.com with SMTP id d75a77b69052e-55ea8072fc6so7966771cf.2
+        for <linux-kernel@vger.kernel.org>; Mon, 14 Dec 2026 01:48:55 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=oss.qualcomm.com; s=google; t=1797241734; x=1797846534; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:in-reply-to:from
+         :content-language:references:cc:to:subject:user-agent:mime-version
+         :date:message-id:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=TyFH5zo2AdROaYM6D1STIydcLtD3TW12l7JpkMWX8ug=;
+        b=iKt3OgQLl5dJiV/i0uDtGl1m9utM8WQaz4ECWlUHDOphN0mxCgomBNFFDKtrifuCSK
+         WLY+mQlBYzqBt7yM492PJpGSEnxzY1/J6nvzKzqMromqBYfNC9/hwNTg4Ac6wAYee0qT
+         gzuLEJcck0wdLfd5ola7NVTEkXMMIKBxW+EdClik1iNFj+VpFuHxSaXGjnDoc/oxgmHD
+         2G/RMUILWcRYFcrthdkK6el1KPT4Z5OUX+sRY3zfNtXqm28D48ih3i4g7EXBCYsMFUkb
+         ssIimz5+FphjV3y6vsI+1CpYIEeku1kIo9nvl7WEFDx4DlimJIryIcHNygx3zu/TDUGi
+         IHjQ==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797241734; x=1797846534;
+        h=content-transfer-encoding:content-type:in-reply-to:from
+         :content-language:references:cc:to:subject:user-agent:mime-version
+         :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=TyFH5zo2AdROaYM6D1STIydcLtD3TW12l7JpkMWX8ug=;
+        b=zUPIyF35GSEYREYHe4g3WFtcoBH5QrWYyB7QsHHF86uUP6+qktrBBpejf7ZPVfIyEF
+         8ug8OWeJkSSXyhHJ59R6lzz1czmlNmnS4iWPrmaB03tW8gns11JgdTyyKEvU4gAagrGX
+         p+4RMbFkXjLMeTMa44tkAhENvvfADXkZ7sTViJCS30gis40cyOa5VqGuroJDC5qrnp6/
+         D9WznG9bPwi1wPZn+ATevpsN+a+jhyr7Oq6QhK1YqSajF1n5608X4+3cdIzRAsp4RtRq
+         ptbaIm9Zmfb2Jx+hZ7jmIrCV4Q7R4U39C8h20WeWi7pDH8Q0On9glyqUiQ0iFKzXZKsY
+         /eow==
+X-Forwarded-Encrypted: i=1; AL+hErFz1TaAdbV+FxHhmSATJEuaADj8a9dyh5vxDh7Dvehn9sCqGoylJUTRcgufZpMDAIjxw/hLo7Md9rGNbAY=@vger.kernel.org
+X-Gm-Message-State: APuU4Z9Up3JaeruzukJNVu6WOP7TenySdCFqvpQiLZOE5pfuK9Y9243g
+	3yAVNGnSRd4Z8ldl7GzDpgxgdt0iOpIWyxhNQHpbxghPLZNp80nDMBQCH6Be8dHFDbaAr2JM2ia
+	xlH1tX8AB0B0I4UHEjnxk6Jl3xm1eC87hEZGlGIIEnw18yy6eGMwfgL38dIVAm2oZwoM=
+X-Gm-Gg: AZFdTZc8h+S0k+RK4jDXKEeBpJ1Xxr3SsyWrECqURqW3Mhj1sOKRznMrqxHXDLi70Zc
+	bhhp64mJyxAXZj8fpFsUTuMLLcCXLL9OcQX5mDjnqLAuskppSbTfaPE+7b5uGCVj9k5NyS1KuQy
+	rJ+Ax/71bpvX443Y//zkmb5EzI4xqfR5GpKxW23fW3dJ38I0+ECoRznRuy+aAUB+Vf/YNPLvW8i
+	GJQa1kdt0E6OgRqaAAxyLU5NnAfVKLfN1PgDYemZVNlLR7dbbOQrHedzCpE2KTdu84l5HBOgkfF
+	tpP/ugndg2VEGM8qvYW1e9Juibrna3fJlE/MITe7Lq1yR7xi+gwJNUajgwi7xFmu4YuIukgNfL2
+	JasOxjcN7uiIIwUhs4Rn/IeHfcZPmQAhQGU8sO2nSdlSBIw0pGP2WQuJzw3dVRQZGHIvg3p7+bM
+	4b1N+HbDQ=
+X-Received: by 2002:ac8:6056:0:b0:55f:fe2c:92ed with SMTP id d75a77b69052e-55ffe2c9579mr61210581cf.1.1797241734222;
+        Mon, 14 Dec 2026 01:48:54 -0800 (PST)
+X-Received: by 2002:ac8:6056:0:b0:55f:fe2c:92ed with SMTP id d75a77b69052e-55ffe2c9579mr61210281cf.1.1797241733757;
+        Mon, 14 Dec 2026 01:48:53 -0800 (PST)
+Received: from [192.168.0.242] ([178.235.128.140])
+        by smtp.gmail.com with ESMTPSA id a640c23a62f3a-c56017b681esm153475066b.53.2026.12.14.01.48.52
+        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+        Mon, 14 Dec 2026 01:48:53 -0800 (PST)
+Message-ID: <57f4ac2b-fbf3-4288-adb1-4950470956f0@oss.qualcomm.com>
+Date: Mon, 14 Dec 2026 10:48:51 +0100
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -87,79 +116,70 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
-
-process_read() reads data_len =3D off - usr_len bytes into the start of
-the chunk, and rdma_write_sg() then writes desc[0].len bytes from the
-start of the chunk to the client. desc[0].len is only checked against
-max_chunk_size, so a READ that asks for a few bytes but gives a long
-descriptor gets back the rest of the chunk as well: its own request
-headers and whatever earlier requests of the session left there.
-
-A client sets desc[0].len to the length of the buffer it registered for
-the data, which is data_len (rtrs_clt_read_req()). Reject a READ whose
-descriptor is longer than the data the server reads for it. The length
-checked is the one in the copy of the descriptor that process_read()
-keeps, which is the one the answer is built from.
-
-A rejected READ closes the path. That is what already happened to a
-descriptor longer than max_chunk_size, which rdma_write_sg() refused and
-rtrs_srv_resp_rdma() answered by closing the path; and with
-always_invalidate the MR of the chunk has been invalidated by now, so no
-answer would follow a bare return.
-
-Tested with a KUnit test (x86_64, stand-in ib_device): a 512-byte READ
-with desc[0].len 131072 made the server post an RDMA write of 131072
-bytes, 130520 of them a marker the test had left in the chunk before
-the request. With this patch the request is rejected and the path is
-closed. Not tested on RDMA hardware or with rxe.
-
-Sashiko's AI review of an earlier rtrs-srv patch had already described
-this case:
-
-Link: https://sashiko.dev/#/patchset/20260612-master-v1-1-70cde5c6fdc9@gmai=
-l.com
-
-Found and written with an LLM coding assistant.
-
-Fixes: 9cb837480424 ("RDMA/rtrs: server: main functionality")
-Cc: stable@vger.kernel.org
-Signed-off-by: Mar Dominguez <mar@talkjune.com>
----
- drivers/infiniband/ulp/rtrs/rtrs-srv.c | 9 ++++++++-
- 1 file changed, 8 insertions(+), 1 deletion(-)
-
-diff --git a/drivers/infiniband/ulp/rtrs/rtrs-srv.c b/drivers/infiniband/ul=
-p/rtrs/rtrs-srv.c
-index ba8bbe0d65..26657bdfe1 100644
---- a/drivers/infiniband/ulp/rtrs/rtrs-srv.c
-+++ b/drivers/infiniband/ulp/rtrs/rtrs-srv.c
-@@ -1086,6 +1086,14 @@ static void process_read(struct rtrs_srv_con *con,
- 		pr_debug("rtrs-srv: Invalid usr_len %zu > off %u\n", usr_len, off);
- 		return;
- 	}
-+	data_len =3D off - usr_len;
-+	if (sg_cnt && le32_to_cpu(desc.len) > data_len) {
-+		rtrs_err_rl(s,
-+			    "Processing read request failed, descriptor length %u exceeds data =
-length %zu\n",
-+			    le32_to_cpu(desc.len), data_len);
-+		close_path(srv_path);
-+		return;
-+	}
- 	rtrs_srv_get_ops_ids(srv_path);
- 	rtrs_srv_update_rdma_stats(srv_path->stats, off, READ);
- 	id =3D srv_path->ops_ids[buf_id];
-@@ -1095,7 +1103,6 @@ static void process_read(struct rtrs_srv_con *con,
- 	id->sg_cnt	=3D sg_cnt;
- 	id->need_inval	=3D need_inval;
- 	id->desc	=3D desc;
--	data_len =3D off - usr_len;
- 	data =3D page_address(srv->chunks[buf_id]);
- 	ret =3D ctx->ops.rdma_ev(srv->priv, id, data, data_len,
- 			   data + data_len, usr_len);
---=20
-2.53.0
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH 2/2] pinctrl: qcom: Add Camano pinctrl driver
+To: Aditya Choudhury <mail@inferno0230.in>,
+        Bartosz Golaszewski <brgl@kernel.org>,
+        Bjorn Andersson
+ <andersson@kernel.org>,
+        Linus Walleij <linusw@kernel.org>, Rob Herring <robh@kernel.org>,
+        Krzysztof Kozlowski <krzk+dt@kernel.org>,
+        Conor Dooley <conor+dt@kernel.org>
+Cc: linux-arm-msm@vger.kernel.org, linux-gpio@vger.kernel.org,
+        devicetree@vger.kernel.org, linux-kernel@vger.kernel.org
+References: <20261214-camano-pinctrl-v1-0-f73c206b7553@inferno0230.in>
+ <20261214-camano-pinctrl-v1-2-f73c206b7553@inferno0230.in>
+Content-Language: en-US
+From: Konrad Dybcio <konrad.dybcio@oss.qualcomm.com>
+In-Reply-To: <20261214-camano-pinctrl-v1-2-f73c206b7553@inferno0230.in>
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 7bit
+X-Proofpoint-GUID: 3H86U4bv6aykwOp_ueQz9oz91fXP76Kt
+X-Authority-Analysis: v=2.4 cv=LvoHWXdc c=1 sm=1 tr=0 ts=6b1fbb87 cx=c_pps
+ a=WeENfcodrlLV9YRTxbY/uA==:117 a=PRfkaYvzSr8QmIIGAkY2Sg==:17
+ a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10 a=s4-Qcg_JpJYA:10
+ a=VkNPw1HP01LnGYTKEx00:22 a=u7WPNUs3qKkmUXheDGA7:22 a=eoimf2acIAo5FJnRuUoq:22
+ a=YIRO4eJe_6PGzu_dSmoA:9 a=QEXdDO2ut3YA:10 a=kacYvNCVWA4VmyqE58fU:22
+X-Proofpoint-ORIG-GUID: 3H86U4bv6aykwOp_ueQz9oz91fXP76Kt
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjE0MDAzOCBTYWx0ZWRfX6Sy4GKC7QQ4l
+ /SHs+f8KE3sPJg/Uygj8XPTES5H83urYLg6U/ZZlHztZGRZ5OkQagRG1UnvYN/XXBbSrNFi/pXz
+ zU3n/BkaxNPgIlaL+W8jwrKcRbY+z2ZhE+70o4iB3MVW63DCF/L/nKjfX9fP3cg8I7cuGEpEIVd
+ 7JDdAE/Aia/83Xu+5viYcfKmMuJqqKxj90X9BdVp8c7SXOroVTz8JZiJT0tcdJB2BmwZdR1aqE/
+ H7vKQ2ipIzNGcT492wlTKJAOhKgAhQbcGS/oYYTO3mJe0wBAvONfcPCuzEeWL71GqmHfYngeXUC
+ 1Nzsbhs7nwpwh/F2G0IU1uYsU96FGj/zInwLwPrnpXTP1RFHjWY3PmdY6UKj2SE+41KbDpi4QZl
+ wY3Niqw18SpAwhk8l/dhlWOnweXG2U1gc4A3X+65NIYjCxHu4BHYgbac6eQVBBjQu6ERsU/sNvt
+ VZAd1JwmEUFpasrzVow==
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjE0MDAzOCBTYWx0ZWRfX5TrI+KoJamb0
+ qGH0vE3hSkv6R+YbUW2zohtWwgGuynfxZhmhnsYeidpWgxtxbrimVlHP2Sj5/3/x39bCxdRibjo
+ EXR5inmEs5d2j1OMWb5PaA0lR4H4VvY=
+X-Proofpoint-Virus-Version: vendor=baseguard
+ engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
+ definitions=2026-12-14_02,2026-12-12_02,2025-10-01_01
+X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
+ suspectscore=0 clxscore=1015 phishscore=0 spamscore=0 lowpriorityscore=0
+ impostorscore=0 priorityscore=1501 malwarescore=0 bulkscore=0 adultscore=0
+ classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
+ reason=mlx scancount=1 engine=8.22.0-2612040000 definitions=main-2612140038
 
 
+
+On 14-Dec-26 08:06, Aditya Choudhury wrote:
+> Add pinctrl driver for TLMM block found in the Camano SoC.
+> 
+> Signed-off-by: Aditya Choudhury <mail@inferno0230.in>
+> ---
+
+Feedback from my doc-reading LLM regarding missing funcs:
+
++-------------+--------------------------+---------------+
+| Function    | GPIO route               | Mux slot      |
++-------------+--------------------------+---------------+
+| rffe        | 101-110 (rffe0-4 pairs)  | 1             |
+| grfc        | 100:grfc12; 101-112:     | 2 for 100-112 |
+|             | grfc0-11; 113:grfc0_mira | 1 for 113     |
+| gp_pdm_mira | 19, 20, 21               | 5, 3, 3       |
+| gp_pdm_mirb | 43, 44, 45               | 3, 2, 2       |
+| gp_mn       | 22                       | 3             |
++-------------+--------------------------+---------------+
+
+Konrad
