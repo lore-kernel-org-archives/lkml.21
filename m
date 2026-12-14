@@ -1,57 +1,95 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=79.135.106.99
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.41
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797255219;
-	b=sLqZG/+o1xMr8Zor+NIAI9cFPb+XldTC+jV4pkEJU1UK4SIYl1tdHNpqQ5Mbe+lGG86K
-	 BcDGkIfgxmDORNZ84wXMtTwF6+MOTADWhHj5w9abe4CfeQG8R8FQEqn9sm9uqReoqNQKE
-	 +gBx86zT9jJ0yqabULRfTZtkl3tfGVXQo0ZjIwqy4Fnv/GyQSTxoAjYV3y5kxPZ9hpzKQ
-	 arXr4F4X+dCpKnOdx4kto2Wzin9Bqgs4hDRWlsnSSux7e+WyKGiQGB8Lt9Mm9Y+19uGqQ
-	 raAHKWLTDYgIfjQrXjVg/1mpaFgdIGDM3NoSa+m1/OIppBF9V7/dOxMYCisV92dWI4w==
+	t=1797255228;
+	b=qESzkujqkLWHYsTiBcC37CnXCttpS6aOmOnepY7wDylYIC1OYyJxRp8dV/WUOOixEeYz
+	 jXJDhdcX1U8XWpslNRUWd56lKN68Qd1ErDh1OdQozZJkbCdXXaAbk/RFl97P5fqxc8osq
+	 sLV9NWwGboiaizg5tdnuROhXNckmlEoUX33qWjySvbO0C2S2c89pWVC1lXiXqPljFBP81
+	 Hd1I3IOv5mV/ym7xDlY7KyAc0v7B7cZgspEhVBgt5xOt7Ph+ew0b3kqnRROxd2LxMcLaY
+	 qfrKTALU1uWDBLdpk5cr9fvcHi0oeMMZCcIT6eR6NaBF626Gh7vJOjaLSnV4fs81zdg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797255219;
-	h=DMARC-Filter:DKIM-Signature:Date:To:From:Cc:Subject:Message-ID:
-	 Feedback-ID:X-Pm-Message-ID:MIME-Version:Content-Type:
+	a=rsa-sha256; c=relaxed/relaxed; t=1797255228;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:Content-Type:
 	 Content-Transfer-Encoding;
-	bh=cVk4Qb6WGlAaXuYqPs072Krs0YC5wPbSiGNtD2keqKg=;
-	b=H+ZJc1Gnth87+MFG60fPd31BcAI+xdA1wa6JPsTQNChKst1hj1g8oNatYR1YqzT2K1z7
-	 LbpaNPNO/+ugyi+2G72YteMCSHoE+prKD+UyXtkYbQ981j9zLF1gpxnze3gAQa2uwxCDA
-	 y9rYr1Z1Ot0VzgqGtkFiC4Orqq3RzAi1MYoQSkHGnNLS+docWzF1WdakogiVeZFmH7TwF
-	 XiuGEKkAbod8BU4mDc5g01ae8QTUcxCBoAAF5prdWG+2jgHVMLucUlZYMm0YfShgj5wCm
-	 O371waTJUVDrBaJx64GpJ2O1Iltpz1Ca/IqJtculXZcdnjPSoYrkmid0i3qy41HRXSw==
+	bh=bm1KFkGpR4ddK/iS2ihci8VRMzlEbiebgf2Kgdi2Qrs=;
+	b=lXmqNknVlVc95JmO4DhvxKM6IQpycBJzWX+igKK96aVc74hXn6MVaNm+/0agHB/2z3+r
+	 BuY/vcbu/jBKJqk8OqSnKjjsmGZRdnG7R+expWun4A5sBdbGrXIMLlgQ3XZPfPV3ljspP
+	 uaea090zXHFaOqJBaI19tanOOq8nZTEkv/w2H7ipaTAtACv2V5ZTbMs1zmzROTeyjfwtX
+	 eLY9oFmw0JY3rPPzHYeb1ja8N8YnbL0JJM/gLis7N4cT03Ed4ABJx3cczMWA/oSb7o7Zb
+	 FZPAGvPmjNIUuLt/wtBXLIjSVjDwLsIHxyCkWKnx7L6skquY4sqHLdVllHRAlcxJOQA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=proton.me;
-	spf=pass smtp.mailfrom=proton.me;
-	dkim=pass header.d=proton.me header.i=@proton.me header.a=rsa-sha256 header.s=protonmail2 header.b=Hv0wurUy;
-	arc=none smtp.remote-ip=79.135.106.99
-Received: from mail-10699.protonmail.ch (mail-10699.protonmail.ch [79.135.106.99])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	dmarc=pass header.from=v-m.hu;
+	spf=pass smtp.mailfrom=v-m.hu;
+	dkim=pass header.d=v-m.hu header.i=@v-m.hu header.a=rsa-sha256 header.s=google header.b=A2iz3MKN;
+	arc=none smtp.remote-ip=209.85.221.41
+Received: from mail-wr1-f41.google.com (mail-wr1-f41.google.com [209.85.221.41])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7432B606A31D
-	for <linux-kernel@vger.kernel.org>; Mon, 14 Dec 2026 13:33:38 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7432B606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=proton.me
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=proton.me
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6902A606A31D
+	for <linux-kernel@vger.kernel.org>; Mon, 14 Dec 2026 13:33:47 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6902A606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=v-m.hu
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=v-m.hu
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=proton.me header.i=@proton.me header.a=rsa-sha256 header.s=protonmail2 header.b=Hv0wurUy
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=proton.me;
-	s=protonmail2; t=1797255215; x=1797514415;
-	bh=cVk4Qb6WGlAaXuYqPs072Krs0YC5wPbSiGNtD2keqKg=;
-	h=Date:To:From:Cc:Subject:Message-ID:Feedback-ID:From:To:Cc:Date:
-	 Subject:Reply-To:Feedback-ID:Message-ID:BIMI-Selector;
-	b=Hv0wurUyShKLU3gjIQjQTEYj8ygpntNwkgFsX3UNIv7Fjc8HrqrbkuAUjzEjvrGzj
-	 MwEG4/smaZ8sMFuVnkwf4eETxheAJkF7y9EtldR6GVjlk4OfeEjMrCU2AkD7GeMcvN
-	 Satzvud7igz1UaEEPXDHkzQ06b+lopBQKDhRYPFNXOB1sGBeg9rkpUT9MZ7q0vE84L
-	 +NKv0HE6S22tObEQD6tJvxQYkY2jslChtYmIEB0DXgfs7BL5Zs+ObjAfmQripedSFm
-	 F7Vdo5LKPdYYoTNB+ouBzxic4HGOGlKu+joKdewloaQ9CNNx0n75vFg8oh61DDugUf
-	 H+HQKCmXsWBSA==
-Date: Mon, 14 Dec 2026 13:33:27 +0000
-To: "agruenba@redhat.com" <agruenba@redhat.com>
-From: contectforbusiness@proton.me
-Cc: "gfs2@lists.linux.dev" <gfs2@lists.linux.dev>, "linux-kernel@vger.kernel.org" <linux-kernel@vger.kernel.org>
-Subject: [PATCH] gfs2: validate lf_depth against inode depth in get_leaf()
-Message-ID: <OfpseO0c8tYC3p3d5tgu1h8t-bc2iQ3BttfMx2D-oul1l4RSy-QKbUdxXIU4pYZTr-qVPIwsvIhIKHFaK0gyDDX2qTNVMxXC48jbn5m5B6w=@proton.me>
-Feedback-ID: 147676893:user:proton
-X-Pm-Message-ID: 7eddddf9b2d2aae896eeb65f8fbe76a0357168dc
+	dkim=pass (2048-bit key, unprotected) header.d=v-m.hu header.i=@v-m.hu header.a=rsa-sha256 header.s=google header.b=A2iz3MKN
+Received: by mail-wr1-f41.google.com with SMTP id ffacd0b85a97d-490d59c3edaso304f8f.1
+        for <linux-kernel@vger.kernel.org>; Mon, 14 Dec 2026 05:33:47 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=v-m.hu; s=google; t=1797255226; x=1797860026; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:mime-version:message-id:date
+         :subject:cc:to:from:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=bm1KFkGpR4ddK/iS2ihci8VRMzlEbiebgf2Kgdi2Qrs=;
+        b=A2iz3MKNAu5hvBGl2+exypFaMtzaAXVcMPqFwa5XZ27Btuzfqzq/UdkMi/uUb5fV07
+         aKM9WOOXJovkKN8GPVxg7SHVfPw/7pJg3ZVymFbg7rostyiGaJfltHTMYkCG27gsIR2f
+         Z7s2B8D3ZB/L6oS1A7FC7tLvhLsmrtcaVQmv9V1hlDb6VciHUB9wvLY+mAC5Iu8IGM8C
+         LZnMOECA4t5w825xSqFC3mtaP2AAhMX0p0NQdHAsmxvunIo20ewVin3yYZAbDABi8Hn7
+         rabxgz/9Awd6pENVKbHx8boanoD+4aNXnEylqtt5nhbfoS7psVtnSXLl150xv22SMT8y
+         eojA==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797255226; x=1797860026;
+        h=content-transfer-encoding:content-type:mime-version:message-id:date
+         :subject:cc:to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=bm1KFkGpR4ddK/iS2ihci8VRMzlEbiebgf2Kgdi2Qrs=;
+        b=MPXNAhc5ovVtfokBUwJmRlRzuKCGP6cS772gLgQ/qV+TjqbHsMCSHCZPRQSFtZEuUL
+         eGXUk2XLaLRLUKNYdZvh/o/rj7G2gFmYkytnh/uVbc1tk3x5KG1djy5j8svJl9lpT9dd
+         xDVuMwyy7S/8djwsbL9WPE2mefMijrEjdjshFTwAPGpvepxbjWmwuuWBD7e8gXGgfIPG
+         8NdZBEH4rk93wpj/QdQDj0oR/9XxkS1i/hwQa0JGh/qQT38FQV3Ho2zwYFKdM191qAth
+         3JmAAFSluy9zYuOvKPSs7DZLaicze37OfaWfGoyoqNm2sqtCcxqQYnMY/EXgF7IF1DpE
+         BZPQ==
+X-Forwarded-Encrypted: i=1; AL+hErFoHcWD8CmYpOWfReIoAcz52LxTheIC5xoKprtN8AmAVgAi04tHzjs/tfrQ5Q7s59aBmf2AXbbYq9HNZvU=@vger.kernel.org
+X-Gm-Message-State: AB4q+uHvYYbxB7oQWcJnVglktk80a5g0RiLkJBYZyTVbY4dN/IWWaiE0
+	gLijZMZfDQGY+SJuzlRAVvMFgxUpDfdAXN9dhHmj2wT90y4ry+S3UtxZqE94QqeDk6U=
+X-Gm-Gg: AZFdTZc2OkpnUpK5LRTMBEu6ojreWq994nV5EZBqtkaP4wQXxp2fSLWW9cimaV6rkGr
+	gdNkHdSO66zpPDUN+mugeUR00Tg55Tk20KwTiAvARGHHleDW4kNzAOEiT38W5HlpTAQJtdX5MVy
+	rQfjZSJfhb+Gr3UBkM15yuL9ozCnY5/wBg9YQ1qQH5IUUnaaFsAYZ7RJRnvNn95z1lLKpV6PkX7
+	8mQ4rctmkfrQKQiyi71XrZU8F06IPim3LWZ/2med/zVW07cs/xf59t/cXt+/F2pa7ZhBlY4sAmn
+	l9Q/fkYLw5TtbFTiCMoL8dOu/y+mRwVfuZJhtmKhuePwIA9SkwFMCkhBzetFHj0ZpGyZcagKAnV
+	jRx1IG2O96smFLrtY+1m2ItB0dUc8IuTkpjnx0IXLuN0gfY20YA16iafJO7IFuQ/btVsheZ7QtE
+	nw/wVgBU+h3loV1B8Z6LU28MKx5b8Ebz8OgFY7scSevop3dN6yG3rdoYRwW7GcZdnhBKYIigV8F
+	Za9MU6X9cPeUn9jmTy/coOCP1waf3YLapo87MBxWmFfVX/IoFUESfKDLs8TJshab+Xnpwp4R/ZC
+	vCLg+BxxLuGZKMj/pj/RfnGcVKkyYNHZzachYYRqzfQxwghgbhbz9cGF3X+LPLnMPOOOJIk/sym
+	NvykJmF8IhjFVbdCoecMYN4uFqQxeFet4nzVP2lWz7DClEdtJ
+X-Received: by 2002:a05:6000:26cf:b0:4e5:f447:426d with SMTP id ffacd0b85a97d-4e5f447426fmr8285586f8f.8.1797255226201;
+        Mon, 14 Dec 2026 05:33:46 -0800 (PST)
+Received: from localhost.localdomain (adslc3e4e722.fixip.t-online.hu. [195.228.231.34])
+        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4e64c6d9157sm10031419f8f.26.2026.12.14.05.33.45
+        (version=TLS1_3 cipher=TLS_CHACHA20_POLY1305_SHA256 bits=256/256);
+        Mon, 14 Dec 2026 05:33:45 -0800 (PST)
+From: =?UTF-8?q?Imre=20V=C3=A1radi?= <varadi@v-m.hu>
+To: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
+	Jiri Slaby <jirislaby@kernel.org>
+Cc: linux-serial@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	Yixun Lan <dlan@kernel.org>,
+	spacemit@lists.linux.dev
+Subject: [RFC PATCH v2] serial: 8250: enable auto flow control for XScale UARTs
+Date: Mon, 14 Dec 2026 14:33:42 +0100
+Message-ID: <20261214133342.69714-1-varadi@v-m.hu>
+X-Mailer: git-send-email 2.54.0
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -61,81 +99,105 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
 
-i_depth is validated when the dinode is loaded(fs/gfs2/glops.c:453-463: gfs=
-2_consist_inode() + -EIO for
-di_depth out of range), but lf_depth read from a leaf block on
-disk is never compared against it.
+The XScale-type UART (PXA, MMP, SpacemiT K1, all registered as
+PORT_XSCALE) supports hardware RTS/CTS flow control through MCR[5]
+(UART_MCR_AFE). The legacy PXA serial driver sets UART_MCR_AFE whenever
+CRTSCTS is requested (serial_pxa_set_termios() in
+drivers/tty/serial/pxa.c), but uart_config[PORT_XSCALE] in the 8250 core
+lacks UART_CAP_AFE, so serial8250_set_afe() never sets it. With CRTSCTS
+the hardware then never deasserts RTS when the 32-byte RX FIFO fills
+up, the port relies on software throttling only, and interrupt latency
+longer than the time needed to fill the remaining FIFO space (16 bytes
+above the RX trigger level, ~1.4 ms at 115200 baud) results in RX
+overruns.
 
-With a crafted or corrupted leaf carrying lf_depth > i_depth,
-BIT(dip->i_depth - lf_depth) underflows to a huge shift count.
-The shift is undefined behavior, and on x86-64 the masked count
-truncates to len =3D=3D 0 in the u32 destination, so dir_e_read()
-never advances its hash index and readdir spins in-kernel.
-gfs2_dir_exhash_dealloc() likewise never advances and repeatedly
-processes the same leaf. dir_split_leaf() performs the same
-shift, and its !half_len guard runs only after that shift and
-after new_leaf() has allocated a block; a larger depth delta can
-mask to a non-zero wrong len and bypass the guard entirely.
+On an Orange Pi RV2 (SpacemiT K1), UART2 is connected to a Broadcom
+BCM4345 Bluetooth controller (hci_uart, 115200 baud, CRTSCTS). There
+this showed up as an RX overrun (non-zero "oe" counter in
+/proc/tty/driver/) during controller setup, followed by
+"hci0: command 0x0c14 tx timeout" and a failed setup, which leaves
+hci0 unusable for that boot. In a series of 36 boots, 10 failed this way,
+each with an overrun. With UART_CAP_AFE added, MCR reads back with AFE
+set and 36 of 36 boots completed setup with zero overruns. The kernel
+configuration and the device tree blob were identical in both series;
+apart from this change the two kernels differed only in an out-of-tree
+watchdog driver (a panic notifier), which does not touch the UART.
 
-Validate lf_depth centrally in get_leaf(), which already takes
-the dinode (dip) and through which every lf_depth reader obtains
-its leaf buffer: dir_e_read() via gfs2_dir_read_leaf(),
-gfs2_dir_exhash_dealloc(), and dir_split_leaf() (get_leaf() at
-fs/gfs2/dir.c:1030, before its BIT() use). Reject
-lf_depth > i_depth with gfs2_consist_inode() and -EIO, following
-the di_depth validation in gfs2_get_inode() and the existing
-depth-inconsistency handling in dir_split_leaf()
-(fs/gfs2/dir.c:1053-1056).
+Setting the "auto-flow-control" DT property instead is not equivalent:
+8250_of then passes UART_CAP_AFE in up->capabilities, and
+serial8250_set_defaults() only falls back to uart_config[type].flags
+when the capabilities are zero, so the port would lose UART_CAP_FIFO,
+UART_CAP_UUE and UART_CAP_RTOIE. This follows from reading the code; it
+was not tested.
 
-Legitimate images are unaffected: kernel-written leaves always
-satisfy lf_depth <=3D i_depth (dir_make_exhash() starts at depth
-0, dir_split_leaf() returns "can't split" when lf_depth =3D=3D
-i_depth, and chained leaves inherit the head leaf's depth), and
-lf_depth =3D=3D i_depth remains allowed. No Fixes tag is included:
-no introducing commit is proven.
+UART_CAP_AFE only takes effect through serial8250_set_afe(), that is
+when CRTSCTS is set, so ports without hardware flow control (e.g.
+consoles) are not affected.
 
-Testing: reproduced in QEMU (GitHub Actions run
-https://github.com/thisisforlearn/kproof/actions/runs/48776777043):
-guest-created exhash directory with one leaf byte patched to
-lf_depth=3D9 (i_depth+1), mounted read-only -- the unpatched
-kernel reports a UBSAN shift-out-of-bounds at dir.c:1569 in
-dir_e_read() and readdir spins; with this patch the lookup
-fails fast with -EIO and no UBSAN report. checkpatch --strict:
-0 errors. Harness: https://github.com/thisisforlearn/kproof
+autoconfig_16550a() builds up->capabilities for a detected XScale port,
+and autoconfig() warns ("detected caps ... should be ...") when the
+result differs from uart_config[], e.g. after TIOCSERCONFIG. Set
+UART_CAP_AFE there as well, as is already done for PORT_16750 and
+PORT_U6_16550A.
 
-Reported-by: Guikun Yang <yangguikun19@qq.com>
-Link: https://lore.kernel.org/all/tencent_B367A2067C2EA3845289BED747449C264=
-D09@qq.com/
-Signed-off-by: Vaibhav Agarwal <contectforbusiness@proton.me>
+Testing: the series above ran on Linux 7.3.5 with Armbian's SpacemiT
+patches and an out-of-tree Bluetooth device tree node (mainline
+k1-orangepi-rv2.dts has no Bluetooth node). On this tree the change was
+only build-tested (riscv defconfig, W=1, no new warnings). The
+autoconfig_16550a() part was only build-tested: on the K1, 8250_of
+fixes the port type, so autoconfig() only runs on TIOCSERCONFIG, which
+I did not try. Not tested on PXA, MMP or CE4100 hardware.
+
+The problem was investigated, and this patch and changelog were
+prepared, with the help of an AI coding assistant (Claude, Anthropic):
+it analysed the boot logs and the 8250 code and ran the boot series on
+the submitter's board; the submitter reviewed the result.
+
+Signed-off-by: Imre Váradi <varadi@v-m.hu>
 ---
-=C2=A0fs/gfs2/dir.c | 7 +++++++
-=C2=A01 file changed, 7 insertions(+)
+Changes in v2:
+- Also set UART_CAP_AFE in the XScale branch of autoconfig_16550a(), so
+  that autoconfig() (e.g. via TIOCSERCONFIG) does not warn about a
+  capability mismatch (reported by the Sashiko AI review of v1).
+- No other changes; applies unchanged to current tty-next.
 
-diff --git a/fs/gfs2/dir.c b/fs/gfs2/dir.c
-index 52248d7..2375aab 100644
---- a/fs/gfs2/dir.c
-+++ b/fs/gfs2/dir.c
-@@ -768,12 +768,19 @@ static int get_leaf(struct gfs2_inode *dip, u64 leaf_=
-no,
-=C2=A0 struct inode *inode =3D &dip->i_inode;
-=C2=A0 struct gfs2_glock *gl =3D gfs2_inode_glock(inode);
-=C2=A0 struct gfs2_sbd *sdp =3D GFS2_SB(inode);
-+ struct gfs2_leaf *leaf;
-=C2=A0 int error;
+v1: https://lore.kernel.org/r/20261214095959.40902-1-varadi@v-m.hu
 
-=C2=A0 error =3D gfs2_meta_read(gl, leaf_no, DIO_WAIT, 0, bhp);
-=C2=A0 if (!error && gfs2_metatype_check(sdp, *bhp, GFS2_METATYPE_LF)) {
-=C2=A0 /* pr_info("block num=3D%llu\n", leaf_no); */
-=C2=A0 error =3D -EIO;
-+ } else if (!error) {
-+ leaf =3D (struct gfs2_leaf *)(*bhp)->b_data;
-+ if (be16_to_cpu(leaf->lf_depth) > dip->i_depth) {
-+ gfs2_consist_inode(dip);
-+ error =3D -EIO;
-+ }
-=C2=A0 }
+No Fixes: tag: I could not identify a single commit that introduced this;
+the XScale entry has never had UART_CAP_AFE.
 
-=C2=A0 return error;
+ drivers/tty/serial/8250/8250_port.c | 6 ++++--
+ 1 file changed, 4 insertions(+), 2 deletions(-)
+
+diff --git a/drivers/tty/serial/8250/8250_port.c b/drivers/tty/serial/8250/8250_port.c
+index 462441237a90..d9d843083593 100644
+--- a/drivers/tty/serial/8250/8250_port.c
++++ b/drivers/tty/serial/8250/8250_port.c
+@@ -149,7 +149,8 @@ static const struct serial8250_config uart_config[] = {
+ 		.fifo_size	= 32,
+ 		.tx_loadsz	= 32,
+ 		.fcr		= UART_FCR_ENABLE_FIFO | UART_FCR_R_TRIG_10,
+-		.flags		= UART_CAP_FIFO | UART_CAP_UUE | UART_CAP_RTOIE,
++		.flags		= UART_CAP_FIFO | UART_CAP_UUE | UART_CAP_RTOIE |
++				  UART_CAP_AFE,
+ 	},
+ 	[PORT_OCTEON] = {
+ 		.name		= "OCTEON",
+@@ -1050,7 +1051,8 @@ static void autoconfig_16550a(struct uart_8250_port *up)
+ 			 * We'll leave the UART_IER_UUE bit set to 1 (enabled).
+ 			 */
+ 			up->port.type = PORT_XSCALE;
+-			up->capabilities |= UART_CAP_UUE | UART_CAP_RTOIE;
++			up->capabilities |= UART_CAP_UUE | UART_CAP_RTOIE |
++					    UART_CAP_AFE;
+ 			return;
+ 		}
+ 	}
+
+base-commit: 9fad79584d4dfea535eb3c43a83d2ed639a6537f
+-- 
+2.47.3
+
