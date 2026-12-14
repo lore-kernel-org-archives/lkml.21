@@ -1,102 +1,83 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.41
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.198.163.11
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797262329;
-	b=phlO0aASZyoW1885VKSmrML1nUJZO4vZQY5bFvvAXJyoDRcBHSywMkj9/cfugsVeJf8Q
-	 xgP3X4qVNCfafdzLkWzZ3xW7w3TxenLJaPWDPusg8kQdNfMgQj0pxNq7JQrnO8aZEqfD4
-	 uW+gQW6PahmQqhiVPkc3kVxPJrLEIjHRP1BSl4NmXZAWzXGqLvvdEeG8H1HQQ3TAZI/ax
-	 jZ0On3V6RcDrq3ESZBUwud9O1d8LaaA8CRQsfC4rRmHFv72/Q9bs43zjunJMaLFl5Ir/7
-	 V72dxOe5RmUcs8AIljfcjJuNcmi5Kl/jcA0y/n8/cUY4o17QhjFziYFGf6QsIvjPBYQ==
+	t=1797262354;
+	b=1MaMVXDXzUYcTV88S/er32HjYzb6cQjfe+RS13iYL9om+6pev0xtAk60HUBto+z6G3yx
+	 2aJ5vgXP8rnApRUi6bzYtMDB8tVzvAttN87Png0IiQgjt+n+UHqBb+DZWuHst3+FTw3GO
+	 3t2tyyLlwqgYZq+Z7ZAyD9gKRUaktKnavBJ/dbvdXZNgIHIac+GqA7PjMNYgb/qPoPU5j
+	 0xRkA24E6IVOXII0+NjBD4C1StObUrY6hKoU1R6YbliFqVxHbQO9qiXh218lscaw96odC
+	 w8w7+7mAnblkZviMpeGLu/ihr3/uykJbeutpCgvLCB2acamIMgcpbs+KmnFOfd2WQlw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797262329;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Date:From:To:Cc:Subject:Message-ID:References:MIME-Version:
-	 Content-Type:Content-Disposition:In-Reply-To;
-	bh=Ccl6O302Gf7Wxu6CszMK2g/1p93YQ2pJOpcSfXAMwsU=;
-	b=2IiHlo9MRtPrE73C1a/WjAy0eqPoGOEClbCn3DcXjPL751z5Mih7p+4cgvqzzgVg5/1K
-	 DS8JDToOYuhrhOU/SYpJDXxT7Hl4qVV5iGgzmZLSSK4fK9wOX3fed5kii1ibq5QHuV7gi
-	 3+T03rALi+/nDD++J2MUlkuINPQFKcWUMrIFfQiHcdgfBcvClOAsxcyTJ7yynG5Y8z8M3
-	 IkzBea2dNvQM0e7Ia0Rfa6/jkckKQUIE5FGcPfFC9LkDs8LR+4jP1tFo6kbgLpWdssnNS
-	 y6hXcQRfYzfYXW+gp9K7vDNw3U+AifMVdNS2c7/UdRYaT0aIbgcQ8APPGbRupJi9H3A==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797262354;
+	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
+	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
+	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Message-ID:Subject:
+	 From:To:Cc:Date:In-Reply-To:References:Content-Type:
+	 Content-Transfer-Encoding:User-Agent:MIME-Version;
+	bh=D+tqiSc7YWQJaKd6+Dr1C6n9oh5PRH/W2D0gYD7T32A=;
+	b=cCqykfTUYMSh6dHEqD1WBrUn9ah992LJzu8QgQ5Xrv3FLw91bzGbtOGQcfr6s2LFOMRq
+	 Ct7Fkd8SFPxB/phu8iZWYCKHOkhNRnRB63QWemtDTSqY9HAwBwC0wjLtQAQkoSJVJ9rMv
+	 b+quIPio6ZijM9fIe3+mE0QzwODjNwGznQylQT7CbmXBZvTdWhEKvev/m2Fodfp9yhXrl
+	 nGW1SLDP0oTbMkE/PgYcHFP/NXBvij5VMDY5Wy4NVXHvizDsBqX04oqtB8ZRRxK339KRG
+	 B/G7UkJ/uuK4+53bVmdshrC9JJwvCEiB93d1fcZOcZC+eAP+YmEZCx6aUBQoAORslCw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=google.com;
-	spf=pass smtp.mailfrom=google.com;
-	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=be6+8BXx;
-	arc=none smtp.remote-ip=209.85.128.41
-Received: from mail-wm1-f41.google.com (mail-wm1-f41.google.com [209.85.128.41])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dmarc=pass header.from=linux.intel.com;
+	spf=pass smtp.mailfrom=linux.intel.com;
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=BxzCiqwO;
+	arc=none smtp.remote-ip=192.198.163.11
+Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.11])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C7E8E606A327
-	for <linux-kernel@vger.kernel.org>; Mon, 14 Dec 2026 15:32:08 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C7E8E606A327
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=google.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1BBD1606A31D;
+	Mon, 14 Dec 2026 15:32:33 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 1BBD1606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.intel.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.intel.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=be6+8BXx
-Received: by mail-wm1-f41.google.com with SMTP id 5b1f17b1804b1-4bd7ee932ffso39275e9.0
-        for <linux-kernel@vger.kernel.org>; Mon, 14 Dec 2026 07:32:08 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=BxzCiqwO
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=google.com; s=20260707; t=1797262327; x=1797867127; darn=vger.kernel.org;
-        h=in-reply-to:content-disposition:content-type:mime-version
-         :references:message-id:subject:cc:to:from:date:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=Ccl6O302Gf7Wxu6CszMK2g/1p93YQ2pJOpcSfXAMwsU=;
-        b=be6+8BXxD+vlBMW9JddzvNwv8HeakNJHgElE3MYV21fGc/iwA3hw43PgiMf+IxI1BL
-         K3KpFJeSsT0FS9HwntftOhnyrxek2xREPa7qRIEG59OXRyk/YCay0VKf0iB7TCw8agSQ
-         vhykUz3uIUlvMFuPQm+O1i8aZjylf8D7yqT2pBaofxauVBmWk8sRG/CvBSFcDEbHatoo
-         UOGWpBcWTtJZEZu2hJRuy7KGlBedGt/h9U95j0VVtGG2jakxpoJ68xrj3mkcWVaSUTce
-         siifk7yug7eTrwhadGZI3jNy95Wx3ihYHya62kG0nfUqL9f7thV/u/sqgNq65DJP/UdJ
-         C06Q==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797262327; x=1797867127;
-        h=in-reply-to:content-disposition:content-type:mime-version
-         :references:message-id:subject:cc:to:from:date:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=Ccl6O302Gf7Wxu6CszMK2g/1p93YQ2pJOpcSfXAMwsU=;
-        b=I8vHJc5tG5ee6Gc9gT2at0Jp7KXXHgZjgT5cVv8I+KOUxeaidMu1uutxQn2KuZkBwS
-         ieMisxos/+/bXFAMeEyHw8ynWF23PjKbe2+09muLHIBgRNdlUDLhuxpRXypInS6FkD+K
-         B+4vVHl43co7dKLYd9OOErjSjfS6mtm3YYaTMvY0akZgE4U+bDTKas0MIwxmjoeXtjbE
-         C6f1Qm3Hsb6z1JZs9fsLXRXq+Fwu7YS+n+ZcpRZr2dm/TqFhuaAtEwgARosnoJwLpHLK
-         Rsd9Pud61VBD6pQlXQ/EaTQLuYZvUjyE3UPQJfXAhNNKMGpt3Pzup8nsilciVpweyHe/
-         UUZg==
-X-Forwarded-Encrypted: i=1; AL+hErGnlT2Bh5BzrtbA7Z64hmPr+8pDo2LEJocmWrpoWF+HYGXB8yPTV2/7tztD3nMzyLpSWZ3qIL8vlxh0jbg=@vger.kernel.org
-X-Gm-Message-State: APuU4Z/7aCG2fu1HM7Qxw31WjSluGN+AZ1B0B63RjjarU4hDtZ3fNOyj
-	JWEJa4llWWocKoubGfqi20b5I7RpYI/UtxIfNlney870TlEuGHh2lghhxrGjCszdCSku+lxO5Oe
-	xiUP6uw==
-X-Gm-Gg: AZFdTZf0fU7OJeIs1eX5Gp/Q8Ce8LNDe7vElYwXvscAiWZZu4GJJWWwWJwwhqfEQ3f4
-	t0YF1AAP7a3yRVUmg1KieRZUrVupqCcIhwZxiG+ADRmkLmJTOCguZcKTzWFsZwmlcPmHOAfN9W1
-	VmdOOdUdOS2T9Tda/aVLdLDKi97wCfu/HqcEN6/xX/7tHQUMR6YVjosQCRcWBwMsKIbYAUaVZG1
-	ULSmH4DS7go6HvxJ4dSJkC6seWhPijdeNRwuJ/QPhYh4FEgLkdofZfOt4iWRdwUSyjo+aM8b5ou
-	rMjgVirewkrVyJqSyi8jiEIA2XCJGCXqr1l9QFoWJRIiWgy3zEXiDWl6TXtAB6M4K/AdVF+F38H
-	jvQa199aD5mdtaICB5U4EiFHCqK695HxvfzEyvaWQmUpTagMjvjFqiUpQ7LpzGEdLn2x5c/L9HL
-	tcyYVCk+QeMm+DdovIPwP7PRh5NE9TR34w3WQtScWRJclyUprDtcgJLE2mGoGPNe4Km9KAhFqHR
-	TVXeqOEICgdDxdP2Yun3V6pznQwfSPk28R5SE6Btsn+8Ic6s3wWMj0ZARBh2UuZbvDRiM9x9p91
-	FC6BT781qi6SENncxDtOB4u4eUMtQnaqs6QG0HzjCmlTheQlNiW+LiKuKkMqGYiGcVNCULeuhd/
-	u0+1QpcgClk+mRl1c
-X-Received: by 2002:a05:600c:2301:b0:4bd:83a8:a028 with SMTP id 5b1f17b1804b1-4bd83a8aaa0mr358755e9.3.1797262326812;
-        Mon, 14 Dec 2026 07:32:06 -0800 (PST)
-Received: from google.com (250.192.189.35.bc.googleusercontent.com. [35.189.192.250])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4e64c6d97cfsm11007774f8f.27.2026.12.14.07.32.05
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Mon, 14 Dec 2026 07:32:05 -0800 (PST)
-Date: Mon, 14 Dec 2026 15:32:01 +0000
-From: Mostafa Saleh <smostafa@google.com>
-To: Seongjun Hong <hsj0512@snu.ac.kr>
-Cc: Will Deacon <will@kernel.org>, Robin Murphy <robin.murphy@arm.com>,
-	"Joerg Roedel (AMD)" <joro@8bytes.org>,
-	Jason Gunthorpe <jgg@ziepe.ca>,
-	Shameer Kolothum <skolothumtho@nvidia.com>,
-	Ryan Roberts <ryan.roberts@arm.com>,
-	Kevin Tian <kevin.tian@intel.com>,
-	linux-arm-kernel@lists.infradead.org, iommu@lists.linux.dev,
-	linux-kernel@vger.kernel.org, stable@vger.kernel.org
-Subject: Re: [PATCH 1/2] iommu/io-pgtable-arm: align next walk address to
- large page size
-Message-ID: <ayAL8U98ZlW3hDkT@google.com>
-References: <20261026-iommu-arm-fix-missing-dirty-pages-v1-0-115b6b1cc0f5@snu.ac.kr>
- <20261026-iommu-arm-fix-missing-dirty-pages-v1-1-115b6b1cc0f5@snu.ac.kr>
+  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
+  t=1797262354; x=1828798354;
+  h=message-id:subject:from:to:cc:date:in-reply-to:
+   references:content-transfer-encoding:mime-version;
+  bh=D+tqiSc7YWQJaKd6+Dr1C6n9oh5PRH/W2D0gYD7T32A=;
+  b=BxzCiqwOCOeqaxw8tTppRjBm5e1yBCYCNUHno/V0Byd4ypNlAVCL1jyU
+   qNDejq/yGPWuCcvDYYp+XdTNjXrC38haRCGI1w56g+A4OAlT5W/WX97iC
+   mSNVhE23jomqBZysUcf5oOsZt5dZpsTk4kw8onyz1uxFkUe+RfhQwH9ez
+   VDpuvpLA9LOzmSHqMubRaUnnWAz2eh/4Xr/1PAozx8ptjlfzIV4AGQc02
+   e1b5EalXYnynsuTU9Qnqdnq4EnqESs/9+s0x4rKV4XkoQebbSdHtQTNC0
+   XzvhkgqGQwDAOJ7/TjWriFoidVH96I2VAo0dTsAhEN8NXTAPkojC0Fn1d
+   Q==;
+X-CSE-ConnectionGUID: 5SS7OVloTA+a2rt0fYXhpw==
+X-CSE-MsgGUID: cWHnkKeKTfKq6gO8KWE7cQ==
+X-IronPort-AV: E=McAfee;i="6800,10657,11996"; a="6204512"
+X-IronPort-AV: E=Sophos;i="6.29,100,1794902400"; 
+   d="scan'208";a="6204512"
+Received: from fmviesa010.fm.intel.com ([10.60.135.150])
+  by fmvoesa105.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 14 Dec 2026 07:32:33 -0800
+X-CSE-ConnectionGUID: Qto6DRFnTV6bbd9cHdpnbA==
+X-CSE-MsgGUID: VtknPtyoTLS4NWou2BqIuA==
+X-ExtLoop1: 1
+X-IronPort-AV: E=Sophos;i="6.29,100,1794902400"; 
+   d="scan'208";a="17282520"
+Received: from spandruv-mobl5.amr.corp.intel.com (HELO [10.124.221.239]) ([10.124.221.239])
+  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 14 Dec 2026 07:32:32 -0800
+Message-ID: <52832655a045258239cf69d8572bb5d22f3911bb.camel@linux.intel.com>
+Subject: Re: [PATCH v3 4/9] HID: sensor-hub: Serialise synchronous read
+ teardown under data->lock
+From: Srinivas Pandruvada <srinivas.pandruvada@linux.intel.com>
+To: Lee Jones <lee@kernel.org>, Jiri Kosina <jikos@kernel.org>, Jonathan
+ Cameron <jic23@kernel.org>, Benjamin Tissoires <bentiss@kernel.org>, Zhang
+ Lixu	 <lixu.zhang@intel.com>, Andy Shevchenko
+ <andriy.shevchenko@intel.com>, 	linux-input@vger.kernel.org,
+ linux-iio@vger.kernel.org
+Cc: linux-kernel@vger.kernel.org, stable@vger.kernel.org
+Date: Mon, 14 Dec 2026 07:32:31 -0800
+In-Reply-To: <20261213170910.3500930-5-lee@kernel.org>
+References: <20261213170910.3500930-1-lee@kernel.org>
+	 <20261213170910.3500930-5-lee@kernel.org>
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
+User-Agent: Evolution 3.60.2 (3.60.2-3.fc44) 
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -106,61 +87,149 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261026-iommu-arm-fix-missing-dirty-pages-v1-1-115b6b1cc0f5@snu.ac.kr>
 
-On Mon, Oct 26, 2026 at 01:36:43PM +0000, Seongjun Hong wrote:
-> Align down walk_data->addr before the increment by page size to prevent
-> the missing dirty pages on IOMMU_HWPT_GET_DIRTY_BITMAP ioctl.
-> 
-> As Commit e21952d72b47 ("iommufd/iova_bitmap: Ensure that iova_bitmap_set()
-> handles the full IOVA") mentioned, the requested iova range can begin in
-> the middle of the large page (e.g., 2MB page block). So incrementing walk
-> address by large page size (e.g., 2M) could bypass next dirty'd small pages.
-> 
-> Fixes: 4fe88fd8b4ae ("iommu/io-pgtable-arm: Add read_and_clear_dirty() support")
+On Sun, 2026-12-13 at 17:08 +0000, Lee Jones wrote:
+> sensor_hub_input_attr_read_values() and
+> sensor_hub_input_attr_get_raw_value() set hsdev->pending.status under
+> data->lock, sleep in wait_for_completion_interruptible_timeout(), and
+> then clear hsdev->pending.status and consume or free
+> hsdev->pending.raw_data without acquiring data->lock.=C2=A0 When a wait i=
+s
+> interrupted by a signal or times out while sensor_hub_raw_event()
+> holds
+> the same spinlock, sensor_hub_raw_event() can memcpy() into the
+> caller's popped stack buffer in sensor_hub_input_attr_read_values()
+> or
+> race with kfree() and leak kmemdup() allocations in
+> sensor_hub_input_attr_get_raw_value().
+>=20
+> Hold data->lock when clearing hsdev->pending.status and detaching
+> hsdev->pending.raw_data in both helpers, and clear
+> hsdev->pending.status in sensor_hub_raw_event() when completing the
+> request so only the first matching report is consumed.
+>=20
+> Fixes: 401ca24fb34a ("HID: sensors: introduce sensor framework")
+> Fixes: f784fcea4506 ("HID: sensor-hub: Add
+> sensor_hub_input_attr_read_values() for multi-byte reads")
+> Closes:
+> https://sashiko.dev/#/bug/linux-5bd5ea7c-72f9-4f22-ae1d-00915390f085
 > Cc: stable@vger.kernel.org
-> Signed-off-by: Seongjun Hong <hsj0512@snu.ac.kr>
+> Signed-off-by: Lee Jones <lee@kernel.org>
 
-I believe the fix is correct, but I wonder if it is better to pass the
-IOVA to the visit() function instead of computing it twice.
-
-Otherwise:
-Reviewed-by: Mostafa Saleh <smostafa@google.com>
+I already Acked this patch before. I think this is simple rebase.
 
 Thanks,
-Mostafa
+Srinivas
 
+=20
 > ---
->  drivers/iommu/io-pgtable-arm.c | 6 ++++--
->  1 file changed, 4 insertions(+), 2 deletions(-)
-> 
-> diff --git a/drivers/iommu/io-pgtable-arm.c b/drivers/iommu/io-pgtable-arm.c
-> index 476c0e25631a..01c3f9cd5d9c 100644
-> --- a/drivers/iommu/io-pgtable-arm.c
-> +++ b/drivers/iommu/io-pgtable-arm.c
-> @@ -821,7 +821,7 @@ static int io_pgtable_visit(struct arm_lpae_io_pgtable *data,
->  		return ret;
->  
->  	if (iopte_leaf(pte, lvl, iop->fmt)) {
-> -		walk_data->addr += size;
-> +		walk_data->addr = ALIGN_DOWN(walk_data->addr, size) + size;
->  		return 0;
->  	}
->  
-> @@ -868,7 +868,9 @@ static int visit_dirty(struct io_pgtable_walk_data *walk_data, int lvl,
->  		return 0;
->  
->  	if (iopte_writeable_dirty(*ptep)) {
-> -		iommu_dirty_bitmap_record(dirty, walk_data->addr, size);
-> +		u64 iova = ALIGN_DOWN(walk_data->addr, size);
+>=20
+> v2 =3D> v3:
+> =C2=A0- Rebase onto latest linux-next (no functional change)
+>=20
+> =C2=A0drivers/hid/hid-sensor-hub.c | 29 ++++++++++++++++++++++-------
+> =C2=A01 file changed, 22 insertions(+), 7 deletions(-)
+>=20
+> diff --git a/drivers/hid/hid-sensor-hub.c b/drivers/hid/hid-sensor-
+> hub.c
+> index 9b91b957d912..da89e7bc7b8b 100644
+> --- a/drivers/hid/hid-sensor-hub.c
+> +++ b/drivers/hid/hid-sensor-hub.c
+> @@ -345,6 +345,9 @@ int sensor_hub_input_attr_read_values(struct
+> hid_sensor_hub_device *hsdev,
+> =C2=A0	long cycles;
+> =C2=A0	int ret;
+> =C2=A0
+> +	if (flag =3D=3D SENSOR_HUB_SYNC && (!buffer || !buffer_size))
+> +		return -EINVAL;
 > +
-> +		iommu_dirty_bitmap_record(dirty, iova, size);
->  		if (!(walk_data->flags & IOMMU_DIRTY_NO_CLEAR))
->  			iopte_set_writeable_clean(ptep);
->  	}
-> 
-> -- 
-> 2.43.0
-> 
+> =C2=A0	report =3D sensor_hub_report(report_id, hsdev->hdev,
+> HID_INPUT_REPORT);
+> =C2=A0	if (!report)
+> =C2=A0		return -EINVAL;
+> @@ -374,7 +377,10 @@ int sensor_hub_input_attr_read_values(struct
+> hid_sensor_hub_device *hsdev,
+> =C2=A0		else if (cycles < 0)
+> =C2=A0			ret =3D cycles;
+> =C2=A0
+> +		spin_lock_irqsave(&data->lock, flags);
+> =C2=A0		hsdev->pending.status =3D false;
+> +		hsdev->pending.raw_data =3D NULL;
+> +		spin_unlock_irqrestore(&data->lock, flags);
+> =C2=A0	}
+> =C2=A0	mutex_unlock(hsdev->mutex_ptr);
+> =C2=A0
+> @@ -414,29 +420,36 @@ int sensor_hub_input_attr_get_raw_value(struct
+> hid_sensor_hub_device *hsdev,
+> =C2=A0	hid_hw_request(hsdev->hdev, report, HID_REQ_GET_REPORT);
+> =C2=A0	mutex_unlock(&data->mutex);
+> =C2=A0	if (flag =3D=3D SENSOR_HUB_SYNC) {
+> +		u8 *raw_data;
+> +
+> =C2=A0		wait_for_completion_interruptible_timeout(
+> =C2=A0						&hsdev-
+> >pending.ready, HZ*5);
+> -		switch (hsdev->pending.raw_size) {
+> +		spin_lock_irqsave(&data->lock, flags);
+> +		raw_data =3D hsdev->pending.raw_data;
+> +		switch (raw_data ? hsdev->pending.raw_size : 0) {
+> =C2=A0		case 1:
+> =C2=A0			if (is_signed)
+> -				ret_val =3D *(s8 *)hsdev-
+> >pending.raw_data;
+> +				ret_val =3D *(s8 *)raw_data;
+> =C2=A0			else
+> -				ret_val =3D *(u8 *)hsdev-
+> >pending.raw_data;
+> +				ret_val =3D *(u8 *)raw_data;
+> =C2=A0			break;
+> =C2=A0		case 2:
+> =C2=A0			if (is_signed)
+> -				ret_val =3D *(s16 *)hsdev-
+> >pending.raw_data;
+> +				ret_val =3D *(s16 *)raw_data;
+> =C2=A0			else
+> -				ret_val =3D *(u16 *)hsdev-
+> >pending.raw_data;
+> +				ret_val =3D *(u16 *)raw_data;
+> =C2=A0			break;
+> =C2=A0		case 4:
+> -			ret_val =3D *(u32 *)hsdev->pending.raw_data;
+> +			ret_val =3D *(u32 *)raw_data;
+> =C2=A0			break;
+> =C2=A0		default:
+> =C2=A0			ret_val =3D 0;
+> =C2=A0		}
+> -		kfree(hsdev->pending.raw_data);
+> +		hsdev->pending.raw_data =3D NULL;
+> +		hsdev->pending.raw_size =3D 0;
+> =C2=A0		hsdev->pending.status =3D false;
+> +		spin_unlock_irqrestore(&data->lock, flags);
+> +		kfree(raw_data);
+> =C2=A0	}
+> =C2=A0	mutex_unlock(hsdev->mutex_ptr);
+> =C2=A0
+> @@ -625,6 +638,7 @@ static int sensor_hub_raw_event(struct hid_device
+> *hdev,
+> =C2=A0					hsdev->pending.index +=3D
+> copy_size;
+> =C2=A0					if (hsdev->pending.index >=3D
+> hsdev->pending.max_raw_size) {
+> =C2=A0						hsdev-
+> >pending.raw_size =3D hsdev->pending.index;
+> +						hsdev-
+> >pending.status =3D false;
+> =C2=A0						complete(&hsdev-
+> >pending.ready);
+> =C2=A0					}
+> =C2=A0				}
+> @@ -634,6 +648,7 @@ static int sensor_hub_raw_event(struct hid_device
+> *hdev,
+> =C2=A0					hsdev->pending.raw_size =3D
+> sz;
+> =C2=A0				else
+> =C2=A0					hsdev->pending.raw_size =3D 0;
+> +				hsdev->pending.status =3D false;
+> =C2=A0				complete(&hsdev->pending.ready);
+> =C2=A0			}
+> =C2=A0		}
