@@ -1,52 +1,82 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=178.251.229.89
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797279155;
-	b=Bc7XnlKrE6B5YE0Htc3GUpaKLChtSC2Zro+SqrCrk7yjZk8dtYxI7CaxnbekPzTa8YF2
-	 +/81NdYjJHQRlIF77emioaBsEIPjltY98zH5N8A91nOlxZPKjwEqzag4H9iOcLJlZc6gW
-	 syO3+cA3Dbtf1E+PHG32YnIkcA689XjYQauzd2XqEs4eAVqikYJan1x8RyXk2mk7aTHmL
-	 HfPSwYaxbx+Coq4VM7M+B77yUAJATZz4MZV0Xnf9i13N6hLoIqYsJSSN4c+cgBN0Bp4NY
-	 6wUeZg6DZPV+u5RsG5Wp9Vg25tAOODftxMxCG+2AfBd3L4zvvl+QEtScV//g+CKPnQw==
+	t=1797279264;
+	b=lF6npB/XPBQlusCyAOJrQI+SeivCXYLTL6YGEC8BZDsPBZPw5hHmmvUpQZDH8qfri4aI
+	 k3Y9pAlBJffx7YyZ86+kLjlYs8ujqY++AWzZdygP0yMtoyYF24gacbnPdo+oCnQZVVcA4
+	 iszGN4QR07NXyjsQ6IknuzHGReb3G40ttBE/G01UMngn81x5049NRcCHqMt7LWDjhSNIZ
+	 oWkc6/r809bsFaJpJD7TBR5MFQpso4wIwVjodAFnwbSz4nrNx32aEknBrCAOnbfxqL2JT
+	 Uq4U+cRoJgd/ihkZtHJwNYvjCoJGqtuHmlHKAZj/VIYQwlrLViKl0OaxQKc/lV8uzFw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797279155;
-	h=DMARC-Filter:Received:DKIM-Signature:Message-ID:Date:MIME-Version:
-	 User-Agent:Subject:To:Cc:References:Content-Language:From:In-Reply-To:
-	 Content-Type:Content-Transfer-Encoding:X-Last-TLS-Session-Version;
-	bh=AUwJot2oXOZ4ydL8g0mEI4NHgz97TkO9vgj/DuKZ0/w=;
-	b=LgoiYZhLU543tvGDB9sm6QuFG9MPtLTTGSd9XnBfP3L1cr/ueZ1sTHr6mRJ/LPXmo+F+
-	 BZ2pWdmzrf/ekXpq3BqXBUUADkqVpxYUcnZren57uKRy9gmQZt9V+D+AdFmLhxjHZMd3G
-	 3s09RyX6BlxK+r7DxVF2AlivzLDfLef9iKYLwfiRpRBSZq+WOfqu2n6xBvXA2wwnrRKYq
-	 Q/ntFUx07DpdcqY/Yazmutzgj+aqGYx5/Ezo4PeTxHtnTRcYJEbDznNPZdaiI4FtRwBff
-	 z2ZDSNd5bCegklYjc6nXOrsXS4Hk3yqp4XS+V6Urfcnjjjwcd14pFm7f+ThgPhguVFw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797279264;
+	h=Received:DKIM-Signature:Received:Date:Message-ID:From:To:Cc:Subject:
+	 In-Reply-To:References:User-Agent:MIME-Version:Content-Type:
+	 X-SA-Exim-Connect-IP:X-SA-Exim-Rcpt-To:X-SA-Exim-Mail-From:
+	 X-SA-Exim-Scanned;
+	bh=4JNv/fc1ZDrAmufg5wzgleXcODEt0el1He0fuaYnrJ8=;
+	b=cenUoNdCRqXc6g08ch7Ul+ITNUmY48kw6rc5mTOCA8UV0ITaIgPtropSt0lyJ3pM5c04
+	 RJhEn8iZU/+drayHs2SCifJ2padjBs/lYW8qnrS6iZxnRIdohOQHcQWUDlPV1WPCbBw7G
+	 rNDKdFH4l+JW1nV0axWOUyC0pILC2BkLBLOzojACtN4qCAfDRHNsoDWZgrOkkE89gZ/Tk
+	 9D6s1rtXExuq4ep7m9uulSaHzpOiuVe2s15Xo3XJvneICN9a/GHwfmQqiChHATV8cV/Uc
+	 ToEn3wX/yqGA/KXTTEdrZC5thkkgCtGkVG9CnIn9T0tbHLXRHyeiK/Ybfz5brZlk3Lg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=nabladev.com;
-	spf=pass smtp.mailfrom=nabladev.com;
-	dkim=pass header.d=nabladev.com header.i=@nabladev.com header.a=rsa-sha256 header.s=dkim header.b=JBOSCdw2;
-	arc=none smtp.remote-ip=178.251.229.89
-Received: from mx.nabladev.com (mx.nabladev.com [178.251.229.89])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=DgBvn7vo;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E2646606A31D;
-	Mon, 14 Dec 2026 20:12:34 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E2646606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=nabladev.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=nabladev.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C3FA6606A31D;
+	Mon, 14 Dec 2026 20:14:24 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=nabladev.com header.i=@nabladev.com header.a=rsa-sha256 header.s=dkim header.b=JBOSCdw2
-Received: from [127.0.0.1] (localhost [127.0.0.1]) by localhost (Mailerdaemon) with ESMTPSA id 97F5A10215E;
-	Mon, 14 Dec 2026 21:12:18 +0100 (CET)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=nabladev.com;
-	s=dkim; t=1797279142;
-	h=from:subject:date:message-id:to:cc:mime-version:content-type:
-	 content-transfer-encoding:content-language:in-reply-to:references;
-	bh=AUwJot2oXOZ4ydL8g0mEI4NHgz97TkO9vgj/DuKZ0/w=;
-	b=JBOSCdw2EzRmUC1Fgeolm1902XyfpgK/gubzmpKGLzKzsm5p3Rp5TGPm9VEKFsiinM4FIp
-	UQCw1hma7p/Qupd/yGYJ6jXgLDkjB0m8G6Ak69Yxmwmu/rAtw37xahFQni1PcBCJyRih08
-	Z7W8rSZt943bkt7C1sZqY41Sq6V29hgzX+eSK7ELfD1e8b8MKn02UvZGG6pJBObSZrIEFl
-	RhlsIyxLGnofZ2qKzOLUwiATQMLlIR/hjhhyJRCWRfY2thRi2zJf4VpUOXrL/V8a75ib1j
-	XqppfUW5uk3f0HD/qeMw0AMUDCI2e+Ya9LEyHjxqJPOUK5UHjmFQkEa8KTcnWg==
-Message-ID: <bcfc94f1-e59a-44d6-be56-ec953382d997@nabladev.com>
-Date: Mon, 14 Dec 2026 21:12:16 +0100
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=DgBvn7vo
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 9A9421F00936;
+	Mon, 14 Dec 2026 20:14:24 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797279264;
+	bh=4JNv/fc1ZDrAmufg5wzgleXcODEt0el1He0fuaYnrJ8=;
+	h=Date:From:To:Cc:Subject:In-Reply-To:References;
+	b=DgBvn7vo2T/tGEPrm4bEr3pJUGeVa7H5eq71QjqzHDWecj4xQhNLZrGhzlOZInRi2
+	 F4prs5lC/Y2UyauJytKtrkyW18hc+Gi3CBEEK0Qf405piBTPfgTHZzFfjzlQcjPPV9
+	 51j2q6vJXwcecCb+UG98WVPoZywO4lr+xfBdu7bdVcAsV0pMqdw2iQURS72LVBMzDa
+	 w/YzHqTrkQQ7o+AL71LocLzKIcrqij1bOqbWsC/EYgcOyqz232XVb80a74YAnxTDKm
+	 IEfhmNJ2Gb3NjYpDywqEmmSWsPYkgPcRw7mJ69qSQdi63IStNSfvGxPbwAfbkO7GCA
+	 nKALR8iFkJLCQ==
+Received: from sofa.misterjones.org ([185.219.108.64] helo=lobster-girl.misterjones.org)
+	by disco-boy.misterjones.org with esmtpsa  (TLS1.3) tls TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384
+	(Exim 4.98.2)
+	(envelope-from <maz@kernel.org>)
+	id 1xdCRC-0000000BNTb-2go2;
+	Mon, 14 Dec 2026 20:14:22 +0000
+Date: Mon, 14 Dec 2026 20:18:18 +0000
+Message-ID: <875wwvobud.wl-maz@kernel.org>
+From: Marc Zyngier <maz@kernel.org>
+To: "Lorenzo Stoakes (ARM)" <ljs@kernel.org>
+Cc: Oliver Upton <oupton@kernel.org>,
+	Fuad Tabba <fuad.tabba@linux.dev>,
+	Joey Gouly <joey.gouly@arm.com>,
+	Steffen Eiden <seiden@linux.ibm.com>,
+	Suzuki K Poulose <suzuki.poulose@arm.com>,
+	Zenghui Yu <yuzenghui@huawei.com>,
+	Catalin Marinas <catalin.marinas@arm.com>,
+	Will Deacon <will@kernel.org>,
+	Mark Rutland <mark.rutland@arm.com>,
+	Christoffer Dall <christoffer.dall@linaro.org>,
+	Jintack Lim <jintack.lim@linaro.org>,
+	Leonardo Bras <leo.bras@arm.com>,
+	Wei-Lin Chang <weilin.chang@arm.com>,
+	Yanan Wang <wangyanan55@huawei.com>,
+	linux-arm-kernel@lists.infradead.org,
+	kvmarm@lists.linux.dev,
+	linux-kernel@vger.kernel.org,
+	Usama Arif <usama.arif@linux.dev>,
+	stable@vger.kernel.org
+Subject: Re: [PATCH v2] KVM: arm64: Unconditionally top up the mmu memcache on user fault
+In-Reply-To: <ax_5V6wh9zQuTesm@gremlin>
+References: <20261203-fix-nv-cache-topup-v2-1-afc8fc1f87a2@kernel.org>
+	<ax_5V6wh9zQuTesm@gremlin>
+User-Agent: Wanderlust/2.15.9 (Almost Unreal) SEMI-EPG/1.14.7 (Harue)
+ FLIM-LB/1.14.9 (=?UTF-8?B?R29qxY0=?=) APEL-LB/10.8 EasyPG/1.0.0 Emacs/30.1
+ (aarch64-unknown-linux-gnu) MULE/6.0 (HANACHIRUSATO)
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -55,70 +85,28 @@ List-Subscribe: <mailto:linux-kernel+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v6] phy: stm32: Add support for ST STM32MP25 USB2-FEMTO
- PHY
-To: Fabrice Gasnier <fabrice.gasnier@foss.st.com>,
- linux-phy@lists.infradead.org
-Cc: Pankaj Dev <pankaj.dev@st.com>,
- Dario Binacchi <dario.binacchi@amarulasolutions.com>,
- Rahul Kumar <rahul.kumar05@st.com>,
- Christian Bruel <christian.bruel@foss.st.com>,
- Alexandre Torgue <alexandre.torgue@foss.st.com>,
- Conor Dooley <conor+dt@kernel.org>, Krzysztof Kozlowski
- <krzk+dt@kernel.org>, Manivannan Sadhasivam <mani@kernel.org>,
- Maxime Coquelin <mcoquelin.stm32@gmail.com>,
- Neil Armstrong <neil.armstrong@linaro.org>,
- Patrice Chotard <patrice.chotard@foss.st.com>, Rob Herring
- <robh@kernel.org>, Rosen Penev <rosenp@gmail.com>,
- Vinod Koul <vkoul@kernel.org>, devicetree@vger.kernel.org,
- kernel@dh-electronics.com, linux-arm-kernel@lists.infradead.org,
- linux-kernel@vger.kernel.org, linux-stm32@st-md-mailman.stormreply.com
-References: <20261212180851.160666-1-marex@nabladev.com>
- <456ec576-0322-4e4a-b9b7-c92c873275a2@foss.st.com>
-Content-Language: en-US
-From: Marek Vasut <marex@nabladev.com>
-In-Reply-To: <456ec576-0322-4e4a-b9b7-c92c873275a2@foss.st.com>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 7bit
-X-Last-TLS-Session-Version: TLSv1.3
+MIME-Version: 1.0 (generated by SEMI-EPG 1.14.7 - "Harue")
+Content-Type: text/plain; charset=US-ASCII
+X-SA-Exim-Connect-IP: 185.219.108.64
+X-SA-Exim-Rcpt-To: ljs@kernel.org, oupton@kernel.org, fuad.tabba@linux.dev, joey.gouly@arm.com, seiden@linux.ibm.com, suzuki.poulose@arm.com, yuzenghui@huawei.com, catalin.marinas@arm.com, will@kernel.org, mark.rutland@arm.com, christoffer.dall@linaro.org, jintack.lim@linaro.org, leo.bras@arm.com, weilin.chang@arm.com, wangyanan55@huawei.com, linux-arm-kernel@lists.infradead.org, kvmarm@lists.linux.dev, linux-kernel@vger.kernel.org, usama.arif@linux.dev, stable@vger.kernel.org
+X-SA-Exim-Mail-From: maz@kernel.org
+X-SA-Exim-Scanned: No (on disco-boy.misterjones.org); SAEximRunCond expanded to false
 
-On 12/14/26 6:52 PM, Fabrice Gasnier wrote:
-
-Hello Fabrice,
-
->> +static int stm32_usb2phy_set_mode(struct phy *phy, enum phy_mode mode, int submode)
->> +{
->> +	struct stm32_usb2phy *phy_dev = phy_get_drvdata(phy);
->> +	u32 mask = SYSCFG_USB2PHY2CR_USB2PHY2CMN |
->> +		   SYSCFG_USB2PHY2CR_VBUSVALID |
->> +		   SYSCFG_USB2PHY2CR_VBUSVLDEXT;
->> +	u32 val = 0;
->> +	int ret;
->> +
->> +	if (mode == PHY_MODE_USB_HOST) {
->> +		if (submode != USB_ROLE_NONE)
->> +			val = SYSCFG_USB2PHY2CR_VBUSVALID;
->> +	} else if (mode == PHY_MODE_USB_DEVICE) {
->> +		val = SYSCFG_USB2PHY2CR_USB2PHY2CMN |
->> +		      SYSCFG_USB2PHY2CR_VBUSVLDEXTSEL;
->> +		if (submode != USB_ROLE_NONE)
->> +			val |= SYSCFG_USB2PHY2CR_VBUSVLDEXT;
->> +		mask |= SYSCFG_USB2PHY2CR_VBUSVLDEXTSEL;
->> +	} else {
->> +		return -EINVAL;
->> +	}
->> +
+On Mon, 14 Dec 2026 14:39:11 +0000,
+"Lorenzo Stoakes (ARM)" <ljs@kernel.org> wrote:
 > 
-> Hi Marek,
+> A gentle ping on this one! :)
 > 
-> I've seen some sashiko findings (as Dario I think). I'm not sure if Vinod is expecting them to be
-> fixed ?
+> There's an existing bug fixed here (and no measurable cost), and Usama's
+> patch [0] relies on this (it happens to make the bug that this fixes far
+> easier to hit).
 
-I have seen the wall of generated text, I didn't have the willpower to 
-read any of it, maybe next week.
+Please see [1], and specially the last paragraph. I mean every single
+word of it.
+
+	M.
+
+[1] https://lore.kernel.org/r/20261211135514.2777344-1-maz@kernel.org
 
 -- 
-Best regards,
-Marek Vasut
+Jazz isn't dead. It just smells funny.
