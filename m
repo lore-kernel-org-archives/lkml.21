@@ -1,55 +1,60 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=210.118.77.11
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797237784;
-	b=koTE/2IQsZHyxBXRWH6aJJVyVprjPPP9+s83EkYQCBXOcrg5beCaUuWYyLh1ykjbCzw6
-	 DtlJtLF1hlU3LfCamnID40E4uvLHBf2ytXe80v/FHGxuX9T2cMU+Jg2D1LTgPqIcdC75z
-	 udr8JggyAUXaGGgzR0cJXIJ1GPh3qxsI9mz9Hbhw3FgU7DIUh7j1aRi3AwCPx6O0lfj8S
-	 g1EllFPBliqfQ3MHxP02OtygGHlWbI8XnlTRkrq4Z4ZWWYZ95wIkm0f2P8MDJDRvB+Kbr
-	 K1QPOzIDGFSoxlAHK/SKwiJjm9NfoJE3YuUvoY4nFyrIFsU0gHquwH0qBBUC4oTICTw==
+	t=1797237813;
+	b=Aox9oUUgxd/+BpRknrs3v0tNKQOGdSCKK0lRk/Br+lHoRgza5mu6ZkvkQOl7vR23Hpi+
+	 oFva7Ah7irTDlBIC9vt39FGMeZIL0j4RzNJusvAs4mkBWkuhZJH0G1M0Vv2Mf7nSFExxI
+	 pgCeGZtnuc8eTYx4hFtmWh8F17f7mhM6+QiBqD5CVPeEWH0BfYoH3cJMLDs03L1BuIKX6
+	 SknhZdtFbzlqiotSxT3o+ZnB+PXRVdBe/DCS4EpMu1GIHoq2tSEa22fn7zvx0hOafhmDz
+	 UySxvgzz24airacj6h/TZueBm14zetKgjYn5NM0s4ML6g7LkHAiBGwEnXqxLk9Nk27A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797237784;
-	h=Received:DKIM-Signature:From:To:Cc:In-Reply-To:References:Subject:
-	 Message-Id:Date:MIME-Version:Content-Type:Content-Transfer-Encoding:
-	 X-Mailer;
-	bh=vkEPOuTr5RUTP7jOuN/5MQAgo/a46DKiUuxwbkRFcv4=;
-	b=fKXZRZEpq1otdA2i0j5unMNlzIPV52zxXIQTCgjehLF+zaN9mPB1jazTcABwGAVBadm6
-	 Xh2YrvMGt6fAT0ZUI/sl6jbq+ax7T5FmriVi+X33e0baFd2J/VhJG8KwfMy14J7jJM9/0
-	 Sc05m/wTNMc3mwTpBX7/QLM2zJDW5KP5HGAaN9kYE6cRcvT5+roPDufUDkgY96a7xGL/l
-	 0/QgaVEenig5EmU48zbbizq0PM1mc3vBcgN7+DiEzni5DcQt9wuDzycaHIoLO+BQY5s41
-	 /xLf69HCMibXzxsE5dPc7gE2T0t9ehagsDNwxelbQdnxarwNxNCXVqmaU/t6Q4k/Ekg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797237813;
+	h=DMARC-Filter:Received:DKIM-Filter:DKIM-Signature:Received:Received:
+	 Message-ID:Date:MIME-Version:User-Agent:Subject:To:Cc:
+	 Content-Language:From:In-Reply-To:Content-Transfer-Encoding:
+	 X-CMS-MailID:X-Msg-Generator:Content-Type:X-RootMTR:X-EPHeader:
+	 X-CMS-RootMailID:References;
+	bh=eWtcGJBPwYrkazrhI6vbX8hLe0B/EwKrC6LzZe5b9Gk=;
+	b=4XR9F0nexsKJ7AsVK603L56fynBC05+45ytm+BNfDprTZm7f+zdh13mrxnycZp8QU3aq
+	 /ll5smaDLyCPAeQhw/cz4G3eqI9lhHtBUETud9X+rRxTSlqp0e8rX5eozQRaeOkI8TaDi
+	 d5lAEILgF41kyIyUlEuD2Hn25GPFLf7oAbRtiHofUJ5AA5Hon5D3TdCcBXjz6sCv4w0+1
+	 EkCcRJy3s4ouZX4sf79jblHOLHPJf1JHTrPgaawytjipnIfrU39s8PlcndKQNMTLm5f21
+	 RihFZLMFlVop1aBu7jvJdMR9KONdExZw6U05zNIen/RrNLyq/bq8Z9K4EDvqSYam7DQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=dGqGwCGP;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=samsung.com;
+	spf=pass smtp.mailfrom=samsung.com;
+	dkim=pass header.d=samsung.com header.i=@samsung.com header.a=rsa-sha256 header.s=mail20170921 header.b=b7yQC0Gn;
+	arc=none smtp.remote-ip=210.118.77.11
+Received: from mailout1.w1.samsung.com (mailout1.w1.samsung.com [210.118.77.11])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 99C6C606A31D;
-	Mon, 14 Dec 2026 08:43:04 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 636C0606A331
+	for <linux-kernel@vger.kernel.org>; Mon, 14 Dec 2026 08:43:32 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 636C0606A331
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=samsung.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=samsung.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=dGqGwCGP
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id C51221F00936;
-	Mon, 14 Dec 2026 08:43:02 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797237784;
-	bh=vkEPOuTr5RUTP7jOuN/5MQAgo/a46DKiUuxwbkRFcv4=;
-	h=From:To:Cc:In-Reply-To:References:Subject:Date;
-	b=dGqGwCGPQGlc8ZjRjeM081TlWRWsoaYF0/LzFU056wgSWyQwuD39Krhh6s4ol19Aq
-	 6M6g5ZqFsWf6A3+NFMu1ulKbRv3uuILrPnHZD+UvPp8CL/85zJSy31Ft7Oox7XpUQ8
-	 dI85O8zTiQfPSYOhwW5oiHLFWFcnFFhnk9/Se3DKgVsz4KHNibB555eLMnwTnHvoAN
-	 b8Qjp13+D4OoklihdFaoD1rAcIGCsXpfl9u5hWOn8N1CKs8lDyRLRcUyOCIdB+pMq6
-	 UDNjCjSQHQkyTvZ30pAL0Oxg6xXm36NHMFwDMjJNxShhr91KJMhM7NKS6Zi1yMEClK
-	 tUgms48xEDCgA==
-From: Christian Brauner <brauner@kernel.org>
-To: code@tyhicks.com, Alexander Mikhalitsyn <alex@amutable.com>
-Cc: ecryptfs@vger.kernel.org, linux-fsdevel@vger.kernel.org, 
- =?utf-8?q?Frank_Hsiao_=E8=95=AD=E6=B3=95=E5=AE=A3?= <frankhsiao@qnap.com>, 
- Thorsten Blum <blum@kernel.org>, linux-kernel@vger.kernel.org
-In-Reply-To: <20261124195315.105369-1-alex@amutable.com>
-References: <20261124195315.105369-1-alex@amutable.com>
-Subject: Re: [PATCH] ecryptfs: refuse pseudo filesystems as a source
-Message-Id: <20261214-belustigen-jenseits-ansichten-a7c039ab0604@brauner>
-Date: Mon, 14 Dec 2026 09:43:00 +0100
+	dkim=pass (1024-bit key, unprotected) header.d=samsung.com header.i=@samsung.com header.a=rsa-sha256 header.s=mail20170921 header.b=b7yQC0Gn
+Received: from eucas1p1.samsung.com (unknown [182.198.249.206])
+	by mailout1.w1.samsung.com (KnoxPortal) with ESMTP id 20261214084324euoutp01da938e6cd105e6fa400088c1033d4855~xEkLsxt2w1688216882euoutp01r
+	for <linux-kernel@vger.kernel.org>; Mon, 14 Dec 2026 08:43:24 +0000 (GMT)
+DKIM-Filter: OpenDKIM Filter v2.11.0 mailout1.w1.samsung.com 20261214084324euoutp01da938e6cd105e6fa400088c1033d4855~xEkLsxt2w1688216882euoutp01r
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=samsung.com;
+	s=mail20170921; t=1797237804;
+	bh=eWtcGJBPwYrkazrhI6vbX8hLe0B/EwKrC6LzZe5b9Gk=;
+	h=Date:Subject:To:Cc:From:In-Reply-To:References:From;
+	b=b7yQC0GnLu0h14+EBwRDbmnkIrJ19fszFGHFSOtNIU9gXOM2HDvPGoipSveEbZNiL
+	 vyBDVZM1bMvdl+9oKiI0kXlhhWfrz2lX45B61HjZaXLqeG6AZVhPmgGqkChzRinmKd
+	 63jg0LhBoS0cgg5slDKFmNuTWLoeAgFLuxXdQrjk=
+Received: from eusmtip2.samsung.com (unknown [203.254.199.222]) by
+	eucas1p1.samsung.com (KnoxPortal) with ESMTPA id
+	20261214084324eucas1p1bc5b3b2bce3ab445b08ee7215bcc8ab0~xEkLVxF-02424324243eucas1p1L;
+	Mon, 14 Dec 2026 08:43:24 +0000 (GMT)
+Received: from [106.210.134.192] (unknown [106.210.134.192]) by
+	eusmtip2.samsung.com (KnoxPortal) with ESMTPA id
+	20261214084323eusmtip2214ffa76caaf92e17e9fa74d69df797b~xEkKTHR_C2944929449eusmtip2L;
+	Mon, 14 Dec 2026 08:43:23 +0000 (GMT)
+Message-ID: <761d8c4f-0d15-4a32-94a9-cb498d8b0737@samsung.com>
+Date: Mon, 14 Dec 2026 09:43:23 +0100
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -59,30 +64,94 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
+User-Agent: Betterbird (Windows)
+Subject: Re: [PATCH] iommu/exynos: Unmap freed LV2 tables in
+ lv1set_section()
+To: Young-Jun Hong <nirvanahyj@gmail.com>
+Cc: Young-Jun Hong <nirvanah@nirvanahyj.com>, "Joerg Roedel (AMD)"
+	<joro@8bytes.org>, Will Deacon <will@kernel.org>, Robin Murphy
+	<robin.murphy@arm.com>, Krzysztof Kozlowski <krzk@kernel.org>, Peter Griffin
+	<peter.griffin@linaro.org>, Alim Akhtar <alim.akhtar@samsung.com>, Joerg
+	Roedel <jroedel@suse.de>, iommu@lists.linux.dev,
+	linux-arm-kernel@lists.infradead.org, linux-samsung-soc@vger.kernel.org,
+	linux-kernel@vger.kernel.org
+Content-Language: en-US
+From: Marek Szyprowski <m.szyprowski@samsung.com>
+In-Reply-To: <20261212035442.4048322-1-nirvanahyj@gmail.com>
 Content-Transfer-Encoding: 7bit
-X-Mailer: b4 0.17-dev-79e7b
+X-CMS-MailID: 20261214084324eucas1p1bc5b3b2bce3ab445b08ee7215bcc8ab0
+X-Msg-Generator: CA
+Content-Type: text/plain; charset="utf-8"
+X-RootMTR: 20261212035453eucas1p17364a56ccc0bf169c4fd00cd5cc7ac80
+X-EPHeader: CA
+X-CMS-RootMailID: 20261212035453eucas1p17364a56ccc0bf169c4fd00cd5cc7ac80
+References: <CGME20261212035453eucas1p17364a56ccc0bf169c4fd00cd5cc7ac80@eucas1p1.samsung.com>
+	<20261212035442.4048322-1-nirvanahyj@gmail.com>
 
-On Tue, 24 Nov 2026 20:53:14 +0100, Alexander Mikhalitsyn wrote:
-> We shouldn't allow pseudo filesystems to be used as a data layer
-> for ecryptfs the same way as we have forbidden this in many other
-> places like loop, erofs, nvmet and acct [1].
+On 12.12.2026 04:54, Young-Jun Hong wrote:
+> From: Young-Jun Hong <nirvanah@nirvanahyj.com>
+>
+> alloc_lv2entry() maps newly allocated LV2 tables with
+> dma_map_single(), and exynos_iommu_domain_free() unmaps them before
+> freeing the memory.
+>
+> However, lv1set_section() can free an empty LV2 table when replacing it
+> with a 1 MiB section mapping, but does so without first calling
+> dma_unmap_single(). This leaves a stale DMA mapping behind.
+>
+> The freed memory can later be reused for another LV2 table and mapped
+> again, resulting in duplicate DMA mapping state for the same address.
+> With CONFIG_DMA_API_DEBUG enabled, this shows up as warnings such as:
+>
+>   device driver tries to sync DMA memory it has not allocated
+>
+> On Exynos5422 this warning was repeatedly observed during GSC buffer
+> allocation tests. Tracing showed that the same LV2 table memory was
+> mapped, freed without unmapping in lv1set_section(), and then reused
+> for a different IOVA.
+>
+> The current ARM dma-direct implementation does not perform cache
+> maintenance for DMA_TO_DEVICE unmaps, so no functional corruption was
+> observed. However, the missing dma_unmap_single() violates DMA API
+> lifetime rules and leaks DMA mapping state.
+>
+> In GSC conversion tests, the warning count dropped from 240 to 0 after
+> adding the missing unmap. A debug kernel with DMA_API_DEBUG enabled
+> reported no DMA API errors, and the same test workload also completed
+> successfully on a production-configuration kernel.
+>
+> Fix this by unmapping the LV2 table before freeing it.
+>
+> The code and this changelog were generated with Claude Code (Anthropic),
+> a coding assistant; I designed the experiments, reviewed the generated
+> changes, and verified the results on hardware.
+>
+> Fixes: 5e3435eb7e1d ("iommu/exynos: Remove ARM-specific cache flush interface")
+> Signed-off-by: Young-Jun Hong <nirvanah@nirvanahyj.com>
 
-Applied to the vfs-7.5.lookup branch of the vfs/vfs.git tree.
-Patches in the vfs-7.5.lookup branch should appear in linux-next soon.
+Reviewed-by: Marek Szyprowski <m.szyprowski@samsung.com>
 
-Please report any outstanding bugs that were missed during review in a
-new review to the original patch series allowing us to drop it.
 
-It's encouraged to provide Acked-bys and Reviewed-bys even though the
-patch has now been applied. If possible patch trailers will be updated.
+> ---
+>  drivers/iommu/exynos-iommu.c | 2 ++
+>  1 file changed, 2 insertions(+)
+>
+> diff --git a/drivers/iommu/exynos-iommu.c b/drivers/iommu/exynos-iommu.c
+> index 0bca3662fdc2..0d2e2a7986bb 100644
+> --- a/drivers/iommu/exynos-iommu.c
+> +++ b/drivers/iommu/exynos-iommu.c
+> @@ -1182,6 +1182,8 @@ static int lv1set_section(struct exynos_iommu_domain *domain,
+>  			return -EADDRINUSE;
+>  		}
+>  
+> +		dma_unmap_single(dma_dev, lv2table_base(sent), LV2TABLE_SIZE,
+> +				 DMA_TO_DEVICE);
+>  		kmem_cache_free(lv2table_kmem_cache, page_entry(sent, 0));
+>  		*pgcnt = 0;
+>  	}
 
-Note that commit hashes shown below are subject to change due to rebase,
-trailer updates or similar. If in doubt, please check the listed branch.
-
-tree:   https://git.kernel.org/pub/scm/linux/kernel/git/vfs/vfs.git
-branch: vfs-7.5.lookup
-
-[1/1] ecryptfs: refuse pseudo filesystems as a source
-      https://git.kernel.org/vfs/vfs/c/b995f0935b59
+Best regards
+-- 
+Marek Szyprowski, PhD
+Samsung R&D Institute Poland
 
