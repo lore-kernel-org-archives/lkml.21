@@ -1,61 +1,98 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.216.45
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797232209;
-	b=bcPZGa5nefAJK3mgB7QCz13+d0k69HW57FY1YZvN1nEDfviUHQ8MuGZ+IpiKl+yBaZNj
-	 igKvLdTLwNYs8/qFtyobbzlkTgLu8w8+bomvXkkDEtLCrjqjAX7RCWMEndn5dHysFgB+v
-	 3IPdwId0hdcYCwJDYTA/qOfZ1VYdHSHIOmIUvB6ubmr7GBADADSpRdjeXEyNF4ChD4yi8
-	 BzsGrcbpdQcmCK9YNA5VDiNuXCv4pzbj0RK5xUwmOLigj6IN/4vp8PA4sNf7Y7l+2RAOP
-	 4mThmBNkq1w3BxihwY6u0HmqiUOSA8uxHWDMmSi5bA0DIRRBfN73Kq8xdYe4zKGv/lw==
+	t=1797232287;
+	b=d3eZgrIFi+BtfsXqO9icswi0X3VAJtN2Rg+R0pkRb68oT0S8BonmJwueEakZoedg6KZH
+	 SjWfCV7m74XBibTDbOSWk1hG6ojL/XcF+h4P+jJ4SEDDE5Nj+iXkCGqIX4dLKSMnvRYTO
+	 vDCHlCEhPYMAhkAjSE1nSTekQ09Fu24zkuIDCc0RjcNHAz9c0myNXX5J2bvkUORZsQ0YW
+	 4AnpMftqk4WM5JDouSIbmlfE9T5EO9pAw0iUIXKvLj6l7jk+Xu1bZCRzsIRWZ/KvJU4iJ
+	 c10HS33srenYvVIQYUyzRT3llPKjIUBciZ13R6OHDtWjxSMq4sR/EHhYHFdPxyGdGlA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797232209;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=bkTZrZHJsc2FzLb1g0bdYO2WZrQxAfNFWoF76A4WMck=;
-	b=DVmgMEVQSu5/dNebgEC/Ga1THy3/mlMsumk7mJz13cmKbMpowpHBvVTug0sn5AFtjFRc
-	 LuwNRlgAEnCruFSJdulMVzzL1daIGQtULcpLohRp3d1nS4amK886VxX0zcAE7i/K6Wh+g
-	 VT/N3MGwNrNJUTn0R3bgpHs3vPZLii5IstLvoFpxofaNO0jUbCmuAM7SL+14yFOgTVKu2
-	 fMW70z9IZkymfRa6e0w2eYQu7tgKiuwD6uPzXBaEsw5JzJ6+h7tgNGpBYdHjmI885TYC+
-	 6PTq+/ZuI2kJAXquMn8rXBoKLRNZzaUGHtch2rXwC/WT6A9C/b5JaApiRjAkcdaPiqg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797232287;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=YkaInh53hULRj5E819F8vqupIOAnZSqShqrHwn+pFIg=;
+	b=P2QEhROuV4EOLuMyUnVIfQhOygTqSU6+wS4AzUxhJw9N8THYfRotqCY9eF4mYg+2G00o
+	 YMGAuLQFb4a5pbqokFKbDelMd+xwDBG8z9UxTPP+VRyfK3eyVLyfMvDNksGbuEbXKp8Du
+	 ty3zTEQU5W6b/2S8yz953Vaq75m15KjuAfYN7vBIrPqYDulRD5YsDtgx641n5QnRM8gBO
+	 p/d48gqjrVaWzcHh6ODh3DVXzRH/KkVHxGZ4j1A7ymZKSud5/0LP3P0WWUvGqT76HTj1J
+	 3esihmO3CiTNyxxcM+bnhbD02saTLmQX1TAgHfJaNpuacvcg12yoX6M9yPlXY7i5WCg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=XlwlS6Dc;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=OaDpOJgf;
+	arc=none smtp.remote-ip=209.85.216.45
+Received: from mail-pj1-f45.google.com (mail-pj1-f45.google.com [209.85.216.45])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 307F8606A31D;
-	Mon, 14 Dec 2026 07:10:08 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 03B17606A329
+	for <linux-kernel@vger.kernel.org>; Mon, 14 Dec 2026 07:11:26 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 03B17606A329
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=XlwlS6Dc
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id BE9EB1F01564;
-	Mon, 14 Dec 2026 07:10:06 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797232208;
-	bh=bkTZrZHJsc2FzLb1g0bdYO2WZrQxAfNFWoF76A4WMck=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=XlwlS6DcDjtkdbINlf8PIpZwSQnhd+JE/KAEC8+ujWiey0OjLirrpYZ6e1bjeBTY0
-	 MAoQMSiBfZVeQ4movgJEw8ihcYuK7b72JOQl7+kr0Yt0RQVMOiiukQ+Qc81wENwCn9
-	 6VlrxOPrk8t4xb+YLYq8nSLmCUqTB6+l2/1DW9tBfVB/OvuqG9WQZF3dmngr1NacHm
-	 BlGk+rhzC4jWZbhcriPcA6VOSYdVOBqMJKnMDWJRNNBx45XySYGs+/KqiuLcDI6xtr
-	 zCVXqg8jeYs9Pi1jHfuZ/j4McZZqyPU+JWx5U/2nHoPsTnokRIq1YuEE/LTmnHtixi
-	 KcgQPb9hdAyrQ==
-Date: Mon, 14 Dec 2026 09:10:03 +0200
-From: Mike Rapoport <rppt@kernel.org>
-To: Alexander Gordeev <agordeev@linux.ibm.com>
-Cc: Heiko Carstens <hca@linux.ibm.com>, Sven Schnelle <svens@linux.ibm.com>,
-	Vasily Gorbik <gor@linux.ibm.com>,
-	Christian Borntraeger <borntraeger@linux.ibm.com>,
-	Gerald Schaefer <gerald.schaefer@linux.ibm.com>,
-	linux-kernel@vger.kernel.org, linux-s390@vger.kernel.org
-Subject: Re: [PATCH v3 07/19] s390/vmem: Use generic page table allocators
- for vmem page tables
-Message-ID: <ax-WS4bh27T7kXfC@kernel.org>
-References: <20261207150127.1701117-1-hca@linux.ibm.com>
- <20261207150127.1701117-8-hca@linux.ibm.com>
- <179692144863.4191794.15200932864109670458.b4-review@b4>
- <20261211145847.9023B0e-hca@linux.ibm.com>
- <ax5-7Xrok9Iq7WnD@kernel.org>
- <d3c88135-c3ac-4ff4-83a0-3a4ccc64e946-agordeev@linux.ibm.com>
+	dkim=pass (2048-bit key, unprotected) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=OaDpOJgf
+Received: by mail-pj1-f45.google.com with SMTP id 98e67ed59e1d1-3b8eab3b6b5so1545073a91.0
+        for <linux-kernel@vger.kernel.org>; Sun, 13 Dec 2026 23:11:26 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1797232286; x=1797837086; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=YkaInh53hULRj5E819F8vqupIOAnZSqShqrHwn+pFIg=;
+        b=OaDpOJgfk+TaIsNSWmc+rJR3+bXbtg3ko8usRw9gyc5daLUvkifDoz2eDtOWHZoRyS
+         w83WJkYiNicXNeAzgpZxeWHxE/OYDvXBLRUvzVRrlQ32i/A3i5c3QhtjSWx2E9nYduGH
+         eDm6qQZKHCgzExo/22wU7zKs5e1WAx/VF69trmpbzGC8Cv/zoBvripszUZs9/uv/J+XI
+         kWjJStwd41b0VlMGlyjdcOM1Ns5hudVExCqYMuJ5xXHLcgKlu6DXmnO5Q9nCWBuJ3JCv
+         gxZ02MpEvgZ8MuJQoiqOz2OqWoNrbP+huuV9s4sro556VGsqrY+MTimKGNa+YmQ1YyBm
+         byrg==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797232286; x=1797837086;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=YkaInh53hULRj5E819F8vqupIOAnZSqShqrHwn+pFIg=;
+        b=KvY1VANhxByjr0Yajtb0aoQ1rR1WSIukaeBXlLMR485WxQKIebiqjp5s5u9uetROVR
+         Z1gST0Om8VULDO4r7awdkX3Mbev3G1oTbvtET4L9odKHc5kGz4LJKY05YyzThiqI7nN5
+         eiQnXrcJ6UM1lsNgyc+WpVe9BSkZ8sWtrzJvlXRQq90sALhii3OemQRioRbKvkWrtuCZ
+         F0u40vcoor7itCkHtWNtVXMSOtJDwn7CaX6hpr+C6OTbDsCQ1SUCRQ0WXcKIrwfF9Edl
+         rbuD4A2jIwz2ZUv9s6Y4F7zmBLmfZR+RFuRmDiiNqpROoZlXnv3CZ0QoZXTmRNQH8ZY4
+         /eUg==
+X-Forwarded-Encrypted: i=1; AL+hErGcUwx/3N0L3qZuejK9w/wDhiI9ys1+ceK0h5ZbCCR7Yt7iRjfGXw+B4/C2zJL0mJAWk8u2HEox9yl3PXU=@vger.kernel.org
+X-Gm-Message-State: AB4q+uEJMQbcUCZZIWehHxZpDLXPfGDmukrVanU3I4nzX7NU2iCT9PMD
+	JJF3dp8y6+agZGcYlbn+lctwJNoNdlIEJZ/mzopw6n379WJlrrQrGL9S
+X-Gm-Gg: AZFdTZf3zWGMX5hzcl2g5k/AEU9omKAWefNyHd6rQ4f+6pp0MSjC5YanIWPAX+A6cgP
+	poVJy3G6l8DHg9V1g7YrUNv22ejCediOc/wGvm4OiQCCpOiEhVsF/dkqCsfgTdUMRqRIortK3/1
+	l7py1yZwworK3RpaSY0MxDypyqD5RgzhG6zqWohONmHbza5tP9ls054MzoCO/T+CTdtOKeADLqZ
+	z35348NFxMvPMRe6UaB8loGHp82j09cdAnAFamlCaOy0YpGf5fwlDfdYIp8mOrRk8tWNO8Kkj+4
+	ZBe9nRJuhdpghroJWudM+A2SKhos5Ir+2Q2f9RPvBbZiqdWfZoAnbKn4MZZftCggfJb1vGgRF/H
+	oXQyaczueN1E0l7HQZtbhnumHBPULnZae8TS89NAvLEXTyu9itrlOuY+sAdEztjAm/JwicxRatu
+	v5JV411iLcpxGe0Px2GWMuU7UCUI1XeZtpNzlL2Y1VnRk8/uybYfSKVu24VYiQLOdO/JjB6TqLm
+	ZD9JfUcpm+hf5lz+kV2XDcJdwk4pLLVLoit5B9c2fb/5aRXW2VqqexkdV7VOB4uR4NB9blls0RT
+	22RMPphONL7vKi5dGd4INY9V2w==
+X-Received: by 2002:a17:90b:5583:b0:3a4:f8da:2478 with SMTP id 98e67ed59e1d1-3b8ea002959mr3892757a91.29.1797232285620;
+        Sun, 13 Dec 2026 23:11:25 -0800 (PST)
+Received: from dbg-srv ([188.253.12.39])
+        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b8bededf1fsm15653582a91.1.2026.12.13.23.11.21
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Sun, 13 Dec 2026 23:11:25 -0800 (PST)
+From: Jia Jia <physicalmtea@gmail.com>
+To: Mike Christie <michael.christie@oracle.com>
+Cc: "Michael S. Tsirkin" <mst@redhat.com>,
+	Jason Wang <jasowangio@gmail.com>,
+	Paolo Bonzini <pbonzini@redhat.com>,
+	Stefan Hajnoczi <stefanha@redhat.com>,
+	=?UTF-8?q?Eugenio=20P=C3=A9rez?= <eperezma@redhat.com>,
+	Nicholas Bellinger <nab@linux-iscsi.org>,
+	virtualization@lists.linux.dev,
+	kvm@vger.kernel.org,
+	netdev@vger.kernel.org,
+	linux-kernel@vger.kernel.org
+Subject: [PATCH] vhost-scsi: reject data lengths exceeding U32_MAX
+Date: Mon, 14 Dec 2026 07:10:40 +0000
+Message-ID: <20261214071041.14946-1-physicalmtea@gmail.com>
+X-Mailer: git-send-email 2.53.0
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -65,83 +102,70 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <d3c88135-c3ac-4ff4-83a0-3a4ccc64e946-agordeev@linux.ibm.com>
+Content-Transfer-Encoding: 8bit
 
-On Sun, Dec 13, 2026 at 06:11:58PM +0100, Alexander Gordeev wrote:
-> On Sun, Dec 13, 2026 at 01:18:05PM +0200, Mike Rapoport wrote:
-> > On Fri, Dec 11, 2026 at 03:58:47PM +0100, Heiko Carstens wrote:
-> > > Hi Mike,
-> > > 
-> > > > > +static void __ref vmem_crst_free(unsigned long *table)
-> > > > > +{
-> > > > > +	if (slab_is_available())
-> > > > > +		crst_table_free(&init_mm, table);
-> > > > > +	else
-> > > > > +		memblock_free(table, PAGE_SIZE << CRST_ALLOC_ORDER);
-> > > > > +}
-> > > > 
-> > > > My bot found this:
-> > > > 
-> > > >   The slab path here is missing pagetable_dtor(). Every table freed through it
-> > > >   leaks CRST_ALLOC_ORDER pages of NR_PAGETABLE accounting. This happens when
-> > > >   try_free_pmd/pud/p4d_table() run during memory hot-remove or DCSS unload, and
-> > > >   after patch 15 also on every collapse_pud_page().
-> > > >   
-> > > >   crst_table_free() can also receive a reserved boot-time table that was never
-> > > >   constructed, so the destructor must run only on the non-reserved path. For
-> > > >   example:
-> > > >   
-> > > >   	if (!slab_is_available()) {
-> > > >   		memblock_free(table, PAGE_SIZE << CRST_ALLOC_ORDER);
-> > > >   		return;
-> > > >   	}
-> > > >   	ptdesc = virt_to_ptdesc(table);
-> > > >   	if (pagetable_is_reserved(ptdesc))
-> > > >   		free_reserved_pages(ptdesc_page(ptdesc), CRST_ALLOC_ORDER);
-> > > >   	else
-> > > >   		pagetable_dtor_free(ptdesc);
-> > > > 
-> > > > and I think it's right.
-> > > 
-> > > Any chance you applied this series on a tree without:
-> > > 
-> > > commit fb1f52bca3cc18ab9b78c3d2144e59eb964c1ae1
-> > > Author:     Muchun Song <muchun.song@linux.dev>
-> > > AuthorDate: Fri Oct 30 16:37:59 2026 +0800
-> > > Commit:     Andrew Morton <akpm@linux-foundation.org>
-> > > CommitDate: Tue Dec 1 20:10:48 2026 -0800
-> > > 
-> > >     mm: remove pagetable_dtor_free()
-> > > 
-> > > With that patch your bot should be wrong. I was looking for
-> > > pagetable_dtor_free(), and couldn't find it, that's why I ask :)
-> > >
-> > > This series is based on linux-next 20261204.
-> > 
-> > For me b4 applied it on an earlier tree that didn't have Muchun's commit.
-> 
-> FWIW, the Muchun's commit hash changed from fb1f52bca3cc to 41102f527778.
-> Any chance you re-run your bot with the series on top of 41102f527778,
-> or better on top of the whole Muchun series?
+vhost_scsi_get_desc() sums buffer lengths with iov_length() into size_t
+fields. vhost_scsi_handle_vq() subtracts the header size and stores the
+payload length in u32 exp_data_len.
 
-Re-ran it with v3 on top of s390/features merged with 41ee3769aa8c, the bot
-is happy this time :)
+On a 64-bit host, a 4G DMA_FROM_DEVICE payload makes exp_data_len wrap
+to zero. iov_iter_init() then limits in_iter to vc.rsp_size, and
+advancing past the response header leaves an empty data iterator.
+This reaches sg_alloc_table_chained() with nents == 0 and triggers
+BUG_ON(!nents) while vq->mutex is held.
+
+Compute payload lengths in size_t and reject values above U32_MAX in
+both DMA_TO_DEVICE and DMA_FROM_DEVICE before assigning exp_data_len.
+
+At the BUG_ON site, nents was 0. The observed stack was:
+
+  sg_alloc_table_chained+0xae/0xe7
+  vhost_scsi_handle_vq+0xf97/0x1857 [vhost_scsi]
+
+Fixes: 09b13fa8c1a1 ("vhost/scsi: Add ANY_LAYOUT support in vhost_scsi_handle_vq")
+Signed-off-by: Jia Jia <physicalmtea@gmail.com>
+---
+ drivers/vhost/scsi.c | 17 +++++++++++++++--
+ 1 file changed, 15 insertions(+), 2 deletions(-)
+
+diff --git a/drivers/vhost/scsi.c b/drivers/vhost/scsi.c
+index 8beeff06a7a7..99246a4d1239 100644
+--- a/drivers/vhost/scsi.c
++++ b/drivers/vhost/scsi.c
+@@ -1372,6 +1372,7 @@ vhost_scsi_handle_vq(struct vhost_scsi *vs, struct vhost_virtqueue *vq)
+ 	struct iov_iter in_iter, prot_iter, data_iter;
+ 	u64 tag;
+ 	u32 exp_data_len, data_direction;
++	size_t data_len;
+ 	int ret, prot_bytes, c = 0;
+ 	u16 lun;
+ 	u8 task_attr;
+@@ -1451,12 +1452,24 @@ vhost_scsi_handle_vq(struct vhost_scsi *vs, struct vhost_virtqueue *vq)
+ 		prot_bytes = 0;
  
-> commit 41ee3769aa8ce03a17025371fae62f4c5bccc1de
-> Author: Muchun Song <muchun.song@linux.dev>
-> Date:   2026-10-30 16:38:00 +0800
-> 
->     mm: remove redundant pagetable_dtor() calls
-> 
->     pagetable_free() now runs pagetable_dtor() for constructed page tables.
->     Calling the destructor immediately before freeing the page table therefore
->     duplicates the lifecycle handling at each caller.
-> 
->     Remove the redundant calls and let pagetable_free() handle the destructor.
->     No functional change is intended.
-
+ 		if (vc.out_size > vc.req_size) {
++			data_len = vc.out_size - vc.req_size;
++			if (unlikely(data_len > U32_MAX)) {
++				vq_err(vq, "Data length %zu exceeds U32_MAX\n",
++				       data_len);
++				goto err;
++			}
+ 			data_direction = DMA_TO_DEVICE;
+-			exp_data_len = vc.out_size - vc.req_size;
++			exp_data_len = data_len;
+ 			data_iter = vc.out_iter;
+ 		} else if (vc.in_size > vc.rsp_size) {
++			data_len = vc.in_size - vc.rsp_size;
++			if (unlikely(data_len > U32_MAX)) {
++				vq_err(vq, "Data length %zu exceeds U32_MAX\n",
++				       data_len);
++				goto err;
++			}
+ 			data_direction = DMA_FROM_DEVICE;
+-			exp_data_len = vc.in_size - vc.rsp_size;
++			exp_data_len = data_len;
+ 
+ 			iov_iter_init(&in_iter, ITER_DEST, &vq->iov[vc.out], vc.in,
+ 				      vc.rsp_size + exp_data_len);
 -- 
-Sincerely yours,
-Mike.
+2.34.1
