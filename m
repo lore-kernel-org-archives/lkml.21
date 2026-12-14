@@ -1,58 +1,47 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=113.46.200.220
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797235765;
-	b=hdUZMWgJhEsr+Tmf/FfDDkXM/pzFZe/X26/8xHLFskWRxWZF2LxKRwYpB1fWx8glj+oF
-	 WGd1FwtYUuuHkmzu2Ac2LXdww94UABszS95r4cP3h1KsBYd3YB0OzYQegoYD2xa8aKUN3
-	 kxafuqXLwdP+aq2fnN7/rOEKJivdSL1TCZ5jh/rJaqgc5aDnZkn74m+uopqIw5OFjghfK
-	 FbvZc7ODzkZpJRZqjrdSQrXWaVlcIp3avrWuZ1fB+gLzvvGB9L7lGWQ0Dm9wBCNPb0oVR
-	 r5Do4aneZZH/5GKl/wcd3IGA9si+PIANEHLGI9tVmAAnLFZqEhrufJwBEtkBjJDVrbg==
+	t=1797235791;
+	b=RXMeeD+G7IthtdLV6gvGpDFF5CY5vecyxWuqftcaP/2XeTzLOPeCmjLy628dzZ1jVdZ4
+	 RofZJyPHn2ar0USUVa5pq9bSMNWiVK7/XourE3tfNs2D5SsV1HhzLxx4eOW4EtZbSLxHA
+	 PaGGGpxFeDZOKTOCGwjkCdD075mfxe2pkAjRiVCxKXLYUF99kk5RlHiC0GYfKujMrftb2
+	 NFqzsKRzMY4ETDUwK/Lpk+5xRf90GArEUhT7csANCfJbdZ1zAQsYK6t0iF5S8o0bj01cn
+	 FaIOIRbdLp14KQZ2RD8RHthpwEy+qjLLhXE2G0TGXaLAykm6JzQbpepDYfMqSlsFEpA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797235765;
-	h=DMARC-Filter:dkim-signature:Received:Received:Received:Message-ID:
-	 Date:MIME-Version:User-Agent:Subject:To:References:From:In-Reply-To:
-	 Content-Type:Content-Transfer-Encoding:X-Originating-IP:
-	 X-ClientProxiedBy;
-	bh=cEycWJHGM5h1+AbEq9jnEsx/Wm9pOr6ABBTpRp9KK6c=;
-	b=jrWK3o3sEggol6ghD0y343IMze6vzq+8V9/2AufL3bjPoSag1ahJQet+DfSgcOmR2Ej9
-	 CiVuUDFCKY9aF8cvJitCnMm5SfnGmFkV23eh9AgkITXhTkhsNVH+DXz+Rz90GdwTeqWRD
-	 /KdtpOkoZwuCHYmH9nrrfADLLyW7g35GhrHM5yZld30XSk4shZjZHb/BVkV9iU4puGV1G
-	 J30eeo9rZL7+zWFACbkJyMI/JABnTAz0ZQ9G+zQOYp/V5UF6hJiZUbHxCvjFoQr7GGojR
-	 CoAoGIgEW7DjzkEY/U8xCDuguJwwXkYYnWo/W0AH37SgM8UNQQ0G9+Lzj7TpUDSvOww==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797235791;
+	h=Received:DKIM-Signature:Message-ID:Date:MIME-Version:User-Agent:
+	 Subject:To:Cc:References:From:Content-Language:Autocrypt:In-Reply-To:
+	 Content-Type:Content-Transfer-Encoding;
+	bh=2YnrT3xV9MF+hM53ydjLwasWj6Q5L1PaeHff0kGqm4w=;
+	b=ese0DNtBiY5cGumB3lZYTiq3vQyhhqWZBhMqTnhhT2ye30ZMWJlW343A/sjdRSRDr8A7
+	 7LRHoov0/6DRcoRebzExAAjLwHuBhgGOXy5iq4gsA8E395ouk5vS9/QM4XowG3xaYfM1p
+	 oeZQAFknYsb+drr1cezZO1rruAH1e3bph9nC0nPQBOETORrFjx+Wk1WPIkm2rzqK1NKt2
+	 Zyll9HwfCsc6OAN+oIrtMrEpEwW1i6S/8aZJJP2sRM5poOvaTvONoHdZXg5+v3kxbK7/+
+	 S/MgfxW+dA7UFfLwRh0Tpomus5UWq6ZIzSUqXTVfdFcRAecho2y6HoN2GKMusMSySmw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=huawei.com;
-	spf=pass smtp.mailfrom=huawei.com;
-	dkim=pass header.d=huawei.com header.i=@huawei.com header.a=rsa-sha256 header.s=dkim header.b=M8s1TdFg;
-	arc=none smtp.remote-ip=113.46.200.220
-Received: from canpmsgout05.his.huawei.com (canpmsgout05.his.huawei.com [113.46.200.220])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=f4r5Td5l;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 135E1606A31D;
-	Mon, 14 Dec 2026 08:09:23 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 135E1606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=huawei.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=huawei.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 96192606A329;
+	Mon, 14 Dec 2026 08:09:51 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=huawei.com header.i=@huawei.com header.a=rsa-sha256 header.s=dkim header.b=M8s1TdFg
-dkim-signature: v=1; a=rsa-sha256; d=huawei.com; s=dkim;
-	c=relaxed/relaxed; q=dns/txt;
-	h=From;
-	bh=cEycWJHGM5h1+AbEq9jnEsx/Wm9pOr6ABBTpRp9KK6c=;
-	b=M8s1TdFggjMZc193ORUDplgcN656YRk3/tPUc7eBELdf5sk9QNdr20SgXQ+fWf7aDxcDRH/cG
-	r76QEYvB6bkBadD4g0+mtRXC+FTfMOwdApFDPgIvpvE1LgvskzoJvRl84kjvyauR9giOx9UKOSO
-	ld2o9PXcyRvHdG/tLfzIyXw=
-Received: from mail.maildlp.com (unknown [172.19.162.223])
-	by canpmsgout05.his.huawei.com (SkyGuard) with ESMTPS id 4jnt8F6NNGz12LDV;
-	Mon, 14 Dec 2026 16:07:41 +0800 (CST)
-Received: from kwepemk200008.china.huawei.com (unknown [7.202.194.74])
-	by mail.maildlp.com (Postfix) with ESMTPS id 88EC840561;
-	Mon, 14 Dec 2026 16:09:20 +0800 (CST)
-Received: from [10.67.110.68] (10.67.110.68) by kwepemk200008.china.huawei.com
- (7.202.194.74) with Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.2.2562.56; Mon, 14 Dec
- 2026 16:09:18 +0800
-Message-ID: <64e70439-d79b-4105-8bb2-2d1d909c302c@huawei.com>
-Date: Mon, 14 Dec 2026 16:09:17 +0800
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=f4r5Td5l
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id D8F2A1F00936;
+	Mon, 14 Dec 2026 08:09:46 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797235791;
+	bh=2YnrT3xV9MF+hM53ydjLwasWj6Q5L1PaeHff0kGqm4w=;
+	h=Date:Subject:To:Cc:References:From:In-Reply-To;
+	b=f4r5Td5lFMRNSb+j7dSSvnzXHQu0WJ1NucIJVJHPKHLXeQEiMd1TAc/zYRUHIEt1r
+	 tn+UueSFtQum5yMPw9MSMl382IxXe3T2DCOCSg79szJZAFbW/f6RuG9nwZ2jSp4sbM
+	 n+P0ZETgZ3OD5lyAQ9JOny3zq/OXqr5IpOt6TWsxtAPAIo7eIW90d89EQkcQNm694B
+	 se1eYbz+t1buHxzNwtHgzAzJ2er2xh8qE+mZdcCTCBLgnEneM6QVKBJUuPjsDMOAD/
+	 D1Cs6lXqgRNDJfSegt7OSJMAX1NbPjPMQiFbs/Gj1nrCCUJREnPD1dxpaWH0R7mQwe
+	 5qOKMej7wFpJw==
+Message-ID: <c742ec86-f7d9-4e5d-8131-e30034332af9@kernel.org>
+Date: Mon, 14 Dec 2026 09:09:44 +0100
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -63,134 +52,76 @@ List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v9 07/11] powerpc: kexec_file: Use the common segment
- helpers
-To: <catalin.marinas@arm.com>, <will@kernel.org>, <mark.rutland@arm.com>,
-	<chenhuacai@kernel.org>, <kernel@xen0n.name>, <maddy@linux.ibm.com>,
-	<mpe@ellerman.id.au>, <npiggin@gmail.com>, <chleroy@kernel.org>,
-	<ritesh.list@gmail.com>, <sshegde@linux.ibm.com>, <pjw@kernel.org>,
-	<palmer@dabbelt.com>, <aou@eecs.berkeley.edu>, <alex@ghiti.fr>,
-	<tglx@kernel.org>, <mingo@redhat.com>, <bp@alien8.de>,
-	<dave.hansen@linux.intel.com>, <hpa@zytor.com>, <robh@kernel.org>,
-	<saravanak@kernel.org>, <akpm@linux-foundation.org>, <baoquan.he@linux.dev>,
-	<rppt@kernel.org>, <pasha.tatashin@soleen.com>, <pratyush@kernel.org>,
-	<ben@cressey.dev>, <leitao@debian.org>, <mpilaniy@redhat.com>,
-	<yeoreum.yun@arm.com>, <coiby.xu@gmail.com>, <Yeking@Red54.com>,
-	<prudo@redhat.com>, <bradley.morgan@linux.dev>, <sourabhjain@linux.ibm.com>,
-	<blum@kernel.org>, <hbathini@linux.ibm.com>, <qirui.001@bytedance.com>,
-	<hui.wang@canonical.com>, <sohammetha01@gmail.com>, <guoren@kernel.org>,
-	<gaohan@iscas.ac.cn>, <ionut.nechita@windriver.com>,
-	<vishal.l.verma@intel.com>, <seanjc@google.com>, <ardb@kernel.org>,
-	<arnd@arndb.de>, <tzimmermann@suse.de>, <kas@kernel.org>,
-	<rick.p.edgecombe@intel.com>, <mhklinux@outlook.com>, <piliu@redhat.com>,
-	<shradhagupta@linux.microsoft.com>, <thuth@redhat.com>,
-	<ebiggers@kernel.org>, <me@linux.beauty>, <mclapinski@google.com>,
-	<graf@amazon.com>, <tangyouling@kylinos.cn>, <x86@kernel.org>,
-	<linux-arm-kernel@lists.infradead.org>, <loongarch@lists.linux.dev>,
-	<linuxppc-dev@lists.ozlabs.org>, <linux-riscv@lists.infradead.org>,
-	<linux-kernel@vger.kernel.org>, <devicetree@vger.kernel.org>,
-	<kexec@lists.infradead.org>
-References: <20261127100925.3019877-1-ruanjinjie@huawei.com>
- <20261127100925.3019877-8-ruanjinjie@huawei.com>
-From: Jinjie Ruan <ruanjinjie@huawei.com>
-In-Reply-To: <20261127100925.3019877-8-ruanjinjie@huawei.com>
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: 8bit
-X-ClientProxiedBy: kwepems200001.china.huawei.com (7.221.188.67) To
- kwepemk200008.china.huawei.com (7.202.194.74)
+Subject: Re: [PATCH 0/4] iommu/mediatek: Add MT6983
+To: venkat.yadlapati@yahoo.com, Yong Wu <yong.wu@mediatek.com>,
+ Rob Herring <robh@kernel.org>, Conor Dooley <conor+dt@kernel.org>,
+ Matthias Brugger <matthias.bgg@gmail.com>,
+ AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>,
+ "Joerg Roedel (AMD)" <joro@8bytes.org>, Will Deacon <will@kernel.org>,
+ Robin Murphy <robin.murphy@arm.com>, Krzysztof Kozlowski <krzk+dt@kernel.org>
+Cc: linux-mediatek@lists.infradead.org, linux-kernel@vger.kernel.org,
+ devicetree@vger.kernel.org, linux-arm-kernel@lists.infradead.org,
+ iommu@lists.linux.dev, phone-devel@vger.kernel.org
+References: <20261213-aries-iommu-v1-0-707362ad3b10@yahoo.com>
+From: Krzysztof Kozlowski <krzk@kernel.org>
+Content-Language: en-US
+Autocrypt: addr=krzk@kernel.org; keydata=
+ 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
+In-Reply-To: <20261213-aries-iommu-v1-0-707362ad3b10@yahoo.com>
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 7bit
 
-Hi Madhavan, Michael, Sourabh,
-
-Do you agree with this rework? As Mike pointed out, your acked-by and
-reviewed-by are very much needed.
-
-Thanks,
-Jinjie
-
-在 2026/11/27 18:09, Jinjie Ruan 写道:
-> load_elfcorehdr_segment() builds the elf core header from the powerpc
-> crash memory ranges and places it as a segment.  The header needs
-> powerpc specific post processing, so keep building it here, but use
-> kexec_add_elf_core_header() to place it.
+On 13/12/2026 09:34, Venkat Yadlapati via B4 Relay wrote:
+> Add the SMI and the multimedia IOMMU of the MediaTek MT6983 (Dimensity
+> 9000).
 > 
-> elf64_load() also loads the initrd by hand, use kexec_add_initrd()
-> for it.
+> I used an LLM-based coding assistant to help write and split these
+> patches. I reviewed every change and tested them on the OnePlus Pad.
 > 
-> Cc: Michael Ellerman <mpe@ellerman.id.au>
-> Cc: Nicholas Piggin <npiggin@gmail.com>
-> Cc: Christophe Leroy <chleroy@kernel.org>
-> Cc: Andrew Morton <akpm@linux-foundation.org>
-> Cc: Baoquan He <baoquan.he@linux.dev>
-> Cc: Mike Rapoport <rppt@kernel.org>
-> Signed-off-by: Jinjie Ruan <ruanjinjie@huawei.com>
-> ---
->  arch/powerpc/kexec/elf_64.c       |  9 ++-------
->  arch/powerpc/kexec/file_load_64.c | 14 ++++----------
->  2 files changed, 6 insertions(+), 17 deletions(-)
-> 
-> diff --git a/arch/powerpc/kexec/elf_64.c b/arch/powerpc/kexec/elf_64.c
-> index d9a466cd602e..1ef444494641 100644
-> --- a/arch/powerpc/kexec/elf_64.c
-> +++ b/arch/powerpc/kexec/elf_64.c
-> @@ -96,18 +96,13 @@ static void *elf64_load(struct kimage *image, char *kernel_buf,
->  
->  	kexec_dprintk("Command line: %s", cmdline ? cmdline : "");
->  
-> -	if (initrd != NULL) {
-> -		kbuf.buffer = initrd;
-> -		kbuf.bufsz = kbuf.memsz = initrd_len;
-> +	if (initrd) {
->  		kbuf.buf_align = PAGE_SIZE;
->  		kbuf.top_down = false;
-> -		kbuf.mem = KEXEC_BUF_MEM_UNKNOWN;
-> -		ret = kexec_add_buffer(&kbuf);
-> +		ret = kexec_add_initrd(image, &kbuf);
->  		if (ret)
->  			goto out;
->  		initrd_load_addr = kbuf.mem;
-> -
-> -		kexec_dprintk("Loaded initrd at 0x%lx\n", initrd_load_addr);
->  	}
->  
->  	ret = get_reserved_memory_ranges(&rmem);
-> diff --git a/arch/powerpc/kexec/file_load_64.c b/arch/powerpc/kexec/file_load_64.c
-> index 0cf03cee35a7..77652db7d1ca 100644
-> --- a/arch/powerpc/kexec/file_load_64.c
-> +++ b/arch/powerpc/kexec/file_load_64.c
-> @@ -416,9 +416,8 @@ static int load_elfcorehdr_segment(struct kimage *image, struct kexec_buf *kbuf)
->  	/* Fix the offset for backup region in the ELF header */
->  	sync_backup_region_phdr(image, headers, false);
->  
-> -	kbuf->buffer = headers;
-> -	kbuf->mem = KEXEC_BUF_MEM_UNKNOWN;
-> -	kbuf->bufsz = headers_sz;
-> +	image->elf_headers = headers;
-> +	image->elf_headers_sz = headers_sz;
->  
->  	/*
->  	 * Account for extra space required to accommodate additional memory
-> @@ -427,13 +426,9 @@ static int load_elfcorehdr_segment(struct kimage *image, struct kexec_buf *kbuf)
->  	kbuf->memsz = headers_sz + kdump_extra_elfcorehdr_size(cmem);
->  	kbuf->top_down = false;
->  
-> -	ret = kexec_add_buffer(kbuf);
-> -	if (ret) {
-> -		vfree(headers);
-> +	ret = kexec_add_elf_core_header(image, kbuf);
-> +	if (ret)
->  		goto out;
-> -	}
-> -
-> -	image->elf_load_addr = kbuf->mem;
->  
->  	/*
->  	 * If CONFIG_CRASH_HOTPLUG is enabled, the elfcorehdr kexec segment
-> @@ -442,7 +437,6 @@ static int load_elfcorehdr_segment(struct kimage *image, struct kexec_buf *kbuf)
->  	 * memory in the FDT prepared for kdump.
->  	 */
->  	image->elf_headers_sz = kbuf->memsz;
-> -	image->elf_headers = headers;
->  out:
->  	kfree(cmem);
->  	return ret;
+> Signed-off-by: Venkat Yadlapati <venkat.yadlapati@yahoo.com>
 
+Any reason why two subsystems are clamped together into one patchset?
+
+Best regards,
+Krzysztof
