@@ -1,90 +1,72 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.208.49
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.197
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797291379;
-	b=pjYfXniAtzK4l7VExTLwuXRsNYPPyXGxcKYArsPLo20iVQ3xLKRI1FbyjpXEfd1hJK0L
-	 blOoSYvC8+pjBRvI0Rwj5Sw8bcI1Ck4IelXIghI1/jXt3YTZftcf/UDJlvC910mlWInbd
-	 XAfMv18eb6uJEmu2eV1fTEUBbUFB0nM6Otczl3rvCRPqLVCDuQ0E5HzGE5/AfnYDv7iEi
-	 OoXZ6z5zm/yMFkBWzlK3nJXST//8Eh4Ad2+QdLMAVfuAQbX6fJ6ZWdQdVrhmQAyv5/PMW
-	 JO0fzh1cSc5PakRt/soaVFti5i8xhoBzKmXkNsUvozSTrx9hqA77VMYMHwjF5eXA5Lw==
+	t=1797291401;
+	b=5tQIJKpIit7tRwJ570+dzjczXdjok4O9PG6Q8qTN8BHGIbvc1TH2cSI/2D38jlZcFM/o
+	 S1Uo8n0OjMbSGAWuzjqZGB4Dkk8t/n+s4kXIDMNp3cI4c3C2aoowiIE7vQAzrmTjwGPb8
+	 7GuWqD5D2V2kY1fET8EgujbuqUf8gIvz98CiKesdxMb+MgBJZEd4VxMMScVULQ6Z3nujk
+	 xkB2VucmPPad293PsMXnFLVkCz4c9qKW9KYZdVBUgj+zss+X4Xs70wufswED1TE0UyGn8
+	 i63ylfrCqzZ6Y04qrGCzg1oiPAreO8kx84DYKplcoEUrGbVcgWfVzpi7p1BUc1CZKRQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797291379;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797291401;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Received:X-Forwarded-Encrypted:X-Received:MIME-Version:References:
-	 In-Reply-To:From:Date:X-Gmail-Original-Message-ID:X-Gm-Features:
-	 Message-ID:Subject:To:Cc:Content-Type;
-	bh=Qq26lLNci+pKOALdj0/Q6cJ/U8AsBOFOH9tbK+lN/Uc=;
-	b=ECzrrBsRREHhNpmZzdAiMwOeoLxOMjqSoH8a4AmZAH5IUZebD6OtPqAQE7OcCjnbgqvX
-	 vV7H3dc8J+sSsxyWkUBbwdyeP4A1xK39aM46pXFP61y582EJ7Uxqgn6m6spK9Pk4FI1hX
-	 wBfRRDwoV9UBUPQQ+sDBGTRV9paDEFomm/CkKU5O2hKZejI6RrJACREB6vwmosNn6joK9
-	 NYTDyBJyaIF86zvfYnD8KDXJkixDfI1p5NHF3f7XhzrTzUogHfCqtzJe+zeW338DYodA2
-	 4eJIPoEBLMSwhPI12CbHb8AKgQEemyUhzAikLhRkT5VZotvHhZWJBtFAjM32r30YWrw==
+	 X-Gm-Message-State:X-Received:Date:Mime-Version:X-Mailer:Message-ID:
+	 Subject:From:To:Cc:Content-Type;
+	bh=jcj1qn0eeJKdhRNNodiPa+g98CLqquFuByQVl5bPNNw=;
+	b=AbkllPzYcbB/br82Z6c1oFB8drmWK1vFeS9HOwVhAhYkZBaSNECIEmPnSORkLr6p9kaw
+	 bcTSud6SOjIFEPuhiXGnyke4rYHycXW+c7/+l8+lGQq1m45q/jnIAYDMpjIfrLVZIkXZq
+	 3grGsJHryPj7l28RnwNSGelP2LtAsxPtETVdfi7vge3bRYKbC+5ET9efxRPyKCF5Rkrzy
+	 CEK8d/FaOpL4LdnjbJAdZrgjyifBGtWXRH5nx9Fu0AbykNVN1w36xcakPTFn8EJR9X9u7
+	 mrHH7sdy5rHXVYZOTDHYrGHAuIsqrarlZ0cekwmfq+mM8M/qSUxaK1aYDSfOfgsi1eQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=none header.from=linux-foundation.org;
-	spf=pass smtp.mailfrom=linuxfoundation.org;
-	dkim=pass header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=google header.b=cWohGFhS;
-	arc=none smtp.remote-ip=209.85.208.49
-Received: from mail-ed1-f49.google.com (mail-ed1-f49.google.com [209.85.208.49])
+	dmarc=pass header.from=google.com;
+	spf=pass smtp.mailfrom=flex--irogers.bounces.google.com;
+	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=lb1sd1wJ;
+	arc=none smtp.remote-ip=74.125.82.197
+Received: from mail-dy1-f197.google.com (mail-dy1-f197.google.com [74.125.82.197])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AA1F7606A321
-	for <linux-kernel@vger.kernel.org>; Mon, 14 Dec 2026 23:36:18 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org AA1F7606A321
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=linux-foundation.org
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linuxfoundation.org
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DA695606A327
+	for <linux-kernel@vger.kernel.org>; Mon, 14 Dec 2026 23:36:40 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org DA695606A327
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=flex--irogers.bounces.google.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=google header.b=cWohGFhS
-Received: by mail-ed1-f49.google.com with SMTP id 4fb4d7f45d1cf-6b88d143160so43160a12.1
-        for <linux-kernel@vger.kernel.org>; Mon, 14 Dec 2026 15:36:18 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=lb1sd1wJ
+Received: by mail-dy1-f197.google.com with SMTP id 5a478bee46e88-389fc8cd3c2so107545eec.1
+        for <linux-kernel@vger.kernel.org>; Mon, 14 Dec 2026 15:36:40 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=linux-foundation.org; s=google; t=1797291377; x=1797896177; darn=vger.kernel.org;
-        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
-         :references:mime-version:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=Qq26lLNci+pKOALdj0/Q6cJ/U8AsBOFOH9tbK+lN/Uc=;
-        b=cWohGFhSyHPxM+13lr0ppMA522H3w0vhb/sap819K/eMrU/wiwUSaxQ9g+eIInLwzw
-         C3b5jZlUmw73+k83JhMCdFj1wsHroh7TGu0zUkh2s583DibDxw/RSUneLP0QdsxL6fkF
-         kBns4/x9rlGSbNo1mzhw5TIB6x9OuLrP+qP0s=
+        d=google.com; s=20260707; t=1797291400; x=1797896200; darn=vger.kernel.org;
+        h=content-type:cc:to:from:subject:message-id:mime-version:date:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=jcj1qn0eeJKdhRNNodiPa+g98CLqquFuByQVl5bPNNw=;
+        b=lb1sd1wJA02lpZO5zXN03eEYC9yZmwhBTSM7DYjd8s3AlQ5gRFMD9GO4AtZBJIdj2S
+         JG8v9iyOWeiBpw+NsyX9GuRfpLGA/SYYWP4wQCrM5Tj9Un9V40AbRLZIrMaeetJj9WGR
+         FZU2jq6f4G6YyBYEJgT1v66eOphjLsDMH0W4hTA63xs7TCSeSlDe9NW5yeiyMwZYKjoi
+         VAgUyKAAVnAajLuK2uKTwKZlxkJ+0L1JWdXwKyT+2GW1OwVXADMAaMJfmldi6WkLqZSi
+         HuJ2YYZe3guyaLfPvoh2tvQcq2NQNt2HTUgvVtOcn7QMsYw9Iy7uYrDrvaS0uxELxG8t
+         jTcw==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797291377; x=1797896177;
-        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
-         :references:mime-version:x-gm-gg:x-gm-message-state:from:to:cc
-         :subject:date:message-id:reply-to:content-type;
-        bh=Qq26lLNci+pKOALdj0/Q6cJ/U8AsBOFOH9tbK+lN/Uc=;
-        b=GEKeiw5zvquEacjaTbm9nHUnE0CCPawwF4M9Wq8krJw66ElcM9++gQZZohI3nwku0M
-         6tuwTavOsnQkjyjYdqtHcGxa2AISVvGibdMnEj9HNapAV0VWe+0GfsQY5DqiL4QvKT6y
-         Xlyi8Vo8Pr9LrOz9xropEOHmQw5Y+YvtZN3Rz9shM4GJaEKj42+Tbt5RnaMw7iYK7EvE
-         z8/9QIUrkRDaGFy0SJw4ZdErY5WKhgghwTQgp/lDD6/Wn9JwZb1BgQ9NFWV17tC6WWG6
-         gDKEOgjlpUbDIeVg6TQUxkfXFixmDlnRoPcbIEdesTKYQKJXmUKFj+bMopYumD5CJA9g
-         /d9A==
-X-Forwarded-Encrypted: i=1; AL+hErE2ieEcEK7eIdovrS+KWfnvbQ0A412lg3RvG0tnY01repXJxh/ixhxMAcUeF9N8iOtkUrLK817RXln6MQ4=@vger.kernel.org
-X-Gm-Message-State: APuU4Z+ZrGBfzIlbExh1ClBsjZcQtS9iSEZRwnofgTORc8AwGrJ0psC+
-	oWOaRGY43fQhFKYJbcWaD1x/TmsKkVUmT2b5+uJWsYdI6grEa4Iy565rRPGnQpM0063PTfUonwn
-	/X119w5g=
-X-Gm-Gg: AZFdTZdaWEINmC4wHCVHDI6XN+ZNtTrR72JQOUl5ZRh225QitoyvWJjCIhQ4Mhmugk0
-	kybP58pqNg9wp+BPSFG0gYcWkh/g9m5Axyg+5nbrRdOQ5WDPVHzipK8sbdhZOtwHsk1zzqeNAcd
-	lNHP9dfGpq3K0HHuKVus2C5xMXqpfCUe3tLmNMiYSC9HRCft5LxwnA+iWpY9Mgmic0iFkrIusRV
-	N7HK5xw69bXxR/4FRe+5mPQjBBkxNrsuw+2zOYW76837wOn0O0Gbmio5zM3x4d74Z+A0s+gCfvu
-	r/u4mMMDfh7G8A1YEEzzheneXESBDqqXHcyvhqhm6Ob4cIN0J+7mOxds2H+QDzG6V25PGK2EpVo
-	naX0da6ZLXx3DivqA7Kjlry7QpgslEeao1S8UwCl7IzM5QV6h/+vV54Kt1gjhO/DNigufJDz07e
-	EzZSB4oRepCNzMD1xOl7S1cRLTqaXO9gTop2kUSlsADFaAnvO4Xs1j7y1ZgPgW3D4KiuwX8AIGT
-	a5j4p/J6+3TbJc2ZEWhxYEzf4M/Raj12WBxnpCbzvWTUgUmiSlLH8C+gBCHlHN/8wTJBlATLuYL
-	uX4qH9OCqCfMetDWQ4XDGw0nDe2KacJlqeQgNqft9xNUJwNVW4xU8LE1y0wVWHP2mrdlzm7rGiZ
-	kfjY=
-X-Received: by 2002:a17:907:3f19:b0:c51:e6ed:9e0c with SMTP id a640c23a62f3a-c55f3a7b916mr522993266b.12.1797291377143;
-        Mon, 14 Dec 2026 15:36:17 -0800 (PST)
-Received: from mail-ej1-f47.google.com (mail-ej1-f47.google.com. [209.85.218.47])
-        by smtp.gmail.com with ESMTPSA id a640c23a62f3a-c565109016fsm7179466b.39.2026.12.14.15.36.16
-        for <linux-kernel@vger.kernel.org>
-        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
-        Mon, 14 Dec 2026 15:36:16 -0800 (PST)
-Received: by mail-ej1-f47.google.com with SMTP id a640c23a62f3a-c55b2b09e44so28355666b.0
-        for <linux-kernel@vger.kernel.org>; Mon, 14 Dec 2026 15:36:16 -0800 (PST)
-X-Forwarded-Encrypted: i=1; AL+hErHSK6YX1CbG12x9PsN0HYnR6jlTU1n7tYmADy8yxbmC32t8VbKhvS7yasrpeW8uk9BcvWgKUhHUdwyxQt0=@vger.kernel.org
-X-Received: by 2002:a17:907:c392:b0:c52:4d8d:cdd1 with SMTP id
- a640c23a62f3a-c55f3bf0a9fmr496807466b.41.1797291376379; Mon, 14 Dec 2026
- 15:36:16 -0800 (PST)
+        d=1e100.net; s=20260707; t=1797291400; x=1797896200;
+        h=content-type:cc:to:from:subject:message-id:mime-version:date
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=jcj1qn0eeJKdhRNNodiPa+g98CLqquFuByQVl5bPNNw=;
+        b=Tpu1QHvrxVorLFPa+1lClZJYLptzP3Qsc0vPTUwLE3GaFg0yU9pE9Tds2eu02vRoq3
+         GI+vTlki1A2F3omFIcDAwgFBFeHjM5AfDIqDaKQVnsaXmluCuNL32VvBNPxMqm/hprE4
+         y3GbaQ7VhGC7yfFBTwAxE9RRVRqScHKAUVEbYUMw5jtCj6XgLfARIQTsTLD/OQ827ERl
+         hPTtNdzX+eOXs4nOk2X6IwLsnhDctKa26oUQtxnV6pEh9MDi8JSHj6ZevLpW5+Fb8rjP
+         7OJcOPWuGdQaFGk52K9i/47gv0icitFTKGlc/FvZnUfWHP4nYbjyWO7q5Ccdp71Rqibn
+         TYFg==
+X-Gm-Message-State: AB4q+uGxOJvr3/7Od2twt8hKtH8GaJQUzcRM7gEuKWwtLR//BuqcSee9
+	L2preansFOnwtoOKgztLN0S6SMDtT3xJeX1+YoYAZKpqz0YHSTU9aNjfs28yV6icSv65hWuVNie
+	opKGUYN5sfLsbqi7sIIhIz1l53aGPRRFSpvb8oQ/NjcKz6cUXrv+ImFpbLBtyNT+uHEPS3KCeKu
+	90Bo8SdLG1whL5a7KyQfeVio3KdboLbEBDzfwly3ux/TsFi5rRfw==
+X-Received: from dlbvg13.prod.google.com ([2002:a05:7022:7f0d:b0:1b5:9ce:e6d5])
+ (user=irogers job=prod-delivery.src-stubby-dispatcher) by 2002:a05:7301:9c95:b0:386:a3fe:44de
+ with SMTP id 5a478bee46e88-389fc963a0bmr8026021eec.28.1797291399432; Mon, 14
+ Dec 2026 15:36:39 -0800 (PST)
+Date: Mon, 14 Dec 2026 15:36:13 -0800
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -93,43 +75,244 @@ List-Subscribe: <mailto:linux-kernel+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
-References: <20261214-work-lockdep-nofault-v1-0-0c9180dc78a5@kernel.org>
- <CAHk-=wiQFc7A=Eyzr0Ua82mPoDkdvh=j_PwbXp1dy+45NpUixg@mail.gmail.com>
- <20261214-relikt-mahlt-entzug-3b9aa0297eaf@brauner> <CAHk-=whAPMSs+1E=q4YWuek9JNNgh-ECNT3uV_dve9BuKetqaA@mail.gmail.com>
- <20261214-privat-gepard-beunruhigen-2b625f5924da@brauner> <CAHk-=whxFoJnzA8hTBxYnJ6DAQFz65JjunYQQe1r-rCTyJQzcg@mail.gmail.com>
- <20261215-viermal-tonfolgen-wertbrief-c74089a9b28a@brauner>
-In-Reply-To: <20261215-viermal-tonfolgen-wertbrief-c74089a9b28a@brauner>
-From: Linus Torvalds <torvalds@linux-foundation.org>
-Date: Mon, 14 Dec 2026 15:36:00 -0800
-X-Gmail-Original-Message-ID: <CAHk-=wiga0c0GSkx4ZEGN86BT=aE-83K9Pyy+u-==MavJuhPtQ@mail.gmail.com>
-X-Gm-Features: Aa3M54qpbs1webEZzH5IISlVBtbSDN59LiXXrckdiqlWO_BGwyIhZG14B2qVPrk
-Message-ID: <CAHk-=wiga0c0GSkx4ZEGN86BT=aE-83K9Pyy+u-==MavJuhPtQ@mail.gmail.com>
-Subject: Re: [PATCH RFC 00/10] lockdep: don't allow page faults under marked locks
-To: Christian Brauner <brauner@kernel.org>
-Cc: Peter Zijlstra <peterz@infradead.org>, Jan Kara <jack@suse.cz>, linux-fsdevel@vger.kernel.org, 
-	Josef Bacik <josef@toxicpanda.com>, Chris Mason <mason@kernel.org>, linux-kernel@vger.kernel.org, 
-	Thomas Gleixner <tglx@kernel.org>, x86@kernel.org, linux-arm-kernel@lists.infradead.org, 
-	linux-riscv@lists.infradead.org, linux-mm@kvack.org, 
-	linux-rt-devel@lists.linux.dev, David Hildenbrand <david@kernel.org>, 
-	Michal Hocko <mhocko@suse.com>, Alexander Viro <viro@zeniv.linux.org.uk>, bpf@vger.kernel.org
+Mime-Version: 1.0
+X-Mailer: git-send-email 2.56.1.987.g2ec0ab4260-goog
+Message-ID: <20261214233628.2800829-1-irogers@google.com>
+Subject: [RFC PATCH v4 00/15] unwind_user: Minimal DWARF CFI user-space unwinding
+From: Ian Rogers <irogers@google.com>
+To: linux-kernel@vger.kernel.org, linux-trace-kernel@vger.kernel.org, 
+	jremus@linux.ibm.com, acme@kernel.org, namhyung@kernel.org, 
+	dylanbhatch@google.com
+Cc: jpoimboe@kernel.org, rostedt@goodmis.org, peterz@infradead.org, 
+	mingo@redhat.com, tglx@kernel.org, bp@alien8.de, dave.hansen@linux.intel.com, 
+	x86@kernel.org, hpa@zytor.com, catalin.marinas@arm.com, will@kernel.org, 
+	mark.rutland@arm.com, linux-arm-kernel@lists.infradead.org, pjw@kernel.org, 
+	palmer@dabbelt.com, aou@eecs.berkeley.edu, alex@ghiti.fr, 
+	linux-riscv@lists.infradead.org, hca@linux.ibm.com, gor@linux.ibm.com, 
+	agordeev@linux.ibm.com, borntraeger@linux.ibm.com, svens@linux.ibm.com, 
+	linux-s390@vger.kernel.org, arnd@arndb.de, linux-arch@vger.kernel.org, 
+	shuah@kernel.org, linux-kselftest@vger.kernel.org, 
+	linux-perf-users@vger.kernel.org, wnliu@google.com, 
+	Ian Rogers <irogers@google.com>
 Content-Type: text/plain; charset="UTF-8"
 
-On Mon, 14 Dec 2026 at 15:13, Christian Brauner <brauner@kernel.org> wrote:
->
-> On Mon, Dec 14, 2026 at 03:08:56PM -0800, Linus Torvalds wrote:
-> > Look what it also points out based on reading your notes:
-> >
-> >  - exec_update_lock: proc_ns_readlink() copies the name out with
-> > readlink_copy() while holding the target's exec_update_lock. name[] is
-> > already a stack buffer, so the fix is to move one line after
-> > up_read(). Christian's planned lockdep marking of this lock would
->
-> I already fixed that.
+Overview
+========
 
-Yeah, the point was not that it was a bug - the point was that the
-tool ended up able to flag it.
+This RFC v4 series introduces Minimal DWARF Call Frame Information (CFI)
+user-space stack unwinding (UNWIND_USER_TYPE_CFI) in the Linux kernel for
+deferred user callchains (unwind_user / PERF_RECORD_CALLCHAIN_DEFERRED)
+across x86 (64-bit and 32-bit IA-32 compat), ARM64 (AArch64 and AArch32
+compat), RISC-V (RV64 and RV32 compat), and s390 (64-bit s390x).
 
-All without running any kernel, and without any lockdep hackery.
+It enables reliable user-space stack unwinding across unmodified binaries
+and shared libraries compiled with or without frame pointers
+(-fomit-frame-pointer), using existing PT_GNU_EH_FRAME (.eh_frame_hdr /
+.eh_frame) tables without introducing duplicate .sframe sections or
+requiring new compiler, assembler, or dynamic-loader support. On s390,
+where neither frame-pointer nor back-chain user unwinding is reliable or
+widely shipped by distributions, Minimal DWARF CFI is the only reliable
+way to unwind user space from the kernel.
 
-              Linus
+This v4 integrates Jens Remus's s390 RFC v1 series [1] directly with our
+RFC v3 series [2] (keeping Jens's commits cleanly attributed and placing
+our follow-up s390 lazy FPU save and PLT stub support in separate patches),
+adds an architecture-overridable PLT stub recovery hook
+(unwind_user_cfi_plt_frame()) requested on v3 for linkers such as ld.lld
+that omit .eh_frame FDEs for .plt/.plt.got/.plt.sec stubs, fixes load_bias
+calculation for ld.lld / 64 KiB MAXPAGESIZE ELFs where RO and RX PT_LOAD
+segments share vm_pgoff == 0, simplifies the core implementation for
+review, and addresses all review and static-analysis findings.
+
+The companion standalone host verifier (tools/unwind/verify_unwind,
+extended with cross-endian decoding and SystemZ/s390x support by Jens
+Remus) is posted separately as [RFC PATCH v2 00/11].
+
+
+Changes since RFC v3
+====================
+
+1. Integrated Jens Remus's generic unwind_user extensions and s390 port:
+   - Folded Jens's unwind_user_next_common() cleanups (drop old_sp,
+     rename new_sp to sp, check state->ra_valid inside RA's REG_SAME
+     case, allow unchanged SP whenever state->ra_valid is set without
+     unsigned underflow) into Patch 3.
+   - Added Jens's generic register-rule support (UNWIND_USER_REG_REGISTER,
+     ARCH_UNWIND_USER_REGS, unwind_user_init_regs(), unwind_user_get_reg())
+     and arbitrary CFA base register support (UNWIND_USER_CFA_REGISTER,
+     checked with add_user_off()) in Patches 4-5, guarding
+     unwind_user_init_regs() with CONFIG_UNWIND_USER so architectures
+     without user_stack_pointer() (such as m68k) continue to build, and
+     degrading unresolvable FP register rules to fp = 0 so walks on
+     architectures without unwind_user_get_reg() are not truncated.
+   - Added Jens's s390 vDSO symbol retention (Patch 9), s390 unwind_user
+     support (Patch 10, hardened with explicit SP overflow checking before
+     sigframe offset arithmetic since s390's
+     CONFIG_ALTERNATE_USER_ADDRESS_SPACE makes access_ok() a no-op,
+     state->done termination on corrupted sigframes to avoid falling
+     through to the empty vDSO sigreturn FDE, and dropping the
+     on_sig_stack() monotonic SP check so SS_AUTODISARM altstacks unwind),
+     and s390 selftest enablement (Patch 13).
+   - Added separate follow-up patches on top of Jens's s390 port to save
+     user FPU registers lazily via fprs_valid and add s390x PLT stub
+     recovery (Patch 11), plus enabling the FDE-less PLT stub selftest on
+     s390x (Patch 14).
+   - Guarded cfi_get_u16/u32/u64 with #ifndef in kernel/unwind/dwarf_cfi.c
+     and routed .eh_frame_hdr table s32 offsets through cfi_get_u32() so
+     cross-endian host verification works transparently (zero overhead in
+     kernel builds).
+
+2. Added unwind_user_cfi_plt_frame() hook for FDE-less PLT stubs (ld.lld):
+   - Per Jens's feedback on v3, when .eh_frame_hdr lookup returns -ENOENT
+     inside a mapped ELF VMA at a topmost or signal-interrupted frame,
+     user_cfi.c invokes unwind_user_cfi_plt_frame().
+   - Implemented canonical PLT stub matchers across all four architectures:
+     x86 (64-bit & IA-32 .plt0, lazy .plt, CET/IBT .plt/.plt.sec, .plt.got),
+     arm64 (AArch64 .plt0/.plt including BTI/PAC-PLT, AArch32 ARM PLT),
+     riscv (RV64 & RV32 .plt/.plt0), and s390 (s390x .plt/.plt0).
+   - Fixed ELF load_bias calculation in kernel/unwind/user_cfi.c for
+     ld.lld and 64 KiB MAXPAGESIZE ELFs where both the RO and RX PT_LOAD
+     segments map with vm_pgoff == 0 by matching the executable (PF_X)
+     PT_LOAD with non-zero p_filesz covering vma_off.
+   - Extended tools/testing/selftests/perf_events/unwind_user_cfi.c with a
+     deterministic second subtest (signal-interrupted FDE-less PLT stub
+     with CET-IBT/BTI landing pads, unwinding signal handler -> sigreturn
+     -> PLT stub -> FP-clobbered caller -> main).
+
+3. Code simplification and hardening:
+   - Replaced duplicated parse_user_elf64_eh_hdr()/parse_user_elf32_eh_hdr()
+     with DEFINE_PARSE_USER_ELF_EH_HDR(bits), factored shared register
+     memory reads in user.c, and moved dwarf_cfi_unwind_user_eh_frame_hdr()
+     inline into include/linux/unwind_dwarf_cfi.h.
+   - Added kmsan_unpoison_memory() to dwarf_cfi_parse_user_eh_frame_hdr(),
+     validated arm64/riscv/s390 sigframe pointers before offset arithmetic,
+     and guarded all four arch unwind_user_cfi_plt_frame() definitions with
+     #if defined(CONFIG_UNWIND_USER) && defined(CONFIG_HAVE_UNWIND_USER_CFI)
+     so CONFIG_UNWIND_USER=n builds cleanly on every architecture.
+
+
+Verification & Testing
+======================
+
+1. Real-hardware Fedora 45 s390x profiling (Jens Remus [1]):
+   - System-wide `perf record -F 99 -a --call-graph fp,defer` while
+     building Binutils with GCC and Clang: 99.4% of user/mixed callchains
+     complete (31,279 / 31,456), 0% missing FDE; of the 111 incomplete
+     callchains, 38 were in ld.lld FDE-less PLT stubs (now handled by
+     s390's unwind_user_cfi_plt_frame() in Patch 11).
+
+2. Live QEMU kernel boot testing across ALL 5 targets (Linux 7.4-rc6+):
+   - x86-64 (qemu-system-x86_64 via vng): unwind_user_cfi 2/2 PASSED with
+     GCC 64-bit, Clang + ld.lld 64-bit; live ld.lld topmost PLT probe
+     unwound through tiny_ext@plt -> FP-clobbered caller -> main -> _start.
+   - IA-32 compat (qemu-system-x86_64 via vng): unwind_user_cfi compiled
+     with -m32 2/2 PASSED (including 32-bit JIT FP stub + FDE-less PLT).
+   - ARM64 (qemu-system-aarch64 -cpu max with PAC/BTI/MTE/SVE2): static
+     unwind_user_cfi 2/2 PASSED (SP/x29-clobber/VLA/DRAP/shrink-wrap/
+     hybrid >16B JIT FP stub + signal-interrupted FDE-less PLT stub).
+   - RISC-V 64 (qemu-system-riscv64 -cpu rv64): static unwind_user_cfi
+     2/2 PASSED (SP/s0-clobber/VLA/DRAP/shrink-wrap/hybrid JIT FP stub +
+     signal-interrupted FDE-less PLT stub).
+   - s390x (qemu-system-s390x big-endian): standalone nolibc live test
+     5/5 PASSED:
+       1. SP + r11-clobber + VLA + 64B-align + shrink-wrap chain
+       2. Signal-interrupted FDE-less canonical s390x PLT stub
+       3. Topmost leaf DW_CFA_register RA in FPR f4 (lazy save_user_fpu_regs)
+       4. Topmost leaf UNWIND_USER_CFA_REGISTER (CFA = %r6 + 160)
+       5. Signal-interrupted leaf DW_CFA_register RA in FPR f9 (_sigregs FPR)
+
+3. KUnit (*dwarf_cfi*, 8/8 subtests PASSED on all 5 environments):
+   - qemu-system-x86_64, qemu-system-aarch64, qemu-system-riscv64,
+     qemu-system-s390x (big-endian native), and ARCH=um (UML).
+
+4. Build matrix, sanitizers, and docs:
+   - CONFIG_UNWIND_USER=n (allnoconfig) builds clean across x86_64, arm64,
+     riscv, and s390.
+   - x86-64 LLVM=1 with CONFIG_KMSAN=y + CONFIG_PROFILE_ALL_BRANCHES=y +
+     objtool (--hacks=jump_label --hacks=noinstr --uaccess --orc): 0 warnings.
+   - scripts/kernel-doc -none -Werror: 0 warnings across all touched files.
+   - verify_unwind (companion Series 2): 0 Oracle 1 mismatches and 0 kmem
+     vs. user-stream mismatches across x86-64/aarch64/riscv64 glibc and
+     big-endian s390x vdso.so / test ELFs.
+
+
+References
+==========
+
+[1] [RFC PATCH v1 00/10] s390: unwind_user: Minimal DWARF CFI user-space
+    unwinding,
+    https://lore.kernel.org/all/20261210165420.4052566-12-jremus@linux.ibm.com/
+[2] [RFC PATCH v3 0/8] unwind_user: Minimal DWARF CFI user-space unwinding,
+    https://lore.kernel.org/all/20261207212625.1532012-1-irogers@google.com/
+
+Ian Rogers (10):
+  unwind: Add Minimal DWARF CFI bytecode interpreter
+  unwind: Add KUnit tests for Minimal DWARF CFI interpreter
+  unwind_user: Support Minimal DWARF CFI user-space unwinding
+  x86: unwind_user: Support Minimal DWARF CFI user unwinding
+  arm64: unwind_user: Support Minimal DWARF CFI and FP user unwinding
+  riscv: unwind_user: Support Minimal DWARF CFI and FP user unwinding
+  s390: unwind_user: Add lazy FPU save and PLT stub fallback
+  selftests/perf_events: Add Minimal DWARF CFI deferred user unwind test
+  selftests/perf_events: Enable FDE-less PLT stub test on s390
+  MAINTAINERS: Add Minimal DWARF CFI stack unwinding entry
+
+Jens Remus (5):
+  unwind_user: Support register rule for SP, FP and RA
+  unwind_user: Support CFA based on any register
+  s390/vdso: Keep function symbols in vDSO
+  s390: unwind_user: Support Minimal DWARF CFI user unwinding
+  selftests/perf_events: Support s390 in unwind_user_cfi test
+
+ MAINTAINERS                                   |   12 +
+ arch/Kconfig                                  |   20 +
+ arch/arm64/Kconfig                            |    2 +
+ arch/arm64/include/asm/unwind_user.h          |  155 ++
+ arch/arm64/kernel/signal.c                    |   62 +
+ arch/arm64/kernel/stacktrace.c                |  193 ++
+ arch/arm64/kernel/vdso.c                      |    2 +-
+ arch/riscv/Kconfig                            |    2 +
+ arch/riscv/include/asm/signal32.h             |    9 +
+ arch/riscv/include/asm/unwind_user.h          |   92 +
+ arch/riscv/kernel/compat_signal.c             |   59 +
+ arch/riscv/kernel/signal.c                    |   71 +
+ arch/riscv/kernel/stacktrace.c                |   88 +
+ arch/riscv/kernel/vdso.c                      |    2 +-
+ arch/s390/Kconfig                             |    1 +
+ arch/s390/include/asm/unwind_user.h           |  139 ++
+ arch/s390/include/asm/unwind_user_types.h     |   32 +
+ arch/s390/kernel/signal.c                     |   89 +
+ arch/s390/kernel/stacktrace.c                 |   98 +
+ arch/s390/kernel/vdso/Makefile                |    2 +-
+ arch/x86/Kconfig                              |    1 +
+ arch/x86/include/asm/unwind_user.h            |   53 +-
+ arch/x86/kernel/stacktrace.c                  |  125 ++
+ include/asm-generic/Kbuild                    |    1 +
+ include/asm-generic/unwind_user_types.h       |    5 +
+ include/linux/unwind_deferred_types.h         |    4 +
+ include/linux/unwind_dwarf_cfi.h              |  218 ++
+ include/linux/unwind_user.h                   |  183 ++
+ include/linux/unwind_user_types.h             |  195 +-
+ kernel/unwind/Makefile                        |   14 +-
+ kernel/unwind/dwarf_cfi.c                     | 2193 +++++++++++++++++
+ kernel/unwind/dwarf_cfi_kunit.c               |  863 +++++++
+ kernel/unwind/user.c                          |  307 ++-
+ kernel/unwind/user_cfi.c                      |  592 +++++
+ .../testing/selftests/perf_events/.gitignore  |    1 +
+ tools/testing/selftests/perf_events/Makefile  |    4 +-
+ .../selftests/perf_events/unwind_user_cfi.c   |  763 ++++++
+ 37 files changed, 6606 insertions(+), 46 deletions(-)
+ create mode 100644 arch/arm64/include/asm/unwind_user.h
+ create mode 100644 arch/riscv/include/asm/unwind_user.h
+ create mode 100644 arch/s390/include/asm/unwind_user.h
+ create mode 100644 arch/s390/include/asm/unwind_user_types.h
+ create mode 100644 include/asm-generic/unwind_user_types.h
+ create mode 100644 include/linux/unwind_dwarf_cfi.h
+ create mode 100644 kernel/unwind/dwarf_cfi.c
+ create mode 100644 kernel/unwind/dwarf_cfi_kunit.c
+ create mode 100644 kernel/unwind/user_cfi.c
+ create mode 100644 tools/testing/selftests/perf_events/unwind_user_cfi.c
+
+base-commit: 0c2bc7e77f8a46125d6da37a048612fe7dd4be24
+-- 
+2.56.1.987.g2ec0ab4260-goog
