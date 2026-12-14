@@ -1,102 +1,74 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.167.52
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797266578;
-	b=mzxpniIO4paBMYry2jTrZkzVJYRvzDiw/l33HG8vGlxoX4a7SXDUALZ4vTlbxiZtBDUr
-	 Bi3dbNaAL34/3UWZ4E81kozGbIdQvzXUpVvxIfj0jAXr+PIKt0BmAQSlcQTjjpbco88tG
-	 kOG+fZEH9Z4qog9OvL7g4qatlS5E5VjFqG1OL4K0XXVdP5CcWpSIl+bZe8SNJe3FMNetM
-	 u/dAYw4zym++xwvHdgabVn0ZSp8hH+00m3jsFunZTZ6/59dX4+IcewAnBbRC9qnxYv/87
-	 ZFgQ8B19a/9kaA9IqWAiVjCHtjH16E0LqtvAg6RScJJ3qZUiXQLyAX1imGitcBjzXug==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797266578;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
-	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
-	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
-	bh=Nx3MX0Fe3S6LsGRjxBwfNqEg27gYYq9FE0qKoa5D4zQ=;
-	b=luzVyWWLoDVUi/8kzp2Se1VC763MyJPsAuJTSRe9FZ80qT02/CndzZxQL/K5CONWRhRJ
-	 4OMc7VrLC7nrhuvtmFMVYzu/ed38hsqGjzcKIUFjNYj+Q/HpZD/tGKy1ah++sGzU01IXd
-	 ++k3JlGIwkH2iVoTSlCVZiRQmnp4u7j30shzEwtwBTxPS+gYN/VLRaPjople1hYxl0+H4
-	 UTKmML63zPCGw18SEGfe5tcMrgG0rxgclKkwkhCpl7z6+3vOFF+QfuVBhAPbm19c/X1zV
-	 5adDubVIwghM6TUFG5+ZUYI+0kqQvSyXnwS1fyFMmX+0QRSVa4nI/Koc9AVtyRWvv2A==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=AY5OGNMG;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.167.52
-Received: from mail-lf1-f52.google.com (mail-lf1-f52.google.com [209.85.167.52])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.134.164.104
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1797266574;
+	b=cNe+7JRguUwbSYEyyON2QA6DSAJ42rL6WNis+V+MVoMmvDN3ZVN0T+OfapLBWjWmKYcA
+	 KZc3zvcWsfTbfHpfdEEF4hK2UTmlZ8gg1IH9jitKVzKJWgakxxDIOGn2wKk2X7S53EUaT
+	 qV8x3UrHmX2mfQcMCmxdk5RYaf/bof91C+azHCir6j/nFxMHs/fHKfzHbfleaThkhcHU6
+	 L1s85Hpzlf5MfnfurA7Ohm1o/AHGm1sNUNIfZhyWwU9MK/BDE3vfgszJ0X8aUzecHVtyi
+	 Bo3kJHgDSRw1yRmBSIufQRmx9bdiwGxu+bCzgLfItARDeQcQVOhZgkYWl9n16xuFTqg==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797266574;
+	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
+	 X-IronPort-AV:Received:From:To:Cc:Subject:Date:Message-Id:X-Mailer:
+	 MIME-Version:Content-Transfer-Encoding;
+	bh=ux19dI6VkD9HK5TqSjrlazusYu4pHSjZSiQ0MYgjGTg=;
+	b=PPLAhUn9EMBxYRofNZYLrkj0g/9/x1EK8a+ZWi0WMw/Cs9UIOuf5SezhOMwNCMYdCLFr
+	 eoMiLGZFyRh4ux6QmYfiq4qjisdeGjaQpFJkBHg86dSYJaT1qZUzBTLBdjSHzOmmCi+kB
+	 6KWsYIdLhcjpxD2hG80R+Ygna5hvYt7lu/68fdp+wSPIMCrdmsCqjDuVJlZeVLrhe2DW2
+	 cJrjcMLmfUk89njTvVGzNvKpfB8QixD5EKcJkOmN4gsg5GUZK8EBRcw6ZiiUv4S7qZ5qf
+	 uRMES2BRXN/HEE+PSUEKDfBVZUmCIXce5fD+CREmqQM707eYZLDZu9GTAicG7Nnxf6g==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=inria.fr;
+	spf=pass smtp.mailfrom=inria.fr;
+	dkim=pass header.d=inria.fr header.i=@inria.fr header.a=rsa-sha256 header.s=dc header.b=i9favMzE;
+	arc=none smtp.remote-ip=192.134.164.104
+Received: from mail3-relais-sop.national.inria.fr (mail3-relais-sop.national.inria.fr [192.134.164.104])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8C880606A32E
-	for <linux-kernel@vger.kernel.org>; Mon, 14 Dec 2026 16:42:57 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8C880606A32E
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AE66C606A6A2
+	for <linux-kernel@vger.kernel.org>; Mon, 14 Dec 2026 16:42:52 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org AE66C606A6A2
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=inria.fr
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=inria.fr
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=AY5OGNMG
-Received: by mail-lf1-f52.google.com with SMTP id 2adb3069b0e04-5c39cf38c31so2101581e87.3
-        for <linux-kernel@vger.kernel.org>; Mon, 14 Dec 2026 08:42:57 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1797266576; cv=none;
-        d=google.com; s=arc-20260327;
-        b=CJdpSovAUD3aL0DT6mtubzoPdF85R0sCwZkqBkhk4sFSw/ZhMLrrum8OokS9spBA93
-         34Xwg0L1tNXsu/fsLUxTiIDtoQwpCYerytCSVsuRv49/Jw8WvN+/Ftf4h3V/2vFws+O3
-         RNmltmaMUkg8u83F6j/WvtZW2nI1n4rjeZxjVZOMEgoGsPt7tcP1dHcMJGvs2mWgeO/X
-         Bu017yzT4FQ1SFG4OUsz1KQqx5D8FhDdw/UsciSiaL++7oMXfGtK6T3vJS9ka9wNyoqd
-         E5+hcSMxZZdy/heyytwCiW/YN78L9e5k4zkWhFbXTOq+c+TNWYrJvFY60IlD4thB50TR
-         xJ5g==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=content-transfer-encoding:cc:to:subject:message-id:date:from
-         :in-reply-to:references:mime-version:dkim-signature;
-        bh=Nx3MX0Fe3S6LsGRjxBwfNqEg27gYYq9FE0qKoa5D4zQ=;
-        fh=2DXCCZOcJPh2En+uaCpkwcIfoy4aNwKvnCYVoQsv+vU=;
-        b=fFRsJp6AzXCRiNTcZf3q/xJkoPZ/ZbhYz+LmWzFBkmYhxfQsoe8wsWKjW5ij1WRTvQ
-         OrIjcGxEhKZWgf7EPCIab0hrMiuBDAcZGTHOylFB4HB6C7uRGdW3rGjk6Et2Dglpr3rt
-         5GspXo5GQ6tuT02pqc+1t4QIA+hOroY99QeJMpGpsjnuT4kKzsnoG5ALi9d8wmkLi5vt
-         xhAMUlqSRN/pKKfBoViWUUWL95aYlTZG2NwDyPWCsigcnaY/q6A5VsSE1GHil7IAT/Zn
-         PmnolRQfWBjtDIfMiv/0m0MYO9l36zkXbb+kV1gd4jafxqsfV3B1kT+JfCilZmhjRaTX
-         vETg==;
-        darn=vger.kernel.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
+	dkim=pass (1024-bit key, unprotected) header.d=inria.fr header.i=@inria.fr header.a=rsa-sha256 header.s=dc header.b=i9favMzE
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797266576; x=1797871376; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=Nx3MX0Fe3S6LsGRjxBwfNqEg27gYYq9FE0qKoa5D4zQ=;
-        b=AY5OGNMGKzAfDw0WwZA9VR6Zs/RlS4AEE/pzNo9inaGHOzhXSvNfJnZzwg8Eh/kRGD
-         0BMg0Gyekqk7ORGq3zCqa9Q1eqZvm6YwLPOHaQbUp4KX6rJvcrJ7SQeucd/Yj7L/SQiY
-         9Ozgd7n7ei6X+ypfAayKrIGtqCON1aMPf6/OkQ8Q1eePRq9xBqlkXTJlZmCDIkpT+aNo
-         KFcbrfB1siUwHkB5BvZaiQQHYgoGIJtCU0lNjrhlbX/8ENpT6qG1wG3WUnze7OIeozDJ
-         N3Vy38qAHpFsCANlSa3vZemcI/SDi3wbS1Ogp+azcZQQbpjh2UPpV7W5nhf3hPbT4D2/
-         +waQ==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797266576; x=1797871376;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=Nx3MX0Fe3S6LsGRjxBwfNqEg27gYYq9FE0qKoa5D4zQ=;
-        b=MeiGbDi4afdw2N/c7iAeXYq3Ov/nt2G96IXX1JQR5EEZTTdbs7v5HCVF2ONdwPNzqz
-         dScCog4Uf2+sFpBGfciabulAtRN7Cv2A1V0ru6IsLQ3g+NeUhc4aETOHQVjXdfn56eIW
-         8KX2vDTq8TPgHRyiZDxXv69oWyM4BgME+YhxT6pkXkGAe71EslV7ozHRNmSFbtuNJtKy
-         RF+2n685TG5G6QcEk+XKMgMrZGaI94o2470ZzjvQEap5G0Qr9DDpOcC9Ng97aGDsAXvN
-         qXzAiOgnkrT3CpMab7Ki0BellD7Bg3EafdubfMdfAvT2iQDDeSgP+shefAskD0ugX/wH
-         fLRQ==
-X-Forwarded-Encrypted: i=1; AL+hErF+3MdAlOUpVmNLpSkk7sb7LtjdmkQGx59O9gtZPeAXKloROuDyDGK+jauFg9uediUmbiIMbBpNX7LRqDA=@vger.kernel.org
-X-Gm-Message-State: AB4q+uHJ08SaYRX7Lud0dn2ZBZRHbSkHKztBHSlvuVy5cAZnEAmWTlMR
-	u8h8xDsT4yli1A7glS/gYbu1xnqFAK2PbO/oukY8MlKNhimJueaeSpUPVnQnna2CapFLJHGEqm3
-	NhPNpVFlWxV1zcTlWfE1pkQEiIGn+zHs=
-X-Gm-Gg: AZFdTZd8HmR+ICulFzB+G0ryhWXzT1IL6o+LyLJHVm7QcjYXmtffL93nsH0LNcHQS45
-	ZsnLumncEvhoBzwLpp+irKnTXGPw7RbT6R0/Cixv1NShth9gAmrxIbMHHUjKGyE90xlKd5rbsTG
-	aW0Db+VmZJkdcYL3FnGH1XYqinMdB4YzkMIJfKCi0kJcBxppX5svFqIiq5ljuAJv1nEuMg8iOJf
-	9r2wkhq91e8BujThQPx5kRpXazVa9na3aLTQf9qM++5vlMdQUqzwsKE7RUbjYAuxoduPGNspZwi
-	2ag6R/6Apw//hHOXji+lzcRHWqaurTenpjDimT2nzybGRfRGQ+rPP3BYejGb+1xbMmKvF6Q/o90
-	zeKKEq0zFwxjpT33W6VhiB5cJ7iauVrklYuLHZWUy4FQborTHBE36W6d6sznpl+YeeqOENF1L8r
-	PimX6TcQNVH7A4dEZnldZH9z+lQJJOHtq/r6zLqqR14q3sYQRZdBtt5IF5zymL4n+RVmKG5F55t
-	e7oyeuQ+RnA
-X-Received: by 2002:a05:6512:33cc:b0:5c1:4e90:27d0 with SMTP id
- 2adb3069b0e04-5c5161129b8mr1983278e87.66.1797266575474; Mon, 14 Dec 2026
- 08:42:55 -0800 (PST)
+  d=inria.fr; s=dc;
+  h=from:to:cc:subject:date:message-id:mime-version:
+   content-transfer-encoding;
+  bh=ux19dI6VkD9HK5TqSjrlazusYu4pHSjZSiQ0MYgjGTg=;
+  b=i9favMzEa/a+bTpLj9X0K3yngBR02sgDVNQr/gEaucMO+rZAMILsrw8M
+   Muxp3L+nTbyCzRiZ3yLDSoEbHw93T+Jl3ueIXdnjIzDSg+l+b9N3I6u0F
+   0l2YeMhqvGixeFxWO0BSSXe+SUPpj5lh84O9KPKwlWbG0KHJ38mlPc1bV
+   M=;
+X-CSE-ConnectionGUID: 6tKwsQ75R0aQ7H0zl6VFDQ==
+X-CSE-MsgGUID: fqK85XovTFOtq4a/NXv8Jw==
+Authentication-Results: mail3-relais-sop.national.inria.fr; dkim=none (message not signed) header.i=none; spf=SoftFail smtp.mailfrom=keisuke.nishimura@inria.fr; dmarc=fail (p=none dis=none) d=inria.fr
+X-IronPort-AV: E=Sophos;i="6.29,100,1794870000"; 
+   d="scan'208";a="165647251"
+Received: from nr-lil-536.grid5000.fr (HELO gros-106.nancy.grid5000.fr) ([194.254.60.35])
+  by mail3-relais-sop.national.inria.fr with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 14 Dec 2026 17:42:50 +0100
+From: Keisuke Nishimura <keisuke.nishimura@inria.fr>
+To: Ingo Molnar <mingo@redhat.com>,
+	Peter Zijlstra <peterz@infradead.org>,
+	Juri Lelli <juri.lelli@redhat.com>,
+	Vincent Guittot <vincent.guittot@linaro.org>,
+	Dietmar Eggemann <dietmar.eggemann@arm.com>,
+	Steven Rostedt <rostedt@goodmis.org>,
+	Ben Segall <bsegall@google.com>,
+	Mel Gorman <mgorman@suse.de>,
+	Valentin Schneider <vschneid@redhat.com>,
+	K Prateek Nayak <kprateek.nayak@amd.com>,
+	"Gautham R. Shenoy" <gautham.shenoy@amd.com>,
+	Yicong Yang <yangyicong@hisilicon.com>,
+	Barry Song <baohua@kernel.org>,
+	linux-kernel@vger.kernel.org
+Cc: Keisuke Nishimura <keisuke.nishimura@inria.fr>,
+	Tim Chen <tim.c.chen@linux.intel.com>
+Subject: [PATCH v3] sched/topology: Fix sd_share_id of CPUs without a cluster domain
+Date: Mon, 14 Dec 2026 17:42:21 +0100
+Message-Id: <20261214164220.533352-1-keisuke.nishimura@inria.fr>
+X-Mailer: git-send-email 2.34.1
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -106,32 +78,128 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <20261214-amdgpu-devcoredump-fixes-v3-0-27bdb51dc5af@gmail.com>
- <20261214-amdgpu-devcoredump-fixes-v3-2-27bdb51dc5af@gmail.com> <SN7PR12MB8769562AE73A95BB07D48E88F7502@SN7PR12MB8769.namprd12.prod.outlook.com>
-In-Reply-To: <SN7PR12MB8769562AE73A95BB07D48E88F7502@SN7PR12MB8769.namprd12.prod.outlook.com>
-From: Matt Turner <mattst88@gmail.com>
-Date: Mon, 14 Dec 2026 11:42:40 -0500
-X-Gm-Features: Aa3M54rxHVhUZwjpKaPNSx6HQ2NioJ4leXp5TCEp9diMQaJrfsCWZSFtwjDjZAQ
-Message-ID: <CAEdQ38FexfsNSivZP6PnCVTihnXTdh_T+ORCmECQ6ezYDDipSg@mail.gmail.com>
-Subject: Re: [PATCH v3 2/2] drm/amdgpu: don't unmap legacy queues through MES
- during reset
-To: "Deucher, Alexander" <Alexander.Deucher@amd.com>
-Cc: "Koenig, Christian" <Christian.Koenig@amd.com>, David Airlie <airlied@gmail.com>, 
-	Simona Vetter <simona@ffwll.ch>, 
-	"Pelloux-Prayer, Pierre-Eric" <Pierre-eric.Pelloux-prayer@amd.com>, "Ma, Le" <Le.Ma@amd.com>, 
-	"Lazar, Lijo" <Lijo.Lazar@amd.com>, "Xiao, Jack" <Jack.Xiao@amd.com>, 
-	"Zhang, Hawking" <Hawking.Zhang@amd.com>, 
-	"amd-gfx@lists.freedesktop.org" <amd-gfx@lists.freedesktop.org>, 
-	"dri-devel@lists.freedesktop.org" <dri-devel@lists.freedesktop.org>, 
-	"linux-kernel@vger.kernel.org" <linux-kernel@vger.kernel.org>, Jatin Kataria <jkataria@netflix.com>
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
+Content-Transfer-Encoding: 8bit
 
-On Mon, Dec 14, 2026 at 11:05=E2=80=AFAM Deucher, Alexander
-<Alexander.Deucher@amd.com> wrote:
-> You can drop the enable_mes and check and else clause.  Gfx11 only suppor=
-ts MES.  There is no legacy HWS/KIQ support.  Other than that, the patch lo=
-oks good to me.
+When two CPUs have the same sd_share_id, the CPUs should share their
+resources. If a CPU has no cluster domain, the id falls back to the
+first CPU in the LLC. This id is only used by cpus_share_resources(),
+whose callers check sched_cluster_active first. The current
+implementation has two issues.
 
-Thanks! I'll send a v4 with this fixed and a couple other fixes for
-things the latest Sashiko review noted.
+First, if a CPU has no cluster domain but there are clusters in the
+same LLC, the id may be the same as that of one of those clusters.
+Consider the situation (CPU 7 is isolated/offline):
+
+  CPU                    0   1   2   3   4   5   6   7
+  L2 (hardware)         [------][------][------][------]
+  cluster domain        [------][------][------]
+  LLC domain            [--------------------------]
+  sd_share_id (current)  0   0   2   2   4   4   0
+  sd_share_id (patch)    0   0   2   2   4   4   6
+
+Second, if the L2 cache of a CPU is shared only by SMT siblings, the CPU
+uses the first CPU in the LLC as sd_share_id, because the cluster domain
+degenerates into the SMT domain. Then, cpus_share_resources() returns
+true for two CPUs that do not share an L2.
+Consider the situation (e.g., Alder Lake):
+
+  CPU                    0   1   2   3   4   5   6   7
+  L2 (hardware)         [------][------][--------------]
+  SMT domain            [------][------]
+  cluster domain                        [--------------]
+  LLC domain            [------------------------------]
+  sd_share_id (current)  0   0   0   0   4   4   4   4
+  sd_share_id (patch)    0   0   2   2   4   4   4   4
+
+Fix the two issues by using:
+ - the first CPU in the cluster, if available,
+ - the first CPU in the SMT, if available,
+ - its own CPU ID.
+
+The ids on non-cluster machines change too, but should not change the
+behavior. This is because cpus_share_resources() is not called there.
+
+This issue was found through random testing on QEMU. I used coding
+agents to help write this patch.
+
+Fixes: b95303e0aeaf ("sched: Add cpus_share_resources API")
+Suggested-by: Tim Chen <tim.c.chen@linux.intel.com>
+Signed-off-by: Keisuke Nishimura <keisuke.nishimura@inria.fr>
+---
+For the second issue, this change may affect performance because the
+result of select_idle_sibling() changes. However, I don't have access to
+high-performance machines such as Alder Lake, so I have not tested the
+performance on them.
+
+v2:
+- Use the SMT sibling mask for the fallback, as suggested by Tim.
+
+v3:
+- Document why the SMT fallback is limited to the base domain's span.
+---
+ kernel/sched/core.c     |  4 ++--
+ kernel/sched/topology.c | 20 +++++++++++++-------
+ 2 files changed, 15 insertions(+), 9 deletions(-)
+
+diff --git a/kernel/sched/core.c b/kernel/sched/core.c
+index ea89471d4743..8eaa79ff6bda 100644
+--- a/kernel/sched/core.c
++++ b/kernel/sched/core.c
+@@ -4098,8 +4098,8 @@ bool cpus_share_cache(int this_cpu, int that_cpu)
+ }
+ 
+ /*
+- * Whether CPUs are share cache resources, which means LLC on non-cluster
+- * machines and LLC tag or L2 on machines with clusters.
++ * Whether CPUs are in the same cluster or, without a cluster domain, the
++ * same SMT core.
+  */
+ bool cpus_share_resources(int this_cpu, int that_cpu)
+ {
+diff --git a/kernel/sched/topology.c b/kernel/sched/topology.c
+index 528897a58aff..7f5f2fdd392f 100644
+--- a/kernel/sched/topology.c
++++ b/kernel/sched/topology.c
+@@ -702,12 +702,11 @@ static void update_top_cache_domain(int cpu)
+ {
+ 	struct sched_domain_shared *sds = NULL;
+ 	struct sched_domain *sd;
+-	int id = cpu;
+ 	int size = 1;
++	int id;
+ 
+ 	sd = highest_flag_domain(cpu, SD_SHARE_LLC);
+ 	if (sd) {
+-		id = cpumask_first(sched_domain_span(sd));
+ 		size = cpumask_weight(sched_domain_span(sd));
+ 
+ 		/* If sd_llc exists, sd_llc_shared should exist too. */
+@@ -720,13 +719,20 @@ static void update_top_cache_domain(int cpu)
+ 	rcu_assign_pointer(per_cpu(sd_llc_shared, cpu), sds);
+ 
+ 	sd = lowest_flag_domain(cpu, SD_CLUSTER);
+-	if (sd)
++	if (sd) {
+ 		id = cpumask_first(sched_domain_span(sd));
+-
++	} else {
++		sd = rcu_dereference_sched_domain(cpu_rq(cpu)->sd);
++		/*
++		 * Use the span of the base domain (rq->sd) to keep the
++		 * fallback ID within this CPU's sched domain partition
++		 * when SMT siblings are split across partitions.
++		 */
++		id = sd ? cpumask_first_and(cpu_smt_mask(cpu), sched_domain_span(sd)) : cpu;
++	}
+ 	/*
+-	 * This assignment should be placed after the sd_llc_id as
+-	 * we want this id equals to cluster id on cluster machines
+-	 * but equals to LLC id on non-Cluster machines.
++	 * The first CPU of the cluster domain, or of the SMT domain
++	 * without one, or the CPU itself.
+ 	 */
+ 	per_cpu(sd_share_id, cpu) = id;
+ 
+-- 
+2.34.1
+
