@@ -1,55 +1,55 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797239274;
-	b=MvFa8GG3nnyaSxiTnxrLv7zPJswAW44R7gJOignK8ia9XqUPvH+ljxyUUrf+i9BDmwXB
-	 WRqwsT1voC8gb1+RpMxELQnguji/iL3YSIYIonNhnkIuCw46BfnV9Bh8OvdTOshFy+k0T
-	 GXz04tvdrP0IXDMhfdFilu2ycf4vOZNPAGoBEXt7KtzPMshCuW+3bGU455OeuV4csgCBJ
-	 2JaxfaaNk0JwoYZbAEpgXP/6L5HoSM9riCI+VTjwCRQpU2/Q8OC17iVM/89LJpCoT2N3f
-	 cIa0wepkly8rOtsw2nNusYCtDd0EuG4KfOxGhvGGic2cE6Q80be4fgV8Adki2D+Oj+Q==
+	t=1797239277;
+	b=MpWBFYw+XIH3UIg8JG7PHQgbkcV4zAX+9e0kBBAROUiO50v0NjVVzJEjxqSnOmVUUzH7
+	 Ft2RIJYu4Ap835MBPlOHM+JpbwpyuqXSZSnEYjXXuJdp8NywMDvfzIjeXT5j49oiWJuPl
+	 FeLppsAeZCTxjnwpvrtYQX9SO4cnp6AVIxZLA7ZbMw+3RI+KWv3p8AOQjLLbdSDYjXLf8
+	 QKiN0/5GtoyDgKn4+nl6UtnhhXIm7RIle2tjk6DRHMXMnhV8/eAU29GXNntufMWRmlqeq
+	 hoQ5DDSkKYTLC/cy23QPH7xiIs83tUd+n1msY4TBqZqV3QuLfuOzoVoX1X8Gmz6dIJA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797239274;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797239277;
 	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
 	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=VMbOh73jXReYhoGTeLK9oJnjzAtCx6LNJ57lAJRkwHM=;
-	b=tR8f3EgFeg3ADW3kfC6axCKvLd/Uc5on0SmRubhFef3376FaehiAfb4yogCkVFrCyJzN
-	 2SMJmaOxlZ7f73zl+ZTXC1d8x8Ls3wsrbMDMw+HrB4t1JOIjFgfvHGoYO6F02XR/72JIR
-	 SWUxdh9x1cr/rUILpswCNGBq8XgNY5JMk71mtVtwbaJZmc8gw2UDtE/hxZtbdOMjokg3o
-	 OCgk9JCgvo59e8WtJg+1VuPr6ttySMaJnL7bLS39FvSHhVqB4x9jKCJIiXmzrcDA/URP0
-	 qduETUgLxEJ7TGHy35Olw+/0ZRevlE2Isr/FO7KZPvUDA4x+k28ROyvcMsJCPZKPORA==
+	bh=aov1G5ljs40UPiMtxmQwywm8SucpM19HMAGhfOddT0k=;
+	b=sAaqvd8YV0Hz/9gl/XWhJSJlpkI6J0C3cUfJV3yFtuvZ4fs6ESx9e8GYlTl/mE3m2Np3
+	 fJ/GyysKivAMEUbeZw7WnJT/e4CjdjyfaOKbgnnm2W4wz0tr1A8JVKAkVlN3XoqXJeIHD
+	 9LW5HgAzdRQAuQcpgch6gkbcNfNBadKcXNfg6QV5qfwmYy4ibnjAVmD1+e7AOo13iN2Ns
+	 F+eir3pVONnnms3PsbAyAGaeGcepoE3AATKKBmBpyyDH4eXBBG9CVIfK0N/YgVxKQBK5+
+	 7TWo7hDJl8FoXmxwnjp3plK1oiI4WX6L4tPX9XgKz8NFYRL2LG+58v8pYmnbd0TbDmA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=B+t12le2;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=YZT0xISg;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7EB8B60A6F59;
-	Mon, 14 Dec 2026 09:07:54 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3442A606A6B7;
+	Mon, 14 Dec 2026 09:07:57 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=B+t12le2
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 807191F0157E;
-	Mon, 14 Dec 2026 09:07:53 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=YZT0xISg
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 69ED41F01566;
+	Mon, 14 Dec 2026 09:07:56 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797239274;
-	bh=VMbOh73jXReYhoGTeLK9oJnjzAtCx6LNJ57lAJRkwHM=;
+	s=k20260515; t=1797239277;
+	bh=aov1G5ljs40UPiMtxmQwywm8SucpM19HMAGhfOddT0k=;
 	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=B+t12le2Gv4d0+ZPmBuKdPIrojr70Y5XkicFhu5OiCmtjq2A9yID/hIbO4DTkSHp1
-	 MvLBZ9VkFXdyjABcsxq2DdBmuTOT1VR/CcIvdvJmgDR1jnb/d4Du7v1IQGhYVvB2pi
-	 6HlRQoDcCGNhxkxK8hSPov0O23wJEhMXFt+rCZPRWCELpR2Cz+A92mTqUAzk5QRHkg
-	 vxaOfiZ7JrE8nEekzu2k/4mnZT2HYWZRi0eveluM7HUJSLzFysCE9SCTqM1S5NYsVl
-	 1DloxIF+FfZJn0OyNHeszKpfp8C29AhIGuJt64azQxjRuGGqfnpsw7hddLsU35VQ0h
-	 O/ueHR77t9wKg==
-Date: Mon, 14 Dec 2026 10:07:51 +0100
+	b=YZT0xISgTiIvobIqFwlgAarD/UrmWTUUdm0ewFMFc4wpHlzi86SEbUIjpKcqr3LDD
+	 oAbPlK8YrBX16rOW/QWpHC/lOzPQWJmOsFs+YALZYUChSNRaw9tTng0bUkphBLIfR3
+	 udALOk6vk4LW7rXB4VT5ubDKusTD+yF4d4njCGth6t0EIiwz8yiRZMxk2rF7q31Hz5
+	 TswiZlItnPYl05D09fx2anO5wO5x7ix8rnlG+eCzU5fR1DJ+IAa+gb7cB9y86Ox1mf
+	 DNG/yu6IXYXdYo4I/ox1E+n8xNSKAi1wahvHyq817fPsrB1uyjA+59zTQHOGOS0v2S
+	 CwfS+9z/BOxWQ==
+Date: Mon, 14 Dec 2026 10:07:54 +0100
 From: Krzysztof Kozlowski <krzk@kernel.org>
-To: Hao Jiang <haojiang@stu.pku.edu.cn>
-Cc: Mark Brown <broonie@kernel.org>, Liam Girdwood <lgirdwood@gmail.com>, 
-	linux-sound@vger.kernel.org, Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>, 
-	linux-kernel@vger.kernel.org, Jaroslav Kysela <perex@perex.cz>, 
-	Kiseok Jo <kiseok.jo@irondevice.com>, Takashi Iwai <tiwai@suse.com>
-Subject: Re: [PATCH v2] ASoC: sma1307: unregister component in i2c remove
-Message-ID: <20261214-loose-celadon-yak-fccc55@quoll>
-References: <20261212092910.2753319-1-haojiang@stu.pku.edu.cn>
- <20261213141618.3543611-1-haojiang@stu.pku.edu.cn>
+To: Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>
+Cc: imx@lists.linux.dev, nuno.sa@analog.com, haibo.chen@nxp.com, 
+	stable@vger.kernel.org, dlechner@baylibre.com, linux-kernel@vger.kernel.org, 
+	linux-iio@vger.kernel.org, andy@kernel.org, jic23@kernel.org
+Subject: Re: [PATCH v2] iio: adc: vf610: initialize completion before
+ request_irq()
+Message-ID: <20261214-venerable-jacamar-of-thunder-c1ca3d@quoll>
+References: <20261212034932.2884411-1-yuanfuxie@stu.pku.edu.cn>
+ <20261212-b188-v2-v2-1-93da167e98b3@stu.pku.edu.cn>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -61,108 +61,90 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset=utf-8
 Content-Disposition: inline
-In-Reply-To: <20261213141618.3543611-1-haojiang@stu.pku.edu.cn>
+In-Reply-To: <20261212-b188-v2-v2-1-93da167e98b3@stu.pku.edu.cn>
 
 
-On Sun, 13 Dec 2026 22:16:18 +0800, Hao Jiang wrote:
-> sma1307_i2c_remove() only cancels the fault work and never unregisters the
-> ASoC component.  The i2c core releases every devres entry attached to the
-> client device right after ->remove() returns (devres_release_group() in
-> i2c_device_remove()), before the component devres action runs.
-> sma1307_setting_loaded() allocates sma1307->set.header and sma1307->set.def
-> with devm_kzalloc() on that same device whenever sma1307_reset() reloads the
-> firmware setting, so a userspace write to the "Reset Switch" ALSA control
-> that is still in sma1307_set_binary() keeps reading sma1307->set.def after
-> the devres group has freed it.
+On Sat, 12 Dec 2026 21:53:55 +0800, Yuanfu Xie wrote:
+> vf610_adc_probe() calls devm_request_irq() at
+> drivers/iio/adc/vf610_adc.c:849 and only calls
+> init_completion(&info->completion) at :880.  The interrupt is requested
+> without IRQF_NO_AUTOEN and without IRQF_SHARED, so __setup_irq() installs
+> the action and starts the line inside the call; vf610_adc_isr() can
+> therefore run as soon as devm_request_irq() returns, before the completion
+> exists.  The window is longer than a handful of instructions: it spans
+> devm_clk_get_enabled() at :855, devm_regulator_get() at :859,
+> regulator_enable() at :863, devm_add_action_or_reset() at :867,
+> regulator_get_voltage() at :871 and the device-property reads at :873 and
+> :876.  The clock and regulator calls take mutexes and can sleep; the devm
+> calls allocate with GFP_KERNEL.
 > 
-> The report below was reproduced on Linux 7.4-rc6 (292ac9b693fa) and on
-> current mainline (07aa4b02beee) with the unmodified sma1307 module.  The
-> freed object is the devm_kzalloc'ed sma1307->set.def and the freeing task is
-> the sysfs unbind, while the read is in the ioctl task.
+> info lives in the private area of devm_iio_device_alloc(), which is
+> kzalloc()ed, so until init_completion() runs info->completion is all
+> zeros.  In the ISR, when HS.COCO0 reads as set and iio_buffer_enabled()
+> is false (currentmode is still zero at this point), the else branch calls
+> complete() on that zeroed completion.  complete() takes x->wait.lock and
+> calls swake_up_locked(); with task_list.next zero, list_empty() reports
+> the list as non-empty and list_first_entry() yields NULL -
+> offsetof(struct swait_queue, task_list), 0xfffffffffffffff8, which
+> try_to_wake_up() then reads.
 > 
-> Unregister the component from sma1307_i2c_remove() before
-> devres_release_group() runs.  snd_soc_unregister_component() drives card
-> teardown synchronously, including snd_card_disconnect_sync() which waits for
-> open control files, so an in-flight control callback finishes before the
-> devres group releases sma1307->set.  Register the component with
-> snd_soc_register_component() rather than with the devm helper so that
-> ->remove() is the only owner of the unregistration: once ->remove() has
-> taken the component off the ASoC lists, the helper's devres action must not
-> unregister it again when the device's devres group is released.  The
-> delayed fault work is cancelled first, as tas5805m does.
+> With lockdep the zeroed spinlock is reported first as "trying to register
+> non-static key", followed by:
 > 
-> Fixes: 576c57e6b4c1 ("ASoC: sma1307: Add driver for Iron Device SMA1307")
-> Reported-by: Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>
-> Signed-off-by: Hao Jiang <haojiang@stu.pku.edu.cn>
+>   BUG: KASAN: out-of-bounds in complete+0x5f/0xe0
+>   Read of size 8 at addr fffffffffffffff8 by task swapper/1/0
+>   Call Trace:
+>   <IRQ>
+>   kasan_report+0x96/0xd0
+>   complete+0x5f/0xe0
+>   vf610_adc_isr+0x184/0x1b0 [vf610_adc]
+>   __handle_irq_event_percpu+0x115/0x430
+>   handle_irq_event+0x59/0xc0
+>   handle_simple_irq+0xdf/0x100
+>   ...
+>   </IRQ>
+>   Kernel panic - not syncing: Fatal exception in interrupt
+> 
+> Without debug options the same read faults: 0xfffffffffffffff8 is a
+> canonical address with no mapping, and on x86 the Oops in interrupt
+> context becomes a panic.
+> 
+> Move init_completion() to just before devm_request_irq(), so the
+> completion is usable before the handler can run.  init_completion() reads
+> no probe state and fails never, so the error paths between the two old
+> positions are unaffected.
+> 
+> An interrupt that arrives after init_completion() but before the
+> calibration starts can complete the completion early, and the calibration
+> wait would then consume that stale completion and stop waiting before
+> calibration finishes.  Reinitialize the completion in
+> vf610_adc_calibration() before enabling the calibration interrupt.
+> 
+> Fixes: a775427632fd ("iio:adc:imx: add Freescale Vybrid vf610 adc driver")
+> Cc: stable@vger.kernel.org
+> Signed-off-by: Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>
 > ---
 > Changes in v2:
-> - Register the component with snd_soc_register_component() instead of
->   devm_snd_soc_register_component(), so that ->remove() is the only owner
->   of the unregistration.  The devm helper stores the component and adds a
->   devres action that calls snd_soc_component_unregister() when the device's
->   devres group is released, i.e. after sma1307_i2c_remove() has already
->   taken the component off the ASoC lists.  Reproduced with CONFIG_DEBUG_LIST
->   on linux-next 20261211 (b9e6e5246): unbinding the i2c device aborts in
->   devm_component_release(), see the trace in the test section.
-> - Correct the v1 description of that devres action: it is not a no-op.
->   That only holds for the lookup-based unregister helper in mainline
->   7.4-rc6, not for the component lifetime code this patch is applied on.
+> - Reinitialize the completion in vf610_adc_calibration() before enabling
+>   the calibration interrupt, so an interrupt delivered between
+>   init_completion() in probe and the calibration wait cannot satisfy the
+>   wait early.
 > 
-> Tested in QEMU on Linux 7.4-rc6 (292ac9b693fa; CONFIG_KASAN=y,
-> CONFIG_DEBUG_LIST=y, CONFIG_BUG_ON_DATA_CORRUPTION=y) and on linux-next
-> 20261211 (b9e6e5246, same debug options) with a fake i2c adapter and the
-> unmodified sma1307 driver:
+> Link to v1: https://lore.kernel.org/r/20261212034932.2884411-1-yuanfuxie@stu.pku.edu.cn
 > 
-> - v1 (only the snd_soc_unregister_component() call in ->remove()) on
->   linux-next: unbinding the i2c client hits the double unregistration and
->   aborts.  On 7.4-rc6 the same test is clean because
->   snd_soc_unregister_component_by_driver() looks the component up again and
->   the missing entry ends the loop, so the second unregistration is a no-op
->   there.
-> - v2 on linux-next and on 7.4-rc6: the same bind/unbind sequence is clean,
->   no list corruption and no KASAN report.
-> - The "Reset Switch" use-after-free below reproduces with the unmodified
->   module on 7.4-rc6 (1/1) and does not reproduce with v2 on the same kernel
->   (1/1).
+> Testing: v1 was run in a QEMU guest on a 7.4-rc6 debug kernel with KASAN and
+> lockdep, with vf610_adc built from the kernel tree source, a stub platform
+> device whose HS.COCO0 reads as set, and a 1000 ms kretprobe after
+> devm_request_threaded_irq() so the IRQ fires inside the window: the
+> unmodified driver produced the zeroed-completion report in 6/6 runs; with
+> the v1 patch the same run completed with no report in 3/3 runs. v2
+> compile-tested with default and W=1; v2 runtime negative control was not rerun.
 > 
 > A reproducer is available privately on request.
+> ---
+>  drivers/iio/adc/vf610_adc.c | 6 ++++--
+>  1 file changed, 4 insertions(+), 2 deletions(-)
 > 
-> The helper module that models the fake i2c device and triggers the unbind
-> adds the kbv_nocard_init frame marked [test_env]; it is not part of the
-> driver under test.
-> 
-> [    8.618059] list_del corruption, ffff88800c44bc60->next is LIST_POISON1 (dead000000000100)
-> [    8.618456] kernel BUG at lib/list_debug.c:56!
-> [    8.618668] Oops: invalid opcode: 0000 [#1] SMP KASAN NOPTI
-> [    8.637764] RIP: 0010:__list_del_entry_valid_or_report+0xc3/0x140
-> [    8.650642] Call Trace:
-> [    8.651293]  snd_soc_component_unregister_unlocked+0x42/0xb0
-> [    8.652065]  devm_component_release+0x2a/0x40
-> [    8.652467]  release_nodes+0x55/0x90
-> [    8.652809]  devres_release_group+0x144/0x1d0
-> [    8.654056]  i2c_device_remove+0x67/0xd0
-> [    8.654422]  device_release_driver_internal+0x21b/0x2e0
-> [    8.654899]  kbv_nocard_init+0x25e/0xff0 [kbv_nocard_stub]   [test_env]
-> 
-> [    8.809808] BUG: KASAN: slab-use-after-free in sma1307_set_binary.isra.0+0xbc/0x250 [snd_soc_sma1307]
-> [    8.809844] Read of size 4 at addr ffff88800c70b0d8 by task l353_ctlwrite/94
-> [    8.810102]  sma1307_set_binary.isra.0+0xbc/0x250 [snd_soc_sma1307]
-> [    8.810133]  sma1307_reset+0x3ae/0x860 [snd_soc_sma1307]
-> [    8.810230]  sma1307_reset_put+0x70/0xb0 [snd_soc_sma1307]
-> [    8.810258]  snd_ctl_elem_write+0x16c/0x200
-> [    8.810519] Allocated by task 94:
-> [    8.810576]  devm_kmalloc+0x57/0x140
-> [    8.810590]  sma1307_reset+0x5c7/0x860 [snd_soc_sma1307]
-> [    8.810703] Freed by task 73:
-> [    8.810745]  __kasan_slab_free+0x57/0x80
-> [    8.810756]  kfree+0x31f/0x500
-> [    8.810768]  release_nodes+0x6d/0x90
-> [    8.810780]  devres_release_group+0x144/0x1d0
-> [    8.810794]  i2c_device_remove+0x67/0xd0
-> [    8.810823]  unbind_store+0xac/0xb0
-> 
->  sound/soc/codecs/sma1307.c |    7 ++++---
->  1 file changed, 4 insertions(+), 3 deletions(-)
 
 You sent multiple independent patches, to multiple independent
 subsystems. The amount of these patches clearly suggest this was
