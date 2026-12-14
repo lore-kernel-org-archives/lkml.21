@@ -1,71 +1,80 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=13.77.154.182
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797227887;
-	b=0fpmDAKn67AbfZOnBfLuTZga9CiXYq7pHawefH29w/4CD+0hAdmsaV3RcocQPk1YrMEC
-	 ZoO7YHbX2RjahLHVjxgOV/KomZw+es0K6PDhnbx6VwyTBKtHbmNHw2Bh/UQlBzBOgH4AE
-	 Q3UwOKPfs3++Gq8FhSgRkJCEFndrKp6sY9IAM9mURpGQWmn59vdEVyjnDioSHhiOuof6o
-	 gBWQG05jofhF+n7NINIXX/JsEuJVpm8bTuKsnhwQAAtXE/Z0tm0dmf6fDilPj/ORvUq9/
-	 IS4DAIKL4K+LlUUTWNAAxEj1AZltaiTQBKWtKxWFqiJNXjrn7eS5XfDX6/MW7z8rgZw==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797227887;
-	h=DMARC-Filter:Received:DKIM-Filter:DKIM-Signature:From:To:Cc:Subject:
-	 Date:Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding:
-	 X-Spam-Status:X-Spam-Checker-Version;
-	bh=3KwzYwLHiCSBjSzhJ69ONDe/GHwWhlnutgSB5P2KjiM=;
-	b=3+5EyuvwmZGlTTr92OBW3thkfiK5xm/HZaq4GTo0JPwjSHL7oldhSQm7TwHYd17uJiHF
-	 fCibCOxMhPHXnK6NcK709GjZF7nH9KA2uO67bI/f4uLLTA3MXxAiWWH0m4sVga2Lq23+j
-	 dl9oq5M7h2paBEpZoW0T2if6diB/NO4x9NlWrGrpR+zQex6871UZ13ze9+t4dNtWP5EvO
-	 ut4AKGvglsd7JFRBqrGQmr0PzufcK39V94tK5+2i1mdsqmY8wg+1lhLAjlRUVAAGVAqu8
-	 HCh0aLupaZFe11aYKm3zuj/LdehUx3XOpv2tEa+ZkaRAt/ian2n8yOF/ZQkgIdEOCXw==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.microsoft.com;
-	spf=pass smtp.mailfrom=linux.microsoft.com;
-	dkim=pass header.d=linux.microsoft.com header.i=@linux.microsoft.com header.a=rsa-sha256 header.s=default header.b=LYxvpbj6;
-	arc=none smtp.remote-ip=13.77.154.182
-Received: from linux.microsoft.com (linux.microsoft.com [13.77.154.182])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id C7EFB606A327;
-	Mon, 14 Dec 2026 05:58:06 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C7EFB606A327
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.microsoft.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.microsoft.com
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1797227960;
+	b=eda0DQCDKU1w/O5tyD8pYS3CqmjjmTKcfcs7lAq8XZGxjCxm6YhpYD6QEycGPw8Wgw8s
+	 Rlo90iAAsXeIAI+LLvVxZnNT9kNsQ81yzAVlOJaWWcD2Lcn7x+Fj0d3OnVZTxPMyLmTL0
+	 1RvTQtRwC3NHHDLVvzZY9x2ZGc8aWjto5K3ohyQ0+u+k0d8ypk/ubQ/nXRHp4385Hpx10
+	 rmVcOSv8kVUH+ms+GywjXmkXj4/+0ZrUEXdwhY2N75YKPjpqxxwrRFIJpW8ZN4j7qy8KD
+	 /s37HLayU0FHdj5kT0kv7aH83rCJGM1qiKYr7pFErPA3K2vFeA5izM+eudyC66Tpc+Q==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797227960;
+	h=Received:DKIM-Signature:Received:From:Subject:Date:Message-Id:
+	 MIME-Version:Content-Type:Content-Transfer-Encoding:X-B4-Tracking:
+	 X-Change-ID:To:Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:
+	 X-Endpoint-Received:X-Original-From:Reply-To;
+	bh=DvmHZhxhZDwzU7AROsKoTF7lDeJdUtNU1flWY0mNot4=;
+	b=c7w7xMwHsJ7Q2N3UW4qExqtHhz2hJsqZdKAvwVbY4vFW28o6XZmRvoHGjs5cM7nYJ3yp
+	 9XocBHXibkcJXG2++nNWpD02/os9E+22aE3O6+l46YtAs7R7jUholzPKwB8H0g3OqZFHX
+	 QNXU3QdvOFCIpJJTIsEh0BS1rLUuyXXD3e1DE8NXV7lLQvCFSdsv+/3bYxK2Tm9xctycj
+	 9dJ12M17pFseda5bkKtgJRB1C92uVkFhYEr/o7TRc54FelAG642TnLYus+I5z7oQgwTpE
+	 AwOhKgYl7WG/8/vrzlMH/kvhv9kiqP1Qh6svh5WoJSnSJIEZaeCFDyfUFciXohAuwOw==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=abUc0SYw;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	(No client certificate requested)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 21D67606A31D
+	for <linux-kernel@vger.kernel.org>; Mon, 14 Dec 2026 05:59:19 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linux.microsoft.com header.i=@linux.microsoft.com header.a=rsa-sha256 header.s=default header.b=LYxvpbj6
-Received: from CPC-namja-026ON.localdomain (unknown [4.213.232.21])
-	by linux.microsoft.com (Postfix) with ESMTPSA id 6644B20B7168;
-	Sun, 13 Dec 2026 21:57:55 -0800 (PST)
-DKIM-Filter: OpenDKIM Filter v2.11.0 linux.microsoft.com 6644B20B7168
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linux.microsoft.com;
-	s=default; t=1797227880;
-	bh=3KwzYwLHiCSBjSzhJ69ONDe/GHwWhlnutgSB5P2KjiM=;
-	h=From:To:Cc:Subject:Date:From;
-	b=LYxvpbj63m40OSnYknlBZZngIDkUQUrdmS4qD/gsPg0RBFq9VI7MpTQpbnwjnD6wO
-	 4hLzpTJ2bl6oMEgWAq4F72hx9lhEcRY9rT5GrkyYZQ/3QlwABFRPjp5u2gbyDTTCzU
-	 9Yk2AZvcts+tPFY4gEqEoAsrHpbhm+8hgPxhmKq8=
-From: Naman Jain <namjain@linux.microsoft.com>
-To: hch@lst.de,
-	david@kernel.org,
-	axboe@kernel.dk,
-	akpm@linux-foundation.org,
-	viro@zeniv.linux.org.uk
-Cc: osalvador@suse.de,
-	logang@deltatee.com,
-	leon@kernel.org,
-	kbusch@kernel.org,
-	ssengar@linux.microsoft.com,
-	mkp@kernel.org,
-	dlemoal@kernel.org,
-	johannes.thumshirn@wdc.com,
-	anuj20.g@samsung.com,
-	linux-block@vger.kernel.org,
-	linux-mm@kvack.org,
-	linux-cxl@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
-	linux-fsdevel@vger.kernel.org,
-	stable@vger.kernel.org
-Subject: [PATCH v3] iov_iter: Allow DMA-compatible device pages in bvec extraction
-Date: Mon, 14 Dec 2026 05:57:51 +0000
-Message-ID: <20261214055751.104062-1-namjain@linux.microsoft.com>
-X-Mailer: git-send-email 2.43.0
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=abUc0SYw
+Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
+ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
+	t=1797227959;
+	b=L7r5BAWezvPxmAbLxtxIEDIfDMHm47Bf8eTddgXgDkQUktcMUXQL7i/JASQknbN5Te9p
+	 txSTbqZlQMQ+jq0EFh29Z0eLXS0o7jqfvyIk6EkMZ05IpczGfMCkzQQrosQxO8/LRbcG2
+	 b1w8UN6C5+pQYdWtocvFKA+ehJ1Uw+B8x1K9jJb0JWaby71PGR+OezmuyvNYAPtSTxRdb
+	 3OXt/Np/kuCiAK0OtjC7+CDwnn5bevHljAZVSfDNAM0DX7P7xZz6JK5DH98qYTaHNNZVi
+	 NPb9g4IGApeBnr3jisOaLw+kmRfll01UhuHDgYuo8EnnIU9B+IQw/5k1Zs4PMJCQdSA==
+ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
+	c=relaxed/relaxed; t=1797227959;
+	h=DKIM-Signature:Received:From:Subject:Date:Message-Id:MIME-Version:
+	 Content-Type:Content-Transfer-Encoding:X-B4-Tracking:X-Change-ID:To:
+	 Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To;
+	bh=DvmHZhxhZDwzU7AROsKoTF7lDeJdUtNU1flWY0mNot4=;
+	b=pJg+tPQ7m8WonLNxCbARW7E+0wZyJPqwmv9Sj1q6M2nH2sMGlbSRbZr4jWomJp9uQ8fy
+	 9nWVQ5TDKN3usaBE+WK6goYiUIonclyEmzL99a44REpQbzmXPQ6RskFrrJAaMaohobvFc
+	 4hQiRhdExuI11m0mtOd7SI5iPXINS72RNpXpcpLy2FA0AexpcTXkPC/X9EVxfbxbG5YoY
+	 Yj8UGDV3+eLxeeLTn4DP7OgQbO+P8QNjsfLm1eg/tTLliJFYKDeCzquZ6HYNcLTevy7vz
+	 MjoBSgiKzkBuWHyzwfIZw+TQHVppSbEJLKXXFgLe+JJ/wGE8Pabiury5vnihjy9JxaQ==
+ARC-Authentication-Results: i=1; smtp.kernel.org; 
+	arc=none smtp.remote-ip=100.80.115.77
+Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	(No client certificate requested)
+	by smtp.kernel.org (Postfix) with ESMTPS id D06741F00936;
+	Mon, 14 Dec 2026 05:59:18 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797227959;
+	bh=DvmHZhxhZDwzU7AROsKoTF7lDeJdUtNU1flWY0mNot4=;
+	h=From:Subject:Date:To:Cc:Reply-To;
+	b=abUc0SYwj88kFIT7Bq5GPV2ODsoqNXw3r6IB6dhthcQDX+n039FyNUzC1/kda3Tan
+	 DgznYS80BArBFwAsAExTXs4TbGX61CZUzdk2aevFolimhmYI9tMmvXJxf4VrPU8lvH
+	 aAiCuwQm3vmAajDbwORdGntqiKynHz/h/IjwSMjFkTVFLEGS1zFbiplkNA9Q55fhmV
+	 3eBnWECojhZ5i9LgaM8c7b30fMWfBDYz82+Yrq/upQk4BOrvC+XLcnk9mluGbhFnK2
+	 5GZJpIgBupb3vGWZiVVLazJbRsbll9RGkDLdwEh0bGRI02yHkbeCP7QZTiW+JkXMIQ
+	 8F54Qktez1ejw==
+Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
+	by lkml.kernel.org (Postfix) with ESMTP id 2DAEA53994;
+	Mon, 14 Dec 2026 05:59:18 +0000 (UTC)
+From: Yong Zhang via B4 Relay <devnull+zy349931.163.com@kernel.org>
+Subject: [PATCH v10 0/7] drm/msm/dsi: reparent the DISPCC link clocks at
+ runtime
+Date: Mon, 14 Dec 2026 13:59:06 +0800
+Message-Id: <20261214-rcg-v7-v10-0-72ee59d0d5c1@163.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -75,176 +84,123 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+X-B4-Tracking: v=1; b=H4sIAAAAAAAA/23MQQ6DIBBA0auQWTvNgCjgqvdoukBAZdHaQEPaG
+ O/e6KZp6vYn7y+QQ4ohQ8cWSKHEHOc7dIxTxcBN9j4GjB46BoJEywWXmNyIRaEXvO650kZJCxW
+ DRwpDfO2ny7ViMMX8nNN7Hxe11b9FUUjYm0C21tb3gznztj65+QbboOhjpJHQSpIukJKiaX6RO
+ UYGCWVtSQavnOb8i9Z1/QC6oXcdBQEAAA==
+X-Change-ID: 20261214-rcg-v7-d213b178974a
+To: konradybcio@kernel.org
+Cc: Yong Zhang <zy349931@163.com>, linux-kernel@vger.kernel.org
+X-Mailer: b4 0.14.3
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1797227956; l=4843;
+ i=zy349931@163.com; s=20261214; h=from:subject:message-id;
+ bh=L7frSGp9L2RPbcyEBHlOfFvLdXLs0ARH2MHzbiVw4OE=;
+ b=GbdwuiLlrEU7gcJzfGcV2DLNiHIe2erq880sa3VBFqXQHB/iwqVHX9dGAwVilSo6gCM1VdL3a
+ SS8YlwxDTQcBE7Y6N95kmLfkG7/NlnlXuqydGeUEMH4cqEvcTZGFNI6
+X-Developer-Key: i=zy349931@163.com; a=ed25519;
+ pk=hK76ZUNMQCDoS1asHLzFDYD4z4nK3TOXKcb30dSPTVI=
+X-Endpoint-Received: by B4 Relay for zy349931@163.com/20261214 with
+ auth_id=1867
+X-Original-From: Yong Zhang <zy349931@163.com>
+Reply-To: zy349931@163.com
 
-Commit 38446014648c ("block: don't merge different kinds of P2P transfers
-in a single bio") made bio_add_page() reject pages from different
-dev_pagemaps. This was needed for PCI P2PDMA, but also rejected pages
-with compatible DMA mapping requirements.
+The DISPCC byte and pixel RCGs are reparented to the DSI PHY PLLs at
+runtime instead of through assigned-clock-parents, which are applied at
+probe time while the PLLs are not running.
 
-Commit 41c665aae2b5 ("block: relax pgmap check in bio_add_page for
-compatible zone device pages") allows these pages in separate bvecs.
-Commit 13920e4b7b784 ("block: add pgmap check to biovec_phys_mergeable")
-prevents physically contiguous bvecs from different pgmaps from being
-merged into one segment.
+Patches 1 and 2 fix the clock core so that the reparenting code and the
+late init pass do not touch a PLL that has not been powered up, and so
+that a parent that failed to enable is not disabled again.  Patch 3
+cleans up the PLL when its lock fails.  Patch 4 allows the additional
+clocks in the dsi-controller binding.  Patch 5 marks the RCGs with
+CLK_OPS_PARENT_ENABLE, so the clock framework changes the PLL rate while
+the PLL is stopped and enables it only around the RCG update.  Patch 6
+moves the reparenting into the DSI driver, after the PHY has been
+enabled.  Patch 7 drops assigned-clock-parents from the DTS and passes
+the PLL and RCG clocks to the DSI hosts; a bonded slave takes the master
+PHY PLL clocks.
 
-But iov_iter_extract_bvecs() still rejects pages from different pgmaps
-without checking their DMA compatibility. Direct I/O uses this helper,
-so a non-atomic request submitted as a single bio transfers only the
-data before the pgmap boundary and returns fewer bytes than requested.
+The series has to be applied together: the DTS change needs the driver
+and the clock flags, and the flags need the clock core fixes.  The new DT
+also needs a kernel with the runtime reparenting; the DTB and the kernel
+are shipped together.
 
-Fix this by moving zone_device_pages_compatible() from blk.h to
-memremap.h and using it in iov_iter_extract_bvecs(). Rename the helper to
-zone_device_pages_dma_compatible() to make its purpose clear.
+With the new device trees the RCGs are reparented and reprogrammed only
+from dsi_link_clk_set_rate_6g(), after the PHY has been enabled, so the
+parent prepare runs against an already active PHY.  Orphaning the clocks
+during clk_unregister() no longer prepares the old parent either.
 
-Fixes: 12da89e8844a ("block: open code bio_add_page and fix handling of mismatching P2P ranges")
-Cc: stable@vger.kernel.org
-Reviewed-by: Christoph Hellwig <hch@lst.de>
-Acked-by: David Hildenbrand (Arm) <david@kernel.org>
-Signed-off-by: Naman Jain <namjain@linux.microsoft.com>
+Tested on the Xiaomi Pad 6S Pro (sm8550): the display and its clock tree
+work, and no RCG update or PLL lock failure is logged.
+
+Signed-off-by: Yong Zhang <zy349931@163.com>
 ---
-Changes since v2:
-https://lore.kernel.org/all/20261203084315.3776182-1-namjain@linux.microsoft.com/
-- Correct the Fixes tag to 12da89e8844a ("block: open code bio_add_page
-  and fix handling of mismatching P2P ranges"), which introduced the
-  pgmap check in the page-extraction loop, as noted by sashiko-bot.
-- Add Christoph's Reviewed-by and David's Acked-by.
-- Rebase onto next-20261211. No code changes since v2.
+Changes in v10:
+- Propagate a parent prepare failure from __clk_set_parent_before() and
+  abort before changing the topology, instead of running the mux op with
+  the parents disabled.
+- Simplify the parents_enabled handling and only enable parents when a
+  hardware op will run.
+- Add Fixes tags to the PHY cleanup.
+- Link to v9: https://lore.kernel.org/r/20261214-rcg-v7-v9-0-43a04ed7c811@163.com
 
-Changes since v1:
-https://lore.kernel.org/all/20261126053433.88531-1-namjain@linux.microsoft.com/
-Address David and Christoph's comments:
-- Rename the helper to zone_device_pages_dma_compatible() and update
-  all callers.
-- Convert the comment to kernel-doc and explain DMA mapping compatibility.
-- Reword the subject and commit message around DMA compatibility, with
-  direct I/O as an example of the failure.
-Other changes:
-- Correct the kernel-doc: COHERENT pages can appear in bios and use the
-  normal DMA mapping path.
+Changes in v9:
+- Balance the parent enable and disable in clk_set_parent() when a
+  parent cannot be prepared, so the failure does not warn about an
+  unbalanced refcount.
+- Clean up the DSI PHY PLL when vco_prepare() fails to lock, instead of
+  leaving the bias reference and the PLL control bit behind.
+- Link to v8: https://lore.kernel.org/r/20261214-rcg-v7-v8-0-a404ce074255@163.com
 
- block/bio-integrity.c    |  2 +-
- block/bio.c              |  2 +-
- block/blk.h              | 19 -------------------
- include/linux/memremap.h | 28 ++++++++++++++++++++++++++++
- lib/iov_iter.c           |  3 ++-
- 5 files changed, 32 insertions(+), 22 deletions(-)
+Changes in v8:
+- Drop the local patch-management files that were accidentally included
+  in the first patch of v7.
+- Drop CLK_IGNORE_UNUSED from the four RCGs; it has no effect after the
+  clock core change and does not protect the parent PLLs.
+- Do not enable the parents when clk_core_set_parent_nolock() orphans a
+  clock with a NULL parent, as happens during clk_unregister().
+- Link to v7: https://lore.kernel.org/r/20261214-rcg-v7-v7-0-b9e0a38adbf9@163.com
 
-diff --git a/block/bio-integrity.c b/block/bio-integrity.c
-index aaea5802ecd5d..56a01980502dd 100644
---- a/block/bio-integrity.c
-+++ b/block/bio-integrity.c
-@@ -231,7 +231,7 @@ int bio_integrity_add_page(struct bio *bio, struct page *page,
- 	if (bip->bip_vcnt > 0) {
- 		struct bio_vec *bv = &bip->bip_vec[bip->bip_vcnt - 1];
- 
--		if (!zone_device_pages_compatible(bv->bv_page, page))
-+		if (!zone_device_pages_dma_compatible(bv->bv_page, page))
- 			return 0;
- 		if (zone_device_pages_have_same_pgmap(bv->bv_page, page) &&
- 		    bvec_try_merge_hw_page(q, bv, page, len, offset)) {
-diff --git a/block/bio.c b/block/bio.c
-index 0bf72f7b9f4dc..42440be5b39d1 100644
---- a/block/bio.c
-+++ b/block/bio.c
-@@ -1081,7 +1081,7 @@ int bio_add_page(struct bio *bio, struct page *page,
- 	if (bio->bi_vcnt > 0) {
- 		struct bio_vec *bv = &bio->bi_io_vec[bio->bi_vcnt - 1];
- 
--		if (!zone_device_pages_compatible(bv->bv_page, page))
-+		if (!zone_device_pages_dma_compatible(bv->bv_page, page))
- 			return 0;
- 		if (zone_device_pages_have_same_pgmap(bv->bv_page, page) &&
- 		    bvec_try_merge_page(bv, page, len, offset)) {
-diff --git a/block/blk.h b/block/blk.h
-index a6bc24c83135c..6e4fa080e3453 100644
---- a/block/blk.h
-+++ b/block/blk.h
-@@ -141,25 +141,6 @@ static inline bool biovec_phys_mergeable(struct request_queue *q,
- 	return true;
- }
- 
--/*
-- * Check if two pages from potentially different zone device pgmaps can
-- * coexist as separate bvec entries in the same bio.
-- *
-- * The block DMA iterator (blk_dma_map_iter_start) caches the P2PDMA mapping
-- * state from the first segment and applies it to all subsequent segments, so
-- * P2PDMA pages from different pgmaps must not be mixed in the same bio.
-- *
-- * Other zone device types (FS_DAX, GENERIC) use the same dma_map_phys() path
-- * as normal RAM.  PRIVATE and COHERENT pages never appear in bios.
-- */
--static inline bool zone_device_pages_compatible(const struct page *a,
--						const struct page *b)
--{
--	if (is_pci_p2pdma_page(a) || is_pci_p2pdma_page(b))
--		return zone_device_pages_have_same_pgmap(a, b);
--	return true;
--}
--
- static inline bool __bvec_gap_to_prev(const struct queue_limits *lim,
- 		struct bio_vec *bprv, unsigned int offset)
- {
-diff --git a/include/linux/memremap.h b/include/linux/memremap.h
-index b5e5e626c7a59..9fe04b15ec151 100644
---- a/include/linux/memremap.h
-+++ b/include/linux/memremap.h
-@@ -201,6 +201,34 @@ static inline bool is_pci_p2pdma_page(const struct page *page)
- 		folio_is_pci_p2pdma(page_folio(page));
- }
- 
-+/**
-+ * zone_device_pages_dma_compatible() - Check DMA mapping compatibility
-+ * @a: First page
-+ * @b: Second page
-+ *
-+ * Check whether two pages have compatible DMA mapping requirements.
-+ * The block DMA iterator determines the P2PDMA mapping state from the
-+ * first segment and reuses it for subsequent segments. If either page
-+ * is P2PDMA, both must belong to the same pgmap.
-+ *
-+ * FS_DAX, GENERIC and COHERENT pages use the same dma_map_phys() path
-+ * as normal RAM and may belong to different pgmaps. DEVICE_PRIVATE
-+ * pages are not CPU-addressable and are not valid inputs to this helper.
-+ *
-+ * Pages from different pgmaps must still remain in separate physical
-+ * segments.
-+ *
-+ * Return: %true if the pages have compatible DMA mapping requirements,
-+ * otherwise %false.
-+ */
-+static inline bool zone_device_pages_dma_compatible(const struct page *a,
-+						    const struct page *b)
-+{
-+	if (is_pci_p2pdma_page(a) || is_pci_p2pdma_page(b))
-+		return zone_device_pages_have_same_pgmap(a, b);
-+	return true;
-+}
-+
- static inline bool folio_is_device_coherent(const struct folio *folio)
- {
- 	return folio_is_zone_device(folio) &&
-diff --git a/lib/iov_iter.c b/lib/iov_iter.c
-index 0d8d279d69bb0..af174dc4b6cb2 100644
---- a/lib/iov_iter.c
-+++ b/lib/iov_iter.c
-@@ -4,6 +4,7 @@
- #include <linux/fault-inject-usercopy.h>
- #include <linux/uio.h>
- #include <linux/pagemap.h>
-+#include <linux/memremap.h>
- #include <linux/highmem.h>
- #include <linux/slab.h>
- #include <linux/vmalloc.h>
-@@ -2198,7 +2199,7 @@ ssize_t iov_iter_extract_bvecs(struct iov_iter *iter, struct bio_vec *bv,
- 		unsigned int nr_to_add;
- 
- 		if (*nr_vecs > 0 &&
--		    !zone_device_pages_have_same_pgmap(bv[*nr_vecs - 1].bv_page,
-+		    !zone_device_pages_dma_compatible(bv[*nr_vecs - 1].bv_page,
- 				pages[i]))
- 			break;
- 
+Changes in v7:
+- Restore CLK_OPS_PARENT_ENABLE on the four DISPCC RCGs and drop the
+  explicit PLL prepare from the DSI driver.  Keeping the PLLs enabled
+  across the rate updates reprogrammed a running VCO; the clock
+  framework now changes the parent rate while the PLL is stopped and
+  enables it only around the RCG update.
+- Fold the dsi-controller binding update and the two clock core fixes
+  into the series.
+- Link to v6: https://lore.kernel.org/r/20261214-rcg-v6-v6-0-7e9915cdddea@163.com
 
-base-commit: b9e6e52465c9671bf006314041a9f8fd5277f9b1
+---
+Yong Zhang (7):
+      clk: skip used clocks before enabling their parents
+      clk: don't enable parents when reparenting an orphan clock
+      drm/msm/dsi/phy: clean up the PLL when vco_prepare fails
+      dt-bindings: display/msm: dsi-controller: allow runtime reparenting
+      clk: qcom: dispcc-sm8550: enable byte/pixel RCG parents
+      drm/msm/dsi: reparent the DISPCC link clocks at runtime
+      arm64: dts: qcom: reparent the DSI link clocks at runtime
+
+ .../bindings/display/msm/dsi-controller-main.yaml  |  45 ++++++-
+ arch/arm64/boot/dts/qcom/sar2130p.dtsi             |  32 +++--
+ arch/arm64/boot/dts/qcom/sm8550.dtsi               |  32 +++--
+ .../boot/dts/qcom/sm8650-ayaneo-pocket-s2.dts      |  15 ++-
+ arch/arm64/boot/dts/qcom/sm8650.dtsi               |  32 +++--
+ drivers/clk/clk.c                                  | 129 ++++++++++++++++-----
+ drivers/clk/qcom/dispcc-sm8550.c                   |   8 +-
+ drivers/gpu/drm/msm/dsi/dsi.h                      |   1 -
+ drivers/gpu/drm/msm/dsi/dsi_cfg.c                  |   2 +-
+ drivers/gpu/drm/msm/dsi/dsi_host.c                 | 101 +++++++++-------
+ drivers/gpu/drm/msm/dsi/phy/dsi_phy_7nm.c          |   4 +
+ 11 files changed, 285 insertions(+), 116 deletions(-)
+---
+base-commit: 09a36f3815fa2b8b490d085bd52abe1817fe9b25
+change-id: 20261214-rcg-v7-d213b178974a
+
+Best regards,
+-- 
+Yong Zhang <zy349931@163.com>
+
+
