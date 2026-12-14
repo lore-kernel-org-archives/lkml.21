@@ -1,99 +1,78 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.44
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797235796;
-	b=Hi4Y9w5hxv2trR6HnEPOAwtq5hRecs/7zLkBU3eQBlbe0wa7Txo3GROMldquuDMGJCGC
-	 yEZdlQKa7bXTog1dxgmR0rEDsZDiTxKID0yGsk6sTTxPYb9PJxJUWOPcE+SoIh5N0l/RM
-	 UwVVlj12H9utkb/c5xzV8eYpdFk/ydaPaJYonFqO+oVLlka6XxxHBUcSBpiBiVLqWDnGS
-	 k4s0dGsGZMV+Iwlk0Yu8gg41XDQnGRpbjFdp4dsVtQ9sZV1MBrUlAVfUU6a7mQDx2/pMT
-	 3qfdIIbpIZhN7+xJsJ9T6ARPxDo1Oqxah/aJY2HtUpwuN0zUm0sQO/TRds6PXH4OQUw==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797235796;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Date:From:To:Cc:Subject:In-Reply-To:References:Message-ID:
-	 MIME-Version:Content-Type:Content-Disposition:User-Agent;
-	bh=VFJhdRJu/ITPVnaoU7vIYyVI9sOEbSCZwdliuBgalcw=;
-	b=vNxAo5OLR4NYZwTS2C/5eKvhwq3sBKVnef2q0Ydx6kccmCeM/wkdHsRGTHvTbGSrcito
-	 cg3qLhetJcDi53Rfy4yXErNSw8Eg5f64GRH7HDedjOJo9o75AOhC1Xx3vxLBkE4jQcOeo
-	 qTPxIYF9QIjVv+45e49/8BvFrQHqGb/Ra+bMBFbqq9BEzOn0Oe+95KfOE3T+r8kF8n7K3
-	 +43A1Bqsv+I1G1sBR/KUiAJf5HiEFkpRH3yoHrabWkgmBLK6o/d9TsFiTPctCI40DohJ3
-	 fM0KfyyEDeiEvk5uGr+0Jt93lZ+DVt++rwzo5FRmBcJKmmKqtRL66eyxEsqJ/zkyBOg==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=chrisdown.name;
-	spf=pass smtp.mailfrom=chrisdown.name;
-	dkim=pass header.d=chrisdown.name header.i=@chrisdown.name header.a=rsa-sha256 header.s=google header.b=Lij1owtF;
-	arc=none smtp.remote-ip=209.85.128.44
-Received: from mail-wm1-f44.google.com (mail-wm1-f44.google.com [209.85.128.44])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1797235888;
+	b=rw1w0/5HyXknmpM99F2rm2O6DsJ4SHst5AUJBHaco5jBEC/RAe627h73J7VnNE05CD2h
+	 QpwcoT0uY2vyD/5AUuTQTU7E5EJr5ERPk6FzU3GHuKaoE+dCvNTvx8D4aEKXrz5nzlpQG
+	 iGrrGAd3BBisZMGuLOs4CBTvlI7AU37LPDzRIGNxxbdn92QoiYdDV7Yb/h5NRMkZQJlHr
+	 F/1uu7iFKZigCR99jR4vQoNUlMtctpfj1vFsT0d3yOhJZe2o9LQ0b3EkkwpCpMyzH2v2b
+	 T5n7BfsLmRM7DMYeSdWSpb9fGrFF3U9HuTyn3JBG/P/tMAjtrCw7WBEKxFXmoMqHJ3Q==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797235888;
+	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
+	 Content-Type:Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=NWPs/ARv/a3FKuhGuVB3ikxKC3gVPVup2aCgG2YuB+g=;
+	b=YfTtEubwhq+5dNA65CyqkHWvYwtCUsN6FkXjvjymeoWfu/i33GVyyCrBDSX9eovaANit
+	 yITJsS9Z5iTjpKFbVPHfZTuqlXpIrZpS6Mm+VFn0uzaBUh/wMBez85p7wn0zZXORSs7ZY
+	 oxhtpSZCZZ2wAmaDXfqbMjYLANVxojceJ6TWf3PgZovcStgcMRucOKtgUByOPfr0rFnK/
+	 +bBwAUbsg/I7TERWMdLmrb2ci5FKL9m9dyO901eTKcBrRhv96FxjcnwgeGP3CKDEU649m
+	 ceXMyrdaP0B2h5/iRQAgPVo77EBR9wja4juUwrXIqPJ+Q+2xpI+4Wx6Cg8Owf7pW7AQ==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=odmqwCnK;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	(No client certificate requested)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BE093606A338;
+	Mon, 14 Dec 2026 08:11:28 +0000 (UTC)
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=odmqwCnK
+Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
+ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
+	t=1797235888;
+	b=yWSQRk1tB5QJdaynjK3HoWlaPGxEpc1232kn46bOUU1w44EDrzZWlsOWhK9tGnkg/sol
+	 p0n1L7RrLckO0JkzHuC9WXAEqcHZ+wdv3/msLJxwZxevM6TE7xE+3BQoOwJN/DEk+XuWv
+	 NxHow/cl6+tHxDhC5MkPbvfdHqxd3njgQcSC8PgNYk1tYCK677h73myisypOP6VsQtqRh
+	 d7uzinPBfkRqkTXuBpbLgLLLRKI+64+Q0/SZbnTf1w+92bPsByleUzEm3ASik72fRJ+99
+	 TUEZzovD0bj9562M3wD6+kkEAw715FLbRZOAj2SBmaKfJzsp+vYEGzsmL+Oa/mOvzsA==
+ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
+	c=relaxed/relaxed; t=1797235888;
+	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
+	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=NWPs/ARv/a3FKuhGuVB3ikxKC3gVPVup2aCgG2YuB+g=;
+	b=2RHenoVDrUCs80G9j+viUL7ZadBFeeG/Ud/4E/OZ4Nqr2KL+I7HYO+5BD66r0kpebudY
+	 e/ziDv6rlA73ODQoM71miiuayneiRCz79pmXAoZGKCdgZhUf5OBIYx5VvUSk/dIJNayuq
+	 LAL5SvZz8IuL9+7lYDVA8c7xHzCsvcxY/cGLVcUNtB6XfbnVmYRF5FlVF/N9Z54hElDeD
+	 qBWQyl9YX7NZX/l9GmqTubh6cGTx/XKavvIlm7u49tT3JWwAnqmes1inXfcURTPSf4ykj
+	 m0ZimYN+cFE55EoVJZfaALRzaAc9HtK3Vor/km+TY26Ssp4YpdQJG+B3XmHNDwmGFaw==
+ARC-Authentication-Results: i=1; smtp.kernel.org; 
+	arc=none smtp.remote-ip=100.80.115.77
+Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AF61D606A31D
-	for <linux-kernel@vger.kernel.org>; Mon, 14 Dec 2026 08:09:55 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org AF61D606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=chrisdown.name
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=chrisdown.name
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=chrisdown.name header.i=@chrisdown.name header.a=rsa-sha256 header.s=google header.b=Lij1owtF
-Received: by mail-wm1-f44.google.com with SMTP id 5b1f17b1804b1-4bc254f61cdso27163305e9.2
-        for <linux-kernel@vger.kernel.org>; Mon, 14 Dec 2026 00:09:55 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=chrisdown.name; s=google; t=1797235794; x=1797840594; darn=vger.kernel.org;
-        h=user-agent:content-disposition:content-type:mime-version:message-id
-         :references:in-reply-to:subject:cc:to:from:date:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=VFJhdRJu/ITPVnaoU7vIYyVI9sOEbSCZwdliuBgalcw=;
-        b=Lij1owtFbIOF4bK3v5Xqw/1wnIld2jTjMYvEfCR/hrLy+ZM1dtIxX8JBBvSIqiR2Fj
-         y5Hq8WnVIYwVwC+FwqiXCDjOC1vckkdcvyrgwpW0EiPC0IK1AVXNjDAdEp8MggaJqrQH
-         A7lvXPa9apXuUYL7fBMT2IQ96IByu0rgClKII=
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797235794; x=1797840594;
-        h=user-agent:content-disposition:content-type:mime-version:message-id
-         :references:in-reply-to:subject:cc:to:from:date:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=VFJhdRJu/ITPVnaoU7vIYyVI9sOEbSCZwdliuBgalcw=;
-        b=VobJhYtS/FnU0u282DeFM4+DW6WyS9HXm/LS7/eHRe1MVKxHfpJLhz8DnsHGs1LH78
-         CMYX3X1pRt5qtzS0FDnDs89DV9UhW50BeVRR1bT07G3NuChfvhPQXtF2f2FO88ENVjXB
-         fe7Ncbk48naCJPJw/4nUf4TJ4NCgv1uwJMXrmVIkRXTlUPj38it7f1wvv6pEu2gGUz53
-         qyU86fE1FOw6AH6fHFOk6xDi4TpCk1G2wwNrsI0v1Ij6YLDCrJhy6Hs7pljwyxT5B6r6
-         d1EYie2FWSrXfNF/YxsYNqYWJK1zfnbcz1LuLV/LB21epfEZWtivnNFKkkJKU3WFfoXq
-         vTSA==
-X-Forwarded-Encrypted: i=1; AL+hErGrZsdJvBDeghffbzOorpUnj2B+c/weU48bPZACBJnKuNnNf1lUD3ye1CNwD5ZjS4u1k95qgFY0lUm3HLs=@vger.kernel.org
-X-Gm-Message-State: APuU4Z89a+M4wAYh6B5uR9Uzu0R1O60NTD0fbCNKCi7y/EgJwrb38BOr
-	FxZiIfmZLJwiHbH46rVPL4ysu8o7prjsY0yNc+lpVGfCSbl84ejN8tq7nn80/5RjMB0=
-X-Gm-Gg: AZFdTZfoRQb5tqM02ujLVfFSz32lWME2w6Rjtf/EFuNjiggH/9NEiqNoEOlSUWrkVLO
-	t673VvHtZswGIIp2zOKh8r9peNznUJfG49eObK9yvjNGX4/vBm48uQ11AOrGNw/vVe+1GT41cl7
-	w04pfhkXUQahDtG5R1woO7cxQat00jjd2v64s5wDdq3KVoZef1xe14w6b8pfZwyE0oA2OoqySgn
-	GZlZVsR1ICd2TroeuTv6jdkzQ20bqQubJ8gUDruips/wX4Sd6HGNDUoSBEYixrJzA/ZBh7R8rCs
-	Fs0KTa6kIGEpoJFiw1f8Y2eDomerD+eO+qfRYfvfrm6RSI087PFGEWEsQYhJjj85gGeJD2rCQvb
-	7+t/QdFzoLiMEIQ18WTXUfqONY+IY7qxjrMQ54gaqJVuhITKRi/9ogNmDC75stgUS123nDpgUVw
-	ByjsVVsoCqWi9zLfQf7AYPeoyWm1Ggn23KUbhcRBDdzxywj8ORVXUyajNwfaEYyvTrzdkQUIA9a
-	1woE6guC2l09MRixrbs7zXEVhWDmeZPdzTvTLtFRAYG86BNuWxr6KSR6lJvS//WYL7cOZdiCvGK
-	DFGzfarPXy2TN8wERuODcylid33FFRE4vXKJDNh1v5Mc496begPslDXYq2fbrujjedYHkNC6Au/
-	UISL23mZtpWLFKVX8JuIh2t5TdEzn/ctU1T4h8MzC4R9Fgjub9IJ7U/1F4GemWkaOfQjJk6t3j+
-	1sYzxbJ2aS6gvupjg3TwW/wvCkmTG/v8TlraFB0a5MajA7ISeTU/AN3u4=
-X-Received: by 2002:a05:600c:8508:b0:4bd:86e1:7129 with SMTP id 5b1f17b1804b1-4bd86e174b5mr10143765e9.1.1797235793695;
-        Mon, 14 Dec 2026 00:09:53 -0800 (PST)
-Received: from localhost ([169.150.197.53])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4e64d078040sm8231623f8f.44.2026.12.14.00.09.52
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Mon, 14 Dec 2026 00:09:53 -0800 (PST)
-Date: Mon, 14 Dec 2026 08:09:50 +0000
-From: Chris Down <chris@chrisdown.name>
-To: Baoquan He <baoquan.he@linux.dev>
-Cc: Mike Rapoport <rppt@kernel.org>,
- Andrew Morton <akpm@linux-foundation.org>,
- Pasha Tatashin <pasha.tatashin@soleen.com>,
- Pratyush Yadav <pratyush@kernel.org>, Dave Young <ruirui.yang@linux.dev>,
- kexec@lists.infradead.org, linux-kernel@vger.kernel.org, vschneid@redhat.com,
- sourabhjain@linux.ibm.com, srikar@linux.ibm.com, kernel-team@meta.com
-Subject: Re: [PATCH] kexec: avoid losing kdump when panicking during a kexec
- reboot
-In-Reply-To: <ax-XMbd-_PapAX4f@fedora>
-References: <82aad498df79af288947b49d4f4d4a99ae1dd3a7.1796800197.git.chris@chrisdown.name>
- <axpkSs_EJASEZmI6@fedora> <axt1VfnyAg5a-4x-@chrisdown.name>
- <ax-XMbd-_PapAX4f@fedora>
-Message-ID: <ax-kTmRfUKAsfytc@chrisdown.name>
+	by smtp.kernel.org (Postfix) with ESMTPS id 024D71F01568;
+	Mon, 14 Dec 2026 08:11:28 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797235888;
+	bh=NWPs/ARv/a3FKuhGuVB3ikxKC3gVPVup2aCgG2YuB+g=;
+	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
+	b=odmqwCnKCHtWJO3jnhYxDEnY6VQvqZHQoL1QuRFM4YE3k3bp5wlVk44yW82IIhQ8b
+	 iz8pjFvteuBFPHzQwVaXUyH+fWIfyoqApfVIk3bQqEGwyFPmtuc2r5RQhm5PMXTa/v
+	 PKETUHtA8NDlIzhEsfvgodfzNVOQp3CFK9csynr0sA42TI1i0QfGDQK4p5wEh8djPs
+	 HXKvpHmKttEQLRcB6cqTtT6axIg9n94LCenxDsunul3P+b8Pqjp3V/4FlSZUEJ9NSg
+	 RzwkncdoYYs/39OCdhbbauXu7jzEhKzyadmLPXi2pTwhdJ9hQEc4HK/9UFezqBSIlo
+	 /YsXW1KezYfXw==
+Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
+	by lkml.kernel.org (Postfix) with ESMTP id 842B253A6C;
+	Mon, 14 Dec 2026 08:11:27 +0000 (UTC)
+From: Long Zhao via B4 Relay <devnull+longzhao.ambarella.com@kernel.org>
+Date: Mon, 14 Dec 2026 16:11:25 +0800
+Subject: [PATCH v3 2/3] spi: dw: mask the whole IMR on reset
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -103,27 +82,66 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-User-Agent: Mutt/2.4.3 (cc9e3943) (2026-10-09)
+Content-Type: text/plain; charset="utf-8"
+Message-Id: <20261214-cv75-spi-v3-2-388f32ffb61e@ambarella.com>
+References: <20261214-cv75-spi-v3-0-388f32ffb61e@ambarella.com>
+In-Reply-To: <20261214-cv75-spi-v3-0-388f32ffb61e@ambarella.com>
+To: Mark Brown <broonie@kernel.org>, linux-spi@vger.kernel.org
+Cc: Serge Semin <fancer.lancer@gmail.com>, 
+ Conor Dooley <conor+dt@kernel.org>, Long Zhao <zl020895@163.com>, 
+ linux-kernel@vger.kernel.org, Long Zhao <longzhao@ambarella.com>
+X-Mailer: b4 0.15.2
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1797235885; l=1419;
+ i=longzhao@ambarella.com; s=20260730; h=from:subject:message-id;
+ bh=IIeYdCCV/YCek6vVfu3fBHGRNlCdqE6PfkYweFTey0U=;
+ b=OnY0YiKrhYWmRG/3wGiYWJ5pOJ7J5RENPvfEhhr+jkaATNsyS3l+c/N+S4wZGTi4NWa41oElv
+ zEh2xIJ+yPLBzQr3DMpLkAKmuPAQyERQU57v7WqmJP5L4x9oOYtm56F
+X-Developer-Key: i=longzhao@ambarella.com; a=ed25519;
+ pk=/xGhPTOX0/eYsyTWzyjjgAIW1Z/YD+IlnOnvcdRozow=
+X-Endpoint-Received: by B4 Relay for longzhao@ambarella.com/20260730 with
+ auth_id=903
+X-Original-From: Long Zhao <longzhao@ambarella.com>
+Reply-To: longzhao@ambarella.com
+Content-Transfer-Encoding: 7bit
 
-Hi Baoquan,
+From: Long Zhao <longzhao@ambarella.com>
 
-Baoquan He writes:
->fixing it is adding .shutdown(), but not fixing kdump. I am very conservative
->about this because I doubt how much we can really benefit from adding lock
->or whatsoever to support vmcore dumping during kexec reboot. Adding a lot of
->code and complexity to make it is not worth.
+dw_spi_reset_chip() disables interrupts with dw_spi_mask_intr(dws,
+0xff). That helper is a read-modify-write of the low byte, so any bit
+above bit 7 keeps its reset value. A controller that resets those bits
+unmasked then holds the IRQ line asserted, and spi-dw never services
+it.
 
-Thanks, that's fair, and I agree that adding the missing .shutdown() or
-fixing a broken shutdown is the right fix for devices left in flight. The
-reason I still care is that finding which driver is missing it, or is
-misbehaving in it, is much easier with a vmcore than without one.
+Write IMR to 0 instead. dw_spi_hw_init() calls reset_chip() on both
+probe and resume. Later mask and unmask calls are read-modify-write,
+so a bit that is already zero stays zero.
 
-I have an alternative version that I believe is much simpler than this
-one, and it doesn't add a second lock. Would you be OK with me sending it
-as v2 so you can judge it on its own?
+Masking every bit is safe for existing users: no in-tree driver relies
+on an IMR bit above bit 7 staying enabled after reset, and new
+controllers are more likely to add bits with the same 1=unmask
+semantics than to reuse them differently.
 
-Thanks,
+Suggested-by: Mark Brown <broonie@kernel.org>
+Signed-off-by: Long Zhao <longzhao@ambarella.com>
+---
+ drivers/spi/spi-dw.h | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-Chris
+diff --git a/drivers/spi/spi-dw.h b/drivers/spi/spi-dw.h
+index 4c548fde89dd..f7a6378a6be5 100644
+--- a/drivers/spi/spi-dw.h
++++ b/drivers/spi/spi-dw.h
+@@ -320,7 +320,7 @@ static inline void dw_spi_jhb100_mask_intr(struct dw_spi *dws, u32 mask)
+ static inline void dw_spi_reset_chip(struct dw_spi *dws)
+ {
+ 	dw_spi_enable_chip(dws, 0);
+-	dw_spi_mask_intr(dws, 0xff);
++	dw_writel(dws, DW_SPI_IMR, 0);
+ 	dw_readl(dws, DW_SPI_ICR);
+ 	dw_writel(dws, DW_SPI_SER, 0);
+ 	dw_spi_enable_chip(dws, 1);
+
+-- 
+2.34.1
+
+
