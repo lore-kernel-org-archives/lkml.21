@@ -1,57 +1,78 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=109.224.244.29
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.198.163.6
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797255421;
-	b=hAYLu7fEOATpoDshydRBmXf/Wez/+y9AJvCCFPe8RsMjHuYAdRzxfZ14gFrJIFpLX0Uh
-	 EloLYNbpQSLsEFe7Z0ojOxxURaCguTFp4Ed+evj/N0tWR4a1KOQP7X+QkmIPv6W/xSB5b
-	 BTQCUeO9G/h8HIzpPkpO2FZ7STrTtMqIogi6DaKGQG2N78WMPrX/xy3jhGxQZSSxsVgx/
-	 wVCXSXyaR0By2O9iifbqHubhp+vf3ukHVG/Kwr2GTmyTGW+m5tPxdkqn5KVRSxznxbCqv
-	 dEiEvnM2L70yEd0Zh0NfWe1PhaHYlAR9iEJ717vLiDbmk7snFLu6mqkMwaC3uIpKkXw==
+	t=1797255431;
+	b=Be9NRcUCy0C7Z8s/XFo3Fi8vwgnam3Kpih2ylNdmTAi+YilXDrNQmNBwEDwSgk+fqGR4
+	 ekBwTUBJsZYXkMpaGdKar65tjudbn3rnPhUBzq31O9/+sYLvY0TDlOn1MywsCCH3zB/z8
+	 cOjgRSO+hznmoFPS9iBbhw5BjFEhmNXmV8I44nigFl+q/q4KlkCFOP8IUA8J8eGojUKu7
+	 YCniWrwgOXFQOBTJIM5RoXuIYx5u0bnrMYXYFMIROK7+eJUiFUBfZxRKspJzxleYF0zKV
+	 rTWcRYh9VYEZ5fnHorgoHIWJ0+Scq/oivbosr1iUmzGSZNKMYk+5R0yArVlLSv9qUBg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797255421;
-	h=DMARC-Filter:DKIM-Signature:Date:To:From:Cc:Subject:Message-ID:
-	 Feedback-ID:X-Pm-Message-ID:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=o1yyh/Wakc3BVP6MUzcgspMBvze+roDdXMPvZIifeD8=;
-	b=W+P7r6iuHr8R7d+dNsq7ULaPH7wLUzGrB3TaUL2J5UkVsiDknkApR7sSCj0g6obpTFPH
-	 KzA4MpNXkv2155e/rIr2NEaX3bM7GfA7pKAdQ0HUh3VpsUhWNu61yPR5WXsOyVaHYbo1S
-	 HP2HxStfihjsfEzOBgaNyVugIbaBK1OJJhBziC4kOv2l5BUO5lcKHHh1yK6epJfz1O27c
-	 MEahkKieDRmTFuG8QpH5VTOQ5vzfI03ZbMd2VMCWTGP4X7N3lVtkTtPMqQI/+NUvB/vNN
-	 mOZ1+T+puTVZ2gyRumCWH5wH9NOzQZ10jhOzP+mUc8W3zFcO0i+iBfVYVIINJIne5LQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797255431;
+	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
+	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
+	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:From:To:Cc:
+	 In-Reply-To:References:Subject:Message-Id:Date:MIME-Version:
+	 Content-Type:Content-Transfer-Encoding:X-Mailer;
+	bh=HufbMep1kCjRcFOl5qUy8WGNjRJRhDqWar+IrKBfpag=;
+	b=wuXc6NsA6dOWG3dK6gOcozCKgJLIw2UlPvdWHXajnL7DEWzn6/ZEwEf/tne19vbf/Lez
+	 Yc5HiKHFc3V7Gh6pogip234B26bfaudFHBHcwJ9Sk0tEcxGKwlvl7OOwY42cRBIVvRVKx
+	 mhLer5qUoBSRbEOhmcOGb/sAVCYdlD/nODudpPDn8qaRLVws4PxAKMGOWx8ZafymqLsu5
+	 RcliM9nC7C6Ga5hlNMKKDJ6cSrIkHemkl97iHJP9U64U8BJPcVp1SCb2k77+SGh9zCC25
+	 yVENCtAfkZ8F3ZPwhRtPq2l1ImuYGdQonYu7bH2FDCusHUNdWObSNrvpOu69L8BYO3A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=proton.me;
-	spf=pass smtp.mailfrom=proton.me;
-	dkim=pass header.d=proton.me header.i=@proton.me header.a=rsa-sha256 header.s=protonmail2 header.b=FBMEX+3r;
-	arc=none smtp.remote-ip=109.224.244.29
-Received: from mail-24429.protonmail.ch (mail-24429.protonmail.ch [109.224.244.29])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dmarc=pass header.from=linux.intel.com;
+	spf=pass smtp.mailfrom=linux.intel.com;
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=Qo+inRnb;
+	arc=none smtp.remote-ip=192.198.163.6
+Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.6])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id ABF6F606A682
-	for <linux-kernel@vger.kernel.org>; Mon, 14 Dec 2026 13:37:00 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org ABF6F606A682
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=proton.me
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=proton.me
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2518F606A339;
+	Mon, 14 Dec 2026 13:37:10 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2518F606A339
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.intel.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.intel.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=proton.me header.i=@proton.me header.a=rsa-sha256 header.s=protonmail2 header.b=FBMEX+3r
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=proton.me;
-	s=protonmail2; t=1797255418; x=1797514618;
-	bh=o1yyh/Wakc3BVP6MUzcgspMBvze+roDdXMPvZIifeD8=;
-	h=Date:To:From:Cc:Subject:Message-ID:Feedback-ID:From:To:Cc:Date:
-	 Subject:Reply-To:Feedback-ID:Message-ID:BIMI-Selector;
-	b=FBMEX+3rf70Ecv6RQu5lFkX3jIdtUltTVxd3owc4i908eLQ7n3/N5T98XZkep4eyJ
-	 Qnb2BlVOyye1hO8bshFjAwayzwbIez0c7pmhrjeNLFlf0lXQcXcg7Pn6ojOiGJnAMy
-	 g+2JXL7XzFngXO8WItd7AcclzRrRBvB22pRBpmbx2SRlka/03AApx6vgKuvkQ1pEKI
-	 iJSLLIto7n5d2wH8YzlVYpcp/qO0WlYgcyA8V8d/kE0/ZnJmxuJbRCxHEFn32CXklz
-	 zkJBy2jYUK9Jnz6OovLGxywp2jvLzLjEVyW5VvCsKGVO9Jrb4cHB6sb4dn15LH6+Pj
-	 Hfg53B7eTKsIA==
-Date: Mon, 14 Dec 2026 13:36:50 +0000
-To: "axboe@kernel.dk" <axboe@kernel.dk>
-From: contectforbusiness@proton.me
-Cc: "linux-block@vger.kernel.org" <linux-block@vger.kernel.org>, "linux-kernel@vger.kernel.org" <linux-kernel@vger.kernel.org>
-Subject: [PATCH 1/2] sbitmap: fix batch allocation skipping last-bit-free word
-Message-ID: <r4v-xTtD1FbRGAMQbk5NO9waOnjL2JXTmyYeNPfj0Zej5JxsHzQQ_mYjP00pamfl7A3nd4uDJ_qaAJPs4GDOJB0ldM6rt0vlF1FEFSRr6kw=@proton.me>
-Feedback-ID: 147676893:user:proton
-X-Pm-Message-ID: b56e7f52bc7a90bae395b3d8fa5460de1b5dcb5f
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=Qo+inRnb
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple;
+  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
+  t=1797255431; x=1828791431;
+  h=from:to:cc:in-reply-to:references:subject:message-id:
+   date:mime-version:content-transfer-encoding;
+  bh=74C0+znJTyyqo09uH4eB953hwA/ZZvzVHW1gyxpY700=;
+  b=Qo+inRnbB4jZt9Cp7RvguDmEch+dPNJR0igg7ij0geUQZsACOce1ft74
+   B9Ghgx+GPxpX9//tMzqn/KZ7gtNurA+l43DZ/1p4/WJGYNiB4jSK3xBJs
+   JljXJRCb7FYfVGichcf/FgUSdGf5HA7SqVycawDqdgTZFwvGR+wYGFf/F
+   w80+OlnMC08Ic8o+C6OZpd87ZtBupGcfwwUc6HIxe5jMMkkyZdTb03oJ0
+   eLXwJMikxIsVrkqSQd50pD/MfI69gVMQ/emKNhJ++7aI8Tw0AnUeE98Si
+   yG6lIq6aCTsSRbQeKzL4RwCDkb1AxdqK14YizRc9p17jV23owjLzZwP7c
+   g==;
+X-CSE-ConnectionGUID: KQiuEh1YSz2QPE/Pbkh12Q==
+X-CSE-MsgGUID: ckq15dOxQVeyhGTvxL8/Jw==
+X-IronPort-AV: E=McAfee;i="6800,10657,11996"; a="130310"
+X-IronPort-AV: E=Sophos;i="6.29,100,1794902400"; 
+   d="scan'208";a="130310"
+Received: from fmviesa008.fm.intel.com ([10.60.135.148])
+  by fmvoesa116.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 14 Dec 2026 05:37:02 -0800
+X-CSE-ConnectionGUID: 7iPFx1etTfG3dzUsYoNDCg==
+X-CSE-MsgGUID: yVWE1jEYQficfgTQafxzjQ==
+X-ExtLoop1: 1
+X-IronPort-AV: E=Sophos;i="6.29,100,1794902400"; 
+   d="scan'208";a="16578484"
+Received: from ijarvine-mobl1.ger.corp.intel.com (HELO localhost) ([10.245.245.177])
+  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 14 Dec 2026 05:36:59 -0800
+From: =?UTF-8?q?Ilpo=20J=C3=A4rvinen?= <ilpo.jarvinen@linux.intel.com>
+To: Hans de Goede <hansg@kernel.org>, 
+ Seyed Mohammad Mahdi Hosseini <i@smmh.dev>
+Cc: Corentin Chary <corentin.chary@gmail.com>, 
+ "Luke D. Jones" <luke@ljones.dev>, Denis Benato <denis.benato@linux.dev>, 
+ platform-driver-x86@vger.kernel.org, linux-kernel@vger.kernel.org
+In-Reply-To: <cover.1791672579.git.i@smmh.dev>
+References: <cover.1791672579.git.i@smmh.dev>
+Subject: Re: [PATCH 0/2] platform/x86: asus-nb-wmi: Ignore events 0xE5 and
+ 0x4F
+Message-Id: <179725541389.15050.476544911346843577.b4-ty@b4>
+Date: Mon, 14 Dec 2026 15:36:53 +0200
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -61,132 +82,40 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+X-Mailer: b4 0.15.2
 
-__sbitmap_queue_get_batch() skips a word whenval =3D=3D (1UL << (map_depth =
-- 1)) - 1, i.e. when every bit except the
-last is set. That is wrong for nr_tags =3D=3D 1: the last free bit should
-be allocated (mask 1 at offset map_depth - 1, after the existing
->> nr normalisation). An empty depth=3D1 bitmap therefore always
-returns 0, and a bitmap whose words are all in that state does too.
-Delete the skip entirely; find_first_zero_bit() plus the existing
-nr + nr_tags <=3D map_depth test already reject words that cannot
-satisfy the request, so semantics for nr_tags > 1 are unchanged.
+On Fri, 16 Oct 2026 00:10:53 +0200, Seyed Mohammad Mahdi Hosseini wrote:
 
-The same function computes ((1UL << nr_tags) - 1) << nr, which is
-undefined behaviour when nr_tags =3D=3D BITS_PER_LONG (reachable when
-nr =3D=3D 0 in a full-width empty word) and for nr_tags <=3D 0. Guard
-1 <=3D nr_tags <=3D BITS_PER_LONG up front (returning 0 otherwise, which
-matches the previous outcome for nr_tags > BITS_PER_LONG since no
-single word can hold such a run) and build the mask as
-(~0UL >> (BITS_PER_LONG - nr_tags)) << nr, whose shift is always
-in range; nr_tags =3D=3D BITS_PER_LONG then correctly yields ~0UL.
+> On the ASUS TUF Gaming A15 FA507RF (BIOS FA507RF.306), two WMI events
+> reach asus-nb-wmi without a keymap entry, so asus-wmi logs
+> "Unknown key code" for each and reports KEY_UNKNOWN on the "Asus WMI
+> hotkeys" input device:
+> 
+> - 0xE5 arrives about every 10 seconds, for many hours at a time, while
+>   the laptop is on AC power, with nobody touching the keyboard. Desktops
+>   take each KEY_UNKNOWN as user activity, so the lock screen keeps
+>   waking up. Patch 1 ignores it.
+> 
+> [...]
 
-__map_depth_with_shallow() distributes a whole-bitmap shallow_depth
-over the words, but its per-word remainder test
-(reminder >=3D (index + 1) * word_depth) loses one bit for many uneven
-geometries: e.g. depth=3D7, shift=3D2, shallow=3D4 gives allowances
-[2, 1] instead of summing to 4, and depth=3D100, shift=3D6,
-shallow=3D10 gives [6, 3] instead of summing to 10. Replace it with
-differences of floor(cumulative_bits * shallow_depth / depth) at
-the word boundaries, which telescope to exactly shallow_depth for
-every geometry. Only the distribution of remainder bits changes;
-the whole-bitmap total documented since commit 42e6c6ce03fd becomes
-exact.
+Thank you for your contribution, it has been applied to my local
+review-ilpo-next branch. Note it will show up in the public
+platform-drivers-x86/review-ilpo-next branch only once I've pushed my
+local branch there, which might take a while.
 
-In-tree impact today is limited because blk-mq falls back to the
-single-tag path when batch allocation returns 0, and affected
-elevators are at most one request stricter than configured. The
-API contracts themselves are nevertheless violated, and a direct
-caller has no such fallback.
+FYI [if applicable to your patch], as per Linus' policy change, also
+fixes are mostly routed through for-next unless the fix is for a
+commit introduced in the most recent cycle or is clearly a regression
+fix.
 
-Testing: new KUnit suite in [PATCH 2/2]: test-only kernel reports
-'# sbitmap: pass:2 fail:5 total:7'; with this fix
-'# sbitmap: pass:7 fail:0 total:7' (QEMU run
-https://github.com/thisisforlearn/kproof/actions/runs/48776777043).
-checkpatch --strict: 0 errors.
+The list of commits applied:
+[1/2] platform/x86: asus-nb-wmi: Ignore unknown event 0xE5
+      commit: 9c93ef470d296eaa108af47800919083e7313e7f
+[2/2] platform/x86: asus-nb-wmi: Ignore Windows key lock event 0x4F
+      commit: add870b1dad46c60f48bb3e6cd39594fad966ed0
 
-Fixes: 9672b0d43782 ("sbitmap: add __sbitmap_queue_get_batch()")
-Fixes: 42e6c6ce03fd ("lib/sbitmap: convert shallow_depth from one word to t=
-he whole sbitmap")
-Signed-off-by: Vaibhav Agarwal <contectforbusiness@proton.me>
----
+--
+ i.
 
-diff --git a/lib/sbitmap.c b/lib/sbitmap.c
-index 4d188d0..2e647b1 100644
---- a/lib/sbitmap.c
-+++ b/lib/sbitmap.c
-@@ -212,20 +212,27 @@ static unsigned int __map_depth_with_shallow(const st=
-ruct sbitmap *sb,
-=C2=A0 =C2=A0 =C2=A0 int index,
-=C2=A0 =C2=A0 =C2=A0 unsigned int shallow_depth)
-=C2=A0{
-- u64 shallow_word_depth;
-- unsigned int word_depth, reminder;
-+ unsigned int word_depth;
-+ u64 start, end;
-
-=C2=A0 word_depth =3D __map_depth(sb, index);
-=C2=A0 if (shallow_depth >=3D sb->depth)
-=C2=A0 return word_depth;
-
-- shallow_word_depth =3D word_depth * shallow_depth;
-- reminder =3D do_div(shallow_word_depth, sb->depth);
--
-- if (reminder >=3D (index + 1) * word_depth)
-- shallow_word_depth++;
-+ /*
-+ * The allowance for this word is the difference between the
-+ * cumulative proportional boundaries at the end and the start
-+ * of the word, so the per-word allowances telescope to exactly
-+ * shallow_depth over the whole bitmap.
-+ */
-+ start =3D (u64)index << sb->shift;
-+ end =3D start + word_depth;
-+ end *=3D shallow_depth;
-+ do_div(end, sb->depth);
-+ start *=3D shallow_depth;
-+ do_div(start, sb->depth);
-
-- return (unsigned int)shallow_word_depth;
-+ return end - start;
-=C2=A0}
-
-=C2=A0static int sbitmap_find_bit(struct sbitmap *sb,
-@@ -522,6 +529,8 @@ unsigned long __sbitmap_queue_get_batch(struct sbitmap_=
-queue *sbq, int nr_tags,
-
-=C2=A0 if (unlikely(sb->round_robin))
-=C2=A0 return 0;
-+ if (nr_tags <=3D 0 || nr_tags > BITS_PER_LONG)
-+ return 0;
-
-=C2=A0 depth =3D READ_ONCE(sb->depth);
-=C2=A0 hint =3D update_alloc_hint_before_get(sb, depth);
-@@ -536,14 +545,12 @@ unsigned long __sbitmap_queue_get_batch(struct sbitma=
-p_queue *sbq, int nr_tags,
-
-=C2=A0 sbitmap_deferred_clear(map, 0, 0, 0);
-=C2=A0 val =3D READ_ONCE(map->word);
-- if (val =3D=3D (1UL << (map_depth - 1)) - 1)
-- goto next;
-
-=C2=A0 nr =3D find_first_zero_bit(&val, map_depth);
-=C2=A0 if (nr + nr_tags <=3D map_depth) {
-=C2=A0 atomic_long_t *ptr =3D (atomic_long_t *) &map->word;
-
-- get_mask =3D ((1UL << nr_tags) - 1) << nr;
-+ get_mask =3D (~0UL >> (BITS_PER_LONG - nr_tags)) << nr;
-=C2=A0 while (!atomic_long_try_cmpxchg(ptr, &val,
-=C2=A0 =C2=A0get_mask | val))
-=C2=A0 ;
-@@ -555,7 +562,6 @@ unsigned long __sbitmap_queue_get_batch(struct sbitmap_=
-queue *sbq, int nr_tags,
-=C2=A0 return get_mask;
-=C2=A0 }
-=C2=A0 }
--next:
-=C2=A0 /* Jump to next index. */
-=C2=A0 if (++index >=3D sb->map_nr)
-=C2=A0 index =3D 0;
