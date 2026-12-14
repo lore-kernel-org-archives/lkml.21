@@ -1,95 +1,186 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.214.175
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797235495;
-	b=zdoD3PNHox4rZqrtPoFBnfTtDx0d9zCCqtJMF4sHkHBY+v3cgNMhSil3UHfQr755mD1J
-	 2Gg18jq/NiLnTH706Md8UNmuerj8FrogDc3BoqoTlu9IG0z1cTG3g9A6+o/6Si276VfIn
-	 Pu4BMtR7yHL5AN3otWcENfqH0YE4NDsegV6VA8dDaB+GXIzNOEuJ4hl69ciNsMZX09Qdf
-	 BPmallaFsW3AdFXEJenfckG8YpivyU8yxSuebdoZ/Ou9odQqYhwlNvTje5Gk+D3lDrdMr
-	 3hid+iGmLdKwuztqgl7hwtnPXWK0BCYIbBAvutn9fg/EMS9rrnflbJeXhKpiNIgfQ+A==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797235495;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=cpj1cTon0BNI0q1ysGP88nAzwiBnnUAL/v8lCPJrkYI=;
-	b=iGHuE2sNva/d59Xx+y1zKPnqzUEyRbLgvatNbQx8urFQh/dW+jBoHS8uK5loH3Y7d13Y
-	 KWV/8VYsy2hjc6kicbHYmeoKb+OTenCGmBtHT5J3UZ7Q7RQATMVdSPscfaQj1XrQ/eYI2
-	 MkqxX57+2B53v8qAiEclxAIXZ/PkhhaYHvHq9Oa6tMSv6o3chbzIg3LMVoAt+tDzQwHKz
-	 kLeeU04/GohsJBQtge8xrDneUC9CaXF+TqkZYxr6sfSKv5lUzcaDOwm1xvbmsvN1+NS/+
-	 QOhJuIxNTwUi/xezC5zLlbgkq3GX9t0Dke+7M6mp8bcDcFxRQvY0U3ZDOiz5k0npauw==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Ezmfpp2+;
-	arc=none smtp.remote-ip=209.85.214.175
-Received: from mail-pl1-f175.google.com (mail-pl1-f175.google.com [209.85.214.175])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=198.175.65.17
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1797235591;
+	b=24zfMMdyDHntMqF7LwGy5zmjCoONjmzE9P6mEk8dZy9JhHA65a6h/YE1bh8iMOu1/2tF
+	 qYG1M+vvBtu4AmhEJRK9HCt07uWzXZq1mVVJ+kri4D2HrEWEwdYTs+P65kEgfHF+pqS3t
+	 iw5olvx5X/ALTIHNWmTBivHOyzGGuxIwNCLlpZFq08KI8itxIUAXZ62FXRaed/We6/I7/
+	 Sn69kPrvEuEsgTZo8fBmbJ4mxXQ1zopAqD2a9qBLLAOjCG6XXUVivH/VNC2gRDgZhuLk/
+	 e9LobDlC+LVTYcfcxXy/lBYKR9YkvzoCBuTTActEIaxuJk60yGhVgi7vbols06TafQA==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797235591;
+	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
+	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
+	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Received:Received:
+	 Received:Received:Received:From:To:CC:Subject:Thread-Topic:
+	 Thread-Index:Date:Message-ID:References:In-Reply-To:Accept-Language:
+	 Content-Language:X-MS-Has-Attach:X-MS-TNEF-Correlator:
+	 x-ms-publictraffictype:x-ms-traffictypediagnostic:
+	 x-ms-office365-filtering-correlation-id:x-ms-exchange-senderadcheck:
+	 x-ms-exchange-antispam-relay:x-microsoft-antispam:
+	 x-microsoft-antispam-message-info:x-forefront-antispam-report:
+	 x-ms-exchange-antispam-messagedata-chunkcount:
+	 x-ms-exchange-antispam-messagedata-0:Content-Type:
+	 Content-Transfer-Encoding:MIME-Version:
+	 X-Exchange-RoutingPolicyChecked:X-MS-Exchange-CrossTenant-AuthAs:
+	 X-MS-Exchange-CrossTenant-AuthSource:
+	 X-MS-Exchange-CrossTenant-Network-Message-Id:
+	 X-MS-Exchange-CrossTenant-originalarrivaltime:
+	 X-MS-Exchange-CrossTenant-fromentityheader:
+	 X-MS-Exchange-CrossTenant-id:X-MS-Exchange-CrossTenant-mailboxtype:
+	 X-MS-Exchange-CrossTenant-userprincipalname:
+	 X-MS-Exchange-Transport-CrossTenantHeadersStamped:X-OriginatorOrg;
+	bh=eT+ORsw56VcsvF8IgZ/R5eHhEjhB8P3AJuHWVFPVy3E=;
+	b=DN4iW2f7U89O2R+P1JWvoU8lqPdYfdEnQBIyozfrmOVJLUcdVFFJJRHMXEmjQL4U0GOu
+	 CuOTeMj7PKWFtRP/oSQTt3+9tCRr7Z7fvYWJlqP90fl5FN8pe24TJ5AwoSNYoXGqno4Qq
+	 YBYRzQ8p1FMazsl0sH+b//pZT1qz24BqrvYrtrAvElivuMWPO2vPCSRXXhKGwyUmA3liR
+	 iWvaspyEPhJZUtT1vrnprNh6lr2aiXmzS3TWuY0pIXsLhpTbkxa7F7pCuK8KCUgdEpht2
+	 M+zT4MOlUZNsn47067nhZTqEr9s/bhkhVVUGhshmtSnOIw4ilA6wyaE8cGNmFFsgI0g==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=intel.com;
+	spf=pass smtp.mailfrom=intel.com;
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=mQ8ziBQW;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=198.175.65.17
+Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.17])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 06E3B606A329
-	for <linux-kernel@vger.kernel.org>; Mon, 14 Dec 2026 08:04:54 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 06E3B606A329
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8E151606A31D
+	for <linux-kernel@vger.kernel.org>; Mon, 14 Dec 2026 08:06:30 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8E151606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Ezmfpp2+
-Received: by mail-pl1-f175.google.com with SMTP id d9443c01a7336-2efe591a1f6so10839775ad.2
-        for <linux-kernel@vger.kernel.org>; Mon, 14 Dec 2026 00:04:54 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=mQ8ziBQW
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797235494; x=1797840294; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=cpj1cTon0BNI0q1ysGP88nAzwiBnnUAL/v8lCPJrkYI=;
-        b=Ezmfpp2+T88cqdi1dNr3X5Tkz/NVhGyPhT6ywnx6Mwm97+ESJ3LoXVsdnVZ9jEtJ+Y
-         V30sE2OCUqKZ+hJOFoguQASv6zkzkxzBvnvsQ/o022NkYaSuqfV4EwXLr8JlPzqB+MeP
-         X/mQ+wKg5UTLG8iLmjJ7Z6RonACemmxKY1v7+ZtWOqHFvxDZ1yiKSlraq9hnMN5WXmJA
-         S2iHVzoKwMSBVaU/sxNApqGMR5/QFrGXRG9X0getIzyeOJeE6Ze8HcRBMHLfL17x1dNp
-         U7yG/RsvC3OezVT4Wmbl4vYiFsO4CqsvlCuUWIhpY1eWdWbj6L/7BXZySj0Fi2UeBvHp
-         oAKw==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797235494; x=1797840294;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=cpj1cTon0BNI0q1ysGP88nAzwiBnnUAL/v8lCPJrkYI=;
-        b=LLdAKYJO6w5qaFb1p+cufrwIfgU3aOEpJiGLtqstayJL015l/beuqiecfwltlWaO+E
-         A6olHnwsUYuDGRNPNranDNtyF48uDoTVQbLqYZWax6ttCXOjhpBSpCIUq63rCY1qZZpc
-         VmkSHpIIUspPfxUQmKkwiFPm6vZ1U32gyJKo4Fwv2WYA6MTNiQL11lzHGKTeAxvqDw3F
-         OMtp2Cwu5e1lDJ3b3/o5zCEbY3Pd9svYVfPM/+n/GzOkpxBxkwZiltPqeQDPBhyFLgCd
-         IWpXoiU5jGbRqIjMydjod69aALf+VHc6HjHtRnKO4405m7MisVjTvV9QAbf41coOWCem
-         Sctw==
-X-Forwarded-Encrypted: i=1; AL+hErEPS64QsvOI87MInmY+FQYF8+5nz68AZyNv6TY9RO9YwzPPr74VAys4ZtQAEgZy5/iWbcFuderQI7y270c=@vger.kernel.org
-X-Gm-Message-State: AB4q+uEa3T7y+KpnZQzWp7bMs7a3giyNBo1HA+MLHdIEr/3MB/cLMkC1
-	ERwSiJFnbiG+SDzx1OoSwX7ORw+tpHDvu1+Z0rsjIFQj+01N2uS85vhuQcMSZw==
-X-Gm-Gg: AZFdTZdDIKJb9ktb6BqhzKN6+3Sxp8FU01BLeJKqbyxd/NitYOEShblqYwK2lkarkGu
-	SuIVuBztxp0uoqKRYwLFz2TQOO4IR0Iw9I4NC8GMbVZ9xx0POR20mUSBry2k2cZ3mJDc9Kb4cNw
-	TagBNTS2Epqtr+suGqWZN34Lhp7UIv0OsFGJyJFA6E+LXOnOZFvIZxUvh2I7Aa4ehULgpt5K4F5
-	EWLtKWRgBlxUggv1UAkME/uGIc/JnivCWHaNfmpjKxqyENSBB2aA5fJUcV9+SINVst7fzOI5Hj6
-	Bqwy35y86Ql+xhMDGDTDNkverAJDZIkD/XgZUwkWZwJkyhPux9PfluVjUzNzB8xoOo0Dzw9hnI8
-	S+Y46tEiMWuheayfHOVw83qofvM5n7pISuSTG8f6mHWzImfZrTQASN9gS56wSuvNMD0Vd5c/60X
-	h/S2qFZOMW8/E6SRaCN4Uqp486ac0BfekjbOu3zCOjkJ9vDELHh6QvbkuCMdjNr9L9vGVdMibNR
-	xxQz18IoiWBGVymPKkzNXXE3Xqbiw2YN9EmfF87nzW3NRS/apQNzgJrlYhl/JbXpvidPpISovfC
-	VGwavrgE+lpXCuVFZUPn96fmrw+7zbAospiXV1b1z0lLzA==
-X-Received: by 2002:a17:903:1207:b0:2ef:de2a:3bae with SMTP id d9443c01a7336-2f4a92b7c31mr42443685ad.30.1797235494183;
-        Mon, 14 Dec 2026 00:04:54 -0800 (PST)
-Received: from osman.mioffice.cn ([43.224.245.178])
-        by smtp.gmail.com with ESMTPSA id d9443c01a7336-2f4b3bba964sm34861465ad.75.2026.12.14.00.04.51
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Mon, 14 Dec 2026 00:04:53 -0800 (PST)
-From: Zhan Xusheng <zhanxusheng1024@gmail.com>
-To: linkinjeon@kernel.org,
-	hyc.lee@gmail.com
-Cc: liubaolin12138@163.com,
-	ernest.borowski.git@proton.me,
-	ntfs@lists.linux.dev,
-	linux-kernel@vger.kernel.org,
-	stable@vger.kernel.org,
-	zhanxusheng@xiaomi.com
-Subject: [PATCH v8] ntfs: zero up to a page that a shared mapping makes writable
-Date: Mon, 14 Dec 2026 16:04:49 +0800
-Message-ID: <20261214080449.2666374-1-zhanxusheng1024@gmail.com>
-X-Mailer: git-send-email 2.43.0
+  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
+  t=1797235591; x=1828771591;
+  h=from:to:cc:subject:date:message-id:references:
+   in-reply-to:content-transfer-encoding:mime-version;
+  bh=eT+ORsw56VcsvF8IgZ/R5eHhEjhB8P3AJuHWVFPVy3E=;
+  b=mQ8ziBQW6UQWyxCuKbwaDwfksjbVboQZh/442j0Xyg1UM3kf9aHlJ4Uq
+   D9Ztn/gMeX2xycZyYcBdHa8dwHgH35tqepdrivUIVx0116Zkzm1W6Da8G
+   eyeowJLVeP9izTGGlfzx2DVvr4vaSUcYOFnjNt06gOzmxaVn6e8kZfMiJ
+   1ZjTePQyo+00oICOOsYaJA+aIn1xLoFVzdjWj8m8Anzzd0551xJ5BR1KJ
+   7F5mSIuogD38xvADznTlQshnIg9fOtOTK82libknxGa8eZHCUpz1hbsnr
+   dmb5cFsHa8AD2GebqHTBZxYkAvx5qhsqw2vhf/ep3108DoLPnLNS2HmPL
+   Q==;
+X-CSE-ConnectionGUID: enwXl/f4Q9aAB6KDf+5M3w==
+X-CSE-MsgGUID: wTTsPiCoTiqTcr19WaGfag==
+X-IronPort-AV: E=McAfee;i="6800,10657,11995"; a="6247960"
+X-IronPort-AV: E=Sophos;i="6.29,98,1794902400"; 
+   d="scan'208";a="6247960"
+Received: from orviesa002.jf.intel.com ([10.64.159.142])
+  by orvoesa109.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 14 Dec 2026 00:06:30 -0800
+X-CSE-ConnectionGUID: +OpG9+jTSRKepy7gS41ceg==
+X-CSE-MsgGUID: YZy9rW9LSl2AShYi4WhVkw==
+X-ExtLoop1: 1
+X-IronPort-AV: E=Sophos;i="6.29,98,1794902400"; 
+   d="scan'208";a="16581283"
+Received: from orsmsx902.amr.corp.intel.com ([10.22.229.24])
+  by orviesa002.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 14 Dec 2026 00:06:29 -0800
+Received: from ORSMSX902.amr.corp.intel.com (10.22.229.24) by
+ ORSMSX902.amr.corp.intel.com (10.22.229.24) with Microsoft SMTP Server
+ (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
+ 15.2.2562.58; Mon, 14 Dec 2026 00:06:29 -0800
+Received: from ORSEDG902.ED.cps.intel.com (10.7.248.12) by
+ ORSMSX902.amr.corp.intel.com (10.22.229.24) with Microsoft SMTP Server
+ (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
+ 15.2.2562.58 via Frontend Transport; Mon, 14 Dec 2026 00:06:29 -0800
+Received: from BL0PR03CU003.outbound.protection.outlook.com (52.101.53.8) by
+ edgegateway.intel.com (134.134.137.112) with Microsoft SMTP Server
+ (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
+ 15.2.2562.57; Mon, 14 Dec 2026 00:06:27 -0800
+ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
+ b=nMBpMlFZmf2qkpYt9JZY1VRClyWKm0eehYvcEQC51vNEhB729L88EUoveRR2rVmzhXUSbcpgvjitwUkMHDy2Si3Dq+y2ibonykIPYaNyEGFJcxXO9PwUUxR2LIw74iYexnxlsyG9+drU2PfUvaJ58CVJiknm8HON3c1vwS0QRe6mWCQE1Q3cLAKQD1Mgdf/AIkw6imcY7qey+7l8ey4B12Kd4Rm77jLZvNv0NvhssSDY+i3q98ShUAxcz/OT6PWl4Qo4MSAO3Dp+nJoRbEMV5x9KGDKauUF0nWe//yzYEzIYojKBWhKMaru1NfgXiX9czboKJg81f+Legu+W1VvgAA==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
+ s=arcselector10001;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
+ bh=eT+ORsw56VcsvF8IgZ/R5eHhEjhB8P3AJuHWVFPVy3E=;
+ b=ysaNYTPJi4O2WHSl1BNUCNEgrrTaqg51b9VdAV74O3l6olZOycI+3/4KqNpnRNZp4TUPc3xuexmoL67km9smfMyAC7tq90NnhA8Uot2X4H6iWkC9U1xuLgEYUyorbRYejuzFgPbGHxYyCDmgGfrDLLmi9Vf9YuD1Pd7+ZQzkUSOPhLjosG7dUq5goOhIoyXIAz7N4XDgFh9peHTaOfGmeBYTg5UghC9qJFmbcqb+G+DdGbn9wZqioG3R+7shOLb6PET3i9bLi0gWW0rPNMrBK68eTsM8SNgVe+9MmU73QajFX2pdjWEiV/NWrcyjhOwDzcw6bD/usfKFkd7csJdk9Q==
+ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
+ smtp.mailfrom=intel.com; dmarc=pass action=none header.from=intel.com;
+ dkim=pass header.d=intel.com; arc=none
+Received: from SJ5PPF16CC3A048.namprd11.prod.outlook.com
+ (2603:10b6:a0f:fc02::814) by DM3PPF9C026D2C1.namprd11.prod.outlook.com
+ (2603:10b6:f:fc00::f3e) with Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.709.9; Mon, 14 Dec
+ 2026 08:06:21 +0000
+Received: from SJ5PPF16CC3A048.namprd11.prod.outlook.com
+ ([fe80::a7e1:aafb:6bc1:fc08]) by SJ5PPF16CC3A048.namprd11.prod.outlook.com
+ ([fe80::a7e1:aafb:6bc1:fc08%8]) with mapi id 15.21.0688.013; Mon, 14 Dec 2026
+ 08:06:21 +0000
+From: "Usyskin, Alexander" <alexander.usyskin@intel.com>
+To: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
+CC: Arnd Bergmann <arnd@arndb.de>, "linux-kernel@vger.kernel.org"
+	<linux-kernel@vger.kernel.org>, "Adin, Menachem" <menachem.adin@intel.com>,
+	Andrzej Kacprowski <andrzej.kacprowski@linux.intel.com>, Karol Wachowski
+	<karol.wachowski@linux.intel.com>, Reuven Abliyev <reuvenab@gmail.com>
+Subject: RE: [PATCH char-misc-next v4 0/4] issei: runtime power management,
+ dma and in-kernel interface
+Thread-Topic: [PATCH char-misc-next v4 0/4] issei: runtime power management,
+ dma and in-kernel interface
+Thread-Index: AQHdgnuEMmeM3h72X0ujCpqCjn1UIrdbBopAgAAERoCAATQJgA==
+Date: Mon, 14 Dec 2026 08:06:21 +0000
+Message-ID: <SJ5PPF16CC3A048AD3113731BE2D6ACCC99ED502@SJ5PPF16CC3A048.namprd11.prod.outlook.com>
+References: <20261202-issei_pm_and_itf-v4-0-70cc0f4613f5@intel.com>
+ <IA3PR11MB906210B4D1EEECAB42E50E34ED512@IA3PR11MB9062.namprd11.prod.outlook.com>
+ <2026121359-steadying-hush-0a38@gregkh>
+In-Reply-To: <2026121359-steadying-hush-0a38@gregkh>
+Accept-Language: en-US
+Content-Language: en-US
+X-MS-Has-Attach:
+X-MS-TNEF-Correlator:
+authentication-results: mx.microsoft.com 1; dkim=none (message not signed)
+ header.d=none;dmarc=none action=none header.from=intel.com;
+x-ms-publictraffictype: Email
+x-ms-traffictypediagnostic: SJ5PPF16CC3A048:EE_|DM3PPF9C026D2C1:EE_
+x-ms-office365-filtering-correlation-id: 1aa19ee9-dbd9-49e3-4725-08df59b923e4
+x-ms-exchange-senderadcheck: 1
+x-ms-exchange-antispam-relay: 0
+x-microsoft-antispam: BCL:0;ARA:13230040|366016|23010399003|1800799024|376014|18002099003|38070700021|22082099003|10067099003|261021135927099003|261026121527099003|261009223027099003|56012099006|11063799006|4143699003;
+x-microsoft-antispam-message-info: PSiPnEs7EH+/2KPt41QpWyGmpLXVOeWYyHeXpasu3IdQoNgkcv8Khl3UiMN8X+sH8HYo0Bqq0lEP40ioJQexPTa6XkOQWrqDfX8GLU0fWGZK//WkYrx2HEziEEq+F9OX7M7f3CurOcNlGogNKExjpQzc3cpHQScbOSiXr+HjL4SkdVmASV3jiizDwzbsde24im/9uTAtl1v+QoWwenbnMUB1rZpHkQaTziGMxGckWLF04O6UX54gM1FtIJJnwnPSXEraycQ0Vh9jHftG4vfSWyOpNuLRsj6oKA81TeX8KaqGo9K1uEYp+E+Y/wDmsImGggEJLv0XsUJ4uyXo4SPc+2E7QQl1jGtaeq83v0qTxfGFbRWJn9973Hn0ATS34iRYPxRhyq7stJqNNxjtyCa18xKZETplZO6uXHWAFdVz9WGJCqbBKg+RSM6vdGjPQtWS5FZVb1yg6inV8CoNOpDM82as/Gy295zOyNOkhrD3QK5UKZoyOIzxy+1EC3B8oqqA8rGA4nhN1/Fkz2nQ8eg79YP+Qu1haj5HcLyNK2nHvUdOb3QnSCRM2qlXaupPL0l4BM2Np4kJncdE+4N2Km5D4KEDG31jmfG7INs7pr7eR0POGAXuYJv3uHAgoOOeiqLk3sp38nYgDGLS7DjJrKu0hLuAN5qvg161p1kaPFyV51k=
+x-forefront-antispam-report: CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:SJ5PPF16CC3A048.namprd11.prod.outlook.com;PTR:;CAT:NONE;SFS:(13230040)(366016)(23010399003)(1800799024)(376014)(18002099003)(38070700021)(22082099003)(10067099003)(261021135927099003)(261026121527099003)(261009223027099003)(56012099006)(11063799006)(4143699003);DIR:OUT;SFP:1101;
+x-ms-exchange-antispam-messagedata-chunkcount: 1
+x-ms-exchange-antispam-messagedata-0: =?utf-8?B?bXJnQ3hyWVJkSGdvRlF0YnNaQmtEMDdVUTdBa1dsNjdsWlFtV3lSNkl3c0d0?=
+ =?utf-8?B?dG42THNwY0o0YlNMSDF0QTFoWE1TYUVOUXFSdERUK29NMTdFbVQ1M0xaSXd3?=
+ =?utf-8?B?Z0dmRVZUQVMzbjRYYkRLdlVKWTlPVHI1cjRUVXpQblFteGMwT1ZHZ2dTSjcw?=
+ =?utf-8?B?MytGaklhRE9ES0h5MEliMkdnemJLZmJBNER0amZWM2t1bGpaVllyMHp6V2h2?=
+ =?utf-8?B?WStjVHd4QkVnSFNqcHpBaVdxSXlZOGcrcE9pV0xMT2E5ZUh3NkxHOVFVN09I?=
+ =?utf-8?B?L2FXNW1sTmlrVWR2YWRtSjd5amdrd3FuNk43ZENmT0hwT0tpUk9wb1BlRXV0?=
+ =?utf-8?B?cWtNU0ptbXlTSTZRUFc4R3NYMS94WVppNG1BU21PRWdlaXppeFFQYVZTSjNG?=
+ =?utf-8?B?azZJWnJ1YWxJKzZRVlFGejh6M3FORW85azdzbm1QdkwzQ2lzd0F3bFhaSG0x?=
+ =?utf-8?B?YWFmZnRXeko0SUptcnVpdUswZkJvdWNENHVGdmFaSWZYWlU3VTN2S25hYkhB?=
+ =?utf-8?B?VlBpZGFUbXlyNlI3dkpEY0ZUY2huWFI1Uk9jaTZIdXVuTmcwR05XNVNvTUpt?=
+ =?utf-8?B?SnNQcmQ1N3lGdHVvMCtQREdPNFloazB0dlNkblc3U3FJSlpuR2xiWUpaa0lk?=
+ =?utf-8?B?ZlFLNlB3ZVJDNGZydmhYbmxwV2Vhdys5bXJIUlh4Z1B3NDIvVFI3T1ZWWnlG?=
+ =?utf-8?B?UEU4aTlDdU5QdmxFZmNvME1rSFZvKzhNYVM0K2w5ck5OY29vUENnbElDTjA3?=
+ =?utf-8?B?M1A4Z1FYNkVJVFJVbFJ4ckRyWkVjTGkwL2t5YXk5UTEzOEJFT1dyZ0pBNXZK?=
+ =?utf-8?B?MXVFUnBGSG1hQWlmaDhBdFVVcDNPcW41NXk5NVMwQ09VYTBDOHNRVTJaeWxj?=
+ =?utf-8?B?MWtiTG1qSWhnVHBFaVZFbWN5MERVL1ZpeFRQT2NhWmZZRmljcFJEZ2lFRFN4?=
+ =?utf-8?B?WDlseUVhU2Y1cTF0TkpEc1pRZmJ3allTL2l2QVcyWlVYd2poazZ2SWtjbHNJ?=
+ =?utf-8?B?dkl6Y1cvTnBNZ2hPMEhIOUk1RHZTU2Q1UUhoOWN0OXNodU1nWTdqWWxoSito?=
+ =?utf-8?B?cEw5SGNmT2tFWGwzS2s1S0p4cG41NWF1dXJFRE9rbDJqMG5ZMk9NRTZrUWJ3?=
+ =?utf-8?B?UXJBZU5XL3VlVlh3VHRoWXQwS29lRXIxYmYvMEttRGRmS3J5WHhoUWpZU3ky?=
+ =?utf-8?B?cnBKekNLa0dSR0NvWFgrKzhxaUFVNnZXdEROaXhieGtTRW9OVDA4eGRCMlNQ?=
+ =?utf-8?B?WHNzSER2VzNCM0plQzc1RjJxdGdWNk9FZ3JFQ2JUck1kMXFYcEVKU1htZnln?=
+ =?utf-8?B?Z3B1VEw0Q0duNDVXQmh2bzVwYXUzOWJYYWIrUGRQY0o0Y1pGYXM5aTFuZmxh?=
+ =?utf-8?B?NklaY3pBS3hDMnYvTHpGeGQvdGRIZlhGb29VTnRuS3V6S3B6azQ3a3FLNWIx?=
+ =?utf-8?B?K2NBTEozUVB1c1Z5ZFJlK0lIbThNU0NrVTIzZHAxb1N2OHAxdmVKSXcvdzRR?=
+ =?utf-8?B?S2c2cHVsRmhzUWJFdTJWeTAyaVNIMGliYnBiM2h2T1dEa0xwdTVlRm1STG1S?=
+ =?utf-8?B?Z2pzaVlyZkhwc1JBWXZ0QTlqT0l5c05yZW8rQ3k3aG9XUzVhOHpsMlppTTY2?=
+ =?utf-8?B?aXlKQnhOMVMwdGxPV2kxbmRIdExhOCtoK0EzZUhueUFDc2RkZXdmbkZyVUQ4?=
+ =?utf-8?B?bjBiUVB1UjdKNHgwclhrWVhDaTN2cjZTdnRncVpVRHNaaElnb2xoRERsNnRP?=
+ =?utf-8?B?KzFnOGtMSVhQaTJTanFYNk5KRzRqbUtBMEdXSWVHRmZRcVQ5MG54MmtTYXdH?=
+ =?utf-8?B?QWE4R2ZiQXlQUkZzcUlNaG5tRXAzOG9FKzAxenM1UzBRNVpsMjB5UUpEYU84?=
+ =?utf-8?B?NVlqbjRwa3REVkRZaVp4WDhuK1lpK1V5ODQ2bGI0VDZjVUE1TElPTEFRemtQ?=
+ =?utf-8?B?T0dBOW1ZNFpORzVXZHVHbTBGbDAvOXhadDBvcEhaNjJhd0h5Q0FwMVBNTUFL?=
+ =?utf-8?B?WW9ON3BxYUJLVzl4N1U0eGxHMzRhaWtZS01RMk1IVk1TQTRuRFo5Zmplcng0?=
+ =?utf-8?B?RVBTNVFsUWxmN3MwOWd0WTBmeDIxNzJUcCtiYW9iNE90Qk5XVCtJSFFWRDJC?=
+ =?utf-8?B?c3hQSVBPMVZNQXpTTkliT0U0SVgxcG53aTNLRkxjODhLejJTWmZ4OUdDMkhP?=
+ =?utf-8?B?eXJKOTV5U3dScDNhbHk0ejFjS3E1M3pvWEZVTlJPRmlYdjlGOURsdjJqNlZa?=
+ =?utf-8?B?S1JlSHFmM3JLY0ZFNmgwZ3pFQmdFSFBjUkpRVTl6RDJSVDRqbzZqeFEzU0Ex?=
+ =?utf-8?B?TDRNRGZNemJQRjI5R3ZBWk1LS0MyL29TNmpLNEN6QnBTajV5bzJsZz09?=
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: base64
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -99,292 +190,33 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+X-Exchange-RoutingPolicyChecked: gdQTRYNNysUxQwDGN18N/SH9vc8dfQs7DWT5kxXrKTTCSFs49e6XvhJUwcHAt0yCWFu3Kv0LR0sUy+91N3uiWpV1ZKyDS9EOy0T4MySxA5WHX1YKNX8Bq9/oUpEO8upyf/DtI3uJ384fF3ktD6w00wWklCNLZwHsVhy22JM6Y7IgXWLA83R/+V4gbPZ2mQGGj/OOgsm/a113nI0wI/MiWc1tBWzcDXCmf+2eSKbMgsqdzhkH/6oB2AdFX9AKTkzjIJkja8v8IKEpvx5nd6nq2wtk67XRWTcJO2RKU8esx6Mqq3coPAuGDYV0xila3hSaQEotjSVHo7el7ypY2oX9ig==
+X-MS-Exchange-CrossTenant-AuthAs: Internal
+X-MS-Exchange-CrossTenant-AuthSource: SJ5PPF16CC3A048.namprd11.prod.outlook.com
+X-MS-Exchange-CrossTenant-Network-Message-Id: 1aa19ee9-dbd9-49e3-4725-08df59b923e4
+X-MS-Exchange-CrossTenant-originalarrivaltime: 14 Dec 2026 08:06:21.5537
+ (UTC)
+X-MS-Exchange-CrossTenant-fromentityheader: Hosted
+X-MS-Exchange-CrossTenant-id: 46c98d88-e344-4ed4-8496-4ed7712e255d
+X-MS-Exchange-CrossTenant-mailboxtype: HOSTED
+X-MS-Exchange-CrossTenant-userprincipalname: Dg9LhRyxi7/2wQ9Y/GfOmLfj5AEw4KCFUGRJXyq5Dr05i3uaqBcn4tdqOn232m9RtzTitDRHaz/IHGzFbYokvoA+voN6nuMImrWvdGiOvIU=
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: DM3PPF9C026D2C1
+X-OriginatorOrg: intel.com
 
-From: Zhan Xusheng <zhanxusheng@xiaomi.com>
-
-A write fault on a page of a shared mapping moves the initialized size
-to the end of that page.  If the page starts past the initialized size,
-nothing zeroes the range in between.  With clusters larger than a page,
-the allocated tail of the old last cluster then reads back whatever the
-disk held.
-
-For example, with 64K clusters, write 4K to a new file, map it 4M
-MAP_SHARED, grow it to 4M with ftruncate() and store 8 bytes at 2M.
-After msync() and a remount, [4K, 64K) holds old disk contents.
-
-Zero the gap with ntfs_extend_initialized_size() before the fault, as a
-write does.  The fault does not hold i_rwsem, so an O_DIRECT read could
-read the gap from disk once the initialized size covers it.  Write the
-zeroes back first, and check the writeback error sequence taken before
-the zeroing, since a direct read that writes them back and fails clears
-AS_EIO.  mmap() of a shared writable range extends the initialized size
-without i_rwsem too, so do the same there.
-
-A truncate can lower the file size, and the rollback of a failed write
-the initialized size, after the fault looked at them, so check both
-under the invalidate lock.
-
-Fixes: b041ca562526 ("ntfs: update iomap and address space operations")
-Cc: stable@vger.kernel.org
-Signed-off-by: Zhan Xusheng <zhanxusheng@xiaomi.com>
----
-v8:
-- Wait for the write-back of the zeroes with filemap_fdatawait_range(),
-  which clears AS_EIO and AS_ENOSPC, and take the error from the error
-  sequence (Baolin).  v7 kept those bits, so after a failed write-back
-  the next O_DIRECT read or hole punch of the file failed once with
-  -EIO.  With v8 neither does, and an fd opened before the failure
-  still gets -EIO from its next fsync().
-- Advance the error sequence also when filemap_fdatawrite_range()
-  fails (Sashiko).  v7 skipped it then, so the next fault reported the
-  same error again.
-- Check the initialized size under the invalidate lock and check it
-  again after extending it (Sashiko).  The rollback of a failed write
-  can lower it between an unlocked check and iomap_page_mkwrite(),
-  which then moved it over the dropped range.  If it was lowered again
-  after the extension, return VM_FAULT_NOPAGE so the fault is retried
-  instead of looping.  I have no reproducer for the race; forcing that
-  retry after every extension gives the same test results below.
-- Skip compressed files in the fault, as the write path does, and have
-  ntfs_extend_initialized_size() skip an attribute that a truncate made
-  resident after the unlocked check.
-- Clearing AS_EIO here can hide it from a concurrent
-  filemap_write_and_wait_range() caller, as fsync() can.  fsync() on
-  an fd opened before the failure still reports it through wb_err.
-- Not changed, as answered on v6: the 32-bit torn read, and the
-  write-back under mmap_lock in mmap().
-
-v7: https://lore.kernel.org/all/20261212090157.2034968-1-zhanxusheng1024@gmail.com/
-v6: https://lore.kernel.org/all/20261211072853.1659836-1-zhanxusheng1024@gmail.com/
-v5: https://lore.kernel.org/all/20261208034021.349671-1-zhanxusheng1024@gmail.com/
-v4: https://lore.kernel.org/all/20261205092448.3416486-1-zhanxusheng1024@gmail.com/
-v3: https://lore.kernel.org/all/20261204035543.2835520-1-zhanxusheng1024@gmail.com/
-v2: https://lore.kernel.org/all/20261201125126.1651071-1-zhanxusheng1024@gmail.com/
-v1: https://lore.kernel.org/all/20261130030220.1100209-1-zhanxusheng1024@gmail.com/
-
-Tested in a VM on ntfs-next b327e561ac1e with the free space filled
-with a pattern first.  With 64K clusters, 0 old bytes for the example,
-for a direct read racing the store or mmap(), and for Baolin's failed
-write-back, where the store gets SIGBUS.  After that failure, with I/O
-working again, in six orders: a direct read, a hole punch, fsync() on
-a new fd and a second store succeed, fsync() on an older fd fails once.
-The truncate race leaves 65536, and 200 gapped writes do no write I/O.
-mmap, fsx, insert and collapse range, aio, partial O_DIRECT and the
-short write cases match the base.  No lockdep or KASAN reports.
-
- fs/ntfs/file.c  | 41 +++++++++++++++++++++++++++++++---
- fs/ntfs/inode.c | 59 +++++++++++++++++++++++++++++++++++++++++++------
- fs/ntfs/inode.h |  4 ++--
- 3 files changed, 92 insertions(+), 12 deletions(-)
-
-diff --git a/fs/ntfs/file.c b/fs/ntfs/file.c
-index 5a041108cecf8..599d2cd30ce13 100644
---- a/fs/ntfs/file.c
-+++ b/fs/ntfs/file.c
-@@ -1164,13 +1164,13 @@ ssize_t ntfs_file_write_iter(struct kiocb *iocb, struct iov_iter *from)
- 		ret = ntfs_expand_for_write(ni, end);
- 		if (!ret && NInoNonResident(ni) && !NInoCompressed(ni) &&
- 		    end > old_init_size)
--			ret = __ntfs_extend_initialized_size(vi, pos, end);
-+			ret = __ntfs_extend_initialized_size(vi, pos, end, false);
- 		filemap_invalidate_unlock(vi->i_mapping);
- 		if (ret < 0)
- 			goto out;
- 	} else if (NInoNonResident(ni) && !NInoCompressed(ni) &&
- 		   end > old_init_size) {
--		ret = ntfs_extend_initialized_size(vi, pos, end);
-+		ret = ntfs_extend_initialized_size(vi, pos, end, false);
- 		if (ret < 0)
- 			goto out;
- 	}
-@@ -1211,6 +1211,9 @@ static vm_fault_t ntfs_filemap_page_mkwrite(struct vm_fault *vmf)
- 	struct inode *inode = file_inode(vmf->vma->vm_file);
- 	struct address_space *mapping = inode->i_mapping;
- 	bool stream = ntfs_inode_is_named_stream(NTFS_I(inode));
-+	loff_t pos, init_size;
-+	unsigned long flags;
-+	bool extended = false;
- 	int err;
- 	vm_fault_t ret;
- 
-@@ -1229,11 +1232,43 @@ static vm_fault_t ntfs_filemap_page_mkwrite(struct vm_fault *vmf)
- 		file_update_time(vmf->vma->vm_file);
- 	}
- 
-+	pos = (loff_t)vmf->pgoff << PAGE_SHIFT;
-+retry:
- 	/*
- 	 * Serialize against truncate/fallocate which hold the lock
- 	 * exclusively while invalidating pagecache and changing extents.
- 	 */
- 	filemap_invalidate_lock_shared(mapping);
-+
-+	/*
-+	 * Making the page writable moves the initialized size up to its end.
-+	 * If the page starts past the initialized size, zero what lies between
-+	 * first, as a write there would, or the tail of the last initialized
-+	 * cluster becomes readable with whatever the disk held.  Check under
-+	 * the lock: the rollback of a failed write can lower the initialized
-+	 * size.  Past the end of the file, iomap_page_mkwrite() fails the
-+	 * fault.
-+	 */
-+	read_lock_irqsave(&NTFS_I(inode)->size_lock, flags);
-+	init_size = NTFS_I(inode)->initialized_size;
-+	read_unlock_irqrestore(&NTFS_I(inode)->size_lock, flags);
-+	if (NInoNonResident(NTFS_I(inode)) && !NInoCompressed(NTFS_I(inode)) &&
-+	    pos > init_size && pos <= i_size_read(inode)) {
-+		filemap_invalidate_unlock_shared(mapping);
-+		/* lowered again meanwhile: let the fault be retried */
-+		if (extended) {
-+			sb_end_pagefault(inode->i_sb);
-+			return VM_FAULT_NOPAGE;
-+		}
-+		err = -EIO;
-+		if (!NVolShutdown(NTFS_I(inode)->vol))
-+			err = ntfs_extend_initialized_size(inode, pos, pos, true);
-+		if (err)
-+			goto out_error;
-+		extended = true;
-+		goto retry;
-+	}
-+
- 	ret = iomap_page_mkwrite(vmf, ntfs_page_mkwrite_iomap_next, NULL);
- 	filemap_invalidate_unlock_shared(mapping);
- 	sb_end_pagefault(inode->i_sb);
-@@ -1271,7 +1306,7 @@ int ntfs_file_mmap_prepare(struct vm_area_desc *desc)
- 			   from + desc->end - desc->start);
- 
- 		if (NTFS_I(inode)->initialized_size < to) {
--			err = ntfs_extend_initialized_size(inode, to, to);
-+			err = ntfs_extend_initialized_size(inode, to, to, true);
- 			if (err)
- 				return err;
- 		}
-diff --git a/fs/ntfs/inode.c b/fs/ntfs/inode.c
-index 9ce6d028ebe06..eb3e2e6d7b968 100644
---- a/fs/ntfs/inode.c
-+++ b/fs/ntfs/inode.c
-@@ -2608,7 +2608,7 @@ int ntfs_show_options(struct seq_file *sf, struct dentry *root)
-  * The caller must hold @vi's mapping invalidate lock.
-  */
- int __ntfs_extend_initialized_size(struct inode *vi, const loff_t offset,
--				   const loff_t new_size)
-+				   const loff_t new_size, bool flush)
- {
- 	struct ntfs_inode *ni = NTFS_I(vi);
- 	struct ntfs_inode *mrec_ni = ntfs_base_inode(ni);
-@@ -2633,20 +2633,58 @@ int __ntfs_extend_initialized_size(struct inode *vi, const loff_t offset,
- 		goto out;
- 
- 	if (!NInoCompressed(ni)) {
-+		/*
-+		 * Another flush of the range, such as a direct read, can
-+		 * clear AS_EIO before this one checks it, so check against
-+		 * the error sequence.
-+		 */
-+		errseq_t since = filemap_sample_wb_err(vi->i_mapping);
-+		bool did_zero = false;
-+
- 		/*
- 		 * Zeroing skips holes, so discard cached uninitialized bytes
- 		 * before making them visible to writes or shared mappings.
-+		 * A fault or mmap() makes nothing past @new_size visible, and
-+		 * the page of the fault holds zeroes, so keep it.
- 		 */
--		clear_size = max_t(loff_t, i_size_read(vi), new_size);
-+		clear_size = flush ? new_size :
-+			     max_t(loff_t, i_size_read(vi), new_size);
- 		truncate_pagecache_range(vi, old_init_size, clear_size - 1);
- 
- 		if (old_init_size < offset) {
- 			err = iomap_zero_range(vi, old_init_size,
- 					       offset - old_init_size,
--					       NULL, ntfs_seek_iomap_next,
-+					       &did_zero, ntfs_seek_iomap_next,
- 					       &ntfs_iomap_folio_ops, NULL);
- 			if (err)
- 				goto out;
-+			/*
-+			 * A direct read that is not excluded by i_rwsem and has
-+			 * already flushed the page cache would read the gap from
-+			 * disk once the initialized size covers it.
-+			 */
-+			if (flush && did_zero) {
-+				int err2;
-+
-+				err = filemap_fdatawrite_range(vi->i_mapping,
-+							       old_init_size,
-+							       offset - 1);
-+				/*
-+				 * Report the error through the error sequence,
-+				 * which also catches an earlier one that nobody
-+				 * has seen yet, and mark it seen.  Clear AS_EIO
-+				 * and AS_ENOSPC as well, as fsync() does, or the
-+				 * next flush of the file fails on them again.
-+				 */
-+				filemap_fdatawait_range(vi->i_mapping,
-+							old_init_size, offset - 1);
-+				err2 = errseq_check_and_advance(&vi->i_mapping->wb_err,
-+								&since);
-+				if (!err)
-+					err = err2;
-+				if (err)
-+					goto out;
-+			}
- 		}
- 	}
- 
-@@ -2658,12 +2696,19 @@ int __ntfs_extend_initialized_size(struct inode *vi, const loff_t offset,
- }
- 
- int ntfs_extend_initialized_size(struct inode *vi, const loff_t offset,
--				 const loff_t new_size)
-+				 const loff_t new_size, bool flush)
- {
--	int err;
-+	int err = 0;
- 
- 	filemap_invalidate_lock(vi->i_mapping);
--	err = __ntfs_extend_initialized_size(vi, offset, new_size);
-+	/*
-+	 * A page fault or mmap() looks at the file without the lock, so a
-+	 * truncate may have shrunk it since, or made it resident: don't
-+	 * initialize past the end or a resident attribute.
-+	 */
-+	if (NInoNonResident(NTFS_I(vi)) && new_size <= i_size_read(vi))
-+		err = __ntfs_extend_initialized_size(vi, offset, new_size,
-+						     flush);
- 	filemap_invalidate_unlock(vi->i_mapping);
- 	return err;
- }
-@@ -4189,7 +4234,7 @@ s64 ntfs_inode_attr_pwrite(struct inode *vi, s64 pos, s64 count, u8 *buf, bool s
- 		 * invalidate lock.
- 		 */
- 		ret = __ntfs_extend_initialized_size(vi, pos + count,
--				pos + count);
-+				pos + count, false);
- 		modified |= ni->initialized_size != old_init_size;
- 		if (!ret)
- 			ret = ntfs_attr_fallocate(ni, pos, count, true);
-diff --git a/fs/ntfs/inode.h b/fs/ntfs/inode.h
-index f8bb90376846d..8930a0f3fb10d 100644
---- a/fs/ntfs/inode.h
-+++ b/fs/ntfs/inode.h
-@@ -381,9 +381,9 @@ static inline void ntfs_commit_inode(struct inode *vi)
- 
- int ntfs_inode_sync_filename(struct ntfs_inode *ni);
- int __ntfs_extend_initialized_size(struct inode *vi, const loff_t offset,
--				   const loff_t new_size);
-+				   const loff_t new_size, bool flush);
- int ntfs_extend_initialized_size(struct inode *vi, const loff_t offset,
--		const loff_t new_size);
-+				 const loff_t new_size, bool flush);
- void ntfs_set_vfs_operations(struct inode *inode, mode_t mode, dev_t dev);
- struct folio *ntfs_get_locked_folio(struct address_space *mapping,
- 		pgoff_t index, pgoff_t end_index, struct file_ra_state *ra);
-
-base-commit: b327e561ac1e6a63d6a718ea05534089d68a1534
--- 
-2.43.0
-
+PiBTdWJqZWN0OiBSZTogW1BBVENIIGNoYXItbWlzYy1uZXh0IHY0IDAvNF0gaXNzZWk6IHJ1bnRp
+bWUgcG93ZXINCj4gbWFuYWdlbWVudCwgZG1hIGFuZCBpbi1rZXJuZWwgaW50ZXJmYWNlDQo+IA0K
+PiBPbiBTdW4sIERlYyAxMywgMjAyNiBhdCAwMTozMDoxMlBNICswMDAwLCBVc3lza2luLCBBbGV4
+YW5kZXIgd3JvdGU6DQo+ID4gPiBTdWJqZWN0OiBbUEFUQ0ggY2hhci1taXNjLW5leHQgdjQgMC80
+XSBpc3NlaTogcnVudGltZSBwb3dlciBtYW5hZ2VtZW50LA0KPiA+ID4gZG1hIGFuZCBpbi1rZXJu
+ZWwgaW50ZXJmYWNlDQo+ID4gPg0KPiA+ID4gUGFjayBvZiBhZGRpdGlvbnMgZm9yIGlzc2VpIGRy
+aXZlcjoNCj4gPiA+DQo+ID4gPiAxLiBTdXBwb3J0IGZvciBydW50aW1lIHBvd2VyIG1hbmFnZW1l
+bnQNCj4gPiA+IDIuIFN1cHBvcnQgZm9yIHBlci1jbGllbnQgRE1BIGJ1ZmZlciBhbGxvY2F0aW9u
+DQo+ID4gPiAzLiBJbi1rZXJuZWwgaW50ZXJmYWNlIHRoYXQgYWxsb3dzIGtlcm5lbCBkcml2ZXJz
+IHRvIGNvbW11bmljYXRlIGRpcmVjdGx5DQo+ID4gPiAgICB3aXRoIGlzc2VpLg0KPiA+ID4gNC4g
+Rml4IGZvciBwb3dlciBkb3duIGZsb3cNCj4gPiA+DQo+ID4NCj4gPiBIaSBHcmVnLA0KPiA+IGlz
+IHRoaXMgc2VyaWVzIGluIHRoZSBxdWV1ZSBmb3IgY2hhci1taXNjLW5leHQsIG9yIGl0IG5lZWQg
+c29tZSBhZGRpdGlvbiByZXZpZXcNCj4gZnJvbSBBcm5kPw0KPiA+IEkgdGhpbmsgSSd2ZSBmaXhl
+ZCBhbGwgQXJuZCdzIGNvbmNlcm5zIGluIFYyLg0KPiANCj4gRGlkIHlvdSBzZWUgdGhlc2UgcmV2
+aWV3IGNvbW1lbnRzOg0KPiAJaHR0cHM6Ly9zYXNoaWtvLmRldi8jL3BhdGNoc2V0LzIwMjYxMjAy
+LWlzc2VpX3BtX2FuZF9pdGYtdjQtMC0NCj4gNzBjYzBmNDYxM2Y1QGludGVsLmNvbQ0KDQpNaXNz
+ZWQgbXkgaW5ib3ggc29tZWhvdywgd2lsbCByZXZpZXcgYW5kIGZpeCwgdGhhbmtzISEhDQo=
