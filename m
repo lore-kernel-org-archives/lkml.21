@@ -1,91 +1,45 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.208.178
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797278464;
-	b=aPljqXV8w2yk+3vIxlmriK3FIOveGOWB1Ga7d8tDoWMqgRyKJFUULf431u8CA6J1sY0Z
-	 iK47fggsXv72XFOzyuQoZ9BCt7BI39gjYV6KmJPQwRFBSKZl7fMiWNzUSXAGBYDonjKu9
-	 RfRRFqYEmDxn8321x/pxGdi8i4YA/bZa9tQOPHTU4ZOSRdHJf5ibVcPToMyQHh8kUFwNV
-	 oYSKmAuReRkOnEfYEZZb5VPik9laD49NGNGQT3j9zKv99dXWzBCqXUio74Xf/YdAjJTiK
-	 nxK+EqDqIZWvDcydzIcvk2neKWFSrkvMz+qDDjflwtxn87rHz1aI5RV+Vnb/q/A1bWg==
+	t=1797278500;
+	b=hE1pNJyxe8BdavDeE5lXsv3lggi1OPEer/jodg2lvXQ43XGARX1peRP8fo5Ki77O4B08
+	 WYwpItpl6Ez/XE/ikGOEmharE9NQm7BGNWCz02CO01vml37paVHT9d7fmDj8155m34WQt
+	 awJfB4lW9P+SwSOwTtclVuEJHoYdOypnRKuJcM+9GCBL2wALaEj7TdaAhaA0Vz1Ox00Gb
+	 oYP3wZtmt7ncgFNm2o7twJ9Xm42XUhvA52RGakJm3giIWUSi3KtUPyVkFPc2va9fvQCkI
+	 IL7WqMNmtoTSyOUgk4uF3VKg3UGCe0hwb7KFWMWzNn2YvH2HjS4CbErDTEsRmPN8vBg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797278464;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Message-ID:From:Date:Subject:To:CC:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=6HgcbXBkGT59+sondB7c22nCucRhlXTqgP1BXz6STx0=;
-	b=KAAQIoQGDB32lwTze5xlaMdp4b41yfU9jJggJ7VSEALcIYzurenHvTtUr66hWoh7clQP
-	 Syj0OFK5jEmsZ/WrCrZOlwYEtSrJE5NeJ/MpLZ/38/8g4nab3QD03TgcDXLA+eShbTtlX
-	 yZ4AsnIx/3+GmdX+AV0DbXw35cRQAk46PyeRxyPtmlUG5LFvabOdn1AO8E0i5eFkjae+H
-	 2oY3vASr22v2QL7Sqh1T2gspLVWfElnsnI7UJs3wRBfNTYdW8Nc7t8NDPpvA90kuW/3V4
-	 B7Qs6zTWDH339El8jD8tNiWhYFLmI8IECYQDQIBtS+VXAb6+NQslJ2AGFSnrzmbLsXA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797278500;
+	h=Received:DKIM-Signature:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding:Subject:From:To:Cc:In-Reply-To:References:
+	 Date:Message-Id:X-Mailer:X-Developer-Signature:X-Developer-Key;
+	bh=BxSG2jO1YcuX2Z6nchPrsx0ahZvUJCo3vZ9L+1/xe5Q=;
+	b=IeX5LqHhddmp9wegJV6a5bURj8VtsWB8nlaoqVp4Nl6vZFE7LM0NOF2gFLlktFxSTVOd
+	 ksc0OWEIUCT9fYAt4ffvw+ljFFrsLZiilMsa9Ns2Fz82XHJ33W3zqUWh/vs1wAwPN9rfb
+	 SOsngZRRt1VaH6shdI6gTVVujZ6sXMfs6S+D3lHwcAWiMWMwDmAQCeNeSeV7Lr1utsjwj
+	 66sEt6JHGVaJqbFlmKkJjLQIZZJ5HNOu0CyOlNzTE+8RfNMPUMxwLwujHV7NQ72krSH92
+	 GqTpV6axkLPEesgg2FX7bILWKmY16fE7KbCjTN5192fIFRiiS7Nlq8O6EyZChkHjH9A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=yBPNzWQi;
-	arc=none smtp.remote-ip=209.85.208.178
-Received: from mail-lj1-f178.google.com (mail-lj1-f178.google.com [209.85.208.178])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=nZAtzG0H;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9512E606A31F
-	for <linux-kernel@vger.kernel.org>; Mon, 14 Dec 2026 20:01:03 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9512E606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1747E606A31D;
+	Mon, 14 Dec 2026 20:01:39 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=yBPNzWQi
-Received: by mail-lj1-f178.google.com with SMTP id 38308e7fff4ca-3b4f6cc712fso395731fa.0
-        for <linux-kernel@vger.kernel.org>; Mon, 14 Dec 2026 12:01:03 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797278462; x=1797883262; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:mime-version:cc:to:subject
-         :date:from:message-id:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=6HgcbXBkGT59+sondB7c22nCucRhlXTqgP1BXz6STx0=;
-        b=yBPNzWQihwAcTZNh5iYDQwxI105ZyMkxs2ATCUxlyFNdDPaWvVDnPOo9Mkat4qQfnE
-         OwBdn/6CrqUTPQRifDLlSjRMzJ9ucdev7OlF9spxKrJWoKub22URhGPykNKL6a30SN6W
-         ul6VzyIiYs3IBrrSuB8OHR6ztGRZTHyUHzri4bxldn0svyR6W0tzxpO2TICiBYzkmi6G
-         fA1a432WooYevwlsW60+u6V+jN9peF5LRbunJ83i6KfH510ODrpL/vA5G/oXsueKqGYT
-         b2zpYhFXrGc50i/uPBogymZXKVF/Isn8YHjumN9NKmqRJdxChXuI793/QySDwmjqJqKy
-         ulIw==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797278462; x=1797883262;
-        h=content-transfer-encoding:content-type:mime-version:cc:to:subject
-         :date:from:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=6HgcbXBkGT59+sondB7c22nCucRhlXTqgP1BXz6STx0=;
-        b=anViHrmFR42I5NURO1m9uzknB/W2nvR/zdztd7AsV595CKxBPVU14+ksDX3r3YyYBi
-         66jvMPXlyxnmmWJQNF1doQgvlIy7C1lra/U1Yhob4BCHW7vmOEitAoLNxXMjRljfq7a4
-         h+NtUo2QWhW29zZTRMUKfuIVNQUqFZy8UkPNB5a0If0GHonRKojzh/Ag38kodQAAgJlv
-         loo/ZWvhcWdhDC5Pj1fxk3BoWM1Bw78BU2hRifrcryl469styDSc5559r49uAVapNlHQ
-         l1WJ18mS1Oa1+o//51owDTCVE0hPV0svXjQIbiiXh/V2Q0OZC0H13IzTxSjru9LpTO+g
-         BOyg==
-X-Forwarded-Encrypted: i=1; AL+hErEg9n9DsveNpIwBVWUgYtofvPVrggAqQHV4Mn7WMEkqty5Qm0fwjuo4ftForVvdyHhandQfNsAKh7QMbMQ=@vger.kernel.org
-X-Gm-Message-State: AB4q+uEc9A5+MvRnlPvGpxmMTNazbISSQwxR/lwQzuThaamcfbr55Ejk
-	cpO7AzYQSkBW5zKjR6JsRyGjln4ks6fh2LIpDux/C4lgamQHM+DEVmWu
-X-Gm-Gg: AZFdTZdlWpQUaIg3Y1d1fl0JPi+c0Dn+W3OmcFMToEdt7rhHxVICMmLkFdJEAXy8bG5
-	HIj7KQi/hXi89ShApAFw/00fWkun3VsaysctlDA7+RrMMdjDf0CWzq3DagC6EhxACkOgophbuc1
-	+86GzKmj6SOpouFUuXxOCljiocCPZRswWZvRbSLRQ5wWmXUDLj+HWqbv0ksqUY7HGcTKbdidxG4
-	48yl8K5VjJSYAsJQc/Py6VLsUvxWw2RAwe4J0kzsTtEdtXxDNd1HQDUPEvLb1yXXP8t357JS6GX
-	Y9M2ICcT00eSuzCdSkSbJbgnSS5W1zlvvBvGRkOZufk28L9USlL7ocRpfBSiyG2YmdV0O5MlqhT
-	vBDHVgbaVsEMC1fMAg3ZRco8yS4tFBMpLt8IzNzshid/7eSTF6Cjb3U0neAt0I9vGmA6hcnCQQZ
-	b67BFkFLqCBOm7nN/X8WQaYeeHyQuZK2Rn/kfZDHXwuLa4u0aA+62TTg0We0qTMeEr26G5Dpuyh
-	j6LHMYejcB4mHJ/BZQlx9IPdyOA/ca77T6hpOSHXIlNK1kIEwyZZ+XbbDG0tRq8Ge8WdsLKTXCT
-	VMGKmq1ykaCEEWIWbQ4/vVG95a4QonoEQJ7CHg==
-X-Received: by 2002:a05:6512:108b:b0:5c3:98d3:242f with SMTP id 2adb3069b0e04-5c5189509aemr1778791e87.40.1797278461398;
-        Mon, 14 Dec 2026 12:01:01 -0800 (PST)
-Received: from ACME.lan ([178.184.250.4])
-        by smtp.gmail.com with ESMTPSA id 2adb3069b0e04-5c51b012e79sm1565244e87.84.2026.12.14.12.00.59
-        (version=TLS1_2 cipher=ECDHE-ECDSA-AES128-GCM-SHA256 bits=128/128);
-        Mon, 14 Dec 2026 12:01:00 -0800 (PST)
-Message-ID: <6b204afc.9fa2c45b.2241e9.e8ef@mx.google.com>
-From: Nikolay Vostrikov <anergo@gmail.com>
-Date: Mon, 14 Dec 2026 23:59:52 +0800
-Subject: [RFC PATCH] pmdomain: rockchip: Keep the RK3528 VO bus active
-To: Ulf Hansson <ulfh@kernel.org>
-CC: Heiko Stuebner <heiko@sntech.de>, Jonas Karlman <jonas@kwiboo.se>, 
- linux-pm@vger.kernel.org, linux-arm-kernel@lists.infradead.org, 
- linux-rockchip@lists.infradead.org, linux-kernel@vger.kernel.org
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=nZAtzG0H
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 054851F01564;
+	Mon, 14 Dec 2026 20:01:36 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797278499;
+	bh=BxSG2jO1YcuX2Z6nchPrsx0ahZvUJCo3vZ9L+1/xe5Q=;
+	h=Subject:From:To:Cc:In-Reply-To:References:Date;
+	b=nZAtzG0Hl1za8Q5uiZDlm7uCe3Qfx+caGnuh+cir5wEAKZI2tjgF94++U2hGmapCr
+	 g3cj1BjYPAh1bBFwuXKb8Pjzf5NX4aLHkXDMhjx1N/bhGp3MGysQRdrzVS5YC+yxAW
+	 +sQqYTmCz+xv+sTOHwwQH7PuRWe2h+AkSin/V7+QvjspU6Dfz17IJ7oyF9kJj+nhmI
+	 SDJjEwF+5O43i6JQNQJ3vv/3Deo3WSQi5J0+YQzBQpWBskWwyJb6b//Cw18KcKu+99
+	 tJWI0GdbZlJ5dNYyK1Hab6ENfefK/uscRH1IkBRcTWYhFedPhnoBaje0tG+ZZfwMvd
+	 G1x7AEj1u7+Hg==
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -95,180 +49,51 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
+Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
+Subject: Re: [PATCH v3] regulator: tps65910: Fix OOB read and bit shift in
+ external sleep config
+From: Mark Brown <broonie@kernel.org>
+To: Lee Jones <lee@kernel.org>
+Cc: Aaro Koskinen <aaro.koskinen@iki.fi>, 
+ Andreas Kemnade <andreas@kemnade.info>, Kevin Hilman <khilman@baylibre.com>, 
+ Roger Quadros <rogerq@kernel.org>, Tony Lindgren <tony@atomide.com>, 
+ Liam Girdwood <lgirdwood@gmail.com>, Mark Brown <broonie@kernel.org>, 
+ Graeme Gregory <gg@slimlogic.co.uk>, 
+ Eduardo Candelaria <jedu@slimlogic.co.uk>, 
+ Markus Schneider-Pargmann <msp@baylibre.com>, 
+ Laxman Dewangan <ldewangan@nvidia.com>, linux-omap@vger.kernel.org, 
+ linux-kernel@vger.kernel.org, stable@vger.kernel.org
+In-Reply-To: <20261213174258.3583965-1-lee@kernel.org>
+References: <20261213174258.3583965-1-lee@kernel.org>
+Date: Mon, 14 Dec 2026 20:00:03 +0000
+Message-Id: <179727840379.34690.324617898007295864.b4-review@b4>
+X-Mailer: b4 0.17-dev
+X-Developer-Signature: v=1; a=openpgp-sha256; l=691; i=broonie@kernel.org;
+ h=from:subject:message-id; bh=v609GJF5TNfPpudKq/anVCWZsjBP/dXe2GKRAav1HxU=;
+ b=owGbwMvMwCWm/754w+YLFp2Mp9WSGLIVvOW1lur9W3IuNq9/5+fymJKDK1qr0z32/Vwqf7za9
+ 2EIf0FFRykLgxgXg6yYIktcFvfL+pLXa/gOLmyDmcPKBDKEgYtTACby+xgjQ4/UoQD2459c/7/6
+ t2qBjKBilSO3A8+dU57JMa/sJ0TtSGdkuJd8onZT1/bqiR5BtZ9mi/woX5qak2gnvXxp37pHUf/
+ NWQE=
+X-Developer-Key: i=broonie@kernel.org; a=openpgp;
+ fpr=3F2568AAC26998F9E813A1C5C3F436CA30F5D8EB
 
-On the NanoPi NEO3 Plus, the kernel can take a synchronous external
-abort while genpd tries to idle the VO bus during boot. The fault
-occurs in the MMIO read while polling for the idle acknowledgment.
-This prevents the board from reaching userspace.
+> tps65910_regs contains 14 regulators including VBB at index 13, whereas
+> tps65910_ext_sleep_control has only 13 elements.  Both tps65910_probe()
+> and tps65910_shutdown() iterate up to pmic->num_regulators and index
+> pmic->ext_sleep_control[id] out of bounds for VBB.
 
-VO on RK3528 is an idle-only domain. Keep it active with
-GENPD_FLAG_ALWAYS_ON and leave the other domains unchanged.
+> +	if (pmic->ext_sleep_control[id] == EXT_CONTROL_REG_NONE) {
+> +		if (!ext_sleep_config)
+> +			return 0;
+> +
+> +		dev_err(mfd->dev,
+> +			"External sleep control not supported for regulator %s\n",
+> +			pmic->info[id]->name);
+> +		return -EINVAL;
 
-If firmware left the bus idle, bring it up before registering the
-domain. Do this before setting up the QoS buffers so that the first
-power-on cannot restore register values that were never saved.
-Check the return value of pm_genpd_init() before publishing the
-domain, as genpd rejects an always-on domain that is still off.
+This will reject vrtc and vbb with ti,regulator-ext-sleep-control
+configured, the schema accepts that as valid.
 
-Signed-off-by: Nikolay Vostrikov <anergo@gmail.com>
----
-Hi Ulf, Heiko and Jonas,
-
-I can reproduce an early boot failure on a NanoPi NEO3 Plus
-(RK3528A, PCB 2601) with both v7.4-rc7 and OpenWrt on Linux 6.18.67.
-With VO kept active, the board reached userspace on every attempt.
-
-Is there a VO consumer that needs to hold a reference across probe
-deferral? Would it make sense to try clearing GENPD_FLAG_NO_STAY_ON
-for VO first? This workaround keeps VO active on all RK3528 boards
-even with no users. I have only tested this board and have not measured
-the power cost. The cause of the abort is still unclear.
-
-I booted from microSD with U-Boot 2026.10. Within each pair I used
-the same DTB and kernel command line. A keeps VO active. B uses the
-kernel's normal VO policy. Each successful series includes one warm
-reboot with a USB SSD attached. The counts are boots to userspace.
-
-  Kernel                    A (VO kept active)    B (unchanged VO)
-  v7.4-rc7                         5/5                  0/3
-  OpenWrt, Linux 6.18.67           4/4                  0/3
-
-For v7.4-rc7 I used the same arm64 config and BusyBox rootfs for
-both kernels. B was built from unmodified v7.4-rc7. A had only the
-VO change. The board DTS came from the Rockchip v7.5-armsoc/dts64
-branch with a separate change titled "arm64: dts: rockchip: Fix USB
-Type-A wiring on NanoPi NEO3 Plus". Both pairs used DWC3 in host
-mode with phy-supply on usb2phy_otg.
-
-All three v7.4-rc7 failures occurred about 149 ms into boot. Here
-are selected lines from the first failure, with timestamps omitted.
-
-  Internal error: synchronous external abort: 0000000096000010 [#1]  SMP
-  SError Interrupt on CPU2, code 0x00000000bf000000 -- SError
-  Workqueue: events_unbound deferred_probe_work_func
-  pc : __srcu_read_unlock+0x8/0x44
-  lr : reset_control_assert+0x80/0x1f8
-  Kernel panic - not syncing: Asynchronous SError Interrupt
-
-The PC and LR above are from the subsequent asynchronous SError.
-The log has no call trace for the initial abort on v7.4-rc7.
-
-On 6.18.67 the second failed boot captured the synchronous abort
-in the genpd power-off worker. Selected lines from that boot follow.
-
-  Internal error: synchronous external abort: 0000000096000010 [#1]  SMP
-  Workqueue: pm genpd_power_off_work_fn
-  pc : regmap_mmio_read32le+0x8/0x20
-  Call trace:
-   regmap_mmio_read32le+0x8/0x20 (P)
-   _regmap_bus_reg_read+0x6c/0xb0
-   _regmap_read+0x60/0xe0
-   regmap_read+0x4c/0x80
-   rockchip_pmu_set_idle_request+0x84/0x170
-   rockchip_pd_power+0x134/0x59c
-   rockchip_pd_power_off+0x1c/0x80
-   genpd_power_off.part.0+0x1d8/0x2e0
-   genpd_power_off+0x48/0x60
-   genpd_power_off_work_fn+0x34/0x60
-
-On v7.4-rc7 with the change, genpd reported VO on after boot and
-again after 30 seconds in all five runs. I tested USB hotplug at
-480 and 5000 Mbit/s and read 64 MiB from the SSD before and after
-the warm reboot. On OpenWrt I also tested boot and sysupgrade with
-both ext4 and SquashFS images.
-
-This RFC is based on linux-pm/next at c27fbf5a02c3. I built the
-driver for arm64 with W=1 on that tree and on v7.4-rc7. The driver
-edits are identical apart from patch context. I have not booted
-linux-pm/next on the board.
-
-I used OpenAI Codex to help analyze the UART traces, draft this
-workaround and commit message, and compare the A/B results.
-
-A similar issue was reported on the NanoPi Zero2 [1].
-
-[1] https://lkml.iu.edu/hypermail/linux/kernel/2604.0/07434.html
-
-Thanks,
-Nikolay
-
- drivers/pmdomain/rockchip/pm-domains.c | 38 ++++++++++++++++++++------
- 1 file changed, 29 insertions(+), 9 deletions(-)
-
-diff --git a/drivers/pmdomain/rockchip/pm-domains.c b/drivers/pmdomain/rockchip/pm-domains.c
-index e56651de84a3..3d19f3b5650d 100644
---- a/drivers/pmdomain/rockchip/pm-domains.c
-+++ b/drivers/pmdomain/rockchip/pm-domains.c
-@@ -837,6 +837,7 @@ static int rockchip_pm_add_one_domain(struct rockchip_pmu *pmu,
- 	const struct rockchip_domain_info *pd_info;
- 	struct rockchip_pm_domain *pd;
- 	struct device_node *qos_node;
-+	bool is_off;
- 	int i, j;
- 	u32 id;
- 	int error;
-@@ -895,6 +896,28 @@ static int rockchip_pm_add_one_domain(struct rockchip_pmu *pmu,
- 		goto err_put_clocks;
- 	}
- 
-+	if (pd->info->name)
-+		pd->genpd.name = pd->info->name;
-+	else
-+		pd->genpd.name = kbasename(node->full_name);
-+
-+	pd->genpd.flags = GENPD_FLAG_PM_CLK | GENPD_FLAG_NO_STAY_ON;
-+	if (id == RK3528_PD_VO &&
-+	    of_device_is_compatible(pmu->dev->of_node, "rockchip,rk3528-power-controller")) {
-+		/*
-+		 * Idling the VO bus during boot can cause an external abort.
-+		 * Wake it before registering it as always on and before
-+		 * allocating QoS buffers that have never been saved.
-+		 */
-+		if (!rockchip_pmu_domain_is_on(pd)) {
-+			error = rockchip_pd_power(pd, true);
-+			if (error)
-+				goto err_unprepare_clocks;
-+		}
-+
-+		pd->genpd.flags |= GENPD_FLAG_ALWAYS_ON;
-+	}
-+
- 	pd->num_qos = of_count_phandle_with_args(node, "pm_qos",
- 						 NULL);
- 
-@@ -935,11 +958,6 @@ static int rockchip_pm_add_one_domain(struct rockchip_pmu *pmu,
- 		}
- 	}
- 
--	if (pd->info->name)
--		pd->genpd.name = pd->info->name;
--	else
--		pd->genpd.name = kbasename(node->full_name);
--
- 	/*
- 	 * power domain's needing a regulator should default to off, since
- 	 * the regulator state is unknown at probe time. Also the regulator
-@@ -960,12 +978,14 @@ static int rockchip_pm_add_one_domain(struct rockchip_pmu *pmu,
- 	pd->genpd.power_on = rockchip_pd_power_on;
- 	pd->genpd.attach_dev = rockchip_pd_attach_dev;
- 	pd->genpd.detach_dev = rockchip_pd_detach_dev;
--	pd->genpd.flags = GENPD_FLAG_PM_CLK | GENPD_FLAG_NO_STAY_ON;
- 	if (pd_info->active_wakeup)
- 		pd->genpd.flags |= GENPD_FLAG_ACTIVE_WAKEUP;
--	pm_genpd_init(&pd->genpd, NULL,
--		      pd->off_at_probe || !rockchip_pmu_domain_is_on(pd) ||
--		      (pd->info->mem_status_mask && !rockchip_pmu_domain_is_mem_on(pd)));
-+
-+	is_off = pd->off_at_probe || !rockchip_pmu_domain_is_on(pd) ||
-+		 (pd->info->mem_status_mask && !rockchip_pmu_domain_is_mem_on(pd));
-+	error = pm_genpd_init(&pd->genpd, NULL, is_off);
-+	if (error)
-+		goto err_unprepare_clocks;
- 
- 	pmu->genpd_data.domains[id] = &pd->genpd;
- 	return 0;
-
-base-commit: c27fbf5a02c3b0fb7834cc0561a9764e283b67e9
-
+-- 
+Mark Brown <broonie@kernel.org>
