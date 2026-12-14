@@ -1,97 +1,77 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.218.46
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=198.175.65.21
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797239344;
-	b=BskqFjjS6ZOr5wkYS6E6NuN8ybFy6CT7jJAGtrfTTjXVvCfAUT/o5zoMhoiuYIKenSVd
-	 YfPYesNsreJf58qPwPH1XUpxHKPX7BulrKkYTmxJgs3UN9xEmTXbMuCocs7SbPk7Gfmky
-	 n6ZfMTz0ElmooYVBkVBWpvJGVeb9s8NGWAJc3xYX0YEKX+lT+PwtSbaePwy2UGORqIUeF
-	 AP2/RrAj6tKGI2PZwNpvYBaRoi2fAHGHXTWKhMExnqOfUKEHYIvuhrd/nfyNCV0ueivk2
-	 DrZOj/GrzHy2xSDvWVy9+tRBeenh6phfglCSHlzFewrEThhFgv0SFLY7OtV/8YyWJJQ==
+	t=1797239429;
+	b=e82jen9jZFd1x6q5wntfLGTlwAoAbFXK+CvZv/hFWHzTVu7HcUhH8km6iI2VXt5ZAbFY
+	 Jq4N6GFsvcSkxDa6L5zlwFPKOUoqAMYE7P2DNJYxdReMxy3TGaLN0QhGBHwa+UEyStG2q
+	 lcypGcRcuuOnlOMmar7tCxOC67n9vgGl1mJhWvLT3/D38yYwPBpSAY6vKRNRUP62Gurpg
+	 ERA4/Ej744+47fA0yoDVI9BfDLshyOt5Qlev1l7LE9CSis+lcjTKYjQSczs7nntZBtNzD
+	 CLYT4K/IZisqBz7fK9tRRWm+I9ttaNi4daWNNN4i+GYo5IiryJXBEApn5Z9kDYiwncA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797239344;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:X-Google-Original-From:Date:To:Cc:Subject:Message-ID:References:
-	 MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=9WJtFwVjNspSD1Rzx1jVuGg+HsZ8dFN+p7/35VYqS18=;
-	b=zA4g7jgomMzsUt8jnwIf3/12aknzI//sdsooXJteEDrPb6HyOrTNB+Itb/WBw3iyg7EZ
-	 SYeM1wpaXTMmoHsI2MDLgoT7eq5RfL7Qt1uweFVE+DZkMgHTF1jvbNIA+Zqhg1Yfipcdv
-	 97Ye7D6wDGeMDmHxwZxm5F/AbXwCGGwb7nU5WSpCQ9EG3KRi/ELuZI+eN7KaYVzODm1/F
-	 pE2gGuR6im33bvNVK1KXZSvZc7ocIVs/axrOmAooDvPudtlI/6hz4fPwPa0E8cgRLrEb9
-	 G8SU30H65bY0QeMHAJA9u9bZJ7wy90p8tLfmLt3YDbDfJ0/ajLegFcCmXtuBlCRoX2g==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797239429;
+	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
+	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
+	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Date:From:To:Cc:
+	 Subject:Message-ID:References:MIME-Version:Content-Type:
+	 Content-Disposition:In-Reply-To:Organization;
+	bh=FoEK1cXLj1xVF/WHWKF0uJdf0cg1uYlblLL3UjFAjvQ=;
+	b=urwNNzNsEOOVBkPtH9Yca3loQAw20AVKsuFNi04Vo4k2Zt/Vs+H06xw/j3BRX9lz0Lkv
+	 /dJPn80YTTS7EcjE2vwxWaomrhgs+s3TvyLU7hq4dw2Wm118Kg0pmaSDc8F/OcytVcCw1
+	 Zqn5es72ySulstwzLwrCK11rzp8Qvm+ERTnU0EnMP7SYH1ywCAG43Qi4Iek1y/dPS/h91
+	 mXgPXGD4d5x2GGX2n8sUZPIVFjIK5R+KYsnN6nD4VM4rrmnCUiZClGfG7Y27RdYKh9upx
+	 XPBDx5nbBuuoP4axNnOiW/YPTrdjWYi+xgtYgUISthY/zXdpoT9yCL6SFFqC6Y4Jyug==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=dnc62tub;
-	arc=none smtp.remote-ip=209.85.218.46
-Received: from mail-ej1-f46.google.com (mail-ej1-f46.google.com [209.85.218.46])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dmarc=pass header.from=linux.intel.com;
+	spf=pass smtp.mailfrom=linux.intel.com;
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=foFhp4Ff;
+	arc=none smtp.remote-ip=198.175.65.21
+Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.21])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 01A0B606DEF1
-	for <linux-kernel@vger.kernel.org>; Mon, 14 Dec 2026 09:09:03 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 01A0B606DEF1
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8E726606A32D;
+	Mon, 14 Dec 2026 09:10:28 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8E726606A32D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.intel.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.intel.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=dnc62tub
-Received: by mail-ej1-f46.google.com with SMTP id a640c23a62f3a-c55d67e5a29so454139166b.3
-        for <linux-kernel@vger.kernel.org>; Mon, 14 Dec 2026 01:09:03 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=foFhp4Ff
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797239342; x=1797844142; darn=vger.kernel.org;
-        h=in-reply-to:content-disposition:content-type:mime-version
-         :references:message-id:subject:cc:to:date:from:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=9WJtFwVjNspSD1Rzx1jVuGg+HsZ8dFN+p7/35VYqS18=;
-        b=dnc62tubw/fq2TYXZ6hSKtzZV9CyWxpAiMo6aekd1eGRzHwJSXwUFlyj4TVc4NP45L
-         ebrHTJRPozPxLaIUCzUUx/EiUksUf9rj02KzzfJeitUSmaNCSvpYsx+8tFDh6FFyKRoF
-         9RD4yZp7SGt02mj4MQtb2WUPhwnLygl/MGYJlxL0fkUQVR6nnTGa95jWGpOuM+404/y3
-         yCrpYi18Bn9ryhAljhrEr6M7xAMpWXumbXS3qzjvCwZEd8Wok94oq0H2OYNzRBAml/XD
-         jYnMqyMX8mJTmlUhgZKGop+17EZPK3ap3WFCntWiUNt5ICH7q8EgsYO9biKtFNG+11ee
-         C2dA==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797239342; x=1797844142;
-        h=in-reply-to:content-disposition:content-type:mime-version
-         :references:message-id:subject:cc:to:date:from:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=9WJtFwVjNspSD1Rzx1jVuGg+HsZ8dFN+p7/35VYqS18=;
-        b=kZL2pWM55KSwUK5St5teYo0M7eIZ2D8S4zzdhZTqp3TczgL+laDfUxFu7VwLSL37X2
-         Jyqvq2CYV97dDZ014cpIymheMvxBvfItm/EvPm7/PmYVbZLdvwKTW4dmnskjCZDZru3A
-         1TX1wVPU2fVGeB8Gj4qfuikdxBSnzg289SEw0ybfrKzBhktMWvalrEtpV/mLYWHZWrwA
-         FtlFDP2h1uXpuSzZUFqp8UvpzD9P5Sca+Ib8nV2pMJkPTsoYll5LcXcD2HI4rRwte4Y1
-         B0lbi4PPhmr0jpMZu5hIJC0PJP2ykcGgoNGpqDsQcak7WaPJ7OoqLitkGsgdWs9TVWaE
-         ycjQ==
-X-Forwarded-Encrypted: i=1; AL+hErHYd1+niDl/oxBv6qIWF8L7S1/Wsw580iRNh0m+urakN+sXpnoPE2jPFv3kjsJ26NS96beXzY7G6M7DGSk=@vger.kernel.org
-X-Gm-Message-State: AB4q+uFHmcnh/OwIvf57mq46NlJQja3kNhI6GeJF7yFPv5ujBFa4eNo8
-	2W4rypufVsho8DSkU94R37y2hdydGA0r2qGCtj/qQ7Iq4LjuOt7kz8kR
-X-Gm-Gg: AZFdTZft2BabjY0Omtw2xDyL5XaH2j5RAYcWndctAbk9/r5/80OtBd8kPxPGaZX1gP4
-	eK7fni8VESbdGbvLAQMXDYl2VqVthrpWHZoG2VNh5djTY3K5Whu5KuQcgap/4prhYG2tnKIGEot
-	/gWe0K6NPOm295w9jQsMVB5WaaYhZfMCj2ynvBJmLIOBp0Bz8PMAwvLiLzou4/QLc4XA/al4Q9C
-	30NnGWPBpp7ZYFweWTJLHakx91iDbdOyijpoQDIwbLpDrQ5sqdTqAtY1fHW1S3Zyw8zz1VPEao0
-	BNRQezAdcvIzD9Aj5iz5gh/+3gAlNUZH56r3znsRvEKyPas80Pv4f6IzO+dgoEP2e/6FwwZmaZA
-	KF3aGnmZJaBUt6SnKkPy8/9NH470XM+W3YiemCZZ16MBNe5YRwm1f/ZD8xCHPRKeUXE22y1mIkZ
-	IKbWo5btmeEuvD6nRytdJ3ysgxhQqHkmedIH+uG4Dxn2SjmaSsjgtNrfYMqywesWD4pMyE0JMCD
-	fyCvkhJ+E4sNJiWTLVz2PQzK8OJfpWWf2/WRhM/hiCQkVfJcGSf6s0WzrI1BzhTqt6Luw==
-X-Received: by 2002:a17:907:9408:b0:c55:8b99:e60b with SMTP id a640c23a62f3a-c55eddb114dmr390080066b.48.1797239342270;
-        Mon, 14 Dec 2026 01:09:02 -0800 (PST)
-Received: from milan ([2001:9b1:d5a0:a500::24b])
-        by smtp.gmail.com with ESMTPSA id a640c23a62f3a-c56011595a2sm156147066b.0.2026.12.14.01.09.00
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Mon, 14 Dec 2026 01:09:01 -0800 (PST)
-From: Uladzislau Rezki <urezki@gmail.com>
-X-Google-Original-From: Uladzislau Rezki <urezki@milan>
-Date: Mon, 14 Dec 2026 10:08:59 +0100
-To: Hao Ge <hao.ge@linux.dev>
-Cc: "Uladzislau Rezki (Sony)" <urezki@gmail.com>,
-	Baoquan He <baoquan.he@linux.dev>,
-	LKML <linux-kernel@vger.kernel.org>,
-	David Hildenbrand <david@kernel.org>, linux-mm@kvack.org,
-	Andrew Morton <akpm@linux-foundation.org>,
-	Suren Baghdasaryan <surenb@google.com>
-Subject: Re: [PATCH] mm/vmalloc: Fix __GFP_NOFAIL retry after mapping failure
-Message-ID: <ax-yK28PiiTyRNcI@milan>
-References: <20261213181635.2596444-1-urezki@gmail.com>
- <f088e7f3-4a8a-48c3-9d8b-bc49a9fdcd96@linux.dev>
+  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
+  t=1797239429; x=1828775429;
+  h=date:from:to:cc:subject:message-id:references:
+   mime-version:in-reply-to;
+  bh=FoEK1cXLj1xVF/WHWKF0uJdf0cg1uYlblLL3UjFAjvQ=;
+  b=foFhp4Ff57iQFolL2pZU9L0s9z1Qbp1lHg8st2fRk55F6tCwRQh0ogtd
+   wcPe3GQh69oFyH7hPUii7ENpHwRBQq9OBhUEEWml9XwwC0FEhODpPfuJ0
+   ZhTsubzom+TviYpUxOcItzKHiNPqJJ/lgZPaB9MxiWlMEJYI6i3vwdjfQ
+   ELEHxDJDKbSpH9CaXoAQbJA1bCd3MtVa6wM3SZNsvgdNOKJboQnjmKTVR
+   rgtP2kT6eAHaXwfrXUZeFofa+02RvLtr1fUIsC2bv7knVXrPvWVR9Z0td
+   6uPhQajAtTpURhY0Bij6yMz/dv90g9d1cvuqJAFOC6oml3YV4BOU/dMLL
+   g==;
+X-CSE-ConnectionGUID: M7i+RKWIQ/yVb454OB/HdA==
+X-CSE-MsgGUID: wOPLUMMdSl2bGS7ddsrElg==
+X-IronPort-AV: E=McAfee;i="6800,10657,11995"; a="6370879"
+X-IronPort-AV: E=Sophos;i="6.29,98,1794902400"; 
+   d="scan'208";a="6370879"
+Received: from fmviesa012.fm.intel.com ([10.60.135.152])
+  by orvoesa113.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 14 Dec 2026 01:10:28 -0800
+X-CSE-ConnectionGUID: AXv2onZZTI+dsQcBnbxsFA==
+X-CSE-MsgGUID: kdi4/mDHQu6wPWj05OaKsQ==
+X-ExtLoop1: 1
+X-IronPort-AV: E=Sophos;i="6.29,98,1794902400"; 
+   d="scan'208";a="18225857"
+Received: from conormcd-mobl2.ger.corp.intel.com (HELO localhost) ([10.245.245.206])
+  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 14 Dec 2026 01:10:26 -0800
+Date: Mon, 14 Dec 2026 11:10:24 +0200
+From: Andy Shevchenko <andriy.shevchenko@linux.intel.com>
+To: Joseph Telaak <joseph@telaak.dev>
+Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
+	Jiri Slaby <jirislaby@kernel.org>, linux-kernel@vger.kernel.org,
+	linux-serial@vger.kernel.org
+Subject: Re: [PATCH] serial: 8250: Check THRE in the LSR on polled ports
+Message-ID: <ax-ygBnSd5hm7Uy9@ashevche-desk.local>
+References: <20261211-serial-8250-polled-thre-v1-1-4ec23e18149f@telaak.dev>
+ <ax0FbCZrYomZaZlt@ashevche-desk.local>
+ <20261213212818.21672-1-joseph@telaak.dev>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -103,41 +83,27 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-In-Reply-To: <f088e7f3-4a8a-48c3-9d8b-bc49a9fdcd96@linux.dev>
+In-Reply-To: <20261213212818.21672-1-joseph@telaak.dev>
+Organization: Intel Finland Oy - BIC 0357606-4 - c/o Alberga Business Park, 6
+ krs, Bertel Jungin Aukio 5, 02600 Espoo
 
-On Mon, Dec 14, 2026 at 10:09:53AM +0800, Hao Ge wrote:
-> Hi Ulad
+On Sun, Dec 13, 2026 at 04:28:18PM -0500, Joseph Telaak wrote:
+> On Sat, Dec 12, 2026 at 10:27:24AM +0200, Andy Shevchenko wrote:
+> > Wow, which variant of quirks does this use? I mean if it from CE4100 family?
 > 
-> On 2026/12/14 02:16, Uladzislau Rezki (Sony) wrote:
-> > __vmap_pages_range() may fail during installing PTEs. When
-> > __GFP_NOFAIL is specified, the attempt is retried without
-> > clearing the PTEs left in the previous attempt.
-> > 
-> > The problem is that, next attempt will trigger a kernel splat
-> > if PTEs have been partially installed within the mapping range,
-> > the __vmap_pages_range() fails and the retry loop never makes
-> > progress.
-> > 
-> > This can be reproduced with a map fault injection:
-> > 
-> > <snip>
-> > ...
-> > WARNING: mm/vmalloc.c:586 at vmap_pages_range_noflush_walk
-> > CPU: 33 PID: 2091 Comm: vmalloc_test/36
-> > ...
-> > <snip>
-> > 
-> > Fix this by calling vunmap_range() to clear the mapping, flush
-> > the caches and TLB before retrying.
-> > 
-> > Cc: David Hildenbrand <david@kernel.org>
-> > Fixes: 9376130c390a ("mm/vmalloc: add support for __GFP_NOFAIL")
-> > Signed-off-by: Uladzislau Rezki (Sony) <urezki@gmail.com>
-> 
-> We are still discussing whether __vmap_pages_range should perform
-> its own cleanup on failure, right?
-> 
-Yes. With minimum changes we should add this support.
+> Yes, it's the same XScale UART as on the CE4100, but none of the CE4100
+> quirks apply here. The IIR workaround in 8250_ce4100.c is installed by
+> sdv_serial_fixup() from the CE4100 subarch setup, and X86_INTEL_CE
+> depends on X86_32. This runs a 64-bit kernel, and the UARTs are
+> described in DT as "intel,xscale-uart" on the legacy I/O ports, so they
+> go through 8250_of as plain PORT_XSCALE with no interrupt (the IRQ is
+> routed through ACPI, which DT can't name).
 
---
-Uladzislau Rezki
+Wait, it has ACPI tables as well as DT? Or I didn't get the last part in the
+parentheses about ACPI.
+
+-- 
+With Best Regards,
+Andy Shevchenko
+
+
