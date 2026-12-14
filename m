@@ -1,101 +1,93 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=40.93.201.15
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797229093;
-	b=kVvyzjdei/yeJWqbgQ7bBWO17XqvJheXeIX3sr86MV4eHX58KSWwuMiZTLbNi4qfbmso
-	 jsbvgY6rvNvX4lGCULqkgaT3A8jI2FvduQ5TXiXtGDLcvPjxPk2LQ1LeLWLIfaTvyBM5T
-	 +4EUD5NuCy1qUGClCCvBwd0xCvuNcA3Mlj8GRRCA9GSxvdKPoRrK0MB+ButFvvDPpgj1l
-	 zF5ZmHxVD2IciUNXaIK301sAdo24scaBDBrPFO9mtjZ95LwUYNvx2qoM+wHZF9k9z3daM
-	 pMdUg7t7P2tlciXUuJDb/BWbTQtHhY2KIsoe/gKBPb7IHvlX39alEjQ6x1RxB9JZZJQ==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797229093;
-	h=DMARC-Filter:DKIM-Signature:Received:Received:Message-ID:Date:
-	 User-Agent:Subject:To:Cc:References:Content-Language:From:In-Reply-To:
-	 Content-Type:Content-Transfer-Encoding:X-ClientProxiedBy:MIME-Version:
-	 X-MS-PublicTrafficType:X-MS-TrafficTypeDiagnostic:
-	 X-MS-Office365-Filtering-Correlation-Id:X-MS-Exchange-SenderADCheck:
-	 X-MS-Exchange-AntiSpam-Relay:X-Microsoft-Antispam:
-	 X-Microsoft-Antispam-Message-Info:X-Forefront-Antispam-Report:
-	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
-	 X-MS-Exchange-AntiSpam-MessageData-0:X-OriginatorOrg:
-	 X-MS-Exchange-CrossTenant-Network-Message-Id:
-	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
-	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
-	 X-MS-Exchange-CrossTenant-FromEntityHeader:
-	 X-MS-Exchange-CrossTenant-Id:X-MS-Exchange-CrossTenant-MailboxType:
-	 X-MS-Exchange-CrossTenant-UserPrincipalName:
-	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
-	bh=CLzGKuVxS19KoirDNSIQC2qoW3xB55TSMGULOJw3pf8=;
-	b=h8H8p09rAl1LMLtX1imIXw94xKwiwivtgrFWPcK/JcwuY1/0ckC2+oQ+f0lBAD5csfMp
-	 ZfJNw2N+RqsRi+vctrwGo3jhXl6G4fJSE4nDYiYiTYSeNDL9hT0N0Ys5LGkDmYh1D0WzG
-	 79+eJsY1iDyUMtkaG/qzY/lIhRhGvJfHztl9ymVTVlcVKAm6kQUaxNgg3rJMsKLHCH2/a
-	 WjhxuIgjzDhRjEcioLWf0IQJV/KsOF8EqGv9TFpjYcA3A0sz4ZjhqXcpoHkksUSKPwizh
-	 rewUIYhKgqVXZlIVtH6pveHXDwoL2C6/7ZwEe2HFkMyI2nFLI4hGly4GWewgfsagNYw==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=amd.com;
-	spf=fail smtp.mailfrom=amd.com;
-	dkim=pass header.d=amd.com header.i=@amd.com header.a=rsa-sha256 header.s=selector1 header.b=MnRIgcuq;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=40.93.201.15
-Received: from CY3PR05CU001.outbound.protection.outlook.com (mail-westcentralusazon11013015.outbound.protection.outlook.com [40.93.201.15])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.160.172
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1797229121;
+	b=fzwk5fvWrhayf8d0DSSkHR5uxHhQRWV4fCY/Feix6E6SCW5GWs36u29fmrKkCgRd96sm
+	 1dDoUI/vGQANf8LsQQwJc7jx3D7kILMFYnhRE2HCyFiPRB4y4+Yje58WxxZJTWAgB9pec
+	 6yymjWZECBhNJr/6K4a1YApMDdcpf6VRLRJlS7W2lNlwQ3ufYp3qWvJ5u8R19+2RoS9+E
+	 3LtRa8GRuUlWNMhE6Hdf+n5CSvfs/wdB38xq6SW0E30OSFBtFbxacCr6a0lfDThCCrbtD
+	 SLANlRYaY71tNRt2ybUhNotlnjj7FzQPwUhTe8VrlKimMXpwLKITzwmJrX2lNFTP6Pg==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797229121;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=JqfhIFX7bhiZBsqLwimiJ4kF9AO00IFNe1X2BZRmfqk=;
+	b=YO8LoGaRygeGapdKFugbJ4tZ4nhYdOwopkpFL0zn5WQVVBXP10sPkBR315OQbq8iq6yq
+	 ytluaR/o7TcBr/O+gBduMV8TU0ElrKDXI3Yvk/C5vK8WCsvZWJLKwk45VD3oRJyLc8tna
+	 NGbsop9zo5do9vl1Co9bxGLPNAe5GkFVBZUyKaLVN7Nc/IKgV4sFNyvgRkn31skN03auZ
+	 d5WVwCDAE1mrm5XZkW1PLXH3yQ8EU+SZGOWwMgQJcr+BdK0rbfDUHNcf8C3Vmv0OC0R0y
+	 ZzQXaWWN6LViO78Ubhfs4663a7fAo9tEHShv6cbkYztzcovr1AsGFGNWUH1/8bsOGRA==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=SYfZIUNq;
+	arc=none smtp.remote-ip=209.85.160.172
+Received: from mail-qt1-f172.google.com (mail-qt1-f172.google.com [209.85.160.172])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 62F9F606A338;
-	Mon, 14 Dec 2026 06:18:13 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 62F9F606A338
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=amd.com
-Authentication-Results: smtp.subspace.kernel.org; spf=fail smtp.mailfrom=amd.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 842F0606A31D
+	for <linux-kernel@vger.kernel.org>; Mon, 14 Dec 2026 06:18:41 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 842F0606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=amd.com header.i=@amd.com header.a=rsa-sha256 header.s=selector1 header.b=MnRIgcuq
-ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=wvmZ7VojAxlP/giJhIw7eUo2Ak18T/rFOtXYxB2K4KtnsYCEKu1D0tleeeCf26U3pIuKQ+5T69ptWGE53ePukvdwtlvyc4Vp7ot+fWEE856cR09a4vz7XKIM0eJ8y48AEMMOSzdt4AyWgJpO28k51J0BwIvVjOtf3b2RijWLAlZVAOF3Y2QRhpPAtYJ8QkHg0jy/xK9vg0ZbRagJcROlZNjNwQpl47M02hI2g8sPBvrv0gpYsdbqTCDtdiQdUaLAq0rqUFQwe7BDHM9HbU4WJIyhiEy32Huggt+ejnEb+yse7DWjOtGcFNFlys48sG+FKeeuoegAJ3zmW1zdUY1oAQ==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
- s=arcselector10001;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=CLzGKuVxS19KoirDNSIQC2qoW3xB55TSMGULOJw3pf8=;
- b=Okl4O0S8e/wgmehShO2WoC72uXdtl0D6oZqcUO32V4Tr/JQtioQg3iP9huqkq7OcWUmk7VL4zc+VDCjDoBbPKgeKZSPyA6O8/ESSUFTxBAIhPznI+3Jt9qNJsRyPZcYsgQ/8Dtj/LU7axfnVEs9tImZILGXRPi4PdtIsIT1vvCdhXejQ/8NRknzYfJ4+s9pdrhHeo3ZwLwy4vGcVtZ6b5oPAYxHG4mznlDoFo0H/z1/DPxMqdF+gwQW2jR35fy6oWnwNYs41QaZdiMpSeQozwHMA3FP5OiW4IiCMIJAxe7yW8ByU06Kw5lsZqjZJGr9zWpeB3PN8j9fzr5dlRg1Hkw==
-ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
- smtp.mailfrom=amd.com; dmarc=pass action=none header.from=amd.com; dkim=pass
- header.d=amd.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=amd.com; s=selector1;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=CLzGKuVxS19KoirDNSIQC2qoW3xB55TSMGULOJw3pf8=;
- b=MnRIgcuqeZkiZi+0nEd8labAIpL5flv2P3MFe8FCU7TcKtXfX6jlYxVLUEkIT6f5WjIfhASWT5/jOOqcgV7d91pUq7AdSN5LGNCqxP8Hpi4pJlXU5tbyHegkNrwpGs9sjV3lojowB54h7rwqCmTUwLuKkmuOszYkr8Qa1B48ZQE=
-Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
- header.d=none;dmarc=none action=none header.from=amd.com;
-Received: from PH8PR12MB7325.namprd12.prod.outlook.com (2603:10b6:510:217::19)
- by MN0PR12MB5833.namprd12.prod.outlook.com (2603:10b6:208:378::21) with
- Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.688.11; Mon, 14 Dec
- 2026 06:18:10 +0000
-Received: from PH8PR12MB7325.namprd12.prod.outlook.com
- ([fe80::8024:a7ee:b29c:a4fc]) by PH8PR12MB7325.namprd12.prod.outlook.com
- ([fe80::8024:a7ee:b29c:a4fc%5]) with mapi id 15.21.0688.013; Mon, 14 Dec 2026
- 06:18:10 +0000
-Message-ID: <c7d6f57c-87ed-4768-b996-164b4c7da066@amd.com>
-Date: Mon, 14 Dec 2026 11:48:04 +0530
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v4 2/2] platform/x86/amd/hsmp: Report raw SMU mailbox
- status via smu_response
-To: Mario Limonciello <mario.limonciello@amd.com>,
- Muralidhara M K <muralidhara.mk@amd.com>, ilpo.jarvinen@linux.intel.com,
- Shyam Sundar S K <Shyam-sundar.S-k@amd.com>
-Cc: platform-driver-x86@vger.kernel.org, linux-kernel@vger.kernel.org,
- Muthusamy Ramalingam <muthusamy.ramalingam@amd.com>
-References: <20261201161129.767731-1-muralidhara.mk@amd.com>
- <20261201161129.767731-3-muralidhara.mk@amd.com>
- <5fb9bfb4-a36a-4403-9d1d-7687891ed2ce@amd.com>
- <71826be2-bb35-4567-9b4c-0684729e6481@amd.com>
- <ef8d6266-0eb7-4cc4-955e-db09e6c5d9b8@amd.com>
- <946b85d0-d28f-44f4-accf-b2b8f5e5da9a@amd.com>
- <4b129369-14c1-40aa-9687-9440015b899f@amd.com>
-Content-Language: en-US
-From: "M K, Muralidhara" <muralimk@amd.com>
-In-Reply-To: <4b129369-14c1-40aa-9687-9440015b899f@amd.com>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 8bit
-X-ClientProxiedBy: MA5P287CA0047.INDP287.PROD.OUTLOOK.COM
- (2603:1096:a01:175::9) To PH8PR12MB7325.namprd12.prod.outlook.com
- (2603:10b6:510:217::19)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=SYfZIUNq
+Received: by mail-qt1-f172.google.com with SMTP id d75a77b69052e-55eba406428so12047651cf.0
+        for <linux-kernel@vger.kernel.org>; Sun, 13 Dec 2026 22:18:41 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1797229120; x=1797833920; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=JqfhIFX7bhiZBsqLwimiJ4kF9AO00IFNe1X2BZRmfqk=;
+        b=SYfZIUNqrpzJioWsYRFRXCRIZzG5c9xOpYIZ4SEWywtuyEWCfDftR4J0oCT5MWEsk9
+         baV6nHGCstp9MgDZk8XQQ6C0QRlDtUY9jUc+/aeTmbaqIU/axWEnysPC+oi5Lt4/tWJw
+         ZTFje1e7A3GcHUmfIJRJ4gDqc2f6Syn/vx3fj0eYBsjx1WxlegqIzMW9ELkOo0e8L0lL
+         0nV5q6fK84HectnMPBrgMWRil7KC8ZlyYHekqCGz8OUuDnXbYK8Mbspi8n2w68ozCum2
+         LHhixrrAO0003rA7IHPUl61uGxEVwelYq1BABMtr1TV92qjQYKBCSKpyl5LytHel5lAb
+         LHQQ==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797229120; x=1797833920;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=JqfhIFX7bhiZBsqLwimiJ4kF9AO00IFNe1X2BZRmfqk=;
+        b=hs1Wz1LFeZA4HPkSt2GjiuASvWJwts2L7yv4o7ePu06gWeD3PgRkddGo4riFFCPJWW
+         OcZy6cNL8RWktckSGa6QSNQCFCSykZ5Bhg7Xg0rXY5MJmImwu0km93XOXLgVtPThiYk1
+         mV4QJo8QOtU8s2eNld7KyaDzSZ6uQP4TwzRZHFkTMRKsVPGxUB5pB+ctOp9FszDRSOMO
+         fPLOSTY9fbi+ePVy29p/uE/V8Yx4VFxeePMr5P4d3qsqLYRGalrgs+yMY8MoX/I4yTn5
+         tvmSPhdcFbEK5PQhZnk89cDc4P8cH9gwDgv02vSNpiYHK3ETpZvP6OhRbrZnCvBKT+Le
+         GQ6g==
+X-Forwarded-Encrypted: i=1; AL+hErFo1vaEp/W4Oejbq4VcjZFqVw8jJ8MRSuOphYGiGu7VKntqaaajC0lVbcj5PaB9FIEljnG6oGRCLRnQH6k=@vger.kernel.org
+X-Gm-Message-State: APuU4Z/6vroVJfZ2tKdfzf7Ze5nyuzAwIi/Db8BMc2VJ29Y0bHA1WNO/
+	xgaBEx1t+woBVZ+Ipwo6dCus1lLIYk64VdN0Qkmyu77d3fnCkF1y/pA3VlXXTZPCASo=
+X-Gm-Gg: AZFdTZeJkyP5wAdCe7OMRWSjKpG1OvU4AvQ/F0yhbUZbk0C3G5t5eeRf/76Gdkkhbl2
+	O+9c4YZ/8eff3Q9xyt4OefZQc5jxBkNmIN9RDtQrDiepvOVtYohIEAlYVQPY8gwMEXXSkzkaMCg
+	QzdLwYU35mJm0NgWJBjr0683Bkm5GwOUX5NpOE3NicA7q5wXePYu5Ybqa6fMCrhCXGsX/HKFGRL
+	mz0oGHGkd0DDwCH2l2fIdYJ8GSlaJAtNRJ7cCCsA40/pOrCIlWuK6vl7lTW3Xe19KRJbmuXdxpe
+	FXEhgunema/p/fr45x3jrKou2K0jOHpg3ijmSe+5vFTnnBum2EWfOkkcvP3JeTTTRW2xZPdA8ND
+	wwM4s6Bb3g2esrfDV1Pl3Jv6ktJlcoICxDg9ygevwZ9oDo0CFIn7vMEAs4IhPEYAQtt5gocvuQN
+	GHTQs6+SUY6blqY8ADqQcFzjt8cMV9kfy4mQoc+pc352YaSpkUIKUbs06mvdukQzt6q3sbjTg1R
+	VCV7OVDa07HO6AJxmHYuWZbqj2s8MEMC3OD3U/mkl0qpC1GKMRSN9WD2DWVQv34HEpIL9ZPb22W
+	nK5mQoZ6xYvmFPOcxgPEkAjZRHzE3Q8ycVxfPAnynNTAaPRee3q7GyxYbVHPC7WLqK2SUdmp1Up
+	Dlgkl820qaGmZHD5/f1foewhxJeSa/2Wa+Ucy7ZnQxOslUVeZOoo=
+X-Received: by 2002:ac8:5f4d:0:b0:55f:e8fc:6fff with SMTP id d75a77b69052e-55fe8fc7228mr59391081cf.39.1797229120485;
+        Sun, 13 Dec 2026 22:18:40 -0800 (PST)
+Received: from localhost (drmons0552w-134-41-85-211.dhcp-dynamic.fibreop.ns.bellaliant.net. [134.41.85.211])
+        by smtp.gmail.com with ESMTPSA id d75a77b69052e-55f2fd2a314sm34277961cf.4.2026.12.13.22.18.39
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Sun, 13 Dec 2026 22:18:40 -0800 (PST)
+From: J Sangster <jdsangster24@gmail.com>
+To: Takashi Iwai <tiwai@suse.com>
+Cc: Jaroslav Kysela <perex@perex.cz>,
+	linux-sound@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	J Sangster <jdsangster24@gmail.com>
+Subject: [PATCH] ALSA: hda: Set up the BDL again after loading the DSP on resume
+Date: Mon, 14 Dec 2026 02:18:29 -0400
+Message-ID: <20261214061829.1024971-1-jdsangster24@gmail.com>
+X-Mailer: git-send-email 2.56.1
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -105,144 +97,69 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-X-MS-PublicTrafficType: Email
-X-MS-TrafficTypeDiagnostic: PH8PR12MB7325:EE_|MN0PR12MB5833:EE_
-X-MS-Office365-Filtering-Correlation-Id: a0f8bc58-b504-467b-72a7-08df59aa0695
-X-MS-Exchange-SenderADCheck: 1
-X-MS-Exchange-AntiSpam-Relay: 0
-X-Microsoft-Antispam:
-	BCL:0;ARA:13230040|376014|23010399003|366016|1800799024|11063799006|5023799004|4143699003|56012099006|22082099003|18002099003|6133799003|3023799007|10067099003|261022075727099003|261022105027099003|261028144727099003|261021121427099003|261026140227099003|261009223027099003|261102123227099003;
-X-Microsoft-Antispam-Message-Info:
-	FGvSBfq/Vvr23AIl0OUBzMQYUish3c60MxW6uw64exQutIo2BjtfMGDMeTLNhpJxkJJ30CczVFcObV33x0KZXQs2T4n0O29bZ1q/zui4X59OmixjKoM0YRWmCQwDtvC8ojqVnHDEAUEQ/b5mskiHZJGLLLJtCPpLcY73Cn/CQz2oB7EtkKuL6lbpjNonV6aTXfyaub6zEUltCJWUS54RoyjTy9rv+0evt5bAVX0nqPV+0Ylfk58mldp2yJyFxq7Lw+jXhi17jnA6kSXZz2gMo672nNlXvQBTcvxZydlQXI1WXsWe6DIy4ktx1jyn3Gf/GF3lgV70n8GOw2J8aRHjU/zwSa2hQ0rVL+EumGLzoydz5tWezP2R5Jk3QjOYVQU1923v3xlW7tBIthT5tGSG1fjj57SXTQxYX/SA2N3msM7crVKvZ8qQTx+ePX9yVKOvjS9XOJvXsov8Mm4dHSQsft5gWeQ9pmb2648AAI17F/VVc8ZO8hAtW4EuOdlT2QTjpgRkmPtEBzzdOmXTRti8s/P1HhbuM9ERPvj64Krr8pbwjIMe01qsoRFV8ZzcJhwBhkrhSf92nH78WGbtfcKhtqNBnyu64lna5hr9hOjXGxreUFa+b5QEWv6jbJKOxq+7Ow+ujrFGA3I9YwBV+ApTzlIbNpYS1wbXWGSAFMLjJLM=
-X-Forefront-Antispam-Report:
-	CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:PH8PR12MB7325.namprd12.prod.outlook.com;PTR:;CAT:NONE;SFS:(13230040)(376014)(23010399003)(366016)(1800799024)(11063799006)(5023799004)(4143699003)(56012099006)(22082099003)(18002099003)(6133799003)(3023799007)(10067099003)(261022075727099003)(261022105027099003)(261028144727099003)(261021121427099003)(261026140227099003)(261009223027099003)(261102123227099003);DIR:OUT;SFP:1101;
-X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
-X-MS-Exchange-AntiSpam-MessageData-0:
-	=?utf-8?B?YVNRUGw2NFhmTkNQWnFWNk80d3EvZ3V1OWpIaE94N0lFdFl4cHU0NFlwcEpw?=
- =?utf-8?B?VFhrUHd6Nyt2T0JWVnlaNkY1RUZlZExRaFUvTlRjallta3g1UTBuZ3Z5ZGg0?=
- =?utf-8?B?MW8zRDV4Q1dCOGlrL2RBaWFXR05EankrcTJKdTZibER2MFlvRUgrRnYyY01S?=
- =?utf-8?B?OEZic2lXZGMvbXJvbjFhUmtQNDJzM2RtT1V4NndZcUo5b0l2OGVSRzgwbDNJ?=
- =?utf-8?B?YXZoUVNMQjhMTVVWa1dzWjNiZ0hxMEY0RENaS2ZrMmRYRmFFdWpGNzdTWnhE?=
- =?utf-8?B?ZWVsZzZ6b2xpNkJyTVJtWWVobkhMaTh6Vjg2ejhCTnljTWJ0dm5QWm9LalJI?=
- =?utf-8?B?OEp0ZlVVTXhSamVjM05MU3hwc2NwOVh3VExlWG5HUU02c3ZwL1ZEbUlNQkQ2?=
- =?utf-8?B?NE5vYmJ6NUN3SjNnRUFnamNyVUJyUUFDb0Y1Q3Ewbm80dmk4UDNETXlQUEti?=
- =?utf-8?B?NFRNc1ZtQThORXVFQTY0cHVIdTdROGYrcUxIdWhkRHFpamRheTNEdWRvWUha?=
- =?utf-8?B?Ukl4TWpBeE9YUndFNlJjQmtMcHZ2RXdKVnl1dlU5WDBuU09nMHR5K3IwYlNl?=
- =?utf-8?B?akFoOXZYdTgvaldwR0t1TlpSSDlhVE9hS3hCTjRLcXozcS8rVUt5ZHVMbGV1?=
- =?utf-8?B?bVFLVVhweUpDcUNZVGhLUjh5Uk9pT0dYQjRWdjB5bzh2dmd1cWdxbCtueXhR?=
- =?utf-8?B?MmlkU0pzQXFvcFJKbU1NVEZLQjV0UzRRd0x3NVp3elBES3N5YjZMekJoSmVH?=
- =?utf-8?B?RS9NT2JLYzJweEp3MFNRakR6WlUyanJYTmdlMk9tYlZIWE1FYXBnVE4wT3J2?=
- =?utf-8?B?N1FMMXZnYlIyLzhqMnN1aGh1SExKd2NtVE1tMzNoTzBLTmlrR0xON1lNdFk0?=
- =?utf-8?B?RUIxM0VCdmZmdngvc0RldWhSK200Y2I3a0I3YnJnekVoNkhkeHE3Wmlab1NX?=
- =?utf-8?B?TnNkNS9idXAySTJzS0pWSXF5dVZlL3ViMzVqZklYYVpuZlhGRWxGdnF1MXRo?=
- =?utf-8?B?djRNTlU5dkp4S2dMWXhoTWtWNk9EdzhuRnBnaWo4QUZDcy8rZ3Q0USs5OWVy?=
- =?utf-8?B?WHEydE55V2RxQVBsMFhNSDZ6M2hyWVR5bVpnZHNObGVTVHltVURieFE1U1Z0?=
- =?utf-8?B?TGFHMkVGVno5TG9iSXdUeEhjU3o0K0VObC8zSFFGMStIZnFkK0JvR2FxeG14?=
- =?utf-8?B?ZG5aK29xOGJlaDRVVTR0LzFQVHo5TWZFdWd2aDZscEVaQXdMOEwraHdXVFhY?=
- =?utf-8?B?K0hUYXh1Vi9RMExab2tYbVBORzJPNkZTYjRvbW1CWXIweUs5RUpqdS9vWG9L?=
- =?utf-8?B?K0hkNmNQQVkrcDdFeWhRN3hqSmFvSVUyWWN4QWpmRFJ4SnVuWi9Bcml5eEs0?=
- =?utf-8?B?WUhXcmhKNHBiUEVyNjZ0c3Y1L0ZBNTlid3ZjTS9HamNhaE5nYUk1M1A1Q1l1?=
- =?utf-8?B?M2x3dzV3UHV2eWRVcUNSK3VDaFRDOVVHc1RqS2xsZ1gzYklaS3gvZXpMRTN1?=
- =?utf-8?B?YkFEUVpHSEE3WlprcitDRXdrZkxrQ3RiTS9waWI1TkEvMUUreCtNL0R3ekZ2?=
- =?utf-8?B?Ym9lbzdNY09JT0p3dU02cGJqM1ZNck45TEFlcm5tMEpZTzFSZFFCZnVCREN3?=
- =?utf-8?B?YjB2Uys0NUJxanFDdjNsZ2h6ZHJ6YTFCWkFVbDdTbUxJZlZYdHJVcENHRkhi?=
- =?utf-8?B?NnVkSlluRjA1RjdnWGc1QzFsc05zaWx3MUYvRERCOVdqUTdlcnZFRDMvVWY0?=
- =?utf-8?B?cXNXbStBbmlFYUUwUUlOZFJmYnBvczdDMWhYVjM5Sm5CeHlFN0t3SnI5VjhK?=
- =?utf-8?B?UzFmSE5PZ05mV3ljRDNUU2lYSWNZZ2d5dGI3Q0VvNnZBV2dlYkluNlI2dysy?=
- =?utf-8?B?RE5pOWdIWkZiM2hiT1crMVp3c285Y3ZZVm9JSjArOUloR3owd0FvSHE3VjRt?=
- =?utf-8?B?VnZpTFkwOXQ3alJ1VXpDSEZZM0FRL1BhUUVCSlNWV3BaK3FubWJodHNsMkh3?=
- =?utf-8?B?K0ZHNzZ5cUhsV0IySHB0RnVlTTVpbkRBc3JoYVB3UWR3cTZtZHpJMnhMZ25J?=
- =?utf-8?B?S0dsNDNhT2szU3U3MnBhSU9WK3ZGTFlSMi9NYXRETjRaYjhNR1pqL0FEc3lq?=
- =?utf-8?B?RzBFY3RzeW05ajZubkFuQ3l5U0ZobS82SlFlUXkxNDlNMndoaGloQTJlOGJ5?=
- =?utf-8?B?dXdMQkZLNWdHZXN2MndVNTg0dXF4Y1FtMHU3RTBGSGhpaEM5RSt4Y1RvanMz?=
- =?utf-8?B?RXVXMkE5NG5nSG5Dc3JuWkhYWTluQTlPRk82MzhLdXViak9kSjBLVEtSMGxW?=
- =?utf-8?B?b2lzTHJST2M1SGxGVlFuUldnTlVZeE1mNmtuRGZVV3d6ZDNKNTgvZz09?=
-X-OriginatorOrg: amd.com
-X-MS-Exchange-CrossTenant-Network-Message-Id: a0f8bc58-b504-467b-72a7-08df59aa0695
-X-MS-Exchange-CrossTenant-AuthSource: PH8PR12MB7325.namprd12.prod.outlook.com
-X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 14 Dec 2026 06:18:10.5322
- (UTC)
-X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
-X-MS-Exchange-CrossTenant-Id: 3dd8961f-e488-4e60-8e11-a82d994e183d
-X-MS-Exchange-CrossTenant-MailboxType: HOSTED
-X-MS-Exchange-CrossTenant-UserPrincipalName: SQbtfXEf/ofiudW9jlNHfHozAyMxQX6sDlaDp58Zbws5pmSVWskzLwqDG7b9WgQRLQvnQyPuwsoi8IlmsTEvTQ==
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: MN0PR12MB5833
+Content-Transfer-Encoding: 8bit
 
+When a PCM stream is open over a system suspend, loading the DSP firmware
+on resume borrows the first playback stream from it.
+snd_hda_codec_load_dsp_prepare() saves struct azx_dev and
+snd_hda_codec_load_dsp_cleanup() restores it, but the BDL itself isn't
+saved: snd_hdac_dsp_prepare() writes the entries of the DSP buffer to the
+same memory, and that buffer is freed in the cleanup.
 
+The next prepare of the PCM calls snd_hdac_stream_set_params(), which
+only sets up the BDL if the buffer size, the period size or the format
+has changed.  They are the same as before the suspend, so the stream is
+started with the BDL of the freed DSP buffer.
 
-On 12/10/2026 9:13 PM, Mario Limonciello wrote:
-> + Shyam
-> 
->>> You are adding a new u16 member.  How can you possibly have the same 
->>> size struct?  Is it because it wasn't __packed and the compiler thus 
->>> had left space for it to be u32 anyway (IE you got lucky)?
->>>
->> struct hsmp_message uses #pragma pack(4) — not __packed (1-byte), so 
->> the overall struct size still gets rounded up to a multiple of 4. 
->> Before this patch, the last field (sock_ind, a __u16) ends at byte 
->> offset 42. GCC itself (via -Wpadded) flags that it must pad the 
->> struct's total size up to the next 4-byte boundary — 44 — even with 
->> nothing declared there:
->>
->> BEFORE: offsetof(sock_ind)=40, data ends at 42, sizeof(struct)=44  → 2 
->> bytes of invisible trailing padding
->> AFTER:  offsetof(sock_ind)=40, offsetof(smu_response)=42, 
->> sizeof(struct)=44 → same 44, smu_response fills exactly those 2 bytes
->>
->> So it's not luck — it's specifically why smu_response is __u16 (not 
->> __u32, which wouldn't fit in a 2-byte gap) and placed as the very last 
->> field (anywhere else would shift other offsets). If the struct had 
->> been __packed instead of pack(4), this wouldn't have worked and the 
->> size would genuinely have grown by 2 bytes.
-> 
-> Got it.  Well it's fortunate that you used #pragma pack(4) then if this 
-> goes forward.
-> 
->> The six status codes we currently map (HSMP_STATUS_NOT_READY, 
->> HSMP_STATUS_OK, HSMP_ERR_INVALID_MSG, HSMP_ERR_INVALID_INPUT, 
->> HSMP_ERR_PREREQ_NOT_SATISFIED, and HSMP_ERR_SMU_BUSY) are generic, 
->> well- defined HSMP status codes.
->>
->> However, unsupported or malformed requests may be rejected by the SMU 
->> with implementation-specific status codes.
-> 
-> But those are also well defined by the SMU.
-> 
->>
->> Furthermore, each new SMU firmware revision or CPU generation may 
->> introduce additional status codes that are unknown at the time the 
->> driver is released.
-> 
-> And thus the driver would get updated when codes are made available.
-> 
->> Without exposing the raw SMU response, supporting those new codes 
->> would require a kernel update, upstream acceptance, release 
->> propagation, and potentially backporting for every newly discovered 
->> status value.
->>
-> 
-> Yup, IoW - working upstream like any other part of the driver.
-> 
->> Exposing the raw SMU status allows userspace applications to handle 
->> and interpret new or platform-specific responses immediately, without 
->> requiring driver changes for each newly introduced SMU status code.
-> 
-> Seriously; how frequently are you thinking these error codes are going 
-> to change?
-> 
-> I really think if you enumerate the error codes available for Zen 6 
-> you'll have a complete list.
-> 
-> Zen 7, maybe you'll get a code or two more.  But you'll be making 
-> changes to the driver /anyway/ for Zen 7.  So add the new codes then.
-you're right.
-I'll drop smu_response from this series entirely in v5 and keep the
-existing errno mapping in __hsmp_send_message() as the interface.
+On a Sound BlasterX AE-5 Plus (1102:0012, subsystem 1102:0191) with
+kernel 7.0, playback was dead after a resume from S3 with a running
+stream: the PCM was in the RUNNING state, but the hardware pointer stayed
+at 0 and there were no interrupts until the PCM was closed and opened
+again.  The IOMMU reported:
 
-If/when a future generation's SMU introduces additional status codes,
-we'll add them to this mapping as part of that generation's enablement
-patches, the same way new message IDs get added today.
-v5 will just be patch 1/2 (the num_args validation fix), with patch
-2/2 dropped.
+  snd_hda_intel 0000:07:00.0: AMD-Vi: Event logged
+    [IO_PAGE_FAULT domain=0x001c address=0xfec80000 flags=0x0000]
+
+snd_hdac_dsp_cleanup() does clear these parameters, but restoring the
+saved struct brings the old values back.  Clear them again after the
+restore, so that the next prepare sets up the BDL for the PCM.
+
+Tested on the same AE-5 Plus with the fix applied to Ubuntu's 7.0 kernel:
+a stream that was playing when the system went to S3 kept playing after
+the resume, a new stream played too, and there were no IOMMU faults.
+
+Fixes: eb49faa6a470 ("ALSA: hda - Fix abuse of snd_hda_lock_devices() for DSP loader")
+Assisted-by: Claude:claude-opus-5-5
+Signed-off-by: J Sangster <jdsangster24@gmail.com>
+---
+ sound/hda/common/controller.c | 11 ++++++++++-
+ 1 file changed, 10 insertions(+), 1 deletion(-)
+
+diff --git a/sound/hda/common/controller.c b/sound/hda/common/controller.c
+index 18dae022b324..9f6edc71d5f1 100644
+--- a/sound/hda/common/controller.c
++++ b/sound/hda/common/controller.c
+@@ -1007,8 +1007,17 @@ void snd_hda_codec_load_dsp_cleanup(struct hda_codec *codec,
+ 
+ 	snd_hdac_dsp_cleanup(hstr, dmab);
+ 	guard(spinlock_irq)(&bus->reg_lock);
+-	if (hstr->opened)
++	if (hstr->opened) {
+ 		*azx_dev = chip->saved_azx_dev;
++		/*
++		 * The BDL still describes the DSP buffer, which is freed now.
++		 * Forget the parameters so that the next prepare sets it up
++		 * again for the PCM.
++		 */
++		hstr->bufsize = 0;
++		hstr->period_bytes = 0;
++		hstr->format_val = 0;
++	}
+ 	hstr->locked = false;
+ }
+ EXPORT_SYMBOL_GPL(snd_hda_codec_load_dsp_cleanup);
+
+base-commit: 443056e0eb0c52be46f7a54fc0e436d6cbbde09a
+-- 
+2.56.1
 
