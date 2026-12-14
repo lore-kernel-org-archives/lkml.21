@@ -1,44 +1,44 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797233361;
-	b=ri/hIBlbLXpt8gd+GuavWU1wU/tnmav6x58ah2MlI7ZVdgR+mPYIIimd9dcD32Je4b30
-	 avBBkNDVe/lSQGSs75Znol3HMxGFwLh7KKfPlGV5XSwiQk5kGiX1AYI8S9Lk3Z+s7lcz4
-	 D/EuGiRJ+DhFOG5XSMADe7Oh7i/owsCEodGpPw0TS9RPlXRWNf7DSrpYb0ma3amEenKKB
-	 ItgYSw5sjFp9847SFSqSXrsFmGDAWTcm9LAT/o/aID0TUi9AlYY3bA0fZS5HG68JIbAEV
-	 po0vhQ8cHFnupF1NQl19zMebqIuGP4Q9xKqj2IbUeB2nDUlJQ8uNEjTeFLJc8P21vEg==
+	t=1797233362;
+	b=CHolcFV7aGmxeK8u9cq91u7WYU8jrP5NZ4VVu+i52SaHRc4it1bse09z/bC1USrb2r/n
+	 rqfz+d94dAVBgpxFI0UADNAGsHVkRz0ciPVBzXpdjUGE6Hhrvc5w3Gr8awVPok1FdJ7xl
+	 BWvMQoWFXrVN3l6W1+qBpUj583te5KnE9GmHkrlXbeLLe146saTNqn8GWnlg9HWH3AoDy
+	 FGIntpoetxF7ehPM7qm9r4gc+llftSkI6b/C+8VxP9t7KOmelSuz54wsPA77y+eeyGE5g
+	 Yrftxihfcwj+GI2arsSjj1gEg1nVjQc654s4BgYzi3sacYdt4d7+7EsFNwGlmVOVBzw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797233361;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797233362;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
-	bh=JDGqJMk7nRmTzjCXLwordJuH/LEFDjg4U1pOunjx/rg=;
-	b=j5aENkxaJ1vTe6GLHzpzKxfRlInKu+ws8iPNDAhAy9sydmgfKYwSNo8jLEGqAdrtNuOH
-	 mmUDXIvp9vt7h575KcNG1lSAnivaw1RNMbYJhfyfWvz7pFGp/RVOFtZwHwslryM8OjdmK
-	 5dYP7hKmzPQvrw9nLRCwtWA6keRGA7dfZFp5wvoz1yvKR90zuQGv0I7tu974Djekv0B5h
-	 3yH24+MgdtyV3wcmUvG7orajSU4W6fEfOGZrI4+M0mcV3UVQK3NcEWxNXio4UWhoP6kpA
-	 O2qJBVaQp1+toc7oGrPu/lAgWtP9lHNz++obsGr6GpU829DAhFk1fJYHwIwSGim5Uxg==
+	bh=qMR9urgQwBZIeDCWcPohDU8NknsVjQIgyq7Y+iwhkWA=;
+	b=DbQWTirpim6NSCiJ2YWveA1AWQjXlAs8ZhQvDrNNCdUDDkhgAwG5bS+LI/IFZkjJSebp
+	 Tq53C0avGpgG3J+vRMPfD0e1Yu4MP+yt5dfKXl5viSm71LaH40YCV0MFD9ijPk8b/XuyH
+	 e0G7UsiNS5NpkUe/Rm9wDeRR6Gy92V7MccBNVS7zD/9+xqGNDYPvqsiBekRSpXdIlhvAM
+	 VKQOxwixPNLL/b6J5dnaemvhAEk2z7r1pkJKHhBcA3UkGLRLNGdI7QyXkCeq/FPkQJfIV
+	 2j5vqvkUo4XgJ9z1xmwejramdVIEHAl0rnuZUBVDoWta2sjnXEy9iE3rsRTM7HlZjKg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=OcpThVZ1;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ZoyXFPc+;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4BAA5606BD14;
-	Mon, 14 Dec 2026 07:29:21 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 80C21606BD3B;
+	Mon, 14 Dec 2026 07:29:22 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=OcpThVZ1
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 60FCF1F01576;
-	Mon, 14 Dec 2026 07:29:20 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ZoyXFPc+
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id B69071F01566;
+	Mon, 14 Dec 2026 07:29:21 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797233360;
-	bh=JDGqJMk7nRmTzjCXLwordJuH/LEFDjg4U1pOunjx/rg=;
+	s=k20260515; t=1797233362;
+	bh=qMR9urgQwBZIeDCWcPohDU8NknsVjQIgyq7Y+iwhkWA=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=OcpThVZ1S+v5tNh8IpX6F06sID1l6mV+e+OpBcYQfAhrrdrUqaDsfeHjrQFahqcli
-	 0Nk+o+hlSBhXnol7rTUb+lKiayWvad68BRL4CRsCIVpaiNBTuXEqxJxYGVV992zfVX
-	 VGHZFlFOo1OYdnCKN1NAB0qtw5LURacgdvOa22XhAaOMWS50fTUUTGE6ET5GuUzEoa
-	 OxJtL3QHgRIjcfTr/gea5UU8dSbl51Ue5nJ4L+O0TJvRRFXzv26L80K4nB4DQTwEja
-	 GUGH1dJRAiBdyas5M+ZaKIbDlbo3E0i8RswCZP6dknFZib1m/t28y3pOeKbp3nr8J6
-	 aRyUVl2bKKhjA==
+	b=ZoyXFPc+g8GBHmR0AqEwMc4lgpyzTcboSiJ+jQZDqW3d+thiEvdm6in0HW6ndyTE0
+	 t5bIZDJgEbwuXChhVJWcPziqLoola/sEtGHIBPL8y0Yi4XbBQjijjnho5mZO+U8Ge8
+	 XaB2zQ1qQ6JB9PsjZYfTyBiw8InP0uZWceFkQOi4iimEEtOLNzUDNNPFwStJlM4VAN
+	 cNAv1kDYxAwzBPDhGyUZLybQB7wjyASESx5i6dwt1Rp/2eKpW2gZNErZROshm54CVm
+	 Hfwys6N7iwJlf2dAXE6mQ1KeLNitgBPmwwd15jnj0wO4o2sN9KWyJzY1yc2bHScMP8
+	 pYLd3BetNIg2w==
 From: Josh Poimboeuf <jpoimboe@kernel.org>
 To: x86@kernel.org
 Cc: linux-kernel@vger.kernel.org,
@@ -55,9 +55,9 @@ Cc: linux-kernel@vger.kernel.org,
 	Herbert Xu <herbert@gondor.apana.org.au>,
 	Miroslav Benes <mbenes@suse.cz>,
 	Petr Mladek <pmladek@suse.com>
-Subject: [PATCH v5 15/22] objtool: Prevent kCFI hashes from being decoded as instructions
-Date: Sun, 13 Dec 2026 23:28:30 -0800
-Message-ID: <9fbf28099385484207d2b92d6d2a53b63a1bfaa3.1797232818.git.jpoimboe@kernel.org>
+Subject: [PATCH v5 17/22] objtool/klp: Filter arm64 mapping symbols in find_symbol_by_offset()
+Date: Sun, 13 Dec 2026 23:28:32 -0800
+Message-ID: <0de7606c072df3439d172560510a9fd9a29791bc.1797232818.git.jpoimboe@kernel.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <cover.1797232818.git.jpoimboe@kernel.org>
 References: <cover.1797232818.git.jpoimboe@kernel.org>
@@ -71,104 +71,32 @@ List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261214072830.hrx0mohlMgWRR6mho60yNi_IL9IhQc6RcZQ0iGezNUM@z>
+Message-ID: <20261214072832.cRkL2SFVKg-GjU1jF4UOpBL9vxD_68Adv6KJHUkA_cU@z>
 
-On arm64 with CONFIG_CFI=y, Clang places a 4-byte kCFI type hash
-immediately before each address-taken function entry.  Since these
-hashes are in the text section, objtool tries to decode them, leading to
-unpredictable results (e.g., ""unannotated intra-function call").
-
-arm64 toolchains use mapping symbols to annotate boundaries between code
-and data.  Use those to just mark such "instructions" as NOP so objtool
-ignores them.
+ARM64 ELF objects contain $d/$x mapping symbols (STT_NOTYPE) at offset 0
+in data/text sections.  These aren't "real" symbols so filter them from
+find_symbol_by_offset(), consistent with the existing section symbol
+filter.
 
 Acked-by: Song Liu <song@kernel.org>
 Signed-off-by: Josh Poimboeuf <jpoimboe@kernel.org>
 ---
- tools/objtool/check.c               | 14 ++++++++++++++
- tools/objtool/include/objtool/elf.h | 23 +++++++++++++++++++++++
- 2 files changed, 37 insertions(+)
+ tools/objtool/elf.c | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/tools/objtool/check.c b/tools/objtool/check.c
-index 59cf39ced21fe..16bd06c3cd571 100644
---- a/tools/objtool/check.c
-+++ b/tools/objtool/check.c
-@@ -437,6 +437,8 @@ static int decode_instructions(struct objtool_file *file)
+diff --git a/tools/objtool/elf.c b/tools/objtool/elf.c
+index 2b8d3ab869017..0eed690cb2b55 100644
+--- a/tools/objtool/elf.c
++++ b/tools/objtool/elf.c
+@@ -160,7 +160,7 @@ struct symbol *find_symbol_by_offset(struct section *sec, unsigned long offset)
+ 	struct symbol *sym;
  
- 	for_each_sec(file->elf, sec) {
- 		struct instruction *insns = NULL;
-+		struct symbol *map_sym;
-+		bool is_data = false;
- 		u8 prev_len = 0;
- 		u8 idx = 0;
+ 	__sym_for_each(sym, tree, offset, offset) {
+-		if (sym->offset == offset && !is_sec_sym(sym))
++		if (sym->offset == offset && !is_sec_sym(sym) && !is_mapping_sym(sym))
+ 			return sym->alias;
+ 	}
  
-@@ -463,6 +465,8 @@ static int decode_instructions(struct objtool_file *file)
- 		if (!strcmp(sec->name, ".init.text") && !opts.module)
- 			sec->init = true;
- 
-+		map_sym = list_first_entry(&sec->symbol_list, struct symbol, list);
-+
- 		for (offset = 0; offset < sec_size(sec); offset += insn->len) {
- 			if (!insns || idx == INSN_CHUNK_MAX) {
- 				insns = calloc(INSN_CHUNK_SIZE, sizeof(*insn));
-@@ -487,6 +491,16 @@ static int decode_instructions(struct objtool_file *file)
- 
- 			prev_len = insn->len;
- 
-+			/* Use mapping symbols to skip data in text sections */
-+			sec_for_each_sym_from(sec, map_sym) {
-+				if (map_sym->offset > offset)
-+					break;
-+				if (is_mapping_sym(map_sym))
-+					is_data = is_data_mapping_sym(map_sym);
-+			}
-+			if (is_data)
-+				insn->type = INSN_NOP;
-+
- 			/*
- 			 * By default, "ud2" is a dead end unless otherwise
- 			 * annotated, because GCC 7 inserts it for certain
-diff --git a/tools/objtool/include/objtool/elf.h b/tools/objtool/include/objtool/elf.h
-index 34572d8fccc6b..6dfb695ec2df9 100644
---- a/tools/objtool/include/objtool/elf.h
-+++ b/tools/objtool/include/objtool/elf.h
-@@ -297,6 +297,26 @@ static inline bool is_notype_sym(struct symbol *sym)
- 	return sym->type == STT_NOTYPE;
- }
- 
-+/*
-+ * ARM64 mapping symbols ($d, $x, $a, __pi_$d, etc) which mark transitions
-+ * between code and data.
-+ */
-+static inline bool is_mapping_sym(struct symbol *sym)
-+{
-+	return is_notype_sym(sym) && strchr(sym->name, '$');
-+}
-+
-+static inline bool is_data_mapping_sym(struct symbol *sym)
-+{
-+	const char *dollar;
-+
-+	if (!is_notype_sym(sym))
-+		return false;
-+
-+	dollar = strchr(sym->name, '$');
-+	return dollar && dollar[1] == 'd';
-+}
-+
- static inline bool is_global_sym(struct symbol *sym)
- {
- 	return sym->bind == STB_GLOBAL;
-@@ -509,6 +529,9 @@ static inline void set_sym_next_reloc(struct reloc *reloc, struct reloc *next)
- #define sec_for_each_sym(sec, sym)					\
- 	list_for_each_entry(sym, &sec->symbol_list, list)
- 
-+#define sec_for_each_sym_from(sec, sym)					\
-+	list_for_each_entry_from(sym, &sec->symbol_list, list)
-+
- #define sec_prev_sym(sym)						\
- 	sym->sec && sym->list.prev != &sym->sec->symbol_list ?		\
- 	list_prev_entry(sym, list) : NULL
 -- 
 2.56.1
 
