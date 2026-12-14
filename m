@@ -1,64 +1,123 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=188.165.52.147
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=205.220.180.131
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797251802;
-	b=Lzlok11cnS2ayQXSyEFQi8xC9+QfIuQgZFw68UhDu/hXpryoVMCYbZX1l0+MZ6rpXLpe
-	 ChPAn4pOmd2VYMLZFDvLomMiE72tEItA+wKPJjjmDmDpq8qk4LCuS9P1d2sW0Fl7EFJTd
-	 l7zO83Zs4p7URMCVGVL2SsYVwQesljIvKZBBHRvF1mSP9lGqHwxUDfUFuZqo8b3rLvsBy
-	 QNxavyn+EYqy6dMcG++2+UreSC51lS3+K4i5eunQyln+VIhIcXgUNLxdD5/VxoQnsY16O
-	 Tn8QCfffGhtwyGL5MDeShWyx3QwIra7+s3r5+58gPlEkXowXPdfl8YbWKUMp3i4Vaeg==
+	t=1797251808;
+	b=09XMRG4FXLFL4x9/T4Z1QTP0+4GY+YdREFzi53bmVnWjl+8YHmK/pb8wZXdq1B9s5jxs
+	 ugElOD7o03p2PjFFTzfEMv80BHBgSYaWBiHhx0RDEfzPJ8ZALQGZDVn/Wo7zwTwzyu83K
+	 KiN+eXP/XcrkAIdRkkuKTFMMXp9wHeBbfthQhF/oFLAM2LCg6EPiGObhqU5P2SqvMCWm+
+	 mXQpu/SXM4WV3f8hW1wUt0ShDldm0IrrjwD+exvuCHTq4MXhhq6TGgPfIRS7VOs8tRgPu
+	 i4M+dQ6Sn4y2EmZBBvC/b93AwmEPCMHFmscbA57REa3213hJ8JaEFAyrk2/YFC3Fgug==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797251802;
-	h=DMARC-Filter:Received:Received:Received:X-OVh-ClientIp:From:To:Cc:
-	 Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
-	 Content-Transfer-Encoding:x-ovh-tracer-id:X-VR-SPAMSTATE:
-	 X-VR-SPAMSCORE:X-VR-SPAMCAUSE:DKIM-Signature;
-	bh=SLjbvwZTlqO7r3DQmhTwDNNqtJ4OicmZ1G2QCTFV3kY=;
-	b=0bfvuxESD93ffgqOqb62Kb2Bz2yBWmYkPRuLgG2Wl5EC5FTKq1znWIy3OWR+VWgY3ekf
-	 JRA2QAxFibIhZsk7vSJPyv6JuEjrMO16o655X+6OWWnMgMFOC4OQN67OZZZK6p+9uPwS4
-	 9WxGe297UDujqS1OzxGRQRHM1EayPkBQqWA41bvu0eoghdl9vg0dZXCSAB6oH13X6Wbls
-	 AITiJbcBilxvvWwzwVZqmzcAV9Gf2Drzo8J+53MgPLAGYxneP0/1f/K4A1N3iubJfKsMO
-	 ono7faYVje9ZQtOijn2v9RgLyhiCUcUn3KIcbLCzbzf5Xt5zpeplZ97dCGrFDGYiFZw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797251808;
+	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:
+	 DKIM-Signature:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:X-Received:Received:Date:From:
+	 To:Cc:Subject:Message-ID:References:MIME-Version:Content-Type:
+	 Content-Disposition:In-Reply-To:X-Proofpoint-Spam-Info:
+	 X-Proofpoint-Spam-Details-Enc:X-Authority-Analysis:
+	 X-Proofpoint-ORIG-GUID:X-Proofpoint-GUID:X-Proofpoint-Virus-Version:
+	 X-Proofpoint-Spam-Details;
+	bh=fpVgEGmV+hQ1jXpagzienlHGbys8ohagNIpp0WRSdFs=;
+	b=tnfjccKdxs6ilg0tWu2Q41/FvE3vSBAM8ozQaLG+IkqM/xWaEKew+h0hGo0+y2b++c+n
+	 ZP91DJKh0qVPotMdqA/d1KTBDj1pWJJzW4xz96YgKLnvG23MBnMl+fGipHVf9g6tNjBrc
+	 /A52eFSQemDZXQmdkqI+M+BkNfasHNWzJOGozlWA59VFLWSUKyLPtTbO8E07xC5Q7Jvpp
+	 ic1Y4h+C5qCSYj+n/PsFXDHSE7s7+CZ8aMNPc8lbtQvHpyPenwHDUz8sM3Powasl18CVU
+	 qODhshi+E3uBd+iiEMDgAc1go/s7MdcbOLlROR9HczWMWYGXzkZvd3pCXtuRUDpMpVA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=axos-project.com;
-	spf=pass smtp.mailfrom=axos-project.com;
-	arc=none smtp.remote-ip=188.165.52.147
-Received: from 8.mo560.mail-out.ovh.net (8.mo560.mail-out.ovh.net [188.165.52.147])
+	dmarc=pass header.from=oss.qualcomm.com;
+	spf=pass smtp.mailfrom=oss.qualcomm.com;
+	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=amWY00JN;
+	dkim=pass header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=kEgLtyvJ;
+	arc=none smtp.remote-ip=205.220.180.131
+Received: from mx0b-0031df01.pphosted.com (mx0b-0031df01.pphosted.com [205.220.180.131])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 68E30606A338
-	for <linux-kernel@vger.kernel.org>; Mon, 14 Dec 2026 12:36:41 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 68E30606A338
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=axos-project.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=axos-project.com
-Received: from director1.ghost.mail-out.ovh.net (unknown [10.109.231.96])
-	by mo560.mail-out.ovh.net (Postfix) with ESMTP id 4jp06V2RjHzBG6C
-	for <linux-kernel@vger.kernel.org>; Mon, 14 Dec 2026 12:36:34 +0000 (UTC)
-Received: from ghost-submission-7ccd8bbbb6-v6q2x (unknown [10.110.178.32])
-	by director1.ghost.mail-out.ovh.net (Postfix) with ESMTPS id D640CC113D;
-	Mon, 14 Dec 2026 12:36:33 +0000 (UTC)
-Received: from axos-project.com ([37.59.142.107])
-	by ghost-submission-7ccd8bbbb6-v6q2x with ESMTPSA
-	id 4YnXJtHiH2v7QjUAQcvvKw
-	(envelope-from <ardox@axos-project.com>); Mon, 14 Dec 2026 12:36:33 +0000
-Authentication-Results:garm.ovh; auth=pass (GARM-107S00176fa34bb-92fd-4c82-8ed6-b571a2063e55,
-                    EC41BADA061CB7C1022A73FD914CFC8E104BB868) smtp.auth=ardox@axos-project.com
-X-OVh-ClientIp:185.13.180.223
-From: Adrian Arjoca <ardox@axos-project.com>
-To: jic23@kernel.org
-Cc: ardox@axos-project.com,
-	bentiss@kernel.org,
-	jikos@kernel.org,
-	linux-iio@vger.kernel.org,
-	linux-input@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
-	srinivas.pandruvada@linux.intel.com
-Subject: Re: [PATCH v2 4/4] iio: light: hid-sensor-prox: Initialize default low presence threshold
-Date: Mon, 14 Dec 2026 13:36:31 +0100
-Message-ID: <20261214123631.49292-1-ardox@axos-project.com>
-X-Mailer: git-send-email 2.56.1
-In-Reply-To: <20261213190001.19e397b4@jic23-hlaptop>
-References: <20261213190001.19e397b4@jic23-hlaptop>
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 78CAF606A32D
+	for <linux-kernel@vger.kernel.org>; Mon, 14 Dec 2026 12:36:47 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 78CAF606A32D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.qualcomm.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oss.qualcomm.com
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=amWY00JN;
+	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=kEgLtyvJ
+Received: from pps.filterd (m0279872.ppops.net [127.0.0.1])
+	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BEBHSev633730
+	for <linux-kernel@vger.kernel.org>; Mon, 14 Dec 2026 12:36:46 GMT
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
+	cc:content-type:date:from:in-reply-to:message-id:mime-version
+	:references:subject:to; s=qcppdkim1; bh=fpVgEGmV+hQ1jXpagzienlHG
+	bys8ohagNIpp0WRSdFs=; b=amWY00JN23+zWMZswYHYW42k6Mi8o7d8ZDP5c9zU
+	yeZlu5vPJIGGGsMMc2plmUXocAdT0bVUwS807gH5R9cCJ+SP6tZeLxdGsEOAYPlj
+	QSl2ijZ5D/UKa/9vQtcRds7ZwruGV3wUFpuhCJ2lgct0HvCbone7PyONcJ0q5Oj7
+	P7Pw6hClJb51USOAS6VLHRqTbmIf/EEW6e8n2JvLCw2B4y0TolvWgG+3iyHp1J1E
+	It1KSdzBBGV+3qFUXU4B1pXOiZlPz5trdxSMX/2ZCbYA3ADgwmnKBCfyFV4piVju
+	n/LoYp6Ylm/KIm1YmXs18VTZWKrX7m05/MKaZPgK0IqCHg==
+Received: from mail-vs1-f70.google.com (mail-vs1-f70.google.com [209.85.217.70])
+	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jj5vsj6nc-1
+	(version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
+	for <linux-kernel@vger.kernel.org>; Mon, 14 Dec 2026 12:36:46 +0000 (GMT)
+Received: by mail-vs1-f70.google.com with SMTP id ada2fe7eead31-7cc48fbca26so410388137.3
+        for <linux-kernel@vger.kernel.org>; Mon, 14 Dec 2026 04:36:46 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=oss.qualcomm.com; s=google; t=1797251806; x=1797856606; darn=vger.kernel.org;
+        h=in-reply-to:content-disposition:content-type:mime-version
+         :references:message-id:subject:cc:to:from:date:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=fpVgEGmV+hQ1jXpagzienlHGbys8ohagNIpp0WRSdFs=;
+        b=kEgLtyvJFjlxME/7FyPUPWUEttyTRBTwXsAmyehlKWhBLOEwKfMADl/2mYFH8MhfsJ
+         1p+6VhG5fse06xDvoVdihDA8kSRR/+p2REB9GZx9f7hPq8gLmQcVKSdYlfzxa/LTgaNr
+         G4kcgoMBafZOXHfeJLItHsbVL/pwiCRrkOhUAAuu0H2U93dcpmZBiWstMCVdDhZtKRtS
+         zIQOgxtIQsxsKX261T+ZI/RHWrBG16xMqkdfK3xlVZupeKIFiWFcHGEE/UteA5KI83zk
+         KwHqKz/1/aevUAc+GigNE8nKktgpd+nzUcK7RT34Q7GVuvCC+Kv8XYJI8cdlCT8265Oe
+         jYoQ==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797251806; x=1797856606;
+        h=in-reply-to:content-disposition:content-type:mime-version
+         :references:message-id:subject:cc:to:from:date:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=fpVgEGmV+hQ1jXpagzienlHGbys8ohagNIpp0WRSdFs=;
+        b=FN5fP4k3Vou3ytURbxFulSIG1pjINwzvF/xioBsMo7R8LWoTzjBFXrUxkc9DTdKBmr
+         BlUO9w119rAXLpI59bu8RkzHdvZlXfyjXH3hcawYYAFbSCiJ8SEMd3rXqzsFDrxXmaTw
+         7aEKVUgbFWgmJtDcHUMdflqYxVp8S5LeHNv7OMBVIFawmKwGjbTOwDEUDkoLpPgA5ApI
+         odf+EjPFgKXP3xrqtvCLzQ1Wwq27rFihYAESqr8YXvZXjNAII7dxdHK38grI6GvJs6Vh
+         xIxaH69M9gG+8crXVKOr/WXJetAK7NxQ5lTSMaHcLi7x7ZlAnk4e7J8NuLpTwHJ/CrZy
+         LuQg==
+X-Forwarded-Encrypted: i=1; AL+hErE5XQRkrIyXMWg0qZsgofgYfID6g5z25b06vQd9gxXj2RU71o1O1W+1XliFiP6w/6c7B4ZqybvUyi4RZaw=@vger.kernel.org
+X-Gm-Message-State: AB4q+uEt+f0EobDZpqxrLsvuRd5x6hgYpDjUmpt99CgZ6x3A7pnc3P4Z
+	O0fynFSX0agSLiW5ZltdAW1JkEZ9zlY+Ck1sOgqXcRIOihq2IvpNeen95Nf3npLvM2MrmC9YXHb
+	CKCu1gjKjbYu+sqgyUrqwWdLnWHydfibq6RFrB/W/2VrOewlAraQU5ZEG+p26mUDZZHJvDN7EOr
+	8=
+X-Gm-Gg: AZFdTZfh37+AO4mpEO/9oNqR1ldDmILOW/J6ZLwE2F4DMv1e00Tb77rTcu75MZxM2MD
+	OpCt73SOPiCw0tVGbn+TbjHCw9uiFdngApqyedFPBVp6FhoJvEGD6c3qKr2qbaHYOZbzz/nQtYG
+	2x4yWwvA6ldCIRNNHh2opJEnBtOrU3WInK28aL9aEdO8UZkegphthu15upkA4mw3J/QyCxqU6Cb
+	b2xZv/2vM8Ggw+RT0SE8k5IiqfRQmiAqoS6TB8yk91LK0vWm2ffOkAivn/y2G6WtkeWlGiU6Cym
+	/BAq6wsEqOxMtKbhKcZAuGAU65CXyV67f+thj0rjJ1bcG/m25OwFezDrdrnkAezCq0BQJ5Armqw
+	anHiMbxDNofricWi40WDmruQu7ePMCRlfd/fVLQGwiYn2NprYWwBFsZk9z+iy5HycberLrMuE
+X-Received: by 2002:a05:6102:8091:b0:7c3:a6f0:99cb with SMTP id ada2fe7eead31-7db8e1e224amr2809156137.33.1797251805520;
+        Mon, 14 Dec 2026 04:36:45 -0800 (PST)
+X-Received: by 2002:a05:6102:8091:b0:7c3:a6f0:99cb with SMTP id ada2fe7eead31-7db8e1e224amr2809141137.33.1797251804808;
+        Mon, 14 Dec 2026 04:36:44 -0800 (PST)
+Received: from oss.qualcomm.com ([82.77.161.26])
+        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4e64d263df2sm10198603f8f.53.2026.12.14.04.36.42
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Mon, 14 Dec 2026 04:36:43 -0800 (PST)
+Date: Mon, 14 Dec 2026 14:36:42 +0200
+From: Abel Vesa <abel.vesa@oss.qualcomm.com>
+To: Shawn Guo <shengchao.guo@oss.qualcomm.com>
+Cc: Bjorn Andersson <andersson@kernel.org>,
+        Konrad Dybcio <konradybcio@kernel.org>,
+        Abel Vesa <abelvesa@kernel.org>, Rob Herring <robh@kernel.org>,
+        Krzysztof Kozlowski <krzk+dt@kernel.org>,
+        Conor Dooley <conor+dt@kernel.org>,
+        Ekansh Gupta <ekansh.gupta@oss.qualcomm.com>,
+        devicetree@vger.kernel.org, linux-arm-msm@vger.kernel.org,
+        linux-kernel@vger.kernel.org
+Subject: Re: [PATCH 06/14] arm64: dts: qcom: kodiak: Use hex for fastrpc
+ compute-cb unit addresses
+Message-ID: <pfrrc4lrikkfdhgsigpa3sm6m3c5dhgkwuqdl5thyw4wf2ob3w@pdwr46vh42z6>
+References: <20261213075441.37369-1-shengchao.guo@oss.qualcomm.com>
+ <20261213075441.37369-7-shengchao.guo@oss.qualcomm.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -68,76 +127,47 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-x-ovh-tracer-id: 16344125999178050133
-X-VR-SPAMSTATE: OK
-X-VR-SPAMSCORE: 0
-X-VR-SPAMCAUSE: dmFkZTFoVDfJPYT83uMQnM3eG9/fAAyubXfwhUA6vawYav4b8gnmXSfAvI2NATPo6rJFvmoLfrHoixE9kt4eUJI2XrO1JDi1qR063zbjMDBPbCTpDu0ir+N3ml+FJDuVjx6OSRF8W9lME1EaJ9ecGN8NjiHVXBzVLn/bw+bW1bHvLiZ5uL8d52ATQd7iNlaq0eYcZxoHzyS4XvEcebxq5bY/zV4vPomv+qf2whwGU7hbcenkNy6iE8moQWDvfzbRPxvASzzPPtdA3qdjTsxyXt12x7iD8VdgOc0OwNApf8/fBJP8vJBPwZB4GG3aK4X9TU03eRDFCbeuj5aB/1ji7aeoG4/AYaJI3Jd6jyXH+WbxcEt1NxPgFKExeqQUlKOpbwCDJbc7Kq7SMkQI4I6J3N200BMh3Cq9AjlXKS7SH4AYNSiR6Ofi4SZVtdDGAdUoHN4EKdgj0WXY3BVMqrSybhMQvYu0Zf2tTKjVEAQ+PLn4vD5hwW4Oem3qhPsFcXFJsVH9e71KzWx7VYn/dOie5cw8LW8UKaLXVUrDGtTxj2l4OhJ1tqEd3gbgQiHcvsRZlwx2B5FVlMSpGL/ZlY8enZNLK73UryU9LbKAh9cnjWE8LFjsj/cYL79U46ukOILOKaKulXREOfApRZQFGo3lL6pCqaWMxFZ4/U+1/82Fdwk6nvQYmQ
-DKIM-Signature: a=rsa-sha256; bh=SLjbvwZTlqO7r3DQmhTwDNNqtJ4OicmZ1G2QCTFV3kY=;
- c=relaxed/relaxed; d=axos-project.com; h=From; s=ovhmo-selector-1;
- t=1797251794; v=1;
- b=k1+CuGsu4zX/EKu4mr4nmENe267k/pA87w6htDs8Py9ou1x0YVvsvPc22+Ak4QVjAIDMfrUs
- xhVpcJ4Hjj2K+a9XZd2MGM8pCjtfQMsy8NUb+CET8hEdGGTrg75XA5CTmGp0nPk3Jef0gm7b7bG
- caiNreTw9dxWWVUAlYPh+kz11HK44XJVDslI5qVG99ASfjHk3LmqNV2wQMxAJYZCPbHiDJ6i7zy
- D6W7JCFnKQ+J3nO8oiYgtuhXZbe71LbaFo/WbmVIa0Z3X7906JC3PcPlWfwGAkAVf6f4iCFJTjH
- 6kVLMYxAlGR6mPpA1E4AdgrOSMKEgFr8rBMXXLuB5PquA==
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261213075441.37369-7-shengchao.guo@oss.qualcomm.com>
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjE0MDA1MCBTYWx0ZWRfXzSsgAXk2s3Wj
+ LyDJ/jvq0IFGL7P2C8yBJWovzHS/Rvqvr6ScTf/aMFylD38+3EzfdVTmU8629Wj6LFcLASQ6Uc8
+ WI7L5xMbJ3OXpuT5ROuh87uvIQdD5e8=
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjE0MDA1MCBTYWx0ZWRfX9bBfb/wr5YoQ
+ 8B4yGOzHOGQ3GTU2PbpE/PEg4ZvAvqYYHCbegcYe1oPVFvgo7eFz7WJc3qYYas5wqacefT+Bbs6
+ 7krFZkAFPUutzJeB6/goWGov0p8sQ9MN905se7McTR4pcS0XjYmb68dDKzHKFWMXEC4+soX0RpK
+ DCZduG0UYntmcMz8gKU/4UItBjTeNsZTQ3TJhuRDcd9KUSXYNkLpnHaf414uo8OZTs0eHe2Kfwu
+ /93dripQ59sWDtSOSfwvj8qxai6Yby7XZZTDfC3zfXgDd3jIIGAKWXf1j2Al+MTdosZYP2Go28p
+ /ZXgaaxHGxuGJzpmkhNmQdDBeqLVMTKvzqgvZlmqcoALhiiK3e6Z7DS0NTTX0vdkepHR35wKRt3
+ AN5E9fPPQwkYk1COujYAXNE43EQXpR363UKDCxAsdvrLxkq9+ilVy9eZ7yAmIzgrCz4FY1DCRTx
+ 9y4qWvT2D6opRvApavQ==
+X-Authority-Analysis: v=2.4 cv=CI2/zhrD c=1 sm=1 tr=0 ts=6b1fe2de cx=c_pps
+ a=N1BjEkVkxJi3uNfLdpvX3g==:117 a=SpMlU7X97J/MInrigadoqw==:17
+ a=kj9zAlcOel0A:10 a=pUM-KoujPXoA:10 a=s4-Qcg_JpJYA:10
+ a=VkNPw1HP01LnGYTKEx00:22 a=u7WPNUs3qKkmUXheDGA7:22 a=yx91gb_oNiZeI1HMLzn7:22
+ a=EUspDBNiAAAA:8 a=RUU-80SgXfBhImk50fIA:9 a=CjuIK1q_8ugA:10
+ a=crWF4MFLhNY0qMRaF8an:22
+X-Proofpoint-ORIG-GUID: HuKUipkL2emwAgrYBFjToqpj2KkfJTZv
+X-Proofpoint-GUID: HuKUipkL2emwAgrYBFjToqpj2KkfJTZv
+X-Proofpoint-Virus-Version: vendor=baseguard
+ engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
+ definitions=2026-12-14_03,2026-12-12_02,2025-10-01_01
+X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
+ bulkscore=0 phishscore=0 spamscore=0 clxscore=1015 malwarescore=0
+ lowpriorityscore=0 impostorscore=0 priorityscore=1501 adultscore=0
+ suspectscore=0 classifier=typeunknown authscore=0 authtc= authcc=
+ route=outbound adjust=0 reason=mlx scancount=1 engine=8.22.0-2612040000
+ definitions=main-2612140050
 
-On Sun, 13 Dec 2026 19:00:01 +0000
-Jonathan Cameron <jic23@kernel.org> wrote:
+On 26-12-13 15:54:33, Shawn Guo wrote:
+> Devicetree unit addresses are hexadecimal, but the fastrpc compute-cb
+> nodes for context banks 10 and above use decimal unit addresses, e.g.
+> compute-cb@12 with reg = <12>, which doesn't match the reg value.
+> 
+> Use hex unit addresses and reg values for these nodes. The values are
+> unchanged, so there is no functional change.
+> 
+> Fixes: df62402e5ff9 ("arm64: dts: qcom: sc7280: Add CDSP node")
+> Signed-off-by: Shawn Guo <shengchao.guo@oss.qualcomm.com>
 
-> > On some HID Human Presence Detection (HPD) sensors (such as the
-> > Shinetech ASUS HPD sensor), the low presence distance threshold
-> > feature defaults to 0 on cold boot and after system resume, preventing
-> > presence state transitions from firing.
-> >
-> > Query HID_USAGE_SENSOR_DATA_MOD_THRESHOLD_LOW during probe and on
-> > resume; if unset or out of range, initialize it to a sensible default
-> > (1200 mm, clamped to the device's reported min/max feature bounds and
-> > converted to the attribute's HID linear unit exponent).
->
-> What is the impact of it not being set?  Can userspace turn it on later
-> for example?  I'm not entirely clear why a kernel fix is the right choice.
-
-Without this threshold set, the firmware leaves it at 0 on cold boot and
-after s2idle resume, which causes presence detection transitions to never
-fire at all (presence stays stuck at 0 regardless of distance).
-
-Currently hid-sensor-prox does not expose
-HID_USAGE_SENSOR_DATA_MOD_THRESHOLD_LOW via IIO sysfs/events, so userspace
-(such as iio-sensor-proxy) has no way to configure it. Initializing a
-sensible non-zero default in the driver makes HPD functional out of the
-box, while still preserving any valid non-zero value already configured by
-firmware or userspace. If exposing it as a configurable IIO attribute is
-also desirable, that could be added on top as a follow-up.
-
-> > +static int __maybe_unused hid_prox_suspend(struct device *dev)
-> > +{
-> > +	if (!hid_sensor_pm_ops.suspend)
-> > +		return 0;
-> > +
-> > +	return hid_sensor_pm_ops.suspend(dev);
-> > +}
->
-> Should this be using the pm_runtime_force_suspend() helper to avoid bothering
-> to suspend the already suspended?
->
-> > +static int __maybe_unused hid_prox_runtime_resume(struct device *dev)
-> > +{
-> > +	struct iio_dev *indio_dev = dev_get_drvdata(dev);
-> > +	struct prox_state *prox_state = iio_priv(indio_dev);
-> > +	int ret;
-> > +
-> > +	if (!hid_sensor_pm_ops.runtime_resume)
-> > +		return 0;
-> > +
-> > +	ret = hid_sensor_pm_ops.runtime_resume(dev);
->
-> Similar to above. There are helpers for this corner.
-
-Makes sense, I'll check how hid_sensor_pm_ops in hid-sensor-trigger.c
-interacts with runtime PM and switch to the standard PM helpers
-(pm_runtime_force_suspend()/pm_runtime_force_resume() or equivalent) in v3
-once we also have feedback from the HID sensor maintainers.
-
-Thanks,
-Adrian
+Reviewed-by: Abel Vesa <abel.vesa@oss.qualcomm.com>
