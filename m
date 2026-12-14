@@ -1,54 +1,72 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.197
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797288099;
-	b=lKv7iv2nv774otrt8fyo367MbHxnBism921/rhnw6zSJF0xM6hiZelFx5N1TpMvusLNp
-	 rdtiSxumMD5qZREkG8rSdTdSDiNfQ7Hz4wRD8tU7pilAdU/kUD2WzuW31MHy70lHbpxID
-	 PhxXAzV8/2ChWpsfXmn3CehJ8hDPB+8UlmC5O7rkPNEI27lacY04PWviFMs0c7fUmcm71
-	 Z0QtJh1VpbWr4sM9jWDP1v/hBFKx3oNPwbzdHfJ+Xc0O3bLWmac9JUJyGn2LLi8x5t1TT
-	 xPrCjIdGc31qtkyyIOulPw8Ar8TJ22qTUo4dDv8/pyn8NYAmiPK0vhEpDS+hIRXZgCQ==
+	t=1797288123;
+	b=B0ZlzBuIREwI37CLuvEhQRL2ppaHXYzoImv3BdDarfGGqT4NiC5acYj4zmzsISbEE1AA
+	 zUaSvvdEAqcMM68uuKV+ZPwl+JGlHwW23BA/hlzp69mS8echy3E36TxDyR7C9xhz3jF/i
+	 b04Ub9fM5SmmjzCErzvuw6FEVgr0iMICgSQlH6FXoMXY8RWr3wS86z2Vb5YOviHF01ZTh
+	 YaMN9H1zTjn9ERZsmxgYIwjoncgPyBtfGXYimPqnmOSwwDN8opzO7AlYrM8ifzGTNIRVQ
+	 npBrIq5TnnLcivkpKY2ULQzAj/PUgSndC0qY3JeM7E1nyKGo4T/CtWhp9Hix7eAlUqg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797288099;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=Auga0CuqzJRWge5DG9iuIULLKfH34/Xy2lf01ztFsu0=;
-	b=Q4UzcbnjOWXi8OzTYi69xo2tVb1NWhpVptpw74H4dqJ3BTNJByNrYdrQoDQcyCxNaNdO
-	 hYx6DcsUY+VWzTnVDiMicRVE72tJhAKIZEqx9dwWlYa8E+PwYKEYnPwS123mwZTzSoAtG
-	 1loEo9vUQI5f+Dxm8LecFaKauDpfeZ88mutYMZEt5p+WLN+JcHhciKFMx9uSIG6qI5LnT
-	 7TZGhncpz8WsE3s/MKsVV/Kf76No4Dov2OOiFo3sGPhsgvMJLq12IGOYATfYEUceSRUVl
-	 3ZyO0IVhGoKFGAPSZcnKs5OVjl5FT02aYfLtEywVwkeSrtZmUyb6skNVUKPTZfO6OZQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797288123;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Received:Date:Mime-Version:
+	 X-Mailer:Message-ID:Subject:From:To:Cc:Content-Type;
+	bh=BomEgDKjHqcNXX7SBXfNyS3Fal4j/X1+jfQ3/P8I0cg=;
+	b=qCM6ERUP4p3oRigh3zR+WXJFv0jg0UMczbc9C4yuUeXPMB+Bl7b/7bhOACySqECsRpqj
+	 Eh9TcRkVat9Da+XscGgM0zBDLNQHEBIworjle7hXhw3Mpb1TPJVdtmvG7Xtd5sRePhivD
+	 Jo35duHpmBXIVzULuIuVkWxBTNpcaPXgGWBIEvf7Ouxfr/POXndOBEs5HT0RlpIYcyi51
+	 JYWs78jeWqbmMdYAhVKRVM/SRf8dx+gigrdiv+mJIHqfy7mBGbMFb8TZ8vUk/X6dShAuy
+	 Q8rBiMABUXmmm/xOsbPkuoJDYBC1qhV+4jCBzPdfSl1fGCzZy4BeF9i+XnARHDmGm8w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=IEfI23YI;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=google.com;
+	spf=pass smtp.mailfrom=flex--elkin.bounces.google.com;
+	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=Bit3zdDy;
+	arc=none smtp.remote-ip=74.125.82.197
+Received: from mail-dy1-f197.google.com (mail-dy1-f197.google.com [74.125.82.197])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BC06F606A31D;
-	Mon, 14 Dec 2026 22:41:39 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0F18B606A31F
+	for <linux-kernel@vger.kernel.org>; Mon, 14 Dec 2026 22:42:02 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0F18B606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=flex--elkin.bounces.google.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=IEfI23YI
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id BCA0F1F00936;
-	Mon, 14 Dec 2026 22:41:38 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797288099;
-	bh=Auga0CuqzJRWge5DG9iuIULLKfH34/Xy2lf01ztFsu0=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=IEfI23YIkQcalQmyHkz4HGL2XF2vLz3TT6JalwMw3olYGiB3KpxAwhwnYNtWcj1WV
-	 fO+x65PSk7Ddq91mXGElOMFbKybkbHaRST8v7dIo24KPLrZePHqJ9Yl+JPX/BUilb/
-	 zpUzqjUQi3o6yxagH9wcc4hNOLUNRy1SCIxjpxoJCB78fg3yyAHhISyvNbQ33USbvW
-	 4EAYKaT7RSHJzp4GD6MQMs5aDml4oBe5kF4NVXCdXe2BDBvvLT99XsQ/1ac7bpDgIg
-	 nv7aBm2DSaDBFZI6E+0ZQXMcIrazNa+eDosmBm68ui9BdKHFO6o+g2hycGj9B2Jw0o
-	 VXF26ELG8e7mA==
-Date: Mon, 14 Dec 2026 23:41:36 +0100
-From: Andi Shyti <andi.shyti@kernel.org>
-To: "Pradhan, Sanman" <sanman.pradhan@hpe.com>
-Cc: Peter Rosin <peda@lysator.liu.se>, Wolfram Sang <wsa@kernel.org>, 
-	Patrick Rudolph <patrick.rudolph@9elements.com>, Phil Reid <preid@electromag.com.au>, 
-	"linux-i2c@vger.kernel.org" <linux-i2c@vger.kernel.org>, "linux-kernel@vger.kernel.org" <linux-kernel@vger.kernel.org>, 
-	Sanman Pradhan <psanman@juniper.net>
-Subject: Re: [PATCH v2 0/4] i2c: muxes: pca954x: bug fixes and cleanups
-Message-ID: <ayBv16Fl8mnmAuJi@zenone.zhora.eu>
-References: <20260903234410.1896930-1-sanman.pradhan@hpe.com>
+	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=Bit3zdDy
+Received: by mail-dy1-f197.google.com with SMTP id 5a478bee46e88-3869865a304so170846eec.0
+        for <linux-kernel@vger.kernel.org>; Mon, 14 Dec 2026 14:42:02 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=google.com; s=20260707; t=1797288122; x=1797892922; darn=vger.kernel.org;
+        h=content-type:cc:to:from:subject:message-id:mime-version:date:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=BomEgDKjHqcNXX7SBXfNyS3Fal4j/X1+jfQ3/P8I0cg=;
+        b=Bit3zdDyUhoHk7CBsfBq2UjHdLuqHmD7w1bGB886CKYA4KkbGNMcFsZIgGEYjGRtv3
+         /mMtHxChwiFtAdR8yTV/goolndfSnT2N2twIy2iswWqQHG7t6ULVGhhdbn84s55nTFeV
+         ixrq7NQ2Dl2TsQ4ch8IHXdP5JCVxSPTEchuMnQu2UZiReZtVOPwrPdtY27xYHxThT+/M
+         WDDEMNA7ghNd5vKsXVwbY61SA3J0eY3oDOKJHm2Ki7zYQ24rXygx1C0mCSGps2OIrfKx
+         5w+f1HIkNj9R+wL/n8lEjga7TXH1KRqZq+OLIYE4dNA14C8U97TS1JTSi8t85yecGWB1
+         F7bw==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797288122; x=1797892922;
+        h=content-type:cc:to:from:subject:message-id:mime-version:date
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=BomEgDKjHqcNXX7SBXfNyS3Fal4j/X1+jfQ3/P8I0cg=;
+        b=1XErVxgcUI6Z4TeoaQJ9TbrXheujPjhbCGscmzr+3loSCBNqhBFfldcj8lPBdJf/vf
+         SJbjCr/PIeUbZLdw29qEO3ZhjxolLIA72d2VotmNmrTQziJN5Pg5GzIBm4IXoeo1W/pz
+         jj2HuKYVoQ24snttA25hZV3AG8qjyppOxz3bMT2NgyX6rTS7bobvOWwxHxOq43tqDyuA
+         1zc71jOpVDHBBKXjJIwV732xCDrFO0bZ/PM+tAldnjp83CQisWQu/IIrUlqp4SZAJPC1
+         SIgerFm/KcQzYTJBh9zSZmFnU0vToOuj/ZG5J9Hht51oC/5hbXHw9bI7I0tVJ1t6hUHU
+         D+wg==
+X-Forwarded-Encrypted: i=1; AL+hErE7c2dr1/AG5pQ4+Z3R9Wnjc/pdvbtKWL42zJEZFDxJ3YgGAwp1COgdyX0xd7UDi6wjdznsRsbEGWsSE7E=@vger.kernel.org
+X-Gm-Message-State: AB4q+uFduYxtF15gBFAVDX/3gL4abz2NWOXOFxUYxN0NKEkT5F0r8o7M
+	6AeZIDlyNr+Eo2v3kkJOkG+KgD6/nriYiefsS9omwg2lpW3bgMZvbee8tGcnpN7vT/PjWl0vd2/
+	t1Q==
+X-Received: from dlbvg13.prod.google.com ([2002:a05:7022:7f0d:b0:1b5:9ce:e6d5])
+ (user=elkin job=prod-delivery.src-stubby-dispatcher) by 2002:a05:7300:7315:b0:381:c532:3d88
+ with SMTP id 5a478bee46e88-389fc95358emr10614875eec.23.1797288121906; Mon, 14
+ Dec 2026 14:42:01 -0800 (PST)
+Date: Mon, 14 Dec 2026 22:41:57 +0000
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -57,23 +75,42 @@ List-Subscribe: <mailto:linux-kernel+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20260903234410.1896930-1-sanman.pradhan@hpe.com>
+Mime-Version: 1.0
+X-Mailer: git-send-email 2.56.1.987.g2ec0ab4260-goog
+Message-ID: <20261214224159.2498481-1-elkin@google.com>
+Subject: [PATCH v3 0/2] usb: chipidea: udc: fix enqueue error cleanup and
+ deduplicate TD freeing
+From: Elkin Cruz <elkin@google.com>
+To: Xu Yang <xu.yang_2@nxp.com>, Greg Kroah-Hartman <gregkh@linuxfoundation.org>, 
+	Xu Yang <xu.yang_2@oss.nxp.com>
+Cc: Peter Chen <peter.chen@kernel.org>, linux-usb@vger.kernel.org, 
+	linux-kernel@vger.kernel.org, llvm@lists.linux.dev, irogers@google.com, 
+	Elkin Cruz <elkin@google.com>
+Content-Type: text/plain; charset="UTF-8"
 
-Hi Sanman,
+Changes in v3:
+- Patch 1/2: restore hw_ep_flush() on hw_ep_prime() failure before err_unmap (without resetting TD_TERMINATE), per Xu Yang and Sashiko review.
+- Rebased onto next-20261214.
 
-> Sanman Pradhan (4):
->   i2c: muxes: pca954x: fix cleanup ordering in pca954x_cleanup()
->   i2c: muxes: pca954x: free parent IRQ before dismantling IRQ domain
+v1: https://lore.kernel.org/r/20261125222212.1434148-1-elkin@google.com
+v2: https://lore.kernel.org/r/20261208231741.1857255-1-elkin@google.com
 
-pushed to i2c/i2c-fixes;
-
->   i2c: muxes: pca954x: use sysfs_emit() in idle_state_show()
->   i2c: muxes: pca954x: constify pca954x_irq_chip
-
-pushed to i2c/i2c-2.
+I am trying out new Clang static analysis checks for kernel bug
+classes, and they flagged this code as possibly buggy. The findings
+were triaged/fixed and commit descriptions were drafted with help of AI,
+then checked against linux-next (not runtime-tested on hardware).
 
 Thanks,
-Andi
+Elkin
+
+Elkin Cruz (2):
+  usb: chipidea: udc: clean up bounce buffer and DMA mapping on enqueue
+    error
+  usb: chipidea: udc: factor out free_req_tds() helper
+
+ drivers/usb/chipidea/udc.c | 52 ++++++++++++++++++++++----------------
+ 1 file changed, 30 insertions(+), 22 deletions(-)
+
+-- 
+2.56.1.987.g2ec0ab4260-goog
+
