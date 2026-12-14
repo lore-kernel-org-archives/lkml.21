@@ -1,13 +1,13 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.217.98
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.215.226
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797272805;
-	b=zsSX+RyV1lRmfQ0DH6xvzPYPOEvqfsDej3HpxkV+0Ti70mQ8Vr7K52Ng8jTVGv0XYssn
-	 upHcmjps3hVlUuiCDXArNnzN6DDnp+oK6fbH1Q3HZ4FcFqyNsggVrkSOjuWVaZ9cXyDJY
-	 VY9DFSIdQQdZMSy+n1y374CUGyR/FDzXJnm89SjgjbD9IFl8cqQIZJ5MRClqse/EYubwy
-	 BObwT/eWOKhhAFGKwtYO4Y1AdOkYpN3AjSDZZ4lxs6NFdPazZ/cCZMNY0M5Ynjpian/UA
-	 c1Uu/2rvOWXHVqNvzzqTfxXojXBU6FtZSJHsrgGIOyuEmJQOmdPNVy2C4FljIWHl+Aw==
+	t=1797272853;
+	b=oGxsN8oFi15GN+zPruRumNiL/xlAaP7+bK09RbRaBXi7r6owan429TJapV0m7oo6g8Y0
+	 bJ/1JY6W3JKUftTrMkIQxkvb/lQGsawS9Q/odoO1+NmaXIiE9JjUVB8kgHDn1zjYJQ4qf
+	 Ph3um8WO0EOR+HyFHN6YGs4nhVWPabzwhDKDZQF1qgYNBDce0PqbOuI7BIveVIuTFVbjH
+	 qccYVenNUEzUV97S+SQ+LzIwZUrCT2WZeSd27Yk5tsPSYGPcDQ0riMZxhMvKz1OFCJDXT
+	 Qjmgc19X3OjDgKUYKGmibrBcYxpFHkUUTPf7MV+87h7Cgpm0JIX1AiDDIrzYvL2rBpA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797272805;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797272853;
 	h=DMARC-Filter:Received:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
 	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:X-Relaying-Domain:
 	 X-CFilter-Loop:Received:DKIM-Signature:X-Forwarded-Encrypted:
@@ -15,88 +15,87 @@ ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
 	 User-Agent:Subject:To:Cc:References:Content-Language:From:Autocrypt:
 	 In-Reply-To:Content-Type:Content-Transfer-Encoding:
 	 X-DetectorID-Processed;
-	bh=VzfKLjqfaTaJZvg1NOWHoRCT7oR3PBbT4fJqc0xpyoU=;
-	b=ic6ovYjzopD/pIXz6rkWlWXrJUhe/BSvOAAaPZJyN7rNSaXMTnqr/3w5nAvv0KHp6HHI
-	 a+y8BeIcGn8s2OKMhEumzP+0N34e4TGRD0ZFdT1zAaEjMYdbyusG/+cGJ8oraRMy3Pvcb
-	 nSIMZ9bIu2fOW8GEbFAFtiwmDbA4WReKSKt377RCNljZJDU0UfjhydTgT8zZQmPNiNOEy
-	 j24ptZDS4fIfzPVgTiq1UjghErFRtRBUDc/MXFnpLauCTM1l0sFXtUcVxAu2501nUrSDl
-	 JcM7C2ddBsVjTTNqvnm8Rz/hyx8tECShDf36UexnOd+eeIAucSZ8bqd5KcZVs8YVpLg==
+	bh=33UfEeWFkOSSuLYvrulEiL08ZXTyJAMtcE9JpUR7wKQ=;
+	b=5m6bch0HxBRJ0XQWBj6VJw8T5lKPIMpzxVXnpLzdOzRt4ph3uMBtq8T2kJLuKgg2j8VH
+	 gYWIeENw86+/NShEiW2teQ8sAliNu2g/0ey9GqSGXBuKSrnA+O0QVIcKUzMCvITwzpddE
+	 V3xgs5yie6vYI/w8Jg55Smn4cb11FER8X+SeQvvjAuNzl1PHNXF6SPUwpSZ7SAdgw71gb
+	 zqG8YkqUEtaIqeJIzOC3BcfySYup450VhwI5WVmg+f9Sy+9sSYUtFiduDD/7Ui4esOoDk
+	 2ThwM5c9vfh+GL0EGlxcDfYQqELBcziCci3CLeG6zC/ZntNTRSeA2CJsZI0fJ5Mm9vQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=broadcom.com;
 	spf=fail smtp.mailfrom=broadcom.com;
-	dkim=pass header.d=broadcom.com header.i=@broadcom.com header.a=rsa-sha256 header.s=google header.b=dtFqjwjW;
-	arc=none smtp.remote-ip=209.85.217.98
-Received: from mail-vs1-f98.google.com (mail-vs1-f98.google.com [209.85.217.98])
+	dkim=pass header.d=broadcom.com header.i=@broadcom.com header.a=rsa-sha256 header.s=google header.b=TemXOCgf;
+	arc=none smtp.remote-ip=209.85.215.226
+Received: from mail-pg1-f226.google.com (mail-pg1-f226.google.com [209.85.215.226])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2771C606A31F
-	for <linux-kernel@vger.kernel.org>; Mon, 14 Dec 2026 18:26:45 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2771C606A31F
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id ECF94606A321
+	for <linux-kernel@vger.kernel.org>; Mon, 14 Dec 2026 18:27:32 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org ECF94606A321
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=broadcom.com
 Authentication-Results: smtp.subspace.kernel.org; spf=fail smtp.mailfrom=broadcom.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=broadcom.com header.i=@broadcom.com header.a=rsa-sha256 header.s=google header.b=dtFqjwjW
-Received: by mail-vs1-f98.google.com with SMTP id ada2fe7eead31-7db7f87b82aso833998137.0
-        for <linux-kernel@vger.kernel.org>; Mon, 14 Dec 2026 10:26:44 -0800 (PST)
+	dkim=pass (1024-bit key) header.d=broadcom.com header.i=@broadcom.com header.a=rsa-sha256 header.s=google header.b=TemXOCgf
+Received: by mail-pg1-f226.google.com with SMTP id 41be03b00d2f7-ce1b324c772so753982a12.2
+        for <linux-kernel@vger.kernel.org>; Mon, 14 Dec 2026 10:27:32 -0800 (PST)
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797272804; x=1797877604;
+        d=1e100.net; s=20260707; t=1797272852; x=1797877652;
         h=content-transfer-encoding:content-type:in-reply-to:autocrypt:from
          :content-language:references:cc:to:subject:user-agent:mime-version
          :date:message-id:dkim-signature:x-gm-gg:x-gm-message-state:from:to
          :cc:subject:date:message-id:reply-to:content-type;
-        bh=VzfKLjqfaTaJZvg1NOWHoRCT7oR3PBbT4fJqc0xpyoU=;
-        b=LgYsMK5BdT6/PgYo3wbE/S+MlbV7C2xUP+Fn0IMaPcPCCN8VTPZ7jBlElfF5AGCKIR
-         K+1FsGtbcNopijohyrkWBVgVkI8T4zAiSnsoWfbAGNY4EVMIVL3loyh2JNGdz/58ts7B
-         h+b1KGwfpBqW1HziUywcHOwKwgeV7zR/gN0/uJiz2X9LbWNP1D+Bj6rZKa8rNPSr1NlO
-         xH4XFWmuY6MyBh/mVG+DYp3dcjgasrrAMG05QOgmSkSIuijm4ur5kyAHsPPSTEN7SPGo
-         NDrq/g/oy1f67qbTE+PBM8dmSv0lVALFjjPrTWdcWhdwKkUMyhF7uvVWU1mhh2MT7RAc
-         Fc3w==
-X-Forwarded-Encrypted: i=1; AL+hErHSP1Bi3zSjSfylq0fDJKp4rCzbqWNCiUvT23Hr6c5Bpe84I7FkAhxsokAYzTc4vomyENEzAQDd+MBEs0w=@vger.kernel.org
-X-Gm-Message-State: AB4q+uFVmQCOw/6kTBu9m9p8MP3TXjOC9P5qsRxKbwbTinwUu3yb9Bqs
-	QOeZOuqb9OHwQdOfAZjkZ6opjg19Rsvv728BXL7uzj3IXh6jviY+/mpkyVTck9ide+Er22YmtMo
-	le1ZC0gbZ8GT7gWHkcsYeaUkGd7zvOQYzYeSuB3IiGUt/NbQd8RCY5qmzQpHpn0R+9C8AkTf/kL
-	u3FZt09GTl3IJqf9Ai+nImUl1tar9hPPTxFEvWfkc+26obzIPW1Nyj80TBuJLrP1uCTRhlvty7D
-	DUh0DEFsrDJc/QbFO4PRdmt
-X-Gm-Gg: AZFdTZc82hgsD9xmBvnRYoX/J7OlP+ot5E6Z6m6bSqxQRcYvajeDrC0y3e4cU9vdNo6
-	TqWKEAxtcyOMsShnc277Ce3OIWq43EdkcWKH8RKcaq+1ez3s7ReRcZpAgIgaJHSjTjPZvep8ro8
-	a2wz2nGy1AgXoIsfQlEd1FgJIqK+z8lDx15DjmwVkVvB1auJTLgPUH6chXfVnz2LtbS9GP4F1J3
-	agua4a+UroQdBZxoz87Zexh0dXJQPXyWBH+cdMKYsKUSHJMcS3bE8WxjbRAdnPu+eAfuJhKOLZk
-	l8DI2Cdj3VTRTzoU3KcR+L0+TeX1d3BIkjFc/W15znV63USSdNOfYv2KCOw9JKVitKuOqu5sMOt
-	eJN9xVYB5brpdCSYlC5Xte2mrVrOQj4qyRphihRxzRhggXOisRMsm44aBzZmlhCLffh7DmENxfl
-	IRJPpIQQ4T2ti5kD/LDCrm0SAnkiyxgnKHGLZL2snH
-X-Received: by 2002:a05:6102:578b:b0:7c3:873c:b3fa with SMTP id ada2fe7eead31-7db8dc6f72fmr3338566137.4.1797272803902;
-        Mon, 14 Dec 2026 10:26:43 -0800 (PST)
-Received: from smtp-us-east1-p01-i01-si01.dlp.protect.broadcom.com (address-144-49-247-20.dlp.protect.broadcom.com. [144.49.247.20])
-        by smtp-relay.gmail.com with ESMTPS id a1e0cc1a2514c-9a1478a952esm460391241.7.2026.12.14.10.26.43
+        bh=33UfEeWFkOSSuLYvrulEiL08ZXTyJAMtcE9JpUR7wKQ=;
+        b=ApZbgnkh2MjCAqfGL8m95KVG+v+xIy4LbCnShnbuO/vKvRuQKkhd2DHL3TkmdrZduf
+         T/gzZu7CgOgUqy3K2KG4JChXwom5XhOyppl+ZAzSZLe3t0/+CH9cN4TZxnrxmNnB5SfM
+         pAPW0VpbQsnUgcWAFrqJrZtx1i6PRl9tyjvqI0xjnXoEfhlSXUQAnrs6kwdmkZLZT8M1
+         z3a+bDDTgWXXUhel2VVVeXs6xG1xe4I3cRF6WM3sLTtoLB7ggOZzulChS/r/ikjMLR1I
+         dKQOwe5Aunj+5uz9vkxx5Zf1aqS13CsCahIFpYIyKeUuJJ0AkYw8h0pQxQBI9eK6Wyqy
+         wG+g==
+X-Forwarded-Encrypted: i=1; AL+hErEGVGXhYyDLepu43/RGEGN/PyIeZqZkeHoIWYdAQzQq9et+001L3X+TB6H/qntWZee5dIr8FdeRABWRzZg=@vger.kernel.org
+X-Gm-Message-State: AB4q+uFjQ2wZ9q3lwBWmindoPv2nfLpsQaITggLQNIRrYv4mU7ICYZsM
+	A5lwMNUogor1ajYBBXNDQ+L/yGoVfCnQjR/td0zIfenjSpyfWF0jEpeuh5YiuFx0d7gTdKneSnz
+	0k+qRPYG1r9+YsRHaLy2JmcXUwZasWPR+b2hQVv21UGjMlO5nE5ERdI4YPUefpg7jvAFuCYN7vU
+	l8GJp+E0nmvyvEtvAAL770YYV+YLzstnVKNmAVuDsFnz7/7JksQClwh7ECC+SFfdUGF2s8lY8V2
+	cxh0EroqqdAFd8Zt0vdfh1L
+X-Gm-Gg: AZFdTZd6Dc+lKUWs3EfdZt874aVNsdj1CLgYzkFIBsNN1ldIbByxiIRrdzMmhNWvar8
+	597Q5oUX0XATq6IYRS8FKBpfd1zf75fC6QP7lkGigy1K2fIh4hJl2mSCO4wJeGmHT4YRPa+VaAf
+	Hvb7kaPwmGZSj9AZYYWm1AL8vV2Fge8eFXH7f2CAABXkowtkORgLrdZ6KQHz9C2e7VeVmj8f7+8
+	f4csnXKgea6HYkz++i5yXY3YJR81kzd3abK6c2XLenU8fnDN6SYEdUgWG0g5fPcgnHnQikQkeHo
+	G8h1i/Ao9gwyHFV7++8QM2wBZkjgReE155ewQDgKwZo/PUsrqOrc2m0nXUxBE/XAobFXnAyiad7
+	yL+8IhFNv8skaB81rVcOlS9OhImRqSXPywyYQxm6kI+Ji0qs6x0aCrzdo1vopn3dS
+X-Received: by 2002:a17:90b:554e:b0:3b1:8380:a9a0 with SMTP id 98e67ed59e1d1-3b8ea01624amr5660341a91.46.1797272852252;
+        Mon, 14 Dec 2026 10:27:32 -0800 (PST)
+Received: from smtp-us-east1-p01-i01-si01.dlp.protect.broadcom.com ([144.49.247.127])
+        by smtp-relay.gmail.com with ESMTPS id 98e67ed59e1d1-3b92b5e9062sm272307a91.7.2026.12.14.10.27.31
         for <linux-kernel@vger.kernel.org>
-        (version=TLS1_2 cipher=ECDHE-RSA-CHACHA20-POLY1305 bits=256/256);
-        Mon, 14 Dec 2026 10:26:43 -0800 (PST)
+        (version=TLS1_2 cipher=ECDHE-ECDSA-AES128-GCM-SHA256 bits=128/128);
+        Mon, 14 Dec 2026 10:27:32 -0800 (PST)
 X-Relaying-Domain: broadcom.com
 X-CFilter-Loop: Reflected
-Received: by mail-pl1-f198.google.com with SMTP id d9443c01a7336-2f0ac2d8225so24434465ad.3
-        for <linux-kernel@vger.kernel.org>; Mon, 14 Dec 2026 10:26:43 -0800 (PST)
+Received: by mail-pg1-f200.google.com with SMTP id 41be03b00d2f7-cdaf2073b0cso1983593a12.0
+        for <linux-kernel@vger.kernel.org>; Mon, 14 Dec 2026 10:27:31 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=broadcom.com; s=google; t=1797272803; x=1797877603; darn=vger.kernel.org;
+        d=broadcom.com; s=google; t=1797272851; x=1797877651; darn=vger.kernel.org;
         h=content-transfer-encoding:content-type:in-reply-to:autocrypt:from
          :content-language:references:cc:to:subject:user-agent:mime-version
          :date:message-id:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=VzfKLjqfaTaJZvg1NOWHoRCT7oR3PBbT4fJqc0xpyoU=;
-        b=dtFqjwjWUEkzQ2WtdFMbVm52FjF1Lnh9l8AilOTUWQ7LGKmqXb8qO0biqRIsnD3NpO
-         axWHgBXPcFUpWzNtAmOw4FOqnCJhDhV9+pfRgMcnw3M5jc0Wu4TQCH+xFaH5Dd8oe3Es
-         ampFB/FwWhHp12tyjtuCK5mmPBYikCQK2aBTY=
-X-Forwarded-Encrypted: i=1; AL+hErEqigAmjqmEi1BU7IE3nd3pps+uQkaBJZf7a+ZZJVKd7KZ69MmLj3ysAIHkYQLlkefcN5N38EB4z40cVPw=@vger.kernel.org
-X-Received: by 2002:a17:90b:2d82:b0:3b8:bc19:ba83 with SMTP id 98e67ed59e1d1-3b8ea00fa2bmr5225290a91.14.1797272802520;
-        Mon, 14 Dec 2026 10:26:42 -0800 (PST)
-X-Received: by 2002:a17:90b:2d82:b0:3b8:bc19:ba83 with SMTP id 98e67ed59e1d1-3b8ea00fa2bmr5225268a91.14.1797272801957;
-        Mon, 14 Dec 2026 10:26:41 -0800 (PST)
+        bh=33UfEeWFkOSSuLYvrulEiL08ZXTyJAMtcE9JpUR7wKQ=;
+        b=TemXOCgfmWvVSrUzCK/t+RbQTT8I+2cPF9Lekl/m4/4HlMxYS6sG5pTlVA3hTS0dam
+         s+W0SbGM3lxEJA1Y170lDTeT/ZT2q49XPSLpdLXdMw0que4sqyz84fxHJn/mbVW0Hn4x
+         fqv2EnfIfozxDThcdJiRSuLRSuhRZS7NQolU4=
+X-Forwarded-Encrypted: i=1; AL+hErF3r3sXfjiZBjW40hunYPTNyTvK2cjQ+jyTrUdYr2cqrn+JId2FfuHiTyER5lTTpx+bAjQC9pmPG5fkyNQ=@vger.kernel.org
+X-Received: by 2002:a05:6a20:2445:b0:3d3:ae1f:d7f8 with SMTP id adf61e73a8af0-42340b2b7cfmr6358449637.24.1797272850448;
+        Mon, 14 Dec 2026 10:27:30 -0800 (PST)
+X-Received: by 2002:a05:6a20:2445:b0:3d3:ae1f:d7f8 with SMTP id adf61e73a8af0-42340b2b7cfmr6358423637.24.1797272849954;
+        Mon, 14 Dec 2026 10:27:29 -0800 (PST)
 Received: from [10.67.48.245] ([192.19.223.252])
-        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b92b55a5f7sm1203720a91.2.2026.12.14.10.26.40
+        by smtp.gmail.com with ESMTPSA id 41be03b00d2f7-ce1bbbcd907sm4336407a12.9.2026.12.14.10.27.28
         (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
-        Mon, 14 Dec 2026 10:26:41 -0800 (PST)
-Message-ID: <dd43051f-cd70-44cf-bd30-b63fe1be48fa@broadcom.com>
-Date: Mon, 14 Dec 2026 10:26:39 -0800
+        Mon, 14 Dec 2026 10:27:29 -0800 (PST)
+Message-ID: <2941b630-2514-4453-9d0f-a742a97c426f@broadcom.com>
+Date: Mon, 14 Dec 2026 10:27:26 -0800
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -107,15 +106,20 @@ List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH net-next v2] net: dsa: b53: add LED support for BCM53125
-To: Joseph Telaak <joseph@telaak.dev>, Jonas Gorski <jonas.gorski@gmail.com>,
- Andrew Lunn <andrew@lunn.ch>, Vladimir Oltean <olteanv@gmail.com>,
- "David S. Miller" <davem@davemloft.net>, Eric Dumazet <edumazet@kernel.org>,
- Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>,
- Russell King <linux@armlinux.org.uk>
-Cc: netdev@vger.kernel.org, linux-kernel@vger.kernel.org,
- Lee Jones <lee@kernel.org>, linux-leds@vger.kernel.org
-References: <20261213-b53-leds-v2-1-e198fdd507b7@telaak.dev>
+Subject: Re: [PATCH v19 0/3] perf: Add Raspberry Pi AXI PMU driver
+To: Ian Rogers <irogers@google.com>, Will Deacon <will@kernel.org>,
+ Mark Rutland <mark.rutland@arm.com>
+Cc: Dom Cobley <popcornmix@gmail.com>,
+ Uwe Kleine-Koenig <u.kleine-koenig@baylibre.com>,
+ Rob Herring <robh@kernel.org>, Conor Dooley <conor+dt@kernel.org>,
+ Jonathan Corbet <corbet@lwn.net>, Krzysztof Kozlowski <krzk+dt@kernel.org>,
+ bcm-kernel-feedback-list@broadcom.com, Shuah Khan
+ <skhan@linuxfoundation.org>, Randy Dunlap <rdunlap@infradead.org>,
+ devicetree@vger.kernel.org, linux-perf-users@vger.kernel.org,
+ linux-arm-kernel@lists.infradead.org, linux-rpi-kernel@lists.infradead.org,
+ linux-doc@vger.kernel.org, linux-kernel@vger.kernel.org
+References: <20261109080126.417161-1-irogers@google.com>
+ <CAP-5=fU8BcGXVUW3J-t+XSR8Yes9TOSopgxiHwnxQKABQgeH6A@mail.gmail.com>
 Content-Language: en-US, fr-FR
 From: Florian Fainelli <florian.fainelli@broadcom.com>
 Autocrypt: addr=florian.fainelli@broadcom.com; keydata=
@@ -150,63 +154,47 @@ Autocrypt: addr=florian.fainelli@broadcom.com; keydata=
  MIlnaE6V0U8f5zNHB7Y46yJjjYT/Ds1TJo3pvwevDWPvv6rdBeV07D9s43frUS6xYd1uFxHC
  7dZYWJjZmyUf5evr1W1gCgwLXG0PEi9n3qmz1lelQ8lSocmvxBKtMbX/OKhAfuP/iIwnTsww
  95A2SaPiQZA51NywV8OFgsN0ITl2PlZ4Tp9hHERDe6nQCsNI/Us=
-In-Reply-To: <20261213-b53-leds-v2-1-e198fdd507b7@telaak.dev>
+In-Reply-To: <CAP-5=fU8BcGXVUW3J-t+XSR8Yes9TOSopgxiHwnxQKABQgeH6A@mail.gmail.com>
 Content-Type: text/plain; charset=UTF-8; format=flowed
 Content-Transfer-Encoding: 8bit
 X-DetectorID-Processed: b00c1d49-9d2e-4205-b15f-d015386d3d5e
 
-On 12/13/26 13:55, Joseph Telaak wrote:
-> The BCM53125 drives its port LEDs from one controller in the control
-> page: two 16-bit function words (0x10, 0x12), a per-port map choosing one
-> of them (0x14), an enable map (0x16) and two mode maps (0x18, 0x1a) that
-> put a port's LEDs off, on, blinking or under control of the functions. A
-> port shifts out the functions set in its word, highest bit first, so LED
-> n of a port shows the n-th highest function, up to four LEDs per port.
-> b53 leaves all of this at its strap defaults.
-> 
-> Register the LEDs under a user port's "leds" node as LED class devices
-> the netdev trigger can offload: link, activity, link and activity, full
-> duplex, and link or link and activity at given speeds. A request is
-> supported only if the port's LED order can show it and a word can hold
-> the port's new word: one that already does, else one no other port uses,
-> else one only ports without LED nodes use, which then show the new
-> functions too. A word another port with LED nodes uses is never
-> rewritten. Only chips flagged as having this controller register LEDs,
-> today the BCM53125.
-> 
-> The mode maps act per port, so one LED cannot be switched on, off or
-> made to blink alone: there are no brightness or blink operations,
-> default-state is not applied, and an LED keeps its hardware function
-> when its trigger is removed.
-> 
-> Tested on a BCM53125 with two user ports' LEDs offloaded to the netdev
-> trigger (link; link and activity).
-> 
-> Signed-off-by: Joseph Telaak <joseph@telaak.dev>
-> ---
+Hi Ian,
 
-Woohoo excellent, here is some feedback:
+On 12/13/26 17:38, Ian Rogers wrote:
+> On Mon, Nov 9, 2026 at 12:01 AM Ian Rogers <irogers@google.com> wrote:
+>>
+>> Motivation & Background
+>> =======================
+>> Currently, Linux lacks a standard perf-API compatible driver for the
+>> Broadcom AXI bus-watcher performance monitor blocks on Raspberry Pi
+>> platforms (BCM2835, BCM2711, and BCM2712). Prior out-of-tree vendor
+>> solutions relied on custom debugfs nodes and ad-hoc kthreads, preventing
+>> integration with standard Linux perf tooling (`perf stat`, `perf list`,
+>> etc.).
+> 
+> Hi,
+> 
+> Friendly ping on this v19 series after five weeks:
+> https://lore.kernel.org/linux-perf-users/20261109080126.417161-1-irogers@google.com/
+> 
+> Current status:
+> - Patch 1 (dt-bindings) has Rob Herring's Reviewed-by.
+> - All three patches passed Sashiko review with no issues.
+> - Dom Cobley tested v19 across BCM2837 (Pi 3B+), BCM2711 (Pi 4),
+>    BCM2712 C0 (Pi 5), and BCM2712 D0 (Pi 500) on the Raspberry Pi PR,
+>    and another contributor independently reproduced the v18 multiplexing
+>    timer starvation on BCM2712 D0 and verified the v19 fix restores the
+>    100 ms polling cadence:
+>    https://github.com/raspberrypi/linux/pull/7671
+> 
+> One note: looking at the list archives, Patch 2/3 (145 KB) did not make
+> it through linux-arm-kernel (likely due to lists.infradead.org's 100 KB
+> message limit), though it is archived on linux-perf-users/devicetree:
+> https://lore.kernel.org/linux-perf-users/20261109080126.417161-3-irogers@google.com/
 
-   Issues found
-   - Offload depends on the order LEDs are configured (medium). 
-b53_led_plan() treats the strap-default functions in a port's other LED 
-slots as constraints.
-     - With the datasheet default 0x2C04 for function word 1, a port 
-with two LEDs fails with -EOPNOTSUPP if LED 0 is set to link and 
-activity before LED 1 is set to
-       link. Setting LED 1 first, then LED 0, works.
-     - The LED has no brightness ops, so the netdev trigger write 
-returns -EOPNOTSUPP as well.
-     - The author's test covers only one LED per port, so this path 
-looks untested.
-   - LEDs without a DT node can go dark (low). The planned word keeps 
-only the first num_leds functions, and it is rewritten whenever the word 
-doesn't already show the
-     requested function.
-     - A port that lists only reg 0 loses the functions behind its LEDs 
-1 to 3.
-     - The commit message only mentions the effect on other ports that 
-share the word.
-
+I am intending to give this a try on the Pi 4 and will let you know how 
+it goes. Would appreciate if you could also submit the DTS patches at 
+some point?
 -- 
 Florian
