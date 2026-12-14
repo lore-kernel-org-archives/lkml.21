@@ -1,75 +1,80 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.210.72
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=203.205.221.236
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797217500;
-	b=cATQU2D3GUVrZ0q+9uEaUAU4AkoCgBMtrjbeb03JVt0TibvmcpovF09tEaLQ/wuUjisI
-	 esS1ZwQf5iJj7XFFcLNBT9vwuav0kHhyD6x7Luv+9wizTSs6rZgmxQgN0CGMwuXOQmBwJ
-	 m9L4JqJlLwfVz8l5djYNYbtZVUPkYolSETGGXHYLbDtI8nUxesbislVgI/3HANWmJXw4V
-	 tIVFDNuzNE7cCe03hwiXBT8CMYOqhoEzWD1VRy7B/53xu5dsg8f1bej4NPzejgLg+H1Lf
-	 syf6cvCUDUkUNMOtPieeHutjSlXKoGD/yQD60G3giqpvlN/YzqJzvkctKt3SUM4TE4A==
+	t=1797217598;
+	b=CMdbG3RLFAuAvlPS8in+o6WawH3gKWo0fMdlB/v+CJbNEXZFeNxVI7E4R6gyJrhz609m
+	 9VbjP59LbggyzOA2SrqqQvcVvmwtyPfHA6wHBdyAzwstbvizw3xENDmwTHDTRLoCKjtVt
+	 5v2++OPBam6yXAUCa1j8AvTS84kBq4rLeGHU741DraiPj0Z4llbmiaCr886mWYkVCeKkk
+	 nd+YepATghPSbeepFDF7bKFrAEeFNaa+JNTpN7mX1vBjN7FvR7RZgpAsRkwgDDyMC1dZd
+	 IIDqniH2AcFzHYJMrUjmJYroDVox7gFyw10pDE7IQ/fUwNwcC/A2Ra74c7nUqNENm4w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797217500;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Received:Date:In-Reply-To:
-	 Mime-Version:References:X-Mailer:Message-ID:Subject:From:To:Cc:
-	 Content-Type;
-	bh=O/ddfc0P32atjTMFLobnUqgHqXx9l5erdVH7ln2K8rk=;
-	b=0kp29V9ALOW0rMuADEWwkbEs74OOjAFo1OGJYEZNreWjqA+xRRSORH7TTH/sk4GmpIOk
-	 GqlOIe17zeRbNBzTECyKB2lg2FeUNE3aKDsfWw88Eggnc55b2z+5nkYdp+DiC8zqgUrDq
-	 hqSNuv0muuLLmDihJJf2oghaWQYhiyLtVtPggn3E2/Y1Gubsb7UBRXvjvQRVVnn96uRHt
-	 lyuf1iAjihXAaoL+NVG/0jzdLzK4uPF7RWwMVfMe1oYMxdNPHo/r4CrLlj0H/Af6PA8Tv
-	 Ie39tA1FmBlYB0/yhNKBBj1OcHNY4u3SZ1c0s8v6YhRJdqqTBVy0quFSY4HeIJr96Lg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797217598;
+	h=DMARC-Filter:DKIM-Signature:Received:X-QQ-mid:Message-ID:
+	 X-QQ-XMAILINFO:X-QQ-XMRINFO:From:To:Cc:Subject:Date:X-OQ-MSGID:
+	 X-Mailer:MIME-Version:Content-Transfer-Encoding;
+	bh=XE6LNhghM6T+BV8x3WjCnkykgaof4DPg/X7hgpUVTzo=;
+	b=aNBnL1haPizAlk9zoU1NGUZ/e52bcg+HMjEz6D9gFsRJ70PPk+7PqhwBOxbRbdnuzdhw
+	 nkcAEj6VNPO4G4QNFtaMu9PUJv0ffnES3SMNUtXUQScbj587xKFsgHEH5Qcc68CrZpeSd
+	 SMKOtLMj0kGdqDPt+0fEBtABB8OZCeGiJDvQ3ltd2FYadg7mqNYcph9CI9axYomdq/GCw
+	 +ZOq9JmcS0ZB0axnFtiwBIoZ/k3X/IdIg/KHf+TGlBhbBAkMSxahw4V9Sml0nF+K96pgW
+	 5SmzLHqqW+Bg9LV6KLzoFrbMuGCbuGo39lIkNRKuEz1od+327ZzpiVqQs66pBT4/yGQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=google.com;
-	spf=pass smtp.mailfrom=flex--souravpanda.bounces.google.com;
-	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=WfNoBQnp;
-	arc=none smtp.remote-ip=209.85.210.72
-Received: from mail-ot1-f72.google.com (mail-ot1-f72.google.com [209.85.210.72])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dmarc=pass header.from=foxmail.com;
+	spf=pass smtp.mailfrom=foxmail.com;
+	dkim=pass header.d=foxmail.com header.i=@foxmail.com header.a=rsa-sha256 header.s=s201512 header.b=PgtAUn4U;
+	arc=none smtp.remote-ip=203.205.221.236
+Received: from out203-205-221-236.mail.qq.com (out203-205-221-236.mail.qq.com [203.205.221.236])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 14425606A32D
-	for <linux-kernel@vger.kernel.org>; Mon, 14 Dec 2026 03:04:59 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 14425606A32D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=flex--souravpanda.bounces.google.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 16F05606A31D;
+	Mon, 14 Dec 2026 03:06:34 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 16F05606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=foxmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=foxmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=WfNoBQnp
-Received: by mail-ot1-f72.google.com with SMTP id 46e09a7af769-8645199e265so3037563a34.2
-        for <linux-kernel@vger.kernel.org>; Sun, 13 Dec 2026 19:04:59 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=google.com; s=20260707; t=1797217499; x=1797822299; darn=vger.kernel.org;
-        h=content-type:cc:to:from:subject:message-id:references:mime-version
-         :in-reply-to:date:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=O/ddfc0P32atjTMFLobnUqgHqXx9l5erdVH7ln2K8rk=;
-        b=WfNoBQnphOHQrSVZBTskoMtYXca59pI7qP/p1zog4+eUFf2xM+/DjzkMjJKhloR3vy
-         5FsN96jfQFL/mPStGeEVql+Gu7QLW4N+ApgjoSkz9E3PkTP5GkfL4/XagYp11axMtVj2
-         0lhGaUmK5xEHR2kVKErOJLSdLwm4ULb9R0k69AvNB2YbgcncTPacb3QxDpueTuw89i+6
-         m8dJvgMj3LUwmpzATq8Y5Z4QhOP2t8ZuFMI7nTgNJHKKPqxpqgoCAq1bgACPNEsb83tx
-         IlzYDRO+t8i9yIK5o6/6s0LnXiDGpSuWldbgnpdosYkIkEhqCBY5mZt1RSJQlk0hGlB8
-         7vvQ==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797217499; x=1797822299;
-        h=content-type:cc:to:from:subject:message-id:references:mime-version
-         :in-reply-to:date:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=O/ddfc0P32atjTMFLobnUqgHqXx9l5erdVH7ln2K8rk=;
-        b=VUMLinBXA6IxNIGn3oL71FJ+zx7Dl2ZG8vz7Cy0dbpCKJ5yj0b7lJW/WjXOqNKXhIz
-         RhTBXxFN6jN5H5RyG8oEaTV9ha0WXayQIUE9CkgK34i2GAPZ39Z5imrFTCVWUbxeCglz
-         oKzCoSh2yMoGZzHIRK4ivKhFv+B2rh127YrscCsXtoWb93TF+OwrvqD4snljExloywbg
-         AhkxsKzAK3Zli5pUxYhBYES9ALooCWCuV4NZJTOzGq2LDc8eREY65+u4PRfg04KFyfMf
-         TO5BWrTpb0wbbY1NySRfID68X/DBMcMiQBJH67SUeqccfxEKhvjPb30VBPotBas/NO6t
-         UISQ==
-X-Forwarded-Encrypted: i=1; AL+hErFflXBJXnAwCvRvWyOo6KEv7nu3S4aLyptccT1sp+uUTcJwitmmgXKmkSlRDN+t2EQqrlmWIWFLUpBfvoQ=@vger.kernel.org
-X-Gm-Message-State: APuU4Z+kX+eHmdGCxhNTBMKTRz7V+YiNjYerYWeV1FOpkx7oQF50AxWW
-	eoXccMF5GASXaJ6Bj/UieN+2/wXXcAKxyLBeQGyI/s+T8oJaexjlNepl6mLpE6loYi8D+/Xqirv
-	E/VQlLujRtOd4H6RTFtkUVlqqEw==
-X-Received: from iofi19-n2.prod.google.com ([2002:a05:6602:7053:20b0:9e9:e318:2af9])
- (user=souravpanda job=prod-delivery.src-stubby-dispatcher) by
- 2002:a05:6820:308c:b0:71a:df61:2f8 with SMTP id 006d021491bc7-71c5fc6444fmr5503794eaf.85.1797217498925;
- Sun, 13 Dec 2026 19:04:58 -0800 (PST)
-Date: Mon, 14 Dec 2026 03:04:48 +0000
-In-Reply-To: <20261214030448.2826328-1-souravpanda@google.com>
+	dkim=pass (1024-bit key, unprotected) header.d=foxmail.com header.i=@foxmail.com header.a=rsa-sha256 header.s=s201512 header.b=PgtAUn4U
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=foxmail.com;
+	s=s201512; t=1797217591;
+	bh=XE6LNhghM6T+BV8x3WjCnkykgaof4DPg/X7hgpUVTzo=;
+	h=From:To:Cc:Subject:Date;
+	b=PgtAUn4U0KglRt3fH0q2Q4c+2W5BrhPAHEeS72EPpfzbWAM182tQ9bRRwN7izb2iM
+	 QOytRh+o53q2fc6YpahQ/qgF9GO2FCdGNBwWAZ6Mz9Kyyo1KlFcZS/nCNHAHOU0VFP
+	 4eXPPIBqOk/7KsqynyWlP01+VSzu9J/bZivzwDHw=
+Received: from inspur.tailcf5bc0.ts.net ([58.206.232.74])
+	by newxmesmtplogicsvrszc56-0.qq.com (NewEsmtp) with SMTP
+	id 19C842DF; Mon, 14 Dec 2026 11:06:28 +0800
+X-QQ-mid: xmsmtpt1797217588tdgr80rwd
+Message-ID: <tencent_70081D455165EC179E8BB8BE9F2A48353007@qq.com>
+X-QQ-XMAILINFO: OV65e10zTgieDCXFmFyGDa8EH78rWpiaqJ/iBF0qIt/7FwiiTjEED/idshmR9N
+	 gTd05yCoqbA1DXUrBcR9Bq85nSUzbjdVwl0Y/rKcIe/FFzYfppCCp8ep6Fn4mLBISBsqTrV4NpCD
+	 2hbzD9TjOjSnCzavHQ/3OLC15hlTQk1SgolAAD0jloRDzhawlPabTCMyXbJNO20X0WY7CE2ZZP44
+	 Ghr0E2DjlBKIeyhYWBva0q6MIcEv4pcp8q+2y2GJfnp80lx6k1cvdZOkCrSBkfyzEJ8Sx0ABPdd9
+	 Y0/p0plpbxh3gDnjHYZd25L5sPeRkwVa50ZzW7ezfmGLcmtIvnMtMoT+G/9jUZvTSTolKcmUbxLZ
+	 tlkUWEZ0PmYybOwtTGpLmldsM4z66wKNerZSiZq1pSl5b5jBwITdRi13cb7g13zP/IpMB18OtzHQ
+	 5woCuvPP2OT/DPs9VjJa5Lwl1inCemM3vBVifaHWDaIhSuaaCLZxMjhtoQ4FEA3atZGo2pvs4TDH
+	 YtYzqGx3hnli0BfOwe7aKVBI+X4qbaklWkbEB199+rGglU9MDrxALimskpyKbuxS/z6UWyqCqu0N
+	 gV+KlXshBC89yH3imNmpPY9dGMGvB+dtcQj0BxKdSKMbkgLn/dmdznfgW6eDOjxtkrWSPBARG4lV
+	 ABRdpB1+pjTnYV0AXkeAk/D7Mo0BsUqXZ39xCjBqdBUHHHq3aA4KOWGKd4tXWP/yz8IXYiPo9LGh
+	 YYC9035KsxLJDz3T1QAHlpr7SGhDHaeJZeDVCJzV/PPJD2yPstTujpD6MTusccqHrzUoWEb8emzY
+	 a2UiuZdd4919eS0qgZe886Dlk6gBiTjHcRO2rgWkasJ92LnuDNwFAsu6QAjPtFErvLZJzMXw5Q4Z
+	 abLrNaLswutvod9fAV8DgD1Z483lAeMQX3wBuMfEQ43VpLqsmLBCeDEXfUPoDWD/gtKDYYZOeVUF
+	 GRYpfYUFW0eNnrJxWYw9AIvdbSusFSbwfGW3/QIESWQOVV7oEUricnYXcsEHeYcKMX7vl8Pgtjwp
+	 uqFy3pXce0qDidvhCcEMjypsDek280cYWWbGiniYRFMPLFPtwTNfHm6uSJ1avCU9ilFL9zAw==
+X-QQ-XMRINFO: NS+P29fieYNwqS3WCnRCOn9D1NpZuCnCRA==
+From: Lingfei Cheng <chenglingfei@foxmail.com>
+To: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
+	Jiri Slaby <jirislaby@kernel.org>,
+	Al Cooper <alcooperx@gmail.com>
+Cc: Broadcom internal kernel review list <bcm-kernel-feedback-list@broadcom.com>,
+	Florian Fainelli <florian.fainelli@broadcom.com>,
+	linux-serial@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>,
+	Lingfei Cheng <chenglingfei@foxmail.com>,
+	stable@vger.kernel.org
+Subject: [PATCH] serial: 8250_bcm7271: release DMA IRQ before freeing buffers
+Date: Mon, 14 Dec 2026 03:06:18 +0000
+X-OQ-MSGID: <20261214030618.1275035-1-chenglingfei@foxmail.com>
+X-Mailer: git-send-email 2.43.0
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -78,333 +83,81 @@ List-Subscribe: <mailto:linux-kernel+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
-Mime-Version: 1.0
-References: <20261214030448.2826328-1-souravpanda@google.com>
-X-Mailer: git-send-email 2.98.0.rc1.278.g4ba0cf19fe-goog
-Message-ID: <20261214030448.2826328-8-souravpanda@google.com>
-Subject: [PATCH 7/7] selftests/dax: add devdax_discard tests
-From: Sourav Panda <souravpanda@google.com>
-To: djbw@kernel.org, vishal.l.verma@intel.com, dave.jiang@intel.com, 
-	alison.schofield@intel.com, pankaj.gupta.linux@gmail.com, mst@redhat.com, 
-	jasowangio@gmail.com, eperezma@redhat.com, viro@zeniv.linux.org.uk, 
-	brauner@kernel.org
-Cc: iweiny@kernel.org, jack@suse.cz, xuanzhuo@linux.alibaba.com, 
-	shuah@kernel.org, david@kernel.org, souravpanda@google.com, 
-	nvdimm@lists.linux.dev, linux-cxl@vger.kernel.org, 
-	virtualization@lists.linux.dev, linux-fsdevel@vger.kernel.org, 
-	linux-api@vger.kernel.org, linux-kselftest@vger.kernel.org, 
-	linux-mm@kvack.org, linux-kernel@vger.kernel.org
-Content-Type: text/plain; charset="UTF-8"
+MIME-Version: 1.0
+Content-Transfer-Encoding: 8bit
 
-Add a kselftest for hole punching on device-dax.  It needs a device
-whose provider supports discard.
+brcmuart_remove() frees the RX and TX DMA buffers while the DMA IRQ
+handler is still registered. serial8250_unregister_port() releases the
+port IRQ, but the driver requests the separate DMA IRQ with
+devm_request_irq(), so devres releases it only after brcmuart_remove()
+returns.
 
-The test overwrites and discards data at the start of the device, so it
-only runs when the device is named with DAXDEV=/dev/daxX.Y.  Without
-DAXDEV it skips, as it does when the device cannot discard.
+Port shutdown masks DMA interrupts, but brcmuart_isr() does not check
+priv->shutdown. If it handles an RX completion after the buffers have
+been freed, brcmuart_rx_buf_done_isr() can copy data from the freed RX
+buffer into the tty flip buffer.
 
-The test checks that bad arguments are rejected (unaligned or
-out-of-range offsets and lengths, and modes other than PUNCH_HOLE |
-KEEP_SIZE), that mmap() refuses an offset that is not aligned to the
-device, that fallocate() and madvise(MADV_REMOVE) zero exactly the
-requested range and leave its neighbours alone, and that data survives
-close() and munmap().
+KASAN reported this use-after-free with a synthetic device.
 
-Signed-off-by: Sourav Panda <souravpanda@google.com>
+  BUG: KASAN: use-after-free in __tty_insert_flip_string_flags+0x104/0x280
+  Read of size 1792
+  Call Trace:
+   __tty_insert_flip_string_flags+0x104/0x280
+   brcmuart_rx_buf_done_isr+0x1d5/0x440 [8250_bcm7271]
+   brcmuart_isr+0x3d5/0x8c0 [8250_bcm7271]
+
+Save the DMA IRQ number at probe time and call devm_free_irq() before
+brcmuart_free_bufs(). This unregisters the handler and waits for any
+in-flight invocation to finish.
+
+Fixes: 41a469482de2 ("serial: 8250: Add new 8250-core based Broadcom STB driver")
+Cc: stable@vger.kernel.org
+Reported-by: Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>
+Signed-off-by: Lingfei Cheng <chenglingfei@foxmail.com>
 ---
- tools/testing/selftests/dax/.gitignore       |   2 +
- tools/testing/selftests/dax/Makefile         |   3 +-
- tools/testing/selftests/dax/devdax_discard.c | 259 +++++++++++++++++++
- 3 files changed, 263 insertions(+), 1 deletion(-)
- create mode 100644 tools/testing/selftests/dax/.gitignore
- create mode 100644 tools/testing/selftests/dax/devdax_discard.c
 
-diff --git a/tools/testing/selftests/dax/.gitignore b/tools/testing/selftests/dax/.gitignore
-new file mode 100644
-index 0000000000000..33e329fbff967
---- /dev/null
-+++ b/tools/testing/selftests/dax/.gitignore
-@@ -0,0 +1,2 @@
-+# SPDX-License-Identifier: GPL-2.0-only
-+devdax_discard
-diff --git a/tools/testing/selftests/dax/Makefile b/tools/testing/selftests/dax/Makefile
-index 25a4f3d73a5ba..e218839319319 100644
---- a/tools/testing/selftests/dax/Makefile
-+++ b/tools/testing/selftests/dax/Makefile
-@@ -1,6 +1,7 @@
- # SPDX-License-Identifier: GPL-2.0
--all:
-+CFLAGS += -Wall -O2 $(KHDR_INCLUDES)
+Tested on Linux 7.4-rc6 (292ac9b693fa) with KASAN and a synthetic UART
+in QEMU using separate port and DMA IRQs. A kretprobe extended the window
+after dma_free_attrs() by 2000 ms during unbind. With an RX-ready DMA
+IRQ injected via hard irq_work, KASAN reported a page-level use-after-free
+in all three unpatched runs, without allocation or free stacks. Neither
+the patched run with the same injection nor a forced probe failure test
+produced a KASAN report.
+
+A reproducer is available privately on request.
+
+ drivers/tty/serial/8250/8250_bcm7271.c |    4 ++++
+ 1 file changed, 4 insertions(+)
+
+diff --git a/drivers/tty/serial/8250/8250_bcm7271.c b/drivers/tty/serial/8250/8250_bcm7271.c
+--- a/drivers/tty/serial/8250/8250_bcm7271.c
++++ b/drivers/tty/serial/8250/8250_bcm7271.c
+@@ -209,8 +209,9 @@ struct brcmuart_priv {
+ 	unsigned long	default_mux_rate;
+ 	u32		real_rates[ARRAY_SIZE(brcmstb_rate_table)];
+ 	const u32	*rate_table;
+ 	ktime_t		char_wait;
+ 	struct uart_8250_port *uport;
++	int		dma_irq;
+ 	struct hrtimer	hrt;
+ 	bool		shutdown;
+ 	bool		dma_enabled;
+@@ -1092,7 +1093,8 @@ static int brcmuart_probe(struct platform_device *pdev)
+ 		if (dma_irq < 0) {
+ 			ret = dev_err_probe(dev, dma_irq, "no IRQ resource info\n");
+ 			goto err1;
+ 		}
++		priv->dma_irq = dma_irq;
+ 		ret = devm_request_irq(dev, dma_irq, brcmuart_isr,
+ 				IRQF_SHARED, "uart DMA irq", &priv->uport->port);
+ 		if (ret)
+@@ -1118,6 +1120,8 @@ static void brcmuart_remove(struct platform_device *pdev)
  
- TEST_PROGS := dax-kmem-hotplug.sh
-+TEST_GEN_PROGS := devdax_discard
- 
- include ../lib.mk
-diff --git a/tools/testing/selftests/dax/devdax_discard.c b/tools/testing/selftests/dax/devdax_discard.c
-new file mode 100644
-index 0000000000000..42ce10663bb76
---- /dev/null
-+++ b/tools/testing/selftests/dax/devdax_discard.c
-@@ -0,0 +1,259 @@
-+// SPDX-License-Identifier: GPL-2.0
-+/*
-+ * Selftests for device-dax fallocate() discard (drivers/dax/device.c).
-+ *
-+ * Requires a discard-capable device-dax instance (for example, a virtio-pmem
-+ * backed device-dax instance with VIRTIO_PMEM_F_DISCARD negotiated).
-+ *
-+ * The tests overwrite and discard data at the start of the device, so they
-+ * only run when the device is named explicitly with DAXDEV=/dev/daxX.Y.  They
-+ * skip when DAXDEV is unset, when the device cannot be opened, or when it
-+ * reports discard_granularity == 0.
-+ *
-+ * Semantics under test:
-+ *   fallocate(fd, PUNCH_HOLE|KEEP_SIZE, off, len)  discard
-+ *   madvise(MADV_REMOVE)                           discard through a mapping
-+ *   close() / munmap()                             preserves data (PMEM)
-+ */
-+#define _GNU_SOURCE
-+#define _FILE_OFFSET_BITS 64
-+#include <errno.h>
-+#include <fcntl.h>
-+#include <linux/falloc.h>
-+#include <stdint.h>
-+#include <stdio.h>
-+#include <stdlib.h>
-+#include <string.h>
-+#include <sys/mman.h>
-+#include <sys/stat.h>
-+#include <sys/sysmacros.h>
-+#include <unistd.h>
-+
-+#include "../kselftest_harness.h"
-+
-+#define DISCARD		(FALLOC_FL_PUNCH_HOLE | FALLOC_FL_KEEP_SIZE)
-+
-+static const char *daxdev(void)
-+{
-+	const char *p = getenv("DAXDEV");
-+
-+	return p && *p ? p : NULL;
-+}
-+
-+static int sysfs_read(int fd, const char *attr, char *buf, size_t len)
-+{
-+	struct stat st;
-+	char path[256];
-+	ssize_t n;
-+	int sfd;
-+
-+	if (fstat(fd, &st) || !S_ISCHR(st.st_mode))
-+		return -1;
-+	snprintf(path, sizeof(path), "/sys/dev/char/%u:%u/%s",
-+		 major(st.st_rdev), minor(st.st_rdev), attr);
-+	sfd = open(path, O_RDONLY);
-+	if (sfd < 0)
-+		return -1;
-+	n = read(sfd, buf, len - 1);
-+	close(sfd);
-+	if (n < 0)
-+		return -1;
-+	buf[n] = '\0';
-+	return 0;
-+}
-+
-+static long long sysfs_num(int fd, const char *attr)
-+{
-+	char buf[64];
-+
-+	if (sysfs_read(fd, attr, buf, sizeof(buf)))
-+		return -1;
-+	return strtoll(buf, NULL, 0);
-+}
-+
-+static int open_dev(void)
-+{
-+	return open(daxdev(), O_RDWR | O_CLOEXEC);
-+}
-+
-+static int all_bytes(const unsigned char *p, size_t len, unsigned char v)
-+{
-+	size_t page = (size_t)sysconf(_SC_PAGESIZE);
-+	size_t i;
-+
-+	for (i = 0; i < len; i += page)
-+		if (p[i] != v || p[i + page - 1] != v)
-+			return 0;
-+	return 1;
-+}
-+
-+FIXTURE(dax)
-+{
-+	int fd;
-+	uint64_t size;		/* device size */
-+	size_t align;		/* device mapping alignment */
-+	size_t granularity;	/* provider discard granularity */
-+	size_t region;		/* test window: >= align and >= 4 * granularity */
-+};
-+
-+FIXTURE_SETUP(dax)
-+{
-+	long long gran, sz, al;
-+	uint64_t region;
-+
-+	if (!daxdev())
-+		SKIP(return, "set DAXDEV=/dev/daxX.Y to opt in (overwrites device data)");
-+	self->fd = open_dev();
-+	if (self->fd < 0)
-+		SKIP(return, "cannot open %s: %s", daxdev(), strerror(errno));
-+	gran = sysfs_num(self->fd, "discard_granularity");
-+	if (gran <= 0)
-+		SKIP(return, "%s: discard_granularity <= 0", daxdev());
-+	sz = sysfs_num(self->fd, "size");
-+	al = sysfs_num(self->fd, "align");
-+	ASSERT_GT(sz, 0LL);
-+	ASSERT_GT(al, 0LL);
-+	self->size = (uint64_t)sz;
-+	if ((uint64_t)gran > self->size / 4 || (uint64_t)al > self->size)
-+		SKIP(return, "%s: device too small for the test", daxdev());
-+	region = 4 * (uint64_t)gran;
-+	if (region < (uint64_t)al)
-+		region = al;
-+	region = (region + al - 1) / al * al;
-+	if (region > self->size || (size_t)region != region)
-+		SKIP(return, "%s: device too small for the test", daxdev());
-+	self->granularity = (size_t)gran;
-+	self->align = (size_t)al;
-+	self->region = (size_t)region;
-+}
-+
-+FIXTURE_TEARDOWN(dax)
-+{
-+	if (self->fd >= 0) {
-+		close(self->fd);
-+		self->fd = -1;
-+	}
-+}
-+
-+TEST_F(dax, invalid_arguments)
-+{
-+	size_t g = self->granularity;
-+	size_t page = (size_t)sysconf(_SC_PAGESIZE);
-+
-+	EXPECT_EQ(fallocate(self->fd, 0, 0, g), -1);
-+	EXPECT_EQ(errno, EOPNOTSUPP);
-+	if (g > page) {
-+		EXPECT_EQ(fallocate(self->fd, DISCARD, page, g), -1);
-+		EXPECT_EQ(errno, EINVAL);
-+		EXPECT_EQ(fallocate(self->fd, DISCARD, 0, g + page), -1);
-+		EXPECT_EQ(errno, EINVAL);
-+	}
-+	EXPECT_EQ(fallocate(self->fd, DISCARD, self->size, g), -1);
-+	EXPECT_EQ(errno, EINVAL);
-+	EXPECT_EQ(fallocate(self->fd, DISCARD, self->size - g, 2 * g), -1);
-+	EXPECT_EQ(errno, EINVAL);
-+	EXPECT_EQ(fallocate(self->fd, FALLOC_FL_ZERO_RANGE, 0, g), -1);
-+	EXPECT_EQ(errno, EOPNOTSUPP);
-+	EXPECT_EQ(fallocate(self->fd, FALLOC_FL_PUNCH_HOLE, 0, g), -1);
-+	EXPECT_EQ(errno, EOPNOTSUPP);
-+}
-+
-+TEST_F(dax, mmap_rejects_unaligned_offset)
-+{
-+	size_t page = (size_t)sysconf(_SC_PAGESIZE);
-+	void *res, *hint, *p;
-+
-+	if (self->align <= page || self->size < self->align + self->granularity)
-+		SKIP(return, "device align/size too small for unaligned offset test");
-+
-+	/* Obtain an align-aligned VA hint without relying on kernel placement. */
-+	res = mmap(NULL, 2 * self->align, PROT_NONE,
-+		   MAP_PRIVATE | MAP_ANONYMOUS, -1, 0);
-+	ASSERT_NE(res, MAP_FAILED);
-+	hint = (void *)(((uintptr_t)res + self->align - 1) &
-+			~(self->align - 1));
-+	ASSERT_EQ(munmap(res, 2 * self->align), 0);
-+
-+	/* Page-aligned but sub-align offset must fail even with aligned VA. */
-+	p = mmap(hint, self->align, PROT_READ | PROT_WRITE, MAP_SHARED,
-+		 self->fd, page);
-+	EXPECT_EQ(p, MAP_FAILED);
-+	EXPECT_EQ(errno, EINVAL);
-+	if (p != MAP_FAILED)
-+		munmap(p, self->align);
-+
-+	/*
-+	 * On align > granularity (e.g. 1 GiB align with 2 MiB discard),
-+	 * a granularity-aligned offset is still unaligned for the device's
-+	 * compound folio size and must fail.
-+	 */
-+	if (self->align > self->granularity) {
-+		p = mmap(hint, self->align, PROT_READ | PROT_WRITE, MAP_SHARED,
-+			 self->fd, self->granularity);
-+		EXPECT_EQ(p, MAP_FAILED);
-+		EXPECT_EQ(errno, EINVAL);
-+		if (p != MAP_FAILED)
-+			munmap(p, self->align);
-+	}
-+}
-+
-+TEST_F(dax, discard_reads_zero)
-+{
-+	size_t g = self->granularity;
-+	unsigned char *p;
-+
-+	p = mmap(NULL, self->region, PROT_READ | PROT_WRITE, MAP_SHARED,
-+		 self->fd, 0);
-+	ASSERT_NE(p, MAP_FAILED);
-+
-+	memset(p, 0xa5, 3 * g);
-+	ASSERT_TRUE(all_bytes(p, 3 * g, 0xa5));
-+
-+	/* explicit discard of the first granularity unit */
-+	ASSERT_EQ(fallocate(self->fd, DISCARD, 0, g), 0);
-+	EXPECT_TRUE(all_bytes(p, g, 0));
-+	EXPECT_TRUE(all_bytes(p + g, 2 * g, 0xa5));
-+
-+	/* madvise(MADV_REMOVE) of the second unit goes through the same path */
-+	ASSERT_EQ(madvise(p + g, g, MADV_REMOVE), 0);
-+	EXPECT_TRUE(all_bytes(p + g, g, 0));
-+	EXPECT_TRUE(all_bytes(p + 2 * g, g, 0xa5));
-+
-+	/* the discarded range is still usable afterwards */
-+	memset(p, 0x3c, g);
-+	EXPECT_TRUE(all_bytes(p, g, 0x3c));
-+
-+	EXPECT_EQ(munmap(p, self->region), 0);
-+}
-+
-+TEST_F(dax, close_preserves_data)
-+{
-+	size_t g = self->granularity;
-+	unsigned char *p;
-+	int fd2;
-+
-+	p = mmap(NULL, self->region, PROT_READ | PROT_WRITE, MAP_SHARED,
-+		 self->fd, 0);
-+	ASSERT_NE(p, MAP_FAILED);
-+	memset(p + 2 * g, 0xee, g);
-+
-+	ASSERT_EQ(munmap(p, self->region), 0);
-+	ASSERT_EQ(close(self->fd), 0);
-+	self->fd = -1;
-+
-+	/* Reopening must observe previously written data until discarded. */
-+	fd2 = open_dev();
-+	ASSERT_GE(fd2, 0);
-+	p = mmap(NULL, self->region, PROT_READ | PROT_WRITE, MAP_SHARED, fd2,
-+		 0);
-+	ASSERT_NE(p, MAP_FAILED);
-+	EXPECT_TRUE(all_bytes(p + 2 * g, g, 0xee));
-+
-+	/* Clean up with an explicit discard. */
-+	EXPECT_EQ(fallocate(fd2, DISCARD, 2 * g, g), 0);
-+	EXPECT_TRUE(all_bytes(p + 2 * g, g, 0));
-+	EXPECT_EQ(munmap(p, self->region), 0);
-+	EXPECT_EQ(close(fd2), 0);
-+}
-+
-+TEST_HARNESS_MAIN
--- 
-2.98.0.rc1.278.g4ba0cf19fe-goog
+ 	debugfs_remove_recursive(priv->debugfs_dir);
+ 	serial8250_unregister_port(priv->uport);
++	if (priv->dma_enabled)
++		devm_free_irq(&pdev->dev, priv->dma_irq, &priv->uport->port);
+ 	hrtimer_cancel(&priv->hrt);
+ 	brcmuart_free_bufs(&pdev->dev, priv);
+ 	if (priv->dma_enabled)
 
