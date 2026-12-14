@@ -1,75 +1,60 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=62.210.214.84
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797281352;
-	b=svTevlze9K0/kTUw/3sIyruVhfxEWrgOcyvx39p4hIPd9lFtQ+s8hH4/BX/CSPn5a6/D
-	 QVStfivYAeqrTLD1ba8NA7BAkuMdFsCO+jj6IomPJZnSEKzzDRTJHDQoSdISdFHciSgMe
-	 qveMAnkJBdIwPyYYGx8yW5YL7Cs8JfzZe/ZvwNfR1bcGWdjdM0x+c1Zz97SifJ0fsIGFy
-	 G53/gjTAXpc2uzB9aeWcPqZUjWlHmTNpMZEiE86AzIIOyPTRbZebVhePv62gbyr3WhLQ1
-	 k74XF0od+ott2QMxxCxDkEGe5oMBWH7m4oUKgzTuA+fdUayYpyNaK9Y7Qy2B/xB2ilQ==
+	t=1797281403;
+	b=N/nZ2ymiHEE63cYWGA1aHnBBrMDXK5N5hdm61h2H0Ttj7t4Z4ZiuSqJUbHlKzzCI/mL4
+	 chVx+g8KkMBJnrNh8kiui8DZjoneW5q5QNoX6NKxNm9QwrHhnIrW4jo+kfqRkmNyszDo1
+	 p++nbIu1MLgLCN6V3WhJtyFrHPcanREXfqSZ1pDFsicpg2lHDgEd+Ft2cP3B/Xyb3AwFL
+	 nGWqJ4mpgSr2Msf9HBi3ZNfu+Ka5ugBW8ajcs1qvnkZjEp9vChyybEVaOdENliKl74BtG
+	 ZpIQOsxj4If/4d3B8IOrdLORDIIjzaxvvySwB+JVCAXqe7g7M/VNoovOE9EdST3M7DA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797281352;
-	h=DMARC-Filter:Received:DKIM-Signature:Received:Date:From:To:Cc:
-	 Subject:Message-ID:References:MIME-Version:Content-Type:
-	 Content-Disposition:In-Reply-To;
-	bh=E16qQaKIXrPvauHcnCvmzni2P9t76fNoYjWsBIQg/oA=;
-	b=WlppltWnbFYgM9k24ycjeSOvhih8BxxxQlFUFLFFnA7M9aM+FNdMpeP1ekbzP2TFzrp/
-	 0MW1sxYZ7oFnmQggqNmA/4hKPgBMi8GKTS7FcGyfklUvej53GIhDCHvpOkuR3wjRdhoUs
-	 XLmWE5Qu/0Y4xptdai/df7rGHOh2N/m4+EBdOR3Tne3+jVeOeu3Te8OLm/nBtQLmodwZK
-	 3MRxL7hdGPtkKJF8oloFYz6/Z9s4fbTm9+N2fJZw2/+7LAzKR+fjgTc0JWze+3rXcZ/Ms
-	 E7S8WDQaUsh1BxQeyero7yHZsoCJmQwkVliXf9WO1ozyO/gzr8+7JG1D5Rne5400HUA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797281403;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=Pp8UQ4xDWfJHH8EoIOpcldHmLFL7Q6NWvZKjcnikdh8=;
+	b=ypEhffPQswEIbOg6YxwFCRZW3pzESN5fbX4Ttz/U44Vj5K2IJ4sdTLjKTHwDXVYlCOxZ
+	 ceOPI/0PpX1t/YT0xBDAxlc213xgXazjh8EWNxYxrqP9cPJgPF4m4LWqOQbEHbCmDiwMl
+	 3amOCRgWouPhMBCj08ULm951T37/5Qfkwi6hY/A+lXwwWnOJf3XOIdXRqfj2Nxaz3zM7m
+	 gGZQLn3KRrxntbUnFNL601q/36zPWWoToL0Wow6rm3SlPejzinK1Adizdpt6tHTlgaKjf
+	 JcG7RxeoMibEZGbYnAn3Sn99sPwsceWlb/HGVzJSG7PTazcAcOZSjpRL2qotW6YILfg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=codewreck.org;
-	spf=pass smtp.mailfrom=codewreck.org;
-	dkim=pass header.d=codewreck.org header.i=@codewreck.org header.a=rsa-sha256 header.s=2 header.b=PuWzBUxy;
-	arc=none smtp.remote-ip=62.210.214.84
-Received: from submarine.notk.org (submarine.notk.org [62.210.214.84])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=OipoAx7q;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 88489606A33B
-	for <linux-kernel@vger.kernel.org>; Mon, 14 Dec 2026 20:49:08 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 88489606A33B
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=codewreck.org
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=codewreck.org
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4C8AC606A31D;
+	Mon, 14 Dec 2026 20:50:03 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=codewreck.org header.i=@codewreck.org header.a=rsa-sha256 header.s=2 header.b=PuWzBUxy
-Received: from gaia.codewreck.org (localhost [127.0.0.1])
-	by submarine.notk.org (Postfix) with ESMTPS id CF96614C2D6;
-	Mon, 14 Dec 2026 21:49:03 +0100 (CET)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=codewreck.org;
-	s=2; t=1797281346;
-	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
-	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
-	 in-reply-to:in-reply-to:references:references;
-	bh=E16qQaKIXrPvauHcnCvmzni2P9t76fNoYjWsBIQg/oA=;
-	b=PuWzBUxyC5uhdXnXJ6KahsBRTiybmAf4VPQBj/4zOVEs5iAkJcQ5m/cPJnzBbDde/7n0uA
-	7MPV1PsxQpSkUTWMtHI+s/scS1zs6+IJKyQXcgN1d0d4FVbOWNGwjuUjHb3UdYcvh0b8qT
-	UdrBimAFhapK4dmc8gDLudRG559zV+3fOX1jRV0gw3HEKIRlZGRBYojm4pt41HJqcuqCMC
-	egCWG/p/SbzwY86yyiKDJMQUqHxBjxkEf/Dc5LsetGbOfWOrdAECyC3t4mUe8TNQ9mI8hE
-	/bbt2Xh+hJJJvbTyY2NZGBQmE/qQKIJz69gVU5WpwZk6Idt9afBMke/wzClbWg==
-Received: from localhost (gaia.codewreck.org [local])
-	by gaia.codewreck.org (OpenSMTPD) with ESMTPA id 54184085;
-	Mon, 14 Dec 2026 20:49:02 +0000 (UTC)
-Date: Tue, 15 Dec 2026 05:48:47 +0900
-From: Dominique Martinet <asmadeus@codewreck.org>
-To: Michael Mulqueen <mike@method-b.uk>
-Cc: David Howells <dhowells@redhat.com>,
-	Thorsten Leemhuis <regressions@leemhuis.info>,
-	Pierre Barre <pierre@barre.sh>, ericvh@kernel.org, lucho@ionkov.net,
-	linux_oss@crudebyte.com, v9fs@lists.linux.dev,
-	linux-kernel@vger.kernel.org,
-	Linux kernel regressions list <regressions@lists.linux.dev>
-Subject: Re: [PATCH] 9p: fix data corruption with writeback caching during
- concurrent stat
-Message-ID: <ayBWL9F3zFlR0F4s@codewreck.org>
-References: <20251227083751.715152-1-pierre@barre.sh>
- <1667424.1771432276@warthog.procyon.org.uk>
- <e2c960ca-7b29-45e1-b650-849fc357f8b0@method-b.uk>
- <av2r8RSBGsPlDPPG@codewreck.org>
- <e1ebced6-011d-497e-88c2-349fa5e2a54f@leemhuis.info>
- <9e81be06-d779-47c4-8058-85ec4da66688@method-b.uk>
- <axhzQFYqapjVVEUZ@codewreck.org>
- <9adf8bde-1dfd-4b5a-9120-2c1efc5ac3ff@method-b.uk>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=OipoAx7q
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 05E5F1F00936;
+	Mon, 14 Dec 2026 20:50:01 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797281402;
+	bh=Pp8UQ4xDWfJHH8EoIOpcldHmLFL7Q6NWvZKjcnikdh8=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=OipoAx7qcEfqjqYo+jLV/OScK+f++J8OELvYM2fVrOccmxiyCCDyDj3Fxy1OVw9es
+	 o1U9cTRD3PxJsD3o0eVqI1pBMhrojdrCkz0cVu9gQ2R2EhqQFidk4ZNGHzMIXkt8VT
+	 zHxONbWGBPcxFcsV02fwj/hlcYxKDn7abK/LZNbWfLc/GFTjfcSrBga05kvm6k5DsU
+	 kKjKNeL0gE45I3OnS1lZtP575U0ArCtwUZe6CBybJTALzakaphCBSD7GeSA3G/3ohN
+	 7rEa4OojhjIxM1sYfsntNTiNBGw+Mj2LYb80nvYgVEsk5wwx68OMK03xY+0zyf3Wz/
+	 UDTHE1kXWmOLw==
+Date: Mon, 14 Dec 2026 12:50:00 -0800
+From: Josh Poimboeuf <jpoimboe@kernel.org>
+To: Ard Biesheuvel <ardb@kernel.org>
+Cc: x86@kernel.org, "Jason A . Donenfeld" <Jason@zx2c4.com>, 
+	Eric Biggers <ebiggers@kernel.org>, linux-kernel@vger.kernel.org, live-patching@vger.kernel.org, 
+	Peter Zijlstra <peterz@infradead.org>, Joe Lawrence <joe.lawrence@redhat.com>, 
+	Song Liu <song@kernel.org>, Catalin Marinas <catalin.marinas@arm.com>, 
+	Will Deacon <will@kernel.org>, linux-arm-kernel@lists.infradead.org, 
+	Mark Rutland <mark.rutland@arm.com>, Nathan Chancellor <nathan@kernel.org>, 
+	Nicolas Schier <nsc@kernel.org>, Herbert Xu <herbert@gondor.apana.org.au>, 
+	Miroslav Benes <mbenes@suse.cz>, Petr Mladek <pmladek@suse.com>
+Subject: Re: [PATCH v5 09/22] crypto: arm64: Move data to .rodata
+Message-ID: <ayBGqsQXvSn9X1B_@jpoimboe>
+References: <cover.1797232818.git.jpoimboe@kernel.org>
+ <3485a8b7230a5d23eb51d1c3884085161be1be80.1797232818.git.jpoimboe@kernel.org>
+ <5e4da3da-62f8-40db-9995-a54c28217795@app.fastmail.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -81,25 +66,57 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset=utf-8
 Content-Disposition: inline
-In-Reply-To: <9adf8bde-1dfd-4b5a-9120-2c1efc5ac3ff@method-b.uk>
+In-Reply-To: <5e4da3da-62f8-40db-9995-a54c28217795@app.fastmail.com>
 
-Michael Mulqueen wrote on Mon, Dec 14, 2026 at 03:51:42PM +0000:
-> Thanks. The hang reproducer is below.
+On Mon, Dec 14, 2026 at 01:14:45PM +0100, Ard Biesheuvel wrote:
+> (cc the other libcrypto co-maintainers)
+> 
+> Full thread for this patch starts at
+> 3485a8b7230a5d23eb51d1c3884085161be1be80.1797232818.git.jpoimboe@kernel.org
+> 
+> On Mon, 14 Dec 2026, at 08:28, Josh Poimboeuf wrote:
+> > Data embedded in .text pollutes i-cache and confuses objtool and other
+> > tools that try to disassemble it.  Move it to .rodata.
+> >
+> 
+> I agree with the patch in principle but this justification is bogus.
+> 
+> The data object in question is 64-byte aligned, so it never shares an
+> I-cache line with actual code.
+> 
+> As Peter also noted, the ELF psABI for AArch64 defines mapping symbols
+> that mark code and data regions in executable sections. Teaching
+> objtool to parse those seems like a more future proof approach here,
 
-Thanks!
+In fact, patch 15 already does that (so technically this one isn't
+needed I believe)
 
-> The requested patches will follow shortly.
+> rather than tweaking the code to placate the tool (which is something
+> we should really stop doing imho).
 
-And thanks for this as well, Sashiko had a lot to say as I expected it
-would for such a patch, I'll have a look and ping David on IRC for both
-issues.
+This was not "placating the tool", this was intended to improve the code
+(bogus as the justification may have been).
 
-Regarding your follow-up patch fixing the null deref I think it's fine
-to keep separate to keep authorship straight (as long as I mangle in a
-Fixes tag before sending to Linus), I'll try to keep it that way unless
-it's too much effort at some point (e.g. due to previous patch being
-reworked heavily by someone else)
+> However, I do agree that explicitly putting data in a code section
+> like this driver does is something that should be avoided, for the
+> mere reason that it does not *need* to be there (and who knows
+> which instructions those SHA constants disassemble to).
+> 
+> As Will points out, touching the perlasm we incorporate from
+> OpenSSL/Cryptogams is best avoided in general, but there is prior
+> art for tweaks such as this one, so I don't think that is a
+> showstopper here.
+> 
+> Given that this code is incorporated into the same module that
+> carries the generic fallback (since the SHA-2 instructions are
+> optional in the architecture), we might just as well replace
+> those references with sha256_K[]/sha512_K[] (assuming Eric is on
+> board with that) and move the #ifndef __KERNEL__ to the module's
+> own tables are omitted from the build.
 
-Either way it's really helpful, thank you.
+This code expects the data to be NULL-terminated, so unless we tweak the
+perlasm algorithms, we'd need to change sha256_K[] and sha512_K[] to be
+NULL-terminated (which should be fine AFAICT).
+
 -- 
-Dominique Martinet | Asmadeus
+Josh
