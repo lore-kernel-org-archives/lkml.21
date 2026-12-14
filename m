@@ -1,107 +1,54 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=170.10.129.124
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.231.128
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797248263;
-	b=VSZlGlfFeNbbZMnWlNjtUR+q6NuN7YOd5W1xic8bBz9Oxx/OxYQ5HN7TcLsvL2+w404j
-	 u5txX1dEtZ0F6Z9773Y5xaHVvI4koWOdAQQxm0xOrYZ1wCWybaU8VChPqRhkTezcd/6vH
-	 FSBqb2QsYQ19mCh6QEVGa+6Op/E2F7VDF89q9wclnqrtTCO0jkQsgyy/q29K1uw5w8eNa
-	 Cf1C3FNjSj9CYuzfU7JPLFH2ppg7mtY+dQux5InR1HDFlEcRx+f+gRVCvyEdF/q9T/W7z
-	 J5r2SsN++fGWWTH/rLPYEaYSohOCwSHqQtQOOXJuOoix/66wqr45tu4fO3nyX7/j6zA==
+	t=1797248267;
+	b=0DUi0zBPyE6BOAA4iOI0avxsq0FzhImuXkqunbgKHLLwrdJ2I/W6UqEw7foMV/v10Mbs
+	 yxGCFQQ7xelJD55PdMkuVNPHv2rgmKF5O8BtLe4BPURos+UmWtkLM5f6dLYzhtJIGnwf/
+	 XiH/ZoHODcCqcFm8L8ac/xQWgrR3QFMLFd4wTXJ2Bnl8lcBmAf50/PzZHjI7Cs1ITlJP/
+	 zKzupXYjsZtJ40cf/+Cf/LUYMcnu8Nu70pzfF/KWKgSr6MDPp8eEm5/IR1GAHZsazMk1F
+	 cOwY99sO76Txg0yTj6jl2FScE85SHlAkWraA4jrnQ6PIZ8rF2IBaObKx6V1E2ucp46w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797248263;
-	h=DMARC-Filter:DKIM-Signature:Received:X-MC-Unique:
-	 X-Mimecast-MFC-AGG-ID:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:X-Received:Received:Message-ID:
-	 Date:MIME-Version:User-Agent:Subject:To:Cc:References:
-	 Content-Language:From:In-Reply-To:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=wPh+94e9hQgr1MOZwLbRJ5qWOHuAHVE59lte/RvCsqQ=;
-	b=R5qDRoaoR1QvNdb+MvpzfvKArNOZsLPjfCc78DQ+QNYmqpCqS+rrjrZLvFJ7GDC1KHbY
-	 VZJ2X9z/Xgo2azjvdi2ANTVRGlCcdJWJXSrZNquBMXeT+8Vcv9SYYGi+PR20PeoMUQzgR
-	 SCS30+IyZzU0sOgnXaecBijBpP3OOHVGUX5486IwtHzeupg0FL22cCTEBigx2r3YUy3vm
-	 ocTphftOzOPGZ08ybQHRMPoCze3vibsmSrx2N53+1RkmvHfzSZQF8wdNHRkIcjnEq2uRA
-	 B8DPUF4MO+rCLw57KxWHidF4nu8sZG7u/Tio7fjEAvyY+cw6BpOaDbHRKquHUtft/Xg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797248267;
+	h=DMARC-Filter:Received:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
+	 X-Gm-Message-State:MIME-Version:X-Received:Date:
+	 X-Google-Appengine-App-Id:X-Google-Appengine-App-Id-Alias:Message-ID:
+	 Subject:From:To:Content-Type;
+	bh=Tij7pwF9FUuc73Rytves3wPlphdf8W53xXwPiu9dwEU=;
+	b=fFRwp/u3f9OJlb/P+pBpcOIwjcvBmaTOrM5Sz9jdACzBYQO7LlQOJ2y4+ybC8antJb1Q
+	 oZUVzbz7SaCIF1bG1fcxBo8ZKouTbhwPGB3AeZu3Ifv0pIfz+7j5WFkYzwgCctqcx9iM9
+	 xSZt/OtOH4R3oYHrrPjjOqvyK7+5TQx6OMjAAGub7GRuEV7lC2KQ496jMp/ua1jhk2PO1
+	 q4nTz5X8utoj1LB0vFcfMi/1qGVqCHe5akZYSrLyWg/T5lLPDeqJ7aEf1XOvxH8E2dsof
+	 l71yvRYWnleGBocxwBnJrwt0mqKH23ssWnentZFCBXNqtmbeRF/NPwVQFsIFQ1cMlTg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=redhat.com;
-	spf=pass smtp.mailfrom=redhat.com;
-	dkim=pass header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=RfkCNrly;
-	dkim=pass header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=google header.b=uGTObopg;
-	arc=none smtp.remote-ip=170.10.129.124
-Received: from us-smtp-delivery-124.mimecast.com (us-smtp-delivery-124.mimecast.com [170.10.129.124])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	dmarc=fail header.from=syzkaller.appspotmail.com;
+	spf=pass smtp.mailfrom=M3KW2WVRGUFZ5GODRSRYTGD7.apphosting.bounces.google.com;
+	arc=none smtp.remote-ip=74.125.231.128
+Received: from mail-oo2-f0.google.com (mail-oo2-f0.google.com [74.125.231.128])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AA7A5606A690
-	for <linux-kernel@vger.kernel.org>; Mon, 14 Dec 2026 11:37:41 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org AA7A5606A690
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=redhat.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=redhat.com
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=RfkCNrly;
-	dkim=pass (2048-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=google header.b=uGTObopg
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=redhat.com;
-	s=mimecast20190719; t=1797248260;
-	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
-	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
-	 content-transfer-encoding:content-transfer-encoding:
-	 in-reply-to:in-reply-to:references:references;
-	bh=wPh+94e9hQgr1MOZwLbRJ5qWOHuAHVE59lte/RvCsqQ=;
-	b=RfkCNrlyX50bkOTbWxL8wXYe/ZsmaQN7pBVjwDTxIc575Z+2BsX1iTKPtE21SrdwomuVyM
-	QlH1y2ulgC3TJ7JkevNWwzMGchXi5HzPc1OdpSB9KHeIkLRKWFsklr5k5sm7DCC9TYpyUB
-	fmZJwGx1bPwv4eg21KgenZNf8tMUw7k=
-Received: from mail-wm1-f70.google.com (mail-wm1-f70.google.com
- [209.85.128.70]) by relay.mimecast.com with ESMTP with STARTTLS
- (version=TLSv1.3, cipher=TLS_AES_256_GCM_SHA384) id
- us-mta-479-D9SBfkL4O6Cb2n5H0hbzFQ-1; Mon, 14 Dec 2026 11:37:39 +0000
-X-MC-Unique: D9SBfkL4O6Cb2n5H0hbzFQ-1
-X-Mimecast-MFC-AGG-ID: D9SBfkL4O6Cb2n5H0hbzFQ_1797248258
-Received: by mail-wm1-f70.google.com with SMTP id 5b1f17b1804b1-4a009f82bedso25753855e9.0
-        for <linux-kernel@vger.kernel.org>; Mon, 14 Dec 2026 03:37:39 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=redhat.com; s=google; t=1797248258; x=1797853058; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:in-reply-to:from
-         :content-language:references:cc:to:subject:user-agent:mime-version
-         :date:message-id:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=wPh+94e9hQgr1MOZwLbRJ5qWOHuAHVE59lte/RvCsqQ=;
-        b=uGTObopgdLrBWoAJi8a/TbIeQWTr/THP9gyzidjD+4TMQdgefGelKjjpaczQi5chHm
-         10JbPd+3BGydru2CxzHcPwDDbm7fP81KHjwzQSzJ8waRDb5LDhPhHEzl+HLwA7uzvMoD
-         CYLpzk5qIKCb97JvoKP/d2Xp7IM9eZgoLuiotvY/YeAooIrfehf55duWd2r6YqnoDF3L
-         7k9ObKtlsXK9sSMYY0bMHbWl402KNwUvbPAb+PI8XaWflum5/hPSBjM+ip6H9HuWMrs1
-         uqI58yx91rYysH8ZfkTwFcpEPPEQYaHXa2QYbAbxJQfkI3wrl7NvEQtMAT59Nu5+ozN8
-         npzA==
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 17460606A68C
+	for <linux-kernel@vger.kernel.org>; Mon, 14 Dec 2026 11:37:46 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 17460606A68C
+Authentication-Results: smtp.subspace.kernel.org; dmarc=fail (p=none dis=none) header.from=syzkaller.appspotmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=M3KW2WVRGUFZ5GODRSRYTGD7.apphosting.bounces.google.com
+Received: by mail-oo2-f0.google.com with SMTP id 006d021491bc7-71b1c6cb11fso731770eaf.0
+        for <linux-kernel@vger.kernel.org>; Mon, 14 Dec 2026 03:37:46 -0800 (PST)
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797248258; x=1797853058;
-        h=content-transfer-encoding:content-type:in-reply-to:from
-         :content-language:references:cc:to:subject:user-agent:mime-version
-         :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=wPh+94e9hQgr1MOZwLbRJ5qWOHuAHVE59lte/RvCsqQ=;
-        b=h+ahSxni+ZJbwvlgV0mU0XGNxxWYcxHOpBVcKqzrDl+lp965CVD8YvkU/+3agkG33M
-         PAc7VWeKcnNNqC1Q4NnkqC/w4H3cxYuImzwccd+2Qv3MbrHGO41rKdNdfXMT1ajGp6HN
-         3xe0PY50ufVtRg7Xk5FO6edgfacT2ORj/5xhpMmwk4gGWfJYC8Ymnj4fi356C8KLVdLu
-         ZFF5B6O/vlJ2aQSBVfByaCetswtMYmJwpjvU7JwDAhBdSFywmYPaqlU8MLfqDPl5IWHE
-         31PtoI6xniBCjV2uVjfVLrkn9ChQpQwnL9pG2lXaxP9/72pzuOPSisVAiyLYkwjLHoq/
-         8T2w==
-X-Gm-Message-State: APuU4Z8n0d1JpkvAvPJHRBa36WF8eCHIDuYaslMqd1bBgm4UVZ7Y5a+1
-	+sDF1r39ugs/qNiyW2wrNbtZdBg5oLMKHZZ3SArYvk0kpIFUlQN7Oue2v7ONE+gplaEthVCS1Kx
-	bQY7cS0qZyqtBlYMacGKIhGFQqi//GOGQM5DiAM7x4LQNmF2OB3/oFxuaTrewMe/1Mw==
-X-Gm-Gg: AZFdTZeiHq5c78cJ7SdtZIHB+es8U3Y635qIecW8ZnKzanjBCSNbCPAEhNwjSixFXjT
-	fuVFr1zib2Y0amT9Po6X65anG4g+u6JpatTjIu0PkehbeunnFlK1a6EconspHwR4G/73x2wz1dp
-	nd6fRUKIoCF+rAfWIQYEmeaChsTkY6LXfKqIvqRPQUhyEF8u8JVu8FBG5v3F7s5UJ260niwshQf
-	+ghYBOI3CgkkKM7APXBpY3iS7Z5SwR//lgKDs3yD3BtJoq23AwzggJb7Kt7wBkFB0nw/uc/O0dD
-	gBoUmSS3tlX8E3VRfDXytWeKYBMh4SgqMmGeG+rX/QSIg8Y5ZMKlPqH+oLCSNLOCRyLfYWxkx/w
-	CrjsohPRNTg+m0WRqE+ID7bsATAt+h0UqZXkVTN1yXHRu7RVhPpNqXH4t9uoiGzg5i36Kq7o7iS
-	qy5C/FDy2NYhc1FJjBtbfEGIs+fVbnprj7R9oJZ5j5yZup
-X-Received: by 2002:a05:600c:5494:b0:4bb:a5f1:fb56 with SMTP id 5b1f17b1804b1-4bc34d523a0mr116446295e9.26.1797248258046;
-        Mon, 14 Dec 2026 03:37:38 -0800 (PST)
-X-Received: by 2002:a05:600c:5494:b0:4bb:a5f1:fb56 with SMTP id 5b1f17b1804b1-4bc34d523a0mr116445395e9.26.1797248257411;
-        Mon, 14 Dec 2026 03:37:37 -0800 (PST)
-Received: from [192.168.88.30] (ip231-128-192-82.pool-bba.aruba.it. [82.192.128.231])
-        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bd7f355eeesm97950255e9.2.2026.12.14.03.37.36
-        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
-        Mon, 14 Dec 2026 03:37:37 -0800 (PST)
-Message-ID: <4a7cf000-d3da-44cf-a46b-19b9cd4559dc@redhat.com>
-Date: Mon, 14 Dec 2026 12:37:35 +0100
+        d=1e100.net; s=20260707; t=1797248266; x=1797853066;
+        h=content-type:to:from:subject:message-id:date:mime-version
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=Tij7pwF9FUuc73Rytves3wPlphdf8W53xXwPiu9dwEU=;
+        b=osGVm/FpXfmHg0kehLQ9h7o5Hdp5uZ4GZT0PN5i8mlO559cmb6KM1jawT3UvecxZ01
+         HmD0sg6hArRsS713bnf18U615OfiyR5tCP0Q6s34MJzgkSXKJTLc3JVGlM6lPc9Zt9Wo
+         P/Mely431c/2akn+eyJOAqA7OIeLS/TVsu60CHhWW63i33tbVF4HqF//o9hhuYPb2NLB
+         263H+PUcLmdBpGSnorc/cIZrBm3ng+uuBZpJtQuh2irNavKkJA3xg1UrXd2yC8lRqAvV
+         9nwrApQPA1hi2vevHWdJXlmEAQZkSeDzjUrmyupqbaFm9zusI9+sAXuM68ZKBTp5JBHW
+         PNhw==
+X-Forwarded-Encrypted: i=1; AL+hErEAwblcULCqP6K6DqqHRSPrvfoxHYfH7Jl7f/JDvflW8txiJC3o4GZ6Gd2VD4JC1HAGO3s4Dpf6O9n2PAc=@vger.kernel.org
+X-Gm-Message-State: APuU4Z+i6t6pdzFiXIAd0DEYo7rTJaPph1PqyUg0OwUGitcDaUNEM0ZI
+	11nuui1I0hT4yvsCK5gaP/YWJoshQHRziKv8c8GWLB3f6H/klIGB/+8bEWJmps84F1HaobernON
+	geoMvI0vheF7RZ0CYY8DyJv5o4dnbhKBgFEdyi3SToYtCwH3bjp1dQgFZaLw=
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -111,161 +58,126 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH net] cxgb: cancel MAC statistics delayed work
- synchronously
-To: Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>
-Cc: linux-kernel@vger.kernel.org, Scott Bardone <sbardone@chelsio.com>,
- Andrew Lunn <andrew+netdev@lunn.ch>, Jakub Kicinski <kuba@kernel.org>,
- "David S. Miller" <davem@davemloft.net>, Andrew Morton <akpm@osdl.org>,
- netdev@vger.kernel.org, Christoph Lameter <christoph@graphe.net>,
- Eric Dumazet <edumazet@kernel.org>, Tina Yang <tinay@chelsio.com>,
- Krzysztof Kozlowski <krzk@kernel.org>
-References: <20261210080415.5032-1-yuanfuxie@stu.pku.edu.cn>
- <20261214-stalwart-nice-kingfisher-23deab@quoll>
-Content-Language: en-US
-From: Paolo Abeni <pabeni@redhat.com>
-In-Reply-To: <20261214-stalwart-nice-kingfisher-23deab@quoll>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 7bit
+X-Received: by 2002:a05:6820:290d:b0:71c:5a4e:b0ec with SMTP id
+ 006d021491bc7-71c623b3a71mr5853349eaf.54.1797248266120; Mon, 14 Dec 2026
+ 03:37:46 -0800 (PST)
+Date: Mon, 14 Dec 2026 03:37:46 -0800
+X-Google-Appengine-App-Id: s~syzkaller
+X-Google-Appengine-App-Id-Alias: syzkaller
+Message-ID: <6b1fd50a.a1cee5ca.f58e.01f3.GAE@google.com>
+Subject: [syzbot] [rdma?] WARNING in rxe_post_recv
+From: syzbot <syzbot+011761c424a36ac49794@syzkaller.appspotmail.com>
+To: dledford@redhat.com, hal@mellanox.com, hch@infradead.org, hch@lst.de, 
+	ira.weiny@intel.com, jgg@ziepe.ca, leon@kernel.org, 
+	linux-kernel@vger.kernel.org, linux-rdma@vger.kernel.org, sagig@mellanox.com, 
+	syzkaller-bugs@googlegroups.com, zyjzyj2000@gmail.com
+Content-Type: text/plain; charset="UTF-8"
 
-On 12/14/26 10:08, Krzysztof Kozlowski wrote:
-> 
-> On Thu, 10 Dec 2026 16:04:14 +0800, Yuanfu Xie wrote:
->> mac_stats_task() calls p->mac->ops->statistics_update() and reads
->> adapter->regs while running outside adapter->work_lock; it only takes
->> work_lock afterwards to decide whether to reschedule itself.
->> cxgb_close() clears open_device_map, locks and immediately unlocks
->> work_lock "to sync with update task", and then calls
->> cancel_mac_stats_update(), which uses the non-synchronous
->> cancel_delayed_work(). Neither the brief lock nor the non-synchronous
->> cancel waits for a mac_stats_task() that is already running.
->>
->> Removing the device reaches this path through remove_one(), which
->> calls unregister_netdev() on each registered port and thereby
->> cxgb_close(), and then goes on to free the software state with
->> t1_free_sw_modules(), unmap adapter->regs with iounmap(), and release
->> the net devices with free_netdev(). A statistics task that was already
->> running when the last open port closed keeps dereferencing the freed
->> objects: KASAN reports a slab-use-after-free in the work, followed by
->> an oops from a page fault on the already unmapped adapter->regs in
->> __t1_tpi_read().
->>
->> Found by a static analysis of remove() ordering in network drivers.
->>
->> Confirmed in QEMU on a KASAN kernel with the unmodified driver bound
->> to an emulated PCI device. Reproducing it required a kprobe stalling
->> the statistics work in t1_tpi_read() for 10 seconds to widen the
->> window; the kernel and the driver sources were not modified.
->>
->>    BUG: KASAN: slab-use-after-free in _raw_spin_lock+0x31/0x40
->>    Read of size 1 at addr ffff888008a812d8 by task kworker/0:0/10
->>    Workqueue: events mac_stats_task [cxgb]
->>    Call Trace:
->>     t1_tpi_read+0x28/0x50 [cxgb]
->>     pm3393_update_statistics+0x12ec/0x13e0 [cxgb]
->>     mac_stats_task+0xd6/0x170 [cxgb]
->>     process_one_work+0x5a7/0xcf0
->> 	...
->>    Freed by task 114:
->>     kfree+0x324/0x510
->>     device_release+0x75/0x100
->>     kobject_put+0xad/0x120
->>     remove_one+0x111/0x180 [cxgb]
->>     unbind_store+0xb1/0xc0
->>
->> Use cancel_delayed_work_sync() in cancel_mac_stats_update() so that
->> close waits for an in-flight statistics task before remove_one() frees
->> what the task touches. The only caller runs in process context in
->> cxgb_close(), so sleeping there is fine. No other behavior changes.
->>
->> Fixes: 8199d3a79c22 ("[PATCH] A new 10GB Ethernet Driver by Chelsio Communications")
->> Signed-off-by: Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>
->> ---
->> Tested on Linux 7.4-rc6 (292ac9b693fa) in QEMU with a KASAN and
->> lockdep enabled kernel. The cxgb driver was built unmodified
->> out-of-tree from the in-tree sources. A usb-ehci PCI device serves as
->> the stand-in device and is bound to cxgb via driver_override. A stub
->> module supplies the probe-time environment the stand-in lacks (board
->> revision and VPD EEPROM reads) and installs kprobes: one clears the
->> 900-second statistics reschedule delay so the work actually runs
->> during the test, and one on t1_tpi_read() stalls each statistics
->> iteration mid-flight for 10 seconds to widen the removal window.
->>
->> With the unpatched module, unbinding the device during an in-flight
->> statistics iteration reproduced the bug in 3 of 5 runs with the same
->> script and module; in the other 2 runs no crash signature appeared.
->> In the hits, KASAN reports a slab-use-after-free in mac_stats_task,
->> followed by an oops from a page fault on the unmapped adapter->regs
->> in __t1_tpi_read; the excerpt below is from one of those runs. In one
->> complete run with the patched module and the same test script, the
->> run finished with no KASAN, BUG or Oops signature:
->> cancel_delayed_work_sync() waits for the in-flight worker inside
->> close. Probe, bringing the interface up, statistics iterations and
->> unbind all proceed as before. No real Chelsio hardware was involved
->> and the kernel selftests were not run. The patch applies cleanly and
->> checkpatch.pl --strict reports no errors or warnings.
->>
->> A reproducer is available privately on request.
->>
->> [   31.760716] BUG: KASAN: slab-use-after-free in _raw_spin_lock+0x31/0x40
->> [   31.760726] Read of size 1 at addr ffff888008a812d8 by task kworker/0:0/10
->> [   31.760750] Workqueue: events mac_stats_task [cxgb]
->> [   31.760772] Call Trace:
->> [   31.760868]  t1_tpi_read+0x28/0x50 [cxgb]
->> [   31.760889]  pm3393_update_statistics+0x12ec/0x13e0 [cxgb]
->> [   31.760945]  mac_stats_task+0xd6/0x170 [cxgb]
->> [   31.760964]  process_one_work+0x5a7/0xcf0
->> 	...
->> [   31.761218] Freed by task 114:
->> [   31.761238]  kfree+0x324/0x510
->> [   31.761243]  device_release+0x75/0x100
->> [   31.761249]  kobject_put+0xad/0x120
->> [   31.761254]  remove_one+0x111/0x180 [cxgb]
->> [   31.761279]  unbind_store+0xb1/0xc0
->> 	...
->> [   31.761538] BUG: unable to handle page fault for address: ffffc900000b1280
->> [   31.948288] #PF: supervisor write access in kernel mode
->> [   31.953015] Oops: Oops: 0002 [#1] SMP KASAN NOPTI
->> [   31.963147] RIP: 0010:__t1_tpi_read+0x20/0xd0 [cxgb]
->> ---
->>   drivers/net/ethernet/chelsio/cxgb/cxgb2.c | 2 +-
->>   1 file changed, 1 insertion(+), 1 deletion(-)
->>
-> 
-> You sent multiple independent patches, to multiple independent
-> subsystems. The amount of these patches clearly suggest this was
-> AI generated and most likely not tested.
-> 
-> More importantly, you sent all this work without properly organizing
-> relevant patches into patchsets. This makes reviewing difficult
-> and might cause multiple reviewers to address the same issue.
-> Replying to the entire set is impossible and requires handling each
-> patch independently, instead of applying or discarding the set.
-> Maintainers also won't see the bigger picture of your work. Quite
-> worrying.
-> 
-> Please read kernel documentation BEFORE posting more work. It will
-> explain you how to identify subsystems, how to organize your work per
-> subsystem (so a patchset grouping multiple patches with a short cover
-> letter), how to document the issue discovery method and what was
-> or was not tested.
-> 
-> It looks like you are doing the same approach as infamous last try from vulab.
-> To remind: some maintainers marked everything from vulab as spam. Lesson to
-> learn for you (my expectation was that you should NOT repeat known and obvious
-> mistakes, but clearly doing any homework before posting thousands of emails is
-> too much to ask).
-Let me re-inforce the above. You have currently ~35 in-flight
-patches targeting the 'net' tree. Such a thing grossly violate the
-netdev policies:
+Hello,
 
-https://elixir.bootlin.com/linux/v7.4-rc4/source/Documentation/process/maintainer-netdev.rst#L460
+syzbot found the following issue on:
 
-I'm leaving the 15 older patches in PW, and setting the rest to
-'changes requested'. Please note there is no guarantee that the
-still pending patches will be processed, due to prioritization.
+HEAD commit:    e844957d87c0 Merge tag 'nfsd-7.4-3' of git://git.kernel.or..
+git tree:       upstream
+console output: https://syzkaller.appspot.com/x/log.txt?x=113db67d580000
+kernel config:  https://syzkaller.appspot.com/x/.config?x=d4caaca205c5490b
+dashboard link: https://syzkaller.appspot.com/bug?extid=011761c424a36ac49794
+compiler:       Debian clang version 22.1.8 (1~deb13u5), Debian LLD 22.1.8
 
-Do not post any other contribution for at least 2m
+Unfortunately, I don't have any reproducer for this issue yet.
 
-Paolo
+Downloadable assets:
+disk image (non-bootable): https://storage.googleapis.com/syzbot-assets/98fce4d0b21b/non_bootable_disk-e844957d.raw.xz
+vmlinux: https://storage.googleapis.com/syzbot-assets/66c919921297/vmlinux-e844957d.xz
+kernel image: https://storage.googleapis.com/syzbot-assets/500a52430f80/bzImage-e844957d.xz
+
+The issue was bisected by AI to:
+
+commit d53e11fdf0538a972ad4f1e5ec315d3e35c1aae9
+Author: Christoph Hellwig <hch@infradead.org>
+Date:   Wed Jan 6 06:46:12 2016 +0000
+
+    IB/mad: use CQ abstraction
+
+reasoning:      https://syzkaller.appspot.com/ai_job?id=aee131c9-5e77-4658-b42f-60d393c186df
+
+AI-generated root cause summary:
+`ib_mad_port_close()` in `drivers/infiniband/core/mad.c` destroys the MAD QPs
+(`destroy_mad_qp()` -> `ib_destroy_qp()`) before cancelling the CQ completion
+polling work (`ib_cq_poll_work` on `port_priv->cq->work`, which is only
+cancelled later inside `ib_free_cq()`). Although `ib_mad_recv_done()` checks
+`list_empty_careful(&port_priv->port_list)` at entry, an already-executing
+callback on `ib_comp_unbound_wq` is not synchronized with
+`list_del_init(&port_priv->port_list)` and can race with `destroy_mad_qp()`. As
+a result, `ib_mad_recv_done()` -> `ib_mad_post_receive_mads()` ->
+`ib_post_recv()` invokes `rxe_post_recv()` on a QP undergoing teardown
+(`rxe_qp_do_cleanup()` has set `qp->valid = 0`), triggering
+`WARN_ON_ONCE(!qp->valid)` or a use-after-free once `ib_destroy_qp_user()` frees
+`qp`.
+
+full analysis:  https://syzkaller.appspot.com/x/ai_root_cause?x=011761c424a36ac49794
+
+IMPORTANT: if you fix the issue, please add the following tag to the commit:
+Reported-by: syzbot+011761c424a36ac49794@syzkaller.appspotmail.com
+
+The bisection result may be wrong.
+If you agree with it, please also add:
+Fixes: d53e11fdf053 ("IB/mad: use CQ abstraction")
+
+Bluetooth: hci0: command tx timeout
+Bluetooth: hci0: command tx timeout
+------------[ cut here ]------------
+!qp->valid
+WARNING: drivers/infiniband/sw/rxe/rxe_verbs.c:1021 at rxe_post_recv+0x1fd/0x4d0 drivers/infiniband/sw/rxe/rxe_verbs.c:1021, CPU#0: kworker/u5:1/4667
+Modules linked in:
+CPU: 0 UID: 0 PID: 4667 Comm: kworker/u5:1 Not tainted syzkaller #0 PREEMPT(full) 
+Hardware name: QEMU Standard PC (Q35 + ICH9, 2009), BIOS 1.16.3-debian-1.16.3-2 04/01/2014
+Workqueue: ib-comp-unb-wq ib_cq_poll_work
+RIP: 0010:rxe_post_recv+0x1fd/0x4d0 drivers/infiniband/sw/rxe/rxe_verbs.c:1021
+Code: 02 cc e8 56 d1 ad f8 4c 8b 3c 24 4c 89 f8 48 c1 e8 03 42 80 3c 30 00 74 08 4c 89 ff e8 7c cb 27 f9 4d 89 27 e9 44 ff ff ff 90 <0f> 0b 90 48 8d bb 50 0b 00 00 4c 89 fe e8 f1 71 f5 02 48 c7 c7 c0
+RSP: 0018:ffffc9000f5ef670 EFLAGS: 00010046
+RAX: ffffffff891b8ea7 RBX: ffff8880383b2000 RCX: 0000000000000000
+RDX: ffff888040f8a580 RSI: 0000000000000000 RDI: 0000000000000000
+RBP: 0000000000000000 R08: 0000000000000003 R09: 0000000000000004
+R10: dffffc0000000000 R11: fffff52001ebdebc R12: ffffc9000f5ef7a0
+R13: ffff8880383b23b0 R14: dffffc0000000000 R15: 0000000000000293
+FS:  0000000000000000(0000) GS:ffff88808a9e0000(0000) knlGS:0000000000000000
+CS:  0010 DS: 0000 ES: 0000 CR0: 0000000080050033
+CR2: 000055d7b9893a3f CR3: 000000003f2db000 CR4: 0000000000352ef0
+Call Trace:
+ <TASK>
+ ib_post_recv include/rdma/ib_verbs.h:4161 [inline]
+ ib_mad_post_receive_mads+0x6ab/0xdb0 drivers/infiniband/core/mad.c:3013
+ ib_mad_recv_done+0x2c90/0x3e60 drivers/infiniband/core/mad.c:2433
+ __ib_process_cq+0x21d/0x5a0 drivers/infiniband/core/cq.c:110
+ ib_cq_poll_work+0x51/0x150 drivers/infiniband/core/cq.c:183
+ process_one_work kernel/workqueue.c:3507 [inline]
+ process_scheduled_works+0xc5d/0x1650 kernel/workqueue.c:3590
+ worker_thread+0xa47/0xfb0 kernel/workqueue.c:3671
+ kthread+0x38b/0x480 kernel/kthread.c:436
+ ret_from_fork+0x514/0xb70 arch/x86/kernel/process.c:158
+ ret_from_fork_asm+0x1a/0x30 arch/x86/entry/entry_64.S:245
+ </TASK>
+
+
+---
+This report is generated by a bot. It may contain errors.
+See https://goo.gl/tpsmEJ for more information about syzbot.
+syzbot engineers can be reached at syzkaller@googlegroups.com.
+
+syzbot will keep track of this issue. See:
+https://goo.gl/tpsmEJ#status for how to communicate with syzbot.
+For information about bisection process see: https://goo.gl/tpsmEJ#ai-bisection
+
+If the report is already addressed, let syzbot know by replying with:
+#syz fix: exact-commit-title
+
+If you want to overwrite report's subsystems, reply with:
+#syz set subsystems: new-subsystem
+(See the list of subsystem names on the web dashboard)
+
+If the report is a duplicate of another one, reply with:
+#syz dup: exact-subject-of-another-report
+
+If you want to undo deduplication, reply with:
+#syz undup
