@@ -1,106 +1,102 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.52
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.180
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797283223;
-	b=g/zCvvT5XklrqZ0mrkuk6hp2xXsBazcKK2v2t+9tCy1HqIlLvv5bGKlwhri1xJ+JMGyb
-	 zNuOqgQO4cSQSncfQ0LfTYe8I14dClg4thEVOwYYlcSAm33sjJk+Wuc8hSNaBkUptEh09
-	 OOgRfgrB2IYRoeWSVcpeNQIfM+b3zZQZQkDZjULBXfBiAiE3H9p1cAfrJQ28oJGl3GdnI
-	 JhfbI38Z6UaqVIfBcukTy29di+8VSZlWE3+YqAB9YtKgZq+UigmvdJGEy9QixsJWTCoxN
-	 WclXVfZg5G9zdynSRCAhKHY2O66G6zkudparNs3Eq/3riNULBzztaGpK/lXhFG5rqVw==
+	t=1797283229;
+	b=XcdqV5rjrMbT7D0y+9/LdQ8XgCLUU2pRxWz3ocQ4PUkT1R9IIIgbE7UOEm6dWRqOFl8v
+	 34hGzKrSEhMKD7HbQjTutUQM4KTdXv3LDM7lps+uL5OqlnxSJtFZUoVJbC/gKY9MeKp95
+	 w2/B5P/477+M77EApyfUM5GtgwVut33bttLY0vF5B2NmKyx5/B6L3BGzwtcYya0iL0nNm
+	 n5XW5wo79E0PKB6Oy+sP3czNeCIH/btHiK8s+2mPDNai5Zwb8CTO/cM8M0k/bujHLOlEP
+	 gRFGcjrHcRB+y8JZkoXb1Szxz1UXNThKO5KYW9fDQszSnFwUoBv23anmpfQPEPlWnFA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797283223;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797283229;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Date:From:To:Cc:Subject:Message-ID:In-Reply-To:References:X-Mailer:
-	 MIME-Version:Content-Type:Content-Transfer-Encoding;
-	bh=hghI5v5ABICHb1cTi92t3mzvTDh6K/Btyr2oMu20bzM=;
-	b=aIV40XaFlDHBwcfs4MXE9cwoJr0p8cQXYQJV0dOHXu+wW/mfkaI5BfJdKQXutn5d0a2G
-	 taMh8lHRu284xBSSDIedtmbemxbEoq13NTsXq1uAI4k2R/Av77f2ShArG0Ih0UaPuGsRK
-	 fBTGbXy/Ax1fspbIwhTZAMMgtBj9gVkCmAfjVaUgAinLXFr13Fw4B5pVDwew69jeDa2pO
-	 RSWXMwdxb6bV/ixY19vjMccKf1L61Yrae8r4jYjknSnmj4fR4PHsa6oE/QFpzohkCoGKg
-	 bLRkcDsqQCQ/ffpn1pZ4IXj3f/2hm1qd9gY7nEkj3U83t5WmlBAq+4Gk+yE7Zi+BAng==
+	 Date:From:To:Cc:Subject:Message-ID:References:MIME-Version:
+	 Content-Type:Content-Disposition:In-Reply-To;
+	bh=2a4+IXRjVHFTFHYdfYhSxCm1y0A4yEAQsXPJ4gdLd+Q=;
+	b=zfX1jNq7R+Javk1ScHxmcCSE3cCSwJWsUwErFLqGH66EJUzTHGW6vj7OYeDpA30MLIfE
+	 bqXLHuXL7pMIEWLlxgX7bHH6X7jwnusv6CyaCbOjArcJtOJAHFz8DRGq+i5sh6YLTdJzW
+	 BpjwGuRP4pfNTGZzLjYacgvjO3UeDVw+ihqrBnHz2yfg+LHclwCUB9b6BQTyrJkErBGah
+	 +q3rBoR/WZv45lOLCrZSo7CsW9nWEKXj1CMg/gXNB2ngB5N128n70AFthjJsh+K4sP9l3
+	 g7HKLcI+frRYQZKmQWHltXo0RmH346v/PIPbcsF0Qn3dLOHCairZjGM4TRhOc9xFoOg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=egX6U13n;
-	arc=none smtp.remote-ip=209.85.128.52
-Received: from mail-wm1-f52.google.com (mail-wm1-f52.google.com [209.85.128.52])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=p34jhqpg;
+	arc=none smtp.remote-ip=74.125.82.180
+Received: from mail-dy1-f180.google.com (mail-dy1-f180.google.com [74.125.82.180])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 40F16606A31F
-	for <linux-kernel@vger.kernel.org>; Mon, 14 Dec 2026 21:20:23 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 40F16606A31F
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BF57F606A32C
+	for <linux-kernel@vger.kernel.org>; Mon, 14 Dec 2026 21:20:28 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org BF57F606A32C
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=egX6U13n
-Received: by mail-wm1-f52.google.com with SMTP id 5b1f17b1804b1-4bc1c346855so868645e9.1
-        for <linux-kernel@vger.kernel.org>; Mon, 14 Dec 2026 13:20:23 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=p34jhqpg
+Received: by mail-dy1-f180.google.com with SMTP id 5a478bee46e88-38a2a394335so1608814eec.1
+        for <linux-kernel@vger.kernel.org>; Mon, 14 Dec 2026 13:20:28 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797283222; x=1797888022; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:mime-version:references
-         :in-reply-to:message-id:subject:cc:to:from:date:from:to:cc:subject
+        d=gmail.com; s=20260707; t=1797283227; x=1797888027; darn=vger.kernel.org;
+        h=in-reply-to:content-disposition:content-type:mime-version
+         :references:message-id:subject:cc:to:from:date:from:to:cc:subject
          :date:message-id:reply-to:content-type;
-        bh=hghI5v5ABICHb1cTi92t3mzvTDh6K/Btyr2oMu20bzM=;
-        b=egX6U13n0oCXxl2jgV1XGzUrKCHRs3w2Ra+f/QsIck1uSZIwdLnloYsIUAwii3+Vn4
-         LwESUuUT2jwTiEsBLHFP0TsN/t9nMc83Mb96ELPxTMJkWrUztfFs+1aMKlQ2Cj3K0oev
-         GfMTw42Z4TA1BhSAHVJanlyVjt9mjoBSQRZ7SoJMAoOgwx8w9Ah+qCdM0bOx7VLqEG6x
-         OCXnVZwyPTB22vkTIEEWM9FPvLwTS/iOfTLsh0k8Sb5T4KHaFAILpzxzT35nl2t+zpGL
-         1oHEQrwU7qS5U1yxeMWaniXYZQj8wnBGzAS2dmI7xRFH20X2R4WzuY5wuNYLf4fQQjI0
-         tYOg==
+        bh=2a4+IXRjVHFTFHYdfYhSxCm1y0A4yEAQsXPJ4gdLd+Q=;
+        b=p34jhqpgV/UcEA8wbS5dnq2uzrcNB4qbbA4kSwLUBfAdOhVf9qD5dv3EP7BaV3SwtG
+         p4ki6PWM3Xpqqlmzs/AsYUrcMzXAySLTlj+L4SGKU20gLJehcUxEwMw5ScGxjBIknl2r
+         F294QrN+BIv21OgeMjNHuADDcje+t0KY0Ph2sRLiP5AwFa9mp2UOswwkM3EH7ej8Uk6w
+         /iwpNT5NqERTokZvIsvapkq7b2zTcqGZhT+/Hjfg6WOMPy9RNyZkwRSTOzEE+T2j3w+D
+         h3vH78Le4A+VSvyeZp/K0Rv/hcnm7i6N6Xad1i4n5P4+qeuyQcLybhWnai74U5u1aO7Y
+         BFmg==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797283222; x=1797888022;
-        h=content-transfer-encoding:content-type:mime-version:references
-         :in-reply-to:message-id:subject:cc:to:from:date:x-gm-gg
+        d=1e100.net; s=20260707; t=1797283227; x=1797888027;
+        h=in-reply-to:content-disposition:content-type:mime-version
+         :references:message-id:subject:cc:to:from:date:x-gm-gg
          :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=hghI5v5ABICHb1cTi92t3mzvTDh6K/Btyr2oMu20bzM=;
-        b=1KUZWFSb91ZXX98xD8Rv7S4A8KAOX7uucqDwGwNlyewNPzpw0fBu33X7s87VrGOXYM
-         YYRsY4/K67opSU0duhhDkhqp2F2SvylHy+F0djiyPWchNMjTGxmkNOhPxpvXAd59VrOu
-         kd5G4lL0xs0omjrCK+fyU/JGrdBFDow/H5mrGxxF/pq9thZJthEB/c2jJ7TExdDTyiye
-         faA9d3ExLT6dm/1BOO4xB25xk9iPfo6UqI4uyY7kxKWS+oxsXwLDoXlKu/+W6pK9ByLv
-         fpP+wF6m1brh+a2sGYSDRarbrRb5SqnNcXFkRHzlvuG/g4+Ts3wjzYQfZGVUWO6xcVyK
-         BeAQ==
-X-Forwarded-Encrypted: i=1; AL+hErEAprvXD6MEBErP5MfbBAGtcFM/8mSOTnDCWqa/obTVjKPkF0gjUgCC2XqcmX0C5DASyowRCuBvxd/GCO0=@vger.kernel.org
-X-Gm-Message-State: APuU4Z8RFmDk+wBFB6wMaNZ17PMtECte8Jt6EETmNDK91A5aVpjyL+/l
-	yD/4Yp2hebtlY3eJwrz4tdjEdokvHdDiPHR0svZF5XJVH1+uouqobZVi
-X-Gm-Gg: AZFdTZdkjuIW8thB2TYZdlwjGUQewbQu4ZPf79hzodN0dIBwMN5WoHFXyAYne9Haqqz
-	LOj0BCtnC/RXRjFv95mULgw1Af2rIoubMJR8wBwlKP0eu0za8EN8wzRN4FzLX+Cz+DMDi2XdEzD
-	8sI1AXPpzZ1/b1pnsoaPs3uWvbmp2wa1R8+cR67DOU1MhKE9TKcyybQDB7xa8iiOlbsV+EGJX5u
-	Kh35qKAp7ddL00jnc6o/zdCzHBm201XA+r+b/QXJp8ofsTKZd76ooDa38X04ZjSsjuhQicCLWUa
-	cTQi3a6yiPWkdbcLjE3XusT+x6Y5baqjIQWxhIvYjYFwuiyOjw/h+c9X3wvfPDfIDk3b1LEpgPr
-	I2sNJPBuTV42EmGbNK7UVSIkvJcdiFnc+n2d2zyWD5uKEUcucRpKm+DMmHValc5+LnMRjmVRe48
-	bThQUlux2VmATfZeGr3J9eSb/4JKex5Kp3GxkKwNSjIHusbFh6BsXorGCnaPDCdewI1pqLcXm8f
-	RqyhesyWgXPA4hBxY6PtHNFegjQrMCpo4sRNpXAuEwcUL5WzzIRPfpfqs051HxOFQiTxzfRa1CC
-	wINZWe+U7/J437gIMWdA7niFfvR4BjSivJiskKcFq14LfdpxnuMjoSeioFKP9QR5Aw==
-X-Received: by 2002:a05:600c:4f83:b0:4bc:1aec:987e with SMTP id 5b1f17b1804b1-4bc368b45f7mr125804635e9.20.1797283221198;
-        Mon, 14 Dec 2026 13:20:21 -0800 (PST)
-Received: from pumpkin (82-69-66-36.dsl.in-addr.zen.co.uk. [82.69.66.36])
-        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bd897903dasm24967075e9.6.2026.12.14.13.20.20
+        bh=2a4+IXRjVHFTFHYdfYhSxCm1y0A4yEAQsXPJ4gdLd+Q=;
+        b=Wp4qZGwKs1lOmXTt/xRLF/iS2vsj1E92qgLWc2OtJiArZdDTMB+W5OqJKv/5Lqks7R
+         c+lRq3vDNH+EzmgB9iSQtE2gJsE5ebAijonfM1Sc8t8i4elXgbbGaNLwTLAw/Q0s3srl
+         sAeMqnzrzlC9zoskgJ721C1pR6htjYqLmO9PwtGfgkLibkVwbgEaJ+vVr7pNJlQP5FOX
+         6icsXRX+CLhmOY3m5FherjCSfu/C/NWapE93AweJlJeZoBtv3zAe5aUqTmrr1OOO+IFh
+         +b8KP9mL4hkQou1yEJnllBbeIpV30yCkiMXg2ceaWZSkSB86WSqWyj3oyWFO8f2vimeS
+         cP1g==
+X-Forwarded-Encrypted: i=1; AL+hErHyyyLrh4yfaG0QEYMXawTn1M9hPy3dhvZRTadLLKIrHCXAaIxf/iD8diyDEFpJ9nqIMDn8Ju1KcCu2Z5Y=@vger.kernel.org
+X-Gm-Message-State: AB4q+uHBoQtx3r/HgYSXoWin9i0Mrx6ifxwTXsG7rGw6q5ZrhGiX7xJO
+	9ATmcDivGzIOvStOX4SqGhLw5RBi18Eeue8CV01rLOZNSG0FBie39s6i
+X-Gm-Gg: AZFdTZfRCRXjJ7MWcd49E5wCtuMY8rwpUWq2yrLLrQW1U0llyFrbRyQHehU873O4ekp
+	OKauu39Xj6RaUkiDR+5aDRnGEy5lt4TWmhuIvt1xc8QscTpSFAABjwSSfQTG+2rL2UTTBK/f2d+
+	mWmIXw1T4WwF0aKhj/MXDh0dMIFrKCWMNdLoZjlzmFV5eAFc6rRM4tpkibR1tzsuUURSaHtZfD6
+	G1Su9KoHuPBDwDZP6yXoBxrS8nzBD39O5tXFpffbZXErNruixfELSEUJIHudYLRDXFaOBIBPuG4
+	/WF02q9zorBmdzdWhxG0+iWa9+WURC9bkkjsUrkzJVlmssExYGFMewkJ+yLBmLNf7AQsNxwdQsI
+	rrUZ1c7ELwUXFTEwGxR0YukL80VWOq1OvdOMbvIpKoU0gDVF6VJYadm8AB8JUXdTUs6rtJzQPYY
+	lamkyuLDHtms+0BgfTrh1G8z+KwM3pOF+Zp/JPPHUkxx8yBIbMqstRQOS/qeUsAddvDn3vakoTb
+	yVJw+rULB1yfqtjZ9L4AZhHFNxKatZA1zit07k5HhbHqwzFOzIjHVOqEWsKhUCFYXXMTJ8BaQ7l
+	TktRVkcegbfx/1+5w5hLvcWcuQTbepZKqsHNyWDyySlCoeukcCTKIrNvDY8o+dc98TOSbd/gMJe
+	eX5J0gZDXql03HzIv
+X-Received: by 2002:a05:7301:9c95:b0:386:a3fe:44de with SMTP id 5a478bee46e88-389fc963a0bmr7648412eec.28.1797283227352;
+        Mon, 14 Dec 2026 13:20:27 -0800 (PST)
+Received: from google.com ([2a00:79e0:2ebe:8:e2be:b9fa:5707:e0df])
+        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-389f772f97asm30802649eec.28.2026.12.14.13.20.26
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Mon, 14 Dec 2026 13:20:20 -0800 (PST)
-Date: Mon, 14 Dec 2026 21:20:19 +0000
-From: David Laight <david.laight.linux@gmail.com>
-To: Usama Arif <usama.arif@linux.dev>
-Cc: Al Viro <viro@zeniv.linux.org.uk>, brauner@kernel.org, jack@suse.cz,
- gregkh@linuxfoundation.org, rafael@kernel.org, dakr@kernel.org,
- johan@kernel.org, pablo@netfilter.org, fw@strlen.de, phil@nwl.cc,
- davem@davemloft.net, edumazet@kernel.org, kuba@kernel.org,
- pabeni@redhat.com, willemb@google.com, horms@kernel.org, hawk@kernel.org,
- linux-fsdevel@vger.kernel.org, driver-core@lists.linux.dev,
- netfilter-devel@vger.kernel.org, coreteam@netfilter.org,
- netdev@vger.kernel.org, linux-kernel@vger.kernel.org, riel@surriel.com,
- shakeel.butt@linux.dev, kernel-team@meta.com, kas@kernel.org,
- harry@kernel.org
-Subject: Re: [PATCH 2/3] seq_file: let the opener choose the first buffer
- size
-Message-ID: <20261214212019.596f77d8@pumpkin>
-In-Reply-To: <20261214165931.3288986-1-usama.arif@linux.dev>
-References: <20261208222408.67218-1-usama.arif@linux.dev>
-	<20261208222408.67218-3-usama.arif@linux.dev>
-	<20261209112535.1abd1229@pumpkin>
-	<20261214165931.3288986-1-usama.arif@linux.dev>
-X-Mailer: Claws Mail 4.1.1 (GTK 3.24.38; arm-unknown-linux-gnueabihf)
+        Mon, 14 Dec 2026 13:20:26 -0800 (PST)
+Date: Mon, 14 Dec 2026 13:20:24 -0800
+From: Dmitry Torokhov <dmitry.torokhov@gmail.com>
+To: Jiri Kosina <jikos@kernel.org>
+Cc: Peter Hutterer <peter.hutterer@who-t.net>, 
+	Siarhei Vishniakou <svv@google.com>, Benjamin Tissoires <bentiss@kernel.org>, 
+	Ping Cheng <ping.cheng@wacom.com>, Jason Gerecke <jason.gerecke@wacom.com>, 
+	Jason Gerecke <killertofu@gmail.com>, Jonathan Corbet <corbet@lwn.net>, 
+	Shuah Khan <skhan@linuxfoundation.org>, Randy Dunlap <rdunlap@infradead.org>, 
+	Henrik Rydberg <rydberg@bitmath.org>, linux-input@vger.kernel.org, linux-doc@vger.kernel.org, 
+	linux-kernel@vger.kernel.org
+Subject: Re: [PATCH v2 1/3] Input: add ABS_TWIST event code
+Message-ID: <ayBdgcZ2RfempRQ3@google.com>
+References: <20261126024337.4168845-1-svv@google.com>
+ <20261126024337.4168845-2-svv@google.com>
+ <awfJCmpYAxF5uUfm@google.com>
+ <aw-3US5YGXayXGbj@frog>
+ <9s067623-nn3o-2ror-10o3-9s1q50nooooo@xreary.bet>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -110,71 +106,26 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=US-ASCII
-Content-Transfer-Encoding: 7bit
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <9s067623-nn3o-2ror-10o3-9s1q50nooooo@xreary.bet>
 
-On Mon, 14 Dec 2026 08:58:50 -0800
-Usama Arif <usama.arif@linux.dev> wrote:
-
-> On Wed, 9 Dec 2026 11:25:35 +0000, David Laight wrote:
-> > On Tue,  8 Dec 2026 14:23:33 -0800
-> > Usama Arif <usama.arif@linux.dev> wrote:
-> >  
-> > > Let the opener set the size of the first buffer and have sysfs ask for
-> > > PAGE_SIZE, so that the default can shrink without every sysfs read on
-> > > 64K pages going through 4K, 8K, 16K, 32K and 64K buffers.  Unlike with
-> > > seq_preallocate(), the buffer is still allocated by the first read or
-> > > seek, so sysfs files that are opened only for writing, or never read,
-> > > don't pay for it.
-> > >
-> > > [...]  
-> >
-> > If you make the function allocate the buffer then, IIRC, all the 'pre-alloc'
-> > code can go away for readers.
-> > That would let a whole lot of 'slightly dubious' duplicated code
-> > be deleted.  
+On Mon, Dec 14, 2026 at 09:38:15PM +0100, Jiri Kosina wrote:
+> On Wed, 2 Dec 2026, Peter Hutterer wrote:
 > 
-> seq_set_initial_size() doesn't allocate, on purpose.  kernfs calls
-> ->open for every open, including O_WRONLY ones, so an "echo foo >" to  
-> most sysfs attributes goes through sysfs_kf_seq_open().  If it
-> allocated, each of those opens would also allocate a PAGE_SIZE read
-> buffer it never uses (64K on 64K pages, zeroed with init_on_alloc).
-> Today those opens allocate no read buffer.  Checking FMODE_READ would
-> avoid that, but for readers it only moves the same single allocation
-> from the first read to open, which is what seq_preallocate() does.
+> > Either way, not sure we can do much about this. This patch is
+> > Acked-by: Peter Hutterer <peter.hutterer@who-t.net>
 > 
-> seq_preallocate() is in next, from Christian's procfs work.  Moving
-> kernfs's ->prealloc reads over to seq_file would be a separate cleanup.
-> ->prealloc was added so md's userspace metadata handler can write its  
-> sysfs files without allocating.  Reads share that buffer only for
-> consistency, so the write side stays either way.
-
-Wasn't the write-side buffer size and allocate added earlier.
-I thought the pre-alloc was done for reads and always (currently) uses
-the default buffer size (probably explicitly).
-
-In any case being able to request the buffer be allocated would solve
-the problem the prealloc code fixed without requiring a separate interface.
-(But I haven't tried to code it.) 
-
-Maybe I need to re-read the code - especially if there are changes in 'next'.
-I had some ideas to make it all a bit more 'driver friendly'.
-It particular auto-removing trailing list separators and adding a final '\n'.
-But annoyingly I found one place that puts binary data through path that
-usually uses sysfs_emit().
-
-David 
-
+> Dmitry,
 > 
-> > Once the buffer is allocated (by open for pre-alloc, or the first read
-> > otherwise) it isn't freed until close - so it doesn't really make much
-> > difference to the amount of kernel memory a user process can keep allocated.  
-> 
-> Right, the series doesn't try to change that bound.  What it changes
-> is the cost of each open and read: 64K allocated, and zeroed with
-> init_on_alloc, for files like /proc/<pid>/stat that return a few
-> hundred bytes. 
-> 
-> Thanks,
-> Usama
+> can you please Ack it as well if you're OK with me taking it through 
+> hid.git with the rest of the series?
 
+Yes, sure.
+
+Acked-by: Dmitry Torokhov <dmitry.torokhov@gmail.com>
+
+Thanks.
+
+-- 
+Dmitry
