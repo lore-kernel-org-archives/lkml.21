@@ -1,79 +1,101 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797272555;
-	b=rhMuGcTanII8CPFfQ3uV8MTRSjzVr4j9RNzWBvp0dNRRU+iT/uV9W02XdJ2I64ygbURr
-	 MB+Ux2N0GfPrlTRlysczZa+z5txOxe97oTqHh2D0MY4JtzINXDITumWSeCU/wPmOWnac1
-	 dMCeqlVcrEvITqWccAZGYHpQzT+kbNtdF6kcMJvWQfRhyyqVTUstU2IwefdAhxzu+GW6O
-	 N2Sf+WmXUmr4VZFRwUmrMKKLZMgf2eSXElTixpg4zRAsW661OhKyQY+J5F+mP3UemPB7G
-	 +2Z5VOB1UWvtT+D/WsybeULo6a+yWXHE02y9hTxiOFW7OhSGVIXC4GWXTW1DNwuYdIg==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797272555;
-	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
-	 Content-Type:Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=sJfwxU519b3ssfDTL4V9TizH9nq0Te2MRnPxhU8KY/Y=;
-	b=WbctfIRYfia3BroJeyh7zuaKjX9AajkTwj0PDNaFCDJihHLcKcfOt9KWFK76ufKVifF/
-	 0qjEre8jTeqdal1tur3Qwii6lyWexdfDflfimOm0uWhY1J/r93d0CpLWHs5oj0yIM1sag
-	 55UttbqbEDEHMFHNGkjpjL0l8TEFkMAXD0uko2sIPWdf5pRKEgLFof2mKABlSgPZHpjvH
-	 QR2sXhGs/YA555aqGhVEUK/hROwY9zAm17lPx6xA1pCesXeVEL8+XS1x75Peqvp05eNLN
-	 hBayGZ7Tx+eZUP9ZtwqWtWLrPKqToy2HyH63CeGRHSTOjeuKY5X4fF33/ROiCp+rVXQ==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=kbTTnNbH;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
-	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 072A1606A31D;
-	Mon, 14 Dec 2026 18:22:35 +0000 (UTC)
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=kbTTnNbH
-Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
-ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1797272554;
-	b=YRQFV73oR9Z3gRHY0dboFK2MyAuLzFfeYE1gzRuAQJsST/AHWsZgtSvHAJS5z3BlvvL4
-	 5hh+SKMEZk38P9vONj55QU9tn8hew0s/xFIEBYW6JDM7cVmRdBnWyXPA/HCvf2svb5w9E
-	 Ib6yHSMbM7mt+YEXza+B6dusEVlY3yskZBxuyaZhVb+9vHik9QY61k8hf1Poc+p05a5qT
-	 vPl0MvsDVaJ8zsccY9rwtNU5rihy8p6ZnNuApIRj9OW8WCV41SqfixH5HI+97iNkJWmWE
-	 +3pwG9Izu87w/g9/867bCWkfxDuTBIvmr7wkaHsWn5OEzBdiGGNQheuSQb+s0L28LxA==
-ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1797272554;
-	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
-	 Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=sJfwxU519b3ssfDTL4V9TizH9nq0Te2MRnPxhU8KY/Y=;
-	b=2jho3ZDYqOjsHDMWCSdIUyL4pJR7rpzSOf0Nfwi3vlebxBOBSYJQudvZqxPqTEn4ZrtS
-	 cT0QpwxTsU49WMkQQHY1azA5dlYZ0Tw2Hv0fB5NYYaqzgAQp1C+4QC9St46RqImn+9jS2
-	 mylmT9t7beKFCESYGyWrmftJr+WX8piB6Jogu4EVFxyFbsOxz/BLs+BrFVrN5qfUjPVIo
-	 hrsxnDEp/XT6DnGs/XA3rAqT8VLhLigrk04fituNZp1z3iud2c+CUQz+X67MAVqwQcrjD
-	 i3komH1k8/dozPFtEqbCOs4V9OXyhR8Xbc+LJk0tSxlSi/94HW+dRtEQZfGjg2+TxkA==
-ARC-Authentication-Results: i=1; smtp.kernel.org; 
-	arc=none smtp.remote-ip=100.80.115.77
-Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.216.97
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1797272603;
+	b=Hf8CmW7fW0RghXIqhnDcgGl2Ytq5ycGuIMGT9OV76bhTaAS8w/3T/hW9EJWTBygK0quE
+	 dDxLvUF1uO8wtyzIpTmKi35gZK3R6F4/VEPQZDdsP1i5QCDrNYKHIHqKEjD+ibq3m2Vbx
+	 ybyH5CANpGbFmoEA2sM6LdrKMtOMVkwBke78uUxfe59X2OJFmGB9EviysJLojCIZqAo45
+	 bkYL40r3d88aXut2kmXONDBfJ7adBIEyqLZhe9as64eFBiQSGe3i9yezyOqT4vixrq9lk
+	 4A9X2EFR/xkjq10eMqNme9C+nqrekfxt1hs1I4Aot7M8UqBUISgt5gBb0CYv28yihXg==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797272603;
+	h=DMARC-Filter:Received:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:X-Relaying-Domain:
+	 X-CFilter-Loop:Received:DKIM-Signature:X-Forwarded-Encrypted:
+	 X-Received:X-Received:Received:Message-ID:Date:MIME-Version:
+	 User-Agent:Subject:To:Cc:References:Content-Language:From:Autocrypt:
+	 In-Reply-To:Content-Type:Content-Transfer-Encoding:
+	 X-DetectorID-Processed;
+	bh=Jz3r/ozFP/BdoLab6GDnH1aUuPk5p9GxYhuS0elzyFw=;
+	b=EGigyOjBgVdG1sVNDP1iF84hUePfAAaWqRziFeKSoksnDFIn30U6COpMKf2h0KYnisDa
+	 tAtFrjbaF3i+v+NYfpn5LYWAiKM05Vc8veYjkVc35G93J4OLcXd0MQ8yQ7DpUy1gBAZhz
+	 kDzPPx2onpWSk9bIy9NGyvljmWBWkj+J0KlBocydvKOONmFQONtKtJ1CMfkX3UGZ2aiUi
+	 6QqyCuA03qKivwYKizy7LDTZNUbTPZTLq32NLgFq80uCPKPK337lJHTzhi1TJBvCJb643
+	 4R17aVzt1BrRGL+SfC2ecl6VAnj8IYs+BTIkNBPakkzKyCzU1x8M5B/9nBxeIAbvm/A==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=broadcom.com;
+	spf=fail smtp.mailfrom=broadcom.com;
+	dkim=pass header.d=broadcom.com header.i=@broadcom.com header.a=rsa-sha256 header.s=google header.b=BTVOMJdU;
+	arc=none smtp.remote-ip=209.85.216.97
+Received: from mail-pj1-f97.google.com (mail-pj1-f97.google.com [209.85.216.97])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id E10B81F01564;
-	Mon, 14 Dec 2026 18:22:33 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797272554;
-	bh=sJfwxU519b3ssfDTL4V9TizH9nq0Te2MRnPxhU8KY/Y=;
-	h=From:Date:Subject:To:Cc:Reply-To;
-	b=kbTTnNbH6Xdql1Dl8aNtI0cAukXyaF3eNFSDQgbGwod3/ui05/+g7fhb8h7dvar3k
-	 4eZjmkk1GqS3PMD3nylM46TF4QBNO9MElGlO03EKUus0gPOK86S2ln1MidiZhkPEnV
-	 CqnbDw1fGM1Q8b6+T3AmsP9UDUUZcOUWVOdhgt40SeElHb1Fkpf0YTbIVuN2XGBv+g
-	 Yasyv9DDGiRRc4kBDi3NO3lWa6sGhkP9liLzg3t8QlHhA0aDx1bu6vCG6GATVdDmS3
-	 u7evraCnvRQWXNQQ7YrC4ctf/7xjMtnoz0YKUwln3mnFtQQ23QspCnx6G5K8k1T9Je
-	 zNK45SUdBEtjA==
-Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id 725DD53CB5;
-	Mon, 14 Dec 2026 18:22:33 +0000 (UTC)
-From: Gleb Pesin via B4 Relay <devnull+dormancygrace.gmail.com@kernel.org>
-Date: Mon, 14 Dec 2026 20:22:32 +0200
-Subject: [PATCH] riscv: vector: Preserve VXRM and VXSAT across XTheadVector
- switches
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B4A84606A322
+	for <linux-kernel@vger.kernel.org>; Mon, 14 Dec 2026 18:23:22 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B4A84606A322
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=broadcom.com
+Authentication-Results: smtp.subspace.kernel.org; spf=fail smtp.mailfrom=broadcom.com
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (1024-bit key, unprotected) header.d=broadcom.com header.i=@broadcom.com header.a=rsa-sha256 header.s=google header.b=BTVOMJdU
+Received: by mail-pj1-f97.google.com with SMTP id 98e67ed59e1d1-3b4a93d0814so1541798a91.1
+        for <linux-kernel@vger.kernel.org>; Mon, 14 Dec 2026 10:23:22 -0800 (PST)
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797272602; x=1797877402;
+        h=content-transfer-encoding:content-type:in-reply-to:autocrypt:from
+         :content-language:references:cc:to:subject:user-agent:mime-version
+         :date:message-id:dkim-signature:x-gm-gg:x-gm-message-state:from:to
+         :cc:subject:date:message-id:reply-to:content-type;
+        bh=Jz3r/ozFP/BdoLab6GDnH1aUuPk5p9GxYhuS0elzyFw=;
+        b=iuYaUZ7s2jwB+5owddSKv/JoEBa6o0dqg0cDKy7RNtij0i14ZVycZ2rUsJ2FtK1j3E
+         euivW1h6SpR8zCZ8GWtkFgPvphmjCtKJAQtcyaCltVjNT/2FSlZWnI5Q7+kzchK4nhBb
+         47227Qk1BikjhufgPlPoCTYYLL6Ls/aLRcvbhIlKlPNWbqjqRShu30ici7/btV9NCsnc
+         SVbLfnl4wS/0KHwqSG85iAB5UsljCOP5Y/xUya6lo7Lt+3MmtfiK69z+4pYYZQUtPX4Z
+         88NPB76D73E0VVD77Qg6Lg3ZkrR53pccU0F2sIhzq+6R+paV9UM68vBNcRlTanIRI6bC
+         OdBw==
+X-Forwarded-Encrypted: i=1; AL+hErFKzX04qoe41mJNWph5Loi7n3s4ijlYOVAnn1CFVXExPUjaw4OkLfSJyF+QOVbeJgMZSv53FADj2tvPb0A=@vger.kernel.org
+X-Gm-Message-State: AB4q+uHtZ8F35HmsbXJlRQKQdB0bfa13Tfpcx+i88WAo0kslkqxq+Hfk
+	ahsNooA6DRKrHbDxeghjPjCgL/ME2TkWrfc48/VCMJSulFQkB9Fd3FJgcdnKPkgzQOS8I5QqBtb
+	fChNaWbGEykxLIWZkpKUb+Fpg0tjQnd57iX0pXnk//TaLYJsBDUTcv0qC5i5MLRnZPB2XsH5Ks2
+	Q69/0oFsxFI1AxAdqZrN6PDZYIzA5ALogofO5Ov8sRfko8Ib3XVsCLFNBgvrRF0iVnJfIb4wqxq
+	z1YKjyXFtKZBzkFD/W/f36y
+X-Gm-Gg: AZFdTZe85/XKq9o5Qw0mJm1ABJtQDywrvnEabaxnZgC62fJI+faZG8mupcOABZZEMby
+	xHZQzl8qJjWnrKXt0leMS9AcXTP66Vh5axJdui/V4KIrP3tvc3PaiMTgrLT56TGf2+YL7XRLo61
+	bwvP8CIoAWjdc5JKuBpXaMNl5mIHvYzAsNuY4cl055oZ15OQ+S+zJEvQsjUlmNkumrmUj1K3NNH
+	LhC38eOtAr/1NCdk3K/XDpcR3MzPcDBZ6CbP1UckZvMTTnAQ6V/U6qzGKgN9mPJp+tI+g5kywR/
+	0+VSbtExnPk5OBbOOYsDlihp72Sz2H3PMvb0HFnIcMPMqi33PoQKOgfMEHJDVOnArWhW/7kHhpf
+	UAFIXLTnt0UVNvWL0IklqIJGSs3EwbeJej/oHwDPGEgNQK26oEa1qFXJfeWKE/4Vv
+X-Received: by 2002:a17:90b:2f84:b0:3b0:ae41:2711 with SMTP id 98e67ed59e1d1-3b8e063afc3mr5994440a91.24.1797272602138;
+        Mon, 14 Dec 2026 10:23:22 -0800 (PST)
+Received: from smtp-us-east1-p01-i01-si01.dlp.protect.broadcom.com ([144.49.247.127])
+        by smtp-relay.gmail.com with ESMTPS id 98e67ed59e1d1-3b92b5a041csm248448a91.2.2026.12.14.10.23.21
+        for <linux-kernel@vger.kernel.org>
+        (version=TLS1_2 cipher=ECDHE-ECDSA-AES128-GCM-SHA256 bits=128/128);
+        Mon, 14 Dec 2026 10:23:22 -0800 (PST)
+X-Relaying-Domain: broadcom.com
+X-CFilter-Loop: Reflected
+Received: by mail-dl1-f71.google.com with SMTP id a92af1059eb24-1b56c696405so1394848c88.1
+        for <linux-kernel@vger.kernel.org>; Mon, 14 Dec 2026 10:23:21 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=broadcom.com; s=google; t=1797272600; x=1797877400; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:in-reply-to:autocrypt:from
+         :content-language:references:cc:to:subject:user-agent:mime-version
+         :date:message-id:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=Jz3r/ozFP/BdoLab6GDnH1aUuPk5p9GxYhuS0elzyFw=;
+        b=BTVOMJdUFJW27wOJvqa3iHYkPi+NukSDur6xbgJYmRTfEpDu001M4ypnU7Nb/S80R/
+         kCYX1Zkj8pyZr3SoWqh1gh495lQ/zcq86GbSCmGDZgbZqm2sDwpeRqFrTB4tm/u/pSdC
+         Bf4tH0HlpDdsnQcqa3i406Z4jy1PrBMiQcdfI=
+X-Forwarded-Encrypted: i=1; AL+hErEeBJbOtbs7vEklldiABK5eVrJQ3D5krtY3aUXHiIVayTbSb91u0Xji+3PnZc9xwmLsnuPkWmOw887aMvc=@vger.kernel.org
+X-Received: by 2002:a05:701b:2214:b0:1b3:a22c:7f37 with SMTP id a92af1059eb24-1b621c0cf14mr6299070c88.39.1797272599988;
+        Mon, 14 Dec 2026 10:23:19 -0800 (PST)
+X-Received: by 2002:a05:701b:2214:b0:1b3:a22c:7f37 with SMTP id a92af1059eb24-1b621c0cf14mr6299037c88.39.1797272599025;
+        Mon, 14 Dec 2026 10:23:19 -0800 (PST)
+Received: from [10.67.48.245] ([192.19.223.252])
+        by smtp.gmail.com with ESMTPSA id a92af1059eb24-1b77c3f5e17sm2566348c88.1.2026.12.14.10.23.17
+        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+        Mon, 14 Dec 2026 10:23:18 -0800 (PST)
+Message-ID: <42d2aa00-5e21-4079-891c-0e3b1d863a8e@broadcom.com>
+Date: Mon, 14 Dec 2026 10:23:16 -0800
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -83,198 +105,122 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261214-riscv-xtheadvector-vcsr-v1-1-cdf8431d8c52@gmail.com>
-X-B4-Tracking: v=1; b=H4sIAAAAAAAC/yWMQQ7CIBBFr9LMWqIg7cKrGBcwjIILMDMtIWl6d
- 0GX7+W/v4MQJxK4TTsw1SSp5A76NAFGl1+kUugM5mIWbbRVnASramskFyrhWlhVFFbWXmdtbJj
- RL9DrD9Mztd/z/fFn2fy7F+NuLLwTUp5dxjgUlkDtPCQcxxdc4lS7mAAAAA==
-X-Change-ID: 20261214-riscv-xtheadvector-vcsr-4435124d5cb6
-To: Paul Walmsley <pjw@kernel.org>, Palmer Dabbelt <palmer@dabbelt.com>, 
- Albert Ou <aou@eecs.berkeley.edu>, Alexandre Ghiti <alex@ghiti.fr>
-Cc: linux-riscv@lists.infradead.org, linux-kernel@vger.kernel.org, 
- Andy Chiu <tchiu@tenstorrent.com>, 
- Charlie Jenkins <thecharlesjenkins@gmail.com>, stable@vger.kernel.org, 
- Gleb Pesin <dormancygrace@gmail.com>
-X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1797272553; l=6897;
- i=dormancygrace@gmail.com; s=20261006; h=from:subject:message-id;
- bh=Z1paUxEzQoqqK98RPZ9nd2/w1g/e0hc+ytFgjE3iz5U=;
- b=gIThXmFXUH0QrcVQnCHADwnH5vTCt6qqaFjRzWu6G4/0xLkWV6QuAC/evSC5mK1yX0Rafqvdb
- ujUPFuUMO+8CWzjIHEEHFUyeimzgZlAZlBf8a0EnFBhyvtDtvaqz1KS
-X-Developer-Key: i=dormancygrace@gmail.com; a=ed25519;
- pk=Ha8pk6XE0bhPh/mNtu1MKWgYqiX+CxZdhLyDR1rgD/M=
-X-Endpoint-Received: by B4 Relay for dormancygrace@gmail.com/20261006 with
- auth_id=1121
-X-Original-From: Gleb Pesin <dormancygrace@gmail.com>
-Reply-To: dormancygrace@gmail.com
+User-Agent: Mozilla Thunderbird
+Subject: Re: [RFC PATCH 00/25] wifi: brcmax: Add driver for the BCM47622
+ 802.11ax MAC
+To: Wadim Mueller <wafgo01@gmail.com>, linux-wireless@vger.kernel.org,
+ Arend van Spriel <arend.vanspriel@broadcom.com>,
+ =?UTF-8?B?UmFmYcWCIE1pxYJlY2tp?= <zajec5@gmail.com>,
+ Johannes Berg <johannes@sipsolutions.net>
+Cc: Ulf Hansson <ulfh@kernel.org>, Rob Herring <robh@kernel.org>,
+ Krzysztof Kozlowski <krzk+dt@kernel.org>, Conor Dooley
+ <conor+dt@kernel.org>, William Zhang <william.zhang@broadcom.com>,
+ Anand Gore <anand.gore@broadcom.com>, Kursad Oney
+ <kursad.oney@broadcom.com>, bcm-kernel-feedback-list@broadcom.com,
+ brcm80211@lists.linux.dev, brcm80211-dev-list.pdl@broadcom.com,
+ linux-pm@vger.kernel.org, devicetree@vger.kernel.org,
+ linux-arm-kernel@lists.infradead.org, linux-kernel@vger.kernel.org,
+ Grigory Morozov <negrusti@gmail.com>
+References: <20261213113411.2139181-1-wafgo01@gmail.com>
+Content-Language: en-US, fr-FR
+From: Florian Fainelli <florian.fainelli@broadcom.com>
+Autocrypt: addr=florian.fainelli@broadcom.com; keydata=
+ xsBNBFPAG8ABCAC3EO02urEwipgbUNJ1r6oI2Vr/+uE389lSEShN2PmL3MVnzhViSAtrYxeT
+ M0Txqn1tOWoIc4QUl6Ggqf5KP6FoRkCrgMMTnUAINsINYXK+3OLe7HjP10h2jDRX4Ajs4Ghs
+ JrZOBru6rH0YrgAhr6O5gG7NE1jhly+EsOa2MpwOiXO4DE/YKZGuVe6Bh87WqmILs9KvnNrQ
+ PcycQnYKTVpqE95d4M824M5cuRB6D1GrYovCsjA9uxo22kPdOoQRAu5gBBn3AdtALFyQj9DQ
+ KQuc39/i/Kt6XLZ/RsBc6qLs+p+JnEuPJngTSfWvzGjpx0nkwCMi4yBb+xk7Hki4kEslABEB
+ AAHNMEZsb3JpYW4gRmFpbmVsbGkgPGZsb3JpYW4uZmFpbmVsbGlAYnJvYWRjb20uY29tPsLB
+ IQQQAQgAywUCZWl41AUJI+Jo+hcKAAG/SMv+fS3xUQWa0NryPuoRGjsA3SAUAAAAAAAWAAFr
+ ZXktdXNhZ2UtbWFza0BwZ3AuY29tjDAUgAAAAAAgAAdwcmVmZXJyZWQtZW1haWwtZW5jb2Rp
+ bmdAcGdwLmNvbXBncG1pbWUICwkIBwMCAQoFF4AAAAAZGGxkYXA6Ly9rZXlzLmJyb2FkY29t
+ Lm5ldAUbAwAAAAMWAgEFHgEAAAAEFQgJChYhBNXZKpfnkVze1+R8aIExtcQpvGagAAoJEIEx
+ tcQpvGagWPEH/2l0DNr9QkTwJUxOoP9wgHfmVhqc0ZlDsBFv91I3BbhGKI5UATbipKNqG13Z
+ TsBrJHcrnCqnTRS+8n9/myOF0ng2A4YT0EJnayzHugXm+hrkO5O9UEPJ8a+0553VqyoFhHqA
+ zjxj8fUu1px5cbb4R9G4UAySqyeLLeqnYLCKb4+GklGSBGsLMYvLmIDNYlkhMdnnzsSUAS61
+ WJYW6jjnzMwuKJ0ZHv7xZvSHyhIsFRiYiEs44kiYjbUUMcXor/uLEuTIazGrE3MahuGdjpT2
+ IOjoMiTsbMc0yfhHp6G/2E769oDXMVxCCbMVpA+LUtVIQEA+8Zr6mX0Yk4nDS7OiBlvOwE0E
+ U8AbwQEIAKxr71oqe+0+MYCc7WafWEcpQHFUwvYLcdBoOnmJPxDwDRpvU5LhqSPvk/yJdh9k
+ 4xUDQu3rm1qIW2I9Puk5n/Jz/lZsqGw8T13DKyu8eMcvaA/irm9lX9El27DPHy/0qsxmxVmU
+ pu9y9S+BmaMb2CM9IuyxMWEl9ruWFS2jAWh/R8CrdnL6+zLk60R7XGzmSJqF09vYNlJ6Bdbs
+ MWDXkYWWP5Ub1ZJGNJQ4qT7g8IN0qXxzLQsmz6tbgLMEHYBGx80bBF8AkdThd6SLhreCN7Uh
+ IR/5NXGqotAZao2xlDpJLuOMQtoH9WVNuuxQQZHVd8if+yp6yRJ5DAmIUt5CCPcAEQEAAcLB
+ gQQYAQIBKwUCU8AbwgUbDAAAAMBdIAQZAQgABgUCU8AbwQAKCRCTYAaomC8PVQ0VCACWk3n+
+ obFABEp5Rg6Qvspi9kWXcwCcfZV41OIYWhXMoc57ssjCand5noZi8bKg0bxw4qsg+9cNgZ3P
+ N/DFWcNKcAT3Z2/4fTnJqdJS//YcEhlr8uGs+ZWFcqAPbteFCM4dGDRruo69IrHfyyQGx16s
+ CcFlrN8vD066RKevFepb/ml7eYEdN5SRALyEdQMKeCSf3mectdoECEqdF/MWpfWIYQ1hEfdm
+ C2Kztm+h3Nkt9ZQLqc3wsPJZmbD9T0c9Rphfypgw/SfTf2/CHoYVkKqwUIzI59itl5Lze+R5
+ wDByhWHx2Ud2R7SudmT9XK1e0x7W7a5z11Q6vrzuED5nQvkhAAoJEIExtcQpvGagugcIAJd5
+ EYe6KM6Y6RvI6TvHp+QgbU5dxvjqSiSvam0Ms3QrLidCtantcGT2Wz/2PlbZqkoJxMQc40rb
+ fXa4xQSvJYj0GWpadrDJUvUu3LEsunDCxdWrmbmwGRKqZraV2oG7YEddmDqOe0Xm/NxeSobc
+ MIlnaE6V0U8f5zNHB7Y46yJjjYT/Ds1TJo3pvwevDWPvv6rdBeV07D9s43frUS6xYd1uFxHC
+ 7dZYWJjZmyUf5evr1W1gCgwLXG0PEi9n3qmz1lelQ8lSocmvxBKtMbX/OKhAfuP/iIwnTsww
+ 95A2SaPiQZA51NywV8OFgsN0ITl2PlZ4Tp9hHERDe6nQCsNI/Us=
+In-Reply-To: <20261213113411.2139181-1-wafgo01@gmail.com>
+Content-Type: text/plain; charset=UTF-8; format=flowed
 Content-Transfer-Encoding: 7bit
+X-DetectorID-Processed: b00c1d49-9d2e-4205-b15f-d015386d3d5e
 
-From: Gleb Pesin <dormancygrace@gmail.com>
+Hi Wadim,
 
-On the T-Head C906 in the SG2002, VXRM and VXSAT alias bits 10:9
-and 8 of FCSR. Writing these CSRs can leave the vector state clean.
-This breaks two assumptions in the context switch code.
+CC Grigory,
 
-First, switching the FPU restores the incoming FCSR before saving
-the outgoing vector state. A vector save can therefore sample the
-incoming task's rounding mode and saturation flag. Switch the vector
-state first on XTheadVector systems.
+On 12/13/26 03:33, Wadim Mueller wrote:
+> This RFC adds brcmax, a new SoftMAC driver for the two 802.11ax d11
+> cores (rev 130) inside the Broadcom BCM47622 family. I use the BCM6755
+> in the ASUS RT-AX56U. Slice 0 is a 2x2 2.4 GHz core, slice 1 a 2x2
+> 5 GHz core. Both have an ACPHY rev 51 with a 20704 radio and sit on an
+> embedded bcma bus. There is no firmware CPU, the host runs the MAC
+> like brcmsmac does. The vendor uses the closed wl.ko.
+> I wrote the driver from reverse engineering of the vendor wl.ko
+> (disassembly) and from register dumps of the running vendor driver on
+> the same board. No vendor source code was used.
+> 
+> What works on both slices:
+> - AP mode with hardware beacons and station mode (one interface per
+>    slice)
+> - HT, VHT and HE-SU (AP only) rates with minstrel_ht, 80 MHz on 5 GHz
+> - A-MPDU TX, RX block ack, one TX fifo per access category
+> - hardware CCMP keys, multicast after the DTIM beacon
+> - channel change inside the band
+> - hardware TX power control with the mac80211 power limit
+> - monitor mode with the signal per frame
+> 
+> Not done: HE and power save as a station, MU-MIMO, OFDMA,
+> beamforming, radar detection, scan of the other band (each slice has
+> one fixed band).
+> 
+> I tested it on the RT-AX56U against an OpenWrt station (MT7981) with
+> WPA2. TCP through the router: 5 GHz HE80 2x2 about 375 Mbit/s up and
+> 275 Mbit/s down, 2.4 GHz HT20 about 98 / 85 Mbit/s. AP up/down,
+> rebind and kmemleak loops are clean.
+> 
+> Firmware: the driver needs brcm/bcm47622-d11.bin. It holds the
+> microcode and initvals from the vendor wl.ko and the PHY and radio
+> init data of the vendor driver (as op lists for a small interpreter,
+> not as C tables). The format is described in ucode.c. I build the
+> file with my own scripts from the RT-AX56U firmware, but I can not
+> share it. Arend, would Broadcom be open to put it into linux-firmware?
+> 
+> Questions for this RFC:
+> - Is a new driver below brcm80211/ fine, and the name brcmax?
+> - Is it ok to keep the PHY init data in the firmware file?
+> 
+> Structure:
+> - 1-3: bcm-pmb power domains for the two WLAN slices
+> - 4-5: brcm,bus-axi binding to DT schema, BCM47622 WLAN subsystem
+> - 6-13: bcma support for the embedded WLAN bus and d11 rev 130
+> - 14-15: DT nodes. They apply on top of my series "ARM: bcmbca: Add
+>    BCM47622 and ASUS RT-AX56U" (v4), see the prerequisite IDs below.
+>    The other patches also apply to net-next.
+> - 16-25: the driver, split by file to make the review easier. It
+>    builds with the last patch.
 
-Second, a task can change just these fields after a vector restore.
-If VS stays clean, the save skips the vector state entirely. The
-deferred vector restore then overwrites the correct FCSR fields with
-the old values in thread.vstate.vcsr.
+Whether we go with brcmax or another driver is beyond the scope at this 
+point, let's focus on getting the bcma patches, pmdomain, dt-bindings, 
+DTS patches into their respective trees. Meanwhile let's continue on the 
+side with whether a new Wi-Fi driver is required/desired.
 
-For example, prime the vector state with vsetvli, set VXRM to 1 and
-VXSAT to 0, and let another task run on the same CPU. On resuming,
-set VXRM to 2 and VXSAT to 1 and spin until preempted again. A
-stopped task can have 5 in FCSR[10:8] but still have 2 in the vector
-regset's vcsr. On return to userspace it reads back 2. A system call
-in the spin loop can hide the problem by dirtying the vector state.
-
-Refresh only the two shared fields for a clean XTheadVector context.
-Enable FS and the T-Head vector unit for the reads and restore the
-previous status afterwards. Leave VS=Initial alone as it can mean
-that a deferred restore is pending and the hardware state does not
-belong to this task.
-
-Tested on a single-core SG2002 running Linux 7.3.8 with downstream
-patches. Both kernels already switched the vector state first. With
-only that ordering fix, all 128 CSR-only handoffs lost the new value.
-Refreshing the shared fields reduced the failures to zero. A separate
-test of vnclipu after preemption went from 176 incorrect results out
-of 512 elements to none.
-
-OpenAI Codex helped diagnose the failure, write the fix and this
-changelog, and run the tests on the board.
-
-Fixes: d863910eabaf ("riscv: vector: Support xtheadvector save/restore")
-Cc: stable@vger.kernel.org
-Signed-off-by: Gleb Pesin <dormancygrace@gmail.com>
----
-Additional test details for the Sipeed NanoKVM PCIe (SG2002, C906,
-VLEN 128). Two tasks on one CPU passed control through shared memory.
-The task under test issued no system calls between writing the CSRs
-and being preempted. The same GCC-built binaries ran on both kernels.
-
-Failures on downstream Linux 7.3.8:
-
-                                      Ordering only    Both fixes
-CSR-only handoffs                         128/128          0/128
-Stopped child, vector regset stale          64/64           0/64
-Handoffs with vsetvli before CSR writes      0/128          0/128
-Incorrect vnclipu output elements          176/512          0/512
-Busy-loop runs with a CSR mismatch          50/50           0/50
-
-Both kernels included the switch ordering change. This comparison
-isolates the clean-state fix. The stopped-child test read the FP and
-vector regsets without modifying either one.
-
-I also built the affected objects on v7.4-rc7 with XTheadVector,
-with standard V only, and with vector support disabled. Hardware
-testing used the downstream kernels only.
----
- arch/riscv/include/asm/switch_to.h |  5 ++++-
- arch/riscv/include/asm/vector.h    | 46 +++++++++++++++++++++-----------------
- 2 files changed, 29 insertions(+), 22 deletions(-)
-
-diff --git a/arch/riscv/include/asm/switch_to.h b/arch/riscv/include/asm/switch_to.h
-index 970f899..822dd19 100644
---- a/arch/riscv/include/asm/switch_to.h
-+++ b/arch/riscv/include/asm/switch_to.h
-@@ -134,9 +134,12 @@ do {							\
- 	struct task_struct *__prev = (prev);		\
- 	struct task_struct *__next = (next);		\
- 	__set_prev_cpu(__prev->thread);			\
-+	/* C906 FCSR aliases VXRM/VXSAT: save V before restoring next FCSR. */ \
-+	if (has_xtheadvector())				\
-+		__switch_to_vector(__prev, __next);	\
- 	if (has_fpu())					\
- 		__switch_to_fpu(__prev, __next);	\
--	if (has_vector() || has_xtheadvector())		\
-+	if (has_vector() && !has_xtheadvector())		\
- 		__switch_to_vector(__prev, __next);	\
- 	if (has_srmcfg())				\
- 		__switch_to_srmcfg(__next);		\
-diff --git a/arch/riscv/include/asm/vector.h b/arch/riscv/include/asm/vector.h
-index 3381a53..08268f8 100644
---- a/arch/riscv/include/asm/vector.h
-+++ b/arch/riscv/include/asm/vector.h
-@@ -131,6 +131,20 @@ static __always_inline bool riscv_v_is_on(void)
- 	return !!(csr_read(CSR_SSTATUS) & SR_VS);
- }
- 
-+/*
-+ * XTheadVector uses separate CSRs. The C906 requires FS for both.
-+ * A clean vector context can also reach here with the vector unit off.
-+ */
-+static __always_inline unsigned long __xthead_vcsr_read(void)
-+{
-+	unsigned long status, vcsr;
-+
-+	status = csr_read_set(CSR_STATUS, SR_FS_DIRTY | SR_VS_THEAD);
-+	vcsr = csr_read(CSR_VXSAT) | (csr_read(CSR_VXRM) << CSR_VXRM_SHIFT);
-+	csr_write(CSR_STATUS, status);
-+	return vcsr;
-+}
-+
- static __always_inline void __vstate_csr_save(struct __riscv_v_ext_state *dest)
- {
- 	asm volatile (
-@@ -141,28 +155,8 @@ static __always_inline void __vstate_csr_save(struct __riscv_v_ext_state *dest)
- 		: :);
- 
- 	if (has_xtheadvector()) {
--		unsigned long status;
--
--		/*
--		 * CSR_VCSR is defined as
--		 * [2:1] - vxrm[1:0]
--		 * [0] - vxsat
--		 * The earlier vector spec implemented by T-Head uses separate
--		 * registers for the same bit-elements, so just combine those
--		 * into the existing output field.
--		 *
--		 * Additionally T-Head cores need FS to be enabled when accessing
--		 * the VXRM and VXSAT CSRs, otherwise ending in illegal instructions.
--		 * Though the cores do not implement the VXRM and VXSAT fields in the
--		 * FCSR CSR that vector-0.7.1 specifies.
--		 */
--		status = csr_read_set(CSR_STATUS, SR_FS_DIRTY);
--		dest->vcsr = csr_read(CSR_VXSAT) | csr_read(CSR_VXRM) << CSR_VXRM_SHIFT;
--
-+		dest->vcsr = __xthead_vcsr_read();
- 		dest->vlenb = riscv_v_vsize / 32;
--
--		if ((status & SR_FS) != SR_FS_DIRTY)
--			csr_write(CSR_STATUS, status);
- 	} else {
- 		dest->vcsr = csr_read(CSR_VCSR);
- 		dest->vlenb = csr_read(CSR_VLENB);
-@@ -314,6 +308,16 @@ static inline void riscv_v_vstate_save(struct __riscv_v_ext_state *vstate,
- 	if (__riscv_v_vstate_check(regs->status, DIRTY)) {
- 		__riscv_v_vstate_save(vstate, vstate->datap);
- 		__riscv_v_vstate_clean(regs);
-+	} else if (has_xtheadvector() &&
-+		   __riscv_v_vstate_check(regs->status, CLEAN)) {
-+		/*
-+		 * C906 aliases VXRM/VXSAT in FCSR. Writing these CSRs can
-+		 * leave VS clean, yet the deferred vector restore writes
-+		 * them back after FCSR. Refresh only the shared fields.
-+		 * INITIAL can mean a restore is pending, so hardware need
-+		 * not belong to this task in that state.
-+		 */
-+		vstate->vcsr = __xthead_vcsr_read();
- 	}
- }
- 
-
----
-base-commit: 0c2bc7e77f8a46125d6da37a048612fe7dd4be24
-change-id: 20261214-riscv-xtheadvector-vcsr-4435124d5cb6
-
-Best regards,
---  
-Gleb Pesin <dormancygrace@gmail.com>
-
-
+Thanks!
+-- 
+Florian
