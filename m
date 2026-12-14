@@ -1,113 +1,58 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=205.220.168.131
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=113.46.200.222
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797220791;
-	b=v7ryNJsFWVJBrQiDd+PshHaJQ8UJ0I9gH7y7cET9k3G+S0KhlQmlrURMvHvesT44b2dC
-	 RLBYH0B5dteFpPdx48t0YKQeUyzJSVYDk3QuDc+l1ncZ4c9S2T4zvOXXLbDFUxr84l8Qr
-	 w2hYgdlgfJZdudIHCxcaP50MpvqwDeEpgrXj/eE9sgRgpqoFOQNihIn99KaGtNm9HZ2Ob
-	 LEdyyF9i6S+/NYL9Gt3jv/JZynjpL8aRyuPmS2Xn8wK6dpZNcCTnO86ajyIb0At8OibTh
-	 V5qKZu+Hq4D+kh9HRHHGC0GOwQYGWkrcl6ToOkHetPE7lq+mkxhzb+3HlVBzY84Qv0A==
+	t=1797220981;
+	b=Z+c993pOu8u+uHGwiPktRP8ScLYZlFsdPd8W8CfYPwY/Ybm7fQlODc0Y9eqLa52Fa/X1
+	 Sl0RpDCaC7cxcwGgCmCbE5SIshG/Ql8+QqvUWE/iubHz365FYmZZX0XU28uVfNKhiCgG1
+	 tE3+e+IGh7ShP9za3/1rqunmH2DTTrCaQe9qq7dCwk4o1yXL5ZStJuD2MdfSl0SV4TcnI
+	 Sa+oDddhipBKwmZ7sVKaMqaIHNS9yW36qJK8/mV9E66kJmgANQnrd3W0SOqwQXmiDH+WW
+	 +ootA1bAvjZnUMyp9V2KnAJ6TNXL+nSfnpkf4dGsbeI+lG+Bp4h54p2UdaBjxVNIaCA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797220791;
-	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:
-	 DKIM-Signature:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:X-Received:Received:From:Date:
-	 Subject:MIME-Version:Content-Type:Content-Transfer-Encoding:
-	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:X-Proofpoint-GUID:
-	 X-Proofpoint-Spam-Details-Enc:X-Authority-Analysis:
-	 X-Proofpoint-Spam-Info:X-Proofpoint-ORIG-GUID:
-	 X-Proofpoint-Virus-Version:X-Proofpoint-Spam-Details;
-	bh=OULnTVnt0doawlQi+Fm8mY42PjecEvy+/CRCCPppBFs=;
-	b=a3IB5lWvG1VQIYEnAZiaouk+AH0oggZF1MbZ8D+Twwf7gDQl0za37bOPofAplEcIJ4sK
-	 zKW/jSOZ8NctUpjX88LSUVNXxQPdK0LcjOrVN4tRKLJFoiJdFIZQSeBUGSjpfl6na2iN+
-	 Wx7VujyzUJ7UOKQWxGQcM4SHeZXTydmvlg0MFFgG4O/yiqIONRt1MOgBDJZnvmiX4FXK0
-	 2F9Xgc4/lg0jwsFJepEmluCeHZCGEmRKiSIOTZvXzwx5f+rHg/j3iSPjHdEQ886Je+2jB
-	 t6LZPEtqDtvlqYY0CEX2b2d+vpDZAU4DGZpmrqorPY6THSef67Jt0qDtC2RkLv9gpEQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797220981;
+	h=DMARC-Filter:dkim-signature:Received:Received:Received:Message-ID:
+	 Date:MIME-Version:User-Agent:CC:Subject:To:References:From:
+	 In-Reply-To:Content-Type:Content-Transfer-Encoding:X-Originating-IP:
+	 X-ClientProxiedBy;
+	bh=dByYJ8F1zPbSMorJyOtZzYCmFmMqOBHH1jx0tdXXx54=;
+	b=xJ9si3GL9CGGu+sxmIcmVEr1GCA7412GIKtfawR0eHLw+lNS48WzsDdP334NdKfyQ9ed
+	 Jctgj+L0mjcwg7lzB0AkQF+dtrx06JNjVB+CUsE8jDBzk5VJBjFHDtssAIYXqUeE8yKCo
+	 i4pivQUn9Xo2n7G7KHBfiow62HSNrryyDb+QPl8T5DwsuiEzVf4cDZ5b9dVLrAF649ExM
+	 IHTP9xduilfh3JdsF2xl/fvy4mUOzWJEh0551YND8IHwrJ4T1wEmlXS8bpCHuc+jTzCYw
+	 2Xq/9XXw6WGc1qOwD0OTgSZp/ll7jiQrMDN2IucZZYUPbJlCDZNbeQ7HvsRidmaEsVQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=oss.qualcomm.com;
-	spf=pass smtp.mailfrom=oss.qualcomm.com;
-	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=YyrznTRF;
-	dkim=pass header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=Bmixqy55;
-	arc=none smtp.remote-ip=205.220.168.131
-Received: from mx0a-0031df01.pphosted.com (mx0a-0031df01.pphosted.com [205.220.168.131])
+	dmarc=pass header.from=huawei.com;
+	spf=pass smtp.mailfrom=huawei.com;
+	dkim=pass header.d=huawei.com header.i=@huawei.com header.a=rsa-sha256 header.s=dkim header.b=QXL3ETvr;
+	arc=none smtp.remote-ip=113.46.200.222
+Received: from canpmsgout07.his.huawei.com (canpmsgout07.his.huawei.com [113.46.200.222])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5C042606A339
-	for <linux-kernel@vger.kernel.org>; Mon, 14 Dec 2026 03:59:51 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5C042606A339
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.qualcomm.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oss.qualcomm.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F2F5D606A31D;
+	Mon, 14 Dec 2026 04:02:58 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org F2F5D606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=huawei.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=huawei.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=YyrznTRF;
-	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=Bmixqy55
-Received: from pps.filterd (m0279863.ppops.net [127.0.0.1])
-	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BE3f6VL051811
-	for <linux-kernel@vger.kernel.org>; Mon, 14 Dec 2026 03:59:51 GMT
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
-	cc:content-transfer-encoding:content-type:date:from:in-reply-to
-	:message-id:mime-version:references:subject:to; s=qcppdkim1; bh=
-	OULnTVnt0doawlQi+Fm8mY42PjecEvy+/CRCCPppBFs=; b=YyrznTRFkloH5BYX
-	+4ow653xlgltR6AhnJDYCEOU7oAfsfrqfOqbgUkjz7SXazRjD56gYoflBI8X8lkC
-	00xwSt2JmR1qmen1/omjdjNdF0bhKE8Mi/sPF4CihR/HWYyUTmH1VuEFy1DHQ43A
-	A+soBFQKQ7y1t8AJd3hseHDvah6nGVsosQIp96yRR6cG17e2s17A9VxnLoKgdoW3
-	DR61o96U7y2hGlAd0/FEHfXco8l9xH90+Bxd3m7Yg8De/1ReMoQAh2k60+3HEYna
-	QLZ4egar068TDc2MW5twdDokprVHlVtZU7XY6Nt4uNpxtQpqqGMswLaXxurWQp5Y
-	7hgiQg==
-Received: from mail-dy1-f199.google.com (mail-dy1-f199.google.com [74.125.82.199])
-	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jgyj348pt-1
-	(version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
-	for <linux-kernel@vger.kernel.org>; Mon, 14 Dec 2026 03:59:50 +0000 (GMT)
-Received: by mail-dy1-f199.google.com with SMTP id 5a478bee46e88-389fcb4c704so203756eec.3
-        for <linux-kernel@vger.kernel.org>; Sun, 13 Dec 2026 19:59:50 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=oss.qualcomm.com; s=google; t=1797220790; x=1797825590; darn=vger.kernel.org;
-        h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
-         :content-type:mime-version:subject:date:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=OULnTVnt0doawlQi+Fm8mY42PjecEvy+/CRCCPppBFs=;
-        b=Bmixqy559RZKKOVPQauAF0ux2MNHCV1bjeTS0M3vlgVywhjvOrGKoW8zsNneZJnWxf
-         HdFwo+2Uu1v5UXiOmdSUlk2ILBDlFIZ5Y0QaYLWinBu4lESNnAu1gHMCxHnxIGRRqmAD
-         Y9Z4MFlkGJc6XeFnthyZuXzTDhdu3CKSCgBpL4bOB/kuJ+sezKRLguFDTggng0B/yOjc
-         LpGQAckMTW1b9kZ2FdUKae4Q/7dZVoKyQo/qaZDwiCCNPHKClcsHoXpBRniAduZV8xP0
-         +ioVTwJ+ggyMTRXiCnkE97OYr182lKsfKdmJzwdJ1DtNAUHzQGaVKHE4j/P72Olq6yQM
-         +hwA==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797220790; x=1797825590;
-        h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
-         :content-type:mime-version:subject:date:from:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=OULnTVnt0doawlQi+Fm8mY42PjecEvy+/CRCCPppBFs=;
-        b=oEu62Gx1Ql4EfuOdqqNJOVIcPw89voxXH3PBRYlsHS//V7spUHvNGIoypacfMuA4za
-         LBVn7Td3aQ6MTHCkJSkmWRzmmP1jwl1mrV8UU1z/ZA6ia2owUIvD18MbVvborNdZzzPb
-         3HQjeRep2Ce98qygmyjIPgmAv0PHCfzgs5mxs5xAXm/W7hWnWOLBKvWcaYnmWl6z/z+p
-         KwLamzOJ7TKUWqqjQLQPbtxht9S1eRNSmpe3oM4v7n3IJwGIbzYk6iU1CrQRFtUTfh5+
-         0l6Gt95R3j7/2TnSNxZJM6S3a1Wl4tLg0fqFqI3S7bzEOwKTO2EN1k8eABvoLj79pB9X
-         G/Qg==
-X-Forwarded-Encrypted: i=1; AL+hErEek3rz31VP0VeieyeBWh+ESQEOajeNfq1J8hHsQHDR/l7pL+M5Aq6PlCnnaXcepyxwupOqC5NupVNWh20=@vger.kernel.org
-X-Gm-Message-State: AB4q+uHmKtNcLiCkwvfeYpzc4b4/YaXXnOn6EshberWQlOeVI678ezFQ
-	MdPyAC/t+fz/gPKzAObqDHOIQ7daVELirHBLKTFZMTfsEhJ9TH7xjKFIKlf1z9QTskZqKsolj8Y
-	j+08bE4bYb4DlCmjO9jPnfp39cErElh+8SuH/3vyZZ5pczHN2aT8Xz9sHunl3GbFEPlclvWkmwg
-	I=
-X-Gm-Gg: AZFdTZdjwM3J/sUZjDKi76m8x+v1pSLNBopi+mH+zrl9AKa1ut9yFbaf3xwsJheThV5
-	ulJcDEN0/PvLpNvR1+NjGBPg011J+FqfSqPdpQgUATjIz5ln9PpaZ3zVzg9OxBxoo1v5yaOicmW
-	tlyJRUi7lJsrXAWogBRwRvTEi57QhGx38u2/QOo8P19bI7Mmt+tU5mZuOlYSBeniFsI2ayCyN9L
-	PUA+5lIuHFrWD/ZTXgr3mSJFxTw2rEAHo2JxkaZ0wUdhYNUzLTejeaW6H2RJxc2wluvr0aRtmYo
-	rcmWFp5ywZ9NvXoCYUd7Y7R8QWh7Se0vV6jyl4ABK/S7VBphXmUHdEeLeLoiuZJaPXsbS6KkKWp
-	h664Z1mLdctuNfBXt5Su/O2+adVfTnYjEUefeiO+ODVnhku+LqGt9L+11GZx2YJm3wCz5eCxS9K
-	D+0895axaGi3YR9DcgmLhE
-X-Received: by 2002:a05:693c:4505:10b0:38a:2ad0:29eb with SMTP id 5a478bee46e88-38a2ad02b4cmr96772eec.1.1797220789863;
-        Sun, 13 Dec 2026 19:59:49 -0800 (PST)
-X-Received: by 2002:a05:693c:4505:10b0:38a:2ad0:29eb with SMTP id 5a478bee46e88-38a2ad02b4cmr96727eec.1.1797220789149;
-        Sun, 13 Dec 2026 19:59:49 -0800 (PST)
-Received: from hu-zijuhu-lv.qualcomm.com (Global_NAT1.qualcomm.com. [129.46.96.20])
-        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-389f76d7677sm41139905eec.18.2026.12.13.19.59.48
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sun, 13 Dec 2026 19:59:48 -0800 (PST)
-From: Zijun Hu <zijun.hu@oss.qualcomm.com>
-Date: Sun, 13 Dec 2026 19:59:43 -0800
-Subject: [PATCH v2 2/2] Bluetooth: btusb: Fix broken HFP over HCI data path
- for Intel controllers
+	dkim=pass (1024-bit key, unprotected) header.d=huawei.com header.i=@huawei.com header.a=rsa-sha256 header.s=dkim header.b=QXL3ETvr
+dkim-signature: v=1; a=rsa-sha256; d=huawei.com; s=dkim;
+	c=relaxed/relaxed; q=dns/txt;
+	h=From;
+	bh=dByYJ8F1zPbSMorJyOtZzYCmFmMqOBHH1jx0tdXXx54=;
+	b=QXL3ETvrZZZhSeLG24Bbu+O4lmYkpsbbMzKXHM3F2h2kOg1rEoS4zYoiN67PuhwinHXMaSyOD
+	yriGeV8EOD8WBUXSI8G9SkcjbpY4I5Y2fu6xb7324Pm5Uj4FyIEgd8BmhGzwok9as/KWXdBrGYK
+	q/Cma7YRkSyON9rCkjZ5XXc=
+Received: from mail.maildlp.com (unknown [172.19.163.163])
+	by canpmsgout07.his.huawei.com (SkyGuard) with ESMTPS id 4jnmgy0XD3zLlTP;
+	Mon, 14 Dec 2026 12:01:18 +0800 (CST)
+Received: from kwepemo500018.china.huawei.com (unknown [7.202.195.199])
+	by mail.maildlp.com (Postfix) with ESMTPS id 875CA40563;
+	Mon, 14 Dec 2026 12:02:55 +0800 (CST)
+Received: from [10.67.121.233] (10.67.121.233) by
+ kwepemo500018.china.huawei.com (7.202.195.199) with Microsoft SMTP Server
+ (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
+ 15.2.2562.56; Mon, 14 Dec 2026 12:02:54 +0800
+Message-ID: <60fff1cd-1cbe-4b1b-8a76-a8f6703c6eaf@huawei.com>
+Date: Mon, 14 Dec 2026 12:02:53 +0800
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -117,143 +62,145 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
+User-Agent: Mozilla Thunderbird
+CC: <shaojijie@huawei.com>, <linux-kernel@vger.kernel.org>, Shuaisong Yang
+	<yangshuaisong@h-partners.com>, Kees Cook <kees+treewide@kernel.org>, Hao
+ Chen <chenhao418@huawei.com>, Huazhong Tan <tanhuazhong@huawei.com>, Yunsheng
+ Lin <linyunsheng@huawei.com>, Peng Li <lipeng321@huawei.com>
+Subject: Re: [PATCH net] net: hns3: shut down timer and work in
+ hclge_state_uninit
+To: Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>, Jian Shen <shenjian15@huawei.com>,
+	Andrew Lunn <andrew+netdev@lunn.ch>, "David S. Miller" <davem@davemloft.net>,
+	Eric Dumazet <edumazet@kernel.org>, Jakub Kicinski <kuba@kernel.org>, Paolo
+ Abeni <pabeni@redhat.com>, <netdev@vger.kernel.org>
+References: <20261210080227.4194167-1-yuanfuxie@stu.pku.edu.cn>
+From: Jijie Shao <shaojijie@huawei.com>
+In-Reply-To: <20261210080227.4194167-1-yuanfuxie@stu.pku.edu.cn>
+Content-Type: text/plain; charset="UTF-8"; format=flowed
 Content-Transfer-Encoding: 7bit
-Message-Id: <20261213-fix_hfp-v2-2-2c796cdbe391@oss.qualcomm.com>
-References: <20261213-fix_hfp-v2-0-2c796cdbe391@oss.qualcomm.com>
-In-Reply-To: <20261213-fix_hfp-v2-0-2c796cdbe391@oss.qualcomm.com>
-To: Marcel Holtmann <marcel@holtmann.org>,
-        Luiz Augusto von Dentz <luiz.dentz@gmail.com>
-Cc: Zijun Hu <zijun_hu@icloud.com>,
-        Luiz Augusto von Dentz <luiz.von.dentz@intel.com>,
-        linux-bluetooth@vger.kernel.org, linux-kernel@vger.kernel.org,
-        Zijun Hu <zijun.hu@oss.qualcomm.com>, stable@vger.kernel.org,
-        regressions@lists.linux.dev, Kiran K <kiran.k@intel.com>,
-        Thomas Zeitlhofer <thomas.zeitlhofer+lkml@ze-it.at>,
-        Marton Toth <marton@martontoth.dev>, Jens <kessmeier@t-online.de>
-X-Mailer: b4 0.15.2
-X-Proofpoint-GUID: nZtEIpxda__nlJ6FPlWVwEHDyWDUT5g6
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjE0MDAxNSBTYWx0ZWRfX5r8v1U11Yb4H
- 28eCfEYKXS6qQhD2EIAQaM5VTzmBklO1O+PlsTdbJ+VxKiw5RLiEvqjFPKnKbs3rYMMCEaAwKrw
- oLSASNuakTeB0B4QIVsn/3PZaZDxs4zx46dCDMfb9iaGkqxHdig8b55ddom63wlRGlqJZK/KHbx
- 8+hUmKIIcuOFImtn9TWqJYpfV3j5SgyM+75NOkNlnJMrBi2Rr13/K4KtzFAcoKe9MarEz9VkNNf
- 8ajG75z3b8MWC9PAQ0wO3JXwtkuapCx148gM/Ua/HZMCD13pJJ0CGSfnA4fHkkc/Jsyjafkm1AE
- fPRna6hA4AgVSj7z5x5JrxhNoexVqc8PaYCHObpwb5KkhB57ISuqD5Htl62tXonbYPWVnPbjXoR
- wo6mpEi1lRzGaTvuih8EK7+svgBWWkKX0Jn5dL0TaSHYiad8vJm9eWeSJP17jicNAKi8D5mjjcR
- WDD5z+wG5d+T78fWhdA==
-X-Authority-Analysis: v=2.4 cv=M4HYuCws c=1 sm=1 tr=0 ts=6b1f69b6 cx=c_pps
- a=cFYjgdjTJScbgFmBucgdfQ==:117 a=ouPCqIW2jiPt+lZRy3xVPw==:17
- a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10 a=s4-Qcg_JpJYA:10
- a=VkNPw1HP01LnGYTKEx00:22 a=u7WPNUs3qKkmUXheDGA7:22 a=yOCtJkima9RkubShWh1s:22
- a=VwQbUJbxAAAA:8 a=QyXUC8HyAAAA:8 a=EUspDBNiAAAA:8 a=6ncXGzZuw1nvRTHHxtEA:9
- a=QEXdDO2ut3YA:10 a=scEy_gLbYbu1JhEsrz4S:22
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjE0MDAxNSBTYWx0ZWRfX4q0wjkLJeL7b
- /5By9KvEON8cgJrcDaxNdUPrsZ3nlDRUrUX+oYKwC1vu/csdJwHD5gDByDkDTvpznbXmoa2k5O4
- WmRgfFmz5+1m9LLQgzrRUuiNuufA+ZY=
-X-Proofpoint-ORIG-GUID: nZtEIpxda__nlJ6FPlWVwEHDyWDUT5g6
-X-Proofpoint-Virus-Version: vendor=baseguard
- engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
- definitions=2026-12-14_01,2026-12-12_02,2025-10-01_01
-X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
- lowpriorityscore=0 malwarescore=0 priorityscore=1501 phishscore=0
- adultscore=0 impostorscore=0 suspectscore=0 clxscore=1015 bulkscore=0
- spamscore=0 classifier=typeunknown authscore=0 authtc= authcc= route=outbound
- adjust=0 reason=mlx scancount=1 engine=8.22.0-2612040000
- definitions=main-2612140015
+X-ClientProxiedBy: kwepems200002.china.huawei.com (7.221.188.68) To
+ kwepemo500018.china.huawei.com (7.202.195.199)
 
-Broken HFP over HCI data path is reported for the Intel btusb
-controllers with the VID:PID below:
 
-  8087:0aa7
-  8087:0a2b
+on 2026/12/10 16:02, Yuanfu Xie wrote:
+> hclge_uninit_ae_dev() calls hclge_state_uninit(), which sets
+> HCLGE_STATE_REMOVING and then drains hdev->reset_timer and
+> hdev->service_task with timer_delete_sync() and
+> cancel_delayed_work_sync().  The misc vector interrupt is only disabled
+> later in hclge_uninit_ae_dev(), so an in-flight hclge_misc_irq_handle()
+> can still run while this is going on.  On the HCLGE_VECTOR0_EVENT_RST
+> path it calls hclge_reset_task_schedule(), which passes its unlocked
+> !test_bit(HCLGE_STATE_REMOVING) check and then re-queues the work with
+> mod_delayed_work(hclge_wq, &hdev->service_task, 0).  Nothing stops that
+> rearm once cancel_delayed_work_sync() has already returned, so the
+> cancelled work is queued again.
+>
+> The requeued hclge_service_task then runs while hclge_uninit_ae_dev() is
+> unmapping the device registers and destroying hdev->vport_lock, or after
+> hdev has been freed, and faults in hclge_get_reset_level():
+>
+>    BUG: kernel NULL pointer dereference, address: 0000000000000070
+>    Workqueue: hclge hclge_service_task [hclge]
+>    Call Trace:
+>      hclge_reset_service_task+0xff/0x760 [hclge]
+>      hclge_service_task+0x5d/0xb70 [hclge]
+>      process_one_work+0x5a7/0xcf0
+>
+> Found by a static analysis of remove() ordering in network drivers.
+> Reproduced in QEMU on a stand-in PCI device with stub modules that fake
+> the device register page and firmware responses, pausing
+> hclge_reset_task_schedule() in a kprobe to widen the window.
+>
+> Fix this by using the shutdown variants in hclge_state_uninit():
+> timer_shutdown_sync() for hdev->reset_timer and
+> disable_delayed_work_sync() for hdev->service_task.  Both mark the
+> object so that any later attempt to start the timer or re-queue the work
+> is ignored, which closes the window without reordering the interrupt
+> shutdown.  hdev->reset_timer has a second unguarded rearm path that gets
+> the same treatment: hclge_reset_event(), wired up as .reset_event,
+> re-arms it with mod_timer() and no HCLGE_STATE_REMOVING check.
+> hclge_state_uninit() has a single caller (hclge_uninit_ae_dev), so the
+> change covers all remove paths; probe failure paths do not go through
+> it.  The VF driver has the same pattern, with
+> hclgevf_state_uninit() still using cancel_delayed_work_sync(); this
+> patch does not change the VF driver.
+>
+> Fixes: 7be1b9f3e99f ("net: hns3: make hclge_service use delayed workqueue")
+> Signed-off-by: Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>
 
-Core spec requires [Input|Output]_Transport_Unit_Size of
-HCI_Enhanced_Setup_Synchronous_Connection to be 0 for HCI data path,
-but these controllers reject 0 with "Invalid HCI Command Parameters".
 
-Fix by setting HCI_QUIRK_BROKEN_HCI_TRANSPORT_UNIT_SIZE for these
-controllers.
+Thanks,
 
-Fixes: 3efdadae3a25 ("Bluetooth: hci_conn: Fix SCO/eSCO Transport_Unit_Size for HCI data path")
-Cc: stable@vger.kernel.org
-Cc: regressions@lists.linux.dev
-Cc: Kiran K <kiran.k@intel.com>
-Reported-by: Thomas Zeitlhofer <thomas.zeitlhofer+lkml@ze-it.at>
-Closes: https://lore.kernel.org/all/2026120426-presume-haven-a398@gregkh/
-Reported-by: Marton Toth <marton@martontoth.dev>
-Closes: https://lore.kernel.org/all/1796755965.e9e408db17dc@martontoth.dev/
-Reported-by: Jens <kessmeier@t-online.de>
-Closes: https://lore.kernel.org/all/8ae088be-b298-4f6a-8919-ccf81ffe06aa@t-online.de/
-Signed-off-by: Zijun Hu <zijun.hu@oss.qualcomm.com>
----
- drivers/bluetooth/btusb_main.c | 8 +++++++-
- 1 file changed, 7 insertions(+), 1 deletion(-)
+For VF, you can send another patch to make the changes, or I can send a patch from my side.
 
-diff --git a/drivers/bluetooth/btusb_main.c b/drivers/bluetooth/btusb_main.c
-index c18844e3c5ab..1390dbd0988d 100644
---- a/drivers/bluetooth/btusb_main.c
-+++ b/drivers/bluetooth/btusb_main.c
-@@ -65,16 +65,17 @@ static struct usb_driver btusb_driver;
- #define BTUSB_WIDEBAND_SPEECH		BIT(21)
- #define BTUSB_INVALID_LE_STATES		BIT(22)
- #define BTUSB_QCA_WCN6855		BIT(23)
- #define BTUSB_INTEL_BROKEN_SHUTDOWN_LED	BIT(24)
- #define BTUSB_INTEL_BROKEN_INITIAL_NCMD BIT(25)
- #define BTUSB_INTEL_NO_WBS_SUPPORT	BIT(26)
- #define BTUSB_ACTIONS_SEMI		BIT(27)
- #define BTUSB_BARROT			BIT(28)
-+#define BTUSB_BROKEN_HCI_TU_SIZE	BIT(29)
- #define BTUSB_QUALCOMM			BIT(30)
- 
- static const struct usb_device_id btusb_table[] = {
- 	/*
- 	 * NXP IW610 (0471:0215): the composite device reports Bluetooth
- 	 * class at the whole-device level, so the generic entry below
- 	 * would also match this WiFi vendor interface. Ignore it here
- 	 * first so mwifiex-nxp can bind it instead.
-@@ -523,18 +524,20 @@ static const struct usb_device_id quirks_table[] = {
- 	{ USB_DEVICE(0x8087, 0x07da), .driver_info = BTUSB_CSR },
- 	{ USB_DEVICE(0x8087, 0x07dc), .driver_info = BTUSB_INTEL_COMBINED |
- 						     BTUSB_INTEL_NO_WBS_SUPPORT |
- 						     BTUSB_INTEL_BROKEN_INITIAL_NCMD |
- 						     BTUSB_INTEL_BROKEN_SHUTDOWN_LED },
- 	{ USB_DEVICE(0x8087, 0x0a2a), .driver_info = BTUSB_INTEL_COMBINED |
- 						     BTUSB_INTEL_NO_WBS_SUPPORT |
- 						     BTUSB_INTEL_BROKEN_SHUTDOWN_LED },
--	{ USB_DEVICE(0x8087, 0x0a2b), .driver_info = BTUSB_INTEL_COMBINED },
-+	{ USB_DEVICE(0x8087, 0x0a2b), .driver_info = BTUSB_INTEL_COMBINED |
-+						     BTUSB_BROKEN_HCI_TU_SIZE },
- 	{ USB_DEVICE(0x8087, 0x0aa7), .driver_info = BTUSB_INTEL_COMBINED |
-+						     BTUSB_BROKEN_HCI_TU_SIZE |
- 						     BTUSB_INTEL_BROKEN_SHUTDOWN_LED },
- 	{ USB_DEVICE(0x8087, 0x0aaa), .driver_info = BTUSB_INTEL_COMBINED },
- 
- 	/* Other Intel Bluetooth devices */
- 	{ USB_VENDOR_AND_INTERFACE_INFO(0x8087, 0xe0, 0x01, 0x01),
- 	  .driver_info = BTUSB_IGNORE },
- 
- 	/* Realtek 8821CE Bluetooth devices */
-@@ -4768,16 +4771,19 @@ static int btusb_probe(struct usb_interface *intf,
- 		data->isoc = NULL;
- 
- 	if (id->driver_info & BTUSB_WIDEBAND_SPEECH)
- 		hci_set_quirk(hdev, HCI_QUIRK_WIDEBAND_SPEECH_SUPPORTED);
- 
- 	if (id->driver_info & BTUSB_INVALID_LE_STATES)
- 		hci_set_quirk(hdev, HCI_QUIRK_BROKEN_LE_STATES);
- 
-+	if (id->driver_info & BTUSB_BROKEN_HCI_TU_SIZE)
-+		hci_set_quirk(hdev, HCI_QUIRK_BROKEN_HCI_TRANSPORT_UNIT_SIZE);
-+
- 	if (id->driver_info & BTUSB_DIGIANSWER) {
- 		data->cmdreq_type = USB_TYPE_VENDOR;
- 		hci_set_quirk(hdev, HCI_QUIRK_RESET_ON_CLOSE);
- 	}
- 
- 	if (id->driver_info & BTUSB_CSR) {
- 		struct usb_device *udev = data->udev;
- 		u16 bcdDevice = le16_to_cpu(udev->descriptor.bcdDevice);
+Reviewed-by: Jijie Shao <shaojijie@huawei.com>
+Tested-by: Jijie Shao <shaojijie@huawei.com>
 
--- 
-2.34.1
 
+> ---
+> Environment: Linux 7.4-rc6 (292ac9b693fa) in QEMU with a debug kernel
+> config (KASAN, lockdep, CONFIG_DEBUG_OBJECTS).  hnae3, hclge_common,
+> hclge and hns3 were built unchanged as modules from that tree.  No hns3
+> hardware is present, so the PCI device is a virtio-net-pci stand-in
+> bound to hns3 through driver_override.  Three stub modules provide the
+> rest: one fakes the pci_match_id result for the stand-in, the device
+> register page, firmware command responses and the interrupt status bits
+> so hclge_init_ae_dev() completes; one kprobes
+> hclge_reset_task_schedule() and pauses there (2.5 s or 5 s) to widen
+> the race window; one invokes hclge_misc_irq_handle() directly in
+> process context.
+>
+> Before: with the unmodified hclge.ko, the failure appeared in 4 of 6
+> runs with the pause in hclge_reset_task_schedule() (2.5 s or 5 s):
+> ODEBUG warnings on the service_task objects, the workqueue warning in
+> __queue_delayed_work(), and the NULL pointer dereference in
+> hclge_get_reset_level() from hclge_service_task (excerpt below, from a
+> 5-second run).
+>
+> After: with only hclge.ko rebuilt with this change and the same
+> procedure otherwise, hclge_service_task no longer ran; the ODEBUG
+> deactivate warning, the workqueue warning and the oops disappeared.
+> Two reports remain in that run and belong to the stubbed timing: a
+> caller-side KASAN use-after-free in hclge_reset_task_schedule() and one
+> ODEBUG assert_init warning, because the artificial 5-second pause
+> pushes the rearm call past the hdev free, where it writes freed memory;
+> under real interrupt timing the misc vector is disabled before hdev is
+> freed.  Driver probe and unbind completed normally in the patched run.
+>
+> The patched module builds and loads; checkpatch.pl --strict is clean.
+> The fix was not tested against kernel selftests.
+>
+> A reproducer is available privately on request.
+>
+> 	...
+> [   17.755136] ODEBUG: assert_init not available (active state 0) object: 00000000637475e2 object type: timer_list hint: hclge_service_task+0x0/0xb70 [hclge]
+> [   17.808787] WARNING: kernel/workqueue.c:2715 at __queue_delayed_work+0x1d8/0x1f0, CPU#1: insmod/111
+> [   17.862062] ODEBUG: deactivate not available (active state 0) object: 00000000bdcfd6e2 object type: work_struct hint: hclge_service_task+0x0/0xb70 [hclge]
+> 	...
+> [   17.880204] BUG: kernel NULL pointer dereference, address: 0000000000000070
+> [   17.883676] Workqueue: hclge hclge_service_task [hclge]
+> [   17.889122] Call Trace:
+> [   17.889272]  <TASK>
+> [   17.889404]  hclge_reset_service_task+0xff/0x760 [hclge]
+> [   17.890025]  hclge_service_task+0x5d/0xb70 [hclge]
+> [   17.890329]  process_one_work+0x5a7/0xcf0
+> ---
+>   drivers/net/ethernet/hisilicon/hns3/hns3pf/hclge_main.c | 4 ++--
+>   1 file changed, 2 insertions(+), 2 deletions(-)
+>
+> diff --git a/drivers/net/ethernet/hisilicon/hns3/hns3pf/hclge_main.c b/drivers/net/ethernet/hisilicon/hns3/hns3pf/hclge_main.c
+> index 67327ae6cd3c..64ed14297f05 100644
+> --- a/drivers/net/ethernet/hisilicon/hns3/hns3pf/hclge_main.c
+> +++ b/drivers/net/ethernet/hisilicon/hns3/hns3pf/hclge_main.c
+> @@ -9220,9 +9220,9 @@ static void hclge_state_uninit(struct hclge_dev *hdev)
+>   	set_bit(HCLGE_STATE_REMOVING, &hdev->state);
+>   
+>   	if (hdev->reset_timer.function)
+> -		timer_delete_sync(&hdev->reset_timer);
+> +		timer_shutdown_sync(&hdev->reset_timer);
+>   	if (hdev->service_task.work.func)
+> -		cancel_delayed_work_sync(&hdev->service_task);
+> +		disable_delayed_work_sync(&hdev->service_task);
+>   }
+>   
+>   static void hclge_reset_prepare_general(struct hnae3_ae_dev *ae_dev,
