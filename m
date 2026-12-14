@@ -1,75 +1,102 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.210.71
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.214.172
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797221821;
-	b=O6vxQST+cZE5LYHsTk+rYDU8maW76pRiRwsCMTbCnMPNXUNyon3G5AVa2T51+Lut8M1y
-	 0ZP8JV2h1SNBMRy6pSsgZ+WAy+mSYiEUNZu1ZXtSqxhHLZCashcU9M42mFNz3K8HCamho
-	 tkbAeNKIXSx4mpH/yPsZuW+xpj67Rxna6X77oss33641LDr5cJ7N6fmOjMkOQf4LS/ddo
-	 O6zyL7ieDpbw8sHzNWw9XxNVV9/oPATRLZGTJvsNePR9L10/q/Xtbf9MJ9635zR5RP9ll
-	 5uTO7IKjAq2uJO7qZm+yBfprwqlC7Ldpjo8CFSRKbRJ1q1wfrIgb2V0FsDKkkyrXO1Q==
+	t=1797221969;
+	b=g1Xpt1qWULVZVQq7LLDXYc1nYbvdqVwdV/SVNFEmX1/LaD622XduainBX05Z2l5zzHek
+	 bhTbcCn5B8iyKx4VSzThFn+KYlXqL0TtkC3LEB92NLH2p5KqkoFc8ONsSRcnU87ZySkwg
+	 t8qzUBMItzevM7QiTkJFnlVzk5DZabFrbaFPn5ng6Ha+tiAa5WGFeDYI3/Pn/o1EGHt7O
+	 OLyAoLl4GacCXhoFmjzMvd93JPcQnwikXhUTP9tm1TPg/YII1ZgjDWujJeOr3+f8SZRZs
+	 fpwMMMWnUtnRKWL88gqWYsAVCrZNwYZYP/tM8HWoW7R7JfYbzkCcIDI+4tHt2/qX07w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797221821;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797221969;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Received:Date:In-Reply-To:
-	 Mime-Version:References:X-Mailer:Message-ID:Subject:From:To:Cc:
-	 Content-Type;
-	bh=KODJU+nldOd+uUkPmJZO08iSoxzI0eT2ngRF/tZ1IZg=;
-	b=spMGUzVl3jw8IbwNRbrEulBA0EnEXs/2VZ11uV0NLiHGQoPbUxrZm0QA6XdY8cjBH7vX
-	 NoMT5EKngBiaChl0yleSa8AtaF2UWo98FkhN0hBtHuU1Ih9Funtx57kvuJF9CsQkx2lVY
-	 +eRaGy1frkOkZBiPcla4lZPrvgSidNuCT+2DgPxUdh3xDUCI1BU1C5D9qlZcyTJITCsVR
-	 fRMerw/TqmDqNK19e4+c+grZHMAzdN09qBdFN2h+44Z4GNPMVAdy9VzQlwIL3WfibiTx+
-	 vMYmhRtIIp/yrF7UQndnhmBV9EsclCum997zOHEJRVOxpfKbiTGOqR0KFZhuhQ4wr1A==
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=tyx6KLIlykSi3smgE/O1kZBTeNvaN5XmXMPnxfQe2fw=;
+	b=YQ91+Qx5DkHSb9r+0uUzA+N/vn+hZNg83C5r5eXmvbDVBYo1W8igyeHeS6liHcjxvzNd
+	 M8R1c9vim6LdabdsJM7E4SlJ2kohLuzfKEfOghrc6Ea6fJ8dlkkboPWx0tYDeYHFP4yL/
+	 jxvTB2O+XRs2rG3PhvjUFT7Q0Ew15xQsX98tMC07Dy2Um6sxC8rawmsnTUacsioORHq+3
+	 66Ln6zdd7Njk5QkCX5UvRYVQyKuYrUJUtytuFzqoc8TEJRcGtiBRWvgMWmiJ+7oQMJEV0
+	 0iegPG9SvCaHh90/yRg1v3WRSjdvJA3NusRUt78Pou0b1zi2XzW4b2IJU+wqTIMcf6w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=google.com;
-	spf=pass smtp.mailfrom=flex--irogers.bounces.google.com;
-	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=IdidZeSo;
-	arc=none smtp.remote-ip=209.85.210.71
-Received: from mail-ot1-f71.google.com (mail-ot1-f71.google.com [209.85.210.71])
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=QN+zSd29;
+	arc=none smtp.remote-ip=209.85.214.172
+Received: from mail-pl1-f172.google.com (mail-pl1-f172.google.com [209.85.214.172])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6DAE3606A31D
-	for <linux-kernel@vger.kernel.org>; Mon, 14 Dec 2026 04:17:01 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6DAE3606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=flex--irogers.bounces.google.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0418B606A31D
+	for <linux-kernel@vger.kernel.org>; Mon, 14 Dec 2026 04:19:28 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0418B606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=IdidZeSo
-Received: by mail-ot1-f71.google.com with SMTP id 46e09a7af769-862a8fcc3caso3875252a34.1
-        for <linux-kernel@vger.kernel.org>; Sun, 13 Dec 2026 20:17:01 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=QN+zSd29
+Received: by mail-pl1-f172.google.com with SMTP id d9443c01a7336-2f4b1592265so7020265ad.3
+        for <linux-kernel@vger.kernel.org>; Sun, 13 Dec 2026 20:19:28 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=google.com; s=20260707; t=1797221820; x=1797826620; darn=vger.kernel.org;
-        h=content-type:cc:to:from:subject:message-id:references:mime-version
-         :in-reply-to:date:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=KODJU+nldOd+uUkPmJZO08iSoxzI0eT2ngRF/tZ1IZg=;
-        b=IdidZeSoYDNBRSq8G2eUQFnA+jtJe/kWfQ7yHEnEicZ8sYjzst032B5oCR0z4A+v8y
-         jO0/8pr+xKt0rU5gLFWnOgfpMCpZzKfRPRmr43mB3+UArMO6esYI9+UdB6WFf4b4Q/Kd
-         grXZU32XLgekff1ZnEh4ZCXtFg/QHn0PXlI7UdCA31B3r8g6eiZLLUqug+R9vc2sZqVM
-         UAa2E6aw+Zm11+f4j2myKvQx5hiIStKRy6Xxn8XNZD1lHW4l9/71mzfzeQlaHWCWw79h
-         aBGl8TZqfO7aJTIB/VXvbSYO2HBF+oWOvbECDB/hsv9BzxO9T80gzxfn8h+/5Uf2kkxe
-         7N3g==
+        d=gmail.com; s=20260707; t=1797221968; x=1797826768; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=tyx6KLIlykSi3smgE/O1kZBTeNvaN5XmXMPnxfQe2fw=;
+        b=QN+zSd29U+pk9cMFeDzsE5JdKoccyz86EXvc2rRIdTDLtgy/vXFKSkAcXloRSi2SnJ
+         0P4E794yMMgaLo7cs+Rxcqj4JLAmI9kt/NRCf6D5VbzULPl+2ozDQf7gSh9XEetXGjvm
+         iHSq2+qHF9Nk5/NKyeBzGfetGnZHsM02o79x9wOguu//pGqzrcfbvyfhtXoWNxPDpDHa
+         51ni+upeO7IHTTLdRUe9DD8f1vEFoZ6PskjiSnY+vGSvZYIx5bah2Ku6ipPs2hV/yA6I
+         JsJA3MF0POiGcfFnCJvLC8Q215ATlTCBWV60DSu6SRcw2+uMiUV/M8xCXeWCOePjqzlV
+         b5SQ==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797221820; x=1797826620;
-        h=content-type:cc:to:from:subject:message-id:references:mime-version
-         :in-reply-to:date:x-gm-message-state:from:to:cc:subject:date
+        d=1e100.net; s=20260707; t=1797221968; x=1797826768;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=KODJU+nldOd+uUkPmJZO08iSoxzI0eT2ngRF/tZ1IZg=;
-        b=Tlat1JSB/HPmgB1VTMyKhsfBJEMb1tIh6saMaoGtL26j6+p7ZYMeTdJqssQQO3ujaG
-         C4W1HGs8PztBVpkSA2caq2nW1BA5bhUBDOYtJv0b7fPbLK39SJs6TmyqpPV/SVI4WmQP
-         j6y7ZTyagNVt3tfyf+LrlaX253m/OCo5B6JkC5h+fo8dmY6Vn50IZ/LiTWfBwk08rthk
-         80d1GyUS4TSKILIyO2MQ/JPlvxQAdSDvoWXoPr5hlfxrGVm+DZHTPV9ZLjn727sFiVSO
-         znulUN3TxoONdjjSzgUALe7F5VhSmJFG6/u9LHqCanIkJvJU1md6XBsZTf5w6Oy8w4PH
-         jhog==
-X-Forwarded-Encrypted: i=1; AL+hErEXXh1CW8/T/Uxo/mLfGzJLmqUjb/bKnQMeNGaRQZyUh6JILIVvB7MFIAaNKeKZ6wD+415e3dHfxD0L7AE=@vger.kernel.org
-X-Gm-Message-State: APuU4Z/WKZ/pcrwE3h9dj0rMBzcxZ+rr7BUwkSlaA58kI8ElW/ps4Vbi
-	yb9mxPJ5FEJh0h4anSTDjjBTmYi8wVsCj1a/2bKVB3SqMGtOJtBfhGq4OGQru6KUNhr8D+0IAHK
-	WdRYsK4b7eA==
-X-Received: from oaoc15.prod.google.com ([2002:a05:6870:b28f:b0:4ad:bde3:7f14])
- (user=irogers job=prod-delivery.src-stubby-dispatcher) by 2002:a05:6820:221a:b0:71a:fdba:b5c
- with SMTP id 006d021491bc7-71c623deed6mr5512090eaf.53.1797221820238; Sun, 13
- Dec 2026 20:17:00 -0800 (PST)
-Date: Sun, 13 Dec 2026 20:16:58 -0800
-In-Reply-To: <1f216dd5f65171e22d76c3659a548885@gmail.com>
+        bh=tyx6KLIlykSi3smgE/O1kZBTeNvaN5XmXMPnxfQe2fw=;
+        b=odb3G9hmFafSOZf2sM6nmbxnp1aL4CATUnBE7AEi+OfkxuGoNMIU/ln6IqpSFPDnHa
+         1BxYJ3P946aGB3QaA+I831bprZcmcf8hCY2Pd07i3Xzw4rXdCv2oWlmP4P46S16jJ0xC
+         oruTv/HW2kuxVMcjgI7oTvKLwj5mDw8NWBUlDwnJjJrbP+qhFoArgzG/PAQ6bGAXSRLb
+         reh+5tTZEMUKsDCd4oGCdROdwc+IsSzu1X6zav5I7Kfg3bW7bir8i76IduluWLvJ7HXA
+         CCTf7cUmms6jm6PUPpIfz9k6Za83EY2AZI96ayoE8W9SixaVu4gaWtFUKjhT3mDESX4o
+         NUIA==
+X-Forwarded-Encrypted: i=1; AL+hErF1ppOriCk+zUmhxiPVtfbkkcNvO4l0GC1oOtW4eLBx4PBtRl+LS2S+EmgW5PdSF5muR6GBzPoWcrUVcbo=@vger.kernel.org
+X-Gm-Message-State: AB4q+uEQ3IpVAcnrSXLt1tTL9OCvHhOBN9LpptB7dislCuciNCeHj1ge
+	U0ejv5iAjK2gE4uHkgzxOh54O34+8in/i3HUvrP3mMOIlIScNQpsl2zS
+X-Gm-Gg: AZFdTZfA/oR+/slmWTagLMd41cC+eCXvX75zWiDRNyUmOdMEsNmsh95jLqBeiWX2Jrq
+	ctiNWTwNvToeNnLMmZQ81M0xStwANjA+UWVNHvt+pqTZcC9i1gRrDBJzzJ+xmJJ8SBEB7Io4Uyp
+	UbN8Xkz7gX26FrfZagaMVxrbpy3vYvgInkdeECm54BDTUk+ybvDFxGICEEI/KNSoHpKfFCA1nue
+	NAL903CsCrXlxBHc2atTH5lgWxfysVBrIhHD7BfPfiBI2m4alLcNfGhLIC0j3VjLB8vA/l9ilWo
+	5IDrVnJDRkvVKrBnwZC9fu3Q/B9zD2SuQOhin8Zj/MktGB+ZuUtntekwy4qT7aq0EHoiPwUoafd
+	3uGCwHTZQX7uqd07MBaXLiAZd1vPP525SGQrOxuHfJFNsTBi7nchP2gXwXflvQ3Xq07LO5n1ebv
+	8+AQDW2BirjZzDZ7lwvuNF3ottS5DDImAsASHltBBKzH5wJC7zRQFvzTDfvivoMtAKpWHbmy+0p
+	LuYL4ObDHuQEyu4Sats+KhJYk80AoweO//oPgC/fEeheA6U+2zSfDAxmqmZCuNIRJmlHrsiY+YO
+	Jrw1uBiEr+GRmsVP+HUbVAA1F+VQONfjJziKhPCbcG8ZY8NN4lVsObBY4ZBuL9ctMTSgrpmP/XV
+	ntIYPrI99Dv4U+DySrWAyN5oMWVD4C0jQnT6Qx0Zug4SGo7M7OLRYtkVJKTQ3i7cUzQ==
+X-Received: by 2002:a17:903:3c67:b0:2df:ad58:cf54 with SMTP id d9443c01a7336-2f49f544f80mr41693045ad.34.1797221968199;
+        Sun, 13 Dec 2026 20:19:28 -0800 (PST)
+Received: from localhost ([137.23.55.188])
+        by smtp.gmail.com with ESMTPSA id d9443c01a7336-2f4b3bb9398sm29031815ad.73.2026.12.13.20.19.21
+        (version=TLS1_3 cipher=TLS_CHACHA20_POLY1305_SHA256 bits=256/256);
+        Sun, 13 Dec 2026 20:19:27 -0800 (PST)
+From: Aditya Merchant <adityamerchant08@gmail.com>
+To: Ilya Dryomov <idryomov@gmail.com>,
+	Alex Markuze <amarkuze@redhat.com>,
+	Xiubo Li <xiubo.li@clyso.com>,
+	"Matthew Wilcox (Oracle)" <willy@infradead.org>,
+	Jan Kara <jack@suse.cz>
+Cc: Viacheslav Dubeyko <slava@dubeyko.com>,
+	Andrew Morton <akpm@linux-foundation.org>,
+	Suren Baghdasaryan <surenb@google.com>,
+	Tal Zussman <tz2294@columbia.edu>,
+	David Howells <dhowells@redhat.com>,
+	ceph-devel@vger.kernel.org,
+	linux-fsdevel@vger.kernel.org,
+	linux-mm@kvack.org,
+	linux-kernel@vger.kernel.org
+Subject: [PATCH 0/2] libceph, mm: remove the last users of __page_cache_alloc()
+Date: Mon, 14 Dec 2026 09:49:15 +0530
+Message-ID: <20261214041917.2370-1-adityamerchant08@gmail.com>
+X-Mailer: git-send-email 2.50.1
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -78,43 +105,55 @@ List-Subscribe: <mailto:linux-kernel+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
-Mime-Version: 1.0
-References: <20261210144727.1265192-1-li.richking@gmail.com> <1f216dd5f65171e22d76c3659a548885@gmail.com>
-X-Mailer: git-send-email 2.56.1.987.g2ec0ab4260-goog
-Message-ID: <20261214041658.816781-1-irogers@google.com>
-Subject: Re: [PATCH] fixp-arith: Keep the 16-bit negative peak in range
-From: Ian Rogers <irogers@google.com>
-To: Dmitry Torokhov <dmitry.torokhov@gmail.com>, liruijian <li.richking@gmail.com>
-Cc: akpm@linux-foundation.org, Mauro Carvalho Chehab <mchehab@kernel.org>, 
-	linux-input@vger.kernel.org, linux-kernel@vger.kernel.org
-Content-Type: text/plain; charset="UTF-8"
+MIME-Version: 1.0
+Content-Transfer-Encoding: 8bit
 
-On Sun, Dec 13, 2026 at 5:39 PM Dmitry Torokhov
-<dmitry.torokhov@gmail.com> wrote:
->
-> Arithmetic right shift rounds negative numbers toward negative infinity,
-> so it biases every negative angle by -1, not just the -90 degree peak.
-> Using signed division fixp_sin32(degrees) / 0x10000 instead keeps
-> fixp_sin16() symmetric within [-0x7fff, 0x7fff] and avoids pulling
-> <linux/minmax.h> into fixp-arith.h. Since the divisor is a constant
-> power of two, the compiler turns it into a shift-with-bias, so it is
-> just as cheap as clamping with max().
+__page_cache_alloc() is slated for removal [1], and its only callers
+left are the two page allocations of ceph_pagelist. Patch 1 switches
+them to alloc_page(). That also fixes their accounting with
+CONFIG_MEM_ALLOC_PROFILING: today they are booked to a line of
+pagemap.h (the /proc/allocinfo lines before and after are in the
+patch). Patch 2 removes the function.
 
-Thanks for digging further into fixp-arith.h and for the review, Dmitry!
-+1 to fixing this in include/linux/fixp-arith.h using
-fixp_sin32(degrees) / 0x10000.
+David Howells's ceph-iter work removes ceph_pagelist altogether [2].
+This does not get in its way (it changes two lines that work deletes)
+and lets __page_cache_alloc() go without waiting for it.
 
-FWIW, beyond eliminating the -1 negative-angle asymmetry across all
-non-zero entries in sin_table[] (every sin_table[1..90] entry has
-non-zero low 16 bits), keeping fixp_sin16() within [-0x7fff, 0x7fff]
-also prevents a 16-bit signed wraparound in
-drivers/hid/hid-logitech-hidpp.c:hidpp_ff_upload_effect(): for
-FF_CONSTANT and FF_RAMP when level is -32768 (S16_MIN) and direction
-maps to 270 degrees (0xc000), (-32768 * -32768) >> 15 produces +32768
-(0x8000), which wraps back to -32768 in the 16-bit params[6..7]/
-params[8..9] fields. With -32767 it stays +32767 (0x7fff).
+Patch 2 depends on patch 1. Both could go through the ceph tree with
+an ack from the page cache side, or patch 2 can follow through mm once
+patch 1 is in; whichever you prefer.
 
-Happy to review v2 once you respin with Dmitry's suggestions.
+Based on v7.4-rc7. The patches also apply to the ceph testing branch,
+mm-unstable and next-20261211 as of today, and none of those trees has
+another user of __page_cache_alloc().
 
-Thanks,
-Ian
+Testing (x86_64, GCC 15.2 and Clang 23.1):
+- defconfig with CEPH_LIB and MEM_ALLOC_PROFILING builds without
+  warnings after each patch, and the GCC kernels boot in QEMU.
+- ceph_pagelist was exercised with a small test module (reserve,
+  append, read back, release): /proc/allocinfo shows the pages at the
+  two call sites, and at zero again after the release.
+- allmodconfig with W=1, libceph as a module and built in: net/ceph/,
+  fs/ceph/, drivers/block/rbd.o, mm/filemap.o and mm/readahead.o build
+  without warnings, before and after.
+- arm64 defconfig with Clang: the touched objects build.
+
+Not tested: a Ceph cluster, other architectures, a whole allmodconfig
+build. The test module is about 90 lines; I can send it if it is useful.
+
+[1] https://lore.kernel.org/20260913-ceph-alloc-page-v1-0-c436f2f4c068@columbia.edu
+[2] https://lore.kernel.org/20250313233341.1675324-21-dhowells@redhat.com
+
+Aditya Merchant (2):
+  libceph: use alloc_page() for ceph_pagelist pages
+  mm: remove __page_cache_alloc()
+
+ include/linux/pagemap.h | 5 -----
+ net/ceph/pagelist.c     | 4 ++--
+ 2 files changed, 2 insertions(+), 7 deletions(-)
+
+
+base-commit: 0c2bc7e77f8a46125d6da37a048612fe7dd4be24
+-- 
+2.53.0
+
