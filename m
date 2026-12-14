@@ -1,58 +1,101 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=115.124.30.113
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.45
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797259015;
-	b=UtOP4MWnn4nrEqy1ls8dYR68IouziR00sxvii3lshBkS0pF6r4APBdK7zrxeyTsAYATG
-	 p0+C5/oCJmi9JOtipnW4MeL4LECkG6/UJsRNW2yLmz6jPBl6jboNem1ERJ1DH1Dn9YKZ1
-	 KuPt4j8n6YjWsOr5B3xGsBiW8pbpvGDKC/zDCxr6UL8CNmpXXwC3WbxcS1uxMBC3ZiA2S
-	 pL88nP6wfVkndLGJl+ye0fNewi+RKaV7mHtlIh8h56A7rGY9cOdaxlUDV5KHgnTfKyWfa
-	 8iZ4eR3T0gOMpjeS6Rl/RHyYKhl6/OaAn/3qGSJQtLcbTua6ZsA8fM2zBexWJy1a9Rg==
+	t=1797259033;
+	b=ytTml0LEjkx+Ja2Sx5REloCsXjkBiqbp17DYWfHwoQHcP/78vshSWGCIgeFF4kw9+lDH
+	 jP7GjXUJWfcUx5mvA+/y4I1MEaic38u2+kHx9uEexFiGNnSaFxD3Tq3NZrl3V6zd/fCAq
+	 +Dg7DAGw+mLJ8/lq9re3Lvgxl6jK49cFhqww2nor0Z8GjPKjScamcubt4v15/acbisxXY
+	 VYchNZDwyjOSXyXaYfes8FvRtJkCmNvmXa1dZcvwj9bAHQR/+pdZ+mGIOOg8A9ZmyXCN5
+	 hRcjPOXCB+mFqaSsrkqZwy2pa6tSnf7981Nd1oeVFdnLye7fNqk4SyWtek/ikRvYt3Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797259015;
-	h=DMARC-Filter:DKIM-Signature:X-Alimail-AntiSpam:Received:From:To:Cc:
-	 Subject:Date:Message-Id:X-Mailer:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=ZCrkOkHuJqy7XNmlsY4BT1695WIYci70w0y5R5fEN3Q=;
-	b=KmTkayIcH52lTkilh+6od0NpdcR5bBgpAh0cP5QpFRBFdBDeyDYPwQCGNKLIB+Z+/QsR
-	 9wTiIJ6omR8fiqmpSVn6HeABGqU43oCKLw3BwOY9+1JvUyqANfVL1qoqewPqToEIXc04Z
-	 7NxvYL3toMh1w/ZN01qV/9bC2tHzOLqYcBQWtWc6irwzUrFNAUwWopR1iQx9umEnhzT9v
-	 VTQ5ZTBkqnNwM0GyFqssO3ABvE2c7TPe9SlfR/vwt+jT4PTQ/+1bwP0+Z76iBrMon7pnS
-	 np3D9Q/+cKVerynzTD+F8G4VXoXcLbpaEzWmCH2iwdlvLKMLaOPlNNCj6f36mpJV1Ow==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797259033;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 Date:From:To:Cc:Subject:Message-ID:References:MIME-Version:
+	 Content-Type:Content-Disposition:In-Reply-To;
+	bh=fnt5LaP2iQ8nNv9aYwoo2lm1R3DrzUq4Cm+l1ObeP1M=;
+	b=lFevgRTgpcwbqSH1PFHQmAKbCkqroRsyZx50Bc5La9HPEqr3G+YHsihO71jLxhSe2O9S
+	 1zLz7NeSo2QnWu0I7YlYk1p8/kMi5HepAUSjb+840x2vCnDWITw1nZWwaoEGDVvqxTE0Z
+	 nopUQFaI9z1zOmzpGFoa35PTicId6baPFZvqZJbZwIqi4QrTYSmUSNpoEhxnvx28En+E6
+	 cJQEl7sJWYpc9b3ofd/Uzb8Hwx7pHlqS+rR13D4BnY99Puk4I73r6m4J9q4pO/ZjX4b7u
+	 eWWimS6VPD/Mzb/tcV178xlvHSNEtZLzcLeIistBMjZ0TTAp7abqWAT5WlY9nxrskWA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.alibaba.com;
-	spf=pass smtp.mailfrom=linux.alibaba.com;
-	dkim=pass header.d=linux.alibaba.com header.i=@linux.alibaba.com header.a=rsa-sha256 header.s=default header.b=tQE2StIX;
-	arc=none smtp.remote-ip=115.124.30.113
-Received: from out30-113.freemail.mail.aliyun.com (out30-113.freemail.mail.aliyun.com [115.124.30.113])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=MIC0LnMV;
+	arc=none smtp.remote-ip=209.85.128.45
+Received: from mail-wm1-f45.google.com (mail-wm1-f45.google.com [209.85.128.45])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 270CD606A32C;
-	Mon, 14 Dec 2026 14:36:53 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 270CD606A32C
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.alibaba.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.alibaba.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9ED71606A329
+	for <linux-kernel@vger.kernel.org>; Mon, 14 Dec 2026 14:37:12 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9ED71606A329
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=linux.alibaba.com header.i=@linux.alibaba.com header.a=rsa-sha256 header.s=default header.b=tQE2StIX
-DKIM-Signature:v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=linux.alibaba.com; s=default;
-	t=1797259009; h=From:To:Subject:Date:Message-Id:MIME-Version;
-	bh=ZCrkOkHuJqy7XNmlsY4BT1695WIYci70w0y5R5fEN3Q=;
-	b=tQE2StIXxIkTekzjvBty6REWuKDpAUhqHBGhsTyJv3wjjd7xMVNhSyS1YDTnEvZ/Xq0pyO0tQ0OQYGetsUsuW//fys0LQj8zZDORDb4Hy+O5wOaV/i3uK+sIozH79ZK+64q0WRE+QWDUY1V+80qkHQY3kwuRMmm2Imwpxggvzpw=
-X-Alimail-AntiSpam:AC=PASS;BC=-1|-1;BR=01201311R111e4;CH=green;DM=||false|;DS=||;FP=0|-1|-1|-1|0|-1|-1|-1;HT=maildocker-contentspam033040069076;MF=feng.tang@linux.alibaba.com;NM=1;PH=DS;RN=6;SR=0;TI=SMTPD_---0XHFKkvI_1797259008;
-Received: from localhost(mailfrom:feng.tang@linux.alibaba.com fp:SMTPD_---0XHFKkvI_1797259008 cluster:ay36)
-          by smtp.aliyun-inc.com;
-          Mon, 14 Dec 2026 22:36:49 +0800
-From: Feng Tang <feng.tang@linux.alibaba.com>
-To: Bjorn Helgaas <bhelgaas@google.com>,
-	Priyank Rathod <rathodpriyank@google.com>
-Cc: Niklas Cassel <cassel@kernel.org>,
-	linux-pci@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
-	Feng Tang <feng.tang@linux.alibaba.com>
-Subject: [PATCH v3] PCI: Skip MPS/MRRS bus walk for PCIE_BUS_TUNE_OFF mode
-Date: Mon, 14 Dec 2026 22:36:48 +0800
-Message-Id: <20261214143648.21741-1-feng.tang@linux.alibaba.com>
-X-Mailer: git-send-email 2.39.5 (Apple Git-154)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=MIC0LnMV
+Received: by mail-wm1-f45.google.com with SMTP id 5b1f17b1804b1-4a35a60499eso27797295e9.0
+        for <linux-kernel@vger.kernel.org>; Mon, 14 Dec 2026 06:37:12 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1797259031; x=1797863831; darn=vger.kernel.org;
+        h=in-reply-to:content-disposition:content-type:mime-version
+         :references:message-id:subject:cc:to:from:date:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=fnt5LaP2iQ8nNv9aYwoo2lm1R3DrzUq4Cm+l1ObeP1M=;
+        b=MIC0LnMV3xka/WtP9W3aXtaC59hQt03mu9WYXh35WMnT8l6s22cJkR4aRlQDXmleE9
+         WM5VMt+FoJ0Ldh7KHT+DgzBwG5qRs0G1fFNut0DQOnYew6UMxFwE3VHwJhbiy5XSFDYy
+         igw4AHpuj+CSzKNu59mf78rS8gmCt8JaJ9SKZlPJf4FPZRNVsHDBnJ/ZuRKEEJcqxxp4
+         8Q5ES7uu68VSLex99TdiIpEAfGabstuayTeBUJ52S5Wvr9oi80+koY1ylKSOsSNjb5dC
+         bp2J18ObWI9oHPDXcMlWDcqvDpeL/vJLEB+TMDMQWFO5y2Wxu5cmpyEjMerLJcUeAO2O
+         5kGg==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797259031; x=1797863831;
+        h=in-reply-to:content-disposition:content-type:mime-version
+         :references:message-id:subject:cc:to:from:date:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=fnt5LaP2iQ8nNv9aYwoo2lm1R3DrzUq4Cm+l1ObeP1M=;
+        b=ZqTeqRKMra4+P7kTjynLiQd0dSGUkxKQedKdB3PEfiXDmTF+vEXWDODOUJf/jm/XyO
+         FnPVLtG5LlUWOe1UTNYG+1I+RalHmXj9b6nOzh/hzNxX+JIxQ2wUn2WawIEbNPOTu1+i
+         ee0DeFpF4jFPpWtmO7oiKt1h9ffqq3ferZbraHOHHe8QDDSFYT8/ewHHuUs5ZVBj4jK5
+         aFQ4MbthwZwEQcU8nKzk1TgQdpzyxrAzrcfIX1FjArY5kYvChiVKc/qAg5WHx6oExd/g
+         VZz1umqQDU32wLXK7GDdo4lYa5kQKnrQkQ2v+uRVt7eCCoGwk0Zhpj7izirB7+rnfxeO
+         iu2A==
+X-Forwarded-Encrypted: i=1; AL+hErG5/eYFJiCaScxUyc8BvcM1Wfzt12h2aCVFam8It/mjbAxTVF+mCmAdq6ET02WjUE9/TQr3xCJOVKAPPco=@vger.kernel.org
+X-Gm-Message-State: APuU4Z/dC4WFYAgyFW72aQxDlY4Aod3b1ViEfxqOqbvA69LfdcXsUEo/
+	dGl3GvEZCsXYhGXcogeIZRvhUiCS2nCIdbcPun0mpqBU8fuK1zbk1e0G
+X-Gm-Gg: AZFdTZcHpv8/gHTw9dsC8iH/8c4iHnODq735owkE7kQot7ugRGLSgxK/HoYfzis4eXP
+	eGWSzCWrzfpHu3MRuNeH8zfb+vzXh8BruP4LLZ2LHtxJ6PqLWnYum9VEgnp22QmW+wGC9WHm0j0
+	thlyyS1NgALovlNSIapJr1k0sv/W5V8M5UGP0tvZrSSCgUEdJhF4M+HsT6JNJVl4PUvSh2meksk
+	AjFNWTZZVFZLCkCAzkz8Pf2VDFTldmMZFLCSDfCSYwGIrSUey2BO6/YlG+DmDISh+AHVTdttMoG
+	RqXLIg89+cQf1dgLJT6KUWBYQIW9aAkqpL5Qaz/DEuO9JRXpZ/4zO60WbZzquEWOwHDZMH+naco
+	g4TDYPVkx4XnCtFsARFy+HWfjn+mywahQCxZPilc5Jv5Z+GpRrnPv41FM0czhmpK1wTkZ3qSHy2
+	yEfOh0juE3mzZr9gi/T9fojTWGJymsoaoqGBxEMlspKHPW2LRU/hsBHEKehHsUcxSUAzAn8LtNK
+	Yj0g26lLhihpwIn31+NYzK2DE5Ubb7EKjDTTwjd2BCvCQ7g7UBKber2AxEKHERifIEJ2IKsegE+
+	pZaqYL2Hd1V/Tnd0Hs/N5fk=
+X-Received: by 2002:a05:600c:83c7:b0:4bc:355e:a1e7 with SMTP id 5b1f17b1804b1-4bc36818cebmr112368405e9.4.1797259030832;
+        Mon, 14 Dec 2026 06:37:10 -0800 (PST)
+Received: from buildbot ([2a00:1098:3142:e::8])
+        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bd8977c8d4sm3834695e9.4.2026.12.14.06.37.09
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Mon, 14 Dec 2026 06:37:10 -0800 (PST)
+Date: Mon, 14 Dec 2026 14:37:08 +0000
+From: Dom Cobley <popcornmix@gmail.com>
+To: "Rafael J. Wysocki" <rafael@kernel.org>
+Cc: Abel Vesa <abel.vesa@oss.qualcomm.com>, Pavel Machek <pavel@kernel.org>,
+	Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
+	Danilo Krummrich <dakr@kernel.org>, Johan Hovold <johan@kernel.org>,
+	Bjorn Helgaas <bhelgaas@google.com>, Ulf Hansson <ulfh@kernel.org>,
+	"Rafael J. Wysocki" <rafael.j.wysocki@intel.com>,
+	linux-pm@vger.kernel.org, driver-core@lists.linux.dev,
+	linux-kernel@vger.kernel.org
+Subject: Re: [PATCH 1/2] PM: sleep: Do not mark devices without PM callbacks
+ active on resume
+Message-ID: <ax//FEXqGfWk0NfO@buildbot>
+References: <20261102-b4-pm-sleep-hibernation-fixes-v1-0-51fac96d080d@oss.qualcomm.com>
+ <20261102-b4-pm-sleep-hibernation-fixes-v1-1-51fac96d080d@oss.qualcomm.com>
+ <CAJZ5v0i4ZpQJQ_9kgfdT=h=UQj6L83G4d3_eqtxLGhjidwLr-A@mail.gmail.com>
+ <CAJZ5v0g3zU51Q4sQvmTNH-Jtycu1D5Qm9c6r2t_DCp03ePzV-g@mail.gmail.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -62,69 +105,34 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <CAJZ5v0g3zU51Q4sQvmTNH-Jtycu1D5Qm9c6r2t_DCp03ePzV-g@mail.gmail.com>
 
-When pcie_bus_config is PCIE_BUS_TUNE_OFF, pcie_bus_configure_settings()
-still walks the bus and calls pcie_bus_configure_set() on every device,
-but each callback immediately returns 0 without configuring anything.
+On Fri, Nov 6, 2026 at 9:05 PM Rafael J. Wysocki (Intel)
+<rafael@kernel.org> wrote:
+> So yeah, smart_suspend should not be set for devices with existing
+> runtime PM callbacks even if they have no system-wide PM callbacks.
+>
+> Please try the attached patch (untested).
 
-As TUNE_OFF doesn't touch MPS at all, and pcie_bus_configure_set() is
-only called by pcie_bus_configure_settings(), make it bail out early
-in pcie_bus_configure_settings(), skipping the unnecessary bus walk.
+We hit the same problem on suspend-to-RAM on a Raspberry Pi 5 with the
+pcm512x codec (HiFiBerry DAC+), which has only runtime PM callbacks:
+https://github.com/raspberrypi/linux/issues/7844
 
-As commit 0fda29334ade ("PCI: Configure Root Port MPS after scanning its
-hierarchy") handles DEFAULT mode inside pcie_bus_configure_settings()
-already, remove the check for it too.
+The codec is runtime suspended when the system suspends. On resume
+device_resume_noirq() sets it to RPM_ACTIVE without running
+pcm512x_resume(), the next runtime suspend fails with "unbalanced
+disables for 3v3", runtime_error is left set, and every later open of
+the sound card fails with -EINVAL. direct_complete doesn't help here,
+presumably because the sound card device, a consumer of the codec, has
+system sleep callbacks.
 
-No functional change.
+The same pattern is in a number of other I2C/SPI codecs (wm8804,
+da7213, max9860, cs35l33/34, cs43130, ...), so fixing it in the core
+looks better than patching each driver.
 
-Signed-off-by: Feng Tang <feng.tang@linux.alibaba.com>
-Reviewed-by: Priyank Rathod <rathodpriyank@google.com>
----
-Changelog:
+Your patch fixes it: repeated suspend/resume cycles with the codec
+idle, playing, and just after playing all work, with no warnings.
 
-  since v2:
-  * fix the commit ID of 0fda29334ade, from pci/mps to
-    pci/enumeration (Sashiko)  
-
-  since v1:
-  * fix format issue in commit log (Priyank Rothod)
-  * add Reviewed-by tag from Priyank
-  * rebase against pci/enumeration branch
-
-  v2: https://lore.kernel.org/lkml/20261212040754.54389-1-feng.tang@linux.alibaba.com/
-  v1: https://lore.kernel.org/lkml/20261210053419.85778-1-feng.tang@linux.alibaba.com/
-
- drivers/pci/probe.c | 7 +++----
- 1 file changed, 3 insertions(+), 4 deletions(-)
-
-diff --git a/drivers/pci/probe.c b/drivers/pci/probe.c
-index 9c55a0ed904d..02e7880e2f20 100644
---- a/drivers/pci/probe.c
-+++ b/drivers/pci/probe.c
-@@ -3116,10 +3116,6 @@ static int pcie_bus_configure_set(struct pci_dev *dev, void *data)
- 	if (!pci_is_pcie(dev))
- 		return 0;
- 
--	if (pcie_bus_config == PCIE_BUS_TUNE_OFF ||
--	    pcie_bus_config == PCIE_BUS_DEFAULT)
--		return 0;
--
- 	mps = 128 << *(u8 *)data;
- 	orig_mps = pcie_get_mps(dev);
- 
-@@ -3262,6 +3258,9 @@ void pcie_bus_configure_settings(struct pci_bus *bus)
- 		return;
- 	}
- 
-+	if (pcie_bus_config == PCIE_BUS_TUNE_OFF)
-+		return;
-+
- 	/*
- 	 * FIXME - Peer to peer DMA is possible, though the endpoint would need
- 	 * to be aware of the MPS of the destination.  To work around this,
-
-base-commit: e5574b95c6b28914064450e95aff7922ca7920d4
--- 
-2.39.5 (Apple Git-154)
-
+Tested-by: Dom Cobley <popcornmix@gmail.com>
