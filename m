@@ -1,47 +1,102 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=195.135.223.130
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
 	t=1797235791;
-	b=RXMeeD+G7IthtdLV6gvGpDFF5CY5vecyxWuqftcaP/2XeTzLOPeCmjLy628dzZ1jVdZ4
-	 RofZJyPHn2ar0USUVa5pq9bSMNWiVK7/XourE3tfNs2D5SsV1HhzLxx4eOW4EtZbSLxHA
-	 PaGGGpxFeDZOKTOCGwjkCdD075mfxe2pkAjRiVCxKXLYUF99kk5RlHiC0GYfKujMrftb2
-	 NFqzsKRzMY4ETDUwK/Lpk+5xRf90GArEUhT7csANCfJbdZ1zAQsYK6t0iF5S8o0bj01cn
-	 FaIOIRbdLp14KQZ2RD8RHthpwEy+qjLLhXE2G0TGXaLAykm6JzQbpepDYfMqSlsFEpA==
+	b=jbdyIrsjHxHDKPIgiHpV02fQ1Qq+WOMaJmrbiheuzowjVQWgrQ2lQJLJIY+UMbRf5zJb
+	 F6KpW7xUrQC8govD5XYEjJuw2Wr3dsOKWx1/57wH361f4BmWjk6debVHST7bNVJ616HN0
+	 yMF9HOP+rZFIIsSeDzHvaDUkhM11FTD6OiDzuDiNxhAhAPr7d6+WTb9ZO9HuOknZmZ8aQ
+	 45ej39zDAm7hqmCiWJToRSnOcuKaldq9plSfpx723R424RyhMbXeV+7R2u4wUQUhxrOjj
+	 9TfmTXMy76aHK47hH1iym5e3X/copOzRqgr/+IIl0mz7ow7o2k61pSvuu0pJ5G4ZPtg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
 	a=rsa-sha256; c=relaxed/relaxed; t=1797235791;
-	h=Received:DKIM-Signature:Message-ID:Date:MIME-Version:User-Agent:
-	 Subject:To:Cc:References:From:Content-Language:Autocrypt:In-Reply-To:
-	 Content-Type:Content-Transfer-Encoding;
-	bh=2YnrT3xV9MF+hM53ydjLwasWj6Q5L1PaeHff0kGqm4w=;
-	b=ese0DNtBiY5cGumB3lZYTiq3vQyhhqWZBhMqTnhhT2ye30ZMWJlW343A/sjdRSRDr8A7
-	 7LRHoov0/6DRcoRebzExAAjLwHuBhgGOXy5iq4gsA8E395ouk5vS9/QM4XowG3xaYfM1p
-	 oeZQAFknYsb+drr1cezZO1rruAH1e3bph9nC0nPQBOETORrFjx+Wk1WPIkm2rzqK1NKt2
-	 Zyll9HwfCsc6OAN+oIrtMrEpEwW1i6S/8aZJJP2sRM5poOvaTvONoHdZXg5+v3kxbK7/+
-	 S/MgfxW+dA7UFfLwRh0Tpomus5UWq6ZIzSUqXTVfdFcRAecho2y6HoN2GKMusMSySmw==
+	h=DMARC-Filter:Received:DKIM-Signature:DKIM-Signature:DKIM-Signature:
+	 DKIM-Signature:Received:Received:Message-ID:Date:MIME-Version:
+	 User-Agent:Subject:To:Cc:References:Content-Language:From:In-Reply-To:
+	 Content-Type:Content-Transfer-Encoding:X-Spam-Flag:X-Spam-Score:
+	 X-Spamd-Result:X-Spam-Level;
+	bh=bzBtJIWGCfk3u36vVN1QX496l5unTSI/YJJcOzpLOUM=;
+	b=4+l7JnZP7ITQA8bLr3scDzoMPIyla9wkaEUYuRdemHyNKKGwS/LhDrycvSYsDRqhGTOz
+	 QOK8mBw/BWuIpGc5jLPGLm0o/BPrvOUB4leM01Va7Ci2NXaZsZjmrB4qT6OXpw6Ur/MnB
+	 NOUMabuv0DLvozGEwULnK2Mv1ZRfgpMAVB34Pr3bkGc9EgYNGODre1lrcf6oU/6rWKHIa
+	 1GPSKNQQs2py/he41S3SFHflDN2rvKtyf0XFbf3gbRj0JD8KaCDsQwyc1dZMQ34GrRMRC
+	 10fHtp3HtbXk837R2o63hPU4otv8r5N0YhZm8GOwoZxDNvgAVtU/e1f9B79WQmIZsvQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=f4r5Td5l;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=suse.de;
+	spf=pass smtp.mailfrom=suse.de;
+	dkim=pass header.d=suse.de header.i=@suse.de header.a=rsa-sha256 header.s=susede2_rsa header.b=o9uL00rV;
+	dkim=pass header.d=suse.de header.i=@suse.de header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=w5qRQvMs;
+	dkim=pass header.d=suse.de header.i=@suse.de header.a=rsa-sha256 header.s=susede2_rsa header.b=ApCws4J2;
+	dkim=neutral header.d=suse.de header.i=@suse.de header.a=ed25519-sha256 header.s=susede2_ed25519 header.b="r/dNLAR6";
+	arc=none smtp.remote-ip=195.135.223.130
+Received: from smtp-out1.suse.de (smtp-out1.suse.de [195.135.223.130])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 96192606A329;
-	Mon, 14 Dec 2026 08:09:51 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 33FC5606A31D;
+	Mon, 14 Dec 2026 08:09:50 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 33FC5606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=suse.de
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=suse.de
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=f4r5Td5l
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id D8F2A1F00936;
-	Mon, 14 Dec 2026 08:09:46 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797235791;
-	bh=2YnrT3xV9MF+hM53ydjLwasWj6Q5L1PaeHff0kGqm4w=;
-	h=Date:Subject:To:Cc:References:From:In-Reply-To;
-	b=f4r5Td5lFMRNSb+j7dSSvnzXHQu0WJ1NucIJVJHPKHLXeQEiMd1TAc/zYRUHIEt1r
-	 tn+UueSFtQum5yMPw9MSMl382IxXe3T2DCOCSg79szJZAFbW/f6RuG9nwZ2jSp4sbM
-	 n+P0ZETgZ3OD5lyAQ9JOny3zq/OXqr5IpOt6TWsxtAPAIo7eIW90d89EQkcQNm694B
-	 se1eYbz+t1buHxzNwtHgzAzJ2er2xh8qE+mZdcCTCBLgnEneM6QVKBJUuPjsDMOAD/
-	 D1Cs6lXqgRNDJfSegt7OSJMAX1NbPjPMQiFbs/Gj1nrCCUJREnPD1dxpaWH0R7mQwe
-	 5qOKMej7wFpJw==
-Message-ID: <c742ec86-f7d9-4e5d-8131-e30034332af9@kernel.org>
-Date: Mon, 14 Dec 2026 09:09:44 +0100
+	dkim=pass (1024-bit key) header.d=suse.de header.i=@suse.de header.a=rsa-sha256 header.s=susede2_rsa header.b=o9uL00rV;
+	dkim=pass header.d=suse.de header.i=@suse.de header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=w5qRQvMs;
+	dkim=pass (1024-bit key) header.d=suse.de header.i=@suse.de header.a=rsa-sha256 header.s=susede2_rsa header.b=ApCws4J2;
+	dkim=neutral header.d=suse.de header.i=@suse.de header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=r/dNLAR6
+Received: from imap1.dmz-prg2.suse.org (unknown [10.150.64.97])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature RSA-PSS (4096 bits) server-digest SHA256)
+	(No client certificate requested)
+	by smtp-out1.suse.de (Postfix) with ESMTPS id 5F98E221C0;
+	Mon, 14 Dec 2026 08:09:37 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=suse.de; s=susede2_rsa;
+	t=1797235778; h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
+	 mime-version:mime-version:content-type:content-type:
+	 content-transfer-encoding:content-transfer-encoding:
+	 in-reply-to:in-reply-to:references:references;
+	bh=bzBtJIWGCfk3u36vVN1QX496l5unTSI/YJJcOzpLOUM=;
+	b=o9uL00rV6lDYDz/GcJNhsRb9mOisJ10V13ouCmcJyUYu3rSRvdcQoLMk2uKMO55CKcWBeq
+	2thE55bNzrQRb8CuK0joE9bsu/rqyz4QUUFjOHnGoXqzkm6JJxZyQ+xka0oOBVrZGmajwm
+	JxkEIRzBJNACRk9lWVw/R8p74nXVRhQ=
+DKIM-Signature: v=1; a=ed25519-sha256; c=relaxed/relaxed; d=suse.de;
+	s=susede2_ed25519; t=1797235778;
+	h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
+	 mime-version:mime-version:content-type:content-type:
+	 content-transfer-encoding:content-transfer-encoding:
+	 in-reply-to:in-reply-to:references:references;
+	bh=bzBtJIWGCfk3u36vVN1QX496l5unTSI/YJJcOzpLOUM=;
+	b=w5qRQvMsB4OWAgXqTdCOncElnsipEckjkR6Lf6ztc5PVhXlPWy2ghMvRmIXMyJoCeki+qF
+	9Y/MhW+g1dnKMXBw==
+Authentication-Results: smtp-out1.suse.de;
+	none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=suse.de; s=susede2_rsa;
+	t=1797235777; h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
+	 mime-version:mime-version:content-type:content-type:
+	 content-transfer-encoding:content-transfer-encoding:
+	 in-reply-to:in-reply-to:references:references;
+	bh=bzBtJIWGCfk3u36vVN1QX496l5unTSI/YJJcOzpLOUM=;
+	b=ApCws4J2M1iVG831L6IwRLTCePO//jFMVimY5s867vi3/ZfWOfdaIvWlnHOXrgWuq4oug8
+	D0QVnuiG6uto7D9n52I2ftDnzGKCIGYVc/5cGboh1vWn2ZL8c8lI+mfobZuQCsUI21eHFK
+	U6q7ORnqsCCGFIm2MsEpIH+ix9nLEhM=
+DKIM-Signature: v=1; a=ed25519-sha256; c=relaxed/relaxed; d=suse.de;
+	s=susede2_ed25519; t=1797235777;
+	h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
+	 mime-version:mime-version:content-type:content-type:
+	 content-transfer-encoding:content-transfer-encoding:
+	 in-reply-to:in-reply-to:references:references;
+	bh=bzBtJIWGCfk3u36vVN1QX496l5unTSI/YJJcOzpLOUM=;
+	b=r/dNLAR63QawKDM6QIAZpolw3COe/rHym3wqwMRMLKuwuG91ilFKlDK5Z7Ef8pNj4FUgYG
+	l9s65AJRmdZYu1AQ==
+Received: from imap1.dmz-prg2.suse.org (localhost [127.0.0.1])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature RSA-PSS (4096 bits) server-digest SHA256)
+	(No client certificate requested)
+	by imap1.dmz-prg2.suse.org (Postfix) with ESMTPS id 874421344F;
+	Mon, 14 Dec 2026 08:09:36 +0000 (UTC)
+Received: from dovecot-director2.suse.de ([2a07:de40:b281:106:10:150:64:167])
+	by imap1.dmz-prg2.suse.org with ESMTPSA
+	id +G0FF0CkH2sECAAAD6G6ig
+	(envelope-from <hare@suse.de>); Mon, 14 Dec 2026 08:09:36 +0000
+Message-ID: <c5f5850d-00f4-4c78-9c8d-645e74a81527@suse.de>
+Date: Mon, 14 Dec 2026 09:09:36 +0100
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -52,76 +107,122 @@ List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH 0/4] iommu/mediatek: Add MT6983
-To: venkat.yadlapati@yahoo.com, Yong Wu <yong.wu@mediatek.com>,
- Rob Herring <robh@kernel.org>, Conor Dooley <conor+dt@kernel.org>,
- Matthias Brugger <matthias.bgg@gmail.com>,
- AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>,
- "Joerg Roedel (AMD)" <joro@8bytes.org>, Will Deacon <will@kernel.org>,
- Robin Murphy <robin.murphy@arm.com>, Krzysztof Kozlowski <krzk+dt@kernel.org>
-Cc: linux-mediatek@lists.infradead.org, linux-kernel@vger.kernel.org,
- devicetree@vger.kernel.org, linux-arm-kernel@lists.infradead.org,
- iommu@lists.linux.dev, phone-devel@vger.kernel.org
-References: <20261213-aries-iommu-v1-0-707362ad3b10@yahoo.com>
-From: Krzysztof Kozlowski <krzk@kernel.org>
+Subject: Re: [PATCH v8 08/15] nvme: parse dhchap keys during option parsing
+To: Martin Belanger <martin.nvme.dev@gmail.com>,
+ Hannes Reinecke <hare@kernel.org>, Keith Busch <kbusch@kernel.org>,
+ Jens Axboe <axboe@kernel.dk>, Christoph Hellwig <hch@lst.de>,
+ Sagi Grimberg <sagi@grimberg.me>, Chaitanya Kulkarni <kch@nvidia.com>,
+ Eric Biggers <ebiggers@kernel.org>, David Howells <dhowells@redhat.com>,
+ Jarkko Sakkinen <jarkko@kernel.org>, Jonathan Corbet <corbet@lwn.net>,
+ Shuah Khan <skhan@linuxfoundation.org>, Randy Dunlap
+ <rdunlap@infradead.org>, Kees Cook <kees@kernel.org>,
+ "Gustavo A. R. Silva" <gustavoars@kernel.org>
+Cc: linux-nvme@lists.infradead.org, linux-kernel@vger.kernel.org,
+ keyrings@vger.kernel.org, linux-doc@vger.kernel.org,
+ linux-hardening@vger.kernel.org
+References: <20261208-dhchap-keyring-v4-v8-0-78b559207d47@kernel.org>
+ <20261208-dhchap-keyring-v4-v8-8-78b559207d47@kernel.org>
+ <49dfb23a-4f22-464b-84e3-849755d4171d@gmail.com>
 Content-Language: en-US
-Autocrypt: addr=krzk@kernel.org; keydata=
- xsFNBFVDQq4BEAC6KeLOfFsAvFMBsrCrJ2bCalhPv5+KQF2PS2+iwZI8BpRZoV+Bd5kWvN79
- cFgcqTTuNHjAvxtUG8pQgGTHAObYs6xeYJtjUH0ZX6ndJ33FJYf5V3yXqqjcZ30FgHzJCFUu
- JMp7PSyMPzpUXfU12yfcRYVEMQrmplNZssmYhiTeVicuOOypWugZKVLGNm0IweVCaZ/DJDIH
- gNbpvVwjcKYrx85m9cBVEBUGaQP6AT7qlVCkrf50v8bofSIyVa2xmubbAwwFA1oxoOusjPIE
- J3iadrwpFvsZjF5uHAKS+7wHLoW9hVzOnLbX6ajk5Hf8Pb1m+VH/E8bPBNNYKkfTtypTDUCj
- NYcd27tjnXfG+SDs/EXNUAIRefCyvaRG7oRYF3Ec+2RgQDRnmmjCjoQNbFrJvJkFHlPeHaeS
- BosGY+XWKydnmsfY7SSnjAzLUGAFhLd/XDVpb1Een2XucPpKvt9ORF+48gy12FA5GduRLhQU
- vK4tU7ojoem/G23PcowM1CwPurC8sAVsQb9KmwTGh7rVz3ks3w/zfGBy3+WmLg++C2Wct6nM
- Pd8/6CBVjEWqD06/RjI2AnjIq5fSEH/BIfXXfC68nMp9BZoy3So4ZsbOlBmtAPvMYX6U8VwD
- TNeBxJu5Ex0Izf1NV9CzC3nNaFUYOY8KfN01X5SExAoVTr09ewARAQABzSVLcnp5c3p0b2Yg
- S296bG93c2tpIDxrcnprQGtlcm5lbC5vcmc+wsGPBBMBCgA5AhsDBgsJCAcDAgYVCAIJCgsE
- FgIDAQIeAQIXgBYhBJvQfg4MUfjVlne3VBuTQ307QWKbBQJp2mE8AAoJEBuTQ307QWKbeaIP
- /ihHTkTW4KsN/DQ945JJbyu5tI0J80Wue7QyyLPglyKfhgb5cLLNPpOC8cCIJsc7+W3i2P38
- s2c1cOH6CYGE7E9ur3Vfme8NW2S2I/Z8VC7bZnzyS23wT17LrsdS/qCpx4o8U+pt/xdXDKph
- EGRYrIEmMpUWvyYzyYKGIe25FtaayIIKpq8eZYyFcp2f/sG5IkOW5uZzHPMPdcm87jU7fyuQ
- rAU2vx9r+ulUfQ/q9Z2roC/ode3l7t2pN7BCBCsUDp6JCrUyZrtT1e7EbA0ZRP3aOBNk2P2E
- DQOgJGjGdO5Yx2Y9LFtltu6JbsBJHi1syGRX3AtQYOMc4Y1WGoeZJmMlvKj2ZqqXNkcWi2DS
- IQEWB0uW6CqFsBBIMGDa+6OzdaVO/uAVXWDWml02Men3CILdI1MbVjoh8ECqYUY7OQ+JJvNN
- vnliuq5WM3Ghd3jg/LZZrxXjdIginRHFQCjIJYLKpLZWm1/iDFedcfzqRNYmTtqscdCNHW41
- oT3Z7BmO9xwdjuwBS6nmS6JJwkbf5Ot2QR4pB/DRU7ZwjT1qHe+9r9gF32wXVQatHNGK/VVu
- sfwOnkdxCWkp/qb2gdQRmZh+SedStWshigH6sNfuHBloF/q+hjMRc8b2m326OZdrbSHwY1Sz
- vti8Hn7n8NjdHO9LKB7BIdjkA9DA5WsqOuVCzsFNBFVDXDQBEADNkrQYSREUL4D3Gws46JEo
- Z9HEQOKtkrwjrzlw/tCmqVzERRPvz2Xg8n7+HRCrgqnodIYoUh5WsU84N03KlLueMNsWLJBv
- BaubYN4JuJIdRr4dS4oyF1/fQAQPHh8Thpiz0SAZFx6iWKB7Qrz3OrGCjTPcW6eiOMheesVS
- 5hxietSmlin+SilmIAPZHx7n242u6kdHOh+/SyLImKn/dh9RzatVpUKbv34eP1wAGldWsRxb
- f3WP9pFNObSzI/Bo3kA89Xx2rO2roC+Gq4LeHvo7ptzcLcrqaHUAcZ3CgFG88CnA6z6lBZn0
- WyewEcPOPdcUB2Q7D/NiUY+HDiV99rAYPJztjeTrBSTnHeSBPb+qn5ZZGQwIdUW9YegxWKvX
- XHTwB5eMzo/RB6vffwqcnHDoe0q7VgzRRZJwpi6aMIXLfeWZ5Wrwaw2zldFuO4Dt91pFzBSO
- IpeMtfgb/Pfe/a1WJ/GgaIRIBE+NUqckM+3zJHGmVPqJP/h2Iwv6nw8U+7Yyl6gUBLHFTg2h
- YnLFJI4Xjg+AX1hHFVKmvl3VBHIsBv0oDcsQWXqY+NaFahT0lRPjYtrTa1v3tem/JoFzZ4B0
- p27K+qQCF2R96hVvuEyjzBmdq2esyE6zIqftdo4MOJho8uctOiWbwNNq2U9pPWmu4vXVFBYI
- GmpyNPYzRm0QPwARAQABwsF2BBgBCgAgAhsMFiEEm9B+DgxR+NWWd7dUG5NDfTtBYpsFAmna
- YUkACgkQG5NDfTtBYptX+BAApg32CkxwNucNEi8WfWA8oKkW0y8YDuY6ORMo9FWNGiT/OTy0
- vyJrLocrpn86zwfjVp+eCrssPYh8eqJfnWqmYv6ACQtHPYzPZQ3mSo8H97Z01oUxITzCxpXm
- ZkLgPIqtDPcC2E3dPM/fVxcyowM8XsaMA9wcsaUYrta8toOq2b9tKcjleKMfMrm0gQ9u7wUc
- QbLkwj6TCLOwucb07GXzLTNF9PZmaDUpKAZjMjmrW+le+SFvQbhamx0rxLWPR0NWntXpbCn+
- +ACch03p/JyTBVktxFsFyCt7pTPE1kEaeuXBTe/a2D9iQvRxRW19LvuO2e59/u1wYUiH/orz
- wbIC2S4dBsPAPihL3ztOU1yE86GPyQtSE0kU+/7snnLt4QGi6PChf3t5gnNjAzjUUovO8rgI
- c+5yN5heq5loYHgK6OQ9OlHzsPHO9e9MOQcKlFycs1pyijFGzDwdNUm/SchK8iWT2QApTx4A
- K9bCVaboTA2T77QYkRcRJYSsO1alGX0ome/hMLD1daXlkrNUp1HWa3K4iytLRXjCSIorWiGs
- n+q3krnpXu3TFkA8qtOFZMdnIiFuiq1yLT8hptsV5xh1TA2nsVvSYiaCr3q4s4BKjS/KrLDb
- qoxzw8ISjdUp4pA85vb6YLCmb39NgidD+7PmAr65lBNveIFynTgsja1rRQ4=
-In-Reply-To: <20261213-aries-iommu-v1-0-707362ad3b10@yahoo.com>
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 7bit
+From: Hannes Reinecke <hare@suse.de>
+In-Reply-To: <49dfb23a-4f22-464b-84e3-849755d4171d@gmail.com>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 8bit
+X-Spam-Flag: NO
+X-Spam-Score: -11.79
+X-Spamd-Result: default: False [-11.79 / 50.00];
+	SUSE_INTERNAL_BYPASS(-9.00)[];
+	BAYES_HAM(-3.00)[100.00%];
+	SUSPICIOUS_RECIPS(1.50)[];
+	NEURAL_HAM_LONG(-1.00)[-1.000];
+	NEURAL_HAM_SHORT(-0.20)[-1.000];
+	MIME_GOOD(-0.10)[text/plain];
+	XM_UA_NO_VERSION(0.01)[];
+	RCVD_VIA_SMTP_AUTH(0.00)[];
+	ARC_NA(0.00)[];
+	MIME_TRACE(0.00)[0:+];
+	TAGGED_RCPT(0.00)[];
+	RCPT_COUNT_TWELVE(0.00)[20];
+	FREEMAIL_TO(0.00)[gmail.com,kernel.org,kernel.dk,lst.de,grimberg.me,nvidia.com,redhat.com,lwn.net,linuxfoundation.org,infradead.org];
+	FREEMAIL_ENVRCPT(0.00)[gmail.com];
+	TO_DN_SOME(0.00)[];
+	FROM_EQ_ENVFROM(0.00)[];
+	FROM_HAS_DN(0.00)[];
+	MID_RHS_MATCH_FROM(0.00)[];
+	RCVD_TLS_ALL(0.00)[];
+	RCVD_COUNT_TWO(0.00)[2];
+	TO_MATCH_ENVRCPT_ALL(0.00)[];
+	DKIM_SIGNED(0.00)[suse.de:s=susede2_rsa,suse.de:s=susede2_ed25519];
+	DBL_BLOCKED_OPENRESOLVER(0.00)[imap1.dmz-prg2.suse.org:helo,suse.de:email]
+X-Spam-Level: 
 
-On 13/12/2026 09:34, Venkat Yadlapati via B4 Relay wrote:
-> Add the SMI and the multimedia IOMMU of the MediaTek MT6983 (Dimensity
-> 9000).
+On 12/10/26 4:39 PM, Martin Belanger wrote:
 > 
-> I used an LLM-based coding assistant to help write and split these
-> patches. I reviewed every change and tested them on the OnePlus Pad.
 > 
-> Signed-off-by: Venkat Yadlapati <venkat.yadlapati@yahoo.com>
+> On 12/8/26 07:21, Hannes Reinecke wrote:
+>> --- a/Documentation/ABI/stable/sysfs-nvme
+>> +++ b/Documentation/ABI/stable/sysfs-nvme
+>> @@ -166,7 +166,9 @@ Description:
+>>   What:                /sys/class/nvme/nvmeX/dhchap_secret
+>> +What:                /sys/class/nvme/nvmeX/dhchap_key
+>>   What:                /sys/class/nvme/nvmeX/dhchap_ctrl_secret
+>> +What:                /sys/class/nvme/nvmeX/dhchap_ctrl_key
+>>   Date:                June 2022
+>>   KernelVersion:       6.0
+> 
+> Hannes,
+> 
+> I would like to come back to the names of dhchap_key and
+> dhchap_ctrl_key.
+> 
+> They are new ABI, and the file is Documentation/ABI/stable. After the
+> merge, the names cannot change any more. Before the merge, a rename
+> costs nothing.
+> 
+> I see two reasons to use kxchap_key and kxchap_ctrl_key:
+> 
+> - Base 2.4 renamed DH-HMAC-CHAP to KX-HMAC-CHAP. New attributes should
+>    use the current name.
+> - nvmet configfs already has dhchap_key and dhchap_ctrl_key, and there
+>    they hold the secret itself. In host sysfs, the same names would
+>    hold the key serial. The same name with two meanings will confuse
+>    users.
+> 
+> The existing dhchap_secret and dhchap_ctrl_secret attributes keep
+> their names, of course.
+> 
+I've already updated the patches to use the 'kxchep_key' and
+'kxchap_ctrl_key'. These attributes act purely on key serial
+numbers, ie they print out the key serial number and a key
+serial number can be written to them.
+'kxchap_key' and 'dhchap_secrat' are exclusive; the latter
+is the default/compat 'raw key'; when set updates to 'kxchap_key'
+will be errored out, and when 'kxchap_key' is set writes to
+'dhchap_secret' are errored out.
 
-Any reason why two subsystems are clamped together into one patchset?
+That also means that I'll be adding new 'connect' arguments
+'kxchap_key' and 'kxchap_ctrl_key', so nvme-cli will need to
+be updated.
 
-Best regards,
-Krzysztof
+The current plan is also to leave the translation from key
+serial to key description over to nvme-cli / nvme-keysd.
+I can add a compat mode to display the key description
+in dhchap_key if needed, though.
+
+> Also, the new attributes are added to the existing dhchap_secret
+> entry. That entry has "Date: June 2022" and "KernelVersion: 6.0", so
+> the documentation says that the new attributes exist since 6.0. A
+> separate entry for the new attributes would give them the correct
+> date and kernel version.
+> 
+Yes, sashiko already complained. Will be fixed with the next
+round.
+
+Cheers,
+
+Hannes
+-- 
+Dr. Hannes Reinecke                  Kernel Storage Architect
+hare@suse.de                                +49 911 74053 688
+SUSE Software Solutions GmbH, Frankenstr. 146, 90461 Nürnberg
+HRB 36809 (AG Nürnberg), GF: I. Totev, A. McDonald, W. Knoblich
