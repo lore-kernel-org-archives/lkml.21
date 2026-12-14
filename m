@@ -1,77 +1,79 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.198.163.6
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797217077;
-	b=UJ/DdfLht+ECV7dAwOuRHBt5ORyxCuz5Th8y7gyuZUVIpvpxzcB5FZwg+/QLklLAuMgM
-	 hIxnEaRiKTvCErPovCgnHXLnpokjrlavf95upnU5w8vvloBSgtDiRK69+bBvFFlexTxHU
-	 lAhx5bUX4bPNfumakJfrz2AaM3O1ahB355YPaEPJOmxjbu+Sns71XZUpwRdPziK/ewSp+
-	 1nLvZWb7RWmYfmjXSzHg/4ZfOsVlWbv6dAL3xxb9Fr+VG8oBMG2nkDF+EppuWmvTLFq4P
-	 kH9gmukfi+ICfONgyaJcJ8Re6+euXWfWootwO2xmcnR13GE4n1bIZ9vxtDohtQtRBpA==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797217077;
-	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
-	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
-	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Received:Date:From:To:
-	 Cc:Subject:Message-ID:User-Agent;
-	bh=BDtoIY1bhyhrxnNl7X9qsSK9cWcDFis6yiN4nhbhvEw=;
-	b=s1DCS2+OpSfIiYR6h+hjKM/zvsvkWN81uOPhcPt4DwymtbgehSn+TomWZb1HuZv8X+BF
-	 ZN4wIeMtQDjLkncxq9h1H069R1xD7qiUyHvv9qhnY5RNDXuDvbzKcHFA6T7Y3tIlOa2M4
-	 HzY04ZmniuHNXS3rvNL1vAF3tnig44iNC4ec349azwQzA3191jIepMcSviZfL0hLzY53D
-	 iibiEm+oo6RDgf3X8m9jHlNg/0pSulUpJ9zEq3LsIktmXlo5dzi75z+5lFGDd2uIEyaoK
-	 pocAlMxjSr4X/62yiVoCKKUrV46VurNrDPdO7ePylpbngZs7XOrUfHyH2JZfMprEnzg==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=intel.com;
-	spf=pass smtp.mailfrom=intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b="XM9ORjS/";
-	arc=none smtp.remote-ip=192.198.163.6
-Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.6])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1797217170;
+	b=vA7sYIo4fg0Y+3nCfom6Cipm9OSvZY/kww+V6BztORlTy+mkFAGr9At0J3MHc8BjEJkr
+	 MYEy2oOgbNIVm53OPIaDpiuQdL3HA6NNa8hf53AYwubLACzsdZEgwE0JJ0aotpvXcqyzP
+	 1FfdfnSGyKzw3qk+3/tC8MmLXmlIZ98s2WkvrGeeT6P915PWaTfnVI81hy1FHQCfD1zWe
+	 02nImiP3Fe59y9B4LSouJzUthoMfG250s2ySmud8SNOdrVpfDAf5s2NI9JkV57+YpXU27
+	 OmZkX7OiLLZUbnGCWrbtMwWxUe7Dy7xg2R/RDZrYIzNpjiAl9Iox44EM6LZUiUFuHnw==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797217170;
+	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
+	 Content-Type:Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=pRCSAEbD33a0cuSjUQCKAjtEG9cLN/C9xMcGw4L9HBw=;
+	b=4PWMf89u4GyNjm5nfvzVIjSq3eIseL4uzEM9Mubwd5oHqu1FPF6rLRauuQL3K8peSljC
+	 l1Zd+o6kB65O0an2WRYHLeHm2RfabrKf5nIdVfJRLSch6s8pU7QzjYSBCFC3E4Yt8drQw
+	 RjQg+XciK9pX+c7oBMts3gZDoz8pgQAlSXIYDbnvJWXo74DkSY6UjKYaqw/fE122CRA1e
+	 n56KrRVt+Uxoq7cN0FXmooh19cjPUh2t1HLDTeFEA7mYNcuFPML6UskpTev5DPXPT2ait
+	 MQAitIBiQKRMkQLYUIQwMnP2NpiPVvvMGW1YUI2ygeBRsQPYbSeFcdi5YM2mniiGIKg==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=h+2przTe;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 264C7606A327
-	for <linux-kernel@vger.kernel.org>; Mon, 14 Dec 2026 02:57:55 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 264C7606A327
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DBE50606A31D
+	for <linux-kernel@vger.kernel.org>; Mon, 14 Dec 2026 02:59:30 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=XM9ORjS/
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple;
-  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1797217076; x=1828753076;
-  h=date:from:to:cc:subject:message-id;
-  bh=gsCZwKsCINWyszrvY2tHFmM4urDGDLgbx5ApuijhNbo=;
-  b=XM9ORjS/gSHwBsXZrpyNFC+Uw/1x4zVtgxCGH50UWrmvXK0UuCd5Qodz
-   Jpf4bh41029joPXOlO2+/gGcblPdIsEX6naJFOgnshTjaAqLtHPpwXY3C
-   oKxClG3JxB8mEtQq6AIDiSAkpzHAWWaA3nM3AsCMZxKLMmnHawVIzTQot
-   PnF5on1TA8fbCXBVSugWZyOJWmVzoz3xYdVixH4c0tS5qpIk1yauixnkk
-   0uS84XDNk1/VqXcnXz3Zpg+27rKvM7gSyw3GSpJuY9HCImaB18SO7rDrI
-   dhmExRleTJAw00P7fDUAqw+2ApNDjL3Cq/tFL+CzU+IOIJJ3f1WOcncPb
-   Q==;
-X-CSE-ConnectionGUID: aAXTgrDFR5WqPAhzEklwww==
-X-CSE-MsgGUID: 8YsqAwlfRJS9Fj0a0O/MKg==
-X-IronPort-AV: E=McAfee;i="6800,10657,11995"; a="122396"
-X-IronPort-AV: E=Sophos;i="6.29,98,1794902400"; 
-   d="scan'208";a="122396"
-Received: from fmviesa008.fm.intel.com ([10.60.135.148])
-  by fmvoesa116.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 13 Dec 2026 18:57:55 -0800
-X-CSE-ConnectionGUID: mtylj1vgRrGuqyzyVKQhiQ==
-X-CSE-MsgGUID: T5oExodURcqJmmEkjsg99g==
-X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="6.29,98,1794902400"; 
-   d="scan'208";a="16418303"
-Received: from igk-lkp-server01.igk.intel.com (HELO 3f013592f993) ([10.211.93.152])
-  by fmviesa008.fm.intel.com with ESMTP; 13 Dec 2026 18:57:53 -0800
-Received: from kbuild by 3f013592f993 with local (Exim 4.98.2)
-	(envelope-from <lkp@intel.com>)
-	id 1xcwG6-000000002lv-3Gtv;
-	Mon, 14 Dec 2026 02:57:50 +0000
-Date: Mon, 14 Dec 2026 03:57:18 +0100
-From: kernel test robot <lkp@intel.com>
-To: Magnus Lindholm <linmag7@gmail.com>
-Cc: oe-kbuild-all@lists.linux.dev, linux-kernel@vger.kernel.org,
- Ivan Kokshaysky <ink@unseen.parts>
-Subject: arch/alpha/include/asm/pgtable.h:278:21: sparse: sparse:
- cast to non-scalar
-Message-ID: <20261214035051.wAqWXmcc-lkp@intel.com>
-User-Agent: s-nail v14.9.25
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=h+2przTe
+Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
+ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
+	t=1797217170;
+	b=FYmMKBzT9R1vg5FNNNgfLc+8/mebaW88X1yuOqMGo3qSYsVq6wx3If9HYVXdQAsFUhN6
+	 av8wkN4muBgrCznhhrIaLiAczonOnJj6/ZjST4b3evkGDcOLHkHOkbv7tudCGHTHyahiC
+	 1pmkGTPDNtzr5vr/KM+1WeosuH9lY7ayn+WH/EPkXxWWL5psDr9Onle7VbxcCQzB01Lwl
+	 JukVUWwZ0uFT8EkB6XyI/S/KS6+9r3sqRxItJZeyq1eps0WcGomn5Qp6aDLMx4+DmtxJO
+	 rgofL5HI44KgAwNmYTLMMffDqiQpWuj7YatMIL+4K2DFi97NSttG/FDoYBwX04bkeYQ==
+ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
+	c=relaxed/relaxed; t=1797217170;
+	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
+	 Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=pRCSAEbD33a0cuSjUQCKAjtEG9cLN/C9xMcGw4L9HBw=;
+	b=Gf64ayEmgsjRNcTcOdkcqEohE0LdNeDjFgu1eUI4SxUXWlgZ76Hnvj6PPgi3ezGtZYhT
+	 1onNgmC5nagpSeJWkgjnxB3M5n55QaptfUc2ZVaKLWqWq82wg6ElLtwzNrxyjmXqUol4x
+	 HMkWwH0K/yCxQxS9h+12GJuX+86uUNJFmOM1KoMJFDF07qrKESjwAA0VQcS3Nx7Y0OqIO
+	 QkLaMn626N7xWzZqXbCz6qeLARRPU4M5NCuG+jURhVWyWUxPD91fzPzqj2+G1pFc/vFdj
+	 G9sCWq59Cpt6JDr7fIGb44TEXZxh9oDP6E1N1rd66J8zzgiy8/0tKx6ck9conbNXGyw==
+ARC-Authentication-Results: i=1; smtp.kernel.org; 
+	arc=none smtp.remote-ip=100.80.115.77
+Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	(No client certificate requested)
+	by smtp.kernel.org (Postfix) with ESMTPS id 9EF611F01563;
+	Mon, 14 Dec 2026 02:59:29 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797217170;
+	bh=pRCSAEbD33a0cuSjUQCKAjtEG9cLN/C9xMcGw4L9HBw=;
+	h=From:Date:Subject:To:Cc:Reply-To;
+	b=h+2przTeZoNhZcHlC6aDuEG5z/jZ12elb33rzd4qKeDm9MiFuoE8TrHDWi8hrmU2A
+	 LUOzsIRlocTdDynmwpU0C1hu1GrPnuJ1639ELxNyPbjCi5qYda4o4Jxpj+LOvQMUji
+	 oIKEygrdEs9eKv5unoqwM02ZTp15RfjgH23/HOS3+qsiiy9oVZ2aRJxPKmPKSHeW/T
+	 LR8pNu5A19ttZiunbEbH8OWndaG5HciXTTmLOO9GuL8i68OKEF042+SQX7LEjgONuQ
+	 6bD+HhW0dGJQxjFrKM/1NhezfV44wPV0vWC2qr8BEMDxnHe6u1s9pFmpmnkO2L0Utz
+	 4PsKEqJMlr2hw==
+Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
+	by lkml.kernel.org (Postfix) with ESMTP id EE79653865;
+	Mon, 14 Dec 2026 02:59:28 +0000 (UTC)
+From: Yong Zhang via B4 Relay <devnull+zy349931.163.com@kernel.org>
+Date: Mon, 14 Dec 2026 10:59:26 +0800
+Subject: [PATCH v7] ASoC: qcom: q6apm: wait for SPF without a boot-time
+ timeout
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -80,348 +82,242 @@ List-Subscribe: <mailto:linux-kernel+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
+MIME-Version: 1.0
+Content-Type: text/plain; charset="utf-8"
+Message-Id: <20261214-q6apm-silent-v7-1-50ed9c7e7799@163.com>
+X-B4-Tracking: v=1; b=H4sIAAAAAAAA/33MyQ6CMBRA0V9p3ppn6PAqsvI/jItOShMZbAnRE
+ P7dwMa4kO1Nzp0hhxRDhprNkMIUc+w7qNmxYOAa090DRg81A1EKzQVX+NRmaDHHR+hGNF5ZIjK
+ SiEPBYEjhFl/b7nItGDQxj316b/dJrvXPaJLI0YbKkzPWWl2duZYH17ewbia1RxVydKS0EfJUl
+ ur0S2mPEnIUznhbak/ByS9dluUDzXJifhwBAAA=
+X-Change-ID: 20261214-q6apm-silent-ad4b555a3551
+To: broonie@kernel.org, andersson@kernel.org, srini@kernel.org
+Cc: linux-kernel@vger.kernel.org, Yong Zhang <zy349931@163.com>
+X-Mailer: b4 0.14.3
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1797217168; l=8191;
+ i=zy349931@163.com; s=20261214; h=from:subject:message-id;
+ bh=/RqwIaV4g8rYiuIwskmOje3mAHaTvV6PEsJnbxBdMIc=;
+ b=d2cS4Ap9SF4lHqLrkLMcBMcb22DEKfR3IH84ua8OdqV4oyBfj6Mr/grzou44IrwT/w5GBRLje
+ Lc9xXoB46iZC+mQXzJBMDrB+5o6k210TxsmOZ8AgiX92BFbq0fsUN5C
+X-Developer-Key: i=zy349931@163.com; a=ed25519;
+ pk=hK76ZUNMQCDoS1asHLzFDYD4z4nK3TOXKcb30dSPTVI=
+X-Endpoint-Received: by B4 Relay for zy349931@163.com/20261214 with
+ auth_id=1867
+X-Original-From: Yong Zhang <zy349931@163.com>
+Reply-To: zy349931@163.com
+Content-Transfer-Encoding: 7bit
 
-tree:   https://git.kernel.org/pub/scm/linux/kernel/git/torvalds/linux.git master
-head:   0c2bc7e77f8a46125d6da37a048612fe7dd4be24
-commit: dd5712f3379cfe760267cdd28ff957d9ab4e51c7 alpha: fix user-space corruption during memory compaction
-date:   11 months ago
-config: alpha-randconfig-r2308-20261214 (https://download.01.org/0day-ci/archive/20261214/20261214035051.wAqWXmcc-lkp@intel.com/config)
-compiler: alpha-linux-gcc (GCC) 16.2.0
-sparse: v0.6.5-rc1-360-g56b9aef7
-reproduce (this is a W=1 build): (https://download.01.org/0day-ci/archive/20261214/20261214035051.wAqWXmcc-lkp@intel.com/reproduce)
+From: Yong Zhang <zy349931@163.com>
 
-If you fix the issue in a separate patch/commit (i.e. not just a new version of
-the same patch/commit), kindly add following tags
-| Fixes: dd5712f3379c ("alpha: fix user-space corruption during memory compaction")
-| Reported-by: kernel test robot <lkp@intel.com>
-| Closes: https://lore.kernel.org/oe-kbuild-all/20261214035051.wAqWXmcc-lkp@intel.com/
+apm_probe() sends APM_CMD_GET_SPF_STATE and ignores the result.  The
+query is not dead code: it waits for the DSP's SPF service before the
+component and its DAIs are registered, and boards that do not use q6prm
+have no other readiness gate.  If the DAIs are registered too early,
+q6apm_dai_memory_map() fails with -ETIMEDOUT or -EINVAL, which
+snd_soc_bind_card() does not retry.
 
-sparse warnings: (new ones prefixed by >>)
-   mm/madvise.c: note: in included file (through include/linux/mm.h, include/linux/mman.h):
-   include/linux/pgtable.h:340:16: sparse: sparse: cast to non-scalar
-   include/linux/pgtable.h:340:16: sparse: sparse: cast from non-scalar
-   include/linux/pgtable.h:340:16: sparse: sparse: cast to non-scalar
-   include/linux/pgtable.h:340:16: sparse: sparse: cast from non-scalar
-   include/linux/pgtable.h:340:16: sparse: sparse: cast to non-scalar
-   include/linux/pgtable.h:340:16: sparse: sparse: cast from non-scalar
-   mm/madvise.c: note: in included file (through include/linux/pgtable.h, include/linux/mm.h, include/linux/mman.h):
->> arch/alpha/include/asm/pgtable.h:278:21: sparse: sparse: cast to non-scalar
->> arch/alpha/include/asm/pgtable.h:278:21: sparse: sparse: cast from non-scalar
-   mm/madvise.c:562:9: sparse: sparse: context imbalance in 'madvise_cold_or_pageout_pte_range' - different lock contexts for basic block
-   mm/madvise.c: note: in included file (through include/linux/mm.h, include/linux/mman.h):
-   include/linux/pgtable.h:340:16: sparse: sparse: cast to non-scalar
-   include/linux/pgtable.h:340:16: sparse: sparse: cast from non-scalar
-   include/linux/pgtable.h:340:16: sparse: sparse: cast to non-scalar
-   include/linux/pgtable.h:340:16: sparse: sparse: cast from non-scalar
-   include/linux/pgtable.h:340:16: sparse: sparse: cast to non-scalar
-   include/linux/pgtable.h:340:16: sparse: sparse: cast from non-scalar
-   include/linux/pgtable.h:340:16: sparse: sparse: cast to non-scalar
-   include/linux/pgtable.h:340:16: sparse: sparse: cast from non-scalar
-   mm/madvise.c: note: in included file (through include/linux/pgtable.h, include/linux/mm.h, include/linux/mman.h):
->> arch/alpha/include/asm/pgtable.h:278:21: sparse: sparse: cast to non-scalar
->> arch/alpha/include/asm/pgtable.h:278:21: sparse: sparse: cast from non-scalar
-   mm/madvise.c:781:9: sparse: sparse: context imbalance in 'madvise_free_pte_range' - different lock contexts for basic block
-   mm/madvise.c: note: in included file (through include/linux/mm.h, include/linux/mman.h):
-   include/linux/pgtable.h:354:16: sparse: sparse: cast to non-scalar
-   include/linux/pgtable.h:354:16: sparse: sparse: cast from non-scalar
-   include/linux/pgtable.h:347:16: sparse: sparse: cast to non-scalar
-   include/linux/pgtable.h:347:16: sparse: sparse: cast from non-scalar
-   include/linux/pgtable.h:340:16: sparse: sparse: cast to non-scalar
-   include/linux/pgtable.h:340:16: sparse: sparse: cast from non-scalar
-   include/linux/pgtable.h:354:16: sparse: sparse: cast to non-scalar
-   include/linux/pgtable.h:354:16: sparse: sparse: cast from non-scalar
-   include/linux/pgtable.h:347:16: sparse: sparse: cast to non-scalar
-   include/linux/pgtable.h:347:16: sparse: sparse: cast from non-scalar
-   include/linux/pgtable.h:340:16: sparse: sparse: cast to non-scalar
-   include/linux/pgtable.h:340:16: sparse: sparse: cast from non-scalar
---
-   mm/ksm.c: note: in included file (through include/linux/mm.h):
-   include/linux/pgtable.h:340:16: sparse: sparse: cast to non-scalar
-   include/linux/pgtable.h:340:16: sparse: sparse: cast from non-scalar
-   mm/ksm.c:816:17: sparse: sparse: context imbalance in 'get_mergeable_page' - unexpected unlock
-   include/linux/pgtable.h:340:16: sparse: sparse: cast to non-scalar
-   include/linux/pgtable.h:340:16: sparse: sparse: cast from non-scalar
-   mm/ksm.c: note: in included file (through include/linux/pgtable.h, include/linux/mm.h):
->> arch/alpha/include/asm/pgtable.h:278:21: sparse: sparse: cast to non-scalar
->> arch/alpha/include/asm/pgtable.h:278:21: sparse: sparse: cast from non-scalar
-   mm/ksm.c: note: in included file:
-   include/linux/rmap.h:956:26: sparse: sparse: context imbalance in 'write_protect_page' - unexpected unlock
-   mm/ksm.c: note: in included file (through include/linux/mm.h):
-   include/linux/pgtable.h:347:16: sparse: sparse: cast to non-scalar
-   include/linux/pgtable.h:347:16: sparse: sparse: cast from non-scalar
-   include/linux/pgtable.h:340:16: sparse: sparse: cast to non-scalar
-   include/linux/pgtable.h:340:16: sparse: sparse: cast from non-scalar
-   include/linux/pgtable.h:340:16: sparse: sparse: cast to non-scalar
-   include/linux/pgtable.h:340:16: sparse: sparse: cast from non-scalar
-   mm/ksm.c: note: in included file (through include/linux/pgtable.h, include/linux/mm.h):
->> arch/alpha/include/asm/pgtable.h:278:21: sparse: sparse: cast to non-scalar
->> arch/alpha/include/asm/pgtable.h:278:21: sparse: sparse: cast from non-scalar
-   mm/ksm.c:1461:42: sparse: sparse: context imbalance in 'replace_page' - different lock contexts for basic block
-   mm/ksm.c: note: in included file (through include/linux/mm.h):
-   include/linux/pgtable.h:347:16: sparse: sparse: cast to non-scalar
-   include/linux/pgtable.h:347:16: sparse: sparse: cast from non-scalar
-   include/linux/pgtable.h:347:16: sparse: sparse: cast to non-scalar
-   include/linux/pgtable.h:347:16: sparse: sparse: cast from non-scalar
-   include/linux/pgtable.h:340:16: sparse: sparse: cast to non-scalar
-   include/linux/pgtable.h:340:16: sparse: sparse: cast from non-scalar
-   mm/ksm.c:2563:9: sparse: sparse: context imbalance in 'ksm_next_page_pmd_entry' - different lock contexts for basic block
---
-   mm/mremap.c: note: in included file (through include/linux/mm.h):
-   include/linux/pgtable.h:340:16: sparse: sparse: cast to non-scalar
-   include/linux/pgtable.h:340:16: sparse: sparse: cast from non-scalar
-   include/linux/pgtable.h:340:16: sparse: sparse: cast to non-scalar
-   include/linux/pgtable.h:340:16: sparse: sparse: cast from non-scalar
-   mm/mremap.c: note: in included file (through include/linux/pgtable.h, include/linux/mm.h):
->> arch/alpha/include/asm/pgtable.h:278:21: sparse: sparse: cast to non-scalar
->> arch/alpha/include/asm/pgtable.h:278:21: sparse: sparse: cast from non-scalar
->> arch/alpha/include/asm/pgtable.h:278:21: sparse: sparse: cast to non-scalar
->> arch/alpha/include/asm/pgtable.h:278:21: sparse: sparse: cast from non-scalar
-   mm/mremap.c:313:18: sparse: sparse: context imbalance in 'move_ptes' - unexpected unlock
---
-   mm/rmap.c: note: in included file (through include/linux/ksm.h):
-   include/linux/rmap.h:956:26: sparse: sparse: context imbalance in 'folio_referenced_one' - unexpected unlock
-   mm/rmap.c: note: in included file (through include/linux/mm.h):
-   include/linux/pgtable.h:340:16: sparse: sparse: cast to non-scalar
-   include/linux/pgtable.h:340:16: sparse: sparse: cast from non-scalar
-   mm/rmap.c: note: in included file (through include/linux/pgtable.h, include/linux/mm.h):
->> arch/alpha/include/asm/pgtable.h:278:21: sparse: sparse: cast to non-scalar
->> arch/alpha/include/asm/pgtable.h:278:21: sparse: sparse: cast from non-scalar
-   mm/rmap.c: note: in included file (through include/linux/mm.h):
-   include/linux/pgtable.h:340:16: sparse: sparse: cast to non-scalar
-   include/linux/pgtable.h:340:16: sparse: sparse: cast from non-scalar
-   include/linux/pgtable.h:340:16: sparse: sparse: cast to non-scalar
-   include/linux/pgtable.h:340:16: sparse: sparse: cast from non-scalar
-   mm/rmap.c: note: in included file (through include/linux/pgtable.h, include/linux/mm.h):
->> arch/alpha/include/asm/pgtable.h:278:21: sparse: sparse: cast to non-scalar
->> arch/alpha/include/asm/pgtable.h:278:21: sparse: sparse: cast from non-scalar
->> arch/alpha/include/asm/pgtable.h:278:21: sparse: sparse: cast to non-scalar
->> arch/alpha/include/asm/pgtable.h:278:21: sparse: sparse: cast from non-scalar
-   mm/rmap.c: note: in included file (through include/linux/mm.h):
-   include/linux/pgtable.h:340:16: sparse: sparse: cast to non-scalar
-   include/linux/pgtable.h:340:16: sparse: sparse: cast from non-scalar
-   mm/rmap.c: note: in included file (through include/linux/ksm.h):
-   include/linux/rmap.h:956:26: sparse: sparse: context imbalance in 'try_to_unmap_one' - unexpected unlock
-   mm/rmap.c: note: in included file (through include/linux/mm.h):
-   include/linux/pgtable.h:340:16: sparse: sparse: cast to non-scalar
-   include/linux/pgtable.h:340:16: sparse: sparse: cast from non-scalar
-   include/linux/pgtable.h:340:16: sparse: sparse: cast to non-scalar
-   include/linux/pgtable.h:340:16: sparse: sparse: cast from non-scalar
-   mm/rmap.c: note: in included file (through include/linux/pgtable.h, include/linux/mm.h):
->> arch/alpha/include/asm/pgtable.h:278:21: sparse: sparse: cast to non-scalar
->> arch/alpha/include/asm/pgtable.h:278:21: sparse: sparse: cast from non-scalar
->> arch/alpha/include/asm/pgtable.h:278:21: sparse: sparse: cast to non-scalar
->> arch/alpha/include/asm/pgtable.h:278:21: sparse: sparse: cast from non-scalar
-   mm/rmap.c: note: in included file (through include/linux/ksm.h):
-   include/linux/rmap.h:956:26: sparse: sparse: context imbalance in 'try_to_migrate_one' - unexpected unlock
---
-   mm/mprotect.c: note: in included file (through include/linux/mm.h, include/linux/pagewalk.h):
-   include/linux/pgtable.h:340:16: sparse: sparse: cast to non-scalar
-   include/linux/pgtable.h:340:16: sparse: sparse: cast from non-scalar
-   include/linux/pgtable.h:340:16: sparse: sparse: cast to non-scalar
-   include/linux/pgtable.h:340:16: sparse: sparse: cast from non-scalar
-   mm/mprotect.c: note: in included file (through include/linux/pgtable.h, include/linux/mm.h, include/linux/pagewalk.h):
->> arch/alpha/include/asm/pgtable.h:278:21: sparse: sparse: cast to non-scalar
->> arch/alpha/include/asm/pgtable.h:278:21: sparse: sparse: cast from non-scalar
->> arch/alpha/include/asm/pgtable.h:278:21: sparse: sparse: cast to non-scalar
->> arch/alpha/include/asm/pgtable.h:278:21: sparse: sparse: cast from non-scalar
-   mm/mprotect.c: note: in included file (through include/linux/mm.h, include/linux/pagewalk.h):
-   include/linux/pgtable.h:354:16: sparse: sparse: cast to non-scalar
-   include/linux/pgtable.h:354:16: sparse: sparse: cast from non-scalar
-   include/linux/pgtable.h:347:16: sparse: sparse: cast to non-scalar
-   include/linux/pgtable.h:347:16: sparse: sparse: cast from non-scalar
-   include/linux/pgtable.h:340:16: sparse: sparse: cast to non-scalar
-   include/linux/pgtable.h:340:16: sparse: sparse: cast from non-scalar
-   include/linux/pgtable.h:340:16: sparse: sparse: cast to non-scalar
-   include/linux/pgtable.h:340:16: sparse: sparse: cast from non-scalar
---
-   mm/memory.c:876:38: sparse: sparse: cast to non-scalar
-   mm/memory.c:876:38: sparse: sparse: cast from non-scalar
-   mm/memory.c: note: in included file (through include/linux/mm.h, arch/alpha/include/asm/io.h, include/linux/io.h, include/linux/irq.h, ...):
-   include/linux/pgtable.h:361:16: sparse: sparse: cast to non-scalar
-   include/linux/pgtable.h:361:16: sparse: sparse: cast from non-scalar
-   include/linux/pgtable.h:354:16: sparse: sparse: cast to non-scalar
-   include/linux/pgtable.h:354:16: sparse: sparse: cast from non-scalar
-   include/linux/pgtable.h:347:16: sparse: sparse: cast to non-scalar
-   include/linux/pgtable.h:347:16: sparse: sparse: cast from non-scalar
-   include/linux/pgtable.h:340:16: sparse: sparse: cast to non-scalar
-   include/linux/pgtable.h:340:16: sparse: sparse: cast from non-scalar
-   include/linux/pgtable.h:340:16: sparse: sparse: cast to non-scalar
-   include/linux/pgtable.h:340:16: sparse: sparse: cast from non-scalar
-   include/linux/pgtable.h:340:16: sparse: sparse: cast to non-scalar
-   include/linux/pgtable.h:340:16: sparse: sparse: cast from non-scalar
-   include/linux/pgtable.h:340:16: sparse: sparse: cast to non-scalar
-   include/linux/pgtable.h:340:16: sparse: sparse: cast from non-scalar
-   include/linux/pgtable.h:340:16: sparse: sparse: cast to non-scalar
-   include/linux/pgtable.h:340:16: sparse: sparse: cast from non-scalar
-   include/linux/pgtable.h:340:16: sparse: sparse: cast to non-scalar
-   include/linux/pgtable.h:340:16: sparse: sparse: cast from non-scalar
-   include/linux/pgtable.h:340:16: sparse: sparse: cast to non-scalar
-   include/linux/pgtable.h:340:16: sparse: sparse: cast from non-scalar
-   include/linux/pgtable.h:340:16: sparse: sparse: cast to non-scalar
-   include/linux/pgtable.h:340:16: sparse: sparse: cast from non-scalar
-   mm/memory.c:1331:9: sparse: sparse: context imbalance in 'copy_pte_range' - unexpected unlock
-   include/linux/pgtable.h:340:16: sparse: sparse: cast to non-scalar
-   include/linux/pgtable.h:340:16: sparse: sparse: cast from non-scalar
-   include/linux/pgtable.h:340:16: sparse: sparse: cast to non-scalar
-   include/linux/pgtable.h:340:16: sparse: sparse: cast from non-scalar
-   mm/memory.c: note: in included file (through include/linux/pgtable.h, include/linux/mm.h, arch/alpha/include/asm/io.h, include/linux/io.h, ...):
->> arch/alpha/include/asm/pgtable.h:278:21: sparse: sparse: cast to non-scalar
->> arch/alpha/include/asm/pgtable.h:278:21: sparse: sparse: cast from non-scalar
-   mm/memory.c: note: in included file (through include/linux/mm.h, arch/alpha/include/asm/io.h, include/linux/io.h, include/linux/irq.h, ...):
-   include/linux/pgtable.h:340:16: sparse: sparse: cast to non-scalar
-   include/linux/pgtable.h:340:16: sparse: sparse: cast from non-scalar
-   mm/memory.c: note: in included file (through include/linux/pgtable.h, include/linux/mm.h, arch/alpha/include/asm/io.h, include/linux/io.h, ...):
->> arch/alpha/include/asm/pgtable.h:278:21: sparse: sparse: cast to non-scalar
->> arch/alpha/include/asm/pgtable.h:278:21: sparse: sparse: cast from non-scalar
->> arch/alpha/include/asm/pgtable.h:278:21: sparse: sparse: cast to non-scalar
->> arch/alpha/include/asm/pgtable.h:278:21: sparse: sparse: cast from non-scalar
->> arch/alpha/include/asm/pgtable.h:278:21: sparse: sparse: cast to non-scalar
->> arch/alpha/include/asm/pgtable.h:278:21: sparse: sparse: cast from non-scalar
-   mm/memory.c: note: in included file (through include/linux/mm.h, arch/alpha/include/asm/io.h, include/linux/io.h, include/linux/irq.h, ...):
-   include/linux/pgtable.h:340:16: sparse: sparse: cast to non-scalar
-   include/linux/pgtable.h:340:16: sparse: sparse: cast from non-scalar
-   mm/memory.c: note: in included file (through include/linux/pgtable.h, include/linux/mm.h, arch/alpha/include/asm/io.h, include/linux/io.h, ...):
->> arch/alpha/include/asm/pgtable.h:278:21: sparse: sparse: cast to non-scalar
->> arch/alpha/include/asm/pgtable.h:278:21: sparse: sparse: cast from non-scalar
->> arch/alpha/include/asm/pgtable.h:278:21: sparse: sparse: cast to non-scalar
->> arch/alpha/include/asm/pgtable.h:278:21: sparse: sparse: cast from non-scalar
->> arch/alpha/include/asm/pgtable.h:278:21: sparse: sparse: cast to non-scalar
->> arch/alpha/include/asm/pgtable.h:278:21: sparse: sparse: cast from non-scalar
-   mm/memory.c: note: in included file (through include/linux/mm.h, arch/alpha/include/asm/io.h, include/linux/io.h, include/linux/irq.h, ...):
-   include/linux/pgtable.h:340:16: sparse: sparse: cast to non-scalar
-   include/linux/pgtable.h:340:16: sparse: sparse: cast from non-scalar
-   include/linux/pgtable.h:340:16: sparse: sparse: cast to non-scalar
-   include/linux/pgtable.h:340:16: sparse: sparse: cast from non-scalar
-   include/linux/pgtable.h:340:16: sparse: sparse: cast to non-scalar
-   include/linux/pgtable.h:340:16: sparse: sparse: cast from non-scalar
-   mm/memory.c:2220:16: sparse: sparse: context imbalance in '__get_locked_pte' - different lock contexts for basic block
-   include/linux/pgtable.h:340:16: sparse: sparse: cast to non-scalar
-   include/linux/pgtable.h:340:16: sparse: sparse: cast from non-scalar
-   mm/memory.c:2326:9: sparse: sparse: context imbalance in 'insert_page' - unexpected unlock
-   include/linux/pgtable.h:340:16: sparse: sparse: cast to non-scalar
-   include/linux/pgtable.h:340:16: sparse: sparse: cast from non-scalar
-   mm/memory.c:2611:9: sparse: sparse: context imbalance in 'insert_pfn' - unexpected unlock
-   include/linux/pgtable.h:340:16: sparse: sparse: cast to non-scalar
-   include/linux/pgtable.h:340:16: sparse: sparse: cast from non-scalar
-   include/linux/pgtable.h:340:16: sparse: sparse: cast to non-scalar
-   include/linux/pgtable.h:340:16: sparse: sparse: cast from non-scalar
-   mm/memory.c:3193:17: sparse: sparse: context imbalance in 'apply_to_pte_range' - unexpected unlock
-   include/linux/pgtable.h:340:16: sparse: sparse: cast to non-scalar
-   include/linux/pgtable.h:340:16: sparse: sparse: cast from non-scalar
-   include/linux/pgtable.h:340:16: sparse: sparse: cast to non-scalar
-   include/linux/pgtable.h:340:16: sparse: sparse: cast from non-scalar
-   include/linux/pgtable.h:340:16: sparse: sparse: cast to non-scalar
-   include/linux/pgtable.h:340:16: sparse: sparse: cast from non-scalar
-   mm/memory.c: note: in included file (through include/linux/pgtable.h, include/linux/mm.h, arch/alpha/include/asm/io.h, include/linux/io.h, ...):
->> arch/alpha/include/asm/pgtable.h:278:21: sparse: sparse: cast to non-scalar
->> arch/alpha/include/asm/pgtable.h:278:21: sparse: sparse: cast from non-scalar
-   mm/memory.c:3826:42: sparse: sparse: context imbalance in 'wp_page_copy' - different lock contexts for basic block
-   mm/memory.c: note: in included file (through include/linux/mm.h, arch/alpha/include/asm/io.h, include/linux/io.h, include/linux/irq.h, ...):
-   include/linux/pgtable.h:340:16: sparse: sparse: cast to non-scalar
-   include/linux/pgtable.h:340:16: sparse: sparse: cast from non-scalar
-   mm/memory.c:3865:19: sparse: sparse: context imbalance in 'finish_mkwrite_fault' - different lock contexts for basic block
-   mm/memory.c:3896:17: sparse: sparse: context imbalance in 'wp_pfn_shared' - unexpected unlock
-   mm/memory.c:3922:17: sparse: sparse: context imbalance in 'wp_page_shared' - unexpected unlock
-   include/linux/pgtable.h:340:16: sparse: sparse: cast to non-scalar
-   include/linux/pgtable.h:340:16: sparse: sparse: cast from non-scalar
-   include/linux/pgtable.h:340:16: sparse: sparse: cast to non-scalar
-   include/linux/pgtable.h:340:16: sparse: sparse: cast from non-scalar
-   mm/memory.c:4088:19: sparse: sparse: context imbalance in 'do_wp_page' - different lock contexts for basic block
-   include/linux/pgtable.h:340:16: sparse: sparse: cast to non-scalar
-   include/linux/pgtable.h:340:16: sparse: sparse: cast from non-scalar
-   mm/memory.c:4350:9: sparse: sparse: context imbalance in 'remove_device_exclusive_entry' - different lock contexts for basic block
-   include/linux/pgtable.h:340:16: sparse: sparse: cast to non-scalar
-   include/linux/pgtable.h:340:16: sparse: sparse: cast from non-scalar
-   mm/memory.c:4376:19: sparse: sparse: context imbalance in 'pte_marker_clear' - different lock contexts for basic block
-   include/linux/pgtable.h:340:16: sparse: sparse: cast to non-scalar
-   include/linux/pgtable.h:340:16: sparse: sparse: cast from non-scalar
-   include/linux/pgtable.h:340:16: sparse: sparse: cast to non-scalar
-   include/linux/pgtable.h:340:16: sparse: sparse: cast from non-scalar
-   include/linux/pgtable.h:340:16: sparse: sparse: cast to non-scalar
-   include/linux/pgtable.h:340:16: sparse: sparse: cast from non-scalar
-   include/linux/pgtable.h:340:16: sparse: sparse: cast to non-scalar
-   include/linux/pgtable.h:340:16: sparse: sparse: cast from non-scalar
-   include/linux/pgtable.h:340:16: sparse: sparse: cast to non-scalar
-   include/linux/pgtable.h:340:16: sparse: sparse: cast from non-scalar
-   include/linux/pgtable.h:340:16: sparse: sparse: cast to non-scalar
-   include/linux/pgtable.h:340:16: sparse: sparse: cast from non-scalar
-   include/linux/pgtable.h:340:16: sparse: sparse: cast to non-scalar
-   include/linux/pgtable.h:340:16: sparse: sparse: cast from non-scalar
-   include/linux/pgtable.h:340:16: sparse: sparse: cast to non-scalar
-   include/linux/pgtable.h:340:16: sparse: sparse: cast from non-scalar
-   mm/memory.c:4621:12: sparse: sparse: context imbalance in 'do_swap_page' - unexpected unlock
-   include/linux/pgtable.h:340:16: sparse: sparse: cast to non-scalar
-   include/linux/pgtable.h:340:16: sparse: sparse: cast from non-scalar
-   mm/memory.c:5280:9: sparse: sparse: context imbalance in 'do_anonymous_page' - different lock contexts for basic block
-   include/linux/pgtable.h:340:16: sparse: sparse: cast to non-scalar
-   include/linux/pgtable.h:340:16: sparse: sparse: cast from non-scalar
-   include/linux/pgtable.h:340:16: sparse: sparse: cast to non-scalar
-   include/linux/pgtable.h:340:16: sparse: sparse: cast from non-scalar
-   mm/memory.c:5512:12: sparse: sparse: context imbalance in 'finish_fault' - different lock contexts for basic block
-   include/linux/pgtable.h:340:16: sparse: sparse: cast to non-scalar
-   include/linux/pgtable.h:340:16: sparse: sparse: cast from non-scalar
-   mm/memory.c:5896:9: sparse: sparse: context imbalance in 'do_fault' - different lock contexts for basic block
-   mm/memory.c: note: in included file (through include/linux/pgtable.h, include/linux/mm.h, arch/alpha/include/asm/io.h, include/linux/io.h, ...):
->> arch/alpha/include/asm/pgtable.h:278:21: sparse: sparse: cast to non-scalar
->> arch/alpha/include/asm/pgtable.h:278:21: sparse: sparse: cast from non-scalar
-   mm/memory.c: note: in included file (through include/linux/mm.h, arch/alpha/include/asm/io.h, include/linux/io.h, include/linux/irq.h, ...):
-   include/linux/pgtable.h:340:16: sparse: sparse: cast to non-scalar
-   include/linux/pgtable.h:340:16: sparse: sparse: cast from non-scalar
-   include/linux/pgtable.h:340:16: sparse: sparse: cast to non-scalar
-   include/linux/pgtable.h:340:16: sparse: sparse: cast from non-scalar
-   include/linux/pgtable.h:340:16: sparse: sparse: cast to non-scalar
-   include/linux/pgtable.h:340:16: sparse: sparse: cast from non-scalar
-   mm/memory.c:6025:17: sparse: sparse: context imbalance in 'do_numa_page' - unexpected unlock
-   include/linux/pgtable.h:340:16: sparse: sparse: cast to non-scalar
-   include/linux/pgtable.h:340:16: sparse: sparse: cast from non-scalar
-   include/linux/pgtable.h:340:16: sparse: sparse: cast to non-scalar
-   include/linux/pgtable.h:340:16: sparse: sparse: cast from non-scalar
-   mm/memory.c:6301:9: sparse: sparse: context imbalance in 'handle_pte_fault' - unexpected unlock
-   include/linux/pgtable.h:347:16: sparse: sparse: cast to non-scalar
-   include/linux/pgtable.h:347:16: sparse: sparse: cast from non-scalar
-   include/linux/pgtable.h:361:16: sparse: sparse: cast to non-scalar
-   include/linux/pgtable.h:361:16: sparse: sparse: cast from non-scalar
-   include/linux/pgtable.h:354:16: sparse: sparse: cast to non-scalar
-   include/linux/pgtable.h:354:16: sparse: sparse: cast from non-scalar
-   include/linux/pgtable.h:347:16: sparse: sparse: cast to non-scalar
-   include/linux/pgtable.h:347:16: sparse: sparse: cast from non-scalar
-   include/linux/pgtable.h:340:16: sparse: sparse: cast to non-scalar
-   include/linux/pgtable.h:340:16: sparse: sparse: cast from non-scalar
-   mm/memory.c:6743:5: sparse: sparse: context imbalance in 'follow_pfnmap_start' - different lock contexts for basic block
-   mm/memory.c:6829:28: sparse: sparse: context imbalance in 'follow_pfnmap_end' - unexpected unlock
---
-   mm/vmalloc.c: note: in included file (through include/linux/mm.h):
-   include/linux/pgtable.h:340:16: sparse: sparse: cast to non-scalar
-   include/linux/pgtable.h:340:16: sparse: sparse: cast from non-scalar
-   mm/vmalloc.c: note: in included file (through include/linux/pgtable.h, include/linux/mm.h):
->> arch/alpha/include/asm/pgtable.h:278:21: sparse: sparse: cast to non-scalar
->> arch/alpha/include/asm/pgtable.h:278:21: sparse: sparse: cast from non-scalar
-   mm/vmalloc.c: note: in included file (through include/linux/mm.h):
-   include/linux/pgtable.h:340:16: sparse: sparse: cast to non-scalar
-   include/linux/pgtable.h:340:16: sparse: sparse: cast from non-scalar
-   mm/vmalloc.c: note: in included file (through arch/alpha/include/asm/page.h, include/linux/shm.h, include/linux/sched.h, include/linux/vmalloc.h):
-   include/asm-generic/memory_model.h:30:23: sparse: sparse: unsigned value that used to be signed checked against zero?
-   mm/vmalloc.c:549:21: sparse: signed value source
-   mm/vmalloc.c: note: in included file (through include/linux/mm.h):
-   include/linux/pgtable.h:340:16: sparse: sparse: cast to non-scalar
-   include/linux/pgtable.h:340:16: sparse: sparse: cast from non-scalar
-   mm/vmalloc.c:1128:25: sparse: sparse: context imbalance in 'find_vmap_area_exceed_addr_lock' - wrong count at exit
-   mm/vmalloc.c:4671:28: sparse: sparse: context imbalance in 'vread_iter' - unexpected unlock
+A single five second command timeout is a poor readiness check: it
+returns early when SPF is ready, and when it is not it spends the full
+five seconds, logs an error and registers the DAIs anyway.  Poll the
+state with short, quiet queries until SPF answers.  The five second
+query in q6apm_is_adsp_ready() still logs a timeout, so a DSP that stops
+responding after boot is still reported.
 
-vim +278 arch/alpha/include/asm/pgtable.h
+Tested on the Xiaomi Pad 6S Pro (sm8550): the boot no longer logs a
+timeout and the sound card still comes up.
 
-   273	
-   274	static inline pte_t ptep_get_and_clear(struct mm_struct *mm,
-   275						unsigned long address,
-   276						pte_t *ptep)
-   277	{
- > 278		pte_t pte = READ_ONCE(*ptep);
-   279	
-   280		pte_clear(mm, address, ptep);
-   281		return pte;
-   282	}
-   283	
+Signed-off-by: Yong Zhang <zy349931@163.com>
+---
+Changes in v6:
+- EDITME: describe what is new in this series revision.
+- EDITME: use bulletpoints and terse descriptions.
+- Link to v5: https://lore.kernel.org/r/20261214-q6apm-silent-v5-1-2cadb06d5ec3@163.com
 
+Changes in v5:
+- EDITME: describe what is new in this series revision.
+- EDITME: use bulletpoints and terse descriptions.
+- Link to v4: https://lore.kernel.org/r/20261214-q6apm-silent-v4-1-c546a2390049@163.com
+
+Changes in v4:
+- EDITME: describe what is new in this series revision.
+- EDITME: use bulletpoints and terse descriptions.
+- Link to v3: https://lore.kernel.org/r/20261214-q6apm-silent-v3-1-be8d5cabbb68@163.com
+---
+ sound/soc/qcom/qdsp6/audioreach.c | 31 ++++++++++++++++++++------
+ sound/soc/qcom/qdsp6/audioreach.h |  6 +++++
+ sound/soc/qcom/qdsp6/q6apm.c      | 47 +++++++++++++++++++++++++++++----------
+ 3 files changed, 65 insertions(+), 19 deletions(-)
+
+diff --git a/sound/soc/qcom/qdsp6/audioreach.c b/sound/soc/qcom/qdsp6/audioreach.c
+index b682a6a7e..01117492b 100644
+--- a/sound/soc/qcom/qdsp6/audioreach.c
++++ b/sound/soc/qcom/qdsp6/audioreach.c
+@@ -590,10 +590,12 @@ void *audioreach_alloc_graph_pkt(struct q6apm *apm,
+ }
+ EXPORT_SYMBOL_GPL(audioreach_alloc_graph_pkt);
+ 
+-int audioreach_send_cmd_sync(struct device *dev, gpr_device_t *gdev,
+-			     struct gpr_ibasic_rsp_result_t *result, struct mutex *cmd_lock,
+-			     gpr_port_t *port, wait_queue_head_t *cmd_wait,
+-			     struct gpr_pkt *pkt, uint32_t rsp_opcode)
++int audioreach_send_cmd_sync_common(struct device *dev, gpr_device_t *gdev,
++				    struct gpr_ibasic_rsp_result_t *result,
++				    struct mutex *cmd_lock, gpr_port_t *port,
++				    wait_queue_head_t *cmd_wait,
++				    struct gpr_pkt *pkt, uint32_t rsp_opcode,
++				    unsigned int timeout_ms, bool silent_timeout)
+ {
+ 
+ 	struct gpr_hdr *hdr = &pkt->hdr;
+@@ -615,12 +617,17 @@ int audioreach_send_cmd_sync(struct device *dev, gpr_device_t *gdev,
+ 
+ 	if (rsp_opcode)
+ 		rc = wait_event_timeout(*cmd_wait, (result->opcode == hdr->opcode) ||
+-					(result->opcode == rsp_opcode),	5 * HZ);
++					(result->opcode == rsp_opcode),
++					msecs_to_jiffies(timeout_ms));
+ 	else
+-		rc = wait_event_timeout(*cmd_wait, (result->opcode == hdr->opcode), 5 * HZ);
++		rc = wait_event_timeout(*cmd_wait, (result->opcode == hdr->opcode),
++					msecs_to_jiffies(timeout_ms));
+ 
+ 	if (!rc) {
+-		dev_err(dev, "CMD timeout for [%x] opcode\n", hdr->opcode);
++		if (silent_timeout)
++			dev_dbg(dev, "CMD timeout for [%x] opcode\n", hdr->opcode);
++		else
++			dev_err(dev, "CMD timeout for [%x] opcode\n", hdr->opcode);
+ 		rc = -ETIMEDOUT;
+ 	} else if (result->status > 0) {
+ 		dev_err(dev, "DSP returned error[%x] %x\n", hdr->opcode, result->status);
+@@ -634,6 +641,16 @@ int audioreach_send_cmd_sync(struct device *dev, gpr_device_t *gdev,
+ 	mutex_unlock(cmd_lock);
+ 	return rc;
+ }
++
++int audioreach_send_cmd_sync(struct device *dev, gpr_device_t *gdev,
++			     struct gpr_ibasic_rsp_result_t *result, struct mutex *cmd_lock,
++			     gpr_port_t *port, wait_queue_head_t *cmd_wait,
++			     struct gpr_pkt *pkt, uint32_t rsp_opcode)
++{
++	return audioreach_send_cmd_sync_common(dev, gdev, result, cmd_lock, port,
++					       cmd_wait, pkt, rsp_opcode,
++					       5000, false);
++}
+ EXPORT_SYMBOL_GPL(audioreach_send_cmd_sync);
+ 
+ int audioreach_graph_send_cmd_sync(struct q6apm_graph *graph, struct gpr_pkt *pkt,
+diff --git a/sound/soc/qcom/qdsp6/audioreach.h b/sound/soc/qcom/qdsp6/audioreach.h
+index 587f14ce7..6ecfc0d92 100644
+--- a/sound/soc/qcom/qdsp6/audioreach.h
++++ b/sound/soc/qcom/qdsp6/audioreach.h
+@@ -1030,6 +1030,12 @@ int audioreach_send_cmd_sync(struct device *dev, gpr_device_t *gdev,
+ 			     struct mutex *cmd_lock, gpr_port_t *port,
+ 			     wait_queue_head_t *cmd_wait,
+ 			     struct gpr_pkt *pkt, uint32_t rsp_opcode);
++int audioreach_send_cmd_sync_common(struct device *dev, gpr_device_t *gdev,
++				    struct gpr_ibasic_rsp_result_t *result,
++				    struct mutex *cmd_lock, gpr_port_t *port,
++				    wait_queue_head_t *cmd_wait,
++				    struct gpr_pkt *pkt, uint32_t rsp_opcode,
++				    unsigned int timeout_ms, bool silent_timeout);
+ int audioreach_graph_send_cmd_sync(struct q6apm_graph *graph,
+ 				   struct gpr_pkt *pkt,
+ 				   uint32_t rsp_opcode);
+diff --git a/sound/soc/qcom/qdsp6/q6apm.c b/sound/soc/qcom/qdsp6/q6apm.c
+index 4cb597d73..85512df03 100644
+--- a/sound/soc/qcom/qdsp6/q6apm.c
++++ b/sound/soc/qcom/qdsp6/q6apm.c
+@@ -29,15 +29,23 @@ struct apm_graph_mgmt_cmd {
+ 
+ static struct q6apm *g_apm;
+ 
+-int q6apm_send_cmd_sync(struct q6apm *apm, struct gpr_pkt *pkt,
+-			uint32_t rsp_opcode)
++static int q6apm_send_cmd_sync_common(struct q6apm *apm, struct gpr_pkt *pkt,
++				      uint32_t rsp_opcode, unsigned int timeout_ms,
++				      bool quiet)
+ {
+ 	gpr_device_t *gdev = apm->gdev;
+ 
+ 	pkt->hdr.dest_domain = audioreach_gpr_dest_domain(gdev);
+ 
+-	return audioreach_send_cmd_sync(&gdev->dev, gdev, &apm->result, &apm->lock,
+-					NULL, &apm->wait, pkt, rsp_opcode);
++	return audioreach_send_cmd_sync_common(&gdev->dev, gdev, &apm->result,
++					      &apm->lock, NULL, &apm->wait, pkt,
++					      rsp_opcode, timeout_ms, quiet);
++}
++
++int q6apm_send_cmd_sync(struct q6apm *apm, struct gpr_pkt *pkt,
++			uint32_t rsp_opcode)
++{
++	return q6apm_send_cmd_sync_common(apm, pkt, rsp_opcode, 5000, false);
+ }
+ 
+ static struct audioreach_graph *q6apm_get_audioreach_graph(struct q6apm *apm, uint32_t graph_id)
+@@ -142,24 +150,27 @@ static void q6apm_put_audioreach_graph(struct kref *ref)
+ }
+ 
+ 
+-static int q6apm_get_apm_state(struct q6apm *apm)
++static int q6apm_get_apm_state(struct q6apm *apm, unsigned int timeout_ms,
++			       bool quiet)
+ {
+ 	struct gpr_pkt *pkt __free(kfree) = audioreach_alloc_apm_cmd_pkt(0,
+ 								APM_CMD_GET_SPF_STATE, 0);
+ 	if (IS_ERR(pkt))
+ 		return PTR_ERR(pkt);
+ 
+-	q6apm_send_cmd_sync(apm, pkt, APM_CMD_RSP_GET_SPF_STATE);
+-
+-	return apm->state;
++	return q6apm_send_cmd_sync_common(apm, pkt, APM_CMD_RSP_GET_SPF_STATE,
++					  timeout_ms, quiet);
+ }
+ 
+ bool q6apm_is_adsp_ready(void)
+ {
+-	if (g_apm)
+-		return q6apm_get_apm_state(g_apm);
++	if (!g_apm)
++		return false;
++
++	if (q6apm_get_apm_state(g_apm, 5000, false))
++		return false;
+ 
+-	return false;
++	return g_apm->state > 0;
+ }
+ EXPORT_SYMBOL_GPL(q6apm_is_adsp_ready);
+ 
+@@ -906,7 +917,19 @@ static int apm_probe(gpr_device_t *gdev)
+ 	dev_set_drvdata(dev, apm);
+ 	g_apm = apm;
+ 
+-	q6apm_get_apm_state(apm);
++	/*
++	 * Wait for the DSP's SPF service before registering the component
++	 * and its DAIs.  Poll with short, quiet queries so that a booting
++	 * DSP does not produce a command timeout, and so that boards
++	 * without q6prm still register the DAIs only once SPF is ready.
++	 */
++	for (ret = 0; ret < 100; ret++) {
++		int rc = q6apm_get_apm_state(apm, 100, true);
++
++		if (rc != -ETIMEDOUT)
++			break;
++		msleep(100);
++	}
+ 
+ 	ret = snd_soc_register_component(dev, &q6apm_audio_component, NULL, 0);
+ 	if (ret < 0) {
+
+---
+base-commit: 09a36f3815fa2b8b490d085bd52abe1817fe9b25
+change-id: 20261214-q6apm-silent-ad4b555a3551
+
+Best regards,
 -- 
-0-DAY CI Kernel Test Service
-https://github.com/intel/lkp-tests/wiki
+Yong Zhang <zy349931@163.com>
+
+
