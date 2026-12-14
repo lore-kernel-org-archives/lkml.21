@@ -1,55 +1,54 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797239277;
-	b=hUJmmKdFwGf1Q2ChHGp4BvYFwZVcxV26QJceaPiiLSkjZAqM4q090kc63vEppTPeSNZL
-	 I/O0lY0SA2sYfi/c2YlehRjfm10xQBft8HQ2SJ1AvD1+FB5oyRdHcqPmHOi4WL+MIYMTK
-	 BWL/57APnJQOORhtJGf307qX13qpcp8dcLtDRalWOUTarMgVBpIcgq/7/sv1DGlgngPzS
-	 qNRRla0acYcHP2yEbgHcQA7Pm8tGwNt3V8kCie3EN+t1gtyzjBuspb0nzY4OwUq+XxvCW
-	 ODYzcoX1jqStWD3Pgf+DJokvN0uUJf50UdWxtS0Xy750jRi9ZovoiLOAjqm6bQUs5uA==
+	t=1797239280;
+	b=R+KERIYVR0tZJTiAs8mFkjDkvEfL5LZNtAqcIELlxxYXfOazvxcRtDIa9+wI6gRkuaRm
+	 7P/k1vDH1mPnw1VPcpEPjdlShXpzcnnuFSGhLvX5VgKpL32yNQ7Zz3YRS5U8BpwPQxnxJ
+	 kaML7fGXXgfAM4wqhwnU2s5mF4Eg8kuE3CsOM1KA3pNGtvc7slZwXkKOJvk6cx2Sv/y3o
+	 2nbtwJarzITcNGxrbIVUk9kdoy9qHkfuFD6uaQ0Iep6Z0x1nKlIXuYKHEA06i+hYs2/OB
+	 OlvqrnFTO2MY+ZPQVJho6U5BjdrO4g+3YMioT3PAkq5PCts9y3BkBR0+ICuGhyOn/7A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797239277;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797239280;
 	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
 	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=Fil2uKrzja4K4UQZzrE41jximdiYnvD3CVOnPAP6klM=;
-	b=tbSy+mxyBhpH3phY9p4DpmFZERx0i3W77ENyht1fCJI3UXYCs65HMv9R4gl++GTaqyDl
-	 LPNVEZN3W5rWy2ckgGp8D7GxTC90rB86ZtjTgMsIUx5h2ryre62q/0ZGPb4Ii5DTQEBcx
-	 xtIjnfyuuqdDlEtIf4t8+eO1S9q5cB0aUxL8jdo63cnzAH45Me2kk8Saa2ycqGidudO37
-	 IbkXodkjt8/BPRbKulBk0LpEN55dAVFdupx3rHt1bPpwIluUVKyh3mEE+wSKXTy5AqH2S
-	 R+mRqnFitbz4Hu2YaJmIlXBwXT4+7ckzB+s9m8j5WqoZmGF2Ehub+ed8gmxQK9/CntQ==
+	bh=KRK4sDOIbH+vCNYk1840lUK/SIkQk6GpKIH+9y4q5hY=;
+	b=rNcDV1DAF5Il/CEVF6RQDvqLrdfqQI1Sdws6PO4DFK8FE0lm0bV2Kbe07khGBfFl24JC
+	 GqYUFpY4XOofUqnxZ0OtPqQCStJxbPBp+r0Xj1DulIbPSPmBK1kO1qhu+PGd6zHIdqWK3
+	 cP52wF+1AkQoKWh6xmC//NpHFLbvjK8TW9w59MubB2oqPhn5EAIBOk7yorDXsJo2ew3+o
+	 BNlQiz7gBIqRkzGd036YALFsysS58xFTc+MBXV6hYkD/cL4adsE6nEes2M8BrhCF6083f
+	 iaZEenMnxeYw2bNXXtmjrlxwpvQ2M9UIDNzcfuJu82stxGAjK+xm/JohoRvxsNItQ9g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=hZknfCl0;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=OF4SX0bf;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E946E606BF6B;
-	Mon, 14 Dec 2026 09:07:56 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EE84C606F0E8;
+	Mon, 14 Dec 2026 09:07:59 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=hZknfCl0
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 2C54E1F01D62;
-	Mon, 14 Dec 2026 09:07:55 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=OF4SX0bf
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id F15261F01D64;
+	Mon, 14 Dec 2026 09:07:58 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797239276;
-	bh=Fil2uKrzja4K4UQZzrE41jximdiYnvD3CVOnPAP6klM=;
+	s=k20260515; t=1797239279;
+	bh=KRK4sDOIbH+vCNYk1840lUK/SIkQk6GpKIH+9y4q5hY=;
 	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=hZknfCl0We4ohQ7oz8A0HeW209orumge94LOoitf08475m7gGRuOx5lqspo5fTRPW
-	 Thp7/vL0nhbrCcaEW9WNLwYmrtrWG0hKUfT0W5jNg8oOraU48gkNJJs771PqjtTnBr
-	 JLwyKIcjJTjMGABAM2SR3HiaPReB41q1cw7SVjggp6QYHtcyS/zu/485MF/AHpN2bf
-	 s/Pi8beHFbONfzvSdMMuDzGuKlbkXELBJ6ggxWQer/KLBubHBGDa9Xvj4e3OBAwb0r
-	 VfP4UoivVrMY24KvLeDyPqhDTOrYOOYfEVOfsKPGlExCW3e3+8DwYRxoEK22xn1+xu
-	 oj/FgC0qLVKMw==
-Date: Mon, 14 Dec 2026 10:07:54 +0100
+	b=OF4SX0bf6UetS4dzFYgcvONYa+9l1qBadesjvw8m+vJIhjbS7umCIHf/O73OnBmc6
+	 rrcUI42xKd6lscbWcQTBjVTJz8+gAQ4hnbf/o2/8sBfMXyp2W2p/pTTGyvd9acDa8v
+	 N+YDiPB23vcnpw1Zr13qdfJWAcgsj4WzfyecFv22DQt+w7qkaX8ggMIx2jBR2qVeUZ
+	 mjrGLKeth0UGWqB0oZlatdWvWGyS1xExv9rXE+VDi4EfTzeb7S3sUXK25ktbLcJK91
+	 q720c2aLB+GlhTgGOgN1/U+Q0uwVECmgnzGZxW0gLW5d36ZNMnnT9SC9SIjgdSV4qm
+	 UQ/niotDMbN/A==
+Date: Mon, 14 Dec 2026 10:07:56 +0100
 From: Krzysztof Kozlowski <krzk@kernel.org>
 To: Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>
-Cc: stable@vger.kernel.org, Jonathan Cameron <jic23@kernel.org>, 
-	linux-iio@vger.kernel.org, linux-kernel@vger.kernel.org, 
-	David Lechner <dlechner@baylibre.com>, Nuno =?utf-8?B?U8Oh?= <nuno.sa@analog.com>, 
-	Andy Shevchenko <andy@kernel.org>
-Subject: Re: [PATCH] iio: adc: berlin2-adc: init waitqueue before requesting
- IRQs
-Message-ID: <20261214-elite-fluffy-leopard-f0ac33@quoll>
-References: <20261212034811.2883448-1-yuanfuxie@stu.pku.edu.cn>
+Cc: Sangyun Kim <sangyun.kim@snu.ac.kr>, 
+	Kyungwook Boo <bookyungwook@gmail.com>, Frank Li <Frank.Li@kernel.org>, stable@vger.kernel.org, 
+	linux-kernel@vger.kernel.org, dmaengine@vger.kernel.org, Vinod Koul <vkoul@kernel.org>
+Subject: Re: [PATCH] dmaengine: k3dma: set up the tasklet before requesting
+ the IRQ
+Message-ID: <20261214-hysterical-zebu-of-support-4ac97f@quoll>
+References: <20261212041621.2911625-1-yuanfuxie@stu.pku.edu.cn>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -61,67 +60,75 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset=utf-8
 Content-Disposition: inline
-In-Reply-To: <20261212034811.2883448-1-yuanfuxie@stu.pku.edu.cn>
+In-Reply-To: <20261212041621.2911625-1-yuanfuxie@stu.pku.edu.cn>
 
 
-On Sat, 12 Dec 2026 11:48:10 +0800, Yuanfu Xie wrote:
-> berlin2_adc_probe() requests the ADC and temperature-sensor handlers at
-> drivers/iio/adc/berlin2-adc.c:319 and :324 but initializes priv->wq only
-> at :329.  __setup_irq() publishes the new action with *old_ptr = new at
-> kernel/irq/manage.c:1796 and releases desc->lock and request_mutex before
-> it returns (kernel/irq/manage.c:1814 and :1816), so the ADC handler can run
-> as soon as the request at :319 returns, with probe still anywhere between
-> :319 and :329, including the remaining steps up to the second request at
-> :324.
+On Sat, 12 Dec 2026 12:16:20 +0800, Yuanfu Xie wrote:
+> k3_dma_probe() requests the interrupt with devm_request_irq() at
+> drivers/dma/k3dma.c:871, before it initializes what k3_dma_int_handler()
+> and the tasklet it schedules use: d->phy (:885), d->chans (:919), and the
+> tasklet, which is set up by tasklet_setup(&d->task, k3_dma_tasklet)
+> (:953).  d comes from devm_kzalloc_obj() (:838), so d->task.func is still
+> NULL at that point.
 > 
-> priv comes from the zeroed allocation in iio_device_alloc()
-> (drivers/iio/industrialio-core.c:1755), so during that window
-> wq.head.next is NULL and wq.lock has no lockdep class.  If the handler
-> sees DATA_RDY set, berlin2_adc_irq() calls wake_up_interruptible() at
-> :254, __wake_up_common() (kernel/sched/wait.c:97) walks wq.head at :105
-> and dereferences the NULL list entry.  With lockdep enabled the zeroed
-> spinlock is reported first as "trying to register non-static key"
-> (kernel/locking/lockdep.c:1024); the dereference itself is reported as
-> a null-ptr-deref in __wake_up_common().
+> request_irq() unmasks the line before it returns, and the handler has no
+> check for a half-initialized device.  If INT_STAT carries a completion
+> bit when an interrupt arrives in the window, k3_dma_int_handler() sets
+> irq_chan and calls tasklet_schedule(&d->task) (:254-255).  Scheduling
+> succeeds on the zeroed tasklet, and the next softirq runs
+> tasklet_action_common(), which loads t->func and calls it
+> (kernel/softirq.c:999): a call through NULL.  The same window also
+> reaches the handler with d->phy still NULL; the dereference is
+> c = p->vchan at :227.
 > 
-> The report from a KASAN and lockdep kernel with an unmodified module:
-> 
->  BUG: KASAN: null-ptr-deref in __wake_up_common+0x5f/0x140
->  Read of size 8 at addr 0000000000000000 by task repro/90
->  Call Trace:
->   __wake_up_common+0x5f/0x140
->   __wake_up+0x36/0x60
->   berlin2_adc_irq+0x14d/0x160 [berlin2_adc]
->   __handle_irq_event_percpu+0x115/0x430
->   handle_irq_event+0x59/0xc0
 >  BUG: kernel NULL pointer dereference, address: 0000000000000000
->  RIP: 0010:__wake_up_common+0x5f/0x140
->  CR2: 0000000000000000
+>  #PF: supervisor instruction fetch in kernel mode
+>  Oops: Oops: 0010 [#1] SMP KASAN NOPTI
+>  CPU: 1 UID: 0 PID: 80 Comm: repro Tainted: G           O        7.3.0 #1 PREEMPT(lazy)
+>  RIP: 0010:0x0
+>  Call Trace:
+>   <IRQ>
+>   tasklet_action_common+0x187/0x200
+>   handle_softirqs+0xf8/0x570
+>   __irq_exit_rcu+0xf3/0x150
+>   irq_exit_rcu+0xe/0x20
+>   sysvec_irq_work+0x70/0x80
+>   </IRQ>
 > 
-> Move init_waitqueue_head() to just after iio_priv(), before the
-> interrupts are requested.  It only writes priv->wq, needs nothing that is
-> set up later in probe, and allocates no resource, so no error path
-> changes.
+> +0x187 is the return address of the indirect call at +0x182, which
+> dispatches t->func loaded from the zeroed tasklet.
 > 
-> Fixes: 70f1937911ca ("iio: adc: add support for Berlin")
+> Move the spinlock, the pending list and tasklet_setup() above
+> devm_request_irq(), and move the request, d->irq and the LLI pool below
+> the channel initialization, so that every field the handler and the
+> tasklet touch is ready before the line is unmasked.  The failure paths
+> are unchanged: a failed request still returns before the clock is
+> enabled, and a failure after it releases the IRQ through devres as
+> before.  The same window also covers the d->phy access at :226-227,
+> which alone would still leave d->task.func NULL.
+> 
+> Fixes: 8e6152bc660e69f526c6bf163ff0ebfdab90f6cf ("dmaengine: Add hisilicon k3 DMA engine driver")
+> Reported-by: Sangyun Kim <sangyun.kim@snu.ac.kr>
+> Link: https://lore.kernel.org/all/20260610104713.591381-1-jjy600901@snu.ac.kr/
+> Reported-by: Kyungwook Boo <bookyungwook@gmail.com>
+> Link: https://lore.kernel.org/all/20260610104713.591381-1-jjy600901@snu.ac.kr/
 > Cc: stable@vger.kernel.org
 > Signed-off-by: Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>
 > ---
->  drivers/iio/adc/berlin2-adc.c | 2 +-
->  1 file changed, 1 insertion(+), 1 deletion(-)
+>  drivers/dma/k3dma.c | 35 ++++++++++++++++++-----------------
+>  1 file changed, 18 insertions(+), 17 deletions(-)
 > 
-> Tested on a 7.4-rc6 kernel with KASAN and lockdep in QEMU, with the
-> berlin2-adc module built from unmodified source and the probe held for
-> 1000 ms right after the first devm_request_irq() (the ADC handler at
-> :319) returned, while an ADC interrupt was raised on the other CPU: the
-> "trying to register non-static key" report and the null-ptr-deref in
-> __wake_up_common() appeared in 3/3 runs.  With this change applied the
-> same test gave no report in 1/1 run and probe completed.  The system used
-> lacks a Berlin2 SoC, so the syscon regmap, the two interrupts and the
-> interrupt source come from a test module; only the environment is
-> replaced.  checkpatch --strict reports no style problems (the sign-off
-> is added before sending), and the change applies to master
-> b3b75d4f18c4.
+> Tested on v7.3 with KASAN and lockdep: the module under test was built
+> from the unmodified source, and a test module created the platform
+> device and the interrupt controller and injected one completion
+> interrupt while the probe was held after dma_async_device_register().
+> Without this change the guest died in tasklet_action_common() calling
+> through NULL in 4/4 runs; with this change the same injection produced
+> no report and the probe completed, in 1/1 run.  checkpatch --strict
+> reports no errors or warnings; the two alignment checks are on the moved
+> statements, whose indentation was left as it was.  This patch is the same
+> change as the version tested, applied to master b3b75d4f18c4; on master
+> only git am and checkpatch were run.
 > 
 > A reproducer is available privately on request.
 > 
