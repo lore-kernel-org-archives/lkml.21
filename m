@@ -1,55 +1,66 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797280775;
-	b=PTF9DYhdqav/NDvlTAgKzqFFb0tNHLfr753inx15jFYOeHWV7FgyD6EELHWb0ahkkgCJ
-	 t7Jiqh8EyQUszN0LPT436UR3d8MAP/OFgJkNV6nfgGhuYGtrBUmrzENooEe2O1RJh9BIt
-	 Py+WgyNOva0oPVzvbVrgfyEztEQFuCJg76OdaLZmIkBCyg0FmLLlPv1M/aIbrRr35a7AS
-	 vQY+HjOAnDlJIyLcBqjq3PqqSwU0b0FQtOedd8U+/gsioXHbdrh8QztqGZCWHf607CH2u
-	 isz44rX+pF9AfPOreZ5cRdD3VCau3I8KREq6ALgGMMpm1n4cev9K6tMqLUfBA8nEEWA==
+	t=1797280777;
+	b=1qISIm8gWbAmQ+38UBguuZiwEFYOIoEbtGrp+A7o5Tk9AKgWJ3d9RDpHPYHusaqsdU34
+	 YYQBJ03+uYn5MugKG0yvRv0/BvDVEa1j1lLjILWKbMnrWFXdLrRFOMysVLOXByP0m6dYh
+	 CGsF5z9DWNgPiyMGxwZdUZTidcoenUFJuerLrJIlK79GbeFh+7U3KtowBxgR1/ZKl2uVA
+	 OOVb9nnihiHiBUhZ8blxEA3id13id406YE6NmFqvP3H627X8kxbX9CEdT6yOT0ZSlP1P2
+	 Zt9wmtt9zxRNwsIvF9dwsp5rVghNvPeWQI6bnNkzwgPd6anAwxaDqkTOjU/mHRqFIHg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797280775;
-	h=Received:DKIM-Signature:Received:X-Forwarded-Encrypted:
-	 X-Gm-Message-State:X-Received:MIME-Version:References:In-Reply-To:
-	 From:Date:X-Gmail-Original-Message-ID:X-Gm-Features:Message-ID:
-	 Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
-	bh=3PBuUpwPEXCsfCGSP6JPHI8S1r3ggmqAlbOAevV4t8w=;
-	b=3UzTwDQGRApGa7A8w2jA08/9Qn1FU0T6tGwfO9VXRGqyWFslfM5qmmaVIQ/yrjycpcBt
-	 yOlxa0EmjcJZ65yaCxncYY+X1OYcCGVblvl1Qh5j8JmqzycQQO93j1EpzQxIsW1RqX1TB
-	 TV7TPgbfZbuIQO9amuW+IwcbARGBHn+VOjLgGl6DVoKdGKQfqMD2ffRAfVxRXDnUFqcEi
-	 j7AnoSlax4nt8qTuDxWkcoFCGsm66BJYsUFwedZK5i/EIpsl6oGZcnsHM7s/9uDfzf8px
-	 NQ1D6+XOiggD0Fm7HPP80E/O2Fe9De6zbyAGpZriGnTOZuPnxXRQdphsQnMOgkUA8VQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797280777;
+	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
+	 In-Reply-To:References:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=v1vdWXOcvHFAbLlVhNly/jXu1X41WxV9XjkRT9ddUso=;
+	b=fCmk0zSbcrNp6vZMrvO5Y0tegVRNa3T2hGkcrmLMJBFVnusCHcVSRfCzkrymB6Sa8tDH
+	 bW3wSqStgp00jo8Tdz5bvFad6krONwUDBXhIRxRiyMCV9ExBmZh4vMriSvt+Pwr2A/AEp
+	 5niIxIPavcWKhwEaHZUZoP/N80gVt0zkXYnLRSA7TCm4b7tHcizQn+04K8wRTzyXIT7lc
+	 kD6xgwZny4H6uXGeliY/R1CTM9ZeCvpoR8I63+OW2Oj7vBchD+GGEdq7O85LBTyOLPn9B
+	 IRW4wYMGrbO98Ifc+bgRe2kS59TZlzQIBAjw2IIdetQL6T/sQHvhKMpN+jUS9OJkpjQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=BIGYspZD;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=glBiJ44f;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AF580606A31D
-	for <linux-kernel@vger.kernel.org>; Mon, 14 Dec 2026 20:39:35 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6A39F606A324;
+	Mon, 14 Dec 2026 20:39:37 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=BIGYspZD
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 8BE1E1F01566
-	for <linux-kernel@vger.kernel.org>; Mon, 14 Dec 2026 20:39:35 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=glBiJ44f
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 97C771F01568;
+	Mon, 14 Dec 2026 20:39:35 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797280775;
-	bh=3PBuUpwPEXCsfCGSP6JPHI8S1r3ggmqAlbOAevV4t8w=;
-	h=References:In-Reply-To:From:Date:Subject:To:Cc;
-	b=BIGYspZDoP2iKY2goy9T0A3OopBc14rCvFzK6u5gwTHmHZeS0phFIan0IH0OG0WtY
-	 dPS9j5Pn66sjTk/qf5G1hwwm8CF0n6OCIZMD0cRCtGL9FjeWS7xPWuPeftSsglgIx+
-	 jmEL38gMGD3JT1vIe2k8bS5+e1Iz+KjuOJj7r9PrL9CBByLe10Ejcph3T7RwvnPTEn
-	 HqOSApripsjPrV+cF+6vnCDtsXOhkJeUQESbTU6t3/DKQ2MJlVT1LPUlBnh4kmwvMC
-	 2tjFw1v2Ntfdgx+WBe1keNIhS0VwTMPzCgE/ye2Fj/Y92udLw5WM02eedK+Ud2fk8I
-	 yYWaT+biKOVjQ==
-Received: by mail-lf1-f54.google.com with SMTP id 2adb3069b0e04-5c39f13dde3so3144251e87.1
-        for <linux-kernel@vger.kernel.org>; Mon, 14 Dec 2026 12:39:35 -0800 (PST)
-X-Forwarded-Encrypted: i=1; AL+hErFuqsugGh/p0FS7uS0kxZDxHLLK3D3IjCNIqXdt6fuSYDEaZm02ZhCJY3dS9eP+H9hcQ81E0UI7y7K/VkA=@vger.kernel.org
-X-Gm-Message-State: AB4q+uHR8c1fskFdD4SuB6gPg5S4OfvjEal1IxSzqLuKfJewkvO65Hf6
-	+Ayf+zyChrvAL5GmX3tWROyEgODxpyDGOQdQjkluYFOwkAcjrsBF+h+xz4iorOABXchJG5Tl28c
-	2P2+k4N2bVrhUYKDOi3iDjg5PBCOEYSs=
-X-Received: by 2002:a05:6512:114a:b0:5c3:a76e:cbd with SMTP id
- 2adb3069b0e04-5c53f0c4448mr51165e87.61.1797280774370; Mon, 14 Dec 2026
- 12:39:34 -0800 (PST)
+	s=k20260515; t=1797280777;
+	bh=v1vdWXOcvHFAbLlVhNly/jXu1X41WxV9XjkRT9ddUso=;
+	h=From:To:Cc:Subject:Date:In-Reply-To:References;
+	b=glBiJ44fnRCYhbsiGrMcdfcE/mQbjmGbvVkjySTMXch6B/uF5uR1rlLPKzGO7UAjH
+	 8fkAD1t9McWNQRizBBH+I7Z4E1cSiMsc73VMDFRXQSybq6GQnK7PZLzBKXcQ+V6F0S
+	 8wYXEcWhnOAoPY66Czd1MCYTzxTgqYaGxVBu3oBJl678T18d/pvb7SYuX3Z7B4ulYl
+	 vJJWg2P1kbGfAAFzAygkpHsuD53xkJUFUl448LBUTgL5bnxpfUgARxqN7Bt84FHuzc
+	 izfG+pVkuKarR8WFOQA3T/8uhSwsOaHn7tGJQKXmAtt1I+yKe3nPD1zjIQTXfSxRtK
+	 /xNbuxf+fUJNw==
+From: Sasha Levin <sashal@kernel.org>
+To: Namhyung Kim <namhyung@kernel.org>
+Cc: Sasha Levin <sashal@kernel.org>,
+	Arnaldo Carvalho de Melo <acme@kernel.org>,
+	Ian Rogers <irogers@google.com>,
+	Peter Zijlstra <peterz@infradead.org>,
+	Ingo Molnar <mingo@redhat.com>,
+	Mark Rutland <mark.rutland@arm.com>,
+	Alexander Shishkin <alexander.shishkin@linux.intel.com>,
+	Jiri Olsa <jolsa@kernel.org>,
+	Adrian Hunter <adrian.hunter@intel.com>,
+	James Clark <james.clark@linaro.org>,
+	linux-perf-users@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	regressions@lists.linux.dev
+Subject: Re: [PATCH] perf build: Do not use the mypy cache
+Date: Mon, 14 Dec 2026 15:39:34 -0500
+Message-ID: <20261214203934.2469454-1-sashal@kernel.org>
+X-Mailer: git-send-email 2.53.0
+In-Reply-To: <179654151587.3099664.17751006330912880418.b4-ty@b4>
+References: <20261204164752.853673-1-sashal@kernel.org> <179654151587.3099664.17751006330912880418.b4-ty@b4>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -59,33 +70,22 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <20261212-stub-devm_mux_state_get_from_np-v1-1-3e85df1e4b49@analog.com>
- <CAD++jLmhkx_n2bnuVwUDtW4ZyiXc_5GZRbup3juZ52uFNh8Zgw@mail.gmail.com> <ax7nkn6SiEsz9P5W@analog.com>
-In-Reply-To: <ax7nkn6SiEsz9P5W@analog.com>
-From: Linus Walleij <linusw@kernel.org>
-Date: Mon, 14 Dec 2026 21:39:21 +0100
-X-Gmail-Original-Message-ID: <CAD++jLkdUKaoQCLvSRwXuWe9_r5pX+QO6O5Nq12+S+v3yTCxtw@mail.gmail.com>
-X-Gm-Features: Aa3M54pkH_y6C5GzC4jyTh_Cu746Lbu2goUkx8U7k9seX7pwT09wq0T2aPD3gF0
-Message-ID: <CAD++jLkdUKaoQCLvSRwXuWe9_r5pX+QO6O5Nq12+S+v3yTCxtw@mail.gmail.com>
-Subject: Re: [PATCH] mux: consumer: define stub for devm_mux_state_get_from_np()
-To: =?UTF-8?Q?Alvin_=C5=A0ipraga?= <alvin.sipraga@analog.com>
-Cc: Fabio Forni <development@redaril.me>, Peter Rosin <peda@lysator.liu.se>, 
-	Frank Li <Frank.Li@nxp.com>, linux-kernel@vger.kernel.org
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
 
-On Sun, Dec 13, 2026 at 7:58=E2=80=AFPM Alvin =C5=A0ipraga <alvin.sipraga@a=
-nalog.com> wrote:
+On Sat, Dec 05, 2026 at 11:18:35PM -0800, Namhyung Kim wrote:
+> Applied to perf-tools-next, thanks!
 
-> That said, it seems Peter is not too active in accepting mux changes
-> these days, so it could take some time. But this is a very minor issue
-> so it can certainly wait.
+Thanks! Could it go in through perf-tools for 7.4 instead?
 
-The current mail list storm (nothing to do with this patch, caused by
-AI-fuelled fixes) isn't exactly decreasing the load either.
+b3e9c396d0ac ("perf build: Make mypy build test opt-out (NO_MYPY=1)")
+is new in 7.4-rc1, so without this 7.4 ships with a perf build that
+fails at random where a recent mypy is installed (2.4.1 in KernelCI).
+Their arm64 perf build of mainline has failed this way in 21 of 29
+builds since December 5, the last one on Sunday:
 
-I think I could use a co-maintainer? Peter, do you need assistance?
-(Not nominating myself!)
+https://files.kernelci.org/kbuild-gcc-14-arm64-perf-6b1ed5201849c4b8720d6d9e/build.log.gz
 
-Yours,
-Linus Walleij
+-- 
+Thanks,
+Sasha
