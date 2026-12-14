@@ -1,54 +1,54 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=82.195.75.108
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797291490;
-	b=oFx7WZy4x8vIv6tg9wPI/jizycegy4n38e8VsXjBwEtxbA2kTJbjLTBDovnzxabvq4yg
-	 h1jyGK8eRrzz7cMv7aQ9YfJe7Kh7ckTxOSZ5xPm1PfQzTy4CFqlSpQFZe67mXlk2wTwGj
-	 FY9BGb5fwuQj2RwzZXEm8pbd8EfNzBYIXA7zkJyUc3Nxa/rpFo6uoIhoi20vRaiGjoyJj
-	 Vte5sZd+OClUWGg1ulQOYMTyMMIxbiAQ8LbdFnxZtHlmMnTl5fwUbh7Cvi0AsoVES6RAl
-	 sBum5Sk4vxmjWqmYH1UB5g5j6ECISdTWLnIoFx70NgIzWT6ANfzIiLAUAlc56Bo5LyA==
+	t=1797291492;
+	b=F4+LF609q3wmx5hHLO58xEV5fQD5bQvFcX+wdrqZFrTooUyWp2aPZ0pQrEtA22Q5r/xb
+	 BuAFIrU000GxXdN75/s7rXMdnHeDuyGF8pUPVnE8sYDfxufmltSaTFz7DvlOSUBxMalTr
+	 JyIabZHEg4WHHJyumVRqTSFqtqiraCGFOLHRhh9iES8kmasSrJM0jesmUsmhhNjblVIkh
+	 E8gBz9VtaZ0Dm3FUPtsZxpBp3uT70DOE9EI46IjtQlEtUe9dzVEpjYqTrupHqzjMfdny5
+	 AqrdyhwFoCOy5iKG4WqHNT2Ay6Kvr4OGAv2ZjePW6DoEj09n13qLuM9fHqWB3TCIAkQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797291490;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797291492;
 	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
-	 Message-Id:X-Mailer:MIME-Version:Content-Transfer-Encoding:
-	 X-Debian-User;
-	bh=ODP7YuzUAvKFL/09dOvj8Q4fLZoOnnmwtgisUmPhtSU=;
-	b=aWdsGxgt/X6io1pPZAgkPAL3v0dTtyydOiTToC3c/QuKdkaIOVQDyYktzP1+yJ5rhHl/
-	 aU5boMNNt52kky+RBogFGIbm/aRWESoaRDUb1kt0Ep1YlEtqE61zoT7T9fUtgESPufx2g
-	 oQlChRBo1nMuhz8uvsguPAcOvHox3Xyh/TvUnsVA5Wt5vzruy5ujpAtWKw41NKxiO0clu
-	 wmOsJWkoNjO4DVYGV80AkMkoYWzhtyS174gFyQjT79NMemc/R1zXy7T/acR3Ha7sNeBmT
-	 lucpkZLT4vnLn3CF9FwnfEA2Z9nFzbNjiUBfdLPRmOGqHoqB6hofu1khAmYIFE0zUUg==
+	 Message-Id:X-Mailer:In-Reply-To:References:MIME-Version:
+	 Content-Transfer-Encoding:X-Debian-User;
+	bh=0mhpxWGF8X/uyNtpVphUxiMZtgHHTwaZ6WE91qLtBME=;
+	b=3wRwlSNtU6GQTWJqbmV+ldsO+RPK1oE/qfwSGC8eTIyO4EbKUeRiPh0JWB4Sqmtv+K5r
+	 qMi6JoF+lTInWSswOc5NIy28d73nBsdoJ1ogq8zD5R7hfPY3KAVMUL7/e9aizEwA8uP5+
+	 tf28gGuJpHTFsHCpNNogbmCmVh4f2LcuVTTh6H9b6PJlo0S563p4D1sVIGHzguJI8xOF5
+	 t+jbvLS8N/pCll5LFhC26rH4FDV68O3YIG0xw4MIbhnl3t6xrgF/06XUFcoHvG+zURNXf
+	 iSg5O5Z+YxS65qlPN+mUxt6FB3shzF04o84fXQSxY7o9t4M3WmZcOG+hT58X/v9TMmg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=debian.org;
 	spf=pass smtp.mailfrom=debian.org;
-	dkim=pass header.d=debian.org header.i=@debian.org header.a=rsa-sha256 header.s=smtpauto.stravinsky header.b=mcWmZ+4O;
+	dkim=pass header.d=debian.org header.i=@debian.org header.a=rsa-sha256 header.s=smtpauto.stravinsky header.b=h0oPfetP;
 	arc=none smtp.remote-ip=82.195.75.108
 Received: from stravinsky.debian.org (stravinsky.debian.org [82.195.75.108])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange ECDHE (prime256v1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1AB3B606A31D;
-	Mon, 14 Dec 2026 23:38:09 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 1AB3B606A31D
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AA78B606A331;
+	Mon, 14 Dec 2026 23:38:11 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org AA78B606A331
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=debian.org
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=debian.org
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=debian.org header.i=@debian.org header.a=rsa-sha256 header.s=smtpauto.stravinsky header.b=mcWmZ+4O
+	dkim=pass (2048-bit key) header.d=debian.org header.i=@debian.org header.a=rsa-sha256 header.s=smtpauto.stravinsky header.b=h0oPfetP
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed; d=debian.org;
 	s=smtpauto.stravinsky; h=X-Debian-User:Content-Transfer-Encoding:MIME-Version
-	:Message-Id:Date:Subject:Cc:To:From:Reply-To:Content-Type:Content-ID:
-	Content-Description:In-Reply-To:References;
-	bh=ODP7YuzUAvKFL/09dOvj8Q4fLZoOnnmwtgisUmPhtSU=; b=mcWmZ+4OneJTaQ/ZDDsuk3vZpm
-	8odL1/RW9iijOvKjDv7StgA6TZpt91awuSu+z9CAEJ48mSNbNTo2SLEGnLb00/LBZ8IHF3JiB2EF6
-	kWsmraq93mdFxiRJ1u+oPHbPcwfnggitTiMgk0QM38MDG9DHnbU1yd7TKDEfOyNHfYOB/Q/Fmn5R4
-	qX+IHQSygfL9PsKLoIEL+YxYVWQR4pGF7S3d/UsMOFA3vxtICkpe2rygBBU4/sI5f0auN+4ekAxTz
-	qndVJXggxZLpif6uUqrMQaV11fsJBQfz/5m9BvVv/4DGF2suGbSVKdn+vVAT4nRPjzEyOmVa3ymly
-	Z6QCx5gw==;
+	:References:In-Reply-To:Message-Id:Date:Subject:Cc:To:From:Reply-To:
+	Content-Type:Content-ID:Content-Description;
+	bh=0mhpxWGF8X/uyNtpVphUxiMZtgHHTwaZ6WE91qLtBME=; b=h0oPfetPXLhyAGFaJue1i0jV6e
+	ukJ9NKAsYXibOOxCCtCRg1/Oqo1ckkWhKyBug2gzYm8CDzg2d0QJw+i9g5GcmpSZSREaWajbyuY8k
+	g7zkdKqSsQE9YaPF8wxUEFS2bP6lfFy/y7e7bncqC+15ddAC83heDcihSsfhwgcQDAo2wwhZG0yYT
+	b2c/V9A3FGdYvSgkH9Amw/wX1jWMkgO02A+au5dv4a7QiIoohsVXHHaixHqNMReh3QYTb3gFN8Sfn
+	Iabw0U//Pn+LvFREorq+j0/oe72EIbgmEwqVPtsrApMl5M4xiQmcRHDJKt88dFSWDyZzdikYo8gcF
+	Jj1f8vsg==;
 Received: from authenticated-user
 	by stravinsky.debian.org with esmtpsa (TLS1.3:ECDHE_X25519__RSA_PSS_RSAE_SHA256__AES_256_GCM:256)
 	(Exim 4.96)
 	(envelope-from <fourdollars@debian.org>)
-	id 1xdFcJ-0042pL-0y;
-	Mon, 14 Dec 2026 23:38:04 +0000
+	id 1xdFcM-0042pL-0O;
+	Mon, 14 Dec 2026 23:38:06 +0000
 From: Shih-Yuan Lee <fourdollars@debian.org>
 To: Takashi Iwai <tiwai@suse.com>,
 	Jaroslav Kysela <perex@perex.cz>
@@ -57,10 +57,12 @@ Cc: Andrea Righi <arighi@nvidia.com>,
 	linux-doc@vger.kernel.org,
 	linux-kernel@vger.kernel.org,
 	Shih-Yuan Lee <fourdollars@debian.org>
-Subject: [PATCH v4 0/2] ALSA: hda/cs420x: Add MacBook8,1 speaker and headset mic support
-Date: Tue, 15 Dec 2026 07:37:12 +0800
-Message-Id: <20261214233714.30393-1-fourdollars@debian.org>
+Subject: [PATCH v4 1/2] ALSA: hda/cs420x: Add CS4208 TDM speaker fixup for MacBook8,1
+Date: Tue, 15 Dec 2026 07:37:13 +0800
+Message-Id: <20261214233714.30393-2-fourdollars@debian.org>
 X-Mailer: git-send-email 2.39.5
+In-Reply-To: <20261214233714.30393-1-fourdollars@debian.org>
+References: <20261214233714.30393-1-fourdollars@debian.org>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -73,72 +75,455 @@ MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 X-Debian-User: fourdollars
 
-This series adds speaker and 3.5 mm combo-jack headset microphone support
-for the 12-inch MacBook (MacBook8,1, Cirrus Logic CS4208 SSID 106b:6400).
+The 12-inch MacBook (MacBook8,1, codec SSID 0x106b:0x6400) drives four
+Maxim MAX98357B Class-D TDM digital speaker amplifiers via CS4208 digital
+pin 0x1d (converter 0x0a) enabled through codec GPIO0.  The two left
+amplifiers latch TDM slot 4 (ch 0) and the two right amplifiers latch
+slot 12 (ch 1), while slots 0 and 16 (ch 2/ch 3) are unused.
 
-Per Takashi's suggestion, this series is now scoped strictly to Cirrus
-codec changes (sound/hda/codecs/cirrus/cs420x.c and models.rst); the
-generic HD-audio core lifecycle fixes from v3 will be submitted in a
-separate follow-up series.
+Add a CS4208_MB81 fixup that:
+- Applies explicit MacBook8,1 pin defaults with pin 0x1d retasked as a
+  fixed internal digital output (0x904600f0).
+- Constrains the digital playback PCM (paired with ALSA UCM2 SplitPCM
+  for stereo speaker routing) to the 4-channel, 44.1 kHz, S16_LE TDM
+  frame format (0x4013) with a { FL, FR, NA, NA } channel map so
+  userspace does not treat it as 4.0 surround.
+- Programs the Boot Camp CONF_0807 NID 0x24 TDM and A1 combo-jack
+  coefficients directly on init/resume (instead of cs4208_coef_init_verbs)
+  and sets the converter channel count (AC_VERB_SET_CVT_CHAN_COUNT) on
+  stream prepare.
+- Enables the parsed digital speaker converter before control creation so
+  IEC958 starts unmuted, and disables analog-to-SPDIF stream sharing
+  under controls_rwsem -> spdif_mutex (clearing WRITE access on
+  multiout.share_spdif_kctl, clearing share_spdif, then emitting
+  INFO | VALUE notification) so analog headphone playback cannot
+  cross-route onto or clamp against the 4ch TDM converter.
+- Serializes GPIO0 speaker amplifier power updates under gpio_mutex
+  (pinning runtime PM via CLASS(snd_hda_power_pm) beforehand to preserve
+  runtime PM -> gpio_mutex ordering) across init, resume, and headphone
+  jack plug/unplug events, checking is_jack_detectable() and
+  HDA_JACK_PRESENT so jack_detect=0 phantom jacks do not mute speakers.
 
-Patch 1/2 adds the MacBook8,1 CS4208 TDM digital speaker fixup (NID 0x1d /
-converter 0x0a, GPIO0 amplifier power, { FL, FR, NA, NA } channel map, and
-disabled analog-to-SPDIF sharing).
-
-Patch 2/2 adds asynchronous 3.5 mm TRRS headset microphone polarity
-detection (CTIA / OMTP / 3-pole headphone) on pin 0x18 via the CS4208
-HS3/HS4 impedance detector.
-
-Changes in v4:
-- Drop the generic HD-audio core patch (bind.c/jack.c) from this series
-  so Cirrus-specific changes can be reviewed and merged independently.
-- Patch 1/2:
-  - Check is_jack_detectable() in cs4208_mb81_hp_present() so
-    jack_detect=0 configurations do not treat phantom jacks as plugged.
-  - Access spec->gen.multiout.share_spdif_kctl directly instead of
-    snd_hda_find_mixer_ctl(), and emit SNDRV_CTL_EVENT_MASK_INFO | VALUE
-    after clearing share_spdif.
-- Patch 2/2:
-  - Register the lifecycle device as SNDRV_DEV_JACK (after CS4208 jacks)
-    instead of SNDRV_DEV_CONTROL, which snd_device_free_all() skips in
-    pass 1, so hs_detect_work is always drained before CS4208 jack free.
-  - Make cs4208_mb81_dev_disconnect() strictly non-blocking to avoid
-    deadlocking when azx_acquire_irq() invokes snd_card_disconnect()
-    synchronously under bus->core.cmd_mutex; drain synchronously only in
-    .dev_free() and cs_remove().
-  - Track mb81->hs_detected so normal runtime resume restores the cached
-    HS switch immediately without re-running destructive impedance
-    detection (avoiding mid-stream capture dropouts and D0 wake inflation)
-    while still re-detecting on boot, S3/S4 resume, and D3 insertions.
-  - Re-check hs_stopping inside hs_mutex in cs4208_mb81_hp_cb().
-  - In cs4208_mb81_hs_detect_work(), preserve the debounce PM reference
-    and defer if a newer debounced timer is already pending after waking
-    from snd_hda_power_up(); move non-blocking cancel_delayed_work()
-    under hs_mutex across hp_cb(), cs_suspend(), and cs_init().
-  - In cs4208_mb81_hs_detect_locked() out_abort, preserve hs_mic_present
-    on bus read errors instead of clearing it without syncing the jack.
-
-Testing and tooling note:
-- Runtime-tested on MacBook8,1 (CS4208 SSID 106b:6400) via DKMS: cold
-  boot auto-match, 4ch TDM speakers, read-only IEC958 Default PCM switch,
-  TRRS headset mic detection/plug-unplug, runtime PM, and S3
-  suspend/resume.
-- Compile-tested per commit with W=1 under CONFIG_PM=y and CONFIG_PM=n;
-  checkpatch.pl --strict clean.
-- Concurrency and lifecycle fixes were cross-checked with a Promela/SPIN
-  model and automated review tooling (sashiko).
-
-Link: https://lore.kernel.org/linux-sound/20261209143431.19529-1-fourdollars@debian.org/
-
-Shih-Yuan Lee (2):
-  ALSA: hda/cs420x: Add CS4208 TDM speaker fixup for MacBook8,1
-  ALSA: hda/cs420x: Support headset mic type detection on MacBook8,1
-
+Link: https://bugzilla.kernel.org/show_bug.cgi?id=110561
+Signed-off-by: Shih-Yuan Lee <fourdollars@debian.org>
+---
  Documentation/sound/hd-audio/models.rst |   2 +
- sound/hda/codecs/cirrus/cs420x.c        | 949 +++++++++++++++++++++++-
- 2 files changed, 945 insertions(+), 6 deletions(-)
+ sound/hda/codecs/cirrus/cs420x.c        | 289 +++++++++++++++++++++++-
+ 2 files changed, 286 insertions(+), 5 deletions(-)
 
-
-base-commit: b3edb5894c81528937dcd2f9d8e61072d1a98f04
+diff --git a/Documentation/sound/hd-audio/models.rst b/Documentation/sound/hd-audio/models.rst
+index 120430450014..edcc71f9b956 100644
+--- a/Documentation/sound/hd-audio/models.rst
++++ b/Documentation/sound/hd-audio/models.rst
+@@ -800,6 +800,8 @@ mbp11
+     MacBookPro 11,2
+ macmini
+     MacMini 7,1
++mb81
++    MacBook 8,1 (12-inch Retina)
+ auto
+     BIOS setup (default)
+ 
+diff --git a/sound/hda/codecs/cirrus/cs420x.c b/sound/hda/codecs/cirrus/cs420x.c
+index 160c4e10714e..f2cc5dccfdd4 100644
+--- a/sound/hda/codecs/cirrus/cs420x.c
++++ b/sound/hda/codecs/cirrus/cs420x.c
+@@ -6,6 +6,7 @@
+  */
+ 
+ #include <linux/init.h>
++#include <linux/mutex.h>
+ #include <linux/slab.h>
+ #include <linux/module.h>
+ #include <sound/core.h>
+@@ -17,6 +18,10 @@
+ #include "hda_jack.h"
+ #include "../generic.h"
+ 
++struct cs4208_mb81_data {
++	struct mutex gpio_mutex; /* serializes jack-to-GPIO updates */
++};
++
+ struct cs_spec {
+ 	struct hda_gen_spec gen;
+ 
+@@ -31,6 +36,9 @@ struct cs_spec {
+ 	/* for MBP SPDIF control */
+ 	int (*spdif_sw_put)(struct snd_kcontrol *kcontrol,
+ 			    struct snd_ctl_elem_value *ucontrol);
++
++	/* for MacBook 8,1 TDM digital speakers (NULL on other models) */
++	struct cs4208_mb81_data *mb81;
+ };
+ 
+ /* available models with CS420x */
+@@ -118,12 +126,61 @@ static inline void cs_vendor_coef_set(struct hda_codec *codec, unsigned int idx,
+  * HP/SPK/SPDIF
+  */
+ 
++static hda_nid_t cs4208_mb81_hp_pin(struct hda_codec *codec)
++{
++	struct cs_spec *spec = codec->spec;
++	const struct auto_pin_cfg *cfg = &spec->gen.autocfg;
++
++	if (cfg->hp_outs)
++		return cfg->hp_pins[0];
++	if (cfg->line_outs && cfg->line_out_type == AUTO_PIN_HP_OUT)
++		return cfg->line_out_pins[0];
++	return 0;
++}
++
++static bool cs4208_mb81_hp_present(struct hda_codec *codec)
++{
++	hda_nid_t hp_pin = cs4208_mb81_hp_pin(codec);
++
++	return hp_pin && is_jack_detectable(codec, hp_pin) &&
++	       snd_hda_jack_detect_state(codec, hp_pin) == HDA_JACK_PRESENT;
++}
++
++static void cs4208_mb81_update_gpio(struct hda_codec *codec, bool write_mask)
++{
++	struct cs_spec *spec = codec->spec;
++	struct cs4208_mb81_data *mb81 = spec->mb81;
++	bool hp_present;
++
++	/*
++	 * Pin runtime PM before taking gpio_mutex so verbs inside the lock
++	 * cannot trigger runtime resume -> cs_init() -> gpio_mutex deadlock.
++	 */
++	CLASS(snd_hda_power_pm, pm)(codec);
++	mutex_lock(&mb81->gpio_mutex);
++	hp_present = cs4208_mb81_hp_present(codec);
++	spec->gpio_data = hp_present ?
++		spec->gpio_eapd_hp : spec->gpio_eapd_speaker;
++	if (write_mask)
++		snd_hda_codec_set_gpio(codec, spec->gpio_mask, spec->gpio_dir,
++				       spec->gpio_data, 0);
++	else
++		snd_hda_codec_write(codec, 0x01, 0,
++				    AC_VERB_SET_GPIO_DATA, spec->gpio_data);
++	mutex_unlock(&mb81->gpio_mutex);
++}
++
+ static void cs_automute(struct hda_codec *codec)
+ {
+ 	struct cs_spec *spec = codec->spec;
+ 
+ 	snd_hda_gen_update_outputs(codec);
+ 
++	if (spec->mb81) {
++		cs4208_mb81_update_gpio(codec, false);
++		return;
++	}
++
+ 	if (spec->gpio_eapd_hp || spec->gpio_eapd_speaker) {
+ 		if (spec->gen.automute_speaker)
+ 			spec->gpio_data = spec->gen.hp_jack_present ?
+@@ -193,6 +250,34 @@ static const struct hda_verb cs4208_coef_init_verbs[] = {
+ 	{} /* terminator */
+ };
+ 
++/*
++ * MacBook 8,1 NID 0x24 vendor coefficients (from Apple Boot Camp CONF_0807):
++ * configures the 4-channel TDM speaker link on TX1 (CIR 0x00/0x03/0x04/0x05/
++ * 0x1f/0x36) and board-specific A1 combo-jack sense parameters (CIR 0x33/0x34)
++ * in place of the generic cs4208_coef_init_verbs sequence.
++ */
++static const struct hda_verb cs4208_mb81_coef_verbs[] = {
++	{0x01, AC_VERB_SET_POWER_STATE, 0x00}, /* AFG: D0 */
++	{0x24, AC_VERB_SET_PROC_STATE, 0x01},  /* VPW: processing on */
++	{0x24, AC_VERB_SET_COEF_INDEX, 0x0000},
++	{0x24, AC_VERB_SET_PROC_COEF, 0x00c4}, /* ASP/TDM master & frame config */
++	{0x24, AC_VERB_SET_COEF_INDEX, 0x0003},
++	{0x24, AC_VERB_SET_PROC_COEF, 0x0baa}, /* TX1/RX1 TDM slot format */
++	{0x24, AC_VERB_SET_COEF_INDEX, 0x0004},
++	{0x24, AC_VERB_SET_PROC_COEF, 0x0c04}, /* TX1 ch 0: slot 4, ch 1: slot 12 */
++	{0x24, AC_VERB_SET_COEF_INDEX, 0x0005},
++	{0x24, AC_VERB_SET_PROC_COEF, 0x1000}, /* TX1 ch 2: slot 0, ch 3: slot 16 */
++	{0x24, AC_VERB_SET_COEF_INDEX, 0x001f},
++	{0x24, AC_VERB_SET_PROC_COEF, 0x0000}, /* ASP/digital routing control */
++	{0x24, AC_VERB_SET_COEF_INDEX, 0x0033},
++	{0x24, AC_VERB_SET_PROC_COEF, 0x0821}, /* A1 ICS (MB8,1 combo jack) */
++	{0x24, AC_VERB_SET_COEF_INDEX, 0x0034},
++	{0x24, AC_VERB_SET_PROC_COEF, 0x3b21}, /* A1 Enable/threshold (MB8,1) */
++	{0x24, AC_VERB_SET_COEF_INDEX, 0x0036},
++	{0x24, AC_VERB_SET_PROC_COEF, 0x0034}, /* ASP clock/interface config */
++	{} /* terminator */
++};
++
+ /* Errata: CS4207 rev C0/C1/C2 Silicon
+  *
+  * http://www.cirrus.com/en/pubs/errata/ER880C3.pdf
+@@ -259,12 +344,17 @@ static int cs_init(struct hda_codec *codec)
+ 		snd_hda_sequence_write(codec, cs_errata_init_verbs);
+ 		snd_hda_sequence_write(codec, cs_coef_init_verbs);
+ 	} else if (spec->vendor_nid == CS4208_VENDOR_NID) {
+-		snd_hda_sequence_write(codec, cs4208_coef_init_verbs);
++		if (spec->mb81)
++			snd_hda_sequence_write(codec, cs4208_mb81_coef_verbs);
++		else
++			snd_hda_sequence_write(codec, cs4208_coef_init_verbs);
+ 	}
+ 
+ 	snd_hda_gen_init(codec);
+ 
+-	if (spec->gpio_mask)
++	if (spec->mb81)
++		cs4208_mb81_update_gpio(codec, true);
++	else if (spec->gpio_mask)
+ 		snd_hda_codec_set_gpio(codec, spec->gpio_mask, spec->gpio_dir,
+ 				       spec->gpio_data, 0);
+ 
+@@ -558,6 +648,7 @@ enum {
+ 	CS4208_MBA6,
+ 	CS4208_MBP11,
+ 	CS4208_MACMINI,
++	CS4208_MB81,
+ 	CS4208_GPIO0,
+ };
+ 
+@@ -566,6 +657,7 @@ static const struct hda_model_fixup cs4208_models[] = {
+ 	{ .id = CS4208_MBA6, .name = "mba6" },
+ 	{ .id = CS4208_MBP11, .name = "mbp11" },
+ 	{ .id = CS4208_MACMINI, .name = "macmini" },
++	{ .id = CS4208_MB81, .name = "mb81" },
+ 	{}
+ };
+ 
+@@ -578,6 +670,7 @@ static const struct hda_quirk cs4208_fixup_tbl[] = {
+ static const struct hda_quirk cs4208_mac_fixup_tbl[] = {
+ 	SND_PCI_QUIRK(0x106b, 0x5d00, "MacBookPro 11,1", CS4208_MBP11),
+ 	SND_PCI_QUIRK(0x106b, 0x5e00, "MacBookPro 11,2", CS4208_MBP11),
++	SND_PCI_QUIRK(0x106b, 0x6400, "MacBook 8,1", CS4208_MB81),
+ 	SND_PCI_QUIRK(0x106b, 0x6c00, "MacMini 7,1", CS4208_MACMINI),
+ 	SND_PCI_QUIRK(0x106b, 0x7100, "MacBookAir 6,1", CS4208_MBA6),
+ 	SND_PCI_QUIRK(0x106b, 0x7200, "MacBookAir 6,2", CS4208_MBA6),
+@@ -664,6 +757,177 @@ static void cs4208_fixup_spdif_switch(struct hda_codec *codec,
+ 	}
+ }
+ 
++static const struct hda_pcm_stream cs4208_mb81_dig_playback = {
++	.channels_min = 4,
++	.channels_max = 4,
++	.rates = SNDRV_PCM_RATE_44100,
++	.formats = SNDRV_PCM_FMTBIT_S16_LE,
++	.maxbps = 16,
++};
++
++/*
++ * Although the TDM frame carries 4 slots, the two left-side MAX98357B amps
++ * both latch slot 4 (ch 0 = FL) and the two right-side amps latch slot 12
++ * (ch 1 = FR); slots 0 and 16 (ch 2/ch 3) are unused.  Mark ch 2/ch 3 NA so
++ * userspace treats the speakers as stereo rather than 4.0 surround.
++ */
++static const struct snd_pcm_chmap_elem cs4208_mb81_chmaps[] = {
++	{ .channels = 4,
++	  .map = { SNDRV_CHMAP_FL, SNDRV_CHMAP_FR,
++		   SNDRV_CHMAP_NA, SNDRV_CHMAP_NA } },
++	{ }
++};
++
++static int cs4208_mb81_dig_playback_prepare(struct hda_pcm_stream *hinfo,
++					    struct hda_codec *codec,
++					    unsigned int stream_tag,
++					    unsigned int format,
++					    struct snd_pcm_substream *substream)
++{
++	struct cs_spec *spec = codec->spec;
++	int err;
++
++	err = snd_hda_multi_out_dig_prepare(codec, &spec->gen.multiout,
++					    stream_tag, format, substream);
++	if (err < 0)
++		return err;
++
++	snd_hda_codec_write(codec, hinfo->nid, 0, AC_VERB_SET_CVT_CHAN_COUNT,
++			    substream->runtime->channels - 1);
++	return 0;
++}
++
++static void cs4208_mb81_hp_cb(struct hda_codec *codec,
++			      struct hda_jack_callback *cb)
++{
++	cs_automute(codec);
++}
++
++/*
++ * MacBook 8,1 drives 4x MAX98357B TDM digital speaker amplifiers via
++ * digital pin 0x1d (converter 0x0a) enabled by GPIO0.
++ */
++static void cs4208_fixup_mb81(struct hda_codec *codec,
++			      const struct hda_fixup *fix, int action)
++{
++	static const struct hda_pintbl pincfgs[] = {
++		{ 0x10, 0x002b4020 }, /* Headphone */
++		{ 0x11, 0x400000f0 },
++		{ 0x12, 0x400000f0 },
++		{ 0x13, 0x400000f0 },
++		{ 0x14, 0x400000f0 },
++		{ 0x15, 0x400000f0 },
++		{ 0x16, 0x400000f0 },
++		{ 0x17, 0x400000f0 },
++		{ 0x18, 0x00ab9030 }, /* Headset Mic */
++		{ 0x19, 0x90a60100 }, /* Internal Mic */
++		{ 0x1a, 0x400000f0 },
++		{ 0x1b, 0x400000f0 },
++		{ 0x1c, 0x400000f0 },
++		{ 0x1d, 0x904600f0 }, /* Internal TDM speaker digital out */
++		{ 0x1e, 0x400000f0 },
++		{ 0x1f, 0x400000f0 },
++		{ 0x20, 0x400000f0 },
++		{ 0x21, 0x400000f0 },
++		{ 0x22, 0x400000f0 },
++		{ }
++	};
++	struct cs_spec *spec = codec->spec;
++	struct cs4208_mb81_data *mb81;
++	struct hda_jack_callback *cb;
++	struct snd_kcontrol *kctl;
++	hda_nid_t hp_pin, dig_nid;
++
++	switch (action) {
++	case HDA_FIXUP_ACT_PRE_PROBE:
++		mb81 = kzalloc_obj(*mb81);
++		if (!mb81) {
++			codec_err(codec,
++				  "Failed to allocate MacBook 8,1 fixup data\n");
++			return;
++		}
++		mutex_init(&mb81->gpio_mutex);
++		spec->mb81 = mb81;
++		snd_hda_apply_pincfgs(codec, pincfgs);
++		spec->gen.stream_digital_playback = &cs4208_mb81_dig_playback;
++		spec->gpio_eapd_hp = 0;
++		spec->gpio_eapd_speaker = 1;
++		spec->gpio_mask = 0x01; /* GPIO0 (speaker amp enable) */
++		spec->gpio_dir = 0x01;  /* GPIO0 output */
++		spec->gpio_data = spec->gpio_eapd_speaker;
++		break;
++	case HDA_FIXUP_ACT_PROBE:
++		if (!spec->mb81)
++			return;
++		hp_pin = cs4208_mb81_hp_pin(codec);
++		if (hp_pin && is_jack_detectable(codec, hp_pin)) {
++			cb = snd_hda_jack_detect_enable_callback(codec, hp_pin,
++								 cs4208_mb81_hp_cb);
++			if (IS_ERR(cb))
++				codec_warn(codec,
++					   "Failed to register HP jack callback: %pe\n",
++					   cb);
++		}
++		/*
++		 * Enable the digital speaker converter before control build so
++		 * IEC958 starts unmuted; upper byte sets DIGI_CONVERT_2 (0x01)
++		 * matching Apple firmware.
++		 */
++		dig_nid = spec->gen.multiout.dig_out_nid;
++		if (dig_nid)
++			snd_hda_codec_write_cache(codec, dig_nid, 0,
++						  AC_VERB_SET_DIGI_CONVERT_1,
++						  AC_DIG1_ENABLE |
++						  AC_DIG1_COPYRIGHT |
++						  (0x01 << 8));
++		break;
++	case HDA_FIXUP_ACT_BUILD:
++		if (!spec->mb81)
++			return;
++		/*
++		 * Never mirror 2-channel analog HP playback onto the 4-channel
++		 * TDM speaker converter or clamp HP stream capabilities to it.
++		 * Follow controls_rwsem -> spdif_mutex ordering and drop WRITE
++		 * permission before clearing share_spdif so concurrent ioctls
++		 * during reconfig cannot race and leave share_spdif stuck at 1.
++		 */
++		scoped_guard(rwsem_write, &codec->card->controls_rwsem) {
++			kctl = spec->gen.multiout.share_spdif_kctl;
++			if (kctl)
++				kctl->vd[0].access &= ~SNDRV_CTL_ELEM_ACCESS_WRITE;
++			scoped_guard(mutex, &codec->spdif_mutex)
++				spec->gen.multiout.share_spdif = 0;
++			if (kctl)
++				snd_ctl_notify(codec->card,
++					       SNDRV_CTL_EVENT_MASK_INFO |
++					       SNDRV_CTL_EVENT_MASK_VALUE,
++					       &kctl->id);
++		}
++		break;
++	}
++}
++
++static int cs_build_pcms(struct hda_codec *codec)
++{
++	struct cs_spec *spec = codec->spec;
++	int err;
++
++	err = snd_hda_gen_build_pcms(codec);
++	if (err < 0)
++		return err;
++
++	if (spec->mb81 && spec->gen.pcm_rec[1] &&
++	    spec->gen.multiout.dig_out_nid) {
++		struct hda_pcm_stream *hinfo =
++			&spec->gen.pcm_rec[1]->stream[SNDRV_PCM_STREAM_PLAYBACK];
++
++		hinfo->chmap = cs4208_mb81_chmaps;
++		hinfo->ops.prepare = cs4208_mb81_dig_playback_prepare;
++	}
++
++	return 0;
++}
++
+ static const struct hda_fixup cs4208_fixups[] = {
+ 	[CS4208_MBA6] = {
+ 		.type = HDA_FIXUP_PINS,
+@@ -683,6 +947,10 @@ static const struct hda_fixup cs4208_fixups[] = {
+ 		.chained = true,
+ 		.chain_id = CS4208_GPIO0,
+ 	},
++	[CS4208_MB81] = {
++		.type = HDA_FIXUP_FUNC,
++		.v.func = cs4208_fixup_mb81,
++	},
+ 	[CS4208_GPIO0] = {
+ 		.type = HDA_FIXUP_FUNC,
+ 		.v.func = cs4208_fixup_gpio0,
+@@ -731,6 +999,17 @@ static int cs4208_probe(struct hda_codec *codec)
+ 	return 0;
+ }
+ 
++static void cs_remove(struct hda_codec *codec)
++{
++	struct cs_spec *spec = codec->spec;
++
++	if (spec) {
++		kfree(spec->mb81);
++		spec->mb81 = NULL;
++	}
++	snd_hda_gen_remove(codec);
++}
++
+ static int cs_codec_probe(struct hda_codec *codec,
+ 			  const struct hda_device_id *id)
+ {
+@@ -747,15 +1026,15 @@ static int cs_codec_probe(struct hda_codec *codec,
+ 	else
+ 		err = cs420x_probe(codec);
+ 	if (err < 0)
+-		snd_hda_gen_remove(codec);
++		cs_remove(codec);
+ 	return err;
+ }
+ 
+ static const struct hda_codec_ops cs_codec_ops = {
+ 	.probe = cs_codec_probe,
+-	.remove = snd_hda_gen_remove,
++	.remove = cs_remove,
+ 	.build_controls = cs_build_controls,
+-	.build_pcms = snd_hda_gen_build_pcms,
++	.build_pcms = cs_build_pcms,
+ 	.init = cs_init,
+ 	.unsol_event = snd_hda_jack_unsol_event,
+ 	.stream_pm = snd_hda_gen_stream_pm,
 -- 
 2.39.5
+
