@@ -1,84 +1,58 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=95.215.58.247
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797344387;
-	b=WpYANNDobVxbXJSH/zSb+lNhh4l5/UPvXHfvQ9GpgGHbOhdVb3NgekuQzwmvT/LaW2CB
-	 pM4XYRxDxs5aDqo93W/e0zojMnw3PeBi4CtwjZ/evGIrdkOltDr8B3str324z27fBW+K0
-	 y3XKTvMGI5C689ZpuEB3kiuezDOlxbcUKk+/CijYjAPPcvX85JNg1hobj/RuQI4xDVych
-	 audB3HYk0X8vZkM3tdwCvOZOuNfd0hX8h9u3vXlMMtnq+lJJfrk9jZXJadNDipALUwJ90
-	 KH9F7sbJRO8HnbM9PQxaCKeAVZ4n9agud1+DppciKvF4nRvZYVB6/VkBGjOqZb2X/uA==
+	t=1797344391;
+	b=lPeji7aYI+mUk/eKgAlweU61j1cUsv933g0FEcRe3lONosPS8YhQjpnWayar/NV5tWZj
+	 6oKZ7RL6MnIvuNZ89fVq+Vj1SLnFluMWbNw8uXkaLCNeAC+DTFk7ewBuNSTtibR1sSuI4
+	 HVoSvxpLIZI/BpKFWlfr72dvca1Vtq3WypoMLvmk1LEaRnp7oynHPHxLq27voKH+nGRHo
+	 RLivPd1nmo0079j6L//ysADINrQXzkRFID8iYs2NSeazey0xUHYnDkbpUxcMLZcsomvRB
+	 80RmapdYg/Sour2r9kaFkE+BFhrgWa+vN3zeTHfBb5IdJQKrUL34UFJjA9o81URUc9g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797344387;
-	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
-	 X-Mizu-Trace-ID:X-Migadu-Flow:From:To:Cc:Subject:Date:Message-ID:
-	 X-Mailer:In-Reply-To:References:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=yTOItNwwVhnzG5VnP4jBDpBD5pe8kI01nHwVAUo0Y7g=;
-	b=gm2cYbnm4/tp4pdW8b7T+ooAdM9cXkxCZZ2Pi/P9NdeULMtrSNdMocn31yGvqTuXeOgn
-	 bgV7C2tGguMQy3RypzR80D1J/+c7DIIUtQth+giUIBrgpPxuVNiMUvGLQQVT/AruKaSze
-	 8G3KWAb6hb4mfGeLLZDqzA9/XoCIdjAtN7aN9cKIPx3nfmUDO2Ca8FvRbwMJmwNkPKpMl
-	 S5+PYP8vsT8jm0qrwP4pIgiHDsPU6OUx8dl01Bo+gL1HlXmm/cBR2ChC9nvyxYMNI2E91
-	 RNEpky8B+Uk3XCsQIQ6V2RrR9+2lSC9L9a22mPXrzM8WnDPhB8oX7jHYzAS5n7+9c0g==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797344391;
+	h=Received:DKIM-Signature:From:To:Cc:In-Reply-To:References:Subject:
+	 Message-Id:Date:MIME-Version:Content-Type:Content-Transfer-Encoding:
+	 X-Mailer:X-Developer-Signature:X-Developer-Key;
+	bh=6x7e/z4TWb4nypPT1743rk/mL5ONn12Dkqg3z6k0Sj0=;
+	b=DOGKJ+1xOAW4mqFM6rGVYxHrODmnm+zQtTAoeWA/w8kKBNc2bq98GaSLqXZm3Rjzf4WZ
+	 3PPJY84Kc7XniSvsbcd3nVguWuPkmHcSvEoRFkhyKFHAefyfF8b+nY0H1NmPzz7tU6jjY
+	 r049bz+ktuEMNhYrfDPCg4stClv4y01vqxAiqYqpSc1n4psaaQt4nbXWMZLzXqHHhSBrH
+	 4kuNUhCvSYDEoChPRHgNAaxqgrxF5GDIEDK2i3ZJUW75oYX6Cf5FFJnw5YhM4NexuDDPz
+	 Zok7bXi4DLBTRiEJ/jkTOO8ZAdrfva70yRmPCCzMGQDDpdTgqXzXQ7/A75Pq5RJFRHQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.dev;
-	spf=pass smtp.mailfrom=linux.dev;
-	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=LFSQitHI;
-	arc=none smtp.remote-ip=95.215.58.247
-Received: from mta1.migadu.com (out-247.mta1.migadu.com [95.215.58.247])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=kAlBngTL;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E18CE606A324
-	for <linux-kernel@vger.kernel.org>; Tue, 15 Dec 2026 14:19:46 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E18CE606A324
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 263D0606A329;
+	Tue, 15 Dec 2026 14:19:51 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=LFSQitHI
-X-Envelope-To: linux-kernel@vger.kernel.org
-DKIM-Signature: a=rsa-sha256; bh=ARQBEcJr5qXxdUdc3G5wc+mBdU/eeMFJFdbU63J1a8Q=;
- c=simple/simple; d=linux.dev;
- h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
- t=1797344385; v=1; x=1797949185;
- b=LFSQitHIYAclI7NmkUoAj1tRmFGiREk2nIwPWU0KaSUO5ns876h8GuP1X3TULC/+Nq72ybLu
- gBRx58PXRbHNtE8nTBS7lcong5dYoGRvgAPHCFcrW03rSapKlS3xiNBae2rY7HFSmT1l3a8IaYM
- 4vpefzxYN5lYWV0eV0Rio2pg=
-X-Envelope-To: linux-kernel@vger.kernel.org
-Received: by smtp.migadu.com with ESMTPS id 5deb113ccb081afc;
-	Tue, 15 Dec 2026 14:19:44 +0000
-X-Mizu-Trace-ID: 5deb113ccb081afc
-X-Migadu-Flow: FLOW_OUT
-From: George Guo <dongtai.guo@linux.dev>
-To: chenhuacai@kernel.org,
-	jpoimboe@kernel.org,
-	peterz@infradead.org,
-	jikos@kernel.org,
-	mbenes@suse.cz,
-	pmladek@suse.com,
-	joe.lawrence@redhat.com,
-	song@kernel.org
-Cc: kernel@xen0n.name,
-	puranjay@kernel.org,
-	rostedt@goodmis.org,
-	ardb@kernel.org,
-	nathan@kernel.org,
-	nick.desaulniers+lkml@gmail.com,
-	yangtiezhu@loongson.cn,
-	jiaxun.yang@flygoat.com,
-	wangrui@loongson.cn,
-	liukexin@kylinos.cn,
-	guodongtai@kylinos.cn,
-	xry111@xry111.site,
-	wangyuli@aosc.io,
-	loongarch@lists.linux.dev,
-	live-patching@vger.kernel.org,
-	llvm@lists.linux.dev,
-	linux-kernel@vger.kernel.org
-Subject: [PATCH v5 01/19] objtool/klp: Convert local label references
-Date: Tue, 15 Dec 2026 06:18:58 -0800
-Message-ID: <20261215141916.16384-2-dongtai.guo@linux.dev>
-X-Mailer: git-send-email 2.53.0
-In-Reply-To: <20261215141916.16384-1-dongtai.guo@linux.dev>
-References: <20261215141916.16384-1-dongtai.guo@linux.dev>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=kAlBngTL
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id E38DD1F01572;
+	Tue, 15 Dec 2026 14:19:48 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797344391;
+	bh=6x7e/z4TWb4nypPT1743rk/mL5ONn12Dkqg3z6k0Sj0=;
+	h=From:To:Cc:In-Reply-To:References:Subject:Date;
+	b=kAlBngTL7gTdysQeBii5Az5eV7OpSccmVPiBxl0Rg2eZ+fwJEMwwYJePw8D4fxvvG
+	 BqPlSXZxRjmrwBjRpV6nCPsPwMYzhyDt0YYtKx7Lk/27x767KN6YGfZYn6fMnZ776l
+	 omR6LjHQl5ol8kUA/7hSENJaUUXhQUKmN0UwxZzDFq7KrCaPv3kIdku1E5q3t24B0Z
+	 8Gwe6bdAvaiFYXoNTnaiqMxC8VQweDgZV5YT6nnvOfEfdeJvRHy6UY7pPsZOPkp8vA
+	 A9ylEf/ywwrosSOXTwKK2eF2JYMGBGl6c9/tWGSgNOkOKqlzh5zd4P4uKLP/EO2Zaz
+	 UncEpwcNq/S9A==
+From: Mark Brown <broonie@kernel.org>
+To: Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, 
+ Conor Dooley <conor+dt@kernel.org>, 
+ Angelo Compagnucci <angelo.compagnucci@gmail.com>
+Cc: Daniel Palmer <daniel@thingy.jp>, 
+ Romain Perier <romain.perier@gmail.com>, linux-spi@vger.kernel.org, 
+ devicetree@vger.kernel.org, linux-arm-kernel@lists.infradead.org, 
+ linux-kernel@vger.kernel.org
+In-Reply-To: <20261211204902.2497797-1-angelo.compagnucci@gmail.com>
+References: <20261211204902.2497797-1-angelo.compagnucci@gmail.com>
+Subject: Re: [PATCH 0/2] spi: Add MStar/SigmaStar SPI flash controller
+Message-Id: <179727980660.34690.4208373318237993219.b4-ty@b4>
+Date: Mon, 14 Dec 2026 20:23:26 +0000
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -88,123 +62,61 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+X-Mailer: b4 0.17-dev
+X-Developer-Signature: v=1; a=openpgp-sha256; l=1768; i=broonie@kernel.org;
+ h=from:subject:message-id; bh=lleVVJyHQuSwzo5ASKE/JCFs+ipMfSCBk+Q322EIXRs=;
+ b=owGbwMvMwCWm/754w+YLFp2Mp9WSGLIVfZo8jx4NX6rrOSldsd9lRaX0VJkaFR2zim074mOnJ
+ zxIzr/YUcrCIMbFICumyBKXxf2yvuT1Gr6DC9tg5rAygQxh4OIUgJvcysjwOiZBxPGe0yK1W2+2
+ nBW2LhN/s4ThUHVd8uIPHb5VdxIyGf7wd3+fzT//xtrZr/4qnJFdPVvHp+Ol+qlNATEFLezaxpH
+ 8AA==
+X-Developer-Key: i=broonie@kernel.org; a=openpgp;
+ fpr=3F2568AAC26998F9E813A1C5C3F436CA30F5D8EB
 
-From: George Guo <guodongtai@kylinos.cn>
+On Fri, 11 Dec 2026 21:49:00 +0100, Angelo Compagnucci wrote:
+> spi: Add MStar/SigmaStar SPI flash controller
+> 
+> This series adds a spi-mem driver for the controller of the boot SPI
+> flash of the SigmaStar SSD201 and SSD202D. No driver for this
+> controller is in mainline or was posted before.
+> 
+> The controller has two parts that the driver uses:
+> - FSP, a command engine: up to 15 bytes out, then up to 10 bytes in,
+>   per command. The driver uses it on one line.
+> - A memory-mapped window for reads. The read opcode, the address length
+>   and the data bus width (1, 2 or 4 lines) are set in the QSPI
+>   registers.
+> 
+> [...]
 
-Some toolchains reference an object through a local assembler label (.L*)
-rather than a section symbol plus offset.  The assembler keeps the label
-because a "section + constant offset" reference would go stale under
-linker relaxation, while a symbol reference can be recomputed afterwards.
-Such labels are assembler-local, absent from kallsyms, and are never
-cloned into the livepatch object.
+Applied to
 
-Two toolchains hit this:
+   https://git.kernel.org/pub/scm/linux/kernel/git/broonie/spi.git for-7.5
 
-  - GCC/GAS on LoongArch references special section entries (__ex_table,
-    __bug_table, __jump_table, .altinstructions) through local text
-    labels instead of a section symbol.
+Thanks!
 
-  - Clang emits a switch jump table through a local label (.LJTI*) in a
-    SHF_MERGE|SHF_STRINGS .rodata section, where the table shares the
-    section with the livepatch's klp_func name strings.
+[1/2] dt-bindings: spi: Add SigmaStar SSD20xD QSPI
+      https://git.kernel.org/broonie/spi/c/c2e5c613b800
+[2/2] spi: Add MStar/SigmaStar SPI flash controller driver
+      https://git.kernel.org/broonie/spi/c/5e184658110a
 
-convert_reloc_secsym_to_sym() only handled the section symbol form and
-returned early for a label reference, so the label was never converted
-and the reference resolved incorrectly, with no error at build or load
-time:
+All being well this means that it will be integrated into the linux-next
+tree (usually sometime in the next 24 hours) and sent to Linus during
+the next merge window (or sooner if it is a bug fix), however if
+problems are discovered then the patch may be dropped or reverted.
 
-  - GCC: should_keep_special_sym() cannot correlate the entry with an
-    included function and silently drops it, so the livepatch module is
-    missing the patched function's __ex_table / __bug_table /
-    __jump_table entries.
+You may get further e-mails resulting from automated or manual testing
+and review of the tree, please engage with people reporting problems and
+send followup patches addressing any issues that are reported if needed.
 
-  - Clang: the jump table is not cloned, and its base label resolves into
-    the name strings that occupy the same offset; the switch's indirect
-    jump then lands on a wild address and the patched function oopses at
-    runtime.
+If any updates are required or you are submitting further changes they
+should be sent as incremental updates against current git, existing
+patches will not be replaced.
 
-Redirect a local label reference off the label, mirroring the section
-symbol case:
+Please add any relevant lists and maintainers to the CCs when replying
+to this mail.
 
-  - In a text section, to the containing function symbol.  A label with
-    no containing function symbol (e.g. hand-written asm in a plain .text
-    section) can't be correlated; skip it rather than failing, since such
-    entries belong to unchanged code and are dropped anyway.
-
-  - In a non-text section (e.g. the .rodata jump table), to the section
-    symbol plus the full offset.
-
-Reported-by: Joe Lawrence <joe.lawrence@redhat.com>
-Suggested-by: Joe Lawrence <joe.lawrence@redhat.com>
-Co-developed-by: Kexin Liu <liukexin@kylinos.cn>
-Signed-off-by: Kexin Liu <liukexin@kylinos.cn>
-Signed-off-by: George Guo <guodongtai@kylinos.cn>
----
- tools/objtool/klp-diff.c | 49 +++++++++++++++++++++++++++++++++++++++-
- 1 file changed, 48 insertions(+), 1 deletion(-)
-
-diff --git a/tools/objtool/klp-diff.c b/tools/objtool/klp-diff.c
-index e92ad3e45561..8334d45f0d63 100644
---- a/tools/objtool/klp-diff.c
-+++ b/tools/objtool/klp-diff.c
-@@ -1468,8 +1468,55 @@ static int convert_reloc_secsym_to_sym(struct elf *elf, struct reloc *reloc)
- 	if (!strcmp(reloc->sec->name, ".rela__patchable_function_entries"))
- 		return convert_pfe_reloc(elf, reloc);
- 
--	if (!is_sec_sym(sym))
-+	if (!is_sec_sym(sym)) {
-+		/*
-+		 * Most toolchains reference special-section entries via the
-+		 * section symbol plus an offset.  GCC/GAS on LoongArch instead
-+		 * references a local text label (.L*): LoongArch linker
-+		 * relaxation is the reason GAS keeps the label rather than
-+		 * reducing it to a section symbol reference.  Such a label is
-+		 * never cloned into the livepatch object, so the entry would be
-+		 * silently dropped.  Redirect the relocation to the containing
-+		 * function, mirroring the section-symbol case below.
-+		 */
-+		if (is_local_label(sym)) {
-+			unsigned long offset = sym->offset + reloc_addend(reloc);
-+
-+			if (is_text_sec(sec)) {
-+				sym = find_symbol_containing_inclusive(sec, offset);
-+				if (!sym) {
-+					/*
-+					 * A local label with no containing function
-+					 * symbol (e.g. hand-written asm in a plain .text
-+					 * section).  It can't be correlated to a function,
-+					 * so skip it rather than failing the build; such
-+					 * entries belong to unchanged code and are dropped
-+					 * anyway.
-+					 */
-+					return 1;
-+				}
-+
-+				reloc->sym = sym;
-+				set_reloc_sym(elf, reloc, sym->idx);
-+				set_reloc_addend(elf, reloc, offset - sym->offset);
-+			} else {
-+				/*
-+				 * A local label in a non-text section, e.g. Clang's
-+				 * .LJTI* switch jump table in .rodata.  It isn't
-+				 * cloned into the livepatch either, so redirect the
-+				 * reloc to the section symbol plus the full offset,
-+				 * mirroring the section-symbol case below.
-+				 */
-+				if (!sec->sym && !elf_create_section_symbol(elf, sec))
-+					return -1;
-+				reloc->sym = sec->sym;
-+				set_reloc_sym(elf, reloc, sec->sym->idx);
-+				set_reloc_addend(elf, reloc, offset);
-+			}
-+		}
-+
- 		return 0;
-+	}
- 
- 	sym = find_symbol_containing_inclusive(sec, arch_adjusted_addend(reloc));
- 	if (!sym) {
--- 
-2.53.0
+Thanks,
+Mark
 
