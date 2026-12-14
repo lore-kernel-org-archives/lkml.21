@@ -1,100 +1,72 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.208.42
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797229179;
-	b=A1nwH3MYn91vauAjLnvu+u62RXnxCUH3GWIaBG1npvCsBmipYPfgXi5bruc5rEjwiVok
-	 p1fifbgrJPjuGYVzQp+hpgUjd5rgwzVM104M1KSgNwzaEpxHu13O3Naregp5C0sdG7WZX
-	 zOwls1lc21G+vvSOmVg4DjPmde4OvItxT3g0boFxhOh6GjfnHdT0O1YQBwg/QaQ5aIWKO
-	 gV0epEdnZ7vDqFbvR0I4JN1uixcTxjx5ezzj/FMx6z+auyI5YowMbMxJLbfj9/8VQ9mbL
-	 ueVHtKIcrMNKycG0WMTu7QW6VBkQvrfjeULlYVVlK1IKChakdKEHWs2l+wrQlqG6xkQ==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797229179;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
-	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
-	 Message-ID:Subject:To:Cc:Content-Type;
-	bh=pL7yg51kaTRO1WRBr3U0DIBHB1Fyrk7YrF2dYg/Ncqw=;
-	b=F2TWjRDi14HamPKFoemKjeZXNyUQS7hMx7dzAbxjs4KiVsN+/4Es61IXc+8mAKoH2jIs
-	 5ddCxmEfxRhUcVBfbr0MVOc085sta65wwYBUQJXICcFt3UsD/rPovZ+0hAzBvdw936/h9
-	 AvqM01bB4KtsbC/5N6NVE0Ng9TKx1GW0QOiN6l+FPtqz4Ei5yhoGTn3E5iJnToC7oDsNy
-	 i22F2H64+Hxx51IKL+snAl0NcMNgPCJt14TEUtvKPAaWCo2Aldnv36w4nM+EH85heuNyC
-	 tB8235Y2O5n2Bmfm7YVFwnW1KHLiq+l0nZCuQVli8lKwaqaxa5hAC4z0T5mIc/cDxqg==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=clyso.com;
-	spf=pass smtp.mailfrom=clyso.com;
-	dkim=pass header.d=clyso.com header.i=@clyso.com header.a=rsa-sha256 header.s=google header.b=R5NwBCBL;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.208.42
-Received: from mail-ed1-f42.google.com (mail-ed1-f42.google.com [209.85.208.42])
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=95.215.58.124
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1797229271;
+	b=ZL4RSFsa3lGn4/rnz8gZrpBQC3uVBj3O3qzhLRwwCX0xQbe1j9Me/2jQYADIWBSBcx49
+	 8E8+S/bnNFgS3XSTd2gfotopMjlE1XE3oZQHptISXVsfpV0+2/kl7upSM5kieOa8U9EOT
+	 nYbE70Ql96Jn6Ayy/TSibCax08aYFZuOrefejAF3EiXkSbpJq5BVmtj3pISg6OJq33NpF
+	 Q+797q5JMRDKizvbquR8T9a9Rz3oXCii2kh0U4j2XMkXymuLviia7GdH5X4DTmqFZqLN5
+	 zureIh4+O/A+k+/HS1Wa2jeQ5ntUqyiEmDtsNsmLRFH2jTEi3Xs8ZDyUmmeAr1i6igw==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797229271;
+	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
+	 X-Mizu-Trace-ID:X-Migadu-Flow:From:To:Cc:Subject:Date:Message-ID:
+	 X-Mailer:MIME-Version:Content-Transfer-Encoding;
+	bh=D4lMsMJt6hgR5tbgOGGbQtNxVmC/bko82mwbwe2Z8Vs=;
+	b=FFFhD3Ug6Mtlj/zgVrF6BtYGhxSkt8TmrvrwVyATyKo9LVfeSjE7e+Forec/UcMlj7Y4
+	 jb0qLq5t1zk4ppoKUq8UzGh/PWPmsGD7HPtisE12ClyDu1jbS7MwORH8AIxk5qduEiR9P
+	 vfOtsrCqNL27Rr4TzT6OzW1xcO2ATT7D7JaasfxW6bQwkC8Y+7Clt77xp9CgfKgkJBMG/
+	 jwzwfJqI60oIiHrnOZ7EnrhKv0fALdL9iCCURSGl7XK0ARe5rJYTnOhWuDdSJEj/MW/Ps
+	 sF5kgI1NcYhKr/1RxEWqp8zPWtne7cpw8ZzM+FME0kpUqkfi5XVpujNAlNvPzokSmqA==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=linux.dev;
+	spf=pass smtp.mailfrom=linux.dev;
+	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=YjfrADTx;
+	arc=none smtp.remote-ip=95.215.58.124
+Received: from mta1.migadu.com (out-124.mta1.migadu.com [95.215.58.124])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 95915606A327
-	for <linux-kernel@vger.kernel.org>; Mon, 14 Dec 2026 06:19:38 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 95915606A327
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=clyso.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=clyso.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A1988606A31D
+	for <linux-kernel@vger.kernel.org>; Mon, 14 Dec 2026 06:21:10 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A1988606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=clyso.com header.i=@clyso.com header.a=rsa-sha256 header.s=google header.b=R5NwBCBL
-Received: by mail-ed1-f42.google.com with SMTP id 4fb4d7f45d1cf-6c2fa8129ccso2608062a12.3
-        for <linux-kernel@vger.kernel.org>; Sun, 13 Dec 2026 22:19:38 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1797229177; cv=none;
-        d=google.com; s=arc-20260327;
-        b=GeSsSkcWytaA2rJU/sJuYdfAFUqvd7tnjRkluQrjdjilt8Wz6MiDFZcM4bBJIS2qKy
-         zTQOz0pJ3RoZ/DsK+st5WFqyJVKCYIgzuAePy/drGH8Od9DxRTbwWvI8F6+6iKMzJFaN
-         LLmVWSXICOptiG3O7OeRhGdjILkvi0OfrUQnKmz4gzFCDn36U414AG5OYAUXZl66Amhh
-         dDTplkQz/TefHkuqxAzJWpVl2p55eS52aT1d8BH4mwb6Mvmy7jkCs1QbIu8KyMgpUqlE
-         e2fGVbSrTIhe2Ca0GBmjRWRgvxeSErOpRV9Ol+GHoo8S/k3Eb6tn6UDUkZE0oUkRI0Yy
-         giFA==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=cc:to:subject:message-id:date:from:in-reply-to:references
-         :mime-version:dkim-signature;
-        bh=pL7yg51kaTRO1WRBr3U0DIBHB1Fyrk7YrF2dYg/Ncqw=;
-        fh=k++GAKksZWkNIfSE0bmyxB5zvH6Fiw5o7em8TZezc0Q=;
-        b=IGEq4Yp0Q2QrnC/SFEuS26mtJD7nKdUHuhCl+oFFC0Nau126PH0sIgwKo7AbR3BbTx
-         c1UVcVKdmezbdrKZmBrd209GWu1Joa4JCKOZpIsigKgHETpKKmxf3QNTU5HVeaF97kyE
-         o8q6OWBRXDElAbHbnUgwOJif4wvR6RG0HCX+R2a21T+q/fdCYW5izJkacuOE1u5NGOpI
-         fVBMRNNE+4NWReGOreoKvNvXz1C7XrCIFkb24+rgSMaESRyMEbL4nqjeZSAOkBl6ycWN
-         34EBy4OGj0+rSh8jV7Q22or1A0LnXAWNuqWVmwz5VkV4pOpFOVoYopq4EfZZJZkO5kZs
-         bXWg==;
-        darn=vger.kernel.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=clyso.com; s=google; t=1797229177; x=1797833977; darn=vger.kernel.org;
-        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
-         :references:mime-version:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=pL7yg51kaTRO1WRBr3U0DIBHB1Fyrk7YrF2dYg/Ncqw=;
-        b=R5NwBCBLV2hF3k/B7IWNIFgPtTbTFmlZ7NbN+NVglnI0s+1q80UaZtB/rD4KynmTaY
-         Ogauk0W52MEihdNGZki8gCdwr9cXObLXag9Ijk5iVh29HOY5raj2+mVgA1xfLKBM7FCl
-         KFid+Zg5pymMf+RjNraRlM0jdoNAuCPzzz+UIdPQaDwvH0I/RnfOJ2mexAjw7xu4wIn4
-         tzOWetD3NPb0IuUV1XpCYeuWbwxFSbcZ7MAbqxgQSWYlGEbQ/tdp8kYLVCFSo+nG20QK
-         LKQmx+hf2vEoId/jvSUx1Z9SDAaywuaAZh7/M9E4rC0j6U3HCU62AKpznDtoIjpOe7RQ
-         IhDA==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797229177; x=1797833977;
-        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
-         :references:mime-version:x-gm-gg:x-gm-message-state:from:to:cc
-         :subject:date:message-id:reply-to:content-type;
-        bh=pL7yg51kaTRO1WRBr3U0DIBHB1Fyrk7YrF2dYg/Ncqw=;
-        b=JGgpNWUhQsQQBxrz7Y7XxIswawdtY2XbKLTaTG+hjNG4kxE4XC9N4vJiegYNNCphTy
-         LDK1rrC96BlsiIifPvK53t7V4CjNwhWwDJKSBTlfVkoaUTPgD69bBP0rGtA2QF/SwzjK
-         q3KMy5J54wg+wn1laihfVNkCu0q370zWAJFkpeUQOjZuQ+Or672hWfsd6keosHwQUAop
-         Jg2RH406E8i+QCPQ2eCaww4c3SxMB+Xy3MhcIYoUtaYSeR79bzfioY3ioouJQ7KtOmV4
-         BGAkPRm+h6FjGRw2TVG/RGNwvvqRHO0AxemAeIQkM8sN1rFDkRBXn9hhXE23glTbfQBH
-         rwuA==
-X-Forwarded-Encrypted: i=1; AL+hErGJLaHkqY8+plC0vhPDd+g4m68SxXLqVvPNS3MISOPaawR2VdyFwwWvI1ZvbyqJp1tEysoj6gGlCIGbEyE=@vger.kernel.org
-X-Gm-Message-State: AB4q+uHXQaK1A2rfdlO34cigcRAhWPE5z7wt6ovEznUmrY+Lxdai8401
-	aAJZkfHTM2vZCp0vu3H7/dptsX1c8h4zXVINiMTorPYNMdcUq8Oc7PBa2xcZ9C+daKV0Bes1CNG
-	VacZnO2AaNSroONOZ396Q6SFfSDowfUkW6lfGdVh7ig==
-X-Gm-Gg: AZFdTZfewWw4ZjMa+/X0P/7hGzocKH9UZh2mJbEIj/5frIa7S0II40UDInzSnanUCry
-	CM3fjbESwNl2yzWGCQUgYvtufW7EZeEESFUEE9ygHVde5sv1nXqQNNnwvFum8xHpyv4i2dx16fY
-	GJ0d1aSH0w1wjvSQ7h1u1hbZiOKAlP3OY2GZOuvjTKLXv05Ux9BWUCEDKPOZM5YCmipGjxERwxN
-	pIuHZPG2eQtOXW5I5LDikcrkYgWDH1m2LU9KM5nqIcE8oskxi7SP5Q3CUod0ZklCPt9JRJ0513u
-	G+0hYQ4sQsuSffHMuk636+1MKL3Z5JcB3XJ7kaw1eQHgpNxpYeFnSzGjbQ1HOSr11dxdOGReI7k
-	1zB01ca/bY0i74Bsrd00a0v7hf3iXpXV1v/AhhR3OQEB1RY7WNby9gINV37CHYcJ2/CRWRB1eSx
-	iAAKgHp+D5E/Zqh2xCQJdVoM+8SDA=
-X-Received: by 2002:a05:6402:c74f:b0:6bc:2073:15d5 with SMTP id
- 4fb4d7f45d1cf-6c36887744amr2607547a12.3.1797229176874; Sun, 13 Dec 2026
- 22:19:36 -0800 (PST)
+	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=YjfrADTx
+X-Envelope-To: linux-kernel@vger.kernel.org
+DKIM-Signature: a=rsa-sha256; bh=eLG8oNJpDgcekt3/4PsX5qrc8IibKp4iiGf31c3TwTk=;
+ c=simple/simple; d=linux.dev;
+ h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
+ t=1797229268; v=1; x=1797834068;
+ b=YjfrADTxPgjV6n07kM5XmAPQA1IofndRcBlMR5afaSUmca4CmejDJkmPAm6eELazdc+Nr+OS
+ bGsaFYsElnU7o3d/yX929KspS1KPV/JbrMGj/vnHnJo/xerRR0yNW+ltOHWR6Fc6I6Hnl6XI4pB
+ DeaG0SWyY0pmNw6D4us3+0Fw=
+X-Envelope-To: linux-kernel@vger.kernel.org
+Received: by smtp.migadu.com with ESMTPS id 0bd3ab023c8829d7;
+	Mon, 14 Dec 2026 06:21:08 +0000
+X-Mizu-Trace-ID: 0bd3ab023c8829d7
+X-Migadu-Flow: FLOW_OUT
+From: Xuanqiang Luo <xuanqiang.luo@linux.dev>
+To: netdev@vger.kernel.org,
+	Jiayuan Chen <jiayuan.chen@linux.dev>
+Cc: Eric Dumazet <edumazet@kernel.org>,
+	Neal Cardwell <ncardwell@google.com>,
+	Kuniyuki Iwashima <kuniyu@google.com>,
+	"David S . Miller" <davem@davemloft.net>,
+	Jakub Kicinski <kuba@kernel.org>,
+	Paolo Abeni <pabeni@redhat.com>,
+	Willem de Bruijn <willemb@google.com>,
+	Simon Horman <horms@kernel.org>,
+	Shuah Khan <shuah@kernel.org>,
+	linux-kselftest@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	Xuanqiang Luo <luoxuanqiang@kylinos.cn>,
+	Sashiko <sashiko-bot@kernel.org>,
+	stable@vger.kernel.org
+Subject: [PATCH net v2 1/2] tcp: do not queue post-FIN segments in tcp_rcv_state_process()
+Date: Mon, 14 Dec 2026 15:20:27 +0900
+Message-ID: <20261214062028.1840087-1-xuanqiang.luo@linux.dev>
+X-Mailer: git-send-email 2.43.0
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -104,98 +76,87 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <20261210-kbug-l033-v2-1-e3d4fa4c8310@gmail.com>
-In-Reply-To: <20261210-kbug-l033-v2-1-e3d4fa4c8310@gmail.com>
-From: Xiubo Li <xiubo.li@clyso.com>
-Date: Mon, 14 Dec 2026 07:19:22 +0100
-X-Gm-Features: Aa3M54pK7bMx0i8TJ_j2UUGymW0X7n5eknbJn9nsTokNiHaNmPqOmza9e_gpkCY
-Message-ID: <CAOJNxRL9ZmyHx9ABp7quWqVM9sPy5eTiL5vboohiVUzWhd0cNQ@mail.gmail.com>
-Subject: Re: [PATCH v2] ceph: do not copy unset bytes into snapshot file handles
-To: anhnh.4work@gmail.com
-Cc: Ilya Dryomov <idryomov@gmail.com>, Alex Markuze <amarkuze@redhat.com>, 
-	Viacheslav Dubeyko <slava@dubeyko.com>, "Yan, Zheng" <zyan@redhat.com>, ceph-devel@vger.kernel.org, 
-	linux-kernel@vger.kernel.org, stable@vger.kernel.org
-Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: 8bit
 
-Hi Anh,
+From: Xuanqiang Luo <luoxuanqiang@kylinos.cn>
 
-On Thu, Dec 10, 2026, Anh Nguyen Hoang wrote:
-> fanotify allocates its buffer for this 28-byte handle with kmalloc()
-> and does not clear it. A FAN_REPORT_FID event for such a directory
-> then carries 8 bytes of old kernel memory in parent_ino and copies
-> them to user space.
+In TCP_CLOSE_WAIT, TCP_CLOSING, and TCP_LAST_ACK, a FIN has already been
+received in order, so RCV_SHUTDOWN is set and tp->rcv_nxt has advanced
+past it.
 
-I tested this with and without the patch, KASAN kernel booted with
-init_on_alloc=0, CephFS from a vstart cluster, nfsd in the same VM.
+tcp_rcv_state_process() currently only ignores segments with
+!before(seq, tp->rcv_nxt) in these states and falls through to the
+TCP_FIN_WAIT1/TCP_FIN_WAIT2 check:
 
-Without the patch, 20 FAN_OPEN events each for d/.snap and d/.snap/s1,
-as root and as uid 1000 with an inode mark: in 70 of the 80 events
-parent_ino held a kernel direct-map address, in the other 10 some
-other leftover heap bytes:
+  after(end_seq - th->fin, tp->rcv_nxt)
 
-  ino=10000000001 snapid=ffffffffffffffff parent_ino=ffff888109242800
-  ino=10000000001 snapid=2                parent_ino=ffff888109130d00
+An overlapping segment with seq < tp->rcv_nxt whose payload ends at
+tp->rcv_nxt and carries FIN (e.g. seq == tp->rcv_nxt - 1, 1 byte of
+payload and FIN, so end_seq == tp->rcv_nxt + 1) bypasses both checks.
+tcp_data_queue() then treats it as a partial overlap, queues it after
+the FIN on sk->sk_receive_queue, and advances tp->rcv_nxt.
 
-So what reaches user space is mostly a kernel pointer; it may be
-worth saying so in the changelog.
+Repeated segments keep queueing post-FIN skbs, leaving SIOCINQ/tcp_inq()
+non-zero after EOF and causing __tcp_close() to see unread data and send
+an RST (LINUX_MIB_TCPABORTONCLOSE).
 
-With the patch, parent_ino and hash are 0 in all 80 events, and the
-handle equals the one name_to_handle_at() returns.  A handle with a
-parent (d/.snap/s1/sub) is the same with and without the patch.
+Per RFC 9293 section 3.10.7.4, also ignore segments with
+after(end_seq, tp->rcv_nxt) in these states. Pure retransmissions
+(seq < tp->rcv_nxt and end_seq <= tp->rcv_nxt, such as retransmitted
+FINs) continue to fall through to TCP_FIN_WAIT1/TCP_FIN_WAIT2, where
+after(end_seq - th->fin, tp->rcv_nxt) is always false (given the
+tcp_sequence() bounds), and reach tcp_data_queue() to trigger D-SACK and
+an immediate ACK.
 
-> This changes the handle that NFSv4 LOOKUP returns for these two
-> directories. [...] After a server update, a Linux
-> client gets a different handle from its next LOOKUP, drops the
-> dentry and detaches any mount on it, once.
+Note that overlapping segments carrying new payload past tp->rcv_nxt in
+these three states previously fell through to the TCP_FIN_WAIT1/2 reset
+path (LINUX_MIB_TCPABORTONDATA + RST), and are now ignored just like
+seq >= tp->rcv_nxt segments.
 
-Confirmed as described.  Without the patch an NFSv4.2 LOOKUP returned
-parent_ino == ino for d/.snap and d/.snap/s1, READDIR on d/.snap
-returned 0 for s1, and "ls -l d/.snap" detached a mount on
-d/.snap/s1; NFSv3 returned 0.  With the patch all of them are 0 and
-the mount stays.
+Reported-by: Sashiko <sashiko-bot@kernel.org>
+Closes: https://lore.kernel.org/all/sashiko-outbox-233462@kernel.org/
+Closes: https://sashiko.dev/#/bug/linux-ddef83cf-eb5a-48d6-b4ef-687a557a5260
+Fixes: 1da177e4c3f4 ("Linux-2.6.12-rc2")
+Cc: stable@vger.kernel.org
+Signed-off-by: Xuanqiang Luo <luoxuanqiang@kylinos.cn>
+---
+Changes:
+v2:
+  - Keep the fallthrough to TCP_FIN_WAIT1/TCP_FIN_WAIT2 instead of
+    duplicating tcp_data_queue(), and update the commit message
+    accordingly. (Suggested by Jiayuan Chen.)
 
-I also tried the case you did not test: an NFSv4.2 client stays
-mounted while the server goes from the unpatched to the patched
-ceph.ko (nfsd stopped, cephfs remounted, nfsd started, dentries
-dropped on the server).  The client's old handle (parent_ino == ino)
-still worked: stat of d/.snap/s1 succeeded and the mount on it was
-still there.  The next "ls -l d/.snap" switched the handle to 0 and
-detached the mount, once; a new mount on it then stayed.
+v1: https://lore.kernel.org/all/20261208085242.826100-1-xuanqiang.luo@linux.dev/
 
-=========================
+This issue was flagged by Sashiko as a pre-existing bug when reviewing
+an earlier posting ("tcp: avoid a stack canary in tcp_rcv_established()"):
+https://lore.kernel.org/netdev/20261124130631.1886963-6-xuanqiang.luo@linux.dev/
 
-Not caused by this patch, but found while testing it: decoding a
-handle of a .snap directory on a cold cache fails and leaks a dentry.
-On a fresh mount, open_by_handle_at() with the handle of d/.snap
-(the bytes name_to_handle_at() returns) gets -ESTALE, and the umount
-then hits
+Reproduced on an unmodified kernel and verified fixed with the packetdrill
+selftest in patch 2.
 
-  BUG: Dentry ...{i=10000000001,n=.snap}  still in use (1) [unmount of
-ceph ceph]
-  VFS: Busy inodes after unmount of ceph (ceph)
-  kernel BUG at fs/super.c:731!
+ net/ipv4/tcp_input.c | 6 +++++-
+ 1 file changed, 5 insertions(+), 1 deletion(-)
 
-This happens the same way without and with the patch.  The debug
-log shows where the dentry goes:
+diff --git a/net/ipv4/tcp_input.c b/net/ipv4/tcp_input.c
+index 61f42203dd29..deaab2efb6be 100644
+--- a/net/ipv4/tcp_input.c
++++ b/net/ipv4/tcp_input.c
+@@ -7485,7 +7485,11 @@ tcp_rcv_state_process(struct sock *sk, struct sk_buff *skb)
+ 	case TCP_CLOSE_WAIT:
+ 	case TCP_CLOSING:
+ 	case TCP_LAST_ACK:
+-		if (!before(TCP_SKB_CB(skb)->seq, tp->rcv_nxt)) {
++		/* A FIN has already been received; ignore segments at or
++		 * extending past tp->rcv_nxt.
++		 */
++		if (!before(TCP_SKB_CB(skb)->seq, tp->rcv_nxt) ||
++		    after(TCP_SKB_CB(skb)->end_seq, tp->rcv_nxt)) {
+ 			/* If a subflow has been reset, the packet should not
+ 			 * continue to be processed, drop the packet.
+ 			 */
 
-  ceph_handle_snapdir: ENOENT on snapdir 000000009facd9c7 '.snap', linking to
-    snapdir 00000000ea6015a7 10000000001.ffffffffffffffff. Spliced
-dentry 0000000084356b83
-  ceph_lookup: result=000000009facd9c7
+base-commit: 3caa9b7e43fc622e8edefb207a69941472b46570
+-- 
+2.43.0
 
-d_splice_alias() in ceph_handle_snapdir() returns the existing
-(disconnected) alias of the snapdir inode that fh_to_dentry made, but
-ceph_finish_lookup() then returns req->r_dentry instead of that alias,
-so the alias's reference is never dropped and the lookup does not
-return the dentry exportfs expects.  nfsd gets there too: after the
-server update above, the client's GETATTR on the old handles left the
-same .snap dentry in use, and the server's cephfs umount hit the same
-BUG.  I will look at that one separately.
-
-For this patch:
-
-Tested-by: Xiubo Li <xiubo.li@clyso.com>
-Reviewed-by: Xiubo Li <xiubo.li@clyso.com>
-
-Thanks,
-Xiubo
