@@ -1,67 +1,99 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=136.175.108.94
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797277267;
-	b=Lbgyj/qAqJ2agaE490nPFTSpvCyKOdVFQhwkRCp4OkjBSmY0s3bK1lN7dF7eVmu5t8QP
-	 Ar42nWlBAX/JsNO/N5oY+xgfh+L3dDh75xfyEWsaZTEowgtFwejKfSF6U65RD+YXaSFYd
-	 01ti/15XnBhyQ7dJ0rAuEXmrlDUf7p4/ac0UYbNfQ1vDohzEEgVhXk2VSAIohq9hgXlS2
-	 G/paygnkgp7RlRbKE3C8sRdXLtq64YGoeCg0C1SZprDpUgnkT0TbCcFhfLNtxqvMPqvhH
-	 1xg4zMC5+zAuWUI8Vrzg9+/XthA49+Y51n3UNWPSwuJRneBmRe1HMNzpxvqvo7fAmiw==
+	t=1797277465;
+	b=MEHs3qWogDJhfgTAsFwDOBo07Swsi1R4ChyHqsqCXk9rUVx19Ex+7zpXOhe1RvtfQv6X
+	 oIwMQtvFwZ++gNosrrpVyzjDfYx4ZLX9CX6E699PtuWotf43mGU7pXSLnEFG6AGrfI3MT
+	 qcK5PcvRvpxoXbDNLejoU+AA1uDR96figFJGXNAfZUlmCSmLnHgGasyB8WasSGqoyIXtO
+	 hx/LGQOmJbx8YEZCV3D1ey1/6fhnrSF9gKM4PayHnFVuSu5vEb02/yeHORWgH/17n/Hdi
+	 ljkOf38NsZIYH/BJuazVtOLn8DsvwYYHhy4QF+38bZXrCKqrZeOnfSPNLLax1TeYwSg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797277267;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=LjwerihK6RIa7s/nY0fUIT2MNJuaxXSY9ejt8nrCsPc=;
-	b=w8ShaGEvGAg5xUQY5acfz6DohsJZ5JLuWlF9hlhQ496AkzsgMfVjM6UABCvnt2/ePTuO
-	 H7Bqj9ee0xadbxtcWTwy1zj3kTOqWfTpn3DIt6kccjbwHJLBGoL9Pmd4SrYxhpQTsCc7f
-	 Eb+xAIDSR+iPqqAB+u+QixSkMxfUVqNIqFfw3ozTjnKFT9oF6PS83tGu71/wj7BCsHVdt
-	 Wpp92wIQTYsJFXsidA1oTc4NBoN/+5kStYqUJYnBAjpMqWNu8w4HsiFFgW56hax7bwe9q
-	 tVX8iqV1Jqr0Kyhz9C2jHe2TMn4i8E6dcG31H8bvTcChlzRUutmZ7JQ+PyEfozHXFqQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797277465;
+	h=DMARC-Filter:Received:X-Zone-Loop:X-Originating-IP:DKIM-Signature:
+	 Date:From:To:Cc:Subject:Message-ID:References:MIME-Version:
+	 Content-Type:Content-Disposition:Content-Transfer-Encoding:
+	 In-Reply-To:X-Authenticated-Id;
+	bh=Tjok6xUzvWqBrwfP11MTtqsSACXjwv8djo0YXA+DkWQ=;
+	b=2glnmIqLons1f+cXj4MReq3r+eQSHa0FvG5u2YoNVT5cyAjY7jTwHoZ7fPxE71U61kWM
+	 YczYobwWE/SMvjGRUJt5SinwaCEGMYtBLY8GDXHrVzBzHjJGnoQfmhUQRMVk3tPYOQANW
+	 MMZaabSGfje7+ctpR8p6LZgKyYYI5KRO6Cqlfz8Y53bmYEQ30fstAHXfPkTWfUEez4dPQ
+	 tmc0ogaW1Fu9WZCdqW2upGLL60H3GjgCmUXegIUXV015ha8nYG8uoC4T74VLxhzl4o0Yc
+	 blLsC+mujGsB9QCVc94DxcdDeYLz2FT6aMR0REolx2kwOVgFjakqfJG8AMK5GLsvr5Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ebyRopHj;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=wii.dev;
+	spf=pass smtp.mailfrom=wii.dev;
+	dkim=pass header.d=wii.dev header.i=@wii.dev header.a=rsa-sha256 header.s=x header.b=WmRJKiDx;
+	arc=none smtp.remote-ip=136.175.108.94
+Received: from mail-108-mta94.mxroute.com (mail-108-mta94.mxroute.com [136.175.108.94])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BCC3C606A31D;
-	Mon, 14 Dec 2026 19:41:07 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 13522606A32C
+	for <linux-kernel@vger.kernel.org>; Mon, 14 Dec 2026 19:44:24 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 13522606A32C
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=wii.dev
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=wii.dev
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ebyRopHj
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id C3A691F00936;
-	Mon, 14 Dec 2026 19:41:06 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797277267;
-	bh=LjwerihK6RIa7s/nY0fUIT2MNJuaxXSY9ejt8nrCsPc=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=ebyRopHjOVjgyYuj7YByGIZnJg/i3o62nRdV/RZY5fyrk0j/5ZVoGjdUDYkqa1WYA
-	 1JnGgZWeaNSez0uYFjfT6VUpUGIE/NvwU0W3ez0f1lQDFFCi1aYa+/mJCTRrM5TzD3
-	 tZ99EtE1UIscdWmSdLeij/ktV8Uhm6XQ70oxcLZVlsgcCbpmc8MpT02GKZx7xiTZhW
-	 3au5MorTHoCUtWDeTQXStu8cm30AFaBvP5RM8eplw10stcnii34ffRUK1rqP1GWxLC
-	 sdc69utYsEEYkPrzN+e3I0FHLYno2+kPDg6P+2HkN+XbbuaepCH190p19eUAkpcrxp
-	 hzcVx1zHb/QTg==
-Date: Mon, 14 Dec 2026 19:41:05 +0000
-From: Eric Biggers <ebiggers@kernel.org>
-To: Jarkko Sakkinen <jarkko@kernel.org>
-Cc: Lukas Wunner <lukas@wunner.de>, keyrings@vger.kernel.org,
-	linux-crypto@vger.kernel.org, linux-kernel@vger.kernel.org,
-	linux-security-module@vger.kernel.org,
-	David Howells <dhowells@redhat.com>,
-	"David S. Miller" <davem@davemloft.net>,
-	Herbert Xu <herbert@gondor.apana.org.au>,
-	Ignat Korchagin <ignat@linux.win>, James Morris <jmorris@namei.org>,
-	Marek =?iso-8859-1?Q?Beh=FAn?= <kabel@kernel.org>,
-	Paul Moore <paul@paul-moore.com>,
-	"Serge E. Hallyn" <serge@hallyn.com>
-Subject: Re: [PATCH v3] KEYS: keyctl: Introduce optional
- CONFIG_ASYMMETRIC_KEY_PKEY
-Message-ID: <20261214194105.GB39885@google.com>
-References: <20261212232652.4115402-1-jarkko@kernel.org>
- <ax5wT1ZmN5pjNR4C@wunner.de>
- <20261214032500.GA2112@sol>
- <ax-9I9cPMVvCongk@wunner.de>
- <ax_QxYVfp_QHNDsK@kernel.org>
- <ax_gwCCvOy5kjH6m@kernel.org>
- <ax_hkSfSC88nnMyL@kernel.org>
+	dkim=pass (2048-bit key) header.d=wii.dev header.i=@wii.dev header.a=rsa-sha256 header.s=x header.b=WmRJKiDx
+Received: from filter006.mxroute.com ([136.175.111.3] filter006.mxroute.com)
+ (Authenticated sender: mN4UYu2MZsgR)
+ by mail-108-mta94.mxroute.com (ZoneMTA) with ESMTPSA id 1a276158d91000d084.02b
+ for <linux-kernel@vger.kernel.org>
+ (version=TLSv1.3 cipher=TLS_AES_256_GCM_SHA384);
+ Mon, 14 Dec 2026 19:44:13 +0000
+X-Zone-Loop: 5de96f0891291e55579426c1bafe43290980d50020e6
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed; d=wii.dev;
+	s=x; h=In-Reply-To:Content-Transfer-Encoding:Content-Type:MIME-Version:
+	References:Subject:Cc:To:From:Date:Sender:Reply-To:Content-ID:
+	Content-Description:Resent-Date:Resent-From:Resent-Sender:Resent-To:Resent-Cc
+	:Resent-Message-ID; bh=Tjok6xUzvWqBrwfP11MTtqsSACXjwv8djo0YXA+DkWQ=; b=WmRJKi
+	DxQL4RRSgG60Qtu27+OJhk+pAyvWsJHRz4Qa4jB7W+NvnZ6jXliRsrqnZoDFffXSDhd/uk6Zym9oZ
+	Lyr7WglcRr5U8fW7YgqS95tJCYOQtaG7faVWVf7kgEDbPYZcxDhbRTVOXM0mhEzIF8gTbpX1gZuv8
+	XXTR7RmRsWqpEeIxzyC4VcF4OcQGkbTadZDsEkp1C/CkvjdoFl1y10HyxQZaMKGr8osyEkCeMjyu0
+	RebIaOOXTMofxUgWFzOl7/TluSOXNb0W3oEQhF1IFdaXiHqL1eJpjP5t7K+9eX6hiE+ZnKj2bhstY
+	lQJCQiu/AiqMeEMOzRWsz7tjL6UA==;
+Date: Mon, 14 Dec 2026 19:44:00 +0000
+From: Richard Patel <ripatel@wii.dev>
+To: =?iso-8859-1?Q?Bj=F6rn_T=F6pel?= <bjorn@kernel.org>
+Cc: "David S. Miller" <davem@davemloft.net>,
+	Eric Dumazet <edumazet@kernel.org>,
+	Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>,
+	Willem de Bruijn <willemb@google.com>,
+	Alexei Starovoitov <ast@kernel.org>,
+	Daniel Borkmann <daniel@iogearbox.net>,
+	Jesper Dangaard Brouer <hawk@kernel.org>,
+	John Fastabend <john.fastabend@gmail.com>,
+	Andrii Nakryiko <andrii@kernel.org>,
+	Eduard Zingerman <eddyz87@gmail.com>,
+	Kumar Kartikeya Dwivedi <memxor@gmail.com>,
+	Nikolay Aleksandrov <razor@blackwall.org>,
+	Andrew Lunn <andrew+netdev@lunn.ch>,
+	Ilias Apalodimas <ilias.apalodimas@linaro.org>,
+	Magnus Karlsson <magnus.karlsson@intel.com>,
+	Maciej Fijalkowski <maciej.fijalkowski@intel.com>,
+	Donald Hunter <donald.hunter@gmail.com>,
+	Alexander Duyck <alexanderduyck@fb.com>,
+	Saeed Mahameed <saeedm@nvidia.com>,
+	Tariq Toukan <tariqt@nvidia.com>, Mark Bloch <mbloch@nvidia.com>,
+	Leon Romanovsky <leon@kernel.org>, Shuah Khan <shuah@kernel.org>,
+	Jonathan Corbet <corbet@lwn.net>, netdev@vger.kernel.org,
+	bpf@vger.kernel.org, Simon Horman <horms@kernel.org>,
+	Stanislav Fomichev <sdf@fomichev.me>,
+	Martin KaFai Lau <martin.lau@linux.dev>, Song Liu <song@kernel.org>,
+	Yonghong Song <yonghong.song@linux.dev>,
+	Jiri Olsa <jolsa@kernel.org>,
+	Emil Tsalapatis <emil@etsalapatis.com>,
+	Ihor Solodrai <ihor.solodrai@linux.dev>, David Wei <dw@davidwei.uk>,
+	Tao Cui <cuitao@kylinos.cn>, linux-kernel@vger.kernel.org,
+	kernel-team@meta.com,
+	"Mike Marciniszyn (Meta)" <mike.marciniszyn@gmail.com>,
+	linux-rdma@vger.kernel.org, linux-kselftest@vger.kernel.org,
+	Shuah Khan <skhan@linuxfoundation.org>,
+	Randy Dunlap <rdunlap@infradead.org>, linux-doc@vger.kernel.org
+Subject: Re: [PATCH net-next v2 11/15] net/mlx5e: Receive into XDP-only
+ memory providers
+Message-ID: <ayBHAKDbK14wQLl+@wii.dev>
+References: <20261204162723.755897-1-bjorn@kernel.org>
+ <20261204162723.755897-12-bjorn@kernel.org>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -71,43 +103,108 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
+Content-Type: text/plain; charset=iso-8859-1
 Content-Disposition: inline
-In-Reply-To: <ax_hkSfSC88nnMyL@kernel.org>
+Content-Transfer-Encoding: 8bit
+In-Reply-To: <20261204162723.755897-12-bjorn@kernel.org>
+X-Authenticated-Id: ripatel@wii.dev
 
-On Mon, Dec 14, 2026 at 02:31:13PM +0200, Jarkko Sakkinen wrote:
-> > One possibility:
-> > 
-> > 1. A kernel-command line option for asymmetric pkey operations.
-> >    This would be default off.
-> > 2. Invert the current kconfig option as default on.
-> > 
-> > We are not living a perfect world so I just throw this, and see what
-> > you think of it (non-opionated take).
-> 
-> I mean this would great for e.g., kernel bugzilla.
-> 
-> Being too far-ended with this might cause problems and unnecessary
-> stress and pressure.
+On Fri, Dec 04, 2026 at 05:27:16PM +0100, Björn Töpel wrote:
+> Let striding RQs with a program take XDP-only providers, and accept
+> queue restarts with one, as other providers refuse XDP. Binds on the
+> cyclic RQ fail, as it would spin on a short FILL ring.
+> [...] 
+> At MTU 1500, the linear RQ puts one packet per 4 KiB chunk. The
+> nonlinear RQ puts every byte in fragments, so its head reaches the
+> socket only with metadata. A bind or unbind pauses all channels
+> briefly.
 
-I recommend proceeding with the current patch.  Backwards compatibility
-for 'make olddefconfig' is "nice to have" but never guaranteed, and we
-shouldn't let it get in the way of fixing a bad default like this.
-Distros will see the new option and decide whether to enable it or not,
-like any other new option.  The help text explicitly mentions iwd needs
-it, so it should be clear.
+TLDR on mlx5e, explicit return vs XDP_ZEROCOPY:
+- 38% fewer L1d cache misses, +4-5% throughput (rxdrop, l2fwd)
+- 2.4x lower l2fwd p99 RTT @ 4Mpps
+- slight perf regression for rxdrop 64B packets (~10Mpps vs ~13Mpps)
+- fixes a bug where RX overload causes TX starvation
 
-Having to start providing a command-line option to enable iwd support
-would actually be more disruptive, as then distros supporting iwd would
-have to start adding that option to their kernel-command line, as
-opposed to simply changing their kconfig which is a thing they are used
-to doing.
+Test env:
+- ConnectX-5 100GbE (fw 16.35.1012, rx_striding_rq on)
+- in KVM guest E5-2667v4 3.2 GHz Broadwell-EP
+- External load generator & PTP timestamper (73.3Mpps peak) on same L2
+- CPU mitigations enabled
 
-What I would suggest though is to follow-up with hardening similar to
-what AF_ALG has now.  This case is actually easier than AF_ALG, since
-the only real user of KEYCTL_PKEY_* is iwd which has CAP_NET_ADMIN in
-the initial user namespace.  So the kernel could make KEYCTL_PKEY_*
-require CAP_NET_ADMIN in the initial user namespace by default, which
-could be controlled by a keyctl_pkey_restrict sysctl.
+"patched"  = xsk-explicit-return-v2 (a32020630d6d) vs
+"baseline" = e5ba10df689a.
 
-- Eric
+Modes:
+- baseline legacy-copy:  net-next XDP_COPY mode
+- baseline legacy-zc:    net-next XDP_ZEROCOPY mode
+- patched  legacy-zc:    yours    XDP_ZEROCOPY mode
+- patched  explicit-4k:  yours    XDP_UMEM_EXPLICIT_RETURN 4K  chunks
+- patched  explicit-64k: yours    XDP_UMEM_EXPLICIT_RETRUN 64K chunks w MAP_HUGETLB
+
+single core throughput (busy-poll)
+
+	rxdrop 64B:
+	- baseline legacy-copy:   6.270 +/- 0.346 Mpps (450 cyc/pkt, IPC 1.91, 5.05% L1d miss)
+	- baseline legacy-zc:    10.518 +/- 0.514 Mpps (245 cyc/pkt, IPC 2.02, 5.37% L1d miss)
+	- patched  legacy-zc:    12.924 +/- 0.317 Mpps (247 cyc/pkt, IPC 2.07, 5.27% L1d miss)
+	- patched  explicit-4k:  10.364 +/- 0.326 Mpps (311 cyc/pkt, IPC 2.03, 4.62% L1d miss)
+	- patched  explicit-64k:  9.111 +/- 0.072 Mpps (328 cyc/pkt, IPC 1.41, 3.29% L1d miss 16.00 pkts/chunk)
+
+	rxdrop 1024B / 1500B (explicit-64k beat every mode):
+	- explicit-64k: 51.60 Gbps (6.178 Mpps, 3.52% L1d miss) /
+		        52.44 Gbps (4.312 Mpps, 3.28% L1d miss)
+	- patched legacy-zc: 49.15 Gbps (5.885 Mpps) / 49.92 Gbps (4.105 Mpps)
+
+	l2fwd 64B / 1500B (explicit return beat classic legacy-zc):
+	- baseline legacy-copy:  0.448 Mpps /  4.74 Gbps (0.389 Mpps)
+	- baseline legacy-zc:    3.951 Mpps / 40.51 Gbps (3.331 Mpps)
+	- patched  legacy-zc:    5.689 Mpps / 41.01 Gbps (3.372 Mpps)
+	- patched  explicit-4k:  5.779 Mpps / 42.76 Gbps (3.517 Mpps)
+	- patched  explicit-64k: 5.943 Mpps / 41.09 Gbps (3.379 Mpps, 3.45% L1d miss)
+
+l2fwd RTT (timestamped by HW at load-generator, 64B packets)
+
+       Unloaded:
+       - baseline legacy-copy:  min 4.16 us | p50 7.15 us | p99 10.46 us
+       - baseline legacy-zc:    min 3.92 us | p50 6.02 us | p99  9.84 us
+       - patched  legacy-zc:    min 3.87 us | p50 4.66 us | p99  7.36 us
+       - patched  explicit-4k:  min 3.90 us | p50 4.66 us | p99  8.57 us
+       - patched  explicit-64k: min 3.89 us | p50 4.67 us | p99  7.35 us
+
+       Probe tail latency with packet flood background load:
+       - 2 Mpps: explicit-64k      p50 5.26 / p99  9.32 us
+              vs patched legacy-zc     5.42 /     12.62 us
+
+       - 4 Mpps: explicit-64k      p50 6.64 / p99 10.18 / p99.9 113.4 us
+              vs patched legacy-zc     7.09 /     24.69 /       536.7 us
+       
+       - 8 Mpps: explicit-64k      p50   133.7 / p99   163.5 us
+              vs patched legacy-zc     1,123   /     1,711 us 
+         (not counting drops, lots of drops here)
+
+The 8 Mpps drop issue is quite interesting. 
+
+With XDP_ZEROCOPY busy polling, there's a livelock-type bug in l2fwd:
+- XDP TX ring fills up
+- so app cannot clean XDP RX ring (since no free TX ring slot)
+- so app kicks NAPI via sendto()
+- XDP RX ring fills up
+- kernel cannot post to XDP RX -> calls xsk_buff_free() to drop ->
+  returns buffers to HW RX ring
+- kernel shovels HW RX descriptors around without posting new stuff to
+  XDP RX
+- kernel does not have enough time to clean TX (which fixes the spin)
+(I think, at least, this is my plausible diagnosis)
+
+XDP_UMEM_EXPLICIT_RETURN, there's not any such buffer-ownership ping-
+pong between HW and XDP rings, so it's naturally resistant:
+- XDP TX ring fills up
+- so app cannot clean XDP RX ring
+- so app kicks NAPI via sendto()
+- XDP/HW RX ring fills up
+- NIC drops RX packets with 0 CPU time
+- kernel has ample CPU time to clean TX
+
+Nice work!
+
+Tested-by: Richard Patel <ripatel@wii.dev>
