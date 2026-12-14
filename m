@@ -1,60 +1,60 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=117.135.210.2
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=117.135.210.4
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797254986;
-	b=rQFqSGiPkWSSoQNE7UGyyJZmd4VTdtUcjJ/O7XK7doMqifRitNiEH5b08rLdK8w+QJnx
-	 mZxoBo8tVoPpEnGOtZHnz2q308ihLbGk0AhZG3GrvGZ3B8UZSHMpFB8ItEHTbl9nopKhh
-	 VqeY3ZWcD7iBNXyUtyZh01aUBRSdBcEo0tbqtuaVpw0KHrb291GjFnuKp9ejwt3fpMXnM
-	 gdtYhf7lSOz5Aevt8Lg6mA7cIlqMPS8OL+1+ex+j7i6yOlEUewmSCK+f5kFcRG++pvxaP
-	 PCjKVegz+PzlcsIWAxCWYchfB+ju/iizhrTk86pS7AEp8tTsAP+6RFHqQ+qsxsCR3Bw==
+	t=1797255011;
+	b=dJCIQNOx4ljglfqQmEnxheYr6Lh4H+PBw8lK63XzPRO2hk5DSaP3kqqlr1kouaZCCVxM
+	 mwV9+8JbtJXuOzRPL8Ab2ny3zgyKNbl5Dkl4Q6QKfXIqBwk3TQOTdufUOaNQSlJUt3XYZ
+	 gDhrgxHocp1H193BlwLzBp9azk44oD3hXvN7a3xPIAs/cRSSzMBRSj4HEEDm8SEYzegBC
+	 Xk8a601O5ZyLjYHHmhI5gJw9PsS2DRihg9NTZJ1vm7wjjARL9FRABkaFAA3WAinqbylyi
+	 tLYfHmvBax24l1HpPbIvfLnTjaeXeMcal+Tg7CD/PhqFFoziExH1u2YEwvzeDlL2+zg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797254986;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797255011;
 	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
 	 Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding:
 	 X-CM-TRANSID:X-Coremail-Antispam:X-CM-SenderInfo;
-	bh=MCq23SYnrDuK/gjBhFQ5j4skMwMQZJ/wcf3c+OoOmto=;
-	b=1s3zn163AwGKU/m+mr8nL1btWY6+obZZR4/JA5AJH9pp+Bq7zkN1JATCMnmjgCVEWfa4
-	 2lpqp0aQTktwQ1xVfqcaKUW/yqsS5i7RP7O/WVO4qPunNkMnVIIRD5BpV74tCOitE0cHm
-	 IRHnW8nUL9huYUjjOMmmXQgdEuyH9MLmWmMxxaPJGZeUzW81SDsQIvufZL4u8dKbZd+C3
-	 PGbPXysemkcge0nX2vSAcGAulPTWYtfH4NsRXQxydjkoqKkM8wcEJQflvCsXs1lUR1W4h
-	 WpCnFu8Q+OjjL7PkzmPmlXaKISQA8s1Jcc8TP3f10RRXIFgrj/Xkc5kKu99SYRuw2ZA==
+	bh=urXJZ1Murglo4WyLs/0zPcMdgKl4Ku889QRmmArWG5s=;
+	b=U4l89A9w2bcbvgZN6PUHnI1PMPsSdh8GBosQUu2ZV1Nq+9b118nVATKtiwMu/MYxYFeG
+	 /HZpcy3h4cerVpLMYNFnPRewcIUT/xhp4WP/64Ne6HMbj30pw48/+ivF/gpYocNFm+fOm
+	 t0TJ8+7fuaHB6c+2mIRX1Mbrg76DesE9LfNiMnX+l8LnbN+ozKxxxeSZlWRjTbyGHxJoj
+	 2DvaJ6g3ITJvdxUXqqgLWT2Bd/Lp7bBlr6XZov2vTOslcQD0r7q9Cg/jitAnDWnO2tCJH
+	 K34lYzTyJ1rpCOyHyj/D9DWkcGlzjAX/qqRYW0e8Y1U1XcTw++y1N86Aqi1GtKsNw9A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=163.com;
 	spf=pass smtp.mailfrom=163.com;
-	dkim=pass header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=hTsaxK4R;
-	arc=none smtp.remote-ip=117.135.210.2
-Received: from m16.mail.163.com (m16.mail.163.com [117.135.210.2])
+	dkim=pass header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=D8+z1sBk;
+	arc=none smtp.remote-ip=117.135.210.4
+Received: from m16.mail.163.com (m16.mail.163.com [117.135.210.4])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C7296606A31D;
-	Mon, 14 Dec 2026 13:29:42 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C7296606A31D
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3422D606A32E;
+	Mon, 14 Dec 2026 13:30:09 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3422D606A32E
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=163.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=163.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=hTsaxK4R
+	dkim=pass (1024-bit key, unprotected) header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=D8+z1sBk
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=163.com;
-	s=s110527; h=From:To:Subject:Date:Message-ID:MIME-Version; bh=MC
-	q23SYnrDuK/gjBhFQ5j4skMwMQZJ/wcf3c+OoOmto=; b=hTsaxK4RopSCgxFQxP
-	i0DedacMLqmWfguoNDHWYFQoSsaPlw3WP1J2shSiE974LrmuKOUy711p/sjJDjfn
-	W3ZfBcuQHtJoTiuasxc364OWVuQS2XYOUNZ/tqD4mGtPujUVGbrKuQXXJAGwYdnr
-	j6mWgA52t6T1NRKtgmyO+Nn4Q=
+	s=s110527; h=From:To:Subject:Date:Message-ID:MIME-Version; bh=ur
+	XJZ1Murglo4WyLs/0zPcMdgKl4Ku889QRmmArWG5s=; b=D8+z1sBk0gGQEl169f
+	kF0SYyC2fPQ3H3YjnxIlf++jQ1foJEEWmaN8xmWIEdmu6GV0ej4/0Gcybasnya7H
+	y+LPBbgcrlPcr7cqUXciEkkjUSBeFo8fQFQWJk/Kw370M4ad5sdAmD2zQuJ4JOYG
+	gTaPbgwIXmzkhyK8kIafCiiU4=
 Received: from user-VMware-Virtual-Platform.localdomain (unknown [])
-	by gzga-smtp-mtada-g0-3 (Coremail) with SMTP id _____wAH9TYc7x9rKciYOw--.54713S2;
-	Mon, 14 Dec 2026 21:29:01 +0800 (CST)
+	by gzsmtp5 (Coremail) with SMTP id QCgvCgDn77Y27x9rTlD8Lg--.37116S2;
+	Mon, 14 Dec 2026 21:29:27 +0800 (CST)
 From: Ziheng Wei <zihengw03@163.com>
-To: Srinivas Kandagatla <srini@kernel.org>,
-	Liam Girdwood <lgirdwood@gmail.com>,
-	Mark Brown <broonie@kernel.org>,
-	Jaroslav Kysela <perex@perex.cz>,
-	Takashi Iwai <tiwai@suse.com>
-Cc: linux-sound@vger.kernel.org,
-	linux-arm-msm@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
-	stable@vger.kernel.org
-Subject: [PATCH] ASoC: codecs: pm4125: use request_threaded_irq() for watchdog IRQs
-Date: Mon, 14 Dec 2026 21:29:00 +0800
-Message-ID: <20261214132900.228033-1-zihengw03@163.com>
+To: Raju Rangoju <Raju.Rangoju@amd.com>,
+	Prashanth Kumar K R <PrashanthKumar.K.R@amd.com>,
+	Andrew Lunn <andrew+netdev@lunn.ch>,
+	"David S. Miller" <davem@davemloft.net>,
+	Eric Dumazet <edumazet@kernel.org>,
+	Jakub Kicinski <kuba@kernel.org>,
+	Paolo Abeni <pabeni@redhat.com>
+Cc: netdev@vger.kernel.org,
+	linux-kernel@vger.kernel.org
+Subject: [PATCH net v2] net: amd-xgbe: clear skb after freeing on RX error path
+Date: Mon, 14 Dec 2026 21:29:26 +0800
+Message-ID: <20261214132926.228160-1-zihengw03@163.com>
 X-Mailer: git-send-email 2.43.0
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
@@ -66,86 +66,58 @@ List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-X-CM-TRANSID:_____wAH9TYc7x9rKciYOw--.54713S2
-X-Coremail-Antispam: 1Uf129KBjvJXoWxZw13Ww17tFWDZrW7KF47XFb_yoW5Xw4fpF
-	Z8CF4rKr18XF1fCw15Cw4kA39xtrWfuF18GrW7Ka47Jrn8Ar9Yvw4jyayagFy5CFWkJas0
-	va98XFy8KFyakaDanT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
-	9KBjDUYxBIdaVFxhVjvjDU0xZFpf9x07jg-BNUUUUU=
-X-CM-SenderInfo: p2lkv0ljzqjqqrwthudrp/xtbC7h2l9Wsf7x2XywAA35
+X-CM-TRANSID:QCgvCgDn77Y27x9rTlD8Lg--.37116S2
+X-Coremail-Antispam: 1Uf129KBjvJXoW7CFW5Xr15JryxJFyDCF48Zwb_yoW8Zry3p3
+	98W397Cr98Jr48Za4DX3W8WF98ta1rt3yYgFyUu3Z5XF1Y9F1Y9rZrKFyY9FW2kr4kG3W7
+	tr45Zws3XwsxZFJanT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
+	9KBjDUYxBIdaVFxhVjvjDU0xZFpf9x07jA9N-UUUUU=
+X-CM-SenderInfo: p2lkv0ljzqjqqrwthudrp/xtbC7Ris-Gsf7zgqbAAA3A
 
-pm4125_soc_codec_probe() allocates hphr_pdm_wd_int and hphl_pdm_wd_int
-using devm_request_threaded_irq(), while pm4125_soc_codec_remove()
-unconditionally calls free_irq() on both interrupts. When the component is
-removed and the device subsequently detaches, devres frees both IRQs a
-second time, triggering a duplicate free_irq() WARN(1) (and a panic if
-panic_on_warn is enabled).
+In xgbe_rx_poll(), when error or packet->errors is set, the driver
+frees skb with dev_kfree_skb(skb) and jumps to next_packet without
+clearing skb.
 
-Match sibling Qualcomm codecs (wcd937x/wcd938x/wcd939x) by switching to
-request_threaded_irq() in pm4125_soc_codec_probe() with proper error
-unwind if IRQ setup or pm4125_mbhc_init() fails.
+If the same descriptor also has CONTEXT_NEXT set (CDA=1) and the NAPI
+budget is exhausted on that iteration, the post-loop check
+"if (received && (!last || context_next))" saves the freed skb pointer
+into rdata->state.skb of the next ring slot.  On the next
+xgbe_rx_poll() call, that dangling skb pointer is restored and freed a
+second time.
 
-Compile-tested only on x86_64.
+Clear skb to NULL after dev_kfree_skb(skb) on the error path so any
+saved state across poll boundaries holds NULL while still preserving
+state.error and state.len for draining multi-descriptor frames.
 
-Fixes: 8ad529484937 ("ASoC: codecs: add new pm4125 audio codec driver")
-Cc: stable@vger.kernel.org
+Found by LLM-assisted static analysis. v1 was reproduced with KASAN in
+QEMU; v2 drops the extra state-save guard (pending x86_64 compile and
+runtime verification).
+
+Fixes: 23e4eef7cf56 ("amd-xgbe: Add hardware timestamp support")
 Signed-off-by: Ziheng Wei <zihengw03@163.com>
 ---
- sound/soc/codecs/pm4125.c | 30 +++++++++++++++++++++---------
- 1 file changed, 21 insertions(+), 9 deletions(-)
+v1 -> v2:
+- Drop the extra "skb &&" check in the post-loop state-save condition so
+  error-draining and context-descriptor state remain preserved across
+  poll boundaries (caught by Sashiko AI review).
+- Update Fixes tag to 23e4eef7cf56 ("amd-xgbe: Add hardware timestamp
+  support"), which introduced rdata->state_saved and context_next.
 
-diff --git a/sound/soc/codecs/pm4125.c b/sound/soc/codecs/pm4125.c
-index 22fada77b274..d99417e2e998 100644
---- a/sound/soc/codecs/pm4125.c
-+++ b/sound/soc/codecs/pm4125.c
-@@ -1334,25 +1334,37 @@ static int pm4125_soc_codec_probe(struct snd_soc_component *component)
- 	pm4125->hphl_pdm_wd_int = regmap_irq_get_virq(pm4125->irq_chip, PM4125_IRQ_HPHL_PDM_WD_INT);
- 
- 	/* Request for watchdog interrupts */
--	ret = devm_request_threaded_irq(dev, pm4125->hphr_pdm_wd_int, NULL, pm4125_wd_handle_irq,
--					IRQF_ONESHOT | IRQF_TRIGGER_RISING,
--					"HPHR PDM WDOG INT", pm4125);
--	if (ret)
-+	ret = request_threaded_irq(pm4125->hphr_pdm_wd_int, NULL, pm4125_wd_handle_irq,
-+				   IRQF_ONESHOT | IRQF_TRIGGER_RISING,
-+				   "HPHR PDM WDOG INT", pm4125);
-+	if (ret) {
- 		dev_err(dev, "Failed to request HPHR wdt interrupt: %d\n", ret);
-+		return ret;
-+	}
- 
--	ret = devm_request_threaded_irq(dev, pm4125->hphl_pdm_wd_int, NULL, pm4125_wd_handle_irq,
--					IRQF_ONESHOT | IRQF_TRIGGER_RISING,
--					"HPHL PDM WDOG INT", pm4125);
--	if (ret)
-+	ret = request_threaded_irq(pm4125->hphl_pdm_wd_int, NULL, pm4125_wd_handle_irq,
-+				   IRQF_ONESHOT | IRQF_TRIGGER_RISING,
-+				   "HPHL PDM WDOG INT", pm4125);
-+	if (ret) {
- 		dev_err(dev, "Failed to request HPHL wdt interrupt: %d\n", ret);
-+		goto err_free_hphr_irq;
-+	}
- 
- 	disable_irq_nosync(pm4125->hphr_pdm_wd_int);
- 	disable_irq_nosync(pm4125->hphl_pdm_wd_int);
- 
- 	ret = pm4125_mbhc_init(component);
--	if (ret)
-+	if (ret) {
- 		dev_err(component->dev, "mbhc initialization failed\n");
-+		goto err_free_hphl_irq;
-+	}
- 
-+	return 0;
-+
-+err_free_hphl_irq:
-+	free_irq(pm4125->hphl_pdm_wd_int, pm4125);
-+err_free_hphr_irq:
-+	free_irq(pm4125->hphr_pdm_wd_int, pm4125);
- 	return ret;
- }
- 
--- 
-2.43.0
+v1: https://lore.kernel.org/r/20261212040149.44311-1-zihengw03@163.com
+ drivers/net/ethernet/amd/xgbe/xgbe-drv.c | 1 +
+ 1 file changed, 1 insertion(+)
 
-base-commit: 0c2bc7e77f8a46125d6da37a048612fe7dd4be24
+diff --git a/drivers/net/ethernet/amd/xgbe/xgbe-drv.c b/drivers/net/ethernet/amd/xgbe/xgbe-drv.c
+index 2d6d00e3689b..edfc8944f013 100644
+--- a/drivers/net/ethernet/amd/xgbe/xgbe-drv.c
++++ b/drivers/net/ethernet/amd/xgbe/xgbe-drv.c
+@@ -2333,6 +2333,7 @@ read_again:
+ 
+ 		if (error || packet->errors) {
+ 			dev_kfree_skb(skb);
++			skb = NULL;
+ 			goto next_packet;
+ 		}
+ 
+
+base-commit: 45bacdddb52a72fa32f4e46eb00b5f4219c46d97
 
