@@ -1,65 +1,57 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=95.215.58.84
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797265927;
-	b=Hrd8DsM66S0W3+sI4JeA8HDfJALBHtaEPMilDvjycEn0yBUbedSr68SrIYwxoR67Z+Ud
-	 iAdc/ct6q1+QurOrk20zStnp99Xsz6UDQYnVboVPrGPzIDmtZ0NKSzLOFCawVMWetzMKT
-	 pIs4DBuBDnRPiPxgct13sAjssbcJDrEL/JQpEijHKu0K78vMooilLAA4mvMrHi3gy65xA
-	 Hh7V8bRGT4gcp8et4sL4AwO1wqc0hkMoyFsgL0tR5rwUQsyTQlDWjeDw2babw2OMBbzWV
-	 knMsmPwnm7r8bWkyi9Z5n68GzAj5HWtTdB/f8bRLyXrSpiyQduMD9K0iHpmyM2MUTHA==
+	t=1797265933;
+	b=JN2xPHW3QdiWzlWr4EVuJ/cLPvb6CyUmm/UblsgymZj9ttBg27lKQejhSuF/T5CR670w
+	 udLskgrr67H+5InxTyKVsninVowtwaGgDfxnC/f53jIOqhOr2pbNwuv2glSDSD5B6iIj+
+	 Ce1SRpoCHnhHbYEWVEqQpW7kDzCIVA2PtPNwjbdeKDuhcNShWrNNKkSF2d829kQmp3nyK
+	 vDxgKq5JAOmltN6HjSusAMKGPaIH0fhQaeG3EpFmhx9t9CL3lDsq1YekNykVlCbuXypBH
+	 FBS01oNzbZtfLLUF0s5dJ+pW15zn4VLr9OKLKgZsL27GCKhJudTWomBOT0PDIZYeLUw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797265927;
-	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
-	 X-Mizu-Trace-ID:X-Migadu-Flow:From:To:Cc:Subject:Date:Message-Id:
-	 X-Mailer:In-Reply-To:References:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=6Fe0fDRWxBAWDU2wfdKP5mJmwkDuhvYTcQsolUF0aQM=;
-	b=mVtsmNrxJygMbkf1SOxGiDtOS+VsIS7A3cJiDrQyaY0lVcDLdfDsr0+3BVWSpZRffPF5
-	 D2iWvxoWtYKKPglUGm1CJGpx9KxzOvC8XSGcia0mLGRF2NPYn77RBcSd88KjqRRQQv2iS
-	 oU5PIq6ryhc4TLHzfVEa1h+kIvZOKHSKn+rUJKNJakMFctYgJr8AAfYYgD4qiKdo129n3
-	 vw3xasPWB/szxOIM1JvKD7Ry3FUKVADk0y5ZwcQv1HM6c0RhEPv3r+yOfSzzmUvjIUQlV
-	 i43I1Md4ecb+fwd2mcE18oBoX3srFum5RPuRTmNxbzTd68fHo/Q9PTEt3xIGlTbJ0Jw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797265933;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
+	 MIME-Version:Date;
+	bh=KTE+mUfOon+XiWpjwyy4CmPdPLpGuIS6NGKsLutjRGM=;
+	b=yeY8Rtr1PUtXWTSWqdpNDLI3564BdKv9LfDhb5Wsbk4ToHsT8UyGwnL36QNQe92diIK+
+	 bPVLqHZTs0p6tnhkouc0ESIW5UnszKXSFruZ+OWQBjHBCjJeEXoKykn/qoXKfhRlq804m
+	 xUYngJG74T8n0r5GfrMRdN0/Nqqjn1A9M+QToNv7t2KWBoUN/SLOm2YpV1M7DRYAgr79k
+	 kLg3jrP4QMpMhXjnA2ziiVg1C1Kskif20dJ03x/DaLFXvmAWtwEE7tlEqUjwKAGcp6U7a
+	 oEVCGw2DOIxt0agwhJNAo56p2vqggg+wIhWbPtz1Vc9Gk36bzfkFj7s230DMzE9sEOA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.dev;
-	spf=pass smtp.mailfrom=linux.dev;
-	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=govdmvKg;
-	arc=none smtp.remote-ip=95.215.58.84
-Received: from mta1.migadu.com (out-84.mta1.migadu.com [95.215.58.84])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=kPZpnd0t;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DCDC7606A31D
-	for <linux-kernel@vger.kernel.org>; Mon, 14 Dec 2026 16:32:05 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org DCDC7606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D3AEB606A32C;
+	Mon, 14 Dec 2026 16:32:13 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=govdmvKg
-X-Envelope-To: linux-kernel@vger.kernel.org
-DKIM-Signature: a=rsa-sha256; bh=ArNO7kqX6X7MR4dfXzRos+MqmaKRaraPOopbqKk7GMk=;
- c=simple/simple; d=linux.dev;
- h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
- t=1797265923; v=1; x=1797870723;
- b=govdmvKgt6bEpiD3AzCmjKtlykZfab0FDEw5IuE6Xah70Y1uG3AxttRC0wb3g90O07sYrBxU
- t+MejBKvacvlgv9RQF70X0uf1j/RFno7iDxsZYtbuO7KiOiKB965pPmbuGYNl0+j8DaGnQ2qzq9
- dJpTzqgHCfbUxq1L4qzHOK30=
-X-Envelope-To: linux-kernel@vger.kernel.org
-Received: by mta11.migadu.com with ESMTPS id 5c599f1217455f38;
-	Mon, 14 Dec 2026 16:32:03 +0000
-X-Mizu-Trace-ID: 5c599f1217455f38
-X-Migadu-Flow: FLOW_OUT
-From: wen.yang@linux.dev
-To: Gabriele Monaco <gmonaco@redhat.com>
-Cc: Nam Cao <namcao@linutronix.de>,
-	Karl Mehltretter <kmehltretter@gmail.com>,
-	linux-trace-kernel@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
-	Wen Yang <wen.yang@linux.dev>
-Subject: [PATCH v9 12/15] rv: Add tlob hybrid automaton monitor
-Date: Tue, 15 Dec 2026 00:30:08 +0800
-Message-Id: <101648efc70bbfe351cb5da5e6c5626162c7f209.1797263673.git.wen.yang@linux.dev>
-X-Mailer: git-send-email 2.25.1
-In-Reply-To: <cover.1797263673.git.wen.yang@linux.dev>
-References: <cover.1797263673.git.wen.yang@linux.dev>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=kPZpnd0t
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 73A471F01565;
+	Mon, 14 Dec 2026 16:32:13 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797265933;
+	bh=KTE+mUfOon+XiWpjwyy4CmPdPLpGuIS6NGKsLutjRGM=;
+	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+	b=kPZpnd0thZTzmtOuUjXzC2we2Mi9klMkqIWppE8ze0PSn8dzaNgNRDUqfd3pNVgUe
+	 ckhtrYMtk8vgfoD30oewiM5WK1nOJuIeiJEj/9ON1iOpyz1CoZq4eyVpRb/qB2YthX
+	 WFj8tGd1Ko1zqSaH62c0oppzo5Qr5yKbecF9+uZal9sLpVft7Rvdl651OlRqsP/lrt
+	 46oY70bZVPgARL0agtbDJ7BlvJXQcXfzw+R71WAEmKGhuVFet2823drcG54VwAg6Xu
+	 UCVjsUhknGJshguBsJ7jSouOQKpEJIy6fYaFSc/h+ZsML5Ou9FmefLht7hHr7WXIqm
+	 4PKbH8B0aaeRg==
+Message-ID: <sashiko-outbox-269008@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH v16 36/58] sched/deadline: Add
+ dl_task_keeps_root_domain()
+Reply-To: sashiko-reviews@lists.linux.dev
+To: "Mathieu Desnoyers" <mathieu.desnoyers@efficios.com>
+Cc: linux-rt-devel@lists.linux.dev, tj@kernel.org, hannes@cmpxchg.org, mkoutny@suse.com, linux-kernel@vger.kernel.org
+In-Reply-To: <64f5da71ef206341ec09bea66b632d3c5b4879a2.1797258820.git.mathieu.desnoyers@efficios.com>
+References: <cover.1797258819.git.mathieu.desnoyers@efficios.com>
+ <64f5da71ef206341ec09bea66b632d3c5b4879a2.1797258820.git.mathieu.desnoyers@efficios.com>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -69,1154 +61,220 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Date: Mon, 14 Dec 2026 16:32:13 +0000
 
-From: Wen Yang <wen.yang@linux.dev>
+Thank you for your contribution! Sashiko AI review found 6 potential
+issues to consider:
+- [Medium] sched/deadline: dl_task_keeps_root_domain() skips PI-boosted
+  former-DL tasks
+- [Medium] sched/deadline: dl_tasks_hold_bw() races with
+  sched_rt_handler()
+- [Medium] sched/deadline: dl_task_keeps_root_domain() ignores
+  task_cpu_possible_mask()
+- [Low] sched/deadline: TASK_DEAD check before pi_lock in
+  dl_task_keeps_root_domain()
+- [Low] sched/deadline: dl_cpu_last_of_task() skips PI-boosted former-DL
+  tasks
+- [Low] sched/deadline: unlocked plain read of p->policy in
+  dl_task_keeps_root_domain()
+--
 
-tlob (task latency over budget) is a per-task hybrid automaton RV
-monitor that tracks the elapsed time (CLOCK_MONOTONIC) across a
-user-delimited code section and emits an error when it exceeds a
-configurable budget.
+commit a5f960dccb71f55f1b0b71197ac7c47477d8648f
+Author: Mathieu Desnoyers <mathieu.desnoyers@efficios.com>
 
-The monitor tracks four states (running, waiting, sleeping, stopped)
-driven by sched_switch and sched_wakeup tracepoints.  A single clock
-invariant, clk_elapsed <= BUDGET_NS(), is enforced by a per-task hrtimer
-(HRTIMER_MODE_REL_HARD).  On expiry error_env_tlob is emitted; which
-phase consumed the budget (running, waiting or sleeping) is recovered
-from event_tlob in user space.
+sched/deadline: Add dl_task_keeps_root_domain()
 
-Tasks are registered for monitoring by writing to the tracefs monitor
-file using the ftrace uprobe_events convention:
-  echo "p:myregion /path/to/binary:OFFSET_START OFFSET_STOP threshold=NS" \
-       >> /sys/kernel/tracing/rv/monitors/tlob/monitor
+This commit adds dl_task_keeps_root_domain() and dl_tasks_hold_bw() to
+support upcoming cpuset checks that refuse CPU mask or partition changes
+which would move a deadline task out of the root domain counting its
+bandwidth.
 
-The per-task monitoring record is embedded directly into struct
-da_monitor_storage via DA_OBJ_EMBEDDED_TYPE, so the monitor needs no
-private allocation or teardown of its own.
+> diff --git a/kernel/sched/deadline.c b/kernel/sched/deadline.c
+> index 7c6aa95600b74..5be16a5f04a21 100644
+> --- a/kernel/sched/deadline.c
+> +++ b/kernel/sched/deadline.c
+> @@ -5537,6 +5537,76 @@ int dl_bw_deactivate(int cpu)
+>  	return ret;
+>  }
 
-START handlers of different tasks and task exit add and remove storages
-concurrently; tlob_storage_lock serialises these da_monitor_ht writers.
-The record takes the budget and binding of the START that opens a
-window; any STOP closes it. The binding field is only used to reset
-in-flight windows on unbind.
+[Severity: Low]
+In dl_cpu_last_of_task() (called from dl_bw_deactivate() and added in
+commit "sched/deadline: Refuse an offline that moves a task to another
+root domain"), can filtering on task_has_dl_policy(p) skip
+priority-inheritance-boosted tasks that still hold deadline bandwidth?
 
-Suggested-by: Gabriele Monaco <gmonaco@redhat.com>
-Signed-off-by: Wen Yang <wen.yang@linux.dev>
----
- Documentation/trace/rv/index.rst           |   1 +
- Documentation/trace/rv/monitor_tlob.rst    | 178 ++++++
- kernel/trace/rv/Kconfig                    |   1 +
- kernel/trace/rv/Makefile                   |   1 +
- kernel/trace/rv/monitors/tlob/Kconfig      |  12 +
- kernel/trace/rv/monitors/tlob/tlob.c       | 670 +++++++++++++++++++++
- kernel/trace/rv/monitors/tlob/tlob.h       | 141 +++++
- kernel/trace/rv/monitors/tlob/tlob_trace.h |  20 +
- kernel/trace/rv/rv_trace.h                 |   1 +
- 9 files changed, 1025 insertions(+)
- create mode 100644 Documentation/trace/rv/monitor_tlob.rst
- create mode 100644 kernel/trace/rv/monitors/tlob/Kconfig
- create mode 100644 kernel/trace/rv/monitors/tlob/tlob.c
- create mode 100644 kernel/trace/rv/monitors/tlob/tlob.h
- create mode 100644 kernel/trace/rv/monitors/tlob/tlob_trace.h
+A task that leaves SCHED_DEADLINE before its 0-lag time retains non-zero
+p->dl.dl_bw.  If priority inheritance boosts it back into the deadline
+class before the inactive timer fires, dl_task_bw_rd() tracks it via
+dl_task(p) and migrate_task_rq_dl() moves its bandwidth on migration.
+Skipping it in dl_cpu_last_of_task() allows a CPU offline to move the
+task and its bandwidth into another root domain without admission
+control.  Checking dl_task(p) instead matches dl_task_bw_rd().
 
-diff --git a/Documentation/trace/rv/index.rst b/Documentation/trace/rv/index.rst
-index 29769f06bb0f..1501545b5f08 100644
---- a/Documentation/trace/rv/index.rst
-+++ b/Documentation/trace/rv/index.rst
-@@ -16,5 +16,6 @@ Runtime Verification
-    monitor_wwnr.rst
-    monitor_sched.rst
-    monitor_rtapp.rst
-+   monitor_tlob.rst
-    monitor_stall.rst
-    monitor_deadline.rst
-diff --git a/Documentation/trace/rv/monitor_tlob.rst b/Documentation/trace/rv/monitor_tlob.rst
-new file mode 100644
-index 000000000000..f51b0bbcb487
---- /dev/null
-+++ b/Documentation/trace/rv/monitor_tlob.rst
-@@ -0,0 +1,178 @@
-+.. SPDX-License-Identifier: GPL-2.0
-+
-+Monitor tlob
-+============
-+
-+- Name: tlob - task latency over budget
-+- Type: per-object hybrid automaton (RV_MON_PER_OBJ)
-+- Author: Wen Yang <wen.yang@linux.dev>
-+
-+Description
-+-----------
-+
-+The tlob (task latency over budget) monitor is a per-object hybrid
-+automaton that checks a task's elapsed time (CLOCK_MONOTONIC) against a
-+budget: from an instrumented entry point to its matching return, the
-+task must not spend more than the budget in any combination of running,
-+waiting and sleeping.  The clock ``clk_elapsed`` must satisfy
-+``clk_elapsed <= BUDGET_NS()`` in the ``running``, ``waiting`` and
-+``sleeping`` states; when it does not, the HA timer fires, the framework
-+emits ``error_env_tlob`` and resets the monitor::
-+
-+                                           | (initial)
-+                                           v
-+        +--------------+   stop    +----------+
-+     +->|   running    | --------> |  stopped |
-+     |  +--------------+ <-start-- +----------+
-+   switch_in  preempt  sleep
-+     |        |       |
-+     |        |       |
-+     |        v       v
-+     +---------+  +---------+
-+     | waiting |  | sleeping|
-+     +---------+  +---------+
-+          ^            v
-+          |   wakeup   |
-+          |            |
-+          +------------+
-+
-+Not drawn above, ``running`` and ``waiting`` each take ``wakeup`` as a
-+self-loop: a task woken between ``set_current_state()`` and ``schedule()``
-+is still on CPU, and a wakeup never ends the budget window.  ``stopped``
-+takes every scheduler event (``preempt``, ``sleep``, ``switch_in``,
-+``wakeup``) as a self-loop, so a task keeps going through the scheduler
-+between windows without disturbing the model.  See
-+``tools/verification/models/tlob.dot`` for the full model.
-+
-+``stopped`` has no invariant and hence no timer.  A ``stop``
-+(``tlob_stop_task()``, window ended) does not reset the monitor: a later
-+``start`` (``tlob_start_task()``) begins a new window from ``stopped``.
-+Task exit and monitor disable are the paths that free the per-task
-+state; removing a binding only resets the windows it opened and leaves
-+the state in place.  A START while a window is still open (a nested
-+window) is a model violation, reported through ``error_tlob``.
-+
-+The non-running condition (monitor not yet started, or reset after a
-+violation or monitor disable) is handled implicitly by the RV framework;
-+it is not an explicit DA state.
-+
-+Usage
-+-----
-+
-+tracefs interface (uprobe-based external monitoring)
-+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-+
-+The ``monitor`` tracefs file instruments an unmodified binary via
-+uprobes, following the ftrace ``uprobe_events`` convention.  Each
-+binding has a NAME::
-+
-+  p:NAME PATH:OFFSET_START OFFSET_STOP threshold=NS
-+
-+The probes at ``OFFSET_START`` and ``OFFSET_STOP`` (ELF file offsets of
-+entry points in ``PATH``) call ``tlob_start_task()`` and
-+``tlob_stop_task()``.  ``PATH`` may contain ``:``; the last ``:`` in
-+``PATH:OFFSET_START`` is the separator.  ``threshold`` is in
-+nanoseconds and must be between 1 us and 1 hour.  ``NAME`` follows the
-+ftrace event-name rule (``[A-Za-z_][A-Za-z0-9_]*``, 31 characters at
-+most) and must be unique among the registered bindings
-+(``-EEXIST``); overlapping ranges on the same binary are rejected
-+too, since a task runs one window at a time and a second range would
-+shadow the first::
-+
-+  echo 1 > /sys/kernel/tracing/rv/monitors/tlob/enable
-+
-+  echo "p:myregion /usr/bin/myapp:0x12a0 0x12f0 threshold=5000000" \
-+      >> /sys/kernel/tracing/rv/monitors/tlob/monitor
-+
-+  # List registered bindings
-+  cat /sys/kernel/tracing/rv/monitors/tlob/monitor
-+
-+  # Remove the binding NAME
-+  echo "-:myregion" >> /sys/kernel/tracing/rv/monitors/tlob/monitor
-+
-+As with the ftrace dynamic-event files, opening ``monitor`` for write
-+with ``>`` truncates: ``echo > monitor`` removes all bindings, and so
-+does disabling the monitor.  Use ``>>`` for every individual command,
-+removals included.
-+
-+A task may hit the START/STOP pair any number of times: each pair of
-+hits is one window, and the per-task record is kept between windows,
-+until the task exits.  A window ends at whichever comes first, the STOP
-+probe or the timer; if the timer won, the STOP is a no-op and the next
-+START opens the following window.  Removing a binding also ends the
-+windows it opened, without reporting them, so a task still running an
-+instrumented section is not reported once its binding is gone; a later
-+START, from that or another binding, reuses the record.
-+
-+A task may run windows of different bindings one after another.  Each
-+window uses the budget of the binding whose START opened it; any STOP
-+closes the open window (see `Configuration guidelines`_).
-+
-+Up to 64 tasks can be monitored at once; the per-object storage comes
-+from a pre-allocated pool.  A task that starts past that cap is not
-+monitored (the kernel log carries a one-time warning); a later START
-+retries once a slot is free.
-+
-+Violation tracepoints
-+~~~~~~~~~~~~~~~~~~~~~
-+
-+A budget violation emits the framework tracepoint ``error_env_tlob``:
-+``id`` (task pid), ``state``, ``event`` (``"budget_exceeded"``) and
-+``env`` (``clk_elapsed``).
-+
-+Deriving the per-state breakdown
-+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-+
-+Which phase consumed the budget (``running``: compute, ``waiting``:
-+scheduler pressure, ``sleeping``: I/O) is recovered from ``event_tlob``,
-+the standard state-transition tracepoint.  Each window is a run of
-+``event_tlob`` lines for one pid: ``start`` opens it, ``stop`` closes it,
-+and a violation closes it with ``error_env_tlob``.  Attribute the time
-+between consecutive lines to the ``next_state`` of the earlier one::
-+
-+  echo mono > /sys/kernel/tracing/trace_clock
-+  echo 1 > /sys/kernel/tracing/events/rv/event_tlob/enable
-+  echo 1 > /sys/kernel/tracing/events/rv/error_env_tlob/enable
-+  trace-cmd record -e rv:event_tlob -e rv:error_env_tlob
-+  # ... run workload ...
-+  trace-cmd report
-+
-+The ``mono`` clock is required: ``event_tlob`` timestamps are compared
-+across CPUs because a task migrates during a window.  The three buckets
-+sum to ``clk_elapsed`` up to the tracepoint overhead.
-+
-+Configuration guidelines
-+------------------------
-+
-+Three rules keep behavior predictable:
-+
-+1. **One window per task.**  A START while a window is open is a
-+   model violation (``error_tlob``); the window is abandoned.
-+
-+2. **Pair every START with a STOP.**  An unpaired START leaves the
-+   window open until the budget expires or the task exits.
-+
-+3. **Non-nesting across bindings.**  A STOP closes whichever window
-+   is open, regardless of which binding opened it.  Probe ranges on
-+   the same binary must not nest across bindings.
-+
-+Design notes
-+------------
-+
-+- A fresh window always starts in ``running``: monitoring a task that
-+  is already waiting or sleeping at START misattributes the first
-+  interval to ``running``.
-+- ``TASK_STOPPED`` and ``TASK_TRACED`` carry ``prev_state != 0`` and
-+  count as ``sleeping``, indistinguishable from I/O-blocked time.
-+- A task preempted between ``set_current_state()`` and ``schedule()``
-+  carries ``prev_state != 0`` and counts as ``sleeping`` although it
-+  stays runnable.
-+- ``sched_wakeup_new`` is not hooked: a task is attached by a START
-+  probe in its own context, after the initial wakeup.
-+
-+Specification
-+-------------
-+
-+- Graphviz Dot file: tools/verification/models/tlob.dot
-+- KUnit tests: kernel/trace/rv/monitors/tlob/tlob_kunit.c
-+- User-space tests: tools/testing/selftests/verification/
-diff --git a/kernel/trace/rv/Kconfig b/kernel/trace/rv/Kconfig
-index eac53b7130c7..7a597dd36552 100644
---- a/kernel/trace/rv/Kconfig
-+++ b/kernel/trace/rv/Kconfig
-@@ -85,6 +85,7 @@ source "kernel/trace/rv/monitors/deadline/Kconfig"
- source "kernel/trace/rv/monitors/nomiss/Kconfig"
- # Add new deadline monitors here
- 
-+source "kernel/trace/rv/monitors/tlob/Kconfig"
- # Add new monitors here
- 
- config RV_UPROBE
-diff --git a/kernel/trace/rv/Makefile b/kernel/trace/rv/Makefile
-index 73702d058a9f..6e65acab5d69 100644
---- a/kernel/trace/rv/Makefile
-+++ b/kernel/trace/rv/Makefile
-@@ -20,6 +20,7 @@ obj-$(CONFIG_RV_MON_OPID) += monitors/opid/opid.o
- obj-$(CONFIG_RV_MON_STALL) += monitors/stall/stall.o
- obj-$(CONFIG_RV_MON_DEADLINE) += monitors/deadline/deadline.o
- obj-$(CONFIG_RV_MON_NOMISS) += monitors/nomiss/nomiss.o
-+obj-$(CONFIG_RV_MON_TLOB) += monitors/tlob/tlob.o
- obj-$(CONFIG_RV_MON_WAKEUP) += monitors/wakeup/wakeup.o
- # Add new monitors here
- obj-$(CONFIG_RV_UPROBE) += rv_uprobe.o
-diff --git a/kernel/trace/rv/monitors/tlob/Kconfig b/kernel/trace/rv/monitors/tlob/Kconfig
-new file mode 100644
-index 000000000000..4f072a9a4da2
---- /dev/null
-+++ b/kernel/trace/rv/monitors/tlob/Kconfig
-@@ -0,0 +1,12 @@
-+# SPDX-License-Identifier: GPL-2.0-only
-+#
-+config RV_MON_TLOB
-+	bool "tlob monitor"
-+	depends on RV && UPROBES && HIGH_RES_TIMERS
-+	select HA_MON_EVENTS_ID
-+	select RV_UPROBE
-+	help
-+	  Enable the tlob (task latency over budget) hybrid-automaton RV
-+	  monitor.  tlob tracks per-task elapsed time across a
-+	  user-delimited code section and emits a violation when the
-+	  elapsed time exceeds a configurable per-invocation budget.
-diff --git a/kernel/trace/rv/monitors/tlob/tlob.c b/kernel/trace/rv/monitors/tlob/tlob.c
-new file mode 100644
-index 000000000000..d5b746a6a521
---- /dev/null
-+++ b/kernel/trace/rv/monitors/tlob/tlob.c
-@@ -0,0 +1,670 @@
-+// SPDX-License-Identifier: GPL-2.0
-+/*
-+ * tlob (task latency over budget) RV monitor.
-+ *
-+ * A per-task hybrid automaton that checks a task's elapsed time against
-+ * a configurable budget across a user-delimited code section.
-+ */
-+#include <linux/ftrace.h>
-+#include <linux/tracepoint.h>
-+#include <linux/ctype.h>
-+#include <linux/kernel.h>
-+#include <linux/module.h>
-+#include <linux/init.h>
-+#include <linux/rv.h>
-+#include <linux/namei.h>
-+#include <linux/security.h>
-+#include <rv/instrumentation.h>
-+#include <rv/rv_uprobe.h>
-+#include <rv.h>
-+
-+#define MODULE_NAME "tlob"
-+
-+#include <rv_trace.h>
-+#include <trace/events/sched.h>
-+#include "tlob.h"
-+
-+/*
-+ * One registered uprobe pair. Multiple bindings can be active simultaneously
-+ * on different binaries or on disjoint ranges of the same binary.
-+ */
-+struct tlob_uprobe_binding {
-+	struct list_head		list;
-+	char				name[TLOB_MAX_NAME];
-+	char				binpath[TLOB_MAX_PATH];
-+	loff_t				offset_start;
-+	loff_t				offset_stop;
-+	u64				threshold_ns;
-+	struct path			path;
-+	struct rv_uprobe		start_probe;
-+	struct rv_uprobe		stop_probe;
-+};
-+
-+/*
-+ * Per-task monitoring record, embedded directly in struct da_monitor_storage
-+ * via DA_OBJ_EMBEDDED_TYPE. Allocated and freed with the storage.
-+ */
-+struct tlob_record {
-+	u64				threshold_ns;
-+	struct tlob_uprobe_binding	*binding;
-+};
-+
-+#define DA_OBJ_EMBEDDED_TYPE struct tlob_record
-+#define RV_MON_TYPE RV_MON_PER_OBJ
-+#define HA_TIMER_TYPE HA_TIMER_HRTIMER
-+#define DA_MON_POOL_SIZE TLOB_MAX_MONITORED
-+#define EVENT_NONE_LBL "budget_exceeded"
-+
-+#include <rv/ha_monitor.h>
-+
-+#define BUDGET_NS(ha_mon) (ha_get_target(ha_mon)->threshold_ns)
-+
-+static u64 ha_get_env(struct ha_monitor *ha_mon, enum envs_tlob env,
-+		      u64 time_ns)
-+{
-+	if (env == clk_elapsed_tlob)
-+		return ha_get_clk_ns(ha_mon, env, time_ns);
-+	return ENV_INVALID_VALUE;
-+}
-+
-+static void ha_reset_env(struct ha_monitor *ha_mon, enum envs_tlob env,
-+			 u64 time_ns)
-+{
-+	if (env == clk_elapsed_tlob)
-+		ha_reset_clk_ns(ha_mon, env, time_ns);
-+}
-+
-+static inline bool ha_verify_invariants(struct ha_monitor *ha_mon,
-+					enum states curr_state,
-+					enum events event,
-+					enum states next_state,
-+					u64 time_ns)
-+{
-+	if (curr_state == stopped_tlob)
-+		return true;
-+
-+	return ha_check_invariant_ns(ha_mon, clk_elapsed_tlob, time_ns,
-+				     BUDGET_NS(ha_mon));
-+}
-+
-+static inline bool ha_verify_guards(struct ha_monitor *ha_mon,
-+				    enum states curr_state, enum events event,
-+				    enum states next_state, u64 time_ns)
-+{
-+	bool res = true;
-+
-+	if (curr_state == stopped_tlob && event == start_tlob)
-+		ha_reset_env(ha_mon, clk_elapsed_tlob, time_ns);
-+	return res;
-+}
-+
-+static inline void ha_setup_invariants(struct ha_monitor *ha_mon,
-+				       enum states curr_state,
-+				       enum events event,
-+				       enum states next_state,
-+				       u64 time_ns)
-+{
-+	if (next_state == curr_state)
-+		return;
-+
-+	/*
-+	 * Only a start arms the timer.  Other transitions keep the anchor,
-+	 * so the timer still points at the right expiry; re-arming it
-+	 * would just take the hrtimer base lock on every scheduler event.
-+	 */
-+	if (event == start_tlob)
-+		ha_start_timer_ns(ha_mon, clk_elapsed_tlob, BUDGET_NS(ha_mon),
-+				  time_ns);
-+	else if (next_state == stopped_tlob)
-+		ha_cancel_timer(ha_mon);
-+}
-+
-+static bool ha_verify_constraint(struct ha_monitor *ha_mon,
-+				 enum states curr_state, enum events event,
-+				 enum states next_state, u64 time_ns)
-+{
-+	if (!ha_verify_invariants(ha_mon, curr_state, event, next_state, time_ns))
-+		return false;
-+
-+	if (!ha_verify_guards(ha_mon, curr_state, event, next_state, time_ns))
-+		return false;
-+
-+	ha_setup_invariants(ha_mon, curr_state, event, next_state, time_ns);
-+
-+	return true;
-+}
-+
-+static LIST_HEAD(tlob_uprobe_list);
-+static DEFINE_MUTEX(tlob_uprobe_mutex);
-+/* Serialises da_monitor_ht writers: storage creation and destruction. */
-+static DEFINE_SPINLOCK(tlob_storage_lock);
-+
-+static void tlob_start_task(struct task_struct *task, u64 threshold_ns,
-+			    struct tlob_uprobe_binding *binding)
-+{
-+	struct tlob_record init_rec = {
-+		.threshold_ns = threshold_ns,
-+		.binding = binding,
-+	};
-+	struct da_monitor *da_mon;
-+
-+	if (!da_monitor_enabled())
-+		return;
-+
-+	scoped_guard(rcu) {
-+		da_mon = da_get_monitor(task->pid, NULL);
-+		if (da_mon) {
-+			struct tlob_record *rec = da_get_target(da_mon);
-+
-+			/* An open window keeps its budget until it ends. */
-+			if (!da_monitoring(da_mon) ||
-+			    da_state_of(READ_ONCE(da_mon->curr_state)) ==
-+			    stopped_tlob) {
-+				WRITE_ONCE(rec->threshold_ns, threshold_ns);
-+				WRITE_ONCE(rec->binding, binding);
-+			}
-+		}
-+	}
-+
-+	if (da_mon) {
-+		da_handle_start_run_event(task->pid, &init_rec, start_tlob);
-+		return;
-+	}
-+
-+	guard(spinlock)(&tlob_storage_lock);
-+	da_handle_start_run_event(task->pid, &init_rec, start_tlob);
-+}
-+
-+static void tlob_stop_task(struct task_struct *task)
-+{
-+	da_handle_event(task->pid, NULL, stop_tlob);
-+}
-+
-+static void handle_sched_switch(void *data, bool preempt,
-+				struct task_struct *prev,
-+				struct task_struct *next,
-+				unsigned int prev_state)
-+{
-+	if (!preempt && prev_state != TASK_RUNNING)
-+		da_handle_event(prev->pid, NULL, sleep_tlob);
-+	else
-+		da_handle_event(prev->pid, NULL, preempt_tlob);
-+
-+	da_handle_event(next->pid, NULL, switch_in_tlob);
-+}
-+
-+static void handle_sched_wakeup(void *data, struct task_struct *p)
-+{
-+	da_handle_event(p->pid, NULL, wakeup_tlob);
-+}
-+
-+static void handle_sched_process_exit(void *data, struct task_struct *p,
-+				      bool group_dead)
-+{
-+	scoped_guard(rcu)
-+		if (!da_get_monitor(p->pid, NULL))
-+			return;
-+
-+	guard(spinlock)(&tlob_storage_lock);
-+	da_destroy_storage(p->pid);
-+}
-+
-+static int tlob_uprobe_entry_handler(struct uprobe_consumer *self,
-+				     struct pt_regs *regs, __u64 *data)
-+{
-+	struct tlob_uprobe_binding *b =
-+		container_of(self, struct tlob_uprobe_binding, start_probe.uc);
-+
-+	tlob_start_task(current, b->threshold_ns, b);
-+	return 0;
-+}
-+
-+static int tlob_uprobe_stop_handler(struct uprobe_consumer *self,
-+				    struct pt_regs *regs, __u64 *data)
-+{
-+	tlob_stop_task(current);
-+	return 0;
-+}
-+
-+/*
-+ * tlob_release_binding - stop tracking windows opened by @binding
-+ *
-+ * Reset in-flight monitors whose binding has been unregistered, and clear
-+ * the record owner so a subsequent START can reuse the slot.
-+ *
-+ * Runs after rv_uprobe_unregister_sync(), so no handler of @binding is
-+ * still running.
-+ */
-+static void tlob_release_binding(struct tlob_uprobe_binding *binding)
-+{
-+	struct da_monitor_storage *mon_storage;
-+	int bkt;
-+
-+	guard(rcu)();
-+	hash_for_each_rcu(da_monitor_ht, bkt, mon_storage, node) {
-+		struct tlob_record *rec = da_get_target(&mon_storage->rv.da_mon);
-+
-+		if (rec && READ_ONCE(rec->binding) == binding) {
-+			WRITE_ONCE(rec->binding, NULL);
-+			da_monitor_reset(&mon_storage->rv.da_mon);
-+		}
-+	}
-+}
-+
-+static void tlob_unbind(struct tlob_uprobe_binding *b)
-+{
-+	rv_uprobe_unregister_nosync(&b->start_probe);
-+	rv_uprobe_unregister_nosync(&b->stop_probe);
-+	rv_uprobe_unregister_sync();
-+
-+	tlob_release_binding(b);
-+
-+	path_put(&b->path);
-+}
-+
-+static int tlob_remove_uprobe_by_name(const char *name)
-+{
-+	struct tlob_uprobe_binding *b, *tmp;
-+
-+	guard(mutex)(&tlob_uprobe_mutex);
-+
-+	list_for_each_entry_safe(b, tmp, &tlob_uprobe_list, list) {
-+		if (strcmp(b->name, name))
-+			continue;
-+		list_del(&b->list);
-+		tlob_unbind(b);
-+		kfree(b);
-+		return 0;
-+	}
-+
-+	return -ENOENT;
-+}
-+
-+static void tlob_remove_all_uprobes(void)
-+{
-+	struct tlob_uprobe_binding *b, *tmp;
-+	LIST_HEAD(pending);
-+
-+	guard(mutex)(&tlob_uprobe_mutex);
-+
-+	list_for_each_entry_safe(b, tmp, &tlob_uprobe_list, list) {
-+		list_move(&b->list, &pending);
-+		rv_uprobe_unregister_nosync(&b->start_probe);
-+		rv_uprobe_unregister_nosync(&b->stop_probe);
-+	}
-+
-+	if (list_empty(&pending))
-+		return;
-+
-+	rv_uprobe_unregister_sync();
-+
-+	list_for_each_entry_safe(b, tmp, &pending, list) {
-+		list_del(&b->list);
-+		tlob_release_binding(b);
-+		path_put(&b->path);
-+		kfree(b);
-+	}
-+}
-+
-+static int tlob_add_uprobe(const char *name, const char *binpath,
-+			   loff_t offset_start, loff_t offset_stop,
-+			   u64 threshold_ns)
-+{
-+	struct tlob_uprobe_binding *tmp_b;
-+	char pathbuf[TLOB_MAX_PATH];
-+	struct inode *inode;
-+	struct path path __free(path_put) = {};
-+	char *canon;
-+	int ret;
-+
-+	guard(mutex)(&tlob_uprobe_mutex);
-+
-+	struct tlob_uprobe_binding *b __free(kfree) =
-+		kzalloc_obj(*b, GFP_KERNEL);
-+	if (!b)
-+		return -ENOMEM;
-+
-+	strscpy(b->name, name, sizeof(b->name));
-+	b->threshold_ns = threshold_ns;
-+	b->offset_start = offset_start;
-+	b->offset_stop  = offset_stop;
-+
-+	ret = kern_path(binpath, LOOKUP_FOLLOW, &path);
-+	if (ret)
-+		return ret;
-+
-+	if (!d_is_reg(path.dentry))
-+		return -EINVAL;
-+
-+	inode = d_real_inode(path.dentry);
-+
-+	/*
-+	 * Names are unique, and so are ranges on the same binary: a task
-+	 * runs one window at a time.  Ranges are normalised, so a reversed
-+	 * start/stop still matches.
-+	 */
-+	list_for_each_entry(tmp_b, &tlob_uprobe_list, list) {
-+		loff_t s1, e1, s2, e2;
-+
-+		if (strcmp(tmp_b->name, name) == 0)
-+			return -EEXIST;
-+		if (!rv_uprobe_is_registered(&tmp_b->start_probe))
-+			continue;
-+		if (d_real_inode(tmp_b->path.dentry) != inode)
-+			continue;
-+
-+		s1 = min(offset_start, offset_stop);
-+		e1 = max(offset_start, offset_stop);
-+		s2 = min(tmp_b->offset_start, tmp_b->offset_stop);
-+		e2 = max(tmp_b->offset_start, tmp_b->offset_stop);
-+		if (s1 <= e2 && s2 <= e1)
-+			return -EEXIST;
-+	}
-+
-+	canon = d_path(&path, pathbuf, sizeof(pathbuf));
-+	if (IS_ERR(canon))
-+		return PTR_ERR(canon);
-+	strscpy(b->binpath, canon, sizeof(b->binpath));
-+
-+	b->path = path;
-+	/* Clear @path so that it will not be freed by path_put() */
-+	memset(&path, 0, sizeof(path));
-+
-+	b->start_probe.uc.handler = tlob_uprobe_entry_handler;
-+	ret = rv_uprobe_register(&b->path, offset_start, &b->start_probe);
-+	if (ret) {
-+		path_put(&b->path);
-+		return ret;
-+	}
-+
-+	b->stop_probe.uc.handler = tlob_uprobe_stop_handler;
-+	ret = rv_uprobe_register(&b->path, offset_stop, &b->stop_probe);
-+	if (ret) {
-+		tlob_unbind(b);
-+		return ret;
-+	}
-+
-+	list_add_tail(&no_free_ptr(b)->list, &tlob_uprobe_list);
-+	return 0;
-+}
-+
-+static void *tlob_seq_start(struct seq_file *m, loff_t *pos)
-+{
-+	mutex_lock(&tlob_uprobe_mutex);
-+	return seq_list_start(&tlob_uprobe_list, *pos);
-+}
-+
-+static void *tlob_seq_next(struct seq_file *m, void *v, loff_t *pos)
-+{
-+	return seq_list_next(v, &tlob_uprobe_list, pos);
-+}
-+
-+static void tlob_seq_stop(struct seq_file *m, void *v)
-+{
-+	mutex_unlock(&tlob_uprobe_mutex);
-+}
-+
-+static int tlob_seq_show(struct seq_file *m, void *v)
-+{
-+	struct tlob_uprobe_binding *b =
-+		list_entry(v, struct tlob_uprobe_binding, list);
-+
-+	seq_printf(m, "p:%s %s:0x%llx 0x%llx threshold=%llu\n",
-+		   b->name, b->binpath,
-+		   (unsigned long long)b->offset_start,
-+		   (unsigned long long)b->offset_stop,
-+		   b->threshold_ns);
-+	return 0;
-+}
-+
-+static const struct seq_operations tlob_monitor_seq_ops = {
-+	.start	= tlob_seq_start,
-+	.next	= tlob_seq_next,
-+	.stop	= tlob_seq_stop,
-+	.show	= tlob_seq_show,
-+};
-+
-+/* Same rule as ftrace event names: [A-Za-z_][A-Za-z0-9_]*. */
-+static bool tlob_name_valid(const char *name)
-+{
-+	if (!isalpha(*name) && *name != '_')
-+		return false;
-+
-+	for (; *name; name++) {
-+		if (!isalnum(*name) && *name != '_')
-+			return false;
-+	}
-+
-+	return true;
-+}
-+
-+static int tlob_parse_uprobe_line(char *buf, char **name_out, char **path_out,
-+				  loff_t *start_out, loff_t *stop_out,
-+				  u64 *thr_out)
-+{
-+	unsigned long long thr = 0, stop_val = 0;
-+	long long start_val;
-+	char *p, *name, *path_token, *token, *colon;
-+	bool got_stop = false, got_thr = false;
-+
-+	if (buf[0] != 'p' || buf[1] != ':')
-+		return -EINVAL;
-+
-+	p = buf + 2;
-+	while (*p == ' ' || *p == '\t')
-+		p++;
-+
-+	name = strsep(&p, " \t");
-+	if (strlen(name) >= TLOB_MAX_NAME || !tlob_name_valid(name))
-+		return -EINVAL;
-+
-+	if (!p)
-+		return -EINVAL;
-+	while (*p == ' ' || *p == '\t')
-+		p++;
-+	path_token = strsep(&p, " \t");
-+	if (!path_token || !*path_token)
-+		return -EINVAL;
-+
-+	colon = strrchr(path_token, ':');
-+	if (!colon || colon - path_token < 2)
-+		return -EINVAL;
-+	*colon = '\0';
-+
-+	if (path_token[0] != '/')
-+		return -EINVAL;
-+
-+	if (kstrtoll(colon + 1, 0, &start_val))
-+		return -EINVAL;
-+	if (start_val < 0)
-+		return -EINVAL;
-+
-+	while (p && (token = strsep(&p, " \t")) != NULL) {
-+		if (!*token)
-+			continue;
-+		if (strncmp(token, "threshold=", 10) == 0) {
-+			if (got_thr)
-+				return -EINVAL;
-+			if (kstrtoull(token + 10, 0, &thr))
-+				return -EINVAL;
-+			if (thr < TLOB_MIN_THRESHOLD_NS ||
-+			    thr > TLOB_MAX_THRESHOLD_NS)
-+				return -ERANGE;
-+			got_thr = true;
-+		} else if (!got_stop) {
-+			long long sv;
-+
-+			if (kstrtoll(token, 0, &sv))
-+				return -EINVAL;
-+			if (sv < 0)
-+				return -EINVAL;
-+			stop_val = (unsigned long long)sv;
-+			got_stop = true;
-+		} else {
-+			return -EINVAL;
-+		}
-+	}
-+
-+	if (!got_stop || !got_thr)
-+		return -EINVAL;
-+	if (start_val == (long long)stop_val)
-+		return -EINVAL;
-+
-+	*name_out  = name;
-+	*thr_out   = thr;
-+	*path_out  = path_token;
-+	*start_out = (loff_t)start_val;
-+	*stop_out  = (loff_t)stop_val;
-+	return 0;
-+}
-+
-+static int tlob_parse_remove_line(char *buf, char **name_out)
-+{
-+	char *name = buf + 2;
-+
-+	if (buf[0] != '-' || buf[1] != ':')
-+		return -EINVAL;
-+	if (strlen(name) >= TLOB_MAX_NAME || !tlob_name_valid(name))
-+		return -EINVAL;
-+
-+	*name_out = name;
-+	return 0;
-+}
-+
-+static int tlob_create_or_delete_uprobe(char *buf)
-+{
-+	loff_t offset_start, offset_stop;
-+	u64 threshold_ns;
-+	char *name, *binpath;
-+	int ret;
-+
-+	if (buf[0] == '-' && buf[1] == ':') {
-+		ret = tlob_parse_remove_line(buf, &name);
-+		if (ret)
-+			return ret;
-+		return tlob_remove_uprobe_by_name(name);
-+	}
-+	ret = tlob_parse_uprobe_line(buf, &name, &binpath, &offset_start,
-+				     &offset_stop, &threshold_ns);
-+	if (ret)
-+		return ret;
-+	return tlob_add_uprobe(name, binpath, offset_start, offset_stop,
-+			       threshold_ns);
-+}
-+
-+static ssize_t tlob_monitor_write(struct file *file,
-+				  const char __user *ubuf,
-+				  size_t count, loff_t *ppos)
-+{
-+	char buf[TLOB_MAX_PATH + TLOB_MAX_NAME + 128];
-+
-+	if (count >= sizeof(buf))
-+		return -EINVAL;
-+	if (copy_from_user(buf, ubuf, count))
-+		return -EFAULT;
-+	buf[count] = '\0';
-+	if (count > 0 && buf[count - 1] == '\n')
-+		buf[count - 1] = '\0';
-+	if (!buf[0])
-+		return count;
-+	return tlob_create_or_delete_uprobe(buf) ?: (ssize_t)count;
-+}
-+
-+static int tlob_monitor_open(struct inode *inode, struct file *file)
-+{
-+	int ret;
-+
-+	ret = security_locked_down(LOCKDOWN_TRACEFS);
-+	if (ret)
-+		return ret;
-+
-+	if ((file->f_mode & FMODE_WRITE) && (file->f_flags & O_TRUNC))
-+		tlob_remove_all_uprobes();
-+
-+	return seq_open(file, &tlob_monitor_seq_ops);
-+}
-+
-+static const struct file_operations tlob_monitor_fops = {
-+	.open		= tlob_monitor_open,
-+	.read		= seq_read,
-+	.write		= tlob_monitor_write,
-+	.llseek		= seq_lseek,
-+	.release	= seq_release,
-+};
-+
-+static int tlob_enable_hooks(void)
-+{
-+	rv_attach_trace_probe("tlob", sched_switch, handle_sched_switch);
-+	rv_attach_trace_probe("tlob", sched_wakeup, handle_sched_wakeup);
-+	rv_attach_trace_probe("tlob", sched_process_exit,
-+			      handle_sched_process_exit);
-+	return 0;
-+}
-+
-+static void tlob_disable_hooks(void)
-+{
-+	rv_detach_trace_probe("tlob", sched_switch, handle_sched_switch);
-+	rv_detach_trace_probe("tlob", sched_wakeup, handle_sched_wakeup);
-+	rv_detach_trace_probe("tlob", sched_process_exit,
-+			      handle_sched_process_exit);
-+}
-+
-+static int enable_tlob(void)
-+{
-+	int retval;
-+
-+	retval = ha_monitor_init();
-+	if (retval)
-+		return retval;
-+
-+	return tlob_enable_hooks();
-+}
-+
-+static void disable_tlob(void)
-+{
-+	tlob_disable_hooks();
-+	rv_this.enabled = 0;
-+	tlob_remove_all_uprobes();
-+	ha_monitor_destroy();
-+}
-+
-+static struct rv_monitor rv_this = {
-+	.name		= "tlob",
-+	.description	= "Per-task latency-over-budget monitor.",
-+	.enable		= enable_tlob,
-+	.disable	= disable_tlob,
-+	.reset		= da_monitor_reset_all,
-+	.enabled	= 0,
-+};
-+
-+static int __init register_tlob(void)
-+{
-+	int ret;
-+
-+	ret = rv_register_monitor(&rv_this, NULL);
-+	if (ret)
-+		return ret;
-+
-+	if (rv_this.root_d) {
-+		if (!rv_create_file("monitor", RV_MODE_WRITE,
-+				    rv_this.root_d, NULL,
-+				    &tlob_monitor_fops)) {
-+			rv_unregister_monitor(&rv_this);
-+			return -ENOMEM;
-+		}
-+	}
-+
-+	return 0;
-+}
-+
-+static void __exit unregister_tlob(void)
-+{
-+	rv_unregister_monitor(&rv_this);
-+}
-+
-+module_init(register_tlob);
-+module_exit(unregister_tlob);
-+
-+MODULE_LICENSE("GPL");
-+MODULE_AUTHOR("Wen Yang <wen.yang@linux.dev>");
-+MODULE_DESCRIPTION("tlob: task latency over budget per-task monitor.");
-diff --git a/kernel/trace/rv/monitors/tlob/tlob.h b/kernel/trace/rv/monitors/tlob/tlob.h
-new file mode 100644
-index 000000000000..827c8914a08d
---- /dev/null
-+++ b/kernel/trace/rv/monitors/tlob/tlob.h
-@@ -0,0 +1,141 @@
-+/* SPDX-License-Identifier: GPL-2.0 */
-+#ifndef _RV_TLOB_H
-+#define _RV_TLOB_H
-+
-+/*
-+ * C representation of the tlob hybrid automaton (see tlob.dot).
-+ * running x start is INVALID: a nested START is a violation.
-+ * stopped x stop is a no-op self-loop.
-+ * Invariant: clk_elapsed <= BUDGET_NS() in running/waiting/sleeping.
-+ *
-+ * Format: Documentation/trace/rv/deterministic_automata.rst
-+ */
-+
-+#include <linux/rv.h>
-+#include <linux/sched.h>
-+
-+#define MONITOR_NAME tlob
-+
-+enum states_tlob {
-+	stopped_tlob,
-+	running_tlob,
-+	sleeping_tlob,
-+	waiting_tlob,
-+	state_max_tlob,
-+};
-+
-+#define INVALID_STATE state_max_tlob
-+
-+enum events_tlob {
-+	preempt_tlob,
-+	sleep_tlob,
-+	start_tlob,
-+	stop_tlob,
-+	switch_in_tlob,
-+	wakeup_tlob,
-+	event_max_tlob,
-+};
-+
-+/*
-+ * HA clock env: clk_elapsed, elapsed time since the window start; anchored in
-+ * running/waiting/sleeping, cleared on stop.
-+ */
-+enum envs_tlob {
-+	clk_elapsed_tlob,
-+	env_max_tlob,
-+	env_max_stored_tlob = env_max_tlob,
-+};
-+
-+_Static_assert(env_max_stored_tlob <= MAX_HA_ENV_LEN, "Not enough slots");
-+#define HA_CLK_NS
-+
-+struct automaton_tlob {
-+	char *state_names[state_max_tlob];
-+	char *event_names[event_max_tlob];
-+	char *env_names[env_max_tlob];
-+	unsigned char function[state_max_tlob][event_max_tlob];
-+	unsigned char initial_state;
-+	bool final_states[state_max_tlob];
-+};
-+
-+static const struct automaton_tlob automaton_tlob = {
-+	.state_names = {
-+		"stopped",
-+		"running",
-+		"sleeping",
-+		"waiting",
-+	},
-+	.event_names = {
-+		"preempt",
-+		"sleep",
-+		"start",
-+		"stop",
-+		"switch_in",
-+		"wakeup",
-+	},
-+	.env_names = {
-+		"clk_elapsed",
-+	},
-+	.function = {
-+		/* stopped: sched events and stop self-loop */
-+		{
-+			stopped_tlob,	/* preempt   */
-+			stopped_tlob,	/* sleep     */
-+			running_tlob,	/* start     */
-+			stopped_tlob,	/* stop      */
-+			stopped_tlob,	/* switch_in */
-+			stopped_tlob,	/* wakeup    */
-+		},
-+		/* running */
-+		{
-+			waiting_tlob,	/* preempt   */
-+			sleeping_tlob,	/* sleep     */
-+			INVALID_STATE,	/* start     */
-+			stopped_tlob,	/* stop      */
-+			INVALID_STATE,	/* switch_in */
-+			running_tlob,	/* wakeup    */
-+		},
-+		/* sleeping */
-+		{
-+			INVALID_STATE,	/* preempt   */
-+			INVALID_STATE,	/* sleep     */
-+			INVALID_STATE,	/* start     */
-+			INVALID_STATE,	/* stop      */
-+			INVALID_STATE,	/* switch_in (via waiting) */
-+			waiting_tlob,	/* wakeup    */
-+		},
-+		/* waiting */
-+		{
-+			INVALID_STATE,	/* preempt   */
-+			INVALID_STATE,	/* sleep     */
-+			INVALID_STATE,	/* start     */
-+			INVALID_STATE,	/* stop      */
-+			running_tlob,	/* switch_in */
-+			waiting_tlob,	/* wakeup    */
-+		},
-+	},
-+	.initial_state = stopped_tlob,
-+	.final_states = { 1, 0, 0, 0 },
-+};
-+
-+/*
-+ * Hard cap on concurrently monitored tasks: the framework pre-allocates
-+ * this many per-object storage slots (DA_MON_POOL_SIZE).  A task keeps its
-+ * slot from its first START until it exits, so a start past the cap finds
-+ * no storage, logs once, and is not monitored.  Restarts reuse the slot.
-+ */
-+#define TLOB_MAX_MONITORED	64U
-+
-+/* Maximum binary path length for uprobe binding. */
-+#define TLOB_MAX_PATH		256
-+
-+/* Maximum binding name length (excluding NUL). */
-+#define TLOB_MAX_NAME		32
-+
-+/* Minimum monitoring budget (1 us). */
-+#define TLOB_MIN_THRESHOLD_NS	1000ULL
-+
-+/* Upper budget bound (1 hour). */
-+#define TLOB_MAX_THRESHOLD_NS	3600000000000ULL
-+
-+#endif /* _RV_TLOB_H */
-diff --git a/kernel/trace/rv/monitors/tlob/tlob_trace.h b/kernel/trace/rv/monitors/tlob/tlob_trace.h
-new file mode 100644
-index 000000000000..cda3f39fc110
---- /dev/null
-+++ b/kernel/trace/rv/monitors/tlob/tlob_trace.h
-@@ -0,0 +1,20 @@
-+/* SPDX-License-Identifier: GPL-2.0 */
-+
-+/*
-+ * Snippet to be included in rv_trace.h
-+ */
-+
-+#ifdef CONFIG_RV_MON_TLOB
-+DEFINE_EVENT(event_da_monitor_id, event_tlob,
-+	     TP_PROTO(int id, char *state, char *event,
-+		      char *next_state, bool final_state),
-+	     TP_ARGS(id, state, event, next_state, final_state));
-+
-+DEFINE_EVENT(error_da_monitor_id, error_tlob,
-+	     TP_PROTO(int id, char *state, char *event),
-+	     TP_ARGS(id, state, event));
-+
-+DEFINE_EVENT(error_env_da_monitor_id, error_env_tlob,
-+	     TP_PROTO(int id, char *state, char *event, char *env),
-+	     TP_ARGS(id, state, event, env));
-+#endif /* CONFIG_RV_MON_TLOB */
-diff --git a/kernel/trace/rv/rv_trace.h b/kernel/trace/rv/rv_trace.h
-index 2f8a932432c9..4bfa39717cef 100644
---- a/kernel/trace/rv/rv_trace.h
-+++ b/kernel/trace/rv/rv_trace.h
-@@ -189,6 +189,7 @@ DECLARE_EVENT_CLASS(error_env_da_monitor_id,
- 
- #include <monitors/stall/stall_trace.h>
- #include <monitors/nomiss/nomiss_trace.h>
-+#include <monitors/tlob/tlob_trace.h>
- // Add new monitors based on CONFIG_HA_MON_EVENTS_ID here
- 
- #endif
--- 
-2.25.1
+[ ... ]
 
+> +bool dl_task_keeps_root_domain(struct task_struct *p,
+> +			       const struct cpumask *new_mask,
+> +			       const struct cpumask *pending,
+> +			       const struct cpumask *leaving)
+> +{
+> +	const struct cpumask *span, *user =3D cpu_possible_mask;
+> +
+> +	if (!dl_bandwidth_enabled() || !task_has_dl_policy(p))
+> +		return true;
+
+[Severity: Medium]
+Can !task_has_dl_policy(p) skip priority-inheritance-boosted former
+deadline tasks that still hold bandwidth?
+
+When a task leaves SCHED_DEADLINE before its 0-lag time and is boosted
+back into the deadline class before the inactive timer fires,
+switched_to_dl() cancels the timer and calls dl_task_undepart().
+p->policy remains non-deadline while dl_task(p) is true and
+dl_task_bw_span(p) still returns the root domain counting p->dl.dl_bw.
+Returning true here lets cpuset updates move the task into another root
+domain without admission control, where migrate_task_rq_dl() ->
+dl_task_move_bw() unconditionally adds p->dl.dl_bw and can oversubscribe
+it.  Testing !dl_task(p) instead matches dl_task_bw_rd() and
+__dl_task_bw_move_cpu().
+
+[Severity: Low]
+Is the unlocked plain read of p->policy in task_has_dl_policy(p) a data
+race with concurrent policy changes?
+
+Cpuset callers hold cpuset_mutex, not p->pi_lock or rq->__lock.
+__sched_setscheduler() only acquires cpuset_mutex when entering or
+leaving SCHED_DEADLINE with pi set, so a concurrent transition between
+non-deadline policies (such as SCHED_NORMAL to SCHED_BATCH) writes
+p->policy in __setscheduler_params() without cpuset_mutex.  Using
+READ_ONCE(p->policy) or checking under p->pi_lock avoids the data race.
+
+> +	/* A dead task does not run again, so its mask does not matter. */
+> +	if (READ_ONCE(p->__state) =3D=3D TASK_DEAD)
+> +		return true;
+> +	/* pi_lock also protects p->user_cpus_ptr. */
+> +	guard(raw_spinlock_irqsave)(&p->pi_lock);
+> +	guard(rcu)();
+> +	span =3D dl_task_bw_span(p);
+
+[Severity: Low]
+Can checking TASK_DEAD before acquiring p->pi_lock race with an exiting
+deadline task clearing its parameters?
+
+CPU0                              CPU1
+dl_task_keeps_root_domain(p, ...)
+  READ_ONCE(p->__state) !=3D TASK_DEAD
+                                  do_task_dead()
+                                    set_special_state(TASK_DEAD)
+                                    __schedule()
+                                      dequeue_task_dl()
+                                        task_non_contending()
+                                          __dl_clear_params()
+guard(raw_spinlock_irqsave)(&p->pi_lock)
+dl_task_bw_span(p)
+  dl_task_bw_rd(p, ...)           <-- data race on p->dl.flags / dl_bw
+
+__schedule() holds rq->__lock rather than p->pi_lock when
+__dl_clear_params() writes dl_se->flags =3D 0 and WRITE_ONCE(dl_se->dl_bw,
+0), while dl_task_bw_rd() reads p->dl.flags (via dl_entity_is_special())
+and p->dl.dl_bw as plain loads under p->pi_lock.  This causes a data race
+(including possible 64-bit load tearing on 32-bit architectures) and can
+return a spurious -EBUSY on a cpuset write racing with task exit.  Moving
+the TASK_DEAD check inside p->pi_lock, as dl_task_leaves_span() does,
+serializes it against set_special_state(TASK_DEAD).
+
+[ ... ]
+
+> +	if (p->user_cpus_ptr && cpumask_intersects(new_mask, p->user_cpus_ptr))
+> +		user =3D p->user_cpus_ptr;
+> +	if (leaving) {
+> +		int cpu;
+> +
+> +		for_each_cpu_and(cpu, span, new_mask) {
+> +			if (cpumask_test_cpu(cpu, user) &&
+> +			    !cpumask_test_cpu(cpu, leaving))
+> +				return true;
+> +		}
+> +	} else if (cpumask_intersects_and(span, new_mask, user)) {
+> +		return true;
+> +	}
+> +	/*
+> +	 * If the root domain of @p holds CPUs of @pending now, it spans all
+> +	 * of @pending after the rebuild. So a CPU of @pending in @new_mask
+> +	 * also keeps @p in it.
+> +	 */
+> +	return pending && cpumask_intersects(span, pending) &&
+> +	       cpumask_intersects_and(pending, new_mask, user);
+> +}
+
+[Severity: Medium]
+Should dl_task_keeps_root_domain() intersect new_mask and user with
+task_cpu_possible_mask(p)?
+
+When cpuset applies a change in cpuset_update_tasks_cpumask(), it masks
+the cpuset mask with task_cpu_possible_mask(task) before calling
+set_cpus_allowed_ptr(), whereas sched_setaffinity() stores the unfiltered
+userspace mask in p->user_cpus_ptr.  On asymmetric arm64 systems with
+mismatched 32-bit EL0 support, if a 32-bit deadline task's root domain
+overlaps new_mask only on a 64-bit-only CPU, dl_task_keeps_root_domain()
+returns true even though cpuset_update_tasks_cpumask() strips that CPU
+and migrates the task into another root domain without admission control.
+
+Conversely, if p->user_cpus_ptr intersects new_mask only on a 64-bit-only
+CPU outside span while a 32-bit CPU in span remains in new_mask,
+narrowing user to p->user_cpus_ptr falsely rejects a valid cpuset update
+with -EBUSY.
+
+> +/*
+> + * Return true if admission control is on and a task holds a bandwidth.
+> + * Otherwise dl_task_keeps_root_domain() accepts any mask. The caller mu=
+st
+> + * hold cpuset_mutex. A task gets a bandwidth only under it, in
+> + * __sched_setscheduler(), so none gets one while the caller holds it.
+> + */
+> +bool dl_tasks_hold_bw(void)
+> +{
+> +	return dl_bandwidth_enabled() && atomic_read(&dl_nr_bw_tasks);
+> +}
+
+[Severity: Medium]
+Does dl_tasks_hold_bw() race with sched_rt_handler() when admission
+control is toggled?
+
+CPU0 (cpuset write)               CPU1 (sysctl sched_rt_runtime_us)
+lock(cpuset_mutex)
+dl_tasks_hold_bw()
+  dl_bandwidth_enabled() -> false
+  (skips task walk)
+                                  sched_rt_handler()
+                                    lock(sched_domains_mutex)
+                                    sysctl_sched_rt_runtime =3D 950000
+                                    sched_dl_global_validate() -> ok
+                                    sched_dl_do_global()
+                                    unlock(sched_domains_mutex)
+                                    rebuild_sched_domains()
+                                      lock(cpuset_mutex) [blocks]
+update task masks & rebuild
+  dl_rebuild_rd_accounting()      <-- moves task into oversubscribed
+unlock(cpuset_mutex)                  root domain
+
+Holding cpuset_mutex does not serialize writes to
+sysctl_sched_rt_runtime, because sched_rt_handler() only acquires
+cpuset_mutex later in rebuild_sched_domains().  A concurrent re-enable of
+admission control can therefore validate the old root domains while CPU0
+skips checking tasks and moves a deadline task into a root domain whose
+bandwidth limit is exceeded.
+
+Because sched_rt_handler() writes sysctl_sched_rt_runtime in place via
+proc_dointvec_minmax() before validating and rolling back on error, a
+failed write of -1 can also transiently make dl_bandwidth_enabled()
+return false while admission control remains on.
+
+In addition, dl_bandwidth_enabled() (also called by
+dl_task_keeps_root_domain()) reads sysctl_sched_rt_runtime without
+READ_ONCE() concurrently with plain writes in sched_rt_handler(), causing
+a data race.
+
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/cover.1797258819.gi=
+t.mathieu.desnoyers@efficios.com?part=3D36
