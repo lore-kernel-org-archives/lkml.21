@@ -1,103 +1,57 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=198.37.111.173
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=216.40.44.12
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797258276;
-	b=HTkhBHw6/tHajNDjV9c9YRkxYbHPehEhDAjVIqzxiYIWSpp7sm0itj1ZPZyV99uCR/98
-	 ze9OtK/OW1oau+iOiZ5a89YpP+rGKBn7n09BlrwmDBeEOFIIC5wLLip1UWSyY2yb3q0C/
-	 jAZLzzpWe6cQWvPkTdUeTmMHtIgH2t3+XuzzzdWHbkDUR5SHE1re7G0wpczW76NFwla1s
-	 RHd90+ZSE6z09OgM7GMWLW7qHLSG5nJVB8anBfbAQWqiXDwjKTP4LCZyzNpHy9gzPpL12
-	 MZiu5+axNXnzQO1VP0g1X8cBZs0ZF1Rnpsnjf4nbnZgBApsK/cCJ7zJ1+dIxfEEwCtw==
+	t=1797258283;
+	b=D+o/RNGa2+zA2PUvDtHzLmRyGzmyCYY9k9XYx+KNrAO7g/xi682Gdcx48hveiRR8xL/O
+	 orRWWx5EZYxTrKnDJ+7JV5NT8R6sW4Ub1A6BN7ZOzQUkFBh3g8xHrQnD9Uu4V3Nffr3mb
+	 Mswr7n4AqMcllYzzpy/878vo1PSmmL2EoKY8TcgOxMvClK+gtqe/Yc/mZ9IQcUt0AQERY
+	 LfzR/DRLkvqoyMwlQwveb8GLJpk0Du+7nYjB3ZyNZi25XB5ehgv8Wj1F1Klq90R+ilJRp
+	 lyqiHRDsAM+xv8LnH7hCCLWj6/YcbF2kilO/r0MFbqArBWIS9pkcHV9u/sBeN9QG0LA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797258276;
-	h=DMARC-Filter:DKIM-Signature:Received:Message-ID:Subject:From:To:Cc:
-	 Date:In-Reply-To:References:Autocrypt:Content-Type:
-	 Content-Transfer-Encoding:User-Agent:MIME-Version;
-	bh=tu1HoUXNEOpEi8qJPbULRUBYNEmpmah2e10azafO6Hw=;
-	b=RYHTnBaZNRa3uswWJVGAHQsqc+t0wqxVb4/Hb+9sR9HxZfLfVvnqhTYf1WIzWLw6k78V
-	 Jh954RqnpUCTdraeDZQ6kIa5bdzBeWI1t7hLxwYOuU92Dy0D45Zzjqy3pRQvoCNtK7eUR
-	 pdBodlItLLhSEAPnMKaFBi4cXUrD0pfCD2/KXWJeE6ypuuAfDqW02UjQXMuenv0t9X41q
-	 bfCg5S5fwp6Xn7JM/qdorSBYS3syTuQNXPIIzdzqvtnb3KNrq918Iy08IUNqfAM2ySL1T
-	 wcN9UegwE2pG3wn4ZJ/OUbkEVFPmT0cveVlN/g4DoWvgUPOKL/yW1XtmicG74DMMWmQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797258283;
+	h=DMARC-Filter:Received:Received:Date:From:To:Cc:Subject:Message-ID:
+	 In-Reply-To:References:X-Mailer:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding:X-Rspamd-Queue-Id:X-Stat-Signature:
+	 X-Spam-Status:X-Rspamd-Server:X-Session-Marker:X-Session-ID:
+	 DKIM-Signature:X-HE-Tag:X-HE-Meta;
+	bh=PbnoprYdzQXIN3PuB/1vy5xLhBJlzaSJDoCqXovRRxM=;
+	b=c2crVc09YTSObPT5RhtLRzLcI7idSiX/fA7UE08wsrodT5oU7DNIRQhrYiUq8wEnvVWp
+	 xBLiyw9amZj9fpLV1kpgLgKB/Hug0DSoG1T+UAqTzlMo/QhVM/Ogftrag6bX+CewLiiul
+	 hmwHHRLZzdhjLGCmREvd25xstj02as3aqus3py+EbRppfBOq7dyNGEbqmpyWNtggNv4S/
+	 63aWahWi4NzarZMxYn2X6ucMZK1Hz3OK86sSokOwPD2Ms7N67J16Grnj6AEjFwmnZtJiC
+	 oUrnLcwqeRrrqH1LID6W4f57APiMg6VrS4MeX7LSN7GZ2LqkUZ90nzJ+CMR3wYs/0vw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=HansenPartnership.com;
-	spf=pass smtp.mailfrom=HansenPartnership.com;
-	dkim=pass header.d=hansenpartnership.com header.i=@hansenpartnership.com header.a=rsa-sha256 header.s=20151216 header.b=WtnkFAmW;
-	arc=none smtp.remote-ip=198.37.111.173
-Received: from lamorak.hansenpartnership.com (lamorak.hansenpartnership.com [198.37.111.173])
+	dmarc=pass header.from=goodmis.org;
+	spf=pass smtp.mailfrom=goodmis.org;
+	dkim=pass header.d=goodmis.org header.i=@goodmis.org header.a=rsa-sha256 header.s=dkim1 header.b=BxAjkgIW;
+	arc=none smtp.remote-ip=216.40.44.12
+Received: from relay.hostedemail.com (smtprelay0012.hostedemail.com [216.40.44.12])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6AB83606A327;
-	Mon, 14 Dec 2026 14:24:34 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6AB83606A327
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=HansenPartnership.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=HansenPartnership.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 196FF606A327;
+	Mon, 14 Dec 2026 14:24:42 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 196FF606A327
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=goodmis.org
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=goodmis.org
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=hansenpartnership.com header.i=@hansenpartnership.com header.a=rsa-sha256 header.s=20151216 header.b=WtnkFAmW
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple;
-	d=hansenpartnership.com; s=20151216; t=1797258273;
-	bh=8JyT+0z6PWOZNTtMu0CjXD/qIXAXLOUplIjtLA7eD9M=;
-	h=Message-ID:Subject:From:To:Date:In-Reply-To:References:From;
-	b=WtnkFAmWa9EM5mstKBTILBEWiLdLCYSOOHlLAztzdNCTNqIjjwJfRhaxwyU8B2Ypl
-	 7FUQ6bdnSYcix2+JQuonVibC7hWrBSbUcZR94xHugTm/Pk39PxJszOoq/2FeAwHM3N
-	 mqPLEkAJPiC5/lRMN3BmpZS0gHxlGGuReS9aLvds=
-Received: from lingrow.int.hansenpartnership.com (unknown [IPv6:2601:5c4:4300:d341::8309])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519MLKEM768 server-signature RSA-PSS (2048 bits) server-digest SHA256)
-	(No client certificate requested)
-	by lamorak.hansenpartnership.com (Postfix) with ESMTPSA id 2AFF81C00D6;
-	Mon, 14 Dec 2026 09:24:33 -0500 (EST)
-Message-ID: <bdd16bf5cbf9de3eae58be56302f96d8edcb4cf1.camel@HansenPartnership.com>
-Subject: Re: [PATCH v2 02/32] tcg: Add hash and HMAC helpers for TCG
- algorithm identifiers
-From: James Bottomley <James.Bottomley@HansenPartnership.com>
-To: Jarkko Sakkinen <jarkko@kernel.org>, keyrings@vger.kernel.org
-Cc: linux-doc@vger.kernel.org, linux-integrity@vger.kernel.org, 
-	linux-kernel@vger.kernel.org, linux-security-module@vger.kernel.org, Alec
- Brown	 <alec.r.brown@oracle.com>, Ard Biesheuvel <ardb@kernel.org>, "Daniel
- P. Smith"	 <dpsmith@apertussolutions.com>, David Howells
- <dhowells@redhat.com>, Dmitry Kasatkin <dmitry.kasatkin@gmail.com>, Eric
- Snowberg <eric.snowberg@oracle.com>, James Morris	 <jmorris@namei.org>,
- Jason Gunthorpe <jgg@ziepe.ca>, Jonathan Corbet	 <corbet@lwn.net>, Jonathan
- McDowell <noodles@meta.com>, Justin Stitt	 <justinstitt@google.com>, Mimi
- Zohar <zohar@linux.ibm.com>, Paul Moore	 <paul@paul-moore.com>, Peter Huewe
- <peterhuewe@gmx.de>, Randy Dunlap	 <rdunlap@infradead.org>, Roberto Sassu
- <roberto.sassu@huawei.com>, Ross Philipson <ross.philipson@gmail.com>,
- "Serge E. Hallyn" <serge@hallyn.com>, Shuah Khan	
- <skhan@linuxfoundation.org>
-Date: Mon, 14 Dec 2026 09:24:32 -0500
-In-Reply-To: <20261214021420.1799762-3-jarkko@kernel.org>
-References: <20261214021420.1799762-1-jarkko@kernel.org>
-	 <20261214021420.1799762-3-jarkko@kernel.org>
-Autocrypt: addr=James.Bottomley@HansenPartnership.com;
- keydata=mQENBE58FlABCADPM714lRLxGmba4JFjkocqpj1/6/Cx+IXezcS22azZetzCXDpm2MfNE
- lecY3qkFjfnoffQiw5rrOO0/oRSATOh8+2fmJ6el7naRbDuh+i8lVESfdlkoqX57H5R8h/UTIp6gn
- 1mpNlxjQv6QSZbl551zQ1nmkSVRbA5TbEp4br5GZeJ58esmYDCBwxuFTsSsdzbOBNthLcudWpJZHU
- RfMc0ew24By1nldL9F37AktNcCipKpC2U0NtGlJjYPNSVXrCd1izxKmO7te7BLP+7B4DNj1VRnaf8
- X9+VIApCi/l4Kdx+ZR3aLTqSuNsIMmXUJ3T8JRl+ag7kby/KBp+0OpotABEBAAG0N0phbWVzIEJvd
- HRvbWxleSA8SmFtZXMuQm90dG9tbGV5QEhhbnNlblBhcnRuZXJzaGlwLmNvbT6JAVgEEwEIAEICGw
- MGCwkIBwMCBhUIAgkKCwQWAgMBAh4BAheAAhkBFiEE1WBuc8i0YnG+rZrfgUrkfCFIVNYFAml2ZBI
- FCS3GUMIACgkQgUrkfCFIVNZKjQf/deRzlXZClKxTC/Ee2yEPqqS7mm/INUA49KdQQ5oIhSxkUBy0
- 9J4qjMIo5F8ZFkFTqikBqeL35LKu7O7rn8WETfX8Bxvos3HUsl3jHo34DES4MUFIpoQPgtiLRGwLb
- K0cVCAArR2u2qj4ABmTRrs1I1kvdjEw6gatOuXtEe/j5O2fvfzTq9GBr0Q3n2IAsFXi4hLlx6VPE8
- tyWUZ8BWJKtih3JAeUiXFvASL3McV0rV9RnU0VbjEQEhSE7PMYhWpnDC9AyBb0lXJllQRvC3NSkUB
- 8KVQgNNxRPss0WE/nBoZ4dFA42jTyzTz8lNylxZoAWV7WJb3QxVg4oCodRVrxxrQhSmFtZXMgQm90
- dG9tbGV5IDxqZWpiQGtlcm5lbC5vcmc+iQFVBBMBCAA/AhsDBgsJCAcDAgYVCAIJCgsEFgIDAQIeA
- QIXgBYhBNVgbnPItGJxvq2a34FK5HwhSFTWBQJgS5mYBQkbNYS9AAoJEIFK5HwhSFTWBpwIAL5Bk3
- 5FB34U6iHmDzzgdCbxLTs43T/YQyJpcGIvopBvnI/fDY8oSG6Df64/O6B+1R+A8TDp6ZG5ysUWnCC
- 6GuIaEHemBYkitMPglR6+sGCMQY7O0mlsPvdssvKK1KI9Bno4VU6ogaF2qVzefSqg1Djmf/DcsxWP
- rI/jdJ8FB5AYR2rjIdDFc+zRdAJuavo1/anyY2wgpFh/3R8IOYAEfWV9nGgYkf9+tA4EIn1sxE0I3
- L5oW2N3mbyRrkzuBwO8ztMCwqEPk7moWzhokcZqMXiAIahaZdkashJC+s2X2RZSGCy+g+pvY5NN4B
- BVG5XwLgVBqbHMTcxE0fbmPqz+q6O0LEphbWVzIEJvdHRvbWxleSA8amVqYkBoYW5zZW5wYXJ0bmV
- yc2hpcC5jb20+iQFXBBMBCABBFiEE1WBuc8i0YnG+rZrfgUrkfCFIVNYFAmODZ5ACGwMFCRs1hL0F
- CwkIBwICIgIGFQoJCAsCBBYCAwECHgcCF4AACgkQgUrkfCFIVNZu0Af/TzvL2/NdgAcw9uN3x60H8
- jc4QUq14VpxcFEFEMpcj1morkX/G93V+56HBBaXZj+yK8PhxIA/SIz+sU7C/0YvKuvzakP8ZX/7WJ
- e32SOUtjfr/VTaqjIBzNj6OxLvZpmNbBw7s6DwhhNpHOWqJ/1ml+PtDRDV71IB58yVqQjp1xlNKVl
- ZppcJ5908EJzsFnRIVjiQiDSKoppqB2BCibBbrWcln7CiWMyOC/cco6SIn6twH+f7+aivJ3xGcOE2
- a9gBKF5rNi9TBoX9oyPmshv/TDmnohsVrH7AYXlGYfZTk15SWEiROh1QX8/uD9wl/gcIv5EDUpT/F
- L2jzOsA5663bw==
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
-User-Agent: Evolution 3.56.2 
+	dkim=pass (1024-bit key, unprotected) header.d=goodmis.org header.i=@goodmis.org header.a=rsa-sha256 header.s=dkim1 header.b=BxAjkgIW
+Received: from omf17.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay03.hostedemail.com (Postfix) with ESMTP id 367C4A03BD;
+	Mon, 14 Dec 2026 14:24:36 +0000 (UTC)
+Received: from [HIDDEN] (Authenticated sender: rostedt@goodmis.org) by omf17.hostedemail.com (Postfix) with ESMTPA id 4153C18;
+	Mon, 14 Dec 2026 14:24:34 +0000 (UTC)
+Date: Mon, 14 Dec 2026 09:24:33 -0500
+From: Steven Rostedt <rostedt@goodmis.org>
+To: Alexandra =?UTF-8?B?SMOhamtvdsOh?= <ahajkova@redhat.com>
+Cc: linux-trace-kernel@vger.kernel.org, mhiramat@kernel.org,
+ linux-kernel@vger.kernel.org, Andrew Burgess <aburgess@redhat.com>, Florian
+ Weimer <fweimer@redhat.com>, Kevin Buettner <kevinb@redhat.com>, "Frank Ch
+ . Eigler" <fche@redhat.com>
+Subject: Re: [RFC PATCH] tools/tracing: Add ftrace-next GDB command
+Message-ID: <20261214092433.06a6cf0e@gandalf.local.home>
+In-Reply-To: <20261213184928.619969-1-ahajkova@redhat.com>
+References: <20261213184928.619969-1-ahajkova@redhat.com>
+X-Mailer: Claws Mail 3.20.0git84 (GTK+ 2.24.33; x86_64-pc-linux-gnu)
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -107,33 +61,259 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: quoted-printable
+X-Rspamd-Queue-Id: 4153C18
+X-Stat-Signature: sk6bii4byubbmodiotp11ney4o17gc1z
+X-Rspamd-Server: rspamout03
+X-Session-Marker: 726F737465647440676F6F646D69732E6F7267
+X-Session-ID: U2FsdGVkX183Oi0lmcDtE/TNYmwfQ2BFhhjCikgmIvI=
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=goodmis.org; h=date:from:to:cc:subject:message-id:in-reply-to:references:mime-version:content-type:content-transfer-encoding; s=dkim1; bh=PbnoprYdzQXIN3PuB/1vy5xLhBJlzaSJDoCqXovRRxM=; b=BxAjkgIWlCpivJv4+20RBm0fIfZ4+I6T+7ff36qen/ZIH/M+HWAEzME2reWdYWV0aHkrS7OlK9INzCxhwKLJJkTP9/MSGnYE6MVqoU0021yDDjoo2jjCZlJbPFE9S8HzhhXOh4OceOej8Z+DVYLXL39tyyFngHJWTiNH/PSXEcg=
+X-HE-Tag: 1797258274-763315
+X-HE-Meta: U2FsdGVkX18qrVdN7yBowY9pS9Qsyl0OStjTeDSHwLlzJ/Zf2pxgtmL2JeZCNsSxGO2zlhshch7otekwRG0KKBCSCJdndMQNGSDD6HOVLjhNc/KLXBRtauNAJFlyB4zUgo57BYK9H9pR0DdNoZVALvieE6WCy5I/44H9J9ItGu1YxfplamRrW6TLsyDuVmemyIRHbwV3O/BYRf1JkAUUeOo8hQOdCgIOA/nJMQqdMQyKIl/YjUvdsRgUH2vq1oDjWvBqRD5sGMTmnPL0pMP5o3w6bqqoKZzsourdh51dN5iE1ejV34nDR96QaJNMS6PmawblAImaXuP5aCtWSbeC9waTZfA/DzsTtyKXmYciDA6hvxmcz36fvp/DL/Idgd20CyoNJnHDSzuszyBCIjQruQ==
 
-On Mon, 2026-12-14 at 04:13 +0200, Jarkko Sakkinen wrote:
-> From: James Bottomley <James.Bottomley@HansenPartnership.com>
+On Sun, 13 Dec 2026 19:49:20 +0100
+Alexandra H=C3=A1jkov=C3=A1 <ahajkova@redhat.com> wrote:
+
+> When debugging a userspace program in GDB, a failed system call shows
+> an error but leaves its kernel execution path out of view.
 >=20
-> TPM sessions and trusted keys both need to select a hash by its TCG
-> algorithm identifier. Put the dispatch in linux/tcg_hash.h so users
-> outside the TPM driver need not link against tpm.ko.
+> Add ftrace-next, a GDB Python command that uses the function_graph
+
+Hmm "ftrace-next" is an unfortunate name as it is the same name as the
+branch we use for the ftrace "linux-next" tree. Well, it's
+"ftrace/for-next" but still very similar.
+
+The name of the command is not really an issue, but it shouldn't be the
+name of the director (more below).
+
+> tracer to record kernel execution for the selected thread during
+> GDB's next command. Report system call return values and call paths
+> with matching negative returns.
+
+Hmm, you normally run gdb as root?  This feature is only available for
+those with access to the tracefs file system, which is fo privileged users.
+
 >=20
-> Provide digest sizes and incremental hash and HMAC operations for
-> SHA-1, SHA-256, SHA-384 and SHA-512 using the crypto library.
+> Use a temporary tracefs instance and remove it after capture, including
+> on errors. Document setup and use through GDB's help command.
+>=20
+> Add an installation target supporting DESTDIR and a configurable
+> GDBINIT_DIR for explicit sourcing or loading at GDB startup.
+>=20
+> The initial implementation supports local Linux x86-64 debugging.
+>=20
+> Signed-off-by: Alexandra H=C3=A1jkov=C3=A1 <ahajkova@redhat.com>
+> ---
+> I'm proposing an experimental GDB Python command called ftrace-next.
+> GDB does not accept scripts integrating external tools into its repositor=
+y,
+> so I'm looking for a suitable home within the tracing tools.
 
-I think this should also have a selectable Kconfig option somewhere
-(probably in lib or lib/crypto because that's the dumping ground for
-things like this)
+Are you familiar with the C libraries libtracefs and friends?
 
-config TCG_HASH
-	tristate
-	select CRYPTO_LIB_SHA1
-	select CRYPTO_LIB_SHA256
-	select CRYPTO_LIB_SHA384
-	select CRYPTO_LIB_SHA512
+  https://www.trace-cmd.org/Documentation/libtracefs/
 
-So any consumer can simply select TCG_HASH to enable all the hashes it
-contains (and we only have one place to update if that changes).  There
-should also probably be a guarded error in the header file to cause a
-build failure if a user forgets to select this.
+We could add a feature for gdb there too. Does it have to be a python scrip=
+t?
 
-Regards,
+I would also be open for python hooks to libtracefs as well.
 
-James
+>=20
+> Would tools/tracing be an appropriate home for this command?
+>=20
+>  tools/tracing/Makefile                   |  17 +-
+>  tools/tracing/ftrace-next/ftrace-next.py | 295 +++++++++++++++++++++++
+>  2 files changed, 310 insertions(+), 2 deletions(-)
+>  create mode 100644 tools/tracing/ftrace-next/ftrace-next.py
+>=20
+> diff --git a/tools/tracing/Makefile b/tools/tracing/Makefile
+> index 95e485f12d97..38efd2103221 100644
+> --- a/tools/tracing/Makefile
+> +++ b/tools/tracing/Makefile
+> @@ -1,11 +1,18 @@
+>  # SPDX-License-Identifier: GPL-2.0
+>  include ../scripts/Makefile.include
+> =20
+> +# ftrace-next install: override GDBINIT_DIR with a directory read at GDB=
+ startup.
+> +# The default is a tool-owned directory for explicit sourcing. DESTDIR s=
+tages
+> +# installation without changing the runtime destination.
+> +prefix ?=3D /usr/local
+> +GDBINIT_DIR ?=3D $(prefix)/libexec/ftrace-next
+> +INSTALL ?=3D install
+> +
+>  all: latency rtla
+> =20
+>  clean: latency_clean rtla_clean
+> =20
+> -install: latency_install rtla_install
+> +install: latency_install rtla_install ftrace-next_install
+> =20
+>  latency:
+>  	$(call descend,latency)
+> @@ -25,5 +32,11 @@ rtla_install:
+>  rtla_clean:
+>  	$(call descend,rtla,clean)
+> =20
+> +ftrace-next_install:
+> +	@test -n "$(GDBINIT_DIR)" || { echo "GDBINIT_DIR must not be empty" >&2=
+; exit 1; }
+> +	$(INSTALL) -d "$(DESTDIR)$(GDBINIT_DIR)"
+> +	$(INSTALL) -m 644 ftrace-next/ftrace-next.py "$(DESTDIR)$(GDBINIT_DIR)/=
+ftrace-next.py"
+> +
+>  .PHONY: all install clean latency latency_install latency_clean \
+> -	rtla rtla_install rtla_clean
+> +	rtla rtla_install rtla_clean \
+> +	ftrace-next_install
+> diff --git a/tools/tracing/ftrace-next/ftrace-next.py b/tools/tracing/ftr=
+ace-next/ftrace-next.py
+> new file mode 100644
+> index 000000000000..ccf6ddafe892
+> --- /dev/null
+> +++ b/tools/tracing/ftrace-next/ftrace-next.py
+> @@ -0,0 +1,295 @@
+> +# SPDX-License-Identifier: GPL-2.0-only
+> +# Copyright (C) 2026 Alexandra H=C3=A1jkov=C3=A1
+> +#
+> +# GDB 'ftrace-next' command.
+> +
+> +"""Implementation of the GDB 'ftrace-next' command using the GDB Python =
+API."""
+> +
+> +import os
+> +from pathlib import Path
+> +
+> +import gdb
+> +import uuid
+> +
+> +
+> +def configure_trace_instance(instance, lwp):
+> +    (instance / "set_ftrace_pid").write_text(f"{lwp}\n")
+> +    (instance / "current_tracer").write_text("function_graph\n")
+> +    (instance / "options/funcgraph-retval").write_text("1\n")
+> +
+> +
+> +def create_trace_instance():
+> +    tracing =3D Path("/sys/kernel/tracing/instances")
+> +    instance =3D tracing / f"gdb-ftrace-{os.getpid()}-{uuid.uuid4().hex}"
+> +
+> +    instance.mkdir()
+> +    try:
+> +        (instance / "tracing_on").write_text("0\n")
+> +    except:
+> +        try:
+> +            instance.rmdir()
+> +        except OSError as cleanup_error:
+> +            gdb.write(f"Failed to remove tracefs instance {instance} wit=
+h {cleanup_error}.\n")
+> +        raise
+> +    return instance
+> +
+> +
+> +def extract_call(trace, root):
+> +    lines =3D []
+> +    recording =3D False
+> +
+> +    for line in trace.splitlines():
+> +        if not recording:
+> +            result =3D parse_return(line)
+> +            if result is not None and not is_nested_return(line):
+> +                name, value =3D result
+> +                if name =3D=3D root:
+> +                    return line
+> +
+> +            if parse_entry(line) !=3D root:
+> +                continue
+> +            recording =3D True
+> +
+> +        lines.append(line)
+> +
+> +        result =3D parse_return(line)
+> +        if result is not None and is_nested_return(line):
+> +            name, value =3D result
+> +            if name =3D=3D root:
+> +                return "\n".join(lines)
+> +
+> +    raise ValueError(f"No complete call to {root} found")
+> +
+> +
+> +def show_return_paths(trace, wanted):
+> +    stack =3D []
+> +
+> +    for line in trace.splitlines():
+> +        entry =3D parse_entry(line)
+> +        if entry is not None:
+> +            stack.append(entry)
+> +            continue
+> +
+> +        result =3D parse_return(line)
+> +        if result is None:
+> +            continue
+> +
+> +        name, value =3D result
+> +        nested =3D is_nested_return(line)
+> +
+> +        if nested:
+> +            if not stack or stack[-1] !=3D name:
+> +                raise ValueError(f"Unmatched return from {name}")
+> +            path =3D stack.copy()
+> +            stack.pop()
+> +        else:
+> +            path =3D stack + [name]
+> +
+> +        if value =3D=3D wanted:
+> +            gdb.write(f"{' -> '.join(path)} returned {value}\n")
+> +
+> +    if stack:
+> +        raise ValueError("Trace ended with unfinished calls")
+> +
+> +
+> +def show_call_error(trace, root):
+> +    call_trace =3D extract_call(trace, root)
+> +    last_line =3D call_trace.splitlines()[-1]
+> +    name, value =3D parse_return(last_line)
+> +
+> +    if value >=3D 0:
+> +        gdb.write(f"{name} returned {value}; no negative return.\n")
+> +        return
+> +
+> +    gdb.write(f"{name} returned {value}. Matching return paths:\n")
+> +    show_return_paths(call_trace, value)
+> +
+> +
+> +def trace_next(instance):
+> +    tracing_on =3D instance / "tracing_on"
+> +
+> +    try:
+> +        tracing_on.write_text("1\n")
+> +        gdb.execute("next")
+> +    finally:
+> +        tracing_on.write_text("0\n")
+> +
+> +    return (instance / "trace").read_text()
+
+Parsing the trace file is not recommended. We don't want to add an API to
+the output of the trace. It does change with updates.
+
+Also, "trace_pipe" is made for reading and consuming the data as the
+"trace" file is an iterator and it's also not reliable while the trace is r=
+unning.
+
+Regardless, you really want to read the raw data from one of the:
+
+  per_cpu/cpuX/trace_pipe_raw
+
+files. libtracefs helps (using libtraceevent) to parse the raw data. This
+is the most reliable ABI to the tracing data.
+
+If it has to be python, we should create a python equivalent to read this
+too.
+
+Interesting project none the less.
+
+Cheers,
+
+-- Steve
