@@ -1,47 +1,47 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797282136;
-	b=TV/yLcxNOmsykRWmDSieZLXnPNNiNdv5FGFRm5fs362VU5zcDi4N3tIfJLzbJuNNIDV7
-	 9OQwlxVMjBP627k5g3MlAH0hv9zBP08SasQKlpFtHTZbzD1Q53947Vj95xR4kJBiNgnRZ
-	 FgmnhrzlM/Vrx54Kfy0oT4H3YQDzgUZeksT5H9yOUErAlsehKaD6wQcwW7DZN7K4XyfFJ
-	 CyJ49NrxxrKB/DdPZACXdkDNV5zHmAw4l9KdjISMjgzNBMi+OVaNjO865b3/cHu/dJnr0
-	 jwnlwyE30DaLMPOMr6QdVW/OTcQVBUHPQY2v918NexEQ+Wgjq0LBdlyB6/Xk1e9m5tg==
+	t=1797282138;
+	b=q17vdF2NbKhyf3OyLyGSaRMMy9KInmEok+A82Dofbt+9lVQ/aN5YNq1aBf7MO1uwF/wu
+	 /U4oYdYKJUXKntTLbvasMCPaWvpdgzcEFDhBAkMku7gII4Rk+nZ4v7Ir9yA1XpTlhYol3
+	 UDyplq5CyHzG/6qm2ZbXxQvFdvmX50B6Gc8LPsqBUURG8CwLjoPqAqlaH4sQGzj7gE0aq
+	 HP3ZBKEVc1OxurNZ4J2CBl2pWSpZfxXjoEEA7gY7NF1u7j0jdp7CkHVBSfggJEl51xWHu
+	 ZsLaf/iLF0m40hkIIopmHmwdAlnr50MpR8hsMkgwVB2KW4M8GYIiOLIgdOPZWbAmEEg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797282136;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797282138;
 	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
 	 In-Reply-To:References:X-sashiko-severity:Content-Type:
 	 Content-Transfer-Encoding:MIME-Version;
-	bh=uhMydKgO8p/41VYtVOm4n0ZFsUp4vZp248d3ekQ0f/g=;
-	b=N1CVR71loo28TkdnJFFmn2BFov6MbIWT9Rzz/uYgsGKDAk8F6tF9SPVAyp/ZSdU93Qld
-	 XVp1sXNFz71IiKi3xmd9U3aiFpveWzrh8sdjbEkoSr5iRGgH+k6BCKZFcKvIPJ0PL+HGu
-	 LB5TvmpKsILu3rPmbFsNLfgkBO2sDeK8yiDXFTqc4Fn6KlLKGMYC9AcNE26K1r1tqNElR
-	 g15XFNbgpj22MVW0mxKxMayz8ONzH2Ea0qo9qmY1e0CEcwfxWhfBVLK8lFY85zOjsb6nO
-	 x67S2pAVzVpBjIjVSjxUdikSffx+vf93on2bD21+tsxLUb+AaghTqpJh8V4NkRUMjjA==
+	bh=ivv6bwsy4nCedElP4Lu6qXhHojmMwScapEtVZPCc5qU=;
+	b=EitulVTrO3vtEfANZwApMuS7cg84w247hmxvhhw/PkpjySwnXmvCh5moLQsh1V4c3vej
+	 cQbZwKhbZ7s6dIDBUd5AzQkIJkUwwQSUKbUCBvYHaGWRfhU0H1todGAAPybwd15FkeQ3C
+	 wHcLQQo/ggpGfWMMQSpiOBli8S0hx5Rf8ADpJvt5LW3g+tEvE/K1SGjeRfyeWxMFvfeTG
+	 IOcdG/W0h6m19eJT3R3KM4iw93K2wTgVbmDaef40XmzQ3tYRfB4rRI1481i14apjFtHh7
+	 CtLBQalbDVaClG6wloFxZtI2h6wyaIBnYbAPJhSnmSCizGg+LsFULJKW6UcYpNFZg7Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=XevsnwCI;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=cy21oaQR;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3639F606A31D;
-	Mon, 14 Dec 2026 21:02:16 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0E162606A332;
+	Mon, 14 Dec 2026 21:02:18 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=XevsnwCI
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id E40481F01574;
-	Mon, 14 Dec 2026 21:02:14 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=cy21oaQR
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id B74B41F0156F;
+	Mon, 14 Dec 2026 21:02:16 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797282136;
-	bh=uhMydKgO8p/41VYtVOm4n0ZFsUp4vZp248d3ekQ0f/g=;
+	s=k20260515; t=1797282137;
+	bh=ivv6bwsy4nCedElP4Lu6qXhHojmMwScapEtVZPCc5qU=;
 	h=Subject:From:To:Cc:Date:In-Reply-To:References;
-	b=XevsnwCIDOh+xOHISEUFbXJ5yKeA/roxhVjfa2VzowaG9A1DmfzcEHvOYfUwnTiZV
-	 8isxt17ZwD/pQGrUbMpvUAN3JJRpQOZk8WE1/mjH40wRONNIgW5fCldbpfY2ioQvaF
-	 o78aNEq6ZpYh1Hr6deWvw5PW2tQ3SmdJ2pQoE3cWQgDalpPZ3pMoG00btxSpg74pcN
-	 vaQaSiDmW2b6qTWplRDedXIcGbnIhwhdFYTk8yj9L+hRDmiy9jEgkQnRLH5EaWZYq1
-	 4HOHOT3Bt5eb0rGHh63I7tl85c2NHk09n6ihZYHJBqF2NQuYbYyc9pbnnSo5AhqQS+
-	 xcCZAvN/OCnbQ==
-Subject:
- Re: [PATCH net-next v7 1/2] dt-bindings: net: Add Synaptics SL2610 DWMAC
+	b=cy21oaQRviaZov23XS9cSkgGKcCvWvzAtLJMQw4745tr89LWzEZMTuhRKqmHVhY7H
+	 UAmGSJal3D6Xw1Fg8X5MWORXeUF4qzQJNfP8wgyN8wof8K9FzeWqK3dLGNGgB4L/3r
+	 DIFq/lCltI8nCubuX4MYAsq07Lzr4GAu5+YD0E3PxFqLv/ifMIhBba9jxcCzFBepwU
+	 L2WLtJoPY+L2Q0ByRNhUskxow9gW5rXvUgQfm/FCYjDC8aJ/BlMbSVpgcXAkKEGKjR
+	 6a6OsnW2fNgAEtHE5A+T5wiewtBFQKoomsUyxAhTmUGCnoZWW+B2OEQngALaG7n4cv
+	 JjkWaSsmzzpBg==
+Subject: Re: [PATCH net-next v7 2/2] net: stmmac: Add glue layer for Synaptics
+ SL2610 SoC
 From: netdev-bot+sashiko@kernel.org
 To: jszhang@kernel.org
 Cc: andrew@lunn.ch, hkallweit1@gmail.com, linux@armlinux.org.uk,
@@ -52,10 +52,10 @@ Cc: andrew@lunn.ch, hkallweit1@gmail.com, linux@armlinux.org.uk,
  netdev@vger.kernel.org, devicetree@vger.kernel.org,
  linux-kernel@vger.kernel.org, linux-arm-kernel@lists.infradead.org,
  richard.genoud@bootlin.com
-Date: Mon, 14 Dec 2026 21:02:14 +0000
-Message-ID: <179728213441.3136.741792223581225750@kernel.org>
-In-Reply-To: <20261211145940.9010-2-jszhang@kernel.org>
-References: <20261211145940.9010-2-jszhang@kernel.org>
+Date: Mon, 14 Dec 2026 21:02:16 +0000
+Message-ID: <179728213625.3136.17431840282018644955@kernel.org>
+In-Reply-To: <20261211145940.9010-3-jszhang@kernel.org>
+References: <20261211145940.9010-3-jszhang@kernel.org>
 X-sashiko-severity: Medium
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 8bit
@@ -80,84 +80,92 @@ If any of them are legitimate and you plan to respin, please let patchwork
 know by including "pw-bot: cr" as a separate line at the end of your reply
 (one such reply per series is enough).
 
-- [Medium] The new binding says the first clock, 'stmmaceth', is the MAC
-  reference clock *before* the SL2610 divide-by-two, so it must run at…
+- [Medium] The clock description in the SL2610 binding conflicts with how
+  the stmmac core uses that clock, and the new glue driver does not…
 
 --
 
-dt-bindings: net: Add Synaptics SL2610 DWMAC
+net: stmmac: Add glue layer for Synaptics SL2610 SoC
 
-This adds a binding for the Synaptics SL2610 integration of DWMAC 5.40a.
-On this SoC, system-controller registers control the PHY interface mode
-and the routing of the shared MDC/MDIO signals. The commit also adds the
-compatible to the common snps,dwmac.yaml schema.
+This adds a glue driver for the DesignWare GMAC controllers in the
+Synaptics SL2610 SoC. It configures the PHY interface mode through the
+system controller and selects which MAC drives the shared external MDIO
+bus, using a driver-wide atomic claim so that only one MAC can provide
+it.
 
-> diff --git a/Documentation/devicetree/bindings/net/syna,sl2610-dwmac.yaml b/Documentation/devicetree/bindings/net/syna,sl2610-dwmac.yaml
+> diff --git a/drivers/net/ethernet/stmicro/stmmac/dwmac-syna.c b/drivers/net/ethernet/stmicro/stmmac/dwmac-syna.c
 > new file mode 100644
-> index 0000000000000..42e8bf4463d1e
+> index 0000000000000..07f60e152d444
 > --- /dev/null
-> +++ b/Documentation/devicetree/bindings/net/syna,sl2610-dwmac.yaml
+> +++ b/drivers/net/ethernet/stmicro/stmmac/dwmac-syna.c
 
 [ ... ]
 
-> +  clocks:
-> +    items:
-> +      - description:
-> +          MAC reference clock, divided by two by the SL2610 clock logic
-> +          before reaching the MAC. In RGMII mode, the DWMAC IP automatically
-> +          selects the transmit clock rate according to its speed selection
-> +          bits. The reference clock must run at 250 MHz for RGMII or
-> +          100 MHz for RMII.
-> +      - description: Peripheral register interface clock
-> +      - description: PTP reference clock
-> +
-> +  clock-names:
-> +    items:
-> +      - const: stmmaceth
-> +      - const: pclk
-> +      - const: ptp_ref
+> +static int syna_dwmac_probe(struct platform_device *pdev)
+> +{
+
+[ ... ]
+
+> +	dwmac->dev = &pdev->dev;
+> +	dwmac->plat = plat;
+> +	plat->bsp_priv = dwmac;
+> +	plat->init = syna_dwmac_init;
+> +	plat->set_phy_intf_sel = syna_dwmac_set_phy_intf_sel;
 
 [Severity: Medium]
-Will the stmmac core get correct values from this clock?
+Will the stmmac core use the wrong CSR clock rate on this SoC?
 
-The binding describes stmmaceth as the clock before the divide-by-two. So
-the MAC receives 125 MHz (RGMII) or 50 MHz (RMII), but clk_get_rate() on
-stmmaceth returns 250 MHz or 100 MHz.
+The SL2610 binding (syna,sl2610-dwmac.yaml) describes the stmmaceth clock
+like this:
 
-The stmmac core treats plat->stmmac_clk as the CSR clock. For example,
-dwmac4_core_init() programs the 1us tick counter from it:
+    MAC reference clock, divided by two by the SL2610 clock logic
+    before reaching the MAC. [ ... ] The reference clock must run at
+    250 MHz for RGMII or 100 MHz for RMII.
 
-drivers/net/ethernet/stmicro/stmmac/dwmac4_core.c:dwmac4_core_init() {
-    ...
+It also lists pclk separately as the "Peripheral register interface
+clock".
+
+The stmmac core treats plat->stmmac_clk as the CSR clock and uses its
+undivided rate directly. One example is dwmac4_core_init():
+
 	clk_rate = clk_get_rate(priv->plat->stmmac_clk);
 	if (clk_rate >= 1000000)
 		writel((clk_rate / 1000000) - 1,
 		       ioaddr + GMAC4_MAC_ONEUS_TIC_COUNTER);
-    ...
-}
 
-With this binding, that writes 249 instead of 124 for RGMII, or 99 instead
-of 49 for RMII. EEE/LPI timing would then be off by a factor of two.
+The same rate is also used in these places:
 
-Other users of the same rate:
+  stmmac_clk_csr_set(), to pick the MDC divider when plat->clk_csr is
+  not set
+  stmmac_usec2riwt() and stmmac_riwt2usec(), for rx-usecs coalescing
+  stmmac_safety_feat_configuration(), for csr_clk_mhz
 
-  - stmmac_clk_csr_set(), to pick the MDC divider
-  - stmmac_usec2riwt() and stmmac_riwt2usec(), for RIWT coalescing
-  - csr_clk_mhz, which is passed to stmmac_safety_feat_config()
+syna_dwmac_probe() does not set plat->clk_csr. It also does nothing else
+to account for the divide-by-two or for the separate pclk.
 
-The glue driver added later in this series (syna_dwmac_probe() in
-dwmac-syna.c) does not set plat->clk_csr and does not account for the
-divider in any other way. The pre-divider rate therefore reaches the core
-unchanged.
+If the divided clock feeds the CSR domain, the 1us tick is programmed as
+249 instead of 124 for RGMII, or 99 instead of 49 for RMII. The EEE LPI
+timers would then run twice as long, and the RIWT conversions would be
+off by a factor of two.
 
-If pclk is what actually drives clk_csr_i, all of these values come from
-an unrelated clock whose rate changes with phy-mode. In that case MDC
-could exceed the IEEE 802.3 2.5 MHz limit if pclk is faster than the
-reported stmmaceth rate.
+If pclk is the real CSR clock, all of these calculations are based on an
+unrelated clock. In RMII mode, stmmac_clk_csr_set() picks the /42 divider
+for 100 MHz. That would drive MDC above the IEEE 802.3 limit of 2.5 MHz
+whenever pclk runs faster than about 105 MHz.
 
-Should stmmaceth describe the clock that actually reaches the MAC (or its
-CSR clock input), with the divider modelled in the clock provider? Or
-should the glue driver compensate for the divider?
+Should the glue set plat->clk_csr and adjust the other derived values?
+Or should the binding's clock description be brought in line with what
+the core expects from the stmmaceth clock?
+
+> +
+> +	ret = syna_dwmac_claim_mdio(dwmac);
+> +	if (ret)
+> +		return ret;
+> +
+> +	return devm_stmmac_pltfr_probe(pdev, plat, &stmmac_res);
+> +}
+
+[ ... ]
 
 -- 
 Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261211145940.9010-1-jszhang%40kernel.org
