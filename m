@@ -1,64 +1,111 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=213.167.242.64
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=205.220.180.131
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797248040;
-	b=u5RrEUI2fV5KxAWvDGulbnkCMEHeZU9F3OVKp28VXQVfG16gYFySCFaoZKMhJtmBj/rX
-	 ZVbmpGB4psDa8kbkmA254SUVu4Yh1aFgd0kWYADTzfPLQhrt9Ni9TKxEsQ3/NoLjNxoR9
-	 WBXABzqjF2F/DyFUOrHntG3UcT9iitKQCcadnWWCShfoKoHsIeVuYPFIylP//K8RiON2S
-	 Ys6C+W4x3zTCDeE6Lpo+sjNh+1cqJOxwxlz+o3B0s6saN3s31gb/4YjYs2LPNYEKDVZXt
-	 VlOo6fyr1/n6+/n6LUyufEKb0n81F3qzjHJI8QiRBAhiB7wblJSOO8uJwvifKCsIE5A==
+	t=1797248127;
+	b=OyMgLxvAgRvrb+1lc15ohpfqY5V1SgzYFCW+pvtv0cvX2TBvTiOXqr6PfZf8dNq2+Shj
+	 ngl7NjypvMYPj/yfrWsqpuJH7xnJNfoawa1GWPohMzZVwYFG9XloukKzQeeC5rNarycmO
+	 dAziy4AazmhMe2arNAHWeYA8+1JSkK2VNmOsknuQI8oodYVpy5FXyU9jSjNCMqWLBwW0c
+	 RQuzmP+onaFd4pPL6ykRbTKYjLzJO3HKr4ZiOB7v0R5wKsr6jqCCDi+jET9VtAeQdY7cz
+	 MXIxzZly82izNViL4B8IC82vXH7FYYTXZpENhkfI8axfbwFlzVLqsH76tar9W6jJ3Yw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797248040;
-	h=DMARC-Filter:Received:DKIM-Signature:Date:From:To:Cc:Subject:
-	 Message-ID:References:MIME-Version:Content-Type:Content-Disposition:
-	 In-Reply-To;
-	bh=bPev6O9hjnVH2PkpmSTjARphcAcOFY1OXiHPqlATsaQ=;
-	b=E/r6c1sXHHFHb79k4FCtD4gnGRi3Efa3rv2TR74zqsIG64RhiLJbWyWaRAL2rZpwA1dt
-	 Dt9Fwh3VB/piDYMdMqLTCOS22dfZ9YWB6PjEQIrlOXEzpUJpBmPVJld900Ea4/EMRCPoW
-	 swQRi/cfUiMDfQJk0bbNaGe1+r9QBVtEEh19lMb74jcpnWl4q9tSPIYP0GpVU0VAbv2N/
-	 hQwT608EcJvjWVOiML+eyVsUzVXiz/cuD4NFq8bhVXpeU4xDUQqhcQXVD9xJE7w3MHJsv
-	 MhyuZLmCfCjlMjNnYg6OADacDOV4Ov18wNKFitREn4IM5ZlRA0eKXPjGnQoJz3uCUDA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797248127;
+	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:
+	 DKIM-Signature:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:X-Received:Received:Message-ID:
+	 Date:MIME-Version:User-Agent:Subject:To:Cc:References:
+	 Content-Language:From:In-Reply-To:Content-Type:
+	 Content-Transfer-Encoding:X-Proofpoint-Spam-Info:
+	 X-Proofpoint-Spam-Details-Enc:X-Authority-Analysis:
+	 X-Proofpoint-ORIG-GUID:X-Proofpoint-GUID:X-Proofpoint-Virus-Version:
+	 X-Proofpoint-Spam-Details;
+	bh=ouooEk3Tdo8nZFy/g13zhB7OlU8tPG9f02NR+WimMa4=;
+	b=wkksvMC0EvFhw+CGa4o2BMb+yuc2V6OUANekiWQeL8/+LTso38InKM+ip/+yQNaI4soI
+	 Gw864T43vcvsrhgYCCYQGv8NfmekbuDgGDs4tXgpG3j09MmRfIZjrdMi6xOITgsFeRSCN
+	 TNLL6JLsi4NfFl859RSuaoFuUJ7Wh/+CsQOSGWsqiVPhsIX2dMo0YcVNcn6xeysmOuWBH
+	 qHjBQAhe+DB0I1YoLFhaLzmC+GoTco+Kbk/uu+ig5dw4YREcB8wIf3RQMNDvhkGjrYkdi
+	 FcPzBB/xgM8R/SsmXL5f1hDeC/0O5xMg99MJtVfRCkd7ABbUa3X7AGRenDjj4oROvlg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=ideasonboard.com;
-	spf=pass smtp.mailfrom=ideasonboard.com;
-	dkim=pass header.d=ideasonboard.com header.i=@ideasonboard.com header.a=rsa-sha256 header.s=mail header.b=uHah80xp;
-	arc=none smtp.remote-ip=213.167.242.64
-Received: from perceval.ideasonboard.com (perceval.ideasonboard.com [213.167.242.64])
+	dmarc=pass header.from=oss.qualcomm.com;
+	spf=pass smtp.mailfrom=oss.qualcomm.com;
+	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=kvcFOOcj;
+	dkim=pass header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=NirYMlTZ;
+	arc=none smtp.remote-ip=205.220.180.131
+Received: from mx0b-0031df01.pphosted.com (mx0b-0031df01.pphosted.com [205.220.180.131])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 240F0606A33C;
-	Mon, 14 Dec 2026 11:33:53 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 240F0606A33C
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=ideasonboard.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=ideasonboard.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8BA20606A695
+	for <linux-kernel@vger.kernel.org>; Mon, 14 Dec 2026 11:35:26 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8BA20606A695
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.qualcomm.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oss.qualcomm.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=ideasonboard.com header.i=@ideasonboard.com header.a=rsa-sha256 header.s=mail header.b=uHah80xp
-Received: from ideasonboard.com (93-46-82-201.ip106.fastwebnet.it [93.46.82.201])
-	by perceval.ideasonboard.com (Postfix) with ESMTPSA id 0496AC59;
-	Mon, 14 Dec 2026 12:31:02 +0100 (CET)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=ideasonboard.com;
-	s=mail; t=1797247863;
-	bh=M8idmkZVmJvJBPTRovISoJQ16W7H4Z0CXErK+LrTctI=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To:From;
-	b=uHah80xphSFvQbFMrzd3Ied3OMLgNunaT+RPrwIwT1FQSIvEBdvl+jHEqdylWzCZl
-	 kEMZTTl25eug9Y5auY1ETlgSmq3iXgz1cCMZp6dw8L/K6adYFb8aELgi1SGL/bYPI6
-	 SsXkG9GIDIOx7I+IYUEqcazWDathOvLHiYGAG3jU=
-Date: Mon, 14 Dec 2026 12:33:47 +0100
-From: Jacopo Mondi <jacopo.mondi@ideasonboard.com>
-To: John Cox <jc@kynesim.co.uk>
-Cc: Jacopo Mondi <jacopo.mondi@ideasonboard.com>, 
-	Sakari Ailus <sakari.ailus@linux.intel.com>, Laurent Pinchart <laurent.pinchart@ideasonboard.com>, 
-	Tomi Valkeinen <tomi.valkeinen@ideasonboard.com>, Kieran Bingham <kieran.bingham@ideasonboard.com>, 
-	Nicolas Dufresne <nicolas.dufresne@collabora.com>, Mauro Carvalho Chehab <mchehab@kernel.org>, 
-	Tomasz Figa <tfiga@chromium.org>, Marek Szyprowski <m.szyprowski@samsung.com>, 
-	Raspberry Pi Kernel Maintenance <kernel-list@raspberrypi.com>, Florian Fainelli <florian.fainelli@broadcom.com>, 
-	Broadcom internal kernel review list <bcm-kernel-feedback-list@broadcom.com>, Hans Verkuil <hverkuil@kernel.org>, linux-kernel@vger.kernel.org, 
-	linux-media@vger.kernel.org, linux-rpi-kernel@lists.infradead.org, 
-	linux-arm-kernel@lists.infradead.org, Laurent Pinchart <laurent.pinchart+renesas@ideasonboard.com>
-Subject: Re: [PATCH v2 00/27] media: Add support for multi-context operations
-Message-ID: <ax_RoSzvz-DqdZlK@zed>
-References: <20250724-multicontext-mainline-2025-v2-0-c9b316773486@ideasonboard.com>
- <CAFyCYyMC-j+9CxyJ+POOC55eHsv7cB9jKogpLF5KVv6TZouFcg@mail.gmail.com>
+	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=kvcFOOcj;
+	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=NirYMlTZ
+Received: from pps.filterd (m0279872.ppops.net [127.0.0.1])
+	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BEBHTnm633807
+	for <linux-kernel@vger.kernel.org>; Mon, 14 Dec 2026 11:35:25 GMT
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
+	cc:content-transfer-encoding:content-type:date:from:in-reply-to
+	:message-id:mime-version:references:subject:to; s=qcppdkim1; bh=
+	ouooEk3Tdo8nZFy/g13zhB7OlU8tPG9f02NR+WimMa4=; b=kvcFOOcjQOXihgdg
+	vYvD2Ktn4qAIK9NZMDtcAOjBu6DKmtEgSt2MtE8QOf2VLNYHH0x2m3hsLeBerkOD
+	r/8+mI2CTsgyyHTQuVpC2oXrmiQL4BmgxRdLaa6hRRBZHyQTWN44QrEbFxK/YaHo
+	PTGmSejoTeQmPqzlPKinMLmt3lW/36+PngmjAo7fJmSVAm7kx244vY0riq3PiORx
+	p5uAFSRqw2vyiW406oXY4yGmoSs3Vs9Xkv0vqIy+Hv2jbvbc2YsDZKAcymY6Y9YK
+	8QWbyC55YU5WXBsvu6k1NJZBIyFdFWm61qkEQbu8RbcHT0kBitxJBGgCDm38aQ6i
+	u1xRdA==
+Received: from mail-qt1-f200.google.com (mail-qt1-f200.google.com [209.85.160.200])
+	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jj5vsj04u-1
+	(version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
+	for <linux-kernel@vger.kernel.org>; Mon, 14 Dec 2026 11:35:24 +0000 (GMT)
+Received: by mail-qt1-f200.google.com with SMTP id d75a77b69052e-53635fe2335so5668731cf.3
+        for <linux-kernel@vger.kernel.org>; Mon, 14 Dec 2026 03:35:24 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=oss.qualcomm.com; s=google; t=1797248124; x=1797852924; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:in-reply-to:from
+         :content-language:references:cc:to:subject:user-agent:mime-version
+         :date:message-id:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=ouooEk3Tdo8nZFy/g13zhB7OlU8tPG9f02NR+WimMa4=;
+        b=NirYMlTZcc8e9Spt6B3s1MKphK6EhJSVdcUA3NK8OxcVzESdPWsITFZSyPL3a+coQ6
+         2MqxKnBaVrqZQgk9jHPDfqdZmq9jJQNZn/fOaliYEMu+l43ok45/9s3DkDk94CDtIONj
+         Kn1XXc4MPpkVQurSO9gLKRYbGA8hZShlmmrblyPgrI4WXVhYCKgzdf+Q59fyNkcnMYIm
+         BmfikiEWU/k8ecfjnIjNsoXVDfJVNEh++nQpyv/WKNKzqvwP1JPNq2t8RCNbsjwexEuP
+         joisjp2EM2jx2A1Sdf1+K08xjPYw6PjbXb1bYTMCHAFiOBRG05LewekGfiITWotJBxSf
+         l3DA==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797248124; x=1797852924;
+        h=content-transfer-encoding:content-type:in-reply-to:from
+         :content-language:references:cc:to:subject:user-agent:mime-version
+         :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=ouooEk3Tdo8nZFy/g13zhB7OlU8tPG9f02NR+WimMa4=;
+        b=xop5nWE34c0ZRlc0OJgABtR6siP/VKkKO8hfZe3lIhU6/BiVBlR9SzAdAMGZiYXzWn
+         X3lsH/DLXDk4Ny71QtyrzPSHUe0XSoS+qQUhYErzY6H9tWXMvM8Bl9iB7Vok6WqUK8eG
+         4QAN0u6k7aZkBSkN2Gz913MRmUtzMrOnKkmTvIOwE5jPep4wIPyyLP4OIqAzkvaFe3jI
+         SKNnXIZl7ZtaJUSd9x/4zZjQkybaXSELs63pFQUB2yg/sgfGckP/Z+ddCrfXaq+w5gU5
+         ZQdKjrRKzAa2FgMEPM3+ZS//Gs9mn2C1ot6UKQRL7dkUyPq9EgImBjmI3nNfEB+UdySo
+         hByw==
+X-Forwarded-Encrypted: i=1; AL+hErGGf3VDsZ3fqcXW5rMR1X3+0r3U7pNszCv4kZa/frW8l4aNgvHqL/ZZxsKdAHJ1RU1IQq7hRxFrv5egsAo=@vger.kernel.org
+X-Gm-Message-State: APuU4Z/HfmecX1gcjRfQNHJDnJmo6wIcXkebflyE5j4mWDgWCLOrMHi0
+	+5B06EoeRZZ89160xickApv6yM+JrqWGAINe4EOoRn7HZxeYPfvpdmlzQvwo6VkmT9AdkHON21J
+	6fAa3NcLfHLoUQ0peEYx0alHOjenTV2Bns0XAEHU8BrGoMHinovobuxx91XMm68YS8Ek=
+X-Gm-Gg: AZFdTZfpOXG6Aq1aA6AOLUFW2to5gBauOdPnR4XNjuSOZMAFn2wiue7VLdx792c8cYQ
+	JFa5DOxWdntd6qs3iOlXG6SsYsXCJJmmWHgrHLBb9Q4XPEHGotbwvxDxXWnuTpi+9VMJ9veBTFd
+	+KCjuIkoI34FiRmdlSu5aHjldillJIsXTYmw/75yKRKoDLNffVgJB7JshYiwj1J1/ErQ2R4rtFJ
+	8HlvTawkDiNDQPgsXUXX7i55GT39qg5WRbJzOQnKoHuz9JpHWeMNs8eWMasZZvzeyRkrW9lot23
+	NrB2UVTgQgbMhHlgO8jB2M2PMuL9yubBo2PtnjfvOjSX4METr5ruxlJAHNdSCSz9FHaVoscePhs
+	Ir0nwMcJLmmjIit9k5XKaR2LFc/lkhSkP7fa8a3B7e5iRNbL84ySagwZtZCzM4jzqFoPB8kM=
+X-Received: by 2002:a05:622a:a8c3:20b0:55e:d23e:834f with SMTP id d75a77b69052e-560279ec443mr18404071cf.4.1797248123748;
+        Mon, 14 Dec 2026 03:35:23 -0800 (PST)
+X-Received: by 2002:a05:622a:a8c3:20b0:55e:d23e:834f with SMTP id d75a77b69052e-560279ec443mr18403601cf.4.1797248123128;
+        Mon, 14 Dec 2026 03:35:23 -0800 (PST)
+Received: from [192.168.226.72] ([178.235.128.140])
+        by smtp.gmail.com with ESMTPSA id a640c23a62f3a-c56017b6d35sm172065266b.52.2026.12.14.03.35.21
+        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+        Mon, 14 Dec 2026 03:35:22 -0800 (PST)
+Message-ID: <f6f805e0-26b8-4cac-8d43-073100a8e59c@oss.qualcomm.com>
+Date: Mon, 14 Dec 2026 12:35:20 +0100
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -68,260 +115,97 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
-Content-Disposition: inline
-In-Reply-To: <CAFyCYyMC-j+9CxyJ+POOC55eHsv7cB9jKogpLF5KVv6TZouFcg@mail.gmail.com>
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH v2 1/2] i2c: qcom-geni: Add shutdown callback to quiesce
+ hardware on reboot
+To: Praveen Talari <praveen.talari@oss.qualcomm.com>,
+        Mukesh Kumar Savaliya <mukesh.savaliya@oss.qualcomm.com>,
+        Viken Dadhaniya <viken.dadhaniya@oss.qualcomm.com>,
+        Andi Shyti <andi.shyti@kernel.org>
+Cc: chandana.chiluveru@oss.qualcomm.com, linux-i2c@vger.kernel.org,
+        linux-arm-msm@vger.kernel.org, linux-kernel@vger.kernel.org
+References: <20261106-add-shutdown-and-panic-notifier-for-i2c-v2-0-d3011344fee8@oss.qualcomm.com>
+ <20261106-add-shutdown-and-panic-notifier-for-i2c-v2-1-d3011344fee8@oss.qualcomm.com>
+Content-Language: en-US
+From: Konrad Dybcio <konrad.dybcio@oss.qualcomm.com>
+In-Reply-To: <20261106-add-shutdown-and-panic-notifier-for-i2c-v2-1-d3011344fee8@oss.qualcomm.com>
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 7bit
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjE0MDA0NSBTYWx0ZWRfX6Utb/ubcB6O4
+ 8dDV1O4KPn8yPDdb7lkAQmZEJGjrs3R9fhNeyjWt20H5kO8U2oG+NYsbHAvuz6nASWO/dvlOBD9
+ U6oMKTUL783h/PDvfIKwBi0DcDHqY9Q=
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjE0MDA0NSBTYWx0ZWRfX6i9+enOu4d5q
+ 3dnX8OKGdc+WBv+ib5UM4rT4vCT1aluS1rssF0KArdKe7mpJdaVNtxEyEfngyM+MeMPB8QorgaX
+ RmqukCx8LekecNFZVHjB1QW974KxcafJwZkR+N93pcSrXxiDN9SYHrS1OEgaCsRc7vAE7hpiYne
+ ax621mtGrkZIwvaqiyTuNyQoyCXUyiyFnYVM2HdBYgB4wh0H7AbSx1pd1rsMLTc17RhSe6r1lzu
+ 743dX6r8iJ5DCP5nL23CKyzc1knSh+cCuEQiUlqSEmfVMFMonUFqEIaUdowl4ObwbJt3xcLZfda
+ WF+iM4yD1Yh7eZnw3ogbf2kXjeSSKQ82kKFqbYMhJbXLt2gyqO8tOBLkNhIYxt5fEr4gjSOMXN9
+ Y/5zFvuygm4CUXKgYyBfC4bfi8LkfB/eyK/XYth704dIbxeZlaL0KCJOCYEzUTo9sAjRQltHKW5
+ BDW+mUrVj0Tvfs1ou1A==
+X-Authority-Analysis: v=2.4 cv=CI2/zhrD c=1 sm=1 tr=0 ts=6b1fd47c cx=c_pps
+ a=JbAStetqSzwMeJznSMzCyw==:117 a=PRfkaYvzSr8QmIIGAkY2Sg==:17
+ a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10 a=s4-Qcg_JpJYA:10
+ a=VkNPw1HP01LnGYTKEx00:22 a=u7WPNUs3qKkmUXheDGA7:22 a=yx91gb_oNiZeI1HMLzn7:22
+ a=KmKRiZ1fNQjtqsdnpMcA:9 a=QEXdDO2ut3YA:10 a=uxP6HrT_eTzRwkO_Te1X:22
+X-Proofpoint-ORIG-GUID: KbpweXelLaHuir83wxUA72BycKO7Mi_3
+X-Proofpoint-GUID: KbpweXelLaHuir83wxUA72BycKO7Mi_3
+X-Proofpoint-Virus-Version: vendor=baseguard
+ engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
+ definitions=2026-12-14_03,2026-12-12_02,2025-10-01_01
+X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
+ bulkscore=0 phishscore=0 spamscore=0 clxscore=1015 malwarescore=0
+ lowpriorityscore=0 impostorscore=0 priorityscore=1501 adultscore=0
+ suspectscore=0 classifier=typeunknown authscore=0 authtc= authcc=
+ route=outbound adjust=0 reason=mlx scancount=1 engine=8.22.0-2612040000
+ definitions=main-2612140045
 
-Hi John,
+On 11/6/26 3:29 PM, Praveen Talari wrote:
+> During system reboot, an active I2C transfer can leave the GENI Serial
+> Engine in an indeterminate state. On VM-based platforms, if a DMA
+> transfer is in progress when the VM is shut down, the SMMU can raise
+> context faults as the DMA engine continues to access IOVAs that have
+> already been invalidated during VM teardown.
 
-On Thu, Aug 20, 2026 at 05:09:41PM +0100, John Cox wrote:
-> >
-> > Modern ISPs are designed to handle multiple "streams" of data, not necessarily
-> > related to the same image or video stream.
-> >
-> > The hardware resources are generally time-multiplexed between different
-> > execution contexts at the hardware or firmware level and in order to operate the
-> > ISP with multiple video sources it is necessary for drivers to keep track of
-> > per-context data and resources.
-> >
-> > In V4L2 the M2M framework supports multiple contexts through multiple opens of
-> > the same video device. This doesn't however support drivers exposing multiple
-> > video devices and sub-devices. Several out-of-tree drivers implement
-> > multi-context support by registering multiple 'logical' instances of the same
-> > media graph, one for each context. This effectively multiplies the number of
-> > video device nodes and subdevice nodes. Userspace applications open one media
-> > graph instance and operate on the corresponding video devices, under the
-> > impression of dealing with a dedicated instance of the sole underlying hardware
-> > resource.
-> >
-> > This solution is however a short term hack, it doesn't scale well when the
-> > number of contexts grow. ISPs such as the Mali C55 have been designed to process
-> > 8 cameras concurrently, and other ISPs may do more.
-> >
-> > For this reason, a solution to expose and manage multiple execution contexts
-> > without duplicating the number of media, video and sub-devices registered to
-> > userspace is needed to improve support for multi-context devices in V4L2.
-> >
-> > The series enables userspace to multiplex the usage of a media device and of
-> > video devices without duplicating the number of devnodes in userspace, by
-> > introducing the following concept in the framework:
-> >
-> > - Media Device Context: a context created at media-device open time and stored
-> >   in the media-fh file handle. To a media device context is associated a list
-> >   of media entity contexts which are 'bound' to it.
-> >
-> > - Video Device Context: represents an isolated execution context of a
-> >   video device. By storing the data and the configuration of a video
-> >   device userspace is allowed to effectively multiplex the usage of a
-> >   device node.
-> >
-> > - Video Subdevice Context: represents an isolated execution context of
-> >   v4l2 subdevice. It stores that subdev state which is now available in
-> >   three locations:
-> >   - in the file handle: for TRY formats
-> >   - in the subdevice: for ACTIVE formats to support operations of subdevices
-> >     drivers that do not implement context support
-> >   - in the subdevice default context: for ACTIVE formats to support
-> >     operations of subdevice drivers that implement context support and
-> >     are operated by non-context-aware userspace
-> >   - in the subdevice file-handle context: for ACTIVE formats to support
-> >     operations of subdevices drivers that implement context support and
-> >     are  bound to a media device context
-> >
-> >   Both the Video Device Context and the V4L2 Subdevice
-> >   Context extend the Media Entity Context base type so that the MC and
-> >   V4L2 layers are kept independent one from each other.
-> >
-> > - A Video Device Context is created by a new ioctl VIDIOC_BIND_CONTEXT and is
-> >   stored in the v4l2-fh file handle.
-> >
-> > - A V4L2 Subdevice context is created by a new ioctl
-> >   VIDIOC_SUBDEV_BIND_CONTEXT and is stored in the v4l2_subdev_fh file
-> >   handle.
-> >
-> >   The VIDIOC_BIND_CONTEXT and VIDIOC_SUBDEV_BIND_CONTEXT ioctls associates a
-> >   Video/Subdevice Context to a Media Device Context. By binding a set of video
-> >   devices and subdevices to a media device context userspace can create several
-> >   isolated 'execution contexts' which can be operated independently one from
-> >   each other.
-> >
-> > - A V4L2 Video Device and V4L2 Subdevice default context is made
-> >   created to allow drivers that implement multi-context support but are
-> >   operated by userspace that is not context aware (IOW doesn't call
-> >   VIDIOC_BIND_CONTEXT).
-> >
-> > The first 20 patches implement the above described changes in the
-> > framework:
-> >
-> >   media: v4l2-subdev: Validate media links with context
-> >   media: mc-entity: Add link_validate_context
-> >   media: media-entity: Support context in pipeline_start
-> >   media: v4l2-subdev: Get state from context
-> >   media: v4l2-subdev: Add subdev state accessor helpers
-> >   media: v4l2_subdev: Introduce default context
-> >   media: Documentation: Add VIDIOC_SUBDEV_BIND_CONTEXT
-> >   media: v4l2-subdv: Introduce VIDIOC_SUBDEV_BIND_CONTEXT
-> >   media: v4l2-subdev: Introduce v4l2 subdev context
-> >   media: videobuf2-v4l2: Support vb2_queue embedded in a context
-> >   media: v4l2-dev: Add video_device_context_from_queue()
-> >   media: v4l2-dev: Add video_device_context_from_file()
-> >   media: Introduce default contexts
-> >   media: v4l2-dev: Documentation: Add VIDIOC_BIND_CONTEXT
-> >   media: v4l2-ioctl: Introduce VIDIOC_BIND_CONTEXT
-> >   media: v4l2-dev: Introduce video device context
-> >   media: media-device: Introduce media device context
-> >   media: media-entity: Introduce media_entity_context
-> >   media: mc: Maintain a list of open file handles in a media device
-> >   media: mc: Add per-file-handle data support
-> >
-> > For testing the implementation I used a Raspberry Pi5, implementing
-> > support for multiple contexts in the ISP driver. The PiSP BE driver
-> > however only implements video devices, as the single ISP subdev is not
-> > exposed to userspace and doesn't require any configuration. To test the
-> > V4L2 subdev context operations I had to first expose the ISP subdev to
-> > userspace and implement link validation and pipeline allocation for it.
-> > This is implemented in the following 6 patches NOT FOR INCLUSION in
-> > mainline but just here for reference
-> >
-> >  [DNI] media: pisp_be: Register devnode to userspace
-> >  [DNI] media: pisp_be: Implement link validation
-> >  [DNI] media: pisp_be: Implement set/get_pad_fmt
-> >  [DNI] media: pisp_be: Add support for subdev state
-> >  [DNI] media: pisp_be: Start and stop the media pipeline
-> >
-> > Finally, the last patch (again NOT FOR INCLUSION) ports the ISP driver
-> > to support multi-context operations and provides a reference for the
-> > multi-context API usage by drivers:
-> >
-> >  [DNI] media: pisp_be: Add support for multi-context
-> >
-> > The multi-context support has been tested with a version of libcamera
-> > that binds all video devices and the ISP subdevice in an execution
-> > context and allows to stream two cameras at the same time using the same
-> > media graph.
-> >
-> > In order to validate the fact that introducing context support in
-> > drivers doesn't break existing userspace which is not context-aware,
-> > capturing from a single camera with [mainline libcamera + ISP subdev
-> > configuration] has been tested as well.
-> >
-> > CI pipeline:
-> > - https://gitlab.freedesktop.org/linux-media/users/jmondi/-/pipelines/1472617
-> > - checkpatch errors are due to "DNI" prefix in last patches
-> > - static check errors seems unrelated to this set of patches but to
-> >   existing code
-> > - checkpatch error are due to the usage of "Generic" which checkpatch
-> >   doesn't like
-> >
-> > Branch for testing:
-> > - kernel patches:
-> >   https://gitlab.freedesktop.org/linux-media/users/jmondi/-/commits/multicontext/mainline/2025
-> > - libcamera multi-context:
-> >   https://git.libcamera.org/libcamera/jmondi/libcamera.git/log/?h=multicontext/rpi/mc
-> > - libcamera single context:
-> >   https://git.libcamera.org/libcamera/jmondi/libcamera.git/log/?h=multicontext/rpi/subdev-no-multi-context
-> >
-> > Signed-off-by: Jacopo Mondi <jacopo.mondi@ideasonboard.com>
-> > ---
-> > Changes in v2:
-> > - Add "media: uapi: Add 'flags' to media_device_info"
-> > - Fix robots complaints by protecting users of symbols only defined if
-> >   CONFIG_MEDIA_CONTROLLER with pre-processor guards
-> > - Link to v1: https://lore.kernel.org/r/20250717-multicontext-mainline-2025-v1-0-81ac18979c03@ideasonboard.com
-> >
-> > rfc->v1 Compared to the RFC version sent in September 2024:
-> >   - Implement support for V4L2 Subdevice context
-> >   - Implement context-aware pipeline start and link validation
-> >   - Break out from Sakari's media lifetime series the only 2 required
-> >     patches that introduce media_device_fh
-> >   - Test the BE ISP subdevice by implementing support for the ISP
-> >     subdevice in the BE driver
-> >
-> > ---
-> > Jacopo Mondi (25):
-> >       media: media-entity: Introduce media_entity_context
-> >       media: media-device: Introduce media device context
-> >       media: v4l2-dev: Introduce video device context
-> >       media: v4l2-ioctl: Introduce VIDIOC_BIND_CONTEXT
-> >       media: Documentation: Add VIDIOC_BIND_CONTEXT
-> >       media: v4l2-dev: Introduce default contexts
-> >       media: v4l2-dev: Add video_device_context_from_file()
-> >       media: v4l2-dev: Add video_device_context_from_queue()
-> >       media: videobuf2-v4l2: Support vb2_queue embedded in a context
-> >       media: v4l2-subdev: Introduce v4l2 subdev context
-> >       media: v4l2-subdev: Introduce VIDIOC_SUBDEV_BIND_CONTEXT
-> >       media: Documentation: Add VIDIOC_SUBDEV_BIND_CONTEXT
-> >       media: v4l2_subdev: Introduce default context
-> >       media: v4l2-subdev: Add subdev state accessor helpers
-> >       media: v4l2-subdev: Get state from context
-> >       media: media-entity: Support context in pipeline_start
-> >       media: mc-entity: Add link_validate_context
-> >       media: v4l2-subdev: Validate media links with context
-> >       media: uapi: Add 'flags' to media_device_info
-> >       [DNI] media: pisp_be: Start and stop the media pipeline
-> >       [DNI] media: pisp_be: Add support for subdev state
-> >       [DNI] media: pisp_be: Implement set/get_pad_fmt
-> >       [DNI] media: pisp_be: Implement link validation
-> >       [DNI] media: pisp_be: Register devnode to userspace
-> >       [DNI] media: pisp_be: Add support for multi-context
-> >
-> > Laurent Pinchart (1):
-> >       media: mc: Add per-file-handle data support
-> >
-> > Sakari Ailus (1):
-> >       media: mc: Maintain a list of open file handles in a media device
-> >
-> >  .../media/mediactl/media-ioc-device-info.rst       |   6 +-
-> >  .../userspace-api/media/mediactl/media-types.rst   |  13 +
-> >  .../userspace-api/media/v4l/user-func.rst          |   2 +
-> >  .../media/v4l/vidioc-bind-context.rst              |  80 +++
-> >  .../media/v4l/vidioc-subdev-bind-context.rst       |  81 +++
-> >  drivers/media/common/videobuf2/videobuf2-v4l2.c    | 139 ++--
-> >  drivers/media/mc/mc-device.c                       | 213 +++++-
-> >  drivers/media/mc/mc-devnode.c                      |  20 +-
-> >  drivers/media/mc/mc-entity.c                       | 220 +++++-
-> >  .../media/platform/raspberrypi/pisp_be/pisp_be.c   | 775 ++++++++++++++++-----
-> >  drivers/media/v4l2-core/v4l2-dev.c                 | 158 ++++-
-> >  drivers/media/v4l2-core/v4l2-device.c              |  11 +-
-> >  drivers/media/v4l2-core/v4l2-fh.c                  |   1 +
-> >  drivers/media/v4l2-core/v4l2-ioctl.c               |  72 ++
-> >  drivers/media/v4l2-core/v4l2-subdev.c              | 414 ++++++++++-
-> >  include/media/media-device.h                       | 230 ++++++
-> >  include/media/media-devnode.h                      |  21 +-
-> >  include/media/media-entity.h                       | 163 ++++-
-> >  include/media/media-fh.h                           |  37 +
-> >  include/media/v4l2-dev.h                           | 252 +++++++
-> >  include/media/v4l2-fh.h                            |   3 +
-> >  include/media/v4l2-ioctl.h                         |   7 +
-> >  include/media/v4l2-subdev.h                        | 293 ++++++--
-> >  include/uapi/linux/media.h                         |   6 +-
-> >  include/uapi/linux/v4l2-subdev.h                   |  11 +
-> >  include/uapi/linux/videodev2.h                     |  11 +
-> >  26 files changed, 2890 insertions(+), 349 deletions(-)
-> > ---
-> > base-commit: d968e50b5c26642754492dea23cbd3592bde62d8
-> > change-id: 20250716-multicontext-mainline-2025-3479c7c24b7a
-> >
-> > Best regards,
-> > --
-> > Jacopo Mondi <jacopo.mondi@ideasonboard.com>
->
-> Thanks for this patchset - I've been writing a driver (not ready for upstreaming
-> for several reasons), and it works well to enable processing several streams
-> at once. I would be interested in seeing it finished. I have however spotted
-> a number of issues which I will address against the relevant patches.
+[...]
 
-I've finally completed the work on the next version and I've taken all
-your suggestions in, I even stumbled on one oooops due to an issue you
-had reported, so thanks a lot for your inputs and testing!
 
-v3 will come shortly with a few additions and pi4 support along with
-pi5. I'll make sure to cc you on that.
 
-Thanks
-  j
+> +	if (!(readl_relaxed(base + SE_GENI_STATUS) & M_GENI_CMD_ACTIVE))
+> +		return;
+> +
+> +	geni_se_cancel_m_cmd(&gi2c->se);
+> +
+> +	if (!readl_poll_timeout_atomic(base + SE_GENI_M_IRQ_STATUS, val,
+> +				       val & M_CMD_CANCEL_EN, 10, 200000)) {
+> +		writel_relaxed(M_CMD_CANCEL_EN, base + SE_GENI_M_IRQ_CLEAR);
+> +		return;
+> +	}
+> +
+> +	geni_se_abort_m_cmd(&gi2c->se);
+> +
+> +	if (!readl_poll_timeout_atomic(base + SE_GENI_M_IRQ_STATUS, val,
+> +				       val & M_CMD_ABORT_EN, 10, 200000))
+> +		writel_relaxed(M_CMD_ABORT_EN, base + SE_GENI_M_IRQ_CLEAR);
+> +
+> +	if (readl_relaxed(base + SE_GENI_DMA_MODE_EN)) {
+> +		writel_relaxed(1, base + SE_DMA_TX_FSM_RST);
+> +		ret = readl_poll_timeout_atomic(base + SE_DMA_TX_IRQ_STAT, val,
+> +						val & TX_RESET_DONE, 10, 50000);
+> +		if (ret)
+> +			dev_err(gi2c->se.dev, "Timeout resetting TX DMA FSM\n");
+> +		writel_relaxed(val, base + SE_DMA_TX_IRQ_CLR);
+> +
+> +		writel_relaxed(1, base + SE_DMA_RX_FSM_RST);
+> +		ret = readl_poll_timeout_atomic(base + SE_DMA_RX_IRQ_STAT, val,
+> +						val & RX_RESET_DONE, 10, 50000);
+> +		if (ret)
+> +			dev_err(gi2c->se.dev, "Timeout resetting RX DMA FSM\n");
+> +		writel_relaxed(val, base + SE_DMA_RX_IRQ_CLR);
+> +	}
 
->
-> Regards
->
-> John Cox
+We already have some helpers like geni_i2c_rx_fsm_rst(),
+geni_i2c_tx_fsm_rst() and geni_i2c_cancel_xfer() that do this.
+Interrupts should still be on at this point so their
+completions should fire normally
+
+Konrad
