@@ -1,61 +1,101 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797288310;
-	b=YSmTs7wDuhqU0Y404lpRBf2E/cxntrQ7OXdJLQQc6kJTorSZpfffkuL35ZtTKvZmdloY
-	 fMiXwf+x0l/Pn0xuCDCUp6lGsvbSN3tIcXoCC1+NxJjMe22c4RAeSzT9zFbyE1BmcBAry
-	 IymQmXcqLxqfxcbWG+bNJP1u7s8vb252/ulw2vgQc28vsyjBftKlfe4x1JrvYw46O4m+q
-	 u+bYBCl69qkuxlFXODOpEdDlfhOZdGgTXEP3z30uQZ1TNejXa01Ndx2CNxqDW0M2utGWc
-	 fU4eyyfVJggwRyKJxwohPZItHlzzH+pv8clpEL9+7rR7SJ0vpKzrFv4T8+i/dH293aQ==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797288310;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=f5Ht1XW8bTYirImQgwVmYdb5RzlNebDlHMHBamYcK1o=;
-	b=SUDY3XMAklCVaisxqLIqrqfXehYIY7tiNGTlHcul2KedEL3OfvDr8hRMBW5udcccfUnb
-	 93qway6EN9L7LJVZM7wqRMROktM7GEQa2DQgmcsbKHOr7U2l31j+R8dDCuWPZZGfj1zD8
-	 PL7hbpvhNj/iptG2GBd42h7kxoVtc32EuhtPtgNmPZ3JAhAVG/hNelSVeri1Unh6h5Imy
-	 SxLNnqioHi0PUsTR6aNajAE4fETvIyGetWuZMmFEiiMv/NALNaKd3QAc4HRD36giLYO9w
-	 qGigWd2a0Z42AOYR75juKuCXn6xo8QOyvNLrmFOezP7ZNuRpwtZ/12u8A8kdsHlj2sw==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Gpk6UTmk;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.160.182
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1797288333;
+	b=KMbQnml9TZr4A8izMB6upqymxKtCn9AGBHGJWAsoNFveG8aS7QbOTktX/Y7gVx7b2wiN
+	 tMk3TGZ+IK5uQbtIhLIHh0/H+L84gQk6cODJGQHmYNJpQPgdXdOYwXt5e+WaLzCX4Otv2
+	 UOSqirVoZBLXxuXP4NgAjauwTZoHAXH1ETaiXTMdBXK9m1vqQsGrJf4/LL+Sa4Jp/QxFz
+	 pZleIXAEYRi4IIS/62aRUcNBgHGbrMtaU0nsQgrVgoWzqW9P1sSQvF9ALOMe1sk3V7vOG
+	 G7SPoH83i7wj9O2qody8jf2yncwu/MAuzuw3M1J1fpl1Gq6f5QRCW1YMPD1QrnCVBSA==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797288333;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
+	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
+	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
+	bh=drUT6fHnkGf67B3JpwaGk2GjngSnx/2/0bpLdvlYcA0=;
+	b=jo3cJ1kdThUihpEDOgGlxnTlFxEPQ0jG/3deAftB5GH+qGYlihBYK9cf69DpsJIGZ0dT
+	 Eyt+ZiKSymU5jFWEGwtT2wPZWGtOAyeSSF7gf7N/ZRF0GGWasxXkXkx1wDErmUVfYJ7mu
+	 NFP59nVDmOgucSJiQyY3EyxrRZuCq4sIPX1xVq1z6cSW9wvx9Elvd2IjFzAeuawF5xfCO
+	 PNm058p2JDbI7yDNJJtWwdQNg04UgXzJB9QbCCvkjekxkf0LsVP+1CKhbHZYqAnI7sRn9
+	 pjNlvFScIJR67XK6+dMzZGoHxEnrmx4K0ysR6ekF7Tol4IfuV7i/sLhicnVhO7bVdjQ==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=google.com;
+	spf=pass smtp.mailfrom=google.com;
+	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=RZ5SGRIk;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.160.182
+Received: from mail-qt1-f182.google.com (mail-qt1-f182.google.com [209.85.160.182])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 02194606A31D;
-	Mon, 14 Dec 2026 22:45:09 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DFD4F606A31D
+	for <linux-kernel@vger.kernel.org>; Mon, 14 Dec 2026 22:45:32 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org DFD4F606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=google.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Gpk6UTmk
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 96C521F00936;
-	Mon, 14 Dec 2026 22:45:05 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797288309;
-	bh=f5Ht1XW8bTYirImQgwVmYdb5RzlNebDlHMHBamYcK1o=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=Gpk6UTmkdBzr6vLOeKulls9JLiTx6W9sMcKucTYEzLBFgz1rmJyjunbyPnIr9drbv
-	 Bu4TZn/UgaHx5HjuyuTEPiG9XKiPCKVRpEzJwa8wjdlbEi0JaDY214Hjijnp5yP+zn
-	 8oIuiLv8096ZvypUd5GsagidmddXYG3YmwOXIt5q8v1/Onz9CJH1EyhvGH5OX8BVc2
-	 G+xETMG/95EgvNO+kB/4jQQuUXlWNrHd+o8GU4W+/LCoULQ/9ePxSPe+s1TYZ1cWJW
-	 s1Gk/kGHbyOdpcHs3fdzjBoPqXEQsI9G/dSr6ScekJ0fnkLlSfFE8pilGbofjwYe9Q
-	 4nQNfdcHpJSog==
-Date: Mon, 14 Dec 2026 23:45:03 +0100
-From: Christian Brauner <brauner@kernel.org>
-To: Linus Torvalds <torvalds@linux-foundation.org>
-Cc: Peter Zijlstra <peterz@infradead.org>, Jan Kara <jack@suse.cz>, 
-	linux-fsdevel@vger.kernel.org, Josef Bacik <josef@toxicpanda.com>, 
-	Chris Mason <mason@kernel.org>, linux-kernel@vger.kernel.org, Thomas Gleixner <tglx@kernel.org>, 
-	x86@kernel.org, linux-arm-kernel@lists.infradead.org, 
-	linux-riscv@lists.infradead.org, linux-mm@kvack.org, linux-rt-devel@lists.linux.dev, 
-	David Hildenbrand <david@kernel.org>, Michal Hocko <mhocko@suse.com>, 
-	Alexander Viro <viro@zeniv.linux.org.uk>, bpf@vger.kernel.org
-Subject: Re: [PATCH RFC 00/10] lockdep: don't allow page faults under marked
- locks
-Message-ID: <20261214-privat-gepard-beunruhigen-2b625f5924da@brauner>
-References: <20261214-work-lockdep-nofault-v1-0-0c9180dc78a5@kernel.org>
- <CAHk-=wiQFc7A=Eyzr0Ua82mPoDkdvh=j_PwbXp1dy+45NpUixg@mail.gmail.com>
- <20261214-relikt-mahlt-entzug-3b9aa0297eaf@brauner>
- <CAHk-=whAPMSs+1E=q4YWuek9JNNgh-ECNT3uV_dve9BuKetqaA@mail.gmail.com>
+	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=RZ5SGRIk
+Received: by mail-qt1-f182.google.com with SMTP id d75a77b69052e-55c7445cf85so97221cf.1
+        for <linux-kernel@vger.kernel.org>; Mon, 14 Dec 2026 14:45:32 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1797288332; cv=none;
+        d=google.com; s=arc-20260327;
+        b=eBaJqOtxZ6k5nY9Y5+z2/kpxaFlB2sLK8iBW0v1kUlvGTm4LcbZ7149PV6RorHO68w
+         cWoHBCpT+04wsSa9HGf6FIMhhHyDsd4H/m21j4k1nhQTYlExNAuI+UCxhc9c59Jhb9Jy
+         XTDW7PmO8AeelFpIN1nVRPKebe5CubV/A2obf5pDYMQ9OOyYszEgSojMaEfyJQjCLVY5
+         zAYqkBuzZY8G4dhZbHzwB5zJl+lBYHY3JW9emi/Y1e+pNHpRA0depjcyY0MFovP2kxdQ
+         mxY5QYlc2hdUomn+BznNK14pGLmmumaAOWXWrIReREFNqVHCnJ/pQzOjpYMj0/HmLQro
+         0Nqw==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=content-transfer-encoding:cc:to:subject:message-id:date:from
+         :in-reply-to:references:mime-version:dkim-signature;
+        bh=drUT6fHnkGf67B3JpwaGk2GjngSnx/2/0bpLdvlYcA0=;
+        fh=LGkiozhSfkAfoe4eSZbNpg+Iid2STGvUDIjI1s1s/wk=;
+        b=QtNFaTGcwpQMAuPIxErRbUmt72fSZ1gOVzQA4qEpf5v3BU4KxK0xkr2dyhFwRJiNXs
+         Xmyn6fVQto1BZYKi/EPJcC2/qwzo3CFHjlrOYzt9UapobYOwu80X+JCvFop6pT3RKrpj
+         MjS1ydKgCwSFnXOKhnyNndshKV9ToPhe1hWTtNpsxu/FL5ThZUfLsXYhs5T5ytqPZYmX
+         MR25Y9q9UCbOw6c2nVriIacALg+zLQO1LA5StQOaSpHD5M1arV4q4tw85SiSjhpxHEgK
+         JDv0+ofuhKJkNWxrqH4gONEZT83qsB97Fv2hm9hJstv9M1ycUfke5xSyDYJGvtNOf4R7
+         hang==;
+        darn=vger.kernel.org
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=google.com; s=20260707; t=1797288332; x=1797893132; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=drUT6fHnkGf67B3JpwaGk2GjngSnx/2/0bpLdvlYcA0=;
+        b=RZ5SGRIkpYhbll7ywPP0UgTDOvAJuU7W4WtsjGN9nWfqDfOSPQgJR45dc9ggIEWDrB
+         b3TvwrjKApPPIIfV2XIKbm4vFu793tljv/X3XCahTDWCS5HGBN+9tXk6L1L03jY0dB3a
+         I7AzG1dPhKbW3XmYLEo0oDfMhlFdYWtYgYBIGsv/RC942CfBsPyM26XtkXFo2XuMQ1qF
+         zNJNeMejvLFBBTnvulrJ53OwUQ7OpNBMmUc7Aov6TSQeG6ObZKORulqkubqftq+GQgQz
+         QY12/IIrOeVbP5s3uqDp8iKoFt0n8Ycs5MEKWcCx56XBOsUYdXE879v8GceHoKdWi3Be
+         TfDw==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797288332; x=1797893132;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=drUT6fHnkGf67B3JpwaGk2GjngSnx/2/0bpLdvlYcA0=;
+        b=IQpmY7gVm+FuitaXDozTc3Q8BRJIR9KDa+jPnp9SFXlQwOHIgApNmJVOLpQcqcWPAM
+         1E5H4auEYFLWzLM7jPvIxqeXPHSxtgSqmxB0HguwaepLkb5v20DIu3QCGNMGtOeJb6QF
+         pqu4BUpBpVobUQFwNUnBnJCIgVzPc5iYURmCD6DzjfO+RdbyTHrxx4T25A9O41pXCmq0
+         TDnVSgMnYYSS2t7w8jlUliPMr15DvHGqMeegbzEBBfQRb1g+C5YZLIpdFjdsOk8znA9K
+         D3CblDE6XoPBSoVB3mCtwfPisYlscr6dtZwFk2rOnonNfWav7A7+0lwm+Fu7VvL29YBB
+         1s/Q==
+X-Forwarded-Encrypted: i=1; AL+hErGrQQX5FUD6bYnXwzuoITETSpDMUPFMfT4pwux/lYbC0fR4U4EwxiN32h6OCRkIYyOnH+s/UF9x5KKPako=@vger.kernel.org
+X-Gm-Message-State: APuU4Z8eyOmmNm9/Hq+O+4fAGSlM72YybkTbu0YtU0F6bIYUHhufrZYA
+	i1eq/LEX6IYcCQhGf/6eRbcEZqhWOq2/E436PPuEf9B41bt7LBoOLyRvF1iKGVGonzf1eZxQfO9
+	tPVm0R06WJxfYmOVjpnLgaDmRqJ/Rkb1JJrbJ+O1zaOFHIqOToOoCUqbM
+X-Gm-Gg: AZFdTZfwtPlYRQ4aZsNFiOV9+9EJG9mUg2l7VV00c2Yvz2Vs9UpvNiWYdqi0ORVbbLb
+	o6zRDsqQXea7dCVyOD2MldPGeRWstYh9HMa9QDxF6OJHgp50FYlL42xejLHkhIWOiMruI6JMlPW
+	GNMIMJ1uds5YFmh/XKo9ur1pHxlPnaYwAwsV4kDQGRe7LgvVgjeMMSHUztLMle1VylRMr3x8jEF
+	JTNmc7C8PpPcJekSdGE6Y3nYFHQkPGkPXZPELJjijAw4WCIlpkhKTAE4EKFKRJDbNKxMwUL70uD
+	gZ/IXQ8ToTDJtd32I5f3N7ET24+3DenGNM/w6rBs2G71rTs/eHYv44MbJdvEAlrNQv8d+SvsAPz
+	JJ1iixtHtxfi7dp2yE46+yV8md0KTdwKF8YU6yv0iffM/YMGiEI3DJtXlRRh1nZitZb2pYlNsCN
+	K3In+EgEzsK091sQ==
+X-Received: by 2002:a05:622a:244b:b0:55e:ddf1:a6c0 with SMTP id
+ d75a77b69052e-5602f41eb53mr3417931cf.30.1797288331247; Mon, 14 Dec 2026
+ 14:45:31 -0800 (PST)
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -65,33 +105,67 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
-Content-Disposition: inline
-In-Reply-To: <CAHk-=whAPMSs+1E=q4YWuek9JNNgh-ECNT3uV_dve9BuKetqaA@mail.gmail.com>
+References: <20261204061123.2477233-1-irogers@google.com>
+In-Reply-To: <20261204061123.2477233-1-irogers@google.com>
+From: Ian Rogers <irogers@google.com>
+Date: Mon, 14 Dec 2026 14:45:20 -0800
+X-Gm-Features: Aa3M54qkaYAGgTXcer0zFGMhAi8H1nmIYmVjqsPxM7EI2_BE_kcmxtX2mHJIw-0
+Message-ID: <CAP-5=fUdzQn1bkaM=Tn02A829F+Xu6WETT4pPhG7fVv-4FzHsA@mail.gmail.com>
+Subject: Re: [PATCH v3] libperf evlist: Update group leader and nr_members in perf_evlist__remove()
+To: Peter Zijlstra <peterz@infradead.org>, Ingo Molnar <mingo@redhat.com>, 
+	Arnaldo Carvalho de Melo <acme@kernel.org>, Namhyung Kim <namhyung@kernel.org>
+Cc: Jiri Olsa <jolsa@kernel.org>, Adrian Hunter <adrian.hunter@intel.com>, 
+	James Clark <james.clark@linaro.org>, linux-perf-users@vger.kernel.org, 
+	linux-kernel@vger.kernel.org
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
 
-On Mon, Dec 14, 2026 at 02:26:43PM -0800, Linus Torvalds wrote:
-> On Mon, 14 Dec 2026 at 12:53, Christian Brauner <brauner@kernel.org> wrote:
-> >
-> > It would be great if we could get this. But I have zero idea how likely
-> > it is that this gets done in a workable state in a reasonable amount of
-> > time and I'm swamped enough as it is.
-> 
-> I've wanted a "specialized cscope for the kernel that knows to follow
-> indirect branches" anyway.
-> 
-> Something that is more of a text grepping tool than a compiler, so
-> that it generates call chain graphs that are independent of
-> architecture and config options.
-> 
-> I asked claude to prototype something, with your "user copies under
-> namespace_sem" as a first hacky trial.
-> 
-> I'm expressly limiting it to our normal "operation structures" kind of
-> model for indirect branches: not trying to do anything truly generic,
-> but something that recognizes our common "VFS function pointer" kind
-> of patterns.
-> 
-> No guarantees. But I feel this is the perfect kind of thing for our
-> automated overlords to help with before they kill us all.
+On Thu, Dec 3, 2026 at 10:11=E2=80=AFPM Ian Rogers <irogers@google.com> wro=
+te:
+>
+> perf_evlist__remove() deletes the evsel from evlist->entries via
+> list_del_init() without updating group leadership or member counts:
+>
+> 1. If the removed evsel is a group leader, remaining members in the
+>    evlist keep a dangling leader pointer to the detached evsel whose
+>    list_head now points to itself. Subsequent group walks such as
+>    for_each_group_evsel() in evsel__group_desc() then spin in an
+>    infinite loop.
+>
+>    This can be triggered directly on hybrid x86 systems (for example,
+>    with cpu_core on CPUs 0-15 and cpu_atom on CPUs 16-27):
+>
+>      $ perf stat -C 0 -e '{cycles,duration_time}' -- true
+>
+>    The parser regroups this into '{cpu_atom/cycles/,duration_time},
+>    cpu_core/cycles/', __perf_evlist__propagate_maps() removes
+>    cpu_atom/cycles/ because its CPU intersection with -C 0 is empty,
+>    leaving duration_time->core.leader pointing to the removed
+>    cpu_atom/cycles/, and evlist__check_cpu_maps() hangs forever in
+>    evsel__group_desc().
+>
+> 2. If the removed evsel is a non-leader group member, its leader's
+>    nr_members is never decremented, leaving stale group sizes.
+>
+> Update perf_evlist__remove() to dissolve the group (making each
+> remaining member its own leader with nr_members =3D 0) when removing a
+> group leader, decrement leader->nr_members when removing a non-leader
+> member, and reset the removed evsel's leader and nr_members. Dissolving
+> rather than promoting a remaining member avoids promoting a
+> non-perf_event_open PMU event (such as duration_time or user_time in
+> '{cycles,duration_time,task-clock}') to be the leader of kernel or
+> software events, and avoids losing leader-only metadata such as
+> group_name.
+>
+> Add unit tests in tools/lib/perf/tests/test-evlist.c covering direct
+> removal and empty-CPU map propagation removal for both group leaders and
+> group members.
+>
+> Fixes: f7e36d02d771 ("libperf: evlist: Fix --cpu argument on hybrid platf=
+orm")
+> Signed-off-by: Ian Rogers <irogers@google.com>
 
-Great, if you're doing this I'm all here for it.
+Ping.
+
+Thanks,
+Ian
