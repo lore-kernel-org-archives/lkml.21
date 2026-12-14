@@ -1,79 +1,56 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797236598;
-	b=LphisgYawOsSY8Wh1Sos7cJjDd4SHfZrlF65S3JoEus6ZVFIgOozkWxh4Ry5/Zchd/BW
-	 WtCtGUFBOaN0h/asHfh3QVyyr3FebGiVHjl5uOQoZ1pp80eEl0axgkPi3V/E3BfwBpLST
-	 iibKIyMFSUkHKFEZtbNsq1SK5+X55E2QtE0jCHT9wlcc+GubHopfU0mzArUlMjQh7w5K9
-	 6FLM7K3wo4Y6b04806cBEloCjjqMHpkU3uuuBau2wmb+Ga+eMhTbZ1bC63z4zoupatWkh
-	 aIih0Buk1arROjdeqS74slgVghijnIMd/9M6JrTc6KSF/7DTYfredWlzWXSccFxCivg==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797236598;
-	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
-	 Content-Type:Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=crZkHcAVrOKlF054DQ2RMXDtvPfOwJ87/69dvX4F2Qw=;
-	b=yezkN88TNAw7t51al+k2I/aV0mXRTQXEEeEAQ85gOWyAQpFYWPdupS4js7Psz9Zfb8x3
-	 zXpB9y5oTwtDj3GYN0QeE5pAaHB3z1wUptNhiPCbHH1OCd2+TzHaomQRWCWXOpFs6OEHZ
-	 NU1YXa2WjAv83oL12zMlZ/F8l3Sbkm1ofikGfnLdneKe3Mc+HopT6XTBQAuyWWrd/2W5U
-	 wCgnS4QCivNv25fHQ8jOM93r46etkAWeX9nZnk9B8lSvr7JrwRhiSwuViMtuDA0z9MA2F
-	 UZtshyoO3ZbG5cN5qFm6ZdEwsI5pq7XZCfyPqnbYZcbDrfZvAv00Y8SseOxekkI1SYg==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=HbYvN+Tn;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1797236603;
+	b=qB1clMVpBtwxXZCMld0IbhDKwrgRS+ySjmZbSkRayZxY2ct63YMIcXxQHQ7l2jOKLUB0
+	 h7qGlyfOqrULhzkiul/uox6ui7K8/99xxldtMoZJ0mkdeLYwtt+UX/1vQqBy2Y3gbe7kh
+	 xI+Kw09BnKVoaGqsBpGDjKSkfPhBkr0AYTDPyVibfDv6x76rcFumn47vOGWRbzEFEkaKg
+	 OMYoBQyv2DZ9Z5+2S6XM4yxIXenGItji/Wt2uOqiykXJfYhcBrLJgSunpm2IhGYM3n4nI
+	 NtPTenoCodVEFqD77CUMRoNmDSMInB/IBFEXw+59FUgBOo8iBgrlPl3t2DujLwS1svQ==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797236603;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
+	 MIME-Version:Date;
+	bh=dYzZBVLl/WPhP7lMGC4UT8UHV46N5DRkgB+fk4P82Fg=;
+	b=WMWFKM+BVrC5G6IYYiTg05MxYjrhv+Fb9eznZk45Z6qLxbOtuCyCP5aqSL58vFF3mrwG
+	 HTPNmmVQ0+KlFg03ZLn0Qsx4wjwwYBnYMMc/G9naxR/aWBzDEcQqxqpNb06Np8OE+yQJp
+	 84El6hogb9IyvBJspOBR/6tOOxWZWquienHyoM3Ec8/1HUPFebOm68CbhjXHXC0nhx1YI
+	 uPNSVv/N+nQTn5tdS/QyGzs6jPggBKkVgVB3zh99QoSufrBfjUKYWjFoCBZRhooZRIbMl
+	 ZeJ0A/DAVRofUnXL4EktPslen7YXFE4hLWNaRegPa4y/p8IUBwC5FSZvxSF0sWwxjug==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=abXcoB0c;
+	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EF009606A32C
-	for <linux-kernel@vger.kernel.org>; Mon, 14 Dec 2026 08:23:17 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 81253606A32C;
+	Mon, 14 Dec 2026 08:23:23 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=HbYvN+Tn
-Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
-ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1797236597;
-	b=QookNKHKOKMngik4LmtHzhKczxKmROpTCk9NwVP5pYQFpN7HbRDQhiWrX6dPkfwi+Q4N
-	 suLVmK1rNPF0X6SYsacCJQAqicjejFF9yvtHI97q/vtA6tIZrOM/kX7gvEwwruoHy7las
-	 MPUPy2lM634e2819OTGx27lqfFpEjwdcVE2srEyn16unLF7IbvHUjdixeDOI+vKN7E2LF
-	 czMYQBCtzxmp5dCXQaQ6FbjhuzsMyRe926zc2aec5AYwJKzBOpMba9gSf+UMTkeB2BJxS
-	 mC0zD254uKuTeHU3fNisq9YIWRMvNoLmQJmCMZZPgtRxfzCnIoNAMNhBJSpyvlOYxyg==
-ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1797236597;
-	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
-	 Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=crZkHcAVrOKlF054DQ2RMXDtvPfOwJ87/69dvX4F2Qw=;
-	b=Ke8pCbUets4OKAeHPDnlhS4vH4KUYDlSFQn5ncFTad/6QBwzxwPBJvZQbex/X96Kmz+j
-	 IaYbGfvpDn4GK7J9THpyPqzw2691i/2QCkx/kaNIbFp34xiQlHsIx4x9HMd7c8RCvgzaq
-	 si5bHyDZsdynjYpGmrzaKvUCnPPrgNymKMXM8OeHKHtek+ysTwtPP3AuX0MuCrdYKI6ww
-	 s4lCY7vEA5lo0t9Pdk3y/J7OhK7ffgsrJ0WiB6hmgk6EQtGZC7qsIJOf6yPDrvWSWCKma
-	 jqZOj5VwJeCIwE+0eDPfFVa0BxKKARYyMLfW2868Uhx9dw/DKMaQYjwuKwcoqEnDI3w==
-ARC-Authentication-Results: i=1; smtp.kernel.org; 
-	arc=none smtp.remote-ip=100.80.115.77
-Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
-	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id 1036A1F01565;
-	Mon, 14 Dec 2026 08:23:17 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=abXcoB0c
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 02C6E1F01563;
+	Mon, 14 Dec 2026 08:23:22 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797236597;
-	bh=crZkHcAVrOKlF054DQ2RMXDtvPfOwJ87/69dvX4F2Qw=;
-	h=From:Date:Subject:To:Cc:Reply-To;
-	b=HbYvN+TnJJRXQEIDZj+MNatzLmZbwb1WsgxuoIBPHcVbtgdUA1UjbASOfU7RlUoLK
-	 pCkAq84eHD3NW5KYS8IwOLaqKoa2WjrAoyo9fTzfGzRpFNiAnrErXIsSAFSC9eNdIp
-	 Op0vTrvvI/f501dm3kOJS/JuGBFNChBkcoaVMk+wTvfCKhJwZvU2elkDdsW6v9wIKE
-	 vaqynlPn4eLY6qufjPoVqIMjWZjrhSjbn1jgnnxRGPcpZnCJ56jILYxSQvkqAi5BCw
-	 UEvXNB3sDYN6+7Yh5pkj0ovwOQXfNXyxtVjlJSdMEV/YbS/GIDS5E5mYSUbW7B3nfJ
-	 W3tfZsgRkFdXA==
-Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id 60A1253A97;
-	Mon, 14 Dec 2026 08:23:16 +0000 (UTC)
-From: Yong Zhang via B4 Relay <devnull+zy349931.163.com@kernel.org>
-Date: Mon, 14 Dec 2026 16:23:14 +0800
-Subject: [PATCH v12] ASoC: qcom: q6apm: keep the SPF readiness wait but do
- not log it
+	s=k20260515; t=1797236603;
+	bh=dYzZBVLl/WPhP7lMGC4UT8UHV46N5DRkgB+fk4P82Fg=;
+	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+	b=abXcoB0cpIiqetQzS3uyVn37pPFAg2IqIuW9BuVeToM5V69tr4O8TjRxEXMCnleqB
+	 cwwOB9x7fDkcRxa9Y48CveOdS7/CE0j7RpGT2dZDG17NW3jy6fAO9iXiAGPRgk+6Db
+	 gvo/L3qgVjhaVpv61pNYmWkoJSr97ilhlTFrM4GoEajMzCvPZvOodT//1qk67CGZlV
+	 K0B9kYEeJ3GcwU2Nt8xlgy8ncmTBt1mCXl/pDn1V910H3a6otBMeNUpI0PORYnKnvC
+	 BKhTSwPqkCpYsd3wzlI5T7EA+Nxdi4fnogVUsMhqO+HcMaNFKdpC+wFKB0UGu0tpmS
+	 KmIxOBMS5gW/g==
+Message-ID: <sashiko-outbox-268092@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH] KVM: x86/xen: Fix IRQs left disabled in runstate update
+ on PREEMPT_RT
+Reply-To: sashiko-reviews@lists.linux.dev
+To: "Deepanshu Kartikey" <kartikey406@gmail.com>
+Cc: kvm@vger.kernel.org, linux-rt-devel@lists.linux.dev, linux-kernel@vger.kernel.org
+In-Reply-To: <20261214081221.34097-1-kartikey406@gmail.com>
+References: <20261214081221.34097-1-kartikey406@gmail.com>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -83,249 +60,97 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261214-q6apm-silent-v12-1-47fb34dd7192@163.com>
-X-B4-Tracking: v=1; b=H4sIAAAAAAAA/33RS2rEMAyA4asEr6Ni2ZYdZ9V7lC78UDqGTjJNh
- tAy5O4lsykJ1FvB9wukh1h4LryIvnmImdeylGkUfYOqbUS6hPGDoWTRN0JJZVGhgS8bbldYyie
- PdwjZRCIKmghF24jbzEP5fvbe3ttGXMpyn+afZ37V+/Sf0KoBIXKXKYUYo+1e0eqXNF3FnllNj
- RpASGRsUNpLafyRUo0SIKgUcpQ2Eyd9pK5GHSCQ5OyTY+f8aWtXox0g5IFz56x2bMyR+hr1gIC
- IwWebwkAnirJmUQICu84r5bKLeLoxYhXj/iCbNFmjg2b8w9u2/QJg/Jc8SAIAAA==
-X-Change-ID: 20261214-q6apm-silent-ad4b555a3551
-To: srini@kernel.org, andersson@kernel.org, broonie@kernel.org
-Cc: linux-kernel@vger.kernel.org, Yong Zhang <zy349931@163.com>
-X-Mailer: b4 0.14.3
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1797236595; l=9087;
- i=zy349931@163.com; s=20261214; h=from:subject:message-id;
- bh=+RsEHPHQxdgHuQfflR4X7UmFWsbIrSBCWiu2ptzrvT8=;
- b=d8rPmIH/YCrSM5iKYi89vvQPjl2ZaLbo+ZNKDyskq1ay+pyD7xtt2jD0j29UaJOzeazE69khh
- x60cM86+dLgBrYznTt2ARShRVBahAqUnk00PO1MkwHVqRZOm+P/8P/9
-X-Developer-Key: i=zy349931@163.com; a=ed25519;
- pk=hK76ZUNMQCDoS1asHLzFDYD4z4nK3TOXKcb30dSPTVI=
-X-Endpoint-Received: by B4 Relay for zy349931@163.com/20261214 with
- auth_id=1867
-X-Original-From: Yong Zhang <zy349931@163.com>
-Reply-To: zy349931@163.com
-Content-Transfer-Encoding: 7bit
+Date: Mon, 14 Dec 2026 08:23:22 +0000
 
-From: Yong Zhang <zy349931@163.com>
+Thank you for your contribution! Sashiko AI review found 1 potential
+issue to consider:
+- [High] KVM: x86/xen: kvm_xen_gpc_read_unlock() unlocks RT rwlock with
+  IRQs disabled
+--
 
-apm_probe() sends APM_CMD_GET_SPF_STATE and ignores the result.  That
-query is not dead code: it waits for the DSP's SPF service before the
-component and its DAIs are registered.  Boards that do not use q6prm,
-such as lemans-evk and monaco-evk, have no other readiness gate, and
-registering the DAIs early makes q6apm_dai_memory_map() fail with
--ETIMEDOUT or -EINVAL, which snd_soc_bind_card() does not retry.
+commit b69fd24564b597670d9ebb0d90e3175f31e93d88
+Author: Deepanshu Kartikey <kartikey406@gmail.com>
 
-While the DSP is still booting, the wait can time out, and the timeout is
-logged as an error on every such boot.  Keep the wait, but log the
-timeout of this boot-time query at debug level.  q6apm_is_adsp_ready()
-is also a boot-time deferral in its only in-tree caller, so the helper
-always logs it at debug level; it now returns the command status, and
-q6apm_is_adsp_ready() returns false on a failed query instead of
-coercing an error or a stale state.
+KVM: x86/xen: Fix IRQs left disabled in runstate update on PREEMPT_RT
 
-The reply to the probe-time query used to be dropped because the APR bus
-installed the service callback only after the probe returned.  That is
-fixed by "soc: qcom: apr: let drivers install their callback when
-ready"; with it, the query returns as soon as SPF answers and only the
-slow-boot case remains.
+This commit adds kvm_xen_gpc_read_unlock() to pair local_irq_save() and
+read_trylock() with read_unlock() and local_irq_restore() on the atomic path
+of kvm_xen_update_runstate_guest(), while keeping read_unlock_irqrestore()
+on the non-atomic path.
 
-Fixes: 5477518b8a0e ("ASoC: qdsp6: audioreach: add q6apm support")
-Signed-off-by: Yong Zhang <zy349931@163.com>
----
-The probe-time query is not dead code: boards that do not use q6prm
-rely on it as the SPF readiness wait before the DAIs are registered.  Its
-reply is delivered once the APR bus installs the service callback during
-probe, which is the companion change "soc: qcom: apr: let drivers install
-their callback when ready".  Without that change the query times out, so
-the timeout of this boot-time query is logged at debug level, and
-q6apm_is_adsp_ready() (also a boot-time deferral) is quiet as well.
+> diff --git a/arch/x86/kvm/xen.c b/arch/x86/kvm/xen.c
+> index d113bd0f1c3d2..92203c62fc58b 100644
+> --- a/arch/x86/kvm/xen.c
+> +++ b/arch/x86/kvm/xen.c
 
-The earlier polling variant was dropped: it stalls the boot when the
-callback is not installed and can exit before SPF is ready.
+[ ... ]
 
-This is the final revision unless a new code-level issue is found.
----
-Changes in v12:
-- EDITME: describe what is new in this series revision.
-- EDITME: use bulletpoints and terse descriptions.
-- Link to v11: https://lore.kernel.org/r/20261214-q6apm-silent-v11-1-b6c35643a3e1@163.com
+> @@ -317,6 +316,22 @@ static void kvm_xen_stop_timer(struct kvm_vcpu *vcpu)
+>  	atomic_set(&vcpu->arch.xen.timer_pending, 0);
+>  }
+> =20
+> +static void kvm_xen_gpc_read_unlock(struct gfn_to_pfn_cache *gpc,
+> +				    unsigned long flags, bool atomic)
+> +{
+> +	/*
+> +	 * The atomic path took the lock with a manual local_irq_save() +
+> +	 * read_trylock(), so it must be released the same way. On PREEMPT_RT
+> +	 * read_unlock_irqrestore() ignores @flags and would leave IRQs off.
+> +	 */
+> +	if (atomic) {
+> +		read_unlock(&gpc->lock);
+> +		local_irq_restore(flags);
+> +	} else {
+> +		read_unlock_irqrestore(&gpc->lock, flags);
+> +	}
+> +}
+> +
+>  static void kvm_xen_update_runstate_guest(struct kvm_vcpu *v, bool atomi=
+c)
+>  {
+>  	struct kvm_vcpu_xen *vx =3D &v->arch.xen;
 
-Changes in v11:
-- EDITME: describe what is new in this series revision.
-- EDITME: use bulletpoints and terse descriptions.
-- Link to v10: https://lore.kernel.org/r/20261214-q6apm-silent-v10-1-e789227d7b18@163.com
+[Severity: High]
+Is it safe to call read_unlock(&gpc->lock) with hard IRQs disabled and
+rq->__lock held on CONFIG_PREEMPT_RT?
 
-Changes in v10:
-- EDITME: describe what is new in this series revision.
-- EDITME: use bulletpoints and terse descriptions.
-- Link to v9: https://lore.kernel.org/r/20261214-q6apm-silent-v9-1-111a9d6caf54@163.com
+On CONFIG_PREEMPT_RT, rwlock_t is backed by rt_mutex.  When a concurrent
+writer such as gfn_to_pfn_cache_invalidate_start() blocks in
+write_lock_irq(&gpc->lock), read_unlock() enters the contended slow path:
 
-Changes in v9:
-- EDITME: describe what is new in this series revision.
-- EDITME: use bulletpoints and terse descriptions.
-- Link to v8: https://lore.kernel.org/r/20261214-q6apm-silent-v8-1-dfed87637e44@163.com
+kernel/locking/rwbase_rt.c:__rwbase_read_unlock() {
+    ...
+	raw_spin_lock_irq(&rtm->wait_lock);
+	owner =3D rt_mutex_owner(rtm);
+	if (owner)
+		rt_mutex_wake_q_add_task(&wqh, owner, state);
 
-Changes in v8:
-- EDITME: describe what is new in this series revision.
-- EDITME: use bulletpoints and terse descriptions.
-- Link to v7: https://lore.kernel.org/r/20261214-q6apm-silent-v7-1-50ed9c7e7799@163.com
+	/* Pairs with the preempt_enable in rt_mutex_wake_up_q() */
+	preempt_disable();
+	raw_spin_unlock_irq(&rtm->wait_lock);
+	rt_mutex_wake_up_q(&wqh);
+    ...
+}
 
-Changes in v6:
-- EDITME: describe what is new in this series revision.
-- EDITME: use bulletpoints and terse descriptions.
-- Link to v5: https://lore.kernel.org/r/20261214-q6apm-silent-v5-1-2cadb06d5ec3@163.com
+raw_spin_unlock_irq() unconditionally re-enables hard IRQs before
+local_irq_restore(flags) runs, and rt_mutex_wake_up_q() wakes the waiting
+writer via try_to_wake_up().
 
-Changes in v5:
-- EDITME: describe what is new in this series revision.
-- EDITME: use bulletpoints and terse descriptions.
-- Link to v4: https://lore.kernel.org/r/20261214-q6apm-silent-v4-1-c546a2390049@163.com
+When kvm_xen_update_runstate_guest(v, true) runs from prepare_task_switch()
+-> kvm_sched_out() -> kvm_arch_vcpu_put() -> kvm_xen_runstate_set_preempted=
+()
+with rq->__lock held, re-enabling IRQs breaks rq->__lock IRQ-safety and
+try_to_wake_up() causes an ABBA or self-deadlock on rq->__lock.
 
-Changes in v4:
-- EDITME: describe what is new in this series revision.
-- EDITME: use bulletpoints and terse descriptions.
-- Link to v3: https://lore.kernel.org/r/20261214-q6apm-silent-v3-1-be8d5cabbb68@163.com
----
- sound/soc/qcom/qdsp6/audioreach.c | 23 ++++++++++++++++++-----
- sound/soc/qcom/qdsp6/audioreach.h |  6 ++++++
- sound/soc/qcom/qdsp6/q6apm.c      | 35 +++++++++++++++++++++++++----------
- 3 files changed, 49 insertions(+), 15 deletions(-)
+The split-page read_unlock(&gpc2->lock) calls in
+kvm_xen_update_runstate_guest() hit the same slow path while IRQs are
+disabled by local_irq_save(flags).
 
-diff --git a/sound/soc/qcom/qdsp6/audioreach.c b/sound/soc/qcom/qdsp6/audioreach.c
-index b682a6a7e..078adef7f 100644
---- a/sound/soc/qcom/qdsp6/audioreach.c
-+++ b/sound/soc/qcom/qdsp6/audioreach.c
-@@ -590,10 +590,12 @@ void *audioreach_alloc_graph_pkt(struct q6apm *apm,
- }
- EXPORT_SYMBOL_GPL(audioreach_alloc_graph_pkt);
- 
--int audioreach_send_cmd_sync(struct device *dev, gpr_device_t *gdev,
--			     struct gpr_ibasic_rsp_result_t *result, struct mutex *cmd_lock,
--			     gpr_port_t *port, wait_queue_head_t *cmd_wait,
--			     struct gpr_pkt *pkt, uint32_t rsp_opcode)
-+int audioreach_send_cmd_sync_common(struct device *dev, gpr_device_t *gdev,
-+					   struct gpr_ibasic_rsp_result_t *result,
-+					   struct mutex *cmd_lock, gpr_port_t *port,
-+					   wait_queue_head_t *cmd_wait,
-+					   struct gpr_pkt *pkt, uint32_t rsp_opcode,
-+					   bool silent_timeout)
- {
- 
- 	struct gpr_hdr *hdr = &pkt->hdr;
-@@ -620,7 +622,10 @@ int audioreach_send_cmd_sync(struct device *dev, gpr_device_t *gdev,
- 		rc = wait_event_timeout(*cmd_wait, (result->opcode == hdr->opcode), 5 * HZ);
- 
- 	if (!rc) {
--		dev_err(dev, "CMD timeout for [%x] opcode\n", hdr->opcode);
-+		if (silent_timeout)
-+			dev_dbg(dev, "CMD timeout for [%x] opcode\n", hdr->opcode);
-+		else
-+			dev_err(dev, "CMD timeout for [%x] opcode\n", hdr->opcode);
- 		rc = -ETIMEDOUT;
- 	} else if (result->status > 0) {
- 		dev_err(dev, "DSP returned error[%x] %x\n", hdr->opcode, result->status);
-@@ -634,6 +639,14 @@ int audioreach_send_cmd_sync(struct device *dev, gpr_device_t *gdev,
- 	mutex_unlock(cmd_lock);
- 	return rc;
- }
-+int audioreach_send_cmd_sync(struct device *dev, gpr_device_t *gdev,
-+			     struct gpr_ibasic_rsp_result_t *result, struct mutex *cmd_lock,
-+			     gpr_port_t *port, wait_queue_head_t *cmd_wait,
-+			     struct gpr_pkt *pkt, uint32_t rsp_opcode)
-+{
-+	return audioreach_send_cmd_sync_common(dev, gdev, result, cmd_lock, port,
-+					       cmd_wait, pkt, rsp_opcode, false);
-+}
- EXPORT_SYMBOL_GPL(audioreach_send_cmd_sync);
- 
- int audioreach_graph_send_cmd_sync(struct q6apm_graph *graph, struct gpr_pkt *pkt,
-diff --git a/sound/soc/qcom/qdsp6/audioreach.h b/sound/soc/qcom/qdsp6/audioreach.h
-index 587f14ce7..fac562f43 100644
---- a/sound/soc/qcom/qdsp6/audioreach.h
-+++ b/sound/soc/qcom/qdsp6/audioreach.h
-@@ -1030,6 +1030,12 @@ int audioreach_send_cmd_sync(struct device *dev, gpr_device_t *gdev,
- 			     struct mutex *cmd_lock, gpr_port_t *port,
- 			     wait_queue_head_t *cmd_wait,
- 			     struct gpr_pkt *pkt, uint32_t rsp_opcode);
-+int audioreach_send_cmd_sync_common(struct device *dev, gpr_device_t *gdev,
-+				    struct gpr_ibasic_rsp_result_t *result,
-+				    struct mutex *cmd_lock, gpr_port_t *port,
-+				    wait_queue_head_t *cmd_wait,
-+				    struct gpr_pkt *pkt, uint32_t rsp_opcode,
-+				    bool silent_timeout);
- int audioreach_graph_send_cmd_sync(struct q6apm_graph *graph,
- 				   struct gpr_pkt *pkt,
- 				   uint32_t rsp_opcode);
-diff --git a/sound/soc/qcom/qdsp6/q6apm.c b/sound/soc/qcom/qdsp6/q6apm.c
-index 4cb597d73..ad548fb35 100644
---- a/sound/soc/qcom/qdsp6/q6apm.c
-+++ b/sound/soc/qcom/qdsp6/q6apm.c
-@@ -29,15 +29,22 @@ struct apm_graph_mgmt_cmd {
- 
- static struct q6apm *g_apm;
- 
--int q6apm_send_cmd_sync(struct q6apm *apm, struct gpr_pkt *pkt,
--			uint32_t rsp_opcode)
-+static int q6apm_send_cmd_sync_common(struct q6apm *apm, struct gpr_pkt *pkt,
-+				      uint32_t rsp_opcode, bool may_timeout)
- {
- 	gpr_device_t *gdev = apm->gdev;
- 
- 	pkt->hdr.dest_domain = audioreach_gpr_dest_domain(gdev);
- 
--	return audioreach_send_cmd_sync(&gdev->dev, gdev, &apm->result, &apm->lock,
--					NULL, &apm->wait, pkt, rsp_opcode);
-+	return audioreach_send_cmd_sync_common(&gdev->dev, gdev, &apm->result,
-+					      &apm->lock, NULL, &apm->wait, pkt,
-+					      rsp_opcode, may_timeout);
-+}
-+
-+int q6apm_send_cmd_sync(struct q6apm *apm, struct gpr_pkt *pkt,
-+			uint32_t rsp_opcode)
-+{
-+	return q6apm_send_cmd_sync_common(apm, pkt, rsp_opcode, false);
- }
- 
- static struct audioreach_graph *q6apm_get_audioreach_graph(struct q6apm *apm, uint32_t graph_id)
-@@ -149,17 +156,25 @@ static int q6apm_get_apm_state(struct q6apm *apm)
- 	if (IS_ERR(pkt))
- 		return PTR_ERR(pkt);
- 
--	q6apm_send_cmd_sync(apm, pkt, APM_CMD_RSP_GET_SPF_STATE);
--
--	return apm->state;
-+	/*
-+	 * This query also serves as a DSP readiness check, and the DSP may
-+	 * still be booting when it is sent; a timeout here is expected.
-+	 */
-+	return q6apm_send_cmd_sync_common(apm, pkt, APM_CMD_RSP_GET_SPF_STATE,
-+					  true);
- }
- 
- bool q6apm_is_adsp_ready(void)
- {
--	if (g_apm)
--		return q6apm_get_apm_state(g_apm);
-+	struct q6apm *apm = g_apm;
-+
-+	if (!apm)
-+		return false;
-+
-+	if (q6apm_get_apm_state(apm))
-+		return false;
- 
--	return false;
-+	return apm->state > 0;
- }
- EXPORT_SYMBOL_GPL(q6apm_is_adsp_ready);
- 
+Avoiding manual local_irq_save() around rwlock_t and not taking a sleeping
+rwlock_t under rq->__lock on CONFIG_PREEMPT_RT would fix the underlying
+lock-nesting problem rather than only restoring flags on the uncontended
+path.
 
----
-base-commit: 09a36f3815fa2b8b490d085bd52abe1817fe9b25
-change-id: 20261214-q6apm-silent-ad4b555a3551
-
-Best regards,
--- 
-Yong Zhang <zy349931@163.com>
-
-
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261214081221.3409=
+7-1-kartikey406@gmail.com?part=3D1
