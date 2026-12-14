@@ -1,54 +1,56 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
 	t=1797239287;
-	b=0ytmoy2rJneHs7ITWNN5G6V2rqmASd9rDMM/b7evW/OIJbxS+BIBNY6JqetTfKG/OjJg
-	 vykL5kMTvopMK5qAPSavjsEirImgX1Lh95z/mpjOoKhmmaCqlXvCMwygbcTHuX1Aw06Ol
-	 WgHOMI5nt+m1GDJgdv6Gc0Kb7EOMNkT2yKJykscKWWsIQI8Tuu4zC0vAgAdmCqufSzK39
-	 jzkrpHLHx1alhhJl4+KDC6P1Y/XMngjB1kRgIGnMU4qFtxf5CMwShSGRVcKyDGHBid3rN
-	 aWZHz5aDHRUtK/YKbXa2hxeClWla9ndoSRzJZ83jDWwgp4GQnpWNz566KVXjqx0+KFg==
+	b=qFLVxzpi9Q7gSG0ylhJZLyvemroPxZDQsL2ProUbrpXd+81E9yjHQronlhIY4gLtlEEZ
+	 yzay9WEgeNkVT1VqKZ059BRtjWP3XhEOny+nO1rWqrnw90INCfqO+kfYbzK5/UTwBeOMC
+	 dJ8CZ19D1JQKZQrVo6r346e4IoXzsN2oCNbVImdGyM8zQfEOvclzeD94HqqHOmhkGsrom
+	 CbuN8WQzKEJV2R1md/BcRb0GxQSnMJ3jMFqK3nBnWXqpmuYka26cA9P14JHpF2T8lIiA3
+	 fqkXaqfDO8YZqEmwxuGgbNEdTQo5V1NPhKhIO9MS89reMaasI5DA2dXoSIGqzNW/zCg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
 	a=rsa-sha256; c=relaxed/relaxed; t=1797239287;
 	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
 	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=yUr0BUQGx3QmtGXdrj5LnVg8xWub2bQnC4HFXhUvN2g=;
-	b=IRe0Dibkll13W/ppxRGdCjQCjmIK58VlqX35eiCcxuES4R4jMZxvuslheCh+wG7Oa9yg
-	 WGDcfWRErwH/CWPWP2nerVeqFeZb4Blv7HzhsChO2JAXi+S7D8z7QUFhg3xFlZURPcB0n
-	 I9/ZE0M5jSxiillkh0VlSP/RCq1yVKgK5ZsQxR4oTtwPbykab+4MV2V1SnRczqg8MM4cD
-	 BY61aYvPcCVIbcwUsR1XHU9gEsAdIPJT7fwklRoSaS1Qc8EV+H693qEcQoC5tKRg4esUB
-	 WpR5lWNO5yyq0zr39uTGabuOide6Jg71XYgezbthMv4TJWaX3xT/hvZR/t+9+2hpKpQ==
+	bh=xSZ4jzS1av0AmjVswYtAJsR0RndB2oMDV12aqydsOOQ=;
+	b=y0jw6PrkuXKGjYathpTgVkafX+u5F8/yAWrPyzMlswDc0RLcRYVh30e2zLAoTlvX1TPk
+	 twSNEMNSB4qK5e+ZlGPSbO3CdiL8ELqAR6bPoQ2iGo5AO9aEzCYJZ65D33vuh3GI+lUjM
+	 JusBdB/RxFOsmpcxs6CUhTNmOYXmQ3E0P6rSaOa6tpb6NFYQEwkdoc3DgjZsTg263kKRV
+	 14qXuSUzJl8CDJHvMqfpj1rwN+UTh+BUqtKo5NEYSnPfmIWtI2lwEUyLP3rquyPyE9uoO
+	 n3D9TCWiwseBY4KQjlCpaGJmJjFse+GweoLF1B4sJRX/pOqlRUTIor2PQxNrQL/baVQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=FpY7TTJq;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=KSFf1052;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1591F60753D8;
-	Mon, 14 Dec 2026 09:08:07 +0000 (UTC)
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=FpY7TTJq
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 49F5B1F02809;
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2959060753E2;
 	Mon, 14 Dec 2026 09:08:06 +0000 (UTC)
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=KSFf1052
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 1FBCA1F01D7A;
+	Mon, 14 Dec 2026 09:08:05 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797239287;
-	bh=yUr0BUQGx3QmtGXdrj5LnVg8xWub2bQnC4HFXhUvN2g=;
+	s=k20260515; t=1797239286;
+	bh=xSZ4jzS1av0AmjVswYtAJsR0RndB2oMDV12aqydsOOQ=;
 	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=FpY7TTJqQdZ8AQLD0GnL99xC4YVSdI7WprPGTl1WcIamnE4XrDpIYQiOLXCZgXhW0
-	 syCNEVuce3DWrzOsOsPfa4N/ZZcdrKM6RfVJPkij3kRzFERdLfGAY2uXL5eEfzJEiK
-	 BDs88sKU18qJ9K+SammMcLQ+JEhKrBfE28HogDD8j7xgInfGGfAupr6n/Vi/4x21gR
-	 Zrp4CAHUPXtCSiTrxeVGiRznikjL6r0Iqtqt3+f/9xLtWc1f+44kCLHO6IuDYVZgZt
-	 0HdE8ByOC79D+RwD9EQiuKMibRHgJAHmkFIIdsaf7uKUaUQxyrh4NVVBVgWgWZ+aQL
-	 odhbNm/J+/ouQ==
+	b=KSFf1052WCHI4N2ma9EONeFYRaJnGArGlmdo+ecbl5TFoO5/R8vU6g6DBm0j0h60S
+	 /zEWVCftnof3y8EP1MkihCYOTWOAPB5aVa2mALZf1kK900bddbphmSbDmM/pGb8t9z
+	 DCYvKv4AzkZp2hRwqdCEBXmacJYWToYwRonLR3z679giOqSGZh9FzZtfeH+u6uNOVn
+	 N1xryluR/Ysm2LpWUvMFALYpEMuiuK/znWEUAmDfvsbbHTs0el3KBgvKs3KmtYODIu
+	 8rxTzscHHK1hvN+DJeBwcU78oRPVJC7IPnMHBpehW2+UX/2m+9tmkxkcDDAHiRRtpl
+	 RV1sbKMkCLoQw==
 Date: Mon, 14 Dec 2026 10:08:04 +0100
 From: Krzysztof Kozlowski <krzk@kernel.org>
 To: Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>
-Cc: Mauro Carvalho Chehab <mchehab@kernel.org>, 
-	linux-kernel@vger.kernel.org, linux-media@vger.kernel.org, Hans Verkuil <hverkuil@kernel.org>, 
-	Laurent Pinchart <laurent.pinchart@ideasonboard.com>, "Lad, Prabhakar" <prabhakar.csengg@gmail.com>
-Subject: Re: [PATCH] media: vpif_display: free channel objects after the IRQ
- is freed
-Message-ID: <20261214-greedy-busy-echidna-a3beeb@quoll>
-References: <20261210080045.4187745-1-yuanfuxie@stu.pku.edu.cn>
+Cc: linux-mediatek@lists.infradead.org, dmaengine@vger.kernel.org, 
+	linux-kernel@vger.kernel.org, 
+	AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>, Sean Wang <sean.wang@mediatek.com>, 
+	Matthias Brugger <matthias.bgg@gmail.com>, Vinod Koul <vkoul@kernel.org>, stable@vger.kernel.org, 
+	linux-arm-kernel@lists.infradead.org, Frank Li <Frank.Li@kernel.org>
+Subject: Re: [PATCH] dmaengine: mtk-cqdma: initialize channels before
+ enabling interrupts
+Message-ID: <20261214-whimsical-super-chimera-cfdfde@quoll>
+References: <20261211132608.1373145-1-yuanfuxie@stu.pku.edu.cn>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -60,90 +62,48 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset=utf-8
 Content-Disposition: inline
-In-Reply-To: <20261210080045.4187745-1-yuanfuxie@stu.pku.edu.cn>
+In-Reply-To: <20261211132608.1373145-1-yuanfuxie@stu.pku.edu.cn>
 
 
-On Thu, 10 Dec 2026 16:00:43 +0800, Yuanfu Xie wrote:
-> vpif_probe() registers vpif_channel_isr() with devm_request_irq(),
-> passing &vpif_obj.dev[res_idx]->channel_id as the dev_id cookie.
-> That pointer points into a struct channel_obj allocated with
-> kzalloc_obj() by initialize_vpif() and freed by free_vpif_objs(),
-> which kfree()s every vpif_obj.dev[i].
+On Fri, 11 Dec 2026 21:26:07 +0800, Yuanfu Xie wrote:
+> mtk_cqdma_probe() requests the IRQ of each PC inside the channel
+> allocation loop. When the first devm_request_irq() returns, the
+> remaining PCs have not been allocated yet and the tasklets are only
+> set up at the end of the probe. If the interrupt fires in that
+> window, mtk_cqdma_irq() dereferences a NULL cqdma->pc[i], or
+> schedules a tasklet whose function pointer is still NULL.
 > 
-> vpif_remove() calls free_vpif_objs() before returning, and the probe
-> error path does the same at the vpif_free label.  The devm-allocated
-> IRQ action is only released afterwards, when the driver core runs
-> devres_release_all() -> free_irq().  With CONFIG_DEBUG_SHIRQ enabled,
-> free_irq() invokes the handler once with the dev_id cookie, so
-> vpif_channel_isr() reads *(int *)dev_id from memory that
-> free_vpif_objs() has already freed.  Every driver unbind takes this
-> path; with KASAN it reports a slab-use-after-free:
+> Allocate all the PCs and initialize their tasklets first, then request
+> the interrupts in a second loop.
 > 
->   BUG: KASAN: slab-use-after-free in vpif_channel_isr [vpif_display]
->   Read of size 4 at addr ffff8880090206b8 by task rmmod/86
->   Call Trace:
->     vpif_channel_isr [vpif_display]
->     free_irq
->     release_nodes
->     devres_release_all
->     device_unbind_cleanup
->     device_release_driver_internal
->     driver_detach
->     bus_remove_driver
->   Freed by task 86:
->     kfree
->     vpif_remove [vpif_display]
+> The crash seen when the interrupt arrives during the window:
 > 
-> Fix this by allocating the channel objects with
-> devm_kzalloc_obj() in initialize_vpif() instead of kzalloc_obj(),
-> so they are released from the same devres list as the IRQ, and by
-> dropping free_vpif_objs() and the vpif_free label.  Device-managed
-> resources are released in reverse order of registration, so
-> free_irq() -- including its DEBUG_SHIRQ synthetic callback -- now
-> runs before the channel objects are freed.  The success path is
-> unchanged.
+>  BUG: KASAN: null-ptr-deref in range [0x60-0x67]
+>  Call Trace:
+>   <IRQ>
+>   __kasan_check_byte+0x14/0x50
+>   lock_acquire+0x106/0x2f0
+>   _raw_spin_lock+0x31/0x40
+>   mtk_cqdma_irq+0xb0/0x1d0 [mtk_cqdma]
+>   __handle_irq_event_percpu+0x115/0x430
+>   handle_irq_event+0x59/0xc0
+>   handle_simple_irq+0xdf/0x100
 > 
-> Fixes: 9c63e01e2b67 ("[media] media: davinci: vpif_display: Convert to devm_* api")
+> Fixes: b1f01e48df5a ("dmaengine: mediatek: Add MediaTek Command-Queue DMA controller for MT6765 SoC")
+> Cc: stable@vger.kernel.org
 > Signed-off-by: Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>
 > ---
-> Tested on Linux 7.4-rc6 (292ac9b693fa) in QEMU on a debug kernel
-> config with CONFIG_KASAN, CONFIG_DEBUG_SHIRQ=y, CONFIG_PROVE_LOCKING,
-> CONFIG_DEBUG_OBJECTS_TIMERS and CONFIG_DEBUG_OBJECTS_WORK enabled.
-> vpif.ko and vpif_display.ko were built unmodified out of tree against
-> that tree; a stub module registers a vpif_display platform device with
-> platform_data (subdev_count=0) and an IRQ resource so that probe
-> succeeds, and another stub module plus a reserved memory page
-> (memmap=4K$0x10000000) provides the vpif.ko register window.  The
-> free_irq() DEBUG_SHIRQ synthetic callback is synchronous in the rmmod
-> thread.  Before the patch, rmmod hit the KASAN slab-use-after-free
-> below in 3 out of 3 runs.  With the patched module and an identical
-> test setup, probe and rmmod complete and no KASAN or other warning
-> appears in 1 out of 1 runs.
-> scripts/checkpatch.pl --strict reports no errors or warnings for this
-> patch, and the patched module builds and loads.
+>  drivers/dma/mediatek/mtk-cqdma.c | 8 ++++----
+>  1 file changed, 4 insertions(+), 4 deletions(-)
 > 
-> A reproducer is available privately on request.
-> 
-> [    6.677860] BUG: KASAN: slab-use-after-free in vpif_channel_isr+0x1e/0x330 [vpif_display]
-> [    6.677866] Read of size 4 at addr ffff8880090206b8 by task rmmod/86
-> 	...
-> [    6.677877] Call Trace:
-> [    6.677916]  vpif_channel_isr+0x1e/0x330 [vpif_display]
-> [    6.677920]  free_irq+0x350/0x4c0
-> [    6.677926]  release_nodes+0x5a/0x90
-> [    6.677930]  devres_release_all+0xec/0x140
-> [    6.677942]  device_unbind_cleanup+0x4d/0x120
-> [    6.677945]  device_release_driver_internal+0x25a/0x2f0
-> [    6.677949]  driver_detach+0x80/0xf0
-> [    6.677953]  bus_remove_driver+0xa8/0x110
-> [    6.677956]  __do_sys_delete_module+0x25e/0x3b0
-> 	...
-> [    6.678075] Freed by task 86:
-> [    6.678084]  kfree+0x324/0x510
-> [    6.678086]  vpif_remove+0x45/0x60 [vpif_display]
-> ---
->  .../media/platform/ti/davinci/vpif_display.c  | 34 ++++---------------
->  1 file changed, 7 insertions(+), 27 deletions(-)
+> Tested on a v7.3 kernel (x86_64, KASAN + LOCKDEP) with the unmodified
+> driver bound to a stub platform device (hand-built OF node, virtual
+> IRQs, memmap register page). Injecting the interrupt right after the
+> first devm_request_irq() dereferences a NULL cqdma->pc[i] in
+> mtk_cqdma_irq() (3/3 runs); with this change applied the same
+> injection produces no warning and the driver registers. Both the
+> unmodified and the patched module build with W=1 without new warnings;
+> checkpatch --strict is clean.
 > 
 
 You sent multiple independent patches, to multiple independent
