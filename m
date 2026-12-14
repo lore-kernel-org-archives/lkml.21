@@ -1,54 +1,58 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.160.72
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=113.46.200.222
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797235036;
-	b=gNvBj0AY9T1eUd9EVTJtsuEJXDbsCx0LQYsFj/F9sDgrsnh1P4ePA09W05ZAlCH/bcpi
-	 7WNHTf5XmDEuRm5nUmv0oj4t/T0v/w8kTW/YPJKvnDRXZ6thvKyJW5Sb+XAHsG0bkNnmw
-	 UPvoGWc4ntveguXz4gIQkEpRxq5YvxI8whbwbnNcuR1rPRh4GzhdO2ARyERUuGVjNF7rJ
-	 WLZVVU7Sp6kkjQ9mVhRAxUiM5nhKRATW9rZkpQYH1uUe0SDHe/cQjD1rZ8ZUDShktnE99
-	 nnkJ4Mj6f3R6m9MovuM3adRyl/gM893BYUr45yomiZALoeapfV8Okc6qAhvjJOWR20g==
+	t=1797235108;
+	b=JsWRXRRCA88NG5ggT80bWkdH37ANKPBrGhrQN6gzrK/3KjkOJ9WOO/nhZH/Zr9lMsMV1
+	 kizRgvSxWLcj25MuPXXFHG2rgMrF2v+5bTH1TpKndEMfYYxGVED2E11q0XuEEi0uqRqR6
+	 BlHBxHsGjjRqe+izSeOjH+4+U1UWkmZ3X40PzYYMISVdVjlaTYB7UZj6yVHnPRYJqTLIM
+	 peU3MUyqvjPqj8oeLrj7uQLbRN5ge8R2mzz/T9Al+2kaeM15lqZBG1QXHK7aM9c+dhN0D
+	 k6nWM8xC4CoiyB9I9tvCf6S65j/EHTYomYqPb8w23U015a/sA3gyzMPtXlP1SuB7ayg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797235036;
-	h=DMARC-Filter:Received:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
-	 X-Gm-Message-State:MIME-Version:X-Received:Date:In-Reply-To:
-	 X-Google-Appengine-App-Id:X-Google-Appengine-App-Id-Alias:Message-ID:
-	 Subject:From:To:Cc:Content-Type;
-	bh=KNdNLRmg0Y4AOh0M8Tk0ZPif/PZm5+0XsiGaOQojIps=;
-	b=e7UH96uOl0xoOqOPi7L9dFzk4LKDydr5DhwGBcsgStUHf63KuYKRmBWByA15+CA3O5RD
-	 hBtcVyXnr1PjW2JliZNQn4yEKWkbnOCs/2sdeXPyEW4/dApIGZBQl6/hFrH7yAqrkC2i5
-	 NiK6g6uZRMDTTtvIxXhlby46DZXkCXyhkNq7acqGJtiJCGuqbaGxC7X5IeJKVvb7BgdoU
-	 7/D8LoRpPkrGuZbQKbPsiAxiHMQcBvoWjgU5K6nQ7x6MHGHWTJ4VdHAjq12WPHSbH/XwB
-	 NvtZYpmwd5MEIB4ikZFdhs8EZhVMh6qRrSnElzBwdgw1Zgnpw9Cr1I5SI5gNBNAFjyw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797235108;
+	h=DMARC-Filter:dkim-signature:Received:Received:Received:Message-ID:
+	 Date:MIME-Version:User-Agent:Subject:To:References:From:In-Reply-To:
+	 Content-Type:Content-Transfer-Encoding:X-Originating-IP:
+	 X-ClientProxiedBy;
+	bh=+UDmAN3ScUom9UT78wdzc8yq5WCBPa2CnImIEtL302g=;
+	b=qLiyje9C9uTYpL0WiGFkK7MIVX4oaUt/h3Q8EYM1tSgcMF7KCaOIjTNX8dGsVGGv2xE0
+	 u68F3KPUjM0jF+GWDX6xxTqhJUjQqVFK+6mPJNaks28vD1BMxGBj9W7awl5qGCF0CJ74R
+	 YrKF855ujHqPo2HSPlLZww363XFV9uThj14vWiTQuoyi4k1SOS1XfDbFCS4rwifxX3xoz
+	 YZlj0BENxtzelyjiXC0WnvJjX4mEZu7F02wOwA/Q6+azhHLloPg0DOA6dZTdAl/WyTMB7
+	 Bvw4KU4zLf0dufpvYP8RTAjN4hDP6ba97BHuYiRpwTJIab8CzUBpiOyteTrITHy90+A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=fail header.from=syzkaller.appspotmail.com;
-	spf=pass smtp.mailfrom=M3KW2WVRGUFZ5GODRSRYTGD7.apphosting.bounces.google.com;
-	arc=none smtp.remote-ip=209.85.160.72
-Received: from mail-oa1-f72.google.com (mail-oa1-f72.google.com [209.85.160.72])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	dmarc=pass header.from=huawei.com;
+	spf=pass smtp.mailfrom=huawei.com;
+	dkim=pass header.d=huawei.com header.i=@huawei.com header.a=rsa-sha256 header.s=dkim header.b=bXPGFLSD;
+	arc=none smtp.remote-ip=113.46.200.222
+Received: from canpmsgout07.his.huawei.com (canpmsgout07.his.huawei.com [113.46.200.222])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8CDDE606A31D
-	for <linux-kernel@vger.kernel.org>; Mon, 14 Dec 2026 07:57:15 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8CDDE606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=fail (p=none dis=none) header.from=syzkaller.appspotmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=M3KW2WVRGUFZ5GODRSRYTGD7.apphosting.bounces.google.com
-Received: by mail-oa1-f72.google.com with SMTP id 586e51a60fabf-4943ed99826so2621921fac.3
-        for <linux-kernel@vger.kernel.org>; Sun, 13 Dec 2026 23:57:15 -0800 (PST)
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797235034; x=1797839834;
-        h=content-type:cc:to:from:subject:message-id:in-reply-to:date
-         :mime-version:x-gm-message-state:from:to:cc:subject:date:message-id
-         :reply-to:content-type;
-        bh=KNdNLRmg0Y4AOh0M8Tk0ZPif/PZm5+0XsiGaOQojIps=;
-        b=2o6WFItU+8y125AzE3k+gKOsmqGyehn8jjep4mGVmR1OSjUKqQ9QApMtZ4+l9ZTrge
-         j8vQaHFnezLcU9g5zi39pp7h8ioWX6BfZWWk7gAs/NHQukMr7rCUxMWqVifIq3dKMEQ0
-         3SXAQ58z1Q3eso3xDL3Bi+bFpDICfyQNmZQLYER+JiC4C9QznvJHa3AW84q4b0ypcZYW
-         nZEfxA6lMcou0m2f0JLEbmJkqzRMxAWffgPnund+C4DGV5cdJTeLl/uXajBAi0ywXzL6
-         Fp0PIC5e5VO4TRLmneOwEt5mZCLLtI2bJHvR4e7fnX+PESE0qdbk5ed2WKFAwsTnUFQb
-         oKlQ==
-X-Forwarded-Encrypted: i=1; AL+hErEWhE+tX4FczEHr4n2oOWPGwAnEko07Jw1IJdEr8URsgaYLimxd+mMOEqTNEoLCg0Jv3mAd9lg+NTJf5oA=@vger.kernel.org
-X-Gm-Message-State: APuU4Z8mh8sAdSoey+7+WLHYVM+lEWvJZYTCaFlTwgTpw/Qdo1ve965r
-	tOaFEgm0ZLdgpp8sQfet2og/AJ+r9/4B/h5VZ6OmlrGErznBL0v5x/cQEFkA7kyzp8dptgusWXU
-	y0XXAhn9lxNPo/iDAM2Ba9Ps6Lo/SAEg8xn8du36ZjBbPYDqHvALsI+zQoNg=
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BB1DE606A31D;
+	Mon, 14 Dec 2026 07:58:25 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org BB1DE606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=huawei.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=huawei.com
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (1024-bit key) header.d=huawei.com header.i=@huawei.com header.a=rsa-sha256 header.s=dkim header.b=bXPGFLSD
+dkim-signature: v=1; a=rsa-sha256; d=huawei.com; s=dkim;
+	c=relaxed/relaxed; q=dns/txt;
+	h=From;
+	bh=+UDmAN3ScUom9UT78wdzc8yq5WCBPa2CnImIEtL302g=;
+	b=bXPGFLSDvEXeQ4kQV9e7z9uC0l40zrncMeOtu53/zZGYekRSLhMdg/0iigjApROA70E5tN1zv
+	8Pt3TRfFCVKhgr1n9qQwbk/HcQRnadVnjV+QwDLooSWl4oDXXTYNtUpDGqTXsLqDuefOk4/p395
+	VdWfZmNEBxpiX2JGittv2sM=
+Received: from mail.maildlp.com (unknown [172.19.163.200])
+	by canpmsgout07.his.huawei.com (SkyGuard) with ESMTPS id 4jnsvY5KwyzLlTP;
+	Mon, 14 Dec 2026 15:56:41 +0800 (CST)
+Received: from kwepemk200008.china.huawei.com (unknown [7.202.194.74])
+	by mail.maildlp.com (Postfix) with ESMTPS id 4B51040563;
+	Mon, 14 Dec 2026 15:58:19 +0800 (CST)
+Received: from [10.67.110.68] (10.67.110.68) by kwepemk200008.china.huawei.com
+ (7.202.194.74) with Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.2.2562.56; Mon, 14 Dec
+ 2026 15:58:16 +0800
+Message-ID: <c66454ea-9572-4dcd-8394-9750f1c6fcc2@huawei.com>
+Date: Mon, 14 Dec 2026 15:58:16 +0800
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -58,124 +62,229 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-X-Received: by 2002:a05:6820:f025:b0:715:2787:e1e3 with SMTP id
- 006d021491bc7-71c62362894mr5137893eaf.14.1797235034579; Sun, 13 Dec 2026
- 23:57:14 -0800 (PST)
-Date: Sun, 13 Dec 2026 23:57:14 -0800
-In-Reply-To: <20261214075651.33862-1-kartikey406@gmail.com>
-X-Google-Appengine-App-Id: s~syzkaller
-X-Google-Appengine-App-Id-Alias: syzkaller
-Message-ID: <6b1fa15a.c93f39fe.28201d.005d.GAE@google.com>
-Subject: Re: [PATCH] KVM: x86/xen: Fix IRQs left disabled in runstate update
- on PREEMPT_RT
-From: syzbot <syzbot+9163f51a35c2f0823135@syzkaller.appspotmail.com>
-To: kartikey406@gmail.com
-Cc: kartikey406@gmail.com, linux-kernel@vger.kernel.org, 
-	syzkaller-bugs@googlegroups.com
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH v9 03/11] arm64: kexec_file: Load the other segments with
+ common helpers
+To: <catalin.marinas@arm.com>, <will@kernel.org>, <mark.rutland@arm.com>,
+	<chenhuacai@kernel.org>, <kernel@xen0n.name>, <maddy@linux.ibm.com>,
+	<mpe@ellerman.id.au>, <npiggin@gmail.com>, <chleroy@kernel.org>,
+	<ritesh.list@gmail.com>, <sshegde@linux.ibm.com>, <pjw@kernel.org>,
+	<palmer@dabbelt.com>, <aou@eecs.berkeley.edu>, <alex@ghiti.fr>,
+	<tglx@kernel.org>, <mingo@redhat.com>, <bp@alien8.de>,
+	<dave.hansen@linux.intel.com>, <hpa@zytor.com>, <robh@kernel.org>,
+	<saravanak@kernel.org>, <akpm@linux-foundation.org>, <baoquan.he@linux.dev>,
+	<rppt@kernel.org>, <pasha.tatashin@soleen.com>, <pratyush@kernel.org>,
+	<ben@cressey.dev>, <leitao@debian.org>, <mpilaniy@redhat.com>,
+	<yeoreum.yun@arm.com>, <coiby.xu@gmail.com>, <Yeking@Red54.com>,
+	<prudo@redhat.com>, <bradley.morgan@linux.dev>, <sourabhjain@linux.ibm.com>,
+	<blum@kernel.org>, <hbathini@linux.ibm.com>, <qirui.001@bytedance.com>,
+	<hui.wang@canonical.com>, <sohammetha01@gmail.com>, <guoren@kernel.org>,
+	<gaohan@iscas.ac.cn>, <ionut.nechita@windriver.com>,
+	<vishal.l.verma@intel.com>, <seanjc@google.com>, <ardb@kernel.org>,
+	<arnd@arndb.de>, <tzimmermann@suse.de>, <kas@kernel.org>,
+	<rick.p.edgecombe@intel.com>, <mhklinux@outlook.com>, <piliu@redhat.com>,
+	<shradhagupta@linux.microsoft.com>, <thuth@redhat.com>,
+	<ebiggers@kernel.org>, <me@linux.beauty>, <mclapinski@google.com>,
+	<graf@amazon.com>, <tangyouling@kylinos.cn>, <x86@kernel.org>,
+	<linux-arm-kernel@lists.infradead.org>, <loongarch@lists.linux.dev>,
+	<linuxppc-dev@lists.ozlabs.org>, <linux-riscv@lists.infradead.org>,
+	<linux-kernel@vger.kernel.org>, <devicetree@vger.kernel.org>,
+	<kexec@lists.infradead.org>
+References: <20261127100925.3019877-1-ruanjinjie@huawei.com>
+ <20261127100925.3019877-4-ruanjinjie@huawei.com>
+From: Jinjie Ruan <ruanjinjie@huawei.com>
+In-Reply-To: <20261127100925.3019877-4-ruanjinjie@huawei.com>
 Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: 8bit
+X-ClientProxiedBy: kwepems100002.china.huawei.com (7.221.188.206) To
+ kwepemk200008.china.huawei.com (7.202.194.74)
 
-> #syz test: git://git.kernel.org/pub/scm/linux/kernel/git/torvalds/linux.git master
+Hi Catalin, Breno,
 
-Patch testing via #syz test is temporarily disabled.
-See https://github.com/google/syzkaller/issues/8122 for details.
+Do you agree with this refactoring direction? As Mike pointed out, your
+acked-by and reviewed-by are very much needed.
 
->
->
-> kvm_xen_update_runstate_guest() takes the GPC locks with a manual
-> local_irq_save() + read_trylock() when called from an atomic context,
-> but releases them with read_unlock_irqrestore().
->
-> On PREEMPT_RT, rwlock_t is a sleeping lock and the _irqsave/_irqrestore
-> variants do not touch the IRQ state, so read_unlock_irqrestore() ignores
-> @flags. IRQs disabled by local_irq_save() are then never re-enabled and
-> the syscall returns to userspace with IRQs off:
->
->   WARNING: syscall 16 left IRQs disabled
->
-> Add kvm_xen_gpc_read_unlock(), which releases the lock with
-> read_unlock() + local_irq_restore() on the atomic path, matching how it
-> was acquired, and keeps read_unlock_irqrestore() on the non-atomic path.
-> Use it on all exits that previously called read_unlock_irqrestore().
->
-> Reported-by: syzbot+9163f51a35c2f0823135@syzkaller.appspotmail.com
-> Closes: https://syzkaller.appspot.com/bug?extid=9163f51a35c2f0823135
-> Signed-off-by: Deepanshu Kartikey <kartikey406@gmail.com>
+Thanks,
+Jinjie
+
+在 2026/11/27 18:09, Jinjie Ruan 写道:
+> Use the common segment helpers to load the elf core header, the initrd
+> and the DTB instead of open coding them.  The initrd and the command line
+> come from the image.
+> 
+> Cc: Catalin Marinas <catalin.marinas@arm.com>
+> Cc: Will Deacon <will@kernel.org>
+> Cc: Andrew Morton <akpm@linux-foundation.org>
+> Cc: Baoquan He <baoquan.he@linux.dev>
+> Cc: Mike Rapoport <rppt@kernel.org>
+> Signed-off-by: Jinjie Ruan <ruanjinjie@huawei.com>
 > ---
->  arch/x86/kvm/xen.c | 26 ++++++++++++++++++++------
->  1 file changed, 20 insertions(+), 6 deletions(-)
->
-> diff --git a/arch/x86/kvm/xen.c b/arch/x86/kvm/xen.c
-> index 0e8ca3e4681c..22e2a6c1090e 100644
-> --- a/arch/x86/kvm/xen.c
-> +++ b/arch/x86/kvm/xen.c
-> @@ -49,7 +49,6 @@ static int kvm_xen_shared_info_init(struct kvm *kvm)
->  	read_lock_irq(&gpc->lock);
->  	while (!kvm_gpc_check(gpc, PAGE_SIZE)) {
->  		read_unlock_irq(&gpc->lock);
-> -
->  		ret = kvm_gpc_refresh(gpc, PAGE_SIZE);
->  		if (ret)
->  			goto out;
-> @@ -317,6 +316,22 @@ static void kvm_xen_stop_timer(struct kvm_vcpu *vcpu)
->  	atomic_set(&vcpu->arch.xen.timer_pending, 0);
->  }
+>  arch/arm64/include/asm/kexec.h         |  4 +-
+>  arch/arm64/kernel/kexec_image.c        |  3 +-
+>  arch/arm64/kernel/machine_kexec_file.c | 81 ++++++--------------------
+>  3 files changed, 20 insertions(+), 68 deletions(-)
+> 
+> diff --git a/arch/arm64/include/asm/kexec.h b/arch/arm64/include/asm/kexec.h
+> index 0be042ec22c1..f844fb5fe3ef 100644
+> --- a/arch/arm64/include/asm/kexec.h
+> +++ b/arch/arm64/include/asm/kexec.h
+> @@ -127,9 +127,7 @@ int arch_kimage_file_post_load_cleanup(struct kimage *image);
+>  #define arch_kimage_file_post_load_cleanup arch_kimage_file_post_load_cleanup
 >  
-> +static void kvm_xen_gpc_read_unlock(struct gfn_to_pfn_cache *gpc,
-> +				    unsigned long flags, bool atomic)
-> +{
-> +	/*
-> +	 * The atomic path took the lock with a manual local_irq_save() +
-> +	 * read_trylock(), so it must be released the same way. On PREEMPT_RT
-> +	 * read_unlock_irqrestore() ignores @flags and would leave IRQs off.
-> +	 */
-> +	if (atomic) {
-> +		read_unlock(&gpc->lock);
-> +		local_irq_restore(flags);
-> +	} else {
-> +		read_unlock_irqrestore(&gpc->lock, flags);
-> +	}
-> +}
-> +
->  static void kvm_xen_update_runstate_guest(struct kvm_vcpu *v, bool atomic)
+>  extern int load_other_segments(struct kimage *image,
+> -		unsigned long kernel_load_addr, unsigned long kernel_size,
+> -		char *initrd, unsigned long initrd_len,
+> -		char *cmdline);
+> +		unsigned long kernel_load_addr, unsigned long kernel_size);
+>  #endif
+>  
+>  #endif /* __ASSEMBLER__ */
+> diff --git a/arch/arm64/kernel/kexec_image.c b/arch/arm64/kernel/kexec_image.c
+> index f4ad22447259..a2a7c283b331 100644
+> --- a/arch/arm64/kernel/kexec_image.c
+> +++ b/arch/arm64/kernel/kexec_image.c
+> @@ -104,8 +104,7 @@ static void *image_load(struct kimage *image,
+>  		/* Try to load additional data */
+>  		kernel_segment = &image->segment[kernel_segment_number];
+>  		ret = load_other_segments(image, kernel_segment->mem,
+> -					  kernel_segment->memsz, initrd,
+> -					  initrd_len, cmdline);
+> +					  kernel_segment->memsz);
+>  		if (!ret)
+>  			break;
+>  
+> diff --git a/arch/arm64/kernel/machine_kexec_file.c b/arch/arm64/kernel/machine_kexec_file.c
+> index 097ee397e949..dff2cd613f87 100644
+> --- a/arch/arm64/kernel/machine_kexec_file.c
+> +++ b/arch/arm64/kernel/machine_kexec_file.c
+> @@ -68,54 +68,33 @@ int arch_crash_populate_cmem(struct crash_mem *cmem)
+>   * valid locations, this function will undo changes to the image and return non
+>   * zero.
+>   */
+> -int load_other_segments(struct kimage *image,
+> -			unsigned long kernel_load_addr,
+> -			unsigned long kernel_size,
+> -			char *initrd, unsigned long initrd_len,
+> -			char *cmdline)
+> +int load_other_segments(struct kimage *image, unsigned long kernel_load_addr,
+> +			unsigned long kernel_size)
 >  {
->  	struct kvm_vcpu_xen *vx = &v->arch.xen;
-> @@ -429,8 +444,7 @@ static void kvm_xen_update_runstate_guest(struct kvm_vcpu *v, bool atomic)
->  		read_lock_irqsave(&gpc1->lock, flags);
->  	}
->  	while (!kvm_gpc_check(gpc1, user_len1)) {
-> -		read_unlock_irqrestore(&gpc1->lock, flags);
+> -	struct kexec_buf kbuf = {};
+> +	unsigned long initrd_load_addr = 0, orig_segments = image->nr_segments;
+> +	struct kexec_buf kbuf = {
+> +		.image = image,
+> +		/* not allocate anything below the kernel */
+> +		.buf_min = kernel_load_addr + kernel_size,
+> +		.buf_max = ULONG_MAX,
+> +	};
+>  	void *dtb = NULL;
+> -	unsigned long initrd_load_addr = 0, dtb_len,
+> -		      orig_segments = image->nr_segments;
+>  	int ret = 0;
+>  
+> -	kbuf.image = image;
+> -	/* not allocate anything below the kernel */
+> -	kbuf.buf_min = kernel_load_addr + kernel_size;
 > -
-> +		kvm_xen_gpc_read_unlock(gpc1, flags, atomic);
->  		/* When invoked from kvm_sched_out() we cannot sleep */
->  		if (atomic)
->  			return;
-> @@ -466,7 +480,7 @@ static void kvm_xen_update_runstate_guest(struct kvm_vcpu *v, bool atomic)
->  		lock_set_subclass(&gpc1->lock.dep_map, 1, _THIS_IP_);
->  		if (atomic) {
->  			if (!read_trylock(&gpc2->lock)) {
-> -				read_unlock_irqrestore(&gpc1->lock, flags);
-> +				kvm_xen_gpc_read_unlock(gpc1, flags, atomic);
->  				return;
->  			}
->  		} else {
-> @@ -475,7 +489,7 @@ static void kvm_xen_update_runstate_guest(struct kvm_vcpu *v, bool atomic)
+>  #ifdef CONFIG_CRASH_DUMP
+>  	/* load elf core header */
+> -	void *headers;
+> -	unsigned long headers_sz;
+>  	if (image->type == KEXEC_TYPE_CRASH) {
+> -		ret = crash_prepare_headers(true, &headers, &headers_sz, NULL);
+> -		if (ret) {
+> -			pr_err("Preparing elf core header failed\n");
+> +		ret = kexec_prepare_elf_core_header(image, true, NULL);
+> +		if (ret)
+>  			goto out_err;
+> -		}
 >  
->  		if (!kvm_gpc_check(gpc2, user_len2)) {
->  			read_unlock(&gpc2->lock);
-> -			read_unlock_irqrestore(&gpc1->lock, flags);
-> +			kvm_xen_gpc_read_unlock(gpc1, flags, atomic);
+> -		kbuf.buffer = headers;
+> -		kbuf.bufsz = headers_sz;
+> -		kbuf.mem = KEXEC_BUF_MEM_UNKNOWN;
+> -		kbuf.memsz = headers_sz;
+>  		kbuf.buf_align = SZ_64K; /* largest supported page size */
+> -		kbuf.buf_max = ULONG_MAX;
+>  		kbuf.top_down = true;
+> +		kbuf.memsz = image->elf_headers_sz;
 >  
->  			/* When invoked from kvm_sched_out() we cannot sleep */
->  			if (atomic)
-> @@ -580,7 +594,7 @@ static void kvm_xen_update_runstate_guest(struct kvm_vcpu *v, bool atomic)
+> -		ret = kexec_add_buffer(&kbuf);
+> -		if (ret) {
+> -			vfree(headers);
+> +		ret = kexec_add_elf_core_header(image, &kbuf);
+> +		if (ret)
+>  			goto out_err;
+> -		}
+> -
+> -		vfree(image->elf_headers);
+> -		image->elf_headers = headers;
+> -		image->elf_load_addr = kbuf.mem;
+> -		image->elf_headers_sz = headers_sz;
+> -
+> -		kexec_dprintk("Loaded elf core header at 0x%lx bufsz=0x%lx memsz=0x%lx\n",
+> -			      image->elf_load_addr, kbuf.bufsz, kbuf.memsz);
+>  
+>  		ret = crash_load_dm_crypt_keys(image);
+>  		if (ret)
+> @@ -124,56 +103,32 @@ int load_other_segments(struct kimage *image,
+>  #endif
+>  
+>  	/* load initrd */
+> -	if (initrd) {
+> -		kbuf.buffer = initrd;
+> -		kbuf.bufsz = initrd_len;
+> -		kbuf.mem = KEXEC_BUF_MEM_UNKNOWN;
+> -		kbuf.memsz = initrd_len;
+> +	if (image->initrd_buf) {
+>  		kbuf.buf_align = 0;
+>  		/* within 1GB-aligned window of up to 32GB in size */
+>  		kbuf.buf_max = round_down(kernel_load_addr, SZ_1G)
+>  						+ (unsigned long)SZ_1G * 32;
+>  		kbuf.top_down = false;
+>  
+> -		ret = kexec_add_buffer(&kbuf);
+> +		ret = kexec_add_initrd(image, &kbuf);
+>  		if (ret)
+>  			goto out_err;
+>  		initrd_load_addr = kbuf.mem;
+> -
+> -		kexec_dprintk("Loaded initrd at 0x%lx bufsz=0x%lx memsz=0x%lx\n",
+> -			      initrd_load_addr, kbuf.bufsz, kbuf.memsz);
 >  	}
 >  
->  	kvm_gpc_mark_dirty_in_slot(gpc1);
-> -	read_unlock_irqrestore(&gpc1->lock, flags);
-> +	kvm_xen_gpc_read_unlock(gpc1, flags, atomic);
->  }
+>  	/* load dtb */
+> -	dtb = of_kexec_alloc_and_setup_fdt(image, initrd_load_addr,
+> -					   initrd_len, cmdline, 0);
+> -	if (!dtb) {
+> -		pr_err("Preparing for new dtb failed\n");
+> -		ret = -EINVAL;
+> -		goto out_err;
+> -	}
+> -
+> -	/* trim it */
+> -	fdt_pack(dtb);
+> -	dtb_len = fdt_totalsize(dtb);
+> -	kbuf.buffer = dtb;
+> -	kbuf.bufsz = dtb_len;
+> -	kbuf.mem = KEXEC_BUF_MEM_UNKNOWN;
+> -	kbuf.memsz = dtb_len;
+>  	/* not across 2MB boundary */
+>  	kbuf.buf_align = SZ_2M;
+>  	kbuf.buf_max = ULONG_MAX;
+>  	kbuf.top_down = true;
 >  
->  void kvm_xen_update_runstate(struct kvm_vcpu *v, int state)
-> -- 
-> 2.34.1
->
+> -	ret = kexec_add_buffer(&kbuf);
+> +	ret = of_kexec_add_fdt(image, &kbuf, initrd_load_addr,
+> +			       image->cmdline_buf, &dtb);
+>  	if (ret)
+>  		goto out_err;
+>  	image->arch.dtb = dtb;
+>  	image->arch.dtb_mem = kbuf.mem;
+>  
+> -	kexec_dprintk("Loaded dtb at 0x%lx bufsz=0x%lx memsz=0x%lx\n",
+> -		      kbuf.mem, kbuf.bufsz, kbuf.memsz);
+> -
+>  	return 0;
+>  
+>  out_err:
+
