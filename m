@@ -1,103 +1,102 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.128.49
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797272800;
-	b=sZFfL+8ckvicgrWdzFGiZxu4n4TslgT49bwfYITTM91MM8VWQyf5Wm0AV8geeOMOs1So
-	 zmMEuwxjCNVd3fPYcyt0hzHTUrz9x4mPLY+A46TvoK1gVmnau7CdMG4SeJl8k8Mca9j8i
-	 h1Cfbe34iAEafph5A4hOCZnewPUXV9PAdsKVxZ+NO+r9iP0ZTOC3g7QbutjBqfGI94UHw
-	 2NJZpeTEPC4ocETE2TxDm6D7qLoQYRCAWTRZGBqa8ac8k0pW6U9EUhTiNyZfqYGGBHFC/
-	 xUNdMB4vROjksgdzxFdFOnEzNCDDcaoH/kl2YBKh6vuTp4l8T8n+H3w39VxkIyYG7RQ==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797272800;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
-	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
-	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
-	bh=YlRluCxKc/OfUCCZ2nVHUguZW9B1rAeHIRFgokXm2+4=;
-	b=x1lZSXVnjqW07FxW3+voprNonzVKoZdO+V5PMTz5jjhaPbDgJmmMUWbYYVwohb1RqCvA
-	 JXmTuzwVlfK4GqXvy3CAcQHHkPljlpbY5Otcg1vwg8pr/ZgzCLOArKJrGpX0Hg4dGZz0E
-	 OOazsW+bAwFQlfM9HqtNuOZ3RTZf4Y6CBsuL0rUp7ixrYzrB+c1K0K5qOx6vxLyhqUIXa
-	 6Aq9eSsSeSkLvOP2UxWeYr5gYIYQUrg5eZ+bu/L8I0a4QVtytw1ePJKePdbvTITPCsRAp
-	 NxTFrVDtI32Y2CQcgFIdMHpiPDrTAU3bWkObnn8XgcEwfkKrNobfdjwcvaK6ghfuKBA==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=google.com;
-	spf=pass smtp.mailfrom=google.com;
-	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=P5OGKTjp;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.128.49
-Received: from mail-wm1-f49.google.com (mail-wm1-f49.google.com [209.85.128.49])
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.217.98
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1797272805;
+	b=zsSX+RyV1lRmfQ0DH6xvzPYPOEvqfsDej3HpxkV+0Ti70mQ8Vr7K52Ng8jTVGv0XYssn
+	 upHcmjps3hVlUuiCDXArNnzN6DDnp+oK6fbH1Q3HZ4FcFqyNsggVrkSOjuWVaZ9cXyDJY
+	 VY9DFSIdQQdZMSy+n1y374CUGyR/FDzXJnm89SjgjbD9IFl8cqQIZJ5MRClqse/EYubwy
+	 BObwT/eWOKhhAFGKwtYO4Y1AdOkYpN3AjSDZZ4lxs6NFdPazZ/cCZMNY0M5Ynjpian/UA
+	 c1Uu/2rvOWXHVqNvzzqTfxXojXBU6FtZSJHsrgGIOyuEmJQOmdPNVy2C4FljIWHl+Aw==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797272805;
+	h=DMARC-Filter:Received:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:X-Relaying-Domain:
+	 X-CFilter-Loop:Received:DKIM-Signature:X-Forwarded-Encrypted:
+	 X-Received:X-Received:Received:Message-ID:Date:MIME-Version:
+	 User-Agent:Subject:To:Cc:References:Content-Language:From:Autocrypt:
+	 In-Reply-To:Content-Type:Content-Transfer-Encoding:
+	 X-DetectorID-Processed;
+	bh=VzfKLjqfaTaJZvg1NOWHoRCT7oR3PBbT4fJqc0xpyoU=;
+	b=ic6ovYjzopD/pIXz6rkWlWXrJUhe/BSvOAAaPZJyN7rNSaXMTnqr/3w5nAvv0KHp6HHI
+	 a+y8BeIcGn8s2OKMhEumzP+0N34e4TGRD0ZFdT1zAaEjMYdbyusG/+cGJ8oraRMy3Pvcb
+	 nSIMZ9bIu2fOW8GEbFAFtiwmDbA4WReKSKt377RCNljZJDU0UfjhydTgT8zZQmPNiNOEy
+	 j24ptZDS4fIfzPVgTiq1UjghErFRtRBUDc/MXFnpLauCTM1l0sFXtUcVxAu2501nUrSDl
+	 JcM7C2ddBsVjTTNqvnm8Rz/hyx8tECShDf36UexnOd+eeIAucSZ8bqd5KcZVs8YVpLg==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=broadcom.com;
+	spf=fail smtp.mailfrom=broadcom.com;
+	dkim=pass header.d=broadcom.com header.i=@broadcom.com header.a=rsa-sha256 header.s=google header.b=dtFqjwjW;
+	arc=none smtp.remote-ip=209.85.217.98
+Received: from mail-vs1-f98.google.com (mail-vs1-f98.google.com [209.85.217.98])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E5C8B606A327
-	for <linux-kernel@vger.kernel.org>; Mon, 14 Dec 2026 18:26:39 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E5C8B606A327
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=google.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2771C606A31F
+	for <linux-kernel@vger.kernel.org>; Mon, 14 Dec 2026 18:26:45 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2771C606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=broadcom.com
+Authentication-Results: smtp.subspace.kernel.org; spf=fail smtp.mailfrom=broadcom.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=P5OGKTjp
-Received: by mail-wm1-f49.google.com with SMTP id 5b1f17b1804b1-4bc1c346855so44799505e9.1
-        for <linux-kernel@vger.kernel.org>; Mon, 14 Dec 2026 10:26:39 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1797272798; cv=none;
-        d=google.com; s=arc-20260327;
-        b=R+g4Tm8KjFXrRh6Q7y8XggvvtdPSY6IKRtXTJ/724dlihPBeFxuMUtR1srztdXprb9
-         RN0cMT2TIryKQLtflWF0LjfBS8dQGNNAWg8dGxQ07Mf6Jt4A40janvPQdF6XosTUljG8
-         KO1QMDtaByVX2CXDBBMfW89D95a0tSrVL5YFC2FX5LtKUDJ8U8c9z3Oze7hY0Oj4Qw2B
-         YxCsroX46utLJQ86WJRoeKKl7oTidcHoIaNaq0MgAJT6zkXD3AAjpPIbQpAbc71FBCBc
-         G2+/j75JRzJHwgZ6iXyuQTHgCec1sFDoU3y5ex5zEBZYbM5vBzy2fWpUm0CO2QjpspZq
-         HgGQ==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=content-transfer-encoding:cc:to:subject:message-id:date:from
-         :in-reply-to:references:mime-version:dkim-signature;
-        bh=YlRluCxKc/OfUCCZ2nVHUguZW9B1rAeHIRFgokXm2+4=;
-        fh=LJawK4vhjuiOGvnb70tZQ9ieEbhI2ZDc5JtQV+CmGaQ=;
-        b=HFOIEgAK8RtQ1m7cBYLV2rgB+pTeO+8oYR/qA2jYOekfBTYDG1wGRNSYivH23GlkvU
-         5Fp9Msq9a4uqD3UVqUudR/Igt4auupUZ5wM1BB6CYfcUqtrhBEb5Jqkh9PtDFPhU2vZP
-         OWPQ8V31rr9hhuqhzdTiepFs53ls5IU7dn+gX6h2wjEX5+5p1uTD0GsoqFyW0SYxCR8f
-         VOY+bowe/HquWcfpY1sludJIJYJKPzos/QZBcQBzlL1kVixQwWcC7G5OFkjUhMuJdhDN
-         uaTu4We9IDp7sTp+qdQ/Lef5pL17oS65TEvpL6j8yc/Cen73vHuyduSe2IVuuI2bbQzT
-         wu2g==;
-        darn=vger.kernel.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=google.com; s=20260707; t=1797272798; x=1797877598; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=YlRluCxKc/OfUCCZ2nVHUguZW9B1rAeHIRFgokXm2+4=;
-        b=P5OGKTjpt28S1t+3uPv69kB9QdC52Eoh8nCwhTzrAtZvVz2/9Qyu3ypA+o+8xTvZXm
-         RcQNihGn1I2HdNoCYHn6xf5xzab+K/Ej6ahvHiIbI6k1OpJ3MLrLNWqEEVEl1YpLRE2U
-         jClxvbKPS+1mbAkkwVepePkmrRznS1j1L2065gGP7go1iP33+FSeWd4kcykjxW5+vZfL
-         IMLa8ROeiDOFvWCLza9QMdHoKS1/bTGlSHnvs4iY8zW/cEDC4s/0+EYDczH0sztgWAlj
-         2E1q946biDAbd1eA7UL0Os9PmYSVgQ6wDBPKt7j7DzEWvuOwKaJbJwombdFKP7/X4hJc
-         ggvA==
+	dkim=pass (1024-bit key) header.d=broadcom.com header.i=@broadcom.com header.a=rsa-sha256 header.s=google header.b=dtFqjwjW
+Received: by mail-vs1-f98.google.com with SMTP id ada2fe7eead31-7db7f87b82aso833998137.0
+        for <linux-kernel@vger.kernel.org>; Mon, 14 Dec 2026 10:26:44 -0800 (PST)
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797272798; x=1797877598;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+        d=1e100.net; s=20260707; t=1797272804; x=1797877604;
+        h=content-transfer-encoding:content-type:in-reply-to:autocrypt:from
+         :content-language:references:cc:to:subject:user-agent:mime-version
+         :date:message-id:dkim-signature:x-gm-gg:x-gm-message-state:from:to
+         :cc:subject:date:message-id:reply-to:content-type;
+        bh=VzfKLjqfaTaJZvg1NOWHoRCT7oR3PBbT4fJqc0xpyoU=;
+        b=LgYsMK5BdT6/PgYo3wbE/S+MlbV7C2xUP+Fn0IMaPcPCCN8VTPZ7jBlElfF5AGCKIR
+         K+1FsGtbcNopijohyrkWBVgVkI8T4zAiSnsoWfbAGNY4EVMIVL3loyh2JNGdz/58ts7B
+         h+b1KGwfpBqW1HziUywcHOwKwgeV7zR/gN0/uJiz2X9LbWNP1D+Bj6rZKa8rNPSr1NlO
+         xH4XFWmuY6MyBh/mVG+DYp3dcjgasrrAMG05QOgmSkSIuijm4ur5kyAHsPPSTEN7SPGo
+         NDrq/g/oy1f67qbTE+PBM8dmSv0lVALFjjPrTWdcWhdwKkUMyhF7uvVWU1mhh2MT7RAc
+         Fc3w==
+X-Forwarded-Encrypted: i=1; AL+hErHSP1Bi3zSjSfylq0fDJKp4rCzbqWNCiUvT23Hr6c5Bpe84I7FkAhxsokAYzTc4vomyENEzAQDd+MBEs0w=@vger.kernel.org
+X-Gm-Message-State: AB4q+uFVmQCOw/6kTBu9m9p8MP3TXjOC9P5qsRxKbwbTinwUu3yb9Bqs
+	QOeZOuqb9OHwQdOfAZjkZ6opjg19Rsvv728BXL7uzj3IXh6jviY+/mpkyVTck9ide+Er22YmtMo
+	le1ZC0gbZ8GT7gWHkcsYeaUkGd7zvOQYzYeSuB3IiGUt/NbQd8RCY5qmzQpHpn0R+9C8AkTf/kL
+	u3FZt09GTl3IJqf9Ai+nImUl1tar9hPPTxFEvWfkc+26obzIPW1Nyj80TBuJLrP1uCTRhlvty7D
+	DUh0DEFsrDJc/QbFO4PRdmt
+X-Gm-Gg: AZFdTZc82hgsD9xmBvnRYoX/J7OlP+ot5E6Z6m6bSqxQRcYvajeDrC0y3e4cU9vdNo6
+	TqWKEAxtcyOMsShnc277Ce3OIWq43EdkcWKH8RKcaq+1ez3s7ReRcZpAgIgaJHSjTjPZvep8ro8
+	a2wz2nGy1AgXoIsfQlEd1FgJIqK+z8lDx15DjmwVkVvB1auJTLgPUH6chXfVnz2LtbS9GP4F1J3
+	agua4a+UroQdBZxoz87Zexh0dXJQPXyWBH+cdMKYsKUSHJMcS3bE8WxjbRAdnPu+eAfuJhKOLZk
+	l8DI2Cdj3VTRTzoU3KcR+L0+TeX1d3BIkjFc/W15znV63USSdNOfYv2KCOw9JKVitKuOqu5sMOt
+	eJN9xVYB5brpdCSYlC5Xte2mrVrOQj4qyRphihRxzRhggXOisRMsm44aBzZmlhCLffh7DmENxfl
+	IRJPpIQQ4T2ti5kD/LDCrm0SAnkiyxgnKHGLZL2snH
+X-Received: by 2002:a05:6102:578b:b0:7c3:873c:b3fa with SMTP id ada2fe7eead31-7db8dc6f72fmr3338566137.4.1797272803902;
+        Mon, 14 Dec 2026 10:26:43 -0800 (PST)
+Received: from smtp-us-east1-p01-i01-si01.dlp.protect.broadcom.com (address-144-49-247-20.dlp.protect.broadcom.com. [144.49.247.20])
+        by smtp-relay.gmail.com with ESMTPS id a1e0cc1a2514c-9a1478a952esm460391241.7.2026.12.14.10.26.43
+        for <linux-kernel@vger.kernel.org>
+        (version=TLS1_2 cipher=ECDHE-RSA-CHACHA20-POLY1305 bits=256/256);
+        Mon, 14 Dec 2026 10:26:43 -0800 (PST)
+X-Relaying-Domain: broadcom.com
+X-CFilter-Loop: Reflected
+Received: by mail-pl1-f198.google.com with SMTP id d9443c01a7336-2f0ac2d8225so24434465ad.3
+        for <linux-kernel@vger.kernel.org>; Mon, 14 Dec 2026 10:26:43 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=broadcom.com; s=google; t=1797272803; x=1797877603; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:in-reply-to:autocrypt:from
+         :content-language:references:cc:to:subject:user-agent:mime-version
+         :date:message-id:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=YlRluCxKc/OfUCCZ2nVHUguZW9B1rAeHIRFgokXm2+4=;
-        b=K0og/qxrvx9uYuz6e5AFziOocxt5cnZRCCDd+2ny5bGq4cL4+jtYPq72r3XMy2iBe0
-         SzzFW5RqLZ1jD6p+DcHL/LtT5YWhXZgl6dEEoCZQo/huqGI/rJd8fAGxJwhPA4Wo84Rg
-         vATbxQ1It9HiWgErYJm9Beb8Bxfpkhh87t5z3RuPJdchCZtnaPKJ0YsFW9863RoE3S/f
-         kizEB3nkqmpLTf5VTy3EsdP0WBQPws6K8Ga07/WEZ7yJ8z4Bqfw79O4W+znH2+laP0DH
-         /DACA9YteSOE9aJaImWWZIdX5o1FMxCpmP0y894n/HV68eg9EPJ4PT24M9qmUeM4ZBtt
-         /hkQ==
-X-Forwarded-Encrypted: i=1; AL+hErHjXJ9OFo9chcdPjzRGbr4RbIbZ/qkPyDpgk3OprYzKCCQPhUTRAVIN+FVaWnutrAM/X/AYsBD2bk7T34c=@vger.kernel.org
-X-Gm-Message-State: APuU4Z/RNHCpVrUohCM24GfvhBN5VJerAcvrNvkm4zwLVyGWZWDrdR1z
-	Nan8faqyXEWaWcyiGe8MRBlkY6vL2HJfAP+Ha5zyBddeKQ3xT787JFYwrb9NQFVaPt30zlZ33Cg
-	NPdfh3BaCaIPQQl0N6m/ZD4qLSm0/tLTcMY8PrWk=
-X-Gm-Gg: AZFdTZc32KCVdyRBabK76vya9tn1m1VQR/nthn+mnvQyUu6LlnSwLMXXFleop9Bit19
-	qhFNwTiBAW6ZfqBEmxN91jNiDtCtgXjqrw8N81rlWm0cuJREO1z3b5wnUh/SKDq52lAzrFi/Za/
-	ZZBBI4/kq9dziDh4MduDqcY9OAquxwsbOqi/qVpdvi1Eln14lNVdnFN8N/JvSEEKfguFHvUOm2E
-	fCLVBmaQc35Od2SzufMuyKNV8enAw1uty/ACGAX17gvhcGd1e9+Fk/CxZnAvGqxvzxwGopNcDR2
-	V3VOfJRYWMm3laliZISl4Yiv6h3RJfX4Umdf47fM7kqOsXklXBnwyg7LoibsmI4tTk9keR1qbWi
-	vmGdcvTAZBD1DX4BnRTlIkupwFwtifqerqqFTh+10VjaVrp4Lt6S61t5W1vkFZf+FofSCD7hGnY
-	90Hkcy+ao2eNhYg3MWKUFf0+1z8NQBG0uZ/wuhQ+tc40jt4+14oZAS8IosboXiRuUg7AO9aAUgW
-	u77oUPbH/TUT/dmisTvJCUp3Dnx3vYjAqgLv6D42WdRl/OhdeFQaupzGI53mNwHrs/g+gsyeick
-	uqPZDUHTcnMnRg9a6hth
-X-Received: by 2002:a05:600c:3ba7:b0:4bc:307f:e98e with SMTP id
- 5b1f17b1804b1-4bc3687864cmr120634075e9.10.1797272797448; Mon, 14 Dec 2026
- 10:26:37 -0800 (PST)
+        bh=VzfKLjqfaTaJZvg1NOWHoRCT7oR3PBbT4fJqc0xpyoU=;
+        b=dtFqjwjWUEkzQ2WtdFMbVm52FjF1Lnh9l8AilOTUWQ7LGKmqXb8qO0biqRIsnD3NpO
+         axWHgBXPcFUpWzNtAmOw4FOqnCJhDhV9+pfRgMcnw3M5jc0Wu4TQCH+xFaH5Dd8oe3Es
+         ampFB/FwWhHp12tyjtuCK5mmPBYikCQK2aBTY=
+X-Forwarded-Encrypted: i=1; AL+hErEqigAmjqmEi1BU7IE3nd3pps+uQkaBJZf7a+ZZJVKd7KZ69MmLj3ysAIHkYQLlkefcN5N38EB4z40cVPw=@vger.kernel.org
+X-Received: by 2002:a17:90b:2d82:b0:3b8:bc19:ba83 with SMTP id 98e67ed59e1d1-3b8ea00fa2bmr5225290a91.14.1797272802520;
+        Mon, 14 Dec 2026 10:26:42 -0800 (PST)
+X-Received: by 2002:a17:90b:2d82:b0:3b8:bc19:ba83 with SMTP id 98e67ed59e1d1-3b8ea00fa2bmr5225268a91.14.1797272801957;
+        Mon, 14 Dec 2026 10:26:41 -0800 (PST)
+Received: from [10.67.48.245] ([192.19.223.252])
+        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b92b55a5f7sm1203720a91.2.2026.12.14.10.26.40
+        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+        Mon, 14 Dec 2026 10:26:41 -0800 (PST)
+Message-ID: <dd43051f-cd70-44cf-bd30-b63fe1be48fa@broadcom.com>
+Date: Mon, 14 Dec 2026 10:26:39 -0800
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -107,265 +106,107 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <20261202035248.1210026-1-jstultz@google.com> <20261202035248.1210026-15-jstultz@google.com>
- <20261211163400.GF2668804@noisy.programming.kicks-ass.net>
- <CANDhNCrcruBpooqLgvdQgisZzcqy-+QSEWBQtJv1=fu75a4Q_g@mail.gmail.com> <525e8e49-f74d-42db-ad43-96fd13c146bf@amd.com>
-In-Reply-To: <525e8e49-f74d-42db-ad43-96fd13c146bf@amd.com>
-From: John Stultz <jstultz@google.com>
-Date: Mon, 14 Dec 2026 10:26:24 -0800
-X-Gm-Features: Aa3M54rMeyUsXeIRzsK0IJOM_TR5Ul7lat-9hO8nLb_nUWl4iWXSBLBMth0liPo
-Message-ID: <CANDhNCrZnA93dMCxNb0auqaH=HpO9UUzXjEYgNQWLjD=qZ0Afw@mail.gmail.com>
-Subject: Re: [PATCH v34 14/14] sched/proxy: Add deactivated (sleeping) owner
- handling to find_proxy_task()
-To: K Prateek Nayak <kprateek.nayak@amd.com>
-Cc: Peter Zijlstra <peterz@infradead.org>, LKML <linux-kernel@vger.kernel.org>, 
-	Juri Lelli <juri.lelli@redhat.com>, Valentin Schneider <valentin.schneider@arm.com>, 
-	"Connor O'Brien" <connoro@google.com>, Ingo Molnar <mingo@redhat.com>, 
-	Thomas Gleixner <tglx@linutronix.de>, Vincent Guittot <vincent.guittot@linaro.org>, 
-	Valentin Schneider <vschneid@redhat.com>, Suleiman Souhlal <suleiman@google.com>, 
-	Andrea Righi <arighi@nvidia.com>, Johannes Weiner <hannes@cmpxchg.org>, Metin Kaya <Metin.Kaya@arm.com>, 
-	Dietmar Eggemann <dietmar.eggemann@arm.com>, Steven Rostedt <rostedt@goodmis.org>, 
-	Zimuzo Ezeozue <zezeozue@google.com>, Waiman Long <longman@redhat.com>, 
-	Boqun Feng <boqun.feng@gmail.com>, "Paul E. McKenney" <paulmck@kernel.org>, 
-	Joel Fernandes <joelagnelf@nvidia.com>, Qais Yousef <qyousef@layalina.io>, 
-	Xuewen Yan <xuewen.yan94@gmail.com>, kuyo chang <kuyo.chang@mediatek.com>, 
-	hupu <hupu.gm@gmail.com>, Zhan Xusheng <zhanxusheng@xiaomi.com>, 
-	"zhidao su (Xiaomi)" <soolaugust@gmail.com>, Hui Su <sh_def@163.com>, 
-	"Shubhang Kaushik (Ampere)" <sh@gentwo.org>, kernel-team@android.com
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH net-next v2] net: dsa: b53: add LED support for BCM53125
+To: Joseph Telaak <joseph@telaak.dev>, Jonas Gorski <jonas.gorski@gmail.com>,
+ Andrew Lunn <andrew@lunn.ch>, Vladimir Oltean <olteanv@gmail.com>,
+ "David S. Miller" <davem@davemloft.net>, Eric Dumazet <edumazet@kernel.org>,
+ Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>,
+ Russell King <linux@armlinux.org.uk>
+Cc: netdev@vger.kernel.org, linux-kernel@vger.kernel.org,
+ Lee Jones <lee@kernel.org>, linux-leds@vger.kernel.org
+References: <20261213-b53-leds-v2-1-e198fdd507b7@telaak.dev>
+Content-Language: en-US, fr-FR
+From: Florian Fainelli <florian.fainelli@broadcom.com>
+Autocrypt: addr=florian.fainelli@broadcom.com; keydata=
+ xsBNBFPAG8ABCAC3EO02urEwipgbUNJ1r6oI2Vr/+uE389lSEShN2PmL3MVnzhViSAtrYxeT
+ M0Txqn1tOWoIc4QUl6Ggqf5KP6FoRkCrgMMTnUAINsINYXK+3OLe7HjP10h2jDRX4Ajs4Ghs
+ JrZOBru6rH0YrgAhr6O5gG7NE1jhly+EsOa2MpwOiXO4DE/YKZGuVe6Bh87WqmILs9KvnNrQ
+ PcycQnYKTVpqE95d4M824M5cuRB6D1GrYovCsjA9uxo22kPdOoQRAu5gBBn3AdtALFyQj9DQ
+ KQuc39/i/Kt6XLZ/RsBc6qLs+p+JnEuPJngTSfWvzGjpx0nkwCMi4yBb+xk7Hki4kEslABEB
+ AAHNMEZsb3JpYW4gRmFpbmVsbGkgPGZsb3JpYW4uZmFpbmVsbGlAYnJvYWRjb20uY29tPsLB
+ IQQQAQgAywUCZWl41AUJI+Jo+hcKAAG/SMv+fS3xUQWa0NryPuoRGjsA3SAUAAAAAAAWAAFr
+ ZXktdXNhZ2UtbWFza0BwZ3AuY29tjDAUgAAAAAAgAAdwcmVmZXJyZWQtZW1haWwtZW5jb2Rp
+ bmdAcGdwLmNvbXBncG1pbWUICwkIBwMCAQoFF4AAAAAZGGxkYXA6Ly9rZXlzLmJyb2FkY29t
+ Lm5ldAUbAwAAAAMWAgEFHgEAAAAEFQgJChYhBNXZKpfnkVze1+R8aIExtcQpvGagAAoJEIEx
+ tcQpvGagWPEH/2l0DNr9QkTwJUxOoP9wgHfmVhqc0ZlDsBFv91I3BbhGKI5UATbipKNqG13Z
+ TsBrJHcrnCqnTRS+8n9/myOF0ng2A4YT0EJnayzHugXm+hrkO5O9UEPJ8a+0553VqyoFhHqA
+ zjxj8fUu1px5cbb4R9G4UAySqyeLLeqnYLCKb4+GklGSBGsLMYvLmIDNYlkhMdnnzsSUAS61
+ WJYW6jjnzMwuKJ0ZHv7xZvSHyhIsFRiYiEs44kiYjbUUMcXor/uLEuTIazGrE3MahuGdjpT2
+ IOjoMiTsbMc0yfhHp6G/2E769oDXMVxCCbMVpA+LUtVIQEA+8Zr6mX0Yk4nDS7OiBlvOwE0E
+ U8AbwQEIAKxr71oqe+0+MYCc7WafWEcpQHFUwvYLcdBoOnmJPxDwDRpvU5LhqSPvk/yJdh9k
+ 4xUDQu3rm1qIW2I9Puk5n/Jz/lZsqGw8T13DKyu8eMcvaA/irm9lX9El27DPHy/0qsxmxVmU
+ pu9y9S+BmaMb2CM9IuyxMWEl9ruWFS2jAWh/R8CrdnL6+zLk60R7XGzmSJqF09vYNlJ6Bdbs
+ MWDXkYWWP5Ub1ZJGNJQ4qT7g8IN0qXxzLQsmz6tbgLMEHYBGx80bBF8AkdThd6SLhreCN7Uh
+ IR/5NXGqotAZao2xlDpJLuOMQtoH9WVNuuxQQZHVd8if+yp6yRJ5DAmIUt5CCPcAEQEAAcLB
+ gQQYAQIBKwUCU8AbwgUbDAAAAMBdIAQZAQgABgUCU8AbwQAKCRCTYAaomC8PVQ0VCACWk3n+
+ obFABEp5Rg6Qvspi9kWXcwCcfZV41OIYWhXMoc57ssjCand5noZi8bKg0bxw4qsg+9cNgZ3P
+ N/DFWcNKcAT3Z2/4fTnJqdJS//YcEhlr8uGs+ZWFcqAPbteFCM4dGDRruo69IrHfyyQGx16s
+ CcFlrN8vD066RKevFepb/ml7eYEdN5SRALyEdQMKeCSf3mectdoECEqdF/MWpfWIYQ1hEfdm
+ C2Kztm+h3Nkt9ZQLqc3wsPJZmbD9T0c9Rphfypgw/SfTf2/CHoYVkKqwUIzI59itl5Lze+R5
+ wDByhWHx2Ud2R7SudmT9XK1e0x7W7a5z11Q6vrzuED5nQvkhAAoJEIExtcQpvGagugcIAJd5
+ EYe6KM6Y6RvI6TvHp+QgbU5dxvjqSiSvam0Ms3QrLidCtantcGT2Wz/2PlbZqkoJxMQc40rb
+ fXa4xQSvJYj0GWpadrDJUvUu3LEsunDCxdWrmbmwGRKqZraV2oG7YEddmDqOe0Xm/NxeSobc
+ MIlnaE6V0U8f5zNHB7Y46yJjjYT/Ds1TJo3pvwevDWPvv6rdBeV07D9s43frUS6xYd1uFxHC
+ 7dZYWJjZmyUf5evr1W1gCgwLXG0PEi9n3qmz1lelQ8lSocmvxBKtMbX/OKhAfuP/iIwnTsww
+ 95A2SaPiQZA51NywV8OFgsN0ITl2PlZ4Tp9hHERDe6nQCsNI/Us=
+In-Reply-To: <20261213-b53-leds-v2-1-e198fdd507b7@telaak.dev>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 8bit
+X-DetectorID-Processed: b00c1d49-9d2e-4205-b15f-d015386d3d5e
 
-On Mon, Dec 14, 2026 at 12:03=E2=80=AFAM K Prateek Nayak <kprateek.nayak@am=
-d.com> wrote:
->
-> Hello John, Peter,
->
-> On 12/12/2026 3:50 AM, John Stultz wrote:
-> >> Anyway, per the previous complaint, I tried moving it to where the
-> >> actual task activation lives, that puts it under rq->lock. That has th=
-e
-> >> obvious advantage that the real task and all its waiters get enqueued =
-in
-> >> the same rq->lock section, so no intermediate state is available to
-> >> 'confuse' things.
-> >>
-> >> The immediate down-side is that well, its under rq->lock and you canno=
-t
-> >> use pi->lock to close ttwu() races. So I had a wee ponder there.
-> >>
-> >> Previously I think you had blocked_lock in ttwu(), which is tempting. =
-I
-> >> settled on something lockless, which I also don't like, but it might b=
-e
-> >> the least worst of everything I could come up with.
-> >>
-> >> Anyway, I poked at it for 2 days, it boots, it doesn't insta crash, bu=
-t
-> >> I also didn't do very much with it, so it might be horribly broken.
-> >
-> >
-> > Oof! So I do deeply appreciate you spending so much time reworking
-> > this! I feel a bit badly as I hadn't intended it to take so much of
-> > your time.
-> >
-> > Unfortunately it does crash for me on boot.  :(
-> >
-> > The first thing that seems to go awry is hitting the WARN_ON in
-> > ttwu_do_wakeup() because p->blocked_head isn't empty and after some
-> > more warnings we eventually hit a crash. I'm digging into that now.
->
-> That warning might be from:
->
->   ttwu_runnable()
->     ttwu_do_wakeup()
->
-> I don't see anything that does activate_blocked_waiters() for the
-> delayed task.
->
-> I have once crashed from BUG_ON(p->sleeping_owner !=3D owner) in
-> __proxy_remove_from_sleeping_owner() before applying the suggestion
-> from Peter on the thread which is included below (first hunk) - I hope
-> I have interpreted his words correctly. With that I don't see any
-> crashes / hangs.
->
-> I do see !list_empty() in ttwu_runnable() -> ttwu_do_wakeup() without
-> the below changes in proxy_needs_return() (which also required some
-> changes in proxy_enqueue_on_owner). I don't see a hang here as the
-> wakeup from unlock eventually wakes up the queued task.
->
-> I can boot to prompt and runs sched-messaging fine in my case with
-> the below changes:
->
->   (Lightly tested; On top of queue:sched/proxy)
->
-> diff --git a/kernel/sched/core.c b/kernel/sched/core.c
-> index 5fe234586f62..70274e2a3d6e 100644
-> --- a/kernel/sched/core.c
-> +++ b/kernel/sched/core.c
-> @@ -4011,6 +4011,13 @@ static void activate_blocked_waiters(struct rq *rq=
-, struct task_struct *owner, i
->                                 raw_spin_unlock(&owner->blocked_lock);
->                         owner =3D p->sleeping_owner;
->                         raw_spin_lock(&owner->blocked_lock);
-> +                       /*
-> +                        * Something changed! Skip sub-chain. We've been =
-dequeued
-> +                        * from this owner on the ttwu path and that will=
- handle
-> +                        * activating blocked donors queued on p.
-> +                        */
-> +                       if (owner !=3D p->sleeping_owner)
-> +                               continue;
->                 }
->
->                 list_splice_tail_init(&p->blocked_head, &stack);
-> @@ -4039,7 +4046,7 @@ static inline struct task_struct *proxy_resched_idl=
-e(struct rq *rq);
->   */
->  static inline bool proxy_needs_return(struct rq *rq, struct task_struct =
-*p)
->  {
-> -       bool dequeued;
-> +       bool dequeued, wakeup_local =3D false;
->
->         /*
->          * If we're waking a blocked task and we are
-> @@ -4067,16 +4074,28 @@ static inline bool proxy_needs_return(struct rq *=
-rq, struct task_struct *p)
->          * wake-up path too.
->          */
->         if (task_cpu(p) =3D=3D p->wake_cpu && !rt_or_dl_task(p) &&
-> -           cpumask_test_cpu(task_cpu(p), p->cpus_ptr))
-> -               return false;
-> +           cpumask_test_cpu(task_cpu(p), p->cpus_ptr)) {
-> +               /*
-> +                * At this point, p->on_rq =3D 1 and p->se.sched_delayed =
-=3D 0
-> +                * and no other task can queue on us. Order clear_delayed=
-()
-> +                * against the list_empty() check below.
-> +                */
-> +               smp_mb();
-> +               if (list_empty(&p->blocked_head))
-> +                       return false;
-> +
-> +               wakeup_local =3D true;
-> +       }
->
->         scoped_guard(raw_spinlock, &p->blocked_lock) {
->                 /* Task is waking up; clear any blocked_on relationship *=
-/
->                 __clear_task_blocked_on(p, NULL);
->
->                 /* If already current, don't need to return migrate */
-> -               if (task_current(rq, p))
-> +               if (task_current(rq, p) || wakeup_local) {
-> +                       activate_blocked_waiters(rq, p, 0);
->                         return false;
-> +               }
->         }
->         dequeued =3D dequeue_block_task(rq, p, TASK_WAKING, 0);
->
-> @@ -7350,6 +7369,18 @@ static void proxy_enqueue_on_owner(struct rq *rq, =
-struct task_struct *owner,
->          */
->         list_add(&p->blocked_node, &owner->blocked_head);
->         proxy_resched_idle(rq);
-> +
-> +       /*
-> +        * Order against proxy_needs_return() checking list_empty()
-> +        * after clearing p->se.sched_delayed in ttwu_runnable().
-> +        */
-> +       smp_mb();
-> +       if (READ_ONCE(owner->on_rq) && !READ_ONCE(owner->se.sched_delayed=
-)) {
-> +               WRITE_ONCE(p->sleeping_owner, NULL);
-> +               list_del_init(&p->blocked_node);
-> +               return;
-> +       }
-> +
->         /*
->          * Explicitly pass DEQUEUE_SPECIAL to avoid tasks being
->          * set sched_delayed and being unintentionally left on
+On 12/13/26 13:55, Joseph Telaak wrote:
+> The BCM53125 drives its port LEDs from one controller in the control
+> page: two 16-bit function words (0x10, 0x12), a per-port map choosing one
+> of them (0x14), an enable map (0x16) and two mode maps (0x18, 0x1a) that
+> put a port's LEDs off, on, blinking or under control of the functions. A
+> port shifts out the functions set in its word, highest bit first, so LED
+> n of a port shows the n-th highest function, up to four LEDs per port.
+> b53 leaves all of this at its strap defaults.
+> 
+> Register the LEDs under a user port's "leds" node as LED class devices
+> the netdev trigger can offload: link, activity, link and activity, full
+> duplex, and link or link and activity at given speeds. A request is
+> supported only if the port's LED order can show it and a word can hold
+> the port's new word: one that already does, else one no other port uses,
+> else one only ports without LED nodes use, which then show the new
+> functions too. A word another port with LED nodes uses is never
+> rewritten. Only chips flagged as having this controller register LEDs,
+> today the BCM53125.
+> 
+> The mode maps act per port, so one LED cannot be switched on, off or
+> made to blink alone: there are no brightness or blink operations,
+> default-state is not applied, and an LED keeps its hardware function
+> when its trigger is removed.
+> 
+> Tested on a BCM53125 with two user ports' LEDs offloaded to the netdev
+> trigger (link; link and activity).
+> 
+> Signed-off-by: Joseph Telaak <joseph@telaak.dev>
 > ---
->
-> If you don't need the smp_mb() + lock-less list_empty() check, you'll
-> need to push the early return in proxy_needs_return() into the
-> p->blocked_lock region. I'll let Peter comment if he like one vs the
-> other given he suggested not taking any locks on the fast-path.
->
-> P.S. Your mileage may vary :-)
 
-Unfortunately it falls over for me, though differently. I start seeing
-list corruption warnings and shortly after a null pointer crash:
+Woohoo excellent, here is some feedback:
 
-[    3.763779] ------------[ cut here ]------------
-[    3.763781] list_add corruption. next->prev should be prev
-(ffff88810cf4d250), but was ffff888108bf5260. (next=3Dffff88810815af20).
-[    3.763783] WARNING: lib/list_debug.c:29 at
-__list_add_valid_or_report+0x7f/0xf0, CPU#59: kworker/u264:0/412
-[    3.764613] CPU: 59 UID: 0 PID: 412 Comm: kworker/u264:0 Not
-tainted 7.4.0-rc6-00363-g1844e3b8575f #92 PREEMPT(full)
-[    3.764613] Hardware name: QEMU Standard PC (i440FX + PIIX, 1996),
-BIOS 1.17.0-debian-1.17.0-1 04/01/2014
-[    3.764613] Workqueue: test-ww_mutex stress_inorder_work
-[    3.764613] RIP: 0010:__list_add_valid_or_report+0x8f/0xf0
-[    3.764613] Code: eb e7 48 89 d7 48 89 74 24 08 48 89 14 24 e8 38
-d6 b8 ff 48 8d 3d a1 76 0a 02 48 8b 04 24 48 8b 74 24 08 48 8b 50 08
-48 89 8
-[    3.764613] RSP: 0000:ffffc90000fe3b48 EFLAGS: 00010002
-[    3.764613] RAX: ffff88810815af20 RBX: ffff888108130b90 RCX: ffff8881081=
-5af20
-[    3.764613] RDX: ffff888108bf5260 RSI: ffff88810cf4d250 RDI: ffffffff83b=
-84a90
-[    3.764613] RBP: ffff888108130000 R08: 0000000000000008 R09: 00000000bd0=
-38952
-[    3.764613] R10: 000000000000003b R11: ffff888101fb0d98 R12: ffff8881060=
-66300
-[    3.764613] R13: ffff888108130be0 R14: ffff8881b9ceec40 R15: ffff88810cf=
-4c680
-[    3.764613] FS:  0000000000000000(0000) GS:ffff8882356b3000(0000)
-knlGS:0000000000000000
-[    3.764613] CS:  0010 DS: 0000 ES: 0000 CR0: 0000000080050033
-[    3.764613] CR2: 0000000000000000 CR3: 000000000384c001 CR4: 00000000003=
-70ef0
-[    3.764613] Call Trace:
-[    3.764613]  <TASK>
-[    3.764613]  __schedule+0x1821/0x2610
-[    3.764613]  ? find_held_lock+0x2b/0x80
-[    3.764613]  ? lock_release+0x191/0x310
-[    3.764613]  schedule+0x3d/0x100
-[    3.764613]  schedule_preempt_disabled+0x18/0x30
-[    3.764613]  __ww_mutex_lock.constprop.0+0xaea/0x19e0
-[    3.764613]  ? show_state_filter+0x1b0/0x230
-[    3.764613]  ? stress_inorder_work+0x19c/0x440
-[    3.764613]  ? ww_mutex_lock+0x37/0xa0
-[    3.764613]  ww_mutex_lock+0x37/0xa0
-[    3.764613]  stress_inorder_work+0x19c/0x440
-[    3.764613]  process_one_work+0x28e/0x6f0
-[    3.764613]  worker_thread+0x1a4/0x360
-[    3.764613]  ? __pfx_worker_thread+0x10/0x10
-[    3.764613]  kthread+0x103/0x130
-[    3.764613]  ? __pfx_kthread+0x10/0x10
-[    3.764613]  ret_from_fork+0x27c/0x340
-[    3.764613]  ? __pfx_kthread+0x10/0x10
-[    3.764613]  ret_from_fork_asm+0x1a/0x30
-[    3.764613]  </TASK>
-[    3.764613] irq event stamp: 700
-[    3.764613] hardirqs last  enabled at (699): [<ffffffff8275cb10>]
-_raw_spin_unlock_irqrestore+0x50/0x60
-[    3.764613] hardirqs last disabled at (700): [<ffffffff8274eb60>]
-__schedule+0xf10/0x2610
-[    3.764613] softirqs last  enabled at (0): [<ffffffff8131e50c>]
-copy_process+0x125c/0x2fd0
-[    3.764613] softirqs last disabled at (0): [<0000000000000000>] 0x0
-[    3.764613] ---[ end trace 0000000000000000 ]---
+   Issues found
+   - Offload depends on the order LEDs are configured (medium). 
+b53_led_plan() treats the strap-default functions in a port's other LED 
+slots as constraints.
+     - With the datasheet default 0x2C04 for function word 1, a port 
+with two LEDs fails with -EOPNOTSUPP if LED 0 is set to link and 
+activity before LED 1 is set to
+       link. Setting LED 1 first, then LED 0, works.
+     - The LED has no brightness ops, so the netdev trigger write 
+returns -EOPNOTSUPP as well.
+     - The author's test covers only one LED per port, so this path 
+looks untested.
+   - LEDs without a DT node can go dark (low). The planned word keeps 
+only the first num_leds functions, and it is rewritten whenever the word 
+doesn't already show the
+     requested function.
+     - A port that lists only reg 0 loses the functions behind its LEDs 
+1 to 3.
+     - The commit message only mentions the effect on other ports that 
+share the word.
 
-Where,
-__schedule+0x1821/0x2610:
-__list_add at include/linux/list.h:169 (discriminator 1)
-(inlined by) list_add at include/linux/list.h:192 (discriminator 1)
-(inlined by) proxy_enqueue_on_owner at kernel/sched/core.c:7370
-(discriminator 1)
-(inlined by) find_proxy_task at kernel/sched/core.c:7502 (discriminator 1)
-(inlined by) __schedule at kernel/sched/core.c:7745 (discriminator 1)
+-- 
+Florian
