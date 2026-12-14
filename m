@@ -1,74 +1,74 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.161.70
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797211023;
-	b=a1Zvqy36EHRtZkoXlNOZgKHMNY4TPq5LgYN/kejVe1Aw/In8eMEhRxravvOXtAWiqvmJ
-	 o9wg0a3R32XFo4TownNhLsxUnqr2NsqTySzrOFWt4fXtQgd7VxoqxEIfbWc/jz9f9Rf0J
-	 aNEgtEORmQEgWRDmrF6sPx6UKoBkxZI6OPog/ohG+ZCl3XOSqvFOmaK46AUcNJ9T9HPI/
-	 hpsoLQCfGb9Lfrmh6dW8C1/eFbtU+ZGzteGf+p2N56z/71MsWAMGbO2crYdKrRQoKvOvq
-	 4GUTkSK7KyMI06Sw9Tw6OXxSr0l13st5cDkL7vniheqQotmjOOdp345KwKboCFqq1Uw==
+	t=1797211026;
+	b=yghu1w3bA0DrGrHLlmBJcOOFxfYgC5sF5z+EkbTRoYTMWm3iYjvcyfzDBSS9iAWDKLoA
+	 4KIgjNyuymOlJVsNByVdBz81I2dUegJEMXXXrfXWWTzRYVUQLDN3XwMngT5v2IzPU/k0E
+	 LH6mzLQDita7wPKP/BLY+iNFYg/U0sxv3g2ofulJgVKt30FY52XCRDi12SQHSDpy0IFH8
+	 KeI6VyjQcDuLZ+c8T/wfMI/KVBKPvy+n3E0AIlFKVu1jkirsIbH2lg8iSVnZd2a3V9mfe
+	 XhnGIPO3C09wD65d2thBTsH69d1xyN5wfwdZGVR+ZZJSmCPbS1A7kEwC4TpICzJIUcQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797211023;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797211026;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Received:Date:In-Reply-To:
 	 Mime-Version:References:X-Mailer:Message-ID:Subject:From:To:Cc:
 	 Content-Type;
-	bh=SO+gD34VARONb62smUJB+Vzq0OQMyq+4TdGOzEGPmHU=;
-	b=PrCjYsPVTouN8dQO9POdKpbx01GN5uHq9RJNa5MQwG+CKTsHh7PN5ucAO6ltmRMXj6gm
-	 20vZtA0vgW0XlpYtqXQkqtq347e73650iVbMA6x4wqLPC2QCHDWzpHlOC37DA/kRRFb7E
-	 mudo0MMI8KEgIXLei3qGhuv4geXmLqVcUn4RG5iidxr51nwTgogTmCZo9s3ghiFsQrsDu
-	 nrRhmnJu9J31wIWzsmvGFC9QhxP1B4Ss+ReQTbTtenMDcGbUiMNOjFNLCPOJJll6wY/Sv
-	 RRTtyvpEIvhqCHCorlZhmY1IGboBgc9E+TF8ByzOU0cdtiwIl+x4cGm3fQXVSWcymlQ==
+	bh=WN+Qt3lEU15tx/VFfi7QSDLEJBxS7bJknPpcYCzLNqo=;
+	b=QXbxrmeNVXjPtuokpJTXXmuV0cKv1eAqiLjcWh132uAgnHT6fWWpeEAlgbUO2SYXGYDh
+	 /FXYx/7ytrWEpRXTFB12TWsU5hGN3qP9JxoCOgyZanJnCGKflf9ARmUEKU7jpP7T1VF/L
+	 2p+HfJKRDrudgEcN9dKA+JpMNstgq4qKJyFEo1SOsNzcbfGfUCrGhXoHsdVIPAvuDh3T+
+	 O59BvrEOGuMcQY4B29m8j9pCUH75zg8jz/SaLVJqZiAFGFB6Zi4FzGYtF2McNACdmlr90
+	 k+UFLSYh/YSCU9is5MgFpgLufFR2jiXtACf4wbO3srpRX8Zd5/htVFR3QG/sr8y0Vbw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=google.com;
 	spf=pass smtp.mailfrom=flex--skhawaja.bounces.google.com;
-	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=M5gThsH0;
+	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=F9BHCUMJ;
 	arc=none smtp.remote-ip=209.85.161.70
 Received: from mail-oo1-f70.google.com (mail-oo1-f70.google.com [209.85.161.70])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0D9BB60A6F4F
-	for <linux-kernel@vger.kernel.org>; Mon, 14 Dec 2026 01:17:02 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0D9BB60A6F4F
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 699EB6070738
+	for <linux-kernel@vger.kernel.org>; Mon, 14 Dec 2026 01:17:06 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 699EB6070738
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=flex--skhawaja.bounces.google.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=M5gThsH0
-Received: by mail-oo1-f70.google.com with SMTP id 006d021491bc7-71aefbef495so3710326eaf.2
-        for <linux-kernel@vger.kernel.org>; Sun, 13 Dec 2026 17:17:02 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=F9BHCUMJ
+Received: by mail-oo1-f70.google.com with SMTP id 006d021491bc7-71be386bb06so6363888eaf.1
+        for <linux-kernel@vger.kernel.org>; Sun, 13 Dec 2026 17:17:06 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=google.com; s=20260707; t=1797211022; x=1797815822; darn=vger.kernel.org;
+        d=google.com; s=20260707; t=1797211025; x=1797815825; darn=vger.kernel.org;
         h=content-type:cc:to:from:subject:message-id:references:mime-version
          :in-reply-to:date:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=SO+gD34VARONb62smUJB+Vzq0OQMyq+4TdGOzEGPmHU=;
-        b=M5gThsH0hlyhZ55RpYep9flax/KU1GGoFrM8RK0gzO8QIvxhK1UH5c+wq2RxB8lhsE
-         ovosK1NdM6rsbmo61LwNSY80hQRK12C/iEGRmVmRPC4940P3c45uqePcAqUXGxSJSbCc
-         0xy+ZOdSDOjW5QEyPAF1PAXaeLz2+W6cPeUlefgahntGeydCeht8YG5Bx8Pgf4EiGPfm
-         u99SldZRA0e0QW683jPhYhMT2nymOHDXEElzhyYx3jjwHD26kNa7NJhW6xv9EIhFj4tV
-         MyAzlBwq+Ar9EHvS5d3e0INreiMopK152tqDyJ5TRltXnqbIy5blatoUDRe7u5h02V/d
-         EKvA==
+        bh=WN+Qt3lEU15tx/VFfi7QSDLEJBxS7bJknPpcYCzLNqo=;
+        b=F9BHCUMJ2+GoW2rI3yYeL48K6i0kWk3OA0+l9Z706zBd+cI79qRAVPEM59ZpvjFuaI
+         MTBRF3RgUwR6ISa5vvbBo/vZMcPzy0+KIgvRx5Fgob9tANJdW2bq7DQVxBOT9pu7nPrQ
+         fc3KOqrS8xbq6CulKt8IbsmZ0NdhNs6sA97pF/UnUzYBK1LWy1Png+w9iZVe4mmgIGpt
+         RsBiNHN0tYFucDiQQVYZ194oSUkU2DG7MYjwu3If67vXfMT/zXygj5IJ5bXbPGDqYNo7
+         nRWEXrJyTUdYmYzFZrMLI4xbiq2izzCjbKp7gXX4vTrzq+J2aFxvxvXyaMMMG2lAOyxv
+         8p6Q==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797211022; x=1797815822;
+        d=1e100.net; s=20260707; t=1797211025; x=1797815825;
         h=content-type:cc:to:from:subject:message-id:references:mime-version
          :in-reply-to:date:x-gm-message-state:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=SO+gD34VARONb62smUJB+Vzq0OQMyq+4TdGOzEGPmHU=;
-        b=0jQNoJd0YkkZW0C0QGSb+OfQ3RieylqNxQVORlePixxhkPoorzGcLihCQ5/bFTVE+d
-         ZBnT+kIh8XFLVzXIltoSN5OVfzL/FH1P6aJtPMWade6wm3uLttqyj2mDjaxR222WPz5X
-         Uy5jJGZwziVC3BAgSBYTK5MY9RcaiHnfhO6EnTKTL5MLgJXkvLHnCCL5A7Uf4jBsQ/D+
-         mSucdvxVIdD7W3GbXbOqTp1jWKSqVLHEd2Ib+sEk2LG85DaqhyKRH616wb0E3mpAhRB8
-         qHSM5KfSPTegXzrLzL3VCjSVxN7HiH6kj6wh4iKCvL0Lj5KNxZ3p5yoE0U2t/SwQdDs8
-         841g==
-X-Forwarded-Encrypted: i=1; AL+hErET3lMog3BaKCcpQknO73iagT+FqkXum9dIM412l43rZYUZAkl8g1mOboLjgI09fXmcsOiFCZv5xcx0pkU=@vger.kernel.org
-X-Gm-Message-State: APuU4Z8HtqXzV6QtDlxEEfH9RJ57qtt3XezyHDhKKXzWWYFrA50z4stN
-	V6eZ6E86nA0SElJ/nS8DCxB0k+aS5X++njCnwHcI/HKQA37fG7hW2I/04lgifCPaJQDJf2QR6mw
-	vzXMi4mFvuShf5w==
-X-Received: from iliy3.prod.google.com ([2002:a05:6e02:1183:b0:520:6d86:da98])
+        bh=WN+Qt3lEU15tx/VFfi7QSDLEJBxS7bJknPpcYCzLNqo=;
+        b=aVqoNtlrSNsYqtmHnhLGQRX/xjPTz2qsW0QVULRDhJxQD4aFlV0SMbTCHbOrHyBVqW
+         E6DcTfl7Xf5FQGGRaZQ3ELRO7lfw/bJvde3owJmKL/Kx4SU5Ny+6Gv2Fg+Gkw7LsxKNd
+         5a6z8h8EPOfodMqm+Zq6rGf/zNJUkkAfXszjs8pPy0kWmmO7UUJC5g40SaVTlLe3SADk
+         V3hh7yJkOLue0viTw37hEXDjDjr4zMfrW+dUikRG2YreHGzIIxhwBU1nXumwvOSxoGL6
+         2mCieTNmmGIxtvdqZiLo+77Rp784PvMTSIdXbgcWbicYa9MSthKFNAFonJC7KxJxS5dc
+         Vlvw==
+X-Forwarded-Encrypted: i=1; AL+hErFVeaCg08CUu+nfrHCZ7thskN8+mwwnh3iUDfRDCnOrrpAWBjvyzeBKiKBNorwj2DHzi189mAjDi2QHtf0=@vger.kernel.org
+X-Gm-Message-State: APuU4Z9ToqaJxVc6FR3Z5Gte7mekYyNDVMBjiFtrSJDBtYynIahyb6zJ
+	96H8LIXh8I8oq8CD0t3dDliCj//87Y8zk/fw82af/JYxifsVJbzRXAdVFXw7tYThS9hpZ8OwAf8
+	sqrdzLYSwsgkLew==
+X-Received: from ila15-n1.prod.google.com ([2002:a05:6e02:520f:10b0:54b:6fad:75e6])
  (user=skhawaja job=prod-delivery.src-stubby-dispatcher) by
- 2002:a05:6820:179a:b0:717:da:ba3e with SMTP id 006d021491bc7-71c62362abamr5029672eaf.19.1797211021918;
- Sun, 13 Dec 2026 17:17:01 -0800 (PST)
-Date: Mon, 14 Dec 2026 01:16:39 +0000
+ 2002:a05:6820:c8f:b0:71b:7fa1:c95e with SMTP id 006d021491bc7-71c5fbe1857mr4977101eaf.70.1797211025216;
+ Sun, 13 Dec 2026 17:17:05 -0800 (PST)
+Date: Mon, 14 Dec 2026 01:16:42 +0000
 In-Reply-To: <20261214011648.1324877-1-skhawaja@google.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
@@ -81,212 +81,344 @@ Precedence: list
 Mime-Version: 1.0
 References: <20261214011648.1324877-1-skhawaja@google.com>
 X-Mailer: git-send-email 2.56.1.987.g2ec0ab4260-goog
-Message-ID: <20261214011648.1324877-10-skhawaja@google.com>
-Subject: [PATCH v9 09/18] iommu: Add APIs to get iommu and device restored state
+Message-ID: <20261214011648.1324877-13-skhawaja@google.com>
+Subject: [PATCH v9 12/18] iommu/vt-d: Preserve PASID table of preserved device
 From: Samiullah Khawaja <skhawaja@google.com>
 To: Joerg Roedel <joro@8bytes.org>, Will Deacon <will@kernel.org>, 
 	Lu Baolu <baolu.lu@linux.intel.com>, Jason Gunthorpe <jgg@ziepe.ca>, 
 	David Woodhouse <dwmw2@infradead.org>
-Cc: Samiullah Khawaja <skhawaja@google.com>, Pranjal Shrivastava <praan@google.com>, 
-	Robin Murphy <robin.murphy@arm.com>, Kevin Tian <kevin.tian@intel.com>, 
-	Alex Williamson <alex@shazbot.org>, Shuah Khan <shuah@kernel.org>, iommu@lists.linux.dev, 
-	linux-kernel@vger.kernel.org, kvm@vger.kernel.org, 
+Cc: Samiullah Khawaja <skhawaja@google.com>, Robin Murphy <robin.murphy@arm.com>, 
+	Kevin Tian <kevin.tian@intel.com>, Alex Williamson <alex@shazbot.org>, Shuah Khan <shuah@kernel.org>, 
+	iommu@lists.linux.dev, linux-kernel@vger.kernel.org, kvm@vger.kernel.org, 
 	Pratyush Yadav <pratyush@kernel.org>, Pasha Tatashin <pasha.tatashin@soleen.com>, 
 	David Matlack <dmatlack@google.com>, Andrew Morton <akpm@linux-foundation.org>, 
-	Vipin Sharma <vipinsh@google.com>, Ankit Soni <Ankit.Soni@amd.com>, 
+	Pranjal Shrivastava <praan@google.com>, Vipin Sharma <vipinsh@google.com>, Ankit Soni <Ankit.Soni@amd.com>, 
 	Nicolin Chen <nicolinc@nvidia.com>, John Starks <dev@jstarks.net>
 Content-Type: text/plain; charset="UTF-8"
 
-The restored state of the device, domain and IOMMU needs to be fetched
-during boot in the next kernel. Add APIs that can be used to fetch the
-restored state of a device, domain and IOMMU.
+In scalable mode the PASID table is used to fetch the io page tables.
+Preserve and restore the PASID table of the preserved devices.
 
 Signed-off-by: Samiullah Khawaja <skhawaja@google.com>
-Reviewed-by: Pranjal Shrivastava <praan@google.com>
 Reviewed-by: Lu Baolu <baolu.lu@linux.intel.com>
 ---
- drivers/iommu/liveupdate.c       | 70 +++++++++++++++++++++++++++++++
- include/linux/iommu-liveupdate.h | 72 ++++++++++++++++++++++++++++++++
- 2 files changed, 142 insertions(+)
+ drivers/iommu/intel/iommu.c      |   3 +-
+ drivers/iommu/intel/liveupdate.c | 157 ++++++++++++++++++++++++++++++-
+ drivers/iommu/intel/pasid.c      |  10 +-
+ drivers/iommu/intel/pasid.h      |   8 ++
+ include/linux/kho/abi/iommu.h    |  20 ++++
+ 5 files changed, 190 insertions(+), 8 deletions(-)
 
-diff --git a/drivers/iommu/liveupdate.c b/drivers/iommu/liveupdate.c
-index 07edd32dfaf3..22a42f5abe96 100644
---- a/drivers/iommu/liveupdate.c
-+++ b/drivers/iommu/liveupdate.c
-@@ -313,6 +313,76 @@ static int iommu_liveupdate_flb_get_incoming(struct iommu_flb_obj **flb_objp)
- 	return 0;
+diff --git a/drivers/iommu/intel/iommu.c b/drivers/iommu/intel/iommu.c
+index 42361326ee1a..04011c472b82 100644
+--- a/drivers/iommu/intel/iommu.c
++++ b/drivers/iommu/intel/iommu.c
+@@ -3482,7 +3482,8 @@ static struct iommu_device *intel_iommu_probe_device(struct device *dev)
+ 			goto clear_rbtree;
+ 		}
+ 
+-		if (!context_copied(iommu, info->bus, info->devfn)) {
++		if (!context_copied(iommu, info->bus, info->devfn) &&
++		    !dev_iommu_restored_state(dev)) {
+ 			ret = intel_pasid_setup_sm_context(dev);
+ 			if (ret)
+ 				goto free_table;
+diff --git a/drivers/iommu/intel/liveupdate.c b/drivers/iommu/intel/liveupdate.c
+index dc25062a0542..14e74303d844 100644
+--- a/drivers/iommu/intel/liveupdate.c
++++ b/drivers/iommu/intel/liveupdate.c
+@@ -14,6 +14,7 @@
+ #include <linux/pci.h>
+ 
+ #include "iommu.h"
++#include "pasid.h"
+ #include "../iommu-pages.h"
+ 
+ /* 2 tables per bus in scalable mode with upper table at odd bit */
+@@ -489,6 +490,69 @@ void intel_iommu_assert_not_restored(struct intel_iommu *iommu)
+ 		      iommu->name);
  }
  
-+/**
-+ * iommu_for_each_restored_device() - Iterate on restored devices
-+ * @fn: Iterator function to call for each restored device
-+ * @arg: Argument to pass to iterator function
-+ *
-+ * Return: 0 on success, or an error.
-+ */
-+int iommu_for_each_restored_device(iommu_restored_device_iter_fn fn,
-+				   void *arg)
-+{
-+	struct iommu_device_ser *device_ser;
-+	struct iommu_flb_obj *flb_obj;
-+	struct kho_block_set_it it;
-+	int ret;
++enum pasid_lu_op {
++	PASID_LU_OP_PRESERVE = 1,
++	PASID_LU_OP_UNPRESERVE,
++	PASID_LU_OP_RESTORE,
++};
 +
-+	ret = iommu_liveupdate_flb_get_incoming(&flb_obj);
++static int pasid_lu_do_op(void *table, enum pasid_lu_op op)
++{
++	int ret = 0;
++
++	switch (op) {
++	case PASID_LU_OP_PRESERVE:
++		ret = iommu_preserve_pages(table);
++		break;
++	case PASID_LU_OP_UNPRESERVE:
++		iommu_unpreserve_pages(table);
++		break;
++	case PASID_LU_OP_RESTORE:
++		iommu_restore_pages(virt_to_phys(table));
++		break;
++	}
++
++	return ret;
++}
++
++static int pasid_lu_handle_pd(struct pasid_dir_entry *dir,
++			      u32 max_pasid, enum pasid_lu_op op)
++{
++	int max_pde = max_pasid >> PASID_PDE_SHIFT;
++	struct pasid_entry *table;
++	int i, ret;
++
++	for (i = 0; i < max_pde; i++) {
++		table = get_pasid_table_from_pde(&dir[i]);
++		if (!table)
++			continue;
++
++		ret = pasid_lu_do_op(table, op);
++		if (ret)
++			goto err;
++	}
++
++	ret = pasid_lu_do_op(dir, op);
++	if (ret)
++		goto err;
++
++	return 0;
++
++err:
++	if (op != PASID_LU_OP_PRESERVE)
++		return ret;
++
++	while (i > 0) {
++		table = get_pasid_table_from_pde(&dir[--i]);
++		if (!table)
++			continue;
++
++		pasid_lu_do_op(table, PASID_LU_OP_UNPRESERVE);
++	}
++
++	return ret;
++}
++
+ /**
+  * intel_iommu_preserve_device() - Intel IOMMU callback to preserve device state
+  * @dev: Target device
+@@ -500,6 +564,7 @@ int intel_iommu_preserve_device(struct device *dev,
+ 				struct iommu_device_ser *device_ser)
+ {
+ 	struct device_domain_info *info = dev_iommu_priv_get(dev);
++	struct pasid_table *pasid_table;
+ 	int ret;
+ 
+ 	if (!dev_is_pci(dev)) {
+@@ -530,6 +595,22 @@ int intel_iommu_preserve_device(struct device *dev,
+ 
+ 	device_ser->attachment.attachment_id = domain_id_iommu(info->domain,
+ 							       info->iommu);
++
++	if (!sm_supported(info->iommu))
++		return 0;
++
++	pasid_table = intel_pasid_get_table(dev);
++	if (!pasid_table)
++		return -EINVAL;
++
++	ret = pasid_lu_handle_pd(pasid_table->table,
++				 pasid_table->max_pasid,
++				 PASID_LU_OP_PRESERVE);
 +	if (ret)
 +		return ret;
 +
-+	iommu_ser_set_for_each(&flb_obj->device_set, it, device_ser) {
-+		ret = fn(device_ser, arg);
-+		if (ret)
-+			break;
-+	}
++	device_ser->intel.pasid_table = virt_to_phys(pasid_table->table);
++	device_ser->intel.max_pasid = pasid_table->max_pasid;
+ 	return 0;
+ }
+ 
+@@ -541,15 +622,33 @@ int intel_iommu_preserve_device(struct device *dev,
+ void intel_iommu_unpreserve_device(struct device *dev,
+ 				   struct iommu_device_ser *device_ser)
+ {
++	struct device_domain_info *info = dev_iommu_priv_get(dev);
++	struct pasid_table *pasid_table;
 +
-+	liveupdate_flb_put_incoming(&iommu_flb);
-+	return ret;
-+}
-+EXPORT_SYMBOL_GPL(iommu_for_each_restored_device);
++	if (!dev_is_pci(dev))
++		return;
++
++	if (!info)
++		return;
++
++	if (!sm_supported(info->iommu))
++		return;
++
+ 	/*
+ 	 * The context tables preserved during device preservation, in the
+ 	 * preserve_device() callback, might be shared with other devices, so
+-	 * those are unpreserved in the iommu unpreserve() callback. So this
+-	 * callback is kept empty.
+-	 *
+-	 * Once device PASID tables are preserved, the unpreservation of PASID
+-	 * tables will be added here.
++	 * those are unpreserved in the iommu unpreserve() callback.
+ 	 */
++	if (!device_ser->intel.pasid_table)
++		return;
++
++	pasid_table = intel_pasid_get_table(dev);
++	if (!pasid_table)
++		return;
++
++	pasid_lu_handle_pd(pasid_table->table,
++			   pasid_table->max_pasid,
++			   PASID_LU_OP_UNPRESERVE);
+ }
+ 
+ /**
+@@ -595,3 +694,51 @@ void intel_iommu_unpreserve(struct iommu_device *iommu_dev,
+ 	unpreserve_iommu_context_tables(iommu, ser);
+ 	iommu_unpreserve_pages(iommu->root_entry);
+ }
 +
 +/**
-+ * iommu_get_restored_state() - Get restored state of an IOMMU HW
-+ * @token: Token used to preserve this IOMMU HW
-+ * @type: IOMMU type in preserved state
++ * intel_pasid_restore_table() - Restore preserved PASID table for a device
++ * @dev: Restored device
++ * @max_pasid: Maximum supported PASID
 + *
-+ * Gets the preserved state of an IOMMU HW using token and the IOMMU type, and
-+ * marks it as restored.
-+ *
-+ * Return: struct iommu_hw_ser on success, NULL if no preserved state found.
++ * Return: Pointer to restored PASID table directory, or NULL if not preserved.
 + */
-+struct iommu_hw_ser *iommu_get_restored_state(u64 token, enum iommu_type_ser type)
++void *intel_pasid_restore_table(struct device *dev, u64 max_pasid)
 +{
-+	struct iommu_hw_ser *iommu_ser;
-+	struct iommu_flb_obj *flb_obj;
-+	struct kho_block_set_it it;
-+	int ret;
++	struct iommu_device_ser *ser = dev_iommu_restored_state(dev);
 +
-+	ret = iommu_liveupdate_flb_get_incoming(&flb_obj);
-+	if (ret)
++	if (!ser)
 +		return NULL;
 +
-+	mutex_lock(&flb_obj->lock);
-+	iommu_ser_set_for_each(&flb_obj->iommu_set, it, iommu_ser) {
-+		if (iommu_ser->token == token && iommu_ser->type == type) {
-+			iommu_ser->hdr.flags |= IOMMU_SER_FLAG_INCOMING;
-+			break;
-+		}
-+	}
-+	mutex_unlock(&flb_obj->lock);
++	if (ser->hdr.size < offsetofend(struct iommu_device_ser, intel.max_pasid))
++		panic("%s: preserved state is too small (size %u)\n",
++		      dev_name(dev), ser->hdr.size);
++
++	/* No Intel specific features are defined yet */
++	if (ser->intel.features)
++		panic("%s: unsupported preserved state features 0x%x\n",
++		      dev_name(dev), ser->intel.features);
++
++	if (!ser->intel.pasid_table)
++		panic("%s: no preserved PASID table in scalable mode\n",
++		      dev_name(dev));
 +
 +	/*
-+	 * The incoming FLB data is only freed when the live update session
-+	 * finishes, and iommufd does not allow its preserved files to finish,
-+	 * so the returned state stays valid after the reference is dropped.
++	 * MAX PASID of a device should not change as it is read from
++	 * capabilities.
 +	 */
-+	liveupdate_flb_put_incoming(&iommu_flb);
-+	return iommu_ser;
-+}
-+EXPORT_SYMBOL_GPL(iommu_get_restored_state);
++	if (ser->intel.max_pasid != max_pasid)
++		panic("%s: preserved max PASID %llu does not match %llu\n",
++		      dev_name(dev), ser->intel.max_pasid, max_pasid);
 +
- /*
-  * The driver of every preserved IOMMU must restore its state. The IOMMU
-  * drivers are initialized before the late initcalls, so preserved IOMMU state
-diff --git a/include/linux/iommu-liveupdate.h b/include/linux/iommu-liveupdate.h
-index 55af22d6c218..e79c92245e9c 100644
---- a/include/linux/iommu-liveupdate.h
-+++ b/include/linux/iommu-liveupdate.h
-@@ -13,6 +13,16 @@
- #include <linux/liveupdate.h>
- #include <linux/kho/abi/iommu.h>
++	if (ser->intel.restored)
++		goto out;
++
++	if (pasid_lu_handle_pd(phys_to_virt(ser->intel.pasid_table),
++			       ser->intel.max_pasid, PASID_LU_OP_RESTORE))
++		panic("%s: failed to restore preserved PASID table\n",
++		      dev_name(dev));
++	ser->intel.restored = 1;
++
++out:
++	return phys_to_virt(ser->intel.pasid_table);
++}
+diff --git a/drivers/iommu/intel/pasid.c b/drivers/iommu/intel/pasid.c
+index 6a546165e846..5bf2e1b1f1a8 100644
+--- a/drivers/iommu/intel/pasid.c
++++ b/drivers/iommu/intel/pasid.c
+@@ -13,6 +13,7 @@
+ #include <linux/cpufeature.h>
+ #include <linux/dmar.h>
+ #include <linux/iommu.h>
++#include <linux/iommu-liveupdate.h>
+ #include <linux/memory.h>
+ #include <linux/pci.h>
+ #include <linux/pci-ats.h>
+@@ -60,8 +61,13 @@ int intel_pasid_alloc_table(struct device *dev)
+ 
+ 	size = max_pasid >> (PASID_PDE_SHIFT - 3);
+ 	order = size ? get_order(size) : 0;
+-	dir = iommu_alloc_pages_node_sz(info->iommu->node, GFP_KERNEL,
+-					1 << (order + PAGE_SHIFT));
++
++	max_pasid = 1 << (order + PAGE_SHIFT + 3);
++	if (dev_iommu_restored_state(dev))
++		dir = intel_pasid_restore_table(dev, max_pasid);
++	else
++		dir = iommu_alloc_pages_node_sz(info->iommu->node, GFP_KERNEL,
++						1 << (order + PAGE_SHIFT));
+ 	if (!dir) {
+ 		kfree(pasid_table);
+ 		return -ENOMEM;
+diff --git a/drivers/iommu/intel/pasid.h b/drivers/iommu/intel/pasid.h
+index af798a6ee121..6dabe74ea077 100644
+--- a/drivers/iommu/intel/pasid.h
++++ b/drivers/iommu/intel/pasid.h
+@@ -312,6 +312,14 @@ static inline void pasid_set_eafe(struct pasid_entry *pe)
+ 
+ extern unsigned int intel_pasid_max_id;
+ int intel_pasid_alloc_table(struct device *dev);
++#ifdef CONFIG_IOMMU_LIVEUPDATE
++void *intel_pasid_restore_table(struct device *dev, u64 max_pasid);
++#else
++static inline void *intel_pasid_restore_table(struct device *dev, u64 max_pasid)
++{
++	return NULL;
++}
++#endif
+ void intel_pasid_free_table(struct device *dev);
+ struct pasid_table *intel_pasid_get_table(struct device *dev);
+ int intel_pasid_setup_first_level(struct intel_iommu *iommu, struct device *dev,
+diff --git a/include/linux/kho/abi/iommu.h b/include/linux/kho/abi/iommu.h
+index e9910af7a634..7536f60e01c3 100644
+--- a/include/linux/kho/abi/iommu.h
++++ b/include/linux/kho/abi/iommu.h
+@@ -157,6 +157,22 @@ struct iommu_attachment_ser {
+ 	u32 padding;
+ } __packed;
  
 +/**
-+ * typedef iommu_restored_device_iter_fn - Callback for iterating restored devices
-+ * @ser: Pointer to serialized device state
-+ * @arg: User-defined context argument
-+ *
-+ * Return: 0 to continue iteration, or a negative error code to abort.
++ * struct iommu_device_intel_ser - Intel specific state of serialized device
++ * @features: Bitmask of Intel device specific features
++ * @restored: Whether the device state is restored
++ * @padding: Padding
++ * @pasid_table: Physical address of pasid table
++ * @max_pasid: Maximum supported pasid
 + */
-+typedef int (*iommu_restored_device_iter_fn)(struct iommu_device_ser *ser,
-+					     void *arg);
++struct iommu_device_intel_ser {
++	u32 features;
++	u8 restored;
++	u8 padding[3];
++	u64 pasid_table;
++	u64 max_pasid;
++} __packed;
 +
- #ifdef CONFIG_IOMMU_LIVEUPDATE
- int iommu_liveupdate_register_flb(struct liveupdate_file_handler *handler);
- void iommu_liveupdate_unregister_flb(struct liveupdate_file_handler *handler);
-@@ -37,6 +47,47 @@ static inline struct iommu_device_ser *dev_iommu_preserved_state(struct device *
- 	return NULL;
- }
+ /**
+  * struct iommu_device_ser - Serialized state of a device
+  * @hdr: Common object header
+@@ -166,6 +182,7 @@ struct iommu_attachment_ser {
+  * @iommu_phys: Physical address of the serialized IOMMU the device is behind
+  * @attachment: Attachment of the device to its domain
+  * @reserved: Reserved for future common fields.
++ * @intel: Intel specific serialization data
+  */
+ struct iommu_device_ser {
+ 	struct iommu_hdr_ser hdr;
+@@ -175,6 +192,9 @@ struct iommu_device_ser {
+ 	u64 iommu_phys;
+ 	struct iommu_attachment_ser attachment;
+ 	u64 reserved[2];
++	union {
++		struct iommu_device_intel_ser intel;
++	};
+ } __packed;
  
-+/**
-+ * iommu_domain_restored_state() - Get restored state of an IOMMU domain
-+ * @domain: Pointer to struct iommu_domain to get restored state of.
-+ *
-+ * Return: Pointer to restored state on success, NULL on error.
-+ */
-+static inline struct iommu_domain_ser *
-+iommu_domain_restored_state(struct iommu_domain *domain)
-+{
-+	struct iommu_domain_ser *ser;
-+
-+	ser = READ_ONCE(domain->domain_ser);
-+	if (ser && (READ_ONCE(ser->hdr.flags) & IOMMU_SER_FLAG_INCOMING))
-+		return ser;
-+
-+	return NULL;
-+}
-+
-+/**
-+ * dev_iommu_restored_state() - Get restored state of a device
-+ * @dev: Target device
-+ *
-+ * Return: Restored state pointer or NULL.
-+ */
-+static inline struct iommu_device_ser *dev_iommu_restored_state(struct device *dev)
-+{
-+	struct iommu_device_ser *ser;
-+
-+	if (!dev->iommu)
-+		return NULL;
-+
-+	ser = READ_ONCE(dev->iommu->device_ser);
-+	if (ser && (READ_ONCE(ser->hdr.flags) & IOMMU_SER_FLAG_INCOMING))
-+		return ser;
-+
-+	return NULL;
-+}
-+
-+int iommu_for_each_restored_device(iommu_restored_device_iter_fn fn,
-+				   void *arg);
-+struct iommu_hw_ser *iommu_get_restored_state(u64 token, enum iommu_type_ser type);
- int iommu_preserve_domain(struct iommu_domain *domain, struct iommu_domain_ser **ser);
- void iommu_unpreserve_domain(struct iommu_domain *domain);
- int iommu_preserve_device(struct iommu_domain *domain,
-@@ -68,6 +119,27 @@ static inline struct iommu_device_ser *dev_iommu_preserved_state(struct device *
- 	return NULL;
- }
- 
-+static inline struct iommu_device_ser *dev_iommu_restored_state(struct device *dev)
-+{
-+	return NULL;
-+}
-+
-+static inline struct iommu_domain_ser *
-+iommu_domain_restored_state(struct iommu_domain *domain)
-+{
-+	return NULL;
-+}
-+
-+static inline int iommu_for_each_restored_device(iommu_restored_device_iter_fn fn, void *arg)
-+{
-+	return -EOPNOTSUPP;
-+}
-+
-+static inline struct iommu_hw_ser *iommu_get_restored_state(u64 token, enum iommu_type_ser type)
-+{
-+	return NULL;
-+}
-+
- static inline int iommu_preserve_domain(struct iommu_domain *domain, struct iommu_domain_ser **ser)
- {
- 	return -EOPNOTSUPP;
+ /* There are maximum 256 buses, so maximum 512 context tables */
 -- 
 2.56.1.987.g2ec0ab4260-goog
 
