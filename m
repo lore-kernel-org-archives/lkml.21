@@ -1,56 +1,111 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=205.220.180.131
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797261077;
-	b=CWWKrDrwqaX4vb5F/b7th88vs3nS9QcfUZm+snkugn97sUiFOuxU0f/yxgAKQMVWzDCE
-	 t7YT/w50Bp0M+Kp5ZIu83GyeQNxIuG6OTX5m6ithf1DSxSqnQO2qA0Fjca9B7dcma96Xf
-	 pfFXuBM1v1ef2rZnW7xuo20j00WYLLxgFyhgriXDbS+oNBzgCSt320fNOqgcUfOtsE0rw
-	 cP2Jef8V6epBDScTa8dPDwOdrxXpQJ4QjV6DOWinxsDj/crMjhQSYxupdoA3sXu/WZF4J
-	 0IhVbBdc9/9sfgD6JQGzXfwteIWplrVrhSdJZALqqT5mwJkBXXdRbhmYc7TiTxGdkEg==
+	t=1797261121;
+	b=GdFkJH1CiTLbK2mImOBiiee/Jcu6aJH2hfz15QbuFseSMOxrjF0R8vHarckv0qjwHOzi
+	 Dc726yyyA4mNquhIMwfivFnZPAboyVdVjZgfCsQXqX7kctcxwnViXxXagiCpEmxLUQ9IB
+	 lzJGj9yHWnju2MvOEeAvl1PVJbrpZL0CAFCB0eOlkbSUwtnjUF5v9Cw6iNwC30XmnMwv7
+	 OjrFfyGa2lmgeFl8ybG4xg1+YgKBcu4N+bTJCrhP4dIbypuaPZuey4NRS/H91fTbsCADG
+	 BXl+yz6HqVZjlg9AoKe3UcnKhzjlF8qVBMXfHX4k2F0qmrgTLZPTUzOcSeup0a7ydEQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797261077;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 MIME-Version:Content-Type:Content-Disposition;
-	bh=jiKyPJ9ZUncZI/OUygxLWAW7iSd5rxle/nN4Xn9J2SY=;
-	b=ohYIhe1vgBuaBSVVl6xu8mFsxlF1HrzVQj82cPeRgyu5NPmUyULeuI5mJ77y/PxPmmvk
-	 p8p2F1edw+taCHn8xti1O4zIYkvpcivOlh0utE+mIOpf3uvxbDDZpZMhP4oCD7MBOhL1a
-	 N4eidS1zn0ZgBfymoYPJs+QxienHEPYOVtomVduuR48dxosE/3Y3dwUtSL3xG6qt7Qw85
-	 jCc684BRziBEYiGNh12jNFduCCFTmMzTfxff+3cCMugq2V3Nh7glB8aAemudhBvEns6T/
-	 pO9gUwaDyXXJGuUT4r2+OAWeR9892FwTaLD1wzQj694Q/3yIUE0KQdW37+EGWCbWG+A==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797261121;
+	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:
+	 DKIM-Signature:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:X-Received:Received:Message-ID:
+	 Date:MIME-Version:User-Agent:Subject:To:Cc:References:
+	 Content-Language:From:In-Reply-To:Content-Type:
+	 Content-Transfer-Encoding:X-Proofpoint-Spam-Details-Enc:
+	 X-Proofpoint-Spam-Info:X-Proofpoint-ORIG-GUID:X-Authority-Analysis:
+	 X-Proofpoint-GUID:X-Proofpoint-Virus-Version:
+	 X-Proofpoint-Spam-Details;
+	bh=2wYVkuq/h9jR16IQW5gFygbiolSqvmHd5w2AKMW+vzk=;
+	b=coFRMPyTPYsoOtwH1UmmZwwgEs+7VaXcCmAlaAt6FXDv1FUG5AssnuiqbuRuulcH4t65
+	 NiaTtDq7VtdddC7Q6RC5GdT/AGd7H7V8vDLyPrHPaBJQAETSiHIwl6+md9ImVZRK4oDzs
+	 E1BYIvhxygQSib0/ba2Rk93m1VPyQ9EOjIVLLwJJfrmZ+SRVzguUs8yljQERZcipnf3Vk
+	 Ph/q2v5lt9Qc0SNbGKDCNaznXF640acLv7m8K/zaIiAKbL6aBNWsXZn3YimFDgDovmEok
+	 On70EFdZdKZiCuGCOhugJ9KzIpizOtFAN63KyLqQpLUM8jg9BG2+7u4432hxS2bC43g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=HsOcHojS;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=oss.qualcomm.com;
+	spf=pass smtp.mailfrom=oss.qualcomm.com;
+	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=jfycPcZz;
+	dkim=pass header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=aPsCGFRj;
+	arc=none smtp.remote-ip=205.220.180.131
+Received: from mx0b-0031df01.pphosted.com (mx0b-0031df01.pphosted.com [205.220.180.131])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 64ED4606A31D;
-	Mon, 14 Dec 2026 15:11:17 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 595B6606A32D
+	for <linux-kernel@vger.kernel.org>; Mon, 14 Dec 2026 15:12:01 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 595B6606A32D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.qualcomm.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oss.qualcomm.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=HsOcHojS
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id D23581F00936;
-	Mon, 14 Dec 2026 15:11:15 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797261077;
-	bh=jiKyPJ9ZUncZI/OUygxLWAW7iSd5rxle/nN4Xn9J2SY=;
-	h=Date:From:To:Cc:Subject;
-	b=HsOcHojSWPeKORusNJgqUya4nxSoQakg17cZQTQRWP5nekslltZRdHXF4plBixyh+
-	 LOyakZ72tmAJmkHEydWWLVCiVCMEl7FCo6FCm+ym7usx5fpzPYZ8QsWChksehEdWFE
-	 3kHQkPo7HgE/iHnRlWf3zpEyluGg1/wYQSK7gJ2PvXUbIsrovmaj58Ndf3SyyR5AKS
-	 1Go3QUxKMlXRhs4whoAIo7GdcOAN6Bm+QzYQfwkhOUZ6kUwXZVPbYjHXJ6HyEYvPZ0
-	 5gQtPILjk3b3Jnwr4JQXAKcGkBFn3h2PnQc6cCdLsBQuNw67H6zLxOQZPPK/QMA1Io
-	 VYEFb1HUqmGsQ==
-Date: Mon, 14 Dec 2026 15:11:13 +0000
-From: Mark Brown <broonie@kernel.org>
-To: Guenter Roeck <linux@roeck-us.net>
-Cc: Florian Fainelli <f.fainelli@gmail.com>,
-	Florian Fainelli <florian.fainelli@broadcom.com>,
-	Linux Kernel Mailing List <linux-kernel@vger.kernel.org>,
-	Linux Next Mailing List <linux-next@vger.kernel.org>,
-	Sander Speetjens <sander.speetjens@gmail.com>,
-	Victor Chernyakin <chernyakin.victor.j@outlook.com>
-Subject: linux-next: manual merge of the hwmon-staging tree with the broadcom
- tree
-Message-ID: <ayAHETiVRc49wejC@sirena.org.uk>
+	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=jfycPcZz;
+	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=aPsCGFRj
+Received: from pps.filterd (m0279870.ppops.net [127.0.0.1])
+	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BEDk9vg1530899
+	for <linux-kernel@vger.kernel.org>; Mon, 14 Dec 2026 15:12:00 GMT
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
+	cc:content-transfer-encoding:content-type:date:from:in-reply-to
+	:message-id:mime-version:references:subject:to; s=qcppdkim1; bh=
+	2wYVkuq/h9jR16IQW5gFygbiolSqvmHd5w2AKMW+vzk=; b=jfycPcZzma6PZvNL
+	HYcnq1CVKbLEXYi5AcKlsavOh2apIuCqwqtFdTd/eByVnL/2wxfA6H1qaVy93Pyk
+	3QreTHZd9Lm9XRPyTencpGSAboP/QM+fvce6KFfAWEPzjDmdOyfJ+s0UpKjzjfAQ
+	0JIeKfnqQH06v2lB6nO1eD6JS6fCk0Kfi3tCPMp3Grs2lcur3NHCTSQcQPJdanYk
+	ZdXust+vTA5pHr+D5J5UiVXy5h9OAJtfahyZdX5WMC/crJPNW2fAA1uEfYpua6Yq
+	NRZc6ZEWC83eXcUWtd+eBNNSId+zJSkdwDGrTh12xGXCTYmlZ4GUibfyHn3EBsMt
+	mlqRRQ==
+Received: from mail-vk1-f199.google.com (mail-vk1-f199.google.com [209.85.221.199])
+	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jjf9f8w5f-1
+	(version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
+	for <linux-kernel@vger.kernel.org>; Mon, 14 Dec 2026 15:12:00 +0000 (GMT)
+Received: by mail-vk1-f199.google.com with SMTP id 71dfb90a1353d-5f0282786c5so176497e0c.2
+        for <linux-kernel@vger.kernel.org>; Mon, 14 Dec 2026 07:12:00 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=oss.qualcomm.com; s=google; t=1797261120; x=1797865920; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:in-reply-to:from
+         :content-language:references:cc:to:subject:user-agent:mime-version
+         :date:message-id:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=2wYVkuq/h9jR16IQW5gFygbiolSqvmHd5w2AKMW+vzk=;
+        b=aPsCGFRj9gVMCbbZKowpOCJADYeOAMgGFd1v/YxloHosBbXe3WGKuhLFEjH7z2+1jY
+         sgJrd2UHviJKXkGTrCN0cC/WhNujesjzuDnSCoWtOSg7hRJmc1vchIMGipOse7q+Yp7a
+         N0wKHnXQ7JoQf5Jr+/3ZLK5Gj+9+35qkuOcCsjVRviCBNQtTj+Uo2KEkYaNVxINswU25
+         k15D4zY1gdKkcCVPznGuk8sIb+Zk7cIhZLGwu3uPPqH54QggSHviuvtaRJnJsyJUjxBv
+         2pNlsJG9GopE+NvZh0hyQ5I5P4CWYo4d7C86z3kQws0GnJuw3dmAaxnXC6P2vXQ6Vutd
+         sgZQ==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797261120; x=1797865920;
+        h=content-transfer-encoding:content-type:in-reply-to:from
+         :content-language:references:cc:to:subject:user-agent:mime-version
+         :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=2wYVkuq/h9jR16IQW5gFygbiolSqvmHd5w2AKMW+vzk=;
+        b=n5Y0eVsNQ+QBq+nyH+HJWlXdrfHRZE68NEkOeXMGRGE4niIr4lfXlbzuudsRHEvKdC
+         /eLDrKEC+riaE2SaNlRVjLce+8qLTYJs2474PRttWQAyebbsaS/5YB3+m62zarLny4vW
+         NyhE1II0g5E5GcxoxvKdB8nQyntFYu6ZVM4AhaKrWwDnjFMU3MqXr8XEY1mOoT/9yoVZ
+         h0XPprbDRZxh5Xwaj/kuddJb2QHnvxqP9DwpMKB7IGabaHwbmEyZkwCZo5YQoThh9oZ6
+         Hk+FfZWS4sGPajbELGacyzUYHy/0S4s1c/brrDlxiW2/zh3TGxic2wvTHuIhc31wRvGb
+         ChQg==
+X-Forwarded-Encrypted: i=1; AL+hErH7UNW9ocFOReLR120xxiyZKV8glj+5eqsOJeEXyO9MwDSdlUDm75o6nQLP0wn6eo392RfQJj07eubEcAk=@vger.kernel.org
+X-Gm-Message-State: AB4q+uFw2ly38FqzEaRhcqhtHEdD+3B0iIQFseuUHKdzA12jFdL7gnxD
+	skMDrL1qv9EuRQiX9I2fRW4WfG4f36gDRZRJpGYrmzGvHuepZZPqkr7RjFGoPVO4Zsp8z+fBXfH
+	z0orm5JCMIFxU6YhV6D3XUHAOFQW9MrK0Rouf3LqvVFioE1aN999PeZwD2EiTiFaQZYM=
+X-Gm-Gg: AZFdTZfUTr62p6vvnsQwiQCrkjRxBQmF2lZPk4sxg+KqVJF8m6tCGtHHUoMrSAlBTWU
+	tU5SI+p/xtmrHrFc/LRXtVycjHRjAsK6rfPXIsbgXdcJRWxkeOqtj0F8/Zk204cgBRPmZC+pQFR
+	E+JTKtY2wTpUAO/9qsbbCb2g9gprPUB9IUw6Qdc12upKoSk6JFzyyh/4zCa/EqxlhXF5MBbUxxD
+	Ga2vOxoiNmNn6woZZyYjPP950keVB3UsQVo3QBcDaGJOS9yl5Epuhy+yXe+De09Ny+qECxzIA2a
+	V5B8fDNRNvG8FyBCDC8uk8fluN0V3T8aIzfhI7qUDf4tJ18p0qPCoX9uAaGLg57/9xC8mfXWzpZ
+	3/htAObA0Uq8P9ZSXTn+LDmSLzDj19hbzaCsKatDJR/oFTCF9Yb0DPzUUKnOKw7XO24TMBlQ=
+X-Received: by 2002:a05:6122:28:b0:5ea:b7b5:454 with SMTP id 71dfb90a1353d-5f06bfb35bfmr5146674e0c.1.1797261119448;
+        Mon, 14 Dec 2026 07:11:59 -0800 (PST)
+X-Received: by 2002:a05:6122:28:b0:5ea:b7b5:454 with SMTP id 71dfb90a1353d-5f06bfb35bfmr5146610e0c.1.1797261118851;
+        Mon, 14 Dec 2026 07:11:58 -0800 (PST)
+Received: from [192.168.226.72] ([178.235.128.140])
+        by smtp.gmail.com with ESMTPSA id a640c23a62f3a-c5601788eacsm191210466b.27.2026.12.14.07.11.56
+        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+        Mon, 14 Dec 2026 07:11:58 -0800 (PST)
+Message-ID: <45dc50c6-cde9-4b66-ac9d-a0c73100426a@oss.qualcomm.com>
+Date: Mon, 14 Dec 2026 16:11:54 +0100
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -60,101 +115,74 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: multipart/signed; micalg=pgp-sha512;
-	protocol="application/pgp-signature"; boundary="8dKSrvMq3xXG+MFr"
-Content-Disposition: inline
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH v3 3/7] usb: typec: ucsi: glink: Handle a restart of the
+ remote before the work runs
+To: Vladyslav Tymoshchuk <tvlad744@gmail.com>,
+        Bjorn Andersson <andersson@kernel.org>,
+        Konrad Dybcio <konradybcio@kernel.org>,
+        Sebastian Reichel <sre@kernel.org>,
+        Heikki Krogerus <heikki.krogerus@linux.intel.com>,
+        Greg Kroah-Hartman <gregkh@linuxfoundation.org>
+Cc: Neil Armstrong <neil.armstrong@linaro.org>,
+        Abel Vesa <abel.vesa@oss.qualcomm.com>,
+        Jishnu Prakash <jishnu.prakash@oss.qualcomm.com>,
+        Joonhoe Kim <26rote@gmail.com>, Zhendong Liu <yzddmr6@gmail.com>,
+        Jameson Thies <jthies@google.com>,
+        Ivan Ezequiel Rodriguez <ivanrwcm25@gmail.com>,
+        linux-arm-msm@vger.kernel.org, linux-pm@vger.kernel.org,
+        linux-usb@vger.kernel.org, linux-kernel@vger.kernel.org
+References: <20261211161608.1773-1-tvlad744@gmail.com>
+ <20261211161608.1773-4-tvlad744@gmail.com>
+Content-Language: en-US
+From: Konrad Dybcio <konrad.dybcio@oss.qualcomm.com>
+In-Reply-To: <20261211161608.1773-4-tvlad744@gmail.com>
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 7bit
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjE0MDA2MCBTYWx0ZWRfX/pMTwIbSKLhM
+ RgeCH3GRYS7lD67+1d9zX9F5w2Y1kVd7kcbomdZwv+EjEQ05/2XCfSFRhUOTy+VEkEXCZsdgMlX
+ dCkUZuVauo+WtMm/lxsJNWLwfQRy8Pmv/49pC7XsG0onspUmg1EAUupgiuwYOruySe3TJYMgBCq
+ 9NeXgx2BSQRLosP0WgGKloQeByi2hdqMxVJOYmc5AbB6uPX4sf1V9UNr4oVbCf1TpWDRCKcC/ui
+ YNNzSZ+mWcVmTYOXvkXnEoMrji2sNP70q9MR/r4Qfr/Xq9IyqMm+D24ZwZXkkQq5rdQUbQecIDx
+ HfsDXbhgibmyyPrcs/LluwJ2PmtHm94OvYymYTD2lOZeR3m6hpL9ceN5VRu+wgQR8Y42bJ3b0h8
+ mdQMx88qM15CLTFGpp7BIif2IRGq8ETFveFzJN+v/UGVlngNBtxfxIsHbRVgTJtu1A6SUrwYk6k
+ WSAX1u/iterOhwUrd0A==
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjE0MDA2MCBTYWx0ZWRfX04QjDVuNBBYT
+ YLAr0lFK3BcOLOrsrl8HmiLOEJKrvobZJA+Pk32o+OCqHL81JSJ3/Vk8UlrRUkiKZrkIwbutHas
+ 5J+s7UO06XcfWFJ9OYiqX7Eeu8smK3g=
+X-Proofpoint-ORIG-GUID: OHlxd8PRTqu6_qnyOg0NTOf4r5TpB9Qq
+X-Authority-Analysis: v=2.4 cv=Ds7Da2/+ c=1 sm=1 tr=0 ts=6b200740 cx=c_pps
+ a=+D9SDfe9YZWTjADjLiQY5g==:117 a=PRfkaYvzSr8QmIIGAkY2Sg==:17
+ a=8g8cvIIJr64e1QiM:21 a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10 a=s4-Qcg_JpJYA:10
+ a=VkNPw1HP01LnGYTKEx00:22 a=u7WPNUs3qKkmUXheDGA7:22 a=gowsoOTTUOVcmtlkKump:22
+ a=pGLkceISAAAA:8 a=EUspDBNiAAAA:8 a=_PGWNOzAHssHZ3qkpO4A:9 a=QEXdDO2ut3YA:10
+ a=vmgOmaN-Xu0dpDh8OwbV:22
+X-Proofpoint-GUID: OHlxd8PRTqu6_qnyOg0NTOf4r5TpB9Qq
+X-Proofpoint-Virus-Version: vendor=baseguard
+ engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
+ definitions=2026-12-14_03,2026-12-14_01,2025-10-01_01
+X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
+ priorityscore=1501 spamscore=0 lowpriorityscore=0 impostorscore=0
+ suspectscore=0 bulkscore=0 phishscore=0 adultscore=0 malwarescore=0
+ clxscore=1015 classifier=typeunknown authscore=0 authtc= authcc=
+ route=outbound adjust=0 reason=mlx scancount=1 engine=8.22.0-2612040000
+ definitions=main-2612140060
 
+On 12/11/26 5:16 PM, Vladyslav Tymoshchuk wrote:
+> When the remote service goes down and comes back up before
+> register_work runs, the work sees the service running and UCSI already
+> registered, and does nothing, leaving the restarted firmware
+> uninitialized.
+> 
+> Record that the service went down so register_work unregisters and
+> registers UCSI anew. Re-read the service state and clear pd_restarted
+> after ucsi_unregister(), and only mark UCSI registered if
+> ucsi_register() succeeds.
+> 
+> Fixes: 11bb2ffb6793 ("usb: typec: ucsi: Move unregister out of atomic section")
+> Signed-off-by: Vladyslav Tymoshchuk <tvlad744@gmail.com>
+> ---
 
---8dKSrvMq3xXG+MFr
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-Content-Transfer-Encoding: quoted-printable
+Reviewed-by: Konrad Dybcio <konrad.dybcio@oss.qualcomm.com>
 
-Hi all,
-
-Today's linux-next merge of the hwmon-staging tree got conflicts in:
-
-  drivers/hwmon/Makefile
-  drivers/hwmon/Kconfig
-
-between commit:
-
-  a2227d693bb80 ("hwmon: add Raspberry Pi PMIC driver")
-
-=66rom the broadcom tree and commit:
-
-  912abfdbb5a94 ("hwmon: Add Razer PWM PC Fan Controller driver")
-
-=66rom the hwmon-staging tree.
-
-I fixed it up (see below) and can carry the fix as necessary. This
-is now fixed as far as linux-next is concerned, but any non trivial
-conflicts should be mentioned to your upstream maintainer when your tree
-is submitted for merging.  You may also want to consider cooperating
-with the maintainer of the conflicting tree to minimise any particularly
-complex conflicts.
-
-diff --cc drivers/hwmon/Kconfig
-index 73d38ebcc78c7,9dbe74acb1dab..0000000000000
---- a/drivers/hwmon/Kconfig
-+++ b/drivers/hwmon/Kconfig
-@@@ -2032,17 -2063,16 +2075,27 @@@ config SENSORS_RASPBERRYPI_HWMO
-  	  This driver can also be built as a module. If so, the module
-  	  will be called raspberrypi-hwmon.
- =20
- +config SENSORS_RASPBERRYPI_PMIC
- +	tristate "Raspberry Pi PMIC monitor"
- +	depends on RASPBERRYPI_FIRMWARE || (COMPILE_TEST && !RASPBERRYPI_FIRMWAR=
-E)
- +	help
- +	  If you say yes here you get support for the PMIC
- +	  voltage, current and temperature sensors on the Raspberry Pi 5,
- +	  accessed via the firmware mailbox interface.
- +
- +	  This driver can also be built as a module. If so, the module
- +	  will be called raspberrypi-pmic-hwmon.
- +
-+ config SENSORS_RAZER_PWM_PC_FAN_CONTROLLER
-+ 	tristate "Razer PWM PC Fan Controller"
-+ 	depends on USB_HID
-+ 	help
-+ 	  This driver provides support for the 8-channel Razer PWM PC Fan
-+ 	  Controller.
-+=20
-+ 	  This driver can also be built as a module. If so, the module
-+ 	  will be called razer_pwm_pc_fan_controller.
-+=20
-  config SENSORS_SL28CPLD
-  	tristate "Kontron sl28cpld hardware monitoring driver"
-  	depends on MFD_SL28CPLD || COMPILE_TEST
-diff --cc drivers/hwmon/Makefile
-index 33bcd57eac335,903b93f47fba3..0000000000000
---- a/drivers/hwmon/Makefile
-+++ b/drivers/hwmon/Makefile
-@@@ -212,7 -214,7 +215,8 @@@ obj-$(CONFIG_SENSORS_PT5161L)	+=3D pt5161
-  obj-$(CONFIG_SENSORS_PWM_FAN)	+=3D pwm-fan.o
-  obj-$(CONFIG_SENSORS_QNAP_MCU_HWMON)	+=3D qnap-mcu-hwmon.o
-  obj-$(CONFIG_SENSORS_RASPBERRYPI_HWMON)	+=3D raspberrypi-hwmon.o
- +obj-$(CONFIG_SENSORS_RASPBERRYPI_PMIC) +=3D raspberrypi-pmic-hwmon.o
-+ obj-$(CONFIG_SENSORS_RAZER_PWM_PC_FAN_CONTROLLER) +=3D razer_pwm_pc_fan_c=
-ontroller.o
-  obj-$(CONFIG_SENSORS_SBTSI)	+=3D sbtsi_temp.o
-  obj-$(CONFIG_SENSORS_SCH56XX_COMMON)+=3D sch56xx-common.o
-  obj-$(CONFIG_SENSORS_SCH5627)	+=3D sch5627.o
-
---8dKSrvMq3xXG+MFr
-Content-Type: application/pgp-signature; name="signature.asc"
-
------BEGIN PGP SIGNATURE-----
-
-iQEzBAABCgAdFiEEreZoqmdXGLWf4p/qJNaLcl1Uh9AFAmsgBxAACgkQJNaLcl1U
-h9CvdAf9Fs/1AZSsD0jGsYGul3i1wrE5vbCqvnQRo/zfwYDi6PvT0kHbRYFqlfZ8
-GF/idGvt0zkQTYZ1vqSYGRGUgBlqJNvUOExHRjS3PfHWjcjI6pwfs65Ssak9uHoz
-2DEc332AHGRmoNSjH39dTbt7VClkUZKUsdM5WM3sXhcVe4BYWu52GFPXGp1ZhKAs
-RDjaBbgDo2ASrqmRpKxWLuwLxmdyx4MCTiWE84hiNWXnRkEbezSk5gJchpS/0xqE
-LooQuI7onMncUm8Zl6qOTeBZUvLgWjpOOMbteSYh0FtTamKoNk1/rD7dVCHdYRGR
-E7s3JJAFRJaVxrD+60WuK8XY4UoRJQ==
-=HSvj
------END PGP SIGNATURE-----
-
---8dKSrvMq3xXG+MFr--
+Konrad
