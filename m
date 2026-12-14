@@ -1,59 +1,61 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=115.124.28.75
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797236567;
-	b=BjHGDZC8pfHa0KzWC01zBQfsYMnK4to22KkNV6p+U6pRQDMnI/SmmT+FCr/ExALXW/M8
-	 LFIyuTYBh0vSJTrLt7E1w8vZmGf2JVn0iNiEEemnmj+t2NyorqhW2KCVUe4saL+f0MyeE
-	 /2TjemVOjZoeXe4h7MAeCjKNeuDruZkj2wZy1vGJLaadsu9ZX0hpwoMhVO0W2T/JxP34h
-	 iVFn8rn9zQ3CHeOxCI2jwC1kCtmGOImbkL+UFMgCO87wJZDQ62BJvAN3VvWwBfqIG6bfZ
-	 zISnDgL8Tgv2/maCjOzFQkR03Z47mGh6yiIUY88gr7QJTJZjv7Ok7SehMZM6f1G1cwA==
+	t=1797236571;
+	b=cUZN2A3kyDYBO1W56UYBA8NOd7/C7ELqdknaDcTsL6h6fPNV/0E7fznBWQq1RlhAW9wy
+	 +RNAf5iQIWIFWI+ZihYaYm2KTFp7ncCMd/BQLz9VP9N9pt0mp5Ml1Tw46wucdiVeN50JQ
+	 qGBV8Gz4xtMnmlSLEeAi8SNr0S818w1O3Ves8nRjz8gXva7C1tLw9tpcgSO6TZA5Z8WaB
+	 LeT+AqY5RsiI91hFMqFdsgB8tMKEbt2JSIuoEbVz6BdTONPQ/5lnxsmPiZUMCgiijmHww
+	 NPc225p2agHBzg9fi1KdUqKpeBW3xrX83j1hA38Gk42ogyXOn2JdU4ZBGXjB/yCngNQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797236567;
-	h=DMARC-Filter:DKIM-Signature:X-Alimail-AntiSpam:Received:From:To:Cc:
-	 Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=2v7iUwUMCEyH7np4mEsJ13dCiYNbl+G0CEvvEo4kMks=;
-	b=0X54M8kAI3SA4kSYMaQewfDO91sYl2GgDHVaJPmF47V6NUsWZ7Q7mrnISsf3JU/eT10Z
-	 dOnQDcmICbOPFMCjXQsLMHwMHyTbqEgpFBjkuBcCkTYf9/shvukBeXURTnN+teGvrmYJ/
-	 es7jkZ+yq+IE52LyOvapkVeAfw704NVtnQh4zN+9rbvf0077TaLC7p6/oI2D2jZ18W3TW
-	 HHOjscvwin7GcT7BrJxLUzWV4KvnLlv6TTuecrJDvVzbihX/Ot0g3Z8q7Fvs6JeBD5qsk
-	 Ih73KopE1tjVlXbRQzWUkJ0dCE/HoBaXG1UNVrclq3IOGIvJfv8ojrEDe9mcEHLcqhg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797236571;
+	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
+	 In-Reply-To:References:X-sashiko-severity:Content-Type:
+	 Content-Transfer-Encoding:MIME-Version;
+	bh=PIZDdu4SE8QxllSE+d4UJi/Pawze9gShhveevCGkOHM=;
+	b=uCycC74skao9bHkSmgVCDsKzt8HGprG2PYBjK/V08QqBkvhjwuqb+/NF5ehlA2kBQvE+
+	 jAB0sNvmYNxO/kN66Gb0bhLMpo0btUodroXbhkK539nxOb6WUpPah8LppvCyDeo5pQu/Y
+	 aiOkDmrszvaB+ettqumIrhzW73Xk/OLjL9ks7oEfQ1LH9QUNTfdKlTO5nwkb1Edw2aWa5
+	 TL2GtqutwfAjqq2UQvcEustMAOHlZgcLTkkECWlEQhFu0+4GyolHnU55ahUXf+VkS9gAw
+	 y2Vebjg+xiEVaPbSQXLKjyCkPDNgrrzLzemT1BmS4KvBoMqxl+ylTPcf9M7ZrT5pfKA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=none header.from=xiaopeng.com;
-	spf=pass smtp.mailfrom=xiaopeng.com;
-	dkim=pass header.d=xiaopeng.com header.i=@xiaopeng.com header.a=rsa-sha256 header.s=default header.b=pALVpa38;
-	arc=none smtp.remote-ip=115.124.28.75
-Received: from out28-75.mail.aliyun.com (out28-75.mail.aliyun.com [115.124.28.75])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=i9+pRMgz;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DEE4060A2602;
-	Mon, 14 Dec 2026 08:22:45 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org DEE4060A2602
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=xiaopeng.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=xiaopeng.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2851660A2612;
+	Mon, 14 Dec 2026 08:22:51 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=xiaopeng.com header.i=@xiaopeng.com header.a=rsa-sha256 header.s=default header.b=pALVpa38
-DKIM-Signature:v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=xiaopeng.com; s=default;
-	t=1797236556; h=From:To:Subject:Date:Message-ID:MIME-Version;
-	bh=2v7iUwUMCEyH7np4mEsJ13dCiYNbl+G0CEvvEo4kMks=;
-	b=pALVpa38ReP+NvjoPKFqyMfrLg49zVdyRRPkN2rD/eH9WmvDAEHs52thFXf7mXM5xk4havP9iD2o+EfkHD7kL7EuBR3n1z6tzrZPENZiZvdjy94KZkUv/LHUy2b2epseeaxb+x9sCXVrO0Ryo4JRhUcprGWbHMGMH7Uq0+MflVc=
-X-Alimail-AntiSpam:AC=CONTINUE;BC=0.07519045|-1;CH=green;DM=|CONTINUE|false|;DS=CONTINUE|ham_regular_dialog|0.00504521-0.00274925-0.992206;FP=3961619261158027153|0|0|0|0|-1|-1|-1;HT=maildocker-contentspam033037071049;MF=zhugl3@xiaopeng.com;NM=1;PH=DS;RN=5;RT=5;SR=0;TI=SMTPD_---.kNLqfxZ_1797236555;
-Received: from DESKTOP-UL5U09E.xiaopeng.local(mailfrom:zhugl3@xiaopeng.com fp:SMTPD_---.kNLqfxZ_1797236555 cluster:ay29)
-          by smtp.aliyun-inc.com;
-          Mon, 14 Dec 2026 16:22:36 +0800
-From: Guanglei Zhu <zhugl3@xiaopeng.com>
-To: Will Deacon <will@kernel.org>,
-	Mark Rutland <mark.rutland@arm.com>
-Cc: Leo Yan <leo.yan@arm.com>,
-	linux-perf-users@vger.kernel.org,
-	linux-kernel@vger.kernel.org
-Subject: [PATCH v2] perf: arm-ccn: validate the comparison mask index of a watchpoint
-Date: Mon, 14 Dec 2026 16:22:35 +0800
-Message-ID: <20261214082235.52808-1-zhugl3@xiaopeng.com>
-X-Mailer: git-send-email 2.43.0
-In-Reply-To: <20261211101653.1859825-1-zhugl3@xiaopeng.com>
-References: <20261211101653.1859825-1-zhugl3@xiaopeng.com>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=i9+pRMgz
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 3B59B1F01571;
+	Mon, 14 Dec 2026 08:22:50 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797236571;
+	bh=PIZDdu4SE8QxllSE+d4UJi/Pawze9gShhveevCGkOHM=;
+	h=Subject:From:To:Cc:Date:In-Reply-To:References;
+	b=i9+pRMgzU5MuChuTafMP7xoFWuADiFlRopIOCZP5nn4D6toIX282VuxFWAabJtIa5
+	 uSTft24xRRyiCWOvIkuGnWhEnABydXLZod3KBbv38ywcAXodSwKnMJ1mkniFE3rhqO
+	 wsn/lT/Kv7GDPXRXlWlf1cdD45W/m483MxNBu+t2AuU2FJB56p1jxeId1TcIar3Fk8
+	 Hxn554a+fNojyLjKV3WCpEB0gNWmx6qoyOsg1UVR4uZmDkshoFzWAGsiVLsz2kGAbc
+	 LRSPqUbpT0TECcetx7pzZqdSMgAAUKJ+BNnjbddrMXBWC/kbPPhr4EJzpzy1sygk7B
+	 ciI3xpcQ+tYHg==
+Subject: Re: [PATCH ipsec] xfrm: iptfs: fix KASAN slab-out-of-bounds write of
+ the mac header
+From: netdev-bot+sashiko@kernel.org
+To: piyus@iiitd.ac.in
+Cc: steffen.klassert@secunet.com, herbert@gondor.apana.org.au,
+ davem@davemloft.net, edumazet@kernel.org, kuba@kernel.org, pabeni@redhat.com,
+ willemb@google.com, netdev@vger.kernel.org, ipsec@lists.linux.dev,
+ horms@kernel.org, linux-kernel@vger.kernel.org, kapil@presceralabs.ai,
+ chopps@labn.net
+Date: Mon, 14 Dec 2026 08:22:49 +0000
+Message-ID: <179723656975.3136.12052041456083879025@kernel.org>
+In-Reply-To: <20261210075114.2258219-1-piyus@iiitd.ac.in>
+References: <20261210075114.2258219-1-piyus@iiitd.ac.in>
+X-sashiko-severity: Medium
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 8bit
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -63,59 +65,141 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
 
-From: Liu Chao <liuc63@xiaopeng.com>
+Thank you for your contribution! Sashiko AI review found 1 potential
+issue(s) to consider.
 
-A watchpoint event carries the index of the comparison mask that the DT
-should apply in bits 30 to 33 of attr.config:
+Critical: 0 · High: 0 (1) · Medium: 1 · Low: 0
 
-    u64 mask_l = ccn->dt.cmp_mask[CCN_CONFIG_MASK(event->attr.config)].l;
-    u64 mask_h = ccn->dt.cmp_mask[CCN_CONFIG_MASK(event->attr.config)].h;
+If you believe none of the issues are legitimate, please reply to each
+issue of Medium severity or higher and explain why the AI is wrong.
+If any of them are legitimate and you plan to respin, please let patchwork
+know by including "pw-bot: cr" as a separate line at the end of your reply
+(one such reply per series is enough).
 
-cmp_mask[] holds one entry per event counter plus the four predefined
-masks, and the field is four bits wide, so a value of 12 or more makes the
-watchpoint read the two masks from outside of the array.  The masks are
-then programmed into the watchpoint, and their contents are whatever
-follows in the allocation.
+- [Medium] The commit message describes a bug that the target tree has
+  already fixed, and the code it adds can never run.
 
-Check the index when the event is initialized, next to the other
-validation of the event configuration.
+Pre-existing issues:
+- [High] This problem wasn't introduced by this patch, but it sits on the
+  exact lines the patch changes.
 
-Fixes: a33b0daab73a ("bus: ARM CCN PMU driver")
-Cc: stable@vger.kernel.org
-Signed-off-by: Liu Chao <liuc63@xiaopeng.com>
-Signed-off-by: Guanglei Zhu <zhugl3@xiaopeng.com>
----
- drivers/perf/arm-ccn.c | 9 +++++++++
- 1 file changed, 9 insertions(+)
+--
 
-Compare the index with ARRAY_SIZE(ccn->dt.cmp_mask) instead of the
-number of counters plus masks, and print it as %llu, as suggested by the
-reviewer.  Add the Fixes tag.
+xfrm: iptfs: fix KASAN slab-out-of-bounds write of the mac header
 
-Compiled in an arm64 allmodconfig build (zero warnings).  Requires ARM CCN hardware; not exercised at runtime.
+This patch adds a skb_cow_head() call in __input_process_payload() before
+the outer mac header is copied in front of a newly allocated inner skb.
+If skb_cow_head() fails, the inner packet is dropped and
+LINUX_MIB_XFRMINBUFFERERROR is incremented. The goal is to stop the
+mac_header offset from wrapping when mac_len exceeds the skb headroom.
 
-diff --git a/drivers/perf/arm-ccn.c b/drivers/perf/arm-ccn.c
-index 0c69165e0..5e0663b0a 100644
---- a/drivers/perf/arm-ccn.c
-+++ b/drivers/perf/arm-ccn.c
-@@ -743,6 +743,15 @@ static int arm_ccn_pmu_event_init(struct perf_event *event)
- 	type = CCN_CONFIG_TYPE(event->attr.config);
- 	event_id = CCN_CONFIG_EVENT(event->attr.config);
- 
-+	/* A watchpoint event names one of the comparison masks of the DT */
-+	if (event_id == CCN_EVENT_WATCHPOINT &&
-+	    CCN_CONFIG_MASK(event->attr.config) >=
-+	    ARRAY_SIZE(ccn->dt.cmp_mask)) {
-+		dev_dbg(ccn->dev, "Invalid cmp mask index %llu\n",
-+			CCN_CONFIG_MASK(event->attr.config));
-+		return -EINVAL;
-+	}
-+
- 	/* Validate node/xp vs topology */
- 	switch (type) {
- 	case CCN_TYPE_MN:
+> diff --git a/net/xfrm/xfrm_iptfs.c b/net/xfrm/xfrm_iptfs.c
+> index 9c24849787396..b8cd47cefed2b 100644
+> --- a/net/xfrm/xfrm_iptfs.c
+> +++ b/net/xfrm/xfrm_iptfs.c
+> @@ -1162,6 +1162,13 @@ static bool __input_process_payload(struct xfrm_state *x, u32 data,
+>  			skb->protocol = protocol;
+>  			if (old_mac) {
+>  				/* rebuild the mac header */
+> +				if (skb_cow_head(skb, first_skb->mac_len)) {
+> +					XFRM_INC_STATS(net,
+> +						       LINUX_MIB_XFRMINBUFFERERROR);
+> +					kfree_skb(skb);
+> +					data += capturelen;
+> +					continue;
+> +				}
+
+[Severity: Medium]
+Can this skb_cow_head() call ever fail here? The commit message says:
+
+  The new skb comes from iptfs_alloc_skb() with only
+  XFRM_IPTFS_MIN_L2HEADROOM bytes of headroom, 80 on x86-64.  Nothing
+  checks that the mac header fits, and it can be longer.
+
+The tree this applies to already has commit 818dce1fc13f ("xfrm: iptfs:
+reserve room for the outer MAC header in new inner skbs"). That commit has
+the same Fixes: tag and Cc: stable. It makes iptfs_alloc_skb() reserve
+room for the template's mac_len:
+
+net/xfrm/xfrm_iptfs.c:iptfs_alloc_skb() {
+    ...
+	if (!l3resv) {
+		resv = XFRM_IPTFS_MIN_L2HEADROOM;
+		...
+		if (unlikely(tpl->mac_len > resv))
+			resv += ALIGN(tpl->mac_len - resv, L1_CACHE_BYTES);
+    ...
+	skb_reserve(skb, resv);
+}
+
+Both allocators that reach this block use first_skb as the template:
+
+  iptfs_pskb_add_frags(first_skb, ...)
+    iptfs_alloc_skb(tpl, copy_len, false)
+
+  iptfs_pskb_extract_seq(...)
+    iptfs_alloc_skb(st->root_skb, skblen, false)
+
+Here st->root_skb is first_skb. The new skb is freshly allocated and not
+cloned, so skb_headroom(skb) >= first_skb->mac_len and __skb_cow() should
+return 0. If so, the XFRMINBUFFERERROR / kfree_skb() / continue branch
+can never run.
+
+The test base named below the cut line, d70570cf8003, does not appear to
+contain 818dce1fc13f. That would explain why KASAN reproduced there.
+
+Should this patch be dropped as superseded, or reworded as hardening on
+top of 818dce1fc13f? As written, the commit message describes an
+out-of-bounds write that a user in a user namespace can trigger. Together
+with the Cc: stable tag, it suggests the current tree is still affected.
+
+>  				skb_set_mac_header(skb, -first_skb->mac_len);
+>  				memcpy(skb_mac_header(skb), old_mac, first_skb->mac_len);
+>  				eth_hdr(skb)->h_proto = skb->protocol;
+
+[Severity: High]
+This isn't a bug introduced by this patch, but it is on the lines being
+changed. Is this h_proto store safe when first_skb->mac_len is smaller
+than ETH_HLEN?
+
+old_mac only records whether a mac header was set, not how long it is:
+
+	old_mac = skb_mac_header_was_set(skb) ? skb_mac_header(skb) : NULL;
+
+ESP can arrive on an L3 device with no link-layer header, such as tun in
+IFF_TUN mode, PPP/PPPoE, ipip/sit/ip6tnl or non-NBMA ipgre. Then the mac
+header is set but mac_len is 0. skb_set_mac_header(skb, 0) points at the
+inner IP header that was just copied in, and the eth_hdr(skb)->h_proto
+store overwrites bytes 12-13 of that header.
+
+For IPv4 this overwrites the first two bytes of saddr. After
+xfrm_input(skb, 0, 0, -2) re-injects the packet, the ip_fast_csum() check
+in ip_rcv_core() fails and the packet is dropped.
+
+For IPv6 it overwrites part of saddr. iptfs_complete_inner_skb() sets
+ip_summed to CHECKSUM_NONE, so the transport checksum either drops the
+packet or it is delivered with a corrupted source address. Any mac_len
+from 1 to 13 gives the same overwrite.
+
+The reuse path earlier in __input_process_payload() already guards the
+same store:
+
+	skb_mac_header_rebuild(skb);
+	if (skb->mac_len)
+		eth_hdr(skb)->h_proto = skb->protocol;
+
+xfrm4_remove_tunnel_encap() and xfrm6_remove_tunnel_encap() in
+net/xfrm/xfrm_input.c guard it the same way.
+
+This affects every inner packet that takes the new-skb path. That
+includes the second and later packets of each aggregated payload.
+
+Should this block be gated on first_skb->mac_len? Ideally the h_proto
+write would require mac_len >= ETH_HLEN.
+
+>  			}
+>  		}
+
 -- 
-2.43.0
-
+Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261210075114.2258219-1-piyus%40iiitd.ac.in
