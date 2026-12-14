@@ -1,78 +1,73 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797248605;
-	b=VtJIqA2vS96Ne2A4THHrIxsHLfTYoTfroaG9RVr02pUej5ur+lRUOAptreAGAExfAVYT
-	 ausSD0YC98otBk8vlonlzgEJuwlVFW1uLSAXTIkI9px4VTijryewKxx72cqqvwp5wuRGz
-	 EN8CrKUiFiFGzGl04PaLFBWp5eqbLDunt1jt4teiZPB5zRX2qcISt0hKRl6vXngRcAPyI
-	 NymiwhPw13z0cW/wSk9zSOfZf8dLr9oWCJvHGZrJDp6/OcFXFyW5sXbpuR1kcHR54pCxc
-	 t01QeBdkzNW/RTwz5ol7kIdrIbP5BKWdnXpY22Qh72PonPusNr6/VfIuXdEOtvN8/dg==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797248605;
-	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
-	 Content-Type:Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=VoO5psaD9DFnzn5bc1zZcOjZ9Zx/iOn4te5QyeYQEoQ=;
-	b=0Enc17hczZLV39VxoaBCmLUjYnHBVxnYED1aOejOtdMIkcMxJJGKOmBnxzCp8ZB4bkbH
-	 7hHe6nh/FaddpUTO4+Fb4fFIbKFCSa5grkPjrv6HkNS8Dtik8jzpOd9GE3qyuu/LK89Lq
-	 JPPVRQ8+p0cmGrIv68BswKCmTEAtCCFzRq5f5ExLOHwQDW2wkI/8ozA55JFvafoRkUcdS
-	 vETcXE6tLE7KqKzXqZ82Ai12k7+yPxt2sV5m70VmcphJAnPoaIIb/D6AKOvMK1/7oFlKX
-	 vNY3cNtmBEfl3nFadx7E9q/K4zma1OiD2XJ8WcSL83QAkCdouwjpi1Y1RfE6dhRLeVQ==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=UgyqjBlC;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
-	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 673C8606A691;
-	Mon, 14 Dec 2026 11:43:25 +0000 (UTC)
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=UgyqjBlC
-Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
-ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1797248605;
-	b=BOkt1aGOeOikoosnSfVf1gXHqThe6u3RU8Ku8b3+EN8JI+5YtWw0uiRW5T0ep9aiBsNZ
-	 4Pxzw9Jgtm5rgWYoT5Q7uN60L0/uP9D68UWgDuVSZTxu82KZJxJZlbYF9sC44oGLWCkYj
-	 XmM5Khb9wVuKRX92jG9kkMQNYlj039NE5eLgZTlObL9Es7abrDaUYvZvXvyRvEeQyC33n
-	 EZQ6HQCxJq9aWhip5g/ee5p0ulpMCTzRQXIIzqPFVagl1FLdy1ARzPEGnRG0VmkXp9PcX
-	 /I7I8ujC2th1RLrrTWe4LssS9Amf1Pi3oHpTiM176VL2acnw8RGZzKM9ww3iDy3Soeg==
-ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1797248605;
-	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
-	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=VoO5psaD9DFnzn5bc1zZcOjZ9Zx/iOn4te5QyeYQEoQ=;
-	b=vtvwtuIr50QXXgk2kZ3LVG9BMR0LoCXdp6fJyNVuUdKGkubmiP9yzrGRNTTLQRo8X41R
-	 Oo3EZFy1VelHFH/TVYlMLMYCGRQLwmPaMp0ak9p9LLSyNtNIVkb0fHCj/si1m+D+JYGY1
-	 SvOhnKfyI7y47Cnw1C8tnkA8qxLkA26wwID9HetYP1gtrLztQp8G35qam1KKIEjXI/Jlb
-	 fpbcKhOSlLX+01SEPW6PB6YNi0HfzbKMtrUrk0KniHiI6tiGEnpD6lilE5mDOjHEkF5nf
-	 CVAps9NAN+uX0itgPt1+PL3CfP3BrEImVQqHod0U+lCUJrapa46LM/hP5w+4R4IqQVA==
-ARC-Authentication-Results: i=1; smtp.kernel.org; 
-	arc=none smtp.remote-ip=100.80.115.77
-Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.246.84.56
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1797248644;
+	b=gLxrQvIT+9pstdX70oaPXC868mHAmqDnVDnwnoCJ0vQWSABEIgl7RFLtas+wvodRlycE
+	 6OnBgRwTaZIOseD8In7Vo85fjzE3qh+gYPvvVJvmKuvtMSGHkovTFao2nTr8Sg93K29sL
+	 v2eacQJ8TXhd+4zuUmtTAfYY5unnZgGeYb09ql9fH+vBBD0o1xKmliStq3luJMqDr0g5S
+	 H7RCGc7y1NP/nkwIBTKtB4edsL+oj3nAMD4zrM86+p5ZelX7Hmv55jAjVBGWUSeLoGZ4u
+	 JXM4tBJgSRKO+huLBK25RQBzmzDP7DAtnSmlp3yz7HBQOCT4IotblOHOtuwGdqfJwuQ==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797248644;
+	h=DMARC-Filter:Received:Received:Received:DKIM-Signature:From:To:Cc:
+	 Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding:X-Last-TLS-Session-Version;
+	bh=lSgRenJ6iqFhxRLb94DPYDeI7M6NcSsrOx2tmgBFqKE=;
+	b=IeLEgP/Yu6NLkGquRjhlUO+o2SX/DNwTgyCozkE1ropRX7Acuk+K4HyFCaJh84LqBUT4
+	 x/M19JOaaUHE2hjmI0Z3QIL8ZJMGpZ4aEAJJJRPAuduS+uqFjc2/a/8+raNJt1AHFqThR
+	 3GpPh7npdVAbkkqEGIzU+yOOGTE33jkI269cu9rLLdgA9TqBSZHZ2kjdXfm1HGeriUY8O
+	 NyuSIX6SGgXbswGunSDbHf6Jv+V0qQ/Q8GF9SBytkqXtbPzyTWPfEEe96wAVXTKH8hudE
+	 sbBknU5U1qoDerDd5Q7BNz2DDD2V+7n8jGrGRL26SzI4XcIUp/itb0cKuGoZRKI+JGA==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=bootlin.com;
+	spf=pass smtp.mailfrom=bootlin.com;
+	dkim=pass header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=mOVBr6An;
+	arc=none smtp.remote-ip=185.246.84.56
+Received: from smtpout-02.galae.net (smtpout-02.galae.net [185.246.84.56])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id D48CE1F0156D;
-	Mon, 14 Dec 2026 11:43:22 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797248605;
-	bh=VoO5psaD9DFnzn5bc1zZcOjZ9Zx/iOn4te5QyeYQEoQ=;
-	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
-	b=UgyqjBlCyiQASYV/5WiuxPNYJDU8GhWzx1txTdfjcCFM+2lNnHys8r6luXM1ew8Oh
-	 WDPwIJMvND733jeKyG8+hRYhECEZJtN/WMH/3dnbA1Eu+kiS8xIdQP2CRMxNENkKg1
-	 BPBqQ8OPJoB8ERh+iNtmyh14dDpjv/nw/3TjsVKZHWSHO1w0brVwOmSEY+PNglLueH
-	 vwn7BjdMdV/baeyLdfQE+w8DGbPJuPa91ix5Kn2NPZxYwxGkbI1y1ipn95w9wSfVlv
-	 w8K0GCHajBvHaVwu2mEOnVNuM+T6uv61US6gRMbwNZ73x6XlNox79GJIdfSYXT+lEM
-	 ibwEHT99Prypw==
-Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id 181CB53B50;
-	Mon, 14 Dec 2026 11:43:22 +0000 (UTC)
-From: Han Gao via B4 Relay <devnull+gaohan.iscas.ac.cn@kernel.org>
-Date: Mon, 14 Dec 2026 19:43:13 +0800
-Subject: [PATCH v5 05/12] dt-bindings: timer: add Zhihe A210 CLINT
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 10D0D606A327
+	for <linux-kernel@vger.kernel.org>; Mon, 14 Dec 2026 11:44:03 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 10D0D606A327
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=bootlin.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=bootlin.com
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=mOVBr6An
+Received: from smtpout-01.galae.net (smtpout-01.galae.net [212.83.139.233])
+	by smtpout-02.galae.net (Postfix) with ESMTPS id 9B3771A19FE;
+	Mon, 14 Dec 2026 11:44:02 +0000 (UTC)
+Received: from mail.galae.net (mail.galae.net [212.83.136.155])
+	by smtpout-01.galae.net (Postfix) with ESMTPS id 6FF9D60223;
+	Mon, 14 Dec 2026 11:44:02 +0000 (UTC)
+Received: from [127.0.0.1] (localhost [127.0.0.1]) by localhost (Mailerdaemon) with ESMTPSA id 3A4B011ED2D76;
+	Mon, 14 Dec 2026 12:43:52 +0100 (CET)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=bootlin.com; s=dkim;
+	t=1797248637; h=from:subject:date:message-id:to:cc:mime-version:
+	 content-transfer-encoding; bh=lSgRenJ6iqFhxRLb94DPYDeI7M6NcSsrOx2tmgBFqKE=;
+	b=mOVBr6An/RSwNNtPhGiXB8ADXiJ/GFbCbEpKtXUYL3OJXaez0VozMiJw2ieYOj5yLSeGMs
+	dWMCQycXDy5RaE4ePD7gWHStGqq0olh7acmIml+2Bya3fxi7poKWsA8UCx90Q3in7H8hCp
+	F9qI5rB5akRuQCmkG6YcWHY2K3ZnHppVnyn34ygusq59d/rKUiRNEMZVyO98l7n6+G6MtF
+	oX3Frtl/QQjqKvOC1OBEHcTaLy9+wod42hVwbvwQiKOCgg0eP17R/nrubTLIkUn/C0OqK9
+	SoIAPcsdMx4u2Qldinr+UE2Szm2XeoFbYpcTinXKj9WYsU6tFvdlo9ztUI85HQ==
+From: Paul Cercueil <paul.cercueil@bootlin.com>
+To: Jassi Brar <jassisinghbrar@gmail.com>,
+	Rob Herring <robh@kernel.org>,
+	Krzysztof Kozlowski <krzk+dt@kernel.org>,
+	Conor Dooley <conor+dt@kernel.org>
+Cc: Thomas Petazzoni <thomas.petazzoni@bootlin.com>,
+	Sunil Kovvuri Goutham <sgoutham@marvell.com>,
+	gregory.clement@bootlin.com,
+	maxime.chevallier@bootlin.com,
+	thomas.richard@bootlin.com,
+	devicetree@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	George Cherian <gcherian@marvell.com>,
+	Sujeet Baranwal <sbaranwal@marvell.com>,
+	Paul Cercueil <paul.cercueil@bootlin.com>
+Subject: [PATCH v9 1/2] dt-bindings: mailbox: add Marvell MHU
+Date: Mon, 14 Dec 2026 12:43:38 +0100
+Message-ID: <20261214114339.83862-1-paul.cercueil@bootlin.com>
+X-Mailer: git-send-email 2.47.3
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -82,68 +77,138 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261214-a210-scmi-v5-5-11697f355c38@iscas.ac.cn>
-References: <20261214-a210-scmi-v5-0-11697f355c38@iscas.ac.cn>
-In-Reply-To: <20261214-a210-scmi-v5-0-11697f355c38@iscas.ac.cn>
-To: Paul Walmsley <pjw@kernel.org>, Palmer Dabbelt <palmer@dabbelt.com>, 
- Albert Ou <aou@eecs.berkeley.edu>, Alexandre Ghiti <alex@ghiti.fr>, 
- Zhiguo Zhu <zhiguo.zhu@linux.alibaba.com>, 
- Jassi Brar <jassisinghbrar@gmail.com>, Rob Herring <robh@kernel.org>, 
- Krzysztof Kozlowski <krzk+dt@kernel.org>, 
- Conor Dooley <conor+dt@kernel.org>, Thomas Gleixner <tglx@kernel.org>, 
- Radu Rendec <radu@rendec.net>, Samuel Holland <samuel.holland@sifive.com>, 
- Daniel Lezcano <daniel.lezcano@kernel.org>, 
- Anup Patel <anup@brainfault.org>, 
- Greg Kroah-Hartman <gregkh@linuxfoundation.org>, 
- Jiri Slaby <jirislaby@kernel.org>, Michal Simek <michal.simek@amd.com>, 
- Drew Fustini <fustini@kernel.org>, Guo Ren <guoren@kernel.org>, 
- Fu Wei <wefu@redhat.com>, Michal Wilczynski <m.wilczynski@samsung.com>, 
- Icenowy Zheng <uwu@icenowy.me>, Inochi Amaoto <inochiama@gmail.com>, 
- Yao Zi <me@ziyao.cc>, Jiaxun Yang <jiaxun.yang@flygoat.com>, 
- Vivian Wang <dram+linux@dram.page>
-Cc: linux-riscv@lists.infradead.org, linux-kernel@vger.kernel.org, 
- devicetree@vger.kernel.org, Paul Walmsley <paul.walmsley@sifive.com>, 
- linux-serial@vger.kernel.org, Han Gao <rabenda.cn@gmail.com>, 
- Han Gao <gaohan@iscas.ac.cn>, Conor Dooley <conor.dooley@microchip.com>
-X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1797248598; l=860;
- i=gaohan@iscas.ac.cn; s=20261021; h=from:subject:message-id;
- bh=xDW3mj4crTCYIjLMrm7hiotLvXuQDaJfNmGBDmcpw/Y=;
- b=PVrmtl98TNKBuFR3H85ZE/pUycFqMTVy5iec+75H75apkiTdl3AJpv+1eW4BOtYIVMSJPeVfI
- 5JhDx5jPCCIDr1nkgHIE5r0fvFg5p/nmXQrFgoRVIgJdGLRaPf4wInt
-X-Developer-Key: i=gaohan@iscas.ac.cn; a=ed25519;
- pk=J8WHEK3filS86QaCaIHDGafqhxKyQ4K7+vFgRirTIiY=
-X-Endpoint-Received: by B4 Relay for gaohan@iscas.ac.cn/20261021 with
- auth_id=1262
-X-Original-From: Han Gao <gaohan@iscas.ac.cn>
-Reply-To: gaohan@iscas.ac.cn
-Content-Transfer-Encoding: 7bit
+Content-Transfer-Encoding: 8bit
+X-Last-TLS-Session-Version: TLSv1.3
 
-From: Han Gao <gaohan@iscas.ac.cn>
+From: George Cherian <gcherian@marvell.com>
 
-Add the A210 CLINT compatible with the thead,c900-clint fallback.
+Marvell Message Handling Unit is a mailbox controller present in
+Marvell OcteonTx and OcteonTX2 SoC family.
 
-Acked-by: Conor Dooley <conor.dooley@microchip.com>
-Signed-off-by: Han Gao <gaohan@iscas.ac.cn>
+Signed-off-by: George Cherian <gcherian@marvell.com>
+Co-developed-by: Sujeet Baranwal <sbaranwal@marvell.com>
+Signed-off-by: Sujeet Baranwal <sbaranwal@marvell.com>
+Signed-off-by: Paul Cercueil <paul.cercueil@bootlin.com>
 ---
- Documentation/devicetree/bindings/timer/sifive,clint.yaml | 1 +
- 1 file changed, 1 insertion(+)
 
-diff --git a/Documentation/devicetree/bindings/timer/sifive,clint.yaml b/Documentation/devicetree/bindings/timer/sifive,clint.yaml
-index d53f52e80d88..6480c8dacf6b 100644
---- a/Documentation/devicetree/bindings/timer/sifive,clint.yaml
-+++ b/Documentation/devicetree/bindings/timer/sifive,clint.yaml
-@@ -55,6 +55,7 @@ properties:
-               - sophgo,sg2000-clint
-               - sophgo,sg2002-clint
-               - thead,th1520-clint
-+              - zhihe,a210-clint
-           - const: thead,c900-clint
-       - items:
-           - const: sifive,clint0
+v9:
+- Put 'device_type' before reg/ranges
 
+v8:
+- Rework IP description message
+- Only use "pci177d,a067" compatible string. The other ones did not add
+  any value.
+- Moved the DT example's reg/ranges property before #address-cells and
+  #size-cells.
+
+v7:
+- Drop part of the description which was too implementation-specific
+- Reference /schemas/pci/pci-device.yaml and set unevaluatedProperties: false
+- Rename top-level node in example to pcie@0 and add device_type = "pci"
+- Use "pci177d,a067" as the base compatible string
+
+v6: Make OcteonTX2/CN10K fall back to OcteonTX
+
+v5: Add a marvell,mhu base string, since the MHU units in the
+    OcteonTX/TX2/CN10K are basically the same thing, or maybe even the
+    exact same thing.
+
+v3-v4: No change
+
+v2:
+ - Fix binding path in MAINTAINERS file
+ - Move MAINTAINERS entry so that it's in alphabetical order
+ - Fix formatting of DT example
+---
+ .../bindings/mailbox/marvell,mhu.yaml         | 61 +++++++++++++++++++
+ MAINTAINERS                                   |  6 ++
+ 2 files changed, 67 insertions(+)
+ create mode 100644 Documentation/devicetree/bindings/mailbox/marvell,mhu.yaml
+
+diff --git a/Documentation/devicetree/bindings/mailbox/marvell,mhu.yaml b/Documentation/devicetree/bindings/mailbox/marvell,mhu.yaml
+new file mode 100644
+index 000000000000..fa77ef639615
+--- /dev/null
++++ b/Documentation/devicetree/bindings/mailbox/marvell,mhu.yaml
+@@ -0,0 +1,61 @@
++# SPDX-License-Identifier: GPL-2.0-only OR BSD-2-Clause
++%YAML 1.2
++---
++$id: http://devicetree.org/schemas/mailbox/marvell,mhu.yaml#
++$schema: http://devicetree.org/meta-schemas/core.yaml#
++
++title: Marvell Message Handling Unit
++
++maintainers:
++  - Sujeet Baranwal <sbaranwal@marvell.com>
++  - George Cherian <gcherian@marvell.com>
++
++description:
++  The Control-Processors Cluster (CPC) provides Arm-platform specification
++  entities for managing the system. One of the CPC processors is the System
++  Control Processor (SCP). The SCP is responsible, among others, for booting
++  the chip, clock and power initialization, controlling power consumption
++  through DVFS, monitoring temperature sensors and controlling AVS. The SCP,
++  as each XCP, contains mailboxes for software-to-software communications.
++  Mailbox writes cause an interrupt to the local XCP core or to the AP.
++  The AP-SCP Message Handling Unit (MHU) provides the mailbox communication
++  mechanism to the system, and is generally used to provide an implementation
++  of SCMI.
++
++properties:
++  compatible:
++    const: pci177d,a067
++
++  reg:
++    maxItems: 1
++
++  "#mbox-cells":
++    description: Index of the channel
++    const: 1
++
++required:
++  - compatible
++  - reg
++  - "#mbox-cells"
++
++allOf:
++  - $ref: /schemas/pci/pci-device.yaml
++
++unevaluatedProperties: false
++
++examples:
++  - |
++    pcie@0 {
++        device_type = "pci";
++        reg = <0x0 0x0>;
++        ranges = <0x03000000 0x0 0x0 0x0 0x0 0x100000>;
++        #address-cells = <3>;
++        #size-cells = <2>;
++
++        mailbox@1c,0 {
++            compatible = "pci177d,a067";
++            reg = <0xe000 0x0 0x0 0 0>;
++            #mbox-cells = <1>;
++        };
++    };
++...
+diff --git a/MAINTAINERS b/MAINTAINERS
+index aaa778b95277..0d575f85283b 100644
+--- a/MAINTAINERS
++++ b/MAINTAINERS
+@@ -16187,6 +16187,12 @@ L:	linux-arm-kernel@lists.infradead.org (moderated for non-subscribers)
+ S:	Maintained
+ F:	arch/arm64/boot/dts/marvell/armada-8040-mcbin.dts
+ 
++MARVELL MHU MAILBOX DRIVER
++M:	Sujeet Baranwal <sbaranwal@marvell.com>
++M:	George Cherian <gcherian@marvell.com>
++S:	Maintained
++F:	Documentation/devicetree/bindings/mailbox/marvell,mhu.yaml
++
+ MARVELL MV643XX ETHERNET DRIVER
+ M:	Sebastian Hesselbarth <sebastian.hesselbarth@gmail.com>
+ L:	netdev@vger.kernel.org
 -- 
-2.55.0
-
+2.47.3
 
