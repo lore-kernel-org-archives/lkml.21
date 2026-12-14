@@ -1,20 +1,20 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.201.12
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.70.7
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
 	t=1797269543;
-	b=a5WBQJNhdM5sVaacedXA+jEpsTLrHgD2O0oOJuYdBqcujPDkNd32neZ9Ka4++8vHclP4
-	 KRAfSpEI6Kt8WJ4O9ygcPIfrYH04bXy5EOWW6dkDIe5qurDyyDmvaRh7MeMXOc4CybFYR
-	 WLkm2u5xwYvdXXwg3mAt6EtOVj78B3jEazbMKDpveRGDeIiUV67jMjsXtJySpGep/7YNO
-	 aC0WKTPfidad+ry7ykkJKz3k04KOW1Nuov50jphMun0JAjBkzoEbJe+oZNIt/VsCH9a80
-	 CiCz5uoQDOwkHld8NXhGR5VwZIgMNLw+uIRf9FzukVz5Im5nP//wkmdNceH4XpMz2iw==
+	b=Sw99KUxNDkpZsmFE5pEewhQriizdOi31cXT2c87olA6XZCArC1BVAPTDI9zndYB3hgm/
+	 lFOKBK/c/O3rydkQXPTpPIwaLhfgxkMcRRHu7k/0NsbkLUQIS5Q2wTofBNbN94QkNLxlH
+	 wudxeOzmqDx/YI0h+g1mIKk2xmun5tB0uJxF34CKMsP60iEsa1gr4/6jJ9FLlEK7DfVMp
+	 Tr89vJlSN9+UckjtkO7U1CNTKDX17z21wIteB6bm4enb9cisvcsnfn0mL4IlD0Oezq2KP
+	 h37K1dp5uiFkm9e1oLUXK5zOzMIUsMV90Ihg4Qufgz+aZHr9pHXLmX6bjGXyScWtHtg==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
 	a=rsa-sha256; c=relaxed/relaxed; t=1797269543;
-	h=DMARC-Filter:DKIM-Signature:Received:Received:From:To:Cc:Subject:
-	 Date:X-Mailer:Message-ID:In-Reply-To:References:Content-Type:
-	 X-MS-Reactions:X-ClientProxiedBy:MIME-Version:X-MS-PublicTrafficType:
-	 X-MS-TrafficTypeDiagnostic:X-MS-Office365-Filtering-Correlation-Id:
-	 X-MS-Exchange-SenderADCheck:X-MS-Exchange-AntiSpam-Relay:
-	 X-Microsoft-Antispam:X-Microsoft-Antispam-Message-Info:
-	 X-Forefront-Antispam-Report:
+	h=DMARC-Filter:DKIM-Signature:Received:Received:Date:From:To:Cc:
+	 Subject:Message-ID:References:Content-Type:Content-Disposition:
+	 In-Reply-To:X-ClientProxiedBy:MIME-Version:X-MS-TrafficTypeDiagnostic:
+	 X-MS-PublicTrafficType:client-request-id:request-id:
+	 X-MS-Office365-Filtering-Correlation-Id:X-MS-Exchange-SenderADCheck:
+	 X-MS-Exchange-AntiSpam-Relay:X-Microsoft-Antispam:
+	 X-Microsoft-Antispam-Message-Info:X-Forefront-Antispam-Report:
 	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
 	 X-MS-Exchange-AntiSpam-MessageData-0:X-OriginatorOrg:
 	 X-MS-Exchange-CrossTenant-Network-Message-Id:
@@ -24,79 +24,75 @@ ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
 	 X-MS-Exchange-CrossTenant-Id:X-MS-Exchange-CrossTenant-MailboxType:
 	 X-MS-Exchange-CrossTenant-UserPrincipalName:
 	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
-	bh=P2dTisH3cxETH5cXktEGIBDKfSjleIYA6m8jOcI8bdU=;
-	b=3iVSZW8vUPU8/4a3+PF0KN5Ov7O1omm+asGK3MhT33Tt11mrczkwLOrjaBwWq0pbtiR0
-	 qcuGJYx/zwWKQQ/lqJcT8fdiOaZUAO6ErvRQTjYxxLwxjguqokcjWeTvfvdSRxyMVm/1D
-	 TIIk80NEiIPXSl7G6+TgCBKV5/x2LygwgtPkXA5AzXIt0YiL7MAm1wIcZtR6eRbZEO9nz
-	 trCJ92YAHfgLrGsWz5RhBh9oT2ajpZIZSWdOXTgeepnG5lIApZImAONz7ALD5gDe/OHDz
-	 CRjFLlLy6jtchIu4lpTyUP4AoiicDkPS+JYluITfAunLV5/vlpwJyxjiEbuI4najGNA==
+	bh=S+Dr9LSzk+SDMkasitmoCd5ZfMPW1JgRjyyYw7vmEBE=;
+	b=wMZrzfQtxU1LwdPa3FUtS+bOTHGa2IZVNc5hD1S3s/EOTFxOv6Wdp8VXB9iqGfNmGpRZ
+	 7PduypcxgpIYFaNoEVVjyGa/b6GIxBC5WvgzKO7Y4npA6IAsjLOzdKPElqF/xhWER6tl/
+	 f9NmB6msDDRtfl6mAXc2eak9NmD243uxoPyYIp7KW42DYLD0DOiERCwWohV4lFVhOHL+Y
+	 wpBo54aQChS0QKweBou688uCXU5qHhQ7Y21JydloXtehmnh6Ki8B+y+yi/uRnep5nGK3q
+	 EXU5Er9nJe6lRT8Xpmk6EieK25xBdQtbuoGGEZ2FhfcKHUHZUMQFQd1TX1LV7B8QiTQ==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=nvidia.com;
-	spf=fail smtp.mailfrom=nvidia.com;
-	dkim=pass header.d=Nvidia.com header.i=@Nvidia.com header.a=rsa-sha256 header.s=selector2 header.b=i08udLPM;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.201.12
-Received: from PH7PR06CU001.outbound.protection.outlook.com (mail-westus3azon11010012.outbound.protection.outlook.com [52.101.201.12])
+	dmarc=pass header.from=oss.nxp.com;
+	spf=pass smtp.mailfrom=oss.nxp.com;
+	dkim=pass header.d=NXP1.onmicrosoft.com header.i=@NXP1.onmicrosoft.com header.a=rsa-sha256 header.s=selector1-NXP1-onmicrosoft-com header.b=fHzlNj64;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.70.7
+Received: from AS8PR04CU009.outbound.protection.outlook.com (mail-westeuropeazon11011007.outbound.protection.outlook.com [52.101.70.7])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E8F0D606A31D
-	for <linux-kernel@vger.kernel.org>; Mon, 14 Dec 2026 17:32:22 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E8F0D606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=nvidia.com
-Authentication-Results: smtp.subspace.kernel.org; spf=fail smtp.mailfrom=nvidia.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1B86F606A329;
+	Mon, 14 Dec 2026 17:32:22 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 1B86F606A329
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.nxp.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oss.nxp.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=Nvidia.com header.i=@Nvidia.com header.a=rsa-sha256 header.s=selector2 header.b=i08udLPM
+	dkim=pass (2048-bit key) header.d=NXP1.onmicrosoft.com header.i=@NXP1.onmicrosoft.com header.a=rsa-sha256 header.s=selector1-NXP1-onmicrosoft-com header.b=fHzlNj64
 ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=K4FmUqKHkMuW8z4MCtJy0rAB672/0QhmlHXCtJvl7ptGmtcyO+p+aWwOx9G3mj0+GAG1y8WG6ep7AfXsrwcsZxUZub3iBJdoGaAbTpWv5fMsATwsVRbc6q8//8uE4FWqC5gE/fEfxdn5lCKakARlM70WZEXh5GmjlyjyS3S1CGJifrRWxPAknA9U+kiZjZ3xb7Cmw4ragjC/y3oBj1sRFpXPPwwfF8gxiDLGgyUKZXHsmI0xTpa8FTnj1naUfXAL+bd2WEI5weoThP2LyHjuo38Y5af54L7JUiciH/MaNSVGHU7Z1tkPKiNC9Gb7Cw3IvrOMKfgQNT9d3KDRve77/g==
+ b=tpscYkLHMn4tUiKjOQG5i5oiPgZJQatBR8J6jeEi8SHpbvKrmh+r4wQ2f7xhdbZc51EI0l760bLiNhqPUgsMVjJB27RYL1VFCLPdpX9XkBqtLlq2YcLOkniIU5Q3pTRnePk6HprT4WhseEf1Jr3Wcg1WXN8tm7SKE2sy1vp5UniTPhKpZmKuu+id3+YPN7UWup0R8ypubQSi1uSrGIQ0DIxnfzUhLPh/5fQmNJcNNBDc1jH9lk+IVoynEl7Ts0ivhckT8TiKUEp0pjHM9lp3aKd6FlIbnkTOFBVIuafs9rVxISJN/Hl2sfX3L//F6XdIU1Njw3pj9mJToFMGaXgDkA==
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
  s=arcselector10001;
  h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=P2dTisH3cxETH5cXktEGIBDKfSjleIYA6m8jOcI8bdU=;
- b=KUVOheYBekEoaDkr4sLdRbKWl/wVLRQng36rSkgOtnpprgKDYG2U4aCWoU2A1fCN9PTcN9PRnJdCWJLkQm2RP/BN9W9V1zDrTPbbw2nk5tsqm7LwSiw01K/a/2+WGweGLuyT/yFMn21VYf0oSxRemN9IYXTTXW11u1Zkpp1LJeylNBMaBSusNThtyhv/iCO1p+Kve5KcSqDGkkU+wPDOc4heOMJ+QP2dGaOElrbl5jd19gF/uYlYfbpXk7X5POsB5pwB31p4h/DBU03Evr2Jf6onX8UAm5X0dPJvCWkRuuA4Fxf/yQaFt5iLoIoTn4pPEYLw2yUGxmwzie616VmtTA==
+ bh=S+Dr9LSzk+SDMkasitmoCd5ZfMPW1JgRjyyYw7vmEBE=;
+ b=x0+4ELcaO2ZiRytsR/7xCtjlvs90hnlYzjsUbpLvT8CQGfBLyYCbIjyo/8VeJx/1IxUPFfgynjErhijpE5eJwAaiC2gVG0M2DFT3cpR4kk1XmecpkpKCKXmwFt+d6OQ2jMJpBiy6cFx0ji6B9snbAoAmERr8Qc9D+8B38DP/o0oeCIsebvLBnybZbyyQ6v8iapwk9VynjyztcPzcZiI2/0Rawl78wZC7z72Yij56LWulESnebA9NluZCnp+KGmikUNz7e0gijtpqhUkIw+ORaeAGDWH5r53fiBhEFSfsaTzaBGEIanOJrPWYdFcKaET/cm2Guo1NRxZoX9wnZjtfEQ==
 ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
- smtp.mailfrom=nvidia.com; dmarc=pass action=none header.from=nvidia.com;
- dkim=pass header.d=nvidia.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=Nvidia.com;
- s=selector2;
+ smtp.mailfrom=oss.nxp.com; dmarc=pass action=none header.from=oss.nxp.com;
+ dkim=pass header.d=oss.nxp.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=NXP1.onmicrosoft.com;
+ s=selector1-NXP1-onmicrosoft-com;
  h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=P2dTisH3cxETH5cXktEGIBDKfSjleIYA6m8jOcI8bdU=;
- b=i08udLPM9mtTIQ1388XyukFU/XfDRTSS+6mmkxklyI4RKDzMKJViXXpHl6oc17OOI080H4Yfg1GXuyID7/Fr07mXTAfYC8GE/yI3isoNNALRPeccBNJqHbZyn+SlXztPb9rgJSaAwALrxYwhmwQcWR32JEV2/rOZQlKBuxp4HbDUGHfcwVLEbCKWByalnpuZWp5V853rVSKpmZUkd4mHOxGg8yRVvSNlGMSSs58ZJK9XKHOFfJQbHus3me75XR75BfkgDKDzhFJCsg3xuR6G66AbOfVm2Jo/A3gQ4JWQBDKXaHBB8K92H9CX50E22p1aXHUaitKIjjHVJFrg6A0unA==
+ bh=S+Dr9LSzk+SDMkasitmoCd5ZfMPW1JgRjyyYw7vmEBE=;
+ b=fHzlNj64ZMaDm7mZQSXOdrRf/s0INim4izGqTwP7DcRJB0dMHkMxXeNAtBeXH8iORM1av6S9qKjvE8tCdLUSKYp6m+fFE1RSw63BWoPeJcVYSIQCZIUkqjUP60ZXQoeCSWqeR6da+K+Bcs47xKm3cTy9KdIW2JxJoBxgcMccnGfNna3+JNd3OtFwP7s88CEfYS7zfc88HLxhgqv7urOZpqKj+uGrwaAmXW6is/x//rGSqXw1vUuuNaUImb+sPPf73yxxQhaahaRifP8ofrU33b04ljhid2E5uxhWXN5zuVSFAS/HFNpFT1q1WpdGJ09RhN6XCdNsXdOW/85S99OrBQ==
 Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
- header.d=none;dmarc=none action=none header.from=nvidia.com;
-Received: from IA0PR12MB8374.namprd12.prod.outlook.com (2603:10b6:208:40e::7)
- by PH8PR12MB6770.namprd12.prod.outlook.com (2603:10b6:510:1c5::11) with
- Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.688.15; Mon, 14 Dec
- 2026 17:32:14 +0000
-Received: from IA0PR12MB8374.namprd12.prod.outlook.com
- ([fe80::d85f:4c87:ae84:3f16]) by IA0PR12MB8374.namprd12.prod.outlook.com
- ([fe80::d85f:4c87:ae84:3f16%4]) with mapi id 15.21.0709.009; Mon, 14 Dec 2026
- 17:32:12 +0000
-From: Zi Yan <ziy@nvidia.com>
-To: Usama Arif <usama.arif@linux.dev>
-Cc: Andrew Morton <akpm@linux-foundation.org>, david@kernel.org,
- chrisl@kernel.org, kasong@tencent.com, ljs@kernel.org, linux-mm@kvack.org,
- chenhuacai@kernel.org, ying.huang@linux.alibaba.com,
- Baoquan He <baoquan.he@linux.dev>, willy@infradead.org,
- youngjun.park@lge.com, hannes@cmpxchg.org, riel@surriel.com,
- shakeel.butt@linux.dev, alex@ghiti.fr, kas@kernel.org, baohua@kernel.org,
- dev.jain@arm.com, baolin.wang@linux.alibaba.com,
- Nico Pache <nico.pache@linux.dev>, "Liam R . Howlett" <liam@infradead.org>,
- ryan.roberts@arm.com, Vlastimil Babka <vbabka@kernel.org>,
- lance.yang@linux.dev, linux-kernel@vger.kernel.org, nphamcs@gmail.com,
- shikemeng@huaweicloud.com, yosry@kernel.org, qi.zheng@linux.dev,
- luizcap@redhat.com, kernel-team@meta.com
-Subject: Re: [PATCH v9 00/32] mm: PMD-level swap entries for anonymous THPs
-Date: Mon, 14 Dec 2026 12:32:08 -0500
-X-Mailer: MailMate (3.0r7038)
-Message-ID: <312F6FC9-E9D7-4093-9751-8B094FACEB34@nvidia.com>
-In-Reply-To: <20261214172425.3716147-1-usama.arif@linux.dev>
-References: <20261214172425.3716147-1-usama.arif@linux.dev>
-Content-Type: text/plain
-X-MS-Reactions: disallow
-X-ClientProxiedBy: MN2PR18CA0015.namprd18.prod.outlook.com
- (2603:10b6:208:23c::20) To IA0PR12MB8374.namprd12.prod.outlook.com
- (2603:10b6:208:40e::7)
+ header.d=none;dmarc=none action=none header.from=oss.nxp.com;
+Received: from MI3PR04MB12438.eurprd04.prod.outlook.com (2603:10a6:290:76::14)
+ by PA1PR04MB10796.eurprd04.prod.outlook.com with HTTP via P2P; Mon, 14 Dec
+ 2026 17:32:18 +0000
+Received: from MI3PR04MB12438.eurprd04.prod.outlook.com
+ ([fe80::c715:c32:8bb1:b70b]) by MI3PR04MB12438.eurprd04.prod.outlook.com
+ ([fe80::c715:c32:8bb1:b70b%4]) with mapi id 15.21.0709.014; Mon, 14 Dec 2026
+ 17:32:16 +0000
+Date: Mon, 14 Dec 2026 11:32:07 -0600
+From: Frank Li <Frank.li@oss.nxp.com>
+To: Tomas Paukrt <tomaspaukrt@email.cz>
+Cc: Herbert Xu <herbert@gondor.apana.org.au>,
+	"David S. Miller" <davem@davemloft.net>,
+	Frank Li <Frank.Li@nxp.com>, Sascha Hauer <s.hauer@pengutronix.de>,
+	Pengutronix Kernel Team <kernel@pengutronix.de>,
+	Fabio Estevam <festevam@gmail.com>, Radu Solea <radu.solea@nxp.com>,
+	Franck LENORMAND <franck.lenormand@nxp.com>,
+	Leonard Crestez <cdleonard@gmail.com>, linux-crypto@vger.kernel.org,
+	imx@lists.linux.dev, linux-arm-kernel@lists.infradead.org,
+	linux-kernel@vger.kernel.org
+Subject: Re: [PATCH 3/6] crypto: mxs-dcp - Do not map the bounce buffers for
+ each transfer
+Message-ID: <ayAoFx4kz1K4yl2v@SMW015318>
+References: <20261213231310.397182-1-tomaspaukrt@email.cz>
+ <20261213231310.397182-4-tomaspaukrt@email.cz>
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261213231310.397182-4-tomaspaukrt@email.cz>
+X-ClientProxiedBy: SJ0PR03CA0166.namprd03.prod.outlook.com
+ (2603:10b6:a03:338::21) To MI3PR04MB12438.eurprd04.prod.outlook.com
+ (2603:10a6:290:76::14)
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -106,86 +102,383 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+X-MS-TrafficTypeDiagnostic: MI3PR04MB12438:EE_|PA1PR04MB10796:EE_
 X-MS-PublicTrafficType: Email
-X-MS-TrafficTypeDiagnostic: IA0PR12MB8374:EE_|PH8PR12MB6770:EE_
-X-MS-Office365-Filtering-Correlation-Id: 7b507725-d841-42f6-6413-08df5a082fbe
+client-request-id: 3b3a331b-edbf-4a26-a848-6d2f2b475707
+request-id: f557cde7-8aa2-4f51-ff41-08df5a0832a3
+X-MS-Office365-Filtering-Correlation-Id: f557cde7-8aa2-4f51-ff41-08df5a0832a3
 X-MS-Exchange-SenderADCheck: 1
 X-MS-Exchange-AntiSpam-Relay: 0
 X-Microsoft-Antispam:
-	BCL:0;ARA:13230040|7416014|1800799024|376014|366016|23010399003|18002099003|22082099003|10067099003|56012099006|261028144727099003|261022075727099003|261022105027099003|261026121527099003|261026140227099003|11063799006;
+	BCL:0;ARA:13230040|366016|23010399003|1800799024|376014|7416014|19092799006|22082099003|18002099003|10067099003|261009223027099003|261102123227099003|261026135527099003|261026140227099003|261021123027099003|261021135927099003|261021130227099003|261022075727099003|261022113327099003|261022115727099003|261022105027099003|261026121527099003|261028144727099003|261021133027099003|261021121427099003|261026130827099003|6133799003|11063799006|4143699003|56012099006|3023799007;
 X-Microsoft-Antispam-Message-Info:
-	FE9u5S+bUwgfj8u6jj5HEPbQM5Q9fHPVWwL42d+UNgXtiwBCDF6MyEf4Ls98+YF0T515Sd5qfXz4/XjbBBNHXMzbAJUximyJkhqKgQpVWjBdk+9ec2P+uEvblbOQ3Xnmd2s8ly7egkTEtTnw4gKTKMUNSIKjiYkItZgW07TVq+KkdKaHxBAl9hTEVoS6XmHBCKqubXZ4r9MlXqncDjS/m7Koe+D049fgV8OaCeRmK607fhJyHIzc63quODyOYq8XLMy6a8aH9Mr0jCBKfDH1PhG9nVFRNx8Iw0qtLntlkAR1Dg+53OeCIZnVvbIwzvMYf74s/9IKlnaPBwb1GPXkLYjkWF3tcNtUYAky0lTd8YuB/Go2tCcAl8WQ8iVbha45i9Ls/EYmsJestx6Mxl11sIDfn7+KFeWGD9mi5jSAMMqO2rIIP5zuWFqu4+rft5/1FM0w6L4Or09MK5npA3zp17yqRRqf5sQvOk6+Dkex/66jvHYC/dE3O7Hv+pgA8YcSrLY9Tez21tWGo2Bs8ry1R9o9pXeC8JT+MQzIBBjH5g/aoBWzgCIVbDbjHMZX+gT4EZz5wfZMmepFV4Bl6kGWZYRtpEqe6popiwdFSK1s/IvZmEnQjIoqGuGSxE6YYvva0e+1RVNK/kOUNAEGWPwYHVJzCzpbfUP0nVrlI2qqi10=
+	1q1b7pRz14rKfLbPATQD7Vzi9w25k/dlud4w4hngupIEQZBwpkkpzChSPsxb4KyY+dRn/3l5XZU97DiwTy22Sx5cwosEjI3DXO6SiIwcvcrs65+pONW4ZI1Z6JjNuPZVfZCjvVkTZtf2pKvgrv497BPfEer7GWxTKIntGz45FlYXDyB9sEKwjRmG7STi2tsC8zwYBlYTLdsuzxrExehb5K0sYnvTVIZB8YDuNk6BWfKSXU4NUWJ32kAHDq0kgi/NIKsFMx6uG5DmMh9CuNnjdd3iaTn0F2glct5DQP3ymCN2zDtWxoTBuD9hlC5CVs/3do2SNeeKcwIWZHp2/RIb/ThzvpPUg4ipLmaw8E7huxOATQmRjWuZNgEdre79KHZ4g1nu9Ld5afoYhTwlE2u3wMckbDHS1zxrPLHsFd1Aw/jpd+nZ6G2w+MFgHZmVtBe/+3j+1pwxTvBv7bhcwQXDYBBsBUe6sQA8guYJnvTlFZCP+K2wqP1VHD+UjZYSmEg+F5klh/2RQvR1xrGojSwlL3xrqi0Gy/h7xWGkqjp+K6BgATX/11KcWjd2vVH0AHTIRZn0PAbTGnmCRl2opS1xAvM2UZDezzBzF6VKZqNqE/gUMgOfxBxQgXaPtRNTCJWVlgcj3sYEbebq52s1FVEczJyFU+FtXGM9vVE6IMIsiI8=
 X-Forefront-Antispam-Report:
-	CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:IA0PR12MB8374.namprd12.prod.outlook.com;PTR:;CAT:NONE;SFS:(13230040)(7416014)(1800799024)(376014)(366016)(23010399003)(18002099003)(22082099003)(10067099003)(56012099006)(261028144727099003)(261022075727099003)(261022105027099003)(261026121527099003)(261026140227099003)(11063799006);DIR:OUT;SFP:1101;
+	CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:;PTR:;CAT:NONE;SFS:(13230040)(366016)(23010399003)(1800799024)(376014)(7416014)(19092799006)(22082099003)(18002099003)(10067099003)(261009223027099003)(261102123227099003)(261026135527099003)(261026140227099003)(261021123027099003)(261021135927099003)(261021130227099003)(261022075727099003)(261022113327099003)(261022115727099003)(261022105027099003)(261026121527099003)(261028144727099003)(261021133027099003)(261021121427099003)(261026130827099003)(6133799003)(11063799006)(4143699003)(56012099006)(3023799007);DIR:OUT;SFP:1101;
 X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
 X-MS-Exchange-AntiSpam-MessageData-0:
-	=?us-ascii?Q?L8+N0+PULAh/XDL638x1hik2Rs7E7Be1Slztxf1y/nfPjTP6IKC55fg3syJh?=
- =?us-ascii?Q?XcP5sq8iNNkBiPBA5p4ljq3UCk0ZP9nXaRflVX61MgtawwatmGSmUx5b340Q?=
- =?us-ascii?Q?DNYUKMTwkanJCezm8SVRegd3PzFtXhkRqynE7E6IJl4n1sbsN3o7/Cqqxsvu?=
- =?us-ascii?Q?BhiplSk/0ovenWvoJRxIn5YgLhZyqIVhVGER/utjGI2YLbg39WXMrVIhgyzK?=
- =?us-ascii?Q?ApeZTFV466l8KzpzE6exKxWA1QV9nWhoB9QDnBR7sroemQAxT0LiVKFE+b2I?=
- =?us-ascii?Q?Ob7UBHDg6DllDluRwT6s5yXsBvv130ZE8O+uHenez06c+ZYG5ZR8CxoDrQgJ?=
- =?us-ascii?Q?Ht8TLUlCIgUCrmD/J/P4PA2ffpCJ1VrJ+Sa3l1BUbvjuPATBWkOMcizeJzfm?=
- =?us-ascii?Q?ACM60TkAfsc5VTg/XiJ67nlYrZ5eiwGhitpCSTx8pESzt+nZ7Yw4GafNRkM9?=
- =?us-ascii?Q?rxpO70MiPHEMLrMMsXtsrMi2E53TQKICACR9Dq4KwNkfYpPIUqoJ4odGiKMb?=
- =?us-ascii?Q?64mERlK2T1CSzIgiWi3f6ph8j9JVuBzrodkGN7ZD+pt0XCBEIVJSH/2KE8GC?=
- =?us-ascii?Q?T5zYsInx33odTdoj9EzPVtPjMBoIcY6DftAKJEdwOUpyKlKCjLGeVdv2HNKb?=
- =?us-ascii?Q?UUkIr/gaDAe4UALi2YKR3TQVcUOJQT99POcqmscp57TwLrANI6JDBXwYP/IU?=
- =?us-ascii?Q?GURWWjGHJpYXSc8P3CswEYVg523U7c1Bhz3cb0M+Da5YL5ImQeTDSWz/1QU2?=
- =?us-ascii?Q?Hi2c+GDrnLFi/4SvBINTl6iXnbPcc2c9DppfDtXNetKOAzrissi/uo+eT1Wk?=
- =?us-ascii?Q?s2OWjbm/+59CqfErosAoVdNu0HuW7XPsAmUZDOjx035mHwHwCum3LIWFXb1i?=
- =?us-ascii?Q?FIJa2JCQi9bTjoxzDdByR+/qvOU2tGQW5YeDSgT78XOydqTOPFJXuEGtf9Vn?=
- =?us-ascii?Q?jXm4OiVrmQqB4GRq6XNw4ZaQLGq67W47yhTsD4rz1eHW9PDGc/4QQiX3HWX9?=
- =?us-ascii?Q?zTuj89KC0vNvoowBvbr1hv5tq9DII7JP8H7FvuhWUYwQDJ1B8Vy1/5vo70OO?=
- =?us-ascii?Q?fEbn9bRRz05ykz6zlvSkfWG8NCMJX8iaTyv5dE16obsPu186TTGhf41NlhX8?=
- =?us-ascii?Q?3+nFe2ynN0T1QpC/CWBGrIdFwAxE2zJk4ROsZNbW2j55DxjlCZoHJ2pufd/Q?=
- =?us-ascii?Q?l5TTkINpUxi0qkI9NrevA3+JHAWEOG3K0F00g9TWKfAdPcCj6Gn9LI6QCsg5?=
- =?us-ascii?Q?1vLobtlNNXr+23LVkOIBmyGWsPWLc/v5RIFfpqowkzaY2bHj99IkgKKCJMn+?=
- =?us-ascii?Q?wzBnyU3LeFFtvKXGfMXR2xqoMZv3ah+15PzyQ2avijJLXN75BqgIob8CxVV+?=
- =?us-ascii?Q?ecXDMrBqUzUUB64Wr9DvXEqHwkTPkmBTvdLkVbiK3JI+w8/z931cg3nChNp1?=
- =?us-ascii?Q?wKjtkrhbRDcUGTvzvDjzJImblne9MwL5hDU8fqiha7DTqsC02c+WA1uOBDjT?=
- =?us-ascii?Q?01Ln3h48cbNwWjU3V+Hp9HYnQobZnarHH5HRkCmB3CVSKNTgHPSQOttqQC/v?=
- =?us-ascii?Q?WBc3kL9dgyaFpMTkPxNXr9mdNWCXeo/u1WxSyYEbq7vJefTmv9tU07K/cz1o?=
- =?us-ascii?Q?QXOvbLz4jyVmer4tCLPEkL13C2vYgSgZ/uPLzo9YrnQl1F4gPWW6WTXSbvhP?=
- =?us-ascii?Q?qv/t9KJt4dfO3OLx60C7532atuqII6Ado7wa5uPb7JMP0tPj?=
-X-OriginatorOrg: Nvidia.com
-X-MS-Exchange-CrossTenant-Network-Message-Id: 7b507725-d841-42f6-6413-08df5a082fbe
-X-MS-Exchange-CrossTenant-AuthSource: IA0PR12MB8374.namprd12.prod.outlook.com
+	=?us-ascii?Q?fTFjRUtf96+Lwzl2BTECGpyJGqXjjzDDO1+eYbPCYGeX11yey2gcwHwsYLnV?=
+ =?us-ascii?Q?RsyF4HSDSCNQanlj4nO70YUMoABSiYDurcNtf12E2EMFNlJEDkvQDn+RTPpU?=
+ =?us-ascii?Q?hGvOSekDinR3m965P3JIUxljM8JhGfQX9eQ8byv67VLZZ8KqmuMwwt28P2HF?=
+ =?us-ascii?Q?yMrC+5rNtRfAsHMwL35XoKfgdmvsXEnOzkpAAxnlNYSWOcE2UqnDW9X2BQwy?=
+ =?us-ascii?Q?mPPVmFW0LVw7khfOgp06cD0cTygC/PgsbRwmIVUODQ5jvaq6SWQ4LLlfOehr?=
+ =?us-ascii?Q?dfPNsT41w77DuO875h2KMkzxTQHU61ZozYxbibBjp6tB3Mzep9/Jeq6gATON?=
+ =?us-ascii?Q?9yt+jOC+rU6ctRAKT+N6pOvF3oU0hwyrK9NDXw7+DSi2lue9uX26N9peksba?=
+ =?us-ascii?Q?Kp8Sua9C90J+pfTpMfQW7daUbA2KxLyIXVNh4qhk7vik90OOgvDqvwJxwJHq?=
+ =?us-ascii?Q?lpYxHMREAZDcBefwZvwIUIXEglOi9EWBA8OSO2w28WCaE60l6vsUqgfsheNT?=
+ =?us-ascii?Q?Wfeu7eODXiBu4lDtbAlnicLja3s47EEM6yJchyhu0qMLhfppkXxBBdEY7cVl?=
+ =?us-ascii?Q?8PqvaaP29NRSeu8c/KkczOJC/l/c6jGn2YdLyY2bZLOy+ThWzmqPhsLrt8qJ?=
+ =?us-ascii?Q?qAGG4QmRacnJcLja4bmfIhkZsftxUoZcCZH8Lf4L8KMSsEDOjK0PN/Qt6kUW?=
+ =?us-ascii?Q?EzVDEbBCgxYC0LJv4DVEdb7mSzodLlomO0/e2CUiMhD0bMP7kCekJanRJ3/l?=
+ =?us-ascii?Q?6rZBW6xNAWHVgyw/G2kmyUzyfeGQq5L5KR3UwtrpiaHAHohLnjxC3fTSPskh?=
+ =?us-ascii?Q?e/8rh0VBVN73NVfy86B9Vj8YNajoJ0BaMEvbvJW4x4+IQjUqCwCasbrg2AfU?=
+ =?us-ascii?Q?Geb9Q7aPlekgpShG+jg5OvG3+JJGLV1+T44HZlEZoLixrCwkbSXdxrjkP0V7?=
+ =?us-ascii?Q?lVA4xfts3VJJC3sS73UNT+dGg76B0wybKi+JaQkqdAIj2VGRBPkQVjsqHbHL?=
+ =?us-ascii?Q?wUkWsgMhri0l3DJ3EfBwsy/O9B9JzxQGqSXMVAUEox4IlJCCloBrUwagyaub?=
+ =?us-ascii?Q?/N9o0x6V8/lsJhxhRc/13/HNG99qPseT2K3QDkA5jOXzuZM2AUjja8YusndO?=
+ =?us-ascii?Q?4Y53JTVOGZ7sQYyuEAj3P4e6cnQ7RZl9xIFwxNiwcuCBr2UTWxhJiBngY+bP?=
+ =?us-ascii?Q?LOzTHDY6nurS20JMeoAIZuj2H51xMpAcUSmqpI3kEnB1Xes1W+Z/YCNCpAqb?=
+ =?us-ascii?Q?oaLUy8PNpred3mWdztX0TG55/ZzqWNxtSZZ0aHikHHlTu8QS3wYamLDJZk/3?=
+ =?us-ascii?Q?/o3b2QGJaUETVrOzzCO8sM+C8H/+LrCjv3sWI742ZVuxFd9tYE79fuV9WQwl?=
+ =?us-ascii?Q?UFtt31KLAAQ2jv1oo3oQn8vTqUFj1Vz4ubFp3YcHgiipCc7M5Z2nd1R3wZie?=
+ =?us-ascii?Q?HRNuqpXqnPR9er20XhPG9g3ydZ7ZsaCsf73xucNNifWyxA2E5Khv37DLyBPs?=
+ =?us-ascii?Q?riKdzp1Ui11OPYHQtEpw+DqZR9kUIBiBtkp/xUhmLWgnwfugGFUVTAlJ6L0b?=
+ =?us-ascii?Q?yKtOq1FZUI5XoiBNPS8Af70Q6siinDiFbNnOoH2Sl7GRXKv7vDQFIcYyGNll?=
+ =?us-ascii?Q?l/dfsDqOuVTzALeSLEp12QPql81sUTOpo1zHLSSvsuvcU6zRwopBVbzNx401?=
+ =?us-ascii?Q?aQyrowqrsQN21cK/cydGdMoCVOaGSkefmipAmivver84XupBkSYe4l6jxvnm?=
+ =?us-ascii?Q?l0oqxN1kEbl8V7nQyW6/Tdko6R/Q0G0kLZNcT9PL8ILm7OLdlger?=
+X-OriginatorOrg: oss.nxp.com
+X-MS-Exchange-CrossTenant-Network-Message-Id: f557cde7-8aa2-4f51-ff41-08df5a0832a3
+X-MS-Exchange-CrossTenant-AuthSource: MI3PR04MB12438.eurprd04.prod.outlook.com
 X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 14 Dec 2026 17:32:11.9686
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 14 Dec 2026 17:32:16.7125
  (UTC)
 X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
-X-MS-Exchange-CrossTenant-Id: 43083d15-7273-40c1-b7db-39efd9ccc17a
+X-MS-Exchange-CrossTenant-Id: 686ea1d3-bc2b-4c6f-a92c-d99c5c301635
 X-MS-Exchange-CrossTenant-MailboxType: HOSTED
-X-MS-Exchange-CrossTenant-UserPrincipalName: LUC38aXF9oCi2ZB+0c6gXD9Xf9a4/elRC6WvzHTl/Z5rxTvn2Q9Ma6zApWXy/ljN
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: PH8PR12MB6770
+X-MS-Exchange-CrossTenant-UserPrincipalName: WQ0mFzZ8TEKohayQ4QURQvGbyXfRGdXiTe62+7oGrbiGimnixUA7HN3Jej58XuXQZ182tpMjCXwzx5f9G6K8g/+555i9U0w16ZoJRCqS1gzz+cBJhKOx67Ye+hu7tBYc
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: PA1PR04MB10796
 
-On 14 Dec 2026, at 12:24, Usama Arif wrote:
+On Mon, Dec 14, 2026 at 12:11:29AM +0100, Tomas Paukrt wrote:
+> [You don't often get email from tomaspaukrt@email.cz. Learn why this is important at https://aka.ms/LearnAboutSenderIdentification ]
+>
+> The descriptor, the payload and the bounce buffers are mapped and
+> unmapped for each transfer, so the cache lines of the whole 4 KB bounce
+> buffers are cleaned or invalidated for every transfer, even if only a
+> single block is processed.
 
-> On Thu,  5 Nov 2026 10:38:44 -0800 Usama Arif <usama.arif@linux.dev> wrote:
->
->> When reclaim swaps out a PMD-mapped anonymous THP today, the PMD is
->> split into HPAGE_PMD_NR PTE-level swap entries via TTU_SPLIT_HUGE_PMD
->> before unmap. This series introduces a PMD-level swap entry so the
->> huge mapping can survive the swap round-trip and do_huge_pmd_swap_page()
->> can restore the PMD mapping directly on swap-in, without waiting for
->> khugepaged to collapse the range later.
->>
->
-> Hello!
->
-> The fixes from this series are now merged in the respective trees.
->
-> Are there any objections to me rebasing and sending this series next week
-> (with sashiko feedback addressed) when the merge window opens?
->
-> I know we have been in firefighting mode with all the bug fixes but I do
-> hope we can target this for next release.
->
+Suppose have performance by this patch. Can you put some test data here?
 
-Sounds good to me. Thank you for working on this.
-
-I will be out from 18th until next year, so my response will be slow.
-
-Best Regards,
-Yan, Zi
+Frank
+>
+> Allocate the descriptors, the payloads and the input buffers, which the
+> CPU mostly writes, as coherent memory. As reading uncached memory is
+> slow, allocate the output buffer of the AES channel once as non-coherent
+> memory, which is synchronized for the length of each transfer only, and
+> copy the digest from the coherent memory at once.
+>
+> This also removes the error handling of the mappings and the manual
+> alignment of the coherent block.
+>
+> Signed-off-by: Tomas Paukrt <tomaspaukrt@email.cz>
+> ---
+>  drivers/crypto/mxs-dcp.c | 136 +++++++++++++++------------------------
+>  1 file changed, 52 insertions(+), 84 deletions(-)
+>
+> diff --git a/drivers/crypto/mxs-dcp.c b/drivers/crypto/mxs-dcp.c
+> index 0034be2be359..25d3e5c1862d 100644
+> --- a/drivers/crypto/mxs-dcp.c
+> +++ b/drivers/crypto/mxs-dcp.c
+> @@ -28,8 +28,6 @@
+>  #define DCP_BUF_SZ     PAGE_SIZE
+>  #define DCP_SHA_PAY_SZ  64
+>
+> -#define DCP_ALIGNMENT  64
+> -
+>  /*
+>   * Null hashes to align with hw behavior on imx6sl and ull
+>   * these are flipped for consistency with hw output
+> @@ -59,7 +57,6 @@ struct dcp_dma_desc {
+>  /* Coherent aligned block for bounce buffering. */
+>  struct dcp_coherent_block {
+>         uint8_t                 aes_in_buf[DCP_BUF_SZ];
+> -       uint8_t                 aes_out_buf[DCP_BUF_SZ];
+>         uint8_t                 sha_in_buf[DCP_BUF_SZ];
+>         uint8_t                 sha_out_buf[DCP_SHA_PAY_SZ];
+>
+> @@ -75,6 +72,9 @@ struct dcp {
+>         uint32_t                        caps;
+>
+>         struct dcp_coherent_block       *coh;
+> +       dma_addr_t                      coh_phys;
+> +       uint8_t                         *aes_out_buf;
+> +       dma_addr_t                      aes_out_phys;
+>
+>         struct completion               completion[DCP_MAX_CHANS];
+>         spinlock_t                      lock[DCP_MAX_CHANS];
+> @@ -173,20 +173,19 @@ static struct dcp *global_sdcp;
+>
+>  #define MXS_DCP_CONTROL1_KEY_SELECT_SHIFT      8
+>
+> +/* DMA address of a member of the coherent block. */
+> +static dma_addr_t dcp_phys(struct dcp *sdcp, void *p)
+> +{
+> +       return sdcp->coh_phys + ((uint8_t *)p - (uint8_t *)sdcp->coh);
+> +}
+> +
+>  static int mxs_dcp_start_dma(struct dcp_async_ctx *actx)
+>  {
+> -       int dma_err;
+>         struct dcp *sdcp = global_sdcp;
+>         const int chan = actx->chan;
+>         uint32_t stat;
+>         unsigned long ret;
+>         struct dcp_dma_desc *desc = &sdcp->coh->desc[actx->chan];
+> -       dma_addr_t desc_phys = dma_map_single(sdcp->dev, desc, sizeof(*desc),
+> -                                             DMA_TO_DEVICE);
+> -
+> -       dma_err = dma_mapping_error(sdcp->dev, desc_phys);
+> -       if (dma_err)
+> -               return dma_err;
+>
+>         reinit_completion(&sdcp->completion[chan]);
+>
+> @@ -194,7 +193,7 @@ static int mxs_dcp_start_dma(struct dcp_async_ctx *actx)
+>         writel(0xffffffff, sdcp->base + MXS_DCP_CH_N_STAT_CLR(chan));
+>
+>         /* Load the DMA descriptor. */
+> -       writel(desc_phys, sdcp->base + MXS_DCP_CH_N_CMDPTR(chan));
+> +       writel(dcp_phys(sdcp, desc), sdcp->base + MXS_DCP_CH_N_CMDPTR(chan));
+>
+>         /* Increment the semaphore to start the DMA transfer. */
+>         writel(1, sdcp->base + MXS_DCP_CH_N_SEMA(chan));
+> @@ -214,8 +213,6 @@ static int mxs_dcp_start_dma(struct dcp_async_ctx *actx)
+>                 return -EINVAL;
+>         }
+>
+> -       dma_unmap_single(sdcp->dev, desc_phys, sizeof(*desc), DMA_TO_DEVICE);
+> -
+>         return 0;
+>  }
+>
+> @@ -225,7 +222,7 @@ static int mxs_dcp_start_dma(struct dcp_async_ctx *actx)
+>  static int mxs_dcp_run_aes(struct dcp_async_ctx *actx,
+>                            struct skcipher_request *req, int init)
+>  {
+> -       dma_addr_t key_phys, src_phys, dst_phys;
+> +       dma_addr_t key_phys;
+>         struct dcp *sdcp = global_sdcp;
+>         struct dcp_dma_desc *desc = &sdcp->coh->desc[actx->chan];
+>         struct dcp_aes_req_ctx *rctx = skcipher_request_ctx(req);
+> @@ -233,31 +230,13 @@ static int mxs_dcp_run_aes(struct dcp_async_ctx *actx,
+>         int ret;
+>
+>         if (key_referenced)
+> -               key_phys = dma_map_single(sdcp->dev, sdcp->coh->aes_key + AES_KEYSIZE_128,
+> -                                         AES_KEYSIZE_128, DMA_TO_DEVICE);
+> +               key_phys = dcp_phys(sdcp, sdcp->coh->aes_key + AES_KEYSIZE_128);
+>         else
+> -               key_phys = dma_map_single(sdcp->dev, sdcp->coh->aes_key,
+> -                                         2 * AES_KEYSIZE_128, DMA_TO_DEVICE);
+> -       ret = dma_mapping_error(sdcp->dev, key_phys);
+> -       if (ret)
+> -               return ret;
+> -
+> -       src_phys = dma_map_single(sdcp->dev, sdcp->coh->aes_in_buf,
+> -                                 DCP_BUF_SZ, DMA_TO_DEVICE);
+> -       ret = dma_mapping_error(sdcp->dev, src_phys);
+> -       if (ret)
+> -               goto err_src;
+> -
+> -       dst_phys = dma_map_single(sdcp->dev, sdcp->coh->aes_out_buf,
+> -                                 DCP_BUF_SZ, DMA_FROM_DEVICE);
+> -       ret = dma_mapping_error(sdcp->dev, dst_phys);
+> -       if (ret)
+> -               goto err_dst;
+> +               key_phys = dcp_phys(sdcp, sdcp->coh->aes_key);
+>
+>         if (actx->fill % AES_BLOCK_SIZE) {
+>                 dev_err(sdcp->dev, "Invalid block size!\n");
+> -               ret = -EINVAL;
+> -               goto aes_done_run;
+> +               return -EINVAL;
+>         }
+>
+>         /* Fill in the DMA descriptor. */
+> @@ -288,25 +267,21 @@ static int mxs_dcp_run_aes(struct dcp_async_ctx *actx,
+>                 desc->control1 |= sdcp->coh->aes_key[0] << MXS_DCP_CONTROL1_KEY_SELECT_SHIFT;
+>
+>         desc->next_cmd_addr = 0;
+> -       desc->source = src_phys;
+> -       desc->destination = dst_phys;
+> +       desc->source = dcp_phys(sdcp, sdcp->coh->aes_in_buf);
+> +       desc->destination = sdcp->aes_out_phys;
+>         desc->size = actx->fill;
+>         desc->payload = key_phys;
+>         desc->status = 0;
+>
+> +       /* Only the used part of the output buffer is synchronized. */
+> +       dma_sync_single_for_device(sdcp->dev, sdcp->aes_out_phys, actx->fill,
+> +                                  DMA_FROM_DEVICE);
+> +
+>         ret = mxs_dcp_start_dma(actx);
+>
+> -aes_done_run:
+> -       dma_unmap_single(sdcp->dev, dst_phys, DCP_BUF_SZ, DMA_FROM_DEVICE);
+> -err_dst:
+> -       dma_unmap_single(sdcp->dev, src_phys, DCP_BUF_SZ, DMA_TO_DEVICE);
+> -err_src:
+> -       if (key_referenced)
+> -               dma_unmap_single(sdcp->dev, key_phys, AES_KEYSIZE_128,
+> -                                DMA_TO_DEVICE);
+> -       else
+> -               dma_unmap_single(sdcp->dev, key_phys, 2 * AES_KEYSIZE_128,
+> -                                DMA_TO_DEVICE);
+> +       dma_sync_single_for_cpu(sdcp->dev, sdcp->aes_out_phys, actx->fill,
+> +                               DMA_FROM_DEVICE);
+> +
+>         return ret;
+>  }
+>
+> @@ -324,7 +299,7 @@ static int mxs_dcp_aes_block_crypt(struct crypto_async_request *arq)
+>
+>         const int out_off = DCP_BUF_SZ;
+>         uint8_t *in_buf = sdcp->coh->aes_in_buf;
+> -       uint8_t *out_buf = sdcp->coh->aes_out_buf;
+> +       uint8_t *out_buf = sdcp->aes_out_buf;
+>
+>         uint32_t dst_off = 0;
+>         uint8_t *src_buf = NULL;
+> @@ -607,21 +582,12 @@ static int mxs_dcp_paes_init_tfm(struct crypto_skcipher *tfm)
+>  static int mxs_dcp_run_sha(struct ahash_request *req)
+>  {
+>         struct dcp *sdcp = global_sdcp;
+> -       int ret;
+>
+>         struct crypto_ahash *tfm = crypto_ahash_reqtfm(req);
+>         struct dcp_async_ctx *actx = crypto_ahash_ctx(tfm);
+>         struct dcp_sha_req_ctx *rctx = ahash_request_ctx(req);
+>         struct dcp_dma_desc *desc = &sdcp->coh->desc[actx->chan];
+>
+> -       dma_addr_t digest_phys = 0;
+> -       dma_addr_t buf_phys = dma_map_single(sdcp->dev, sdcp->coh->sha_in_buf,
+> -                                            DCP_BUF_SZ, DMA_TO_DEVICE);
+> -
+> -       ret = dma_mapping_error(sdcp->dev, buf_phys);
+> -       if (ret)
+> -               return ret;
+> -
+>         /* Fill in the DMA descriptor. */
+>         desc->control0 = MXS_DCP_CONTROL0_DECR_SEMAPHORE |
+>                     MXS_DCP_CONTROL0_INTERRUPT |
+> @@ -631,7 +597,7 @@ static int mxs_dcp_run_sha(struct ahash_request *req)
+>
+>         desc->control1 = actx->alg;
+>         desc->next_cmd_addr = 0;
+> -       desc->source = buf_phys;
+> +       desc->source = dcp_phys(sdcp, sdcp->coh->sha_in_buf);
+>         desc->destination = 0;
+>         desc->size = actx->fill;
+>         desc->payload = 0;
+> @@ -646,32 +612,16 @@ static int mxs_dcp_run_sha(struct ahash_request *req)
+>                         (actx->alg == MXS_DCP_CONTROL1_HASH_SELECT_SHA1) ?
+>                         sha1_null_hash : sha256_null_hash;
+>                 memcpy(sdcp->coh->sha_out_buf, sha_buf, halg->digestsize);
+> -               ret = 0;
+> -               goto done_run;
+> +               return 0;
+>         }
+>
+>         /* Set HASH_TERM bit for last transfer block. */
+>         if (rctx->fini) {
+> -               digest_phys = dma_map_single(sdcp->dev, sdcp->coh->sha_out_buf,
+> -                                            DCP_SHA_PAY_SZ, DMA_FROM_DEVICE);
+> -               ret = dma_mapping_error(sdcp->dev, digest_phys);
+> -               if (ret)
+> -                       goto done_run;
+> -
+>                 desc->control0 |= MXS_DCP_CONTROL0_HASH_TERM;
+> -               desc->payload = digest_phys;
+> +               desc->payload = dcp_phys(sdcp, sdcp->coh->sha_out_buf);
+>         }
+>
+> -       ret = mxs_dcp_start_dma(actx);
+> -
+> -       if (rctx->fini)
+> -               dma_unmap_single(sdcp->dev, digest_phys, DCP_SHA_PAY_SZ,
+> -                                DMA_FROM_DEVICE);
+> -
+> -done_run:
+> -       dma_unmap_single(sdcp->dev, buf_phys, DCP_BUF_SZ, DMA_TO_DEVICE);
+> -
+> -       return ret;
+> +       return mxs_dcp_start_dma(actx);
+>  }
+>
+>  static int dcp_sha_req_to_buf(struct crypto_async_request *arq)
+> @@ -685,7 +635,7 @@ static int dcp_sha_req_to_buf(struct crypto_async_request *arq)
+>         struct hash_alg_common *halg = crypto_hash_alg_common(tfm);
+>
+>         uint8_t *in_buf = sdcp->coh->sha_in_buf;
+> -       uint8_t *out_buf = sdcp->coh->sha_out_buf;
+> +       uint8_t digest[SHA256_DIGEST_SIZE];
+>
+>         struct scatterlist *src;
+>
+> @@ -739,8 +689,9 @@ static int dcp_sha_req_to_buf(struct crypto_async_request *arq)
+>                 actx->fill = 0;
+>
+>                 /* For some reason the result is flipped */
+> +               memcpy(digest, sdcp->coh->sha_out_buf, halg->digestsize);
+>                 for (i = 0; i < halg->digestsize; i++)
+> -                       req->result[i] = out_buf[halg->digestsize - i - 1];
+> +                       req->result[i] = digest[halg->digestsize - i - 1];
+>         }
+>
+>         return 0;
+> @@ -1066,6 +1017,15 @@ static irqreturn_t mxs_dcp_irq(int irq, void *context)
+>         return IRQ_HANDLED;
+>  }
+>
+> +static void mxs_dcp_free_out_buf(void *data)
+> +{
+> +       struct dcp *sdcp = data;
+> +
+> +       dma_free_noncoherent(sdcp->dev, DCP_BUF_SZ,
+> +                            sdcp->aes_out_buf, sdcp->aes_out_phys,
+> +                            DMA_FROM_DEVICE);
+> +}
+> +
+>  static int mxs_dcp_probe(struct platform_device *pdev)
+>  {
+>         struct device *dev = &pdev->dev;
+> @@ -1107,13 +1067,21 @@ static int mxs_dcp_probe(struct platform_device *pdev)
+>                 return ret;
+>
+>         /* Allocate coherent helper block. */
+> -       sdcp->coh = devm_kzalloc(dev, sizeof(*sdcp->coh) + DCP_ALIGNMENT,
+> -                                  GFP_KERNEL);
+> +       sdcp->coh = dmam_alloc_coherent(dev, sizeof(*sdcp->coh),
+> +                                       &sdcp->coh_phys, GFP_KERNEL);
+>         if (!sdcp->coh)
+>                 return -ENOMEM;
+>
+> -       /* Re-align the structure so it fits the DCP constraints. */
+> -       sdcp->coh = PTR_ALIGN(sdcp->coh, DCP_ALIGNMENT);
+> +       /* The output buffer is synchronized for each transfer. */
+> +       sdcp->aes_out_buf = dma_alloc_noncoherent(dev, DCP_BUF_SZ,
+> +                                                 &sdcp->aes_out_phys,
+> +                                                 DMA_FROM_DEVICE, GFP_KERNEL);
+> +       if (!sdcp->aes_out_buf)
+> +               return -ENOMEM;
+> +
+> +       ret = devm_add_action_or_reset(dev, mxs_dcp_free_out_buf, sdcp);
+> +       if (ret)
+> +               return ret;
+>
+>         /* DCP clock is optional, only used on some SOCs */
+>         sdcp->dcp_clk = devm_clk_get_optional_enabled(dev, "dcp");
+> --
+> 2.43.0
+>
+>
