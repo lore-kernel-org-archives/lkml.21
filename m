@@ -1,95 +1,95 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.43
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.170
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797237226;
-	b=xubou0Bz6l7c50qwm+IbEECYTwtsioFMG+DDWFhinDCP4ylJyQMp+QahGxV4tl0w1zIf
-	 15IoyvmIJLViUE0Ha/h3Rf3rIe0akSSeR7rxPR4fjBBtZbSVP7QfL+AUjbRnEy0cCfrEr
-	 L54t5evqIte4OWXkcs5l0plN7ZqEE3X7yGnvH9JC+jYn5y/SohQXY1CDDAcWey2qTrBkH
-	 +8elYtp5M/a7ngLi8AV2xLPfOlD3lJzwG4wTODSY9qDKhfObWM7lJoxMFyqw1Ruyc18by
-	 hr2lm/sAZINC+Le6EuJIqQZkutlEPJ2gi3PDQkLuh5zKezQJj4V8JUVu/86Ja+W0Iog==
+	t=1797237258;
+	b=UOPwgFWtXByzLTGIZSywjO5F0QAiqGVLrke2N/Fz6eVhDC+aAIG3JtaWyGHA18SvxYzl
+	 oDaM4tSdybd8NRAM3ayrDLC7yLJw5ouKwTXL56IbQIjBTGOj01ijJZGRB+eOkD9u3ezrx
+	 Iu4TQ4D8CrTtBVYnqPC474r6xjX2yycbc4K4wyF1RGHbkfqq2AZ5aKKRTwqFA3Gbz5rYg
+	 QnDUqt1EEzIT89iloMY0kx22QfcXVI6CM9DJsn8fDWKpx8borfZIYKk2uWsNXGVNYzunU
+	 u0gXdC3LgbnWxYJlzbCZwL4BgPFLkN0vHgFkWy/kus5spb2/557iI7KoU69ccApBtMQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797237226;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797237258;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Date:From:To:Cc:Subject:In-Reply-To:References:Message-ID:
-	 MIME-Version:Content-Type:Content-Disposition:User-Agent;
-	bh=hwhIoVL66G2pcuz6DBo7Ls5MmT0TmMBg9SH0hzbNDbA=;
-	b=qRqaUe2iHWgxSPkvHSpCLKYDvVmTWGobHA2AXdzJgG29msJko+/ZaAjrAarKAvPcShEa
-	 Kq5hw6LlBgyKsJBv8iUpABvvjFHLc4g+vUcz/1kkbYC5ube4DP2HuURG/LKOmyKIdKDY9
-	 x/nQuJ3he4u87/CDVBQPLNnQ9inM8FlWEBoCZ44L0nnf7N21o36PzECue/VLZ5C+EziIj
-	 RYcq7LGPNxs9UWbY2b+/UbwCXYWnmCJrJDuxmMrOggCcV4nPmlpJR0S1Jkb09186ZC1c9
-	 7KX1RJWGJBjTLaALBF0sYsW2iUbQd3B01JLyt++PKyBBhKbMUi46qlAj4Dn51sOXrpg==
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=VSYYdVLVmxa9Gaof6UwSLU5fmpfbvq80GsQiAbJLgyU=;
+	b=nYBYAr9K5s3bl8DVq5npBP5NF+LhRRj4Wm+gzQKbkaaX4I4wrYbr+WKQhgWGIDkttMy6
+	 xVkCsH31WzcvxiXH9cZNTmjEfp5O8r8rc/OiOSrBk48RvSL3yIenijZvQcdeHd6akp+0u
+	 Rx1tDLuucd9AD+FUiMfCtIaiL23+wGx7O298VlYbG5Rs+xIqfxOrskTHDz2j+xAw+G4KP
+	 5cgDEK6ZepBUXBNkOpp0b64goWvbL3HChTF0PRwozD7qP0n9Mktf1RT4GNypwgbWkNFaR
+	 xEphdbpG8jH4tENhCLPU4fhvoUgXHsMunedg9KLoS6umdu2HEBmDKGmUo92tq4MIQQg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=chrisdown.name;
-	spf=pass smtp.mailfrom=chrisdown.name;
-	dkim=pass header.d=chrisdown.name header.i=@chrisdown.name header.a=rsa-sha256 header.s=google header.b=ZR5uz1dL;
-	arc=none smtp.remote-ip=209.85.128.43
-Received: from mail-wm1-f43.google.com (mail-wm1-f43.google.com [209.85.128.43])
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=qGXCNQPi;
+	arc=none smtp.remote-ip=74.125.82.170
+Received: from mail-dy1-f170.google.com (mail-dy1-f170.google.com [74.125.82.170])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 31C73606A31D
-	for <linux-kernel@vger.kernel.org>; Mon, 14 Dec 2026 08:33:46 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 31C73606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=chrisdown.name
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=chrisdown.name
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 23A8E606A329
+	for <linux-kernel@vger.kernel.org>; Mon, 14 Dec 2026 08:34:16 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 23A8E606A329
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=chrisdown.name header.i=@chrisdown.name header.a=rsa-sha256 header.s=google header.b=ZR5uz1dL
-Received: by mail-wm1-f43.google.com with SMTP id 5b1f17b1804b1-4bc2532ec42so25525495e9.1
-        for <linux-kernel@vger.kernel.org>; Mon, 14 Dec 2026 00:33:45 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=qGXCNQPi
+Received: by mail-dy1-f170.google.com with SMTP id 5a478bee46e88-38699cf08dfso4640992eec.1
+        for <linux-kernel@vger.kernel.org>; Mon, 14 Dec 2026 00:34:16 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=chrisdown.name; s=google; t=1797237224; x=1797842024; darn=vger.kernel.org;
-        h=user-agent:content-disposition:content-type:mime-version:message-id
-         :references:in-reply-to:subject:cc:to:from:date:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=hwhIoVL66G2pcuz6DBo7Ls5MmT0TmMBg9SH0hzbNDbA=;
-        b=ZR5uz1dLOdtJF1oK76wuqwPTxxDXSBQGcq/JtJkqz+Es6pktf9O1chEH0pSRLm3GE9
-         pfDsYqYIz/TNYmIk6wiJKAkx6dq6HLecVol6IKllfi+9umOszifP86Zf58Sp/Dk3McSV
-         HvNvQnzJKpu3vwARktvl24y5XBtE0WpjNLAIE=
+        d=gmail.com; s=20260707; t=1797237256; x=1797842056; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=VSYYdVLVmxa9Gaof6UwSLU5fmpfbvq80GsQiAbJLgyU=;
+        b=qGXCNQPiGmcBkJK6lPoqu5Ko1QahsHSN/mRlb/Qr0qaPzzmIvaje9+QsOjUbc4fUt1
+         JnjvDu0397bF0iI+WSkHPXh9roHstAc7vAtoWmHMjk23VNxgA3p6djWxvQ3MPCRavudO
+         4Fu10ycsex/g7i02pcKnvvV56dAYa5PkP0oQ88fBxc81NyqUBYzWjNFEDo+JX4S2Ae7o
+         InyGJKZyRNeTZ7PXhxFlzVaYu8toMcaNXQt1o9cK0qc6myMytkKdAHk4mMRPoQ5yirwZ
+         VdXE5SCHwyhYrrkytZIaMc3oC5wtZ7Au28AbclIU7GixpKbATExOvP1qyrbqe925Q8lb
+         FZoQ==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797237224; x=1797842024;
-        h=user-agent:content-disposition:content-type:mime-version:message-id
-         :references:in-reply-to:subject:cc:to:from:date:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=hwhIoVL66G2pcuz6DBo7Ls5MmT0TmMBg9SH0hzbNDbA=;
-        b=t8QeGzqpR1IlTQZKXx843fYtpAvvV2O5LoOGbJ/ckzTVzK36oi1fc7xdrQFV44avhf
-         y3VQzp/JpBcF7B7SB8ayABH/dYNzIZA23iW2H0IrvyQHQlQ7bsUJR+RkbGWQo2V6LROq
-         p1Owx9LymyyDKhMj66WsyGjkUQhRQsicTs4wPHJDk+yj/8qlpkm3BdePThA+B1r1J5db
-         qyR/fVxJm0XNTBitykP7DcfiRXjwBp2v+y3Eme/Jv5/pl5htI5xx/4dey9KXZAMSs5og
-         SSohdczErk0731WOzHYj8SqNj8genAaRJYaWPjbu4HFKjrGFQYCo8pa7FBoviQNeOOXV
-         5QRw==
-X-Forwarded-Encrypted: i=1; AL+hErEfwEdP1DEfcQ6tecl65lLJ+7FAxOmJUXlMo2jM0Q5NAS6YMYvdRB07WqKT/q3Oi2eKChYrhhr55XHtlQU=@vger.kernel.org
-X-Gm-Message-State: APuU4Z8xnc4ea875ej1b/bY35JEg+O5RavbWUMWqvwuatb8THfR7PVRU
-	T0HYBWzdePQuhPHGNQ+3d9kftvQ7OUupGyVtm9t+h9N1aBSDe/dDZzA2s05EBUGbMB4=
-X-Gm-Gg: AZFdTZdjdZNmI0UWXrhf8rLRcqtVkGjM81GdlU8Ka+wUJjxpyS5ee+V/AJBWwp2tvRp
-	aTmAOjLsIqgAHc3J13YF7UbckOcb2RPbhuqqeMrk+2PlZM6OxAjVkhUZdkHba4bWI3uMX32ltJg
-	L2kzMc8ignVGvJ5s9Ii3FH2qf1HwEJqTWywZLwjf97uqtBy4eQLygFiGA04yUuimWLesN+EMPSi
-	wVkwiYrgVA+l9zKj8Cb88vQERYn4tLYhL6SDhJLg35I8RNkOWaG/aYS8wACgmPxvPcNpce4vOz/
-	stPq0EznxJjAKWHXDXmNCiNESY8BkD/oS4lGAG9/mMEGVmpzeKImFHOp0y4sR8le0rE+fvAaJht
-	NFPSp1jqc4Y22SMoB2wvVn+V3iPb6s6heJ9SMQ1x1EK6wvkYb2LDOzP+G8pltZd/AyYbYJ6BPpK
-	QpKGuJhDscwxgOZYL/1lQDy2+18lUPT0Nn3Jwwc4O49PdcVkRliIRqphXN8wG/ryxdPdF1zlvBz
-	jMcF0BfGPI5FzQzAo28XJ0kU+cbhqVXkIi8/W28sT9lyFLD49777jM+zu8ELDDONvWkeVwb3ZgM
-	TXW8ZNsQo6hoNfvySSyjz6kf9AclqyWRtklduxkrdOr8KnQcoINVCNqJwY/ctNFfJkBhO8XraYZ
-	zwVn9jhz+D2SwNZVtAQkTXQtzOCdTlvtQ+JN8OZVOMHj0Mpg12Ymc9jwVCvL6992GavvWeelGRO
-	7gBoZ6LYuurGN1kH7pyf4jlSyOWtI+suO9AWvW0zns72yFOSZzP7a2w5sRdfPJukz/Gg17kRgUq
-	tSw
-X-Received: by 2002:a05:600c:4686:b0:4bd:8248:bb01 with SMTP id 5b1f17b1804b1-4bd8248bc8fmr34261455e9.20.1797237224574;
-        Mon, 14 Dec 2026 00:33:44 -0800 (PST)
-Received: from localhost ([169.150.197.53])
-        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bd83021f3bsm59091285e9.1.2026.12.14.00.33.43
+        d=1e100.net; s=20260707; t=1797237256; x=1797842056;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=VSYYdVLVmxa9Gaof6UwSLU5fmpfbvq80GsQiAbJLgyU=;
+        b=YdXriTczZR433Z6PAPcVuh3yuSYOEPEmYqt4UL+6gP9lvU5XA9zvJJf3F+xlEscWcd
+         TcMYs2wLgqI4B+TnhshIuMKFdcCtYxg8n3scEy673sU76srkWYpUjXx6bKwaWf/9YVfH
+         p23tt6yukcVvHdm88cLswWOHQJkwEd4fI535uaFWc7K1mgOFSsVA/pYAOeR0AWwTUuLT
+         2Rlhev6c3qj2inhuu+d3gpTztlgJKik14fjOlIiGRg5uxYF1YaU03qugj3cuhaO8Mnxi
+         Y9A7Ug80D7o5x0WnWKqALijjBQz2JQfJ1SbFdFQVvGCVcrkf9SjmFQredLphRbRt+owe
+         oDhA==
+X-Forwarded-Encrypted: i=1; AL+hErHVvWp7yLdObKzVLLaGkJ/MNuf1+k0IbBYMIiktAdt2UA806Ij/ulMZ1QND/BnCinup4p2YJtUyB5gBCZM=@vger.kernel.org
+X-Gm-Message-State: AB4q+uHW/AdMaTBEbnVP0/mPql0OlXSUftUUhAA0ppra7x00TtFMWURF
+	nMZMC2wr0wTqsYa2z1TH/WXy2RCbMWb2KXUIFQSGY2GmT1UAfmvfySXI
+X-Gm-Gg: AZFdTZfBwyZ1XFUFkWoxLFHXy2TkXOReITR+KEebvDSZkGuAQ0PGbqqZHeYeCapPR+z
+	paM/BKfb05Qd98LelriSh68g9vpXL/irtlg6cxN+BB5QGk5eL6rY5r+FRJ0/L+tHmmbisEfPNI1
+	uv066E+BAc+klxPVOHCfoY84dSP6VyO2/txthDbPny7hcUZ4503j1X6oeRnkIVaLzJf6wyvupDH
+	yvPNqQbmtIUmt8ubbKxppig7MhWwYGUCwYwgEfA+pAnAxBZTI0JAgJGZR9iGxt95EpOOacdNvwu
+	fYoZVYdrGp0nwb5rzjlX4mgUrsCQpKl9gS0bOyPrN4KA3V9xEd5QhVWw2yppltbIF6kNxSy1zKA
+	F5YFr1cJTQUTJOeGHIjuGElultB8mW76lICdrNrfvwwXDDvzULZIqoD6hicOp7+yFjFkaNLzp5Q
+	2SdgEHLdyMXZ7JOQcM1pRyzKhT3EsW61gidtwLCxVINP1n4u/PB7LlTO7dEJwVRRv/SDCb0+qSz
+	mHEkkOUsaOxDJBYPWWXHLtu9xK5Cf5Fh9IO+6eh87OjSykq/V0nLDc1/OnJFioXr41nbcOhSlv8
+	zKORYsELsldmuVoBHwZd1YxgrQ==
+X-Received: by 2002:a05:7300:3b1a:b0:386:b494:8642 with SMTP id 5a478bee46e88-389fc90a273mr6478330eec.13.1797237256033;
+        Mon, 14 Dec 2026 00:34:16 -0800 (PST)
+Received: from dell.vpn.host.chaitin.net ([2001:49f0:d142:0:1fa4::])
+        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-389f7714a03sm27450492eec.25.2026.12.14.00.34.11
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Mon, 14 Dec 2026 00:33:44 -0800 (PST)
-Date: Mon, 14 Dec 2026 08:33:41 +0000
-From: Chris Down <chris@chrisdown.name>
-To: "Mike Rapoport (Microsoft)" <rppt@kernel.org>
-Cc: Andrew Morton <akpm@linux-foundation.org>,
- David Hildenbrand <david@kernel.org>, Peter Xu <peterx@redhat.com>,
- Suren Baghdasaryan <surenb@google.com>, linux-kernel@vger.kernel.org,
- linux-mm@kvack.org, Sashiko <sashiko-bot@kernel.org>
-Subject: Re: [PATCH 0/2] userfaultfd: UFFDIO_MOVE fixes
-In-Reply-To: <20261213-fixes-uffd-move-v1-0-41bf8de56e45@kernel.org>
-References: <20261213-fixes-uffd-move-v1-0-41bf8de56e45@kernel.org>
-Message-ID: <ax-p5Wfgkc-1DqrG@chrisdown.name>
+        Mon, 14 Dec 2026 00:34:15 -0800 (PST)
+From: Yuansheng Yang <0xbeac@gmail.com>
+To: Nilesh Javali <njavali@marvell.com>,
+	Manish Rangankar <mrangankar@marvell.com>,
+	GR-ETH-Storage-Upstream@marvell.com,
+	"James E.J. Bottomley" <James.Bottomley@HansenPartnership.com>,
+	"Martin K. Petersen" <mkp@kernel.org>
+Cc: linux-scsi@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	stable@vger.kernel.org
+Subject: [PATCH] scsi: qedi: Fix double host removal on iscsi_host_add() failure
+Date: Mon, 14 Dec 2026 16:34:08 +0800
+Message-ID: <20261214083408.3846488-1-0xbeac@gmail.com>
+X-Mailer: git-send-email 2.53.0
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -99,18 +99,70 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-User-Agent: Mutt/2.4.3 (cc9e3943) (2026-10-09)
+Content-Transfer-Encoding: 8bit
 
-Hi Mike,
+In __qedi_probe(), when iscsi_host_add() fails it jumps to remove_host,
+which calls iscsi_host_remove(qedi->shost, false).  However,
+iscsi_host_add() transitions shost->shost_state to SHOST_RUNNING via
+scsi_add_host_with_dma() before device_add(&shost->shost_dev) fails and
+undoes scsi_add_host_with_dma() internally.
 
-Thanks, I've reproduced both of these on x86_64 and verified that this
-fixes it.
+Calling iscsi_host_remove() afterward drops the blk_mq_tag_set and host
+references a second time, triggering a refcount underflow warning and a
+null pointer dereference in device_del() when scsi_remove_host() runs on
+the already cleaned-up Scsi_Host:
 
-For the series feel free to add:
+  refcount_t: underflow; use-after-free.
+  WARNING: lib/refcount.c:37 at refcount_warn_saturate
+  Call Trace:
+   scsi_remove_host
+   iscsi_host_remove
+   __qedi_probe
+  Oops: general protection fault
+  KASAN: null-ptr-deref in range [0x00000000000000d0-0x00000000000000d7]
+  RIP: device_del
 
-Reviewed-by: Chris Down <chris@chrisdown.name>
-Tested-by: Chris Down <chris@chrisdown.name>
+Jump to a dedicated dbg_host_exit label before iscsi_host_remove() when
+iscsi_host_add() fails so only debugfs teardown and host freeing run.
 
-Chris
+Fixes: ace7f46ba5fd ("scsi: qedi: Add QLogic FastLinQ offload iSCSI driver framework.")
+Cc: stable@vger.kernel.org
+Signed-off-by: Yuansheng Yang <0xbeac@gmail.com>
+---
+Notes:
+  Compile-tested with `make W=1 drivers/scsi/qedi/qedi_main.o` (0 warnings).
+  Reproduced the refcount underflow and KASAN null-ptr-deref in QEMU using
+  a probe harness failing device_add() inside scsi_add_host_with_dma(),
+  and verified 10/10 iterations pass cleanly with this patch.
+ drivers/scsi/qedi/qedi_main.c | 5 +++--
+ 1 file changed, 3 insertions(+), 2 deletions(-)
+
+diff --git a/drivers/scsi/qedi/qedi_main.c b/drivers/scsi/qedi/qedi_main.c
+index f394fcbb97e..b76e2cc7a95 100644
+--- a/drivers/scsi/qedi/qedi_main.c
++++ b/drivers/scsi/qedi/qedi_main.c
+@@ -2714,7 +2714,7 @@ static int __qedi_probe(struct pci_dev *pdev, int mode)
+ 			QEDI_ERR(&qedi->dbg_ctx,
+ 				 "Could not add iscsi host\n");
+ 			rc = -ENOMEM;
+-			goto remove_host;
++			goto dbg_host_exit;
+ 		}
+ 
+ 		/* Allocate uio buffers */
+@@ -2802,10 +2802,11 @@ static int __qedi_probe(struct pci_dev *pdev, int mode)
+ free_uio:
+ 	qedi_free_uio(qedi->udev);
+ remove_host:
++	iscsi_host_remove(qedi->shost, false);
++dbg_host_exit:
+ #ifdef CONFIG_DEBUG_FS
+ 	qedi_dbg_host_exit(&qedi->dbg_ctx);
+ #endif
+-	iscsi_host_remove(qedi->shost, false);
+ stop_iscsi_func:
+ 	qedi_ops->stop(qedi->cdev);
+ stop_slowpath:
+-- 
+2.53.0
+
