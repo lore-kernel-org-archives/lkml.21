@@ -1,52 +1,80 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=213.95.11.211
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=111.22.67.151
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797232171;
-	b=OlprWDqPtoDmSutjd3m8hLauqSsKi27SvQkBNuyCXluKlRw+5rdCUvKZw473z9VAkEo9
-	 k5uqeZ2bM/stiswe0bKEEw0kMfNB5E68O+hFcicU0A8M5CIt7bmyAvtBcgCN0fMTsokd9
-	 UtOCxJ1zTC0KCKNHONwgKWofvnxh3Uf96vO6PVAiMnrXpM3FReecyoffZ+fje3VzoiUt2
-	 ZXxbhEXsdYE2yfTw3PLe15dWqASyZpI7o9yO42MxKcV0YdlHVyh24hFuQkfvhQEG+hoRt
-	 91N0ri3i/qDVdqtxUEAFlmGu74fDyJ+PIeKnPXvGjbfA6lbaSyud2xOHm+UAwz12hCw==
+	t=1797232199;
+	b=aZv1408YUlH8bH+LmcFSVzLkJqP86fgI0rFzTdqnqXkttw1Hr429XSCIzpHVBtADDkkC
+	 RcgHyVq4Su0n3Kh5VHbJSGEbwlbmZ8HO7cll93V4rwDihI+9bo9Xg6XGuvhxmtO0SF6pR
+	 x2P8mt3sef78DG5ncMjMbJF5LRoe344gLHvRvqH4FpP/XM6wHE65nPAmgM+VBKJX9OJn8
+	 9cIItm0D8K160h8sW/xDd45SvUljBX2+zaqgxYzcz3YrdUYevxl65I72cpOlVRpx6SzV9
+	 rwK43sLhBfyzDEocdbkPkUn78r3KMLe5HpMZfWpe/b9U5Y8Kn8V6wqFyBaQMiSUByrg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797232171;
-	h=DMARC-Filter:Received:Date:From:To:Cc:Subject:Message-ID:References:
-	 MIME-Version:Content-Type:Content-Disposition:In-Reply-To:User-Agent;
-	bh=uO/7lLJfQA92IeW6A0CmsP2AkiqS+D9abvBrq5TVSuc=;
-	b=QUrbk0HtirneQnDSNivK3TsEjb6gCha18obBhWHdzUQz8MRPKofwmgHmQ/l8ID5eFpBC
-	 UAdhp9ofEjAosJAwZLwY35ZWa1W2gT6VInG+hfarGK4xo1QWQAnyGqo3+VIhqB8P+j8td
-	 xSpACWkqvrJiWkYbIwFnVNuO203m9UZwMWX1D6RuX1uUuRfSIbzDgWQbAuEwiNBbYzUFs
-	 NFzUlxDPJjHra01a6b4nadC4CA5iJ9arxqonq+g0nFQ2yh49dexagoSfRZHqCDcysKXcz
-	 bjKrssAyT6B2YzE8YpI6/oHU+uwWTy0JQtcXSOSGCLkcWBM/2zjpZqTOBYUtxozNeYw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797232199;
+	h=DMARC-Filter:DKIM-Signature:X-RM-TagInfo:X-RM-SPAM-FLAG:Received:
+	 X-RM-TRANSID:X-RM-TagInfo:X-RM-SPAM-FLAG:Received:X-RM-TRANSID:From:
+	 To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
+	 MIME-Version:Content-Type:Content-Transfer-Encoding;
+	bh=ReWEkgjNUkTshNJMQNI8y6rB8VsKYN5gIZ5tmla0JJ8=;
+	b=Phd/h07rXyaZkiVsAnks0PqHIKO9+VBMTrxcHHiOx7fh0KqXTo+MlHRetaXKimmz4sm0
+	 bd1c/TspufTWu0O8uGOFsDGldRlsXiX0RxTsFJlbGcQSJm24nn8QgTqmjigVlBOxgMubS
+	 QrdOiVDQ8T5zSF/dViQFrcqwpTEDrUMnqtrujAJZoUI9w5nfsnzadqJF3EX4jlOLpXETf
+	 Y5UTB64Aq/+OR8CM+xpjRTA6Y1cZsxmU8wPw/2A8mgKsC2FzDmNtAxUr+SJoNqwjvnbwL
+	 DzKWCufXsvVUsNGgpJwyg9uctV+P1x3bsGeQGtnTkCQUKQeB2rNeZjN7QjnCCOLOrhA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=lst.de;
-	spf=pass smtp.mailfrom=lst.de;
-	arc=none smtp.remote-ip=213.95.11.211
-Received: from verein.lst.de (verein.lst.de [213.95.11.211])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
-	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 50724606A31D;
-	Mon, 14 Dec 2026 07:09:31 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 50724606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=lst.de
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=lst.de
-Received: by verein.lst.de (Postfix, from userid 2407)
-	id 372E968BEB; Mon, 14 Dec 2026 08:09:27 +0100 (CET)
-Date: Mon, 14 Dec 2026 08:09:27 +0100
-From: Christoph Hellwig <hch@lst.de>
-To: Chris Mason <mason@kernel.org>
-Cc: Eric Dumazet <edumazet@kernel.org>,
-	Neal Cardwell <ncardwell@google.com>,
-	Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>,
-	Willem de Bruijn <willemb@google.com>,
+	dmarc=pass header.from=cmss.chinamobile.com;
+	spf=pass smtp.mailfrom=cmss.chinamobile.com;
+	dkim=pass header.d=cmss.chinamobile.com header.i=@cmss.chinamobile.com header.a=rsa-sha256 header.s=default header.b=IrP3Cvv+;
+	arc=none smtp.remote-ip=111.22.67.151
+Received: from cmccmta8.chinamobile.com (cmccmta8.chinamobile.com [111.22.67.151])
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id BB8C5606A31D;
+	Mon, 14 Dec 2026 07:09:56 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org BB8C5606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=cmss.chinamobile.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=cmss.chinamobile.com
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (1024-bit key, unprotected) header.d=cmss.chinamobile.com header.i=@cmss.chinamobile.com header.a=rsa-sha256 header.s=default header.b=IrP3Cvv+
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+	d=cmss.chinamobile.com; s=default; l=0;
+	h=from:subject:message-id:to:cc:mime-version;
+	bh=47DEQpj8HBSa+/TImW+5JCeuQeRkm5NMpJWZG3hSuFU=;
+	b=IrP3Cvv+KoxM/WIr5f6DeH8XOYk89rxYE6zrRxcr3BgEkND/1GygPOcuMp/aPGUZBd2RDSMd+IzLL
+	 R9L52ZJ3nENd1/YVwk+3UROkRAhzanBI6TfYwKWxNMtUKcehsG+n7A7LvZ86w6fIqgbisg0suNr3gr
+	 4ZV69DHoRt34mq1E=
+X-RM-TagInfo: emlType=0                                       
+X-RM-SPAM-FLAG:00000000
+Received:from spf.mail.chinamobile.com (unknown[10.188.0.87])
+	by rmmx-syy-dmz-app02-12002 (RichMail) with SMTP id 2ee26b1f963d374-35884;
+	Mon, 14 Dec 2026 15:09:50 +0800 (CST)
+X-RM-TRANSID:2ee26b1f963d374-35884
+X-RM-TagInfo: emlType=0                                       
+X-RM-SPAM-FLAG:00000000
+Received:from openEuler-24.03.03 (unknown[8.153.199.75])
+	by rmsmtp-syy-appsvr07-12007 (RichMail) with SMTP id 2ee76b1f962925b-22429;
+	Mon, 14 Dec 2026 15:09:50 +0800 (CST)
+X-RM-TRANSID:2ee76b1f962925b-22429
+From: Haishuang Yan <yanhaishuang@cmss.chinamobile.com>
+To: netdev@vger.kernel.org
+Cc: "Michael S. Tsirkin" <mst@redhat.com>,
+	Jason Wang <jasowangio@gmail.com>,
+	=?UTF-8?q?Eugenio=20P=C3=A9rez?= <eperezma@redhat.com>,
+	Xuan Zhuo <xuanzhuo@linux.alibaba.com>,
+	Andrew Lunn <andrew+netdev@lunn.ch>,
 	"David S. Miller" <davem@davemloft.net>,
-	David Hildenbrand <david@kernel.org>, netdev@vger.kernel.org,
-	Kuniyuki Iwashima <kuniyu@google.com>,
-	Simon Horman <horms@kernel.org>, Pedro Falcato <pfalcato@suse.de>,
-	Christoph Hellwig <hch@lst.de>, linux-nvme@lists.infradead.org,
+	Eric Dumazet <edumazet@kernel.org>,
+	Jakub Kicinski <kuba@kernel.org>,
+	Paolo Abeni <pabeni@redhat.com>,
+	Alexei Starovoitov <ast@kernel.org>,
+	Daniel Borkmann <daniel@iogearbox.net>,
+	Jesper Dangaard Brouer <hawk@kernel.org>,
+	John Fastabend <john.fastabend@gmail.com>,
+	Stanislav Fomichev <sdf@fomichev.me>,
+	virtualization@lists.linux.dev,
+	bpf@vger.kernel.org,
 	linux-kernel@vger.kernel.org
-Subject: Re: [PATCH net] tcp: fall back to a copy at the folio refcount
- limit
-Message-ID: <20261214070927.GB8167@lst.de>
-References: <20261211172730.32051-1-mason@kernel.org>
+Subject: Re: [PATCH net v2 0/3] virtio_net: restore the receive filters and XDP on resume
+Date: Sun, 13 Dec 2026 23:09:26 -0800
+Message-ID: <20261214070929.42151-1-yanhaishuang@cmss.chinamobile.com>
+X-Mailer: git-send-email 2.43.0
+In-Reply-To: <20261212140643.47640-1-yanhaishuang@cmss.chinamobile.com>
+References: <20261212140643.47640-1-yanhaishuang@cmss.chinamobile.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -56,13 +84,14 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261211172730.32051-1-mason@kernel.org>
-User-Agent: Mutt/1.5.17 (2007-11-01)
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
 
-Yes, I think this is much better than dealing with very unexpected
-errors in the callers:
+Sashiko's review of patches 2 and 3 is right: the VLAN push does
+nothing when 8021q.ko is not loaded, e.g. on a VLAN-filtering bridge
+port (reproduced), and the kept XDP program leaks on some restore
+failures. I'll send v3.
 
-Acked-by: Christoph Hellwig <hch@lst.de>
+pw-bot: cr
+
 
