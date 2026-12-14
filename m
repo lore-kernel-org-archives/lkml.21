@@ -1,51 +1,51 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=95.215.58.68
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=95.215.58.81
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797265908;
-	b=ai6nH+1BDna5RpicpEj9vp1kbWY7ecPK0T6JY9Zz5Aw+Ox1hFOrLGRjrfoFzOinBDxi3
-	 paRSvrVCinaY3+jv3DcBpEIJf61phb7vAy+Ulx5u109mX/5Tdt2kALjF8uM13UBdJPUqq
-	 1kCGFgiJnKDkImObSY0IWWOh0QSmVhMyTIYL6i37N1xFDhuFxlXDlymp3pg0PUnYwvTX2
-	 KRbt15jt6nrOP0p3SqnyM5cO5MB3yJggmmD9ilDi2pk5YBV4Q+22TlAxhT6ONJxgnBxZe
-	 UmFD27gFmINcpEil7TBtcgLzNqQ5/mPQi9U3/Nvk9X8LYjM8nNQKgorBInRRXH1NXxg==
+	t=1797265917;
+	b=0BBn9ulVkn3aMxpH3RqdzH0N5uWqQLAtAthSoQxiHZblBcUH+eZJrLc0QolvC6KIq8ZQ
+	 DUriD6kaXLhTsJPlZasEAQmPovav/vwMYhKbWlev8FREDJZ+NlH7KsxGnZpsStyAxwibb
+	 8Llx3cZC2JuQlG5NITSj8vP4WkjU+D9V/OpnW99WasLvSMyghMWc2dUT2Iaw4e+2/Rf0E
+	 fpE3o6Xo8sV86yAliiJIQ4XvaclED09dcO01Axa+wDojSSDeRCiAk1Ba75ZvGEvzqtmnE
+	 7ywzVPNRuIXrsnNLYdiuRdrpCRyeeE4q0KVmiVgpudod/P//1M3JFFUZ00RklQa+VuQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797265908;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797265917;
 	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
 	 X-Mizu-Trace-ID:X-Migadu-Flow:From:To:Cc:Subject:Date:Message-Id:
 	 X-Mailer:In-Reply-To:References:MIME-Version:
 	 Content-Transfer-Encoding;
-	bh=gPGWCSSZ30lmhwkksxuswqWiUUz+VrR8IZ9TwXdNoQQ=;
-	b=PFQBLiyXjK9tvEZnv+qil+0SNAvzQ7jb3tZ5dVe1oH2jGoxP0W73vmUzvi4VCQHJF3Zf
-	 jn2bZAbrqCowY2HMeD7c9FOVnzsDPC1sixw8KJ/0+sT+HnBRDQfRavI5720EnDnKiz4wJ
-	 cbypnUtYjQnAMBJBwYMN4YZLn8V47/kLWW/MAm5HoHACTfrInP7Dqn8lgUOEE8xv2U19j
-	 vkkTjBK5D/ldr42kKMLckpGATT+21nYMpkm5xKrnouQeoN0HWEZRb4gjUe7tEWmdy5WMp
-	 O1ynymIeic4lLkwpNjC4RwWVhkF+LfYon+P5kmAHJo4yO7fz/0HJYtetNCeellck8ww==
+	bh=OLXa0UjqkFnDOlWQM8UtXzvQJOJZMfLOkKulmy/mv3Y=;
+	b=b/wqxuDhRhfNym/B3p0GL763sKcsQKIiuCkWS2x7zGXwfBSlSDfxCTwfCfe3XeXGtfmS
+	 LLIo5YQKrP5ZGcqw19phpACeTXMCwB/Xl+/qYYFQAQb8O7Et6U+xtVeozfxVBn/N32H/E
+	 PFudcvbQPoJK/FmnkQUlpTT1agnEi4Bw8eBKiFwp72XOwT0ov41KAtSgOvy4WXwryTcPJ
+	 q4k1sJOYOqt4j7zPeDzJgvmYlmFzDc/DPvIsCL98PeUDku2byWSL0185hCLS9XPZNa9pn
+	 49kz6HrQh5p9B41bwjyhszgWIBfh+Io+lVJnOXBdnuQsGY48lIna7WOHyN+OfqVeqfw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=linux.dev;
 	spf=pass smtp.mailfrom=linux.dev;
-	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=DOw9FOXJ;
-	arc=none smtp.remote-ip=95.215.58.68
-Received: from mta1.migadu.com (out-68.mta1.migadu.com [95.215.58.68])
+	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=Qz3RD9e6;
+	arc=none smtp.remote-ip=95.215.58.81
+Received: from mta1.migadu.com (out-81.mta1.migadu.com [95.215.58.81])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3BD7E606A329
-	for <linux-kernel@vger.kernel.org>; Mon, 14 Dec 2026 16:31:47 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3BD7E606A329
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 04BCA606A32C
+	for <linux-kernel@vger.kernel.org>; Mon, 14 Dec 2026 16:31:56 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 04BCA606A32C
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=DOw9FOXJ
+	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=Qz3RD9e6
 X-Envelope-To: linux-kernel@vger.kernel.org
-DKIM-Signature: a=rsa-sha256; bh=Lw8+NkryWRkFJLf+5G/3t73EBYiPs+PsGVbfi+NVvp0=;
+DKIM-Signature: a=rsa-sha256; bh=QI4U2kZpDyyDd++5NTO8JRYh74hUr3sMD72RdAF0ltM=;
  c=simple/simple; d=linux.dev;
  h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
- t=1797265906; v=1; x=1797870706;
- b=DOw9FOXJeRy1gBxY5M55+6fpuDn33uGgyh+B1V+P949xzp1mnURXdz6614pVNseoJIEsuCtt
- qRHXHMXQWW2BJhOI2s/YHg968L3/cUcHN6ug00GmzG1c8K5/NR+nDqNMAkbHsaNAUD8XJblXHC7
- 5wBcaTZJC2RaVkz0AY1pKka0=
+ t=1797265915; v=1; x=1797870715;
+ b=Qz3RD9e6kXq7kux2Hjvq/XXIndG3qmXgn0t5lbFHpNLUpSNmsa2J/bVBAgAeltygeKgUzWT2
+ fEJ5UmJkUF9dEsnOw4VbfUHPDxwAkda8W+tnnz3QFn/S9fTM/k94rmMJxI07BzPVQtdNx8ChW3f
+ a3gNldIPqLl/hs/l4DSdkVTg=
 X-Envelope-To: linux-kernel@vger.kernel.org
-Received: by mta11.migadu.com with ESMTPS id efad6d9d00cb1536;
-	Mon, 14 Dec 2026 16:31:46 +0000
-X-Mizu-Trace-ID: efad6d9d00cb1536
+Received: by mta11.migadu.com with ESMTPS id af666d86e021cc2b;
+	Mon, 14 Dec 2026 16:31:54 +0000
+X-Mizu-Trace-ID: af666d86e021cc2b
 X-Migadu-Flow: FLOW_OUT
 From: wen.yang@linux.dev
 To: Gabriele Monaco <gmonaco@redhat.com>
@@ -54,9 +54,9 @@ Cc: Nam Cao <namcao@linutronix.de>,
 	linux-trace-kernel@vger.kernel.org,
 	linux-kernel@vger.kernel.org,
 	Wen Yang <wen.yang@linux.dev>
-Subject: [PATCH v9 10/15] rv: Add generic uprobe infrastructure for RV monitors
-Date: Tue, 15 Dec 2026 00:30:06 +0800
-Message-Id: <ff5aa29c566cd726c6db44de4b2004434bb4d47b.1797263673.git.wen.yang@linux.dev>
+Subject: [PATCH v9 11/15] rv: Add tlob model DOT file
+Date: Tue, 15 Dec 2026 00:30:07 +0800
+Message-Id: <1e2f69e125a03edfd43e5a3c7e360fa396e9ac5d.1797263673.git.wen.yang@linux.dev>
 X-Mailer: git-send-email 2.25.1
 In-Reply-To: <cover.1797263673.git.wen.yang@linux.dev>
 References: <cover.1797263673.git.wen.yang@linux.dev>
@@ -73,142 +73,59 @@ Content-Transfer-Encoding: 8bit
 
 From: Wen Yang <wen.yang@linux.dev>
 
-A monitor that instruments user-space function boundaries must register
-uprobes and tear them down safely.  Add a small wrapper for that.
+Add the Graphviz DOT specification of the tlob hybrid automaton to
+tools/verification/models/.
 
-struct rv_uprobe embeds struct uprobe_consumer directly, avoiding a
-separate heap allocation per probe.  The caller holds the probed
-struct path for the full uprobe lifetime, keeping both the mount and
-dentry/inode pinned, and releases it only after
-rv_uprobe_unregister_sync().
+The model has four states (stopped, running, waiting, sleeping) and six
+events (start, stop, sleep, preempt, wakeup, switch_in).  A single clock
+invariant, clk_elapsed <= BUDGET_NS(), holds in running, waiting and
+sleeping; stopped has no invariant, hence no timer.
 
-rv_uprobe_unregister_sync() calls uprobe_unregister_sync(), draining
-all in-flight handlers before the containing struct may be freed.
+wakeup is a self-loop on running and waiting: a task that is already
+queued can still be the target of a traced wakeup, either by waking
+itself or through ttwu_runnable() while preempted, and neither case ends
+the budget window.  stopped takes every scheduler event as a self-loop,
+so a task keeps going through the scheduler between windows.
 
 Suggested-by: Gabriele Monaco <gmonaco@redhat.com>
 Signed-off-by: Wen Yang <wen.yang@linux.dev>
 ---
- include/rv/rv_uprobe.h      | 31 ++++++++++++++++++++++++++
- kernel/trace/rv/Kconfig     |  4 ++++
- kernel/trace/rv/Makefile    |  1 +
- kernel/trace/rv/rv_uprobe.c | 44 +++++++++++++++++++++++++++++++++++++
- 4 files changed, 80 insertions(+)
- create mode 100644 include/rv/rv_uprobe.h
- create mode 100644 kernel/trace/rv/rv_uprobe.c
+ tools/verification/models/tlob.dot | 27 +++++++++++++++++++++++++++
+ 1 file changed, 27 insertions(+)
+ create mode 100644 tools/verification/models/tlob.dot
 
-diff --git a/include/rv/rv_uprobe.h b/include/rv/rv_uprobe.h
+diff --git a/tools/verification/models/tlob.dot b/tools/verification/models/tlob.dot
 new file mode 100644
-index 000000000000..1bd45cb1406a
+index 000000000000..41ab12b46be9
 --- /dev/null
-+++ b/include/rv/rv_uprobe.h
-@@ -0,0 +1,31 @@
-+/* SPDX-License-Identifier: GPL-2.0 */
-+/* Copyright (C) 2026 Wen Yang <wen.yang@linux.dev> */
-+/*
-+ * Generic uprobe infrastructure for RV monitors.
-+ */
-+
-+#ifndef _RV_UPROBE_H
-+#define _RV_UPROBE_H
-+
-+#include <linux/types.h>
-+#include <linux/uprobes.h>
-+
-+struct path;
-+
-+/*
-+ * The caller owns the probed struct path for the full uprobe lifetime.
-+ * Free the containing struct and release the path only after
-+ * rv_uprobe_unregister_nosync() + rv_uprobe_unregister_sync().
-+ */
-+struct rv_uprobe {
-+	struct uprobe_consumer	uc;
-+	struct uprobe		*uprobe;
-+};
-+
-+bool rv_uprobe_is_registered(const struct rv_uprobe *p);
-+int rv_uprobe_register(const struct path *path, loff_t offset,
-+		       struct rv_uprobe *p);
-+void rv_uprobe_unregister_nosync(struct rv_uprobe *p);
-+void rv_uprobe_unregister_sync(void);
-+
-+#endif /* _RV_UPROBE_H */
-diff --git a/kernel/trace/rv/Kconfig b/kernel/trace/rv/Kconfig
-index 24ceeb54fdbf..eac53b7130c7 100644
---- a/kernel/trace/rv/Kconfig
-+++ b/kernel/trace/rv/Kconfig
-@@ -87,6 +87,10 @@ source "kernel/trace/rv/monitors/nomiss/Kconfig"
- 
- # Add new monitors here
- 
-+config RV_UPROBE
-+	bool
-+	depends on RV && UPROBES
-+
- config RV_REACTORS
- 	bool "Runtime verification reactors"
- 	default y
-diff --git a/kernel/trace/rv/Makefile b/kernel/trace/rv/Makefile
-index 5896ce268711..73702d058a9f 100644
---- a/kernel/trace/rv/Makefile
-+++ b/kernel/trace/rv/Makefile
-@@ -22,6 +22,7 @@ obj-$(CONFIG_RV_MON_DEADLINE) += monitors/deadline/deadline.o
- obj-$(CONFIG_RV_MON_NOMISS) += monitors/nomiss/nomiss.o
- obj-$(CONFIG_RV_MON_WAKEUP) += monitors/wakeup/wakeup.o
- # Add new monitors here
-+obj-$(CONFIG_RV_UPROBE) += rv_uprobe.o
- obj-$(CONFIG_RV_REACTORS) += rv_reactors.o
- obj-$(CONFIG_RV_REACT_PRINTK) += reactor_printk.o
- obj-$(CONFIG_RV_REACT_PANIC) += reactor_panic.o
-diff --git a/kernel/trace/rv/rv_uprobe.c b/kernel/trace/rv/rv_uprobe.c
-new file mode 100644
-index 000000000000..7d668dc66b99
---- /dev/null
-+++ b/kernel/trace/rv/rv_uprobe.c
-@@ -0,0 +1,44 @@
-+// SPDX-License-Identifier: GPL-2.0
-+/*
-+ * Generic uprobe infrastructure for RV monitors.
-+ */
-+#include <linux/dcache.h>
-+#include <linux/path.h>
-+#include <linux/uprobes.h>
-+#include <rv/rv_uprobe.h>
-+
-+int rv_uprobe_register(const struct path *path, loff_t offset,
-+		       struct rv_uprobe *p)
-+{
-+	struct inode *inode = d_real_inode(path->dentry);
-+	int ret;
-+
-+	p->uprobe = uprobe_register(inode, offset, 0, &p->uc);
-+	if (IS_ERR(p->uprobe)) {
-+		ret = PTR_ERR(p->uprobe);
-+		p->uprobe = NULL;
-+		return ret;
++++ b/tools/verification/models/tlob.dot
+@@ -0,0 +1,27 @@
++digraph state_automaton {
++	center = true;
++	size = "7,11";
++	{node [shape = plaintext, style=invis, label=""] "__init_stopped"};
++	{node [shape = plaintext] "running"};
++	{node [shape = plaintext] "waiting"};
++	{node [shape = plaintext] "sleeping"};
++	{node [shape = ellipse] "stopped"};
++	"__init_stopped" -> "stopped";
++	"running"  [label = "running\nclk_elapsed <= BUDGET_NS()"];
++	"waiting"  [label = "waiting\nclk_elapsed <= BUDGET_NS()"];
++	"sleeping" [label = "sleeping\nclk_elapsed <= BUDGET_NS()"];
++	"stopped"  [label = "stopped", color = green3];
++	"running"  -> "sleeping" [ label = "sleep" ];
++	"running"  -> "waiting"  [ label = "preempt" ];
++	"running"  -> "running"  [ label = "wakeup" ];
++	"waiting"  -> "running"  [ label = "switch_in" ];
++	"waiting"  -> "waiting"  [ label = "wakeup" ];
++	"sleeping" -> "waiting"  [ label = "wakeup" ];
++	"running"  -> "stopped"  [ label = "stop" ];
++	"stopped"  -> "running"  [ label = "start;reset(clk_elapsed)" ];
++	"stopped"  -> "stopped"  [ label = "preempt\nsleep\nstop\nswitch_in\nwakeup" ];
++	{ rank = min ;
++		"__init_stopped";
++		"stopped";
 +	}
-+
-+	return 0;
-+}
-+
-+bool rv_uprobe_is_registered(const struct rv_uprobe *p)
-+{
-+	return p->uprobe;
-+}
-+
-+void rv_uprobe_unregister_nosync(struct rv_uprobe *p)
-+{
-+	if (!p->uprobe)
-+		return;
-+
-+	uprobe_unregister_nosync(p->uprobe, &p->uc);
-+	p->uprobe = NULL;
-+}
-+
-+/* Global barrier over every probe dequeued so far. */
-+void rv_uprobe_unregister_sync(void)
-+{
-+	uprobe_unregister_sync();
 +}
 -- 
 2.25.1
