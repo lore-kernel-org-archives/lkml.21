@@ -1,83 +1,83 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.198.163.11
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=198.137.202.133
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797262354;
-	b=1MaMVXDXzUYcTV88S/er32HjYzb6cQjfe+RS13iYL9om+6pev0xtAk60HUBto+z6G3yx
-	 2aJ5vgXP8rnApRUi6bzYtMDB8tVzvAttN87Png0IiQgjt+n+UHqBb+DZWuHst3+FTw3GO
-	 3t2tyyLlwqgYZq+Z7ZAyD9gKRUaktKnavBJ/dbvdXZNgIHIac+GqA7PjMNYgb/qPoPU5j
-	 0xRkA24E6IVOXII0+NjBD4C1StObUrY6hKoU1R6YbliFqVxHbQO9qiXh218lscaw96odC
-	 w8w7+7mAnblkZviMpeGLu/ihr3/uykJbeutpCgvLCB2acamIMgcpbs+KmnFOfd2WQlw==
+	t=1797262360;
+	b=RAEPFPExmmGDXsQiWv1YhL/72CSBIEz2kPEY75ZJIgnUxGebpXSL6YlsmWsirUw+cwp6
+	 6xOmmQ0Zibv5rBq0tX79ZZEVLqXBzQIjBZH/MzVJIZDdSQvsEEy4tw2HUR6SE4r2urdRo
+	 v5TQtzd44e2DT4T3D7UZpBcbYt+ViGh375gPdUMlO+m9LuZvlx1fmKKFcUltRdiW3ATb6
+	 2kii5t8FmHUWryMLtSPJpJOh30LfpPNGJPKszns6BVfuFV6U7vVC1Ox5hQqmqoof15ugK
+	 Lr/so4Hj32q2C1Pn34RlplRWdaVGkqQU0L00SMsds4NuTfJr13VO+9ZES2RimSaf/IQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797262354;
-	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
-	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
-	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Message-ID:Subject:
-	 From:To:Cc:Date:In-Reply-To:References:Content-Type:
-	 Content-Transfer-Encoding:User-Agent:MIME-Version;
-	bh=D+tqiSc7YWQJaKd6+Dr1C6n9oh5PRH/W2D0gYD7T32A=;
-	b=cCqykfTUYMSh6dHEqD1WBrUn9ah992LJzu8QgQ5Xrv3FLw91bzGbtOGQcfr6s2LFOMRq
-	 Ct7Fkd8SFPxB/phu8iZWYCKHOkhNRnRB63QWemtDTSqY9HAwBwC0wjLtQAQkoSJVJ9rMv
-	 b+quIPio6ZijM9fIe3+mE0QzwODjNwGznQylQT7CbmXBZvTdWhEKvev/m2Fodfp9yhXrl
-	 nGW1SLDP0oTbMkE/PgYcHFP/NXBvij5VMDY5Wy4NVXHvizDsBqX04oqtB8ZRRxK339KRG
-	 B/G7UkJ/uuK4+53bVmdshrC9JJwvCEiB93d1fcZOcZC+eAP+YmEZCx6aUBQoAORslCw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797262360;
+	h=DMARC-Filter:DKIM-Signature:Received:Date:From:To:Cc:Subject:
+	 Message-ID:References:MIME-Version:Content-Type:Content-Disposition:
+	 In-Reply-To;
+	bh=bCZ5e4BZF84ZJjGFmGBW0QqJ7dN1PDNM7sQ0zEPtzOI=;
+	b=F4NcoqduNGab4M7ClChqLBWKleqjXOwCBgYGk6R7OplV7hpUqqbCQ4W2jyAMEBI9BgUa
+	 SjdaIfTcc7GsxGbFQ6h95E219ou/KJwVLCI0Duq6cfic9liq4NHCWxdKezBFKmjdKCmkm
+	 gftKYpyv1OO1NxTrRFsIaq483V6spc+hc4kxuAgiWI6TJelCmKsBtNRfBfq+uinWwofmQ
+	 BrAXBizNDVIyLz9gJCf/tEQXrDJW/CNVfBYPGr4qnJb2RyQbsHr/ZCaZXYyV2vBKysuj9
+	 nkXzBWv0VhAimjBXgUBTG3AUouMUwMcUa1B10QYg+5PvPuYVIVgdDHAjTP3Gb5HEgCQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.intel.com;
-	spf=pass smtp.mailfrom=linux.intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=BxzCiqwO;
-	arc=none smtp.remote-ip=192.198.163.11
-Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.11])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+	dmarc=pass header.from=infradead.org;
+	spf=pass smtp.mailfrom=infradead.org;
+	dkim=pass header.d=infradead.org header.i=@infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=dgRF6gBJ;
+	arc=none smtp.remote-ip=198.137.202.133
+Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1BBD1606A31D;
-	Mon, 14 Dec 2026 15:32:33 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 1BBD1606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.intel.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.intel.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3FD37606A32F
+	for <linux-kernel@vger.kernel.org>; Mon, 14 Dec 2026 15:32:40 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3FD37606A32F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=infradead.org
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=infradead.org
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=BxzCiqwO
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1797262354; x=1828798354;
-  h=message-id:subject:from:to:cc:date:in-reply-to:
-   references:content-transfer-encoding:mime-version;
-  bh=D+tqiSc7YWQJaKd6+Dr1C6n9oh5PRH/W2D0gYD7T32A=;
-  b=BxzCiqwOCOeqaxw8tTppRjBm5e1yBCYCNUHno/V0Byd4ypNlAVCL1jyU
-   qNDejq/yGPWuCcvDYYp+XdTNjXrC38haRCGI1w56g+A4OAlT5W/WX97iC
-   mSNVhE23jomqBZysUcf5oOsZt5dZpsTk4kw8onyz1uxFkUe+RfhQwH9ez
-   VDpuvpLA9LOzmSHqMubRaUnnWAz2eh/4Xr/1PAozx8ptjlfzIV4AGQc02
-   e1b5EalXYnynsuTU9Qnqdnq4EnqESs/9+s0x4rKV4XkoQebbSdHtQTNC0
-   XzvhkgqGQwDAOJ7/TjWriFoidVH96I2VAo0dTsAhEN8NXTAPkojC0Fn1d
-   Q==;
-X-CSE-ConnectionGUID: 5SS7OVloTA+a2rt0fYXhpw==
-X-CSE-MsgGUID: cWHnkKeKTfKq6gO8KWE7cQ==
-X-IronPort-AV: E=McAfee;i="6800,10657,11996"; a="6204512"
-X-IronPort-AV: E=Sophos;i="6.29,100,1794902400"; 
-   d="scan'208";a="6204512"
-Received: from fmviesa010.fm.intel.com ([10.60.135.150])
-  by fmvoesa105.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 14 Dec 2026 07:32:33 -0800
-X-CSE-ConnectionGUID: Qto6DRFnTV6bbd9cHdpnbA==
-X-CSE-MsgGUID: VtknPtyoTLS4NWou2BqIuA==
-X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="6.29,100,1794902400"; 
-   d="scan'208";a="17282520"
-Received: from spandruv-mobl5.amr.corp.intel.com (HELO [10.124.221.239]) ([10.124.221.239])
-  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 14 Dec 2026 07:32:32 -0800
-Message-ID: <52832655a045258239cf69d8572bb5d22f3911bb.camel@linux.intel.com>
-Subject: Re: [PATCH v3 4/9] HID: sensor-hub: Serialise synchronous read
- teardown under data->lock
-From: Srinivas Pandruvada <srinivas.pandruvada@linux.intel.com>
-To: Lee Jones <lee@kernel.org>, Jiri Kosina <jikos@kernel.org>, Jonathan
- Cameron <jic23@kernel.org>, Benjamin Tissoires <bentiss@kernel.org>, Zhang
- Lixu	 <lixu.zhang@intel.com>, Andy Shevchenko
- <andriy.shevchenko@intel.com>, 	linux-input@vger.kernel.org,
- linux-iio@vger.kernel.org
-Cc: linux-kernel@vger.kernel.org, stable@vger.kernel.org
-Date: Mon, 14 Dec 2026 07:32:31 -0800
-In-Reply-To: <20261213170910.3500930-5-lee@kernel.org>
-References: <20261213170910.3500930-1-lee@kernel.org>
-	 <20261213170910.3500930-5-lee@kernel.org>
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
-User-Agent: Evolution 3.60.2 (3.60.2-3.fc44) 
+	dkim=pass (2048-bit key) header.d=infradead.org header.i=@infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=dgRF6gBJ
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
+	d=infradead.org; s=bombadil.20210309; h=In-Reply-To:Content-Type:MIME-Version
+	:References:Message-ID:Subject:Cc:To:From:Date:Sender:Reply-To:
+	Content-Transfer-Encoding:Content-ID:Content-Description;
+	bh=bCZ5e4BZF84ZJjGFmGBW0QqJ7dN1PDNM7sQ0zEPtzOI=; b=dgRF6gBJJ8CXWNfGLt77QIgOK/
+	yuoWqaltV3aJJHsZcurE3mqCwGpx48H4VDpfsJlPI+F/D581gdTyMZtA3RWbjWmSytRkisdxe87qe
+	fpLC9qjvp9rYCPEDVP1Jzs1tX3yfbZtIlMZ6VX/zuTl9QbhzWDUo3anAdICoVSkv2L92oxcIZ3KcB
+	HewrDyCemIvJ5oeESWFDkmKKnU7A6dzqx7I/1NAO+eUpOliHg5uuYz3bkaKcU6qYkTUja3ULGtr4R
+	0b3YPKBHHazfpmZjVHvFgQFYywSZX6UcNXM4/TW0842COAYHBxKKQ4kMSif2C/9qkaqfdBU8vJSFu
+	KTG6HyqA==;
+Received: from [38.23.173.19] (helo=localhost)
+	by bombadil.infradead.org with esmtpsa (Exim 4.100.1 #2 (Red Hat Linux))
+	id 1xd82K-000000084E6-01y1;
+	Mon, 14 Dec 2026 15:32:24 +0000
+Date: Mon, 14 Dec 2026 10:32:18 -0500
+From: "Liam R. Howlett" <liam@infradead.org>
+To: "Lorenzo Stoakes (ARM)" <ljs@kernel.org>
+Cc: Andrew Morton <akpm@linux-foundation.org>, 
+	Miaohe Lin <linmiaohe@huawei.com>, Naoya Horiguchi <nao.horiguchi@gmail.com>, 
+	Mike Rapoport <rppt@kernel.org>, Pasha Tatashin <pasha.tatashin@soleen.com>, 
+	Pratyush Yadav <pratyush@kernel.org>, Alexander Graf <graf@amazon.com>, 
+	David Hildenbrand <david@kernel.org>, John Hubbard <jhubbard@nvidia.com>, Peter Xu <peterx@redhat.com>, 
+	Xu Xin <xu.xin@linux.dev>, Chengming Zhou <chengming.zhou@linux.dev>, 
+	Kairui Song <kasong@tencent.com>, Barry Song <baohua@kernel.org>, Qi Zheng <qi.zheng@linux.dev>, 
+	Shakeel Butt <shakeel.butt@linux.dev>, Axel Rasmussen <axelrasmussen@google.com>, 
+	Yuanchu Xie <yuanchu@google.com>, Wei Xu <weixugc@google.com>, Baoquan He <baoquan.he@linux.dev>, 
+	Baolin Wang <baolin.wang@linux.alibaba.com>, Zi Yan <ziy@nvidia.com>, Matthew Brost <matthew.brost@intel.com>, 
+	Joshua Hahn <joshua.hahnjy@gmail.com>, Byungchul Park <byungchul@sk.com>, 
+	Gregory Price <gourry@gourry.net>, Ying Huang <ying.huang@linux.alibaba.com>, 
+	Alistair Popple <apopple@nvidia.com>, Michal Hocko <mhocko@kernel.org>, 
+	David Rientjes <rientjes@google.com>, Vlastimil Babka <vbabka@kernel.org>, 
+	Harry Yoo <harry@kernel.org>, Hao Li <hao.li@linux.dev>, Christoph Lameter <cl@gentwo.org>, 
+	Roman Gushchin <roman.gushchin@linux.dev>, Chris Li <chrisl@kernel.org>, Nhat Pham <nphamcs@gmail.com>, 
+	Youngjun Park <youngjun.park@lge.com>, Nico Pache <nico.pache@linux.dev>, 
+	Ryan Roberts <ryan.roberts@arm.com>, Dev Jain <dev.jain@arm.com>, Lance Yang <lance.yang@linux.dev>, 
+	Usama Arif <usama.arif@linux.dev>, Kiryl Shutsemau <kas@kernel.org>, 
+	Dennis Zhou <dennis@kernel.org>, Tejun Heo <tj@kernel.org>, Johannes Weiner <hannes@cmpxchg.org>, 
+	Yosry Ahmed <yosry@kernel.org>, Muchun Song <muchun.song@linux.dev>, 
+	Suren Baghdasaryan <surenb@google.com>, Pedro Falcato <pfalcato@suse.de>, Jann Horn <jannh@google.com>, 
+	Rik van Riel <riel@surriel.com>, Jason Gunthorpe <jgg@ziepe.ca>, linux-mm@kvack.org, 
+	linux-kernel@vger.kernel.org
+Subject: Re: [PATCH v2 11/13] MAINTAINERS: remove inactive THP reviewers
+Message-ID: <af5uyxglt6ls3fmo5avl3apnlvjujkv3bto552x774euy27bv3@sfftc7bhglsb>
+References: <20261214-cleanup-inactive-mm-maintainers-v2-0-01225afefe67@kernel.org>
+ <20261214-cleanup-inactive-mm-maintainers-v2-11-01225afefe67@kernel.org>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -87,149 +87,49 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261214-cleanup-inactive-mm-maintainers-v2-11-01225afefe67@kernel.org>
 
-On Sun, 2026-12-13 at 17:08 +0000, Lee Jones wrote:
-> sensor_hub_input_attr_read_values() and
-> sensor_hub_input_attr_get_raw_value() set hsdev->pending.status under
-> data->lock, sleep in wait_for_completion_interruptible_timeout(), and
-> then clear hsdev->pending.status and consume or free
-> hsdev->pending.raw_data without acquiring data->lock.=C2=A0 When a wait i=
-s
-> interrupted by a signal or times out while sensor_hub_raw_event()
-> holds
-> the same spinlock, sensor_hub_raw_event() can memcpy() into the
-> caller's popped stack buffer in sensor_hub_input_attr_read_values()
-> or
-> race with kfree() and leak kmemdup() allocations in
-> sensor_hub_input_attr_get_raw_value().
->=20
-> Hold data->lock when clearing hsdev->pending.status and detaching
-> hsdev->pending.raw_data in both helpers, and clear
-> hsdev->pending.status in sensor_hub_raw_event() when completing the
-> request so only the first matching report is consumed.
->=20
-> Fixes: 401ca24fb34a ("HID: sensors: introduce sensor framework")
-> Fixes: f784fcea4506 ("HID: sensor-hub: Add
-> sensor_hub_input_attr_read_values() for multi-byte reads")
-> Closes:
-> https://sashiko.dev/#/bug/linux-5bd5ea7c-72f9-4f22-ae1d-00915390f085
-> Cc: stable@vger.kernel.org
-> Signed-off-by: Lee Jones <lee@kernel.org>
+On 26/12/14 10:13AM, Lorenzo Stoakes (ARM) wrote:
+> Over the past 12 months 624 series touched the THP entry, drawing 3,696
+> replies.
+> 
+> Ryan Roberts - 7 replies.
+> Liam R. Howlett - 10 replies.
+> 
+> Remove both as reviewers.
+> 
 
-I already Acked this patch before. I think this is simple rebase.
+THP has a lot going on.  I'm still following along and periodically
+attending the meetings on the (many) plans, but there are plenty of
+reviewers listed and actively working on parts of this that can provide
+insight.
 
-Thanks,
-Srinivas
+For my entry:
+Acked-by: Liam R. Howlett (Google) <liam@infradead.org>
 
-=20
+> Acked-by: Zi Yan <ziy@nvidia.com>
+> Signed-off-by: Lorenzo Stoakes (ARM) <ljs@kernel.org>
 > ---
->=20
-> v2 =3D> v3:
-> =C2=A0- Rebase onto latest linux-next (no functional change)
->=20
-> =C2=A0drivers/hid/hid-sensor-hub.c | 29 ++++++++++++++++++++++-------
-> =C2=A01 file changed, 22 insertions(+), 7 deletions(-)
->=20
-> diff --git a/drivers/hid/hid-sensor-hub.c b/drivers/hid/hid-sensor-
-> hub.c
-> index 9b91b957d912..da89e7bc7b8b 100644
-> --- a/drivers/hid/hid-sensor-hub.c
-> +++ b/drivers/hid/hid-sensor-hub.c
-> @@ -345,6 +345,9 @@ int sensor_hub_input_attr_read_values(struct
-> hid_sensor_hub_device *hsdev,
-> =C2=A0	long cycles;
-> =C2=A0	int ret;
-> =C2=A0
-> +	if (flag =3D=3D SENSOR_HUB_SYNC && (!buffer || !buffer_size))
-> +		return -EINVAL;
-> +
-> =C2=A0	report =3D sensor_hub_report(report_id, hsdev->hdev,
-> HID_INPUT_REPORT);
-> =C2=A0	if (!report)
-> =C2=A0		return -EINVAL;
-> @@ -374,7 +377,10 @@ int sensor_hub_input_attr_read_values(struct
-> hid_sensor_hub_device *hsdev,
-> =C2=A0		else if (cycles < 0)
-> =C2=A0			ret =3D cycles;
-> =C2=A0
-> +		spin_lock_irqsave(&data->lock, flags);
-> =C2=A0		hsdev->pending.status =3D false;
-> +		hsdev->pending.raw_data =3D NULL;
-> +		spin_unlock_irqrestore(&data->lock, flags);
-> =C2=A0	}
-> =C2=A0	mutex_unlock(hsdev->mutex_ptr);
-> =C2=A0
-> @@ -414,29 +420,36 @@ int sensor_hub_input_attr_get_raw_value(struct
-> hid_sensor_hub_device *hsdev,
-> =C2=A0	hid_hw_request(hsdev->hdev, report, HID_REQ_GET_REPORT);
-> =C2=A0	mutex_unlock(&data->mutex);
-> =C2=A0	if (flag =3D=3D SENSOR_HUB_SYNC) {
-> +		u8 *raw_data;
-> +
-> =C2=A0		wait_for_completion_interruptible_timeout(
-> =C2=A0						&hsdev-
-> >pending.ready, HZ*5);
-> -		switch (hsdev->pending.raw_size) {
-> +		spin_lock_irqsave(&data->lock, flags);
-> +		raw_data =3D hsdev->pending.raw_data;
-> +		switch (raw_data ? hsdev->pending.raw_size : 0) {
-> =C2=A0		case 1:
-> =C2=A0			if (is_signed)
-> -				ret_val =3D *(s8 *)hsdev-
-> >pending.raw_data;
-> +				ret_val =3D *(s8 *)raw_data;
-> =C2=A0			else
-> -				ret_val =3D *(u8 *)hsdev-
-> >pending.raw_data;
-> +				ret_val =3D *(u8 *)raw_data;
-> =C2=A0			break;
-> =C2=A0		case 2:
-> =C2=A0			if (is_signed)
-> -				ret_val =3D *(s16 *)hsdev-
-> >pending.raw_data;
-> +				ret_val =3D *(s16 *)raw_data;
-> =C2=A0			else
-> -				ret_val =3D *(u16 *)hsdev-
-> >pending.raw_data;
-> +				ret_val =3D *(u16 *)raw_data;
-> =C2=A0			break;
-> =C2=A0		case 4:
-> -			ret_val =3D *(u32 *)hsdev->pending.raw_data;
-> +			ret_val =3D *(u32 *)raw_data;
-> =C2=A0			break;
-> =C2=A0		default:
-> =C2=A0			ret_val =3D 0;
-> =C2=A0		}
-> -		kfree(hsdev->pending.raw_data);
-> +		hsdev->pending.raw_data =3D NULL;
-> +		hsdev->pending.raw_size =3D 0;
-> =C2=A0		hsdev->pending.status =3D false;
-> +		spin_unlock_irqrestore(&data->lock, flags);
-> +		kfree(raw_data);
-> =C2=A0	}
-> =C2=A0	mutex_unlock(hsdev->mutex_ptr);
-> =C2=A0
-> @@ -625,6 +638,7 @@ static int sensor_hub_raw_event(struct hid_device
-> *hdev,
-> =C2=A0					hsdev->pending.index +=3D
-> copy_size;
-> =C2=A0					if (hsdev->pending.index >=3D
-> hsdev->pending.max_raw_size) {
-> =C2=A0						hsdev-
-> >pending.raw_size =3D hsdev->pending.index;
-> +						hsdev-
-> >pending.status =3D false;
-> =C2=A0						complete(&hsdev-
-> >pending.ready);
-> =C2=A0					}
-> =C2=A0				}
-> @@ -634,6 +648,7 @@ static int sensor_hub_raw_event(struct hid_device
-> *hdev,
-> =C2=A0					hsdev->pending.raw_size =3D
-> sz;
-> =C2=A0				else
-> =C2=A0					hsdev->pending.raw_size =3D 0;
-> +				hsdev->pending.status =3D false;
-> =C2=A0				complete(&hsdev->pending.ready);
-> =C2=A0			}
-> =C2=A0		}
+>  MAINTAINERS | 2 --
+>  1 file changed, 2 deletions(-)
+> 
+> diff --git a/MAINTAINERS b/MAINTAINERS
+> index 2a4c25b31a9c..9a0fedd51f5f 100644
+> --- a/MAINTAINERS
+> +++ b/MAINTAINERS
+> @@ -17894,9 +17894,7 @@ MEMORY MANAGEMENT - THP (TRANSPARENT HUGE PAGE)
+>  M:	David Hildenbrand <david@kernel.org>
+>  M:	Zi Yan <ziy@nvidia.com>
+>  R:	Baolin Wang <baolin.wang@linux.alibaba.com>
+> -R:	Liam R. Howlett <liam@infradead.org>
+>  R:	Nico Pache <nico.pache@linux.dev>
+> -R:	Ryan Roberts <ryan.roberts@arm.com>
+>  R:	Dev Jain <dev.jain@arm.com>
+>  R:	Barry Song <baohua@kernel.org>
+>  R:	Lance Yang <lance.yang@linux.dev>
+> 
+> -- 
+> 2.56.1
+> 
