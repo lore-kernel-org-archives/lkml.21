@@ -1,92 +1,71 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=148.163.158.5
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=35.89.44.37
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797273226;
-	b=Mbhp2TyI7U5zEAz3F0sODlNHt1KtQXn+6cB835i+iDaMpJV1cK0HOuoVmnGdrId+EgLu
-	 WZZ72jHPYKJXgTQxfpggQSW1vUTqPKWRtcq27rwkaQlBUVNa6unf0n4ZMhq/Y4Az5gDNn
-	 sf8kZZzUTctQ/ARg72j3tWJw5VTY9I0+UQfnKX0XIhLR5w9/4p3neiK68c2AQGfEbfCT0
-	 JvZZiEQTvKo+jhiW6oSkclAxRxYB3ylLgPBzIZjhkfAgPJN2a72MLtvaGN6eJbNwtr4Og
-	 dTRi3Byqh7yWPb3Qohrx/n0IFMEDMQRcL2HeK3t+lgbkhAk7lhx5UaCenjdRHy9pByA==
+	t=1797273228;
+	b=NqTV8f/qdqSf2hKqlIxJsAAbbxV9hFNfLjpg6IrZB8SovZKJqzpunMKP7BcplD11a8FS
+	 VxHZShlQEuS0aC4NIACZ1ESCC3p2VsJehwLGyuUD7o5Bo62EhidSmBCKab50WPHrtQ+Ny
+	 1OJ/lmVhG7w35unD5b7S2+x4faFEbLsOJIWRe/bU+KEbUSV7lQeq1LNE6NqmylrORG/Wg
+	 6P1DEB6hbYPEibiXpi2xMk+Nc64MMtJC0A4a/uKItXNZJJJvZvCBjNIESBoQyvmRkbYhK
+	 jAnQK+tVSl7r6eLHP9N2oT1rh6/tGqKV9GtxwzYGCUuqcgSJPVQGujDCO5LJ9FGPnGw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797273226;
-	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:Received:
-	 Received:Received:Received:Received:Date:From:To:Cc:Subject:
-	 Message-ID:References:MIME-Version:Content-Type:Content-Disposition:
-	 In-Reply-To:X-TM-AS-GCONF:X-Proofpoint-Reinject:
-	 X-Proofpoint-ORIG-GUID:X-Proofpoint-Spam-Info:
-	 X-Proofpoint-Spam-Details-Enc:X-Authority-Analysis:X-Proofpoint-GUID:
-	 X-Proofpoint-Virus-Version:X-Proofpoint-Spam-Details;
-	bh=iTNrPdk+BGtd0XFZQ34tgHGY8iR51KmaX/gET7iHJKU=;
-	b=M5EjaRPNm8vPOAMK1Qd+0iZMccWpQzDIdgXk6psdcschRvZINrnIITiHqSCrpUggwdkM
-	 S+p0gjiM4jU6DWhgSxCCL5mbkm1XZ1Zs3jryf7Zo4JQd3JHllf0h/8VQj4lZP9WnNLpx+
-	 okUqw7934CvzFGc+knxg1r5FtOo1cy6E+4dxYMle2c9ju/4ai0VzPXCPAT/RJdvgWOFxa
-	 pzY1alEZ3mEvSnWGL5BqobcWCcp5qPULymMkuCpCDX+p8TOtQyRti9w3Gh7UEojPLzQ0S
-	 pJts2R8OiBSpqt7yg7VhpkkmUOkfx1/wR/gAdaMTuYnqitAyfVxtsrKLcbJKAdWYSdw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797273228;
+	h=DMARC-Filter:Received:Received:X-Authority-Analysis:DKIM-Signature:
+	 Received:Message-ID:Date:MIME-Version:User-Agent:Subject:To:Cc:
+	 References:Content-Language:From:Autocrypt:In-Reply-To:Content-Type:
+	 Content-Transfer-Encoding:X-AntiAbuse:X-AntiAbuse:X-AntiAbuse:
+	 X-AntiAbuse:X-AntiAbuse:X-BWhitelist:X-Source-IP:X-Source-L:X-Exim-ID:
+	 X-Source:X-Source-Args:X-Source-Dir:X-Source-Sender:X-Source-Auth:
+	 X-Email-Count:X-Org:X-Source-Cap:X-Local-Domain:X-CMAE-Envelope;
+	bh=Sk01f3X45Wt+Gq4vhbtftQ/OxXEq8Onx/l/yENPcO7s=;
+	b=s8FPp0MNlq6MVvtlXFBBLllDykUVCzUJ5gpt7rCXEtzL2k2vcMJj3K4YkdfSxHWBvecM
+	 Sw8gKDscADC1UXsTVeZiZBaUcIfr0GkuYwPL88prrOSqOBiBV2a/QR2vX+xYti4Byn1vR
+	 wfa0hYx68iOoM9brKbqEWb7JopY05bJjtWT7Lfhpk9I6INjkVcyUFBPDNlNaZqLjNMDhb
+	 U9SM5vDRPkF8C+EcEkMhkLqvQlrZ0qJw+MM8pBNZKJx7dV6xu8pmIrwOWyhP4pqYF4OWx
+	 y7VMHiRpRqb1WO/xUO/Dih9rtwrRan8f/SJ54BQ/kOij2Yk6oMJVgGjKX9xcsIaCc6w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.ibm.com;
-	spf=pass smtp.mailfrom=linux.ibm.com;
-	dkim=pass header.d=ibm.com header.i=@ibm.com header.a=rsa-sha256 header.s=pp1 header.b=lzOaOG+e;
-	arc=none smtp.remote-ip=148.163.158.5
-Received: from mx0b-001b2d01.pphosted.com (mx0b-001b2d01.pphosted.com [148.163.158.5])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dmarc=none header.from=roeck-us.net;
+	spf=fail smtp.mailfrom=roeck-us.net;
+	dkim=pass header.d=roeck-us.net header.i=@roeck-us.net header.a=rsa-sha256 header.s=default header.b=vhnl336s;
+	arc=none smtp.remote-ip=35.89.44.37
+Received: from omta38.uswest2.a.cloudfilter.net (omta38.uswest2.a.cloudfilter.net [35.89.44.37])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AD800606A329;
-	Mon, 14 Dec 2026 18:33:45 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org AD800606A329
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.ibm.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.ibm.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DCADC606A33F
+	for <linux-kernel@vger.kernel.org>; Mon, 14 Dec 2026 18:33:47 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org DCADC606A33F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=roeck-us.net
+Authentication-Results: smtp.subspace.kernel.org; spf=fail smtp.mailfrom=roeck-us.net
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=ibm.com header.i=@ibm.com header.a=rsa-sha256 header.s=pp1 header.b=lzOaOG+e
-Received: from pps.filterd (m0353725.ppops.net [127.0.0.1])
-	by mx0a-001b2d01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BEGUJD8860117;
-	Mon, 14 Dec 2026 18:33:36 GMT
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=ibm.com; h=cc
-	:content-type:date:from:in-reply-to:message-id:mime-version
-	:references:subject:to; s=pp1; bh=iTNrPdk+BGtd0XFZQ34tgHGY8iR51K
-	maX/gET7iHJKU=; b=lzOaOG+ewv1Ugau0NWtq0JjFD8gWsPRi3fHofJnuniGe2p
-	ST1F6PFKpKemHwSlbhcUlZ9w2pY6Xgnc103GliCquww40A8yp2vUt6aJ/hKUFBey
-	S5O+ia7PcQBVsBwL9H0R0pPXG5SYtafELPBJt2YBZXHpGd5gDwQz947/GXmRSojq
-	3CjFvSjucJRJfRPfPpThfcG6QnICvsRv7lslk5wBoL0DKVKoaX9knydmIeJyvOy8
-	F/HpVLds/5WDD+p4DwgPSmlLY5w3pcYjwK0JCr6E2hdLiKeVAko//t1Fnz7uLFQQ
-	Wh/85v5AcLyMTVDjFIeYrwSEBDRygTAMxTT6jNVg==
-Received: from ppma21.wdc07v.mail.ibm.com (5b.69.3da9.ip4.static.sl-reverse.com [169.61.105.91])
-	by mx0a-001b2d01.pphosted.com (PPS) with ESMTPS id 4jgygfjc1a-1
-	(version=TLSv1.3 cipher=TLS_AES_256_GCM_SHA384 bits=256 verify=NOT);
-	Mon, 14 Dec 2026 18:33:35 +0000 (GMT)
-Received: from pps.filterd (ppma21.wdc07v.mail.ibm.com [127.0.0.1])
-	by ppma21.wdc07v.mail.ibm.com (8.18.1.11/8.18.1.11) with ESMTP id 6BEGJYoh2587903;
-	Mon, 14 Dec 2026 18:33:35 GMT
-Received: from smtprelay02.dal12v.mail.ibm.com ([172.16.1.4])
-	by ppma21.wdc07v.mail.ibm.com (PPS) with ESMTPS id 4jhhkjp51a-1
-	(version=TLSv1.2 cipher=ECDHE-RSA-AES256-GCM-SHA384 bits=256 verify=NOT);
-	Mon, 14 Dec 2026 18:33:35 +0000 (GMT)
-Received: from smtpav01.dal12v.mail.ibm.com (smtpav01.dal12v.mail.ibm.com [10.241.53.100])
-	by smtprelay02.dal12v.mail.ibm.com (8.14.9/8.14.9/NCO v10.0) with ESMTP id 6BEIXXOp30409378
-	(version=TLSv1/SSLv3 cipher=DHE-RSA-AES256-GCM-SHA384 bits=256 verify=OK);
-	Mon, 14 Dec 2026 18:33:34 GMT
-Received: from smtpav01.dal12v.mail.ibm.com (unknown [127.0.0.1])
-	by IMSVA (Postfix) with ESMTP id DCF315805D;
-	Mon, 14 Dec 2026 18:33:33 +0000 (GMT)
-Received: from smtpav01.dal12v.mail.ibm.com (unknown [127.0.0.1])
-	by IMSVA (Postfix) with ESMTP id 1747758057;
-	Mon, 14 Dec 2026 18:33:32 +0000 (GMT)
-Received: from osiris (unknown [9.111.82.64])
-	by smtpav01.dal12v.mail.ibm.com (Postfix) with ESMTPS;
-	Mon, 14 Dec 2026 18:33:31 +0000 (GMT)
-Date: Mon, 14 Dec 2026 19:33:29 +0100
-From: Heiko Carstens <hca@linux.ibm.com>
-To: "Lorenzo Stoakes (ARM)" <ljs@kernel.org>
-Cc: Andrew Morton <akpm@linux-foundation.org>,
-        David Hildenbrand <david@kernel.org>,
-        Uladzislau Rezki <urezki@gmail.com>, Mike Rapoport <rppt@kernel.org>,
-        Alexander Gordeev <agordeev@linux.ibm.com>,
-        Vasily Gorbik <gor@linux.ibm.com>,
-        Gerald Schaefer <gerald.schaefer@linux.ibm.com>, linux-mm@kvack.org,
-        linux-kernel@vger.kernel.org, linux-s390@vger.kernel.org
-Subject: Re: [PATCH] mm/vmalloc: Acquire init_mm write lock in vread_iter()
-Message-ID: <20261214183329.13377B7a-hca@linux.ibm.com>
-References: <20261207103311.3071224-1-hca@linux.ibm.com>
- <ax_YMWOA9qWFuaB2@gremlin>
+	dkim=pass (2048-bit key) header.d=roeck-us.net header.i=@roeck-us.net header.a=rsa-sha256 header.s=default header.b=vhnl336s
+Received: from eig-obgw-5004b.ext.cloudfilter.net ([10.0.29.208])
+	by cmsmtp with ESMTPS
+	id d02WxjaRZVK9UdArrxnrVh; Mon, 14 Dec 2026 18:33:47 +0000
+Received: from 162-215-252-36.unifiedlayer.com ([208.91.199.152])
+	by cmsmtp with ESMTPS
+	id dArqx4Bc2DPUgdArqx1gQF; Mon, 14 Dec 2026 18:33:46 +0000
+X-Authority-Analysis: v=2.4 cv=LeQ86ifi c=1 sm=1 tr=0 ts=6b20368b
+ a=QNED+QcLUkoL9qulTODnwA==:117 a=2cfIYNtKkjgZNaOwnGXpGw==:17
+ a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10 a=M0FbrtG7MMAA:10
+ a=zp5_6hBBy9gfZSpMn64A:9 a=QEXdDO2ut3YA:10 a=KPbNTLLc3YvdawN95zVk:22
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
+	d=roeck-us.net; s=default; h=Content-Transfer-Encoding:Content-Type:
+	In-Reply-To:From:References:Cc:To:Subject:MIME-Version:Date:Message-ID:Sender
+	:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
+	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Id:List-Help:
+	List-Unsubscribe:List-Unsubscribe-Post:List-Subscribe:List-Post:List-Owner:
+	List-Archive; bh=Sk01f3X45Wt+Gq4vhbtftQ/OxXEq8Onx/l/yENPcO7s=; b=vhnl336sNknO
+	0m7NVm1BG2L0B2rRWK2wTLEFa0aoUDlMKBYk3I23MAZ7sah+UGonKT/4Dx+htA4/jl5bFgtxNut7a
+	mH1iV3FWsAwA+WXpD8YorrbNcUvgY1PBLS/v1R3rsqUmTlpZqjW5eUlBkR/OHcsMBEDTTan6bUYfH
+	ApyxQ7BsXdvwxxhDvP2COl9LgN3J6qeDQhRKd14JtBTFvcAFwx1eDrh0yyEbZGzI6xp809zbzBrkV
+	OkJOJmjv0vXSYQwbDpjpmu+MrAY3PGwH7SDKTYJ9UEiCTgqO+43rioBQG8EhzcQEOxwyzNgqC1vtp
+	gkzmjzZzr53y6FTi2q5m8g==;
+Received: from 108-223-40-66.lightspeed.sntcca.sbcglobal.net ([108.223.40.66]:37050)
+	by bh-25.webhostbox.net with esmtpsa  (TLS1.2) tls TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384
+	(Exim 4.100.3)
+	(envelope-from <linux@roeck-us.net>)
+	id 1xdArp-00000003HY5-480Y;
+	Tue, 15 Dec 2026 00:03:46 +0530
+Message-ID: <67048da5-16e1-4133-a7e2-c07a79f1769f@roeck-us.net>
+Date: Mon, 14 Dec 2026 10:33:44 -0800
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -96,60 +75,132 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <ax_YMWOA9qWFuaB2@gremlin>
-X-TM-AS-GCONF: 00
-X-Proofpoint-Reinject: loops=2 maxloops=12
-X-Proofpoint-ORIG-GUID: zes99qj94JdwuGLdgur2CNniCKOymM_9
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjE0MDA3MyBTYWx0ZWRfX3wJlVyedZzlp
- DGo3OyNKWe9EAGEfFuxmBsQPyTj3bcf10GHyldcCRHq2Fz2I58J/pnOFaVwmPATtu/QYMN2tavq
- /aAeqUJHgGexSVHUMbVy+JXjgyYxpzE=
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjE0MDA3MyBTYWx0ZWRfX9FDd2SCbhWOq
- ZDokxXoJ9lybPgHcJYf0bq2QGcMxHPEMYDNrIZzqscFIRlCjIzDXp69NictEXEDfyFLf9afhKsk
- N2QnHj9QaG7XDhGTQp3wR+Vt4MBp+6uv28178DdO6j8eiuBT3ZfAB4dWX7b6zy/thX5JfRzyfBh
- ZIRxiNpaudJSV0xrbMmvzsQ+VuYg9Ba4ZCSOGGJKUxDbWivcNCEOQeUBklDc7613TKb2y3NHbde
- yFsTTCrILJKD1AKoXpRB4uKdrNWqUVcMlNUgJiKQoRVs9iBQ9gjAIB7CB0FSn5w+hL5OAU+a5Am
- ZL+9LFcRVBL1atlaOeT0jMJzcydn3u8j6TjupiePTKqUsJdFxcDRs8B4z9KGAS96EAJl0TUGZOY
- u09s82I4A0D6gQsMb6/3t5Du0lgrKcs92Comw0DphEFO+O2NrsKZqmbckOotd8a4UBfXHZN9w5K
- +VBxjBEJ6PPPyuClVnA==
-X-Authority-Analysis: v=2.4 cv=PdVqFShd c=1 sm=1 tr=0 ts=6b203680 cx=c_pps
- a=GFwsV6G8L6GxiO2Y/PsHdQ==:117 a=GFwsV6G8L6GxiO2Y/PsHdQ==:17
- a=kj9zAlcOel0A:10 a=pUM-KoujPXoA:10 a=VkNPw1HP01LnGYTKEx00:22
- a=RnoormkPH1_aCDwRdu11:22 a=V8glGbnc2Ofi9Qvn3v5h:22 a=kfp7skU0hB_CW_0KSGQA:9
- a=CjuIK1q_8ugA:10 a=zZCYzV9kfG8A:10
-X-Proofpoint-GUID: tSTCXNiBPp2_H-TLkjGqLo26ATNdHhv_
-X-Proofpoint-Virus-Version: vendor=baseguard
- engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
- definitions=2026-12-14_04,2026-12-14_01,2025-10-01_01
-X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
- impostorscore=0 phishscore=0 malwarescore=0 priorityscore=1501 spamscore=0
- lowpriorityscore=0 suspectscore=0 clxscore=1015 bulkscore=0 adultscore=0
- classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
- reason=mlx scancount=1 engine=8.22.0-2612040000 definitions=main-2612140073
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH v5 5/5] watchdog: w83627hf_wdt: Add minute mode counting
+To: Paul Louvel <paul.louvel@bootlin.com>,
+ Wim Van Sebroeck <wim@linux-watchdog.org>
+Cc: Tzung-Bi Shih <tzungbi@kernel.org>, linux-watchdog@vger.kernel.org,
+ linux-kernel@vger.kernel.org, Thomas Petazzoni <thomas.petazzoni@bootlin.com>
+References: <20261020-w83627hf_wdt-improvements-v5-0-90b226684fc7@bootlin.com>
+ <20261020-w83627hf_wdt-improvements-v5-5-90b226684fc7@bootlin.com>
+ <865349b3-77a5-406e-96e6-f8187ae112ad@roeck-us.net>
+ <DNKIOMKAAJIK.1TPD4UJV37E4K@bootlin.com>
+Content-Language: en-US
+From: Guenter Roeck <linux@roeck-us.net>
+Autocrypt: addr=linux@roeck-us.net; keydata=
+ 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
+ np3900V20aS7eD9K8GTU0TGC1pyz6IVJwIE=
+In-Reply-To: <DNKIOMKAAJIK.1TPD4UJV37E4K@bootlin.com>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 7bit
+X-AntiAbuse: This header was added to track abuse, please include it with any abuse report
+X-AntiAbuse: Primary Hostname - bh-25.webhostbox.net
+X-AntiAbuse: Original Domain - vger.kernel.org
+X-AntiAbuse: Originator/Caller UID/GID - [47 12] / [47 12]
+X-AntiAbuse: Sender Address Domain - roeck-us.net
+X-BWhitelist: no
+X-Source-IP: 108.223.40.66
+X-Source-L: No
+X-Exim-ID: 1xdArp-00000003HY5-480Y
+X-Source: 
+X-Source-Args: 
+X-Source-Dir: 
+X-Source-Sender: 108-223-40-66.lightspeed.sntcca.sbcglobal.net [108.223.40.66]:37050
+X-Source-Auth: guenter@roeck-us.net
+X-Email-Count: 37
+X-Org: HG=direseller_whb_net_legacy;ORG=directi;
+X-Source-Cap: cm9lY2s7YWN0aXZzdG07YmgtMjUud2ViaG9zdGJveC5uZXQ=
+X-Local-Domain: yes
+X-CMAE-Envelope: MS4xfEESY8n0pYpgF+Ql4MPzMuEET/YqeS/rHMOtyBfVAeQFqPYgjHowrMZeBwGYv13MaleYOajGy8qnG9h/Vj0l4kO2ACriYigKkGTG0Mkl93DgvUKrv41k
+ OC8O+X01LCewrpWht9Vi6wgBhSaDYdmecjSZ9wrca048fmzA948pUAywy1A5H6+ib1Jqkfay4SlZSsAgVb0a138njxPCJ9n4llVTIDRSQw1QvmiVVTXFjOZN
 
-On Mon, Dec 14, 2026 at 11:53:17AM +0000, Lorenzo Stoakes (ARM) wrote:
-> On Mon, Dec 07, 2026 at 11:33:11AM +0100, Heiko Carstens wrote:
-> > Reading /proc/kcore calls vread_iter(), which walks kernel page tables
-> > via vmalloc_to_page() -> __vmalloc_to_page() without holding any lock.
-> >
-> > Concurrent page table modifications, e.g. via set_memory(), can lead to
-> > use-after-free races when page tables are collapsed / freed.
-...
-> > Fixes: 26444eb71465 ("mm/vmalloc: acquire init_mm lock on huge vmap to avoid ptdump UAF")
+On 12/14/26 06:15, Paul Louvel wrote:
+> Hi Guenter,
 > 
-> What Mike said :) 41d88484c71c please.
-
-Ok.
-
-> > +	/*
-> > +	 * Avoid use-after-free by concurrent kernel page table
-> > +	 * modifications, e.g. page table collapsing.
-> > +	 */
-> > +	guard(mmap_write_lock)(&init_mm);
+> I am coming back on this series after a while.
 > 
-> You don't need a write lock here, a read lock suffices.
+> On Tue Oct 27, 2026 at 8:35 PM CET, Guenter Roeck wrote:
+>> On 10/20/26 01:11, Paul Louvel wrote:
+>>> @@ -526,10 +545,27 @@ static int wdt_probe(struct platform_device *pdev)
+>>>    	watchdog_set_nowayout(wdd, nowayout);
+>>>    	watchdog_stop_on_reboot(wdd);
+>>>    
+>>> +	wdt_set_timeout(wdd, wdd->timeout);
+>>> +
+>>>    	ret = w83627hf_init(wdd, chip);
+>>>    	if (ret)
+>>>    		return dev_err_probe(dev, ret, "failed to initialize watchdog\n");
+>>>    
+>>> +	if (data->early_timer_val) {
+>>> +		if (early_disable) {
+>>
+>> The purpose of this flag is specifically to disable the watchdog
+>> "at module load time or kernel boot time". Moving it into the probe
+>> function would delay that and is therefore undesirable.
+> 
+> Does it really matters here ? Because the probe function would be called
+> synchronously and immediately after calling platform_device_register_data(), so
+> the delay would be minimal.
+> 
+> Still, I agree that the meaning of the flag is still violated because now it is
+> taken into account during probe.
+> 
+> So to fix this issue, w83627hf_init() would need to be called in the module init
+> function? What bothers me is the wdog->timeout value that is used:
+> 
+>   superio_outb(cr_wdt_timeout, wdog->timeout);
+> 
+> It is validated and optionally modified by the core with
+> watchdog_init_timeout(). If it is called from the module init function, there is
+> no watchdog device yet.
+> 
+A more radical possible solution: How about retiring the parameter instead ?
+Ignore it and issue a warning in the probe function if set, and still set
+WDOG_HW_RUNNING if the watchdog is running.
 
-I'll send a v2. Andrew also asked to change this to a read lock.
+Ultimately the parameter was needed when WDOG_HW_RUNNING was not supported,
+so keeping it just for the sake of it doesn't really make much sense.
 
-Mike, given the locking change, I won't add your Reviewed-by tag.
+Thanks,
+Guenter
+
