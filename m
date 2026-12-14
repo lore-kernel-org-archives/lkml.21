@@ -1,53 +1,52 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797260682;
-	b=bwQqEp1lo3w51w60eI3Ues8sGXRp0vg9yjU9RK4sCURY8iGnkQyjYhGemcBBRw8UroXb
-	 QWDJpCuHDy8s32uHnpWugARgp/Upg3p6tw5x+gsDpvTpPzuBHFqWFXylSOCxenzwtDabg
-	 Lu1guki5LjfBmjZpjl1eJOsZ1Vv2tvWOOTxlyBGpXpfmDMAZLb2vxqyc907GTadadqHVZ
-	 Gh1XjTY2IlvsQspwPnYXFDyT0xw0tX8SYahD8IRV8b5XP2UOBHoWBh+XE9niVaPb7LQMn
-	 SXHRRSSUNLNB2SyZllfLY6cqheconaXJtRlL/Y/bPKdWkQ1KWxGgBHOrrTCdejyVkNQ==
+	t=1797260696;
+	b=V+3EhI2Q7zTF/QHfs80CYezLROPGE12MtskHDVJELGDus3l+qPyLddaF1JEnvBtQhaMP
+	 9uIPTR9Jetur+82U5TH0P23QCy9A3DBeYaJVdesC1HrQTAeHDr5LwruCBz59xUU52BnoC
+	 k3y+sWWK06qa1B4JBsYXQrWyU1lXVXIxr4gONEVoRW+HG2/7neBNjVS+dg7viaF9EHSrb
+	 +WRQ67EBenloGyRG4N111Al+P8VPIQs2WKGPbjF2Aku8ipqMQRtuebJyXCQuZQcQT1Mzh
+	 emJUdoVpsGVRbfxt9kihAj/8vj25ztR7KoV4ItngDYEdfY611UxBV3Q+IBamf3e6Org==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797260682;
-	h=Received:DKIM-Signature:Date:From:Cc:Subject:Message-ID:MIME-Version:
-	 Content-Type:Content-Disposition;
-	bh=ClwHPoc9eoAHnDLJrXUBdT9LdHBxzoL0ubmEQByR14I=;
-	b=JyGb3tDDO/8AUFe2nVckyvOWsHAgyIoOm4cR2w2TSa9MQSthr6uAOi+geZn103WxJkhO
-	 XiD86U5vmi52Q/uCgPSYOj7jleIX6LY17yoHlKBElg7cAz8S2L1k/4rUZUm0Nnuqiw9H9
-	 sZssh/6Evpc9pb15ibotYiaVOC2NL4UAJ7Ooq9irwRIXmSV2gs59ji5OF2Jttc2jck/dP
-	 yOmsOeUCn7knPs4kOXo8QalTXwJ6okEtaHQn6G6lufa3pDI9oten9gjeFaPONRUgTNRPI
-	 qYf5ZxHVkpBwASPR68RLoTgBZjEC766odZlmNmtvz6d4K26SEY6UvM9Fx9EVs3DjERA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797260696;
+	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
+	 MIME-Version:Content-Transfer-Encoding;
+	bh=vyfVqKLdTDBNNB2yIFREBxPc39avFNwzdoURNVPOFvo=;
+	b=0uOSt7ZVqa60j1fZXeSGR1OZgf25t1wsZwXopY4LWmE3umqbkUUAsMa21RthyeutYV/z
+	 h0gYJ0b88q8ig56e2JX6IpZHVMmlPUznPVPkgbs0sTw1ssf6KNYIuV7HWEBNoC6JB6o5R
+	 TGFGLQmgxcJrZZAFYxbDCQqPSznMOMeeAH1JgvDwdIl0Z9W427iBfnL1mRs+knXOZnsh4
+	 7BLbswdMU0xp1Oc/V9hygS0LbywLe+tD/9FmlBiabx3ORQSWCSt2yoUYviGbjeeCWFb/y
+	 Ff02s5rJKLIeti+el11pZZeI26p44mb8JhDaxW8GEXvKIAv5NYpIg8vAr617CHBSsrA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=hor6IvQw;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=NlBGKDQb;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6237C606A329;
-	Mon, 14 Dec 2026 15:04:42 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 873A4606A329
+	for <linux-kernel@vger.kernel.org>; Mon, 14 Dec 2026 15:04:56 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=hor6IvQw
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 409281F00936;
-	Mon, 14 Dec 2026 15:04:41 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=NlBGKDQb
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id C11021F01563;
+	Mon, 14 Dec 2026 15:04:55 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797260682;
-	bh=ClwHPoc9eoAHnDLJrXUBdT9LdHBxzoL0ubmEQByR14I=;
-	h=Date:From:Cc:Subject;
-	b=hor6IvQwmDiE6Xxjz90iESDKdpOzsHD+fE8QNW/ZcfVTtab+dRAT73tacahExfhsb
-	 ym8if36JAeygciRhACyJtf75V39I35z9XrYScp7AXZfKLKgSfUvkmeQP94wHO6CeZL
-	 GAzQp051kpNHF9T6XkrVrKutDtA76W4F9ffiVW0iKRYQYvGbBBl7Oc6ZAV5qKQ+Ajf
-	 UoitiUnA/l//Yj2Rm3f5Dph7OoARNbhkf8crzlfuXbiDu6XTZa76kbaM6gJpZKX2w0
-	 iXv/p++RlxvwdslkzfvPoq9Hbt+HwXrE029dXH9oYywydCF5u6ZCsiJ8Gs/H2nssMb
-	 q3lLiQocrWDwg==
-Date: Mon, 14 Dec 2026 15:04:38 +0000
-From: Mark Brown <broonie@kernel.org>
-Cc: Andrew Morton <akpm@linux-foundation.org>,
-	Christian Brauner <brauner@kernel.org>,
-	Linux Kernel Mailing List <linux-kernel@vger.kernel.org>,
-	Linux Next Mailing List <linux-next@vger.kernel.org>
-Subject: linux-next: manual merge of the fs-next tree with the
- mm-nonmm-unstable tree
-Message-ID: <ayAFhjev2ZqDYNZa@sirena.org.uk>
+	s=k20260515; t=1797260696;
+	bh=vyfVqKLdTDBNNB2yIFREBxPc39avFNwzdoURNVPOFvo=;
+	h=From:To:Cc:Subject:Date;
+	b=NlBGKDQbW7+eguQ6hpWaMInOPBZxyzat93xP6QzsJaMNpQHj4LzIpWbdDpjfJGuRv
+	 K+dxnSvJslvOy2Fip6w1/+VMdjwJD5fF4g2LKoOdnIVkPEP4ALvQ07jhKC663V6ie5
+	 M2TSxWTaSQA6WFMr6Jowjpu4HUTr/B421x6CSWm7qfOP9QR2mZdlP7eoYf+lSlL7qt
+	 rT8/mudkDeNkFrj1VIfQHa6TySokoQNMju8OjbhS34ChSWRLVNWYvgMW1t82bv6oCD
+	 mf5w73w196eg9ie1YOSQHfb0C3e7vGTMTiIj7dKKU103dLs/CuL12InOJ3a1DRl4gW
+	 xvmRp4K0mXvUQ==
+From: Dinh Nguyen <dinguyen@kernel.org>
+To: gregkh@linuxfoundation.org
+Cc: dinguyen@kernel.org,
+	linux-kernel@vger.kernel.org
+Subject: [GIT PULL] SoCFPGA firmware updates for v7.5
+Date: Mon, 14 Dec 2026 09:04:54 -0600
+Message-ID: <20261214150454.860384-1-dinguyen@kernel.org>
+X-Mailer: git-send-email 2.42.0.411.g813d9a9188
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -57,68 +56,69 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: multipart/signed; micalg=pgp-sha512;
-	protocol="application/pgp-signature"; boundary="enMzRBst5aatv8z6"
-Content-Disposition: inline
+Content-Transfer-Encoding: 8bit
+
+Hi Greg,
+
+Please pull these commits for v7.5. For reference, the 3 patches that enables
+FCS functionality of the SoCFPGA SDM throught the service layer firmware went
+through 9 review cycles.
+
+Thanks,
+Dinh
 
 
---enMzRBst5aatv8z6
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-Content-Transfer-Encoding: quoted-printable
+The following changes since commit 6628e7d4c6b25c8d18f1345e3a20d21829aae7e4:
 
-Hi all,
+  Linux 7.4-rc1 (2026-11-01 13:26:31 -0800)
 
-Today's linux-next merge of the fs-next tree got a conflict in:
+are available in the Git repository at:
 
-  fs/kernfs/mount.c
+  git://git.kernel.org/pub/scm/linux/kernel/git/dinguyen/linux.git tags/socfpga_firmware_updates_for_v7.5
 
-between commit:
+for you to fetch changes up to 749f026d9275448157e858a418a2662154346b99:
 
-  4ccef3e3af72c ("kernfs: clear SB_POSIXACL on new superblocks")
+  firmware: stratix10-svc: Keep the firmware node referenced during init (2026-12-14 08:54:52 -0600)
 
-=66rom the mm-nonmm-unstable tree and commit:
+----------------------------------------------------------------
+SoCFPGA Firmware updates for v7.5
+- Add the SoCFPGA FCS driver that makes use of the SDM's crypto services using
+  the service layer driver.
+- Update the stratix10-svc driver to enable FCS
+- Bound the FPGA buffer claim polling to prevent a forever service thread spin
+- Keep reference to firmware node in stratix10_svc_init() until initialization
+  finishes
 
-  903f8e2b98020 ("kernfs: use fc_init_pseudo()")
+----------------------------------------------------------------
+Adrian Ng Ho Yin (1):
+      firmware: stratix10-svc: bound FPGA buffer claim polling
 
-=66rom the fs-next tree.
+Hang Suan Wang (3):
+      firmware: stratix10-svc: increase args array
+      firmware: stratix10-svc: add FCS crypto-service commands for Agilex 5
+      firmware: socfpga-fcs: add Altera SoCFPGA FCS driver with SDOS feature
 
-I fixed it up (see below) and can carry the fix as necessary. This
-is now fixed as far as linux-next is concerned, but any non trivial
-conflicts should be mentioned to your upstream maintainer when your tree
-is submitted for merging.  You may also want to consider cooperating
-with the maintainer of the conflicting tree to minimise any particularly
-complex conflicts.
+Zhu Jun (1):
+      firmware: stratix10-svc: Keep the firmware node referenced during init
 
-diff --cc fs/kernfs/mount.c
-index e39202926f422,9691ad4218e19..0000000000000
---- a/fs/kernfs/mount.c
-+++ b/fs/kernfs/mount.c
-@@@ -298,10 -307,6 +307,8 @@@ static int kernfs_fill_super(struct sup
-  	struct dentry *root;
- =20
-  	info->sb =3D sb;
-- 	/* Userspace would break if executables or devices appear on sysfs */
-- 	sb->s_iflags |=3D SB_I_NOEXEC | SB_I_NODEV;
- +	/* No ACLs here, and with SB_POSIXACL the VFS skips the umask */
- +	sb->s_flags &=3D ~SB_POSIXACL;
-  	sb->s_blocksize =3D PAGE_SIZE;
-  	sb->s_blocksize_bits =3D PAGE_SHIFT;
-  	sb->s_magic =3D kfc->magic;
-
---enMzRBst5aatv8z6
-Content-Type: application/pgp-signature; name="signature.asc"
-
------BEGIN PGP SIGNATURE-----
-
-iQEzBAABCgAdFiEEreZoqmdXGLWf4p/qJNaLcl1Uh9AFAmsgBYUACgkQJNaLcl1U
-h9B29Af/XVmv+K/W8eZrVMnIM4TU9yA9hdxpr3H5ZDlJkoNjJSfsq36lHcgrEH/h
-ld7q7T5d391NIZ10bWGi+YTKUNDEWaG/XiTmWLcOeSgHzz9LgWPCitsx8lSwpA84
-7Ty63Rr5/SeXrng0gxT9eS87o12GRmqAtHnOJjC534XoN8E/ABPlHh7E1Hnmb3co
-37cS+PVW2xQGQSj9DIufTFnbqq8DK8slf+xTorwJAJ/TrsTyloKnEGdvixnWakFT
-4YWuLxJ1egRZKQQZ6PlAia5i6wgFWCCVMaLgnG34y10taf/HZtoktMgYQ3qyFBDa
-X6RRxE4QM5eTvM9xOEGbW8uXtI60Yw==
-=8wY5
------END PGP SIGNATURE-----
-
---enMzRBst5aatv8z6--
+ .../testing/sysfs-devices-platform-stratix10-fcs   |  21 +
+ Documentation/misc-devices/index.rst               |   1 +
+ Documentation/misc-devices/socfpga-fcs.rst         | 231 ++++++
+ Documentation/userspace-api/ioctl/ioctl-number.rst |   2 +
+ MAINTAINERS                                        |  11 +
+ drivers/firmware/Kconfig                           |  17 +
+ drivers/firmware/Makefile                          |   2 +
+ drivers/firmware/socfpga-fcs-core.c                | 856 +++++++++++++++++++++
+ drivers/firmware/socfpga-fcs.c                     | 297 +++++++
+ drivers/firmware/stratix10-svc.c                   | 247 +++++-
+ include/linux/firmware/intel/socfpga-fcs.h         | 168 ++++
+ include/linux/firmware/intel/stratix10-smc.h       |  64 ++
+ .../linux/firmware/intel/stratix10-svc-client.h    |  16 +-
+ include/uapi/misc/socfpga-fcs-crypto.h             | 136 ++++
+ 14 files changed, 2034 insertions(+), 35 deletions(-)
+ create mode 100644 Documentation/ABI/testing/sysfs-devices-platform-stratix10-fcs
+ create mode 100644 Documentation/misc-devices/socfpga-fcs.rst
+ create mode 100644 drivers/firmware/socfpga-fcs-core.c
+ create mode 100644 drivers/firmware/socfpga-fcs.c
+ create mode 100644 include/linux/firmware/intel/socfpga-fcs.h
+ create mode 100644 include/uapi/misc/socfpga-fcs-crypto.h
