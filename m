@@ -1,72 +1,102 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.198.163.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.42
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797234525;
-	b=HoeA6xwPYYaMsfUHcVnKGIzOkW0Yf5gGqHno6dl0giiZveJlQBmayPC0surpnbG6PWzz
-	 Xv9E1vWlz27qVEKFetauHp5yH6XTYKj6nW0NsNpZPL1Txanz4mo4GrMlOLTsaqzks8cNG
-	 6S9YD1wL3A4jyqT6Kdv1HXBRvditf5hxwvut5K0djrpk2wj/rl7pdUpbYVkQZ9E5MjlBE
-	 H429zAcycI2AIPBfZI+YOHANKzCaEommlUOr+7NHyGoVY7yl92f/sQfJe2Zzu18bkQKLa
-	 R2M+NMmChoh1oRPsh/6wBn/DwgqpmTmIGy7MnIGh7ptJJ77oAL0scBxUPNNmV/WqlIw==
+	t=1797234546;
+	b=jCLbIHaz6kbTbJTZGMZR9i6MhOv8foUKKGWdAsF8YVy53739VVT5dpr5T7qk0aOm5HWL
+	 NBDN8vhlgk57af5NltO+oWO20P9F45Zt2Tp9T38/hbyZWBCS6vdJnSVPrx97KMs/u1hTg
+	 BEIiq75lbevQStXAEyx9pPxV9yEAfjputYn9KMPL9FCXIgZNk+Cyy+YVHJ+2ZR5Zsw97q
+	 FZlTHYXbfkSTJBnS5t9Xu2OMYX2HTDVYd/FBN+RSAtDmnAf+Z4Bv9UYS8PwxhZhkowJmm
+	 fojZV+iAkVl4+uuohaMrHvp9Oz0gd1vbvqhAhLrUu79qeUm/dHg6fR8S+Qtcv/f7C3A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797234525;
-	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
-	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
-	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Received:Message-ID:
-	 Date:MIME-Version:User-Agent:Subject:To:Cc:References:
-	 Content-Language:From:In-Reply-To:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=mwhGZAMx309bpVYslsu7ydKmGFyD2IvFSabV860zJTQ=;
-	b=qrMwP+3ba5Vub0zHftWFHjm1E3mwL1HDhy1HWSBZ6ek6k9lvgPZGSCCx3ydX3Ov51K6b
-	 6+9UkH6f11aPr2ny6lzj/T4anTH4tjFNYH8o2mUBc9YzNI3XRHB2uovRf/uoCO6zdSq8x
-	 wOtX7YTRFa714dvaphuwGxTmxh/hP11FB6ZuB7RrRAzGRSdH9zDwOAvUERXYfZTMG2Dib
-	 Qm1Q1KJHpNtcLccBFGwuA7hF69RV3Byi3xPmem1CgkGIdb7YpCP7D/ZKJ1fTHparXRSBS
-	 YWFfBotte1AVinN3X1cGDlK5819wa2qNe71kUbCdg/KGrBUMM+9Ik8P/UnQoPal2FXQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797234546;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 Date:From:To:Cc:Subject:Message-ID:References:MIME-Version:
+	 Content-Type:Content-Disposition:In-Reply-To;
+	bh=oRi7Gntouw5XfMxEHml9N9Ok+/z4CyiEYhh3kYp/QVI=;
+	b=EunSJ9WYRNTuQUTwnKv1ht4jZacO6pMsvm0hBSZlJe53nvOvVaSRcEtlReW0ey5vXVUQ
+	 PhrCm3wuuc50FPVHAFftrBqyFp/tKcQga0mu5BlZVg8GK0uJegy+yWqZo7iUorQqxRinp
+	 hnaaxcbjGVpLbzz59lP07OSmGcd0/YzhYgIAK4TJE+0DViffpx4wo9lUwKwLdlppl23cP
+	 vCWNcxYcRcroVNEJ31k75JCz+ubvsGqcxr9FQ0B1JvWDgSqsmYaW9HLD5n3pRMyZFPlc/
+	 VM3dTY47khsOrt8fxcChEU/0M0cxRmXZgXl3yC8qPlSmTtk+AxvYZwfM0pE0yVWjbCQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.intel.com;
-	spf=pass smtp.mailfrom=linux.intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=iV3ZZ3xt;
-	arc=none smtp.remote-ip=192.198.163.18
-Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.18])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+	dmarc=pass header.from=baylibre.com;
+	spf=pass smtp.mailfrom=baylibre.com;
+	dkim=pass header.d=baylibre.com header.i=@baylibre.com header.a=rsa-sha256 header.s=google header.b=WAWsntOr;
+	arc=none smtp.remote-ip=209.85.221.42
+Received: from mail-wr1-f42.google.com (mail-wr1-f42.google.com [209.85.221.42])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EA3C4606A327;
-	Mon, 14 Dec 2026 07:48:44 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org EA3C4606A327
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.intel.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.intel.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E7725606A32C
+	for <linux-kernel@vger.kernel.org>; Mon, 14 Dec 2026 07:49:05 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E7725606A32C
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=baylibre.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=baylibre.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=iV3ZZ3xt
+	dkim=pass (2048-bit key) header.d=baylibre.com header.i=@baylibre.com header.a=rsa-sha256 header.s=google header.b=WAWsntOr
+Received: by mail-wr1-f42.google.com with SMTP id ffacd0b85a97d-490d59c3edaso1748591f8f.1
+        for <linux-kernel@vger.kernel.org>; Sun, 13 Dec 2026 23:49:05 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1797234526; x=1828770526;
-  h=message-id:date:mime-version:subject:to:cc:references:
-   from:in-reply-to:content-transfer-encoding;
-  bh=mwhGZAMx309bpVYslsu7ydKmGFyD2IvFSabV860zJTQ=;
-  b=iV3ZZ3xtNlZ0vAA0c9CcgiIMGPkt1BQnPUj8oZkCrzyC4Jl0pt+7pSIU
-   waS4XO/YVGqGOzL2cgEyaSTp6HCLnf3j5xnDs972y18cTZcs/d0Zmy0cU
-   6gPnp94dmXpy5w6mPlF4CQQ7vJe16XGaf9AisTGlakFkeq/SjEQFR+Xpa
-   fi9kGT8aUXxXeDWvGozzcAQ37xhzFeQylNeZ5geOl5J3CiunLXAFVfUPu
-   1qQU8w7t+MWJXIqKOAfbZzapVLb43r03ditAC+Fd/HfnvU+1mDfoqvf59
-   jVx0s445ZAkFbIXgQSX5MfNxV2Sb/OaU9v8XJ1RYNzURuV/mi9cmyP+Xa
-   Q==;
-X-CSE-ConnectionGUID: FsKdrUZLS32Aoz4fEJxk7A==
-X-CSE-MsgGUID: z9nAufG7TZ2AaskvzlJARQ==
-X-IronPort-AV: E=McAfee;i="6800,10657,11995"; a="6240401"
-X-IronPort-AV: E=Sophos;i="6.29,98,1794902400"; 
-   d="scan'208";a="6240401"
-Received: from fmviesa007.fm.intel.com ([10.60.135.147])
-  by fmvoesa112.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 13 Dec 2026 23:48:45 -0800
-X-CSE-ConnectionGUID: TU1MH6lqRCmdQI00uk8jkQ==
-X-CSE-MsgGUID: SpYN4mjTT3220rQZb7UsPA==
-X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="6.29,98,1794902400"; 
-   d="scan'208";a="16717291"
-Received: from linux.intel.com ([10.54.29.200])
-  by fmviesa007.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 13 Dec 2026 23:48:44 -0800
-Received: from [10.245.97.97] (unknown [10.245.97.97])
-	by linux.intel.com (Postfix) with ESMTP id D7F0520B8CD1;
-	Sun, 13 Dec 2026 23:48:39 -0800 (PST)
-Message-ID: <ca2801f7-7335-436d-a9e5-f3b53d8b2229@linux.intel.com>
-Date: Mon, 14 Dec 2026 08:48:38 +0100
+        d=baylibre.com; s=google; t=1797234544; x=1797839344; darn=vger.kernel.org;
+        h=in-reply-to:content-disposition:content-type:mime-version
+         :references:message-id:subject:cc:to:from:date:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=oRi7Gntouw5XfMxEHml9N9Ok+/z4CyiEYhh3kYp/QVI=;
+        b=WAWsntOrgwBRp0daVeOqBH0hrFejLFkNpOKF4JKYs8mwuszVJKPek71xqhDESDMice
+         PQ5muFA91DTIpDkPyDn46XfVM3uRT90Wem3+IUO1RdHFK9wLNTne/Qld+1ZreiRy1os3
+         ha6LMIVt1VjraGC0SrkobQ0wfvvljSGvJ/mzmtIBNM2QnEfqu4zQq16WlZzYeMU7BV8w
+         neM4OPqeteb1EZ0i7ehskF2vDFbq9tgU9g3GBKmYWgtK4a73+qIsmGs1ScEMO4YxRBve
+         n/g9Tb/XXUs8ghTfaXjsbMDLzz29INw83i0LpR0K4pPWG1PO07Y+IvWsR7BSQ1o+gAVQ
+         EJlw==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797234544; x=1797839344;
+        h=in-reply-to:content-disposition:content-type:mime-version
+         :references:message-id:subject:cc:to:from:date:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=oRi7Gntouw5XfMxEHml9N9Ok+/z4CyiEYhh3kYp/QVI=;
+        b=J+i8BKcPRR8SdEL4UBnGt9EvYZdHuJ4FBEGOP6eBRLPhV4zPJIMD7Gy+6FtGRfq0YL
+         RR3iP9KpkE/DzGyeRCAhqtLW3ft+a+MeveEFVpHullCTZ6wEKv8NhZim3Fcrn6hAjppD
+         C480djPnHAt0vWT+vIixEdOBnU2tAcChhxwlCS92DnBzcPlPMMBCKm4Vj87LOHTZUJhb
+         C4/t34XtW8EO4nVI94ObEY5Gp8wcyRNdkCGj56uPZ1wd9j6Q+cNylhZuGjpM15W1ScJ+
+         qRv5lrhscAFD6lt198hq7ZOf9eBMqrO9dRFBKNO2hmol+W9lWbCEz/YdlOvZwPx8y/fO
+         PbZA==
+X-Forwarded-Encrypted: i=1; AL+hErH1SXcgMuPGWGLOvHAZmymbmbBdtZu7oSS2DtuX5YE8MTxo1N5Iu3WIghXa1iG7JCyn7HRwqMpe457KNXY=@vger.kernel.org
+X-Gm-Message-State: AB4q+uFbf7vQ1LKPGaK0P++MlWQnyzOFtqgU5XZo30lsWosDhBsedSCK
+	oGMOU9gozM5hfSNNaqZjLEPkkX3b8WQbWjnersLf7FtxYEF+4sxiIJCRFr1rAGs5bPA=
+X-Gm-Gg: AZFdTZd03i+szFE4ebuuNZR3rCbn1qfRs6me4o2dp0FBLCPt+egUJVawC9GawCIbEu3
+	txqNqIIvkxoM5/yfR5QthDf1oDR4mZj/D4M41aEIlSgTEPQ5ndm5Ef2606E/ikKl/feHp+hd9t4
+	Dl2UnhYoElb6r8YtHkQqZ1INb1VuxBJoxKxFSjVvXmrEydMeg00qqw3qW1tw6p2NmGb2W3R8Q8g
+	6aXiUcQcY6CASsBakPLsji4mJsHZYFFURyDAQsHyxCFCeXJqaSGb8kA0dxyagZH8g+rCKrG+SSH
+	juBz7EMmoiDl8qWIfthkzVs+RYetWS+JPkhUhrzgMTQyzrTZwOC4BKIAz9c3DR3L7TG4pHMwBZr
+	om8Bw3oqFZcXsXAWp8+M043E6alua5QR7+wI0ktYI2Udk/9a5eC/H4fRRW2W+D6pCUVOb4esSDk
+	OClpSLGjfBRiHH3q/+TQnSV++T9c1pcNrSf6Hry7I7xrHW3UtUMGSgT83ERrnYKEY00rkUl81fE
+	DFPgvybriRlrGMEMX/fJULyzZqrN2+c4YSAvVHn4NQSRPqMkOam2mtta6wPCBzKY0HN2udVSdev
+	KiWhxtgqqRYdgRePWCy0VW6v7W9cthcksNkn+uxOgApYut7ZvDzoJUuDEx5leBwiLeEZnbTfXUN
+	cPNMiJSg30fgcavG61FW9M5JlS1ht8uv0zmmhjg==
+X-Received: by 2002:a05:6000:40c8:b0:4e7:4fad:79fe with SMTP id ffacd0b85a97d-4e74fad7d0bmr2582296f8f.1.1797234544163;
+        Sun, 13 Dec 2026 23:49:04 -0800 (PST)
+Received: from localhost (p200300f65f125a0831d83aaa8f12df2e.dip0.t-ipconnect.de. [2003:f6:5f12:5a08:31d8:3aaa:8f12:df2e])
+        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4e64c6d9477sm8193528f8f.28.2026.12.13.23.49.03
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Sun, 13 Dec 2026 23:49:03 -0800 (PST)
+Date: Mon, 14 Dec 2026 08:49:01 +0100
+From: Uwe =?utf-8?Q?Kleine-K=C3=B6nig?= <u.kleine-koenig@baylibre.com>
+To: Venkat Yadlapati <venkat.yadlapati@yahoo.com>
+Cc: Rob Herring <robh@kernel.org>, 
+	Krzysztof Kozlowski <krzk+dt@kernel.org>, Conor Dooley <conor+dt@kernel.org>, 
+	AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>, Stephen Boyd <sboyd@kernel.org>, 
+	Brian Masney <bmasney+clk@redhat.com>, Jerome Brunet <jbrunet+clk@baylibre.com>, 
+	Matthias Brugger <matthias.bgg@gmail.com>, Philipp Zabel <p.zabel@pengutronix.de>, 
+	Eugen Hristev <ehristev@kernel.org>, Chun-Jie Chen <chun-jie.chen@mediatek.com>, 
+	devicetree@vger.kernel.org, linux-clk@vger.kernel.org, linux-mediatek@lists.infradead.org, 
+	linux-kernel@vger.kernel.org, linux-arm-kernel@lists.infradead.org, 
+	phone-devel@vger.kernel.org
+Subject: Re: [PATCH 3/4] clk: mediatek: Add MT6983 I2C, UFS and audio clock
+ controllers
+Message-ID: <ax-fCPykuf7e4RJK@monoceros>
+References: <20261213-aries-clk-v1-0-040b3aa93f07@yahoo.com>
+ <20261213-aries-clk-v1-3-040b3aa93f07@yahoo.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -76,63 +106,46 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: =?UTF-8?B?UmU6IOWbnuimhjogW1BBVENIIHYzIDAxLzEwXSBkdC1iaW5kaW5nczog?=
- =?UTF-8?Q?i3c=3A_Document_generic_bus_timing_properties?=
-To: Frank Li <Frank.li@oss.nxp.com>, Billy Tsai <billy_tsai@aspeedtech.com>
-Cc: Alexandre Belloni <alexandre.belloni@bootlin.com>,
- Frank Li <Frank.Li@nxp.com>, Rob Herring <robh@kernel.org>,
- Krzysztof Kozlowski <krzk+dt@kernel.org>, Conor Dooley
- <conor+dt@kernel.org>, Joel Stanley <joel@jms.id.au>,
- Andrew Jeffery <andrew@codeconstruct.com.au>,
- Philipp Zabel <p.zabel@pengutronix.de>,
- Miquel Raynal <miquel.raynal@bootlin.com>,
- Ryan Chen <ryan_chen@aspeedtech.com>, "tbevis@amazon.com"
- <tbevis@amazon.com>,
- "linux-i3c@lists.infradead.org" <linux-i3c@lists.infradead.org>,
- "devicetree@vger.kernel.org" <devicetree@vger.kernel.org>,
- "linux-arm-kernel@lists.infradead.org"
- <linux-arm-kernel@lists.infradead.org>,
- "linux-aspeed@lists.ozlabs.org" <linux-aspeed@lists.ozlabs.org>,
- "linux-kernel@vger.kernel.org" <linux-kernel@vger.kernel.org>
-References: <20261203-b4-i3c-hci-ast2700-v3-0-e8b9553560ed@aspeedtech.com>
- <20261203-b4-i3c-hci-ast2700-v3-1-e8b9553560ed@aspeedtech.com>
- <c8c02595-f61b-419d-8f71-3f540e3299ee@linux.intel.com>
- <OSQPR06MB7252AC140445A0B26107E9DF8B532@OSQPR06MB7252.apcprd06.prod.outlook.com>
- <axxQKtm2ZI6FIpPs@lizhi-Precision-Tower-5810>
-Content-Language: en-US
-From: "Shulzhenko, Oleksandr" <oleksandr.shulzhenko@linux.intel.com>
-In-Reply-To: <axxQKtm2ZI6FIpPs@lizhi-Precision-Tower-5810>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 7bit
+Content-Type: multipart/signed; micalg=pgp-sha512;
+	protocol="application/pgp-signature"; boundary="2afcedp45ecf4wqz"
+Content-Disposition: inline
+In-Reply-To: <20261213-aries-clk-v1-3-040b3aa93f07@yahoo.com>
 
-On 12/11/2026 8:34 PM, Frank Li wrote:
-> On Fri, Dec 11, 2026 at 10:45:24AM +0000, Billy Tsai wrote:
->> On 12/11/2026, Shulzhenko, Oleksandr wrote:
->>> Hi, would you mind submitting this binding separately?
->>
->> Sure. I'll post it on its own, with Frank's Reviewed-by and the
->> description style fix he asked for, and Cc you. The AST2700 series will
->> then depend on it.
-> 
-> Needn't post it single one if not other person depend on that.
-> 
-> Frank
-> 
 
-Hi Frank,
+--2afcedp45ecf4wqz
+Content-Type: text/plain; protected-headers=v1; charset=us-ascii
+Content-Disposition: inline
+Subject: Re: [PATCH 3/4] clk: mediatek: Add MT6983 I2C, UFS and audio clock
+ controllers
+MIME-Version: 1.0
 
-I would like to submit the patchset for implementing the same properties 
-in the DW master driver. Since this particular binding was reviewed, and 
-HCI submission may take more time I asked Billy to submit the binding 
-separately.
+On Sun, Dec 13, 2026 at 02:03:40PM +0530, Venkat Yadlapati wrote:
+> +#include <linux/mod_devicetable.h>
+> [...]
+> +#include <linux/platform_device.h>
 
-Would you prefer that the binding remain part of the original HCI 
-patchset, or is submitting it separately appropriate in this case?
+Please don't include <linux/mod_devicetable.h>.
+<linux/platform_device.h> already provides of_device_id (which is the
+only *_device_id you're using), so you can just drop
+<linux/mod_devicetable.h>. This is needed twice in this patch and also
+in patch #2.
 
-Thanks.
+Best regards
+Uwe
 
->>
->> Thanks
->> Billy Tsai
+--2afcedp45ecf4wqz
+Content-Type: application/pgp-signature; name="signature.asc"
 
+-----BEGIN PGP SIGNATURE-----
+
+iQEzBAABCgAdFiEEP4GsaTp6HlmJrf7Tj4D7WH0S/k4FAmsfn2oACgkQj4D7WH0S
+/k4x1gf/SNq2nflZwi/gYdjGZChIn4yLgY7x0NXisbgMijPkTSSYYMBEd5tZEPTP
+pOeYn3ze34fgWSXAI29KoktVEs8P0pVlkbpQMfrmwm72INa7swRbMcqh/GY9xlfI
+1q23NXvqskCBA5W+SlVoo+tG/f/4y/l9kbLTyqY4hxAV7B702j6sb8CDpl2LKXOv
+Ar/pr4sHJt4zS+oX9KiWfKuyhUwt8vjhDGG9MgFxBeMZbvpvCfqOGv8f8tpHFQOr
+enA+FeU3PZuMC5PK/GfL3DudxafZmuVcewfoAxVv/D71gFpkWLM4S5xTkIs8w58a
+FEtnvCMJLaHGRB4chduOwcJFuZVBZw==
+=F0Hv
+-----END PGP SIGNATURE-----
+
+--2afcedp45ecf4wqz--
