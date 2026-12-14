@@ -1,90 +1,101 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=148.163.158.5
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797273310;
-	b=qTbSD9psgJV9dMB3qI36lseBp8ekUf8OCAnESqfTJJw3CUM27UUoTs5caEXNiqwqyNfl
-	 6AUELali4G5bnI10E3NV/ex255LY4DvMck8aQ0wh3yPYJ6mD3doJNxwQ85b0Ww1uhPOxt
-	 WyYDe81ncfCUz+XGXYZAqqygtIdxFPg2yIzb1hSdX/MliyvMEn3Hz+DEEKoviygp1UO3b
-	 wxYRolg0aKFtjCgQcRwWS0HUjnwuUVcFAQyh6cwkfF/J0R6z7MVDNGOEqe773trVw1Wt3
-	 GHvmpuDir2JNjScpBTtOqXNRI5BLcTFMmSwn2LttlMeGDFcrUv2k2L2fexIoo7gdLdg==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797273310;
-	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:Received:
-	 Received:Received:Received:Received:From:To:Cc:Subject:Date:
-	 Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding:
-	 X-TM-AS-GCONF:X-Proofpoint-Reinject:X-Authority-Analysis:
-	 X-Proofpoint-ORIG-GUID:X-Proofpoint-Spam-Info:X-Proofpoint-GUID:
-	 X-Proofpoint-Spam-Details-Enc:X-Proofpoint-Virus-Version:
-	 X-Proofpoint-Spam-Details;
-	bh=5H+TNTggx3zmGVHtcKSQl0bDfqvp6HX6TrdS7eaPlfk=;
-	b=Gp20iMBU/KqK+ugF83h2IAS+4tOeVPbpzNCl9o6kYgU5REiVsWUyUxuzstpF25UMO+m5
-	 r+fivkO3dySQt9k4TRwif0p3+O+gQE2gzDCP7NcwFQoIw3FRidLNxm841SLR3+M9aIwfJ
-	 uagzJRLXxQY6AWpg8D4bFU3XYHCB35OsVkfTpkyinaNPJnFGuP1JPFv/bIrGTKP1Uw5Z3
-	 8FvTxSDlh0LlqlMLI8c/5gRCN65riNsgrthf5Sj7wsHizD4nweKCcZfKe6dgeUmGlvbwW
-	 +IBie+zGhuXvbz375FEHbgdqgV8GNQThB2ec1KyfDMxnp7k4tLKrkso5hl83X5eO3oA==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.ibm.com;
-	spf=pass smtp.mailfrom=linux.ibm.com;
-	dkim=pass header.d=ibm.com header.i=@ibm.com header.a=rsa-sha256 header.s=pp1 header.b=dJuquBnX;
-	arc=none smtp.remote-ip=148.163.158.5
-Received: from mx0b-001b2d01.pphosted.com (mx0b-001b2d01.pphosted.com [148.163.158.5])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+Authentication-Results: smtp.subspace.kernel.org; arc=fail smtp.remote-ip=209.85.160.173
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=fail;
+	t=1797273316;
+	b=C40dQ3Whn4KTnI1J2KAvH0eJtS8fObQsJyUmAZbAk05Hg53YOju4YG71SmHxdi5RhVpj
+	 p3DnjGblMfQHivhBLcgXCsebKsXALj4KRdsHe7Gd8gL7PnCJhxnNJNY6XZqWRiSVyhlzE
+	 dpG6gRIhKeMyW9do1xQS2azK49PnhjnQF5OQPQreCYwqEoJMA9Z2ck0SKMfp0Bcd0Gdxr
+	 lpcN8v9m9fx8HTZZ7cryTOv06TFHkqqB2JVKpkpdJv2x7z0F+/pz3dRk5JASnHBE10v7w
+	 p2Kp307QojqBcv4We0+0AG4t/vpcyEytVY1758a0hBh7xG3/G8uKY4NS2gyKuc6+VrQ==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797273316;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
+	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
+	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
+	bh=GZJu7uK2oshbOriTMc+nEUNgKFRf5ftyzfGDEAX6hfc=;
+	b=3ru6c/1r6XTFNr4+9K6xjRIk5Hl6TVbVh1WwVnYXxwbOjEaHrKxkfkcDMSZYyLV4w1m9
+	 ymyrym0qZNJIsTOGCXwSmrGPKvF4sftMZxNY0+gCTGewv5hJ4hiSPMn3qoZul+1fJOtui
+	 nP15OP/bO/Hcj+VnTaBcp0h4/3dKq4/xblu41yiJu3nHutqq34JUL0FsJ0oZKBqHogxNe
+	 rNPf6LN2OVFr3PsyqIdDrDjtyA/Rx8RRXW+SR6TsNi4+YwySl18BLLT/9y6AeebQQXV0q
+	 qNRouqXo/KyzKjCEtkpvyYnK5lmydbZND6WaId2Hxsbr9x/s44ZQ/NCPh8FKueWJoHQ==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=google.com;
+	spf=pass smtp.mailfrom=google.com;
+	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=i+0030ti;
+	arc=fail smtp.remote-ip=209.85.160.173
+Received: from mail-qt1-f173.google.com (mail-qt1-f173.google.com [209.85.160.173])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D59F4606A327;
-	Mon, 14 Dec 2026 18:35:09 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D59F4606A327
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.ibm.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.ibm.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E553D606A681
+	for <linux-kernel@vger.kernel.org>; Mon, 14 Dec 2026 18:35:15 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E553D606A681
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=google.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=ibm.com header.i=@ibm.com header.a=rsa-sha256 header.s=pp1 header.b=dJuquBnX
-Received: from pps.filterd (m0356516.ppops.net [127.0.0.1])
-	by mx0a-001b2d01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BEGUP4n2164579;
-	Mon, 14 Dec 2026 18:35:04 GMT
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=ibm.com; h=cc
-	:content-transfer-encoding:date:from:message-id:mime-version
-	:subject:to; s=pp1; bh=5H+TNTggx3zmGVHtcKSQl0bDfqvp6HX6TrdS7eaPl
-	fk=; b=dJuquBnXvbT/EaZqIXNCglq5pzTxRjVdxd2bJGbHOibIlDbhpsQhDXgkk
-	6IaHBeGAPkLURWv3vnP4PMazYZh5EjrdlgYqTktZkPFvJlcAMs46ElwH3ySD+unb
-	5F1mqYYN6fgDSnJIrB7qCcz/NYrH+u+yu/6CzEhmfHrMeGh2LYD/izAsdMGuYSGY
-	pZFkSmcOts3TokQRa+hnZs71itmJ2Q2Qa6dkccHqkyxUbQF+lFIg9WxMv+DEpWDZ
-	8eOdI+HvaJpraMzZTFzSh5ga2wMpyGPIuDA/XUW7KDSPalGS+QUFvxOW74tEdeUY
-	oeDRtZGthae5mNySRIHMrV+X4TrJw==
-Received: from ppma11.dal12v.mail.ibm.com (db.9e.1632.ip4.static.sl-reverse.com [50.22.158.219])
-	by mx0a-001b2d01.pphosted.com (PPS) with ESMTPS id 4jgygmadu2-1
-	(version=TLSv1.3 cipher=TLS_AES_256_GCM_SHA384 bits=256 verify=NOT);
-	Mon, 14 Dec 2026 18:35:03 +0000 (GMT)
-Received: from pps.filterd (ppma11.dal12v.mail.ibm.com [127.0.0.1])
-	by ppma11.dal12v.mail.ibm.com (8.18.1.11/8.18.1.11) with ESMTP id 6BEGJgI31144953;
-	Mon, 14 Dec 2026 18:35:02 GMT
-Received: from smtprelay01.wdc07v.mail.ibm.com ([172.16.1.68])
-	by ppma11.dal12v.mail.ibm.com (PPS) with ESMTPS id 4jhk9ydvab-1
-	(version=TLSv1.2 cipher=ECDHE-RSA-AES256-GCM-SHA384 bits=256 verify=NOT);
-	Mon, 14 Dec 2026 18:35:02 +0000 (GMT)
-Received: from smtpav03.wdc07v.mail.ibm.com (smtpav03.wdc07v.mail.ibm.com [10.39.53.230])
-	by smtprelay01.wdc07v.mail.ibm.com (8.14.9/8.14.9/NCO v10.0) with ESMTP id 6BEIZ1Dg36176214
-	(version=TLSv1/SSLv3 cipher=DHE-RSA-AES256-GCM-SHA384 bits=256 verify=OK);
-	Mon, 14 Dec 2026 18:35:01 GMT
-Received: from smtpav03.wdc07v.mail.ibm.com (unknown [127.0.0.1])
-	by IMSVA (Postfix) with ESMTP id 55A645805D;
-	Mon, 14 Dec 2026 18:35:01 +0000 (GMT)
-Received: from smtpav03.wdc07v.mail.ibm.com (unknown [127.0.0.1])
-	by IMSVA (Postfix) with ESMTP id 330A358054;
-	Mon, 14 Dec 2026 18:34:59 +0000 (GMT)
-Received: from tuxmaker.lnxne.boe (unknown [9.87.85.9])
-	by smtpav03.wdc07v.mail.ibm.com (Postfix) with ESMTP;
-	Mon, 14 Dec 2026 18:34:58 +0000 (GMT)
-From: Heiko Carstens <hca@linux.ibm.com>
-To: Andrew Morton <akpm@linux-foundation.org>,
-        David Hildenbrand <david@kernel.org>, Lorenzo Stoakes <ljs@kernel.org>,
-        Uladzislau Rezki <urezki@gmail.com>, Mike Rapoport <rppt@kernel.org>
-Cc: Alexander Gordeev <agordeev@linux.ibm.com>,
-        Vasily Gorbik <gor@linux.ibm.com>,
-        Gerald Schaefer <gerald.schaefer@linux.ibm.com>, linux-mm@kvack.org,
-        linux-kernel@vger.kernel.org, linux-s390@vger.kernel.org
-Subject: [PATCH v2] mm/vmalloc: Acquire init_mm read lock in vread_iter()
-Date: Mon, 14 Dec 2026 19:34:58 +0100
-Message-ID: <20261214183458.976462-1-hca@linux.ibm.com>
-X-Mailer: git-send-email 2.53.0
+	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=i+0030ti
+Received: by mail-qt1-f173.google.com with SMTP id d75a77b69052e-56020306a65so16831cf.1
+        for <linux-kernel@vger.kernel.org>; Mon, 14 Dec 2026 10:35:15 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1797273315; cv=none;
+        d=google.com; s=arc-20260327;
+        b=DS79DY00Sn1BIkxKHytNz1ZaL9J6mBvHN9P/mcLfqVRzBFG4cMVu2tedJS0FYwaptM
+         zKZXYmZLl6OE8La6nww5SN+Tb30FyE07H88NJfvgqTegPddDpL6mFxo0IANTFIgDJ8s6
+         ff2BWh7KgY0ySGiTHQzb8u7sSb/sTVfeo7tPxBG4tFrB1DqAXPMWKR6abLJACATSlYY6
+         eJo3vqHukZ7PLL9onF5NBYGvkdZxarZQJmph3A7PUnVplLJXinvef//+kd1pT5zCbeYm
+         bybHogW0X4G+IzRmfauBIVKtJPT/IWl1qzlrEEG3JOEVJRD2nEVwpWbUGFNVd9uHsv3x
+         is4w==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=content-transfer-encoding:cc:to:subject:message-id:date:from
+         :in-reply-to:references:mime-version:dkim-signature;
+        bh=GZJu7uK2oshbOriTMc+nEUNgKFRf5ftyzfGDEAX6hfc=;
+        fh=bwyvFgGJYdcziASv8nCqFSLABUio3SSTRpAkor16FdA=;
+        b=VfMmX5anejp694kGnvWHRxjPH2mJvNcEJtZJ6v2ZZ3yca8qXevs3BqdSSd9DhBF1Oo
+         +xp/vxuLUq6VIEkD2dK271PLNXlPX8SxpqH07mt5xxpPzGiRxXRJYBbDQW6ocAaSqwgE
+         sMafZ+XNiSiEPdhTwK2fyaDTXJB0XuCgeCnEvOt18p4AW5xONXkUdzsDWcjXRPtZKblf
+         0WYhQ5rZmJ2gqBw/xQa1qwxqus2yuzxt0DegHf8/7kKJ0gaaKtwFLi2QUyo/YRXTIeQh
+         Xz9MxvBp4uJbuGsfQWGmNvoS4pcAhZLpShWrcjcIBOFiE9sIZ+pCQFlp03llBUezMpm/
+         LYYQ==;
+        darn=vger.kernel.org
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=google.com; s=20260707; t=1797273315; x=1797878115; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=GZJu7uK2oshbOriTMc+nEUNgKFRf5ftyzfGDEAX6hfc=;
+        b=i+0030tiiicVcOa2tfwfKqL5crzcWjwAByG4/HjpYeJbijFNy82t40MnNWajGHv5tA
+         nvtXJdYg6Gc3ta/q2Ru42OVYmlN9q1MWF7zn3ddK31korR1RTv1GDkxohuNaiFpKJqCd
+         6eun9PaZeDz77qAWUgHdfuGpXEoCuCObwiDKRo+oP7RYTpsRKOMp1BbcNAbxyDOG7T06
+         55xRJOIDzAKHIyFy1EsG7as2D3dAciq2DL0JJPZvfr77F0yYpWLA3erSigk4fI+lmc6S
+         C3Ap3OeFNYFtWi+DS3SQ9i2bpLLfUOTASHGdy4i1fgVzpeSsmVgSK0oL4EEGfUcPP8WI
+         GU+Q==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797273315; x=1797878115;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=GZJu7uK2oshbOriTMc+nEUNgKFRf5ftyzfGDEAX6hfc=;
+        b=pOwNtpolot6UtHTngUUq9f63t9GfGN1GyPO6BHAko7X8wkQ18xnBYrXHMuRUXGHVZp
+         3Qe+fLsKzyTq8csye9znGCa9RSiPGfprF4ko6uzX4I0qNfWP/XlZ+3NPv7TQ1PqiOR9p
+         NJAcn4UOrDQRmANj038HW5gY6oj+0yJksl46w+L8luRgzmNdgfbDY3jcBTJugKJf7i/O
+         w9WoG3JYxGFJRQWl1bw6v+BBAacTh1pTC4mgIy6VbESqaVITEgaybdKjQS9r+dLJuDiO
+         iuEze450ZSjHQwYNmN1RXMtVVxYst5JkOlOZO047CuEJHPLQsbLhTWTlG5CMcpM6OvJp
+         3YFg==
+X-Forwarded-Encrypted: i=1; AL+hErFz6zK9ByEsFQANEd3yD13SUVELTBwRYb7yGS6RtZLj7455BA5yX2HKpJRNzfqcisQDJ+w6nG/g/IYkakI=@vger.kernel.org
+X-Gm-Message-State: APuU4Z+PcuiBf4E+zKpktP7swHmlh0bS2bbWEn5bPt0dU8pq063xYYmp
+	OAp4BE8+KAcYKpe5wYYzamojFDjJ/85yhMCxkgUxW4eOxNmuSTh2kzpRmJHKGGhaAD9NSWCNOpI
+	9TM7VpTOvC5tcnsfdm+AOi8B33VfS1k35TdoYvPK8jN5gv6bC1scI2e0ZvCzlzA==
+X-Gm-Gg: AZFdTZcA9jMtoYcELbtCOVp8Own4oxzbz3AanksJk5GQHsf6dF2QpUM9Sk0yK4hC47Q
+	kaZNJ2WDOpL23sdsvRW9qGsZHGmYbjCSIIc40VHCDPmgDiG8xBrI/CeUv7RLd/Uz3ljVjHNwGnT
+	WdwdZ7QODk0JewY31KOcZQfVVVsMIsYi1djEudUceESxuu88btKiCzKklawYgaiYn7rGW5/X/KR
+	9oi4EiZTNAZ50Aa626T71VdWDmRxTbI4/aunGv/szreGclCmyL9T/3W072JFz7V75DS/C3RV5B7
+	m2mbXg2rhx8UfwBYTfOmGNfGkVqORlAdRv9Kfe+jKL9Xn48Njiwnpw6UBu2wCjOiIaLwqSzosll
+	SbgajXUyrBpZMMUV6Erpndf5tKKhoxDMkqe7749+tp4dUp0+Xs/VcsJ/wL80DH49icskItEtL8N
+	bS/181C/maQnB22l9LQb34wP+zGUpk8IywvEq41GgiYvhVi5I=
+X-Received: by 2002:ac8:5c94:0:b0:55e:36fd:9305 with SMTP id
+ d75a77b69052e-5602f3d369emr252671cf.26.1797273314162; Mon, 14 Dec 2026
+ 10:35:14 -0800 (PST)
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -94,102 +105,78 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-X-TM-AS-GCONF: 00
-X-Proofpoint-Reinject: loops=2 maxloops=12
-X-Authority-Analysis: v=2.4 cv=etlKXYpX c=1 sm=1 tr=0 ts=6b2036d7 cx=c_pps
- a=aDMHemPKRhS1OARIsFnwRA==:117 a=aDMHemPKRhS1OARIsFnwRA==:17
- a=pUM-KoujPXoA:10 a=VkNPw1HP01LnGYTKEx00:22 a=RnoormkPH1_aCDwRdu11:22
- a=Y2IxJ9c9Rs8Kov3niI8_:22 a=VwQbUJbxAAAA:8 a=VnNF1IyMAAAA:8
- a=auK_vw826HTkpJbyJvwA:9
-X-Proofpoint-ORIG-GUID: jEHI5-gsl7OImbWf1zYAI9SzhmZaD7F_
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjE0MDA3MyBTYWx0ZWRfXy4Nlamx2+Aqp
- gMl6ZBlEcvyqpup7dH9CCrrEC6SvVGerOcDnmhvX5DViaRxo7tPYbM2UcxQEtcfgniR5JayizTw
- uvrZovBsHXeK/qPnxD37UoMLyEtNmUA=
-X-Proofpoint-GUID: PFdt_HKAEJ5_pmHWvUO_s8KJfMhjTkM5
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjE0MDA3MyBTYWx0ZWRfX3E8a0lhX1Cox
- oV7F52RBB+L8/+Lc5uYJG57Pia+lTRwZLtTcGTwzRKkDBXz+dbTg7a2fWHGVearrQflrNcyDSh3
- cbuNjBBH7SRIgULFBObS8kuj6eQuAnxuhBedVNWjCrf0jGwodowN6LSFxC1wMA3cKd0VeB5wYwf
- dwmgCNp8eiDHWerWcSS8OlYr0NET897vPq5+/Izd1bCglb3yY+b8V08szwUrsUyFNYWA4m5uBT6
- OLQAqVSSH+t2+VwomgYvlLwnzC0vLPXEcZ2peciQfqHv9EStvg/0ydCVCRa3CybsZX1rLutf/4/
- rlw399hwgrpa7AaF3XE2k2SNWNOeS4XQ6HJGHiI6n+8kWxl+9zroDw6vBVleRV6WwDcAut/EtjW
- UyTLPo2zFI9VgCak2OLAWejunblt8QRj3yfrkSs4aLzHFyqrBPg4MqJUwBBKZFdX6rX6HtheZYa
- ufvzlAxXaz3HaTTBFVQ==
-X-Proofpoint-Virus-Version: vendor=baseguard
- engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
- definitions=2026-12-14_04,2026-12-14_01,2025-10-01_01
-X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
- clxscore=1015 impostorscore=0 spamscore=0 malwarescore=0 bulkscore=0
- phishscore=0 suspectscore=0 adultscore=0 priorityscore=1501
- lowpriorityscore=0 classifier=typeunknown authscore=0 authtc= authcc=
- route=outbound adjust=0 reason=mlx scancount=1 engine=8.22.0-2612040000
- definitions=main-2612140073
+References: <20261214030448.2826328-1-souravpanda@google.com> <20261214030448.2826328-6-souravpanda@google.com>
+In-Reply-To: <20261214030448.2826328-6-souravpanda@google.com>
+From: Sourav Panda <souravpanda@google.com>
+Date: Mon, 14 Dec 2026 10:35:02 -0800
+X-Gm-Features: Aa3M54qyHQvuSjQBMeDvZzZDLuzjd6ZJ38l7hSxTrekGQe9c91rvkW2wCGRWEh8
+Message-ID: <CANruzcS6y71eY6T9KMXNCe0yEdMzprt+bEb5PxEjoPrD6q43Rg@mail.gmail.com>
+Subject: Re: [PATCH 5/7] vfs: allow fallocate() on character devices
+To: djbw@kernel.org, vishal.l.verma@intel.com, dave.jiang@intel.com, 
+	alison.schofield@intel.com, pankaj.gupta.linux@gmail.com, mst@redhat.com, 
+	jasowangio@gmail.com, eperezma@redhat.com, viro@zeniv.linux.org.uk, 
+	brauner@kernel.org
+Cc: iweiny@kernel.org, jack@suse.cz, xuanzhuo@linux.alibaba.com, 
+	shuah@kernel.org, david@kernel.org, nvdimm@lists.linux.dev, 
+	linux-cxl@vger.kernel.org, virtualization@lists.linux.dev, 
+	linux-fsdevel@vger.kernel.org, linux-api@vger.kernel.org, 
+	linux-kselftest@vger.kernel.org, linux-mm@kvack.org, 
+	linux-kernel@vger.kernel.org
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
 
-Reading /proc/kcore calls vread_iter(), which walks kernel page tables
-via vmalloc_to_page() -> __vmalloc_to_page() without holding any lock.
+On Sun, Dec 13, 2026 at 7:04=E2=80=AFPM Sourav Panda <souravpanda@google.co=
+m> wrote:
+>
+> vfs_fallocate() returns -ENODEV for anything that is not a regular file
+> or a block device, before it looks at f_op->fallocate.  Let character
+> devices through as well, so that a driver can implement ->fallocate().
+>
+> No character device in the tree implements ->fallocate() today.  For
+> those the only change is the error.  Instead of -ENODEV they now get
+> what the checks further down return, which for an otherwise valid
+> request is -EOPNOTSUPP from the f_op->fallocate test, as for a regular
+> file on a filesystem without ->fallocate().
+>
+> The first user is device-dax, in a later patch, where punching a hole
+> releases device memory.  An ioctl could do that too, but
+> madvise(MADV_REMOVE) is implemented by calling vfs_fallocate() with
+> FALLOC_FL_PUNCH_HOLE | FALLOC_FL_KEEP_SIZE on the mapped file.  Going
+> through ->fallocate() lets an allocator release part of a device-dax
+> mapping with the madvise() call it already uses for shmem.
+>
+> The permission and sanity checks in vfs_fallocate() are unchanged and
+> still run before the driver is called.
+>
+> Signed-off-by: Sourav Panda <souravpanda@google.com>
+> ---
+>  fs/open.c | 3 ++-
+>  1 file changed, 2 insertions(+), 1 deletion(-)
+>
+> diff --git a/fs/open.c b/fs/open.c
+> index bb484b07390ac..95ae2d2c1f075 100644
+> --- a/fs/open.c
+> +++ b/fs/open.c
+> @@ -321,7 +321,8 @@ int vfs_fallocate(struct file *file, int mode, loff_t=
+ offset, loff_t len)
+>         if (S_ISDIR(inode->i_mode))
+>                 return -EISDIR;
+>
+> -       if (!S_ISREG(inode->i_mode) && !S_ISBLK(inode->i_mode))
+> +       if (!S_ISREG(inode->i_mode) && !S_ISBLK(inode->i_mode) &&
+> +           !S_ISCHR(inode->i_mode))
+>                 return -ENODEV;
+>
+>         /* Check for wraparound */
+> --
+> 2.98.0.rc1.278.g4ba0cf19fe-goog
+>
 
-Concurrent page table modifications, e.g. via set_memory(), can lead to
-use-after-free races when page tables are collapsed / freed.
+Got feedback from Christian Brauner <brauner@kernel.org> to revert to
+the RFC implementation wherein we do
 
-This was reported by Sashiko [1] on a patch series which enables large
-vmalloc mappings for s390:
++ if (!S_ISREG(inode->i_mode) && !S_ISBLK(inode->i_mode) &&
++    !(S_ISCHR(inode->i_mode) && file->f_op->fallocate))
 
-"
-__set_memory() holds only init_mm.mmap_lock, while /proc/kcore reads
-live vmalloc and module areas through read_kcore_iter() -> vread_iter()
--> aligned_vread_iter() -> vmalloc_to_page() without taking
-init_mm.mmap_lock.  Live initialized areas such as BPF program packs
-(alloc_new_pack()) call set_memory_rox() while visible to vread_iter().
-
-CPU0 (set_memory_rox)              CPU1 (/proc/kcore)
-__set_memory()                     read_kcore_iter() -> vread_iter()
-  mmap_write_lock(&init_mm)          aligned_vread_iter()
-  ...                                  __vmalloc_to_page()
-  collapse_pmd_page()                    pmd = pmd_offset(pud, addr)
-                                         ptep = pte_offset_kernel(pmd, addr)
-    pmdp_replace_kernel(pmdp, ...)
-    vmem_pte_free(pmd_deref(old))
-                                         pte = ptep_get(ptep)
-                                           <-- use-after-free
-"
-
-Address this by acquiring the mmap read lock of init_mm in vread_iter().
-This pairs with the write lock held in the page table collapse paths (e.g.
-cpa_collapse_large_pages()), similar to what x86 __text_poke() does via
-poke_vmalloc_pages() when walking vmalloc pages.
-
-[1] https://lore.kernel.org/all/sashiko-outbox-252751@kernel.org/
-
-Fixes: 41d88484c71c ("x86/mm/pat: restore large ROX pages after fragmentation")
-Signed-off-by: Heiko Carstens <hca@linux.ibm.com>
----
-
-    v2:
-      - Switch from mmap_write_lock() to mmap_read_lock().
-      - Update Fixes tag.
-      - Applies on top of mm-stable.
-
- mm/vmalloc.c | 5 +++++
- 1 file changed, 5 insertions(+)
-
-diff --git a/mm/vmalloc.c b/mm/vmalloc.c
-index 24ec24580f13..f918a0dc3ec0 100644
---- a/mm/vmalloc.c
-+++ b/mm/vmalloc.c
-@@ -4912,6 +4912,11 @@ long vread_iter(struct iov_iter *iter, const char *addr, size_t count)
- 	if ((unsigned long) addr + count < count)
- 		count = -(unsigned long) addr;
- 
-+	/*
-+	 * Avoid use-after-free by concurrent kernel page table
-+	 * modifications, e.g. page table collapsing.
-+	 */
-+	guard(mmap_read_lock)(&init_mm);
- 	remains = count;
- 
- 	vn = find_vmap_area_exceed_addr_lock((unsigned long) addr, &va);
-
-base-commit: 7e88edffe8d5810a4e2d64e6d46741918ce0ab80
--- 
-2.53.0
-
+https://lore.kernel.org/linux-mm/20261214-punkrock-befruchten-wahlgang-bd0d=
+71b822a2@brauner/
