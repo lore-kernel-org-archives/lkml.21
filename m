@@ -1,44 +1,44 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797233352;
-	b=eTlKrvFceRQEUw1FiJkmom0n+50vfkonbkmNHXfl14VMkR2PTydlJebObTlArQNsFrXq
-	 Bt5zbWJY9dUSgwrTBHZHiG2GM0OWD0as9g2zlt3ry81GL8E/Qp8hK1zLZvMuME8yYUW/c
-	 Z1Hhv6fgIy3Bj6qIUH2pb/LQEaVjpVY9lan6oFkT6FmVn46zN2yQdNQYOwwzObP8yByeX
-	 EMRQalaLC9/xspmK8KXQ7EE3VHazRInuGKYvvAnM54+s/aVpx1waMkuw6GVi5BEpcbVJY
-	 t531WYY0G2JZ2cO/WZZafRzGQzkHKTQFmn0UffcBHWKlstdH1BWYT0eeAvbVmC5bvuA==
+	t=1797233358;
+	b=Ll75WCmh+isNO1dCOIdTAkt6/G6K9j4pulM2NiAZLPcww5yRvFX31SG+H/ZtPBwwAmIv
+	 R0wWIzhxdeQB0ikOnfR5cJ74YvOY1Q0LqV7ocfN/JEHP+rME4Si0Kdrxu4N3+4TaTv5Bw
+	 40ZhRRaKgzhDoCaw8nyaNeb0r6a86kVZEawHUnAjspbZKUs477MELrTWSMGpG4Ai0z/0c
+	 IeQDxj7Kjg4naFfbS1EdDe/bucbl79WAYCB3uiCy+Pm2yotjYvDiuxlpL2a/BADMM1P7H
+	 pqGG2AqPgO5kb9Ka660C4pBC39K25KICLTWEaxl99cRx6eUw/7Xi9NQvcwNUeX4dvVw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797233352;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797233358;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
-	bh=qIKsrc7lq52p9w5yh3CcncTLUUwcHoz0jgq+E4o0PWM=;
-	b=B5MSphxyY9x/02Y6XwrgXtA1Hsit130Hbv+SCWv57klGbzQa9fFxh81/hOI6+FsdrX49
-	 QcO4TEG5RcNvM0fMjfakP3eWEKx9NhFiXdI9fyC7rVVu21IvyS7Mp/xs3FJbhMTX4bN0i
-	 upGr8QhmWp71DKy/KGNYm/RXv59/+DT/TxXvDdV2IpYfLJxu0BhWiTh2h7jzWQKeXSBhL
-	 5xAk1JRXMmZl0lmTxMDUq36x3blgi0ogu/CX4ypdu5MN2WpYw6+bfJIrUkAl+jLUhr1cW
-	 OXNivMBwSEDJ4LZVW47HSmfVtcXbWJF8g4xAfq+P6MkJNZGqO8TohLRW2L73xl4lXiQ==
+	bh=pBiuxL3IsH0yX1t/nRHIhRqz9aokYM+Jkx8fRVc4oA4=;
+	b=zM4WkUfGrpua7qeiCKO6dbmGFnCxtsf/0yWaffDCt4S4hUQQWXdWxGGqOoUT+o8qIM0G
+	 O99z5sHh90OKzKZRd1T4VJi0oSe4Vk0sbP9B9JaCDvTblEKGCYWaWd/7gxk8S03R8+gvO
+	 nYLi8tF7+aE2jgGZOAQEan2KSQOI9F49ZplpC2rWAQafzPzlfRZjdZK03W65tkVPD7PBa
+	 MKeEIUpKQHFUAO5nQF4805L/b7xyXjTwsgbTPmto7836q/PSbKCDYiFakSUwih40R1Tsy
+	 N+KqD0iN9Z3yh+fiUKLmFl8LYohMSmaS6hbGO9ii24UYHOGTNCXi9FVl27u0VlSso5w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=V4e7Uc+i;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Bma7WBaT;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6BFB260A6F5B;
-	Mon, 14 Dec 2026 07:29:12 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id ECB91606B306;
+	Mon, 14 Dec 2026 07:29:17 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=V4e7Uc+i
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 636F41F00936;
-	Mon, 14 Dec 2026 07:29:11 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Bma7WBaT
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 03CFC1F01569;
+	Mon, 14 Dec 2026 07:29:16 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797233352;
-	bh=qIKsrc7lq52p9w5yh3CcncTLUUwcHoz0jgq+E4o0PWM=;
+	s=k20260515; t=1797233357;
+	bh=pBiuxL3IsH0yX1t/nRHIhRqz9aokYM+Jkx8fRVc4oA4=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=V4e7Uc+iWfkXxTKpleP7maG4pBsHqPI3T5cJrc9HDh2JEYyo9EIp6ybksV7mP0l8W
-	 8d0FkMBnhYGJf0OLFhIJiByddhePsu0YFPkxdL4F83FZFGk1jQl1APK7hBYOEriwAy
-	 mN4j7l8A6vBF4Tzrexk3AphmfG8nVDWNnuNTInlVgtLBJtVK1CSgGtM1YRIXio9lj1
-	 A3+7HQUswrfAC9ttIZQIAwOoZ2sOX+0fEwKimAJ2szY4ZgT621/5ZBkA46ejm3XRyN
-	 jREOQk0JJm0DZQThRJyc66w1x/7FMGnm+XSAq5PmjzjVNCrRS1RNvPmqlJEr7hYRfp
-	 FoYg4VHOspGuw==
+	b=Bma7WBaTtbzho3/JyDZhJkNDQ0AzE6VFE95ZdXiTCyrVDL6P+aXyOI4VDvO9zHdL5
+	 3r8hMxu2qcSFBg8esdXuuCai9SouMJL4/M/XL6OLsrH6006v7QdJGiRKRymvwgrQ+5
+	 4VHnTvapG4jyfILMfPbs9IEYjsE3AxfcgAZAHmdzgSb34+JxMgtNAROIQdfMwY6qPX
+	 muL2OJyAnzm2uNvF/9oI8neZYeQxkIg/zSR3L5VqNJmXahkWdq8+J8H9+6fkLMnCEJ
+	 DzwhcKeMbWWv3GBhrUxg12jmHT6RJglIN1hgzZXIjvzO0npzv8N2O5liRCrwPwtjQG
+	 QAgGHINbUAinw==
 From: Josh Poimboeuf <jpoimboe@kernel.org>
 To: x86@kernel.org
 Cc: linux-kernel@vger.kernel.org,
@@ -55,9 +55,9 @@ Cc: linux-kernel@vger.kernel.org,
 	Herbert Xu <herbert@gondor.apana.org.au>,
 	Miroslav Benes <mbenes@suse.cz>,
 	Petr Mladek <pmladek@suse.com>
-Subject: [PATCH v5 02/22] objtool/klp: Fix abs_and_addressable test for arm64
-Date: Sun, 13 Dec 2026 23:28:17 -0800
-Message-ID: <1f486e765fbd09fd5f4168576e909d4005945f06.1797232818.git.jpoimboe@kernel.org>
+Subject: [PATCH v5 10/22] objtool: Allow setting --mnop without --mcount
+Date: Sun, 13 Dec 2026 23:28:25 -0800
+Message-ID: <f207d747dab11661afbfbb4821b73ded09e50e7f.1797232818.git.jpoimboe@kernel.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <cover.1797232818.git.jpoimboe@kernel.org>
 References: <cover.1797232818.git.jpoimboe@kernel.org>
@@ -71,52 +71,33 @@ List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261214072817.1-46a_D5R9g4HvtZLZr124400BxtJc1WigeAOlf7ZXk@z>
+Message-ID: <20261214072825.vHq-EEYdDW7Gqh9BHaySkY629rZ6BDwZ9JwudF8zXkk@z>
 
-On arm64, the abs_and_addressable test fails to build with Clang:
+Instead of returning an error for --mnop without --mcount, just silently
+ignore it.  This will help simplify kbuild's handling of objtool args.
 
-  error: fixup value out of range
-
-The code reference to the absolute symbol becomes adrp/add.  GNU as
-emits a relocation for it, but Clang's integrated assembler tries to
-resolve it at assembly time and can't encode it.
-
-Drop the code reference for Clang on arm64.
-
+Acked-by: Song Liu <song@kernel.org>
 Signed-off-by: Josh Poimboeuf <jpoimboe@kernel.org>
 ---
- .../tests/generic/fixtures/abs_and_addressable.c      | 11 +++++++++--
- 1 file changed, 9 insertions(+), 2 deletions(-)
+ tools/objtool/builtin-check.c | 5 -----
+ 1 file changed, 5 deletions(-)
 
-diff --git a/tools/objtool/tests/generic/fixtures/abs_and_addressable.c b/tools/objtool/tests/generic/fixtures/abs_and_addressable.c
-index 6392ff99af421..2f8171411f960 100644
---- a/tools/objtool/tests/generic/fixtures/abs_and_addressable.c
-+++ b/tools/objtool/tests/generic/fixtures/abs_and_addressable.c
-@@ -25,6 +25,13 @@ extern char abs_sym[];
- __asm__(".globl abs_sym\n"
- 	".set abs_sym, 0x1234\n");
+diff --git a/tools/objtool/builtin-check.c b/tools/objtool/builtin-check.c
+index 75b11dc85010e..b89c7dc7983f3 100644
+--- a/tools/objtool/builtin-check.c
++++ b/tools/objtool/builtin-check.c
+@@ -145,11 +145,6 @@ int cmd_parse_options(int argc, const char **argv, const char * const usage[])
  
-+#if defined(__aarch64__) && defined(__clang__)
-+/* Clang arm64 assembler can't handle adrp to an absolute symbol */
-+#define ABS_REF	0
-+#else
-+#define ABS_REF	((int)(long)abs_sym)
-+#endif
-+
- int helper(int x);
- int helper(int x) { return x + 1; }
- 
-@@ -37,8 +44,8 @@ __asm__(".pushsection .discard.addressable, \"aw\"\n"
- int target(int x)
+ static bool opts_valid(void)
  {
- #ifdef PATCHED
--	return helper(x) + (int)(long)abs_sym + 1;
-+	return helper(x) + ABS_REF + 1;
- #else
--	return helper(x) + (int)(long)abs_sym;
-+	return helper(x) + ABS_REF;
- #endif
- }
+-	if (opts.mnop && !opts.mcount) {
+-		ERROR("--mnop requires --mcount");
+-		return false;
+-	}
+-
+ 	if (opts.noinstr && !opts.link) {
+ 		ERROR("--noinstr requires --link");
+ 		return false;
 -- 
 2.56.1
 
