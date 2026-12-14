@@ -1,55 +1,79 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797284124;
-	b=pez6Pt7TWZz+gzuGF7ogLmuuMKYkXCzRZVpPwOAVANt0VZtPsnvK0b8xVr5fcWS7kf9H
-	 1sLVQJiXPr04u377bUhTR0w/q1b9fHTeanbB3kvyNUwyu7gFw2CAuD093vh/l4LN/cMTH
-	 FZHuuGK5iwVB2x+Gz65zZaZBcjvk/R+qyC24PSnKnwVVhdS/EZZ3Oa/oQy2ISCpTiZDom
-	 C6O59/puPzhMfJRL1tx+YeUy9Xa/TuFMSboqrpOpyXDRacMFqPUGbfLse3vQfjfgQOxpO
-	 6aRr7J+WpLpt6vLccEZ+S3WlHdrLndtitvPL8PlJoeLaF1xfth4Q8yhlE6pXmNE251A==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797284124;
-	h=Received:DKIM-Signature:Received:X-Forwarded-Encrypted:
-	 X-Gm-Message-State:X-Received:MIME-Version:References:In-Reply-To:
-	 From:Date:X-Gmail-Original-Message-ID:X-Gm-Features:Message-ID:
-	 Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
-	bh=J0RvDV4jj/T2bCaSlZvD8Yo6dGTg9zqEBY5KOGkhDcg=;
-	b=sU78B1Y4MiNeto8fVXCvOb0PBfbXGpIOVA3J/zypZXe0+yXieNrg6egvAsl6UnBhOSRw
-	 ECnEMZ5Z7WiNhWKprfMox8eefLDQFe/qDRKnXk2JLFp6Ou4JP86ndfHtxiwd+kHxMhkmx
-	 pGXuaWu+UQlQeJONlkko2yQofQRRk9B3xCxmRNFXkjJDLXY8WCmQKR0wAkRDMujRoC1w8
-	 xXv+rDkc+q6Jxe/bOItAXf1ZM5v85SXiOKbO/2GTXPxfr29rpPynGX8DjfdfIJFi+mf9C
-	 jFWCMn9qUymiZhXojHQ2J3e2++9AgTLfMYBtM2zUM+XhBmGDT0ZtP5yvD1B+3S5LOqA==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="cdx/eidd";
-	arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1797284149;
+	b=C4OWum7OvfUm2Nq1qP2LEn8ScWQdvkS5K+s+GoH8Yui1fDBeNDynU+4arH3iJnmakIji
+	 xZB/yZND+W+HRRZ/bAbtjTeVIv9BeoPxXavhC9VJKy3xmEh4H9RinpJXCgoQ5kLSFr+3n
+	 lLW3aCY4GX1QiJ/0JkNKUo0kFAZn7LOaOABrlTFbBFKvvx5ioOYXeM98Bm02mrRxwZ5Or
+	 NW81v9unzAkCjV34LUaYQS91wNGBmZSyoNeF5zWNc1Nl3MFH92pt7RWZVqM/aQZHH6ko7
+	 1OGwrr5tMPgb1fqzw5zlOW0syH3vxlZzCoR43QdtDwfHwdmEdoGqFXr1FfwB4uJRIhg==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797284149;
+	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
+	 Content-Type:Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=sQzev+n+yFo3OOJByqo98itziNlZKvOOp4+V57aTNB4=;
+	b=W/bS7Ydd+2EWkDpt3JgfJ/OyZFU/aIm574jYY2Um6hHkdh/plVyCwiTWx4GNy4Kc6HXR
+	 wcsIGfImstDs7r7Z0DYCKcBkJvSC2TFXonvfU39nagXMCWL8eU5P4u+fhH5NhQ2fVXiAG
+	 h9FEVv3RdD6RalQ8qAI1zEMPtrZc5RSKWpBoBCwGEz5dA/uCiYg12kszsA9C9okL6g8ma
+	 Zh5bcUK8lVLFUKo9xspOjjn6KaLDbWnps73BNFRddCMqyXNxd1Kcshw+UJYPcNaQ1xFGX
+	 YgoZTSrNKmH/lDPWQVyyODHJJpFxE/GmFi/2qL1Q86tbZgx8Ppho0jjL8o6AurYGxKw==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=hn8w07Tg;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E0607606A6A3
-	for <linux-kernel@vger.kernel.org>; Mon, 14 Dec 2026 21:35:23 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F37A8606A6B6;
+	Mon, 14 Dec 2026 21:35:48 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=cdx/eidd
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id BCFFE1F0156D
-	for <linux-kernel@vger.kernel.org>; Mon, 14 Dec 2026 21:35:23 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=hn8w07Tg
+Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
+ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
+	t=1797284148;
+	b=WGFTbP8eo11fQM3P/ukODNYm5WxJ5u1gUMXSmHDa4/87JcfpZJpVhhn3KiCRXvcoHBjs
+	 Nn+BQLgGycUDtXTDoIwSKVxkuUlRx2LU+Nb93oS/ewNSwXPYCgjmWG0XaoOXY2D7ESM4i
+	 KqHsrQhjMVJCeEh0jMcg7y4db7DEFGxRaH0dxFdQQFeiOd0Vyqo0x8xNU0Ek+6ws+auOP
+	 vgeLchCPwwiNKmLKweKmRUXgaITaNjn1co84nPEZd/dXNMEYAA0C30VveoIqCz+l9s3ai
+	 uyjNlp9oHu785Jt2jk4GXXuE/0Cv62gIjWed08ZjG98kkgiDm/rYQY8QO6dsg+aOPFA==
+ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
+	c=relaxed/relaxed; t=1797284148;
+	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
+	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=sQzev+n+yFo3OOJByqo98itziNlZKvOOp4+V57aTNB4=;
+	b=qCw15yqTyx8QDC4NmN2CBcBAataFLQjKuk+Q9BjMe23ofGQVWkdUt1bOwmLfWBanlRx2
+	 54icq9FZOcB3zWH+ZLF/Tqa+Xt/jGkmyqfO7jua9rNtdhRIrN3WUKDpLpms+UWg28aEpi
+	 BdSd1cC+GghMF5+Hh+0yNu/YJNsP26r++GI30R8t279HU0EEGYVAgb35CzPuTI44pAUwH
+	 exmRZlRua/Te2WKbJv22mEkQ+Pi1SJAGWNXlg+5FcMd13K32gdkFUjP3FIcqVbCooX1Qu
+	 QPcXTNLyVKtRePigbqyGdjVHETzraleHcLWunUtoLmIFQJBGli5rD0gSc6EQ72aVFsQ==
+ARC-Authentication-Results: i=1; smtp.kernel.org; 
+	arc=none smtp.remote-ip=100.80.115.77
+Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	(No client certificate requested)
+	by smtp.kernel.org (Postfix) with ESMTPS id 43E7E1F01568;
+	Mon, 14 Dec 2026 21:35:48 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797284123;
-	bh=J0RvDV4jj/T2bCaSlZvD8Yo6dGTg9zqEBY5KOGkhDcg=;
-	h=References:In-Reply-To:From:Date:Subject:To:Cc;
-	b=cdx/eidd4uuQWiyklxCmHMxlU8IziU+BUCkIdpTe/mbHrxMI21ohSCNd4FV47yT0H
-	 f0WL5n5szmE7by7Q9O8eK7TCpPRSIhSpEGhq/jp3M633z1L4iZL5kczXtBAHFWu0sj
-	 UMNtFT0J8VrGwnT/98Mt3pfQUrPxpF7UVZn93KBTAWgLNnKyxHOMoy0lrs6BNWN1XU
-	 O34d0qjzsglo8x9Gyyfj5v6JzKNBzN0hRlUCpc+sB/DmSxFAJZfK7MCsLWzlxRqJLJ
-	 VEtUl+RGWZ9Wg9+uEA+/llON3vnuIyf9GpnUxun+bR5mRJvufMd/AaNMh8ej31CqNn
-	 ddYQ77mmKZ+MA==
-Received: by mail-lj1-f173.google.com with SMTP id 38308e7fff4ca-3b03815c0f9so1231801fa.2
-        for <linux-kernel@vger.kernel.org>; Mon, 14 Dec 2026 13:35:23 -0800 (PST)
-X-Forwarded-Encrypted: i=1; AL+hErEAFpNNr57w1anJnMRTqjUgiCr27VF445tOqF7vNJiK9VtINufxp4fvBMAUm0x4mZx7Bu38+0Re3c1SuCs=@vger.kernel.org
-X-Gm-Message-State: AB4q+uH7LFCGHic0zso/5S3g7hDXRgmE8urC2pTrxHgoQ4IpDSixNwuw
-	NSZFCtW2Cfav14aqYhzLnC+QMzdNxIVtWvMPdle73tvFHEMwZSPpjIBpqygI+9nr3U95xZQSQLI
-	zDKROYuYP3uqcty+nInPk9u3DE9ObZgY=
-X-Received: by 2002:a05:6512:3406:b0:5c0:46a:af07 with SMTP id
- 2adb3069b0e04-5c53f02f080mr85453e87.24.1797284122187; Mon, 14 Dec 2026
- 13:35:22 -0800 (PST)
+	s=k20260515; t=1797284148;
+	bh=sQzev+n+yFo3OOJByqo98itziNlZKvOOp4+V57aTNB4=;
+	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
+	b=hn8w07TgBu2ucVrUW6VmUSuuoWkBbodm0g88Ozp9nvxdqL8vduncZl9IuHsWpindG
+	 NdOAEbAAdMRGTK7Yzx+ZPf4Do/0JAh41bA9aXAe1lYiCHL9SXNu4KC783BrBx3aNNl
+	 KkAlANiA8q1nVv5TRRW2R/HtPuN/i9caIBQvrwYHDKQ2wpyBa5FSKECXH0DWO4npcd
+	 x2xaKkghqvMVWH/Aa3RlAc5VIp1YUkrNtIdlEww9kX9QzGIaVz4IfUkf/CLkoXqNr1
+	 WYGsmU93psy1jllPwEMUbPFEADIbkrNWCn+I+WvewbwUzMlqrZzF46Oq85Uj32l8hY
+	 MlEVWEMNxSKvQ==
+Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
+	by lkml.kernel.org (Postfix) with ESMTP id C6AB153D4B;
+	Mon, 14 Dec 2026 21:35:47 +0000 (UTC)
+From: Robert Ijtsma via B4 Relay <devnull+robertijtsma.gmail.com@kernel.org>
+Date: Mon, 14 Dec 2026 22:35:45 +0100
+Subject: [PATCH net-next v2 2/5] net: ipa: set DDR max_reads_beats to 120
+ for IPA v4.1
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -59,90 +83,72 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <20261214-b4-thermal-step-wise-underflow-v1-1-c2b546bb29bc@linaro.org>
-In-Reply-To: <20261214-b4-thermal-step-wise-underflow-v1-1-c2b546bb29bc@linaro.org>
-From: "Rafael J. Wysocki (Intel)" <rafael@kernel.org>
-Date: Mon, 14 Dec 2026 22:35:08 +0100
-X-Gmail-Original-Message-ID: <CAJZ5v0jvxTB3T=njwN3waMpKE7Gzp9zqRq+sFibpTPzhbf5wEw@mail.gmail.com>
-X-Gm-Features: Aa3M54rahcnJEYyDYwRlI8MfzlVHS7UKxH3JjSYbUkHXh13SIjK4nol9dSDnoxU
-Message-ID: <CAJZ5v0jvxTB3T=njwN3waMpKE7Gzp9zqRq+sFibpTPzhbf5wEw@mail.gmail.com>
-Subject: Re: [PATCH] thermal: gov_step_wise: avoid cur_state underflow
-To: =?UTF-8?Q?Andr=C3=A9_Draszik?= <andre.draszik@linaro.org>
-Cc: "Rafael J. Wysocki" <rafael@kernel.org>, Daniel Lezcano <daniel.lezcano@kernel.org>, 
-	Zhang Rui <rui.zhang@intel.com>, Lukasz Luba <lukasz.luba@arm.com>, 
-	Peter Griffin <peter.griffin@linaro.org>, Tudor Ambarus <tudor.ambarus@linaro.org>, 
-	Juan Yescas <jyescas@google.com>, kernel-team@android.com, linux-pm@vger.kernel.org, 
-	linux-kernel@vger.kernel.org, stable@vger.kernel.org
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
+Content-Type: text/plain; charset="utf-8"
+Message-Id: <20261214-qcom-ipa-sc8180x-qsb-v2-2-7d2f24402a73@gmail.com>
+References: <20261214-qcom-ipa-sc8180x-qsb-v2-0-7d2f24402a73@gmail.com>
+In-Reply-To: <20261214-qcom-ipa-sc8180x-qsb-v2-0-7d2f24402a73@gmail.com>
+To: Alex Elder <elder@kernel.org>, Andrew Lunn <andrew+netdev@lunn.ch>, 
+ "David S. Miller" <davem@davemloft.net>, Eric Dumazet <edumazet@kernel.org>, 
+ Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>
+Cc: Willem de Bruijn <willemb@google.com>, Simon Horman <horms@kernel.org>, 
+ Konrad Dybcio <konrad.dybcio@oss.qualcomm.com>, netdev@vger.kernel.org, 
+ linux-arm-msm@vger.kernel.org, linux-kernel@vger.kernel.org, 
+ Robert Ijtsma <robertijtsma@gmail.com>
+X-Mailer: b4 0.15.2
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1797284145; l=1305;
+ i=robertijtsma@gmail.com; s=20261122; h=from:subject:message-id;
+ bh=EpCIJbpO/mpdyUQ1E6aRwyTnsn+siroBG/r1z7i+I6U=;
+ b=iRQBE4FJL4ajuhDH5izUGg1nvcrXbVsH4EDemiizfP4I/1MkX49MxFqesAvwaJHCkpD+IVkHX
+ /+m+EkwIpG/CpAQD0HxjWkCuRoZ6+KuZxqEWDin+p4r8fGkDYPlZIBx
+X-Developer-Key: i=robertijtsma@gmail.com; a=ed25519;
+ pk=qiDyKVqFicxFIR5sB5m+p9SWPKL2/+mMoiQnUx0C9P0=
+X-Endpoint-Received: by B4 Relay for robertijtsma@gmail.com/20261122 with
+ auth_id=1604
+X-Original-From: Robert Ijtsma <robertijtsma@gmail.com>
+Reply-To: robertijtsma@gmail.com
+Content-Transfer-Encoding: 7bit
 
-On Mon, Dec 14, 2026 at 5:15=E2=80=AFPM Andr=C3=A9 Draszik <andre.draszik@l=
-inaro.org> wrote:
->
-> When a thermal zone is at or above a trip threshold with a cooling
-> device still at state 0 (throttle =3D=3D true, cur_state =3D=3D 0), reduc=
-ing
-> the cooling level on THERMAL_TREND_DROPPING jumps the cooling device
-> straight to instance->upper (maximum throttling).
->
-> cur_state is an unsigned long, so evaluating cur_state - 1 in
-> get_target_state() when cur_state =3D=3D 0 underflows to ULONG_MAX, which
-> clamp(..., min(instance->lower + 1, instance->upper), instance->upper)
-> then clamps to instance->upper instead of the lower bound.
->
-> An already-initialized thermal instance can reach the
-> THERMAL_TREND_DROPPING branch with cur_state =3D=3D 0 when a trip is ente=
-red
-> on THERMAL_TREND_STABLE (leaving instance->target inactive) and a later
-> update reports THERMAL_TREND_DROPPING while the zone temperature stays
-> at or above the trip's hysteresis threshold, or when a trip threshold is
-> lowered while the zone is cooling.
->
-> Only decrement cur_state when it is non-zero before passing it to
-> clamp().
->
-> Fixes: 2e82368359f6 ("thermal: gov_step_wise: Allow cooling level to be r=
-educed earlier")
-> Cc: stable@vger.kernel.org
-> Signed-off-by: Andr=C3=A9 Draszik <andre.draszik@linaro.org>
-> ---
-> Seen on Pixel 6 with a .get_trend() callback that reports
-> THERMAL_TREND_STABLE at the trip temperature: with all eight cores
-> loaded for 60 s and 250 ms polling, the cooling device of the mid
-> cluster spent about 11 s and 14 s of two runs at its highest state
-> (400 MHz).
->
-> Based on next-20261208.
-> ---
->  drivers/thermal/gov_step_wise.c | 8 ++++++--
->  1 file changed, 6 insertions(+), 2 deletions(-)
->
-> diff --git a/drivers/thermal/gov_step_wise.c b/drivers/thermal/gov_step_w=
-ise.c
-> index 4fa4377f0d42..8723a2724188 100644
-> --- a/drivers/thermal/gov_step_wise.c
-> +++ b/drivers/thermal/gov_step_wise.c
-> @@ -60,10 +60,14 @@ static unsigned long get_target_state(struct thermal_=
-instance *instance,
->                  * the given thermal instance to pull the temperature fur=
-ther
->                  * down.
->                  */
-> -               if (trend =3D=3D THERMAL_TREND_DROPPING)
-> -                       return clamp(cur_state - 1,
-> +               if (trend =3D=3D THERMAL_TREND_DROPPING) {
-> +                       if (cur_state)
-> +                               cur_state--;
-> +
-> +                       return clamp(cur_state,
->                                      min(instance->lower + 1, instance->u=
-pper),
->                                      instance->upper);
-> +               }
->         } else if (trend =3D=3D THERMAL_TREND_DROPPING) {
->                 /*
->                  * If 'throttle' is false, no mitigation is necessary and
->
-> ---
+From: Robert Ijtsma <robertijtsma@gmail.com>
 
-Applied as 7.5 material, thanks!
+IPA v4.0 and newer program GEN_QMB_0_MAX_READS_BEATS in QSB_MAX_READS
+from ipa_qsb_data[IPA_QSB_MASTER_DDR].max_reads_beats. Leaving
+max_reads_beats unset in ipa_data-v4.1.c leaves the DDR read beat limit
+disabled (0) instead of programming the 120-beat limit used on
+SC8180X / SM8150 (IPA v4.1).
+
+Set .max_reads_beats = 120 on IPA_QSB_MASTER_DDR in ipa_data-v4.1.c.
+
+Suggested-by: Alex Elder <elder@kernel.org>
+Signed-off-by: Robert Ijtsma <robertijtsma@gmail.com>
+---
+ drivers/net/ipa/data/ipa_data-v4.1.c | 10 ++++++----
+ 1 file changed, 6 insertions(+), 4 deletions(-)
+
+diff --git a/drivers/net/ipa/data/ipa_data-v4.1.c b/drivers/net/ipa/data/ipa_data-v4.1.c
+index 9e12419684d7..bc10d29a39c8 100644
+--- a/drivers/net/ipa/data/ipa_data-v4.1.c
++++ b/drivers/net/ipa/data/ipa_data-v4.1.c
+@@ -48,12 +48,14 @@ enum ipa_rsrc_group_id {
+ /* QSB configuration data for an SoC having IPA v4.1 */
+ static const struct ipa_qsb_data ipa_qsb_data[] = {
+ 	[IPA_QSB_MASTER_DDR] = {
+-		.max_writes	= 8,
+-		.max_reads	= 12,
++		.max_writes		= 8,
++		.max_reads		= 12,
++		.max_reads_beats	= 120,
+ 	},
+ 	[IPA_QSB_MASTER_PCIE] = {
+-		.max_writes	= 4,
+-		.max_reads	= 12,
++		.max_writes		= 4,
++		.max_reads		= 12,
++		/* no outstanding read byte (beat) limit */
+ 	},
+ };
+ 
+
+-- 
+2.56.1
+
+
