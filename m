@@ -1,74 +1,80 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=178.154.239.200
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=170.10.133.124
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797255345;
-	b=TKk5uMgiWeaDGABYbD8pAYWpeYMUINfSt7WFPpihgLY2Bjtk0p3NrGLP2JvD2kduR39T
-	 2Qn6BRpO3ZVKWVp4TWTQDtvHy57TobgON7k/mRvH5LK4z3KMlRlJtdfS/MhuFNDiqVyoM
-	 2ZyJDKn33UGK/JQtBc4uBs/B8J3o0yCvhFCZC3qKFioNj01oSwNABDey47UplZ+XpfJ86
-	 RZoreWwgHMX7a2BdXu/afmDxDA/JlZi/w+YOWu2g/SpZ8qWfWT8JM7mZHZMkveWwCieZb
-	 Hd+nUVS5nvViraRpbRjB4y2rW1k6OHIRebcO/CnE8AIF5T67x4+/jWX0fP5ZoRi7DAA==
+	t=1797255411;
+	b=bcK7uFdZRDg/PmTdxqAnImJjAoKJlJ4N+bV/2K+cZG1rjbtjo08ExclWLHrjZyGvy+Vz
+	 g0apU8u6THRhcp2CZ+6GIf7Hclniq7YjfsEesT7kYqY+lfWNCYEq4/Wequo7fSGizJZBA
+	 TPoNRIMMbJid66bZzCuTjWRTz6BeKINtZuIk3I00ekVmTIEyLlwYDfXrO07eenOwrz3uS
+	 2I1XhB7+B3QdxPg0IfgZU08psD0SU5ST0ZrqEohi1uptD4IqBa4Qy6usGCFG9yR4efYCM
+	 S26HBv3TJr1WSXZHNqNjWhjH0MxPQSPhiATw7XyxoOjjVxLELXLYsu1xjzbAlB+lI2A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797255345;
-	h=DMARC-Filter:Received:Received:X-Yandex-Fwd:DKIM-Signature:
-	 References:User-agent:From:To:Cc:Subject:Date:In-reply-to:Message-ID:
-	 MIME-Version:Content-Type;
-	bh=ENOLZRkvHNsitEHzp42GFKAi1+Ji2GFNHpbR0VUUsmY=;
-	b=U4KbgSIEQ/jviZ8T4mUF35vsq5Zsjlvw68XznzxQ0P59kdJ6NLzYbkxvzyFKKgTrp/v+
-	 IqoNObOlgJCgN1ovuvxMSv9oB87CXWkgcdq5Vdk6BSQRwzZpa2Ah8AoC9SmToGvh6hoqc
-	 KzhBssFukNUrViwyBfBwtiIR//568omc/TOQq/OPL8aMwnp+RrUx3hVx0t1GyGVdDQuVG
-	 2CSBAs9SV1Z+zHl2EObbhOY9khFgDVYIexqSEafLKNB2KUbKu4AMdCZiQuTwmxNvI61LO
-	 oA8Zm6VCwID3Q/ELymO0gClYBfhOKIv7/KUQCyf7sciFuAYyly+OR9fddbWJWSEnwdA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797255411;
+	h=DMARC-Filter:DKIM-Signature:Received:X-MC-Unique:
+	 X-Mimecast-MFC-AGG-ID:Received:Received:Received:Date:From:To:Cc:
+	 Subject:Message-ID:References:MIME-Version:Content-Type:
+	 Content-Disposition:In-Reply-To:X-Scanned-By;
+	bh=ErI3wDePyE4x2cXH6qaDaLGKdKNlGnGtIFZdpNhRcgk=;
+	b=ZBLEjELoXDLHHsUpIlJ+SrvpikOOvazO9s1dUANEls+XtVaYpwoLDJhXaa8bh/6V9N/J
+	 ey8nJSH+NzTOUOM7d5+dGMYAgAllYCkdOgSWEEI5xtPdSomQzeJmVRgEfAcAZgZGoPVOa
+	 YdSA3WLvF4fFfHYe+YTikdGkoBY/7UI22ccFH9PynW4/10QTMJ/JBWMPltn8Oi/zP9xzE
+	 rXd6dWpooL/bLjdrvJeofeaguuMnT1/9F/mx2yA99l3XYTP09q6btsdXFTfcEObIfKIY0
+	 8CttbGOxjmz3qTlVBYlJMlb5oiySsODXWJayLNZqcU0uGwF6GNUNkDbXnOCg2qereYw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=yandex-team.ru;
-	spf=pass smtp.mailfrom=yandex-team.ru;
-	dkim=pass header.d=yandex-team.ru header.i=@yandex-team.ru header.a=rsa-sha256 header.s=default header.b=Bk6QffZx;
-	arc=none smtp.remote-ip=178.154.239.200
-Received: from forwardcorp1d.mail.yandex.net (forwardcorp1d.mail.yandex.net [178.154.239.200])
+	dmarc=pass header.from=redhat.com;
+	spf=pass smtp.mailfrom=redhat.com;
+	dkim=pass header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=EIRdQ1Es;
+	arc=none smtp.remote-ip=170.10.133.124
+Received: from us-smtp-delivery-124.mimecast.com (us-smtp-delivery-124.mimecast.com [170.10.133.124])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2AEA4606A327;
-	Mon, 14 Dec 2026 13:35:43 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2AEA4606A327
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=yandex-team.ru
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=yandex-team.ru
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3E9FD606A329
+	for <linux-kernel@vger.kernel.org>; Mon, 14 Dec 2026 13:36:49 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3E9FD606A329
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=redhat.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=redhat.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=yandex-team.ru header.i=@yandex-team.ru header.a=rsa-sha256 header.s=default header.b=Bk6QffZx
-Received: from mail-nwsmtp-smtp-corp-main-68 (mail-nwsmtp-smtp-corp-main-68.yp-c.yandex.net)
-	by forwardcorp1d.mail.yandex.net (postfix) with ESMTPS id 74FBF8065C;
-	Mon, 14 Dec 2026 16:35:34 +0300 (MSK)
-Received: from i115078296
-	by mail-nwsmtp-smtp-corp-main-68 with ESMTPSA id UZXNvC1aG0U0-4VrR5Vzq;
-	Mon, 14 Dec 2026 16:35:33 +0300
-X-Yandex-Fwd: 1
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=yandex-team.ru;
-	s=default; t=1797255333;
-	bh=ENOLZRkvHNsitEHzp42GFKAi1+Ji2GFNHpbR0VUUsmY=;
-	h=Message-ID:Date:Subject:In-reply-to:Cc:References:To:From;
-	b=Bk6QffZxMF4rMKh+oLoVzMxflltNLo576Fd1Dd0fFn7z32uLREOWurBMs0S1RxVPP
-	 KvE/kPVWWdHl/+fzow9dHA2DKc0nZuthLadzCniXaiiyPzyzSE5SRCDTPC4mNBRCtm
-	 w37FvUCVCHwgSpU4sCjUCakaJsfbyOm31lVdgYqs=
-Authentication-Results: mail-nwsmtp-smtp-corp-main-68; dkim=pass header.i=@yandex-team.ru
-References: <20261210-efi-earlycon-v3-0-126a3425417c@yandex-team.ru>
- <20261210-efi-earlycon-v3-3-126a3425417c@yandex-team.ru>
- <xlv1tskgnkuf.fsf@fmartine-thinkpadx1carbongen12.rmtes.csb>
-User-agent: mu4e 1.10.9; emacs 31.1
-From: Mikhail Rudenko <xyzzy@yandex-team.ru>
-To: Javier Martinez Canillas <javierm@redhat.com>
-Cc: Ard Biesheuvel <ardb@kernel.org>, Ilias Apalodimas
- <ilias.apalodimas@linaro.org>, Thomas  Zimmermann <tzimmermann@suse.de>,
- Maarten Lankhorst <maarten.lankhorst@linux.intel.com>, Maxime Ripard
- <mripard@kernel.org>, David Airlie <airlied@gmail.com>, Simona Vetter
- <simona@ffwll.ch>, Peter  Jones <pjones@redhat.com>, Helge Deller
- <deller@gmx.de>, Hans de Goede <hansg@kernel.org>, Jonathan Corbet
- <corbet@lwn.net>, Shuah Khan <skhan@linuxfoundation.org>, Randy Dunlap
- <rdunlap@infradead.org>, linux-efi@vger.kernel.org,
- linux-kernel@vger.kernel.org, dri-devel@lists.freedesktop.org,
- linux-fbdev@vger.kernel.org, linux-doc@vger.kernel.org
-Subject: Re: [PATCH v3 3/3] video: aperture: hand off EFI earlycon on
- aperture ackquisition
-Date: Mon, 14 Dec 2026 15:00:52 +0300
-In-reply-to: <xlv1tskgnkuf.fsf@fmartine-thinkpadx1carbongen12.rmtes.csb>
-Message-ID: <86ld5s7zod.fsf@yandex-team.ru>
+	dkim=pass (1024-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=EIRdQ1Es
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=redhat.com;
+	s=mimecast20190719; t=1797255409;
+	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
+	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
+	 in-reply-to:in-reply-to:references:references;
+	bh=ErI3wDePyE4x2cXH6qaDaLGKdKNlGnGtIFZdpNhRcgk=;
+	b=EIRdQ1EsAoOhH+ftvm7SQRxNGUSpD3+JoMGpx7nDCYwKjmjiUt10dMJSnzV+XBECBvZ0+X
+	iv8C850HpsVy6eVTYDXcxMhbt4VavbL7M8wLeHYgWlPMxbSVW0/rdeWd67ia02diaKpbUE
+	Y8sjfITrXZ11vnsNwfvWTIiqCqCskjU=
+Received: from mx-prod-mc-08.mail-002.prod.us-west-2.aws.redhat.com
+ (ec2-35-165-154-97.us-west-2.compute.amazonaws.com [35.165.154.97]) by
+ relay.mimecast.com with ESMTP with STARTTLS (version=TLSv1.3,
+ cipher=TLS_AES_256_GCM_SHA384) id us-mta-612-_am3OJtXNRWrJGOX9_iaeA-1; Mon,
+ 14 Dec 2026 13:36:44 +0000
+X-MC-Unique: _am3OJtXNRWrJGOX9_iaeA-1
+X-Mimecast-MFC-AGG-ID: _am3OJtXNRWrJGOX9_iaeA_1797255403
+Received: from mx-prod-int-06.mail-002.prod.us-west-2.aws.redhat.com (mx-prod-int-06.mail-002.prod.us-west-2.aws.redhat.com [10.30.177.93])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
+	(No client certificate requested)
+	by mx-prod-mc-08.mail-002.prod.us-west-2.aws.redhat.com (Postfix) with ESMTPS id D86FE18003FD;
+	Mon, 14 Dec 2026 13:36:42 +0000 (UTC)
+Received: from onestero-thinkpadp1gen7.tpbc.csb (headnet03.pony-001.prod.rdu2.dc.redhat.com [10.4.224.30])
+	by mx-prod-int-06.mail-002.prod.us-west-2.aws.redhat.com (Postfix) with SMTP id EB2C8180034F;
+	Mon, 14 Dec 2026 13:36:39 +0000 (UTC)
+Received: by onestero-thinkpadp1gen7.tpbc.csb (nbSMTP-1.00) for uid 13628
+	oleg@redhat.com; Mon, 14 Dec 2026 14:36:42 +0100 (CET)
+Date: Mon, 14 Dec 2026 14:36:38 +0100
+From: Oleg Nesterov <oleg@redhat.com>
+To: Tejun Heo <tj@kernel.org>
+Cc: Johannes Weiner <hannes@cmpxchg.org>,
+	Michal =?iso-8859-1?Q?Koutn=FD?= <mkoutny@suse.com>,
+	cgroups@vger.kernel.org, linux-kernel@vger.kernel.org,
+	linux-mm@kvack.org, bpf@vger.kernel.org,
+	linux-fsdevel@vger.kernel.org,
+	Zhan Xusheng <zhanxusheng@xiaomi.com>
+Subject: Re: [PATCH 02/13] cgroup: Use signal_struct to track which css_set a
+ process belongs to
+Message-ID: <ax_w5jaYeSvV_I2S@redhat.com>
+References: <20261212013028.2105011-1-tj@kernel.org>
+ <20261212013028.2105011-3-tj@kernel.org>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -78,90 +84,43 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261212013028.2105011-3-tj@kernel.org>
+X-Scanned-By: MIMEDefang 3.4.1 on 10.30.177.93
 
+On 12/11, Tejun Heo wrote:
+>
+> +static inline void cgroup_signal_fork(struct signal_struct *sig)
+> +{
+> +	RCU_INIT_POINTER(sig->css_set, &init_css_set);
+> +	INIT_LIST_HEAD(&sig->cset_node);
+> +}
 
-On 2026-12-14 at 12:49 +01, Javier Martinez Canillas <javierm@redhat.com> wrote:
+...
 
-> Mikhail Rudenko <xyzzy@yandex-team.ru> writes:
+> @@ -6756,6 +6792,7 @@ int __init cgroup_init_early(void)
+>  	cgrp_dfl_root.cgrp.self.flags |= CSS_NO_REF;
 >
->> With keep_bootcon, EFI earlycon can keep writing to the firmware
->> framebuffer while a graphics driver takes over. Add a handoff option
->> that unregisters it after framebuffer/drm device successfully acquires
->> its aperture or when a conflicting-device removal helper is
->> called. The option opt-in, default behavior is preserved.
->>
->
-> I think you meant "The option is opt-in" here?
->
->> When handoff option is effective, unregister the EFI earlycon when a
->> graphics device driver ackquires aperture (unless it was unregistered
->
-> Is acquires. You have typos here and in the subject line.
->
+>  	RCU_INIT_POINTER(init_task.cgroups, &init_css_set);
+> +	cgroup_signal_fork(init_task.signal);
 
-Oh, typos! So embarassing.. Will address this in v4.
+...
 
->> earlier).
->>
->> Signed-off-by: Mikhail Rudenko <xyzzy@yandex-team.ru>
->> ---
->
-> I think all this makes sense.
->
-> [...]
->
->> @@ -240,7 +241,13 @@ int devm_aperture_acquire_for_platform_device(struct platform_device *pdev,
->>  					      resource_size_t base,
->>  					      resource_size_t size)
->>  {
->> -	return devm_aperture_acquire(&pdev->dev, base, size, aperture_detach_platform_device);
->> +	int ret;
->> +
->> +	ret = devm_aperture_acquire(&pdev->dev, base, size, aperture_detach_platform_device);
->> +	if (!ret)
->> +		efi_earlycon_unregister();
->> +
->
-> The only thing I don't like that much is to have calls to EFI earlycon
-> specific helpers here. I know that efifb is the only framebuffer-based
-> earlycon but what if in the future a DT based or something is added ?
->
-> Maybe instead the aperture helpers could track an earlycon console and
-> provide a aperture_set_earlycon() or similar helper to allow earlycon
-> drivers to set a console that needs to be unregistered ?
->
-> Then efi_earlycon_setup() can do something like:
->
->         if (fb_handoff)
->                 aperture_set_earlycon(device->con);
->
->
-> and then the aperture helpers just call to aperture_retire_earlycon()
-> that will have the logic to unregister the earlycon set:
->
-> static void aperture_retire_earlycon(void)
-> {
->        if (aperture_earlycon && console_is_registered(aperture_earlycon))
->                unregister_console(aperture_earlycon);
-> }
->
-> Or maybe I'm making this more complicated that it should be and we could
-> refactor if we ever have another framebuffer earlycon besides efifb...
+> @@ -1791,6 +1792,7 @@ static int copy_signal(u64 clone_flags, struct task_struct *tsk)
+>  #ifdef CONFIG_CGROUPS
+>  	init_rwsem(&sig->cgroup_threadgroup_rwsem);
+>  #endif
+> +	cgroup_signal_fork(sig);
 
-I'd postpone the refactoring until we have the second framebuffer-based
-early console.
+it seems that cgroup_signal_fork() can absorb init_rwsem() above,
+and we can remove
 
-Aperture helpers already know about special cases like sysfb and vgacon,
-so teaching them about EFI earlycon does not seem like a significant
-architectural fiasco to me...
+	#ifdef CONFIG_CGROUPS
+		.cgroup_threadgroup_rwsem       = __RWSEM_INITIALIZER(init_signals.cgroup_threadgroup_rwsem),
+	#endif
 
-> Anyway, I agree is a good idea regardless of how is made.
->
-> Acked-by: Javier Martinez Canillas <javierm@redhat.com>
+from "struct signal_struct init_signals".
 
-Overall, thanks for reviewing this and the other patches!
+Oleg.
 
---
-Best regards,
-Mikhail Rudenko
