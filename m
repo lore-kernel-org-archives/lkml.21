@@ -1,70 +1,121 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=203.29.241.158
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=205.220.180.131
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797228661;
-	b=Nm11VjHu0qLc9wfVOP6qgNsVRkAPvyawIttnijvCwdh7pIie4T3QMX+S6s0urKvuFM5P
-	 I6qFDxByd84ND9lB8S1Qp0iUY3X37Bg9ialoNtWf7JWbTyIggleVicqOJGSLJLo8l5cLS
-	 9C736FvEwtzBp3doE7gtmkMQk6QQY2dwn4JwGHInBEjy3oealAT2EPcw1I6jARcF4uD7A
-	 vTwSBxIo84v7uwdyltN6pxPguRcrOMRGugVO8dwMtoVV3PWssEgoQWugqGjJw1mJFXB+c
-	 ySnh1jQiNL7oHkYH21k0VALsWwGTdPnl7xMgOgbV6MrnSndFcDD1AILiCJogk+KnP/g==
+	t=1797228898;
+	b=KsRBzsXAJKWRo3YMYjX6LcWwUGlnZJacbIN+e2KgHBbf368qEaDr7n0KKE/YELCIvDmj
+	 7coMsuHHf0m/kIuYXLaKedcpa0vxShpQPoxm5o4TQqEtHU580QNpetK+dIsvEI9ssOdUi
+	 b2Fxc9KG4Wg6yEB1R68mXtU4X+xOLZKjDzY4XwIQFVcvI65nPro88w7z3EEL1ArRkAdfk
+	 vgHH8NVFoJEDdmYrn47gAs5ckSnvU6TO3B4rihTNrg2NZ8IY85/A5gHWib/UdvzLyF6x7
+	 s4kGEQgSYP59IW2biI/tnRMIhPGkYTWyVuyrhFX27rNtNH3QT3MZm3pPF6WuLrsP6ig==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797228661;
-	h=DMARC-Filter:DKIM-Signature:Received:Message-ID:Subject:From:To:Cc:
-	 Date:In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
-	 User-Agent:MIME-Version;
-	bh=ienE5ZWUhr1y5DkwLCm6GrlkiafzG74v/QnbZA5sr3M=;
-	b=JKxn3VhhC83f+1MI1G1ltiiWJzo5emKmqIvRljahc7kiZEXgEdk/49C3AQL/bVjMRiX9
-	 tSkl3jcwL2wg6+5vNYQhIE/wn3WxUgQFgWXvhlX35o4dK8s82+8miSi+7qy5M3Zxwp3OR
-	 Vwp4CFJJ9RyJSU5Z9933s5wAaAtfESWRCAY43JI+DTToN7bT7Hmg6dDTlPuCSBDUV4qoi
-	 9fHnkt1MTG0UFrkrfcecCjmgpi45I/jmSzeYb/VnRHP33NdRMxFnL27nThbUgAb5UjryN
-	 xVSHHb08jyoc5RtMfQOWFnc7JDmAa0jEcKBNLQFNi6Dva7ORxJcP37oBXcjSB4ypoTQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797228898;
+	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:
+	 DKIM-Signature:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:X-Received:Received:Date:From:
+	 To:Cc:Subject:Message-ID:References:MIME-Version:Content-Type:
+	 Content-Disposition:In-Reply-To:X-Proofpoint-Spam-Details-Enc:
+	 X-Authority-Analysis:X-Proofpoint-GUID:X-Proofpoint-Spam-Info:
+	 X-Proofpoint-ORIG-GUID:X-Proofpoint-Virus-Version:
+	 X-Proofpoint-Spam-Details;
+	bh=XDiRCYxdaQZ/Zg7uc1tN2rWUTk3h9ppMqmWZ4T7ZM8E=;
+	b=kaJyefvO9ndHmbiGYh3i3bTa8vL24vm0WrfkqWq9YMsVKmabBK/y9ERRndgAoYi87yP5
+	 kgXhB2on6/gv+S7wW+guNPL1j5D4xUqeDysyNcTyDxWUE8HK55yvsnCkz3Nna2Q1cgoa+
+	 rMW7OS+dIKZfe9ZBOcXSdYZgb/bxTonI92Qr357XRNWo0iW2GaDEPadgRzxKdVYYJE6jf
+	 RAHrDNpO/1Am6WDM6M1OleA7M4MYaHg/iHO8rDo5zGf8cTqz3dTgPw28HYpcPjgrpwLBj
+	 W+ndaeRMEMb//r73h+LrtGukMFNRBIH3GMZlR1RaGqk/jg04K25RprOP/DkNbfbVXCg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=codeconstruct.com.au;
-	spf=pass smtp.mailfrom=codeconstruct.com.au;
-	dkim=pass header.d=codeconstruct.com.au header.i=@codeconstruct.com.au header.a=rsa-sha256 header.s=2022a header.b=eIi7488W;
-	arc=none smtp.remote-ip=203.29.241.158
-Received: from codeconstruct.com.au (pi.codeconstruct.com.au [203.29.241.158])
+	dmarc=pass header.from=oss.qualcomm.com;
+	spf=pass smtp.mailfrom=oss.qualcomm.com;
+	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=J8f68ViT;
+	dkim=pass header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=Y3rYHEJd;
+	arc=none smtp.remote-ip=205.220.180.131
+Received: from mx0b-0031df01.pphosted.com (mx0b-0031df01.pphosted.com [205.220.180.131])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AF839606A31D;
-	Mon, 14 Dec 2026 06:11:00 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org AF839606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=codeconstruct.com.au
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=codeconstruct.com.au
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8B882606A32C
+	for <linux-kernel@vger.kernel.org>; Mon, 14 Dec 2026 06:14:57 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8B882606A32C
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.qualcomm.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oss.qualcomm.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=codeconstruct.com.au header.i=@codeconstruct.com.au header.a=rsa-sha256 header.s=2022a header.b=eIi7488W
+	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=J8f68ViT;
+	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=Y3rYHEJd
+Received: from pps.filterd (m0279873.ppops.net [127.0.0.1])
+	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BE3fBBQ2326514
+	for <linux-kernel@vger.kernel.org>; Mon, 14 Dec 2026 06:14:56 GMT
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
+	cc:content-type:date:from:in-reply-to:message-id:mime-version
+	:references:subject:to; s=qcppdkim1; bh=XDiRCYxdaQZ/Zg7uc1tN2rWU
+	Tk3h9ppMqmWZ4T7ZM8E=; b=J8f68ViTJWl/LroxBdiGaTPIvH9R4OURc1FGQL9U
+	Z8HdzHb0S/fDs3YwB7Zf8b8jW6zA8tEoqXaQocTZr/aj+vb/jbVnbjboyo3ZpV/2
+	tOEjbNWYfLi8s8R+s8tZD3D1jgc80MlOjnl8Q1bsS7+CHt8sM12jIj59GdtxnYnJ
+	XxBz3ojUK74cRLZY6iPT4s+KDR5CHS/XmIIjntfoz5krerllBgQkfAfvzeCm9OBs
+	iHiFhb/xz5LlrORQQAKrbhMAlqqnAG2zlge6RAxBg5d3BuSdm4PVbR9UnVGFSIKM
+	nNOEu/Qp+a7MpY2OcUJStnFL2RBHw3q/6H/4OCBUtbE/ug==
+Received: from mail-dy1-f200.google.com (mail-dy1-f200.google.com [74.125.82.200])
+	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jgyfrmmda-1
+	(version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
+	for <linux-kernel@vger.kernel.org>; Mon, 14 Dec 2026 06:14:56 +0000 (GMT)
+Received: by mail-dy1-f200.google.com with SMTP id 5a478bee46e88-3425098ae4bso3964563eec.0
+        for <linux-kernel@vger.kernel.org>; Sun, 13 Dec 2026 22:14:56 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=codeconstruct.com.au; s=2022a; t=1797228657;
-	bh=ienE5ZWUhr1y5DkwLCm6GrlkiafzG74v/QnbZA5sr3M=;
-	h=Subject:From:To:Cc:Date:In-Reply-To:References;
-	b=eIi7488WaFw6/g8Er/dsxCqrDVAgzGjim+uezcri6XFkCjlPtLqqVnJ1debYnPr2w
-	 npghXzxmEdIA6kynsLLuWdMkl3SC4v8MjBVNZvwPKrChw9oqjN5qwY/jqh89Sx+HGb
-	 3Fn2XMm0cJrVzc0gAZo4oDVZSx0pGgdA1hAaheo9LMxt+Nrm7SsyvrQIVdlXMebnx6
-	 H9IJNrFmKz0kIES2SwdKe5Z+ywpX94eQCYKdY7RTuC8pntXYgr3v68rLuUydAgrcez
-	 sEQ/iKNvJktMM3MwLcv4qacYuu0TP/yJvTOWDaGh0Sq74pLO4gnLPYUpMxWa77NVc/
-	 ptRhTwdi1CsGA==
-Received: from [192.168.12.105] (unknown [159.196.139.42])
-	by mail.codeconstruct.com.au (Postfix) with ESMTPSA id 00BF161A53;
-	Mon, 14 Dec 2026 14:10:56 +0800 (AWST)
-Message-ID: <b71721a6f2df05c4e99b7812dff091c58426d9a1.camel@codeconstruct.com.au>
-Subject: Re: [PATCH net-next v2 3/3] net: mctp: i3c: don't free mi while the
- TX thread is still unlocking it
-From: Matt Johnston <matt@codeconstruct.com.au>
-To: felixmarti@microsoft.com, Jeremy Kerr <jk@codeconstruct.com.au>, Andrew
- Lunn <andrew+netdev@lunn.ch>, "David S. Miller" <davem@davemloft.net>, Eric
- Dumazet	 <edumazet@kernel.org>, Jakub Kicinski <kuba@kernel.org>, Paolo
- Abeni	 <pabeni@redhat.com>
-Cc: Simon Horman <horms@kernel.org>, Sam Agazaryan
- <samagazaryan@google.com>,  Frank Li <Frank.Li@nxp.com>, Alexandre Belloni
- <alexandre.belloni@bootlin.com>, 	linux-i3c@lists.infradead.org,
- netdev@vger.kernel.org, 	linux-kernel@vger.kernel.org
-Date: Mon, 14 Dec 2026 14:10:56 +0800
-In-Reply-To: <20261213-net-mctp-i3c-v2-3-f9e8ad8b04b0@microsoft.com>
-References: <20261213-net-mctp-i3c-v2-0-f9e8ad8b04b0@microsoft.com>
-	 <20261213-net-mctp-i3c-v2-3-f9e8ad8b04b0@microsoft.com>
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
-User-Agent: Evolution 3.56.2-9 
+        d=oss.qualcomm.com; s=google; t=1797228895; x=1797833695; darn=vger.kernel.org;
+        h=in-reply-to:content-disposition:content-type:mime-version
+         :references:message-id:subject:cc:to:from:date:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=XDiRCYxdaQZ/Zg7uc1tN2rWUTk3h9ppMqmWZ4T7ZM8E=;
+        b=Y3rYHEJdC4TmDqfsP2tYJiAr5YNQQff2KPlUdChaDqwTYHyQAOZGmSKWO4B6XW1/Ka
+         OY8SNJWcV++kAdDWxcd6JlotIj4xbUCahWw0/jp7XzL1zTJXglD39Ujgbh2m6i7zUZNa
+         Fb2S4gEC/OEAA0UB6EOwMnxTbu/Xgsaje7ZhBfJHmUqCpR/SqtqB/Sj2kFG/MGruLC15
+         VJJoH8lCR5r7Zibhej3XnLwZ30xjToYHgPghq532QWVWV+pvymImyUwsLthMbZdnfbhk
+         1tHTEy1RFflrmV5XY1O2yCVS4SVtCdGijMMpI/EsJWosZy8Iy3Av/td2xJe9jUkp52Qj
+         8JVg==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797228895; x=1797833695;
+        h=in-reply-to:content-disposition:content-type:mime-version
+         :references:message-id:subject:cc:to:from:date:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=XDiRCYxdaQZ/Zg7uc1tN2rWUTk3h9ppMqmWZ4T7ZM8E=;
+        b=fdPlcLUKW/QDsZSANNpND2PHZfif4sR1yYh2MWdW8I+f1jpVqBVHI2uebY347KpfBk
+         kPvPfcQZq1MeIUqK9uXY/BTNzL0vsYvDDyTI8/Gcy0+55/3M1WnLNl/Bg8VKyWYerVOP
+         EuWJ22qn0lAkAgvadbrTNo8F8U/ktCvBKRE/adltbGLDA8JlDhLNA2sC6CB7Ai5Hv/Pu
+         3xE/KtN5nwpUqOELbBgtxjVl3PvjFp8W2V/u3Hu2Vjnjh9P1hgsgbu8Bfx2Bqxk64amw
+         Rn1zynYvH8ItYXl+0sSDH/swLyysh9QH6PRGRXpfGnPY+n8pqFS9Xm8Ojg55HmPrAEOx
+         PWkQ==
+X-Forwarded-Encrypted: i=1; AL+hErFhtIj/v8U2tDEeHL8fSLqAfrggCDtzh99i+weT734w5/oNhaJcGAe+oMQCrglYuH04vuTK/tj+VSEubCw=@vger.kernel.org
+X-Gm-Message-State: AB4q+uE5ho2Ldmq7eSvPAdHKxYuERE1FN9n0WTuAIMmhLoKB+R+lVyTl
+	ymUANRL20mZGGl0N9ONF97tCN+dkFbcez9mYKkGz+z8PnD49zl1aViVwj5UQnxiZubS/u0z2OzT
+	PvfdiU21JWuWg7tbUSY1jrV0S4/bHqsw/sEqWtUxXKuJfeNI1z6RBs0IjsnlOGI/E/dA=
+X-Gm-Gg: AZFdTZfeRIjYIoqUxCNsnzpsN4zgmOMD1WovrJMq04pMsgIb7tay2iYWL0eq39Kr47p
+	d77eG+AkB7oSsSiw1z1ykr6JImPveMahU+ANG2rW34l0bYZq52NWjp4jWrTnAS0CMjZ9PHToc45
+	g57v7XRlCNUnJ0Rb/xbXQyFlTVS9qhaajlhvltxIMSUxqpMzmiTyqISfsQnIbVEeCirXJOZc5It
+	A2E+Kv6p89gi27MW8O8St8Vd9KikIUaqUzz36SCRvmhN6DwKc3trXzvKQX9FlcrVbFy+OdtjmxP
+	Cy5vZGN/v+Snc59RNeAKjLvgshjBICUy4po+X4UCLfBq451w2C3SG8C29T9VNcPYJwE7o2LtFx5
+	0E+26cRDv202PTtF2DAqQnuxvaBC7B92FtCzoXVVnLRljP+hzANt9M04ZyJ1wzv7YKCqi5AsD/P
+	9LTvPIjn9xEY/V1PVG6Z28FYRTelU=
+X-Received: by 2002:a05:7300:e789:b0:386:6c8e:b4f7 with SMTP id 5a478bee46e88-389f4c872a0mr10102671eec.12.1797228895108;
+        Sun, 13 Dec 2026 22:14:55 -0800 (PST)
+X-Received: by 2002:a05:7300:e789:b0:386:6c8e:b4f7 with SMTP id 5a478bee46e88-389f4c872a0mr10102635eec.12.1797228894446;
+        Sun, 13 Dec 2026 22:14:54 -0800 (PST)
+Received: from QCOM-aGQu4IUr3Y (i-global052.qualcomm.com. [199.106.103.52])
+        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-389f7729041sm28339139eec.27.2026.12.13.22.14.50
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Sun, 13 Dec 2026 22:14:53 -0800 (PST)
+Date: Mon, 14 Dec 2026 14:14:48 +0800
+From: Shawn Guo <shengchao.guo@oss.qualcomm.com>
+To: Ajay Kumar Nandam <ajay.nandam@oss.qualcomm.com>
+Cc: Srinivas Kandagatla <srini@kernel.org>, Mark Brown <broonie@kernel.org>,
+        Liam Girdwood <lgirdwood@gmail.com>, Jaroslav Kysela <perex@perex.cz>,
+        Takashi Iwai <tiwai@suse.com>,
+        Mohit Sharma <mohit.sharma@oss.qualcomm.com>,
+        Prasad Kumpatla <prasad.kumpatla@oss.qualcomm.com>,
+        linux-sound@vger.kernel.org, linux-arm-msm@vger.kernel.org,
+        linux-kernel@vger.kernel.org
+Subject: Re: [PATCH v2 0/3] ASoC: qcom: qdsp6: Fix audio after an ADSP restart
+Message-ID: <ax-JWLN5Dc_jIU6l@QCOM-aGQu4IUr3Y>
+References: <20261130075333.43354-1-shengchao.guo@oss.qualcomm.com>
+ <e6afc75e-c599-412f-890c-649049abcf32@oss.qualcomm.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -74,138 +125,214 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <e6afc75e-c599-412f-890c-649049abcf32@oss.qualcomm.com>
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjE0MDAyNCBTYWx0ZWRfX6/u17JeeFbVb
+ ITrrMT7oldA/1GorSgSER4ousDlL/1+RnO6IEWKCBt2AvqCcqqGspIu4A5gXmfLdRnneC9kR6A3
+ GB/X7cDDqVYpmRG3+DQL4VDGSRX7c8y/V81DQeoJPjIH7Qhwd8W+0BG2n2ekUzqL2pthlok9Ee/
+ 2fuNNT/AoZNRIiLmIph0199wykmuzaXkHLgH6k15sHzt7HBZiVbQ3jEH1CcZ1poSP3rHEBJUuGZ
+ QZA7PlDw9qNeJ6QphQA4oDDMloFDDH68xpUuJZ7Y9y0AzzhSH2EYe1CBISp699uhkgT4tbDmqgC
+ RMFF0i7WBZ6FAjzNZSpKFlZuikxAoKOmT7G/GuiXXqgNBukUcQ2fRe+Wco4LHLFwE88qcu/FXN4
+ PLdzlufgVNjUZrco7MxgrzrS0KDY40AG5pRPVieyAOmYgJUjnSmbn1PbiesbqCucL3oNMORH1Nh
+ jDNQvWekobJ2gqi99/g==
+X-Authority-Analysis: v=2.4 cv=AMzCycPh c=1 sm=1 tr=0 ts=6b1f8960 cx=c_pps
+ a=PfFC4Oe2JQzmKTvty2cRDw==:117 a=b9+bayejhc3NMeqCNyeLQQ==:17
+ a=kj9zAlcOel0A:10 a=pUM-KoujPXoA:10 a=s4-Qcg_JpJYA:10
+ a=VkNPw1HP01LnGYTKEx00:22 a=u7WPNUs3qKkmUXheDGA7:22 a=rJkE3RaqiGZ5pbrm-msn:22
+ a=EUspDBNiAAAA:8 a=MZsbh01-Yzh68rFe9m4A:9 a=CjuIK1q_8ugA:10
+ a=6Ab_bkdmUrQuMsNx7PHu:22
+X-Proofpoint-GUID: Ql1cZUuAfpuGXcjsU6ETqB0kk-G8_I7K
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjE0MDAyNCBTYWx0ZWRfX6wp7lQPYcXZb
+ SomtxL5PIWMYDDPEMCZXiDWqRIQDyJotgBnO7gKtf7jDacvYH+Vzt9zKv1CgiJBO8tDLy24AGRr
+ J/PSUV/XfBo50RH9qI3i4Zq7KGXrZFw=
+X-Proofpoint-ORIG-GUID: Ql1cZUuAfpuGXcjsU6ETqB0kk-G8_I7K
+X-Proofpoint-Virus-Version: vendor=baseguard
+ engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
+ definitions=2026-12-14_01,2026-12-12_02,2025-10-01_01
+X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
+ adultscore=0 suspectscore=0 priorityscore=1501 impostorscore=0 bulkscore=0
+ lowpriorityscore=0 spamscore=0 clxscore=1015 phishscore=0 malwarescore=0
+ classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
+ reason=mlx scancount=1 engine=8.22.0-2612040000 definitions=main-2612140024
 
-On Sun, 2026-12-13 at 13:21 +0100, Felix Marti via B4 Relay wrote:
-> From: Felix Marti <felixmarti@microsoft.com>
->=20
-> mctp_i3c_remove_device() waits for the TX thread by taking and
-> releasing mi->lock, and then frees mi. That is not enough. In the
-> contended, non-handoff case, the unlocking TX thread clears the owner
-> and then still uses the mutex: it takes lock->wait_lock to wake the
-> waiter. Disabling preemption on the unlocking CPU does not stop a
-> remover on another CPU from acquiring the mutex and freeing mi in that
-> window. Documentation/locking/mutex-design.rst says that callers of
-> mutex_unlock() must keep the mutex alive until mutex_unlock() has
-> returned.
->=20
-> Bus removal is not affected, since mctp_i3c_bus_free() stops the TX
-> thread before it removes the devices. Driver unbind is affected:
-> mctp_i3c_remove() runs while the TX thread is still active, both for
-> an unbind of one device and for module unload, which unregisters the
-> driver before it removes the buses.
->=20
-> Give mctp_i3c_device a reference count. The bus device list owns one
-> reference. mctp_i3c_lookup() takes another under busdevs_lock, and
-> mctp_i3c_xmit() drops it after mutex_unlock() has returned.
-> mctp_i3c_remove_device() keeps the lock handshake that waits for an
-> in-flight transfer, but drops the list reference instead of freeing mi
-> directly.
->=20
-> Sashiko pointed this out on v1 of this series. The fix was drafted with
-> GitHub Copilot and reviewed by me. I tested it in QEMU (ast2600-evb, not
-> physical hardware) with an out-of-tree module that starts an endpoint
-> unbind after a TX transfer has reached a mock I3C controller. Across
-> five boots, 100 unbinds and 25 bus removals completed with KASAN and
-> lockdep enabled and no errors reported. The test did not determine
-> which thread dropped the last reference, and the original
-> use-after-free was not reproduced.
->=20
-> Fixes: c8755b29b58e ("mctp i3c: MCTP I3C driver")
-> Signed-off-by: Felix Marti <felixmarti@microsoft.com>
+On Tue, Dec 01, 2026 at 04:25:41PM +0530, Ajay Kumar Nandam wrote:
 
-Thanks, I guess that's the simplest fix.
+[...]
 
-Reviewed-by: Matt Johnston <matt@codeconstruct.com.au>
+> Hi Shawn
 
-Cheers,
-Matt
+Hi Ajay,
 
+Sorry for the late reply!
+
+> I have been working independently on the same clock-controller lifetime
+> issue after an ADSP restart, and I took a slightly different approach.
+> 
+> In my case, the clock-controller device is still destroyed and recreated.
+> During the new provider's probe(), before the provider is marked bound, I
+> re-add the consumer links using device_link_add(...,
+> DL_FLAG_AUTOPROBE_CONSUMER). The links are therefore dormant when probe()
+> returns, and device_links_driver_bound() subsequently picks up the consumers
+> for reprobe. I have validated this across repeated ADSP restart cycles on
+> Kodiak & Glymur setups.
+> 
+> I saw your comment that you tried re-adding the device link but the consumer
+> was not automatically reprobed. Do you remember where in the provider
+> lifecycle you added the link? I'm wondering whether the difference is that
+> mine is added from inside the provider's probe() before it returns.
+> 
+> below is my patch so you can compare the two approaches.
+
+Thanks for sharing the patch.
+
+I didn't re-add the link from the provider.  What I tested was the
+initial fw_devlink link pointing at the clock controller instead of the
+remoteproc device.  With that, the consumers get unbound when the DSP
+stops, but nothing re-creates the link for the new controller device, so
+they are never probed again.  Your patch fills exactly that gap.
+
+However, it only works for consumers that are already unbound when the
+link gets added.  With the stock fw_devlink link to the remoteproc
+device, the consumers stay bound across the DSP stop.  When your link is
+added from the new provider's probe, device_link_init_status() puts it
+in DORMANT (supplier probing, consumer bound), device_links_driver_bound()
+moves it to AVAILABLE, and driver_deferred_probe_add() is a no-op for an
+already bound consumer.  The consumer keeps the clk handles it got from
+the old provider, which are on clk_nodrv_ops by then.  On the next stop,
+device_links_unbind_consumers() only unbinds consumers of ACTIVE links,
+so it isn't unbound then either.
+
+I tested your patch on Nord.  The sound card comes back after an ADSP
+restart, but playback still fails:
+
+  pcm1681 0-004c: Failed to enable sck: -6
+  pcm1681 0-004c: ASoC error (-6): at snd_soc_pcm_component_pm_runtime_get() on pcm1681.0-004c
+
+After the restart, pcm1681's only link on the DSP side is the boot-time
+one to the remoteproc device, and the codec is still bound to its driver:
+
+  # ls /sys/class/devlink | grep 0-004c
+  i2c:0-004c--platform:sound
+  platform:4c00000.remoteproc--i2c:0-004c
+  platform:f100000.pinctrl--i2c:0-004c
+  platform:regulator-3p3-dac--i2c:0-004c
+  platform:regulator-5p0-dac--i2c:0-004c
+  regulator:regulator.32--i2c:0-004c
+  regulator:regulator.33--i2c:0-004c
+  # readlink /sys/bus/i2c/devices/0-004c/driver
+  ../../../../../../../bus/i2c/drivers/pcm1681
+
+On your Kodiak/Glymur setups, are the consumers actually unbound when
+the ADSP stops, and if so, what unbinds them?  I'd like to understand why
+it works there.
+
+> Signed-off-by: Ajay Kumar Nandam <ajay.nandam@oss.qualcomm.com>
 > ---
->  drivers/net/mctp/mctp-i3c.c | 21 ++++++++++++++++++---
->  1 file changed, 18 insertions(+), 3 deletions(-)
->=20
-> diff --git a/drivers/net/mctp/mctp-i3c.c b/drivers/net/mctp/mctp-i3c.c
-> index f2ba4217c877..ee05117d51f2 100644
-> --- a/drivers/net/mctp/mctp-i3c.c
-> +++ b/drivers/net/mctp/mctp-i3c.c
-> @@ -10,6 +10,7 @@
-> =20
->  #include <linux/module.h>
->  #include <linux/netdevice.h>
-> +#include <linux/refcount.h>
->  #include <linux/i3c/device.h>
->  #include <linux/i3c/master.h>
->  #include <linux/if_arp.h>
-> @@ -76,6 +77,8 @@ struct mctp_i3c_device {
-> =20
->  	/* Held while tx_thread is using this device */
->  	struct mutex lock;
-> +	/* One ref for the list, one held by TX until mutex_unlock() returns */
-> +	refcount_t refs;
-> =20
->  	/* Whether BCR indicates MDB is present in IBI */
->  	bool have_mdb;
-> @@ -266,6 +269,7 @@ __must_hold(&busdevs_lock)
->  	mi->mbus =3D mbus;
->  	mi->i3c =3D i3c;
->  	mutex_init(&mi->lock);
-> +	refcount_set(&mi->refs, 1);
->  	list_add(&mi->list, &mbus->devs);
-> =20
->  	i3cdev_set_drvdata(i3c, mi);
-> @@ -308,6 +312,12 @@ static int mctp_i3c_probe(struct i3c_device *i3c)
->  	return rc;
+>  sound/soc/qcom/qdsp6/q6dsp-lpass-clocks.c | 53 ++++++++++++++++++++++
+>  1 file changed, 53 insertions(+)
+> 
+> diff --git a/sound/soc/qcom/qdsp6/q6dsp-lpass-clocks.c
+> b/sound/soc/qcom/qdsp6/q6dsp-lpass-clocks.c
+> index 94d96130245e..3cafdfee4e7e 100644
+> --- a/sound/soc/qcom/qdsp6/q6dsp-lpass-clocks.c
+> +++ b/sound/soc/qcom/qdsp6/q6dsp-lpass-clocks.c
+> @@ -8,6 +8,7 @@
+>  #include <linux/device.h>
+>  #include <linux/platform_device.h>
+>  #include <linux/of.h>
+> +#include <linux/of_platform.h>
+>  #include <linux/slab.h>
+>  #include <dt-bindings/sound/qcom,q6dsp-lpass-ports.h>
+>  #include "q6dsp-lpass-clocks.h"
+> @@ -126,6 +127,55 @@ static struct clk_hw *q6dsp_of_clk_hw_get(struct
+> of_phandle_args *clkspec,
+>  	return ERR_PTR(-ENOENT);
 >  }
-> =20
-> +static void mctp_i3c_device_put(struct mctp_i3c_device *mi)
+> 
+> +/*
+> + * Recreate provider-owned clock links after an audio DSP restart.
+> fw_devlink
+> + * creates these links only for the provider instance seen during boot.
+> + */
+> +static void q6dsp_link_consumers(struct platform_device *pdev)
 > +{
-> +	if (refcount_dec_and_test(&mi->refs))
-> +		kfree(mi);
+> +	struct device_node *prov_np = pdev->dev.of_node;
+> +	struct device_node *cnp = NULL;
+> +
+> +	for_each_node_with_property(cnp, "clocks") {
+> +		struct device_link *link;
+> +		struct of_phandle_args args;
+> +		struct platform_device *cdev;
+> +		bool refs_this = false;
+> +		int i, n;
+> +
+> +		/* A disabled node is never populated as a device; skip it. */
+> +		if (!of_device_is_available(cnp))
+> +			continue;
+> +
+> +		n = of_count_phandle_with_args(cnp, "clocks", "#clock-cells");
+> +		for (i = 0; i < n; i++) {
+> +			if (of_parse_phandle_with_args(cnp, "clocks",
+> +						       "#clock-cells", i, &args))
+> +				continue;
+> +			if (args.np == prov_np)
+> +				refs_this = true;
+> +			of_node_put(args.np);
+> +			if (refs_this)
+> +				break;
+> +		}
+> +		if (!refs_this)
+> +			continue;
+> +
+> +		cdev = of_find_device_by_node(cnp);
+> +		if (!cdev)
+> +			continue;
+
+of_find_device_by_node() only finds platform devices.  pcm1681 is an
+I2C device, so no link is created for it at all, and the same goes for
+any SoundWire or SPI consumer.
+
+There are also a couple of more general concerns:
+
+ - Even when it works, every consumer of a DSP clock (macros, LPI
+   pinctrl, codecs, and with them the sound card) is torn down and
+   probed again on every DSP restart.
+
+ - It walks the whole device tree on every provider probe, redoing in
+   one driver what fw_devlink does in the driver core.
+
+That's why my series keeps the clock controller device alive across DSP
+restarts instead.  The consumers' clk handles then stay valid, and
+q6dsp_clock_dsp_up() requests the clocks they had prepared again once
+the DSP is back.
+
+Shawn
+
+> +
+> +		/* Persistent managed link; probe ordering only, not runtime PM. */
+> +		link = device_link_add(&cdev->dev, &pdev->dev,
+> +				       DL_FLAG_AUTOPROBE_CONSUMER);
+> +		if (!link)
+> +			dev_warn(&pdev->dev, "failed to link clock consumer %s\n",
+> +				 dev_name(&cdev->dev));
+> +
+> +		put_device(&cdev->dev);	/* of_find_device_by_node() ref */
+> +	}
 > +}
 > +
->  static void mctp_i3c_remove_device(struct mctp_i3c_device *mi)
->  __must_hold(&busdevs_lock)
+>  int q6dsp_clock_dev_probe(struct platform_device *pdev)
 >  {
-> @@ -327,7 +337,8 @@ __must_hold(&busdevs_lock)
-> =20
->  	/* Safe to unlock after removing from the list */
->  	mutex_unlock(&mi->lock);
-> -	kfree(mi);
-> +	/* tx_thread may still be returning from mutex_unlock(&mi->lock) */
-> +	mctp_i3c_device_put(mi);
+>  	struct q6dsp_cc *cc;
+> @@ -180,6 +230,9 @@ int q6dsp_clock_dev_probe(struct platform_device *pdev)
+> 
+>  	dev_set_drvdata(dev, cc);
+> 
+> +	/* Recreate links while they are still dormant for autoprobe. */
+> +	q6dsp_link_consumers(pdev);
+> +
+>  	return 0;
 >  }
-> =20
->  static void mctp_i3c_remove(struct i3c_device *i3c)
-> @@ -344,7 +355,8 @@ static void mctp_i3c_remove(struct i3c_device *i3c)
->  	mutex_unlock(&busdevs_lock);
->  }
-> =20
-> -/* Returns the device for an address, with mi->lock held.
-> +/* Returns the device for an address, with mi->lock held and a reference
-> + * that the caller drops with mctp_i3c_device_put() after unlocking.
->   * Returns NULL if no device matches, or if kthread_stop() interrupts th=
-e
->   * wait for busdevs_lock. The bus removal path holds busdevs_lock while =
-it
->   * stops this thread.
-> @@ -359,6 +371,7 @@ mctp_i3c_lookup(struct mctp_i3c_bus *mbus, u64 pid)
->  	list_for_each_entry(mi, &mbus->devs, list)
->  		if (mi->pid =3D=3D pid) {
->  			ret =3D mi;
-> +			refcount_inc(&mi->refs);
->  			mutex_lock(&mi->lock);
->  			break;
->  		}
-> @@ -427,8 +440,10 @@ static void mctp_i3c_xmit(struct mctp_i3c_bus *mbus,=
- struct sk_buff *skb)
->  	}
-> =20
->  out:
-> -	if (mi)
-> +	if (mi) {
->  		mutex_unlock(&mi->lock);
-> +		mctp_i3c_device_put(mi);
-> +	}
->  }
-> =20
->  static int mctp_i3c_tx_thread(void *data)
+>  EXPORT_SYMBOL_GPL(q6dsp_clock_dev_probe);
+> -- 
+> 2.43.0
