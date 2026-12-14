@@ -1,54 +1,104 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=91.218.175.99
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=195.135.223.130
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797237210;
-	b=xVDTn21tHmA/2+9oH1Q/lQE1rCm9vTgAuGVf+o6SMXqJ6mLGPd9tBOxnrVLHKZugoVya
-	 ST3KDY4IsyIZSNl92ysuAdIiclJngQdtzkH/OgRuozaAzSU6MH1qhcZdMp/h0Cy+wkwWY
-	 eeyFJYxToe42LC4rN0m97ob4sfuBVbI+8E+V23ghZH9mghF0XqmIuRyZw476xZ2pTCgaJ
-	 fS0020MFk3eQSvUp7i8Z0UC/9T+Zr2jittWatTF5T5OVjK4ClaNfAbJ5NHM9FrmKd9iY/
-	 XAEEJUd4hhjfff3SF1GH9SH1gHK7lajbAd6X6j6lMsjvQ/Kd1U/VlQZjUIruLZUiaHQ==
+	t=1797237213;
+	b=OPMpjL+48KQ9AHoRSJRiPRhTjX04TOQGC5hNJB7Q6ULdbEGTNn4AISPenh02hKshCKx0
+	 XfRcFxjaY3ZJNCqhg8D1IDPzUNSSG2X8RT42FTiXw4FDHqvzFUHttC/MIQrBufXR3KqIq
+	 444SP2BfrG2qCdQSlWYht2658dHYkPyARCqK5BtREvp8+j+OAviYoKHEW14TEbVzW3vLi
+	 Z8mlzeBQ6JzWQTiVyAoM5nYTpFzbg8zCGepv3eZCwaORrgjv21nDHOGl4/TXWHkpa5T9j
+	 JOOYmVidzpUnDOpyfvd9ZngGhDGVA/AaZVt3DqaKzhnyDw4GAV7ozhvRh9ZJuZ5F/0w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797237210;
-	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
-	 X-Mizu-Trace-ID:X-Migadu-Flow:Content-Type:Mime-Version:Subject:From:
-	 In-Reply-To:Date:Cc:Content-Transfer-Encoding:Message-Id:References:
-	 To:X-Mailer;
-	bh=7K2Yd+TEUC6CuUcr6tVDq8TvnNFpAhtw8ojlWNwRRm8=;
-	b=bIzFzH9NMytHxoxID3GUmMRUg4x3JC43eI056ExjrSKRlxDM3a64wS8mxifjTMCTJbz8
-	 AwD5WAPrBrPdkuX8r0nvau9p7TbZVLcznQpKZ1MMhdAr5a80l9oQFSifxD+vn3g3xvXqU
-	 xdTinSNZFK43zisnZbE4WtRVDfEjfqaPhPMXDEul6TWCnWnJIix1LFDFQ1U/RC5fycS6L
-	 Wo3lsky4ErYPKrdrAacyMfgp9d34uNjQ+zBpJG9AWmxthDbEgfHkOjP9vjzbnAzv2N/g8
-	 FUPozvNp16X/Hvte38fuYbbHlgAhJyU+EnSv02Vivr560X70XVh4KpfM7QqrnPzWAmw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797237213;
+	h=DMARC-Filter:Received:DKIM-Signature:DKIM-Signature:DKIM-Signature:
+	 DKIM-Signature:Received:Received:Message-ID:Date:MIME-Version:
+	 User-Agent:Subject:To:Cc:References:Content-Language:From:In-Reply-To:
+	 Content-Type:Content-Transfer-Encoding:X-Spamd-Result:X-Rspamd-Action:
+	 X-Rspamd-Server:X-Spam-Score:X-Spam-Level:X-Rspamd-Queue-Id:
+	 X-Spam-Flag;
+	bh=+EukiwL7yRg+W4efHH5LC+8mB0/OfB+qEcCu/XHO7PM=;
+	b=e54ZiLGsbYMkPJof17gxSTi72oeYwC2y6ixggnWo5pw4NV6i+YPqmmqdGDQ48jgmiwXk
+	 YdjRYLhluqE71SOrvzKjUqAtFR9H8e2sarOKEatmRBDzBBOXBRluln6+UBYi/Z66wLefd
+	 N3cPsGeb9Lj2cP2t+/dQXbjKfFR9L5oIypUi3A8KOeUb55UeK4BCkfcVzWHOFq93ItCzf
+	 8ZVunZt6bd0Tcn9z6iZosvc70QFYNdncBqWx/mN5dBap3xkS3mp2ad616aZUQombjOBiv
+	 qP9sKP980dvow2g9dUK/AC14O7odWHSts9yLkVXGEKHKxSesTtL+lDwI7Qfx9eJEcEg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.dev;
-	spf=pass smtp.mailfrom=linux.dev;
-	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=IiN+OgJn;
-	arc=none smtp.remote-ip=91.218.175.99
-Received: from mta0.migadu.com (out-99.mta0.migadu.com [91.218.175.99])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	dmarc=pass header.from=suse.de;
+	spf=pass smtp.mailfrom=suse.de;
+	dkim=pass header.d=suse.de header.i=@suse.de header.a=rsa-sha256 header.s=susede2_rsa header.b=UEUXHYe9;
+	dkim=pass header.d=suse.de header.i=@suse.de header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=IBzCAmNV;
+	dkim=pass header.d=suse.de header.i=@suse.de header.a=rsa-sha256 header.s=susede2_rsa header.b=UEUXHYe9;
+	dkim=neutral header.d=suse.de header.i=@suse.de header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=IBzCAmNV;
+	arc=none smtp.remote-ip=195.135.223.130
+Received: from smtp-out1.suse.de (smtp-out1.suse.de [195.135.223.130])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D0751606A327
-	for <linux-kernel@vger.kernel.org>; Mon, 14 Dec 2026 08:33:29 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D0751606A327
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BECCC606A33F;
+	Mon, 14 Dec 2026 08:33:32 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org BECCC606A33F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=suse.de
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=suse.de
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=IiN+OgJn
-X-Envelope-To: linux-kernel@vger.kernel.org
-DKIM-Signature: a=rsa-sha256; bh=JkUB+xHdLcdc8HmRBHD22RqlObe3U0weOhZBLNMNMY0=;
- c=simple/simple; d=linux.dev;
- h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
- t=1797237208; v=1; x=1797842008;
- b=IiN+OgJnSjOH4joJdo0L7I3v5PoKj2UD6FLHFCQiLZUnbzrk7WSU04uE4KbfwzjFYTbgnVPi
- zcROzm73F+YzSpg3AKA4E/GSJNOkjYmCYHNHN11rwu33WYt/izVlmxLZAqwSaqG4KZC1GtXSJiS
- rrobwKDRNSxvhZqQVt0Ochn4=
-X-Envelope-To: linux-kernel@vger.kernel.org
-Received: by smtp.migadu.com with ESMTPS id ec03d8e6099abbeb;
-	Mon, 14 Dec 2026 08:33:27 +0000
-X-Mizu-Trace-ID: ec03d8e6099abbeb
-X-Migadu-Flow: FLOW_OUT
-Content-Type: text/plain;
-	charset=us-ascii
+	dkim=pass (1024-bit key) header.d=suse.de header.i=@suse.de header.a=rsa-sha256 header.s=susede2_rsa header.b=UEUXHYe9;
+	dkim=pass header.d=suse.de header.i=@suse.de header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=IBzCAmNV;
+	dkim=pass (1024-bit key) header.d=suse.de header.i=@suse.de header.a=rsa-sha256 header.s=susede2_rsa header.b=UEUXHYe9;
+	dkim=neutral header.d=suse.de header.i=@suse.de header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=IBzCAmNV
+Received: from imap1.dmz-prg2.suse.org (imap1.dmz-prg2.suse.org [IPv6:2a07:de40:b281:104:10:150:64:97])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature RSA-PSS (4096 bits) server-digest SHA256)
+	(No client certificate requested)
+	by smtp-out1.suse.de (Postfix) with ESMTPS id D0CB7226D7;
+	Mon, 14 Dec 2026 08:33:14 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=suse.de; s=susede2_rsa;
+	t=1797237194; h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
+	 mime-version:mime-version:content-type:content-type:
+	 content-transfer-encoding:content-transfer-encoding:
+	 in-reply-to:in-reply-to:references:references;
+	bh=+EukiwL7yRg+W4efHH5LC+8mB0/OfB+qEcCu/XHO7PM=;
+	b=UEUXHYe9Qf4HpUCAEQ+Jgf9pEzulVKjGRg3+uKpPJ3+ObJ7YhC28XHRkONsS4UxNUa8BOh
+	N1x8NArToBsLPhpGo57EVS/o69++8IRFW2eAKeISsntQe9dtARmZQiFsjWr9UB529Hhutb
+	V051kht+LzcCI1h4HoDYTupe70vw5Nw=
+DKIM-Signature: v=1; a=ed25519-sha256; c=relaxed/relaxed; d=suse.de;
+	s=susede2_ed25519; t=1797237194;
+	h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
+	 mime-version:mime-version:content-type:content-type:
+	 content-transfer-encoding:content-transfer-encoding:
+	 in-reply-to:in-reply-to:references:references;
+	bh=+EukiwL7yRg+W4efHH5LC+8mB0/OfB+qEcCu/XHO7PM=;
+	b=IBzCAmNVdPyBzDJI+ZXM8epy+JAKc+rZi8RFQHNJzAyNSA2Dx18T1pq/QFJrNIO8JjSf66
+	rEsEcAnv7a1nwCBA==
+Authentication-Results: smtp-out1.suse.de;
+	dkim=pass header.d=suse.de header.s=susede2_rsa header.b=UEUXHYe9;
+	dkim=pass header.d=suse.de header.s=susede2_ed25519 header.b=IBzCAmNV
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=suse.de; s=susede2_rsa;
+	t=1797237194; h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
+	 mime-version:mime-version:content-type:content-type:
+	 content-transfer-encoding:content-transfer-encoding:
+	 in-reply-to:in-reply-to:references:references;
+	bh=+EukiwL7yRg+W4efHH5LC+8mB0/OfB+qEcCu/XHO7PM=;
+	b=UEUXHYe9Qf4HpUCAEQ+Jgf9pEzulVKjGRg3+uKpPJ3+ObJ7YhC28XHRkONsS4UxNUa8BOh
+	N1x8NArToBsLPhpGo57EVS/o69++8IRFW2eAKeISsntQe9dtARmZQiFsjWr9UB529Hhutb
+	V051kht+LzcCI1h4HoDYTupe70vw5Nw=
+DKIM-Signature: v=1; a=ed25519-sha256; c=relaxed/relaxed; d=suse.de;
+	s=susede2_ed25519; t=1797237194;
+	h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
+	 mime-version:mime-version:content-type:content-type:
+	 content-transfer-encoding:content-transfer-encoding:
+	 in-reply-to:in-reply-to:references:references;
+	bh=+EukiwL7yRg+W4efHH5LC+8mB0/OfB+qEcCu/XHO7PM=;
+	b=IBzCAmNVdPyBzDJI+ZXM8epy+JAKc+rZi8RFQHNJzAyNSA2Dx18T1pq/QFJrNIO8JjSf66
+	rEsEcAnv7a1nwCBA==
+Received: from imap1.dmz-prg2.suse.org (localhost [127.0.0.1])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature RSA-PSS (4096 bits) server-digest SHA256)
+	(No client certificate requested)
+	by imap1.dmz-prg2.suse.org (Postfix) with ESMTPS id 3E8731344F;
+	Mon, 14 Dec 2026 08:33:12 +0000 (UTC)
+Received: from dovecot-director2.suse.de ([2a07:de40:b281:106:10:150:64:167])
+	by imap1.dmz-prg2.suse.org with ESMTPSA
+	id N7D+BcipH2trIgAAD6G6ig
+	(envelope-from <hare@suse.de>); Mon, 14 Dec 2026 08:33:12 +0000
+Message-ID: <c3c6d04e-4462-480f-96c6-3b3081a249f8@suse.de>
+Date: Mon, 14 Dec 2026 09:33:11 +0100
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -57,89 +107,126 @@ List-Subscribe: <mailto:linux-kernel+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
-Mime-Version: 1.0 (Mac OS X Mail 16.0 \(3901.200.71.1.16\))
-Subject: Re: [PATCH] s390/mm: fix vmemmap for memory above ident_map_size
-From: Muchun Song <muchun.song@linux.dev>
-In-Reply-To: <20261213174714.10198B51-hca@linux.ibm.com>
-Date: Mon, 14 Dec 2026 16:33:08 +0800
-Cc: Muchun Song <muchun.song@linux.dev>,
- Muchun Song <songmuchun@bytedance.com>,
- Vasily Gorbik <gor@linux.ibm.com>,
- Alexander Gordeev <agordeev@linux.ibm.com>,
- linux-s390@vger.kernel.org,
- linux-kernel@vger.kernel.org,
- linux-mm@kvack.org,
- Luiz Capitulino <luiz.capitulino@linux.dev>,
- Christian Borntraeger <borntraeger@linux.ibm.com>,
- Sven Schnelle <svens@linux.ibm.com>,
- Gerald Schaefer <gerald.schaefer@linux.ibm.com>,
- David Hildenbrand <david@kernel.org>,
- Mike Rapoport <rppt@kernel.org>,
- stable@vger.kernel.org
-Content-Transfer-Encoding: quoted-printable
-Message-Id: <23864DA4-A3E5-4AD0-88EE-2A424EB28341@linux.dev>
-References: <20261210115613.2684136-1-hca@linux.ibm.com>
- <20261213033405.3936029-1-songmuchun@bytedance.com>
- <20261213174714.10198B51-hca@linux.ibm.com>
-To: Heiko Carstens <hca@linux.ibm.com>
-X-Mailer: Apple Mail (2.3901.200.71.1.16)
+MIME-Version: 1.0
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH v8 00/15] nvme-auth: switch to use the kernel keyring
+To: Martin Belanger <martin.nvme.dev@gmail.com>,
+ Eric Biggers <ebiggers@kernel.org>, Hannes Reinecke <hare@kernel.org>
+Cc: Keith Busch <kbusch@kernel.org>, Jens Axboe <axboe@kernel.dk>,
+ Christoph Hellwig <hch@lst.de>, Sagi Grimberg <sagi@grimberg.me>,
+ Chaitanya Kulkarni <kch@nvidia.com>, David Howells <dhowells@redhat.com>,
+ Jarkko Sakkinen <jarkko@kernel.org>, Jonathan Corbet <corbet@lwn.net>,
+ Shuah Khan <skhan@linuxfoundation.org>, Randy Dunlap
+ <rdunlap@infradead.org>, Kees Cook <kees@kernel.org>,
+ "Gustavo A. R. Silva" <gustavoars@kernel.org>,
+ linux-nvme@lists.infradead.org, linux-kernel@vger.kernel.org,
+ keyrings@vger.kernel.org, linux-doc@vger.kernel.org,
+ linux-hardening@vger.kernel.org
+References: <20261208-dhchap-keyring-v4-v8-0-78b559207d47@kernel.org>
+ <20261209034938.GE2380@sol> <d434b118-fc9f-4f24-962b-64975b146927@suse.de>
+ <0df6c252-2172-490c-8085-3aaa5c158be9@gmail.com>
+Content-Language: en-US
+From: Hannes Reinecke <hare@suse.de>
+In-Reply-To: <0df6c252-2172-490c-8085-3aaa5c158be9@gmail.com>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 8bit
+X-Spamd-Result: default: False [-13.00 / 50.00];
+	SUSE_INTERNAL_BYPASS(-9.00)[];
+	BAYES_HAM(-3.00)[100.00%];
+	SUSPICIOUS_RECIPS(1.50)[];
+	DWL_DNSWL_LOW(-1.00)[suse.de:dkim];
+	NEURAL_HAM_LONG(-1.00)[-1.000];
+	R_DKIM_ALLOW(-0.20)[suse.de:s=susede2_rsa,suse.de:s=susede2_ed25519];
+	NEURAL_HAM_SHORT(-0.20)[-1.000];
+	MIME_GOOD(-0.10)[text/plain];
+	MX_GOOD(-0.01)[];
+	XM_UA_NO_VERSION(0.01)[];
+	TO_MATCH_ENVRCPT_ALL(0.00)[];
+	DKIM_SIGNED(0.00)[suse.de:s=susede2_rsa,suse.de:s=susede2_ed25519];
+	RBL_SPAMHAUS_BLOCKED_OPENRESOLVER(0.00)[2a07:de40:b281:104:10:150:64:97:from];
+	RCPT_COUNT_TWELVE(0.00)[20];
+	FREEMAIL_TO(0.00)[gmail.com,kernel.org];
+	MIME_TRACE(0.00)[0:+];
+	ARC_NA(0.00)[];
+	FREEMAIL_ENVRCPT(0.00)[gmail.com];
+	DKIM_TRACE(0.00)[suse.de:+];
+	TO_DN_SOME(0.00)[];
+	RCVD_COUNT_TWO(0.00)[2];
+	FROM_EQ_ENVFROM(0.00)[];
+	FROM_HAS_DN(0.00)[];
+	RCVD_TLS_ALL(0.00)[];
+	DNSWL_BLOCKED(0.00)[2a07:de40:b281:106:10:150:64:167:received];
+	RECEIVED_SPAMHAUS_BLOCKED_OPENRESOLVER(0.00)[2a07:de40:b281:106:10:150:64:167:received];
+	MID_RHS_MATCH_FROM(0.00)[];
+	RCVD_VIA_SMTP_AUTH(0.00)[];
+	TAGGED_RCPT(0.00)[];
+	DBL_BLOCKED_OPENRESOLVER(0.00)[imap1.dmz-prg2.suse.org:helo,imap1.dmz-prg2.suse.org:rdns,suse.de:dkim,suse.de:email]
+X-Rspamd-Action: no action
+X-Rspamd-Server: rspamd2.dmz-prg2.suse.org
+X-Spam-Score: -13.00
+X-Spam-Level: 
+X-Rspamd-Queue-Id: D0CB7226D7
+X-Spam-Flag: NO
 
+On 12/10/26 4:26 PM, Martin Belanger wrote:
+> 
+> 
+> On 12/10/26 06:15, Hannes Reinecke wrote:
+>> I don't think that your argument about mismatching semantics
+>> between the key subsystem and the storage holds here; for DH-HMAC-CHAP
+>> authentication we only require the key to be present during the actual
+>> authentication protocol. Once that is done the key itself is no longer
+>> used, and in particular a removed or changed key does _not_ affect the
+>> running connection. So lifetime issues are not really a concern.
+> 
+> Hannes,
+> 
+> This is true for the transformed key, but not for the secret (i.e. the
+> struct key in the keyring).
+> 
+> In v8, nvme_auth_init_ctrl() looks up the struct key once and keeps
+> the reference in ctrl->host_key and ctrl->ctrl_key until the
+> controller is freed. Each authentication reads the secret again from
+> it in nvme_auth_transform_key(): at every reconnect, on the admin
+> queue and on each I/O queue, and at every re-authentication. Only the
+> transformed key is freed after each authentication.
+> 
+> So the secret is used for the whole life of the controller:
+> 
+> - keyctl update: the running connection is not affected. The next
+>    authentication uses the new secret.
+> - keyctl unlink: the controller still holds a reference. Reconnects
+>    work.
+> - keyctl revoke or invalidate: the running connection is not
+>    affected, but the next reconnect fails.
+> 
+> I would prefer to keep this behavior, because it allows rotation with
+> keyctl update. But the lifetime of the secret is the controller
+> lifetime, not the duration of one authentication. The cover letter
+> should say that.
+> 
+Well, yes. But what I meant here was: we only need access to the key
+material during DH-HMAC-CHAP runs. So in the controller structure
+_any_ reference to the key will do, be it a 'struct key' or a key
+serial. When using the key serial the key has a completely independent
+lifetime from the DH-HMAC-CHAP usage; whether that's good or bad
+depends on the use case and the current policy, I guess.
 
+But I'll be reworking the key handling mechanism anyway; Eric Biggers
+pointed out some issues with the current handling.
+So current plan is to 'duplicate' keys for controllers (ie not just
+keep a reference to the key but an actual copy). That allow us to
+work on abstract keys (ie keys without a keyring), and each key
+can then be revoked/invalidated when the controller is reset.
 
-> On Dec 14, 2026, at 01:47, Heiko Carstens <hca@linux.ibm.com> wrote:
->=20
-> On Sun, Dec 13, 2026 at 11:34:05AM +0800, Muchun Song wrote:
->> The identity mapping and the vmemmap only cover ident_map_size.  =
-Since
->> s390 does not define DIRECT_MAP_PHYSMEM_END, the generic fallback of
->> (1ULL << MAX_PHYSMEM_BITS) - 1 is used instead.  That limit can =
-exceed
->> ident_map_size, so mhp_range_allowed() may accept and
->> request_free_mem_region() may allocate physical ranges above it.
->> vmemmap_populate() and vmemmap_free() then operate on vmemmap =
-addresses
->> outside the vmemmap area.
->>=20
->> Define DIRECT_MAP_PHYSMEM_END as ident_map_size - 1, the highest
->> physical address for which the kernel can create struct pages, so =
-that
->> the pluggable range stays within the area covered by the vmemmap.
->>=20
->> Fixes: 4ef589dc9b10 ("mm/hmm/devmem: device memory hotplug using =
-ZONE_DEVICE")
->> Cc: <stable@vger.kernel.org> # afe789b7367a: kaslr: rename =
-physmem_end and PHYSMEM_END to direct_map_physmem_end
->> Tested-by: Luiz Capitulino (Red Hat) <luiz.capitulino@linux.dev>
->> Signed-off-by: Muchun Song <songmuchun@bytedance.com>
->> ---
->> arch/s390/include/asm/page.h | 6 ++++++
->> 1 file changed, 6 insertions(+)
->>=20
->> diff --git a/arch/s390/include/asm/page.h =
-b/arch/s390/include/asm/page.h
->> index 56da819a79e6..32a13d6d4358 100644
->> --- a/arch/s390/include/asm/page.h
->> +++ b/arch/s390/include/asm/page.h
->> @@ -203,6 +203,12 @@ extern struct vm_layout vm_layout;
->> #endif
->> #define ident_map_size vm_layout.identity_size
->>=20
->> +/*
->> + * The identity mapping and the vmemmap only cover ident_map_size.  =
-This is
->> + * the maximum physical address for which the kernel can create =
-struct pages.
->> + */
->> +#define DIRECT_MAP_PHYSMEM_END (ident_map_size - 1)
->> +
->=20
-> Ah, just replied to the other thread. But I think this should be
-> max_mappable instead. Guess Alexander can adjust this.
+But the actual details are still being worked out.
+Will be in the next round.
 
-I honestly don't know much about the S390 at all, so I'm going to leave =
-this issue
-with you. Does that work for you?
+Cheers,
 
-Thanks,
-Muchun
-
+Hannes
+-- 
+Dr. Hannes Reinecke                  Kernel Storage Architect
+hare@suse.de                                +49 911 74053 688
+SUSE Software Solutions GmbH, Frankenstr. 146, 90461 Nürnberg
+HRB 36809 (AG Nürnberg), GF: I. Totev, A. McDonald, W. Knoblich
