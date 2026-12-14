@@ -1,56 +1,54 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797239281;
-	b=2GfYYj6v4Qk/zFi9Id4x8l0p6jlf7iFSmwce32XNrx5zzjO1PA+oB7uCfnU7ioXdURzQ
-	 rDH/N9JDMBbH+6/FCGDjSukqL6IKPqIilrdbA/UJ03heNOd/tpz4S1niGn1ddpGVqaNQN
-	 ubhOE1k3HSYQ1+7PccqhgGoTVXsNRfRgxd1oqDS+Bv0mxZQlCigk1vLZ0PlGpQp3FX3PA
-	 qP4/EuZ23Pg0g5CVufiLYkJbU2IK6om679rAGQK+cHLqfgtnRZB6pn9UMd4C7rqirqpW0
-	 ECApnOPPd3YdbT4l2eOqo4rUfLwdpb9G6G5wm1Ubt4u7jNJDCkDU23vkMXasjeodXcg==
+	t=1797239280;
+	b=DCv1gL8r3PQDGxww9y1FOgpq/hnuFr14hhGqXw2F1aJGiOeb83lnjfME6t43C5fqxd1O
+	 cU0ZYMLHcoKISBG2LIjtwgdfEs01BnZu/yAMFI43cpytempyZs61Fyp2yG4l/nEIUJkcE
+	 4jymZRaaxLyLa8c+TMpXW7E1j2lqd5pq7Cdg5FlNtWTc8OqzdWoR1hCA52qWmjw3QnvnG
+	 MP5BNnloJGedkl2eM8oX3zTVMNouN+R6Bfg/kcwaZbQ7Wcr9JJv7wzrU6M8crdOcZzzp7
+	 HoojzbN2HwlS06xrwsFg1a/Am/vmZc1+kOT2VVOZbTr9/msxrJzVlM5GbLFcLyJBswg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797239281;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797239280;
 	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
 	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=ugWj0XVcgzMfZWWH/lfCvZ5lsjO38cPVnII0aSFPWLA=;
-	b=KSwdd5TOUbzCEzqOo9UTymsb8CC+Yr7GWtumHgSy/6PtawrTGM9yJ7HLwjHdAumY8btO
-	 jdmlM6j7EbxTdVXfBvwPlySkYOyEN4KD1qiP7vnLUr9EwiD7eyCuaKIXkJ4N080eBBgap
-	 aQpxRdK2GDQof9NurhsBmRhZ7GN6wh1bsHCfGi4zXz3/ORaHz85dEaDV5KwjBNsvNxc0h
-	 N8av9kpJhEnwVfUIqmvEdgWP/qcNtBzEr7DJYueqMGFxFgilFaJVAbHmEKovep/vgrcpb
-	 37YUe/a+eX0oVt98zdbM5rAknaBYuiDNJUb4tvdhtaqalZGMjGnpcgM1Q0p7eWsh9sg==
+	bh=IzBlErIKrAXGSOJtlb0Ukr9ZUkCWFH2BOzxeBMyTMVI=;
+	b=RmNW3dXLuGe2w4cC2cpepqlCbLTDGy+5rzxLKOMh8FYp1oPrRgFZNivD+exW1a0gFeYN
+	 dxDFm5kZJb8kFpsTRv25C+2URHngfTXv25qvWfKnfdFUnb280+GlLdIGqKnX17E2wNYg8
+	 1x/uTPhXP5Rs61p61VvWShlBury8WqUfyKbExLhaGfeCNk/ubHqv+dvgELuYs+HwF1Xmb
+	 tnLV9dSeH5+eJOfYdQPNljpuq3T8GfUDBCX32Q3iyrSyz5ES/tShDDFvWnWV4+7iVsyhS
+	 hWvpMs8zNS+RJCn6sxEfIwht1pkf0qlvtcqbc9PBLnt+aCX1ES42l4td8v3UWDWK0wA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=WbbYqMqq;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=RLlojuyt;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6DCD7607043D;
-	Mon, 14 Dec 2026 09:08:01 +0000 (UTC)
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=WbbYqMqq
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id C36AC1F01D64;
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 877A8606FA24;
 	Mon, 14 Dec 2026 09:08:00 +0000 (UTC)
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=RLlojuyt
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id AD6DA1F02812;
+	Mon, 14 Dec 2026 09:07:59 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797239281;
-	bh=ugWj0XVcgzMfZWWH/lfCvZ5lsjO38cPVnII0aSFPWLA=;
+	s=k20260515; t=1797239280;
+	bh=IzBlErIKrAXGSOJtlb0Ukr9ZUkCWFH2BOzxeBMyTMVI=;
 	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=WbbYqMqq1y/w5eX3WAjxXSI+/jUq/lr+l3rUBfwFSe5iPlKVfhWZ9H/9kywMWLcjx
-	 OAMtBKSiFr6JUbX/Rcl1BbO2HOpwYi/EQb9J7Oa+it7hInjA/yEiKFZIMIxSc8Cxem
-	 Irx91R8q2A6h17UqnZDUXgd1iroJMrJnHiOL2d3rWCurvo5CcZW5GIuXbtAH5nNV8f
-	 dzQNC0/ukrOEE7aR6sv8FI+cgoA6R+YLmBqEgBteyDT5lPYsBlfwIEGMSke5yc7oJ+
-	 OVa+2IXrUnG2YQaFAPKxFTWIR31FoRQL0Dq1FOP5Wkl9ABczsSpOcjf8CNIVPI4xc5
-	 3q/T5RjUk9Knw==
-Date: Mon, 14 Dec 2026 10:07:58 +0100
+	b=RLlojuytcMrk6bpS4rPasROQOTX7aO7YCyd/eVSR5ZijKWnjzOCwSLhTHoTew8/Fd
+	 HeBuQH8WGpJYgG37Cm5QhxaVgsscTaihJVyhvBYtAAIG/JicJ8krY0lcAcniphZqqq
+	 VsKxY4FP2oD0xYOZ1r1+7rfvCG76cfcz8OQbQNBHsmO1ihNkY4rONRgcawCDkwdrZj
+	 94Ctn+WTQzHWUL8Id4HGKV1vlx5K16nlYwMB4fTIKwVkm+BoSgmsmGZxV6ReTdzswT
+	 KxPoNljSFgujEPO4lxIZcKrXuZzKjxxf4t9VKOV1MgAXhU0k5ahPsPLftfJqj4HmnX
+	 wzRXZFEf283zg==
+Date: Mon, 14 Dec 2026 10:07:57 +0100
 From: Krzysztof Kozlowski <krzk@kernel.org>
 To: Hao Jiang <haojiang@stu.pku.edu.cn>
-Cc: linux-kernel@vger.kernel.org, 
-	Sakari Ailus <sakari.ailus@linux.intel.com>, Mauro Carvalho Chehab <mchehab@kernel.org>, 
-	Antti Laakso <antti.laakso@linux.intel.com>, "Sapre, Sarang" <sarang.sapre@intel.com>, 
-	Manik Bajpai <manik.bajpai@intel.com>, linux-media@vger.kernel.org, 
-	Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>, Divyamani Tripathi <divyamani.tripathi@intel.com>
-Subject: Re: [PATCH] media: intel/ipu6: stop the ISR before freeing fw msg
- buffers
-Message-ID: <20261214-vengeful-crayfish-of-eternity-41a6e7@quoll>
-References: <20261212093052.2754261-1-haojiang@stu.pku.edu.cn>
+Cc: Jaroslav Kysela <perex@perex.cz>, Liam Girdwood <lgirdwood@gmail.com>, 
+	Oder Chiou <oder_chiou@realtek.com>, Mark Brown <broonie@kernel.org>, 
+	Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>, linux-kernel@vger.kernel.org, linux-sound@vger.kernel.org, 
+	Takashi Iwai <tiwai@suse.com>
+Subject: Re: [PATCH] ASoC: rt5663: cancel the jack detect work on remove
+Message-ID: <20261214-heavy-solid-stallion-9ef34f@quoll>
+References: <20261212092902.2753302-1-haojiang@stu.pku.edu.cn>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -62,77 +60,63 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset=utf-8
 Content-Disposition: inline
-In-Reply-To: <20261212093052.2754261-1-haojiang@stu.pku.edu.cn>
+In-Reply-To: <20261212092902.2753302-1-haojiang@stu.pku.edu.cn>
 
 
-On Sat, 12 Dec 2026 17:30:52 +0800, Hao Jiang wrote:
-> isys_remove() frees the firmware message buffers with free_fw_msg_bufs()
-> while the parent's interrupt can still dispatch to the input system ISR.
-> The interrupt is requested by the ipu6 PCI driver with
-> devm_request_threaded_irq() and is only released in ipu6_pci_remove(), so
-> unbinding the auxiliary device runs isys_remove() while
-> ipu6_buttress_isr() still calls adev->auxdrv_data->isr for that device.
-> If a firmware response is pending at that moment, ipu6_isys_isr_one()
-> takes the PIN_DATA_READY path and ipu6_put_fw_msg_buf() list_move()s
-> &msg->head of a buffer that free_fw_msg_bufs() already released through
-> ipu6_dma_free() -> vunmap().  Because the buffer is a vmap()ped object,
-> KASAN reports the access at msg + 0x180 (&msg->head.prev) as
-> vmalloc-out-of-bounds, and the list operation then faults on the unmapped
-> page in __list_del_entry_valid_or_report().
+On Sat, 12 Dec 2026 17:29:02 +0800, Hao Jiang wrote:
+> rt5663_i2c_remove() frees the IRQ and disables the regulators but does not
+> cancel rt5663->jack_detect_work.  rt5663_irq() queues that delayed work with
+> a 250 ms delay, and rt5663_set_jack_detect() queues the same work through
+> rt5663_irq(0, rt5663).  If the work is queued before the driver is removed,
+> its timer expires after the i2c core has released the device resources:
+> i2c_device_remove() calls driver->remove() and then devres_release_group(),
+> which frees the rt5663 data allocated in rt5663_i2c_probe().  The work then
+> runs rt5663_jack_detect_work() on the freed object, first reading
+> rt5663->component, and the timer and workqueue code also touch the freed
+> memory while running the work.  rt5663_suspend() already cancels both
+> delayed works; remove() does not.
 > 
-> The report below was captured on Linux 7.4-rc6 (292ac9b693fa) and on
-> current mainline (07aa4b02beee) with the unmodified intel_ipu6_isys
-> module.  The window is short, so it needs an interrupt delivered after
-> the buffers were freed but before the auxiliary device is gone.
+> A KASAN report in rt5663_jack_detect_work() is included below.
 > 
-> Fix this by telling the ISR that the device is going away and by draining
-> handlers that are already running before the buffers are freed.
-> isys_remove() sets isys->removing before free_fw_msg_bufs() and, when the
-> parent PCI device has an IRQ, waits with synchronize_irq(); both
-> ipu6_isys_isr() and ipu7_isys_isr() return IRQ_NONE when the driver data
-> is gone or when removing is set.  The buffers are released after
-> isys_unregister_devices() and isys_notifier_cleanup(), so those teardown
-> paths can no longer run against buffers that have just been released.
-> The new bool is added at the end of struct ipu6_isys, so no existing
-> field moves, and the flag is read once in the interrupt path.  The !isys
-> test also covers the window after the driver core has cleared the
-> drvdata, where the previous code dereferenced a NULL isys in
-> isys->pdata->base.
+> Cancel the work after free_irq() and before regulator_bulk_disable().
+> free_irq() first makes sure no new interrupt can queue the work, and
+> cancel_delayed_work_sync() then removes a pending timer and waits for a
+> running instance to finish, so nothing can touch the object after
+> regulator_bulk_disable() and devres_release_group().  remove() runs in
+> sleepable context, the work is initialized unconditionally before the IRQ is
+> requested, and the cancel is unconditional as well, which also covers the
+> rt5663_set_jack_detect() queueing path.
 > 
-> Fixes: f50c4ca0a820 ("media: intel/ipu6: add the main input system driver")
+> Fixes: df7c52168ee1 ("ASoC: add rt5663 codec driver")
 > Reported-by: Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>
 > Signed-off-by: Hao Jiang <haojiang@stu.pku.edu.cn>
 > ---
-> Tested in QEMU on Linux 7.4-rc6 (292ac9b693fa) and on current mainline
-> (07aa4b02beee), with CONFIG_KASAN=y, CONFIG_DEBUG_SHIRQ=y and a stub
-> auxiliary device that delivers a pending firmware response and enters the
-> driver's ISR in the teardown window.  Without the patch the report
-> reproduces in 3 of 3 runs on 7.4-rc6 and in 3 of 3 runs on mainline; with
-> the patch applied the same ISR injection enters ipu6_isys_isr() and
-> returns IRQ_NONE without touching the freed buffers in 3 of 3 runs, and
-> the unbind completes without a report.  The emulated PCI device has no
-> usable IRQ line, so synchronize_irq() is a no-op there; the removing flag
-> check is the part that was exercised dynamically.  A reproducer is
-> available privately on request.
+> Tested in QEMU on Linux 7.4-rc6 (CONFIG_KASAN=y, CONFIG_DEBUG_SHIRQ=y,
+> CONFIG_DEBUG_OBJECTS_TIMERS=y; booted with no_debug_objects because
+> debugobjects would otherwise cancel the pending timer and hide the
+> use-after-free, while KASAN, lockdep and the other checks stay enabled).
+> Without the patch the signature appears in the timer expiry path and in
+> rt5663_jack_detect_work() (3/3 runs); with the patch the same sequence
+> produces no KASAN report (2/2 runs).
+> A reproducer is available privately on request.
 > 
-> [    7.989238] ==================================================================
-> [    7.989243] BUG: KASAN: vmalloc-out-of-bounds in __list_del_entry_valid_or_report+0x15/0x140
-> [    7.989265] Read of size 8 at addr ffffc900000b5180 by task reproducer/81
-> [    7.989284] CPU: 1 UID: 0 PID: 81 Comm: reproducer Tainted: G           O        7.4.0-rc6 #2 PREEMPT(lazy)
-> [    7.989316] Call Trace:
-> [    7.989446]  __list_del_entry_valid_or_report+0x15/0x140
-> [    7.989466]  ipu6_put_fw_msg_buf+0x4b/0x120 [intel_ipu6_isys]
-> [    7.989516]  ipu6_isys_isr_one+0x1ea/0x3c0 [intel_ipu6_isys]
-> [    7.989568]  ipu6_isys_isr+0x12c/0x3b0 [intel_ipu6_isys]
-> [    7.989914] The buggy address belongs to a vmalloc virtual mapping
-> [    7.989991] BUG: unable to handle page fault for address: ffffc900000b5180
-> [    7.990037] Oops: Oops: 0000 [#1] SMP KASAN NOPTI
+>  [    8.808311] BUG: KASAN: slab-use-after-free in rt5663_jack_detect_work+0x77/0x1330 [snd_soc_rt5663]
+>  [    8.808319] Read of size 8 at addr ffff88800c0ff038 by task kworker/u8:3/50
+>  [    8.808332] Workqueue: events_unbound rt5663_jack_detect_work [snd_soc_rt5663]
+>  [    8.808339] Call Trace:
+>  [    8.808369]  kasan_report+0xca/0x100
+>  [    8.808385]  rt5663_jack_detect_work+0x77/0x1330 [snd_soc_rt5663]
+>  [    8.808417]  process_one_work+0x5a2/0xcf0
+>  [    8.808480] Allocated by task 78:
+>  [    8.808495]  devm_kmalloc+0x57/0x140
+>  [    8.808498]  rt5663_i2c_probe+0x9f/0x14e0 [snd_soc_rt5663]
+>  [    8.808567] Freed by task 32:
+>  [    8.808581]  kfree+0x31f/0x500
+>  [    8.808588]  devres_release_group+0x144/0x1d0
+>  [    8.808592]  i2c_device_remove+0x67/0xd0
 > 
->  drivers/media/pci/intel/ipu6/ipu6-fw-isys.c |    7 ++++++-
->  drivers/media/pci/intel/ipu6/ipu6-isys.c    |    9 +++++++--
->  drivers/media/pci/intel/ipu6/ipu6-isys.h    |    2 ++
->  drivers/media/pci/intel/ipu6/ipu7-fw-isys.c |    7 ++++++-
->  4 files changed, 21 insertions(+), 4 deletions(-)
+>  sound/soc/codecs/rt5663.c | 1 +
+>  1 file changed, 1 insertion(+)
 
 You sent multiple independent patches, to multiple independent
 subsystems. The amount of these patches clearly suggest this was
