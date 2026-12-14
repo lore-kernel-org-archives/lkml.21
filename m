@@ -1,94 +1,113 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=148.163.156.1
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=205.220.180.131
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797245155;
-	b=pTUZB+ZsbKOyoK5qpKArM+cRHoAebPjSMz/Mwe2zVkcow0Wu9/UWuQjPDzSitNR2DS25
-	 ETGH9BzZd4mEj9V2hp66AfG4aEYh0EiAHIjJBwhHi0oRa0x8Rc5edrpyvY2ztIejhud/s
-	 H5t5vZuc/+PxsbOMxb3niXelnloqYM4Ogz3P9y0lrj5xfytRfqfH6Llh6RMVvGWmUIV8N
-	 gqiAS9djASYXOZc5v7HTgU0BUNQnpDW5Sr08iQqFJq4CsdPc2SDwoQrkAH4pJHtAycJ6A
-	 CS2jkCtDSjhis9khzfGufIkpUQpsi+cTtv9pcmfLdXVVvFu82vb/2TEtgMdPx5j9vRg==
+	t=1797245156;
+	b=bIIFE/xjXo4I8dK6gznT7opPCvwjEA2hmx8Us9WRPaPC+JJznkzIWkTO+oczgQJHZwP3
+	 Rjfwt9vIpWokm8gSw6W01x4eb2G+hbR3YkowbOhNnMo00dCUr0y7e/tM9zVQ5BKub6vjR
+	 c/5QfHhNjtyEg7Aufn8L2vsyQjLYF/B9XRX7C2Y/8mwEzNkwYu2n2i+2UNforla512dwi
+	 8vzrMkdqE3iJ7e2bkrlQb9HPUI6u/ZZdz9TBRW5km8lPv1WjoN1zXyWI/xK4OMAKveqql
+	 q8U1uOWhQWKL+oU4WSlwD7UiM7jasFv4bfzz9JmX2g3+7cuuRU+MAfsXm9abH1aRoUw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797245155;
-	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:Received:
-	 Received:Received:Received:Received:From:To:Cc:Subject:Date:
-	 Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
-	 Content-Transfer-Encoding:X-TM-AS-GCONF:X-Proofpoint-Reinject:
-	 X-Proofpoint-Spam-Info:X-Proofpoint-GUID:X-Authority-Analysis:
-	 X-Proofpoint-ORIG-GUID:X-Proofpoint-Spam-Details-Enc:
-	 X-Proofpoint-Virus-Version:X-Proofpoint-Spam-Details;
-	bh=vOsfhPhbGPG5JbKohKj5NY2a7fVeERFjoh0rLVrqJ5o=;
-	b=LajGv6btWEdF61YIdozM7+Qco38AetbM+G/eBH7AQREiZSkbTWGhcidAH89m2RkY/L8o
-	 5z0X3ZmlYKWUoFXBkOnVQQ7FVJELmhN2ZhHdex3e4u9Q99AqjHl16NHgiiT1Lvx5qFZJa
-	 8u/Ju7GuD8zzpW8TOEcgB1x2toAAxELe8zUdoeidFVZrt/y6chqeHh3g/bQcy7E2H0LNQ
-	 FJTeyuUoMD0bDkGf8bSjjkU2eJbmY/mhWQS4zdQ+gCMktt3N+ZvZMPYGe4AGK32UICcnO
-	 G6zLfQeExCY4++jB+IiSS2kvw4BAf7VSAeWM722NYhkdvIZqRtrugRUB1O6g5PH/xNA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797245156;
+	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:
+	 DKIM-Signature:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:X-Received:Received:From:Date:
+	 Subject:MIME-Version:Content-Type:Content-Transfer-Encoding:
+	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Proofpoint-Spam-Info:
+	 X-Proofpoint-Spam-Details-Enc:X-Authority-Analysis:
+	 X-Proofpoint-ORIG-GUID:X-Proofpoint-GUID:X-Proofpoint-Virus-Version:
+	 X-Proofpoint-Spam-Details;
+	bh=RTHsc/vmBjCacK5Vd+SpTeXjEt2wmfzUSXVu6lzsJhs=;
+	b=siqFr2V4rSs6qXKRi2SR/+ZCgQcKjqTbPnc5jUKTjFMWKrjbpgUDZMSzvU0QWTtCGkfD
+	 nqB3pUe8KIeJZRrt9oGvZP34APjbj4tRxqu6a0IttTLFtenfKUmXz1X/rn2IuI5zD8YMs
+	 RkH34U/Xil+jWXkFNh77FA1pWaAfz+KoabjwowG9uEZbxlziMaKJIcAXhK41lYJiyjhgQ
+	 iD1RTMlruDQw7WrPmsfTWZ+EBA/vpao/fWxHBvr1ebT6z3QanuJvmWh2IAYvoYA3cvdqS
+	 QkEMbpo/V5GXlYoINAIp8fqBGTelxCFNCRjR7pZiGgaR/aAvoQzojE8mgMJVrIr6/Aw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.ibm.com;
-	spf=pass smtp.mailfrom=linux.ibm.com;
-	dkim=pass header.d=ibm.com header.i=@ibm.com header.a=rsa-sha256 header.s=pp1 header.b=ibrPGLWh;
-	arc=none smtp.remote-ip=148.163.156.1
-Received: from mx0a-001b2d01.pphosted.com (mx0a-001b2d01.pphosted.com [148.163.156.1])
+	dmarc=pass header.from=oss.qualcomm.com;
+	spf=pass smtp.mailfrom=oss.qualcomm.com;
+	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=VJz6e3Xo;
+	dkim=pass header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=eDlu9Ekc;
+	arc=none smtp.remote-ip=205.220.180.131
+Received: from mx0b-0031df01.pphosted.com (mx0b-0031df01.pphosted.com [205.220.180.131])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DFFC6606A690
-	for <linux-kernel@vger.kernel.org>; Mon, 14 Dec 2026 10:45:54 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org DFFC6606A690
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.ibm.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.ibm.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 39840606A69E
+	for <linux-kernel@vger.kernel.org>; Mon, 14 Dec 2026 10:45:56 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 39840606A69E
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.qualcomm.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oss.qualcomm.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=ibm.com header.i=@ibm.com header.a=rsa-sha256 header.s=pp1 header.b=ibrPGLWh
-Received: from pps.filterd (m0353729.ppops.net [127.0.0.1])
-	by mx0a-001b2d01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BE7UVs83426266;
-	Mon, 14 Dec 2026 10:45:31 GMT
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=ibm.com; h=cc
-	:content-transfer-encoding:date:from:in-reply-to:message-id
-	:mime-version:references:subject:to; s=pp1; bh=vOsfhPhbGPG5JbKoh
-	Kj5NY2a7fVeERFjoh0rLVrqJ5o=; b=ibrPGLWhC2BpInzf+NADZ2CC0e1jMRBa6
-	uaE54YvFkZiW4bkJrYvno/w28dUM7Zmwbb2lBRdbBYol6vJiRUTgPP6nKxbRuqgu
-	7HPYS/L4vrVgzAaM6gIefV7guacJFXfcBHU68XSkzzbwUno4pov4gMqtDXdZyZu5
-	TB1Ds+ZRLOATTiVYRHWBEe6BhvYvp+fsk0bvS97RPSHt8z2GJzaMwGzJjrLSaUuu
-	EKZpqh6htmdEcKT00ii27NW2WKzDLhFihFFffusZ4RbHqyHegBxQHAEzSAV2v6cT
-	JZW59AlDkLJEToBgpJT3IkoW1czFFcMcUjUwL5H64G+dlzJzCWnuA==
-Received: from ppma22.wdc07v.mail.ibm.com (5c.69.3da9.ip4.static.sl-reverse.com [169.61.105.92])
-	by mx0a-001b2d01.pphosted.com (PPS) with ESMTPS id 4jgyem8rw2-1
-	(version=TLSv1.3 cipher=TLS_AES_256_GCM_SHA384 bits=256 verify=NOT);
-	Mon, 14 Dec 2026 10:45:30 +0000 (GMT)
-Received: from pps.filterd (ppma22.wdc07v.mail.ibm.com [127.0.0.1])
-	by ppma22.wdc07v.mail.ibm.com (8.18.1.11/8.18.1.11) with ESMTP id 6BE7YHEU4031193;
-	Mon, 14 Dec 2026 10:45:29 GMT
-Received: from smtprelay06.wdc07v.mail.ibm.com ([172.16.1.73])
-	by ppma22.wdc07v.mail.ibm.com (PPS) with ESMTPS id 4jhgyvcmj4-1
-	(version=TLSv1.2 cipher=ECDHE-RSA-AES256-GCM-SHA384 bits=256 verify=NOT);
-	Mon, 14 Dec 2026 10:45:29 +0000 (GMT)
-Received: from smtpav01.wdc07v.mail.ibm.com (smtpav01.wdc07v.mail.ibm.com [10.39.53.228])
-	by smtprelay06.wdc07v.mail.ibm.com (8.14.9/8.14.9/NCO v10.0) with ESMTP id 6BEAjSeq6750832
-	(version=TLSv1/SSLv3 cipher=DHE-RSA-AES256-GCM-SHA384 bits=256 verify=OK);
-	Mon, 14 Dec 2026 10:45:28 GMT
-Received: from smtpav01.wdc07v.mail.ibm.com (unknown [127.0.0.1])
-	by IMSVA (Postfix) with ESMTP id 24C945806C;
-	Mon, 14 Dec 2026 10:45:28 +0000 (GMT)
-Received: from smtpav01.wdc07v.mail.ibm.com (unknown [127.0.0.1])
-	by IMSVA (Postfix) with ESMTP id 79EB558063;
-	Mon, 14 Dec 2026 10:45:17 +0000 (GMT)
-Received: from li-7bb28a4c-2dab-11b2-a85c-887b5c60d769.ibm.com.com (unknown [9.39.28.127])
-	by smtpav01.wdc07v.mail.ibm.com (Postfix) with ESMTP;
-	Mon, 14 Dec 2026 10:45:17 +0000 (GMT)
-From: Shrikanth Hegde <sshegde@linux.ibm.com>
-To: maddy@linux.ibm.com, linuxppc-dev@lists.ozlabs.org,
-        linux-kernel@vger.kernel.org, gregkh@linuxfoundation.org,
-        rafael@kernel.org, dakr@kernel.org, johan@kernel.org,
-        driver-core@lists.linux.dev, mingo@kernel.org, peterz@infradead.org,
-        tglx@kernel.org, sudeep.holla@kernel.org
-Cc: sshegde@linux.ibm.com, christophe.leroy@csgroup.eu, kprateek.nayak@amd.com,
-        srikar@linux.ibm.com, tim.c.chen@linux.intel.com, yu.c.chen@intel.com,
-        ritesh.list@gmail.com, jhladky@redhat.com, blum@kernel.org,
-        mattst88@gmail.com, venkat88@linux.ibm.com, samir@linux.ibm.com
-Subject: [PATCH v4 7/9] powerpc: Set CPU device OF node before generic cacheinfo setup
-Date: Mon, 14 Dec 2026 16:13:51 +0530
-Message-ID: <20261214104354.200832-8-sshegde@linux.ibm.com>
-X-Mailer: git-send-email 2.54.0
-In-Reply-To: <20261214104354.200832-1-sshegde@linux.ibm.com>
-References: <20261214104354.200832-1-sshegde@linux.ibm.com>
+	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=VJz6e3Xo;
+	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=eDlu9Ekc
+Received: from pps.filterd (m0279872.ppops.net [127.0.0.1])
+	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BEAh5qm554456
+	for <linux-kernel@vger.kernel.org>; Mon, 14 Dec 2026 10:45:55 GMT
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
+	cc:content-transfer-encoding:content-type:date:from:in-reply-to
+	:message-id:mime-version:references:subject:to; s=qcppdkim1; bh=
+	RTHsc/vmBjCacK5Vd+SpTeXjEt2wmfzUSXVu6lzsJhs=; b=VJz6e3XosQ7qG1OP
+	Fykjgq2vZrhknls95l9CT/VQlypfsTpX0j+PIAS/LtnDAk5+0EEsyZ+Rwb9mT2qZ
+	a8zxMCnAa7ubyir52A8y8whZD5xgc3zibgdQ4IfE4AjZwgFU+8F7YaItRzQXSJu5
+	l9XtyhHQSyVzGS6lJa43MXX9dDUgCDa285yB9KR6814qIYiOxp0tP8MUddYWScVj
+	Y1grG0g1WljQ03C7AgyIBHY5rQM4SIHYZUwyWPflZtL7VDCjRSpMl1ytXurfIqz4
+	1fag9GcpId0pXuu/WNFBAoTk/PUervW7FvtNtvihNNP3hAPFCy+THV4RuUJQOoMB
+	fDsWAw==
+Received: from mail-pg1-f199.google.com (mail-pg1-f199.google.com [209.85.215.199])
+	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jj5vsht3b-1
+	(version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
+	for <linux-kernel@vger.kernel.org>; Mon, 14 Dec 2026 10:45:55 +0000 (GMT)
+Received: by mail-pg1-f199.google.com with SMTP id 41be03b00d2f7-ce0f6cf2a01so1814654a12.1
+        for <linux-kernel@vger.kernel.org>; Mon, 14 Dec 2026 02:45:54 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=oss.qualcomm.com; s=google; t=1797245154; x=1797849954; darn=vger.kernel.org;
+        h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
+         :content-type:mime-version:subject:date:from:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=RTHsc/vmBjCacK5Vd+SpTeXjEt2wmfzUSXVu6lzsJhs=;
+        b=eDlu9Ekcar6rUH2e6/SJogWEin4hcIAp5lgC37jnvt7PbL8plKxHWPh6buGBtx8XZo
+         ObowdiSnHB6dPgawMJGu+9eF0YTlkmH1+DGZRaMwvfQvOcTDkLv2CrTDLsnJuV1vvEbM
+         iow87gca+wWTz5Bn5494kNrh7kHNZAFNT06R5ovo/W1P3QLbuKr9L2CpHnh68N/1Lhqo
+         pyh2wA81tDNxwm7kh2gV8QpbqIvuAW/16rGDGQnzHL3Zy+A/wPzUVebbw+FpX0mFxeGL
+         OdOzRLFiT3A5mgXMLc2cMy4gIS63i+rs3CTDY0o5yvmlGLYm09zueqgSL/if8nBnetw4
+         MmNA==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797245154; x=1797849954;
+        h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
+         :content-type:mime-version:subject:date:from:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=RTHsc/vmBjCacK5Vd+SpTeXjEt2wmfzUSXVu6lzsJhs=;
+        b=YT6DupIy22v2DZSkRNFgz5z+Fi3siBr3jxyREjvl755yr6q97dMXaHdruDn4itkPJZ
+         Ih0u3Z9AisJPNhz3XeP3e0kbz1UHcAQnt4p365R7ah7/tRdMUUxo8Y2ZdWmj/Mybp0C6
+         9EYR7t9g8zeSuISMrOp5uJgGs4ZQRdaZy7PjbYMGkSPNM2arXxP6BpQF7IWnu5Yc1SOg
+         0Zw9jInj8KUYp6dNypYAdV5MAhZnufimpFtHHtskmgqQ94n2n35b5xhJA+gN8FYiagRA
+         scmIeWkxnAkC4Af1MDy9jb0dq+DPSaAc18bMLs7ynUfjGd1rteZT+p7mF100/C8Rl5q5
+         yerQ==
+X-Forwarded-Encrypted: i=1; AL+hErHnXg3bgYxU12RAAIzVSjCDasJJuINTNF4trDrduGLGdjiFNFPyuk6SjiOasxhC8uQw/lrfRqvhSAPoOe0=@vger.kernel.org
+X-Gm-Message-State: APuU4Z/VGh5TmhGblsGBWM6F3QsvTsf8NaEk//anmc2pLtRrj00GnuZg
+	chgO0LSE+p7e5KjISWoT86/ayJuzIiYmGP7B4xNbs8VWioVBW1Q1eB8mzplxPs2Io5BL8QYmCcp
+	UKnDOMkIuvpIYPnbLMjgzYEJTSK05TPBp9w/83anyRlbTMPXg2An39V1w+W/cvxufWBM=
+X-Gm-Gg: AZFdTZeDlC5PbVk4TikaYvpe5dmLhYVjPXc4NQBUEuokLjUOC4Um4+6niYxMozBjwkW
+	e02oQG4hzMj9JtNuKivp42QMxYC6XOQS3IqI8aSJFl2RxEXyclrN/mYm2NqymY3GYiR4hrrKhIJ
+	sBvd3NsaLAJungIVyjSeNHHTNfg9DI802IBKnrYXK2O7yjVq5ZqsRkVc0U7Ad5EsgdJHetWJ1OM
+	TNpRY2BUW62gIrydRcCCzgwIWvaeVsGXskzs/gReu1UaLKWDjBxg2ajiGyej/IF9LkOYwyp7Crm
+	NG5pIQfth+d9OS0qAAhhZBIt3nsS0h+uMXR9fJ7Bdhnq/Wgj3r2P3tSJb6qQ8MfId/hAgH1XYQY
+	CWXfipwfhbgiTHCyFXPVpPCSTA5d/Nc1V9JKhFYuaj3GEqBg/qUEGRvmtzkZuu85V7tsNWUdGgh
+	DBUStLB8UBDPtF7taUMbziupRHPuQy4q7wq78HhoNEVy8H4Ziydg==
+X-Received: by 2002:a05:6a20:258b:b0:414:1abc:6ea5 with SMTP id adf61e73a8af0-4233e540b87mr5354381637.2.1797245153941;
+        Mon, 14 Dec 2026 02:45:53 -0800 (PST)
+X-Received: by 2002:a05:6a20:258b:b0:414:1abc:6ea5 with SMTP id adf61e73a8af0-4233e540b87mr5354349637.2.1797245153474;
+        Mon, 14 Dec 2026 02:45:53 -0800 (PST)
+Received: from jiegan-gv.ap.qualcomm.com (tpe-colo-wan-fw-bordernet.qualcomm.com. [103.229.16.4])
+        by smtp.gmail.com with ESMTPSA id 41be03b00d2f7-ce1bbbcd84fsm3237735a12.7.2026.12.14.02.45.48
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Mon, 14 Dec 2026 02:45:53 -0800 (PST)
+From: Jie Gan <jie.gan@oss.qualcomm.com>
+Date: Mon, 14 Dec 2026 18:45:27 +0800
+Subject: [PATCH v25 1/8] coresight: core: refactor ctcu_get_active_port and
+ make it generic
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -98,145 +117,170 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-X-TM-AS-GCONF: 00
-X-Proofpoint-Reinject: loops=2 maxloops=12
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjE0MDA0MSBTYWx0ZWRfX6RjFjYc0Qs0j
- SgCLUvh5D2qeDjXyhsLpyw7ajj0eaqJx3uhaun33VFucHOG40L8bU74NKQnmBcFQA1hDlUWS4fw
- SbxN0Spvt7UB8o9NGsrVu+Zi2kdLWRw=
-X-Proofpoint-GUID: 3P0ce0S8xN9kc4dnMakyRCbgKyIpjy5w
-X-Authority-Analysis: v=2.4 cv=Z4N5j3RA c=1 sm=1 tr=0 ts=6b1fc8cb cx=c_pps
- a=5BHTudwdYE3Te8bg5FgnPg==:117 a=5BHTudwdYE3Te8bg5FgnPg==:17
- a=pUM-KoujPXoA:10 a=VkNPw1HP01LnGYTKEx00:22 a=RnoormkPH1_aCDwRdu11:22
- a=uAbxVGIbfxUO_5tXvNgY:22 a=VnNF1IyMAAAA:8 a=1_DBVXiUrCIOFcJ6DDgA:9
-X-Proofpoint-ORIG-GUID: aYdEM1_CpeiIy_Ys0HFFeGq_AEpHeG39
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjE0MDA0MSBTYWx0ZWRfXye66jpUAD6dR
- Nshlf0Q5koU7wEYnIsV7UX8FeY+H1NurHRZJnTplUdEnMQBuKMvKg9pNzECKBpRXqSjNxe375H2
- P162B+UxEfmSkJ0ShajY3XFsYED551jYbgTNYyzhvcqZzuzUEN7yvYTzr7eLi6nYzK/Q/lMcTph
- iXloz71i84m/7Oq638RL+5IX+qYmLGheojZRhFmGvBnFKpQwjXf4fXXbPKPjqf4bMA88hd6Wmdm
- DT9NTWcV5EyqscNKbPur8PzH7ta1avy0hUT/9OTAQu4sInIQwgXLS99vCTr1H0lwldBfn/ucrI5
- 7rlwzrg1r5rQqx0u6AVgeDqhIThvgN5Wom3kofxmuK6XEbMo/UDqkkYRIplFHNdQug0GpooCa7d
- xa6MNDjSMyckkqzFKyCwoAMYToefFV9xGiR18kqTwoNMMXOuZk4NLhkUgKmCEvNmjB8ZdYjfXHw
- H6dIS4pVl+tHl0axOPQ==
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+Message-Id: <20261214-enable-byte-cntr-for-ctcu-v25-1-3b2a3b132149@oss.qualcomm.com>
+References: <20261214-enable-byte-cntr-for-ctcu-v25-0-3b2a3b132149@oss.qualcomm.com>
+In-Reply-To: <20261214-enable-byte-cntr-for-ctcu-v25-0-3b2a3b132149@oss.qualcomm.com>
+To: Suzuki K Poulose <suzuki.poulose@arm.com>, Mike Leach <mike.leach@arm.com>,
+        James Clark <james.clark@linaro.org>, Leo Yan <leo.yan@arm.com>,
+        Alexander Shishkin <alexander.shishkin@linux.intel.com>,
+        Rob Herring <robh@kernel.org>,
+        Krzysztof Kozlowski <krzk+dt@kernel.org>,
+        Conor Dooley <conor+dt@kernel.org>,
+        Tingwei Zhang <tingwei.zhang@oss.qualcomm.com>,
+        Jie Gan <jie.gan@oss.qualcomm.com>,
+        Bjorn Andersson <andersson@kernel.org>,
+        Konrad Dybcio <konradybcio@kernel.org>,
+        Mao Jinlong <jinlong.mao@oss.qualcomm.com>,
+        Abel Vesa <abelvesa@kernel.org>,
+        Yuanfang Zhang <yuanfang.zhang@oss.qualcomm.com>
+Cc: coresight@lists.linaro.org, linux-arm-kernel@lists.infradead.org,
+        linux-kernel@vger.kernel.org, linux-arm-msm@vger.kernel.org,
+        devicetree@vger.kernel.org, linux-stm32@st-md-mailman.stormreply.com
+X-Mailer: b4 0.14.0
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1797245140; l=3915;
+ i=jie.gan@oss.qualcomm.com; s=20250909; h=from:subject:message-id;
+ bh=3Uwqt9nIi15hYmZdsAGB4OcxBt2OFIZh7OxWXtCF4X8=;
+ b=yCPoWO3eAYTxaMrrfuMeGI6dyCKdJWIqQ5oZriXwsgB0cO4gRdIOKAZRV7r0FOPEO+AILNA6M
+ w0WGZMIBkqRAE4z02RVcEeUFHV5zrk7tLJNl1bVCPasnVejD4SoNf9r
+X-Developer-Key: i=jie.gan@oss.qualcomm.com; a=ed25519;
+ pk=3LxxUZRPCNkvPDlWOvXfJNqNO4SfGdy3eghMb8puHuk=
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjE0MDA0MiBTYWx0ZWRfX6AKX/XG9KJG4
+ fztjLjrQ5IRVVB26z7nAaol8VzfIqLGDa9uMVLghmLOeH3QAwLpPUUPt9N9VdGnNiTxAPdqMbEY
+ Og4KFhzUXb0+WP5D7aAQ/RRVfHM6SGY=
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjE0MDA0MiBTYWx0ZWRfX3fGtt71cG2he
+ sDBeHevGK07P2stSknY+V547aonL5sX1o39x92FxyG2R+kpuawYSxSwmVONqHhpC+Ac6unSPEfA
+ YWFDzyeQH0pLvuXLG8pUXUkZvm+0UrKDlLagfah0kQ7djoyca22YaGYVV+SL3as8ghgR3SyQgWq
+ DG5do3uds0fljsjOwctV7+fIQC82E50LMUgewOwaTMmE5px1usA1QWuu3S+1vURXmqh14iBs4VM
+ elEnyOqOAKbO7BBjQ+tLGWZ64sXeA9N8cfjScH92lw4WH1Y/0r+zKfENRwRJaIubrvqC3cxETY+
+ DUVvCx46e+plxgRNPCslqZ+dxklfFnvDCkMAFgSqfEOPH7YWWF9Ukcq0oT0DLlSqVUpP3yP0U7+
+ uoiG/AgiuWa1jUA4X3ttPxHoYLJ72wsZw9vnHYh/j2LgCxXNdqFWdFrUMix0FRfp1ifUgx77Lqx
+ vp17m6DuvLZdFTsgS7w==
+X-Authority-Analysis: v=2.4 cv=CI2/zhrD c=1 sm=1 tr=0 ts=6b1fc8e3 cx=c_pps
+ a=Oh5Dbbf/trHjhBongsHeRQ==:117 a=nuhDOHQX5FNHPW3J6Bj6AA==:17
+ a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10 a=s4-Qcg_JpJYA:10
+ a=VkNPw1HP01LnGYTKEx00:22 a=u7WPNUs3qKkmUXheDGA7:22 a=yx91gb_oNiZeI1HMLzn7:22
+ a=7CQSdrXTAAAA:8 a=EUspDBNiAAAA:8 a=lyq7_Muqgj1vGRpOYO0A:9 a=QEXdDO2ut3YA:10
+ a=_Vgx9l1VpLgwpw_dHYaR:22 a=a-qgeE7W1pNrGK8U0ZQC:22
+X-Proofpoint-ORIG-GUID: ruxnjxvg5u7zy2jFgVbBRDCghGi2lJrl
+X-Proofpoint-GUID: ruxnjxvg5u7zy2jFgVbBRDCghGi2lJrl
 X-Proofpoint-Virus-Version: vendor=baseguard
  engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
  definitions=2026-12-14_02,2026-12-12_02,2025-10-01_01
 X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
- lowpriorityscore=0 clxscore=1015 malwarescore=0 phishscore=0 adultscore=0
- suspectscore=0 impostorscore=0 priorityscore=1501 spamscore=0 bulkscore=0
- classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
- reason=mlx scancount=1 engine=8.22.0-2612040000 definitions=main-2612140041
+ bulkscore=0 phishscore=0 spamscore=0 clxscore=1015 malwarescore=0
+ lowpriorityscore=0 impostorscore=0 priorityscore=1501 adultscore=0
+ suspectscore=0 classifier=typeunknown authscore=0 authtc= authcc=
+ route=outbound adjust=0 reason=mlx scancount=1 engine=8.22.0-2612040000
+ definitions=main-2612140042
 
-PowerPC currently associates a CPU device with its device-tree node from
-register_cpu_online(), which runs in the CPUHP_AP_ONLINE_DYN range.
+Remove ctcu_get_active_port from CTCU module and add it to the core
+framework.
 
-Generic cacheinfo runs earlier at CPUHP_AP_BASE_CACHEINFO_ONLINE. For a
-CPU added through pSeries DLPAR, the CPU device already exists but its
-of_node is still NULL. Consequently, of_cpu_device_node_get() cannot find
-the CPU node and generic cacheinfo prevents the CPU from coming online.
+The port number is crucial for the CTCU device to identify which ETR
+it serves. With the port number we can correctly get required parameters
+of the CTCU device in TMC module.
 
-Add an explicit PowerPC CPU hotplug state before
-CPUHP_AP_BASE_CACHEINFO_ONLINE and move the CPU-device OF-node
-association there. Keep the remaining PowerPC sysfs setup at its
-existing state.
-
-This also provides the correct teardown ordering: generic cacheinfo is
-removed before PowerPC releases the CPU device's OF-node referrence.
-
-Assisted-by: LLM
-Signed-off-by: Shrikanth Hegde <sshegde@linux.ibm.com>
+Reviewed-by: Mike Leach <mike.leach@arm.com>
+Signed-off-by: Jie Gan <jie.gan@oss.qualcomm.com>
 ---
- arch/powerpc/kernel/sysfs.c | 43 +++++++++++++++++++++++++++++++------
- include/linux/cpuhotplug.h  |  1 +
- 2 files changed, 38 insertions(+), 6 deletions(-)
+ drivers/hwtracing/coresight/coresight-core.c      | 27 +++++++++++++++++++++++
+ drivers/hwtracing/coresight/coresight-ctcu-core.c | 21 ++----------------
+ drivers/hwtracing/coresight/coresight-priv.h      |  2 ++
+ 3 files changed, 31 insertions(+), 19 deletions(-)
 
-diff --git a/arch/powerpc/kernel/sysfs.c b/arch/powerpc/kernel/sysfs.c
-index 2100c5e2c821..c49b5a5a3412 100644
---- a/arch/powerpc/kernel/sysfs.c
-+++ b/arch/powerpc/kernel/sysfs.c
-@@ -834,6 +834,32 @@ static void remove_idle_spurr_file(struct device *s)
- #define remove_idle_spurr_file(s)
- #endif /* CONFIG_PPC_PSERIES */
+diff --git a/drivers/hwtracing/coresight/coresight-core.c b/drivers/hwtracing/coresight/coresight-core.c
+index fc06756f2783..1bbc863cb4bd 100644
+--- a/drivers/hwtracing/coresight/coresight-core.c
++++ b/drivers/hwtracing/coresight/coresight-core.c
+@@ -773,6 +773,33 @@ struct coresight_device *coresight_get_sink(struct coresight_path *path)
+ }
+ EXPORT_SYMBOL_GPL(coresight_get_sink);
  
-+static int register_cpu_of_node(unsigned int cpu)
++/**
++ * coresight_get_in_port: Find the input port number at @remote where the @csdev
++ * device is connected to.
++ *
++ * @csdev: csdev of the device.
++ * @remote: csdev of the remote device which is connected to @csdev.
++ *
++ * Return: port number upon success or -EINVAL for fail.
++ */
++int coresight_get_in_port(struct coresight_device *csdev,
++			  struct coresight_device *remote)
 +{
-+	struct device *dev = get_cpu_device(cpu);
++	struct coresight_platform_data *pdata = remote->pdata;
++	int i;
 +
-+	if (!dev)
-+		return -ENODEV;
++	for (i = 0; i < pdata->nr_inconns; ++i) {
++		if (!pdata->in_conns[i])
++			continue;
 +
-+	if (!dev->of_node)
-+		dev->of_node = of_get_cpu_node(cpu, NULL);
++		if (pdata->in_conns[i]->src_dev == csdev)
++			return pdata->in_conns[i]->dest_port;
++	}
 +
-+	return 0;
++	return -EINVAL;
 +}
++EXPORT_SYMBOL_GPL(coresight_get_in_port);
 +
-+static int unregister_cpu_of_node(unsigned int cpu)
-+{
-+	struct device *dev = get_cpu_device(cpu);
-+
-+	if (!dev)
-+		return 0;
-+
-+	of_node_put(dev->of_node);
-+	dev->of_node = NULL;
-+
-+	return 0;
-+}
-+
- static int register_cpu_online(unsigned int cpu)
+ u32 coresight_get_sink_id(struct coresight_device *csdev)
  {
- 	struct cpu *c = &per_cpu(cpu_devices, cpu);
-@@ -841,10 +867,6 @@ static int register_cpu_online(unsigned int cpu)
- 	struct device_attribute *attrs, *pmc_attrs;
- 	int i, nattrs;
- 
--	/* For cpus present at boot a reference was already grabbed in register_cpu() */
--	if (!s->of_node)
--		s->of_node = of_get_cpu_node(cpu, NULL);
--
- #ifdef CONFIG_PPC64
- 	if (cpu_has_feature(CPU_FTR_SMT))
- 		device_create_file(s, &dev_attr_smt_snooze_delay);
-@@ -1025,8 +1047,6 @@ static int unregister_cpu_online(unsigned int cpu)
- 	}
- #endif
- 	cacheinfo_cpu_offline(cpu);
--	of_node_put(s->of_node);
--	s->of_node = NULL;
+ 	if (!csdev->ea)
+diff --git a/drivers/hwtracing/coresight/coresight-ctcu-core.c b/drivers/hwtracing/coresight/coresight-ctcu-core.c
+index 1f7c5eaf1f8d..d3aea32f822b 100644
+--- a/drivers/hwtracing/coresight/coresight-ctcu-core.c
++++ b/drivers/hwtracing/coresight/coresight-ctcu-core.c
+@@ -116,23 +116,6 @@ static int __ctcu_set_etr_traceid(struct coresight_device *csdev, u8 traceid, in
  	return 0;
  }
- #else /* !CONFIG_HOTPLUG_CPU */
-@@ -1173,6 +1193,17 @@ static int __init topology_init(void)
- 			device_create_file(&c->dev, &dev_attr_physical_id);
- 		}
+ 
+-/*
+- * Searching the sink device from helper's view in case there are multiple helper devices
+- * connected to the sink device.
+- */
+-static int ctcu_get_active_port(struct coresight_device *sink, struct coresight_device *helper)
+-{
+-	struct coresight_platform_data *pdata = helper->pdata;
+-	int i;
+-
+-	for (i = 0; i < pdata->nr_inconns; ++i) {
+-		if (pdata->in_conns[i]->src_dev == sink)
+-			return pdata->in_conns[i]->dest_port;
+-	}
+-
+-	return -EINVAL;
+-}
+-
+ static int ctcu_set_etr_traceid(struct coresight_device *csdev, struct coresight_path *path,
+ 				bool enable)
+ {
+@@ -145,8 +128,8 @@ static int ctcu_set_etr_traceid(struct coresight_device *csdev, struct coresight
+ 		return -EINVAL;
  	}
-+
-+	/*
-+	 * This must precede generic cacheinfo so
-+	 * of_cpu_device_node_get() can use cpu_dev->of_node.
-+	 */
-+	r = cpuhp_setup_state_nocalls(CPUHP_AP_POWERPC_OF_NODE_ONLINE,
-+				      "powerpc/of_node:online",
-+				      register_cpu_of_node,
-+				      unregister_cpu_of_node);
-+	WARN_ON(r < 0);
-+
- 	r = cpuhp_setup_state(CPUHP_AP_ONLINE_DYN, "powerpc/topology:online",
- 			      register_cpu_online, unregister_cpu_online);
- 	WARN_ON(r < 0);
-diff --git a/include/linux/cpuhotplug.h b/include/linux/cpuhotplug.h
-index 1b6dba159bb2..617ad3cde57f 100644
---- a/include/linux/cpuhotplug.h
-+++ b/include/linux/cpuhotplug.h
-@@ -231,6 +231,7 @@ enum cpuhp_state {
- 	CPUHP_AP_RANDOM_ONLINE,
- 	CPUHP_AP_RCUTREE_ONLINE,
- 	CPUHP_AP_KTHREADS_ONLINE,
-+	CPUHP_AP_POWERPC_OF_NODE_ONLINE,
- 	CPUHP_AP_BASE_CACHEINFO_ONLINE,
- 	CPUHP_AP_ONLINE_DYN,
- 	CPUHP_AP_ONLINE_DYN_END		= CPUHP_AP_ONLINE_DYN + 40,
+ 
+-	port_num = ctcu_get_active_port(sink, csdev);
+-	if (port_num < 0)
++	port_num = coresight_get_in_port(sink, csdev);
++	if (port_num < 0 || port_num >= ETR_MAX_NUM)
+ 		return -EINVAL;
+ 
+ 	dev_dbg(&csdev->dev, "traceid is %d\n", traceid);
+diff --git a/drivers/hwtracing/coresight/coresight-priv.h b/drivers/hwtracing/coresight/coresight-priv.h
+index edec5a7d2be3..fb0028b5517e 100644
+--- a/drivers/hwtracing/coresight/coresight-priv.h
++++ b/drivers/hwtracing/coresight/coresight-priv.h
+@@ -156,6 +156,8 @@ void coresight_remove_links(struct coresight_device *orig,
+ u32 coresight_get_sink_id(struct coresight_device *csdev);
+ int coresight_path_assign_trace_id(struct coresight_path *path,
+ 				   enum cs_mode mode);
++int coresight_get_in_port(struct coresight_device *csdev,
++			  struct coresight_device *remote);
+ 
+ #if IS_ENABLED(CONFIG_CORESIGHT_SOURCE_ETM3X)
+ int etm_readl_cp14(u32 off, unsigned int *val);
+
 -- 
-2.52.0
+2.34.1
 
