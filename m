@@ -1,58 +1,60 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.246.84.56
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797258745;
-	b=JjCJzakq/6JDM6jmOKgRdir6l3t4lJDs5Q40pAYUDLKETESLaCgAdE5bhniXr9OQYKQv
-	 i7MVIGzR/bl7yfi4nmfSrGtii5uYh/xcckeqAoCMcWD7jW6z+fFbnHomsk/ub3ANzPrCf
-	 +lizC2zIVXBhsuH+Jlh8Us8i+EIhfDYM3uEoGY1AVkO/V4rG6JbSUeLS83uYvuL3wh0Vx
-	 XnR+zHQbbci4ioPXACR3p93a8QgIJUb9u8bVV8CqGDSC/5yFhIPF+Fr8XN8M1Mriz2MSz
-	 YdRPdeMLb5WaGFznPL4KJbHoKnwjs9cE3aKB25skiWk0mAsymb2TmYlC0qIZm8T8nBg==
+	t=1797258751;
+	b=ZltFIIGl95K257fBRk6Z/+g5MIafy2OIKTZcUPeD5g5zlaaeM4iPdPqu4zqxyi3J6jPx
+	 Gn2lCoA9aPlvZH+O4ktj3IsjtLaUQW3r0xLo05OmcQ5RtKs/Q29tvWHJuo65sfC1msR+6
+	 2OG+7zgWb5SR+OrTsi2iL/GT84YJ+qgSKSF4G1bx5+f3b/h/G14uLUVPMW6OJtQVpQLmK
+	 tDIsssJhzEHC3h+hcvZbVbKhhStTeYUHXqF7ZNfmrYJKIiErCvwM37k7mdIhcsDDI/Hem
+	 E2aijhIHX/xOaljJt4+wDysEezcqX8URG8LX/o5UNwyxlyeMWgQbaDJV2XN7cXFwHfA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797258745;
-	h=DMARC-Filter:Received:Received:Received:DKIM-Signature:Message-ID:
-	 Date:MIME-Version:User-Agent:Subject:To:Cc:References:From:
-	 Content-Language:In-Reply-To:Content-Type:Content-Transfer-Encoding:
-	 X-Last-TLS-Session-Version;
-	bh=TSoViAAWnPzaZFNHLjCzCJCRDaqO8gW4gi2YbxdZqWo=;
-	b=IR7no/BLAD0xSYjIwvwSS8BwYr0t08mXp57XYOt3/Ndsdy4Gjjen3xBqRR/2hJL2fnjF
-	 HrL0qpJjxbVWXq5CrT0gx4ljbGeUARKK/OwSkXf7noattJIVcam4pu1+O70TqW2OxEgud
-	 xT6Q/F0CWR9L1GEQKKlaTotMMLTEpo3PAGX7Xp2qLa44UENouL6OgcGdfKpCpoBYnTwtr
-	 NXYzuY6e0/6pRGdsgEvwuTCORQURtGs9W4lF5KkhBw/gtvjR+iOFpSAynhOvJSlGzFxXj
-	 72ojLPyNdFGBWCebIK9xtpE9Iuo3bVCqrWnz7WsGIoP+1iAmXeEoawESi13st7VCCxA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797258751;
+	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
+	 MIME-Version:Content-Transfer-Encoding;
+	bh=LQkd60TQRmAJkmk5Uu86k561oPiq7BnwesoNhBkcdKA=;
+	b=U9d+B86UO3RkbL0S7GMlVXzsBJdzo3bpAFYCKmyavPV5YqnLyG1ocUwPwh79v/hVxBV2
+	 agydGpL87tkh+E33MDZ9/dH5QBrbg7hdtmCs7blAa/8qaEKbkPBKCohqIbHJjdRK/i76w
+	 obs5YG3N+FDN7uE4l6Uaq/4upmmj70Wkhw5Puj56elCA4OhToHTRTirEYQBaI18/tRj2n
+	 2msc6bx5rkXCA16FJs14eqGK53HuJAz13CMfdUx/F+qyeITaUiLhb6SFOsNBCmmoQyTeL
+	 I+wfZ6TBRhkuIzFYeR0RuJgERO6Dz+roP07l6QrQ99mhRKnfk207jT8jzDn3/BTx/Xg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=bootlin.com;
-	spf=pass smtp.mailfrom=bootlin.com;
-	dkim=pass header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=DKBW4M94;
-	arc=none smtp.remote-ip=185.246.84.56
-Received: from smtpout-02.galae.net (smtpout-02.galae.net [185.246.84.56])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=H65JX3HA;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8FB16606A32C;
-	Mon, 14 Dec 2026 14:32:24 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8FB16606A32C
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=bootlin.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=bootlin.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D3867606A32E;
+	Mon, 14 Dec 2026 14:32:31 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=DKBW4M94
-Received: from smtpout-01.galae.net (smtpout-01.galae.net [212.83.139.233])
-	by smtpout-02.galae.net (Postfix) with ESMTPS id 918CB1A1A9C;
-	Mon, 14 Dec 2026 14:32:22 +0000 (UTC)
-Received: from mail.galae.net (mail.galae.net [212.83.136.155])
-	by smtpout-01.galae.net (Postfix) with ESMTPS id 6368D60223;
-	Mon, 14 Dec 2026 14:32:22 +0000 (UTC)
-Received: from [127.0.0.1] (localhost [127.0.0.1]) by localhost (Mailerdaemon) with ESMTPSA id B66F511ED2DC2;
-	Mon, 14 Dec 2026 15:32:16 +0100 (CET)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=bootlin.com; s=dkim;
-	t=1797258741; h=from:subject:date:message-id:to:cc:mime-version:content-type:
-	 content-transfer-encoding:content-language:in-reply-to:references;
-	bh=TSoViAAWnPzaZFNHLjCzCJCRDaqO8gW4gi2YbxdZqWo=;
-	b=DKBW4M94EQXZP6z65J9uA5D8UU7xXiZG0Tadkm9mKxD6eI5eCBpkWCbMaCTN/jWeCZZ/yK
-	MZhdEGJcq0/EeKRqNJqs3tN+KLWtudhEiSzlnNLteMDCsRpG0dJVHo35iFVj71iFay6/y3
-	ltJV70yP0yzg9KdM6USgw3WmT1DRaZ/933mGw2tnEQXrHSjMJemCL92NOwMEv08uT2kQo4
-	mfdKEeQpjPr0U7x+Et27ApQv9fFNecfcZPRd1SOkJe5dIqF1j7P5NsvJl6QCnESLU8R8CN
-	qAkQu32HgdUQIZGd1nBXRiIEVe1bZuIzM+LS3tAAwJlzxVpI9yo13lqJhAr9rg==
-Message-ID: <eb0d529c-6b76-4404-92ec-1052e2936bcb@bootlin.com>
-Date: Mon, 14 Dec 2026 15:32:15 +0100
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=H65JX3HA
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 4ABF01F00936;
+	Mon, 14 Dec 2026 14:32:31 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797258751;
+	bh=LQkd60TQRmAJkmk5Uu86k561oPiq7BnwesoNhBkcdKA=;
+	h=From:To:Cc:Subject:Date;
+	b=H65JX3HAaPyWG3e6C535FWvlq1OX1eRbILuTk2Ip7HB7Z5xTdpDQHb9ykhAzyOOms
+	 KyN7iRVz5VTXjVx0H4q5MT9s1Jo9/eFEcJLEvK7VPJ7sYL4ByZ51Z29eu2vur0lCVi
+	 jXUHV+iajiABHTyMdJikk4wAzmzdhfBy5K/zp9s/alLe7DDb8c8BCpQTdvuPPzuFQi
+	 idiwKn8i3AY+wDse+K6iCV/u0Zvw7/TwbMihWTTi++CflaIt0jwD7wDSvjZlPRBnGA
+	 ws2bnWD7rYRm6zELB5oVn1R8rfLguaxgYoB6ggoBqPrmI3iOjf0KvGTvEK1oFHkP7Y
+	 ALzHqH9t6c2dg==
+From: Puranjay Mohan <puranjay@kernel.org>
+To: Will Deacon <will@kernel.org>,
+	Mark Rutland <mark.rutland@arm.com>
+Cc: Puranjay Mohan <puranjay@kernel.org>,
+	Rob Herring <robh@kernel.org>,
+	Anshuman Khandual <anshuman.khandual@arm.com>,
+	James Clark <james.clark@linaro.org>,
+	Kunal Pathak <kupathak@meta.com>,
+	Andrii Nakryiko <andrii@kernel.org>,
+	linux-arm-kernel@lists.infradead.org,
+	linux-perf-users@vger.kernel.org,
+	linux-kernel@vger.kernel.org
+Subject: [PATCH] perf: arm_brbe: Freeze on PMU overflow only when kernel branches are recorded
+Date: Mon, 14 Dec 2026 06:32:14 -0800
+Message-ID: <20261214143216.238361-1-puranjay@kernel.org>
+X-Mailer: git-send-email 2.53.1
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -62,42 +64,71 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Betterbird (Linux)
-Subject: Re: [PATCH net-next v2 2/8] net: pse-pd: Add helpers to convert
- between mW and uA
-To: Roman Kuzmitskii <roman@damex.org>
-Cc: netdev-bot+sashiko@kernel.org, o.rempel@pengutronix.de,
- andrew+netdev@lunn.ch, davem@davemloft.net, edumazet@kernel.org,
- kuba@kernel.org, pabeni@redhat.com, robh@kernel.org, krzk+dt@kernel.org,
- conor+dt@kernel.org, maxime.chevallier@bootlin.com,
- thomas.petazzoni@bootlin.com, netdev@vger.kernel.org,
- linux-kernel@vger.kernel.org, Phil.Edworthy@addsecure.com,
- devicetree@vger.kernel.org
-References: <c13bed0e-4684-4401-a292-f710de933804@bootlin.com>
- <89BDB1B7-5D9D-4948-9B09-E6EEC7370A35@damex.org>
-From: Kory Maincent <kory.maincent@bootlin.com>
-Content-Language: en-US
-In-Reply-To: <89BDB1B7-5D9D-4948-9B09-E6EEC7370A35@damex.org>
-Content-Type: text/plain; charset=UTF-8; format=flowed
 Content-Transfer-Encoding: 8bit
-X-Last-TLS-Session-Version: TLSv1.3
 
+BRBCR_ELx.FZP is set for every branch stack event, so the branch records
+stop at the counter overflow, while the sampled IP and callchain are
+taken when the interrupt is taken. Branches in between make the newest
+branch record disagree with the callchain leaf.
 
+The freeze keeps the overflow handler's branches out of the records,
+which only matters when EL1/EL2 branches are recorded. With only EL0
+recording enabled, neither the handler's branches nor the exception into
+it and the return from it are recorded, since exception and exception
+return records are only enabled together with kernel branches.
 
-On 12/10/26 20:38, Roman Kuzmitskii wrote:
-> Lets ignore passive poe
-> 
-> Many devices easily handle +/-20% ir similar spikes. I have devices that handle between 40v and 57v easily.
-> 
-> Those are rate for 48v on box. 802.3af seem to want 44-57v
+Set FZP only when the merged BRBCR value, which is shared by all events
+on the CPU, enables EL1/EL2 recording. With FZP clear, BRBE is no longer
+already paused when the interrupt handler calls brbe_disable(), but the
+ISB in the PMCR write that follows it still orders the pause before the
+records are read, so only the comment needs updating.
 
-Can you give me one chip example?
-I have just verified and the one currently supported upstream follow the 
-44V minimum standard.
+On a Neoverse V3AE system, with system-wide perf record -e br_retired:u
+-j any,u --call-graph fp, llvm-profgen rejects 76% of the samples as
+bogus traces with the freeze, and none without it.
 
-Regards,
+Suggested-by: Kunal Pathak <kupathak@meta.com>
+Signed-off-by: Puranjay Mohan <puranjay@kernel.org>
+---
+ drivers/perf/arm_brbe.c | 9 ++++++---
+ 1 file changed, 6 insertions(+), 3 deletions(-)
+
+diff --git a/drivers/perf/arm_brbe.c b/drivers/perf/arm_brbe.c
+index 2ee0d8e0c5327..974707f05283c 100644
+--- a/drivers/perf/arm_brbe.c
++++ b/drivers/perf/arm_brbe.c
+@@ -376,7 +376,7 @@ static u64 branch_type_to_brbfcr(int branch_type)
+  */
+ static u64 branch_type_to_brbcr(int branch_type)
+ {
+-	u64 brbcr = BRBCR_ELx_FZP | BRBCR_ELx_DEFAULT_TS;
++	u64 brbcr = BRBCR_ELx_DEFAULT_TS;
+ 
+ 	if (branch_type & PERF_SAMPLE_BRANCH_USER)
+ 		brbcr |= BRBCR_ELx_E0BRE;
+@@ -511,6 +511,10 @@ void brbe_enable(const struct arm_pmu *arm_pmu)
+ 		}
+ 	}
+ 
++	/* Freeze only if the overflow handler's branches can be recorded */
++	if (brbcr & BRBCR_ELx_ExBRE)
++		brbcr |= BRBCR_ELx_FZP;
++
+ 	/*
+ 	 * In VHE mode with MDCR_EL2.HPMN equal to PMCR_EL0.N, BRBCR_EL1.FZP
+ 	 * controls freezing the branch records on counter overflow rather than
+@@ -536,8 +540,7 @@ void brbe_disable(void)
+ {
+ 	/*
+ 	 * No need for synchronization here as synchronization in PMCR write
+-	 * ensures ordering and in the interrupt handler this is a NOP as
+-	 * we're already paused.
++	 * ensures ordering.
+ 	 */
+ 	write_sysreg_s(BRBFCR_EL1_PAUSED, SYS_BRBFCR_EL1);
+ 	write_sysreg_s(0, SYS_BRBCR_EL1);
+
+base-commit: 1fb5bfd9ccd2b50ce6476f1a6a663342b9f36ce3
 -- 
-Köry Maincent, Bootlin
-Embedded Linux and kernel engineering
-https://bootlin.com
+2.53.1-Meta
 
