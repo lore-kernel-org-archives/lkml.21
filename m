@@ -1,63 +1,57 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=117.135.210.2
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797269667;
-	b=zXCQwG59TTlR0MFpS/KcNKGYLEVdG/fGHyIHppFtSHmTzBU/nNA6OCLu1C4EsuWLb7As
-	 X8KZ0uYX5ZNQJclY7VNZr5I/4ojp7P9h1QWQ86PWhYjpWSVQ93CsogLlteumE60mOC72z
-	 tVaZumxR3UX/FclqMc32nemH7qZrX+obgkKRjlP8D0THjNSTiy0A6twy+kII1GhCbxquR
-	 TZleo2z1i0U36QkmRcRIk+Q/0Nrru+hfp0U2reKEeScWRDXO0a0xiEpuJJvLJf+wz8ymi
-	 PLBbRT42BVPoPK2wy0X1Qu1vCrKfSeBulp/rhCG5UEtIbyapW0QjNL1pK9OjQmC+lUA==
+	t=1797269673;
+	b=qxmszjuqYTaaDhOwSiCZbsYyRZMbB/QLE0OhFdPSE3Z1toKQaPUMRfbEo8zGpcZ1XWR7
+	 2FwBlqBtbRTwpLCASuwJYI9yK5iHdw/Nj0ANC/hdV7DLv4IwOLYlf9ylfCIz+zFLqK/+c
+	 0neDfS9crW4zghdXQAIDVtEjsiCKTJ9NonbpxIGDPrSM6vF3ltevyooyy2W7GpHMjd0iv
+	 0hAS6TW9nSdf79tF7uTXPp5NjtUsnEBb0oYyTlIhK30dLtiCisfS8u2mfzSSefrmSzP4H
+	 pKfu3LTmfwYlYixn0TCHgqw1Hxjus0LjxRtoBfevxUJATu+eItMM7UZhowHR8LEQMsA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797269667;
-	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
-	 Message-Id:X-Mailer:MIME-Version:Content-Transfer-Encoding:
-	 X-CM-TRANSID:X-Coremail-Antispam:X-CM-SenderInfo;
-	bh=bhszOkyao41iYzVlzoQHIW7r8UdxnbjHIdK4TugKBr0=;
-	b=yEYRN3ef8H3sMkaMXUdiRVz1Ja4sIapDipqP6guL/571EgSuC7SNW+LV+/CbbiD0dvNA
-	 E3+7H0mTThjNSaaLhab4X3U2jD6uk0cBLdYztmBCevYJGC6PHVR9z8yIAZc8fE4IgDt66
-	 HcpzQaQjaXw93sUsPLczKzqAm+JKnV2PAmPxkROn7iGCUPbJBTrE3FXDDDbODOHFzS8dq
-	 UtqceCN82m5NZUpaWNQWb6g4viufyHARxOY2ZnMTgAu+OBXrfPSBCZya4dUXukt2YyXmu
-	 VOynFEUDSHIEFLIZqKeetFha3RRsZb2ejrBSjx0fHqnrFCEiUVHAHLBHBuH4829tthw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797269673;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
+	 MIME-Version:Date;
+	bh=YPI3J+aUPrDPLBshVC6rr4ABTnJr1XdsBQiW+AMZomc=;
+	b=t8Lhb88TMRWFQgs4PtFLc7O81iuA2GHchy3SguX6FeeF+Dpmo96OlIAX9+OZr/7My2iQ
+	 1Y3822aY4fg43J6R/u1aHqXWxvZwB+4EbumfM9oU11sPiVS8I0cIe20HH8IyE3iBemG4U
+	 0RhQghas2yXxOnGztv22tIx7K5FZvPEnkZo0MkPkTEdjFrOkGw59ms62gb9bXw9azQQVa
+	 COSh/R20wVVyTEumAHzPciVKsuJMpp+UnaCUhxqiW/GAQpjUvkwQIKuPUz1BxyWzd5pYM
+	 U0n19V6tVhIHKmooMW6bsWekHnvNpXZX7b9CQLhm3p0+mMB3iKlu2x4rp1KhYZOfgZw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=163.com;
-	spf=pass smtp.mailfrom=163.com;
-	dkim=pass header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=REkZ75pV;
-	arc=none smtp.remote-ip=117.135.210.2
-Received: from m16.mail.163.com (m16.mail.163.com [117.135.210.2])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=RvFhcO8a;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BB544606A31D;
-	Mon, 14 Dec 2026 17:34:23 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org BB544606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=163.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=163.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AEE66606A31D;
+	Mon, 14 Dec 2026 17:34:33 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=REkZ75pV
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=163.com;
-	s=s110527; h=From:To:Subject:Date:Message-Id:MIME-Version; bh=bh
-	szOkyao41iYzVlzoQHIW7r8UdxnbjHIdK4TugKBr0=; b=REkZ75pVbbGczNchpj
-	q5636vGYWFhl31HBMGM7iry8iNmQKpt60Wif9uF1Qs9KFWtJx5rv3elfyRRh8yDk
-	ETGeprsch0sef8uZT5GcaRYOlZ1Qi4p+P5cZOOC9RPGHEKlM0huzw0lIKnCZUEqV
-	Hz6Mxu8K8Ntk7vyezzIRajtXk=
-Received: from iymb-virtual-machine.localdomain (unknown [])
-	by gzga-smtp-mtada-g1-1 (Coremail) with SMTP id _____wDHl_xsKCBrt2u7OA--.13278S4;
-	Tue, 15 Dec 2026 01:33:33 +0800 (CST)
-From: iymbai@163.com
-To: Catalin Marinas <catalin.marinas@arm.com>,
-	Will Deacon <will@kernel.org>
-Cc: Peter Zijlstra <peterz@infradead.org>,
-	Ingo Molnar <mingo@redhat.com>,
-	Arnaldo Carvalho de Melo <acme@kernel.org>,
-	Mark Rutland <mark.rutland@arm.com>,
-	linux-arm-kernel@lists.infradead.org,
-	linux-perf-users@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
-	Bai Yuanming <iymbai@163.com>,
-	stable@vger.kernel.org
-Subject: [PATCH] arm64: hw_breakpoint: Fix single-stepping for per-cpu events
-Date: Tue, 15 Dec 2026 01:33:32 +0800
-Message-Id: <20261214173332.7-1-iymbai@163.com>
-X-Mailer: git-send-email 2.34.1
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=RvFhcO8a
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 48DA21F01564;
+	Mon, 14 Dec 2026 17:34:33 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797269673;
+	bh=YPI3J+aUPrDPLBshVC6rr4ABTnJr1XdsBQiW+AMZomc=;
+	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+	b=RvFhcO8asWQVXG9UDae5rxZekJ6iPQglCcN5KJuSkpGekjuMIi/YrjjKtaFG3OFJS
+	 hMqrGry/7mp58hEHxZdTmZuOeVaxn9DkpTwDhH10/fPR0hjsO891E+qAAGuoPYIicK
+	 Z5Ghaf28LIZF4D7qcjrJfcpBAtVH5vTCTBXykxqGO11FlzDbktqeL5cEeoeVe8ymv6
+	 pgE8L0d8SxJJYb7Z8BDA41B91jhEn3WuOZetdhtQz6GGhii2eVXsHhksu0ksUxBloa
+	 wCGyQuGAQR1CdiN88FJAPGdvHqAWQV4gARCzEeUD2tEmd0LUBFbkIYYwxgHHeVZdo3
+	 RuUHxFxF9Suzg==
+Message-ID: <sashiko-outbox-269168@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH v16 56/58] selftests/sched: Test a deboost during a
+ rebuild in deadline_bw_test
+Reply-To: sashiko-reviews@lists.linux.dev
+To: "Mathieu Desnoyers" <mathieu.desnoyers@efficios.com>
+Cc: linux-rt-devel@lists.linux.dev, tj@kernel.org, hannes@cmpxchg.org, mkoutny@suse.com, linux-kernel@vger.kernel.org
+In-Reply-To: <c3c7d0d0087493527cdf0cea36f09e543727c770.1797258820.git.mathieu.desnoyers@efficios.com>
+References: <cover.1797258819.git.mathieu.desnoyers@efficios.com>
+ <c3c7d0d0087493527cdf0cea36f09e543727c770.1797258820.git.mathieu.desnoyers@efficios.com>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -67,123 +61,92 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-X-CM-TRANSID:_____wDHl_xsKCBrt2u7OA--.13278S4
-X-Coremail-Antispam: 1Uf129KBjvJXoW3Gr45KF1ktr15CFy8JF47urg_yoW7Zrykpr
-	ZIvrnYyr4DGry29wnIvw1jyF13Cws7ZrW5KF1kt3yFy34Y9ry3WF4kW345JrW5Cr97Xa4Y
-	yrWjqFy8ZFWUZaDanT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
-	9KBjDUYxBIdaVFxhVjvjDU0xZFpf9x0pEv38UUUUUU=
-X-CM-SenderInfo: xl1putrl6rljoofrz/xtbC+g0I12sgKG3yVQAA3B
+Date: Mon, 14 Dec 2026 17:34:32 +0000
 
-From: Bai Yuanming <iymbai@163.com>
+Thank you for your contribution! Sashiko AI review found 2 potential
+issues to consider:
+- [Medium] selftests/sched: unscaled spin_ns() breaks 0-lag assumption
+  in race_t()
+- [Low] selftests/sched: unbounded dmax latches stalls in
+  pi_deboost_during_rebuild()
+--
 
-Per-cpu kernel watchpoints (hw.target == NULL), created via
-perf_event_create_kernel_counter() with a custom overflow handler, receive
-no single-step recovery: every hit re-executes the watched instruction,
-pinning the task in an exception storm. perf_event_alloc() sets hw.target
-only when a task is supplied, so a NULL target marks a per-cpu event.
+commit 3ff13f93fb7f5c9b05ef00fd745a6807dbe7edcf
+Author: Mathieu Desnoyers <mathieu.desnoyers@efficios.com>
 
-do_breakpoint() and watchpoint_report() only take a step for
-is_default_overflow_handler() -- the default overflow handler path, used
-by perf_event_open() and kernel counters without a custom callback.
-watchpoint_report() also steps when a kernel-mode uaccess hits an EL0
-watchpoint, since userspace cannot step that access. A custom overflow
-handler cannot perform the step itself: recovery needs private
-hw_breakpoint.c helpers, and perf core does not single-step breakpoint
-events.
+selftests/sched: Test a deboost during a rebuild in deadline_bw_test
 
-The in-tree samples/hw_breakpoint/data_breakpoint.c registers a per-cpu
-watchpoint via register_wide_hw_breakpoint() with a custom handler. On
-v6.19 (qemu-system-aarch64 TCG, -M virt, 2 CPUs), loading it with
-"insmod data_breakpoint.ko ksym=dirty_writeback_interval" (the default
-ksym=jiffies fails because __symbol_get() only accepts GPL-only symbols)
-and writing the watched kernel unsigned int via
-"echo 600 > /proc/sys/vm/dirty_writeback_centisecs" freezes PID 1: at
-least 14,640 handler reports were visible while printk dropped 6,799,364
-messages; the host timeout reaped the VM at 239.6 s, 208 s after the
-first hit. With the patch, the same write produces 3 hits, each followed
-by a managed single step, and returns.
+This commit adds the pi_deboost_during_rebuild test case to
+deadline_bw_test to verify that a root domain retains a departing task's
+bandwidth until its 0-lag time when a PI deboost races with a cpuset
+accounting rebuild.
 
-A per-cpu counter module quantifies this. Unpatched, 1,738,484 watchpoint
-hits make no store progress, and the first "alive" marker appears only
-37.8 s after start--after our harness left its test sequence and entered
-teardown, so it is an artifact rather than recovery. Patched, 100,000
-stores complete in 3.3 s with 100,449 watchpoint hits (about 1.004 per
-store), each followed by a framework-managed single step. The unpatched
-PASS line is likewise a teardown artifact; the userspace default-handler
-control passes in both runs.
+> diff --git a/tools/testing/selftests/sched/deadline/deadline_bw_test.c b/=
+tools/testing/selftests/sched/deadline/deadline_bw_test.c
+> index 40d9b9e451e9d..a0f8dedf6956e 100644
+> --- a/tools/testing/selftests/sched/deadline/deadline_bw_test.c
+> +++ b/tools/testing/selftests/sched/deadline/deadline_bw_test.c
 
-The fix extends the default handler's stepping policy to per-cpu events:
-per-cpu events have no userspace/ptrace consumer to manage stepping, so the
-framework steps them. Per-task events (notably ptrace/GDB custom-handler
-breakpoints) keep their existing semantics, and default-handler events are
-unaffected.
+[ ... ]
 
-do_breakpoint() has the same gate and gets the same change, though it was
-not separately reproduced: hw_breakpoint_arch_parse() rejects per-task EL1
-breakpoints, so for custom-handler EL1 execute breakpoints the per-cpu case
-is the only reachable one and needs the same stepping. In
-do_watchpoint(), a later match overwrites step with '=' rather than OR-ing
-it; that pre-existing limitation is out of scope for this patch.
+> @@ -13362,6 +13362,417 @@ static int affinity_vs_setattr(void)
+>  	return ret;
+>  }
 
-A 2017 series by Pratyush Anand gated stepping on
-is_default_overflow_handler(bp) ||
-(!user_mode(regs) && bp->overflow_handler). It was not merged because
-changing the handler policy breaks userspace such as GDB, and Mark
-Rutland objected to keying on regs, suggesting an event flag. Keying on
-!hw.target instead keeps GDB's per-task events out of scope. A 2023
-BPF-only fix (d11a69873d9a, "hw_breakpoint: fix single-stepping when
-using bpf_overflow_handler") added uses_default_overflow_handler(),
-removed in 2024 by 76f6d5884582; current kernels are back to the gate
-whose current form (1879445dfa7b, v4.7) is an equivalent rename of the
-original !bp->overflow_handler test.
+[ ... ]
 
-For custom overflow handlers the gate is unchanged since v3.7. This patch
-is arm64-only; arch/arm has the same gate but is not addressed or
-reproduced here. It applies directly to v6.1 and v6.12; v6.6 still uses
-uses_default_overflow_handler() from the BPF fix, so its backport must
-replace is_default_overflow_handler() with that helper to avoid
-regressing BPF single-stepping.
+> +			if (set_deadline(0, RACE_T_RUNTIME, RACE_T_PERIOD)) {
+> +				set_flag(&rs->t_ready, -i);
+> +				continue;
+> +			}
+> +			/* 2ms left: the 0-lag time is 20ms before the deadline. */
+> +			spin_ns(RACE_T_RUNTIME - 2 * NSEC_PER_MSEC);
+> +			set_flag(&rs->t_ready, i);
 
-Fixes: 478fcb2cdb23 ("arm64: Debugging support")
-Cc: stable@vger.kernel.org
-Signed-off-by: Bai Yuanming <iymbai@163.com>
----
- arch/arm64/kernel/hw_breakpoint.c | 14 ++++++++++++--
- 1 file changed, 12 insertions(+), 2 deletions(-)
+[Severity: Medium]
+Can spin_ns() leave more than 2ms of scaled dl_se->runtime on systems with
+frequency or CPU capacity scaling?
 
-diff --git a/arch/arm64/kernel/hw_breakpoint.c b/arch/arm64/kernel/hw_breakpoint.c
-index ab76b36..5f6f2e5 100644
---- a/arch/arm64/kernel/hw_breakpoint.c
-+++ b/arch/arm64/kernel/hw_breakpoint.c
-@@ -655,7 +655,12 @@ void do_breakpoint(unsigned long esr, struct pt_regs *regs)
- 		perf_bp_event(bp, regs);
- 
- 		/* Do we need to handle the stepping? */
--		if (is_default_overflow_handler(bp))
-+		/*
-+		 * Per-cpu events (no task target) have no userspace/ptrace
-+		 * consumer to manage stepping, so the framework must step
-+		 * them as it does for the default handler.
-+		 */
-+		if (is_default_overflow_handler(bp) || !bp->hw.target)
- 			step = 1;
- unlock:
- 		rcu_read_unlock();
-@@ -732,7 +737,12 @@ static u64 get_distance_from_watchpoint(unsigned long addr, u64 val,
- static int watchpoint_report(struct perf_event *wp, unsigned long addr,
- 			     struct pt_regs *regs)
- {
--	int step = is_default_overflow_handler(wp);
-+	/*
-+	 * Per-cpu events (no task target) have no userspace/ptrace
-+	 * consumer to manage stepping, so the framework must step
-+	 * them as it does for the default handler.
-+	 */
-+	int step = is_default_overflow_handler(wp) || !wp->hw.target;
- 	struct arch_hw_breakpoint *info = counter_arch_bp(wp);
- 
- 	info->trigger = addr;
--- 
-1.8.3.1
+dl_scaled_delta_exec() scales non-reclaiming SCHED_DEADLINE execution by
+arch_scale_freq_capacity() and arch_scale_cpu_capacity(), while spin_ns()
+uses unscaled CLOCK_THREAD_CPUTIME_ID.  On bare-metal CPUs running below
+full frequency or capacity, 18ms of spinning leaves extra scaled runtime.
 
+dl_time_to_zerolag() then places T's 0-lag time proportionally earlier than
+the hardcoded t_go + 180ms skip guard in pi_deboost_during_rebuild().  If R
+legitimately drops T before total_bw_of() finishes, the guard evaluates
+false and the test reports a false "T is missing" failure.
+
+Since this case already requires CONFIG_SCHED_DEBUG, could it use
+dl_runtime_left() to compute T's actual 0-lag bound?
+
+[ ... ]
+
+> +		/* Leave W 20ms to block, then aim its timeout at the write. */
+> +		lead =3D (int64_t)((double)rand() / RAND_MAX * 1.2 * dmax);
+> +		abs =3D realtime_ns() + 20 * NSEC_PER_MSEC + dmax;
+> +		rs->w_abs =3D abs;
+
+[ ... ]
+
+> +		d =3D now_ns() - m0;
+> +		if (d > dmax)
+> +			dmax =3D d;
+
+[Severity: Low]
+Should dmax be capped or decayed so a single slow toggle_q() call does not
+poison the rest of the 25s run?
+
+Both the warmup and main loops monotonically latch the maximum write
+duration into dmax.  If one cpuset.cpus.partition write stalls (for
+instance from VM preemption or a slow RCU grace period during
+rebuild_sched_domains()), dmax stays inflated for all remaining rounds.
+
+Once dmax reaches around 142ms, abs lands past T's 180ms 0-lag time and
+every remaining round is skipped, leaving the race untested.  Above 100ms,
+lead can also exceed 20ms + dmax, putting abs - lead in the past so
+toggle_q() runs and finishes before W's timeout.
+
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/cover.1797258819.gi=
+t.mathieu.desnoyers@efficios.com?part=3D56
