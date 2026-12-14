@@ -1,46 +1,46 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=13.77.154.182
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797247108;
-	b=dU96BC4MTT4VLfILpW+VYTcjbGvobdlwediAHCR8U2XdAd8ovjF1nLI2M77Kk4yiszKu
-	 to2DBlTZ/4wu6DhFtBEpu3T3dSWS+IJ4m85OjnnelmRhis/LgvYz4lqre2t80pmDRWOht
-	 AcCA7DdpjXzNcZQGDkU8Jj04EeS4bzrYFM0RpeT/j5ezqOR15JlikRAbXu3UnjFkj479y
-	 5lTFZAaId1Va9j9Be6cD2CkPpr3MNK3encAl/UjHm9YMhxC9Jynp9wlopgTp1oMu+dWa+
-	 T+NQUWiUo0qNVuWntTQg2f5XSNh8zi5zITAUhv/yZsPPYwz6nSQn5BWTa6hGlIRZ5VA==
+	t=1797247109;
+	b=kt/oLDVWA8bTQpXiNP6tGKAcPAR2XGpre+k7FvEnFQGptAilE1chFaHnTVHdWK9tN7Ga
+	 rAT2quGZGMSi82/hBM4k5f4z9tbgNrkAOjQCbJKeCEekjC/eXVU61kgP3ZihPR4NVSfAV
+	 Je5SiMwWWJEtcnmK/MD06VlmcqqfO912uCSU4B/8QfjjcN1PITCoAR7mBRfOB9/j3sOiJ
+	 eDUl5do2rnQ7i3pT3qdCt03t9crIB6zFAG85MHq7xV4Ez4ONpGovYedGY0UVmCIH2OD/g
+	 qWWHrs5cjytr36gys0evJ/S3JIM+J0U3ElYs6vEuyoIn6UwqgIx5bbt/gyqqjlysT0A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797247108;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797247109;
 	h=DMARC-Filter:Received:DKIM-Filter:DKIM-Signature:From:To:Subject:
 	 Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
 	 Content-Transfer-Encoding:X-Spam-Status:X-Spam-Checker-Version;
-	bh=J1ugD7xMGmqM0wVbtsspGEFIG/dzXaCmt3PwKjY8+H8=;
-	b=elqcok5yTMrDB7gFMRD82xgBH8Htd6m4ByucNuqlPQNplnVCE/YriPb23InIynH0Qztx
-	 piiAENwWI98bHcRIeFvLORfO0rfV7xlgVhKZm+78dBgO5htTrXDkhCOUyh8tLo0eweB55
-	 Y2+amwB+pQYT6lSlYwT+tjxjD1COuU2xvVqKAeeZDyZI6w3kIrmT7WJOob5j+siVTEU6A
-	 7RS2csrUvSHAU2uuR3Qjxxx3HMoD5wcWxmncxKEc2qj8xHkhMwNwpeImi2OmlEeCM18Dg
-	 vO0JYTLzAGBA0L/vbjsBiyGKtVfAxDZOHkMsmP2xB1+Lna3iWMWPjNkicb2UDM/4Z9w==
+	bh=CUu8gnwTX23kwTj/WLsUcVfcIxcjbedHJoSg1hDdgto=;
+	b=L/07oUbexbbhlY8HS0hgWpqiHbR7y44meTBbLaAbx9F57InrYpsFdAs95ijXHGrTrNZt
+	 mQrkffQ49sD7zg3TYqaiASuapvWCpyyQmgQJMI5zF/A3RmvyUYuWHuMhAQgiOwLup7P/v
+	 nX0sKG+YTa0kYiYycnOK+cwZMaE+0IPT33ig8mrB86NN0wXj2yGdbicRYyrXK2vn9lu/m
+	 XenjP8DprVk9XdEGt2zLszid4CllTblqZr/hNW7E9n514vlXye2Lt/Gcncim9PE8mGf+W
+	 IqDA7hWt45DkGblywEopaJwWZBAFGLyUMzQZxAgyz5rzU28rb9CcAZLu/gX4h3v6btQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=linux.microsoft.com;
 	spf=pass smtp.mailfrom=linux.microsoft.com;
-	dkim=pass header.d=linux.microsoft.com header.i=@linux.microsoft.com header.a=rsa-sha256 header.s=default header.b="kFl/3Jld";
+	dkim=pass header.d=linux.microsoft.com header.i=@linux.microsoft.com header.a=rsa-sha256 header.s=default header.b=rjXnm1lX;
 	arc=none smtp.remote-ip=13.77.154.182
 Received: from linux.microsoft.com (linux.microsoft.com [13.77.154.182])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id AF27A606A6AA;
-	Mon, 14 Dec 2026 11:18:24 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org AF27A606A6AA
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 234D1606A6B3;
+	Mon, 14 Dec 2026 11:18:25 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 234D1606A6B3
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.microsoft.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.microsoft.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linux.microsoft.com header.i=@linux.microsoft.com header.a=rsa-sha256 header.s=default header.b=kFl/3Jld
+	dkim=pass (1024-bit key) header.d=linux.microsoft.com header.i=@linux.microsoft.com header.a=rsa-sha256 header.s=default header.b=rjXnm1lX
 Received: from linuxonhyperv3.guj3yctzbm1etfxqx2vob5hsef.xx.internal.cloudapp.net (linux.microsoft.com [13.77.154.182])
-	by linux.microsoft.com (Postfix) with ESMTPSA id DB6EB20B716B;
-	Mon, 14 Dec 2026 03:18:17 -0800 (PST)
-DKIM-Filter: OpenDKIM Filter v2.11.0 linux.microsoft.com DB6EB20B716B
+	by linux.microsoft.com (Postfix) with ESMTPSA id CCF8520B716D;
+	Mon, 14 Dec 2026 03:18:18 -0800 (PST)
+DKIM-Filter: OpenDKIM Filter v2.11.0 linux.microsoft.com CCF8520B716D
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linux.microsoft.com;
-	s=default; t=1797247097;
-	bh=J1ugD7xMGmqM0wVbtsspGEFIG/dzXaCmt3PwKjY8+H8=;
+	s=default; t=1797247098;
+	bh=CUu8gnwTX23kwTj/WLsUcVfcIxcjbedHJoSg1hDdgto=;
 	h=From:To:Subject:Date:In-Reply-To:References:From;
-	b=kFl/3Jld0HanXcUx2df3dq6LEejPhA5UaoKCUT9oX7LnRDohx080NORYDsoY3i7Py
-	 Fxg3Dqfxm023e7zXmfFpCyrbnM4qnZDm8P3JrTbGQg2HtXq1t9ZsG2kJaS2B7EFQML
-	 2eToRfxudDI4eds69K/9huRIR8kRLUEdR7iVOfoI=
+	b=rjXnm1lXVSp4O6jE4yznDQ+Bw56WwUZJtQE6JjhfxY3ybL4KpVLQ3BwVrAgZRfG/D
+	 m3kpdcBHq2ASrUr4LdhlEO3ggMgL5On07jtasPqe3JLPRqvjZQQ1yJ+OIrw46rQ0Np
+	 AmS8ynKfryaVLilEQcpK5yy4K0mBDtmxGDLFTEBQ=
 From: Prasanna Kumar T S M <ptsm@linux.microsoft.com>
 To: ptsm@linux.microsoft.com,
 	corbet@lwn.net,
@@ -74,9 +74,9 @@ To: ptsm@linux.microsoft.com,
 	ssengar@linux.microsoft.com,
 	asdesai@microsoft.com,
 	tgopinath@linux.microsoft.com
-Subject: [RFC PATCH 1/3] nmi: decouple backtrace stall-check hooks from NMI_CHECK_CPU
-Date: Mon, 14 Dec 2026 03:18:15 -0800
-Message-ID: <20261214111817.1971632-2-ptsm@linux.microsoft.com>
+Subject: [RFC PATCH 2/3] arm64: add NMI backtrace stall-check dispatcher
+Date: Mon, 14 Dec 2026 03:18:16 -0800
+Message-ID: <20261214111817.1971632-3-ptsm@linux.microsoft.com>
 X-Mailer: git-send-email 2.43.7
 In-Reply-To: <20261214111817.1971632-1-ptsm@linux.microsoft.com>
 References: <20261214111817.1971632-1-ptsm@linux.microsoft.com>
@@ -91,52 +91,70 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-When a CPU fails to respond to a backtrace request, the NMI backtrace
-framework calls nmi_backtrace_stall_snap() and nmi_backtrace_stall_check()
-so the architecture can explain why. Currently these hooks are gated on
-NMI_CHECK_CPU, an x86 debug option.
-
-Introduce NMI_BACKTRACE_STALL_CHECK to gate the hooks independently and
-have NMI_CHECK_CPU select it. Existing x86 behavior is unchanged.
+Define nmi_backtrace_stall_snap() and nmi_backtrace_stall_check() on
+arm64 when NMI_BACKTRACE_STALL_CHECK is enabled, and provide
+arm64_register_nmi_stall_check() so platform or firmware drivers can
+register a stall-check callback without symbol collisions.
 
 Signed-off-by: Prasanna Kumar T S M <ptsm@linux.microsoft.com>
 ---
- include/linux/nmi.h | 2 +-
- lib/Kconfig.debug   | 4 ++++
- 2 files changed, 5 insertions(+), 1 deletion(-)
+ arch/arm64/include/asm/irq.h |  4 ++++
+ arch/arm64/kernel/smp.c      | 27 +++++++++++++++++++++++++++
+ 2 files changed, 31 insertions(+)
 
-diff --git a/include/linux/nmi.h b/include/linux/nmi.h
-index af69712df5f4..c8d15863a28a 100644
---- a/include/linux/nmi.h
-+++ b/include/linux/nmi.h
-@@ -224,7 +224,7 @@ static inline void watchdog_update_hrtimer_threshold(u64 period) { }
- #include <asm/nmi.h>
- #endif
+diff --git a/arch/arm64/include/asm/irq.h b/arch/arm64/include/asm/irq.h
+index e93548914c36..4b55ccbd7b17 100644
+--- a/arch/arm64/include/asm/irq.h
++++ b/arch/arm64/include/asm/irq.h
+@@ -11,6 +11,10 @@
+ void arch_trigger_cpumask_backtrace(const cpumask_t *mask, int exclude_cpu);
+ #define arch_trigger_cpumask_backtrace arch_trigger_cpumask_backtrace
  
--#ifdef CONFIG_NMI_CHECK_CPU
 +#ifdef CONFIG_NMI_BACKTRACE_STALL_CHECK
- void nmi_backtrace_stall_snap(const struct cpumask *btp);
- void nmi_backtrace_stall_check(const struct cpumask *btp);
- #else
-diff --git a/lib/Kconfig.debug b/lib/Kconfig.debug
-index 2d22638ec13a..34be1278f396 100644
---- a/lib/Kconfig.debug
-+++ b/lib/Kconfig.debug
-@@ -1737,10 +1737,14 @@ config TRACE_IRQFLAGS_NMI
- 	depends on TRACE_IRQFLAGS
- 	depends on TRACE_IRQFLAGS_NMI_SUPPORT
- 
-+config NMI_BACKTRACE_STALL_CHECK
-+	bool
++int arm64_register_nmi_stall_check(void (*check)(const struct cpumask *btp));
++#endif
 +
- config NMI_CHECK_CPU
- 	bool "Debugging for CPUs failing to respond to backtrace requests"
- 	depends on DEBUG_KERNEL
- 	depends on X86
-+	select NMI_BACKTRACE_STALL_CHECK
- 	default n
- 	help
- 	  Enables debug prints when a CPU fails to respond to a given
+ struct pt_regs;
+ 
+ int set_handle_irq(void (*handle_irq)(struct pt_regs *));
+diff --git a/arch/arm64/kernel/smp.c b/arch/arm64/kernel/smp.c
+index 014b163ce658..11d7d293ba02 100644
+--- a/arch/arm64/kernel/smp.c
++++ b/arch/arm64/kernel/smp.c
+@@ -972,6 +972,33 @@ void arch_trigger_cpumask_backtrace(const cpumask_t *mask, int exclude_cpu)
+ 	nmi_trigger_cpumask_backtrace(mask, exclude_cpu, arm64_backtrace_ipi);
+ }
+ 
++#ifdef CONFIG_NMI_BACKTRACE_STALL_CHECK
++static void (*arm64_nmi_stall_check)(const struct cpumask *btp);
++
++int arm64_register_nmi_stall_check(void (*check)(const struct cpumask *btp))
++{
++	if (!check)
++		return -EINVAL;
++
++	if (cmpxchg(&arm64_nmi_stall_check, NULL, check))
++		return -EBUSY;
++
++	return 0;
++}
++
++void nmi_backtrace_stall_snap(const struct cpumask *btp)
++{
++}
++
++void nmi_backtrace_stall_check(const struct cpumask *btp)
++{
++	void (*check)(const struct cpumask *btp) = READ_ONCE(arm64_nmi_stall_check);
++
++	if (check)
++		check(btp);
++}
++#endif
++
+ #ifdef CONFIG_KGDB
+ void kgdb_roundup_cpus(void)
+ {
 -- 
 2.49.0
 
