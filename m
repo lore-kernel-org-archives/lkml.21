@@ -1,84 +1,48 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=104.30.0.203
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797241423;
-	b=u8hX+tbF8h80UF7pZIDQYYwYXOKummLF6nPG+2bd9+pqFUs8xmFwGUPLNAFnv+Subpfm
-	 5naTlCPxMZcNlMs3eCPlfbuQ2ojNTAb1MUGpTHe/cwmaSoDbRmQ5rET3RtNwsi1aNiNCP
-	 itSXisbSOjIOrzk/onZ0wlB2apxVg8vUpD5HdL4TcJnxvV6lUIi11U68BagSMNl+khukj
-	 0rBHuLojnnIJvvmbOKPdedvASKBx1SqEMLV4U2HSIgMxjlY1kUaOPaItxr4un/YPXsUjd
-	 SjXlArDVyGoPEzNnjPyENC/k73bFjuUd43F+TV4fXCQRLC3/nhspmKSVEgt43YL/jTg==
+	t=1797241431;
+	b=Pg308jFFitTUU6XyjgR1X1m6G08TAJU2UGjz+XE6O6PU0ZmWxiGZfRRTvk9ODrXX5cYu
+	 7XHz+4ALYSNOdeUON57JoDC0VTtzAzIE/GRwI1U2jvQ9ESkskdz9ASXwYHQMRMgMbNvgg
+	 +c3VndD8LX8MmCFFpX1pdxHufxVrpoJ2vg0kUNJsEYLXOrRVq8iuo9CfhKs+TX1eIu23W
+	 qCn6ryJXfJKewhJDJjpIeDkurqWElXTL2hE5Z7Cn4xxevwHVZlLZNmUD6a52Z+s8G6ahl
+	 qDL+/uw1ojGglEbiawcg9FtqOTk4If/4QROGJ1TdHUD8lSjqSCtyPIw8Fqpg0T6kg1A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797241423;
-	h=DMARC-Filter:DKIM2-Signature:Message-Instance:DKIM-Signature:
-	 DKIM-Signature:Feedback-ID:From:Message-ID:Date:Subject:To:
-	 In-Reply-To:References:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=uAQ3J/YT0kXrqkxCOm5PK83062Nx1/gqrTsZzPBdSX8=;
-	b=mlHCBrEY0oefNwDw8XIv0aGqENt8NxJTn4TDGji/OGBmG8lIUtB0NJtm6WHNtsi8zP9C
-	 oauuTUZOOiXlz2ioMzWxmJGnNszc1qwVc9rKocoQcVXHn5VD1JRzsW/0+wZ5VG+rARagA
-	 5kHhTJ8mdnoQsSd2ZnljkXh4tHv1vqNWaebksfqfpAkt+2RqbNfVk3gdWl1mf77SVTlyu
-	 mpZInD6ONtQJfmBnTLfv4S1FFIsKtkTo6ULqR96xlWhAAL2R0jq5AZVmPQvyacD5Ty8Us
-	 1XY5UuXLmyfgvyBURbpmApokRodH6ZOiuGk8A3I0x+6G3ZfqtP7+a2k1jig/rRdDPgg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797241431;
+	h=Received:DKIM-Signature:From:Date:Subject:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding:Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:
+	 X-Mailer:X-Developer-Signature:X-Developer-Key;
+	bh=qeaA/uuGWPj5xD45LUkkOzlq2oKFCNEUAnbO6oPmw4I=;
+	b=dNWHv1+An+hWJN5ASmled5Cd79d7hjS5FaOEGmwbYWvr9BzE3imHywOZ3ujwX3TV6Kbj
+	 fVYQ4/gxfZdDdtOweIZZ7fP06MX1Ox3rf6lZnuplP5zWh3mw60prBwsebJuJp33jewkVs
+	 7QU+NrVpoCrQpHCVrXc2Q+i4TZv9+N1BFO8cvens6Mo8XkTBzoTmYlMAvqQO8Xqp4ZtYE
+	 vhWubSvFNsjyD4RlBQ4dQ9sI7Dt+BJX2KnNJiRNccoPcPWaP3ry45PqDu6nGcdH09fkLJ
+	 lTB4Q1giSF/3s0znGBXTRHUKB3Np99YZ8gArKPcqpckiMgRKf5NyGj7Ggzx0zHuOLGQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=talkjune.com;
-	spf=pass smtp.mailfrom=cf-bounce.talkjune.com;
-	dkim=pass header.d=talkjune.com header.i=@talkjune.com header.a=rsa-sha256 header.s=cf-bounce header.b=N6RSr7aX;
-	dkim=pass header.d=cloudflare-email.net header.i=@cloudflare-email.net header.a=rsa-sha256 header.s=cf2024-1 header.b=brXtgBpe;
-	arc=none smtp.remote-ip=104.30.0.203
-Received: from a-cad.cloudflare-email.net (a-cad.cloudflare-email.net [104.30.0.203])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=kl6qrLf7;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 331BB606A32C
-	for <linux-kernel@vger.kernel.org>; Mon, 14 Dec 2026 09:43:42 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 331BB606A32C
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=talkjune.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=cf-bounce.talkjune.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8B641606A31D;
+	Mon, 14 Dec 2026 09:43:51 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=talkjune.com header.i=@talkjune.com header.a=rsa-sha256 header.s=cf-bounce header.b=N6RSr7aX;
-	dkim=pass (2048-bit key) header.d=cloudflare-email.net header.i=@cloudflare-email.net header.a=rsa-sha256 header.s=cf2024-1 header.b=brXtgBpe
-DKIM2-Signature: i=1; m=1; t=1797241423; d=talkjune.com; mf=PGIxYXVrYmdy
-	cHZsemF2dzN6Nm1hdWhldGJkM2N6aHVlNXpxN3ZranF0aGNnbWk0Z3piN3FAY2YtYm91bmNl
-	LnRhbGtqdW5lLmNvbT4=; rt=PGxpbnV4LWtlcm5lbEB2Z2VyLmtlcm5lbC5vcmc+; s=
-	cf-bounce:rsa-sha256:H7QLPtOlAY5sx0ht/OeEalJ83e+cviTjPIFIlQU7B6DBSRUlb+Ix
-	MgNKrtKG0ljtfnWJOwm8ELoV9mYlsECUzEPJWK0UpQYE5vAEEDNHAaOEFXVmSZ2acNu1oKna
-	vatOhcNWEKHRONnm8Bgo7g3tvL2Vpad10glQ/nI4HclewQt33zuwMDQ2cRBiQx+zb1NlnWVE
-	XpzIqod78c5TOfCsQDSf4icF6BS3xE960qKtZN4qBGJZ0rawhkeW10DW4+KXKEv/+kBrhN/x
-	TFbqjcK5+MOdN783qsvDTDlxIgzjBdrqiygSFdJhmBvVYs3MmiW3QqLBy75QUar3JXIcMDzN
-	aw==;
-Message-Instance: m=1; h=sha256:6bOZJDmsTnRvvBrhDX2fLmUt3Xb0TL0Fbnu1Db1X
-	K10=:7f4L9Ig6ZBNsBJM8V9k55W97N2+U0nKPLcXpnQSRCGc=;
-DKIM-Signature: v=1; a=rsa-sha256; s=cf-bounce; d=talkjune.com; c=relaxed/relaxed;
-	h=References:In-Reply-To:To:Subject:Date:From:Feedback-ID:from:reply-to:cc
-	:resent-date:resent-from:resent-to:resent-cc:list-id:list-help
-	:list-unsubscribe:list-unsubscribe-post:list-subscribe:list-post
-	:list-owner:list-archive:otp-token:otp-token; t=1797241423; x=1797846223; bh=
-	uAQ3J/YT0kXrqkxCOm5PK83062Nx1/gqrTsZzPBdSX8=; b=N6RSr7aXkF6BSLs8c/bcukYyXmA
-	M4dnou12aqV2wPd42xK1C7d5xt+HGe6firkY24ONk+u61kc0b67UOyX5wyzPqubd2AmY/Dh0aat
-	I1+Mnpxipu116/dTqC9KWBql31tnJRJx1kTI16mNy9rAsjVNEMKd6wdZ3/aCH/mrffz2Xge0qZn
-	BMpn1XD2S48FgReWkgYLNK0PmyEsd4R+wtyVKqgX9OMHZ3BKyhh5b+iiVkcmH4dXMtxM8QDXm78
-	+udkp++mAhkjHadBkovHMiAyofjgHjVXShXQpm7RvzrT4TLYDScRouEmVaQ85pq11QMlO+Vva5i
-	tDYshSw8gJFdf7Q==;
-DKIM-Signature: v=1; a=rsa-sha256; s=cf2024-1; d=cloudflare-email.net; c=relaxed/relaxed;
-	h=References:In-Reply-To:To:Subject:Date:From:Feedback-ID:from:reply-to:cc
-	:resent-date:resent-from:resent-to:resent-cc:list-id:list-help
-	:list-unsubscribe:list-unsubscribe-post:list-subscribe:list-post
-	:list-owner:list-archive:otp-token:otp-token; t=1797241423; x=1797846223; bh=
-	uAQ3J/YT0kXrqkxCOm5PK83062Nx1/gqrTsZzPBdSX8=; b=brXtgBpesshpjCPUAOA3AExQUOi
-	FxzE6fYUK8+Ilu7gjZvtcTiylxYBxqJdngetg1zrD5Bw9ycNylw6N8EoD4SwJfD7D377PN/clV1
-	Y6or44T1GIdLRItGiXLyJvAAU2yLIJ8dns7PtbWy1stWx5+kf2aoA4iS7iDmpA0nQY74Z7Da9YP
-	sxgwDY2d17B1JbKRjalGEGrCBCtlyz1hGw/IhkF6mhXikSjkIvu+rvGdaM9hpksUqUcG3DXInVS
-	RSGEokuQ4mH+02NIrlj4Qh76xKa0kliPn2es+viLq0nlMXM6J8C+5GUazqzWSCcdTEwQLevs2Bj
-	c6bHTFP/LKvFiMw==;
-Feedback-ID: talkjune.com:5:3:Cloudflare
-From: "Mar Dominguez" <mar@talkjune.com>
-Message-ID: <3iBBH62KYrFKf9tXYmDidzW9ebnzb9pv1viO@talkjune.com>
-Date: Mon, 14 Dec 2026 09:43:40 +0000
-Subject: [PATCH v4 2/5] RDMA/rtrs-srv: check that an I/O request header fits
- in its chunk
-To: "Md. Haris Iqbal" <haris.iqbal@ionos.com>, "Jack Wang" <jinpu.wang@ionos.com>, "Jason
- Gunthorpe" <jgg@ziepe.ca>, "Leon Romanovsky" <leon@kernel.org>, linux-rdma@vger.kernel.org, linux-kernel@vger.kernel.org
-In-Reply-To: <zmpgofQkCOtOIrcT7sR8l11xAqG8ktqrwjRI@talkjune.com>
-References: <zmpgofQkCOtOIrcT7sR8l11xAqG8ktqrwjRI@talkjune.com>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=kl6qrLf7
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 643991F01564;
+	Mon, 14 Dec 2026 09:43:49 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797241431;
+	bh=qeaA/uuGWPj5xD45LUkkOzlq2oKFCNEUAnbO6oPmw4I=;
+	h=From:Date:Subject:To:Cc;
+	b=kl6qrLf7kDOa6G/JLCoM3plhnN4bG6/+neHCXU86Nk8yG8wVMRHEwc9RbaUBBz9Sw
+	 3ssCdMwxpbPTB8Wg/6MUgZYfOnTJvbKsIQOtng4PUrR9g07nShRLQzJtsReHt7n6we
+	 Y4wuu9x7i8lb+87Nha7DCHMgWSz66nA/G/D9aggStzUielXlcZg5l1nRWVVBOPtD6V
+	 NvjxtZa1gdLk/lKhTBjc3cwgAnp8mmH2xXPvn+Yh84Z40JyfxBECbmEvDgY20jsyum
+	 iiiOoi/e3VC4TdrvcRSJj7Oqqe6LkMmcCbSEtc8K4RWalABpTZYKbaK036J0S56HyP
+	 MNbnSVhdrSo4g==
+From: Christian Brauner <brauner@kernel.org>
+Date: Mon, 14 Dec 2026 10:43:32 +0100
+Subject: [PATCH] watch_queue: claim the note before publishing the buffer
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -88,139 +52,127 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+Message-Id: <20261214-work-watch_queue-note_leak-v1-1-d8102fac90d7@kernel.org>
+X-B4-Tracking: v=1; b=H4sIAAAAAAAC/03MWwrCMBCF4a2UeTbBxFKqWxEpyTg1sZJoLlYo3
+ buJgvj4Hw7fApGCpQiHZoFATxutdyXEpgE0yl2I2XNpkFvZCSlaNvswsVklNMMjUybmfKLhRmp
+ i+1Zjt8O+1yNCAe6BRvv64MfTt2PWV8JUxfrQKhLTQTk0dao2/7P5z+b1Cev6Bj0bpqGwAAAA
+X-Change-ID: 20261214-work-watch_queue-note_leak-94bc63c88bfc
+To: David Howells <dhowells@redhat.com>, linux-fsdevel@vger.kernel.org
+Cc: Alexander Viro <viro@zeniv.linux.org.uk>, Jan Kara <jack@suse.cz>, 
+ linux-kernel@vger.kernel.org, stable@vger.kernel.org, 
+ Sashiko <sashiko-bot@kernel.org>, 
+ "Christian Brauner (Amutable)" <brauner@kernel.org>
+X-Mailer: b4 0.17-dev-79e7b
+X-Developer-Signature: v=1; a=openpgp-sha256; l=4097; i=brauner@kernel.org;
+ h=from:subject:message-id; bh=MurtAnNT07OT5E/DoWvzUgCZORfBkONEb22pxRrRy7g=;
+ b=owEBbQKS/ZANAwAKAY6wVtU+7LEtAcsmYgBrH7pR5p0edS+dDFMtNYf2MkZTGh3qeS9KcSYY5
+ oKIcFU6onyJAjMEAAEKAB0WIQTtu2ty45EtvVdSETCOsFbVPuyxLQUCax+6UQAKCRCOsFbVPuyx
+ LS5VD/9CtMi7kryZGB7675jf1pMV/dT89UeCRPjAClVrGHuNyvgbJARq96PZLcRaH3IZr7lzmCs
+ Yhjt48Lz5E8vQfRMGHLHtJoPbpfImDJTr9PIoo1Nkw1uWfGnurmyeZK7xEwFFiJKGMaVZuecA/k
+ 6p6WtoRn0lOf0i8oc6ooKwmzhcv4tnTsP+niYXYvtnrt35Wi2aEcNS8N4+Mm4qfuTdCltEW+3QX
+ i0WYLSHU03pwb5qi229V92eEZaT4wpIb1JMl/+VsoOeN7iB9BQdadTvDrMg+t648lsIsLjPyYch
+ 3k36KXEmel9Hx3+GQkjqnZ8KFzKbghx43J4b6zNujIGj9nJgVHShNBlqkoL/FYBEeHxubJzTPiy
+ c0PM/1qkTpcJ3bAGptlUh1HaRrcrp3myWJj5pSgEWlSb7DwHZzwIpdvIwj/qU63MQcYWbnZogsF
+ WHxUhNABAbrJVrYpsYbSOyEgswr4VU4YpkKx1EpuTv1Idrf3eMuXKLsidJYhmJQZFie4eBRLSVN
+ SCmb/nhhA4hKJi3kciiVqR4NB1BljjnaJ88lUWInRnebMnrUlgp7mZ+6HWiyPXu8Zyqq/t+Z3ox
+ RC9tl0DQbW+Q26jhSJgf8yYBYQhWMTRUihbeMqyoLTr/EwLQKRURzn826MIp63MWASj8/DTIFEO
+ pZWBOVBqWW3J8eQ==
+X-Developer-Key: i=brauner@kernel.org; a=openpgp;
+ fpr=4880B8C9BD0E5106FC070F4F7B3C391EFEA93624
 
-rtrs_srv_rdma_done() takes the offset of an I/O request header in the
-chunk from the immediate data sent by the client and only checks it
-against the chunk size:
+post_one_notification() finds a free note in the notes bitmap, copies
+the notification into it and publishes the buffer by bumping pipe->head
+with smp_store_release(). Afterwards it clears the note's bit in the
+bitmap to mark it as in use.
 
-	if (msg_id >=3D srv->queue_depth || off >=3D max_chunk_size)
+But the reader doesn't take pipe->rd_wait.lock to consume a buffer.
+anon_pipe_read() reads pipe->head with smp_load_acquire() under
+pipe->mutex, copies the notification to userspace and calls
+pipe_update_tail(). That releases the buffer before it takes
+pipe->rd_wait.lock to move the tail and watch_queue_pipe_buf_release()
+gives the note back by setting its bit again.
 
-so the header may start in the last byte of the chunk. From there
-process_io_req() reads the 2-byte message type, process_write() the
-4-byte struct rtrs_msg_rdma_write and process_read() the 8-byte struct
-rtrs_msg_rdma_read, and for a READ with one descriptor process_read()
-copies the 16-byte desc[0] behind it. All of these reads can run past
-the end of srv->chunks[msg_id] into the page that follows it, and a
-descriptor read from there supplies the remote address, rkey and length
-of the RDMA write, or the rkey of the SEND_WITH_INV, that the server
-sends back to the client.
+So a reader on another CPU can consume the notification and give the
+note back before post_one_notification() has marked it as in use:
 
-Check that the message type fits at the offset in rtrs_srv_rdma_done(),
-that the header of that type fits in process_io_req(), and that the
-descriptor of a READ fits in process_read(), each before anything of it
-is read. A request that fails a check closes the path: with
-always_invalidate the MR of the chunk is already invalidated by the time
-process_read() runs, so no answer would follow.
+    CPU0                                CPU1
+    post_one_notification()
+      spin_lock_irq(&pipe->rd_wait.lock)
+      find_first_bit()
+      smp_store_release(&pipe->head)
+                                        anon_pipe_read()
+                                          smp_load_acquire(&pipe->head)
+                                          copy_page_to_iter()
+                                          pipe_update_tail()
+                                            pipe_buf_release()
+                                              set_bit(note)
+      test_and_clear_bit(note)
 
-A KUnit test with a stand-in ib_device (x86_64, KASAN, the page after
-the chunk poisoned, hence "use-after-free") sends a request whose type
-starts in the last byte of the chunk (the kt_* frames are the test's):
+The bit is still set when the reader sets it so that doesn't change
+anything. Then test_and_clear_bit() clears it and the note is marked as
+in use even though no buffer refers to it anymore. Nothing gives it
+back until the pipe is closed.
 
-  BUG: KASAN: use-after-free in process_io_req+0xc8/0x830
-  Read of size 2 at addr ffff88800261ffff by task kunit_try_catch/46
+So each time this happens the queue loses a note and once they're all
+gone every notification is dropped. And the loss isn't reported either
+because the pipe is empty. Key change notifications are the only user
+so a key watcher can silently stop getting notified.
 
-  Call Trace:
-   <TASK>
-   dump_stack_lvl+0x3f/0x50
-   print_report+0xcd/0x620
-   kasan_report+0xd9/0x110
-   process_io_req+0xc8/0x830
-   kt_post_send+0x287/0x2f0
-   rtrs_srv_rdma_done+0x2a8/0x650
-   kt_send_io_req.constprop.0+0xbe/0x140
-   kt_hdr_tail_kasan+0x18c/0x280
-   kunit_try_run_case+0x129/0x290
-   kunit_generic_run_threadfn_adapter+0x3e/0x60
-   kthread+0x1a5/0x1f0
-   ret_from_fork+0x264/0x3a0
-   ret_from_fork_asm+0x19/0x30
-   </TASK>
+Note that this can't trigger the BUG(). Bits are only cleared by
+post_one_notification() under the watch queue lock and
+pipe->rd_wait.lock and the bit was found set under both of them.
 
-With the header of a READ 8 bytes before the end of the chunk, the
-RDMA write the server posts goes to remote address 0xffff888012345678
-with rkey 0xdeadbeef, values the test had put in the next page. With this
-patch both requests are rejected and the path is closed.
+Fix this by clearing the bit before the buffer is published. A reader
+that sees the new head then also sees the cleared bit and only ever
+gives back a note that has been marked as in use.
 
-Not tested on RDMA hardware or with rxe, and only on x86_64.
+This has been there since notification pipes were added. The head
+update became a release in commit 2ed147f015af ("watch_queue: Fix lack
+of barrier/sync/lock between post and read") but the ordering didn't
+change.
 
-Sashiko's AI reviews of two earlier rtrs-srv patches had already
-pointed out that nothing checks that the header fits in the chunk:
-
-Link: https://sashiko.dev/#/patchset/20260608134802.5019-1-aurelien@hackers=
-.camp
-Link: https://sashiko.dev/#/patchset/20260617-rtrs-srv-usr-len-underflow-v1=
--1-942e6414150a@gmail.com
-
-Found and written with an LLM coding assistant.
-
-Fixes: 9cb837480424 ("RDMA/rtrs: server: main functionality")
+Fixes: c73be61cede5 ("pipe: Add general notification queue support")
 Cc: stable@vger.kernel.org
-Signed-off-by: Mar Dominguez <mar@talkjune.com>
+Reported-by: Sashiko <sashiko-bot@kernel.org>
+Link: https://sashiko.dev/#/patchset/20261124033740.833270-1-nilayvaish%40google.com
+Signed-off-by: Christian Brauner (Amutable) <brauner@kernel.org>
 ---
- drivers/infiniband/ulp/rtrs/rtrs-srv.c | 17 ++++++++++++++++-
- 1 file changed, 16 insertions(+), 1 deletion(-)
+This is easy to hit in a 4 vCPU VM with one thread posting key
+notifications and another one reading them with RWF_NOWAIT in a loop.
+With this patch that doesn't happen anymore, not even with a 200us delay
+right after the head update.
+---
+ kernel/watch_queue.c | 8 +++++++-
+ 1 file changed, 7 insertions(+), 1 deletion(-)
 
-diff --git a/drivers/infiniband/ulp/rtrs/rtrs-srv.c b/drivers/infiniband/ul=
-p/rtrs/rtrs-srv.c
-index b6acd6e68b..20c6ba1549 100644
---- a/drivers/infiniband/ulp/rtrs/rtrs-srv.c
-+++ b/drivers/infiniband/ulp/rtrs/rtrs-srv.c
-@@ -1070,6 +1070,12 @@ static void process_read(struct rtrs_srv_con *con,
- 			    "Processing read request failed, invalid message\n");
- 		return;
+diff --git a/kernel/watch_queue.c b/kernel/watch_queue.c
+index e2bdd5fb0db1..dd5ca61f5f27 100644
+--- a/kernel/watch_queue.c
++++ b/kernel/watch_queue.c
+@@ -128,12 +128,18 @@ static bool post_one_notification(struct watch_queue *wqueue,
+ 	buf->offset = offset;
+ 	buf->len = len;
+ 	buf->flags = PIPE_BUF_FLAG_WHOLE;
+-	smp_store_release(&pipe->head, head + 1); /* vs pipe_read() */
+ 
+ 	if (!test_and_clear_bit(note, wqueue->notes_bitmap)) {
+ 		spin_unlock_irq(&pipe->rd_wait.lock);
+ 		BUG();
  	}
-+	if (struct_size(msg, desc, sg_cnt) > max_chunk_size - off) {
-+		rtrs_err_rl(s,
-+			    "Processing read request failed, descriptor does not fit in the chu=
-nk\n");
-+		close_path(srv_path);
-+		return;
-+	}
- 	if (sg_cnt) {
- 		memcpy(&desc, &msg->desc[0], sizeof(desc));
- 		/* Keep the compiler from reloading desc from the chunk. */
-@@ -1186,9 +1192,13 @@ static void process_io_req(struct rtrs_srv_con *con,=
- void *msg,
-=20
- 	switch (type) {
- 	case RTRS_MSG_WRITE:
-+		if (max_chunk_size - off < sizeof(struct rtrs_msg_rdma_write))
-+			goto err_size;
- 		process_write(con, msg, id, off);
- 		break;
- 	case RTRS_MSG_READ:
-+		if (max_chunk_size - off < sizeof(struct rtrs_msg_rdma_read))
-+			goto err_size;
- 		process_read(con, msg, id, off);
- 		break;
- 	default:
-@@ -1200,6 +1210,10 @@ static void process_io_req(struct rtrs_srv_con *con,=
- void *msg,
-=20
- 	return;
-=20
-+err_size:
-+	rtrs_err(s,
-+		 "Processing I/O request failed, message type 0x%02x does not fit at off=
-set %u\n",
-+		 type, off);
- err:
- 	close_path(srv_path);
- }
-@@ -1307,7 +1321,8 @@ static void rtrs_srv_rdma_done(struct ib_cq *cq, stru=
-ct ib_wc *wc)
-=20
- 			msg_id =3D imm_payload >> srv_path->mem_bits;
- 			off =3D imm_payload & ((1 << srv_path->mem_bits) - 1);
--			if (msg_id >=3D srv->queue_depth || off >=3D max_chunk_size) {
-+			if (msg_id >=3D srv->queue_depth ||
-+			    off > max_chunk_size - sizeof(struct rtrs_msg_rdma_hdr)) {
- 				rtrs_err(s, "Wrong msg_id %u, off %u\n",
- 					  msg_id, off);
- 				close_path(srv_path);
---=20
-2.53.0
++
++	/*
++	 * Claim the note before publishing the buffer. A reader that sees the
++	 * new head can consume the buffer and give the note back without ever
++	 * taking ->rd_wait.lock.
++	 */
++	smp_store_release(&pipe->head, head + 1); /* vs pipe_read() */
+ 	wake_up_interruptible_sync_poll_locked(&pipe->rd_wait, EPOLLIN | EPOLLRDNORM);
+ 	done = true;
+ 
 
+---
+base-commit: 292ac9b693fa0ccb541abb54c60a8507507ce364
+change-id: 20261214-work-watch_queue-note_leak-94bc63c88bfc
 
