@@ -1,54 +1,103 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.170
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797290901;
-	b=DAN3Vgbac4+cbV0w9HDdnGWj3jAtn96fR4NDyUY2ohFO1D+S28CMBotNl5vtj1/6xllR
-	 dD0VGbbvL10qa/EgWjwrVoj/Td1/W+f2gV2BFwUfmVNP9t/Wur5vraWEhJcyrpgyQq2bY
-	 Vu00ZjXqV8fD5N7j3ZxkAklTaFXxSXMMqk+AJFM5GHX7yhArhprDUbz6/9w6N9EsQLSZN
-	 bg5G0MTcN9zGkMYXq2RtTRqOOb5caYFEDE6sliY1x/VtB6NGX6W5u9AN0Dv6k5TjWrU3S
-	 NDDW1xeK4D4kKNp5AKvdHxlWmSD3Qh0PFez1ZBeu6Q4RqvbxAGDLS6j/FcUjsadRqMQ==
+	t=1797290973;
+	b=1tY9lDPB6et1bUW7/oS0RfcxPHJQXLVEST/8uAxJfTOooLRn1j7cqcE9DEuBnqNpcDQ2
+	 dywLc8+5OlyAbZJVwPnBfbolW/lcoi90E3Y6BMw3xmawg3p8rpaYgUqvEFRhXHaS3wW7w
+	 VVD5xKfdAsiVSj18YHvaSdOtGRftl4aziI5sSXz4DxwXtDaj4JSIhQBKRsVjbVfIWT/gH
+	 2iy+NkJIF0xl39nveVS5PvOHfzD74oicGc4CGXPeYjE297fDFCGNtqfO4G7wPFOtKE4OL
+	 DPN8fBOEcQygQrlhvvN1B72yXlGk+7wppvulos4f5iB1JdML+yYzTzNFL7/aSnfdbZQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797290901;
-	h=Received:DKIM-Signature:Date:From:To:cc:Subject:In-Reply-To:
-	 Message-ID:References:MIME-Version:Content-Type;
-	bh=prteqSh7x7mXk04gajOl5JJqCAu6I8Wk6CgrcyniAV0=;
-	b=SuDWHA19d4CICGT1tndw1y/qSr3JEBGTYUGsDbUVDEeaUUyjbbFCG+eTxz48wmzEbPXF
-	 jxta/QujVjAjjtvBX1rLawE1TOQI2UEZEpGPdU7hVUGTWtXMQbEH8hV3QYE2UqVhy8Ba4
-	 Q2sehSoPjC0MdvahtHD+bX+tuFvLT33yQZjSPxZLg/Nw1ZYFWVCu3KJ9RLfAYU96dvTZC
-	 QtW5lfo9aWcRV75ZnjNe8equOnsP3m3X6l2MepWwd6JFs6F4gdKZySmb1BRu3Keo5ajjU
-	 0Uj8FyzoJTRkBXFdxS3MZyTp4YcioY0fuaQbn7DU0XMa9uwXFUbXpCV6IjxaNs1UJgg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797290973;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
+	 MIME-Version:Content-Type:Content-Transfer-Encoding;
+	bh=eGLiMhCxGKSOld8vtwmQ0lt3SxP/TuezwF3tTtz0JOo=;
+	b=GrkBRy4HOW5uKc+G75th5Lil14QhonQCpAw65CrV3Tby8IFtAQyecNpqAxd1SesTESQb
+	 GBvtkhZHVqnU1FoPjycNFWic4VveaDpWtUOJiYMw/Y4QokQWxRHhcwlj/XMLEVFQjqQFm
+	 JMMeK0x6dZ4PYcDMZPm5/uFlg4f4529iOBOFFw2uhC7C9wyjs43P3gynpFyeuYnvWm/tX
+	 rCDEmYtXf33+4sRUhUYH/es4F84F7ncH1ec3DPf5K29TMx+MQPDNfQJBJkgU5LMfrRhVd
+	 gjHyBY2bW7Q7k+FgWur0O+NncjihmS7G68xElaNm9N4qZB4gcyCy/ImZYAQ+1XLV4Yw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=hdnxxeUQ;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=yK9mcpsJ;
+	arc=none smtp.remote-ip=74.125.82.170
+Received: from mail-dy1-f170.google.com (mail-dy1-f170.google.com [74.125.82.170])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CE45D606A31D;
-	Mon, 14 Dec 2026 23:28:21 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 79BD8606A31F
+	for <linux-kernel@vger.kernel.org>; Mon, 14 Dec 2026 23:29:33 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 79BD8606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=hdnxxeUQ
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id CFD7E1F01564;
-	Mon, 14 Dec 2026 23:28:20 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797290901;
-	bh=prteqSh7x7mXk04gajOl5JJqCAu6I8Wk6CgrcyniAV0=;
-	h=Date:From:To:cc:Subject:In-Reply-To:References;
-	b=hdnxxeUQyh52MON5uAMiZ8lMJ1z6rLE1A3tFd+uYshai1PvMHCedaNNBVt1gOG5bE
-	 AoywqXzxbwFAgcO6VTIhlagKWIuuMV5DFeVSFzsWfBdIMFsmWhn/FDVVM0eh781kmL
-	 XMjqoFXGWjmECadfAQ3QB267ybwYaoARRFvGSjQeH2EMven6Hg2Vhr0/uoZhqqegz5
-	 kl6L080nnvFwpaNas0D9zh4xOihBOm3CGOkjYDcjr8L/V8B2eXejWohSKeoPq+Zh53
-	 XkDcdrJNu6o5wpXjP07Nf5jgs8MHF+Yw3iHPDoD+bKPjVEow9YS5VE9o+ZS1nYdNwQ
-	 phfoltTAVO7ww==
-Date: Tue, 15 Dec 2026 00:28:18 +0100 (CET)
-From: Jiri Kosina <jikos@kernel.org>
-To: Jens Axboe <axboe@kernel.dk>
-cc: Benjamin Tissoires <bentiss@kernel.org>, linux-kernel@vger.kernel.org, 
-    linux-input@vger.kernel.org
-Subject: Re: [PATCH RFC] HID: hidraw: don't block on later segments in
- readv()
-In-Reply-To: <a3ab8ee7-8b9a-4145-9acc-9baa804f3990@kernel.dk>
-Message-ID: <34noq418-5os1-oop0-3011-736o56q64r1o@xreary.bet>
-References: <1n6n4093-15rn-r4ns-1pn3-653s56o33n45@xreary.bet> <a3ab8ee7-8b9a-4145-9acc-9baa804f3990@kernel.dk>
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=yK9mcpsJ
+Received: by mail-dy1-f170.google.com with SMTP id 5a478bee46e88-33bf40b0c8bso231724eec.0
+        for <linux-kernel@vger.kernel.org>; Mon, 14 Dec 2026 15:29:33 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1797290973; x=1797895773; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:mime-version:references
+         :in-reply-to:message-id:date:subject:cc:to:from:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=eGLiMhCxGKSOld8vtwmQ0lt3SxP/TuezwF3tTtz0JOo=;
+        b=yK9mcpsJmslY0QD299tgUMzeQSKSP1PqNbxmIX/bx6jq1GgtI4qdiu95qx96O9xH8z
+         WPsYe+rfZYcny2MM5lSQb9CfLQM8PJWC7Gvoudl/jCcocXYs5uXjTnzxs7Z210iGmfcG
+         r9ONhWP5OYkWs2otVhqmxppJlEdrtYlKPpcHaY34zH5b2PZSDK8rGWtiNKAaZOflaRq9
+         M3PkL5+HlXy2t8AZmrk9lu9UHyWFveu6QeDdrh4WzfGEwjD8XAu+gYLOoaPFgM//Vwlg
+         G7gMBEhrCStHqh7co4kDsqv/KSdOSgdQJTADRa3/ci25te57p8qf8U9bYgmIALXYsovV
+         aRvQ==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797290973; x=1797895773;
+        h=content-transfer-encoding:content-type:mime-version:references
+         :in-reply-to:message-id:date:subject:cc:to:from:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=eGLiMhCxGKSOld8vtwmQ0lt3SxP/TuezwF3tTtz0JOo=;
+        b=R/hnMxx0zQzvwuHo8YAayXdzZnbNynjCE9qv2nleICYCYCDiqnV0wNIhGMpJ7L59tB
+         WHFQiHuFqDGZTPY28PvGvHq3G3NaWw6PU+nVnXqlfpGjYdqBdvr/g+xMb/jf5Dh4s9xn
+         TomAdcXzawLtyR7a44c+fiZetmwe4tjdw8c5fY2YgtWYrg1q1PlzN2lOh8k+wtfDtIjf
+         QnLZiW5dgDVd0n8+Dntbf24eAs0cwV1X3KvRAZWpqn/DhWJ/GNmykhgecrq/75c3daNG
+         LNzpj1SE15EZ45jyKFotH8tqTzQxSBbbu7teSA+qrhE0ARExrlJjmbVtj5XES5+fKS32
+         eoqg==
+X-Forwarded-Encrypted: i=1; AL+hErGRXto9tdlTRdZpkUnL8rs5N8bg3YiyyeGwzb6qFkAMu0EIOO4KNLePSfpIhX8y1WZQubUS1v3aOgLRv/Y=@vger.kernel.org
+X-Gm-Message-State: AB4q+uGCKcWpjE505aI/h7XijOuLFgNLNJnH0lfa4BYr7xH0Uw97WfKz
+	/Zru+HNZCqBl0xvr3EF6f7sMBZ4vwDI0M8zKO3l6jVfbWboz6a0ZqFR7
+X-Gm-Gg: AZFdTZfiVvtj9tKkgvNdtwdg/CYygKhC9w//9pjCYxzaSsHDOVF62peWvFSrRj5F0BP
+	YkHHg3dfy7mgoYnbRC8Zf4CU4eyEi1WcMV6t6mpOH2D0F7rJ5uYpKnD4+2K/p/NfWE9hETXn2Z9
+	OL03XIQrl76yUfLDS4z9u9J41WtM1oe/cdXUdLwXqZ8huyUW2z4nNHSSboY1O7HsX0ISM+B0qTm
+	UIVwGmdq1Vdu5zhn/+Shk+7HtLJ4j7j73lQ/yDk8zVIqlSoxXq4yLqtC286TMgoQaIcuvJFuXe4
+	+XkM/btq4puVV4DuaXfWpHa7jhc7mhuUFWFNLubExtpoaeHVitgdAV1m1OM+t8AVhUyTijhKK2y
+	Ffi87Wqh1OMcFnj7e4mftoO+y/9VNmciDwC4gcqTi+LMf4n+b+l/AvxsOfjBzeOa/WWrf1gvb4B
+	LQtmHkIEqRIwBmrudaPIL/iOzgXVH/c/fDdCAa5b86eRRRIGNNI/acXlAeZIVHTYiSUw+cW7r9T
+	eVLyJgk36iHXyZXCoK5vAtg+zGe9iXATxv73l6x9qNQArendibdz/IQDgJX6BXge7mNNsFZX0Wn
+	v5Hk153+XOldL5ldX3EloRjGP6swa+nnwg7kq0iGzyAcwFagva0vmnaZdEujhQFzXAopCiH39pr
+	qp/LR5W4nZm8Vfv88W1T5BRFjgBd5+SNM67xwRgOwh9ZgR7q9cfucrwQnXRs1
+X-Received: by 2002:a05:7300:72cf:b0:387:533f:71d7 with SMTP id 5a478bee46e88-389fc953580mr9768960eec.29.1797290972256;
+        Mon, 14 Dec 2026 15:29:32 -0800 (PST)
+Received: from lenovo (r186-52-237-228.dialup.adsl.anteldata.net.uy. [186.52.237.228])
+        by smtp.gmail.com with ESMTPSA id a92af1059eb24-1b7841d8409sm119626c88.12.2026.12.14.15.29.29
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Mon, 14 Dec 2026 15:29:31 -0800 (PST)
+From: =?UTF-8?q?Luis=20Felipe=20Dom=C3=ADnguez=20Vega?= <ldominguezvega@gmail.com>
+To: =?UTF-8?q?Uwe=20Kleine-K=C3=B6nig?= <u.kleine-koenig@baylibre.com>
+Cc: Hans de Goede <hansg@kernel.org>,
+	=?UTF-8?q?Ilpo=20J=C3=A4rvinen?= <ilpo.jarvinen@linux.intel.com>,
+	Guenter Roeck <linux@roeck-us.net>,
+	platform-driver-x86@vger.kernel.org,
+	linux-hwmon@vger.kernel.org,
+	Jonathan Corbet <corbet@lwn.net>,
+	Shuah Khan <skhan@linuxfoundation.org>,
+	Randy Dunlap <rdunlap@infradead.org>,
+	linux-doc@vger.kernel.org,
+	linux-kernel@vger.kernel.org
+Subject: Re: [PATCH v4 2/2] hwmon: Add Bitland EC fan driver for Lenovo ThinkBook 16p Gen 2
+Date: Mon, 14 Dec 2026 20:29:12 -0300
+Message-ID: <20261214232912.1689603-1-ldominguezvega@gmail.com>
+X-Mailer: git-send-email 2.56.1
+In-Reply-To: <ayBTBmvj9kaD476z@monoceros>
+References: <cover.1797215076.git.ldominguezvega@gmail.com> <148ea82940cfbdbedb064eb32b60956c75c26bcb.1797215076.git.ldominguezvega@gmail.com> <ayBTBmvj9kaD476z@monoceros>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -58,46 +107,18 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=US-ASCII
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
 
-On Mon, 14 Dec 2026, Jens Axboe wrote:
+Hello Uwe,
 
-> > Since cdda2ee22fa5 ("HID: hidraw: convert read to read_iter"),
-> > hidraw_read() loops over the iovec segments and calls hidraw_read_report()
-> > for each.
-> >
-> > After a segment has been filled, the next call could potentially sleep
-> > waiting for another report, so a blocking readv() with several segments
-> > does not return the data it has already consumed until either more input
-> > arrives, the device is removed or a signal is delivered, which breaks
-> > userspace expectation.
-> 
-> I don't think that's new. 
+On Mon, Dec 14, 2026 at 09:38:32PM +0100, Uwe Kleine-König wrote:
+> auxiliary_device_id is already provided by <linux/auxiliary_bus.h> and
+> <linux/mod_devicetable.h> adds several *_device_id more that result in
+> unneeded build dependencies. So please drop <linux/mod_devicetable.h>.
 
-And I think you are right :)
-
-> Before the conversion hidraw only had
-> ->read(), so readv() went through do_loop_readv_writev(), which calls
-> ->read() once per segment and only stops early on a short read. Each of
-> those calls is a blocking read that waits for a report, so a readv()
-> with several segments waited for one report per segment then too. The
-> loop in hidraw_read() was added to keep that, it does the same thing
-> do_loop_readv_writev() did.
-> 
-> Hence I think this is a change to how readv() on hidraw has always
-> behaved, and not really a fix. Whether you want that change is of course
-> up to you, just listing what I think it does!
-
-Yup, I agree. This behavior only occured to me when I was taking a second 
-look at the read_iter conversion.
-
-I'll give it a little bit more thought (Benjamin, any comments?), but in 
-case I'll be merging it, I totally agree that the Fixes: tag should go, 
-and it would.
+Right, <linux/auxiliary_bus.h> pulls in <linux/device-id/auxiliary.h>.
+Dropped for the next version.
 
 Thanks,
-
--- 
-Jiri Kosina
-SUSE Labs
-
+Luis
