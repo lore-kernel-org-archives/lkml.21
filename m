@@ -1,55 +1,56 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797239275;
-	b=XaFI9CGJJwnkydhbxdtdRmJslvnumROxNymH+YoRSQuLUQW2PhxSeuRn3Ono8DKc1WNW
-	 8/OKeNVjc1mLe83gBLvBEJNPTwO7+IO7up6fuKifNWrabv+sEGa84luj05t27FdN9ASqr
-	 Bhj0Y2g3z5HYVDov/UwjQJukNal8WJSkKpAmAteAqXEBBZzIM9zzqBl6w0V1ob981dRZ0
-	 9bvZ+jYjSKUULEPZ8OBU11rcfhMxvaUUujy/rJPY4Q8gcypPFKH2PUXrpW0wH4QN/WhgV
-	 YI7oifs9cpV3adJkscHt45vMutHsK6hYvFRepCXbBUAjznKTmRCa5o68vnL+bvNKIZQ==
+	t=1797239274;
+	b=gZLjyFhIWiJYbK6xxbZ7Nk53/PwckA3uESktMM+tVaRQrOoSlm4nEkLg+T4Te7Vmw58q
+	 E6/FXsrn4Do7JVQgQuVLzuIAEyil2SwM3jbsPgvlvaO5DaBX36W6f7UAdcE20bhdnAYVd
+	 9UELIIOD5sUpWZUXDrrsaCA08ALNhmOcZNnZPkWXxKbFZMG4KGPVjbBaK6iQvIZgVnoQv
+	 YCjBHYKZRlY+A/XywQfg5YPlr5kcUZWv7bHGrl/0qHfFyGkQhCdnUklsdT32Rzsl9ziZg
+	 DNccaprHbBq29giQbZD6WOoDPm9vfrEo2XXb162VgfWtgcfgsZBH1QqLnkdJSI7nbgA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797239275;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797239274;
 	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
 	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=fT+ik6os6vshrYwRypElw6sh/+s/Mv/7++5Zwm7INKQ=;
-	b=eyQJZcpSM4AuwDPJYyukLCFEV/J8sA5r9ISsSLucUX1gGRpflgClsv3JAefD4ljcrl4W
-	 6gdyz1m0jHGGDI1UXii9r3ZhadUq6SVr5+4/ZzhSnEpvfPthSLcoL9YqTGzSwB9NXLtLv
-	 m6EHpwJK6nINAFxkxFERiSmUwRTYyqGEXeY1T5uCFykHUkX+VuZROjWdfXePSQts9oSQz
-	 YmaPuGOYK/3KCYM1Iqrqlc2/iGfkXYStMYpgoJd9avs2VuYhjwAJn2W6ikkKuhGReWHma
-	 LzuwxT0g0u2uTEky1mxWi6PljnctLcCjdLTWhEBYR0MyXAfIP4CbcXnZRclgWJ8m7fA==
+	bh=dodfweA0wmQm1VTowvVf9DXIO244rPc4y17T/Voqr7I=;
+	b=eWmF/7XbYEWNUjZGc/rs5BjDkfIV7DkM30oBRb0CnT/0NM6bQjpaWAWLSf9E+nlqHTvn
+	 lMGI82HHYZ2mxQwCXu00SXsVuan9IFm6fxuZQYNOCN2cSZazToPfQu3fbRogmRZ90b5Fk
+	 ZC5lzFz10Dpg9a/Y1/X0MRt35zdDuQ3vsDbBeEgO03Cl045bQBAKzVqd8h549D1C3pC2z
+	 DpHVdYQnr2gJ1+bQaeMBO/MGJSjqsKST3CpqIn3RUE7sEB4TGnuis3WhnOuALNzURCLLA
+	 4ADa+c9j9b65bY73ThkYBLGpppFf5bsQhwWJbqm4gJEpjBQ5h0Jm2tFutVX8pKdkFnw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=M3Xqae+U;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="byvC/6W8";
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DDEF8606B58E;
-	Mon, 14 Dec 2026 09:07:55 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 071F360A5BC4;
+	Mon, 14 Dec 2026 09:07:53 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=M3Xqae+U
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 1B2E01F01D63;
-	Mon, 14 Dec 2026 09:07:54 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=byvC/6W8
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 05DA41F01566;
+	Mon, 14 Dec 2026 09:07:52 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797239275;
-	bh=fT+ik6os6vshrYwRypElw6sh/+s/Mv/7++5Zwm7INKQ=;
+	s=k20260515; t=1797239273;
+	bh=dodfweA0wmQm1VTowvVf9DXIO244rPc4y17T/Voqr7I=;
 	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=M3Xqae+UhTs6gUahVi0E/QYb8FUaPlN2FC+9F+7Rt6DpvFX5dbHS0u/UFJfr3Qxo0
-	 Aead05CkzDRXgQj/Ag3R1VcT8Wj3MidqVABEYwQgElOgTGC9PscMO4jiyRu39QDBJT
-	 3I2nqmDxugtBVAeLQCn5rogY5f6nRJD4sVV7l1HQnLKy7MIJJDHq6z1pWrJhA2h4SG
-	 Yl+sX3OKXjfTvBLTUY3m74A8upRSqWYpnLLzfneTjXT8saTe2Ol8UNEe5JBXTNGK6f
-	 rOnWoaroRDNC0wfo4bc88OydqV/8BlwYMf8Tx1dx6xxVovJ8hkxTnFFvnxDSqEKfZG
-	 Yq5wvurCZKIoQ==
-Date: Mon, 14 Dec 2026 10:07:53 +0100
+	b=byvC/6W8z7K3pVPQE7xNeT+UaUfxcp2ufS8VarwBXmWgkLj4TzUPlnsejoxjaM/O6
+	 3syjJ8dTD+sjHUBdQ40SS9w4utMEltlUfk8NPKL9KwA7N0ZAkFNFOyqmyad/wG+RNA
+	 7t5QD3Bu+YFU6Ee/0snENDZ6xODs+WXn4rE4pt10d6WwSX2/7EBUcRvRakMWHvnKkK
+	 2YUe9apHyFdJdRhuDzXuJp+/Vm81SZFS1XNXMDQyMbyB8Q2td8hB1KUS62a1w8wNRi
+	 PGA2/Qy4qTK/51O7iLGAtcUrSaVeWA4J7vRJKXQ4OQ3LL1OSA8+aedbUFHrsEvdYlv
+	 Pey/guLYoPSpg==
+Date: Mon, 14 Dec 2026 10:07:51 +0100
 From: Krzysztof Kozlowski <krzk@kernel.org>
-To: Hao Jiang <haojiang@stu.pku.edu.cn>
-Cc: Niklas =?utf-8?Q?S=C3=B6derlund?= <niklas.soderlund@ragnatech.se>, 
-	Magnus Damm <magnus.damm@gmail.com>, Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>, 
-	linux-media@vger.kernel.org, linux-kernel@vger.kernel.org, linux-renesas-soc@vger.kernel.org, 
-	Geert Uytterhoeven <geert+renesas@glider.be>, Mauro Carvalho Chehab <mchehab@kernel.org>
-Subject: Re: [PATCH v2] media: rcar-isp: manage the RPP lifetime with devres
-Message-ID: <20261214-inquisitive-independent-manticore-f64712@quoll>
-References: <20261211173654.GD2981378@ragnatech.se>
- <20261212100757.2779447-1-haojiang@stu.pku.edu.cn>
+To: Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>
+Cc: UNGLinuxDriver@microchip.com, "David S. Miller" <davem@davemloft.net>, 
+	linux-kernel@vger.kernel.org, Eric Dumazet <edumazet@kernel.org>, 
+	Andrew Lunn <andrew+netdev@lunn.ch>, Daniel Machon <daniel.machon@microchip.com>, 
+	Jakub Kicinski <kuba@kernel.org>, Horatiu Vultur <horatiu.vultur@microchip.com>, 
+	netdev@vger.kernel.org, stable@vger.kernel.org, Paolo Abeni <pabeni@redhat.com>
+Subject: Re: [PATCH net] net: lan966x: set phc->lan966x before
+ ptp_clock_register()
+Message-ID: <20261214-comical-chachalaca-of-shopping-aecebe@quoll>
+References: <D896ED83-6D04-406F-A51A-3073B7FF0504@stu.pku.edu.cn>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -61,95 +62,85 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset=utf-8
 Content-Disposition: inline
-In-Reply-To: <20261212100757.2779447-1-haojiang@stu.pku.edu.cn>
+In-Reply-To: <D896ED83-6D04-406F-A51A-3073B7FF0504@stu.pku.edu.cn>
 
 
-On Sat, 12 Dec 2026 18:07:57 +0800, Hao Jiang wrote:
-> risp_remove() destroys the ISP core while its interrupt handler is still
-> registered.  risp_core_probe_resources() requests risp_core_irq() for the
-> "core" interrupt with devm_request_irq() and IRQF_SHARED, so the action
-> stays live until devres_release_all() runs after risp_remove() returns.
-> risp_remove() first calls risp_core_remove(), which frees struct rppx1
-> through rppx1_destroy(), while risp_core_irq() passes core->rpp to
-> rppx1_interrupt() without checking it.  An interrupt delivered in that
-> window, from another device sharing the IRQ line or from the
-> CONFIG_DEBUG_SHIRQ call in free_irq(), runs rppx1_interrupt() on the
-> freed object.
+On Tue, 08 Dec 2026 20:26:34 +0800, Yuanfu Xie wrote:
+> lan966x_ptp_phc_init() registers the PTP clock before it stores the back
+> pointer: ptp_clock_register() is at
+> drivers/net/ethernet/microchip/lan966x/lan966x_ptp.c:1027 and phc->index
+> = index / phc->lan966x = lan966x follow at :1031-1032 (master
+> 292ac9b693fa).  The caller lan966x_ptp_init() (:1037, reached from
+> lan966x_probe()) also runs spin_lock_init(&lan966x->ptp_clock_lock) and
+> the other lock initializers only after its registration loop
+> (:1046-1050, initializers at :1052-1054).
 > 
-> Manage the RPP lifetime with devres instead of freeing the devm IRQ by
-> hand: create core->rpp before requesting the IRQ, register rppx1_destroy()
-> and put_device() with devm_add_action_or_reset(), then request the IRQ
-> last.  Devres actions run in reverse order, so free_irq() runs before
-> rppx1_destroy() and the handler cannot reach the freed RPP.  The manual
-> rppx1_destroy()/put_device() calls in risp_core_remove() and in the probe
-> error paths are dropped; devm_add_action_or_reset() also releases them if
-> probe fails after they have been set up.  The -ENODEV paths for devices
-> without an ISP core return before any devres action or IRQ is registered.
+> Once ptp_clock_register() has returned, the new /dev/ptpN node can be
+> opened and clock_gettime() on it reaches lan966x_ptp_gettime64() with
+> phc->lan966x still NULL: the container object comes from zeroed devm
+> allocation in lan966x_probe() and nothing writes the field in between.
+> The callback takes lan966x = phc->lan966x (:717) and then locks
+> lan966x->ptp_clock_lock (:722), a dereference of the NULL pointer.
 > 
-> Fixes: af1ffd628adf ("media: rcar-isp: Add Renesas R-Car Image Signal Processor driver")
-> Reported-by: Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>
-> Signed-off-by: Hao Jiang <haojiang@stu.pku.edu.cn>
+> Trace from a v7.3 KASAN test kernel with an unmodified lan966x driver
+> module.  The clock_gettime() came from a second CPU while the probe
+> thread was held for 1 s right after ptp_clock_register() by a kretprobe
+> test module:
+> 
+>  CPU: 1 UID: 0 PID: 249 Comm: trigger Tainted: G           O        7.3.0 #1 PREEMPT(lazy)
+>  Oops: general protection fault, probably for non-canonical address 0xdffffc000000062c: 0000 [#1] SMP KASAN NOPTI
+>  KASAN: probably user-memory-access in range [0x0000000000003160-0x0000000000003167]
+>  RIP: 0010:kasan_byte_accessible+0x15/0x30
+>  Call Trace:
+>   <TASK>
+>   __kasan_check_byte+0x14/0x50
+>   lock_acquire+0x106/0x2f0
+>   _raw_spin_lock_irqsave+0x40/0x60
+>   lan966x_ptp_gettime64+0x39/0x110 [lan966x_switch]
+>   pc_clock_gettime+0x99/0xf0
+>   __x64_sys_clock_gettime+0xda/0x160
+>   do_syscall_64+0x116/0x5f0
+>   entry_SYSCALL_64_after_hwframe+0x77/0x7f
+>   </TASK>
+> 
+> The faulting address 0xdffffc000000062c is the KASAN shadow address of
+> 0x3160, which kasan_byte_accessible() computes as (0x3160 >> 3) +
+> 0xdffffc0000000000 and cannot read, because the shadow of an address
+> that low is not mapped; KASAN therefore flags 0x3160 as probably
+> user-memory-access.  0x3160 is the address of the lockdep map of
+> lan966x->ptp_clock_lock with lan966x == NULL.  On a kernel without KASAN
+> the same NULL dereference in spin_lock_irqsave() kills the calling task
+> with an Oops.
+> 
+> Found by a static analysis of probe() ordering in network drivers.
+> 
+> Set phc->index and phc->lan966x before ptp_clock_register(), so that the
+> callbacks of the published clock always find the back pointer, and run
+> the spin_lock_init()/mutex_init() calls before the registration loop in
+> lan966x_ptp_init(), so that the callbacks also find initialized locks.
+> When ptp_clock_register() fails, the clock is never published, so the
+> fields written before it stay unreachable and the error path is
+> unchanged.
+> 
+> Fixes: d096459494a8 ("net: lan966x: Add support for ptp clocks")
+> Cc: stable@vger.kernel.org
+> Signed-off-by: Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>
 > ---
-> Changes in v2:
-> - Keep devm_request_irq() and manage the RPP lifetime with devres instead
->   of calling devm_free_irq() manually: rppx1_create() now runs before the
->   IRQ is requested and rppx1_destroy()/put_device() are registered with
->   devm_add_action_or_reset(), so the IRQ action is released before the RPP.
-> - Drop the manual rppx1_destroy()/put_device() calls from
->   risp_core_remove() and the probe error paths.
+>  drivers/net/ethernet/microchip...66x/lan966x_ptp.c | 13 ++++++-------
+>  1 file changed, 6 insertions(+), 7 deletions(-)
 > 
-> On the review questions:
-> - No interrupt was injected: the report is triggered on a plain rmmod by
->   CONFIG_DEBUG_SHIRQ invoking the shared handler during free_irq().
->   Because the IRQ is registered with IRQF_SHARED, masking the ISP hardware
->   interrupt cannot stop another device on the shared line (or DEBUG_SHIRQ)
->   from invoking risp_core_irq(), and disable_irq() would mask the line for
->   other devices as well.
-> - The goal is not to remove devm_ for interrupts; the issue was mixing a
->   devm-managed IRQ with manual teardown of core->rpp.  v2 keeps
->   devm_request_irq() and moves the RPP cleanup into devres so the lifetime
->   order is handled automatically.
+> Tested in a QEMU guest on a v7.3 kernel with KASAN and lockdep, with the
+> lan966x-switch module built from an unmodified v7.3 driver source
+> (switchdev stubs are linked into the same out-of-tree module, the test
+> kernel has no CONFIG_NET_SWITCHDEV): a clock_gettime() on the new
+> /dev/ptp1 from a second CPU, inside a 1 s hold right after
+> ptp_clock_register() by a kretprobe test module, produced the report
+> above in 3/3 runs; with this patch applied, no report in 1/1 run and
+> clock_gettime() returned normally inside the window.  checkpatch
+> --strict is clean.  The order in lan966x_ptp_phc_init() is the same on
+> master 292ac9b693fa, where the patch applies.
 > 
-> Test notes:
-> - QEMU, Linux 7.4.0-rc6, CONFIG_KASAN=y and CONFIG_DEBUG_SHIRQ=y, with a
->   fake R-Car ISP platform device and the unmodified rcar-isp driver.
-> - The report is reproduced by a plain rmmod: when free_irq() releases the
->   IRQF_SHARED action, the IRQ core invokes the handler once more, after
->   risp_core_remove() has freed core->rpp.  No interrupt is injected.
-> - Without the patch the report appears in 3 of 3 runs.  With this version
->   no KASAN report and no warning appears in 2 of 2 runs; unbind completes
->   and the module unloads normally.
-> - The probe error paths and the -ENODEV path for devices without an ISP
->   core have been reviewed; those return before any devres action or IRQ is
->   registered.
-> 
-> [   10.940934] BUG: KASAN: slab-use-after-free in rppx1_interrupt+0x1e/0xf0 [dct_rpp_x1]
-> [   10.940952] Read of size 8 at addr ffff88800c52a008 by task rmmod/91
-> [   10.940961] CPU: 0 UID: 0 PID: 91 Comm: rmmod Tainted: G           O        7.4.0-rc6 #2 PREEMPT(lazy)
-> [   10.940974] Call Trace:
-> [   10.940977]  <TASK>
-> [   10.941048]  rppx1_interrupt+0x1e/0xf0 [dct_rpp_x1]
-> [   10.941060]  risp_core_irq+0xf4/0x260 [rcar_isp]
-> [   10.941102]  free_irq+0x34b/0x4c0
-> [   10.941109]  release_nodes+0x55/0x90
-> [   10.941116]  devres_release_all+0xe7/0x130
-> [   10.941141]  device_release_driver_internal+0x255/0x2e0
-> 
-> [   10.941240] Allocated by task 82:
-> [   10.941253]  __kmalloc_cache_noprof+0x235/0x5e0
-> [   10.941258]  rppx1_create+0x31/0x690 [dct_rpp_x1]
-> [   10.941269]  risp_core_probe+0x2d8/0x590 [rcar_isp]
-> [   10.941276]  risp_probe+0x4c4/0x590 [rcar_isp]
-> 
-> [   10.941362] Freed by task 91:
-> [   10.941378]  kfree+0x31f/0x500
-> [   10.941381]  risp_core_remove+0x93/0xc0 [rcar_isp]
-> [   10.941388]  risp_remove+0x32/0x70 [rcar_isp]
-> [   10.941418]  which belongs to the cache kmalloc-2k of size 2048
-> [   10.941421]  freed 2048-byte region [ffff88800c52a000, ffff88800c52a800)
-> 
->  drivers/media/platform/renesas/rcar-isp/core.c |   54 ++++++++++++++++--------
->  1 file changed, 35 insertions(+), 19 deletions(-)
+> A reproducer is available privately on request.
 > 
 
 You sent multiple independent patches, to multiple independent
