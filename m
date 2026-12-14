@@ -1,111 +1,45 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=205.220.180.131
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=46.105.79.72
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797261121;
-	b=GdFkJH1CiTLbK2mImOBiiee/Jcu6aJH2hfz15QbuFseSMOxrjF0R8vHarckv0qjwHOzi
-	 Dc726yyyA4mNquhIMwfivFnZPAboyVdVjZgfCsQXqX7kctcxwnViXxXagiCpEmxLUQ9IB
-	 lzJGj9yHWnju2MvOEeAvl1PVJbrpZL0CAFCB0eOlkbSUwtnjUF5v9Cw6iNwC30XmnMwv7
-	 OjrFfyGa2lmgeFl8ybG4xg1+YgKBcu4N+bTJCrhP4dIbypuaPZuey4NRS/H91fTbsCADG
-	 BXl+yz6HqVZjlg9AoKe3UcnKhzjlF8qVBMXfHX4k2F0qmrgTLZPTUzOcSeup0a7ydEQ==
+	t=1797261129;
+	b=ZunwySsYNWd5vWsErZEBsaLh1k1idHpI8yYTR8kSMmb10bjpC/RoCGNEIsFrptQI/Xv1
+	 0KdmcykHnff0PX3nslkaFJl6TL4YLFPLJsj0EAEfPGVBWmPlNLnslFWWX/dcEzHMtymVQ
+	 VNWXNkqumbUWJy04ZgxLwENZRGOEkdziMmh4X5PHSCporyYBRIuQZUKMrXL2uENra4y98
+	 5rA9SRwR6iTrK7AWAJWxsALqSr3vmeMSkZmWUl8jU1xNl1f+ACcQmjWYdAYWZDRBcttmp
+	 QxlBl4QKfK+lxb5Ue26+svyQ9vUQWfIm6VmeH4rjLiAQ0KTnt3ILbUxpf7FQtu+ofkA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797261121;
-	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:
-	 DKIM-Signature:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:X-Received:Received:Message-ID:
-	 Date:MIME-Version:User-Agent:Subject:To:Cc:References:
-	 Content-Language:From:In-Reply-To:Content-Type:
-	 Content-Transfer-Encoding:X-Proofpoint-Spam-Details-Enc:
-	 X-Proofpoint-Spam-Info:X-Proofpoint-ORIG-GUID:X-Authority-Analysis:
-	 X-Proofpoint-GUID:X-Proofpoint-Virus-Version:
-	 X-Proofpoint-Spam-Details;
-	bh=2wYVkuq/h9jR16IQW5gFygbiolSqvmHd5w2AKMW+vzk=;
-	b=coFRMPyTPYsoOtwH1UmmZwwgEs+7VaXcCmAlaAt6FXDv1FUG5AssnuiqbuRuulcH4t65
-	 NiaTtDq7VtdddC7Q6RC5GdT/AGd7H7V8vDLyPrHPaBJQAETSiHIwl6+md9ImVZRK4oDzs
-	 E1BYIvhxygQSib0/ba2Rk93m1VPyQ9EOjIVLLwJJfrmZ+SRVzguUs8yljQERZcipnf3Vk
-	 Ph/q2v5lt9Qc0SNbGKDCNaznXF640acLv7m8K/zaIiAKbL6aBNWsXZn3YimFDgDovmEok
-	 On70EFdZdKZiCuGCOhugJ9KzIpizOtFAN63KyLqQpLUM8jg9BG2+7u4432hxS2bC43g==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797261129;
+	h=DMARC-Filter:Received:Message-ID:Date:MIME-Version:User-Agent:From:
+	 Subject:To:CC:References:Content-Language:In-Reply-To:Content-Type:
+	 Content-Transfer-Encoding:X-Originating-IP:X-ClientProxiedBy:
+	 DKIM-Signature:x-ovh-tracer-id:X-VR-SPAMSTATE:X-VR-SPAMSCORE:
+	 X-VR-SPAMCAUSE;
+	bh=BM7jMJL+46K9VBgAqJ8mjaRXJrFSDZ8Mcuz2uyJjWYM=;
+	b=BKyJLULoUeNOyFucy+6KMJRp78a9836dFo7apc97PiF4Mi4qBnRmmND5egkDLrCSswob
+	 tD1HF9GV5LOGlWMkZwJ0FP6WFnOKMRX5jTksjRmScj2/sZfXEgJ0dbK39xRrRuM3Bm3+X
+	 OlpZtuclfbleZwrEgUzD9W5Ne/DJ5Ax+jPm01X6Oss1hGAH7vJbJmoTf5RouaNRLiYYMS
+	 6760d2zb2JHZLT4YGNUHGRryGMofV2HitF+CajQYUDd+TXK/pXJGYv9wnpnHD79JpoPCi
+	 9JpXrum2TpRGGzQZNOx7B04xWAU+qoCIG4e/3TL2tKkSIznIMPgqxwKG7xLPOnAWDYQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=oss.qualcomm.com;
-	spf=pass smtp.mailfrom=oss.qualcomm.com;
-	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=jfycPcZz;
-	dkim=pass header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=aPsCGFRj;
-	arc=none smtp.remote-ip=205.220.180.131
-Received: from mx0b-0031df01.pphosted.com (mx0b-0031df01.pphosted.com [205.220.180.131])
+	dmarc=pass header.from=aliel.fr;
+	spf=pass smtp.mailfrom=aliel.fr;
+	dkim=fail reason="signature verification failed" header.d=aliel.fr header.i=@aliel.fr header.a=rsa-sha256 header.s=ovhex24454-selector1 header.b=v7HJW9pA;
+	arc=none smtp.remote-ip=46.105.79.72
+Received: from 9.mo545.mail-out.ovh.net (9.mo545.mail-out.ovh.net [46.105.79.72])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 595B6606A32D
-	for <linux-kernel@vger.kernel.org>; Mon, 14 Dec 2026 15:12:01 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 595B6606A32D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.qualcomm.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oss.qualcomm.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 51346606A327;
+	Mon, 14 Dec 2026 15:12:06 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 51346606A327
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=aliel.fr
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=aliel.fr
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=jfycPcZz;
-	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=aPsCGFRj
-Received: from pps.filterd (m0279870.ppops.net [127.0.0.1])
-	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BEDk9vg1530899
-	for <linux-kernel@vger.kernel.org>; Mon, 14 Dec 2026 15:12:00 GMT
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
-	cc:content-transfer-encoding:content-type:date:from:in-reply-to
-	:message-id:mime-version:references:subject:to; s=qcppdkim1; bh=
-	2wYVkuq/h9jR16IQW5gFygbiolSqvmHd5w2AKMW+vzk=; b=jfycPcZzma6PZvNL
-	HYcnq1CVKbLEXYi5AcKlsavOh2apIuCqwqtFdTd/eByVnL/2wxfA6H1qaVy93Pyk
-	3QreTHZd9Lm9XRPyTencpGSAboP/QM+fvce6KFfAWEPzjDmdOyfJ+s0UpKjzjfAQ
-	0JIeKfnqQH06v2lB6nO1eD6JS6fCk0Kfi3tCPMp3Grs2lcur3NHCTSQcQPJdanYk
-	ZdXust+vTA5pHr+D5J5UiVXy5h9OAJtfahyZdX5WMC/crJPNW2fAA1uEfYpua6Yq
-	NRZc6ZEWC83eXcUWtd+eBNNSId+zJSkdwDGrTh12xGXCTYmlZ4GUibfyHn3EBsMt
-	mlqRRQ==
-Received: from mail-vk1-f199.google.com (mail-vk1-f199.google.com [209.85.221.199])
-	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jjf9f8w5f-1
-	(version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
-	for <linux-kernel@vger.kernel.org>; Mon, 14 Dec 2026 15:12:00 +0000 (GMT)
-Received: by mail-vk1-f199.google.com with SMTP id 71dfb90a1353d-5f0282786c5so176497e0c.2
-        for <linux-kernel@vger.kernel.org>; Mon, 14 Dec 2026 07:12:00 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=oss.qualcomm.com; s=google; t=1797261120; x=1797865920; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:in-reply-to:from
-         :content-language:references:cc:to:subject:user-agent:mime-version
-         :date:message-id:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=2wYVkuq/h9jR16IQW5gFygbiolSqvmHd5w2AKMW+vzk=;
-        b=aPsCGFRj9gVMCbbZKowpOCJADYeOAMgGFd1v/YxloHosBbXe3WGKuhLFEjH7z2+1jY
-         sgJrd2UHviJKXkGTrCN0cC/WhNujesjzuDnSCoWtOSg7hRJmc1vchIMGipOse7q+Yp7a
-         N0wKHnXQ7JoQf5Jr+/3ZLK5Gj+9+35qkuOcCsjVRviCBNQtTj+Uo2KEkYaNVxINswU25
-         k15D4zY1gdKkcCVPznGuk8sIb+Zk7cIhZLGwu3uPPqH54QggSHviuvtaRJnJsyJUjxBv
-         2pNlsJG9GopE+NvZh0hyQ5I5P4CWYo4d7C86z3kQws0GnJuw3dmAaxnXC6P2vXQ6Vutd
-         sgZQ==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797261120; x=1797865920;
-        h=content-transfer-encoding:content-type:in-reply-to:from
-         :content-language:references:cc:to:subject:user-agent:mime-version
-         :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=2wYVkuq/h9jR16IQW5gFygbiolSqvmHd5w2AKMW+vzk=;
-        b=n5Y0eVsNQ+QBq+nyH+HJWlXdrfHRZE68NEkOeXMGRGE4niIr4lfXlbzuudsRHEvKdC
-         /eLDrKEC+riaE2SaNlRVjLce+8qLTYJs2474PRttWQAyebbsaS/5YB3+m62zarLny4vW
-         NyhE1II0g5E5GcxoxvKdB8nQyntFYu6ZVM4AhaKrWwDnjFMU3MqXr8XEY1mOoT/9yoVZ
-         h0XPprbDRZxh5Xwaj/kuddJb2QHnvxqP9DwpMKB7IGabaHwbmEyZkwCZo5YQoThh9oZ6
-         Hk+FfZWS4sGPajbELGacyzUYHy/0S4s1c/brrDlxiW2/zh3TGxic2wvTHuIhc31wRvGb
-         ChQg==
-X-Forwarded-Encrypted: i=1; AL+hErH7UNW9ocFOReLR120xxiyZKV8glj+5eqsOJeEXyO9MwDSdlUDm75o6nQLP0wn6eo392RfQJj07eubEcAk=@vger.kernel.org
-X-Gm-Message-State: AB4q+uFw2ly38FqzEaRhcqhtHEdD+3B0iIQFseuUHKdzA12jFdL7gnxD
-	skMDrL1qv9EuRQiX9I2fRW4WfG4f36gDRZRJpGYrmzGvHuepZZPqkr7RjFGoPVO4Zsp8z+fBXfH
-	z0orm5JCMIFxU6YhV6D3XUHAOFQW9MrK0Rouf3LqvVFioE1aN999PeZwD2EiTiFaQZYM=
-X-Gm-Gg: AZFdTZfUTr62p6vvnsQwiQCrkjRxBQmF2lZPk4sxg+KqVJF8m6tCGtHHUoMrSAlBTWU
-	tU5SI+p/xtmrHrFc/LRXtVycjHRjAsK6rfPXIsbgXdcJRWxkeOqtj0F8/Zk204cgBRPmZC+pQFR
-	E+JTKtY2wTpUAO/9qsbbCb2g9gprPUB9IUw6Qdc12upKoSk6JFzyyh/4zCa/EqxlhXF5MBbUxxD
-	Ga2vOxoiNmNn6woZZyYjPP950keVB3UsQVo3QBcDaGJOS9yl5Epuhy+yXe+De09Ny+qECxzIA2a
-	V5B8fDNRNvG8FyBCDC8uk8fluN0V3T8aIzfhI7qUDf4tJ18p0qPCoX9uAaGLg57/9xC8mfXWzpZ
-	3/htAObA0Uq8P9ZSXTn+LDmSLzDj19hbzaCsKatDJR/oFTCF9Yb0DPzUUKnOKw7XO24TMBlQ=
-X-Received: by 2002:a05:6122:28:b0:5ea:b7b5:454 with SMTP id 71dfb90a1353d-5f06bfb35bfmr5146674e0c.1.1797261119448;
-        Mon, 14 Dec 2026 07:11:59 -0800 (PST)
-X-Received: by 2002:a05:6122:28:b0:5ea:b7b5:454 with SMTP id 71dfb90a1353d-5f06bfb35bfmr5146610e0c.1.1797261118851;
-        Mon, 14 Dec 2026 07:11:58 -0800 (PST)
-Received: from [192.168.226.72] ([178.235.128.140])
-        by smtp.gmail.com with ESMTPSA id a640c23a62f3a-c5601788eacsm191210466b.27.2026.12.14.07.11.56
-        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
-        Mon, 14 Dec 2026 07:11:58 -0800 (PST)
-Message-ID: <45dc50c6-cde9-4b66-ac9d-a0c73100426a@oss.qualcomm.com>
-Date: Mon, 14 Dec 2026 16:11:54 +0100
+	dkim=fail reason="signature verification failed" (2048-bit key, unprotected) header.d=aliel.fr header.i=@aliel.fr header.a=rsa-sha256 header.s=ovhex24454-selector1 header.b=v7HJW9pA
+Received: from ex.mail.ovh.net (unknown [10.111.182.86])
+	by mo545.mail-out.ovh.net (Postfix) with SMTP id 4jp3Yp3Hb1zB5pj;
+	Mon, 14 Dec 2026 15:11:58 +0000 (UTC)
+Message-ID: <848a712e-c957-4bbd-a278-96c7eead57bb@aliel.fr>
+Date: Mon, 14 Dec 2026 16:11:56 +0100
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -116,73 +50,119 @@ List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v3 3/7] usb: typec: ucsi: glink: Handle a restart of the
- remote before the work runs
-To: Vladyslav Tymoshchuk <tvlad744@gmail.com>,
-        Bjorn Andersson <andersson@kernel.org>,
-        Konrad Dybcio <konradybcio@kernel.org>,
-        Sebastian Reichel <sre@kernel.org>,
-        Heikki Krogerus <heikki.krogerus@linux.intel.com>,
-        Greg Kroah-Hartman <gregkh@linuxfoundation.org>
-Cc: Neil Armstrong <neil.armstrong@linaro.org>,
-        Abel Vesa <abel.vesa@oss.qualcomm.com>,
-        Jishnu Prakash <jishnu.prakash@oss.qualcomm.com>,
-        Joonhoe Kim <26rote@gmail.com>, Zhendong Liu <yzddmr6@gmail.com>,
-        Jameson Thies <jthies@google.com>,
-        Ivan Ezequiel Rodriguez <ivanrwcm25@gmail.com>,
-        linux-arm-msm@vger.kernel.org, linux-pm@vger.kernel.org,
-        linux-usb@vger.kernel.org, linux-kernel@vger.kernel.org
-References: <20261211161608.1773-1-tvlad744@gmail.com>
- <20261211161608.1773-4-tvlad744@gmail.com>
+From: Ronald Claveau <linux-kernel-dev@aliel.fr>
+Subject: Re: [PATCH RFC/RFT v2 04/18] clk: meson: gxbb: enable rate setting
+ for HDMI PLL
+To: Chuan Liu <chuan.liu@amlogic.com>
+CC: <linux-amlogic@lists.infradead.org>, <linux-clk@vger.kernel.org>,
+	<linux-arm-kernel@lists.infradead.org>, <linux-kernel@vger.kernel.org>,
+	<dri-devel@lists.freedesktop.org>, <devicetree@vger.kernel.org>, Neil
+ Armstrong <neil.armstrong@linaro.org>, Jerome Brunet <jbrunet@baylibre.com>,
+	Stephen Boyd <sboyd@kernel.org>, Brian Masney <bmasney+clk@redhat.com>, Kevin
+ Hilman <khilman@baylibre.com>, Martin Blumenstingl
+	<martin.blumenstingl@googlemail.com>, Jian Hu <jian.hu@amlogic.com>, David
+ Airlie <airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>, Maarten
+ Lankhorst <maarten.lankhorst@linux.intel.com>, Maxime Ripard
+	<mripard@kernel.org>, Thomas Zimmermann <tzimmermann@suse.de>, Rob Herring
+	<robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, Conor Dooley
+	<conor+dt@kernel.org>
+References: <20261212-aml_pll_clock-v2-0-e23b60e8a3d8@aliel.fr>
+ <20261212-aml_pll_clock-v2-4-e23b60e8a3d8@aliel.fr>
+ <c786ce18-b296-4908-9e39-9fdd03d55ef3@amlogic.com>
 Content-Language: en-US
-From: Konrad Dybcio <konrad.dybcio@oss.qualcomm.com>
-In-Reply-To: <20261211161608.1773-4-tvlad744@gmail.com>
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 7bit
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjE0MDA2MCBTYWx0ZWRfX/pMTwIbSKLhM
- RgeCH3GRYS7lD67+1d9zX9F5w2Y1kVd7kcbomdZwv+EjEQ05/2XCfSFRhUOTy+VEkEXCZsdgMlX
- dCkUZuVauo+WtMm/lxsJNWLwfQRy8Pmv/49pC7XsG0onspUmg1EAUupgiuwYOruySe3TJYMgBCq
- 9NeXgx2BSQRLosP0WgGKloQeByi2hdqMxVJOYmc5AbB6uPX4sf1V9UNr4oVbCf1TpWDRCKcC/ui
- YNNzSZ+mWcVmTYOXvkXnEoMrji2sNP70q9MR/r4Qfr/Xq9IyqMm+D24ZwZXkkQq5rdQUbQecIDx
- HfsDXbhgibmyyPrcs/LluwJ2PmtHm94OvYymYTD2lOZeR3m6hpL9ceN5VRu+wgQR8Y42bJ3b0h8
- mdQMx88qM15CLTFGpp7BIif2IRGq8ETFveFzJN+v/UGVlngNBtxfxIsHbRVgTJtu1A6SUrwYk6k
- WSAX1u/iterOhwUrd0A==
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjE0MDA2MCBTYWx0ZWRfX04QjDVuNBBYT
- YLAr0lFK3BcOLOrsrl8HmiLOEJKrvobZJA+Pk32o+OCqHL81JSJ3/Vk8UlrRUkiKZrkIwbutHas
- 5J+s7UO06XcfWFJ9OYiqX7Eeu8smK3g=
-X-Proofpoint-ORIG-GUID: OHlxd8PRTqu6_qnyOg0NTOf4r5TpB9Qq
-X-Authority-Analysis: v=2.4 cv=Ds7Da2/+ c=1 sm=1 tr=0 ts=6b200740 cx=c_pps
- a=+D9SDfe9YZWTjADjLiQY5g==:117 a=PRfkaYvzSr8QmIIGAkY2Sg==:17
- a=8g8cvIIJr64e1QiM:21 a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10 a=s4-Qcg_JpJYA:10
- a=VkNPw1HP01LnGYTKEx00:22 a=u7WPNUs3qKkmUXheDGA7:22 a=gowsoOTTUOVcmtlkKump:22
- a=pGLkceISAAAA:8 a=EUspDBNiAAAA:8 a=_PGWNOzAHssHZ3qkpO4A:9 a=QEXdDO2ut3YA:10
- a=vmgOmaN-Xu0dpDh8OwbV:22
-X-Proofpoint-GUID: OHlxd8PRTqu6_qnyOg0NTOf4r5TpB9Qq
-X-Proofpoint-Virus-Version: vendor=baseguard
- engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
- definitions=2026-12-14_03,2026-12-14_01,2025-10-01_01
-X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
- priorityscore=1501 spamscore=0 lowpriorityscore=0 impostorscore=0
- suspectscore=0 bulkscore=0 phishscore=0 adultscore=0 malwarescore=0
- clxscore=1015 classifier=typeunknown authscore=0 authtc= authcc=
- route=outbound adjust=0 reason=mlx scancount=1 engine=8.22.0-2612040000
- definitions=main-2612140060
+In-Reply-To: <c786ce18-b296-4908-9e39-9fdd03d55ef3@amlogic.com>
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
+X-ClientProxiedBy: CAS7.indiv.local (172.16.1.7) To DAG11EX2.indiv.local
+ (172.16.2.112)
+DKIM-Signature: v=1; a=rsa-sha256; d=aliel.fr; s=ovhex24454-selector1;
+ c=relaxed/relaxed; t=1797261118; h=from:to:subject:date;
+ bh=/JNpKHud3Y5c/uQPMiz68CUwh8XjV9P6g71jlafshdI=;
+ b=v7HJW9pAyE98eFHX+GGAJSmA0n4iZrcH4G25tJ3TBxzUzkisCHkDR4crVjNm0M//jK1fxCJqy9621jaI4CA84DWe/KJcxovkmI40wwrI4iagsHa1Uv6vf5sWcGhtfBQQiXpEmAvfbhD5DuYiFd3UgROqlolRRjKzTcayHHNegFwrY/+D8ES4fThDgVDVX3rABkUw/H9IxuTu3sZSLSGsW3V4xe2YwazB3nrSr8gB5Ic7DUfK1ZPKmjTCS9g+kVmPN+uBNKNerG2Hec0W67bjigJk6X9lvq0ehsquRJq61jB9Yridp8HvAxODNJOF7pRQ26adTuPdwH45/lYM5lIy1w==
+x-ovh-tracer-id: 522136084394413550
+X-VR-SPAMSTATE: OK
+X-VR-SPAMSCORE: -100
+X-VR-SPAMCAUSE: dmFkZTGCMuz7nK50TLwOtXpMflkIQfBlgmAfOJK4l97eWyWIYh7sl9Fsi3BvVirSdpKfrMDQF07X5UbfVgailDn0JBN4Fxd1a4RrKHC+rW1G4wMN1JgWsbru/QY2h6f7Wr3F0rUkbVOp5FBupSYEvAJIzqW5JGDsvV9FHjSALYg9h254H7LsSwEZJM0Of0ckWuFVIWnjMc4L8gnCpwFF2cgkaRJtHn2DkD5GlhvSs6g1lbtdtUkUSAicSbR13kW2bJheIPlQVrG2xFvq9KGPACzHmRtWPZPomokG8CblFUIBDwekBWPKplR8Rfb+w4admzww+Y+igJ6m3/y4pfsE6YNW7yMamlNOnU1qRadGmC+/p2yH2Vul91LrP/JbJgDk+7cwdvgp6K6K28KRknraUohaBo7Sd3Wm412at2yuywL/fgdEg+38ZRH4RuRv7SqgBQnK4uKknl0A3LU8Hq2WVTtP5DVJen5jXbAZdZgSHcc8mwGTtkKR4faUc/4C2k3sWntGgs+Sk3vVPUkPGtFl9n5hMr3d9e/rwJ3NKzBJzPrs8/daPMzvkOkIuwvNWgvNvcdi/E2/itrLXbxAZ+r+rIyiHYy0yjCaIxGGniiCR7zv5BQcka/tGH+OvOU8NzEtVCVWCkuxRVsBhWKoFpBlCJQWr1LT7r9j4QOQ03fG9xMZgUQwFA
 
-On 12/11/26 5:16 PM, Vladyslav Tymoshchuk wrote:
-> When the remote service goes down and comes back up before
-> register_work runs, the work sees the service running and UCSI already
-> registered, and does nothing, leaving the restarted firmware
-> uninitialized.
-> 
-> Record that the service went down so register_work unregisters and
-> registers UCSI anew. Re-read the service state and clear pd_restarted
-> after ucsi_unregister(), and only mark UCSI registered if
-> ucsi_register() succeeds.
-> 
-> Fixes: 11bb2ffb6793 ("usb: typec: ucsi: Move unregister out of atomic section")
-> Signed-off-by: Vladyslav Tymoshchuk <tvlad744@gmail.com>
-> ---
+On 12/14/26 15:12, Chuan Liu wrote:
 
-Reviewed-by: Konrad Dybcio <konrad.dybcio@oss.qualcomm.com>
+Hi Chuan,
 
-Konrad
+Thank you for your feedback and your help on this series.
+
+> Hi Ronald,
+>=20
+> On 12/13/2026 4:45 AM, Ronald Claveau wrote:
+>> Currently, the GXBB HDMI PLL and its output dividers are registered
+>> with read-only operations, leaving HDMI clock configuration to the
+>> display driver via direct register writes.
+>>
+>> Configure the multiplier range, initialization register sequence, and
+>> `frac_mode` parameter for `gxbb_hdmi_pll_dco`, and switch it along with
+>> the `hdmi_pll_od`, `hdmi_pll_od2`, and `hdmi_pll` dividers from read-onl=
+y
+>> to read-write clock ops.
+>>
+>> Also drop `CLK_SET_RATE_PARENT` from the output dividers so they can
+>> scale independently without always propagating rate changes up to the
+>> DCO.
+>>
+>> Signed-off-by: Ronald Claveau <linux-kernel-dev@aliel.fr>
+>> ---
+>> =C2=A0 drivers/clk/meson/gxbb.c | 37 +++++++++++++++++++++++++++++------=
+--
+>> =C2=A0 1 file changed, 29 insertions(+), 8 deletions(-)
+>>
+>> diff --git a/drivers/clk/meson/gxbb.c b/drivers/clk/meson/gxbb.c
+>> index 69ba06c367f2..e33d35505692 100644
+>> --- a/drivers/clk/meson/gxbb.c
+>> +++ b/drivers/clk/meson/gxbb.c
+>> @@ -233,6 +233,18 @@ static struct clk_regmap gxbb_hdmi_prediv =3D {
+>> =C2=A0=C2=A0=C2=A0=C2=A0=C2=A0 },
+>> =C2=A0 };
+>> =C2=A0 +static const struct pll_mult_range gxbb_hdmi_pll_mult_range =3D =
+{
+>> +=C2=A0=C2=A0=C2=A0 .min =3D 53,
+>> +=C2=A0=C2=A0=C2=A0 .max =3D 123,
+>=20
+> Could you share where you got this parameter from? I may not be very
+> familiar with the background of these older SoCs, but the information I
+> have shows that the HDMI_PLL_DCO frequency range constraint for GXBB and
+> GXL is 3 GHz to 6 GHz. Converted here, it should be:
+> =C2=A0 .min =3D 125,
+> =C2=A0 .max =3D 250, /* HDMI PLL supports fractional, so 249 might be mor=
+e
+> appropriate here */
+>=20
+
+The values come from meson_hdmi_pll_validate_params() in the DRM driver,
+where they are documented as "empiric supported min/max dividers". On
+GXBB, the DCO parent in CCF is hdmi_prediv, fed by hdmi_pll_pre_mult
+(fixed factor x2 on the 24 MHz xtal), so the DCO input is 48 MHz, which
+matches meson_hdmi_pll_get_m() ("The GXBB PLL has a /2 pre-multiplier").
+53..123 therefore gives 2.54..5.90 GHz. On GXL there is no
+pre-multiplier, the parent is the 24 MHz xtal, and the DRM range is
+106..247 (2.54..5.93 GHz).
+
+>> +};
+>> +
+>> +static const struct reg_sequence gxbb_hdmi_pll_init_regs[] =3D {
+>> +=C2=A0=C2=A0=C2=A0 { .reg =3D HHI_HDMI_PLL_CNTL3, .def =3D 0x0d5c5091 }=
+,
+>> +=C2=A0=C2=A0=C2=A0 { .reg =3D HHI_HDMI_PLL_CNTL4, .def =3D 0x801da72c }=
+,
+>> +=C2=A0=C2=A0=C2=A0 { .reg =3D HHI_HDMI_PLL_CNTL5, .def =3D 0x71486980 }=
+,
+>> +=C2=A0=C2=A0=C2=A0 { .reg =3D HHI_HDMI_PLL_CNTL6, .def =3D 0x00000e55 }=
+,
+>=20
+> Also the default timing of PLL configuration here is different from the
+> documentation I got.
+>=20
+
+The values come from meson_hdmi_pll_set_params() and are the same in
+meson_venci_cvbs_clock_config().
+
+--=20
+Best regards,
+Ronald
