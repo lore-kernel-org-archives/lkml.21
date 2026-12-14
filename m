@@ -1,102 +1,45 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.214.172
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797221969;
-	b=g1Xpt1qWULVZVQq7LLDXYc1nYbvdqVwdV/SVNFEmX1/LaD622XduainBX05Z2l5zzHek
-	 bhTbcCn5B8iyKx4VSzThFn+KYlXqL0TtkC3LEB92NLH2p5KqkoFc8ONsSRcnU87ZySkwg
-	 t8qzUBMItzevM7QiTkJFnlVzk5DZabFrbaFPn5ng6Ha+tiAa5WGFeDYI3/Pn/o1EGHt7O
-	 OLyAoLl4GacCXhoFmjzMvd93JPcQnwikXhUTP9tm1TPg/YII1ZgjDWujJeOr3+f8SZRZs
-	 fpwMMMWnUtnRKWL88gqWYsAVCrZNwYZYP/tM8HWoW7R7JfYbzkCcIDI+4tHt2/qX07w==
+	t=1797221972;
+	b=Xq1+cGHO5vci0BQRj+igVn76lWoDrR74lhwyRHyAtLCYz9MwoNOWJb5Futqd/f9VjNH3
+	 2OEyXakyw6mxxeLxaGmAktfOf6fx1BV2W1+bpHuySB7EfsPM3kmE30HutK/4mu4QkRwPk
+	 tZZ/4S9mDqr/IIYLbFGqrOJMRQHmk8KbqvyYIaCOBdImF36hrxMXrClp150ZKGARWCrpC
+	 uBeAh3kDwRFjXmcBF3FnnZ87zd1RmV1GesGIXxrCu51DiB4VQdnGmijCX7DHCd6klbq6k
+	 yonZjP7t4Wum+5ivn95jF51RIig+SENfPKsO8zgWvMSeVcHCIaEYyqhamdWxTGtOOLQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797221969;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=tyx6KLIlykSi3smgE/O1kZBTeNvaN5XmXMPnxfQe2fw=;
-	b=YQ91+Qx5DkHSb9r+0uUzA+N/vn+hZNg83C5r5eXmvbDVBYo1W8igyeHeS6liHcjxvzNd
-	 M8R1c9vim6LdabdsJM7E4SlJ2kohLuzfKEfOghrc6Ea6fJ8dlkkboPWx0tYDeYHFP4yL/
-	 jxvTB2O+XRs2rG3PhvjUFT7Q0Ew15xQsX98tMC07Dy2Um6sxC8rawmsnTUacsioORHq+3
-	 66Ln6zdd7Njk5QkCX5UvRYVQyKuYrUJUtytuFzqoc8TEJRcGtiBRWvgMWmiJ+7oQMJEV0
-	 0iegPG9SvCaHh90/yRg1v3WRSjdvJA3NusRUt78Pou0b1zi2XzW4b2IJU+wqTIMcf6w==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797221972;
+	h=Received:DKIM-Signature:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding:Subject:From:To:Cc:In-Reply-To:References:
+	 Date:Message-Id:X-Mailer:X-Developer-Signature:X-Developer-Key;
+	bh=A8aw+edrewsj8FCGj+yytUABreRiH4ZbA43m3SKsqn4=;
+	b=34qMnWda5phUxat40wPn5T3DHETb7MWgHIJ04hdYTUqo7WEo+yzzroqc/VCZImWDKn2r
+	 usP+f8AWK80hPTLbhW5NSsaxVkw4nMJmma1ofRpe7FlQksB4qBHKtXqff2TllKJ+HqhyN
+	 lh7fN50f9LOYZeZSv2IDXGG2oguwo4yZPokDMib9Z2mSgxcbUQpXGSUc/vyErd65Oa8dR
+	 As0oB7+a0EpFnKBjY9QnTzKTgKQ/himfjC+U84aLtyQK6jDHwJ5Aj/2F2MAmt5HAlenjD
+	 kynbCaMfuoMOy1Vs7ke+PDF8uaKRyoLnlSOmlt1qNaIewVJegSAJW5b/8Iv7k6BoGVw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=QN+zSd29;
-	arc=none smtp.remote-ip=209.85.214.172
-Received: from mail-pl1-f172.google.com (mail-pl1-f172.google.com [209.85.214.172])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Rpy9D8bi;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0418B606A31D
-	for <linux-kernel@vger.kernel.org>; Mon, 14 Dec 2026 04:19:28 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0418B606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4F004606A33B;
+	Mon, 14 Dec 2026 04:19:32 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=QN+zSd29
-Received: by mail-pl1-f172.google.com with SMTP id d9443c01a7336-2f4b1592265so7020265ad.3
-        for <linux-kernel@vger.kernel.org>; Sun, 13 Dec 2026 20:19:28 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797221968; x=1797826768; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=tyx6KLIlykSi3smgE/O1kZBTeNvaN5XmXMPnxfQe2fw=;
-        b=QN+zSd29U+pk9cMFeDzsE5JdKoccyz86EXvc2rRIdTDLtgy/vXFKSkAcXloRSi2SnJ
-         0P4E794yMMgaLo7cs+Rxcqj4JLAmI9kt/NRCf6D5VbzULPl+2ozDQf7gSh9XEetXGjvm
-         iHSq2+qHF9Nk5/NKyeBzGfetGnZHsM02o79x9wOguu//pGqzrcfbvyfhtXoWNxPDpDHa
-         51ni+upeO7IHTTLdRUe9DD8f1vEFoZ6PskjiSnY+vGSvZYIx5bah2Ku6ipPs2hV/yA6I
-         JsJA3MF0POiGcfFnCJvLC8Q215ATlTCBWV60DSu6SRcw2+uMiUV/M8xCXeWCOePjqzlV
-         b5SQ==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797221968; x=1797826768;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=tyx6KLIlykSi3smgE/O1kZBTeNvaN5XmXMPnxfQe2fw=;
-        b=odb3G9hmFafSOZf2sM6nmbxnp1aL4CATUnBE7AEi+OfkxuGoNMIU/ln6IqpSFPDnHa
-         1BxYJ3P946aGB3QaA+I831bprZcmcf8hCY2Pd07i3Xzw4rXdCv2oWlmP4P46S16jJ0xC
-         oruTv/HW2kuxVMcjgI7oTvKLwj5mDw8NWBUlDwnJjJrbP+qhFoArgzG/PAQ6bGAXSRLb
-         reh+5tTZEMUKsDCd4oGCdROdwc+IsSzu1X6zav5I7Kfg3bW7bir8i76IduluWLvJ7HXA
-         CCTf7cUmms6jm6PUPpIfz9k6Za83EY2AZI96ayoE8W9SixaVu4gaWtFUKjhT3mDESX4o
-         NUIA==
-X-Forwarded-Encrypted: i=1; AL+hErF1ppOriCk+zUmhxiPVtfbkkcNvO4l0GC1oOtW4eLBx4PBtRl+LS2S+EmgW5PdSF5muR6GBzPoWcrUVcbo=@vger.kernel.org
-X-Gm-Message-State: AB4q+uEQ3IpVAcnrSXLt1tTL9OCvHhOBN9LpptB7dislCuciNCeHj1ge
-	U0ejv5iAjK2gE4uHkgzxOh54O34+8in/i3HUvrP3mMOIlIScNQpsl2zS
-X-Gm-Gg: AZFdTZfA/oR+/slmWTagLMd41cC+eCXvX75zWiDRNyUmOdMEsNmsh95jLqBeiWX2Jrq
-	ctiNWTwNvToeNnLMmZQ81M0xStwANjA+UWVNHvt+pqTZcC9i1gRrDBJzzJ+xmJJ8SBEB7Io4Uyp
-	UbN8Xkz7gX26FrfZagaMVxrbpy3vYvgInkdeECm54BDTUk+ybvDFxGICEEI/KNSoHpKfFCA1nue
-	NAL903CsCrXlxBHc2atTH5lgWxfysVBrIhHD7BfPfiBI2m4alLcNfGhLIC0j3VjLB8vA/l9ilWo
-	5IDrVnJDRkvVKrBnwZC9fu3Q/B9zD2SuQOhin8Zj/MktGB+ZuUtntekwy4qT7aq0EHoiPwUoafd
-	3uGCwHTZQX7uqd07MBaXLiAZd1vPP525SGQrOxuHfJFNsTBi7nchP2gXwXflvQ3Xq07LO5n1ebv
-	8+AQDW2BirjZzDZ7lwvuNF3ottS5DDImAsASHltBBKzH5wJC7zRQFvzTDfvivoMtAKpWHbmy+0p
-	LuYL4ObDHuQEyu4Sats+KhJYk80AoweO//oPgC/fEeheA6U+2zSfDAxmqmZCuNIRJmlHrsiY+YO
-	Jrw1uBiEr+GRmsVP+HUbVAA1F+VQONfjJziKhPCbcG8ZY8NN4lVsObBY4ZBuL9ctMTSgrpmP/XV
-	ntIYPrI99Dv4U+DySrWAyN5oMWVD4C0jQnT6Qx0Zug4SGo7M7OLRYtkVJKTQ3i7cUzQ==
-X-Received: by 2002:a17:903:3c67:b0:2df:ad58:cf54 with SMTP id d9443c01a7336-2f49f544f80mr41693045ad.34.1797221968199;
-        Sun, 13 Dec 2026 20:19:28 -0800 (PST)
-Received: from localhost ([137.23.55.188])
-        by smtp.gmail.com with ESMTPSA id d9443c01a7336-2f4b3bb9398sm29031815ad.73.2026.12.13.20.19.21
-        (version=TLS1_3 cipher=TLS_CHACHA20_POLY1305_SHA256 bits=256/256);
-        Sun, 13 Dec 2026 20:19:27 -0800 (PST)
-From: Aditya Merchant <adityamerchant08@gmail.com>
-To: Ilya Dryomov <idryomov@gmail.com>,
-	Alex Markuze <amarkuze@redhat.com>,
-	Xiubo Li <xiubo.li@clyso.com>,
-	"Matthew Wilcox (Oracle)" <willy@infradead.org>,
-	Jan Kara <jack@suse.cz>
-Cc: Viacheslav Dubeyko <slava@dubeyko.com>,
-	Andrew Morton <akpm@linux-foundation.org>,
-	Suren Baghdasaryan <surenb@google.com>,
-	Tal Zussman <tz2294@columbia.edu>,
-	David Howells <dhowells@redhat.com>,
-	ceph-devel@vger.kernel.org,
-	linux-fsdevel@vger.kernel.org,
-	linux-mm@kvack.org,
-	linux-kernel@vger.kernel.org
-Subject: [PATCH 0/2] libceph, mm: remove the last users of __page_cache_alloc()
-Date: Mon, 14 Dec 2026 09:49:15 +0530
-Message-ID: <20261214041917.2370-1-adityamerchant08@gmail.com>
-X-Mailer: git-send-email 2.50.1
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Rpy9D8bi
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id B991D1F01567;
+	Mon, 14 Dec 2026 04:19:30 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797221971;
+	bh=A8aw+edrewsj8FCGj+yytUABreRiH4ZbA43m3SKsqn4=;
+	h=Subject:From:To:Cc:In-Reply-To:References:Date;
+	b=Rpy9D8bibSA/atcepCqsBheiYPC339RvxnQ0nLYLwPMTRWs8Q974qd0gX8ds9uEpn
+	 zKzoX2QycQIAfEJSnwGU4b4TJ7Ppcb21KEC7a3qvdzRpc5qnzFNOV7zlSR+w8Y1qip
+	 VLV+2RmTLYemVzeUxxyASb7GMCw8jU9xbHhRxuzEbljfIOyEnJvT9FpiIGFYfnc7Ap
+	 mmSbJZP1OGjMlbYvyTnKODsKei/COYhgCTjDhF1PzWPENzfGzT0KZV2dN/gP08Nek0
+	 Ix1BUP/6sVUWfmohHllrSqelshdWE6tI1zm50VP3K7Is5DkSOhIpf81LDNL2tp+sDt
+	 ffOkBMNsREFiA==
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -106,54 +49,102 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+Subject: Re: [PATCH v2 2/7] liveupdate: Make failed retrieves
+ distinguishable from dropped files
+From: Pasha Tatashin <tatashin@kernel.org>
+To: Chris Down <chris@chrisdown.name>
+Cc: Pasha Tatashin <pasha.tatashin@soleen.com>, 
+ Mike Rapoport <rppt@kernel.org>, Pratyush Yadav <pratyush@kernel.org>, 
+ Alexander Graf <graf@amazon.com>, Baoquan He <baoquan.he@linux.dev>, 
+ Jonathan Corbet <corbet@lwn.net>, Shuah Khan <skhan@linuxfoundation.org>, 
+ kexec@lists.infradead.org, linux-mm@kvack.org, linux-kernel@vger.kernel.org, 
+ linux-doc@vger.kernel.org, linux-kselftest@vger.kernel.org, 
+ kernel-team@meta.com, Breno Leitao <leitao@debian.org>, 
+ sashiko-bot@kernel.org, Pasha Tatashin <tatashin@kernel.org>
+In-Reply-To: <796edd4ceaa5cf5a28403dab816c04c47754c4df.1795857773.git.chris@chrisdown.name>
+References: <cover.1795857773.git.chris@chrisdown.name>
+ <796edd4ceaa5cf5a28403dab816c04c47754c4df.1795857773.git.chris@chrisdown.name>
+Date: Sun, 13 Dec 2026 23:19:28 -0500
+Message-Id: <179722196802.970686.8301377917650347244.b4-review@b4>
+X-Mailer: b4 0.17-dev
+X-Developer-Signature: v=1; a=openpgp-sha256; l=2739; i=tatashin@kernel.org;
+ h=from:subject:message-id; bh=hgfFNF6ewE6wZ7tVDGsSGOc+jWLiWze4BO8MOSjoggw=;
+ b=owEBbQKS/ZANAwAKAbt3KEzbc3reAcsmYgBrH25RnaxkZb9ZjD0jOjE2Adluh+3ainvBoK+lP
+ eLUaaInb92JAjMEAAEKAB0WIQRBMaqT7LRvGvB/NmK7dyhM23N63gUCax9uUQAKCRC7dyhM23N6
+ 3numD/4xEh30U/9e2JRHe4yzRtBw4dIn2eApP2UprOtpIozsGHDxoD54MDrecDWPlHW7Kayvy65
+ b/GBkfonq9k3+W99jfQDBRKooh823Hqqs9K7TCPH5V1i7oWzg4rxL01ze3usIDkq1jZrSYMFKHI
+ Rp6QflWbKzNR+hzTsL4f75ZEembrMI6/GyohUR9mZk6QMSl9MruRTqXmw1aiFktegI2Pe9dIYwc
+ Yrd18g1YvsiAQEiqq6n2hppywa13xQYZjsyjndouO0h6bW3IGnrecsapcSnJXgTcPs/bByyDoje
+ de2gogkRMtOa2xyLKBM6hduSBNtZpJaJVuh1QZ1WWZSBGRpC1SzoimYXxMLfURsakpTbClgEpMr
+ 9YFV6n9mTVImAYp4I2TGxpsETE4bUVhgGANIWPLMEiqnXS3WcXkJQh1pGaqDcxjXxoHaE5sHfXK
+ 7VNyA2KQgRap1RTAas5fvBOiQZ8284G86JkyyctrNz07jHMI17VovRTJMoQfpyaFbaZ95P9Sh+N
+ h+toBiLo8iK8V0Hxkr01RqHfOTzPcgnO9emJeIgUJqiT3HeJzopk4JqwLiYJcalM7mAMWmdK785
+ TYgvIco7IY+fSnYKd6lAyWyfGm+nXrbtJcZQ0P8WwPeAGHcDBnQslXXU8qxlyKaN3ozd1/018UZ
+ g0mAMuLRZhaP4gA==
+X-Developer-Key: i=tatashin@kernel.org; a=openpgp;
+ fpr=CAAAB722DD22A081F0D49F35633A6A993D43B569
 
-__page_cache_alloc() is slated for removal [1], and its only callers
-left are the two page allocations of ceph_pagelist. Patch 1 switches
-them to alloc_page(). That also fixes their accounting with
-CONFIG_MEM_ALLOC_PROFILING: today they are booked to a line of
-pagemap.h (the /proc/allocinfo lines before and after are in the
-patch). Patch 2 removes the function.
+> At Meta, we want to use live update to upgrade hypervisors in place and
+> preserve service fd stores across systemctl kexec. Our kernel rollout
+> stops automatically when host health checks fail.
+> 
+> We need it to stop if the new kernel can't give back state that a VMM or
+> service handed over. We also want to track files that userspace never
+> asks for.
+> 
+> Today the process that tries a retrieve sees its error, but a fleet
+> collector can't see that error or tell whether a session went unclaimed.
+> Opening /dev/liveupdate to check would itself trigger deserialisation on
+> the first open and can get in the way of the real restorer because the
+> device is exclusive-open. The collector polls procfs and sysfs, so it
+> needs a result it can read after the event.
+> 
+> Let's expose the incoming deserialisation state and aggregate session
+> and file counts under /sys/class/misc/liveupdate/incoming/. A collector
+> can stop the rollout on state=failed or files_failed > 0, and track
+> files that were dropped or are still held. The session owner already
+> knows which VM or service it belongs to, so there is no need to expose
+> session names.
+> 
+> Signed-off-by: Chris Down <chris@chrisdown.name>
+> ---
+>  .../ABI/testing/sysfs-class-misc-liveupdate   | 44 ++++++++++++++++
+>  Documentation/userspace-api/liveupdate.rst    |  7 +++
+>  MAINTAINERS                                   |  1 +
+>  kernel/liveupdate/luo_core.c                  | 50 +++++++++++++++++++
+>  kernel/liveupdate/luo_file.c                  | 16 +++++-
+>  kernel/liveupdate/luo_internal.h              | 34 +++++++++++++
+>  kernel/liveupdate/luo_session.c               |  6 +++
+>  7 files changed, 156 insertions(+), 2 deletions(-)
+>  create mode 100644 Documentation/ABI/testing/sysfs-class-misc-liveupdate
+>
+> diff --git a/Documentation/ABI/testing/sysfs-class-misc-liveupdate b/Documentation/ABI/testing/sysfs-class-misc-liveupdate
+> new file mode 100644
+> index 000000000000..25e3b49d7aeb
+> --- /dev/null
+> +++ b/Documentation/ABI/testing/sysfs-class-misc-liveupdate
+> @@ -0,0 +1,44 @@
+> +What:		/sys/class/misc/liveupdate/incoming/
 
-David Howells's ceph-iter work removes ceph_pagelist altogether [2].
-This does not get in its way (it changes two lines that work deletes)
-and lets __page_cache_alloc() go without waiting for it.
+I would also prefer /sys/kernel/liveupdate/
 
-Patch 2 depends on patch 1. Both could go through the ceph tree with
-an ack from the page cache side, or patch 2 can follow through mm once
-patch 1 is in; whichever you prefer.
+> +Date:		Nov 2026
+> +Contact:	kexec@lists.infradead.org
+> +Description:
+> +		Incoming Live Update Orchestrator (LUO) state and counters.
+> +		Present when live update is enabled. Each attribute is read
+> +		independently.
+> +Users:		system monitoring
+> +
+> +What:		/sys/class/misc/liveupdate/incoming/state
+> +Date:		Nov 2026
+> +Contact:	kexec@lists.infradead.org
 
-Based on v7.4-rc7. The patches also apply to the ceph testing branch,
-mm-unstable and next-20261211 as of today, and none of those trees has
-another user of __page_cache_alloc().
+When you send the new version addressing Mike's comments, please also
+use the new live update mailing list: liveupdate@lists.linux.dev.
 
-Testing (x86_64, GCC 15.2 and Clang 23.1):
-- defconfig with CEPH_LIB and MEM_ALLOC_PROFILING builds without
-  warnings after each patch, and the GCC kernels boot in QEMU.
-- ceph_pagelist was exercised with a small test module (reserve,
-  append, read back, release): /proc/allocinfo shows the pages at the
-  two call sites, and at zero again after the release.
-- allmodconfig with W=1, libceph as a module and built in: net/ceph/,
-  fs/ceph/, drivers/block/rbd.o, mm/filemap.o and mm/readahead.o build
-  without warnings, before and after.
-- arm64 defconfig with Clang: the touched objects build.
-
-Not tested: a Ceph cluster, other architectures, a whole allmodconfig
-build. The test module is about 90 lines; I can send it if it is useful.
-
-[1] https://lore.kernel.org/20260913-ceph-alloc-page-v1-0-c436f2f4c068@columbia.edu
-[2] https://lore.kernel.org/20250313233341.1675324-21-dhowells@redhat.com
-
-Aditya Merchant (2):
-  libceph: use alloc_page() for ceph_pagelist pages
-  mm: remove __page_cache_alloc()
-
- include/linux/pagemap.h | 5 -----
- net/ceph/pagelist.c     | 4 ++--
- 2 files changed, 2 insertions(+), 7 deletions(-)
-
-
-base-commit: 0c2bc7e77f8a46125d6da37a048612fe7dd4be24
 -- 
-2.53.0
+Pasha
 
