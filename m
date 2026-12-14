@@ -1,88 +1,88 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.47
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797260530;
-	b=zuFfF52nM+cGAuZf9edfwG9EJEeAUp70geyODBJ6GITMaYGwOOjCQgPG5KNrArU/zsY8
-	 d1LTk07Ld6KRxXCFFx3nGBmDMt5qPB1xFiW4nnkcU2wbwycY6cXbftDK6s+PONWC43nAb
-	 g7tG2fPWLjCgNGjXH1w/yhpZB5Uxiefauedx+rOHXI2m5eLBdYtH0N9zgYLeYMQMFPLS4
-	 YmyFZqMO17t4G6ERmAEglV7rG4JY83Xyx0r9NYSyUoDGJ69O1Y3hYOqg9+G0e4nibVxF7
-	 yX51CUbAO7/CZOwBopVe4+7rADHW/pp0eekgiTXQmTgHuGTF0qiChDTzQVG3fuuRdFw==
+	t=1797260536;
+	b=gJbEQ1x7/p01PGnjx2LCgGkN8zDYvGXsQmsbHRhYfcm2CCn6vmRWsoFX5NYrgayclLgb
+	 Z11L8/gcbIgdkXn8q+bhXQHVW4BXz7p3t3cHfr82tjPEHuZsiOc5gE4NrkoC32ryc2pVK
+	 xB3+hV3ayis9i+FT1WK491gZajL3td5WzswcpNyJYmqt5yhdjmczTDbsaq97vfWMRW7o9
+	 B8C8S3fmQfyNIQVSdZx8qOewOWKa+JbSfqLjBiL3aNT1Zz66rdyg//ubYym4FVtzFF0oV
+	 EUL9aGs/SPOxpY8eDxcZBPfQUXRpJXeI/WzWowCBP90edmDfh0BfphQt/nRXFfuFHXA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797260530;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797260536;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
 	 From:Date:Subject:MIME-Version:Content-Type:Content-Transfer-Encoding:
 	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer;
-	bh=eYO4cqXDHkrN5M8dTSemM9Eg4CuhPUrlhvdmiJxlvys=;
-	b=t8Jy+CE49MZc5sE6Dy+k2GqJOTXolo4wuVmjYIPjZl/r299vxxYZW0v0+4iqe3TvOkVq
-	 O397gqFp00H/0+MZHXlhODAqPSX+aWzufbimFAqul1+aIosIqYZpO4BVGrhxnFczPZOAI
-	 /tt8jMJTgiIzol0E+3el7DaO/+r8nmd8JQ2b0Hdjwa+KMS53NRLqyAik6exXTXlfWjtY4
-	 Kd1bf87swcT4Y9DORuMknuwUMxqH2rDWmso7X+cdHCxX9I6zu00mOpQXA4P3VV3jzLFYu
-	 TsODEazBB5ihjITqRd+pUWV5NULes7UkBRAxwmZKtmh956MJjO5VZndSVywDqGZQQ2A==
+	bh=xwSiBua/2nMaWsLnL1eq1Bp4Ov/qxyrhlp3ugt7Sw0c=;
+	b=AQI4vkmdjRgv8xbwGefEO8YEfWcTavEMD92TnZuv04TpALHtEJt0MOqz4mqZhMhGW2JV
+	 HCWVUuWDivLbmwaRw5smANWhwJNoNJBMeUMM6OLoH8viYCiTB9wi7gYbB0wVVnLw8sAEo
+	 g6uuA/XkLuxJSIkk4DmkbfR4iVvoViCUdrDdgdGVq7EqMi7/hG2B7ZZyltL5GCydCdD9A
+	 fVklyZH1ESqhzG0uF7GB/FVqbXSyS0RUkVZYX0vJqLhqUDnOnQIaRUb4HriDnn/btZZ7Z
+	 pwFvU3LLWdcjjLdZQc4Yvdaa9jQN62jSb+JyRocPvqL7iSGewp6qx57BIaavagCk8Ow==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=linaro.org;
 	spf=pass smtp.mailfrom=linaro.org;
-	dkim=pass header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=AMMFvITZ;
+	dkim=pass header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b="MhLM6/VJ";
 	arc=none smtp.remote-ip=209.85.128.47
 Received: from mail-wm1-f47.google.com (mail-wm1-f47.google.com [209.85.128.47])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7228A606A6B7
-	for <linux-kernel@vger.kernel.org>; Mon, 14 Dec 2026 15:02:10 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7228A606A6B7
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C5C3F60A2615
+	for <linux-kernel@vger.kernel.org>; Mon, 14 Dec 2026 15:02:15 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C5C3F60A2615
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linaro.org
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linaro.org
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=AMMFvITZ
-Received: by mail-wm1-f47.google.com with SMTP id 5b1f17b1804b1-4bd81927addso9807325e9.2
-        for <linux-kernel@vger.kernel.org>; Mon, 14 Dec 2026 07:02:10 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=MhLM6/VJ
+Received: by mail-wm1-f47.google.com with SMTP id 5b1f17b1804b1-4a1fbd52ab6so27567145e9.0
+        for <linux-kernel@vger.kernel.org>; Mon, 14 Dec 2026 07:02:15 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=linaro.org; s=google; t=1797260529; x=1797865329; darn=vger.kernel.org;
+        d=linaro.org; s=google; t=1797260534; x=1797865334; darn=vger.kernel.org;
         h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
          :content-type:mime-version:subject:date:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=eYO4cqXDHkrN5M8dTSemM9Eg4CuhPUrlhvdmiJxlvys=;
-        b=AMMFvITZ//7AYvj3xbnqmWCDIqV+6k2LIY2HaQLwSzbStDd7UfnLtd2fsQoXxN6Vz3
-         lcViy31jZwVQ+bm5BfMrDiuujgg1RLIrf15ZbkkUC2TXgEvgtnGq1wZD+fqxxqZY1Z6c
-         IrvZawmqVn9KWhBBz3LN6ntVdOMmUYQRe1v6eKW8x+E+8vc2moCpwIcdT9GDwrHFcze3
-         joyYp0JaY4qYQXhVJn6HYBVoMT01pQ06Ey0uObWIHQNb/8Q2gxwf7cQm+BZSWKKGfhEY
-         Cu6Qn92gBL14EYBtZTKI5RqzBvyh3tg6/Hqym9GuYciSB05ghf5eurfc8nUQDXkL4wKa
-         iv6Q==
+        bh=xwSiBua/2nMaWsLnL1eq1Bp4Ov/qxyrhlp3ugt7Sw0c=;
+        b=MhLM6/VJIdLyMBTSe368foWFMK+dRUJMxWNIWnfQwQRSJw4Avn1+sjUpIGGz1X35l2
+         XB6j2D6muNIe3apyZ83/CEicagWMgWtq4xk+PLrAARt3oBX/wKUyWBwZsHAAhfuKgyME
+         +EvNND8BvcHbH4WUiYCZzZHcgfnv1voc/vuBzMPk5PI7pnCBG3D6pXjWI5K3zemXw/A6
+         aWKU7JiDkqelSXXC1T2Jlr4AFi7z/Y/ciY61YU2T551pRcN8Zlk/1xFjH+GUeQpgQX4B
+         rPgGuBnNLDzJc7NWk1IJkL6jXsCQtrr8p2N8XWkceGA/12FGsUYrnYekq3VbmnbMBCPh
+         bHog==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797260529; x=1797865329;
+        d=1e100.net; s=20260707; t=1797260534; x=1797865334;
         h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
          :content-type:mime-version:subject:date:from:x-gm-gg
          :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=eYO4cqXDHkrN5M8dTSemM9Eg4CuhPUrlhvdmiJxlvys=;
-        b=snrHj51ngnTj6tMFFyvms0iXBT0J7u+xu3Wy7eNze+MG1d++CZSTwv3O45/O5yrh+y
-         DCGOlXPBlwbxbGm1oAMaoWk8V2lCA/CV6YF2t6RzkueF9O047M61/YLF7EGiq0yLD7GU
-         BlNtF/EVcBKdVZQwjJ2YDfVvxwdHSS4geOD0VhTC6e7DvhvBCoVsQrr9CG4HvHsLQGNR
-         t67LuKJHXsDk7XgnVmX9ienFUhbX597C2Bk6Aw6xcwAFzJSskUtsJ9hEFdv2Ek+Uq+qE
-         IjMaob+vbbNb5EiY3OnNu0KOpffTN68fI3S4UImlArAQBcBV2uprcUUmNRnJ55uGAbgL
-         NSuQ==
-X-Forwarded-Encrypted: i=1; AL+hErFjyudS1HN7v6ma8pQTcxfZXqIFbw/JNsD/DNwpMYDEN2TX+ElxdWjxPUM2LVDqsxyzO9sUzmu4PHWHONM=@vger.kernel.org
-X-Gm-Message-State: APuU4Z8VeS43DFfNZMFClh+ZibspkFlJbre9mhgfHvmsbXa7rZSDqsmz
-	WhC83CrHCR7y+DktPWtn5wQAx1pRkhWekAo8sw8DwNL0fqm2/ZXzJX1iP/+7FMekgXM=
-X-Gm-Gg: AZFdTZfc4ByWdsP+Y5bzD1gScGmcDevHsH0wfRJ9hT/j3g08fQaSkwDfwbe2n63fqI4
-	T8h8OIcP4A7SxGU6UCu18FViBQHuf79qWBSCSk0Xp4pll3C49iGL4ON+M0+1PMsghZ2TkRJyQ37
-	P/ERhCRxnNIjLasJM5vM1OqFvJ3lKmGmOwvj7VqywKpEOjYLzoCtftJ3G5JjlV2t6ZnNyGRWYm/
-	x02QnGv2sUY9zN7fdiPkJByzhBAl3KAwV5CTuxsGMnZDM7IdNPE8O/MOVCz6NT9DX5RcEdUXrV2
-	gwNlXtAzknQPMzccAf9uq9Df0cf8aYLyCakELU0CHAXDMceoVs4DyaGeQGKrobHlkTjHMoMFzqm
-	9nn2MvwBy9BNBYHMPNLKG58ghnpndW3oVl+fYpySBBD+O9eLTiwgJW1+vmSeYsDc9HJTPcchBF0
-	EzX3i6FazeuHPAeXUjm3Dy/jgexDXbDUxH7amsHp/RypxkWGqpy0MqbPVcPuARuwNQ3u/D7No4Z
-	WfwwYujd9PWDP8mp6tpTCPBFqUuU4WeGi7JASqOAH69/r0lxRWyuO41Pv8J9bZuBMyc/rg0Fz8z
-	Yq3ftMkpQIVLJclAGtTXz4I8xOH9fRgLxIeWl31YLI7A+3RHvDL1SQ==
-X-Received: by 2002:a05:600c:8b76:b0:4bb:7347:d5df with SMTP id 5b1f17b1804b1-4bc34d4f2a8mr132481495e9.13.1797260528981;
-        Mon, 14 Dec 2026 07:02:08 -0800 (PST)
+        bh=xwSiBua/2nMaWsLnL1eq1Bp4Ov/qxyrhlp3ugt7Sw0c=;
+        b=gpbSJ8sMfUZJ2TGzqNe7Aswm2g9GFLkxhPWZ2EmfvRIC2zjRkujbBhF9VS0qBVPePJ
+         iD3i+oNrkFsZPWsbIcJf8is/i0xQ81Rm9bfFK2+NcAj+OwrfjkEUMXZ0ORzdBR6hbaMg
+         P+1lhzVjl1Y6KiMDAULtBEYE0h1gZgrwZlwb+8PYWus7mJwzMSe6TTQo10R4+zneXR2x
+         qzJ9NP5ohxtP/lkFC/nMiRtYagkOBWMjr0Ia0amLd4hRy+gGod0/EMkVXlQQ2XQVgwFK
+         2iNOi9aSuAXFAhPvjLAe94WKSj5Q0du9MgQrRofnVjjDnhNoh+WXoxK/Xu+/R/337K3W
+         gSpA==
+X-Forwarded-Encrypted: i=1; AL+hErHHUYVg8+yy4VN/S7J0oZ9Y2UEe3BiVqtwIh+oiNAKM19Jvgbm13JERjV4EFanfUOLwnflOX4vSvgyXEXE=@vger.kernel.org
+X-Gm-Message-State: APuU4Z+srLk8SfWDJWSVYr5xXy/5jcq7cVHoHPRpc3WDWv57haMJRGOG
+	QCB9ttyAj7uEbrso4b2OrnzMNpAjZbJy2Vtm1cuF7qFA6BBDXxEVMN20pIQSTaJZg70=
+X-Gm-Gg: AZFdTZeK7gNoK+/qZPY5Y2V/fuVRec44bjmWFOck1Qhcmo2XhkFMt8ApaSRvPsZdu20
+	xa9FQ8YG5o4nrsvjKIq94l1PwujC9QB5/wmKWlrS7g6E5C3QPeSWDHfbSxyS9eZGvq/auCKJls2
+	OpKELH3WzdQ6alyTQzu83LQY2aCQHZeSJXwVITCauw0spvF/YCKIjeN7kEnTPS52aaDZHM5kQDh
+	N8COokjXgjt9zcv9vGEFvs/gAFJbB+RB+mMG0+LWth3gUuojvqjBJmsBog1hLPUuFppTQd+Wmlw
+	sNDFirQu/onSOzGg4ylMw5rniIDwdhmwgJwxvc3f/UADO8Pm5URXlon6YrvoYW/ppcA/QC55Es0
+	Z6mj/o7DRk5dCNzwQbDaQr0vfjA9cm7lHSsbWGoHaugroHfX6VdSvjPaQzKPBk504UHevO+yBhA
+	RPRiBM1ZTpHRDVQEPWVVOLGzJHDbk08xEul5w5y5Q0Pwf5FdJYajl1SXLzNyrtGqJdomAglNoJM
+	+fYX9wlXx644lSoXtxbouyOqfV0e74mZgP+2hWbo8W/dUfmA9UnxFQ+X7+DkaQsgDua7bv8m7K9
+	ZNGXno5K9lluJ/7xKyY7iuwkUvyhPyZbkZsOHsf19Femky+ZAGG/yg==
+X-Received: by 2002:a05:600c:4f83:b0:4bb:5c5c:8130 with SMTP id 5b1f17b1804b1-4bc368754a5mr110546845e9.5.1797260534196;
+        Mon, 14 Dec 2026 07:02:14 -0800 (PST)
 Received: from pop-os.local ([37.18.141.193])
-        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bd897a1a2csm4641255e9.10.2026.12.14.07.02.08
+        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bd897a1a2csm4641255e9.10.2026.12.14.07.02.13
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Mon, 14 Dec 2026 07:02:08 -0800 (PST)
+        Mon, 14 Dec 2026 07:02:13 -0800 (PST)
 From: James Clark <james.clark@linaro.org>
-Date: Mon, 14 Dec 2026 15:01:10 +0000
-Subject: [PATCH v3 05/36] perf cs-etm: Use the exception level to tell
- kernel from user
+Date: Mon, 14 Dec 2026 15:01:15 +0000
+Subject: [PATCH v3 10/36] perf cs-etm: arm-spe: Report error if default
+ clock isn't used
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -94,7 +94,7 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-Message-Id: <20261214-james-coresight-jit-v3-5-ded477841da5@linaro.org>
+Message-Id: <20261214-james-coresight-jit-v3-10-ded477841da5@linaro.org>
 References: <20261214-james-coresight-jit-v3-0-ded477841da5@linaro.org>
 In-Reply-To: <20261214-james-coresight-jit-v3-0-ded477841da5@linaro.org>
 To: Arnaldo Carvalho de Melo <acme@kernel.org>, 
@@ -107,70 +107,45 @@ Cc: linux-perf-users@vger.kernel.org, linux-kernel@vger.kernel.org,
  coresight@lists.linaro.org, James Clark <james.clark@linaro.org>
 X-Mailer: b4 0.16.0
 
-cs_etm__cpu_mode() decides whether an address is in the kernel by
-comparing it with the kernel start address. On arm64, modules are loaded
-below that, so module code is looked up in the thread's user maps which
-results in a decode failure.
+Coresight already reported an error if a different clock was used, but
+this also applies to SPE so add the same error there.
 
-The exception level of the trace is known for ETMv4 and ETE, so use that
-instead and only fall back to the address when it's unknown. This
-enables the ability to decode trace from kernel modules.
-
-Fixes: 20d9c478b01a ("pert tools: Add queue management functionality")
 Signed-off-by: James Clark <james.clark@linaro.org>
 ---
- tools/perf/util/cs-etm-decoder/cs-etm-decoder.c |  6 ++++--
- tools/perf/util/cs-etm.c                        | 12 +++++++++++-
- 2 files changed, 15 insertions(+), 3 deletions(-)
+ tools/perf/arch/arm/util/cs-etm.c    | 2 +-
+ tools/perf/arch/arm64/util/arm-spe.c | 6 ++++++
+ 2 files changed, 7 insertions(+), 1 deletion(-)
 
-diff --git a/tools/perf/util/cs-etm-decoder/cs-etm-decoder.c b/tools/perf/util/cs-etm-decoder/cs-etm-decoder.c
-index b9397151748b..f133e11ccc7b 100644
---- a/tools/perf/util/cs-etm-decoder/cs-etm-decoder.c
-+++ b/tools/perf/util/cs-etm-decoder/cs-etm-decoder.c
-@@ -462,7 +462,8 @@ cs_etm_decoder__buffer_range(struct cs_etm_queue *etmq,
- 	packet->last_instr_type = elem->last_i_type;
- 	packet->last_instr_subtype = elem->last_i_subtype;
- 	packet->last_instr_cond = elem->last_instr_cond;
--	packet->el = elem->context.exception_level;
-+	if (elem->context.el_valid)
-+		packet->el = elem->context.exception_level;
+diff --git a/tools/perf/arch/arm/util/cs-etm.c b/tools/perf/arch/arm/util/cs-etm.c
+index d061173e581c..498f63b5ee6e 100644
+--- a/tools/perf/arch/arm/util/cs-etm.c
++++ b/tools/perf/arch/arm/util/cs-etm.c
+@@ -365,7 +365,7 @@ static int cs_etm_recording_options(struct auxtrace_record *itr,
+ 		return ret;
  
- 	if (elem->last_i_type == OCSD_INSTR_BR || elem->last_i_type == OCSD_INSTR_BR_INDIRECT)
- 		packet->last_instr_taken_branch = elem->last_instr_exec;
-@@ -607,7 +608,8 @@ cs_etm_decoder__set_tid(struct cs_etm_queue *etmq,
- 
- 	packet = &packet_queue->packet_buffer[packet_queue->tail];
- 	packet->tid = tid;
--	packet->el = elem->context.exception_level;
-+	if (elem->context.el_valid)
-+		packet->el = elem->context.exception_level;
- 
- 	/*
- 	 * A timestamp is generated after a PE_CONTEXT element so make sure
-diff --git a/tools/perf/util/cs-etm.c b/tools/perf/util/cs-etm.c
-index a75b550f1267..0bc54c281ad4 100644
---- a/tools/perf/util/cs-etm.c
-+++ b/tools/perf/util/cs-etm.c
-@@ -1134,8 +1134,18 @@ static u8 cs_etm__cpu_mode(struct cs_etm_queue *etmq, u64 address,
- 			   ocsd_ex_level el)
- {
- 	struct machine *machine = cs_etm__get_machine(etmq, el);
-+	bool kernel;
- 
--	if (address >= machine__kernel_start(machine)) {
-+	/*
-+	 * Prefer the exception level when it's known, because arm64 modules are
-+	 * below the kernel start address.
-+	 */
-+	if (el == ocsd_EL_unknown)
-+		kernel = address >= machine__kernel_start(machine);
-+	else
-+		kernel = el != ocsd_EL0;
+ 	if (opts->use_clockid) {
+-		pr_err("Cannot use clockid (-k option) with %s\n",
++		pr_err("Cannot use clockid (-k option) with %s, can only correlate samples with the default clock.\n",
+ 		       CORESIGHT_ETM_PMU_NAME);
+ 		return -EINVAL;
+ 	}
+diff --git a/tools/perf/arch/arm64/util/arm-spe.c b/tools/perf/arch/arm64/util/arm-spe.c
+index 186e0d3c7f7b..9f3097c0c880 100644
+--- a/tools/perf/arch/arm64/util/arm-spe.c
++++ b/tools/perf/arch/arm64/util/arm-spe.c
+@@ -417,6 +417,12 @@ static int arm_spe_recording_options(struct auxtrace_record *itr,
+ 				       evsel->pmu->name);
+ 				return -EINVAL;
+ 			}
 +
-+	if (kernel) {
- 		if (machine__is_host(machine))
- 			return PERF_RECORD_MISC_KERNEL;
- 		else
++			if (opts->use_clockid) {
++				pr_err("Cannot use clockid (-k option) with %s, can only correlate samples with the default clock.\n",
++				       evsel->pmu->name);
++				return -EINVAL;
++			}
+ 		}
+ 	}
+ 
 
 -- 
 2.43.0
