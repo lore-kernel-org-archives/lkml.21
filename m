@@ -1,44 +1,44 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797233365;
-	b=mi94DRC5T38zseQBr+Ak+4yNoYK2rLKtxyVp/J2og3GesYjvPkbtMvuRabxQSQa7SAWj
-	 cUp+jpWgpb1mFB1DcHQY263/z2pDOOTmNZwyBhTCA8ll6RUSo4ETwjDHdJvqFKZUojVpv
-	 sSHGeRc5uEnz9OmBZdlx1/bZ1StwAGF+cBcJ/ub5MfDGZ2JfY8EMpuwkrEJLxSAWtMbWH
-	 g6z06nwg3SJa753Zf/KBqVZ1l/ahJduRHp7tcoJaxE31X5dlncVJLpdh2qYprBCHh+hiq
-	 kbXgXYgJyJ5oWV60L/rxAkkV48y9LUp6f32Iq4tU12oudGGtgLaVnSx3J7tSElO+04A==
+	t=1797233366;
+	b=4ITkk9rZRBn7N34hco2vwvqDD6YHRb6S3z9Bo46ON0MwcE1RAnkwPbHSw8KkQKEu8AMj
+	 G2YUIKOYezVRs8HK9QhU9gU+lTUsd433h6c4GbVVPYHo3QunWydvc5m+1YQ7aKT+UFXD/
+	 EMK3Zif9JPh4n1bvlF+Gc8H3qzQtmMSFOmABOP2OkwwogCgjS8mHayvDyBEp2eF++3laX
+	 rb5RXg9Z3ggUMJpwe/HO5nuDllBXStqy3sRR6+KjD/eOwupOZzPPQeeKxnGkZGT+FSzr7
+	 otKkg7960lNRB5QkjKQQ1nUHGifXAAxyDuDPOKqZS1mk297u5XC04uuuPZaG7NzCITw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797233365;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797233366;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
-	bh=Cqngn2W6CRWMqznKrSRambPyAb7kQO/7Mn/6JvjwWOo=;
-	b=fTflxxFJnOuCnF1gC5pOXzi2PH+XD5EUc4cDAuGPM/7T2X3yyeHA8OOfrnTC4R+emLEk
-	 ag65yrWNbsLtWk0HAygmlN8USbEgYwhuVYeyvZ6Tv5ERGUNYMfe+RwIvtZKSegljLUvaH
-	 r0BZ1/D7MIE/yj92EwDuSUHU5u5lEnNnqJBRQi6sgurVzrM5PJezQIVNRUL+SatwI7QgC
-	 +92CWDqQujSGkng9JnJbIYBuE01bcGFdF9SGSgfcixKPoi6GoVVfltthacLTy4fRdHs3l
-	 OZg4iv4j7G4bdwTJbtStOlLb6k3KKJbE/pRUgXlLU8mo+T8SCcuk/SZOqzhGB9PnT2w==
+	bh=yUH85++ghu8R/vx3BsB9A1Hd6YU+QjFy0Ltxsn4fmUU=;
+	b=ZAGxAw3FiHtQixGzqq/Igcjo7SAJwghCD1qlB/WPo5ARvzsVgOAsiy78AtyUoeknTLBa
+	 E2u0tNj+psmoUYwi4VPbbHlv6jNMqjhzGJGnlz8KLnoLuR3Lu4RZmbjxuPusc2d0EjN63
+	 W4Mg2oEgpdqWaidnjr1sqmrXL2gSxVGtZvd2yY3HHh3BcV7hQ2HDXmlsKyEX2vMPGJtF5
+	 GtGpjSAwM9znYxBUk1akGE8ANKZSQSE0MY+DMs3PjdRfEmqUOY9sr1yKd09IlEwLU9QVv
+	 byxuBeo+bGQCnT17tgT8vyZnLmMBM0As4VF1vuqp0hpnW0bwSq9tyGpWO9Nn/VRZyGg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=kVbKbY4E;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="XeV/Cxl4";
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 24EEC606B333;
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 11584606D33E;
 	Mon, 14 Dec 2026 07:29:25 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=kVbKbY4E
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 782001F01564;
-	Mon, 14 Dec 2026 07:29:24 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=XeV/Cxl4
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 28FF71F01574;
+	Mon, 14 Dec 2026 07:29:25 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
 	s=k20260515; t=1797233365;
-	bh=Cqngn2W6CRWMqznKrSRambPyAb7kQO/7Mn/6JvjwWOo=;
+	bh=yUH85++ghu8R/vx3BsB9A1Hd6YU+QjFy0Ltxsn4fmUU=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=kVbKbY4ERwX4huSshKFuEbW4PFua8UNECoBQ6MEluJij3xRjtnicfkaLM8cy6rC4U
-	 2H3qjElm4EK2MAE5Sn2nKXx7igQzqOGJ7bDE5sx/9kxRWhg54w5r88YBa5MXRwkW3L
-	 Cm0N2PPKwdq0FVd8UlWRHmmECA/H3dUz/buA/zOeA+FiTbnNaKicZnvVTnOT5jqNdp
-	 ZOjjVa53OSGsBttYEZ2bg7NmLef9bkG4BFuayjx/KLgdW15M+WzbvORT0Q9dk6NaHS
-	 mx1Klb3MLgdWGZKp68TaC5Etoxv+YtJlzcmq02Hy78+EF5zssnh5WrozhbzHb+hHsC
-	 XRW+XhmvJPm6w==
+	b=XeV/Cxl4fc/676PFVqP4Vpuc29oV6h3FfJ5MAPKywo1XurdfYXj60PxzotsRXXTlj
+	 QjTsuQq244p7j1Dy7jfM0t7azTTQgkZjlvaufmFu22iRBDn8Obj8pLPW+okclyMH7P
+	 MBXkNNBE+LRJnq9/LqSLQKgSm65F2nsPio8qZHDDAUytqU3s0zY1r1+Dip/XYywSpl
+	 LQr5WbVTpoXz42TN3hKkiUj64MojGfduAv8WSDcBjdyMQkOiUnqOo0QX4L2Vn4GPF0
+	 NPk4t7zJUIljNs4q3DvueNcQAxHT2cT02qzE80nzNj7cIfYk4fAu79o8bx18Dq9FSt
+	 7KcMReeU7BndQ==
 From: Josh Poimboeuf <jpoimboe@kernel.org>
 To: x86@kernel.org
 Cc: linux-kernel@vger.kernel.org,
@@ -55,9 +55,9 @@ Cc: linux-kernel@vger.kernel.org,
 	Herbert Xu <herbert@gondor.apana.org.au>,
 	Miroslav Benes <mbenes@suse.cz>,
 	Petr Mladek <pmladek@suse.com>
-Subject: [PATCH v5 21/22] klp-build: Support cross-compilation
-Date: Sun, 13 Dec 2026 23:28:36 -0800
-Message-ID: <7d948a61ef2f091df6aa00e78fc88043cd18a569.1797232818.git.jpoimboe@kernel.org>
+Subject: [PATCH v5 22/22] klp-build: Add arm64 syscall patching macro
+Date: Sun, 13 Dec 2026 23:28:37 -0800
+Message-ID: <be0790732a9e9c69f465b0543b91cc69c5ad02f5.1797232818.git.jpoimboe@kernel.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <cover.1797232818.git.jpoimboe@kernel.org>
 References: <cover.1797232818.git.jpoimboe@kernel.org>
@@ -71,64 +71,48 @@ List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261214072836.oIvkpwe9gZiXcc010DeZ4FtfKQHprCQ4on3IuZex6Gk@z>
+Message-ID: <20261214072837.TpAQC7dtC7OzxzKkmV74X3aYD_rrRKSguVTG2SgKSPM@z>
 
-Add support for cross-compilation.  The user must export ARCH, and
-either CROSS_COMPILE or LLVM as needed.
+Add arm64 support for KLP_SYSCALL_DEFINEx(), mirroring the arm64
+__SYSCALL_DEFINEx() pattern from arch/arm64/include/asm/syscall_wrapper.h.
 
 Acked-by: Song Liu <song@kernel.org>
 Signed-off-by: Josh Poimboeuf <jpoimboe@kernel.org>
 ---
- scripts/livepatch/klp-build | 22 +++++++++++++++++++++-
- 1 file changed, 21 insertions(+), 1 deletion(-)
+ include/linux/livepatch_helpers.h | 20 ++++++++++++++++++++
+ 1 file changed, 20 insertions(+)
 
-diff --git a/scripts/livepatch/klp-build b/scripts/livepatch/klp-build
-index a303a15c4d2e7..5c453e683b2cc 100755
---- a/scripts/livepatch/klp-build
-+++ b/scripts/livepatch/klp-build
-@@ -448,6 +448,25 @@ validate_patches() {
- 	revert_patches
- }
+diff --git a/include/linux/livepatch_helpers.h b/include/linux/livepatch_helpers.h
+index 99d68d0773fa8..fe02c7b2f769e 100644
+--- a/include/linux/livepatch_helpers.h
++++ b/include/linux/livepatch_helpers.h
+@@ -72,6 +72,26 @@
+ 	}								\
+ 	static inline long __klp_do_sys##name(__MAP(x,__SC_DECL,__VA_ARGS__))
  
-+cross_compile_init() {
-+	if [[ -v LLVM && -n "$LLVM" ]]; then
-+		local prefix=""
-+		local suffix=""
++#elif defined(CONFIG_ARM64)
 +
-+		if [[ "$LLVM" == */ ]]; then
-+			# LLVM=/path/to/bin/
-+			prefix="$LLVM"
-+		elif [[ "$LLVM" == -* ]]; then
-+			# LLVM=-14
-+			suffix="$LLVM"
-+		fi
++#define __KLP_SYSCALL_DEFINEx(x, name, ...)				\
++	static long __se_sys##name(__MAP(x,__SC_LONG,__VA_ARGS__));	\
++	static inline long __klp_do_sys##name(__MAP(x,__SC_DECL,__VA_ARGS__));\
++	asmlinkage long __arm64_sys##name(const struct pt_regs *regs);	\
++	ALLOW_ERROR_INJECTION(__arm64_sys##name, ERRNO);		\
++	asmlinkage long __arm64_sys##name(const struct pt_regs *regs)	\
++	{								\
++		return __se_sys##name(SC_ARM64_REGS_TO_ARGS(x,__VA_ARGS__));\
++	}								\
++	static long __se_sys##name(__MAP(x,__SC_LONG,__VA_ARGS__))	\
++	{								\
++		long ret = __klp_do_sys##name(__MAP(x,__SC_CAST,__VA_ARGS__));\
++		__MAP(x,__SC_TEST,__VA_ARGS__);				\
++		__PROTECT(x, ret,__MAP(x,__SC_ARGS,__VA_ARGS__));	\
++		return ret;						\
++	}								\
++	static inline long __klp_do_sys##name(__MAP(x,__SC_DECL,__VA_ARGS__))
 +
-+		OBJCOPY="${prefix}llvm-objcopy${suffix}"
-+	else
-+		OBJCOPY="${CROSS_COMPILE:-}objcopy"
-+	fi
-+}
-+
- do_init() {
- 	# We're not yet smart enough to handle anything other than in-tree
- 	# builds in pwd.
-@@ -478,6 +497,7 @@ do_init() {
- 	validate_config
- 	set_module_name
- 	set_kernelversion
-+	cross_compile_init
- }
+ #endif
  
- # Refresh the patch hunk headers, specifically the line numbers and counts.
-@@ -894,7 +914,7 @@ build_patch_module() {
- 	cp -f "$kmod_file" "$kmod_file.orig"
- 
- 	# Work around issue where slight .config change makes corrupt BTF
--	objcopy --remove-section=.BTF "$kmod_file"
-+	"$OBJCOPY" --remove-section=.BTF "$kmod_file"
- 
- 	# Fix (and work around) linker wreckage for klp syms / relocs
- 	"$OBJTOOL" klp post-link "$kmod_file" || die "objtool klp post-link failed"
+ #endif /* _LINUX_LIVEPATCH_HELPERS_H */
 -- 
 2.56.1
 
