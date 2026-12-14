@@ -1,81 +1,57 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.198.163.19
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797255938;
-	b=eKI83VSzd8n9+yoOuVf0YR2yOXeOOREBfqr4L/ufMCWScCO47mcmVRHOXalV+lqrqXbi
-	 iko/atH3XUvgCuC0EcUePD9WahK184nY+2aL88fUg3Lv3ZB4Awpp+fuPDJKM1cCND1FRn
-	 Ud4pRnZEJfe4+UDPH37P5O57erX8cfbRm4Fgda1qaX1QTyLkLWhUxRbT3D2GrBL9GKYs+
-	 AjGR836Tj+bX/xSB8woi0GUbLfh2jpitc8sAzKawLGatmxHUzmugLT8leRyBliszCs8H1
-	 JkF9te+Q/pOlOZau2bQgEj6Ih9FyQt+aao9W4uWLxfTX6Xz0ytFPrdeEIpY4yNqKoGQ==
+	t=1797255964;
+	b=4ZPhUKnx5nju5+QuXerXXp7ZvAUOVVA2TcdQqhejUxSsYfAsGoCPfrfk2w5FPGmPZqmQ
+	 xuyeGZKdNld4lwHXCygHaaHFGl6AUpde22WmNvdCzL9PDP5UgC9ymOd7Eap1D7ahm5Zbi
+	 vJSxhP20ZvQrZjWxFWWHNZXl+eAjs27j8zkwMA/Sn95z2ydi+PlFgPlvf/tpXl7yZyY+M
+	 SlZaU2p4sq7M8XKcYvpnsUYWUL8agsXc8OcqfGRCVWezESGkYruMvwUv96y6LO42iOjOr
+	 HUhyBo08O8IP8pLOcY06wxjLbhyotK2xoU2b3gn1g12nkDq3bEnyPJm+HHuh771C99Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797255938;
-	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
-	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
-	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Received:Date:From:To:
-	 Cc:Subject:Message-ID:References:MIME-Version:Content-Type:
-	 Content-Disposition:In-Reply-To;
-	bh=bLJBA0bDzLLU/5sX7rcmQoOPskLlFCDBD66KNnFeXm0=;
-	b=qVZygpD9dQiAkZHXlymH5uM+/cx4kVNnN5uVMnWIwimOm96ECNwEAP9rczzW0PW3yX4n
-	 Ge5DsaDkWfIE60awK8xSurz9QM9pA0+hztgmKPBiUjNRWQFFSR5mVQsGzDSbkFuY2W2br
-	 bGlbfPHuiYin7qNwNgBwGpX0E2Otl11x6cX0FtOH9zgaz5GHZEqTU54qfdsQqH//5flv9
-	 MA03pi81LUCOlKxQqaexGH6AVBjH09jyaozSUhel6UiJd7SeFX4AoZQ+aURm8Qdrrj2fd
-	 2bGm/cK5x42z9RR/U7QuGXCnC7DzCPdaAXH16XrFjgVXdb0aQWvDYAXwcJuJmXbkIDw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797255964;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=2c6EjjSMNFxr8xi2XJySgPP7cZ8LY4gXQ/Efp2h29LM=;
+	b=A8Wix2L4B0Ug0afiIPGd8QDRe/5JMx7rFzXMPr06PlGzt+MZ81rlyEn35P5Cf3CyyCLu
+	 t0H9w37/1VTZZCRi3JVumJAvzv4fdGfg6u+vVZn83A3RLMC8U24RCl8G6IYJEtutwJCfx
+	 NgMnG7/QN9ewWreyohmBAGJk1J/yYsOrW5A2dgajd66AttuyLTAeWHIvFQeDuK5RM4r7Z
+	 NarIwlRxHzj7YKDq1BdIiK0TmhPs0gUeewCgp8Xp5bpmhtAHPzNy1bZf5JCWjrHBm5jBx
+	 YhiwAIVUKkXsyUY69HIwVQGAyEbdZMfjerXobfV78Ydcmz4qU6WhYqxQCLic/6EzxsQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.intel.com;
-	spf=pass smtp.mailfrom=linux.intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=MTZDchoj;
-	arc=none smtp.remote-ip=192.198.163.19
-Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.19])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=W5ZSZcIx;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 11987606A31D;
-	Mon, 14 Dec 2026 13:45:37 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 11987606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.intel.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.intel.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DB082606A31D
+	for <linux-kernel@vger.kernel.org>; Mon, 14 Dec 2026 13:46:04 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=MTZDchoj
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1797255938; x=1828791938;
-  h=date:from:to:cc:subject:message-id:references:
-   mime-version:in-reply-to;
-  bh=bLJBA0bDzLLU/5sX7rcmQoOPskLlFCDBD66KNnFeXm0=;
-  b=MTZDchojLxKR9umK8DRSLTbBpXNytu4YViEJhMdVA01G/6d7wMAx0YmK
-   FRsJ6I/vSuYTadDaja7MVdNbLQdCUPjRj333SiqIinFHMPAlS1iZ0T6Be
-   irfWtotf+fB21Gy9T9nf3TNjVw8sQwhX9MUvkne3T0KB/ZgiEWMor6Hy3
-   8Z0ppV4F+GH1wo1kT3dv5h82XZdwLY3d46b0dlrYqRLaUTHtRuszxuNCk
-   5NnkJIEZqy8ePS5No/QQNy3FHc6m3j95l7DkFH6H24w1gLtq9qTHTP0oz
-   vOpQ+8QpIvaTBtZxn5ExLSCaIXo11gc/Q+2xeWm7RfGW5tksILl33GGGw
-   A==;
-X-CSE-ConnectionGUID: NiYge6dwROuZENaQJBwYDQ==
-X-CSE-MsgGUID: kdmZMY0uT5mqNvUL/gYnHQ==
-X-IronPort-AV: E=McAfee;i="6800,10657,11996"; a="6298837"
-X-IronPort-AV: E=Sophos;i="6.29,100,1794902400"; 
-   d="scan'208";a="6298837"
-Received: from fmviesa012.fm.intel.com ([10.60.135.152])
-  by fmvoesa113.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 14 Dec 2026 05:45:37 -0800
-X-CSE-ConnectionGUID: 5fl/9jArSyG6BL7yEkj04w==
-X-CSE-MsgGUID: Ly6RBwbCQpegNpinHj2SSA==
-X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="6.29,100,1794902400"; 
-   d="scan'208";a="18296366"
-Received: from black.igk.intel.com ([10.91.253.5])
-  by fmviesa012.fm.intel.com with ESMTP; 14 Dec 2026 05:45:35 -0800
-Received: by black.igk.intel.com (Postfix, from userid 1008)
-	id AFAF79B; Mon, 14 Dec 2026 14:45:34 +0100 (CET)
-Date: Mon, 14 Dec 2026 14:45:34 +0100
-From: Heikki Krogerus <heikki.krogerus@linux.intel.com>
-To: "Gao, Jianfeng" <jianfeng.gao@intel.com>
-Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
-	"linux-usb@vger.kernel.org" <linux-usb@vger.kernel.org>,
-	"linux-kernel@vger.kernel.org" <linux-kernel@vger.kernel.org>,
-	"Li, Yifan2" <yifan2.li@intel.com>
-Subject: Re: [PATCH] usb: typec: tipd: mask interrupt across suspend to fix
- IRQ storm
-Message-ID: <ax_y_sC9ICVDPkj8@black.igk.intel.com>
-References: <20261201084650.3697134-1-jianfeng.gao@intel.com>
- <axKyXwO8yBzy8c5M@black.igk.intel.com>
- <PH3PPF310D5CFFC5E4CF15FE1A9A3F655F58E552@PH3PPF310D5CFFC.namprd11.prod.outlook.com>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=W5ZSZcIx
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 24ED91F00936;
+	Mon, 14 Dec 2026 13:46:01 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797255964;
+	bh=2c6EjjSMNFxr8xi2XJySgPP7cZ8LY4gXQ/Efp2h29LM=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=W5ZSZcIxNVk4wUZJGRsgPGVhtufxgGU3RagFzCTEziG+JCWDs5eyGSsYWC0yu1Qy9
+	 faGx88FVL4LhXyooqMSabBfS7KfIbnS5l46DilvVfnHfQBnexlYoaX97wsPwoibSmb
+	 AMlpSxqZviXae7A5hEfSVeF3/VdjTkF/1BOIX6l8xNJxYQHVNlXM64MDzObbUexxzk
+	 C8o3Sf7O30yWAIMtGnfICfgsGmBkaIeYmuhkTY/dxyjLDpO7DjvlbtyXRKFOZREYdm
+	 AMh76b7mcwmjBlNAIXeX62KRch6ODX6gH/H0QwAna3xu2WfBGu8nFVmMQSX8P5lYNk
+	 vlOpEVMBXA3uQ==
+Date: Mon, 14 Dec 2026 13:45:59 +0000
+From: "Lorenzo Stoakes (ARM)" <ljs@kernel.org>
+To: Michal Hocko <mhocko@kernel.org>
+Cc: David Hildenbrand <david@kernel.org>, 
+	Andrew Morton <akpm@linux-foundation.org>, David Rientjes <rientjes@google.com>, 
+	Ben Gardon <bgardon@google.com>, Johannes Weiner <hannes@cmpxchg.org>, linux-mm@kvack.org, 
+	LKML <linux-kernel@vger.kernel.org>, "Paul E . McKenney" <paulmck@kernel.org>, 
+	Michal Hocko <mhocko@suse.com>, Chris Mason <mason@kernel.org>
+Subject: Re: [PATCH v4] mm, oom: move MMF_OOM_SKIP after page table releasing
+ in exit_mmap
+Message-ID: <ax_zA4uLBLo-SZLO@gremlin>
+References: <dc25a189-620b-4a4b-99de-320fc705c56e@paulmck-laptop>
+ <20261214134257.37706-1-mhocko@kernel.org>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -87,58 +63,14 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-In-Reply-To: <PH3PPF310D5CFFC5E4CF15FE1A9A3F655F58E552@PH3PPF310D5CFFC.namprd11.prod.outlook.com>
+In-Reply-To: <20261214134257.37706-1-mhocko@kernel.org>
 
-On Wed, Dec 09, 2026 at 05:53:39AM +0000, Gao, Jianfeng wrote:
-> > -----Original Message-----
-> > From: Heikki Krogerus <heikki.krogerus@linux.intel.com>
-> > Sent: Friday, December 4, 2026 8:30 PM
-> > To: Gao, Jianfeng <jianfeng.gao@intel.com>
-> > Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>; linux-
-> > usb@vger.kernel.org; linux-kernel@vger.kernel.org; Li, Yifan2
-> > <yifan2.li@intel.com>
-> > Subject: Re: [PATCH] usb: typec: tipd: mask interrupt across suspend to fix IRQ
-> > storm
-> > 
-> > On Tue, Dec 01, 2026 at 04:46:50PM +0800, jianfeng.gao@intel.com wrote:
-> > > From: JianFeng Gao <jianfeng.gao@intel.com>
-> > >
-> > > When tps->wakeup is false, tps6598x_suspend() left the IRQ enabled
-> > > because
-> > > disable_irq() was gated inside the "if (tps->wakeup)" branch.
-> > >
-> > > During hibernation the parent I2C (designware) adapter suspends right
-> > > after the child's freeze callback, so with the IRQ still enabled and
-> > > the type-C line still asserted, tps6598x_interrupt() keeps re-firing.
-> > > Its register reads now fail with -ESHUTDOWN, the handler bails with
-> > > event1/event2 == 0 and returns IRQ_NONE, so the line is never acked
-> > > and the handler loops, flooding the log with "failed to read ..."
-> > > errors until the noirq phase finally masks interrupts.
-> > >
-> > > Mask the interrupt unconditionally in suspend and re-enable it in
-> > > resume, keeping enable_irq()/disable_irq() balanced. The wake-source
-> > > arming stays conditional on tps->wakeup.
-> > >
-> > > Fixes: 481735d64794 ("usb: typec: tipd: Support wakeup")
-> > > Cc: stable@vger.kernel.org
-> > > Co-developed-by: Li Yifan <yifan2.li@intel.com>
-> > > Signed-off-by: Li Yifan <yifan2.li@intel.com>
-> > > Signed-off-by: JianFeng Gao <jianfeng.gao@intel.com>
-> > > Tested-by: Munirah Izyani Mohammad Amin
-> > > <munirah.izyani.mohammad.amin@intel.com>
-> > > Acked-by: Heikki Krogerus <heikki.krogerus@linux.intel.com>
-> > > ---
-> > 
-> > Where is the changelog? This should be v6 or v7.
-> > 
-> > Thanks,
-> 
-> Sorry for the confusion. Nothing changed. I'm not familiar with the upstream steps yet, so I rebased and tried it again.
-> Thanks
+On Mon, Dec 14, 2026 at 02:42:57PM +0100, Michal Hocko wrote:
+> Lorenzo, I have preserved your r-b because the last change is trivial
+> and my crystal ball tells me you would agree. But please let me know
+> if you feel otherwise.
 
-https://docs.kernel.org/process/submitting-patches.html#don-t-get-discouraged-or-impatient
+Yes that's all good thanks :)
 
-Thanks,
-
--- 
-heikki
+--
+Cheers, Lorenzo
