@@ -1,92 +1,92 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.181
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.176
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797237264;
-	b=w7JseC2LtMY86/jeWA9XhrrK6G+0ad+8plP3vRZRsSy2NY/HJAuL92evHDjK8gZJD9sP
-	 eBcsXA5NbM2UCyjFPCEFwBFa2xsJ4Ff+pf0b6Ps9ZdReE9Cn4RW6P+GvS7k/+EoWb7i9Q
-	 AIUdg41bLS6iGtXLftTUjnjm7cMffjiZXYyv3YAEjTqFL43vhDACyiXsCDhMJfw7zRWp+
-	 MHwZvwnPwC2KUtehrIluJr5QIvYr+X+v/nB4oUruZVwW1idGo11XdAVQaeDhwx6cTUAzw
-	 bhfAJJNecnEPl8Lypy6+CFzc3VxjIp5FotE1JgmO/T02Tr83rE2uUJsaItlRdkVM1rQ==
+	t=1797237272;
+	b=NpAx3SLvaZh8jKVemTUF9wJuCuukF1LA5nDzvnmzBeKDVEsf910YOlOgORZgLZgYlNJX
+	 E/DpN7B6m43LJCMJ1FRXRkFVVdlhMGijHks00IDWo7Lqziy0UQdRsK89iwCptLil2WLGn
+	 fIHZrraLPWwjn5hbTTaNY32x7+ZJ3Lu8uqza4kH2AfvDYQW3Rcr2K7cLTMIlPy+7JqOTi
+	 lbEE5w7TnKhY17dZvV6wuZIO9c3Mq0nFmWQCyDMssCwIK/gTx1lEnW7K62n6JTTyWslQF
+	 aPGsPAuO41gMSLM5xmEnAuI0w8jBwylIPpmIJGyq3rSsO041AexHgEHU0q5Su/sA87g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797237264;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797237272;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
 	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
 	 Content-Transfer-Encoding;
-	bh=Lr3jwbdVSA9qemSFHjFcyY6nU/bViOp+xbjTZQpOuak=;
-	b=rFysAzeBGlIeHehb2Yt4qb9S0wsqkcuQDV5vEMm3ee23oLlnUBraS2i0bZ8sMGtKPO0F
-	 xVd4acXq7yQ7lb6w46/DiXsC+8TMs6wRb8UoSzKKxee8pfyTUpvXMrJp/xBvss605TkNa
-	 P1I/+dtW2is3n1QY28opUsTj6p0/NPLUBPaUbeW+Bh+CB9mAPAenhixDYigOVVy8r9NA4
-	 9sCz2cfoupLFDwMCM43nrFsskeCfiX8/pjqCpnLWFegUbgkF7qDQp2mu+F11BNZboCIIS
-	 Hb32GuFIolizkQcP2aPUEEnjOI/q0l1eF6UfsHiGo6iBHV0Y5ngGgz+PsDYy1HnRQQg==
+	bh=mp7KWF8PUgxUuI9ZN53XtzYSSOwNg3hCx6wtT4aWtw0=;
+	b=UyCWvhflipdv4txrYnxodjCnLANwflyr4Svc6XTTEdguDHJ7f1EmRF8SW7jjy1fSeRIG
+	 iVY81PF8CnJU4JkzcdT8qOoi00eREwYN17BwtbCFrPU7yzId+jh3Xfuyyf6wV32wjPiYu
+	 a1fxKYv34vzrdYLLrlzaCc0PDK8OT/rgsUaSTr0A5mBgMqDNHE1Q0vyjtK04J6zB49ADl
+	 2xA9PeBjHfabK3/epz5sRJshnaVETyi0hEhIYPto5zerYnOP6VOma6HR7xTKorsln88/+
+	 96hLD0v7KM33VXQ9T4D/+N9IrGH9hEOV8VbbZGuk88p4Ews56O43ZJsWOFFSxbBrqcg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=MybKogLB;
-	arc=none smtp.remote-ip=74.125.82.181
-Received: from mail-dy1-f181.google.com (mail-dy1-f181.google.com [74.125.82.181])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=ds493VIi;
+	arc=none smtp.remote-ip=74.125.82.176
+Received: from mail-dy1-f176.google.com (mail-dy1-f176.google.com [74.125.82.176])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2CB02606A329
-	for <linux-kernel@vger.kernel.org>; Mon, 14 Dec 2026 08:34:24 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2CB02606A329
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 244C9606A31D
+	for <linux-kernel@vger.kernel.org>; Mon, 14 Dec 2026 08:34:30 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 244C9606A31D
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=MybKogLB
-Received: by mail-dy1-f181.google.com with SMTP id 5a478bee46e88-3282db206d3so7142410eec.0
-        for <linux-kernel@vger.kernel.org>; Mon, 14 Dec 2026 00:34:23 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=ds493VIi
+Received: by mail-dy1-f176.google.com with SMTP id 5a478bee46e88-386d1859e1cso2532035eec.0
+        for <linux-kernel@vger.kernel.org>; Mon, 14 Dec 2026 00:34:30 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797237263; x=1797842063; darn=vger.kernel.org;
+        d=gmail.com; s=20260707; t=1797237270; x=1797842070; darn=vger.kernel.org;
         h=content-transfer-encoding:mime-version:message-id:date:subject:cc
          :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=Lr3jwbdVSA9qemSFHjFcyY6nU/bViOp+xbjTZQpOuak=;
-        b=MybKogLBvWk+xTGul1n+v7YHpAOZrTNyvBCwQbB2cC4fWzdhzl1JI0bLh7qGvM6LxI
-         5TKPKDxQ3GfB4AFKUbT8VmgJLuG4aIBP+K/A8RjOdQ1hO6uMScKKSmzQFO8Gh5cA61Vf
-         X0v5rlWbBsX0fj6Jc0yZ1Qz7eLCL52dLXGJZ6F1bJMp/1Y4scAlGU100WBCcrTXsEjTA
-         67N4XgUwpEPO2Rh5LZkoEXqCP4tXmMVqld5S02bOqnzTxWiQbpoqKhRi2kG5KQhtoGcp
-         k4aKzqAiKGQS529aKwIobS2a3K24AOgb3QiYse0UMSAKtjcmMYvBL6+Iswn7N2KQ/ew9
-         E6yg==
+        bh=mp7KWF8PUgxUuI9ZN53XtzYSSOwNg3hCx6wtT4aWtw0=;
+        b=ds493VIiyBVma12s0HN09Wrhq9vdeRJKWFQp9iQi5EfbD/1n6z29ott+G3bhoqlc3Y
+         FYE/YA9GK8wMNKFtb7g/ylzjBRO/F/eeteOw3Ebp0IAXLFs2cNr7hDac/dGR/R6I2mXX
+         ARQMiJoT72F5K5LQ2GNu0bgL6Mj/9O1pNiEQ9vWwPbsU71VRPNU9Iz5lujlaTSMwhvJ5
+         Oh+jJDoBjDOjZmxGvXWR+WQt855b7G1Uffa5j2Ff9oylN+P/A2KH8rP6KkmHbQj8aVO8
+         70M8gbZQubbPgT8rkrjx+pTs47yq92kBxf7nbM9RWvXDry5xRRPs6CANAbTrBi2NOFot
+         4AEw==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797237263; x=1797842063;
+        d=1e100.net; s=20260707; t=1797237270; x=1797842070;
         h=content-transfer-encoding:mime-version:message-id:date:subject:cc
          :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=Lr3jwbdVSA9qemSFHjFcyY6nU/bViOp+xbjTZQpOuak=;
-        b=KVl0vY91AgUNDDWgTLaLvSj/XEqUDmrA2o+e1WDsjUrIWiBFQcoFQVXcW0Xj+QsTBw
-         aGYm/ncOje9ljRqCAT0IB5oA6mAYXJi07BvZ5jH+l6G/I+7TgRQQOEIw5Jd7Hv3+OvGS
-         tGYAF7jWkP1NX2Uqg3NS+IPGzvxA4TUmW44uZQSaZJuigyClhuPjZHK04yocbWEUwdPh
-         sH0+zkVefHOEwqD0Nzcc8Phxpi6DQOLaEfnG+FQ47L9MNniPKwxroHaX9Ev50cRLjTvj
-         n49VTx7BPbiTj4cKOAx5Kg6SlTDeEn4bDOL029zg7J/UXsOx6tkrZX5KxCOBmanOq8wL
-         iOmA==
-X-Forwarded-Encrypted: i=1; AL+hErGctzJOR1IEY8+52h7NpVn616CQ4MHYYRZoETrEeocJ79CtmDsavyMXfmgB5/PBLjIbD1uuec/fVNQSfHg=@vger.kernel.org
-X-Gm-Message-State: AB4q+uF4mM0LJ7nVvnIBhM5m7Nvk+/APExNFK8gHfR4IP0GnAvmsi9Od
-	wti1YY5WHo3F+qjf3YgRhWDgxgo0u573Lq3s/74FUDWDzegRfSsRc7VI
-X-Gm-Gg: AZFdTZcpMrautWbLCxzfTf4EVSzDK4q48SON+Q/ABj/tRkKCpW6cV1Okd22cOq9V1kn
-	/uOoY8OlrPIZyQ0viPpVRaYlnZP9aL/D0Zc22DnGe2SaZUL8EjdMmzFGUlBYgS10ReUbp8dYLZY
-	lxeKNI3YmxNO+wKMStdeukpCQTVGSvrsYcTMSILHr1bubHohTeVEhr3VihDIbxmAoHeusfn4tHA
-	vODg2+xZFkPJaN+jNlmvyTdbXpvljYXlCYqiXm65LYjkhGFxaG4rd8Z+4c9Mu39JLfbM45vkoIH
-	PIh80uWKdfMVgEclttANM9b5/Y61NMlSBKI0pL9K10H/gUTxdgu2VvMiVgRVDCylaYM3PcHPvkc
-	TFMrN52yYoTFKZrHDM4MRJq1qN7T8H03zQLUzcarLabbckV0FQVNBnyCh2lsA/KqS3j+yPX6s5C
-	f5Z3MuDsFwM7vGJLWO4GF+xuZ1zQmhKra68CqWoUGHjsk15j2znwEGLazFZOkWUUFmAya4Rc7sH
-	s+ZoToIdfDJ4DzfsKehrYaJ4uBHdNogaKDqyNqci3VOvSa4Qfl6AzrRGxQTyKH4ZIofsFEJMy7A
-	+OnBCZ1VXdG3MkEHM8tGSOl1bQ==
-X-Received: by 2002:a05:7300:3b06:b0:387:3032:8cfe with SMTP id 5a478bee46e88-389fc956fccmr6634713eec.25.1797237263138;
-        Mon, 14 Dec 2026 00:34:23 -0800 (PST)
+        bh=mp7KWF8PUgxUuI9ZN53XtzYSSOwNg3hCx6wtT4aWtw0=;
+        b=YhhdPUP+0sgCz2HsAAOeUFQqu5oE4QadhsdCI+uI5BtMlk3E6sY+uarI0wi91ztp8y
+         unfOUXMrD/R7nHt30Yh6QGCKrwC/8LlnsB0O+6ld8qCZcrEzH0m/qDw9QlQwPguj5gM4
+         qcQM0UTmqP3TdMoCxZLjvdqTOl3QwUNaMSv9e3Tm/AjZboEwHdaYaH7iT45BSbW2Exeu
+         HBnAs2LzWAh3eraWiLD8iv6O87s8FOJs1Hhkc/nqQcL1c8ZxrD1aSvv87Egcjs2iyfMd
+         wbFxx04PGoT5DQ1VWxedC9LZTlmkJdltrWsaIpne3DdoEAo8SdF9lDzENG7UJxD3mGXc
+         gskg==
+X-Forwarded-Encrypted: i=1; AL+hErHBrjBC80gWQi7wTgv5l6Lqrpeeiz9GFsKYbLcsq1Hd8A8NtSum8sLP7VWRzKBvA1oG4aypIDAsZKGbdps=@vger.kernel.org
+X-Gm-Message-State: APuU4Z/Fa0eKK7PRUqnQ9MHKmsLusd64B7p1HTI8V0iTWDtIelhhq4pi
+	Z6+B6GYtEOV1T06ZWIfCAhmUbcmoRnyFJtyoUHGDSu9Tn82Ko9ekHX+1fDWkJXlm9ek=
+X-Gm-Gg: AZFdTZctWiGpo6qoBCFg7C84chBqPp7muqPYQtIcadAuUvkrMjANjV/hjgr1IePDs8H
+	Fs4/VnV5+je1Y/xmty1DrFfi2kOrV1fYQIQpdMeoWcjea0hdrcVousK2Ix2hbz+qEHKzyz8uVxH
+	haTfvxM6VGIaeWfPVFZs5j6jyocMt2suiWg3533/oWovbega6b7EDdfsoSshqvMewB2bOj9uwjy
+	Nj5wi6OsZGdZW6s8fS+mwGNArSnkdA8RaphiKAjPHwofxoqirhqfR4Mz93q3kj5JIuObPtfBzor
+	tswwDlvNgkVDgBznMVTMV0TTTojLRHGNt4d4R7zdHs1d9D4K5kb3FscD+dGYBgjUYZ+6aX8myfl
+	Oj5LV7jbX7atMGMziJvkSdx5WnBl3vHTaULFAvR7kUop7Y8FnpUNPTsrvGS4rIsehvG3LDC32Db
+	nQwMt/5w2PholelpnBy5HCJGEsRAfersJkGJOPzagZa+I/lmjnE+7voP4tuxM8KXk2e1QwPH54W
+	jW5hi6QEX9/6lr4f/N0THpaWGbn4kNPg1C3IyN+NjWaZ7ZHK4UHWiWjudipmRVk1Ke332Db8GPG
+	REPiU0ZZBBJktAa6u9xouTmYkA==
+X-Received: by 2002:a05:7301:fc0c:b0:36a:2f6c:490e with SMTP id 5a478bee46e88-389f4879bfdmr5799896eec.6.1797237270204;
+        Mon, 14 Dec 2026 00:34:30 -0800 (PST)
 Received: from dell.vpn.host.chaitin.net ([2001:49f0:d142:0:1fa4::])
-        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-389f76aaae1sm29004811eec.10.2026.12.14.00.34.19
+        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-389f758ec66sm23861925eec.8.2026.12.14.00.34.27
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Mon, 14 Dec 2026 00:34:22 -0800 (PST)
+        Mon, 14 Dec 2026 00:34:29 -0800 (PST)
 From: Yuansheng Yang <0xbeac@gmail.com>
-To: Shyam Sundar S K <Shyam-sundar.S-k@amd.com>,
-	Hans de Goede <hansg@kernel.org>,
-	=?UTF-8?q?Ilpo=20J=C3=A4rvinen?= <ilpo.jarvinen@linux.intel.com>
-Cc: platform-driver-x86@vger.kernel.org,
+To: Miquel Raynal <miquel.raynal@bootlin.com>,
+	Vignesh Raghavendra <vigneshr@ti.com>
+Cc: Richard Weinberger <richard@nod.at>,
+	linux-mtd@lists.infradead.org,
 	linux-kernel@vger.kernel.org,
 	stable@vger.kernel.org
-Subject: [PATCH] platform/x86/amd: pmf: Clear pmf_idev when input registration fails
-Date: Mon, 14 Dec 2026 16:34:17 +0800
-Message-ID: <20261214083417.3846607-1-0xbeac@gmail.com>
+Subject: [PATCH] mtd: nand: ecc-bch: Clear ctx.priv when freeing engine configuration
+Date: Mon, 14 Dec 2026 16:34:24 +0800
+Message-ID: <20261214083424.3846701-1-0xbeac@gmail.com>
 X-Mailer: git-send-email 2.53.0
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
@@ -99,56 +99,56 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-In amd_pmf_register_input_device(), dev->pmf_idev is allocated via
-devm_input_allocate_device() before input_register_device(dev->pmf_idev)
-is called.  When input_register_device() fails, dev->pmf_idev remains
-non-NULL and amd_pmf_init_smart_pc() jumps to err, calling
-amd_pmf_deinit_smart_pc().
+nand_ecc_sw_bch_init_ctx() assigns engine_conf to nand->ecc.ctx.priv and
+frees engine_conf along with its internal buffers on subsequent failures
+(such as nand_ecc_sw_bch_init() failure or OOB ECC layout mismatch),
+leaving nand->ecc.ctx.priv pointing to freed memory.
 
-amd_pmf_deinit_smart_pc() checks `if (dev->pmf_idev)` and calls
-input_unregister_device() on the unregistered device, triggering a
-WARN in input_unregister_device() followed by a null pointer dereference
-in device_del():
+Callers such as raw NAND drivers that invoke nand_ecc_sw_bch_cleanup_ctx()
+on their error path then see a non-NULL nand->ecc.ctx.priv and trigger a
+use-after-free and double-free across engine_conf, bch, req_ctx, and the
+scratch buffers:
 
-  WARNING: drivers/input/input.c:2488 at input_unregister_device
+  BUG: KASAN: slab-use-after-free in nand_ecc_sw_bch_cleanup_ctx
+  Read of size 8
   Call Trace:
-   amd_pmf_deinit_smart_pc
-  Oops: general protection fault
-  KASAN: null-ptr-deref in range [0x00000000000000d0-0x00000000000000d7]
-  RIP: device_del
-  Call Trace:
-   __input_unregister_device
-   input_unregister_device
-   amd_pmf_deinit_smart_pc
+   nand_ecc_sw_bch_cleanup_ctx
 
-Clear dev->pmf_idev to NULL when input_register_device() fails so that
-device-managed cleanup frees the allocated input_dev without
-amd_pmf_deinit_smart_pc() trying to unregister it.
+Set nand->ecc.ctx.priv to NULL before freeing engine_conf in both
+nand_ecc_sw_bch_init_ctx() and nand_ecc_sw_bch_cleanup_ctx().
 
-Fixes: d7186dfd4192 ("platform/x86/amd: pmf: Simplify error flow in amd_pmf_init_smart_pc()")
+Fixes: 9994bb3f36e3 ("mtd: nand: ecc-bch: Create the software BCH engine")
 Cc: stable@vger.kernel.org
 Signed-off-by: Yuansheng Yang <0xbeac@gmail.com>
 ---
 Notes:
-  Compile-tested with `make W=1 drivers/platform/x86/amd/pmf/tee-if.o` (0 warnings).
-  Reproduced the input_unregister_device() WARNING and device_del() null-ptr-deref
-  in QEMU/KASAN by failing devres allocation inside input_register_device(),
-  and verified 10/10 failure iterations pass cleanly with this fix.
- drivers/platform/x86/amd/pmf/tee-if.c | 1 +
- 1 file changed, 1 insertion(+)
+  Compile-tested with `make W=1 drivers/mtd/nand/ecc-sw-bch.o` (0 warnings).
+  Reproduced the KASAN slab-use-after-free and double-free in QEMU by calling
+  nand_ecc_sw_bch_cleanup_ctx() after nand_ecc_sw_bch_init_ctx() failed on an
+  OOB layout mismatch, and verified 10/10 iterations pass cleanly with this fix.
+ drivers/mtd/nand/ecc-sw-bch.c | 2 ++
+ 1 file changed, 2 insertions(+)
 
-diff --git a/drivers/platform/x86/amd/pmf/tee-if.c b/drivers/platform/x86/amd/pmf/tee-if.c
-index 2ed2ea4abeb..7599d088ea5 100644
---- a/drivers/platform/x86/amd/pmf/tee-if.c
-+++ b/drivers/platform/x86/amd/pmf/tee-if.c
-@@ -477,6 +477,7 @@ static int amd_pmf_register_input_device(struct amd_pmf_dev *dev)
- 	err = input_register_device(dev->pmf_idev);
- 	if (err) {
- 		dev_err(dev->dev, "Failed to register input device: %d\n", err);
-+		dev->pmf_idev = NULL;
- 		return err;
- 	}
+diff --git a/drivers/mtd/nand/ecc-sw-bch.c b/drivers/mtd/nand/ecc-sw-bch.c
+index 9d382d11e97..5d1ea985144 100644
+--- a/drivers/mtd/nand/ecc-sw-bch.c
++++ b/drivers/mtd/nand/ecc-sw-bch.c
+@@ -267,6 +267,7 @@ int nand_ecc_sw_bch_init_ctx(struct nand_device *nand)
+ 	kfree(engine_conf->calc_buf);
+ 	kfree(engine_conf->code_buf);
+ free_engine_conf:
++	nand->ecc.ctx.priv = NULL;
+ 	kfree(engine_conf);
  
+ 	return ret;
+@@ -282,6 +283,7 @@ void nand_ecc_sw_bch_cleanup_ctx(struct nand_device *nand)
+ 		nand_ecc_cleanup_req_tweaking(&engine_conf->req_ctx);
+ 		kfree(engine_conf->calc_buf);
+ 		kfree(engine_conf->code_buf);
++		nand->ecc.ctx.priv = NULL;
+ 		kfree(engine_conf);
+ 	}
+ }
 -- 
 2.53.0
 
