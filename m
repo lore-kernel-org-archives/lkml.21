@@ -1,51 +1,51 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=158.69.130.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797259514;
-	b=mUSoc/va2LrrCpWJYDHF3ZpXiN3res07cf6dwfzjMpLcIYjwL//Psa0Pkct8I8hjBZ0R
-	 ZbiR7G07MDTegwrM9nGOoQjuRBccYPgr05zhLftElw2IDhYoFSX4Nwf25MJMNc/TiBRk6
-	 0Xmo7M8E4Y2dGxcoqDCmQek5DVZamtvJqQb7MaAdiBkevobNW7NZoOomC0VeBQZv0GaQF
-	 if6MCzU2rOpLS7o+U1ZDkzZsylBSEEhZtUk4QTT07WvfLnLNgvju45mWKa/ow5pfySFfn
-	 URIehMtEhuKQ9wm186219erBEmuxyUHJr4ShLaVHiQONFuCNzue7q96vSd8+ZkWLKgw==
+	t=1797259521;
+	b=jkygB1dFTbkJzR3EiIUx9JvdVoSN9ajiptABPSzZJxffGOIkodtv+LB6dZZIoX2ArR/1
+	 Jie3xLTe3/cMUcr7I2zbJGQhDJvz5BZlqba3o7vO0qpF69u0SCT4IjediUGe4hk1Z4OOx
+	 NhqtBIlYlEP40XTCEIflYYEFpx/5q+0fbfMU3svkqXkr32OhB0yXzafelIVkivJkfG3+a
+	 B369hODCSBL/CNDd9H93G9CWbGN/CFndPOk5zRBYwqZzetkDunWwHdybGnV+H8wQd4vXX
+	 B8eeWVqki4NjhYUJ6lyJTGeA++a3JyPiI7W/tcT2uyZUgr1ZL+i0mYYP70svDpBGN1Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797259514;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797259521;
 	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
 	 Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
 	 Content-Transfer-Encoding;
-	bh=KXjlHEfPtB/zm6DszlPiMFhdg3H15Lv8q66+6dgz4Qw=;
-	b=cQ2iAJufZK4QVpn6Dz4KtYLhVKc+mSYBoLtffmInRfAmXQY5kTA9HPoDNx25NalFkZhm
-	 sXQt9JnNYDmEiuUWQ4n//v1lCMQ4ptkEt9MMpiLsl/zyM/okqKsAhvQDXCfFEKZCRfGzd
-	 TwfsmQm5Zy00gfQ8VXcRX8L/LfAM+xvyfd/5D68aWHrDVtsZxCBVhwQwhx/ttyvaU0DY+
-	 GVgTq9cUIPe4Atnt4UlagkF+gOgSQ3Gl0RTFwKNSa/4xCB/O4yrRmop022x57knEjbU3a
-	 mMXD5UkN/4HXJ8bqAITUWEmY8v0ypbJkl1HzWTY/hk3XCPEoRs+7+Rb4lU5p+rvxLMA==
+	bh=+bhLs9MASOZv+EsH8OpW3TxDxqRPlqHAMjCdtWdfb+Y=;
+	b=DEHB+OI5g0N7klXCRrXk3xfCxzouTCsVIvv0uRdXNYc2XLtGMT1vLaxTxFU+kNpc1n/P
+	 14RT6PdoaPAfNTcKrwl1Kyh7ZtILT+fpC6Cw5UoeF88UXV/lwyZ/en2npBWX1ootBFylp
+	 0jVl5x2YKbNzDphq6BRjPFKifUTyxC6zf2yuEXHCPOURzPR5wLMtLzUULokqhuxS9Vj1i
+	 14Sceh8bzFM6Uso5GfcUfEVD3v5UZx6vv+epE3l0yL9OTQdJHvaNV2Ty9iBR/ndQlZHcj
+	 UvwOBTJcVDqnR3a8I3R8G6XRbKuTva6i+haxPLHglGhwXT+hTdRj019dxODn6fngY3Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=efficios.com;
 	spf=pass smtp.mailfrom=efficios.com;
-	dkim=pass header.d=efficios.com header.i=@efficios.com header.a=rsa-sha256 header.s=smtpout1 header.b="nx4/Q3HK";
+	dkim=pass header.d=efficios.com header.i=@efficios.com header.a=rsa-sha256 header.s=smtpout1 header.b=KRK+3l3A;
 	arc=none smtp.remote-ip=158.69.130.18
 Received: from smtpout.efficios.com (smtpout.efficios.com [158.69.130.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B4E1F606A6AF;
-	Mon, 14 Dec 2026 14:45:13 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B4E1F606A6AF
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E42BE606A6B7;
+	Mon, 14 Dec 2026 14:45:20 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E42BE606A6B7
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=efficios.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=efficios.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=efficios.com header.i=@efficios.com header.a=rsa-sha256 header.s=smtpout1 header.b=nx4/Q3HK
+	dkim=pass (2048-bit key) header.d=efficios.com header.i=@efficios.com header.a=rsa-sha256 header.s=smtpout1 header.b=KRK+3l3A
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=efficios.com;
-	s=smtpout1; t=1797259512;
-	bh=KXjlHEfPtB/zm6DszlPiMFhdg3H15Lv8q66+6dgz4Qw=;
+	s=smtpout1; t=1797259515;
+	bh=+bhLs9MASOZv+EsH8OpW3TxDxqRPlqHAMjCdtWdfb+Y=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References:From;
-	b=nx4/Q3HK/2rlY3f8b8KOP/GgN+CJwqSJKV1Pxo6cKuFuKJ9K60OSIecLKLKpBItes
-	 xAvYpNrsD1I2nQutCk4cWVeDPwFy/I+507MwEscNQJW3Iy0yR2BnpJv2mSXCWDH4GQ
-	 pTmBSBRSlZvP+z6XcnuaaREwJH9IuAiD8FJBnPw8eURYta6bsJoU5E7eHKkV5SzKov
-	 Udfew9qDDt5VcxdRXUYwVAGGm8iBxwIDSwpfvWUbKxHwz1UluEWDPRhZIFP1iy0Wd2
-	 F/z35vIiZZ4zqHF7YC6i/v/du7/WbsH5kenqtAhXng5WkXYcGAsHQ4bx89hXG1b57I
-	 +8mXFzrK5JlFg==
+	b=KRK+3l3Adfimm1WH3yB0B5QU8cZEdEJ7KFkqVfRZVAVmep/2Ph73pckOQrwt9juuH
+	 89zBvQf3b0pUv0zlGo3b8nfidX/gqC5uB71xNILmvgD8O4ahcCo//mT85qeeqkTV4U
+	 i90LGL8G1XSCyFnCln5Yp/0t0iyl908W+PswHS0EKFgME0iB9h9LJlMhJf7+I1qb2m
+	 qLQIz9hyFV4xyYGDBvqkO/wb0qmTH0EeymKIYxe58y3kvUJVYL+dr1+f6L4S+1lw6b
+	 7EMuBmFfDcbjixHx9dItegUPLHJM0Zzaj1Fr4IsyG2whOb3AEOXwq8UaryvWFteNc6
+	 ff362DkYTNHSA==
 Received: from thinkos.internal.efficios.com (mtl.efficios.com [216.120.195.104])
-	by smtpout.efficios.com (Postfix) with ESMTPSA id 4jp2yv74ygzgWN;
-	Mon, 14 Dec 2026 09:45:11 -0500 (EST)
+	by smtpout.efficios.com (Postfix) with ESMTPSA id 4jp2yz36RhzgF8;
+	Mon, 14 Dec 2026 09:45:15 -0500 (EST)
 From: Mathieu Desnoyers <mathieu.desnoyers@efficios.com>
 To: juri.lelli@redhat.com,
 	peterz@infradead.org,
@@ -84,9 +84,9 @@ Cc: Mathieu Desnoyers <mathieu.desnoyers@efficios.com>,
 	linux-rt-devel@lists.linux.dev,
 	oleg@redhat.com,
 	brauner@kernel.org
-Subject: [PATCH v16 06/58] sched/deadline: Clear dl_overrun under the rq lock
-Date: Mon, 14 Dec 2026 09:44:17 -0500
-Message-ID: <5524d68937b5f9c27e71d1e7b3079e1c2d43d178.1797258820.git.mathieu.desnoyers@efficios.com>
+Subject: [PATCH v16 25/58] sched/deadline: Add dl_task_bw_reserve_cpu()
+Date: Mon, 14 Dec 2026 09:44:36 -0500
+Message-ID: <4ea29d6f0fe1857bf0da4ad1e79c3d22ae842405.1797258820.git.mathieu.desnoyers@efficios.com>
 X-Mailer: git-send-email 2.47.3
 In-Reply-To: <cover.1797258819.git.mathieu.desnoyers@efficios.com>
 References: <cover.1797258819.git.mathieu.desnoyers@efficios.com>
@@ -101,95 +101,187 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-check_dl_overrun() clears dl_overrun without the rq lock. dl_overrun is
-a bit field. It shares a word with other flags of the deadline entity,
-such as dl_throttled, dl_non_contending and dl_bw_oncpu. These change
-under the rq lock. The clear loads the whole word and stores it back.
-If another CPU changes one of these flags in between, the store undoes
-that change, and leaves the state of the task wrong.
+A cpuset attach reserves the bandwidth of a moving deadline task in the
+root domain of the first active CPU of the destination cpuset. With
+isolcpus=domain, the root cpuset holds CPUs of two root domains. The
+task can then run in the other one. The next patch makes
+cpuset_can_attach() choose the CPU from each task's new mask. Add the
+functions it needs first. Nothing calls them yet: no functional change.
 
-check_dl_overrun() runs under the siglock. Without PREEMPT_RT, the
-siglock disables interrupts, so the window is a few instructions. With
-PREEMPT_RT, the siglock is a sleeping lock and interrupts stay on. The
-task can be preempted between the load and the store, so the window
-can be long. This was found by reading.
+dl_task_bw_reserve_cpu() returns the CPU that the move should record in
+dl_bw_cpu, the CPU whose root domain counts the task's bandwidth. It
+saves that CPU with the task. Like the move, it keeps the new mask
+within the task's user affinity, if they intersect. It takes the first
+of these that applies:
+ - No CPU for a special entity, or for a task boosted into the class
+   with no bandwidth of its own. No root domain counts their bandwidth.
+ - No CPU, if the new mask holds an active CPU of the root domain that
+   counts it. This test replaces dl_task_needs_bw_move(), which the
+   next patch removes.
+ - The CPU the task is on, if the new mask holds it. The move leaves
+   the task there.
+ - The first active housekeeping CPU of the new mask. The task then
+   stays off the CPUs of isolcpus=domain.
+ - The first active CPU of the new mask.
 
-Fix this by clearing dl_overrun under task_rq_lock(), in a new helper,
-dl_task_clear_overrun(). The caller holds the siglock.
-signal_wake_up_state() takes the same lock order: the siglock, then
-pi_lock and the rq lock.
+The default root domain spans the CPUs of an isolated partition, and
+the offline CPUs. The mask of a move to the root cpuset also holds the
+offline CPUs. So the tests look at active CPUs only. Otherwise, a task
+that leaves an isolated partition for the root cpuset would stay
+counted in the default root domain. It no longer runs there.
 
-Fixes: 34be39305a77 ("sched/deadline: Implement "runtime overrun signal" support")
-Reported-by: Juri Lelli <juri.lelli@redhat.com>
-Closes: https://lore.kernel.org/all/axAxdNEE1Q2OuxNQ@jlelli-thinkpadt14gen4.remote.csb/
 Signed-off-by: Mathieu Desnoyers <mathieu.desnoyers@efficios.com>
 Cc: stable@vger.kernel.org
 ---
- include/linux/sched/deadline.h |  2 ++
- kernel/sched/deadline.c        | 20 ++++++++++++++++++++
- kernel/time/posix-cpu-timers.c |  4 +---
- 3 files changed, 23 insertions(+), 3 deletions(-)
+ include/linux/sched.h          |  6 +++
+ include/linux/sched/deadline.h | 11 +++++
+ kernel/sched/deadline.c        | 83 ++++++++++++++++++++++++++++++++++
+ 3 files changed, 100 insertions(+)
 
+diff --git a/include/linux/sched.h b/include/linux/sched.h
+index e49975eca0d3..7c272135176a 100644
+--- a/include/linux/sched.h
++++ b/include/linux/sched.h
+@@ -755,10 +755,16 @@ struct sched_dl_entity {
+ 	 * @dl_bw_gen is the value of the global rebuild counter, dl_bw_gen,
+ 	 * when the bandwidth was last counted or released. If a rebuild
+ 	 * dropped the bandwidth since, there is nothing to remove.
++	 *
++	 * @dl_bw_resv_cpu is a CPU of the root domain where a cpuset attach
++	 * in progress reserved room for the bandwidth, or -1.
++	 * cpuset_can_attach() sets it, and cpuset_attach_task() moves the
++	 * bandwidth there.
+ 	 */
+ 	struct list_head		dl_departed_node;
+ 	int				dl_bw_cpu;
+ 	unsigned int			dl_bw_gen;
++	int				dl_bw_resv_cpu;
+ 
+ 	/*
+ 	 * Bits for DL-server functionality. Also see the comment near
 diff --git a/include/linux/sched/deadline.h b/include/linux/sched/deadline.h
-index 273538200a44..47c8be0ca14a 100644
+index fb0f51b29f9f..25fc04707f3f 100644
 --- a/include/linux/sched/deadline.h
 +++ b/include/linux/sched/deadline.h
-@@ -43,6 +43,8 @@ extern void dl_clear_root_domain_cpu(int cpu);
+@@ -56,6 +56,17 @@ extern void lockdep_assert_dl_accounting_held(void);
+  */
  extern bool dl_task_needs_bw_move(struct task_struct *p,
  				  const struct cpumask *new_mask);
++/*
++ * Return the CPU that a move of DL task @p to @new_mask should store in
++ * p->dl.dl_bw_cpu, and save it in p->dl.dl_bw_resv_cpu. Return -1 if no
++ * bandwidth moves. Like the move, keep within the user affinity of @p.
++ * cpuset_can_attach() reserves room in the root domain of that CPU, and
++ * cpuset_attach_task() moves the bandwidth there.
++ */
++extern int dl_task_bw_reserve_cpu(struct task_struct *p,
++				  const struct cpumask *new_mask);
++extern int dl_task_bw_reserved_cpu(struct task_struct *p);
++extern void dl_task_bw_unreserve(struct task_struct *p);
  
-+extern bool dl_task_clear_overrun(struct task_struct *p);
-+
- extern u64 dl_cookie;
- extern bool dl_bw_visited(int cpu, u64 cookie);
+ extern bool dl_task_clear_overrun(struct task_struct *p);
  
 diff --git a/kernel/sched/deadline.c b/kernel/sched/deadline.c
-index 8c4bd99fd30b..b2b57db2eeb6 100644
+index 35af8fb9ad73..ada78fecb30e 100644
 --- a/kernel/sched/deadline.c
 +++ b/kernel/sched/deadline.c
-@@ -4161,6 +4161,26 @@ void init_dl_entity(struct sched_dl_entity *dl_se)
- #endif
+@@ -3816,6 +3816,88 @@ bool dl_task_needs_bw_move(struct task_struct *p,
+ 	return !cpumask_intersects(rcu_dereference_root_domain(cpu_rq(cpu)->rd)->span, new_mask);
  }
  
 +/*
-+ * Clear the runtime overrun flag of @p. Return true if it was set.
-+ *
-+ * dl_overrun shares a word with other flags, such as dl_throttled,
-+ * which change under the rq lock. Clear it under that lock too, or the
-+ * store could undo a change to another flag.
-+ *
-+ * The caller holds the siglock of @p. signal_wake_up_state() takes the
-+ * same lock order: siglock, then pi_lock and the rq lock.
++ * Return the CPU that a move of @p to the CPUs of @new_mask should record
++ * with its bandwidth. That is the CPU @p is on, if @p can stay there. Else
++ * it is the first active CPU of @new_mask, a housekeeping one if there is
++ * one. Return -1 if no bandwidth moves. The caller holds the rq lock of
++ * @p.
 + */
-+bool dl_task_clear_overrun(struct task_struct *p)
++static int __dl_task_bw_move_cpu(struct task_struct *p,
++				 const struct cpumask *new_mask)
 +{
-+	guard(task_rq_lock)(p);
++	unsigned int cpu;
 +
-+	if (!p->dl.dl_overrun)
-+		return false;
-+	p->dl.dl_overrun = 0;
-+	return true;
++	/*
++	 * No root domain counts the bandwidth of a special entity:
++	 * sched_dl_overflow() and dl_add_task_root_domain() leave it out.
++	 * A task boosted into the class with no bandwidth of its own has
++	 * nothing to move.
++	 */
++	if (!dl_task(p) || dl_entity_is_special(&p->dl) || !p->dl.dl_bw)
++		return -1;
++
++	/*
++	 * Test the active CPUs only. The default root domain and the mask
++	 * of a move to the top cpuset both hold the offline CPUs. For a
++	 * task counted in the default root domain, they would always
++	 * intersect.
++	 */
++	cpu = dl_task_root_domain_cpu(p);
++	if (cpumask_intersects_and(rcu_dereference_root_domain(cpu_rq(cpu)->rd)->span, new_mask,
++				   cpu_active_mask))
++		return -1;
++	/*
++	 * Prefer the CPU @p is on, if the new mask holds it: the move leaves
++	 * @p there. A task moved while asleep is still on its old CPU. So that
++	 * CPU can be outside the root domain that counts @p.
++	 */
++	cpu = task_cpu(p);
++	if (cpu_active(cpu) && cpumask_test_cpu(cpu, new_mask))
++		return cpu;
++	cpu = cpumask_first_and_and(new_mask, cpu_active_mask,
++				    housekeeping_cpumask(HK_TYPE_DOMAIN_BOOT));
++	if (cpu >= nr_cpu_ids)
++		cpu = cpumask_any_and(new_mask, cpu_active_mask);
++	return cpu < nr_cpu_ids ? (int)cpu : -1;
 +}
 +
- bool dl_param_changed(struct task_struct *p, const struct sched_attr *attr)
++int dl_task_bw_reserve_cpu(struct task_struct *p, const struct cpumask *new_mask)
++{
++	struct rq_flags rf;
++	struct rq *rq;
++	int cpu;
++
++	/* Like __set_cpus_allowed_ptr(), keep within the user affinity. */
++	rq = task_rq_lock(p, &rf);
++	if (p->user_cpus_ptr &&
++	    cpumask_and(rq->scratch_mask, new_mask, p->user_cpus_ptr))
++		new_mask = rq->scratch_mask;
++	cpu = __dl_task_bw_move_cpu(p, new_mask);
++	WRITE_ONCE(p->dl.dl_bw_resv_cpu, cpu);
++	task_rq_unlock(rq, p, &rf);
++	return cpu;
++}
++
++/* Return the CPU that dl_task_bw_reserve_cpu() saved with @p, or -1. */
++int dl_task_bw_reserved_cpu(struct task_struct *p)
++{
++	return READ_ONCE(p->dl.dl_bw_resv_cpu);
++}
++
++/* Forget the CPU that dl_task_bw_reserve_cpu() saved with @p. */
++void dl_task_bw_unreserve(struct task_struct *p)
++{
++	struct rq_flags rf;
++	struct rq *rq;
++
++	if (READ_ONCE(p->dl.dl_bw_resv_cpu) < 0)
++		return;
++	rq = task_rq_lock(p, &rf);
++	WRITE_ONCE(p->dl.dl_bw_resv_cpu, -1);
++	task_rq_unlock(rq, p, &rf);
++}
++
+ /* Assumes rq->lock is held */
+ static void rq_online_dl(struct rq *rq)
  {
- 	struct sched_dl_entity *dl_se = &p->dl;
-diff --git a/kernel/time/posix-cpu-timers.c b/kernel/time/posix-cpu-timers.c
-index 2f23d62ad446..b37a38041170 100644
---- a/kernel/time/posix-cpu-timers.c
-+++ b/kernel/time/posix-cpu-timers.c
-@@ -976,10 +976,8 @@ static void collect_posix_cputimers(struct posix_cputimers *pct, u64 *samples,
- 
- static inline void check_dl_overrun(struct task_struct *tsk)
- {
--	if (tsk->dl.dl_overrun) {
--		tsk->dl.dl_overrun = 0;
-+	if (tsk->dl.dl_overrun && dl_task_clear_overrun(tsk))
- 		send_signal_locked(SIGXCPU, SEND_SIG_PRIV, tsk, PIDTYPE_TGID);
--	}
+@@ -4757,6 +4839,7 @@ void init_dl_entity(struct sched_dl_entity *dl_se)
+ 	dl_se->pi_se = dl_se;
+ #endif
+ 	WRITE_ONCE(dl_se->dl_bw_cpu, -1);
++	WRITE_ONCE(dl_se->dl_bw_resv_cpu, -1);
+ 	INIT_LIST_HEAD(&dl_se->dl_departed_node);
  }
  
- static bool check_rlimit(u64 time, u64 limit, int signo, bool rt, bool hard)
 -- 
 2.47.3
 
