@@ -1,62 +1,47 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=156.67.10.101
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797285480;
-	b=yUhrB3V7nD5Wz5rR0Ua2jFNjFNC7P82ADoStToVli2cOc1eCuC/Tw/xbXcM/SkORJ/pL
-	 xDAhDif0GHuLnSFXGgt5Zx2dDLYWlr2kf5aGCr+B3HdNfgQ8uL7BxH7F0+lQMnYXnuV2b
-	 aVrYBdseejr92jo/7JRP0soVHSwmVkcdzA8nQrygPnBeOh7sYx5oVjbzEMZySzmCh9GfP
-	 gvHUHp74PVqH8OoDUVuDx+U/bJRAUa1IeOUCPdkb0l8rmD006X3xGeFXNiWUbW6nWVCv8
-	 DJxg90Fk4VDoHf7THRCrX10rHmutpUunLC92wD6DJheP+/CIkRfZKfBjc2PgHZAvkOQ==
+	t=1797285499;
+	b=CJsGq6F+di86p+UQYPrJYoM5KQ6O+xwdqi6ZVBGAnKv239H3KnPaWvxmRwdGppSyE0iM
+	 x7Fq7r/zsGtyuKmOQDcVDP3BOF9cNSG6s2/sNheU2siW68b2XxtRvTK6i5VCm6DyIIAK8
+	 oIoH8rekQUx85JYiUdk/AcvS9shK55ivBqZ9l8Tbnw1OYgotD7R08RFptqSYk3vwB1RO7
+	 YXXLLl+ek0dr+xcTKRQmu5X2h+P945UjSEkIRspH4tq+GG/y7HWRnLzUpDdDEe+0ce8Ie
+	 31/BtVMAL/NG1F6CxGRrnemk+hGVo6jA5nubC0G3REHoxZaBjjWOAet2J32fYMF5h8g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797285480;
-	h=DMARC-Filter:DKIM-Signature:Received:Date:From:To:Cc:Subject:
-	 Message-ID:References:MIME-Version:Content-Type:Content-Disposition:
-	 In-Reply-To;
-	bh=7qSl1L2R/Y61rx7yusPz9xohdiUuqXmkxO4Sd0HlviM=;
-	b=QaKD3W8LU+VdkIaojQWnoXbWc20LlkdCplBGSBtDTAiIXdwsYtz7gI1/Yfg+6EQ5Wzhf
-	 WllrJCJk8iW05W6FjZMd7AtGi1+BLI3KWLOO0mmDIRNyOB0lhHM6fyAjSWX6jQ1IAXc8M
-	 iKxQHnA/ww3j4RKn961pJgBgATDd8kXm8sM1bfuKBldici3lFciiR42YeLRc9/ZxQ1NaP
-	 AUwIlTS7BQE8+pXnASco6uMc7FJYJOk8tFHz2Bpbjes8Dk4hmNiKQkYyEMBPfhqzY1jFv
-	 Sye49QnVAG7pNaYzaMr0cX4bij5Cume8Tsc5K7ShHvCZtROMYxXnYxrCTZ3Tvajz7Ug==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797285499;
+	h=Received:DKIM-Signature:Message-ID:Date:MIME-Version:User-Agent:
+	 Subject:To:Cc:References:From:Content-Language:Autocrypt:In-Reply-To:
+	 Content-Type:Content-Transfer-Encoding;
+	bh=jLeRsBYa3eb7sfzzVnt6I0N+FOnpa6ud1xb600may2U=;
+	b=odIkKMgKNYjRNotSailu2ZvTWlZ7EgHPFCz/OKQ6Cgz+LLSDqeKolTiVbVF6BZuAtg4k
+	 UvNjRXoofwphxXwTxnPgBlyTMX374S+WFywupF+zwLJcl8scDX6RVj6U0SldBobD6ep+L
+	 wkpbYsjoqSeLcCIovMczZeDKscQeJo256+IloGw6K4SPfQfbmAlPQJw3Sak4cJIpcGf7O
+	 ms/6zYL6gOztk+TLs04Ia74XXKizh1D3Ma0/JvTNFiMkdc91aAvBLOU/BTld2K1P1dVlq
+	 R4EHHJzeQ5pLxBp7XJZXKhVTOlXj3AQYwBypa7gqc1MLOsEwRPYnbUqeJGWZwafj5aA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=lunn.ch;
-	spf=pass smtp.mailfrom=lunn.ch;
-	dkim=pass header.d=lunn.ch header.i=@lunn.ch header.a=rsa-sha256 header.s=20171124 header.b=UWOJvPKu;
-	arc=none smtp.remote-ip=156.67.10.101
-Received: from vps0.lunn.ch (vps0.lunn.ch [156.67.10.101])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=jxbIpxPR;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange ECDHE (prime256v1) server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 22536606A31D;
-	Mon, 14 Dec 2026 21:57:59 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 22536606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=lunn.ch
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=lunn.ch
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 61AC5606A31D;
+	Mon, 14 Dec 2026 21:58:19 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=lunn.ch header.i=@lunn.ch header.a=rsa-sha256 header.s=20171124 header.b=UWOJvPKu
-DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed; d=lunn.ch;
-	s=20171124; h=In-Reply-To:Content-Disposition:Content-Type:MIME-Version:
-	References:Message-ID:Subject:Cc:To:From:Date:From:Sender:Reply-To:Subject:
-	Date:Message-ID:To:Cc:MIME-Version:Content-Type:Content-Transfer-Encoding:
-	Content-ID:Content-Description:Content-Disposition:In-Reply-To:References;
-	bh=7qSl1L2R/Y61rx7yusPz9xohdiUuqXmkxO4Sd0HlviM=; b=UWOJvPKus9lt6/ACAsjzanuMiI
-	qPC4e2H9x2mFIbgxYeMGkbJngiU8kchO5lI6Y8PTtxqY6fPnBMDeoxkUZx9h7rzKvR8r05zNCwlVa
-	q0ZZ17W4R8nbHffjYI7HrnaFdeukOe5pUO7YdzVfP/e15fUaxU2F75/1nhT8XRiJzx90=;
-Received: from andrew by vps0.lunn.ch with local (Exim 4.94.2)
-	(envelope-from <andrew@lunn.ch>)
-	id 1xdE3I-005ASO-SM; Mon, 14 Dec 2026 22:57:48 +0100
-Date: Mon, 14 Dec 2026 22:57:48 +0100
-From: Andrew Lunn <andrew@lunn.ch>
-To: Baiting Jiang <jbt24@mails.tsinghua.edu.cn>
-Cc: Andrew Lunn <andrew+netdev@lunn.ch>,
-	"David S . Miller" <davem@davemloft.net>,
-	Eric Dumazet <edumazet@kernel.org>,
-	Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>,
-	netdev@vger.kernel.org, Andreas Larsson <andreas@gaisler.com>,
-	sparclinux@vger.kernel.org, linux-kernel@vger.kernel.org
-Subject: Re: [PATCH net] net: sunqe: fix TX_BUFFS_AVAIL() wraparound causing
- DMA buffer overwrite
-Message-ID: <1aac3007-b399-410e-b9be-5c95685dc31a@lunn.ch>
-References: <20261212162129.788304-1-jbt24@mails.tsinghua.edu.cn>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=jxbIpxPR
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id D1F281F00936;
+	Mon, 14 Dec 2026 21:58:17 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797285499;
+	bh=jLeRsBYa3eb7sfzzVnt6I0N+FOnpa6ud1xb600may2U=;
+	h=Date:Subject:To:Cc:References:From:In-Reply-To;
+	b=jxbIpxPRyrTpnZWc7Cau8erBnwHPeSaBtM1NXgdbkIa7fwn/qEDb3GQVqa6cKP8DM
+	 rsWyOU/mB/ys++/9X4DJsleCMSdVo854n1XXSQweKWWmRpm0r1RUM4SW42qryTkrkn
+	 Dr1yKjWgMZXB8JgezRpZaoXfGcXyXRbpvvbIeh7yPxQ270i579bBuzk6lMgCQ/PyM+
+	 HbcNAGoTdx2Kk4Z25x37H5gxoyg37Rw3wyG0j3WbPHP473jwKeMiB43y3gxFM7VJGJ
+	 aFmHewji2PdGpL5cnfZ0VoauIAEeANE+//BsqCvi4+bYOtZ64Bw/3W25GZr9Frs0Dh
+	 7SmbaSvv/MWgw==
+Message-ID: <c25c2c76-5d0e-44f3-b29a-4a5da90b3b1b@kernel.org>
+Date: Mon, 14 Dec 2026 22:58:14 +0100
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -66,20 +51,93 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261212162129.788304-1-jbt24@mails.tsinghua.edu.cn>
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH] mm/memory_hotplug: add kernel-doc summary for
+ try_offline_node()
+To: Nikolai Dokutovich <ndokutovich@gmail.com>,
+ Oscar Salvador <osalvador@suse.de>
+Cc: Andrew Morton <akpm@linux-foundation.org>, linux-mm@kvack.org,
+ linux-cxl@vger.kernel.org, linux-kernel@vger.kernel.org
+References: <20261212201536.20-1-ndokutovich@gmail.com>
+From: "David Hildenbrand (Arm)" <david@kernel.org>
+Content-Language: en-US
+Autocrypt: addr=david@kernel.org; keydata=
+ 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
+ qIws/H2t
+In-Reply-To: <20261212201536.20-1-ndokutovich@gmail.com>
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 7bit
 
-> Fixes: 1da177e4c3f4 ("Linux-2.6.12-rc2")
-> Cc: stable@vger.kernel.org
+On 12/12/26 21:15, Nikolai Dokutovich wrote:
+> kernel-doc -Wall reports a missing initial short description for
+> try_offline_node() (mm/memory_hotplug.c:2249): the comment starts with
+> the bare function name and has no "function - description" summary.
+> Add one so the generated MM API documentation has a summary for the
+> function.
+> 
+> Signed-off-by: Nikolai Dokutovich <ndokutovich@gmail.com>
+> ---
+>  mm/memory_hotplug.c | 2 +-
+>  1 file changed, 1 insertion(+), 1 deletion(-)
+> 
+> diff --git a/mm/memory_hotplug.c b/mm/memory_hotplug.c
+> index b9f02bc6ed0d..37ea6f8dbb33 100644
+> --- a/mm/memory_hotplug.c
+> +++ b/mm/memory_hotplug.c
+> @@ -2247,7 +2247,7 @@ static int check_cpu_on_node(int nid)
+>  }
+>  
+>  /**
+> - * try_offline_node
+> + * try_offline_node - offline a memoryless node with no present CPUs
 
-Does this bother anybody? If it did, don't you think somebody would of
-reported it by now?
 
-https://www.kernel.org/doc/html/latest/process/stable-kernel-rules.html
+offline a node with no present memory and CPUs
 
+?
 
-    Andrew
+-- 
+Cheers,
 
----
-pw-bot: cr
+David
