@@ -1,79 +1,79 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797211277;
-	b=cVqRuGUkY0fz3+HgMIrQ84pWmZf1W0tzVdIvwPHtNlkj3dQwuNkW4c7GXcNhOtlaMbWP
-	 ZsM6H6oPCOcBnryMiODjwBl6Jok0aV6mjnLZspUysjMuOYaY7h+5QPMfjStdgodz2QXkA
-	 R2LEMXDfYmsfx14//8t8Z8NQSLQuyYTeyDTl58TVxPoxHpH8C++IuPs5EVZxZYNXX7OAp
-	 w0A/atndVA0p3boNGVU5Y7WGxB1zNZvrKmWrlk0k0wvt3eot1ueekFtk0sf+sU/2JkND3
-	 mdfkUwwnvuULoWr7YaVNl8Sq+HIJYLfqNGanDx+hbeAlVWd7b+uI4OaPlFaJIM1BkoA==
+	t=1797211268;
+	b=MUL8w1RS28HHkPhJswf+nCbjomanSbN6M1TFEy3EWQYDWpEjLv6ipWknWlI8U7neacZu
+	 ReOQWFnemO5VAkrn3Wjo3j8z0OwtZ+G3lP1fjdTo9+JMqa71GPfsiOUleKsYZrK3pvocG
+	 y4CVwFxtG7kz3CsMLwFLojb8wvjNWs2mPb7lM8UkrUWfYPyi5rqrsQYhHinJynU7ZV7lo
+	 J1rvKh/uygPrVUZhIc6GwYLZdfqRu9utxk9oJzu2o0e0Dh116S2pmPyNmEPoqY8J7ZMcp
+	 8LK2alj+1piLRIkyd/Bi2aMDAKexh3PubwUR0qWJIcPgVJ9Hy2pH81aUt0lWKCJzOiw==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797211277;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797211268;
 	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
-	 Content-Type:Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
+	 Content-Type:Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
 	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
 	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=TVaWjM0kOTBHNjidLKiFQr7qNhSDhJJPr+jqg80n6ws=;
-	b=xa9IDne/JptUbcvuuEpl230bvSIt9tuqGV0aJcrtmkecxRMONyuoS1Tpsup79/eGUTDD
-	 lyE/+62CRXiRjTwuhfVYLuG1o1AP1Iovf5I4IVZMAOpsFv6Btirkn+47611m+AFigqCcM
-	 fge2UIV2IRPz0J39T4idT+oWXHQfvCtz+fnEDDAb/fGZjeMKjvs7zsCvbeqX9ZVw9LRJX
-	 c+pg9BFMA/FnVExe8mafZxSxSBXQRmSgUOxmRuJB9G4ngEWSW2/EEUwGcXmTRvEHPo/8N
-	 Vvzt7v+9YHcxAP7cHXXBM6A+WND+sUJqh9a3MjX/6LWhjeZs6qKJ1Dn6FYo7/KVIZ5Q==
+	bh=qmL0NUoel2GB5AYlqq2wf9D3k3UOClzze0P0Dgxp4Ho=;
+	b=DRxvTno6oh5YZ7kghe1ntY8VVcx2hA/rdGxIsh0sZJUj75G8ZxnNQUN0mA1WwLCwoRFL
+	 PxTNYGE46zEmaQgpQgJEMtN4VytpfefVUYS2tOrlJj3Th7bdBYW1QiGZFVe/TB/FcNcab
+	 Ci8nhpz/o4+Opl0qk0e9s5GoyhR48bvc+a25ePf84i9DFU6RBv5hb0roFnl2ipGYJ8H5s
+	 YXebjmhI5j3HuoT4bckxCgmWvsUxRLWeQhxJhdjAKh53zAXECrREBcu/gh2MTHjtM4ZaX
+	 XDEq7NXd3yjH1vICUM8XIVR1afjjO92zAZRFjVL4LLjonGefWhSZWTZUlHeVsWORTbw==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=McWFP7T9;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="BoU1f/In";
 	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D77E3606A698
-	for <linux-kernel@vger.kernel.org>; Mon, 14 Dec 2026 01:21:17 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 81384606A33A
+	for <linux-kernel@vger.kernel.org>; Mon, 14 Dec 2026 01:21:08 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=McWFP7T9
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=BoU1f/In
 Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
 ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1797211277;
-	b=kJJW1tr/AhtN9Jkje73o7NNnclPQZZ69z0FP+H1IhrXvL2Nz43xbpKw3gjaTC8XvboyY
-	 WACJKkLYKcDkaXuYIjHjzIcSg/VahDuRJIhFCc0KGoiFt7bLOOHwo9GYhNnYfYAhkEzgk
-	 hVGMVVHXVKsqGhm4pQ9/Km36FjDBxo0b5vkU3MrVScGiu8PfyvXjHqinwvCc7KHzn7fbL
-	 vV3VUWeO+c613+a5YHDZ2NPZwTxhyqY3/1fYh6I/gev9B5d7bj+rme7Q+xchk1zUbQqIY
-	 kMsb38dRBwKsJYnRJNi560y/ht76+htNEyzIFSbV98T0eRJMmjjKvzMuD6vehZBbLbQ==
+	t=1797211268;
+	b=LCH833dPwfF8HUerd/NYQDcnkYOemqGMJtX9cOT1zNjexPh28IvRzp0sd70PRHxIZXgJ
+	 H67motPXgpoDkYtr1TmkMVKviWEP/L1Z2vXk9rj72x4zott2X1D+s1rzJ3a5ZJWnLp057
+	 vB9MtqAMhOlpuPZx0vZVGi3c+Qoc9H065SKPn1pMxgHKpADYT6Q77iHhwOdN5QiXZ3b0/
+	 ISZyPT2eTDaeIpvs0s8ytgd+wZAqwfhBVyRfgoP7qsq8UOb89VoFoHmJeLeqKkLBXDVgt
+	 hLvlGr81jAB3aXHU1XUokVzZ1BTjnmg2MpzdDkBIU1RnIoBv50jt94w6qTnkmorOy3g==
 ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1797211277;
+	c=relaxed/relaxed; t=1797211268;
 	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
-	 Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
+	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
 	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
 	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=TVaWjM0kOTBHNjidLKiFQr7qNhSDhJJPr+jqg80n6ws=;
-	b=jBBZo6XvITYqY/m8iPNP3d6XLyV11q5CeX1uKIAoQeRbRW9i5J8YcJ0vuqm5EMXv+fql
-	 BBNy062KMFsLb3JLEpITJ8nV0ByWNTFlZn2mWZYv4pOSF8gwk/lZhmGKk5NBM8ycTNQO7
-	 vYweMZHnPRRMMzNOKC7ami2GdyfW3Z+NcLDhhYrCiO1R89BV/r9u/VIUx0J4/y6w1ECQ6
-	 YEB2TFR2PzcqDNUy0f/iuLebdLvD4o1jC6EnbjVwGdVbzod+VJA2FzQGwAllBulVQAAoi
-	 0YeEG/f8KmnoRdIgY0/+3mmGXINDsp8HjzzllvYOK0NBaKXyyMV49eIdOnENjFmQ7QA==
+	bh=qmL0NUoel2GB5AYlqq2wf9D3k3UOClzze0P0Dgxp4Ho=;
+	b=anyanPy2bd0aEHe6ke+YWlgEBuLj58X8n7sLMf9xi0Uotc1LhhNMtdt5CJxXtVXCLOpN
+	 7upr+QkDSemL55g3eil707ie1KKdny2aNc77UptD/87afUtn+jHu5dxV0Ab5Pf59W6qdT
+	 iUaQFPhnHnxq/ENWHoso9jqj4B4V+tvOn5rLhwWUir2yAwwA/uMFKwYxXd6qUNpuyJK1s
+	 47IOdsiJf9XkZmYtgsXfpGZ2kwDdpgIfefwf6fUV9ycYtxMyyIhFDT+ORhy6+UNbSPEM3
+	 MqI9Saz6d2afhIJz2S03JpngT/Zgi24V3ideSD459s+Ce7IZ3BJFfkv5sclUTOyrRbA==
 ARC-Authentication-Results: i=1; smtp.kernel.org; 
 	arc=none smtp.remote-ip=100.80.115.77
 Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id C086C1F01565;
-	Mon, 14 Dec 2026 01:21:16 +0000 (UTC)
+	by smtp.kernel.org (Postfix) with ESMTPS id 8B5A81F01569;
+	Mon, 14 Dec 2026 01:21:07 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797211277;
-	bh=TVaWjM0kOTBHNjidLKiFQr7qNhSDhJJPr+jqg80n6ws=;
-	h=From:Date:Subject:To:Cc:Reply-To;
-	b=McWFP7T9GDUuVPuVqKOXOJW4XCG/GUJOGmdX/M4yYFh7Ss/sI4thJXksmwooTkj5T
-	 SaM6bti+6msJxjpN2VuvL00ePp2hsJ4X+QAQkj85cFu1bPjv2U2HipmClRrpUYeaCA
-	 y6UsztJ4GviqS9FDjEKcDq8ukrE0h+wvqEHxckbQQB+uJwoUU5HBfTGFuFL5dxTuSh
-	 8DWCyTZgkytZptASRc+bQDIIJ1yCFafbtQHzAA2+ZUzkzgoQjYSY070swHT6+lc9yk
-	 u4w/76jDa6ac4Pk0oVh/RIa+BJCXwc7Cf7nL8NGG8M4tVqgb/Q0PuUCNlPI1fzwIBM
-	 y1ll+eJQ5BHQg==
+	s=k20260515; t=1797211268;
+	bh=qmL0NUoel2GB5AYlqq2wf9D3k3UOClzze0P0Dgxp4Ho=;
+	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
+	b=BoU1f/InzhPJEx5INjKHTSaOYRDM+p7DzWm4NQAGJpnnuuzEwLk4hx1Z3drg5bBjU
+	 HooPv9jxqfmjUyYQM7Cu7kQiQj8w1dr9OviSVke1fRCNyNhyh0uipfh0qCyEYPfzQ7
+	 l1HPab33sdaB3lHHLueA63nmpS7n8sZ/HqpdgOYOQIfjwug7A2V9vcuuBKMcDvFhWV
+	 R3dkGKoXOmVJC/RC/1HKO1oPNX+nD6tCDBGHiEgLNMCuImjseij+hl+JEi8D3+E0hg
+	 AOzpCMNNwMAQ43SOaWYzRqG8IIBz6L386GsTHEl445mimDbNKGx8ZpAwr7YKI1XsST
+	 PVpnFiKUn/AQA==
 Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id 4C949537FB;
-	Mon, 14 Dec 2026 01:21:16 +0000 (UTC)
+	by lkml.kernel.org (Postfix) with ESMTP id 151E45382C;
+	Mon, 14 Dec 2026 01:21:07 +0000 (UTC)
 From: Yong Zhang via B4 Relay <devnull+zy349931.163.com@kernel.org>
-Date: Mon, 14 Dec 2026 09:21:15 +0800
-Subject: [PATCH v4] ASoC: qcom: q6apm: don't log an expected SPF state
- timeout
+Date: Mon, 14 Dec 2026 09:21:03 +0800
+Subject: [PATCH v8 2/6] clk: don't enable parents when reparenting an
+ orphan clock
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -84,19 +84,17 @@ List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261214-q6apm-silent-v4-1-c546a2390049@163.com>
-X-B4-Tracking: v=1; b=H4sIAAAAAAAA/3XMSwrCMBAA0KuEWTdivpSuvId0kc9oB2zTJiUoJ
- XcXu3f7Fu+AgpmwwMAOyFipUFpgYLpjECa3PJFThIGBvEorpNB8s26deaEXLjt3UXtjjFPGCOg
- YrBkf9D67+9gxmKjsKX/Ovaqf/omq4oJ77KMJzntv+5uw6hLSDGNr7QtovkUupgAAAA==
-X-Change-ID: 20261214-q6apm-silent-ad4b555a3551
-To: andersson@kernel.org, broonie@kernel.org, srini@kernel.org
-Cc: linux-kernel@vger.kernel.org, Yong Zhang <zy349931@163.com>
+Message-Id: <20261214-rcg-v7-v8-2-a404ce074255@163.com>
+References: <20261214-rcg-v7-v8-0-a404ce074255@163.com>
+In-Reply-To: <20261214-rcg-v7-v8-0-a404ce074255@163.com>
+To: konradybcio@kernel.org
+Cc: Yong Zhang <zy349931@163.com>, linux-kernel@vger.kernel.org
 X-Mailer: b4 0.14.3
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1797211275; l=7043;
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1797211264; l=5055;
  i=zy349931@163.com; s=20261214; h=from:subject:message-id;
- bh=xXLFrDiu7FnGbhRM/2sAD9WqeTFEgWuGT84VcdC04fc=;
- b=+s3wB3bcOtov5m4epKyzhpzZ+ah/OyngS/1yjSab7JL+OmmgCBct7hVSx6igmXhfkUs8aW0HM
- GsWg5hsyWo6AHrNMJdDtR/SJxrxzqV3t1/Lcg047/0frIhTDEVlIhJ3
+ bh=4tYfmanJJlaM6j8UDuXjtNKFsH87/Vse0k6RlU1Sx3Q=;
+ b=NF5+R3+26ZlUKV65Ak/pqAriUjCDEVfhHn3EGuaJ7YyTEmmVPfvy5nT0udgqEJg1Naq01/LzK
+ pCzqK1ExRGzBj3Fcdn9HQHCvDRq7md85UTjY7QZR2Rk3KeBTM79xFDR
 X-Developer-Key: i=zy349931@163.com; a=ed25519;
  pk=hK76ZUNMQCDoS1asHLzFDYD4z4nK3TOXKcb30dSPTVI=
 X-Endpoint-Received: by B4 Relay for zy349931@163.com/20261214 with
@@ -107,180 +105,136 @@ Content-Transfer-Encoding: 7bit
 
 From: Yong Zhang <zy349931@163.com>
 
-APM_CMD_GET_SPF_STATE is also used as a DSP readiness check.  apm_probe()
-sends it before the DSP has finished booting, and q6apm_is_adsp_ready()
-sends it again when q6prm probes.  A timeout during the boot-time check is
-expected and not actionable, but it is logged as an error on every boot:
+clk_core_reparent_orphans_nolock() uses __clk_set_parent_before() and
+__clk_set_parent_after() to migrate the prepare and enable counts of an
+orphan clock to its newly found parent.  No clock op runs there, the
+hardware mux is not touched, yet the helpers enable and disable the old
+and the new parent when CLK_OPS_PARENT_ENABLE is set.
 
-  qcom-apm gprsvc:service:2:1: CMD timeout for [1001021] opcode
+That is unnecessary and can fail: the parent may be a PHY PLL that has
+not been initialised yet, so clk_core_prepare_enable() returns an error
+and the matching disable then warns about an unbalanced refcount.
 
-Add audioreach_send_cmd_sync_common() with a flag that logs the timeout at
-debug level, and use it only for the query in apm_probe().  The query from
-q6apm_is_adsp_ready() keeps logging timeouts as errors, so real post-probe
-DSP failures are still reported.
+Only enable the parents when the mux is really changed and leave the
+orphan path to the prepare and enable count migration.  The same applies
+when clk_core_set_parent_nolock() orphans a clock by passing a NULL
+parent during clk_unregister(): no clock op runs, and the old parent may
+be the clock that is being torn down.
 
-The five second wait is kept; a delay before the query was tried and did
-not help.  The dropped reply that the callback ordering used to cause is
-fixed by "soc: qcom: apr: let drivers install their callback when ready";
-this change only avoids the noisy log for the boot-time check.
+Tested on the Xiaomi Pad 6S Pro (sm8550): the DSI PHY PLL is no longer
+prepared during the orphan reparent.
 
-Tested on the Xiaomi Pad 6S Pro (sm8550): the message is gone and audio
-playback and capture still work.
-
+Fixes: 99652a469df1 ("clk: migrate the count of orphaned clocks at init")
 Signed-off-by: Yong Zhang <zy349931@163.com>
 ---
-Changes in v4:
-- EDITME: describe what is new in this series revision.
-- EDITME: use bulletpoints and terse descriptions.
-- Link to v3: https://lore.kernel.org/r/20261214-q6apm-silent-v3-1-be8d5cabbb68@163.com
----
- sound/soc/qcom/qdsp6/audioreach.c | 23 ++++++++++++++++++-----
- sound/soc/qcom/qdsp6/audioreach.h |  6 ++++++
- sound/soc/qcom/qdsp6/q6apm.c      | 27 +++++++++++++++++++--------
- 3 files changed, 43 insertions(+), 13 deletions(-)
+ drivers/clk/clk.c | 32 ++++++++++++++++++++------------
+ 1 file changed, 20 insertions(+), 12 deletions(-)
 
-diff --git a/sound/soc/qcom/qdsp6/audioreach.c b/sound/soc/qcom/qdsp6/audioreach.c
-index b682a6a7e..078adef7f 100644
---- a/sound/soc/qcom/qdsp6/audioreach.c
-+++ b/sound/soc/qcom/qdsp6/audioreach.c
-@@ -590,10 +590,12 @@ void *audioreach_alloc_graph_pkt(struct q6apm *apm,
+diff --git a/drivers/clk/clk.c b/drivers/clk/clk.c
+index 65b554882..f348e52bd 100644
+--- a/drivers/clk/clk.c
++++ b/drivers/clk/clk.c
+@@ -2186,7 +2186,8 @@ static void clk_reparent(struct clk_core *core, struct clk_core *new_parent)
  }
- EXPORT_SYMBOL_GPL(audioreach_alloc_graph_pkt);
  
--int audioreach_send_cmd_sync(struct device *dev, gpr_device_t *gdev,
--			     struct gpr_ibasic_rsp_result_t *result, struct mutex *cmd_lock,
--			     gpr_port_t *port, wait_queue_head_t *cmd_wait,
--			     struct gpr_pkt *pkt, uint32_t rsp_opcode)
-+int audioreach_send_cmd_sync_common(struct device *dev, gpr_device_t *gdev,
-+					   struct gpr_ibasic_rsp_result_t *result,
-+					   struct mutex *cmd_lock, gpr_port_t *port,
-+					   wait_queue_head_t *cmd_wait,
-+					   struct gpr_pkt *pkt, uint32_t rsp_opcode,
-+					   bool silent_timeout)
+ static struct clk_core *__clk_set_parent_before(struct clk_core *core,
+-					   struct clk_core *parent)
++					   struct clk_core *parent,
++					   bool enable_parents)
  {
+ 	unsigned long flags;
+ 	struct clk_core *old_parent = core->parent;
+@@ -2211,8 +2212,12 @@ static struct clk_core *__clk_set_parent_before(struct clk_core *core,
+ 	 * See also: Comment for clk_set_parent() below.
+ 	 */
  
- 	struct gpr_hdr *hdr = &pkt->hdr;
-@@ -620,7 +622,10 @@ int audioreach_send_cmd_sync(struct device *dev, gpr_device_t *gdev,
- 		rc = wait_event_timeout(*cmd_wait, (result->opcode == hdr->opcode), 5 * HZ);
- 
- 	if (!rc) {
--		dev_err(dev, "CMD timeout for [%x] opcode\n", hdr->opcode);
-+		if (silent_timeout)
-+			dev_dbg(dev, "CMD timeout for [%x] opcode\n", hdr->opcode);
-+		else
-+			dev_err(dev, "CMD timeout for [%x] opcode\n", hdr->opcode);
- 		rc = -ETIMEDOUT;
- 	} else if (result->status > 0) {
- 		dev_err(dev, "DSP returned error[%x] %x\n", hdr->opcode, result->status);
-@@ -634,6 +639,14 @@ int audioreach_send_cmd_sync(struct device *dev, gpr_device_t *gdev,
- 	mutex_unlock(cmd_lock);
- 	return rc;
- }
-+int audioreach_send_cmd_sync(struct device *dev, gpr_device_t *gdev,
-+			     struct gpr_ibasic_rsp_result_t *result, struct mutex *cmd_lock,
-+			     gpr_port_t *port, wait_queue_head_t *cmd_wait,
-+			     struct gpr_pkt *pkt, uint32_t rsp_opcode)
-+{
-+	return audioreach_send_cmd_sync_common(dev, gdev, result, cmd_lock, port,
-+					       cmd_wait, pkt, rsp_opcode, false);
-+}
- EXPORT_SYMBOL_GPL(audioreach_send_cmd_sync);
- 
- int audioreach_graph_send_cmd_sync(struct q6apm_graph *graph, struct gpr_pkt *pkt,
-diff --git a/sound/soc/qcom/qdsp6/audioreach.h b/sound/soc/qcom/qdsp6/audioreach.h
-index 587f14ce7..fac562f43 100644
---- a/sound/soc/qcom/qdsp6/audioreach.h
-+++ b/sound/soc/qcom/qdsp6/audioreach.h
-@@ -1030,6 +1030,12 @@ int audioreach_send_cmd_sync(struct device *dev, gpr_device_t *gdev,
- 			     struct mutex *cmd_lock, gpr_port_t *port,
- 			     wait_queue_head_t *cmd_wait,
- 			     struct gpr_pkt *pkt, uint32_t rsp_opcode);
-+int audioreach_send_cmd_sync_common(struct device *dev, gpr_device_t *gdev,
-+				    struct gpr_ibasic_rsp_result_t *result,
-+				    struct mutex *cmd_lock, gpr_port_t *port,
-+				    wait_queue_head_t *cmd_wait,
-+				    struct gpr_pkt *pkt, uint32_t rsp_opcode,
-+				    bool silent_timeout);
- int audioreach_graph_send_cmd_sync(struct q6apm_graph *graph,
- 				   struct gpr_pkt *pkt,
- 				   uint32_t rsp_opcode);
-diff --git a/sound/soc/qcom/qdsp6/q6apm.c b/sound/soc/qcom/qdsp6/q6apm.c
-index 4cb597d73..bdd628512 100644
---- a/sound/soc/qcom/qdsp6/q6apm.c
-+++ b/sound/soc/qcom/qdsp6/q6apm.c
-@@ -29,15 +29,22 @@ struct apm_graph_mgmt_cmd {
- 
- static struct q6apm *g_apm;
- 
--int q6apm_send_cmd_sync(struct q6apm *apm, struct gpr_pkt *pkt,
--			uint32_t rsp_opcode)
-+static int q6apm_send_cmd_sync_common(struct q6apm *apm, struct gpr_pkt *pkt,
-+				      uint32_t rsp_opcode, bool may_timeout)
- {
- 	gpr_device_t *gdev = apm->gdev;
- 
- 	pkt->hdr.dest_domain = audioreach_gpr_dest_domain(gdev);
- 
--	return audioreach_send_cmd_sync(&gdev->dev, gdev, &apm->result, &apm->lock,
--					NULL, &apm->wait, pkt, rsp_opcode);
-+	return audioreach_send_cmd_sync_common(&gdev->dev, gdev, &apm->result,
-+					      &apm->lock, NULL, &apm->wait, pkt,
-+					      rsp_opcode, may_timeout);
-+}
-+
-+int q6apm_send_cmd_sync(struct q6apm *apm, struct gpr_pkt *pkt,
-+			uint32_t rsp_opcode)
-+{
-+	return q6apm_send_cmd_sync_common(apm, pkt, rsp_opcode, false);
- }
- 
- static struct audioreach_graph *q6apm_get_audioreach_graph(struct q6apm *apm, uint32_t graph_id)
-@@ -142,14 +149,18 @@ static void q6apm_put_audioreach_graph(struct kref *ref)
- }
- 
- 
--static int q6apm_get_apm_state(struct q6apm *apm)
-+static int q6apm_get_apm_state(struct q6apm *apm, bool quiet)
- {
- 	struct gpr_pkt *pkt __free(kfree) = audioreach_alloc_apm_cmd_pkt(0,
- 								APM_CMD_GET_SPF_STATE, 0);
- 	if (IS_ERR(pkt))
- 		return PTR_ERR(pkt);
- 
--	q6apm_send_cmd_sync(apm, pkt, APM_CMD_RSP_GET_SPF_STATE);
+-	/* enable old_parent & parent if CLK_OPS_PARENT_ENABLE is set */
+-	if (core->flags & CLK_OPS_PARENT_ENABLE) {
 +	/*
-+	 * This query also serves as a DSP readiness check, and the DSP may
-+	 * still be booting when it is sent; a timeout here is expected.
++	 * Enable old_parent & parent if CLK_OPS_PARENT_ENABLE is set, unless
++	 * only the software topology is updated: no clock op runs in that
++	 * case, and the parents may not be initialised yet.
 +	 */
-+	q6apm_send_cmd_sync_common(apm, pkt, APM_CMD_RSP_GET_SPF_STATE, quiet);
++	if ((core->flags & CLK_OPS_PARENT_ENABLE) && enable_parents) {
+ 		clk_core_prepare_enable(old_parent);
+ 		clk_core_prepare_enable(parent);
+ 	}
+@@ -2233,7 +2238,8 @@ static struct clk_core *__clk_set_parent_before(struct clk_core *core,
  
- 	return apm->state;
- }
-@@ -157,7 +168,7 @@ static int q6apm_get_apm_state(struct q6apm *apm)
- bool q6apm_is_adsp_ready(void)
+ static void __clk_set_parent_after(struct clk_core *core,
+ 				   struct clk_core *parent,
+-				   struct clk_core *old_parent)
++				   struct clk_core *old_parent,
++				   bool enable_parents)
  {
- 	if (g_apm)
--		return q6apm_get_apm_state(g_apm);
-+		return q6apm_get_apm_state(g_apm, false);
+ 	/*
+ 	 * Finish the migration of prepare state and undo the changes done
+@@ -2245,7 +2251,7 @@ static void __clk_set_parent_after(struct clk_core *core,
+ 	}
  
- 	return false;
+ 	/* re-balance ref counting if CLK_OPS_PARENT_ENABLE is set */
+-	if (core->flags & CLK_OPS_PARENT_ENABLE) {
++	if ((core->flags & CLK_OPS_PARENT_ENABLE) && enable_parents) {
+ 		clk_core_disable_unprepare(parent);
+ 		clk_core_disable_unprepare(old_parent);
+ 	}
+@@ -2258,7 +2264,7 @@ static int __clk_set_parent(struct clk_core *core, struct clk_core *parent,
+ 	int ret = 0;
+ 	struct clk_core *old_parent;
+ 
+-	old_parent = __clk_set_parent_before(core, parent);
++	old_parent = __clk_set_parent_before(core, parent, parent != NULL);
+ 
+ 	trace_clk_set_parent(core, parent);
+ 
+@@ -2273,12 +2279,12 @@ static int __clk_set_parent(struct clk_core *core, struct clk_core *parent,
+ 		clk_reparent(core, old_parent);
+ 		clk_enable_unlock(flags);
+ 
+-		__clk_set_parent_after(core, old_parent, parent);
++		__clk_set_parent_after(core, old_parent, parent, parent != NULL);
+ 
+ 		return ret;
+ 	}
+ 
+-	__clk_set_parent_after(core, parent, old_parent);
++	__clk_set_parent_after(core, parent, old_parent, parent != NULL);
+ 
+ 	return 0;
  }
-@@ -906,7 +917,7 @@ static int apm_probe(gpr_device_t *gdev)
- 	dev_set_drvdata(dev, apm);
- 	g_apm = apm;
+@@ -2505,7 +2511,8 @@ static void clk_change_rate(struct clk_core *core)
+ 	}
  
--	q6apm_get_apm_state(apm);
-+	q6apm_get_apm_state(apm, true);
+ 	if (core->new_parent && core->new_parent != core->parent) {
+-		old_parent = __clk_set_parent_before(core, core->new_parent);
++		old_parent = __clk_set_parent_before(core, core->new_parent,
++						     true);
+ 		trace_clk_set_parent(core, core->new_parent);
  
- 	ret = snd_soc_register_component(dev, &q6apm_audio_component, NULL, 0);
- 	if (ret < 0) {
+ 		if (core->ops->set_rate_and_parent) {
+@@ -2518,7 +2525,8 @@ static void clk_change_rate(struct clk_core *core)
+ 		}
+ 
+ 		trace_clk_set_parent_complete(core, core->new_parent);
+-		__clk_set_parent_after(core, core->new_parent, old_parent);
++		__clk_set_parent_after(core, core->new_parent, old_parent,
++				       true);
+ 	}
+ 
+ 	if (core->flags & CLK_OPS_PARENT_ENABLE)
+@@ -3980,8 +3988,8 @@ static void clk_core_reparent_orphans_nolock(void)
+ 		 */
+ 		if (parent) {
+ 			/* update the clk tree topology */
+-			__clk_set_parent_before(orphan, parent);
+-			__clk_set_parent_after(orphan, parent, NULL);
++			__clk_set_parent_before(orphan, parent, false);
++			__clk_set_parent_after(orphan, parent, NULL, false);
+ 			__clk_recalc_accuracies(orphan);
+ 			__clk_recalc_rates(orphan, true, 0);
+ 
 
----
-base-commit: 09a36f3815fa2b8b490d085bd52abe1817fe9b25
-change-id: 20261214-q6apm-silent-ad4b555a3551
-
-Best regards,
 -- 
-Yong Zhang <zy349931@163.com>
+2.56.1
 
 
