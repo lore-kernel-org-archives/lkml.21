@@ -1,72 +1,75 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.161.70
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.210.72
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797287338;
-	b=uyMJ/LhysmILDAgCzI+CnRHnEjq95chyfgWZm7HZV7M+UmDzCaKyk6RJJujTLtEzv8yN
-	 evzHidyxgpYNob+Xg7mWHlDVKJTPwVEez5BdMojX1WlUUQMUHHnpiU+HqkgR00gXU7flt
-	 qtAINHqt4AOdkxm5bh7GQj1FfrdNE6Erg+KvzxBrEzvJ7b6CX1PNDKb3tXm1Y9or+Dtsk
-	 MaqXD+5xfg2tVC/UHwsYcvsAOxWpjrsww5HRbQPQnQErPfOrQ0kILJUD2j2/GZzdoC46j
-	 uYe0DJc/d1PX9RBZ84fn9r2lRUgen4bVFk/iR42UFG5o5UCnmN/4aowhNWUd5dVIz6w==
+	t=1797287344;
+	b=yjqVizg7VaFx3xy0OdjH+FZ7rwKkcuZQSOZc5gPXQxKcMDOeb0vV5Gyz8TB0pXZTbP7f
+	 hZu77VvwNXSyMuSsogZ4JTD1cQMZ7Fm6Q2LbaFsXrdY8HCtjeQcW62d+Pcp0lPE4Z+q1+
+	 aJN+KdJjNSBokUakJdo8SMHCmruW2rdnpgjQTvw7oeZ8NGVJnEn6KqSlSPPjzbsRONW5S
+	 BWTNXx2M7IrQD/Mue1OdfxdBb1jL3uwGOFAf7S8bvvGqDQY/c5ha+1/95fHsU9nLGRGur
+	 uIHpLubwNN4zB1uePkOyOfdPPAsfCamB+Cpl8x+2J3QPcctbcSzlSM+g+zEVPNx029g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797287338;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797287344;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Received:Date:Mime-Version:
-	 X-Mailer:Message-ID:Subject:From:To:Cc:Content-Type;
-	bh=oAcEQuwDl8fPmtKbEBfxLSLMhozmuOUPV1YGCG1NpHA=;
-	b=UmZ89zoBgTkv190tAX+1LXcC/pEOMhgBUlQ8HOIzMa8Yx48UZS+kO43sJgiUJBisKSJk
-	 mdCKxYP1IoFjtaEKAHVGMMW1XG0UzcM4l9XE7Eab9/Njyv3FFgoLr0ThuVI39qAQh3ga9
-	 TzWy65BGVFjMyjxbT4mtaDRzMxqpEKjCgCNDaFMtOsw4aaAFldtFBYaAXmxMcsWWpPeOI
-	 Xz8FpPvIQ7dIplCr//DY1qy76ROfsuRwwbc6/kxYd8I7JE5XXNBDCRvLIU/c6abxWek9u
-	 ezU5qVlFn/qH0ToP96hb7KUIxqIR9ZJ9u6P1l2objBJMSuIZVHwWPX7x7zldL4j1O4A==
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Received:Date:In-Reply-To:
+	 Mime-Version:References:X-Mailer:Message-ID:Subject:From:To:Cc:
+	 Content-Type;
+	bh=oylYQk4d8oPcZ/1ZWQR7gRL8ytD/j0I3u0nfsoPh/j0=;
+	b=vGWxxlzhneYck2EsZOy/iZz8RRpu/LCESS5QOVct51x+H2fmwcZXE6J5N/73PoZmwMes
+	 yY/DnnDlmWL2tZptXobkXGLZWW5ndByW7ICeBAzcM1T0Q54OenbxFYLeEohwfcFzED+PY
+	 fqFWdmMMB2vFUB4JD8GT8OKf7QMH6pEP7IlaKpCCFykeU25G/So6eRv3ViR2HWs6D6sof
+	 X0BlQcmUZTRVNEQTUBDhWQcVjV4Yf22HE7vyh9pLJFCOJO+e9N5d8ynXd5UxDtUauwijw
+	 22a5oPttkAgvIEnXpdBcEl80eqsWTe8KxaGYlbGlxVwGzDPUDqv3KCdAYt97nyPcoqQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=google.com;
-	spf=pass smtp.mailfrom=flex--skhawaja.bounces.google.com;
-	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=THvmBK0q;
-	arc=none smtp.remote-ip=209.85.161.70
-Received: from mail-oo1-f70.google.com (mail-oo1-f70.google.com [209.85.161.70])
+	spf=pass smtp.mailfrom=flex--elkin.bounces.google.com;
+	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=ega6d31U;
+	arc=none smtp.remote-ip=209.85.210.72
+Received: from mail-ot1-f72.google.com (mail-ot1-f72.google.com [209.85.210.72])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F03C1606A31D
-	for <linux-kernel@vger.kernel.org>; Mon, 14 Dec 2026 22:28:57 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org F03C1606A31D
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4D2C2606A31F
+	for <linux-kernel@vger.kernel.org>; Mon, 14 Dec 2026 22:29:04 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4D2C2606A31F
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=flex--skhawaja.bounces.google.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=flex--elkin.bounces.google.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=THvmBK0q
-Received: by mail-oo1-f70.google.com with SMTP id 006d021491bc7-71c17d920f9so141979eaf.2
-        for <linux-kernel@vger.kernel.org>; Mon, 14 Dec 2026 14:28:57 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=ega6d31U
+Received: by mail-ot1-f72.google.com with SMTP id 46e09a7af769-847e2926d94so36570a34.0
+        for <linux-kernel@vger.kernel.org>; Mon, 14 Dec 2026 14:29:04 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=google.com; s=20260707; t=1797287337; x=1797892137; darn=vger.kernel.org;
-        h=content-type:cc:to:from:subject:message-id:mime-version:date:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=oAcEQuwDl8fPmtKbEBfxLSLMhozmuOUPV1YGCG1NpHA=;
-        b=THvmBK0q8c4ywhooKSl1Co9N0Phjx5TjRHECYFqt0UPST8kmCKCCx/AzNuhXeJiRuC
-         APnrqxbg61MEe8e6+cOl345hDO+b6Kt/qAUaC65/AmWRJANjx6nwDkHfw4r9uEHTYCqZ
-         /xonnOlqQUJ0TyA4AXYagu9CZZb57xusRxjwl/iRiCd1wWfRAlkTVND6TsrfzPLQmy0v
-         uwyuYS0h07MGlqinC2RkyQhWYplowNoGKcRRvF+PR6AFwxXxulKagmR+Z/5sk1yuAVCq
-         yr6ANI2clmKzO6HKECJvNvb5ARL393bXOUbxWzqWZcuW9HORYlSNswdFuZUOhKA6Eksk
-         WZaQ==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797287337; x=1797892137;
-        h=content-type:cc:to:from:subject:message-id:mime-version:date
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+        d=google.com; s=20260707; t=1797287343; x=1797892143; darn=vger.kernel.org;
+        h=content-type:cc:to:from:subject:message-id:references:mime-version
+         :in-reply-to:date:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=oAcEQuwDl8fPmtKbEBfxLSLMhozmuOUPV1YGCG1NpHA=;
-        b=LIp8VLxt5IlQVW9EBMzSXAEEhtuyMab9YGUxMK1Dt23jkiD1X8qt15xJCFFZvQmg7e
-         rviM8bk0MqxNMIsUsNjqGcv3JNqLcTPVYzQnOC5QtRPWdnsdopSMTRqxD2MTusRjv5CD
-         EUc+uXb0d91Y4wazrAAp7/vnHHl6J6ub1E/CGZfaoPCJBK2fJaDOJxZsj4rFdWvu+8cS
-         ijfVD6q/pbOAkbd95soSCE2Netxvf4TXABx1FbJ9B2QoRVfpEP6UzMhX0JS76ofBbCK9
-         1N5xeHTQWM84wkxPiRUSnk5p3+9tbd65Uxv+rTHPxWhUplyUGr/YZYEdXVwWqi34HDnA
-         e9BQ==
-X-Forwarded-Encrypted: i=1; AL+hErGWAWH/NzqMO2chwtIxUDnnwTxSc21wR4wWmvqWm34Yz5rtpCEYcrQqmYlw4aEl8xsXOboXtJ261Y5b2HY=@vger.kernel.org
-X-Gm-Message-State: APuU4Z+QR+gcjAzr5CnrKIaUSsuamG4EHmlRhtybK+Cf0wg5+/2rCPCa
-	rPn3d3mRwZV/ZRQY8bb2uYBcKD/7+Wor6b0LB2vhbUJmoOhd2TyuyoT/yN1hhh+f7njSQ/IrSp7
-	TPhFlgc+YKM8GeA==
-X-Received: from iocny17-n2.prod.google.com ([2002:a05:6602:c751:20b0:9ea:2162:c663])
- (user=skhawaja job=prod-delivery.src-stubby-dispatcher) by
- 2002:a05:6820:1993:b0:6de:aeea:5c90 with SMTP id 006d021491bc7-71c62364bf7mr6629113eaf.26.1797287336653;
- Mon, 14 Dec 2026 14:28:56 -0800 (PST)
-Date: Mon, 14 Dec 2026 22:28:54 +0000
+        bh=oylYQk4d8oPcZ/1ZWQR7gRL8ytD/j0I3u0nfsoPh/j0=;
+        b=ega6d31UX/AChbzrwv9C6Jo+/wutqvlfyHwAMf+LVvVqvmNklD9K7ArvudkCjz7pai
+         iHje2xOp2PEFx46qNntgV3AEoQhVjW8sYZsi3Lynxwm9ZCNAGr07zBWhRiF56eWhGhp8
+         yEFMR8tsa1Sx+GTyqgvKAqzYEZroUPYgwvkhr2Vr3MfHkJQJ0kSayLg4S2FY9UTqr5DV
+         BR1MWKbISxfT8RkfzHGCTy/UtohCJIVnajmYt0mtZJRornpgzD93eXzSR9/5WmZspE8f
+         C/HiJSM2FnT4woGl2PiVJCv/R5o6LvhlfqoHJK76xFJvQagFBQLhNzonOeQUM+xw9t2v
+         oFjQ==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797287343; x=1797892143;
+        h=content-type:cc:to:from:subject:message-id:references:mime-version
+         :in-reply-to:date:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=oylYQk4d8oPcZ/1ZWQR7gRL8ytD/j0I3u0nfsoPh/j0=;
+        b=dwejMQWuauf8XUoXW5Puj7KonZPtSIQZtEpaawmo6jOqD2fQB1QufqqIA2ISbHA6n2
+         zZHr/9mX+VUND/y831kaQLdyKJQkanM5W1dj051sF1AfHmoNK6D8PFFdIMywW7HcDPNC
+         WXEhKu2yXwJ/Dg2TBFMP8WS1CShQOTsqGoOUadpYkTvEfcRWatLz+nJGJwzD6qE4tRu8
+         7Lip7oPagGJBQtbJb86rAA8e0cDwAB3Ws/iwjQJKMXq74QjU65FvKVpGU4+Jiw+YohR8
+         zXS7lezNPjD2+l5DVQ6MwWPddoJ6nLu6sSvpRnw9+ze4F2ytrKIGL2J8oHtPXvBahmFp
+         8JaQ==
+X-Forwarded-Encrypted: i=1; AL+hErFhLw5UCe+TvfMgXUDUG1c4g2IxR3DNjrP+DLFnPxkFXWa37HuVTI3sRBIl3pXFfrQnufL1/GeS9z4qXSw=@vger.kernel.org
+X-Gm-Message-State: APuU4Z9Qathu/qdZZeWLfX/a5WBqNVNbW+uuAcRpdzCm4NaHrl+PMLYi
+	6KtPRB6WmCu4VjXSQGVyisrAVPNP9oVbD7TU8RtdD+4pV+Ll/98qmql3I45DjRx6SgpNBod9ZFR
+	bRw==
+X-Received: from otjr2-n1.prod.google.com ([2002:a05:6830:a202:10b0:822:27c6:efa8])
+ (user=elkin job=prod-delivery.src-stubby-dispatcher) by 2002:a05:6830:b14:b0:864:3d56:9f4c
+ with SMTP id 46e09a7af769-8657412d140mr281823a34.1.1797287343120; Mon, 14 Dec
+ 2026 14:29:03 -0800 (PST)
+Date: Mon, 14 Dec 2026 22:29:00 +0000
+In-Reply-To: <20261125210038.1277960-1-elkin@google.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -76,61 +79,23 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 Mime-Version: 1.0
-X-Mailer: git-send-email 2.98.0.rc1.278.g4ba0cf19fe-goog
-Message-ID: <20261214222854.2845225-1-skhawaja@google.com>
-Subject: [PATCH] mm/gup: recheck i_size under the folio lock in memfd_pin_folios()
-From: Samiullah Khawaja <skhawaja@google.com>
-To: Andrew Morton <akpm@linux-foundation.org>, David Hildenbrand <david@kernel.org>
-Cc: Jason Gunthorpe <jgg@ziepe.ca>, John Hubbard <jhubbard@nvidia.com>, Peter Xu <peterx@redhat.com>, 
-	Vivek Kasireddy <vivek.kasireddy@intel.com>, Gerd Hoffmann <kraxel@redhat.com>, 
-	Dave Airlie <airlied@redhat.com>, linux-mm@kvack.org, linux-kernel@vger.kernel.org, 
-	Samiullah Khawaja <skhawaja@google.com>
+References: <20261125210038.1277960-1-elkin@google.com>
+X-Mailer: git-send-email 2.56.1.987.g2ec0ab4260-goog
+Message-ID: <20261214222900.2478372-1-elkin@google.com>
+Subject: Re: [PATCH wireless 0/3] wifi: mwifiex: fix UAF and ext scan TLV
+ bounds checks
+From: Elkin Cruz <elkin@google.com>
+To: Brian Norris <briannorris@chromium.org>
+Cc: Francesco Dolcini <francesco@dolcini.it>, Johannes Berg <johannes@sipsolutions.net>, 
+	linux-wireless@vger.kernel.org, linux-kernel@vger.kernel.org, 
+	llvm@lists.linux.dev, irogers@google.com, Elkin Cruz <elkin@google.com>
 Content-Type: text/plain; charset="UTF-8"
 
-memfd_pin_folios() checks the requested range against i_size once at
-entry and then walks the page cache without looking at i_size again. If
-the memfd is truncated and the same range is filled again with
-fallocate(FALLOC_FL_KEEP_SIZE) while the pin is in progress, the lookup
-finds folios past EOF and pins them.
+Hi Brian, Francesco, Johannes,
 
-Check the folio position against i_size under the folio lock, next to
-the folio->mapping recheck, and fail the pin if the folio is past EOF.
+Friendly ping on this 3-patch series from two weeks ago in case it
+slipped off the radar. Please let me know if any changes or a rebase
+are needed.
 
-Tested with a reproducer that truncates the tail of a memfd and fills it
-again with fallocate(FALLOC_FL_KEEP_SIZE) while IOMMU_IOAS_MAP_FILE maps
-it into an iommufd mock domain. Without this patch 121 of 2000 maps
-pinned folios past EOF, with it none did. The iommufd selftests show no
-change.
-
-Fixes: 89c1905d9c14 ("mm/gup: introduce memfd_pin_folios() for pinning memfd folios")
-Signed-off-by: Samiullah Khawaja <skhawaja@google.com>
----
- mm/gup.c | 12 ++++++++++++
- 1 file changed, 12 insertions(+)
-
-diff --git a/mm/gup.c b/mm/gup.c
-index ace9e6832a39..4561089261a0 100644
---- a/mm/gup.c
-+++ b/mm/gup.c
-@@ -3702,6 +3702,18 @@ long memfd_pin_folios(struct file *memfd, loff_t start, loff_t end,
- 					break;
- 				}
- 
-+				/*
-+				 * The memfd might have been truncated after the
-+				 * i_size check above.
-+				 */
-+				if (unlikely(folio_pos(folio) >=
-+					     i_size_read(file_inode(memfd)))) {
-+					folio_unlock(folio);
-+					folio_batch_release(&fbatch);
-+					ret = -EINVAL;
-+					goto err;
-+				}
-+
- 				ret = try_grab_folio(folio, 1, FOLL_PIN);
- 				if (ret) {
- 					folio_unlock(folio);
--- 
-2.98.0.rc1.278.g4ba0cf19fe-goog
-
+Thanks,
+Elkin
