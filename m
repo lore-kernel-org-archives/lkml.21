@@ -1,60 +1,83 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=79.135.106.105
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=193.142.43.55
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797278646;
-	b=ixx1tyxeLAaq1u9di9335Wep8MvDhV68rV9qIZlE704oa9h3bk/D95vBC25umogP/78v
-	 l+ZhFRkxWbNx0kbtOIhCRfJITdg7aaP6CTf3VY5CQIzozl5MvkI0fg0k5R2kZLOrf2aoL
-	 Ts9T8JCWcoRA+QeYt3SJFeZ+aC5+c9v09KgPQv5MooznstkX85MBeuISVf2UOUvLy1/+W
-	 XeA7dD0e842t37qaP4QwPTIChjdy8pwxQYedZeFY2h8KXQuYIaonO2agvjzi7DfS1XoPV
-	 mGMiKAoe8DmJk0fOD2lzNR0AdzFVhzWvoQMfatmaENkTxsgSJRKdQa03OXdWAo1BAuQ==
+	t=1797278675;
+	b=kg9ZTbOJHS8UDNc8DBGBKWVmTSZBURFekrr0RCJCQVhCJOMOydn8tisHHZtyCre2DK2D
+	 gXiQ+/Ge0WB8rZcbVGRBoel7WRfFQ6CxS3awiCVp/meV2wi2PAx3b/EQaebdVrv+yVyWV
+	 jOly/7bGubCwjbmMMCaIg298U5SBG5T403zWIx4LoKiCBvFSy7B+6JCK8dTD4DuaOx9dY
+	 fRPSWA0SEOvAF8wuiJJTF1jCnXe26o2fybMLNrr6rmmsQb3bB94DRmjNvFAKyTpQ2Q94m
+	 U7ucylg9dreK/VgziLBgtPGdvfMJo9dBWEcEM7tgIT8lqiYSRz7HIsubXGdrDRdFAaQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797278646;
-	h=DMARC-Filter:DKIM-Signature:Date:To:From:Cc:Subject:Message-ID:
-	 In-Reply-To:References:Feedback-ID:X-Pm-Message-ID:MIME-Version:
-	 Content-Type:Content-Transfer-Encoding;
-	bh=q3PESaTdi+fe4tr8t4DYRfudcW5sWH66l+UuMr9J1BA=;
-	b=V6K+WByp3LaJv6MnDMO39m+ssuB1zE6TLc7CEdRMl/aaw5QY5/B9FSFneXURXJeRi4E0
-	 BCLtQY5SFsTvWnwnVve39mvlNI+ITZAi6VH1tH+Bw/VgqSk8xIU1f93MFfwRIbh3ovFuO
-	 NPu74TXyEWSqtZJMwkludBkMXQ6ogiURNTA1a66NnYll3ekl6RqrYVxDDDkPFICqBoBOg
-	 yINhEJvTK74EY5QZeA/sNdKQTLVVMTzw9ulvmKOMKgy1R2Xej3LcLthvAEhpH0bHjik2w
-	 hs90zGKhLEv0q7VktW2CAi2K0s783rxvCXYU9UFgXud8FjcXZaPvXSKxMXMA2ygZIDw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797278675;
+	h=DMARC-Filter:Date:DKIM-Signature:DKIM-Signature:From:To:Cc:Subject:
+	 Message-ID:References:MIME-Version:Content-Type:Content-Disposition:
+	 In-Reply-To;
+	bh=fZghGsueidqBYMLTM759kcJPjHCFGpEs0gKa0b/9uts=;
+	b=uIVEOIhRTvWFx+JhdCzBvWK1oIxbNXdlI7Sun9adZ1p1CxDF0RVm11dryWZdl5WZNzf0
+	 IgAlCa+7hxPDy/LM4eUXB7TP3sVQ2CSrRT1NbnW4+2vJYjWexwnq85QQ8kBAL3AjNlD/Q
+	 Tlb/9hzus1iS0kI8gt2c/SYK2YowFKiQ935ic1ZS62GCE8qIG9Pei4y04k5VtQP7zPFOi
+	 nr7ID1PFnElkBPkQLsCYJL53Ges6uFkDET3KOSjayvdFD1Neod7IFzHMQrs4pP7OHuV9w
+	 c8Dd64ujzQoqb+ximBSky78aELe28gDbwZ8Yh2/6Gibz4MfUfG1Iwm3IZq7sZ8vFMnw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=empyreal.works;
-	spf=pass smtp.mailfrom=empyreal.works;
-	dkim=pass header.d=empyreal.works header.i=@empyreal.works header.a=rsa-sha256 header.s=protonmail2 header.b=PvgbA+yL;
-	arc=none smtp.remote-ip=79.135.106.105
-Received: from mail-106105.protonmail.ch (mail-106105.protonmail.ch [79.135.106.105])
+	dmarc=pass header.from=linutronix.de;
+	spf=pass smtp.mailfrom=linutronix.de;
+	dkim=pass header.d=linutronix.de header.i=@linutronix.de header.a=rsa-sha256 header.s=2020 header.b=bdPNWjuS;
+	dkim=pass header.d=linutronix.de header.i=@linutronix.de header.a=ed25519-sha256 header.s=2020e header.b=BwvkSO7O;
+	arc=none smtp.remote-ip=193.142.43.55
+Received: from galois.linutronix.de (Galois.linutronix.de [193.142.43.55])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 05B2D606A31D
-	for <linux-kernel@vger.kernel.org>; Mon, 14 Dec 2026 20:04:05 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 05B2D606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=empyreal.works
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=empyreal.works
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1140B606A31F;
+	Mon, 14 Dec 2026 20:04:34 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 1140B606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linutronix.de
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linutronix.de
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=empyreal.works header.i=@empyreal.works header.a=rsa-sha256 header.s=protonmail2 header.b=PvgbA+yL
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=empyreal.works;
-	s=protonmail2; t=1797278634; x=1797537834;
-	bh=q3PESaTdi+fe4tr8t4DYRfudcW5sWH66l+UuMr9J1BA=;
-	h=Date:To:From:Cc:Subject:Message-ID:In-Reply-To:References:
-	 Feedback-ID:From:To:Cc:Date:Subject:Reply-To:Feedback-ID:
-	 Message-ID:BIMI-Selector;
-	b=PvgbA+yL3eSg+TfpdtYiBQOGba7AykcrhJShSA7BR/0u+1VE0p9Ssv7xNYg68H6iT
-	 WtVhgBU1mFPk11A79rfFw9yKj8ST5nRXMvk51xPRQFDqRtiJGDgJ0CQXo0aeuhQPlU
-	 kFYRAzWDdCL4hImUIPKJtaqAIvUi8NQtd5BszjhtPEGRVNXpDte/tKAcLq+FhAcwIy
-	 UMgRWAbd3dDmTb8eiqckU3T1CbNmJHguV6+yewN323MzBMgjisEDAxqBIktLRefOqW
-	 OmEEKwd/3RqRCrbL+6dAcbk0mv9l1RosbRkZDLg9cCrKZd4CcI5I701yO72hIx9+KS
-	 qmJyMhDH8LkTw==
-Date: Mon, 14 Dec 2026 20:03:47 +0000
-To: Harry Wentland <harry.wentland@amd.com>, Leo Li <sunpeng.li@amd.com>, Rodrigo Siqueira <siqueira@igalia.com>, Alex Deucher <alexander.deucher@amd.com>, =?utf-8?Q?Christian_K=C3=B6nig?= <christian.koenig@amd.com>
-From: Andrei Rusu de Castro <arc@empyreal.works>
-Cc: Fangzhi Zuo <jerry.zuo@amd.com>, Ivan Lipski <ivan.lipski@amd.com>, Mario Limonciello <mario.limonciello@amd.com>, amd-gfx@lists.freedesktop.org, dri-devel@lists.freedesktop.org, linux-kernel@vger.kernel.org
-Subject: [PATCH 2/2] drm/amd/display: bound SST DP DSC by EDID HDMI FRL ceiling
-Message-ID: <20261214-amdgpu-usb4-dsc-2-5b92e310@empyreal.works>
-In-Reply-To: <20261214-amdgpu-usb4-dsc-cover-5b92e310@empyreal.works>
-References: <20261214-amdgpu-usb4-dsc-cover-5b92e310@empyreal.works>
-Feedback-ID: 182420409:user:proton
-X-Pm-Message-ID: 97a9ca2473be1b2b44c7976a76653d4c3f5dc7ee
+	dkim=pass (2048-bit key) header.d=linutronix.de header.i=@linutronix.de header.a=rsa-sha256 header.s=2020 header.b=bdPNWjuS;
+	dkim=pass header.d=linutronix.de header.i=@linutronix.de header.a=ed25519-sha256 header.s=2020e header.b=BwvkSO7O
+Date: Mon, 14 Dec 2026 21:04:30 +0100
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linutronix.de;
+	s=2020; t=1797278672;
+	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
+	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
+	 in-reply-to:in-reply-to:references:references;
+	bh=fZghGsueidqBYMLTM759kcJPjHCFGpEs0gKa0b/9uts=;
+	b=bdPNWjuSY/RTbs0/2guXsO+cMC2SLXrhHOq7TixnWG04JdCeSNOfJP4PPO9F1yfsJDd1+7
+	NMOwHZd3hFdIvoTuIZgpXKvFmUnzgMbXULv8dhGONh8C5bzPmYOp9uxMTmmFy89DCgsp6a
+	d6UUEAVuv/csbxUwcyv9LW1Vl9qr80I+Fpgqwb0TIDg5f5Ezoi2tBjrCu7St11RQ8jxrH6
+	y8fbpUnWGAQfM95+cat0UQZBvOkNrhC6+uvEuYl4QPw4gPkxs+ZTZoAZhr2DnB1uaVMkGH
+	23JmKhZVvdp+tdKuBlvh5whqL1GtGMgIOc2oiDHUriJmYcz17H7+4UWyfagwnw==
+DKIM-Signature: v=1; a=ed25519-sha256; c=relaxed/relaxed; d=linutronix.de;
+	s=2020e; t=1797278672;
+	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
+	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
+	 in-reply-to:in-reply-to:references:references;
+	bh=fZghGsueidqBYMLTM759kcJPjHCFGpEs0gKa0b/9uts=;
+	b=BwvkSO7O1duwa+pVR1Y5JB+dYMPJrzJaTM+y+PRft1rTmuN41yN6FeEZAcq8gH335q+NRh
+	qfpwTpXqHtiGWoBg==
+From: "Ahmed S. Darwish" <darwi@linutronix.de>
+To: sashiko-reviews@lists.linux.dev
+Cc: Nathan Chancellor <nathan@kernel.org>, Nicolas Schier <nsc@kernel.org>,
+	Julian Braha <julianbraha@gmail.com>,
+	Emanuele Rocca <ema@debian.org>,
+	Clark Williams <clrkwllms@kernel.org>,
+	Steven Rostedt <rostedt@goodmis.org>,
+	Ingo Molnar <mingo@redhat.com>,
+	Sebastian Andrzej Siewior <bigeasy@linutronix.de>,
+	Frederic Weisbecker <frederic@kernel.org>,
+	John Ogness <john.ogness@linutronix.de>,
+	Derek Barbosa <debarbos@redhat.com>,
+	Zbigniew =?utf-8?Q?J=C4=99drzejewski-Szmek?= <zbyszek@amutable.com>,
+	Daan De Meyer <daan.j.demeyer@gmail.com>,
+	Luca Boccassi <luca.boccassi@gmail.com>,
+	linux-rt-devel@lists.linux.dev, debian-kernel@lists.debian.org,
+	linux-kbuild@vger.kernel.org, linux-kernel@vger.kernel.org
+Subject: Re: [PATCH v2 03/11] kconfig-audit: Add the configuration checker
+ code
+Message-ID: <ayBLzl6zyYe1uLR6@lx-t490>
+References: <20261203224916.118064-1-darwi@linutronix.de>
+ <20261203224916.118064-4-darwi@linutronix.de>
+ <sashiko-outbox-250775@kernel.org>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -64,93 +87,78 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <sashiko-outbox-250775@kernel.org>
 
-Several USB-C and DisplayPort-to-HDMI 2.1 protocol converters clear
-DOWNSTREAMPORT_PRESENT in their DPCD receiver capabilities, causing DC
-to classify them as native SST DisplayPort sinks (DISPLAY_DONGLE_NONE)
-while they forward the downstream HDMI display's EDID verbatim and pass
-compressed DSC slices through to HDMI FRL.
+On Fri, 04 Dec 2026, sashiko-bot@kernel.org wrote:
+>
+> [Severity: Medium]
+> Does KernelConfigFile.parse() reject valid Kconfig hex values that omit the
+> 0x prefix?
+>
 
-When the DP link bandwidth (e.g. 25.92 Gbps HBR3) exceeds the HDMI
-sink's advertised DSC_Max_FRL_Rate (e.g. FRL3 at 24 Gbps raw /
-21.33 Gbps 16b/18b payload), sizing DSC against the full DP link picks
-a target bpp (such as 14 bpp at 4K165) that overflows the downstream
-HDMI FRL link and produces no picture. Native DisplayPort panels do not
-carry an HDMI Forum VSDB, so edid_caps.frl_dsc_support is only set when
-the sink EDID is HDMI.
+The kconfig-audit tool just cares about whether the symbol is boolean or
+not, so the current parsing code was doing more than needed.
 
-When dongle_type is DISPLAY_DONGLE_NONE and the sink EDID advertises
-frl_dsc_max_frl_rate, clamp the DSC target bandwidth to the 16b/18b FRL
-payload over the active horizontal line fraction so passthrough DSC fits
-the downstream HDMI link without per-dongle quirks.
+I've simplified the .config symbol parsing into either BooleanSymbol or
+OtherSymbol.  This avoids all the hex/int parsing landmines.
 
-Signed-off-by: Andrei Rusu de Castro <arc@empyreal.works>
----
- .../display/amdgpu_dm/amdgpu_dm_connector.c   | 33 ++++++++++++++++++-
- 1 file changed, 32 insertions(+), 1 deletion(-)
+>
+> [Severity: Medium]
+> Should _map_pattern_rules() skip symbols that already have an exact
+> SymbolRule?
+>
 
-diff --git a/drivers/gpu/drm/amd/display/amdgpu_dm/amdgpu_dm_connector.c b/=
-drivers/gpu/drm/amd/display/amdgpu_dm/amdgpu_dm_connector.c
-index c0c225c9ad43..1cecba11617a 100644
---- a/drivers/gpu/drm/amd/display/amdgpu_dm/amdgpu_dm_connector.c
-+++ b/drivers/gpu/drm/amd/display/amdgpu_dm/amdgpu_dm_connector.c
-@@ -1358,6 +1358,23 @@ bool amdgpu_dm_dpia_port_shared_active(struct drm_de=
-vice *dev,
- =09return false;
- }
-=20
-+static u32 amdgpu_dm_edid_frl_dsc_bw_kbps(const struct dc *dc,
-+=09=09=09=09=09  const struct dc_sink *sink,
-+=09=09=09=09=09  const struct dc_crtc_timing *timing)
-+{
-+=09u8 rate =3D sink->edid_caps.frl_dsc_max_frl_rate;
-+=09u64 payload_kbps;
-+=09u32 raw_kbps;
-+
-+=09if (!sink->edid_caps.frl_dsc_support || !rate || !timing->h_total)
-+=09=09return 0;
-+
-+=09raw_kbps =3D dc_link_bw_kbps_from_raw_frl_link_rate_data(dc, rate);
-+=09payload_kbps =3D div_u64((u64)raw_kbps * 8, 9);
-+
-+=09return div_u64(payload_kbps * timing->h_addressable, timing->h_total);
-+}
-+
- static void apply_dsc_policy_for_stream(struct amdgpu_dm_connector *aconne=
-ctor,
- =09=09=09=09=09struct dc_sink *sink,
- =09=09=09=09=09struct dc_stream_state *stream,
-@@ -1412,10 +1429,24 @@ static void apply_dsc_policy_for_stream(struct amdg=
-pu_dm_connector *aconnector,
-=20
- =09} else if (sink->sink_signal =3D=3D SIGNAL_TYPE_DISPLAY_PORT) {
- =09=09if (sink->link->dpcd_caps.dongle_type =3D=3D DISPLAY_DONGLE_NONE) {
-+=09=09=09u32 target_bw_kbps =3D link_bandwidth_kbps;
-+=09=09=09u32 frl_dsc_kbps =3D
-+=09=09=09=09amdgpu_dm_edid_frl_dsc_bw_kbps(dc, sink,
-+=09=09=09=09=09=09=09       &stream->timing);
-+
-+=09=09=09/*
-+=09=09=09 * Converters that clear DOWNSTREAMPORT_PRESENT appear
-+=09=09=09 * as SST DP sinks while forwarding the HDMI sink's
-+=09=09=09 * HF-VSDB; bound DSC to that FRL ceiling.
-+=09=09=09 */
-+=09=09=09if (frl_dsc_kbps)
-+=09=09=09=09target_bw_kbps =3D min(target_bw_kbps,
-+=09=09=09=09=09=09     frl_dsc_kbps);
-+
- =09=09=09if (dc_dsc_compute_config(aconnector->dc_link->ctx->dc->res_pool-=
->dscs[0],
- =09=09=09=09=09=09dsc_caps,
- =09=09=09=09=09=09&dsc_options,
--=09=09=09=09=09=09link_bandwidth_kbps,
-+=09=09=09=09=09=09target_bw_kbps,
- =09=09=09=09=09=09&stream->timing,
- =09=09=09=09=09=09dc_link_get_highest_encoding_format(aconnector->dc_link)=
-,
- =09=09=09=09=09=09&stream->timing.dsc_cfg)) {
---=20
-2.56.0
+You're correct here. For below policy:
 
+  rules:
+    - name_pattern: CONFIG_FOO.*
+      expected: disabled
+      severity: high
+
+    - name_pattern: CONFIG_FOO
+      expected: enabled
+      severity: low
+
+    - name: CONFIG_FOO
+      expected: neutral
+      severity: low
+
+with CONFIG_FOO=y, both pattern rules matches the symbol, and
+_map_pattern_rules() will report a conflict and exit with os.EX_DATAERR.
+
+That's the case even with the exact rule override above.
+
+I've modified _map_pattern_rules() to exit early if an exact rule exist for
+the symbol in question.  This fixes everything cleanly.
+
+>
+> [Severity: Medium]
+> Can _find_pattern_rule_issues() silently pass an expected: enabled
+> PatternRule when zero matching symbols are enabled in .config?
+>
+> matched_symbols is set to True before skipping symbols overridden by an
+> exact SymbolRule or a higher-priority PatternRule.
+>
+
+That is by design, to let exact rules override patterns with expected
+enabled.
+
+>
+> [Severity: Low]
+> Will args.config.resolve() break piped inputs such as /dev/stdin or shell
+> process substitution like <(zcat /proc/config.gz)?
+>
+
+You're correct.
+
+I was using args.config.resolve() to show the _absolute_ .config file path
+in error messages. Thus, making the report clear from Yocto or Debian
+packaging scripts logs.
+
+I've now used args.config.absolute() instead, and it shows the absolute
+.config path without breking estoeric inputs like /dev/stdin or shell <().
+
+Thanks!
+Ahmed
