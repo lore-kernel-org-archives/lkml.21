@@ -1,69 +1,113 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=198.175.65.10
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.208.46
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797276457;
-	b=etnH434DT2Xqn9cHkbXfQeZK61I0RY99EVntDnCGb7+BNPo76D3YyMtqzoi6NNjWvOlM
-	 QbHHn4EfWoLDF8TGKD0UIYvUdlbeHqkfxuCjB039YapScLAMg9Wi0FiMrobiPY6UI2Mfv
-	 VUD2ALImW0xplBJvFhaiLzmHu5Nj7mqDHqquE2n7Wa1dccmIhREPrIpWgylJwxVu9aS+P
-	 khjI2cwtc2kxEf8zx7vIgbVfJkKPCrlq6xu5MiWxHb8IA7e9NEDk4esLPVLOJwzzqvUEO
-	 8P4nbNF/QIO4ldrs6IqUitufs/0daMZGaTTvEjYNg0CwaPNiYn31uSRRbRSRbAA+VAA==
+	t=1797276585;
+	b=OMzhXyZsDnMSJAqA5zURjSEeI4NNp61gQ86NQQ1JS3EFj7hUfX93NckEQEY7HjivgPHg
+	 85JEarraynJ7Hikx93o2BcrzH/FJE05VU1B2C6Pl8X3TFWQ439IWaiS6AxuH0w9BZq1J4
+	 kRTFfLHKV/7CiVBPfvzRzJMAdQvd0BHdG/hRceArRWr9p/dtpO2bqW8IN50ogdiJFEFuk
+	 y38AkCf+xctZqz+6BEgvcjQzxulq1pFIRTgJZREZ1sxBhNYD4hWNmR2HMgog0OPZueqNX
+	 3t1vf5GMApnlW1r8OsZNm03zXEH5fVWiG342XOUrpMzEnZpcqTZgiaX66GfFDFml/rA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797276457;
-	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
-	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
-	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Message-ID:Date:
-	 MIME-Version:User-Agent:Subject:To:Cc:References:From:
-	 Content-Language:Autocrypt:In-Reply-To:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=KGxeMpAkv96qyjkcXhzW4uyrMenvKlalkP5DhyF/KKs=;
-	b=JL18txv4rfVWtOjipy9hvUAaev5Jpe/s0daISKsPgped9KVi77HyQNwDvxsb/CQW2WkC
-	 02yYncrCT7hYtZB3HajXj8RbomgcMPcvhdBNWAhoxrYxr9JqXxqfaLHxWPITuh69do2qt
-	 XTh9DDq6eTqh8t6Pv6oxWAJ4g4tvkpeSQxrvzsJ+p7QQoO33TohI6GQujGBz3DAZt1OPV
-	 9FaOj+fImMB99GduziM7gk9cUCBT10aSvK2RT5LVac2t7+HMEREs3ImLF8m6nYkD13ULM
-	 Ymv01+RzJj+66JG8PDdJLbr38JuyNfYtmRhTLCSIVh3Or9XRVfM0KXIeIs8b8rV3anQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797276585;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
+	 MIME-Version:Content-Type:Content-Transfer-Encoding;
+	bh=Ig4k2EIQQSmj8oav6IgmTr9Rf+z4jSXzZhHjhb5Dhbs=;
+	b=GfYPFRe4ZycHROR7pVUgFPsml/zRUrKr5nkcXqYkhCJsL64Q7EO+GCRT0gAg9nRvCmVR
+	 7ChqVrxvNftLEwCoVnKCTepWq0OTIuVI6R0SfpkjdclvNLhgKkLW/y0e9g7EhqxPasnSZ
+	 tE7r/0z2ILDZfNfp3QZUOouYhc9YlAFQWE1foyIqAsfvrWZMoyIst1KczgscbIMb3djMj
+	 PJ5OTFAycmBc4XpuXpVx+9/xDVCUJAHFNuml6fDWtvWH+TCqcAnC9kTvw/FoXtktVwD5q
+	 g/G8fLxm0CXsMEqY2P/3ir47z3/tlJn9d1LvEeZzySh1zQnW3m5lpNFuNqJmBeR7raA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=intel.com;
-	spf=pass smtp.mailfrom=intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=KlzMEtVc;
-	arc=none smtp.remote-ip=198.175.65.10
-Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.10])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=FCheyKSA;
+	arc=none smtp.remote-ip=209.85.208.46
+Received: from mail-ed1-f46.google.com (mail-ed1-f46.google.com [209.85.208.46])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 606D8606A31D;
-	Mon, 14 Dec 2026 19:27:37 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 606D8606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3317A606A322
+	for <linux-kernel@vger.kernel.org>; Mon, 14 Dec 2026 19:29:45 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3317A606A322
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=KlzMEtVc
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=FCheyKSA
+Received: by mail-ed1-f46.google.com with SMTP id 4fb4d7f45d1cf-6c36a47e20fso938065a12.0
+        for <linux-kernel@vger.kernel.org>; Mon, 14 Dec 2026 11:29:44 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1797276457; x=1828812457;
-  h=message-id:date:mime-version:subject:to:cc:references:
-   from:in-reply-to:content-transfer-encoding;
-  bh=KGxeMpAkv96qyjkcXhzW4uyrMenvKlalkP5DhyF/KKs=;
-  b=KlzMEtVcKkTw12wndZfJ/yTWZjb6WoOV38xZB4frULX5OApcnzjj2r/v
-   2ZuNMzEW/Tttkf18P57kbRMM0d5X9htXIhPKQP4PJqoakWCNEfbusG9GW
-   mueJTfsCNns33tc/y6/+JpVwy6YYLY6LhUJJ34ScJaBff1N784jvT244y
-   KtDsTZWLGsCE5CRffkxN+cDug549xL0vLrtKGRPMmH/H9NZKTFdDNpTLa
-   MnpS361T+r+CnlI0KclzPhiMU14FH1uPXSmTZu+h00ebszCrnqbYwAVKd
-   6v8E3cDhg98F5bLS8srosqkZoIvo5eadBbPC0h8F3vbE65s11PMUGzNfK
-   g==;
-X-CSE-ConnectionGUID: SxFDPmLNSAiXvHkSnuH93g==
-X-CSE-MsgGUID: 0zgx0ejpQWe4apCOdI7Niw==
-X-IronPort-AV: E=McAfee;i="6800,10657,11996"; a="6263802"
-X-IronPort-AV: E=Sophos;i="6.29,101,1794902400"; 
-   d="scan'208";a="6263802"
-Received: from orviesa003.jf.intel.com ([10.64.159.143])
-  by orvoesa102.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 14 Dec 2026 11:27:37 -0800
-X-CSE-ConnectionGUID: T4RUhVt8QQWuP9FiB6/M4w==
-X-CSE-MsgGUID: B+UULDFbRBybsD/M+syd5w==
-X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="6.29,101,1794902400"; 
-   d="scan'208";a="16654642"
-Received: from sghuge-mobl2.amr.corp.intel.com (HELO [10.125.109.235]) ([10.125.109.235])
-  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 14 Dec 2026 11:27:36 -0800
-Message-ID: <c9a49398-d00e-4dd9-8b55-03eb6610d65b@intel.com>
-Date: Mon, 14 Dec 2026 11:27:34 -0800
+        d=gmail.com; s=20260707; t=1797276583; x=1797881383; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:mime-version:references
+         :in-reply-to:message-id:date:subject:cc:to:from:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=Ig4k2EIQQSmj8oav6IgmTr9Rf+z4jSXzZhHjhb5Dhbs=;
+        b=FCheyKSAiI1CtJ2kc2QQ9k6jlSJmKll33S21jvS9+LCtZlKvybnlt9tyXUVgSFdyrn
+         IujYAffbX+Mj2l3KW2li2ZiVSjnZlLIxDUibT1XCHkeApl4ljFXwO+PsjeEHhJzWy7sq
+         uc/c0bqS2zIEfgrfXQXhkPpzkYTrg40581C1ZyqgmLIxD9c70/CR7wXpXHTg/Uefh4Dp
+         BXtfNAkup/sUyCC6GA4VncSQ4Eu1EzbbytpCfjbw57y77JnDmWxrCQb6bwQ+3fDBdYbi
+         nXSYQ7fSU/4bFrNFgm5P2J/25/y/lCjTFHT7yJlNwk+xI0CwI3mARUJxTs2/718MK5LT
+         mVdw==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797276583; x=1797881383;
+        h=content-transfer-encoding:content-type:mime-version:references
+         :in-reply-to:message-id:date:subject:cc:to:from:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=Ig4k2EIQQSmj8oav6IgmTr9Rf+z4jSXzZhHjhb5Dhbs=;
+        b=J9XLOLOv5bOoibE+wc5b4nyoCu/9YlyaJBcdwM/81vSvxkVVBefF8GzSjtQwqp3u0A
+         clWad4EbYPrRxTs2TIW5iF9ZEboXlhlPRJ2b+OzrRa+75b3zjxLtRd/5y8GO2uuhsGsj
+         V4Lzwgg11rvzvHBAp+d17jK3zechETqFD4uJh/1+RWBF31KGoT+eUAOpz3UF3uEiz2UQ
+         zJYun2E2Gx7jJTrxXzlSFldpNwsjVzIgrvrFWpyuvCpMyOO1ZN4h/HgvfhMATX9NVF6R
+         BE1QlTqjwPwR2yQ+uS7gvG/K0CeGGlUJ0G1s3STSXa3pkVWH94WsdaZxUM7IRtIV5ctL
+         ybYg==
+X-Forwarded-Encrypted: i=1; AL+hErHtz9Q0UgCyyhx/HYO8cLMU51mO9WmCHXWjzmf5OE9IqhaK8bGoY0dn2O4+W4ioTb0mXUNGHpr4vW372u8=@vger.kernel.org
+X-Gm-Message-State: AB4q+uFjgZw/4PHR4Ran4rE1chnivfZTkzm6hKMRABYZHEiERDW14n44
+	qcBffmoH+1NMXGzUNz6FcNGOooNGo1UaCk0aSV04ZG0+cnPC+AGhQ5Wi
+X-Gm-Gg: AZFdTZcqTO/rbV9EaGj6RW8576hRRgYQjGKQ1/7EQoDEYSsznkVjXAtnYn8qz/HOS9W
+	PMfzi1s4L26OsD9mRHEkUhrrV/9SYViNZqDnxnum8Kv/ZCcAOAEToC9Lwd/D8z40IcFh/MOFCZ0
+	i2YvFkgsoIPRl4VmlhF6Jwhrz46KYeuArLpnjfdVzcMDdVV2ezjL83xBUla0onVlM3JjptMeAiO
+	HKoUGrBCKZW1hEGPDd4Ud98IHiRkQk0kAPpWu53wuezzWOSdYUhIU05bLflfISr0H/h37ev+jjJ
+	Tb02zC0gYW7CYU2aF0kfYmuwUMOXufdPv7jXQonf7XS2MTdTsFqd0VvQFwpCjzmYKdOeu++Ebe6
+	BsuDQG/abGgqqPu40eRZHaC9vsOM4y/qjVT7I6FN60oy3upcwGgzZYTG6n89JatIXR30sEPIwBT
+	VITz/DewKSb8p5mp+URfEUalcOrwTePkoKD/supL0QCdVq9YWZwQVS38VFqMmqQ+DTFQCp7qqH9
+	YkPh+qz5V54TVi5Jhu+QKdsjiLvz6O+QqVrzmP+zw3l20pyF0rA/AVkl17ffWLyxIUg11O/X5C8
+	fnJWTVQcwC9kBafRhcAGVy6YlQ4=
+X-Received: by 2002:aa7:cf88:0:b0:6bd:2fdd:4d32 with SMTP id 4fb4d7f45d1cf-6c7c5afdbe9mr37530a12.1.1797276583383;
+        Mon, 14 Dec 2026 11:29:43 -0800 (PST)
+Received: from localhost ([2a02:8071:50c4:c600:c50d:f66:cf58:3d8d])
+        by smtp.gmail.com with ESMTPSA id 4fb4d7f45d1cf-6c40acb9e0csm2399264a12.5.2026.12.14.11.29.42
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Mon, 14 Dec 2026 11:29:43 -0800 (PST)
+From: Wadim Mueller <wafgo01@gmail.com>
+To: Florian Fainelli <florian.fainelli@broadcom.com>
+Cc: linux-wireless@vger.kernel.org,
+	Arend van Spriel <arend.vanspriel@broadcom.com>,
+	=?UTF-8?q?Rafa=C5=82=20Mi=C5=82ecki?= <zajec5@gmail.com>,
+	Johannes Berg <johannes@sipsolutions.net>,
+	Ulf Hansson <ulfh@kernel.org>,
+	Rob Herring <robh@kernel.org>,
+	Krzysztof Kozlowski <krzk+dt@kernel.org>,
+	Conor Dooley <conor+dt@kernel.org>,
+	William Zhang <william.zhang@broadcom.com>,
+	Anand Gore <anand.gore@broadcom.com>,
+	Kursad Oney <kursad.oney@broadcom.com>,
+	bcm-kernel-feedback-list@broadcom.com,
+	brcm80211@lists.linux.dev,
+	brcm80211-dev-list.pdl@broadcom.com,
+	linux-pm@vger.kernel.org,
+	devicetree@vger.kernel.org,
+	linux-arm-kernel@lists.infradead.org,
+	linux-kernel@vger.kernel.org,
+	Grigory Morozov <negrusti@gmail.com>,
+	Jie Feng <hjf3108@gmail.com>,
+	Alessio Ferri <alessio.ferri@mythread.it>
+Subject: Re: [RFC PATCH 00/25] wifi: brcmax: Add driver for the BCM47622 802.11ax MAC
+Date: Mon, 14 Dec 2026 20:29:35 +0100
+Message-ID: <20261214192936.3524787-1-wafgo01@gmail.com>
+X-Mailer: git-send-email 2.56.1
+In-Reply-To: <42d2aa00-5e21-4079-891c-0e3b1d863a8e@broadcom.com>
+References: <20261213113411.2139181-1-wafgo01@gmail.com> <42d2aa00-5e21-4079-891c-0e3b1d863a8e@broadcom.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -73,87 +117,27 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v2] x86/tracing: Flush persistent ring buffer cache on
- panic
-To: "Masami Hiramatsu (Google)" <mhiramat@kernel.org>,
- Steven Rostedt <rostedt@goodmis.org>, Thomas Gleixner <tglx@kernel.org>,
- Ingo Molnar <mingo@redhat.com>, Borislav Petkov <bp@alien8.de>,
- Dave Hansen <dave.hansen@linux.intel.com>, x86@kernel.org
-Cc: "H. Peter Anvin" <hpa@zytor.com>,
- Vincent Donnefort <vdonnefort@google.com>,
- Mathieu Desnoyers <mathieu.desnoyers@efficios.com>,
- Catalin Marinas <catalin.marinas@arm.com>,
- Geert Uytterhoeven <geert@linux-m68k.org>,
- David Laight <david.laight.linux@gmail.com>,
- linux-trace-kernel@vger.kernel.org, linux-kernel@vger.kernel.org
-References: <20261211085052.19721-1-mhiramat@kernel.org>
-From: Dave Hansen <dave.hansen@intel.com>
-Content-Language: en-US
-Autocrypt: addr=dave.hansen@intel.com; keydata=
- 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
-In-Reply-To: <20261211085052.19721-1-mhiramat@kernel.org>
 Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 7bit
+Content-Transfer-Encoding: 8bit
 
-On 12/11/26 00:53, Masami Hiramatsu (Google) wrote:
-> Implement arch_ring_buffer_flush_range() for x86 using
-> clflush_cache_range() (chunked by SZ_2G to accommodate unsigned long
-> ranges against clflush_cache_range()'s unsigned int size parameter),
-> falling back to wbinvd() if X86_FEATURE_CLFLUSH is not available.
-> Because CLFLUSH/CLFLUSHOPT broadcast across the cache coherence domain
-> and require no IPIs, locks, or sleeping, the panicking CPU can safely
-> write back dirty lines from all halted CPUs in panic/NMI context.
+Hi Florian,
 
-First, please work on that changelog. Your LLM was too verbose.
+On Mon, 14 Dec 2026 10:23:16 -0800, Florian Fainelli wrote:
+> Whether we go with brcmax or another driver is beyond the scope at this
+> point, let's focus on getting the bcma patches, pmdomain, dt-bindings,
+> DTS patches into their respective trees. Meanwhile let's continue on the
+> side with whether a new Wi-Fi driver is required/desired.
 
-This is missing something. Do you _need_ to flush all the CPUs caches,
-or just the one this handler runs on? Your LLM waxes on about how
-CLFLUSH broadcasts, but then you also do WBINVD which does not broadcast.
+Ok, makes sense. Jie asked for the same split. I will send them as
+separate series:
 
-Also, if you *really* end up needing a >2GB clflush, fix the helper.
-Don't hack around its type.
+- pmdomain: bcm-pmb WLAN domains (3 patches, on pmdomain/next)
+- bcma: embedded WLAN bus and d11 rev 130, together with the
+  brcm,bus-axi schema (on wireless-next)
+- DTS: WLAN nodes, after the BCM47622 / RT-AX56U board series is in
 
-Convince me that a >2GB flush is sane and we'll consider change the helper.
+The cover letters will point to this RFC as the user, so it is clear
+what the bus support is for.
 
+Thanks,
+Wadim
