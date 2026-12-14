@@ -1,73 +1,93 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=91.218.175.161
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797229288;
-	b=DdYyfn1ZzT8f/RGpBAGDlNpQvQS+CxHOcXEICRFNW16l48+L4/E5x3NvgV1yHad98xpY
-	 86/SodCAS98oQ8R5RTIS47cHL61NAXoOK06/U+cWrqEZXKp6H6nCvx0P1RzqHYAR/ESuZ
-	 kbX0JPLXkR+DZ4fq5QSP4WIzHvX0gk6iAszsIZ0TKWUU17a6vb02ATUHnscpZsKIAnL96
-	 WS/Cu7VErZQXJzo9eroRobWNvJKrxUcrw4sLkgZiEIoK0uiZBuT1UnXXPHb5psjc0kLaP
-	 LhS7/s47zs6p3ldthUUIZjwLcyxSeTrPXcl2AbIHNgdlHM6cobCidSuC/8bOMwPNcwA==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797229288;
-	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
-	 X-Mizu-Trace-ID:X-Migadu-Flow:From:To:Cc:Subject:Date:Message-ID:
-	 X-Mailer:In-Reply-To:References:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=pnbwClsNSXQRBBEb5RllHJ5x7+/zODRsWrPBgsnqSUY=;
-	b=MEdczmEsT3QKpykVxWIfwDiSt+CFT0PgWLqNpqhw3TSaeyBtS+X0w6zJ7l/yYZt2Chh+
-	 ur1mogYMmQ0I5auqnugf7//iGKRsaQJueMysb7HzSWzOpepfBxb6h52vmRs/+WRj8Fx5k
-	 SsJr6hPDMUqu7Zi/oIv3unhlz75kwzTS3re5HWvJVBqTSa6F6sJNTeMtCXHYDGgUld+Yt
-	 PJRWBEy2Je1TajrLoE/jbUcgGZT2y9FlVQ+UKkJLacae6YZFWInKc3ubuzs9CZIXbzoel
-	 gTLwevxxSF3+AcYxTSHI/CkphWt6N3QME5raS7GYKBbQx4afB5s3m0vcAUmW4QnjTcA==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.dev;
-	spf=pass smtp.mailfrom=linux.dev;
-	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=tKcK0utr;
-	arc=none smtp.remote-ip=91.218.175.161
-Received: from mta0.migadu.com (out-161.mta0.migadu.com [91.218.175.161])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.69.117
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1797229303;
+	b=EEaAbM3LGfpU2b/bwo+ESIazWTKj/gSH/m/rcEYaw+kmYyi7C+o9RTqpn5/zul4ie7S7
+	 2AYDlA6K6MJGTzqpCIHtX3eXgnb1fkP21T5AHQFqhY1o756uXhJY2qfX8KNuyY8WMjhTV
+	 q3hALIp11msxYZepnWdylRZbu73kfsGkIiAJYyfHKQbjz8W18lz8hpW+8xQgh3xYJ3Jnw
+	 qX3DgsZ4YpHJOZpX8GAMrqhiz6xadzwDVxxX0KhPUFhmt1dehUvqFYyG2CWQQzu8cvkz3
+	 6zUXjR1sWi1vjGIVgAKmJjCpKQLYwlYLzzjHotX52KtA8B1ys9VMflDuDdNKHPh5dsQ==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797229303;
+	h=DMARC-Filter:DKIM-Signature:Received:Received:Message-ID:Date:
+	 User-Agent:Subject:To:Cc:References:Content-Language:From:In-Reply-To:
+	 Content-Type:Content-Transfer-Encoding:X-ClientProxiedBy:MIME-Version:
+	 X-MS-TrafficTypeDiagnostic:X-MS-PublicTrafficType:client-request-id:
+	 request-id:X-MS-Office365-Filtering-Correlation-Id:
+	 X-MS-Exchange-SenderADCheck:X-MS-Exchange-AntiSpam-Relay:
+	 X-Microsoft-Antispam:X-Microsoft-Antispam-Message-Info:
+	 X-Forefront-Antispam-Report:
+	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
+	 X-MS-Exchange-AntiSpam-MessageData-0:X-OriginatorOrg:
+	 X-MS-Exchange-CrossTenant-Network-Message-Id:
+	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
+	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
+	 X-MS-Exchange-CrossTenant-FromEntityHeader:
+	 X-MS-Exchange-CrossTenant-Id:X-MS-Exchange-CrossTenant-MailboxType:
+	 X-MS-Exchange-CrossTenant-UserPrincipalName:
+	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
+	bh=xREJuKOGVMoZqQfzvM9b+pXaZ+g/waC1rVEb/RdaKXw=;
+	b=qaPxY7TB2hQUaAavYxXQiB1BMLKYRV+JxFVYpZ/vIojTnrVJ5qmD6oC4NdU15YEwgWoa
+	 +CUxteKORWSn6fcJdB/Q0rzBzvU1kAGFOd6cDeaOB+LkvOU/eZK7AX77zPDC0lsPCeijS
+	 e3Zk7Gt6fxjP45ABjSvZjBy0hmTPFv2943BEwoxms7SbxwZAiHGHjVrnAgoZg2fYHFF25
+	 2qIz3/6ZaBOIz7UEUzWcHVSczuzdM/WSD7gzYfPSw5ru0wuCayj9hKdlAVZL8VD3cYsbU
+	 waChZ9CPNoX5oeNPjw9SwCE4O/yn3BRA0od1NACs+tFwXxt8pStexfIQTCEK4u+1vTw==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=vaisala.com;
+	spf=pass smtp.mailfrom=vaisala.com;
+	dkim=pass header.d=vaisala.com header.i=@vaisala.com header.a=rsa-sha256 header.s=selector1 header.b=Q68pElV4;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.69.117
+Received: from AM0PR83CU005.outbound.protection.outlook.com (mail-westeuropeazon11020117.outbound.protection.outlook.com [52.101.69.117])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 58882606A329
-	for <linux-kernel@vger.kernel.org>; Mon, 14 Dec 2026 06:21:26 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 58882606A329
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9F682606A31D;
+	Mon, 14 Dec 2026 06:21:39 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9F682606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=vaisala.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=vaisala.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=tKcK0utr
-X-Envelope-To: linux-kernel@vger.kernel.org
-DKIM-Signature: a=rsa-sha256; bh=KvjNX55WnOCeGivnwWWCqQXlpy+k5QF8AX8binvlkxQ=;
- c=simple/simple; d=linux.dev;
- h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
- t=1797229285; v=1; x=1797834085;
- b=tKcK0utrfVx4EUJffOs3q8j2FUXVtRBuENn85iZFd3oUBMnfRkgdGWRtGmPm7XUXhGckBvOu
- 3TBDtErVTe12N01ZKE2z8aqAieqrEPLM5P3IWk31eCDYsPPcMFSz722m8wn84y2MxVEao3oR3L1
- jgpsGTlOOwySnTQ0BC7+i4kI=
-X-Envelope-To: linux-kernel@vger.kernel.org
-Received: by smtp.migadu.com with ESMTPS id 23b054a8e634eeea;
-	Mon, 14 Dec 2026 06:21:25 +0000
-X-Mizu-Trace-ID: 23b054a8e634eeea
-X-Migadu-Flow: FLOW_OUT
-From: Xuanqiang Luo <xuanqiang.luo@linux.dev>
-To: netdev@vger.kernel.org,
-	Jiayuan Chen <jiayuan.chen@linux.dev>
-Cc: Eric Dumazet <edumazet@kernel.org>,
-	Neal Cardwell <ncardwell@google.com>,
-	Kuniyuki Iwashima <kuniyu@google.com>,
-	"David S . Miller" <davem@davemloft.net>,
-	Jakub Kicinski <kuba@kernel.org>,
-	Paolo Abeni <pabeni@redhat.com>,
-	Willem de Bruijn <willemb@google.com>,
-	Simon Horman <horms@kernel.org>,
-	Shuah Khan <shuah@kernel.org>,
-	linux-kselftest@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
-	Xuanqiang Luo <luoxuanqiang@kylinos.cn>
-Subject: [PATCH net v2 2/2] selftests: net: packetdrill: add test for post-FIN segments
-Date: Mon, 14 Dec 2026 15:20:28 +0900
-Message-ID: <20261214062028.1840087-2-xuanqiang.luo@linux.dev>
-X-Mailer: git-send-email 2.43.0
-In-Reply-To: <20261214062028.1840087-1-xuanqiang.luo@linux.dev>
-References: <20261214062028.1840087-1-xuanqiang.luo@linux.dev>
+	dkim=pass (2048-bit key, unprotected) header.d=vaisala.com header.i=@vaisala.com header.a=rsa-sha256 header.s=selector1 header.b=Q68pElV4
+ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
+ b=JN3CBCy8YncZXrMMtJjdcweIlWZmQsM/SFS2OyrSz023YNGV5BKkKy6un+NBtcOb5krY53cFkWoIK+auuFWfXl/kcRuhYQwjZoV4IQKzAuwagZdo6rPomgvSrW53aRBY5bsFuU+PaNLIpLqOM689XOtGSqkbGJhrJHkW4fW0XHXqUhTVBoXW29DV+n4bFSO+NiEHOA/X9Sx7mFVzHlfrr8SSGOQgus3iwUGDNtnZ3b2xlYVqksqcUwlTZ8WEPtqwHilBNN9NkQlTZBTF4GjEgzuK+ANXRlCDKFOWrPJj/IlvRwm6hfilucCBiTzX8vQP02/vAG8OLH5VIEnlFn1xbQ==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
+ s=arcselector10001;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
+ bh=xREJuKOGVMoZqQfzvM9b+pXaZ+g/waC1rVEb/RdaKXw=;
+ b=xr8FbF1r7uXTkIoATWcLn+3T69qUN0nU+QqLz/YIN005bTPwJUbwnNGhhpyT253RKnEbkEgBZwMBntlnZplGJNhOpwFj+c5Rf1I+vub4fR0bpJG9z2g/Qxb8WHO7dKCZFyH9khLn5zOWIqsXkzHT0HZXJcUp1cVvGWaRDHot16ZrHupbYNnL1Pv/qBLDv/nvCWXPqNirGqnQaoOQn0ckaJf+ifGV/YRbtL8/55f79CcjVdUkWqmfKFnpUnxgkc0LvvYloyrWUdL6+ImZkNHN2Q06WtQbaVFLn943Acyv0P4ucAItnA/b2A2vrZPeADL5sdO8AVCRRfrwe3PIHr6hsA==
+ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
+ smtp.mailfrom=vaisala.com; dmarc=pass action=none header.from=vaisala.com;
+ dkim=pass header.d=vaisala.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=vaisala.com;
+ s=selector1;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
+ bh=xREJuKOGVMoZqQfzvM9b+pXaZ+g/waC1rVEb/RdaKXw=;
+ b=Q68pElV4GQoMIJQ3NVn9u4lL2mux+DbYsfdie9BFZJH4y/W6VdmROZyFo54ZRLahXk6m+me1vXO40ZliUCfDkkm5jn40RNvCbIEya75ntZ6/0d5JTj/i7XidTZBt4H+8M9H1M2eXFYnTSG+SmQ9Yjc+KYGOr73dgoWf66YnNsRZO8eyC75TeK4C8EORvQkTFdyWLDsMfVA0VBQdGIa1+PCn8OfaIgoyW0n1xXg7JWv/tA9bv4Eqmov5+Rk5Sjy65b5fn13Z0Yj8GaXqrRG9lrl5Ls5fNqfCBptcK6VIo+eGy5jbR4u3f6YXeFSIJFOFBcpLIQ8Z9ovhGLMcrmwRpOg==
+Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
+ header.d=none;dmarc=none action=none header.from=vaisala.com;
+Received: from AMBPR06MB107719.eurprd06.prod.outlook.com
+ (2603:10a6:20b:819::9) by OSKPR06MB10051.eurprd06.prod.outlook.com with HTTP
+ via P2P; Mon, 14 Dec 2026 06:21:34 +0000
+Received: from AMBPR06MB107719.eurprd06.prod.outlook.com
+ ([fe80::6a5e:f07c:3763:6583]) by AMBPR06MB107719.eurprd06.prod.outlook.com
+ ([fe80::6a5e:f07c:3763:6583%6]) with mapi id 15.21.0709.005; Mon, 14 Dec 2026
+ 06:21:34 +0000
+Message-ID: <41ad5a64-c981-48e2-a54c-17d096bd865f@vaisala.com>
+Date: Mon, 14 Dec 2026 08:21:32 +0200
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH v3 0/2] serial: core: two fixes for the port removal path
+To: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
+ Jiri Slaby <jirislaby@kernel.org>
+Cc: Johan Hovold <johan@kernel.org>, stable@vger.kernel.org,
+ linux-kernel@vger.kernel.org, linux-serial@vger.kernel.org
+References: <20261116-serial-core-remove-deadlock-v3-0-899237225221@vaisala.com>
+Content-Language: en-US
+From: Tapio Reijonen <tapio.reijonen@vaisala.com>
+In-Reply-To: <20261116-serial-core-remove-deadlock-v3-0-899237225221@vaisala.com>
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 7bit
+X-ClientProxiedBy: GVZP280CA0035.SWEP280.PROD.OUTLOOK.COM
+ (2603:10a6:150:26f::12) To AMBPR06MB107719.eurprd06.prod.outlook.com
+ (2603:10a6:20b:819::9)
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -77,206 +97,90 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+X-MS-TrafficTypeDiagnostic: AMBPR06MB107719:EE_|OSKPR06MB10051:EE_
+X-MS-PublicTrafficType: Email
+client-request-id: cdaf2ac2-1851-4aa1-bb3f-2063c608acb9
+request-id: 5bf8c657-9482-4d39-488a-08df59aa803a
+X-MS-Office365-Filtering-Correlation-Id: 5bf8c657-9482-4d39-488a-08df59aa803a
+X-MS-Exchange-SenderADCheck: 1
+X-MS-Exchange-AntiSpam-Relay: 0
+X-Microsoft-Antispam:
+	BCL:0;ARA:13230040|376014|1800799024|366016|23010399003|18002099003|22082099003|10067099003|56012099006|261028144727099003|261022105027099003|261026140227099003|11063799006;
+X-Microsoft-Antispam-Message-Info:
+	u9wuT/HSfRe+43ZZDX0fBouoXt8ZtkvOlXqKXwxFvsHwHltNYQd40q8q6ai6IhIW1IX4bM/iUqrVH1J2lp5fNQe0Owyj/oS/xHYSIt7f9EfvMc25xw/O8dh60i1HtQ74RZIilLKMlEmxiDt1s4iV9C3FiFmcZRlDC/NsRADbJ9MiiNqmRo6bhG2oRQnpZ9uP5rNNX2ZHSf3c6gKio1xB370Xj1G6NsfcBP1US1D3RuTIjNFPm32p15DtEVKl3Emc1wy+8ubbjrujA7Ets0OeISFmhWbE47dHm+PskBgFBHX3J6Bro2SnxO0hw/rBhdaJMrQD1Co09ZaZHfi4pnmDnDbKlYbldV6Wzxlry0SABJ6Uo/wYYNJwKMqVOXoGJgkr4gbH03oTiAl8yT7BbTzy7f2Y3wcCf/PB7ezCIrX5VuuP/ZoWHqC6cOA16J+mY9rGuioE+QFEkKbOl/jtTY50c9zftjtbU9D5BHJnJb+uj94eqYB/o5/fgbgnysy07MLwNxQVRUSIfhLahdQH2hV0/eiQ4QTVEnkSN8Ji/Av826V2rCv/exHGBnNY5lYcdSm6A81Jp/O+jV2qexHmkWnbF+Swxb0UbUVrqxHppB3Vw0wGFHwqjrr4MzN6HjhI7UVvOMRMwaTU8jV8LHtvQRRAiHX5zwX13mucO0WKx9I224Q=
+X-Forefront-Antispam-Report:
+	CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:;PTR:;CAT:NONE;SFS:(13230040)(376014)(1800799024)(366016)(23010399003)(18002099003)(22082099003)(10067099003)(56012099006)(261028144727099003)(261022105027099003)(261026140227099003)(11063799006);DIR:OUT;SFP:1102;
+X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
+X-MS-Exchange-AntiSpam-MessageData-0:
+	=?utf-8?B?eWdRM2FXSkZFZW84Z3ZoYmt0d2I0YUhSNFd1dmRERHltNi81WVU1ZWFtZGgw?=
+ =?utf-8?B?dFBZaVlyNUZOQnFVeWdrbjhQVm1UUjRSRndhR1lETXBvU0JmUnA3MGxLL094?=
+ =?utf-8?B?L3drQzJtZkNVNE92UXBCN2IzbE9vMm5SMTJiTnI5K1JkejFabEZaZGcvVWw5?=
+ =?utf-8?B?emFTQnAyTHp1aHE4OENHMU1KdC80c3JwbXkwV0Z1bExqWkZIcm1LLzRyWkU5?=
+ =?utf-8?B?aTRyc3ZLeXZkZEF5K3g4Z0JYY21acXFrZnQ4SkRvdXdnTWxiRUpNM2FEeEZp?=
+ =?utf-8?B?M1dzR1VETTNrK0xLSU1zTVkvaHVpK1NncHRuMUd5WjlFTS94SzMwOTBLYU40?=
+ =?utf-8?B?VVNmcGtuY2Z5cWZsQVcvdFg5STQ5SkREbWhQeVFzRkFqV3ZFM0FrVkJvdG1P?=
+ =?utf-8?B?dVZXQ3pDN3dvTHJEL01OdWtScXlnek9LazJ1em43Qm1PNG9hVW5STEQzaUlQ?=
+ =?utf-8?B?TVBDb0RuSFpkT05jUkNkWmxZVjFSc0p0SVlkb3B4bXdYcmk2ZjFBTmNzQitt?=
+ =?utf-8?B?ZlpwZEQrVEpTZUE5WllRbU1mV0d5SjVZMXNTcm1hV2UxRkFjcWhOUU9wNGtv?=
+ =?utf-8?B?OGJ3Z0k0c0huUExFNUJnOVFlMWZ3SjVjYXl3bGNEWitvb04xL2NNYkhsd0Ju?=
+ =?utf-8?B?SFlKNnBCVWkvYVdaQnB0M1lNUHYzOUJhekxldkZDaVpOQXczOU1UVnluNmsw?=
+ =?utf-8?B?V1VwY2tQcGc0YS96cDdSelEzTEZ5WDhocHhOc2FydVlqdWJQUDhZbGdxeG5W?=
+ =?utf-8?B?UGc1Q0xEallkVEhtNGFTMzJiZWRtQVY3TFBiTE1BLytleXNwWVh2Mlk3WExK?=
+ =?utf-8?B?NUx4c3hxdVhqcmRsUEdhV3I4YVczTzhhZmJQb3lkekhOSXhxUjdTTk1TbU1B?=
+ =?utf-8?B?eHNoOWV5UEJEcHVxSXcvWExXWFhMTWJjRG9ZajdGWjRjL2hUMHdjYlRzQkJN?=
+ =?utf-8?B?WXRVQWFxOUdTUlpQbVljWXlIenoreDNsdmxyZGFUbWZjUjdoa05nczZva05x?=
+ =?utf-8?B?WFlmNEtheDRtcHBCV0gwRVFzNTBVU3IrRU5DdmJia09QeUI3aGVuU1crL1lG?=
+ =?utf-8?B?NnFCTndPYUl3VG01V3plT3U3TGtGdG05WmE4b3JFSFVuV2xiL2NwUGZ1cXhB?=
+ =?utf-8?B?M2U0WTVWY09JdThjUzRaTytTbTF3M3dNbHBhTFkvb3FCT3BDcnpnYzBCNjNx?=
+ =?utf-8?B?azZydmR4bVhMOWh2aEhUaWNzL0NaV1RDM3JkZkp4SUpQczlaVnpUL1gxNHhl?=
+ =?utf-8?B?b2Npc0dQRWk2QVlHWEJsbThyS0RvMWs3TlFSd2VsT1o0M0g1WVpOR3loREFP?=
+ =?utf-8?B?TnJrZUdCN1dVN2IxTTl1ZjkzNUZGVjY4cytNbWZHS2s4SmRQeEtCb3ZhNjAv?=
+ =?utf-8?B?YzlpOTZwWU55R1BRR2dBR2RWQnFEM1JteXpoM3ZCczNmbHJieDdjNCtFY2c4?=
+ =?utf-8?B?OEpZZmFiQVczcDlQRjBhR2Ywek11NTkwTTFZcHBENVR6UzRrclg1MzJ4S3c1?=
+ =?utf-8?B?NkcvWUR1R1p4YmJZazcvbEFrU0RqOWUydDJLaUUzU0ZlOEhSeTdLWmlVeWVS?=
+ =?utf-8?B?c1V1b051Mk85RTAraFJHcUo1R2hqRXZwNHN5MWhCVkpteitWaHB5LzdLZ3pL?=
+ =?utf-8?B?c1p0QnZFRFp1K1RlZWFXaW5RY0diYldxSUhIY1lRNnpMSWJQVlBOZDNKeW5B?=
+ =?utf-8?B?N2hLeTBEcVFZcDZDQmFRYVV2Q0RJaHpZNVp0bHFvTkl6d0xOWnkzUFNQOXhj?=
+ =?utf-8?B?TE9zVTVXZkw2cWEzQnd6K0hVbkFQSm16ZTBZOTBjL3ROY1BmTVVTd3Q5QndX?=
+ =?utf-8?B?aGI0MUpSYzBqc2RNS2JxQWhmTk05NXVZU1hOaDc5YzJJWDFOMzNLRFBoampx?=
+ =?utf-8?B?UGNYTkRiNGU0ZEt6cDlKRDV1ODRtVXpNMVUvTlU5alVQcXJQS3A5Qi9tTUNi?=
+ =?utf-8?B?Nkx4YjZCUGtzVjNnSUxBc2tNS3BFYXZrUVdhNWdtWlVpc05qK2NNSURZRmh3?=
+ =?utf-8?B?aURpM1haQzgyQlhCWk5pWkd5VUZYbk5wUUZ4NWRrYjRORU04YUZxc1JLRmxM?=
+ =?utf-8?B?MXNqWU80UWZpd3BwU2VEbnB5dlllTnd0WmJqSm9xbFJzTEh2NXlDQXYwUVFs?=
+ =?utf-8?B?Q0htenJSM3kveDZ4NVgwQk5uM01Jc2I0b1o4cUE3bW4rc0toN2VJTWVRN2Ru?=
+ =?utf-8?B?VzFJUXZIMDVYQnJQdGxJWkRjWVVQenViTVBDYkNDSU9hbHdWNURKODdNMCsw?=
+ =?utf-8?B?REdGbC9vVFNWKzNYR3RZNGxMNlY4VHBaQ1NKTldFTEtUSnoxRElzeFpuMzdz?=
+ =?utf-8?B?elhUZ2w5cTczYXZrVU4vRXk0elJzRVdDaUVPekNkQnJmQ1NUbUNMQUpaMU12?=
+ =?utf-8?Q?LgWUQemO4kEIVWNo=3D?=
+X-OriginatorOrg: vaisala.com
+X-MS-Exchange-CrossTenant-Network-Message-Id: 5bf8c657-9482-4d39-488a-08df59aa803a
+X-MS-Exchange-CrossTenant-AuthSource: AMBPR06MB107719.eurprd06.prod.outlook.com
+X-MS-Exchange-CrossTenant-AuthAs: Internal
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 14 Dec 2026 06:21:34.1741
+ (UTC)
+X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
+X-MS-Exchange-CrossTenant-Id: 6d7393e0-41f5-4c2e-9b12-4c2be5da5c57
+X-MS-Exchange-CrossTenant-MailboxType: HOSTED
+X-MS-Exchange-CrossTenant-UserPrincipalName: 4Q08cvOGlGCNUDXJhxPgIzvqAt9ctlPrNyZuC6bSGgTaZmUxembcLtPYjF9mCapxMTJpfBi7QScz/+ScJZbe/Kx5OM6d8n4dArlbQflz4X8=
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: OSKPR06MB10051
 
-From: Xuanqiang Luo <luoxuanqiang@kylinos.cn>
+Hi Greg, Jiri,
 
-Add a packetdrill regression test covering post-FIN segment handling in
-TCP_CLOSE_WAIT, TCP_LAST_ACK, and TCP_CLOSING:
+A gentle ping on this series of two serial core fixes:
 
-- Overlapping segments with after(end_seq, tp->rcv_nxt), with or without
-  FIN, are ignored without advancing tp->rcv_nxt or SIOCINQ and without
-  sending an RST.
-- Pure retransmitted FINs (seq < tp->rcv_nxt && end_seq == tp->rcv_nxt)
-  still trigger D-SACK and an immediate ACK.
-- TCP_FIN_WAIT2 with RCV_SHUTDOWN set still accepts an overlapping
-  retransmission carrying the peer's initial FIN.
+  1/2 fixes a deadlock between port removal and a tcdrain() in
+      flight: the removal waits for the port's references with the
+      port mutex held, and the drain needs that mutex. It is there
+      since 8ca59f7baee7 ("serial: fix ioctl hangup race"), which is
+      in v7.3 and tagged for stable.
+  2/2 fixes a read of the port after its last reference was dropped.
 
-The test fails without the fix (the post-FIN segments advance tp->rcv_nxt
-and SIOCINQ) and passes with it via ksft_runner.sh across IPv4, IPv6,
-and IPv4-mapped IPv6.
+Both patches have Johan Hovold's Reviewed-by, and 1/2 his Tested-by;
+there has been no other reply since v3 was posted on 2026-11-16.
 
-Signed-off-by: Xuanqiang Luo <luoxuanqiang@kylinos.cn>
----
-Changes:
-v2:
-  - Send a second overlapping post-FIN segment in TCP_LAST_ACK so an
-    unfixed kernel advances SIOCINQ past the SOCK_DONE adjustment.
-    (Sashiko)
-  - Clarify the TCP_CLOSE_WAIT comment describing the second segment.
-    (Sashiko)
+The series still applies to tty-next as of today (9fad79584d4d).
 
-v1: https://lore.kernel.org/all/20261208085242.826100-2-xuanqiang.luo@linux.dev/
+Is anything else needed from my side?
 
- .../net/packetdrill/tcp_rcv_post_fin.pkt      | 159 ++++++++++++++++++
- 1 file changed, 159 insertions(+)
- create mode 100644 tools/testing/selftests/net/packetdrill/tcp_rcv_post_fin.pkt
-
-diff --git a/tools/testing/selftests/net/packetdrill/tcp_rcv_post_fin.pkt b/tools/testing/selftests/net/packetdrill/tcp_rcv_post_fin.pkt
-new file mode 100644
-index 000000000000..1ab9cb426cef
---- /dev/null
-+++ b/tools/testing/selftests/net/packetdrill/tcp_rcv_post_fin.pkt
-@@ -0,0 +1,159 @@
-+// SPDX-License-Identifier: GPL-2.0
-+//
-+// Verify that TCP_CLOSE_WAIT, TCP_CLOSING, and TCP_LAST_ACK ignore
-+// overlapping segments extending past tp->rcv_nxt (RFC 9293 section 3.10.7.4),
-+// while pure retransmissions up to tp->rcv_nxt still trigger D-SACK and an
-+// immediate ACK, and TCP_FIN_WAIT2 with RCV_SHUTDOWN still accepts an
-+// overlapping retransmission carrying the peer's initial FIN.
-+
-+`./defaults.sh`
-+
-+// ------------------------------------------------------------------
-+// Test 1: TCP_CLOSE_WAIT and TCP_LAST_ACK
-+// ------------------------------------------------------------------
-+   0 socket(..., SOCK_STREAM, IPPROTO_TCP) = 3
-+  +0 setsockopt(3, SOL_SOCKET, SO_REUSEADDR, [1], 4) = 0
-+  +0 bind(3, ..., ...) = 0
-+  +0 listen(3, 1) = 0
-+
-+  +0 < S 0:0(0) win 32792 <mss 1000,sackOK,nop,nop>
-+  +0 > S. 0:0(0) ack 1 <...>
-++.01 < . 1:1(0) ack 1 win 32792
-+  +0 accept(3, ..., ...) = 4
-+
-+// Peer sends 5 bytes + FIN; server enters TCP_CLOSE_WAIT with rcv_nxt = 7.
-+  +0 < F. 1:6(5) ack 1 win 32792
-+   * > . 1:1(0) ack 7
-+  +0 %{ assert tcpi_state == TCP_CLOSE_WAIT, tcpi_state }%
-+  +0 ioctl(4, SIOCINQ, [5]) = 0
-+
-+// Overlapping 1-byte payload + FIN (seq = rcv_nxt - 1, end_seq = rcv_nxt + 1)
-+// must be ignored: rcv_nxt and SIOCINQ must not advance. Follow up with a
-+// second segment at seq == 7 to exercise repeated post-FIN injection on an
-+// unfixed kernel (where the first segment advances rcv_nxt to 8) and the
-+// seq >= rcv_nxt check on a fixed kernel.
-++.01 < F. 6:7(1) ack 1 win 32792
-++.01 < F. 7:8(1) ack 1 win 32792
-+  +0 %{ assert tcpi_state == TCP_CLOSE_WAIT, tcpi_state }%
-+  +0 ioctl(4, SIOCINQ, [5]) = 0
-+
-+// Overlapping multi-byte payload + FIN ending at rcv_nxt + 1 must be ignored.
-++.01 < F. 2:7(5) ack 1 win 32792
-+  +0 %{ assert tcpi_state == TCP_CLOSE_WAIT, tcpi_state }%
-+  +0 ioctl(4, SIOCINQ, [5]) = 0
-+
-+// Overlapping post-FIN payload without FIN must also be ignored (no RST).
-++.01 < P. 6:8(2) ack 1 win 32792
-+  +0 %{ assert tcpi_state == TCP_CLOSE_WAIT, tcpi_state }%
-+  +0 ioctl(4, SIOCINQ, [5]) = 0
-+
-+// Pure retransmitted FIN (seq < rcv_nxt, end_seq == rcv_nxt) must still
-+// trigger D-SACK and an immediate ACK.
-++.01 < F. 6:6(0) ack 1 win 32792
-+  +0 > . 1:1(0) ack 7 <nop,nop,sack 6:7>
-+  +0 ioctl(4, SIOCINQ, [5]) = 0
-+
-+// Drain the 5 bytes and verify clean EOF with SIOCINQ == 0.
-+  +0 read(4, ..., 100) = 5
-+  +0 ioctl(4, SIOCINQ, [0]) = 0
-+  +0 read(4, ..., 100) = 0
-+  +0 ioctl(4, SIOCINQ, [0]) = 0
-+
-+// Transition to TCP_LAST_ACK and repeat post-FIN checks. After EOF
-+// (copied_seq == rcv_nxt == 7) with SOCK_DONE set, tcp_inq() subtracts 1
-+// when answ > 0, so a single 1-byte advance is masked; send two segments so
-+// an unfixed kernel advances rcv_nxt to 9 and SIOCINQ becomes non-zero.
-+  +0 shutdown(4, SHUT_WR) = 0
-+  +0 > F. 1:1(0) ack 7
-+  +0 %{ assert tcpi_state == TCP_LAST_ACK, tcpi_state }%
-+
-++.01 < F. 6:7(1) ack 1 win 32792
-++.01 < F. 7:8(1) ack 1 win 32792
-+  +0 %{ assert tcpi_state == TCP_LAST_ACK, tcpi_state }%
-+  +0 ioctl(4, SIOCINQ, [0]) = 0
-+
-++.01 < P. 6:8(2) ack 1 win 32792
-+  +0 %{ assert tcpi_state == TCP_LAST_ACK, tcpi_state }%
-+
-+// Pure retransmitted FIN in TCP_LAST_ACK still gets D-SACK and ACK.
-++.01 < F. 6:6(0) ack 1 win 32792
-+  +0 > . 2:2(0) ack 7 <nop,nop,sack 6:7>
-+
-+// Final ACK completes TCP_LAST_ACK -> TCP_CLOSE.
-++.01 < . 7:7(0) ack 2 win 32792
-+  +0 %{ assert tcpi_state == TCP_CLOSE, tcpi_state }%
-+  +0 close(4) = 0
-+  +0 close(3) = 0
-+
-+// ------------------------------------------------------------------
-+// Test 2: TCP_CLOSING (simultaneous close)
-+// ------------------------------------------------------------------
-+  +0 socket(..., SOCK_STREAM, IPPROTO_TCP) = 3
-+  +0 setsockopt(3, SOL_SOCKET, SO_REUSEADDR, [1], 4) = 0
-+  +0 bind(3, ..., ...) = 0
-+  +0 listen(3, 1) = 0
-+
-+  +0 < S 0:0(0) win 32792 <mss 1000,sackOK,nop,nop>
-+  +0 > S. 0:0(0) ack 1 <...>
-++.01 < . 1:1(0) ack 1 win 32792
-+  +0 accept(3, ..., ...) = 4
-+
-+  +0 shutdown(4, SHUT_WR) = 0
-+  +0 > F. 1:1(0) ack 1
-+  +0 %{ assert tcpi_state == TCP_FIN_WAIT1, tcpi_state }%
-+
-+// Simultaneous FIN from peer transitions server to TCP_CLOSING (rcv_nxt = 2).
-++.01 < F. 1:1(0) ack 1 win 32792
-+  +0 > . 2:2(0) ack 2
-+  +0 %{ assert tcpi_state == TCP_CLOSING, tcpi_state }%
-+
-+// Overlapping post-FIN segments in TCP_CLOSING must be ignored.
-++.01 < F. 1:2(1) ack 1 win 32792
-+  +0 %{ assert tcpi_state == TCP_CLOSING, tcpi_state }%
-+  +0 ioctl(4, SIOCINQ, [0]) = 0
-+
-++.01 < P. 1:3(2) ack 1 win 32792
-+  +0 %{ assert tcpi_state == TCP_CLOSING, tcpi_state }%
-+
-+// Pure retransmitted FIN in TCP_CLOSING still gets D-SACK and ACK.
-++.01 < F. 1:1(0) ack 1 win 32792
-+  +0 > . 2:2(0) ack 2 <nop,nop,sack 1:2>
-+
-+// Final ACK transitions TCP_CLOSING -> TCP_TIME_WAIT (socket closes).
-++.01 < . 2:2(0) ack 2 win 32792
-+  +0 %{ assert tcpi_state == TCP_CLOSE, tcpi_state }%
-+  +0 close(4) = 0
-+  +0 close(3) = 0
-+
-+// ------------------------------------------------------------------
-+// Test 3: TCP_FIN_WAIT2 with RCV_SHUTDOWN still accepts overlapping
-+// retransmission carrying the peer's initial FIN.
-+// ------------------------------------------------------------------
-+  +0 socket(..., SOCK_STREAM, IPPROTO_TCP) = 3
-+  +0 setsockopt(3, SOL_SOCKET, SO_REUSEADDR, [1], 4) = 0
-+  +0 bind(3, ..., ...) = 0
-+  +0 listen(3, 1) = 0
-+
-+  +0 < S 0:0(0) win 32792 <mss 1000,sackOK,nop,nop>
-+  +0 > S. 0:0(0) ack 1 <...>
-++.01 < . 1:1(0) ack 1 win 32792
-+  +0 accept(3, ..., ...) = 4
-+
-+  +0 < P. 1:11(10) ack 1 win 32792
-+   * > . 1:1(0) ack 11
-+  +0 read(4, ..., 100) = 10
-+
-+  +0 shutdown(4, SHUT_RDWR) = 0
-+  +0 > F. 1:1(0) ack 11
-+  +0 %{ assert tcpi_state == TCP_FIN_WAIT1, tcpi_state }%
-+
-++.01 < . 11:11(0) ack 2 win 32792
-+  +0 %{ assert tcpi_state == TCP_FIN_WAIT2, tcpi_state }%
-+
-+// Retransmitted last byte + initial FIN (end_seq - fin == rcv_nxt) must be
-+// accepted without RST and move to TIME_WAIT.
-++.01 < F. 10:11(1) ack 2 win 32792
-+  +0 > . 2:2(0) ack 12 <nop,nop,sack 10:11>
-+  +0 %{ assert tcpi_state == TCP_CLOSE, tcpi_state }%
-+  +0 close(4) = 0
-+  +0 close(3) = 0
--- 
-2.43.0
-
+Thanks,
+Tapio
