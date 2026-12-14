@@ -1,55 +1,54 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797239273;
-	b=rQs1At0OiEUwa4kpGsMSw8Dc9WzpQTcPOXdRF1HwAI4HCVV9MZB8P0Qxkma6wAHJx2EC
-	 altOEs2CrgjnHhewGV++PdYploVngILyWrhECwCe4Jj3nWcN+BHfVb21JqfOEF5ooEtf7
-	 ePRgVEFvuRpqwU1sO6h1vozCpPe1HU/UcpJ2kenxbqkia4Nr3CPkAMSd1lQS7mWig5ci3
-	 r1T7HY4v5cd88eyfRhdiMFndUemfzEjox3WCc5cOynqaVuXZbLqCopAmNgvcPKlZCbuae
-	 X8DFmuFeiQzjilDTDGhNEH1d4DcXxpQOul/3ZbpsCqGJygWT+pa+XPvlH5JwD04PSNQ==
+	t=1797239274;
+	b=mXk6VYkfql0yxa766zxAby/mlPvOevu0yab5FCT4rw1dCxqKM51uROwz8zQ+Me0FAwOw
+	 fuYM+HrtIzLytd1Qm/rYGRYiYQ1x/FWmau/Swn2nvx1SQq1FN3gi5MbJp8fxFk+IwUHox
+	 M7jt/o+aI5yIj0l9/Pol2pWqKQZMdY9rqjrSeand3pHRJgVbG+9zoFxnnuJ5pQtU1/yzz
+	 4E8Jn+LSAJnb0Ga4A9h0K/GujI97QHJbH0BOxgXs+uNIcXBZdBygGCcikvaRohQpEAAcA
+	 KnQXSiK2yFqtR/bPlyUv/nNBIGLawnWOHb6JTwxDf8xoirHUtfPrPdHX4k5DLVS0gRw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797239273;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797239274;
 	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
 	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=yt9tZrmoGRPZnSICsTKFPumEETEm/lOgylwu0afKjDs=;
-	b=qngzqg55r7aSOVaPNs4JJz0hOeUwUxMbsblTJOpjDFv2I9hQurmIwU/gGeWIT1I4+lCR
-	 9kqkJNfXUT35zAGRf0ktKRovNg1siYck/M8alU+2eNcacxllPV7xxp2jxpmAcjbRHA25F
-	 c6hyT934QAfBEWG6XMh0Jc4CUfUggaA6uY3Fz08COVUt+WcvEgtBDZ/6P+UYjTLlP0weL
-	 0kS/5FVCBm8OyNOM7SRjaT11oJNidvsr/KEQ8SFL5pXlVXr7Sb839tv4lBbHUlc6NgW/z
-	 ypq3hVnxWlhCh0zl5rqa7zgxYUIZ0GgHh0gHIwG+MArToCooU6NjbqlowpTnUvJFAbw==
+	bh=6Xr/mlaYEVnuEb9mgQfm3DK4Fl0dd17cKV/FvJCADEI=;
+	b=uPd2cAoU5CxPCrlESLhYGyrJqVEdOP+sY0A/Ft7gggnerho4lOx+s9gRA23u/a3bKlpf
+	 LjXvz0e/Hb6d3/0t2YAEtAB0aoMLdBLnwCmZnmygrvU9sy0yzVExGPoEURardXQAk7a0h
+	 fBiwD2RxKLsOE6/S3xuT8VyXR0bIdQQRNYSD6555phEBZ4PVTv7QOODNpNzqFsmWSu0E4
+	 ItGhdejMPlC8ubQkHJQn5QgCFz6ACTj7Z7UAa31onX/eaJi15kjh8xqJnFsblZQVog410
+	 rekKCWyq/qUSXKaNw1k5OQh2fgZIG9EI6+QLi/yvc0ctN/NY5OKMkM1UmudI09P9GHw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=i9AmcFgp;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Z25VExte;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4A1E660A3806;
-	Mon, 14 Dec 2026 09:07:53 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C86E2606DF07;
+	Mon, 14 Dec 2026 09:07:54 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=i9AmcFgp
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 79EA81F01572;
-	Mon, 14 Dec 2026 09:07:52 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Z25VExte
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 0E1191F01D63;
+	Mon, 14 Dec 2026 09:07:53 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797239273;
-	bh=yt9tZrmoGRPZnSICsTKFPumEETEm/lOgylwu0afKjDs=;
+	s=k20260515; t=1797239274;
+	bh=6Xr/mlaYEVnuEb9mgQfm3DK4Fl0dd17cKV/FvJCADEI=;
 	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=i9AmcFgp+gdRRocPBFjIA4DmJBUkU9vQdkDjxBijrCwB0dI4l6qjh4KWULKuMHfQU
-	 UFsV1jkQjkyeXPJuDoh9cUOodsWul4irifP3XeLdxFVZSBz1xNeUjqJc7PdXXDzO+Y
-	 JviAtq+fRpdMDoh5kCXY7tLiLANS42YcGbj3sRC9gFMVAO98zfRFpybois7lxNrPIr
-	 Wo7TgHrmiJv4IkTWvqnsMJ2Xxpfo/hEX5l8ESkj0LkUXhG/MSFeEtUdA5pyyTNUGZC
-	 8OdlzZrcgyVt59ROdHDHQ8gUyP4d9MQhQfPAYNgzpWTlPVJosE2ghIiy/aAwRNdUbS
-	 kNRKZPmeoxgnw==
-Date: Mon, 14 Dec 2026 10:07:50 +0100
+	b=Z25VExteg8hosdfPk9okVYGRorV/N9JPQGOkF8QKZZh2tINSYrzEmVPY6RUvuOczf
+	 C28T7waURuYugeioNt4DvwL5/fPym2KJMW5p336p1+ZwkYZjRyfZaZHQrhSQTZZZUL
+	 KfIKTXFJlKkUDXZyKQEDCEIwdVSgJqlbbwhZfryoxvCru4DWUltLXVKtE69Nt6T06A
+	 yMN2hOlYqDY9ax0zTM95OW4ue+W2p9gZM43O7Doe6KThH3sT1i5WiM84uaFLqt7yyb
+	 ovkfWCOmp6dFYltlrQ/CWXSON4wK+aZsHcWr5WHGrdG4oJWVsQ4OgpziP3unywTml6
+	 1woMapUMrQq+w==
+Date: Mon, 14 Dec 2026 10:07:52 +0100
 From: Krzysztof Kozlowski <krzk@kernel.org>
-To: Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>
-Cc: linux-kernel@vger.kernel.org, 
-	Greg Kroah-Hartman <gregkh@linuxfoundation.org>, Pawel Laszczak <pawell@cadence.com>, linux-usb@vger.kernel.org, 
-	stable@vger.kernel.org, Roger Quadros <rogerq@kernel.org>, 
-	Peter Chen <peter.chen@kernel.org>
-Subject: Re: [PATCH] usb: cdns3: fix NULL deref in cdns_role_stop() during
- probe
-Message-ID: <20261214-lumpy-nostalgic-pegasus-befebb@quoll>
-References: <20261211192141.2238007-1-yuanfuxie@stu.pku.edu.cn>
+To: Hao Jiang <haojiang@stu.pku.edu.cn>
+Cc: Dmitry Torokhov <dmitry.torokhov@gmail.com>, 
+	Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>, linux-input@vger.kernel.org, linux-kernel@vger.kernel.org
+Subject: Re: [PATCH v2] Input: appletouch: cancel work after
+ input_unregister_device
+Message-ID: <20261214-valiant-smoky-lorikeet-05f61f@quoll>
+References: <20261212093045.2754188-1-haojiang@stu.pku.edu.cn>
+ <20261213141845.3543691-1-haojiang@stu.pku.edu.cn>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -61,77 +60,87 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset=utf-8
 Content-Disposition: inline
-In-Reply-To: <20261211192141.2238007-1-yuanfuxie@stu.pku.edu.cn>
+In-Reply-To: <20261213141845.3543691-1-haojiang@stu.pku.edu.cn>
 
 
-On Sat, 12 Dec 2026 03:21:40 +0800, Yuanfu Xie wrote:
-> cdns_init() registers the USB role switch at drivers/usb/cdns3/core.c:439
-> with allow_userspace_control set, so /sys/class/usb_role/*/role becomes
-> writable as soon as usb_role_switch_register() returns.  cdns->roles[] is
-> filled later: cdns_idle_init() stores the idle role driver at
-> core.c:279, called from core.c:114, and cdns_core_init_role() runs only
-> after cdns_init() has returned (drivers/usb/cdns3/cdns3-plat.c:169 and
-> cdns3-plat.c:175).  cdns comes from devm_kzalloc_obj(), so
-> cdns->roles[USB_ROLE_NONE] is NULL from the registration until
-> cdns_idle_init() fills it.  Between core.c:439 and that point lie only the
-> wakeup irq request at core.c:447, cdns_drd_init() at core.c:456 (ioremap
-> and register reads/writes) and the spin_lock_init() at core.c:460, so the
-> window is short rather than blocked on any outside event.
+On Sun, 13 Dec 2026 22:18:45 +0800, Hao Jiang wrote:
+> atp_disconnect() kills the URB, unregisters the input device and then
+> frees the coherent buffer, the URB and struct atp without cancelling
+> dev->work. atp_complete_geyser_3_4() queues that work item after ten
+> consecutive idle packets; atp_reinit() runs atp_geyser_init(), which sends
+> two class control requests with a 5 s timeout each, and then re-submits
+> the URB. If the interface is unbound while the work item is still inside
+> one of those control transfers, the teardown frees struct atp underneath
+> it; when the transfer finally times out, atp_geyser_init() dereferences
+> dev->intf for its error message and atp_reinit() re-submits the already
+> freed dev->urb.
 > 
-> A write to the role attribute inside the window reaches cdns_role_set()
-> (core.c:378), which calls cdns_role_stop() with
-> cdns->role == USB_ROLE_NONE.  cdns_role_stop() reads
-> cdns->roles[role]->state at core.c:61 without checking the pointer
-> first, so it dereferences NULL + 0x28, the offset of state in struct
-> cdns_role_driver, and the writing task is killed by an oops:
+> atp_close() is called through input_unregister_device() when the input
+> device was open and not inhibited, and its usb_kill_urb() +
+> cancel_work_sync() pair keeps struct atp alive until the work item
+> returns; that is why the use-after-free is only seen when dev->inhibited
+> is set and the close callback is skipped. atp_close() is not a complete
+> barrier either - usb_kill_urb() runs before cancel_work_sync(), so a
+> running atp_reinit() can re-submit the URB after the kill - but that is a
+> pre-existing issue in the close path and does not free the object under
+> the work item.
 > 
->  BUG: KASAN: null-ptr-deref in cdns_role_stop+0x53/0xe0 [cdns3mod]
->  Read of size 4 at addr 0000000000000028 by task repro/86
->  Call Trace:
->   <TASK>
->   cdns_role_stop+0x53/0xe0 [cdns3mod]
->   cdns_role_set+0x9f/0xe0 [cdns3mod]
->   usb_role_switch_set_role+0x6d/0xd0 [roles]
->   role_store+0x85/0xf0 [roles]
->   kernfs_fop_write_iter+0x1f3/0x2b0
->   vfs_write+0x5fd/0x7d0
->   ksys_write+0xc9/0x160
->   </TASK>
->  BUG: kernel NULL pointer dereference, address: 0000000000000028
->  RIP: 0010:cdns_role_stop+0x53/0xe0 [cdns3mod]
+> Call cancel_work_sync() after input_unregister_device() and before struct
+> atp is freed. usb_unbind_interface() disables the interface endpoints
+> before calling ->disconnect(), so the re-submission attempted by
+> atp_reinit() fails with -ENOENT and cannot leave an active URB behind.
+> input_unregister_device() only unregisters the input device: dev->intf,
+> dev->urb and struct atp stay valid until atp_disconnect() returns, and
+> atp_reinit() does not use dev->input, so waiting for the work item after
+> the input device is gone is safe. Unregistering first also sets
+> dev->going_away before the wait, which makes a concurrent atp_open() fail
+> instead of submitting the URB while atp_reinit() is still running;
+> cancelling before input_unregister_device() would leave that window open
+> for the whole length of the 5 s control transfer.
 > 
-> cdns_role_start() has had the matching check (core.c:39) since the
-> driver was added, and both functions are called one after the other from
-> cdns_role_set(); the stop side never got one.  The role attribute is also
-> writable by whoever holds the role switch through the role-switch class,
-> not only through sysfs.
+> The added call cannot deadlock: atp_disconnect() does not hold the input
+> device mutex, and atp_reinit() takes neither that mutex nor any lock held
+> by atp_disconnect().
 > 
-> Return early from cdns_role_stop() when the slot is empty, as
-> cdns_role_start() already does.  Inside the window this only skips the
-> stop call; cdns_role_set() then runs cdns_role_start(), which reports
-> -ENXIO for the same missing slot.  Outside the window nothing changes: a
-> slot holding a role driver is never NULL.
-> 
-> Fixes: 7733f6c32e36 ("usb: cdns3: Add Cadence USB3 DRD Driver")
-> Cc: stable@vger.kernel.org
-> Signed-off-by: Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>
+> Fixes: 5a6eb676d3bc ("Input: appletouch - improve powersaving for Geyser3 devices")
+> Reported-by: Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>
+> Signed-off-by: Hao Jiang <haojiang@stu.pku.edu.cn>
 > ---
->  drivers/usb/cdns3/core.c | 3 +++
->  1 file changed, 3 insertions(+)
+> Changes in v2:
+>  - Move cancel_work_sync() after input_unregister_device().  While waiting
+>    for a running atp_reinit(), the input device was still registered and
+>    dev->going_away was still clear, so a concurrent atp_open() could submit
+>    dev->urb at the same time atp_reinit() re-submitted it.  Unregistering
+>    first closes that window.
+>  - Describe the normal close path accurately: atp_close() itself uses the
+>    same usb_kill_urb()/cancel_work_sync() order and can race with a running
+>    atp_reinit(); it only guarantees that struct atp is not freed under the
+>    work item.
+>  - Point Fixes: at 5a6eb676d3bc, which introduced dev->work and atp_reinit();
+>    f7214ff4e824 (the original driver) has no work item.
 > 
-> Tested in a QEMU guest on a 7.4-rc6 kernel with KASAN and lockdep.  The
-> driver is built unmodified from that tree as a module; a stub module
-> registers a platform device named "cdns-usb3" with three dummy IRQs, 16 KB
-> of reserved memory as its three MEM resources, and the usb-role-switch
-> property.  A kretprobe on usb_role_switch_register() then holds the probe
-> for 2 s, and a second CPU writes "device" to the role attribute inside
-> that window: the report above in 3/3 runs.  Without the kretprobe the
-> window lasts from usb_role_switch_register() to cdns_idle_init() and was
-> not measured here.  With this patch applied, no report in 1/1 run, and the
-> write returned -ENXIO.  checkpatch --strict is clean and the patch applies
-> to master b3b75d4f18c4.
+> Tested in QEMU on Linux 7.4-rc6 (292ac9b693fa, CONFIG_KASAN=y,
+> CONFIG_DEBUG_OBJECTS=y, CONFIG_DEBUG_OBJECTS_WORK=y, CONFIG_DEBUG_SHIRQ=y)
+> with a synthetic USB device model (dummy_hcd plus raw-gadget, Geyser 3 IDs)
+> and the patched module built out of tree.  Without the change the
+> use-after-free reproduces 3/3 times.  With this version the same sequence
+> produces no KASAN report and no WARN in 2/2 runs; the log shows the unbind
+> blocking in cancel_work_sync() until the running atp_reinit() returns from
+> the stalled control transfer and fails its re-submission with -ENOENT, which
+> is the expected new ordering.  The concurrent atp_open() window that the
+> reordering closes is not sampled dynamically; it is reviewed only.  A
+> reproducer is available privately on request.
 > 
-> A reproducer is available privately on request.
+> [   16.767847] BUG: KASAN: slab-use-after-free in atp_geyser_init+0xe7/0x230 [appletouch]
+> [   16.767940] Workqueue: events atp_reinit [appletouch]
+> [   16.768094]  atp_reinit+0x23/0x90 [appletouch]
+> [   16.768655] Freed by task 73:
+> [   16.768704]  atp_disconnect+0xdf/0x100 [appletouch]
+> [   16.769382] URB 00000000b1a370d9 submitted while active
+> [   16.865644] usb 1-1:1.0: atp_reinit: usb_submit_urb failed with error -16
+> 
+> drivers/input/mouse/appletouch.c |    1 +
+>  1 file changed, 1 insertion(+)
 > 
 
 You sent multiple independent patches, to multiple independent
