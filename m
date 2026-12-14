@@ -1,82 +1,61 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.198.163.8
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797237348;
-	b=GK8X7ghbagjjJap4kP4omfmbjWCS4rOoIw1wzYKv9C1C9dBIw/rfnTDrIyqv/m2ESIEV
-	 uXyEH95GB+5Yn3gICJHmq9WNumaalJB7NU67Yig0vEKQu0KrJXlZxHASVaNLHq7h6n0Ty
-	 s3VeHbtm7qH2CgA9aS8eXYfk9vElHwgsYO3qWjCqBbdNQ8gwGcYpbl2tkrz/2HrycToh8
-	 VZfOUGs6Lmba+AksASOpzWuH5NeBJQtemKsfrR4+Zl+Z9kDbQwIJTz6eGvo/iq5sY9lLm
-	 gj5TngBMRkDUa5v676b0Opbs+/+0C8ZNx+jo0EV5P7hBtqcpL04ICoywIMNxWlV2MCg==
+	t=1797237447;
+	b=xgB51e8PjFHw6JrM+/DUNONRrxnBqH4J4OZKpEDSusf3fJtbmu3lOv942SMWXOqd+qxp
+	 qzndrx2UWqbAQvIgSu29FRM4QuxDcZIys5+7Qq/GyhIkCOwlfBkdFCAfBIo4WyxZ7PB9Z
+	 4LeAdzjpfHFEO3WCUvnoVfuQCPEESPci3x6vRHa3sQtCxdlmTkUn+1cgazSGkSl41AB/f
+	 q0RjdZ9ny+hOk+k/y0Dh8JlSlw0bApXo8EdIv+0LGCxwz7EodTl57B3IvWPVORGX5dggK
+	 Qe9yiGBwOegHgJZjyskkKg9iwv91Ks1xSSz3V8mSfI8xKK4XzTm807eyAq6SV/zNNrA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797237348;
-	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
-	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
-	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Received:Date:From:To:
-	 Cc:Subject:Message-ID:References:MIME-Version:Content-Type:
-	 Content-Disposition:In-Reply-To;
-	bh=lRaMqfg403E9Hr5UFxXtzOvAodv3K5XBE8Kmh1KKpcs=;
-	b=ezQwvKEOG6KEHkeKbjs0IljqUDErARY6J9ut+ylkR4/Vm8NzCMt88OJodvuxiY1bnM08
-	 UsJJXbRPfi2Vz/LVtfjRXh6dmsMVZSt7k0+FLpG0MHjHuMrdQft1yMJfokIP7RGlbAXNU
-	 N0s792CkbZ2E7lXdiK+oCJu74ppBjXrQaWaKhOMfUH8eBdQwtZD4cawO9Uu6kcT6Mbuil
-	 EpjiO2GZi1XJqlJrOWCuUnvtgVdzE88j/au860oOl6hAFLQrtxnoN+wgnqHFakOGMbakV
-	 kAKXtQgNqlgHQBMcFItzRFhQB6vl9K9SsS48exnmiSAah83t/ExgOMsIpSvqRpNFhpg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797237447;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=onQ3pqtgXP3nVjjYLwc4Q3fy9TxL61d8x1LIg+F7ypY=;
+	b=UpF4f5lHp1SIaAYCdGLnxE3C72x1Ooe4jxRmag91LewN7C0gVtvSv9YhjH9JKGHX0hyJ
+	 lzdQmgPty7xuiAn9JL5Axd4373K1B1DV7k8Qlnzo4azjPK57xxznChk2x1aAgo5xtzlEn
+	 C6Lkf8RKBQ5bWr8a1TRFVglvdOgKF1fNCab4s9TURRCdpPyRnnmWRGnvkGsu726x5/N+Q
+	 FzmmuGrjEyRacK0TRFcHODDXMw2oXEcdn4zFvdPVewp6EApN0ogigekx0ktsgHOdGccPs
+	 o7FokRx7immSxVsPXHZtcw4vFALAfYK0HtMATamdH/rTyghQnF/SU5UsqYV7iC7Jbfw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.intel.com;
-	spf=pass smtp.mailfrom=linux.intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=L8kgdh8R;
-	arc=none smtp.remote-ip=192.198.163.8
-Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.8])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="B31z/c98";
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3F708606A680;
-	Mon, 14 Dec 2026 08:35:48 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3F708606A680
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.intel.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.intel.com
+	by smtp.subspace.kernel.org (Postfix) with UTF8SMTPS id 28B7B606A31D;
+	Mon, 14 Dec 2026 08:37:27 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=L8kgdh8R
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1797237349; x=1828773349;
-  h=date:from:to:cc:subject:message-id:references:
-   mime-version:in-reply-to;
-  bh=lRaMqfg403E9Hr5UFxXtzOvAodv3K5XBE8Kmh1KKpcs=;
-  b=L8kgdh8RLnP1TQwWZWNUToNnu0dd6S4g5uhrK1znql5xYDLxmYCFYNGp
-   GsySV0sDzn4t5YqadpECmGGb4m/z05KjGVoNh3dv6b+SCkTNMpSB/vq5K
-   qDVagrZrb/I6m7LBGAJBTo3OL2tdYye58sENXkpZD6ZsRsuMjOFc8hrQT
-   r/pzrLv6E7b6ZYK9XbL6pmweEzZ5xhl+Jo/7RCNnjlMHbfxPy6Vfodtbs
-   XbTBRvi9t1V084Rngea7jh5Ao5pJTJO345i2rnBaiMZyDOplrJ1r0cuRd
-   LXSfYH5txDJYf/mNsSeEp+Ad7/LgVFQU9tWJz57ht9wDgbX4FO0H5rutD
-   w==;
-X-CSE-ConnectionGUID: aLHw4qIkSTSm3LT4KRPCQQ==
-X-CSE-MsgGUID: RYdT5iKJThGX1ZrODFj2hQ==
-X-IronPort-AV: E=McAfee;i="6800,10657,11995"; a="6126631"
-X-IronPort-AV: E=Sophos;i="6.29,98,1794902400"; 
-   d="scan'208";a="6126631"
-Received: from fmviesa013.fm.intel.com ([10.60.135.153])
-  by fmvoesa102.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 14 Dec 2026 00:35:48 -0800
-X-CSE-ConnectionGUID: HelCL09NQL2N2yTZid6qvQ==
-X-CSE-MsgGUID: COJTvIG4RZ6yYpqOtCW+LA==
-X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="6.29,98,1794902400"; 
-   d="scan'208";a="18546524"
-Received: from black.igk.intel.com ([10.91.253.5])
-  by fmviesa013.fm.intel.com with ESMTP; 14 Dec 2026 00:35:46 -0800
-Received: by black.igk.intel.com (Postfix, from userid 1008)
-	id E626499; Mon, 14 Dec 2026 09:35:44 +0100 (CET)
-Date: Mon, 14 Dec 2026 09:35:44 +0100
-From: Heikki Krogerus <heikki.krogerus@linux.intel.com>
-To: Akash Kumar <akash.kumar@oss.qualcomm.com>
-Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
-	Rob Herring <robh@kernel.org>,
-	Krzysztof Kozlowski <krzk+dt@kernel.org>,
-	Conor Dooley <conor+dt@kernel.org>, Wayne Chang <waynec@nvidia.com>,
-	linux-usb@vger.kernel.org, devicetree@vger.kernel.org,
-	linux-kernel@vger.kernel.org
-Subject: Re: [PATCH v3 4/4] usb: typec: ucsi_ccg: Add CC orientation sensing
- via GPIO
-Message-ID: <ax-qYJjn6lJgJDPS@black.igk.intel.com>
-References: <20261124-ucsi-ccg-cc-orientation-v3-0-73cd114e5393@oss.qualcomm.com>
- <20261124-ucsi-ccg-cc-orientation-v3-4-73cd114e5393@oss.qualcomm.com>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=B31z/c98
+Received: by smtp.kernel.org (Postfix) with UTF8SMTPSA id 529A11F00936;
+	Mon, 14 Dec 2026 08:37:25 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797237447;
+	bh=onQ3pqtgXP3nVjjYLwc4Q3fy9TxL61d8x1LIg+F7ypY=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=B31z/c98ooMr/vJPrMtO2dJ95l2opJIKcWQxTyExGlxzN+KPK1QEBPe765NTvOojD
+	 zmsMgtZpWiFSNuiL4N9vaJGUf4z+UE2S1rDPLEulwKaC6xQoBJjMXzX1PuuYqACaTD
+	 OpIf9VkaBoCTXr8Z8rFYkLgnNyn1t1IO2iLcw97kbnZSEuqJfCLSWYcSYrt2RGlwub
+	 xDVvJpzoOeVWgB1fcjm17QSyv6c7mB1A7WccGqISgpVdZgDyx8WyimUsPEksSnzVMc
+	 vwEIhn+kPZbaWzLvY+Z7vFVdtzA17mveenajvwy+rjoEMhQwvLXddY8NKkkhD12g/c
+	 UOg6qVh2KkZzQ==
+Date: Mon, 14 Dec 2026 09:37:19 +0100
+From: Bartosz Golaszewski <brgl@kernel.org>
+To: Bartosz Golaszewski <bartosz.golaszewski@oss.qualcomm.com>
+Cc: Thara Gopinath <thara.gopinath@gmail.com>, 
+	Herbert Xu <herbert@gondor.apana.org.au>, "David S. Miller" <davem@davemloft.net>, 
+	Stanimir Varbanov <svarbanov@mm-sol.com>, Eneas U de Queiroz <cotequeiroz@gmail.com>, 
+	Kuldeep Singh <kuldeep.singh@oss.qualcomm.com>, Eric Biggers <ebiggers@kernel.org>, 
+	Demi Marie Obenour <demiobenour@gmail.com>, Bjorn Andersson <andersson@kernel.org>, 
+	Konrad Dybcio <konradybcio@kernel.org>, Russell King <linux@armlinux.org.uk>, 
+	Abel Vesa <abelvesa@kernel.org>, Udit Tiwari <udit.tiwari@oss.qualcomm.com>, 
+	linux-crypto@vger.kernel.org, linux-arm-msm@vger.kernel.org, linux-kernel@vger.kernel.org, 
+	linux-arm-kernel@lists.infradead.org, stable@vger.kernel.org, 
+	Pankaj Patil <pankaj.patil@oss.qualcomm.com>, Jesse Casco <jesse.casco@gmail.com>
+Subject: Re: [PATCH v17 0/2] crypto: qce - Split the crypto driver into core
+ and crypto parts
+Message-ID: <hh4z7dvzfcq6hxqohkooikgwqdq7ows6is3jzxqrottrm5lb6a@hfjuq22ubd5e>
+References: <20261209-qce-fix-self-tests-v17-0-7845dd46b078@oss.qualcomm.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -88,47 +67,30 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-In-Reply-To: <20261124-ucsi-ccg-cc-orientation-v3-4-73cd114e5393@oss.qualcomm.com>
+In-Reply-To: <20261209-qce-fix-self-tests-v17-0-7845dd46b078@oss.qualcomm.com>
 
-Him
+On Wed, Dec 09, 2026 at 10:48:42AM +0100, Bartosz Golaszewski wrote:
+> Most users don't want to enable the crypto features of the Qualcomm
+> Crypto Engine driver. However, they still want it to scale down the
+> interconnect votes to 0 when unused. Additionally, more features for
+> this IP will be supported in the future (for instance: for secure media
+> playback use-cases) but this functionality will most likely require a
+> new in-kernel API.
+> 
+> The best course of action in this case is to split the driver into its
+> core part and sub-modules providing additional functionalities
+> registered with different kernel subsystems.
+> 
+> This series contains a single fix followed-up by a commit spanning
+> crypto and soc drivers doing the actual split.
+> 
+> Merging strategy: with Acks from the SoC drivers and ARM-SoC, this
+> should go for v7.5 through the crypto tree.
+> 
+> Signed-off-by: Bartosz Golaszewski <bartosz.golaszewski@oss.qualcomm.com>
+> ---
 
->  static irqreturn_t ccg_irq_handler(int irq, void *data)
-> @@ -1506,6 +1553,34 @@ static int ucsi_ccg_probe(struct i2c_client *client)
->  	if (uc->info.mode & CCG_DEVINFO_PDPORTS_MASK)
->  		uc->port_num++;
->  
-> +	device_for_each_child_node_scoped(dev, fwnode) {
-> +		struct gpio_desc *desc;
-> +		u32 port;
-> +
-> +		status = fwnode_property_read_u32(fwnode, "reg", &port);
-> +		if (status < 0) {
-> +			dev_err(dev, "missing reg property of %pOFn\n", fwnode);
+Bjorn, Konrad, Abel: this has cleared sashiko now. Can I get an Ack for
+the SoC part for Herbert to take it through the crypto tree?
 
-Are you going to fix the format specifier?
-
-Thanks,
-
-> +			return status;
-> +		}
-> +
-> +		if (port >= CCG_MAX_PORTS) {
-> +			dev_warn(dev, "invalid connector number, ignoring\n");
-> +			continue;
-> +		}
-> +
-> +		desc = devm_gpiod_get_index_optional(dev, "orientation", port, GPIOD_IN);
-> +
-> +		/* If GPIO isn't found, continue */
-> +		if (!desc)
-> +			continue;
-> +
-> +		if (IS_ERR(desc))
-> +			return dev_err_probe(dev, PTR_ERR(desc),
-> +					      "unable to acquire orientation gpio\n");
-> +
-> +		uc->orientation_gpio[port] = desc;
-> +	}
-
--- 
-heikki
+Bart
