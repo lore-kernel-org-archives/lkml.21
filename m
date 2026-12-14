@@ -1,101 +1,101 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.160.177
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.210.177
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797275037;
-	b=I951d/+yWpEFMZ1uxvc+tJFfVFXW8WfkMpflET+m0giPHT26qOz+4Kwzlf4CAG1KHKYe
-	 NuXjYS5MHUMq2CmomZYAZcis7Ggj+kFsniX2BgYAyFCSzwKTfcdAz5zMhUta3MJgT3Yho
-	 vvFSq//zzzGLItEav8BdOYFvFURtQMHwb2ODXuG7p8ni2iNccXY8IinTbywMrQpAcXlSN
-	 98EWtbFrqFV5qWYCPMOc21ye5yP7z7lFBQlf16/8jyudz5z6GZFCsack+zxOw1OVh7G0p
-	 prl8dyyq9m22zEPxK/tEaczZiFC4uHH8S/1ynXeUiz4h8ffW6lCs2pGWpNPQ/kBqvRg==
+	t=1797275074;
+	b=jda5nCQ4prqD/3qvl7s97QrKki+suo+M2NF3CFPonv7oRGq5+NGCw5hyBHNrDR6uxgTR
+	 fndsYxPo/FQZ7A0O0w3EsuOfe80GdQ9lx1uKNQVuum23ktZJBCrUpI8A7QirhJ5zrJMDR
+	 39mzfLT/372TH/Wuu3wZH/UlM6A78KJ6ZOEtEgZQXAfsyMWCUOSWCl8MYjYkaw1JD6YTV
+	 rdXpqEdDqlZHtYdYlI/YHqfGq9+6Oyr5S4GsT4BevQFqtc8j5RL3F6PwVgk1DeiswWa8U
+	 D3XR3VGTgk5y/WK+MJlW2IqjQ/3X527zYVKvLRnxwj+Q4Aimmuyqe/AFA2N3e1lzUTg==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797275037;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797275074;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
 	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
 	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
-	bh=QPA7TXRTUkYEWjYueKw9C6gBgQ0/lvaye9ikcll5wgk=;
-	b=1tOv9FhFyDE9HQyw09ewq+EX/0YknkY+SwWxkumoyfsPG0ieXF+HF2fxKwPMH2VN0YfB
-	 K35D5I3vkOYplYtaYCAtAX7nIrMusRYf0HC64X3B8LsjSG05Vp4DqWuLNwMi9uQy5sCzR
-	 s4hF0Hyvfv/P6tvB3bRLEgxBhtYQ65t701OraxvJBZ2Hm98jBx2Fz4VMbcQyvZFwIc272
-	 LFn+7bWtf9zZdXo9arwU3IU2WC8rfySb4XHOIhvq6JU6QEcXJ1hEqjUd9yF6UAdyuMmHg
-	 4J3f7HrhtbDq9bn0CJttUdNJSZThIM/c0NyTnMjcSGHLvukv7ToZh5zLuqadlimC+fg==
+	bh=tFtiG3sBPze0tshvXNy6ufL59HZCRrgvqzgK3cnf5IY=;
+	b=u1Ytq0G3RbQBH0dAzMN5d+Js3oDJgVy7tWf25J4q5G9oTYXtsVtr3vzDB11h4LJXdL60
+	 JVnV1vjxX1L50mHfxEUXOxRSYBLn1+yo3Xdl3Q2P9v4K2uSYyDzeKhQeRYY8fud4LdIn0
+	 FxrQYkIBOPYhIJopHThQUkhTECVS8ENYI1S638usT0l4c6EEoxPMOhPraHllMSW5ViQi2
+	 rjeTxzvqOL+uNabhwpZfYqHJQ0fuifLjOEuS0IzST6JhHYAQBQoqGlGjnAMwJ2vucKZCe
+	 Fv4+mNhEk+cuGkXYCiwTaQuL3EG8o8bSs0aXavTfk9C+QVgTqv7SS2Fn9mvRqPpsZyQ==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=google.com;
-	spf=pass smtp.mailfrom=google.com;
-	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=HpMRegsA;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.160.177
-Received: from mail-qt1-f177.google.com (mail-qt1-f177.google.com [209.85.160.177])
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b="E/mjHYV2";
+	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.210.177
+Received: from mail-pf1-f177.google.com (mail-pf1-f177.google.com [209.85.210.177])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5B179606A31D
-	for <linux-kernel@vger.kernel.org>; Mon, 14 Dec 2026 19:03:57 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5B179606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=google.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DE2BA606A31D
+	for <linux-kernel@vger.kernel.org>; Mon, 14 Dec 2026 19:04:33 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org DE2BA606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=HpMRegsA
-Received: by mail-qt1-f177.google.com with SMTP id d75a77b69052e-54492d8a988so74061cf.0
-        for <linux-kernel@vger.kernel.org>; Mon, 14 Dec 2026 11:03:57 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1797275036; cv=none;
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=E/mjHYV2
+Received: by mail-pf1-f177.google.com with SMTP id d2e1a72fcca58-8e1cd45e26dso2267415b3a.0
+        for <linux-kernel@vger.kernel.org>; Mon, 14 Dec 2026 11:04:33 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1797275073; cv=none;
         d=google.com; s=arc-20260327;
-        b=iP7AJHDkuavhrDpFE54/ZVjZjhHSSm5lt6Nh8cRblA0WCEK/EmhUx9K60PkkEVyvN0
-         kQAUoyrcCX0gMCu+UnJsZtP/s0JrogcL0zf4F/8thsSvYBNvhcthBs7H8TLuH2geenMR
-         XVSVsokVgtK0Nk3doOa8I/baaYW8FLdHCp6LlHLRRLuTpRTV4OQSzj0D1mCwJMTrBL4y
-         DzU0utyYVYcsKXUM487ZC9F+Kb/+07psm30FRFQI224zSVUfJY4bSsnSdJ73re0BhlKa
-         xQcTiwCUrMHfvBrncRfRf7TjUHb41+alGSyriF1lGcTvYSnzyBpVFT9v9+h9mvoLHHsR
-         O7PQ==
+        b=IvHDB8VUIJyf9f9MX0GmQF1KUAYoZnCKZAX9oQpqUyHudQuXBg/NJliG6Elc0M6ULp
+         kZo2Tt9AnyC5rrp+q5p6vNM8yOQyOXbiz7n542qQ1FqfzaHdqdYqs78sUtORwMdqkWne
+         Jlrldkdd3HmHlgZ2FYo70f9GT+eUvKgaEKPJUjj62upy5blomWRdJbRYiC84uYVfWM74
+         6gkUHH5QvgOaZ/C2Fau6Q0FNO2dbFscrpd49RyBsuRMiAjI+vpfQQV4m8M3vnrGifsF7
+         P9k1Y0hLzLc+yQmPms05LXD1TWHBCnVAc21ZmhiUIWnPWDFmIAZ6mBUQHOkPEtiWFzkJ
+         CHgQ==
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
         h=content-transfer-encoding:cc:to:subject:message-id:date:from
          :in-reply-to:references:mime-version:dkim-signature;
-        bh=QPA7TXRTUkYEWjYueKw9C6gBgQ0/lvaye9ikcll5wgk=;
-        fh=3f2m0ehbcNkFpHORu5TeSwl3AwarX2FkRLztIJ88A1s=;
-        b=ddxN1Pdha/ZLQ2OCd5gb4pSBYHJehm4ZquUsSHsQsuw0CEu3+OCdz/nkLJvdbt78ch
-         6/poVnMh66u1OGi2nenVwT2/URxVMwBvNtvIySlDm9vitJa9nMdUREbQC6iHxb7YmmV9
-         PoU+6+/yaa74zt6lIzpbhsD26XijE+GctDGlWeSYMIzbxy8SLIa0hM5vOHIUyBFDhna/
-         RzlCwQHRfCyo5cA2Dghh4PhOEA8WyyCvKhHT25JA5sbuSTTh8a89MG7pTg5L9MtIIevM
-         y1oE1w/QBzgmYWRoTeFX+TaTsV9ryek8xRLL4gXjHoD7a5qR+7kkn2kZNqhJYUoOLJaP
-         NDew==;
+        bh=tFtiG3sBPze0tshvXNy6ufL59HZCRrgvqzgK3cnf5IY=;
+        fh=1h3zkoAJqTy2UFNhDOt6moC+wbfPGvZpCRknzHdvI3o=;
+        b=Xmbm9peOTmW1Wt0TRAxNS6KM7BsXr4tiAH15LsT/4YrMwRq8hq6IUcwGWZhDiAJasf
+         GL8s7VZpZY3BsZkFpUaSVKiSgIcWyvuic6A4VubIkvvO/2SrTKXz2OEAQq+7Qp9t7ysM
+         1cdwlzl0QycVRe9/0NBoiV8oZrzHCfLx6qUFsXw1R8DhzjjK6ziHIu5bbA4cUPKYiLWq
+         BffgiQ5s3b3pqecrK3mMFhof6zjxrBDthlPF3vs2WBhHATMtMUfuRjNfBWb3Vwoz1h4t
+         qs3MgLJ6ZGs2+jmkS1hj4jEi6+8oiDuMMMwKkA0QwrWDm5X4hGAF/gyfeH/W1ne0p3Qg
+         F3VA==;
         darn=vger.kernel.org
 ARC-Authentication-Results: i=1; mx.google.com; arc=none
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=google.com; s=20260707; t=1797275036; x=1797879836; darn=vger.kernel.org;
+        d=gmail.com; s=20260707; t=1797275073; x=1797879873; darn=vger.kernel.org;
         h=content-transfer-encoding:content-type:cc:to:subject:message-id
          :date:from:in-reply-to:references:mime-version:from:to:cc:subject
          :date:message-id:reply-to:content-type;
-        bh=QPA7TXRTUkYEWjYueKw9C6gBgQ0/lvaye9ikcll5wgk=;
-        b=HpMRegsAp4brFGoecDwIxMa2ThO6Zt5jPZmjZsst64BVgPmmJLRtufNUGB2kXIlQi9
-         QGhXjwVMRF2FrIxto4Vlt57TZqTs3SBK81n8Ng55sCGHClzd/Bs8EyLWF4wuSV9DveCM
-         tZ8W+A0uvm/tTLdRfchV/5Wi9Kcc7ZPlEjjYzIs3itsIw21M3nvmKocIs2YgtrYGGiuD
-         jgWB0IuY0REWpctdYMRLsbyyRHf73vHobbXtuyUVXNeuQ/DhhZDhmeL3PBFsLbg6n232
-         nkxELcy1fISE5GCjYybLHDaP0qA2C0F5E2oCYoPBKdMq+jP782VYnVx9PUU1oLA+HORP
-         259A==
+        bh=tFtiG3sBPze0tshvXNy6ufL59HZCRrgvqzgK3cnf5IY=;
+        b=E/mjHYV2lS2kYFxHqILHpSiGAdhLipfMLed7jdh+fENVVCmf3qoJ9VMjkc6YEzQBJd
+         5OKpIRGkhUQSjWrE5RhgzO4veqk2ZgeLd1aWEcDW3M/opoEhtQw/qflD/je6m9KbjFy9
+         2GqgEjjFZgqxHthKXMCBtiuSY1ncCBSd+9NPTbOv+Fd+S/+0i8G3v2REluUnzcQrQnat
+         cFsYQTJia86Vu+6pqOYnhwtHHZQaaSiOTErWWP2nZjRkWOE/vPq0yaeGabFfcipuYaqe
+         KeDTpAJuvfWA9wCVVLjVtXmSdVYS2AQTyVZx5ZBPfsdSutpg+tHlo09j8KThpLBO9qhl
+         9dQQ==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797275036; x=1797879836;
+        d=1e100.net; s=20260707; t=1797275073; x=1797879873;
         h=content-transfer-encoding:content-type:cc:to:subject:message-id
          :date:from:in-reply-to:references:mime-version:x-gm-gg
          :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=QPA7TXRTUkYEWjYueKw9C6gBgQ0/lvaye9ikcll5wgk=;
-        b=j8UVlnHoxBuh6R36qw3dF8cLD8DBTVCDiUpgDeN0xxFHPRC5PH6HW4wRu3wrdv7R7m
-         vDa9VDTvVNCsuZ1TYQekPxO8/VbY1HPpBrmHVrMuCVdDORmLicDQMY8LZ3t4k22j2rEr
-         NCSm1pLXStsOA0pV3N08ymQmCRpuo/wo8YhS9Z8IZQjw3y6hHPzITDx1Jxze4Uj4OrG+
-         U036ufNTaB68QDuAkYXpPJU0fUHd79aHF0ddRMKtG85NPsguXMlHD0ZbQ2ZsRyyJ0nNW
-         N9/46uyuqZNWyKX3SHwR80HF6lt9oaHUttmzKj+45K8+pooAWiC5cnU+v+ft+IBql6nN
-         PtEQ==
-X-Forwarded-Encrypted: i=1; AL+hErEQMw2UXWBK7k07GxBzaAgThCw/MO5yIq13ViX3JDmNdPRbrYBLWgQi3p+j4cBGz8KSBwRWqNF8uqrZo9E=@vger.kernel.org
-X-Gm-Message-State: APuU4Z91jRfrGIeQogD0v9NHV2BRX6/t5vfD82zuuHgIM8RIBhV/35Hi
-	pKEehwjkXf6lwtTkGdCuZqfkd1JVlKRoeppGd79hIKjcVlZH6TA04P4NU5frX4fRmjmAVg7D8iL
-	YpKxMXpYMRWYYYyo1B/BXtHct4yxQe+TQxyZmaTxd
-X-Gm-Gg: AZFdTZeYcB/0KxSVQ5OTdl9OTYKoWC0rRkRwDNq9Ra7jE5uPoyMqT2raRXrLhpLvikS
-	G1jyY4AgeKyipOrwulZJLuIibF2TikGv094MZOB1mKwcnQq5mUslWBTvUfNLf3TkXYLOad9mCY5
-	2u5rTRNkuvyN/zh5AB8lrr1Riu4fTfT0KvcmFvyaFMdc9OzvduJP32pXgf8cV0ZbZ9IkvDUUKke
-	zcQD5AQQpwUfUHHYOPHK5CdifVZy0x8nrLvodBmEUdj0o683B/Yg95OSXutHs59bg4NtE7TAvef
-	HBaXdMKA9nh7NmRuBMDpSwM7Lo7E36IQi41oz2nfRysoED03PCFJQVNPujMfngAePmHCGQD0KGW
-	veEi4QSJZcOeuQ84vNv1XJFO7M12SvZC/Ssty9qTH1oF86SDRBBRH9v4lU4nPvOLFsUEYJPwkvf
-	W4qYjQH4OoYwjF
-X-Received: by 2002:a05:622a:4c16:b0:55e:36eb:dfb1 with SMTP id
- d75a77b69052e-5602f406597mr561661cf.27.1797275035737; Mon, 14 Dec 2026
- 11:03:55 -0800 (PST)
+        bh=tFtiG3sBPze0tshvXNy6ufL59HZCRrgvqzgK3cnf5IY=;
+        b=woeVfNEGforDy1M6GBiXQbm7ABCCKmoPs2QJC9DZkxogFxxYirHzX4jSIQPeWkz9RV
+         R6RoyMtTW8WY3nDjoNdmVF50CVU8Mw4JVt7zEt0XgKoAKKTa3nGAGdfhjH78/yz3hdei
+         v8b19756e+6b9CO93o7EWj8tVNfbD7AyM7KCUavrV4uBDJptNK1LkCfGc0BVCFFFtmIY
+         wiOan2dm6C1aHn5x7zvnzZEvkb2T/g+jzKjh6tDYutZTAr97eIjDFB4nKo5XQrWVSUyd
+         OpBDBUyIhRNHJNuH1vbWjIjcmEkDbKmF728CHCysTawXuoFssmP0Dacy+FX0zHOuhB4n
+         wNKQ==
+X-Forwarded-Encrypted: i=1; AL+hErEV9S4RuizIDTBN+oQtGQH8rApgxcHQ7Fl0+1f8B0YHGu6no22p+A9ko/89fkIqdrooUrt//therCOPOWE=@vger.kernel.org
+X-Gm-Message-State: AB4q+uEsGgrXdqW4mtErrG0NVNzX+o7IYjqos6uYikZ7SwD1vo8lCmdd
+	JSUXoqKFZfYibgtwEntbjTJ3Rdmhv6X/+rO/JeEo1/h13dw4GA642to68nN2KuxeGYFljZmmD5L
+	zDgJSWFA/w+Yp2ynxxig3dMNen6LKtnwB9Hn2NowTxY35
+X-Gm-Gg: AZFdTZdMgkElETZqwaLXTHDz1GG+uFx4wXKq91IEt1FeL0mr/cImhGh3bA5AXJ9MDf8
+	ViFq//k6Giug/cJyk1uryB7Q62bob3u+ifeeZjf4+wJxt6t2iGXEI9lMKzgRKuCnbXXxVCBM04J
+	/ykDM4WYNFQKtfsGJ/t/sHzTWenmRJmWGuFujH1447vDtIZIYkV3KXB6yd6OIcNNcxvs/uJZ9xO
+	8cHf4qlFUSiRTW+dDJRNNooknPu8f1Rzjz0FdDNpOZmqR0O7VuvrX9VTe9Jpk/7pryIh0UsTVRC
+	HQtIe24z30aQQlegYfBs570F9C8+4rPQ5QXfAn0vMaqfa6S7iGpxhM0n0ifgMQc7zTvvBEl7r1/
+	X3mZoUxMjn2zsKIegcS4je9DOT0mlgeDVIOIPw82Fyjt5XqUKMvEOta1bf0/G7BFr+cPXBgT0V1
+	ahsilx/DivWVC4Os8=
+X-Received: by 2002:a05:6a00:4f91:b0:892:e080:4edb with SMTP id
+ d2e1a72fcca58-8e9eaac264dmr5154988b3a.60.1797275072885; Mon, 14 Dec 2026
+ 11:04:32 -0800 (PST)
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -105,82 +105,90 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <20261109080126.417161-1-irogers@google.com> <CAP-5=fU8BcGXVUW3J-t+XSR8Yes9TOSopgxiHwnxQKABQgeH6A@mail.gmail.com>
- <2941b630-2514-4453-9d0f-a742a97c426f@broadcom.com>
-In-Reply-To: <2941b630-2514-4453-9d0f-a742a97c426f@broadcom.com>
-From: Ian Rogers <irogers@google.com>
-Date: Mon, 14 Dec 2026 11:03:44 -0800
-X-Gm-Features: Aa3M54oxZCo7T-dUC85Fxr7xAb6Hs9WwNHr2mZPJVhoUs0ql81xDVmoeLw028Sk
-Message-ID: <CAP-5=fWRD0AgdF6v70=t7sStNV8VDf-aJGj4hMLA8S-+aTsD5w@mail.gmail.com>
-Subject: Re: [PATCH v19 0/3] perf: Add Raspberry Pi AXI PMU driver
-To: Florian Fainelli <florian.fainelli@broadcom.com>
-Cc: Will Deacon <will@kernel.org>, Mark Rutland <mark.rutland@arm.com>, 
-	Dom Cobley <popcornmix@gmail.com>, Uwe Kleine-Koenig <u.kleine-koenig@baylibre.com>, 
-	Rob Herring <robh@kernel.org>, Conor Dooley <conor+dt@kernel.org>, Jonathan Corbet <corbet@lwn.net>, 
-	Krzysztof Kozlowski <krzk+dt@kernel.org>, bcm-kernel-feedback-list@broadcom.com, 
-	Shuah Khan <skhan@linuxfoundation.org>, Randy Dunlap <rdunlap@infradead.org>, 
-	devicetree@vger.kernel.org, linux-perf-users@vger.kernel.org, 
-	linux-arm-kernel@lists.infradead.org, linux-rpi-kernel@lists.infradead.org, 
-	linux-doc@vger.kernel.org, linux-kernel@vger.kernel.org
+References: <20261211073611.3162162-1-ridong.chen@linux.dev>
+In-Reply-To: <20261211073611.3162162-1-ridong.chen@linux.dev>
+From: Kairui Song <ryncsn@gmail.com>
+Date: Tue, 15 Dec 2026 03:03:55 +0800
+X-Gm-Features: Aa3M54oL8v4kKITOVEUECDuCAKWSK8C92U2Uwv6rtw8OliucO4NKPVc7eNBEP-g
+Message-ID: <CAMgjq7CDbiFoVxCmrg0ek1Gf5yh9z=-+XCZYPRLb-uAcFg0-hQ@mail.gmail.com>
+Subject: Re: [PATCH] mm/mglru: account refaults regardless of the evicting memcg
+To: Ridong Chen <ridong.chen@linux.dev>
+Cc: Andrew Morton <akpm@linux-foundation.org>, Johannes Weiner <hannes@cmpxchg.org>, 
+	Barry Song <baohua@kernel.org>, Michal Hocko <mhocko@kernel.org>, 
+	David Hildenbrand <david@kernel.org>, Lorenzo Stoakes <ljs@kernel.org>, Shakeel Butt <shakeel.butt@linux.dev>, 
+	Qi Zheng <qi.zheng@linux.dev>, Axel Rasmussen <axelrasmussen@google.com>, 
+	Yuanchu Xie <yuanchu@google.com>, Wei Xu <weixugc@google.com>, 
+	Baoquan He <baoquan.he@linux.dev>, Baolin Wang <baolin.wang@linux.alibaba.com>, 
+	Yu Zhao <yuzhao@google.com>, Kalesh Singh <kaleshsingh@google.com>, 
+	Suren Baghdasaryan <surenb@google.com>, Charan Teja Kalla <quic_charante@quicinc.com>, linux-mm@kvack.org, 
+	linux-kernel@vger.kernel.org, Ridong Chen <chenridong@xiaomi.com>
 Content-Type: text/plain; charset="UTF-8"
 Content-Transfer-Encoding: quoted-printable
 
-On Mon, Dec 14, 2026 at 10:27=E2=80=AFAM Florian Fainelli
-<florian.fainelli@broadcom.com> wrote:
->
-> Hi Ian,
->
-> On 12/13/26 17:38, Ian Rogers wrote:
-> > On Mon, Nov 9, 2026 at 12:01=E2=80=AFAM Ian Rogers <irogers@google.com>=
+On Fri, Dec 11, 2026 at 3:36=E2=80=AFPM Ridong Chen <ridong.chen@linux.dev>=
  wrote:
-> >>
-> >> Motivation & Background
-> >> =3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D
-> >> Currently, Linux lacks a standard perf-API compatible driver for the
-> >> Broadcom AXI bus-watcher performance monitor blocks on Raspberry Pi
-> >> platforms (BCM2835, BCM2711, and BCM2712). Prior out-of-tree vendor
-> >> solutions relied on custom debugfs nodes and ad-hoc kthreads, preventi=
-ng
-> >> integration with standard Linux perf tooling (`perf stat`, `perf list`=
-,
-> >> etc.).
-> >
-> > Hi,
-> >
-> > Friendly ping on this v19 series after five weeks:
-> > https://lore.kernel.org/linux-perf-users/20261109080126.417161-1-iroger=
-s@google.com/
-> >
-> > Current status:
-> > - Patch 1 (dt-bindings) has Rob Herring's Reviewed-by.
-> > - All three patches passed Sashiko review with no issues.
-> > - Dom Cobley tested v19 across BCM2837 (Pi 3B+), BCM2711 (Pi 4),
-> >    BCM2712 C0 (Pi 5), and BCM2712 D0 (Pi 500) on the Raspberry Pi PR,
-> >    and another contributor independently reproduced the v18 multiplexin=
-g
-> >    timer starvation on BCM2712 D0 and verified the v19 fix restores the
-> >    100 ms polling cadence:
-> >    https://github.com/raspberrypi/linux/pull/7671
-> >
-> > One note: looking at the list archives, Patch 2/3 (145 KB) did not make
-> > it through linux-arm-kernel (likely due to lists.infradead.org's 100 KB
-> > message limit), though it is archived on linux-perf-users/devicetree:
-> > https://lore.kernel.org/linux-perf-users/20261109080126.417161-3-iroger=
-s@google.com/
 >
-> I am intending to give this a try on the Pi 4 and will let you know how
-> it goes. Would appreciate if you could also submit the DTS patches at
-> some point?
-
-Hi Florian,
-
-Thanks for testing on the Pi 4! I just sent out a separate 3-patch DTS
-series adding the AXI PMU nodes to bcm2835-common.dtsi, bcm2711.dtsi,
-and bcm2712.dtsi (with the BCM2711/BCM2712 VPU monitor at 0x7ee00000):
-https://lore.kernel.org/lkml/20261214190113.793840-1-irogers@google.com/
-
-Thanks,
-Ian
-
+> From: Ridong Chen <chenridong@xiaomi.com>
+>
+> lru_gen_refault() only counts WORKINGSET_REFAULT when the lruvec
+> decoded from the shadow entry matches the lruvec of the refaulting
+> folio.  When a folio is evicted from one memcg and faulted back in from
+> another, the refault is dropped from the statistics entirely.  This
+> happens whenever file pages are shared between memcgs, and also when
+> the evicting memcg has been removed in the meantime: its private ID is
+> gone, so the shadow resolves to the root lruvec.
+>
+> The classic LRU accounts the refault to the memcg that owns the folio
+> now and only uses the shadow's memcg for the activation decision.
+> Reading a 200M file in memcg A, reclaiming it, then reading it again
+> from a sibling memcg B gives:
+>
+>                               workingset_refault_file
+>                            classic   MGLRU   MGLRU, patched
+>   A kept                    +48648      +0          +48643
+>   A removed                 +48648      +0          +48643
+>   read back in A            +48648  +48643          +48643
+>
+> Userspace that watches refaults to detect thrashing, such as Android's
+> LMKD, does not see these refaults.
+>
+> Account the refault to the folio's lruvec before looking at the shadow,
+> like workingset_refault() does.  The per-tier refault stats and the
+> workingset handling still require the lruvec the folio was evicted
+> from, since they feed that lruvec's PID controller together with its
+> eviction stats.
+>
+> Fixes: 3af0191a594d ("Multi-gen LRU: fix workingset accounting")
+> Signed-off-by: Ridong Chen <chenridong@xiaomi.com>
+> ---
+>  mm/workingset.c | 4 ++--
+>  1 file changed, 2 insertions(+), 2 deletions(-)
+>
+> diff --git a/mm/workingset.c b/mm/workingset.c
+> index 1504f91cdca5..475b390977f2 100644
+> --- a/mm/workingset.c
+> +++ b/mm/workingset.c
+> @@ -302,12 +302,12 @@ static void lru_gen_refault(struct folio *folio, vo=
+id *shadow)
+>
+>         rcu_read_lock();
+>
+> +       mod_lruvec_state(folio_lruvec(folio), WORKINGSET_REFAULT_BASE + t=
+ype, delta);
+> +
+>         recent =3D lru_gen_test_recent(shadow, &lruvec, &token, &workings=
+et, type);
+>         if (lruvec !=3D folio_lruvec(folio))
+>                 goto unlock;
+>
+> -       mod_lruvec_state(lruvec, WORKINGSET_REFAULT_BASE + type, delta);
+> -
+>         if (!recent)
+>                 goto unlock;
+>
 > --
-> Florian
+> 2.34.1
+
+Looks good, thanks!
+
+Acked-by: Kairui Song <kasong@tencent.com>
