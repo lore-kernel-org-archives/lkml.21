@@ -1,100 +1,54 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.160.173
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797275569;
-	b=Wm7XTKlLEyvBIrj8Mz3B/QWznyyjNIf1UUvAdzXfimIt0N53znwVxyq+Vw8nYywEoulH
-	 v/uLK+/o8UcC2tkqBd/lorbYZEPx+3ISAyKV3D9RshqahqK20WE9h8mShdJpMxXjKlBen
-	 YXCZtyWbFkkD0ztCtKjbpvkKKO6ZWAVIR3IvJQ3SBbj0wjuMIwRypCn8LaisXo2lV8dS6
-	 AGZ/533OCY54+Hct2uknFLBep9IWGow0xn/RWXCOYqKanzW2qLR8E/AgI540JDGvnSgKo
-	 UzMIypJRFpGifD0qr2aIuVRYf767DsIBVarh16hfgwC7PIfpdBrMhf3NnX60Yxk1ojg==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797275569;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
-	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
-	 Message-ID:Subject:To:Cc:Content-Type;
-	bh=Ums99SwivOmXLWQw66Bn/TWdz9/LUVxfnyekbmsLktY=;
-	b=Oz4GH1huWSYkw8iq5RIk7nWt23c3Lhao1gKJ8H3EAiv4wDmfkVuVBFjLfaSGsf3F+afB
-	 8ESm5Pt0RYEWYKlyzv2Gtsm0TCZ68ReoeSlzPQfVtGsGKjQY62ujAVeY8EL6P2qJY/nO+
-	 ojlopAIJqq7rDbswKVe7PI0Zvp11PvpQFH8qKD/B/GDQUjIEgh4kpmOxW6AVSm8igCLNG
-	 f3lmofWSS1N/4O1x97MjJXdlVkrejwq5KFZt6xP6P9rhZuoED6mE7bxfog8OEvob/Yreh
-	 eGi591fxOKsxIy0itm6mP5hRZDZA6n+zGsKQV12ZpO65ykUbaC/8aUS0MrtFYImmmuQ==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=hANysNNS;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.160.173
-Received: from mail-qt1-f173.google.com (mail-qt1-f173.google.com [209.85.160.173])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1797275585;
+	b=xNPsk09CeKLBC/ydMgKMEHLsNZzUF+5F2Rmim4ZVKs3l9uaeyhA35x2XiRwvJJBJtKo2
+	 r/zX2kTpI237b9+9kWtDlaH+Dz+qIra0iHWKuyl/5LGGmLFce7SFgG3cdrhJFgeh1FMrC
+	 GnyfoIeQ+qqb78sLXHZZw82Ql01lkI2FWJpP+h3GQ+v9UKxO7mGrqsHypux/q2UtHciy6
+	 21VAfwgNA0qXmkOEK2jQjN+S8BM0i0fSIE0699TUWy0FzNkH3RYgL+RugJwb3xV8V1o2E
+	 b3qoOfa9NO4CpyiTVw+AJhOkeZ1ranZWtnFnt+kR3ExT5CLLj2AIkDEd9hzDwJRblag==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797275585;
+	h=Received:DKIM-Signature:From:To:Cc:In-Reply-To:References:Subject:
+	 Message-Id:Date:MIME-Version:Content-Type:Content-Transfer-Encoding:
+	 X-Mailer:X-Developer-Signature:X-Developer-Key;
+	bh=/z5gFG7zDDEqk6pg3DWWlUr0rl8/+I79cNa/1TzyIlo=;
+	b=v7fUZKyuk1LPYQ3D1Fdjamusb4AwNJL2jBFDeEIMiVNyTETTBfa3Nxy03ewH+zEVfA70
+	 2IfER10x6/X3DWuewI5Q1M3g95fpCgfUit5Hhn+MxYnJzZl55/dQ6hZ9IDYDLJPArRiER
+	 tJ9au2IOixC0iMLwWcTrxBahXHxi3WSDEi8ZrZQdMPIlX+Pz0sVu4gL7XLdlN0eLCnxiL
+	 HW24zc4Bwr0wrWLHveMoTmz7c2LS6ANRB55llsHj35lbSNz4SNyBJzO0FGQzNDUskLlpx
+	 /JavdBEF+FIkjqVOorpvYo0q7gDE10Xv2VmY1f4i6D1hLb147YsYCxwBHueawDZHMCw==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="O/svQdZf";
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BB382606A31D
-	for <linux-kernel@vger.kernel.org>; Mon, 14 Dec 2026 19:12:48 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org BB382606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with UTF8SMTPS id 345A6606A31D;
+	Mon, 14 Dec 2026 19:13:05 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=hANysNNS
-Received: by mail-qt1-f173.google.com with SMTP id d75a77b69052e-55e31e33b00so33579121cf.1
-        for <linux-kernel@vger.kernel.org>; Mon, 14 Dec 2026 11:12:48 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1797275568; cv=none;
-        d=google.com; s=arc-20260327;
-        b=CPSGfUDZaa4XE7F4rONF4JKSMucXgcCq27m+UCKYF+1nix+6j7YbvcPXpoE1QbBZnw
-         ohmguHyi352b/Yv/++mLIh2hDy5MyhtiMLg73ztSvC0aMdbzY78KeJf2KzUduV3f96un
-         w5ZitLhnBm+aqk35ueRqgGQKPGG5ZBY0UiCW8t2/j8kP9vsk8RUANEg4ng4jjf8DTbv0
-         gJ4jsOBCyE5YV/WMO7Y7VVGKIIWa3bX2oWn/iBIE6VBEmv6LBPDpdnCCR7/4Dn8GxuyW
-         HMtSL/uomQRt0AeqXGN9vA68m7EB8TpU4Pa6BVA42gHmLTsb+UEkB/DhGMV8/cm8h5hE
-         fhOw==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=cc:to:subject:message-id:date:from:in-reply-to:references
-         :mime-version:dkim-signature;
-        bh=Ums99SwivOmXLWQw66Bn/TWdz9/LUVxfnyekbmsLktY=;
-        fh=DanxDxvouyLK2xLneaffyetozjsiwO+HD7MJDu2rAiQ=;
-        b=ZeraLZw1z3sI9FKdPfon+Hvv/nooLWyjnGfRXSo+9CxAqdhFmA/N/0RFo15L3HTQEu
-         sQ3sMMCsICMJka2e4COa89beyVmoycKL+k9mIvwOTcHyMoTkZjQNbDgeaoCODTgVbcvn
-         fc5HlgUJ1KuBdCrKpS6LZOa1YSVQYpp9uuiVSXvCxetMpwfiAISkG1GgoUVZPsGbuY2b
-         B8BC/gaqo/Y76AoIA5O39ghC0h/Gpn7JWVuWp5mNQ+BFLDjUqXwwRMmaLm0KNRsFv+gY
-         mr2+K+iI1+QTlzwCX76uexi/YY/GDDuLamTZe9nWNqGEUGl1otRG22B1K4dyMNqRiNXs
-         vsjw==;
-        darn=vger.kernel.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797275568; x=1797880368; darn=vger.kernel.org;
-        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
-         :references:mime-version:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=Ums99SwivOmXLWQw66Bn/TWdz9/LUVxfnyekbmsLktY=;
-        b=hANysNNSkSOu6SHod7wWARC1X/XJUlC0uRphajW1KqC3Zy2O8EgLofHrdGClt/AZqQ
-         6qPTaBJuAirEHvIjG7y250f6gTeaPIVyy1q85dE9PZVtSn2jpY8AA0hUfU3V3qFVN8FQ
-         WnvAqKSK0OUcNE95yefX3L5J4OKJvcUEIge8rBkUUbRMt5RhTr50fNi49seykEAFSGhz
-         rRTSr3Q1lV3o1dyMXgt0BhQW2BdhfTf/O05zH3iJ3E7XOpZGQRVbjPFRPYH2uFynPQT/
-         kC/lb6F958S0qDWGsqdFF/JenTHty1Fc55qbVXiVcvXdRKuHfSmqhrmx3/wjJdzgr85b
-         eheg==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797275568; x=1797880368;
-        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
-         :references:mime-version:x-gm-gg:x-gm-message-state:from:to:cc
-         :subject:date:message-id:reply-to:content-type;
-        bh=Ums99SwivOmXLWQw66Bn/TWdz9/LUVxfnyekbmsLktY=;
-        b=pjIztXDquGQSC1cl1qPAvg/fZrGJxbWYtLEjuCq+PFEAiMW8McC2z45iJMruBC0Pq9
-         Z6iUu0rBbtb7mif4wpixcwRkC+FPiQN/gvDnlW1N32XYRPLaWbCRLiY4WKody6/joXV4
-         k5RzsNtdaifxUmyAztqJTVAUjbmFFnvqYfQ6jvT/4CV3jTVIKNTGXj8HT0/NEQJCLHtf
-         qHosrTc0qzvxjIm6l/xY7QCvwND/Uary9IN459AeO/WetBuD/Cf8VNkOnyh6oza2hdfC
-         h0WekjuGTGWZdtSZnceXecJELWnVSg1ZxA47JQpwwGDTYUrvv3lmR023XphVJ3aR3ITN
-         /1dg==
-X-Forwarded-Encrypted: i=1; AL+hErHdap0bu89PVZY7lIQxVcboTfmffsnFH0OcEVcYear8yMiuyzstV34CeiwSx4Nwc8L9ht03OF76qle7oZA=@vger.kernel.org
-X-Gm-Message-State: APuU4Z/5ejSCjkwQyKNWPWDX0QwIIqVHdVHqDnLSEyZYYAnSmHozmY4W
-	JEW97dDA8JiSfkXX442EjrD6zu5rPsH1Oxz7Eq0z230mkfMuYkWjqQ5PP27E3jwJAAinon6sW8R
-	FXJDgPIhXUbLemDP4eMaRdTGgn30N5Cw=
-X-Gm-Gg: AZFdTZf09Vwya7++aShbJ0xV7O1SI84mV3s3MN4DupjuXo0VO8Ib1Bln05/6U/AGmOs
-	VFHM88fKQhWDRjhPtOWuMDvMxUHuI1zsDcc+bG4sQkBeFi2T+csaJ0SJGWEsBdbmLvnpCORkB/J
-	iS9376o4QBw6084NiCZeq9HYpZJiJGE+j6spRYG2NhRGjASafamDz7EJmO4VjNv7GvTUeFc0V6O
-	EXmqnsdvCyt33WmKI5cLWblltRrxSNHoQlAH3D1t4jTRPKpS0ZJfXnch/vjgZsUtqwMtwxuk5pM
-	rMVaeHpqxwfe2ZxITSqEGK7oiLJ0JigROquggftziyRWuQPlUDhrnHjJ4NOnhPgndgJF2Ih34uj
-	eNyy45rdG4nbPtYIMMnhVDH2FQ0CSwdtkYIlD2x0y72JlYtI6nUbMzWz+ns3aEgstSQMFbzocOw
-	==
-X-Received: by 2002:a05:620a:370b:b0:93f:57c5:3e38 with SMTP id
- af79cd13be357-94afdf073eemr1541821085a.65.1797275567700; Mon, 14 Dec 2026
- 11:12:47 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=O/svQdZf
+Received: by smtp.kernel.org (Postfix) with UTF8SMTPSA id 8ED741F00936;
+	Mon, 14 Dec 2026 19:13:04 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797275585;
+	bh=/z5gFG7zDDEqk6pg3DWWlUr0rl8/+I79cNa/1TzyIlo=;
+	h=From:To:Cc:In-Reply-To:References:Subject:Date;
+	b=O/svQdZfJux7qf/EKXMZoG4zAZ/MdJU5KVl2yT5vDmtk/PqKC9AUwminpV1fMQPbt
+	 tb/fbfUcaaGRi2lwsVqUOoPi267n5MKXwX05i43H81oAFXKlpVRkUKf29NDRiTWtMt
+	 sjvawea4SG8BCMWqt22a1X1cop0PCAVytbpOnoM/gaKxxUAlXy4hs7trHcymAXMB2Q
+	 zSBMuqQC6F0FfWHFOh127XVKAT5A8nlB8CYoe22T7mTwodLansZ8dAV/MXAXu1uleg
+	 B/8vug7P3kPHx3FYbaw38U9eVY7GmWV+WL7X5Ec8H+tnsXDh51IGJUlR3NXu4u4GHX
+	 FVpGfd0XLtrag==
+From: Nicolas Schier <nsc@kernel.org>
+To: nathan@kernel.org, liushuai <770722922@qq.com>
+Cc: linux-kbuild@vger.kernel.org, linux-kernel@vger.kernel.org
+In-Reply-To: <tencent_FDF5C602F70752FC57BD7A0CF7EEDD51C107@qq.com>
+References: <tencent_FDF5C602F70752FC57BD7A0CF7EEDD51C107@qq.com>
+Subject: Re: [PATCH] scripts: diffconfig: return failure on input and
+ argument errors
+Message-Id: <179727550552.1988161.1316339048142620518.b4-ty@b4>
+Date: Mon, 14 Dec 2026 20:11:45 +0100
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -104,30 +58,46 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <20261213-iris-pm-irq-fixes-v1-0-f056af12509f@gmail.com>
- <cqJ7WiBeRvWjRYLwGdIA0qDGq1RTPaWvYO1E9RRwErbk-FA2z7AoYIfG621GUiq4jAOQ8BOSRob_SREUGusL6g==@protonmail.internalid>
- <20261213-iris-pm-irq-fixes-v1-3-f056af12509f@gmail.com> <9b4c91fb-84b7-43ca-9fa8-8d33db306468@kernel.org>
-In-Reply-To: <9b4c91fb-84b7-43ca-9fa8-8d33db306468@kernel.org>
-From: Lorenzo Golluscio <gollusciolorenzo@gmail.com>
-Date: Mon, 14 Dec 2026 20:12:36 +0100
-X-Gm-Features: Aa3M54pGttlsdMrYSjP7iKj3L4ntAGBY9VxQ_4zcSDgobAoRvQikuxHtSQrrlpM
-Message-ID: <CALemegFWE6V6vb9QS=iF2BS46eyZjSAAVTxS4xOwruH1x4cSbA@mail.gmail.com>
-Subject: Re: [PATCH 3/4] media: qcom: iris: Fix IRQ deadlock and race with VPU power-off
-To: "Bryan O'Donoghue" <bod@kernel.org>
-Cc: Vikash Garodia <vikash.garodia@oss.qualcomm.com>, 
-	Dikshita Agarwal <dikshita.agarwal@oss.qualcomm.com>, Abhinav Kumar <abhinav.kumar@linux.dev>, 
-	Mauro Carvalho Chehab <mchehab@kernel.org>, Konrad Dybcio <konradybcio@kernel.org>, 
-	Dmitry Baryshkov <lumag@kernel.org>, Hungyu Lin <dennylin0707@gmail.com>, linux-media@vger.kernel.org, 
-	linux-arm-msm@vger.kernel.org, linux-kernel@vger.kernel.org, 
-	stable@vger.kernel.org
-Content-Type: text/plain; charset="UTF-8"
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+X-Mailer: b4 0.17-dev-96b3f
+X-Developer-Signature: v=1; a=openpgp-sha256; l=742; i=nsc@kernel.org;
+ s=20250924; h=from:subject:message-id;
+ bh=zZqDTEfiyj4xyDvNgV9d+0sIqUN1fiUAhjJv+8VZhoU=;
+ b=owEBbQKS/ZANAwAKAQdSCnAWJhJpAcsmYgBrID94aroDeWAOu/gGrdyVApAi/XNF94FP3UPQH
+ OMCBZ4HXhKJAjMEAAEKAB0WIQSHQTenhzckp4G+wsYHUgpwFiYSaQUCayA/eAAKCRAHUgpwFiYS
+ aW/dD/9kXs84VObmqRVOsPFq5H0UI0FcJuHoUe3BbAEyT+YfezVWnrTjv1krxKWxfFhjo4r1ebD
+ 6sC9XtTHftCn6CJ7pg8kHLB70Zep7k3c8hPcJ+/NHPXECjbhtJ7degJWv9eBuvyGCWjlZjfO+1F
+ Ui4307DhAkwU9snZcnYSq1njfZrrNub2/7Huw8F6VKOXxjdf8zgzFYlgBbebzuQ1QwpHEsdS9ZP
+ ZKgQxUu5yy6TMJ+C9GxNUIjFSqIFOQTIoHHHEUAmTUUwPeRdH8AMinpQYs8jqAw1TsSY+yxgjXO
+ 68SJMIs1Y44Kv2rmPYcOS0ci1BFuFu1ELnpdECIMsz4CKAgL3INh759EzCsySIwxwCcVpPCcYOL
+ 6ZSecFKLBU4OOhmEh8vGuvZGTbG8Ql4V9YceCY/49SQuv9N7Siy1edvw48hQrWjIrVjetYbAAd6
+ Op31X1HfldTiK0zeXZwK8a8WLXME3v1XdSYHRqvNdveCWsRGB7UuUfF/4elVyF6Q86haCEfoHdi
+ ZGlx2/IleC7072ZgQffcEOy3oRVoMs/gV8s1924XX4Vge39eWDmvPZYE1nSxg85dTHXFaIVjXkI
+ plg85Kt3PUfprlGozZhESohGSPnsoy2FmcOL2+K7sgXAlpFy/gtEH1ZExL+3BFCCt9pjQ5TBH5z
+ jS21/dhX7IKd0EQ==
+X-Developer-Key: i=nsc@kernel.org; a=openpgp;
+ fpr=18ED52DBE34F860EE9FBC82B7D97093255A0CE7F
 
-Hi Bryan,
+On Sat, 12 Dec 2026 18:44:18 +0800, liushuai wrote:
+> scripts: diffconfig: return failure on input and argument errors
 
-Appreciate the pointer. I'll drop 3/4 and rework the locking separately.
+Applied to kbuild/linux.git (kbuild-next-unstable), thanks!
 
-Patches 1, 2 and 4 apply cleanly without 3. I'm happy to resend
-them as a v2 with the collected Reviewed-by tags if preferred.
+[1/1] scripts: diffconfig: return failure on input and argument errors
+      https://git.kernel.org/kbuild/c/a39aa914
 
-Thanks,
-Lorenzo
+Please look out for regression or issue reports or other follow up
+comments, as they may result in the patch/series getting dropped,
+reverted or modified (e.g. trailers).
+
+Patches applied to the kbuild-next-unstable branch are accepted pending
+wider testing in linux-next and any post-commit review; they will
+generally be moved to the kbuild-next branch in about a week if no
+issues are found.
+
+Best regards,
+-- 
+Nicolas
+
+
