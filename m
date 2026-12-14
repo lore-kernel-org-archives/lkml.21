@@ -1,58 +1,57 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=117.135.210.4
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.70.43.167
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797254883;
-	b=uicw6PQOvg4EQNTqKhFti9SpgYdn6YWjT6jUdn83/K+AQyt+xdjXB5JhIjUD7cnI9WZI
-	 YGlITfZkNZshBH9F75xASA58YDjXrLDC40NnJB89TF/99SPKWdzRYyvJI3U64Ug/8Eayi
-	 /FY9X+FccBKwjWuJD4FJHVrF2pXsyQL4/ROhmfqu5hWONCe9v/OuafKqOyJ1Hzg+P3Bge
-	 iPUqR1O0888+icMQpJkt2KjBAL7a3WQLDuTx9AMYMky9UD42apvOM5TLTSHI3NSm5S8Z5
-	 IrLmLj4jRK7th5QSlshYVv3DkOW6jTzM4z1StOZy1//lO+tC8RJZATARob7tPmRF4zQ==
+	t=1797254887;
+	b=i5u3zKzSJRpRXzCznkbAnKk8um3uLIRwvVewJdFUqXzu6tzw1h4MW1POeti4ZXdcwfuH
+	 qUhuRLMA29klXDeMBuwkaDPMFfx/PnWFP3qnLxt9mRtZP4/A0bXVAbOZJU7hCb5yBcugO
+	 F0MLYS89ttrVGSRD3FBwnC9qq4taaNUHd8fxXd5BRBCOoMQEN9be3aY1lGojeCx2slBOn
+	 +IVCh8QjsZtFZugswedLNPKE4w2OA5FdEAoeCIkIqhqlWmcukjgCQ14RfHJm7ZdLtpsra
+	 MJ3IvJkc58WZV96F/Y/YIT7OPzLJO6zdQM4OEBqRxVKFGGDyBMBC2/gNv0wZ86EEOcQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797254883;
-	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
-	 Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding:
-	 X-CM-TRANSID:X-Coremail-Antispam:X-CM-SenderInfo;
-	bh=labOZ+m1KYCOGi9h6Kpwxc98jBeWhtt/XLdXfpUJEd4=;
-	b=k8fFNrdKb0GzdeyepmcoukRPdXMfbsgiP9gMfwAzHUA7S1BmpMRqwdYdLpn2TsA+hwtV
-	 p9wi/qI9W/SDCsVphTnWqWaMTBMKRy3inr6Kc1inGeu7mAgHTjWEmNUZ//1zy6lmHSngC
-	 l82gIU/eofmH1A9jEvmUEs8jMoyvYmUiBNgphZuBwwNi02ERccGae6DCZVaBe5uv6Oeri
-	 AUgwtacugkfO1R8ZZAWSXq7U4RxNSD/YVaF6aq69kOq2xLpyTVG6/LLapJaH0yo0E/LEB
-	 8OhGstRb0BFkYIu88q4EQzht2tr5Fhf7Aw2QfPvaO5lNgQtD5hhxzCyOlRNQJAzXCHA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797254887;
+	h=DMARC-Filter:DKIM-Signature:Date:To:From:Cc:Subject:Message-ID:
+	 Feedback-ID:X-Pm-Message-ID:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=XlG/wKqqTVG7leGgA6r80CagSpd90pYOSxinKXy2pQI=;
+	b=Fzbra0Awyi0ytxzUPARZB89wEPxpxp+9e6EV+3g6bH0qmVfLWty9HR+Fb6CoWqTTgzkP
+	 s5/LRsAd6SOqy+aoSuAfbeX+FC2Rvf76ufYboe/rnf2rzGBY+sIbMioYKGvUNO4emkFd8
+	 h7F3Gbn1QawIdmciZh3bEih2gWdKLlbwS3Kty+qEUGYLHInIAVDVY19JrADbh6uTDsBSX
+	 R/+wEmzBMMT9KE19xiP/1W4Bc7GVzgUykdACi/vZ9y4hgb8zZsoXyJws7RYzg45EXpJ8i
+	 viNMRiSlLSpxGNOkLBWmD4JHtzfen1aBbzEFkTogOmvzi02VvQ/P3EfF313OQKO0R5g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=163.com;
-	spf=pass smtp.mailfrom=163.com;
-	dkim=pass header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=X3IHyURX;
-	arc=none smtp.remote-ip=117.135.210.4
-Received: from m16.mail.163.com (m16.mail.163.com [117.135.210.4])
+	dmarc=pass header.from=proton.me;
+	spf=pass smtp.mailfrom=proton.me;
+	dkim=pass header.d=proton.me header.i=@proton.me header.a=rsa-sha256 header.s=5zqdj7dwlnfjlku5jhrba3mdru.protonmail2 header.b=uQbagq9B;
+	arc=none smtp.remote-ip=185.70.43.167
+Received: from mail-43167.protonmail.ch (mail-43167.protonmail.ch [185.70.43.167])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5FFDE606A31D;
-	Mon, 14 Dec 2026 13:28:00 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5FFDE606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=163.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=163.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AC212606A32C
+	for <linux-kernel@vger.kernel.org>; Mon, 14 Dec 2026 13:28:05 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org AC212606A32C
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=proton.me
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=proton.me
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=X3IHyURX
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=163.com;
-	s=s110527; h=From:To:Subject:Date:Message-ID:MIME-Version; bh=la
-	bOZ+m1KYCOGi9h6Kpwxc98jBeWhtt/XLdXfpUJEd4=; b=X3IHyURX/QalZQd62V
-	+uooj489hEt09is6IBmhIBzxN/NYRDk/peeB92kdrl8FeK16VAToKpyfS0aJgQJc
-	I+v80hfjHBApyesC3VfHpZUsOWUfrzw3VvmDvgYro4Xw4NchZVHkJgijms2hfIWQ
-	TnxGhdfqtg4b53zt0rrrzVMlA=
-Received: from user-VMware-Virtual-Platform.localdomain (unknown [])
-	by gzga-smtp-mtada-g0-1 (Coremail) with SMTP id _____wDnDyHN7h9rRJalOg--.5496S2;
-	Mon, 14 Dec 2026 21:27:41 +0800 (CST)
-From: Ziheng Wei <zihengw03@163.com>
-To: Florian Fainelli <florian.fainelli@broadcom.com>
-Cc: Broadcom internal kernel review list <bcm-kernel-feedback-list@broadcom.com>,
-	linux-rpi-kernel@lists.infradead.org,
-	linux-arm-kernel@lists.infradead.org,
-	linux-kernel@vger.kernel.org,
-	stable@vger.kernel.org
-Subject: [PATCH] platform/raspberrypi: vchiq: fix instance UAF in vchiq_dump_platform_instances()
-Date: Mon, 14 Dec 2026 21:27:41 +0800
-Message-ID: <20261214132741.227923-1-zihengw03@163.com>
-X-Mailer: git-send-email 2.43.0
+	dkim=pass (2048-bit key, unprotected) header.d=proton.me header.i=@proton.me header.a=rsa-sha256 header.s=5zqdj7dwlnfjlku5jhrba3mdru.protonmail2 header.b=uQbagq9B
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=proton.me;
+	s=5zqdj7dwlnfjlku5jhrba3mdru.protonmail2; t=1797254883;
+	x=1797514083; bh=XlG/wKqqTVG7leGgA6r80CagSpd90pYOSxinKXy2pQI=;
+	h=Date:To:From:Cc:Subject:Message-ID:Feedback-ID:From:To:Cc:Date:
+	 Subject:Reply-To:Feedback-ID:Message-ID:BIMI-Selector;
+	b=uQbagq9BQiNq0TDH9Nt7+k6Q7msLkQAZJ/32E5+HyN+BauV83w+yDyVLH5+OLy7u2
+	 c3XuA1LlOv4EVzjXOvnxIvPB8owfO8HZUTVrmoQb6ur4IuQK9EQJrj7MUabWXog4l+
+	 3C7Zjk1BuLRdGKTPPiB8x/gk/DzJfMkwOUF2JVmNREyeySm3pRfRJ3Sp1pIkjpZImg
+	 7X6ndkD7hYcKqGyY6ur2ehOmoYJe4eJ4ad21usliOuZTiex47Tzlk7BD7vcRwMnGfz
+	 6FRAyMHt2TcUOGregS4SAPe887dcJSlJSelZPQHO5taw+bccqr34b6Bq1PMgAdg0zK
+	 ++sgsK/+FfGOA==
+Date: Mon, 14 Dec 2026 13:27:58 +0000
+To: "ilpo.jarvinen@linux.intel.com" <ilpo.jarvinen@linux.intel.com>
+From: contectforbusiness@proton.me
+Cc: "wbg@kernel.org" <wbg@kernel.org>, "linux-iio@vger.kernel.org" <linux-iio@vger.kernel.org>, "linux-kernel@vger.kernel.org" <linux-kernel@vger.kernel.org>
+Subject: [PATCH] counter: intel-qep: reject non-memory BAR 0 in probe
+Message-ID: <8oFXYsSVzQsW55G_cQk82UdHJMMjSisJhYI5SsJkSk6K7I87rzc1K3zFvCpG9ntnP2sVWruczWzovF1WxnjLTwFSm0dac2lF20GWIEEclgM=@proton.me>
+Feedback-ID: 147676893:user:proton
+X-Pm-Message-ID: 37f1f63b410efb38c1643b3b15722332f4ff1693
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -62,120 +61,61 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-X-CM-TRANSID:_____wDnDyHN7h9rRJalOg--.5496S2
-X-Coremail-Antispam: 1Uf129KBjvJXoWxGF13trWkWr13tryfWF1xKrg_yoWrZF1UpF
-	WDuFy8JryUJr45twnrXF4UCr1rWws0q3y3urykA3ZIv3W2vr9IvwsFkryS9rs0yrs3X3yD
-	XrWaqrs8u3yUCw7anT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
-	9KBjDUYxBIdaVFxhVjvjDU0xZFpf9x07jyCJPUUUUU=
-X-CM-SenderInfo: p2lkv0ljzqjqqrwthudrp/xtbC7Q6R4Wsf7s4d4QAA37
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 
-vchiq_dump_platform_instances() scans state->services[] for entries with
-service->base.callback == service_callback (used by character-device
-clients), drops rcu_read_lock(), and then dereferences and writes to
-service->instance outside RCU protection.
+intel_qep_probe() maps BAR 0 with pcim_iomap_region(pci, 0, ...)and then un=
+conditionally calls intel_qep_init(), whose first
+access is a readl() of QEPCON (offset 0x00) on the resulting
+cookie. If BAR 0 is an I/O-port BAR, pci_iomap() returns a port
+cookie rather than an MMIO mapping, and readl() dereferences
+that tiny cookie instead of issuing port I/O, faulting in
+probe.
 
-Concurrently, character-device teardown in vchiq_release() (which does
-not hold state->mutex) and kernel-client teardown in vchiq_shutdown()
-terminate the instance's services and free the vchiq_instance with
-kfree(instance) without waiting for an RCU grace period, while freed
-services remain reachable until kfree_rcu().
+Normal PCI ID matching never binds this driver to such a
+device, but driver_override can force it: probe ignores the
+device id, so the dummy override id does not stop it.
 
-Hold state->mutex across vchiq_dump_platform_instances() to serialize
-concurrent dumpers touching instance->mark, skip VCHIQ_SRVSTATE_FREE
-services, keep the seq_printf() and instance->mark accesses inside
-rcu_read_lock(), and wait with synchronize_rcu() before kfree(instance) in
-both vchiq_release() and vchiq_shutdown().
+Reject the device with -ENODEV unless BAR 0 is IORESOURCE_MEM,
+checked after pcim_enable_device() and before the BAR is
+mapped (and before pci_set_master()). This mirrors the
+existing validation in xillybus_pcie and the analogous ioat
+fix, which place the same check between enabling the device
+and mapping its BAR.
 
-Compile-tested only on x86_64.
+No Fixes tag: this driver never validated the BAR type, and
+no introducing commit is claimed. No syzbot report exists for
+this driver; this is a proactive fix for the same pattern.
 
-Fixes: 3c27a36f2711 ("staging: vc04_services: use kref + RCU to reference count services")
-Cc: stable@vger.kernel.org
-Signed-off-by: Ziheng Wei <zihengw03@163.com>
+Testing: reproduced in QEMU (GitHub Actions run
+https://github.com/thisisforlearn/kproof/actions/runs/48394127917):
+force-binding intel-qep via driver_override to the piix3-ide
+function 0000:00:01.1 (I/O-port BAR 0 at port 0x1f0) page-faults
+in intel_qep_probe (readl on the port cookie;
+CR2=3D0x101f0 =3D 0x1f0 + PIO_OFFSET 0x10000 + QEPCON 0x00); with
+this patch the probe rejects the device with -ENODEV and no
+fault. checkpatch --strict: 0 errors; git apply --check clean.
+Harness: https://github.com/thisisforlearn/kproof
+
+Signed-off-by: Vaibhav Agarwal <contectforbusiness@proton.me>
 ---
- drivers/platform/raspberrypi/vchiq-interface/vchiq_arm.c | 11 ++++++++---
- drivers/platform/raspberrypi/vchiq-interface/vchiq_dev.c |  2 ++
- 2 files changed, 10 insertions(+), 3 deletions(-)
+=C2=A0drivers/counter/intel-qep.c | 5 +++++
+=C2=A01 file changed, 5 insertions(+)
 
-diff --git a/drivers/platform/raspberrypi/vchiq-interface/vchiq_arm.c b/drivers/platform/raspberrypi/vchiq-interface/vchiq_arm.c
-index 8823d9526fbe..434f1321b8e0 100644
---- a/drivers/platform/raspberrypi/vchiq-interface/vchiq_arm.c
-+++ b/drivers/platform/raspberrypi/vchiq-interface/vchiq_arm.c
-@@ -409,6 +409,7 @@ int vchiq_shutdown(struct vchiq_instance *instance)
- 	dev_dbg(state->dev, "core: (%p): returning %d\n", instance, ret);
- 
- 	free_bulk_waiter(instance);
-+	synchronize_rcu();
- 	kfree(instance);
- 
- 	return ret;
-@@ -858,13 +859,15 @@ void vchiq_dump_platform_instances(struct vchiq_state *state, struct seq_file *f
- 	 * marking those that have been dumped.
- 	 */
- 
-+	mutex_lock(&state->mutex);
- 	rcu_read_lock();
- 	for (i = 0; i < state->unused_service; i++) {
- 		struct vchiq_service *service;
- 		struct vchiq_instance *instance;
- 
- 		service = rcu_dereference(state->services[i]);
--		if (!service || service->base.callback != service_callback)
-+		if (!service || service->srvstate == VCHIQ_SRVSTATE_FREE ||
-+		    service->base.callback != service_callback)
- 			continue;
- 
- 		instance = service->instance;
-@@ -879,7 +882,8 @@ void vchiq_dump_platform_instances(struct vchiq_state *state, struct seq_file *f
- 
- 		rcu_read_lock();
- 		service = rcu_dereference(state->services[i]);
--		if (!service || service->base.callback != service_callback) {
-+		if (!service || service->srvstate == VCHIQ_SRVSTATE_FREE ||
-+		    service->base.callback != service_callback) {
- 			rcu_read_unlock();
- 			continue;
- 		}
-@@ -889,7 +893,6 @@ void vchiq_dump_platform_instances(struct vchiq_state *state, struct seq_file *f
- 			rcu_read_unlock();
- 			continue;
- 		}
--		rcu_read_unlock();
- 
- 		seq_printf(f, "Instance %pK: pid %d,%s completions %d/%d\n",
- 			   instance, instance->pid,
-@@ -899,7 +902,9 @@ void vchiq_dump_platform_instances(struct vchiq_state *state, struct seq_file *f
- 			   instance->completion_remove,
- 			   MAX_COMPLETIONS);
- 		instance->mark = 1;
-+		rcu_read_unlock();
- 	}
-+	mutex_unlock(&state->mutex);
- }
- 
- void vchiq_dump_platform_service_state(struct seq_file *f,
-diff --git a/drivers/platform/raspberrypi/vchiq-interface/vchiq_dev.c b/drivers/platform/raspberrypi/vchiq-interface/vchiq_dev.c
-index f1c9c0d4b96a..c82d14ba14d1 100644
---- a/drivers/platform/raspberrypi/vchiq-interface/vchiq_dev.c
-+++ b/drivers/platform/raspberrypi/vchiq-interface/vchiq_dev.c
-@@ -10,6 +10,7 @@
- #include <linux/slab.h>
- #include <linux/compat.h>
- #include <linux/miscdevice.h>
-+#include <linux/rcupdate.h>
- 
- #include <linux/raspberrypi/vchiq_core.h>
- #include <linux/raspberrypi/vchiq_arm.h>
-@@ -1305,6 +1306,7 @@ static int vchiq_release(struct inode *inode, struct file *file)
- 
- 	vchiq_debugfs_remove_instance(instance);
- 
-+	synchronize_rcu();
- 	kfree(instance);
- 	file->private_data = NULL;
- 
--- 
-2.43.0
+diff --git a/drivers/counter/intel-qep.c b/drivers/counter/intel-qep.c
+index 3181da4..d7c4c3d 100644
+--- a/drivers/counter/intel-qep.c
++++ b/drivers/counter/intel-qep.c
+@@ -392,6 +392,11 @@ static int intel_qep_probe(struct pci_dev *pci, const =
+struct pci_device_id *id)
+=C2=A0 if (ret)
+=C2=A0 return ret;
 
-base-commit: 0c2bc7e77f8a46125d6da37a048612fe7dd4be24
++ if (!(pci_resource_flags(pci, 0) & IORESOURCE_MEM)) {
++ dev_err(dev, "BAR 0 is not IORESOURCE_MEM\n");
++ return -ENODEV;
++ }
++
+=C2=A0 pci_set_master(pci);
 
+=C2=A0 regs =3D pcim_iomap_region(pci, 0, pci_name(pci));
