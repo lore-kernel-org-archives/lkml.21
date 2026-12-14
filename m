@@ -1,55 +1,53 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797239279;
-	b=ScWBBBSAdU/6aPmbAag1dweUC5klmoo9cEAiUyN/ADGWtEmOZ6dxfNR2oG7LkOB8yISd
-	 PeuIK//Eub6eudhEGEG9y666mQDJASvpVqfrrFeNtu3zqrPX4HxVV3XNSDFGcquOpIgQQ
-	 GVOUkypbnSMwE4HLbjmI3VBn5SMpFE6aaTsYb+WM/fiYGq9jsbrwdndhNWycnjUb1Xnst
-	 fzqIjUsIZ/LYHnYyQNuB4pv4eN1BWVaNlrWAr4IFQXp76/GgjbOO+0Dvb0bIGJ3/hd6UM
-	 1QhsM6CefKJOi3sqoIem/29//QtgQQHhe2recO9Js3z39D7UtMWZfh+RnotB4H9s5Ng==
+	t=1797239281;
+	b=yPropQ2mOeac1E/ctrITmubiTXRC4NSjKPwHNm9b2lGia9KsEMdfemayzN0zVqw0x2kv
+	 MyfZWz+cMw6ffgZ616eu2RFHAxAUBv9srd5H7aqlTnBZbxV9HuHc11dVQHj0IY0KhB8qq
+	 zAyIjhBeRkXVWz0dT2tcJ3wcRxao41iufr6o868YgBWDTSo47bRaV73fhyV2GqiLdh+vj
+	 6TwytQdxvpmVdRuEK9JneUI6XQIFLhf6JZLvPDWuNhjelsnG5IX7DTahpK6yLdJpJWLV5
+	 RWfa5tWOq6q7z9mTpo4aq1BVuXM6LDVolinCEpL+O0EClifheL/sKqg8X2gMgxnQdSw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797239279;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797239281;
 	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
 	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=FabkAYaLw+ATq6099YhlEuaIjHHvAP1DRkYL61rrhXE=;
-	b=C03JjthssDNt3vHY27Ft/8ufqgTB0pj7ZLF19EsghBGL6PKRPr5ud09AWerz5kEQGzkJ
-	 OsXQi/9ur4omXzq5CfA0N4EZV1TEPhwYQfjSw9b7sz5VNG5qynnljBQymtSlsQ6+s8YAm
-	 6//r2dA9iDWhhHLqtLgPBx27OnAfsAhr5sXpJ58LZ3SFTa8szC849KWZLXKV076TGECLe
-	 QCltKh9U5Qf0Haf9wODqenwuaJuLKs45NYRG4ntjTPtNkrOBuND5qUVHWeolfnTvhqkoo
-	 VzUZDeOZko0uqfC1E7uAzCG7t1r7hUvjhG1MUWgdCp8JaP+/ePweV18J3hSda5bvdOA==
+	bh=Yv4fBgAygO20L0iTaw+/0i+fN5eN5ARzEbrKG2KTQoU=;
+	b=mZ6EztLI2SbWd+xGV4lkBwI93lp5NONZ5lD/erO2+fCRmwMKpWdsrjKqUrkZWc/1VvOh
+	 Wk2v2EJ0+Yl4WwLHHt1HZ7JKWviCqUrI/K28rw2aEf5yTB4rNB0aVOErEM0804u+3XTme
+	 HInWOhXsnjrdBisVVM3D3bCKbsmh9wNZ9oSYpRWCIPsAo/TCn8uijz7KVISl0V1wu0GnT
+	 v6/beYRZqVUDRjMXn0OO5oFYKgcnTtkY8mWWqfkFgHXgfXh8BXCp5fPbM+FmTTO7N46/V
+	 Je8WEQ5NnWLix0bJB9H+AHe7LPn8WIVdb1XNwWxHK90dRBqCwPzKMCXQ3ZjuQKpNemQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=OscgLwSA;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=DTcKQ1mb;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 07EEE606DDAB;
-	Mon, 14 Dec 2026 09:07:59 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0ED97607040F;
+	Mon, 14 Dec 2026 09:08:01 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=OscgLwSA
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 1DA9C1F01565;
-	Mon, 14 Dec 2026 09:07:57 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=DTcKQ1mb
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 46CD01F01D63;
+	Mon, 14 Dec 2026 09:08:00 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797239278;
-	bh=FabkAYaLw+ATq6099YhlEuaIjHHvAP1DRkYL61rrhXE=;
+	s=k20260515; t=1797239280;
+	bh=Yv4fBgAygO20L0iTaw+/0i+fN5eN5ARzEbrKG2KTQoU=;
 	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=OscgLwSAHxNljtZzqreE310pUiyF/ayAQbldHNgaIxFdnkQftpHW0EDTYVKVs1zNB
-	 cAIP4zzwRM9RZNNv9xDTDJvPmqJRNLFBmunLk1UB3gy2GG07RgEOsIxAMZM3dDlVYP
-	 nvVo6eGf1P4auKthGnzY/upcf81zN5qEX1rrZ+vc/vSMpa9P9pW5GtLD9mdTvJqkgk
-	 JBifJwN8nRxiOCK5pDAbkrfwp13MVO7RYdbMgQVggVcd2Tdj7rSD3iiOFPwjWyek8W
-	 z2cfE7gTKJt71zbiiNY9xjE59vBH6U3j9zDKmy/WSNBpuKad0KSkhsEm3vK9y3zMRS
-	 h1Z8G+GRaSJiQ==
-Date: Mon, 14 Dec 2026 10:07:55 +0100
+	b=DTcKQ1mbfvDhcssmCpsQJH/+BW/hTnVOnlThqtpJH6nnuyMbnmzxlu4SuK6oftUuO
+	 sxf2P53QQJqRKNTiekaJAoE8b+40bikBTjBQPAUUDxCpXD0/7vsFLIxMlr84oEknvn
+	 cFOE83hWT0aBCBFU25mDtcwCXY+AA4kx+usAetNDMcFahg3NDruqYTAWfa7hDN1H8A
+	 O2fm4ydk6gBtP195y9eny8f0HDT6StoULeOyiR6tiz29scl/0Pujbp88j3et2zU3xL
+	 nGYqzvcWkqUDPACC487KMBfRPra1Xy2WxEUVrHiK61PTd6gafW8toilvyFa5pX22fS
+	 KfogiXdbvnSvQ==
+Date: Mon, 14 Dec 2026 10:07:58 +0100
 From: Krzysztof Kozlowski <krzk@kernel.org>
-To: Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>
-Cc: Maarten Lankhorst <maarten.lankhorst@linux.intel.com>, 
-	Thomas Zimmermann <tzimmermann@suse.de>, David Airlie <airlied@gmail.com>, linux-kernel@vger.kernel.org, 
-	Ruben Wauters <ruben.wauters@linux.dev>, Simona Vetter <simona@ffwll.ch>, dri-devel@lists.freedesktop.org, 
-	stable@vger.kernel.org, Maxime Ripard <mripard@kernel.org>
-Subject: Re: [PATCH] drm/gud: initialize backlight pointer before it can be
- used
-Message-ID: <20261214-pretty-solid-rhino-ab5ca3@quoll>
-References: <20261212144413.3789915-1-yuanfuxie@stu.pku.edu.cn>
+To: Hao Jiang <haojiang@stu.pku.edu.cn>
+Cc: Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>, 
+	Mauro Carvalho Chehab <mchehab@kernel.org>, linux-media@vger.kernel.org, linux-kernel@vger.kernel.org
+Subject: Re: [PATCH] media: m2m-deinterlace: unregister device before m2m_dev
+ release
+Message-ID: <20261214-steady-miraculous-pegasus-fb8686@quoll>
+References: <20261212093058.2754278-1-haojiang@stu.pku.edu.cn>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -61,50 +59,62 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset=utf-8
 Content-Disposition: inline
-In-Reply-To: <20261212144413.3789915-1-yuanfuxie@stu.pku.edu.cn>
+In-Reply-To: <20261212093058.2754278-1-haojiang@stu.pku.edu.cn>
 
 
-On Sat, 12 Dec 2026 22:44:12 +0800, Yuanfu Xie wrote:
-> gud_connector_backlight_register() registers the backlight device with
-> backlight_device_register(). That call creates the
-> /sys/class/backlight/cardN-<connector>-backlight device and sets
-> bd->ops before it returns, so the brightness attribute is writable
-> before gconn->backlight is assigned.
+On Sat, 12 Dec 2026 17:30:58 +0800, Hao Jiang wrote:
+> v4l2_m2m_release() frees the struct v4l2_m2m_dev that v4l2_m2m_init()
+> allocated in deinterlace_probe(), but deinterlace_remove() calls it before
+> video_unregister_device().  Until video_unregister_device() returns, the
+> video device is still registered and v4l2_open() still accepts opens, so a
+> userspace open() that lands in this window reaches deinterlace_open(),
+> which stores the already freed m2m_dev pointer in the new context.  The
+> following close() calls deinterlace_release(), v4l2_m2m_ctx_release() and
+> then v4l2_m2m_cancel_job(), which takes &m2m_dev->job_spinlock on the freed
+> object.
 > 
-> A write in that window reaches gud_connector_backlight_update_status(),
-> which queues gud_connector_backlight_update_status_work(). The worker
-> reads gconn->backlight->props.brightness while gconn->backlight is
-> still NULL and dereferences address 0.
+> A KASAN report from a debug kernel is included below.  The object is the
+> kmalloc-1k allocation from v4l2_m2m_init(), freed by deinterlace_remove(),
+> and read again from the release path.
 > 
-> Store the backlight pointer from the update_status() callback argument
-> before queueing the work. It is the same pointer that is assigned after
-> registration, so the callback and the work always agree.
+> Unregister the video device before releasing the m2m device, so that the
+> window no longer exposes an openable device.  Swapping the two calls is
+> safe: at this point pcdev->vfd, pcdev->v4l2_dev and pcdev->dma_chan are
+> still valid, video_unregister_device() does not touch m2m_dev, and
+> v4l2_m2m_release() is still called by deinterlace_remove().  This change
+> only closes the open-in-window path; it does not extend the lifetime of
+> m2m_dev past removal for descriptors that were already open, which are
+> released after deinterlace_remove() returns and are outside the scope of
+> this patch.
 > 
->  BUG: KASAN: null-ptr-deref in gud_connector_backlight_update_status_work+0x173/0x250 [gud]
-> Read of size 4 at addr 0000000000000000 by task kworker/1:2/31
-> Workqueue: events_long gud_connector_backlight_update_status_work
-> Call Trace:
->  gud_connector_backlight_update_status_work+0x173/0x250 [gud]
->  process_one_work+0x59e/0xd00
->  worker_thread+0x2d0/0x6c0
->  kthread+0x1a8/0x1f0
->  ret_from_fork+0x3f/0x70
-> 
-> Fixes: 40e1a70b4aedf2859a1829991b48ef0ebe650bf2 ("drm: Add GUD USB Display driver")
-> Cc: stable@vger.kernel.org
-> Signed-off-by: Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>
+> Fixes: 8f0755c06b90 ("[media] media: Add mem2mem deinterlacing driver")
+> Reported-by: Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>
+> Signed-off-by: Hao Jiang <haojiang@stu.pku.edu.cn>
 > ---
->  drivers/gpu/drm/gud/gud_connector.c | 2 ++
->  1 file changed, 2 insertions(+)
+> Tested in QEMU on 7.4.0-rc6 (CONFIG_KASAN=y, CONFIG_DEBUG_SPINLOCK=y,
+> CONFIG_KPROBES=y).  Without the patch, opening and closing the still
+> registered video device inside the remove window produces the KASAN report
+> below 3/3 times; with the patch, the same open fails and no report appears
+> 2/2 times.  A reproducer is available privately on request.
 > 
-> Tested on Linux 7.3 (c03c1a14507d, KASAN + LOCKDEP debug kernel) with
-> the unmodified gud module: writing the backlight brightness attribute
-> while backlight_device_register() was returning produced the KASAN
-> report above 3/3 times; with this patch applied the same trigger
-> produced no report 1/1. Builds with W=1 and the default options add no
-> new warnings. On master this patch was only applied and checked with
-> checkpatch --strict.
+> [   11.736923] m2m-deinterlace m2m-deinterlace: Removing mem2mem-deinterlace
+> [   11.759353] BUG: KASAN: slab-use-after-free in _raw_spin_lock_irqsave+0x3b/0x60
+> [   11.759364] Read of size 1 at addr ffff88800c03da30 by task sh/73
+> [   11.759502]  v4l2_m2m_cancel_job+0x97/0x320 [v4l2_mem2mem]
+> [   11.759577]  v4l2_m2m_ctx_release+0xd/0x30 [v4l2_mem2mem]
+> [   11.759596]  deinterlace_release+0x56/0xc0 [m2m_deinterlace]
+> [   11.759605]  v4l2_release+0x12b/0x1a0
+> [   11.759612]  __fput+0x1f1/0x4b0
+> [   11.759643]  __x64_sys_close+0x50/0x90
+> [   11.759728]  v4l2_m2m_init+0x45/0x1c0 [v4l2_mem2mem]
+> [   11.759745]  deinterlace_probe+0x394/0x440 [m2m_deinterlace]
+> [   11.759856]  deinterlace_remove+0x43/0x70 [m2m_deinterlace]
+> [   11.759900]  which belongs to the cache kmalloc-1k of size 1024
+> [   11.759904] The buggy address is located 560 bytes inside of
+> [   11.759904]  freed 1024-byte region [ffff88800c03d800, ffff88800c03dc00)
 > 
+>  drivers/media/platform/m2m-deinterlace.c | 2 +-
+>  1 file changed, 1 insertion(+), 1 deletion(-)
 
 You sent multiple independent patches, to multiple independent
 subsystems. The amount of these patches clearly suggest this was
