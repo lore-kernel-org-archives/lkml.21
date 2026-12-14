@@ -1,54 +1,63 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797240101;
-	b=5qfPHjbNEnnyzxsrf12TdOIFAW5D/518ysP0oj7Pw/E1gCDj+j84l2KNrGsW0QiXE8qx
-	 33hjwHsDEEJutSp+8r9/mzvqDDVlM5e66ayJVh8j0rFS7KR6hochJrDmlEz/sEtFVktF9
-	 VcfDyQy/96iJVvo7NzFqCzQHLTbf+TqTMgWQs06tzgC57D4x+mECuGcW1F5rMHVkkEK9o
-	 BMMqSMWrEc7rdkmSbuW3gTkU5z1neaxRC9D/LC6ybfTnJi/abZTWvjMfLMoBRuC9s+NA6
-	 KxDkmKdqX21Viw+WJcm6y7PDl/3GLAW/3sxdOy8oHJc6Xz3g8AiFRK8ILNM2/+Cz4cg==
+	t=1797240110;
+	b=hgodNQwxXqqVKj/Ltnfu/vnZG20ZggjvW5ZRS4/oUwLOFKyiZK4PgoQafxkEAN9SaM8A
+	 ls70axxd5V/8P1/LKINyGRDf7SH/qybDR5mICMUBGv0EEs9VESgBcrsNq2E78eyCSGc03
+	 SAalZrn86RXmEg3NN+BuqEHEyIsxzb22C9fWM6EfGwi9FG7gIm7a0sS+UKupIUy1T+Pki
+	 4BtHut2JUssRlMzMSisCruNybwgo6Nms9sDF8Mx0fg2pkj2JQM2f1zeuzBjzt28x4YMXv
+	 xWcT0NEO1TKJJ0rN+JLw8oqNS8PHIw8hk/LGrM2o+V9ry1rPCXNQSSEyGOw3KpJ7p6A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797240101;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=Mx6JsfV7TbE70mDtSih5xH+LPwcMplPqmqpJdzWYeSw=;
-	b=wCchydZ4hNXXhhY+CGbADET89IvDxyJV7J2+0TPAo/VEQSGdMsf9nex+NWzfNneb2uSP
-	 cEKUTIqywf08YQa1WkxsGkrxpph3sSjirKboYzvAZKD868xcxxnl1OoUanFo/PkABR1jW
-	 ukRD3XtLOebs1cPEFSy69OFDBpwl7yA4UbOJIAyGWAm/BArchawMasSF1JNCT5UYYNo2Z
-	 iNG0hXXmhf8CJ6MAfiO8vl6KUlWOZBOwc3UsKoK0dDWKwEhfvMx6oGVSWN22nCwoz4soC
-	 nabKYFGgiP8poK6EGBRcoW6vT/HfSaRkclVuLf5bQG2ZglBlryAtfRIfTjgeG79fgHw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797240110;
+	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:
+	 In-Reply-To:References:Auto-Submitted:Content-Type:
+	 Content-Transfer-Encoding:MIME-Version;
+	bh=sS9FIrfW22SIhehTvpH3rdvmtslwIeEYozBr0OvaZe8=;
+	b=3Le7OmvCuY+EdPj/h+q9qCqF7Hjns8q1+R+9HuLNx0j8J43hrYqqSLiR42vTJBfo/ltQ
+	 GAPnyqrIVatPj7TjWl/ZcZBK2TfhxIPeZyptHGcp4+T0p8GbOTnnDXhLw5DeHhkPi/YFg
+	 CEOrTWx/VqiqsfoXBn5PDkqtrQX8ckD7BDpXqwtmkmC9ag51YCfraJXeQSAY9BRdGPauw
+	 G93KnkLlqPDFxXAXlw18lk2deL9Fm70C0Ck7DrhRXo93WKAIKyG4as4FHmWIBFqWLqiAd
+	 QHW5A0Z2Ia3DC23a7MZPsB+jF+zPqKTi5CJkUQCdSEqFSAmlOQvvSfZ3hfzOjA1Di9Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=fwjq6BPv;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ApzUm3a7;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with UTF8SMTPS id C8801606A31D;
-	Mon, 14 Dec 2026 09:21:41 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B7864606A327;
+	Mon, 14 Dec 2026 09:21:50 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=fwjq6BPv
-Received: by smtp.kernel.org (Postfix) with UTF8SMTPSA id 8AE611F00936;
-	Mon, 14 Dec 2026 09:21:40 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ApzUm3a7
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id C1B431F00936;
+	Mon, 14 Dec 2026 09:21:49 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797240101;
-	bh=Mx6JsfV7TbE70mDtSih5xH+LPwcMplPqmqpJdzWYeSw=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=fwjq6BPv6jPKuu9ZqCgagyhcLwxkagTJ6dWaDvq2UoCKgba/xJO6rDhnp7DBFZhDP
-	 EYbvUJ+O50cIVs/kqG7olJ8N/7tnFjXqbDFrk0nNviUdQ1yhkbwqhKM+/WptvDkCZI
-	 hCvPeAlgUIxWAjUfdQtRFId5k5QMtPswIafooz+52s3b3Swg/epMbMlUrOxgFIXXG9
-	 +3+7vUnezGZ/WdRyb64cw6a7rm/WyrYzB6flHRrF/1Qkd/jAPAPa+lQ8wN/sEtoGwl
-	 wOd5FYrTopd9AvJ38/c0Y02RWb6mCF3GHinYaikeIt/5ezaKRfOheUB5GNrOzTE/rN
-	 n0Vu6gyl7s/1w==
-Date: Mon, 14 Dec 2026 10:21:37 +0100
-From: Bartosz Golaszewski <brgl@kernel.org>
-To: Yuho Choi <oss.patchbox@gmail.com>
-Cc: "Enrico Weigelt, metux IT consult" <info@metux.net>, 
-	Viresh Kumar <vireshk@kernel.org>, Linus Walleij <linusw@kernel.org>, linux-gpio@vger.kernel.org, 
-	virtualization@lists.linux.dev, linux-kernel@vger.kernel.org
-Subject: Re: [PATCH] gpio: virtio: use the virtqueue passed to the event
- callback
-Message-ID: <h3bb5squuu3r5ohcxuphyngzw2mh3e3c6xogs4msjacibilrrp@qqfjef4qceer>
-References: <20261213063656.1523948-2-oss.patchbox@gmail.com>
+	s=k20260515; t=1797240110;
+	bh=sS9FIrfW22SIhehTvpH3rdvmtslwIeEYozBr0OvaZe8=;
+	h=From:To:Cc:Subject:Date:In-Reply-To:References;
+	b=ApzUm3a7VP3JgMJkueNDWvQlJgJHZhLioyzhGt3zp6jBYqtJBp9K9ZxUCHTYs1lHz
+	 fnqP0Vszgu09hRcVrADsA5lZHeIY01g6qz8/D71K/+WAFqMuAgTL0DcuDckt6/Lxpp
+	 Y6dfQYMf6/1tPvt4SPAn7dCtYCRhDQsZ+WrPiPu7g9XdWCCWqvg67EIKl+qqdAAZ6S
+	 o0vDRfd0Zzs2D/NuZSXo8H3ITJiVcFRmjFduBVjk9HTSIcIBvFrLpcnBuXHGpNIlQe
+	 UEh3+38JxGliO7gLU2EYkWVP3urAtZthxOyAIx+shM2h7BTtZmIWbWhg7iK3O4n0NF
+	 0cTjC3NNS+WUg==
+From: netdev-bot+sinfo@kernel.org
+To: Bin Luo <luob87709@gmail.com>
+Cc: Alexander Aring <alex.aring@gmail.com>,
+ Stefan Schmidt <stefan@datenfreihafen.org>,
+ Miquel Raynal <miquel.raynal@bootlin.com>,
+ "David S. Miller" <davem@davemloft.net>, Eric Dumazet <edumazet@kernel.org>,
+ Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>,
+ Simon Horman <horms@kernel.org>, linux-wpan@vger.kernel.org,
+ netdev@vger.kernel.org, linux-kernel@vger.kernel.org
+Subject: Re: [PATCH net] mac802154: disable beacon and scan work synchronously
+ during teardown
+Date: Mon, 14 Dec 2026 09:21:49 +0000
+Message-ID: <179724010937.3294.15993087010437518104@kernel.org>
+In-Reply-To: <20261214091700.500-1-luob87709@gmail.com>
+References: <20261214091700.500-1-luob87709@gmail.com>
+Auto-Submitted: auto-generated
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -58,56 +67,22 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261213063656.1523948-2-oss.patchbox@gmail.com>
 
-On Sun, Dec 13, 2026 at 06:36:56AM +0000, Yuho Choi wrote:
-> virtio_gpio_event_vq() takes the virtqueue from vgpio->event_vq, which
-> virtio_gpio_alloc_vqs() sets only after virtio_find_vqs() returns, while
-> vdev->priv is already set.  A device that sends a used notification that
-> early (the spec forbids it before DRIVER_OK) makes the callback pass NULL
-> to virtqueue_get_buf() and crash the guest.
-> 
-> Use the virtqueue the callback is given, as virtio_gpio_request_vq() does.
-> 
-> Fixes: eff5cdd745a6 ("gpio: virtio: Add IRQ support")
-> Signed-off-by: Yuho Choi <oss.patchbox@gmail.com>
-> ---
-> An LLM helped me write and run this reproduction test.
-> 
-> Compile-tested only (W=1). QEMU has no virtio-gpio device of its own, and
-> with vhost-user-gpio the backend gets the rings only at DRIVER_OK, after
-> this window. The same problem in virtio-rng and 9p crashed the guest when
-> a test-only QEMU change sent a used notification before DRIVER_OK.
-> 
->  drivers/gpio/gpio-virtio.c | 2 +-
->  1 file changed, 1 insertion(+), 1 deletion(-)
-> 
-> diff --git a/drivers/gpio/gpio-virtio.c b/drivers/gpio/gpio-virtio.c
-> index 759d5cd0f62a..7a6b8f89d78f 100644
-> --- a/drivers/gpio/gpio-virtio.c
-> +++ b/drivers/gpio/gpio-virtio.c
-> @@ -400,7 +400,7 @@ static void virtio_gpio_event_vq(struct virtqueue *vq)
->  	unsigned int len;
->  
->  	while (true) {
-> -		irq_line = virtqueue_get_buf(vgpio->event_vq, &len);
-> +		irq_line = virtqueue_get_buf(vq, &len);
->  		if (!irq_line)
->  			break;
->  
-> 
-> base-commit: 09a36f3815fa2b8b490d085bd52abe1817fe9b25
-> prerequisite-patch-id: 640a8ecb80e9f0b97e932e872245fe9c16bbfc40
-> prerequisite-patch-id: 016f14204e4b6b3f4aaa0d3f4085e271ad7c133d
-> prerequisite-patch-id: 139db41572727219f1a4125ee6e454da0865b04a
+Hi!
 
-What are these dependencies? You don't mention them at all in this
-email. They are in other subsystems. You need to make sure there's
-an immutable branch containing them I can pull or resend your patch once
-they're upstream.
+This is an automated message. This series looks like a fix, but its
+commit messages seem to be missing some information:
 
-In general: please always describe dependencies of your patches.
+ - How the issue was discovered, e.g. hit in production, hit during
+   development, syzbot report, manual code inspection, LLM or static
+   analysis tool scan.
 
-Bart
+Please do not repost the series just to address the above. Instead,
+reply to this email with the missing information, so that reviewers
+can take it into account.
+
+*IMPORTANT*: If you do repost (for other reasons) - please include
+the relevant info in the cover letter or commit messages.
+-- 
+The evaluation is done by an LLM so it may be wrong, if you think
+that is the case please reply and explain.
