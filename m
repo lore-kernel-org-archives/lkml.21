@@ -1,105 +1,59 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.160.181
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797342352;
-	b=AtRNUybj2wZ+v7Tes0uygTTlK5vbF/cxybUjs2gQTyR+WTi5SQo5C7I7r2/kO/HblRON
-	 uX6xXxd+wbuQnQ6PYFssjm6OVhwRhGv4bx+4xG9v2CbG40cHczDLOKoIcZDfVd7iuHHkX
-	 LlOwMgwyr4h/PsT2tJ5B9pogSXtKyewM4yMR1A1VSzDK8aTSWRwAgRONP8WZvZppi4849
-	 jGu26cuFQF5/efgOA/sUgJq9qZkah1tOJ0uxBodSBG4U07zUbtxNIH5RUup3w+jAl3lYn
-	 RYttqG7v4C5DTIjfLhhcS2qEwLclUKBvpcJ5mOnBBPMZY7Wdr2HAQN2JQNbEfHHsfzQ==
+	t=1797342382;
+	b=1ujYOe8ksTIzi2Z3JHiTXWnH4fETXyrtbiAShFYyBUnL8lJVBOJ7pHDOB/f3FHQ6YUnq
+	 SL0L3CsY4zNcXtA4EWZ9MCEdXfnQ0g/mBWxhk+9alP85EaaYbya2eeb+1oHlSp+opji6g
+	 5u/e4q07aaAcICEC3ilNW7SAkm6yn9hnyE3C3gjQBXkt6BZZ4WIHdLTXa1qrLtVxYw7Wx
+	 uIilrpL7OpzZQC36cFG0DFhbCW0NVTqUEWP7EzNppLFpVj35GXRy6eyaLPJBcmzuvKZAQ
+	 Zknam8R8mQgHbb5rpAxHuS7PkRxmxv/yYOQ0Dx/DrOx1sMepoISAQoAAr8G+aoIY+ig==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797342352;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Date:Message-ID:From:To:Cc:Subject:In-Reply-To:References:
-	 MIME-Version:Content-Type:Content-Transfer-Encoding;
-	bh=zldCt52QhYmBRjmdKmxdzSYqlNJKfCTfPwmWYUWzrEc=;
-	b=G6QWr3/AB2ju1UK4k/3RVEpCZgI9xSSkxvz63gQfJqZywQzOgDyTUIPCetQa4CJs3aJy
-	 wrfrFzCd1pRHDkH6dvYCnTCBF32ZnFJbkWLatLXc93vubIfaKppi0+t4h4CvMrdv9EEU9
-	 bWP+cxmU86og/d/4oAJq7e9sj/T8K6kJPw8UY81HQ4g+DYN/k7MxQZ3pTafz9e4UDtngE
-	 pM2jrOdUKByRZudSibyxGAyHRHUEo+ENe47vqUFAIbaGFL67//uW2FYVtmIid0T6kmn9o
-	 RR4LkhtNtsCDthSgH+InHjIO19WAYGJT2reIGcC+eQQeYLcsveOEHXda6aKOcigscLA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797342382;
+	h=Received:DKIM-Signature:From:To:Cc:In-Reply-To:References:Subject:
+	 Message-Id:Date:MIME-Version:Content-Type:Content-Transfer-Encoding:
+	 X-Mailer:X-Developer-Signature:X-Developer-Key;
+	bh=lgthl/U7A96VldrPd/AB5xxxw5h6NpMMlgEeRXLD7bA=;
+	b=at5FNrMwYAx6cr7K68YenZjP/49mhUgxmKRvOVHXZl2/dZn7zvR4dLusdTGeRgBinpzt
+	 sOyDZVJdyKMPWb/JbO0CE02ncWYy5EJ4p+If6i+6Uv8SlwaROCgW60U067/KNSKggfE+m
+	 YETyRg7V0R1u6YDN3rO4U463s0YYr8mTeikOghO1y4gHncIJ3ce3wP2labQ1cd6J8u/61
+	 qUCmC5a9t+eZYEgGYnVI2sbCOgFjH5ipZL8wmo8AC8WLPZKlSfFnZpiue8pUV6KtHerny
+	 sHsPQyQWf+YgI23glQF4aOrfNcoutLHQJmSJ24u8bbWLXR1silm9XTnDlOPujDMu2IA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=BnMpWA16;
-	arc=none smtp.remote-ip=209.85.160.181
-Received: from mail-qt1-f181.google.com (mail-qt1-f181.google.com [209.85.160.181])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Ht0dJRPP;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9C373606A322
-	for <linux-kernel@vger.kernel.org>; Tue, 15 Dec 2026 13:45:51 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9C373606A322
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E2D2D606A31D;
+	Tue, 15 Dec 2026 13:46:21 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=BnMpWA16
-Received: by mail-qt1-f181.google.com with SMTP id d75a77b69052e-55ade1de0b4so6690711cf.3
-        for <linux-kernel@vger.kernel.org>; Tue, 15 Dec 2026 05:45:51 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797342350; x=1797947150; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:mime-version:references
-         :in-reply-to:subject:cc:to:from:message-id:date:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=zldCt52QhYmBRjmdKmxdzSYqlNJKfCTfPwmWYUWzrEc=;
-        b=BnMpWA162VsOsrt+E89BjimuBgW5xYVztMqJ2b35a5A+QlT4sknn/snqeeAUpHdK2a
-         2yYykoN4X4WueYOPqSdYsCN81KzQeFsAOpD82zlDhqeari+67OkI5J8OAp5m1IrfZSqr
-         F0z7S/m9zOjYjjqwngoA75gAce3KhxVmL78H3NMlHXcL1p8FXlCoLhyW3AhAAI5B2sqN
-         x++CFD1bTbRfpbaPuA5dYL9XLzpfycXeGDMYe4yI/V3OGBrpupn3gNUhLLbx2zYRjhae
-         87RoklOP6sLjGJ0LHW0KX39Inb81RzQdZLO0NlE7MTjg4OW/6T3itjl9mXLFPS4nF6PP
-         2WTA==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797342350; x=1797947150;
-        h=content-transfer-encoding:content-type:mime-version:references
-         :in-reply-to:subject:cc:to:from:message-id:date:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=zldCt52QhYmBRjmdKmxdzSYqlNJKfCTfPwmWYUWzrEc=;
-        b=FYx66HtV/IXIbc72RSMp335JBrQbjcRFTt1QOGWSMNUTFZvh0/KM5d+WCy2UWKGDF2
-         jJdKFrctB/diPqsQYlO3ST25LRykGzAYytvVKFJY/68M1BHuF/qJMgfLVzZCF5V71kPt
-         LUOMkGJAxzCWSUbC2DS7Hl3fA6TxCZLm5WM+fCVccI6fXQwwcqPVcchexC0sMgYo2rud
-         NuHRTj49Tb98ovsHGAT1xyrrC1F90KVEwqX/rdPFeusm3dqkIUT+dsVsBMzC1O+rEucZ
-         qShzrEorOuwLjFS8bRnLYrePYJhiYu0p7y+ASK2+tzw0jxwPcW+G5s02As46+4QsDzAe
-         DZQA==
-X-Forwarded-Encrypted: i=1; AL+hErETLtWWao5oGZS3Vl8KpYys7aF9cOELRhuS3dio7iIkWp23VuKm0E7GG0VeZlMYQp4+4/BXuvV6WHshjxs=@vger.kernel.org
-X-Gm-Message-State: AB4q+uE2mlBhYsl4CCuLL9wxM+KaW27KuA3aZ11GLGt6bAxeGXRMBsQi
-	J/073H7V4Qi/iGaGYmL9Mh0cmQqMBf+c+r3Q2GwUffAFddpReqKSh/G8
-X-Gm-Gg: AZFdTZfM9OCmCCZOChtDigPKAzaNY1fh1ZJFc8blAjgpUc4walRoABGM7YCG4joTssU
-	vs+qqr6kRfccgHD7VBgykLh/tjGmva1uVnjACB/5o3ghD7+/9tl/0a+jU2oZzrdZvIaHdSLNHx/
-	Vnq2AzBrOnZv+olwPMtFuNEL3nuirnUhlA5nZfQ3+BlvzNNOyOthqE2v/eqkNa5yktmEVI3GbYz
-	Qq3/j/jcfBPcDII5kk9SREeIO6ijoqA78NJ0KF3do+9xK0ooFC5IZ7znYeVYBCobg/ZfrUmguF5
-	64/WQICGJW+tsMzgK3PmFOWlbo+OVVBxdabRzVK8IOKYdzunqL0F8ZEST+Tuib1nSTsFvTswltw
-	UcvLK9y71tiVn3g6H6V/cDGJIevMS8pxxB+j7rK0SwguTU6nqNnObDt8HX1GYZGr74uNbTT/P2m
-	lSTADn7z/BXqP9K5gUkeQ6b3p9gx8D9YJPZFT8LDPRkfjnBOkGWD7/NFJs3tgpoHcGahXg1QTmd
-	xINR6KSd6u6wCpyblIO35WhJLrOrHAFeUcNyvIOPLo1XjzXy6rAn2axPOoP1Jxi9ch8x2UzMznE
-	0FIsv5Cxn0E9ipweBj49M+0Cb1QbYJiEna5QtAiMidAdKsezcCSe/QMTT5oSZWZRSHxIKxNw9xV
-	XkLqfWUdKQmCCL9k3mDAGXVzfng==
-X-Received: by 2002:ac8:5e0f:0:b0:53e:35dc:9bd7 with SMTP id d75a77b69052e-5602fe0eef4mr36555781cf.61.1797342350276;
-        Tue, 15 Dec 2026 05:45:50 -0800 (PST)
-Received: from localhost ([138.197.109.108])
-        by smtp.gmail.com with ESMTPSA id 6a1803df08f44-92426a03b10sm11017666d6.16.2026.12.15.05.45.49
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Tue, 15 Dec 2026 05:45:49 -0800 (PST)
-Date: Tue, 15 Dec 2026 16:45:48 +0300
-Message-ID: <0781a8252e9e82bac8ba644e6005fc23.ndokutovich@gmail.com>
-From: Nikolai Dokutovich <ndokutovich@gmail.com>
-To: Sarthak Sharma <sarthak.sharma@arm.com>
-Cc: Andrew Morton <akpm@linux-foundation.org>,
- David Hildenbrand <david@kernel.org>, Lorenzo Stoakes <ljs@kernel.org>,
- "Liam R. Howlett" <liam@infradead.org>, Vlastimil Babka <vbabka@suse.com>,
- Mike Rapoport <rppt@kernel.org>, Suren Baghdasaryan <surenb@google.com>,
- Michal Hocko <mhocko@suse.com>, Shuah Khan <shuah@kernel.org>,
- John Hubbard <jhubbard@nvidia.com>, Kalesh Singh <kaleshsingh@google.com>,
- Anshuman Khandual <anshuman.khandual@arm.com>,
- Park Tae-sun <ts930@dgu.ac.kr>, linux-mm@kvack.org,
- linux-kselftest@vger.kernel.org, linux-kernel@vger.kernel.org
-Subject: Re: [PATCH RESEND v2 05/12] selftests/mm: mremap_test: skip test when
- userfaultfd is unavailable
-In-Reply-To: <033d6ab1-3dc7-4f82-911f-3fd8c38e0962@arm.com>
-References: <20261102100211.141831-1-sarthak.sharma@arm.com>
- <20261102100211.141831-6-sarthak.sharma@arm.com>
- <db0b648f5fdd7fd798ee9fc6338b3cde.ndokutovich@gmail.com>
- <033d6ab1-3dc7-4f82-911f-3fd8c38e0962@arm.com>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Ht0dJRPP
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 193781F00936;
+	Tue, 15 Dec 2026 13:46:18 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797342381;
+	bh=lgthl/U7A96VldrPd/AB5xxxw5h6NpMMlgEeRXLD7bA=;
+	h=From:To:Cc:In-Reply-To:References:Subject:Date;
+	b=Ht0dJRPPfG0qOlelzdBluvioXSN0xpd9xezpdOn9qQuL9vkwiroPp/VQin9yA2N/e
+	 S/pfDIiI7C+UVHyd9KrkrUtKjt2XPaLt2sw6b23EAkev6tld0fmwIOGIQCevXeUlzC
+	 O6O84Uc5t6xnfpVE51E8tJLccVugF2vTSbrDqAyz2PsSEkQgWFYF7MAS7IgyXapwTb
+	 Utpw28XApNJP2B3Xe0GFqKvZkPmOQlxf7F9Q3yZM46QG+HRUZZLdrJ5299n8SBi17R
+	 g1iwCdEbbsacG/1zkNeL+PKEdfcjxfu2do5RdHuLmU1DdbtO6i8Rj6GvPRR8Y4itHT
+	 h0kKqdNviIfMA==
+From: Mark Brown <broonie@kernel.org>
+To: Oder Chiou <oder_chiou@realtek.com>, phucduc.bui@gmail.com
+Cc: Liam Girdwood <lgirdwood@gmail.com>, Jaroslav Kysela <perex@perex.cz>, 
+ Takashi Iwai <tiwai@suse.com>, 
+ Charles Keepax <ckeepax@opensource.cirrus.com>, 
+ u.kleine-koenig@baylibre.com, Takashi Sakamoto <o-takashi@sakamocchi.jp>, 
+ Kees Cook <kees+treewide@kernel.org>, Pengpeng Hou <pengpeng@iscas.ac.cn>, 
+ linux-sound@vger.kernel.org, linux-kernel@vger.kernel.org
+In-Reply-To: <20261207114039.491528-1-phucduc.bui@gmail.com>
+References: <20261207114039.491528-1-phucduc.bui@gmail.com>
+Subject: Re: [PATCH 0/9] ASoC: codecs: Use devm_pm_runtime_enable() for
+ SoundWire codecs
+Message-Id: <179727503786.34690.2216982014319966424.b4-ty@b4>
+Date: Mon, 14 Dec 2026 19:03:57 +0000
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -109,15 +63,72 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: 8bit
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+X-Mailer: b4 0.17-dev
+X-Developer-Signature: v=1; a=openpgp-sha256; l=2353; i=broonie@kernel.org;
+ h=from:subject:message-id; bh=eXiYvH9u09qqqQNB06L0+VCFz/u4tIq5dAhmeiIL20o=;
+ b=owGbwMvMwCWm/754w+YLFp2Mp9WSGLIVXVaur5rP9W/bYm7XU5q/jZTyxA96CfHyCgnwzA689
+ 6JCiOleRykLgxgXg6yYIktcFvfL+pLXa/gOLmyDmcPKBDKEgYtTAG4yD8Mv5nXbVzucrXRgWep7
+ 9OMeiSjLWI6D3yKSpgfO+ZTky7U9jOF/jVzuapvP7ixTjvqbN+bqf73mkuge6XyrKXWhlqTznC4
+ eAA==
+X-Developer-Key: i=broonie@kernel.org; a=openpgp;
+ fpr=3F2568AAC26998F9E813A1C5C3F436CA30F5D8EB
 
-Yes, please add:
+On Mon, 07 Dec 2026 18:40:30 +0700, phucduc.bui@gmail.com wrote:
+> ASoC: codecs: Use devm_pm_runtime_enable() for SoundWire codecs
+> 
+> From: bui duc phuc <phucduc.bui@gmail.com>
+> 
+> Hi all,
+> 
+> Use devm_pm_runtime_enable() to handle runtime PM cleanup
+> automatically in SoundWire codec drivers, allowing their
+> remove callbacks to be removed.
+> 
+> [...]
 
-Tested-by: Nikolai Dokutovich <ndokutovich@gmail.com>
+Applied to
 
-I tested the full 12-patch series on 4ec72f133408 with
-CONFIG_USERFAULTFD=n in a 4 GiB guest.
+   https://git.kernel.org/pub/scm/linux/kernel/git/broonie/sound.git for-7.5
+
+Thanks!
+
+[1/9] ASoC: codecs: max98373-sdw: Use devm_pm_runtime_enable()
+      https://git.kernel.org/broonie/sound/c/c6bf25c6ef79
+[2/9] ASoC: codecs: rt1308-sdw: Use devm_pm_runtime_enable()
+      https://git.kernel.org/broonie/sound/c/022c6c0c5675
+[3/9] ASoC: codecs: rt1316-sdw: Use devm_pm_runtime_enable()
+      https://git.kernel.org/broonie/sound/c/415a81a090e3
+[4/9] ASoC: codecs: rt1318-sdw: Use devm_pm_runtime_enable()
+      https://git.kernel.org/broonie/sound/c/da55346d84a0
+[5/9] ASoC: codecs: rt712-sdca-dmic: Use devm_pm_runtime_enable()
+      https://git.kernel.org/broonie/sound/c/316632ceee09
+[6/9] ASoC: codecs: rt715-sdca: Use devm_pm_runtime_enable()
+      https://git.kernel.org/broonie/sound/c/d7020d5b2ffc
+[7/9] ASoC: codecs: rt715: Use devm_pm_runtime_enable()
+      https://git.kernel.org/broonie/sound/c/ba6762de7712
+[8/9] ASoC: codecs: rt766-sdca: Use devm_pm_runtime_enable()
+      https://git.kernel.org/broonie/sound/c/4e06cb039cfb
+[9/9] ASoC: codecs: rt766-sdca: Remove redundant devm cleanup
+      https://git.kernel.org/broonie/sound/c/1fd507fda070
+
+All being well this means that it will be integrated into the linux-next
+tree (usually sometime in the next 24 hours) and sent to Linus during
+the next merge window (or sooner if it is a bug fix), however if
+problems are discovered then the patch may be dropped or reverted.
+
+You may get further e-mails resulting from automated or manual testing
+and review of the tree, please engage with people reporting problems and
+send followup patches addressing any issues that are reported if needed.
+
+If any updates are required or you are submitting further changes they
+should be sent as incremental updates against current git, existing
+patches will not be replaced.
+
+Please add any relevant lists and maintainers to the CCs when replying
+to this mail.
 
 Thanks,
-Nikolai
+Mark
+
