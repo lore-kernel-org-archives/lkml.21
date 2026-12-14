@@ -1,53 +1,55 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797267589;
-	b=hjHO+va3HOKz3JrZ1V+j4bDw+g5mowwPJPfYAUGNYz9fQGA4ab0jSYEgfxvAHKgjLew6
-	 wOd6/iDpXYtRZ2MwsdnpasGHg66BQrXCzzp0j4a9fJ80hOmcLzquINRFmB5abGLlI3U/S
-	 cXAZ2Xq4PQHPbrzYICmtNS/nKLvQqemd1K3+Nec6PwmjofHGP6dQmc+OMCooUz27i4dfe
-	 lB2IIsawkCwBPqnyzMrSvf9kc01TWGZtRi/FPB2X2eJlGxwUOlFeX0Hh37uYUg6JH139c
-	 lA8nXp2Q+cDP0k9wk+SjmC8H6uuUQquREbCHAVIULVinljy9a0l0y4TgUL+LsqrWuew==
+	t=1797267601;
+	b=qZqOK9arrihnomysn0vIAoR+gwf10OOZuWDkri5njEb1CcXPU/TGffBykBHqRf/qPzwM
+	 EZTxjueaPKz4wcT+/F4Vv6eAmgrkFQ8BE7G3TPgIv6YeFK0P00X4JEpWGbTuYbZJdThP5
+	 96qxUBI012e7V0+AqgMUmfaS2clQSSeRI8VAlUdOscy8IfPl+dosv1TYNwD/4ugV0C+go
+	 /8rhNET5My1Fcb0GecjXC4JtLQfyslpkaTg3mVhcX2RQBh5bvzJJF3oodX1xaH6Mvuouq
+	 KzGvdTcIzxjuAsf1DfQExrvYm2Ghy+E2CGWSiwIr78ju/yqN/egw4BUejw5tqpuRpLg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797267589;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797267601;
 	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
 	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=Qx2J9QsfFAaC3JIKD4WJ9v5h6ZtW1hQTqtViw5csZdU=;
-	b=A+dtTAg2fTBjXoXvmL823Uydas3MNZPGZcswg0hLiX1QxcowcAtZvrW1POLzv6dovCRV
-	 ItySLkz+clL/q3OLln1DTb8gPSRTONp2nFsL+JKcbrmVaR/WAa1q+4q5JdaJaSqmMt9ip
-	 ChCU8wwo5ZHABNzkiMIo254tFwfsysnl5ENHjXleFUU13fElSBLORyQ6M/Gws6FRxCwvB
-	 si3ddTedusbFD8O+yX2YcUDJbvBgtCPQw1IywPiTtow2W9EtFznmVczNwiTV2mc37xDVH
-	 Iy6EcMqphpi+LX2yi+65faedAtZCuc0uSa8yUFOGK5AEHTM5s+UgYD8D6e8PmVZB2Jg==
+	bh=v071jHo/yByh1+HzjjVVtP9al8N4dvv5tLLuNvAzaP4=;
+	b=qWofyAVTdeZuZ5vWArTsKf0+3WF5EdkCvBARtKU/xoTXcK5AVkb0P5zV3ozb6uxJIGCu
+	 kAalhmmbrDsLRVKjaMZFIzCH/G9sNlEJj35N8TG0CGuFEeKOh/RJX7BA8VMMGwY9mgLU3
+	 9fnyqhSHHi9h7g4K0Ba37oJT3UJV+zjmh+PuIQjFoiAQvKQcL0/VGVyUAsEVhe+aIPHvu
+	 Bthogkj7t3RsGVXy8LJ7bZbd2h7kGFL+FNMV/4IjW69BlXfwwbCVF4GQweVYZHU/hNItX
+	 RVTk1nOEVKhqTAMKo+Ou7NQxffsQGAkp3ExdtmxdLXgBYzmX8XHA+1tkgfPdEQF5CDA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=BDFkSO89;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=qhvohqt7;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A4AB1606A334;
-	Mon, 14 Dec 2026 16:59:49 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 48893606A33F;
+	Mon, 14 Dec 2026 17:00:01 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=BDFkSO89
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id E62791F00936;
-	Mon, 14 Dec 2026 16:59:48 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=qhvohqt7
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 0E67A1F00936;
+	Mon, 14 Dec 2026 16:59:59 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1797267589;
-	bh=Qx2J9QsfFAaC3JIKD4WJ9v5h6ZtW1hQTqtViw5csZdU=;
+	s=korg; t=1797267600;
+	bh=v071jHo/yByh1+HzjjVVtP9al8N4dvv5tLLuNvAzaP4=;
 	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=BDFkSO898eC3DSMRKSJyEpE5i7HQsB2uludeyo2ugeupJvuTr9jQn2OD8vMXZkV90
-	 F+T8vTne5ri00Fu+ActuDkOWmLc7CgcjjdNOCR0C+v2xwhZutPiCDwibY0AWg77N8i
-	 2dWntTY5O+Gtr+YROL8aSRRRjsUOifLacHb3UtdQ=
-Date: Mon, 14 Dec 2026 17:48:44 +0100
+	b=qhvohqt7b5FVZ1rW8muL/sSAcXW5PQdH6gJtXwzH0+qy3xw+C8ykoFNdVgn32C+w5
+	 KIGW2njVqInikRu4gBS26GpHYz6Mljc2alwWUtqZPt3fNEPSJjQXN8PLWmnTRWHQ/4
+	 DUsufxRjS1zseu5Zk7l5aW6X4o08Re6kvemTbjNc=
+Date: Mon, 14 Dec 2026 17:54:38 +0100
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
-To: James Hilliard <james.hilliard1@gmail.com>
+To: Jiayi Zhang <zhangjiayi1014@gmail.com>
 Cc: Jiri Slaby <jirislaby@kernel.org>,
-	Crescent Hsieh <crescentcy.hsieh@moxa.com>,
 	Ilpo =?iso-8859-1?Q?J=E4rvinen?= <ilpo.jarvinen@linux.intel.com>,
-	Andy Shevchenko <andriy.shevchenko@linux.intel.com>,
-	linux-serial@vger.kernel.org, linux-kernel@vger.kernel.org
-Subject: Re: [PATCH v3] serial: 8250: clear RX trigger callbacks when
- removing a port
-Message-ID: <2026121429-regulator-greasily-be68@gregkh>
-References: <20261210-submit-serial-8250-rxtrig-lifetime-v1-v3-1-967a51d48f23@gmail.com>
+	Andy Shevchenko <andy.shevchenko@gmail.com>,
+	linux-serial@vger.kernel.org, linux-kernel@vger.kernel.org,
+	syzbot+0479f67e520e4910d370@syzkaller.appspotmail.com,
+	syzbot+2430ce6b487fe0119d03@syzkaller.appspotmail.com,
+	syzkaller-bugs@googlegroups.com
+Subject: Re: [PATCH] tty: n_tty: hold termios_rwsem in
+ n_tty_lookahead_flow_ctrl()
+Message-ID: <2026121421-replica-jailhouse-258e@gregkh>
+References: <20261202180854.4154340-1-zhangjiayi1014@gmail.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -59,27 +61,84 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-In-Reply-To: <20261210-submit-serial-8250-rxtrig-lifetime-v1-v3-1-967a51d48f23@gmail.com>
+In-Reply-To: <20261202180854.4154340-1-zhangjiayi1014@gmail.com>
 
-On Thu, Dec 10, 2026 at 01:54:39AM -0700, James Hilliard wrote:
-> serial8250_unregister_port() removes the device supplied by a driver and
-> normally re-registers the persistent slot as an unknown legacy port. The
-> slot retains its RX trigger callbacks and sysfs attribute group, so the
-> replacement rx_trig_bytes attribute can still call the removed driver's
-> code. Reading or writing this attribute does not require opening the
-> port. Unloading the driver therefore leaves sysfs able to call into freed
-> module text.
+On Wed, Dec 02, 2026 at 06:08:54PM +0000, Jiayi Zhang wrote:
+> syzbot reports a data race between the XON/XOFF lookahead and TCSETS:
 > 
-> Clear both callbacks after uart_remove_one_port() has drained the old
-> sysfs users and before registering the fallback port. Its RX trigger
-> attribute then uses the generic handlers, which reject a port without
-> FIFO capabilities.
+>   BUG: KCSAN: data-race in n_tty_lookahead_flow_ctrl / tty_set_termios
 > 
-> Also copy the callbacks unconditionally during registration. A replacement
-> port without custom handlers must use the generic implementation instead
-> of inheriting callbacks from the previous owner of the slot.
+>   write to 0xffff88811a4798e0 of 44 bytes by task 9666 on cpu 1:
+>    tty_set_termios+0xc0/0x900 drivers/tty/tty_ioctl.c:335
+>    set_termios+0x36e/0x4b0 drivers/tty/tty_ioctl.c:516
+>    ...
+>   read to 0xffff88811a4798fa of 1 bytes by task 9026 on cpu 0:
+>    n_tty_is_char_flow_ctrl drivers/tty/n_tty.c:1196 [inline]
+>    n_tty_receive_char_flow_ctrl drivers/tty/n_tty.c:1217 [inline]
+>    n_tty_lookahead_flow_ctrl+0x1b0/0x2d0 drivers/tty/n_tty.c:1492
+>    tty_port_default_lookahead_buf+0x91/0xc0 drivers/tty/tty_port.c:59
+>    lookahead_bufs drivers/tty/tty_buffer.c:435 [inline]
+>    flush_to_ldisc+0x28b/0x350 drivers/tty/tty_buffer.c:505
+> 
+> and a second one between the lookahead and a hangup:
+> 
+>   BUG: KCSAN: data-race in n_tty_flush_buffer / n_tty_lookahead_flow_ctrl
+> 
+>   read-write to 0xffffc90002eed270 of 8 bytes by task 368 on cpu 1:
+>    n_tty_lookahead_flow_ctrl+0x52/0x2d0 drivers/tty/n_tty.c:1483
+>    tty_port_default_lookahead_buf+0x91/0xc0 drivers/tty/tty_port.c:59
+>    ...
+>   write to 0xffffc90002eed270 of 8 bytes by task 19255 on cpu 0:
+>    reset_buffer_flags drivers/tty/n_tty.c:322 [inline]
+>    n_tty_flush_buffer+0xa8/0x180 drivers/tty/n_tty.c:350
+>    tty_ldisc_hangup+0x77/0x480 drivers/tty/tty_ldisc.c:699
+>    ...
+> 
+> n_tty protects the termios and its buffer state with tty->termios_rwsem.
+> tty_set_termios() replaces tty->termios and n_tty_flush_buffer() resets
+> ldata->lookahead_count with the semaphore held for writing, and
+> n_tty_receive_buf_common() holds it for reading while it processes
+> received characters. n_tty_lookahead_flow_ctrl() reads the termios
+> (I_IXON(), START_CHAR(), STOP_CHAR()) and updates lookahead_count
+> without the semaphore. So the lookahead can see a TCSETS half done and
+> start or stop the tty on a character that is no longer a flow control
+> character. Its update of lookahead_count can also undo the reset done
+> by a concurrent n_tty_flush_buffer(). For tcflush(TCIFLUSH), tty_ioctl()
+> first empties the flip buffer, and the ldisc flush then resets the
+> count, so a lost reset keeps counting characters that were discarded.
+> The receive path then treats that many new characters as already
+> handled by the lookahead and skips their flow control action.
+> 
+> Take termios_rwsem for reading in n_tty_lookahead_flow_ctrl(), as
+> n_tty_receive_buf_common() does. Both are called from flush_to_ldisc()
+> with port->buf.lock held, so this adds no new lock order.
+> 
+> Fixes: 6bb6fa6908eb ("tty: Implement lookahead to process XON/XOFF timely")
+> Reported-by: syzbot+0479f67e520e4910d370@syzkaller.appspotmail.com
+> Closes: https://syzkaller.appspot.com/bug?extid=0479f67e520e4910d370
+> Reported-by: syzbot+2430ce6b487fe0119d03@syzkaller.appspotmail.com
+> Closes: https://syzkaller.appspot.com/bug?extid=2430ce6b487fe0119d03
+> Signed-off-by: Jiayi Zhang <zhangjiayi1014@gmail.com>
+> ---
+> Both syzbot reports are still in moderation and were not sent to the
+> list; the Closes: links show them.
+> 
+> Tested in QEMU on 946d9ed1aa02 with the syzbot C reproducer and the
+> kernel config of the first report. The second report has no reproducer
+> and was not tested. The reproducer runs for 5 seconds and does not
+> turn KCSAN on (the config does not set CONFIG_KCSAN_EARLY_ENABLE), so
+> for the test it ran for 9 minutes, wrote "on" to
+> /sys/kernel/debug/kcsan, and filtered four unrelated races
+> (move_linked_works, queue_work_on, process_one_work, ksys_read).
+> Without the patch 5 of 5 instances reported this race within seconds;
+> with the patch none of 5 did. Three of the patched instances later
+> reported a race between copy_from_read_buf() and
+> n_tty_receive_buf_common(), which this patch does not touch.
+> 
+> AI tools assisted with the analysis, the code and the changelog.
 
-"Also" means you need to split this into multiple patches.
+Please delete the changelog, as it is unreadable, and write it from
+scratch in your own words.
 
 thanks,
 
