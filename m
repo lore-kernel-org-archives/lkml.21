@@ -1,60 +1,66 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=199.89.1.14
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797271289;
-	b=MCTjYjS1yzWAibMgK8GKqsHHuJQaq9MyFYXZnpR+WGC9pK41g8qKIFtUj00b8TjMUz6v
-	 7kBb/p2/xwaS1BLk4kubgVH5zPvRJd7Mpa41Gq4nOXHdG8iqT2b5KTKvPHlzFTmbKtFka
-	 8wyiKFTCgaRTZ+dzdSbXpCQPURpvznlZPffJ78uXm4Ny9WCFoS4pPKV06bc8mbibLdZvm
-	 iklnIWCbZjze/sg/54PE8m531CbN4vA1uCAK2DiRndYYEoQANnn7ksxzPG13YdzB8O6rC
-	 pS6/EwF2KpqWxU468z3hZPNdSwwcpG18OfDwYbpOIijgSKLKt8HsMlh1hKMt0+FGrjA==
+	t=1797271293;
+	b=qbx2wM2AqCddgQwOAwwqz73asDfZ+c7X3NtB4AlRIv2YqqKYybV0yEgI66OWnu33M8mN
+	 d870qx/4PZJK5tYgCCqEEQEYP93qKoW0K6s+sm8s+6m4OrGBWISL0rDsz5RawesOHRdyu
+	 7wAELApv6TrM+7GTUnQxLWNxhu72mVMn+oLUxWpMq0eX0ij0GtCnNgLBt6d+pWGml30tY
+	 5UasDYZylbgjZmA7YvST13sRPa29dvBSgL5QFU7r/aM1zweQYfi0NOo3c/QG4Ot+FH87V
+	 2nStdi+LtexxSNz+gVTzgkrPUmI2d+6DhVY14n8ahIFrjun/+UgX7VTjaN9ZHqYuRtQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797271289;
-	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
-	 In-Reply-To:References:MIME-Version:Content-Type:
+	a=rsa-sha256; c=relaxed/relaxed; t=1797271293;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Virus-Scanned:Received:
+	 Received:Message-ID:Date:MIME-Version:User-Agent:Subject:To:Cc:
+	 References:Content-Language:From:In-Reply-To:Content-Type:
 	 Content-Transfer-Encoding;
-	bh=NCoxf/M+cjqbpVaM7lSnr51rtirY/c/gg8a+/6YIUHo=;
-	b=us48haaivyJTLCEBI0swsJXFuG+391YpL6jWmblHswCeAxOVJXpxibzGyX1KKoiPFrnC
-	 zhYRf6JRo0immy/kW4TxRpf2P/1Z0DqMLR/yZObX7P+TCf0Ej0nPRfgmcyw1tVxZO+ZBX
-	 h63fEUInnb5QjWCeSYkfCLLUpNxQMVyIWPSAG+ZCRNDhN1TYXf6HtdK152kTEttGCJQB8
-	 nLdu4K+Xcmz45hldh779CWbJl+lW3xhHF3kbA3jiaqPWp0tGauYejhuTj3DBX8DAx9RML
-	 JWDm9UWLiyu/IjIyeNfitMOdfLDKdm2nkHJun1yKPPUB3Neu+khgkSDuUF09neM3GyA==
+	bh=r0nQk13k0ocFlwSF0dd8tcJUdLGYrFOBSGkAsnGnA7c=;
+	b=hEB1JVvDzWQDfI8E4MJ8gyyXwF/3klsNrDyF8S3Wg/4ebZ1QLPEKVhqM0tT+/Uo7mBha
+	 cQpMBio7ZgUF7UKfINC8vQpgo0XNvB75iQ0armC+BQXnOql/zPt68viiU53oxN8zHUPhd
+	 e7Vbm5UaXo67mNVE5OP0xkwrZ89sJ83wGoI4RhOuJl/rSheOkCTy7l32h0uJ+k13wIKy7
+	 pAU20RHRdzsqoon870/X+frX98tgRnnm7LCP1PWpfYyvpufqHoJaud+CubXf0B7MUG3So
+	 oZyzBUb//spdNI5lm6hR5gaMWgal+ff58BjFu4rFwAUfbL3ioYdB9++q1IdoL6K7hMg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=lflMJfyH;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=acm.org;
+	spf=pass smtp.mailfrom=acm.org;
+	dkim=pass header.d=acm.org header.i=@acm.org header.a=rsa-sha256 header.s=mr01 header.b=hxKGXlPO;
+	arc=none smtp.remote-ip=199.89.1.14
+Received: from 011.lax.mailroute.net (011.lax.mailroute.net [199.89.1.14])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 316D7606A31D;
-	Mon, 14 Dec 2026 18:01:29 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AE3A8606A31D
+	for <linux-kernel@vger.kernel.org>; Mon, 14 Dec 2026 18:01:32 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org AE3A8606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=acm.org
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=acm.org
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=lflMJfyH
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 214D81F00936;
-	Mon, 14 Dec 2026 18:01:28 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797271289;
-	bh=NCoxf/M+cjqbpVaM7lSnr51rtirY/c/gg8a+/6YIUHo=;
-	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=lflMJfyHIxmQ0g98gWvO9LLMKkmfDnEwsD8k10DzDc5I3hkc4TrXLJ05tk7Zx/Bi1
-	 AnE+6CBStdBhAqBqTXy5YlH3qvlNXb+VhJBAkyri3qf3EIw4QH73a8r0ZRhtiddxgu
-	 tOKsWIwfr+YVliSylA7WObTY1tOSRWPxEODt8+G8j20YTFxZr5B1Go1CYS6F1q5fYE
-	 A18oGPPuFM6wiM6x4l3+NoeJyVFkclm1IektZDw7ZYZmJm8zr+Wiw8QNpE6qPltTXu
-	 6JQYvqYXXZXAGWGvxdF0TPxlMwU51dZD9PLAnIyllXRFQmHqarb2GtxhOesnNryBqe
-	 8cN5eiAx7z6Uw==
-From: Sasha Levin <sashal@kernel.org>
-To: Mark Brown <broonie@kernel.org>
-Cc: Sasha Levin <sashal@kernel.org>,
-	Christian Brauner <brauner@kernel.org>,
-	Gao Xiang <xiang.gao@docker.com>,
-	Gao Xiang <xiang@kernel.org>,
-	linux-erofs@lists.ozlabs.org,
-	linux-kernel@vger.kernel.org,
-	linux-next@vger.kernel.org
-Subject: Re: linux-next: manual merge of the vfs-brauner tree with the erofs tree
-Date: Mon, 14 Dec 2026 13:01:27 -0500
-Message-ID: <20261214180127.1845910-1-sashal@kernel.org>
-X-Mailer: git-send-email 2.53.0
-In-Reply-To: <ax_xuQWM6Wetgrqw@sirena.org.uk>
-References: <ax_xuQWM6Wetgrqw@sirena.org.uk>
+	dkim=pass (2048-bit key, unprotected) header.d=acm.org header.i=@acm.org header.a=rsa-sha256 header.s=mr01 header.b=hxKGXlPO
+Received: from localhost (localhost [127.0.0.1])
+	by 011.lax.mailroute.net (Postfix) with ESMTP id 4jp7KS0xbnz1XM30n;
+	Mon, 14 Dec 2026 18:01:32 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=acm.org; h=
+	content-transfer-encoding:content-type:content-type:in-reply-to
+	:from:from:content-language:references:subject:subject
+	:user-agent:mime-version:date:date:message-id:received:received;
+	 s=mr01; t=1797271290; x=1799863291; bh=r0nQk13k0ocFlwSF0dd8tcJU
+	dLGYrFOBSGkAsnGnA7c=; b=hxKGXlPOm+5RgueWaSuKixaTeMRgHyjwWWgTZpoN
+	Yp+BxLaKS7kiUzzNL9cQtRFB2grC/TRu/zJpo+xko8SCmzt4AaYkBoVXuwmtW/BD
+	QkRjE1XByuv/KORPO6omSxiXtrZ1tj83qRG3Po5lrEMf83Taok5sTDyutxueFmSw
+	1iM5CZvWvsa53VrfYiFdKLyPprZaVUc2kHDJpxEVp2AL2vV9wlI9Q6dM7XTp7NMt
+	97uJlMjGrPvry47tHBvPgopjxHLB9OGiO6o4iFBvcyOoolhcMO5zMCYgLcBLQ/Z2
+	VCMuC8pjcRPo6uup8X5zHpw0DIu+b2MKuObmo6yhOGKaHg==
+X-Virus-Scanned: by MailRoute
+Received: from 011.lax.mailroute.net ([127.0.0.1])
+ by localhost (011.lax [127.0.0.1]) (mroute_mailscanner, port 10029) with LMTP
+ id 06sxAg3So_rD; Mon, 14 Dec 2026 18:01:30 +0000 (UTC)
+Received: from [IPV6:2a00:79e0:2ed2:d:ba2b:b9c8:cf31:b683] (unknown [104.135.182.43])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
+	(No client certificate requested)
+	(Authenticated sender: bvanassche@acm.org)
+	by 011.lax.mailroute.net (Postfix) with ESMTPSA id 4jp7KQ4zl1z1XM0nl;
+	Mon, 14 Dec 2026 18:01:30 +0000 (UTC)
+Message-ID: <1dcb2c8a-2f29-44f8-b7b7-e8391a6f6f73@acm.org>
+Date: Mon, 14 Dec 2026 10:01:30 -0800
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -64,59 +70,25 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 8bit
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH 00/10] Make checkpatch faster
+To: Joe Perches <joe@perches.com>, Andy Whitcroft <apw@canonical.com>
+Cc: Andrew Morton <akpm@linux-foundation.org>, linux-kernel@vger.kernel.org
+References: <cover.1796165270.git.bvanassche@acm.org>
+Content-Language: en-US
+From: Bart Van Assche <bvanassche@acm.org>
+In-Reply-To: <cover.1796165270.git.bvanassche@acm.org>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 7bit
 
-On Mon, Dec 14, 2026 at 01:41:20PM +0000, Mark Brown wrote:
-> - 		} else if (!S_ISREG(file_inode(file)->i_mode)) {
-> + 		} else if (file_check_backing(file, FMODE_READ, 0)) {
-> + 			fput(file);
->   			return -EINVAL;
+On 12/1/26 2:53 PM, Bart Van Assche wrote:
+>  [ ... ]
+Hi Joe,
 
-The fput() should not be there. 69c0ecb8d3d9 ("erofs: open extra devices when
-parsing mount options") dropped it from this branch: the file now stays in the
-erofs_device_info and erofs_release_device_info() puts it. 8a424a87b31f
-("erofs: refuse files on pseudo filesystems as backing files") only changes the
-condition there, the fput() is context in that patch.
+So far only patches 1/10 and 2/10 from this series have been reviewed.
+Do you plan to review the rest of this series?
 
-With it, a file-backed mount whose extra device is refused by
-file_check_backing() puts that file twice. Seen in qemu on a merge of the two
-trees with the hunk as above, with an image that has one extra device in its
-device table:
-
-  mount("img", "/mnt", "erofs", MS_RDONLY, "device=/dev/null")
-
-  imbalanced put on file reference count
-  WARNING: fs/file.c:36 at __file_ref_put_badval+0x60/0x80, CPU#1: mnt/74
-  Call Trace:
-   __file_ref_put+0x76/0x80
-   fput+0x47/0x80
-   erofs_release_device_info+0xb8/0x100
-   idr_for_each+0x11a/0x1a0
-   erofs_sb_free+0x4b/0xe0
-   erofs_kill_sb+0x125/0x150
-   deactivate_locked_super+0x9c/0x140
-   get_tree_nodev+0xb5/0x120
-   vfs_get_tree+0x84/0x250
-   do_new_mount+0x1ef/0x580
-
-With the fput() removed the mount fails with EINVAL and the warning is gone.
-
-Signed-off-by: Sasha Levin <sashal@kernel.org>
-
-diff --git a/fs/erofs/super.c b/fs/erofs/super.c
-index 7592676ff3859..66f77aa90a98f 100644
---- a/fs/erofs/super.c
-+++ b/fs/erofs/super.c
-@@ -165,7 +165,6 @@ static int erofs_init_device(struct erofs_buf *buf, struct super_block *sb,
- 			dif->dax_dev = fs_dax_get_by_bdev(bdev,
- 					&dif->dax_part_off, NULL, NULL);
- 		} else if (file_check_backing(file, FMODE_READ, 0)) {
--			fput(file);
- 			return -EINVAL;
- 		} else if (erofs_is_stacked_file(file)) {
- 			erofs_err(sb, "%pD: file-backed devices cannot be on stacked fses",
-
--- 
 Thanks,
-Sasha
+
+Bart.
+
