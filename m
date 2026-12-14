@@ -1,57 +1,136 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.176
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797267526;
-	b=prUMwvhJn3x1wMWJqu0T+9IuWUWRBn/gFWYlAJPq4qGYzHy1YZw8V9208Y3w5grXqLYf
-	 LZXV4WlTIOsoT57jrSWTrb9EfuI+tuHY6LHnepyypxAHdBK7R5DNm/5kyGhrWj39feUJr
-	 V5AG6A7DOMiVZNlZCT0Hyn3XqoVtAMKHVfIKwFvO4uI6+fEZBh9D7/ViLhHggaAuXzy+R
-	 IaPrXIDbND0c8y97T2vO5lHUTyxXrCF03ic16uaYGBdCY1M3T5jIWy3C8Smbkn0ULtxFA
-	 WiakTI4TxKfJG0O1hpqreS2IXh+DwHgjXr9gqOhYNBVzDIuQiYA92hvGhjJVk5oghkw==
+	t=1797267574;
+	b=vm4v1JtP6gEfkTsCE2O5RODBsdLuIM8aJVZ+5gSxJOfIfDOi2Drm+wYMZNn6YYatZCXp
+	 11qJuRWVRfjI4RO1dsLF1lK898JuRWVK7jXWpjcNiO6hcHavSgsRdFX+a68gidUBcTZDq
+	 OlkZvjun97m7en1I1iMq/8G26oaMrOldghOKM4JeLKvasdzVAJao3/3Nag7Ed1ULJ3+fL
+	 0HKZipewJNKklNfCqLjRqdVXDzPeNILjMs2QoHkLDy6WfmJKHtrC5CQUT5DH45TfxENtp
+	 c0Lg4T/EUvQ8wcKVsVfYIulCAoCCfI7JB/nj8Vcx0Yse5bRV0aEr/jxait/j5DKdyng==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797267526;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
-	 MIME-Version:Date;
-	bh=HnoKHSNWh+QLinVta9mTyHo6F1HY+rMB8VwYleBukb8=;
-	b=5C0qe2m06kDauRRR0XuBfOU/a7wk3zQ3kBFdv0jSy5vLCB2EbdEqG7GmkL6RiosAHzwe
-	 EzcDit68QBhsSNvDQfrQHNlX97oCWO1rYmViO6CPgrVQtY+sk5uQQGTCgHTyrKnXwH7CQ
-	 tHyB1pYbgvW6+yVqRQblr5apab5ZAbJguZAWzOLSuCdWs7nj1cyd2/Dv+3zMRIQfr+Z2A
-	 I0jDzSvOhXciSDN8FIGgZ23HBknhIsedWyD6VE/I76I31bp3wiPO/QM0uiCjwnM+WfKAy
-	 1/0RyXKsXyAqAX0UlGkWEcr2ynsl7ncyJFm2bYaLtJob1vDh11Z/URag833kONKfxqA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797267574;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 Date:From:To:Cc:Subject:Message-ID:References:MIME-Version:
+	 Content-Type:Content-Disposition:In-Reply-To;
+	bh=I74qjv4j2HBrRpL6z/Tl5eAuzst8RWxUjtdZIFRZDmw=;
+	b=G3DBG4eZ06jWqp2OwLmQP0WfyZI2hEwoyk4ZCSD+TggKc6HjhC1621O4uCAhpZeES8Ks
+	 CEbwCZgE/3vunsWLGT4VQIUkkTmeIfmJBf0b17b7gXnSNmBPUVSIlq6Hn8xvRdo8PDCkN
+	 8v1vWu4GxQN/cuSs4f7DzgGxLXCKaIQ8bLsdJ9uDCKeT5I6WNFKm0b9eB2ilQ9qlZdg2I
+	 ZRE3cqbVX4lQLGETQzO5xDohQZaxqcE0viggnm1wIVsjpXF1T6FCyufrAVWKpgWTDhWIV
+	 iNUv8skFK0k076vLMuMbez5vL4cgLNdvFat5flwPeuKwr0RPkkIseFbGpMLMxwVQq7w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=CHsRUf7I;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=cmpxchg.org;
+	spf=pass smtp.mailfrom=cmpxchg.org;
+	dkim=pass header.d=cmpxchg.org header.i=@cmpxchg.org header.a=rsa-sha256 header.s=google header.b=NfLZzJBB;
+	arc=none smtp.remote-ip=209.85.128.176
+Received: from mail-yw1-f176.google.com (mail-yw1-f176.google.com [209.85.128.176])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 39E46606A31D;
-	Mon, 14 Dec 2026 16:58:45 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9A1E8606A31D
+	for <linux-kernel@vger.kernel.org>; Mon, 14 Dec 2026 16:59:33 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9A1E8606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=cmpxchg.org
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=cmpxchg.org
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=CHsRUf7I
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 7F2131F00936;
-	Mon, 14 Dec 2026 16:58:45 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797267525;
-	bh=HnoKHSNWh+QLinVta9mTyHo6F1HY+rMB8VwYleBukb8=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=CHsRUf7Id99m02U0mj+TZwjfmrFNwQAuWpCvty1JuSkC2FKNGwniczu5D8nkSWnxm
-	 flor1s/T5P7dnUqYXQIubG3qDBBjd0H0DHMIVMiMxmonRim+mUoPP83IdvFjhBvvxE
-	 AqcigaJKNXpSkWjXrNDTaIxOv2LdG8Ql4fDivSMQKXiCn3cgu4GQjQnim7wdXUD3SB
-	 DzRU0S9n3tlxHCiqxLk3whqsGSGVDek+lcB2b7hccxN/NZrZ0gRcYf3HY2+el4PekU
-	 UbJSm2aQPN/SvhV3UJmakN14E77kdca7cxkaWYnqscR4kWn9aPgTVNPcIZwIqqidRM
-	 jF099HYMoabhA==
-Message-ID: <sashiko-outbox-269075@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v16 38/58] cgroup/cpuset: Refuse a partition change that
- moves a deadline task
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Mathieu Desnoyers" <mathieu.desnoyers@efficios.com>
-Cc: linux-rt-devel@lists.linux.dev, tj@kernel.org, hannes@cmpxchg.org, mkoutny@suse.com, linux-kernel@vger.kernel.org
-In-Reply-To: <5372e65af29b05cb706b3f97416500627819b768.1797258820.git.mathieu.desnoyers@efficios.com>
-References: <cover.1797258819.git.mathieu.desnoyers@efficios.com>
- <5372e65af29b05cb706b3f97416500627819b768.1797258820.git.mathieu.desnoyers@efficios.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+	dkim=pass (2048-bit key, unprotected) header.d=cmpxchg.org header.i=@cmpxchg.org header.a=rsa-sha256 header.s=google header.b=NfLZzJBB
+Received: by mail-yw1-f176.google.com with SMTP id 00721157ae682-8b503e2a87bso35034617b3.3
+        for <linux-kernel@vger.kernel.org>; Mon, 14 Dec 2026 08:59:33 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=cmpxchg.org; s=google; t=1797267572; x=1797872372; darn=vger.kernel.org;
+        h=in-reply-to:content-disposition:content-type:mime-version
+         :references:message-id:subject:cc:to:from:date:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=I74qjv4j2HBrRpL6z/Tl5eAuzst8RWxUjtdZIFRZDmw=;
+        b=NfLZzJBBHrJs38bJNiWNcFFjYTo3yOuNrkR8CTk52LVv3uHLOaVw3lie3q/jmxqgAw
+         JgCGbhdZ685kv68H97UwczycsUWnxnipvwsJDH8tyVDMNjLVEkOeaeDAcsptAzjuyJap
+         W4sstd0RzFV2MBjzhZXE6ZjlXDK3gWk/s1E9Cep0/kX3PUTtlUqtL49O53dV25L/K01o
+         ofpTwcSv10BYtbzb+Z7w05D6jToJzweAtL+jL5X8ADgp3ZgDc8X7WjEzIGmI451q4piF
+         Z6Bf3M1sLKaBqrX3MJrHalzbnPpP+3qXic/Bk6roNFn2HcxEmRQlGO7bZuPWoFIplpbD
+         YKpQ==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797267572; x=1797872372;
+        h=in-reply-to:content-disposition:content-type:mime-version
+         :references:message-id:subject:cc:to:from:date:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=I74qjv4j2HBrRpL6z/Tl5eAuzst8RWxUjtdZIFRZDmw=;
+        b=YkKShe3r/XZTHsUyRhTjC0YguAxSV/ZnpREEIW6ftMMBV3hpmvY5Ko1hOCytaRindd
+         mi6qZ75edMVj8BDDXd/n2tGMqe8T1N3yFNSQqWgaIkSUa5SAqJBJIQKMJLqKBSgnC9wv
+         WTdm4cGhXdqVaEkjn70z1JJ7Yh5+v6eeXeTQBlZYGptxOweDRgcpVHd2TLJnbnLTI6AJ
+         tHctO3fRjDOLR8gMjm7GxwlY6JTsjnZrJEgu+J2Eju6lsml8hXR9lBBgWZsj0aMBptSJ
+         IKTPj7uAbxvYX+prv8JYsSxJZQqW6lvXMiILBn32mB369fad27D6yRxThBKB1ZEqAxIg
+         392g==
+X-Forwarded-Encrypted: i=1; AL+hErFLUU4LS+Ymie8uG+7ZAE0fC975J+MjBv6C7l7wu2GARDg3OHw9rywlX7ZIpV1kJaIlEtfRb7BIF2EqY2Y=@vger.kernel.org
+X-Gm-Message-State: AB4q+uF9j/ufUuVuzi2SkqZzrjejKdS3wWnPd1DBU+SNvsIO58mP1HfL
+	6FPC/ot8MCXrs8nSufZ9eVw761+Ncjn6fX3htsF/m62vq9m06k93dDVM00bQFK/kRNY=
+X-Gm-Gg: AZFdTZe1dN9QtLZsotOQJsWAxmIf4aWt6LZno4tDn/o4ztro9D1q8L7zXH22lzL8/Xh
+	YBPFwzNVLGOtNuthEc0W6ZNIwQDc7fwwAf51vXHCx3Cyf4dKl3SimUjsqR8SlZiiugTgSznejix
+	bDEQKd7aEd4PM1f+Y+sluof3STP6ogEXb4Zk0x+tcE9/mluASQk2NMTgLejpKUUSOuK2cY3NgBl
+	VnxthHS9IN6qIR/ms7RH1tpJm1RqcZJhh1SXPXBf3ZUxaOLOr5VlEHYJUDFMKBH6+L7xmTFD5LZ
+	wzKTlUM6tAMUlvTP7bYy1ISdfYHOB3y+fySxUlG/R2JbhxbyoWGD8RywFJGP5z0rVJyY9vvBUYb
+	rkKmr1FRRS8b9UQ63sYHYvgbymTnoymd0iwrv/7qKuJU45DpZXziXADkw7Lgdlq+bN7+mXjOMB2
+	6S6arld7yhx4R41Z3McvKSCKrPNWYw7bT/rbpguk5Z5gUaR8TT7XlMsMCnjQlmTByRxTV//orLQ
+	B4dw+CZ5ktg2kIyCL9ifFcN/5YhtHtTh3KUMrgKFFGRTbJKmpO3F+WvURlXbzMlpy/yF3eqyDyX
+	ZPTwJENv3ljihIFF08njP2v30NXpW7qB2/aBsCudu9fjBefk7fcQ4dk9XZsuK1exaVPbTQ==
+X-Received: by 2002:a05:690c:60c6:b0:8b4:dba5:f12c with SMTP id 00721157ae682-8b7726f5cdcmr34411027b3.28.1797267572374;
+        Mon, 14 Dec 2026 08:59:32 -0800 (PST)
+Received: from localhost ([2605:8600:200:dc6:365a:60ff:fe62:ff29])
+        by smtp.gmail.com with ESMTPSA id 00721157ae682-8b77b84112dsm27573837b3.30.2026.12.14.08.59.31
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Mon, 14 Dec 2026 08:59:31 -0800 (PST)
+Date: Mon, 14 Dec 2026 11:59:28 -0500
+From: Johannes Weiner <hannes@cmpxchg.org>
+To: "David Hildenbrand (Arm)" <david@kernel.org>
+Cc: "Lorenzo Stoakes (ARM)" <ljs@kernel.org>,
+	Andrew Morton <akpm@linux-foundation.org>,
+	Miaohe Lin <linmiaohe@huawei.com>,
+	Naoya Horiguchi <nao.horiguchi@gmail.com>,
+	Mike Rapoport <rppt@kernel.org>,
+	Pasha Tatashin <pasha.tatashin@soleen.com>,
+	Pratyush Yadav <pratyush@kernel.org>,
+	Alexander Graf <graf@amazon.com>,
+	John Hubbard <jhubbard@nvidia.com>, Peter Xu <peterx@redhat.com>,
+	Xu Xin <xu.xin@linux.dev>,
+	Chengming Zhou <chengming.zhou@linux.dev>,
+	Kairui Song <kasong@tencent.com>, Barry Song <baohua@kernel.org>,
+	Qi Zheng <qi.zheng@linux.dev>,
+	Shakeel Butt <shakeel.butt@linux.dev>,
+	Axel Rasmussen <axelrasmussen@google.com>,
+	Yuanchu Xie <yuanchu@google.com>, Wei Xu <weixugc@google.com>,
+	Baoquan He <baoquan.he@linux.dev>,
+	Baolin Wang <baolin.wang@linux.alibaba.com>,
+	Zi Yan <ziy@nvidia.com>, Matthew Brost <matthew.brost@intel.com>,
+	Joshua Hahn <joshua.hahnjy@gmail.com>,
+	Byungchul Park <byungchul@sk.com>,
+	Gregory Price <gourry@gourry.net>,
+	Ying Huang <ying.huang@linux.alibaba.com>,
+	Alistair Popple <apopple@nvidia.com>,
+	Michal Hocko <mhocko@kernel.org>,
+	David Rientjes <rientjes@google.com>,
+	Vlastimil Babka <vbabka@kernel.org>, Harry Yoo <harry@kernel.org>,
+	Hao Li <hao.li@linux.dev>, Christoph Lameter <cl@gentwo.org>,
+	Roman Gushchin <roman.gushchin@linux.dev>,
+	Chris Li <chrisl@kernel.org>, Nhat Pham <nphamcs@gmail.com>,
+	Youngjun Park <youngjun.park@lge.com>,
+	"Liam R. Howlett" <liam@infradead.org>,
+	Nico Pache <nico.pache@linux.dev>,
+	Ryan Roberts <ryan.roberts@arm.com>, Dev Jain <dev.jain@arm.com>,
+	Lance Yang <lance.yang@linux.dev>,
+	Usama Arif <usama.arif@linux.dev>, Kiryl Shutsemau <kas@kernel.org>,
+	Dennis Zhou <dennis@kernel.org>, Tejun Heo <tj@kernel.org>,
+	Yosry Ahmed <yosry@kernel.org>, Muchun Song <muchun.song@linux.dev>,
+	Suren Baghdasaryan <surenb@google.com>,
+	Pedro Falcato <pfalcato@suse.de>, Jann Horn <jannh@google.com>,
+	Rik van Riel <riel@surriel.com>, Jason Gunthorpe <jgg@ziepe.ca>,
+	linux-mm@kvack.org, linux-kernel@vger.kernel.org
+Subject: Re: [PATCH v2 09/13] MAINTAINERS: remove inactive zswap reviewer
+Message-ID: <ayAgcJRaH1a0eI_T@cmpxchg.org>
+References: <20261214-cleanup-inactive-mm-maintainers-v2-0-01225afefe67@kernel.org>
+ <20261214-cleanup-inactive-mm-maintainers-v2-9-01225afefe67@kernel.org>
+ <ayAC7-5MFPK4wEyk@cmpxchg.org>
+ <ayAS-KtHz67wcL-3@gremlin>
+ <ba689d57-ead6-437b-a807-9fe896747bf0@kernel.org>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -61,428 +140,38 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Mon, 14 Dec 2026 16:58:45 +0000
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <ba689d57-ead6-437b-a807-9fe896747bf0@kernel.org>
 
-Thank you for your contribution! Sashiko AI review found 12 potential
-issues to consider:
-- [Medium] cgroup/cpuset: member exclusive_cpus write skips remote
-  partition DL checks
-- [Medium] cgroup/cpuset: dl_tasks_keep_parts_below() uses raw
-  cpus_allowed for parent
-- [Medium] cgroup/cpuset: dl_tasks_keep_given_back() checks unvalidated
-  addmask
-- [Medium] cgroup/cpuset: dl_tasks_keep_without() keeps xcpus in pending
-  for PRS_ROOT
-- [Medium] cgroup/cpuset: missing ancestor masks in
-  dl_tasks_keep_valid()
-- [Medium] cgroup/cpuset: dl_tasks_keep_parts_below() misses remote and
-  nested failures
-- [Medium] cgroup/cpuset: dl_tasks_keep_without() misses child isolated
-  CPUs in gives
-- [Medium] cgroup/cpuset: dl_tasks_keep_without() misclassifies newly
-  onlined CPUs
-- [Low] cgroup/cpuset: redundant dl_tasks_keep_without() scans on
-  partition writes
-- [Low] cgroup/cpuset: dl_tasks_keep_without() omits unchanged subtree
-  pruning
-- [Low] cgroup/cpuset: dl_tasks_keep_parts_below() lacks empty/unchanged
-  xcpus exit
-- [Low] cgroup/cpuset: CPU hotplug repeats deadline scans for
-  PERR_DLTASK partitions
---
+On Mon, Dec 14, 2026 at 05:45:32PM +0100, David Hildenbrand (Arm) wrote:
+> On 12/14/26 17:07, Lorenzo Stoakes (ARM) wrote:
+> > On Mon, Dec 14, 2026 at 09:53:35AM -0500, Johannes Weiner wrote:
+> >> On Mon, Dec 14, 2026 at 10:13:17AM +0000, Lorenzo Stoakes (ARM) wrote:
+> >>> Over the past 12 months 189 series touched the zswap entry, drawing 893
+> >>> replies.
+> >>>
+> >>> Chengming Zhou - 2 replies.
+> >>>
+> >>> Remove them as a reviewer.
+> >>>
+> >>> Signed-off-by: Lorenzo Stoakes (ARM) <ljs@kernel.org>
+> >>
+> >> Chengming is very good. My understanding is that this is to prevent
+> >> the situation where people send patches that go unanswered. Since that
+> >> is no risk here, I would prefer to keep him on for a bit longer.
 
-commit 190889adca5e970948aea6de198df8d04e835193
-Author: Mathieu Desnoyers <mathieu.desnoyers@efficios.com>
+Sorry, let me elaborate. I know this isn't about judgement.
 
-cgroup/cpuset: Refuse a partition change that moves a deadline task
+> I don't understand why "that's not a risk".
 
-This commit adds deadline bandwidth root-domain checks to cpuset v2
-partition changes, rejecting or invalidating partition updates that would
-move a SCHED_DEADLINE task out of the root domain accounting its bandwidth.
+There are multiple people on the zswap CC list. The risk of a patch
+going completely unanswered because one person on that list is
+low-bandwidth (right now?) is very small. The cost of keeping them is
+small.
 
-> diff --git a/kernel/cgroup/cpuset.c b/kernel/cgroup/cpuset.c
-> index 3ec698360fa60..b8a1dfd5e0fa1 100644
-> --- a/kernel/cgroup/cpuset.c
-> +++ b/kernel/cgroup/cpuset.c
+The cost of removing them is potentially missing out on the odd chime
+in from somebody who is very qualified and competent. (Plus the
+social/motivational cost, as per Liam's email on this.)
 
-[ ... ]
-
-> @@ -1207,6 +1208,130 @@ static void effective_cpus_below(struct cpuset *c=
-p, struct cpuset *from,
->  	}
->  }
-> =20
-> +/*
-> + * Scratch masks for dl_tasks_keep_without() and dl_tasks_keep_invalid().
-> + * Their callers still need each mask of their struct tmpmasks after the
-> + * call. Protected by cpuset_mutex.
-> + */
-> +static cpumask_var_t dl_keep_cpus, dl_pending_cpus, dl_leaving_cpus;
-
-[ ... ]
-
-> +	if (root->partition_root_state =3D=3D PRS_ROOT ||
-> +	    root->partition_root_state =3D=3D PRS_ISOLATED) {
-> +		pending =3D dl_pending_cpus;
-> +		cpumask_copy(pending, root->effective_cpus);
-
-[Severity: Medium]
-Should xcpus be subtracted from pending when root is PRS_ROOT?
-
-With isolcpus=3Ddomain,1 on CPUs 0-3, suppose top_cpuset has effective_cpus
-{0, 1} with a runnable deadline task on CPU 0, and a valid PRS_ROOT
-partition holds {2, 3}.  Writing 0,3 to the partition passes xcpus=3D{0} and
-gives=3D{2}, so pending keeps stale CPU 0 ({0, 2}) and
-dl_task_keeps_root_domain() accepts new_cpus=3D{1, 2}.
-
-Before rebuild_sched_domains_locked() runs, cpuset_update_tasks_cpumask()
-updates the task to {1, 2}.  Because its pre-rebuild root domain span {0}
-does not intersect {1, 2}, __set_cpus_allowed_ptr_locked() can migrate it
-onto CPU 1, moving its bandwidth into def_root_domain without a room check
-and leaving it there permanently after the rebuild.
-
-> +		if (gives && part->partition_root_state !=3D PRS_ISOLATED) {
-> +			cpumask_or(pending, pending, gives);
-> +			cpumask_and(pending, pending, cpu_active_mask);
-> +		}
-> +		if (root =3D=3D &top_cpuset)
-> +			cpumask_and(pending, pending,
-> +				    housekeeping_cpumask(HK_TYPE_DOMAIN_BOOT));
-> +	}
-
-[Severity: Medium]
-Can gives contain isolated CPUs from a PRS_ISOLATED child of a PRS_ROOT
-partition?
-
-When a PRS_ROOT partition shrinks and returns CPUs belonging to an isolated
-child partition to a non-isolated parent, partition_xcpus_del() clears them
-from isolated_cpus so they leave def_root_domain at rebuild.  Because only
-part->partition_root_state is checked here, those CPUs are added to pending
-and omitted from leaving, allowing a sibling task counted in
-def_root_domain to move into the parent's root domain without an admission
-check.
-
-Since cpuset_mutex protects isolated_cpus, filtering gives against
-isolated_cpus (excluding it from pending and intersecting it with
-housekeeping_cpumask(HK_TYPE_DOMAIN_BOOT) for leaving) would cover isolated
-descendants too.
-
-> +	if (gives && part->partition_root_state =3D=3D PRS_ISOLATED &&
-> +	    root->partition_root_state !=3D PRS_ISOLATED) {
-> +		leaving =3D dl_leaving_cpus;
-> +		cpumask_and(leaving, gives,
-> +			    housekeeping_cpumask(HK_TYPE_DOMAIN_BOOT));
-> +	}
-
-[Severity: Medium]
-What happens when a housekeeping CPU comes online and an invalid partition
-becomes valid again?
-
-Offline CPUs stay in def_root_domain.span until
-rebuild_sched_domains_cpuslocked() runs at the end of
-cpuset_handle_hotplug(), after cpuset_hotplug_update_tasks() has already
-called dl_tasks_keep_without() with gives =3D=3D NULL.  With leaving =3D=3D=
- NULL,
-dl_task_keeps_root_domain() sees the newly onlined CPU in
-def_root_domain.span and accepts the change, so the subsequent rebuild moves
-a deadline task counted in def_root_domain into another root domain with no
-room check.
-
-[ ... ]
-
-> +		cpumask_andnot(new_cpus, new_cpus, xcpus);
-> +		effective_cpus_below(cp, root, new_cpus);
-> +		if (cpumask_equal(cp->effective_cpus, new_cpus))
-> +			continue;
-> +		keep =3D dl_tasks_keep_cpus(cp, new_cpus, pending, leaving);
-> +		if (!keep)
-> +			break;
-> +	}
-> +	if (keep && enable) {
-> +		cpuset_for_each_descendant_pre(cp, pos_css, part) {
-> +			if (cp !=3D part && is_partition_valid(cp)) {
-> +				pos_css =3D css_rightmost_descendant(pos_css);
-> +				continue;
-> +			}
-> +			cpumask_and(new_cpus, xcpus, cpu_active_mask);
-> +			effective_cpus_below(cp, part, new_cpus);
-> +			if (cpumask_equal(cp->effective_cpus, new_cpus))
-> +				continue;
-
-[Severity: Low]
-Can both loops prune unchanged non-partition subtrees with
-pos_css =3D css_rightmost_descendant(pos_css), matching
-dl_tasks_keep_root_domain()?  Doing a bare continue walks every unaffected
-descendant and runs effective_cpus_below() on each under rcu_read_lock()
-and cpuset_mutex.
-
-[ ... ]
-
-> @@ -1872,6 +1999,10 @@ static void remote_cpus_update(struct cpuset *cs, =
-struct cpumask *xcpus,
->  		else if (prstate_housekeeping_conflict(prs, PRS_ROOT,
->  						       excpus, tmp->delmask))
->  			WRITE_ONCE(cs->prs_err, PERR_HKEEPING);
-> +		else if (!dl_tasks_keep_without(&top_cpuset, cs, tmp->addmask,
-> +						deleting ? tmp->delmask : NULL,
-> +						false))
-> +			WRITE_ONCE(cs->prs_err, PERR_DLTASK);
->  		if (cs->prs_err)
->  			goto invalidate;
->  	}
-
-[Severity: Medium]
-Can a cpuset.cpus.exclusive write on a non-partition member ancestor bypass
-deadline checks for a descendant remote partition?
-
-When update_exclusive_cpumask() runs on a member ancestor above a valid
-remote partition that keeps at least one active CPU,
-dl_tasks_keep_given_back() and dl_tasks_keep_valid() return early and
-dl_tasks_keep_parts_below() skips the child.  update_cpumasks_hier() then
-calls remote_cpus_update(), which hits two unchecked paths:
-
-- On a pure shrink (adding =3D=3D false, deleting =3D=3D true),
-  dl_tasks_keep_without() is skipped and CPUs are returned to top_cpuset,
-  which can shrink a sibling deadline task out of def_root_domain with no
-  admission check.
-- On a failed expansion (adding =3D=3D true and a check such as PERR_DLTASK
-  fails), remote_cpus_update() jumps to remote_partition_disable() without
-  dl_tasks_keep_invalid() ever running, moving the remote partition's
-  deadline tasks out of its root domain without a room check.
-
-[ ... ]
-
-> @@ -2179,10 +2328,13 @@ static int update_parent_effective_cpumask(struct=
- cpuset *cs, int cmd,
->  				}
->  				rcu_read_unlock();
->  			}
-> -			if (exclusive)
-> -				deleting =3D !cpumask_empty(tmp->delmask);
-> -			else
-> +			if (!exclusive)
->  				part_error =3D PERR_NOTEXCL;
-> +			else if (!dl_tasks_keep_without(parent, cs, tmp->delmask,
-> +							NULL, true))
-> +				part_error =3D PERR_DLTASK;
-> +			else
-> +				deleting =3D !cpumask_empty(tmp->delmask);
->  		}
->  	}
-
-[Severity: Low]
-Does keeping cs->effective_xcpus populated for an invalid local partition
-with exclusive_cpus set cause CPU hotplug to repeat this scan on every
-subsequent hotplug event?
-
-When PERR_DLTASK leaves such partitions invalid,
-cpuset_hotplug_update_tasks() re-enters partcmd_update for each of them on
-every future CPU or memory hotplug, repeating a full parent-hierarchy and
-css_task_iter scan under cpu_hotplug_lock for each invalid partition.
-
-[ ... ]
-
-> @@ -2610,6 +2765,271 @@ static bool dl_tasks_keep_root_domain(struct cpus=
-et *cs, struct cpuset *trialcs,
->  	return keep;
->  }
-> =20
-> +static bool dl_tasks_keep_given_back(struct cpuset *cs, struct cpuset *t=
-rialcs,
-> +				     struct tmpmasks *tmp)
-> +{
-> +	struct cpuset *parent =3D is_remote_partition(cs) ? &top_cpuset : paren=
-t_cs(cs);
-> +
-> +	if (!is_partition_valid(cs) ||
-> +	    !cpumask_andnot(tmp->delmask, cs->effective_xcpus, trialcs->effecti=
-ve_xcpus))
-> +		return true;
-> +	cpumask_andnot(tmp->addmask, trialcs->effective_xcpus, cs->effective_xc=
-pus);
-> +	return dl_tasks_keep_without(parent, cs, tmp->addmask, tmp->delmask, fa=
-lse);
-> +}
-
-[Severity: Medium]
-Can passing an unvalidated tmp->addmask to dl_tasks_keep_without() cause a
-regression returning -EBUSY when the write should simply invalidate cs?
-
-On a standard SMP system (even without isolcpus) with a deadline task in
-top_cpuset on {0, 2, 3} and an empty valid PRS_ISOLATED partition on {1},
-writing 0,2,3 to the partition's cpuset.cpus evaluates top_cpuset with
-xcpus=3D{0, 2, 3} and gives=3D{1}, leaving new_cpus=3D{1} and leaving=3D{1}=
-.  That
-fails with -EBUSY even though partition_cpus_change() would never take
-tmp->addmask and would instead invalidate the partition with PERR_NOCPUS,
-keeping the task in top_cpuset's root domain.
-
-When dl_partition_write_invalidates() is true, cs takes no CPUs from
-parent, so tmp->addmask should not be subtracted here.
-
-[ ... ]
-
-> +static bool dl_tasks_keep_valid(struct cpuset *cs, struct cpuset *trialc=
-s,
-> +				struct tmpmasks *tmp)
-> +{
-> +	struct cpuset *parent =3D is_remote_partition(cs) ? &top_cpuset : paren=
-t_cs(cs);
-> +
-> +	if (!is_partition_valid(cs) || !dl_tasks_hold_bw() ||
-> +	    !dl_partition_write_invalidates(cs, trialcs, tmp))
-> +		return true;
-> +	cpumask_or(tmp->new_cpus, parent->effective_cpus, cs->effective_xcpus);
-> +	cpumask_and(tmp->new_cpus, tmp->new_cpus, cpu_active_mask);
-> +	return dl_tasks_keep_invalid(cs, trialcs->cpus_allowed, tmp->new_cpus);
-> +}
-
-[Severity: Medium]
-For a remote partition, does passing top_cpuset's mask directly as
-parent_cpus ignore intermediate non-partition ancestors?
-
-When remote_partition_disable() invalidates cs, reset_partition_data()
-computes cs->effective_cpus from parent_cs(cs)->effective_cpus, not
-top_cpuset.  Under isolcpus=3Ddomain,1, if a member ancestor has
-cpus_allowed=3D{1} and its child remote PRS_ISOLATED partition has
-effective_xcpus=3D{2} and cpus_allowed=3D{0, 2} with a deadline task in
-def_root_domain, an invalidating write to cpuset.cpus.exclusive hits a
-regression returning -EBUSY even though cs inherits {1} and keeps the task
-in def_root_domain.  Conversely, if the ancestor has cpus_allowed=3D{0} and
-cs has cpus_allowed=3D{1, 2}, the check accepts the write and moves the task
-onto CPU 0 without admission control.
-
-Calling effective_cpus_below(parent_cs(cs), &top_cpuset, tmp->new_cpus)
-when is_remote_partition(cs) is true would match reset_partition_data().
-
-[ ... ]
-
-> +static bool dl_tasks_keep_parts_below(struct cpuset *cs, struct cpuset *=
-trialcs,
-> +				      struct tmpmasks *tmp)
-> +{
-> +	const struct cpumask *offer =3D trialcs->effective_xcpus;
-> +	const struct cpumask *gets =3D is_partition_valid(cs) ?
-> +				     trialcs->effective_xcpus : trialcs->cpus_allowed;
-
-[Severity: Medium]
-Is raw trialcs->cpus_allowed safe to use for gets when cs is a member
-cpuset?
-
-In cgroup v2, intermediate member cgroups above a remote partition commonly
-leave cpuset.cpus empty.  Clearing cs/cpuset.cpus.exclusive to invalidate a
-child remote PRS_ISOLATED partition under isolcpus=3Ddomain,1 then passes an
-empty parent_cpus to dl_tasks_keep_invalid(), causing a regression that
-rejects the write with -EBUSY even though cs inherits its parent's
-boot-isolated CPU.  Conversely, if an ancestor restricts effective_cpus
-away from CPU 1 while trialcs->cpus_allowed includes it,
-dl_tasks_keep_invalid() accepts the write and moves the task out of
-def_root_domain.
-
-Computing cs's post-write effective mask via parent_cs(cs)->effective_cpus
-(as trial_effective_cpus() does) would fix both cases.
-
-> +	struct cgroup_subsys_state *pos_css;
-> +	bool keep =3D true, nocpu =3D false;
-> +	struct cpuset *cp;
-> +
-> +	if (!dl_tasks_hold_bw() ||
-> +	    (is_partition_valid(cs) && dl_partition_write_invalidates(cs, trial=
-cs, tmp)))
-> +		return true;
-
-[Severity: Low]
-Can dl_tasks_keep_parts_below() return true early when cs->effective_xcpus
-is empty or equal to trialcs->effective_xcpus?
-
-When any deadline task holds bandwidth, every cpuset.cpus write to a member
-cgroup (or a partition with explicit exclusive_cpus) currently walks the
-entire subtree below cs under cpuset_mutex and rcu_read_lock(), even though
-no descendant partition's effective_xcpus can change.
-
-> +	/* Would the child partitions of @cs take all its CPUs? */
-> +	if (is_partition_valid(cs) && partition_is_populated(cs, NULL)) {
-> +		cpumask_clear(tmp->delmask);
-> +		rcu_read_lock();
-> +		cpuset_for_each_child(cp, pos_css, cs) {
-> +			if (is_partition_valid(cp))
-> +				cpumask_or(tmp->delmask, tmp->delmask, user_xcpus(cp));
-> +		}
-> +		rcu_read_unlock();
-> +		cpumask_and(tmp->new_cpus, offer, cpu_active_mask);
-> +		nocpu =3D cpumask_subset(tmp->new_cpus, tmp->delmask);
-> +	}
-> +	rcu_read_lock();
-> +	cpuset_for_each_descendant_pre(cp, pos_css, cs) {
-> +		bool gone, child =3D parent_cs(cp) =3D=3D cs;
-> +
-> +		if (cp =3D=3D cs || !is_partition_valid(cp))
-> +			continue;
-> +		gone =3D !cpumask_intersects_and(cp->effective_xcpus, offer,
-> +					       cpu_active_mask);
-> +		if (!gone && !child)
-> +			continue;
-> +		cpumask_and(tmp->new_cpus, gets, cpu_active_mask);
-> +		if (!child)
-> +			cpumask_and(tmp->new_cpus, tmp->new_cpus,
-> +				    parent_cs(cp)->effective_cpus);
-> +		/*
-> +		 * dl_tasks_keep_invalid() and dl_part_hk_conflict() can
-> +		 * sleep: pin @cp.
-> +		 */
-> +		if (!css_tryget_online(&cp->css))
-> +			continue;
-> +		rcu_read_unlock();
-> +		if (!gone && !nocpu && !dl_part_hk_conflict(cs, cp, offer, tmp)) {
-> +			rcu_read_lock();
-> +			css_put(&cp->css);
-> +			continue;
-> +		}
-
-[Severity: Medium]
-Does skipping !gone partitions here miss invalidations of immediate child
-remote partitions and nested grandchild partitions?
-
-When a member cs expands cpuset.cpus.exclusive above an immediate child
-remote partition cp, nocpu and dl_part_hk_conflict() are both false, so cp
-is skipped here.  If remote_cpus_update() then fails (for instance with
-PERR_DLTASK) and calls remote_partition_disable(), cp's deadline tasks are
-moved out of its root domain with no room check.
-
-Similarly, because nocpu is only computed for cs and deeper partitions are
-skipped when !gone, shrinking a valid partition two levels above a
-populated grandchild partition can invalidate the grandchild via
-PERR_NOCPUS or PERR_HKEEPING in update_cpumasks_hier() without checking its
-deadline tasks.
-
-[ ... ]
-
-> @@ -2642,7 +3062,10 @@ static int update_cpumask(struct cpuset *cs, struc=
-t cpuset *trialcs,
->  	if (alloc_tmpmasks(&tmp))
->  		return -ENOMEM;
-> =20
-> -	if (!dl_tasks_keep_root_domain(cs, trialcs, tmp.new_cpus)) {
-> +	if (!dl_tasks_keep_root_domain(cs, trialcs, tmp.new_cpus) ||
-> +	    !dl_tasks_keep_given_back(cs, trialcs, &tmp) ||
-> +	    !dl_tasks_keep_valid(cs, trialcs, &tmp) ||
-> +	    !dl_tasks_keep_parts_below(cs, trialcs, &tmp)) {
->  		free_tmpmasks(&tmp);
->  		return -EBUSY;
->  	}
-
-[Severity: Low]
-Can the invalidation check be computed once instead of repeating
-dl_tasks_keep_without() up to four times on a single partition write?
-
-In both update_cpumask() and update_exclusive_cpumask(), a valid partition
-write that adds and returns CPUs runs dl_tasks_keep_without() with the same
-masks in dl_tasks_keep_given_back(), dl_tasks_keep_valid(),
-dl_tasks_keep_parts_below(), and partition_cpus_change(), plus
-validate_partition() three times.  Each pass walks all non-partition
-descendants of the parent and iterates their tasks under css_set_lock while
-holding cpuset_mutex and cpus_read_lock().
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/cover.1797258819.gi=
-t.mathieu.desnoyers@efficios.com?part=3D38
+I don't quite get that tradeoff.
