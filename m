@@ -1,52 +1,70 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=91.218.175.181
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=198.175.65.20
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797236161;
-	b=Z/rJImvgit7QlA0XOtIy51lKmDovqULf7IRcFacLNj5guEOxNagryLVszBkoyjdvE3I6
-	 RyChiZSl+Y73LULr/nqzCBj2yDTxSW7BFEf0NQupr3iIh95KfFbcvFAtfBRJnlMjDxsvl
-	 5DmdGOZO8Tppj8v+iy/LJO3cNLAJJU0QGvh9LyfJntco/aU/MLr9EGqtHXI8BpI/worzO
-	 BplMKfkfnEPK46gnooWxcJ0FWbWP8nWrHAZHzBBwksIOnKyWNPjjLflOgaKrjL7wrPFmM
-	 Anv9TFPoTaqdIawSiMl/+iXz5jAiU4MtDqNeJUgvj87U7iS61KuEPA02sm699M7BZWA==
+	t=1797236195;
+	b=u77MpZx0Zwx6vgkVbik9Lb9Hy1LaWAuuKwp9DtleikSU0enYqVlM//mSuZh786unCnzY
+	 WL2XTnem4HcZF3t+naBkDdyWlb9sndfKGNQCLM7WM0qSbX1tMl+DMYQ1wUApuWBhVnN16
+	 yjKLEZbnkUXW3Y1YX8CYVsCkA/jo1NrF99EA3O5SHyvyohZhEQHdt6KRspU9Ct4H+d1mU
+	 9ZVHe5Frq8Fx5wP+zq0WWQPy4nyVPqe/Cym+ZjKxwfjyNLT3nsMUV5TAcNJrzw7HwCf47
+	 ZJCNzJt3YF9Ka5PkyGbPtF+7L26ImMnb2YLjO+P+mHng2/PsmNPlhieWZ/bbWnagWQA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797236161;
-	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
-	 X-Mizu-Trace-ID:X-Migadu-Flow:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding:Subject:From:To:Cc:In-Reply-To:References:
-	 Date:Message-Id:X-Mailer:X-Developer-Signature:X-Developer-Key;
-	bh=dvn11JiqAH0yHjj63vlVRkLpnKe64QVQHMooYaymN/8=;
-	b=dSDCUO1kpJa9kt5ni+6oEbFGOWTuf+JQgxhcYTSzr8B0eODvHd/uTAOj+GbqxzJi/sYJ
-	 hscsRd5HtigrQB6nz5sCp4+Gp3lTcMJvOXAbcyj4xvpi95UUg0JdwtgaD+9mkJ3fSBTRE
-	 6tXDwSeeqmQdx0Q9F9u1sqRsJIRnS5W8/tm3ABEoVyQM4hGwKP0aMoc2W53wXHUCY1ZTb
-	 aLiHPWtneOhgTmTrAIzWiFb3BnBceKMc5auQmpSGLfuf2VP+TcZdNpc8jyZFURRPOucdK
-	 qv9NE07FTSb6gD/S8Kyae52KlxgXr1MO+KXCFAvWVHDo4LkVShVCCs+N1ebWXE4GAgA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797236195;
+	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
+	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
+	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:From:Date:Subject:
+	 MIME-Version:Content-Type:Content-Transfer-Encoding:Message-Id:
+	 X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:X-Developer-Signature:
+	 X-Developer-Key;
+	bh=K3oeMewHqHzmhll+8st+uPK5D8Qgnoj22B51R4jO+wo=;
+	b=knVwtu6bq5sCR8ad5EROb/rIpRwGOqcRK7dtCjATSyU4+Y/jEteupJoWYEBm9BAYHc6y
+	 4f5poRqHBHVLboCEM4KsBA5dld84H4PzRYmU8Czy6MQzXxWAS0v4igFbTPuF3EQq1NOFT
+	 onCI5M/VjQPxCAbtPuN45144OxNqItNksQqa+LGoSjEr3nbijoAvwPpykGVFJwb97oyJR
+	 Lj/lElaYfB0Q5j3kFO27jxtfd3ZWnhY/IzJrtAv7SBkGRnLFnjJWhCnvfj0EXQlT0VF4u
+	 5l49A0q40thL2sYjSGzdCbmX0Sk+XsfKdxzuWd4Annj4Wuex2BbPllN6uDvw8BAu/uA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.dev;
-	spf=pass smtp.mailfrom=linux.dev;
-	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=NYs+r8T9;
-	arc=none smtp.remote-ip=91.218.175.181
-Received: from mta0.migadu.com (out-181.mta0.migadu.com [91.218.175.181])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dmarc=pass header.from=intel.com;
+	spf=pass smtp.mailfrom=intel.com;
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=Q8gD68tW;
+	arc=none smtp.remote-ip=198.175.65.20
+Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.20])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 470B0606A32D
-	for <linux-kernel@vger.kernel.org>; Mon, 14 Dec 2026 08:15:59 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 470B0606A32D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D2EEF606A31D;
+	Mon, 14 Dec 2026 08:16:34 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D2EEF606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=NYs+r8T9
-X-Envelope-To: linux-kernel@vger.kernel.org
-DKIM-Signature: a=rsa-sha256; bh=2FrUwSSUH1rbHarGh45J91vqcrsw95CAVe0C/cvbWVQ=;
- c=simple/simple; d=linux.dev;
- h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
- t=1797236158; v=1; x=1797840958;
- b=NYs+r8T9GdlshOjTMhFybD48QdO7p6UnRjM+tHeb9nil5r4S+yln/nYH937zPAwdqqM8uAqE
- 6ic4JyITpmoFwQ+dNIkO9F1KDPzpsmqe+lDvXZ6Gl98KhHCrawRX6PeMfP0+VJLaezIX6p5q2//
- 6FHTirvMSwwvYla7y2wUw9Aw=
-X-Envelope-To: linux-kernel@vger.kernel.org
-Received: by smtp.migadu.com with ESMTPS id d2e9070d34681663;
-	Mon, 14 Dec 2026 08:15:58 +0000
-X-Mizu-Trace-ID: d2e9070d34681663
-X-Migadu-Flow: FLOW_OUT
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=Q8gD68tW
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
+  t=1797236195; x=1828772195;
+  h=from:date:subject:mime-version:content-transfer-encoding:
+   message-id:to:cc;
+  bh=K3oeMewHqHzmhll+8st+uPK5D8Qgnoj22B51R4jO+wo=;
+  b=Q8gD68tWENtVtp1U4vrKzMYMPBeVY1Yz2KfG3JNNwUrFuYzMpmi/br24
+   9Adlnbug4aRKu2tAVkbAEnEgwBn5ktcRvd5nUlEADT5zASPVWbEmHChTo
+   X/F81G5UEGA2b3fmnoE610zUH6uXJ4RJWkEp+7noSxY5prHdIk0UQa2cv
+   HO/2OiPdbLmVnJvSelcGUI6Lz903qJIoo44VLrOXlb9ANI2bDL5t+UDBH
+   yMV7LHi3rniKRNBwi3JbvXSnLMWLwYkXb3avHrdd3B/PMRuZ6s/futM0c
+   qLH4OTyGYvvHIfNS3aXwJYFTD1Eg7vf7GpI3kFC2raCl3Eg2B4/2RgNeI
+   Q==;
+X-CSE-ConnectionGUID: Uql0LyueTzKXiE16HNftpw==
+X-CSE-MsgGUID: 7rGFzElxQ8aWFGg6Cm4H0Q==
+X-IronPort-AV: E=McAfee;i="6800,10657,11995"; a="6282250"
+X-IronPort-AV: E=Sophos;i="6.29,98,1794902400"; 
+   d="scan'208";a="6282250"
+Received: from orviesa007.jf.intel.com ([10.64.159.147])
+  by orvoesa112.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 14 Dec 2026 00:16:30 -0800
+X-CSE-ConnectionGUID: M2ENkYzoTBuYPzyQEhakow==
+X-CSE-MsgGUID: t6e4VaDPRzOXbKTVJHMmfg==
+X-ExtLoop1: 1
+X-IronPort-AV: E=Sophos;i="6.29,98,1794902400"; 
+   d="scan'208";a="16575214"
+Received: from sannilnx-dsk.jer.intel.com (HELO [127.0.1.1]) ([10.12.231.107])
+  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 14 Dec 2026 00:16:26 -0800
+From: Alexander Usyskin <alexander.usyskin@intel.com>
+Date: Mon, 14 Dec 2026 10:16:07 +0200
+Subject: [PATCH char-misc] issei: kobject_del() firmware client dirs
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -58,358 +76,72 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-Subject: Re: [PATCH 2/2] iio: accel: add a driver for the Bosch BMA530 and
- BMA580
-From: Siratul Islam <siratul.islam@linux.dev>
-To: Haipeng Lin <jimmie.lin@gmail.com>
-Cc: Jonathan Cameron <jic23@kernel.org>, 
- David Lechner <dlechner@baylibre.com>, 
- =?utf-8?q?Nuno_S=C3=A1?= <nuno.sa@analog.com>, 
- Andy Shevchenko <andy@kernel.org>, Rob Herring <robh@kernel.org>, 
- Krzysztof Kozlowski <krzk+dt@kernel.org>, 
- Conor Dooley <conor+dt@kernel.org>, linux-iio@vger.kernel.org, 
- devicetree@vger.kernel.org, linux-kernel@vger.kernel.org
-In-Reply-To: <20261213-b4-bma530-v1-2-4fc743693cef@gmail.com>
-References: <20261213-b4-bma530-v1-0-4fc743693cef@gmail.com>
- <20261213-b4-bma530-v1-2-4fc743693cef@gmail.com>
-Date: Mon, 14 Dec 2026 14:15:42 +0600
-Message-Id: <179723614277.1816.13837966147431726003.b4-review@b4>
-X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=openssh-sha256; t=1797236145; l=10141;
- i=siratul.islam@linux.dev; h=from:subject:message-id;
- bh=2FrUwSSUH1rbHarGh45J91vqcrsw95CAVe0C/cvbWVQ=;
- b=U1NIU0lHAAAAAQAAADMAAAALc3NoLWVkMjU1MTkAAAAg+/WbDJbmZCHSQKMbMrWYNr61BdGVW
- 3NQdfyhdtvQb5IAAAAGcGF0YXR0AAAAAAAAAAZzaGE1MTIAAABTAAAAC3NzaC1lZDI1NTE5AAAA
- QDSz7ea7Awwdqd409jUH1rKw3yZr4M8AXK83k5FiQ6J8FwADWpLNtoHtPgtSCt9NkJrTOVTSjbV
- jdQeXZ1TIJAA=
-X-Developer-Key: i=siratul.islam@linux.dev; a=openssh;
- fpr=SHA256:4URYBhQs9vb0OrhRK81uLHzlUhHomCc1AVj7iJwN1OE
+Message-Id: <20261214-issei_kobj_del-v1-1-00c87495935d@intel.com>
+X-B4-Tracking: v=1; b=H4sIAAAAAAAC/x3MSwqAMAwA0atI1hZsLC68iohom2r804AI0rtbX
+ b7FzANCgUmgzh4IdLHwsSfoPAM79ftIil0yYIGVRm0UixB3yzHMnaNVkS1K59GgNwZSdAbyfP/
+ D5jsEtbFYaGN8AYDZ4xBrAAAA
+X-Change-ID: 20261214-issei_kobj_del-ec03df242f44
+To: Arnd Bergmann <arnd@arndb.de>, 
+ Greg Kroah-Hartman <gregkh@linuxfoundation.org>, 
+ Vitaly Lubart <lubvital@gmail.com>, 
+ Karol Wachowski <karol.wachowski@linux.intel.com>
+Cc: linux-kernel@vger.kernel.org, Baoli Zhang <baoli.zhang@linux.intel.com>, 
+ stable@vger.kernel.org, Alexander Usyskin <alexander.usyskin@intel.com>
+X-Mailer: b4 0.14.3
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1797236186; l=1922;
+ i=alexander.usyskin@intel.com; s=20260315; h=from:subject:message-id;
+ bh=NMmfm6qNkAwSwDVjZTGLdL09U1eS7w4Ef91qUuJsOKo=;
+ b=Ayn1raO7AYgf7Hsh/RgiA7UM396hcz9clhE6Tmo69wjvxHpu+Ks1av6+fvuLTk0x+0YkDNVpG
+ hfgSAGajE39CEET/ZiCzHaIl2869zSngDQVma4kgK/1Ge7JxWJv8NPV
+X-Developer-Key: i=alexander.usyskin@intel.com; a=ed25519;
+ pk=X+qoF/nFCdDOV04IForWSxnkyoCAbUE10egZi6PSfcU=
 
-> Add a basic I2C driver for the BMA5 family of accelerometers with raw
-> acceleration and temperature read on demand with selectable range and
-> output data rate in continuous mode, and a mount matrix.
-> 
-> Feature engine and FIFO are not implemented and left unused.
-> 
-> Add MAINTAINERS entry for the driver and dt binding.
-Remove it from this commit
-> 
-> Register layout based on datasheets.
-I don't think this needs to be stated.
-> 
-> Feature tested on Motorola Moto Pad (2026) XT2575 with BMA530 (0xc0).
-> The datasheets specify BMA530 (0xc2) and BMA580 (0xc4) so these IDs are
-> also supported by the driver.
-I took a look and only found BMA530 (0xc2) and BMA580 (0xc4). How did
-you find BMA530 (0xc0)?
-> 
-> Signed-off-by: Haipeng Lin <jimmie.lin@gmail.com>
->
-...
-> +++ b/drivers/iio/accel/bma530.c
-> @@ -0,0 +1,543 @@
-> +// SPDX-License-Identifier: GPL-2.0-only
-> +/*
-> + * Bosch BMA530/BMA580 triaxial accelerometers (BMA5 family),
-> + * I2C interface.
-> + *
-> + * Copyright (c) 2026 Haipeng Lin <jimmie.lin@gmail.com>
-> + *
-Add datahseet links here preferably with "Datasheet: " tag.
-> + * This driver uses the accelerometer in the continuous (high performance)
-> + * mode and reads samples on demand.
-> + */
-> +
-> +#include <linux/bitfield.h>
-> +#include <linux/bits.h>
-> +#include <linux/cleanup.h>
-> +#include <linux/delay.h>
-> +#include <linux/i2c.h>
-> +#include <linux/iopoll.h>
-> +#include <linux/iio/iio.h>
-Include iio headers separately, after all generic headers
-> +#include <linux/mod_devicetable.h>
-This header we don't use anymore.
-> +#include <linux/module.h>
-> +#include <linux/mutex.h>
-> +#include <linux/pm.h>
-> +#include <linux/regmap.h>
-> +#include <linux/regulator/consumer.h>
-> +#include <linux/units.h>
-Please follow IWYU. From a quick look you are missing "linux/array_size.h",
-"asm/byteorder.h", "linux/dev_printk.h", "linux/types.h", possibly more.
-> +
-> +#define BMA530_REG_CHIP_ID		0x00
-> +#define BMA530_REG_HEALTH_STATUS	0x02
-...
-> +
-> +/*
-> + * Wait for a valid sample for up to two periods of the slowest output
-> + * data rate (12.5 Hz) after a configuration change.
-> + */
-> +#define BMA530_ACC_DATA_POLL_US		2000
-> +#define BMA530_ACC_DATA_TIMEOUT_US	160000
-> +
-> +#define BMA530_ODR_MIN			3 /* 12.5 Hz (0x3) */
-Align comment for this one with the others
-> +#define BMA530_ODR_DEFAULT		6	/* 100 Hz (0x6) */
-> +#define BMA530_RANGE_DEFAULT		1	/* +-4 g (0x1) */
-> +
-> +struct bma530_data {
-> +	struct regmap *regmap;
-> +	struct iio_mount_matrix orientation;
-> +	/* Serialize sample reads and configuration changes. */
-> +	struct mutex lock;
-> +};
-...
-> +static int bma530_update_config(struct bma530_data *data, unsigned int reg,
-> +				unsigned int mask, unsigned int val)
-> +{
-> +	int ret, ret2;
-> +
-> +	ret = bma530_set_enabled(data, false);
-> +	if (ret)
-> +		return ret;
-> +
-> +	ret = regmap_update_bits(data->regmap, reg, mask, val);
-> +	ret2 = bma530_set_enabled(data, true);
-Why do this instead of reusing ret and handling the errors separately?
-That's the more established pattern. Just a nit.
-> +
-> +	return ret ?: ret2;
-> +}
-> +
-...
-> +static int bma530_read_accel(struct bma530_data *data, unsigned int axis,
-> +			     int *val)
-> +{
-> +	__le16 sample[BMA530_NUM_AXES];
-> +	int ret, err;
-> +
-> +	/*
-> +	 * ACC_DATA_0 through ACC_DATA_5 must be read in a single burst.
-> +	 * Reads as 0x8000 (ACC_DATA_INVALID) until ready.
-> +	 */
-> +	ret = read_poll_timeout(regmap_bulk_read, err,
-> +				err || sample[axis] != BMA530_ACC_DATA_INVALID,
-> +				BMA530_ACC_DATA_POLL_US,
-> +				BMA530_ACC_DATA_TIMEOUT_US, false,
-> +				data->regmap, BMA530_REG_ACC_DATA_X,
-> +				sample, sizeof(sample));
-> +	if (err)
-> +		return err;
-> +	if (ret)
-> +		return -EAGAIN;
-Why not return the error? Also I'd check ret before err for readability.
-> +
-> +	*val = sign_extend32(le16_to_cpu(sample[axis]), 15);
-You need "linux/bitops.h" for this
-> +	return IIO_VAL_INT;
-> +}
-> +
-> +static int bma530_read_raw(struct iio_dev *indio_dev,
-> +			   struct iio_chan_spec const *chan,
-> +			   int *val, int *val2, long mask)
-> +{
-> +	struct bma530_data *data = iio_priv(indio_dev);
-> +	unsigned int regval;
-> +	int ret;
-> +
-> +	guard(mutex)(&data->lock);
-Don't do this. Use it only where needed. i.e., in each case scope. 
-> +
-> +	switch (mask) {
-> +	case IIO_CHAN_INFO_RAW:
-> +		if (chan->type == IIO_TEMP) {
-> +			ret = regmap_read(data->regmap, chan->address, &regval);
-> +			if (ret)
-> +				return ret;
-> +			/* 0x80 indicates that no valid temperature is available. */
-> +			if (regval == 0x80)
-Should be a define?
-> +				return -EAGAIN;
-> +			*val = sign_extend32(regval, 7);
-> +			return IIO_VAL_INT;
-> +		}
-> +
-...
-> +static int bma530_write_raw(struct iio_dev *indio_dev,
-> +			    struct iio_chan_spec const *chan,
-> +			    int val, int val2, long mask)
-> +{
-> +	struct bma530_data *data = iio_priv(indio_dev);
-> +	unsigned int i;
-Just initialize it inline
-> +
-> +	if (chan->type != IIO_ACCEL)
-> +		return -EINVAL;
-> +
-> +	guard(mutex)(&data->lock);
-This is not needed when you are still looping. Narrow its scope down.
-> +
-> +	switch (mask) {
-> +	case IIO_CHAN_INFO_SCALE:
-> +		for (i = 0; i < ARRAY_SIZE(bma530_scale_table); i++)
-> +			if (bma530_scale_table[i][0] == val &&
-> +			    bma530_scale_table[i][1] == val2)
-> +				return bma530_update_config(data,
-> +							    BMA530_REG_ACC_CONF_2,
-> +							    BMA530_ACC_RANGE,
-> +							    FIELD_PREP(BMA530_ACC_RANGE, i));
-The indent here looks to deep. You can extract the lookup into a
-helper function if you want.
-> +		return -EINVAL;
-> +	case IIO_CHAN_INFO_SAMP_FREQ:
-> +		for (i = 0; i < ARRAY_SIZE(bma530_odr_table); i++)
-> +			if (bma530_odr_table[i][0] == val &&
-> +			    bma530_odr_table[i][1] == val2)
-> +				return bma530_update_config(data,
-> +							    BMA530_REG_ACC_CONF_1,
-> +							    BMA530_ACC_ODR,
-> +							    FIELD_PREP(BMA530_ACC_ODR,
-> +								       i + BMA530_ODR_MIN));
-> +		return -EINVAL;
-> +	default:
-> +		return -EINVAL;
-> +	}
-> +}
-> +
-...
-> +
-> +static const struct iio_info bma530_info = {
-> +	.read_raw = bma530_read_raw,
-> +	.read_avail = bma530_read_avail,
-> +	.write_raw = bma530_write_raw,
-> +	.write_raw_get_fmt = bma530_write_raw_get_fmt,
-> +};
-> +
-> +static const struct regmap_config bma530_regmap_config = {
-> +	.reg_bits = 8,
-> +	.val_bits = 8,
-> +	.max_register = BMA530_REG_CMD,
-No caching?
-> +};
-> +
-> +static void bma530_disable(void *data_ptr)
-> +{
-> +	struct bma530_data *data = data_ptr;
-> +	int ret;
-> +
-> +	ret = bma530_set_sleep_state(data, true);
-> +	if (ret)
-> +		dev_warn(regmap_get_device(data->regmap),
-> +			 "failed to put sensor into suspend (%pe)\n",
-> +			 ERR_PTR(ret));
-> +}
-> +
-> +static int bma530_probe(struct i2c_client *client)
-> +{
-> +	struct device *dev = &client->dev;
-> +	struct iio_dev *indio_dev;
-> +	struct bma530_data *data;
-> +	size_t max_read;
-> +	unsigned int val;
-Reverse xmas tree.
-> +	int ret;
-> +
-> +	if (!i2c_check_functionality(client->adapter, I2C_FUNC_I2C) &&
-> +	    !i2c_check_functionality(client->adapter, I2C_FUNC_SMBUS_I2C_BLOCK))
-> +		return dev_err_probe(dev, -EOPNOTSUPP, "burst reads required\n");
-I'd explain with a comment why we need this check.
-> +
-> +	indio_dev = devm_iio_device_alloc(dev, sizeof(*data));
-> +	if (!indio_dev)
-> +		return -ENOMEM;
-> +
-> +	data = iio_priv(indio_dev);
-> +	ret = devm_mutex_init(dev, &data->lock);
-> +	if (ret)
-> +		return ret;
-> +
-> +	data->regmap = devm_regmap_init_i2c(client, &bma530_regmap_config);
-> +	if (IS_ERR(data->regmap))
-> +		return dev_err_probe(dev, PTR_ERR(data->regmap),
-> +				     "failed to set up the register map\n");
-> +
-> +	max_read = regmap_get_raw_read_max(data->regmap);
-> +	if (max_read && max_read < BMA530_NUM_AXES * sizeof(__le16))
-> +		return dev_err_probe(dev, -EOPNOTSUPP, "short maximum read length\n");
-> +
-> +	ret = devm_regulator_get_enable(dev, "vdd");
-> +	if (ret)
-> +		return dev_err_probe(dev, ret, "failed to enable VDD\n");
-> +
-> +	/* power on time before stable register access */
-> +	fsleep(3000);
-Cite the source of this value. i.e., table of datasheet etc. 
-> +
-> +	ret = iio_read_mount_matrix(dev, &data->orientation);
-> +	if (ret)
-> +		return ret;
-> +
-> +	/*
-> +	 * Datasheet instructs to read chip_id with one initial transaction,
-> +	 * which is NACK by the sensor in I2C.
-> +	 */
-> +	regmap_read(data->regmap, BMA530_REG_CHIP_ID, &val);
-+blank space
-> +	ret = regmap_read(data->regmap, BMA530_REG_CHIP_ID, &val);
-> +	if (ret)
-> +		return dev_err_probe(dev, ret, "failed to read the chip ID\n");
-+blank line
-> +	switch (val) {
-> +	case BMA530_CHIP_ID_XT2575:
-> +	case BMA530_CHIP_ID:
-> +		indio_dev->name = "bma530";
-> +		break;
-> +	case BMA580_CHIP_ID:
-> +		indio_dev->name = "bma580";
-> +		break;
-> +	default:
-> +		return dev_err_probe(dev, -ENODEV,
-> +				     "unexpected chip ID 0x%02x\n", val);
-Don't fail here. Since the register mapping is the same, we don't need
-to confirm which one it is. Just continue with a dev_info().
-Or you cant just use client->name.
-> +	}
-> +	dev_dbg(dev, "chip ID 0x%02x\n", val);
-> +
-> +	ret = bma530_get_sleep_state(data);
-> +	if (ret < 0)
-> +		return dev_err_probe(dev, ret, "failed to get sleep state\n");
-> +
-> +	if (ret) {
-> +		ret = bma530_set_sleep_state(data, false);
-> +		if (ret)
-> +			return dev_err_probe(dev, ret, "failed to wake sensor\n");
-+blank line
-> +		fsleep(3150);
-What is this?
-> +	}
-> +
-...
-> +
-> +static int bma530_resume(struct device *dev)
-> +{
-> +	struct bma530_data *data = iio_priv(dev_get_drvdata(dev));
-> +	int ret;
-> +
-> +	guard(mutex)(&data->lock);
-+blank line
-> +	ret = bma530_set_sleep_state(data, false);
-> +	if (ret)
-> +		return ret;
-> +
-> +	/* Start-up time from suspend to first valid sample (3.15 ms typ) */
-> +	fsleep(3150);
-This looks the same logic as in probe. Can you extract it into a helper?
-> +
-> +	return 0;
-> +}
-> +
-...
+From: Baoli Zhang <baoli.zhang@linux.intel.com>
 
--- 
+On a kernel with CONFIG_DEBUG_KOBJECT_RELEASE enabled, we hit scenarios
+in testing where the fw_clients/<id> directories failed to be created
+when the firmware clients were enumerated again after a link reset.
+
+The cause is that __issei_fw_cl_remove() drops the client with
+kobject_put() only, so its directory is removed only when the kobject is
+released. CONFIG_DEBUG_KOBJECT_RELEASE delays the release by a few
+seconds, the old directory stays around, and the new client with the
+same id clashes with it: kobject_init_and_add() fails with -EEXIST.
+Without the debug option the put drops the last reference, since all
+host clients are disconnected before the firmware clients are removed.
+
+Fix this by adding the missing kobject_del() call before kobject_put().
+
+Cc: stable@vger.kernel.org
+Fixes: 2207e8d48088 ("issei: add firmware and host clients implementation, finish character device")
+Signed-off-by: Baoli Zhang <baoli.zhang@linux.intel.com>
+Signed-off-by: Alexander Usyskin <alexander.usyskin@intel.com>
+---
+ drivers/misc/issei/fw_client.c | 5 +++++
+ 1 file changed, 5 insertions(+)
+
+diff --git a/drivers/misc/issei/fw_client.c b/drivers/misc/issei/fw_client.c
+index b8e48dbf1c9c..75eb75ed8887 100644
+--- a/drivers/misc/issei/fw_client.c
++++ b/drivers/misc/issei/fw_client.c
+@@ -165,6 +165,11 @@ static void __issei_fw_cl_remove(struct issei_device *idev, struct issei_fw_clie
+ 	dev_dbg(&idev->dev, "FW client %pUb will be removed\n", &fw_cl->uuid);
+ 
+ 	list_del(&fw_cl->list);
++	/*
++	 * Remove the sysfs entry now: the next client enumeration may create
++	 * an entry with the same id before the last reference is dropped.
++	 */
++	kobject_del(&fw_cl->kobj);
+ 	kobject_put(&fw_cl->kobj);
+ }
+ 
+
+---
+base-commit: fda08e0e718d446ff637878cf3d32d46e6cf35e6
+change-id: 20261214-issei_kobj_del-ec03df242f44
+
 Best regards,
-Sirat
+-- 
+Alexander Usyskin <alexander.usyskin@intel.com>
 
