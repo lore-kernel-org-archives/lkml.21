@@ -1,105 +1,79 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.176
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797218982;
-	b=bVOknsI5KmAXCpQIKXu0XfwDFSxgoN26FU0B85dRlPkXm0R/GKit+/AkhBTuMpjOtc1H
-	 PLhHlMXIU4mSOf6+boFVdDK61Uy+J1TTJw+YI0gmxEVPDjm9PAd9sKbWjCmNaCVFA1Rjs
-	 uN7fLa8oyR0XryCboAOHmOTmdDG1BKoEkhoR0u24J4L4T7CdTfmEJCFox6gsUkXrpQLqC
-	 u8+Brjra+6W5wZVuXlLiZzDAlD0uhfT+FX3eVUKm9u77chupIC62EASefhLjnNSnZOv6D
-	 EL76KgIClkrZU1UEOWYSzi3JBBcLbkQ9esiZPcZQ9yKXW+oruxxaS1oe9b42tkRxCjw==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797218982;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Date:Message-ID:From:To:Cc:Subject:In-Reply-To:References:
-	 MIME-Version:Content-Type:Content-Transfer-Encoding:
-	 Content-Disposition;
-	bh=eVxNWHBZWEGTEbgJKM9kNR4juYd/bx1G7/axFZuUyaQ=;
-	b=gGQNs6kRJ+97sk44pQXPPsHUQhhq496QvwHjMGleuuFO0uA/a2Ir8D3POZGAkKmKNSkU
-	 l3MR8fsy56AU1UrxUjwlBaeP4NNGA6zfTlFBWIXp0WpVg+39BkMh5M26hxvkFyk9SkGjP
-	 UgWfhux5sVXgTcfsHxIogoy2vQVluzlZEvC5R+unPEATgmLoWq7rqaWp//3M3sjLYa6im
-	 dtPS/UB40ZwBvUf4fVQeTWSNYr5ybr2UALHauPWnBvhhAndLOiQRmBjjNoNyAe8oibwKu
-	 sYZ2nsih3PJay496NgHMU6AKF7bU1yCOKe8ouEzrUK+z9KSaU7YG0yi+z6Zlx1OqxFA==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b="adUpz4r/";
-	arc=none smtp.remote-ip=74.125.82.176
-Received: from mail-dy1-f176.google.com (mail-dy1-f176.google.com [74.125.82.176])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1797218999;
+	b=q6rm/oRExffo/97jCu8YYCMiv4QPWpit4L3BdToSJ8rVsrKd/O2MwpdQK94WYZK945/b
+	 FsGPmOIIoK0XjH5fdU6ks1ArAE2zIbHyK+SvJ9YzOuGasvdaaJh908GM5ghQ40QC7qEVj
+	 1Vf0w5yNyCp1OE9/fRdutfAoViXHlVhb0Hn7/ppfSD/iWsiRNyqKPTqeAa4gbln5EMjaD
+	 QDkvWizcK2tqaTJO9bWDFuRMtPBIdR4RVTetVcJ31xnt9714wu/vLErwnKDhnBCrEBQLa
+	 0lexuuOYs64M3UcNcDClJO1ZwV1WEJsE02fXSsALvBvgzFhEJ7meWgbVFMwJevXeqGQ==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797218999;
+	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
+	 Content-Type:Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=MdBoBQ/AAKmgZMC8iakmlgDYoq3z3p8FWAmC0PVWLZs=;
+	b=yfcWJAsRACecSPOaTfZOcOsOOf3MZsz0buyC9iN476hmlC+KMLopt8QzZioNN5QKgQ/5
+	 tvSqpDMHOZ4PFV1rQ2u0hH+//XNtFToxV5ePIpRE2egYMzeySVP9XARxjV4+XxMzklksr
+	 OICsTt5q3SgO7ByYQpWxlyQ+c5TqxP2QgagbRht2s8wOIk8EL3+4Ej6TZ+hHs/KoVlk4b
+	 I1ghsHnbwnPTKI2OpcMsY3/REEzTYgla3NTm3fjbFHTBgJXBmREtQ8kyGXaBHUnXoMJFI
+	 nh7379DRUZrgtBHMF5q9Pkp9lMSyzO662UdBkoZbKrZs7Zx6doyhv7huN8+j+2qABkQ==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=DVe5QQ6X;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	(No client certificate requested)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B47BF606A31D;
+	Mon, 14 Dec 2026 03:29:59 +0000 (UTC)
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=DVe5QQ6X
+Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
+ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
+	t=1797218999;
+	b=zvGjBNi672e/ntheygNMj90IYhw6cnEfXVmwQRxyIp7+fvM/2Wcm9ZBkjR2sfuHr3QpV
+	 wkjmiKJWZhMYWd4LuNZCCB5eCNhKmOtHa/G7o7N0vPDgGHjFldyna7H3unCc1vemgYMQe
+	 4w+iGy/dQhosYjG4713MUb9K+BvZMXWG7jf4M10Iyc3yAFHKNW6Eofbzn9aupNlXas2A3
+	 yylxf54FxTRkTujl6pss2zkMRP9scghJl3XqUJ48XzEJhu0/8CxaBQhpauWCHbBaVO+JZ
+	 YcMOqZZi5cA4MbjnRgE92XZDIZSpLrFIk2lpPe/yBU2dDtGcijSAjktOCExoUrB07pg==
+ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
+	c=relaxed/relaxed; t=1797218999;
+	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
+	 Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=MdBoBQ/AAKmgZMC8iakmlgDYoq3z3p8FWAmC0PVWLZs=;
+	b=Z4/fqepgauAnt5tKBh/ZSxiDfX3wTX5MBG0wXoqelLhgTEL0AymSJW5eW2YU81zIKRv2
+	 5UJLd2rtJrlkJgDlr52TZ6SRKduYdrDtTjKuMLsZGrbzWxyMP/UySWLZhE7iiiuoTfx2G
+	 VNK2gvyBBkxiADJDmKadCSrlAQFCnlmaKsiNEj1xyUNyltDdhG/5irdXaKvrlmiKAKwTg
+	 YGW5HgriEVD+M47LbziSj4sO3i9BPyXj0b1GUyYItoihCq9OX6b02FcNMeuyZ9SmiubUf
+	 crnThyE2vZtUijWjEHaCwu2rsv9+siR8n8YtSHrwjG4+4waV+tIuU1XkwQm4ii086qQ==
+ARC-Authentication-Results: i=1; smtp.kernel.org; 
+	arc=none smtp.remote-ip=100.80.115.77
+Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3B71F606A329
-	for <linux-kernel@vger.kernel.org>; Mon, 14 Dec 2026 03:29:42 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3B71F606A329
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=adUpz4r/
-Received: by mail-dy1-f176.google.com with SMTP id 5a478bee46e88-387486ad5abso5294399eec.0
-        for <linux-kernel@vger.kernel.org>; Sun, 13 Dec 2026 19:29:42 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797218981; x=1797823781; darn=vger.kernel.org;
-        h=content-disposition:content-transfer-encoding:content-type
-         :mime-version:references:in-reply-to:subject:cc:to:from:message-id
-         :date:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=eVxNWHBZWEGTEbgJKM9kNR4juYd/bx1G7/axFZuUyaQ=;
-        b=adUpz4r/FgaGFdzPu+8CYpJXN+tkuUHJUZ9dBKxkcomceJ7P9lvPT0OICABuXnzepJ
-         W0BjerABskYt7HHTEhLbF1FWibAsSxwwtJEHWRpw9uJXKrjjcth1CYgLeL40wUwbUXvs
-         Zl7mA/HGq9MjTlbGCP7ysMXXSrsE2hdH+FACVpUg+y4QM+qvjSplBwvwvhJK93ZCISxK
-         nlpttc6Cm2TrADyYT4qZ9kC9mGlrIkyQYXXK/flhjaaFbXNL8/zBT11uSL+hXXh7lSNI
-         wjsG+JiL29mCM5CV6Zn1UkEeHWAdI8Dt379ghXzviDxIaehTr9+dtu6u/RfEJ1sC09yk
-         85/A==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797218981; x=1797823781;
-        h=content-disposition:content-transfer-encoding:content-type
-         :mime-version:references:in-reply-to:subject:cc:to:from:message-id
-         :date:x-gm-gg:x-gm-message-state:from:to:cc:subject:date:message-id
-         :reply-to:content-type;
-        bh=eVxNWHBZWEGTEbgJKM9kNR4juYd/bx1G7/axFZuUyaQ=;
-        b=WttHj1PWOgKUosyx2QJl5uWf17k+3wX5sb+ar3ck/xEY1Cw96/sHBd0EEeIm0uhRyY
-         CAKDEshpf3fVaC5qxd5TJF/9TOIZGL1rAKJ3zniDt2HvNgh/KGiD6RZ6O8FM6l3q4tlM
-         AmaKD2QSua7Y+lbkuj2jzT0lHbLI/h6VWeaG5zZVVbgU5jlrYwLoRoRskizQnRSB/MUQ
-         AwE5gfgmfZcTa+C7ypp/L7D2mhuoJibs+MdZwrY3C3ixXWaQ7LYgFOcJi8tzjAblpLqX
-         sdnv9okbjTOgo2+CqsMT1C39/vJmn7YQqzhptulneABS2asaPurHbrbUv0GkjnDBLBvx
-         Otfg==
-X-Forwarded-Encrypted: i=1; AL+hErGbbR3J8qCzOrHmkEZfBqX2ifdV1LJfjPt6+7kacdKTHgbY0Jv1eFtswQTA5erW9fEntoxB91n8ZUWJezI=@vger.kernel.org
-X-Gm-Message-State: AB4q+uHR22OfKFG0fjQ/M1nPYb/lM0Q9baOSix1rt1HmXQdj3Kkk56Cp
-	03ARevg/L9Y/7KIvo8+vV2dE3nYHgXrRHkuYL07uyJoyFPRGoQqE8yZE
-X-Gm-Gg: AZFdTZdDF5nC157yRSP2ue0spV/XP40OYalRRXZHBD3DKWqi3AISkzGnYyo/NpkQ5dv
-	c8XpL3jAiB1g3VncKqw8FyP5+gFfeObT347V5lxICgIpHi/3Jq+OBn5ZZf3uhNP+DnjKfHvtlnx
-	aOlGfYZBicdiYN8Zss9Y0N6ZRtUMymF/murzH7ahvP43gCFWaPp9LuZiLGVcOrncfB0y0e7CvDE
-	CxvufYizertLaF1PPIh18wEGsebzgDU7kdZD7Vfe7CY+8ugVEGMApQzIGwsr5BkzsWTVoLmGD+y
-	82KXvQjZ7Sn8fACJKVViwbxeNZcrLAkg7p37SoLDYQHhxtFrezgyVZjz0iiyuEJqBrAi7/tyzvc
-	a1/cJypKIsq24PPI8mAxxAHmsHej9DC69hk0PwQvRtp4ySYpuwf/I9XOrauBjMKCqHZPFl3YvU5
-	TooqIweLX2tUOy4EjCy5z9u6XLhcNiVB4TnO7TlamgEzzrNobZGdKfYukeZoOzvmAhp/Rfo+bnt
-	YC7nY4fhTLc++kyc/ABc9e+i7kdGlbdxadK1EsIvLiiFOiwPTpd73sndY8g7N1WoPH5P74hpyRI
-	/rw9nlHjrU848pSh3kDUYpDIy1cmvWwQKliCwWH91jh8rsQHrpxZk+S/4Gz5DqH7ZMZj
-X-Received: by 2002:a05:7300:ec09:b0:386:b950:6ed with SMTP id 5a478bee46e88-389f6479526mr7600831eec.38.1797218981314;
-        Sun, 13 Dec 2026 19:29:41 -0800 (PST)
-Received: from localhost ([2a00:79e0:2ebe:8:e33:288b:2849:11bf])
-        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-389f758f6fesm26598971eec.7.2026.12.13.19.29.39
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sun, 13 Dec 2026 19:29:39 -0800 (PST)
-Date: Sun, 13 Dec 2026 19:29:39 -0800
-Message-ID: <5e37b9c6194e0ad82890e401e72f5e85@gmail.com>
-From: Dmitry Torokhov <dmitry.torokhov@gmail.com>
-To: Luca Weiss <luca.weiss@fairphone.com>
-Cc: Job Noorman <job@noorman.info>,
-	Rob Herring <robh@kernel.org>,
-	Krzysztof Kozlowski <krzk+dt@kernel.org>,
-	Conor Dooley <conor+dt@kernel.org>,
-	Frank Li <Frank.Li@nxp.com>,
-	Bjorn Andersson <andersson@kernel.org>,
-	Konrad Dybcio <konradybcio@kernel.org>,
-	~postmarketos/upstreaming@lists.sr.ht,
-	phone-devel@vger.kernel.org,
-	linux-input@vger.kernel.org,
-	devicetree@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
-	linux-arm-msm@vger.kernel.org
-Subject: Re: [PATCH 2/3] Input: himax_hx83112b - Add HX83112A support
-In-Reply-To: <20260821-fp4-hx83112a-v1-2-474941bd8860@fairphone.com>
-References: <20260821-fp4-hx83112a-v1-0-474941bd8860@fairphone.com> <20260821-fp4-hx83112a-v1-2-474941bd8860@fairphone.com>
+	by smtp.kernel.org (Postfix) with ESMTPS id 799511F01563;
+	Mon, 14 Dec 2026 03:29:58 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797218999;
+	bh=MdBoBQ/AAKmgZMC8iakmlgDYoq3z3p8FWAmC0PVWLZs=;
+	h=From:Date:Subject:To:Cc:Reply-To;
+	b=DVe5QQ6X4ExUbu5MlLzWL3P9+aeN+3TdJ8DaMRaheCYlMl5Yt6S9moOe/7QtJJLzw
+	 PBrR0Tv+5pY/6XngEAQkzJ6iPt5Y0s2SHPvM1OyL4g0apZmM1UA0Ytzyhf9R0ybaXg
+	 w2D4bf/8yg+Ko9TQiEqAAvNYUOapWoBwh3MaSBpYnZVX4gSGuXYbmY38APwo0KZGlX
+	 4oFAxkCgi/mE9KMlDHFBEtyREWWdCMs93U0lifPJgVWKkVuJUNd8R8hC/URDckXULn
+	 54U0Y7GNkY9Ikjt7ms5blQzktQOXr3csEIObQAq465AZCWBDWZ/QYO0Pn///+uNTOh
+	 WRVV8A+2fN/Yw==
+Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
+	by lkml.kernel.org (Postfix) with ESMTP id D170653880;
+	Mon, 14 Dec 2026 03:29:57 +0000 (UTC)
+From: Xiubo Li via B4 Relay <devnull+xiubo.li.clyso.com@kernel.org>
+Date: Mon, 14 Dec 2026 04:29:36 +0100
+Subject: [PATCH] netfs: Mark copy-to-cache folios from the subrequest's
+ iterator
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -109,60 +83,204 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
+Content-Type: text/plain; charset="utf-8"
+Message-Id: <20261214-netfs-copy-to-cache-cursor-v1-1-7787f28ca470@clyso.com>
+X-B4-Tracking: v=1; b=H4sIAAAAAAAC/yXMOw7CMAwA0KtUnrHUhI9UroIYgutQMySVnVSgq
+ ncnhfEtbwVjFTa4disoL2KSU4M7dEBTSE9GGZvB9/7ivDth4hINKc8fLBkp0MRIVS0rUk8UhhC
+ Poz9DC2blKO9ffrv/bfXxYir7CNv2Be7OYwB+AAAA
+X-Change-ID: 20261214-netfs-copy-to-cache-cursor-c0cca9af3d25
+To: David Howells <dhowells@redhat.com>, Paulo Alcantara <pc@manguebit.org>, 
+ "Christian Brauner (Amutable)" <brauner@kernel.org>
+Cc: netfs@lists.linux.dev, linux-fsdevel@vger.kernel.org, 
+ linux-kernel@vger.kernel.org, Xiubo Li <xiubo.li@clyso.com>
+X-Mailer: b4 0.15.2
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1797218996; l=6504;
+ i=xiubo.li@clyso.com; s=20260625; h=from:subject:message-id;
+ bh=im4hB8Sm1kmor+A/Hlyq/SFWXYfWTudB3En3U3+goTc=;
+ b=A7vPdtEj8TADn72+MWwtom96WyD1oxyfPdklDAKAwg+cGtFsFbzKOvoHVi6WTlOMznWB4wuBx
+ VUXlPLkTu8vAgoEdwdAWJlbXwPdfNERO0fVot/zWhFYOh9a11MYMjgr
+X-Developer-Key: i=xiubo.li@clyso.com; a=ed25519;
+ pk=V3NGr0AgAopiUhaLY51ipBkLN5LlcLhjOEfLEq1RoZ8=
+X-Endpoint-Received: by B4 Relay for xiubo.li@clyso.com/20260625 with
+ auth_id=840
+X-Original-From: Xiubo Li <xiubo.li@clyso.com>
+Reply-To: xiubo.li@clyso.com
 Content-Transfer-Encoding: 7bit
-Content-Disposition: inline
 
-Hi Luca,
+From: Xiubo Li <xiubo.li@clyso.com>
 
-On Fri, Aug 21, 2026 at 09:12:19AM +0200, Luca Weiss wrote:
-> The HX83112A touch controller works nearly identical to other supported
-> chips, we just need a small dance before we can start using the
-> touchscreen.
->
-> For that a new 'init' callback is introduced to facilitate that.
->
-> Assisted-by: Gemini:gemini-3.1-pro
-> Signed-off-by: Luca Weiss <luca.weiss@fairphone.com>
-...
-> +static int hx83112a_init(struct himax_ts_data *ts)
-> +{
-> +	int error;
-> +	u32 buf[2];
-> +
-> +	/*
-> +	 * By default, the chip boots into safe mode. We clear the FW ISR
-> +	 * register and perform a second hardware reset to boot normally.
-> +	 */
-> +	buf[0] = 0x9000005c;
-> +	buf[1] = 0x00000000;
-> +	error = regmap_bulk_write(ts->regmap, HIMAX_AHB_ADDR_BYTE_0, buf, 2);
-> +	if (error)
-> +		return error;
-> +
-> +	himax_reset(ts);
-> +
-> +	/* Give the MCU time to reload firmware */
-> +	msleep(100);
-> +
-> +	/* Enable the touch algorithm */
-> +	buf[0] = 0x1000748c;
-> +	buf[1] = 0xa55aa55a;
-> +	error = regmap_bulk_write(ts->regmap, HIMAX_AHB_ADDR_BYTE_0, buf, 2);
-> +	if (error)
-> +		return error;
-> +
-> +	return 0;
-> +}
+netfs_read_to_pagecache() walks the rolling buffer with its own
+folio_queue cursor to mark the folios that are to be copied to the
+cache.  The cursor starts at rreq->buffer.tail and is only moved on to
+the next segment lazily, at the next call: when a subrequest ends at
+the end of a full segment, the cursor stays on that segment with slot ==
+folioq_count().
 
-Could you please add a small himax_bus_write() helper alongside
-himax_bus_read() and define symbolic names for these register addresses
-and the magic value?
+That subrequest is then issued.  Once it and the earlier ones complete,
+the segment is spent, and as soon as the next segment has been linked
+in, the collector is free to delete it (see rolling_buffer_make_space()).
+The next call then reads ->next and the folio count from the freed
+segment.  With KASAN, under fsstress on CephFS (no fscache, so nothing
+is even marked; the walk runs anyway):
 
-Also, does the controller stay powered across system suspend, or does it
-need this init sequence again on resume?
+  BUG: KASAN: slab-use-after-free in netfs_read_to_pagecache+0x17ef/0x1dd0
+  Read of size 1 at addr ffff8881264f8400 by task fsstress/327337
+  ...
+  Allocated by task 327337:
+   netfs_folioq_alloc+0x78/0x4b0
+   rolling_buffer_bulk_load_from_ra+0xee/0x8a0
+   netfs_readahead+0x4d7/0xb90
+  Freed by task 328813:
+   kfree+0x272/0x6e0
+   rolling_buffer_delete_spent+0xff/0x2b0
+   netfs_read_unlock_folios+0x535/0xae0
+   netfs_collect_read_results+0x458/0x2310
+  ...
+  UBSAN: array-index-out-of-bounds in include/linux/folio_queue.h:250:23
+  UBSAN: shift-out-of-bounds in include/linux/folio_queue.h:264:19
 
-Thanks.
+The read at offset 0 of the freed segment is folioq_count(); the UBSAN
+reports follow from the garbage count and slot.
 
--- 
-Dmitry
+Walk from the subrequest's own io_iter instead, which
+netfs_prepare_read_iterator() has just set to the start of the slice
+and which never points at a segment that can be deleted, and only when
+the subrequest is to be copied to the cache.  No cursor is kept across
+the issue of a subrequest.
+
+Fixes: 533203c41831 ("netfs: Mark folios with COPY_TO_CACHE whilst issuing subreqs")
+Signed-off-by: Xiubo Li <xiubo.li@clyso.com>
+---
+netfs_read_to_pagecache() keeps a folio_queue cursor across the issue
+of a subrequest and can read a segment that the collector has already
+freed.  KASAN catches it under fsstress on CephFS.
+
+To check the fix, a test-only delay after netfs_issue_read() (not part
+of this patch) widens the window; 8 x 512 MiB files are read in a loop
+with drop_caches on a CephFS kernel mount, 10 minutes per variant:
+
+  +-----------------------+--------+-------+-------+
+  | netfs.ko              | rounds | KASAN | UBSAN |
+  +-----------------------+--------+-------+-------+
+  | v7.4-rc2 + delay      |     20 |     0 |     2 |
+  | patched + delay       |     47 |     0 |     0 |
+  | patched, no delay     |    101 |     0 |     0 |
+  +-----------------------+--------+-------+-------+
+
+The UBSAN reports on the base are the ones in the commit message
+(folio_queue.h:250 and :264), from the same call site.
+---
+ fs/netfs/buffered_read.c | 54 +++++++++++++++++++++++++-----------------------
+ 1 file changed, 28 insertions(+), 26 deletions(-)
+
+diff --git a/fs/netfs/buffered_read.c b/fs/netfs/buffered_read.c
+index 69e68ef0652a..6ee944472867 100644
+--- a/fs/netfs/buffered_read.c
++++ b/fs/netfs/buffered_read.c
+@@ -213,33 +213,39 @@ static void netfs_issue_read(struct netfs_io_request *rreq,
+  * Mark folios that we want to copy to the cache.  For filesystems that use
+  * netfslib fully, we set folio->private to NETFS_FOLIO_COPY_TO_CACHE;
+  * otherwise we set the deprecated PG_private_2.
++ *
++ * Walk the folios from the subrequest's own iterator, before the subrequest
++ * is issued: nothing can free its folio_queue segments yet.  A cursor kept
++ * across the issue of earlier subrequests may point at a segment that the
++ * collector has already freed.
+  */
+ static void netfs_mark_copy_to_cache(struct netfs_io_request *rreq,
+-				     struct folio_queue **fq,
+-				     unsigned int *offset,
+-				     int *slot,
+-				     size_t len,
+-				     bool copy)
++				     const struct iov_iter *iter,
++				     size_t len)
+ {
++	struct folio_queue *fq = (struct folio_queue *)iter->folioq;
++	unsigned int slot = iter->folioq_slot;
++	size_t offset = iter->iov_offset;
++
+ 	while (len > 0) {
+ 		struct folio *folio;
+ 		size_t fsize, overlap;
+ 
+-		if (!*fq)
++		if (!fq)
+ 			break;
+-		if (*slot >= folioq_count(*fq)) {
+-			*fq = (*fq)->next;
+-			*slot = 0;
+-			*offset = 0;
++		if (slot >= folioq_count(fq)) {
++			fq = fq->next;
++			slot = 0;
++			offset = 0;
+ 			continue;
+ 		}
+ 
+ 		/* Determine how much the subreq overlaps the folio, if at all. */
+-		fsize = folioq_folio_size(*fq, *slot);
+-		overlap = min(len, fsize - *offset);
++		fsize = folioq_folio_size(fq, slot);
++		overlap = min(len, fsize - offset);
+ 
+-		if (overlap > 0 && copy) {
+-			folio = folioq_folio(*fq, *slot);
++		if (overlap > 0) {
++			folio = folioq_folio(fq, slot);
+ 			if (netfs_using_pgpriv2(rreq)) {
+ 				if (!folio_test_private_2(folio))
+ 					folio_start_private_2(folio);
+@@ -251,10 +257,10 @@ static void netfs_mark_copy_to_cache(struct netfs_io_request *rreq,
+ 		}
+ 
+ 		len -= overlap;
+-		*offset += overlap;
+-		if (*offset >= fsize) {
+-			*slot += 1;
+-			*offset = 0;
++		offset += overlap;
++		if (offset >= fsize) {
++			slot++;
++			offset = 0;
+ 		}
+ 	}
+ }
+@@ -275,11 +281,9 @@ static void netfs_read_to_pagecache(struct netfs_io_request *rreq)
+ 		.cached_to[1]	= ULLONG_MAX,
+ 	};
+ 	struct fscache_occupancy *occ = &_occ;
+-	struct folio_queue *fq = rreq->buffer.tail;
+-	unsigned int offset = 0;
+ 	ssize_t size = rreq->len;
+ 	uoff_t start = rreq->start;
+-	int ret = 0, slot = 0;
++	int ret = 0;
+ 
+ 	do {
+ 		int (*prepare_read)(struct netfs_io_subrequest *subreq) = NULL;
+@@ -408,11 +412,9 @@ static void netfs_read_to_pagecache(struct netfs_io_request *rreq)
+ 		if (size <= 0)
+ 			netfs_all_subreqs_queued(rreq);
+ 
+-		if (fq) {
+-			/* See if the cache indicated this should be cached. */
+-			copy = test_bit(NETFS_SREQ_COPY_TO_CACHE, &subreq->flags);
+-			netfs_mark_copy_to_cache(rreq, &fq, &slot, &offset, slice, copy);
+-		}
++		/* See if the cache indicated this should be cached. */
++		if (test_bit(NETFS_SREQ_COPY_TO_CACHE, &subreq->flags))
++			netfs_mark_copy_to_cache(rreq, &subreq->io_iter, slice);
+ 
+ 		trace_netfs_sreq(subreq, netfs_sreq_trace_submit);
+ 		netfs_issue_read(rreq, subreq);
+
+---
+base-commit: 7475ea8b58616b33c04afb976cf0fbaad9dd63fb
+change-id: 20261214-netfs-copy-to-cache-cursor-c0cca9af3d25
+
+Best regards,
+--  
+Xiubo Li <xiubo.li@clyso.com>
+
+
