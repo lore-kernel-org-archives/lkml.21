@@ -1,87 +1,47 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=91.218.175.240
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797237485;
-	b=m3rkVnVAVU4zKWvowAcCDgNcVcUMswZx7kfqsB845TTgw/mGYOOT26yjI7VJYF1tCIhl
-	 EQjth4CDEvbt5kIoVyYmLRV0L+2oGC+S3Ws1dL/cyAN97kjGjOskq5Gkgd65yap0dLITE
-	 jBtya1oYnZFjoG93BU00RTBauiDDj5ps9jJO19HX7XbL34z0Dugjehse8YnUSkrJL2CTX
-	 w1wyGfx3iezggaG3gGzeOFwyyrcqdnUW8PGGLqVbW6copKfNeGuyG2MYlAqZRJ0ugkBIx
-	 8fRQw1aQjSuSOfkb0Y9a4bbOvuu1bTrglsfhQ4y3S+PeL5SIttusDDC/ib6k+bjS8pQ==
+	t=1797237613;
+	b=Q16LdRUQyv3rFciWIZpKbrAlJJ8Xat/38kmzXlCmI01xI0f+UQPiySWRwreiDRp50g0p
+	 nf+/fExRZBujLaHpCi8k0H22M7v+ZCVOHeiubK0yLjHX3OC0srbBwrnVy8ZpmDTxGFBA0
+	 aqmtjSctk8orHy3i5IHynd7cS0WGbnCJ25BdQjBPWNT4eNhqmYy4ECme0GzBaYncnHr7p
+	 K0LOBRfI8TxX1hP8knc9tV8MLKC9Qc/PCFeE4QgMoXXyPIHYsUznWReCLRLLeCkS0SWq8
+	 jMVsU8bOtuzoAoFEXU7wWQH6RVO5zeDLEm+NkGRcbY47fUaBpKXwYaSmlR9l/EB+Wcg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797237485;
-	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
-	 X-Mizu-Trace-ID:X-Migadu-Flow:From:To:Cc:Subject:Date:Message-ID:
-	 X-Mailer:In-Reply-To:References:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=iUvYDFmGHedkN4jOQ2K+aG8nH7RrALi2n4gn10HtjwE=;
-	b=q83FKnac/rf34+LYKdZaHTvj3WkWGjzPar0BkI1jtKBmGkfSYbqp8CASdkP+VArphlR0
-	 Nbwxe4KtghUBKuZz4pFAaAchnn++0nAucE1X/mE3W5cKZSMBnzrjblqrl19HRYCWg+tGh
-	 AwVMZ2txjKYCwOZhamnpXZeyrt3Yd1R7p0Olwfud8+v8vgJdjB3ka5D869W4caVWb3dYJ
-	 u+e7H/QtPq8O+gfveOApRBoJmbv/vnCPIoXvqXYX4PpPzX0dNgiAD1QTnZCqXUGT2SKJK
-	 3i3pXeCY6yZ/1z8YZfMUjoxY8gUtAyRzYq/yVM2LvSTgI4wliPMq6VCuXvxmnEPwZSA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797237613;
+	h=Received:DKIM-Signature:Message-ID:Date:MIME-Version:User-Agent:
+	 Subject:To:Cc:References:From:Content-Language:Autocrypt:In-Reply-To:
+	 Content-Type:Content-Transfer-Encoding;
+	bh=f+T/DmBhav5zgtcSDJfdfL40uCdMTRaiialqXxs7WKk=;
+	b=OwMPeIuugK4kbloGJH9rJZR+lb69rmlcElvIXcwDzsLZBedvurPZhPRTpNujFHzsTbcB
+	 l2E6UzXSTV4eL6utaP4JXEWX9KRV4jjHxbusb41uwY1nQjck947H3xcoMQXEqNk8Va2EZ
+	 LDWMzCzZjVCDur2pYky1JOcgCXX65V6MekiSPuFdsxCrxNtMtv5/Hq137keyjudbjs6X0
+	 GnOh8bXIx5OKjewiw5Hz039BvX6HqOu22Im2HW168RIxQ5IMPODMFPZ9OqAEqN3YQZ/T5
+	 hSDucfL4UO+4uHknStjndRJ2eXKOSJJEIjjU9TQQBCKgKK8WJGz+WhF0+LITe/YE0rw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.dev;
-	spf=pass smtp.mailfrom=linux.dev;
-	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=XZ6CnuLR;
-	arc=none smtp.remote-ip=91.218.175.240
-Received: from mta0.migadu.com (out-240.mta0.migadu.com [91.218.175.240])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Bwx2+8Wj;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2E1C4606A329
-	for <linux-kernel@vger.kernel.org>; Mon, 14 Dec 2026 08:38:04 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2E1C4606A329
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9EBAC606A31D;
+	Mon, 14 Dec 2026 08:40:13 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=XZ6CnuLR
-X-Envelope-To: linux-kernel@vger.kernel.org
-DKIM-Signature: a=rsa-sha256; bh=0Dq8J4FuGZ/ldLBT6a7ZvjFi7GT/IZ8CmDjN2xQwo3I=;
- c=simple/simple; d=linux.dev;
- h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
- t=1797237483; v=1; x=1797842283;
- b=XZ6CnuLRbYJO/VdwlcxUeiVeEQrvOpFKXVweNeLSiM9Ub+QdrxFDMqiN5QDBSSs7jPUkQq1Q
- mkgPeNyKpcneYVHqiXzdl8FQ2Wqc8Xq/3r8yrHakFAPszqu93JiPHkJeNynMZrrRCq9h4Crj1er
- ob351OlCZnTK15Vu1XZFC0iQ=
-X-Envelope-To: linux-kernel@vger.kernel.org
-Received: by smtp.migadu.com with ESMTPS id 162609bb1dfcbb20;
-	Mon, 14 Dec 2026 08:38:02 +0000
-X-Mizu-Trace-ID: 162609bb1dfcbb20
-X-Migadu-Flow: FLOW_OUT
-From: Fuad Tabba <fuad.tabba@linux.dev>
-To: Steven Price <steven.price@arm.com>
-Cc: kvm@vger.kernel.org,
-	kvmarm@lists.linux.dev,
-	linux-arm-kernel@lists.infradead.org,
-	linux-kernel@vger.kernel.org,
-	linux-coco@lists.linux.dev,
-	Catalin Marinas <catalin.marinas@arm.com>,
-	Marc Zyngier <maz@kernel.org>,
-	Will Deacon <will@kernel.org>,
-	Oliver Upton <oliver.upton@linux.dev>,
-	James Morse <james.morse@arm.com>,
-	Suzuki K Poulose <suzuki.poulose@arm.com>,
-	Zenghui Yu <yuzenghui@huawei.com>,
-	Joey Gouly <joey.gouly@arm.com>,
-	Alexandru Elisei <alexandru.elisei@arm.com>,
-	Christoffer Dall <christoffer.dall@arm.com>,
-	Fuad Tabba <tabba@google.com>,
-	Ganapatrao Kulkarni <gankulkarni@os.amperecomputing.com>,
-	Gavin Shan <gshan@redhat.com>,
-	Shanker Donthineni <sdonthineni@nvidia.com>,
-	Alper Gun <alpergun@google.com>,
-	"Aneesh Kumar K . V" <aneesh.kumar@kernel.org>,
-	Emi Kisanuki <fj0570is@fujitsu.com>,
-	Vishal Annapurve <vannapurve@google.com>,
-	WeiLin.Chang@arm.com,
-	Lorenzo Pieralisi <lpieralisi@kernel.org>,
-	Kohei Enju <enju.kohei@fujitsu.com>,
-	Jonathan Cameron <jonathan.cameron@oss.qualcomm.com>
-Subject: Re: [PATCH v7 10/11] KVM: arm64: CCA: Support runtime faulting of memory
-Date: Mon, 14 Dec 2026 08:37:57 +0000
-Message-ID: <20261214083757.3352502-1-fuad.tabba@linux.dev>
-X-Mailer: git-send-email 2.47.3
-In-Reply-To: <20261210110722.31693-11-steven.price@arm.com>
-References: <20261210110722.31693-1-steven.price@arm.com> <20261210110722.31693-11-steven.price@arm.com>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Bwx2+8Wj
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id B953A1F00936;
+	Mon, 14 Dec 2026 08:40:08 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797237613;
+	bh=f+T/DmBhav5zgtcSDJfdfL40uCdMTRaiialqXxs7WKk=;
+	h=Date:Subject:To:Cc:References:From:In-Reply-To;
+	b=Bwx2+8WjoRKF1vX9XzoBLbdlrinXj/Iy+fQBWfH7ajayup3V0Rm4J0+ISPINpqHY2
+	 gJt4fauKQvIr5gpdEIfLLyiFl1abo0RYXhVUGJRLPKtF85NNq4sUjRZb1ftN7J0Xhv
+	 j2lc6ikunXdQu8Xr6fMIFr6DmdUi4GC3wIqgjhBGVcA08I7FZAwwiPW3+FzEUw4Svn
+	 diNkpNSQlcScv6VAM8Byppv5v618JgQW3q7yZ37se8uS8e5d9IUJfg90hJLWjy4AEv
+	 Qb2oYcb7Pvtkkfe5rEjxi+sE5cQn/4gp0gSBTKdsQ0c36/LTGf1RN9/q/8rotbyooY
+	 gu4JMIJOTjqkw==
+Message-ID: <1171c5dc-3199-4adc-bee7-b26585654429@kernel.org>
+Date: Mon, 14 Dec 2026 09:40:05 +0100
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -91,33 +51,84 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH RESEND v5 3/3] arm64: dts: allwinner: a523: drop the PA
+ GPIO interrupt
+To: Pablo Mazzini <pmazzini@gmail.com>, Rob Herring <robh@kernel.org>,
+ Krzysztof Kozlowski <krzk+dt@kernel.org>, Conor Dooley
+ <conor+dt@kernel.org>, Chen-Yu Tsai <wens@kernel.org>,
+ Jernej Skrabec <jernej.skrabec@gmail.com>,
+ Samuel Holland <samuel@sholland.org>
+Cc: Alastair D'Silva <alastair@d-silva.org>,
+ Andre Przywara <andre.przywara@arm.com>, Norman Herms <dockseed@proton.me>,
+ devicetree@vger.kernel.org, linux-arm-kernel@lists.infradead.org,
+ linux-kernel@vger.kernel.org, linux-sunxi@lists.linux.dev
+References: <20261210182619.377618-1-pmazzini@gmail.com>
+ <20261210182619.377618-4-pmazzini@gmail.com>
+From: Krzysztof Kozlowski <krzk@kernel.org>
+Content-Language: en-US
+Autocrypt: addr=krzk@kernel.org; keydata=
+ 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
+In-Reply-To: <20261210182619.377618-4-pmazzini@gmail.com>
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 7bit
 
-Hi Steven,
+On 10/12/2026 19:26, Pablo Mazzini wrote:
+> The binding now lists one interrupt per implemented IRQ bank, and the
+> A523 has no PA IRQ bank. Drop its interrupt.
+> 
+> Fixes: 6b81aa0c8a4f ("arm64: dts: allwinner: a523: Add missing GPIO interrupt")
+> Signed-off-by: Pablo Mazzini <pmazzini@gmail.com>
+> Reviewed-by: Alastair D'Silva <alastair@d-silva.org>
+> Reviewed-by: Andre Przywara <andre.przywara@arm.com>
+> Acked-by: Chen-Yu Tsai <wens@kernel.org>
+> ---
+> Chen-Yu asked for this to go through the pinctrl tree with 1/3 and 2/3.
 
-On Thu, 10 Dec 2026 11:07:20 +0000, Steven Price <steven.price@arm.com> wrote:
-[...]
-> diff --git a/arch/arm64/kvm/rmi.c b/arch/arm64/kvm/rmi.c
-[...]
-> +static int realm_map_unprotected(struct kvm *kvm,
-> +				 unsigned long ipa,
-> +				 kvm_pfn_t pfn,
-> +				 unsigned long size,
-> +				 enum kvm_pgtable_prot prot,
-> +				 struct kvm_mmu_memory_cache *memcache,
-> +				 phys_addr_t *mapped_top)
-[...]
-> +	if (prot & KVM_PGTABLE_PROT_R)
-> +		flags |= FIELD_PREP(RMI_RTT_UNPROT_MAP_FLAGS_S2AP_MASK, RMI_S2AP_DIRECT_READ);
-> +	if (prot & KVM_PGTABLE_PROT_W)
-> +		flags |= FIELD_PREP(RMI_RTT_UNPROT_MAP_FLAGS_S2AP_MASK, RMI_S2AP_DIRECT_WRITE);
+As explained on IRC:
+Commit msg should be explicit that there is ABI breakage and impacted
+users (plus nature of that impact).
 
-RMI_S2AP_DIRECT_READ is BIT(1) and RMI_S2AP_DIRECT_WRITE is BIT(0) in
-include/linux/arm-smccc-rmi.h, while in S2AP direct encoding 0b01 is
-read-only and 0b10 is write-only. When prot has KVM_PGTABLE_PROT_R
-without KVM_PGTABLE_PROT_W (for example on empty_zero_page or a
-PROT_READ VMA in a writable memslot), realm_map_unprotected() would map
-that memory write-only. Swap those definitions in arm-smccc-rmi.h.
-
-Cheers,
-/fuad
+Best regards,
+Krzysztof
