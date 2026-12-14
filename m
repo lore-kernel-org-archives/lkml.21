@@ -1,98 +1,81 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.50
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=148.163.158.5
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797236664;
-	b=LNd9QNGr1O22DG/COuSPjsOR6DKmX1zMUD6amHGNNV+0BsCvKoAya/XoryfR/l4pPXMk
-	 O2KdqMzwpiqaT4DCbaK+5W5PaygjQUhnyH5Gi1NGMaBN8hQ93jqfcX++5Z8oHZTOEflS0
-	 rFt7YTIBOvcR5aScZM2hJ4bg4PfZsUlaA7lLe8GDVyUtvz41TDn7XcqM5LxLNj2W0hZ1X
-	 GNp1aBkWqeWaUyNkuOXvp7LHKp0m4m6qHi2iNA9Fl7jE9GdmZsN3hCnkeNEcEm/UI2Bnw
-	 2jROkxPZfGfwm6kk7nIL08hB1rS2eIK+UrcbDD59nYOXjSIAvXOu0PcKzfVy510rDhA==
+	t=1797236696;
+	b=5s1OrgqV3lO5+/IhwGKAWOgWM335sruM/z61v19AY0O8WKLD4Qr1URvEXGBm4zO/Gtxz
+	 /GCteRJaKxi79Iyh90vCoBGVFNRDwM+rEw0xEdxVIn9utpEg3VQGsv8XxIzQhfcztUctm
+	 JLn9pBbSr5nbdO6u6ctKwK/MTPxHI/c+piFrWhPV6wQH6il8UWSaupM5Q4ZUK6Xe1uwVW
+	 Gd49r3By1w3YccA9bSN4pzKtaUqQkjtV5CYVfMXgOShBl6b2rLvGewO63EM+n74fabcFK
+	 +CCOdlAgrcjNR7QEAQ91NSj33FbWD+go0SeGsWbNYNPVQ0y0sRm42kUnzJUioB/xZOA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797236664;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
-	 Date:Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding;
-	bh=m6TOkXvHzMsXR6cKy09z+OkUJIo5liCt4X9YdDCVEBk=;
-	b=kik9T6H60Rq5CnmkADw3Bc4qi7GKnrb4mSVJO7+dEAGA/VCglB0DoWGigFRrENZjttUn
-	 MuQgv025XD2cvA6Mfevjr60o4sesdIct9vYqCikrprA0LUN1hpnJDtDePnTxHlSZz6PAH
-	 0wttBldY0k14Bv6SuTulwO54m5uYKoBBNg+LJFA0HNQXtM9LUxfYuJLUS7lL7vMpW93Ma
-	 XYyj4j7Zf/66PetTaYZgSOFA0pnil3UtMwCOgNJThYjKEA7uyt7rShwicjAaY/oprmpn2
-	 Ev4tXsram/KS4PgGsEtPZ8Z3f86bjsO/muXiwF+Cl6qdRetKa9ohaodVChP60uAA/ww==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797236696;
+	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:Received:
+	 Received:Received:Received:Received:Message-ID:Date:MIME-Version:
+	 User-Agent:Subject:To:Cc:References:Content-Language:From:In-Reply-To:
+	 Content-Type:Content-Transfer-Encoding:X-TM-AS-GCONF:
+	 X-Proofpoint-Reinject:X-Proofpoint-ORIG-GUID:X-Proofpoint-Spam-Info:
+	 X-Proofpoint-Spam-Details-Enc:X-Authority-Analysis:X-Proofpoint-GUID:
+	 X-Proofpoint-Virus-Version:X-Proofpoint-Spam-Details;
+	bh=CM1X/qt/wLDaXriMRfbIObQMmC7T5cjDMaCKAaRQflg=;
+	b=SmDzKyygQV8i5zWaIathjlwWuW1sjRJjMEQub6912lE0vIWbfMeYvE+zVCzDV0Zu+WaB
+	 gFde/xDmTPOdC87E/jPvq2esO9KEVe/GgggHqYcnY1EbK96zbY33yBCuUL5WrsZkJ++BQ
+	 IxB3n5dDsC9EoYLDyR9dyZ8bnfrUIAltb3y6NCLjhDnn4nDg0Vb4KO+Cm+7XZP3DCOPKs
+	 UB3fh62IBWJntpOMPhnUp7sfodAiNhroshyt1TBkUeaZyUm+4CY3qLXdyYtXi+dtyhA96
+	 k2177csEM2D5qbrS4qiAzSUFrNFMVWXg0SzWPntVYABJSii4wcmZjl8E6U1ij0Z6YOA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=sigma-star.at;
-	spf=pass smtp.mailfrom=sigma-star.at;
-	dkim=pass header.d=sigma-star.at header.i=@sigma-star.at header.a=rsa-sha256 header.s=google header.b="F50ZrjP/";
-	arc=none smtp.remote-ip=209.85.128.50
-Received: from mail-wm1-f50.google.com (mail-wm1-f50.google.com [209.85.128.50])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	dmarc=pass header.from=linux.ibm.com;
+	spf=pass smtp.mailfrom=linux.ibm.com;
+	dkim=pass header.d=ibm.com header.i=@ibm.com header.a=rsa-sha256 header.s=pp1 header.b=TKGGkP51;
+	arc=none smtp.remote-ip=148.163.158.5
+Received: from mx0b-001b2d01.pphosted.com (mx0b-001b2d01.pphosted.com [148.163.158.5])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 91471606A329
-	for <linux-kernel@vger.kernel.org>; Mon, 14 Dec 2026 08:24:23 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 91471606A329
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=sigma-star.at
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=sigma-star.at
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4BD00606A327;
+	Mon, 14 Dec 2026 08:24:56 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4BD00606A327
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.ibm.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.ibm.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=sigma-star.at header.i=@sigma-star.at header.a=rsa-sha256 header.s=google header.b=F50ZrjP/
-Received: by mail-wm1-f50.google.com with SMTP id 5b1f17b1804b1-4bc2a925194so24214055e9.3
-        for <linux-kernel@vger.kernel.org>; Mon, 14 Dec 2026 00:24:23 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=sigma-star.at; s=google; t=1797236662; x=1797841462; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=m6TOkXvHzMsXR6cKy09z+OkUJIo5liCt4X9YdDCVEBk=;
-        b=F50ZrjP/ca1S2U/0wkVvFQF+VGexHrJ+Xx0Ib6qzFwZmSuX8VbjpZX9VfGUMId2wYv
-         c3rIOrVgrbjfMtPVmIhKBGy0ubINnmFJYrTrLAT1SwP1HfljW4DVlU9YLX54VtKstSj8
-         qDp8IB+ql4qnD4IXDfSyrQyTsnpwdaZsKK1c0f+SyifGYvjSstPvfBM2n84d91B86B1J
-         GQtAXViM8V33mTBUNY/S5OnEWOd7i/q+m05FKvMfxkxv3rP6CQPG+Zthbz2Y5ZPh1qmM
-         HTePLcef9iLxfDh2SnhyO1uuaHKWpx2ZXwy9Yw9mBynP/lMXMV2nqnXt1CywNqxMoknd
-         93Yw==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797236662; x=1797841462;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=m6TOkXvHzMsXR6cKy09z+OkUJIo5liCt4X9YdDCVEBk=;
-        b=EzQz3Z1XuGufxa178u2ESLVMMBLJrG0MhQVkVtw/dtz9W0WArXulFRfDkokk/4W+js
-         zKXdIlAnXSmAAP4PrEo3Fl/EfhnSjAI3Kq6iMf+V9bjUcqgudFqIbod4t9ZdiF+1pI9V
-         nNTnUnlH55AmvAvQ19we2+kPKh5puYiEJX4LQT2bx1TD4u+YQ6g2SQuW+CIgYQBGzoNg
-         XK3NBA/sSYR4Y9L4orErYgwJiMX3xMGuaCeOhrZmvZxaUwpyI7vWrq8iM5/ATB4Si9Cm
-         NsekanRDnqfhWu6QNMkZpVWlnxfREnunT7kcH29lSPxMvPJbKsdYdA705zyVCN+AQiFc
-         yRnQ==
-X-Gm-Message-State: APuU4Z9ichyhdzlW1TKdyzp6EtQ2iLxFCo55IxvS5OCXHFZrIbp33qCx
-	CEOWOryDYW/Ak/U++j8DwcKbkWCQk0dDN4LX0EJRY6QtVF8YUG7AhHJ+RZKuN48Pqmg=
-X-Gm-Gg: AZFdTZctA0I7Oy2BCIBjySmGGQbbVN15j3t/9reMRkKSwY5DUN0BiI5U6AjhA1S4ssf
-	omxdSE9ZTMc0y9A2novESfpNlKFq+Adnyo5Rel1UoaRlQOlQEZ4UeODmONkiy7o9QwsL6wLiug2
-	6yDbBNR49skV+7llq+ezQuNiNXT+liAyRLlhA6tiJdOFffkP4cuMyjzvSFksnsWctTKHDO3nWF/
-	0xfKJJqkuqEB9KnLON1FgHUhPF5hPi67ttbCJyk6kNumu+h+SHuJbtWfEM1LcHfdoG5akJ57zA1
-	fe7cDWSbaBkDDHs3YSlv4hi+491ALlgtA8whD3I+nOhpgD1BUsOS9ybrZuzCmXKchV/zc2D0cfc
-	xhKmc6jvTEpSOmZZlmcsKyTJ1Z8qTtFF+8Y9FzfIftLVIWk6azpIkgMXScorCgmliqVR4We/3i6
-	VimtSjDTCNSaXozyJNgdubZqiv5Z6vZeg/w4qpMmLNs7m1nnfGKhOJv+ndN5FFQinynRyhlMz7D
-	F+NTIFzNNlYAmYULP3gM4NT23Xa5FJtKf77PsnFKf1SgOKt51vShBg6nrmB2jLuBRi4ceRvk3wi
-	qWf/BM16sHx42Oi9KHi5xrI5k7r0ObjEASr74ysT5Pk0qDz+iFJCeW0Plu22UO1wDoNACjVz/UW
-	jJ4kj6mrPPXiehQ==
-X-Received: by 2002:a05:600d:118:b0:4bc:3a74:5ccc with SMTP id 5b1f17b1804b1-4bc3a745e5bmr49764025e9.14.1797236661643;
-        Mon, 14 Dec 2026 00:24:21 -0800 (PST)
-Received: from localtoast.corp.sigma-star.at ([82.150.214.1])
-        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bc28b118dasm181754245e9.2.2026.12.14.00.24.20
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Mon, 14 Dec 2026 00:24:21 -0800 (PST)
-From: David Oberhollenzer <david.oberhollenzer@sigma-star.at>
-To: paul@pbarker.dev,
-	niklas.soderlund@ragnatech.se,
-	andrew+netdev@lunn.ch,
-	davem@davemloft.net,
-	edumazet@google.com,
-	kuba@kernel.org,
-	pabeni@redhat.com,
-	netdev@vger.kernel.org,
-	linux-renesas-soc@vger.kernel.org
-Cc: linux-kernel@vger.kernel.org,
-	upstream+netdev@sigma-star.at,
-	David Oberhollenzer <david.oberhollenzer@sigma-star.at>
-Subject: [PATCH v2] net: ravb: Honor the promiscuous mode state on device re-init
-Date: Mon, 14 Dec 2026 09:22:40 +0100
-Message-ID: <20261214082240.24812-1-david.oberhollenzer@sigma-star.at>
-X-Mailer: git-send-email 2.56.1
+	dkim=pass (2048-bit key) header.d=ibm.com header.i=@ibm.com header.a=rsa-sha256 header.s=pp1 header.b=TKGGkP51
+Received: from pps.filterd (m0353725.ppops.net [127.0.0.1])
+	by mx0a-001b2d01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BE7UuGN3858706;
+	Mon, 14 Dec 2026 08:24:42 GMT
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=ibm.com; h=cc
+	:content-transfer-encoding:content-type:date:from:in-reply-to
+	:message-id:mime-version:references:subject:to; s=pp1; bh=CM1X/q
+	t/wLDaXriMRfbIObQMmC7T5cjDMaCKAaRQflg=; b=TKGGkP51qzSvoCa/bMC4IT
+	UoglIHtOTWpLVvZ/GnGJcSO+tYejpEEhoDd0mxS7NsrkoHvcuKygSLaCiVGDMyqT
+	1ef4mWzQMXhUaG15UIQUb2/6Rxfn6ApTNFJTQK95ADEEJOCA0sxm7FQz34I55M/0
+	SWYce+8PGc6LIuGctwidQF+CfnozC3dh16scB3yLWLoP88B7r5jbPr+TD9WrMNi0
+	qyzj15euyQSA8ypLr8xp4SSdzsyiY4YFr/Dpo9/77Tp1V/mSxLr+AEkeOVa8brES
+	H/+SbAdsByrVOVgYPumPXwB/7udBYxnCkkMW0zN0dUSbUWWyuNY5cXiT3Bj7q/Rw
+	==
+Received: from ppma11.dal12v.mail.ibm.com (db.9e.1632.ip4.static.sl-reverse.com [50.22.158.219])
+	by mx0a-001b2d01.pphosted.com (PPS) with ESMTPS id 4jgygfftt8-1
+	(version=TLSv1.3 cipher=TLS_AES_256_GCM_SHA384 bits=256 verify=NOT);
+	Mon, 14 Dec 2026 08:24:41 +0000 (GMT)
+Received: from pps.filterd (ppma11.dal12v.mail.ibm.com [127.0.0.1])
+	by ppma11.dal12v.mail.ibm.com (8.18.1.11/8.18.1.11) with ESMTP id 6BE7YJ3l569317;
+	Mon, 14 Dec 2026 08:24:40 GMT
+Received: from smtprelay01.wdc07v.mail.ibm.com ([172.16.1.68])
+	by ppma11.dal12v.mail.ibm.com (PPS) with ESMTPS id 4jhk9ybv5v-1
+	(version=TLSv1.2 cipher=ECDHE-RSA-AES256-GCM-SHA384 bits=256 verify=NOT);
+	Mon, 14 Dec 2026 08:24:40 +0000 (GMT)
+Received: from smtpav03.wdc07v.mail.ibm.com (smtpav03.wdc07v.mail.ibm.com [10.39.53.230])
+	by smtprelay01.wdc07v.mail.ibm.com (8.14.9/8.14.9/NCO v10.0) with ESMTP id 6BE8Oe8h2556774
+	(version=TLSv1/SSLv3 cipher=DHE-RSA-AES256-GCM-SHA384 bits=256 verify=OK);
+	Mon, 14 Dec 2026 08:24:40 GMT
+Received: from smtpav03.wdc07v.mail.ibm.com (unknown [127.0.0.1])
+	by IMSVA (Postfix) with ESMTP id 0D2325805D;
+	Mon, 14 Dec 2026 08:24:40 +0000 (GMT)
+Received: from smtpav03.wdc07v.mail.ibm.com (unknown [127.0.0.1])
+	by IMSVA (Postfix) with ESMTP id DFDAA5805F;
+	Mon, 14 Dec 2026 08:24:33 +0000 (GMT)
+Received: from [9.123.8.4] (unknown [9.123.8.4])
+	by smtpav03.wdc07v.mail.ibm.com (Postfix) with ESMTP;
+	Mon, 14 Dec 2026 08:24:33 +0000 (GMT)
+Message-ID: <8f6d1beb-7ef5-434f-acd1-0ecacd6a2653@linux.ibm.com>
+Date: Mon, 14 Dec 2026 13:54:32 +0530
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -102,101 +85,167 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH net] net/smc: reject CLC ACCEPT with version greater than
+ SMC_V2
+To: Yun Wang <arsenova@a7snv.com>, "D. Wythe" <alibuda@linux.alibaba.com>,
+        Dust Li <dust.li@linux.alibaba.com>,
+        Sidraya Jayagond
+ <sidraya@linux.ibm.com>,
+        "David S. Miller" <davem@davemloft.net>,
+        Eric Dumazet <edumazet@kernel.org>, Jakub Kicinski <kuba@kernel.org>,
+        Paolo Abeni <pabeni@redhat.com>, Willem de Bruijn <willemb@google.com>
+Cc: Tony Lu <tonylu@linux.alibaba.com>, Wen Gu <guwen@linux.alibaba.com>,
+        Simon Horman <horms@kernel.org>, linux-rdma@vger.kernel.org,
+        linux-s390@vger.kernel.org, netdev@vger.kernel.org,
+        linux-kernel@vger.kernel.org, stable@vger.kernel.org,
+        furina.see.fun@gmail.com
+References: <20261212181528.2778191-1-arsenova@a7snv.com>
+Content-Language: en-US
+From: Mahanta Jambigi <mjambigi@linux.ibm.com>
+In-Reply-To: <20261212181528.2778191-1-arsenova@a7snv.com>
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 7bit
+X-TM-AS-GCONF: 00
+X-Proofpoint-Reinject: loops=2 maxloops=12
+X-Proofpoint-ORIG-GUID: vCyy4A7P9e4IE9re8YrtBds7IZuwqIMg
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjE0MDAzMSBTYWx0ZWRfX7hPyQL1cCUIR
+ F2VEW5aYyiDT5ElrFwNc1f0APk1ldFgxZjMR9Ncfpi9MVFGxs9Kk2Ij6+7XarvKazoBlselONO3
+ BRn7IDVczMS41X4y3SnTm0K19UsZzvU=
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjE0MDAzMSBTYWx0ZWRfX3jETWLi1dood
+ ONnEs+m5PtJmUHvfD6+yrrqZtwD/CDWeMkTkTPWllznTzBVhQqf8tAnD48SwWoTPdfkJKa75hZG
+ 0TjNsSoROEt+7PQ164iwvQ8MAw91oAUKcAT74LqyLdj+t5M1WS5XIxQYsi7sq27ScgUpiYvg37U
+ u7UmqwA4z/pr8IgyCBTzUheKHrKp7p/L57FPLZTXpzK59VBpEbXsNw2dVjQNODGQTiaZvecXJsf
+ JUIp8W5OahcpChIUXbNTPzCOVSEZW0Oc1q3F5cHZeiVCrArCVdh9k4Y9Qa8FyzdAmv+rtNovNwq
+ C/98IHzSN8NG53BvhtPp6DROS1TM3NeyiU3JbLLl5HE0EaPgDdRjilPu6uu207fsVuzX7KOncjn
+ Ifcn5B7GGtKh4kItrAXluXkBL9a0Oj193mtj6CiaAtdg7mpa+QYUpd0yyBs7bsM1hhgDndJo0Sz
+ MF4QVX5SUpM6sJB7oqQ==
+X-Authority-Analysis: v=2.4 cv=PdVqFShd c=1 sm=1 tr=0 ts=6b1fa7ca cx=c_pps
+ a=aDMHemPKRhS1OARIsFnwRA==:117 a=aDMHemPKRhS1OARIsFnwRA==:17
+ a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10 a=VkNPw1HP01LnGYTKEx00:22
+ a=RnoormkPH1_aCDwRdu11:22 a=V8glGbnc2Ofi9Qvn3v5h:22 a=VwQbUJbxAAAA:8
+ a=UesIb45MAAAA:8 a=VnNF1IyMAAAA:8 a=Gwkytnba2vScwfAIgFkA:9 a=QEXdDO2ut3YA:10
+ a=B6xz-9WTQmNpfOyiTEHM:22
+X-Proofpoint-GUID: 0qyUgxgWFRA3w_El1OkmGTICipH1dsU_
+X-Proofpoint-Virus-Version: vendor=baseguard
+ engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
+ definitions=2026-12-14_02,2026-12-12_02,2025-10-01_01
+X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
+ impostorscore=0 phishscore=0 malwarescore=0 priorityscore=1501 spamscore=0
+ lowpriorityscore=0 suspectscore=0 clxscore=1011 bulkscore=0 adultscore=0
+ classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
+ reason=mlx scancount=1 engine=8.22.0-2612040000 definitions=main-2612140031
 
-When the device is initialized via ravb_emac_init, called from
-the ndo_open implementation, the ECMR register is initialized
-with a configuration that has the promiscuous mode bit cleared.
 
-While this may be desirable for the default case, this device
-(re-)initialization is also performed e.g. when changing the MTU
-or ring params on a running device. An interface that has been set
-into promiscuous mode (e.g because it has been attached to a bridge),
-now silently drops out of promiscuous mode, but with the IFF_PROMISC
-flag still set (leaving the bridge no longer forwarding frames
-correctly).
 
-For ravb_resume(), this has already been fixed by calling
-ravb_set_rx_mode() after ravb_open().
+On 12/12/26 11:45 pm, Yun Wang wrote:
+> A malicious or misbehaving peer can send a CLC ACCEPT with
+> hdr.version > SMC_V2 (3..15) and typev1 == SMC_TYPE_D. Because
+> smc_clc_wait_msg() only rejects version < SMC_V1 and
+> smc_connect_check_aclc() checks aclc->hdr.version >= SMC_V2, the
+> message is accepted and passed to smc_connect_ism() with
+> ini->smcd_version clamped to SMC_V2.
+> 
+> Inside smc_connect_ism(), however, the V2 setup block is guarded by
+> aclc->hdr.version == SMC_V2, so smc_v2_determine_accepted_chid(),
+> gid_ext, and first-contact extension handling are skipped entirely.
+> This leaves ini->ism_selected at its default value of 0, which is the
+> V1 device slot. On clients with only V2 ISM devices (such as
+> CONFIG_DIBS_LO=y loopback ISM or any PNETID-less V2-only ISM device),
+> ini->ism_dev[0] is NULL, leading to a NULL pointer dereference in
+> smc_conn_create() / smc_lgr_create():
+> 
+>   BUG: kernel NULL pointer dereference, address: 0000000000000060
+>   #PF: supervisor write access in kernel mode
+>   #PF: error_code(0x0002) - not-present page
+>   Oops: Oops: 0002 [#1] SMP NOPTI
+>   RIP: 0010:_raw_spin_lock_bh+0x1c/0x30
+>   Call Trace:
+>    <TASK>
+>    smc_conn_create+0x392/0x9c0
+>    __smc_connect+0xcf8/0x1320
+>    smc_connect+0x1bc/0x230
+>    __sys_connect+0xc9/0x130
+>    __x64_sys_connect+0x18/0x20
+>    do_syscall_64+0xd1/0x4c0
+>    entry_SYSCALL_64_after_hwframe+0x77/0x7f
+>    </TASK>
+>   Kernel panic - not syncing: Fatal exception in interrupt
+> 
+> Even when ini->ism_dev[0] is non-NULL, skipping the V2 block selects
+> the wrong device slot and skips gid_ext and first-contact validation.
+> 
+> Note that commit 277740023def ("net/smc: reject CHID-0 ACCEPT that
+> matches an empty ism_dev slot") added a check inside
+> smc_v2_determine_accepted_chid(), which only covers version == SMC_V2
+> and is bypassed when hdr.version > SMC_V2.
+> 
+> Since a Linux SMC client never proposes a version higher than SMC_V2,
+> reject any CLC ACCEPT with aclc->hdr.version > SMC_V2 in
+> smc_connect_check_aclc() with SMC_CLC_DECL_VERSMISMAT so the client
+> sends a CLC DECLINE and falls back to TCP. Leave smc_clc_wait_msg()
+> unchanged so servers can continue to accept higher-version PROPOSAL
+> messages and downgrade them to SMC_V2.
+> 
+> SMC-R ACCEPT messages with version > SMC_V2 will now also decline and
+> fall back to TCP instead of proceeding as SMC_V2. That is intentional:
+> smc_connect_rdma() passes aclc->hdr.version straight to
+> smc_clc_send_confirm(), so proceeding would echo an undefined CLC
+> version back to the peer in the CONFIRM message.
+> 
+> Validated without modifying the kernel in a QEMU VM (CONFIG_SMC=y,
+> CONFIG_DIBS_LO=y, CONFIG_TUN=y). The reproducer is a plain AF_SMC
+> client and a userspace TUN peer doing:
+> 
+>  1. create a TUN device with 10.99.0.1/24; the peer address
+>     10.99.0.2 is emulated by the userspace process itself,
+>     which reads and writes raw IP/TCP frames on the TUN fd
+>  2. echo the SMC TCP option in the SYN-ACK
+>  3. read the CLC PROPOSAL (192 bytes) and reply with a 78-byte SMC-D
+>     ACCEPT with hdr.version = 3, typev1 = SMC_TYPE_D, typev2 = 0 and
+>     d1.chid = 0
+>  4. connect() to 10.99.0.2:12345 via AF_SMC; with the bug the client
+>     panics, with the fix it sends a 44-byte V2 DECLINE and falls back
+>     to TCP
+> 
+> The fix was tested against this reproducer in the same QEMU VM (no SMC
+> selftests exist under tools/testing/selftests/net/): the client now
+> replies with the V2 CLC DECLINE (peer_diagnosis 0x030c0000,
+> SMC_CLC_DECL_VERSMISMAT), falls back to TCP, and completes data
+> transfer with no Oops or warnings.
+> 
+> Fixes: a7c9c5f4af7f ("net/smc: CLC accept / confirm V2")
+> Cc: stable@vger.kernel.org
+> Assisted-by: DeepSeek:deepseek-v4.1-flash-1017
+> Signed-off-by: Yun Wang <arsenova@a7snv.com>
+> ---
+>  net/smc/af_smc.c | 3 +++
+>  1 file changed, 3 insertions(+)
+> 
+> diff --git a/net/smc/af_smc.c b/net/smc/af_smc.c
+> index bfc0c7e71a12..7f97bbda4c59 100644
+> --- a/net/smc/af_smc.c
+> +++ b/net/smc/af_smc.c
+> @@ -1504,6 +1504,9 @@ static int smc_connect_ism(struct smc_sock *smc,
+>  static int smc_connect_check_aclc(struct smc_init_info *ini,
+>  				  struct smc_clc_msg_accept_confirm *aclc)
+>  {
+> +	if (aclc->hdr.version > SMC_V2)
+> +		return SMC_CLC_DECL_VERSMISMAT;
+> +
+>  	if (aclc->hdr.version >= SMC_V2) {
+>  		if ((aclc->hdr.typev1 == SMC_TYPE_R &&
+>  		     !smcr_indicated(ini->smc_type_v2)) ||
 
-By moving that rx-mode call into ravb_emac_init() instead, we can
-also fix the configuration change cases.
+Hi Yun,
 
-This was tested on a proprietary board with a Renesas R9A07G044L2 SoC.
+Looks good to me. I verified the path: smc_clc_wait_msg() only checks
+the lower version bound, check_aclc() accepts >= SMC_V2, and the clamp
+to SMC_V2 in __smc_connect() leaves smc_connect_ism()'s V2 block
+unexecuted, so ism_dev[0] is used with ism_selected == 0. The early
+reject covers both SMC-D and SMC-R, and the positive VERSMISMAT return
+keeps the DECLINE and TCP fallback. a7c9c5f4af7f is the right Fixes
+commit.
 
-Fixes: 3d6b24a2ada3 ("ravb: Update ravb_emac_init_gbeth()")
-Signed-off-by: David Oberhollenzer <david.oberhollenzer@sigma-star.at>
----
-Changes in v2:
- - Move the ravb_set_rx_mode() call into ravb_emac_init() instead
-   of fixing all register init variants
- - Document where this was discovered/tested
- - Add a Fixes tag
- - Fix typo in the subject
-
----
- drivers/net/ethernet/renesas/ravb_main.c | 27 ++++++++++++------------
- 1 file changed, 14 insertions(+), 13 deletions(-)
-
-diff --git a/drivers/net/ethernet/renesas/ravb_main.c b/drivers/net/ethernet/renesas/ravb_main.c
-index 641ad4054df4..bad456fcc8d0 100644
---- a/drivers/net/ethernet/renesas/ravb_main.c
-+++ b/drivers/net/ethernet/renesas/ravb_main.c
-@@ -597,6 +597,18 @@ static void ravb_emac_init_rcar_gen4(struct net_device *ndev)
- 	ravb_emac_init_rcar(ndev);
- }
- 
-+/* Update promiscuous bit */
-+static void ravb_set_rx_mode(struct net_device *ndev)
-+{
-+	struct ravb_private *priv = netdev_priv(ndev);
-+	unsigned long flags;
-+
-+	spin_lock_irqsave(&priv->lock, flags);
-+	ravb_modify(ndev, ECMR, ECMR_PRM,
-+		    ndev->flags & IFF_PROMISC ? ECMR_PRM : 0);
-+	spin_unlock_irqrestore(&priv->lock, flags);
-+}
-+
- /* E-MAC init function */
- static void ravb_emac_init(struct net_device *ndev)
- {
-@@ -604,6 +616,8 @@ static void ravb_emac_init(struct net_device *ndev)
- 	const struct ravb_hw_info *info = priv->info;
- 
- 	info->emac_init(ndev);
-+
-+	ravb_set_rx_mode(ndev);
- }
- 
- static int ravb_dmac_init_gbeth(struct net_device *ndev)
-@@ -2322,18 +2336,6 @@ static struct net_device_stats *ravb_get_stats(struct net_device *ndev)
- 	return nstats;
- }
- 
--/* Update promiscuous bit */
--static void ravb_set_rx_mode(struct net_device *ndev)
--{
--	struct ravb_private *priv = netdev_priv(ndev);
--	unsigned long flags;
--
--	spin_lock_irqsave(&priv->lock, flags);
--	ravb_modify(ndev, ECMR, ECMR_PRM,
--		    ndev->flags & IFF_PROMISC ? ECMR_PRM : 0);
--	spin_unlock_irqrestore(&priv->lock, flags);
--}
--
- /* Device close function for Ethernet AVB */
- static int ravb_close(struct net_device *ndev)
- {
-@@ -3278,7 +3280,6 @@ static int ravb_resume(struct device *dev)
- 	if (ret < 0)
- 		goto out_rpm_put;
- 
--	ravb_set_rx_mode(ndev);
- 	netif_device_attach(ndev);
- 
- 	return 0;
--- 
-2.51.0
+Reviewed-by: Mahanta Jambigi <mjambigi@linux.ibm.com>
 
