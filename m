@@ -1,60 +1,103 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=109.224.244.117
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797290509;
-	b=Qcszo8UGvbs0XdLHq4lsxtv+IY6jQkl+j4Oa0ETZV1CLlILeAjE/Q2l+Yvwhh+WYB8FC
-	 XUo20ZDYATH14yuYRm9CYVy81iM4y/CX5dB25sY/cV/1NVMGc5JQu/pQ66mNWkmSA81OU
-	 W4FYmFUAZjHlMBttYaYtAKZWNJHRUX5x3p8zsY+s55e28KxwndnJRGk9T8yedC86pJHi8
-	 LNLNZZaM9ibiIUyB1ucd55fFsVj5F8RNJk7xxZz7s/OsZkRXdK7PS6NzOjlFKoRcv0h5G
-	 hepp9cVJfODRWPWNe6JR7z/TI5LdhZbJyhBOSm7OCWM/ByH8ZEj6ywG6Uz0FDTHM+hA==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797290509;
-	h=DMARC-Filter:DKIM-Signature:Date:To:From:Cc:Subject:Message-ID:
-	 In-Reply-To:References:Feedback-ID:X-Pm-Message-ID:MIME-Version:
-	 Content-Type:Content-Transfer-Encoding;
-	bh=KaC5ZuwQxv82z9Kv2NXeeVPXHEfbXrI0nr7rKgOf738=;
-	b=5NCPXwOuIQ/0YI6P+NB3IqFJELelzHY9MCBesiEX3NdU63+w6zmaO01zThibh+3g6pIW
-	 MdlQTw8bCW5Sgp0xSk+6c5o7eA7D5QesHWFIdKp0/swr4PS8vrsYhGhAZz7A/1KEqc9qf
-	 MTee8PMoeUDLlvhmdZIEWjkzputWWoAxJFeoj6RfrDtHtzhr+E3JkeLJFZv2XrWvwMQyE
-	 YGsZz7zGj6msJ49m6cMxq141S52sTDyFxCdlRFXxJUP2rub/o17PlTPbEoE59cGPG+cMP
-	 fGyFTuBPYKm7HeL+3SJzimU/8WGoD6I7TNA9V4BLutsx1F/arhDnMHlgDhiQ6TSLEmA==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=empyreal.works;
-	spf=pass smtp.mailfrom=empyreal.works;
-	dkim=pass header.d=empyreal.works header.i=@empyreal.works header.a=rsa-sha256 header.s=protonmail2 header.b="VaCIm/+L";
-	arc=none smtp.remote-ip=109.224.244.117
-Received: from mail-244117.protonmail.ch (mail-244117.protonmail.ch [109.224.244.117])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.208.53
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1797290580;
+	b=JMPeOMum/PenerAmUem+nFE80EfijSDehGTT+Z03NhpEB/nIjgyCImDeUEgRVjgIwH+D
+	 rjyqh+a1We15IkDFTYI1pMcAbU7GOlZIhfMgulCAkiBZpEGGi7q5haR5eBg5uk0tihVyD
+	 lrnNFe+saZ+FTVjN1HSd3Dof5tBCqLSU/xJDG2AUY4uJ+/UrDJl1QdoTAk76E5V9ttJ9k
+	 R3KO/G9fqaMOM49KadOjI70ejAkFUTUgNfq5bnWaRLKLF+9NQiljCIiqx2Ic98g9DiZ4g
+	 yDqK9Z9BhsLNf/YyU8ULbu3GoF6SetcTq8KNuyGtgePsl78LK6Sij8qUGTf2yu2J6iQ==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797290580;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 Received:From:MIME-Version:Date:X-Gm-Features:Message-ID:Subject:To:
+	 Cc:Content-Type;
+	bh=ldYcd1Hgh8r8BjzQad6FD3nZFld9RHVbug0Xv7oSyCY=;
+	b=OPEoxlveYscempfoosId7uSoqJe8rqYmo3JArC8CFXRFqp3/dNK+ROescrW7Mix09YlQ
+	 qM9FMYwqogBBB5GnERhKmPMsFRcaWmLUV9Fb7bKfJXeJlx0f32467Lj/w45eD9jfqyzNo
+	 pZTE0MSSt12w7QrQueTZmQreASeZpQctUQo2nd57YZTZPvd6kTrx0z+OBeKEalA87F/dr
+	 9o72fmcmwXJFrm6b8hkz6lfFf8X9l7tgvpfx1wb5PHFjhVVp1HB/hzo3ZFwNrsPM5baAD
+	 ncEVwbEWjcQip/hG2Sk4tuBzO4hJzSNOiybYzu15dCKMeOCfc5D4B4UFZMhK+sMIrEg==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=I9caNLoB;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.208.53
+Received: from mail-ed1-f53.google.com (mail-ed1-f53.google.com [209.85.208.53])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 431FD606A324
-	for <linux-kernel@vger.kernel.org>; Mon, 14 Dec 2026 23:21:49 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 431FD606A324
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=empyreal.works
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=empyreal.works
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4E1CD606A31D
+	for <linux-kernel@vger.kernel.org>; Mon, 14 Dec 2026 23:23:00 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4E1CD606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=empyreal.works header.i=@empyreal.works header.a=rsa-sha256 header.s=protonmail2 header.b=VaCIm/+L
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=empyreal.works;
-	s=protonmail2; t=1797290507; x=1797549707;
-	bh=KaC5ZuwQxv82z9Kv2NXeeVPXHEfbXrI0nr7rKgOf738=;
-	h=Date:To:From:Cc:Subject:Message-ID:In-Reply-To:References:
-	 Feedback-ID:From:To:Cc:Date:Subject:Reply-To:Feedback-ID:
-	 Message-ID:BIMI-Selector;
-	b=VaCIm/+LQNvpxPYYL2iTSJjFxxYychePkPxUr7o4Ga19UGseRHth3h8JTv7iXrZgu
-	 euoO6rLnP+8AZSYpDEU3yppsZuIzNRJgUYq9pPJ7vTx2i45mHW9N26jbYbzdqIyofp
-	 K6w58mnjJcF8MdpSbpvXkhw3TiAnuN9azRYmw9PI/D+z2xRFoFCYcUOvMpoYOjuKOP
-	 xCuWHMcnB4HJ+Lz5lNFBqNMGLGp0PMBK7L4P+Pk/sur+kGn8FLAJx87hPk0AD8iMMV
-	 YCyCodbhP21RjQyzN5j3dUklFk+Yov8T/q4poQmgfXaVDLd5vft2I+6vxhoIm14LVK
-	 CbuaW45KuAouw==
-Date: Mon, 14 Dec 2026 23:21:41 +0000
-To: Harry Wentland <harry.wentland@amd.com>, Leo Li <sunpeng.li@amd.com>, Rodrigo Siqueira <siqueira@igalia.com>, Alex Deucher <alexander.deucher@amd.com>, =?utf-8?Q?Christian_K=C3=B6nig?= <christian.koenig@amd.com>
-From: Andrei Rusu de Castro <arc@empyreal.works>
-Cc: Fangzhi Zuo <jerry.zuo@amd.com>, Ivan Lipski <ivan.lipski@amd.com>, Mario Limonciello <mario.limonciello@amd.com>, amd-gfx@lists.freedesktop.org, dri-devel@lists.freedesktop.org, linux-kernel@vger.kernel.org
-Subject: [PATCH v2 2/2] drm/amd/display: bound SST DP DSC by EDID HDMI FRL ceiling
-Message-ID: <20261215-amdgpu-usb4-dsc-v2-2-7a41d9e2@empyreal.works>
-In-Reply-To: <20261215-amdgpu-usb4-dsc-v2-cover-7a41d9e2@empyreal.works>
-References: <20261215-amdgpu-usb4-dsc-v2-cover-7a41d9e2@empyreal.works>
-Feedback-ID: 182420409:user:proton
-X-Pm-Message-ID: 4f31a4ee13c6b23e0fc79daf11b096674a5a7fa9
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=I9caNLoB
+Received: by mail-ed1-f53.google.com with SMTP id 4fb4d7f45d1cf-6c30ea07359so48877a12.2
+        for <linux-kernel@vger.kernel.org>; Mon, 14 Dec 2026 15:23:00 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1797290579; cv=none;
+        d=google.com; s=arc-20260327;
+        b=PUw3mPRily0KCZ6eiwN6gKcYGYz1lG2LuL3Wj6xR51GFD8tyQOqf4L3kzu4QbzHi7i
+         Ct0YSLT5QZ1p1pDZ4p3HSb57FCEnxWhXDuJYIVmrNiY2iN9oDnz4BCTHebXxeaabW5VW
+         oNIdLW5S7lR+c9lN2Nf2sJX97xyqAltqd21H9AdMk0ntUY5OP69tmly5bmqPOrK5aGoV
+         51O+EUAHKLCFg2rgEDB+dBRUkJiM9GrK3EVMlvwyPTqWYSGJNuTXwsVC9sNUzt0PHcvC
+         +ze8u7ret0T1nnMMilhhtzXlJFqiXqIsmQKLTyV719gL+U8YRYrbMy1xG1Q75HQIDnTq
+         vDQw==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=cc:to:subject:message-id:date:mime-version:from:dkim-signature;
+        bh=ldYcd1Hgh8r8BjzQad6FD3nZFld9RHVbug0Xv7oSyCY=;
+        fh=DEGiA1N2qwGn+mHkKglq0fYHfDeAMXf15VLxNNp5Bow=;
+        b=cWBEzg9dFpE18AG+abCo1+7/2gM+C+7UX8aIgWpO9tRO7aQijugtf4Td+4Pwoj3ng3
+         J1faWC4NGpTUcmoTvi0ptTD4kMWjPLP4tXwpiCCnojCzEQpRU4GYgebag6wlxA4mzHhq
+         thi3IavwLj0+pFSUN2vFGXiTFDpKIgJ7HC2+gpiFYG78J3Zk5y4lb8oFGsE2Ea0kAPoc
+         gI/YCGFTX8jQgOH4cm37zvJmRgZzjo7CGVAV/uFc+D+uIKQj+baRx4+S+SIv0e4bsP0p
+         8Y74Rl8D9aa2iTdQU2kB/Bh/n3DOgMzWCyEe1PIu8v2PeemW1wuUA7LgNh0h9cUuSn3E
+         b9+w==;
+        darn=vger.kernel.org
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1797290579; x=1797895379; darn=vger.kernel.org;
+        h=content-type:cc:to:subject:message-id:date:mime-version:from:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=ldYcd1Hgh8r8BjzQad6FD3nZFld9RHVbug0Xv7oSyCY=;
+        b=I9caNLoBClxR1V9pt/IGXEhgeyu2kJAaHHIelLWeFR19TFRm6ausLQ1BMvFtXzdyu/
+         gjsgy4BphSmY+eT3ADHOklFTy/xAIfYg0cYpOeQzgNp1BCvrkwENac4hFJpn9fE2ra71
+         RVgXhvDQHrukcYounQ1sSjsqhSFuO+Oh7QNEKyF+vfvrN2+FCWXsFO4miPu+uIgbJMWJ
+         oXqMLIISM97pA4UbBGwLtuC55o83B02JqIV1hFwNm5YB/6vdkwJirNu1KlFpzRKZCK59
+         EVBVzc5EgnHhnbo69BLF8/j0cRHC/1JlDMFGRnJp35JUNhjdr+FXZRb31BLekBvQJGnW
+         SM2A==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797290579; x=1797895379;
+        h=content-type:cc:to:subject:message-id:date:mime-version:from
+         :x-gm-gg:x-gm-message-state:from:to:cc:subject:date:message-id
+         :reply-to:content-type;
+        bh=ldYcd1Hgh8r8BjzQad6FD3nZFld9RHVbug0Xv7oSyCY=;
+        b=25Ajf8waNzJ8jTx48LSxNf4MdgKBVxmFW7jixdhRHQU7gn/N/tWdFosIipRJyQOq1W
+         23imFkLasanPRms3XLb3FaNnu1IssXfqKGxNyz/DXunRiHYs0zxUxkNIVr6/mxoCu2uG
+         sHBOAPusVZ/M2bcWKrGar0TP3vqUJQciz2BLsh/IsM4OJMlP6U6I2ZILjD6nY6y+oq0g
+         c/1fPN9t8HoxaIYrP+U6FKsQryQd+09SJqb0KNl5I3sHXnsx4S7DFsZy7LaZ2oXlqZmA
+         8d3EdCOZK3e/BXHXiaiWT4RGmwUz7F+Q/ad76IqgZHutZoLWn/NbBLCi+CJnjS+YHCXV
+         nOhw==
+X-Forwarded-Encrypted: i=1; AL+hErGpo47D6h6DpFl450WMO1n7naKpRES7ko6s59KvCu1kY33QE6DKnKe++Cu+6fNLsocuNqyUyvp/OG9mI80=@vger.kernel.org
+X-Gm-Message-State: AB4q+uGm+Ca683rdveuk2vUN+mJSqTtB8u0BT/hh5OfRRpEC8+BgNDqm
+	9rj3oXN6ycoZJL5b5zYvZkP5K5SivNuFRbaWJBAkeu2mP47Fu4dbClH40h4a34LB6lR35wUj+E5
+	9vivOxeC8IWkTQCk+XuAriDDnkDeAMeQ=
+X-Gm-Gg: AZFdTZe3phQY/Fyl1YidXCjbvAzbInhsXZSkqbY+026YlyjTEHuZie9HqA6di/SoNR3
+	AJmeVeDG77/1qhSs15XVtnv3Si5KF7ZSnptXv+GylhmxvhoJrnToSt2MFSdsf0xLrA0EM3DbCar
+	7vC74gGYS8askStQMY4Xpk6IOoCntdhzlmJA2MJWjOdkw9C7ioaw/cqahpibVQZBP7LtXS2vQOE
+	Hof5QF/7loGmkzMQmsnCqwdfHAUtpxRH4axElH7zhM7G7Pd4z1jt8GAGiZpmgqm9JGEQqJml4L+
+	u24+t0e4AcN4FW6ySCpGDqUbB6I0LGv9VRN+4dtrTfelZpxpY23vRPDPKFviDVPcEWaYM30Kcz3
+	UDNDnbiYM4c5k7CEk4nWa7B8USlKNrEdcG1ldIfIYQAsY5VdSUas1gBHM8B4PmvoL2D11BgRQzq
+	MJhcdBWfWlksaIyGbuF2LxHLGcMzDkXaHONT/UceFJz9IL8Mmfsq55
+X-Received: by 2002:a05:6402:42c8:b0:6bc:3179:8ed4 with SMTP id
+ 4fb4d7f45d1cf-6c7f9ccbf6cmr101933a12.17.1797290578448; Mon, 14 Dec 2026
+ 15:22:58 -0800 (PST)
+Received: from 665971131155 named unknown by gmailapi.google.com with
+ HTTPREST; Mon, 14 Dec 2026 15:22:56 -0800
+Received: from 665971131155 named unknown by gmailapi.google.com with
+ HTTPREST; Mon, 14 Dec 2026 15:22:55 -0800
+From: Wessel Pannebakker <w.pannebakker@gmail.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -64,264 +107,282 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+Date: Mon, 14 Dec 2026 15:22:56 -0800
+X-Gm-Features: Aa3M54r1e4QI-KkrgXKIMpvt3ZJrm2KGVSHuosiNWOmuX21OupnBKnGHyIik3UI
+Message-ID: <CAMsnJWwwAyF-tprKnnwY8sCVVSBvSQEs=3JKevstZXCWAvRhiA@mail.gmail.com>
+Subject: seccomp: RECV -EFAULT rollback can undo a concurrent SEND and
+ re-deliver a replied notification
+To: Kees Cook <kees@kernel.org>
+Cc: Andy Lutomirski <luto@amacapital.net>, Will Drewry <wad@chromium.org>, 
+	Andrea Parri <parri.andrea@gmail.com>, linux-kernel@vger.kernel.org
+Content-Type: text/plain; charset="UTF-8"
 
-Several USB-C and DisplayPort-to-HDMI 2.1 protocol converters clear
-DOWNSTREAMPORT_PRESENT in their DPCD receiver capabilities, causing DC
-to classify them as native SST DisplayPort sinks (DISPLAY_DONGLE_NONE)
-while they populate DPCD branch/converter identification registers,
-forward the downstream HDMI display's EDID verbatim, and pass compressed
-DSC slices through to HDMI FRL.
+Hi Kees,
 
-When the DP link bandwidth (e.g. 25.92 Gbps HBR3) exceeds the HDMI
-sink's advertised DSC_Max_FRL_Rate (e.g. FRL3 at 24 Gbps raw), sizing
-DSC against the full DP link picks a target bpp (such as 14 bpp at
-4K165) that overflows the downstream HDMI FRL link and produces no
-picture. Conversely, if the DP link exceeds the HDMI sink's uncompressed
-Max_FRL_Rate (e.g. UHBR20 into a 40 Gbps HDMI sink), uncompressed modes
-must either engage FRL-fitting DSC or fall back to a lower bpc or chroma
-format.
+Summary
 
-Detect disguised DP-to-HDMI FRL converters when dongle_type is
-DISPLAY_DONGLE_NONE, DPCD reports branch/converter identity or DSC
-passthrough, and the sink EDID carries an HDMI 2.1 HF-VSDB. Leave modes
-that fit both DP and uncompressed Max_FRL_Rate uncompressed, bound DSC
-target bandwidth to the usable HDMI 2.1 FRL line budget after unreduced
-24-bit HBlank tri-bytes (and 12 bpp when DSC_All_bpp is clear), and
-reject uncompressed modes that exceed Max_FRL_Rate in
-link_validate_mode_timing() so stream validation steps down cleanly.
+When SECCOMP_IOCTL_NOTIF_RECV fails in copy_to_user(), seccomp_notify_recv()
+retakes notify_lock and resets the notification to SECCOMP_NOTIFY_INIT
+without checking that it is still SECCOMP_NOTIFY_SENT. Between the first
+mutex_unlock() and that relock, another supervisor thread can SEND a reply
+for the same id (state SENT -> REPLIED, SEND returns 0). The rollback then
+moves the REPLIED notification back to INIT, so the reply that SEND accepted
+is discarded and the notification is handed out again by the next RECV,
+which can reply a second time. That breaks the "Allow exactly one reply"
+rule in seccomp_notify_send().
 
-Signed-off-by: Andrei Rusu de Castro <arc@empyreal.works>
----
-v2:
-- Require DPCD branch/converter identity or DSC_PASSTHROUGH_SUPPORT.
-- Keep uncompressed output when timing fits DP and Max_FRL_Rate.
-- Fix FRL line-budget math (no double h_total division; 12 bpp cap when
-  !frl_dsc_all_bpp) and reject uncompressed modes exceeding Max_FRL_Rate
-  in link_validate_mode_timing().
+The same applies to SECCOMP_IOCTL_NOTIF_ADDFD with SECCOMP_ADDFD_FLAG_SEND
+(SENT -> REPLIED at the same point), where the fd may then be installed in
+the target while the syscall is answered again later.
 
- .../display/amdgpu_dm/amdgpu_dm_connector.c   | 103 ++++++++++++++++--
- .../drm/amd/display/dc/core/dc_link_exports.c |  26 +++++
- drivers/gpu/drm/amd/display/dc/dc.h           |   3 +
- .../drm/amd/display/dc/link/link_validation.c |  14 +++
- 4 files changed, 139 insertions(+), 7 deletions(-)
+Only the listener holder can trigger this (its own RECV buffer has to
+fault), so I do not think it is a security issue; it is a correctness bug
+for multi-threaded supervisors, where SEND returning 0 should mean the reply
+was delivered.
 
-diff --git a/drivers/gpu/drm/amd/display/amdgpu_dm/amdgpu_dm_connector.c b/=
-drivers/gpu/drm/amd/display/amdgpu_dm/amdgpu_dm_connector.c
-index a0fc19ebbab4..240b1ed77d4d 100644
---- a/drivers/gpu/drm/amd/display/amdgpu_dm/amdgpu_dm_connector.c
-+++ b/drivers/gpu/drm/amd/display/amdgpu_dm/amdgpu_dm_connector.c
-@@ -1386,6 +1386,87 @@ static void apply_dsc_policy_for_edp(struct amdgpu_d=
-m_connector *aconnector,
- =09}
- }
-=20
-+static u32 amdgpu_dm_edid_frl_dsc_bw_kbps(const struct dc *dc,
-+=09=09=09=09=09  const struct dc_sink *sink,
-+=09=09=09=09=09  const struct dc_crtc_timing *timing)
-+{
-+=09u8 rate =3D sink->edid_caps.frl_dsc_max_frl_rate;
-+=09u64 frl_payload_kbps, hblank_kbps, target_kbps;
-+=09u32 raw_kbps, hblank_pixels;
-+
-+=09if (!sink->edid_caps.frl_dsc_support || !rate ||
-+=09    !timing->h_addressable || timing->h_total < timing->h_addressable)
-+=09=09return 0;
-+
-+=09raw_kbps =3D dc_link_bw_kbps_from_raw_frl_link_rate_data(dc, rate);
-+=09if (!raw_kbps)
-+=09=09return 0;
-+
-+=09/*
-+=09 * Usable HDMI 2.1 FRL payload after 16b/18b coding and Section 7.7.4.2
-+=09 * superblock, Reed-Solomon FEC, map, and clock-tolerance overhead
-+=09 * (~86.5% of raw FRL link rate). Autonomous DP-to-HDMI converters
-+=09 * forward HBlank at 1 uncompressed tri-byte (24 bits) per pixel clock;
-+=09 * scale the remaining active-line budget back to h_total/h_addressable
-+=09 * because dc_dsc divides target_bandwidth_kbps by full pixel clock.
-+=09 */
-+=09frl_payload_kbps =3D mul_u64_u32_div(raw_kbps, 865, 1000);
-+=09hblank_pixels =3D timing->h_total - timing->h_addressable;
-+=09hblank_kbps =3D mul_u64_u32_div((u64)(timing->pix_clk_100hz / 10) * 24,
-+=09=09=09=09      hblank_pixels, timing->h_total);
-+=09if (frl_payload_kbps <=3D hblank_kbps)
-+=09=09return 0;
-+
-+=09target_kbps =3D mul_u64_u32_div(frl_payload_kbps - hblank_kbps,
-+=09=09=09=09      timing->h_total, timing->h_addressable);
-+=09return min_t(u64, target_kbps, U32_MAX);
-+}
-+
-+static bool amdgpu_dm_bound_dp_frl_dsc(struct amdgpu_dm_connector *aconnec=
-tor,
-+=09=09=09=09       const struct dc_sink *sink,
-+=09=09=09=09       const struct dc_stream_state *stream,
-+=09=09=09=09       struct dc_dsc_config_options *dsc_options,
-+=09=09=09=09       u32 link_bw_kbps,
-+=09=09=09=09       u32 *target_bw_kbps)
-+{
-+=09const struct dc *dc =3D sink->ctx->dc;
-+=09enum dc_link_encoding_format dp_enc;
-+=09u32 timing_dp_kbps, timing_frl_kbps, uncomp_frl_kbps, frl_dsc_kbps;
-+=09bool force_dsc;
-+
-+=09*target_bw_kbps =3D link_bw_kbps;
-+=09if (!dc_dp_is_disguised_hdmi_frl_converter(aconnector->dc_link, sink))
-+=09=09return true;
-+
-+=09dp_enc =3D dc_link_get_highest_encoding_format(aconnector->dc_link);
-+=09timing_dp_kbps =3D dc_bandwidth_in_kbps_from_timing(&stream->timing,
-+=09=09=09=09=09=09=09  dp_enc);
-+=09timing_frl_kbps =3D dc_bandwidth_in_kbps_from_timing(&stream->timing,
-+=09=09=09=09=09=09=09   DC_LINK_ENCODING_HDMI_FRL);
-+=09uncomp_frl_kbps =3D dc_link_bw_kbps_from_raw_frl_link_rate_data(dc,
-+=09=09=09=09=09=09=09=09      sink->edid_caps.max_frl_rate);
-+=09force_dsc =3D aconnector->dsc_settings.dsc_force_enable =3D=3D DSC_CLK_=
-FORCE_ENABLE ||
-+=09=09    dsc_options->force_dsc_when_not_needed;
-+
-+=09if (!force_dsc && timing_dp_kbps <=3D link_bw_kbps &&
-+=09    (!uncomp_frl_kbps || timing_frl_kbps <=3D uncomp_frl_kbps))
-+=09=09return false;
-+
-+=09frl_dsc_kbps =3D amdgpu_dm_edid_frl_dsc_bw_kbps(dc, sink, &stream->timi=
-ng);
-+=09if (!frl_dsc_kbps)
-+=09=09return false;
-+
-+=09*target_bw_kbps =3D min(link_bw_kbps, frl_dsc_kbps);
-+=09if (!sink->edid_caps.frl_dsc_all_bpp &&
-+=09    (stream->timing.pixel_encoding =3D=3D PIXEL_ENCODING_RGB ||
-+=09     stream->timing.pixel_encoding =3D=3D PIXEL_ENCODING_YCBCR444) &&
-+=09    (!dsc_options->max_target_bpp_limit_override_x16 ||
-+=09     dsc_options->max_target_bpp_limit_override_x16 > 12 * 16))
-+=09=09dsc_options->max_target_bpp_limit_override_x16 =3D 12 * 16;
-+
-+=09return true;
-+}
-+
- static void apply_dsc_policy_for_stream(struct amdgpu_dm_connector *aconne=
-ctor,
- =09=09=09=09=09struct dc_sink *sink,
- =09=09=09=09=09struct dc_stream_state *stream,
-@@ -1446,13 +1527,21 @@ static void apply_dsc_policy_for_stream(struct amdg=
-pu_dm_connector *aconnector,
-=20
- =09} else if (sink->sink_signal =3D=3D SIGNAL_TYPE_DISPLAY_PORT) {
- =09=09if (sink->link->dpcd_caps.dongle_type =3D=3D DISPLAY_DONGLE_NONE) {
--=09=09=09if (dc_dsc_compute_config(aconnector->dc_link->ctx->dc->res_pool-=
->dscs[0],
--=09=09=09=09=09=09dsc_caps,
--=09=09=09=09=09=09&dsc_options,
--=09=09=09=09=09=09link_bandwidth_kbps,
--=09=09=09=09=09=09&stream->timing,
--=09=09=09=09=09=09dc_link_get_highest_encoding_format(aconnector->dc_link)=
-,
--=09=09=09=09=09=09&stream->timing.dsc_cfg)) {
-+=09=09=09enum dc_link_encoding_format dp_enc =3D
-+=09=09=09=09dc_link_get_highest_encoding_format(aconnector->dc_link);
-+=09=09=09u32 target_bw_kbps;
-+
-+=09=09=09if (amdgpu_dm_bound_dp_frl_dsc(aconnector, sink, stream,
-+=09=09=09=09=09=09       &dsc_options,
-+=09=09=09=09=09=09       link_bandwidth_kbps,
-+=09=09=09=09=09=09       &target_bw_kbps) &&
-+=09=09=09    dc_dsc_compute_config(aconnector->dc_link->ctx->dc->res_pool-=
->dscs[0],
-+=09=09=09=09=09=09  dsc_caps,
-+=09=09=09=09=09=09  &dsc_options,
-+=09=09=09=09=09=09  target_bw_kbps,
-+=09=09=09=09=09=09  &stream->timing,
-+=09=09=09=09=09=09  dp_enc,
-+=09=09=09=09=09=09  &stream->timing.dsc_cfg)) {
- =09=09=09=09stream->timing.flags.DSC =3D 1;
- =09=09=09=09drm_dbg_driver(drm_connector->dev, "%s: SST_DSC [%s] DSC is se=
-lected from SST RX\n",
- =09=09=09=09=09=09=09__func__, drm_connector->name);
-diff --git a/drivers/gpu/drm/amd/display/dc/core/dc_link_exports.c b/driver=
-s/gpu/drm/amd/display/dc/core/dc_link_exports.c
-index 5926e8a4f95a..20d96d2d9d63 100644
---- a/drivers/gpu/drm/amd/display/dc/core/dc_link_exports.c
-+++ b/drivers/gpu/drm/amd/display/dc/core/dc_link_exports.c
-@@ -331,6 +331,32 @@ uint32_t dc_link_bw_kbps_from_raw_frl_link_rate_data(c=
-onst struct dc *dc, uint8_
- =09return dc->link_srv->bw_kbps_from_raw_frl_link_rate_data(bw);
- }
-=20
-+bool dc_dp_is_disguised_hdmi_frl_converter(const struct dc_link *link,
-+=09=09=09=09=09   const struct dc_sink *sink)
-+{
-+=09unsigned int i;
-+
-+=09if (!link || !sink ||
-+=09    link->dpcd_caps.dongle_type !=3D DISPLAY_DONGLE_NONE ||
-+=09    !sink->edid_caps.edid_hdmi || !sink->edid_caps.max_frl_rate)
-+=09=09return false;
-+
-+=09if (link->dpcd_caps.is_branch_dev ||
-+=09    link->dpcd_caps.branch_dev_id ||
-+=09    link->dpcd_caps.branch_hw_revision ||
-+=09    link->dpcd_caps.branch_fw_revision[0] ||
-+=09    link->dpcd_caps.branch_fw_revision[1] ||
-+=09    link->dpcd_caps.dsc_caps.dsc_basic_caps.fields.dsc_support.DSC_PASS=
-THROUGH_SUPPORT)
-+=09=09return true;
-+
-+=09for (i =3D 0; i < sizeof(link->dpcd_caps.branch_dev_name); i++) {
-+=09=09if (link->dpcd_caps.branch_dev_name[i])
-+=09=09=09return true;
-+=09}
-+
-+=09return false;
-+}
-+
- bool dc_link_decide_edp_link_settings(struct dc_link *link,
- =09=09struct dc_link_settings *link_setting, uint32_t req_bw)
- {
-diff --git a/drivers/gpu/drm/amd/display/dc/dc.h b/drivers/gpu/drm/amd/disp=
-lay/dc/dc.h
-index d30cb747d9a3..a95735aec8c2 100644
---- a/drivers/gpu/drm/amd/display/dc/dc.h
-+++ b/drivers/gpu/drm/amd/display/dc/dc.h
-@@ -2810,6 +2810,9 @@ bool dc_link_update_dsc_config(struct pipe_ctx *pipe_=
-ctx);
- /* translate a raw link rate data to bandwidth in kbps */
- uint32_t dc_link_bw_kbps_from_raw_frl_link_rate_data(const struct dc *dc, =
-uint8_t bw);
-=20
-+bool dc_dp_is_disguised_hdmi_frl_converter(const struct dc_link *link,
-+=09=09=09=09=09   const struct dc_sink *sink);
-+
- /* determine the optimal bandwidth given link and required bw.
-  * @link - current detected link
-  * @req_bw - requested bandwidth in kbps
-diff --git a/drivers/gpu/drm/amd/display/dc/link/link_validation.c b/driver=
-s/gpu/drm/amd/display/dc/link/link_validation.c
-index d7bd352880b3..6b7b8137406c 100644
---- a/drivers/gpu/drm/amd/display/dc/link/link_validation.c
-+++ b/drivers/gpu/drm/amd/display/dc/link/link_validation.c
-@@ -639,6 +639,20 @@ enum dc_status link_validate_mode_timing(
- =09=09=09=09link,
- =09=09=09=09timing))
- =09=09=09return DC_NO_DP_LINK_BANDWIDTH;
-+=09=09if (stream->signal =3D=3D SIGNAL_TYPE_DISPLAY_PORT &&
-+=09=09    !timing->flags.DSC &&
-+=09=09    dc_dp_is_disguised_hdmi_frl_converter(link, stream->sink)) {
-+=09=09=09u8 max_frl =3D stream->sink->edid_caps.max_frl_rate;
-+=09=09=09u32 sink_frl_bw =3D
-+=09=09=09=09dc_link_bw_kbps_from_raw_frl_link_rate_data(link->dc,
-+=09=09=09=09=09=09=09=09=09    max_frl);
-+=09=09=09u32 timing_frl_bw =3D
-+=09=09=09=09dc_bandwidth_in_kbps_from_timing(timing,
-+=09=09=09=09=09=09=09=09 DC_LINK_ENCODING_HDMI_FRL);
-+
-+=09=09=09if (sink_frl_bw && timing_frl_bw > sink_frl_bw)
-+=09=09=09=09return DC_EXCEED_DONGLE_CAP;
-+=09=09}
- =09=09break;
-=20
- =09case SIGNAL_TYPE_HDMI_FRL:
---=20
-2.56.0
+Affected
 
+kernel/seccomp.c, seccomp_notify_recv(), the "Userspace screwed up" block
+(lines 1605-1625 at 741be8d29b7e, v7.4-rc7+). The rollback was added with
+the RECV -EFAULT handling and is present in all stable trees I looked at;
+seccomp_notify_recv() and seccomp_notify_send() in 6.12.118 are identical
+to mainline, and that is the kernel the reproducer ran on.
+
+Sequence:
+
+  thread A (RECV, buf faults)        thread B (SEND id N)
+  lock; state = SENT; unlock
+                                     lock; state == SENT -> REPLIED;
+                                     complete(&ready); unlock; return 0
+  copy_to_user() fails
+  lock; find_notification(N) != NULL
+  state = INIT; requests++; unlock
+  return -EFAULT
+  (target sees INIT after waking, waits again; next RECV returns id N)
+
+Steps to reproduce
+
+The reproducer below (unprivileged, needs only no_new_privs) runs three
+threads in one process: the target issues a getppid() that the filter
+sends to the listener; supervisor thread A calls RECV with a zeroed
+PROT_READ page as buffer (passes check_zeroed_user(), fails copy_to_user());
+supervisor thread B spins on SEND(id, val=1111). The target runs as
+SCHED_IDLE next to a busy loop on its CPU so the rollback lands before it
+re-checks the state. After A returns -EFAULT and B returned 0, the program
+polls the listener; if the same id comes back it replies val=2222 and
+prints what the target's getppid() returned.
+
+  gcc -O2 -pthread -o r recv_efault_race.c
+  ./r faulting 2000
+  ./r control 6        # same, but A gets a writable buffer
+
+Expected vs actual
+
+Expected: once SEND(id N, val=1111) returns 0, the target's syscall returns
+1111 and id N is never received again.
+
+Actual (6.12.118, x86_64, 16 CPUs):
+
+  try 0: RECV(A)=Bad address, SEND(B, val=1111)=0 (success),
+notification id 15552787242851068017 re-delivered, second
+SEND(val=2222) accepted, target getppid() returned 2222
+  try 1: RECV(A)=Bad address, SEND(B, val=1111)=0 (success),
+notification id 15552787242851068018 re-delivered, second
+SEND(val=2222) accepted, target getppid() returned 2222
+  try 2: RECV(A)=Bad address, SEND(B, val=1111)=0 (success),
+notification id 15552787242851068019 re-delivered, second
+SEND(val=2222) accepted, target getppid() returned 2222
+  faulting buffer: 3 re-deliveries after a successful SEND
+
+Control (writable RECV buffer), 6/6:
+
+  control try 0: RECV(A)=ok, SEND(B, val=1111)=0, re-delivered=0,
+target getppid() returned 1111
+
+Suggested fix
+
+Only roll back a notification that is still in the state RECV put it in:
+
+--- a/kernel/seccomp.c
++++ b/kernel/seccomp.c
+@@ static long seccomp_notify_recv(struct seccomp_filter *filter,
+ 		mutex_lock(&filter->notify_lock);
+ 		knotif = find_notification(filter, unotif.id);
+-		if (knotif) {
++		if (knotif && knotif->state == SECCOMP_NOTIFY_SENT) {
+ 			/* Reset the process to make sure it's not stuck */
+ 			if (should_sleep_killable(filter, knotif))
+ 				complete(&knotif->ready);
+
+RECV would still return -EFAULT, and the reply B already made stands. The
+broader alternative is what Andrea's dropped patch 4 in "[PATCH 0/4]
+seccomp: fix user-notification state transitions"
+(20261104103736.71956-1-parri.andrea@gmail.com) did: mark the notification
+SENT only after the copy succeeds, so no SEND can race the rollback at all.
+I have not tested either change.
+
+Notes
+
+- Andrea, Cc'd since your series touched the same rollback; this is a
+  separate consequence from the EINTR one you described.
+- The reproducer is racy by design but hit on the first attempt in each run
+  here.
+
+Disclosure: found with AI-assisted formal modelling of this code; the
+reproduction above was run on 6.12.118, whose seccomp_notify_recv() and
+seccomp_notify_send() are identical to mainline at 741be8d29b7e. Happy to
+answer questions.
+
+Wessel Pannebakker
+
+---- recv_efault_race.c ----
+// recv_efault_race.c: seccomp user-notif RECV -EFAULT rollback undoes a
+// concurrent SEND. Build: gcc -O2 -pthread -o r recv_efault_race.c
+#define _GNU_SOURCE
+#include <errno.h>
+#include <linux/filter.h>
+#include <linux/seccomp.h>
+#include <poll.h>
+#include <pthread.h>
+#include <sched.h>
+#include <stddef.h>
+#include <stdio.h>
+#include <stdlib.h>
+#include <string.h>
+#include <sys/ioctl.h>
+#include <sys/mman.h>
+#include <sys/prctl.h>
+#include <sys/syscall.h>
+#include <unistd.h>
+
+static volatile int listener = -1;
+static volatile int stage, go_b, b_done, b_ret;
+static volatile __u64 next_id;
+static volatile long target_ret;
+static void *ro_page;
+
+static void pin(int cpu) {
+	cpu_set_t s; CPU_ZERO(&s); CPU_SET(cpu, &s);
+	sched_setaffinity(0, sizeof(s), &s);
+}
+
+static void *target(void *a) {
+	struct sock_filter f[] = {
+		BPF_STMT(BPF_LD | BPF_W | BPF_ABS, offsetof(struct seccomp_data, nr)),
+		BPF_JUMP(BPF_JMP | BPF_JEQ | BPF_K, __NR_getppid, 0, 1),
+		BPF_STMT(BPF_RET | BPF_K, SECCOMP_RET_USER_NOTIF),
+		BPF_STMT(BPF_RET | BPF_K, SECCOMP_RET_ALLOW),
+	};
+	struct sock_fprog p = { .len = 4, .filter = f };
+	prctl(PR_SET_NO_NEW_PRIVS, 1, 0, 0, 0);
+	listener = syscall(__NR_seccomp, SECCOMP_SET_MODE_FILTER,
+			   SECCOMP_FILTER_FLAG_NEW_LISTENER, &p);
+	if (listener < 0) { perror("seccomp"); exit(1); }
+	pin(1);
+	for (;;) {
+		while (stage != 1) ;
+		if (a) { struct sched_param sp = {0}; sched_setscheduler(0,
+SCHED_IDLE, &sp); }
+		target_ret = syscall(__NR_getppid);
+		stage = 2;
+	}
+	return NULL;
+}
+
+static void *hog(void *a) { pin(1); for (;;) ; return NULL; }
+
+static void *sender(void *a) {
+	pin(2);
+	for (;;) {
+		while (!go_b) ;
+		struct seccomp_notif_resp r = { .id = next_id, .val = 1111 };
+		int ret;
+		do ret = ioctl(listener, SECCOMP_IOCTL_NOTIF_SEND, &r);
+		while (ret < 0 && (errno == EINPROGRESS || errno == ENOENT) && go_b);
+		b_ret = ret < 0 ? -errno : 0;
+		go_b = 0; b_done = 1;
+	}
+	return NULL;
+}
+
+static int recv_timeout(struct seccomp_notif *n, int ms) {
+	struct pollfd pf = { .fd = listener, .events = POLLIN };
+	if (poll(&pf, 1, ms) <= 0) return -1;
+	memset(n, 0, sizeof(*n));
+	return ioctl(listener, SECCOMP_IOCTL_NOTIF_RECV, n);
+}
+
+int main(int argc, char **argv) {
+	setvbuf(stdout, NULL, _IONBF, 0);
+	int control = argc > 1 && !strcmp(argv[1], "control");
+	int tries = argc > 2 ? atoi(argv[2]) : 20000, hits = 0;
+	pthread_t t, h, s;
+	ro_page = mmap(NULL, 4096, PROT_READ, MAP_PRIVATE | MAP_ANONYMOUS, -1, 0);
+	pthread_create(&t, NULL, target, (void *)1);
+	while (listener < 0) ;
+	pin(0);
+	/* learn the current id with one normal round trip */
+	struct seccomp_notif n; struct seccomp_notif_resp r = {0};
+	stage = 1;
+	if (recv_timeout(&n, 2000)) { perror("recv0"); return 1; }
+	r.id = n.id; r.val = 7; ioctl(listener, SECCOMP_IOCTL_NOTIF_SEND, &r);
+	while (stage != 2) ;
+	next_id = n.id + 1;
+	if (getenv("DBG")) fprintf(stderr, "learned id %llu\n", (unsigned
+long long)n.id);
+	pthread_create(&h, NULL, hog, NULL);
+	pthread_create(&s, NULL, sender, NULL);
+	for (int i = 0; i < tries; i++) {
+		b_done = 0; b_ret = 1; go_b = 1;
+		stage = 1;
+		usleep(200);
+		void *buf = control ? (void *)&n : ro_page;
+		if (control) memset(&n, 0, sizeof(n));
+		int a = ioctl(listener, SECCOMP_IOCTL_NOTIF_RECV, buf);
+		int aerr = a < 0 ? errno : 0;
+		if (getenv("DBG") && i < 3) fprintf(stderr, "A recv=%d errno=%d\n", a, aerr);
+		while (!b_done) { if (aerr) { /* sender may spin forever if A rolled
+back first */ }
+			struct timespec ts = {0, 100000}; nanosleep(&ts, NULL);
+			if (!b_done && aerr) { go_b = 0; }
+		}
+		if (getenv("DBG") && i < 3) fprintf(stderr, "  b_done ret=%d
+stage=%d\n", b_ret, stage);
+		/* drain: did the notification come back after B's successful SEND? */
+		int redelivered = 0;
+		if (stage != 2) {
+			if (recv_timeout(&n, 50) == 0) {
+				if (n.id == next_id && b_ret == 0) redelivered = 1;
+				struct seccomp_notif_resp r2 = { .id = n.id, .val = 2222 };
+				ioctl(listener, SECCOMP_IOCTL_NOTIF_SEND, &r2);
+			}
+		}
+		while (stage != 2) {
+			/* still waiting: B never replied; reply now */
+			if (recv_timeout(&n, 50) == 0) {
+				struct seccomp_notif_resp r3 = { .id = n.id, .val = 3333 };
+				ioctl(listener, SECCOMP_IOCTL_NOTIF_SEND, &r3);
+			}
+		}
+		if (getenv("DBG") && i < 3) fprintf(stderr, "  drained redeliv=%d
+ret=%ld\n", redelivered, target_ret);
+		if (control) { printf("control try %d: RECV(A)=%s, SEND(B,
+val=1111)=%d, re-delivered=%d, target getppid() returned %ld\n", i,
+aerr ? strerror(aerr) : "ok", b_ret, redelivered, target_ret); }
+		if (redelivered) {
+			hits++;
+			printf("try %d: RECV(A)=%s, SEND(B, val=1111)=%s, notification id
+%llu re-delivered, "
+			       "second SEND(val=2222) accepted, target getppid() returned %ld\n",
+			       i, aerr ? strerror(aerr) : "ok", b_ret == 0 ? "0 (success)" : "fail",
+			       (unsigned long long)next_id, target_ret);
+			if (hits >= 3) break;
+		}
+		next_id++;
+		if (getenv("DBG") && i % 100 == 0) fprintf(stderr, "i=%d aerr=%d
+b_ret=%d\n", i, aerr, b_ret);
+	}
+	printf("%s: %d re-deliveries after a successful SEND\n", control ?
+"control (writable buffer)" : "faulting buffer", hits);
+	return 0;
+}
