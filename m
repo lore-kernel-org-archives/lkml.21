@@ -1,101 +1,101 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.216.97
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797272603;
-	b=Hf8CmW7fW0RghXIqhnDcgGl2Ytq5ycGuIMGT9OV76bhTaAS8w/3T/hW9EJWTBygK0quE
-	 dDxLvUF1uO8wtyzIpTmKi35gZK3R6F4/VEPQZDdsP1i5QCDrNYKHIHqKEjD+ibq3m2Vbx
-	 ybyH5CANpGbFmoEA2sM6LdrKMtOMVkwBke78uUxfe59X2OJFmGB9EviysJLojCIZqAo45
-	 bkYL40r3d88aXut2kmXONDBfJ7adBIEyqLZhe9as64eFBiQSGe3i9yezyOqT4vixrq9lk
-	 4A9X2EFR/xkjq10eMqNme9C+nqrekfxt1hs1I4Aot7M8UqBUISgt5gBb0CYv28yihXg==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797272603;
-	h=DMARC-Filter:Received:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:X-Relaying-Domain:
-	 X-CFilter-Loop:Received:DKIM-Signature:X-Forwarded-Encrypted:
-	 X-Received:X-Received:Received:Message-ID:Date:MIME-Version:
-	 User-Agent:Subject:To:Cc:References:Content-Language:From:Autocrypt:
-	 In-Reply-To:Content-Type:Content-Transfer-Encoding:
-	 X-DetectorID-Processed;
-	bh=Jz3r/ozFP/BdoLab6GDnH1aUuPk5p9GxYhuS0elzyFw=;
-	b=EGigyOjBgVdG1sVNDP1iF84hUePfAAaWqRziFeKSoksnDFIn30U6COpMKf2h0KYnisDa
-	 tAtFrjbaF3i+v+NYfpn5LYWAiKM05Vc8veYjkVc35G93J4OLcXd0MQ8yQ7DpUy1gBAZhz
-	 kDzPPx2onpWSk9bIy9NGyvljmWBWkj+J0KlBocydvKOONmFQONtKtJ1CMfkX3UGZ2aiUi
-	 6QqyCuA03qKivwYKizy7LDTZNUbTPZTLq32NLgFq80uCPKPK337lJHTzhi1TJBvCJb643
-	 4R17aVzt1BrRGL+SfC2ecl6VAnj8IYs+BTIkNBPakkzKyCzU1x8M5B/9nBxeIAbvm/A==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=broadcom.com;
-	spf=fail smtp.mailfrom=broadcom.com;
-	dkim=pass header.d=broadcom.com header.i=@broadcom.com header.a=rsa-sha256 header.s=google header.b=BTVOMJdU;
-	arc=none smtp.remote-ip=209.85.216.97
-Received: from mail-pj1-f97.google.com (mail-pj1-f97.google.com [209.85.216.97])
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.128.54
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1797272618;
+	b=A3EHV2DlYn5DaO5qMkl3wm3TjQwSTLqe55Nd/83OF/RL9fV2XqvI7RKl33MFxEP4doyp
+	 mbWJ/E/S9g5ZYnLaPcerOVop0glqAz7Eigx6PN+RBZ4mUXWdpWrYyJAjAhBrB47pqfAX9
+	 RECi9bxntJqWiZ/SHpAfGhb0EzeSiO3klPG4gc9Pfxy7Ahu8TdVyKxuNSg5JudSLkp65v
+	 QJDRJionEcRFYie40oQ+d/5h8SEGVwi+Opm0mPvd8OoHSsG3q/plU8DrwOdXSwJXtarPp
+	 XFykRnKcCpc80hXW5M4xEaFS/CkoNkok89jUZixixcseKw+/96npjrDwSYXWrympnKA==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797272618;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
+	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
+	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
+	bh=4d/whmypn9sePM/WcbR5lXRuveSkmKJzad2pDCa8ZqE=;
+	b=3FU2JC44xJVAj93S8jgTI5sHZYV0vY3Kte4Dkh5X0rbQFO/BIy8GoCUwBc6hakUgxr0b
+	 rEtPeOFC3DSPcZyhBMGghMIEbGyZXizWaDwgFUy91X0OwovO5k+PlAFPbIVOh6zPLrD3f
+	 a0kAXTqZhgVR7jK7ry9BGe5jEv4RFqJRX6+EaxXQU5KdXJ3Z7jHOcUS1Jos0T6sYPDcwB
+	 7wslxk+wErfnBOZPu6Q1pgxzPJTivS3xxMEtChM6kqj6u6bjzt5KMpjlZqCVYFZmmwLIY
+	 +6k9Y5QvR1vp93uGVdRFxQrkYaoQVs2tynn5WgDST1lI6umjtFQ24hpmnVoj8k3si4w==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=google.com;
+	spf=pass smtp.mailfrom=google.com;
+	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=KBQ6mZtZ;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.128.54
+Received: from mail-wm1-f54.google.com (mail-wm1-f54.google.com [209.85.128.54])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B4A84606A322
-	for <linux-kernel@vger.kernel.org>; Mon, 14 Dec 2026 18:23:22 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B4A84606A322
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=broadcom.com
-Authentication-Results: smtp.subspace.kernel.org; spf=fail smtp.mailfrom=broadcom.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BBC6E606A31D
+	for <linux-kernel@vger.kernel.org>; Mon, 14 Dec 2026 18:23:37 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org BBC6E606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=google.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=broadcom.com header.i=@broadcom.com header.a=rsa-sha256 header.s=google header.b=BTVOMJdU
-Received: by mail-pj1-f97.google.com with SMTP id 98e67ed59e1d1-3b4a93d0814so1541798a91.1
-        for <linux-kernel@vger.kernel.org>; Mon, 14 Dec 2026 10:23:22 -0800 (PST)
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797272602; x=1797877402;
-        h=content-transfer-encoding:content-type:in-reply-to:autocrypt:from
-         :content-language:references:cc:to:subject:user-agent:mime-version
-         :date:message-id:dkim-signature:x-gm-gg:x-gm-message-state:from:to
-         :cc:subject:date:message-id:reply-to:content-type;
-        bh=Jz3r/ozFP/BdoLab6GDnH1aUuPk5p9GxYhuS0elzyFw=;
-        b=iuYaUZ7s2jwB+5owddSKv/JoEBa6o0dqg0cDKy7RNtij0i14ZVycZ2rUsJ2FtK1j3E
-         euivW1h6SpR8zCZ8GWtkFgPvphmjCtKJAQtcyaCltVjNT/2FSlZWnI5Q7+kzchK4nhBb
-         47227Qk1BikjhufgPlPoCTYYLL6Ls/aLRcvbhIlKlPNWbqjqRShu30ici7/btV9NCsnc
-         SVbLfnl4wS/0KHwqSG85iAB5UsljCOP5Y/xUya6lo7Lt+3MmtfiK69z+4pYYZQUtPX4Z
-         88NPB76D73E0VVD77Qg6Lg3ZkrR53pccU0F2sIhzq+6R+paV9UM68vBNcRlTanIRI6bC
-         OdBw==
-X-Forwarded-Encrypted: i=1; AL+hErFKzX04qoe41mJNWph5Loi7n3s4ijlYOVAnn1CFVXExPUjaw4OkLfSJyF+QOVbeJgMZSv53FADj2tvPb0A=@vger.kernel.org
-X-Gm-Message-State: AB4q+uHtZ8F35HmsbXJlRQKQdB0bfa13Tfpcx+i88WAo0kslkqxq+Hfk
-	ahsNooA6DRKrHbDxeghjPjCgL/ME2TkWrfc48/VCMJSulFQkB9Fd3FJgcdnKPkgzQOS8I5QqBtb
-	fChNaWbGEykxLIWZkpKUb+Fpg0tjQnd57iX0pXnk//TaLYJsBDUTcv0qC5i5MLRnZPB2XsH5Ks2
-	Q69/0oFsxFI1AxAdqZrN6PDZYIzA5ALogofO5Ov8sRfko8Ib3XVsCLFNBgvrRF0iVnJfIb4wqxq
-	z1YKjyXFtKZBzkFD/W/f36y
-X-Gm-Gg: AZFdTZe85/XKq9o5Qw0mJm1ABJtQDywrvnEabaxnZgC62fJI+faZG8mupcOABZZEMby
-	xHZQzl8qJjWnrKXt0leMS9AcXTP66Vh5axJdui/V4KIrP3tvc3PaiMTgrLT56TGf2+YL7XRLo61
-	bwvP8CIoAWjdc5JKuBpXaMNl5mIHvYzAsNuY4cl055oZ15OQ+S+zJEvQsjUlmNkumrmUj1K3NNH
-	LhC38eOtAr/1NCdk3K/XDpcR3MzPcDBZ6CbP1UckZvMTTnAQ6V/U6qzGKgN9mPJp+tI+g5kywR/
-	0+VSbtExnPk5OBbOOYsDlihp72Sz2H3PMvb0HFnIcMPMqi33PoQKOgfMEHJDVOnArWhW/7kHhpf
-	UAFIXLTnt0UVNvWL0IklqIJGSs3EwbeJej/oHwDPGEgNQK26oEa1qFXJfeWKE/4Vv
-X-Received: by 2002:a17:90b:2f84:b0:3b0:ae41:2711 with SMTP id 98e67ed59e1d1-3b8e063afc3mr5994440a91.24.1797272602138;
-        Mon, 14 Dec 2026 10:23:22 -0800 (PST)
-Received: from smtp-us-east1-p01-i01-si01.dlp.protect.broadcom.com ([144.49.247.127])
-        by smtp-relay.gmail.com with ESMTPS id 98e67ed59e1d1-3b92b5a041csm248448a91.2.2026.12.14.10.23.21
-        for <linux-kernel@vger.kernel.org>
-        (version=TLS1_2 cipher=ECDHE-ECDSA-AES128-GCM-SHA256 bits=128/128);
-        Mon, 14 Dec 2026 10:23:22 -0800 (PST)
-X-Relaying-Domain: broadcom.com
-X-CFilter-Loop: Reflected
-Received: by mail-dl1-f71.google.com with SMTP id a92af1059eb24-1b56c696405so1394848c88.1
-        for <linux-kernel@vger.kernel.org>; Mon, 14 Dec 2026 10:23:21 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=KBQ6mZtZ
+Received: by mail-wm1-f54.google.com with SMTP id 5b1f17b1804b1-4bd82ab7a80so1455e9.1
+        for <linux-kernel@vger.kernel.org>; Mon, 14 Dec 2026 10:23:37 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1797272616; cv=none;
+        d=google.com; s=arc-20260327;
+        b=W9huGVfQDoPr3CIDJc0ghu89ay7Ae18d2GBWVpAPzJ2UZhOCtQsZXsigl9ypWtX2vJ
+         a4uUYiSLTiSIFU6BK4vfS6PjWR9+ptGst7RChMAA2++JUGLN5/LRjtQmGJCjOzllIUOW
+         Pqe3LGTyl32hx5I5mEr7eKDN9Srp2OVumGTSuAkO4efpajaR/NwHvw0qEAZtASrQl2b0
+         2O5pqW3fkSxBLzpmW0VramR/dFnMNfd2hZ/dNS9crNIWm+laZ1ZJM73jYOSUJSu8Wek6
+         Iq6d5WkCM3y9Q9KCASMXBF0AQlvvit98uifHHhkYtPey8pu1qBMwfH4PnK/07AlPLdqI
+         j2kg==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=content-transfer-encoding:cc:to:subject:message-id:date:from
+         :in-reply-to:references:mime-version:dkim-signature;
+        bh=4d/whmypn9sePM/WcbR5lXRuveSkmKJzad2pDCa8ZqE=;
+        fh=i9HgN/JOt41q4xIO+mKibK4mSthIMAnAbj5+6fRRi+s=;
+        b=osF1wwL8NX/F4jUIpT6yD82Ltn8bHkwuBife5sMnsYy4vWQn9GNvAj0QOfzGRZ6XQK
+         Cq7ife3TuDvF5xfkPzLCBKuzFHsuSghER0rsOlyZXA95UfmFJIsipCt4Qye4s+pP/WNx
+         7Y6mmw40IW6uRGyTYFGcs633FnmFcJcap0vixvP1cYwygBdf+Xa5oef1J3E1yOxIqOoR
+         HL98hDPHLWdkoEbMlYFK+vNAGSNuqeId5Gno9mPkkNPGaXVibmHmha+u3xR+ZJrDRpdn
+         ER9W5FP0RMdUrLqeQqdGTd24k/i7mpumL02FdYeYoohjeKKc+a749uEZPnKaJFyArak/
+         SfPw==;
+        darn=vger.kernel.org
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=broadcom.com; s=google; t=1797272600; x=1797877400; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:in-reply-to:autocrypt:from
-         :content-language:references:cc:to:subject:user-agent:mime-version
-         :date:message-id:from:to:cc:subject:date:message-id:reply-to
+        d=google.com; s=20260707; t=1797272616; x=1797877416; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=4d/whmypn9sePM/WcbR5lXRuveSkmKJzad2pDCa8ZqE=;
+        b=KBQ6mZtZWUu+3Uzx+EPJY9FozW84MWSZ5LY8sXuc06NYbXcuGn56oVDVa6v6NhiMAl
+         OHbggBl4+srYuNzNn8i8oiDSw6zGOStMYiiY4zb5tSlAYKRHf4ShVKofvuEnCbUrMf/U
+         L2yTswjUO430KlFJrJTWEe36WzMCsWky1Fqie4TWkC4WGEseAsH9wuqMOI+3ZoelboIU
+         w4I1FHETdOT+EQ/n8LRCaiLk5Am78iEElBJ5x/uwb53lGRKSahu6lNEEFqKwx19/6n52
+         oClLsN91v+UKBjl9jYI6szeB8zQ63DhHpcIoXC62bXPisSkfOJzK0PikZByzrgvXbRb0
+         kyEQ==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797272616; x=1797877416;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=Jz3r/ozFP/BdoLab6GDnH1aUuPk5p9GxYhuS0elzyFw=;
-        b=BTVOMJdUFJW27wOJvqa3iHYkPi+NukSDur6xbgJYmRTfEpDu001M4ypnU7Nb/S80R/
-         kCYX1Zkj8pyZr3SoWqh1gh495lQ/zcq86GbSCmGDZgbZqm2sDwpeRqFrTB4tm/u/pSdC
-         Bf4tH0HlpDdsnQcqa3i406Z4jy1PrBMiQcdfI=
-X-Forwarded-Encrypted: i=1; AL+hErEeBJbOtbs7vEklldiABK5eVrJQ3D5krtY3aUXHiIVayTbSb91u0Xji+3PnZc9xwmLsnuPkWmOw887aMvc=@vger.kernel.org
-X-Received: by 2002:a05:701b:2214:b0:1b3:a22c:7f37 with SMTP id a92af1059eb24-1b621c0cf14mr6299070c88.39.1797272599988;
-        Mon, 14 Dec 2026 10:23:19 -0800 (PST)
-X-Received: by 2002:a05:701b:2214:b0:1b3:a22c:7f37 with SMTP id a92af1059eb24-1b621c0cf14mr6299037c88.39.1797272599025;
-        Mon, 14 Dec 2026 10:23:19 -0800 (PST)
-Received: from [10.67.48.245] ([192.19.223.252])
-        by smtp.gmail.com with ESMTPSA id a92af1059eb24-1b77c3f5e17sm2566348c88.1.2026.12.14.10.23.17
-        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
-        Mon, 14 Dec 2026 10:23:18 -0800 (PST)
-Message-ID: <42d2aa00-5e21-4079-891c-0e3b1d863a8e@broadcom.com>
-Date: Mon, 14 Dec 2026 10:23:16 -0800
+        bh=4d/whmypn9sePM/WcbR5lXRuveSkmKJzad2pDCa8ZqE=;
+        b=sOLTwofRkJRBo9cAvVYp/oX8pcbgYOqJk2pk28ZQ/bilolZmW03UyIYYTlgy1y0uP7
+         kcIvgPGe45sjgYN+3ooAxSz6fV3JhGepduHJ6eROiaV97VjYgbiO03ja29ejylnhnl5t
+         BEHklJvkN4aOrTv4/zuN24+0X7lg9xY7jyT0EA9I3XFOWdLDbJxPWH1E2O3uId1UtUYu
+         Itv/M5eVyEDsIlcEGcBshSRkUUEL8dlDNtUJfk+IP2jCAleZeZGW8fN7SXHbC23VqfTW
+         X2/Ntta7g/p7dcH92RAdeINT1+kTKd7PIawuTPSKBkT8snrKs8YM7+z2MqOCVcAGF956
+         399Q==
+X-Forwarded-Encrypted: i=1; AL+hErFpuyUJDmR6oKklpXJigWkRfFzG1FWP7eTBRO1csFCVMPGAUSZ/lkAMksZe4F/+ydXhe+xQXRmdPem6tzg=@vger.kernel.org
+X-Gm-Message-State: APuU4Z91pMTsBi8GOuDCk07riSxNaBLrSdVUIelF35B9DvCMRqvdy4sN
+	nJkFJ0mrbnCDxllhlvNKae/YJwWXnAhv+TCYDFJwud3tyFZhzqdMUH7g/4GO6O0Soplh5BTk0pi
+	nbHKTJzL5/SFOwbkqsV0rs27bK0MEvEtTWm1729oq
+X-Gm-Gg: AZFdTZdbQw0yvatvGwvAZKro9AMgfRsRX+O7XbKYOMmpShtYLED7aWZm1rtEovnWN8V
+	QoX1zxZmeXsxRuy5h6KZ3CVyE/0O/prbChZvw6QGSX9H+pT+aK7JbEePd5D18fVeTVKj3v86cAE
+	qa5/7ow/0iQ08mouqKJdA/UTKw20Dnd2yQwuudzSXh4VRguXHunwIu/LXwZU9Wuov6uPincefEy
+	L8lVAFY9Pzd44UQI0KUixdwIHdIBYGNcKaLdi3bWrlwdp+Kc3FnTGmSFXF4JmOrjCuwML72f51I
+	E1weS9JFKEQ0ZGztV8v7V3F+1gC/ddhSpRs9kZn6kXFPw4wzaQQOPEQ+rscyDgW2XGx1tstVcc5
+	9QCleF1SF7zIkJG/ATV+Ix+kmGIS7tIR8ccteFme6yNTJTWBsvMyytMfAOLXY/d+AadNRQ608vH
+	6BiNMdMJpWBtiCTw==
+X-Received: by 2002:a05:600c:34c6:b0:4a1:fb0b:1c9c with SMTP id
+ 5b1f17b1804b1-4bd8aed1993mr8305e9.10.1797272615585; Mon, 14 Dec 2026 10:23:35
+ -0800 (PST)
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -105,122 +105,204 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [RFC PATCH 00/25] wifi: brcmax: Add driver for the BCM47622
- 802.11ax MAC
-To: Wadim Mueller <wafgo01@gmail.com>, linux-wireless@vger.kernel.org,
- Arend van Spriel <arend.vanspriel@broadcom.com>,
- =?UTF-8?B?UmFmYcWCIE1pxYJlY2tp?= <zajec5@gmail.com>,
- Johannes Berg <johannes@sipsolutions.net>
-Cc: Ulf Hansson <ulfh@kernel.org>, Rob Herring <robh@kernel.org>,
- Krzysztof Kozlowski <krzk+dt@kernel.org>, Conor Dooley
- <conor+dt@kernel.org>, William Zhang <william.zhang@broadcom.com>,
- Anand Gore <anand.gore@broadcom.com>, Kursad Oney
- <kursad.oney@broadcom.com>, bcm-kernel-feedback-list@broadcom.com,
- brcm80211@lists.linux.dev, brcm80211-dev-list.pdl@broadcom.com,
- linux-pm@vger.kernel.org, devicetree@vger.kernel.org,
- linux-arm-kernel@lists.infradead.org, linux-kernel@vger.kernel.org,
- Grigory Morozov <negrusti@gmail.com>
-References: <20261213113411.2139181-1-wafgo01@gmail.com>
-Content-Language: en-US, fr-FR
-From: Florian Fainelli <florian.fainelli@broadcom.com>
-Autocrypt: addr=florian.fainelli@broadcom.com; keydata=
- xsBNBFPAG8ABCAC3EO02urEwipgbUNJ1r6oI2Vr/+uE389lSEShN2PmL3MVnzhViSAtrYxeT
- M0Txqn1tOWoIc4QUl6Ggqf5KP6FoRkCrgMMTnUAINsINYXK+3OLe7HjP10h2jDRX4Ajs4Ghs
- JrZOBru6rH0YrgAhr6O5gG7NE1jhly+EsOa2MpwOiXO4DE/YKZGuVe6Bh87WqmILs9KvnNrQ
- PcycQnYKTVpqE95d4M824M5cuRB6D1GrYovCsjA9uxo22kPdOoQRAu5gBBn3AdtALFyQj9DQ
- KQuc39/i/Kt6XLZ/RsBc6qLs+p+JnEuPJngTSfWvzGjpx0nkwCMi4yBb+xk7Hki4kEslABEB
- AAHNMEZsb3JpYW4gRmFpbmVsbGkgPGZsb3JpYW4uZmFpbmVsbGlAYnJvYWRjb20uY29tPsLB
- IQQQAQgAywUCZWl41AUJI+Jo+hcKAAG/SMv+fS3xUQWa0NryPuoRGjsA3SAUAAAAAAAWAAFr
- ZXktdXNhZ2UtbWFza0BwZ3AuY29tjDAUgAAAAAAgAAdwcmVmZXJyZWQtZW1haWwtZW5jb2Rp
- bmdAcGdwLmNvbXBncG1pbWUICwkIBwMCAQoFF4AAAAAZGGxkYXA6Ly9rZXlzLmJyb2FkY29t
- Lm5ldAUbAwAAAAMWAgEFHgEAAAAEFQgJChYhBNXZKpfnkVze1+R8aIExtcQpvGagAAoJEIEx
- tcQpvGagWPEH/2l0DNr9QkTwJUxOoP9wgHfmVhqc0ZlDsBFv91I3BbhGKI5UATbipKNqG13Z
- TsBrJHcrnCqnTRS+8n9/myOF0ng2A4YT0EJnayzHugXm+hrkO5O9UEPJ8a+0553VqyoFhHqA
- zjxj8fUu1px5cbb4R9G4UAySqyeLLeqnYLCKb4+GklGSBGsLMYvLmIDNYlkhMdnnzsSUAS61
- WJYW6jjnzMwuKJ0ZHv7xZvSHyhIsFRiYiEs44kiYjbUUMcXor/uLEuTIazGrE3MahuGdjpT2
- IOjoMiTsbMc0yfhHp6G/2E769oDXMVxCCbMVpA+LUtVIQEA+8Zr6mX0Yk4nDS7OiBlvOwE0E
- U8AbwQEIAKxr71oqe+0+MYCc7WafWEcpQHFUwvYLcdBoOnmJPxDwDRpvU5LhqSPvk/yJdh9k
- 4xUDQu3rm1qIW2I9Puk5n/Jz/lZsqGw8T13DKyu8eMcvaA/irm9lX9El27DPHy/0qsxmxVmU
- pu9y9S+BmaMb2CM9IuyxMWEl9ruWFS2jAWh/R8CrdnL6+zLk60R7XGzmSJqF09vYNlJ6Bdbs
- MWDXkYWWP5Ub1ZJGNJQ4qT7g8IN0qXxzLQsmz6tbgLMEHYBGx80bBF8AkdThd6SLhreCN7Uh
- IR/5NXGqotAZao2xlDpJLuOMQtoH9WVNuuxQQZHVd8if+yp6yRJ5DAmIUt5CCPcAEQEAAcLB
- gQQYAQIBKwUCU8AbwgUbDAAAAMBdIAQZAQgABgUCU8AbwQAKCRCTYAaomC8PVQ0VCACWk3n+
- obFABEp5Rg6Qvspi9kWXcwCcfZV41OIYWhXMoc57ssjCand5noZi8bKg0bxw4qsg+9cNgZ3P
- N/DFWcNKcAT3Z2/4fTnJqdJS//YcEhlr8uGs+ZWFcqAPbteFCM4dGDRruo69IrHfyyQGx16s
- CcFlrN8vD066RKevFepb/ml7eYEdN5SRALyEdQMKeCSf3mectdoECEqdF/MWpfWIYQ1hEfdm
- C2Kztm+h3Nkt9ZQLqc3wsPJZmbD9T0c9Rphfypgw/SfTf2/CHoYVkKqwUIzI59itl5Lze+R5
- wDByhWHx2Ud2R7SudmT9XK1e0x7W7a5z11Q6vrzuED5nQvkhAAoJEIExtcQpvGagugcIAJd5
- EYe6KM6Y6RvI6TvHp+QgbU5dxvjqSiSvam0Ms3QrLidCtantcGT2Wz/2PlbZqkoJxMQc40rb
- fXa4xQSvJYj0GWpadrDJUvUu3LEsunDCxdWrmbmwGRKqZraV2oG7YEddmDqOe0Xm/NxeSobc
- MIlnaE6V0U8f5zNHB7Y46yJjjYT/Ds1TJo3pvwevDWPvv6rdBeV07D9s43frUS6xYd1uFxHC
- 7dZYWJjZmyUf5evr1W1gCgwLXG0PEi9n3qmz1lelQ8lSocmvxBKtMbX/OKhAfuP/iIwnTsww
- 95A2SaPiQZA51NywV8OFgsN0ITl2PlZ4Tp9hHERDe6nQCsNI/Us=
-In-Reply-To: <20261213113411.2139181-1-wafgo01@gmail.com>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 7bit
-X-DetectorID-Processed: b00c1d49-9d2e-4205-b15f-d015386d3d5e
+References: <20261210010619.2951903-1-namangulati@google.com> <willemb.287ec29690adc@google.com>
+In-Reply-To: <willemb.287ec29690adc@google.com>
+From: Naman Gulati <namangulati@google.com>
+Date: Mon, 14 Dec 2026 10:23:22 -0800
+X-Gm-Features: Aa3M54pCvhXwKC_bonbogaYn91oEleUfAoGOLdiVPnKbfrS36ixYMHiKPoIYIzc
+Message-ID: <CAMP57yWXydRMGrbr3iACjOK6B+By0_GVcJR1Dv9z_dchWsEf4g@mail.gmail.com>
+Subject: Re: [PATCH net] veth: check NETIF_F_GRO in dev->features instead of wanted_features
+To: Willem de Bruijn <willemb@google.com>
+Cc: Andrew Lunn <andrew+netdev@lunn.ch>, "David S . Miller" <davem@davemloft.net>, 
+	Eric Dumazet <edumazet@kernel.org>, Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>, 
+	netdev@vger.kernel.org, linux-kernel@vger.kernel.org, 
+	syzbot+7e247f00fa813c05826b@syzkaller.appspotmail.com
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
 
-Hi Wadim,
+On Sat, Dec 12, 2026 at 8:02=E2=80=AFPM Willem de Bruijn <willemb@google.co=
+m> wrote:
+>
+> Naman Gulati wrote:
+> > veth_gro_requested() checks dev->wanted_features & NETIF_F_GRO instead
+> > of dev->features & NETIF_F_GRO. It originally inspected wanted_features
+> > in commit d3256efd8e8b ("veth: allow enabling NAPI even without XDP")
+> > because attaching an XDP program used to force NETIF_F_GRO into
+> > dev->features. Commit d7db7775ea2e ("net: veth: do not manipulate GRO
+> > when using XDP") removed that manipulation, and per the documentation
+> > dev->wanted_features should never be referenced in drivers.
+> >
+> > When userspace enables NETIF_F_GRO via ethtool on an IFF_UP veth device=
+,
+> > ethtool sets NETIF_F_GRO in dev->wanted_features before calling
+> > __netdev_update_features() and leaves it set even if ndo_set_features
+> > fails and the napi was never enabled, yet still causing
+> > veth_gro_requested() to return true.
+>
+> This part is correct: the user requested the feature, so it should stay
+> in wanted_features.
+>
+> This driver has a weird history of (ab)using wanted_features to learn
+> whether the feature was set or arrived at with XDP.
+>
+> > Subsequent paths that use veth_gro_requested() to infer whether GRO NAP=
+I
+> > is active then operate on uninitialized or deleted NAPI state:
+>
+> This is the issue, and indeed renaming to veth_gro_enabled() and testing
+> dev->features is correct.
+>
+> > - veth_close() calls veth_napi_del() -> napi_disable(&rq->xdp_napi) on
+> >   a NAPI instance that was never enabled. On error rollback,
+> >   netif_napi_del() leaves NAPI_STATE_SCHED | NAPI_STATE_NPSVC set, so
+> >   napi_disable_locked() loops forever in usleep_range() while holding
+> >   rtnl_lock() and netdev_lock().
+> >
+> > - veth_enable_xdp() sees napi_already_on =3D=3D true, skips NAPI setup,=
+ and
+> >   publishes an uninitialized rq->napi pointer.
+> >
+> > - veth_disable_xdp(), veth_enable_range_safe(),
+> >   veth_disable_range_safe(), and veth_set_xdp_features() similarly
+> >   become inconsistent with the active NAPI state.
+> >
+> > Check dev->features & NETIF_F_GRO instead and rename
+> > veth_gro_requested() to veth_gro_enabled() for clarity.
+> >
+> > To properly guard the code against future bugs, will attempt a broader
+> > follow-up cleanup on net-next in veth to not infer napi registration by
+> > NETIF_F_GRO alone.
+>
+> How much broader a change is needed?
+>
+> Can it just use
+>
+> while running: rtnl_dereference(rq->napi)
+>
+> to enable: priv->_xdp_prog || veth_gro_enabled(dev)
+>
+> (also, move such statements below the ---)
+>
 
-CC Grigory,
+Yes that's exactly the change I was thinking of making. Figured that
+can go separately on net-next.
 
-On 12/13/26 03:33, Wadim Mueller wrote:
-> This RFC adds brcmax, a new SoftMAC driver for the two 802.11ax d11
-> cores (rev 130) inside the Broadcom BCM47622 family. I use the BCM6755
-> in the ASUS RT-AX56U. Slice 0 is a 2x2 2.4 GHz core, slice 1 a 2x2
-> 5 GHz core. Both have an ACPHY rev 51 with a 20704 radio and sit on an
-> embedded bcma bus. There is no firmware CPU, the host runs the MAC
-> like brcmsmac does. The vendor uses the closed wl.ko.
-> I wrote the driver from reverse engineering of the vendor wl.ko
-> (disassembly) and from register dumps of the running vendor driver on
-> the same board. No vendor source code was used.
-> 
-> What works on both slices:
-> - AP mode with hardware beacons and station mode (one interface per
->    slice)
-> - HT, VHT and HE-SU (AP only) rates with minstrel_ht, 80 MHz on 5 GHz
-> - A-MPDU TX, RX block ack, one TX fifo per access category
-> - hardware CCMP keys, multicast after the DTIM beacon
-> - channel change inside the band
-> - hardware TX power control with the mac80211 power limit
-> - monitor mode with the signal per frame
-> 
-> Not done: HE and power save as a station, MU-MIMO, OFDMA,
-> beamforming, radar detection, scan of the other band (each slice has
-> one fixed band).
-> 
-> I tested it on the RT-AX56U against an OpenWrt station (MT7981) with
-> WPA2. TCP through the router: 5 GHz HE80 2x2 about 375 Mbit/s up and
-> 275 Mbit/s down, 2.4 GHz HT20 about 98 / 85 Mbit/s. AP up/down,
-> rebind and kmemleak loops are clean.
-> 
-> Firmware: the driver needs brcm/bcm47622-d11.bin. It holds the
-> microcode and initvals from the vendor wl.ko and the PHY and radio
-> init data of the vendor driver (as op lists for a small interpreter,
-> not as C tables). The format is described in ucode.c. I build the
-> file with my own scripts from the RT-AX56U firmware, but I can not
-> share it. Arend, would Broadcom be open to put it into linux-firmware?
-> 
-> Questions for this RFC:
-> - Is a new driver below brcm80211/ fine, and the name brcmax?
-> - Is it ok to keep the PHY init data in the firmware file?
-> 
-> Structure:
-> - 1-3: bcm-pmb power domains for the two WLAN slices
-> - 4-5: brcm,bus-axi binding to DT schema, BCM47622 WLAN subsystem
-> - 6-13: bcma support for the embedded WLAN bus and d11 rev 130
-> - 14-15: DT nodes. They apply on top of my series "ARM: bcmbca: Add
->    BCM47622 and ASUS RT-AX56U" (v4), see the prerequisite IDs below.
->    The other patches also apply to net-next.
-> - 16-25: the driver, split by file to make the review easier. It
->    builds with the last patch.
+> > Fixes: d3256efd8e8b ("veth: allow enabling NAPI even without XDP")
+> > Reported-by: syzbot+7e247f00fa813c05826b@syzkaller.appspotmail.com
+> > Closes: https://lore.kernel.org/netdev/6b19f674.032c4f57.1554a0.0007.GA=
+E@google.com/
+> > Signed-off-by: Naman Gulati <namangulati@google.com>
+> > ---
+> >  drivers/net/veth.c | 20 ++++++++++----------
+> >  1 file changed, 10 insertions(+), 10 deletions(-)
+> >
+> > diff --git a/drivers/net/veth.c b/drivers/net/veth.c
+> > index faa837acea7b7..5e6260e66fda6 100644
+> > --- a/drivers/net/veth.c
+> > +++ b/drivers/net/veth.c
+> > @@ -1124,9 +1124,9 @@ static void veth_napi_del(struct net_device *dev)
+> >       veth_napi_del_range(dev, 0, dev->real_num_rx_queues);
+> >  }
+> >
+> > -static bool veth_gro_requested(const struct net_device *dev)
+> > +static bool veth_gro_enabled(const struct net_device *dev)
+> >  {
+> > -     return !!(dev->wanted_features & NETIF_F_GRO);
+> > +     return !!(dev->features & NETIF_F_GRO);
+>
+> nit: the double negation is not needed
 
-Whether we go with brcmax or another driver is beyond the scope at this 
-point, let's focus on getting the bcma patches, pmdomain, dt-bindings, 
-DTS patches into their respective trees. Meanwhile let's continue on the 
-side with whether a new Wi-Fi driver is required/desired.
+Will fix and respin.
 
-Thanks!
--- 
-Florian
+>
+> >  }
+> >
+> >  static int veth_enable_xdp_range(struct net_device *dev, int start, in=
+t end,
+> > @@ -1190,7 +1190,7 @@ static void veth_disable_xdp_range(struct net_dev=
+ice *dev, int start, int end,
+> >
+> >  static int veth_enable_xdp(struct net_device *dev)
+> >  {
+> > -     bool napi_already_on =3D veth_gro_requested(dev) && (dev->flags &=
+ IFF_UP);
+> > +     bool napi_already_on =3D veth_gro_enabled(dev) && (dev->flags & I=
+FF_UP);
+> >       struct veth_priv *priv =3D netdev_priv(dev);
+> >       int err, i;
+> >
+> > @@ -1224,7 +1224,7 @@ static void veth_disable_xdp(struct net_device *d=
+ev)
+> >       for (i =3D 0; i < dev->real_num_rx_queues; i++)
+> >               rcu_assign_pointer(priv->rq[i].xdp_prog, NULL);
+> >
+> > -     if (!netif_running(dev) || !veth_gro_requested(dev))
+> > +     if (!netif_running(dev) || !veth_gro_enabled(dev))
+> >               veth_napi_del(dev);
+> >
+> >       veth_disable_xdp_range(dev, 0, dev->real_num_rx_queues, false);
+> > @@ -1268,7 +1268,7 @@ static void veth_disable_range_safe(struct net_de=
+vice *dev, int start, int end)
+> >       if (priv->_xdp_prog) {
+> >               veth_napi_del_range(dev, start, end);
+> >               veth_disable_xdp_range(dev, start, end, false);
+> > -     } else if (veth_gro_requested(dev)) {
+> > +     } else if (veth_gro_enabled(dev)) {
+> >               veth_napi_del_range(dev, start, end);
+> >       }
+> >  }
+> > @@ -1295,7 +1295,7 @@ static int veth_enable_range_safe(struct net_devi=
+ce *dev, int start, int end)
+> >                       veth_disable_xdp_range(dev, start, end, true);
+> >                       return err;
+> >               }
+> > -     } else if (veth_gro_requested(dev)) {
+> > +     } else if (veth_gro_enabled(dev)) {
+> >               return veth_napi_enable_range(dev, start, end);
+> >       }
+> >       return 0;
+> > @@ -1313,7 +1313,7 @@ static void veth_set_xdp_features(struct net_devi=
+ce *dev)
+> >                                    NETDEV_XDP_ACT_REDIRECT |
+> >                                    NETDEV_XDP_ACT_RX_SG;
+> >
+> > -             if (priv_peer->_xdp_prog || veth_gro_requested(peer))
+> > +             if (priv_peer->_xdp_prog || veth_gro_enabled(peer))
+> >                       val |=3D NETDEV_XDP_ACT_NDO_XMIT |
+> >                              NETDEV_XDP_ACT_NDO_XMIT_SG;
+> >               xdp_set_features_flag(dev, val);
+> > @@ -1416,7 +1416,7 @@ static int veth_open(struct net_device *dev)
+> >               err =3D veth_enable_xdp(dev);
+> >               if (err)
+> >                       return err;
+> > -     } else if (veth_gro_requested(dev)) {
+> > +     } else if (veth_gro_enabled(dev)) {
+> >               err =3D veth_napi_enable(dev);
+> >               if (err)
+> >                       return err;
+> > @@ -1444,7 +1444,7 @@ static int veth_close(struct net_device *dev)
+> >
+> >       if (priv->_xdp_prog)
+> >               veth_disable_xdp(dev);
+> > -     else if (veth_gro_requested(dev))
+> > +     else if (veth_gro_enabled(dev))
+> >               veth_napi_del(dev);
+> >
+> >       return 0;
+> > @@ -1644,7 +1644,7 @@ static int veth_xdp_set(struct net_device *dev, s=
+truct bpf_prog *prog,
+> >
+> >       if (old_prog) {
+> >               if (!prog) {
+> > -                     if (peer && !veth_gro_requested(dev))
+> > +                     if (peer && !veth_gro_enabled(dev))
+> >                               xdp_features_clear_redirect_target(peer);
+> >
+> >                       if (dev->flags & IFF_UP)
+> >
+> > base-commit: 39938b43216c6b673630304413616042d6cced3f
+> > --
+> > 2.56.1.987.g2ec0ab4260-goog
+> >
+>
+>
