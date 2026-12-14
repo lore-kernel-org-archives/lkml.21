@@ -1,91 +1,77 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.160.52
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797214671;
-	b=BtUb31n2VnuAYlJeHdlCN4iSkajnDTYMZ1hzcArr3o6FpQACG2TrIsOA167sOiVP5mJW
-	 4QH1BoPMLSLEgKX4wZG8L0RsuU+2mRxArf8ZlfVf9NLru2OWsKw8//jvzC9JskQAcg5U8
-	 Pj09RsVQ7ayfyvaZE8o7Y2qfR65VhgN/3Ed5JvYyO7E7ZKhROVbGzN/kK7Ws8hYEfMDxS
-	 LIUTp8PzA9v3/NubuO+gp/56JzuSnIMOFtsnaO4DSDvpeHtM7Sl2UDpD8j0n5z8lqT+sk
-	 ppNnQeZ3/fAoHtxizXQaFonXlIkRsnlWDLyRcLBrrN5l92GSMA0ro9MDSCe9c7Hcsjg==
+	t=1797214666;
+	b=sdGKjjIKjYXt8QtnMDNd6fI9SNMIDKkcnw6QTUwWARmoyRRW2RPbbK0Dm2rwDkXBOl+0
+	 Udy3yso2eHwpSHK1azAekPE7TsMNjqLsPFUyAUce1uCcBQYPq+qRcIczDDE+HhR4G72ja
+	 th7NMoIGJKZK4sZlHZ/tOPznA19dpUmkyc6aZpGR4i/3KWIS425HmFLqC4TJSbpC1oc6+
+	 jX9sZ8do7SJ5wkRuqnNEGps/4F6F2T/ml/tbHj7piw8eUS4zJCBKkul4fcKf057riLj9O
+	 N2JkQlpQIWjVLBA2hDS0vNmWdCt0c2me4j53oR7BpHGpZlXyo7afV3yNhiAG0oCToJA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797214671;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:Date:Subject:MIME-Version:Content-Type:Content-Transfer-Encoding:
-	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer;
-	bh=fiGhb9It2mp2Qg33sxUc+CoQEJPhMIRuGuxFLB86Na4=;
-	b=bdmEhnoC8RnRo9uemcs1DBMPQuYl/6r5UEdYOtWRM2kEMkSTif9RlYW/MMswhR9Yxq3L
-	 /Qky/6DUup/C0bQaMpUb7Lw60QMwk7q2p8fb5G0tWtW/Svovzn7MbJINxxqO0Y5PxyB1c
-	 B1NMkIW91aC1aFBklWFJx7G0UVVqM0mvymA+NodSZ4C2s0awTpo5wKBG6v94MpnpMg36h
-	 C1zLF+dGsVDgO1RPB9J3WdcEfCDv1EYOsfsXfk/6B99BXPQD+VzXj+iZZN2GJnDmeYCnt
-	 9wJ0UmeiNS/0rmgRjEzF0ifIsfOM32/zCkoJWhahy1ZbIFcE2H6K1zzaMb/Z6+5rQCQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797214666;
+	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
+	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
+	bh=frM13q19F8fWo0v16DfhPaIThF32fL+VJtDften40tc=;
+	b=Dquj4LGkWvKMzzke9gnT9lnV00Kf1JTlmyQtCCWyU7Uh06aa//NFuxG9c4TDOzurhAkr
+	 7rA0TqRFBhNaBaTHs+93dr9Eoi3gdiiJLAFC9ZI+30CmnsBHSv9PLFIuQ357Wldq9wk77
+	 gVPKxFQUt7Qf/Drir4TMtfCszYYcURnZmR5o7P7ZvnXOGJicklJYDfYRnKQAaoI+qOEuk
+	 e1utOmsZHjmalVhgfKCrDzxkeyzM85AcBxj/vOYuUNGykCAd4la5JZBaL4VdaHoNztn/z
+	 +flWbF1xysRaWBzRyJ85KsNdAT3ejFFSb1x1XliEusUoKM/z496O4P2FTQOHsR7sWEA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b="wi/4pTsL";
-	arc=none smtp.remote-ip=209.85.160.52
-Received: from mail-oa1-f52.google.com (mail-oa1-f52.google.com [209.85.160.52])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=AzqQ6dLI;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BF097606B425
-	for <linux-kernel@vger.kernel.org>; Mon, 14 Dec 2026 02:17:50 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org BF097606B425
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with UTF8SMTPS id 285A960A6F5A;
+	Mon, 14 Dec 2026 02:17:45 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=wi/4pTsL
-Received: by mail-oa1-f52.google.com with SMTP id 586e51a60fabf-48ed0b68895so1650368fac.1
-        for <linux-kernel@vger.kernel.org>; Sun, 13 Dec 2026 18:17:50 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797214670; x=1797819470; darn=vger.kernel.org;
-        h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
-         :content-type:mime-version:subject:date:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=fiGhb9It2mp2Qg33sxUc+CoQEJPhMIRuGuxFLB86Na4=;
-        b=wi/4pTsLg/cO0Lty0XN84wn6UD9FNwNOn25SPdOpni/OYNG1tI/+P/IjgenVL9J8/X
-         /cKImXsyh0hp0fzjvKJSqZXEL0bDuwaKo913R6hCdDjDs9JOBNyXcUNvof5QwcDCSRwC
-         nyAV5naH/kwH4HmW6+uTkYGwO0Qvurh5/jb7ephQ1dIkQDDgxiWgepy1nzIMURjfWVVo
-         ilDwX0THN3vUn9KLLN57qB4fsruiPTMq5FaQPCsY8GIVRvm/ZWleWlf9jA4uuuhochSy
-         gtUv4FJgH1ahH3GZmm7ECB4IXq2DXXUuczjyegP1KqIFbtzxzLZj1vGu53yAjfx6i4Et
-         1pIA==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797214670; x=1797819470;
-        h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
-         :content-type:mime-version:subject:date:from:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=fiGhb9It2mp2Qg33sxUc+CoQEJPhMIRuGuxFLB86Na4=;
-        b=KyWxCDSKvWPCDOwF+MXAIBG0fHnK3l4HSIpm9phI30+L4uD/kuDpiGtNSJ4QqK83i4
-         XDMNi5kAUkiuadX+F7GXEVRHK/7UhiAJzsptd3+InLplIESthNye7xmlOLqM/6WA8nmo
-         4cmIvPvQfGtMaPYFB2+a+V87NO+azE+Kqkm3eoY6EHQ1VRsa2YoACQ4aSpESk8zR/RQf
-         EvFnRuW65Y0fYZajNnu1Dvqd1xg6MSK8mkGXZKLxmtfT4QtiH9SCNsJq+w+WNpO4rLge
-         L5oeMOp0aUmYWOlaxq3B2hWQNEAF1UI3l/Uwq2KH5J/4jRk6rsH0KX1lBaAHMe3S1b3l
-         NOlQ==
-X-Forwarded-Encrypted: i=1; AL+hErG+oaxiKQx7gKc5tri8RY80kWalMgoo7LKRLaEp/qqWxkwUl/igTg+Y6m66XlzLd+eT1tknoGs2WT1bSzU=@vger.kernel.org
-X-Gm-Message-State: AB4q+uHvQWFXAz29Yhaq23dYrHIXoot7xg1B0Pg5QZW1PZkU8tZmJ6pS
-	NF/eaoWoBiEsr8mwg1HqUbNA9BAPvFzj+yZR34Tll1O415O7pwZ+KXOl
-X-Gm-Gg: AZFdTZdkkZh/khK3WUPrAwZoZ3zS/NuVfe0dXEv5Rzk11l5xuKi1JyDe4iLzxZdE+j/
-	/FpyYPH5mZkqUlDwJETmOUt732CsxJT5+vcCyjJGv16CYdC+oNdxaC0v7ReqfG2lRsTaO4aMKII
-	R/SnS39h6aTRmIkiwWw71DxIKgvBQKvO365BuTD08dF7XZOYJq80wdu+pHN0DvKMuwRNh81n8tx
-	U7YCJvH5CVvN9DX7i+/EcQwOBs2Azc+sifktsPrJrO4FJnISgSFGG3LhQCtzufA6aqiNh6JbVs9
-	LEmCrvt44U6tzuyhzZnO2WO8aZREf39/PAWXmw6ZY39lE+Jh0GzpZRBzm4zYIWXAMtK/51DrDIG
-	BJuIzNultlYbWtuI64P/HIqlLpHz+4kbXDIr+2/wE9W2vCK9dpBtUD/OLmWv3HnmJe5gjzIMN5w
-	DhojelxisLB0wGvtob3XS3LTdtLOAPV9pDZXxw27vaKfr1SZmzWUWpv+j+EtMTna1UNCnQeTVxW
-	4KqgVZxKqi8n9kb32SGqAbU2AmxJ2YjJRjcQje9b+RRcHViTzsZB7PuhmbFFWiVDtIynPwLHt4B
-	7fIotRW4MVWNRfk9rd5AE9kloFEZxkNoQecmwHuRDb8Q8ps3/+GTmBDV/+Dfij20PV3Dis9EBRm
-	neS278rWv1z8r7vydMDDxjG8rQ7OqS5QhhXwPzm1kJN9DVoxKZ5BuJeKgl1I9lh7ArKSoi/iR3I
-	fPlazRkoo9Uu/71sKnGuOLm0oTki6hC2bGZ48vTG252keGL00r2psXCwLnVFHI2OVs52AUR/G20
-	GbltkkIkcs1oz0Cw5yFHs0GeQ==
-X-Received: by 2002:a05:6870:eca6:b0:48f:e22e:7f8d with SMTP id 586e51a60fabf-4fe2c4a6e6bmr5808759fac.46.1797214669709;
-        Sun, 13 Dec 2026 18:17:49 -0800 (PST)
-Received: from [127.0.1.1] (174-29-20-82.hlrn.qwest.net. [174.29.20.82])
-        by smtp.gmail.com with ESMTPSA id 586e51a60fabf-4ff5acca8c2sm3954068fac.9.2026.12.13.18.17.48
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sun, 13 Dec 2026 18:17:49 -0800 (PST)
-From: James Hilliard <james.hilliard1@gmail.com>
-Date: Sun, 13 Dec 2026 19:17:17 -0700
-Subject: [PATCH v3 18/19] clk: Keep notifier chains on the clock they
- monitor
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=AzqQ6dLI
+Received: by smtp.kernel.org (Postfix) with UTF8SMTPSA id 39C801F01D5F;
+	Mon, 14 Dec 2026 02:17:45 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797214665;
+	bh=frM13q19F8fWo0v16DfhPaIThF32fL+VJtDften40tc=;
+	h=From:To:Cc:Subject:Date:In-Reply-To:References;
+	b=AzqQ6dLIob1vaJdcLrm13DWeApE3xy5f5nCMSJIr98HcRftfOgvSqcbTBo6Mnrbpk
+	 lseM1jA9dWyRw9ACujJHTkEFG2bwRsi6M3Tzx3WpA/v2aqOfpgN4RHKAl3/3ipDURW
+	 kV0tQfBaWa0FodOPeq25E/TN37o4W7os3bGZk7k1C4uJ6W5KtuMAGZQ2u5umYanWVU
+	 kCI/sXnU+s5uZ6Ve1MDTBJBiFOHpOPpBqhn5GfsQ0d81qibQU0rwhLJ8pYCEi6tta8
+	 cUGTGdqfPOJWe+UQqNrfNI1i2Wq4zY/ZqKMYUKiw4rXAXf3wBdmZrAtWM4jkxIKuMJ
+	 VMsQbB9o0Vbxg==
+From: Jarkko Sakkinen <jarkko@kernel.org>
+To: keyrings@vger.kernel.org
+Cc: Jarkko Sakkinen <jarkko@kernel.org>,
+	linux-doc@vger.kernel.org,
+	linux-integrity@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	linux-security-module@vger.kernel.org,
+	Alec Brown <alec.r.brown@oracle.com>,
+	Ard Biesheuvel <ardb@kernel.org>,
+	"Daniel P. Smith" <dpsmith@apertussolutions.com>,
+	David Howells <dhowells@redhat.com>,
+	Dmitry Kasatkin <dmitry.kasatkin@gmail.com>,
+	Eric Snowberg <eric.snowberg@oracle.com>,
+	James Bottomley <James.Bottomley@HansenPartnership.com>,
+	James Morris <jmorris@namei.org>,
+	Jason Gunthorpe <jgg@ziepe.ca>,
+	Jonathan Corbet <corbet@lwn.net>,
+	Jonathan McDowell <noodles@meta.com>,
+	Justin Stitt <justinstitt@google.com>,
+	Mimi Zohar <zohar@linux.ibm.com>,
+	Paul Moore <paul@paul-moore.com>,
+	Peter Huewe <peterhuewe@gmx.de>,
+	Randy Dunlap <rdunlap@infradead.org>,
+	Roberto Sassu <roberto.sassu@huawei.com>,
+	Ross Philipson <ross.philipson@gmail.com>,
+	"Serge E. Hallyn" <serge@hallyn.com>,
+	Shuah Khan <skhan@linuxfoundation.org>
+Subject: [PATCH v2 19/32] KEYS: trusted: Resolve TPMKey hierarchy parents
+Date: Mon, 14 Dec 2026 04:14:06 +0200
+Message-ID: <20261214021420.1799762-20-jarkko@kernel.org>
+X-Mailer: git-send-email 2.47.3
+In-Reply-To: <20261214021420.1799762-1-jarkko@kernel.org>
+References: <20261214021420.1799762-1-jarkko@kernel.org>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -95,202 +81,221 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-Message-Id: <20261213-submit-clk-parent-abort-v1-v3-18-c1028917ac0d@gmail.com>
-References: <20261213-submit-clk-parent-abort-v1-v3-0-c1028917ac0d@gmail.com>
-In-Reply-To: <20261213-submit-clk-parent-abort-v1-v3-0-c1028917ac0d@gmail.com>
-To: Stephen Boyd <sboyd@kernel.org>, Brian Masney <bmasney+clk@redhat.com>, 
- Jerome Brunet <jbrunet+clk@baylibre.com>
-Cc: linux-clk@vger.kernel.org, linux-kernel@vger.kernel.org, 
- James Hilliard <james.hilliard1@gmail.com>, 
- Russell King <linux@armlinux.org.uk>
-X-Mailer: b4 0.17-dev
+Content-Transfer-Encoding: 8bit
 
-Each PRE, POST or ABORT walks the global list of notifier chains under
-the prepare lock, including chains registered for unrelated clocks.
-Aborting a change repeats that scan for every clock reached by PRE.
+A sealed TPMKey can name a hierarchy rather than a loaded parent.
+Create the H-2 primary for owner, endorsement and platform parents
+and flush it after use. Reuse an existing parent otherwise.
 
-Keep a list on each clock core instead. Use an hlist so the head costs
-one pointer per clock. Continue to insert new handles at the head and
-keep each handle's own SRCU chain, callback argument and priority
-ordering.
+Parent resolution is derived from github.com/jarkkojs/tpm2-library.
 
-Move the notifier and lifetime counts into alignment holes to keep
-struct clk_core in the 256-byte allocation class on 64-bit systems
-without debugfs.
-
-Cc: Russell King <linux@armlinux.org.uk>
-Signed-off-by: James Hilliard <james.hilliard1@gmail.com>
+Signed-off-by: Jarkko Sakkinen <jarkko@kernel.org>
 ---
- drivers/clk/clk.c   | 41 ++++++++++++++++++++---------------------
- include/linux/clk.h |  6 +++---
- 2 files changed, 23 insertions(+), 24 deletions(-)
+ include/linux/tpm_command.h               |  3 +
+ security/keys/trusted-keys/trusted_tpm2.c | 82 +++++++++++++++++++----
+ 2 files changed, 71 insertions(+), 14 deletions(-)
 
-diff --git a/drivers/clk/clk.c b/drivers/clk/clk.c
-index 1e656c87f060..58d8da73ad97 100644
---- a/drivers/clk/clk.c
-+++ b/drivers/clk/clk.c
-@@ -42,7 +42,6 @@ static DEFINE_HASHTABLE(clk_hashtable, CLK_HASH_BITS);
- 
- static HLIST_HEAD(clk_root_list);
- static HLIST_HEAD(clk_orphan_list);
--static LIST_HEAD(clk_notifier_list);
- 
- /* List of registered clks that use runtime PM */
- static HLIST_HEAD(clk_rpm_list);
-@@ -87,6 +86,7 @@ struct clk_notifier_change {
-  * @parents:           Array of possible parents (for muxes/selectable parents).
-  * @num_parents:       Number of possible parents.
-  * @new_parent_index:  Index of the new parent during parent change operations.
-+ * @notifier_count:    Number of notifiers registered for this clk.
-  * @rate:              Current cached clock rate (Hz).
-  * @req_rate:          The last rate requested by a call to clk_set_rate(). It's
-  *                     initialized to clk_core->rate. It's also updated to
-@@ -109,15 +109,15 @@ struct clk_notifier_change {
-  * @accuracy:          Accuracy of the clock rate (parts per billion).
-  * @phase:             Current phase (degrees).
-  * @duty:              Current duty cycle configuration (as ratio: num/den).
-+ * @ref:               Reference count for structure lifetime management.
-  * @children:          All of the children of this clk.
-  * @child_node:        Node for linking as a child in the parent's list.
-  * @hashtable_node:    Node for hash table that allows fast clk lookup by name.
-  * @clks:              All of the clk consumers registered.
-+ * @notifiers:         Notifier chains for this clock's consumer handles.
-  * @notifier_change:   Saved rates for the innermost PRE notification.
-- * @notifier_count:    Number of notifiers registered for this clk.
-  * @dentry:            DebugFS entry for this clk.
-  * @debug_node:        DebugFS node for this clk.
-- * @ref:               Reference count for structure lifetime management.
-  *
-  * Managed by the clk framework. Clk providers and consumers do not interact
-  * with this structure directly. Instead, clk operations flow through the
-@@ -137,6 +137,7 @@ struct clk_core {
- 	struct clk_parent_map	*parents;
- 	u8			num_parents;
- 	u8			new_parent_index;
-+	unsigned int		notifier_count;
- 	unsigned long		rate;
- 	unsigned long		req_rate;
- 	unsigned long		new_rate;
-@@ -153,17 +154,17 @@ struct clk_core {
- 	unsigned long		accuracy;
- 	int			phase;
- 	struct clk_duty		duty;
-+	struct kref		ref;
- 	struct hlist_head	children;
- 	struct hlist_node	child_node;
- 	struct hlist_node	hashtable_node;
- 	struct hlist_head	clks;
-+	struct hlist_head	notifiers;
- 	struct clk_notifier_change *notifier_change;
--	unsigned int		notifier_count;
- #ifdef CONFIG_DEBUG_FS
- 	struct dentry		*dentry;
- 	struct hlist_node	debug_node;
- #endif
--	struct kref		ref;
+diff --git a/include/linux/tpm_command.h b/include/linux/tpm_command.h
+index 4bb94c3ba5bd..1e62fcd9a340 100644
+--- a/include/linux/tpm_command.h
++++ b/include/linux/tpm_command.h
+@@ -267,8 +267,11 @@ enum tpm2_cc_attrs {
  };
  
- #define CREATE_TRACE_POINTS
-@@ -1976,19 +1977,16 @@ static int __clk_notify(struct clk_core *core, unsigned long msg,
- 	cnd.new_rate = new_rate;
- 	cnd.context = clk_active_change;
+ enum tpm2_permanent_handles {
++	TPM2_RH_OWNER		= 0x40000001,
+ 	TPM2_RH_NULL		= 0x40000007,
+ 	TPM2_RS_PW		= 0x40000009,
++	TPM2_RH_ENDORSEMENT	= 0x4000000B,
++	TPM2_RH_PLATFORM	= 0x4000000C,
+ };
  
--	list_for_each_entry(cn, &clk_notifier_list, node) {
--		if (cn->clk->core == core) {
--			cnd.clk = cn->clk;
--			if (msg != PRE_RATE_CHANGE) {
--				srcu_notifier_call_chain_all(&cn->notifier_head, msg, &cnd);
--				continue;
--			}
--
--			ret = srcu_notifier_call_chain(&cn->notifier_head, msg,
--					&cnd);
--			if (ret & NOTIFY_STOP_MASK)
--				return ret;
-+	hlist_for_each_entry(cn, &core->notifiers, node) {
-+		cnd.clk = cn->clk;
-+		if (msg != PRE_RATE_CHANGE) {
-+			srcu_notifier_call_chain_all(&cn->notifier_head, msg, &cnd);
-+			continue;
- 		}
+ /* Most Significant Octet for key types  */
+diff --git a/security/keys/trusted-keys/trusted_tpm2.c b/security/keys/trusted-keys/trusted_tpm2.c
+index cca18505cfca..69d31be1a71b 100644
+--- a/security/keys/trusted-keys/trusted_tpm2.c
++++ b/security/keys/trusted-keys/trusted_tpm2.c
+@@ -246,6 +246,45 @@ int tpm2_key_priv(void *context, size_t hdrlen,
+ 	return 0;
+ }
+ 
++/**
++ * tpm2_load_parent() - Resolve a parent handle for TPM 2.0 child operations
++ *
++ * @chip:	TPM chip to use
++ * @parent:	persistent/volatile object handle or hierarchy handle
++ * @handle:	returned usable parent handle
++ * @name:	buffer populated with the parent handle name
++ * @name_size:	returned byte length of @name
++ *
++ * Return: 1 if a temporary primary was created, 0 if an existing parent was
++ * used, or -errno on failure.
++ */
++static int tpm2_load_parent(struct tpm_chip *chip, u32 parent, u32 *handle,
++			    u8 *name, u16 *name_size)
++{
++	int rc;
 +
-+		ret = srcu_notifier_call_chain(&cn->notifier_head, msg, &cnd);
-+		if (ret & NOTIFY_STOP_MASK)
-+			return ret;
- 	}
- 
- 	return ret;
-@@ -4587,6 +4585,7 @@ __clk_register(struct device *dev, struct device_node *np, struct clk_hw *hw)
- 		goto fail_parents;
- 
- 	INIT_HLIST_HEAD(&core->clks);
-+	INIT_HLIST_HEAD(&core->notifiers);
- 
- 	/*
- 	 * Don't call clk_hw_create_clk() here because it would systematically
-@@ -5049,7 +5048,7 @@ int clk_notifier_register(struct clk *clk, struct notifier_block *nb)
- 	}
- 
- 	/* search the list of notifiers for this clk */
--	list_for_each_entry(cn, &clk_notifier_list, node)
-+	hlist_for_each_entry(cn, &clk->core->notifiers, node)
- 		if (cn->clk == clk)
- 			goto found;
- 
-@@ -5067,7 +5066,7 @@ int clk_notifier_register(struct clk *clk, struct notifier_block *nb)
- 	cn->clk = clk;
- 	srcu_init_notifier_head(&cn->notifier_head);
- 
--	list_add(&cn->node, &clk_notifier_list);
-+	hlist_add_head(&cn->node, &clk->core->notifiers);
- 
- found:
- 	ret = srcu_notifier_chain_register(&cn->notifier_head, nb);
-@@ -5103,7 +5102,7 @@ int clk_notifier_unregister(struct clk *clk, struct notifier_block *nb)
- 
- 	clk_prepare_lock();
- 
--	list_for_each_entry(cn, &clk_notifier_list, node) {
-+	hlist_for_each_entry(cn, &clk->core->notifiers, node) {
- 		if (cn->clk == clk) {
- 			ret = srcu_notifier_chain_unregister(&cn->notifier_head, nb);
- 
-@@ -5112,7 +5111,7 @@ int clk_notifier_unregister(struct clk *clk, struct notifier_block *nb)
- 			/* XXX the notifier code should handle this better */
- 			if (!cn->notifier_head.head) {
- 				srcu_cleanup_notifier_head(&cn->notifier_head);
--				list_del(&cn->node);
-+				hlist_del(&cn->node);
- 				kfree(cn);
- 			}
- 			break;
-diff --git a/include/linux/clk.h b/include/linux/clk.h
-index b1c103e5af73..c0d48f8209d3 100644
---- a/include/linux/clk.h
-+++ b/include/linux/clk.h
-@@ -45,8 +45,8 @@ struct of_phandle_args;
++	if (tpm2_handle_mso(parent) != TPM2_MSO_PERMANENT) {
++		*handle = parent;
++		rc = tpm2_read_public(chip, parent, name);
++		if (rc < 0)
++			return rc;
++		*name_size = rc;
++		return 0;
++	}
++
++	if (parent != TPM2_RH_OWNER &&
++	    parent != TPM2_RH_ENDORSEMENT &&
++	    parent != TPM2_RH_PLATFORM)
++		return -EINVAL;
++
++	rc = tpm2_create_primary(chip, parent, handle, name);
++	if (rc)
++		return tpm_ret_to_err(rc);
++
++	*name_size = TPM2_NULL_NAME_SIZE;
++	return 1;
++}
++
  /**
-  * struct clk_notifier - associate a clk with a notifier
-  * @clk: struct clk * to associate the notifier with
-- * @notifier_head: a blocking_notifier_head for this clk
-- * @node: linked list pointers
-+ * @notifier_head: SRCU notifier chain for this handle
-+ * @node: link in the clock core's list of notifier chains
+  * tpm2_seal_trusted() - seal the payload of a trusted key
   *
-  * A list of struct clk_notifier is maintained by the notifier code.
-  * An entry is created whenever code registers the first notifier on a
-@@ -56,7 +56,7 @@ struct of_phandle_args;
- struct clk_notifier {
- 	struct clk			*clk;
- 	struct srcu_notifier_head	notifier_head;
--	struct list_head		node;
-+	struct hlist_node		node;
- };
+@@ -265,6 +304,8 @@ int tpm2_seal_trusted(struct tpm_chip *chip,
+ 	struct tpm_buf *buf __free(kfree) = NULL;
+ 	struct tpm_buf *sized __free(kfree) = NULL;
+ 	u16 parent_name_size;
++	u32 parent_handle;
++	bool flush_parent;
+ 	int blob_len = 0;
+ 	u32 size;
+ 	int hash;
+@@ -282,21 +323,22 @@ int tpm2_seal_trusted(struct tpm_chip *chip,
+ 	if (rc)
+ 		return rc;
  
- /**
-
+-	rc = tpm2_read_public(chip, private->keyhandle, parent_name);
++	rc = tpm2_load_parent(chip, private->keyhandle, &parent_handle,
++			      parent_name, &parent_name_size);
+ 	if (rc < 0)
+ 		goto out_put;
+ 
+-	parent_name_size = rc;
++	flush_parent = rc > 0;
+ 
+ 	rc = tpm2_start_auth_session(chip);
+ 	if (rc)
+-		goto out_put;
++		goto out_parent;
+ 
+ 	buf = kzalloc(TPM_BUFSIZE, GFP_KERNEL);
+ 	if (!buf) {
+ 		rc = -ENOMEM;
+ 		tpm2_end_auth_session(chip);
+-		goto out_put;
++		goto out_parent;
+ 	}
+ 
+ 	tpm_buf_init(buf, TPM_BUFSIZE);
+@@ -306,12 +348,12 @@ int tpm2_seal_trusted(struct tpm_chip *chip,
+ 	if (!sized) {
+ 		rc = -ENOMEM;
+ 		tpm2_end_auth_session(chip);
+-		goto out_put;
++		goto out_parent;
+ 	}
+ 
+ 	tpm_buf_init_sized(sized, TPM_BUFSIZE);
+ 
+-	rc = tpm_buf_append_name(chip, buf, private->keyhandle, parent_name,
++	rc = tpm_buf_append_name(chip, buf, parent_handle, parent_name,
+ 				 parent_name_size);
+ 	if (rc)
+ 		goto out;
+@@ -391,6 +433,9 @@ int tpm2_seal_trusted(struct tpm_chip *chip,
+ 	if (!rc)
+ 		payload->blob_len = blob_len;
+ 
++out_parent:
++	if (flush_parent)
++		tpm2_flush_context(chip, parent_handle);
+ out_put:
+ 	tpm_put_ops(chip);
+ 	return tpm_ret_to_err(rc);
+@@ -422,6 +467,8 @@ static int tpm2_load_cmd(struct tpm_chip *chip,
+ 	unsigned int private_len;
+ 	unsigned int public_len;
+ 	unsigned int blob_len;
++	u32 parent_handle;
++	bool flush_parent;
+ 	u8 *blob, *pub;
+ 	int rc;
+ 	u32 attrs;
+@@ -477,29 +524,31 @@ static int tpm2_load_cmd(struct tpm_chip *chip,
+ 	if (blob_len > payload->blob_len)
+ 		return -E2BIG;
+ 
+-	rc = tpm2_read_public(chip, private->keyhandle, parent_name);
++	rc = tpm2_load_parent(chip, private->keyhandle, &parent_handle,
++			      parent_name, &parent_name_size);
+ 	if (rc < 0)
+ 		return rc;
+ 
+-	parent_name_size = rc;
++	flush_parent = rc > 0;
+ 
+ 	rc = tpm2_start_auth_session(chip);
+ 	if (rc)
+-		return rc;
++		goto out;
+ 
+ 	buf = kzalloc(TPM_BUFSIZE, GFP_KERNEL);
+ 	if (!buf) {
+ 		tpm2_end_auth_session(chip);
+-		return -ENOMEM;
++		rc = -ENOMEM;
++		goto out;
+ 	}
+ 
+ 	tpm_buf_init(buf, TPM_BUFSIZE);
+ 	tpm_buf_reset(buf, TPM2_ST_SESSIONS, TPM2_CC_LOAD);
+ 
+-	rc = tpm_buf_append_name(chip, buf, private->keyhandle, parent_name,
++	rc = tpm_buf_append_name(chip, buf, parent_handle, parent_name,
+ 				 parent_name_size);
+ 	if (rc)
+-		return rc;
++		goto out;
+ 
+ 	tpm_buf_append_hmac_session(chip, buf, 0, private->keyauth,
+ 				    TPM_DIGEST_SIZE);
+@@ -508,12 +557,13 @@ static int tpm2_load_cmd(struct tpm_chip *chip,
+ 
+ 	if (buf->flags & TPM_BUF_INVALID) {
+ 		tpm2_end_auth_session(chip);
+-		return -E2BIG;
++		rc = -E2BIG;
++		goto out;
+ 	}
+ 
+ 	rc = tpm_buf_fill_hmac_session(chip, buf);
+ 	if (rc)
+-		return rc;
++		goto out;
+ 
+ 	rc = tpm_transmit_cmd(chip, buf, 4, "loading blob");
+ 	rc = tpm_buf_check_hmac_response(chip, buf, rc);
+@@ -521,6 +571,10 @@ static int tpm2_load_cmd(struct tpm_chip *chip,
+ 		*blob_handle = be32_to_cpup(
+ 			(__be32 *)&buf->data[TPM_HEADER_SIZE]);
+ 
++out:
++	if (flush_parent)
++		tpm2_flush_context(chip, parent_handle);
++
+ 	return tpm_ret_to_err(rc);
+ }
+ 
 -- 
-2.53.0
+2.47.3
 
