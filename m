@@ -1,87 +1,50 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=57.103.86.113
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797250892;
-	b=OdXZrdxEeI2ARx6F2FXepi8SgitaY/LTUngjwZnWmMOP6alPK9vkuIsJAkhM0+ssQNTP
-	 BHCcbmvMdkzNOVl51IkW9NH7XyPLt/VOVUrC8FVLMe1l5n58JYpaxooEl1LLyMek8QAGG
-	 Bqp7qju9G5dV2BOM8rQpFFkkVRwSvgfS50Rt3RnkCS7Ci1y7623ELY1Yq0EUWUQSx8742
-	 Kr/fmKlRTjgCnQ7d1vvS2AERWJBr92MgUc7tu9wIPRW4Y1QVoqsDpwQSJZgyBkSsKILDF
-	 4tR8HK387am0AhB5Lb/rpxylr6fPyj+kJkSXRuUCSAFoAEl9ALms9eJrq9n6TP6MRxQ==
+	t=1797250914;
+	b=BSAxJYRctaSwZqIMVwha4Wz+gejzv0cuUIIaftAuSAtFEyRbkE7m2Kk87Oilz+33IOMu
+	 d1SEvczRk2sMZnuklnp9HoDceW35clon6v7e7xwZT0DOjTHpINxHD2Ybh9xVnE+c+BHeZ
+	 IbjLEd76R2FOHlDqh6ls21A43R0ewx7jpFR+AhiorlTVnJJjiFKaLt7CQcXUvvPJeoHs7
+	 kM7UwkVjw0Hlq6SQQVZaDy+gkEkdN7zqtag194z+e7wdODJBlI48ro6Q9YriyAQesKv20
+	 xR4E9Qpt2W+ryokjHqRmm5kN8yzFk7ntCnX0wXMPZqDvlMu6393DMzWZih9LIyvBE6w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797250892;
-	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
-	 In-Reply-To:References:MIME-Version:X-Developer-Signature:
-	 X-Developer-Key:Content-Transfer-Encoding;
-	bh=ZsjUor/faHgI2fGKlxDSc3cV8vFKjqnJcqNzXt3HTnM=;
-	b=CgbSt320L0Pc0aNAWKlZiLOHAhWfWTPqbHKT73B6pEJN1DO9P+x+hy+dVcPWxICCinPF
-	 nQHoCbY8ksN8Ad64VReiMgXfOHgJtmxtX8XCoIcV/wnc2chZuQk5ibD2QeCP6M7hFo8fV
-	 1fDJD+DfQSth6UJu/m/9YKcu17bsclHcQhCDKhhTmImabKrJIbITGYv8LB7hyd4lUeEnv
-	 eS4kKvdgzGbWAHpm6l8HJwd/9CsWobrEbUhFt5+1L09Vy6SuM4tuRjVNKDDPVCTRQfp2n
-	 fChUKXtTRPR18ZdvQVmE3Xo5zAK6tgX2nvV0+vbOoqsi0o7H5N5hZgpliQ9j6QOUojw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797250914;
+	h=DMARC-Filter:Received:X-ICL-RepId:Dkim-Signature:
+	 mail-alias-created-date:Received:Mime-Version:
+	 Content-Transfer-Encoding:Content-Type:Date:Message-Id:Subject:From:
+	 To:Cc:X-Mailer:References:In-Reply-To:X-Proofpoint-GUID:
+	 X-Proofpoint-Spam-Details-Enc:X-Proofpoint-ORIG-GUID:
+	 X-Authority-Info-Out:X-Proofpoint-Spam-Info:X-JNJ;
+	bh=J90qyJvskGAN3PlZoMrTkv1ZNGXH+iK8WIgOznNwtFQ=;
+	b=X7UfgfRjAwcrZgOK404w4nvkrvVikuev0dDSuPb760w+0mv5WhtVkdXGPGxaSpUtjzRT
+	 W7Agc5BhdkC25WxnLIHvmae1vCKrTQQT7MpeF42aHgWFq7/LMOBNdwmiXpxKcAnNvMPUg
+	 UfxvSiEc5bR954BzhH++D0w4q0DyUi7xw6B2l2kijOwOAggXLiUIW9owrhLsGFstQ6Lzx
+	 j6kxQx4uUOVyCsm0hJUt/I39K96ZoBlp75DPSCTfX8rShGbikKG2KZPY8xFhZFZBnHNsT
+	 IlRgtJ3zmd9Z+PLu7wZLnj2l52dUD1oKC5PlyCXsxiYd97VYgxd1HANjqDEoaumxPfw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=aBWb4kSJ;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=none header.from=verdict.gg;
+	spf=pass smtp.mailfrom=verdict.gg;
+	dkim=pass header.d=verdict.gg header.i=@verdict.gg header.a=rsa-sha256 header.s=sig1 header.b=JMt2ybXh;
+	arc=none smtp.remote-ip=57.103.86.113
+Received: from outbound.qs.icloud.com (qs-2003k-snip4-11.eps.apple.com [57.103.86.113])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A862F606A31D;
-	Mon, 14 Dec 2026 12:21:32 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5E04C606A31D
+	for <linux-kernel@vger.kernel.org>; Mon, 14 Dec 2026 12:21:52 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5E04C606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=verdict.gg
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=verdict.gg
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=aBWb4kSJ
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 49C391F00936;
-	Mon, 14 Dec 2026 12:21:25 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797250892;
-	bh=ZsjUor/faHgI2fGKlxDSc3cV8vFKjqnJcqNzXt3HTnM=;
-	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=aBWb4kSJuuHtIEIsfkQxSk3ES5KmQ5p+kNvNn9B9MidMI19pV2DhShMMHpNQdqPEU
-	 KjoxB2ED0Jh2aK3ys4aJw27ds44BHG0hS0mjV0a10YSRs8Cry7+3cG3dn83ouA7Z3O
-	 J31Yb5hjTZaJRy5fKEt1ADm4Pryv5B/Ry/ecuNPsTq6P9ZBO8DvdQDkb61voVOFFwC
-	 A2ElbE64CMZlQxLKM4OF29SPUzjd9Ru9Um8+CheTsY+cov2KLOO7rJcRZ8xdNUX0Be
-	 r1V8PmQSpdT/coc7+ovR6aofDcB/eMulOU5Zc5/4sTUFKIytlLLGxZDhcSrrl2DLW0
-	 w6HwZs8g0iCkA==
-From: Christian Brauner <brauner@kernel.org>
-To: Christoph Hellwig <hch@lst.de>,
-	Nitesh Shetty <nj.shetty@samsung.com>,
-	"Darrick J. Wong" <djwong@kernel.org>,
-	Jonathan Corbet <corbet@lwn.net>,
-	Shuah Khan <skhan@linuxfoundation.org>,
-	Randy Dunlap <rdunlap@infradead.org>,
-	Jens Axboe <axboe@kernel.dk>,
-	Sumit Semwal <sumit.semwal@linaro.org>,
-	=?UTF-8?q?Christian=20K=C3=B6nig?= <christian.koenig@amd.com>,
-	Alexander Viro <viro@zeniv.linux.org.uk>,
-	Jan Kara <jack@suse.cz>,
-	Dan Williams <djbw@kernel.org>,
-	Matthew Wilcox <willy@infradead.org>,
-	Theodore Ts'o <tytso@mit.edu>,
-	Andreas Dilger <adilger.kernel@dilger.ca>,
-	Baokun Li <libaokun@linux.alibaba.com>,
-	Ojaswin Mujoo <ojaswin@linux.ibm.com>,
-	"Ritesh Harjani (IBM)" <ritesh.list@gmail.com>,
-	Zhang Yi <yi.zhang@huawei.com>,
-	Carlos Maiolino <cem@kernel.org>,
-	Pavel Begunkov <asml.silence@gmail.com>
-Cc: Christian Brauner <brauner@kernel.org>,
-	gost.dev@samsung.com,
-	nitheshshetty@gmail.com,
-	linux-xfs@vger.kernel.org,
-	linux-fsdevel@vger.kernel.org,
-	linux-doc@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
-	linux-block@vger.kernel.org,
-	linux-media@vger.kernel.org,
-	dri-devel@lists.freedesktop.org,
-	linaro-mm-sig@lists.linaro.org,
-	nvdimm@lists.linux.dev,
-	linux-ext4@vger.kernel.org,
-	io-uring@vger.kernel.org
-Subject: Re: [RFC PATCH v3 00/13] fs: dma-buf direct I/O for XFS and ext4
-Date: Mon, 14 Dec 2026 13:21:16 +0100
-Message-ID: <20261214-nannte-abhielt-tierreich-cb6f632111a3@brauner>
-X-Mailer: git-send-email 2.53.0
-In-Reply-To: <20261201155938.3028275-1-nj.shetty@samsung.com>
-References: <CGME20261201160117epcas5p2ec8720e93d2041c09b70d41eed40efd1@epcas5p2.samsung.com> <20261201155938.3028275-1-nj.shetty@samsung.com>
+	dkim=pass (2048-bit key, unprotected) header.d=verdict.gg header.i=@verdict.gg header.a=rsa-sha256 header.s=sig1 header.b=JMt2ybXh
+Received: from outbound.qs.icloud.com (unknown [127.0.0.2])
+	by p00-icloudmta-asmtp-us-east-2d-60-percent-5 (Postfix) with ESMTPS id 14D993005DAC;
+	Mon, 14 Dec 2026 12:21:50 +0000 (UTC)
+X-ICL-RepId: 01a27480-89f7-70c0-8959-c39e9e7e0b0a
+Dkim-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=verdict.gg; s=sig1; t=1797250912; x=1828786912; bh=J90qyJvskGAN3PlZoMrTkv1ZNGXH+iK8WIgOznNwtFQ=; h=Mime-Version:Content-Type:Date:Message-Id:Subject:From:To:x-icloud-hme; b=JMt2ybXhN5uTWXiz1nHWe+idW5JktQMNDj7WwdMrB9eQF7B4CXzzIpS1uvz1Y8pmICmu8Mn49tcG9meU74dAQ2689Ytjfl/CAZMySA4NKKcnVrGGW1zcJMpnpZGDuJB1LeSX9IYQyDLONcv+IucFBA5q+2PaIGWaVJRkpCuaOQkqefcHlXeD99iyV7WXSBEmfi9xupKgDHuo3YRkw8cnSBePGx+5IWL9z6ZHifEj4dFg1h/iCKTWCGRA/7/U5tE8Sj0qvpidUidiMrIx6Q3pJ+X3bKo3+0mrmK9tA9RxnVPNYM9bM+Pz6wWhRJ/aGgRCbkQU9hyuV+yFnf8aWngi1A==
+mail-alias-created-date: 1621344842221
+Received: from localhost (unknown [17.57.155.37])
+	by p00-icloudmta-asmtp-us-east-2d-60-percent-5 (Postfix) with ESMTPSA id ED7E1300E20B;
+	Mon, 14 Dec 2026 12:21:48 +0000 (UTC)
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -90,48 +53,69 @@ List-Subscribe: <mailto:linux-kernel+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
-X-Developer-Signature: v=1; a=openpgp-sha256; l=1777; i=brauner@kernel.org; h=from:subject:message-id; bh=JFq/46Yu3rYZUjpMVqSJjY/UJJVdnhyTwnyMP6b7uxo=; b=owEBbQKS/ZANAwAKAY6wVtU+7LEtAcsmYgBrH9891YE6wcFnURSdmcYAEieS+D/4lGy3Rbrp5 0oLgUPeLg+JAjMEAAEKAB0WIQTtu2ty45EtvVdSETCOsFbVPuyxLQUCax/fPQAKCRCOsFbVPuyx LfcKD/9VJlPKbBANiWVETvK3ijhBFTQfWmG65wQ3RFCRpxooZioPhC9QSsH5PWUm4Bn5fo0Vac3 ZhH1BW/n4nqXof462plaoaY8lmFb1qR/FPiUZ3rmz+QoI6Lkzmn72Uv337eO7KIWN5N4sOdfJsZ 2j2k6dzOwSpDhtNtt9AOnJmspKjaG+L5ch+CYzbqXtkWV6dG52Q6n+td6oq2ycNOtf0mXqZg3X/ Bk5g4TyTpi8LurjrvheeYvZGRlXMqbJvmIEkyD9MlUXHe39oNIExMo+D/NOUvFEej3Yex049/ak 0IFQyQtF3fk65++mMzh3bXAR7nqSHsIo/bcaqCAub+F3k1snzaxzoWDmLPHf3mYZ8jVbHxehABn vGJ08btXmPNGABpMfVg9Rs91bF6cx74R4fnKtUrruS1pDVL5KzdO89QXw8gb+uBqbtitTOhD8hv HW+mj+5DUhtoF7z7I1epJQrxI6+DWoAIGJvChfR9tNNmgae7cmK18k8RZZvjhqcwCUuu/pdtYgh /+aZUnyxCpLuThgx7ZW0ShU6KrQzmVx5aNUPPECdHCzYdOARIcWlFecTGqlsAhWNQKZWLgnSa3E yQQmCN98J3cniNHK803teYd57MLZNsUWGZwCbwkNaRrfi6cwoKWpjm8c8KG5R4oK2fEp6Rc12KQ xELScRlum+
- vCcMA==
-X-Developer-Key: i=brauner@kernel.org; a=openpgp; fpr=4880B8C9BD0E5106FC070F4F7B3C391EFEA93624
-Content-Transfer-Encoding: 8bit
+Mime-Version: 1.0
+Content-Transfer-Encoding: quoted-printable
+Content-Type: text/plain; charset=UTF-8
+Date: Mon, 14 Dec 2026 15:21:46 +0300
+Message-Id: <DNKG9WB2AG2G.4FAQY23R786F@verdict.gg>
+Subject: Re: [RFC PATCH] mm/ksm: use checksum to speed up page comparison
+From: "Vladimir Vdovin" <deliran@verdict.gg>
+To: "Vladimir Vdovin" <deliran@verdict.gg>, "David Hildenbrand (Arm)"
+ <david@kernel.org>
+Cc: <akpm@linux-foundation.org>, <chengming.zhou@linux.dev>,
+ <linux-kernel@vger.kernel.org>, <linux-mm@kvack.org>,
+ <pedrodemargomes@gmail.com>, <xu.xin16@zte.com.cn>
+X-Mailer: aerc 0.22.0
+References: <89e64c5d-f317-413e-9fa3-9b7e0a7f0f5f@kernel.org>
+ <20261210101704.54507-1-deliran@verdict.gg>
+ <7ea683d8-7286-4c68-9184-34cff78dc0ed@kernel.org>
+ <DNH2J5HH2W1C.19FNPFNCNRBBJ@verdict.gg>
+In-Reply-To: <DNH2J5HH2W1C.19FNPFNCNRBBJ@verdict.gg>
+X-Proofpoint-GUID: q0nR6-iepaixDnqhLMDpDS8SbjIUEuul
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjE0MDA0OSBTYWx0ZWRfX6jqr9ehIH+kl
+ h289wV5+/imvaoh0K1M7/3sA2KXlDiaWEVlB8vK/yxIE2DVQuLbr57ZO90Hfjyt10JA3dkivXLW
+ dbBeblJBjAVGRk/ThBGBecFd0k//4fYsZpNy/MJdi1RLOWTayIAU0bCimsEycLqnA+/FAnFq04K
+ 75Hh96wGD3BXvPaXYZAO2DmU8MUFgBLHI81fsrp+QSR5pRAQ8MrRBbXJNJogFoev1mt4HvfPs2Y
+ 7wlz0TLc4QxeCXYjSTZYmd+7Z4gbXiBC3HFWHuWDLoMAeKjHvpgouW9Jrahz4cgTK7/DjogQuQa
+ dXJoJrpsZqHx0Rx2QAPKQb9ruliSw2RrqPz83lZpi0sOtmFMwPhcwD0SCuuVPg=
+X-Proofpoint-ORIG-GUID: q0nR6-iepaixDnqhLMDpDS8SbjIUEuul
+X-Authority-Info-Out: v=2.4 cv=S4lMU4sP c=1 sm=1 tr=0 ts=6b1fdf5f
+ cx=c_apl:c_pps:t_out a=bsP7O+dXZ5uKcj+dsLqiMw==:117
+ a=bsP7O+dXZ5uKcj+dsLqiMw==:17 a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10
+ a=VkNPw1HP01LnGYTKEx00:22 a=fajnDIswKVxD1YtQT70F:22 a=M9Sav1zvfn_GK7Wt-FcF:22
+ a=atr5RPRqmeMRhrVb5FsA:9 a=QEXdDO2ut3YA:10
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjE0MDA0OSBTYWx0ZWRfX2JmJhPeimZGa
+ rUY5sFXXsfaWHX/Yphq6IAeyWNdBVpQld6ynpE8wlyogwYRI55C3L1EmZticRR03+41q3eWz2n1
+ ApX2PxffAXtkwCDOVUOg3OOC14oAESE=
+X-JNJ: AAAAAAABxsgsM4ihz1g5zGeeICc/qWjNiYcxmcCdyJwVKHAqgysPcKKeLipA+MIIYQOwGx
+ FlOeAd9rnseHXfcl7FSpp+FlBYFIjeYFBuuYPZABXX8D1CKdu/kHvfiOVF2/DIHAn5lj/2
+ In95kXfGNr5F0r5iMXGDOErTEk/0odRFQMwd24LGXC6EoWJol7KYSbnW5QLz0aPaYEsPSC
+ c3GbfU9bqLk7FenV8W24fYbYQMs/ozGrc/KIMtRmJgkFHRZoULe6JDenamRSyyJPky0Jm8
+ AaGe+q6/m9UpO+4P7fAZRB/4nzk3oLg80nah5tmu7RGbHFEEVL9jnpUtFTY3kQxohe1X5w
+ SaOB55zQmBw5I6A8/02ibp2Mm4HQfdLwDYZeoWKNExMWebP5p7Gc1xgbJkuxZxuXcKiswy
+ DXixN6I3k8TPIZuR4Zdxyt7Lvkd0nQpvqz8ZcUow0yem8a8rU+JwXIzhefVTmZYMnuG4WE
+ PhlGkxHkqh20zWyq70lWdBLpbgUHZPo6MCfs3s9n4CDGkUG3IrfLyX1mWFOEpx3PAt4N+R
+ TiyNnKnwEoMzT0dSMoXYguQKH3t1gOEDze2RyvMHbmC5A9lG7+IqkSR/g7e3fp2ORwNCav
+ ini+vJM7cr9ImgiP2qqXQRwjZZmP1pJD8OWEbhjCTU8MuNVqigCZvgpu1t8I8pWac9z9Zi
+ dkivnlQ1Db+1UahGxUOxbkGh79SgWlaejEjo0gbaS7EUtEmNN/kDerldgjOVHkjt0kuaF8
+ 2lbQQ40BpWOT6YwKZ/5Hl2qbiapq0N+u8A/+fQrzEcUvg4IA4+xZLFfZMJxMPfZBmG3gGA
+ HxQjrUpxl4NGR3IsxQiB0OaiqSTpDyKS9tzsC8HMjyTRxHEikQ2o9AeAF0UIb4SYaRtSM/
+ z48MiFFkba12akMizLf/k0u/r1dld96wE+uoZpPPZFjFzJvp/43sTsOyYXYeDScgzNTO8s
+ IE3eLGEgT6u63GBxk4+/5N0Fd+dFd2LOV88MsFPvNxBi0MjViIE+l70LL88ZFQMI68LiGI
+ fjgUXKqhkaxndqdj0McdJCMm7X2PetYESwWDKl13Ebg/nxQxcsTW7kVIndfNjr/62XXBOn
+ 3VH+f82/BgRChjmd6kmKGOUzXn3s3UnthZsniQGfIdkXDS80VcVOW5usR5WXaRHEONB1DE
+ FME+pIvZbeO1+4C0xWCPBuzZEfg7wC3bQj5De6OWe8NiD2xQgFDnqXGCwzTC0nXXaTXWCm
+ bzIaBGIglkiRdko5bj77zjCp7D3GQqJzQRkBesGpj/xVPFRKop1yCdHSnGs7TjL2pUFx2g
+ UF/oQ9
 
-On Tue, Dec 01, 2026 at 09:29:20PM +0530, Nitesh Shetty wrote:
-> A new dma_buf_io_tag() file operation returns a tag for the device a
-> file does I/O to, or 0 if it can't do dma-buf I/O.
-> One registration serves all files with the same tag.
+Hi David, Pedro,
 
-No, please stop piling on ever more file operations just for dmabuf. I
-granted one which seemingly also got merged last cycle without an
-explicit ack from any VFS people. This is annoying enough already and
-next time I'll revert this.
+I also measured ksmd on a busier hypervisor running the RFC. The host
+has 128 CPUs and 755 GiB of RAM.
 
-Now you keep piling on. First taking a rare FMODE_* bit and that got
-dropped thankfully. Now a second file operation. What's up for next
-cycle? Three more file operations and a couple more FMODE_* bits?
+In one hour, ksmd made 210 million page visits and completed six full
+scans. That took 400 seconds of CPU time, or about 11% of one CPU. KSM
+was already saving about 33 GiB when the measurement started.
 
-You already have ->init_dma_buf_io_ctx(). The tag only exists to answer
-whether the file's data is still on the device the buffer was registered
-for.
-
-But that can be answered where the bio is built? iomap knows the device
-for each extent and the block layer can simply refuse a dma-buf bio for
-a disk the buffer wasn't registered on.
-
-That was even part of the first XFS RFC. Then a registration can be
-used with any file whose I/O ends up on that disk and you don't need a
-tag at all. Why is that not a design that's acceptable?
-
-And whether a file can do dma-buf I/O at all is answered by it
-implementing ->init_dma_buf_io_ctx().
-
-So ->init_dma_buf_io_ctx() stays the one and only method. No second
-method, no FMODE bit and nothing in struct file unless there are
-convincing arguments why this doesn't work.
-
-And even then, at least have the decency to do something like:
-
-int (*dma_buf_io)(struct file *file, struct dma_buf_io_ctx *ctx,
-                  enum dma_flags_t);  /* DMA_BUF_IO_INIT, DMA_BUF_IO_CHECK */
-
-and stop bloating file operations.
+Thanks,
+Vladimir
