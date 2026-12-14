@@ -1,62 +1,111 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=205.220.168.131
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797254440;
-	b=PCKnaYPfqOBSYz7KrYHfst1DpgHNPRLgB4S5TSEzKzWnmSxlJXFrbSts5tY3WFPw1wvJ
-	 wdkNbQy0dstKUhvj4zxpG0glHgJMq8CWvS60RX8JdZEhASCVsyVzTYTd1ZXoD+ldAcXVJ
-	 hHrgcsBFLFpVk9m0zE9k+6UqGwnfRIdUC+u+9eS2ge0OXPFhA6PaEnp7Ymt7fPJdkULb9
-	 lqY1k+UJyRBe4oVXJU/ow6J7cw4iNkXwhRvFZaFToS69M9FlHSV4TpncVh/w7YcfGI/eM
-	 aAYNoRYuIVvuEdrX1mfHsaSM96Zk5cn98zFygVZGVNJe8+6wupZZODFOcuzzbPnyqNg==
+	t=1797254446;
+	b=48eEICFQONdmjbge2FbRacxGMNo5IScpwBjKDYiRY+sOotO686JEkwg/XP5b/GivD3dg
+	 A0xiO1TkHQuUpaE6F0OmmYYBFJHHJ12nSAyTV4mvLOHsPc0kOEX3aXmJcdr+bJZtSBwHE
+	 fd32APahUEM3SlRs85h/6FU0ye01jikqjJIQeYtVyn2Es5EnFhi2DNPAcERSuFFaI6FJJ
+	 5G6V8QoUyPmpuqCr4yi0UGnkisipedCIRrl5xX/wHGRGg9OtvRqSF3SwRqvQH0xbw8mXp
+	 Lq/5ASGhvcKiETpG7bn+q1LzGzz117NmZzOlhD/zvJnD8O8l67iNDSYSumsaLQQXWSg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797254440;
-	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
-	 In-Reply-To:References:X-sashiko-severity:Content-Type:
-	 Content-Transfer-Encoding:MIME-Version;
-	bh=e2zVILQuVfHIwWhLxhwJyzRzbTZrHWQTzNNvKz3m+Fc=;
-	b=xxYLgxiZDG9HPysz3slPor9Ijzi6tvKmpHo4Jjn4+dASGOTTgrZ9rgjIvEQsjQnDzz7G
-	 1dhpZEuIpxYCxpckyVcyAeoNtH8mycYDMvPP3BbFY8nnMt4FLRe/+xPY7do7fub88Q8Qa
-	 N3sJTClU0T8HmnRw/o108uAAKRmPdKE9HVl4MtNT2JV+nMBhv92CM8bb2dT6UVnbWRxUK
-	 SJpUW7QPpM2qiPUdatkVjzW6g/23a0ItdNfakcxduVAUnZy2FzOgslp18p5mR5b6RKUAo
-	 ZX8W2kYVWO8ZVNAVh4HcrZ54+r0JxMVpNZ4jmNewxdRbgFNXzXzU/Ts8YIalNJfdeRw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797254446;
+	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:
+	 DKIM-Signature:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:X-Received:Received:Message-ID:
+	 Date:MIME-Version:User-Agent:Subject:To:Cc:References:
+	 Content-Language:From:In-Reply-To:Content-Type:
+	 Content-Transfer-Encoding:X-Authority-Analysis:X-Proofpoint-GUID:
+	 X-Proofpoint-ORIG-GUID:X-Proofpoint-Spam-Details-Enc:
+	 X-Proofpoint-Spam-Info:X-Proofpoint-Virus-Version:
+	 X-Proofpoint-Spam-Details;
+	bh=BrcdpdlrjqfwskiXQMAJ47SrvbT2ZI6XjkElrAGHRiU=;
+	b=jNMzyRmWNm6fWpKV0zzVNCWn4VpKPw47EQRhUflibk3PVVgAR0rdY83AlO6TGqLRL10F
+	 cl/epFJmgzTloKOpt397/fORRecPqK9bNM8vlBgEO4NzFj611rQ9rQgRx//TEZg5piIiZ
+	 vIIZa8cNx604PUl3aOdZvhwlPRGtigtf2E3W+ayJyW25FZ5xRK8RCh/oupy+X5lFb4L30
+	 BP0zoId8B2IU+HL+tLo73XcHyY/H9p6K8vNUo9jCHtXTpRNtUV3zzy3jphERECVamPx9D
+	 dGMqBSYlTTE1DDSb458NsHyFn9fDM8X3DySjCJqiiLo3S9hPyU2DMb/QH108nv2Ugzg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="YqHZ/1kQ";
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=oss.qualcomm.com;
+	spf=pass smtp.mailfrom=oss.qualcomm.com;
+	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=ZXFT5AZ7;
+	dkim=pass header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=aKXBB0Tg;
+	arc=none smtp.remote-ip=205.220.168.131
+Received: from mx0a-0031df01.pphosted.com (mx0a-0031df01.pphosted.com [205.220.168.131])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 32C43606A31D;
-	Mon, 14 Dec 2026 13:20:40 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D56EE606A32C
+	for <linux-kernel@vger.kernel.org>; Mon, 14 Dec 2026 13:20:45 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D56EE606A32C
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.qualcomm.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oss.qualcomm.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=YqHZ/1kQ
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 1D5AC1F01563;
-	Mon, 14 Dec 2026 13:20:39 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797254440;
-	bh=e2zVILQuVfHIwWhLxhwJyzRzbTZrHWQTzNNvKz3m+Fc=;
-	h=Subject:From:To:Cc:Date:In-Reply-To:References;
-	b=YqHZ/1kQTJ75s+MS4yi2iAo441HE86MiLl0/UgZm/LUMOYFDSlj26bOOe2lCzfqgc
-	 bSiLEnjZ27FoOPc9jhx6IgXjJWgTfTCGS9oI6TCHVCHw/UsftlvxkOTwAfhgPqeXbu
-	 M+n8GP5rZQwtLtVnWbbMju3uRb7ZqsKrG+m/B76JsN9LuaElmBxr/TJOID3MO/TRXJ
-	 D9vt1QmfnjjaqXWG1bkAjBPjaZ8pT5zhnfk094PAuB69HMWWQRCNlFyVt4sQ24Hq5y
-	 PkaJcMhBWgtBkfUSNQ1D+0F5HljIz2CDjvmaOxlBaqlIPDgL/FlceiVFQE2Diu+9uj
-	 5vuQfstWTsN1g==
-Subject: Re: [PATCH net-next v13 1/3] dt-bindings: net: Add Cortina CS7542
- network engine
-From: netdev-bot+sashiko@kernel.org
-To: filipp.dunsky@gmail.com
-Cc: andrew+netdev@lunn.ch, davem@davemloft.net, edumazet@kernel.org,
- kuba@kernel.org, pabeni@redhat.com, robh@kernel.org, krzk+dt@kernel.org,
- conor+dt@kernel.org, linusw@kernel.org, p.zabel@pengutronix.de,
- ulli.kroll@googlemail.com, linux@armlinux.org.uk, devicetree@vger.kernel.org,
- linux-arm-kernel@lists.infradead.org, willemb@google.com,
- netdev@vger.kernel.org, linux-kernel@vger.kernel.org
-Date: Mon, 14 Dec 2026 13:20:38 +0000
-Message-ID: <179725443864.3136.16029236760199551252@kernel.org>
-In-Reply-To: <20261210-b4-cs7542-ethernet-v13-1-025bff965171@gmail.com>
-References: <20261210-b4-cs7542-ethernet-v13-1-025bff965171@gmail.com>
-X-sashiko-severity: Low
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 8bit
+	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=ZXFT5AZ7;
+	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=aKXBB0Tg
+Received: from pps.filterd (m0279865.ppops.net [127.0.0.1])
+	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BEBHEHS1586977
+	for <linux-kernel@vger.kernel.org>; Mon, 14 Dec 2026 13:20:45 GMT
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
+	cc:content-transfer-encoding:content-type:date:from:in-reply-to
+	:message-id:mime-version:references:subject:to; s=qcppdkim1; bh=
+	BrcdpdlrjqfwskiXQMAJ47SrvbT2ZI6XjkElrAGHRiU=; b=ZXFT5AZ7Wf09Rt7y
+	pvvq+ctuQOyKe9yyK1gwBYc7FJthpVtVSVB1OxTzayXA+OaT/6XKJPCGnjHxzReH
+	+6W23FLFiSPBCjV25tYqjPGuHTKwHs6/kfkMqxLWxutHQScSE+zefFHTOTZpxrOD
+	qahzWUdkLJVE2mfE0hsJltS9M9JJ720ERy1TkpeQBZQo0YmGNGkpIN9EpNM5BP8X
+	XukG2St6H91ksj63fbm+S/1Omk+O58JHUpvKRia1hbrhf6nBijzSbiVYndbzqONy
+	0nsumSHFs534+bCPZQ+l3OtFsPTATWvRVFEbeFev+XF0bWjXLAIzyceXE2/vB4YP
+	La5YCA==
+Received: from mail-vs1-f72.google.com (mail-vs1-f72.google.com [209.85.217.72])
+	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jje988ppg-1
+	(version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
+	for <linux-kernel@vger.kernel.org>; Mon, 14 Dec 2026 13:20:44 +0000 (GMT)
+Received: by mail-vs1-f72.google.com with SMTP id ada2fe7eead31-7cc450e6e1aso120754137.2
+        for <linux-kernel@vger.kernel.org>; Mon, 14 Dec 2026 05:20:44 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=oss.qualcomm.com; s=google; t=1797254444; x=1797859244; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:in-reply-to:from
+         :content-language:references:cc:to:subject:user-agent:mime-version
+         :date:message-id:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=BrcdpdlrjqfwskiXQMAJ47SrvbT2ZI6XjkElrAGHRiU=;
+        b=aKXBB0TgbnX0WcNKtUaUW2meis/rzBXRK50iUPiLDmlo4CRLlgJp7xJjYI1S1Uk5kv
+         Yphnp+f67PgSeij3WS5ZQ2Rs6++MyiSU5tGJRkjcFCQ+dgI8N6hHLXI9HllaPT9vtAzs
+         +GK1ClpFLDQfUKF367KEHo0XQ8cOSN4KaMXrD67IDa/bnsQaa1OOrYxH0DclkXJzN86v
+         Ll/eYd5SNhkOveLrZkjMrOhE7YuOjNfZhMkAqvwB2jzG8GQoPW77PCa2Xz+fcvRDO389
+         vgCzkBJH+/ynFqx3axiA94+Hic+XYrsKFM2Ob3cV7YRYlKq2xPk34D7rIIrqZMi4T6rS
+         uSKg==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797254444; x=1797859244;
+        h=content-transfer-encoding:content-type:in-reply-to:from
+         :content-language:references:cc:to:subject:user-agent:mime-version
+         :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=BrcdpdlrjqfwskiXQMAJ47SrvbT2ZI6XjkElrAGHRiU=;
+        b=cBZ4Bi7NjQUEPWGre+y/HIi6cknijDXsrioLoemA4hOZ4tf3j+SyEAZ/bxgKOT3Cu9
+         PNEaXEmBly3jo0stVskAn3KXOJD++czJWCmaJaXdQnlRv57w91/o+pyAj8Vp35ZzDDCe
+         6mMiBfUVf5vc47TbeHlSkSTeGxzlUopsV0JUHXVniqao0scJKj0h44lp7/lgkYvpiAhA
+         XBJql6zcyxo4RaDMPtgEGQLBIoQxTZq5DwdxjHQhXw7ks9EeCwKkUkripnC9ZCblMw+V
+         Gee4FXC/41PX54XVL//mDaJs9dZhssZJDQzprXMsdkEjdpoJ8Xlh4oZxHjkYtwevQ9S3
+         IwkA==
+X-Forwarded-Encrypted: i=1; AL+hErHSKtOAshEWGN62BxsytAtu3uogh1fDeIFytU360MbxMWbwjs/TaPF0jXDk3o9prbb3TCPxntD4BdIkcjw=@vger.kernel.org
+X-Gm-Message-State: AB4q+uGoT6gSDMMKW/0n5ncQ7fswyBuvU3CSkSPzgA0bupQPlbh+tdiv
+	2I7OVnLcT2NTIfQtcDjYJRnJrhjpOEiasd3gHU9nHydKrdct2g0ujpJnBSgIS73vUg8A6CNFhrC
+	HyAkVlZecAXtkK2ougOFEo+oQNgoXk5nTs1Wlr5WDYpuiUdwWVzc+vAjVitqXCKJnd2c=
+X-Gm-Gg: AZFdTZciC3Z2hr9v+l9iWyV7CcMs8GeoVE8uLlJg3Al2JQRfM+7FoekDoSdvac5niWQ
+	fuF1uUNChE2NIOc+/3MW+dVxkErKiXN14W+OzAvXJZ40N9eBALReFXisGEUmtunGg8bR9wl76Om
+	Bnr23xQRVpvmFhRSudXCwqiFUJOQk+o5AnijO3NV0be87YVOc+Ue06bRv7zZ27Fl4NvAjntSHCw
+	etMPahi04rkkSGYZzW44kXgER94lK9bTtgWmBsMDe+qK48bKFTpR8Lpgw4QuUnma/ezZSgUS0xc
+	2hWKMy+EED8+UBiNGfnnbU2GNKh1wRQJNdapWwcbxoin6DBjlhO4X6qZ0jt/6b83O40lCXyvIbj
+	yF+NPeY3LcaCpjO2NoH3cab2rZVNOwj72xYsxrTRPHv5Cu7y8Uz8lnZFd2EwQDy1nYG4Tm20=
+X-Received: by 2002:a05:6122:511a:10b0:5f0:4838:5672 with SMTP id 71dfb90a1353d-5f17c744d75mr3118985e0c.0.1797254444093;
+        Mon, 14 Dec 2026 05:20:44 -0800 (PST)
+X-Received: by 2002:a05:6122:511a:10b0:5f0:4838:5672 with SMTP id 71dfb90a1353d-5f17c744d75mr3118965e0c.0.1797254443676;
+        Mon, 14 Dec 2026 05:20:43 -0800 (PST)
+Received: from [192.168.226.72] ([178.235.128.140])
+        by smtp.gmail.com with ESMTPSA id a640c23a62f3a-c560168125csm179435366b.3.2026.12.14.05.20.41
+        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+        Mon, 14 Dec 2026 05:20:42 -0800 (PST)
+Message-ID: <17984956-f65e-424a-9c74-c3289dd7f0ec@oss.qualcomm.com>
+Date: Mon, 14 Dec 2026 14:20:40 +0100
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -66,357 +115,69 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH v2 1/2] arm64: dts: qcom: msm8937: Fix CPU4 thermal trip
+ point type
+To: Krzysztof Kozlowski <krzysztof.kozlowski@oss.qualcomm.com>,
+        Bjorn Andersson <andersson@kernel.org>,
+        Konrad Dybcio <konradybcio@kernel.org>,
+        Abel Vesa <abelvesa@kernel.org>, Rob Herring <robh@kernel.org>,
+        Krzysztof Kozlowski <krzk+dt@kernel.org>,
+        Conor Dooley <conor+dt@kernel.org>, Dang Huynh <danct12@riseup.net>,
+        =?UTF-8?B?QmFybmFiw6FzIEN6w6ltw6Fu?= <barnabas.czeman@mainlining.org>,
+        Dmitry Baryshkov <dmitry.baryshkov@oss.qualcomm.com>,
+        Bhupesh Sharma <bhupesh.sharma@linaro.org>,
+        linux-arm-msm@vger.kernel.org, devicetree@vger.kernel.org,
+        linux-kernel@vger.kernel.org
+Cc: Sashiko <sashiko-bot@kernel.org>, stable@vger.kernel.org
+References: <20261112120030.99510-3-krzysztof.kozlowski@oss.qualcomm.com>
+Content-Language: en-US
+From: Konrad Dybcio <konrad.dybcio@oss.qualcomm.com>
+In-Reply-To: <20261112120030.99510-3-krzysztof.kozlowski@oss.qualcomm.com>
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 7bit
+X-Authority-Analysis: v=2.4 cv=b9gncdGx c=1 sm=1 tr=0 ts=6b1fed2d cx=c_pps
+ a=DUEm7b3gzWu7BqY5nP7+9g==:117 a=PRfkaYvzSr8QmIIGAkY2Sg==:17
+ a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10 a=s4-Qcg_JpJYA:10
+ a=VkNPw1HP01LnGYTKEx00:22 a=u7WPNUs3qKkmUXheDGA7:22 a=Um2Pa8k9VHT-vaBCBUpS:22
+ a=c92rfblmAAAA:8 a=VwQbUJbxAAAA:8 a=EUspDBNiAAAA:8 a=nT8EIW_gvmIwDm9hc3oA:9
+ a=QEXdDO2ut3YA:10 a=-aSRE8QhW-JAV6biHavz:22 a=GvGzcOZaWPEFPQC_NcjD:22
+X-Proofpoint-GUID: Xc0u85p9HVxBQzMAJz7y8BvEIUxS3h4_
+X-Proofpoint-ORIG-GUID: Xc0u85p9HVxBQzMAJz7y8BvEIUxS3h4_
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjE0MDA1MyBTYWx0ZWRfXxbhB1QotaTKv
+ bntGjBfkKHKvgjlOVUP0DcGFlKyKg2YqlUu5Q2NTMJRpUYHNmN3/Hz1gBT2CU1J2Q7/BY0ybvsl
+ CvSJB7yv27vCWQupe2eLGVDllZGghY2Y4VDFPWRotKtAmgovsm17QRbb1fWNKx556gM9w4Up6Cm
+ 4sKBD+cl0nariGA9VLb3gxAXwCGcK8c31vhWAMXm4hgs76EGPBXL8M1yylusRm3SkpsW/KwVNCW
+ gqFupjkvggyrnFD3XIqd3Ef9WPM5t4jiDCpH6xmN7LF2q4eQGKSXcg27PVwLibWyN8klws0m+jN
+ /FPXqxD6PJsZZf24mjTh+fWFQwlFUB1B9z9pSlc5XL0hJ+dNgdlMtyjEGt0NkC40v+wdm32hj1u
+ BMef0KBCUqzjYFcsLliP65RwF6NGQjKcDFNq/vGFdFPuL5/8q7hhMlFeaonokj9kdVwDeb+dc2B
+ CBeHg+QHLBkNIerL7kQ==
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjE0MDA1MyBTYWx0ZWRfX58EumBv8+23n
+ L1CbhllZ0ntA+cZm1rTCs7W7d6ncOgPGhEsaaKsCyTbXY08nxYgA6lYx1LafoJWt9T8YDsje9O4
+ +VQVme8HrWP2jio8Z8HaNLyuy3MfRUI=
+X-Proofpoint-Virus-Version: vendor=baseguard
+ engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
+ definitions=2026-12-14_03,2026-12-12_02,2025-10-01_01
+X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
+ phishscore=0 adultscore=0 bulkscore=0 spamscore=0 clxscore=1015
+ lowpriorityscore=0 malwarescore=0 priorityscore=1501 impostorscore=0
+ suspectscore=0 classifier=typeunknown authscore=0 authtc= authcc=
+ route=outbound adjust=0 reason=mlx scancount=1 engine=8.22.0-2612040000
+ definitions=main-2612140053
 
-Thank you for your contribution! Sashiko AI review found more severe
-issue(s) in other patches of this series. This mail is only an FYI, in case
-you want to address the nit picks below when you respin.
+On 11/12/26 1:00 PM, Krzysztof Kozlowski wrote:
+> CPU4 thermal zone, unlike the rest CPU5-7, has reversed types for
+> 75 and 85 *C trips: the "passive", not "hot" should be used for alert
+> triggering cooling device.  Wrong types could cause missing thermal
+> throttling of CPU4.
+> 
+> Reported-by: Sashiko <sashiko-bot@kernel.org>
+> Closes: https://sashiko.dev/#/bug/linux-3ae74c01-648b-445f-9a65-114b2d3b2ac6
+> Fixes: a829f6f2e8a7 ("arm64: dts: qcom: Add initial support for MSM8937")
+> Cc: <stable@vger.kernel.org>
+> Signed-off-by: Krzysztof Kozlowski <krzysztof.kozlowski@oss.qualcomm.com>
+> ---
 
-Low priority / nit picks for your consideration:
+Reviewed-by: Konrad Dybcio <konrad.dybcio@oss.qualcomm.com>
 
-- [Low] The example in
-  Documentation/devicetree/bindings/net/cortina,cs7542-ethernet.yaml…
-- [Low] The binding defines no clocks, clock-names or power-domains for
-  the network engine (NI, FE, QM, TM, SCH, DMA, XRAM) or its three RGMII…
-- [Low] The binding lists exactly three interrupts (lines 44-48), all
-  per-GMAC CPU RX-queue interrupts named eth0-eth2.
-- [Low] dt-bindings: net: missing blank line before fixed-link child node
-  in example
-- [Low] dt-bindings: net: cortina,global-syscon ordered before standard
-  properties
-
---
-
-dt-bindings: net: Add Cortina CS7542 network engine
-
-This adds a YAML binding for the Cortina CS7542 network engine. It
-describes seven register windows, three per-GMAC RX interrupts, seven
-resets, a global syscon phandle, a reserved queue-manager memory region
-and up to three ethernet-port child nodes.
-
-Link: https://patch.msgid.link/179689732708.3148.2299114981460369238@kernel.org
-Link: https://patch.msgid.link/20261208-cs7542-syscon-v7-0-94bc3b586968@gmail.com
-
-> diff --git a/Documentation/devicetree/bindings/net/cortina,cs7542-ethernet.yaml b/Documentation/devicetree/bindings/net/cortina,cs7542-ethernet.yaml
-> new file mode 100644
-> index 0000000000000..0626e7266cb7b
-> --- /dev/null
-> +++ b/Documentation/devicetree/bindings/net/cortina,cs7542-ethernet.yaml
-> @@ -0,0 +1,157 @@
-
-[ ... ]
-
-> +  interrupts:
-> +    items:
-> +      - description: GMAC0 CPU receive queue interrupt
-> +      - description: GMAC1 CPU receive queue interrupt
-> +      - description: GMAC2 CPU receive queue interrupt
-
-[Severity: Low]
-Does the engine have other interrupt outputs that belong here?
-
-The driver in this series, drivers/net/ethernet/cortina/cs752x_ne.c,
-defines its own DMA-LSO interrupt status and enable registers:
-
-    #define DMA_LSO_INTERRUPT_0             0x1d0
-    #define DMA_LSO_INTENABLE_0             0x1d4
-    #define DMA_LSO_TXQ_INTERRUPT(q)        (0x228 + (q) * 8)
-    #define DMA_LSO_TXQ_INTENABLE(q)        (0x22c + (q) * 8)
-
-The driver masks these during DMA init. cs_ne_ni_init() also clears an
-engine-level interrupt enable in the global syscon:
-
-    ret = regmap_write(ne->global, GLOBAL_NETWORK_ENGINE_INTENABLE_0, 0);
-
-TX completions are instead reaped from a 200 us hrtimer
-(cs_ne_tx_timer).
-
-Documentation/devicetree/bindings/writing-bindings.rst says "if a device
-has an interrupt, then include the interrupts property even if the driver
-is only polled mode."
-
-If the DMA-LSO/TXQ or engine-level sources have their own GIC lines,
-could they be listed here, for example as optional items? If they are
-ORed into the three RX lines, could the description say so?
-
-[ ... ]
-
-> +required:
-> +  - compatible
-> +  - reg
-> +  - reg-names
-> +  - interrupts
-> +  - interrupt-names
-> +  - cortina,global-syscon
-> +  - resets
-> +  - reset-names
-> +  - memory-region
-> +  - "#address-cells"
-> +  - "#size-cells"
-> +
-> +additionalProperties: false
-
-[Severity: Low]
-Does this engine really have no clock inputs and no power domain?
-
-The binding defines no clocks, clock-names or power-domains. Because of
-additionalProperties: false, a DTS can't describe them either. That would
-be unusual for a block with seven register windows, a packet DMA and
-three RGMII MACs.
-
-writing-bindings.rst asks for bindings to be complete even if a driver
-doesn't support some features. The driver in this series doesn't use clk
-or pm_runtime at all. It assumes firmware has left the engine clocked
-before it releases the resets and accesses the NI/DMA/QM registers.
-
-If the hardware does have gateable clocks, adding a required clocks
-property later would break existing DTBs. If there are none, could the
-binding description or the commit message say so?
-
-> +
-> +examples:
-> +  - |
-> +    #include <dt-bindings/interrupt-controller/arm-gic.h>
-> +    #include <dt-bindings/reset/cortina,cs7542-reset.h>
-
-[ ... ]
-
-> +        cortina,global-syscon = <&global>;
-> +        resets = <&global CS7542_RESET_NI>,
-> +                 <&global CS7542_RESET_FE>,
-> +                 <&global CS7542_RESET_TM>,
-> +                 <&global CS7542_RESET_SCH>,
-> +                 <&global CS7542_RESET_QM>,
-> +                 <&global CS7542_RESET_DMA>,
-> +                 <&global CS7542_RESET_NI_XRAM>;
-
-[Severity: Low]
-Can dt_binding_check build this example?
-
-include/dt-bindings/reset/cortina,cs7542-reset.h is not in the tree at
-this commit, and it is still missing at the end of this series. The only
-Cortina header in include/dt-bindings/reset/ is cortina,gemini-reset.h.
-The CS7542_RESET_* macros used above are not defined anywhere else
-either.
-
-The commit message names the dependency:
-
-  The reset IDs in the example are defined by the Cortina
-  CS7542 global-controls series v7.
-
-If this patch is applied without that series, cpp fails on the example.
-For example, net-next could take this series before the reset/SoC tree
-merges the header.
-
-The cortina,global-syscon phandle and the resets also point at a &global
-provider that has no schema in the tree. That means #reset-cells and the
-provider's compatible can't be checked.
-
-Could the header be carried in this series, or could the merge order be
-stated explicitly?
-
-[ ... ]
-
-> @@ -0,0 +1,157 @@
-> +# SPDX-License-Identifier: (GPL-2.0-only OR BSD-2-Clause)
-> +%YAML 1.2
-> +---
-> +$id: http://devicetree.org/schemas/net/cortina,cs7542-ethernet.yaml#
-> +$schema: http://devicetree.org/meta-schemas/core.yaml#
-> +
-> +title: Cortina Systems CS7542 network engine
-> +
-> +maintainers:
-> +  - Fil Dunsky <filipp.dunsky@gmail.com>
-> +
-> +description: |
-> +  The CS7542 network engine contains three GMACs, the network interface (NI),
-> +  forwarding engine (FE), queue manager (QM), traffic manager (TM), scheduler,
-> +  CPU XRAM interface and packet DMA. The DMA-LSO and DMA-SSP functions
-> +  share a register block and reset line.
-> +  The three GMAC station addresses share their first five bytes in NI
-> +  registers; only the last byte is independent for each port.
-> +
-> +properties:
-> +  compatible:
-> +    const: cortina,cs7542-ethernet
-> +
-> +  reg:
-> +    items:
-> +      - description: NI registers
-> +      - description: Complete DMA-LSO and DMA-SSP registers
-> +      - description: FE registers and indirect table interfaces
-> +      - description: QM registers
-> +      - description: TM registers
-> +      - description: Scheduler registers
-> +      - description: CPU XRAM
-> +
-> +  reg-names:
-> +    items:
-> +      - const: ni
-> +      - const: dma
-> +      - const: fe
-> +      - const: qm
-> +      - const: tm
-> +      - const: sch
-> +      - const: xram
-> +
-> +  interrupts:
-> +    items:
-> +      - description: GMAC0 CPU receive queue interrupt
-> +      - description: GMAC1 CPU receive queue interrupt
-> +      - description: GMAC2 CPU receive queue interrupt
-> +
-> +  interrupt-names:
-> +    items:
-> +      - const: eth0
-> +      - const: eth1
-> +      - const: eth2
-> +
-> +  cortina,global-syscon:
-
-[Severity: Low]
-Could cortina,global-syscon move after the standard properties?
-
-dts-coding-style.rst orders node properties as compatible, reg,
-ranges, then standard properties without a vendor prefix, then
-vendor-specific properties, then status. writing-schema.rst asks for
-the properties map and the required list of a schema to follow the
-same order.
-
-Here the vendor property sits ahead of resets, reset-names,
-memory-region, #address-cells and #size-cells in the properties map,
-in the required list and in the example node. In the example,
-_property_bucket() puts cortina,global-syscon in the vendor-specific
-bucket and resets in the standard bucket. As a result,
-check_property_order() in scripts/dtc/dt-check-style reports resets
-as out of canonical order in strict mode. submitting-patches.rst
-expects the example in a new binding to pass that check without
-warnings.
-
-Moving cortina,global-syscon after #size-cells in all three places
-should resolve it. There is no runtime impact; this is only about the
-schema and example layout.
-
-> +    $ref: /schemas/types.yaml#/definitions/phandle
-> +    description: Global control syscon for network drive strength and status.
-> +
-> +  resets:
-> +    items:
-> +      - description: Network interface reset.
-> +      - description: Forwarding engine reset.
-> +      - description: Traffic manager reset.
-> +      - description: Scheduler reset.
-> +      - description: Queue manager reset.
-> +      - description: Shared DMA-LSO/SSP reset, exclusively owned by this consumer.
-> +      - description: Network interface XRAM reset.
-> +
-> +  reset-names:
-> +    items:
-> +      - const: ni
-> +      - const: fe
-> +      - const: tm
-> +      - const: sch
-> +      - const: qm
-> +      - const: dma
-> +      - const: xram
-> +
-> +  memory-region:
-> +    maxItems: 1
-> +    description: Reserved no-map DDR region used by the packet queue manager.
-> +
-> +  "#address-cells":
-> +    const: 1
-> +
-> +  "#size-cells":
-> +    const: 0
-> +
-> +patternProperties:
-> +  "^ethernet-port@[0-2]$":
-> +    type: object
-> +    $ref: ethernet-controller.yaml#
-> +    unevaluatedProperties: false
-> +    properties:
-> +      reg:
-> +        maxItems: 1
-> +      phy-mode:
-> +        enum: [rgmii, rgmii-id, rgmii-rxid, rgmii-txid]
-> +    required:
-> +      - reg
-> +      - phy-mode
-> +
-> +required:
-> +  - compatible
-> +  - reg
-> +  - reg-names
-> +  - interrupts
-> +  - interrupt-names
-> +  - cortina,global-syscon
-> +  - resets
-> +  - reset-names
-> +  - memory-region
-> +  - "#address-cells"
-> +  - "#size-cells"
-> +
-> +additionalProperties: false
-> +
-> +examples:
-> +  - |
-> +    #include <dt-bindings/interrupt-controller/arm-gic.h>
-> +    #include <dt-bindings/reset/cortina,cs7542-reset.h>
-> +
-> +    ethernet@f0010000 {
-> +        compatible = "cortina,cs7542-ethernet";
-> +        reg = <0xf0010000 0x500>, <0xf0090000 0x800>,
-> +              <0xf0020000 0x4000>, <0xf0030000 0x400>,
-> +              <0xf0040000 0x800>, <0xf0060000 0x100>,
-> +              <0xf0400000 0x100000>;
-> +        reg-names = "ni", "dma", "fe", "qm", "tm", "sch", "xram";
-> +        interrupts = <GIC_SPI 37 IRQ_TYPE_LEVEL_HIGH>,
-> +                     <GIC_SPI 38 IRQ_TYPE_LEVEL_HIGH>,
-> +                     <GIC_SPI 39 IRQ_TYPE_LEVEL_HIGH>;
-> +        interrupt-names = "eth0", "eth1", "eth2";
-> +        cortina,global-syscon = <&global>;
-> +        resets = <&global CS7542_RESET_NI>,
-> +                 <&global CS7542_RESET_FE>,
-> +                 <&global CS7542_RESET_TM>,
-> +                 <&global CS7542_RESET_SCH>,
-> +                 <&global CS7542_RESET_QM>,
-> +                 <&global CS7542_RESET_DMA>,
-> +                 <&global CS7542_RESET_NI_XRAM>;
-> +        reset-names = "ni", "fe", "tm", "sch", "qm", "dma", "xram";
-> +        memory-region = <&qm_reserved>;
-> +        #address-cells = <1>;
-> +        #size-cells = <0>;
-> +
-> +        ethernet-port@1 {
-> +            reg = <1>;
-> +            /* Fixed MAC-to-switch link; peer inserts RX/TX clock delays. */
-> +            phy-mode = "rgmii-id";
-> +            fixed-link {
-> +                speed = <1000>;
-> +                full-duplex;
-> +            };
-> +        };
-> +    };
->
-
-[Severity: Low]
-Should there be a blank line between phy-mode and the fixed-link
-subnode here?
-
-Documentation/devicetree/bindings/dts-coding-style.rst asks for each
-child node to be preceded by a blank line, and
-Documentation/devicetree/bindings/submitting-patches.rst says the
-example DTS in a new binding should pass scripts/dtc/dt-check-style
-in strict mode without warnings.
-
-check_required_blank_lines() in that script flags any child node
-opening line that directly follows a property. The fixed-link node
-under ethernet-port@1 comes straight after phy-mode = "rgmii-id";
-so the strict check warns on every run.
-
-This has no runtime effect, but could the example be made clean
-before the binding lands?
-
--- 
-Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261210-b4-cs7542-ethernet-v13-0-025bff965171%40gmail.com
+Konrad
