@@ -1,78 +1,81 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=198.175.65.15
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797253840;
-	b=A6bcwqsuMYuD4M1bwvuuj15O1zMMu2JCAVMq4pDWC/Z1fQz0Ndgj1R+cV4XcwAmAiYaS
-	 aRT6iQd0jLwJ2PYke0xQR+vbobmEzFrmTiHkiXIvh4vxC4Gfk07dI5VbLZ8aTCq+0N1Fp
-	 qPcXsfjYTbfqs2O1yL0R8Cn4GOj7PZP7AeudomhA0EXTBtwG4Ui6F70JBboU8/RQ67Epc
-	 +VP2VYUZggS9o6N4HqLsksDmSObz2dEd23UQI04EnNRHV1GYxBzu+rH/lVmSpEyC8oLYp
-	 ddnfluj6AmipsHDcKy2v7m5+cW3hPwLVkqIgOU50coU8rtJeYvN9oAYcJUC6fOHHf1g==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797253840;
-	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
-	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
-	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:From:Date:To:cc:
-	 Subject:In-Reply-To:Message-ID:References:MIME-Version:Content-Type;
-	bh=RZY83YWEsR00sPwwWGIRnDqSnCvmz6Zqbi6khJg+m/g=;
-	b=DyNlfi7IrrTXqTkj5s2oaMC7F7NU0E8b9jVgP/tEGbZo6MZfIqPaUC/zuRudrU13NCrb
-	 JTyc/jdroA+zzuqzDYUiVqYPvEHSNHbJ8o58A03w5GVQLQFJYFJH6n93HvHCEo/mX7zk6
-	 p3j8/tz/vtr7Dc33D8KE2IPEJhaL1HdqbzwlyhmQsu7lJmUUdhhyodNmVvbs7+KO55KTB
-	 KKxrW7uO3AR1nP55smDMyQ/hm+0Jacw9LPUhEgFVukZRDAzr7dHLxRxisJPiWKCcB23RD
-	 lya87gutFN7sJ4zSnqU5mlmNkPmtTcPn72AfPgFHLnEypiTLMX8EneqviOwvPOsw1Pg==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.intel.com;
-	spf=pass smtp.mailfrom=linux.intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=GC4evWDb;
-	arc=none smtp.remote-ip=198.175.65.15
-Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.15])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=165.173.182.11
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1797253862;
+	b=Nl4LVHry267u1kMQQakWItIW/wJ9Ih+X/wYePubX/EVzaHH276E2fEBxNeqVI+PE9f+o
+	 yplpu3aR3TTHYdtF21Ma36gEd/29dYEVPxnl/BTcy2jk7a0Atxiq4edRWSMqdzn/ErFd7
+	 akQfr+34nbn1FTwe6JyDLEQeJsf8acDg8lomE7PfpLqu6BUnhRWLWInmlWz3X48jIivJy
+	 bf7HJR22YjhnT18oo5eeKcn0F8G+1qOOIuoHzXQXyfn3lHce8WuIE6jVS0sX6yu2S2d+2
+	 uqyFM4fg/Y3L3iyihN8nEvH4g3X2hRe30GOPR0OfNDtAAhHkSKssQuxFDE+nm6TOStA==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797253862;
+	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
+	 Message-ID:In-Reply-To:References:MIME-Version:
+	 Content-Transfer-Encoding:Content-Type;
+	bh=vlHKz+5UzqLST09fQs+cfItgM8PNT675rqRbzXBS3vw=;
+	b=Pdzu0zPwfCDCK164Xb+KVQS/+14KmweA7EE6gJiy2rictn09N4eCGp/QvqGdXqw83pix
+	 UTrVRwFbQmqyMGc1hAHN5VtopT2m15rrZmgMy2YgBkjZNZJ7gpEKVhrlPyDtE8fkl5/Dr
+	 qLFqxSBzavLWdaKloOOvc6uELHqoHoi0JdCfkuNO5UBf5NqUYrSVUASLoEJEOgK3eKhfk
+	 xv3bSJxhp6rixAhpdO4xBOjPOheFp7w7s7Fryu2r1MlA5jZ+meTH90McBNmgn7rH95ki6
+	 7eKSRIsxY/kI3dfcxLOJb6wx+v9oOmP/4H+8oZaEaSdlPIU3/ddvqU4zHrt5zWehclg==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=collabora.com;
+	spf=pass smtp.mailfrom=collabora.com;
+	dkim=pass header.d=collabora.com header.i=@collabora.com header.a=rsa-sha256 header.s=zohomail header.b=fURYJyZy;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=165.173.182.11
+Received: from sender5-op-o11.zoho.com (sender5-op-o11.zoho.com [165.173.182.11])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 03711606A329;
-	Mon, 14 Dec 2026 13:10:39 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 03711606A329
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.intel.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.intel.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 87BD4606A327;
+	Mon, 14 Dec 2026 13:11:01 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 87BD4606A327
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=collabora.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=collabora.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=GC4evWDb
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1797253840; x=1828789840;
-  h=from:date:to:cc:subject:in-reply-to:message-id:
-   references:mime-version;
-  bh=RZY83YWEsR00sPwwWGIRnDqSnCvmz6Zqbi6khJg+m/g=;
-  b=GC4evWDbfGmqfxInKb27p2rThrCfBEs5ChPFuPcNYYQuEmB6IYZLv2Cq
-   o5CL1FM+mXHpQz9W5WLuMmEnkdjCbcbV8pj6JOKdBYn/DtE3Mqrd9mxCE
-   wKfEjDrScBu8ok/yQ2Sfppn2NLZ7UFsB0xnIrldjdu2npgqoMRoPszJ+4
-   O3jb3P7zUqDDt3Io5srHtBEyBMSTkKkmlmm6tSjJYe1tGTVLxsq55vGGl
-   C2Bc86jWJ/72WIsXSPjljxMYYr3iU1gt73+BZVsYlkemTx2nlfiSGP77U
-   gve2+//FTYLba9PyiLF3GSFGgnf/lQk0sCIWFel6AaqfqprOeNinmCUwV
-   w==;
-X-CSE-ConnectionGUID: 9cjyo+R1RqOF1pPyLn7kvA==
-X-CSE-MsgGUID: pIeYJwi8SXGKkmuLSwtUnQ==
-X-IronPort-AV: E=McAfee;i="6800,10657,11996"; a="6289990"
-X-IronPort-AV: E=Sophos;i="6.29,100,1794902400"; 
-   d="scan'208";a="6289990"
-Received: from orviesa008.jf.intel.com ([10.64.159.148])
-  by orvoesa107.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 14 Dec 2026 05:10:40 -0800
-X-CSE-ConnectionGUID: HJLDx2lDQ56QJzARKxZp6g==
-X-CSE-MsgGUID: 64vVFvb5SUezwDXCJfk7fQ==
-X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="6.29,100,1794902400"; 
-   d="scan'208";a="16395966"
-Received: from ijarvine-mobl1.ger.corp.intel.com (HELO localhost) ([10.245.245.177])
-  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 14 Dec 2026 05:10:37 -0800
-From: =?UTF-8?q?Ilpo=20J=C3=A4rvinen?= <ilpo.jarvinen@linux.intel.com>
-Date: Mon, 14 Dec 2026 15:10:32 +0200 (EET)
-To: Ahmed Yaseen <yaseen@ghoul.dev>
-cc: Hans de Goede <hansg@kernel.org>, 
-    Corentin Chary <corentin.chary@gmail.com>, 
-    "Luke D. Jones" <luke@ljones.dev>, Denis Benato <denis.benato@linux.dev>, 
-    Mario Limonciello <mario.limonciello@amd.com>, 
-    platform-driver-x86@vger.kernel.org, LKML <linux-kernel@vger.kernel.org>
-Subject: Re: [PATCH 1/2] platform/x86: asus-armoury: fix sysfs_notify() of
- grouped attributes
-In-Reply-To: <20260828111232.74443-2-yaseen@ghoul.dev>
-Message-ID: <46194f51-6252-f20b-ad5e-b4aafab4d6b8@linux.intel.com>
-References: <20260828111232.74443-1-yaseen@ghoul.dev> <20260828111232.74443-2-yaseen@ghoul.dev>
+	dkim=pass (1024-bit key) header.d=collabora.com header.i=@collabora.com header.a=rsa-sha256 header.s=zohomail header.b=fURYJyZy
+ARC-Seal: i=1; a=rsa-sha256; t=1797253828; cv=none; 
+	d=zohomail.com; s=zohoarc; 
+	b=BMKBD9YRULbR+ROBc4UP9mFhqjjI5AR1MatXnX5BCQdmCqlZoRbfa3ztFF7o+HBzF2kE3E7nGeI1W7ynTkZDmFWML08QcqyGmJyPH119dO9nsWolA5KbEDHgHCC4pI5Ih8zEucUBlRPM2BgCM08Cr/EVP6dpGUu72miNPfmOWGk=
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=zohomail.com; s=zohoarc; 
+	t=1797253828; h=Content-Type:Content-Transfer-Encoding:Cc:Cc:Date:Date:From:From:In-Reply-To:MIME-Version:Message-ID:Subject:Subject:To:To:Message-Id:Reply-To; 
+	bh=vlHKz+5UzqLST09fQs+cfItgM8PNT675rqRbzXBS3vw=; 
+	b=mt/aCcTF6BMArpf9RLyZlinz9n1kxiI67ZzxPE007Idrqgd1TEdPYAanLWPqW5mw8o6ZxiO88bWD2dw3jhEX8HU0l5DmJmSqSncS+tD2FWyiI3v/7zidreFhZea2OpENrEOo8hji4Rp35Qw8CEr+/XtcitC2z5AANQ9fJgoXfgg=
+ARC-Authentication-Results: i=1; mx.zohomail.com;
+	dkim=pass  header.i=collabora.com;
+	spf=pass  smtp.mailfrom=nicolas.frattaroli@collabora.com;
+	dmarc=pass header.from=<nicolas.frattaroli@collabora.com>
+DKIM-Signature: a=rsa-sha256; b=fURYJyZyNcEqiylYmV/q5vMDAyveVzrrVpN6sEL/SBGV/P+e8juAtar6Vgw8r1JMzUgAvJJev6WnR1r+cCFXeyBcsxUG7HWEBKO5l1Q3pnbne6akGma7oOmS25qHc0Jhwf0p0MrcI+1XMriosAb8bDDPR3A9cqquSWRpZ1qG3xo=; c=relaxed/relaxed; s=zohomail; d=collabora.com; v=1; bh=vlHKz+5UzqLST09fQs+cfItgM8PNT675rqRbzXBS3vw=; h=Content-Description:Content-ID:Content-Type:Content-Transfer-Encoding:Cc:Date:From:In-Reply-To:List-Subscribe:List-Post:List-Owner:List-Id:List-Archive:List-Help:List-Unsubscribe:MIME-Version:Message-ID:Resent-Sender:Resent-Cc:Resent-Date:Resent-To:Reply-To:Resent-Message-ID:Resent-From:Sender:Subject:To:Date:From:Message-Id:Reply-To:Subject:To:Cc;
+Received: by smtp.zohomail.com with SMTPS id 179725382182692.28022129855913;
+	Mon, 14 Dec 2026 05:10:21 -0800 (PST)
+From: Nicolas Frattaroli <nicolas.frattaroli@collabora.com>
+To: Daniel Almeida <daniel.almeida@collabora.com>,
+ Alice Ryhl <aliceryhl@google.com>,
+ Boris Brezillon <boris.brezillon@collabora.com>,
+ Steven Price <steven.price@arm.com>, Liviu Dudau <liviu.dudau@arm.com>,
+ Akash Goel <akash.goel@arm.com>, Karunika Choo <karunika.choo@arm.com>,
+ Lukas Zapolskas <lukas.zapolskas@arm.com>,
+ Chris Diamand <chris.diamand@arm.com>, David Airlie <airlied@gmail.com>,
+ Simona Vetter <simona@ffwll.ch>,
+ Maarten Lankhorst <maarten.lankhorst@linux.intel.com>,
+ Maxime Ripard <mripard@kernel.org>, Thomas Zimmermann <tzimmermann@suse.de>,
+ Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>,
+ Conor Dooley <conor+dt@kernel.org>,
+ Matthias Brugger <matthias.bgg@gmail.com>,
+ AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>,
+ Jassi Brar <jassisinghbrar@gmail.com>, Ulf Hansson <ulfh@kernel.org>,
+ venkat.yadlapati@yahoo.com
+Cc: dri-devel@lists.freedesktop.org, rust-for-linux@vger.kernel.org,
+ devicetree@vger.kernel.org, linux-kernel@vger.kernel.org,
+ linux-arm-kernel@lists.infradead.org, linux-mediatek@lists.infradead.org,
+ linux-pm@vger.kernel.org, phone-devel@vger.kernel.org,
+ Venkat Yadlapati <venkat.yadlapati@yahoo.com>
+Subject: Re: [PATCH 4/6] mailbox: mtk-gpueb: Add MT6983
+Date: Mon, 14 Dec 2026 14:10:14 +0100
+Message-ID: <qhn7ZEQzRCS9-5EpNT3AGA@collabora.com>
+In-Reply-To: <20261213-aries-gpu-v1-4-dce6149d3a96@yahoo.com>
+References:
+ <20261213-aries-gpu-v1-0-dce6149d3a96@yahoo.com>
+ <20261213-aries-gpu-v1-4-dce6149d3a96@yahoo.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -82,174 +85,110 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=US-ASCII
+Content-Transfer-Encoding: 7Bit
+Content-Type: text/plain; charset="utf-8"
 
-On Fri, 28 Aug 2026, Ahmed Yaseen wrote:
-
-> The store handlers call sysfs_notify(kobj, NULL, attr->attr.name), but
-> kobj is the "attributes" directory and the name is always
-> "current_value". Named groups get no kobject of their own, so the
-> lookup finds nothing and the notify quietly does nothing: a poll() on
-> <attribute>/current_value never wakes up.
+On Sunday, 13 December 2026 09:34:41 Central European Standard Time Venkat Yadlapati via B4 Relay wrote:
+> From: Venkat Yadlapati <venkat.yadlapati@yahoo.com>
 > 
-> Pass the group name down so the notify resolves
-> attributes/<group>/current_value. armoury_attr_uint_store() takes a new
-> fsname argument, threaded through __WMI_STORE_INT() and
-> __ROG_TUNABLE_RW(); the hand-written stores pass their own group names.
+> Add the GPUEB mailbox of the MT6983 (Dimensity 9000), with the channel
+> layout of its firmware. Its clock isn't controlled by the kernel, so make
+> the clock optional.
 > 
-> Fixes: f99eb098090e ("platform/x86: asus-armoury: move existing tunings to asus-armoury module")
-> Signed-off-by: Ahmed Yaseen <yaseen@ghoul.dev>
-
-Can you rebase this series.
-
---
- i.
-
+> The GPU power domain waits for GPUEB replies in the noirq suspend and
+> resume phases: keep the interrupt enabled during suspend on MT6983.
+> 
+> Signed-off-by: Venkat Yadlapati <venkat.yadlapati@yahoo.com>
 > ---
->  drivers/platform/x86/asus-armoury.c | 15 ++++++++-------
->  drivers/platform/x86/asus-armoury.h | 16 +++++++++-------
->  2 files changed, 17 insertions(+), 14 deletions(-)
+>  drivers/mailbox/mtk-gpueb-mailbox.c | 26 ++++++++++++++++++++++++--
+>  1 file changed, 24 insertions(+), 2 deletions(-)
 > 
-> diff --git a/drivers/platform/x86/asus-armoury.c b/drivers/platform/x86/asus-armoury.c
-> index 93d9665717af..8e85fb08bd59 100644
-> --- a/drivers/platform/x86/asus-armoury.c
-> +++ b/drivers/platform/x86/asus-armoury.c
-> @@ -295,7 +295,7 @@ static int armoury_attr_enum_list(char *buf, size_t enum_values)
+> diff --git a/drivers/mailbox/mtk-gpueb-mailbox.c b/drivers/mailbox/mtk-gpueb-mailbox.c
+> index cb5d830f760a..34d229ef5746 100644
+> --- a/drivers/mailbox/mtk-gpueb-mailbox.c
+> +++ b/drivers/mailbox/mtk-gpueb-mailbox.c
+> @@ -75,6 +75,7 @@ struct mtk_gpueb_mbox_chan_desc {
+>  };
 >  
->  ssize_t armoury_attr_uint_store(struct kobject *kobj, struct kobj_attribute *attr,
->  				const char *buf, size_t count, u32 min, u32 max,
-> -				u32 *store_value, u32 wmi_dev)
-> +				u32 *store_value, u32 wmi_dev, const char *fsname)
+>  struct mtk_gpueb_mbox_variant {
+> +	bool irq_no_suspend;
+>  	const u8 num_channels;
+>  	const struct mtk_gpueb_mbox_chan_desc channels[] __counted_by(num_channels);
+>  };
+> @@ -150,6 +151,7 @@ static int mtk_gpueb_mbox_send_data(struct mbox_chan *chan, void *data)
+>  static int mtk_gpueb_mbox_startup(struct mbox_chan *chan)
 >  {
->  	u32 value;
->  	int err;
-> @@ -313,7 +313,7 @@ ssize_t armoury_attr_uint_store(struct kobject *kobj, struct kobj_attribute *att
+>  	struct mtk_gpueb_mbox_chan *ch = chan->con_priv;
+> +	unsigned long irq_flags = IRQF_SHARED | IRQF_ONESHOT;
+>  	int ret;
 >  
->  	if (store_value != NULL)
->  		*store_value = value;
-> -	sysfs_notify(kobj, NULL, attr->attr.name);
-> +	sysfs_notify(kobj, fsname, attr->attr.name);
+>  	atomic_set(&ch->rx_status, 0);
+> @@ -163,8 +165,12 @@ static int mtk_gpueb_mbox_startup(struct mbox_chan *chan)
 >  
->  	if (asus_bios_requires_reboot(attr))
->  		asus_set_reboot_and_signal_event();
-> @@ -443,7 +443,8 @@ static ssize_t mini_led_mode_current_value_store(struct kobject *kobj,
+>  	writel(BIT(ch->num), ch->ebm->mbox_ctl + GPUEB_MBOX_CTL_IRQ_CLR);
 >  
->  	return armoury_attr_uint_store(kobj, attr, mapped_value, count, 0,
->  				       mini_led_mode_map[mode], NULL,
-> -				       asus_armoury.mini_led_dev_id);
-> +				       asus_armoury.mini_led_dev_id,
-> +				       "mini_led_mode");
->  }
+> +	/* The GPU power domain waits for GPUEB replies in the noirq phases. */
+> +	if (ch->ebm->v->irq_no_suspend)
+> +		irq_flags |= IRQF_NO_SUSPEND;
+> +
+>  	ret = devm_request_threaded_irq(ch->ebm->dev, ch->ebm->irq, mtk_gpueb_mbox_isr,
+> -					mtk_gpueb_mbox_thread, IRQF_SHARED | IRQF_ONESHOT,
+> +					mtk_gpueb_mbox_thread, irq_flags,
+>  					ch->full_name, ch);
+>  	if (ret) {
+>  		dev_err(ch->ebm->dev, "Failed to request IRQ: %pe\n",
+> @@ -224,7 +230,7 @@ static int mtk_gpueb_mbox_probe(struct platform_device *pdev)
+>  	if (ebm->irq < 0)
+>  		return ebm->irq;
 >  
->  static ssize_t mini_led_mode_possible_values_show(struct kobject *kobj,
-> @@ -496,7 +497,7 @@ static ssize_t gpu_mux_mode_current_value_store(struct kobject *kobj,
->  	if (err)
->  		return err;
+> -	ebm->clk = devm_clk_get_prepared(ebm->dev, NULL);
+> +	ebm->clk = devm_clk_get_optional_prepared(ebm->dev, NULL);
+
+No, absolutely not.
+
+Let me explain your patch to you, since you're just nodding along to
+your LLM's output with none of the capacity to critically evaluate its
+output:
+
+1. your clock tree definition is incomplete
+2. you depend on the clock either implicitly being on from before Linux
+   starts, or being turned on by a different user
+3. your move is then to make the clock optional for *all* users of this
+   driver
+
+This is garbage, and I'm not even going to waste my time looking into
+the irq_no_suspend thing.
+
+>  	if (IS_ERR(ebm->clk))
+>  		return dev_err_probe(ebm->dev, PTR_ERR(ebm->clk),
+>  				     "Failed to get 'eb' clock\n");
+> @@ -298,7 +304,23 @@ static const struct mtk_gpueb_mbox_variant mtk_gpueb_mbox_mt8196 = {
+>  	},
+>  };
 >  
-> -	sysfs_notify(kobj, NULL, attr->attr.name);
-> +	sysfs_notify(kobj, "gpu_mux_mode", attr->attr.name);
->  	asus_set_reboot_and_signal_event();
->  
->  	return count;
-> @@ -531,7 +532,7 @@ static ssize_t dgpu_disable_current_value_store(struct kobject *kobj,
->  			return err;
->  	}
->  
-> -	sysfs_notify(kobj, NULL, attr->attr.name);
-> +	sysfs_notify(kobj, "dgpu_disable", attr->attr.name);
->  
->  	return count;
->  }
-> @@ -653,7 +654,7 @@ static ssize_t egpu_enable_current_value_store(struct kobject *kobj, struct kobj
->  	 */
->  	armoury_pci_rescan();
->  
-> -	sysfs_notify(kobj, NULL, attr->attr.name);
-> +	sysfs_notify(kobj, "egpu_enable", attr->attr.name);
->  
->  	return count;
->  }
-> @@ -747,7 +748,7 @@ static ssize_t apu_mem_current_value_store(struct kobject *kobj, struct kobj_att
->  	}
->  
->  	pr_info("APU memory changed to %uGB, reboot required\n", requested + 1);
-> -	sysfs_notify(kobj, NULL, attr->attr.name);
-> +	sysfs_notify(kobj, "apu_mem", attr->attr.name);
->  
->  	asus_set_reboot_and_signal_event();
->  
-> diff --git a/drivers/platform/x86/asus-armoury.h b/drivers/platform/x86/asus-armoury.h
-> index afcb517dc5bf..f55dc2a5ccc0 100644
-> --- a/drivers/platform/x86/asus-armoury.h
-> +++ b/drivers/platform/x86/asus-armoury.h
-> @@ -25,6 +25,7 @@
->   * @max: Maximum accepted value. Above this returns -EINVAL.
->   * @store_value: Pointer to where the parsed value should be stored.
->   * @wmi_dev: The WMI function ID to use.
-> + * @fsname: The name of the attribute's group directory, for sysfs_notify().
->   *
->   * This function is intended to be generic so it can be called from any "_store"
->   * attribute which works only with integers.
-> @@ -40,7 +41,7 @@
->   */
->  ssize_t armoury_attr_uint_store(struct kobject *kobj, struct kobj_attribute *attr,
->  				const char *buf, size_t count, u32 min, u32 max,
-> -				u32 *store_value, u32 wmi_dev);
-> +				u32 *store_value, u32 wmi_dev, const char *fsname);
->  
->  /**
->   * armoury_attr_uint_show() - Receive an uint from a WMI method.
-> @@ -72,13 +73,13 @@ ssize_t armoury_attr_uint_show(struct kobject *kobj, struct kobj_attribute *attr
->  #define __ASUS_ATTR_RW(_func, _name) \
->  	__ATTR(_name, 0644, _func##_##_name##_show, _func##_##_name##_store)
->  
-> -#define __WMI_STORE_INT(_attr, _min, _max, _wmi)				\
-> +#define __WMI_STORE_INT(_attr, _min, _max, _wmi, _fsname)			\
->  	static ssize_t _attr##_store(struct kobject *kobj,			\
->  				     struct kobj_attribute *attr,		\
->  				     const char *buf, size_t count)		\
->  	{									\
->  		return armoury_attr_uint_store(kobj, attr, buf, count, _min,	\
-> -					_max, NULL, _wmi);			\
-> +					_max, NULL, _wmi, _fsname);		\
->  	}
->  
->  #define ASUS_WMI_SHOW_INT(_attr, _wmi)						\
-> @@ -121,7 +122,8 @@ ssize_t armoury_attr_uint_show(struct kobject *kobj, struct kobj_attribute *attr
->  
->  #define __ATTR_RW_INT_GROUP_ENUM(_attrname, _minv, _maxv, _wmi, _fsname,\
->  				 _possible, _dispname)			\
-> -	__WMI_STORE_INT(_attrname##_current_value, _minv, _maxv, _wmi);	\
-> +	__WMI_STORE_INT(_attrname##_current_value, _minv, _maxv, _wmi,	\
-> +			_fsname);					\
->  	ASUS_WMI_SHOW_INT(_attrname##_current_value, _wmi);	\
->  	static struct kobj_attribute attr_##_attrname##_current_value =	\
->  		__ASUS_ATTR_RW(_attrname, current_value);		\
-> @@ -251,7 +253,7 @@ ssize_t armoury_attr_uint_show(struct kobject *kobj, struct kobj_attribute *attr
->  	static struct kobj_attribute attr_##_attrname##_default_value =		\
->  		__ASUS_ATTR_RO(_attrname, default_value)
->  
-> -#define __ROG_TUNABLE_RW(_attr, _wmi)						\
-> +#define __ROG_TUNABLE_RW(_attr, _wmi, _fsname)					\
->  	static ssize_t _attr##_current_value_store(				\
->  		struct kobject *kobj, struct kobj_attribute *attr,		\
->  		const char *buf, size_t count)					\
-> @@ -268,7 +270,7 @@ ssize_t armoury_attr_uint_show(struct kobject *kobj, struct kobj_attribute *attr
->  		return armoury_attr_uint_store(kobj, attr, buf, count,		\
->  				       tunables->power_limits->_attr##_min,	\
->  				       tunables->power_limits->_attr##_max,	\
-> -				       &tunables->_attr, _wmi);			\
-> +				       &tunables->_attr, _wmi, _fsname);	\
->  	}									\
->  	static ssize_t _attr##_current_value_show(				\
->  		struct kobject *kobj, struct kobj_attribute *attr, char *buf)	\
-> @@ -284,7 +286,7 @@ ssize_t armoury_attr_uint_show(struct kobject *kobj, struct kobj_attribute *attr
->  		__ASUS_ATTR_RW(_attr, current_value)
->  
->  #define ASUS_ATTR_GROUP_ROG_TUNABLE(_attrname, _fsname, _wmi, _dispname)	\
-> -	__ROG_TUNABLE_RW(_attrname, _wmi);				\
-> +	__ROG_TUNABLE_RW(_attrname, _wmi, _fsname);			\
->  	__ROG_TUNABLE_SHOW_DEFAULT(_attrname);				\
->  	__ROG_TUNABLE_SHOW(min_value, _attrname, _attrname##_min);	\
->  	__ROG_TUNABLE_SHOW(max_value, _attrname, _attrname##_max);	\
+> +static const struct mtk_gpueb_mbox_variant mtk_gpueb_mbox_mt6983 = {
+> +	.irq_no_suspend = true,
+> +	.num_channels = 8,
+> +	.channels = {
+> +		{ "fast-dvfs-event", 0, 0x0000, 16, 0x00ac, 16 },
+> +		{ "gpufreq",         1, 0x0010, 32, 0x00bc, 32 },
+> +		{ "sleep",           2, 0x0030, 12, 0x00dc,  4 },
+> +		{ "timer",           3, 0x003c, 12, 0x00e0,  4 },
+> +		{ "fhctl",           4, 0x0048, 36, 0x00e4,  4 },
+> +		{ "ccf",             5, 0x006c, 16, 0x00e8, 16 },
+> +		{ "gpumpu",          6, 0x007c, 24, 0x00f8,  4 },
+> +		{ "fast-dvfs",       7, 0x0094, 24, 0x00fc, 24 },
+> +	},
+> +};
+> +
+>  static const struct of_device_id mtk_gpueb_mbox_of_ids[] = {
+> +	{ .compatible = "mediatek,mt6983-gpueb-mbox", .data = &mtk_gpueb_mbox_mt6983 },
+>  	{ .compatible = "mediatek,mt8196-gpueb-mbox", .data = &mtk_gpueb_mbox_mt8196 },
+>  	{ /* Sentinel */ }
+>  };
 > 
+> 
+
+
+
+
