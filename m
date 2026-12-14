@@ -1,110 +1,82 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=195.135.223.130
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.198.163.5
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797243388;
-	b=DqNcyLlPzqjzNHQdoEvXTPVCWaIaoVR6SjutvUL6rsQqGtkmoOapMvdu1dQEXOsn61zq
-	 1pDmhxjcSXmuj0Uib2+zfLA0xUaqZ1OxAqALfnIKejM8Yc848WUQowdo81bxbirpsKbEb
-	 onAZvXYbi4RyIgt6zmLOwr+YzUCPOOkPY9m35Le/3FYATG90NuR7J7Xia7cu+D7ii6GfH
-	 2LtHux5G7jc1NAY4E2HlY7P2nW1Y66vl+DBfN4NTpaqFUUAdRb7aER34nmLfGqmRCGHc0
-	 pp7SP4L5kIA2zgfqXxABpD6LyxcsCIP3bgnBytzw1l2zp2Az0HEZ+OVfBVkbKEYS91g==
+	t=1797243438;
+	b=SYXelrhW76avqzOeWSVHrd7pxh9Xd0LZ1pvGYhVxBfu6ZhAErWAxk1en/J5oS8gKc4cz
+	 kD3GHV5O1/V1a1RZBJQstdpHx2RYxn1vwOm95UEbIzNirnYXqyF1OnRDr9P5oPfblXTEY
+	 7tDLcMRFpCIFooG774Syb7TuEXxZsA79zhRDrGQvG+PksipefcFoHRGJF21+YYRw7HDiq
+	 Misv1caZZOaypqefhwojXBabaDXoHIcA66Mau2ymmNJBQIAu/kBhdM8D7tN5auiu/0Nwj
+	 JfZ6gtt+XFG0HuDpbjq8w1r6VqlOPe/2YYme3h0n6WsMlI8geRh30SiNbZveHMs0+0w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797243388;
-	h=DMARC-Filter:Received:DKIM-Signature:DKIM-Signature:DKIM-Signature:
-	 DKIM-Signature:Received:Received:Date:Message-ID:From:To:Cc:Subject:
-	 In-Reply-To:References:User-Agent:MIME-Version:Content-Type:
-	 X-Spamd-Result:X-Rspamd-Action:X-Rspamd-Server:X-Spam-Score:
-	 X-Spam-Level:X-Rspamd-Queue-Id:X-Spam-Flag;
-	bh=+2MS3aKfaHUDNevNB2NkvCG7VBNpXxKAnQbHk5KkTCc=;
-	b=2tvVUTKbPTVDIoPKBA0xGJ5vYvGU2KCa8sh6n5s2P7iSbvjHR/pJJj/+PWJzPvEU0LzK
-	 VWJaN6PI7//JGJTTAPOFSw/lvgAywFVYiGq2n3sKxBxQ/KrVPBC7PWwwdfS5F/15v8+Eu
-	 KLqRA6GMTSyAhgSGFlz6ED7lMHkOAVcmFLILwyo6dtfsNKg6dWgd3aRGfS8UVfNn8/khX
-	 RjNq8DuR/BRz4zsx+MDb+xQqws+5wgsqinA+2xH0kUwOwY+IjGEspDJhH6q5D3Ivldi63
-	 3S38gDnTPV+it2wvy7q74YVJUyyzgRuzPCvC/Pb9ITZGnluBWULAI7+FOeTGkz8z4RA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797243438;
+	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
+	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
+	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Date:From:To:Cc:
+	 Subject:Message-ID:References:MIME-Version:Content-Type:
+	 Content-Disposition:In-Reply-To:Organization;
+	bh=cf5p9IjjTI9ZgAX5S0SHG2vfcLyOtLVAehzydxVATYg=;
+	b=WlF82ohwy7y2ft7+cglbsNaqSEqbeDifG/rc2ztR4AoaW7iEVImAIqliArnzYfddI2IU
+	 Ye3IJhO+62ge6SwhaLSgE79j8zbbCuQQCkApyW+7mkE7yNXbf2tuJzLIHIztuQw1dAHMH
+	 RBIGbx/5RZZlHUuPdNyGxwtFFd6PxP8tMCHi2ahC2+S3YhacjMYM/KZgH02n8YUEFWCLS
+	 dvPviJhrBPct+PSrdKuZsVhTfqDOz6MVRjukPDdwklgbSQ+tIQeLv2J4BuQQ8HKGBXUe/
+	 4dTHO0PReNK89Pcluqqn/wi4kw2HWq7CaFDOYLMIFyh9DfV7imLchZApGPUt5VtHy8A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=suse.de;
-	spf=pass smtp.mailfrom=suse.de;
-	dkim=pass header.d=suse.de header.i=@suse.de header.a=rsa-sha256 header.s=susede2_rsa header.b=MlmV+ApK;
-	dkim=pass header.d=suse.de header.i=@suse.de header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=GsitbSdv;
-	dkim=pass header.d=suse.de header.i=@suse.de header.a=rsa-sha256 header.s=susede2_rsa header.b=MlmV+ApK;
-	dkim=neutral header.d=suse.de header.i=@suse.de header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=GsitbSdv;
-	arc=none smtp.remote-ip=195.135.223.130
-Received: from smtp-out1.suse.de (smtp-out1.suse.de [195.135.223.130])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dmarc=pass header.from=intel.com;
+	spf=pass smtp.mailfrom=intel.com;
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=jzVpRlXC;
+	arc=none smtp.remote-ip=192.198.163.5
+Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.5])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 92C72606A327;
-	Mon, 14 Dec 2026 10:16:27 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 92C72606A327
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=suse.de
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=suse.de
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 00C26606A31D;
+	Mon, 14 Dec 2026 10:17:17 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 00C26606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=suse.de header.i=@suse.de header.a=rsa-sha256 header.s=susede2_rsa header.b=MlmV+ApK;
-	dkim=pass header.d=suse.de header.i=@suse.de header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=GsitbSdv;
-	dkim=pass (1024-bit key) header.d=suse.de header.i=@suse.de header.a=rsa-sha256 header.s=susede2_rsa header.b=MlmV+ApK;
-	dkim=neutral header.d=suse.de header.i=@suse.de header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=GsitbSdv
-Received: from imap1.dmz-prg2.suse.org (imap1.dmz-prg2.suse.org [IPv6:2a07:de40:b281:104:10:150:64:97])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature RSA-PSS (4096 bits) server-digest SHA256)
-	(No client certificate requested)
-	by smtp-out1.suse.de (Postfix) with ESMTPS id 2FB4733CAC;
-	Mon, 14 Dec 2026 10:16:25 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=suse.de; s=susede2_rsa;
-	t=1797243385; h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
-	 mime-version:mime-version:content-type:content-type:
-	 in-reply-to:in-reply-to:references:references;
-	bh=+2MS3aKfaHUDNevNB2NkvCG7VBNpXxKAnQbHk5KkTCc=;
-	b=MlmV+ApK6FAkZrxsAc0SatwVlMjcERajScFaptKhYClTddAdO6k4J6M/V3HxWYHqkyChT0
-	ZXsqgs0ywQ96DxP63eHu4ZRaiXutOY8Qoy2ZLmilKxQ0hfZineP2oVi7OXizoj2Sq/b+67
-	VE2UVwfD9VFr+RFYVbgjliRMwbbdvmM=
-DKIM-Signature: v=1; a=ed25519-sha256; c=relaxed/relaxed; d=suse.de;
-	s=susede2_ed25519; t=1797243385;
-	h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
-	 mime-version:mime-version:content-type:content-type:
-	 in-reply-to:in-reply-to:references:references;
-	bh=+2MS3aKfaHUDNevNB2NkvCG7VBNpXxKAnQbHk5KkTCc=;
-	b=GsitbSdvNnBnBjgY8nvASZ8eVpOT6HFJeO+rQ1kZycPGlL4r7RnQoSbTFpvLEaGk48opqL
-	q3rcNmVFRtA/lrDw==
-Authentication-Results: smtp-out1.suse.de;
-	dkim=pass header.d=suse.de header.s=susede2_rsa header.b=MlmV+ApK;
-	dkim=pass header.d=suse.de header.s=susede2_ed25519 header.b=GsitbSdv
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=suse.de; s=susede2_rsa;
-	t=1797243385; h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
-	 mime-version:mime-version:content-type:content-type:
-	 in-reply-to:in-reply-to:references:references;
-	bh=+2MS3aKfaHUDNevNB2NkvCG7VBNpXxKAnQbHk5KkTCc=;
-	b=MlmV+ApK6FAkZrxsAc0SatwVlMjcERajScFaptKhYClTddAdO6k4J6M/V3HxWYHqkyChT0
-	ZXsqgs0ywQ96DxP63eHu4ZRaiXutOY8Qoy2ZLmilKxQ0hfZineP2oVi7OXizoj2Sq/b+67
-	VE2UVwfD9VFr+RFYVbgjliRMwbbdvmM=
-DKIM-Signature: v=1; a=ed25519-sha256; c=relaxed/relaxed; d=suse.de;
-	s=susede2_ed25519; t=1797243385;
-	h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
-	 mime-version:mime-version:content-type:content-type:
-	 in-reply-to:in-reply-to:references:references;
-	bh=+2MS3aKfaHUDNevNB2NkvCG7VBNpXxKAnQbHk5KkTCc=;
-	b=GsitbSdvNnBnBjgY8nvASZ8eVpOT6HFJeO+rQ1kZycPGlL4r7RnQoSbTFpvLEaGk48opqL
-	q3rcNmVFRtA/lrDw==
-Received: from imap1.dmz-prg2.suse.org (localhost [127.0.0.1])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature RSA-PSS (4096 bits) server-digest SHA256)
-	(No client certificate requested)
-	by imap1.dmz-prg2.suse.org (Postfix) with ESMTPS id AA01C1344F;
-	Mon, 14 Dec 2026 10:16:24 +0000 (UTC)
-Received: from dovecot-director2.suse.de ([2a07:de40:b281:106:10:150:64:167])
-	by imap1.dmz-prg2.suse.org with ESMTPSA
-	id OOEYH/jBH2tDHAAAD6G6ig
-	(envelope-from <tiwai@suse.de>); Mon, 14 Dec 2026 10:16:24 +0000
-Date: Mon, 14 Dec 2026 11:16:24 +0100
-Message-ID: <87o6ao5frb.wl-tiwai@suse.de>
-From: Takashi Iwai <tiwai@suse.de>
-To: Gui-Dong Han <hanguidong02@gmail.com>
-Cc: Takashi Iwai <tiwai@suse.com>,
-	Jaroslav Kysela <perex@perex.cz>,
-	linux-sound@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
-	Jia-Ju Bai <baijiaju1990@gmail.com>
-Subject: Re: [PATCH] ALSA: usb-audio: add missing memory barrier in snd_usb_lock_shutdown()
-In-Reply-To: <20261213150022.1700396-1-hanguidong02@gmail.com>
-References: <20261213150022.1700396-1-hanguidong02@gmail.com>
-User-Agent: Wanderlust/2.15.9 (Almost Unreal) Emacs/30.2 Mule/6.0
+	dkim=pass (2048-bit key, unprotected) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=jzVpRlXC
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple;
+  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
+  t=1797243438; x=1828779438;
+  h=date:from:to:cc:subject:message-id:references:
+   mime-version:in-reply-to;
+  bh=taDeyK6e4wSq4cj4jU4H7bmYtynZLAGDo3fuerLRySE=;
+  b=jzVpRlXCrklaggpUbmDvUKiI3AMYJv7yEMqtAsb7n2hcljVA47CGtBtb
+   6p0d+UlXA+AzWVCBpFoCrBE+Ya/XqebS75qD90IB53AvKSdiW2l8a0bbR
+   1QWxaRvhzkMvrtn3L2smhMpYl888Xg+GLMP46UX7LAx0EgTO5P2xbF0Gb
+   PITNq1y8JaWF0clajkX+J6iqyHnWNau9WAwBr0fIutvUE69a2gz5i7Qgo
+   5mKiNCNAXOoksaAqKBPt3OluqWxmUxhi+4UXU6rtlosCnYcffCS/1Q45E
+   TKYIrLAvskw9Bud6hw9jWfUlys4OTjgvzKD0VlEC+O44QPN2eFJ+2FThA
+   w==;
+X-CSE-ConnectionGUID: j9NPhophQpe8+vXPI74dBg==
+X-CSE-MsgGUID: 9qvhm0TFRFuMI77qtMTlFQ==
+X-IronPort-AV: E=McAfee;i="6800,10657,11995"; a="574587"
+X-IronPort-AV: E=Sophos;i="6.29,98,1794902400"; 
+   d="scan'208";a="574587"
+Received: from fmviesa013.fm.intel.com ([10.60.135.153])
+  by fmvoesa115.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 14 Dec 2026 02:17:18 -0800
+X-CSE-ConnectionGUID: SHIR0CsNQECEseWGqT5OTg==
+X-CSE-MsgGUID: jZdklle/Tc+nzz2IdFEVYw==
+X-ExtLoop1: 1
+X-IronPort-AV: E=Sophos;i="6.29,98,1794902400"; 
+   d="scan'208";a="18569509"
+Received: from conormcd-mobl2.ger.corp.intel.com (HELO localhost) ([10.245.245.206])
+  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 14 Dec 2026 02:17:15 -0800
+Date: Mon, 14 Dec 2026 12:17:12 +0200
+From: Andy Shevchenko <andriy.shevchenko@intel.com>
+To: Lee Jones <lee@kernel.org>
+Cc: Jonathan Cameron <jic23@kernel.org>,
+	David Lechner <dlechner@baylibre.com>,
+	Nuno =?iso-8859-1?Q?S=E1?= <nuno.sa@analog.com>,
+	Andy Shevchenko <andy@kernel.org>, Frank Li <Frank.Li@nxp.com>,
+	Carlos Song <carlos.song@nxp.com>,
+	Adrian Fluturel <fluturel.adrian@gmail.com>,
+	linux-iio@vger.kernel.org, linux-kernel@vger.kernel.org,
+	stable@vger.kernel.org
+Subject: Re: [PATCH v2 1/3] iio: magnetometer: mmc5633: Use DMA-safe buffers
+ for I3C transfers
+Message-ID: <ax_CKEgVoC4Ytgfq@ashevche-desk.local>
+References: <20261213155700.3055130-1-lee@kernel.org>
+ <20261213155700.3055130-2-lee@kernel.org>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -113,80 +85,50 @@ List-Subscribe: <mailto:linux-kernel+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0 (generated by SEMI-EPG 1.14.7 - "Harue")
-Content-Type: text/plain; charset=US-ASCII
-X-Spamd-Result: default: False [-12.51 / 50.00];
-	SUSE_INTERNAL_BYPASS(-9.00)[];
-	BAYES_HAM(-3.00)[100.00%];
-	MID_CONTAINS_FROM(1.00)[];
-	NEURAL_HAM_LONG(-1.00)[-1.000];
-	R_DKIM_ALLOW(-0.20)[suse.de:s=susede2_rsa,suse.de:s=susede2_ed25519];
-	NEURAL_HAM_SHORT(-0.20)[-1.000];
-	MIME_GOOD(-0.10)[text/plain];
-	MX_GOOD(-0.01)[];
-	TO_MATCH_ENVRCPT_ALL(0.00)[];
-	DKIM_SIGNED(0.00)[suse.de:s=susede2_rsa,suse.de:s=susede2_ed25519];
-	FREEMAIL_TO(0.00)[gmail.com];
-	ARC_NA(0.00)[];
-	RBL_SPAMHAUS_BLOCKED_OPENRESOLVER(0.00)[2a07:de40:b281:104:10:150:64:97:from];
-	TO_DN_SOME(0.00)[];
-	MIME_TRACE(0.00)[0:+];
-	FREEMAIL_ENVRCPT(0.00)[gmail.com];
-	FREEMAIL_CC(0.00)[suse.com,perex.cz,vger.kernel.org,gmail.com];
-	RCVD_TLS_ALL(0.00)[];
-	RCVD_COUNT_TWO(0.00)[2];
-	FROM_EQ_ENVFROM(0.00)[];
-	FROM_HAS_DN(0.00)[];
-	RCPT_COUNT_FIVE(0.00)[6];
-	DNSWL_BLOCKED(0.00)[2a07:de40:b281:104:10:150:64:97:from];
-	RCVD_VIA_SMTP_AUTH(0.00)[];
-	RECEIVED_SPAMHAUS_BLOCKED_OPENRESOLVER(0.00)[2a07:de40:b281:106:10:150:64:167:received];
-	DKIM_TRACE(0.00)[suse.de:+];
-	DBL_BLOCKED_OPENRESOLVER(0.00)[imap1.dmz-prg2.suse.org:helo,imap1.dmz-prg2.suse.org:rdns,suse.de:dkim]
-X-Rspamd-Action: no action
-X-Rspamd-Server: rspamd2.dmz-prg2.suse.org
-X-Spam-Score: -12.51
-X-Spam-Level: 
-X-Rspamd-Queue-Id: 2FB4733CAC
-X-Spam-Flag: NO
+MIME-Version: 1.0
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261213155700.3055130-2-lee@kernel.org>
+Organization: Intel Finland Oy - BIC 0357606-4 - c/o Alberga Business Park, 6
+ krs, Bertel Jungin Aukio 5, 02600 Espoo
 
-On Sun, 13 Dec 2026 16:00:22 +0100,
-Gui-Dong Han wrote:
+On Sun, Dec 13, 2026 at 03:56:33PM +0000, Lee Jones wrote:
+> mmc5633_read_measurement() and mmc5633_read_raw() pass stack-allocated
+> buffers (data_cmd, status, and buf) to i3c_device_do_xfers(), which
+> violates DMA mapping requirements for I3C controllers that use DMA.
 > 
-> In snd_usb_lock_shutdown(), snd_refcount_get(&chip->usage_count) executes
-> a relaxed atomic_inc(&ref->count), which is unordered with respect to
-> accesses to other memory locations. On weakly ordered architectures such as
-> ARM64, RISC-V, LoongArch, and POWER, the subsequent
-> atomic_read(&chip->shutdown) checks can be reordered before the increment
-> of chip->usage_count becomes visible.
-> 
-> This allows the following store-buffering race with
-> __usb_audio_disconnect():
-> 
->   CPU 0 (snd_usb_lock_shutdown)      CPU 1 (__usb_audio_disconnect)
->   -----------------------------      ------------------------------
->   atomic_inc(usage_count)            atomic_inc_return(shutdown)
->   r0 = atomic_read(shutdown)         r2 = atomic_read(usage_count)
->   r1 = atomic_read(shutdown)
->   atomic_inc_return(active)
-> 
->   Initially: usage_count = shutdown = 0
->   Allowed under LKMM: r0 = r1 = r2 = 0
-> 
-> As a result, __usb_audio_disconnect() may disconnect the card and tear down
-> components while a concurrent caller of snd_usb_lock_shutdown() proceeds.
-> The subsequent atomic_inc_return(&chip->active) in snd_usb_autoresume()
-> does not prevent this race, because both atomic_read(&chip->shutdown)
-> checks occur before it and chip->shutdown is not rechecked afterward.
-> 
-> Add smp_mb__after_atomic() after snd_refcount_get(&chip->usage_count) to
-> order the increment before reading chip->shutdown, preventing this outcome
-> under LKMM (verified with herd7: Sometimes -> Never).
-> 
-> Fixes: 47ab15459382 ("ALSA: usb-audio: Avoid nested autoresume calls")
-> Signed-off-by: Gui-Dong Han <hanguidong02@gmail.com>
+> Move all three transfer buffers to the end of struct mmc5633_data with
+> __aligned(IIO_DMA_MINALIGN) on the first buffer (since all three I3C
+> transfers are strictly sequential under data->mutex), and read the
+> measurement result out of data->buf while still holding data->mutex.
 
-Applied to for-next branch.  Thanks.
+...
+
+>  	case IIO_CHAN_INFO_RAW:
+>  		scoped_guard(mutex, &data->mutex) {
+
+Use guard()() instead. (You will need to make the scope for the whole case with that.)
+
+> -			ret = mmc5633_read_measurement(data, chan->address, buf, MMC5633_ALL_SIZE);
+> +			ret = mmc5633_read_measurement(data, chan->address,
+> +						       data->buf,
+> +						       sizeof(data->buf));
+>  			if (ret < 0)
+>  				return ret;
+> -		}
+>  
+> -		ret = mmc5633_get_raw(data, chan->address, buf, val);
+> -		if (ret < 0)
+> -			return ret;
+> +			ret = mmc5633_get_raw(data, chan->address, data->buf,
+> +					      val);
+> +			if (ret < 0)
+> +				return ret;
+> +		}
+>  		return IIO_VAL_INT;
+
+-- 
+With Best Regards,
+Andy Shevchenko
 
 
-Takashi
