@@ -1,53 +1,53 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
 	t=1797239284;
-	b=S9OrPIEl4u4bDKTzq/VBiLHVkRk5eoUxbDMIqG2QJTDkU1ZB2yIJ+s6rfZEAMOiwsnRH
-	 T0nOTubUorN69oce+BftUgv1JCDkwMekIy+OIQ3+lt8E/sSFnrPJtOuEQOONXuCffKjT7
-	 jp+0rYdGj7toKmuDuZipgK4H3C/xBueVZvRinTzoGUjQjykzQmUe3miT0koJN1HHZEd5R
-	 7W2wu9OxORwaJ60JIkHtUNbJ1YkNlgcE5SvBCbcGD8aGLPotCJit1zyNsUyWO0+0qA+Nd
-	 88bun5MpAYUqFyUaXTjZrtam007oplIcLFVovhkrf8cOPnc8L/GYdIt53Mm28rNdTTA==
+	b=YR1vlO0GojDO4lYIJJq9/SqcA6gMngN99K5RPSifhP2R1RpyJpe37qVE1nXFvLFCqZbj
+	 HHZZJGhDRs1fXXSCZNDJC8uXQLxi5Kb9S18TjDBV5fr8u2VqX0zje3lPoJA4ZP0B7tEmQ
+	 SVnLmLdAnrb5xzwUGZn/0emRt8bSjzXNiYmQ/Qrm2ng8jeCPYkCuFlauojNMllNS4HaTS
+	 unGggBJbZrWcabX5D1fFdIACw51fH7fBhnu64bS918FU5sJ0/5tr0niGwUv6a2EhpFE7t
+	 K+pq6JaaD+hpthW8+v7jbPQw6UFzK3rtMxjTlMZcSeCOYPTY9B1Y86FaX0AbAA7XSAw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
 	a=rsa-sha256; c=relaxed/relaxed; t=1797239284;
 	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
 	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=7kMvKUdQvEmgliU0hrA17C9L1C2TlZYJb4uV7Mog67c=;
-	b=UNcNkaW1tnR7hIT0CMC44s5GIXBqGtJJhVsXDbdvQU7D+ER2yskcdeCiwM1qHMldaSuX
-	 faqP5DnJM9lwpEqq4z1uNz/eXdfHsKYLr9trzYl15wazkox9Wycv/BNxnmsBfBR4LbgPL
-	 nC5hSic8ms9c/6fhoCHNthkDmTN5QR5OKTaSmXQ8aqOxNqZGx5tHlkdIwy8/Rk1wlkifX
-	 EUsE1VTQavsQxf7JRgZpndCbJElxkJIN5e+RUdy0LflWvzVtK/eEMAfnkGYHydhktaotA
-	 3bDgAvpUWVgJNXfg3N4CfcOlzUREN6b1GVX32wroAJxMPwAheZ5HS990bk55Vp9G38A==
+	bh=t4dqSDSFbjJKEZFY0SI+4SbJjOFXlr3cteE9J3tmsds=;
+	b=YF86kv3ZgnHAUvPUz9JOoGP2OO3PBpJx+5YLr5FYBkVR32NxHo5EsqTMFZpcyrm1p8aw
+	 Razwc2YajXWIRrNA9t/CclWFDWcVBoqBKXyb97fpolZvarYBYCsrc10wp910C4zskZnKk
+	 BRt1UlJuiXYTM6wJhM5SDnSf78ou33oQwIgjlpCyz/qU56Q/NgrFmcXwG9qaKQNH16xoU
+	 ErRFDbEhT8C8zTFgFe+UbdzxhEKQXDOJtmrZbo6jtFyJ4Wol3GVFKL5NVS6Jjp+KE2OPd
+	 oXUKvHEd9Eq2fjTI1VDfeqAanvtBaema8hsecbxNtIGXJlvLKQC43Go8H/Rg4RhXhnA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Pusz3LFt;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=gopIrs2H;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5B56A6073954;
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6E27B6073960;
 	Mon, 14 Dec 2026 09:08:04 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Pusz3LFt
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id B7DD01F01D7C;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=gopIrs2H
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id D50151F02830;
 	Mon, 14 Dec 2026 09:08:03 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
 	s=k20260515; t=1797239284;
-	bh=7kMvKUdQvEmgliU0hrA17C9L1C2TlZYJb4uV7Mog67c=;
+	bh=t4dqSDSFbjJKEZFY0SI+4SbJjOFXlr3cteE9J3tmsds=;
 	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=Pusz3LFt8LBXrpx8uMnkYdqlrRFS3AENdr9LFiEnyom3B/VCT4Ql6I8go4O/FbTxu
-	 bFPxp/oYgTX0ugNq+X8mDfvegtSoSLfxMNMXIvCUZKZdmPCrMW/UNePGnIh+MUkkph
-	 tU47bT/uVn0ZcDUnaCBpawrZ4tq4fiDB6HA6AMsdgK4LMW92voE32Y5hKLnJJCoR6G
-	 6yLEotbSVl3Yo8sWPoMUXiApabjlIJ0g+kddNJpV9fMV9T1y2JH4PArBt8QxzqZTOt
-	 P0FhnueHvoiVx1zgw44Sy0OJtaw4OrincF+FCI5z0H+ofZi17KyliUqdBD1oS0ucLQ
-	 ECQtZQz9Qrshg==
+	b=gopIrs2HP2kc1YXerFp7CXCMinZoTGprbNj2F6vZP8SIqosz4CzOezOVRGYLYsMC7
+	 5RV4YjUrRQMWw0m+Wp1MO2Vi0lqj3c61idXTNx0JXgRgcHedQyqVyuumzbjckbUKOe
+	 IZWLwbToLRzl0h0CgI5r5YzLTA9yPFolkulF0+FRBViEKoCAWFKRyBL/Y9Kkpt6+bD
+	 8xGPsVPA3jiHLYRoLGGXI3Ak5GLfgCXrR080JVdf5Ie/JEqBRCRPHb8oEXDvnIBTxx
+	 l4bbqwokwPF/faaxGw45g2u1cFbfMzOUJrTnAX50H37tJOVjd3ePeFVaAydjXYr6mJ
+	 OQvxXjAGjZqbw==
 Date: Mon, 14 Dec 2026 10:08:01 +0100
 From: Krzysztof Kozlowski <krzk@kernel.org>
 To: Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>
-Cc: Herbert Xu <herbert@gondor.apana.org.au>, linux-crypto@vger.kernel.org, 
-	"David S. Miller" <davem@davemloft.net>, stable@vger.kernel.org, linux-kernel@vger.kernel.org
-Subject: Re: [PATCH] crypto: sahara - init dma_completion before the IRQ
- request
-Message-ID: <20261214-able-skinny-swine-85f7bd@quoll>
-References: <20261212034450.2879930-1-yuanfuxie@stu.pku.edu.cn>
+Cc: stable@vger.kernel.org, linux-wireless@vger.kernel.org, 
+	Christian Lamparter <chunkeey@googlemail.com>, linux-kernel@vger.kernel.org, 
+	"John W . Linville" <linville@tuxdriver.com>
+Subject: Re: [PATCH] wifi: carl9170: init led_work before registering the hw
+Message-ID: <20261214-bizarre-banana-shrimp-5bfeb7@quoll>
+References: <20261212034336.2877805-1-yuanfuxie@stu.pku.edu.cn>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -59,82 +59,82 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset=utf-8
 Content-Disposition: inline
-In-Reply-To: <20261212034450.2879930-1-yuanfuxie@stu.pku.edu.cn>
+In-Reply-To: <20261212034336.2877805-1-yuanfuxie@stu.pku.edu.cn>
 
 
-On Sat, 12 Dec 2026 11:44:49 +0800, Yuanfu Xie wrote:
-> sahara_probe() requests its interrupt before it initializes the
-> completion that the interrupt handler signals:
+On Sat, 12 Dec 2026 11:43:34 +0800, Yuanfu Xie wrote:
+> carl9170_register() calls ieee80211_register_hw() (main.c:1986) and only
+> then reaches carl9170_led_register(), which initialises ar->led_work
+> (led.c:168). ar comes from ieee80211_alloc_hw(), so until that line
+> led_work is an all-zero delayed_work.
 > 
->   err = devm_request_irq(&pdev->dev, irq, sahara_irq_handler,
->                          0, dev_name(&pdev->dev), dev);
->   ...
->   init_completion(&dev->dma_completion);
+> The two register writes in carl9170_led_init() (main.c:2000) go through
+> carl9170_exec_cmd(), which waits up to HZ for the command completion and
+> sets -ETIMEDOUT if the device does not answer (usb.c:686-688). Any error
+> there takes the err_unreg label (main.c:2002), and carl9170_unregister()
+> -> carl9170_led_unregister() calls cancel_delayed_work_sync(&ar->led_work)
+> (led.c:161) without any setup check. Cancelling a work that was never
+> initialised hits the timer debug check in __timer_delete() and then
+> WARN_ON(!work->func) in __flush_work() (workqueue.c:4614). The same
+> rollback calls carl9170_cancel_worker() (main.c:2047), which reaches the
+> same uninitialised led_work through its own cancel at main.c:435.
 > 
-> at drivers/crypto/sahara.c:1305 and :1371.
+> On a 7.3 test kernel, a probe that stops at the LED register writes
+> reports these two traces from that rollback. The first one appears only
+> with CONFIG_DEBUG_OBJECTS_TIMERS:
 > 
-> devm_request_irq() passes no IRQF_NO_AUTOEN, so __setup_irq() starts the
-> line up and unmasks it before it returns.  A device that raises an
-> interrupt, or one left pending by the bootloader, is therefore delivered
-> while dev->dma_completion is still the all-zero object that
-> devm_kzalloc_obj() returned at :1288.
-> 
-> sahara_irq_handler() (:1209) returns early only when the status register
-> says the engine is busy (:1220); any other state, including the idle
-> state of a device that has not been started yet, falls through to
-> complete(&dev->dma_completion) at :1226.  complete() takes x->wait.lock,
-> which is zero and not a real lock object, and then calls
-> swake_up_locked(): list_empty() compares task_list.next == NULL against
-> &task_list, so the list is taken as non-empty and list_first_entry()
-> turns NULL into 0xfffffffffffffff8.  Reading curr->task from there is an
-> out-of-bounds read; in interrupt context the resulting oops panics the
-> machine.
-> 
-> An interrupt delivered after the line is unmasked reaches complete()
-> on the zeroed object:
-> 
->  BUG: KASAN: out-of-bounds in complete+0x5f/0xe0
->  Read of size 8 at addr fffffffffffffff8 by task repro/84
+>  ODEBUG: assert_init not available (active state 0) object: ...
+>  WARNING: lib/debugobjects.c:629 at debug_print_object+0xd1/0x120, ...
 >  Call Trace:
->   <IRQ>
->   complete+0x5f/0xe0
->   sahara_irq_handler+0x56/0x210 [sahara]
->   __handle_irq_event_percpu+0x115/0x430
->   handle_irq_event+0x59/0xc0
->   handle_simple_irq+0xdf/0x100
->   irq_sim_handle_irq+0x165/0x170
->   irq_work_single+0xfb/0x110
->   irq_work_run_list+0x46/0x60
->   </IRQ>
->  Kernel panic - not syncing: Fatal exception in interrupt
+>   <TASK>
+>   debug_object_assert_init+0x1c2/0x250
+>   __timer_delete+0x6d/0x130
+>   try_to_grab_pending+0x48/0x3f0
+>   __cancel_work+0x7c/0x1a0
+>   cancel_delayed_work_sync+0x19/0xa0
+>   carl9170_register+0x4b8/0x6a0 [carl9170]
+>   carl9170_usb_firmware_step2+0x133/0x1b0 [carl9170]
+>   request_firmware_work_func+0xd7/0x200
+>   process_one_work+0x59e/0xd00
+>   </TASK>
 > 
-> Initialize the completion before the IRQ is requested, so that any
-> interrupt delivered from the moment the line is unmasked operates on an
-> initialized object.  The initialization only touches dev->dma_completion,
-> which is allocated earlier at :1288, and depends on nothing that is set
-> up between the old and the new position; no failure path in between needs
-> any additional cleanup.
+>  WARNING: kernel/workqueue.c:4409 at __flush_work+0x6be/0x6e0, ...
+>  Call Trace:
+>   <TASK>
+>   ? __pfx___flush_work+0x10/0x10
+>   ? __cancel_work+0x119/0x1a0
+>   cancel_delayed_work_sync+0x81/0xa0
+>   carl9170_register+0x4b8/0x6a0 [carl9170]
+>   carl9170_usb_firmware_step2+0x133/0x1b0 [carl9170]
+>   request_firmware_work_func+0xd7/0x200
+>   process_one_work+0x59e/0xd00
+>   </TASK>
 > 
-> Fixes: c0c3c89ae347 ("crypto: sahara - replace tasklets with kthread")
+> The second warning is not behind any config option; with panic_on_warn
+> set that probe becomes a panic.
+> 
+> Initialise led_work in carl9170_alloc(), next to stat_work and tx_janitor,
+> and drop the initialisation from carl9170_led_register(). The work
+> function is a static address and ar exists at allocation time, so there
+> is nothing else to reorder; the failure path in carl9170_led_register()
+> stays correct because led_work is then already initialised.
+> 
+> Fixes: fe8ee9ad80b2 ("carl9170: mac80211 glue and command interface")
 > Cc: stable@vger.kernel.org
 > Signed-off-by: Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>
 > ---
->  drivers/crypto/sahara.c | 4 ++--
->  1 file changed, 2 insertions(+), 2 deletions(-)
+>  drivers/net/wireless/ath/carl9170/carl9170.h | 1 +
+>  drivers/net/wireless/ath/carl9170/led.c      | 7 +++++--
+>  drivers/net/wireless/ath/carl9170/main.c     | 3 +++
+>  3 files changed, 9 insertions(+), 2 deletions(-)
 > 
-> Tested against a v7.3 kernel built with KASAN, lockdep and DEBUG_SPINLOCK,
-> with drivers/crypto/sahara.c compiled unmodified as an out-of-tree module
-> (a small stub supplied the crypto_engine API, which that kernel does not
-> build) and a kretprobe holding probe() for 3 s right after
-> devm_request_threaded_irq() returns while a kernel thread on the other CPU
-> raises the interrupt: the report above appeared in 4/4 runs.  With this patch
-> applied to the same tree and the same trigger, 145-146 interrupts landed in
-> the window and no report appeared (2/2 runs).  checkpatch --strict is clean.
-> On master b3b75d4f18c4 the patch applies and the order in sahara_probe() is
-> unchanged; it was not built or run there.
-> 
-> A reproducer is available privately on request.
-> 
+> Tested on a v7.3 kernel built with KASAN and lockdep, with carl9170
+> built from the unmodified v7.3 sources and bound to an emulated AR9170
+> USB device: the probe failed the LED register writes and the rollback
+> reported the two traces above in 3/3 runs.  With this patch applied
+> the same trigger produced no report in 1/1 run.  The patch applies to
+> master b3b75d4f18c4; checkpatch --strict has no ERROR or WARNING apart
+> from the Signed-off-by line, which the author adds.
 > 
 
 You sent multiple independent patches, to multiple independent
