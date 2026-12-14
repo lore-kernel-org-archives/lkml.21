@@ -1,66 +1,66 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=52.59.177.22
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=95.215.58.225
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797214319;
-	b=VEUAK6WxZ3pZrYBXKZakNcoP5RQE3gv1WYRbxALuvcVZFO2P26i4lRxMSyQuYZo/REDq
-	 D1Gew3bl3q1+Q40SDZ/k9xPZPuklmol5yoSwjaxKbWksfWo5eHYPHutJReib9iFfq8NNt
-	 jSqnC04/4kryPQyBGC3y+jI+VNq3EX1+IfDnOmDKdK4dvRG+8AY7b+0I7LMo5yOQSVT6i
-	 tM4ah+4vtXDtyu7eKwIHlMDtUPZF62IXVB40CKjDnT10bxGoaOIGFcyKXmAfgE7CMZpqu
-	 JwwxKt17+39R8U4nkR+YFCGZ6kwbNzzIV3kidSrsSUDZOjX4w3+eBAeMS19m9GjfFrQ==
+	t=1797214490;
+	b=fSdL+5XL5HbT5ZPKp73vjFIQWq0ndl7m0wnyh+qGml1CiiScLhx7RbW5ibkR3f7Jore6
+	 938BqE8sy91t0o5cY78LmSp3f88aLvdjCX0caxullILpbK5yivkDVSGAkJjpHfcopjimp
+	 K3DJk5RdCqGkMmygRLD8DNLkMNnw7r6dnMpVYcJiJT8Ygc+3mJD5DQQ2Fo2LhEthkJdJd
+	 2S+B/VomSRCDnK4Q8VsR6NK+nJy2OA3eH9qy8VzXn7u2ynyUGVaeCwdsf6Hophvt6xLtJ
+	 orzkDJ+Hqxg3C9+V20hVtMttNSG1mKwXgY0bVcAiwXHfDfThrtJCjst4Dt8tJPmX3ZQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797214319;
-	h=DMARC-Filter:DKIM-Signature:X-QQ-mid:X-QQ-Originating-IP:Received:
-	 X-QQ-SSF:X-QQ-GoodBg:X-BIZMAIL-ID:From:To:Cc:Subject:Date:Message-Id:
+	a=rsa-sha256; c=relaxed/relaxed; t=1797214490;
+	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
+	 X-Mizu-Trace-ID:X-Migadu-Flow:From:To:Cc:Subject:Date:Message-Id:
 	 X-Mailer:In-Reply-To:References:MIME-Version:
-	 Content-Transfer-Encoding:X-QQ-SENDSIZE:Feedback-ID:X-QQ-XMAILINFO:
-	 X-QQ-XMRINFO:X-QQ-RECHKSPAM;
-	bh=wZfJAVZOwjXYb0n8ynzE+t71932Hm2kVlzeeHB6oe9o=;
-	b=ej9aVE8QkEypFc1OJzrtDa5a21eLix4pMgU9gL1graqn3p0saxLGdPj/otl4GIJ3lVWe
-	 iRyl8zq27PzuC5MCvSCBYh0TTRr0XrS8SB+V8UMwjwnhn2pLHFXgeLBsuwwMpnOo8n7if
-	 X2HEzNb+k5+CyEHn8qvcx1PGZAa+/j69KUVp2pCAvNLDk7bpORvuPSR32LwAvvqhvRuZu
-	 kbGBkd6inxetfAp5MtZHJ9AwBVxkl5AHOTifotC365U9rJvnhzUIc+rn63DziltQxQvas
-	 5o5rfsTHld5Njq3HyuFzpCmThwwBGOBc6jbr7uNZZTWOBp88AjuU179HAR3Owis94Rw==
+	 Content-Transfer-Encoding;
+	bh=5y1nrJ86/SRArltmJq8WnigT7c62yhBafQzIqxP3IiQ=;
+	b=ffz0GLt0NoiSXehfRCG/UTxUQmYF3ilh3W7VOXZlqX80f4ZbC7RLaN1Xp9nFyvFPnpc4
+	 CHQAWFlf5wndtXhuta6HP63cBFpmuHtH8Eq0k02jmvX3fFpbheH7/plUVhBf32AHerNQe
+	 zMNhiGROpuYjvpiUYlFe1Zaq8VlglmahHTVA/zQfqWqow60wFYMbaI6eP/E32GddOwly5
+	 gWhTMCMNG6svEBJeU+b6XVTFuI2F42J947o0qocSbPTJoWcUXQQuIem3pkabNgTqOKjbO
+	 lbH4p9oG2EKtotKiIU2s7tD1lxX4sBGR9UxCwN/SPSs3yIn0USdzchV+5qG3mML5afA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=uniontech.com;
-	spf=pass smtp.mailfrom=uniontech.com;
-	dkim=pass header.d=uniontech.com header.i=@uniontech.com header.a=rsa-sha256 header.s=onoh2408 header.b=GviJliAn;
-	arc=none smtp.remote-ip=52.59.177.22
-Received: from smtpbgeu1.qq.com (smtpbgeu1.qq.com [52.59.177.22])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+	dmarc=pass header.from=linux.dev;
+	spf=pass smtp.mailfrom=linux.dev;
+	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=P0GiCP+c;
+	arc=none smtp.remote-ip=95.215.58.225
+Received: from mta1.migadu.com (out-225.mta1.migadu.com [95.215.58.225])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8C2B7606A31D;
-	Mon, 14 Dec 2026 02:11:56 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8C2B7606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=uniontech.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=uniontech.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CAE1D606A31D
+	for <linux-kernel@vger.kernel.org>; Mon, 14 Dec 2026 02:14:49 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org CAE1D606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=uniontech.com header.i=@uniontech.com header.a=rsa-sha256 header.s=onoh2408 header.b=GviJliAn
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=uniontech.com;
-	s=onoh2408; t=1797214147;
-	bh=wZfJAVZOwjXYb0n8ynzE+t71932Hm2kVlzeeHB6oe9o=;
-	h=From:To:Subject:Date:Message-Id:MIME-Version;
-	b=GviJliAnpB/f7EpYjP/DJsGwCu41aqf5L3H5mrmiJ1jP7W7BvlT8jYx3fQwjEzEnG
-	 7USss3GV2wEErwznypx7XSK88ju5OSS4uvCtln5PkYfXAK/f1K1tG6dNVOzEfQv4w/
-	 LV7SrG8jdtGw8cDXBogYwKAtuaUyllLA6JHm6eoY=
-X-QQ-mid: zesmtpgz5t1797214145tb1dcbb62
-X-QQ-Originating-IP: CdN01uKa94vh468iv11AoK5vSmQlR6gE5I+4eSXWezo=
-Received: from localhost.localdomain ( [124.126.19.250])
-	by bizesmtp.qq.com (ESMTP) with 
-	id ; Mon, 14 Dec 2026 10:09:02 +0800 (CST)
-X-QQ-SSF: 0000000000000000000000000000000
-X-QQ-GoodBg: 1
-X-BIZMAIL-ID: 263858686777848989
-From: xuehaolin@uniontech.com
-To: aahringo@redhat.com,
-	teigland@redhat.com
-Cc: gfs2@lists.linux.dev,
+	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=P0GiCP+c
+X-Envelope-To: linux-kernel@vger.kernel.org
+DKIM-Signature: a=rsa-sha256; bh=miH5aNzd6bB41ZdcYcwdpSLSMSn+WkLwa3Pa4SOd2Co=;
+ c=simple/simple; d=linux.dev;
+ h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
+ t=1797214488; v=1; x=1797819288;
+ b=P0GiCP+csIwLe4KDL1q3yQQNZuW5n/Zz4D4IrjdajNba5HcVLxEAAu/uxwg0MFSBS6WLi0TI
+ 4yIxDFbE6G+weeen0hsu+27y7QCEl3PPBYGWnHTPzKYeXPiRAftRlySAAW9gHjIFYgZGlkmVE0y
+ qnAivsrhnNMlfcrPNbapMYAM=
+X-Envelope-To: linux-kernel@vger.kernel.org
+Received: by mta12.migadu.com with ESMTPS id 0fecc63825987ad7;
+	Mon, 14 Dec 2026 02:14:48 +0000
+X-Mizu-Trace-ID: 0fecc63825987ad7
+X-Migadu-Flow: FLOW_OUT
+From: xu.xin@linux.dev
+To: david@kernel.org,
+	pedrodemargomes@gmail.com
+Cc: akpm@linux-foundation.org,
+	chengming.zhou@linux.dev,
 	linux-kernel@vger.kernel.org,
-	stable@vger.kernel.org
-Subject: [PATCH v4 2/3] dlm: add rcom length check at dlm_receive_rcom() entry
-Date: Mon, 14 Dec 2026 10:08:48 +0800
-Message-Id: <20261214020849.550590-3-xuehaolin@uniontech.com>
-X-Mailer: git-send-email 2.20.1
-In-Reply-To: <20261207020409.1423117-1-xuehaolin@uniontech.com>
-References: <20261207020409.1423117-1-xuehaolin@uniontech.com>
+	linux-mm@kvack.org,
+	xu.xin@linux.dev
+Subject: Re: [RFC PATCH] mm/ksm: use checksum to speed up page comparison
+Date: Mon, 14 Dec 2026 10:14:39 +0800
+Message-Id: <20261214021439.204482-1-xu.xin@linux.dev>
+X-Mailer: git-send-email 2.34.1
+In-Reply-To: <89e64c5d-f317-413e-9fa3-9b7e0a7f0f5f@kernel.org>
+References: <89e64c5d-f317-413e-9fa3-9b7e0a7f0f5f@kernel.org>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -71,68 +71,83 @@ List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-X-QQ-SENDSIZE: 520
-Feedback-ID: zesmtpgz:uniontech.com:qybglogicsvrgz:qybglogicsvrgz6b-0
-X-QQ-XMAILINFO: N4v6+FKJca2p8k4EXXRM50hUlh5UQUzKLHARD2tBNhl4dVBUjMkKqbFf
-	ToUzsjkkdqRz+Ko/w9e/d9VXlDbPCDe1F8t0hsieA9OxLvKuCIcFLli6Zem1ITeXXdBQH0f
-	Hz9iUmVwq+/pHmBYpvb8XRJlqFtfgwsWB373m5+eBbycdL0dRFUKCmYBUjx2UnEKBzfXm5z
-	FDwyUezq36FyxGDVxf4TZjSDoJ6RpTlV6xJdkXnV6ulGusUvqNg7yxaV3FGrA1WggffGA4f
-	UNRW8McARMZ2h0tiWa8X7lvtCI7OXg/X31BrYcrjf2IFHsL90riZR1j0vBo5fKpuMJcRbmS
-	9pKWl2atVmL9vhoFKkJLHF7XAzAvpr1019SdRTJ1IIhjxQToDZbnu99O4KvWTIjuofa4sBX
-	nFsOmZgsuUDpG4h0heU7DNcTixN4ivqSfR2LWtmtGw5gUoZ5VTePFVyP4NufEo4o6ELGe8X
-	rcRmXsdSu4vemG56zSpxTyvkr8I/jo/bGp8gBMoPg10QFVvBGRABb1hSy2H5N0D0pGyoqxw
-	xZjE/7T/sr68ouu//n+dFyJCYAVmGuEp4C33vrFRU6aQR5iEZo4OCwPcn2hiYpt0DcOAq8y
-	oOfPu05MR7+Cuncgr340J8HtJBcDHyUXVpiIzQ8DW0NQDQ10OwUXKp+2YA/+/ISRDSImWj4
-	1W+C36HbiqHbwCQPGM6p1tNBMGNHf/sJRNwQP/nKyUhBbkR1utC0e5d6DiRlvKXW4TTeKqc
-	shOGHMx97cHEh+u/mmAYWT4BA046t34jgExUnbOwBsF9IQTio1oyyDFJdoQFmGvPAKMNsJI
-	pIN92hymWTara9XCGWr4VGPLIOUPhU8RRz/roobm/4USAlbNvWhnITyF9O5Lscx8AoC3SbQ
-	TATQ467ZvPY1vFEM8oqQWeyoJpwHW+VLGub9Sbrb6Uf7+WBaWZ9jYFta6u4kLi/XfuuDhXI
-	xZpOHhjXF8fJ8VqSw9wTubmpW8greEXuAbJTdIuTAgk3Wf/u7wB0bI6cdxplo2N2QzPS5Yc
-	ZV29CO0rlDa3TWHQoVWnDAB0gNfgMUgaIuU6aZ2NXERCiSzxZt
-X-QQ-XMRINFO: M/715EihBoGS47X28/vv4NpnfpeBLnr4Qg==
-X-QQ-RECHKSPAM: 0
 
-From: xuehaolin <xuehaolin@uniontech.com>
+> >>> Configuration:
+> >>>
+> >>> echo never >  /sys/kernel/mm/transparent_hugepage/enabled
+> >>> echo 1 >  /sys/kernel/mm/ksm/sleep_millisecs
+> >>> echo 100000 >  /sys/kernel/mm/ksm/pages_to_scan
+> >>
+> >> Given that the default is 100, and sleep_millisecs is 200 ... and it is known
+> >> that frequent scanning is harmful for performance, what is the real world impact
+> >> in common setups?
+> >>
+> >> IOW, do we even notice / care?
+> >>
+> > 
+> > As described in the KSM admin guide [1], the default values for pages_to_scan
+> > and sleep_millisecs are intended for demonstration purposes rather than
+> > production use.
+> 
+> Well, I argue that
+> 
+> 	echo 1 >  /sys/kernel/mm/ksm/sleep_millisecs
+> 	echo 100000 >  /sys/kernel/mm/ksm/pages_to_scan
+> 
+> is not for production use either?
+> 
+> > 
+> > At LPC 2023, Stefan Roesch described the use of KSM in a production workload at
+> > Meta [2] and presented optimizations such as Smart Scan and Advisor Mode, both
+> > of which have since been merged to reduce KSM's scanning overhead.
+> > 
+> > This RFC proposes a complementary optimization. KSM already computes a checksum
+> > for every scanned page to identify frequently changing pages and avoid
+> > unnecessary stable and unstable tree lookups. Reusing that checksum as an index
+> > into those trees can further reduce lookup costs, lowering CPU usage without
+> > changing KSM's behavior.
+> 
+> Yes, but the change is not completely trivial, so we better make sure that the
+> change is actually worth it in practice.
 
-As defense-in-depth, add a sizeof(struct dlm_rcom) length check at the
-entry of dlm_receive_rcom() in rcom.c.  This covers all rcom entry
-paths in case the midcomms layer validation is bypassed or a future
-code change introduces a new entry path without the check.
+In our small embedded device use cases, we actually configure KSM in a similar way.
+The goal is to finish 2 full scan rounds as quickly as possible and then stop ksmd.
+On embedded devices, we generally don't want ksmd running continuously in the background;
+instead, we trigger it during specific windows (such as off-peak hours) and expect it to
+finish scanning rapidly (e.g., within 1 second). Therefore, this patch has strong
+practical value for us.
 
-The rejection log references only the h_length field from the validated
-16-byte dlm_header, not rc_type (which sits at offset 20, beyond the
-16 bytes that dlm_validate_incoming_buffer() guarantees).
+As for the patch itself, my main concern is whether the union overlap between the
+checksum field and struct list_head list is completely safe.
 
-Found by an internal automated security research pipeline (static
-analysis scan with automated triage and audit).  The fix was drafted
-within the same pipeline and is submitted after review by the human
-signer.  Reproduction was confirmed on a test VM with a kernel module
-demonstrating the out-of-bounds read.
+> pedro@fedora:~/tmp/linux$ pahole -C ksm_stable_node ./vmlinux
+> struct ksm_stable_node {
+> 	union {
+> 		struct {
+> 			struct rb_node node __attribute__((__aligned__(8))); /*     0    24 */
+> 			unsigned int checksum;           /*    24     4 */
+> 		} __attribute__((__aligned__(8))) __attribute__((__aligned__(8)));       /*     0    32 */
+> 		struct {
+> 			struct list_head * head;         /*     0     8 */
+> 			struct {
+> 				struct hlist_node hlist_dup; /*     8    16 */
+> 				struct list_head list;   /*    24    16 */
+> 			};                               /*     8    32 */
+> 		};                                       /*     0    40 */
+> 	} __attribute__((__aligned__(8)));               /*     0    40 */
+> 	struct hlist_head          hlist;                /*    40     8 */
+> 	union {
+> 		long unsigned int  kpfn;                 /*    48     8 */
+> 		long unsigned int  chain_prune_time;     /*    48     8 */
+> 	};                                               /*    48     8 */
+> 	int                        rmap_hlist_len;       /*    56     4 */
+> 	int                        nid;                  /*    60     4 */
+> 
+> 	/* size: 64, cachelines: 1, members: 5 */
+> 	/* forced alignments: 1 */
+> } __attribute__((__aligned__(8)));
 
-Fixes: e7fd41792fc0 ("[DLM] The core of the DLM for GFS2/CLVM")
-Cc: stable@vger.kernel.org
-Signed-off-by: xuehaolin <xuehaolin@uniontech.com>
----
- fs/dlm/rcom.c | 6 ++++++
- 1 file changed, 6 insertions(+)
+To Pedro:
 
-diff --git a/fs/dlm/rcom.c b/fs/dlm/rcom.c
-index be1a71a6303a..fe23b92a3faf 100644
---- a/fs/dlm/rcom.c
-+++ b/fs/dlm/rcom.c
-@@ -586,6 +586,12 @@ void dlm_receive_rcom(struct dlm_ls *ls, const struct dlm_rcom *rc, int nodeid)
- 	uint32_t status;
- 	uint64_t seq;
- 
-+	if (le16_to_cpu(rc->rc_header.h_length) < sizeof(struct dlm_rcom)) {
-+		log_error(ls, "rcom message from %d is too short (%u bytes)",
-+			  nodeid, le16_to_cpu(rc->rc_header.h_length));
-+		return;
-+	}
-+
- 	switch (rc->rc_type) {
- 	case cpu_to_le32(DLM_RCOM_STATUS_REPLY):
- 		reply = 1;
--- 
-2.43.0
-
+Could you provide a deeper analysis on the safety of this overlap? I will also
+take a closer look on my side.
