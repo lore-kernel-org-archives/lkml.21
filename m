@@ -1,132 +1,79 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=198.175.65.10
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797273878;
-	b=uaFgCNIbDMBAOI6LxH3ntnsHI3SKJTaFxzo9NpviSqcQLlGZSEuUO1xD5aMKo9AhQnsZ
-	 huu1vM0gFKvKE+FJCIf+K05l0occI49afGOrtz2Ud/36SlFvXp1I7OcF11rspCjvG6ONk
-	 6Eu/0pLQ1R0lpzQz57+mlKeGll+3MJ9uzz2U3gA0H0TPI94QWVT8nsH2IfZbb0uMflxQW
-	 yr+wFqiuX1HwcPj7nJnu0zoUeaaC4meB4+p2vk7kb5eVaZJHPiMqygcTdsBBeZykrCEBT
-	 x6SCL0zoimn+veoxy1Mg5GosJ71aKk/U60Ustr8j+Rep3E/NtLi8ONBMcx7BUsJvklw==
+	t=1797273919;
+	b=OSD8OXRJaRSEV22NjydE/plpG9iiKJVaGUIooWEmbQzOqEDmHXHZ7lG7cZAEqWC9umQ+
+	 5iTee8LCRdyG4B3J0sfmRR9oJxqDwGjnKqmKZlA3JsBKn+wQz5+505McFtG/Ux3g9PPE7
+	 CQCDnDIUizDIOBwC/kCvKdO6fpR5SWRGoZj5juB+4kJAloCgzMDzUIXJIl2w0TQF5fvge
+	 h1mjuxnqZLBN7uHKytoH7/lmSJuLeGy0BD6v+g6Z1XK2D7w/NsbrWq+K+ldrdAb4jOmTF
+	 sfQsAdqlJR1/OWPtJg6545uC/fepN1aLwAhQb8Xvuex1D8aXtVUVJAwV7gOA6T37Qqg==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797273878;
-	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
-	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
-	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Received:Received:
-	 Received:Received:Received:Message-ID:Date:User-Agent:From:Subject:To:
-	 CC:References:Content-Language:In-Reply-To:Content-Type:
-	 Content-Transfer-Encoding:X-ClientProxiedBy:MIME-Version:
-	 X-MS-PublicTrafficType:X-MS-TrafficTypeDiagnostic:
-	 X-MS-Office365-Filtering-Correlation-Id:X-MS-Exchange-SenderADCheck:
-	 X-MS-Exchange-AntiSpam-Relay:X-Microsoft-Antispam:
-	 X-Microsoft-Antispam-Message-Info:X-Forefront-Antispam-Report:
-	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
-	 X-MS-Exchange-AntiSpam-MessageData-0:X-Exchange-RoutingPolicyChecked:
-	 X-MS-Exchange-CrossTenant-Network-Message-Id:
-	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
-	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
-	 X-MS-Exchange-CrossTenant-FromEntityHeader:
-	 X-MS-Exchange-CrossTenant-Id:X-MS-Exchange-CrossTenant-MailboxType:
-	 X-MS-Exchange-CrossTenant-UserPrincipalName:
-	 X-MS-Exchange-Transport-CrossTenantHeadersStamped:X-OriginatorOrg;
-	bh=ULi5cfgVk/SRjaZETQh5V35cO/hPZ9m3zM7INquFD6U=;
-	b=aqV3Mk4s85Jb+QWG1fCDHNm1T/LZiOgrcNX0hOBFkjU0hhlmx4Q/C6Ly+KhJsVcgfq5X
-	 I7nohTxD/WLFK7V7+qrnvs/PBTTQcT0DVRM6pUug91UnoHNODCtAOjlGIjuU8A0OYq9GT
-	 djobxw6pSQpMmx1+IT5KuvoGm82qlqVJAjRL0Ux+el/vnxDabwZsHqUZUGdSVst8oC0fJ
-	 oVqZLQ+YkcJWeUK80zkMqyize2S/O4eQM8eqkSe+X5KBU5wPUicHkn+RCx5htT99oO4r3
-	 76j1AzBjOqpNuPQ4KzB9zGbKGzsV949dgpd8U1F+V22N+F2YJD2pm9iQ7tRzcOX/uDA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797273919;
+	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
+	 Content-Type:Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=wznwvgq0BINKOaE6aWwPBkF3zsNkgxC2sVbr/vOvjz0=;
+	b=c6wAgEL1enQ3m0WEH5T5RvlyZpKz411rgyHbRJ+XF/292IDJWz9FayjqjZtDFQcpzoaK
+	 nhGZ0vf47EyQYduFv+FjAPRP12Xh7FxL8s/3zn6rhjKDy3IqBVaW6VCFcsefVvL6AJg6L
+	 FRDvhuLJ6tC+5CRoRt1U5HDT0H1SBrDWfNj66+Bne1VAMgFNBVO5K6jjdo/vC8r8mwM70
+	 HmXy0j0wYVK+YFpq1D7YT7Wgcjhmlb1H1b9rXNtLu6/e2dCMHRrRWl4f1BEeaiUx+PF5f
+	 9J7zX/WHN3zchhAUz0pI+LN+FwPlzjgvi0dywqXGHAMalPKPZANr4LvRANd0W0bdevA==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=intel.com;
-	spf=pass smtp.mailfrom=intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=GsPfNnPg;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=198.175.65.10
-Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.10])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=EJdpLG3m;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7E69A606A31D
-	for <linux-kernel@vger.kernel.org>; Mon, 14 Dec 2026 18:44:36 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7E69A606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1A50D606A31D;
+	Mon, 14 Dec 2026 18:45:19 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=GsPfNnPg
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1797273877; x=1828809877;
-  h=message-id:date:from:subject:to:cc:references:
-   in-reply-to:content-transfer-encoding:mime-version;
-  bh=ULi5cfgVk/SRjaZETQh5V35cO/hPZ9m3zM7INquFD6U=;
-  b=GsPfNnPgxZkM+NwnP5T/19BTCOk0LjXHB4K1zdQiuXig7IxK6r2JJnNh
-   fjJXHSPtIoJH/26IAd4vahb2EZcnNJKCYQ/B2Y1Yk0htWIfwmQnDCjcvG
-   onZNzM+GXPDqz5zCfo0QExOLTINmH9UmtfvSxkCyKrLz9QWqlXYtU7dEL
-   +rtKDXRJvSEOkZWJSFhFD3Am0TO+fLHgGo7SLH2AfbBGs/hAd9pfmrYDZ
-   ZrGAN7tVnh49iQ167DyfXlpwHTQ4TimemWtLSZ1qSEeg3B+o/5lik/CCa
-   07EeBnnAvdSDDM7+vaJDRYgtTZOW3SeKmYBd11rp0NWB7CCwULi2imnw3
-   A==;
-X-CSE-ConnectionGUID: 5H6m9KLfRCmLR4Y+2A5wOg==
-X-CSE-MsgGUID: WRhSqVICTTWsDMjn4fpn1Q==
-X-IronPort-AV: E=McAfee;i="6800,10657,11996"; a="6259549"
-X-IronPort-AV: E=Sophos;i="6.29,101,1794902400"; 
-   d="scan'208";a="6259549"
-Received: from orviesa005.jf.intel.com ([10.64.159.145])
-  by orvoesa102.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 14 Dec 2026 10:44:26 -0800
-X-CSE-ConnectionGUID: kmIPntdhRRGRESxAWrv10A==
-X-CSE-MsgGUID: xqdQeSVdQKO8SEyAf6xFfg==
-X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="6.29,101,1794902400"; 
-   d="scan'208";a="16533846"
-Received: from orsmsx903.amr.corp.intel.com ([10.22.229.25])
-  by orviesa005.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 14 Dec 2026 10:44:26 -0800
-Received: from ORSMSX902.amr.corp.intel.com (10.22.229.24) by
- ORSMSX903.amr.corp.intel.com (10.22.229.25) with Microsoft SMTP Server
- (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.2.2562.58; Mon, 14 Dec 2026 10:44:25 -0800
-Received: from ORSEDG901.ED.cps.intel.com (10.7.248.11) by
- ORSMSX902.amr.corp.intel.com (10.22.229.24) with Microsoft SMTP Server
- (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.2.2562.58 via Frontend Transport; Mon, 14 Dec 2026 10:44:25 -0800
-Received: from DM1PR04CU001.outbound.protection.outlook.com (52.101.61.15) by
- edgegateway.intel.com (134.134.137.111) with Microsoft SMTP Server
- (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.2.2562.58; Mon, 14 Dec 2026 10:44:25 -0800
-ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=GKUy4SMMYKj+1xuDmYJAnrBxfwbfYlp1qyFQnf50sqkTKmKfJS2GhJxEoFz4Co9kuwwDDNjDg6jCcXsViHvMe5/tid4qVdcFQSNYN+N5VqNkPGuD0SgqELMP/BuL1Pn6V/lefaA8m5CKV+yuGxS9JwlqobTHfGu0jf+oaE2K8BOqKkaDFHA28KpqMToX9UddHGWZwRw5KuP00nFPACxeGZe5u0rFAxd/d5sFhieSwwv7CLr+uwSzh3fZSMP92d/mMunJGJ0k85+Ns1fFcYkbSY3hn0w7JiciQXvg69gkNj+bO+vqi9ph4vMFst7I4zOKF5XDrwmVF3M7Rr96AkmPTw==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
- s=arcselector10001;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=ULi5cfgVk/SRjaZETQh5V35cO/hPZ9m3zM7INquFD6U=;
- b=OIrVSinBaPFyUFYfjdCkj0fD5F5m6dYhTfbCT++RKVQxtSTeK0f4g2jkEV6Tn1GQc4W6/LchRkCPrm2ynOxzdsk2+/j0kmL4f1vqkHGQPeDxMdI8/xHgnABcmC1ErrjLR2QxqKTMQ+BeDQal3leXJLrtg8klwuKnUnx0wyqD3uoCPITjT8MZcyp2lTy2y6WNCGfakf6DnoYMgpF1ZGrLbqDIfwFbHzsRb18R5/KRbLfrSuzPOd9oa6nY4CpzKnZaDiwbBBZV8hvu2UIc+6gdVcC1a8nFqHnW0CwPwqyCsopTEs7mAiDIzcZC37cX88206UmhK2841volMSlO6Acn4w==
-ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
- smtp.mailfrom=intel.com; dmarc=pass action=none header.from=intel.com;
- dkim=pass header.d=intel.com; arc=none
-Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
- header.d=none;dmarc=none action=none header.from=intel.com;
-Received: from SA3PR11MB819107.namprd11.prod.outlook.com
- (2603:10b6:806:518::11) by SN7PR11MB7603.namprd11.prod.outlook.com
- (2603:10b6:806:32b::6) with Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.688.15; Mon, 14 Dec
- 2026 18:44:19 +0000
-Received: from SA3PR11MB819107.namprd11.prod.outlook.com
- ([fe80::e8cf:3b9e:d98:ee2]) by SA3PR11MB819107.namprd11.prod.outlook.com
- ([fe80::e8cf:3b9e:d98:ee2%6]) with mapi id 15.21.0688.013; Mon, 14 Dec 2026
- 18:44:19 +0000
-Message-ID: <b6e74389-d006-4a91-af8a-e1cc14d9ee7d@intel.com>
-Date: Mon, 14 Dec 2026 10:44:17 -0800
-User-Agent: Mozilla Thunderbird
-From: "Chang S. Bae" <chang.seok.bae@intel.com>
-Subject: Re: x86/microcode: Cold-boot hard hang on Lenovo ThinkPad P52 (BIOS
- N2CET76W 1.89) without dis_ucode_ldr
-To: Borislav Petkov <bp@alien8.de>, Starlight Glimmer <57glmr@gmail.com>,
-	<sohil.mehta@intel.com>
-CC: <x86@kernel.org>, <linux-kernel@vger.kernel.org>, "Penner, William"
-	<william.penner@intel.com>
-References: <CANf_YjBNqoTsvycdqP3Dr6Vt-_ZPhNEKXmsWKPU_j9OsCSnrXw@mail.gmail.com>
- <20261214161844.GAayAW5Fq53XVV1hVQ@fat_crate.local>
-Content-Language: en-US
-In-Reply-To: <20261214161844.GAayAW5Fq53XVV1hVQ@fat_crate.local>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 8bit
-X-ClientProxiedBy: BY3PR05CA0038.namprd05.prod.outlook.com
- (2603:10b6:a03:39b::13) To SA3PR11MB819107.namprd11.prod.outlook.com
- (2603:10b6:806:518::11)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=EJdpLG3m
+Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
+ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
+	t=1797273918;
+	b=hRS9yRDH1Evltn0b9tUKDwsgP2ku2vxp1VFkLHzr/iM0kAB7Uhk3eOZ6qXg0XGUoALem
+	 jCReHuuNftgV9XAF912Vun2+ZuDz0upAl+2CCj1PsPVcURdU6zH2H1Ge1Kvow9w6445tr
+	 mSwEbwe8Zk7k+FWyCGbcPApnxSYe5QUEz6Q6QF4skSKc5WI63TpS5Jvop5SBho+9eFzta
+	 +783pNk+AFjKaw0xnwkSh0XHsn+HpfbhSkt62mIylPznWr3YVJsfzpgIs7Q2eXfEqVVwC
+	 MZ+W8tVOO/YVQPocQeY4RsCmEmONbvzA621wFKPwR8Sh9zM6KRJNqpAk/sjywEBVJiQ==
+ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
+	c=relaxed/relaxed; t=1797273918;
+	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
+	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=wznwvgq0BINKOaE6aWwPBkF3zsNkgxC2sVbr/vOvjz0=;
+	b=GOo86Luv+hAx6D8hYi9J790hXkUpdclBRDRDYYQrH9yZhjB/DzknxPRPh2rmPVFLnSlc
+	 /FHBsCvfMMHhLc26DUboRtCDRJ1F0s4QlbRx/Qo/pDCzyA20whfqY1Ld26Ga/Su899poS
+	 wZAKnP8Ti4glNGwTX6CO0/cD+IZGOHM5jwLxzR7S5g9KpJ288DS+VZezBpmyrrrkXUZjS
+	 E1OVXjh0hLGNkL2x3Kpn6SGpQw5BTCgrLxhnZGxTPgY3H9hCZo4ZhBZMT3cKXz/rBtF9N
+	 UeM2+F7w3lnpshiGh/wJUhn0ohT8qyTS1FlEwtw2l88TpbEWi7qQjwN7a7cAlZH6brA==
+ARC-Authentication-Results: i=1; smtp.kernel.org; 
+	arc=none smtp.remote-ip=100.80.115.77
+Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	(No client certificate requested)
+	by smtp.kernel.org (Postfix) with ESMTPS id 431301F01565;
+	Mon, 14 Dec 2026 18:45:18 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797273918;
+	bh=wznwvgq0BINKOaE6aWwPBkF3zsNkgxC2sVbr/vOvjz0=;
+	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
+	b=EJdpLG3meio9S0AOKi/r5BHG9mxITX3ZPvPyGfDvgXGF4wtYMTXPvA+S6VGN5jje7
+	 vE6x7o/fVIM1mfY0nK/aVJ7rmbqEN6hGOjMtNPYqKXoH0ZKirWSAFeMrVjjWu92lvz
+	 CVVCXph+z1HoKr83sKin4nWkX+9woeM7EoPmL67ngsQ/RjahuZXYSYEGRMcl2dQviF
+	 92z9KoUcGgBhw58n/rVDzKX2sbRvdvVlwMFytcYyvFIjrZrcHEKynA0cekWjCZtgeS
+	 HN3AYvTEzWG5+rKq765eUrp5n7g2QsYv21rUTXamnF2o7bv7H4pKcmblDOhCMPsUh8
+	 qdE5hUOp7oM8Q==
+Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
+	by lkml.kernel.org (Postfix) with ESMTP id C93AB53CD0;
+	Mon, 14 Dec 2026 18:45:17 +0000 (UTC)
+From: Tobias Wiesing via B4 Relay <devnull+tobias.hueske.digital@kernel.org>
+Date: Mon, 14 Dec 2026 19:45:14 +0100
+Subject: [PATCH net 1/2] tcp: record the TSval of ACKs sent by a request
+ socket
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -136,123 +83,140 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-X-MS-PublicTrafficType: Email
-X-MS-TrafficTypeDiagnostic: SA3PR11MB819107:EE_|SN7PR11MB7603:EE_
-X-MS-Office365-Filtering-Correlation-Id: f5683842-a390-4e65-fdc9-08df5a12433e
-X-MS-Exchange-SenderADCheck: 1
-X-MS-Exchange-AntiSpam-Relay: 0
-X-Microsoft-Antispam: BCL:0;ARA:13230040|366016|23010399003|1800799024|376014|18002099003|22082099003|10067099003|56012099006|261026140227099003|261028144727099003|261026121527099003|261102123227099003|261021123027099003|261021121427099003|261009223027099003|261022075727099003|261022105027099003|261022115727099003|4143699003|11063799006;
-X-Microsoft-Antispam-Message-Info: /UIpaYY2dPPK4smp1nqnsdykE8JeO3naHBoyq8VgmC2ZPl9/xieX6rqA5S9i5uQCK/Zb+wnNEboOFXpfpxmxFVyH84zY0aQwkXThiCJpbdbSOsQBTC5SdakHMsFNPzJNRooBW12qZ3sQVv/gHCc8EonGtRDI1I2QleYyyuqyjRia9fgG7ZFvZ3xgVI1zVhp7sSYVXEndP0wYRLQPSsjwWj5tuGTjrDSUlvrkdttDzFvChrNmEpzfqf7odYKhdRxc22nWjOhYgqL6ipxcVIP+q0IHqJXKpKaPmRe64aKephHNxTVeDNrNPbm+HVfHNnmzfW07L2J+QwaqAyD6AOjZvug5yORAcVvAHUlQOCJvS8+Zbj3yvitNZWeorEStNbU+7l+lzgyeDyBZyRG9FDfPU8gadBKL7y7Lgv+Yz0JPME2FdhkrVBJufRjrDA7vAYEqCkq4RTdlUHf9bCyhxS7SxT0k6mJsyA8on0CKWBUNiQliOZZZQOLxebfruGCm1pDhCa3SNSmotxBLBRpObSLBWkyJoAO6DCxwh0Q8BgyNpGfQM0PHQKvGHrnNiZlhSo7fVEJT7nzPtcIF4+ithgWTCuhz04kAoiDDQoUNZWU2XMmspnF6Lnl+KlSF17CSrTvUWVFVI7K7ru64WY2j/UHz05GNClBcLv8ml+77HIZyoic=
-X-Forefront-Antispam-Report: CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:SA3PR11MB819107.namprd11.prod.outlook.com;PTR:;CAT:NONE;SFS:(13230040)(366016)(23010399003)(1800799024)(376014)(18002099003)(22082099003)(10067099003)(56012099006)(261026140227099003)(261028144727099003)(261026121527099003)(261102123227099003)(261021123027099003)(261021121427099003)(261009223027099003)(261022075727099003)(261022105027099003)(261022115727099003)(4143699003)(11063799006);DIR:OUT;SFP:1101;
-X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
-X-MS-Exchange-AntiSpam-MessageData-0: =?utf-8?B?Q3ZDOTdSbDdHTVAxUjN0OVVNNVJHa3phT2FxckNqZTgzaG03TFNlSWlUZFdh?=
- =?utf-8?B?c2x1NmduUktESlVhVzRWOGlHYWhMVGhtRnZwdGp2SWdUWkFEejRvNU1aU1Vu?=
- =?utf-8?B?NlBSTmFwVzBTbEU4TkpubXd3RFlYNnB5aVhZbXN5amV4eERBOU1JSmpTMjVt?=
- =?utf-8?B?NGFLcXA4UXlYcnJNNUlNV2lyNXlKMDQvR2R0MzB1WU16MTRtbFdyTTh5NWpL?=
- =?utf-8?B?dWFUdDc1bW40a0pOaHlVTWN0MUZNMTJqOVNEUHFvNjUwMGsyOTlnakFPV0N6?=
- =?utf-8?B?R1E4UTFUNUJMdTdMMXE1cTlPZ045UWI4YnNOak92MzZLRSt5WER2d0Z3MWRK?=
- =?utf-8?B?ZHpndUhXQ2xuU1NKSThXSzc2c0U5SENWUnJUTzViM2V1alF6ZDVSTHpLaXdR?=
- =?utf-8?B?em1OcksybjNTNStzbGtadG55RjhpK2t5YUY1Y3EwN29UOElQNmlJVXhqVHh5?=
- =?utf-8?B?bGpTNWh6Y3FwcENSUFY1YjNvbjdFUzBsWmpGWmlrTjZhMGVhS0o2bC90UzI2?=
- =?utf-8?B?NUdRb0FiL0kvZTI4T253ait4UXRvZWVCb0c1NVpUS01lWWhyQ1RremQveitN?=
- =?utf-8?B?Q2xkOHNNM3IreDRYcVBzRFJoYmxaYmNRVytwMHJzWXdJMmF3c25CZE9nM1ZO?=
- =?utf-8?B?NUg2aUVkN0xsVlpUWCtoTkk5aHBNNTg2RGZWT0lxSW1GSUl1cjY2MkpkK2Zw?=
- =?utf-8?B?UUdSMS93QSt3bUdDWCtXdjMzdUhONTYyMjUveGxVQlBUOEIycERadHNHSGZw?=
- =?utf-8?B?b1poRHFwWHo5YWt2WDhxNTZ6QzBtb0drV0ExUlJkK2E0WWlDa0R1QXJMcFlR?=
- =?utf-8?B?QWdBRHUvNFBKM0tOOHNkVkIwSjVGcXowMkxiUkVUT2FWd3MzTVRhRkZPRDMy?=
- =?utf-8?B?b2F1cUhHamh3MGQ2Y2VqdDNIMWNHT2xOemFmR21IOG84aHpZYlhvcEZ1TXV6?=
- =?utf-8?B?S0c4VlQzdUl3OTg5TmttYTFKcXhXaVk5UUZ1eFpZa0NIZEhGV3p3USs5cVFu?=
- =?utf-8?B?SVVmNHcxV3FDT2FBNThNOElnby9LRGZKdGhpa3VBM3RkRkZXRjd2bldkRnRl?=
- =?utf-8?B?ZDlUTWFqUHByYUQrL0hnUEh4Y2VJNUovZWFjUTRPRFpTYXdVOVRpQUIzejRp?=
- =?utf-8?B?cFptbS91ZjlWektJS3ZtenZvMThKTFVYeG5EUG0xQXRxNFRDT2Y2WlJOYWxh?=
- =?utf-8?B?ajYxUFBGV0pOUWcvaTE3MnJuSEc5ZW1jMndlYWhGL21DU0NHUVdQQzE1V1l3?=
- =?utf-8?B?YXBxaHh2cHAydzdsMTlWQ0ZxdU1DYjlzYkx1aTlrck5QS3RoSjBhVFJzRmls?=
- =?utf-8?B?R3FOaTY3RFRURkNEUm9xUzBnT3lsWCtqUUkvNjI1VzNOd3JpU214MnBxYU0z?=
- =?utf-8?B?NDloQjVsRUV4bUczWkNndmxWS3hIenhzbm8rTWVLSXVKaVJFdFFDS3k3WHU1?=
- =?utf-8?B?d0NrcHoyZmNTVFQ4ekkwNDlYUFE0WmQ4OE1qR3ZyQWZKcHhtNXdVbXpEWkkw?=
- =?utf-8?B?U2JvTVVmOUNrbDRvVTU4OFB5K0J2anZaZCsrdjd0ZjUrbmxKa1RNSWM1MnZ0?=
- =?utf-8?B?UE5yYWh6aVVrZmNrTDJVdEt0eDNsSkx0cmNhSy9HdGVXUjhaSmhaVjk2TDZB?=
- =?utf-8?B?WE9GMjE1b0NzTkdnYnUvVzl0bkFiZzVCSm4wRVpBNnJBUFFxNjNwUDJTT3h3?=
- =?utf-8?B?STlLbU9jbHEzc0VFcGhNaEJSVnM3VHBtL0JOWnJBUGRDTnkwMDNEaThzcWFD?=
- =?utf-8?B?TGFCa29wUE1RRkRsdGlWMEE5SDhMZWFUeXdpZkpySmttdUxpMDR4MjJ4Rmsx?=
- =?utf-8?B?TEZoT2MrNktFTlV4Zk4xdVBqcGt3aXR5QVdjTFViVllpT1Q5QWNnUks2bG9V?=
- =?utf-8?B?ellxdnBiL1dybnhmUG01UU1nYUt6dmtZSnZXMUFtM1AzcHFMTUNLTnE4WUtQ?=
- =?utf-8?B?WHI5T3dLUEF5ZzFrYUdHTjdOZ3UrcUJKNFV6alFOVmFySlZjQmdKRHVucGZT?=
- =?utf-8?B?UTUvbWgyTnc0UXNFNStzZFpOZ0RhTVlIY1ZhR3RRdFQxd3hjZCtUcmZQQ0RR?=
- =?utf-8?B?VGxtWTRYK2FQZVUxRm42Z1hrWjNkYzRtWVZPWHZTczFDbURhSU1pS3hxVytW?=
- =?utf-8?B?WFllZmswbURaVXRMUWtJaHNpVkVrNXNKREdoWDdFUUR3MHpIanorajdlcDR3?=
- =?utf-8?B?dXBOR281eUlubURCUmVYR2w0QnoxUUFtVUgwUmhUMEVrdDFncisraklXeGdV?=
- =?utf-8?B?enR4OGxNSmRPaG04RXpESERVSXNvMWZWV1c5ZWRMZ3NiL0ZZdzZuWVQxSytK?=
- =?utf-8?B?NkRTSHVWUDhLc3ByNUFyRUlnR2E3MXM5aUI3bG9GUi9SaUh2MFNTZz09?=
-X-Exchange-RoutingPolicyChecked: aJgeL1otiKxcCLLwpKTnWGj3G16G/slmbQ9RzJINdzVrOfqqGGeKNclCSZaOryhTMCMEXRRqR3dasL11v1ebEPXQgSCGCWb0IhCJBnFKJynVOilZHKu8h2pKS7uDUvot32I8DJZlBwzJCgkS0/BrX9ScL9v1Ig8tF/3XC14Mp5CvkXj0gKJf9OkJuOyeIU03jgBmq2xpYwNh/fAuFp74gQbb9sDmc0zjMNPsAo3WPvwbgLidil7NXl+4gvyZqTvpvbh0ufe0/Z5Sa+24K46etwlKw8u2/SKFvf/jaxSKogNP9NHkIl4PK+zOodEyU/o+3xkMP8oTNNMMF+npf+oT8w==
-X-MS-Exchange-CrossTenant-Network-Message-Id: f5683842-a390-4e65-fdc9-08df5a12433e
-X-MS-Exchange-CrossTenant-AuthSource: SA3PR11MB819107.namprd11.prod.outlook.com
-X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 14 Dec 2026 18:44:19.5322
- (UTC)
-X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
-X-MS-Exchange-CrossTenant-Id: 46c98d88-e344-4ed4-8496-4ed7712e255d
-X-MS-Exchange-CrossTenant-MailboxType: HOSTED
-X-MS-Exchange-CrossTenant-UserPrincipalName: r4m/0yHoRhsHEy46FBurRyCyXqZ2XyDibBK3hUnPUlqdeIOukB6vbH1ppq7V6mhHMIxoougDON9w9XiI0JP7M7qQyErQOV0ouHi7t7QelFk=
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: SN7PR11MB7603
-X-OriginatorOrg: intel.com
+Content-Type: text/plain; charset="utf-8"
+Message-Id: <20261214-tsecr-reqsk-ack-v1-1-de83533e284d@hueske.digital>
+References: <20261214-tsecr-reqsk-ack-v1-0-de83533e284d@hueske.digital>
+In-Reply-To: <20261214-tsecr-reqsk-ack-v1-0-de83533e284d@hueske.digital>
+To: Eric Dumazet <edumazet@kernel.org>, 
+ Neal Cardwell <ncardwell@google.com>, Kuniyuki Iwashima <kuniyu@google.com>, 
+ "David S. Miller" <davem@davemloft.net>, Jakub Kicinski <kuba@kernel.org>, 
+ Paolo Abeni <pabeni@redhat.com>, Willem de Bruijn <willemb@google.com>, 
+ Simon Horman <horms@kernel.org>, Shuah Khan <shuah@kernel.org>
+Cc: netdev@vger.kernel.org, linux-kernel@vger.kernel.org, 
+ linux-kselftest@vger.kernel.org, stable@vger.kernel.org, 
+ Tobias Wiesing <tobias@hueske.digital>
+X-Mailer: b4 0.15.2
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1797273916; l=4471;
+ i=tobias@hueske.digital; s=20261214; h=from:subject:message-id;
+ bh=ZEjtQFL30I3nFIQJNj3f5ffItEm2fcpDEg1X97sv7zs=;
+ b=bXwU/7wrNsMqTCoJI+VcfaJcQo0sqvKuPrF6g3HPEdAq14+LiDq5L5yVJdxo4je0JRkAPcTPn
+ 8GDuHUrmKUFCC4YchXrlhXz9PoCLUDumJVFBoljHUftvHXMRWmgRXlX
+X-Developer-Key: i=tobias@hueske.digital; a=ed25519;
+ pk=lB2Y4ypQoRXtPVaWuTqeApFTGBeNRUtOBOkAd6ysrGE=
+X-Endpoint-Received: by B4 Relay for tobias@hueske.digital/20261214 with
+ auth_id=1877
+X-Original-From: Tobias Wiesing <tobias@hueske.digital>
+Reply-To: tobias@hueske.digital
+Content-Transfer-Encoding: 7bit
 
-On 12/14/2026 8:18 AM, Borislav Petkov wrote:
-> On Mon, Dec 14, 2026 at 02:02:18PM +0100, Starlight Glimmer wrote:
->>     Hi,
->>
->>     I am hitting a reproducible cold-boot hard hang on a Lenovo ThinkPad P52
->>     when early initramfs Intel microcode loading is active, which is 100%
->>     resolved by passing "dis_ucode_ldr" on the kernel command line.
->>
->>     Hardware & Firmware:
->>     - Vendor / Model: LENOVO 20MAS04N00 (ThinkPad P52)
->>     - BIOS: LENOVO N2CET76W (1.89 ), release date 09/25/2025
->>     - CPU: Intel(R) Core(TM) i7-8850H (family 6, model 158 / 0x9e, stepping 10
->>     / 0xa)
->>     - Active CPU microcode loaded by BIOS at POST: 0xf8 (all 12 threads)
->>     - Distribution / Kernel: Debian 13 (Trixie), Linux 6.12.94+deb13-amd64 (#1
->>     SMP PREEMPT_DYNAMIC Debian 6.12.94-1)
->>     - Microcode userspace: intel-microcode 3.20251111.1~deb13u1, iucode-tool
->>     2.3.1-3
->>
->>     Problem Description:
->>     On cold power-on (and after full battery/power drain), booting Linux
->>     6.12.94 with early initramfs microcode loading enabled results in an
->>     immediate black-screen hard hang before console_init(), efifb, or
->>     systemd-journald initialize (no journal boot entry is created).
->>
->>     Booting with "dis_ucode_ldr" avoids the hang completely and boots
->>     reliably every time.
->>
->>     Additional Notes:
->>     - UEFI firmware N2CET76W (1.89) already applies microcode revision 0xf8
->>       across all logical CPUs prior to handoff to GRUB, and SRBDS/GDS
->>       microcode mitigations are active when booted with "dis_ucode_ldr".
->>     - The hang occurs when early kernel microcode loading runs on a cold
->>       boot state on this board/BIOS combination, even though the CPU is
->>       already running revision 0xf8.
->>     - I am happy to test patches (e.g., skipping early MSR update when the
->>       current revision is already >= target revision, or a DMI quirk for
->>       20MAS04N00 / N2CET76W) if helpful.
->>
->>     Working Kernel Command Line:
->>     BOOT_IMAGE=/boot/vmlinuz-6.12.94+deb13-amd64 root=UUID=<redacted> ro
->>     loglevel=7 i915.enable_psr=0 pcie_aspm=off acpi_osi=Linux dis_ucode_ldr
-> 
-> Can you reproduce with the latest mainline kernel too?
-> 
-> Adding some Intel folks to Cc.
+From: Tobias Wiesing <tobias@hueske.digital>
 
-According to the Intel repository [*], 0xfa (release on 02/11/25) is the 
-only update after 0xf8 (baseline here, released on 08/13/24). So this 
-doesn't appear to skipping revisions... Ofc, such update should have 
-been validated.
+Since commit 3ba075278c11 ("tcp: be less liberal in TSEcr received
+while in SYN_RECV state"), tcp_check_req() drops a segment whose TSecr
+is not between snt_tsval_first and snt_tsval_last, the TSvals of the
+SYNACKs sent. A request socket also sends ACKs: for an out-of-window or
+PAWS-rejected segment, and as the challenge ACK on such a drop. These
+carry the current TSval, which is not recorded. A peer that echoes it
+is then dropped (TcpExtTSEcrRejected) until it retransmits with an
+older TSecr after the next SYNACK.
 
-Let me cc someone involved in these releases just in case.
+Without TCP_DEFER_ACCEPT the request rarely outlives the third ACK, and
+the next SYNACK retransmit follows soon. With it, the bare third ACK is
+dropped, the request stays in SYN_RECV and no SYNACK is retransmitted
+before the defer period ends. A client that sends a keepalive probe on
+the idle connection gets such an ACK, and its first request is not
+taken before its first retransmit after that SYNACK, which comes 31 s
+after the connect for TCP_DEFER_ACCEPT of 30 s, Apache's default on
+Linux.
 
-Thanks,
-Chang
+A listener with TCP_DEFER_ACCEPT of 30 s, a client with SO_KEEPALIVE
+and TCP_KEEPIDLE of 2 s that sends its request after 4 s idle, on
+7.4-rc7:
 
-[*] 
-https://github.com/intel/Intel-Linux-Processor-Microcode-Data-Files/blob/main/releasenote.md
+  before: request read after 52.75 s, TcpExtTSEcrRejected +9
+  after:  request read after  0.02 s, TcpExtTSEcrRejected +0
+
+Record the TSval of these ACKs in snt_tsval_last. The accepted range
+stays between the first SYNACK and now, which SYNACK retransmits reach
+as well. A reqsk ACK that races a SYNACK retransmit may store the older
+of two TSvals; the echo of the newer one is then dropped once, as with
+two racing SYNACKs today.
+
+Fixes: 3ba075278c11 ("tcp: be less liberal in TSEcr received while in SYN_RECV state")
+Cc: stable@vger.kernel.org
+Signed-off-by: Tobias Wiesing <tobias@hueske.digital>
+---
+ net/ipv4/tcp_ipv4.c | 9 ++++++++-
+ net/ipv6/tcp_ipv6.c | 9 ++++++++-
+ 2 files changed, 16 insertions(+), 2 deletions(-)
+
+diff --git a/net/ipv4/tcp_ipv4.c b/net/ipv4/tcp_ipv4.c
+index c817120aa14..5367d9dc34c 100644
+--- a/net/ipv4/tcp_ipv4.c
++++ b/net/ipv4/tcp_ipv4.c
+@@ -1087,6 +1087,7 @@ static void tcp_v4_timewait_ack(struct sock *sk, struct sk_buff *skb,
+ static void tcp_v4_reqsk_send_ack(const struct sock *sk, struct sk_buff *skb,
+ 				  struct request_sock *req)
+ {
++	u32 tsval = tcp_rsk_tsval(tcp_rsk(req));
+ 	struct tcp_key key = {};
+ 
+ 	/* sk->sk_state == TCP_LISTEN -> for regular TCP_SYN_RECV
+@@ -1148,11 +1149,17 @@ static void tcp_v4_reqsk_send_ack(const struct sock *sk, struct sk_buff *skb,
+ 			key.type = TCP_KEY_MD5;
+ 	}
+ 
++	/* tcp_check_req() accepts a TSecr between the first and the last TSval
++	 * the request socket sent: record the one of this ACK.
++	 */
++	if (inet_rsk(req)->tstamp_ok)
++		WRITE_ONCE(tcp_rsk(req)->snt_tsval_last, tsval);
++
+ 	/* Cleaning ECN bits of TW ACKs of oow data or is paws_reject */
+ 	tcp_v4_send_ack(sk, skb, seq,
+ 			tcp_rsk(req)->rcv_nxt,
+ 			tcp_synack_window(req) >> inet_rsk(req)->rcv_wscale,
+-			tcp_rsk_tsval(tcp_rsk(req)),
++			tsval,
+ 			req->ts_recent,
+ 			0, &key,
+ 			inet_rsk(req)->no_srccheck ? IP_REPLY_ARG_NOSRCCHECK : 0,
+diff --git a/net/ipv6/tcp_ipv6.c b/net/ipv6/tcp_ipv6.c
+index 4ffb91952f6..fb13f404ecd 100644
+--- a/net/ipv6/tcp_ipv6.c
++++ b/net/ipv6/tcp_ipv6.c
+@@ -1221,6 +1221,7 @@ static void tcp_v6_timewait_ack(struct sock *sk, struct sk_buff *skb,
+ static void tcp_v6_reqsk_send_ack(const struct sock *sk, struct sk_buff *skb,
+ 				  struct request_sock *req)
+ {
++	u32 tsval = tcp_rsk_tsval(tcp_rsk(req));
+ 	struct tcp_key key = {};
+ 
+ #ifdef CONFIG_TCP_AO
+@@ -1277,6 +1278,12 @@ static void tcp_v6_reqsk_send_ack(const struct sock *sk, struct sk_buff *skb,
+ #endif
+ 	}
+ 
++	/* tcp_check_req() accepts a TSecr between the first and the last TSval
++	 * the request socket sent: record the one of this ACK.
++	 */
++	if (inet_rsk(req)->tstamp_ok)
++		WRITE_ONCE(tcp_rsk(req)->snt_tsval_last, tsval);
++
+ 	/* sk->sk_state == TCP_LISTEN -> for regular TCP_SYN_RECV
+ 	 * sk->sk_state == TCP_SYN_RECV -> for Fast Open.
+ 	 */
+@@ -1284,7 +1291,7 @@ static void tcp_v6_reqsk_send_ack(const struct sock *sk, struct sk_buff *skb,
+ 			tcp_rsk(req)->snt_isn + 1 : tcp_sk(sk)->snd_nxt,
+ 			tcp_rsk(req)->rcv_nxt,
+ 			tcp_synack_window(req) >> inet_rsk(req)->rcv_wscale,
+-			tcp_rsk_tsval(tcp_rsk(req)),
++			tsval,
+ 			req->ts_recent, sk->sk_bound_dev_if,
+ 			&key, ipv6_get_dsfield(ipv6_hdr(skb)) & ~INET_ECN_MASK,
+ 			0,
+
+-- 
+Git-157)
+
+
