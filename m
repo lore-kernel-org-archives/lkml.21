@@ -1,66 +1,73 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=91.218.175.73
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797250425;
-	b=UtIyuXtdw1oJP5WTD7gUvW4nV6c4FP8VNXGEhDLTw3QvLs1KI/WDYg8VzUjPc0GHQIbR
-	 vHlD7aR7u9cOyIwzkJAPFxVdcI6bkicgZ1Sxm+xyeFdaJZG94zAf+tGnSk6cxGcOiYAMa
-	 yodCQBkKsQFBH13pF7yjE/pFa65qynkTb9hAiSg/+om1iyjX4Ivn48cX6HzePX/86AnKI
-	 wlHLeAa9BEuCatUNY4KpwurXd78U9MPf916BRjZSjFgcOgtNdtD/ZYJsuilsrVhT87wLy
-	 G/8UYcoCAh6/ztiEJnckLKbahYsNtAkD0qVB0CMKB3RtpYsidC2u6YvPvyaGY9nMFUw==
+	t=1797250513;
+	b=VfkOPNKPDid7F6LUMfnLAmCxJ8BZzlyRwCTrm+itHmiRMJmhRy7tHHKtB0pnPjRqhw7G
+	 442mkGlzZ/MFdghWfmY4eIkeawv6gaasX0HdXjgyps2djVhnu0YMUHqCYOiNsqTPF7oqu
+	 mtdDecvvs0vNyttMABi8cR5qLSk9DlpXJ6SG8EHkUl1XLiPqnGbhiKkaSBodq1zR6QkTz
+	 zsZ316MVm7OmoQpjcCk7JXCqgQv+iY9NIDdGCSDdB1rjaxsy2EAQLs1cqt576vxhc37eY
+	 SPr0/E+uAXquP8BRryMJ+NS5dS68K6Y4lKz+uki9k7Wnj670xQQ8h3UPswpMuosGJXQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797250425;
-	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
-	 X-Mizu-Trace-ID:X-Migadu-Flow:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:
-	 Content-Transfer-Encoding:In-Reply-To;
-	bh=LV8b7TmwRLYpFcicG7C8EaXZv4y2GALIAcZB4EuSkqc=;
-	b=b2lUtGhlruynGnerlgf1vTXDdQYHFMgglWhq1lfWJ+k374iIAEQ47sxWEIoM0wV6ratg
-	 R6OEeT10RiRH+I0rJe44iUgDyvVee7mL6e0rVSOh5zRcnH+mWGvQQebuILzS1W7+/MHdE
-	 AJdATEG60JRnV+LDRQoPs4OxfbQm76iiqXOE/1RQiVd1BQkY2MJUJpi8HpY/43uajKxos
-	 46V1xYSodRO7weK9ns2N5Umgu/vCCHwIZC8HmWNUECTlaLO6/LmXHOa9CWSFwGZJV36cy
-	 Nc5eNkZ92ct614gNnshQQMIXyxg0c0A685oyitpzxjx6jXNmOQcF7t2wrtWTXGLA/aQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797250513;
+	h=Received:DKIM-Signature:Received:Received:X-ME-Sender:
+	 X-ME-Proxy-Cause:X-ME-Proxy:Feedback-ID:Received:X-Mailer:
+	 MIME-Version:Date:From:To:Cc:Message-Id:In-Reply-To:References:
+	 Subject:Content-Type:Content-Transfer-Encoding;
+	bh=ne6hdWN/TpcC9lw1GpXiuJ10NHnjXrR1KrgoKOHAq3A=;
+	b=IH2OGyH7KTlzGgKgsLHu5d7t+5vLqNEK+q5fL6wTG1EZngNqbq5YqdUfxIw5NMlrgxwU
+	 t1/l0nGSOMGU+FFyKKCTYYxHx8EU5WIYgvSC1aueFZE0FqVw3piOj6juwtig8IQ1kJ6OH
+	 vYtPijO5x+FJrmHgwCDp/PbvDYKKosCF3rDPZ46gUvte5U/s931NWtz8SMbvfr6yZpxi+
+	 T/zjFBcSSuVdQH8nOSzjoVtfAmO4BzbK8h35WC+57yluq1Ks9ftzgVwmtlmvPPti5NvSJ
+	 LSEhy7Uze0VqXnBv4YvjbUx22qFGOSk4JdKs0MqxuzA6/LD2n6GmllQLydgdCLxjcIA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.dev;
-	spf=pass smtp.mailfrom=linux.dev;
-	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=Qd3p27zb;
-	arc=none smtp.remote-ip=91.218.175.73
-Received: from mta0.migadu.com (out-73.mta0.migadu.com [91.218.175.73])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=TvApoaF3;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CFF36606A327
-	for <linux-kernel@vger.kernel.org>; Mon, 14 Dec 2026 12:13:43 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org CFF36606A327
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 871B6606A31D
+	for <linux-kernel@vger.kernel.org>; Mon, 14 Dec 2026 12:15:13 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=Qd3p27zb
-X-Envelope-To: linux-kernel@vger.kernel.org
-DKIM-Signature: a=rsa-sha256; bh=sRuXlWLAwqHhIsoNenihrxtZ9h8jwTmxZmTepI0Xi2A=;
- c=simple/simple; d=linux.dev;
- h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
- t=1797250422; v=1; x=1797855222;
- b=Qd3p27zbF2j9vGpkZG9FoFBTPpnTXS5ixvoRFe/Ao/RZotp0CSX2BiqyXouXi1ot/Us5RDrR
- vPb+shd8fNXYDeYWwSxs7dKFk69lsV890xiWW/Frmk2VD6uzAFpKnIIQjYT5Lm3BhpJDZlUkr4u
- DeRV8kvygQGijkIdAm3brE6s=
-X-Envelope-To: linux-kernel@vger.kernel.org
-Received: by smtp.migadu.com with ESMTPS id 2da849a54065c7cb;
-	Mon, 14 Dec 2026 12:13:41 +0000
-X-Mizu-Trace-ID: 2da849a54065c7cb
-X-Migadu-Flow: FLOW_OUT
-Date: Mon, 14 Dec 2026 13:13:35 +0100
-From: Richard Leitner <richard.leitner@linux.dev>
-To: Alexander Stein <alexander.stein@ew.tq-group.com>
-Cc: Rob Herring <robh@kernel.org>, 
-	Krzysztof Kozlowski <krzk+dt@kernel.org>, Conor Dooley <conor+dt@kernel.org>, 
-	Mauro Carvalho Chehab <mchehab@kernel.org>, Laurent Pinchart <laurent.pinchart@ideasonboard.com>, 
-	Gyula Kelemen <gyula.kelemen@advasolutions.com>, Sakari Ailus <sakari.ailus@linux.intel.com>, 
-	devicetree@vger.kernel.org, linux-kernel@vger.kernel.org, linux-media@vger.kernel.org
-Subject: Re: [PATCH v2 3/3] media: i2c: vc-mipi: add Vision Components MIPI
- Module Controller
-Message-ID: <ax_cW1RaQ7wi-6xs@bombadil>
-References: <20261210-vc-mipi-ctrl-v2-0-3c9b6ee2c497@linux.dev>
- <20261210-vc-mipi-ctrl-v2-3-3c9b6ee2c497@linux.dev>
- <15035962.uLZWGnKmhe@steina-w>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=TvApoaF3
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 457431F01565;
+	Mon, 14 Dec 2026 12:15:11 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797250513;
+	bh=ne6hdWN/TpcC9lw1GpXiuJ10NHnjXrR1KrgoKOHAq3A=;
+	h=Date:From:To:Cc:In-Reply-To:References:Subject;
+	b=TvApoaF38n58ZY5rQtMhi3Sxhg1Bx04L3wYGRpDKMot1NDHJFVXulbk4NMkxX5pL8
+	 7xKpBA+y27x63HNRMkLt92IyK9cS3XGQF8KY89MSqrOuDM1KDXhAG8BgNAtR79MWdU
+	 y8B2LzoCPGyAj5Lh3yMvi/KSspty+r1c7z7w6oRppqS4/d1Rf/rDmBWHX0NXV7TXeg
+	 UF4B4+DJyJaDjPZxaGRJgMDSgq5ERLyEv6mhcnzHG7JdGer+DKAaJ+88aXCcP8NxCZ
+	 s4p7lYaRvBw2VM3blkV1BDJkD+jE+GtW0gvqWUwQpR0SZucM1GKBMltMq+/GS7u48X
+	 yaT1h43LdHKvg==
+Received: from ams-compute-02.internal (ams-compute-02.internal [10.64.2.62])
+	by mailfauth.ams.internal (Postfix) with ESMTP id 7B4DA198003A;
+	Mon, 14 Dec 2026 07:15:09 -0500 (EST)
+Received: from ams-imap-11 ([10.64.2.31])
+  by ams-compute-02.internal (MEProxy); Mon, 14 Dec 2026 07:15:09 -0500
+X-ME-Sender: <xms:yt0fa3N_IYhTrKP8LJruNj9EhFvgSB8TcAGrMGUrTG2I65o4iNJXwg>
+    <xme:yt0fa8xpVyJAQKY83J-LWEsVTyLzsCBcoU3Hv4DfK_oe2gyWHly977nXq1mW7K9Yw
+    5FhP7nk4XWqw81hctyCD8gyQOEYvlRVcDUj_j-GumYfs9Tzln3spmdn>
+X-ME-Proxy-Cause: dmFkZTGAipk/qQ7VxfdJuP2vckKcVetqbq5J0ukG3uDS1CniwsJGG+TOlQqLopFpzPIdXk
+    NAaMrJb8KCSZxSyJ4iseUPd25aXz0unXSWOkuPOYbUsxrR6lcvvZ1O2JmD6w+VEZj7H1Zw
+    /rSmCBvseAF/tel6c72ZgkOHEPIYKlLUo7uPlD6Hd1/jv7GWGwbTTTr160LKpyLgvdruhg
+    vPM1XNbFoZu5pLBtrMR546SH8/1sn5dgoNTG187SYDGJ2iRB5+MRcOCnMB9cMELP8ad2XO
+    YAalfuoKrmtaJRu+oOBXN8EnLsHo+j8iQhXuiwRb+edKdZV4gYGNwylMABlf4XFhc5GoTE
+    rk0G4IX/f+6JalKf8MXmomO6CFA7imSHZ2mOY/Anai097JUy5HHFAR+1s45L5ybPyH2swT
+    QDULadjzGepRp4rPECFPR4eUMRKZ5duz2CD83sD6GB92lG/mav6hwyuh8/uI/7jfdYPp+C
+    T0suGOLph2tp4MBwRcBQypdA6BhiNjoXn2QqZOccEwAB8aup0HVLevCA+jledB0fFSCU8W
+    y/6x6iM7E5Uxr6JfgLukmUeLNXKjlo9L17D1GA+e6y1EJ72MAseWwbod7+wB117U8Mf/Nf
+    btwX4jDVyaxYeUYvjdzdd5q8vzGhTmzSXj0NzplNsTPjpHzW3aRHWmZJONaQ
+X-ME-Proxy: <xmx:zd0fa92ClX1Bw2wGAkqgNkBU3tMP9dJ-4_RrJ8ny4g4o5Z0Qg-ox1g>
+    <xmx:zd0fa8D87RnDRZWKsOoTZnZFehoGOpuOY2zpDc7xTe_mBYzpm7vB7A>
+    <xmx:zd0fa1EnD3IzQxrmQzfXauD-IJRjdukJntsDKvNEQIBneXbN3Ovw9g>
+    <xmx:zd0faxThVb_RhJCU0DOO9iZwfaRtHLd-Au8CtB9NnG55kpNKiK8iBw>
+    <xmx:zd0fa8MfKChtel-G41tFmhIEJDX7y_0pfFWIw9HX-lHcrJlpF0N6XG_->
+Feedback-ID: ice86485a:Fastmail
+Received: by mailuser.ams.internal (Postfix, from userid 501)
+	id 22B61F80096; Mon, 14 Dec 2026 07:15:06 -0500 (EST)
+X-Mailer: MessagingEngine.com Webmail Interface
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -70,201 +77,64 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
-Content-Disposition: inline
-Content-Transfer-Encoding: 8bit
-In-Reply-To: <15035962.uLZWGnKmhe@steina-w>
+Date: Mon, 14 Dec 2026 13:14:45 +0100
+From: "Ard Biesheuvel" <ardb@kernel.org>
+To: "Josh Poimboeuf" <jpoimboe@kernel.org>, x86@kernel.org,
+ "Jason A . Donenfeld" <Jason@zx2c4.com>, "Eric Biggers" <ebiggers@kernel.org>
+Cc: linux-kernel@vger.kernel.org, live-patching@vger.kernel.org,
+ "Peter Zijlstra" <peterz@infradead.org>,
+ "Joe Lawrence" <joe.lawrence@redhat.com>, "Song Liu" <song@kernel.org>,
+ "Catalin Marinas" <catalin.marinas@arm.com>, "Will Deacon" <will@kernel.org>,
+ linux-arm-kernel@lists.infradead.org, "Mark Rutland" <mark.rutland@arm.com>,
+ "Nathan Chancellor" <nathan@kernel.org>, "Nicolas Schier" <nsc@kernel.org>,
+ "Herbert Xu" <herbert@gondor.apana.org.au>,
+ "Miroslav Benes" <mbenes@suse.cz>, "Petr Mladek" <pmladek@suse.com>
+Message-Id: <5e4da3da-62f8-40db-9995-a54c28217795@app.fastmail.com>
+In-Reply-To: 
+ <3485a8b7230a5d23eb51d1c3884085161be1be80.1797232818.git.jpoimboe@kernel.org>
+References: <cover.1797232818.git.jpoimboe@kernel.org>
+ <3485a8b7230a5d23eb51d1c3884085161be1be80.1797232818.git.jpoimboe@kernel.org>
+Subject: Re: [PATCH v5 09/22] crypto: arm64: Move data to .rodata
+Content-Type: text/plain
+Content-Transfer-Encoding: 7bit
 
-Hi Alexander,
+(cc the other libcrypto co-maintainers)
 
-thanks for the test and feedback!
+Full thread for this patch starts at
+3485a8b7230a5d23eb51d1c3884085161be1be80.1797232818.git.jpoimboe@kernel.org
 
-On Fri, Dec 11, 2026 at 04:29:46PM +0100, Alexander Stein wrote:
-> Hi Richard,
-> 
-> thanks for the patch.
-> 
-> Am Donnerstag, 10. Dezember 2026, 17:15:57 Mitteleuropäische Normalzeit schrieb Richard Leitner:
-> > Add support for the Vision Components MIPI camera module controller.
-> > This is basically an FPGA sitting on most of the Vision Components MIPI
-> > camera modules. It provides three main functions for the attached image
-> > sensor:
-> > 
-> >   - power sequencing and control of the module supply
-> >   - a fixed clock output used as the sensor input clock
-> >   - tunneling of I2C traffic between the host and the sensor
-> > 
-> > The driver registers a regulator for the sensor supply, exposes the
-> > module clock as a clock provider, and creates a I2C adapter so that the
-> > downstream sensor can be accessed as a normal I2C device. This is
-> > modeled after the hardware design, where the FPGA is connected to two
-> > separate I2C busses. One towards the host, one towards the sensor.
-> > 
-> > There are known firmware quirks affecting I2C ROM reading with
-> > auto-increment, as well as multi-byte reads from the sensor. Both are
-> > handled in this driver.
-> > 
-> > The initial version of this driver was written by Laurent Pinchart
-> > <laurent.pinchart@ideasonboard.com>.
-> > 
-> > Signed-off-by: Richard Leitner <richard.leitner@linux.dev>
-> 
-> I'm not sure if this is intended or there is just nothing we can do, but my sensors
-> pops up on the "original" i2c bus as unused in i2cdetect:
-> root@tqma8mpxl-mba8mpxl:~# i2cdetect -y 3
->      0  1  2  3  4  5  6  7  8  9  a  b  c  d  e  f
-> 00:                         -- -- -- -- -- -- -- -- 
-> 10: UU -- -- -- -- -- -- -- -- -- 1a -- -- -- -- -- 
-> 20: -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- 
-> 30: -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- 
-> 40: -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- 
-> 50: -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- 
-> 60: -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- 
-> 70: -- -- -- -- -- -- -- --
-> 
-> Which itself is okay, because the sensor is
-> - entity 34: imx327 6-001a (1 pad, 1 link, 0 routes)
->              type V4L2 subdev subtype Sensor flags 0
->              device node name /dev/v4l-subdev3
->         pad0: SOURCE
->                 [stream:0 fmt:SRGGB10_1X10/1920x1080 field:none colorspace:raw xfer:none ycbcr:601 quantization:full-range
->                  crop.bounds:(0,0)/1945x1097
->                  crop:(12,8)/1920x1080]
->                 -> "csis-32e40000.csi":0 [ENABLED]
-> 
-> on i2c-6. Is there anything we can do? You can't probe on i2c-6:
-> 
-> root@tqma8mpxl-mba8mpxl:~# i2cdetect -y 6
-> Error: Bus doesn't support detection commands
+On Mon, 14 Dec 2026, at 08:28, Josh Poimboeuf wrote:
+> Data embedded in .text pollutes i-cache and confuses objtool and other
+> tools that try to disassemble it.  Move it to .rodata.
+>
 
-This seems to be a symptom of the problem sashiko also reported:
-"Returning I2C_FUNC_I2C without consulting the parent adapter". I have
-already prepared and tested a fix for this, which I will include in v3.
+I agree with the patch in principle but this justification is bogus.
 
-> 
-> So this looks like the sensor is unclaimed.
+The data object in question is 64-byte aligned, so it never shares an
+I-cache line with actual code.
 
-Nice catch. Thanks. I will take a look at it, but I'm pretty confident
-we could fix this so the sensors shows up claimed on the parent bus.
-Would be great if you could re-test with the v3 series then.
+As Peter also noted, the ELF psABI for AArch64 defines mapping symbols
+that mark code and data regions in executable sections. Teaching
+objtool to parse those seems like a more future proof approach here,
+rather than tweaking the code to placate the tool (which is something
+we should really stop doing imho).
 
-> 
-> > ---
-> >  MAINTAINERS                 |   1 +
-> >  drivers/media/i2c/Kconfig   |  14 ++
-> >  drivers/media/i2c/Makefile  |   1 +
-> >  drivers/media/i2c/vc-mipi.c | 444 ++++++++++++++++++++++++++++++++++++++++++++
-> >  4 files changed, 460 insertions(+)
-> > 
-> > diff --git a/MAINTAINERS b/MAINTAINERS
-> > index 47a3890687744..92defdd117b54 100644
-> > --- a/MAINTAINERS
-> > +++ b/MAINTAINERS
-> > @@ -29892,6 +29892,7 @@ M:	Richard Leitner <richard.leitner@linux.dev>
-> >  L:	linux-media@vger.kernel.org
-> >  S:	Maintained
-> >  F:	Documentation/devicetree/bindings/media/i2c/vision-components,mipi-module-controller.yaml
-> > +F:	drivers/media/i2c/vc-mipi.c
-> >  
-> >  VISL VIRTUAL STATELESS DECODER DRIVER
-> >  M:	Daniel Almeida <daniel.almeida@collabora.com>
-> > diff --git a/drivers/media/i2c/Kconfig b/drivers/media/i2c/Kconfig
-> > index 11c30252540e9..a2798931f387a 100644
-> > --- a/drivers/media/i2c/Kconfig
-> > +++ b/drivers/media/i2c/Kconfig
-> > @@ -891,6 +891,20 @@ config VIDEO_T4KA3
-> >  	  To compile this driver as a module, choose M here: the
-> >  	  module will be called t4ka3.
-> >  
-> > +config VIDEO_VC_MIPI
-> > +	tristate "Vision Components MIPI Module support"
-> > +	select REGMAP_I2C
-> > +	depends on OF && I2C && REGULATOR && COMMON_CLK
-> > +	help
-> > +	  This is a driver for the camera module controller found in the Vision
-> > +	  Components MIPI modules.
-> > +
-> > +	  The controller manages the power supply, clock and I2C communication
-> > +	  to the actual camera sensor.
-> > +
-> > +	  To compile this driver as a module, choose M here: the
-> > +	  module will be called vc-mipi.
-> > +
-> >  config VIDEO_VD55G1
-> >  	tristate "ST VD55G1 sensor support"
-> >  	select V4L2_CCI_I2C
-> > diff --git a/drivers/media/i2c/Makefile b/drivers/media/i2c/Makefile
-> > index 59e31af457cd3..57fa560c01a97 100644
-> > --- a/drivers/media/i2c/Makefile
-> > +++ b/drivers/media/i2c/Makefile
-> > @@ -171,6 +171,7 @@ obj-$(CONFIG_VIDEO_TW9910) += tw9910.o
-> >  obj-$(CONFIG_VIDEO_UDA1342) += uda1342.o
-> >  obj-$(CONFIG_VIDEO_UPD64031A) += upd64031a.o
-> >  obj-$(CONFIG_VIDEO_UPD64083) += upd64083.o
-> > +obj-$(CONFIG_VIDEO_VC_MIPI) += vc-mipi.o
-> >  obj-$(CONFIG_VIDEO_VD55G1) += vd55g1.o
-> >  obj-$(CONFIG_VIDEO_VD56G3) += vd56g3.o
-> >  obj-$(CONFIG_VIDEO_VGXY61) += vgxy61.o
-> > diff --git a/drivers/media/i2c/vc-mipi.c b/drivers/media/i2c/vc-mipi.c
-> > new file mode 100644
-> > index 0000000000000..4e4456564abbd
-> > --- /dev/null
-> > +++ b/drivers/media/i2c/vc-mipi.c
-> > @@ -0,0 +1,444 @@
-> > +// SPDX-License-Identifier: GPL-2.0
-> > +/*
-> > + * Vision Components MIPI Module Controller
-> > + *
-> > + * Copyright 2021 Laurent Pinchart <laurent.pinchart@ideasonboard.com>
-> 
-> You might want to update the year?
+However, I do agree that explicitly putting data in a code section
+like this driver does is something that should be avoided, for the
+mere reason that it does not *need* to be there (and who knows
+which instructions those SHA constants disassemble to).
 
-Yes. Will adapt it.
+As Will points out, touching the perlasm we incorporate from
+OpenSSL/Cryptogams is best avoided in general, but there is prior
+art for tweaks such as this one, so I don't think that is a
+showstopper here.
 
-> 
-> [...]
-> > +static int vc_mipi_i2c_probe(struct i2c_client *i2c)
-> > +{
-> > +	struct device *dev = &i2c->dev;
-> > +	struct vc_mipi_ctrl *ctrl;
-> > +	int ret;
-> > +
-> > +	ctrl = devm_kzalloc(&i2c->dev, sizeof(*ctrl), GFP_KERNEL);
-> > +	if (!ctrl)
-> > +		return -ENOMEM;
-> > +
-> > +	ctrl->dev = dev;
-> > +
-> > +	i2c_set_clientdata(i2c, ctrl);
-> > +
-> > +	ctrl->supply = devm_regulator_get(ctrl->dev, "vcc");
-> > +	if (IS_ERR(ctrl->supply)) {
-> > +		ret = PTR_ERR(ctrl->supply);
-> > +		return dev_err_probe(dev, ret, "Failed to get vcc supply\n");
-> 
-> You could merge this into a single line, not sure if it's worth though.
+Given that this code is incorporated into the same module that
+carries the generic fallback (since the SHA-2 instructions are
+optional in the architecture), we might just as well replace
+those references with sha256_K[]/sha512_K[] (assuming Eric is on
+board with that) and move the #ifndef __KERNEL__ to the module's
+own tables are omitted from the build.
 
-True. Will do. Thanks.
 
-> 
-> > +	}
-> > +
-> > +	ctrl->regmap = devm_regmap_init_i2c(i2c, &vc_mipi_regmap_config);
-> > +	if (IS_ERR(ctrl->regmap)) {
-> > +		ret = PTR_ERR(ctrl->regmap);
-> > +		return dev_err_probe(dev, ret, "Failed to init regmap\n");
-> 
-> Same here.
 
-True. Will do. Thanks.
-
-> 
-> But it works on TQMa8MPxL/MBa8MPxL with a IMX327.
-
-Thanks again for your test and feeback! Highly appreciated!
-
-regards;rl
-
-> 
-> Thanks and best regards,
-> Alexander
