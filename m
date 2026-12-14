@@ -1,57 +1,97 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=193.142.43.55
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797263305;
-	b=XaON1QI2s3ZHBLIf/LqF2picXjdOFFFOXwMu0OtlDlSZDRTS4SrCub06wDIm0I3RzVrt
-	 SEAPEGLc7G418OdBiGCBSbhDAtNzvL92gPL4lCaoNK9Ez2dfRysvM71NZ6NdbMUHAGKmR
-	 Jco/GoQ+nhGKSRsryVFmOajuF6Cpe+VEhQYyXIgHAUpI6Hqgu9U5r2+LYBGPV2cEMiixR
-	 ILXqE4McvHX+VhBkhmUPxb6JVlTqZgpWX93ANSnx9c5dCJaDdNLMPqlsX6puPt8gucegD
-	 bZiNK7qwHUcSe1kputGw5CtGTCeUDbKmJXI13Oi42fWfHJroo79+MHGgpqKKtFEDq6w==
+	t=1797263324;
+	b=wSH7qT4Ajob0SrVLEcEaTZtezHvGxnBdDxZvcx96tqa5Zc8ndgJD6HTn1umGIVy/YSU9
+	 w38BZTB9QQaUv/cknGaYULE5QQ4tAV+kdESwSmNLjeVSX2XJgyPGM6RBakZ7YBN1Qdv3t
+	 q8g5rYIdI1LgdZP1U8mNWI0c4DTrJEfsOGERyo8nK489iG+w/eXZLX3C+dHzPvVAlVN7A
+	 Q0NzXhYUyukxyjaEkJ9f3obCx6OEhXus9EJKMy4jztbeLpiEs7gFmXeR3gKLxZpzczhwi
+	 iln0DgoACQkod51IMWBSXoVJD+4Zf4/VWGy1uvtHF0mx9HXvaBMSFTJorvorlK5m7FQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797263305;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
-	 MIME-Version:Date;
-	bh=Ianq92WsLsKI7OWlo0tUwkAnVJSpi6Dlvf0v3Sh6mkE=;
-	b=RpBcig5/72Whv1IEjM50cUPHeGLxcnLMqLMnobqTic/ECN5Z7v62ByG5eGKMiQp9RVH5
-	 AKizHZJ19po3g68kCeqHnkQ3Q4bHn3WwkSQAHTzqAgnoRqTKF7BRgGbyYEL9cmzWbpWSP
-	 6DzPXHB2VBmwh41bksdySPfyxjjTe+yLSOwgSAn00gbOuC1q1BB4tiTbedv70zyYot8fq
-	 xUkt/Rj4tZ69r8fRKPX2qZunfNJUtR6EbKPc5wvfIXq8VWHchc2cLWB428okpX7E8f1t2
-	 4qeozlu4I2dCOUQ2icqQi/spGfkZkI28Wa2G96EYE1zwrxdA8wwt3w9Qwwvuake2yEA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797263324;
+	h=DMARC-Filter:Date:DKIM-Signature:DKIM-Signature:From:To:Cc:Subject:
+	 Message-ID:References:MIME-Version:Content-Type:Content-Disposition:
+	 In-Reply-To;
+	bh=LAHUAyKADv/g0ZUifhZ0UjRduthMq1FFj6968PvgsRI=;
+	b=S5+0utnQ9lgIKbm56uRaGaxhGaHcBqfXYx7WAqjC57ZHvbuTxPFv9/5lQrLxuD1LDEDv
+	 VA15bNDzr11ahw+D+Y7rHy/oMO+zl9+sv5kpQXnhVaaBiQ9a7WtRxyAbqH4q363SxnqCw
+	 a1yYBzSR5HsG/AnkEtU/YT3DbKqhAOOW2oThtgawN01Wtvepv4Q2/58jn68KWCI9Afo3X
+	 69dj/WnFreYfmkPnauvHsAF6165NIkzZSqK4lAs4yWmWVkAdLQn4wH6Y0N0ItfS0M45TE
+	 cvAr6UaXckM//7GTVSmJsQluaFxXE+XiDjeGd/PJmeEkLJButa3kuV9q1D+Wrqv4b4A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ZTN0oyOV;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=linutronix.de;
+	spf=pass smtp.mailfrom=linutronix.de;
+	dkim=pass header.d=linutronix.de header.i=@linutronix.de header.a=rsa-sha256 header.s=2020 header.b=h8P3FvqD;
+	dkim=pass header.d=linutronix.de header.i=@linutronix.de header.a=ed25519-sha256 header.s=2020e header.b=HWPPFsJH;
+	arc=none smtp.remote-ip=193.142.43.55
+Received: from galois.linutronix.de (Galois.linutronix.de [193.142.43.55])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B2051606A31D;
-	Mon, 14 Dec 2026 15:48:25 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1F78F606A327;
+	Mon, 14 Dec 2026 15:48:43 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 1F78F606A327
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linutronix.de
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linutronix.de
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ZTN0oyOV
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 11EB61F01564;
-	Mon, 14 Dec 2026 15:48:25 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797263305;
-	bh=Ianq92WsLsKI7OWlo0tUwkAnVJSpi6Dlvf0v3Sh6mkE=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=ZTN0oyOVkLZl/1IGmcX+ZhDmoch++GibyvGRmQ94d6sMYRQKgpBnHiVutOGQ7Ds0p
-	 yJc3vV+4Bmw05mNOP3sP4I7SigLDhAUtMKjq9shF1kjKWnKK79ZTLvFPdxYcFCGxVx
-	 UQ5cUlke96dNIdYfSHewH8m2EmlxpY9PLIm3s4x1u1ww5yKTA/alp2CxW7pRLoT1ct
-	 UAAXeCSzJJ50BiNa//DtmhNq3nNgRrU1MwoBQG14+H5zhwwjSm72pjzKazH7ETTany
-	 9SGZSbU5+4Fzfp7SNA4LQPxk9mUNgSlzInXDoH4cLTbC5J3cLOvGLV3LAE25HmjhlX
-	 aXAeXMAa0lKIA==
-Message-ID: <sashiko-outbox-268923@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v16 22/58] cgroup/cpuset: Wait for an attach before
- rebuilding the sched domains
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Mathieu Desnoyers" <mathieu.desnoyers@efficios.com>
-Cc: linux-rt-devel@lists.linux.dev, tj@kernel.org, hannes@cmpxchg.org, mkoutny@suse.com, linux-kernel@vger.kernel.org
-In-Reply-To: <ba33d270a3c06d84aa1e677cd1a3c148c1a4b39c.1797258820.git.mathieu.desnoyers@efficios.com>
-References: <cover.1797258819.git.mathieu.desnoyers@efficios.com>
- <ba33d270a3c06d84aa1e677cd1a3c148c1a4b39c.1797258820.git.mathieu.desnoyers@efficios.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+	dkim=pass (2048-bit key) header.d=linutronix.de header.i=@linutronix.de header.a=rsa-sha256 header.s=2020 header.b=h8P3FvqD;
+	dkim=pass header.d=linutronix.de header.i=@linutronix.de header.a=ed25519-sha256 header.s=2020e header.b=HWPPFsJH
+Date: Mon, 14 Dec 2026 16:48:39 +0100
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linutronix.de;
+	s=2020; t=1797263321;
+	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
+	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
+	 in-reply-to:in-reply-to:references:references;
+	bh=LAHUAyKADv/g0ZUifhZ0UjRduthMq1FFj6968PvgsRI=;
+	b=h8P3FvqD7Rb7cf1sH1H4aXtfph4Py/u7VE2oOTtBEw8Mb5xMtZJTOCgOcnHJzYqAXarGyr
+	s0LPF+gu4D4tbkLFGVDJUjuEG0biehZSqxVhxREYMrhsXIvTQAuFhWE5JS4CJL6L3I/uiv
+	R+53RfgEmOHJjI4pBn7rcJWXFMFmiI3pToC7UZdHqAxPr9556WSmmSV4auXLnKDY9r+a2j
+	mz3sbRHe+pS1kKXQtZfuELP1Cv6J+ZUR72yzIlfAiWZBtiyiRegd8zIqFo1wlBY68mQehw
+	z888wuMHKbRmc3+W6LkPQjsQj7FDX9TRUHmdk4tCkZJGDHNW8C/8uh0f4Wuc2A==
+DKIM-Signature: v=1; a=ed25519-sha256; c=relaxed/relaxed; d=linutronix.de;
+	s=2020e; t=1797263321;
+	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
+	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
+	 in-reply-to:in-reply-to:references:references;
+	bh=LAHUAyKADv/g0ZUifhZ0UjRduthMq1FFj6968PvgsRI=;
+	b=HWPPFsJHXFmJIwq/Uoc4Frnzaiv5ZBtOS90tHAZ1g+mVvTsLmn844imToPXsVo5dSxxvoH
+	02jBWigIwbDEsgAw==
+From: Sebastian Andrzej Siewior <bigeasy@linutronix.de>
+To: Juri Lelli <juri.lelli@redhat.com>
+Cc: linux-kernel@vger.kernel.org, cgroups@vger.kernel.org,
+	rcu@vger.kernel.org, linux-doc@vger.kernel.org,
+	Jonathan Corbet <corbet@lwn.net>,
+	Shuah Khan <skhan@linuxfoundation.org>,
+	Randy Dunlap <rdunlap@infradead.org>,
+	Ingo Molnar <mingo@redhat.com>,
+	Peter Zijlstra <peterz@infradead.org>,
+	Vincent Guittot <vincent.guittot@linaro.org>,
+	Dietmar Eggemann <dietmar.eggemann@arm.com>,
+	Steven Rostedt <rostedt@goodmis.org>,
+	Ben Segall <bsegall@google.com>, Mel Gorman <mgorman@suse.de>,
+	Valentin Schneider <vschneid@redhat.com>,
+	K Prateek Nayak <kprateek.nayak@amd.com>,
+	luca abeni <luca.abeni@santannapisa.it>,
+	Yuri Andriaccio <yurand2000@gmail.com>,
+	Yuri Andriaccio <yuri.andriaccio@santannapisa.it>,
+	"Paul E. McKenney" <paulmck@kernel.org>,
+	Frederic Weisbecker <frederic@kernel.org>,
+	Neeraj Upadhyay <neeraj.upadhyay@kernel.org>,
+	Joel Fernandes <joelagnelf@nvidia.com>,
+	Josh Triplett <josh@joshtriplett.org>,
+	Boqun Feng <boqun@kernel.org>, Uladzislau Rezki <urezki@gmail.com>,
+	Mathieu Desnoyers <mathieu.desnoyers@efficios.com>,
+	Lai Jiangshan <jiangshanlai@gmail.com>,
+	Zqiang <qiang.zhang@linux.dev>, Davidlohr Bueso <dave@stgolabs.net>,
+	Tejun Heo <tj@kernel.org>, Johannes Weiner <hannes@cmpxchg.org>,
+	Michal =?utf-8?Q?Koutn=C3=BD?= <mkoutny@suse.com>,
+	Qais Yousef <qyousef@layalina.io>,
+	John Ogness <john.ogness@linutronix.de>
+Subject: Re: [PATCH v6 6/7] Documentation/sched: Add fairserver to
+ sched-deadline
+Message-ID: <20261214154839.mnoT7jgQ@linutronix.de>
+References: <20261211-sched_dl-v6-0-0ccc98cd8c98@linutronix.de>
+ <20261211-sched_dl-v6-6-0ccc98cd8c98@linutronix.de>
+ <ayAKO81EMctajjE9@jlelli-thinkpadt14gen4.remote.csb>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -61,69 +101,53 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Mon, 14 Dec 2026 15:48:24 +0000
+Content-Type: text/plain; charset=utf-8
+Content-Disposition: inline
+In-Reply-To: <ayAKO81EMctajjE9@jlelli-thinkpadt14gen4.remote.csb>
 
-Thank you for your contribution! Sashiko AI review found 1 potential
-issue to consider:
-- [Low] cgroup/cpuset: missing context-analysis annotations on
-  cpuset_full_lock()
---
+On 2026-12-14 16:24:43 [+0100], Juri Lelli wrote:
+> Hello,
+Hi,
 
-commit e44c023ea331fea9ea350924576dba87504828e0
-Author: Mathieu Desnoyers <mathieu.desnoyers@efficios.com>
+> On 11/12/26 18:51, Sebastian Andrzej Siewior wrote:
+> 
+> ...
+> 
+> >   A main difference between deadline bandwidth management and RT-throttling
+> > - is that -deadline tasks have bandwidth on their own (while -rt ones don't!),
+> > + is that -deadline tasks have bandwidth on their own (while real-time group
+> > + scheduling has throttling and real-time task have throttling via the
+> > + fair_server see below),
+> 
+> This is a bit hard to parse. Maybe "(while -rt tasks don't: they are
+> throttled by RT group scheduling, if enabled, or by the fair server, see
+> below)"?
 
-cgroup/cpuset: Wait for an attach before rebuilding the sched domains
+updated.
 
-This patch makes rebuild_sched_domains_cpuslocked() and cpuset_full_lock()
-wait for any in-progress task attach via wait_attach_done_lock(), and
-switches cpuset_write_resmask() and cpuset_partition_write() to call
-cpuset_full_lock().
+> ...
+> 
+> > + By default, the runtime is 50 ms and the period is 1000 ms. This reserves
+> > + 5% of a CPU's time for fair-class tasks when they are runnable. Real-time
+> > + tasks can use up to the remaining 95%. The reserved runtime is shared by
+> > + fair-class tasks on that CPU; it is not a 50 ms guarantee for each
+> > + individual task.
+> 
+> It might be worth adding that the fair server is deferred, so it only
+> kicks in when needed, which is the nice difference from the old RT
+> throttling. Something like:
+> 
+>  The fair server runs in deferred mode: time that fair-class tasks get
+>  on their own (and idle time) is counted against its runtime, and the
+>  server only runs when fair-class tasks have been starved long enough
+>  that the remaining runtime barely fits before the end of the period.
+>  Until then, and whenever no fair-class task is runnable, real-time
+>  tasks run unthrottled; they can use the whole CPU if nothing else
+>  needs it.
 
-> diff --git a/kernel/cgroup/cpuset.c b/kernel/cgroup/cpuset.c
-> index 850ccca3a44dd..e5176ec7091f7 100644
-> --- a/kernel/cgroup/cpuset.c
-> +++ b/kernel/cgroup/cpuset.c
-> @@ -296,17 +296,21 @@ void lockdep_assert_cpuset_lock_held(void)
->  	lockdep_assert_held(&cpuset_mutex);
->  }
-> =20
-> +static void wait_attach_done_lock(void) __acquires(&cpuset_mutex);
-> +
->  /**
->   * cpuset_full_lock - Acquire full protection for cpuset modification
->   *
-> - * Takes both CPU hotplug read lock (cpus_read_lock()) and cpuset mutex
-> - * to safely modify cpuset data.
-> + * Takes cpuset_top_mutex, the CPU hotplug read lock (cpus_read_lock())
-> + * and cpuset_mutex, to safely modify cpuset data. Waits for an attach in
-> + * progress before it takes cpuset_mutex, so that cpuset_attach() can re=
-ly
-> + * on what cpuset_can_attach() set up.
->   */
->  void cpuset_full_lock(void)
->  {
->  	mutex_lock(&cpuset_top_mutex);
->  	cpus_read_lock();
-> -	mutex_lock(&cpuset_mutex);
-> +	wait_attach_done_lock();
->  }
-> =20
->  void cpuset_full_unlock(void)
+Sure, added.
 
-[Severity: Low]
-Should cpuset_full_lock() carry __acquires(&cpuset_top_mutex) and
-__acquires(&cpuset_mutex), with matching __releases() annotations on
-cpuset_full_unlock()?
+> Thanks,
+> Juri
 
-cpuset_write_resmask() and cpuset_partition_write() now call
-cpuset_full_lock() instead of locking cpuset_top_mutex and calling
-wait_attach_done_lock() directly.  Both still unlock through
-cpuset_update_sd_hk_unlock(), which carries __releases() for both mutexes.
-
-Under CONFIG_WARN_CONTEXT_ANALYSIS_ALL=3Dy, Clang's -Wthread-safety check
-sees both callers release locks they did not statically acquire and
-reports lock imbalance warnings (or fails the build with CONFIG_WERROR=3Dy).
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/cover.1797258819.gi=
-t.mathieu.desnoyers@efficios.com?part=3D22
+Sebastian
