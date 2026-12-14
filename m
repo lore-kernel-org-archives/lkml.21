@@ -1,72 +1,100 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=111.22.67.137
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797215608;
-	b=3CQVNd0eVbgLiTqv2Rd1bO6qAhUGKcIZvwzdqrXpKpB2ux8ej9SmeBtyjdmNZjZdkpx3
-	 RjMZbRAfxG+CwWyW/A1up939iXFgl3qy3nCWIk63Ru64Jw7SZdZz+gZ+4TlkgBZGlLwZ2
-	 LALmDN35rEgGMPS4LDYcdE6jvy2499xj8F/DFVtPZLCWsrY7cIGOFu5e5TNidmnirmeFF
-	 4hhTW+L9Vjbe+TR3aZRbzyU2s6eaxKV4fytvrt9XPEXprmGdMNvpJVI+jSvsE7nuk1ODz
-	 EmH3H0nmApslaPGYrt04TdJqDsnZr7aKbhhZkLxwKFZrceR2N49KDuz8mnmmR6uP6Ew==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797215608;
-	h=DMARC-Filter:DKIM-Signature:X-RM-TagInfo:X-RM-SPAM-FLAG:Received:
-	 X-RM-TRANSID:X-RM-TagInfo:X-RM-SPAM-FLAG:Received:X-RM-TRANSID:From:
-	 To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=PVCQzVEXraxkaht8PH2+LuRYwCsmFs7xllLDGUL3Y1A=;
-	b=yfN2cBzDW3sn4NatWBM/vGuz2qK0zJggA7cSRyVLh0ylxPB01ZHEctopH30UMubYTrDP
-	 bGl/A+dIj203ozcDOlSJEcS2tMHIVlCeThGyRP4yLTgHNcEpJe245ESWdZYWvPSv+de7+
-	 Y6KX1EwrqLPek8up9wvIGJFe31K375+C5J+WmtuJz9via3TWUl7LL+i2Taw3aMEr8TR83
-	 mwiC88xdpgmMueD2S8H3p3Yq6PvFrHjnBc0H6NGRMNACQ6/seLlNM4hUEkU5Kkg5IIhmo
-	 Abm6EZjep9eDJdUORDDrOlwuOWI3qjM/Eb8RPkQAEmdgPQJizxw60DLYkPTj6GFSOqQ==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=cmss.chinamobile.com;
-	spf=pass smtp.mailfrom=cmss.chinamobile.com;
-	dkim=pass header.d=cmss.chinamobile.com header.i=@cmss.chinamobile.com header.a=rsa-sha256 header.s=default header.b=iUet7bjt;
-	arc=none smtp.remote-ip=111.22.67.137
-Received: from cmccmta4.chinamobile.com (cmccmta4.chinamobile.com [111.22.67.137])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id D8859606A327;
-	Mon, 14 Dec 2026 02:33:25 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D8859606A327
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=cmss.chinamobile.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=cmss.chinamobile.com
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.167.51
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1797215636;
+	b=tRxn7qqs4UNkSDLv+B0bvV9CVKl8Ac2Q/5wegalsxFU9uRT5QO3QRD5d5+hbpgWJwzVl
+	 iRL3RwcmLsjTUgJRYlpCrE3F+SL9ayuinC8tA4kGwlCDYR+bGoGCrfk3cFBkmj9znrTCy
+	 8IiFgSRYdwr4K4vHl+ajXj9JEdrZyYAGa0tmsDU8gqvaSS5XlROCOO5VdllTV1FdtgLEj
+	 P7S7gPkkeSGUQfqB+cdux+Ekkv49GYZfsJq27mphRSTuyvXwcJuZPiW7wlHhmGSUY4Cp1
+	 HJN1OLg4Zo8UlMOKttRtSP0HWZXyCFQgxfhh/IBHIcOKFvkqq/5GgZAKKgXgFca6+5w==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797215636;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
+	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
+	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
+	bh=3TyfIg4H/6/0/sTxtqBubH4K6Ij4sodYKLCyqcKXvQM=;
+	b=MnA3WYJFXm9yfaZQhAaIJ86uYuJc5Yr/d9k7rc1JWEGrRnqB2MRjaC1+C//DUKQTd1QP
+	 SJl0vYadh2rRf+cIrud1fGQ7Yw9ryMiWhJ81jF8JEbyJfoND9vB7qPNpiZdEgJRuhLmx8
+	 GneijiGNbaoRuDkjdA9iTyb9gHNe2SsoUYYaoKNzWeJIutTvCIzeEpXeoi8pDk0g0NPPK
+	 TeasC7iB5mqa2LshN5nXUffQnmdaJ8xLZIDBTqMJuQlk8YsAvnUyXhGVKHKQvoZbyp75Y
+	 98KbzGDDx1UqD2hzS3K3brZ+yIQ6uwK/5/E7dBFlLo+kyCAPPJIw6+GVNOjcmc2rBfA==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Lmktt2Xp;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.167.51
+Received: from mail-lf1-f51.google.com (mail-lf1-f51.google.com [209.85.167.51])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	(No client certificate requested)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F0A3F606A31D
+	for <linux-kernel@vger.kernel.org>; Mon, 14 Dec 2026 02:33:55 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org F0A3F606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=cmss.chinamobile.com header.i=@cmss.chinamobile.com header.a=rsa-sha256 header.s=default header.b=iUet7bjt
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Lmktt2Xp
+Received: by mail-lf1-f51.google.com with SMTP id 2adb3069b0e04-5c39b7b65c3so186961e87.3
+        for <linux-kernel@vger.kernel.org>; Sun, 13 Dec 2026 18:33:55 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1797215634; cv=none;
+        d=google.com; s=arc-20260327;
+        b=XsOTFm8ZQx10eHcFoUo1c46rjsGF/2U9rP9YlZ8+UkCO7vzt7IJt6UdguVvWgzX2jK
+         REmXUu3nVg4zXxTpJzndsZRAzPkHhU8hAT6V5aHWfdvEvi1xfx/i/IH/KNTyRA1s2NFd
+         WGSOnOT17Oq64ZG6bk3JaqyMwwjxBCYr/ObThawJoBu7nE2DOXRZeFq9Og99H6qfrZwv
+         lcc5dvKQwUvvL+HnqRuhlOnA67dvux45tlIBok37qi40YWdBQLDcUD8NSlfXakSpvfRB
+         J0UQSfEFyjALC2LOR5pSTx/7MSFpndx9C3FXNlWxqJzGyhb4aiKY5Csui9PGijD1PxeX
+         GHPA==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=content-transfer-encoding:cc:to:subject:message-id:date:from
+         :in-reply-to:references:mime-version:dkim-signature;
+        bh=3TyfIg4H/6/0/sTxtqBubH4K6Ij4sodYKLCyqcKXvQM=;
+        fh=oJfOmiVQGf5FppYzMEYtx5/+X2Fo/NWbRR4G/buxSi8=;
+        b=Wjqq9qRtDtC5L5IeopSZZLkUeWjG8UYItMrdxWgsbM08WzAqQkIP3bNIYBQTfiblSy
+         WC3oNd7jn1eT7IuxQhVYqzlbJSGpN39+Q6VFipMMxik4gZTuuNBshw5ns6H8r/QNeU6e
+         XuHedq/YBb5BNv2/f4NGUkEmYNR6NA3tVFH4h6yDyMU9oQz/7J4WEnf2rgLguhaD9mAG
+         GOU51Ncz9xHNZ6QPoo/SoNHJ2BqLB34PSj4iO6/dvVVSH31DVXnOSIDjIJ4HJUVKdz/6
+         m5yrDYTKKyQDuhEnsRwmC2mEYvr0q/wNUcCgr+E1A4JyQOaUCWEDEqyVV8Rf/h0lx5lJ
+         cgmA==;
+        darn=vger.kernel.org
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=cmss.chinamobile.com; s=default; l=0;
-	h=from:subject:message-id:to:cc:mime-version;
-	bh=47DEQpj8HBSa+/TImW+5JCeuQeRkm5NMpJWZG3hSuFU=;
-	b=iUet7bjttBlIyRpqYP+u3l/EgaLRlBJVrb8OKgddJgw/QNGLVFvjainxp7BFxG4xgwaUDNNd78NTK
-	 fr0fzMyawiGDSKzmlULonigjPStvhvaPJMwefBBrHQ1zd4Y42JyV0oD58k/vKARSCQL5xRamHYkp06
-	 g6kMulYdasMChW6Q=
-X-RM-TagInfo: emlType=0                                       
-X-RM-SPAM-FLAG:00000000
-Received:from spf.mail.chinamobile.com (unknown[10.188.0.87])
-	by rmmx-syy-dmz-app08-12008 (RichMail) with SMTP id 2ee86b1f556d611-96b8b;
-	Mon, 14 Dec 2026 10:33:17 +0800 (CST)
-X-RM-TRANSID:2ee86b1f556d611-96b8b
-X-RM-TagInfo: emlType=0                                       
-X-RM-SPAM-FLAG:00000000
-Received:from desktop-c950f82eaac8410e-20260515094303939 (unknown[10.55.1.71])
-	by rmsmtp-syy-appsvr02-12002 (RichMail) with SMTP id 2ee26b1f556bf81-67650;
-	Mon, 14 Dec 2026 10:33:17 +0800 (CST)
-X-RM-TRANSID:2ee26b1f556bf81-67650
-From: Mingbing Zhai <zhaimingbing@cmss.chinamobile.com>
-To: Amit Shah <amit@kernel.org>
-Cc: Mingbing Zhai <zhaimingbing@cmss.chinamobile.com>,
-	"Michael S. Tsirkin" <mst@redhat.com>,
-	Arnd Bergmann <arnd@arndb.de>,
-	"Greg Kroah-Hartman" <gregkh@linuxfoundation.org>,
-	Rusty Russell <rusty@rustcorp.com.au>,
-	"Jiaming Fan" <fan.jiaming@hotmail.com>,
-	virtualization@lists.linux.dev,
-	linux-kernel@vger.kernel.org,
-	stable@vger.kernel.org
-Subject: [PATCH v2] virtio_console: treat the ports as unplugged after a failed restore
-Date: Mon, 14 Dec 2026 10:33:13 +0800
-Message-ID: <20261214023313.477-1-zhaimingbing@cmss.chinamobile.com>
-X-Mailer: git-send-email 2.53.0.windows.1
-In-Reply-To: <20261209071029.1626-1-zhaimingbing@cmss.chinamobile.com>
-References: <20261209071029.1626-1-zhaimingbing@cmss.chinamobile.com>
+        d=gmail.com; s=20260707; t=1797215634; x=1797820434; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=3TyfIg4H/6/0/sTxtqBubH4K6Ij4sodYKLCyqcKXvQM=;
+        b=Lmktt2XpnYjbnSa+KeVU9VcEGgIZT2Ldnrz69Y9uExVTj9/ndloyWezsHUj52bNkN4
+         lPahgecSOb6HICmmUaJCqVwnEp+uGdWeNRIncpqfsnW+GS4RmYc26on+7XjmubRGsBeg
+         +5sScMpKX4gpArD+SKoTgHJvLC1S0egj9wgwj2U5JUHNCwbyQyb7oIoAQyaOUkFjN/Zw
+         tVPd1gIwz5a35oEUxuu3cjXbq6O0xhnf16yg+xUQUFS/NgSybvp8q/NQ+oQKu8hVJsuN
+         v48OO3AsE0JeZE33xzY74Q9I8xk1pWRFBE4yhNWMisNB12C+SGWiIsuQ9uzyQ+YMKwYW
+         w7FA==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797215634; x=1797820434;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=3TyfIg4H/6/0/sTxtqBubH4K6Ij4sodYKLCyqcKXvQM=;
+        b=S57DbHsxNwcpI+QMQljIKXxFGYr2ToReJ9yqMKn/6HOTK+L3/60q6MAY9y2GUnxw0f
+         BX6J0ug4mycIe7pAp/M8VlamocJ5tn7E+tLAKlqMQdLoV1wLbuNBp4bAiuYQ9XU+V7SQ
+         nD81pe2mEny6bMuGqcxy9D+SnPl9+JjGpWdC5si2R4+Yg9Bw012XBak825QFmzUW9Y4/
+         XWb1dwkASs69w7robID/v6BemwiZR9ecY4wdzaNsd006KOW3ivWe+U5r+OoHdxd36qaA
+         9xjsNe6lkuIZguk5wrPjy86zlUCBdkjz6M9TWf5LXbsBvo00/hyfH0L/ucc1dQk8/mZL
+         Cujg==
+X-Forwarded-Encrypted: i=1; AL+hErHBdYhE+ZSjQsNKWd/mONddjt6wnM01dFlDrbsYcpuQTdMIwZsDdFdirA/8IzY0UIa9CR0Fr6ntsrgUL8I=@vger.kernel.org
+X-Gm-Message-State: AB4q+uH8W6lYa2m/hJGHfTQFNR3bjbEKqrasDRHNqhr5NpqYQvo6p1e/
+	AVNr5ZuySPaR4bGO+ulshAA+4sNii8R2+IYFdum8tnD/IFf3szCLhJ1ddmmRu+POeDKLGZPt1nK
+	tt/uHbunsYP0+Mp7qks/A+9734vyC93A=
+X-Gm-Gg: AZFdTZfmx9t8YOkc3jkSLgjswoJ2VWrYw7nTjEwdVfjKNyh7U7vPJBrVxjoP+grBle5
+	LY8jEkFpFZxzizMninKiOuV2RndD49h+KjI7h9KeR1qEtYEc9Z22zwnpt9rWY01LdKzujZbaNow
+	dCXrrHuuXwpVlJIoSRz8fREUuIRzI/pku+hpaEeEbdawIQyP3NXDyvXWYfRFT7xpI2U9o5FF+HL
+	ZFXI5NF+8fGyMYI5CKG87P0nGhJTCByqR9WrOJEKZNLUFOr9owNKcp/Mpdf/XDnJfJZ1LAgQuSU
+	2e146LX5wyH+qpPG0gOh0YkiqkIE2TooPZqMpUxY8XSEt3rCNhLBqBFhc2oNaD/Y4xDxHObnALY
+	qacWr7hvxUxPfoT4CV9XO0De/YHdfOR1ioVeQzA==
+X-Received: by 2002:a05:6512:31cf:b0:5bf:cf6d:ef1 with SMTP id
+ 2adb3069b0e04-5c5120068d0mr1640352e87.0.1797215633928; Sun, 13 Dec 2026
+ 18:33:53 -0800 (PST)
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -76,93 +104,59 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+References: <20261205033951.1811578-1-hanchuanhua802@gmail.com>
+ <CAJuCfpFJszXAKgoHiAVRGrfC5A1Gi3f-OqgqSdepgpArX3vqJw@mail.gmail.com>
+ <CAD0eUra-8mHoKF3H1EsKZfisyGN_4UvGpK0_twJXfCsmDkMsbQ@mail.gmail.com> <CAJuCfpECdVhtnyqXmKmWqYB1pxiiVL7qSV6ZgbMKwk45HY=agg@mail.gmail.com>
+In-Reply-To: <CAJuCfpECdVhtnyqXmKmWqYB1pxiiVL7qSV6ZgbMKwk45HY=agg@mail.gmail.com>
+From: chuanhua han <hanchuanhua802@gmail.com>
+Date: Mon, 14 Dec 2026 10:33:42 +0800
+X-Gm-Features: Aa3M54rkekpE5zNlQy1q9J-T0J5p3kN3FyUz3ebC0mfo-P9cCuXpkom9Ao39mbI
+Message-ID: <CAD0eUrbiU6JV8=VG1OsoxSQYUr0oT7wPMy6PUyw6b23tNAtmDQ@mail.gmail.com>
+Subject: Re: [RFC PATCH 0/2] mm: add try_lock_next_vma() and use it in the BPF
+ task_vma iterator
+To: Suren Baghdasaryan <surenb@google.com>
+Cc: Lorenzo Stoakes <ljs@kernel.org>, "Liam R. Howlett" <liam@infradead.org>, 
+	Andrew Morton <akpm@linux-foundation.org>, Yonghong Song <yonghong.song@linux.dev>, 
+	Alexei Starovoitov <ast@kernel.org>, Daniel Borkmann <daniel@iogearbox.net>, 
+	Andrii Nakryiko <andrii@kernel.org>, Eduard Zingerman <eddyz87@gmail.com>, 
+	Kumar Kartikeya Dwivedi <memxor@gmail.com>, Chuanhua Han <hanchuanhua@xiaomi.com>, 
+	Vlastimil Babka <vbabka@kernel.org>, Shakeel Butt <shakeel.butt@linux.dev>, 
+	Pedro Falcato <pfalcato@suse.de>, David Hildenbrand <david@kernel.org>, Jann Horn <jannh@google.com>, 
+	Martin KaFai Lau <martin.lau@linux.dev>, Song Liu <song@kernel.org>, Jiri Olsa <jolsa@kernel.org>, 
+	Emil Tsalapatis <emil@etsalapatis.com>, Ihor Solodrai <ihor.solodrai@linux.dev>, 
+	Barry Song <baohua@kernel.org>, linux-mm@kvack.org, bpf@vger.kernel.org, 
+	linux-kernel@vger.kernel.org
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
 
-virtcons_freeze() frees the virtqueues, but the ports keep their
-in_vq/out_vq pointers.  If virtcons_restore() then fails in
-init_vqs(), the driver stays bound and those pointers dangle.
+On Mon, Dec 14, 2026 at 10:24=E2=80=AFAM Suren Baghdasaryan <surenb@google.=
+com> wrote:
+>
+> On Mon, Dec 7, 2026 at 10:14=E2=80=AFPM chuanhua han <hanchuanhua802@gmai=
+l.com> wrote:
+> >
+> > On Tue, Dec 8, 2026 at 11:20=E2=80=AFAM Suren Baghdasaryan <surenb@goog=
+le.com> wrote:
+> > >
+> > > Hi Chuanhua,
+> > > This is very much in line with my planned refactoring but there are a
+> > > couple of changes I want to get in first, which I think should make
+> > > these later changes cleaner. I started the refactoring over the
+> > > weekend and I think they've come out quite nicely. Let me clean them
+> > > up this week and I'll post the first version either late this week or
+> > > early next week. It will include try_lock_next_vma() function which I
+> > > think you will be able to use as is.
+> >
+> > Thanks, Suren, that's great to hear. I'll hold off on a v2 and wait
+> > for your series, and I'm happy to review and test it :)
+>
+> Hi Chuanhua,
+> I posted the cleanup at
+> https://lore.kernel.org/all/20261214022125.150073-1-surenb@google.com/
+> Please take a look. I think you can use trylock_next_vma() as is.
 
-Mark the ports unplugged in the restore error path, like unplug_port()
-does: the buffer paths already bail out on !port->portdev.  Make
-remove_vqs() idempotent and skip the freeze() teardown when it has
-already run.  Also guard port_fops_splice_write(), which lacks a
-portdev check even on the plain unplug path.
+Thanks a lot, Suren, that's great! I'll take a look.
 
-Fixes: 2b8f41d84699 ("virtio: console: Add freeze and restore handlers to support S4")
-Cc: stable@vger.kernel.org
-Signed-off-by: Mingbing Zhai <zhaimingbing@cmss.chinamobile.com>
----
-On Wed, Dec 09, 2026 at 04:48:15PM +0200, Michael S. Tsirkin wrote:
-> Quite intrusive. A simpler way to handle this?
-
-Reuse the unplug state: the restore error path marks the ports
-unplugged, and the existing !port->portdev checks do the rest.
-pm_freezing stays set across a failed restore, so TX needs nothing
-(Jiaming Fan's pm_freezing idea would work too, but is redundant).
-
- drivers/char/virtio_console.c | 18 +++++++++++++++++-
- 1 file changed, 17 insertions(+), 1 deletion(-)
-
-diff --git a/drivers/char/virtio_console.c b/drivers/char/virtio_console.c
-index 69046ae583ba..80aee982d371 100644
---- a/drivers/char/virtio_console.c
-+++ b/drivers/char/virtio_console.c
-@@ -935,6 +935,9 @@ static ssize_t port_fops_splice_write(struct pipe_inode_info *pipe,
- 	};
- 	unsigned int occupancy;
- 
-+	if (!port->portdev)
-+		return -ENODEV;
-+
- 	/*
- 	 * Rproc_serial does not yet support splice. To support splice
- 	 * pipe_to_sg() must allocate dma-buffers and copy content from
-@@ -1962,6 +1965,9 @@ static void remove_vqs(struct ports_device *portdev)
- 	struct virtqueue *vq;
- 	bool multiport = use_multiport(portdev);
- 
-+	if (!portdev->in_vqs)
-+		return;
-+
- 	virtio_device_for_each_vq(portdev->vdev, vq) {
- 		struct port_buffer *buf;
- 		unsigned int len;
-@@ -1987,6 +1993,8 @@ static void remove_vqs(struct ports_device *portdev)
- 	portdev->vdev->config->del_vqs(portdev->vdev);
- 	kfree(portdev->in_vqs);
- 	kfree(portdev->out_vqs);
-+	portdev->in_vqs = NULL;
-+	portdev->out_vqs = NULL;
- }
- 
- static void virtcons_remove(struct virtio_device *vdev)
-@@ -2188,6 +2196,9 @@ static int virtcons_freeze(struct virtio_device *vdev)
- 
- 	portdev = vdev->priv;
- 
-+	if (!portdev->in_vqs)
-+		return 0;
-+
- 	/*
- 	 * Block TX paths (put_chars, __send_to_port) before resetting the
- 	 * device and tearing down virtqueues.  This prevents races with
-@@ -2245,8 +2256,13 @@ static int virtcons_restore(struct virtio_device *vdev)
- 	portdev = vdev->priv;
- 
- 	ret = init_vqs(portdev);
--	if (ret)
-+	if (ret) {
-+		list_for_each_entry(port, &portdev->ports, list)
-+			port->portdev = NULL;
-+		portdev->in_vqs = NULL;
-+		portdev->out_vqs = NULL;
- 		return ret;
-+	}
- 
- 	virtio_device_ready(portdev->vdev);
- 
--- 
-2.53.0.windows.1
-
-
-
+--=20
+Thanks,
+Chuanhua
