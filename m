@@ -1,98 +1,56 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.53
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797239884;
-	b=1IwKflbZJIbBQf+EV6FKq33Ryv7ON7aW5Koq/VRDaRYg1lpG5tI3rSNsslWuZm6v54gC
-	 l/dCt4zPhAjYMFvRnOMZNqr6fXvcGCm5YMBQoGR+KE92LbU+b9vlbZXjWrreQiHA3mLr6
-	 FxZcLlVSb2qaR1GHhPDiDXRfMoVxSlB5m+AZYU8QJRYcN9q32KTWdILRXeLQbfIGRsjtz
-	 druBZQa8r51nm7mxFDhadqMbmxxMfNDCFlX4QLNJDABwAIton05ccNT1cmgFw8MJKpsNg
-	 97u07GPtr3mKjnMjUA5xoik+szOqhuMUYXNrreMP4HZxglOVDh8XP07bCWnyjbsmX3A==
+	t=1797239890;
+	b=HkfpPBNSccsvx/k3j+RNpketzMol60b3afrcXpP/XUi8bC2dmsoeL0cBVh0i501VdRhd
+	 dkBdbQfu8ZljRDCTwpsP7iO3giUcf8mi73YHQNDETIavMMczUmeW7hIPb0r///yJjMjXI
+	 mYt0n22NQos0x1vAuuHxqxAaAP+8wL1jC2teGvgkaFMshMES9aw0TF76bAc9W/2NbJOSI
+	 U/ITKaC8AEiS0wZBpGkDBdOU4tRoiL8kQIYQzEfG+TgzwLvZ0pheo9jwhbU1bOdN9Ia84
+	 tgZ9ydEtaHZUnVWNGLSNyjiXbefD4dminpI3I8uDIjECCoVpGO56bxJ/0EYF+BpTVlw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797239884;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Date:From:To:Cc:Subject:Message-ID:References:MIME-Version:
-	 Content-Type:Content-Disposition:In-Reply-To;
-	bh=mHCqUbKNKj3Qtju1+Nvs1VP4H8Tt1dFgzWU4e2lQMek=;
-	b=zSmDaeC9PtwW3aQPdxIh0La4kiJXsH7BBifnWg//Lu8fatI/6Clpo/HaYn1u+9DVHkAO
-	 Logs16gVnvwc4IljEQOBzBaJpm2sMpXFBXJniPtBDh/BcJYQGEnkAlx8cZRdcZLyfCJlf
-	 DlesgQujhBiCwTbDaz+fd8RE1WIT8C6P3gc1YsjXPHjSYATePkhLzyoxeB12KVY8JlbwU
-	 455CNxvSuKRifQfHuOyQ/cyG+llGucMxjTUSc3OgO4m7IORHtgG/CoYdftdkhCAlwsoh9
-	 QZ1gKF4Z7/OaBk/Z5v65+Pw5Fmh6dNsAmGL1sZEp+yYyUE5bVKiIhIVupAq0df0ve7w==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797239890;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=Z8LRP04cRdNoOcPjQpJY+SMPq++fz3ljX+izsr1ssgo=;
+	b=fJ1/msxXVRm01U80mjmADTMzYZgD1PS1gBSLqDW7F6RT9+0ZpvTNDA/dM6W4h1H8UFvP
+	 fzN43taRNJRJvCSGEHAf+YNW0EpiRB/BghJPADy8jIZcn7Ju0KwrZIMsZN4/Ff6v+Gx+s
+	 DR7OBHqT5/ex10NN5lJ/brxDz3LONicvdtfgX1Id/vfgSgSpLRumFewmufSoSgM6Ky9Tt
+	 B/b8+MZ3ijktLGBY8TfgumAhaNA0masd5Zu5+OiIvSzCU3Wbx0V37aSgvUGIG/SYnWa1l
+	 vV0ufNa3mBrtUe44Dm6v3GdLSiRcXRe+2no30lrWmpjtoTDg3AIYwCdesuLHZVRe/og==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=suse.com;
-	spf=pass smtp.mailfrom=suse.com;
-	dkim=pass header.d=suse.com header.i=@suse.com header.a=rsa-sha256 header.s=google header.b=aYs4Ytfm;
-	arc=none smtp.remote-ip=209.85.221.53
-Received: from mail-wr1-f53.google.com (mail-wr1-f53.google.com [209.85.221.53])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="mU4Xi/xD";
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 53D4E606B5AE
-	for <linux-kernel@vger.kernel.org>; Mon, 14 Dec 2026 09:18:04 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 53D4E606B5AE
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=suse.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=suse.com
+	by smtp.subspace.kernel.org (Postfix) with UTF8SMTPS id 73E9A606B5AE;
+	Mon, 14 Dec 2026 09:18:10 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=suse.com header.i=@suse.com header.a=rsa-sha256 header.s=google header.b=aYs4Ytfm
-Received: by mail-wr1-f53.google.com with SMTP id ffacd0b85a97d-498f5fa4f70so2351719f8f.0
-        for <linux-kernel@vger.kernel.org>; Mon, 14 Dec 2026 01:18:04 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=suse.com; s=google; t=1797239883; x=1797844683; darn=vger.kernel.org;
-        h=in-reply-to:content-disposition:content-type:mime-version
-         :references:message-id:subject:cc:to:from:date:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=mHCqUbKNKj3Qtju1+Nvs1VP4H8Tt1dFgzWU4e2lQMek=;
-        b=aYs4YtfmXVjJLkBgsB17sq8agnXmkOoXbYyJIu0OqvkJFayX3pthbmoUZdPudxgP1O
-         VFYuzIbmub4KMgLghLKbstdJIDjVvQM4DLXH0OJX55ViXKQaQHUZA4Oufan5NoOoZcUu
-         IZ1ujmryAMgwTOQHoTWvhJd2/LZoRqzWnCFnkwlthfcryZzWEYgf/GHzoXw+QFqdhDx5
-         RX+R12XOqRPBiyKBGwiFkHsQrbYUX2cTrUoZIpMwFU1eUfTbdxP2OEQpY7q2VbUDa97r
-         AgnP8DUTyM1Omm/G/Ka32Up0gA3RIcZTgKGCC8FAw2aAkcRvqFrPRA2mmE10Kov42aKN
-         o6JQ==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797239883; x=1797844683;
-        h=in-reply-to:content-disposition:content-type:mime-version
-         :references:message-id:subject:cc:to:from:date:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=mHCqUbKNKj3Qtju1+Nvs1VP4H8Tt1dFgzWU4e2lQMek=;
-        b=kVoqj5jYVmTI6od4TMYyT/H2q+TW881ROx2VvyOWHz+ra0ukZ3BLeyN/2vHufnjert
-         ahPVxQQpmoDDumNXBUW1GbKZHTwgrEUg3C4Bh2XgaXIZvf6kD0cE65+eriMWCy4QWURt
-         wN895P4ayi5IRU/YCcf0MRwM17z4RTxujOr9II8Ro+Qh3kVG7B14b4ZT0GtCEq56hwU3
-         ot8kgZIVw8W/Z7X6Qxr82ZTSlUn1Iai+nVx3I0PwTVn6B7jrGQVIHkAZ0iYrswqKp7C0
-         7L+FIOlcCfpAwdSwd37lx2FEVWNnKiaN0+oBC6CWAaQUr6tt3wxCYp3djNRS5vWeOgEi
-         SfrA==
-X-Forwarded-Encrypted: i=1; AL+hErHd/R5dP+bh6zFEokk6VDQLqSbcK53PUonUIMTSMfuWx8wDAuIOBj4UxDgCIPMeT1O+mz1/uvBqZ5d6kok=@vger.kernel.org
-X-Gm-Message-State: AB4q+uGbhH7cFl9T8qNeqvXXW+IY8B7cHo1gQPAtb4+Nc/O8Avykghth
-	4DtfbhoO/FWe8TeCQzmApXG0JJxGs/4JT1Ygb87fH19um3NTXFey1pOcdbgnDeCs8uI=
-X-Gm-Gg: AZFdTZedJlbAF7aYCKhm/M8kyeRT2Tv8agiY1tDW/CCGbwYHm+XZMG88VoDqGij414f
-	DfWONbIIHzYiEm0q+m9y7ToKWCVIS2VE3Ci+yV7zUJo6f6/IXpkujakElnVylvZIACK8EYkCORd
-	0zfWZebLIHZB5EjR3VAfeC8N5drprlDZ/gBkg9VZTnuMLstExnYqk3tfv5IzJW2jqw3sLhNCrZ9
-	JIdyJuSNXlOVIr61d2dJYCIUfcvx+lB01mTMQkV89Tj4fXpST3p0HacdSJRF4U9AWE2IQ/zULSp
-	GC7Abu40FhYJ4kcQ9P31WJcBVkp5LlohsULeRI7YJjiL17A5jCxU5RerOJK7NK3ZFMLx+4qzLhU
-	d0p5+OyIgNhdGnGlJ5SbQBvZYy95Xv16gUyQbJIM0YjB1wn1ZHKjMh4qwbwwGpnIyD+Dtzc1t3g
-	s9x8gln2ld4jvIzLW7Yzmuay4MClKirkA98M/XDttkfkgoJPxYh7LGJR7mdj5GwMoKtV5a8HFF8
-	JsuzbU7reLLG5slofTqMEbrFIVEd+aeJhM+rhAdHfg7r6aic2sqhxCtZfb8C5k3FzGqn1di4VKb
-	U6KXSJ2iTkJfT6IyL5/b
-X-Received: by 2002:a05:6000:299c:20b0:4e4:64f9:46d6 with SMTP id ffacd0b85a97d-4e55aca4cc5mr6672796f8f.49.1797239882529;
-        Mon, 14 Dec 2026 01:18:02 -0800 (PST)
-Received: from pathway ([176.114.240.130])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4e64d261738sm9121107f8f.52.2026.12.14.01.18.01
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Mon, 14 Dec 2026 01:18:02 -0800 (PST)
-Date: Mon, 14 Dec 2026 10:17:59 +0100
-From: Petr Mladek <pmladek@suse.com>
-To: Chris Down <chris@chrisdown.name>
-Cc: Jonathan Corbet <corbet@lwn.net>,
-	Shuah Khan <skhan@linuxfoundation.org>,
-	Randy Dunlap <rdunlap@infradead.org>, linux-doc@vger.kernel.org,
-	linux-kernel@vger.kernel.org, linux-fsdevel@vger.kernel.org,
-	John Ogness <john.ogness@linutronix.de>, printk@lists.linux.dev,
-	kernel-team@meta.com, Andy Shevchenko <andriy.shevchenko@intel.com>
-Subject: Re: [PATCH v2 2/2] docs: filesystems: proc: Clarify the p flag in
- /proc/consoles
-Message-ID: <ax-0R3_GTII-Jh9-@pathway>
-References: <cover.1797013080.git.chris@chrisdown.name>
- <1de6ae907b4376064c17eb9220b0de395baa4e25.1797013080.git.chris@chrisdown.name>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=mU4Xi/xD
+Received: by smtp.kernel.org (Postfix) with UTF8SMTPSA id 344481F01568;
+	Mon, 14 Dec 2026 09:18:08 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797239890;
+	bh=Z8LRP04cRdNoOcPjQpJY+SMPq++fz3ljX+izsr1ssgo=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=mU4Xi/xDNy1itWNJSCWsg6IrB0HYFOL822KQltjWXQyviIMSAkCo1FULCVtxlViBr
+	 0/N2dAg1srJjCVMq9VPKr3t0csGyaz4WqpIq++odMWZaqf3SjAlaX/KF+XK8o0tzLR
+	 DyEj2/JSIXGsnHsljX4Oe2bKp5ADS27TvW76jUW1TeUE4G3JOE7okwfRiUl4ceBVGG
+	 GCLvR/GmM6ODc58EuZeaWQSFQRVVgsRU1DB9wH+EyJM54E61hTJmk5LLgzXBp8JiyB
+	 8MGvP40FiqahlZ6f+ARVKSr5d2ff+dEj9/CyAtbzwlnh8jLqAMQOMtOpch2vUIGMTz
+	 LPVOhi0L25Wcw==
+Date: Mon, 14 Dec 2026 10:18:06 +0100
+From: Bartosz Golaszewski <brgl@kernel.org>
+To: Dmitry Baryshkov <dmitry.baryshkov@oss.qualcomm.com>
+Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>, 
+	Jiri Slaby <jirislaby@kernel.org>, Praveen Talari <praveen.talari@oss.qualcomm.com>, 
+	Bjorn Andersson <andersson@kernel.org>, Linus Walleij <linusw@kernel.org>, linux-arm-msm@vger.kernel.org, 
+	linux-kernel@vger.kernel.org, linux-serial@vger.kernel.org, linux-gpio@vger.kernel.org
+Subject: Re: [PATCH 1/2] serial: qcom-geni: Select the sleep state before
+ requesting the wakeup IRQ
+Message-ID: <g66rsiqezyp6uclo5jcq4btt7wdymxgvma27ejswkjvmxmj5hz@iiw55qyl7uj3>
+References: <20261213-rb2-bt-fix-v1-0-2921cff85262@oss.qualcomm.com>
+ <20261213-rb2-bt-fix-v1-1-2921cff85262@oss.qualcomm.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -104,19 +62,32 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-In-Reply-To: <1de6ae907b4376064c17eb9220b0de395baa4e25.1797013080.git.chris@chrisdown.name>
+In-Reply-To: <20261213-rb2-bt-fix-v1-1-2921cff85262@oss.qualcomm.com>
 
-On Fri 2026-12-11 13:34:17, Chris Down wrote:
-> The current description doesn't say what CON_PRINTBUFFER does. The flag
-> makes a console replay the existing printk backlog when it is
-> registered, and register_console() clears it on the preferred console if
-> a boot console was already registered, which is why p can be absent.
-> Describe the behaviour instead.
+On Sun, Dec 13, 2026 at 03:51:37AM +0200, Dmitry Baryshkov wrote:
+> Bluetooth fails to initialize during boot on the Qualcomm RB2 platform:
 > 
-> Suggested-by: John Ogness <john.ogness@linutronix.de>
-> Signed-off-by: Chris Down <chris@chrisdown.name>
+>   Bluetooth: hci0: command 0xfc00 tx timeout
+>   Bluetooth: hci0: Reading QCA version information failed (-110)
+> 
+> Qualcomm RB1 and RB3 Gen2 are affected too, but recover on the first retry.
+> 
+> Requesting the wakeup IRQ muxes the RX pin to GPIO, but pinctrl still
+> considers the default state to be selected. Selecting it again on runtime
+> resume is a no-op, so the UART doesn't receive anything until the port
+> goes through a runtime suspend.
+> 
+> Commit fb47423dc7bf ("serial: qcom_geni: Fix BT failure regression on RB2
+> platform") depended on uart_add_one_port() suspending the port before
+> registering the serdev device. This is no longer the case, as probe now
+> holds a runtime PM reference across that call.
+> 
+> Select the sleep state, which has RX muxed to GPIO, before requesting the
+> IRQ. The following runtime resume then switches the pins to the default
+> state.
+> 
+> Fixes: aee1f94dab13 ("serial: qcom-geni: remove .pm callback, use runtime PM in startup/shutdown")
+> Signed-off-by: Dmitry Baryshkov <dmitry.baryshkov@oss.qualcomm.com>
+> ---
 
-Reviewed-by: Petr Mladek <pmladek@suse.com>
-
-Best Regards,
-Petr
+Reviewed-by: Bartosz Golaszewski <bartosz.golaszewski@oss.qualcomm.com> 
