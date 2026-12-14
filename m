@@ -1,96 +1,72 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.180
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.72
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797214787;
-	b=H7RSRg9NsAecJXEIQoEQpmLxF9RNj2JidIXxPc+CGF4yY+KiOSD1dfyxtx36CUSwyh0Z
-	 RChwMuIPv+/pymaUgLb5NtCc6zETg9jxAIsfHc4CIjg3v66+M/PUXxdyWqlloEK2vdfSY
-	 VdeYwxKc/VI4ppIN43ce70ZjyPbt8NhWL6h9LUtlytYE07jbaxcC75XkHOjqa6pdmsDAA
-	 6GjrOU1hfQeetraiRcdKoQRQbWwxsJ8iVHJ2DYUdyj6E1yryPsO/2Whga45vxniNMeooS
-	 j/OP7iDMBVjE4vQeP1hD211lRQkg1iigfZLSTcitPl8XSkNszk0so9fBxbrgETobYEA==
+	t=1797214890;
+	b=Y6bi38pk7KG34A4qHdiJkwh8lVCCem8JtiCV8xgFeH+J0YpV5vYbaeVnyiqWvCG3UY7A
+	 5hJNT659YASea4eQsYEELWcXYogeBtBxJxDAnIUkxJUNAS32aGP8VrIugmbAzXcN8LTag
+	 /uuWbfyl3t2X1nDThF0kA8PIxgsC9hu9W8WdoY+MjQxhISv4oOXoldAfS1jRZHR8QvB0d
+	 TFOo1V3IIHFPDDGFhB82vZenxRNBoUCyMWx4VuA3QXZoJjUzrNCfNrPMPlqXzKtfVs85v
+	 EFTuA9QJIxprBcZAFlPfovnhzczzkP6fXNZcqIA0hjrcyhiTAX3/ifFTfO9n2FhNPng==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797214787;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797214890;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-Id:X-Mailer:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=efcofG7wpTJ1rcOwTJIh9X9UbVBrA15uoPXVv/AVAdc=;
-	b=48K3znc45dcC/rWifhhWZ63L7RazCBJ35eqVc2rRY4CBgL2K5RUzteSrWV1Z61u4jcoV
-	 N38qVnkur/lccfZFFdagMIe8Y+wO3LHc5hSvhWoENOnp5PdxbPpiF7VimO1kKNwkw/mHd
-	 U+mgThHsH3nfnG2FYGQQcLZl/M8FdoiEc0zse9oKyC1UaT6/1047rIJSy2LcAtvKBAPy2
-	 Q8UrJlSEMrZ63uceQRYUSnxi8qJyVHJsqa8HDb5WcpFB0hSw8bDlK589sfwOgDHGXkOGw
-	 OO3RFWGJMiF2ixxPMKn904EZ/bbp/MURt1KTg9rGQKz6ov8SQFu6fTNC9StXSOcflog==
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Received:Date:Mime-Version:
+	 X-Mailer:Message-ID:Subject:From:To:Cc:Content-Type;
+	bh=mSTbKObd+kOTPVpamyJ6X3SDZwjGnj/M6WKAP0837nU=;
+	b=gJH+C7mi80Q5LhLNK4LfqoqCC3eenMy9DqnASsKQV+usfcDk+Ysb340pQ4p+dLK06UW3
+	 O7JyUzpqNOhinWxPI7i6iyh2ldfb2kFlyfCuylG2t8riJwyTSTGZZ32jsO9B43B8MJVWH
+	 YOp/A2voAHRGgZ32WE3jvEJM8MeHW0VyH+wzDZtsvDDKUqvdf+EEoUVukWTS/DCl5yZrF
+	 UwoTopa/XY3G4abXuTn+OtDSETh3N1X/q/2gMZ6dgd8kv/azqHWU7BwulGoL0mYlTU3PZ
+	 /2RFollucSeXebhLdFBXKl92fGv8ddve7aqO7pQiN7TzR2rHrAKCaS3gD16VVx5fBUQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=qe3OhVSn;
-	arc=none smtp.remote-ip=74.125.82.180
-Received: from mail-dy1-f180.google.com (mail-dy1-f180.google.com [74.125.82.180])
+	dmarc=pass header.from=google.com;
+	spf=pass smtp.mailfrom=flex--surenb.bounces.google.com;
+	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=UzkbTUUG;
+	arc=none smtp.remote-ip=74.125.82.72
+Received: from mail-dl1-f72.google.com (mail-dl1-f72.google.com [74.125.82.72])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 63E18606A31D
-	for <linux-kernel@vger.kernel.org>; Mon, 14 Dec 2026 02:19:47 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 63E18606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 100CC606A329
+	for <linux-kernel@vger.kernel.org>; Mon, 14 Dec 2026 02:21:29 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 100CC606A329
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=flex--surenb.bounces.google.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=qe3OhVSn
-Received: by mail-dy1-f180.google.com with SMTP id 5a478bee46e88-387609bc451so2579362eec.1
-        for <linux-kernel@vger.kernel.org>; Sun, 13 Dec 2026 18:19:47 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=UzkbTUUG
+Received: by mail-dl1-f72.google.com with SMTP id a92af1059eb24-1b5fdc87a7eso3499391c88.1
+        for <linux-kernel@vger.kernel.org>; Sun, 13 Dec 2026 18:21:29 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797214786; x=1797819586; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=efcofG7wpTJ1rcOwTJIh9X9UbVBrA15uoPXVv/AVAdc=;
-        b=qe3OhVSnPdBfElZlqBdFOn/O4C7FhjNWnYDDKZSsGk40+406OqhNjJUyNF5z6gLgaM
-         0ENXodULnic242Wd7S0b9LIJ9sVHG7OqjKyL11ZWGGSzkXyELWUTOUVfjbIWpOdRDYxn
-         aZniqftZxLy4/5fHRSQLfFN4HR0BImUB+KM764WVlkh7nfthmCsBd3kll9VL3tEIRGbW
-         am1qOHf/pZT4lweDNonECNpru92X0C737jSqTYSWMaVlRHGHw1xDLWzXgxuCsayKsIxV
-         9w2NAc2Q9VvQqgHfpb90CBj8nPpJSuJC1+P0M2s0qBTNXdcaw8u7Vs7q92NEaDAUxGo2
-         7ukA==
+        d=google.com; s=20260707; t=1797214889; x=1797819689; darn=vger.kernel.org;
+        h=content-type:cc:to:from:subject:message-id:mime-version:date:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=mSTbKObd+kOTPVpamyJ6X3SDZwjGnj/M6WKAP0837nU=;
+        b=UzkbTUUG3TaZ193U9lZ4icgCiqFSwzTv5p36+4UKug+wg2xl4ozZtYAYKsbkrTxtt1
+         EWVuWE6bTF6yAaJdRcDw5DJwmlRuB8HmjK3WoOGl70JiGqwh35iiyY3q1txOk8oMUijq
+         kS+Pt0Q5FzcF/YLm9BQluDgftHuwQHHC9mkv7UpZejjEfFOIktbAmrcAKUFa6dg+j7EA
+         BALX5gMvtvrbAv9ZQRcNYXcpSdlp/34F4ICPIF+sGK8cUCha9bmpfvRBL+mDdpOTVGQl
+         qsuCq7Gy+4y8ag94WORKS1f3ZMjG57qy0D+KVo8m2pyxQVHMrfnbhguCicOdpFpz/u26
+         22Kg==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797214786; x=1797819586;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=efcofG7wpTJ1rcOwTJIh9X9UbVBrA15uoPXVv/AVAdc=;
-        b=23BAGmVet58g1CT4wBxIRAkM5VUyyQpNiU0Ik6lkmFji5GW4ASGw3mkAsREX/0sqcR
-         m1bMdr5EjRnIkRJzmtiMMUvZthcQsKoQ6iBMWdemY4mHTZ90Zfw/WhJVhT1X4nbXLCh/
-         YTvbbF5skAsR2HsqoKbjBkEdoB2/EBc2aoC7txFeJ6OmdLDSzDALVe2tfhjfyzJaMeiL
-         GGTAha0CGDwp0j+yjZ85LgLoNxzjc7e9ZDu6Qpj0TA+HRpAIJIGq/aq8KHtQVsthwqrm
-         z85KTvDCAt5zOFx6RYg0G53E013IjF73QVn5Np20nqqSR/v5Wrm55O/PtLmqR/kyLmGd
-         +x9A==
-X-Forwarded-Encrypted: i=1; AL+hErH865i7bX2MPIEgS9BUd5uCPLLJPusu8O+5CkNexJgYGXvIx3ggCis4JDz9llW6gPK8HcNTwjhmAFQ2dwM=@vger.kernel.org
-X-Gm-Message-State: APuU4Z+uZaKpDFQWiHIp984lKG/VkNCsiwnbQagoAH4FSdrNUSWSNeIh
-	4xI/5aG63JzwMkYlbZmq2MVkJ7bopjk04E7FACkTiz08wX99uHyPA35t2JWpzw==
-X-Gm-Gg: AZFdTZf5Iisa1Wc1yh2IclSw+6lqRSRt5mEjqZrNYOk7qRhVucEBuFWmhrEwjSW49Hx
-	cTItE4IF/h/gAIAQmyNlHI7JATRCJ9lh4QlY+x5pXUdC0n9pJlawv2s6/Hu+l6iSzXlKQ3wEE/3
-	3p1z0lOqFxLvdr2VIMGmR/ZND9BT0noFHsVg+GKk9ReoIjo0WYp+/oUeusUQeixYSnBc5gcwcGp
-	RxFJrCFJyqrjpm+hlvfWkFCvhsMmI4zapkp//PAVya6WJ8s0hHLTVFt/WevZBVB1T2S4jwu+sNX
-	kwH0Jwq7MQEg1k5XRlJJc51D5Tcly/oSIcj9aoBP3qmVq2hC0rlstV3KhUmZ14aI+dRgbtzdDqD
-	4Ra7YQi6o/kV4DvkBCuFoLVXzdEj3sSgceYvpRuIUxMdGWfGxJUnkG0ApznRW0usUzzH9gkj8Aw
-	QSO/ytDW/sP1Pgr4qUEaL0L30uO5YiduuJMIL6VmrK8JPI/iEaHWT0Q1O2kw0PmmNKxr36xl8y6
-	QkWZezuaErZUoUN+cz8EiKsWAmFdFT1tPOQBE6GvfOeQh6PvILCp4fUxcjp5DkeAvd9NhY9ENqZ
-	j8icQQMPBJa/zlqMw8aoQ8bVwg39GNjeGeGe+9CeZmiAvkSGKlJdYZ3VnmoV2Q2M94+twEnnjx1
-	uorEIE7SM1ECmMbdgyM047eEOhljlfYtd2Wlq5hoplq6PyQ==
-X-Received: by 2002:a05:7300:f40c:b0:386:ab85:a011 with SMTP id 5a478bee46e88-389f49738cbmr5229742eec.27.1797214786363;
-        Sun, 13 Dec 2026 18:19:46 -0800 (PST)
-Received: from 135vml.. ([121.152.194.236])
-        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-389f7289021sm22807185eec.2.2026.12.13.18.19.44
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sun, 13 Dec 2026 18:19:45 -0800 (PST)
-From: James Kim <james010kim@gmail.com>
-To: Andrew Morton <akpm@linux-foundation.org>
-Cc: Matt Porter <mporter@kernel.crashing.org>,
-	Alexandre Bounine <alex.bou9@gmail.com>,
-	Dan Carpenter <error27@gmail.com>,
-	Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
-	linux-kernel@vger.kernel.org,
-	stable@vger.kernel.org,
-	James Kim <james010kim@gmail.com>
-Subject: [PATCH] rapidio: mport_cdev: fix use-after-free on failed RIO_MAP_INBOUND
-Date: Mon, 14 Dec 2026 11:19:35 +0900
-Message-Id: <20261214021935.1451944-1-james010kim@gmail.com>
-X-Mailer: git-send-email 2.34.1
+        d=1e100.net; s=20260707; t=1797214889; x=1797819689;
+        h=content-type:cc:to:from:subject:message-id:mime-version:date
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=mSTbKObd+kOTPVpamyJ6X3SDZwjGnj/M6WKAP0837nU=;
+        b=lo20PJpDuQGAmI/vKz++24Z9WJO93dYtuCcxR0lvFhSNx/eIRyLu5+9RwokHSUuvdX
+         fVYJ27KUvDQxnduc68gzSdiL/CUzPhnHY0eotrNmYuGwFY66y0jeAG2Y7uT1c2NGQTOR
+         ehj/N6f3AhPLiWt7I2sAkOL/U8coKa0tBZwVaYGV7qjTrH/e57G3sVMZd7nh4hh43+Dd
+         6QIqCuslMpQhJ/MvrmC5df4b6fn1zh4VLYNZUfKv/4QRjcCJleyZwB1Xl2YS194CxIwb
+         ui4U9Qr1f0b4qEgJE+iODLxYnxfuOpmXUDwQKHG85juzapUIUIU4I/eW1jCCTXGWR74W
+         v95A==
+X-Forwarded-Encrypted: i=1; AL+hErF7Et+TlhILlKnR6K/HPyWWI6z28YIvwDO1it0et+5YcU2cjTQH3t6+lYh89WvkUTxBgyskT6ni9DkQlLE=@vger.kernel.org
+X-Gm-Message-State: APuU4Z84aW5kRFJ9hmGlR2l9ew5VDcTFsKMlGqbmb2/eAZ4/C+l2i+UU
+	oAc5Z7HHTpvk9vmlHprHHdMUZFJn2TSUU0nrNrgx6PrBUmkXPPU+9N5GCUJNHoL5gvIUbfIszn8
+	gEw1vAQ==
+X-Received: from dlbvv1.prod.google.com ([2002:a05:7022:5f01:b0:1b6:12ea:ca78])
+ (user=surenb job=prod-delivery.src-stubby-dispatcher) by 2002:a05:701a:cc1a:10b0:1b6:21d7:4140
+ with SMTP id a92af1059eb24-1b6252bb739mr3582499c88.28.1797214888735; Sun, 13
+ Dec 2026 18:21:28 -0800 (PST)
+Date: Sun, 13 Dec 2026 18:21:21 -0800
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -99,104 +75,59 @@ List-Subscribe: <mailto:linux-kernel+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Mime-Version: 1.0
+X-Mailer: git-send-email 2.56.1.987.g2ec0ab4260-goog
+Message-ID: <20261214022125.150073-1-surenb@google.com>
+Subject: [PATCH 0/4] VMA locking API cleanup
+From: Suren Baghdasaryan <surenb@google.com>
+To: akpm@linux-foundation.org
+Cc: david@kernel.org, ljs@kernel.org, liam@infradead.org, vbabka@kernel.org, 
+	shakeel.butt@linux.dev, pfalcato@suse.de, jannh@google.com, rppt@kernel.org, 
+	mhocko@suse.com, hanchuanhua802@gmail.com, baohua@kernel.org, 
+	wangzicheng@honor.com, ast@kernel.org, song@kernel.org, jolsa@kernel.org, 
+	ihor.solodrai@linux.dev, daniel@iogearbox.net, andrii@kernel.org, 
+	eddyz87@gmail.com, memxor@gmail.com, martin.lau@linux.dev, 
+	yonghong.song@linux.dev, emil@etsalapatis.com, brauner@kernel.org, 
+	jack@suse.cz, adobriyan@gmail.com, corbet@lwn.net, skhan@linuxfoundation.org, 
+	rdunlap@infradead.org, surenb@google.com, linux-mm@kvack.org, 
+	linux-doc@vger.kernel.org, linux-kernel@vger.kernel.org, 
+	linux-fsdevel@vger.kernel.org, bpf@vger.kernel.org
+Content-Type: text/plain; charset="UTF-8"
 
-rio_mport_get_inbound_mapping() returns 0 both when it creates a new
-mapping and when it finds an existing one with the same RapidIO address
-and size.  In the second case the existing mapping is returned without
-taking a reference.
+Fix a number of quirks in the current VMA locking API which make them hard
+to use and maintain. Consolidate duplicate locking code:
+- Fix assimetry in vma_start_read() which requires RCU read lock to be
+  held by the caller and might drop it depending on a failure. The new
+  implementation keeps RCU read lock untouched.
+- Disambiguate error codes returned by vma_start_read().
+- Refactor part of lock_next_vma() into a new trylock_next_vma() function
+  and use it inside bpf_iter_task_vma_find_next().
+- Consolidate VMA locking code between walkers in fs/proc/task_mmu.c and
+  BPF's stack_map_get_build_id_offset_sleepable() by introducing a new
+  vma_read_ctx construct and using new vma_read_ctx_trylock() and
+  vma_read_ctx_unlock() APIs.
 
-When copy_to_user() fails in rio_mport_map_inbound(), the error path
-wants to delete the mapping "if it was created by this request", but it
-tests mapping->filp == filp instead.  That is also true for an existing
-mapping which the same file created earlier, so the error path drops the
-owner's reference of a mapping that userspace still holds a handle for,
-and leaves map->filp set.  A later RIO_UNMAP_INBOUND on that handle
-still matches and drops a reference the caller no longer owns:
+No functional changes intended.
 
-  RIO_MAP_INBOUND    kref_init()                      ref = 1
-  mmap()             mport_mm_open() -> kref_get()    ref = 2
-  RIO_MAP_INBOUND    same rio_addr/length,
-                     copy_to_user() fails
-                       kref_put()                     ref = 1
-  RIO_UNMAP_INBOUND  kref_put()                       ref = 0
-                       mport_release_mapping()
-                         dma_free_coherent()
-                         kfree(map)
-  munmap()           mport_mm_close()
-                       map->md                        <-- use-after-free
+Applies over mm-unstable.
 
-Userspace can make the second request fail on purpose by passing the
-argument in a read-only page: copy_from_user() succeeds and
-copy_to_user() does not.
+Suren Baghdasaryan (4):
+  mm/vma: do not drop the RCU read lock in vma_start_read()
+  mm/vma: return distinct error codes from vma_start_read()
+  mm/vma: add trylock_next_vma() for iterating without mmap_lock
+  mm/vma: add struct vma_read_ctx for VMA lock or mmap_lock readers
 
-Make rio_mport_get_inbound_mapping() return 1 when an existing mapping
-is reused, and only undo the mapping in the error path when this request
-created it.  Clear map->filp before dropping the owner's reference
-there, as every other owner put in this driver does.
+ Documentation/mm/process_addrs.rst |  15 ++-
+ fs/proc/internal.h                 |   8 +-
+ fs/proc/task_mmu.c                 |  72 ++++-------
+ include/linux/mmap_lock.h          |  72 +++++++++--
+ kernel/bpf/stackmap.c              |  78 ++----------
+ kernel/bpf/task_iter.c             |  55 ++++-----
+ mm/mmap_lock.c                     | 190 ++++++++++++++++++++++-------
+ 7 files changed, 275 insertions(+), 215 deletions(-)
 
-This is the same ownership pattern as the RIO_FREE_DMA fix [1].  It was
-found by auditing the remaining kref_put() callers of the driver; the
-analysis, the change and this description were drafted with the help of
-the Claude coding assistant (Anthropic).
 
-Compile-tested only (x86_64 defconfig with CONFIG_RAPIDIO_MPORT_CDEV=y,
-W=1).  No RapidIO hardware was available, so the sequence above has not
-been run against a live mport device.
-
-Link: https://lore.kernel.org/20261207090027.619224-1-james010kim@gmail.com [1]
-Fixes: e8de370188d0 ("rapidio: add mport char device driver")
-Cc: stable@vger.kernel.org
-Signed-off-by: James Kim <james010kim@gmail.com>
----
- drivers/rapidio/devices/rio_mport_cdev.c | 11 ++++++++---
- 1 file changed, 8 insertions(+), 3 deletions(-)
-
-diff --git a/drivers/rapidio/devices/rio_mport_cdev.c b/drivers/rapidio/devices/rio_mport_cdev.c
-index 40d2953a9a7f..ae5187b2ddf4 100644
---- a/drivers/rapidio/devices/rio_mport_cdev.c
-+++ b/drivers/rapidio/devices/rio_mport_cdev.c
-@@ -1230,6 +1230,10 @@ rio_mport_create_inbound_mapping(struct mport_dev *md, struct file *filp,
- 	return ret;
- }
- 
-+/*
-+ * Returns 0 if a new mapping was created, 1 if an existing mapping with the
-+ * same RapidIO address and size is reused, or a negative error code.
-+ */
- static int
- rio_mport_get_inbound_mapping(struct mport_dev *md, struct file *filp,
- 			      u64 raddr, u64 size,
-@@ -1248,7 +1252,7 @@ rio_mport_get_inbound_mapping(struct mport_dev *md, struct file *filp,
- 		if (raddr == map->rio_addr && size == map->size) {
- 			/* allow exact match only */
- 			*mapping = map;
--			err = 0;
-+			err = 1;
- 			break;
- 		} else if (raddr < (map->rio_addr + map->size - 1) &&
- 			   (raddr + size) > map->rio_addr) {
-@@ -1282,7 +1286,7 @@ static int rio_mport_map_inbound(struct file *filp, void __user *arg)
- 
- 	ret = rio_mport_get_inbound_mapping(md, filp, map.rio_addr,
- 					    map.length, &mapping);
--	if (ret)
-+	if (ret < 0)
- 		return ret;
- 
- 	map.handle = mapping->phys_addr;
-@@ -1290,8 +1294,9 @@ static int rio_mport_map_inbound(struct file *filp, void __user *arg)
- 
- 	if (unlikely(copy_to_user(arg, &map, sizeof(map)))) {
- 		/* Delete mapping if it was created by this request */
--		if (ret == 0 && mapping->filp == filp) {
-+		if (ret == 0) {
- 			mutex_lock(&md->buf_mutex);
-+			mapping->filp = NULL;
- 			kref_put(&mapping->ref, mport_release_mapping);
- 			mutex_unlock(&md->buf_mutex);
- 		}
+base-commit: 1c9340046806af8ad8f7c53b3d05eb4f9dbf8a14
 -- 
-2.34.1
+2.56.1.987.g2ec0ab4260-goog
 
