@@ -1,99 +1,113 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.54
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=205.220.180.131
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797260021;
-	b=k3A3jFxLoee9NexRgtHPmdAfFCNNhb8NJNTrv+eKybqGiNZWlC7/zFZeliqSuRO4oU1S
-	 +1tUqJWjnSwn60YoolyBjX1JjoVZADji0FY2hl/vra09mOpSHdOqpKSC72fIrAWfqRZ+5
-	 3Wadx9dLzBvwH7FE+jDnbtJOjg8s19I7mZRvI/Pro8rPDfrBSCo149y57FcHh82m9nn4b
-	 i+fCXc+ik6Mz9pum4E5gaINZEo237zHwaytbLBFzDdlC3Hmullav6iaje7PRwUwJXH9/R
-	 K3VmF2HUl2JduPQMKtE9KGYa0XDDkECfteTfBI0KuKNNt3WQOUmP9Tkhv4VZzue0rng==
+	t=1797260024;
+	b=0PXDikr4sBtRS9EE49UKvYzA2Ao26ujPszo4tvudPKTlJN41r1cy+YfKqMXA6toFasYb
+	 Gy5dAhbYZptLWvUL5RiMSkAZ8hxZ2ra98BnFvDpSDIrlS7mpyZ7Fel22/68xU7X81hlNQ
+	 L8EQV2nVS7m+51ABw3FH2atipD7jzE35gX34gj6pATpcTaA1qV8OWWYhN09PW2RjwUO+o
+	 mPH/jjfEHxnOb2UBijFSzN/lXKtFSRNXEx3hCbLA8ue9l9dZZHhL3AB+Fz414cRUakiYA
+	 NC6XrcaB7pqHFrcXzbtF0HP7Bkk01i9yAei3MnRwJsuYH39ZpZSjZsUtItvQihdnFSQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797260021;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Date:From:To:Cc:Subject:Message-ID:References:MIME-Version:
-	 Content-Type:Content-Disposition:In-Reply-To;
-	bh=J8CJT6Kw3ogeqcxfC3YO6gLIcl1K0Pizr/9/fL+kMwI=;
-	b=hwqKXrz8DEdeBAWw50DmzWLOLwiiUAyHSCgJD/ejU6GUPIaBQLk6ioSwHPxYM30zNZah
-	 x5mKUPCGL4Qqo0uEl5vMTcrL/jPxRhxcFKDe6oQWyt5cR/u67V+amzfKPDNVoPSZaOpR4
-	 I8aLWtKqymFUJLyT8TEeKuhriLgODHDBcyaDGtopANgsEpcJWTO0qTEjiyIF0G9giJAYl
-	 270KBJFkisR2KhLJUVxEV+93pVVQL2Dq5XgLTQSyCcmgsxEirx3jH4XGF5TRcPi4ywYTl
-	 PZrH8Rodfh/Mi8QfgaauJ1SeBw1A5CYobiMva3LXIxGo120i0x7p0Sa+91iFXhQMZ/Q==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797260024;
+	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:
+	 DKIM-Signature:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:X-Received:Received:From:Date:
+	 Subject:MIME-Version:Content-Type:Content-Transfer-Encoding:
+	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Proofpoint-Spam-Info:
+	 X-Proofpoint-Spam-Details-Enc:X-Authority-Analysis:
+	 X-Proofpoint-ORIG-GUID:X-Proofpoint-GUID:X-Proofpoint-Virus-Version:
+	 X-Proofpoint-Spam-Details;
+	bh=m9NRauwr13ELGd6nlo5+UWPqnCr39YzrR+otDi3zCsE=;
+	b=Eld08wt896tJvNF+EZVDR6Il2HCJ7k1nbOB+PCG6HgfjqaxmijydixquNuLyZdaKXBfa
+	 GF9/TMAw5nkDAj6GAh5L2sPd9wq9BI+PY9nR5tAw0W2doZT5Qu7UYnRbw/+qBWuVF5kEL
+	 IHRwo5ioI5BTGZU5MJMdJgtL2EZnR8iCMSAg8Q3VEcxj/zjq6iar/O80L2HXzRKLGBUaS
+	 0/tbF797Ui9hBzWgtanofL4zChVoXTxgvjIqCCuq2eKEHYZ3z66j5NSIkc7JdEIOWq9Fg
+	 gZXEAlcrHjCwuR9iiEOb+p4D5CxpvbDT7aabCU5fLc3DARfEJqZXdIz2gi5fO3lk5nQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=baylibre.com;
-	spf=pass smtp.mailfrom=baylibre.com;
-	dkim=pass header.d=baylibre.com header.i=@baylibre.com header.a=rsa-sha256 header.s=google header.b=l+SLLUiy;
-	arc=none smtp.remote-ip=209.85.128.54
-Received: from mail-wm1-f54.google.com (mail-wm1-f54.google.com [209.85.128.54])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	dmarc=pass header.from=oss.qualcomm.com;
+	spf=pass smtp.mailfrom=oss.qualcomm.com;
+	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b="c6/hokSL";
+	dkim=pass header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=EaIZ8nb+;
+	arc=none smtp.remote-ip=205.220.180.131
+Received: from mx0b-0031df01.pphosted.com (mx0b-0031df01.pphosted.com [205.220.180.131])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3D9F8606A69A
-	for <linux-kernel@vger.kernel.org>; Mon, 14 Dec 2026 14:53:40 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3D9F8606A69A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=baylibre.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=baylibre.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 51401606A6A3
+	for <linux-kernel@vger.kernel.org>; Mon, 14 Dec 2026 14:53:44 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 51401606A6A3
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.qualcomm.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oss.qualcomm.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=baylibre.com header.i=@baylibre.com header.a=rsa-sha256 header.s=google header.b=l+SLLUiy
-Received: by mail-wm1-f54.google.com with SMTP id 5b1f17b1804b1-4bd829e7984so8417185e9.0
-        for <linux-kernel@vger.kernel.org>; Mon, 14 Dec 2026 06:53:40 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=c6/hokSL;
+	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=EaIZ8nb+
+Received: from pps.filterd (m0279872.ppops.net [127.0.0.1])
+	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BEDk9qU963854
+	for <linux-kernel@vger.kernel.org>; Mon, 14 Dec 2026 14:53:43 GMT
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
+	cc:content-transfer-encoding:content-type:date:from:in-reply-to
+	:message-id:mime-version:references:subject:to; s=qcppdkim1; bh=
+	m9NRauwr13ELGd6nlo5+UWPqnCr39YzrR+otDi3zCsE=; b=c6/hokSL9TvCctnF
+	zfp1++vNu3kNSY9hlSGIFu9xeoNkuC7IyNbDh6FqVXnuBiAHee7DyGOuV84Vf5Yq
+	0QfIBRqZtQ0zq8jneowZFGX0D3z7cTEmZsnTybdvYOrXdXoUDCyyzW75Qvq6J788
+	eQBLgTH4s0nviRjzagdFAKsoONjZvTamjiOTCijwrw9D41sd5TGelAYV22UA0rvI
+	10b/oaUSFR9PzKmkEb0MJFXIQR1JGWZtpP33eX361KnvfljOLu2RK+cM+9OE7OJF
+	jTlV1a45avb/rUSxhVJVbojDpFDcACOYs6t5ZQMLKxm60OR1q2vugP/J+6J0wsJD
+	8NxVNg==
+Received: from mail-pf1-f199.google.com (mail-pf1-f199.google.com [209.85.210.199])
+	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jj5vsjq6c-1
+	(version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
+	for <linux-kernel@vger.kernel.org>; Mon, 14 Dec 2026 14:53:43 +0000 (GMT)
+Received: by mail-pf1-f199.google.com with SMTP id d2e1a72fcca58-8e273be9b1aso87723b3a.0
+        for <linux-kernel@vger.kernel.org>; Mon, 14 Dec 2026 06:53:43 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=baylibre.com; s=google; t=1797260019; x=1797864819; darn=vger.kernel.org;
-        h=in-reply-to:content-disposition:content-type:mime-version
-         :references:message-id:subject:cc:to:from:date:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=J8CJT6Kw3ogeqcxfC3YO6gLIcl1K0Pizr/9/fL+kMwI=;
-        b=l+SLLUiy1nCHbOnnb1bl+X4l5NoGWlTrPCLelAsjyHx6hh/o6mZafSdnr6mAhca8Py
-         Xlw9N5lP5hvDOoTgPAhRvRi4ndHbcZ/EcukIQeieVDBctxr11KytyqmykGlO/8sJiFqz
-         lofZxtn3FfrVwtd2pgR0CU0aajIBodKXuIOYrU1w6EnmKpaIJpCceZ/w8Au5fcKGEJlq
-         i8/jFvraYpnj+/JsmPfIo9KnjI51GEtbkZ8hWMr2gGG3DMVpVLKDfgYHhPnwNzwvEqIa
-         d7zvUaytWSlrNPZ2PcUfoD85JmhZNKlUPryYbKh4IkA2xTum8LnlVOlcjjO6dX72FkSQ
-         vBqw==
+        d=oss.qualcomm.com; s=google; t=1797260022; x=1797864822; darn=vger.kernel.org;
+        h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
+         :content-type:mime-version:subject:date:from:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=m9NRauwr13ELGd6nlo5+UWPqnCr39YzrR+otDi3zCsE=;
+        b=EaIZ8nb+qSZtPfwM13u8WNwTF09NaiDodWyWzDD5wHqUjNkGWt0tbWbPA4XgGDVEvN
+         PFvdrc9QRA7iSugfu1qKsuhgHYbSvtKpTnpbEWFR6CrU0KQYo2GMDpRRIp08K0uHHyXH
+         0YfEuyB8U8d765uHZVHlG3WP+cXbDBKdVF5zXblP343e1RshX/cODXR/O0fI+h1U+ThV
+         jZaM3XE2jbuKTK/MEIhSFI4DFDfRvEFss4z+hcabVuCinCpF27iueSQK1LXlIqgJaKlw
+         OC+5I+o+puk+cnUqADRf6sg4MTKW9q8Y2zxNWe3d7K2wxVHBtVaUDAJ6emsibJd+ApNm
+         1FVg==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797260019; x=1797864819;
-        h=in-reply-to:content-disposition:content-type:mime-version
-         :references:message-id:subject:cc:to:from:date:x-gm-gg
+        d=1e100.net; s=20260707; t=1797260022; x=1797864822;
+        h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
+         :content-type:mime-version:subject:date:from:x-gm-gg
          :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=J8CJT6Kw3ogeqcxfC3YO6gLIcl1K0Pizr/9/fL+kMwI=;
-        b=rCzRw/Zs2Absso53qSql0QtJYQ+2ftUyhz4aXXBIZXLgMgbfR8tkWzRLXv3N50nTR1
-         B3/ZfiHX3gA8glSiFU9vfvv7xaa01uk/ZDKJBwO38bHJQTqLv60JJ1inIZfnm0dxXdcG
-         heB/ay76ctAhNIOJnP+VAkLREL7qoet1G/7YjzLB94SMs51AYbjtY8x5GEq5I2Jums57
-         lPhAYIWOAmaznV3HYMCo2MOb6wR+CB4H9dN9AMn6CGZWjos6qooqNuQ/qVNZF4+KlmDQ
-         QvgETqBDNzkjG8v+SYAVUGxcD85ykcJVxIxFLKiJePezTEOa0hKlgzYWOnmduf5zL9kL
-         LC6g==
-X-Forwarded-Encrypted: i=1; AL+hErFaYpKNQB+BGEw3qhBKJ8GP3dCTlE+5ZoCdfVEBwDMmhlyyun1Juz8B2bNsXAj/wJb38zY/fk8nA8ptviE=@vger.kernel.org
-X-Gm-Message-State: APuU4Z+b24TpMeapdDA35bFvYQlIyeE9OAM4yQVKSr2kPIorvEoSd6pQ
-	4jDDeP3JXgYPNNEWjPTVoWGWbSimLNRhpxUetn+qvihDvOzUiWqanWLhb6daFuM0WPo=
-X-Gm-Gg: AZFdTZfbghwHCiti5BjwNm/gRteEuO10Ij2c9h/EDpdGd5dOORPz8NQl1ByhJu+9CJH
-	QbyTJOg9+8AuNm1pESndXJHQrJLFUOqSmmBQZAQQY83qArfQMbGbmdVYsU+wKqQLpMfncvHBc52
-	BjxLm9nPX7S1K1k94VW9gRPwzy5wxHDxluX1dNSGufJ5fsi66pGJoECWr9uafogLerOnM15mpY1
-	f9jeZpTEfKAXOMCfoheQCoihi+JCLI0ibQFK7QVG1IR4hK0kKuwiJT4YWrODbnD9fWhNywt4Jpe
-	WUIMX05LKwWfw0I/Ipl6Rm045qflAgeptW9OvUxoSK1yRB2N0T48QvN4f1VBibOvXtJ5YdZUcj0
-	OOflkmS5PWMUmH1Tjr4v+y4Etg3rWAKttfcEFnkjmq15mOMPmn8sp6T6miThJQgemXWz7rSGnRp
-	Q8DbUFsGOZDrIpKfZi5nMHGr3waxcd1b3gYyJU22WE3R6xk3qTgscyqxr+KyD2RV2BX7coynxqf
-	Gptv2k3NX/PZCliAQEB4iJvi1ByxoV+xvJaMsrkdhlz9djp+RDfewo+3YyT3CscxbxPGsY7f5Rh
-	zv01q/uP0FO9iEnUM2gDFTtdq/k92p8bnJwDRcXnEbJPTYuHFkKQjkVj
-X-Received: by 2002:a05:600c:3e0f:b0:4bc:1564:93f6 with SMTP id 5b1f17b1804b1-4bc34d69851mr127258605e9.35.1797260018583;
-        Mon, 14 Dec 2026 06:53:38 -0800 (PST)
-Received: from localhost ([2a02:8071:6e30:8500:1d24:d58d:2b65:c291])
-        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bd897a1b24sm3902185e9.11.2026.12.14.06.53.37
+        bh=m9NRauwr13ELGd6nlo5+UWPqnCr39YzrR+otDi3zCsE=;
+        b=oAmDSlnTtPcuQtqbvhLDD2dcQ37nk9TBdjjO2UcRJiP6cFjYCEqXiK8FOTTkMUi4Ry
+         DQzjACcnl5n3Eb+HsZf0NSQHwCW5Of9e+a6AiBfJU8BNWXmz9agw/AcuGtlfq/fYsgBy
+         6NHCktvWTA1DXg41BD7wGanGoKnIRIPzsuQ7848xddc2Y8KQy8nSCxnbnD98HStwetOn
+         IfvBgGEotegTy3qMpHtnzF8MO7/EVbMfHJKcfPkg+7GJl14+xX6s4IMLC5wgw9DUPaDw
+         UhTPyeSBp50inAOBfiOc3QfOXjgUShXIMw/KJwPpJ4qzRXkI9cC8ahkimG/fatlFxZKZ
+         443w==
+X-Forwarded-Encrypted: i=1; AL+hErGveXFQX5QRLK3oV4/mGikOzTIcqThbbFsKNJ+CTXMNh5cP+u1DVBda0TIhtm1E9NlEZQ6ElZqCHKHBPO8=@vger.kernel.org
+X-Gm-Message-State: AB4q+uE0+MGYtqgrsUR4nYVBITlNTpAg7Yg6wXGseemxU7bu3SXGsLIS
+	X/yybchYJBeJ4h9SLVIRjPwwoNugQZPwynR2WcZwOV5UGZsWgCs7vi95FVCzwBwQy3oKchTOhVH
+	7LJV2BcQBO9J2DQLD/S8n8p1aLvKefBzKk+VsBeSPL8YFIqCMrslSbdM3IX8YyKEkijs=
+X-Gm-Gg: AZFdTZfU5RT10Pj4paMABb/Rwp3pyxjfbpU2IEHpl4tR3Y0nzVJc6KeQU2uaWgSl1Es
+	cEFDt8BY79B7dz2e/Ax+Lc03EYDHfxxvlK5F2IQA4E5KhUOnh26ljNWMt1vdIC+rjU6O8BYNOmd
+	9YMUW7rLBGCfiJNtTzr21OjvhX4lilOpvymdIXY1riybwhYIwf/wo4qjsbjqRXmbft3QnQmnMfi
+	AgEeq1bKD4jrbefTwO6HhPKb3jRBY1SyjbgTCX5eMt1qtgmE+g87arIBh3ykt/3T96Sm3z7jNIb
+	JiEFuqcs7fEHtVznR1Q7VMrHnoo+wuTrubOtdX1GqHWpKYv0pNqr1GZbRDiXO2bteMZLVeDEcYF
+	X2yWTxQigAbZ/fUt61JDh3FoxmqccQNBBGp9iE3EQNJXKP9Exz+DTIRhfSGquSQfea3VusCiakM
+	6jpwc=
+X-Received: by 2002:a17:90b:4d84:b0:3b3:b414:9aaf with SMTP id 98e67ed59e1d1-3b92b2ec5ebmr156910a91.27.1797260022156;
+        Mon, 14 Dec 2026 06:53:42 -0800 (PST)
+X-Received: by 2002:a17:90b:4d84:b0:3b3:b414:9aaf with SMTP id 98e67ed59e1d1-3b92b2ec5ebmr156869a91.27.1797260021544;
+        Mon, 14 Dec 2026 06:53:41 -0800 (PST)
+Received: from hu-mohdayaa-hyd.qualcomm.com ([202.46.23.25])
+        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b92b57f84bsm320236a91.11.2026.12.14.06.53.33
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Mon, 14 Dec 2026 06:53:37 -0800 (PST)
-Date: Mon, 14 Dec 2026 15:53:34 +0100
-From: Uwe =?utf-8?Q?Kleine-K=C3=B6nig?= <u.kleine-koenig@baylibre.com>
-To: ShanShanZhang <shanshanzhang711@gmail.com>
-Cc: Lee Jones <lee@kernel.org>, Linus Walleij <linusw@kernel.org>, 
-	linux-kernel@vger.kernel.org, Sebastian Andrzej Siewior <bigeasy@linutronix.de>, 
-	Clark Williams <clrkwllms@kernel.org>, Steven Rostedt <rostedt@goodms.org>, 
-	Mikhail Kshevetskiy <mikhail.kshevetskiy@iopsys.eu>, Christian Marangi <ansuelsmth@gmail.com>, 
-	Lorenzo Bianconi <lorenzo@kernel.org>, Benjamin Larsson <benjamin.larsson@genexis.eu>, 
-	AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>, stable@vger.kernel.org, mfd@lists.linux.dev, 
-	linux-gpio@vger.kernel.org, linux-rt-devel@lists.linux.dev, baijiaju1990@gmail.com
-Subject: Re: [PATCH v3] soc: airoha: Add EN7581 GPIO system controller
- provider
-Message-ID: <ayACBAA_RyujMvu7@monoceros>
-References: <20261210074442.386124-1-shanshanzhang711@gmail.com>
- <20261211051729.542007-1-shanshanzhang711@gmail.com>
+        Mon, 14 Dec 2026 06:53:41 -0800 (PST)
+From: Mohd Ayaan Anwar <mohd.anwar@oss.qualcomm.com>
+Date: Mon, 14 Dec 2026 20:23:09 +0530
+Subject: [PATCH net-next v5 02/10] net: phy: dp83867: add regulator supply
+ management
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -103,78 +117,165 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: multipart/signed; micalg=pgp-sha512;
-	protocol="application/pgp-signature"; boundary="y7rlf3l6ifef2cit"
-Content-Disposition: inline
-In-Reply-To: <20261211051729.542007-1-shanshanzhang711@gmail.com>
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+Message-Id: <20261214-shikra_ethernet-v5-2-ea0221089a80@oss.qualcomm.com>
+References: <20261214-shikra_ethernet-v5-0-ea0221089a80@oss.qualcomm.com>
+In-Reply-To: <20261214-shikra_ethernet-v5-0-ea0221089a80@oss.qualcomm.com>
+To: Andrew Lunn <andrew+netdev@lunn.ch>,
+        "David S. Miller" <davem@davemloft.net>,
+        Eric Dumazet <edumazet@kernel.org>, Jakub Kicinski <kuba@kernel.org>,
+        Paolo Abeni <pabeni@redhat.com>, Rob Herring <robh@kernel.org>,
+        Krzysztof Kozlowski <krzk+dt@kernel.org>,
+        Conor Dooley <conor+dt@kernel.org>, Andrew Davis <afd@ti.com>,
+        Andrew Lunn <andrew@lunn.ch>, Heiner Kallweit <hkallweit1@gmail.com>,
+        Russell King <linux@armlinux.org.uk>,
+        Richard Cochran <richardcochran@gmail.com>,
+        Bjorn Andersson <andersson@kernel.org>,
+        Konrad Dybcio <konradybcio@kernel.org>,
+        Alexandre Torgue <alexandre.torgue@foss.st.com>,
+        Giuseppe Cavallaro <peppe.cavallaro@st.com>,
+        Jose Abreu <joabreu@synopsys.com>,
+        Maxime Chevallier <maxime.chevallier@bootlin.com>,
+        Maxime Coquelin <mcoquelin.stm32@gmail.com>,
+        Lorenzo Bianconi <lorenzo.bianconi@oss.qualcomm.com>
+Cc: netdev@vger.kernel.org, devicetree@vger.kernel.org,
+        linux-kernel@vger.kernel.org, linux-arm-msm@vger.kernel.org,
+        linux-stm32@st-md-mailman.stormreply.com,
+        linux-arm-kernel@lists.infradead.org,
+        Mohd Ayaan Anwar <mohd.anwar@oss.qualcomm.com>
+X-Mailer: b4 0.15.2
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1797259997; l=3213;
+ i=mohd.anwar@oss.qualcomm.com; s=20250907; h=from:subject:message-id;
+ bh=jQNQlA9dq6kjGwrdhAwRCGfA6ud2KOs3osJw+oIMTK4=;
+ b=IXqQv4xl0/ArNumQjYsAxpR5Ax3hikOHh/mkvfVG5rMwQrwyRh63NE5tdvq6okJuEFKROYNXO
+ 5s7OZDFhW2wCSWqmk0l+b73kY7+oYTVmkWD8YEOB/VGblcRSdvLGOgA
+X-Developer-Key: i=mohd.anwar@oss.qualcomm.com; a=ed25519;
+ pk=7JNY72mz7r6hQstsamPYlUbLhQ5+W64pY4LgfSh9DJU=
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjE0MDA1OSBTYWx0ZWRfXxM9kQu6Fq3+q
+ QtK5JJhW7I39IQAOGk4dhfap9Q8pmntAJezQbpdLuE29BY8DgrhfEACNxrd/JlRXUYD+n28n4ee
+ hLwOoV3EZkAUMxejg8amR97u3X0aqps=
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjE0MDA1OSBTYWx0ZWRfX6h55F4kciaDN
+ u3PM0ApSZErNjQGzzEjpdVZy7r3cW7pjosZbmysV8dZDrRAnhjw5QpiIl8kzy5eiKaMjU5mTJoh
+ FWA6epFMg+be8b4ju44Q57U0a6MnN2mUQqZntPhVqRQZho1i1S/9matimu+Nqd+zFwOsi1t5WoX
+ QRtinetWd1ntIkH8qOT2PjZhGid1iW2MVqtldrljgwjUQOvudwsvvErzUQHl5rS3rxqNLNwndYl
+ qpx9RgfX4Gn0/AJRP2nQbudxDOSYkTnXNS0Mh5mjDMi5Uvxpz/LL84PXsaAE6NBDHZM9QH2TI5i
+ 6EsXaRqTr4yJSXW8McA7i0hldibW83R3EOBAEn7Q14HdkR9NRdSsFjyUWAQNgCT9OwORcUebTx+
+ AoX/4mtB7n/tcd5Xq3agvVxkGaW2QsaFEC49ivTxutfjB6vYG7nB06TKnciXQdMtPDwvwVzkI0F
+ CWmHazqwIVnP4cf28wQ==
+X-Authority-Analysis: v=2.4 cv=CI2/zhrD c=1 sm=1 tr=0 ts=6b2002f7 cx=c_pps
+ a=WW5sKcV1LcKqjgzy2JUPuA==:117 a=ZePRamnt/+rB5gQjfz0u9A==:17
+ a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10 a=s4-Qcg_JpJYA:10
+ a=VkNPw1HP01LnGYTKEx00:22 a=u7WPNUs3qKkmUXheDGA7:22 a=yx91gb_oNiZeI1HMLzn7:22
+ a=EUspDBNiAAAA:8 a=sozttTNsAAAA:8 a=y6wJ1eYo4dAahB2yVe8A:9 a=QEXdDO2ut3YA:10
+ a=OpyuDcXvxspvyRM73sMx:22
+X-Proofpoint-ORIG-GUID: pVyMWI0l5yv3ELc5dyNLZx5H6XPV_48r
+X-Proofpoint-GUID: pVyMWI0l5yv3ELc5dyNLZx5H6XPV_48r
+X-Proofpoint-Virus-Version: vendor=baseguard
+ engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
+ definitions=2026-12-14_03,2026-12-14_01,2025-10-01_01
+X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
+ bulkscore=0 phishscore=0 spamscore=0 clxscore=1015 malwarescore=0
+ lowpriorityscore=0 impostorscore=0 priorityscore=1501 adultscore=0
+ suspectscore=0 classifier=typeunknown authscore=0 authtc= authcc=
+ route=outbound adjust=0 reason=mlx scancount=1 engine=8.22.0-2612040000
+ definitions=main-2612140059
 
+Some embedded board designs use GPIO-controlled regulators for the
+DP83867 power rails. Add dp83867_power_on() to enable all four supply
+domains at probe time. Absent supplies are silently skipped, so boards
+that do not describe them are unaffected.
 
---y7rlf3l6ifef2cit
-Content-Type: text/plain; protected-headers=v1; charset=iso-8859-1
-Content-Disposition: inline
-Content-Transfer-Encoding: quoted-printable
-Subject: Re: [PATCH v3] soc: airoha: Add EN7581 GPIO system controller
- provider
-MIME-Version: 1.0
+When any supply is acquired and enabled the driver sleeps for 200 ms
+before returning. The enable vote does not tell us whether the rail
+was already on, so the delay covers both cases. This satisfies the
+post power-up stabilisation requirement mentioned in section 6.6 of
+the DP83867E/IS/CS datasheet. No delay is added when no supplies are
+acquired or CONFIG_REGULATOR is disabled.
 
-On Fri, Dec 11, 2026 at 01:17:29PM +0800, ShanShanZhang wrote:
-> The EN7581 GPIO system controller is described as a generic syscon.
-> The pinctrl and PWM children fetch their shared regmap from the parent
-> DT node. Child probe order therefore determines which driver creates
-> the regmap.
->=20
-> The pinctrl driver calls device_node_to_regmap() on its parent node.
-> The IRQ core holds the raw interrupt descriptor lock and then calls
-> the GPIO irq_chip callbacks. Those callbacks use regmap update, clear
-> and write helpers, so the access path is:
->=20
->   raw desc->lock
->     -> airoha_irq_unmask()/airoha_irq_mask()/airoha_irq_ack()
->       -> regmap helpers
->         -> generic syscon regmap lock
->=20
-> The pinctrl GPIO IRQ callbacks run in atomic context, but the generic
-> syscon regmap uses a sleeping lock under PREEMPT_RT. Creating the raw
-> regmap only in the pinctrl probe is not robust: any child can create
-> the generic regmap first, in which case
-> of_syscon_register_regmap() fails with -EEXIST.
->=20
-> Add a dedicated SoC provider driver and register a raw-spinlock regmap
-> before the pinctrl and PWM platform drivers probe. Force its probe to
-> be synchronous and select it from the EN7581 pinctrl so disabling the
-> provider cannot silently restore the broken generic map. Restrict the
-> driver to ARM64 Airoha platforms to avoid enabling it for unrelated
-> 32-bit Airoha SoCs.
->=20
-> Keep the generic syscon DT ABI by accepting any reg window of at least
-> one 32-bit register and deriving max_register from its actual size
-> instead of requiring exactly 0xc0 bytes.
->=20
-> Cc: stable@vger.kernel.org
-> Fixes: 1c8ace2d0725 ("pinctrl: airoha: Add support for EN7581 SoC")
-> Suggested-by: Uwe Kleine-K=F6nig <u.kleine-koenig@baylibre.com>
+The PHY driver can only enable these supplies after PHY discovery.
+Boards where the PHY cannot respond on MDIO until it is powered must
+provide an explicit PHY-ID compatible so discovery does not depend on
+reading the unpowered PHY.
 
-Did I earn that Suggested-by: because I requested to not include
-<linux/mod_devicetable.h> for v1? If so, that feels wrong. If it's
-something different, I suggest to add a Link: footer to prove the claim
-(and to remind me what I actually did suggest :-)
+Acked-by: Lorenzo Bianconi <lorenzo.bianconi@oss.qualcomm.com>
+Acked-by: Andrew Davis <afd@ti.com>
+Reviewed-by: Andrew Lunn <andrew@lunn.ch>
+Signed-off-by: Mohd Ayaan Anwar <mohd.anwar@oss.qualcomm.com>
+---
+v5: made the commit message more verbose to cover concerns around PHY
+discovery and supply-enabled delay which were raised by AI review.
+No code changes.
 
-Best regards
-Uwe
+v4: Sashiko suggested adding a check to skip dp83867_power_on if
+CONFIG_REGULATOR was not enabled, to avoid unintentional delay due to
+its code stub.
+I have kept the Acked- and Reviewed-by tags since it's a small if check
+requested by the AI review. I can drop them if required, please let me
+know.
+---
+ drivers/net/phy/dp83867.c | 35 +++++++++++++++++++++++++++++++++++
+ 1 file changed, 35 insertions(+)
 
---y7rlf3l6ifef2cit
-Content-Type: application/pgp-signature; name="signature.asc"
+diff --git a/drivers/net/phy/dp83867.c b/drivers/net/phy/dp83867.c
+index b4b4931c6f8c..ed8b3089e8e0 100644
+--- a/drivers/net/phy/dp83867.c
++++ b/drivers/net/phy/dp83867.c
+@@ -16,6 +16,7 @@
+ #include <linux/etherdevice.h>
+ #include <linux/bitfield.h>
+ #include <linux/nvmem-consumer.h>
++#include <linux/regulator/consumer.h>
+ 
+ #include <dt-bindings/net/ti-dp83867.h>
+ 
+@@ -730,11 +731,45 @@ static int dp83867_resume(struct phy_device *phydev)
+ 	return 0;
+ }
+ 
++static int dp83867_power_on(struct phy_device *phydev)
++{
++	static const char * const supply_names[] = {
++		"vdda-2p5", "vdd-1p0", "vdda-1p8", "vddio",
++	};
++	struct device *dev = &phydev->mdio.dev;
++	bool supplies_enabled = false;
++	int i, ret;
++
++	if (!IS_ENABLED(CONFIG_REGULATOR))
++		return 0;
++
++	for (i = 0; i < ARRAY_SIZE(supply_names); i++) {
++		ret = devm_regulator_get_enable_optional(dev, supply_names[i]);
++		if (ret == -ENODEV)
++			continue;
++		if (ret)
++			return dev_err_probe(dev, ret,
++					     "failed to enable %s supply\n",
++					     supply_names[i]);
++		supplies_enabled = true;
++	}
++
++	/* Datasheet section 6.6 suggests a 200ms post power-up stabilization */
++	if (supplies_enabled)
++		fsleep(200000);
++
++	return 0;
++}
++
+ static int dp83867_probe(struct phy_device *phydev)
+ {
+ 	struct dp83867_private *dp83867;
+ 	int ret;
+ 
++	ret = dp83867_power_on(phydev);
++	if (ret)
++		return ret;
++
+ 	dp83867 = devm_kzalloc_obj(&phydev->mdio.dev, *dp83867);
+ 	if (!dp83867)
+ 		return -ENOMEM;
 
------BEGIN PGP SIGNATURE-----
+-- 
+2.34.1
 
-iQEzBAABCgAdFiEEP4GsaTp6HlmJrf7Tj4D7WH0S/k4FAmsgAusACgkQj4D7WH0S
-/k6Txgf/VwuPpjvElIvx+iSes0piPfWzJaHBUOwdCVQy/NI3FgeVaQAQYHzRQOWx
-mZ4bAtOoewEM+KcP0+VlSWWc2y17iZ8SGZpSGKi8DDw+kswvZHKNFFd3mFaExuyz
-vhzkdWTZC3AakNsaotWGM/AW0EBTcJg2J7UsScWqcKkwZZQCLvecGfDZvORPfqds
-21vorIlKLVP03lZj5PAmhtd1BeFXYf3wEkoVxycnVQjn2vfGF/aYSC/ef1GkLPlo
-2ddSxKftd/PDekogoQZwQWHJB2blM2k95FYtiiDsBfmNxj46ZDEnvhjhvshgxHEh
-v20B+DcKuxREYjbHdoCzdXd9shIV4Q==
-=8rP2
------END PGP SIGNATURE-----
-
---y7rlf3l6ifef2cit--
