@@ -1,70 +1,79 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=217.140.110.172
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797253916;
-	b=HkMsEwd1bLHGsn2J06PhFoZI42zN0rcB90RU3o9X0btPJBtYQ8QJByEYcAirm6BHW8de
-	 IqxPn3SlHiwcExgzLoWrMp+PJUe1T95OKypS9I9PIATDlEa11Abqfw5q7Jeo1BVnv5cCZ
-	 0SSe04S9eAZV9vPdQXCjc5TojdzzYGoVNVpig9qPuhRFOFZk+RCqqKipAJJiTyeuVNU6y
-	 PXawDRFdn6p9+9iLyFAhaMtzXY5thbYPUlgjoQBxN/aqlRHyZGAavLH0j9es/JwfiuO6A
-	 Xqgg61J3355bBHUWkFl36QutCzwykc6iu87qhl2FsMJWwNALmsWUQ5GVFUnU1fmzHbg==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797253916;
-	h=DMARC-Filter:Received:Received:DKIM-Signature:From:To:Cc:Subject:
-	 Date:Message-Id:X-Mailer:In-Reply-To:References:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=7iVIIB3NKANeKx49SkW1Yyf7EYMUvpqpWfun2oc+XPE=;
-	b=SfVo5MDFvh+BDg/QPbQYVXdNShYx3fkf262FvGmPZMncXxImB5RpxuXxcE5iILxIa8E8
-	 /MaUAhzBJTtT6zCSHSKg+uGEbvMDC+A7Vkc8JifO8PfepFidkQaD92OohnAZZMDpRIMU0
-	 dDNTLug/dZ2c+Jc5RumIPMQavLVen8IxRhbSe1CQFz/JLExdLq9JTfB9iVrwjKCFkpDiN
-	 wK6bpmySBOj7yv7C/cb2TTPxHjX8AoKFIR9F1THOP5JU3FvtsKkkK0VLFOYG3zpYOICID
-	 oVQbTZC76Mos4I+k0dbqZvhAdo2LBZzUsDSl8fuR5vaV4I39kbPHc5G8bhih1Q+Vu7g==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=arm.com;
-	spf=pass smtp.mailfrom=arm.com;
-	dkim=pass header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=P1Ralurf;
-	arc=none smtp.remote-ip=217.140.110.172
-Received: from foss.arm.com (foss.arm.com [217.140.110.172])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id E118B60A2625;
-	Mon, 14 Dec 2026 13:11:55 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E118B60A2625
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=arm.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=arm.com
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1797253994;
+	b=2DVA84LKuyIl5iNBMAhjR7HX6r7Qwf36fCDHs3g1eGyEIdDdlsVGVR9FN96ZRiwLIcz3
+	 HcJL9rCbMFPAxbFQev6COm0I9StQr0pRbTL6KE0L+lEr46PRLltB7kX9kVH7Qn56pDYSF
+	 xSKXmTbdtHk0x56p+K3umXxySPNxtpmoZJNXNKjtbaQEuLnnL0ABiM2BsxgC1jy1tUb9p
+	 mNmyLFUgFLT3KAIkZJF5SMS1JfgixVSDVGN7RaE7z0+S+BNJ3HxP2PZnpJHa1WL66zJ5T
+	 iDnyedy9dyPkN+abKrayqN2cSO0vZuClzobH6SNqHyMxKDMcw8wGJQhvM8PWHk7guwA==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797253994;
+	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
+	 Content-Type:Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=00QiLqGiGi72qZ5p1kvCufJBhi6f7957Ll1/haDcArg=;
+	b=Zi3lBaA/S0jhiQSBJrOLjQl1hz5+R2glXVrwQQH8/DbnAWfa0F9R6CBGHTY7nF67yHET
+	 lzdo7OLCzWuFOWESvJiGtXGaXkzCvU6lr4NtI2rBf6sucSHiy4Ueg13B3N8hpZF6qHwjt
+	 pKWSuFHskDesiQbkiIQZoHaU6s9NKY//3uKMyi9cH9zch9dVhXg6QXTRtueaI+/1cV60j
+	 m8/HMHsR2HBjALBetEGT0QW+bEhwC8F10s0suyh/IKrHd8v5sD4b7qefCxmwLjTKo1Afy
+	 vYyVaqsGBtY3LeOdGTGociZPa1rEDBT0ZhtCB4X8AldVForJilv/eHD76qp86XLJHcA==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="IOpYP/wI";
+	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	(No client certificate requested)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CEB23606A32D;
+	Mon, 14 Dec 2026 13:13:14 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=P1Ralurf
-Received: from usa-sjc-imap-foss1.foss.arm.com (unknown [10.121.207.14])
-	by usa-sjc-mx-foss1.foss.arm.com (Postfix) with ESMTP id A2B591476;
-	Mon, 14 Dec 2026 05:11:52 -0800 (PST)
-Received: from e121740.manchester.arm.com (e121740.arm.com [10.33.8.69])
-	by usa-sjc-imap-foss1.foss.arm.com (Postfix) with ESMTPSA id AB30F3F632;
-	Mon, 14 Dec 2026 05:11:52 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=simple/simple; d=arm.com; s=foss;
-	t=1797253915; bh=/9qUpuVnzjWJoWejrSHv4/ckHRHmISBh2Mw008NLn7Y=;
-	h=From:To:Cc:Subject:Date:In-Reply-To:References:From;
-	b=P1RalurfbgX0lJSqEBKZQ6M88E6WOAfz3f+eLc/HHE3t8BHJ62+wFyIxL+z7o8ng+
-	 D7J86+9FAOMBkhOT6kAggwDy9U0Fl/s3nY9S0Wq/OlziBstir46X/zzFfccBEyRscc
-	 zfefCCqDCgu7BsyoEIIeDQ/aU52eBFfoS74/MFBs=
-From: Philip Radford <philip.radford@arm.com>
-To: linux-kernel@vger.kernel.org,
-	linux-arm-kernel@lists.infradead.org,
-	arm-scmi@vger.kernel.org,
-	linux-pm@vger.kernel.org
-Cc: sudeep.holla@arm.com,
-	james.quinlan@broadcom.com,
-	f.fainelli@gmail.com,
-	vincent.guittot@linaro.org,
-	etienne.carriere@st.com,
-	peng.fan@oss.nxp.com,
-	michal.simek@amd.com,
-	quic_sibis@quicinc.com,
-	dan.carpenter@linaro.org,
-	d-gole@ti.com,
-	souvik.chakravarty@arm.com,
-	Philip Radford <philip.radford@arm.com>
-Subject: [PATCH v11 14/14] powercap: arm_scmi: Synthetic zone enable/disable
-Date: Mon, 14 Dec 2026 13:10:52 +0000
-Message-Id: <20261214131052.272954-15-philip.radford@arm.com>
-X-Mailer: git-send-email 2.34.1
-In-Reply-To: <20261214131052.272954-1-philip.radford@arm.com>
-References: <20261214131052.272954-1-philip.radford@arm.com>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=IOpYP/wI
+Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
+ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
+	t=1797253994;
+	b=zefrNrF+cvU7KzOzdketd+fbVOK8MfrI3Ck9bgB2SiK/jB38TxlKKy0XtKs4C7hIa4/c
+	 UXEYEwByQRS7yAele1xmycnjGumLuO0NMgUdCVqMaD3szQpIoL1uiAD/lll679q8QriB/
+	 iWacYBXQpjeER3zGYiW7P7UhtXox+2fQV3XzeVL8umBRUeCQI7bqnfMc8ZFbXY36pAWQ1
+	 cBwxDimaYWH1kQ6hSR085IilD0ioIFPeRHS6Xj1Bh+/zRw/Jc7c0MnGpQUSvObMMvK4An
+	 sPaNJbEkolGoOloVd6FuFsWwO+v0dpD7NTLdp9JJYhejwa+N1O+s8m2lgPV/VZu2tiw==
+ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
+	c=relaxed/relaxed; t=1797253994;
+	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
+	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=00QiLqGiGi72qZ5p1kvCufJBhi6f7957Ll1/haDcArg=;
+	b=LUOqXvWm+5aT/xTBmy9lb1Z7Da6Pz1UWQZKZwoxB2PveVRwC0daZjWbjCXoXtVNOZ96I
+	 Xlnm4w4cB03FlUF/Hw+BU03WKtkaPbI/YCyC1zsr6pyx6th8q5J8yqcq+KZvuGKuAlsqG
+	 prq6DEx2jk3QtWcGY9blye6Vrw/s/Pdj+frmmH98CzMTxwK2xRc69CaOSPAO/iV6RyYcF
+	 iIaTSkXSVnj5D28VCpzQEd/ou3CrIH1zzIjj0IHXzVMEe4cG9n3+ILX7l8cAUdxIjCqfp
+	 SSIy9lGh9D4bItvsNSnO6ZmleQAoHjM8eLzd75nWf9Q6AAAQyp97r5SY+qaphAn8y6A==
+ARC-Authentication-Results: i=1; smtp.kernel.org; 
+	arc=none smtp.remote-ip=100.80.115.77
+Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	(No client certificate requested)
+	by smtp.kernel.org (Postfix) with ESMTPS id 1C6E61F01563;
+	Mon, 14 Dec 2026 13:13:14 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797253994;
+	bh=00QiLqGiGi72qZ5p1kvCufJBhi6f7957Ll1/haDcArg=;
+	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
+	b=IOpYP/wIH9NLdvtKy04HcRPl1Em6DUMSnv2j0h/ZE65pihedoLHmAGLJlj/u8oySD
+	 LRGIahX2pbl9mPSyHPPvXG2o/0lfz2rXQtoLhkaeoMok84Omk5eD9l5vKA45gwwhq6
+	 bwZl4ZFunE8IAJ41+noEgQhflffmx/MLIlCq4F4PPtsFET2UosojXKWGFm6s0zADaa
+	 ZcrWH2hzTCM3gOC3jx3aLAPDED6/juXcTQK79LPmx/70S7ZB3GkSw7qLnM6MHdPQq7
+	 aeUmfs+ZmdEAplqNF7OVpwN590WyAs+0z7dMDX2DDi6m8U/ZrOXOBoBjq0D9HXsHZp
+	 d259c0wbDYPkA==
+Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
+	by lkml.kernel.org (Postfix) with ESMTP id 9B02A53B8F;
+	Mon, 14 Dec 2026 13:13:13 +0000 (UTC)
+From: Keno Fischer via B4 Relay <devnull+keno.chroniton.ai@kernel.org>
+Date: Mon, 14 Dec 2026 14:12:50 +0100
+Subject: [PATCH 1/5] arm64: ptrace: Split the pseudo-step out of
+ report_syscall_exit()
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -74,180 +83,93 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Content-Type: text/plain; charset="utf-8"
+Message-Id: <20261214-arm64-hwbp-stepover-v1-1-2f2edb5d42d7@chroniton.ai>
+References: <20261214-arm64-hwbp-stepover-v1-0-2f2edb5d42d7@chroniton.ai>
+In-Reply-To: <20261214-arm64-hwbp-stepover-v1-0-2f2edb5d42d7@chroniton.ai>
+To: Oleg Nesterov <oleg@redhat.com>, 
+ Catalin Marinas <catalin.marinas@arm.com>, Will Deacon <will@kernel.org>, 
+ Mark Rutland <mark.rutland@arm.com>
+Cc: linux-arm-kernel@lists.infradead.org, linux-perf-users@vger.kernel.org, 
+ linux-kernel@vger.kernel.org, Ada Couprie Diaz <ada.coupriediaz@arm.com>, 
+ Robert O'Callahan <robert@ocallahan.org>, Yichao Yu <yyc1992@gmail.com>, 
+ =?utf-8?q?=E6=AF=9B=E5=87=A1?= <tybb1992@gmail.com>, 
+ Keno Fischer <keno@chroniton.ai>, stable@vger.kernel.org
+X-Mailer: b4 0.14.3
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1797253992; l=1961;
+ i=keno@chroniton.ai; s=20261214; h=from:subject:message-id;
+ bh=gIh3BPXG8BzT/MOyeKtcS0jaFc4fd/RcAuFSkwCEHSQ=;
+ b=h4MgZsuznqLCJD3b9hhojCSr0g2h4hVZl0i/Qyx3qAytSYqjvun/h0/ap0HvZKDcrvRsqqQ9X
+ TVcYRU/Nsf/DeQd8fkWXAZZtdeffmpLi63ezFPpc2vrotGLAXM+qFKc
+X-Developer-Key: i=keno@chroniton.ai; a=ed25519;
+ pk=KjEiwaNJgeWLS1gEXqQYLmnszRyj3qni2eUBY9tlSNo=
+X-Endpoint-Received: by B4 Relay for keno@chroniton.ai/20261214 with
+ auth_id=1871
+X-Original-From: Keno Fischer <keno@chroniton.ai>
+Reply-To: keno@chroniton.ai
+Content-Transfer-Encoding: 7bit
 
-The synthetic instance root controls the same set of top-level SCMI domains
-handled by the control-type enable/disable callbacks.
+From: Keno Fischer <keno@chroniton.ai>
 
-Add synthetic zone enabled callbacks that apply the requested state to the
-instance's top-level SCMI domains using per-zone state snapshots and rollback
-on failure.
+Preparatory commit. The pseudo-step does not need the register save and
+the `TIF_SINGLESTEP` check is repeated. Later commits will modify that
+condition, so it's better for it to be in one place.
+No functional change.
 
-Signed-off-by: Philip Radford <philip.radford@arm.com>
+Cc: stable@vger.kernel.org
+Signed-off-by: Keno Fischer <keno@chroniton.ai>
 ---
-V10->V11
-- added ready/remove state to reject sythetic-root enable operations during
-  probe and remove
-- allocate synthetic-root enable state array by pr->num_zones
-V9->V10
-- add synthetic-root enable helper with per-zone state snapshot and roolback
-- abort synthetic-root enables writes if any root child zone is not configurable
-- restore each changed child zone to its previous state on failure
----
- drivers/powercap/arm_scmi_powercap.c | 115 +++++++++++++++++++++++++++
- 1 file changed, 115 insertions(+)
+ arch/arm64/kernel/ptrace.c | 27 ++++++++++++++-------------
+ 1 file changed, 14 insertions(+), 13 deletions(-)
 
-diff --git a/drivers/powercap/arm_scmi_powercap.c b/drivers/powercap/arm_scmi_powercap.c
-index 5a2f8c3b9f17..0b1fba70f826 100644
---- a/drivers/powercap/arm_scmi_powercap.c
-+++ b/drivers/powercap/arm_scmi_powercap.c
-@@ -38,6 +38,8 @@ struct scmi_powercap_zone {
- };
+diff --git a/arch/arm64/kernel/ptrace.c b/arch/arm64/kernel/ptrace.c
+index 6a0b3a9b6125..673db7aa0141 100644
+--- a/arch/arm64/kernel/ptrace.c
++++ b/arch/arm64/kernel/ptrace.c
+@@ -2447,19 +2447,18 @@ static void report_syscall_exit(struct pt_regs *regs)
+ 	int regno;
  
- struct scmi_powercap_root {
-+	bool ready;
-+	bool removing;
- 	struct kref kref;
- 	unsigned int num_zones;
- 	bool enabled;
-@@ -501,10 +503,119 @@ static int instance_root_get_constraint(struct powercap_zone *pz, int cid, u64 *
- 	return -EOPNOTSUPP;
+ 	saved_reg = ptrace_save_reg(regs, PTRACE_SYSCALL_EXIT, &regno);
+-	if (!test_thread_flag(TIF_SINGLESTEP)) {
+-		ptrace_report_syscall_exit(regs, 0);
+-		regs->regs[regno] = saved_reg;
+-	} else {
+-		regs->regs[regno] = saved_reg;
++	ptrace_report_syscall_exit(regs, 0);
++	regs->regs[regno] = saved_reg;
++}
+ 
+-		/*
+-		 * Signal a pseudo-step exception since we are stepping but
+-		 * tracer modifications to the registers may have rewound the
+-		 * state machine.
+-		 */
+-		ptrace_report_syscall_exit(regs, 1);
+-	}
++static void report_syscall_exit_step(struct pt_regs *regs)
++{
++	/*
++	 * Signal a pseudo-step exception since we are stepping but
++	 * tracer modifications to the registers may have rewound the
++	 * state machine.
++	 */
++	ptrace_report_syscall_exit(regs, 1);
  }
  
-+static int scmi_powercap_set_root_children_enable_state(struct scmi_powercap_root *pr,
-+							bool mode)
-+{
-+	struct scmi_powercap_zone_state *states;
-+	struct scmi_powercap_zone *spz;
-+	int nr_states = 0;
-+	int i, ret = 0;
-+
-+	states = kcalloc(pr->num_zones, sizeof(*states), GFP_KERNEL);
-+	if (!states)
-+		return -ENOMEM;
-+
-+	for (i = 0; i < pr->num_zones; i++) {
-+		spz = &pr->spzones[i];
-+
-+		if (!scmi_powercap_is_control_type_child(spz))
-+			continue;
-+
-+		if (!spz->info->cpli[0].cap_config) {
-+			ret = -EOPNOTSUPP;
-+			goto out_free;
-+		}
-+
-+		states[nr_states].spz = spz;
-+
-+		ret = powercap_ops->cap_enable_get(spz->ph, spz->info->id,
-+						   &states[nr_states].prev_enabled);
-+
-+		if (ret)
-+			goto out_free;
-+
-+		nr_states++;
-+	}
-+
-+	for (i = 0; i < nr_states; i++) {
-+		spz = states[i].spz;
-+
-+		if (states[i].prev_enabled == mode)
-+			continue;
-+
-+		ret = powercap_ops->cap_enable_set(spz->ph, spz->info->id, mode);
-+		if (ret)
-+			goto revert;
-+
-+		states[i].changed = true;
-+	}
-+
-+	pr->enabled = mode;
-+	goto out_free;
-+
-+revert:
-+	while (i--) {
-+		spz = states[i].spz;
-+
-+		if (!states[i].changed)
-+			continue;
-+
-+		powercap_ops->cap_enable_set(spz->ph, spz->info->id,
-+					     states[i].prev_enabled);
-+	}
-+
-+out_free:
-+	kfree(states);
-+	return ret;
-+}
-+
-+static int instance_root_set_enable(struct powercap_zone *pz, bool mode)
-+{
-+	struct scmi_powercap_root *pr = to_scmi_powercap_root(pz);
-+	int ret;
-+
-+	mutex_lock(&scmi_powercap_roots_lock);
-+	if (!pr->ready || pr->removing) {
-+		ret = -EBUSY;
-+		goto out_unlock;
-+	}
-+
-+	ret = scmi_powercap_set_root_children_enable_state(pr, mode);
-+
-+out_unlock:
-+	mutex_unlock(&scmi_powercap_roots_lock);
-+	return ret;
-+}
-+
-+static int instance_root_get_enable(struct powercap_zone *pz, bool *mode)
-+{
-+	struct scmi_powercap_root *pr = to_scmi_powercap_root(pz);
-+	int ret;
-+
-+	if (!mode)
-+		return -EINVAL;
-+
-+	mutex_lock(&scmi_powercap_roots_lock);
-+
-+	if (!pr->ready || pr->removing) {
-+		ret = -EBUSY;
-+		goto out_unlock;
-+	}
-+	ret = scmi_powercap_read_root_children_enable_state(pr, mode);
-+	if (!ret)
-+		pr->enabled = *mode;
-+
-+out_unlock:
-+	mutex_unlock(&scmi_powercap_roots_lock);
-+	return ret;
-+}
-+
- static const struct powercap_zone_ops instance_root_ops = {
- 	.get_max_power_range_uw = scmi_powercap_get_max_power_range_uw,
- 	.get_power_uw = instance_root_get_power_uw,
- 	.release = instance_root_release,
-+	.set_enable = instance_root_set_enable,
-+	.get_enable = instance_root_get_enable,
- };
+ int syscall_trace_enter(struct pt_regs *regs)
+@@ -2495,7 +2494,9 @@ void syscall_trace_exit(struct pt_regs *regs)
+ 	if (flags & _TIF_SYSCALL_TRACEPOINT)
+ 		trace_sys_exit(regs, syscall_get_return_value(current, regs));
  
- static const struct powercap_zone_constraint_ops instance_root_const_ops = {
-@@ -814,6 +925,8 @@ static int scmi_powercap_probe(struct scmi_device *sdev)
- 	if (ret)
- 		goto err_unlock_unregister;
+-	if (flags & (_TIF_SYSCALL_TRACE | _TIF_SINGLESTEP))
++	if (flags & _TIF_SINGLESTEP)
++		report_syscall_exit_step(regs);
++	else if (flags & _TIF_SYSCALL_TRACE)
+ 		report_syscall_exit(regs);
  
-+	pr->ready = true;
-+
- 	list_add_tail(&pr->node, &scmi_powercap_roots);
- 	mutex_unlock(&scmi_powercap_roots_lock);
- 
-@@ -835,6 +948,8 @@ static void scmi_powercap_remove(struct scmi_device *sdev)
- 	struct scmi_powercap_root *pr = dev_get_drvdata(dev);
- 
- 	mutex_lock(&scmi_powercap_roots_lock);
-+	pr->removing = true;
-+	pr->ready = false;
- 	list_del(&pr->node);
- 	scmi_powercap_unregister_all_zones(pr);
- 	mutex_unlock(&scmi_powercap_roots_lock);
+ 	rseq_syscall(regs);
+
 -- 
-2.34.1
+2.53.0
+
 
