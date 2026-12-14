@@ -1,55 +1,55 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
 	t=1797239277;
-	b=PBqyFae0VX09XEXGuEfuxxabGHQ109oqe3hq9kZuTEfDRzQAFEGPojDSgC+j1bwCz2tZ
-	 Wy1AstApVS0Saj+G1MhAKpzzmmh4gB0Lsy2418bDF86F1aduLWUoyBHLCxCBbnaIzlQIA
-	 VlCNeEENezq+wUWTFcJw3tH8uW8AROh/+dvFCD0VMcNIw2JNuT1iq5KWQgS9rVCdIcetV
-	 IlAKssUXOdWuS6kg0sKzL1x3agjbnqObnLiU/hVuczEHdXMznlPphsAkH1PHkH4DtbpnN
-	 bVIfe1ewmkI51S+Y7YvgrfkcxJLiXolMm3qLTOWd6JnSi840A2bBwHXQGVm8Ou/g4Ow==
+	b=n/aHjd80L3MZrO8uZx28jX6xvVzqvdN8uy/bf911iO1zgZBUF9Y0wcv6uYtdjnT50Rhy
+	 7sEbnbqh2xy8EEWkDM4g3NJN34QiigaGRNTiTRCzReUrT+A0uVN4obQWB/9NcglNhoE4+
+	 AaQw3FOp18ABe+K4QIrRHusdHnj/pDt83lYD/9Ip7hpSHYyBQn8VCHXSrkeOqZ8YXOuQk
+	 8MnAU8ZGhmkkv7zAd0Gm6ObaizapY0abpO83B6DwDtwab8eIQ6NM/+xTMPc16PPc5WlLC
+	 Ygiqbchd7n+3qun5d3rCEANySqd+ik7TKKZDEbZv8pX5+SIxWLVr/pxUQKybZHsrD0g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
 	a=rsa-sha256; c=relaxed/relaxed; t=1797239277;
 	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
 	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=5Ark9RJUWgm8HdxAB8iBQ7KvgSFPQoJFFAgxJNPOph8=;
-	b=yMBTrc57m+k6yVWzY7zqLwiOSxd3bBpAaDG7uSAdS+n0aFqCzaknwIkqQul3PCN+lNPN
-	 Z+syFyS/hq1tq1akqyJ43nNrWHF3vjPBp/QKSdHdSFdz0DyJYw4RUaJctwZJzHqLOJSFL
-	 Kuax+CHCVo9Gwzv1ROks+IQKBqTYOqBOq+RZAxcNQou150eWHWf1EuFX54iLh60B9i65b
-	 knVC8yNWtx8iN3vhkmsjZn5v4Kj5AfIlo9MlQ+Aj32W0yYrTDqJnJRruTfPaXYsNbTlmR
-	 S4TdrRDhMjCgjZt3B6DzjtryNI9qSY65GQfz7KonuLOIHOyBvgvsbYz6r4TP2PRo7Jg==
+	bh=IBLq2RHkWXpzADkw3QuhD7yd6ckUvaNHeraaBAnLh0E=;
+	b=JFtY6T2fS8H6L/0jzydVs+Fi5rRV8aqkPbmv2Q//G25wb43r0Mz78Wv1rw1Z+v4xxV7n
+	 FQjl96Ghy5Py2k2geLSG3Bi1A1x2aSOed28WfxKu5iTGsk8xXm3fOZQeMeuLSPbIIOR0J
+	 oIH+Tvw2qa+bhPDxmST1GrWji9YMVRB1qJAFn6EBBdbssyLL9Sy/WrETkf2xrRo3d/WBc
+	 9K1V8ctYT6FNUV791FXK4ZvCOmm+qCgyPG536QUGE736TxMTkS0Wl7zQCAZvTUp/jBroc
+	 dfHwuzBFbaP5oi/dA1v9O2cyKTekwXSi2KYOPGSYDuZVSHglcsEe0/4N/+U/pN3Bg3g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Pfj4wQ9q;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=C7fPOpiC;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A8CAA606D200;
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C5242606A6BC;
 	Mon, 14 Dec 2026 09:07:57 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Pfj4wQ9q
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id E9BD11F01824;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=C7fPOpiC
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 0D1141F01829;
 	Mon, 14 Dec 2026 09:07:56 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
 	s=k20260515; t=1797239277;
-	bh=5Ark9RJUWgm8HdxAB8iBQ7KvgSFPQoJFFAgxJNPOph8=;
+	bh=IBLq2RHkWXpzADkw3QuhD7yd6ckUvaNHeraaBAnLh0E=;
 	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=Pfj4wQ9qLo8cb9zk2s3yr1T+AASTw1aGk1pGPqgItCFEH0o/vVX8vXCjjb3+De1st
-	 WMmn1QuOrnT7V63xRjNlrHYQNKEYfanDvJ2+tXvr7jrU1WjoTPiD5fI6VECKTzNV5y
-	 tlaL4eMhKOwSPHOKoIIvjFgzSVjImj4+y4ewM49EkZ1FJb+nRFidT3KpdFyf14IAgt
-	 fLu6QBt1mJEC26XlfRjZfJfg5bq4Dy5aIPpgXUmHA8DWscI5Kg4EvzF14P6nfbbkyV
-	 QmvxC/4zCbUraPsRpd2ya2IDzcJKg0JzTYnbtBdrJX8/uJ42Q5q3MqC1GtvwK2Q6IQ
-	 ubmI7ywhtGcCQ==
-Date: Mon, 14 Dec 2026 10:07:54 +0100
+	b=C7fPOpiCyJC0xOCeVMmRVu2OJzy/J6PLDGQkgrLhqTjT7fvWmqQLLpvLRyyG6B56/
+	 +D1tNRvLxfUbu0Pk+tLXnuV4gn36LR8TxmIu3ZxLxrT31W4wxu+VlaClGl4325MZpu
+	 6jpFnOhWfkJLeKg4xHy4WABB6cn9jwewNTRkeT1/lCsYgKtgNVQx9LVkfeZxIin7ph
+	 fhCDsMX4lOLLyVgehLTacI1YYwu3UKKOntLfbufvIyHiT5aA7B41xwckFa/8d2k2yG
+	 s1hSNghSd4Pvi/6w8T3wfWtcdjak8oe85lyNdnHV5IeB06WIvyXGCTT3MzrrHE2wXS
+	 O/51dicXOvJMA==
+Date: Mon, 14 Dec 2026 10:07:55 +0100
 From: Krzysztof Kozlowski <krzk@kernel.org>
 To: Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>
-Cc: Eric Dumazet <edumazet@kernel.org>, netdev@vger.kernel.org, 
-	Andrew Lunn <andrew+netdev@lunn.ch>, Jakub Kicinski <kuba@kernel.org>, 
-	"David S. Miller" <davem@davemloft.net>, linux-kernel@vger.kernel.org, Paolo Abeni <pabeni@redhat.com>, 
-	stable@vger.kernel.org
-Subject: Re: [PATCH net] net: ethernet: sunplus: set mac->comm before
- register_netdev
-Message-ID: <20261214-glistening-carp-from-heaven-84cb5d@quoll>
-References: <B4F737B7-AFFE-40F4-BA72-A5A85D40C8D7@stu.pku.edu.cn>
+Cc: "Derek J. Clark" <derekjohn.clark@gmail.com>, 
+	linux-kernel@vger.kernel.org, Jiri Kosina <jikos@kernel.org>, 
+	Mark Pearson <mpearson-lenovo@squebb.ca>, stable@vger.kernel.org, linux-input@vger.kernel.org, 
+	Benjamin Tissoires <bentiss@kernel.org>
+Subject: Re: [PATCH] HID: hid-lenovo-go: initialize LED pointer and
+ completion before sysfs
+Message-ID: <20261214-loud-delightful-monkey-3a1b0b@quoll>
+References: <20261212150545.3854034-1-yuanfuxie@stu.pku.edu.cn>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -61,96 +61,71 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset=utf-8
 Content-Disposition: inline
-In-Reply-To: <B4F737B7-AFFE-40F4-BA72-A5A85D40C8D7@stu.pku.edu.cn>
+In-Reply-To: <20261212150545.3854034-1-yuanfuxie@stu.pku.edu.cn>
 
 
-On Wed, 09 Dec 2026 00:00:48 +0800, Yuanfu Xie wrote:
-> spl2sw_probe() publishes the port before it fills the per-port data:
-> spl2sw_init_netdev() registers the net device -- register_netdev(ndev)
-> at drivers/net/ethernet/sunplus/spl2sw_driver.c:286, reached from
-> spl2sw_probe() at :451 -- and the mac fields, including mac->comm = comm
-> (:460), are only stored after that call returns (:455-464, master
-> 292ac9b693fa).  The net device comes from devm_alloc_etherdev() (:272),
-> whose priv is zeroed, so mac->comm is NULL in between.
+On Sat, 12 Dec 2026 23:05:45 +0800, Yuanfu Xie wrote:
+> hid_go_cfg_probe() creates the gamepad configuration attribute group,
+> registers the multicolor LED class device and adds the RGB attribute
+> group before drvdata.led_cdev is assigned and
+> drvdata.send_cmd_complete is initialized. The sysfs files and the LED
+> device are usable as soon as the registration calls return, so a
+> process that reads a top-level attribute or writes the LED brightness
+> in that window reaches the driver callbacks with the fields not set up.
 > 
-> Once register_netdev() (net/core/dev.c:11870, which holds RTNL only
-> around register_netdevice() (:11878) and releases it before returning
-> (:11880)) has returned, the port can be brought up and
-> spl2sw_ethernet_open() runs with mac->comm still NULL.  It is the
-> .ndo_open of this driver
-> (drivers/net/ethernet/sunplus/spl2sw_driver.c:197); it reads mac->comm
-> (:28) right away, and its first use, comm->enable |= mac->lan_port
-> (:33), is a read and write through the NULL pointer.
+> hid_go_brightness_set() passes drvdata.led_cdev, still NULL, through
+> lcdev_to_mccdev() and dereferences mc_cdev->subled_info; with KASAN the
+> read is reported at offsetof(struct led_classdev_mc, subled_info), and
+> the callback then oopses. mcu_property_out() waits on the all-zero
+> drvdata.send_cmd_complete: with CONFIG_DEBUG_LIST and
+> CONFIG_BUG_ON_DATA_CORRUPTION the wait ends in "list_add corruption.
+> prev is NULL." and a BUG in lib/list_debug.c; without the list checks
+> it faults in list_add_tail().
 > 
-> Trace from a test kernel -- a v7.3 KASAN build with
-> CONFIG_RESET_CONTROLLER=y (see the test notes) -- with an unmodified
-> sp7021_emac module.  The open() came from a second CPU while the probe
-> thread was held for 1 s right after register_netdev() by a kretprobe
-> test module:
+> Assign drvdata.led_cdev and initialize the completion before the first
+> registration. Both only reference the static go_cdev_rgb object and the
+> global drvdata, so nothing else depends on their old position, and the
+> error paths still return directly as before.
 > 
->  BUG: KASAN: null-ptr-deref in spl2sw_ethernet_open+0x2f/0xc0 [sp7021_emac]
->  Read of size 1 at addr 00000000000006b0 by task insmod/79
->  CPU: 1 UID: 0 PID: 79 Comm: insmod Tainted: G           O        7.3.0-dirty #1 PREEMPT(lazy)
->  Call Trace:
->   <TASK>
->   spl2sw_ethernet_open+0x2f/0xc0 [sp7021_emac]
->   __dev_open+0x231/0x460
->   netif_open+0xba/0x110
->   trig_init+0x3b0/0xff0 [net_open_trig]
->   do_one_initcall+0xbb/0x3c0
->   do_init_module+0x18f/0x490
->   load_module+0x32dc/0x34e0
->   init_module_from_file+0x15d/0x180
->   idempotent_init_module+0x26a/0x3b0
->   __x64_sys_finit_module+0x84/0xd0
->   </TASK>
->  BUG: kernel NULL pointer dereference, address: 00000000000006b0
->  Oops: Oops: 0000 [#1] SMP KASAN NOPTI
-> 
-> 0x6b0 is the offset of the enable field, the last member of struct
-> spl2sw_common; with mac->comm still NULL the read faults at NULL + 0x6b0
-> and the task that opened the interface dies with the Oops.
-> 
-> Found by a static analysis of probe() ordering in network drivers.
-> 
-> Move the register_netdev() call out of spl2sw_init_netdev() into
-> spl2sw_probe(), after mac->comm and the other mac fields are stored, so
-> that an open() after registration always finds the per-port data in
-> place.  The port enters comm->ndev[] only after it is registered, so a
-> register_netdev() failure unwinds through out_unregister_dev with
-> comm->ndev[i] unset for this port: the loop skips it, and the old code's
-> unregister_netdev() on a device that was never registered goes away with
-> it.
-> 
-> Fixes: fd3040b9394c ("net: ethernet: Add driver for Sunplus SP7021")
+> Fixes: d69ccfcbc955 ("HID: hid-lenovo-go: Add Lenovo Legion Go Series HID Driver")
+> Fixes: 325262fa1d2e ("HID: hid-lenovo-go: Add RGB LED control interface")
 > Cc: stable@vger.kernel.org
 > Signed-off-by: Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>
 > ---
->  drivers/net/ethernet/sunplus/spl2sw_driver.c | 19 ++++++++-----------
->  1 file changed, 8 insertions(+), 11 deletions(-)
 > 
-> Tested in a QEMU guest with the sp7021_emac module built from an
-> unmodified v7.3 driver source.  The kernel is a v7.3 KASAN build from a
-> private worktree with CONFIG_RESET_CONTROLLER=y (the shared forensic
-> kernel has that option off, which makes the probe fail before the net
-> device is registered); it reports 7.3.0-dirty and the exact provenance
-> of that build was not archived.  The test has no SP7021 hardware: a test
-> stub provides the platform device with a synthetic OF subtree, a fake
-> reset controller and register memory on a reserved RAM page.  The probe
-> thread was held for 1 s right after register_netdev() by a kretprobe
-> test module and a second CPU opened the interface (netif_open()) inside
-> the window: the report above came out in 3/3 runs.  The negative
-> control, 1/1 clean, was run with an earlier version of this patch that
-> made the same ordering change and additionally kept a now unused
-> variable declaration in spl2sw_init_netdev() and an explanatory comment;
-> in the patched order after mac->comm is set, so the trigger -- it only
-> opens the interface while mac->comm is still NULL -- skipped the open
-> and the probe completed normally.  The module builds without new
-> warnings with this patch and checkpatch --strict is clean.  The order in
-> spl2sw_probe() is the same on master 292ac9b693fa, where the patch
-> applies.
+> Tested in an x86_64 QEMU guest on a v7.3 kernel with KASAN, lockdep,
+> DEBUG_LIST, DEBUG_SPINLOCK and BUG_ON_DATA_CORRUPTION, using dummy_hcd
+> with a configfs f_hid
+> gadget that presents the gamepad interface. An environment stub sets
+> the IN endpoint address the driver expects and answers
+> hid_hw_output_report() the way the device would; a kprobe holds
+> led_classdev_register_ext() in the publish window for 3 s while a
+> process on the second CPU reads product_version and writes the LED
+> brightness.
+> 
+> - unmodified driver: 5/5 runs with both triggers inside the window;
+>   the read reports spinlock bad magic, "list_add corruption. prev is
+>   NULL." and "kernel BUG at lib/list_debug.c:25" with
+>   __wait_for_common <- mcu_property_out <- version_product_mcu_show,
+>   and the write reports "BUG: KASAN: null-ptr-deref in
+>   hid_go_brightness_set" (8-byte read at 0x2c8,
+>   offsetof(struct led_classdev_mc, subled_info)).
+> 
+> - with this patch applied: no report in 3/3 runs; in the two runs that
+>   repeated the completion trigger with the matching fixed module, both
+>   triggers completed inside the window (the product_version read
+>   returns 0, so mcu_property_out() went through the wait; the
+>   brightness write succeeds).
+> 
+> The module builds with no new warnings before and after the patch
+> (default and W=1, x86_64). checkpatch --strict is clean. On v7.4-rc6
+> (292ac9b693fa) and master b3b75d4f18c4 the order is unchanged and the
+> patch applies.
 > 
 > A reproducer is available privately on request.
+> 
+>  drivers/hid/hid-lenovo-go.c | 6 ++----
+>  1 file changed, 2 insertions(+), 4 deletions(-)
 > 
 
 You sent multiple independent patches, to multiple independent
