@@ -1,165 +1,89 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=52.103.11.19
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797218861;
-	b=DS7BkfJil5oYX6KgnRX9sEHildcPt2ZlJ106TE3YI5jS5jaDgBesBZpKbq92jsbocuMM
-	 B9SpmfK0akxHfd+gr+U9r538Fa1AKPxpm3nJMMzcKPdSooviI8R/AGVhHkW822apT4T3b
-	 D9WP6Vde5n/UqFlqOOA+zMQQPZEgIY/52egAfz8nVEbxfYF9CKnYuBn+5kamV35TVC3SU
-	 Eltq4lQTZXOLMgvs7hDVD/UA0pEt18grpdpy0t5mbAZhSc2oRgiDEc3E2evn0quCEsRSz
-	 PLBpN36sdYNy/x3e+6FQUB6xqpBIObpCeMGLvk9p5XQ4BmaGxb67Wm2gcPAQD9QHa1g==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797218861;
-	h=DMARC-Filter:DKIM-Signature:Received:Received:From:To:CC:Subject:
-	 Thread-Topic:Thread-Index:Date:Message-ID:Accept-Language:
-	 Content-Language:X-MS-Has-Attach:X-MS-TNEF-Correlator:msip_labels:
-	 x-ms-publictraffictype:x-ms-traffictypediagnostic:
-	 x-ms-office365-filtering-correlation-id:x-microsoft-antispam:
-	 x-microsoft-antispam-message-info:
-	 x-ms-exchange-antispam-messagedata-chunkcount:
-	 x-ms-exchange-antispam-messagedata-0:Content-Type:
-	 Content-Transfer-Encoding:MIME-Version:X-OriginatorOrg:
-	 X-MS-Exchange-CrossTenant-AuthAs:X-MS-Exchange-CrossTenant-AuthSource:
-	 X-MS-Exchange-CrossTenant-RMS-PersistedConsumerOrg:
-	 X-MS-Exchange-CrossTenant-Network-Message-Id:
-	 X-MS-Exchange-CrossTenant-originalarrivaltime:
-	 X-MS-Exchange-CrossTenant-fromentityheader:
-	 X-MS-Exchange-CrossTenant-id:
-	 X-MS-Exchange-CrossTenant-rms-persistedconsumerorg:
-	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
-	bh=Q2YMzAGqTvxijRudlffPanjCypMtGor1d06PbBrWt0w=;
-	b=P5T5bHqCdoSnt2ODoWDWlxNJC4a65IQT7LGSZbXGnfaKGuQeJc2cW6p003H/sdQLHl8e
-	 HEF5vjd/BlACKds1IQlUeupLUBNfoOn88RbB6L1W/EzusorJuzRHY2uOX8iS40melF0rx
-	 i13H4HYWxxFMDdU4YXyH+WRi3kQ3VT3Cz0PFsu5t29u3wF/7haGsjF+5s7Rei2PC8oFRd
-	 hlyBdO9USVLDYBvbPrYR41YYARGo2qtCghsU+fBtmpEyX7KaMOyooDgnOkSn4cbi1jNYW
-	 ZIkkexD6ff4vcM/IcSbhUBoAPcNPoLDsx6BnIV9nbQhdIa5ouWTfGZnLCXwP5LZ7nLQ==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=outlook.com;
-	spf=pass smtp.mailfrom=outlook.com;
-	dkim=pass header.d=outlook.com header.i=@outlook.com header.a=rsa-sha256 header.s=selector1 header.b=fZaA9J3z;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=52.103.11.19
-Received: from BL0PR03CU003.outbound.protection.outlook.com (mail-eastusazolkn19012019.outbound.protection.outlook.com [52.103.11.19])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.219.51
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1797218887;
+	b=PcfYFOfGdK1BRMZChWHKI79d0/+HnvpM1lj/2ElmqZ9vV5mUKQmLUDr+cGtlM8I0aMl5
+	 XqQRP2FFXMXcKbLztErtp/LIBBsCLVGBnrXhFYt7ttrwnxUtZ/cx/NXMblDQQxFnbthfO
+	 jK5dj5jbFB3i8VTtOClhBIfII8+BrgeaL8jPCu+fBPWuuIvVw1kG4U6hH1ZDbG+7tRNEF
+	 O9UhUMC6x9y5AvbK0StCv8Dr0RIbpjECvAbXaXiB3vPL9TJR+El7iWSLv/9YqFIg8Zzbr
+	 cIs98VeSlRWS9m+8zIhr8T+NI6uIo9rlXDcta9xlzmOM7lOxPCXzkT61CL1La3XYDYA==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797218887;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 Message-ID:Date:MIME-Version:User-Agent:Subject:To:Cc:References:
+	 Content-Language:From:In-Reply-To:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=uCbxhtEFsJMI6BrmSDXH74hg69CtLSdRZrl0OZ/VriI=;
+	b=Z2U6/ijlWTacVHjOPSZDXKNgRDwBshlk1QCN2Wmi+b5y+Au1T+E7Fc1d3xO2yKgTjw2r
+	 BXyPBHDM6OZgwYiS6SghxsgOowaUcuVW8htxV18MFaaMO/WBfE7t5THk1uGMKNVRA+wTw
+	 4w3Fa5O1v9dsTxqIkBOLyZnOcF6GgYgFcSJ+mVyLKAikelaqeC54+N08UqNjO4Y+SZ402
+	 AEmzncDdBNqWSURuE9glJxrU7Yjvod1PbxiFnrDutCAu6SzgEndmJmGfPYuq8UVNHoEQd
+	 m0jfSkOtzTAZWVvHxDoGlv5yMlIUXZtgXlx/HHwhYAXUnxfVmr4sQJ8l6CQTVGKqv4g==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b="WTlP/Md9";
+	arc=none smtp.remote-ip=209.85.219.51
+Received: from mail-qv1-f51.google.com (mail-qv1-f51.google.com [209.85.219.51])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 67F44606A327;
-	Mon, 14 Dec 2026 03:27:40 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 67F44606A327
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=outlook.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=outlook.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 04609606A31D
+	for <linux-kernel@vger.kernel.org>; Mon, 14 Dec 2026 03:28:06 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 04609606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=outlook.com header.i=@outlook.com header.a=rsa-sha256 header.s=selector1 header.b=fZaA9J3z
-ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=RPrYXG5nv8gi6tF40EJXYh/ioSc0SSBixf4PuWwAbR6bVgacQGxT3GfKPPWDne++JxIrF32/Xw6CCvYIDIh/W6vLChf8q/bOJG1+76acYy5QMy3xFS8HP9nXp1MWXpjNmNOHG6YwWxRVxeAszWXjl7QfAthSj0WrQDsp7pyWt1epRFk6xVEeYTRHQIC4IV3b3S7wP3Q7N8Yf8HAKpcQiYvb0wHY9t20w9yVtWNWj7chIjOVbSJbf1dpA/ALaOedEzAPTpb6DZGPeS6RDXwKe6GlwXx69/0CfOySHu70V1BzoQ4Zd+PnQqVGnUACBe+BqZMNQDY++JSd79J4vVRs+dA==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
- s=arcselector10001;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=Q2YMzAGqTvxijRudlffPanjCypMtGor1d06PbBrWt0w=;
- b=Sdvnlbsy+fwPJ82TQnl/b/GmD8Tbh0p5sMJ9PTg6si9R5s0/wFY1E4SVB6wypb8OlDHxW4hWOGMOsc6J0CAVL4ncf8cQfMvekDZe5LlJ8TQcbltOKWvoRIurJAyqMhkUGvx5LkVhIWx9mTA4v08uhAlgVeqg6LHYZnE5I2+sGzFNE3vkWpkipEqa1SFLgwQlG90IrCLoVoqR3aWUMe5pdRmYubRE8CY+oM8YfbLPbZ1QfjMRLlafpw5FbyoNOCeSs4V4xY8PmAV93Vkd64jNqxIna6tK1Y6nKEv+MoeZU7REOHdjW9R2fPPUKi7dEJOFDILhw8oOLRWFhdsX3AgZWQ==
-ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=none; dmarc=none;
- dkim=none; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=outlook.com;
- s=selector1;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=Q2YMzAGqTvxijRudlffPanjCypMtGor1d06PbBrWt0w=;
- b=fZaA9J3zKCSgwoLhjmyKh6Z+Ewi5DAmIs1Y9FY0qXYTCm1y4AyVRH+d3gqB4ZIISt5s+6n4LeAptW0wQZ5l6/UghnveggXJjllCwU5fju0V0Oj5DjAmxCFKrDF0ptnNBspaQzSU0P8nXjXOX4Tsx4OZtuYV6tq4N6xsMIvWZWtuVSZuM/3SBXfPrcMMLhTDLN7gqxh6bDSBpCaB9L8P3dqg3bLjIcYyXvxrvRg67bLCJQmelkz7WFQnT5UGVNrsyBBzutO1Tzd17BPiXZMPXH4SVJMrHaBd81NCoBiv2Tv0ImwsVEps5Iy3FIwa55RylDtkRAnTDmNnDpM9tPAaxOQ==
-Received: from DM5PR20MB2134.namprd20.prod.outlook.com (2603:10b6:4:b1::39) by
- MN0PR20MB7242.namprd20.prod.outlook.com (2603:10b6:208:4a6::19) with
- Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.688.15; Mon, 14 Dec
- 2026 03:27:38 +0000
-Received: from DM5PR20MB2134.namprd20.prod.outlook.com
- ([fe80::e2cb:726e:b28:262f]) by DM5PR20MB2134.namprd20.prod.outlook.com
- ([fe80::e2cb:726e:b28:262f%5]) with mapi id 15.21.0709.005; Mon, 14 Dec 2026
- 03:27:38 +0000
-From: lite luna <NicoleBarnes6102@outlook.com>
-To: "olteanv@gmail.com" <olteanv@gmail.com>, "akpm@linux-foundation.org"
-	<akpm@linux-foundation.org>
-CC: "netdev@vger.kernel.org" <netdev@vger.kernel.org>,
-	"linux-kernel@vger.kernel.org" <linux-kernel@vger.kernel.org>
-Subject: [PATCH net] lib: packing: fix buffer underflow in
- calculate_box_addr()
-Thread-Topic: [PATCH net] lib: packing: fix buffer underflow in
- calculate_box_addr()
-Thread-Index: AQHdi3r9UURHzTXXW0qMCATHY18xIA==
-Date: Mon, 14 Dec 2026 03:27:38 +0000
-Message-ID:
- <DM5PR20MB21340A3FCEB78116EFA7341CD2502@DM5PR20MB2134.namprd20.prod.outlook.com>
-Accept-Language: zh-CN, en-US
-Content-Language: zh-CN
-X-MS-Has-Attach:
-X-MS-TNEF-Correlator:
-msip_labels:
-x-ms-publictraffictype: Email
-x-ms-traffictypediagnostic: DM5PR20MB2134:EE_|MN0PR20MB7242:EE_
-x-ms-office365-filtering-correlation-id: 6109c0fc-a6ba-4e38-590a-08df599233e0
-x-microsoft-antispam:
- BCL:0;ARA:14566002|39105399006|5040399003|4140399003|20031999006|19101099003|8060799015|19110799012|8062599012|31061999003|15030799006|24121999003|22091999003|7071999006|24071999003|41001999006|15080799012|40105399003|260806224601699006|261005200801699003|261007181701699018|3430499035|11120399003|26121999007|102099032|440099028|3412199025;
-x-microsoft-antispam-message-info:
- =?gb2312?B?blJaNnRTdnVTMWM1RWhOSjdjZStwbkFzU3dYZ0RyQ2ZiQnlEUUozaXB2L1N5?=
- =?gb2312?B?TVpzUDJFc04xSTg2K3VrV2JzNG14Q1ZLNzVWejZNRjRXZ0ZhRkpTbFNvc0Fv?=
- =?gb2312?B?UXJrNURyZys4ZmowK3RCa2RkN0xxLzN5ZERNSzJFU3hUbElYcDdHMWxXRkp3?=
- =?gb2312?B?dTliUTdBZTlrbnNDRjJiaytveGxjMGFyZ0VWRFRBdjFlcSttT1BqUUtSNGJs?=
- =?gb2312?B?L1BwME5MeVdKSHZvS2FRZUxPNVYyQXlqOC9IOGhWRVV2OFRuRkNNci8vcGsr?=
- =?gb2312?B?enY1Mzl1a1dsSVVaSkJQUmo1c0dERE5FeHl5c3M2RDBKaU5PYVNhYXVVZFp5?=
- =?gb2312?B?SUt5a1VmMk1pYWhHVlRTOTFBSVhkR3dsdGRyZFlNa3RoczhrV0R6NFlqUHh3?=
- =?gb2312?B?aHpUbnJaMml1Y3NmZGhXcUxoUkNNRzkzam11emNMOFJBdWdWam1XTmV2aG9L?=
- =?gb2312?B?S2p5NDNnVGR5cmVSekN0MGNFczdwTmpScnlwd0ZScnZNUm1DeTM1dkkwWnEz?=
- =?gb2312?B?U1hwa0EzeGd5MGVpR0hSbDRrM3hMcVhqYzBZbUd4dTBwV1J2NGlPMGx6N2k3?=
- =?gb2312?B?NnQ5WHRVT1prUGhxRVlRZnJEUlFZZ1JydnZMYjRDUVlkVFdwT20wbmp5eXdM?=
- =?gb2312?B?eUlTVDJNMVB6dUlLVmlRSnE3RWsxaERkU3gyUisvUXoyQUY2QmhWYzkrdWVP?=
- =?gb2312?B?R1Y5a3ZOa2piVG5qdmtRT1FmcU5BcWNIVGlSTndLN0lTWWFtK01vblVSelRH?=
- =?gb2312?B?R0tmeDB3ZWpkYk05RFp6WmJUMllqOVFzZ0hxSGQ2anhrbWUyVjQ3a1dxU0Nq?=
- =?gb2312?B?OTJQc0tWYzI1d0xoZVRwNkhTYTFQcTBaeGp0bmMzRmxMaU5qM3R3NkxFTno2?=
- =?gb2312?B?WU90SzNjSTN0ZUNkb1hjYjRCV0F1QUpCNW1heit5N3lUUGVTaDJ2R0dZWkdH?=
- =?gb2312?B?NXpoYmtsRjJCaE9LUzVZN1ZVTlduYjdRSFNjb2JaY2xlaDFMZTRqQVUrYUdB?=
- =?gb2312?B?VUdUY2xwcXhoRklBVEMxZW44NTI3YUUvUkg5Wis4a1k5dUtsWVIzRWh4QVdi?=
- =?gb2312?B?VEZsYkZ5aCtjOFMrcU5Vck1BbDZqMWtUZndTWWxXL1RtKzNHV2tyU1FSTGhT?=
- =?gb2312?B?a3lnOVNKM2lCWXB6OFh6eFFkMTdBVlFqTXBoTTkxcWhZOHhnTExubFBlZ3di?=
- =?gb2312?B?dmI2ODJXdlJMdStSNmJveXVCb05HY25YZG1sRzk5N1ZLL1FOVmJ0ZkVlK1lM?=
- =?gb2312?B?Y2lTenU0TFN3bi9nR0R6NGhRanZnR2tBclU1b2h2UXdFdXAvV1Nnenc4YUhm?=
- =?gb2312?B?c1hqY0x0SU84alZ6aEdOSW9lbG4xK3k2ODd6ZmxheHFrRDJNa2czdWw1amNU?=
- =?gb2312?B?TGJhUHJnWWZoalh5RjBHeWM5T0ltWVJQOHlDWnpHcG9NY0dxdHpocGVEQ2hY?=
- =?gb2312?B?TDdNcmdPU2dGb2JNZ1pZL1pBcHJPY3pocEpQNE9ZMTQzL0IxUEVYWi9yUWxX?=
- =?gb2312?B?aWkxUWUwU1J4ekJHOFNGV0ZYRURRNGl2UmliSDk3ZVFvTWdQYVdnKzUrT0Qy?=
- =?gb2312?B?UG5YZG0zdDUvdU0yWEdIM3NhQ3NSWTE0dis3Vkk1MHh0VklsS1BFdzBldmxz?=
- =?gb2312?B?ait0dVZ1cGRncnY3bkV6b04zenpoK0VHWFJpMmFwRnpjWkdhZFVpenN0VFpn?=
- =?gb2312?B?RElCdFZBTWY4WGROUlZQYXdSbmF6bTE4ZzJOVkJrTytIMVBKQnk1a3lJdlZD?=
- =?gb2312?Q?lCrbX75UOkMSb/LTv4=3D?=
-x-ms-exchange-antispam-messagedata-chunkcount: 1
-x-ms-exchange-antispam-messagedata-0:
- =?gb2312?B?d2R1aFcyRXJ3OEUzZHZHakhIUXZCK3R5Q0ROOTNnRGZTcDJvRi9nOUlRQTEy?=
- =?gb2312?B?WEdJdTdZTEI0N3FjR0VLUFpXN1BvUEdSYUxMcG9BM2t2VkhUM0ZCcnZUazBi?=
- =?gb2312?B?cUFKOEtyNWpHVzVSZ2xidVlTd1BtZFJubHpSdWVCa0ZsVXh4dXlyek5NM2xY?=
- =?gb2312?B?U21NU0RJMGdRcEc3QkFjSzM2OXFsbFplNUUzd2V2dHROWWNFVEFuekxJL2lR?=
- =?gb2312?B?Z2RFaUlvRVN6eDRVNThvRUVPNVN3VS9kelRveHNaSk5zbEYwZTNvR3dHaFlh?=
- =?gb2312?B?K1crcnRwWFpXV3dMKzE2YnRLSUtVWmc0LyszQTk1QVY3Q0xscEFOMXgxblBX?=
- =?gb2312?B?YS95VWxTdlV4dk1mbzlNYkpYYVNubnBJbEFnTEZHNndrTUFXSkFpTHcyRjcz?=
- =?gb2312?B?RDRZVGJmUE4rNTB3SW41S0hQd2loTmRISTc1Sk11blZ4U3VPdm1WYUlEUGww?=
- =?gb2312?B?RGp1aENBY25PUkR6aVhXTEVMeXFZSnI2NGE2djNUUTA3OGlrV3Q0RlpqNHQ0?=
- =?gb2312?B?RjJ5MGZ3a0ROT1pCYjFHNFJqanpMRHVaMi9hWlhPYzdrWXBOTEdpaTdSYTJZ?=
- =?gb2312?B?YlY1NFh0UWtucXBRQW0yckNjWUtaUXhjcW9UZ0ZmQlMzdWI1aG5UUWRBdE1W?=
- =?gb2312?B?eXpWZVA1OW81NzRXRGxKSC9TWWJiZzNtQUhhSUhLelp5dEdnbk5weTlJcVE3?=
- =?gb2312?B?MFdDZW5IQkJLN1VnOGRGemZQVm1MY3ZvUU5wSjFiVFNPSWRDNlJIZnFyR1ZL?=
- =?gb2312?B?YURWQU5lamdQV3F6MkdhQkdDZCtHTkJOQ3NlRytzdXRWenMxalNTTy8vdkZz?=
- =?gb2312?B?ejBDalRZNVp0allrMmxjT20vUUlOQTVFQkFlcHI3aHJqZkhmb2xWZkhnT2lY?=
- =?gb2312?B?dlFPR0hOQjBxTEl3WnFISk0ybGt2TElPYU1BZWxoUHZjL0ZieFJwa3FNTEFP?=
- =?gb2312?B?cXdFRk5SRUZReUxMM3pzaUhtcmp3akFjNVRyNVJDb205bzYzMGNheWUvT2gr?=
- =?gb2312?B?WHVGL2I4ZEVwUU1yemZjQjltQWFib3BFTWQ1Slg2UXVPVzd5Z2VkTG10UXV6?=
- =?gb2312?B?UVplK2pHTWRkT1dndnFqSmg4M2FndjJ3UTBqRGhYcUV4ZGhxYUhpM1Q4NFh1?=
- =?gb2312?B?ZlUwNXRRNVMwMllzTm9KUmVkMHdsaWsvU3F2TloyZkpiL25ndjg3NkZESFR3?=
- =?gb2312?B?ejhiUkJpS285WXVNelhqUHg4YTc0dnMwbXhGdHZ0WTQrUC93WS9lMzFKcW1s?=
- =?gb2312?B?Z2tiVmw2YkFNOS8rUUZxYXdUMlcwR0h4cGJENHNXeVU3VnVNTFVUMzgra291?=
- =?gb2312?B?WlM3K2xUWGJiNmMzVnBzNFlIUGRQRTFRTG5XOFF0TzZtbXhIMHV3bGJ4a2VN?=
- =?gb2312?B?ZHFqcnFKaFFpZURmc3hOeUJoTWZuamtXd1dWQ0Z0aUordDJ5QjVpYzhPNjM0?=
- =?gb2312?B?Q1dxM3hUT0F2RFcwSXNkQndtSWJhdXZPaFlBRExqZWRpemVXR1A5a0ZQTThI?=
- =?gb2312?B?MWY2bjdzQlR3NXRBQ2szaU1NWkxDbEZHcU11VVg3MURVUXVFTDlBZDlDWVJR?=
- =?gb2312?B?b1Jjek1ha2RVcUd5WFNmTTdrRUQzUU9ielhrOWJxOVIrc0txWUhmZmw2WHZr?=
- =?gb2312?B?OStydldoSmp6K2ZSNVVyL2pMNmlVQW9vU2FqRlcvMXRHMWhPTzVnMWc3eU1U?=
- =?gb2312?B?dk5ZSkZzTGllZHIxVHNCOEMyNVBVR2RRUXhhYUNpV0M1Tnk3aW5GTDVBMTZ5?=
- =?gb2312?B?eTZIUTFrUUtPRDVhWU92OERrVytpN0J0RXRRdElNVFdmM2cwUGJ2dEt6Vmor?=
- =?gb2312?B?SmhxMzd4UFhPdjJmL2tTTFpCVHNQTThhVFV1U1l3cHQ1WXQ1TE5EU3ZkSXgr?=
- =?gb2312?Q?GLrj7d1ExwUCH?=
-Content-Type: text/plain; charset="gb2312"
-Content-Transfer-Encoding: base64
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=WTlP/Md9
+Received: by mail-qv1-f51.google.com with SMTP id 6a1803df08f44-921d1820958so31300716d6.1
+        for <linux-kernel@vger.kernel.org>; Sun, 13 Dec 2026 19:28:06 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1797218886; x=1797823686; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:in-reply-to:from
+         :content-language:references:cc:to:subject:user-agent:mime-version
+         :date:message-id:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=uCbxhtEFsJMI6BrmSDXH74hg69CtLSdRZrl0OZ/VriI=;
+        b=WTlP/Md9pfzbfMklhk0jvoM4qWheMof+JP81RCFQ7RcpwpEcvqXtkgi7lb92CxUNa6
+         4nLFOpd5vDvcAgVwiqoTodjTaNkENJvRh3PC58mG9mY61PtdTMeBUA3DFKP6WPYScBKj
+         okU8DC0HxGijn6AlgU5mWfpH5l2ve+WgOljjCyKDaKx+N/RJHv+23Kgk2RSYpV9THckk
+         eICOPar6AD6AisFPZVuwgoFAkbqRlkKDufknqgXbYgfNS8qvDZns82XdyVWbgTZ0cc3J
+         KG8Gvm7fp486DBELHdYVGtda/LQnG6vfxM/R/55XNTh2XtKezAI48sPM4EcAMjZyvAjt
+         hSeg==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797218886; x=1797823686;
+        h=content-transfer-encoding:content-type:in-reply-to:from
+         :content-language:references:cc:to:subject:user-agent:mime-version
+         :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=uCbxhtEFsJMI6BrmSDXH74hg69CtLSdRZrl0OZ/VriI=;
+        b=URtsRV5XYvzdJ0Cl+1CrikIP4CjfSEeOTrXHqhsMF98J4nRRiGldHrgkxDq29lJmkb
+         5NbegCWgNOBg6g/H29/1W3LIjCX2qwKEN8EYZFzykTFPwc1NWW1AeG6VB7n3eljlwuK1
+         AEfG8ybyOi8xhr78ksb+UnPC/pKayYeOTTL/367TdksUjG4MAEHbd7xAj05VHZHa6Oug
+         zFntjQSfYKbKHlZjchiRNZzZH/0Md1jSSLvx5UZVUdH74q0lx+Ymm/ui+INVNiudS1aT
+         qG2finHfLW9TGNCZB7UCbG1nosc9MkltX2ccw+8VWh5Pulx0fayJNjmwHYetAHs2TjN+
+         yXJQ==
+X-Forwarded-Encrypted: i=1; AL+hErHITqFZdFeszZxpGMT81M/cwiUVBrTebn0Py+36RjpXd05Davqn4hfZvHDqYkFwQ7NSbcIse4VqjqszxHY=@vger.kernel.org
+X-Gm-Message-State: AB4q+uGKmHQyiXRLenPvGvml8aAwWVPBTErmtGuW5tVaNxLELNbr74lH
+	SdgbWqJnL6KRQV4LrZjUbOLkP1RaFREh3ZI5YCnROGFA4X77HEQj+Fhd
+X-Gm-Gg: AZFdTZcA0x3o+T8DPQ25MC44J9JvZMUUIvMwnL/RK2xyBDX1wvdD/u2NLuDIlMqPM9q
+	hQmDkDqOyVjKGL++K/bJdkiRWvBXFt7N1JlxaoM+Z947lGTGSA+9wBeMQch/EgPNHd3MK/2jlfo
+	jZ5541TKZjDXzBr3NuZfNfkf9ZDqlpA/ed4AXtCRWFC0j2BkcbOGAq1JYbmTNW4P0gH8N/zCDOP
+	/5gTH+Dyy4+lEYkrpxU1wG2PS5jC6wg3ZEPrxnux28o/rt53no2bRPO3gNiBFYyeucZ+c5s8Mqk
+	QmQvp2ziI3HeNdlvCTJmNf6hmS/RwDBesMKe5xZ8hejvyn7t3N3Xignj1fZ4N55FjDj1Ycug0Kv
+	P3dHtMOltDYwW0sjZJwX5q+6DPIPrWO4qU6iadOZgEl7gtELfTrkCPW7IwN43dFYkYjvkP66Jmt
+	2OfyN3K/CI3LNRrlrgxDssg5tzyswULtjyT8rdFNpOSUAuk+LBpmFtmetHkkhSR/ibEy+Ywbxv9
+	dic2CpLFFnJGDjP5NKTa2MF9YtOzfADdXY3cMm05apMANoYYN4LdHSExN4rE6qZjCb44zsAcZY8
+	DS2XBySOPvct5VITJMh7GqIO+MGQyBop4u0PxhWAfyXsM+fCWkaGEhQahCuPStsYeu9CkTLT9vD
+	zMPe35IWX1sirVC5KxcYCO15dxAGc5TG3UfEjmARLXZAy2prRC9wP/w==
+X-Received: by 2002:a05:6214:3003:b0:921:4321:f5d6 with SMTP id 6a1803df08f44-923f3e5931emr110257006d6.34.1797218885790;
+        Sun, 13 Dec 2026 19:28:05 -0800 (PST)
+Received: from ?IPV6:2600:4040:5abf:f200::9dd? ([2600:4040:5abf:f200::9dd])
+        by smtp.gmail.com with ESMTPSA id 6a1803df08f44-9240795af58sm26776976d6.2.2026.12.13.19.28.05
+        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+        Sun, 13 Dec 2026 19:28:05 -0800 (PST)
+Message-ID: <bf94b11c-e901-41b0-9026-a7f6fd1a30bd@gmail.com>
+Date: Sun, 13 Dec 2026 22:28:04 -0500
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -169,103 +93,178 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-X-OriginatorOrg: outlook.com
-X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-AuthSource: DM5PR20MB2134.namprd20.prod.outlook.com
-X-MS-Exchange-CrossTenant-RMS-PersistedConsumerOrg: 00000000-0000-0000-0000-000000000000
-X-MS-Exchange-CrossTenant-Network-Message-Id: 6109c0fc-a6ba-4e38-590a-08df599233e0
-X-MS-Exchange-CrossTenant-originalarrivaltime: 14 Dec 2026 03:27:38.0193
- (UTC)
-X-MS-Exchange-CrossTenant-fromentityheader: Hosted
-X-MS-Exchange-CrossTenant-id: 84df9e7f-e9f6-40af-b435-aaaaaaaaaaaa
-X-MS-Exchange-CrossTenant-rms-persistedconsumerorg: 00000000-0000-0000-0000-000000000000
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: MN0PR20MB7242
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH v2] power: supply: surface_battery: report the UEFI
+ battery limit
+To: Emfox Zhou <emfox@debian.org>, Sebastian Reichel <sre@kernel.org>,
+ Maximilian Luz <luzmaximilian@gmail.com>
+Cc: linux-pm@vger.kernel.org, platform-driver-x86@vger.kernel.org,
+ linux-kernel@vger.kernel.org
+References: <20261214023745.1772069-1-emfox@debian.org>
+Content-Language: en-US
+From: Haipeng Lin <jimmie.lin@gmail.com>
+In-Reply-To: <20261214023745.1772069-1-emfox@debian.org>
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 7bit
 
-RnJvbTogbHVuYSBsaXRlIDxuaWNvbGViYXJuZXM2MTAyQG91dGxvb2suY29tPgoKY2FsY3VsYXRl
-X2JveF9hZGRyKCkgY29tcHV0ZXMgb2Zmc2V0X29mX2dyb3VwIGFzCmxlbiAtICgodGhpc19ncm91
-cCArIDEpICogNCkgd2hlbiBRVUlSS19MU1czMl9JU19GSVJTVCBpcyBjbGVhci4gV2hlbgpsZW4g
-aXMgbm90IGEgbXVsdGlwbGUgb2YgNCwgYnl0ZXMgaW4gdGhlIHRydW5jYXRlZCBtb3N0IHNpZ25p
-ZmljYW50Cmdyb3VwIHNhdGlzZnkgKHRoaXNfZ3JvdXAgKyAxKSAqIDQgPiBsZW4uIFRoZSBzdWJ0
-cmFjdGlvbiB0aGVuCnVuZGVyZmxvd3Mgc2l6ZV90LgoKV2l0aCBRVUlSS19MSVRUTEVfRU5ESUFO
-IHNldCwgYWRkaW5nIG9mZnNldF9pbl9ncm91cCBwcm9kdWNlcyBhIHdyYXBwZWQKaW5kZXggYmVm
-b3JlIHBidWYuIF9fcGFjaygpIGFuZCBfX3VucGFjaygpIHRoZW4gYWNjZXNzIG1lbW9yeSBiZWZv
-cmUKcGJ1ZiBhbmQgc2hpZnQgdGhlIHJlbWFpbmluZyBieXRlcyBvZiB0aGF0IGdyb3VwLiBXaXRo
-b3V0ClFVSVJLX0xJVFRMRV9FTkRJQU4sIHRoZSB1bmRlcmZsb3cgY2FuY2VscyBkdXJpbmcgdW5z
-aWduZWQgd3JhcGFyb3VuZAphbmQgbGVhdmVzIHRoZSBjb21wdXRlZCBvZmZzZXQgaW5zaWRlIHBi
-dWYuCgpDb21wdXRlIGdyb3VwX3NpemUgYXMgbWluKDQsIGxlbiAtIHRoaXNfZ3JvdXAgKiA0KSBi
-ZWZvcmUgc2VsZWN0aW5nCm9mZnNldF9vZl9ncm91cC4gV2hlbiBRVUlSS19MU1czMl9JU19GSVJT
-VCBpcyBjbGVhciwgc2V0Cm9mZnNldF9vZl9ncm91cCB0byBsZW4gLSB0aGlzX2dyb3VwICogNCAt
-IGdyb3VwX3NpemUuIEV2ZXJ5IGNvbXB1dGVkCmFkZHJlc3Mgc3RheXMgaW5zaWRlIHBidWYsIGFu
-ZCBsYXlvdXRzIGZvciA0LWJ5dGUtYWxpZ25lZCBidWZmZXJzLApRVUlSS19MU1czMl9JU19GSVJT
-VCwgYW5kIGJpZy1lbmRpYW4gd29yZHMgc3RheSB1bmNoYW5nZWQuCgpBZGQgS1VuaXQgdGVzdCBj
-YXNlcyBmb3Igbm9uLTQtYnl0ZS1hbGlnbmVkIGJ1ZmZlcnMgdG91Y2hpbmcgdGhlCnRydW5jYXRl
-ZCBtb3N0IHNpZ25pZmljYW50IGdyb3VwLgoKQXNzaXN0ZWQgYnkgQW50aWdyYXZpdHkgYW5kIEdl
-bWluaSBmb3IgcGF0Y2ggZHJhZnRpbmcgYW5kIFFFTVUgdGVzdGluZy4KCkZpeGVzOiBhNjM2YmE1
-ZTg2ODIgKCJsaWI6IHBhY2tpbmc6IGFkanVzdCBkZWZpbml0aW9ucyBhbmQgaW1wbGVtZW50YXRp
-b24gZm9yIGFyYml0cmFyeSBidWZmZXIgbGVuZ3RocyIpClNpZ25lZC1vZmYtYnk6IGx1bmEgbGl0
-ZSA8bmljb2xlYmFybmVzNjEwMkBvdXRsb29rLmNvbT4KLS0tClRlc3RlZCBvbiBSSVNDLVYgUUVN
-VSB2aXJ0IHdpdGggS0FTQU4gYW5kIGxvY2tkZXAgZW5hYmxlZDsgYWxsIDkyCnBhY2tpbmcgS1Vu
-aXQgdGVzdCBjYXNlcyBwYXNzLgoKIGxpYi9wYWNraW5nLmMgICAgICB8ICA2ICstLQogbGliL3Bh
-Y2tpbmdfdGVzdC5jIHwgOTMgKysrKysrKysrKysrKysrKysrKysrKysrKysrKysrKysrKysrKysr
-KysrKysrKwogMiBmaWxlcyBjaGFuZ2VkLCA5NSBpbnNlcnRpb25zKCspLCA0IGRlbGV0aW9ucygt
-KQoKZGlmZiAtLWdpdCBhL2xpYi9wYWNraW5nLmMgYi9saWIvcGFja2luZy5jCmluZGV4IGJiMTY0
-M2Q5ZS4uOGRhZjE5NDg5IDEwMDY0NAotLS0gYS9saWIvcGFja2luZy5jCisrKyBiL2xpYi9wYWNr
-aW5nLmMKQEAgLTYxLDE0ICs2MSwxMiBAQAogc3RhdGljIHNpemVfdCBjYWxjdWxhdGVfYm94X2Fk
-ZHIoc2l6ZV90IGJveCwgc2l6ZV90IGxlbiwgdTggcXVpcmtzKQogewogCXNpemVfdCBvZmZzZXRf
-b2ZfZ3JvdXAsIG9mZnNldF9pbl9ncm91cCwgdGhpc19ncm91cCA9IGJveCAvIDQ7Ci0Jc2l6ZV90
-IGdyb3VwX3NpemU7CisJc2l6ZV90IGdyb3VwX3NpemUgPSBtaW4oNCwgbGVuIC0gdGhpc19ncm91
-cCAqIDQpOwogCiAJaWYgKHF1aXJrcyAmIFFVSVJLX0xTVzMyX0lTX0ZJUlNUKQogCQlvZmZzZXRf
-b2ZfZ3JvdXAgPSB0aGlzX2dyb3VwICogNDsKIAllbHNlCi0JCW9mZnNldF9vZl9ncm91cCA9IGxl
-biAtICgodGhpc19ncm91cCArIDEpICogNCk7Ci0KLQlncm91cF9zaXplID0gbWluKDQsIGxlbiAt
-IG9mZnNldF9vZl9ncm91cCk7CisJCW9mZnNldF9vZl9ncm91cCA9IGxlbiAtIHRoaXNfZ3JvdXAg
-KiA0IC0gZ3JvdXBfc2l6ZTsKIAogCWlmIChxdWlya3MgJiBRVUlSS19MSVRUTEVfRU5ESUFOKQog
-CQlvZmZzZXRfaW5fZ3JvdXAgPSBib3ggLSB0aGlzX2dyb3VwICogNDsKZGlmZiAtLWdpdCBhL2xp
-Yi9wYWNraW5nX3Rlc3QuYyBiL2xpYi9wYWNraW5nX3Rlc3QuYwppbmRleCBjZTNiODNkMzMuLjMz
-ZTY5YmMzZCAxMDA2NDQKLS0tIGEvbGliL3BhY2tpbmdfdGVzdC5jCisrKyBiL2xpYi9wYWNraW5n
-X3Rlc3QuYwpAQCAtMzY0LDYgKzM2NCw5OSBAQCBzdGF0aWMgY29uc3Qgc3RydWN0IHBhY2tpbmdf
-dGVzdF9jYXNlIGNhc2VzW10gPSB7CiAJCS5lbmRfYml0ID0gNDMsCiAJCS5xdWlya3MgPSBRVUlS
-S19NU0JfT05fVEhFX1JJR0hUIHwgUVVJUktfTFNXMzJfSVNfRklSU1QgfCBRVUlSS19MSVRUTEVf
-RU5ESUFOLAogCX0sCisJLyogVGhlc2UgdGVzdHMgcGFjayBhbmQgdW5wYWNrIGZpZWxkcyB0b3Vj
-aGluZyB0aGUgdHJ1bmNhdGVkIG1vc3QKKwkgKiBzaWduaWZpY2FudCBncm91cCBvZiBub24tNC1i
-eXRlLWFsaWduZWQgYnVmZmVycy4KKwkgKi8KKwl7CisJCS5kZXNjID0gImxpdHRsZSBlbmRpYW4g
-d29yZHMsIDEgYnl0ZSIsCisJCVBCVUYoMHhhYiksCisJCS51dmFsID0gMHhhYiwKKwkJLnN0YXJ0
-X2JpdCA9IDcsCisJCS5lbmRfYml0ID0gMCwKKwkJLnF1aXJrcyA9IFFVSVJLX0xJVFRMRV9FTkRJ
-QU4sCisJfSwKKwl7CisJCS5kZXNjID0gImxpdHRsZSBlbmRpYW4gd29yZHMsIDIgYnl0ZXMiLAor
-CQlQQlVGKDB4Y2QsIDB4YWIpLAorCQkudXZhbCA9IDB4YWJjZCwKKwkJLnN0YXJ0X2JpdCA9IDE1
-LAorCQkuZW5kX2JpdCA9IDAsCisJCS5xdWlya3MgPSBRVUlSS19MSVRUTEVfRU5ESUFOLAorCX0s
-CisJeworCQkuZGVzYyA9ICJsaXR0bGUgZW5kaWFuIHdvcmRzLCAzIGJ5dGVzIiwKKwkJUEJVRigw
-eGVmLCAweGNkLCAweGFiKSwKKwkJLnV2YWwgPSAweGFiY2RlZiwKKwkJLnN0YXJ0X2JpdCA9IDIz
-LAorCQkuZW5kX2JpdCA9IDAsCisJCS5xdWlya3MgPSBRVUlSS19MSVRUTEVfRU5ESUFOLAorCX0s
-CisJeworCQkuZGVzYyA9ICJsaXR0bGUgZW5kaWFuIHdvcmRzLCA1IGJ5dGVzIiwKKwkJUEJVRigw
-eDExLCAweDU1LCAweDQ0LCAweDMzLCAweDIyKSwKKwkJLnV2YWwgPSAweDExMjIzMzQ0NTUsCisJ
-CS5zdGFydF9iaXQgPSAzOSwKKwkJLmVuZF9iaXQgPSAwLAorCQkucXVpcmtzID0gUVVJUktfTElU
-VExFX0VORElBTiwKKwl9LAorCXsKKwkJLmRlc2MgPSAibGl0dGxlIGVuZGlhbiB3b3JkcywgNiBi
-eXRlcyIsCisJCVBCVUYoMHgyMiwgMHgxMSwgMHg2NiwgMHg1NSwgMHg0NCwgMHgzMyksCisJCS51
-dmFsID0gMHgxMTIyMzM0NDU1NjYsCisJCS5zdGFydF9iaXQgPSA0NywKKwkJLmVuZF9iaXQgPSAw
-LAorCQkucXVpcmtzID0gUVVJUktfTElUVExFX0VORElBTiwKKwl9LAorCXsKKwkJLmRlc2MgPSAi
-bGl0dGxlIGVuZGlhbiB3b3JkcywgNyBieXRlcyIsCisJCVBCVUYoMHgzMywgMHgyMiwgMHgxMSwg
-MHg3NywgMHg2NiwgMHg1NSwgMHg0NCksCisJCS51dmFsID0gMHgxMTIyMzM0NDU1NjY3NywKKwkJ
-LnN0YXJ0X2JpdCA9IDU1LAorCQkuZW5kX2JpdCA9IDAsCisJCS5xdWlya3MgPSBRVUlSS19MSVRU
-TEVfRU5ESUFOLAorCX0sCisJeworCQkuZGVzYyA9ICJsaXR0bGUgZW5kaWFuIHdvcmRzLCAxOCBi
-eXRlcywgdG9wIGJpdHMiLAorCQlQQlVGKDB4ZmUsIDB4Y2EsIDB4ZWYsIDB4YmUsIDB4YWQsIDB4
-ZGUsIDB4MDAsIDB4MDAsCisJCSAgICAgMHhmZSwgMHhjYSwgMHgwMCwgMHgwMCwgMHgwMCwgMHgw
-MCwgMHgwMCwgMHgwMCwKKwkJICAgICAweDAwLCAweDAwKSwKKwkJLnV2YWwgPSAweGNhZmVkZWFk
-YmVlZmNhZmUsCisJCS5zdGFydF9iaXQgPSAxNDMsCisJCS5lbmRfYml0ID0gODAsCisJCS5xdWly
-a3MgPSBRVUlSS19MSVRUTEVfRU5ESUFOLAorCX0sCisJeworCQkuZGVzYyA9ICJtc2IgcmlnaHQg
-KyBsaXR0bGUgZW5kaWFuIHdvcmRzLCA3IGJ5dGVzIiwKKwkJUEJVRigweGNjLCAweDQ0LCAweDg4
-LCAweGVlLCAweDY2LCAweGFhLCAweDIyKSwKKwkJLnV2YWwgPSAweDExMjIzMzQ0NTU2Njc3LAor
-CQkuc3RhcnRfYml0ID0gNTUsCisJCS5lbmRfYml0ID0gMCwKKwkJLnF1aXJrcyA9IFFVSVJLX01T
-Ql9PTl9USEVfUklHSFQgfCBRVUlSS19MSVRUTEVfRU5ESUFOLAorCX0sCisJeworCQkuZGVzYyA9
-ICJubyBxdWlya3MsIDcgYnl0ZXMiLAorCQlQQlVGKDB4MTEsIDB4MjIsIDB4MzMsIDB4NDQsIDB4
-NTUsIDB4NjYsIDB4NzcpLAorCQkudXZhbCA9IDB4MTEyMjMzNDQ1NTY2NzcsCisJCS5zdGFydF9i
-aXQgPSA1NSwKKwkJLmVuZF9iaXQgPSAwLAorCQkucXVpcmtzID0gTk9fUVVJUktTLAorCX0sCisJ
-eworCQkuZGVzYyA9ICJsc3czMiBmaXJzdCwgNyBieXRlcyIsCisJCVBCVUYoMHg0NCwgMHg1NSwg
-MHg2NiwgMHg3NywgMHgxMSwgMHgyMiwgMHgzMyksCisJCS51dmFsID0gMHgxMTIyMzM0NDU1NjY3
-NywKKwkJLnN0YXJ0X2JpdCA9IDU1LAorCQkuZW5kX2JpdCA9IDAsCisJCS5xdWlya3MgPSBRVUlS
-S19MU1czMl9JU19GSVJTVCwKKwl9LAorCXsKKwkJLmRlc2MgPSAibHN3MzIgZmlyc3QgKyBsaXR0
-bGUgZW5kaWFuIHdvcmRzLCA3IGJ5dGVzIiwKKwkJUEJVRigweDc3LCAweDY2LCAweDU1LCAweDQ0
-LCAweDMzLCAweDIyLCAweDExKSwKKwkJLnV2YWwgPSAweDExMjIzMzQ0NTU2Njc3LAorCQkuc3Rh
-cnRfYml0ID0gNTUsCisJCS5lbmRfYml0ID0gMCwKKwkJLnF1aXJrcyA9IFFVSVJLX0xTVzMyX0lT
-X0ZJUlNUIHwgUVVJUktfTElUVExFX0VORElBTiwKKwl9LAogfTsKIAogS1VOSVRfQVJSQVlfUEFS
-QU1fREVTQyhwYWNraW5nLCBjYXNlcywgZGVzYyk7CgpiYXNlLWNvbW1pdDogZTFhOTNjMTkxODMw
-Njc0OGE0NGNiYTkzZmRiM2FjYzBjYmZjMmM2OAo=
+On 12/13/26 9:37 PM, Emfox Zhou wrote:
+> The Surface UEFI battery limit is a firmware setting: when it is enabled
+> the EC stops charging at 50%, when it is disabled it charges to 100%.  The
+> setting can only be changed in UEFI setup; the OS cannot change it.
+> 
+> Read the enable flag once at probe and report the state as a read-only
+> charge type: Long Life when enabled and Standard when disabled.  Do not
+> advertise charge_types, which UPower would interpret as a writable charge
+> threshold.  If the UEFI variable is absent or cannot be read, return
+> -ENODATA from the property so the battery uevent is not failed.
+> 
+> Tested on a Surface Pro 8 (disabled: Standard; the EC discharges to 50%)
+> and a Surface Pro 11 (Snapdragon, X1P-64) test reports both states as
+> Standard/Long Life.
+> 
+> Signed-off-by: Emfox Zhou <emfox@debian.org>
+> ---
+> 
+> Changes in v2:
+> - Read the UEFI variable once at probe instead of on each property access.
+> - Return only 0, -ENODATA, or -ENODEV, so a missing variable cannot fail the battery uevent.
+> - Drop charge_types/CHARGE_TYPES so UPower does not treat it as a writable threshold.
+> - Drop the unrelated BAT_PROT event change.
+> Link: https://lore.kernel.org/all/20261212093809.505987-1-emfox@debian.org/
+> 
+>  drivers/power/supply/Kconfig           |  1 +
+>  drivers/power/supply/surface_battery.c | 56 ++++++++++++++++++++++++++
+>  2 files changed, 57 insertions(+)
+> 
+> diff --git a/drivers/power/supply/Kconfig b/drivers/power/supply/Kconfig
+> index ee7dc5f26..49b34e118 100644
+> --- a/drivers/power/supply/Kconfig
+> +++ b/drivers/power/supply/Kconfig
+> @@ -1117,6 +1117,7 @@ config BATTERY_ACER_A500
+>  config BATTERY_SURFACE
+>  	tristate "Battery driver for 7th-generation Microsoft Surface devices"
+>  	depends on SURFACE_AGGREGATOR_REGISTRY
+> +	depends on EFI
+>  	help
+>  	  Driver for battery devices connected via/managed by the Surface System
+>  	  Aggregator Module (SSAM).
+> diff --git a/drivers/power/supply/surface_battery.c b/drivers/power/supply/surface_battery.c
+> index dac19932c..b64590dc1 100644
+> --- a/drivers/power/supply/surface_battery.c
+> +++ b/drivers/power/supply/surface_battery.c
+> @@ -7,6 +7,7 @@
+>   */
+>  
+>  #include <linux/unaligned.h>
+> +#include <linux/efi.h>
+>  #include <linux/jiffies.h>
+>  #include <linux/kernel.h>
+>  #include <linux/module.h>
+> @@ -108,6 +109,41 @@ SSAM_DEFINE_SYNC_REQUEST_CL_W(ssam_bat_set_btp, __le32, {
+>  	.command_id      = 0x04,
+>  });
+>  
+> +/*
+> + * The Surface UEFI battery limit is a UEFI variable, not an SSAM request: the
+> + * EC only implements the policy and exposes the resulting state through the
+> + * protection event.  The variable holds a single enable flag; the limit itself
+> + * is fixed at 50% by the firmware.
+> + */
+> +#define SPWR_BATTERY_LIMIT_GUID \
+> +	EFI_GUID(0x41d9f172, 0xa9e9, 0x4f9f, 0x81, 0xa9, 0x13, 0x3e, 0x2d, \
+> +		 0x59, 0x02, 0xd4)
+> +#define SPWR_BATTERY_LIMIT_NAME	u"BatteryLimitEnable"
+> +
+> +static int spwr_battery_get_uefi_limit(bool *enabled)
+> +{
+> +	efi_guid_t guid = SPWR_BATTERY_LIMIT_GUID;
+> +	efi_char16_t name[] = SPWR_BATTERY_LIMIT_NAME;
+> +	unsigned long size = 16;
+> +	u32 attr;
+> +	u8 data[16];
+> +	efi_status_t status;
+> +	int ret;
+> +
+> +	ret = efivar_lock();
+> +	if (ret)
+> +		return -ENODATA;
+> +
+> +	status = efivar_get_variable(name, &guid, &attr, &size, data);
+> +	efivar_unlock();
+> +
+> +	if (status != EFI_SUCCESS || size < sizeof(u64))
+> +		return -ENODATA;
+> +
+> +	*enabled = get_unaligned_le64(data) != 0;
+> +	return 0;
+> +}
+> +
+>  
+>  /* -- Device structures. ---------------------------------------------------- */
+>  
+> @@ -134,6 +170,9 @@ struct spwr_battery_device {
+>  	struct spwr_bix bix;
+>  	struct spwr_bst bst;
+>  	u32 alarm;
+> +
+> +	bool limit_supported;
+> +	bool limit_enabled;
+>  };
+>  
+>  
+> @@ -438,6 +477,7 @@ static const enum power_supply_property spwr_battery_props_chg[] = {
+>  	POWER_SUPPLY_PROP_CHARGE_NOW,
+>  	POWER_SUPPLY_PROP_CAPACITY,
+>  	POWER_SUPPLY_PROP_CAPACITY_LEVEL,
+> +	POWER_SUPPLY_PROP_CHARGE_TYPE,
+>  	POWER_SUPPLY_PROP_MODEL_NAME,
+>  	POWER_SUPPLY_PROP_MANUFACTURER,
+>  	POWER_SUPPLY_PROP_SERIAL_NUMBER,
+> @@ -456,6 +496,7 @@ static const enum power_supply_property spwr_battery_props_eng[] = {
+>  	POWER_SUPPLY_PROP_ENERGY_NOW,
+>  	POWER_SUPPLY_PROP_CAPACITY,
+>  	POWER_SUPPLY_PROP_CAPACITY_LEVEL,
+> +	POWER_SUPPLY_PROP_CHARGE_TYPE,
+>  	POWER_SUPPLY_PROP_MODEL_NAME,
+>  	POWER_SUPPLY_PROP_MANUFACTURER,
+>  	POWER_SUPPLY_PROP_SERIAL_NUMBER,
+> @@ -580,6 +621,15 @@ static int spwr_battery_get_property(struct power_supply *psy, enum power_supply
+>  			status = -ENODATA;
+>  		break;
+>  
+> +	case POWER_SUPPLY_PROP_CHARGE_TYPE:
+> +		if (!bat->limit_supported) {
+> +			status = -ENODATA;
+> +			break;
+> +		}
+> +		val->intval = bat->limit_enabled ? POWER_SUPPLY_CHARGE_TYPE_LONGLIFE
+> +						 : POWER_SUPPLY_CHARGE_TYPE_STANDARD;
+> +		break;
+> +
+>  	case POWER_SUPPLY_PROP_VOLTAGE_MIN_DESIGN:
+>  		value = get_unaligned_le32(&bat->bix.design_voltage);
+>  		if (value != SPWR_BATTERY_VALUE_UNKNOWN)
+> @@ -776,6 +826,10 @@ static int spwr_battery_register(struct spwr_battery_device *bat)
+>  
+>  	mutex_unlock(&bat->lock);
+>  
+> +	bat->limit_supported = !spwr_battery_get_uefi_limit(&bat->limit_enabled);
+> +	if (!bat->limit_supported)
+> +		dev_dbg(&bat->sdev->dev, "UEFI battery limit not available\n");
+> +
+>  	bat->psy_desc.external_power_changed = spwr_external_power_changed;
+>  
+>  	switch (get_unaligned_le32(&bat->bix.power_unit)) {
+> @@ -875,6 +929,8 @@ static struct ssam_device_driver surface_battery_driver = {
+>  };
+>  module_ssam_device_driver(surface_battery_driver);
+>  
+> +MODULE_IMPORT_NS("EFIVAR");
+> +
+>  MODULE_AUTHOR("Maximilian Luz <luzmaximilian@gmail.com>");
+>  MODULE_DESCRIPTION("Battery driver for Surface System Aggregator Module");
+>  MODULE_LICENSE("GPL");
+> 
+> base-commit: 292ac9b693fa0ccb541abb54c60a8507507ce364
+
+Tested-by: Haipeng Lin <jimmie.lin@gmail.com> # Surface Pro 11 (Snapdragon)
