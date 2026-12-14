@@ -1,102 +1,87 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.176
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.208.54
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797264895;
-	b=Qc3mRwMs76gpsXYnCQWqUHA3XJHA4mJ0pJcvLyxz+PbS1cWgnZQlgEJOHhYIj/NC3VrS
-	 /HldQmwCkNDw3Oi5nVRKywWhu4VmNZ9QXwLpeH0RhQEi6gjuyoriTVCKgN30VdbHieL0b
-	 fwqbcMKruQ96uAWnNogPhI1J98UiUomVCT7H64Xoa9dcL2aAZaYIzTctvt1e30cSD6FVy
-	 3bLctUBMk5Tv/tD/UC31N2VbNrJ5Pq9zdDFnml6EAYfKLoQlTKKJFrSqiV38od4xA34qZ
-	 59YH7tvMxvaXmyKfSgojaFRxNwBxOVOyU/ZFSsUzj0v70Dn/XlMoBriWbCjygXxW4UQ==
+	t=1797264900;
+	b=XAJXbDBG5Dz4pYa6cqC6ZNsgIrsRox6gc+OMoDMVtRhiKCrN0ZHBlAcgheliOCErctFE
+	 dMzetWEn04MeLyWWFtCBVYunOYhbjhJY7lDjUHLnpLqBjQgmHEJMnn6ns8ZpxaFKCLvRH
+	 l91dQ9Ck2huiYP9ubqW7rN/9GpsB0pBwL4+n9O4aN0h71LUhZTMjXtWBF5jlXlP1O4uuZ
+	 CmW/biOWucb2ZaOYKbNIxySvyCxfI/qPYYZqmojtpXUth8ZssoYGHDe5WpAAOo7OJqNgh
+	 lka6X0xgtS4phT7lMSktPVjF9rSq+nlNBc2xnhysNisMMwf5bV7Q1GJjWWhEmoe/hKQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797264895;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797264900;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Date:From:To:Cc:Subject:Message-ID:References:MIME-Version:
-	 Content-Type:Content-Disposition:In-Reply-To;
-	bh=+xAy7oi9lLopUUiqaKZONDHU/BGk0CIB0/9FSsupFKs=;
-	b=ewAYzt+vcZbA196n7zrIPh+zPD1CRcdEXJy3nzdPS5UKDL2Z6jf6LrzRBzd8nxB2vJVX
-	 fgj5ryivAXieGE0pBW1kzQRcfbisvVeLzw7h6krTiE3NR+MKFN33Ybcxexw8OuR75ym4B
-	 R12E97yStMOgkvrx6sXFufl2xZG6Yg580aQfF9S4hx+WQVJ+H4PKtV6hfy/5WH4s45vxg
-	 0iNUCJSrHizLrUgKW6VxDIkA2yUCBPEEzIULwjxRg8OSzI9uNytfGzPExRwgaHQfG+TI1
-	 SsclwwD1jTZu0aQd0IBVdGVpLfQ4Lo6iQ65iCGtGBUfdB81bYrG1uXHhMUG/ToR9oMg==
+	 From:Date:Subject:MIME-Version:Content-Type:Content-Transfer-Encoding:
+	 Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer;
+	bh=2iePVs7W/UFbek5YzPTPzW18MzlfAS9mI0C1QZEPF1A=;
+	b=LvNx+miB/sk7dWtaion1WjeRDrFeINZzilwQYn4O87jU9BTRlM5lrK/8/+UGxGEYGmpS
+	 5NEqe3qHF3NvvivcWxS4ylvJpLeKYdO1fFwItT9MDpaTksB+z0TxgYO/mJhN+JQxF2efg
+	 V1hb2CzzyVS3+ycrG0sK/5KH8s1ZS4HuBTdKR9SNgiBM9oNE0SJjGEO750EpAfApquHny
+	 7g+ezC+ad4ZrQXVbM+ZqFs3+MGVrhbPn8O+4zFURoPgns4trNT3TOv6zvQU+EP09wOCJc
+	 KZw9kqHv2esE6qnSIiMNont2fi52fRdM++FW/gXJkXUEBRY2T+eAMoJ1gMxSxPyEDTg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=cmpxchg.org;
-	spf=pass smtp.mailfrom=cmpxchg.org;
-	dkim=pass header.d=cmpxchg.org header.i=@cmpxchg.org header.a=rsa-sha256 header.s=google header.b=FmXgEspM;
-	arc=none smtp.remote-ip=209.85.128.176
-Received: from mail-yw1-f176.google.com (mail-yw1-f176.google.com [209.85.128.176])
+	dmarc=pass header.from=linaro.org;
+	spf=pass smtp.mailfrom=linaro.org;
+	dkim=pass header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=aeHspYaX;
+	arc=none smtp.remote-ip=209.85.208.54
+Received: from mail-ed1-f54.google.com (mail-ed1-f54.google.com [209.85.208.54])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 62706606A32C
-	for <linux-kernel@vger.kernel.org>; Mon, 14 Dec 2026 16:14:54 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 62706606A32C
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=cmpxchg.org
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=cmpxchg.org
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DB6EA606A32D
+	for <linux-kernel@vger.kernel.org>; Mon, 14 Dec 2026 16:14:59 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org DB6EA606A32D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linaro.org
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linaro.org
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=cmpxchg.org header.i=@cmpxchg.org header.a=rsa-sha256 header.s=google header.b=FmXgEspM
-Received: by mail-yw1-f176.google.com with SMTP id 00721157ae682-8b5e346b658so33124107b3.3
-        for <linux-kernel@vger.kernel.org>; Mon, 14 Dec 2026 08:14:53 -0800 (PST)
+	dkim=pass (2048-bit key, unprotected) header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=aeHspYaX
+Received: by mail-ed1-f54.google.com with SMTP id 4fb4d7f45d1cf-6b86bbce3d1so3888723a12.0
+        for <linux-kernel@vger.kernel.org>; Mon, 14 Dec 2026 08:14:59 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=cmpxchg.org; s=google; t=1797264893; x=1797869693; darn=vger.kernel.org;
-        h=in-reply-to:content-disposition:content-type:mime-version
-         :references:message-id:subject:cc:to:from:date:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=+xAy7oi9lLopUUiqaKZONDHU/BGk0CIB0/9FSsupFKs=;
-        b=FmXgEspMTu76gmizYJuclO4Ot+VB/xDFhARSkd3aONzUZYZ0Xbe5DcfL9xli5dB2l7
-         BkZb7Dd28cP6h5HQV2OvRN5xdjBAS3qE/CiaIpdGuRBLFiN4sv5vSomRaOPU3UnE7cPL
-         q/6i2WtgoFaeYfBsWalrDZT7i4MP1RcmY1QpG9onfDswGo9B9Kr8nZFRSjALx4rJQ18I
-         JNvW2+sk98ib98+j5stwcx/e1EdxiZIQQhSsHVCoA/qu4lM0xvZipbZEL/Wr7yv/S67r
-         vf9tHLeZADHb3BhrsEc4mWFQ/8m+caM7s8vOO9XyZDGMCv1e2nMGiR0Q9odWNXka7M7W
-         pXCw==
+        d=linaro.org; s=google; t=1797264898; x=1797869698; darn=vger.kernel.org;
+        h=cc:to:message-id:content-transfer-encoding:content-type
+         :mime-version:subject:date:from:from:to:cc:subject:date:message-id
+         :reply-to:content-type;
+        bh=2iePVs7W/UFbek5YzPTPzW18MzlfAS9mI0C1QZEPF1A=;
+        b=aeHspYaXXiYNL3OFG6YjtVgNGwpIQjFH1uSad5Ltejg21QV3EbM2xR7AyE8/JZN5vh
+         22b4YqkbCN3tdkiZmK3ShoUV9on+YM0m2f0TBTx80u9llcb4ERBTTmIlcjKEtYo5mnTU
+         rHiE4sapzDbiJUH7iaTjrf/KbZFy1vF6vNOzDg8ATYLM9aWrWHgi38mCtK/FPpmESlKx
+         Y9E++Y+9U8COwKgpLnq3mkyKh+3BR26Uszoo7z75oxV5Fw7EUIgfvFJ0YDED1hnzokQx
+         oRt2hQr/xXEkyf9JjE96yG30S1SHp4qyvXX4sTsxOAcBzUQ5SQF9K8Zxy1wngc/pwwbb
+         v73A==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797264893; x=1797869693;
-        h=in-reply-to:content-disposition:content-type:mime-version
-         :references:message-id:subject:cc:to:from:date:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=+xAy7oi9lLopUUiqaKZONDHU/BGk0CIB0/9FSsupFKs=;
-        b=ci254NtodnJT2bmdE/YTW3CljY95ZqJdg/OfFOhUDmx6flrasDYdWaTBXzdmism36R
-         FB05ujDN3A6O5ss9lpqDCK7cshC9bThUO4ectVynoORJXCyBnmYGEswYV4POCxBlHnTp
-         Ak8L4/O3iApKmvbLYoYg2FPRKShX6fFCULz0zBb5zfcADr4kcXrc9bQMxCTo1dAIV2Yp
-         zG2qoPesnFtpoF50q68+7q1Ee2IbY2wW+1Axl5oQ5kDYKBvwtXyj5NAFg93xHcoWJSZH
-         zlJigjoEKs+H9Ag1sOb6n5fOupX9uemxF8cAoadcUu3QIvl/BkJVJYnkga+KQBX/dx+A
-         q/Yw==
-X-Forwarded-Encrypted: i=1; AL+hErFJRtzupgfpgUU1ZhjGeUE07TO/VuIzdBy5YaogJ7ZjHtVAju5NDhtYTTy8vALh8UEsLqTDoXqL5G2p7bY=@vger.kernel.org
-X-Gm-Message-State: AB4q+uGKmfbAeNGseaiwdTVry5h2fJDovouEPEpeZwNZuSDpIJp5XbBy
-	5zNqOXjz1FCwmed2l6Kj30lkC5UJUkg3ah96rtYMrIEFDAzePgaya5Zx0N13YWXFDL4=
-X-Gm-Gg: AZFdTZeyokLFI0f3guXSUFP4CEDjad98cUD6BDSrSwNrIDKHfMBQsvh1evlPOHZKVNb
-	cEQsx5axPx6XsIj+HiztZY/Cl/5gOLhRfIWG6m5Hk0yeWuytOqhYwpchLEsHkGCQZmZ/kQ7md02
-	r21VrpFw3OGUJL0R7YT2kMg+d4mVpPfrkt3cyL5znhP0S5VJmJ1o859jYZJmiMGR4VH4F6jjTDE
-	9tvZOV/b5AVyXie9xQsJWancV8/mLrOgXUxOraFX39bdutyBcYXuFm5kJ6yEUY6oZCgNG5/XRaE
-	sCv9pDIiccaGQwHMuFzFWQqP5SrO0cA5IE1lqYRJ15cmPgW5gSYm/xDIBYVUMKfNxYWc3btl0Mw
-	Nfcfvj6cBrVgwIn2FASWn62V8fzTjx/DU635ayanPLcCqnZ1JDRqt450XS+AXBB+MynSu+KXlrN
-	m4KwgdgMN07RAxw3YRVjgWlXqNjEwVotgo72gFnp0X0rgUvzSebHfAYcnrZ9F7A7gipQtE9Fcuo
-	a+1kdnyZhAHtB6ZrJ1Pscj7IewKrEEpAAw7l//z7nqONlninzRrPZ1/cVIAEDAIrJInq8/XYWGM
-	kLwiiRw8iV9WpNugIJG9c/kINB/zGoabVSPO39FklUREZSMXarvl3czvTACoBXGBGUcq5w==
-X-Received: by 2002:a05:690e:1207:b0:680:80fd:112b with SMTP id 956f58d0204a3-68080fd1223mr1479886d50.52.1797264893181;
-        Mon, 14 Dec 2026 08:14:53 -0800 (PST)
-Received: from localhost ([2605:8600:200:dc6:365a:60ff:fe62:ff29])
-        by smtp.gmail.com with ESMTPSA id 956f58d0204a3-6806965e2c0sm3173664d50.9.2026.12.14.08.14.52
+        d=1e100.net; s=20260707; t=1797264898; x=1797869698;
+        h=cc:to:message-id:content-transfer-encoding:content-type
+         :mime-version:subject:date:from:x-gm-gg:x-gm-message-state:from:to
+         :cc:subject:date:message-id:reply-to:content-type;
+        bh=2iePVs7W/UFbek5YzPTPzW18MzlfAS9mI0C1QZEPF1A=;
+        b=GuefCTKRSMh4jdcorzHLzofuRLU5iQDSooMrl50lB1xIZNgldGz+AKfXSLYKEhckay
+         WKeWUgZ6nY10Hqwf+dMXAlLyYmc26jlx8D1A8wFrfEfeyQQ2OBmZoEwuECXbHqklnd9p
+         i3fSe0tyPVl949ENEMGEYJ7RDK9WPk5LyRBnku5UMa9IEvLkO3SoSqJ5FBqjdV0lM3/x
+         C3PXkaimyQev+/OUpkPMI5PaiusxjvSOm9nLmY1nxkax/AnUR5DoCs823yyPKAfItyOJ
+         dk0MgaivncoyD8wg5cjIuRZGzAlHGmWi6JWnfLoaVXqbRIgK7oCHfiuHvqCzYe+h9vlZ
+         bbhw==
+X-Forwarded-Encrypted: i=1; AL+hErHZgGux5oyhOFzpnW/1QwT3z+5JNttLaG/f0XezbisxNIZBlyzeod7KHKD1f1LqldV+KOlv30BcUI9vsz4=@vger.kernel.org
+X-Gm-Message-State: APuU4Z9IA6xPT24//IewK+C1nivKjHu8zv4bB13ngOUUdkA6OKLqiZFQ
+	rCutgn6uItPJDplEplgtmfmdl1qaITFY4NQufHrEGEkb4of/H/YoliZC/oupDeJNJhk=
+X-Gm-Gg: AZFdTZd3BYlra+FpsXzlKC20+oPafJRBTGkz1Aoaxp1+q/OyyKBkZHb0KbcjKgVSrA1
+	zkZeMR+0v+5tlcqUut/L4iV+daBR3ti5IAIcStWEvcq9nIBu+/pzdBdkcpHeYVFj+eSTu1hcyuc
+	CZBDXEuYSIrcbfH+RZDbIvvJKt6H/gY9RcS1l1JnpYhReM6LTbUd8sNwYPuSptMKeVfp0GZETi2
+	d0a2T0TagfYE9MBuR90YCe37lZ7IsVvtpZWln8WkLA+Q62rOxJVVxpRlustmLvF68xZMW4pq3Ft
+	Iu0EHqFlTeXGWDwn7DUjuhGsmIu6gG6Q71Sa2iEWnEdIuW/pND02D5/JIcGe7yOlqUpleZqcJOm
+	yKurnVpuAJTUSo1VGgxiwdgupzu2WKHorzd59dwZ/YGG4ZprGMx93X6lWbyw8Ou7D+dvMbHcFQJ
+	bkTFcDGqAD3lK/RPjxYyrapRP5sVpIX3BHKzTunKaUBHzL1Ro+E/g/KKlX02t9kGL7LQ8yMY5z0
+	f5vMXBHJZLwxV2RPfhsAc2KK92YdJRylkxSuXyfJiNESVkbu3hsQtwmmiLt6Maj+jqskN0WkJSy
+	JcX8L9LcRLj3p4eMyejXBadU57JwSbC3/D7FDQeRSdWbuCnGc9QQn29GzdjKSS71CSrn4Yrm6ig
+	8LdIuWJJSM2MunUmCyg==
+X-Received: by 2002:a17:907:3d89:b0:c55:5609:405d with SMTP id a640c23a62f3a-c55f3bede6emr418913366b.40.1797264898163;
+        Mon, 14 Dec 2026 08:14:58 -0800 (PST)
+Received: from puffmais2.c.googlers.com (226.124.90.34.bc.googleusercontent.com. [34.90.124.226])
+        by smtp.gmail.com with ESMTPSA id a640c23a62f3a-c56016814absm197006866b.7.2026.12.14.08.14.57
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Mon, 14 Dec 2026 08:14:52 -0800 (PST)
-Date: Mon, 14 Dec 2026 11:14:52 -0500
-From: Johannes Weiner <hannes@cmpxchg.org>
-To: Chris Down <chris@chrisdown.name>
-Cc: Suren Baghdasaryan <surenb@google.com>, Ingo Molnar <mingo@redhat.com>,
-	Juri Lelli <juri.lelli@redhat.com>,
-	Vincent Guittot <vincent.guittot@linaro.org>,
-	Peter Zijlstra <peterz@infradead.org>,
-	Dietmar Eggemann <dietmar.eggemann@arm.com>,
-	Steven Rostedt <rostedt@goodmis.org>,
-	Ben Segall <bsegall@google.com>, Mel Gorman <mgorman@suse.de>,
-	Valentin Schneider <vschneid@redhat.com>,
-	K Prateek Nayak <kprateek.nayak@amd.com>,
-	linux-kernel@vger.kernel.org, Usama Arif <usama.arif@linux.dev>,
-	Chengming Zhou <chengming.zhou@linux.dev>, kernel-team@meta.com
-Subject: Re: [PATCH 2/3] sched/psi: Mind cachelines when laying out psi_group
-Message-ID: <ayAV_AMexfDO0FtM@cmpxchg.org>
-References: <cover.1797236338.git.chris@chrisdown.name>
- <7c7782c0c86b54ae2259f5833c52ab08e36a0f76.1797236338.git.chris@chrisdown.name>
+        Mon, 14 Dec 2026 08:14:57 -0800 (PST)
+From: =?utf-8?q?Andr=C3=A9_Draszik?= <andre.draszik@linaro.org>
+Date: Mon, 14 Dec 2026 16:14:56 +0000
+Subject: [PATCH] thermal: gov_step_wise: avoid cur_state underflow
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -106,46 +91,86 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <7c7782c0c86b54ae2259f5833c52ab08e36a0f76.1797236338.git.chris@chrisdown.name>
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 8bit
+Message-Id: <20261214-b4-thermal-step-wise-underflow-v1-1-c2b546bb29bc@linaro.org>
+X-B4-Tracking: v=1; b=H4sIAAAWIGsC/0WNSw7CIBQAr9KwlgQoYJ9XMS74PCxJfwK1Jk3vL
+ urC5cxiZicZU8RMLs1OEj5jjvNUgZ8a4noz3ZFGX5kIJjQXDKiVtPSYRjPQXHChW8xI18ljCsO
+ 8UYXibDsvHQdGamRJGOLrO7jefpzwsdZP+UtrasPN4xjL5wWKaVBgfWdbDkKjAI8g0Ur0xgcZg
+ rBcq5Ycxxtk+j5GwAAAAA==
+X-Change-ID: 20261209-b4-thermal-step-wise-underflow-5e27b8d4c190
+To: "Rafael J. Wysocki" <rafael@kernel.org>, 
+ Daniel Lezcano <daniel.lezcano@kernel.org>, Zhang Rui <rui.zhang@intel.com>, 
+ Lukasz Luba <lukasz.luba@arm.com>
+Cc: Peter Griffin <peter.griffin@linaro.org>, 
+ Tudor Ambarus <tudor.ambarus@linaro.org>, Juan Yescas <jyescas@google.com>, 
+ kernel-team@android.com, linux-pm@vger.kernel.org, 
+ linux-kernel@vger.kernel.org, stable@vger.kernel.org, 
+ =?utf-8?q?Andr=C3=A9_Draszik?= <andre.draszik@linaro.org>
+X-Mailer: b4 0.14.3
 
-On Mon, Dec 14, 2026 at 08:20:45AM +0000, Chris Down wrote:
-> During psi_group_change() we read parent, pcpu and enabled from the
-> first cacheline of struct psi_group, the pending bit of avgs_work from
-> the second and rtpoll_states from the eleventh. The first one also holds
-> avgs_lock.
-> 
-> Let's keep fields the scheduler will access in the first cacheline by
-> moving pcpu, enabled, rtpoll_states and avgs_work up behind parent:
+When a thermal zone is at or above a trip threshold with a cooling
+device still at state 0 (throttle == true, cur_state == 0), reducing
+the cooling level on THERMAL_TREND_DROPPING jumps the cooling device
+straight to instance->upper (maximum throttling).
 
-Ack.
+cur_state is an unsigned long, so evaluating cur_state - 1 in
+get_target_state() when cur_state == 0 underflows to ULONG_MAX, which
+clamp(..., min(instance->lower + 1, instance->upper), instance->upper)
+then clamps to instance->upper instead of the lower bound.
 
->     struct psi_group *         parent;               /*     0     8 */
->     struct psi_group_cpu *     pcpu;                 /*     8     8 */
->     bool                       enabled;              /*    16     1 */
->     u32                        rtpoll_states;        /*    20     4 */
->     u64                        rtpoll_min_period;    /*    24     8 */
->     struct delayed_work        avgs_work;            /*    32    88 */
->     struct mutex               avgs_lock;            /*   120    24 */
-> 
-> rtpoll_min_period also comes along so that avgs_work is split in the
-> right place, because its work_struct, which has the pending bit, ends
-> the first cacheline and its timer starts the second. The timer wheel
-> writes to the list pointers of a pending timer when a neighbour is
-> removed, which would otherwise dirty the cacheline for every CPU.
+An already-initialized thermal instance can reach the
+THERMAL_TREND_DROPPING branch with cur_state == 0 when a trip is entered
+on THERMAL_TREND_STABLE (leaving instance->target inactive) and a later
+update reports THERMAL_TREND_DROPPING while the zone temperature stays
+at or above the trip's hysteresis threshold, or when a trip threshold is
+lowered while the zone is cooling.
 
-Lol, that's clever if not very robust. Thanks for adding the comment
-in the code for posterity.
+Only decrement cur_state when it is non-zero before passing it to
+clamp().
 
-> Struct size overall in practice remains the same (at 768 bytes) on my
-> system.
-> 
-> To see the difference the groups have to be cold, so I had one task wake
-> 1500 others in turn through pipes on one CPU, each of them in a cgroup
-> of its own nine levels deep. On my i9-14900HX, the median round trip
-> went from 5815 ns to 5622 ns.
-> 
-> Signed-off-by: Chris Down <chris@chrisdown.name>
+Fixes: 2e82368359f6 ("thermal: gov_step_wise: Allow cooling level to be reduced earlier")
+Cc: stable@vger.kernel.org
+Signed-off-by: André Draszik <andre.draszik@linaro.org>
+---
+Seen on Pixel 6 with a .get_trend() callback that reports
+THERMAL_TREND_STABLE at the trip temperature: with all eight cores
+loaded for 60 s and 250 ms polling, the cooling device of the mid
+cluster spent about 11 s and 14 s of two runs at its highest state
+(400 MHz).
 
-Reviewed-by: Johannes Weiner <hannes@cmpxchg.org>
+Based on next-20261208.
+---
+ drivers/thermal/gov_step_wise.c | 8 ++++++--
+ 1 file changed, 6 insertions(+), 2 deletions(-)
+
+diff --git a/drivers/thermal/gov_step_wise.c b/drivers/thermal/gov_step_wise.c
+index 4fa4377f0d42..8723a2724188 100644
+--- a/drivers/thermal/gov_step_wise.c
++++ b/drivers/thermal/gov_step_wise.c
+@@ -60,10 +60,14 @@ static unsigned long get_target_state(struct thermal_instance *instance,
+ 		 * the given thermal instance to pull the temperature further
+ 		 * down.
+ 		 */
+-		if (trend == THERMAL_TREND_DROPPING)
+-			return clamp(cur_state - 1,
++		if (trend == THERMAL_TREND_DROPPING) {
++			if (cur_state)
++				cur_state--;
++
++			return clamp(cur_state,
+ 				     min(instance->lower + 1, instance->upper),
+ 				     instance->upper);
++		}
+ 	} else if (trend == THERMAL_TREND_DROPPING) {
+ 		/*
+ 		 * If 'throttle' is false, no mitigation is necessary and
+
+---
+base-commit: 9506959bd8b31926e29de94eb4edadf4ff2b1653
+change-id: 20261209-b4-thermal-step-wise-underflow-5e27b8d4c190
+
+Best regards,
+-- 
+André Draszik <andre.draszik@linaro.org>
+
