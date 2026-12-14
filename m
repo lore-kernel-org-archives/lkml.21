@@ -1,79 +1,80 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797207607;
-	b=ZcD1ZJza8J+7wDqEzEBppESu1WFkUbXVdoqM+SocYw0uMoNhgn8U7B47T23Ufa1hQPDS
-	 7XAbnLB/GRTK3PEWI4KDA4vCWJ9sqdOFxydxQ9i0w/PGVlY5H/xfvC96PxaHFXuVNe5mJ
-	 lik5kwFaYUPjMBDkaAwcQ46JKIqey6UFycJKVNOy8ofQdx3ECknVCpn6GelmnUSxwlB9j
-	 FzRMAxmismNGNun7M8T1IyTIEV7QS7Ypuuu636BNwxWcK5SymWce65QaJSzO+hQSeEFoc
-	 uRvOd+8WZ9WtMlvad/wII+RHJrIvI/aX2+3HHELmO4xlOO3+W8bwXbLUxZEvI1LYGgw==
+	t=1797207606;
+	b=Jx/CfC/aR9Vts7mNmmaaFK5R2jY44RakzMnsipmN4XYNEMZuMJzywFg+/fNWQsmI+S+x
+	 /oWoqW8QIUfFZ7PUP5FhzM5y9FjfALoQ8ACXmMtUm80MKc5CcCU1DYF/BCs0nLcBlV0SN
+	 6BxALExrloE2kqScvnOPSaACcIULq0rA3EzIOc9+OwSDV/r9THPuoUcAasPCxGYwklR5a
+	 udPpe4b+KxfFnPE9JoNicSF/I0iTKvtgl83Pl2qap8k/WrRZFOVSHn5FRUJjOXomPWe7Z
+	 7tfyu05RoFF40bSGAmH1hyCpKtQgui7AC9N0sdL49xadImGHQkznCrmCqOg6MniI7Bw==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797207607;
-	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
-	 Content-Type:Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=uXaPcZa7sblcseMg8vIIU2JVTKTfF4queserK56MiJ8=;
-	b=kRGKlzZeawMyWWzP4/D8GFaAgr4C7L0xiWpe6pia1XwONsvhbCK2exGs5aoVDGCkZnZA
-	 eMIYPEj6mEusm8U6YjTgc1MTPOyaU2ga3Qe+VsHzPHJWRy5WZSjMlZnlzIRD3NI0e4qqi
-	 /lMu6em9VU7gPnRYX3STYz09PrszCdKFNmZxfHMrJ0MD9MrJ978FHVc7zFORb4T7ua4u8
-	 LVBJv37MmIAVkz27veuZzQdvsqzltW++SZ7G6QSZrFxYzZiC333Z673MZT8WbFFQSveP1
-	 OR3n1+gN0zPTEX69N8iwi0ftcLcugsiDu+nnJTAGnZv+vwYtxkDKGjk1EzevbxJrX+w==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797207606;
+	h=Received:DKIM-Signature:Received:From:Subject:Date:Message-Id:
+	 MIME-Version:Content-Type:Content-Transfer-Encoding:X-B4-Tracking:
+	 X-Change-ID:To:Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:
+	 X-Endpoint-Received:X-Original-From:Reply-To;
+	bh=SCPfHxISAG1kYZeqr8PCSqrBgHP5DJwqyh4l1xtvsBw=;
+	b=cWtMEI9m8S5lKRDWUMYo4ZdnRQ7kRvz5cseL8zCrXM+3qt5iyMBScG+4t0ovxUatYAi6
+	 RYqFqtDXl+kavTfZP8WTqYeKtzS/ZmMc/gs+1uA9SIgtCIy4xlfL0P/k0hxDw1mTVShyl
+	 Xk+AuYoEAsVHSExD/dFAMdNnp40t1g4CIrETcRhqH/YYwyUrR5OeOSHmP5PhJpf0WByNI
+	 a65b3j/vvtjD/QEJHXi7w6Xfqj3rMZPXEjuznc6AutxuUAyzzcteolc3qendOxA+EPYcz
+	 4vwOwWL7kj/bFqFn++PqdfTezzbReokd77TlKYRm3TcqJGXqX1pHszSczBr5zm5uG8A==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=k1S3QfN6;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Yg0TfkCL;
 	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AFB24606A681
-	for <linux-kernel@vger.kernel.org>; Mon, 14 Dec 2026 00:20:07 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 92FB6606A31D
+	for <linux-kernel@vger.kernel.org>; Mon, 14 Dec 2026 00:20:06 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=k1S3QfN6
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Yg0TfkCL
 Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
 ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1797207607;
-	b=KYBXJVODGu+t+CI3MBVsHEzcHZt3OW/qcgK4DVdh3c9TbGvNLcbIXGvL9zTdW+vz1M7Q
-	 LuGwaavcOtWQJJO+qLX0SVMXA0pw9m8cGXoEmU6ryi2TyqJCnpr4qGMtW8CRdNZX3nylz
-	 +W4Pm4etcKNd8dlywec9FtzQzvRVTHgLRPYvs8P0SwXY6urgMW3lbEqEkZbJWDTii/Adl
-	 2X6LakQBU2df8ggS1Hlvc5//4w87AvyXOlMEfC5s2bVulh141uKXHu7peVyWFtHxtcdOb
-	 9jqAT6orEqVifgn2ev9w/qQ+WLfmZd3TU8MuMGcScx9d7B9PT4GbY7qtmK5GGg/2KDA==
+	t=1797207606;
+	b=aXOHR6X0IvGq9EQjJsC28B1XDQBq/KN58PlhYcpBnEeiM5vDk6+0v7nGskRXGOyMqkPY
+	 nywTHXd/NblMfIeC9R2+lhct9nj581fWj5pDnFrVgF+6Ug/5N2sV+5wzDHvmpjuIdaNfC
+	 28Rz8Z4PVkYu7PaW+kXe9sH05W2ZSXSJkCZ/cgNm+5qvCD0amRaX6cOLzmGtIwKs0hXVl
+	 JxAtMhIXWlGqyGxnbkstT3Xv6zzacSGg0Nk6dd2B2PrSbd3yuZWyjffgFFKiTfZFK6R36
+	 eErkHGPefjIjCkdRlr9v/Xdb5JOlSNOGmXjOkKo8cVdHHkMY3JhfdFxERkO+BJMrdVw==
 ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1797207607;
-	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
-	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=uXaPcZa7sblcseMg8vIIU2JVTKTfF4queserK56MiJ8=;
-	b=GoyQ+WUrNiAz+7S4ve/77T2GNj1W/MB4+8ippmmXK/iX6fqIb1agKglJ5xwMZ6k7j+yu
-	 iT7MWUgamdH3W3VxLGiYKIBB+RdRC4CTcUFlX49SGudNq0M9Ize+Vmx99yxYTunb0FaGa
-	 +AUiJgM6PTHdjAxSh2e+CMHumfGWE/NFfkmjShw3QS4FaXRYZCIp/UQCl2agytGofix8l
-	 sFGGBBA2yjd2fKD+yLRYMJZTwDZr9U205hM+p7EkADIJF7xi23kbHyYFDle0gE1HUKRcc
-	 gwhIEwyzPVLG+hehjaZEM8NvdX0/6jhyy6nD+pI6xsaM6/JqyiOYalp3IQfMxQwdQ3A==
+	c=relaxed/relaxed; t=1797207606;
+	h=DKIM-Signature:Received:From:Subject:Date:Message-Id:MIME-Version:
+	 Content-Type:Content-Transfer-Encoding:X-B4-Tracking:X-Change-ID:To:
+	 Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To;
+	bh=SCPfHxISAG1kYZeqr8PCSqrBgHP5DJwqyh4l1xtvsBw=;
+	b=m4lK++fsABVFvEwH2fiWPSRraCO2GxLbpHo+NwwIuzyknvWfOQip68P6NOO/+HRW95Za
+	 Ze5Ztq3zmLNx4dpuk5PAjwB5/FGM/iGATAFY67UYdg+gugSU/k7oCAuoumkt2P67QJTP2
+	 NEeLZSWVtzh+k/+jFrmtH/to2NsR7Mpq5h7Tsk7++vP3Rgoii/HvXEhQ/0yZnEhbzfzar
+	 5GEcwHGtnrlOpYxT6Boiwwp0W88RAXruEcu9O0LwCUWRn61yg0i3resLGLgqe43CCgEC9
+	 Zyn+qc4EbByQLMwoC0JD5HPd4MWogQsNfx0CILhETT7nrheY7IJWGJk6MZjSBUhcMSw==
 ARC-Authentication-Results: i=1; smtp.kernel.org; 
 	arc=none smtp.remote-ip=100.80.115.77
 Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id 311D21F01569;
-	Mon, 14 Dec 2026 00:20:06 +0000 (UTC)
+	by smtp.kernel.org (Postfix) with ESMTPS id A41111F01566;
+	Mon, 14 Dec 2026 00:20:05 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797207607;
-	bh=uXaPcZa7sblcseMg8vIIU2JVTKTfF4queserK56MiJ8=;
-	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
-	b=k1S3QfN6VciVfyv3G4Qe/MhA4FdeaGBi0pGMF3E5c0lo4n3PBqqNy9CBtXvd3lwnH
-	 rJYuUTHq2E95iasywYALGC+FWwTsnqo6+1eFOyGr1CBEO8P1RW6xeWyxQkN9vVGCEJ
-	 Dx0FdoTMCt0ZclCtsd2X0LyOMYF2WOhasQFPh5j3dDUQIsjahcbtHAIZQYQO2h4ruN
-	 Fg1AdCN7scQe4LgIJhlD7ZriKBAmIjCivBByPsS2iHH45O5gwOXIrhK4NJ3WKXS0v5
-	 r73uJ3Tp9cpAa/6uZTuPWMuCMzF7qNOzed6mZjVaB3/Q25DymXJjPEH8aeTUnpcojZ
-	 pSCn078BMZqgg==
+	s=k20260515; t=1797207606;
+	bh=SCPfHxISAG1kYZeqr8PCSqrBgHP5DJwqyh4l1xtvsBw=;
+	h=From:Subject:Date:To:Cc:Reply-To;
+	b=Yg0TfkCL8nbcwxMVMiqL6EJMh2f7a9mQVnv/EZ4QqvbDM3rdWJ/tuk7zOBDIx27qR
+	 dgTL5UeZ7EZcPeC0QQTYMvNOfZGPIOfNhLl2GxTSk6GO4ZgobSp6UmUXz1ZVQN5q+F
+	 MN7IsgCD/KDS4p2dsRSoHyW7xnbgz7pOfv2sS7uvHZK4IIVY6WIbosPHjaKoB678eV
+	 UWXzh4E7+ADrxJq/VI2/iyjr6FGCNOKPuyMWBYLQjPWsPuxZvSIk2gMgBiXJPHVL4Q
+	 SawgQguZiQkwRcS0Vaa/EkVECy5lN9TQ1XfcE+Gel0E3h6FmSRhkYZAgn21CHzQoGs
+	 P75r0lHykqf/w==
 Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id B09C9537DF;
+	by lkml.kernel.org (Postfix) with ESMTP id 2C308537CA;
 	Mon, 14 Dec 2026 00:20:05 +0000 (UTC)
 From: Yong Zhang via B4 Relay <devnull+zy349931.163.com@kernel.org>
-Date: Mon, 14 Dec 2026 08:20:02 +0800
-Subject: [PATCH v7 2/2] ASoC: qcom: q6apm: install the callback once the
- driver data is ready
+Subject: [PATCH v7 0/2] soc: qcom: apr: let drivers install their callback
+ when ready
+Date: Mon, 14 Dec 2026 08:20:00 +0800
+Message-Id: <20261214-apr-v6-v7-0-c107a68a654d@163.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -84,101 +85,67 @@ List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261214-apr-v6-v7-2-c107a68a654d@163.com>
-References: <20261214-apr-v6-v7-0-c107a68a654d@163.com>
-In-Reply-To: <20261214-apr-v6-v7-0-c107a68a654d@163.com>
+Content-Transfer-Encoding: 7bit
+X-B4-Tracking: v=1; b=H4sIAAAAAAAA/2XMsQ6DIBAA0F+53Mw1gHikTv2PxgERK0PFQEPaG
+ P69qWvXN7wDS8gxFBzgwBxqLDFtOIAVgH512yNQnHEA1FKz0sqQ2zNVJs3TdZnsbGRnUQDuOSz
+ xfUb3UQCusbxS/pxv5Z/+FZVJEvveuV5JoyXfFHcXn544tta+tJUsKpoAAAA=
+X-Change-ID: 20261214-apr-v6-26b9fb7d4037
 To: andersson@kernel.org, broonie@kernel.org, srini@kernel.org
 Cc: Yong Zhang <zy349931@163.com>, linux-kernel@vger.kernel.org
 X-Mailer: b4 0.14.3
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1797207603; l=2512;
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1797207603; l=1738;
  i=zy349931@163.com; s=20261214; h=from:subject:message-id;
- bh=xYWXVzzF8xJ5JEt++Us8FWo9WiB8KzSnr/TQJvM7s68=;
- b=+/UMWCz2F2IZlux9vFaEgoPPZAMI3YZZ06xLY1xc45LSKfeYjbFfsLG8VP2/xyoD/RVnp6asy
- 2aSh01dAeLmCUsvs1qGhECY1oZ83gY87n3aLXXiB+Gcq0q1nHNkfy5w
+ bh=DywjqX8dAjmvX3votDmK4/ze/IE3jsNwrto7bNgvPZk=;
+ b=hOWVIFPcwwtxMcIppK3EOoYV44cFcfstK7tmJ+HjSWUZw2zv6TvsmHsZD+JChbz4hcCtn70or
+ NjeXs9acMJlDbSyOOmfqTftT+TMsEn1tjUArmDivKZx58uFtxf5o6df
 X-Developer-Key: i=zy349931@163.com; a=ed25519;
  pk=hK76ZUNMQCDoS1asHLzFDYD4z4nK3TOXKcb30dSPTVI=
 X-Endpoint-Received: by B4 Relay for zy349931@163.com/20261214 with
  auth_id=1867
 X-Original-From: Yong Zhang <zy349931@163.com>
 Reply-To: zy349931@163.com
-Content-Transfer-Encoding: 7bit
 
-From: Yong Zhang <zy349931@163.com>
+The APR bus installs a driver's service callback only after its probe
+returns, so a reply to a command sent from probe is dropped.  q6apm sends
+APM_CMD_GET_SPF_STATE from apm_probe() and waits five seconds for the
+reply on every boot.
 
-q6apm sends APM_CMD_GET_SPF_STATE from its probe and waits for the reply.
-Install the service callback once the driver data is in place, so that
-the reply is handled instead of being dropped.
+Patch 1 adds gpr_set_callback(), which publishes the callback with release
+semantics and drains the receive workqueue only when an installed callback
+is removed.  The core uses it for the probe failure, remove and fallback
+paths.  Patch 2 makes q6apm install its callback once its driver data is in
+place, before sending the query, and publish the q6apm pointer to
+q6apm_is_adsp_ready() only afterwards.
 
-The callback is published with release semantics through
-gpr_set_callback(), which pairs with the acquire load in the GPR receive
-path.  Publish the q6apm pointer only after that, also with release
-semantics, so a concurrent q6apm_is_adsp_ready() cannot observe the
-driver before its callback is installed.
+Tested on the Xiaomi Pad 6S Pro (sm8550): the query is answered while the
+driver is probing and the boot no longer waits for the timeout.
 
-Fixes: 5477518b8a0e ("ASoC: qdsp6: audioreach: add q6apm support")
 Signed-off-by: Yong Zhang <zy349931@163.com>
 ---
- sound/soc/qcom/qdsp6/q6apm.c | 24 ++++++++++++++++++++----
- 1 file changed, 20 insertions(+), 4 deletions(-)
+Changes in v7:
+- Document that gpr_set_callback() callers must serialize with other
+  users of the same device.
+- Link to v6: https://lore.kernel.org/r/20261214-apr-v6-v6-0-6c5aa5104206@163.com
 
-diff --git a/sound/soc/qcom/qdsp6/q6apm.c b/sound/soc/qcom/qdsp6/q6apm.c
-index 4cb597d73..64b03f595 100644
---- a/sound/soc/qcom/qdsp6/q6apm.c
-+++ b/sound/soc/qcom/qdsp6/q6apm.c
-@@ -29,6 +29,8 @@ struct apm_graph_mgmt_cmd {
- 
- static struct q6apm *g_apm;
- 
-+static int apm_callback(const struct gpr_resp_pkt *data, void *priv, int op);
-+
- int q6apm_send_cmd_sync(struct q6apm *apm, struct gpr_pkt *pkt,
- 			uint32_t rsp_opcode)
- {
-@@ -156,8 +158,11 @@ static int q6apm_get_apm_state(struct q6apm *apm)
- 
- bool q6apm_is_adsp_ready(void)
- {
--	if (g_apm)
--		return q6apm_get_apm_state(g_apm);
-+	/* Pairs with the release store in apm_probe(). */
-+	struct q6apm *apm = smp_load_acquire(&g_apm);
-+
-+	if (apm)
-+		return q6apm_get_apm_state(apm);
- 
- 	return false;
- }
-@@ -904,7 +909,17 @@ static int apm_probe(gpr_device_t *gdev)
- 	idr_init(&apm->modules_idr);
- 
- 	dev_set_drvdata(dev, apm);
--	g_apm = apm;
-+
-+	/*
-+	 * Install the callback once the driver data is in place: the state
-+	 * query below is answered asynchronously and the reply is handled by
-+	 * apm_callback().  Publish the driver with release semantics, so a
-+	 * concurrent q6apm_is_adsp_ready() cannot observe it before the
-+	 * callback is installed.
-+	 */
-+	gpr_set_callback(gdev, apm_callback);
-+	/* Publish the driver only once its callback is installed. */
-+	smp_store_release(&g_apm, apm);
- 
- 	q6apm_get_apm_state(apm);
- 
-@@ -923,7 +938,8 @@ static int apm_probe(gpr_device_t *gdev)
- 
- static void apm_remove(gpr_device_t *gdev)
- {
--	g_apm = NULL;
-+	/* Pairs with the acquire load in q6apm_is_adsp_ready(). */
-+	smp_store_release(&g_apm, NULL);
- 	of_platform_depopulate(&gdev->dev);
- 	snd_soc_unregister_component(&gdev->dev);
- }
+Changes in v6:
+- Clear the callback with xchg_release() and drain the receive workqueue
+  only when an installed callback is removed.
 
+---
+Yong Zhang (2):
+      soc: qcom: apr: add a helper to publish the service callback
+      ASoC: qcom: q6apm: install the callback once the driver data is ready
+
+ drivers/soc/qcom/apr.c       | 50 ++++++++++++++++++++++++++++++++++++++++----
+ include/linux/soc/qcom/apr.h |  2 ++
+ sound/soc/qcom/qdsp6/q6apm.c | 24 +++++++++++++++++----
+ 3 files changed, 68 insertions(+), 8 deletions(-)
+---
+base-commit: 09a36f3815fa2b8b490d085bd52abe1817fe9b25
+change-id: 20261214-apr-v6-26b9fb7d4037
+
+Best regards,
 -- 
-2.56.1
+Yong Zhang <zy349931@163.com>
 
 
