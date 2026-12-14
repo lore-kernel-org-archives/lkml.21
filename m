@@ -1,64 +1,47 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=46.105.78.111
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797251587;
-	b=s9HZEh127JA23LGz7iVnpYa96Y7CqjXppr1q7v9W5Mn9JWyIlj/id67w9K69nuv6ZHjZ
-	 4JJR58ypAvwliIUhfXNRvBIaEYvpzAdkXXZhJUfg0HmqmfU4VbeE+7CMKzSwCtKSOm9Wj
-	 lerme+1d86i5J5sI/snTkKxw4CgPl1HFOYqX36gGtYeKjOruT6kK2VLWZH9VA0N8Ezr+5
-	 +XQpPP1JbvzT1AjagU1wOq0ij0yuUlEz+0jeso4WlSPAXzCuLy8uyJj8K/XI85GQsDwte
-	 NspVZLANZXZGiVcnd/k3XKR/3tfzACBxbmORNqSdRBiPlNXum6DMSJ+/aCsk2qKYIKA==
+	t=1797251646;
+	b=JV4oZH5vG3VqGDPX98VLRsxda3liDTH2EVIhtNhqD5VZSzkcVP7BK7p20n9ECy3j2lj+
+	 qcAK3YJsMs2LabMvNJAL5gsuj+vSLApRWmcNrOl+1P9IKZDy9GgPwfb46tvNcWPqsM0CW
+	 ssbOamGT1eRwejBWzviszplNC46NExKYA/ThTlFnx1rdC52srhBcESJmPwPcFHapxfjY3
+	 zakL9WhRWr1x/zHd6RrgxqPk6gOOuCY/PC1F/hZVT7de8mnJ2xZLle3BapqioISHGaxeB
+	 5WYgSYDTTK6J42ChfKr8/VbZkvqmm/WEdjQy3rZIjN31+KBrJhcXl4KvEi0+2jwB6Cg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797251587;
-	h=DMARC-Filter:Received:Received:Received:X-OVh-ClientIp:From:To:Cc:
-	 Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
-	 Content-Transfer-Encoding:x-ovh-tracer-id:X-VR-SPAMSTATE:
-	 X-VR-SPAMSCORE:X-VR-SPAMCAUSE:DKIM-Signature;
-	bh=qNfWQErDhy1wgwuVpF9A4bFP114TEZ5jmzyhWeoqR9c=;
-	b=KthB1+4qANeLQaUkbrncGqyWkAjwNm3UGkcr+jpIYU3Cy+MZw3p/oE6eoRPIRmhg0O8t
-	 ZnLa9ZiiSGM9JzsR31PXNbmbp2q2PiUX48z1zuAvN5c+v0L7WxmXeviPpzDlsuuFkQ1MD
-	 8ahfaWJLKwgFlXlKjYj6MC/zFM0YOsglIKn1R9AlgFQSFT5cfK8yI3/hengE9xg/UQH4g
-	 9/6mz6q4+zQ+ZlQpG5KDdzTzfVYeKEwcYvKfmLByzmHTfdzyT2ASOD7mYsMz6ZQi+Exz0
-	 2fFQTqqUZs5nFKM7SBoVSnHYK4RTJj4gNGYUSFQirZ19TVD6e10sDbBPKHd4aFGHK1w==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797251646;
+	h=Received:DKIM-Signature:Message-ID:Date:MIME-Version:User-Agent:
+	 Subject:To:Cc:References:Content-Language:From:Organization:
+	 In-Reply-To:Content-Type:Content-Transfer-Encoding;
+	bh=crt3UaYoMBW7dz0+JOjBNy8ucFwDeTtHAKcSusxYmQc=;
+	b=ocIHsDMkZfefhar5vKGV16coAYriXmSAe1sRNYnaW04SRpgACLGxXsqBoU2qF1Gs2KqK
+	 gYgIQPHV0mewmoVEGFZiV9TLYl2Xvm+KQ7U2L1ryw+ezVRhw66iO5HVmyd3EgjJvwXxBL
+	 1hOTk5CDVRVArMXDMZtMgx+7rLzTCnmINRY2faRx4VyYP1RV1qL9SH98X0GutFpee+oEo
+	 F0KvZc5/hHxO/BvvqyJVAxpun/n1NEg2xwgLRA0+tYjXt69I643G6xSz6Jha8kzHd7qYH
+	 a1uEsvnVg1Ymom3INjTCci1nDnJPspyBLWFA72TDa+CFdoSLntyOtk8iuMT51GLN5GA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=axos-project.com;
-	spf=pass smtp.mailfrom=axos-project.com;
-	arc=none smtp.remote-ip=46.105.78.111
-Received: from 9.mo575.mail-out.ovh.net (9.mo575.mail-out.ovh.net [46.105.78.111])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ZO7zDCEY;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7AAF9606A68B
-	for <linux-kernel@vger.kernel.org>; Mon, 14 Dec 2026 12:33:06 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7AAF9606A68B
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=axos-project.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=axos-project.com
-Received: from director8.ghost.mail-out.ovh.net (unknown [10.110.43.105])
-	by mo575.mail-out.ovh.net (Postfix) with ESMTP id 4jp02M05gHz5xpK
-	for <linux-kernel@vger.kernel.org>; Mon, 14 Dec 2026 12:32:59 +0000 (UTC)
-Received: from ghost-submission-7ccd8bbbb6-fwrcm (unknown [10.110.178.59])
-	by director8.ghost.mail-out.ovh.net (Postfix) with ESMTPS id 6AD32C0DE8;
-	Mon, 14 Dec 2026 12:32:58 +0000 (UTC)
-Received: from axos-project.com ([37.59.142.109])
-	by ghost-submission-7ccd8bbbb6-fwrcm with ESMTPSA
-	id XJfsDfrhH2u5KzUA9To6vQ
-	(envelope-from <ardox@axos-project.com>); Mon, 14 Dec 2026 12:32:58 +0000
-Authentication-Results:garm.ovh; auth=pass (GARM-109S0032556fe6e-ef57-4769-9449-22775aae72d4,
-                    EC41BADA061CB7C1022A73FD914CFC8E104BB868) smtp.auth=ardox@axos-project.com
-X-OVh-ClientIp:185.13.180.223
-From: Adrian Arjoca <ardox@axos-project.com>
-To: jic23@kernel.org
-Cc: ardox@axos-project.com,
-	bentiss@kernel.org,
-	jikos@kernel.org,
-	linux-iio@vger.kernel.org,
-	linux-input@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
-	srinivas.pandruvada@linux.intel.com
-Subject: Re: [PATCH v2 3/4] iio: light: hid-sensor-prox: Validate logical bounds and handle signedness
-Date: Mon, 14 Dec 2026 13:32:49 +0100
-Message-ID: <20261214123249.48423-1-ardox@axos-project.com>
-X-Mailer: git-send-email 2.56.1
-In-Reply-To: <20261213184806.39863534@jic23-hlaptop>
-References: <20261213184806.39863534@jic23-hlaptop>
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A9A81606A31D;
+	Mon, 14 Dec 2026 12:34:06 +0000 (UTC)
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ZO7zDCEY
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 755661F01563;
+	Mon, 14 Dec 2026 12:34:05 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797251646;
+	bh=crt3UaYoMBW7dz0+JOjBNy8ucFwDeTtHAKcSusxYmQc=;
+	h=Date:Subject:To:Cc:References:From:In-Reply-To;
+	b=ZO7zDCEYD5OUGMn5ZBxmBgLH4Lvqd6RUNR+Pj7C/COD3KVEIhK/azptUtH8/FGX+v
+	 yhOjEGZ25yvt20Wo302zyCqAKMilFAaALhWv++GRKmot2GujFwpQHVxkIWYWnffShZ
+	 lYjV1NyhYC3n93hAmPs7jfe4EgSIkycThjO1oo0tCFuqrAjgauw8E6WmiQQWhzYEZu
+	 qXCNmQXBU8wsxhs8qB6P4xZ3Xo7gxT+DnsynyHRj7liR7IbMS8qkuzi/7A3NRsnPC7
+	 mh6d1jwyOuWWm5H5jQegl7/iulhe6Xa5HgWliWrqx0Er+P+ezGIq5Bjz3FVUALr3L5
+	 Tz86P4buxESyA==
+Message-ID: <19858953-89c0-4212-a3af-e75d20e00bd0@kernel.org>
+Date: Mon, 14 Dec 2026 21:34:03 +0900
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -68,69 +51,59 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-x-ovh-tracer-id: 16283327406006790741
-X-VR-SPAMSTATE: OK
-X-VR-SPAMSCORE: 0
-X-VR-SPAMCAUSE: dmFkZTFWH39raSRSzpYc8aSI2JJmVGAliOKereyD+NZ3XeGA4aG2RMfvjiwAlySPUxQgwUIwC0YdBpuLmxM86pWxFsN36Ky2nGh6pA2ZuOoSpWy/ShkiUEfYEqksWya8bWJgCghOg4tMhqSFqwphZuB9DA/S/Y7LMGLgafvTQZh8eCYFjZOpO1MfQKgP8BBjoOeyWpdSFtGb30tTFRRNO1RhgXGaRo4bZJcKds0VYd42mHVOeGRR7DKaIlVdpen+ECT7hEgjp30+Yc2+e9TPUTtgtrcTeE+0v8jbl6i7XaXEvpBjSb181em6JY1PewzDdwwY4vjkvvFQGgilp80/XcY/VcGCGWX/1B3NatgVE/ZVedpHOSheTV5B9YZF0IZWYLp7auptE278lsKMZcl4TEVo/tZ3jPmSDyzmVi+FUN+PVa5TB6bhYlR6KUAhZkOllsh+rwgF4OutMif83hqZOpqvrjlmsLW7+7cXWS+/2Lv61RheVAqGKvcERiI/1EF8UduJ0vFBmEyYcJNhrfjPsa6vbWwEcoP0nLkitCZjZ34zs4xjLO2eVVQWHgiXqvqySwxy/glSdY1c6dcUNyQezstICiEc6hCMPwWxWbYA2GVPCM65hkb9Tyxf1uUjfMS374EdqouPmT6TQu03WEHaVV5dyEv1585SjIZPaDbkXPteFM+6ow
-DKIM-Signature: a=rsa-sha256; bh=qNfWQErDhy1wgwuVpF9A4bFP114TEZ5jmzyhWeoqR9c=;
- c=relaxed/relaxed; d=axos-project.com; h=From; s=ovhmo-selector-1;
- t=1797251579; v=1;
- b=Nsec63cxJ2TsUnk7xP9r7PNCU7cpBQxpYs9AYx4XQt7WpHpc4Hn+zJYP9HfwX0WKHZWEJ5e2
- 9O2MG+WT0iCLo6AVcEEj+ArsZH7IMrvwlkIYbQXuVORx6Ubc2VRyC6DXORUouOlqqf8e4lCCT8K
- WrAUVkPe2VPBINSQ59rbOv+B+1VoC4WokUWyWB2J2ZZ0STtlyhI4+gc2iTpH4f2SbOwkBMq3/wN
- B+uC0bPrzrQashusIRuaSCCG3Ax0+pM6eVjjRF67Bb4Mtq30Llm1VpBgDCFWh5V/bNEZ17UsShw
- Y7Ea7y7FKXmWRhWEmRvM9QPUMWfnEpgNe+fG9X2JMBHrg==
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH] ata: libata-transport: avoid 32-bit overflow in
+ ata_show_ering()
+To: Jingyi Sun <1045704958@qq.com>, Niklas Cassel <cassel@kernel.org>
+Cc: linux-ide@vger.kernel.org, linux-kernel@vger.kernel.org,
+ stable@vger.kernel.org
+References: <tencent_D8D371F7755DB58A56A17CF877349216E407@qq.com>
+Content-Language: en-US
+From: Damien Le Moal <dlemoal@kernel.org>
+Organization: Western Digital Research
+In-Reply-To: <tencent_D8D371F7755DB58A56A17CF877349216E407@qq.com>
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 7bit
 
-On Sun, Dec 13, 2026 at 18:48:06 +0000 Jonathan Cameron wrote:
-> > Proximity and human presence sensors can report out-of-range NullState
-> > sentinels (such as 0xFF/0xFFFF) when no target is detected or the sensor
-> > is uninitialized, and may declare either signed or unsigned logical
-> > ranges.
->
-> Makes me curious as to what they return if the sensor has full range of
-> the storage. E.g 8 bit or 16 bit?  Do they just not return the maximum
-> value except under this condition?
+On 12/14/26 19:14, Jingyi Sun wrote:
+> In ata_show_ering(), rem is a u32 remainder in [0, HZ - 1] and
+> NSEC_PER_SEC is 1000000000L. On 32-bit architectures where long is
+> 32 bits, rem * NSEC_PER_SEC overflows 32-bit arithmetic for every
+> rem >= 5 (95% of timestamps at HZ=100, 98% at HZ=250, and 99.5% at
+> HZ=1000) before dividing by HZ.
+> 
+> For example, at HZ=100 with rem=50 (0.500000000 s), the wrapped value
+> prints 027553597 instead of 500000000.
+> 
+> Widen rem to u64 and use div_u64() so the sub-second nanosecond field
+> is computed accurately on 32-bit architectures.
+> 
+> Fixes: f3f99d37e668 ("ata: fix "ering" sysfs time printing")
+> Cc: stable@vger.kernel.org
+> Signed-off-by: Jingyi Sun <1045704958@qq.com>
+> ---
+>  drivers/ata/libata-transport.c | 3 ++-
+>  1 file changed, 2 insertions(+), 1 deletion(-)
+> 
+> diff --git a/drivers/ata/libata-transport.c b/drivers/ata/libata-transport.c
+> index 95862dc34419..a9fae8465201 100644
+> --- a/drivers/ata/libata-transport.c
+> +++ b/drivers/ata/libata-transport.c
+> @@ -394,7 +394,8 @@ static int ata_show_ering(struct ata_ering_entry *ent, void *void_arg)
+>  	seconds = div_u64_rem(ent->timestamp, HZ, &rem);
+>  	arg->written += sprintf(arg->buf + arg->written,
+>  				"[%5llu.%09lu]", seconds,
+> -				rem * NSEC_PER_SEC / HZ);
+> +				(unsigned long)div_u64((u64)rem * NSEC_PER_SEC,
+> +						       HZ));
 
-Per the HID specification, fields with the NullState flag intentionally
-narrow their declared logical range (e.g. 0..1 on an 8-bit field so 0xFF
-is out of range, or 0..65534 on a 16-bit field so 0xFFFF is out of range)
-specifically to leave room for out-of-range null sentinels. If a sensor
-declares the full storage range (0..255 or 0..65535), every possible value
-is within [logical_minimum..logical_maximum], so prox_value_in_range()
-always returns true and leaves the reading untouched.
+Please change the format to "[%5llu.%09llu]" and remove the cast to unsigned long.
 
-> > Validate raw readings against [logical_minimum..logical_maximum] in both
-> > prox_read_raw() and prox_capture_sample(), reporting 0 to IIO read_raw
-> > and buffered samples when an out-of-range NullState sentinel is
-> > encountered. Respect attribute signedness and alignment using
-> > get_unaligned_le*(), set the IIO scan_type format accordingly, and add
-> > HID_USAGE_SENSOR_HUMAN_PROXIMITY to prox_sensitivity_addresses.
->
-> What does 0 mean if it isn't an out of range thing?  I assume
-> zero distance, so touching the sensor?  Superficially seems like
-> lack of reading maybe wants to represented as a max value (within
-> the expected range) in the buffer.
->
-> IIO generally doesn't carry status meta data because it would require
-> significantly more storage. As such we don't have a great answer for
-> corners like this.
->
-> We could define a convention for read_raw though of returning
-> -ERANGE to indicate out of range values. That would need documentation
-> and might trip up existing user space.
+>  	arg->written += get_ata_err_names(ent->err_mask,
+>  					  arg->buf + arg->written);
+>  	return 0;
 
-Good point. For HID_USAGE_SENSOR_HUMAN_PRESENCE (boolean 0/1) and
-HID_USAGE_SENSOR_HUMAN_ATTENTION, reporting 0 for no target makes sense.
-For HID_USAGE_SENSOR_HUMAN_PROXIMITY (distance), 0 is indeed misleading
-since it implies a target touching the sensor.
 
-Would clamping out-of-range NullState readings to attr->logical_maximum
-for HID_USAGE_SENSOR_HUMAN_PROXIMITY (and 0 for HUMAN_PRESENCE /
-HUMAN_ATTENTION) in both prox_capture_sample() and prox_read_raw() be
-acceptable? That avoids breaking existing userspace with -ERANGE while
-keeping the distance reading semantically consistent ("out of range /
-max distance").
-
-Thanks,
-Adrian
+-- 
+Damien Le Moal
+Western Digital Research
