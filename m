@@ -1,49 +1,64 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=115.124.30.132
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=193.142.43.55
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797235897;
-	b=uu4pwhogBcioS6pGQf6dLoBOsDh7lZX2UQvt6vJLFjWeHlkJzSAbM15Oob6nWt9FZgiu
-	 I0xqsPyGa4TWdB+0a2GexLG5RlDi+pdC0Ul0pOH04thhgcYmmRqNTw8d/la6nSztyacwC
-	 sw7dccnrfZyqii239nnRjh4boSQa6g1aVl/fyTq0Bn/6WhvbIKDn+ZOnjO4Fwrl23rbVE
-	 UtoV+NmZ1c3ozbZYjHTJrFwvfY8cgL1OnHq+j6rhRJdjx/uzbRzzhQccI5CY2b7sV/aks
-	 ShYxtn3IBoTLhmCNxS2U6u30gxtt/+RmZcXrxmK+CFJ6C2E0wZx9nUZTWMdvTzO04SQ==
+	t=1797235942;
+	b=KsyWJD0Xb5P724AtyWT56FXLpzHdyq0QPIhzq8L1PNy2DyqKCBaBFWmukSMJr2cA/V3u
+	 rfCOMRUrWauENaZdbVrc///zJ7dMvQI0LQZEw593LJf9CCNu9LcNWVELoZbaOKCEauygR
+	 fODqqJM68NvBk4h3jnYhKvYTO4jlLgDXCtxk/NbffaCzzA3aanxXuSc1j6Mu2aslHZOYD
+	 l+EphycNaZpr54KYifi6QbNJolJ9+Webr77cByrSN/ySaFYDT7D2bnYfR3p85E9HEaRPp
+	 qRD3DYrjB/MYc6cSFTI/ZpjEZW74ywX/GcNrUBpkUqJWe/7nKdDjlJPQ1ZTqdwiTEdg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797235897;
-	h=DMARC-Filter:DKIM-Signature:X-Alimail-AntiSpam:Received:Message-ID:
-	 Date:MIME-Version:User-Agent:Subject:To:Cc:References:From:
-	 In-Reply-To:Content-Type:Content-Transfer-Encoding;
-	bh=deGp2j9iMO7o5sGolb0OTOxti+KEsMzA/PVwIKeE/70=;
-	b=HbpZVHVksCa4upjEIYGMh1RXCAN5N+Yqo7YPhcPMSkTecKRhZ1ghZ/VtCgrfCuHS8z9B
-	 f005cOy7TdN4r/Kt2qtLlD3UGmLom10OYLNGOazoF9iEcEdYGmcZ/GJTNHfU3dmkeayoW
-	 KS1WE/mGVuyf260Ics4R0zckHKmOyQasU3F+fZ9eJrNDD36oEk4VTB2f0ZCZqKaJFmusv
-	 hF/ub3wlvFCWeYTb7TY9dhaEnQqPKMLTpAXseFTsnGRo/uPcsPI380ue4oDLEzGmjtdaJ
-	 YaKKwCk/dJK/zpCsgseFEKIOw0XlLZvWgb2SQYA6c0B4bOqSuT8muEIPD53kF2ccY6A==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797235942;
+	h=DMARC-Filter:From:DKIM-Signature:DKIM-Signature:Date:Subject:
+	 MIME-Version:Content-Type:Content-Transfer-Encoding:Message-Id:
+	 X-B4-Tracking:X-Change-ID:To:Cc:X-Developer-Signature:
+	 X-Developer-Key;
+	bh=6dDQcZWhyrEViNKcCu5IRDDY4G0DijeTmX1Hlx4HZhU=;
+	b=0Z3RfcZvJOyfjgahYxThHFmRn7L5YiiNGFEUBgNAcWe4WA9+/Yhv9BBLKOXfYAJswuVJ
+	 80fmlL+Lwu7S9DImBq8BDEsGEwysRaTjeaU05BfUuZQfu882q1zFVN5OuAS924gxbAhZz
+	 UusgNab0ga0VfwanAtmG8irN/S4j8RcGp+ogm+c5Y3LySHAhywumQEc0eAvuKEPfgWAzH
+	 YrmILfL1uYCv8QM3ptBaGs+Bw5HpI/LHzPw/fTYBopZSw4b8/0zEhe1WKGPzS43UAk/hY
+	 Db1/WASpB7sSeFCPiGCvJd8uQydXMpCt3uc7XnThifCEDNb3SCwESL/Vy70apTqNwpw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.alibaba.com;
-	spf=pass smtp.mailfrom=linux.alibaba.com;
-	dkim=pass header.d=linux.alibaba.com header.i=@linux.alibaba.com header.a=rsa-sha256 header.s=default header.b="LPpP83/k";
-	arc=none smtp.remote-ip=115.124.30.132
-Received: from out30-132.freemail.mail.aliyun.com (out30-132.freemail.mail.aliyun.com [115.124.30.132])
+	dmarc=pass header.from=linutronix.de;
+	spf=pass smtp.mailfrom=linutronix.de;
+	dkim=pass header.d=linutronix.de header.i=@linutronix.de header.a=rsa-sha256 header.s=2020 header.b=jF9ZAc9P;
+	dkim=pass header.d=linutronix.de header.i=@linutronix.de header.a=ed25519-sha256 header.s=2020e header.b=+jM8htzX;
+	arc=none smtp.remote-ip=193.142.43.55
+Received: from galois.linutronix.de (Galois.linutronix.de [193.142.43.55])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5787E606A6A1
-	for <linux-kernel@vger.kernel.org>; Mon, 14 Dec 2026 08:11:34 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5787E606A6A1
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.alibaba.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.alibaba.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3EB94606A31D;
+	Mon, 14 Dec 2026 08:12:21 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3EB94606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linutronix.de
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linutronix.de
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linux.alibaba.com header.i=@linux.alibaba.com header.a=rsa-sha256 header.s=default header.b=LPpP83/k
-DKIM-Signature:v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=linux.alibaba.com; s=default;
-	t=1797235887; h=Message-ID:Date:MIME-Version:Subject:To:From:Content-Type;
-	bh=deGp2j9iMO7o5sGolb0OTOxti+KEsMzA/PVwIKeE/70=;
-	b=LPpP83/kBJx/H9spLapcM1Jvjihw+6+jnbOOElIxgXl/gV6vUdK4D3nYLBu2Xk3o6Ge7UKqk6GYIN85Xf4hVFXicFrTd4ijt85k7ruFTNK5KS1XemefveA9CtSR+iuwIG+u6TSGKFz+udtSQ1fjZMIuhGrEijWSugLNoYWE8YhM=
-X-Alimail-AntiSpam:AC=PASS;BC=-1|-1;BR=01201311R111e4;CH=green;DM=||false|;DS=||;FP=0|-1|-1|-1|0|-1|-1|-1;HT=maildocker-contentspam033040069076;MF=baolin.wang@linux.alibaba.com;NM=1;PH=DS;RN=21;SR=0;TI=SMTPD_---0XH7R1fK_1797235884;
-Received: from 30.74.144.164(mailfrom:baolin.wang@linux.alibaba.com fp:SMTPD_---0XH7R1fK_1797235884 cluster:ay36)
-          by smtp.aliyun-inc.com;
-          Mon, 14 Dec 2026 16:11:26 +0800
-Message-ID: <4c75cd3a-b8c4-40dc-a029-6e23fbfdb6f0@linux.alibaba.com>
-Date: Mon, 14 Dec 2026 16:11:24 +0800
+	dkim=pass (2048-bit key, unprotected) header.d=linutronix.de header.i=@linutronix.de header.a=rsa-sha256 header.s=2020 header.b=jF9ZAc9P;
+	dkim=pass header.d=linutronix.de header.i=@linutronix.de header.a=ed25519-sha256 header.s=2020e header.b=+jM8htzX
+From: =?utf-8?q?Thomas_Wei=C3=9Fschuh?= <thomas.weissschuh@linutronix.de>
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linutronix.de;
+	s=2020; t=1797235934;
+	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
+	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
+	 content-transfer-encoding:content-transfer-encoding;
+	bh=6dDQcZWhyrEViNKcCu5IRDDY4G0DijeTmX1Hlx4HZhU=;
+	b=jF9ZAc9P/E8H45BddNkNo3VB/cL6nQwGSwoeAKdafz5w7NWQRhJhfwNnHZ7XszNhwWtDDI
+	VF/2F12KHTNgQyKx54tnHNQ4at6f1csvy14BoPSuyCOIXWuLbX+efdaw/BcbgqlqUjFD94
+	O7RXy5Xng+tRUQrBKKmIl83SWP+m4H3Ewy5n5cRYvgXS0N7PLYl1Hq/C+ADKyXS1QMYBK4
+	1gWNXPDg+08Y7vrcEDkwjWRImYMNOHHVrczmUqglzvChFCimOY+WwIqbbMlS66/5XlOGh9
+	svlRbN9ZoWb1SY7O6lcS3qjWRm1JTmpRnqLVCBfJuYp2Fs0Re9mzXFrbQUekSg==
+DKIM-Signature: v=1; a=ed25519-sha256; c=relaxed/relaxed; d=linutronix.de;
+	s=2020e; t=1797235934;
+	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
+	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
+	 content-transfer-encoding:content-transfer-encoding;
+	bh=6dDQcZWhyrEViNKcCu5IRDDY4G0DijeTmX1Hlx4HZhU=;
+	b=+jM8htzXIwGER44W1ntDfK7/eWvGNAV44Xxo4GkuWm2zED8QE78/cGPQxhVJcf0xV/c++S
+	/pb4xbHJTbdmj9DQ==
+Date: Mon, 14 Dec 2026 09:12:07 +0100
+Subject: [PATCH] time: Gate the compat gettimeofday() definition behind
+ CONFIG_COMPAT
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -53,71 +68,76 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH] mm/mglru: account refaults regardless of the evicting
- memcg
-To: Ridong Chen <ridong.chen@linux.dev>,
- Andrew Morton <akpm@linux-foundation.org>,
- Johannes Weiner <hannes@cmpxchg.org>, Kairui Song <kasong@tencent.com>,
- Barry Song <baohua@kernel.org>
-Cc: Michal Hocko <mhocko@kernel.org>, David Hildenbrand <david@kernel.org>,
- Lorenzo Stoakes <ljs@kernel.org>, Shakeel Butt <shakeel.butt@linux.dev>,
- Qi Zheng <qi.zheng@linux.dev>, Axel Rasmussen <axelrasmussen@google.com>,
- Yuanchu Xie <yuanchu@google.com>, Wei Xu <weixugc@google.com>,
- Baoquan He <baoquan.he@linux.dev>, Yu Zhao <yuzhao@google.com>,
- Kalesh Singh <kaleshsingh@google.com>, Suren Baghdasaryan
- <surenb@google.com>, Charan Teja Kalla <quic_charante@quicinc.com>,
- linux-mm@kvack.org, linux-kernel@vger.kernel.org,
- Ridong Chen <chenridong@xiaomi.com>
-References: <20261211073611.3162162-1-ridong.chen@linux.dev>
-From: Baolin Wang <baolin.wang@linux.alibaba.com>
-In-Reply-To: <20261211073611.3162162-1-ridong.chen@linux.dev>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 7bit
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 8bit
+Message-Id: <20261214-time-compat-ifdef-v1-1-3a1e230198f1@linutronix.de>
+X-B4-Tracking: v=1; b=H4sIAAAAAAAC/yXMSwqDMBRG4a3IHfdCE5/tVqQDjX/0FnyQpCKIe
+ zfa4Tc4ZycPJ/D0TnZyWMXLPEWoR0JmaKYeLF006aculFYZBxnBZh6XJrDYDpZzpJUuK9u+0oJ
+ itzhY2e5n/fnb/9ovTLhGdBwnsfjd7nUAAAA=
+X-Change-ID: 20261214-time-compat-ifdef-5e38278fb936
+To: John Stultz <jstultz@google.com>, Thomas Gleixner <tglx@kernel.org>, 
+ Stephen Boyd <sboyd@kernel.org>, Miroslav Lichvar <mlichvar@redhat.com>, 
+ Nathan Chancellor <nathan@kernel.org>, 
+ Nick Desaulniers <ndesaulniers@google.com>, 
+ Bill Wendling <morbo@google.com>, Justin Stitt <justinstitt@google.com>, 
+ Arnd Bergmann <arnd@arndb.de>
+Cc: linux-kernel@vger.kernel.org, llvm@lists.linux.dev, 
+ kernel test robot <lkp@intel.com>, stable@vger.kernel.org, 
+ =?utf-8?q?Thomas_Wei=C3=9Fschuh?= <thomas.weissschuh@linutronix.de>
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1797235928; l=1884;
+ i=thomas.weissschuh@linutronix.de; s=20240209; h=from:subject:message-id;
+ bh=yGUX2haSDU4y94Z5uc8/Uono8/gjvlg9CT4vcwGhjeQ=;
+ b=VEG1xaE/9fh8993xHcp3lQpwYGa9heBFAmW/zK/sZBTJ1OgGllwgTpXGYKOPrik4qTYjUd9Rl
+ wYTeO93lDEqBdI2GQtLBlDzMcqXXWD9uHmUbe/327I63/eoYfw+5/sj
+X-Developer-Key: i=thomas.weissschuh@linutronix.de; a=ed25519;
+ pk=pfvxvpFUDJV2h2nY0FidLUml22uGLSjByFbM6aqQQws=
 
+Compat system calls do not make sense without CONFIG_COMPAT. While the
+related CONFIG_COMPAT_32BIT_TIME has a similar name, it does not depend
+on CONFIG_COMPAT but can also be used on 32-bit systems.
+On a system with CONFIG_COMPAT=n and CONFIG_COMPAT_32BIT_TIME=y both the
+ENOSYS stub and the actual system call are defined.
 
+Clang with CONFIG_LTO_FULL detects this:
+  ld.lld: error: <unknown>:0: compat_sys_gettimeofday changed binding to STB_GLOBAL
 
-On 12/11/26 3:36 PM, Ridong Chen wrote:
-> From: Ridong Chen <chenridong@xiaomi.com>
-> 
-> lru_gen_refault() only counts WORKINGSET_REFAULT when the lruvec
-> decoded from the shadow entry matches the lruvec of the refaulting
-> folio.  When a folio is evicted from one memcg and faulted back in from
-> another, the refault is dropped from the statistics entirely.  This
-> happens whenever file pages are shared between memcgs, and also when
-> the evicting memcg has been removed in the meantime: its private ID is
-> gone, so the shadow resolves to the root lruvec.
-> 
-> The classic LRU accounts the refault to the memcg that owns the folio
-> now and only uses the shadow's memcg for the activation decision.
-> Reading a 200M file in memcg A, reclaiming it, then reading it again
-> from a sibling memcg B gives:
-> 
->                                workingset_refault_file
->                             classic   MGLRU   MGLRU, patched
->    A kept                    +48648      +0          +48643
->    A removed                 +48648      +0          +48643
->    read back in A            +48648  +48643          +48643
-> 
-> Userspace that watches refaults to detect thrashing, such as Android's
-> LMKD, does not see these refaults.
-> 
-> Account the refault to the folio's lruvec before looking at the shadow,
-> like workingset_refault() does.  The per-tier refault stats and the
-> workingset handling still require the lruvec the folio was evicted
-> from, since they feed that lruvec's PID controller together with its
-> eviction stats.
-> 
-> Fixes: 3af0191a594d ("Multi-gen LRU: fix workingset accounting")
-> Signed-off-by: Ridong Chen <chenridong@xiaomi.com>
-> ---
+Gate the compat system call behind CONFIG_COMPAT again.
 
-Good catch. But I don't think the right Fixes tag is 3af0191a594d, as 
-the problem already existed before that commit. So I think it should be:
+Reported-by: kernel test robot <lkp@intel.com>
+Closes: https://lore.kernel.org/oe-kbuild-all/20261212222403.fiNPujte-lkp@intel.com/
+Fixes: dce21fb3d570 ("time: Respect COMPAT_32BIT_TIME for old time type functions")
+Cc: stable@vger.kernel.org
+Signed-off-by: Thomas Weißschuh <thomas.weissschuh@linutronix.de>
+---
+ kernel/time/time.c | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-Fixes: ac35a4902374 ("mm: multi-gen LRU: minimal implementation")
+diff --git a/kernel/time/time.c b/kernel/time/time.c
+index 079ab34f61db..9d179ba93111 100644
+--- a/kernel/time/time.c
++++ b/kernel/time/time.c
+@@ -232,6 +232,7 @@ SYSCALL_DEFINE2(settimeofday, struct __kernel_old_timeval __user *, tv,
+ 	return do_sys_settimeofday64(tv ? &new_ts : NULL, tz ? &new_tz : NULL);
+ }
+ 
++#ifdef CONFIG_COMPAT
+ #ifdef CONFIG_COMPAT_32BIT_TIME
+ COMPAT_SYSCALL_DEFINE2(gettimeofday, struct old_timeval32 __user *, tv,
+ 		       struct timezone __user *, tz)
+@@ -253,7 +254,6 @@ COMPAT_SYSCALL_DEFINE2(gettimeofday, struct old_timeval32 __user *, tv,
+ }
+ #endif /* CONFIG_COMPAT_32BIT_TIME */
+ 
+-#ifdef CONFIG_COMPAT
+ COMPAT_SYSCALL_DEFINE2(settimeofday, struct old_timeval32 __user *, tv,
+ 		       struct timezone __user *, tz)
+ {
 
-?
+---
+base-commit: 0c2bc7e77f8a46125d6da37a048612fe7dd4be24
+change-id: 20261214-time-compat-ifdef-5e38278fb936
 
-Anyway, with this addressed,
-Reviewed-by: Baolin Wang <baolin.wang@linux.alibaba.com>
+Best regards,
+--  
+Thomas Weißschuh <thomas.weissschuh@linutronix.de>
+
