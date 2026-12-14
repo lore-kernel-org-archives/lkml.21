@@ -1,55 +1,54 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=95.215.58.101
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797279513;
-	b=ZN+/ykEtSzFpKm/MFMxhebsA7ST6d6IJnvFo4PriqQPHmvp0/BtraZT+OAciec/20aSi
-	 3JpMsNggWEAkbXjtDbpC2k1LqBmNcOO1EcmT9hEyNG2PWmmYybiLbRawttswPSpICHjus
-	 nB5mw4TbgC84NwvNQogkdzAKfMSJ+5fx0KqBCjOf1eUqYh18L2tGgspCqWkd0gSiAhULV
-	 WAITvI34yq2MkymBX3BJJE4bG/Rc3XZO94t4MaF+E/JennA/ctMH/vxtZW5sD8WHaUTFj
-	 Bvchzr+xTe/TvsE5aE2dK+2fpkYUy6cLIivo60diGu60h+XsciDSP7RfFQHGCX8uVTA==
+	t=1797279607;
+	b=cIUfA+GN27vITNqJxDtS69yXb5Oti+SPJMw8HJ22rFlSIdyHpJN/JBLh+1BhObqAPakV
+	 d7e2E3x634cy5pV7crwObFhZGUXHfbeJ1Bk9zhnO8wFDrQGDYM67tBRnglXKW+KZSA56A
+	 Euo/r0f93C8zSuY/AE7O0vP5fnrWYMaOY7Fe/945G1CRWrt4y6J3OfIDKTvaZf7HNkz6E
+	 jvaU5khWfGeAXhncy/jomR/Hzr8yOMx6lgJa3duDJy1v+n7IyUCXUrC8PwxDtv6LEPAJK
+	 zkST1skUuetQIFkt151lGfRC8SILiHkE3zUtZQbTtIHrPgRcJD10tSwlorEA0aATtGA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797279513;
-	h=Received:DKIM-Signature:Date:From:To:cc:Subject:In-Reply-To:
-	 Message-ID:References:MIME-Version:Content-Type;
-	bh=i43dPgCZhII4q3qheObDzSbb4G1w/ywQLIO911+wfYw=;
-	b=alCD1BZvehbP8NMmjIWwBAuQ4ERkp5zwFu/MlIFYzkHBruapO7mWTqF1ksRSCYI+rSa6
-	 s43MiiZmZItiHLu5njAu9nKuQRk//JbGdtb0ffUtA49N9SZyCH3JxnbepwhQMN9/TrKAP
-	 zJQH53Y6DYT5Nuhe4IzOz0X0eUQeq4KXo8Y01hNbsUAsjE8vSp00vd4JNy1GMBIfMQyfe
-	 xJMDb0HbDOM3/0CuHre8kYlWL7vzkfI78UuVFfzBmnhtGPZ+HQ4S25QtDOgkaErcAXQbp
-	 lDgszW8Os915KtzQWyvAYihxPkhRbsd9u2E5Mj0eXMQ4DS2Q68aQ8/kalLn+aWgVOrw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797279607;
+	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
+	 X-Mizu-Trace-ID:X-Migadu-Flow:Message-ID:Date:MIME-Version:User-Agent:
+	 Subject:To:Cc:References:Content-Language:From:In-Reply-To:
+	 Content-Type:Content-Transfer-Encoding;
+	bh=qEpUHIIx2AnIMLJHVlnHQGGrZycRARmyHu/Ojptp2wM=;
+	b=ZzC6SuibDELOXAZx/B5CLOKkk3Ff/0cP7iB9ycLGTpwUnb24u+5RY8eZmlk2eOBKe+OA
+	 xfTwXlAJUcK0YvPkh/ZPkess0zrHZqlnTIL8kD89bYln1gal54wL+w2Pwmq3LAwQWabz4
+	 843MV9Ox6uj1ytG4oGLSrPxNDsXNP9Yc9UXhHsY6pmR+Jky2MkWLkgu9My1FiUoAYBf9/
+	 RXITrEq01PDxF2+U6Pg7ORpAqNTVY5Q538z9WI8KrOgDOwvwGufPK0Z0WCT1cn+it+L9w
+	 NsWoxJ1x3y3tbXPwfV5BK9jhZHIR9N03zh7tTU8zzUbYliv6Kjy/9V4cbdmvXTJy0mA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Fl+vB9H+;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=linux.dev;
+	spf=pass smtp.mailfrom=linux.dev;
+	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=JXJk3LgV;
+	arc=none smtp.remote-ip=95.215.58.101
+Received: from mta1.migadu.com (out-101.mta1.migadu.com [95.215.58.101])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 84413606A329;
-	Mon, 14 Dec 2026 20:18:33 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D6F07606A31F
+	for <linux-kernel@vger.kernel.org>; Mon, 14 Dec 2026 20:20:05 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D6F07606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Fl+vB9H+
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 92D941F01564;
-	Mon, 14 Dec 2026 20:18:32 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797279513;
-	bh=i43dPgCZhII4q3qheObDzSbb4G1w/ywQLIO911+wfYw=;
-	h=Date:From:To:cc:Subject:In-Reply-To:References;
-	b=Fl+vB9H+C+TNZBrl9BYzim84HXVyOsRJkt7+uVUE8Ph9mLQ7qbnZveJLEu88HjunD
-	 8TmlWW0cvwZRzYJql6GRvFfZiVhr0fHPi6N+jcYmIpntCiaqNSOI+obPIPLllOzwbS
-	 UsE7FPTYigDggNPHHwFBsRqOYbE1yD8l47UhVxeU/Z7nURY0lB7QaHWUd/0jTxUsep
-	 LB0MVkCfR6L9qjhSWbLIZUez2W3JPH2a/lGxyu8B1xbmo6KHD/GM5fR/sPQ+Qiw/fj
-	 7q1HOK/NPePt9IdiIk6af72OJ1ID514lClOP4mSx1cL3Bib+KEpnfRu79pEAW9Qx40
-	 8tx8A0jv0wQvw==
-Date: Mon, 14 Dec 2026 21:18:30 +0100 (CET)
-From: Jiri Kosina <jikos@kernel.org>
-To: Jinmo Yang <jinmo44.yang@gmail.com>
-cc: ping.cheng@wacom.com, jason.gerecke@wacom.com, bentiss@kernel.org, 
-    dmitry.torokhov@gmail.com, linux-input@vger.kernel.org, 
-    linux-kernel@vger.kernel.org
-Subject: Re: [PATCH v5 0/6] HID: wacom: guard against NULL input devices on
- successful probe
-In-Reply-To: <cover.1795405057.git.jinmo44.yang@gmail.com>
-Message-ID: <0os851on-onon-43ro-8p2q-059oqsnqq92o@xreary.bet>
-References: <cover.1795405057.git.jinmo44.yang@gmail.com>
+	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=JXJk3LgV
+X-Envelope-To: linux-kernel@vger.kernel.org
+DKIM-Signature: a=rsa-sha256; bh=aaOjf2u+XWt16ZoHQ2Ag7ZHv7NkWZlS5oqwhu0nOio8=;
+ c=simple/simple; d=linux.dev;
+ h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
+ t=1797279603; v=1; x=1797884403;
+ b=JXJk3LgVbxzPq+sjWDBn8jyFcHAxziI297U9Z5b0gaDnABoSW9pO7lhHsKxhQAEigJNvEZvx
+ b8pT43+dwqvOjxbnh65GX/y21J66QftpFhe1w8adQDrFSxQCdk1zUl4YJYGjsicw5XaCKpWWyt0
+ Vqg7hjBYgmU3LB9rWMwswTZw=
+X-Envelope-To: linux-kernel@vger.kernel.org
+Received: by smtp.migadu.com with ESMTPS id 2231649b4c9c07b7;
+	Mon, 14 Dec 2026 20:20:02 +0000
+X-Mizu-Trace-ID: 2231649b4c9c07b7
+X-Migadu-Flow: FLOW_OUT
+Message-ID: <fa75580b-c1f3-4d12-baa0-0b2e602c8af1@linux.dev>
+Date: Mon, 14 Dec 2026 12:19:56 -0800
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -59,45 +58,90 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=US-ASCII
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH v6 6/8] dma: swiotlb: Centralize memory-encryption pool
+ sizing
+To: Kohei Enju <enju.kohei@fujitsu.com>,
+ "Aneesh Kumar K.V" <aneesh.kumar@kernel.org>
+Cc: iommu@lists.linux.dev, linux-kernel@vger.kernel.org,
+ Robin Murphy <robin.murphy@arm.com>,
+ Marek Szyprowski <m.szyprowski@samsung.com>
+References: <asYZFXGyafRjjBS0@arm.com> <asYiOgskwi8JYLe_@willie-the-truck>
+ <yq5awlrt3dwo.fsf@kernel.org> <yq5av77c92oo.fsf@kernel.org>
+ <aseRzPshcoys7AJS@arm.com> <yq5ao6d48dqr.fsf@kernel.org>
+ <auR0fT1yrKQ9wbm8@FCCLS0092175.localdomain> <yq5a8q3d9oe6.fsf@kernel.org>
+ <avRKiCBs81XSYMqW@FCCLS0092175.localdomain> <yq5a33t6qrvc.fsf@kernel.org>
+ <awk97nvn_HKgONmF@FCCLS0092175.localdomain>
+Content-Language: en-US
+From: Atish Patra <atish.patra@linux.dev>
+In-Reply-To: <awk97nvn_HKgONmF@FCCLS0092175.localdomain>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 7bit
 
-On Mon, 23 Nov 2026, Jinmo Yang wrote:
 
-> When wacom_setup_{pen,touch,pad}_input_capabilities() returns -ENODEV,
-> the corresponding input pointer is set to NULL but probe still succeeds.
-> Subsequent irq handlers dereference those pointers unconditionally,
-> causing NULL-pointer dereferences reachable from a spoofed HID device.
-> 
-> This series adds per-function NULL guards across all affected handlers.
-> 
-> v4 was generated against a tree that predates commit 2f985de0afbe
-> ("HID: wacom: fix wacom_intuos_irq NULL pen_input deref"), so patch 3/6
-> no longer applied and was dropped.  This respin is against
-> hid.git#for-7.4/upstream-fixes (10bc1d627c29).
-> 
-> Jason's Reviewed-by from v4 is carried on the five patches that are
-> unchanged.  It is not carried on 3/6, which was reworked.
-> 
-> Changes in v5:
->   - Rebased onto hid.git#for-7.4/upstream-fixes (Jiri).
->   - Reworked 3/6.  Commit 2f985de0afbe removed the 'input' local and the
->     dev_dbg(input->dev.parent, ...) deref from wacom_intuos_irq(), so the
->     pen_input guard there now exists solely to protect
->     wacom_intuos_inout() and wacom_intuos_general(), which are its only
->     callers.  The guard therefore reads wacom_wac->pen_input and uses the
->     struct wacom that 2f985de0afbe made a local, and it now sits below
->     the pad block rather than at the top of the function, so a device
->     with a valid pad but no pen keeps reporting pad events.
->   - No functional change to 1/6, 2/6, 4/6, 5/6 or 6/6.
+On 11/27/26 12:32 AM, Kohei Enju wrote:
+> On 11/12 15:43, Aneesh Kumar K.V wrote:
+>> Kohei Enju <enju.kohei@fujitsu.com> writes:
+>>
+>>> Hi Aneesh,
+>>>
+>>> On 11/01 09:47, Aneesh Kumar K.V wrote:
+>>> [...]
+>>>>> Hi Aneesh,
+>>>>>
+>>   [ ... 35 lines skipped ... ]
+>>
+>>> Overall, I would prefer the dynamic sizing approach. However, I believe
+>>> the initial pool size still matters.
+>>>
+>>> Also, as Catalin pointed out earlier in the following message:
+>>>
+>>>      https://lore.kernel.org/all/ann6noRzoPLL9kDY@arm.com/
+>>>
+>>> the arm64 adjustment also reduces the target size used for dynamic
+>>> pool allocation, since both the initial pool and dynamic allocation
+>>> currently use default_nslabs.
+>>>
+>>> I am testing the patch below to decouple the initial pool size from the
+>>> dynamic allocation target. It adds swiotlb_adjust_initial_size() for
+>>> callers that only want to reduce the initial allocation, while keeping
+>>> the existing swiotlb_adjust_size() semantics for callers that want to
+>>> adjust both sizes.
+>>>
+>> Should we instead update the logic so that reducing the swiotlb size
+>> leaves the dynamic allocation size unchanged, while increasing it also
+>> bumps the dynamic allocation size?
+> Sorry for the late response.
+>
+> That makes sense for the arm64 and RISC-V cases. However, for
+> plat_swiotlb_setup() in arch/mips/cavium-octeon/dma-octeon.c, I'm not
+> sure whether we also want to preserve the dynamic allocation target when
+> reducing the initial pool size.
+>
+> Do we want that change on Octeon too? If not, I'd prefer a separate API
+> so that we can preserve the existing behavior and explicitly update only
+> the callers that need to reduce the initial pool size independently of
+> the dynamic allocation target.
 
-Applied to hid.git#for-7.4/upstream-fixes, thanks.
+I tested both approaches on Nvidia Grace hardware for pKVM guests with 
+1G/2G with ACPI.
+It seems to solve the boot problem with SWIOTLB_DYNAMIC=y. However, the 
+below warning still appears 3-4 times as the virtio-block keeps using 
+the default
+pool (sized by default_nslabs) until swiotlb_dyn_alloc is done in the 
+workqueue.
 
-Please make sure that you don't add extra lines in between the SOB area. I 
-had to fix that up manually so that it's properly parsed.
+virtio-pci 0000:00:01.0: swiotlb buffer is full (sz: 65536 bytes), total 
+512 (slots), used 481 (slots)
+virtio-pci 0000:00:01.0: swiotlb buffer is full (sz: 262144 bytes), 
+total 1024 (slots), used 929 (slots)
 
-Thanks,
 
--- 
-Jiri Kosina
-SUSE Labs
+Can we invoke swiotlb_dyn_alloc() earlier (e.g., in a postcore_initcall 
+or subsys_initcall) just for confidential guests (mem->cc_shared)
+to avoid these spurious warnings ? Any other mechanism would do as well.
 
+Happy to test it in our setup whatever approach is agreed upon.
+
+> Thanks,
+> Kohei
