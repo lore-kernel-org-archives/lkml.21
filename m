@@ -1,63 +1,64 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797266712;
-	b=01ZXigpjY/geQdhY5jD5PGpWMx9LjGS6FQZyx7YsKTfe2yNJOOR0nNIW7B33a59UGvqs
-	 SxUwqTcDJk0cAlpOHcEHalSl/fgN8XHfsHiN9dKOZJSsayD7lOoiGlXthzcakMGLfCSTZ
-	 QcdN5CR9BT4VsGG1ULphuJpQL8LPh3iIV8vb9SCkV5DUdRG0/6qVs94ModDKATqGJOzUp
-	 3XCavExr3YRpzQHdOvSvtGzxh+KVPEsI9nc8ybCM8gP/ioCFyF3BEqbg76IVCVpz0P9FP
-	 6iwNg18LN+bg968ev4o7rvNwHncUz8hB/GQ98Ov5TdyG/7JK98C53/YvBSiiplPHXIw==
+	t=1797266727;
+	b=aiRYPvDgLGQ0GqJJLS8HYOton2xliyQQJkjKGueCD66Qggp3P0RPF1/nQU0kYD2EwKUs
+	 ahCNIzqICz43+YgCzwjbm8Usb+YsX5ZETDp3eAZRmfiONmVHf7+Enq/DI3HKlmeNXbIM+
+	 QaI8wT37M1A25qxGiizxjs+dmnv01xJtMYjke2QAgEQ46PdmaTGas06lQtczh2/C/5uSp
+	 6KXAD8y8q4hKsosW8XCiRKVX7mxyFe4tUoeU+CXCq77HFGXrnESjj0Jrz0Lo2CJcepILZ
+	 HacHLW+knQ7SzOjQDm8Ggo9UuKwo1dQH3GpSqVrwODBN/m/MII7d/276euSV33/1FtQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797266712;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 MIME-Version:Content-Type:Content-Disposition:
-	 Content-Transfer-Encoding:In-Reply-To;
-	bh=RnLNxZeWo/JgkmFAr2qI2gu1iK1BjnTX1x19l8+g3D4=;
-	b=cQnxbHse3dxrpbu6K/EdyI4uyOnKRcc1cFkdfDiwZDfd1NUJsuTfN6k8+hFhX0tgLpOe
-	 YO1cRoDtAbPLqJ14rTL+Ko/nvEy/fcCKz6tKjTfshlLA6V7w5aQtdV68ThC+KImOjNKoy
-	 N+eocI4QXok2zxrp3RKCB4DV+GWDdWL82AJ6zwAIAD/LqzDDGFztf2zizYcVPxlpohjti
-	 NEmpHAV2T3r+vfTbZVrveg63QkKxQpSFotvO/UjHkKOkohZHV8Y0YHgGX1xozAMIEajWe
-	 8rpVCx/iufS8kypiNp8LkpskpGHecpi3GjfMcMjZRX9MBIAhIKZMemSOoP6+F3FDbBg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797266727;
+	h=Received:DKIM-Signature:Received:Date:From:To:Cc:Subject:Message-ID:
+	 Reply-To:References:MIME-Version:Content-Type:Content-Disposition:
+	 In-Reply-To;
+	bh=GFeBcfe/PFGIFDtUcGJHYMBS8uBgTBEqIFsqDNv0fOE=;
+	b=a0jDCdHDDmBf2i09JT6S/w8avyjF0AcrHam+NLyv9Yv0jkPW8zNkY3r+s+k9HYbpRmBr
+	 GIWVGxVX6QxILobhljCSDKt2YZi6yC0kogEdt1tsTGcJjKb1kArevFQ4f9U+puvYPTm7H
+	 7Trutv62r8cJ2FPvo9yqLEoenMHTU3gCSILOcK4OxUh4xo3/v4zYWnBcwPvxQMTxrsV9q
+	 5xCIH8zZFh/lJQohbguPfS2HuB8mF210epoT1UpsZky/Z+DPdUFqNzFVkRzracrDb/xd0
+	 AX3k4vps/vuOdCeo+4J3N5zVC/LAg7rbxHl4V1e7UEH9MT1sbGVTvi6e8BOPbcUKVwQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="Kgl/4EMI";
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=MgM27eyK;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BFF95606A33A;
-	Mon, 14 Dec 2026 16:45:12 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D4F56606A686
+	for <linux-kernel@vger.kernel.org>; Mon, 14 Dec 2026 16:45:27 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Kgl/4EMI
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 6B8431F00936;
-	Mon, 14 Dec 2026 16:45:12 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=MgM27eyK
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 7BF1F1F01564;
+	Mon, 14 Dec 2026 16:45:27 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797266712;
-	bh=RnLNxZeWo/JgkmFAr2qI2gu1iK1BjnTX1x19l8+g3D4=;
-	h=Date:From:To:Cc:Subject:In-Reply-To;
-	b=Kgl/4EMI491x8z5OExlinn7Ch55iDRoBnbDPTqfMmUyPYqludwDNyWOzEY3UTykWa
-	 omDIrXWvAAwDepgmvib/TZLSKUS4FcHVFqMQnKrgVwkiMcQrddT/8Ky6q1jsUkokeV
-	 Vjc40PehpuPf5rZzSXHTsHYk8dBZaCmCjrUtcCCemq5gScbPWNYXR1i305OivUj5b1
-	 eK5a2AE3g+GnEOrdRu++PCdRXEKIAjhW3a7KMEAL02FQmjn/0yEdtbvjcThqc4YR2B
-	 rIxAIv+ejnd4LkPJtATPripO0gaYE3JRijIIPA0kyFRJTGeIwWRV3mvIL6jAJ2fJPZ
-	 1FizBR9GUQwdg==
-Date: Mon, 14 Dec 2026 10:45:11 -0600
-From: Bjorn Helgaas <helgaas@kernel.org>
-To: Marek Vasut <marek.vasut@mailbox.org>
-Cc: Manivannan Sadhasivam <mani@kernel.org>, linux-pci@vger.kernel.org,
-	Bjorn Helgaas <bhelgaas@google.com>,
-	Krzysztof =?utf-8?Q?Wilczy=C5=84ski?= <kwilczynski@kernel.org>,
-	Conor Dooley <conor+dt@kernel.org>,
-	Geert Uytterhoeven <geert+renesas@glider.be>,
-	Koichiro Den <den@valinux.co.jp>,
-	Krzysztof Kozlowski <krzk+dt@kernel.org>,
-	Lorenzo Pieralisi <lpieralisi@kernel.org>,
-	Rob Herring <robh@kernel.org>,
-	Yoshihiro Shimoda <yoshihiro.shimoda.uh@renesas.com>,
-	devicetree@vger.kernel.org, linux-kernel@vger.kernel.org,
-	linux-renesas-soc@vger.kernel.org
-Subject: Re: [PATCH v2] dt-bindings: PCI: rcar-gen4-pci-host: Replace sft_ce
- IRQ with AER IRQ on R-Car Gen5
-Message-ID: <20261214164511.GA2436152@bhelgaas>
+	s=k20260515; t=1797266727;
+	bh=GFeBcfe/PFGIFDtUcGJHYMBS8uBgTBEqIFsqDNv0fOE=;
+	h=Date:From:To:Cc:Subject:Reply-To:References:In-Reply-To;
+	b=MgM27eyKIsRWAwq+DwboNVqcuhLcExiX5cMeWzf4mAZxUwRqJsDnj2mGuzXSM0RMY
+	 L5tNpC/fVLaWuw5V+CA4H+nPRyPEDf0R3l3yhD0iQPG6vZuFtkfPt6HMm3IndWEPn4
+	 KpWn+wUraOXieiZLvHrPgT6i70ZjUgk4d5cpphflUZU4JUnbLDTELYx0WZURjA/uUi
+	 hAbpzhiUcA/sPZ1IqyhbucChmFVoe2DPbinU4JnjqIWJ7OB8bhnTPK/21hsmbK9If6
+	 o+/recHbnBR3WfZE7bVBVzXVXdEAYIxPI4TCOvQHW1MSeREMxdehBSJ8IX+66Dug1B
+	 ShiJgvBhsdrxA==
+Received: by paulmck-ThinkPad-P17-Gen-1.home (Postfix, from userid 1000)
+	id 397F2CE0A73; Mon, 14 Dec 2026 08:45:27 -0800 (PST)
+Date: Mon, 14 Dec 2026 08:45:27 -0800
+From: "Paul E. McKenney" <paulmck@kernel.org>
+To: Michal Hocko <mhocko@kernel.org>
+Cc: David Hildenbrand <david@kernel.org>,
+	Andrew Morton <akpm@linux-foundation.org>,
+	"Lorenzo Stoakes (ARM)" <ljs@kernel.org>,
+	David Rientjes <rientjes@google.com>,
+	Ben Gardon <bgardon@google.com>,
+	Johannes Weiner <hannes@cmpxchg.org>, linux-mm@kvack.org,
+	LKML <linux-kernel@vger.kernel.org>, Michal Hocko <mhocko@suse.com>,
+	Chris Mason <mason@kernel.org>
+Subject: Re: [PATCH v4] mm, oom: move MMF_OOM_SKIP after page table releasing
+ in exit_mmap
+Message-ID: <ed0c3747-1cd8-4dd3-8761-1634329d33d9@paulmck-laptop>
+Reply-To: paulmck@kernel.org
+References: <dc25a189-620b-4a4b-99de-320fc705c56e@paulmck-laptop>
+ <20261214134257.37706-1-mhocko@kernel.org>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -67,50 +68,114 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
+Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-Content-Transfer-Encoding: 8bit
-In-Reply-To: <dab257f7-8fb4-4803-b071-3f9749a51ab9@mailbox.org>
+In-Reply-To: <20261214134257.37706-1-mhocko@kernel.org>
 
-On Sat, Dec 12, 2026 at 07:02:59PM +0100, Marek Vasut wrote:
-> On 11/5/26 5:38 PM, Marek Vasut wrote:
+On Mon, Dec 14, 2026 at 02:42:57PM +0100, Michal Hocko wrote:
+> From: Michal Hocko <mhocko@suse.com>
 > 
-> Hello one more time,
+> OOM victim could have consumed quite a lot of memory through page tables
+> and those are currently released after we set MMF_OOM_SKIP in the
+> exit_mmap path. If the memory consumed through the address space is not
+> sufficient to recover from the OOM (e.g. most of it is shared memory
+> etc.) then we could go after another oom victim even though page tables
+> could have released enough memory to prevent from that.
 > 
-> > > On Mon, 26 Oct 2026 23:44:18 +0100, Marek Vasut wrote:
-> > > > dt-bindings: PCI: rcar-gen4-pci-host: Replace sft_ce IRQ with
-> > > > AER IRQ on R-Car Gen5
-> > > 
-> > > Applied, thanks!
-> > > 
-> > > [1/1] dt-bindings: PCI: rcar-gen4-pci-host: Replace sft_ce IRQ with
-> > > AER IRQ on R-Car Gen5
-> > >        commit: d0373ae3a85d8bfe3f2e96f2d8acd2774b079660
-> > 
-> > Can you please make sure this lands in 7.4, so the bindings in 7.4 won't
-> > be divergent ?
+> Move MMF_OOM_SKIP in exit_mmap path after page tables freeing to capture
+> as much memory as possible to be released. We need to wait for RCU
+> callbacks to see that memory freed.
 > 
-> I am a bit worried this didn't make it into 7.4 . Is there still a chance to
-> include it in 7.4 ?
+> In order to prevent oom reaper or process_mrelease to stumble over freed
+> page tables they are checking MMF_OOM_SKIP under mmap_lock for read
+> which is synchronized with MMF_OOM_SKIP set under exclusive lock after
+> page tables are freed.
+> 
+> The move is safe from the forward progress POV too because oom_reaper
+> will run concurrently in case the exit path gets stuck and also if RCU
+> callbacks are not making forward progress for whatever reason and it
+> will bail out by setting MMF_OOM_SKIP. Up until exit_mmap takes the
+> exclusive mmap_lock they will cooperate in releasing the address space.
+> We are going to see less memory freed by the oom reaper because it
+> cannot tear down page tables directly but that should be acceptable.
+> Please note that the reaper execution is delayed so the freeing should
+> be typically done the exit path.
+> 
+> Reported-by: Chris Mason <mason@kernel.org>
+> Reviewed-by: Lorenzo Stoakes (ARM) <ljs@kernel.org>
+> Signed-off-by: Michal Hocko <mhocko@suse.com>
 
-Yes.  It looks like maybe your request to put it in v7.4 didn't make
-it to the mailing list?
+From an RCU viewpoint:
 
-I'd like to tweak the commit log to connect it more directly with
-5b555a496160 ("dt-bindings: PCI: rcar-gen4-pci-host: Add R-Car X5H
-PCIe4 compatible") to help explain to non-R-Car experts why it's
-important for v7.4.  For example, something like this?
+Reviewed-by: Paul E. McKenney <paulmck@kernel.org>
 
-  dt-bindings: PCI: rcar-gen4-pci-host: Fix R-Car X5H PCIe4 interrupt-names
-
-  5b555a496160 ("dt-bindings: PCI: rcar-gen4-pci-host: Add R-Car X5H
-  PCIe4 compatible") added a new renesas,rcar-gen5-pcie4 'compatible'
-  that inherited the (msi, dma, sft_ce, app) interrupt-names used by
-  existing PCIe hosts.
-
-  But renesas,rcar-gen5-pcie4 does not have a dedicated sft_ce IRQ and
-  does have a dedicated AER interrupt.
-
-  Correct this so the (msi, dma, sft_ce, app) interrupt-names apply
-  only to renesas,rcar-gen4-pcie, and add (msi, dma, app, aer)
-  interrupt-names to renesas,rcar-gen5-pcie4 (e.g., X5H).
+> ---
+> Changes
+> since v1
+>         - restore tlb_flush_mmu after unmap_vmas
+> since v2
+>         - dropped rcu_barrier from the oom_reaper path as there might be
+>           an obscure case when RCU grace period might allocate
+>           https://lore.kernel.org/all/ed6c5f64-7afe-45a2-8d18-e4e1c0052840@paulmck-laptop/T/#u
+>         - set MMF_OOM_SKIP unconditionally in exit_mmap path
+>         - reworded the changelog to better describe the actual problem
+>           and explain the coordination and synchronization between exit,
+>           process_mrelease and oom_reaper
+> since v3
+> 	- do not rcu_barrier if MMF_OOM_SKIP is already set to prevent
+> 	  pointless barrier (sashiko)
+> 
+> Lorenzo, I have preserved your r-b because the last change is trivial
+> and my crystal ball tells me you would agree. But please let me know
+> if you feel otherwise.
+> I believe this is the last version of the patch. We have concluded with
+> Paul that rcu_barrier is ok(ish) even if sashiko thinks otherwise[1].
+> 
+> [1] https://lore.kernel.org/all/dc25a189-620b-4a4b-99de-320fc705c56e@paulmck-laptop/T/#u
+> 
+>  mm/mmap.c | 18 +++++++++---------
+>  1 file changed, 9 insertions(+), 9 deletions(-)
+> 
+> diff --git a/mm/mmap.c b/mm/mmap.c
+> index 4cb18b217048..982d50690997 100644
+> --- a/mm/mmap.c
+> +++ b/mm/mmap.c
+> @@ -1314,19 +1314,11 @@ void exit_mmap(struct mm_struct *mm)
+>  	/* Use ULONG_MAX here to ensure all VMAs in the mm are unmapped */
+>  	unmap_vmas(&tlb, &unmap);
+>  
+> -	/*
+> -	 * Free the memory before marking MMF_OOM_SKIP so a re-triggered OOM
+> -	 * killer will only skip this mm if it's already freed all it can.
+> -	 */
+> +	/* Free batched pages during unmap_vmas ASAP for oom victims */
+>  	if (mm_is_oom_victim(mm))
+>  		tlb_flush_mmu(&tlb);
+>  	mmap_read_unlock(mm);
+>  
+> -	/*
+> -	 * Set MMF_OOM_SKIP to hide this task from the oom killer/reaper
+> -	 * because the memory has been already unmapped.
+> -	 */
+> -	mm_flags_set(MMF_OOM_SKIP, mm);
+>  	mmap_write_lock(mm);
+>  	unmap.mm_wr_locked = true;
+>  	mt_clear_in_rcu(&mm->mm_mt);
+> @@ -1334,6 +1326,14 @@ void exit_mmap(struct mm_struct *mm)
+>  	free_pgtables(&tlb, &unmap);
+>  	tlb_finish_mmu(&tlb);
+>  
+> +	/*
+> +	 * Free the memory before marking MMF_OOM_SKIP so a re-triggered OOM
+> +	 * killer will only skip this mm if it's already freed all it can.
+> +	 */
+> +	if (mm_is_oom_victim(mm) && !mm_flags_test(MMF_OOM_SKIP, mm))
+> +		rcu_barrier();
+> +	mm_flags_set(MMF_OOM_SKIP, mm);
+> +
+>  	/*
+>  	 * Walk the list again, actually closing and freeing it, with preemption
+>  	 * enabled, without holding any MM locks besides the unreachable
+> -- 
+> 2.56.1
+> 
