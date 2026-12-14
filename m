@@ -1,75 +1,123 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.198.163.14
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=170.10.129.124
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797253648;
-	b=SjTzQwOaYeeE+SqJ0m01FrP42UAUGQhE5hzx3pzKLGIlHSb3JCOflJD49THQ4MxCHrUa
-	 VhoEdXICGzYRumBNKqkBbP4rtKE/a44O/W5IyR/KnfaEII6xNFVN/+M4c5g7V1/fdgUzY
-	 TOTlFd8XGD7J5J5CTNollRJzdJYapsA099jtA7JLCBLgSxUqql96aLtUAEpwQK6WY7iwA
-	 +oU2vwllThxpoKCvTnkJWKZDptxDD3OtFbg+JTJ/fnclHSg2J23hL2R4guIFx/e8UD1n9
-	 8Ug1tI6yNl8puwS7FXr35CgSMI2QSHOep/NRcAWJzWQJUsGjiLBUQeLkjSHNWcu+F9w==
+	t=1797253650;
+	b=1tu3tpcnu0dsYGs87hpjiEyIr3/jYKmgaJASaC+xNPR4tKCC24qSxSFcm5UfuNvdRlAz
+	 qY+5aJ+utwnjYJfeXM+KnQpg4MT9Hl8BEoWfnKM5V+wBy8xyZ5ts5FeQS9n83N46P4nnW
+	 UJocjkp9Ay2N6NQi8L7r6GlNvOENNysy2/2rR0V+4FGcbqJjGySu1gucEWBdnhbch98qT
+	 edfsrQLE6qFxVY/9z/vcyzGer8RgO73rKDMm0CJYx7gJNCf6mSZWpAOVigWhv0/rf1PT5
+	 6N0Zng2C3BVdPkzdpmYcU82xlVvs5/QTZwf7JPB534viW1dAaoKGfp+g18qyUsV/yRA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797253648;
-	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
-	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
-	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:From:Date:To:cc:
-	 Subject:In-Reply-To:Message-ID:References:MIME-Version:Content-Type;
-	bh=iGEvPL3tFkuE+DiZIokEL6cNeuIA2zWzt9Mk2CW40dA=;
-	b=Ejl6jAimMs9pbken1yX63e8yJFs4MZzIJJfp5eTZHUo4SZVdDF1EyDLY22Aw2lTRvymP
-	 oBIJaEQFOFTM07mLneNEAHFv/QzqntBNj8UZufrKO0wPFZRuT4rxA0J74Vmp5+MjUoU5N
-	 padHFD/C66PqWO99YJP7dRHBgYgyTX5F9dXiZuSROU+fI+03j/c1IdPweHzHAORtkhpnd
-	 biZfGMoIWD2jBYQJEDL1ssnWv4leT6tY0Mda7VPnlILIYt8zVJE9ZPhhzoesPXwUcgLUk
-	 xLhuCVclz3YTgSKxpqnSHpytNr9MW6VjGlGXLl/vwVR7qrxVD6BajowIAti4WVbr4tA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797253650;
+	h=DMARC-Filter:DKIM-Signature:Received:X-MC-Unique:
+	 X-Mimecast-MFC-AGG-ID:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
+	 X-Received:Received:From:To:Cc:Subject:In-Reply-To:References:Date:
+	 Message-ID:MIME-Version:Content-Type;
+	bh=9mEsdsgHYZpIKNvlscYjYknRZ7WLhb/qwo/8IYDY5K8=;
+	b=O9kbaCr6kLcdyOzjVPksEjNK/8zM0LYL0BK8tRAB6jr37YolpLeDOdUqLwLvjly0elN8
+	 kuNWYIaJYQy2bxWjei6XGfYJFpZLxi7Bk2g7PNLh1Dg/3yXscTmL/gaao4pKmnuD+4TWX
+	 EnyoljhsD2En/B9Cx5dYms1RL5GcpiezqUKhcXkc3+lhecv6v5IQIv36SWrN7nMmy1hW0
+	 TsUECkc9i7TMKZn3Q3qkD3turwrlR/ktrHY2nMPEZPXFo1XMy7Q34N9ukCrNrQJxenP6W
+	 ut3JjwoUbz2ZlZot80hAKDAJXFvjL7qZpRKFtztdFWX7KKMXwA+Rew5YVvQEAtpQjeg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.intel.com;
-	spf=pass smtp.mailfrom=linux.intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=PGyjvI1d;
-	arc=none smtp.remote-ip=192.198.163.14
-Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.14])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+	dmarc=pass header.from=redhat.com;
+	spf=pass smtp.mailfrom=redhat.com;
+	dkim=pass header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=KFb4EZ9Y;
+	dkim=pass header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=google header.b=jfQDlqM9;
+	arc=none smtp.remote-ip=170.10.129.124
+Received: from us-smtp-delivery-124.mimecast.com (us-smtp-delivery-124.mimecast.com [170.10.129.124])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A9F56606A31D;
-	Mon, 14 Dec 2026 13:07:27 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A9F56606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.intel.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.intel.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7AB19606A33B
+	for <linux-kernel@vger.kernel.org>; Mon, 14 Dec 2026 13:07:29 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7AB19606A33B
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=redhat.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=redhat.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=PGyjvI1d
+	dkim=pass (1024-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=KFb4EZ9Y;
+	dkim=pass (2048-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=google header.b=jfQDlqM9
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=redhat.com;
+	s=mimecast20190719; t=1797253648;
+	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
+	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
+	 in-reply-to:in-reply-to:references:references;
+	bh=9mEsdsgHYZpIKNvlscYjYknRZ7WLhb/qwo/8IYDY5K8=;
+	b=KFb4EZ9YGse8rTnFW09r//2kWezbBJHQoSpzf2VB6r1NQtVUY0gT1biAWMQeZ7ucuRnGro
+	5cLheaEnaPHAbqh3/etKmDOARNJQA4OtQQtZ7l/uBzPQKCSUQOz1riC4xf61LhY2RLl0EL
+	vZ63MJv0/ulF8eel7xRPrr0Wsf6nKQk=
+Received: from mail-wm1-f71.google.com (mail-wm1-f71.google.com
+ [209.85.128.71]) by relay.mimecast.com with ESMTP with STARTTLS
+ (version=TLSv1.3, cipher=TLS_AES_256_GCM_SHA384) id
+ us-mta-151-LFKzY59pNVSuOO5QYAijwA-1; Mon, 14 Dec 2026 13:07:26 +0000
+X-MC-Unique: LFKzY59pNVSuOO5QYAijwA-1
+X-Mimecast-MFC-AGG-ID: LFKzY59pNVSuOO5QYAijwA_1797253645
+Received: by mail-wm1-f71.google.com with SMTP id 5b1f17b1804b1-4bd857721e3so4552775e9.2
+        for <linux-kernel@vger.kernel.org>; Mon, 14 Dec 2026 05:07:26 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1797253647; x=1828789647;
-  h=from:date:to:cc:subject:in-reply-to:message-id:
-   references:mime-version;
-  bh=iGEvPL3tFkuE+DiZIokEL6cNeuIA2zWzt9Mk2CW40dA=;
-  b=PGyjvI1dJYRZdEhjXDSVdUYDhoqcLacXmPPFWH//vOOaNmLhuHYr7WOj
-   6zXnPl8CppsC3JdpCcJ8KVlnmiF4D2LMSw7mINDibfz/rcfIIS0HdAQkv
-   AgOmOForOu83tk/+6yFjkGYXOMzpgmJl6YTaC6hl9tfiJWpqQcgmkUQOp
-   d03D2ffCwvg0BncoqWvBfjRJ4qq31lLGCAXhSrNWJhB0xqkKnLDsdlzXu
-   mnglgTeE9HMo+MGCQCs0oPsKDtm7X8zHp74PBlwKVS4hnNaA4X8Sbh4bu
-   9HRNwpgi8NZ8CJWXP+/CchYLZ/tbSs/PCHdrDymhKdjTAt3aXT4GDMIL2
-   A==;
-X-CSE-ConnectionGUID: awwqHCjjRViDA4dbLmL3Dg==
-X-CSE-MsgGUID: 6NL/8IsvQmChwspDOfX+2w==
-X-IronPort-AV: E=McAfee;i="6800,10657,11996"; a="6247678"
-X-IronPort-AV: E=Sophos;i="6.29,100,1794902400"; 
-   d="scan'208";a="6247678"
-Received: from fmviesa010.fm.intel.com ([10.60.135.150])
-  by fmvoesa108.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 14 Dec 2026 05:07:27 -0800
-X-CSE-ConnectionGUID: UG5ipQW6TUSg5nXbnF8dHQ==
-X-CSE-MsgGUID: mrokjJkpS76CcWqHhR9drg==
-X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="6.29,100,1794902400"; 
-   d="scan'208";a="17240585"
-Received: from ijarvine-mobl1.ger.corp.intel.com (HELO localhost) ([10.245.245.177])
-  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 14 Dec 2026 05:07:24 -0800
-From: =?UTF-8?q?Ilpo=20J=C3=A4rvinen?= <ilpo.jarvinen@linux.intel.com>
-Date: Mon, 14 Dec 2026 15:07:20 +0200 (EET)
-To: Rsplwe <i@rsplwe.com>
-cc: Hans de Goede <hansg@kernel.org>, W_Armin@gmx.de, qby140326@gmail.com, 
-    platform-driver-x86@vger.kernel.org, LKML <linux-kernel@vger.kernel.org>
-Subject: Re: [PATCH 2/2] platform/x86: bitland-mifs-wmi: Add quirk support
- for MECHREVO MRID6
-In-Reply-To: <tencent_650DD3C49A1412F97AD296E496CF5484A90A@qq.com>
-Message-ID: <a5e951ba-efb2-cbe5-2d2b-55590b4903a1@linux.intel.com>
-References: <20260810044751.43045-1-i@rsplwe.com> <tencent_650DD3C49A1412F97AD296E496CF5484A90A@qq.com>
+        d=redhat.com; s=google; t=1797253645; x=1797858445; darn=vger.kernel.org;
+        h=content-type:mime-version:message-id:date:references:in-reply-to
+         :subject:cc:to:from:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=9mEsdsgHYZpIKNvlscYjYknRZ7WLhb/qwo/8IYDY5K8=;
+        b=jfQDlqM9UOGasYjqA1Q9XpSHZLO905c46Cxfvl4I9CX69cXUTa06BqftI9NSFT4/6e
+         qHsIt1WD9EDLylShLcqMTYlUc4yskp/hAayU5GtHHPuZNZtXn2DNAttp0jCsrxoPR7MA
+         r8U7uc32bawKsSG29Chbp7gc/0QDJH14R+RLD7FxUfQETNMfBLuKWQSsJuMBk4p2ffM3
+         9+QReRCHhf0zl+n4inpZW7syi8ZqWR2kdo7+pqPJYBCI73BJj7ogIs/bwUAb+/ZBNIcZ
+         /5YAZ/9lUz0Dh0Ko2aUD5cQzr33x9nF12ewbm2mNRfbgN+ED8vS5CvOKI+MsRV/jlQkV
+         bKSw==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797253645; x=1797858445;
+        h=content-type:mime-version:message-id:date:references:in-reply-to
+         :subject:cc:to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=9mEsdsgHYZpIKNvlscYjYknRZ7WLhb/qwo/8IYDY5K8=;
+        b=tlYfmH/03A7t9njPDyzYdNMHvw4wwG87VBFyRSC2rUm8c7fgDsotV4BWNAAC/irvAn
+         Q02i3z1HSZzBoPR4niIUeaeWj2ZTWOcS766WnNREQ556jyEXXijkWnnEfmKum3VOUiR1
+         VI82TfxU1CePd/5yfLJ5LuVrFMQS96MME70mq3taurW0k/1Z6q8Bm9j3kiWP4dl28Csa
+         xqxokHrrfddveGfMx30zY6q/8Ek1KAv8QPGQw1SLfmGHvhcsHLPvEbbO8CzXGnnnLuW+
+         x3PrjXvP4n7uM/C5HLhGW++aQO2bAU/+2Zh8//fsDwqwuqMcCi5xPFfJr0oYd6WCfWnt
+         ugIg==
+X-Forwarded-Encrypted: i=1; AL+hErGqn4zENLntNZ87tEOj83vMlwDiezRPe+wBPmH/ojlkVL6l1l3fdCt+GGh+tp1dcktpbEOwZCDKN2rc+tE=@vger.kernel.org
+X-Gm-Message-State: APuU4Z/r4iwugbcPYoiI8noup/4g/q834xRm7jjYmLs1soRC3Pt9w/WK
+	PEycNPlu1WgEf1AoWGTgni8NM7irmT60G5c4/D95rS9ISsT8VZ3t41cvPSmUfTAGYnAKScAObhd
+	yJNDpODAcJgldqScYQx5S+lhWJassPaK5PjVacuc4zG6XkZQoID1LOYQ8fUebn67gWQ==
+X-Gm-Gg: AZFdTZdZN4zaZZbzPXltF8nNY4IoUi0VHvqkPuqoK/by3e8RiJD3IaozTjiQj7MX6fK
+	4eADilgKoVrnb2z9srvcnsxAGJLQ68ZkUwOA5teBLQ9gj4t6hR5zJsaU7+qrSLJRG1dR78iJqAX
+	KKY7XsJdK0xwyCxZ/YVkeoBmYJj8UPP2tbdy8+MxTvs0wZAvDHUahou3oPUWuNa8KCU52wN5qb3
+	XhagbB+S8XfHsTeQakxkpV8PyE/+rboUGS2GrJWqcuvz4qARHU71GENjmG0+Xa6W+jVx5iF6VYE
+	L/1zBJiiqrkDPHu4w+2A0izCP7kMmjkH3sOm2j3AcnG/QiTpoJ9/RQbOjtOjXKWk6O49MXtlCBI
+	Ft0edm+/LfxRHNpCLxH3DJG1Uc4JNcRCQMCGact/iEEOUCvGdqWbDjgFszTAB+2xd8fMrbqi25i
+	0he+dQtBR5RyuwmodeA4A7avK38Bk95ckJRAbpNto=
+X-Received: by 2002:a05:600c:83c5:b0:4bc:8888:bf00 with SMTP id 5b1f17b1804b1-4bc88d50b1dmr85819965e9.24.1797253644804;
+        Mon, 14 Dec 2026 05:07:24 -0800 (PST)
+X-Received: by 2002:a05:600c:83c5:b0:4bc:8888:bf00 with SMTP id 5b1f17b1804b1-4bc88d50b1dmr85819135e9.24.1797253644196;
+        Mon, 14 Dec 2026 05:07:24 -0800 (PST)
+Received: from localhost (62-151-111-63.jazzfree.ya.com. [62.151.111.63])
+        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bc2a70e0a7sm277720305e9.1.2026.12.14.05.07.23
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Mon, 14 Dec 2026 05:07:23 -0800 (PST)
+From: Javier Martinez Canillas <javierm@redhat.com>
+To: Luca Ceresoli <luca.ceresoli@bootlin.com>, Phong LE <ple@baylibre.com>,
+ Neil Armstrong <neil.armstrong@linaro.org>, Andrzej Hajda
+ <andrzej.hajda@intel.com>, Robert Foss <rfoss@kernel.org>, Laurent
+ Pinchart <Laurent.pinchart@ideasonboard.com>, Jonas Karlman
+ <jonas@kwiboo.se>, Jernej Skrabec <jernej.skrabec@gmail.com>, Maarten
+ Lankhorst <maarten.lankhorst@linux.intel.com>, Maxime Ripard
+ <mripard@kernel.org>, Thomas Zimmermann <tzimmermann@suse.de>, David
+ Airlie <airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>, Julien
+ Chauveau <chauveau.julien@gmail.com>
+Cc: Paul Cercueil <paul.cercueil@bootlin.com>, Nishanth Menon <nm@ti.com>,
+ Thomas Petazzoni <thomas.petazzoni@bootlin.com>,
+ dri-devel@lists.freedesktop.org, linux-kernel@vger.kernel.org, Luca
+ Ceresoli <luca.ceresoli@bootlin.com>
+Subject: Re: [PATCH v3 1/4] drm/bridge: ite-it66121: check for read errors
+ reading IDs
+In-Reply-To: <20261210-drm-ite-it66121-log-probe-errors-v3-1-aa52866e5416@bootlin.com>
+References: <20261210-drm-ite-it66121-log-probe-errors-v3-0-aa52866e5416@bootlin.com>
+ <20261210-drm-ite-it66121-log-probe-errors-v3-1-aa52866e5416@bootlin.com>
+Date: Mon, 14 Dec 2026 14:07:22 +0100
+Message-ID: <xlv1ld5snh85.fsf@fmartine-thinkpadx1carbongen12.rmtes.csb>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -79,180 +127,32 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=US-ASCII
+Content-Type: text/plain
 
-On Mon, 10 Aug 2026, Rsplwe wrote:
+Luca Ceresoli <luca.ceresoli@bootlin.com> writes:
 
-> Add DMI-based quirks for MECHREVO MRID6 laptops.
-> 
-> The MRID6 firmware does not implement the WMI_PP_FULL_SPEED profile
-> and its WMI_FN_SYSTEM_AC_TYPE method always returns 0, making the AC
-> adapter type check unreliable.
-> 
-> Use machine-specific quirks to:
-> - map WMI_PP_PERFORMANCE as the highest performance profile
-> - skip the AC type validation for performance modes
-> - hide unsupported balanced-performance/full-speed distinctions
-> 
-> This allows platform profile switching to work correctly on affected
-> systems.
-> 
-> Signed-off-by: Rsplwe <i@rsplwe.com>
+Hello Luca,
 
-We need your real name or we won't be able to apply a patches. For more 
-information see:
+> it66121_probe() calls regmap_read() four times to read the vendor and
+> device ID registers, without error checking. This leads to silently
+> continuing using invalid ID values when any of the reads fail (which has
+> happened and is being fixed [0]).
+>
+> Adding error checking on all 4 regmap_read()s would be annoying, so switch
+> to regmap_bulk_read().
+>
+> [0] https://lore.kernel.org/lkml/20261105-drm-ite-it66121-fix-reset-v2-1-02039d66af29@bootlin.com/
+>
+> Signed-off-by: Luca Ceresoli <luca.ceresoli@bootlin.com>
+>
 
-  Documentation/process/submitting-patches.rst
+Looks good to me now.
 
-> ---
->  drivers/platform/x86/bitland-mifs-wmi.c | 62 +++++++++++++++++++++++--
->  1 file changed, 57 insertions(+), 5 deletions(-)
-> 
-> diff --git a/drivers/platform/x86/bitland-mifs-wmi.c b/drivers/platform/x86/bitland-mifs-wmi.c
-> index e2652d1a1bf7..5dff4f4d923b 100644
-> --- a/drivers/platform/x86/bitland-mifs-wmi.c
-> +++ b/drivers/platform/x86/bitland-mifs-wmi.c
-> @@ -14,6 +14,7 @@
->  #include <linux/dev_printk.h>
->  #include <linux/device.h>
->  #include <linux/device/devres.h>
-> +#include <linux/dmi.h>
->  #include <linux/err.h>
->  #include <linux/hwmon.h>
->  #include <linux/init.h>
-> @@ -153,6 +154,11 @@ struct bitland_fan_notify_data {
->  	u16 speed;
->  };
->  
-> +struct bitland_mifs_quirk {
-> +	bool no_full_speed;
-> +	bool skip_ac_type;	/* EC always returns 0 for AC type */
-> +};
-> +
->  struct bitland_mifs_wmi_data {
->  	struct wmi_device *wdev;
->  	struct mutex lock;		/* Protects WMI calls */
-> @@ -162,6 +168,28 @@ struct bitland_mifs_wmi_data {
->  	struct device *hwmon_dev;
->  	struct device *pp_dev;
->  	enum platform_profile_option saved_profile;
-> +	struct bitland_mifs_quirk *quirk;
-> +};
-> +
-> +static struct bitland_mifs_quirk bitland_quirk_mrid6 = {
-> +	.no_full_speed = true,
-> +	.skip_ac_type = true,
-> +};
-> +
-> +static const struct dmi_system_id bitland_quirks[] = {
-> +	{
-> +		/*
-> +		 * MECHREVO MRID6: does not implement WMI_PP_FULL_SPEED,
-> +		 * its top profile is WMI_PP_PERFORMANCE; WMI_FN_SYSTEM_AC_TYPE
-> +		 * always returns 0, so the adapter type check is meaningless.
-> +		 */
-> +		.matches = {
-> +			DMI_MATCH(DMI_BOARD_VENDOR, "MECHREVO"),
-> +			DMI_MATCH(DMI_BOARD_NAME, "MRID6"),
-> +		},
-> +		.driver_data = (void *)&bitland_quirk_mrid6,
-> +	},
-> +	{}
->  };
->  
->  static int bitland_mifs_wmi_call(struct bitland_mifs_wmi_data *data,
-> @@ -209,7 +237,10 @@ static int laptop_profile_get(struct device *dev,
->  		*profile = PLATFORM_PROFILE_BALANCED;
->  		break;
->  	case WMI_PP_PERFORMANCE:
-> -		*profile = PLATFORM_PROFILE_BALANCED_PERFORMANCE;
-> +		if (data->quirk && data->quirk->no_full_speed)
-> +			*profile = PLATFORM_PROFILE_PERFORMANCE;
-> +		else
-> +			*profile = PLATFORM_PROFILE_BALANCED_PERFORMANCE;
-
-I don't see this being provided by anyone else's work yet, so please 
-rebase this on top of the new bitland platform profile definitions code 
-so you can avoid those extra if ()s.
-
->  		break;
->  	case WMI_PP_QUIET:
->  		*profile = PLATFORM_PROFILE_LOW_POWER;
-> @@ -236,6 +267,10 @@ static int bitland_check_performance_capability(struct bitland_mifs_wmi_data *da
->  	if (!power_supply_is_system_supplied())
->  		return -EOPNOTSUPP;
->  
-> +	/* Some ECs never report a meaningful AC type (always 0), skip it */
-> +	if (data->quirk && data->quirk->skip_ac_type)
-> +		return 0;
-> +
->  	ret = bitland_mifs_wmi_call(data, &input, &output);
->  	if (ret)
->  		return ret;
-> @@ -267,6 +302,8 @@ static int laptop_profile_set(struct device *dev,
->  		val = WMI_PP_BALANCED;
->  		break;
->  	case PLATFORM_PROFILE_BALANCED_PERFORMANCE:
-> +		if (data->quirk && data->quirk->no_full_speed)
-> +			return -EOPNOTSUPP;
->  		ret = bitland_check_performance_capability(data);
->  		if (ret)
->  			return ret;
-> @@ -276,7 +313,10 @@ static int laptop_profile_set(struct device *dev,
->  		ret = bitland_check_performance_capability(data);
->  		if (ret)
->  			return ret;
-> -		val = WMI_PP_FULL_SPEED;
-> +		if (data->quirk && data->quirk->no_full_speed)
-> +			val = WMI_PP_PERFORMANCE;
-> +		else
-> +			val = WMI_PP_FULL_SPEED;
->  		break;
->  	default:
->  		return -EOPNOTSUPP;
-> @@ -289,11 +329,17 @@ static int laptop_profile_set(struct device *dev,
->  
->  static int platform_profile_probe(void *drvdata, unsigned long *choices)
->  {
-> +	struct bitland_mifs_wmi_data *data = drvdata;
-> +
->  	set_bit(PLATFORM_PROFILE_LOW_POWER, choices);
->  	set_bit(PLATFORM_PROFILE_BALANCED, choices);
-> -	set_bit(PLATFORM_PROFILE_BALANCED_PERFORMANCE, choices);
-> -	set_bit(PLATFORM_PROFILE_PERFORMANCE, choices);
-> -
-> +	if (data->quirk && data->quirk->no_full_speed) {
-> +		/* No separate balanced-performance tier; performance is the top mode */
-> +		set_bit(PLATFORM_PROFILE_PERFORMANCE, choices);
-> +	} else {
-> +		set_bit(PLATFORM_PROFILE_BALANCED_PERFORMANCE, choices);
-> +		set_bit(PLATFORM_PROFILE_PERFORMANCE, choices);
-> +	}
->  	return 0;
->  }
->  
-> @@ -815,6 +861,7 @@ static int bitland_mifs_wmi_probe(struct wmi_device *wdev, const void *context)
->  		.default_label = ":" LED_FUNCTION_KBD_BACKLIGHT,
->  		.devname_mandatory = true,
->  	};
-> +	const struct dmi_system_id *match;
->  	int ret;
->  
->  	drv_data = devm_kzalloc(&wdev->dev, sizeof(*drv_data), GFP_KERNEL);
-> @@ -829,6 +876,11 @@ static int bitland_mifs_wmi_probe(struct wmi_device *wdev, const void *context)
->  
->  	dev_set_drvdata(&wdev->dev, drv_data);
->  
-> +	/* Apply machine-specific quirks */
-> +	match = dmi_first_match(bitland_quirks);
-> +	if (match && match->driver_data)
-> +		drv_data->quirk = match->driver_data;
-> +
->  	if (dev_type == BITLAND_WMI_EVENT) {
->  		/* Register input device for hotkeys */
->  		drv_data->input_dev = devm_input_allocate_device(&wdev->dev);
-> 
+Acked-by: Javier Martinez Canillas <javierm@redhat.com>
 
 -- 
- i.
+Best regards,
 
+Javier Martinez Canillas
+Core Platforms
+Red Hat
