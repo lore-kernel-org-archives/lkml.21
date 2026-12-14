@@ -1,23 +1,23 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=159.226.251.25
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797229907;
-	b=ji1My0YBUccF4duxDsVo4L2UNftNVhrOfiJieqI3bwpjhIdcg49OIi1tGJmrAyzRldzl
-	 ZUpW9C3CdlIeK2OavWl7E8u7DykUNhrzEgRUbOmLnZ/gOAGfTP8uXHWR8KcEjWs+hQW7s
-	 vNKSYez0JBCm77+o31NQir5Om1x2N3YaTBbZcmXPY5YOge+d6eXaJ1P+XbAX2zt/n5VJt
-	 2spBBJF9CE0P09LT/krAl17pEnz9y8kV3C8FcFJYRvn9Y9VkWVVHlrOCBfXWPRs9TJWOp
-	 4T4iI8Kdfm59SEZUzA0+77DLvHjJ3INF+Hj5Z+tDGXa7FkBIiym7dL7AG6ES9RwIsZQ==
+	t=1797229908;
+	b=Ov1t56YTlkcEY/Gde0ZoysEO8X5b6O6tZpmgNUkIWYtPg9CuFlV2jsO0J6qKz0yYjamv
+	 /NEA+dWkdDrL01GslRozQIRngDO55OAhsbEqpiRG6yA8k/t3ZqRQKnoWykHmixwRiqc4B
+	 COXNbKQlu7ln82pM2qcooQjZnoeOvePZIjkVyU76z0SiYXwEB3rpo67U21Zk2T9sXuCTo
+	 r9mdbJhLROXp8VmBKLQu2oqboWusQ4ccE5YBYbJoxvS40DDE/et4pVEJwXyTf9NzvJ6Jx
+	 Vi6R27vJz4Ae4TlG0Tk4gUykpxNI5M8aivkS0Ycxyno91RVOO94APtN7JFrI6l6+gDQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797229907;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797229908;
 	h=DMARC-Filter:Received:From:Date:Subject:MIME-Version:Content-Type:
 	 Content-Transfer-Encoding:Message-Id:References:In-Reply-To:To:Cc:
 	 X-Mailer:X-CM-TRANSID:X-Coremail-Antispam:X-Originating-IP:
 	 X-CM-SenderInfo;
-	bh=lDc9wVTIW/rTMdUWUNrQZ8bDqR1i41SFDl9vwhc0Bcc=;
-	b=Ga9Kwvykis/1DELRtxTkB+jioxsDitezqdZUIrpD5po6XoS8lPxLHacPksbnlsLF3yPf
-	 YbhR3aMil5bqwTzEuhbLzu9XMblk3ry/H5brpcUi5/WrDVgR7j6G8HRllqof35gVAGNTx
-	 NsVoZAvO1necBMByjZiAVC56z28rrqu1inqkLdMhOa2cEdgINKyNYAYvOkJvffhy9MkRs
-	 gMIokyHIZ8YD5DkBNEzNIkUXajdSKleCvOqhUs0KUD9bp5kb12JI4XDLdSrMGWdj09ssT
-	 /7e8dQZqs2yG5OCPyCnZyT822dJtXQYCcx9rhtz1gGyrPbEmnCBIGFRl+eE25+0pDRg==
+	bh=GAKvDoAUmLIn/kNdl1o5V9NkdmMh9BNiVfjNmOsAXYA=;
+	b=AWdpuNTgf296G0omYwoE93nCxhlhYZbvpbAbrGA04yFwV4AHZ/FaMYfEGNNtKaALO1zu
+	 BYc/7HXOp78gj/jmyAMd3CFpyP/oDu9a9yFRrSYHvMgcSfqChfQxLjgo7Uj7VVZpMQZNX
+	 sGeGIa4gs68VVVHT/HUZaKIDKNgMEdLBydElMMZ7IUdLpMDM4yBcmTvCjMFYvmPRg8PAW
+	 EGoKgDFX2KsfWWdzbxhV04QE8mXwErmIYfHCgBno3OGlRpWQENwN3Qv33nXpDZ6ylUYmY
+	 ACsWDI9FwVPiXmMnOtkzXVhUqkpENEitdNKDnMb6B6Bkr43L2L7pDs6gS6gpUg6U9Tg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=none header.from=iscas.ac.cn;
 	spf=pass smtp.mailfrom=iscas.ac.cn;
@@ -26,18 +26,17 @@ Received: from cstnet.cn (smtp25.cstnet.cn [159.226.251.25])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4B998606A32E;
-	Mon, 14 Dec 2026 06:31:45 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4B998606A32E
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7292A606A336;
+	Mon, 14 Dec 2026 06:31:46 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7292A606A336
 Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=iscas.ac.cn
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=iscas.ac.cn
 Received: from edelgard.fodlan.icenowy.me (unknown [112.94.100.186])
-	by APP-05 (Coremail) with SMTP id zQCowAAXsrc3jR9rv409Aw--.1685S3;
-	Mon, 14 Dec 2026 14:31:21 +0800 (CST)
+	by APP-05 (Coremail) with SMTP id zQCowAAXsrc3jR9rv409Aw--.1685S12;
+	Mon, 14 Dec 2026 14:31:29 +0800 (CST)
 From: Icenowy Zheng <zhengxingda@iscas.ac.cn>
-Date: Mon, 14 Dec 2026 14:31:13 +0800
-Subject: [PATCH 01/12] dt-bindings: mailbox: th1520: add compatibles for
- other mboxes
+Date: Mon, 14 Dec 2026 14:31:22 +0800
+Subject: [PATCH 10/12] mailbox: th1520: drop th1520_mbox_icu_cpu_id enum
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -49,7 +48,7 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-Message-Id: <20261214-mailbox-th1520-add-a210-v1-1-248d1d2eb083@iscas.ac.cn>
+Message-Id: <20261214-mailbox-th1520-add-a210-v1-10-248d1d2eb083@iscas.ac.cn>
 References: <20261214-mailbox-th1520-add-a210-v1-0-248d1d2eb083@iscas.ac.cn>
 In-Reply-To: <20261214-mailbox-th1520-add-a210-v1-0-248d1d2eb083@iscas.ac.cn>
 To: Drew Fustini <fustini@kernel.org>, Guo Ren <guoren@kernel.org>, 
@@ -64,61 +63,72 @@ Cc: linux-riscv@lists.infradead.org, linux-kernel@vger.kernel.org,
  devicetree@vger.kernel.org, Icenowy Zheng <uwu@icenowy.me>, 
  Icenowy Zheng <zhengxingda@iscas.ac.cn>
 X-Mailer: b4 0.15.0
-X-CM-TRANSID:zQCowAAXsrc3jR9rv409Aw--.1685S3
-X-Coremail-Antispam: 1UD129KBjvJXoW7Kw48AFW8JrW5uryfZF17GFg_yoW8Xw1rpa
-	yakFWxtFZ7XFnxuwn7tF1rCFsFqFZ5ZFZ0kwn8Ka429r90gFy3X3ySyF1YgFyrXFyftFW7
-	ZFZYgr1UGFn2ya7anT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
-	9KBjDU0xBIdaVrnRJUUUQFb7Iv0xC_Kw4lb4IE77IF4wAFF20E14v26rWj6s0DM7CY07I2
-	0VC2zVCF04k26cxKx2IYs7xG6rWj6s0DM7CIcVAFz4kK6r1j6r18M28IrcIa0xkI8VA2jI
-	8067AKxVWUGwA2048vs2IY020Ec7CjxVAFwI0_Gr0_Xr1l8cAvFVAK0II2c7xJM28CjxkF
-	64kEwVA0rcxSw2x7M28EF7xvwVC0I7IYx2IY67AKxVWDJVCq3wA2z4x0Y4vE2Ix0cI8IcV
-	CY1x0267AKxVW8Jr0_Cr1UM28EF7xvwVC2z280aVAFwI0_Cr1j6rxdM28EF7xvwVC2z280
-	aVCY1x0267AKxVW0oVCq3wAS0I0E0xvYzxvE52x082IY62kv0487Mc02F40EFcxC0VAKzV
-	Aqx4xG6I80ewAv7VC0I7IYx2IY67AKxVWUJVWUGwAv7VC2z280aVAFwI0_Jr0_Gr1lOx8S
-	6xCaFVCjc4AY6r1j6r4UM4x0Y48IcxkI7VAKI48JM4x0x7Aq67IIx4CEVc8vx2IErcIFxw
-	ACI402YVCY1x02628vn2kIc2xKxwCY1x0262kKe7AKxVW8ZVWrXwCF04k20xvY0x0EwIxG
-	rwCFx2IqxVCFs4IE7xkEbVWUJVW8JwC20s026c02F40E14v26r1j6r18MI8I3I0E7480Y4
-	vE14v26r106r1rMI8E67AF67kF1VAFwI0_GFv_WrylIxkGc2Ij64vIr41lIxAIcVC0I7IY
-	x2IY67AKxVWUJVWUCwCI42IY6xIIjxv20xvEc7CjxVAFwI0_Gr0_Cr1lIxAIcVCF04k26c
-	xKx2IYs7xG6r1j6r1xMIIF0xvEx4A2jsIE14v26r1j6r4UMIIF0xvEx4A2jsIEc7CjxVAF
-	wI0_Gr0_Gr1UYxBIdaVFxhVjvjDU0xZFpf9x07jn6pPUUUUU=
+X-CM-TRANSID:zQCowAAXsrc3jR9rv409Aw--.1685S12
+X-Coremail-Antispam: 1UD129KBjvJXoW7tr1DZFW8CF1fCFW8GryxuFg_yoW8Gw4xpF
+	4ayrWSqrW5JF1S9ws2y3Z8tr95JF95XrWIga9Ivw43XrZxAr98Gr17KF4vgrykXr1fZr42
+	v3Z8Jw18Jrykt3JanT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
+	9KBjDU0xBIdaVrnRJUUUma14x267AKxVWrJVCq3wAFc2x0x2IEx4CE42xK8VAvwI8IcIk0
+	rVWrJVCq3wAFIxvE14AKwVWUJVWUGwA2048vs2IY020E87I2jVAFwI0_JF0E3s1l82xGYI
+	kIc2x26xkF7I0E14v26ryj6s0DM28lY4IEw2IIxxk0rwA2F7IY1VAKz4vEj48ve4kI8wA2
+	z4x0Y4vE2Ix0cI8IcVAFwI0_tr0E3s1l84ACjcxK6xIIjxv20xvEc7CjxVAFwI0_Cr1j6r
+	xdM28EF7xvwVC2z280aVAFwI0_GcCE3s1l84ACjcxK6I8E87Iv6xkF7I0E14v26rxl6s0D
+	M2AIxVAIcxkEcVAq07x20xvEncxIr21l5I8CrVACY4xI64kE6c02F40Ex7xfMcIj6xIIjx
+	v20xvE14v26r1j6r18McIj6I8E87Iv67AKxVWUJVW8JwAm72CE4IkC6x0Yz7v_Jr0_Gr1l
+	F7xvr2IYc2Ij64vIr41lF7I21c0EjII2zVCS5cI20VAGYxC7M4IIrI8v6xkF7I0E8cxan2
+	IY04v7MxkF7I0En4kS14v26r4a6rW5MxAIw28IcxkI7VAKI48JMxC20s026xCaFVCjc4AY
+	6r1j6r4UMI8I3I0E5I8CrVAFwI0_Jr0_Jr4lx2IqxVCjr7xvwVAFwI0_JrI_JrWlx4CE17
+	CEb7AF67AKxVW8ZVWrXwCIc40Y0x0EwIxGrwCI42IY6xIIjxv20xvE14v26r4j6ryUMIIF
+	0xvE2Ix0cI8IcVCY1x0267AKxVW8Jr0_Cr1UMIIF0xvE42xK8VAvwI8IcIk0rVWUJVWUCw
+	CI42IY6I8E87Iv67AKxVW8JVWxJwCI42IY6I8E87Iv6xkF7I0E14v26r4UJVWxJrUvcSsG
+	vfC2KfnxnUUI43ZEXa7sRiHUDtUUUUU==
 X-CM-SenderInfo: x2kh0wp0lqwv3d6l2u1dvotugofq/
 
-The TH1520 mailbox has a weird design: for the Nth mailbox, the overall
-interrupt control registers is in the Nth 4K page, and the other 4K
-pages are 3 individual channels, so mailboxes with different ID behave
-differently. Figure 10-1 of the user manual[1] is explaining this
-design.
+The mailbox ID is a per-SoC thing, so having a enum type for it hurts
+when adding support for a new SoC.
 
-As the user manual assigned names for all individual mailboxes, add
-compatible strings for the previously unsupported mailbox with their
-name at the end of the compatible string. The currently supported first
-mailbox, called C910T, has its compatible string kept unchanged for
-compatibility.
-
-Link: https://git.beagleboard.org/beaglev-ahead/beaglev-ahead/-/raw/main/docs/TH1520%20System%20User%20Manual.pdf [1]
 Signed-off-by: Icenowy Zheng <zhengxingda@iscas.ac.cn>
 ---
- Documentation/devicetree/bindings/mailbox/thead,th1520-mbox.yaml | 6 +++++-
- 1 file changed, 5 insertions(+), 1 deletion(-)
+ drivers/mailbox/mailbox-th1520.c | 16 +++++++---------
+ 1 file changed, 7 insertions(+), 9 deletions(-)
 
-diff --git a/Documentation/devicetree/bindings/mailbox/thead,th1520-mbox.yaml b/Documentation/devicetree/bindings/mailbox/thead,th1520-mbox.yaml
-index 0971fb97896ef..2d548abe8fd6f 100644
---- a/Documentation/devicetree/bindings/mailbox/thead,th1520-mbox.yaml
-+++ b/Documentation/devicetree/bindings/mailbox/thead,th1520-mbox.yaml
-@@ -17,7 +17,11 @@ maintainers:
+diff --git a/drivers/mailbox/mailbox-th1520.c b/drivers/mailbox/mailbox-th1520.c
+index 578fd989a4d0a..323790502b424 100644
+--- a/drivers/mailbox/mailbox-th1520.c
++++ b/drivers/mailbox/mailbox-th1520.c
+@@ -40,6 +40,11 @@
  
- properties:
-   compatible:
--    const: thead,th1520-mbox
-+    enum:
-+      - thead,th1520-mbox # C910T
-+      - thead,th1520-mbox-e902
-+      - thead,th1520-mbox-c906
-+      - thead,th1520-mbox-c910r
+ #define TH_1520_MBOX_ACK_MAGIC 0xdeadbeaf
  
-   clocks:
-     items:
++#define TH_1520_MBOX_ICU_KERNEL_CPU0 0 /* 910T */
++#define TH_1520_MBOX_ICU_CPU1 1 /* 902 */
++#define TH_1520_MBOX_ICU_CPU2 2 /* 906 */
++#define TH_1520_MBOX_ICU_CPU3 3 /* 910R */
++
+ #ifdef CONFIG_PM_SLEEP
+ /* store MBOX context across system-wide suspend/resume transitions */
+ struct th1520_mbox_context {
+@@ -47,19 +52,12 @@ struct th1520_mbox_context {
+ };
+ #endif
+ 
+-enum th1520_mbox_icu_cpu_id {
+-	TH_1520_MBOX_ICU_KERNEL_CPU0, /* 910T */
+-	TH_1520_MBOX_ICU_CPU1, /* 902 */
+-	TH_1520_MBOX_ICU_CPU2, /* 906 */
+-	TH_1520_MBOX_ICU_CPU3, /* 910R */
+-};
+-
+ struct th1520_mbox_driver_data {
+-	enum th1520_mbox_icu_cpu_id idx;
++	u32 idx;
+ };
+ 
+ struct th1520_mbox_con_priv {
+-	enum th1520_mbox_icu_cpu_id idx;
++	u32 idx;
+ 	void __iomem *comm_local_base;
+ 	void __iomem *comm_remote_base;
+ 	char irq_desc[TH_1520_MBOX_CHAN_NAME_SIZE];
 
 -- 
 2.56.1
