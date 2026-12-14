@@ -1,79 +1,105 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797282415;
-	b=b+b/Fh22ZkZxVR2uX8C3UBmyOrSt5Kmv0dFLD7O1cNp3VPhYpc0rgSO/q9orvEheancq
-	 1GVoz/rz7Rmgf2Y+O4vTF6dtjcqUXrjQXk2QshXETO9KM8JqVa4su+Fk78b7fWCIE5eVE
-	 HhymCuWvZCXeTwg2xBVnjMdFZf+uSwYV/HfBu1NVcRdMfMu7e11ox4EMZbhIXUFQxyCcB
-	 mN1IsFok9SFOfAhC3xcuzEKayWsMoJVJg8mVqYvqf4OFj0zrTg4FqsjYSVLmxKYL3NV6B
-	 /hHnTv3zC0koFiGNNHz7zziPic+TnD7OHw8s40oI0j5b6zXuG4UZutqobraG+1CT82g==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797282415;
-	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
-	 Content-Type:Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=DWYs8CIulDToWwafBCe5NOQCjLRGhKN1iGrr96NVHrM=;
-	b=5aiFu9Qz0cyrjpmjatD5EB1mbMWSSEwjx1/JrovV8atHHtIUXhdE5w5IgFeZ3MkOewM5
-	 WNPKPGgfqLiMx0CwXRCEtWezSmW0nR3c1uumRVRTbFbSsMxtYQyQ4PovXYLbo2/yP0CFk
-	 mR4ZyaCfbe3mH7Tcvy4cRQ+RPIh2LeJw2rmqCE+yavUaE8Vxj4MG+aQj1VGkCAxy6TzCk
-	 BNnJsCAkMLV//jN+ac+y5dDNlbQ1ygkbeorjVzHlsQbdfbIF2zSAXpRcu0CBZjwRZXpNB
-	 ceo7yl97fO8MHhdC4yoA5rO8o4cNDB+EJP1MiZl/dHufi3O7PmljrSQKx9KfEq8JgGA==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=E29lbRJA;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
-	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CCA10606A326;
-	Mon, 14 Dec 2026 21:06:55 +0000 (UTC)
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=E29lbRJA
-Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
-ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1797282415;
-	b=0tlqUz/RHeNuqEhy/oe0sIshE72UQsqo7+yxJC0X45ouCBEptckznwbs2mqvyz6sCH8t
-	 Sw0Pu/TcjHJfYX/s+6UXWIusTVi1aM374gZQOz6dbHvtXTgWs+PQ5fE2DR+Eiio7BD4WE
-	 O878ge3tKeB9S6vzAbEmsCTs29QPL6RnvN6pTfHc+zZ/GwCDqFVlJ3+mK7MzW4z0jHkcK
-	 EZmAZIikrlD4jBrZljm+E4l0hO9dtFhm1Nb/Gx6oXNsX20hEeJhJ/jXymwqdduwbTOKOn
-	 UxQ1yZoO+c53f37fUtNpysvypRsQiWBh+1UQDiR77Jr7daEuz1ZyqUv63gnYsFml73w==
-ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1797282415;
-	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
-	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=DWYs8CIulDToWwafBCe5NOQCjLRGhKN1iGrr96NVHrM=;
-	b=cL9LHOu9Bg3RYb8TBsM3higKaWVdNBjKEOVQ4dVFraWq5D06AuWDpt5LFJRB+SwhOCun
-	 NPBG7Ezg0+kB+RlfvKIDTvy+kaD8Lr4uIHAjNfDu3YhoaQmGcTkGZeYIgqJaSCIKo3/Qz
-	 x31xUYqDb4Hicwci9v/C5+HHduU6+GeOU08q+h8rxmklCNO1SLoBF17mzo0O2p8TyGEiB
-	 99WZnlxv45DrQ02TzXyBFHA0sXBl9LQsTVBypWhdBKg2VkZe0PAAHKXeallHKig28jMti
-	 PWsoxQKVs9Tosz2R2Q55IvAb+YPqAGSSORU/axZppWQsNjlPavdQuodPXOULryOQzlQ==
-ARC-Authentication-Results: i=1; smtp.kernel.org; 
-	arc=none smtp.remote-ip=100.80.115.77
-Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.43
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1797282470;
+	b=kzrX5Xg1CdYHtmj0U+Gax4DjC2ANTFbb+bMVbVBB/z7JWB7jtDAWl5i3Caxu2yDO/SC9
+	 9fdkTgC2SlhJmqBq6HfHv1hhNm1BG3zaif5mSPnzze/eha8sKnkWC25JRvfX3ysTxStng
+	 7IQKatET8TIs5d7kwoL+4lrp3Dr5z+yHtaXOP9sx7PI9w8nF8sk9Ypn5tnGipdSzL10l6
+	 LblogoQzrKTfON0yKtaMtioPxh+Wl0a4JV6Y5yGhqi3OgHEVGKbSNFhhgbVmTmEscfv41
+	 YZaM8PrsFQJbWpmBWLqEuEUIPwt4M4CYRe0KIF6UKlSs0zQbW1YSqJIoTS33huFzLag==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797282470;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
+	 MIME-Version:Content-Type:Content-Transfer-Encoding;
+	bh=haAFn4T1u64pxUBgeShiAUSaTmJJr7O1MBjvPfpL0bM=;
+	b=uzBKBGQ5WCJ1PW2M1zr2fFGBoL/7GdMrMUiYIWHd+j7UU9KmaRDoCE7UHQj7+lkyWMLf
+	 GB6lhNYHnsuU41nWLCyD1CmwBz21gf2Lk6tAtnzh/jKfo4lvJ7aTYEv2cbKemuz1YCkRz
+	 9gV2MrMay1g+i1nq7Copi5t/oLeOyi2Yf222FrBO6l/8lnUVEjClK9F57kbNckLvgrWfV
+	 wYtsvQWnYkWkHT7VODHhy3YewTLl/POgAY1T2K2Lc/rzOdS9eMUPeJvpXK/2Rvvt7TGsx
+	 pE3P+qaSckwGnPTY6rpULKDASMcuJ4MAYjAJ+ml+gR3qi9BtLS4CSGPVxTllIJSjjtw==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Eqq4Bxxw;
+	arc=none smtp.remote-ip=209.85.128.43
+Received: from mail-wm1-f43.google.com (mail-wm1-f43.google.com [209.85.128.43])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id 0747B1F00936;
-	Mon, 14 Dec 2026 21:06:55 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797282415;
-	bh=DWYs8CIulDToWwafBCe5NOQCjLRGhKN1iGrr96NVHrM=;
-	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
-	b=E29lbRJAlUqNO2TXWkiM932HsLW3+GzoBlp6osUdJZPWuyZtwBPAhln+WxghlNFrn
-	 ikxfpgBGtibSw+BQzihWZ9OyYsfwkOaVUga/gRqNdTp8HJ6FEI9Y1k5s4tChHWu8Az
-	 7N9Idk1UOD1/X05W5mRWVdtJjW2Lu3oEg8Zf8lOIQSHqgVBOUYoTGfJPGFUlOJPSJJ
-	 hF84g8VlaDK3qO4ScTrGeldk6W5RECXOW6V7c/Q2EAlCsU5aDZ8kgC9xB0AI+uWPR8
-	 cGGnLNuYRT2XxygHqYr87iSsm/MyZT85+XaQnk77ES6CGtkqtiXVHGbSuAjRdTi8t9
-	 gVQEUcxJu4CHA==
-Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id 8A56753D2C;
-	Mon, 14 Dec 2026 21:06:54 +0000 (UTC)
-From: Igor Velkov via B4 Relay <devnull+iav.iav.lv@kernel.org>
-Date: Mon, 14 Dec 2026 21:06:47 +0000
-Subject: [PATCH net-next v12 1/5] net: phy: move irq_suspended and
- irq_rerun out of the bitfield
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1B95D606A31F
+	for <linux-kernel@vger.kernel.org>; Mon, 14 Dec 2026 21:07:49 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 1B95D606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Eqq4Bxxw
+Received: by mail-wm1-f43.google.com with SMTP id 5b1f17b1804b1-4bc36889656so666045e9.0
+        for <linux-kernel@vger.kernel.org>; Mon, 14 Dec 2026 13:07:49 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1797282468; x=1797887268; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:mime-version:references
+         :in-reply-to:message-id:date:subject:cc:to:from:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=haAFn4T1u64pxUBgeShiAUSaTmJJr7O1MBjvPfpL0bM=;
+        b=Eqq4BxxwbpSAanmIajBBYU4MTJ7oeb978PlbZUFMteQv7zgZPO5qcwi+5BLivLBpNj
+         OelKiWYFkvPWb+95UW2PlgqjuVNJhrfCsCe4XO3xI+5jZ5wmLATEFM6SjVZzM05UaZAx
+         121jec1mrAuyL31D/TGPsmsf6uKu6oe/wosrh735Gy5X4Zbc/vpezlJBUdf/h8AFK5yL
+         zj0HLb6X57QLVxshZqbxpbVnpx48nknU2NjJ/F4MWC9K6LMYDwJwoVkxYoL/cG60HDA3
+         8UMa9+pGqHAJ7C6VqR9S982aULuBqFsy4r0nlrkT256PGxz3lzExo0vkJNAisPQ9GbMF
+         hAkA==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797282468; x=1797887268;
+        h=content-transfer-encoding:content-type:mime-version:references
+         :in-reply-to:message-id:date:subject:cc:to:from:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=haAFn4T1u64pxUBgeShiAUSaTmJJr7O1MBjvPfpL0bM=;
+        b=JYMHU6+isfPtZRh4pLNXgvir87+z1FMr4IxxYPq0TT/oZYm7SKE8CSiE814f1lvIh6
+         gGagst22X+NHiwlcsZjnQP3vSbmoKamGMW/hWf+8x+hsacsWmC2HseLzYntOmaS7WkSP
+         FWZn6ePVA5yG0R9E/TzHacg+8L+7zwknAL8KyB9eaKUZITtjo4e6ps/8R5C3TzB28CZr
+         MVOoanBu8GUeSxdCxYSJqsN+iTmjzzkzYF+Ap49dgmOtEKeHitKZEJ04XqipnQqVGURI
+         OK/RuYmiI0hEpkUyA2oh3XA6E3WXdlxpRtnfsSzyhCSl5KoGL8yS3yXvhpXgAc0YydJ/
+         LO4w==
+X-Forwarded-Encrypted: i=1; AL+hErHA/fzzDk2fy3YhON/fR/i7aGmimOLwppyI2mNKSd0lmszqoSETzPqFgRNsDtS3Xt+JsaHvXamt+ngs8hA=@vger.kernel.org
+X-Gm-Message-State: APuU4Z9J7W+QODbxkmpgOmPXyrfg0Lbr+dJLk7K6+5rXlK6rsUmRYPfJ
+	HQVXRCX3faOeK3muQ7HJszhge745amk1rghOKdHN4EERYuvAGzsPYG0=
+X-Gm-Gg: AZFdTZcXS0t8HkmbdYlgVno5YVojrpxz/62WOMS0335Xxuq/RB8cl1VdH2J9OsLfrqD
+	p24+IpHvxz2qdgfgIQIbpSmhUfSl6PrUPLLFCabZCcw5RyVUI2OrrhiHWAuJIm+eB/baghzVmdZ
+	ysMXjaLDLFqevk23DSQIoN5Ew4nAqAz88l5GNOodf1Er+WBQklHO8eDS/d6zo5MV5N8gpR2HpA3
+	1RFBU7NLPHehQNs8v2mHLAvNj7YJjNk/kk3MuS94Gqzud5QNa/zVF3SL1yS8Y7Jd5x6dfo7Iagr
+	iuDh+DgfLTvFX3QjECM5oHPwwbiFfnqptDqgGPGz6GoHl+kLb08OUXt2Z95A+M2RopqoAeCaRVl
+	RTvmJEj9qWoYupUzLP2x4IUcarTJJZpt9Vp8w81npB7FJXP6L/JOoT/K4RmPkBBnQ1paseA1pIk
+	JqfApMT6Nqv8HVpWaVX49igeVuS+KZu+bZp7sKrLFWi2/3/iSQ1C8b+yqxxZSdN2l6e1n4Zpdg7
+	YH2WSAwxB+BB37XrYz+DhQFpHrxpyOfCWVwYnxPmuBe6diWIHTpl89tgeAJ0oUsw3UNeWtmajTD
+	TOjIN00k7EilXm0oHpk2VEPZOQAZXoMsixPyVvnghoGcEEc71JJE9m4FG3vPdMNy1uS0/jo=
+X-Received: by 2002:a05:600c:4e54:b0:4bc:c059:a34b with SMTP id 5b1f17b1804b1-4bcc059a49bmr108037065e9.7.1797282468343;
+        Mon, 14 Dec 2026 13:07:48 -0800 (PST)
+Received: from gm-5411 ([94.32.51.130])
+        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bd8bfb8911sm85705e9.4.2026.12.14.13.07.46
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Mon, 14 Dec 2026 13:07:47 -0800 (PST)
+From: Gianfranco Mariotti <gianfranco.mariotti94@gmail.com>
+To: andy.shevchenko@gmail.com
+Cc: brgl@kernel.org,
+	conor+dt@kernel.org,
+	devicetree@vger.kernel.org,
+	emanuele.ghidoli@toradex.com,
+	francesco.dolcini@toradex.com,
+	francesco@dolcini.it,
+	gianfranco.mariotti94@gmail.com,
+	krzk+dt@kernel.org,
+	linusw@kernel.org,
+	linux-gpio@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	mwalle@kernel.org,
+	robh@kernel.org
+Subject: Re: [PATCH v2 5/5] gpio: fxl6408: Add interrupt controller support
+Date: Mon, 14 Dec 2026 22:07:31 +0100
+Message-ID: <20261214210731.147497-1-gianfranco.mariotti94@gmail.com>
+X-Mailer: git-send-email 2.50.1
+In-Reply-To: <CAHp75Vc75PZ44Q6+r39qJeZHxw7kepjpXC22ZTPm9e33=wg5FA@mail.gmail.com>
+References: <20261214170603.121255-1-gianfranco.mariotti94@gmail.com> <20261214170603.121255-6-gianfranco.mariotti94@gmail.com> <CAHp75Vc75PZ44Q6+r39qJeZHxw7kepjpXC22ZTPm9e33=wg5FA@mail.gmail.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -83,130 +109,131 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261214-b4-phylib-mac-pm-irq-v3-v12-1-8fef3c4163a2@iav.lv>
-References: <20261214-b4-phylib-mac-pm-irq-v3-v12-0-8fef3c4163a2@iav.lv>
-In-Reply-To: <20261214-b4-phylib-mac-pm-irq-v3-v12-0-8fef3c4163a2@iav.lv>
-To: Andrew Lunn <andrew@lunn.ch>, Heiner Kallweit <hkallweit1@gmail.com>, 
- Russell King <linux@armlinux.org.uk>, 
- "David S. Miller" <davem@davemloft.net>, Eric Dumazet <edumazet@kernel.org>, 
- Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>
-Cc: Thomas Gleixner <tglx@kernel.org>, linux-pm@vger.kernel.org, 
- Maxime Chevallier <maxime.chevallier@bootlin.com>, 
- Lukas Wunner <lukas@wunner.de>, 
- "Rafael J. Wysocki" <rafael.j.wysocki@intel.com>, 
- Wei Fang <wei.fang@nxp.com>, 
- =?utf-8?q?Niklas_S=C3=B6derlund?= <niklas.soderlund@ragnatech.se>, 
- Paul Barker <paul@pbarker.dev>, 
- Florian Fainelli <florian.fainelli@broadcom.com>, 
- Doug Berger <opendmb@gmail.com>, 
- Thangaraj Samynathan <Thangaraj.S@microchip.com>, 
- Shenwei Wang <shenwei.wang@nxp.com>, 
- Haoning Cheng <Haoning.CHENG@cn.bosch.com>, 
- Willem de Bruijn <willemb@google.com>, netdev@vger.kernel.org, 
- linux-arm-kernel@lists.infradead.org, linux-rockchip@lists.infradead.org, 
- linux-kernel@vger.kernel.org, Igor Velkov <iav@iav.lv>
-X-Mailer: b4 0.14.3
-X-Developer-Signature: v=1; a=openpgp-sha256; l=2848; i=iav@iav.lv;
- h=from:subject:message-id;
- bh=uUzcnxjBRWY/tKjNwqnnIyTnVrKLMp14pueNkB6++U8=;
- b=owGbwMvMwCVmNH1q96v4SmbG02pJDNkKUdl+0eH/HM/ZC1R4mfJyvr9bnVLifrZ2hd6kmpv+v
- N5SPk87SlkYxLgYZMUUWSYc0riVseTqX38P8wcwc1iZQIYwcHEKwEQyzzH80wuxklv0PPu93bNb
- Dyabc9j6G7rVSGhJmgeUrj5sqc4zi+GvaPXa7K5DVvwXZjZddJp5Wm9V/akKr4oJKeIzFvv0btn
- JBQA=
-X-Developer-Key: i=iav@iav.lv; a=openpgp;
- fpr=90C228DA68A4D5FD4F4837E03297958BEA5F7903
-X-Endpoint-Received: by B4 Relay for iav@iav.lv/default with auth_id=1060
-X-Original-From: Igor Velkov <iav@iav.lv>
-Reply-To: iav@iav.lv
-Content-Transfer-Encoding: 7bit
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
 
-From: Igor Velkov <iav@iav.lv>
+Hello Andy,
 
-irq_suspended and irq_rerun share a word with link, autoneg_complete
-and interrupts. phy_interrupt() sets irq_rerun without phydev->lock,
-while other paths write the word under the lock or without it, so one
-read-modify-write can undo another. A lost irq_rerun leaves the PHY
-interrupt disabled after resume.
+On Mon, Dec 14, 2026 at 07:37:45PM +0200, Andy Shevchenko wrote:
+> On Mon, Dec 14, 2026 at 7:06 PM Gianfranco Mariotti
+> <gianfranco.mariotti94@gmail.com> wrote:
+[...]
+> >  #include <linux/bits.h>
+> > +#include <linux/cleanup.h>
+> >  #include <linux/delay.h>
+> > +#include <linux/device.h>
+> > +#include <linux/device/devres.h>
+> >  #include <linux/err.h>
+> > +#include <linux/find.h>
+> >  #include <linux/gpio/consumer.h>
+> >  #include <linux/gpio/regmap.h>
+> >  #include <linux/i2c.h>
+> > +#include <linux/interrupt.h>
+> > +#include <linux/irq.h>
+> > +#include <linux/irqdomain.h>
+> >  #include <linux/kernel.h>
+> > +#include <linux/lockdep.h>
+> >  #include <linux/module.h>
+> > +#include <linux/mutex.h>
+> >  #include <linux/pinctrl/pinconf-generic.h>
+> > +#include <linux/pm.h>
+> >  #include <linux/regmap.h>
+> >  #include <linux/regulator/consumer.h>
+> > +#include <linux/seq_file.h>
+> > +#include <linux/types.h>
+> 
+> It's a bit too much. First of all, create a prerequisite patch that
+> follows the IWYU principle.  With that, some of the headers will be
+> gone and some will be added. This makes this patch look better (and
+> previous ones that add some headers).
 
-Locking every writer of the word, MAC drivers included, is a wide
-audit. Make both flags bools.
+Makes sense, I will split the header cleanup into a preparatory patch at
+the start of the series.
 
-Found by code inspection, not reproduced. Tested with the series on
-Helios64 and ODROID-HC4.
+> > +static int fxl6408_irq_set_type(struct irq_data *d, unsigned int type)
+> > +{
+> > +       struct fxl6408_chip *chip = irq_data_get_irq_chip_data(d);
+> > +       u8 mask = BIT(irqd_to_hwirq(d));
+> > +
+> > +       switch (type) {
+> > +       case IRQ_TYPE_EDGE_FALLING:
+> > +               chip->irq_default_state |= mask;
+> > +               break;
+> > +       case IRQ_TYPE_EDGE_RISING:
+> > +               chip->irq_default_state &= ~mask;
+> > +               break;
+> > +       default:
+> > +               return -EINVAL;
+> 
+> Where do you lock the IRQ handler?
 
-Fixes: 1758bde2e4aa ("net: phy: Don't trigger state machine while in suspend")
-Tested-by: Haoning Cheng <Haoning.CHENG@cn.bosch.com>
-Signed-off-by: Igor Velkov <iav@iav.lv>
----
- drivers/net/phy/phy.c        | 2 +-
- drivers/net/phy/phy_device.c | 6 +++---
- include/linux/phy.h          | 7 +++++--
- 3 files changed, 9 insertions(+), 6 deletions(-)
+genirq takes chip->irq_lock via fxl6408_irq_bus_lock() before calling
+.irq_set_type(), and the flow handler is set in fxl6408_irq_map(). Or
+were you referring to something else here?
 
-diff --git a/drivers/net/phy/phy.c b/drivers/net/phy/phy.c
-index 079c53516f42..4c415766f7ba 100644
---- a/drivers/net/phy/phy.c
-+++ b/drivers/net/phy/phy.c
-@@ -1437,7 +1437,7 @@ static irqreturn_t phy_interrupt(int irq, void *phy_dat)
- 				pm_wakeup_dev_event(parent, 0, true);
- 		}
- 
--		phydev->irq_rerun = 1;
-+		phydev->irq_rerun = true;
- 		disable_irq_nosync(irq);
- 		return IRQ_HANDLED;
- 	}
-diff --git a/drivers/net/phy/phy_device.c b/drivers/net/phy/phy_device.c
-index 4730105b15f1..df9ec9a2dc31 100644
---- a/drivers/net/phy/phy_device.c
-+++ b/drivers/net/phy/phy_device.c
-@@ -344,7 +344,7 @@ static int mdio_bus_phy_suspend(struct device *dev)
- 	 * has resumed. Wait for concurrent interrupt handler to complete.
- 	 */
- 	if (phy_interrupt_is_valid(phydev)) {
--		phydev->irq_suspended = 1;
-+		phydev->irq_suspended = true;
- 		synchronize_irq(phydev->irq);
- 	}
- 
-@@ -394,14 +394,14 @@ static int mdio_bus_phy_resume(struct device *dev)
- 		return ret;
- no_resume:
- 	if (phy_interrupt_is_valid(phydev)) {
--		phydev->irq_suspended = 0;
-+		phydev->irq_suspended = false;
- 		synchronize_irq(phydev->irq);
- 
- 		/* Rerun interrupts which were postponed by phy_interrupt()
- 		 * because they occurred during the system sleep transition.
- 		 */
- 		if (phydev->irq_rerun) {
--			phydev->irq_rerun = 0;
-+			phydev->irq_rerun = false;
- 			enable_irq(phydev->irq);
- 			irq_wake_thread(phydev->irq, phydev);
- 		}
-diff --git a/include/linux/phy.h b/include/linux/phy.h
-index f1b1ad1dd82f..37196eba7173 100644
---- a/include/linux/phy.h
-+++ b/include/linux/phy.h
-@@ -727,8 +727,11 @@ struct phy_device {
- 
- 	/* Interrupts are enabled */
- 	unsigned interrupts:1;
--	unsigned irq_suspended:1;
--	unsigned irq_rerun:1;
-+	/* Not bitfields: a bitfield store rewrites the whole word and can undo
-+	 * a concurrent store to another of its bits
-+	 */
-+	bool irq_suspended;
-+	bool irq_rerun;
- 
- 	unsigned default_timestamp:1;
- 
+> > +{
+> > +       struct fxl6408_chip *chip = irq_data_get_irq_chip_data(d);
+> > +       u8 mask = BIT(irqd_to_hwirq(d));
+> > +
+> > +       if (on) {
+> > +               if (!(chip->irq_wake & mask)) {
+> > +                       chip->irq_wake |= mask;
+> > +                       chip->wake_count++;
+> > +               }
+> > +       } else {
+> > +               if (chip->irq_wake & mask) {
+> > +                       chip->irq_wake &= ~mask;
+> > +                       chip->wake_count--;
+> > +               }
+> > +       }
+> > +
+> > +       return 0;
+> > +}
+> 
+> IRQ core has a reference counting on a wake IIRC. Why do you need all this?
 
--- 
-2.53.0
+You are right, genirq already refcounts wake depth per child IRQ and
+only calls .irq_set_wake on state changes. I will simplify this to just
+update the wake mask and call irq_set_irq_wake() on the parent line.
 
+> > +static int fxl6408_irq_map(struct irq_domain *domain, unsigned int virq,
+> > +                          irq_hw_number_t hwirq)
+> > +{
+> > +       struct fxl6408_chip *chip = domain->host_data;
+> > +
+> > +       irq_set_chip_data(virq, chip);
+> > +       irq_set_lockdep_class(virq, &fxl6408_irq_lock_class,
+> > +                             &fxl6408_irq_request_class);
+> > +       irq_set_chip_and_handler(virq, &fxl6408_irq_chip, handle_simple_irq);
+> > +       irq_set_nested_thread(virq, true);
+> > +       irq_set_parent(virq, chip->irq);
+> > +       irq_set_noprobe(virq);
+> > +
+> > +       return 0;
+> > +}
+> 
+> Why can't you use the gpio-regmap IRQ domain facilities? Yes, you
+> might need the MIchael patch series to be applied for that, but that's
+> fine.
 
+I just saw Michael's v4 series on the list adding .create_irq_domain()
+and .remove_irq_domain(). That also solves the probe/teardown ordering
+race that Sashiko flagged on config.irq_domain, so I will base v3 on top
+of Michael's series and use those callbacks.
+
+> Can't you split PM amendments to a separate patch?
+
+Sure, I will split the suspend/resume changes into a separate patch.
+
+> This code reminds me a lot of gpio-pca953x, are you sure this HW is
+> too far from that family of I²C expanders?
+
+The irq_chip bus lock code is inspired by gpio-pca953x, but the register
+map is completely different from PCA953x/PCAL6524. FXL6408 has registers
+only at odd addresses, inverts the direction bit with 1 as output,
+boots with outputs forced into High-Z and a reset interrupt bit in the
+Device ID register, and triggers interrupts by comparing inputs against
+a default state register rather than input latches.
+
+Thanks,
+Gianfranco
