@@ -1,56 +1,56 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797239281;
-	b=aRjOqLWPTD2KT4ezGMkPmtU4zpyxuqQb5YSW9FxhVlNxm5LkyKHGeoTq+jZrVUYM6a5i
-	 tkRK8OrIaxikjsiKmzuxp054BtS5oALjQFfIcaTbTgsQlwiah/m97bJ4ftauhvHoX9rrG
-	 xIVkm/wj9G3bt+tRawc7jQeJ58Y54Sp/B/nm6aFibzMk+hSYSJx3kSMAxmk2OLM9XYKnv
-	 mnvVMKa20kMFrC4An6tRNc1z6n6nvaAcUiHp/Nw6POpxPd/bCe1Q+hFQyzP4C3jXdNb3U
-	 HogsxGndXHUky1TPO6hNHhpRef92LkWkjfGYfg1iTTkX48CVotRk9q01s2+W5Q7cXMg==
+	t=1797239285;
+	b=MAJksSECrVd/g6OP5oBs4oNLDgJZy6UPLoaaJN3QPdF0zF+BmG4Y9NCCceFoSDhsphhW
+	 fe1FZEsrWcW2wNDcRlyg1+Xpc5IsCvjnKqF7tlLAmiusLvYV+PgvcX+z2RZZcGnaI6/4d
+	 nyCohw6hVhZbSvM7COhnq/UQkC9ptqFHfx+8SaTB+YPIvkH8iQ3HygxLetX6ZZKIT90XS
+	 rcoiLiK90b3M+rApLu4NwPtBf08pqHz0rMkTO0cM9s3F034Nl9tX9IphSaqEriikpZwE/
+	 gb0jb+e6uzf/QuTsCZHBoaJZLmN57OS/qFL4MmDSpcGXT23YiL43MA6y2NQkQcnBGVQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797239281;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797239285;
 	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
 	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=FFv8dJR3y6LvqGQDbzYDxbQaj4CLuTr61xyvYnP74mU=;
-	b=uf4OwIjsJtbxmrqe/Tx1PBiIdZ1CFe4AzpkRCLyuFfQ883Cdz3qE12BiJqv+qnFKvlen
-	 /vr1KtsXZm0LYVGkxHBwgM36MmePK/ymUZMSk34m7o4H1F/tmVJYsuAkc2IUmyXq2f8Qf
-	 udVWNtUz/gM210RyTf+e1FJoP17Ib7hYx7pde6aepNRq1kbZJAJJHBnoVzEqWPyS7ZmNZ
-	 yXKoy66IMYGzLJ54NNDZn8k66/4wEsddV1xM+RH138/oi+vtWCHDhlyqnUDigdWPkQHdY
-	 jMr15xDe0YaavOQcgVB5Uc/NoiPi1ehgudzUQcWZC/CfwcFa6I4+xnAFv5thgcjYGYQ==
+	bh=tK4hKK9Piac9c21miiHZsAaaroE0K2s46mh/tdMlcj4=;
+	b=GNtGSo4L2wBxDl86BktseI0SYmMoXaVR0kzWPNPoefYnEp6xeTabzYWb+0qWnQTAXnOI
+	 jUihizd+Op9yCNlnwATzt+Axdx+PQXMFaxLeA7iWRbwfHo66BP7N7DyNQauVKWONHLLkp
+	 6VC38esZ2QG6wi4bLmrPo5ZcvO2TAtlX84+1G5mtLcmV3MAqfryftVTpGuv/g65F8m4Ye
+	 NCduoNslb5Tp5zdcOMTqWg0AfYoqUUQY37zXLWXD+IocPeXFaxJO9/jzH95UtFsEaCFVm
+	 kmBJ+g1xBfMayP+VfWhd3FDNaCcjTUFy5U2wlQMluYyq1RIvjsJ9t0t0lkMzJu42CXg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=KPcu6oc1;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="Y/Qoi7da";
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D3EC96070DAD;
-	Mon, 14 Dec 2026 09:08:01 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 04943606A339;
+	Mon, 14 Dec 2026 09:08:05 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=KPcu6oc1
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 083CA1F01823;
-	Mon, 14 Dec 2026 09:08:00 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Y/Qoi7da
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 703C91F01D70;
+	Mon, 14 Dec 2026 09:08:04 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797239281;
-	bh=FFv8dJR3y6LvqGQDbzYDxbQaj4CLuTr61xyvYnP74mU=;
+	s=k20260515; t=1797239284;
+	bh=tK4hKK9Piac9c21miiHZsAaaroE0K2s46mh/tdMlcj4=;
 	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=KPcu6oc1SaySzk17+Y63WGPlnyKUXZtwLfS+DP0aQ1xchNUp3bd3pg322U8vzUtzq
-	 gWdPcs7iO1M+gNjl8ZKNmsgjfGYE4lm13vCvxcjgmkkHZY2N045PZnBDQDo/O4PxTu
-	 CvdB7dC9iI8JC5M7d9lVxIpWKOVe70IqdQ3I5UoCeL/vQC5dIMfZZworugDoAdQJcs
-	 XNro8gjAh2gf4CiKC0bK5YdP5rhQC10pSqr22NmW9Km0bqMl/YJ5nhsoMOy5ddCJKv
-	 tp/r2x3gK4JAz9SN69OIeQSom1ZlrQFD1oPET7ulfl2NL79d5dtf19FhtCiS1T3i2P
-	 vIzzmeSoki8xQ==
-Date: Mon, 14 Dec 2026 10:07:58 +0100
+	b=Y/Qoi7daNFP4KOJOtl48sMlGVbgXFlXeGt51NcHcaSOMFFNWZVg/VOBtoSZ90vIzh
+	 Kx11q5luQ8uXtUdGC/F3xUui3GYmgGI5YbV8S0wEoe50eEf8kM9AtR6VG8ff9vq8Wj
+	 sQjpyDoPbhO+nGe8uwLQ9RGgsveiFWEVVhaTo/pb8tfu/dhO5UKLfSfSbC42Iujva8
+	 1LF7umr2BLZ8gaAm4sw4EaDkrg30HDmIclCbu4IJxhc3pb6jLzoqtB/bkA5PW1oi9v
+	 JlDYa3ktQns2qdnZfoSRqGh03uIZc5DLryOvH3x114ZtAZ67CQCCEhJ2zzwtpcVJd2
+	 QCjIcPz5vedrw==
+Date: Mon, 14 Dec 2026 10:08:02 +0100
 From: Krzysztof Kozlowski <krzk@kernel.org>
-To: Hao Jiang <haojiang@stu.pku.edu.cn>
-Cc: Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>, Paolo Abeni <pabeni@redhat.com>, 
-	Jakub Kicinski <kuba@kernel.org>, Jian Shen <shenjian15@huawei.com>, 
-	"David S. Miller" <davem@davemloft.net>, linux-kernel@vger.kernel.org, Eric Dumazet <edumazet@kernel.org>, 
-	netdev@vger.kernel.org, Andrew Lunn <andrew+netdev@lunn.ch>, 
-	Jijie Shao <shaojijie@huawei.com>
-Subject: Re: [PATCH net] net: hip04: unregister the netdev before freeing the
- rings
-Message-ID: <20261214-courageous-axiomatic-toucanet-66091f@quoll>
-References: <20261212092817.2752866-1-haojiang@stu.pku.edu.cn>
+To: Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>
+Cc: Jassi Brar <jassisinghbrar@gmail.com>, 
+	Broadcom internal kernel review list <bcm-kernel-feedback-list@broadcom.com>, linux-rpi-kernel@lists.infradead.org, stable@vger.kernel.org, 
+	Ray Jui <ray.jui@broadcom.com>, linux-arm-kernel@lists.infradead.org, 
+	Scott Branden <scott.branden@broadcom.com>, linux-kernel@vger.kernel.org, 
+	Florian Fainelli <florian.fainelli@broadcom.com>
+Subject: Re: [PATCH] mailbox: bcm2835: fix NULL deref in IRQ handler during
+ probe
+Message-ID: <20261214-eminent-bullfinch-of-defiance-9be5d6@quoll>
+References: <20261211192607.2249341-1-yuanfuxie@stu.pku.edu.cn>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -62,65 +62,83 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset=utf-8
 Content-Disposition: inline
-In-Reply-To: <20261212092817.2752866-1-haojiang@stu.pku.edu.cn>
+In-Reply-To: <20261211192607.2249341-1-yuanfuxie@stu.pku.edu.cn>
 
 
-On Sat, 12 Dec 2026 17:28:17 +0800, Hao Jiang wrote:
-> hip04_remove() frees the transmit ring before it unregisters the net device.
-> It calls hip04_free_ring() first (hip04_eth.c:1039), which releases the
-> pending transmit skbs and dma_free_coherent()s priv->tx_desc, and only then
-> calls unregister_netdev() (:1040).  The close path that unregister_netdev()
-> runs reaches hip04_tx_reclaim() through ndo_stop() and through pending NAPI,
-> and hip04_tx_reclaim() reads desc->send_addr out of priv->tx_desc (:461-462),
-> so a transmit that is still pending at unbind time gets reclaimed from a ring
-> that has already been freed.
+On Sat, 12 Dec 2026 03:26:05 +0800, Yuanfu Xie wrote:
+> bcm2835_mbox_probe() calls devm_request_irq() at
+> drivers/mailbox/bcm2835-mailbox.c:159 and allocates
+> mbox->controller.chans at :170 (master b3b75d4f18c4).  The request passes
+> IRQF_NO_SUSPEND but not IRQF_NO_AUTOEN, so __setup_irq()
+> (kernel/irq/manage.c:1771) starts the line before devm_request_irq()
+> returns and the handler can run while probe is still between the two
+> statements.
 > 
-> Found by a static analysis of device removal ordering in network drivers, and
-> validated by reproducing it in QEMU on 7.4.0-rc6.  Reproducing it does not
-> require changing the kernel: the unmodified driver is bound to a fake
-> platform device created by a loadable module, which then unbinds the device
-> while a transmit is pending.  The KASAN report is included below.
+> bcm2835_mbox_irq() takes &mbox->controller.chans[0] (:70) and hands it
+> to mbox_chan_received_data() (:75), which dereferences chan->cl
+> (drivers/mailbox/mailbox.c:152).  chans is NULL in that window, so the
+> first access is a read of struct mbox_chan.cl at offset 16 of a NULL
+> pointer:
 > 
-> Fix this by unregistering the net device before freeing the rings.
-> unregister_netdev() closes the device first, so ndo_stop() reclaims the
-> pending transmits and disables NAPI while priv->tx_desc is still valid, and
-> dev_deactivate_many() drains any NAPI instance the transmit timer has already
-> scheduled.  hip04_free_ring() is then called with no path left that can touch
-> the ring.  The change is a single moved statement, adds no locking, and
-> matches the order used by other network drivers.
+>  BUG: KASAN: null-ptr-deref in mbox_chan_received_data+0x1c/0x50
+>  Read of size 8 at addr 0000000000000010 by task repro/85
+>  Call Trace:
+>   <TASK>
+>   mbox_chan_received_data+0x1c/0x50
+>   bcm2835_mbox_irq+0x8b/0xe0 [bcm2835_mailbox]
+>   __handle_irq_event_percpu+0x115/0x430
+>   handle_irq_event+0x59/0xc0
+>   handle_level_irq+0x120/0x250
+>   handle_irq_desc+0x60/0x80
+>   ...
+>   </TASK>
+>  BUG: kernel NULL pointer dereference, address: 0000000000000010
+>  Oops: Oops: 0000 [#1] SMP KASAN NOPTI
 > 
-> Fixes: a41ea46a9a12 ("net: hisilicon: new hip04 ethernet driver")
-> Reported-by: Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>
-> Signed-off-by: Hao Jiang <haojiang@stu.pku.edu.cn>
+> The interrupt is level-triggered and probe neither clears the pending
+> message nor the receive enable bit, so the window is reached when the
+> firmware or a previous kernel (kexec) leaves MAIL0_CNF bit0 set and a
+> message in the FIFO before the driver binds.  Nothing on the path checks
+> chans, the controller registration or chan->cl; the MAIL0_STA
+> FIFO-not-empty test (:72) is the condition that lets the handler
+> proceed, not a guard, and probe and the handler share no lock.  A driver
+> binding is required, so an unprivileged user cannot reach this.
+> 
+> Moving the allocation earlier is not enough on its own: chan->cl is set
+> only by __mbox_bind_client() (drivers/mailbox/mailbox.c:367), and no
+> client can bind before devm_mbox_controller_register() at :174, so cl is
+> NULL for the whole window wherever chans is allocated.  Clear MAIL0_CNF,
+> which gates the receive interrupt, before the handler is installed - the
+> write bcm2835_shutdown() already does at :106 - and move the chans
+> allocation and the rest of the controller setup ahead of
+> devm_request_irq().  bcm2835_startup() (:97) enables the interrupt again
+> once a client is bound, and by then cl is set.
+> 
+> Fixes: 0bae6af6d704 ("mailbox: Enable BCM2835 mailbox support")
+> Cc: stable@vger.kernel.org
+> Signed-off-by: Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>
 > ---
-> Tested in QEMU on 7.4.0-rc6 (x86_64, CONFIG_KASAN=y) with a fake platform
-> device standing in for the hip04 controller; no real hip04 hardware was
-> available and the driver itself was not modified in either case.  Without the
-> patch, 5 out of 5 runs report the KASAN report below; with the patch, 2 out
-> of 2 runs report no KASAN report and the unbind completes normally.  No
-> kernel selftest covers this driver, so the fix was tested against the
-> reproducer only.  A reproducer is available privately on request.
+>  drivers/mailbox/bcm2835-mailbox.c | 11 ++++++-----
+>  1 file changed, 6 insertions(+), 5 deletions(-)
 > 
-> [    8.532205] ==================================================================
-> [    8.532209] BUG: KASAN: use-after-free in hip04_tx_reclaim+0x112/0x320 [hip04_eth]
-> [    8.532223] Read of size 4 at addr ffff88800c1ec000 by task insmod/79
-> [    8.532258]  <IRQ>
-> [    8.532332]  hip04_tx_reclaim+0x112/0x320 [hip04_eth]
-> [    8.532342]  hip04_rx_poll+0x44/0x580 [hip04_eth]
-> [    8.532352]  __napi_poll.constprop.0+0x53/0x240
-> [    8.532363]  net_rx_action+0x5a9/0x730
-> [    8.532414]  handle_softirqs+0x12e/0x5f0
-> [    8.532455]  dev_deactivate_many+0x232/0x890
-> [    8.532486]  __dev_close_many+0xfe/0x3a0
-> [    8.532506]  netif_close_many+0x17f/0x3d0
-> [    8.532533]  unregister_netdevice_many_notify+0x32e/0xe90
-> [    8.532600]  unregister_netdev+0x18/0x40
-> [    8.532605]  hip04_remove+0x51/0x70 [hip04_eth]
-> [    8.532963] The buggy address belongs to the physical page:
-> [    8.532966] page: refcount:0 mapcount:0 mapping:0000000000000000 index:0x0 pfn:0xc1ec
+> Tested in a QEMU guest on a v7.3 kernel with KASAN and lockdep, with the
+> bcm2835-mailbox module built out of tree from an unmodified v7.3 source
+> and bound to a stub platform device.  A kretprobe held the probe for 3 s
+> right after request_threaded_irq(); inside that window a stub kernel
+> thread called generic_handle_irq() on the line, the same path into the
+> driver as a hard interrupt (handle_level_irq -> handle_irq_event ->
+> __handle_irq_event_percpu -> action->handler).  The report above appeared
+> in 4/4 runs.  With this patch the same test gave no report in 2/2 runs
+> (the stub observed MAIL0_CNF cleared by the driver and did not deliver).
+> The two failure returns left in probe (the chans allocation and
+> devm_request_irq) both unwind through devm; no new resource needs to be
+> released by hand.  checkpatch --strict reports 0 errors, 0 warnings and
+> 1 check (the alignment of the moved devm_request_irq() continuation
+> line), the same check checkpatch reports on the unmodified file.  The
+> order is the same on master b3b75d4f18c4, where the patch applies.
 > 
->  drivers/net/ethernet/hisilicon/hip04_eth.c | 2 +-
->  1 file changed, 1 insertion(+), 1 deletion(-)
+> A reproducer is available privately on request.
+> 
 
 You sent multiple independent patches, to multiple independent
 subsystems. The amount of these patches clearly suggest this was
