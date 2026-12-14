@@ -1,101 +1,100 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=74.125.231.139
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.219.42
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797272632;
-	b=Xrxgj+fAEM2sx8xPcgdlLSQOx3URBisP5+pLDdeshpYRUZkgsxvHaYebJ7N5UNajgRI+
-	 J+CsP6Xvcc++/kAMru5YrwcgV1G0Mdw7u+HjY2pX9x7JZQI53AZ7XLJZSqPq+ahVMZPvB
-	 icMlN/1PhBFfj/QNgiFNCWAfqtZZSeu5FxA6hhpTTSFUtZz4hNuirvJArfSLc1g/rTe5a
-	 2CHxsQll3Ccullwp5qDXGfmLyHnfeG1fhh85hFII6qbfYYTsR6QeKtkCWmyfMUF7rweEr
-	 cG98Pwzv7/acEy1gFZvXmu0plBhCXoxx3JTL1tjN5oYqpLOKx3Qnq8uH9LhlFR4DzGA==
+	t=1797272641;
+	b=WR08Rm7k1OdwSgLDv8Cud4EvNHEAC1eXmmUOsqLXp5aGdaZtuzx2zcbVqkIIcJYIjBE2
+	 i3e7th2nZpc6emgx6EiVM8CRu/aYYYqoDHDAgT20LEjKwHVk3znmObnPLypsrvc+dgwv/
+	 0GP9Da0eXfo3ZkobPVXYCK/7Hwtqu2OmncipEXobJKEXuRXmLAAVE+fDwgw3idsK9qU1+
+	 sszC3uNlb1uJQ6htXNm/lSkCqZNtbl/sGlZ8jdc9buj5dPwvTBqAz2A8Ydd/BSFHNpiz7
+	 A2EpoYqvOB62In4NuGzGk+JIxn48UDjje7M/PVESxP9kTy6dU/aourcJF+eIxko0rxw==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797272632;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797272641;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
 	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
 	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
-	bh=1VOPH2wr2hsQaN3l4hxuzmCymrRm9Du6oRk40qtSUpo=;
-	b=GFXNS1CxJkyaue9EvUE4GgbyU3UvXcmN1uOgztzzid68GMTmeN3hIXLa9b/EQiq6Ox4F
-	 e9JPnNjqlzFIdg3UErQsa3GGYm7ZqYf2RZGy5f/QHOBLPGd9lov3ol1drLdUewg8K9mMP
-	 fBRU4JyPQinq/gaS9+hUm1DwNlHQgZOQmhFO8/ZVibI3rFZxLo2VOOHJrRVVa8ePyK2nj
-	 droUXIXpOaGLJKPfq8h+6JzeMYvYQAG/63mvEBRx3NKMCytHdZmLlHC3k55zAh8s0HPcY
-	 TKwPG2y35q61YS01XsMLgkDGAS3qQ3n5IUTXiT+5ybQUCEuC/dbL3XrN4gEdyGnDhSg==
+	bh=nTxOM1bWQ+7KrYMjkMJghBnLcTw3pKi6YZCCIN9L8G0=;
+	b=fYgqG2EfaaNd3t8mPJwLxf+WgT6mnDsgQ8dpxzM33TtilKAPAoSbTCtEXpO+NvScchJ2
+	 rWajSYISFlDWE3sNjeSn2DisGBakAmdbyDWJi/Ay4F0Ntf6IKheK1whqrrqnDctF/N19p
+	 vP9oKUnSeacQZp3PYAZLFx03Na0cTmMfykos3e2/LwF1Y7ss9HSxOQtcR5Y9i5D4v3i8Z
+	 CLmMJaUiUPfbQZ5yeegpceAV/ykV3WUUcGdaiZPuBqr4VV3+Wzycl+J8da2EIEmE4Nfb9
+	 3m/cIus9rjgotTL9B6fS/lOFiAwz3m2RE2lGvZukYX/2pBEN/5G0n2ormc2GTBe3qbA==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=pOx58LG9;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=74.125.231.139
-Received: from mail-oo2-f11.google.com (mail-oo2-f11.google.com [74.125.231.139])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=d6NuWnXi;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.219.42
+Received: from mail-qv1-f42.google.com (mail-qv1-f42.google.com [209.85.219.42])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7D3DF606A31D
-	for <linux-kernel@vger.kernel.org>; Mon, 14 Dec 2026 18:23:52 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7D3DF606A31D
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 75DCA606A31F
+	for <linux-kernel@vger.kernel.org>; Mon, 14 Dec 2026 18:24:01 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 75DCA606A31F
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=pOx58LG9
-Received: by mail-oo2-f11.google.com with SMTP id 006d021491bc7-71b9fb2b4beso1249386eaf.1
-        for <linux-kernel@vger.kernel.org>; Mon, 14 Dec 2026 10:23:52 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1797272631; cv=none;
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=d6NuWnXi
+Received: by mail-qv1-f42.google.com with SMTP id 6a1803df08f44-9213fddb596so47040806d6.2
+        for <linux-kernel@vger.kernel.org>; Mon, 14 Dec 2026 10:24:01 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1797272640; cv=none;
         d=google.com; s=arc-20260327;
-        b=Mm6PIaq7xpecBjGeKdcyddZ2B+9Rx/szwo5SK+pA/bFd0dyDclgI5bdLjiyYKSwG7S
-         JVKKbTOikhtaOmqbz4MBQZRsv8YY+Y703oqkdp/h3wVORnuXugaa8+LHYlKK8i0wPEZN
-         6t7J3oLjDYQn66I8ajAOMCrx0qCgALGpCzxfbI/DELLvfaaHQhi4PR18oJXHMlkuZ3EJ
-         tRV7/gCbRQExtC1rcyQvFfQZbbVOyIHhctS/WzZKdrZPl/T0Aac8V7MtqcSoWFHLDcwY
-         JT4B53w9zAKFd807I1/lufqWlpMzc0PU50TnMigV4ahneuW98Jhl6E+fEcAu9L1e37RY
-         N9vg==
+        b=IeOx4sAh76UF1WqYFjRoh5KA2P62nV7PHKQ6jzQrXyweNVzNR2p6Yt0VXyuBRQ0slZ
+         T5dBMmA345KH+ezJSKoFg6Hz/qzFwSVsl15BZ5mrVm/KcUti4swk28VXalbzflSEyPuU
+         IcPQjizVY4bTDuZkdsKYqYVYTfE3qQzMrv18eG/zQrpDa0j2T1/mCCmFD7d+/Hg63ah2
+         NBViTRoQv4xP1AVSDfJnZFQmIxE7eN8zm8u/coXnUPvebldnCMOdYR6MsGFHo2GNtZqI
+         lUvtfq4CIC7ZFGfN5xAKKYAy53M4CVnzrFV/Az3NKxDGKjoU8q4S0NtZDlS70GWdHMrg
+         UQUA==
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
         h=content-transfer-encoding:cc:to:subject:message-id:date:from
          :in-reply-to:references:mime-version:dkim-signature;
-        bh=1VOPH2wr2hsQaN3l4hxuzmCymrRm9Du6oRk40qtSUpo=;
-        fh=lxpRpMt52XE+3rjJprbxj5Mq3mhDkQNuRppvlot+4+Y=;
-        b=Dvr1F2quDGOybbsD1F3i5D/2Puy3A+ZpiPYlemHYAvjYoWBKL/KJjAntkaHEjjGs68
-         zaOk4KVGJVCyR6S+EtyQusdo7SETT8xR88ne2ZtE+w5r16rWGQeAmmZwRNvsABvPEpsB
-         s5Ms572oJH/HsNR0Kee13IHGXd/+HeNZeDn8ULFihR8xDFWg281S4aQfBk2fz5PCbvgs
-         aLsSPQFnDI6g+sgUPZBA9gPQYDuXx8QTkSSNUYbvEcsvyZ6lo7bwK3cLiQ2MSvT4tQsL
-         lc97gymvewou4+0iuoB8fuodjuf+xNhzJw3Jt5Au5Phh7pscC1x8j4hpujJlMgox53ut
-         CG/w==;
+        bh=nTxOM1bWQ+7KrYMjkMJghBnLcTw3pKi6YZCCIN9L8G0=;
+        fh=6tiWyViaekRGoRpjpiDwTTO5ZJspbcQr9GiudQHGX7c=;
+        b=gjgNE++wAUTns8BT4d2b4zLNJ+HaFJ5CCDzqn2hjItkDdW49L50VvZ5//4RSTfPMm0
+         vFkoW75nZJQAEz7K9AJlAVHYkqSyTur71+KKt6IKf5d2WVjbiGOz7xWucLeBcz8B95eD
+         0V/9iqJPuugQARL92hJno7Um2QJkNIdhK9l2biyDTyzlstMQ8f4lV64AR8t3t1+jVERc
+         2bkBeqILCdiM59miGTZ33LnnhQJfB28z4mz1aiyk9l+ScWzN0sidBVrHJwhmFuCvYF3i
+         yvpS7hxXzj6NiyCStLKR5TCxBV7IbvUuhOfmCDfklu8yUrIJFTn4f9lZNfeVieUmvxLP
+         GHRA==;
         darn=vger.kernel.org
 ARC-Authentication-Results: i=1; mx.google.com; arc=none
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797272631; x=1797877431; darn=vger.kernel.org;
+        d=gmail.com; s=20260707; t=1797272640; x=1797877440; darn=vger.kernel.org;
         h=content-transfer-encoding:content-type:cc:to:subject:message-id
          :date:from:in-reply-to:references:mime-version:from:to:cc:subject
          :date:message-id:reply-to:content-type;
-        bh=1VOPH2wr2hsQaN3l4hxuzmCymrRm9Du6oRk40qtSUpo=;
-        b=pOx58LG9Z3DyyBfnNz63aqTu2nm7LFqLd6Z3Y0hCeoqDvGEcdg3dbk6xkAPEraQ9hE
-         j0ARAy5n4AWtIAmZWqWk3petrpUvKQtzbS89rbbjsKRgD/475fE7bq4shmRAoFOKHgso
-         T9JVaaCXJUSIlW5jVopPcPwTteq8hUQ9e9CCz1GpbidxtDmms4P15pKSDMlJeFGt26e8
-         NoM7g31LQ69B8M/IvojCDBXSE+Eq4TvDwFdW/Ff+GA5+yTWfVV+2lNeXiyRn7c1b0Iak
-         ovWzrByAO8zMQ3pRrfE4Rn6oilu/+2diQa7P/oKYeVj1jvKv1za8fpqhxE2OF7M+ZTp+
-         kHWg==
+        bh=nTxOM1bWQ+7KrYMjkMJghBnLcTw3pKi6YZCCIN9L8G0=;
+        b=d6NuWnXijGzlXwFAMm463HfMfq8SjX1IYsUGVrULlaMJiaioDODS53+qwp3WxGLlK0
+         B9/g943VlKzQhT66myaFqsMbDZBiCEyALa9McjzlFJgOL/KT/Hdz3m1VZ1IFLfQORpnl
+         0R+kmjgba/yed5J0RcjeFm2K0Mttfrezi/MQ3V+bOGpThmSOnjIWNz/u3l9MV92y3BTl
+         sfVdFZhOIhrhvudzzVNolJrYcYBGludCtej66f3kXJwEiebe9zb5NksyRheGxSBxXcT/
+         z5BPysKlK3y33GIjiKeW2OWLLB8zgLN7wg5/6yt32n3/3U4Dd3rTkU4RuA8MMp0vB3+g
+         qrng==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797272631; x=1797877431;
+        d=1e100.net; s=20260707; t=1797272640; x=1797877440;
         h=content-transfer-encoding:content-type:cc:to:subject:message-id
          :date:from:in-reply-to:references:mime-version:x-gm-gg
          :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=1VOPH2wr2hsQaN3l4hxuzmCymrRm9Du6oRk40qtSUpo=;
-        b=xb48FyarT8mMP7ezNCQS0FWuSHYnY16LD5c951DgyRoTzbPSdXs+d6/P06jJNZy89v
-         /WZJ99Ha3RuoVaaLyFoYBH9dPtdpgFDcdmCn/kKcVcg7h4KpoLi7tZn3YJ+tcMWzipB4
-         pHVJb4x6NbjR/1KvlfMUkHVjr4p4TnEQGIfO+eWXTkbMFv5vNbQCuba6RCjo/VDGNDJD
-         i1/BPrM6WWsBifVnFreucCoUVgv8DTB/xAdrWZtVQSUPUYhjIUP21R1+lUOwCH8m3+PM
-         LnwDHEUwNH/vUb2XG2vCBqppB6TWeLWLy40y81sYZfkdL2OiM2h1teBaGiIMIa/1Q1Hb
-         hK4Q==
-X-Forwarded-Encrypted: i=1; AL+hErHaDX+SgvbAweOkHlXl0LOY/e0SsFS4mPNgqrXsii9zlvztuu/XYHNhWC+6oaL/pYCZcHB8Tg55PfaRnK4=@vger.kernel.org
-X-Gm-Message-State: APuU4Z8lMJu2t8FROa4xr7j2D54pU5rnGyeG9yvks3+JBxyxaFnWgeXC
-	5lSGvtHxiPd9xuh8iW2Cx13X4oDvlEsASJ2qGHqjQW+RQrXweWsUeawUx1ViKG3j86HR6g6Uwy/
-	I/vGcNcDxjEqgjguKFRt5mjTrs6tG+b4=
-X-Gm-Gg: AZFdTZerKajAkitPz6lrNLdrLQTxhECt+p7bgiAjxBx6pZ28AlxC+t0PDWnc10F+DoY
-	bj5pDwIdA8QBXC/hGqGfCrJdDJwRP6TK0pxjPQuC7le3EtRsb4pXBG2iIiiNsU5enaA7jOaSurL
-	GIFw8RDIam8T8fjd8JMHxqZ8yMKlbnKNq+Si5lv3EuVWr9ryu3MQLwkGORWJRIr7t9okzKA/DYk
-	4GO8p3WfArhi0d1AlQl1KZSVqaj7ho0/2wo7bmrkqm4y6fH15sOd3B5lyfiE7rGN1s2GRSixFKf
-	YIZQHCTneKk4+MSv9Cv62rgeqd51KABJaQXFfTueGbcujuUQCA1MuctwN/CDAvzAf6yXtCv34JW
-	1PzZ7sfvold1d7uZtCIh9IEDE14d3HF+8buE+Pg+Yfvhdaj7NMsBGsM0VvoVOXMcIdHWyH7ZOdQ
-	RItCtt6en0mSHiZ2mo0T/AhJSdZFM=
-X-Received: by 2002:a05:6820:8598:10b0:71d:804:2aa4 with SMTP id
- 006d021491bc7-71d08043257mr353323eaf.7.1797272631330; Mon, 14 Dec 2026
- 10:23:51 -0800 (PST)
+        bh=nTxOM1bWQ+7KrYMjkMJghBnLcTw3pKi6YZCCIN9L8G0=;
+        b=O77ZdeKWk8sRVauAv0nK+jPwMRWhF9i6AVOQulkzi8xPIk8i60EQxiVq/xJ96+pWBy
+         EsHKG5xpPopY4uMc0duorYnackHSQ9XvI28uZzd16aAp8dTn/Vw7lY8uFryXlohwa4fz
+         DSpPbYz/KJeAJoxYC4cmuqCrpa5G8GRcCrLMtHEDk/0sBLX9TIm0lLEuwn9yUi+Ozac1
+         mQjzk2tGsVWqeIq1eX8ektmbyBillIkpRpdOIcIAbXHFywCmQUSguuRmQO9P8My0gbF8
+         hNqBDpp8gkTJSPfWWD266RElLbsGGdQk4SM0ALiT3t8VXGFyCfEb+0VWf5Nk6/FkIFFw
+         kgNA==
+X-Forwarded-Encrypted: i=1; AL+hErGGWzq5yY9kD/vao6JhH7Ykb50F/sKOaQAAJ6Y+C+AhDVFt5bNGh8gclufsmt/LdQZrdZD0CqMx0Wmmx+Y=@vger.kernel.org
+X-Gm-Message-State: AB4q+uF6Fb2w8Ai5B/O/SUC4jTQTMAOVb0MH7cH44M82O8uXkE7e8X7X
+	b57kpBb4q+vn9TfGkthj7Mi0F7Sufp7J8qX8jzdVShMexWHZmuS5HMuSJ2NT4E9Tq1XQsa/zBoS
+	4Kxh7JYYAG8hUz63d9o8OedjMY3/3Mik=
+X-Gm-Gg: AZFdTZdsaObcKy2gDx6hn4vOWQwDAGDDhHZEMa6DeO1Xl0EuW+VRX0I6BSV6a4XJQU3
+	xPQ40y9VwR3FHttiHep4uWS9VH4kh8aaW34qcE8QX2H5Der1AFaSdHM/I7VMCUR3PDJg2a49UF1
+	rXdIsEx//+6hVRvDSdW7jkLt/Dt3yyY1Hn2juGRnHbdbitZ/05ozBgJxYWY7AQ3lCTmZeNeAmtg
+	3HVuwbiphXqYiFPRfN4QxmIP8bcqrf2JpYdPU1ArMWskAQ708DNhsHZLwyDC8H5Pa47o2zPkrsB
+	galpAiJb0ToQ4q8U2UoiubbXXLEqrVsZyOG4a3rGx/NhmJprHkBZKVHUwiKMVD1QsW3qSxIfYor
+	x/vLxW7zKi6faedx4KZEw7InhPmLr0cZzm9dSPV0LBhpTpUZDYQU+IsBYMz6Di49Df+U=
+X-Received: by 2002:ad4:5d49:0:b0:921:d99b:d94a with SMTP id
+ 6a1803df08f44-923f5eabcc0mr160553156d6.44.1797272640225; Mon, 14 Dec 2026
+ 10:24:00 -0800 (PST)
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -105,29 +104,180 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <20261211-hwmon-coretemp-maintainer-v1-1-1aeca7b6cbe2@gmail.com>
- <bcc7ec3b-71c0-4146-82cf-05e4d9414faf@roeck-us.net> <fdc0d4a1-27f0-4141-867c-b924a8aa2936@intel.com>
- <6e9a4414-49e6-401f-aa13-e2dda0dee936@roeck-us.net> <ayAE0GURvcfXbmrC@black.igk.intel.com>
- <CANOyQmGYR_UVak0be-SRq86n8i_535u77n4ZGAmSKFSz4QaBog@mail.gmail.com> <22b42931-a0b8-4535-a5a2-0e694d9fe9ea@roeck-us.net>
-In-Reply-To: <22b42931-a0b8-4535-a5a2-0e694d9fe9ea@roeck-us.net>
-From: Aveline Noir <jm5905938@gmail.com>
-Date: Tue, 15 Dec 2026 05:23:38 +1100
-X-Gm-Features: Aa3M54rl2BPBqcgfldASTYWFKFSPF-nEZ7ItWh09OJd38KAPZvOU-eGXi-IP-dM
-Message-ID: <CANOyQmEYNrEhKGjme2c7qUEfJXaUt+WD3pHfAjuFYiL=KxphRw@mail.gmail.com>
-Subject: Re: [PATCH] MAINTAINERS: Add Aveline Noir as coretemp maintainer
-To: Guenter Roeck <linux@roeck-us.net>
-Cc: andriy.shevchenko@intel.com, dave.hansen@intel.com, jdelvare@suse.com, 
-	dave.hansen@linux.intel.com, linux-hwmon@vger.kernel.org, 
-	linux-kernel@vger.kernel.org, asafbertizlioglu@gmail.com
+References: <20261206174843.34371-1-tomasz.figa@gmail.com> <179683144895.3148.8337214551887910303@kernel.org>
+ <CA+Ln22GxG6gxNxsegcyLwFXXFyzWTaJFqoVDcmnPvuKB3h+JDw@mail.gmail.com>
+ <da3b02cc-ef08-4c7e-a4e6-75bbf002a8b0@redhat.com> <CA+Ln22ExRobLnTF9o+WySWzwUwfWmSTPSP+umDYPw=mmVvdwzg@mail.gmail.com>
+In-Reply-To: <CA+Ln22ExRobLnTF9o+WySWzwUwfWmSTPSP+umDYPw=mmVvdwzg@mail.gmail.com>
+From: "Christian Marangi (Ansuel)" <ansuelsmth@gmail.com>
+Date: Mon, 14 Dec 2026 19:23:46 +0100
+X-Gm-Features: Aa3M54rRmFj_AYPHfrfUdvBvuZA9OLXJKNJz9d8BovjW-hkz717segl9OreX4bQ
+Message-ID: <CA+_ehUx6_GWt9Sva8ZacqY+wUyPSjpo6moPnrk3JxH1JDrZw5Q@mail.gmail.com>
+Subject: Re: [PATCH] net: dsa: qca8k: Fix EEE_CTRL_LPI_EN bit definition
+To: Tomasz Figa <tomasz.figa@gmail.com>
+Cc: Paolo Abeni <pabeni@redhat.com>, netdev-bot+sashiko@kernel.org, 
+	netdev@vger.kernel.org, linux-kernel@vger.kernel.org, andrew@lunn.ch, 
+	olteanv@gmail.com, davem@davemloft.net, edumazet@kernel.org, kuba@kernel.org
 Content-Type: text/plain; charset="UTF-8"
 Content-Transfer-Encoding: quoted-printable
 
-Sure :)
+Il giorno lun 14 dic 2026 alle ore 17:42 Tomasz Figa
+<tomasz.figa@gmail.com> ha scritto:
+>
+> 2026=E5=B9=B412=E6=9C=8814=E6=97=A5(=E6=9C=88) 21:04 Paolo Abeni <pabeni@=
+redhat.com>:
+> >
+> > On 12/13/26 07:15, Tomasz Figa wrote:
+> > > 2026=E5=B9=B412=E6=9C=8810=E6=97=A5(=E6=9C=A8) 0:50 <netdev-bot+sashi=
+ko@kernel.org>:
+> > >>
+> > >> Thank you for your contribution! Sashiko AI review found 2 potential
+> > >> issue(s) to consider.
+> > >>
+> > >> Critical: 0 =C2=B7 High: 0 =C2=B7 Medium: 1 =C2=B7 Low: 1
+> > >>
+> > >> If you believe none of the issues are legitimate, please reply to ea=
+ch
+> > >> issue of Medium severity or higher and explain why the AI is wrong.
+> > >> If any of them are legitimate and you plan to respin, please let pat=
+chwork
+> > >> know by including "pw-bot: cr" as a separate line at the end of your=
+ reply
+> > >> (one such reply per series is enough).
+> > >>
+> > >> - [Medium] The new macro BIT(2 + (_i) * 2) has no port range limit.
+> > >> - [Low] The patch fixes a long-standing, user-visible bug, but the c=
+ommit
+> > >>    message has no Fixes: tag and no stable Cc.
+> > >>
+> > >> --
+> > >>
+> > >> net: dsa: qca8k: Fix EEE_CTRL_LPI_EN bit definition
+> > >>
+> > >> This patch turns QCA8K_REG_EEE_CTRL_LPI_EN() from a bit index into a
+> > >> BIT() mask, because qca8k_set_mac_eee() uses the result directly as =
+a
+> > >> mask. It also moves the fixed offset of 2 out of the argument expres=
+sion
+> > >> to address a checkpatch warning.
+> > >>
+> > >>> diff --git a/drivers/net/dsa/qca/qca8k.h b/drivers/net/dsa/qca/qca8=
+k.h
+> > >>> index 9563388930325..c33871f63cb28 100644
+> > >>> --- a/drivers/net/dsa/qca/qca8k.h
+> > >>> +++ b/drivers/net/dsa/qca/qca8k.h
+> > >>> @@ -174,7 +174,7 @@
+> > >>>
+> > >>>   /* EEE control registers */
+> > >>>   #define QCA8K_REG_EEE_CTRL                           0x100
+> > >>> -#define  QCA8K_REG_EEE_CTRL_LPI_EN(_i)                       ((_i =
++ 1) * 2)
+> > >>> +#define  QCA8K_REG_EEE_CTRL_LPI_EN(_i)                       BIT(2=
+ + (_i) * 2)
+> > >>
+> > >> [Severity: Low]
+> > >> Should this patch have a Fixes: tag and go to net?
+> > >>
+> > >> The old definition has not changed since the driver was first added:
+> > >>
+> > >> Fixes: 6b93fb46480a ("net-next: dsa: add new driver for qca8xxx fami=
+ly")
+> > >>
+> > >> qca8k_set_mac_eee() uses the macro value directly as a mask:
+> > >>
+> > >>          u32 lpi_en =3D QCA8K_REG_EEE_CTRL_LPI_EN(port);
+> > >>          ...
+> > >>          if (eee->eee_enabled)
+> > >>                  reg |=3D lpi_en;
+> > >>          else
+> > >>                  reg &=3D ~lpi_en;
+> > >>
+> > >> With the old macro, port 1 gives 0x4, port 2 gives 0x6, and so on. N=
+one
+> > >> of these masks reach the per-port bits BIT(4)..BIT(12). So ethtool
+> > >> --set-eee has never set the real per-port LPI bits on any kernel tha=
+t has
+> > >> this driver.
+> > >>
+> > >> Without a Fixes: tag, stable trees may not pick up the fix.
+> > >
+> > > Fair enough, happy to resend with a Fixes: tag if needed.
+> >
+> > Since this was broken from day-1, the patch basically enables a feature=
+ and
+> > is IMHO net-next material. Tag not needed.
+>
+> That works for me too.
+>
+> >
+> > >>
+> > >> [Severity: Medium]
+> > >> What happens with this macro for port 0 and port 6?
+> > >>
+> > >> The macro has no range limit. Port 0 maps to BIT(2) of QCA8K_REG_EEE=
+_CTRL
+> > >> and port 6 maps to BIT(14). Ports 0 and 6 are MAC-only CPU/SerDes po=
+rts
+> > >> with no internal PHY.
+> > >>
+> > >> The vendor layout appears to define per-PHY-port LPI bits only for p=
+orts
+> > >> 1-5 (bits 4, 6, 8, 10 and 12). Nothing in the tree documents BIT(2) =
+or
+> > >> BIT(14) as LPI enables.
+> > >>
+> > >> These ports can reach this path. qca8k_switch_ops sets:
+> > >>
+> > >>          .support_eee            =3D dsa_supports_eee,
+> > >>          .set_mac_eee            =3D qca8k_set_mac_eee,
+> > >>
+> > >> dsa_supports_eee() returns true for every port. qca8k_phylink_mac_op=
+s
+> > >> does not implement mac_enable_tx_lpi, so the only thing
+> > >> dsa_user_set_eee() checks before calling set_mac_eee is whether the =
+port
+> > >> has a phydev:
+> > >>
+> > >> net/dsa/user.c:dsa_user_set_eee() {
+> > >>          ...
+> > >>          if (!phylink_mac_implements_lpi(ds->phylink_mac_ops)) {
+> > >>                  /* Port's PHY and MAC both need to be EEE capable *=
+/
+> > >>                  if (!dev->phydev)
+> > >>                          return -ENODEV;
+> > >>                  ...
+> > >>                  ret =3D ds->ops->set_mac_eee(ds, dp->index, e);
+> > >>          ...
+> > >> }
+> > >>
+> > >> Take a user port on port 6 (or port 0) that has an external SGMII/RG=
+MII
+> > >
+> > > Given that those are CPU ports, is that even possible?
+> > >
+> > > In any case, I think that should be a separate patch adding a bound
+> > > check to qca8k_set_mac_eee(), if really necessary.
+> > I agree that should be a separate patch.
+>
+> If I'm reading the code correctly, port 0 is always a CPU port, but
+> port 6 could indeed be paired with an external PHY. Do you want me to
+> send a follow-up patch to address that? I wouldn't be able to test it
+> because both are CPU ports on my device.
+>
+> Given that the QCA8K_REG_EEE_CTRL register seems to actually configure
+> the internal PHY behavior, I suppose the right implementation would be
+> to:
+>  - implement .support_eee() to return dsa_port_is_user()
+>  - change .set_mac_eee() to bail out without an error for ports 0 and >=
+=3D 6.
+>
+> Although it would be good if someone more familiar with this switch
+> than I could comment.
+>
 
-On Tue, Dec 15, 2026 at 3:05=E2=80=AFAM Guenter Roeck <linux@roeck-us.net> =
-wrote:
-> Oh, I will most definitely do that. Either case, as you may have noticed,
-> I suggested to Andy to send an official NACK to your patch. We'll see
-> how to proceed if/when he does that.
-Thanks,
-Aveline
+It's more of a testing thing... The thing is described as supported on 8337
+documentation but I have never seen any device doing that.
+
+On my ipq806x devices, port6 was always a CPU port. On ipq40xx it's
+absent and on ipq807x and new it seems used back as CPU port.
+
+I'm not even sure the port gets correctly configured as PHY mode
