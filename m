@@ -1,55 +1,76 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797288677;
-	b=CTkHj5L4aVnBWvU7QF9l2D/C+8NjP775WB1RTIF47S4ZtMAGo8lo1xuxqUPZxS5OQ5CC
-	 h7fQs5IKbzLsRffhqhTrofg6bofWIQE+uYH3dnl0Ie6iLBFZM7lWlWuaAgI2gClPa12T4
-	 XYJRshC8Gnwm/vqfKyA4gNaMWMg0atSEdZVyOesc30ol67BebjKtlS12m4eCuvtyMFTQA
-	 sY2ZbEQSXPNoEh1iARWvOtTtxWSSZzsc78aYUq3mmNXt/X5X7aOPa+G/OrUjwZrILbqvB
-	 Rj+sbYMHyyRto2z9hFw9OF0QfFEY/fWIloh5uL8F18DxuqaTXbVmzNPGwytrnyqcEkA==
+	t=1797288797;
+	b=Ep3/NSGkmG/i6mdQ2atMDMZbmAZdYbZrOnR4Q9GRP2VRc6MnqDrzL3tY7rMl/eetsygF
+	 YARtZKoRkxKAs8vLwJIi4uyHweUoOHKFMHGJqnCGvbpNci3n+MDa20oCvZ1m1SL+S/peo
+	 HIhH69ocYEODrCBff5yaxR1ggc5BQxYccap51bGF7ZW+v22K5vK0Cnf2KqTy364xUstAk
+	 WPDQtTSfodbutHGyc9aF2z8zoqP4ltm/DvZQzApWphvnaoaJt45Hy0RFO34EiyZ1htlK5
+	 FH1PnBB0HO1Q1bYEn0rjcn1LDwo9tU9OAhhEeO//vM4ZiH6APfYQEhIbKcmY+0bGlNw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797288677;
-	h=Received:DKIM-Signature:Received:X-Forwarded-Encrypted:
-	 X-Gm-Message-State:X-Received:MIME-Version:References:In-Reply-To:
-	 From:Date:X-Gmail-Original-Message-ID:X-Gm-Features:Message-ID:
-	 Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
-	bh=kI6Hz0bbvex2mN4X1A0i1BOnbf/DgRwh0LqPNefRxSM=;
-	b=t7HPaZHsTBx5VuvIa9eI6Z5Y8ZYNRlXl9dxsL4ksHORypqWKfT3LXlU8crEbzbItZKy7
-	 xj8lYFCcCyEjip4L2HYhpMpr73uvdr5PEEvj7xL9eKpNPnymYX50e9hRwIbSuEJRNMd5f
-	 dz+l3pYb7K0IQ8Zvcng5M9Pdw0jgA1DD3iG6TJHQjr0YDB0DuipNsRT/hYhhi8i9drCvy
-	 d0CQD7GLvdYMQpBJPNvo14JNAPNXkp5ZTXRLJWjzdTKZx7k0WJWCQKZUC//bi/bWhNed8
-	 tSNV6QekXerRX1oIsuAkEZakhmGhtq4vwhqF2X1ykBMPvBfk1OnaoqcAFtVnuUR7Y9g==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797288797;
+	h=Received:DKIM-Signature:From:To:Cc:In-Reply-To:References:Subject:
+	 Message-Id:Date:MIME-Version:Content-Type:Content-Transfer-Encoding:
+	 X-Mailer;
+	bh=kIjvR1X/gNViSLeMHSP9uj2IV2oCq09c7gPo6NeTzxw=;
+	b=IVu2kAPXnIXyrckB9u8fXu8UoVnaAk3E03ndd1jRvHcUubbTRBvTaPLenMnocpM32jVL
+	 u2M04ZZi9+Vrh5QCWkqIEUzLyyu8J9ZFhpJDVI6gmpYIyA1HKJjBfxnT8ypxK6mrSN7uk
+	 GwPsTz77mAWGvWQpNr3/9mya50s+khygCT7guhMdngwKwOwSl842cPEz25TRPQkXEB0Eq
+	 6Wmz+B2k8i6gR0Gfbrmp28oLtqfCcOZW7A9v8MTVPgao7vCq3N3kuNY2a722/pOMDfAKa
+	 Nxwc/pAFP7PfxCL39jSOFBmIWUL89r7ZxZQj+/AaOcOAR34kesCdaNzAY+SEXQRmWbQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=BHrFvHcT;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ZpCgzuPb;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3CCEA606A31D
-	for <linux-kernel@vger.kernel.org>; Mon, 14 Dec 2026 22:51:17 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 52ACA606A31D
+	for <linux-kernel@vger.kernel.org>; Mon, 14 Dec 2026 22:53:17 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=BHrFvHcT
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 18EF41F0156E
-	for <linux-kernel@vger.kernel.org>; Mon, 14 Dec 2026 22:51:17 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ZpCgzuPb
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 636011F01566;
+	Mon, 14 Dec 2026 22:53:12 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797288677;
-	bh=kI6Hz0bbvex2mN4X1A0i1BOnbf/DgRwh0LqPNefRxSM=;
-	h=References:In-Reply-To:From:Date:Subject:To:Cc;
-	b=BHrFvHcTDt6N0xIPwFzfKLNWVNTAigmeM+odny7BEngRu808f/c1MUr6gEA9RyDqM
-	 +S5tE8pymUToQ+Qjbh3Eg9Fg6jWFxUk1qpU+PitrCTRvk4+s65Qxn2OEgKPLL+sCl2
-	 cz+K6euixgNotpakgaT89qqLEsS3zgjeUQ/1iYOh9ej5eklzx6IoB8ld8zOrse+Rsg
-	 bVtDxGLyWFEMgcoXHBxBn5oT50WUwknzcbZsLaThSeznO6d1GV8ThlrlWCrIbm/GeB
-	 grXncHs1PD3mU/VqtO6kKSuamzTRW4lrwCjOUSjCPtLDBuwmVqFqvZreMBfwjpfSN4
-	 4TWWlsbjC9k5Q==
-Received: by mail-qk1-f177.google.com with SMTP id af79cd13be357-94960131b30so15110885a.0
-        for <linux-kernel@vger.kernel.org>; Mon, 14 Dec 2026 14:51:17 -0800 (PST)
-X-Forwarded-Encrypted: i=1; AL+hErFlIUIgsUyme9CPfo+fBU7RWv2WGlxIWn2RAtuSoy4WMKr+MBcn/x+vY8ChgrTaURB4h7znQU6MSns9qr8=@vger.kernel.org
-X-Gm-Message-State: APuU4Z8cTjlnETCX88JoD+QQ2csoMQRz9o1G4KNB/dIFb3ujdxpueZSo
-	T47y1nm8oYeO7eTztxi11ylwWOuVikL0lAweOpAeNh1JclKZU1wt+9da6YAQm0+HiMClgUuGgFe
-	+g9tIhamY3f3+eL3KBMpDWB5/mHYuKOw=
-X-Received: by 2002:a05:620a:3912:b0:949:615d:c79e with SMTP id
- af79cd13be357-94b00382c29mr1661533085a.53.1797288676446; Mon, 14 Dec 2026
- 14:51:16 -0800 (PST)
+	s=k20260515; t=1797288797;
+	bh=kIjvR1X/gNViSLeMHSP9uj2IV2oCq09c7gPo6NeTzxw=;
+	h=From:To:Cc:In-Reply-To:References:Subject:Date;
+	b=ZpCgzuPbTTIO+dMQh4aOrigocDH5iN/APs4HmppZpKRbNvR9PNg1741QkhA0ja8EK
+	 7fAIyBqbjawQSQPutdYzH7mhEioPbRqAZRyVBivpUNYmk7DRingyUovCsRXMgZGdan
+	 m1SVkVUyDP0eL3GYCNcYLMurSXLMC6tYtJoELSa9odB/w95A7KJex76fiuvM/9PLnv
+	 Iu8ogrfrZLqSgp2QxqTQwxIO9HhXHUBgWj5nmnXf6ZpXVW8yIpimuqxKt7KMRbcYh4
+	 KwSXH3PG8Wy354e930Ep4Z/X4DLj86m4MF8JdBFt4TR6ROSfXsn3uKZeScZ4pWD8MP
+	 vXsZOfCtZ5Lyw==
+From: Srinivas Kandagatla <srini@kernel.org>
+To: Lee Jones <lee@kernel.org>
+Cc: linux-kernel@vger.kernel.org, 
+ Alexandre Torgue <alexandre.torgue@foss.st.com>, 
+ Anatolij Gustschin <agust@denx.de>, 
+ Andrew Morton <akpm@linux-foundation.org>, 
+ Baolin Wang <baolin.wang@linux.alibaba.com>, 
+ Bartosz Golaszewski <bartosz.golaszewski@oss.qualcomm.com>, 
+ Carlo Caione <carlo@endlessm.com>, Chunyan Zhang <zhang.lyra@gmail.com>, 
+ Dan Carpenter <error27@gmail.com>, Dmitry Baryshkov <lumag@kernel.org>, 
+ Etienne Carriere <etienne.carriere@linaro.org>, 
+ Freeman Liu <freeman.liu@spreadtrum.com>, 
+ Greg Kroah-Hartman <gregkh@linuxfoundation.org>, 
+ Jerome Brunet <jbrunet@baylibre.com>, Joy Chakraborty <joychakr@google.com>, 
+ Kevin Hilman <khilman@baylibre.com>, linux-amlogic@lists.infradead.org, 
+ linux-arm-kernel@lists.infradead.org, 
+ linux-stm32@st-md-mailman.stormreply.com, 
+ Martin Blumenstingl <martin.blumenstingl@googlemail.com>, 
+ Maxime Coquelin <mcoquelin.stm32@gmail.com>, 
+ Maxime Ripard <mripard@kernel.org>, 
+ Miquel Raynal <miquel.raynal@bootlin.com>, 
+ Neil Armstrong <neil.armstrong@linaro.org>, 
+ Orson Zhai <orsonzhai@gmail.com>, 
+ Patrick Delaunay <patrick.delaunay@foss.st.com>, 
+ Randy Dunlap <rdunlap@infradead.org>
+In-Reply-To: <20261210134717.2443039-1-lee@kernel.org>
+References: <20261210134717.2443039-1-lee@kernel.org>
+Subject: Re: [PATCH v2 0/9] nvmem: Fix Critical and High issues reported by
+ Sashiko
+Message-Id: <179728879220.421093.3878366255626818055.b4-ty@kernel.org>
+Date: Mon, 14 Dec 2026 22:53:12 +0000
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -59,139 +80,46 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <20261211163954.2782889-1-yosry@kernel.org> <20261211163954.2782889-10-yosry@kernel.org>
-In-Reply-To: <20261211163954.2782889-10-yosry@kernel.org>
-From: Barry Song <baohua@kernel.org>
-Date: Tue, 15 Dec 2026 06:51:05 +0800
-X-Gmail-Original-Message-ID: <CAGsJ_4w2AfZzszZ65fnSJbXmt9bCDLnv6zxn2MTa7ug923MMcw@mail.gmail.com>
-X-Gm-Features: Aa3M54pzeN1o2sDzgco3GahwOhe5pUoy0GHDhNWCae8wgg61wc4XADNIxNujZOA
-Message-ID: <CAGsJ_4w2AfZzszZ65fnSJbXmt9bCDLnv6zxn2MTa7ug923MMcw@mail.gmail.com>
-Subject: Re: [RFC PATCH 09/10] mm: zsmalloc: batch size class locking when freeing
-To: Yosry Ahmed <yosry@kernel.org>
-Cc: Andrew Morton <akpm@linux-foundation.org>, Johannes Weiner <hannes@cmpxchg.org>, 
-	Nhat Pham <nphamcs@gmail.com>, Minchan Kim <minchan@kernel.org>, 
-	Sergey Senozhatsky <senozhatsky@chromium.org>, Hongfeng Chen <hongfengchen@xiaomi.com>, 
-	Hongfeng Chen <chenhongfeng0212@gmail.com>, Chengming Zhou <chengming.zhou@linux.dev>, 
-	linux-mm@kvack.org, linux-kernel@vger.kernel.org
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
-
-On Sat, Dec 12, 2026 at 12:40=E2=80=AFAM Yosry Ahmed <yosry@kernel.org> wro=
-te:
->
-> Currently, zs_free() acquires and releases class->lock for every handle
-> in the batch, even when multiple handles belong to the same size class.
->
-> Group handles by size class in zs_free() so handles sharing a class are
-> freed under a single class->lock acquisition:
->
-> 1. Resolve each allocated handle's class index into a local array under
->    a single zs_class_lookup_lock() / zs_class_lookup_unlock() scope.
-> 2. Sort the array by class index unless it is already non-decreasing.
-> 3. Walk contiguous runs of the same class index, acquiring class->lock
->    once per run and freeing each handle via zs_free_obj_locked().
->
-> When freeing a single handle, call __zs_free() directly with a single
-> item. Otherwise, process chunks of ZS_FREE_BATCH_MAX (32) via a new
-> helper, __zs_free_many(). Mark __zs_free_many() noinline so the 128-byte
-> batch buffer is kept off the single-handle stack frame, avoiding
-> unnecessary stack usage and regressions from zero-initializing the
-> buffer (e.g. under CONFIG_INIT_STACK_ALL_ZERO), and is popped before
-> __free_zspage_lockless() calls into the page allocator.
->
-> Measured with batched zswap freeing enabled on a 48-vCPU Sapphire Rapids
-> VM (2 MiB THP, zstd), comparing against batched zs_free() without
-> size-class lock batching:
->
-> - 16-class munmap microbenchmark [1] (256 MiB/proc), plus a modified
->   variant placing each process in a separate memcg:
->   - shared memcg:
->     - 1 proc wall time: +8.5% (13.39 -> 14.53 ms)
->     - 16 procs wall time: -10.0% (109.23 -> 98.28 ms)
->     - 16 procs sys time: -15.6% (1441.6 -> 1216.8 ms)
->     - 32 procs wall time: -8.4% (207.34 -> 189.92 ms)
->     - 32 procs sys time: -10.8% (5921.0 -> 5282.3 ms)
->     - 48 procs wall time: -3.8% (301.45 -> 290.00 ms)
->     - 48 procs sys time: -4.2% (13422.4 -> 12859.5 ms)
->   - per-process memcgs:
->     - 1 proc wall time: +8.5% (14.77 -> 16.03 ms)
->     - 16 procs wall time: -19.6% (80.41 -> 64.66 ms)
->     - 16 procs sys time: -31.4% (1116.7 -> 766.0 ms)
->     - 32 procs wall time: -34.9% (152.81 -> 99.51 ms)
->     - 32 procs sys time: -44.9% (4511.9 -> 2487.5 ms)
->     - 48 procs wall time: -37.8% (226.28 -> 140.84 ms)
->     - 48 procs sys time: -44.9% (10178.5 -> 5610.1 ms)
->
-> - vm-scalability usemem with the Silesia corpus [2] (shared memcg):
->   - free time: -3.4% (1.33 -> 1.28 s)
->   - sys time: -0.4% (471.3 -> 469.7 s)
->   - wall time: -0.3% (28.63 -> 28.54 s)
->
-> - 30-process vm-scalability usemem [3] (10 GiB/proc, shared memcg):
->   - free time: -86.9% (20.34 -> 2.66 s)
->   - sys time: -31.7% (1637.5 -> 1118.0 s)
->   - wall time: -25.8% (68.67 -> 50.98 s)
->
-> On an uncontended single process with 16 interleaved size classes,
-> sorting adds +8.5% overhead, trading part of the single-process batched
-> zspage freeing gain for the multi-process contention wins above. Write
-> throughput in both usemem variants is unchanged (usemem only measures
-> throughput during the write phase, before munmap).
->
-> [1] https://lore.kernel.org/linux-mm/20261016120927.3191690-1-hongfengche=
-n@xiaomi.com/
-> [2] https://lore.kernel.org/linux-mm/CACpmpofN-JfCgJtW9D0wNu0_pL1pRWGfNph=
-UQnE9Bse-P5tHpQ@mail.gmail.com/
-> [3] https://git.kernel.org/pub/scm/linux/kernel/git/wfg/vm-scalability.gi=
-t
->
-> Signed-off-by: Yosry Ahmed <yosry@kernel.org>
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+X-Mailer: b4 0.14.3
 
 
-Hi Yosry,
+On Thu, 10 Dec 2026 13:46:20 +0000, Lee Jones wrote:
+> These issues were reported by Sashiko.
+> 
+> This series addresses nine Critical and High severity reports across
+> nvmem core and provider drivers, rebased onto linux-next (which carries
+> the clean char-misc-next nvmem tree).  The fixes cover Amlogic Meson
+> SMC size and short-transfer validation, nvmem sysfs attr read
+> underflow, Spreadtrum partial-write OOB reads, multi-byte bit offset
+> and word-aligned cell writes in nvmem core, 93xx46 alignment, locking,
+> and DMA-safe command buffers, and STM32 OP-TEE session teardown.
+> 
+> [...]
 
-Hongfeng and I actually discussed this approach offline quite a few
-times, but eventually gave up on it. The benefit could be highly
-dependent on the actual distribution of size classes.
+Applied, thanks!
 
-In practice, we can have more than 250 size classes, and I'm not sure
-how often we would have meaningful opportunities for batching. If
-the objects in a batch are spread across many different size classes,
-we might end up hurting performance due to the sorting overhead.
+[1/9] nvmem: meson-efuse: Reject negative or zero SMC size in meson_efuse_probe()
+      commit: 2acc090dad0e350b6c4af0f432f812939d05ad26
+[2/9] nvmem: core: Prevent integer underflow in nvmem_cell_attr_read()
+      commit: 2bdbc3500fe96789eb9360b9738a71cde00dc5ab
+[3/9] nvmem: sprd: Avoid out-of-bounds read on partial writes in sprd_efuse_raw_prog()
+      commit: 708608d43ebb06311e7f72e5e52e1986b3d263c5
+[4/9] nvmem: core: Handle multi-byte bit offsets in nvmem_cell_prepare_write_buffer()
+      commit: 135bc3e339c9d82acd5ec657c60bf94eba6bdc06
+[5/9] nvmem: eeprom_93xx46: Reject unaligned writes on 16-bit devices
+      commit: faecf6833113be7e513b42c0283b1914bbd4c7aa
+[6/9] nvmem: eeprom_93xx46: Hold device lock across erase/write enable sequences
+      commit: 03b12f9cc2b5f952dba0a9cabe80674858da6e27
+[7/9] nvmem: eeprom_93xx46: Use DMA-safe command buffer for SPI transfers
+      commit: 2a5fc36b55ee02795534fbbd9451abbc1cb1d4bc
+[8/9] nvmem: meson-efuse: Detect short reads and writes from Secure Monitor
+      commit: 95b8bfa5001288da1eb52ddf689a00ea4fa05677
+[9/9] nvmem: stm32: Avoid OP-TEE session leak on unaligned writes
+      commit: 63b268a54b726430b613a61fd1582d8b20edfe3d
 
-Besides the approach you've implemented here, we also discussed a
-mechanism similar to the lock batching we do in the LRU code:
+Best regards,
+-- 
+Srinivas Kandagatla <srini@kernel.org>
 
-/* Don't lock again iff folio's lruvec locked */
-static inline void folio_lruvec_relock_irqsave(const struct folio *folio,
-struct lruvec **lruvecp, unsigned long *flags)
-{
-      if (*lruvecp) {
-            if (folio_matches_lruvec(folio, *lruvecp))
-                 return;
-
-       lruvec_unlock_irqrestore(*lruvecp, *flags);
-      }
-
-      *lruvecp =3D folio_lruvec_lock_irqsave(folio, flags);
-}
-
-But I wasn't convinced that this would be worthwhile either. For
-LRU batching, we tend to have good locality, so consecutive folios
-in a batch are likely to belong to the same lruvec. For zsmalloc
-objects, however, we don't have much empirical evidence that
-consecutive objects tend to belong to the same size class.
-
-That said, I'd be happy to see performance data from real-world
-workloads demonstrating the benefits of this optimization.
-
-It would be interesting to see how many distinct size classes we
-typically have in a batch of 32 objects in real-world workloads.
-
-> ---
->  mm/zsmalloc.c | 128 +++++++++++++++++++++++++++++++++++++++++---------
->  1 file changed, 105 insertions(+), 23 deletions(-)
->
-
-Thanks,
-Barry
