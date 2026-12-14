@@ -1,72 +1,78 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=62.149.156.41
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=198.175.65.17
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797247060;
-	b=F6Lv8CCwUMAuVtx0HCi1p3lf7wBb/1K3sIY3tmhwgFrkVVxJUAiKdCCDNujG5soA2QjR
-	 bUoaxCzcYc3hpLigSrUKFlNXo7OA9TrwomE0VbNHSh8J1VBI7AtzER+MNeuydidgpPvWV
-	 Jaytc89HHuUUDzqKzRN8D81yy+8/5draToeUhjfDChybUDnLHRcxP9543otHgYztr1Q/X
-	 qllMbkqHyJ9HYB7g6JpqUp1PlIYcQ9AqQ6QbwkkWZi9um91vwmhu5dCOig91oOrk5KX8U
-	 YY4BlPQLaK5sSAhQLO7t5Ysywl9tSWEye5j8zluVq/1hAlpdLnB4iaj+DC9qlTgOuyg==
+	t=1797247105;
+	b=JcNjhM5w5AOCi85VSjoUVayRk3ZlQvCdoqV+lz/GiOCT1virt1XaxHmfaJHBXZRL7kF6
+	 WqbvispQx5/V8VxfdI8X8pO2Y89y8WzxrghYEGOfKg7sqsMAjEG8I+K5CaiOFoK0OrCi4
+	 0pYwx+24q3bD4EZGIIJjmxMaD5Ovx2rvI2R1+v3xjBRyoW7nBHnuR7IG+LXM7rsU7JRBp
+	 G8sT5a2o8007mfdIerLdhMSLeY8IYPlFMkneqSLKyYmwmwHawQQwLs+IeIofLTvfMH/03
+	 rmvYTqirqbf0iJ/apSg9PBLqEHIonadapmJW811gP+ze7hH05UjCsO4Kaz0THm3AYyA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797247060;
-	h=DMARC-Filter:Received:DKIM-Signature:Date:From:To:Cc:Subject:
-	 Message-ID:In-Reply-To:References:X-Mailer:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding:X-CMAE-Envelope;
-	bh=a42XNpUud1piDtIuv43Jz1G35epmmfuLj8y9SseKjEo=;
-	b=cSnC6aTBOJTwA6LMuBuIYmNhzFL3cWVE1odFSPCP3mhy2lHQhc4T52DuyymCBVjFilWW
-	 iKmzLk/+NzoAMdOyN7Dx/l1rfJg9/4f13pAUGU0nAas8dwvI/uIZ8I7jY7Gi5S3Zo1pyl
-	 g1lBRJnH5Y3K4SMODZrU7j5QUhh1AYKIKjDeiG3X9YtEw3rrlUX8llMxAl2xWsWYixB61
-	 GTFqJeHzn0m8MyOIX+ukfecfbRF/V/LrLJCqbWd70fSs+4zFxtLRHc/1rrizcRz2/0Djp
-	 YOHFggiCh6QG+PWLgmUFuR1KE8C0s917bS0BN7alVrx7AfTZBUXWepfRMRNQ3VV+GGg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797247105;
+	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
+	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
+	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Date:From:To:Cc:
+	 Subject:Message-ID:References:MIME-Version:Content-Type:
+	 Content-Disposition:In-Reply-To:Organization;
+	bh=UpNfYDQ5yzWeYkffH5HlHkCoP6jrGvbMDiQqzMsw4lw=;
+	b=PvoJtAVZYZZmuYLsS5EpGaazzhzNdSI8vBNzF6F6S+fIhOBJJCoy2UvxLL1G2+qGIuIE
+	 2qiSTwCrRkI23A/ROW6AGicVu2KZVIHBtx5lfMbASl+LtBGMW0nSPKFs1oNHZNOkSomHP
+	 gcgYlrt7Z2Udf2Qh56Y2zVFqPrXOrPKqgPb9PoT6TaSoPDYgK2PvET5AER9igBbzewC1S
+	 zy0h/zpEp2eo7dSQcsbE1FjPSjubETGJbwhQhGr39SbXWH6y0LgpFpkXR9DZL3H0L9ES3
+	 SOxTptuZi5R2H962LnFk+8rDOFUCCRZeb7qJmLa4yLN7PbE7BwV6eJAPDaXHZrsGMkA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=mythread.it;
-	spf=pass smtp.mailfrom=mythread.it;
-	dkim=pass header.d=mythread.it header.i=@mythread.it header.a=rsa-sha256 header.s=a1 header.b=Rr1nrwr5;
-	arc=none smtp.remote-ip=62.149.156.41
-Received: from smtpcmd0641.aruba.it (smtpcmd0641.aruba.it [62.149.156.41])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dmarc=pass header.from=linux.intel.com;
+	spf=pass smtp.mailfrom=linux.intel.com;
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=D0vj+yjg;
+	arc=none smtp.remote-ip=198.175.65.17
+Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.17])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2F71B606A68D
-	for <linux-kernel@vger.kernel.org>; Mon, 14 Dec 2026 11:17:36 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2F71B606A68D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=mythread.it
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=mythread.it
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3C14F606A685;
+	Mon, 14 Dec 2026 11:18:25 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3C14F606A685
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.intel.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.intel.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=mythread.it header.i=@mythread.it header.a=rsa-sha256 header.s=a1 header.b=Rr1nrwr5
-Received: from DELL-MOBILE03.ad.smart.it ([94.34.125.0])
-	by Aruba SMTP with ESMTPSA
-	id d43ixrs84NNN9d43ixV9wm; Mon, 14 Dec 2026 12:17:35 +0100
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=mythread.it; s=a1;
-	t=1797247055; bh=o8y6dv1RUBNM9xPbPQiw2XCAJySkjSHcGnS0ZDKF5kA=;
-	h=Date:From:To:Subject:MIME-Version:Content-Type;
-	b=Rr1nrwr5QfxfW72xsgKJcUpLkW0FQRqGe6X7+tjcV9tkk8nxYLzAdfPMPpxcZelCl
-	 ZF4Z5zbDK+PMtHrnpgdkrYvaL7afBi5X24MAWoaYViGFN9akTEU4B+okAglq+MfM0J
-	 Q4gqIB+7Xi0rgF/LtK7QU47YX6PBpUoVPv9t8mCqnGFBXMvEf9CqIUa1k1HD2iTNCr
-	 16IPInRkQe2rFoLl3xS6QVzu/p6rrD7tmRUUal5OltM3CNXcCSq3/Nn5TQcRzPM2MJ
-	 jhu/NKUo1Rkm6a/YPEY6GB44sJQz+I9y5y7FEissyVf9VCUf+Fig3yeFEzfLoHUukX
-	 +frw/vgEQ56KA==
-Date: Mon, 14 Dec 2026 12:17:33 +0100
-From: Alessio Ferri <alessio.ferri@mythread.it>
-To: Wadim Mueller <wafgo01@gmail.com>
-Cc: Jie Feng <hjf3108@gmail.com>, anand.gore@broadcom.com,
- arend.vanspriel@broadcom.com, bcm-kernel-feedback-list@broadcom.com,
- brcm80211-dev-list.pdl@broadcom.com, brcm80211@lists.linux.dev,
- conor+dt@kernel.org, devicetree@vger.kernel.org,
- florian.fainelli@broadcom.com, johannes@sipsolutions.net,
- krzk+dt@kernel.org, kursad.oney@broadcom.com,
- linux-arm-kernel@lists.infradead.org, linux-kernel@vger.kernel.org,
- linux-pm@vger.kernel.org, linux-wireless@vger.kernel.org, robh@kernel.org,
- ulfh@kernel.org, william.zhang@broadcom.com, zajec5@gmail.com
-Subject: Re: [RFC PATCH 00/25] wifi: brcmax: Add driver for the BCM47622
- 802.11ax MAC
-Message-ID: <20261214121733.71d6013e@DELL-MOBILE03.ad.smart.it>
-In-Reply-To: <20261214104148.2958113-1-wafgo01@gmail.com>
-References: <20261213113411.2139181-1-wafgo01@gmail.com>
-	<20261213165920.492db17b@fedora>
-	<20261214072724.2754410-1-wafgo01@gmail.com>
-	<20261214091328.22ab859c@DELL-MOBILE03.ad.smart.it>
-	<20261214104148.2958113-1-wafgo01@gmail.com>
-X-Mailer: Claws Mail 4.2.0 (GTK 3.24.41; x86_64-pc-linux-gnu)
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=D0vj+yjg
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
+  t=1797247106; x=1828783106;
+  h=date:from:to:cc:subject:message-id:references:
+   mime-version:in-reply-to;
+  bh=UpNfYDQ5yzWeYkffH5HlHkCoP6jrGvbMDiQqzMsw4lw=;
+  b=D0vj+yjgssNBMy5yk7XaEGbV7iElMbQdzqSilVJuhmz9wwkfCOa+BpbV
+   01OI9SqqAh7vPt220ZJA3Et8/+h2n3ou0KlcQjAsJf8xf97397Oz9Qsb/
+   3YwmO2Dch7UPy2BuzTDMkHrs64nFUkPpO0/JPqEDv+hRQGWUPnrkhX4KB
+   yQvO+TPwhN5om3hcgSuGDvx1pIM365s6vGgJkDyZRkDvoSGsjFM5olSUo
+   LIrNmmHTt24X/luLsiLRFaKET0P02PDFNJW39SnI580yGDoE4/pu2C4+s
+   FgIgjCbmNlYR/5029XKULeTv+bDU4ZIPQlVIxThbQC+mFBoX5kjQmAnra
+   Q==;
+X-CSE-ConnectionGUID: J91NeMR9RWCoNXqmHUlRMg==
+X-CSE-MsgGUID: xrplV79FQXuxLAf6EdxHlA==
+X-IronPort-AV: E=McAfee;i="6800,10657,11995"; a="6264834"
+X-IronPort-AV: E=Sophos;i="6.29,100,1794902400"; 
+   d="scan'208";a="6264834"
+Received: from fmviesa009.fm.intel.com ([10.60.135.149])
+  by orvoesa109.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 14 Dec 2026 03:18:25 -0800
+X-CSE-ConnectionGUID: oCvkhVHNSY+YRKop0mQw1Q==
+X-CSE-MsgGUID: Su7FGwzCSoq5BVSL+1XLNw==
+X-ExtLoop1: 1
+X-IronPort-AV: E=Sophos;i="6.29,100,1794902400"; 
+   d="scan'208";a="16821822"
+Received: from conormcd-mobl2.ger.corp.intel.com (HELO localhost) ([10.245.245.206])
+  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 14 Dec 2026 03:18:22 -0800
+Date: Mon, 14 Dec 2026 13:18:20 +0200
+From: Andy Shevchenko <andriy.shevchenko@linux.intel.com>
+To: Freimut Diener <f.diener@pengutronix.de>
+Cc: Ilpo =?iso-8859-1?Q?J=E4rvinen?= <ilpo.jarvinen@linux.intel.com>,
+	Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
+	Jiri Slaby <jirislaby@kernel.org>,
+	Pengutronix Kernel Team <kernel@pengutronix.de>,
+	linux-kernel@vger.kernel.org, linux-serial@vger.kernel.org
+Subject: Re: [PATCH] serial: 8250_dw: Skip DMA setup when no DMA resources
+ are described
+Message-ID: <ax_QfJm-gOeSOhCJ@ashevche-desk.local>
+References: <20261214-8250_dw-skip-undescribed-dma-v1-1-6557b6dd6617@pengutronix.de>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -76,87 +82,50 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=US-ASCII
-Content-Transfer-Encoding: 7bit
-X-CMAE-Envelope: MS4xfAD3CX0nGJaU4a65oLqiDxrI+cK/T4BxAm7so8oIUbPC2mJ6tXVXLjeP2SLr7Xaw9XdcMvl4o8Z/L99jOmfnNy4KHC6J0w5Der0MTuPQfIWIoKjZGee5
- PQhUya+Ce555Oqr05hR+G/sAx4gunUKGF9ICQt2H14HbNNgSDJehwyBmUrmeUTAJskDShrL6/vIA4N+fjxfSkNPY6S7cpeBr1YUU5Y++yhFIO27as8aL8was
- Z1q0rEj59Xqb+tAah9R9ZkliaoPLS3ACFQFCqqUjLQKOVVGVnvxPU2pd4pNgAt8iZiesioVkRaeBDNk/WJCBExjCIRP3BFhynlS5z2NKTilfnwWRFTE8RoII
- AUEPwjtEr3iXjfh+CHc3vUe5mKemzE2YolpDVFLrV8NeQhgao5rljiIzcc4/aMMe95rkuMHI7Jd0xK3T+A/0e2YEMjLp+T+NtTgIZNDolIBY93aMwPJI8ezQ
- G+Zdyldk099pzz/6Uf6lGH4LAr/WuJ6dDXNbv2FSm6+h9iEfssmkZJmp+aMMtvkN5XLvIiAGZobIJAkpjXtJ0hS3f3n6T7IKpKJApQjImsXuC/9OOv/PjPYi
- vrP8z1f2ehgRTgtDUnT9D/xWDvveE/PGRTBieGLJBuxQqE2Bap6OSjdWUOVu7SPITG3VUi+TPsQi78LKh6fiTi69qPqfsDi03kNcOgjG3aykSrMpmAm7kXlu
- jAqjyHQudDkiimqItI0XbcH2ogcRGo+A4RuP7rWJ8pXvzPTDFseiVtoAiNn2nXcW+PqnXgL3JruGjxrGTX3l9OTBwG7vAt6uC8wTEgwB8YW8FwLvLbG0YiQj
- qLPAhd1avg29/qH59ruTD5+AtNCaUZ0mDcKnE2Pv4ABFiG/XYx+IbUFDrxT/h5Ec7tsbQMQZoffYeBZDQ0ZOSwHNRj5aowUC+VYKnc+1ovbkShjOjKxga3eN
- DQW1sxyNeEwbNYfl4jVjaZq0mxM=
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261214-8250_dw-skip-undescribed-dma-v1-1-6557b6dd6617@pengutronix.de>
+Organization: Intel Finland Oy - BIC 0357606-4 - c/o Alberga Business Park, 6
+ krs, Bertel Jungin Aukio 5, 02600 Espoo
 
-On Mon, 14 Dec 2026 11:41:48 +0100
-Wadim Mueller <wafgo01@gmail.com> wrote:
+On Mon, Dec 14, 2026 at 11:05:07AM +0100, Freimut Diener wrote:
+> Only prepare DMA for DT-described UARTs if the dmas property is
+> present to avoid unnecessary DMA requests and warnings during
+> port startup. Preserve the existing behaviour for non-DT platforms.
+> 
+> Currently, the driver prepares DMA for every UART with a non-zero
+> FIFO size, regardless of whether DMA resources are described in
+> the device tree. Opening a UART without DMA properties results
+> in the following warning on the ROCK 5T:
+> 
+>   dw-apb-uart feb40000.serial: failed to request DMA
 
-> Hi Alessio,
-> 
-> (Cc Jie, see the b67 question at the end.)
-> 
-> On Mon, 14 Dec 2026 09:13:28 +0100, Alessio Ferri wrote:
-> > From insmod wl to wl up with bss out, some rounds of perical, and wl
-> > down.  
-> 
-> Ok.
-> 
-> > https://github.com/aleferri/b43-next-trace-tools/tree/main/device/wl-mmio-trap
-> >
-> > Probably need some adapting for kernel 4.1, because I did it for
-> > kernel 4.4, but I can help you.  
-> 
-> Thanks, I will try the ARM build. What I see in the vendor 4.1 config
-> for this SoC: no LPAE, KALLSYMS=y but no KALLSYMS_ALL, no MODVERSIONS,
-> no module signing, and STRICT_DEVMEM=y. So I can not read do_DataAbort
-> through /dev/mem, but the module can read it from the kernel itself
-> and find fsr_info and init_mm there. The CPU is a Cortex-A7, so the
-> A32 emulator should fit. The d11 cores are not behind PCI, both slices
-> sit on an embedded backplane, so I will use win_phys= with the two
-> slice windows. I will report back when the self-test passes.
-> 
-> > Not enough, I need to recreate a virtual chip that wl can drive.  
-> 
-> Understood. Your QEMU boards are all PCI(e) today. Here wl drives the
-> cores directly on the SoC (BCM6755, kernel 4.1, wl with core rev 130
-> ucode). Would you model the SoC like your bcm4708 machine, or put the
-> cores behind a fake PCI device? And does the PSM interpreter already
-> handle the rev 130 ucode?
+So, it's harmless one, but okay, I can agree that it might be annoying.
 
-I would put the core behind a fake PCI device, the emulated hardware
-should resemble the real thing.
+> The change also allows DMA setup for kernel console ports to be
+> skipped by omitting/deleting the DMA properties from their device
+> tree nodes, avoiding the following warning:
+> 
+>   dw-apb-uart feb50000.serial: forbid DMA for kernel console
 
-> 
-> > Which kind of secrets your nvram contains? I plant all values on the
-> > fake router board for wl to read them.  
-> 
-> MAC addresses, the WPS PIN, the admin password and the old SSIDs with
-> passphrases. I will replace these with dummy values and send you the
-> rest as it is, off-list.
+No, this should stay as it deliberate action that user needs to be informed of.
 
-Ok, you can drop or fake all of this parts, just hand me the keys empty
-or with fake data.
+...
 
-> 
-> > Fixed LP, N rev16, HT, added LCN, LCN40, AC rev1. Jie Feng added
-> > initial AX support, using some of the tools I described.  
-> 
-> I saw b67-next in your b43-next repo, added by Jie on Dec 13. It is
-> for the same chip (BCM63178/BCM6755, d11 rev 130, radio 20704) and has
-> much more than mine (OFDMA, VASIP, radar). Jie, is this the "something
-> similar" you wrote about? On which board did you test it, and how does
-> it work today?
-> 
-> Upstream will not take two drivers for the same core, and I do not
-> want to compete with you. I would prefer to work on one driver
-> together. I can test b67 on my RT-AX56U and compare with brcmax, if
-> you tell me where the b67-bcma tree is. Then we can see what to keep
-> from each.
+> -	/* If we have a valid fifosize, try hooking up DMA */
+> -	if (p->fifosize) {
+> +	/* Skip DMA setup for DT devices without DMA resources */
+> +	if (p->fifosize && (!dev->of_node || device_property_present(dev, "dmas"))) {
 
-By the way, when I wrote to you yesterday, I didn't know that Jie had a
-PR ready.
+This looks like a hack. Can we avoid using specific firmware node type and
+property?
 
-> 
-> Thanks,
-> Wadim
+>  		data->data.dma.rxconf.src_maxburst = p->fifosize / 4;
+>  		data->data.dma.txconf.dst_maxburst = p->fifosize / 4;
+>  		up->dma = &data->data.dma;
+
+-- 
+With Best Regards,
+Andy Shevchenko
+
 
