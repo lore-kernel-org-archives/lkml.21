@@ -1,79 +1,79 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797230054;
-	b=JmoY8FiTGNMQ5FOl+KHnKUZeFtozWDH0+cRb2UkxWMoTj37k2/H3P97v9og3+0unOhF3
-	 P3LVFJtOQwvqJD94jvJDBZ5VmsQu5v8/0BASRZBq20JnHqKNOLEjw6bU0iXh2b8ao0mK8
-	 hQBSsonctVwIiyosgQ85/qabdPkCJQMVFP8Otmb7afLHA69sRFnX7li8KqFJo+z2lzV2x
-	 7Ly0thtn6r5f13nxR6+kzrtwoCyarhieTSys/WP6REtPExKvUqQhvbgc1+ySMSkMcOYPm
-	 Rq88P2afRoUjAep0vQHjrj+EkOhO5LRlHrl65f+5Lu2RYh0TPN+heqHetnAU36z87nw==
+	t=1797230055;
+	b=zBBrMSSUnjH+MrRK0FRPIWiKufjU/4so3lmb0Vjk7u580dZSD4d7yW+o/nLCX7hcjX4t
+	 Pai2O3QZTJRTfffUYcLyflHeodt7DJKGYuK8scwOOV8FdL9MSoqvWKRi4/WgPvWIHCan6
+	 Gdv30THP3M7kadlp1tygaWlSad4BjxIV+DsAtbJ8G7cU1GulfEP1ZlNJKfazgPFX8VwZm
+	 3IpAKUfl+LZhxatxK0xVIRHg3z4S9hnpUI2kutPWNo8LjujIp4ulkkis/FpUelidYryA1
+	 TP11ViMorpl5pQk7sCI4dAbEPlA4wxQ2tZKErV2tovtr4HxtupjqkW6KsqJnb704nzQ==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797230054;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797230055;
 	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
 	 Content-Type:Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
 	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
 	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=mVBBDS2NRLIo2dQJNNZoLuFhiW4oPSu7AHhEGyRqLzU=;
-	b=Whqu+fv9KAykTVblF2Dp4pX5ydLiE6s8+kQti7kMptRH0C7YAUKBY4uvXlUWF/l2Gyoe
-	 RoW0vP4aJ/99HBOHRkK/pYfiW8jyPg6xbFhTwbQqXHorxQgNy2xR06bkN8ix8FYY0/Cr3
-	 qSFZUW1BNkId9QR5RXp5Qwdyzg1DbJwitXmXrAj1kMluNMJPTALPLwDGE+0kxAmpQsdKT
-	 w39IIjU3NL1gPq19N5VaC+x3Ryv65NkQ9BTo3Em7ucgk7u3n7UVr7ppwyqtKqri+tW/kI
-	 SjXMJFMY0fPb+1zl3r6fu2nqKKqm1ukrFFWKm+Ef/g5bJ1NSe1xagQaTXLxzbPtbFmg==
+	bh=3+a1OU3l9DdF+o2R07wQbq7elrdiYVfb5BGGy6N1v2k=;
+	b=lJQC0Eei6le37nOzkg845FYMfzsmFxwpr5LYGabpS3tkPzLfduNDKm3COdFcdCvgFnmX
+	 tuBeMiNbQ9AsIG++fD4Ewf/Ms+i7/Qvfr4NzvKS1GNi/FlOWmsoJtOG0yOb0qRpt1ES/+
+	 d8NRCf7N7kkXFb7uhvemptmdWqQdvBcQ4nfDpEM7ffzYXLmdgtuhXdNATZbTB/ukfrpuG
+	 F2qru8rZtIcqNeBFU/9lKo1ogxYm9upaQipk8JUSGgpJND54UPIw6uka/g/yIlccgacQ9
+	 F78osbvUK9D7z/sGaJ/5qQg4YaGVvP2fjmoaE1cHrsbJW1NJLaEt73vV9vtLtfFwiYA==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=m1HyjAdw;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=fvp7PtsS;
 	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 56C16606A697
-	for <linux-kernel@vger.kernel.org>; Mon, 14 Dec 2026 06:34:14 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AF724606A6AD
+	for <linux-kernel@vger.kernel.org>; Mon, 14 Dec 2026 06:34:15 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=m1HyjAdw
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=fvp7PtsS
 Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
 ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1797230054;
-	b=FtN8MTi7sXWwjsIfe+AIzPLkeGPceNg7bZti20OZ+I8gP7fosPJOLaaajcvQ6mh7HTJR
-	 6i1tkWeO2d4b4nQZbHkUiuc9W4bXy4uxeA5De8/qEM8iH93RYGSWr2jtSK+MzuNsj6GUf
-	 6my/f1y9KRZIZL4gegVKKmNLtwSDIB1M5/gSyMdo6pNOpMrZaWr6eF24zQWEv8n/Clzq/
-	 1zsYqJEYL6EHAulX80MFsMpt0a4L4HjM87ZVM+sZ75yFwED5gtjwd+WkAbh/vAefs3+DM
-	 44eIHE+UUO0fBfLUZ4w1HHnn+cTdRhiwtEIvLvBIoYWMyv3ohuxSqxz6ItYnS00sToA==
+	t=1797230055;
+	b=fAHADrUoCV2ENA/BrhH09ee71bfBrU1puLdYMmQnG/om+yKh4oSvp56MQQfXlNp16zpR
+	 r1ZVQmX79MDM/ILpOX6sCuIhbvqa6dUqI0soNf+tu8UX/anQ2rlTr+nnaf+VhGhjPGbft
+	 zD+6ykQ9QqcbXRqVk1PFfBAZlXMkLCqEb7uRXkm69KsUiEcaJHRQ50aQMFCeFAb3f21RF
+	 rQMjaP/+omgNqHZK5rUrSwnzbSLO5uZxof6BRcPFnjWLfGyRwGvK4WkAR6NpRC5gJHDuA
+	 SwmHoloTA7J9kMPCt+bCRsjRLSKvrbKFXlMfD+13OAGqt1KHC5cfcL5r0fSduhMsjSA==
 ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1797230054;
+	c=relaxed/relaxed; t=1797230055;
 	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
 	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
 	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
 	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=mVBBDS2NRLIo2dQJNNZoLuFhiW4oPSu7AHhEGyRqLzU=;
-	b=bKgTsGaG//08ImnF9Dn6OPXBpKvHktH0mjQ1Tpi3FNAdPJYMSiXHJwxEcitEz2cMxrde
-	 OzUcXOVSmx0NbRs1LrMXjkWU/VA4qhm7tu5SODUFCgghBDxNR+17zL89QFq7HVb8C29be
-	 6+cMmhVHAlg2UKh0jiREnuJiFQdLLzzFj1vLNFrm4KKE0zoKZmaGOV5RGdTh6i3Dp7ieN
-	 P5pRTnkPOiDo3SjKCJPmCmdwlRr7WsdkrS0SyHCQ1x8C/7PA7zHCv9gKPnGZqlXzDzfwc
-	 RsSkBJXoRIDtUdEHexfP5MshMK5PzNWq8EC8PI44GDN8ZZgy/Rq/vf7RiwPdLlR8Qlw==
+	bh=3+a1OU3l9DdF+o2R07wQbq7elrdiYVfb5BGGy6N1v2k=;
+	b=D2KI7u+ExxRn+YZrIxeX7SVdr5ZBSvssR8S14MyOXPgvYe2Nqbsn9skg5elKMa09UgWe
+	 Gt89scW6dHygK4UjKhwdpY7KXnY+3fVRcJaokZjRS03NXRS5ddYGEPLU2sr54jd7szgog
+	 gtB9gxQ0Nn1oZUiHm7eWOp1dAUn4gH5MHD9SGR/RCDdvcFExgMqlzDhWhHX4p6+76E1fS
+	 TJxQBCejmHAEvYz4wZcBtWH3uXCuP2YPJfkCD/vSUm5iJlq68vI25GL9XHeV28ZT3gLnf
+	 W9WAjj7hXMTHg6sfyTQTLVTMZmI/47bHg+a81MD5J12lbkhEuCdbOzWEkjc+3TZTXmA==
 ARC-Authentication-Results: i=1; smtp.kernel.org; 
 	arc=none smtp.remote-ip=100.80.115.77
 Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id 807871F01563;
-	Mon, 14 Dec 2026 06:34:13 +0000 (UTC)
+	by smtp.kernel.org (Postfix) with ESMTPS id 9C47B1F0156A;
+	Mon, 14 Dec 2026 06:34:14 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797230054;
-	bh=mVBBDS2NRLIo2dQJNNZoLuFhiW4oPSu7AHhEGyRqLzU=;
+	s=k20260515; t=1797230055;
+	bh=3+a1OU3l9DdF+o2R07wQbq7elrdiYVfb5BGGy6N1v2k=;
 	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
-	b=m1HyjAdwySranho2hZZH8wbBpq1x3X2wIcCEOQa8CAyyyMimNEpMcoHFdu5Kr0Pz5
-	 5xazqGYb73h1OxBNiVsSLkKgrPoNVM8BvMAcpRj5PbT55SbModhm9X287L/F4Y8Kvp
-	 jByzVzLE+JfWdXtxz4eYt423yIlTPHZVuQXvdKlfIYEd6GzdxNiW5cdDy/baq0TB9J
-	 a5c1XC9ha6QE/44k637mMY0L+pZVx/X02bpGOCrVm64Y+43VIahvssla+zAS5DobW+
-	 UHigu4icSkQ6+xlQc7DaxSs1jpdHvy4cWclfHKKqA4tMTBfR/eXKTqfbFcdZIl4dZY
-	 xzDxta7Pq08Fg==
+	b=fvp7PtsSC5Kpe7TG7DtKSyo/enXdlFiJ5Qn4QEqrFz/hMrgHrN/nEbrsohz5umRpt
+	 8PS5zF1kIYe8DM1i6WqngKI44Bb6b90XkUEhookEixp76DOWVDSX/abDOjTw4Y46i/
+	 jmYzL7HZNMJlVMSgkQz7NrGBeMsDWKHUqg4DEg5b8SyK0nzUONVWdwdanWwizvBcmy
+	 pN1WVgnTEhYXeYX3HMsT74074qho0aVw0aW+TyLjTx7YQjWVF9K1kcY1/Vo9in1W8a
+	 trP6xJLCweR+Uw97eepfb7Kz9WwI41Z3VWYfciX5yZOmqj/X/Cqqiv2HtSu4w+Wm0f
+	 PbFUz8rhrJ7Ug==
 Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id 0DCB7539A8;
-	Mon, 14 Dec 2026 06:34:13 +0000 (UTC)
+	by lkml.kernel.org (Postfix) with ESMTP id 2C0BA539D6;
+	Mon, 14 Dec 2026 06:34:14 +0000 (UTC)
 From: Yong Zhang via B4 Relay <devnull+zy349931.163.com@kernel.org>
-Date: Mon, 14 Dec 2026 14:34:08 +0800
-Subject: [PATCH v11 1/7] clk: skip used clocks before enabling their
- parents
+Date: Mon, 14 Dec 2026 14:34:13 +0800
+Subject: [PATCH v11 6/7] drm/msm/dsi: reparent the DISPCC link clocks at
+ runtime
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -84,17 +84,17 @@ List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261214-rcg-v7-v11-1-dde6d57773d9@163.com>
+Message-Id: <20261214-rcg-v7-v11-6-dde6d57773d9@163.com>
 References: <20261214-rcg-v7-v11-0-dde6d57773d9@163.com>
 In-Reply-To: <20261214-rcg-v7-v11-0-dde6d57773d9@163.com>
 To: konradybcio@kernel.org
 Cc: Yong Zhang <zy349931@163.com>, linux-kernel@vger.kernel.org
 X-Mailer: b4 0.14.3
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1797230050; l=3281;
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1797230051; l=7986;
  i=zy349931@163.com; s=20261214; h=from:subject:message-id;
- bh=5v5GR+T9DGOj8xgzpGoiw6l1ip86m0zGFkWJMoiiyKY=;
- b=d0xezr9A6O0p7+0E7Dje8X3GaJLltl0GdT+OiSakKveOGPhhBww3hwRbdK9T54FzIVDpV9HJ/
- aDmBFlz0n6nAHvScHZc1l6+dOmfr4cO++GRMwP0n00aJbepaI5YaFdU
+ bh=VeXhBOUlxko/QX75zQHUHcItm8Hs8qDS5CWyMzgniBE=;
+ b=4atWKsrIshohMCzC0jUOqgWaSKo8CUeaHb5cM0+qm3mH7/ppAi3LmjvBdziE+mU1YtfQG8i+S
+ 0rfV2gOt1yEC5NxEPWlZQErWd3AlOBwSqK1tA0mNQenAL32h40+J8j2
 X-Developer-Key: i=zy349931@163.com; a=ed25519;
  pk=hK76ZUNMQCDoS1asHLzFDYD4z4nK3TOXKcb30dSPTVI=
 X-Endpoint-Received: by B4 Relay for zy349931@163.com/20261214 with
@@ -105,103 +105,204 @@ Content-Transfer-Encoding: 7bit
 
 From: Yong Zhang <zy349931@163.com>
 
-clk_disable_unused_subtree() enables the parent of every clock with
-CLK_OPS_PARENT_ENABLE before it looks at the clock itself, and disables
-it again afterwards.  That is wasted work for clocks that are in use, for
-clocks marked CLK_IGNORE_UNUSED, and for clocks that cannot report their
-state or cannot be gated at all, and it can fail for parents that are not
-available yet: a DSI PHY PLL that has not been powered up cannot be
-prepared, which leaves an unbalanced disable/unprepare behind.
+The DISPCC byte and pixel RCGs can only be reparented to the DSI PHY
+PLLs while the PLLs are running, and the PLLs are held in reset until
+they are prepared.  The device tree assigns the parents at probe time,
+when the PHY is still off, so the mux update cannot complete and the RCG
+keeps its previous parent.  Rate changes then fail with:
 
-Move the software checks before the parent handling so that only clocks
-that are really looked at bring their parents up, and leave a clock alone
-when its parent cannot be prepared.
+  disp_cc_mdss_pclk0_clk_src: rcg didn't update its configuration.
+  disp_cc_mdss_byte0_clk_src: rcg didn't update its configuration.
 
-Fixes: a4b3518d146f ("clk: core: support clocks which requires parents enable (part 1)")
+Move the reparenting to dsi_link_clk_set_rate_6g().  The RCGs are marked
+with CLK_OPS_PARENT_ENABLE, so the clock framework enables the PLL around
+the mux update and around the later rate changes, after programming the
+PLL itself.  The clocks are fetched optionally, so platforms that still
+use assigned-clock-parents are not affected; the v2.9 and v2.10 hosts
+check that all four clocks are present.
+
+A bonded DSI slave is clocked by the PLLs of the clock master.  Its
+device tree points the PLL clocks at the master PHY, so no cross-host
+pointer is needed.
+
+Tested on the Xiaomi Pad 6S Pro (sm8550), which uses bonded DSI: the
+display comes up, the RCG update messages are gone and no PLL lock
+failure is logged.
+
 Signed-off-by: Yong Zhang <zy349931@163.com>
 ---
- drivers/clk/clk.c | 48 +++++++++++++++++++++++++++++++++++-------------
- 1 file changed, 35 insertions(+), 13 deletions(-)
+ drivers/gpu/drm/msm/dsi/dsi.h      |   1 -
+ drivers/gpu/drm/msm/dsi/dsi_cfg.c  |   2 +-
+ drivers/gpu/drm/msm/dsi/dsi_host.c | 101 +++++++++++++++++++++++--------------
+ 3 files changed, 63 insertions(+), 41 deletions(-)
 
-diff --git a/drivers/clk/clk.c b/drivers/clk/clk.c
-index 4d2cc86bf..65b554882 100644
---- a/drivers/clk/clk.c
-+++ b/drivers/clk/clk.c
-@@ -1542,29 +1542,51 @@ static void __init clk_disable_unused_subtree(struct clk_core *core)
+diff --git a/drivers/gpu/drm/msm/dsi/dsi.h b/drivers/gpu/drm/msm/dsi/dsi.h
+index 93c028a12..abf917453 100644
+--- a/drivers/gpu/drm/msm/dsi/dsi.h
++++ b/drivers/gpu/drm/msm/dsi/dsi.h
+@@ -98,7 +98,6 @@ int msm_dsi_host_init(struct msm_dsi *msm_dsi);
+ int msm_dsi_runtime_suspend(struct device *dev);
+ int msm_dsi_runtime_resume(struct device *dev);
+ int dsi_link_clk_set_rate_6g(struct msm_dsi_host *msm_host);
+-int dsi_link_clk_set_rate_6g_v2_9(struct msm_dsi_host *msm_host);
+ int dsi_link_clk_set_rate_v2(struct msm_dsi_host *msm_host);
+ int dsi_link_clk_enable_6g(struct msm_dsi_host *msm_host);
+ int dsi_link_clk_enable_v2(struct msm_dsi_host *msm_host);
+diff --git a/drivers/gpu/drm/msm/dsi/dsi_cfg.c b/drivers/gpu/drm/msm/dsi/dsi_cfg.c
+index da3fe6824..ef4250713 100644
+--- a/drivers/gpu/drm/msm/dsi/dsi_cfg.c
++++ b/drivers/gpu/drm/msm/dsi/dsi_cfg.c
+@@ -285,7 +285,7 @@ static const struct msm_dsi_host_cfg_ops msm_dsi_6g_v2_host_ops = {
+ };
+ 
+ static const struct msm_dsi_host_cfg_ops msm_dsi_6g_v2_9_host_ops = {
+-	.link_clk_set_rate = dsi_link_clk_set_rate_6g_v2_9,
++	.link_clk_set_rate = dsi_link_clk_set_rate_6g,
+ 	.link_clk_enable = dsi_link_clk_enable_6g,
+ 	.link_clk_disable = dsi_link_clk_disable_6g,
+ 	.clk_init_ver = dsi_clk_init_6g_v2_9,
+diff --git a/drivers/gpu/drm/msm/dsi/dsi_host.c b/drivers/gpu/drm/msm/dsi/dsi_host.c
+index 78f0fd259..65585fde6 100644
+--- a/drivers/gpu/drm/msm/dsi/dsi_host.c
++++ b/drivers/gpu/drm/msm/dsi/dsi_host.c
+@@ -267,6 +267,7 @@ int dsi_clk_init_v2(struct msm_dsi_host *msm_host)
+ int dsi_clk_init_6g_v2(struct msm_dsi_host *msm_host)
  {
- 	struct clk_core *child;
- 	unsigned long flags;
-+	bool parent_on = false;
+ 	struct platform_device *pdev = msm_host->pdev;
++	struct device *dev = &pdev->dev;
+ 	int ret = 0;
  
- 	lockdep_assert_held(&prepare_lock);
- 
- 	hlist_for_each_entry(child, &core->children, child_node)
- 		clk_disable_unused_subtree(child);
- 
--	if (core->flags & CLK_OPS_PARENT_ENABLE)
--		clk_core_prepare_enable(core->parent);
--
- 	flags = clk_enable_lock();
- 
--	if (core->enable_count)
--		goto unlock_out;
-+	/*
-+	 * The parents are only needed for the gate operation below, so a
-+	 * clock that is still in use, or that is explicitly ignored, must
-+	 * not wake them up.
-+	 */
-+	if (core->enable_count || (core->flags & CLK_IGNORE_UNUSED)) {
-+		clk_enable_unlock(flags);
-+		return;
-+	}
- 
--	if (core->flags & CLK_IGNORE_UNUSED)
--		goto unlock_out;
-+	clk_enable_unlock(flags);
- 
- 	/*
--	 * some gate clocks have special needs during the disable-unused
--	 * sequence.  call .disable_unused if available, otherwise fall
--	 * back to .disable
-+	 * A clock that cannot report whether it is enabled, or that cannot be
-+	 * gated at all, has nothing to do in this pass; do not wake its
-+	 * parent up for it.
- 	 */
--	if (clk_core_is_enabled(core)) {
-+	if (!core->ops->is_enabled ||
-+	    (!core->ops->disable_unused && !core->ops->disable))
-+		return;
-+
-+	if (core->flags & CLK_OPS_PARENT_ENABLE) {
-+		if (clk_core_prepare_enable(core->parent))
-+			return;
-+
-+		parent_on = true;
-+	}
-+
-+	flags = clk_enable_lock();
-+
-+	if (!core->enable_count && clk_core_is_enabled(core)) {
-+		/*
-+		 * some gate clocks have special needs during the
-+		 * disable-unused sequence.  call .disable_unused if
-+		 * available, otherwise fall back to .disable
-+		 */
- 		trace_clk_disable(core);
- 		if (core->ops->disable_unused)
- 			core->ops->disable_unused(core->hw);
-@@ -1573,9 +1595,9 @@ static void __init clk_disable_unused_subtree(struct clk_core *core)
- 		trace_clk_disable_complete(core);
+ 	msm_host->byte_intf_clk = msm_clk_get(pdev, "byte_intf");
+@@ -274,8 +275,35 @@ int dsi_clk_init_6g_v2(struct msm_dsi_host *msm_host)
+ 		ret = PTR_ERR(msm_host->byte_intf_clk);
+ 		pr_err("%s: can't find byte_intf clock. ret=%d\n",
+ 			__func__, ret);
++		return ret;
  	}
  
--unlock_out:
- 	clk_enable_unlock(flags);
--	if (core->flags & CLK_OPS_PARENT_ENABLE)
++	/*
++	 * The DISPCC byte and pixel RCGs can only be reparented to the DSI PHY
++	 * PLLs while the PLLs run, so platforms that reparent them at runtime
++	 * provide these clocks explicitly.  Older platforms rely on
++	 * assigned-clock-parents and do not have them.
++	 */
++	msm_host->byte_src_clk = devm_clk_get_optional(dev, "byte_src");
++	if (IS_ERR(msm_host->byte_src_clk))
++		return dev_err_probe(dev, PTR_ERR(msm_host->byte_src_clk),
++				     "failed to get byte_src clock\n");
 +
-+	if (parent_on)
- 		clk_core_disable_unprepare(core->parent);
++	msm_host->pixel_src_clk = devm_clk_get_optional(dev, "pixel_src");
++	if (IS_ERR(msm_host->pixel_src_clk))
++		return dev_err_probe(dev, PTR_ERR(msm_host->pixel_src_clk),
++				     "failed to get pixel_src clock\n");
++
++	msm_host->dsi_pll_byte_clk = devm_clk_get_optional(dev, "dsi_pll_byte");
++	if (IS_ERR(msm_host->dsi_pll_byte_clk))
++		return dev_err_probe(dev, PTR_ERR(msm_host->dsi_pll_byte_clk),
++				     "failed to get dsi_pll_byte clock\n");
++
++	msm_host->dsi_pll_pixel_clk = devm_clk_get_optional(dev, "dsi_pll_pixel");
++	if (IS_ERR(msm_host->dsi_pll_pixel_clk))
++		return dev_err_probe(dev, PTR_ERR(msm_host->dsi_pll_pixel_clk),
++				     "failed to get dsi_pll_pixel clock\n");
++
+ 	return ret;
  }
  
+@@ -288,25 +316,11 @@ int dsi_clk_init_6g_v2_9(struct msm_dsi_host *msm_host)
+ 	if (ret)
+ 		return ret;
+ 
+-	msm_host->byte_src_clk = devm_clk_get(dev, "byte_src");
+-	if (IS_ERR(msm_host->byte_src_clk))
+-		return dev_err_probe(dev, PTR_ERR(msm_host->byte_src_clk),
+-				     "can't get byte_src clock\n");
+-
+-	msm_host->dsi_pll_byte_clk = devm_clk_get(dev, "dsi_pll_byte");
+-	if (IS_ERR(msm_host->dsi_pll_byte_clk))
+-		return dev_err_probe(dev, PTR_ERR(msm_host->dsi_pll_byte_clk),
+-				     "can't get dsi_pll_byte clock\n");
+-
+-	msm_host->pixel_src_clk = devm_clk_get(dev, "pixel_src");
+-	if (IS_ERR(msm_host->pixel_src_clk))
+-		return dev_err_probe(dev, PTR_ERR(msm_host->pixel_src_clk),
+-				     "can't get pixel_src clock\n");
+-
+-	msm_host->dsi_pll_pixel_clk = devm_clk_get(dev, "dsi_pll_pixel");
+-	if (IS_ERR(msm_host->dsi_pll_pixel_clk))
+-		return dev_err_probe(dev, PTR_ERR(msm_host->dsi_pll_pixel_clk),
+-				     "can't get dsi_pll_pixel clock\n");
++	if (!msm_host->byte_src_clk || !msm_host->pixel_src_clk ||
++	    !msm_host->dsi_pll_byte_clk || !msm_host->dsi_pll_pixel_clk) {
++		dev_err(dev, "missing DISPCC or DSI PHY PLL clocks\n");
++		return -ENOENT;
++	}
+ 
+ 	return 0;
+ }
+@@ -386,6 +400,35 @@ int dsi_link_clk_set_rate_6g(struct msm_dsi_host *msm_host)
+ 	long rounded_byte_clk_rate;
+ 	int ret;
+ 
++	/*
++	 * The DISPCC byte and pixel RCGs can only be reparented to the DSI PHY
++	 * PLLs while the PLLs are running.  The RCGs are marked with
++	 * CLK_OPS_PARENT_ENABLE, so the clock framework enables the PLL around
++	 * the mux update and, later, around the rate changes, after it has
++	 * programmed the PLL itself.
++	 */
++	if (msm_host->byte_src_clk && msm_host->dsi_pll_byte_clk) {
++		ret = clk_set_parent(msm_host->byte_src_clk,
++				     msm_host->dsi_pll_byte_clk);
++		if (ret) {
++			dev_err(&msm_host->pdev->dev,
++				"Failed to parent byte_src -> dsi_pll_byte: %d\n",
++				ret);
++			return ret;
++		}
++	}
++
++	if (msm_host->pixel_src_clk && msm_host->dsi_pll_pixel_clk) {
++		ret = clk_set_parent(msm_host->pixel_src_clk,
++				     msm_host->dsi_pll_pixel_clk);
++		if (ret) {
++			dev_err(&msm_host->pdev->dev,
++				"Failed to parent pixel_src -> dsi_pll_pixel: %d\n",
++				ret);
++			return ret;
++		}
++	}
++
+ 	rounded_byte_clk_rate = clk_round_rate(msm_host->byte_clk,
+ 					       msm_host->byte_clk_rate);
+ 	if (rounded_byte_clk_rate < 0) {
+@@ -428,26 +471,6 @@ int dsi_link_clk_set_rate_6g(struct msm_dsi_host *msm_host)
+ 	return 0;
+ }
+ 
+-int dsi_link_clk_set_rate_6g_v2_9(struct msm_dsi_host *msm_host)
+-{
+-	struct device *dev = &msm_host->pdev->dev;
+-	int ret;
+-
+-	/*
+-	 * DSI PHY PLLs have to be enabled to allow reparenting to them, so
+-	 * cannot use assigned-clock-parents.
+-	 */
+-	ret = clk_set_parent(msm_host->byte_src_clk, msm_host->dsi_pll_byte_clk);
+-	if (ret)
+-		dev_err(dev, "Failed to parent byte_src -> dsi_pll_byte: %d\n", ret);
+-
+-	ret = clk_set_parent(msm_host->pixel_src_clk, msm_host->dsi_pll_pixel_clk);
+-	if (ret)
+-		dev_err(dev, "Failed to parent pixel_src -> dsi_pll_pixel: %d\n", ret);
+-
+-	return dsi_link_clk_set_rate_6g(msm_host);
+-}
+-
+ int dsi_link_clk_enable_6g(struct msm_dsi_host *msm_host)
+ {
+ 	int ret;
 
 -- 
 2.56.1
