@@ -1,53 +1,48 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=194.107.17.70
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797243217;
-	b=BLRhJpvcyzuqF+ROs7jKdtxhdcnMqDSeJf4RV1jEJSewh7kb0r/p/GCY4nplJ1NdnM7q
-	 9lOf8ENw1HJ3n/pyPlY1oa5M76wCLLmbPDVrI7Aw6o2HVV63/6s/X5VThgBzQZjPG9Vh5
-	 C8zxNeoUHQS30eBDuH1p2ophFPg6zRmRMm2ZPjQ/355cA5SReVUpdqpr5jFN7RiWPdv58
-	 y1vp/ZvIBXbqe/J4x5B62SfdhxTA/KhV64T9d0LS0bBPtrEieG8NXudgjJ8kCSIkrRjIm
-	 jGEFJilASowksoRtsE0njx74oqIWGAEAbhyOLJ4Me5M0ZrZ7Qyjt1KlrDS9on2GDhRw==
+	t=1797243225;
+	b=dtavSJ7y3A3pVT+z2LIKkdNKQvvqYXtAFCYUxnK1F8ljc+0yqvFYZz/DUsiQio/IRTYh
+	 fAyiAxiQ86Gfo0N5FIimOlsMbBcuh7XdaxS5y1rheljSq/9bk/xeR65P3H+j6V94IUnhm
+	 ddlSRTVtSPc5YInkwve6x8Q78ddX8PGQ/PTWohD9+OLoSVFsyu72B/dMAdiW82Q5VS8/x
+	 52iHPJivufZgi8WxL3qhnpTKn1NVVA5loAYK+YCKG96jmYaxXdkHa9PZvPJMkvAeV2vpM
+	 FDBWTSU+xgPp6JRtqWHOZm930EtrVE3FEM8/ANFBv72CDwXrDnXAjDgFrjpfqG9AkWw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797243217;
-	h=DMARC-Filter:Received:DKIM-Signature:Message-ID:Date:MIME-Version:
-	 User-Agent:From:Subject:To:Cc:References:Content-Language:In-Reply-To:
-	 Content-Type:Content-Transfer-Encoding;
-	bh=vYKXepqumfYqMAK1OHPr4dogMTEm7h5tqAKgQlXFBVA=;
-	b=tZKR1McYnD16m6cA9nJuKV25erKD7x+s4Bhmrj4tnpHX+VsW/4uEe411gZk1en/Cu54w
-	 1WE7/vBCGUmQ7g9vPHyI2NL1xhlun7hWE1ngBAmWmorUgKPKrn9+LcuhKn+wP2Tfb9QGI
-	 ErAftXkRHQh0D2zM6jFHYPSK0G0fycDo6Gy9j3BZG7zhNwnzJVhoejJdku6WxHxNO4Ixm
-	 RCJ+JhHi21/a4kxo7rb8TzWbze+60T7asWWd6Av8T5dKQQ+Waa83Y3leIoF5eN17MiQb0
-	 B3qIW9ns62+87lt5kj4kIA/docBMcazbfLfcXFhUIQd2TjMozfsS4wlgsxYbyHaZotg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797243225;
+	h=Received:DKIM-Signature:From:Date:Subject:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding:Message-Id:References:In-Reply-To:To:Cc:
+	 X-Mailer:X-Developer-Signature:X-Developer-Key;
+	bh=/k1697TujFj4T0hilv679EDYNaHTRVd7wa6hSrGcsMo=;
+	b=C9aYfsa4+2fXFh8MJfjYsr9oeibU4xZyai62+NEZ/CJzSY+OHQkd3/SqnsNsVpBOQbux
+	 yqAzn6z1H6oemeOzJFCh2p+CiUaqpd0sW1vHs2z9VwUtbevtOAOOJIa/KrrzHYqrb7OG5
+	 9WuzjWzjZM27nXEYY/WHYEOPsXp8JQcjiWu3nyA13vqxUC6vv9C4Dn7I7Mv+TOLp5GZ8u
+	 7u5zDMgEjWCNDHEFPnfKGelESG2PxreEG7tg/CjEXOQJV5mmZFXfW8PnMuhnNgB/zVMER
+	 tWxlAItWOW2Xa6Rf0aCLMZXWMErrqVRc8LR9ZVXQbQxjbLzMqTmbAi05glB5N4+lCgA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=none header.from=altlinux.org;
-	spf=pass smtp.mailfrom=altlinux.org;
-	dkim=pass header.d=altlinux.org header.i=@altlinux.org header.a=rsa-sha256 header.s=team-smtp-2026 header.b=qQk6PKBa;
-	arc=none smtp.remote-ip=194.107.17.70
-Received: from team-smtp.altlinux.org (team-smtp.altlinux.org [194.107.17.70])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=MTvUN8qm;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CB14B606A336;
-	Mon, 14 Dec 2026 10:13:35 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org CB14B606A336
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=altlinux.org
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=altlinux.org
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 99163606A31D
+	for <linux-kernel@vger.kernel.org>; Mon, 14 Dec 2026 10:13:45 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=altlinux.org header.i=@altlinux.org header.a=rsa-sha256 header.s=team-smtp-2026 header.b=qQk6PKBa
-Received: from [172.18.0.9] (unknown [213.176.17.252])
-	by team-smtp.altlinux.org (Postfix) with ESMTPSA id 61F9960034;
-	Mon, 14 Dec 2026 10:13:27 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=altlinux.org;
-	s=team-smtp-2026; t=1797243207;
-	bh=vYKXepqumfYqMAK1OHPr4dogMTEm7h5tqAKgQlXFBVA=;
-	h=Date:From:Subject:To:Cc:References:In-Reply-To:From;
-	b=qQk6PKBaA0kJWNxSV49mdzZdTYf1Yc5UpyoIYMIgwV/S/wCRAWHmKH03NF8alXWx6
-	 Zb863eMXdZxYo5QfjZCuKPsr8Gz4bZXsJRDWQwgsl1FmM6qGPyj7/BLh9dPIK0wPtC
-	 B2qzl/n+Tw6SbzArCJOfvpQkrnC1fRFGBrxnXLiinY4hN2ojoc39sZ3L+Ub3DpLCMh
-	 bHJP/GTcjusPwR1h9q/3R+OcdasDsgnnSoxDU8E2KLfaTfyZ0sfk6C2KQTT7q6Z9Ve
-	 BT0IE7Za00g5xhTIZ8wDpMC781zq50YtpqUfEgIj7+7H2yX2Hn7WXgyFOz7fpOA3fM
-	 rEMkfORO2SGgw==
-Message-ID: <a00b9a86-8a47-4e9d-a1a4-74cb414e5c12@altlinux.org>
-Date: Mon, 14 Dec 2026 13:13:26 +0300
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=MTvUN8qm
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 9A6D51F0156A;
+	Mon, 14 Dec 2026 10:13:33 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797243225;
+	bh=/k1697TujFj4T0hilv679EDYNaHTRVd7wa6hSrGcsMo=;
+	h=From:Date:Subject:References:In-Reply-To:To:Cc;
+	b=MTvUN8qmf4dO3mGchH+TOllGV5+hXJtTouJzdS112D7Us5V++vDoXAABIMW66Z5FQ
+	 aPoERT0MeACri8gEgGUSIjchklKzQf5i5vmQl+vvOcbhMC/jQpz6V/F1reuQGDoCVH
+	 OeF2KB1JuHmdlTZydFn6MHfa0nHI81JIwCmJypLw1rLTaNLJViXWKz1x3hrOIGMQIq
+	 kEgIxUZGVRU+3rA7ySA5TqA3aYtk+Ib1IRCjDLp5lUy9O8nldLJwPXayh2vee8gSJ5
+	 XPIFmIBwOJYKfWkiOokKJ/W3feSFR40+IGuWwzlqUxBuSE5DICrzGZzkE0Q6sLmqhF
+	 sN/nEp+eliJ/Q==
+From: "Lorenzo Stoakes (ARM)" <ljs@kernel.org>
+Date: Mon, 14 Dec 2026 10:13:09 +0000
+Subject: [PATCH v2 01/13] MAINTAINERS: remove inactive per-cpu maintainers
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -57,38 +52,108 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-From: Vasiliy Doylov <neko@altlinux.org>
-Subject: Re: [PATCH 2/2] media: i2c: Add driver for LC89821x VCM
-To: =?UTF-8?Q?Uwe_Kleine-K=C3=B6nig?= <u.kleine-koenig@baylibre.com>
-Cc: Frieder Hannenheim <git@fhannenheim.net>,
- Mauro Carvalho Chehab <mchehab@kernel.org>, Rob Herring <robh@kernel.org>,
- Krzysztof Kozlowski <krzk+dt@kernel.org>, Conor Dooley
- <conor+dt@kernel.org>, Sakari Ailus <sakari.ailus@linux.intel.com>,
- Dave Stevenson <dave.stevenson@raspberrypi.com>,
- David Heidelberg <david@ixit.cz>, David Sultaniiazov <x1z53@altlinux.org>,
- linux-media@vger.kernel.org, devicetree@vger.kernel.org,
- linux-kernel@vger.kernel.org, phone-devel@vger.kernel.org,
- ~postmarketos/upstreaming@lists.sr.ht,
- Vasiliy Doylov <nekocwd@mainlining.org>
-References: <20261212-lc89821x-v1-0-6cf5f1e1f5e0@altlinux.org>
- <20261212-lc89821x-v1-2-6cf5f1e1f5e0@altlinux.org>
- <ax-mKmMKs_F8lZta@monoceros>
-Content-Language: en-US
-In-Reply-To: <ax-mKmMKs_F8lZta@monoceros>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 8bit
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+Message-Id: <20261214-cleanup-inactive-mm-maintainers-v2-1-01225afefe67@kernel.org>
+References: <20261214-cleanup-inactive-mm-maintainers-v2-0-01225afefe67@kernel.org>
+In-Reply-To: <20261214-cleanup-inactive-mm-maintainers-v2-0-01225afefe67@kernel.org>
+To: Andrew Morton <akpm@linux-foundation.org>, 
+ Miaohe Lin <linmiaohe@huawei.com>, 
+ Naoya Horiguchi <nao.horiguchi@gmail.com>, Mike Rapoport <rppt@kernel.org>, 
+ Pasha Tatashin <pasha.tatashin@soleen.com>, 
+ Pratyush Yadav <pratyush@kernel.org>, Alexander Graf <graf@amazon.com>, 
+ David Hildenbrand <david@kernel.org>, John Hubbard <jhubbard@nvidia.com>, 
+ Peter Xu <peterx@redhat.com>, Xu Xin <xu.xin@linux.dev>, 
+ Chengming Zhou <chengming.zhou@linux.dev>, Kairui Song <kasong@tencent.com>, 
+ Barry Song <baohua@kernel.org>, Qi Zheng <qi.zheng@linux.dev>, 
+ Shakeel Butt <shakeel.butt@linux.dev>, 
+ Axel Rasmussen <axelrasmussen@google.com>, Yuanchu Xie <yuanchu@google.com>, 
+ Wei Xu <weixugc@google.com>, Baoquan He <baoquan.he@linux.dev>, 
+ Baolin Wang <baolin.wang@linux.alibaba.com>, Zi Yan <ziy@nvidia.com>, 
+ Matthew Brost <matthew.brost@intel.com>, 
+ Joshua Hahn <joshua.hahnjy@gmail.com>, Byungchul Park <byungchul@sk.com>, 
+ Gregory Price <gourry@gourry.net>, 
+ Ying Huang <ying.huang@linux.alibaba.com>, 
+ Alistair Popple <apopple@nvidia.com>, Michal Hocko <mhocko@kernel.org>, 
+ David Rientjes <rientjes@google.com>, Vlastimil Babka <vbabka@kernel.org>, 
+ Harry Yoo <harry@kernel.org>, Hao Li <hao.li@linux.dev>, 
+ Christoph Lameter <cl@gentwo.org>, 
+ Roman Gushchin <roman.gushchin@linux.dev>, Chris Li <chrisl@kernel.org>, 
+ Nhat Pham <nphamcs@gmail.com>, Youngjun Park <youngjun.park@lge.com>, 
+ "Liam R. Howlett" <liam@infradead.org>, Nico Pache <nico.pache@linux.dev>, 
+ Ryan Roberts <ryan.roberts@arm.com>, Dev Jain <dev.jain@arm.com>, 
+ Lance Yang <lance.yang@linux.dev>, Usama Arif <usama.arif@linux.dev>, 
+ Kiryl Shutsemau <kas@kernel.org>, Dennis Zhou <dennis@kernel.org>, 
+ Tejun Heo <tj@kernel.org>, Johannes Weiner <hannes@cmpxchg.org>, 
+ Yosry Ahmed <yosry@kernel.org>, Muchun Song <muchun.song@linux.dev>, 
+ Suren Baghdasaryan <surenb@google.com>, Pedro Falcato <pfalcato@suse.de>, 
+ Jann Horn <jannh@google.com>, Rik van Riel <riel@surriel.com>, 
+ Jason Gunthorpe <jgg@ziepe.ca>
+Cc: linux-mm@kvack.org, linux-kernel@vger.kernel.org, 
+ "Lorenzo Stoakes (ARM)" <ljs@kernel.org>
+X-Mailer: b4 0.14.3
+X-Developer-Signature: v=1; a=openpgp-sha256; l=1524; i=ljs@kernel.org;
+ h=from:subject:message-id; bh=JDeQSNsZdeiCWr9vZZb9nEJ78j90aQAlyGNKEAI+u60=;
+ b=owGbwMvMwCV2fu7ZrsZH9SKMp9WSGLLlD9rf72/I5OBLy6jfXLv77LUDrxIXqB1Ueivw5ZDRm
+ vvycnw1HaUsDGJcDLJiiizPv4jvDxIJm9d5wd8NZg4rE8gQBi5OAZhIRhojw8PE6+xxV+sT2m0t
+ NC4tmnxOtc7y93QHN6vabw2bXeU4WxkZZp+2k5j4+ln4iulCe80e/eLovSQ3OTnBJtVV480uETd
+ 1dgA=
+X-Developer-Key: i=ljs@kernel.org; a=openpgp;
+ fpr=E7F417BF5214569E89D04F46CF9DCD8A81E27F14
 
-On 12/14/26 11:20 AM, Uwe Kleine-König wrote:
+Over the past 12 months 137 series touched the per-cpu entry.
 
-> On Sat, Dec 12, 2026 at 11:04:07PM +0300, Vasiliy Doylov wrote:
->> +#include <linux/i2c.h>
->> [...]
->> +#include <linux/mod_devicetable.h>
-> Please don't include <linux/mod_devicetable.h>, <linux/i2c.h> already
-> gives you the *_device_id you need, so just drop
-> <linux/mod_devicetable.h>. (<linux/mod_devicetable.h> pulls in several
-> unneeded definitions and so increases the amount of build depdendencies
-> for your driver without benefit. As there is no good use of that header,
-> I'm working on removing it.)
-Thank you. Will remove it in next version
+Christoph Lameter - reviewed 1, last patch December 2014.
+Tejun Heo - reviewed none, sent 1 patch.
+
+Remove both as maintainers.
+
+Add a CREDITS entry for Tejun and update Christoph's to reflect their
+contributions to the per-cpu allocator.
+
+Signed-off-by: Lorenzo Stoakes (ARM) <ljs@kernel.org>
+---
+ CREDITS     | 5 +++++
+ MAINTAINERS | 2 --
+ 2 files changed, 5 insertions(+), 2 deletions(-)
+
+diff --git a/CREDITS b/CREDITS
+index 226a71e45edc..06d8af83a21b 100644
+--- a/CREDITS
++++ b/CREDITS
+@@ -1677,6 +1677,10 @@ S: 1668 California St.
+ S: Mountain View, California 94041
+ S: USA
+ 
++N: Tejun Heo
++E: tj@kernel.org
++D: Per-CPU memory allocator
++
+ N: Benjamin Herrenschmidt
+ E: benh@kernel.crashing.org
+ D: Various parts of PPC/PPC64 & PowerMac
+@@ -2391,6 +2395,7 @@ E: cl@gentwo.org
+ D: Digiboard PC/Xe and PC/Xi, Digiboard EPCA
+ D: NUMA support, Slab allocators, Page migration
+ D: Scalability, Time subsystem
++D: Per-CPU memory allocator
+ 
+ N: Anders Larsen
+ E: al@alarsen.net
+diff --git a/MAINTAINERS b/MAINTAINERS
+index 84cb98ef4c49..5bc0167f1a48 100644
+--- a/MAINTAINERS
++++ b/MAINTAINERS
+@@ -21908,8 +21908,6 @@ F:	drivers/net/ethernet/pensando/
+ 
+ PER-CPU MEMORY ALLOCATOR
+ M:	Dennis Zhou <dennis@kernel.org>
+-M:	Tejun Heo <tj@kernel.org>
+-M:	Christoph Lameter <cl@gentwo.org>
+ L:	linux-mm@kvack.org
+ S:	Maintained
+ T:	git git://git.kernel.org/pub/scm/linux/kernel/git/dennis/percpu.git
+
+-- 
+2.56.1
+
