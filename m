@@ -1,51 +1,51 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=95.215.58.114
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=91.218.175.6
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797241064;
-	b=kO7xjU83SeY3scEAx3l4yACLPZTpirWiqFXX0Sq7TAM6Tep5y9pW0zh74WaIDRiUPmg6
-	 iuNLmggwkukWzSNGUuJ6pElexyTA9LsmNVikL+idaVEtwDUUzCq4gyP/dpsHQ1Lmw5r88
-	 zWPWYdhveECUL63+bjePHA7kGOc/33hZXXAUo5uYvCLEul09ysui+NTvDvL4jZlvtKX66
-	 wdbxo5wP51uOY3TQF880ev561UxhnzK3GeRC5JAnP9N5T5uwRyS3mGhtnt+Pw9tQvJ/bZ
-	 AJ+uKI4sHAr9alnnYeQOvQTQQIOCHhweZ9ei6BIb4zkUVFv4h7d+yMSBYBYCZ4EQGIA==
+	t=1797241066;
+	b=LBzpgR8WBe2MisMOatcOL2nlBf6rZx1TBTHtTTdN9K2f2brRQdo9Jk3sctRqTxi54LAQ
+	 olV2S8EBNtB0GEF17MvlK1y/RCliVgHmzov6+B0TRR4pSbIwD4nnmc+R/oEaTO2g3akNX
+	 VnhU93waz3alYWnCa4G7UqCZwmp9/Zh1AUtI9EOiQQ9+R0Qwm1cnJUuQDzr4BEtiXFCdb
+	 KE8OlwyfJQLQSWqMUXw588KNUuQ64R62PyT1f/NuhE7eU6oz+qENABvHN5cObzO2F3hi+
+	 5zAcQlRPzxS0op09y/HdvnkZav0aptv5ie7tBtk+4BCTIbjyLumlyct3HbBd4vvAx3w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797241064;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797241066;
 	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
 	 X-Mizu-Trace-ID:X-Migadu-Flow:From:To:Cc:Subject:Date:Message-ID:
 	 X-Mailer:In-Reply-To:References:MIME-Version:Content-Type:
 	 Content-Transfer-Encoding;
-	bh=0+Nvc22j3GOlveFPBBKrnoFgqzAqRDrSuy4ZtRL2vJ8=;
-	b=a2FUBdF9bklhvuhQGEktH/UPnb9i1cSswkD/eka43GUO2zEI2iUIGXLVxUvnS0Odk/Pj
-	 K0eJelh9rmSJC+0LbWagT/HgSU/EQYnVON9DJzxOaEYWArudjRRX+Lc/GVvrOCJL1wqet
-	 fG/jpGmyKE30f9WVgAYIJhUUTmi9GHZBq3qZaxwldYH7NYy4/l0AZ/ul/CT8rGlGNrNEm
-	 lLahm45LsC0hvWJHJ5102AMnaERXrQv2Wvq7tqAJHAGHtGCLUS7jqHikNn6BWz+NaQOp7
-	 G2mcqjN2OZSM73ivPljw0BRMvKoXoWgi7EFDujIb+Jf3/cFmWbIT+HQt0St3gC9iG6w==
+	bh=eaVCN43Q7+2MhgiGMsQOsKSU04sEnw69Rlkc33iT5jI=;
+	b=EzUMv8tVy72rbfOWH1IE5TQsmRp0pi3PR58pTLEvT76mpaWKV2LpmbsxWcyeaGqnYNGl
+	 RwtEo27MHsl6uLIhyIu7W7Vvdkl2mwU/z0d93qIuxjLNxgjtECuGZ+C41Czzp6j3hwKb0
+	 CB6DG6XJOkCx6Wtg6r8pY9F70PXOPloDQIYZoW4klPVwD4F7UY/vlios31eajJJQu9ivV
+	 d/4XnPk/YpWyED3rrVWO7FIWpZhUYOtsBDVl00RKCJLRoCQukPgR+/39uv4zfUcUaUcy2
+	 e8+d72xXAm5BWcA5ROYdjWuN62kH17PbdIkDmi9UiEYQqDVGWbTQczEZMtu91ag+kjw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=linux.dev;
 	spf=pass smtp.mailfrom=linux.dev;
-	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=WjD8AizL;
-	arc=none smtp.remote-ip=95.215.58.114
-Received: from mta1.migadu.com (out-114.mta1.migadu.com [95.215.58.114])
+	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=Gc25jEif;
+	arc=none smtp.remote-ip=91.218.175.6
+Received: from mta0.migadu.com (out-6.mta0.migadu.com [91.218.175.6])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 71861606A327
-	for <linux-kernel@vger.kernel.org>; Mon, 14 Dec 2026 09:37:43 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 71861606A327
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C953B606A329
+	for <linux-kernel@vger.kernel.org>; Mon, 14 Dec 2026 09:37:45 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C953B606A329
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=WjD8AizL
+	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=Gc25jEif
 X-Envelope-To: linux-kernel@vger.kernel.org
-DKIM-Signature: a=rsa-sha256; bh=w0DLnvPNXVXaWQl/eHOLflOzkkh4aNiGVspTWrdRQO4=;
+DKIM-Signature: a=rsa-sha256; bh=2PppO/+2DhSs0YjpQyIUnki7DftLk1OtOyxVvUSgNIg=;
  c=simple/simple; d=linux.dev;
  h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
- t=1797241061; v=1; x=1797845861;
- b=WjD8AizLlwLrdMercSlvSCZobrvzYTvuweuwD+QCQZsfGgPUaJg8yuLMvjQ8ie0xVaV0MeQA
- yb9lckB/FWNRbRjFNX/oMdbrsxA8S46REy07SRIP9b7HfFLvChJUXO0qKkIGsa9wOz9r+SFb+qq
- 9w3FRLu924qwFEdq3JULeoqw=
+ t=1797241064; v=1; x=1797845864;
+ b=Gc25jEifdeoLq4n3BTWz0p73ft+CustS03D6JlSN0FmLcgRq4yu5v1Z+cId3V0szlmyqGqSk
+ CGZsmdMJ6l9ppYnFcD9ioaEo6depDB6UabLw7e5GDD/tHelgRMQpYsM8gQu7L1ZWmWhit/Q82Bj
+ OeTw4Oa8aXzxnK075Ks9fIfE=
 X-Envelope-To: linux-kernel@vger.kernel.org
-Received: by smtp.migadu.com with ESMTPS id 7dddfd39acfd5ff1;
-	Mon, 14 Dec 2026 09:37:41 +0000
-X-Mizu-Trace-ID: 7dddfd39acfd5ff1
+Received: by smtp.migadu.com with ESMTPS id 03bb38b29c9724d6;
+	Mon, 14 Dec 2026 09:37:43 +0000
+X-Mizu-Trace-ID: 03bb38b29c9724d6
 X-Migadu-Flow: FLOW_OUT
 From: Fuad Tabba <fuad.tabba@linux.dev>
 To: Marc Zyngier <maz@kernel.org>,
@@ -68,9 +68,9 @@ Cc: Will Deacon <will@kernel.org>,
 	kvm@vger.kernel.org,
 	linux-kselftest@vger.kernel.org,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH v4 15/18] KVM: arm64: selftests: Add pkvm_lifecycle teardown test
-Date: Mon, 14 Dec 2026 09:36:21 +0000
-Message-ID: <20261214093625.3652669-16-fuad.tabba@linux.dev>
+Subject: [PATCH v4 17/18] KVM: arm64: selftests: Add pkvm_sve vector-length test
+Date: Mon, 14 Dec 2026 09:36:23 +0000
+Message-ID: <20261214093625.3652669-18-fuad.tabba@linux.dev>
 X-Mailer: git-send-email 2.47.3
 In-Reply-To: <20261214093625.3652669-1-fuad.tabba@linux.dev>
 References: <20261214093625.3652669-1-fuad.tabba@linux.dev>
@@ -86,147 +86,371 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-A protected VM holds one of the KVM_MAX_PVMS entries of EL2's VM table
-until teardown has reclaimed its pages. If teardown leaks entries,
-KVM_CREATE_VM eventually fails.
+EL2 saves and restores a protected guest's SVE registers at the vector
+length the host set before the first run, and puts the host's own
+vector length back on every exit.
 
-Create, run and free twice that many VMs, four alive at once, freed in
-random order. Check that a VM's memory survives the others' teardown,
-and that freeing a VM drops the process's locked memory by what its
-runs added.
+Run a protected guest at each vector length KVM supports. Check that
+RDVL reads that length, that P and FFR survive exits and, at the
+largest length, that Z, P and FFR survive moves to another host CPU.
+Check the host thread's vector length after every exit.
 
 Tested-by: Ștefania Ion <stefion@google.com>
 Tested-by: Mihai Moldovanu <mmol@google.com>
 Signed-off-by: Fuad Tabba <fuad.tabba@linux.dev>
 ---
- tools/testing/selftests/kvm/Makefile.kvm      |   1 +
- .../selftests/kvm/arm64/pkvm_lifecycle.c      | 107 ++++++++++++++++++
- 2 files changed, 108 insertions(+)
- create mode 100644 tools/testing/selftests/kvm/arm64/pkvm_lifecycle.c
+ tools/testing/selftests/kvm/Makefile.kvm     |   1 +
+ tools/testing/selftests/kvm/arm64/pkvm_sve.c | 331 +++++++++++++++++++
+ 2 files changed, 332 insertions(+)
+ create mode 100644 tools/testing/selftests/kvm/arm64/pkvm_sve.c
 
 diff --git a/tools/testing/selftests/kvm/Makefile.kvm b/tools/testing/selftests/kvm/Makefile.kvm
-index e607e7c5f22c3..5e827a29a4437 100644
+index 759cdbf14a07b..5a9a9bcc615c8 100644
 --- a/tools/testing/selftests/kvm/Makefile.kvm
 +++ b/tools/testing/selftests/kvm/Makefile.kvm
-@@ -194,6 +194,7 @@ TEST_GEN_PROGS_arm64 += arm64/pkvm_host_abi
- TEST_GEN_PROGS_arm64 += arm64/pkvm_id_regs
- TEST_GEN_PROGS_arm64 += arm64/pkvm_irq
- TEST_GEN_PROGS_arm64 += arm64/pkvm_isolation
-+TEST_GEN_PROGS_arm64 += arm64/pkvm_lifecycle
+@@ -199,6 +199,7 @@ TEST_GEN_PROGS_arm64 += arm64/pkvm_lifecycle
  TEST_GEN_PROGS_arm64 += arm64/pkvm_mem_share
  TEST_GEN_PROGS_arm64 += arm64/pkvm_psci
  TEST_GEN_PROGS_arm64 += arm64/pkvm_smccc
-diff --git a/tools/testing/selftests/kvm/arm64/pkvm_lifecycle.c b/tools/testing/selftests/kvm/arm64/pkvm_lifecycle.c
++TEST_GEN_PROGS_arm64 += arm64/pkvm_sve
+ TEST_GEN_PROGS_arm64 += arm64/pkvm_vcpu_regs
+ TEST_GEN_PROGS_arm64 += arm64/psci_test
+ TEST_GEN_PROGS_arm64 += arm64/sea_to_user
+diff --git a/tools/testing/selftests/kvm/arm64/pkvm_sve.c b/tools/testing/selftests/kvm/arm64/pkvm_sve.c
 new file mode 100644
-index 0000000000000..87b7e69ce8885
+index 0000000000000..b123ae6bd56d1
 --- /dev/null
-+++ b/tools/testing/selftests/kvm/arm64/pkvm_lifecycle.c
-@@ -0,0 +1,107 @@
++++ b/tools/testing/selftests/kvm/arm64/pkvm_sve.c
+@@ -0,0 +1,331 @@
 +// SPDX-License-Identifier: GPL-2.0
 +/*
-+ * pkvm_lifecycle - more protected VMs than EL2's VM table holds, freed out of order.
++ * pkvm_sve - SVE in a protected VM: the guest's SVE state across exits at each
++ * vector length KVM supports and across moves to another host CPU at the
++ * largest, and the host's vector length after each protected KVM_RUN.
 + *
 + * Copyright (C) 2026 Google LLC
 + * Author: Fuad Tabba <fuad.tabba@linux.dev>
 + */
++
++#include <errno.h>
++#include <sched.h>
++#include <sys/prctl.h>
++#include <asm/sigcontext.h>
 +
 +#include "kvm_util.h"
 +#include "pkvm.h"
 +#include "processor.h"
 +#include "test_util.h"
 +
-+/* EL2's VM table has KVM_MAX_PVMS entries, and a VM holds one until it's freed. */
-+#define VM_TABLE_SIZE	255
-+/* Enough that leaking every second VM's entry fills the table. */
-+#define NR_VMS		(2 * VM_TABLE_SIZE)
-+#define NR_ALIVE	4
++#define VQS_WORDS	KVM_ARM64_SVE_VLS_WORDS
 +
-+struct pvm {
-+	struct kvm_vm *vm;
-+	struct kvm_vcpu *vcpu;
-+	u64 tag;
-+	size_t locked;
-+};
++/* Accesses to this unbacked IPA exit to the VMM as MMIO. */
++#define MMIO_IPA	BIT_ULL(31)
 +
-+static u64 tag;
++#define NR_MIGRATIONS	32
 +
-+static void guest_code(void)
++/* The architecture's largest VL (2048 bits), in bytes. */
++#define VL_ARCH_MAX	sve_vl_from_vq(16)
++
++/* VL in bytes. */
++static u64 guest_expected_vl;
++
++/* The host thread's VL before any KVM_RUN. */
++static unsigned long host_vl;
++
++/* Z0-Z31, P0-P15 and FFR at the guest's VL, as LDR and STR (vector) lay them out. */
++static u8 z_in[32 * VL_ARCH_MAX] __aligned(16), z_out[32 * VL_ARCH_MAX] __aligned(16);
++static u8 p_in[16 * VL_ARCH_MAX / 8] __aligned(16), p_out[16 * VL_ARCH_MAX / 8] __aligned(16);
++static u8 ffr_in[VL_ARCH_MAX / 8], ffr_out[VL_ARCH_MAX / 8];
++
++static cpu_set_t host_cpus;
++
++static bool vq_present(const u64 *vqs, unsigned int vq)
 +{
++	unsigned int i = (vq - KVM_ARM64_SVE_VQ_MIN) / 64;
++	unsigned int b = (vq - KVM_ARM64_SVE_VQ_MIN) % 64;
++
++	return vqs[i] & BIT_ULL(b);
++}
++
++/* Enable SVE and FP at EL1 and request the largest VL, returning the one granted. */
++static u64 guest_enable_sve(void)
++{
++	u64 vl;
++
++	write_sysreg(read_sysreg(cpacr_el1) | CPACR_EL1_ZEN_EL1EN | CPACR_EL1_FPEN_EL1EN,
++		     cpacr_el1);
++	isb();
++
++	write_sysreg_s(0xf, SYS_ZCR_EL1);
++	isb();
++	asm volatile(".arch_extension sve\n rdvl %0, #1" : "=r"(vl));
++
++	return vl;
++}
++
++/*
++ * The predicates and FFR are VL-sized and, unlike Z, untouched by compiler or
++ * ucall SIMD, so a save or restore at the wrong VL shows up here.
++ */
++static void guest_sve_vl(void)
++{
++	u64 p_ok, np_ok, ffr_ok;
++
 +	pkvm_guest_init();
-+	for (;;)
-+		GUEST_SYNC(READ_ONCE(tag));
++	GUEST_ASSERT_EQ(guest_enable_sve(), guest_expected_vl);
++
++	asm volatile(".arch_extension sve\n"
++		     "ptrue	p0.b\n"		/* all-true, spans the VL */
++		     "pfalse	p4.b\n"
++		     "setffr\n"
++		     ::: "p0", "p4", "memory");
++
++	/* EL2 saves the guest's SVE state at the exit and restores it at its next SVE use. */
++	GUEST_SYNC(0);
++
++	asm volatile(".arch_extension sve\n"
++		     "cntp	%[p], p0, p0.b\n"	/* == VL bytes if the all-true mask held */
++		     "cntp	%[np], p0, p4.b\n"	/* == 0 if the all-false mask held */
++		     "rdffr	p1.b\n"
++		     "cntp	%[f], p0, p1.b\n"	/* == VL bytes if FFR held */
++		     : [p] "=r"(p_ok), [np] "=r"(np_ok), [f] "=r"(ffr_ok)
++		     :: "p1");
++
++	GUEST_ASSERT_EQ(p_ok, guest_expected_vl);
++	GUEST_ASSERT_EQ(np_ok, 0);
++	GUEST_ASSERT_EQ(ffr_ok, guest_expected_vl);
++
++	GUEST_DONE();
 +}
 +
-+/* The tag comes from the guest's own memory, so it shows the VM survived the others' teardown. */
-+static void run_vm(struct pvm *p)
++#define P_REGS	"0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15"
++#define Z_REGS	P_REGS ", 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31"
++
++/* Apply @op to every Z or P register, at its index times its size from @buf. */
++#define Z_OP(op, buf)	\
++	".irp num, " Z_REGS "\n" op "	z\\num, [%[" buf "], #\\num, mul vl]\n.endr\n"
++#define P_OP(op, buf)	\
++	".irp num, " P_REGS "\n" op "	p\\num, [%[" buf "], #\\num, mul vl]\n.endr\n"
++
++/* A predicate is VL / 8 bytes. */
++static void fill_sve_in(int iter, u64 vl)
 +{
-+	size_t locked = pkvm_host_locked_vm();
-+	struct ucall uc;
-+	u64 cmd;
++	u64 *z = (u64 *)z_in, *p = (u64 *)p_in;
++	int i;
 +
-+	vcpu_run(p->vcpu);
++	/* Different in every word and on every exit. */
++	for (i = 0; i < 32 * vl / sizeof(u64); i++)
++		z[i] = 0x0101010101010101UL * (i + 1) ^ (u64)iter << 40;
++	for (i = 0; i < 16 * vl / 8 / sizeof(u64); i++)
++		p[i] = ~z[i];
 +
-+	switch (cmd = get_ucall(p->vcpu, &uc)) {
-+	case UCALL_SYNC:
-+		break;
-+	case UCALL_ABORT:
-+		REPORT_GUEST_ASSERT(uc);
-+		break;
-+	default:
-+		TEST_FAIL("Unexpected guest exit: ucall %lu", cmd);
++	/* WRFFR requires a run of active elements from the first, or FFR is UNPREDICTABLE. */
++	memset(ffr_in, 0, sizeof(ffr_in));
++	for (i = 0; i < iter * vl / (NR_MIGRATIONS - 1); i++)
++		ffr_in[i / 8] |= BIT(i % 8);
++}
++
++static void check_sve_out(int iter, u64 vl)
++{
++	const u64 *z = (u64 *)z_out, *want = (u64 *)z_in;
++	int i;
++
++	for (i = 0; i < 32 * vl / sizeof(u64); i++)
++		__GUEST_ASSERT(z[i] == want[i], "migration %d: z%lu is 0x%lx, not 0x%lx",
++			       iter, i / (vl / sizeof(u64)), z[i], want[i]);
++	for (i = 0; i < 16 * vl / 8; i++)
++		__GUEST_ASSERT(p_out[i] == p_in[i], "migration %d: p%lu is 0x%x, not 0x%x",
++			       iter, i / (vl / 8), p_out[i], p_in[i]);
++	for (i = 0; i < vl / 8; i++)
++		__GUEST_ASSERT(ffr_out[i] == ffr_in[i], "migration %d: FFR is 0x%x, not 0x%x",
++			       iter, ffr_out[i], ffr_in[i]);
++}
++
++static void guest_sve_migrate(void)
++{
++	u64 vl;
++	int i;
++
++	pkvm_guest_init();
++	vl = guest_enable_sve();
++	GUEST_ASSERT_EQ(vl, guest_expected_vl);
++
++	for (i = 0; i < NR_MIGRATIONS; i++) {
++		fill_sve_in(i, vl);
++
++		asm volatile(".arch_extension sve\n"
++			     "ldr	p0, [%[ffr_in]]\n"
++			     "wrffr	p0.b\n"
++			     P_OP("ldr", "p_in") Z_OP("ldr", "z_in")
++			     "str	x0, [%[mmio]]\n"
++			     Z_OP("str", "z_out") P_OP("str", "p_out")
++			     "rdffr	p0.b\n"
++			     "str	p0, [%[ffr_out]]\n"
++			     : : [z_in] "r"(z_in), [z_out] "r"(z_out), [p_in] "r"(p_in),
++			       [p_out] "r"(p_out), [ffr_in] "r"(ffr_in), [ffr_out] "r"(ffr_out),
++			       [mmio] "r"(MMIO_IPA)
++			     : "v0", "v1", "v2", "v3", "v4", "v5", "v6", "v7",
++			       "v8", "v9", "v10", "v11", "v12", "v13", "v14", "v15",
++			       "v16", "v17", "v18", "v19", "v20", "v21", "v22", "v23",
++			       "v24", "v25", "v26", "v27", "v28", "v29", "v30", "v31",
++			       "p0", "p1", "p2", "p3", "p4", "p5", "p6", "p7",
++			       "p8", "p9", "p10", "p11", "p12", "p13", "p14", "p15",
++			       "memory");
++
++		check_sve_out(i, vl);
 +	}
-+	TEST_ASSERT_EQ(uc.args[1], p->tag);
 +
-+	p->locked += pkvm_host_locked_vm() - locked;
++	GUEST_DONE();
 +}
 +
-+static void create_vm(struct pvm *p, u64 tag_val)
++static void assert_host_vl(void)
 +{
-+	p->vm = pkvm_vm_create_with_one_vcpu(&p->vcpu, guest_code);
-+	p->tag = tag_val;
-+	p->locked = 0;
-+	write_guest_global(p->vm, tag, tag_val);
++	unsigned long vl;
 +
-+	run_vm(p);
-+	TEST_ASSERT(p->locked, "VM %lu pinned no memory", tag_val);
++	asm volatile(".arch_extension sve\n rdvl %0, #1" : "=r"(vl));
++	TEST_ASSERT_EQ(vl, host_vl);
 +}
 +
-+static void free_vm(struct pvm *p)
++static void on_sync(struct kvm_vcpu *vcpu, struct ucall *uc)
 +{
-+	size_t locked = pkvm_host_locked_vm();
++	assert_host_vl();
++}
 +
-+	kvm_vm_free(p->vm);
-+	TEST_ASSERT_EQ(locked - pkvm_host_locked_vm(), p->locked);
++static void set_vls_and_finalize(struct kvm_vcpu *vcpu, u64 *vqs)
++{
++	struct kvm_one_reg reg = {
++		.id = KVM_REG_ARM64_SVE_VLS,
++		.addr = (u64)vqs,
++	};
++	int feature = KVM_ARM_VCPU_SVE;
++
++	vcpu_ioctl(vcpu, KVM_SET_ONE_REG, &reg);
++	vcpu_ioctl(vcpu, KVM_ARM_VCPU_FINALIZE, &feature);
++}
++
++static void probe_available_vqs(u64 *vqs)
++{
++	struct kvm_vcpu *vcpu;
++	struct kvm_vm *vm;
++
++	vm = pkvm_vm_create(1, BIT(KVM_ARM_VCPU_SVE), &vcpu);
++	TEST_ASSERT(!__vcpu_get_reg(vcpu, KVM_REG_ARM64_SVE_VLS, vqs),
++		    "KVM_GET_ONE_REG(SVE_VLS): errno %d", errno);
++	kvm_vm_free(vm);
++}
++
++/* Narrow the VM to max VQ @target and run the guest at that VL. */
++static void test_vl(unsigned int target, const u64 *avail)
++{
++	u64 vqs[VQS_WORDS] = {};
++	struct kvm_vcpu *vcpu;
++	struct kvm_vm *vm;
++	unsigned int vq;
++
++	/* The bitmap must match the host-available VQs up to the maximum. */
++	for (vq = KVM_ARM64_SVE_VQ_MIN; vq <= target; vq++) {
++		if (vq_present(avail, vq)) {
++			unsigned int i = (vq - KVM_ARM64_SVE_VQ_MIN) / 64;
++			unsigned int b = (vq - KVM_ARM64_SVE_VQ_MIN) % 64;
++
++			vqs[i] |= BIT_ULL(b);
++		}
++	}
++
++	vm = pkvm_vm_create(1, BIT(KVM_ARM_VCPU_SVE), &vcpu);
++	set_vls_and_finalize(vcpu, vqs);
++	write_guest_global(vm, guest_expected_vl, sve_vl_from_vq(target));
++	pkvm_vcpu_setup_boot(vcpu, guest_sve_vl);
++
++	pkvm_run_loop(vcpu, on_sync);
++	assert_host_vl();
++
++	kvm_vm_free(vm);
++}
++
++/* Run the VM at the largest VQ in @avail, moving it to another CPU at every MMIO exit. */
++static void test_migrate(unsigned int max_vq, u64 *avail)
++{
++	struct kvm_vcpu *vcpu;
++	struct kvm_run *run;
++	struct kvm_vm *vm;
++	struct ucall uc;
++
++	vm = pkvm_vm_create(1, BIT(KVM_ARM_VCPU_SVE), &vcpu);
++	set_vls_and_finalize(vcpu, avail);
++	write_guest_global(vm, guest_expected_vl, sve_vl_from_vq(max_vq));
++	pkvm_vcpu_setup_boot(vcpu, guest_sve_migrate);
++	virt_map(vm, MMIO_IPA, MMIO_IPA, 1);
++
++	pkvm_migrate_thread(&host_cpus);
++
++	run = vcpu->run;
++	for (;;) {
++		vcpu_run(vcpu);
++		assert_host_vl();
++
++		if (run->exit_reason == KVM_EXIT_MMIO && run->mmio.phys_addr == MMIO_IPA) {
++			pkvm_migrate_thread(&host_cpus);
++			continue;
++		}
++
++		switch (get_ucall(vcpu, &uc)) {
++		case UCALL_DONE:
++			kvm_vm_free(vm);
++			return;
++		case UCALL_ABORT:
++			REPORT_GUEST_ASSERT(uc);
++			break;
++		default:
++			TEST_FAIL("Unexpected exit: %s", exit_reason_str(run->exit_reason));
++		}
++	}
 +}
 +
 +int main(void)
 +{
-+	struct pvm vms[NR_ALIVE];
-+	int i, j;
++	unsigned int vq, max_vq = 0, nr_vqs = 0;
++	u64 avail[VQS_WORDS] = {};
++	int ret;
 +
 +	TEST_REQUIRE(pkvm_supported());
++	TEST_REQUIRE(kvm_has_cap(KVM_CAP_ARM_SVE));
++
++	probe_available_vqs(avail);
++	for (vq = KVM_ARM64_SVE_VQ_MIN; vq <= KVM_ARM64_SVE_VQ_MAX; vq++) {
++		if (!vq_present(avail, vq))
++			continue;
++		max_vq = vq;
++		nr_vqs++;
++	}
++	TEST_ASSERT(nr_vqs, "no SVE vector lengths advertised");
 +
 +	ksft_print_header();
-+	ksft_set_plan(1);
++	ksft_set_plan(1 + nr_vqs);
 +
-+	for (i = 0; i < NR_ALIVE; i++)
-+		create_vm(&vms[i], i + 1);
++	/* Raise the thread's VL so a ZCR_EL2 left clamped to a narrower guest VL shows up. */
++	ret = prctl(PR_SVE_SET_VL, VL_ARCH_MAX);
++	TEST_ASSERT(ret > 0, "PR_SVE_SET_VL: rc %d errno %d", ret, errno);
++	host_vl = ret & PR_SVE_VL_LEN_MASK;
++	assert_host_vl();
 +
-+	for (; i < NR_VMS; i++) {
-+		struct pvm *victim = &vms[kvm_random_u32(&kvm_rng) % NR_ALIVE];
-+
-+		for (j = 0; j < NR_ALIVE; j++)
-+			run_vm(&vms[j]);
-+
-+		free_vm(victim);
-+		create_vm(victim, i + 1);
++	for (vq = KVM_ARM64_SVE_VQ_MIN; vq <= KVM_ARM64_SVE_VQ_MAX; vq++) {
++		if (!vq_present(avail, vq))
++			continue;
++		test_vl(vq, avail);
++		ksft_test_result_pass("VQ %u: RDVL, predicates and FFR across exits\n", vq);
 +	}
 +
-+	for (j = 0; j < NR_ALIVE; j++)
-+		free_vm(&vms[j]);
++	kvm_sched_getaffinity(0, sizeof(host_cpus), &host_cpus);
++	if (CPU_COUNT(&host_cpus) < 2) {
++		ksft_test_result_skip("Z, P and FFR across host CPU migrations: one CPU\n");
++	} else {
++		test_migrate(max_vq, avail);
++		kvm_sched_setaffinity(0, sizeof(host_cpus), &host_cpus);
++		ksft_test_result_pass("VQ %u: Z, P and FFR across host CPU migrations\n", max_vq);
++	}
 +
-+	ksft_test_result_pass("%d VMs, %d alive at once, freed in random order\n",
-+			      NR_VMS, NR_ALIVE);
 +	ksft_finished();
 +}
 -- 
