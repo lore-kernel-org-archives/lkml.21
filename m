@@ -1,53 +1,53 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
 	t=1797239281;
-	b=yPropQ2mOeac1E/ctrITmubiTXRC4NSjKPwHNm9b2lGia9KsEMdfemayzN0zVqw0x2kv
-	 MyfZWz+cMw6ffgZ616eu2RFHAxAUBv9srd5H7aqlTnBZbxV9HuHc11dVQHj0IY0KhB8qq
-	 zAyIjhBeRkXVWz0dT2tcJ3wcRxao41iufr6o868YgBWDTSo47bRaV73fhyV2GqiLdh+vj
-	 6TwytQdxvpmVdRuEK9JneUI6XQIFLhf6JZLvPDWuNhjelsnG5IX7DTahpK6yLdJpJWLV5
-	 RWfa5tWOq6q7z9mTpo4aq1BVuXM6LDVolinCEpL+O0EClifheL/sKqg8X2gMgxnQdSw==
+	b=MMWNsViMtB734ztPWxby9gpyh29xPzog3tmHz/5h+Yx0LAwK/DRMexnaxXEmJ3JKrR7k
+	 y87MX93H5vGJsdJKHADKr+gm8O5WCW8BWsDXB4HYqD5qjBv6y+zvA2Pcp1KD2wjtEooCq
+	 fF8Vxp3D+5K0LJRWaRMiVA6V4BhLvzJ2OtIOM3kRq0lWURevkGN+f7n0SVaN1YQZRlrmn
+	 VCe9sh/2N/vsM30v54hJpTBxSvrHkl9yNZx2gfSc47psG4WuJtUGqba9XONF3Hp2/iMCa
+	 AbrOvzXEeXktopzCaLcQ5bBtH4b4xkOU01wb1+3RnpYB3NZXg374LZxYMEx2viUuMhA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
 	a=rsa-sha256; c=relaxed/relaxed; t=1797239281;
 	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
 	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=Yv4fBgAygO20L0iTaw+/0i+fN5eN5ARzEbrKG2KTQoU=;
-	b=mZ6EztLI2SbWd+xGV4lkBwI93lp5NONZ5lD/erO2+fCRmwMKpWdsrjKqUrkZWc/1VvOh
-	 Wk2v2EJ0+Yl4WwLHHt1HZ7JKWviCqUrI/K28rw2aEf5yTB4rNB0aVOErEM0804u+3XTme
-	 HInWOhXsnjrdBisVVM3D3bCKbsmh9wNZ9oSYpRWCIPsAo/TCn8uijz7KVISl0V1wu0GnT
-	 v6/beYRZqVUDRjMXn0OO5oFYKgcnTtkY8mWWqfkFgHXgfXh8BXCp5fPbM+FmTTO7N46/V
-	 Je8WEQ5NnWLix0bJB9H+AHe7LPn8WIVdb1XNwWxHK90dRBqCwPzKMCXQ3ZjuQKpNemQ==
+	bh=qRcLmSqcI0gmvIudnOIwmbVHKbotEGG6LtK3EOGg7tk=;
+	b=jXhn1vL+u7tbZ5e0yHJA0fRn3hzrhdrAuQ6jPBqNQpYp1tWP+mT/2YA3w7TXyaYDhUnL
+	 vjsJY+gOs7D31ICPGaEsA+MCJxCcee/ok3j67QRMFG2M+0VeFOaDceI+XuNtOBSA264qF
+	 o8bLZGpjRO6/9JxzSEJSycoHQUXv0vuQUDEcia2KaliwJOXXnDqMwr04qfXmjkT/hkDdk
+	 JsvhHrEfH8cpny/3hdkAr1ZmtMPM7DaLUu4Du5TIy1P1QID8JNxIRTP5RyVsC0RHAQ6Ee
+	 Ggrd0w9sNZZPPcagPfGORVlhiPS6+AdAuNshIwI8P9z1QXXG9jTki0uXq6pIpXWoBaw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=DTcKQ1mb;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Pg2vlION;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0ED97607040F;
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 26EFA607041A;
 	Mon, 14 Dec 2026 09:08:01 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=DTcKQ1mb
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 46CD01F01D63;
-	Mon, 14 Dec 2026 09:08:00 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Pg2vlION
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 04C261F02829;
+	Mon, 14 Dec 2026 09:07:59 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
 	s=k20260515; t=1797239280;
-	bh=Yv4fBgAygO20L0iTaw+/0i+fN5eN5ARzEbrKG2KTQoU=;
+	bh=qRcLmSqcI0gmvIudnOIwmbVHKbotEGG6LtK3EOGg7tk=;
 	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=DTcKQ1mbfvDhcssmCpsQJH/+BW/hTnVOnlThqtpJH6nnuyMbnmzxlu4SuK6oftUuO
-	 sxf2P53QQJqRKNTiekaJAoE8b+40bikBTjBQPAUUDxCpXD0/7vsFLIxMlr84oEknvn
-	 cFOE83hWT0aBCBFU25mDtcwCXY+AA4kx+usAetNDMcFahg3NDruqYTAWfa7hDN1H8A
-	 O2fm4ydk6gBtP195y9eny8f0HDT6StoULeOyiR6tiz29scl/0Pujbp88j3et2zU3xL
-	 nGYqzvcWkqUDPACC487KMBfRPra1Xy2WxEUVrHiK61PTd6gafW8toilvyFa5pX22fS
-	 KfogiXdbvnSvQ==
+	b=Pg2vlIONXw7YaSj0KlyOFI5+gKvArQAYJnPepLqvBGgNGHJRk8wPKW1HxtZkEpmEZ
+	 UTIuRZPzQZRYQW2YP9CIh9BASdRDsUuX5sKUBOQItcrxH4LA935EfT+En+5cyTfer9
+	 J9BjimdcBgzTIziKgcf7W/X86NkoPlpsiBsN3Cxfp0/mMGnqZMarNu9LtzDboSPd8F
+	 niIYtuMlGbwSzA05ipNdyED2Ez+X0qE9ikD5BuybBZY00qxDyBBayyjTdNzSkWYQOE
+	 JL77KTkiwgXibmrNGiCi8K4csLe5t8cOm0EHjmpmgl3BLaZQJnpOY0g6CJDwr80lAN
+	 j1lLekKXkCrNA==
 Date: Mon, 14 Dec 2026 10:07:58 +0100
 From: Krzysztof Kozlowski <krzk@kernel.org>
 To: Hao Jiang <haojiang@stu.pku.edu.cn>
-Cc: Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>, 
-	Mauro Carvalho Chehab <mchehab@kernel.org>, linux-media@vger.kernel.org, linux-kernel@vger.kernel.org
-Subject: Re: [PATCH] media: m2m-deinterlace: unregister device before m2m_dev
- release
-Message-ID: <20261214-steady-miraculous-pegasus-fb8686@quoll>
-References: <20261212093058.2754278-1-haojiang@stu.pku.edu.cn>
+Cc: Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>, linux-kernel@vger.kernel.org, 
+	platform-driver-x86@vger.kernel.org, Ilpo =?utf-8?B?SsOkcnZpbmVu?= <ilpo.jarvinen@linux.intel.com>, 
+	Hans de Goede <hansg@kernel.org>, Stuart Hayes <stuart.w.hayes@gmail.com>
+Subject: Re: [PATCH] platform/x86: dcdbas: free SMI buffer in dcdbas_remove()
+Message-ID: <20261214-prehistoric-puzzling-flounder-edbf31@quoll>
+References: <20261212093141.2754741-1-haojiang@stu.pku.edu.cn>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -59,62 +59,63 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset=utf-8
 Content-Disposition: inline
-In-Reply-To: <20261212093058.2754278-1-haojiang@stu.pku.edu.cn>
+In-Reply-To: <20261212093141.2754741-1-haojiang@stu.pku.edu.cn>
 
 
-On Sat, 12 Dec 2026 17:30:58 +0800, Hao Jiang wrote:
-> v4l2_m2m_release() frees the struct v4l2_m2m_dev that v4l2_m2m_init()
-> allocated in deinterlace_probe(), but deinterlace_remove() calls it before
-> video_unregister_device().  Until video_unregister_device() returns, the
-> video device is still registered and v4l2_open() still accepts opens, so a
-> userspace open() that lands in this window reaches deinterlace_open(),
-> which stores the already freed m2m_dev pointer in the new context.  The
-> following close() calls deinterlace_release(), v4l2_m2m_ctx_release() and
-> then v4l2_m2m_cancel_job(), which takes &m2m_dev->job_spinlock on the freed
-> object.
+On Sat, 12 Dec 2026 17:31:41 +0800, Hao Jiang wrote:
+> dcdbas_exit() frees the SMI data buffer with smi_data_buf_free() before
+> platform_device_unregister() removes the driver's sysfs attributes.  The
+> sysfs store callbacks can still be running at that point, so a write to
+> "smi_request" that is in flight while the module is being removed keeps
+> using the freed SMI data buffer.  smi_request_store() takes smi_buf.virt
+> and then reads smi_cmd->magic from it through dcdbas_smi_request(), which
+> is a use-after-free read of the coherent buffer.
 > 
-> A KASAN report from a debug kernel is included below.  The object is the
-> kmalloc-1k allocation from v4l2_m2m_init(), freed by deinterlace_remove(),
-> and read again from the release path.
+> The window is small (the pointer load and the magic read are a few
+> instructions apart), but it is reachable.  The report was reproduced on
+> Linux 7.4-rc6 (292ac9b693fa) with the unmodified dcdbas module, and the
+> same report appears on current mainline (07aa4b02beee), where dcdbas.c
+> is unchanged.  A KASAN report in smi_request_store() is included below.
 > 
-> Unregister the video device before releasing the m2m device, so that the
-> window no longer exposes an openable device.  Swapping the two calls is
-> safe: at this point pcdev->vfd, pcdev->v4l2_dev and pcdev->dma_chan are
-> still valid, video_unregister_device() does not touch m2m_dev, and
-> v4l2_m2m_release() is still called by deinterlace_remove().  This change
-> only closes the open-in-window path; it does not extend the lifetime of
-> m2m_dev past removal for descriptors that were already open, which are
-> released after deinterlace_remove() returns and are outside the scope of
-> this patch.
+> Free the SMI data buffer from dcdbas_remove() instead, right after
+> sysfs_remove_group().  sysfs_remove_group() drains the in-flight sysfs
+> callbacks before it returns and the platform device is still alive
+> there, so the buffer can be released safely.  The comment in
+> dcdbas_exit() that claims the buffer can only be freed from the module
+> exit function is therefore obsolete: sysfs_remove_group() now waits
+> for running callbacks and removes the attributes before the buffer is
+> released.  dcdbas_exit() no longer frees the buffer and no longer
+> dereferences dcdbas_pdev after platform_device_unregister().
 > 
-> Fixes: 8f0755c06b90 ("[media] media: Add mem2mem deinterlacing driver")
+> Fixes: 435a80f610b2 ("[PATCH] dcdbas: dcdbas_pdev referenced after platform_device_unregister on exit")
 > Reported-by: Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>
 > Signed-off-by: Hao Jiang <haojiang@stu.pku.edu.cn>
 > ---
-> Tested in QEMU on 7.4.0-rc6 (CONFIG_KASAN=y, CONFIG_DEBUG_SPINLOCK=y,
-> CONFIG_KPROBES=y).  Without the patch, opening and closing the still
-> registered video device inside the remove window produces the KASAN report
-> below 3/3 times; with the patch, the same open fails and no report appears
-> 2/2 times.  A reproducer is available privately on request.
+> Tested in QEMU on Linux 7.4-rc6 (292ac9b693fa) with CONFIG_KASAN=y,
+> CONFIG_KASAN_GENERIC=y, CONFIG_DEBUG_SHIRQ=y and CONFIG_PROVE_LOCKING=y.
+> With the unmodified module an in-flight write to smi_request reports the
+> use-after-free below in 5 of 5 runs (one without the window widened by a
+> probe module); with the patch applied the same write in the same window
+> reports no use-after-free and no warning in 4 of 4 runs.  A reproducer is
+> available privately on request.
 > 
-> [   11.736923] m2m-deinterlace m2m-deinterlace: Removing mem2mem-deinterlace
-> [   11.759353] BUG: KASAN: slab-use-after-free in _raw_spin_lock_irqsave+0x3b/0x60
-> [   11.759364] Read of size 1 at addr ffff88800c03da30 by task sh/73
-> [   11.759502]  v4l2_m2m_cancel_job+0x97/0x320 [v4l2_mem2mem]
-> [   11.759577]  v4l2_m2m_ctx_release+0xd/0x30 [v4l2_mem2mem]
-> [   11.759596]  deinterlace_release+0x56/0xc0 [m2m_deinterlace]
-> [   11.759605]  v4l2_release+0x12b/0x1a0
-> [   11.759612]  __fput+0x1f1/0x4b0
-> [   11.759643]  __x64_sys_close+0x50/0x90
-> [   11.759728]  v4l2_m2m_init+0x45/0x1c0 [v4l2_mem2mem]
-> [   11.759745]  deinterlace_probe+0x394/0x440 [m2m_deinterlace]
-> [   11.759856]  deinterlace_remove+0x43/0x70 [m2m_deinterlace]
-> [   11.759900]  which belongs to the cache kmalloc-1k of size 1024
-> [   11.759904] The buggy address is located 560 bytes inside of
-> [   11.759904]  freed 1024-byte region [ffff88800c03d800, ffff88800c03dc00)
+> [    9.938655] BUG: KASAN: use-after-free in smi_request_store+0xa1/0x120 [dcdbas]
+> [    9.938663] Read of size 4 at addr ffff88800c880000 by task sh/94
+> [    9.938672] CPU: 1 UID: 0 PID: 94 Comm: sh Tainted: G           O        7.4.0-rc6 #2 PREEMPT(lazy)
+> [    9.938682] Call Trace:
+> [    9.938684]  <TASK>
+> [    9.938733]  kasan_check_range+0x39/0x1c0
+> [    9.938738]  smi_request_store+0xa1/0x120 [dcdbas]
+> [    9.938744]  kernfs_fop_write_iter+0x1ee/0x2a0
+> [    9.938753]  vfs_write+0x5f8/0x7c0
+> [    9.938768]  ksys_write+0xc4/0x160
+> [    9.938789]  do_syscall_64+0x11a/0x610
+> [    9.938795]  entry_SYSCALL_64_after_hwframe+0x77/0x7f
+> [    9.938826] The buggy address belongs to the physical page:
+> [    9.938828] page: refcount:0 mapcount:0 mapping:0000000000000000 index:0x0 pfn:0xc880
 > 
->  drivers/media/platform/m2m-deinterlace.c | 2 +-
->  1 file changed, 1 insertion(+), 1 deletion(-)
+>  drivers/platform/x86/dell/dcdbas.c |   10 ++--------
+>  1 file changed, 2 insertions(+), 8 deletions(-)
 
 You sent multiple independent patches, to multiple independent
 subsystems. The amount of these patches clearly suggest this was
