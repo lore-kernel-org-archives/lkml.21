@@ -1,44 +1,44 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797233354;
-	b=PiZriO7+dak5PyeNdNvClDUIy7irSj6gn18RpZ14iOkhc/4bqsIFTMNhQ5VyqL1mXupy
-	 m3n+dlcdC0eGhi1cP4Dmgwc2iNoN4ZrgdZOY0rEGkHmDNawpq+UkmVChOHlufZOjeHJSr
-	 31qQF4pDPFxHPD3taA/l01DftYwRzkiMwy6T+5gjDoJTWCTwaFSS4/IFE6i6pPP4cyaPp
-	 P1+ayH+3KCH/EteiLr/boRTgzNMqm2hTJDu3h1trxqNpRQXybQeWBUhUP7oNhae4R2vqk
-	 PGt2CYLcvwUAZcCAx3s4yTufocJLphlM74QzWSIQ0roxb/tnSXQEdQbaaqJbajleGTg==
+	t=1797233350;
+	b=KZpr5Sln4aQc9kscqQtg1Q+C5Oz8f2/9HyR53Al9rv7TZqA+wxu6m9DQlC5Iz2TRnZXd
+	 ADjzxKFb42r2lVlij8Qs/kdXuYj2hDb6wZOyC6gyG/a0+znffAfwH4kvLLSBIVZNzBGPe
+	 v7ws4DPTQBc2rxQJeB8SmPIVQXC4lsWVY/6xPbcRyQZ4a7EZqyWfcEsdE1tGsWWMp+BgV
+	 Ya8qB2GchEt71MfnKvPCytPb19o6lWO34iKNzTRUt8qX5tKhAGtSXpr8ATHQOloWW020/
+	 93uemcGH3uxYtRZBK8oxPCkcuG1SZmSdNuxgvwOTKxzT6CYUeQDpayJe5a6xIF8bxVQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797233354;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797233350;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
-	bh=gU2b3YTNGbWEQOZqXzED8x+S/r1dGgZscPyxyiV/EOk=;
-	b=LGe0fk9gSPPDYAvKhCsbbN0GepL3PQPvOQJtY0+8Z71OafjlQA6hXclzsQZUjhzFhh7i
-	 5H+wh4uRIf0oPBQ9A0vDzddRkaZsAlExm0JjttMp1bdMCssg4gBEend6Lawy6od1tIOyO
-	 cnhH7bVTlWvQ2S2A5lcLekWQy5Loi4xDi2IdwnwtTJ69Chmhu9+QNZMVfpYjeNh2npD9P
-	 Rp5C4Eui+MUM9ckwQ6XBsyV6uKmvp2TrX+iEAG79ZIeKOw7KQ98Ry/Tmqgby14/9uo69y
-	 IFE3vpgljvO2LL2xF3Gfrr8NmYack4jLrkg+S8uL5bJgM3vgyfJGGNhbu7yBJiMIy2w==
+	bh=yUH85++ghu8R/vx3BsB9A1Hd6YU+QjFy0Ltxsn4fmUU=;
+	b=Xi7lfj8Ry367nReqQcH8j8Y7cgQQtEIZvxlSLOqtYMI/WKLpVxwSyZpQdj6C8FGDwG3/
+	 dIRkFY/J0hS9XBKAk295C9Wgr54aM86XxnCRv2ALdKDhmODF596FSka0CJblFEuK9CL+L
+	 OfN/40S2bOHVa+jkLBL73oPH42PPEXCH+MLRqa+qDwrlbAEU51A83YgmM3UC3S4MS3MPz
+	 hRY6mW+H++e1aXzmGFiFHl1p821TVCjwCzSerzOVML9A6AjWx60FoNpjcAUfxdRT+VuQ1
+	 xGMFksmM1W1nmNwMGlOEACN/i/aaD4KKgvkGld6vVT0PkB70CTfgURYpo3BL1gfEcWQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=DPslnQo4;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=oDv4+AJD;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2BA9160A6F75;
-	Mon, 14 Dec 2026 07:29:14 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0653060A2618;
+	Mon, 14 Dec 2026 07:29:10 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=DPslnQo4
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 7A2261F01572;
-	Mon, 14 Dec 2026 07:29:13 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=oDv4+AJD
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 55F811F01568;
+	Mon, 14 Dec 2026 07:29:09 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797233354;
-	bh=gU2b3YTNGbWEQOZqXzED8x+S/r1dGgZscPyxyiV/EOk=;
+	s=k20260515; t=1797233349;
+	bh=yUH85++ghu8R/vx3BsB9A1Hd6YU+QjFy0Ltxsn4fmUU=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=DPslnQo4W2rV/y+mptQwduRjUWcBTPaCyCmo7i6pQWDNiy98VTGpaj5sp7Ml7wImJ
-	 A6mHqdaWmfWltuu7lAojP2LvB9XxpeUpzTZXcsGpGxrbQgGm4uKHHLEjU0Yia+GK7a
-	 Qlpr9tg3v+69wSX1UD8hgigYgTPa1GsjFaXT/BsbXRVIIbYdHh/xeFAavf5eZLaCfU
-	 6fGvT6moPEA6Oj+M2MtxHTUd+KnlV6jEL8QViVYllDvzzihgAB7Vg9PycLZtsSNdIw
-	 bkrk4Xp7GHgw2ypQs4lTJtMconRxfn0JOcqW5zgw1aKPLU5Uy24csmq0V6dI9gCnim
-	 0VU9fSFMGJIpg==
+	b=oDv4+AJDwWBj9ul7zmZIZwvLZRDdlr28GChScRyCpC2ttyigwrICUGQc4AC2D5Abw
+	 PFRyeppTd/wi0ps85VMmnCG/1aKzYyH+2nG1OXRYGFizuM8vdJYNXliKtp0xivn+CQ
+	 MXMxu4lS4pT15w12SXBHHoJKyuxmEIMryTgh4Cwc/OUExw4Tq4Iz8CnsaeNC41qVNW
+	 ZSe3t5NdbukLWkDtQ5/skXm2sGLr5AMeAC1MW++aetuQxiSwhDOIe81rP6R0xEvkAG
+	 LkNU7v5r2YdpfBeRT8JK53pEAKPyRLTnCiY5u46OoPClhgxI9apqZ6ELOCZT1gCDBc
+	 a5+dqxJvwZLzQ==
 From: Josh Poimboeuf <jpoimboe@kernel.org>
 To: x86@kernel.org
 Cc: linux-kernel@vger.kernel.org,
@@ -55,9 +55,9 @@ Cc: linux-kernel@vger.kernel.org,
 	Herbert Xu <herbert@gondor.apana.org.au>,
 	Miroslav Benes <mbenes@suse.cz>,
 	Petr Mladek <pmladek@suse.com>
-Subject: [PATCH v5 05/22] arm64: Rename TRAMP_VALIAS -> TRAMP_VALIAS_ASM in asm-offsets
-Date: Sun, 13 Dec 2026 23:28:20 -0800
-Message-ID: <411d228149173948c96f7c34d07d5e35994ddf36.1797232818.git.jpoimboe@kernel.org>
+Subject: [PATCH v5 22/22] klp-build: Add arm64 syscall patching macro
+Date: Sun, 13 Dec 2026 23:28:14 -0800
+Message-ID: <be0790732a9e9c69f465b0543b91cc69c5ad02f5.1797232818.git.jpoimboe@kernel.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <cover.1797232818.git.jpoimboe@kernel.org>
 References: <cover.1797232818.git.jpoimboe@kernel.org>
@@ -71,64 +71,47 @@ List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261214072820.Air6hHri_uAwTWfP3_786zbNP-56j-rGE-Zrdz6Ot2E@z>
 
-Rename the asm-offsets TRAMP_VALIAS macro to TRAMP_VALIAS_ASM, following
-the naming convention already used by PIE_E0_ASM and PIE_E1_ASM.  This
-disambiguates the asm-offsets-generated constant from the C macro of the
-same name defined in fixmap.h and vectors.h.
-
-This is needed by a later patch which adds new includes to asm-offsets.c
-that would otherwise conflict with the C version.
+Add arm64 support for KLP_SYSCALL_DEFINEx(), mirroring the arm64
+__SYSCALL_DEFINEx() pattern from arch/arm64/include/asm/syscall_wrapper.h.
 
 Acked-by: Song Liu <song@kernel.org>
-Reviewed-by: Miroslav Benes <mbenes@suse.cz>
 Signed-off-by: Josh Poimboeuf <jpoimboe@kernel.org>
 ---
- arch/arm64/kernel/asm-offsets.c | 2 +-
- arch/arm64/kernel/entry.S       | 8 ++++----
- 2 files changed, 5 insertions(+), 5 deletions(-)
+ include/linux/livepatch_helpers.h | 20 ++++++++++++++++++++
+ 1 file changed, 20 insertions(+)
 
-diff --git a/arch/arm64/kernel/asm-offsets.c b/arch/arm64/kernel/asm-offsets.c
-index 9d603317eeb99..ae9afeb0dfbfe 100644
---- a/arch/arm64/kernel/asm-offsets.c
-+++ b/arch/arm64/kernel/asm-offsets.c
-@@ -154,7 +154,7 @@ int main(void)
-   DEFINE(ARM64_FTR_SYSVAL,	offsetof(struct arm64_ftr_reg, sys_val));
-   BLANK();
- #ifdef CONFIG_UNMAP_KERNEL_AT_EL0
--  DEFINE(TRAMP_VALIAS,		TRAMP_VALIAS);
-+  DEFINE(TRAMP_VALIAS_ASM,	TRAMP_VALIAS);
- #endif
- #ifdef CONFIG_ARM_SDE_INTERFACE
-   DEFINE(SDEI_EVENT_INTREGS,	offsetof(struct sdei_registered_event, interrupted_regs));
-diff --git a/arch/arm64/kernel/entry.S b/arch/arm64/kernel/entry.S
-index 7bfdc8dbfc79d..089bb899c671a 100644
---- a/arch/arm64/kernel/entry.S
-+++ b/arch/arm64/kernel/entry.S
-@@ -102,7 +102,7 @@
- 	.endm
+diff --git a/include/linux/livepatch_helpers.h b/include/linux/livepatch_helpers.h
+index 99d68d0773fa8..fe02c7b2f769e 100644
+--- a/include/linux/livepatch_helpers.h
++++ b/include/linux/livepatch_helpers.h
+@@ -72,6 +72,26 @@
+ 	}								\
+ 	static inline long __klp_do_sys##name(__MAP(x,__SC_DECL,__VA_ARGS__))
  
- 	.macro	tramp_alias, dst, sym
--	.set	.Lalias\@, TRAMP_VALIAS + \sym - .entry.tramp.text
-+	.set	.Lalias\@, TRAMP_VALIAS_ASM + \sym - .entry.tramp.text
- 	movz	\dst, :abs_g2_s:.Lalias\@
- 	movk	\dst, :abs_g1_nc:.Lalias\@
- 	movk	\dst, :abs_g0_nc:.Lalias\@
-@@ -638,10 +638,10 @@ SYM_CODE_END(ret_to_user)
- #ifdef CONFIG_QCOM_FALKOR_ERRATUM_1003
- alternative_if ARM64_WORKAROUND_QCOM_FALKOR_E1003
- 	/* ASID already in \tmp[63:48] */
--	movk	\tmp, #:abs_g2_nc:(TRAMP_VALIAS >> 12)
--	movk	\tmp, #:abs_g1_nc:(TRAMP_VALIAS >> 12)
-+	movk	\tmp, #:abs_g2_nc:(TRAMP_VALIAS_ASM >> 12)
-+	movk	\tmp, #:abs_g1_nc:(TRAMP_VALIAS_ASM >> 12)
- 	/* 2MB boundary containing the vectors, so we nobble the walk cache */
--	movk	\tmp, #:abs_g0_nc:((TRAMP_VALIAS & ~(SZ_2M - 1)) >> 12)
-+	movk	\tmp, #:abs_g0_nc:((TRAMP_VALIAS_ASM & ~(SZ_2M - 1)) >> 12)
- 	isb
- 	tlbi	vae1, \tmp
- 	dsb	nsh
++#elif defined(CONFIG_ARM64)
++
++#define __KLP_SYSCALL_DEFINEx(x, name, ...)				\
++	static long __se_sys##name(__MAP(x,__SC_LONG,__VA_ARGS__));	\
++	static inline long __klp_do_sys##name(__MAP(x,__SC_DECL,__VA_ARGS__));\
++	asmlinkage long __arm64_sys##name(const struct pt_regs *regs);	\
++	ALLOW_ERROR_INJECTION(__arm64_sys##name, ERRNO);		\
++	asmlinkage long __arm64_sys##name(const struct pt_regs *regs)	\
++	{								\
++		return __se_sys##name(SC_ARM64_REGS_TO_ARGS(x,__VA_ARGS__));\
++	}								\
++	static long __se_sys##name(__MAP(x,__SC_LONG,__VA_ARGS__))	\
++	{								\
++		long ret = __klp_do_sys##name(__MAP(x,__SC_CAST,__VA_ARGS__));\
++		__MAP(x,__SC_TEST,__VA_ARGS__);				\
++		__PROTECT(x, ret,__MAP(x,__SC_ARGS,__VA_ARGS__));	\
++		return ret;						\
++	}								\
++	static inline long __klp_do_sys##name(__MAP(x,__SC_DECL,__VA_ARGS__))
++
+ #endif
+ 
+ #endif /* _LINUX_LIVEPATCH_HELPERS_H */
 -- 
 2.56.1
 
