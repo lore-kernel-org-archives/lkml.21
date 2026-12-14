@@ -1,88 +1,101 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.43
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797260529;
-	b=m58nx6o/PU+buF75WDyapdh4fvRBrNXz/Bisf5GUMioIODnQY8OooMwiVoO/OQLY5E3r
-	 qA4zu+aQuNJbHgd4PhhRAvb9T+MYiyYZ1exfQ+wOk3p8f40yz+aIrLlBlq7O5vIEotCSK
-	 WWRK0KE89Ei9D09hsiddlztAcvmJ5xwP7efvXoq70qU9YjolTRpXZTZLuDmUyyMJMPf5J
-	 g+b2q7eEfSSRgTa2VE58Zrz4uBGqC2XuOnrSxtwcl2osgSDdFRQQvRA5yYg4COEBrBlao
-	 a06pUYB//BFYRXhPIp9k+28RWDaTANje+SWDcP0PzcopIwGF/drOVgKJ/qccE5MVLqQ==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797260529;
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.128.179
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1797260530;
+	b=Qgo1OyKMOGAOVsNqaicfGdpJq2Z7pYmkzIFQaE871XS5fT9OhqeMYSTI6BcqE/c///JG
+	 iD4Eyi5O2/mD0uP4sYs4w/AJePgBQ66YZWNX8dmUIa1Ae/9aw5wXopHoE/Yuxqoi42qPb
+	 4aj5bBasB+Zhg1/hXZootMPFUSbmrlbd3uWwIJJicLHBpqbWTVnamiPOdmUUtGvYiqki1
+	 UUA0Vx+Otev2jrPuRp88kRX6F2MKgQOXOpPRfpCxJ90vt9eoKD2issxmC7mdyq9JZKgEY
+	 oUcx3UeIKcIsIfB20fZyrDlaGKGIyswx1J9cGkC2isZtTp0I727MFrKZBEF0fLAyN5A==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797260530;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:Date:Subject:MIME-Version:Content-Type:Content-Transfer-Encoding:
-	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer;
-	bh=PVoPT7m0nDpfolvA42Q4lUP/tawHFelgWyzWUE2nmE4=;
-	b=KSAYe7NfSdUKAT9lx6pgCxl4JtelaUIfIKOZTa9vv4pHZhYvq1I5rAxL8K0U6gfyGYs1
-	 7h5W93lWL3MA2nTp+tlJEZbAg0sjuhAdVphsY4en0qN1GGM0OICzPxymlkvvc72MtFn9a
-	 EuqZzZiof+ohrcmLi2iWUJXkqbzvXzv8QzviEaetvMWaBYsvX0rgxL0yOaVagaoZcvia6
-	 6Wv/J1alzTwT6NqNrtiOK1+yiY3IcRYn/QIgtqCSOU9LpyYQg7kUpHbm971T9YVsnzveI
-	 tqWJvGrqqi0R4haio1dUFSCOmtKqydL/Il3JMVTZXZ02pp+qYX5UZBaAInzDdJ6abFg==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linaro.org;
-	spf=pass smtp.mailfrom=linaro.org;
-	dkim=pass header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=zUHrqF6J;
-	arc=none smtp.remote-ip=209.85.128.43
-Received: from mail-wm1-f43.google.com (mail-wm1-f43.google.com [209.85.128.43])
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
+	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
+	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
+	bh=hJjsui/igxqCFUx2yqNxJDFrrSelIeBrG9xrsqQBzjY=;
+	b=mNK7aujQado6F7dkXv82oP7yIZ/xpoNRoCZZa/JRpkNVpMvaXHfYLx9PFJcGbygCJo2J
+	 5ScYJtAl6eWMLLFgI9CVdx/HpvdAdrMGBXXfb090xB7Tu7z51fDedpg0OBhDaMFYlYYNv
+	 so8LgA3IFtVnwbFXuFTLWMMpAP91jt+yJr8quyFaj6aQGkRLXtPOX6T9pchp+QgvyLxgS
+	 a8w+FIL+4BSQrj0bfUKTk7D2ILhGdYRYwYHo87Px+xMbVzTmN6/OiOH9t3lIlAo85ct96
+	 UISH4Kl7fhICiEMy7D4fghNqO9wqnC1HXczfDadeaPuIWMooVgr3P8R1euAOI1J6Hug==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Z0CfaDJL;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.128.179
+Received: from mail-yw1-f179.google.com (mail-yw1-f179.google.com [209.85.128.179])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 89DFB606A338
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AA604606A6A7
 	for <linux-kernel@vger.kernel.org>; Mon, 14 Dec 2026 15:02:09 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 89DFB606A338
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linaro.org
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linaro.org
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org AA604606A6A7
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=zUHrqF6J
-Received: by mail-wm1-f43.google.com with SMTP id 5b1f17b1804b1-4bba60271d7so29813785e9.2
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Z0CfaDJL
+Received: by mail-yw1-f179.google.com with SMTP id 00721157ae682-8b4fb5d96b3so1484917b3.1
         for <linux-kernel@vger.kernel.org>; Mon, 14 Dec 2026 07:02:09 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1797260529; cv=none;
+        d=google.com; s=arc-20260327;
+        b=qq2ld1Fztz5mBrgc/LVqqSlA8W89+CSoc0oguhZi2isxGc6TSO3c9UNWxUwPPkljfF
+         GQHgiK/6pLCLkvclLKSUvVZJZyp/qdUelZNeScBmOoxVxsmRnOf/bYjgzZ0aXt+rtKHm
+         XLHjEOEVG3QHp+fQ5T0AWo8dV+C6HW8P04xMlDQFoDlRCV25bU8hVMpth2R/SIt5r/id
+         Xht7/ybCap9G+1yDPUTd0+weZjr+QBw6Jz2kTYQSW3Rs5D5BxBBS7kG4KvHT6VQYu9ak
+         JNcJfbuDe3lbvgXwDlParvlAaYPcvQqpanJCQt4PAnzgWk5sOgWjmqMMB8v7aqE2fpbz
+         yKZA==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=content-transfer-encoding:cc:to:subject:message-id:date:from
+         :in-reply-to:references:mime-version:dkim-signature;
+        bh=hJjsui/igxqCFUx2yqNxJDFrrSelIeBrG9xrsqQBzjY=;
+        fh=thhHgJmRPUlqLyAKUk1RR1bxdZRn0rqLsGTpP4l8pmo=;
+        b=FK87owPDJcZLahOs7XR3op7scU1ZeO2YCtu6ULqvgToomBjhbFC+tNTKIJwYqT8+hQ
+         LI9ORX0XcVUhcdAqf1NbtGfHU6hx2xMALSa5BRCe2qiXBauuz84wZs/wM9ACKtOYVnPi
+         uh20ipff83GOTMZlpV8Yeldvr+mDOrzOpwsERG3/BXzwx22Y2KjmtPx5wAEjlTNovMd4
+         p/sBcXSLu7oVhlpvLI0CRCCSgz/pCYp/40WSinqLrbpwlsCnP+Ddn2Nj0VyVvaAzF1q5
+         kDEnIYem4RmYK3Qp4AsUDfpzj1aGqhYSpjkfZJWhMzKrAI/gQKxcU8eZxZDKktPg8gXv
+         AQqA==;
+        darn=vger.kernel.org
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=linaro.org; s=google; t=1797260528; x=1797865328; darn=vger.kernel.org;
-        h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
-         :content-type:mime-version:subject:date:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=PVoPT7m0nDpfolvA42Q4lUP/tawHFelgWyzWUE2nmE4=;
-        b=zUHrqF6J/q3IMIJAi4vCylIsTKaIZffkQVm2GAfwbTkvA9QrsKUY9RND/YaSgMmoCE
-         O3Wj38njZlkqwWR2k+UF5WD8kC1EwjTfZoTDXx8T2XHGCxFCXd1Su30nI7xYZNkNoD9O
-         yHSQfMlQEej1R0DBaU8dw4aVRSQIxLAnSZVsdRKeZdAjYPwwEa56omM+bXZs2w0TKf31
-         bCJqvQMZo6T2bxlLlP/l0lV2QpgSNxqJCHJ/2v0M2Gp84+If2LLDK0OZz/LEzYKg6qYi
-         tRP9hLrNHenAKvCcoLDDduQkApAmL8+zzYTePh8E1phkxixIL7pMgSTuRhkWKigNT96h
-         fJ2g==
+        d=gmail.com; s=20260707; t=1797260529; x=1797865329; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=hJjsui/igxqCFUx2yqNxJDFrrSelIeBrG9xrsqQBzjY=;
+        b=Z0CfaDJLIJSQCL4ZoOblbd93y6ShKmnmsR1+gHtkZXI7iWJqXTD/sB3cHJP7UykUpK
+         cQqf5SxnWXr8ROau2rHTn87TNuf1PyTRB8txZfoDFkYFBcWt7Dv7fIIMBpfAJF82r0nF
+         fxAR3XWqOgdQCzrn6xbJBy/4hFe2IKI3rqV66l3MSyFLDCILv8OhxZY3l7herbckp34b
+         Y35H7Yk3N4VRCIeVosl482VxRKymTJL9VAHK4MhaQOUeLTworXNHIaQsaHSAQLVSrG8T
+         sWazzoLPUloQaRRpv0OZ7OIvPJW4reMSLndXKI2otDuprhdvuqgKwt/cuPVtuZgtPBx9
+         h5ZA==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797260528; x=1797865328;
-        h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
-         :content-type:mime-version:subject:date:from:x-gm-gg
+        d=1e100.net; s=20260707; t=1797260529; x=1797865329;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:x-gm-gg
          :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=PVoPT7m0nDpfolvA42Q4lUP/tawHFelgWyzWUE2nmE4=;
-        b=hyAGFudJZnYmiB2OH+Z6ARDSFgW4kQlbvGwBldptteEZbStG+5bAzjZOUyCmyDfrni
-         WwOmaO5KO0gQWMM8aVb+0IWv7c+mXjXvn3SPZnLZwDs97wRd0HdoZlt15WHNNOTKRxWI
-         2iRuJPsx3oG9+oBFA4yZZ9XLwrwrxsN8x1NCDbiKCegXaVMLUtTfukRlSBQ9K2We6u/s
-         4xHl8NYqicd30G5NJD1F3Osdp9/JpIdazXNw+oxtnW12xdgCyrdPvA3oiPLFckhNz+S/
-         RR8zYd57I6taVvx8BI5T1v2Sm29qd1zz9rOWW7hAVqbJOcD5kfzE+GqHwS7kqwx4RQ8I
-         Ddpg==
-X-Forwarded-Encrypted: i=1; AL+hErGaubPNgMG8heFXnxAged0VnzsZycsbJ8ZC2RhZT97PmEeFQuoeZvLNltOL7OeYvBWQ/LgcWR6dqRRURZo=@vger.kernel.org
-X-Gm-Message-State: APuU4Z/jOARjRC6CSfjqASbgryuxThoj+HlIOcCGA8DeWijrgnA0ndS9
-	7QiokVpWdhyCDjotrNSdPyZJuhELbCIUDyeF0EqGgOQ42TL2O4ZB+e+hWVSfdg9LmMk=
-X-Gm-Gg: AZFdTZfcDhL27DJ7IDogdxDRWciCqHDZBN2cjhnyS+s6Q/BmQXhGSwVARJgype37M/q
-	OCx69kgoeDP8IeOIZNgyLDIgk3K45bOr69gqHFST14IOhEDHsVk3GWjKbV6a/J/cIkVe+qwzbI0
-	DTTzhi01KNsnw7L+Nbv/t5JdD/AwnQS7TX/9fQkx+iWeW04grO/7Yiw8wP+2hY2nxYxqaJH2O4u
-	CeMGrvUoWAxNXSjh87acXc2U9bTq6cDCKX/aYIGUo8V+uYnLEbU2+ssY4tg36w73x/Px4Sn+v//
-	na+jkPq0m6N4bSx8JyhpojhPSJj61yltiWtnC4HhGP59odPU7uilrFfwZPLgRsp15iFgBNsaQ49
-	/eBx14h0KObXvlBkUYUW9nZS196nG9eymnF+rjKUiQewibIb1qAukQCmF/VjlESlK+Umae+zLU5
-	mwuKtr3E3ivouwbahe7jAj2FBLUjkIa03xba1FVovm0lljjeebfhlBZwMSxluqy6oYwyOsQBg0O
-	1YOi1tBvCjANpsLjNj7aPy09/OdYZAJwmwpGsmDe394Rw/efKK07e4i5y1uxwjb2BQhRlATK3tl
-	9/0O/jfUab2urrrxXs/Q/yOF9+JACmUT
-X-Received: by 2002:a05:600d:82d3:b0:4a4:4d57:8487 with SMTP id 5b1f17b1804b1-4bc3686ef7dmr124823615e9.5.1797260527941;
-        Mon, 14 Dec 2026 07:02:07 -0800 (PST)
-Received: from pop-os.local ([37.18.141.193])
-        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bd897a1a2csm4641255e9.10.2026.12.14.07.02.07
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Mon, 14 Dec 2026 07:02:07 -0800 (PST)
-From: James Clark <james.clark@linaro.org>
-Date: Mon, 14 Dec 2026 15:01:09 +0000
-Subject: [PATCH v3 04/36] perf cs-etm: Disassemble from the same kcore that
- Perf decoded with
+        bh=hJjsui/igxqCFUx2yqNxJDFrrSelIeBrG9xrsqQBzjY=;
+        b=XznNIh8gf2ubt11jSBYOoM5Z6dwDWd375dYabm/Sn3wbIhgYzqDc3crbt0Q85WxsxM
+         smb1iFC989uJyXyprpmyT1wR4vOh/U2NhS6QLFAAgl9ft+LxJNp3X/5caGjLrPhQ+ROD
+         2FEcvQvc+DQpLEKMsodTsyVXTslNNSxmKc+KlZXeoyGfnq+QMWxiMFx0LQfGQZBOakqz
+         AY44Jswh1X/UdtYw7clUoJI6iCyHXK4mg6s1ccN5qts33DuAnU30aHbQMLpa3nwhWcTa
+         aHozFEoI4bOr6AeipuALDmkcUnO2c7d0m1yhecISA7H4l+CrgVU0D9/c3d07AUHjBkK1
+         akUA==
+X-Forwarded-Encrypted: i=1; AL+hErEo2arahYVN/BkfbrimnUWbWFyDQd/jxjxyGhnuU/XT0Dx02No7Hvowi78AhQ/Mxi5Su/TvvZMSIhDaJJM=@vger.kernel.org
+X-Gm-Message-State: AB4q+uEh26KZJdkcF6NlPKZGuX430d4F+7kmp/RnCwqlLRzGjcpVFHLM
+	WYimArOkG+dequUWPV/g6wljag0hrzyefn7l3aUMoIb1Irag/ZOxBikvVMy4P1FLbQqX/6YhfYm
+	dahdErnvbpBrz9lOhGfuWMFtPinb5KomQ9A==
+X-Gm-Gg: AZFdTZfhfOgekS3ASDzsoVimtQTybB8mkGvs6dvJymE1g/TfX6Ha+zF6R0+4UhBdvfx
+	G3a+d7r5V6GIDn3ovL8r/cPOPpcjqkcaD7aFrDNqQ0cZgjdhukXLu4haKs7gK4CcI8Gi3ZuylDQ
+	DbRP/OA8OfxoL6rx8MIIFMj6KH7+x2oaFT5P2KvgyarpWO41FWMrdBWDvcQZnpj4lVfQK+vxUpm
+	IffqhGlUuhvLeTARdH1G7lngZQ6gk1Q2ml6mFb5pxMduL3EqYTQF/sC+oLFpzh6IjDCuibw4AeG
+	RBM/lOgUfaTn8IN6Xui12jqf3IFPlm4WoV0h78LWZC1B3hsfe7de0SgvrrmlqSLgvcjL52mm5sP
+	TtFnPktgiuxJYrEitbDmr8YUF+716pbmI6bRWlTB5UE0rQ9W78uyRabW1aXliCyQPVhivbV28GX
+	KFFL6hGncN+x8HlN0AFvQmCKuB4PVtP2ihw+SoZ2vb0gZb1QVJpzSr8D6rFDI=
+X-Received: by 2002:a05:690c:370a:b0:8b7:31e9:68cf with SMTP id
+ 00721157ae682-8b7a0c9e74dmr1048027b3.28.1797260527531; Mon, 14 Dec 2026
+ 07:02:07 -0800 (PST)
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -92,78 +105,93 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-Message-Id: <20261214-james-coresight-jit-v3-4-ded477841da5@linaro.org>
-References: <20261214-james-coresight-jit-v3-0-ded477841da5@linaro.org>
-In-Reply-To: <20261214-james-coresight-jit-v3-0-ded477841da5@linaro.org>
-To: Arnaldo Carvalho de Melo <acme@kernel.org>, 
- Namhyung Kim <namhyung@kernel.org>, Jiri Olsa <jolsa@kernel.org>, 
- Ian Rogers <irogers@google.com>, Adrian Hunter <adrian.hunter@intel.com>, 
- Suzuki K Poulose <suzuki.poulose@arm.com>, Mike Leach <mike.leach@arm.com>, 
- Leo Yan <leo.yan@arm.com>, Amir Ayupov <aaupov@fb.com>, 
- Suyash Mahar <smahar@meta.com>
-Cc: linux-perf-users@vger.kernel.org, linux-kernel@vger.kernel.org, 
- coresight@lists.linaro.org, James Clark <james.clark@linaro.org>
-X-Mailer: b4 0.16.0
+References: <20261212-bt-phy-fix-v1-1-f876603b5d19@lvkasz.us>
+In-Reply-To: <20261212-bt-phy-fix-v1-1-f876603b5d19@lvkasz.us>
+From: Luiz Augusto von Dentz <luiz.dentz@gmail.com>
+Date: Mon, 14 Dec 2026 10:01:55 -0500
+X-Gm-Features: Aa3M54q937GJARaIOulGbJfdt7ksPYsWBbF4pxAcsNpQj3Zt6H_e4byFTve2tZs
+Message-ID: <CABBYNZK2FUK3hg7CPjYjzcSeXHs18_D-cYpsqMLxhf7HUg0qzA@mail.gmail.com>
+Subject: Re: [PATCH] Bluetooth: hci_sync: skip LE Set Default PHY if only 1M
+ is supported
+To: =?UTF-8?B?xYF1a2FzeiBMZWJpZWR6acWEc2tp?= <kernel@lvkasz.us>
+Cc: Marcel Holtmann <marcel@holtmann.org>, linux-bluetooth@vger.kernel.org, 
+	linux-kernel@vger.kernel.org
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
 
-When a recording was made with --kcore, Perf decodes using
-perf.data/kcore_dir/kcore, but get_dso_file_path() in the disassembly
-script ignores it and uses a vmlinux from the build-id cache or the
-standard vmlinux paths. Fix it by using the kernel DSO's path when Perf
-loaded a file for it, which is the kcore for a --kcore recording.
+Hi Lukasz,
 
-The test already used --kcore, and now that this works automatically,
-drop the unnecessary -k from the perf script part of the test. Also
-update the script's usage documentation to remove it.
+On Fri, Dec 11, 2026 at 10:58=E2=80=AFPM =C5=81ukasz Lebiedzi=C5=84ski <ker=
+nel@lvkasz.us> wrote:
+>
+> hci_le_set_default_phy_sync() sends LE Set Default PHY whenever the
+> controller lists the command as supported, even if the controller has
+> neither the LE 2M nor the LE Coded PHY. All it could set then is 1M,
+> which already is the default.
+>
+> The BCM4345C5 on the Samsung Galaxy A6 lists the command as supported
+> but rejects it with Invalid HCI Command Parameters (0x12), even for a
+> plain 1M request (all_phys 0x00, tx_phys 0x01, rx_phys 0x01). Its LE
+> features are ff 00 00 08 00 00 00 00, so there is no 2M and no Coded
+> PHY. The init fails with -EINVAL as soon as the controller is
+> configured, and the controller is closed.
+>
+> If the controller has neither the 2M nor the Coded PHY, skip the command
+> the same way it is already skipped when the controller does not list it
+> as supported.
+>
+> Verified on a Samsung Galaxy A6 (BCM4345C5) running v7.4-rc6: hci0 stays
+> powered with a configured address, and scanning finds both BR/EDR and LE
+> devices.
+>
+> Signed-off-by: =C5=81ukasz Lebiedzi=C5=84ski <kernel@lvkasz.us>
+> ---
+> This came up while bringing up the Samsung Galaxy A6 (Exynos7870) on
+> mainline. Without it the BCM4345C5 controller fails to initialize, so
+> hci0 is closed and scanning does not work.
+>
+> HDT is configured by a separate init step and is not touched by this
+> change.
+> ---
+>  net/bluetooth/hci_sync.c | 8 +++++---
+>  1 file changed, 5 insertions(+), 3 deletions(-)
+>
+> diff --git a/net/bluetooth/hci_sync.c b/net/bluetooth/hci_sync.c
+> index ece4d8e44713..cc0abfc6a3d8 100644
+> --- a/net/bluetooth/hci_sync.c
+> +++ b/net/bluetooth/hci_sync.c
+> @@ -5739,9 +5739,11 @@ static int hci_le_set_default_phy_sync(struct hci_=
+dev *hdev)
+>  {
+>         struct hci_cp_le_set_default_phy cp;
+>
+> -       if (!(hdev->commands[35] & 0x20)) {
+> -               /* If the command is not supported it means only 1M PHY i=
+s
+> -                * supported.
+> +       if (!(hdev->commands[35] & 0x20) ||
+> +           !(le_2m_capable(hdev) || le_coded_capable(hdev))) {
 
-Signed-off-by: James Clark <james.clark@linaro.org>
----
- tools/perf/python/arm-cs-trace-disasm.py                      | 9 +++++++--
- tools/perf/tests/shell/coresight/test_arm_coresight_disasm.sh | 2 +-
- 2 files changed, 8 insertions(+), 3 deletions(-)
+This needs to check hdt PHY as well.
 
-diff --git a/tools/perf/python/arm-cs-trace-disasm.py b/tools/perf/python/arm-cs-trace-disasm.py
-index c74f42837eb8..edc375b97c98 100755
---- a/tools/perf/python/arm-cs-trace-disasm.py
-+++ b/tools/perf/python/arm-cs-trace-disasm.py
-@@ -28,8 +28,9 @@ Output disassembly with objdump and auto detect vmlinux
- Output disassembly with llvm-objdump:
-  perf script arm-cs-trace-disasm -- -d llvm-objdump-11 -k path/to/vmlinux
- 
--Output accurate disassembly by passing kcore to script:
-- perf script arm-cs-trace-disasm -- -d -k perf.data/kcore_dir/kcore
-+Output accurate disassembly of a --kcore recording (the recorded
-+kcore is used automatically):
-+ perf script arm-cs-trace-disasm -- -d
- 
- Output only source line and symbols:
-  perf script arm-cs-trace-disasm
-@@ -105,6 +106,10 @@ def get_dso_file_path(dso_name: str, dso_build_id: str, vmlinux: Optional[str])
-             or dso_name.endswith("/vmlinux") or dso_name.endswith("/kcore")):
-         if vmlinux:
-             return vmlinux
-+        # Use the same file that Perf loaded for decoding, e.g. the recorded
-+        # kcore. The name is only a path once Perf has loaded a file for it.
-+        if os.path.isfile(dso_name) and os.access(dso_name, os.R_OK):
-+            return dso_name
-         if dso_build_id and dso_build_id != "[unknown]" and len(dso_build_id) > 2:
-             bid_candidate = os.path.join(
-                 buildid_dir, ".build-id", dso_build_id[:2], dso_build_id[2:], "elf"
-diff --git a/tools/perf/tests/shell/coresight/test_arm_coresight_disasm.sh b/tools/perf/tests/shell/coresight/test_arm_coresight_disasm.sh
-index 404317c2b96f..bd207507da30 100755
---- a/tools/perf/tests/shell/coresight/test_arm_coresight_disasm.sh
-+++ b/tools/perf/tests/shell/coresight/test_arm_coresight_disasm.sh
-@@ -50,7 +50,7 @@ if [ "$(id -u)" == 0 ] && [ -e /proc/kcore ]; then
- 	echo "Testing kernel disassembly"
- 	perf record -o ${perfdata} -e cs_etm//k --kcore -Se -m,128K -- touch $file > /dev/null 2>&1
- 	perf script -i ${perfdata} arm-cs-trace-disasm -- \
--		-d --stop-sample=6 -k ${perfdata}/kcore_dir/kcore 2> /dev/null > ${file}
-+		-d --stop-sample=6 2> /dev/null > ${file}
- 	grep -q -E ${branch_search} ${file}
- 	echo "Found kernel branches"
- else
+> +               /* If the command is not supported, or neither 2M nor Cod=
+ed PHY
+> +                * is, it means only 1M PHY is supported and there is not=
+hing
+> +                * to set.
+>                  */
+>                 hdev->le_tx_def_phys =3D HCI_LE_SET_PHY_1M;
+>                 hdev->le_rx_def_phys =3D HCI_LE_SET_PHY_1M;
+>
+> ---
+> base-commit: 683a8aa7362c3f582dae07ffc7ffe2cfe8c6c845
+> change-id: 20261212-bt-phy-fix-7a8310192157
+>
+> Best regards,
+> --
+> =C5=81ukasz Lebiedzi=C5=84ski <kernel@lvkasz.us>
+>
 
--- 
-2.43.0
 
+--=20
+Luiz Augusto von Dentz
