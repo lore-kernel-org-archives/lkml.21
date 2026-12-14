@@ -1,116 +1,99 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.85.8
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=40.93.196.47
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797241410;
-	b=O7pvwbHXv1k2quCP60TK5PCngwDqNzTgMhh305flIuiccqK4/PgcgflQSv9F/e1nmfs1
-	 5ewImfebifiCVQDMTVGTmyxi29AJIfSuQyowcJxXs3i9BLhcpeCD0D7/xVcZ5XgL6zPmv
-	 jJsas0ajoPOe/ROgG646ywyeXzDvp1A0AvfUI83iX0hXR19flje3jVpLkfUISvzjonPi1
-	 +pKiVXSsWAdSmcwIvuL1qc//W1cZpOG2tsgJlesMK8fabl2JuM74LhMUay62dHTcPNOJC
-	 C1I8gEJGsV8+SpyBguJfo2MQFRsbeNcAexUXHOEz1Eyf37vrBSdP32oP5RDg/QlQRVg==
+	t=1797241407;
+	b=HujKK4Eg6llKh7hfsXXDtjYp95j5jcIYbDLdRQ9QD70v0tBcFb5OlQ/yrgDwegKH71Y1
+	 BCELwc9jlq7f8g3MyD9STIuMCgjNRlHmk5kB2DSv/3tOegG/33lRqiRpa8s9PaUEZMZD/
+	 rfX9gg2y5ezdT2lT9bCXo3/+0e41tf/1ni+732kVsmWAszDGuNhsQTZNQCPnjnyPIYtCP
+	 GJGNp2F30O9GzUbunLlhGa2mHC1okUZmtvM/tYNYehO8uo0qcUPKUrhbrAlPit13WCXSl
+	 43LmCOwxgHvN3n/0j0971n+BDts9LnquW+lf6qNh0Xf7QeLpfeQW6tH5czmSbZqFlhg==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797241410;
-	h=DMARC-Filter:DKIM-Signature:Received:Received:
-	 X-MS-Exchange-Authentication-Results:Received-SPF:Received:Received:
-	 Received:Received:From:To:CC:Subject:Date:Message-ID:X-Mailer:
-	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding:
-	 Content-Type:X-NV-OnPremToCloud:X-EOPAttributedMessage:
+	a=rsa-sha256; c=relaxed/relaxed; t=1797241407;
+	h=DMARC-Filter:DKIM-Signature:Received:Received:Message-ID:Date:
+	 User-Agent:Subject:To:References:Content-Language:From:In-Reply-To:
+	 Content-Type:Content-Transfer-Encoding:X-ClientProxiedBy:MIME-Version:
 	 X-MS-PublicTrafficType:X-MS-TrafficTypeDiagnostic:
 	 X-MS-Office365-Filtering-Correlation-Id:X-MS-Exchange-SenderADCheck:
 	 X-MS-Exchange-AntiSpam-Relay:X-Microsoft-Antispam:
 	 X-Microsoft-Antispam-Message-Info:X-Forefront-Antispam-Report:
 	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
 	 X-MS-Exchange-AntiSpam-MessageData-0:X-OriginatorOrg:
-	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
 	 X-MS-Exchange-CrossTenant-Network-Message-Id:
-	 X-MS-Exchange-CrossTenant-Id:
-	 X-MS-Exchange-CrossTenant-OriginalAttributedTenantConnectingIp:
 	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
+	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
 	 X-MS-Exchange-CrossTenant-FromEntityHeader:
+	 X-MS-Exchange-CrossTenant-Id:X-MS-Exchange-CrossTenant-MailboxType:
+	 X-MS-Exchange-CrossTenant-UserPrincipalName:
 	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
-	bh=/fE3Xp/AyW9WikobMYERtbwcQ6RKS+mrNwPSsEMvhWQ=;
-	b=O8U4zqeaPiMH22aGRdX2mF7w73oGEgfYhw95g1Y5NDxRjKOz2FuCR2X+PINj7vm8kXoI
-	 ET1eMfl4bjanD7wlNkv+K8Yh71e3riP3T7oTvREqUwHHvhtAgrJcfwxFxHqlc1/W2Qmg3
-	 3hM50nUmhWgtwEHieV1d8k/eIY2IXb5/KCVinc4EBjlu2sCj3z8cmYLtRthYNaL+SrpAW
-	 usPFaHQWj+2XQLOpOndH8V0PTu9rnPAg4aCPykotKAgJ8NSu9ie3OHe/BJ8hig4/ZAF3P
-	 ZVke2E+RSJm+0mpnP2WdO1O0MKZoyU6/+2t8O4awjeH0WpLiv/ca2WTMwasfNYpmi7Q==
+	bh=gzJEpSLpm90To+n71WfJQBP2YXl6yrBeWTkBfebv3R8=;
+	b=MpqCLjlGUGatPDsDy5TBjSiAhfR1Xjtht2GZqFfaG3wID0T8Hy9nUFSjDG5g00Iu2evB
+	 pxJjdGPNHUeIe4QoAV+rcyXEYbzcMfBdkTLQImNYzePIb/di1X1+nZySfJFQ9697EXeyq
+	 48zT301w97Yt2xYzVeDH11iTdX5rZfPe08LeYc4C38FYUHxgewDoFDQmwLPBg7KHeBW37
+	 za86vnZNMOQydhsXvMyfsqzKJsn321qQ7FRjHSJU5UTZ8/o/o6DlfHwjLcDPo+j9gK0wr
+	 RVpDzqDKd+6+htzGLwFeoE7kUAYhL3xHZjPU//cWx8ioOCzYKqyq4u6CYL5AkDVaX4Q==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=nvidia.com;
 	spf=fail smtp.mailfrom=nvidia.com;
-	dkim=pass header.d=Nvidia.com header.i=@Nvidia.com header.a=rsa-sha256 header.s=selector2 header.b=nTU1SL3P;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.85.8
-Received: from BYAPR05CU005.outbound.protection.outlook.com (mail-westusazon11010008.outbound.protection.outlook.com [52.101.85.8])
+	dkim=pass header.d=Nvidia.com header.i=@Nvidia.com header.a=rsa-sha256 header.s=selector2 header.b=o9Cl0mzk;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=40.93.196.47
+Received: from SA9PR02CU001.outbound.protection.outlook.com (mail-southcentralusazon11013047.outbound.protection.outlook.com [40.93.196.47])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BA142606A68B;
-	Mon, 14 Dec 2026 09:43:29 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org BA142606A68B
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7A70D606A32C;
+	Mon, 14 Dec 2026 09:43:27 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7A70D606A32C
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=nvidia.com
 Authentication-Results: smtp.subspace.kernel.org; spf=fail smtp.mailfrom=nvidia.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=Nvidia.com header.i=@Nvidia.com header.a=rsa-sha256 header.s=selector2 header.b=nTU1SL3P
+	dkim=pass (2048-bit key, unprotected) header.d=Nvidia.com header.i=@Nvidia.com header.a=rsa-sha256 header.s=selector2 header.b=o9Cl0mzk
 ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=rw1slxcIJv8iF/dwnXrVsG8yeggdyDAIKMTWYzSsMEg655wAxuafnih6XQMAz/cN7y/16uqnkt3yTcK+KLHyyUyBTu+ezxECveTaEhDNibgMK91+PJHlUFYcrURrd9bhQSPPmSbcquKALJofYLohLZ8UVwS56XyUCNkPvP/mQfYBOPihMhPvbUHFloIikKJvQAggI4gbnwyoknlc76X01Hq6w7RXuI8wnHRoMUgWQtSqTUhPU+8KJGNurZZhHQntv6z6HIcK9QPNhZsdUMI5Uv4aJeeqGNU77wwqnt80TimOqeMEeytJI5RIwD2j/bZND5ZbAnhN9FbsJVPuNz+pRw==
+ b=thrSOAN2ogk8KIw1dUMqmXzlqVS2xR+cJlyaDWYwgNMMjWyFT6FnXCHCX4c5vezHGh6vrPlqtZND3z0r096o1v6Ol323wTzGntFP+rPQFc28WzvObuGcLnRbUZ13lyjixlKFtUZBSAAHTvKV9bFq/Bzt0Dvi4QuzSCtQlQPySdehM8DNqc+WdINHrewdjpYkPtL3l0kdXNov8s2dd+X4mEsBTEvk6LPcbIhbp41KR2tnlm/BrbmyP52aFJ9y6F1QiJy1Kh3hmFQeGQUV1DBfbxCtcUiFnthc/QZeDdBRSq/SLO0YIQYG6bnVNPlnAgRoG7XgrdRqhPNrfoJhyO90xg==
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
  s=arcselector10001;
  h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=/fE3Xp/AyW9WikobMYERtbwcQ6RKS+mrNwPSsEMvhWQ=;
- b=CFu3+VGgjHOH/iij1O6xQXJfN09G4i2rkZMKMFVDigEtiJHZrxpCL9htvjjY4Pu3lchrXioBYDrwY7OYaJ4WGCl1yuSUUvlEDu72x1TYv0tjWX1i1IEE8telZ3Mt4JuuuvBaGBtiUoMARgItLStqCb/oQw1Q2scdvgCrUd3rF3PEZ6J3XDf6ktaNKzflM8WUXd3cf3zLnIs1RnUkkxuug94icPykY8KfBoPSEbZ4DMO6cesnGffqzfBTfku+teXxsd9bMSmIBx96tLkJJA5ivZO8FUCCPcqxZ1K8r37kCT2nvtmf0kpDYh+FPVCOyTV5F7zbgh9P86J6IGzFX6EKmg==
-ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass (sender ip is
- 216.228.117.160) smtp.rcpttodomain=lunn.ch smtp.mailfrom=nvidia.com;
- dmarc=pass (p=reject sp=reject pct=100) action=none header.from=nvidia.com;
- dkim=none (message not signed); arc=none (0)
+ bh=gzJEpSLpm90To+n71WfJQBP2YXl6yrBeWTkBfebv3R8=;
+ b=B40AlAlItQBJsyElVKMikgCMt9m++Rko3B76CSm1RemdfaGIUGLhq1ohgz5uhhBKyOtjG6xgmCOBJUgGsdD8G/+XwULSKe1reAIHyF8XJyNVlMgOaZ4lwnuLW07OsjI9AYmgCFXYfH40fAPpTc6w2VSlnsNVtqU85/HXqSF6YUKfX0OGjwWBOnvs2YF2ixO6id6eKVqRJw9uVVzdOk1b+HitB+A2Rs4SDQjGrZD62dkTAldqPO17vFJCcjbvdnIJYBdtWpiFn2qjoexrnBCwKRnoKp7KWIwOCB/rQfQwHQIh+vOdJfsE5Bu5Iw00G99bf23FNGyMFCU8v1DtRwGUBg==
+ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
+ smtp.mailfrom=nvidia.com; dmarc=pass action=none header.from=nvidia.com;
+ dkim=pass header.d=nvidia.com; arc=none
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=Nvidia.com;
  s=selector2;
  h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=/fE3Xp/AyW9WikobMYERtbwcQ6RKS+mrNwPSsEMvhWQ=;
- b=nTU1SL3PqwEjJuIPHpSkr4RUZ1sMUaCelGxWWoLTd14Ng85aVvJnJ1U0DThgvlnz+CczQsxLKcjFElEtgJEOmcx2trJQY56rOtytcBqf/MnEklMxsr3wmtJ5redrQN6QarRQvPKh7/j0Q6XZeAOcSejHnFkCeRaU8tlFYITPDHKFLEta5Q2ozg6QP7fzhhGIGG/Rnz8e0Zd7gaebD4Cz1Jbv4c6h98ojdm2QT4EEm2XfBxLZULXHWZv2ItIFgdAyrbQm47my8CDQOHu858UEf99VqNsekfk8I/5ESGBG8HaBeVoayn4KUagC7B9EEwnrDbJjzY50gwl2aCmSXLMc/A==
-Received: from BN9PR03CA0309.namprd03.prod.outlook.com (2603:10b6:408:112::14)
- by SJ0PR12MB6757.namprd12.prod.outlook.com (2603:10b6:a03:449::21) with
+ bh=gzJEpSLpm90To+n71WfJQBP2YXl6yrBeWTkBfebv3R8=;
+ b=o9Cl0mzk5yB+lm0GixjPIASW7pbz+GZiC7zYX8RPZ3L+M6FChB1AvjcyvYkfBju9Idho/bWn9GDgR1ASQ0OgomX+3bWM3lyL5LcV62uOKtEAA8Lx4lCeKXkBuzciEFFuK6nYYNEqV/032RP0Nug7dXv61etZRrcm993XKnv7ZrotH6kJfFNd3qfRgunfFI1pb4lmjnvzS/752aw96npmen8kCrtw734rrs/kdWbRtZCe+utQnnct5/gtsx6cN9vqzfSymIXG/Rsy/EFOBhVPiegGguWx7IkEflKFdj9LN8C8Obddl8W6c3oQSDIGp0moEtu//KxepJI6gZHuEjQx9Q==
+Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
+ header.d=none;dmarc=none action=none header.from=nvidia.com;
+Received: from DS4PR12MB033229.namprd12.prod.outlook.com (2603:10b6:8:50c::24)
+ by SA3PR12MB626779.namprd12.prod.outlook.com (2603:10b6:806:590::9) with
  Microsoft SMTP Server (version=TLS1_2,
  cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.688.15; Mon, 14 Dec
- 2026 09:43:23 +0000
-Received: from BN6PEPF00000076.namprd03.prod.outlook.com
- (2603:10b6:408:112:cafe::90) by BN9PR03CA0309.outlook.office365.com
- (2603:10b6:408:112::14) with Microsoft SMTP Server (version=TLS1_3,
- cipher=TLS_AES_256_GCM_SHA384) id 15.21.709.11 via Frontend Transport; Mon,
- 14 Dec 2026 09:43:23 +0000
-X-MS-Exchange-Authentication-Results: mx.microsoft.com 1; spf=pass (sender IP
- is 216.228.117.160) smtp.mailfrom=nvidia.com; dkim=none (message not signed)
- header.d=none;dmarc=pass action=none header.from=nvidia.com;
-Received-SPF: Pass (protection.outlook.com: domain of nvidia.com designates
- 216.228.117.160 as permitted sender) receiver=protection.outlook.com;
- client-ip=216.228.117.160; helo=mail.nvidia.com; pr=C
-Received: from mail.nvidia.com (216.228.117.160) by
- BN6PEPF00000076.mail.protection.outlook.com (10.167.248.203) with Microsoft
- SMTP Server (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.21.731.6 via Frontend Transport; Mon, 14 Dec 2026 09:43:22 +0000
-Received: from rnnvmail205.nvidia.com (10.129.68.10) by mail.nvidia.com
- (10.129.200.66) with Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.2.2562.58; Mon, 14 Dec
- 2026 01:43:07 -0800
-Received: from rnnvmail205.nvidia.com (10.129.68.10) by rnnvmail205.nvidia.com
- (10.129.68.10) with Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.2.2562.58; Mon, 14 Dec
- 2026 01:43:07 -0800
-Received: from vdi.nvidia.com (10.127.8.10) by mail.nvidia.com (10.129.68.10)
- with Microsoft SMTP Server id 15.2.2562.58 via Frontend Transport; Mon, 14
- Dec 2026 01:43:02 -0800
-From: Tariq Toukan <tariqt@nvidia.com>
-To: Andrew Lunn <andrew+netdev@lunn.ch>, "David S. Miller"
-	<davem@davemloft.net>, Eric Dumazet <edumazet@kernel.org>, Jakub Kicinski
-	<kuba@kernel.org>, <netdev@vger.kernel.org>, Paolo Abeni <pabeni@redhat.com>,
-	Willem de Bruijn <willemb@google.com>
-CC: Carolina Jubran <cjubran@nvidia.com>, Gal Pressman <gal@nvidia.com>, "open
- list" <linux-kernel@vger.kernel.org>, Shahar Shitrit <shshitrit@nvidia.com>,
-	Tariq Toukan <tariqt@nvidia.com>, Simon Horman <horms@kernel.org>, Mark Bloch
-	<mbloch@nvidia.com>, Saeed Mahameed <saeedm@nvidia.com>, Leon Romanovsky
-	<leon@kernel.org>, Dragos Tatulea <dtatulea@nvidia.com>
-Subject: [PATCH net-next V5 5/5] net/mlx5: nodnic: Add health monitoring
-Date: Mon, 14 Dec 2026 11:42:21 +0200
-Message-ID: <20261214094222.264902-6-tariqt@nvidia.com>
-X-Mailer: git-send-email 2.44.0
-In-Reply-To: <20261214094222.264902-1-tariqt@nvidia.com>
-References: <20261214094222.264902-1-tariqt@nvidia.com>
+ 2026 09:43:25 +0000
+Received: from DS4PR12MB033229.namprd12.prod.outlook.com
+ ([fe80::d666:2f16:7d21:b7f0]) by DS4PR12MB033229.namprd12.prod.outlook.com
+ ([fe80::d666:2f16:7d21:b7f0%4]) with mapi id 15.21.0709.005; Mon, 14 Dec 2026
+ 09:43:25 +0000
+Message-ID: <786ddd7b-9ef5-4a8e-b90d-91982e431e51@nvidia.com>
+Date: Mon, 14 Dec 2026 01:43:23 -0800
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH v9 1/8] fs/resctrl: Report a temporary RMID shortage per
+ CLOSID
+To: Jinjie Ruan <ruanjinjie@huawei.com>, tony.luck@intel.com,
+ reinette.chatre@intel.com, ben.horgan@arm.com, Dave.Martin@arm.com,
+ james.morse@arm.com, babu.moger@amd.com, fustini@kernel.org, corbet@lwn.net,
+ skhan@linuxfoundation.org, rdunlap@infradead.org, bp@alien8.de,
+ tan.shaopeng@fujitsu.com, jic23@kernel.org, zengheng4@huawei.com,
+ gshan@redhat.com, x86@kernel.org, linux-kernel@vger.kernel.org,
+ linux-doc@vger.kernel.org
+References: <20261210034738.4151622-1-ruanjinjie@huawei.com>
+ <20261210034738.4151622-2-ruanjinjie@huawei.com>
+Content-Language: en-US
+From: Fenghua Yu <fenghuay@nvidia.com>
+In-Reply-To: <20261210034738.4151622-2-ruanjinjie@huawei.com>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 7bit
+X-ClientProxiedBy: BY5PR20CA0016.namprd20.prod.outlook.com
+ (2603:10b6:a03:1f4::43) To DS4PR12MB033229.namprd12.prod.outlook.com
+ (2603:10b6:8:50c::24)
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -120,484 +103,149 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-Content-Type: text/plain
-X-NV-OnPremToCloud: ExternallySecured
-X-EOPAttributedMessage: 0
 X-MS-PublicTrafficType: Email
-X-MS-TrafficTypeDiagnostic: BN6PEPF00000076:EE_|SJ0PR12MB6757:EE_
-X-MS-Office365-Filtering-Correlation-Id: 2e73230a-f31a-4e89-5cfc-08df59c6b1a9
+X-MS-TrafficTypeDiagnostic: DS4PR12MB033229:EE_|SA3PR12MB626779:EE_
+X-MS-Office365-Filtering-Correlation-Id: fdca157f-0811-4407-2229-08df59c6b2f5
 X-MS-Exchange-SenderADCheck: 1
 X-MS-Exchange-AntiSpam-Relay: 0
 X-Microsoft-Antispam:
-	BCL:0;ARA:13230040|36860700016|23010399003|1800799024|82310400026|7416014|376014|22082099003|18002099003|10067099003|56012099006|261102123227099003|261026121527099003|261026140227099003|261028144727099003|261022113327099003|261022105027099003|261021121427099003|261021123027099003|261009223027099003|261021135927099003|6133799003|11063799006;
+	BCL:0;ARA:13230040|23010399003|366016|1800799024|7416014|376014|4143699003|11063799006|261021121427099003|261021123027099003|261022105027099003|261026140227099003|921020|18002099003|22082099003|56012099006|261009223027099003|261028144727099003|261102123227099003|10067099003;
 X-Microsoft-Antispam-Message-Info:
-	P+B7gwAm/VuPCeo3v9vrceb2gJVPJvAoy7w6Gjam3u1pX/mq//LxZYBluj9Q9fDL5WwLgEvt+AgqT2Z2K/aSCbDjgJNBUSAouRTcbFcwDE3tOnw+UMElTcnVR5xVHBBQWWuagYKOyUoYUtuyZmUo60vKd4p24JrZkTlaITtrhrdwoz0O7yCXYlMZpqVFrM1McC+yRK5oIiiGBhCw2ZMQoJMtV55evbsJ/b0EiTlNK4JeKmfEeBG1gvOHSavEVliIH/zhfWSZvQL2NY6vitECfCVfQk3xL5+hGE1lol3eDKjqcDS5HrDStVIcGOUoy6vlJIH6kn5c8uE5rCR4jrg9Lz6sXI1ZdkS4Nz3v8EKj2Et3QTKQRZIN/Bkjgo/WOLK4Il4lxJG4JQNWrOVGBpT9RO201Yef72ObIUg0BR9VQwizWHSpkcZwZkz7+pXMI40mu8ZMDwznSElpBTyn1ynhvTGOIU2vezvKr2BzsnKHwXGdYmE/bCSFi22ceEvsPJWam8HtnEa7EC6mtECqvhtvWqMe7+IRaTknM5Nvl4TAwa5hqwIzgxiciHkOrtn2FOoQjcymvgorYT1NP2y0hkSa6VBKbfMn+pX//EHjgQgPIi3KSfbjfUj1V20vrzxRM0w4M5EoASVH/fageju30Ms5JtbRghwsz3VAOO4YOGK3/S1rUWuKr/85hOJox5eePUcA9IUQSCf9FLVvDgEyLyJAig==
+	mx9ZS+CUqP5StKf9pQXHIk3cHQDa/JULksB7TlD1sTNbBHmKMHjsyv/Q8O6qd2pvgxy4KK2ZKY661/IejWnPCK+q8BQ5JZ2OjzKXbrHkcQY9Hkiwy2eF1ric8oOXf/vmiGmoM+/OebGHyaEvdb7LqtMiq1jEYu80h6Jwygq+bnIcTmP2DQszTM8OG4pecDEUYMDP9nVA/4XKscQ93jTPGGopK42npQG4av8uhA7FOYbslOGj1pAQLEVdMtU+sDO0IB87jvfLiud+GzKNER50WTu7L2W7nhQho3+yv8NBA5AIrzjh9y0LFGwj92O+0XuKgtHW2DFySqZiXEB3ofTNsmMky8B98OM1qvbi3DNgIrJO4OAntMM4swEuaazfL6fdDx5lNcuf7cqXum1SE4beUs6BnidTsMSNKiYj/ZSNQMPzoZCfUeurxszHNAUaK2FR+6nsj9+ZaZr49ph2oRn9E0ghzIf3quSpZjVazjCQ0NGiWiVSDJhMQ/MlmyRgbVNjjA+jRvAwKkPzWlHCiMhout5RbXl8Zv/Qnc9tutgMC2Z6QVsZkSYGojYa4M7BseEFvpW+aUfT/UEpefw+/55Z6rUSVWMKzCn9MAqSvJ02Jmi8ztsonT360jjgAjv8xOiOeheWRZWmXQ5IcG/wt3DUs8TjhDLh3iVLZuevVv9ZMWSDu0cbr1DvEIsWhcNZT9YlYis1Lbwh8DInqgyXB0P3xg==
 X-Forefront-Antispam-Report:
-	CIP:216.228.117.160;CTRY:US;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:mail.nvidia.com;PTR:dc6edge1.nvidia.com;CAT:NONE;SFS:(13230040)(36860700016)(23010399003)(1800799024)(82310400026)(7416014)(376014)(22082099003)(18002099003)(10067099003)(56012099006)(261102123227099003)(261026121527099003)(261026140227099003)(261028144727099003)(261022113327099003)(261022105027099003)(261021121427099003)(261021123027099003)(261009223027099003)(261021135927099003)(6133799003)(11063799006);DIR:OUT;SFP:1101;
+	CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:DS4PR12MB033229.namprd12.prod.outlook.com;PTR:;CAT:NONE;SFS:(13230040)(23010399003)(366016)(1800799024)(7416014)(376014)(4143699003)(11063799006)(261021121427099003)(261021123027099003)(261022105027099003)(261026140227099003)(921020)(18002099003)(22082099003)(56012099006)(261009223027099003)(261028144727099003)(261102123227099003)(10067099003);DIR:OUT;SFP:1101;
 X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
 X-MS-Exchange-AntiSpam-MessageData-0:
-	idI2A/v1veO7V77jWJoR5gQnj4eZshXpzSTQkWHiQuHvbEWBGrfnOSDvU3Zl4nSZdFiJQvIZk48neH7kCxVm/1AaBG1MwTUFbsAZJlzxDHLf5BsBm36JiFo0xOEcBvCXn9YIfst/gPH0dsNXRowy5R/MKUM0waASX5m+BiPu3aLMgsfEh70KZbDQnuf/hRhjrR22gGAtEPtdixqCNm5zx85snbMVnmtcuiEWsJqeWxMCl7OXi3jb6HLs9Da/PCrsBbt4Mzq1dTn6q/X5feCKjXxih7xaC8wH/AmEdyZlknFtYoG+iqbcJNYYwhIycRBJL5v+jr2PhcjT7C+g7Iwc/m+azmrDuCVTtKOEVXjSL66jK1tnsrs2Wz0Fv9pELWKE91ul7gT5Ni7Zs2my/YsIU3YWsgQE0CG78YjC8ZSrL2u6ZGOKmS2hNbaE5S5Szb8P
+	=?utf-8?B?NDE0ajN1SkxWQUI5U0FqRVc4a1FWVUFJbFVBM0xwdXAwZXJXZVA4dVJFZ0JI?=
+ =?utf-8?B?MmpEV2k3NXYzV1JUZ2JCbnNwUnEwREZyMk5XeVJjUVlTbHEzTWlyS05ia1lJ?=
+ =?utf-8?B?RWhnU1lrZWpaUzgzaVd6ekVOOFlGL01jVDN4VTFOSHV3WnErV0preVF2Si9S?=
+ =?utf-8?B?WUdubEs4a01kS21vWEdqT1pRR1V2VWs4eXVHTkgzZ25LQnpWZytrcTd4V1o0?=
+ =?utf-8?B?aVdSc1lXekdRM1MwVTA1Q28raTRhRy8rajExY1Jpd3VtcVVwazNXYWFrVG9h?=
+ =?utf-8?B?YWhVRytDZTNWaXQwL0FPdHo2am5Qek1Ta1hsQ09BYUNGN0JGcWh3aEJwTWRX?=
+ =?utf-8?B?dGorQTJuMndaM1duWHlkRGNXVlZHNTBqTmNxdnFlQnF4alg0UWFjbkExYUg0?=
+ =?utf-8?B?MzNSaVhncTczcmhyeXg5am44VWZHbEo0cmhPeFh3SXVyK1N4V3hUNTYwU3JO?=
+ =?utf-8?B?WlpQTEV2bUthODY3OFVtd3F2czU3ZVgzL3ZUdVI2cWQ0UWlIMnU3MVlId1Js?=
+ =?utf-8?B?N0s4VVNhbjJpUWdDRXYvdXdiaENNU1VHaGxBV3E4cVg3L0MveDNKaWlSdThM?=
+ =?utf-8?B?bEhjSjRacng2VGhkYm1WMDVSd0pvTHgwdzdFZ1dXM0lmcWY5OE1mQWVSNXNn?=
+ =?utf-8?B?MUFNdGhyays1VUJrRzd6VVVUUGp6TFp0R3ZhQ1Q4MURpMm1SeXR1UnhrV01O?=
+ =?utf-8?B?aG1ST1htQzNRd0Q5K1BHTkNFUTZpNzBEVENCWXdxeGRZS1UvOHg5YWR3MDNL?=
+ =?utf-8?B?aW0vYndTcVpTaklhK05NYk1NRFFoOWMrZTk4SGM1WmdRa05VbjVyaU9ueXRL?=
+ =?utf-8?B?c3FCL0xCY2paOHhkbnkrSkR5aUNNMWdSU1FQbFdhOVZObDBYTDd0Nkh5MnNP?=
+ =?utf-8?B?Vk1EUGxVUXhKTzRRSzlHZCtFaGh1ZjV2elY3UHJHdy9RWDhHcWVFZG03a0Zi?=
+ =?utf-8?B?MEtLOWxWcHJTRHhvMmVkb2QxN2VGdEk1b3R3NXlndWZ0dC9RYTJmWVl0SzFO?=
+ =?utf-8?B?MVl1YkUwbzlHWFJVVGw3cSs4NmdyRFpoMjVOalZISmFFeGJtV2dNeHU4K2s0?=
+ =?utf-8?B?TmtaL21XOEhVa0VjSEhVOXZiZWhZZUdQeTBQaXJKU1hwMHViWXV2RkZJVE44?=
+ =?utf-8?B?M1A3UEJBVEdKUGFTRGFzanhqS1NDdXd1TkNDSjN6ZjlaTkNpYTMrOFJJaXVB?=
+ =?utf-8?B?aFZvY1BEa05FZyt3OUZ1Z0llTC9UY3Vwc0sySy9GZHYwNk0rV25HbVNOQzdY?=
+ =?utf-8?B?TjY2cG1COHJEVmlPeVlJWUlaVWNxZ0NKYmpqaGMxa0t2ZmdDQkxrWm5mZGtS?=
+ =?utf-8?B?ZHI3VVhRbTkxMjhraTF0dXBNdi9EaEkrQk5GOElnNlNYQkhOOEZVM2p3d3J1?=
+ =?utf-8?B?dU4xRHlieC9LYUk2NWQxa0VlSDNjaldkVnRyRXZ2Q0VpREhCaE1ibmxtbUli?=
+ =?utf-8?B?aGxqNXdwOXBZWGNxUGZwYUZKWE8xUWg2QVhhZHVydk5HN1lnbXVuNFBLSlcx?=
+ =?utf-8?B?citEczlMU2lmZU85dTN6cXJRWDlUU0xnUTFHUHRiYjdpZUxLSFg0UTJZczhu?=
+ =?utf-8?B?SnhYZTJUeUgrU3E0Y01vYjhHUjR4TmdvRnpLWjh3Zjh1d3JpVkZRbjlkRWRh?=
+ =?utf-8?B?RmYzMm91dGNmaFBYMSszNTVHNzFaL2hBVU52N3FWNnhvRzNWNTRrekxXTHlM?=
+ =?utf-8?B?eTFQMzdMb0xVMTVleHRITTUwUDNjK1NSVmJTZkYzTXR1VyswWUk0Z0tuLzFn?=
+ =?utf-8?B?V0VqaW5qWDh3SFM2V0dTRjJDUW10UmFvVnpxZ1RXS3dLbDFzS1AyTjZsaHRW?=
+ =?utf-8?B?TUpBbm96enhJVXNYWWIvNEJrZFhmOTlrMFhub0hSRGtnc0trRUhhSjd5NDJJ?=
+ =?utf-8?B?RTFlTlJ6eWI4TWcweGNQL3UwQTRVVllvaE1BdU5Ydk95TlBCem5MYXIvWWZF?=
+ =?utf-8?B?S0sxclh3b0t4dzdpQ1RSNWsvV09QajJtdXA5YTdOeUFEZVEycnk4TVRNcnZo?=
+ =?utf-8?B?ZWxLamdCRnNPV09YUzI0S2h5T0pUNE1tV0J2RG1wR09EVUZwZEhXeU5uTk9o?=
+ =?utf-8?B?VVNVeXd2OXJvWHZWbE93aFc4NGFtZHp0QzRubmdaaFVLcjRxQk53VGY0ek83?=
+ =?utf-8?B?NTJqU2lmc2ZTWE5lK1VMc3BrZUlnTGhzRjY5bmhFdCtkYjZKK2hCQU1Kb3cz?=
+ =?utf-8?B?MjNJVWhRcXh1WlpKOGNrQUk3M2JQUnJrNjNXWjdZVnJBZnlWNHVVUzU0REtK?=
+ =?utf-8?B?Y2FveGl1TStiZVhxc3ozd1JSWE80dzh6Y01VMitWVjVsRTQwM0NyRUMrQThx?=
+ =?utf-8?B?c2FWbi9vNUN4a29IMlJjNHg4ZEd0TVpVdm1NVHB4QnZJNy9MMnQxZz09?=
 X-OriginatorOrg: Nvidia.com
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 14 Dec 2026 09:43:22.7138
+X-MS-Exchange-CrossTenant-Network-Message-Id: fdca157f-0811-4407-2229-08df59c6b2f5
+X-MS-Exchange-CrossTenant-AuthSource: DS4PR12MB033229.namprd12.prod.outlook.com
+X-MS-Exchange-CrossTenant-AuthAs: Internal
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 14 Dec 2026 09:43:25.1839
  (UTC)
-X-MS-Exchange-CrossTenant-Network-Message-Id: 2e73230a-f31a-4e89-5cfc-08df59c6b1a9
+X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
 X-MS-Exchange-CrossTenant-Id: 43083d15-7273-40c1-b7db-39efd9ccc17a
-X-MS-Exchange-CrossTenant-OriginalAttributedTenantConnectingIp: TenantId=43083d15-7273-40c1-b7db-39efd9ccc17a;Ip=[216.228.117.160];Helo=[mail.nvidia.com]
-X-MS-Exchange-CrossTenant-AuthSource:
-	BN6PEPF00000076.namprd03.prod.outlook.com
-X-MS-Exchange-CrossTenant-AuthAs: Anonymous
-X-MS-Exchange-CrossTenant-FromEntityHeader: HybridOnPrem
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: SJ0PR12MB6757
+X-MS-Exchange-CrossTenant-MailboxType: HOSTED
+X-MS-Exchange-CrossTenant-UserPrincipalName: VIuSNp2lMQbuBU65MztYoUJWanhrVmIZbXiCNIrUlCURBZved+GVx6Ol5iapt7kepyTmicKzf8BBNwSb4Ptrcg==
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: SA3PR12MB626779
 
-From: Shahar Shitrit <shshitrit@nvidia.com>
 
-Monitor firmware health by periodically polling the health buffer from
-the initialization segment.
 
-Detect fatal device conditions, firmware health counter stalls, and
-syndrome changes. Report health errors together with their severity
-and mark the device as unhealthy on fatal conditions.
+On 12/9/26 19:47, Jinjie Ruan wrote:
+> An RMID that is freed is held in limbo until its cache occupancy drops
+> below the threshold, after which it returns to the free list. A request
+> that fails because of limbo is thus temporary and worth retrying, which
+> resctrl reports to userspace as -EBUSY. A request that fails because
+> every RMID is in use is permanent and reported as -ENOSPC.
+> 
+> Where an RMID is only meaningful together with a CLOSID, a request can
+> only be satisfied by an RMID belonging to the requested CLOSID, so the
+> distinction has to be drawn per CLOSID. Instead it is drawn system wide.
+> -ENOSPC is reported when the free list holds no RMID for the requested
+> CLOSID, even when that CLOSID has RMIDs in limbo. -EBUSY is reported
+> when the free list is empty and another CLOSID has an RMID in limbo,
+> even when the requested CLOSID has none. Userspace is thus told to give
+> up on a shortage that may clear on its own, and to retry one that cannot
+> clear until it removes a group itself.
+> 
+> Architectures where the RMID is independent of the CLOSID always match
+> the first entry on the free list, so neither case arises there and only
+> MPAM systems are affected.
+> 
+> Draw the distinction from the number of RMIDs the requested CLOSID has
+> in limbo where the RMID depends on the CLOSID, and from the system wide
+> count otherwise. Drop the separate test for an empty free list, which
+> the search handles on its own.
+> 
+> Fixes: c4c0376eefe1 ("x86/resctrl: Allow RMID allocation to be scoped by CLOSID")
+> Signed-off-by: Jinjie Ruan <ruanjinjie@huawei.com>
+> Reviewed-by: Reinette Chatre <reinette.chatre@intel.com>
+> Reviewed-by: Ben Horgan <ben.horgan@arm.com>
+> Cc: James Morse <james.morse@arm.com>
+> Cc: Reinette Chatre <reinette.chatre@intel.com>
+> Cc: Babu Moger <babu.moger@amd.com>
+> Cc: <stable@vger.kernel.org> # 7.1.x
 
-Start and stop health polling as part of the device probe and remove
-flows.
+Tested-by: Fenghua Yu <fenghuay@nvidia.com>
+Reviewed-by: Fenghua Yu <fenghuay@nvidia.com>
 
-Signed-off-by: Shahar Shitrit <shshitrit@nvidia.com>
-Reviewed-by: Carolina Jubran <cjubran@nvidia.com>
-Signed-off-by: Tariq Toukan <tariqt@nvidia.com>
----
- .../ethernet/mellanox/mlx5/nodnic/Makefile    |   2 +-
- .../net/ethernet/mellanox/mlx5/nodnic/en.h    |  12 +
- .../ethernet/mellanox/mlx5/nodnic/en_cfg.c    |   6 +
- .../ethernet/mellanox/mlx5/nodnic/health.c    | 303 ++++++++++++++++++
- .../net/ethernet/mellanox/mlx5/nodnic/main.c  |   2 +
- .../ethernet/mellanox/mlx5/nodnic/nodnic.h    |  26 ++
- 6 files changed, 350 insertions(+), 1 deletion(-)
- create mode 100644 drivers/net/ethernet/mellanox/mlx5/nodnic/health.c
+Thanks.
 
-diff --git a/drivers/net/ethernet/mellanox/mlx5/nodnic/Makefile b/drivers/net/ethernet/mellanox/mlx5/nodnic/Makefile
-index 25865d7244d8..c60418875e2c 100644
---- a/drivers/net/ethernet/mellanox/mlx5/nodnic/Makefile
-+++ b/drivers/net/ethernet/mellanox/mlx5/nodnic/Makefile
-@@ -5,4 +5,4 @@
- 
- obj-$(CONFIG_MLX5_NODNIC) += mlx5_nodnic.o
- 
--mlx5_nodnic-y := main.o en.o en_cfg.o tx.o rx.o nodnic_pci_vsc.o
-+mlx5_nodnic-y := main.o en.o en_cfg.o tx.o rx.o nodnic_pci_vsc.o health.o
-diff --git a/drivers/net/ethernet/mellanox/mlx5/nodnic/en.h b/drivers/net/ethernet/mellanox/mlx5/nodnic/en.h
-index d22650c735d1..c0c7c807502b 100644
---- a/drivers/net/ethernet/mellanox/mlx5/nodnic/en.h
-+++ b/drivers/net/ethernet/mellanox/mlx5/nodnic/en.h
-@@ -117,6 +117,16 @@ struct mlx5_nodnic_cq {
- 	struct napi_struct	napi;
- };
- 
-+struct mlx5_nodnic_health {
-+	struct health_buffer __iomem   *health;
-+	__be32 __iomem		       *health_counter;
-+	struct timer_list		timer;
-+	u32				prev_counter;
-+	int				miss_counter;
-+	u8				synd;
-+	u32				fatal_error;
-+};
-+
- struct mlx5_nodnic_priv {
- 	struct mlx5_nodnic_core_dev *core_dev;
- 	struct net_device *netdev;
-@@ -132,6 +142,8 @@ struct mlx5_nodnic_priv {
- 	struct mlx5_nodnic_dbr	dbr; /* one shared dbr for TX and RX */
- 	struct mlx5_nodnic_cq	cq;
- 	struct mlx5_nodnic_ring	working_buffer; /* for FW use only */
-+
-+	struct mlx5_nodnic_health health;
- };
- 
- void mlx5_nodnic_build_netdev(struct net_device *netdev);
-diff --git a/drivers/net/ethernet/mellanox/mlx5/nodnic/en_cfg.c b/drivers/net/ethernet/mellanox/mlx5/nodnic/en_cfg.c
-index 9a895fa8dfa7..6e7c93c1d87f 100644
---- a/drivers/net/ethernet/mellanox/mlx5/nodnic/en_cfg.c
-+++ b/drivers/net/ethernet/mellanox/mlx5/nodnic/en_cfg.c
-@@ -916,6 +916,12 @@ static int mlx5_nodnic_open_locked(struct net_device *netdev)
- 	struct mlx5_nodnic_core_dev *dev = priv->core_dev;
- 	int err;
- 
-+	if (READ_ONCE(dev->state) == NODNIC_DEVICE_STATE_INTERNAL_ERROR) {
-+		netdev_err(netdev,
-+			   "Cannot open: device is in a fatal error state\n");
-+		return -EIO;
-+	}
-+
- 	err = mlx5_nodnic_init_uar_map(dev);
- 	if (err)
- 		return err;
-diff --git a/drivers/net/ethernet/mellanox/mlx5/nodnic/health.c b/drivers/net/ethernet/mellanox/mlx5/nodnic/health.c
-new file mode 100644
-index 000000000000..a2038eea9717
---- /dev/null
-+++ b/drivers/net/ethernet/mellanox/mlx5/nodnic/health.c
-@@ -0,0 +1,303 @@
-+// SPDX-License-Identifier: GPL-2.0 OR Linux-OpenIB
-+// Copyright (c) 2026, NVIDIA CORPORATION & AFFILIATES. All rights reserved.
-+
-+#include <linux/kernel.h>
-+#include <linux/random.h>
-+#include <linux/timer.h>
-+#include <linux/types.h>
-+
-+#include "en.h"
-+#include "nodnic_ifc.h"
-+#include "nodnic.h"
-+
-+#define MLX5_NODNIC_HEALTH_POLL_INTERVAL_MS 2000
-+#define MLX5_NODNIC_MAX_MISSES	3
-+
-+enum nodnic_rfr_severity_bit_offsets {
-+	NODNIC_CRR_BIT_OFFSET = 0x6,
-+	NODNIC_RFR_BIT_OFFSET = 0x7,
-+};
-+
-+enum {
-+	MLX5_NODNIC_SEVERITY_MASK	= 0x7,
-+	MLX5_NODNIC_SEVERITY_VALID_MASK	= 0x8,
-+};
-+
-+enum  {
-+	MLX5_NODNIC_SENSOR_NO_ERR,
-+	MLX5_NODNIC_SENSOR_PCI_COMM_ERR,
-+	MLX5_NODNIC_SENSOR_PCI_ERR,
-+	MLX5_NODNIC_SENSOR_NIC_DISABLED,
-+	MLX5_NODNIC_SENSOR_NIC_SW_RESET,
-+	MLX5_NODNIC_SENSOR_FW_SYND_RFR,
-+};
-+
-+static unsigned long get_next_poll_jiffies(void)
-+{
-+	return jiffies + msecs_to_jiffies(MLX5_NODNIC_HEALTH_POLL_INTERVAL_MS) +
-+	       get_random_u32_below(HZ);
-+}
-+
-+static bool sensor_pci_not_working(struct mlx5_nodnic_health *health)
-+{
-+	struct health_buffer __iomem *h = health->health;
-+
-+	return (ioread32be(&h->fw_ver) == 0xffffffff);
-+}
-+
-+static u8 mlx5_nodnic_get_nic_state(struct mlx5_nodnic_core_dev *dev)
-+{
-+	return (ioread32be(&dev->iseg->cmdq_addr_l_sz) >> 8) & 7;
-+}
-+
-+static int mlx5_nodnic_health_get_rfr(u8 rfr_severity)
-+{
-+	return rfr_severity >> NODNIC_RFR_BIT_OFFSET;
-+}
-+
-+static bool sensor_fw_synd_rfr(struct mlx5_nodnic_core_dev *dev)
-+{
-+	struct mlx5_nodnic_health *health = &dev->priv->health;
-+	struct health_buffer __iomem *h = health->health;
-+	u8 synd = ioread8(&h->synd);
-+	u8 rfr;
-+
-+	rfr = mlx5_nodnic_health_get_rfr(ioread8(&h->rfr_severity));
-+
-+	if (rfr && synd)
-+		mlx5_nodnic_core_dbg(dev, "FW requests reset, synd: %d\n",
-+				     synd);
-+
-+	return rfr && synd;
-+}
-+
-+static
-+u32 mlx5_nodnic_health_check_fatal_sensors(struct mlx5_nodnic_core_dev *dev)
-+{
-+	u32 nic_state;
-+
-+	if (pci_channel_offline(dev->pdev))
-+		return MLX5_NODNIC_SENSOR_PCI_ERR;
-+	if (sensor_pci_not_working(&dev->priv->health))
-+		return MLX5_NODNIC_SENSOR_PCI_COMM_ERR;
-+
-+	nic_state = mlx5_nodnic_get_nic_state(dev);
-+	if (nic_state == MLX5_NODNIC_ISEG_NIC_INTERFACE_DISABLED)
-+		return MLX5_NODNIC_SENSOR_NIC_DISABLED;
-+	if (nic_state == MLX5_NODNIC_ISEG_NIC_INTERFACE_SW_RESET)
-+		return MLX5_NODNIC_SENSOR_NIC_SW_RESET;
-+
-+	if (sensor_fw_synd_rfr(dev))
-+		return MLX5_NODNIC_SENSOR_FW_SYND_RFR;
-+
-+	return MLX5_NODNIC_SENSOR_NO_ERR;
-+}
-+
-+static const char *mlx5_nodnic_fatal_error_str(u32 err)
-+{
-+	switch (err) {
-+	case MLX5_NODNIC_SENSOR_PCI_COMM_ERR: return "PCI communication error";
-+	case MLX5_NODNIC_SENSOR_PCI_ERR:      return "PCI error";
-+	case MLX5_NODNIC_SENSOR_NIC_DISABLED: return "NIC disabled";
-+	case MLX5_NODNIC_SENSOR_NIC_SW_RESET: return "NIC SW reset";
-+	case MLX5_NODNIC_SENSOR_FW_SYND_RFR:  return "FW synd RFR";
-+	default:                       return "unknown";
-+	}
-+}
-+
-+static int mlx5_nodnic_health_get_crr(u8 rfr_severity)
-+{
-+	return (rfr_severity >> NODNIC_CRR_BIT_OFFSET) & 0x01;
-+}
-+
-+static int mlx5_nodnic_health_get_severity(u8 rfr_severity)
-+{
-+	return rfr_severity & MLX5_NODNIC_SEVERITY_VALID_MASK ?
-+	       rfr_severity & MLX5_NODNIC_SEVERITY_MASK : LOGLEVEL_ERR;
-+}
-+
-+/* Syndrome values from health buffer (same as mlx5_ifc.h) */
-+static const char *mlx5_nodnic_hsynd_str(u8 synd)
-+{
-+	switch (synd) {
-+	case MLX5_NODNIC_ISEG_HEALTH_SYNDROME_FW_INTERNAL_ERR:
-+		return "firmware internal error";
-+	case MLX5_NODNIC_ISEG_HEALTH_SYNDROME_DEAD_IRISC:
-+		return "irisc not responding";
-+	case MLX5_NODNIC_ISEG_HEALTH_SYNDROME_HW_FATAL_ERR:
-+		return "unrecoverable hardware error";
-+	case MLX5_NODNIC_ISEG_HEALTH_SYNDROME_FW_CRC_ERR:
-+		return "firmware CRC error";
-+	case MLX5_NODNIC_ISEG_HEALTH_SYNDROME_ICM_FETCH_PCI_ERR:
-+		return "ICM fetch PCI error";
-+	case MLX5_NODNIC_ISEG_HEALTH_SYNDROME_ICM_PAGE_ERR:
-+		return "HW fatal error";
-+	case MLX5_NODNIC_ISEG_HEALTH_SYNDROME_ASYNCHRONOUS_EQ_BUF_OVERRUN:
-+		return "async EQ buffer overrun";
-+	case MLX5_NODNIC_ISEG_HEALTH_SYNDROME_EQ_IN_ERR:
-+		return "EQ error";
-+	case MLX5_NODNIC_ISEG_HEALTH_SYNDROME_EQ_INV:
-+		return "Invalid EQ referenced";
-+	case MLX5_NODNIC_ISEG_HEALTH_SYNDROME_FFSER_ERR:
-+		return "FFSER error";
-+	case MLX5_NODNIC_ISEG_HEALTH_SYNDROME_HIGH_TEMP_ERR:
-+		return "High temperature";
-+	case MLX5_NODNIC_ISEG_HEALTH_SYNDROME_ICM_PCI_POISONED_ERR:
-+		return "ICM fetch PCI data poisoned error";
-+	case MLX5_NODNIC_ISEG_HEALTH_SYNDROME_TRUST_LOCKDOWN_ERR:
-+		return "Trust lockdown error";
-+	default:
-+		return "unrecognized error";
-+	}
-+}
-+
-+static const char *mlx5_nodnic_loglevel_str(int level)
-+{
-+	switch (level) {
-+	case LOGLEVEL_EMERG:
-+		return "EMERGENCY";
-+	case LOGLEVEL_ALERT:
-+		return "ALERT";
-+	case LOGLEVEL_CRIT:
-+		return "CRITICAL";
-+	case LOGLEVEL_ERR:
-+		return "ERROR";
-+	case LOGLEVEL_WARNING:
-+		return "WARNING";
-+	case LOGLEVEL_NOTICE:
-+		return "NOTICE";
-+	case LOGLEVEL_INFO:
-+		return "INFO";
-+	case LOGLEVEL_DEBUG:
-+		return "DEBUG";
-+	}
-+	return "Unknown log level";
-+}
-+
-+static void mlx5_nodnic_print_health_info(struct mlx5_nodnic_core_dev *dev)
-+{
-+	struct mlx5_nodnic_health *health = &dev->priv->health;
-+	struct health_buffer __iomem *h = health->health;
-+	u8 synd = ioread8(&h->synd);
-+	u8 rfr_severity;
-+	int severity;
-+	int i;
-+
-+	if (!synd)
-+		return;
-+
-+	if (sensor_pci_not_working(&dev->priv->health)) {
-+		mlx5_nodnic_core_err(dev, "PCI slot is unavailable\n");
-+		return;
-+	}
-+
-+	rfr_severity = ioread8(&h->rfr_severity);
-+	severity = mlx5_nodnic_health_get_severity(rfr_severity);
-+
-+	mlx5_nodnic_log(dev, severity,
-+			"Health issue observed, %s, severity(%d) %s:\n",
-+			mlx5_nodnic_hsynd_str(synd), severity,
-+			mlx5_nodnic_loglevel_str(severity));
-+
-+	for (i = 0; i < ARRAY_SIZE(h->assert_var); i++)
-+		mlx5_nodnic_log(dev, severity, "assert_var[%d] 0x%08x\n", i,
-+				ioread32be(h->assert_var + i));
-+
-+	mlx5_nodnic_log(dev, severity, "assert_exit_ptr 0x%08x\n",
-+			ioread32be(&h->assert_exit_ptr));
-+	mlx5_nodnic_log(dev, severity, "assert_callra 0x%08x\n",
-+			ioread32be(&h->assert_callra));
-+	mlx5_nodnic_log(dev, severity, "raw fw_ver 0x%08x\n",
-+			ioread32be(&h->fw_ver));
-+	mlx5_nodnic_log(dev, severity, "time %u\n", ioread32be(&h->time));
-+	mlx5_nodnic_log(dev, severity, "hw_id 0x%08x\n",
-+			ioread32be(&h->hw_id));
-+	mlx5_nodnic_log(dev, severity, "rfr %d\n",
-+			mlx5_nodnic_health_get_rfr(rfr_severity));
-+	mlx5_nodnic_log(dev, severity, "crr %d\n",
-+			mlx5_nodnic_health_get_crr(rfr_severity));
-+	mlx5_nodnic_log(dev, severity, "severity %d (%s)\n", severity,
-+			mlx5_nodnic_loglevel_str(severity));
-+	mlx5_nodnic_log(dev, severity, "irisc_index %d\n",
-+			ioread8(&h->irisc_index));
-+	mlx5_nodnic_log(dev, severity, "synd 0x%x: %s\n", synd,
-+			mlx5_nodnic_hsynd_str(synd));
-+	mlx5_nodnic_log(dev, severity, "ext_synd 0x%04x\n",
-+			ioread16be(&h->ext_synd));
-+
-+	if (mlx5_nodnic_health_get_crr(rfr_severity))
-+		mlx5_nodnic_core_warn(dev, "Cold reset is required\n");
-+}
-+
-+static void mlx5_nodnic_poll_health(struct timer_list *t)
-+{
-+	struct mlx5_nodnic_priv *priv = timer_container_of(priv, t,
-+							   health.timer);
-+	struct mlx5_nodnic_core_dev *dev = priv->core_dev;
-+	struct mlx5_nodnic_health *health = &priv->health;
-+	struct health_buffer __iomem *h = health->health;
-+	u32 fatal_error, count;
-+	u8 prev_synd;
-+
-+	if (READ_ONCE(dev->state) == NODNIC_DEVICE_STATE_INTERNAL_ERROR)
-+		return;
-+
-+	fatal_error = mlx5_nodnic_health_check_fatal_sensors(dev);
-+
-+	if (fatal_error && !health->fatal_error) {
-+		mlx5_nodnic_core_err(dev, "fatal error detected: %s (%u)\n",
-+				     mlx5_nodnic_fatal_error_str(fatal_error),
-+				     fatal_error);
-+		priv->health.fatal_error = fatal_error;
-+		WRITE_ONCE(dev->state, NODNIC_DEVICE_STATE_INTERNAL_ERROR);
-+		if (fatal_error != MLX5_NODNIC_SENSOR_PCI_COMM_ERR &&
-+		    fatal_error != MLX5_NODNIC_SENSOR_PCI_ERR)
-+			mlx5_nodnic_print_health_info(dev);
-+		return;
-+	}
-+
-+	count = ioread32be(health->health_counter);
-+	if (count == health->prev_counter)
-+		++health->miss_counter;
-+	else
-+		health->miss_counter = 0;
-+
-+	health->prev_counter = count;
-+	if (health->miss_counter == MLX5_NODNIC_MAX_MISSES) {
-+		mlx5_nodnic_core_err(dev,
-+				     "device's health compromised - reached miss count\n");
-+		health->synd = ioread8(&h->synd);
-+		mlx5_nodnic_print_health_info(dev);
-+	}
-+
-+	prev_synd = health->synd;
-+	health->synd = ioread8(&h->synd);
-+	if (health->synd && health->synd != prev_synd)
-+		mlx5_nodnic_print_health_info(dev);
-+
-+	mod_timer(&health->timer, get_next_poll_jiffies());
-+}
-+
-+void mlx5_nodnic_start_health_poll(struct mlx5_nodnic_core_dev *dev)
-+{
-+	struct mlx5_nodnic_health *health = &dev->priv->health;
-+
-+	timer_setup(&health->timer, mlx5_nodnic_poll_health, 0);
-+	health->fatal_error = MLX5_NODNIC_SENSOR_NO_ERR;
-+	health->miss_counter = 0;
-+	health->prev_counter = 0;
-+	health->synd = 0;
-+	health->health = &dev->iseg->health;
-+	health->health_counter = &dev->iseg->health_counter;
-+
-+	health->timer.expires = jiffies +
-+			msecs_to_jiffies(MLX5_NODNIC_HEALTH_POLL_INTERVAL_MS);
-+	add_timer(&health->timer);
-+}
-+
-+void mlx5_nodnic_stop_health_poll(struct mlx5_nodnic_core_dev *dev)
-+{
-+	struct mlx5_nodnic_health *health = &dev->priv->health;
-+
-+	timer_delete_sync(&health->timer);
-+}
-diff --git a/drivers/net/ethernet/mellanox/mlx5/nodnic/main.c b/drivers/net/ethernet/mellanox/mlx5/nodnic/main.c
-index b905deda56dc..0e511970402a 100644
---- a/drivers/net/ethernet/mellanox/mlx5/nodnic/main.c
-+++ b/drivers/net/ethernet/mellanox/mlx5/nodnic/main.c
-@@ -807,6 +807,7 @@ static int mlx5_nodnic_probe_one(struct pci_dev *pdev,
- 	dev->netdev_registered = true;
- 
- 	dev->state = NODNIC_DEVICE_STATE_UP;
-+	mlx5_nodnic_start_health_poll(dev);
- 
- 	pci_save_state(pdev);
- 
-@@ -832,6 +833,7 @@ static void mlx5_nodnic_remove_one(struct pci_dev *pdev)
- 	if (!dev)
- 		return;
- 
-+	mlx5_nodnic_stop_health_poll(dev);
- 	mlx5_nodnic_event_irq_cleanup(dev);
- 	mlx5_nodnic_cleanup_netdev(dev);
- 	mlx5_nodnic_dev_cleanup(dev);
-diff --git a/drivers/net/ethernet/mellanox/mlx5/nodnic/nodnic.h b/drivers/net/ethernet/mellanox/mlx5/nodnic/nodnic.h
-index c44b0fdbe601..65747b560320 100644
---- a/drivers/net/ethernet/mellanox/mlx5/nodnic/nodnic.h
-+++ b/drivers/net/ethernet/mellanox/mlx5/nodnic/nodnic.h
-@@ -78,6 +78,32 @@ struct mlx5_nodnic_core_dev {
- 	enum mlx5_nodnic_device_state	state;
- };
- 
-+static inline void mlx5_nodnic_printk(struct mlx5_nodnic_core_dev *dev,
-+				      int level, const char *format, ...)
-+{
-+	struct device *device = dev->device;
-+	struct va_format vaf;
-+	va_list args;
-+
-+	if (WARN_ONCE(level < LOGLEVEL_EMERG || level > LOGLEVEL_DEBUG,
-+		      "Level %d is out of range, set to default level\n",
-+		      level))
-+		level = LOGLEVEL_DEFAULT;
-+
-+	va_start(args, format);
-+	vaf.fmt = format;
-+	vaf.va = &args;
-+
-+	dev_printk_emit(level, device, "%s %s: %pV", dev_driver_string(device),
-+			dev_name(device), &vaf);
-+	va_end(args);
-+}
-+
-+#define mlx5_nodnic_log(__dev, level, format, ...)			\
-+	mlx5_nodnic_printk(__dev, level, "%s:%d:(pid %d): " format,	\
-+			   __func__, __LINE__, current->pid,		\
-+			   ##__VA_ARGS__)
-+
- void mlx5_nodnic_start_health_poll(struct mlx5_nodnic_core_dev *dev);
- void mlx5_nodnic_stop_health_poll(struct mlx5_nodnic_core_dev *dev);
- 
--- 
-2.44.0
+-Fenghua
+
+> ---
+>   fs/resctrl/monitor.c | 15 +++++++++++----
+>   1 file changed, 11 insertions(+), 4 deletions(-)
+> 
+> diff --git a/fs/resctrl/monitor.c b/fs/resctrl/monitor.c
+> index b9336464cc53..7fe0e32a916f 100644
+> --- a/fs/resctrl/monitor.c
+> +++ b/fs/resctrl/monitor.c
+> @@ -207,9 +207,6 @@ static struct rmid_entry *resctrl_find_free_rmid(u32 closid)
+>   	struct rmid_entry *itr;
+>   	u32 itr_idx, cmp_idx;
+>   
+> -	if (list_empty(&rmid_free_lru))
+> -		return rmid_limbo_count ? ERR_PTR(-EBUSY) : ERR_PTR(-ENOSPC);
+> -
+>   	list_for_each_entry(itr, &rmid_free_lru, list) {
+>   		/*
+>   		 * Get the index of this free RMID, and the index it would need
+> @@ -225,7 +222,17 @@ static struct rmid_entry *resctrl_find_free_rmid(u32 closid)
+>   			return itr;
+>   	}
+>   
+> -	return ERR_PTR(-ENOSPC);
+> +	/*
+> +	 * No free RMID matched. If this CLOSID has RMIDs in limbo, return
+> +	 * -EBUSY so userspace can retry. Otherwise, the CLOSID is genuinely
+> +	 * out of RMIDs. When RMIDs are not per-CLOSID, any RMID in limbo
+> +	 * delays the allocation.
+> +	 */
+> +	if (IS_ENABLED(CONFIG_RESCTRL_RMID_DEPENDS_ON_CLOSID))
+> +		return closid_num_dirty_rmid[closid] ? ERR_PTR(-EBUSY) :
+> +						       ERR_PTR(-ENOSPC);
+> +
+> +	return rmid_limbo_count ? ERR_PTR(-EBUSY) : ERR_PTR(-ENOSPC);
+>   }
+>   
+>   /**
 
