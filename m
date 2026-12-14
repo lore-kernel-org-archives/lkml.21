@@ -1,57 +1,74 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=103.117.158.53
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797246497;
-	b=oaKfCevfFCZC6K5kziJyOlQM7UkWEdjVEga9HAkjb72PSlBtP1Tq7bcYXvbcwsQJwjYT
-	 NqpzqYWsBCNljmp1arAdRvyMpPH5KkIiBVc9w/3y86vJCmtOrMqflE5gmUcmv/iD1sr1R
-	 jC2NTeMXG6V+oUFg6/vjs2f64aMTvsdn+2bs8YgS8t5HcOagdjHFwKbe+Ra6Vg/95LOXU
-	 o09Bsg2esxRVQYJgCqJSgdDXznZb/Hovir4peNOk/U4cAzrb1/V8MCVOuuBtCkyjUjG77
-	 3IXToSNwV5bAI6JIdXB5zfk2SquDnEgesbP3kvY4XdsRu/tH78gj4ic+3VLtAT3/Ujw==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797246497;
-	h=DMARC-Filter:DKIM-Signature:Received:From:Subject:Date:Message-Id:
-	 MIME-Version:Content-Type:Content-Transfer-Encoding:X-B4-Tracking:
-	 X-Change-ID:To:Cc:X-Mailer:X-ZohoMailClient;
-	bh=k1LcseV6QqT2f8jUt3d00fLrCTFGIz7lgfluivzuUzw=;
-	b=flhs0nYioy5V9K6nXG/jQ2RU94wZsnXqK2U2wMuAFphzi2eIyftJfnhjVYkv2ZuH4Tf/
-	 RqQ5oU8wwgoMOPkVYZNcQtkT9eVEVpZMEVa1XFS2L3AkomBAqDgCP2y4UA+/8vSetEYVp
-	 fDoLynBErEhcuRB3BhUOJb076vy/OLVNavhOx5fQNgF0obcnH6TlfhUBILu4b55+/HhQH
-	 ts1xt+1ewb4jUlX+C9in4eNZVMdw4zXSvvOyBKSgVKKF3MQU1aQAnU0kBZy8PdeRW+WA4
-	 lYiKQEosy+ADUl4pfNTxlSxWkU+2lgS0pnWE9TLh2/gZdYECqWu/Gv4SH1IR/4akxqw==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=none header.from=inferno0230.in;
-	spf=pass smtp.mailfrom=inferno0230.in;
-	dkim=pass header.d=inferno0230.in header.i=@inferno0230.in header.a=rsa-sha256 header.s=zmail header.b=NUMXHQSc;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=103.117.158.53
-Received: from sender-of-o53.zoho.in (sender-of-o53.zoho.in [103.117.158.53])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=198.175.65.9
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1797246508;
+	b=Vmm8KvE6z4ezhsQJwu6SnAWlpnNABRj0kWJGIVOo9EsYJOAcQd8lwoF4GEpzpDk8T1RA
+	 B45rjVeZ637RHGhzucLWwIZAnRjkQ6OwhLj/gvTw3veQI8mtI+IJlWkCL8+VxFXSpyfB0
+	 EVayHudfNru0jvozbRDOCzo+vK6rNaWl438+oQxVLONkyUDLsLbWfeW+mByvv+aTa/QXJ
+	 /ezv5eHLBUX7Wpwmc86QU0mAdJoVsMPxurCm2rdG9cVDGnd4K8WZmUG0ZHt5C8a//qCn/
+	 g5zmroQK1KP1avyUG/qNye/YI8t5c3vzca6bDN2YzJkhHMqxNw92ncvTRVrpmGdh+uA==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797246508;
+	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
+	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
+	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:From:Date:To:cc:
+	 Subject:In-Reply-To:Message-ID:References:MIME-Version:Content-Type;
+	bh=utS49Kzb3lI4oJYrslcaVitetfMkyuHpAgsTTdjZKT4=;
+	b=fM9s2lhg7kS+tJKV4UD2YELxzhYnF7DGo68UT64uKZ6zp76U4SPB4zOK7ORuOwKVDF5a
+	 B3UcIPZA477WL68G7vgdVDpxyF/hNuI4gRNSFmqDa3B7z6BXJNhB72NG4ovy5OVeaEntQ
+	 FHfnMpYYTCGrIwbW8jtL0h/Sv4Kj0U9nQfZSTmzIKPhlWicDkkHD1je9FjzglEsKO59sq
+	 DzrZgp5ft1R0vUX0/ctjsQBZAwF6VA+4GUF9go0erUDQCNKMdGK2/hi0IVh92WkfdlLif
+	 gV+he5veeFI8cxHPWkMZ9/FdYgj3XdFfBWrFpTiWIZEQG5KVgizp3k5SB9++ZdRewwQ==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=linux.intel.com;
+	spf=pass smtp.mailfrom=linux.intel.com;
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=jz9vqV2o;
+	arc=none smtp.remote-ip=198.175.65.9
+Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.9])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C2EBB606A32C;
-	Mon, 14 Dec 2026 11:08:14 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C2EBB606A32C
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=inferno0230.in
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=inferno0230.in
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B20BB60A6F41;
+	Mon, 14 Dec 2026 11:08:27 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B20BB60A6F41
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.intel.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.intel.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=inferno0230.in header.i=@inferno0230.in header.a=rsa-sha256 header.s=zmail header.b=NUMXHQSc
-ARC-Seal: i=1; a=rsa-sha256; t=1797246391; cv=none; 
-	d=zohomail.in; s=zohoarc; 
-	b=Rv3b3EKgG2dEthMAYngYWZYrJPXjgIsn5GzeGQ4KY6vNVZkO9rmUjZOj5yhbQsck7iKBqqFZVo8xPq/edHyvT4V03f3+tEcbJMh2iJk91tkMCxOarl+BE0ShpkqJSg9KcNilo/kUOz/nysnSbAMJs68FPoQ88LUpi3H9jsXkW5g=
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=zohomail.in; s=zohoarc; 
-	t=1797246391; h=Content-Type:Content-Transfer-Encoding:Cc:Cc:Date:Date:From:From:MIME-Version:Message-ID:Subject:Subject:To:To:Message-Id:Reply-To; 
-	bh=k1LcseV6QqT2f8jUt3d00fLrCTFGIz7lgfluivzuUzw=; 
-	b=OCsbqfBBiAVwUNpZfn6hRr8Mw3aU8BZBp4jl4TnOsPQ+PqyQCJiwGU25/NiTtHGok+9khoDhQKvf8b+5df1ynLadHNA8eBgtJMcU1B0LocblBnoD/vyRULYI53tt3LbQZmj/d4N64RqRqARWOP8sA9gNZBMOcxoWuOehNFwwGFI=
-ARC-Authentication-Results: i=1; mx.zohomail.in;
-	dkim=pass  header.i=inferno0230.in;
-	spf=pass  smtp.mailfrom=mail@inferno0230.in;
-	dmarc=pass header.from=<mail@inferno0230.in>
-DKIM-Signature: a=rsa-sha256; b=NUMXHQSc63a6eS4e3/xM4Ml/ffejiu8GpkeaCoQdYOENjOD8IDGuSXmjx3Lek04OBAJHeCcf4qo+CM3mOuOfxLe+h0JQYNCWXfSl4AmcCT9u48KDgn5+woMUR8/iSbOoyVLj7fvUTN0zeNpFM5bbY7nTTnIS7T82yGmt/wnIPv8=; c=relaxed/relaxed; s=zmail; d=inferno0230.in; v=1; bh=k1LcseV6QqT2f8jUt3d00fLrCTFGIz7lgfluivzuUzw=; h=Content-Description:Content-ID:Content-Type:Content-Transfer-Encoding:Cc:Date:From:In-Reply-To:List-Subscribe:List-Post:List-Owner:List-Id:List-Archive:List-Help:List-Unsubscribe:MIME-Version:Message-ID:Resent-Sender:Resent-Cc:Resent-Date:Resent-To:Reply-To:Resent-Message-ID:Resent-From:Sender:Subject:To:Date:From:Message-Id:Reply-To:Subject:To:Cc;
-Received: by smtp.zoho.in with SMTPS id 1797246388836483.58502259263526;
-	Mon, 14 Dec 2026 16:36:28 +0530 (IST)
-From: Aditya Choudhury <mail@inferno0230.in>
-Subject: [PATCH v2 00/22] arm64: dts: qcom: Add initial support for Camano
- and the OnePlus Nord CE 4
-Date: Mon, 14 Dec 2026 11:06:18 +0000
-Message-Id: <20261214-sm7550-soc-id-v1-v2-0-05cf157bf454@inferno0230.in>
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=jz9vqV2o
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
+  t=1797246508; x=1828782508;
+  h=from:date:to:cc:subject:in-reply-to:message-id:
+   references:mime-version;
+  bh=utS49Kzb3lI4oJYrslcaVitetfMkyuHpAgsTTdjZKT4=;
+  b=jz9vqV2okDtla+Kmz/qKPux0Dd0afFy4NmlsQdwtyXc/vD6ciq2Y62F9
+   r94z+daKTFwNmx7Ye+hk4A14KXB2pZ+564pN3TuMn8F4AsXCVjIogn4ju
+   X3ompKpUilisvtfC7qf+uFT2VhBDYcWVEUImRY2246UT6PIkTVtmwouwb
+   JLDwhKZKapU+GbDp+hbuAKbNPK8Mp0v3F39D4rbV7Ax6La1dw61cH8AO6
+   sOB8cRn1gyiwhWkrAegUctT6mCnmoO60cJ5djRC0P14f5xElEJR5G4zkz
+   UsUrnyy6kpalUtF8Cr3sPSe2q/aU45r8TwIUGM+Oper3xWOGsFDG6PYhB
+   g==;
+X-CSE-ConnectionGUID: sDxliHGrQgikiT1nxqsWzg==
+X-CSE-MsgGUID: /mL2DXBhTBGByJ4YfneZmA==
+X-IronPort-AV: E=McAfee;i="6800,10657,11995"; a="6197772"
+X-IronPort-AV: E=Sophos;i="6.29,100,1794902400"; 
+   d="scan'208";a="6197772"
+Received: from fmviesa004.fm.intel.com ([10.60.135.144])
+  by orvoesa101.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 14 Dec 2026 03:08:01 -0800
+X-CSE-ConnectionGUID: iy9IMnXfS6GrSN24438Viw==
+X-CSE-MsgGUID: BfNCUx3XTl6TsTw9PGWkaQ==
+X-ExtLoop1: 1
+X-IronPort-AV: E=Sophos;i="6.29,100,1794902400"; 
+   d="scan'208";a="16510601"
+Received: from ijarvine-mobl1.ger.corp.intel.com (HELO localhost) ([10.245.245.177])
+  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 14 Dec 2026 03:07:49 -0800
+From: =?UTF-8?q?Ilpo=20J=C3=A4rvinen?= <ilpo.jarvinen@linux.intel.com>
+Date: Mon, 14 Dec 2026 13:07:46 +0200 (EET)
+To: Sourav Nayak <nonameblank007@gmail.com>
+cc: LKML <linux-kernel@vger.kernel.org>, platform-driver-x86@vger.kernel.org
+Subject: Re: [PATCH v5 1/4] platform/x86: hp-wmi: fix platform profile values
+ for Victus 15-fb0xxx (8A3D)
+In-Reply-To: <20261212174803.19785-2-nonameblank007@gmail.com>
+Message-ID: <eb885cfc-26b0-338a-90bd-9188983d0944@linux.intel.com>
+References: <20261123152917.14260-3-nonameblank007@gmail.com> <20261212174803.19785-1-nonameblank007@gmail.com> <20261212174803.19785-2-nonameblank007@gmail.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -61,138 +78,102 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-X-B4-Tracking: v=1; b=H4sIAAAAAAAC/4WOy07DMBBFfyXyGiOPnZcjVPEfqIvxdAYMxKFxW
- iFV/XechB0Llldz75lzU5nnyFkN1U3NfI05TqkE+1ApesP0yjqeSlbW2BYArM5j1zRG54nKRV9
- Bkxc+NY49hFqV2dfMEr835Mtxz/kS3pmWlfPbmPl8Kb+WvaYCZtY0jWNchsoQStc7EXDSdbWVH
- lrjO/GBMfTOFBNsfO9W1Mg54yY5VE+bo4VaE46YJk2fH6ug0XXbgycCaSQ8xyQ8p8lYZx5jOvx
- LiUQ7hYxz6NAAoPlDOd7vP14015VMAQAA
-X-Change-ID: 20261112-sm7550-soc-id-v1-c9fed53e91b4
-To: Bjorn Andersson <andersson@kernel.org>, 
- Konrad Dybcio <konradybcio@kernel.org>, Abel Vesa <abelvesa@kernel.org>, 
- Vinod Koul <vkoul@kernel.org>, Neil Armstrong <neil.armstrong@linaro.org>, 
- Manivannan Sadhasivam <mani@kernel.org>, Rob Herring <robh@kernel.org>, 
- Krzysztof Kozlowski <krzk+dt@kernel.org>, 
- Conor Dooley <conor+dt@kernel.org>, Thomas Gleixner <tglx@kernel.org>, 
- Radu Rendec <radu@rendec.net>, Will Deacon <will@kernel.org>, 
- Robin Murphy <robin.murphy@arm.com>, "Joerg Roedel (AMD)" <joro@8bytes.org>, 
- Jassi Brar <jassisinghbrar@gmail.com>, 
- Srinivas Kandagatla <srini@kernel.org>, Amit Kucheria <amitk@kernel.org>, 
- Thara Gopinath <thara.gopinath@gmail.com>, 
- "Rafael J. Wysocki" <rafael@kernel.org>, 
- Daniel Lezcano <daniel.lezcano@kernel.org>, Zhang Rui <rui.zhang@intel.com>, 
- Lukasz Luba <lukasz.luba@arm.com>, Herbert Xu <herbert@gondor.apana.org.au>, 
- "David S. Miller" <davem@davemloft.net>, Robert Marko <robimarko@gmail.com>, 
- Guru Das Srinagesh <linux@gurudas.dev>, 
- Viresh Kumar <viresh.kumar@linaro.org>, 
- Greg Kroah-Hartman <gregkh@linuxfoundation.org>, 
- Wesley Cheng <quic_wcheng@quicinc.com>, Frank Li <Frank.Li@kernel.org>, 
- Bartosz Golaszewski <brgl@kernel.org>, 
- Krzysztof Kozlowski <krzk@kernel.org>, Georgi Djakov <djakov@kernel.org>, 
- Ulf Hansson <ulfh@kernel.org>
-Cc: linux-arm-msm@vger.kernel.org, linux-phy@lists.infradead.org, 
- devicetree@vger.kernel.org, linux-kernel@vger.kernel.org, 
- linux-arm-kernel@lists.infradead.org, iommu@lists.linux.dev, 
- linux-pm@vger.kernel.org, linux-crypto@vger.kernel.org, 
- linux-usb@vger.kernel.org, dmaengine@vger.kernel.org, 
- linux-mmc@vger.kernel.org, Aditya Choudhury <mail@inferno0230.in>
-X-Mailer: b4 0.15.2
-X-ZohoMailClient: External
+Content-Type: text/plain; charset=US-ASCII
 
-This series adds initial support for the Qualcomm Camano SoC (SM7550,
-Snapdragon 7 Gen 3) and its first board, the OnePlus Nord CE 4 (benz).
+On Sat, 12 Dec 2026, Sourav Nayak wrote:
 
-It adds the SoC ID, the pd-mapper entry, the remaining bindings, the SoC
-dtsi and the board dts. With it the phone boots to a shell, and UFS, USB
-(peripheral), the keys, the vibrator, the flash LED, the SD card,
-battery reporting and the ADSP, CDSP, MPSS and WPSS all work.
+> Currently Victus 15-fb0xxx (8A3D) takes victus_s_thermal_params,
+> which causes it to register as incorrect EC layout while cold boot.
+> 
+> - On other hand windows Omen Gaming Hub registers EC offset as 0x95,
+> - which is set in driver as HP_OMEN_EC_THERMAL_PROFILE_OFFSET.
+> - So, address it by adding victus_s_ec_thermal_params.
+> 
+> - Also perfcontrol modes as performance (0x01), default (0x00), quiet
+> (0x03) registers.
+> 
+> For boards like 8A3D not sharing balanced and low-power as 0x00 in GPU
+> CTGP/PPAB states they can -ENVAL for boot and module loads at incorrect
+> state, So check for params low_power != balanced to not regress boards
+> with same readbacks in cold boot or module loads. e.g., 8C78 (0x00/0x01)
+> 
+> Fixes: dcabd63cd12c11 ("platform/x86: hp-wmi: Add Victus 15-fb0xxx support")
+> Signed-off-by: Sourav Nayak <nonameblank007@gmail.com>
+> ---
+>  drivers/platform/x86/hp/hp-wmi.c | 32 +++++++++++++++++++++++++++++++-
+>  1 file changed, 31 insertions(+), 1 deletion(-)
+> 
+> diff --git a/drivers/platform/x86/hp/hp-wmi.c b/drivers/platform/x86/hp/hp-wmi.c
+> index 0069af86800e..4586129a898a 100644
+> --- a/drivers/platform/x86/hp/hp-wmi.c
+> +++ b/drivers/platform/x86/hp/hp-wmi.c
+> @@ -125,6 +125,13 @@ static const struct thermal_profile_params victus_s_thermal_params = {
+>  	.ec_tp_offset	= HP_EC_OFFSET_UNKNOWN,
+>  };
+>  
+> +static const struct thermal_profile_params victus_s_ec_thermal_params = {
+> +	.performance	= HP_VICTUS_THERMAL_PROFILE_PERFORMANCE,
+> +	.balanced	= HP_VICTUS_THERMAL_PROFILE_DEFAULT,
+> +	.low_power	= HP_VICTUS_THERMAL_PROFILE_QUIET,
+> +	.ec_tp_offset	= HP_OMEN_EC_THERMAL_PROFILE_OFFSET,
+> +};
+> +
+>  static const struct thermal_profile_params omen_v1_thermal_params = {
+>  	.performance	= HP_OMEN_V1_THERMAL_PROFILE_PERFORMANCE,
+>  	.balanced	= HP_OMEN_V1_THERMAL_PROFILE_DEFAULT,
+> @@ -168,6 +175,11 @@ static const struct hp_wmi_board_params victus_s_board_params = {
+>  	.fan_profile		= &victus_s_fan_profile_params,
+>  };
+>  
+> +static const struct hp_wmi_board_params victus_s_ec_board_params = {
+> +	.thermal_profile	= &victus_s_ec_thermal_params,
+> +	.fan_profile		= &victus_s_fan_profile_params,
+> +};
+> +
+>  static const struct hp_wmi_board_params omen_v1_board_params = {
+>  	.thermal_profile	= &omen_v1_thermal_params,
+>  	.fan_profile		= &victus_s_fan_profile_params,
+> @@ -251,7 +263,7 @@ static const struct dmi_system_id hp_wmi_feature_boards[] __initconst = {
+>  	},
+>  	{
+>  		.matches = { DMI_MATCH(DMI_BOARD_NAME, "8A3D") },
+> -		.driver_data = (void *)&victus_s_board_params,
+> +		.driver_data = (void *)&victus_s_ec_board_params,
+>  	},
+>  	{
+>  		.matches = { DMI_MATCH(DMI_BOARD_NAME, "8A44") },
+> @@ -2390,6 +2402,24 @@ static int platform_profile_victus_s_get_ec(enum platform_profile_option *profil
+>  	if (ret)
+>  		return ret;
+>  
+> +	/*
+> +	 * Boards like 8A3D, Uses distinct EC thermal profile values
 
-I sent the drivers as separate series. The dtsi includes the GCC and
-interconnect headers from the clock and interconnect series, so those two
-are listed below as dependencies. The pinctrl, power domain, remoteproc
-and UFS series only add the compatibles used here:
-https://lore.kernel.org/r/20261214-camano-pinctrl-v1-0-f73c206b7553@inferno0230.in
-https://lore.kernel.org/r/20261214-camano-rpmhpd-v1-0-1bb34ea7914a@inferno0230.in
-https://lore.kernel.org/r/20261214-camano-remoteproc-v1-0-baa2d65934cd@inferno0230.in
-https://lore.kernel.org/r/20261214-camano-ufs-v1-0-aed11c84f7ec@inferno0230.in
+Misplaced comma and capital letter.
 
-Changes in v2:
-- Send the SoC ID together with the SoC support, as Krzysztof asked.
-- Use the Camano codename, as Konrad asked.
-- Drop the qcom,ids.h patch. New SoC IDs go in
-  include/linux/soc/qcom/socinfo.h now (commit d7875a9f4dbb), so the
-  socinfo patch adds the define there.
-- Krzysztof, I dropped your Reviewed-by from the socinfo patch because it
-  changed. Please take another look. Konrad's Reviewed-by was on the
-  qcom,ids.h patch, which is gone.
-- Add the bindings, the SoC dtsi and the board dts.
+> +	 * (0x00, 0x01, 0x03) without sharing balanced/low-power
+> +	 * via GPU CTGP/PPAB states don't need comparison on them.
+> +	 */
 
----
-Aditya Choudhury (22):
-      soc: qcom: socinfo: Add SoC ID for SM7550
-      soc: qcom: pd-mapper: Add support for Camano
-      dt-bindings: phy: qcom,sc8280xp-qmp-ufs-phy: document the Camano QMP UFS PHY
-      dt-bindings: qcom,pdc: document the Camano Power Domain Controller
-      dt-bindings: arm-smmu: document the support on Camano
-      dt-bindings: mailbox: qcom-ipcc: document the Camano Inter-Processor Communication Controller
-      dt-bindings: nvmem: qfprom: Add Camano compatible
-      dt-bindings: thermal: qcom-tsens: document the Camano Temperature Sensor
-      dt-bindings: crypto: qcom,prng: document Camano
-      dt-bindings: firmware: qcom,scm: document Camano SCM Firmware Interface
-      dt-bindings: soc: qcom,aoss-qmp: document the Camano Always-On Subsystem side channel
-      dt-bindings: soc: qcom: qcom,pmic-glink: document Camano compatible
-      dt-bindings: cpufreq: qcom-hw: document Camano CPUFREQ Hardware
-      dt-bindings: usb: qcom,snps-dwc3: Add Camano compatible
-      dt-bindings: crypto: qcom,inline-crypto-engine: document the Camano ICE
-      dt-bindings: dma: qcom,gpi: document the Camano GPI DMA Engine
-      dt-bindings: crypto: qcom-qce: Document the Camano crypto engine
-      dt-bindings: interconnect: qcom-bwmon: Document Camano BWMONs
-      dt-bindings: mmc: sdhci-msm: document the Camano SDHCI Controller
-      dt-bindings: arm: qcom: Add Camano and the OnePlus Nord CE 4
-      arm64: dts: qcom: Add initial Camano dtsi
-      arm64: dts: qcom: Add OnePlus Nord CE 4
+Can you check the grammar, I cannot seem to parse this sentence.
 
- .../devicetree/bindings/arm/qcom-soc.yaml          |    4 +-
- Documentation/devicetree/bindings/arm/qcom.yaml    |    5 +
- .../bindings/cpufreq/cpufreq-qcom-hw.yaml          |    2 +
- .../bindings/crypto/qcom,inline-crypto-engine.yaml |    1 +
- .../devicetree/bindings/crypto/qcom,prng.yaml      |    1 +
- .../devicetree/bindings/crypto/qcom-qce.yaml       |    1 +
- .../devicetree/bindings/dma/qcom,gpi.yaml          |    1 +
- .../devicetree/bindings/firmware/qcom,scm.yaml     |    1 +
- .../bindings/interconnect/qcom,msm8998-bwmon.yaml  |    2 +
- .../bindings/interrupt-controller/qcom,pdc.yaml    |    1 +
- .../devicetree/bindings/iommu/arm,smmu.yaml        |    2 +
- .../devicetree/bindings/mailbox/qcom-ipcc.yaml     |    1 +
- .../devicetree/bindings/mmc/qcom,sdhci-msm.yaml    |    1 +
- .../devicetree/bindings/nvmem/qcom,qfprom.yaml     |    1 +
- .../bindings/phy/qcom,sc8280xp-qmp-ufs-phy.yaml    |    4 +
- .../bindings/soc/qcom/qcom,aoss-qmp.yaml           |    1 +
- .../bindings/soc/qcom/qcom,pmic-glink.yaml         |    1 +
- .../devicetree/bindings/thermal/qcom-tsens.yaml    |    1 +
- .../devicetree/bindings/usb/qcom,snps-dwc3.yaml    |    3 +
- arch/arm64/boot/dts/qcom/Makefile                  |    1 +
- arch/arm64/boot/dts/qcom/camano-oneplus-benz.dts   |  678 ++++
- arch/arm64/boot/dts/qcom/camano.dtsi               | 3943 ++++++++++++++++++++
- drivers/soc/qcom/qcom_pd_mapper.c                  |    1 +
- drivers/soc/qcom/socinfo.c                         |    1 +
- include/linux/soc/qcom/socinfo.h                   |    1 +
- 25 files changed, 4657 insertions(+), 2 deletions(-)
----
-base-commit: 0caf783ff13f7742f816097f9beab830026a5983
-change-id: 20261112-sm7550-soc-id-v1-c9fed53e91b4
-prerequisite-message-id: <20261214-camano-clk-v1-0-46819cc1f5fb@inferno0230.in>
-prerequisite-patch-id: 6b773a8c720213a48612200afca8e92bc2a54f45
-prerequisite-patch-id: e269bd21662f9796ef2d3efb5e2ddd69fc9e4d8a
-prerequisite-patch-id: 99651a92d22fbaa9a913a30bbba04ffb05634467
-prerequisite-patch-id: e5ec8e65ea24ad699acd4908fee857694d78dfd7
-prerequisite-patch-id: 93c14a6e995fd728c4c2cf7538ff815981fd7d89
-prerequisite-message-id: <20261214-camano-icc-v1-0-c033a3a011a0@inferno0230.in>
-prerequisite-patch-id: 452041fc56228c23cbbb7c0db4a1782c6cdd8b37
-prerequisite-patch-id: 801e2bc8e97312983014e014ab61d580ef269d52
+> +	if (params->low_power != params->balanced) {
+> +		if (tp == params->performance)
+> +			*profile = PLATFORM_PROFILE_PERFORMANCE;
+> +		else if (tp == params->balanced)
+> +			*profile = PLATFORM_PROFILE_BALANCED;
+> +		else if (tp == params->low_power)
+> +			*profile = PLATFORM_PROFILE_LOW_POWER;
+> +		else
+> +			return -EINVAL;
+> +
+> +		return 0;
+> +	}
+> +
+>  	/*
+>  	 * Boards like 8C78 have tp == 0x0 || tp == 0x1 after cold boot,
+>  	 * but logically it should have tp == 0x30 || tp == 0x31, as
 
-Best regards,
---  
-Aditya Choudhury <mail@inferno0230.in>
+-- 
+ i.
 
