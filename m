@@ -1,57 +1,88 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.167.49
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797265418;
-	b=gxheXV/lNbRyz35fuAAtRWfEHnLS6Ut7f1j4MODJqz7Utw1QE7EY2yP6DDh15OZkDt3l
-	 NRL9V2mGq0FjDUrpahoqHbGZ2FwPcv2TFtxvjqpV49qYLCEQGDzj3EhBXK15/qa1uGOcw
-	 j7q7DSSqxHXQ5UT7Ah7ZfrF6trcIcJGhk91ni96CYAMbHGIQJVcLbu1j0/SpnXFz9oYB2
-	 SzNgPr0xuxfZUyOJm4ihAIu50dYxLa+HXy3C5xYG7hqd35ofsv9ZfCDdvdfipIr2wrr8p
-	 dER8bplMfnJz/y6BUbYR1x1cD1eIbo0WwYFxBNgPt5zSNBit49l4nBlSJS2zmE8iDNQ==
+	t=1797265452;
+	b=HLpm4+A+CFvlKDahGFxgwTimjCL44Q8kJdhEKfxDhNxqn68OV1ghonXO3x0jIywQgzLc
+	 y0/ytLEte9OilzJr9p1/dOkoqIujB8M7b5mEeLuGC7IFs2mDraj3GV/PJ21dkY/yTJZQo
+	 /pZx0LQejQuVqJtr/TbMjwZOXO73G+Q1WsqPrth4l1MS/964nLnWJjmHotAwXjuk1fzI+
+	 lRsZqFzwYY5wtb+6ayG12SkhAMV2JAkj1YlXdiw6FWhGmWMGD48rLEAwcmPY+oiVJtC0z
+	 8iK1dzvbhQnRiy199gMyMzBtAolTnZG7RwjZha0lV+SUpnu/Q8Vh7K/KgM+7EqzZxgA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797265418;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
-	 MIME-Version:Date;
-	bh=qnvyMr4OEtbT4DVgON7s6Sq9Qid19jYCNXZ5B87bFDw=;
-	b=Fao2G0g5DwN7FqMzRjcA8LNzoMyImosldmdLxy+OcJUcz2Wp4pK2deDDbVWw7/spxOPZ
-	 STq9ks7AielROqT4p8g682EqEO6ChOEyqpn4/yb4GgdF1pdAidlr7+YM2C1tjYgrBuSvz
-	 EksMdEH7U1dMtilO37aa8hLB9UrISr860xLGeWV9ygvPmaiA35BKjlhpyPgiLMRDg1RdL
-	 OAwkkykCBi/JvhjKsEWbjL7/aodHQudA7cTzfsqq73MS3YVSwmUGK26w86PE8dSpk1V3e
-	 IYD787JhCVGaG844LewabQ5STpCFfNpwZPyDxKsFcrO0egTGDmiDGFppBD27Tr88LFA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797265452;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 Message-ID:Date:MIME-Version:User-Agent:Subject:To:Cc:References:
+	 Content-Language:From:In-Reply-To:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=Sz8lYFIiAYnD7tvQOLOvJDZeK3etDjdgbnuai/u0L3E=;
+	b=Y9Hzc1VAnUfUi45PZBdHppo26VoUpRTP0ek0fk8UQuXhOnspsUprlFhLodchhHTEwdaE
+	 4PdCj56ZuPlZL5EUc7HeMWogLQSe1jsxPqQDbUYnXMuBK2apQNalsq4sMJjJxUu3MshLc
+	 o1MCXFSdR/5pHzauPo0977G3xldYfmkupT+w0TTaTRmDoHkECA25Tc/BuP0oy2qWBAfJU
+	 qHYdobEm0HvMwqAqdO3SpPnnPhnt5oI9YxNIzNTu7M3THW8ucXZYZJe+tWu/qS1XJgOl1
+	 q01riH7Hy3prDF3QvIr9SkEyD1/ysfm4s/N87VFf5AIORHtlVwe7fWp0Ne8kLbLvVSw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=JaBzVWDs;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b="jYc5I/1k";
+	arc=none smtp.remote-ip=209.85.167.49
+Received: from mail-lf1-f49.google.com (mail-lf1-f49.google.com [209.85.167.49])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6E07C606A327;
-	Mon, 14 Dec 2026 16:23:38 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id ADDE5606A32C
+	for <linux-kernel@vger.kernel.org>; Mon, 14 Dec 2026 16:24:11 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org ADDE5606A32C
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=JaBzVWDs
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 10EE01F01565;
-	Mon, 14 Dec 2026 16:23:38 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797265418;
-	bh=qnvyMr4OEtbT4DVgON7s6Sq9Qid19jYCNXZ5B87bFDw=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=JaBzVWDsdMKaps1wLBmqKkxwqoaWQwhBA1TLM0U8fNlJE5aT04HLQ4td3kb88vZqu
-	 AiDlbe/OZ2N+XkETOBiNYWYOLLDg+Bfr+VeW/tHS+Ibq/EjfgbsgH1FdnhBWchc0mq
-	 ykZujOHZlaALAgzbEM+EJKrpqZEbBm9MI9elqFf6lF6T0YbpbRP3+54LIah+GleCE4
-	 e8gKxL0BSOCKFUmZnfZ+p5dLFUd7gb3I8mqjZ5nTVClsnckpLfva08loQVXTT7qtmb
-	 P/3N5JxaJew8d9MNVTNc6SCX0vav3Q37PB4DX88pCPnfXvA4yuKT8IsV8l5C8d8JN3
-	 D2Qe9PfX7hj6A==
-Message-ID: <sashiko-outbox-268997@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v16 33/58] sched/deadline: Keep a task in the root
- domain that counts its bandwidth
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Mathieu Desnoyers" <mathieu.desnoyers@efficios.com>
-Cc: linux-rt-devel@lists.linux.dev, tj@kernel.org, hannes@cmpxchg.org, mkoutny@suse.com, linux-kernel@vger.kernel.org
-In-Reply-To: <5e82e26bb80cc8ab5eb7ea11dd29e95d6a588f2e.1797258820.git.mathieu.desnoyers@efficios.com>
-References: <cover.1797258819.git.mathieu.desnoyers@efficios.com>
- <5e82e26bb80cc8ab5eb7ea11dd29e95d6a588f2e.1797258820.git.mathieu.desnoyers@efficios.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=jYc5I/1k
+Received: by mail-lf1-f49.google.com with SMTP id 2adb3069b0e04-5c3a5476ed9so2884717e87.1
+        for <linux-kernel@vger.kernel.org>; Mon, 14 Dec 2026 08:24:11 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1797265450; x=1797870250; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:in-reply-to:from
+         :content-language:references:cc:to:subject:user-agent:mime-version
+         :date:message-id:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=Sz8lYFIiAYnD7tvQOLOvJDZeK3etDjdgbnuai/u0L3E=;
+        b=jYc5I/1kfM+EjtnSUynLv4J9by7UsgkT0v1xkKFxXVFZRoMHq7vUprDk/WjoyZq0wK
+         1GukB+smjyIoAz5U90qp9NxvRsDOJLTpCzt90mtvI2ELmWKmAZ5Zft+jvPilwZAI+kh7
+         RlKDpJ7B8uIvePtC1AuihrcZx9LyKAqRkKBWC+8b8KgB4/knEHGfLTZALOXanLkXjh6G
+         ggUqgUXoZ1oeRuuRUJiRqsb9oh6RXaNWdg1dT14ZHDzNkt6SpKtk9r1Wpcd9qp06deEU
+         iPn29eTl6jhG7iZjeNohpwM5yha276W4Zd+kvejcEnT4Sdp+ZH+EJqNonwmJMxVpjbH8
+         HyEw==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797265450; x=1797870250;
+        h=content-transfer-encoding:content-type:in-reply-to:from
+         :content-language:references:cc:to:subject:user-agent:mime-version
+         :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=Sz8lYFIiAYnD7tvQOLOvJDZeK3etDjdgbnuai/u0L3E=;
+        b=qEufhPPF/mDN1WKIDtVlt0rU2OklvR+I5DNABT2vhQCmOYL+a9EAYUO4ITgPxlc/Mh
+         Ex95UTa8qsDPuJmtFPP0JDZRJZECnwj5Z6G710bMHp8Tfi/SZjywxdoYyRihLzCkyZIy
+         OTEzN3Z06zZu3To5AZPc1LSV9zqeNJRihVC6h+Os0D6gLkEx+X+fcB7KkL0Kz+ZFSKGL
+         DYTAKrhGBTTHfgWWXlP6knN+uajVa1XzAbEd7MBmlkpFjyWi0c0Ork6KV3QHk6FQy4Ru
+         kQC6oiHL4j6KpVkgoV6hXMBqPgM06SJ8B9zOaVR7BuPNYZFe778pSQomZcqrVvo8bdaj
+         W5zw==
+X-Forwarded-Encrypted: i=1; AL+hErHEQa7WJ0pucE/SnmydEBz/VBqQF51xV1sbWqaMc/Lvv534IxoknfrxJXaeKwM8+oXpIUM84oOWkufkIYU=@vger.kernel.org
+X-Gm-Message-State: AB4q+uFNjcQx6QjX0APhAJGyfKk89DK/2O2DTU2G2XpgX89xthfae4/4
+	Zv2Q8ygcaaJob+Cf//X6exmsqVUKRl0CbkqP+5OPBRDFJ1lJQovjQZfy
+X-Gm-Gg: AZFdTZfpq44gvZ8GUBsKrdDQzyeXp0/IjskO3F9TZt9qq4dKcNm1J86I5FR4CX53qjs
+	Vqq/on4gJwSlYt3zhfL4Ro41rry1bIXzHWiGeDk0QZFB4oXsXj6zWMPNnB+gg4QzG5sPW8yF6uu
+	ZyW4CKvDRAJLMUSiX64At3XjN6nkZknAqhgdMegr1y7o0BhIcGo6ydtJr0I1fc6PKs22iTeQPHq
+	9NvS1R33MBFQXa5rmehNi62m3v3tUkIYuwN75tZsgZzcmqN5UtnHmSjL9V+y07l7My8sZVPfdJM
+	Babm16db1sz15ODq9qSpjd4Cd0Ex5vOfJYZ4YcXx76ot82EQ6HLCqwBsc2Xb+/+XduIC3ivtnBr
+	WIUbTA4sOsH1pGBu8ji/KnUGbgf6v/3YJM+OfWQIyYiHsCmbyZ1eqJFBrUYc7Vq6+iQoF0Wz1p/
+	MYZzbXTt6+B26zp7vRr2MBD2wnVKwGiLP4q4XrX5fQkbKrcP5dQC9qIjpYDyttNnk7eHq+xzw92
+	q2Vp7xa2mVQy2MNhIAZwUG9+EOSE4CG0DKsQ3awLS5Gu06zGK7OAc+FthcMfQfG7+cKzU3pE+Fr
+	1LwqUydYeNnIgOnRISiLF50735qlS0PBaNjmrn7klnw=
+X-Received: by 2002:a05:6512:b1d:b0:5c3:a100:52ff with SMTP id 2adb3069b0e04-5c51892096bmr1949046e87.26.1797265449590;
+        Mon, 14 Dec 2026 08:24:09 -0800 (PST)
+Received: from [192.168.69.3] ([91.189.216.255])
+        by smtp.gmail.com with ESMTPSA id 2adb3069b0e04-5c51afd1277sm1457584e87.54.2026.12.14.08.24.08
+        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+        Mon, 14 Dec 2026 08:24:09 -0800 (PST)
+Message-ID: <e995f56b-cd5b-42f2-9b4c-55be538758c8@gmail.com>
+Date: Mon, 14 Dec 2026 17:24:07 +0100
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -61,284 +92,95 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Mon, 14 Dec 2026 16:23:37 +0000
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH 00/12] iommu: qcom_iommu: implement support for instances
+ on MSM8974
+To: Luca Weiss <luca.weiss@fairphone.com>,
+ Dmitry Baryshkov <dmitry.baryshkov@oss.qualcomm.com>,
+ "Joerg Roedel (AMD)" <joro@8bytes.org>, Will Deacon <will@kernel.org>,
+ Robin Murphy <robin.murphy@arm.com>, Rob Herring <robh@kernel.org>,
+ Krzysztof Kozlowski <krzk+dt@kernel.org>, Conor Dooley
+ <conor+dt@kernel.org>, Konrad Dybcio <konradybcio@kernel.org>,
+ Rob Clark <robin.clark@oss.qualcomm.com>,
+ Bjorn Andersson <andersson@kernel.org>
+Cc: linux-arm-msm@vger.kernel.org, iommu@lists.linux.dev,
+ devicetree@vger.kernel.org, linux-kernel@vger.kernel.org,
+ linux-arm-kernel@lists.infradead.org
+References: <20260809-msm8974-iommu-upstream-v1-0-87f5cd492560@oss.qualcomm.com>
+ <1a469aa9-e4c2-4d13-b544-104f4065a14a@gmail.com>
+ <DNKL9N72PJ8H.1NHBYD5SQGLCA@fairphone.com>
+Content-Language: pl-PL, en-US
+From: =?UTF-8?Q?Micha=C5=82_Szczepaniak?= <m.szczepaniak.000@gmail.com>
+In-Reply-To: <DNKL9N72PJ8H.1NHBYD5SQGLCA@fairphone.com>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 8bit
 
-Thank you for your contribution! Sashiko AI review found 7 potential
-issues to consider:
-- [Medium] sched/deadline: __select_fallback_rq() checks subset instead
-  of masking span
-- [Medium] sched/deadline: unconditional dl_task_bw_span() and barrier
-  for non-DL tasks
-- [Medium] sched/deadline: dl_task_offline_migration() leaves
-  all-offline cpus_mask
-- [Medium] sched/deadline: dl_task_offline_migration() ignores
-  task_cpu_possible_mask()
-- [Medium] sched/deadline: unconditional dl_task_bw_span() in
-  select_task_rq_dl()
-- [Medium] sched/deadline: cpumask_first_and_and() bypasses cpudl and
-  capacity checks
-- [Medium] sched/deadline: race reading live rd->span in
-  dl_task_offline_migration()
---
 
-commit 3b3bf5975212ba813d3d0a20545da8cb887c3357
-Author: Mathieu Desnoyers <mathieu.desnoyers@efficios.com>
+On 14/12/2026 17:16, Luca Weiss wrote:
+> On Thu Oct 15, 2026 at 9:59 PM CEST, Michał Szczepaniak wrote:
+>> On 09/08/2026 22:15, Dmitry Baryshkov wrote:
+>>
+>>> Qualcomm MSM8974 platform has five SMMU instances, used by display, GPU,
+>>> Venus, VFE (camera) and JPEG encoder. Each of them follows ARM SMMU v1
+>> Hi Dmitry,
+>>
+>> sorry to barge in but I just wanted to let you know that I
+>> gave this series a try on the Motorola Moto X 2014 (victara,
+>> MSM8974PRO-AC, PM8941 + PM8841) on top of v7.3-rc7 with the
+>> msm8974-mainline patches and "clk: qcom: mmcc-msm8974: add
+>> GENPD_FLAG_NO_STAY_ON".
+>>
+>> Display (command mode panel) works through the MDP IOMMU. The GPU
+>> works too: the Sailfish OS compositor renders on freedreno (Mesa
+>> 25.1.8) through the GPU IOMMU, and I don't see the reboot reported
+>> on FP2. I tried 3D acceleration, and it works without issues.
+> Could you please share your kernel branch, .config and kernel cmdline?
+>
+> Even trying on exactly v7.3-rc7 with the changes I hit the same issue
+>
+> [   63.961164] msm_mdp fd900100.display-controller: [drm:adreno_request_fw [msm]] loaded qcom/a330_pm4.fw from new location
+> [   63.963249] msm_mdp fd900100.display-controller: [drm:adreno_request_fw [msm]] loaded qcom/a330_pfp.fw from new location
+> [   64.963997] [drm:adreno_idle [msm]] *ERROR* 03030002: timeout waiting to drain ringbuffer 0 rptr/wptr = 20/12
+> (and then many many kernel errors on screen, but USB is already dead
+> apparently)
+>
+> I'm essentially on a branch with these commits:
+>
+>
+> * ARM: dts: qcom: msm8974: add MDSS reset
+> * clk: qcom: mmcc-msm8974: add GENPD_FLAG_NO_STAY_ON
+>
+> * dt-bindings: iommu: qcom,iommu: document the MSM8974 IOMMUs
+> * iommu: arm-smmu: add global register definitions used by the QSMMU
+> * iommu: qcom_iommu: extract context bank programming into a helper
+> * iommu: qcom_iommu: support the short-descriptor pagetable format
+> * iommu: qcom_iommu: handle the SMMU global register space
+> * iommu: qcom_iommu: support non-TZ-managed instances
+> * iommu: qcom_iommu: restore context bank state after power collapse
+> * iommu: qcom_iommu: halt the micro-MMU while programming context banks
+> * iommu: qcom_iommu: allow faulting transactions to terminate
+> * iommu: qcom_iommu: program BFP (prefetch) settings
+> * iommu: qcom_iommu: add the MSM8974 instances
+> * ARM: dts: qcom: msm8974: add the IOMMUs
+>
+> Kernel cmdline being "cma=256m console=tty0"
+>
+> @Dmitry: I still need to try your suggestion... didn't have much time
+> for this platform lately :(
+>
+> Regards
+> Luca
+>
+>> Hope that helps!
+>>
+>> Thanks,
+>> Michał
 
-sched/deadline: Keep a task in the root domain that counts its bandwidth
+Please bear in mind that my changes are entirely vibe coded because I'm 
+way too stupid for this :) But hope it helps 
+https://github.com/VerdandiTeam/victara-mainline-linux/tree/victara-7.3.3
 
-This commit adds dl_task_bw_span() and dl_task_bw_span_copy() to query the
-root domain counting a SCHED_DEADLINE task's bandwidth, and updates CPU
-selection paths in core.c and deadline.c to prefer CPUs in that root
-domain.
+Best regards
+Michał
 
-> diff --git a/kernel/sched/core.c b/kernel/sched/core.c
-> index 387234aea6042..ce58277538c6a 100644
-> --- a/kernel/sched/core.c
-> +++ b/kernel/sched/core.c
-> @@ -3279,6 +3279,32 @@ static int __set_cpus_allowed_ptr_locked(struct ta=
-sk_struct *p,
->  			dest_cpu =3D ctx->dl_bw_cpu;
->  		if (!task_on_rq_queued(p))
->  			p->wake_cpu =3D dest_cpu;
-> +	} else {
-> +		const struct cpumask *span =3D dl_task_bw_span(p);
 
-[Severity: Medium]
-Should the dl_task_bw_span() calls in __set_cpus_allowed_ptr_locked() and
-__select_fallback_rq() be guarded by unlikely(dl_task(p))?
-
-Because deadline.c is built in a separate translation unit from core.c,
-every non-deadline task calling sched_setaffinity(), ___migrate_enable(),
-or __select_fallback_rq() now takes an out-of-line call into
-dl_task_bw_rd().  There, smp_load_acquire(&dl_bw_rebuild_seq) runs before
-the !dl_task(p) check, adding an acquire barrier and reading a .bss
-cacheline shared with dl_departed_lock and dl_nr_bw_tasks.
-
-Guarding the call sites with unlikely(dl_task(p)), checking !dl_task(p)
-before smp_load_acquire(), and separating the read-mostly sequence
-counters from dl_departed_lock would avoid this overhead for non-deadline
-tasks.
-
-[ ... ]
-
-> @@ -3702,6 +3749,37 @@ static int __select_fallback_rq(int cpu, struct ta=
-sk_struct *p)
->  	}
-> =20
->  	for (;;) {
-> +		/* The mask is wider now: look again in that root domain. */
-> +		if (span && state !=3D cpuset) {
-> +			for_each_cpu_and(dest_cpu, span, p->cpus_ptr) {
-> +				if (is_cpu_allowed(p, dest_cpu))
-> +					goto out;
-> +			}
-> +			/*
-> +			 * The wider mask has no active CPU in that root
-> +			 * domain. Allow the CPUs of the root domain instead,
-> +			 * even outside the cpuset. At an offline, the cpuset
-> +			 * update that comes next sets the real mask. During a
-> +			 * suspend, that update comes at the resume. Without
-> +			 * cpusets, the mask stays, as the fallback mask does.
-> +			 * A task of the top cpuset does not get here: its
-> +			 * fallback mask holds every CPU of the span. Give @p
-> +			 * a copy of the span: a rebuild can change the span
-> +			 * itself.
-> +			 */
-> +			if (!span_forced) {
-> +				struct cpumask *msk =3D dl_fallback_mask();
-> +
-> +				span_forced =3D true;
-> +				if (dl_task_bw_span_copy(p, msk) &&
-> +				    cpumask_intersects(msk, cpu_active_mask) &&
-> +				    cpumask_subset(msk, task_cpu_possible_mask(p))) {
-> +					__set_cpus_allowed_force(p, msk);
-> +					continue;
-> +				}
-> +			}
-> +		}
-
-[Severity: Medium]
-Why check cpumask_subset(msk, task_cpu_possible_mask(p)) instead of
-intersecting msk with task_cpu_possible_mask(p)?
-
-On arm64 with mismatched 32-bit support, task_cpu_possible_mask(p) for a
-32-bit compat task excludes 64-bit-only CPUs.  If the task's root domain
-contains both 32-bit-capable and 64-bit-only CPUs, cpumask_subset() fails
-even when an active 32-bit-capable CPU remains in the root domain.
-
-__select_fallback_rq() then falls through to the widened p->cpus_ptr and
-can move the task into a foreign root domain without an admission check,
-risking deadline oversubscription.  Calling cpumask_and(msk, msk,
-task_cpu_possible_mask(p)) before testing cpumask_intersects() keeps the
-task in its own root domain on compatible CPUs.
-
-> diff --git a/kernel/sched/deadline.c b/kernel/sched/deadline.c
-> index f2b07fad5f029..a456f83885852 100644
-> --- a/kernel/sched/deadline.c
-> +++ b/kernel/sched/deadline.c
-
-[ ... ]
-
-> @@ -1016,18 +1024,44 @@ static struct rq *find_lock_later_rq(struct task_=
-struct *task, struct rq *rq);
-> =20
->  static struct rq *dl_task_offline_migration(struct rq *rq, struct task_s=
-truct *p)
->  {
-> +	const struct cpumask *span;
->  	struct rq *later_rq =3D NULL;
->  	struct dl_bw *dl_b;
-> =20
->  	later_rq =3D find_lock_later_rq(p, rq);
-> +	/*
-> +	 * find_lock_later_rq() looks in the root domain of @rq. Once @rq is
-> +	 * offline, a rebuild attaches it to def_root_domain. That root domain
-> +	 * may not count @p. Do not take @p out of the root domain that counts
-> +	 * it while its mask has an active CPU there.
-> +	 */
-> +	span =3D dl_task_bw_span(p);
-> +	if (later_rq && span && !cpumask_test_cpu(later_rq->cpu, span) &&
-> +	    cpumask_first_and_and(cpu_active_mask, p->cpus_ptr, span) < nr_cpu_=
-ids) {
-> +		double_unlock_balance(rq, later_rq);
-> +		later_rq =3D NULL;
-> +	}
->  	if (!later_rq) {
->  		int cpu;
-> =20
->  		/*
->  		 * If we cannot preempt any rq, fall back to pick any
-> -		 * online CPU:
-> +		 * online CPU. Try the root domain that counts @p first.
->  		 */
-> -		cpu =3D cpumask_any_and(cpu_active_mask, p->cpus_ptr);
-> +		cpu =3D nr_cpu_ids;
-> +		if (span)
-> +			cpu =3D cpumask_first_and_and(cpu_active_mask,
-> +						    p->cpus_ptr, span);
-> +		if (cpu >=3D nr_cpu_ids)
-> +			cpu =3D cpumask_any_and(cpu_active_mask, p->cpus_ptr);
-> +		/*
-> +		 * No CPU of its mask is active: the CPU goes offline before
-> +		 * cpuset updates the mask. Keep the task in the root domain
-> +		 * that counts it, if that root domain has an active CPU. The
-> +		 * task runs there, outside its mask, until it gets a new one.
-> +		 */
-> +		if (cpu >=3D nr_cpu_ids && span)
-> +			cpu =3D cpumask_first_and(cpu_active_mask, span);
-
-[Severity: Medium]
-Can this fallback leave a runnable task with an all-offline p->cpus_mask?
-
-Unlike __select_fallback_rq(), dl_task_offline_migration() moves a
-throttled task onto an active CPU in span without calling
-__set_cpus_allowed_force(), and dl_task_timer() immediately enqueues it
-there.  If the task is preempted inside a migrate_disable() section before
-its mask gets an online CPU, migrate_disable_switch() sets p->cpus_ptr to
-cpumask_of(cpu).
-
-On migrate_enable(), ___migrate_enable() -> __set_cpus_allowed_ptr_locked()
-finds no online CPU in p->cpus_mask and returns -EINVAL without restoring
-p->cpus_ptr.  Because __migrate_enable() ignores the error and clears
-p->migration_disabled, p->cpus_ptr stays stuck on that single CPU and
-subsequent affinity updates only touch p->cpus_mask, causing
-__select_fallback_rq() to hit BUG() if that CPU later goes offline.
-
-[Severity: Medium]
-Does cpumask_first_and(cpu_active_mask, span) also need to intersect
-task_cpu_possible_mask(p)?
-
-On arm64 with mismatched 32-bit support, a mixed root domain span can
-contain a lower-numbered 64-bit-only CPU.  Without filtering by
-task_cpu_possible_mask(p), dl_task_offline_migration() can migrate a
-throttled 32-bit compat task onto a 64-bit-only CPU, where dl_task_timer()
-enqueues it and returning to user space triggers SIGILL.
-
-Using cpumask_first_and_and(cpu_active_mask, span,
-task_cpu_possible_mask(p)) matches the compatibility check in
-__select_fallback_rq().
-
-[Severity: Medium]
-Can reading the live rd->span from dl_task_bw_span() race with a
-concurrent sched-domain rebuild?
-
-Neither p->pi_lock nor the offline rq lock serializes against
-partition_sched_domains_locked(), which temporarily attaches active
-housekeeping CPUs to def_root_domain.span in rq_attach_root():
-
-CPU0                              CPU1
-dl_task_offline_migration()
-  span =3D dl_task_bw_span(p)
-                                  partition_sched_domains_locked()
-                                    dl_bw_rebuild_begin()
-                                    detach_destroy_domains()
-                                      rq_attach_root(..., &def_root_domain)
-                                        cpumask_set_cpu(hk_cpu, rd->span)
-  cpumask_first_and(
-      cpu_active_mask, span)      <-- picks hk_cpu outside p->cpus_ptr
-
-Because dl_bw_move_blocked(p) is true during the rebuild, the task is
-enqueued on hk_cpu outside p->cpus_mask, and dl_rebuild_rd_accounting() ->
-dl_task_rebuild_cpu() then counts its bandwidth in the housekeeping root
-domain with no admission check.  Snapshotting the span into a per-CPU
-scratch mask with dl_task_bw_span_copy() after find_lock_later_rq()
-returns would close this race.
-
-[ ... ]
-
-> @@ -3103,6 +3139,20 @@ select_task_rq_dl(struct task_struct *p, int cpu, =
-int flags)
->  		    dl_task_is_earliest_deadline(p, cpu_rq(target)))
->  			cpu =3D target;
->  	}
-> +
-> +	/*
-> +	 * Keep @p in the root domain that counts its bandwidth. Its mask
-> +	 * can hold CPUs of another root domain, with isolcpus=3D"domain",
-> +	 * and @p can sleep on one of them.
-> +	 */
-> +	span =3D dl_task_bw_span(p);
-
-[Severity: Medium]
-Can this unconditional dl_task_bw_span() lookup on the WF_TTWU fast path
-be avoided on single-root-domain systems?
-
-Every wakeup of a multi-CPU deadline task now executes two ordering
-barriers (smp_load_acquire() in dl_task_bw_rd() and smp_rmb() in
-dl_bw_rebuild_since()), dereferences cpu_rq(p->dl.dl_bw_cpu)->rd on a
-potentially remote dirty rq cacheline, and reads rd->span from the
-contended first cacheline of struct root_domain.
-
-Gating this check on a static_branch_unlikely() for multi-root-domain or
-isolcpus=3Ddomain setups (or short-circuiting when cpu equals
-p->dl.dl_bw_cpu) would keep the single-root-domain wakeup path free of
-this overhead.
-
-> +	if (span && !cpumask_test_cpu(cpu, span)) {
-> +		unsigned int in_span;
-> +
-> +		in_span =3D cpumask_first_and_and(span, p->cpus_ptr, cpu_active_mask);
-> +		if (in_span < nr_cpu_ids)
-> +			cpu =3D in_span;
-> +	}
-
-[Severity: Medium]
-Does falling back to cpumask_first_and_and() here bypass cpudl and
-capacity checks?
-
-When a waking deadline task is outside span, unconditionally picking the
-lowest-numbered active CPU ignores the target root domain's cpudl state
-and dl_task_fits_capacity().  On asymmetric capacity systems where lower
-CPUs are smaller cores, a CPU-bound deadline task placed there can overrun
-its scaled runtime and get immediately re-enqueued on the same core by
-update_curr_dl_se() when start_dl_timer() returns 0, repeatedly missing
-deadlines.
-
-Similarly, the cpumask_first_and_and() fallback in
-__set_cpus_allowed_ptr_locked() overrides cpumask_any_and_distribute() and
-piles all out-of-span affinity updates onto the single lowest active CPU
-in span.
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/cover.1797258819.gi=
-t.mathieu.desnoyers@efficios.com?part=3D33
