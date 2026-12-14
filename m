@@ -1,54 +1,55 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
 	t=1797239274;
-	b=XGk5B/BP+NXWp7bvZxj4OpI5MlQ9ZkQ85zJfqFbpDzkifMwX8hipy6V0HMINKYJJa8Tt
-	 Zl3tYRXf5RoiJAM/pScnp9P/BqLr+oFkV0beXGdFjUvBYzpkekHiaDJw6BlxFna/T1dhl
-	 ySVvhiSvngW0MOh1BYabNx58NwKykeUTgTwENq+yx6WEmaIvTX37u3k/f4MMQGO5Oq24/
-	 LSD8fboscmZn2OqljxaIdSrCKdhG7/aSgVUT1eR+R9wAw76DWhNi2uwins9IPDaCsRJHp
-	 4hjSdwfLI83XY7JvBc+nOnzg9lULivtzbwkcRQLrI8EBcMCnujvOJuQC/H9bTWgMcQQ==
+	b=nwfIvojOjeNYuXpWiuJsl6Cdraq8BDHCBXHYxG0VuyMjkR7wCjw9fr71O/gF/Ve9bkwz
+	 6PlbM10CcJU08ADfo2LCssTWtDA6/ePluZ0eBZvYWYX2MTxxGpi/oYopcbt3cbhgMqf4O
+	 GW3CThQb1jxi9XaZvjA7mdmjUVt11cVg+pUv9l5U5yaXzV5K8RswvqZw/SMzCO0edlIjc
+	 ZZGGok1NsnDZRonR5m0DrW7L6z4ufqTrfT7rKSKhwqAgVRX7+wNwV+bwu0cV+MNZik204
+	 2WPbX0dFENPr20YAMQX9URsvqwORJfHgu9yMrdPUsOhdM4Jd3j2Fpi4hNWghkYakB1g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
 	a=rsa-sha256; c=relaxed/relaxed; t=1797239274;
 	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
 	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=y+fVNlz7IN3WkrBjdmw0l/1RPCHZIYHpWbSpTNe2PqE=;
-	b=n9KrTHXrhoEwOdLYsjprWdS+p8IhuHxJ3wBS96Ex/6kmhzrVKb3PNFYFeOKhW/pdzO+S
-	 A/XXe9wHG+IuxchcyXeXkN6LiyIeppUCXoTkBNQkIUtskTFhTwFW8dZG1oqpkV47skJLX
-	 ry1LJWj54sNjkb3yTfYFagbivWoPQZKj3FaS+S4RsI1BNRQfmmBnv5L2sQlo3u3zAmS2T
-	 JRFx5jj56qTBhkkvfCrnWUemDkmPbC8+ULkc1nRiyZwuDYmk6exVu57JaeF8myQi50vPa
-	 hKt8u00dn6BKomBjgHG7TVbxgaImXaYyg5U3uBW7vU78aXpxQUPTVdaTP6vfVwHBldg==
+	bh=ADq/EX35Yt5Buthik7X7eXYw/39gS282MJBywyPmOUM=;
+	b=ZioNNTC5qbArjcfcLmZNXOrhdFNfTfCze54YpXZRxHnwK+yiF+QNAsUHA5tsL/WGzjAe
+	 SAslgX14wkBzbqQH2RYf4T/R60nCpjyyHzm1gIGD2CmmdF25dWnb5rUzE6TtRr68ce5YR
+	 jxhXD+AWFa8pPLZpixzEUk2jv+zGR/bhuE/9gt2Dhl8XI1Yoc2/jIZ8nzSrRCLyP+b7cK
+	 FAqnnBu2NMG1A1UMEXTpy0H+sJwHjBtuzMOvlQQzyehebX95b7S/uNljN8g1KgMeS9Itq
+	 +Nq7RZC9FSPyV8yF2KR61JIAK78MkX+KIEg5Pl2hBWwWCJKpFINBQeMJUdHNCLCSPQw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=V8iKj4H8;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Mi3DBKg0;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B421A60A6F76;
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1B01F60A5BCC;
 	Mon, 14 Dec 2026 09:07:54 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=V8iKj4H8
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id DC40E1F01565;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Mi3DBKg0
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 4956F1F0180C;
 	Mon, 14 Dec 2026 09:07:53 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
 	s=k20260515; t=1797239274;
-	bh=y+fVNlz7IN3WkrBjdmw0l/1RPCHZIYHpWbSpTNe2PqE=;
+	bh=ADq/EX35Yt5Buthik7X7eXYw/39gS282MJBywyPmOUM=;
 	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=V8iKj4H8a5EhkUJ6/cnHyHyvIZxdL+wS2EKB03fefRZvooGoGqITa5NFUo2IakKzv
-	 hGOp2eWov5Iadkh66fXEeeN5WSgnU8LFaJI8OGpoAx6VMWmddNP62aFOcdUqntNc4h
-	 2AkN6gAbDJaD00l3uKsp5XnN3y0ka2qhtZb3K8X1tInoIoyInhM2YMvNZqLYjQW/Ft
-	 8ZcftuxL1qRnnCUKoaRo/gZXpYXSvckMPDEFzldmqFOFxqcG5zPrOe/Y/wTY94+Vf7
-	 0xhYUau9ADdq1PSLKyoibbpFZFF12n+/1y+WMEdZsfqP5SskG8Q0cEzHiyUlEfAAzc
-	 f1VkytRbxZrJA==
+	b=Mi3DBKg00aHlCYKtqjdwmIoVcaaPki9/lTNWwxazLPgR61iLAqf9n3Fv6KrASMC9h
+	 ydRTRTWuLiOAdvbZ53nHhDuLl8J2DBFMVnrhceUWn0zlukGDdsePHbb9mGFiKJ1dlu
+	 kcxWoJgkRP5xbGgXJ2q1qt4yPt6+YFE9HGheiuO3KfnUy8AEqXMMbUfmqMwmNlolK4
+	 jtX1fF9NUNtc6CDdQ3vGXl6nkl8HP8I6LuU3FXH84TRGlsaih7HzBatheIeKzt4Ioy
+	 q4RfpfamAwQfr8+7gLo0mDBK6oAJLk5a7sv+Cvk0xtc2J0xnCDFdBN8ZxEAINta0Xk
+	 ex83lYchhVOiw==
 Date: Mon, 14 Dec 2026 10:07:51 +0100
 From: Krzysztof Kozlowski <krzk@kernel.org>
-To: Hao Jiang <haojiang@stu.pku.edu.cn>
-Cc: Eric Dumazet <edumazet@kernel.org>, Jakub Kicinski <kuba@kernel.org>, 
-	netdev@vger.kernel.org, Paolo Abeni <pabeni@redhat.com>, linux-kernel@vger.kernel.org, 
-	Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>, "David S. Miller" <davem@davemloft.net>, 
-	Andrew Lunn <andrew+netdev@lunn.ch>
-Subject: Re: [PATCH net v2] xgmac: cancel tx timeout work on stop and suspend
-Message-ID: <20261214-capable-horse-of-elegance-72d1ef@quoll>
-References: <20261213141907.3543705-1-haojiang@stu.pku.edu.cn>
+To: Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>
+Cc: Broadcom internal kernel review list <bcm-kernel-feedback-list@broadcom.com>, 
+	stable@vger.kernel.org, Greg Kroah-Hartman <gregkh@linuxfoundation.org>, 
+	linux-kernel@vger.kernel.org, kernel test robot <lkp@intel.com>, 
+	Scott Branden <scott.branden@broadcom.com>, Arnd Bergmann <arnd@arndb.de>
+Subject: Re: [PATCH v2] misc: bcm-vk: create tty workqueue before requesting
+ its IRQ
+Message-ID: <20261214-augmented-nostalgic-orca-afbdbc@quoll>
+References: <20261213171517.1607614-1-yuanfuxie@stu.pku.edu.cn>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -60,99 +61,95 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset=utf-8
 Content-Disposition: inline
-In-Reply-To: <20261213141907.3543705-1-haojiang@stu.pku.edu.cn>
+In-Reply-To: <20261213171517.1607614-1-yuanfuxie@stu.pku.edu.cn>
 
 
-On Sun, 13 Dec 2026 22:19:07 +0800, Hao Jiang wrote:
-> xgmac_stop() and xgmac_suspend() stop the queues and disable NAPI without
-> cancelling priv->tx_timeout_work, and xgmac_remove() does not cancel it
-> either.  That work item is queued from xgmac_tx_timeout() (ndo_tx_timeout)
-> and from xgmac_interrupt() when a transmit process stop is reported; it
-> frees and resets the TX descriptor rings.  If it is still pending or
-> running when xgmac_stop() frees the rings - on "ip link set down" or
-> through unregister_netdev() - the two can free the same skbs twice, or the
-> worker can run desc_init_tx_desc() with priv->dma_tx already NULL.  If the
-> work item starts after xgmac_stop() has disabled NAPI, it spins forever in
-> napi_disable(), which also makes a later cancel_work_sync() or
-> disable_work_sync() hang; a work item left queued across free_netdev() is
-> executed on freed memory.
+On Mon, 14 Dec 2026 01:15:17 +0800, Yuanfu Xie wrote:
+> bcm_vk_probe() requests up to six MSI-X vectors with IRQF_SHARED up
+> front; the loop that arms bcm_vk_tty_irqhandler is at
+> drivers/misc/bcm-vk/bcm_vk_dev.c:1386-1393 (master b3b75d4f18c4; the
+> file is identical to 292ac9b693fa). vk->tty_wq_thread, the workqueue
+> that handler feeds, is only created by bcm_vk_tty_init(), called at
+> bcm_vk_dev.c:1448, which runs INIT_WORK() and
+> create_singlethread_workqueue() at
+> drivers/misc/bcm-vk/bcm_vk_tty.c:279-280.  The handler itself
+> (bcm_vk_tty.c:52) calls queue_work(vk->tty_wq_thread, ...) with no guard
+> (:56) -- unlike the msgq and notification handlers, it does not check
+> bcm_vk_drv_access_ok() first.  misc_register() at bcm_vk_dev.c:1413
+> additionally publishes /dev/bcm-vk.N before INIT_WORK() (:1419),
+> create_singlethread_workqueue() (:1422) and bcm_vk_msg_init() (:1429),
+> so an open() can reach bcm_vk_open()
+> (drivers/misc/bcm-vk/bcm_vk_msg.c:974) and the spin_lock(&vk->ctx_lock)
+> in bcm_vk_get_ctx() (:218) while that lock and the pid hash lists are
+> still zeroed; they are only initialized in bcm_vk_data_init()
+> (bcm_vk_msg.c:941-953), reached from bcm_vk_msg_init().
 > 
-> Mask XGMAC_DMA_INTR_ENA and synchronize with the interrupt handler before
-> cancelling the work item in xgmac_stop() and xgmac_suspend(): once the
-> handler has finished, xgmac_interrupt() cannot queue the work item again,
-> and cancel_work_sync() waits for a running worker while the descriptor
-> rings and NAPI are still valid.  Drop the INTR_ENA based NAPI test in
-> xgmac_stop(): it races with the worker clearing that register around its
-> own napi_disable(), and cancel_work_sync() leaves NAPI enabled either way
-> (a running worker calls napi_enable() after its napi_disable(), and a work
-> item cancelled before it starts has not disabled NAPI).  unregister_netdev()
-> closes the device, so xgmac_stop() also drains the worker during
-> xgmac_remove(); the work item is disabled there for good because the device
-> is going away, and the IRQs are freed after unregister_netdev() so that
-> xgmac_stop() can synchronize with the handler.
+> Once devm_request_irq() has returned, the tty vector is enabled and an
+> interrupt from the card runs bcm_vk_tty_irqhandler() with
+> vk->tty_wq_thread == NULL; vk comes from a zeroed allocation
+> (bcm_vk_dev.c:1292).  queue_work() ends in __queue_work()
+> (kernel/workqueue.c:2416 on master), whose first use of wq reads
+> wq->flags (:2428) -- a read through the NULL workqueue pointer.
 > 
-> The worker takes no rtnl_lock: it only calls napi_disable() and
-> netif_tx_lock(), and neither xgmac_stop() nor the suspend callback holds
-> those while waiting, so cancelling it from ndo_stop() or the suspend
-> callback cannot deadlock.  xgmac_interrupt() only reads the DMA status
-> registers, schedules NAPI and the worker, so synchronize_irq() is safe
-> there as well.
+> Trace from a v7.3 KASAN test kernel with an unmodified bcm_vk module.
+> The probe thread was held for 1.5 s right after misc_register() by a
+> kretprobe test module -- in this driver misc_register() sits between the
+> tty IRQ request and bcm_vk_tty_init() -- and a test stub kernel thread
+> injected the tty MSI-X interrupt every 20 ms during the hold:
 > 
-> Found by a static analysis of device removal ordering in network drivers
-> and validated by running the teardown paths in QEMU on 7.4-rc6 with the
-> unmodified driver bound to a fake platform device.
+>  BUG: KASAN: null-ptr-deref in __queue_work+0x96/0x970
+>  Read of size 4 at addr 00000000000001c0 by task bcmvk_stub_fire/98
+>  CPU: 1 UID: 0 PID: 98 Comm: bcmvk_stub_fire Tainted: G           O        7.3.0 #1 PREEMPT(lazy)
+>  Call Trace:
+>   <IRQ>
+>   __queue_work+0x96/0x970
+>   queue_work_on+0x7c/0x80
+>   bcm_vk_tty_irqhandler+0x31/0x40 [bcm_vk]
+>   __handle_irq_event_percpu+0x115/0x430
+>   handle_irq_event+0x59/0xc0
+>   handle_edge_irq+0x1a1/0x360
+>   handle_irq_desc+0x60/0x80
+>   irq_work_single+0x94/0x110
+>   irq_work_run_list+0x46/0x60
+>   irq_work_run+0x18/0x30
+>   sysvec_irq_work+0x6b/0x80
+>   </IRQ>
+>  BUG: kernel NULL pointer dereference, address: 00000000000001c0
+>  Oops: Oops: 0000 [#1] SMP KASAN NOPTI
 > 
-> Fixes: 8746f671ef04 ("net: calxedaxgmac: fix race between xgmac_tx_complete and xgmac_tx_err")
-> Reported-by: Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>
-> Signed-off-by: Hao Jiang <haojiang@stu.pku.edu.cn>
+> 0x1c0 is the offset of the flags member of struct workqueue_struct in
+> the test kernel.  The fault is taken in hardirq context and the kernel
+> panics ("Fatal exception in interrupt"); on a kernel without KASAN the
+> same read faults directly.
+> 
+> Request the MSI-X vectors after bcm_vk_tty_init() and the message queue
+> init, and register the misc device last, so that an interrupt or an
+> open() never reaches state that is not set up yet.  The error paths
+> follow the moves: a failed devm_request_irq() or a failed
+> misc_register() unwinds through bcm_vk_tty_exit(), the panic notifier,
+> the workqueue, the name and the ida and then reaches the IRQ loop, which
+> frees exactly the vectors requested so far and, after the handlers are
+> stopped, cancels the pending tty work and destroys the workqueue that
+> bcm_vk_tty_init() created; a failed bcm_vk_trigger_autoload() now
+> deregisters the misc device first; and a failed
+> create_singlethread_workqueue() jumps straight to err_kfree_name,
+> because at that point nothing has been registered.
+> 
+> Fixes: 91ca10d6fa07 ("misc: bcm-vk: add ttyVK support")
+> Reported-by: kernel test robot <lkp@intel.com>
+> Closes: https://lore.kernel.org/oe-kbuild-all/20261213232407.xnawpc78-lkp@intel.com/
+> Cc: stable@vger.kernel.org
+> Signed-off-by: Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>
 > ---
 > Changes in v2:
->  - Cancel the timeout worker in xgmac_stop() and xgmac_suspend() as well,
->    with the interrupt masked and synchronized first; unregister_netdev()
->    then covers xgmac_remove().
->  - Drop the INTR_ENA based NAPI test from xgmac_stop(); the cancel above
->    leaves NAPI enabled, and the test races with the worker clearing the
->    register around its own napi_disable().
->  - Free the IRQs after unregister_netdev() so that xgmac_stop() can call
->    synchronize_irq() on a still registered handler.
->  - Keep disable_work_sync() in xgmac_remove(), now after unregister_netdev(),
->    because the device is going away and no new work item may be queued.
->  - Point Fixes: at 8746f671ef04, which introduced tx_timeout_work and
->    INIT_WORK(); 85c10f282861 (the original driver) has no work item.
->  - Describe the real failure modes (double free or NULL dereference of the
->    descriptor rings, napi_disable() hang, use-after-free after free_netdev()).
->    The previous "writel() after iounmap() through ndo_tx_timeout()" is not
->    reachable from the real stack: unregister_netdev() stops the watchdog and
->    the IRQ is freed before iounmap().
+> - Guard the tty workqueue cleanup with CONFIG_BCM_VK_TTY, fixing the
+>   kernel test robot build error when tty support is disabled.
 > 
-> Tested in QEMU on 7.4-rc6 (292ac9b693fa, CONFIG_KASAN=y, CONFIG_LOCKDEP=y,
-> CONFIG_PROVE_LOCKING=y) with a fake calxedaxgmac platform device (fake MMIO
-> window and two fake IRQs) and the patched module built out of tree.  The
-> teardown paths were exercised while the driver's tx timeout worker was
-> already running; the test environment holds the worker after its entry so
-> that the cancel is reached with a genuinely running work item:
->  - "ip link set dev eth1 down": the worker is already running when
->    xgmac_stop() is entered, xgmac_stop() reaches cancel_work_sync() and waits
->    for it, the interface is brought back up, and no
->    lockdep/WARN/KASAN/hang is reported (2 of 2 runs);
->  - unbind of the platform device: xgmac_remove() -> unregister_netdev() ->
->    xgmac_stop() drains the same running worker, then disable_work_sync(),
->    free_irq() and the rest of the teardown complete without
->    lockdep/WARN/KASAN/hang (2 of 2 runs).
-> The unpatched driver with the same harness hangs: xgmac_stop() disables NAPI
-> first, the worker then spins in napi_disable() and holds the netdev instance
-> lock, and the following "ip link set dev eth1 up" never returns.  A plain
-> down/up and unbind lifecycle run with no injected work also completes
-> without WARN, KASAN or hang.  A reproducer is available privately on
-> request.
-> 
-> [    8.581067] l375_race: XGMAC_STOP ENTERED (cpu=2 comm=busybox) work_running=0 entries=0 env_INTR_ENA=0001a3ff env_STATUS=00000000
-> [    8.586836] l375_race: TX_TIMEOUT_WORK ENTERED hit#1 (cpu=1 comm=kworker/1:0), holding 600 ms
-> [    8.587074] l375_race: XGMAC_STOP waited 6 ms, work_running=1; entering cancel_work_sync()
-> [    9.187102] l375_race: TX_TIMEOUT_WORK EXIT (done=1)
-> 
->  drivers/net/ethernet/calxeda/xgmac.c | 16 ++++++++++------
->  1 file changed, 10 insertions(+), 6 deletions(-)
+> Tested with CONFIG_BCM_VK=m and CONFIG_BCM_VK_TTY=y/n; both default and
+> W=1 builds pass.  The only W=1 warning is the pre-existing _ttyVK
+> format-truncation warning.
+>  drivers/misc/bcm-vk/bcm_vk_dev.c | 85 +++++++++++++++++---------------
+>  1 file changed, 45 insertions(+), 40 deletions(-)
 > 
 
 You sent multiple independent patches, to multiple independent
