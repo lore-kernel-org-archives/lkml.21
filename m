@@ -1,75 +1,55 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.210.71
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797287352;
-	b=Q9eWMmRN0ByxUG1/u4rPVWdsu0Rsb0Knix1GG3JyxZsOAZ7rZj5ZOPHSES24EwK2SDzu
-	 2aqUqMuSWuFuDEfJFMahvceJ6MJo6jUsv8qtkxAU2IfYu0Sy5n/DSjmIcaPA51iXM9jVQ
-	 bVc3HmO6CrmeL5rhxh939Psk0hvZLylbWdYa7qSEahPYmzSgWrp1Zcad6zgLbgAoapYM+
-	 Oef8z1wi0bFQwtR3qgLvyPs70dt9tkbPJLKxGqxs8JtSP9sIahV2YPyyFTokQjHB78J7c
-	 82dmXbrV94eNUimpKME+AQbFpT93rLPjJTP6tk1wlIDzlY8yhnyaRROtguNFXSOC9yA==
+	t=1797287361;
+	b=lW55npf4QZE41/l8VnXV7WCkrUPcxI1tFCoOw3vBdBt1rlYOA7XOjQzTPMvFFMV19Vqc
+	 c6oQaIyQAtPy77ahGG45pH5po3UfcJejDSb4F4STK30HorkqkCjZ2OLJ2cOdtgsE38050
+	 jogUBwZUpkjQUKAtbPjnyijy8zgknQh1qsZLwIGHkAE8T5rwx+XTR/CZbeoQuREDde8pp
+	 pdoA6f2C4q3a7HJecxwtH/ck9JwUh4DLKAVaDCjlwOJz7IpN+TxD6r1jUWFKJ/25AqkZD
+	 i9/4vSKhFupG9clNp04dTadKOn3LmxeWn5o2KP8gE5d6+myn90odYKgdjmwqBC/6aeg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797287352;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Received:Date:In-Reply-To:
-	 Mime-Version:References:X-Mailer:Message-ID:Subject:From:To:Cc:
-	 Content-Type;
-	bh=KKQFOaCZ2I7o5wQ/IcWASBIlg5Bc1cNjYY9zJmTAJ2M=;
-	b=qnJw+E1GDLS0Cdc/3miMkBmMQ+pDUCgdhyTvNwOhs5tKE3jVaaNn2JnHmJdAyTzJ9AHL
-	 oetYEL4Et5LYHBZxEp5FgCPXNya7XC+f4p2rrRSP/Kl4po+zqlbA+vvLHG3FogTMWu+4C
-	 OQHnQeB3peWuvSvwSn9hb4Yq4Fm+eLxN9jFszSAivKVTGqQ22O9XPoBdMJXUYbLZSBPf1
-	 ntmtUoGTTkL+HdhddTJyR+cxeEQRet1Cyl++APusS/eqhWSYOz0kY/dD/aDEHkTLkckjg
-	 H3sYXXVyBtcq6S8pDRv3Ggt2hzo1Lb0ASOx75dloOV/SeCH3IU5vnuH5BX4OXfmublw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797287361;
+	h=Received:DKIM-Signature:Received:X-Forwarded-Encrypted:
+	 X-Gm-Message-State:X-Received:MIME-Version:References:In-Reply-To:
+	 From:Date:X-Gmail-Original-Message-ID:X-Gm-Features:Message-ID:
+	 Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
+	bh=jZI80+xjycIrkt2fTq7YcibMt/LuGgregSItjza9+p4=;
+	b=ObD+SQJMa0VW1QD1Y4KcVtSlCRcGbjb/Lgm7WVrYbh4N/PbaAXJrkyb2ObCDq2oVvP1Q
+	 O3phZU1l6C9m1bCUJIxjXZPh8upFsHcFz0U0B8SLotpO6hp1unC1SAx2aWCbiSiBfkkkF
+	 AADPyHlH4mQkCBslkykTWZ9Hhb6tMEvo67+S2A9G9jCN643FmBfliLkww77NtDkUtLZz5
+	 hCSPOd9eZKWVbDNB+JHT69ChL4Q7aS/ex/PnY+EHXGxA9vUjmccJz8w/8aIHLjuuop4ku
+	 87IcedpoIVJTeM6inJhw73ZLyflhKprK17Gl1SYe3i0kw+ekAOK2FLKFKJCmvK8lLFw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=google.com;
-	spf=pass smtp.mailfrom=flex--elkin.bounces.google.com;
-	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=GbPj94RN;
-	arc=none smtp.remote-ip=209.85.210.71
-Received: from mail-ot1-f71.google.com (mail-ot1-f71.google.com [209.85.210.71])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=UxO6NNmd;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5FDC0606A329
-	for <linux-kernel@vger.kernel.org>; Mon, 14 Dec 2026 22:29:12 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5FDC0606A329
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=flex--elkin.bounces.google.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 740EB606A31F
+	for <linux-kernel@vger.kernel.org>; Mon, 14 Dec 2026 22:29:21 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=GbPj94RN
-Received: by mail-ot1-f71.google.com with SMTP id 46e09a7af769-8644ca62919so19145a34.1
-        for <linux-kernel@vger.kernel.org>; Mon, 14 Dec 2026 14:29:12 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=google.com; s=20260707; t=1797287351; x=1797892151; darn=vger.kernel.org;
-        h=content-type:cc:to:from:subject:message-id:references:mime-version
-         :in-reply-to:date:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=KKQFOaCZ2I7o5wQ/IcWASBIlg5Bc1cNjYY9zJmTAJ2M=;
-        b=GbPj94RN9vhXDbB4fNmIWlxcLY4dLdEgf5OaesM46wxWIvyVgmR9tocDt/QhlN6qYV
-         1NX1i5xmpnqQmYKxoJ+U5b8xSod3ntlqsF+HdvQxHm4g8jcrj/TCekYf4FKalVZhZ75g
-         sazaKsmkfvOTc0Ofaxr0NyovCA7eE402QQfMmUTeceP7vZ+ErqkASnVwMzuvN/cWvDdr
-         IQt8+xN+gbcTA+vab2xtV6+YEENiXc93e8QuoM6kYhdPAF6VLT+g04baR8MKSGstWTMr
-         E+MuVa/Sd2SQwPGHBt085/flXR0KjFRu6DkCKhYfBY0m+61trJ/qDv4Hdqo9ImCnZGvt
-         YRxw==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797287351; x=1797892151;
-        h=content-type:cc:to:from:subject:message-id:references:mime-version
-         :in-reply-to:date:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=KKQFOaCZ2I7o5wQ/IcWASBIlg5Bc1cNjYY9zJmTAJ2M=;
-        b=Z53qV4nz3gPZ3ffpwhh77kZBsDDd42zRU7OIanxJiOtADzEYAy1TzCEj27VJOY4dhg
-         CErl8YTzH9YpbEzbEoBXec14lLBzmiE2FWlNmF7SyRkZX3OqWKJDDRvnlV9PzZxcEDS1
-         d0yOPDOqEaqhLCOe9pdDgHi3r3ilrQTNx6tKuDZkzP6Peh9M9pwsrjaipSGcbxWrAf18
-         i8mq5gmCqx4u0l/1rkC+xkYmw9/vGy9FyY4vtEUrf14yUkQ+CPwaXA6L84/84iMSlj6S
-         335dj2QjCe4aOnNNv0XzMkdJghWkNSF5n4FVetSo2p+uI08OALV88So8RKGP4Z9G934M
-         6k6w==
-X-Forwarded-Encrypted: i=1; AL+hErFL/2+BAsySUQW6Xu34MkHNpp10preja5sntYRT5diXV28r7AlvokNpTcuS20MPqEXu37BZ1VCf/cWwb60=@vger.kernel.org
-X-Gm-Message-State: APuU4Z+Sr2RNwm9k89eyfRtPGd8/u7DhaK4Sg5Zuw9H1L3Q9VKEBUis9
-	y/s4GzzOX8Mh1soi/RmCW9zn1Hv0YQfJ/wQrJDE7MUcDsqmy4+cXinJ8J6AnMGwKkMWMdAgZTAe
-	dIQ==
-X-Received: from otuj12.prod.google.com ([2002:a05:6830:270c:b0:83f:bbc2:b7fa])
- (user=elkin job=prod-delivery.src-stubby-dispatcher) by 2002:a05:6830:6411:b0:81c:37e2:2012
- with SMTP id 46e09a7af769-86474f935cbmr8276696a34.15.1797287351190; Mon, 14
- Dec 2026 14:29:11 -0800 (PST)
-Date: Mon, 14 Dec 2026 22:29:09 +0000
-In-Reply-To: <20261125221536.1417085-1-elkin@google.com>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=UxO6NNmd
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 4FE191F0156C
+	for <linux-kernel@vger.kernel.org>; Mon, 14 Dec 2026 22:29:21 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797287361;
+	bh=jZI80+xjycIrkt2fTq7YcibMt/LuGgregSItjza9+p4=;
+	h=References:In-Reply-To:From:Date:Subject:To:Cc;
+	b=UxO6NNmdka79On4Kty0FaMuxgukQV7v440T73I/qMqObQFz3MsnaWR3VqHrr3z9/4
+	 Hm8RsO+v6WYQr9EHJe0JWCAibOx2ewIZXuq+NXWtmkc9VY/+AWHFsGeGQPVnB9JElF
+	 MWOw6pOMMCsZQie36ulXRSoIK4LUmah2tbB3oswRWj8CmKkPlvAoIs7UEHlIXJeb+W
+	 AwJBnZ1is4jhjEpJt4zOE7UwzK6VupNCdO2I4BZ5YeBJO6cfcFteAj/CCeQcba/1H0
+	 Wxrr/Wpc8WL7l/ttK95B5F6f3LasdhqpWEGj7FLCbpjxsIkOrs0enh11YLXt7cqd53
+	 Ll7z+zy74QQDw==
+Received: by mail-qk1-f175.google.com with SMTP id af79cd13be357-94c95320a9fso14905485a.3
+        for <linux-kernel@vger.kernel.org>; Mon, 14 Dec 2026 14:29:21 -0800 (PST)
+X-Forwarded-Encrypted: i=1; AL+hErH/jJxlppqxwSGzCAHcLRmaY2Rnh2iHiwWdQm6CCOSLTRyAcB+hVlwH6F3DII4sM++xfsf7t5lDY0vhy5o=@vger.kernel.org
+X-Gm-Message-State: APuU4Z/3GDMPrZ1To+WJXvHl5uLprQarnTXthuA6N+uxLTuWGP70e9V2
+	+Qzm9RORYk/cB5LXPEB0ONhzt3SxV2sWmB3kh5OrVaJxWjISSLH0yOQsbCbtQoiyJNO5d/oLxjl
+	Wmcyo3fgP2LWK77DhOM+kC/UC21Y/s0s=
+X-Received: by 2002:a05:620a:2313:20b0:93c:c96c:a5a8 with SMTP id
+ af79cd13be357-94caea1ffc9mr29725885a.53.1797287360474; Mon, 14 Dec 2026
+ 14:29:20 -0800 (PST)
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -78,21 +58,87 @@ List-Subscribe: <mailto:linux-kernel+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
-Mime-Version: 1.0
-References: <20261125221536.1417085-1-elkin@google.com>
-X-Mailer: git-send-email 2.56.1.987.g2ec0ab4260-goog
-Message-ID: <20261214222909.2478813-1-elkin@google.com>
-Subject: Re: [PATCH wireless] wifi: mac80211: fix use-after-free in ieee80211_rx_h_data()
-From: Elkin Cruz <elkin@google.com>
-To: Johannes Berg <johannes@sipsolutions.net>
-Cc: linux-wireless@vger.kernel.org, linux-kernel@vger.kernel.org, 
-	llvm@lists.linux.dev, irogers@google.com, Elkin Cruz <elkin@google.com>
+MIME-Version: 1.0
+References: <20261211072047.1868714-1-chenhongfeng0212@gmail.com> <20261211072047.1868714-2-chenhongfeng0212@gmail.com>
+In-Reply-To: <20261211072047.1868714-2-chenhongfeng0212@gmail.com>
+From: Barry Song <baohua@kernel.org>
+Date: Tue, 15 Dec 2026 06:29:07 +0800
+X-Gmail-Original-Message-ID: <CAGsJ_4wZFARtw3rNtqCbN7dzt=vPUeM3sWeLfLz-hGTg4+Q18Q@mail.gmail.com>
+X-Gm-Features: Aa3M54q7TRsB9ybuDw9p-NpfLrOiI2oE0FV4XE7ssExUSJrxN4Pbh0CoQD2Zr8k
+Message-ID: <CAGsJ_4wZFARtw3rNtqCbN7dzt=vPUeM3sWeLfLz-hGTg4+Q18Q@mail.gmail.com>
+Subject: Re: [RFC PATCH 1/4] mm/zsmalloc: add zs_free_batch()
+To: Hongfeng Chen <chenhongfeng0212@gmail.com>
+Cc: Andrew Morton <akpm@linux-foundation.org>, Chengming Zhou <chengming.zhou@linux.dev>, 
+	Jens Axboe <axboe@kernel.dk>, Johannes Weiner <hannes@cmpxchg.org>, Minchan Kim <minchan@kernel.org>, 
+	Nhat Pham <nphamcs@gmail.com>, Sergey Senozhatsky <senozhatsky@chromium.org>, 
+	Yosry Ahmed <yosry@kernel.org>, Wenchao Hao <haowenchao@xiaomi.com>, 
+	Wenchao Hao <haowenchao22@gmail.com>, Hongfeng Chen <hongfengchen@xiaomi.com>, 
+	Chris Li <chrisl@kernel.org>, Kairui Song <kasong@tencent.com>, 
+	Kemeng Shi <shikemeng@huaweicloud.com>, Baoquan He <baoquan.he@linux.dev>, 
+	Youngjun Park <youngjun.park@lge.com>, linux-mm@kvack.org, linux-kernel@vger.kernel.org, 
+	linux-block@vger.kernel.org, Catalin Marinas <catalin.marinas@arm.com>, 
+	Will Deacon <will@kernel.org>, linux-arm-kernel@lists.infradead.org
 Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
 
-Hi Johannes,
+On Fri, Dec 11, 2026 at 3:21=E2=80=AFPM Hongfeng Chen
+<chenhongfeng0212@gmail.com> wrote:
+>
+> From: Hongfeng Chen <hongfengchen@xiaomi.com>
+>
+> When munmap() unmaps the swapped-out pages, their swap slots are freed
+> as contiguous ranges:
+>
+>   zap_nonpresent_ptes()                /* contiguous swap PTEs */
+>     swap_put_entries_direct()          /* contiguous slots */
+>       swap_put_entries_cluster()       /* contiguous slots, one cluster *=
+/
+>         __swap_cluster_free_entries()  /* contiguous freeable slots */
+>           swap_range_free()            /* (offset, nr) */
+>
+> swap_range_free() then notifies zram one slot at a time, and zram
+> calls zs_free() for each slot.  Each zs_free() that empties a zspage
+> frees it and updates pool->pages_allocated on its own.
+>
+> Add zs_free_batch() to free up to ZS_FREE_BATCH_MAX (64) handles in one
+> call.  Empty zspages are freed together after the last class lock is
+> dropped, with one pool->pages_allocated update.
+>
+> Move freeing one object into __zs_free_one(), shared by zs_free() and
+> zs_free_batch().
+>
+> Signed-off-by: Hongfeng Chen <hongfengchen@xiaomi.com>
+[...]
 
-Friendly ping on this patch from two weeks ago in case it slipped off
-the radar. Please let me know if any changes or a rebase are needed.
+> +#if ZS_OBJ_CLASS_BITS > 0
+> +static __always_inline void zs_prefetch_obj(struct zs_pool *pool,
+> +                                           const struct zs_handle *handl=
+e)
+> +{
+> +       unsigned long obj =3D handle_to_obj(handle);
+> +       struct size_class *class =3D pool->size_class[obj_to_class_idx(ob=
+j)];
+> +       struct zpdesc *zpdesc;
+> +       unsigned int idx;
+> +
+> +       obj_to_location(obj, &zpdesc, &idx);
+> +       prefetch(zpdesc);
+> +       prefetchw(page_address(zpdesc_page(zpdesc)) +
+> +                 offset_in_page(class->size * idx));
+> +}
+> +#else
+> +static inline void zs_prefetch_obj(struct zs_pool *pool,
+> +                                  const struct zs_handle *handle) { }
+> +#endif
+
+Please avoid this kind of microarchitectural optimization unless you
+have separate performance data to justify it. If it does provide a
+measurable benefit, it should be a separate patch.
+
+If we drop the prefetch optimization from this patch, does Yosry's
+patchset [1] already cover all the remaining optimizations?
+
+[1] https://lore.kernel.org/all/20261211163954.2782889-1-yosry@kernel.org/
 
 Thanks,
-Elkin
+Barry
