@@ -1,45 +1,45 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797211014;
-	b=fmB8ajX6c5/ManMn66qAWZi9Y7zSZidrJ6yJ9DfMD0ss9G+W30SysZIWG/lrvAtxF20v
-	 9YA1/HBsEJSKjhWl008rpgt9saIJB43TO378me0wEM7r9LcKsXHAtHRLtYdgMISFGZwyy
-	 3/tfbnqxZglBHaccW/MQ1llwNOeRitjI5fMXHUe2yNFRIMdtbJzDumaxr3B1/8toYCwV5
-	 Zgi7rpLzNYH43m98djcDdq1wB5covuD219AVQgR6nEUk+mLq1Dhk1c8RBBYfIjHn7//c/
-	 Z1BgXW94B50oP3WsbbBsO6MPDZpsA0Ld7KeuJMlmmTGqIY8tqHjijySQjs0MkGiJZJQ==
+	t=1797211010;
+	b=CbPQ+Sysu8KihTUPckDg31M2Hk/cRwUA07iiDIvlCu0+8aM24GKOK+pMqhCQ2/C5TFTq
+	 c9uUUxYqLLVDg78jseeWKrQqvnQ91zTBVpJqDD3+B3t10yz5+5jhuLu8aF8S/o8pvbSd/
+	 7XlYR9qAu1Kfv2vcFpl3cLsq2zT47gQ7hVzJtqJQpVkgACffAucVM3ja/9yKcyXSbHZuB
+	 fRHU1KupWebmbrNfisCmOuho0kUmNkZe/FCw7yc48xszH8O4kH5sJcvaV6rzDtPL7f7Cj
+	 Pt6sS0BsUs0HRj6gF14coQmUJ2xOfT2Ii9AEb+kgz05XotYIa8wgy7YXn5+o0IyiaWA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797211014;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797211010;
 	h=Received:DKIM-Signature:MIME-Version:Content-Type:
 	 Content-Transfer-Encoding:Subject:From:To:Cc:In-Reply-To:References:
 	 Date:Message-Id:X-Mailer:X-Developer-Signature:X-Developer-Key;
-	bh=IMpEIFaz8wTx25zbPlnMmYFHf8FYZzpbCdOYh/Zr/5s=;
-	b=WdDMr/+kct4TIGeyIeit7sEOueuzL7pkLmb/euiv5Q9Bz6hzJ5dhEkNaS06OLgrqVC38
-	 zscVM6Sis7RALFP21hD5mGsL8jmdN2/JWTYghDySzRy8E8tPnrjN6Jwc2J5GUL6icnZHj
-	 wIf3dleXfb1sWr9y8pDfvqR5fvkG53v0UogxS6nSE3vsEeXEp8DWT8RC7YxfIUH89AlB1
-	 Af/pF457irX2kehgU7w91KmyWZ4khrJX4Emi/BgruHntReY/lwa6JJd79t6LLBwN9CBcb
-	 Rwv31Mn1xZfEEZQ/4lnC3SmtSOeFeOlgzUfBw7BkhKPTH2FLQiji5ks23FjD48UH9MQ==
+	bh=OZKkDl9REmZ1GWYZjc/WJAgPQIdvkMKQ+mzfaJ3qau0=;
+	b=Is8XAI7MCw+iAhfDrb+X0ubcbuEa3EGoeyWKxwfPA63McL3uUn9/hhdiDpodo44MuUbg
+	 7F+VLzL0EJk+CtQx1OBms7ybuF9uGAnzFWAfGS4i5CpOShfzH1fVh58yxBEKsRTRt/NRb
+	 eXL/G9eph0j/M22PpLc1W6b3wck6jHWGtQyAq2B71dxV8R1RYJ8iWlr5iJRH4g/fgmRJ7
+	 ZHnQkEPLhcpXf7LY+OYfDe7Y55I7fgKrlL+0gAdChkZXQHCTXTLYDb+kb+xCb5ErRZsrB
+	 0FMnZ1YGTOEa77brxMCUWOKGD4G5/bXGsWn+s/PYi5a99eiN0Lv/XKB/M6QV1MOfG1w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=QIZ8StCL;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=jkWtRrGd;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id ED0DF606A32F;
-	Mon, 14 Dec 2026 01:16:53 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6CADE606A32E;
+	Mon, 14 Dec 2026 01:16:50 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=QIZ8StCL
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 102391F01564;
-	Mon, 14 Dec 2026 01:16:52 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=jkWtRrGd
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 4D3C61F01563;
+	Mon, 14 Dec 2026 01:16:48 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797211013;
-	bh=IMpEIFaz8wTx25zbPlnMmYFHf8FYZzpbCdOYh/Zr/5s=;
+	s=k20260515; t=1797211010;
+	bh=OZKkDl9REmZ1GWYZjc/WJAgPQIdvkMKQ+mzfaJ3qau0=;
 	h=Subject:From:To:Cc:In-Reply-To:References:Date;
-	b=QIZ8StCLS1IhTsEwxmUZegKMfsNwY+e+3/6LUtweHe5B5O5OP6RloCfBG8/vJWjVU
-	 jHLfPS6po5a5B371ZGNdJ9kVsMp+eIRIQSOQjgGGIR1Z8KY1uWD0me/oCxh9FuX8pK
-	 RioeNKg9FsqWmJ6vyJ8k6H4OGLnnYIjpWum0Ege1f0tkiAMaPKUZc1iZ5U5/Jsc0LH
-	 awyKLNQN/9pyBfbCKRtT7owPw5Bv8Hvt5mRdaV2cMhEmW3lRetYrvDDKHZd/x8kuB6
-	 aOgSYnsiqp48c3QoL9QwxBlDnOHznR4Iczg6jUvG492MBeJf//Sz9Ji+eVmtCRlIeq
-	 3BHmquc6jw5aw==
+	b=jkWtRrGdh+GGPH8ZnIxl6Jp5ndsKsM3qPzd/iqbwas/taPNF+OdNwtJ0Qw62HdR25
+	 p8e8PCXkm7pEO1FtyvK2Qv1bROoZ9x2mq3oUxAOl7RQLgHCqvBwUEKKK/WNIUNH1hP
+	 AIz/yUGgOW5QXWxkNpPqL/2V8YlOKy9s5LfnElBFCfCJEWR+0h91LUw3J222LnkAcS
+	 V7ejaEmnV1OOjgIdAF4p5cx+hSf0Y5soygv+9NCiYCuufmR8KYKWjdmJH400vnSrN2
+	 AyRWTk0WJ4bVO9dP2hTx1O1bS4cqz/qf8Bzj+KH8AvGCShpMARqcBzD3XAmvoqUXLp
+	 3oi3njqyjojvw==
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -51,8 +51,8 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-Subject: Re: [PATCH v5 16/18] selftests/liveupdate: Test the targets of
- retrieved tmpfs files
+Subject: Re: [PATCH v5 14/18] selftests/liveupdate: Add a test for
+ retrieving tmpfs files
 From: Pasha Tatashin <tatashin@kernel.org>
 To: David Matlack <dmatlack@google.com>
 Cc: kexec@lists.infradead.org, linux-doc@vger.kernel.org, 
@@ -70,336 +70,741 @@ Cc: kexec@lists.infradead.org, linux-doc@vger.kernel.org,
  Shuah Khan <skhan@linuxfoundation.org>, 
  Suren Baghdasaryan <surenb@google.com>, Vlastimil Babka <vbabka@kernel.org>, 
  Pasha Tatashin <tatashin@kernel.org>
-In-Reply-To: <20261123233924.3970932-17-dmatlack@google.com>
+In-Reply-To: <20261123233924.3970932-15-dmatlack@google.com>
 References: <20261123233924.3970932-1-dmatlack@google.com>
- <20261123233924.3970932-17-dmatlack@google.com>
+ <20261123233924.3970932-15-dmatlack@google.com>
 Date: Sun, 13 Dec 2026 20:16:34 -0500
-Message-Id: <179721099446.2127881.7390833480337668275.b4-review@b4>
+Message-Id: <179721099445.2127881.15941747526836803915.b4-review@b4>
 X-Mailer: b4 0.17-dev
-X-Developer-Signature: v=1; a=openpgp-sha256; l=8757; i=tatashin@kernel.org;
- h=from:subject:message-id; bh=Apzxk6ljUCtTsg04jI0sbIBgPeDl1VqHCyshIhlQNpk=;
- b=owEBbQKS/ZANAwAKAbt3KEzbc3reAcsmYgBrH0N3tAbTNTDBUDyPCLCV4mRj4YZqnSDjDOZj+
- 05nzozPhWeJAjMEAAEKAB0WIQRBMaqT7LRvGvB/NmK7dyhM23N63gUCax9DdwAKCRC7dyhM23N6
- 3to8EAC6BRpKF9Em9yZ11YW3UR/+jtg4P2LGBMDdmfVW8LzC583rZi6G5x4H9TEOhsErR4+t8AO
- oFzHZ5rM3fsgBd9ltl1IKRd9hJyMTmChQ/E6HxqYl0Ty9czPmOxlm8NEViOt9v+BF5D9oWcW/Vk
- bAaPdPqEES1sozaAALCvMVNlDp81CEhRY2/brgIQZzrliM2NJPQFwa9DTABlI/wVi+vT+xawlH7
- xZeA+7bYNVNy2dkles5NXbR1vth1ZfvgoX/cFCXfDlK0KmjY/KdOZVJ4EyZGP+uPy+zYoF3a0Kq
- HABPcXv+U6nsQ4K98AXkuzqBykvRr2BQozy5sNPuxujtLjmOseydGFBtguJqygbUMPRKCdCfJk1
- i+4QtKPZdqFYR2KHZmFghoNR5B7w+WU9qei0DhKkBCEyEI2o6EML+7nEExPhAso2a6q7yHNsq5l
- 2ZSfhlb2yeryf71o9CSkutA6IatRQ5d0S5oRnMrsd1k0XjBhPsw9VXgVLVVxmfnRbpb9In4Tb13
- pqcXmo3p4LxW08zF94P59fOmV3ZPBCgsKQLkMmdhEZJOXEPb0JLl5Ot5IwoKKm5GPVRnk6UUysH
- fcrE3VH6N2F27+x6bDPZeceobS+NxUcR5vo0eGlDhlYN5Mh7ia1j4gES7WFhVfpxi7g7702v+8Q
- tSdMjonJpLM/qhg==
+X-Developer-Signature: v=1; a=openpgp-sha256; l=20104; i=tatashin@kernel.org;
+ h=from:subject:message-id; bh=+3MoJC5mX3YDTN8iL/yrKQDbPOKbgfvb1riHMjgc6W0=;
+ b=owEBbQKS/ZANAwAKAbt3KEzbc3reAcsmYgBrH0N2uszSSVYsPt5F/d4KRb4A+9o6Vrd5OD0AH
+ JVkpvK3tlqJAjMEAAEKAB0WIQRBMaqT7LRvGvB/NmK7dyhM23N63gUCax9DdgAKCRC7dyhM23N6
+ 3ohjD/wO+WQKHrXNWOjqRxidqwE9ZTHaNaD9dNa/uSHeG3P84HZhFgbPIMz8XrbDzFqT5mt493N
+ v/tcLBLWSDEh0mhxVMqzmWzzSlFUGQNReGWS/Y/ROFYVi8rEP1eLdx4KW0/OT3UAJ4Dn+13tQR+
+ vUx9bhQlr6GbkFgqdjbYmP3rj3FF95ueLiH9tP/v1BxlsV5g3O8+zjwg7HZhiXQNe1rbY3zqYsX
+ yhSgxgIEHNhzI6COIeE2/V4Vh8nPcVqVqnO0x7F+5sErHK2NCaAqL/oRC/9xiOfZdl4eYZOgFi6
+ Z1BW+0zq/T48syz434oSHcCOuqGjTP8xAPGGoSYkp+FirIX/M0NgzxSaX7/Cjsr/a6hvHjuwoyu
+ wkMGYABYLRDMufFrHWPKkxNaBh0L6F/FZseNYCNwHmAAYxkSJMkbpEBMcvPcDtUl28VK3Y6EGYG
+ +l4SLMtiCKfdKTKYK2cdXRKuc/AfR9HxKZ34R+5gKgGK5m6whugyTkkUQEp6s31r3f6K13R21m+
+ HmoGDqiyVQ7tEqo2A9OnQoibOjxCrBPmhe4SMbh3T4IXS24wFSXO57P+SGE2ORVB7kFBB0DtiYs
+ ccWvT3p1Ai2wjE3O11ubbr2gtvecz+sdhw2seDTLO8YEBVMujB6Iq+8+PAmUyJXMKDlghGIYEmg
+ PkTZdrb0QpiuDLQ==
 X-Developer-Key: i=tatashin@kernel.org; a=openpgp;
  fpr=CAAAB722DD22A081F0D49F35633A6A993D43B569
 
-> Add test cases to luo_tmpfs for the file that a tmpfs file is retrieved
-> into. It must be opened for writing, but can be write-only, and it keeps
-> its file status flags. It must be an empty regular file on a tmpfs
-> mount, so files with data, a size or blocks past the end of the file are
-> rejected, and so are memfds, pipes, directories and immutable files. All
-> of these failures can be retried with another file.
+> Add luo_tmpfs, a kexec test for preserving tmpfs files and retrieving
+> them into a file on a tmpfs mount with struct
+> liveupdate_shmem_retrieve_arg.
 > 
-> Also check that an unprivileged process can retrieve into a file it
-> created, which keeps its owner and mode, that a running binary can be
-> preserved through a read-only fd, and that the retrieved binary can't be
-> executed until the session is finished, since LUO keeps it open for
-> writing until then. The exec test case runs a copy of the test binary.
+> Stage 1 preserves the source files of each test case. Stage 2 runs each
+> test case in its own directory, with its own tmpfs mounts, so that block
+> usage can be checked exactly with statfs() and st_blocks. Following
+> commits add more test cases.
+> 
+> The first test cases check the contents, size and holes of the retrieved
+> file, for linked source files and for files created with O_TMPFILE,
+> retrieved into files created with O_TMPFILE or with a path. They also
+> check that only the contents and size of the target change: It keeps its
+> owner, mode, flags and file position, and the retrieve returns a new fd
+> for the same open file. Also check that the test doesn't trigger kernel
+> warnings.
 > 
 > Signed-off-by: David Matlack <dmatlack@google.com>
 > ---
->  .../testing/selftests/liveupdate/luo_tmpfs.c  | 496 +++++++++++++++++-
->  1 file changed, 494 insertions(+), 2 deletions(-)
+>  tools/testing/selftests/liveupdate/Makefile   |   1 +
+>  .../testing/selftests/liveupdate/luo_tmpfs.c  | 752 ++++++++++++++++++
+>  .../selftests/liveupdate/run-vmtests.sh       |   1 +
+>  3 files changed, 754 insertions(+)
+>  create mode 100644 tools/testing/selftests/liveupdate/luo_tmpfs.c
 >
+> diff --git a/tools/testing/selftests/liveupdate/Makefile b/tools/testing/selftests/liveupdate/Makefile
+> index 634211c66652..e217008db3a7 100644
+> --- a/tools/testing/selftests/liveupdate/Makefile
+> +++ b/tools/testing/selftests/liveupdate/Makefile
+> @@ -6,6 +6,7 @@ TEST_GEN_PROGS_EXTENDED += luo_kexec_simple
+>  TEST_GEN_PROGS_EXTENDED += luo_multi_session
+>  TEST_GEN_PROGS_EXTENDED += luo_stress_sessions
+>  TEST_GEN_PROGS_EXTENDED += luo_stress_files
+> +TEST_GEN_PROGS_EXTENDED += luo_tmpfs
+>  
+>  TEST_FILES += do_kexec.sh
+>  
 > diff --git a/tools/testing/selftests/liveupdate/luo_tmpfs.c b/tools/testing/selftests/liveupdate/luo_tmpfs.c
-> index 47d4fd27d105..27ec750351da 100644
-> --- a/tools/testing/selftests/liveupdate/luo_tmpfs.c
+> new file mode 100644
+> index 000000000000..4a50b26d509e
+> --- /dev/null
 > +++ b/tools/testing/selftests/liveupdate/luo_tmpfs.c
-> @@ -69,8 +69,13 @@
->  
->  #define SMALL_SIZE		8192
->  #define SPARSE_PAGES		8
-> +#define NOBODY			65534
->  #define TEST_UMASK		022
->  
-> +/* The exec case runs a copy of this test with EXEC_ARG, see exec_main(). */
-> +#define EXEC_ARG		"--exec"
-> +#define EXEC_STATUS		200
-> +
->  /* TAINT_BAD_PAGE, TAINT_DIE and TAINT_WARN. */
->  #define BAD_TAINT		((1L << 5) | (1L << 7) | (1L << 9))
->  
-> @@ -129,8 +134,12 @@ struct test_case {
->  	int (*preserve)(struct test_case *tc);
->  	/* Stage 2: Retrieve the files and check them. */
->  	int (*verify)(struct test_case *tc);
-> +	/* Stage 2: Optional checks after the session is finished. */
-> +	int (*after_finish)(struct test_case *tc);
->  	/* The tokens of the case are token to token + 0xff. */
->  	__u64 token;
-> +	/* State kept from verify() for after_finish(). */
-> +	int result;
->  };
->  
->  static unsigned long page_size;
-> @@ -147,6 +156,11 @@ static int do_fcntl(int fd, int cmd, long arg)
->  #endif
->  }
->  
-> +static int do_fallocate(int fd, int mode, off_t offset, off_t len)
-> +{
-> +	return syscall(__NR_fallocate, fd, mode, offset, len);
-> +}
-> +
->  static int do_mount(const char *source, const char *target, const char *type,
->  		    unsigned long flags, const char *data)
->  {
-> @@ -448,6 +462,206 @@ static int preserve_memfd(struct test_case *tc, unsigned int flags,
->  	return ret;
->  }
->  
-> +static int drop_privileges(void)
-> +{
-> +	CHECK_EQ(syscall(__NR_setgroups, 0, NULL), 0);
-> +	CHECK_EQ(syscall(__NR_setresgid, NOBODY, NOBODY, NOBODY), 0);
-> +	CHECK_EQ(syscall(__NR_setresuid, NOBODY, NOBODY, NOBODY), 0);
-> +	return KSFT_PASS;
-> +}
-> +
-> +/* Run @fn(@tc) in a child process, and return its result. */
-> +static int run_child(int (*fn)(struct test_case *tc), struct test_case *tc)
-> +{
-> +	int status, ret;
-> +	pid_t pid;
-> +
-> +	fflush(stdout);
-> +	pid = fork();
-> +	CHECK(pid >= 0);
-> +	if (!pid) {
-> +		ret = fn(tc);
-> +		fflush(stdout);
-> +		_exit(ret);
-> +	}
-> +
-> +	CHECK_EQ(waitpid(pid, &status, 0), pid);
-> +	CHECK(WIFEXITED(status));
-> +	return WEXITSTATUS(status);
-> +}
+> @@ -0,0 +1,752 @@
+> +// SPDX-License-Identifier: GPL-2.0-only
 > +
 > +/*
-> + * A copy of this test that is executed with EXEC_ARG writes a 0 byte to stdout
-> + * once it runs, and exits with EXEC_STATUS once stdin is closed.
+> + * Copyright (c) 2026, Google LLC.
+> + * David Matlack <dmatlack@google.com>
+> + *
+> + * Test the preservation of tmpfs files across a kexec, and retrieving them into
+> + * a file on a tmpfs mount with struct liveupdate_shmem_retrieve_arg.
+> + *
+> + * Each test case preserves its source files in stage 1 and checks how they can
+> + * be retrieved in stage 2. The cases use separate tokens, so that a failed case
+> + * doesn't affect the others. In stage 2, each case mounts the tmpfs instances
+> + * it needs, so that their block usage can be checked exactly.
 > + */
-> +static int exec_main(void)
+> +
+> +#ifndef _GNU_SOURCE
+> +#define _GNU_SOURCE
+> +#endif
+> +
+> +/*
+> + * Include this before sys/mman.h, which only defines the MFD_* flags that
+> + * aren't defined yet.
+> + */
+> +#include <linux/memfd.h>
+> +
+> +#include <errno.h>
+> +#include <fcntl.h>
+> +#include <stdbool.h>
+> +#include <stddef.h>
+> +#include <stdint.h>
+> +#include <stdio.h>
+> +#include <stdlib.h>
+> +#include <string.h>
+> +#include <sys/ioctl.h>
+> +#include <sys/mman.h>
+> +#include <sys/stat.h>
+> +#include <sys/syscall.h>
+> +#include <sys/wait.h>
+> +#include <unistd.h>
+> +
+> +#include <linux/falloc.h>
+> +#include <linux/fs.h>
+> +
+> +#ifdef NOLIBC
+> +#include <asm/statfs.h>
+> +#else
+> +#include <sys/statfs.h>
+> +#endif
+> +
+> +#include <libliveupdate.h>
+> +
+> +#ifndef MNT_DETACH
+> +#define MNT_DETACH		2
+> +#endif
+> +#ifndef O_TMPFILE
+> +#define O_TMPFILE		(020000000 | O_DIRECTORY)
+> +#endif
+> +
+> +#define STATE_SESSION_NAME	"tmpfs_state"
+> +#define STATE_TOKEN		999
+> +#define SESSION_NAME		"tmpfs"
+> +
+> +/*
+> + * Everything happens on a tmpfs mounted at TEST_DIR. In stage 1, the source
+> + * files are created on the tmpfs mounted at TEST_DIR/src. In stage 2, each
+> + * case runs in the directory TEST_DIR/<name of the case>.
+> + */
+> +#define TEST_DIR		"/luo_tmpfs"
+> +
+> +#define SMALL_SIZE		8192
+> +#define SPARSE_PAGES		8
+> +#define TEST_UMASK		022
+> +
+> +/* TAINT_BAD_PAGE, TAINT_DIE and TAINT_WARN. */
+> +#define BAD_TAINT		((1L << 5) | (1L << 7) | (1L << 9))
+> +
+> +/*
+> + * Checks for the test cases. On failure, they print the failed check and
+> + * return KSFT_FAIL from the calling function.
+> + */
+> +#define CHECK(cond) do {						\
+> +	if (!(cond)) {							\
+> +		ksft_print_msg("%s:%d: Check failed: %s (errno %d)\n",	\
+> +			       __func__, __LINE__, #cond, errno);	\
+> +		return KSFT_FAIL;					\
+> +	}								\
+> +} while (0)
+> +
+> +#define CHECK_EQ(expr, expected) do {					\
+> +	long long __val = (expr), __exp = (expected);			\
+> +									\
+> +	if (__val != __exp) {						\
+> +		ksft_print_msg("%s:%d: %s is %lld, expected %lld\n",	\
+> +			       __func__, __LINE__, #expr, __val, __exp); \
+> +		return KSFT_FAIL;					\
+> +	}								\
+> +} while (0)
+> +
+> +/* Call a function that returns a KSFT_* code, and return if it fails. */
+> +#define TRY(expr) do {							\
+> +	int __ret = (expr);						\
+> +									\
+> +	if (__ret != KSFT_PASS) {					\
+> +		ksft_print_msg("%s:%d: %s failed\n",			\
+> +			       __func__, __LINE__, #expr);		\
+> +		return __ret;						\
+> +	}								\
+> +} while (0)
+> +
+> +struct test_case {
+> +	const char *name;
+> +	/* Size and file position of the source file. */
+> +	size_t size;
+> +	off_t pos;
+> +	/* Stage 1: Preserve the source files. Defaults to preserve_file(). */
+> +	int (*preserve)(struct test_case *tc);
+> +	/* Stage 2: Retrieve the files and check them. */
+> +	int (*verify)(struct test_case *tc);
+> +	/* The tokens of the case are token to token + 0xff. */
+> +	__u64 token;
+> +};
+> +
+> +static unsigned long page_size;
+> +static int session_fd;
+> +
+> +/* nolibc doesn't have these, so use syscall() where needed. */
+> +static int do_fcntl(int fd, int cmd, long arg)
 > +{
-> +	char c;
-> +
-> +	if (write(STDOUT_FILENO, "", 1) != 1)
-> +		return 1;
-> +
-> +	while (read(STDIN_FILENO, &c, 1) > 0)
-> +		continue;
-> +
-> +	return EXEC_STATUS;
+> +#ifdef NOLIBC
+> +	return syscall(__NR_fcntl, fd, cmd, arg);
+> +#else
+> +	return fcntl(fd, cmd, arg);
+> +#endif
 > +}
 > +
-> +/* Copy the binary of this test to a new file at @path. */
-> +static int copy_self(const char *path)
+> +static int do_mount(const char *source, const char *target, const char *type,
+> +		    unsigned long flags, const char *data)
 > +{
-> +	static char buf[65536];
-> +	int in_fd, out_fd;
-> +	ssize_t len;
-> +
-> +	in_fd = open("/proc/self/exe", O_RDONLY);
-> +	CHECK(in_fd >= 0);
-> +	out_fd = open(path, O_CREAT | O_EXCL | O_WRONLY, 0755);
-> +	CHECK(out_fd >= 0);
-> +
-> +	while ((len = read(in_fd, buf, sizeof(buf))) > 0)
-> +		CHECK_EQ(write(out_fd, buf, len), len);
-> +	CHECK_EQ(len, 0);
-> +
-> +	close(out_fd);
-> +	close(in_fd);
-> +	return KSFT_PASS;
+> +	return syscall(__NR_mount, source, target, type, flags, data);
 > +}
 > +
-> +/* Return the number of pages of the binary of this test. */
-> +static long self_pages(void)
+> +static int do_statfs(const char *path, struct statfs *buf)
+> +{
+> +#ifdef NOLIBC
+> +	return syscall(__NR_statfs, path, buf);
+> +#else
+> +	return statfs(path, buf);
+> +#endif
+> +}
+> +
+> +static unsigned long nr_pages(size_t size)
+> +{
+> +	return (size + page_size - 1) / page_size;
+> +}
+> +
+> +static long long file_size(int fd)
 > +{
 > +	struct stat st;
 > +
-> +	if (stat("/proc/self/exe", &st))
+> +	if (fstat(fd, &st))
 > +		return -1;
 > +
-> +	return nr_pages(st.st_size);
+> +	return st.st_size;
 > +}
 > +
-> +/* Check that @fd has the contents of the binary of this test. */
-> +static int check_self(int fd)
+> +/* Return the number of pages charged to the file. */
+> +static long file_pages(int fd)
 > +{
-> +	long long size = file_size(fd);
-> +	void *p, *self;
-> +	int self_fd;
+> +	struct stat st;
 > +
-> +	self_fd = open("/proc/self/exe", O_RDONLY);
-> +	CHECK(self_fd >= 0);
-> +	CHECK(size > 0);
-> +	CHECK_EQ(file_size(self_fd), size);
+> +	if (fstat(fd, &st))
+> +		return -1;
 > +
-> +	p = mmap(NULL, size, PROT_READ, MAP_SHARED, fd, 0);
-> +	CHECK(p != MAP_FAILED);
-> +	self = mmap(NULL, size, PROT_READ, MAP_SHARED, self_fd, 0);
-> +	CHECK(self != MAP_FAILED);
-> +	CHECK(!memcmp(p, self, size));
-> +
-> +	munmap(self, size);
-> +	munmap(p, size);
-> +	close(self_fd);
-> +	return KSFT_PASS;
+> +	return st.st_blocks * 512 / page_size;
+
+nit:
+May be add: #ifndef S_BLKSIZE / #define S_BLKSIZE 512
+
 > +}
 > +
-> +/*
-> + * Execute the copy of this test at @path and wait until it runs. Return the
-> + * write end of its stdin, which ends it when closed, or -errno if it can't be
-> + * executed.
-> + */
-> +static int start_exe(const char *path, pid_t *pid)
+> +/* Return the number of pages used on the tmpfs mounted at @path. */
+> +static long mnt_used(const char *path)
 > +{
-> +	char *const argv[] = { (char *)path, EXEC_ARG, NULL };
-> +	char *const envp[] = { NULL };
-> +	unsigned char err = EIO;
-> +	int in[2], out[2], status, ret;
+> +	struct statfs buf;
 > +
-> +	if (pipe2(in, O_CLOEXEC))
+> +	if (do_statfs(path, &buf))
+> +		return -1;
+> +
+> +	return buf.f_blocks - buf.f_bfree;
+> +}
+> +
+> +/* Mount a tmpfs with room for @pages pages at @dir. */
+> +static int mount_tmpfs(const char *dir, unsigned long pages, const char *opts)
+> +{
+> +	char data[64];
+> +
+> +	if (mkdir(dir, 0755) && errno != EEXIST)
 > +		return -errno;
-> +	if (pipe2(out, O_CLOEXEC)) {
-> +		ret = -errno;
-> +		close(in[0]);
-> +		close(in[1]);
-> +		return ret;
-> +	}
 > +
-> +	fflush(stdout);
-> +	*pid = fork();
-> +	if (!*pid) {
-> +		if (dup2(in[0], STDIN_FILENO) >= 0 &&
-> +		    dup2(out[1], STDOUT_FILENO) >= 0)
-> +			execve(path, argv, envp);
+> +	snprintf(data, sizeof(data), "size=%lu%s%s", pages * page_size,
+> +		 opts ? "," : "", opts ? opts : "");
+> +	if (do_mount("tmpfs", dir, "tmpfs", 0, data))
+> +		return -errno;
 > +
-> +		/* Report the error instead of the 0 byte from exec_main(). */
-> +		err = errno;
-> +		if (write(out[1], &err, 1) != 1)
-> +			_exit(2);
-> +		_exit(1);
-> +	}
-
-else pid < 0 err = errno ?
-
-> +
-> +	close(in[0]);
-> +	close(out[1]);
-> +	if (*pid > 0 && read(out[0], &err, 1) != 1)
-> +		err = EIO;
-> +	close(out[0]);
-> +	if (!err)
-> +		return in[1];
-> +
-> +	close(in[1]);
-> +	if (*pid > 0)
-> +		waitpid(*pid, &status, 0);
-> +	return -err;
+> +	return 0;
 > +}
 > +
-> +/* End a program started by start_exe() and check its exit status. */
-> +static int stop_exe(pid_t pid, int stdin_fd)
+> +/* Read a number from the file at @path. Return -1 on failure. */
+> +static long read_long(const char *path)
 > +{
-> +	int status;
-> +
-> +	close(stdin_fd);
-> +	CHECK_EQ(waitpid(pid, &status, 0), pid);
-> +	CHECK(WIFEXITED(status));
-> +	CHECK_EQ(WEXITSTATUS(status), EXEC_STATUS);
-> +	return KSFT_PASS;
-> +}
-> +
-> +/* Execute the copy of this test at @path. Return 0 or -errno. */
-> +static int run_exe(const char *path)
-> +{
-> +	pid_t pid = -1;
-> +	int stdin_fd;
-> +
-> +	stdin_fd = start_exe(path, &pid);
-> +	if (stdin_fd < 0)
-> +		return stdin_fd;
-> +
-> +	return stop_exe(pid, stdin_fd) == KSFT_PASS ? 0 : -ECHILD;
-> +}
-> +
-> +/*
-> + * Preserve a copy of the binary of this test while it runs, through a
-> + * read-only fd, since it can't be opened for writing.
-> + */
-> +static int preserve_running_exe(struct test_case *tc)
-> +{
-> +	int fd, stdin_fd;
-> +	char path[128];
-
-nit: MAX_PATH
-
-> +	pid_t pid;
-> +
-> +	snprintf(path, sizeof(path), "src/%s", tc->name);
-> +	TRY(copy_self(path));
-> +
-> +	stdin_fd = start_exe(path, &pid);
-> +	CHECK(stdin_fd >= 0);
-> +	CHECK_ERRNO(open(path, O_RDWR), ETXTBSY);
-> +
-> +	fd = open(path, O_RDONLY);
-> +	CHECK(fd >= 0);
-> +	CHECK_EQ(luo_session_preserve_fd(session_fd, fd, tc->token), 0);
-> +	close(fd);
-> +
-> +	return stop_exe(pid, stdin_fd);
-> +}
-> +
->  /* Retrieve the file of @tc into a new file on a new mount at dst. */
->  static int restore_verify(struct test_case *tc)
->  {
-> @@ -624,6 +838,229 @@ static int linked_target_verify(struct test_case *tc)
->  	return KSFT_PASS;
->  }
->  
-> +/* Set the inode flag @flag, e.g. FS_IMMUTABLE_FL, on the file at @path. */
-> +static int set_inode_flag(const char *path, int flag)
-> +{
-> +	int fd, flags, ret = 0;
+> +	char buf[32] = {};
+> +	ssize_t len;
+> +	int fd;
 > +
 > +	fd = open(path, O_RDONLY);
 > +	if (fd < 0)
-> +		return -errno;
+> +		return -1;
 > +
-> +	if (ioctl(fd, FS_IOC_GETFLAGS, &flags)) {
-> +		ret = -errno;
-> +	} else {
-> +		flags |= flag;
-> +		if (ioctl(fd, FS_IOC_SETFLAGS, &flags))
-> +			ret = -errno;
-> +	}
+> +	len = read(fd, buf, sizeof(buf) - 1);
+> +	close(fd);
+> +	if (len <= 0)
+> +		return -1;
+> +
+> +	return strtol(buf, NULL, 10);
+> +}
+> +
+> +/* Retrieve with the argument @arg. Return the new fd or -errno. */
+> +static int retrieve_arg(__u64 token, struct liveupdate_shmem_retrieve_arg *arg)
+> +{
+> +	return luo_session_retrieve_fd_arg(session_fd, token,
+> +					   (__u64)(uintptr_t)arg);
+> +}
+> +
+> +/*
+> + * Retrieve the file preserved with @token into the file @target. Return @target
+> + * or -errno. The retrieve returns a new fd for the same open file as @target,
+> + * which the callers don't need, so close it.
+> + */
+> +static int retrieve_into(__u64 token, int target)
+> +{
+> +	struct liveupdate_shmem_retrieve_arg arg = {
+> +		.size = sizeof(arg),
+> +		.fd = target,
+> +	};
+> +	int fd;
+> +
+> +	fd = retrieve_arg(token, &arg);
+> +	if (fd < 0)
+> +		return fd;
 > +
 > +	close(fd);
+> +	return target;
+> +}
+> +
+> +/* Create an empty, unlinked file on the tmpfs mount of the directory @dir. */
+> +static int new_target(const char *dir)
+> +{
+> +	return open(dir, O_TMPFILE | O_RDWR, 0644);
+> +}
+> +
+> +/*
+> + * Retrieve the file preserved with @token into a new file created with
+> + * new_target(@dir). Return the fd of the new file or -errno.
+> + */
+> +static int retrieve_new(__u64 token, const char *dir)
+> +{
+> +	int target, ret;
+> +
+> +	target = new_target(dir);
+> +	if (target < 0)
+> +		return -errno;
+> +
+> +	ret = retrieve_into(token, target);
+> +	if (ret < 0)
+> +		close(target);
 > +	return ret;
 > +}
 > +
-> +static int target_rdonly_verify(struct test_case *tc)
+> +/* Link the unlinked file @fd at @path. */
+> +static int link_fd(int fd, const char *path)
 > +{
-> +	int target, rd_fd;
+> +	char fd_path[64];
+> +
+> +	snprintf(fd_path, sizeof(fd_path), "/proc/self/fd/%d", fd);
+> +	return syscall(__NR_linkat, AT_FDCWD, fd_path, AT_FDCWD, path,
+> +		       AT_SYMLINK_FOLLOW);
+> +}
+> +
+> +/* The contents of the files depend on their token. */
+> +static unsigned char pattern(__u64 token, size_t offset)
+> +{
+> +	unsigned int word;
+> +
+> +	word = (offset / 4 + 1) * 2654435761u ^ token * 2246822519u;
+> +	return word >> (offset % 4 * 8);
+> +}
+> +
+> +static int write_pattern(int fd, size_t offset, size_t len, __u64 token)
+> +{
+> +	static unsigned char buf[65536];
+> +	size_t i, n;
+> +
+> +	if (lseek(fd, offset, SEEK_SET) != (off_t)offset)
+> +		return -1;
+> +
+> +	for (; len; offset += n, len -= n) {
+> +		n = len < sizeof(buf) ? len : sizeof(buf);
+> +		for (i = 0; i < n; i++)
+> +			buf[i] = pattern(token, offset + i);
+> +		if (write(fd, buf, n) != (ssize_t)n)
+> +			return -1;
+> +	}
+> +
+> +	return 0;
+> +}
+> +
+> +/*
+> + * Check that [start, end) of @p has the contents of the file preserved with
+> + * @token, or zeroes if @token is 0.
+> + */
+> +static int check_range(const unsigned char *p, size_t start, size_t end,
+> +		       __u64 token)
+> +{
+> +	unsigned char expected;
+> +	size_t i;
+> +
+> +	for (i = start; i < end; i++) {
+> +		expected = token ? pattern(token, i) : 0;
+> +		if (p[i] != expected) {
+> +			ksft_print_msg("Byte %zu is %#x, expected %#x\n",
+> +				       i, p[i], expected);
+> +			return KSFT_FAIL;
+> +		}
+> +	}
+> +
+> +	return KSFT_PASS;
+> +}
+> +
+> +/* Check that the file has the first @size bytes of the pattern for @token. */
+> +static int check_contents(int fd, size_t size, __u64 token)
+> +{
+> +	size_t len = nr_pages(size) * page_size;
+> +	unsigned char *p;
+> +	int ret;
+> +
+> +	if (!size)
+> +		return KSFT_PASS;
+> +
+> +	p = mmap(NULL, len, PROT_READ, MAP_SHARED, fd, 0);
+> +	CHECK(p != MAP_FAILED);
+> +
+> +	ret = check_range(p, 0, size, token);
+> +	/* The rest of the last page must be zero. */
+> +	if (ret == KSFT_PASS)
+> +		ret = check_range(p, size, len, 0);
+> +
+> +	munmap(p, len);
+> +	return ret;
+> +}
+> +
+> +/* Check that @fd has the size and contents of the source of @tc. */
+> +static int check_restored(struct test_case *tc, int fd)
+> +{
+> +	CHECK_EQ(file_size(fd), tc->size);
+> +	CHECK_EQ(file_pages(fd), nr_pages(tc->size));
+> +	return check_contents(fd, tc->size, tc->token);
+> +}
+> +
+> +/* Create a file with the first @size bytes of the pattern for @token. */
+> +static int create_source(const char *path, size_t size, __u64 token)
+> +{
+> +	int fd;
+> +
+> +	fd = open(path, O_CREAT | O_EXCL | O_RDWR, 0644);
+> +	if (fd < 0)
+> +		return -1;
+> +
+> +	if (write_pattern(fd, 0, size, token)) {
+> +		close(fd);
+> +		return -1;
+> +	}
+> +
+> +	return fd;
+> +}
+> +
+> +static int preserve_fd(int fd, off_t pos, __u64 token)
+> +{
+> +	CHECK_EQ(lseek(fd, pos, SEEK_SET), pos);
+> +	CHECK_EQ(luo_session_preserve_fd(session_fd, fd, token), 0);
+> +	return KSFT_PASS;
+> +}
+> +
+> +static int preserve_source(const char *path, size_t size, off_t pos,
+> +			   __u64 token)
+> +{
+> +	int fd, ret;
+> +
+> +	fd = create_source(path, size, token);
+> +	CHECK(fd >= 0);
+> +	ret = preserve_fd(fd, pos, token);
+> +	close(fd);
+> +
+> +	return ret;
+> +}
+> +
+> +/* The default for test_case.preserve(). */
+> +static int preserve_file(struct test_case *tc)
+> +{
+> +	char path[128];
+
+nit:
+PATH_MAX ?
+
+> +
+> +	snprintf(path, sizeof(path), "src/%s", tc->name);
+> +	return preserve_source(path, tc->size, tc->pos, tc->token);
+> +}
+> +
+> +/* Retrieve the file of @tc into a new file on a new mount at dst. */
+> +static int restore_verify(struct test_case *tc)
+> +{
+> +	int fd;
 > +
 > +	CHECK_EQ(mount_tmpfs("dst", 16, NULL), 0);
+> +	fd = retrieve_new(tc->token, "dst");
+> +	CHECK(fd >= 0);
+> +	TRY(check_restored(tc, fd));
+> +
+> +	close(fd);
+> +	return KSFT_PASS;
+> +}
+> +
+> +static int basic_verify(struct test_case *tc)
+> +{
+> +	struct liveupdate_shmem_retrieve_arg arg = {
+> +		.size = sizeof(arg),
+> +	};
+> +	struct stat target_st, st, path_st;
+> +	int target, fd, path_fd;
+> +
+> +	CHECK_EQ(mount_tmpfs("dst", 16, NULL), 0);
+> +	target = open("dst", O_TMPFILE | O_RDWR, 0640);
+> +	CHECK(target >= 0);
+> +	CHECK(!fstat(target, &target_st));
+> +	CHECK_EQ(lseek(target, 77, SEEK_SET), 77);
+> +
+> +	arg.fd = target;
+> +	fd = retrieve_arg(tc->token, &arg);
+> +	CHECK(fd >= 0);
+> +	CHECK(fd != target);
+> +	TRY(check_restored(tc, fd));
+> +	CHECK_EQ(mnt_used("dst"), nr_pages(tc->size));
+> +
+> +	/*
+> +	 * Only the contents and size are restored. Everything else is like
+> +	 * userspace created the file.
+> +	 */
+> +	CHECK(!fstat(fd, &st));
+> +	CHECK_EQ(st.st_ino, target_st.st_ino);
+> +	CHECK_EQ(st.st_mode & 07777, 0640);
+> +	CHECK(S_ISREG(st.st_mode));
+> +	CHECK_EQ(st.st_nlink, 0);
+> +	CHECK_EQ(st.st_uid, 0);
+> +	CHECK_EQ(st.st_gid, 0);
+> +	CHECK_EQ(do_fcntl(fd, F_GETFL, 0) & (O_ACCMODE | O_TMPFILE),
+> +		 O_RDWR | O_TMPFILE);
+> +	CHECK_EQ(do_fcntl(fd, F_GETFD, 0), FD_CLOEXEC);
+> +
+> +	/* Like all tmpfs files, the file only has F_SEAL_SEAL. */
+> +	CHECK_EQ(do_fcntl(fd, F_GET_SEALS, 0), F_SEAL_SEAL);
+> +
+> +	/*
+> +	 * The new fd is for the same open file as the target, whose position
+> +	 * is not changed.
+> +	 */
+> +	CHECK_EQ(lseek(fd, 0, SEEK_CUR), 77);
+> +	CHECK_EQ(lseek(target, 5, SEEK_SET), 5);
+> +	CHECK_EQ(lseek(fd, 0, SEEK_CUR), 5);
+> +	close(target);
+> +
+> +	/* The file can be linked into place, and opened by its path. */
+> +	CHECK_EQ(link_fd(fd, "dst/f"), 0);
+> +	CHECK(!stat("dst/f", &path_st));
+> +	CHECK_EQ(path_st.st_ino, st.st_ino);
+> +	CHECK_EQ(path_st.st_nlink, 1);
+> +	path_fd = open("dst/f", O_RDONLY);
+> +	CHECK(path_fd >= 0);
+> +	TRY(check_contents(path_fd, tc->size, tc->token));
+> +	CHECK_EQ(mnt_used("dst"), nr_pages(tc->size));
+> +
+> +	close(path_fd);
+> +	close(fd);
+> +	return KSFT_PASS;
+> +}
+> +
+> +static int empty_verify(struct test_case *tc)
+> +{
+> +	int fd;
+> +
+> +	CHECK_EQ(mount_tmpfs("dst", 1, NULL), 0);
+> +	fd = retrieve_new(tc->token, "dst");
+> +	CHECK(fd >= 0);
+> +	TRY(check_restored(tc, fd));
+> +	CHECK_EQ(mnt_used("dst"), 0);
+> +
+> +	close(fd);
+> +	return KSFT_PASS;
+> +}
+> +
+> +static int sparse_preserve(struct test_case *tc)
+> +{
+> +	size_t size = SPARSE_PAGES * page_size;
+> +	int fd;
+> +
+> +	/* Only the first and the last page have data. */
+> +	fd = open("src/sparse", O_CREAT | O_EXCL | O_RDWR, 0644);
+> +	CHECK(fd >= 0);
+> +	CHECK_EQ(ftruncate(fd, size), 0);
+> +	CHECK_EQ(write_pattern(fd, 0, page_size, tc->token), 0);
+> +	CHECK_EQ(write_pattern(fd, size - page_size, page_size, tc->token), 0);
+> +	CHECK_EQ(file_pages(fd), 2);
+> +
+> +	CHECK_EQ(lseek(fd, 0, SEEK_SET), 0);
+> +	CHECK_EQ(luo_session_preserve_fd(session_fd, fd, tc->token), 0);
+> +
+> +	/* Preserving the file fills the holes. */
+> +	CHECK_EQ(file_pages(fd), SPARSE_PAGES);
+> +
+> +	close(fd);
+> +	return KSFT_PASS;
+> +}
+> +
+> +static int sparse_verify(struct test_case *tc)
+> +{
+> +	size_t size = SPARSE_PAGES * page_size;
+> +	unsigned char *p;
+> +	bool data;
+> +	int fd, i;
+> +
+> +	CHECK_EQ(mount_tmpfs("dst", SPARSE_PAGES, NULL), 0);
+> +	fd = retrieve_new(tc->token, "dst");
+> +	CHECK(fd >= 0);
+> +	CHECK_EQ(file_size(fd), size);
+> +	CHECK_EQ(file_pages(fd), SPARSE_PAGES);
+> +	CHECK_EQ(mnt_used("dst"), SPARSE_PAGES);
+> +
+> +	/* The holes read as zeroes. */
+> +	p = mmap(NULL, size, PROT_READ, MAP_SHARED, fd, 0);
+> +	CHECK(p != MAP_FAILED);
+> +	for (i = 0; i < SPARSE_PAGES; i++) {
+> +		data = i == 0 || i == SPARSE_PAGES - 1;
+> +		TRY(check_range(p, i * page_size, (i + 1) * page_size,
+> +				data ? tc->token : 0));
+> +	}
+> +
+> +	munmap(p, size);
+> +	close(fd);
+> +	return KSFT_PASS;
+> +}
+> +
+> +static int tmpfile_source_preserve(struct test_case *tc)
+> +{
+> +	int fd, ret;
+> +
+> +	/* An unlinked tmpfs file is still a tmpfs file. */
+> +	fd = open("src", O_TMPFILE | O_RDWR, 0644);
+> +	CHECK(fd >= 0);
+> +	CHECK_EQ(write_pattern(fd, 0, tc->size, tc->token), 0);
+> +	ret = preserve_fd(fd, tc->pos, tc->token);
+> +	close(fd);
+> +
+> +	return ret;
+> +}
+> +
+> +static int linked_target_verify(struct test_case *tc)
+> +{
+> +	int target, path_fd;
+> +
+> +	/* The target can also be created with a path. */
+> +	CHECK_EQ(mount_tmpfs("dst", 16, NULL), 0);
+> +	target = open("dst/f", O_CREAT | O_EXCL | O_RDWR, 0644);
+> +	CHECK(target >= 0);
+> +	CHECK_EQ(retrieve_into(tc->token, target), target);
+> +	TRY(check_restored(tc, target));
+> +
+> +	path_fd = open("dst/f", O_RDONLY);
+> +	CHECK(path_fd >= 0);
+> +	TRY(check_contents(path_fd, tc->size, tc->token));
+> +
+> +	close(path_fd);
+> +	close(target);
+> +	return KSFT_PASS;
+> +}
+> +
+> +static struct test_case test_cases[] = {
+> +	/* The restored file. */
+> +	{
+> +		.name = "basic",
+> +		.size = 10000,
+> +		.pos = 1234,
+> +		.verify = basic_verify,
+> +	},
+> +	{
+> +		.name = "empty",
+> +		.verify = empty_verify,
+> +	},
+> +	{
+> +		.name = "sparse",
+> +		.preserve = sparse_preserve,
+> +		.verify = sparse_verify,
+> +	},
+> +	{
+> +		.name = "tmpfile_source",
+> +		.size = SMALL_SIZE,
+> +		.preserve = tmpfile_source_preserve,
+> +		.verify = restore_verify,
+> +	},
+> +	{
+> +		.name = "linked_target",
+> +		.size = SMALL_SIZE,
+> +		.verify = linked_target_verify,
+> +	},
+> +};
+> +
+> +static long read_taint(void)
+> +{
+> +	return read_long("/proc/sys/kernel/tainted");
+> +}
+> +
+> +static int check_taint(long old_taint)
+> +{
+> +	long taint = read_taint();
+> +
+> +	if (old_taint < 0 || taint < 0) {
+> +		ksft_print_msg("Failed to read the taint flags\n");
+> +		return KSFT_SKIP;
+> +	}
+> +
+> +	if (old_taint & BAD_TAINT) {
+> +		ksft_print_msg("The kernel was already tainted\n");
+> +		return KSFT_SKIP;
+> +	}
+> +
+> +	CHECK_EQ(taint & BAD_TAINT, 0);
+> +	return KSFT_PASS;
+> +}
+> +
+> +static void setup(int luo_fd)
+> +{
+> +	unsigned int i;
+> +
+> +	page_size = getpagesize();
+> +	umask(TEST_UMASK);
+> +
+> +	for (i = 0; i < ARRAY_SIZE(test_cases); i++)
+> +		test_cases[i].token = (i + 1) * 0x100;
+> +
+> +	if (mount_tmpfs(TEST_DIR, 16, "mode=0755"))
+> +		fail_exit("Failed to mount %s", TEST_DIR);
+> +}
+> +
+> +static void enter_case_dir(struct test_case *tc)
+> +{
+> +	char dir[128];
 
-Nit:
-#define DEFAULT_MOUNT_PAGES 16
+nit:
+PATH_MAX ?
+
+Acked-by: Pasha Tatashin <tatashin@kernel.org>
 
 -- 
 Pasha
