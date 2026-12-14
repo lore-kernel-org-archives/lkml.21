@@ -1,55 +1,54 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797239274;
-	b=ZciyDCtZXJ0ciVSoSJig9vz9K7Hv4wH655qrXxptfcjav6jVRtX5JmSBO0OAddsVCK4Z
-	 wAYAlls+V3xbI9mSwwRRlHgY84GrklksmoWU8AeGsVbU10SJdeEX08by+1ydc5iNaW1wa
-	 HYqDNm+9tYUF/ksaa4Dl/zoHm6XUU3ET680NASkSwtQF/+4myVc+eDClSF5pWMp4zVQM6
-	 qED5dyYi5mj7WDyCrgzo4CMxcOdxShMjpwFp3j8WG1nkYyryJvlD1JUk08Sk31FrC7uBF
-	 2DIsC5klUzNrb437/hwlD96RXpLvIW1TEnPjy6o69bfu49WpV1xPOY9bUH1XQfbIU5A==
+	t=1797239275;
+	b=1sgEjmJ9w/tUgLkoYHxhiT5EGnNpM5I2j+mPunJEzUqS8AqAWh24Wlt+8n45rwhFI6Xx
+	 WBnsa7aX+00ix0ptG37XO6e//8xKReG2PYLOsSlUG4rByIEhWCcvZUAUDgAMrOxye//AG
+	 AodB3vS7c0i+YL1VWn16Ai+jz6rZ2kcqD26K9KvKGWZEeehaDZOR8TQOP2bKI/VcfVlcU
+	 mG4rCUALHDL0UDPr0DXSDQhSZ7BhcO6owcoX6Ox88TF3kF+a7QxhCnqQrFLO7YoT9u7Nh
+	 GSdLtw5tM70ohsaATndhE8pKslKCZsIVIFMqxvjxHLYPY79HDCpLQQ7su/kDvLJIPVA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797239274;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797239275;
 	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
 	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=s++1u0Tw8ZWxmOY39g9qyQDRLypsUhzlvgY328C8yXQ=;
-	b=K9weKZftX/Ev3d0rcYhfYf/D+DULKIQgsuYRBJcvbT78uCnhck/V0z19xWZoP0aVjjck
-	 4CJ4Y723WsqaCcP8LH6Q6SvcLLyxR7cv8oMPul67jfunymEWnZnsPtSX+bo5CDsnWn6eY
-	 pgqAX9wEYDf8+rJpxpHNizurXThiz3Mk/P1s+ykLdruQAYM7XO2VT/6MK3RzQq2oHSpk4
-	 Gha+1r+V8EJehY2axKK8tOagMkcHSZ/RCjr0rLMCerKY/y66tYVnB4ww0FrWFuOnTbKFa
-	 FpfF8fUIaP+ei8GkscIC5M3PciWcBYvfDJ+NA1gQZ5ecvoKBXv+yj8IAMcE29O0CSQw==
+	bh=nLxaIMbljIVXL45eez+NGqDwOipElabaub+cgDqvDYQ=;
+	b=zu/Appj89a6qGb+II+0UZId8WcueAZt73d6qtOxeuT6cRSXVPCcJvev/HwcT8/UdFQBh
+	 zpbGQ2jjXKEfIpaH0RJGBAQtoLrZBqJvW6XXrFVCkAYmG++CnfTTJ9Htx/K1PkffjfhSC
+	 l4PO5DOpGgq4Unlxlny2Gj2FRcCSZ3VF2LERKgm+QAnUOptcQ3pd9PpCKzoNlj8whngVY
+	 E3OSWVXKJfdnJAHOYzXni23uHVr7qYh7T8KOBc6JGJfSI7H3WhsDj2m8Qc2za4j0CEpx3
+	 VrX6jR6ag+TJjZHYyfCtWwbWo+TFCj7MHtT02/UL/fYtYknhNEexRUt7UnTiRIQt8uA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=bV5d7gGE;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=QMsXlSEM;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7EBA760A6F5A;
-	Mon, 14 Dec 2026 09:07:54 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8FECD606AF2B;
+	Mon, 14 Dec 2026 09:07:55 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=bV5d7gGE
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id AE5741F01D5D;
-	Mon, 14 Dec 2026 09:07:53 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=QMsXlSEM
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id CDEF71F01825;
+	Mon, 14 Dec 2026 09:07:54 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797239274;
-	bh=s++1u0Tw8ZWxmOY39g9qyQDRLypsUhzlvgY328C8yXQ=;
+	s=k20260515; t=1797239275;
+	bh=nLxaIMbljIVXL45eez+NGqDwOipElabaub+cgDqvDYQ=;
 	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=bV5d7gGE2PT9CjFM9hLy2FHLHJqZV6wbkp7UlbVBJmWWwAhw4qUh7E75V/tEF4I0k
-	 zy7zublo7Y/65La9vbenPDAmjFguuaYmWxXsHoLwssyk+i0/HYEOSfU0KgCjGxzkV/
-	 PQMow+0dA58EO6Q92PApdXD3HeqfXFb8AXAr8L/JVkMNZ1kv9iHk0vfiIm/uFh/cdK
-	 bs43dfCOZ5FTUqvBcYL2w4JTGNPwXhsKOkKoYlx7Kpx/xbYEgF+jqwGDKLeefiHDBf
-	 rsvQx2lEQkZ/Wrdi93YDNsdtkmsq8XVA4YMzY0tBLshLUw/+B4WnCjbyqmQDHjaEYj
-	 jheCsjPDcvkHA==
-Date: Mon, 14 Dec 2026 10:07:51 +0100
+	b=QMsXlSEMYj3WXsSDEFjHMtTPabGQ9VqKf25GSw3XypWjQNvGRZE+5pAa+xCGaJq6H
+	 re4aAw0XMEWdOoaVU2NZ+o/wHGNAQpP/h6A6e+SOdKqXOTavklnoHB/HkFl54V+zy9
+	 Uiad/9a2PXY2r+5uoVZwSnYOt/C+Ri86yAcsTKLJy6bInXuqkw5Eyf2MHpgHqozl0K
+	 4IJM9Ug5JqHd8paC5R3d48l1q4sAXlySSP188f/9PSacfl2I6R7CJrORA5gZB8J1/f
+	 FbomwKelQyj9R3A7vFhmt+1/zbtGKepDPfAmeMcDb+cv3+of2bzhDzHaDV524lnbfd
+	 z8ll+0k77XJ/g==
+Date: Mon, 14 Dec 2026 10:07:52 +0100
 From: Krzysztof Kozlowski <krzk@kernel.org>
 To: Hao Jiang <haojiang@stu.pku.edu.cn>
-Cc: "David S. Miller" <davem@davemloft.net>, 
-	Paolo Abeni <pabeni@redhat.com>, Andrew Lunn <andrew+netdev@lunn.ch>, 
-	Jakub Kicinski <kuba@kernel.org>, Eric Dumazet <edumazet@kernel.org>, netdev@vger.kernel.org, 
-	linux-kernel@vger.kernel.org, Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>
-Subject: Re: [PATCH net] net: enc28j60: cancel work queues before freeing the
- netdev
-Message-ID: <20261214-adventurous-loris-of-forgiveness-ff7ca9@quoll>
-References: <20261212093123.2754510-1-haojiang@stu.pku.edu.cn>
+Cc: Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>, Abel Vesa <abelvesa@kernel.org>, 
+	linux-kernel@vger.kernel.org, linux-arm-msm@vger.kernel.org, 
+	Konrad Dybcio <konradybcio@kernel.org>, Bjorn Andersson <andersson@kernel.org>
+Subject: Re: [PATCH] soc: qcom: smsm: disable per-entry IRQ before domain
+ removal
+Message-ID: <20261214-comical-meerkat-from-uranus-edadca@quoll>
+References: <20261212092845.2753155-1-haojiang@stu.pku.edu.cn>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -61,76 +60,66 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset=utf-8
 Content-Disposition: inline
-In-Reply-To: <20261212093123.2754510-1-haojiang@stu.pku.edu.cn>
+In-Reply-To: <20261212092845.2753155-1-haojiang@stu.pku.edu.cn>
 
 
-On Sat, 12 Dec 2026 17:31:23 +0800, Hao Jiang wrote:
-> enc28j60_remove() frees the net device while the driver's own work items can
-> still be pending or running.  It calls unregister_netdev(), free_irq() and
-> then free_netdev() (enc28j60.c:1603-1605), and free_netdev() releases the
-> netdev private area that holds struct enc28j60_net.  Three works are queued
-> from paths that are not synchronised against removal: priv->tx_work from
-> enc28j60_send_packet() (:1298, the ndo_start_xmit path), whose handler reads
-> priv->tx_skb, priv->msg_enable and priv->netdev through enc28j60_hw_tx();
-> priv->restart_work from enc28j60_tx_timeout() (:1321), whose handler
-> dereferences priv->netdev and re-opens the device; and priv->setrx_work from
-> enc28j60_set_multicast_list() (:1402, the ndo_set_rx_mode path), whose
-> handler reads priv->rxfilter, priv->spi and priv->msg_enable and then writes
-> the receive filter registers.  A transmit, a tx timeout or a multicast filter
-> update that is still pending when the SPI device is unbound therefore runs
-> after free_netdev() and reads freed memory.
+On Sat, 12 Dec 2026 17:28:45 +0800, Hao Jiang wrote:
+> qcom_smsm_remove() tears down each entry's irq_domain with
+> irq_domain_remove() and lets the driver core release the devres-managed
+> threaded IRQ only afterwards. smsm_intr() resolves the cascaded child
+> interrupts through entry->domain in irq_find_mapping(), so a
+> remote-system interrupt that is delivered between the domain teardown
+> and free_irq() makes the threaded handler read the freed struct
+> irq_domain: a slab-use-after-free in __irq_resolve_mapping(). The same
+> ordering exists in the probe error path (unwind_interfaces), and every
+> interrupt-controller entry registers its own IRQ from its child DT
+> node, so freeing one IRQ would not close the window for the others.
 > 
-> Found by a static analysis of device removal ordering in network drivers,
-> and validated by reproducing it in QEMU on 7.4.0-rc6 with the unmodified
-> driver bound to a fake SPI controller.  The same KASAN report still
-> reproduces on origin/master (07aa4b02beee), and enc28j60.c is unchanged
-> between 7.4-rc6 and that commit.
+> The report below was captured in QEMU on a 7.4-rc6 kernel built with
+> CONFIG_KASAN=y and CONFIG_DEBUG_SHIRQ=y, with the unmodified smsm
+> driver. qcom_smsm_remove() frees the domain, and the threaded handler
+> for IRQ 26 reads it while remove() is still running.
 > 
-> Fix this by cancelling all three works with cancel_work_sync() after
-> free_irq() and before free_netdev().  The cancels sit in the removal window
-> where priv is still valid, so they only wait for a handler that is already
-> running; unregister_netdev() has taken the device out of the transmit path,
-> deactivated the tx watchdog and removed it from the ndo_set_rx_mode path, and
-> free_irq() is ahead of the cancels, so nothing can queue any of the works
-> again afterwards.  No lock is added and the change is three lines.
+> Fix this by caching the Linux IRQ number of each entry when its
+> threaded handler is set up, and by disabling that IRQ before
+> irq_domain_remove() runs, in both qcom_smsm_remove() and the probe
+> unwind path.  The IRQ remains devres-managed: it stays requested by
+> devm_request_threaded_irq() and is released by devres_release_all()
+> later.  disable_irq() keeps smsm_intr() from being invoked and also
+> waits for a threaded handler that is already running, so smsm_intr()
+> cannot resolve a child interrupt through a domain after it has been
+> freed; no explicit free_irq() is needed.
 > 
-> Fixes: 3ec9c11da033 ("add driver for enc28j60 ethernet chip")
+> Fixes: c97c4090ff72 ("soc: qcom: smsm: Add driver for Qualcomm SMSM")
 > Reported-by: Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>
 > Signed-off-by: Hao Jiang <haojiang@stu.pku.edu.cn>
 > ---
-> Tested in QEMU on 7.4.0-rc6 (x86_64, CONFIG_KASAN=y) with a fake SPI
-> controller standing in for the ENC28J60 chip; no real hardware was
-> available and the driver itself was not modified in either case.  Without
-> the patch, 3 out of 3 runs report the KASAN report below; with the patch,
-> 3 out of 3 runs report no KASAN report and the unbind completes normally.
-> No kernel selftest covers this driver, so the fix was tested against the
-> reproducer only.  A reproducer is available privately on request.
+> Tested in QEMU on Linux 7.4-rc6 (CONFIG_KASAN=y, CONFIG_DEBUG_SHIRQ=y,
+> CONFIG_QCOM_SMEM=y, CONFIG_QCOM_SMSM=m) with a fake DT/irq_sim
+> environment and the unmodified driver: the report reproduces in 3/3
+> runs on the unpatched kernel, and does not appear in 1/1 run with this
+> patch applied, while the remove() window is still widened and
+> interrupts are still injected into it.  The patch builds without new
+> warnings and passes checkpatch.  A reproducer is available privately on
+> request.
 > 
-> [    8.515411] ==================================================================
-> [    8.515418] BUG: KASAN: slab-use-after-free in enc28j60_tx_work_handler+0x22b/0x4e0 [enc28j60]
-> [    8.515449] Read of size 4 at addr ffff88800c0e8f88 by task kworker/1:0/27
-> [    8.515582] Workqueue: events enc28j60_tx_work_handler [enc28j60]
-> [    8.515631] Call Trace:
-> [    8.515640]  <TASK>
-> [    8.515814]  enc28j60_tx_work_handler+0x22b/0x4e0 [enc28j60]
-> [    8.515841]  process_one_work+0x5a2/0xcf0
-> [    8.515944]  worker_thread+0x30a/0x5a0
->  ...
-> [    8.516121] Allocated by task 80:
-> [    8.516179]  alloc_netdev_mqs+0x78/0x8b0
-> [    8.516192]  enc28j60_probe+0x87/0x550 [enc28j60]
->  ...
-> [    8.516509]  kfree+0x31f/0x500
-> [    8.516521]  device_release+0x70/0x100
-> [    8.516535]  kobject_put+0xad/0x120
-> [    8.516548]  device_release_driver_internal+0x21b/0x2e0
+> [    8.730365] BUG: KASAN: slab-use-after-free in __irq_resolve_mapping+0x5f/0x210
+> [    8.730390] Read of size 4 at addr ffff88800cc95908 by task irq/26-smsm/81
+> [    8.730579]  __irq_resolve_mapping+0x5f/0x210
+> [    8.730598]  smsm_intr+0x1a0/0x1c0 [smsm]
+> [    8.730682]  irq_thread_fn+0x40/0xb0
+> [    8.730709]  irq_thread+0x28a/0x4b0
+> [    8.730794]  kthread+0x1d7/0x220
+> [    8.730930] Allocated by task 80:
+> [    8.730985]  __irq_domain_instantiate+0xb0/0x8a0
+> [    8.730996]  irq_domain_create_linear.constprop.0+0x9f/0xe0 [smsm]
+> [    8.731009]  qcom_smsm_probe+0x72c/0xaa0 [smsm]
+> [    8.731246] Freed by task 83:
+> [    8.731307]  kfree+0x31f/0x500
+> [    8.731318]  qcom_smsm_remove+0x66/0xf0 [smsm]
 > 
-> [    8.516656] Last potentially related work creation:
-> [    8.516712]  queue_work_on+0x77/0x80
-> [    8.516722]  enc28j60_send_packet+0x93/0xa0 [enc28j60]
-> 
->  drivers/net/ethernet/microchip/enc28j60.c | 3 +++
->  1 file changed, 3 insertions(+)
+>  drivers/soc/qcom/smsm.c |   25 +++++++++++++++++++------
+>  1 file changed, 19 insertions(+), 6 deletions(-)
 
 You sent multiple independent patches, to multiple independent
 subsystems. The amount of these patches clearly suggest this was
