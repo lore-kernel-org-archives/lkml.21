@@ -1,54 +1,53 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797267597;
-	b=Qbct0k1mYyJpqSLpoZqJhr2Zt2ZY/uqfcD4T+I+ujyAvSSljA8CVL06JeLihEuQG1OAq
-	 jfnmLYTaE59XCs5nmAV0yC4beU/2uYuAdeazRL+yfdCBvRFzO4ds99s0NB2ZiF8DMMAyW
-	 q3YiGzY2PmP601gakI5OWgRF2d2YReMLuWRmQsKdLGk7Yk7fKJJ+N0lVFO5N+OA4xdR5G
-	 kpHwDVWmBZuQBwaqCGSBNWSDWFvaVwXT732gWqssvd7i4iD9zR17XtcRU5CuUp5AEC5w7
-	 iBdr8P2vR41kYFibRyn9g18S/leDHkF9Ewx+l7z4xgyIpHYyjb+3LRUMlXndbozQAtw==
+	t=1797267589;
+	b=hjHO+va3HOKz3JrZ1V+j4bDw+g5mowwPJPfYAUGNYz9fQGA4ab0jSYEgfxvAHKgjLew6
+	 wOd6/iDpXYtRZ2MwsdnpasGHg66BQrXCzzp0j4a9fJ80hOmcLzquINRFmB5abGLlI3U/S
+	 cXAZ2Xq4PQHPbrzYICmtNS/nKLvQqemd1K3+Nec6PwmjofHGP6dQmc+OMCooUz27i4dfe
+	 lB2IIsawkCwBPqnyzMrSvf9kc01TWGZtRi/FPB2X2eJlGxwUOlFeX0Hh37uYUg6JH139c
+	 lA8nXp2Q+cDP0k9wk+SjmC8H6uuUQquREbCHAVIULVinljy9a0l0y4TgUL+LsqrWuew==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797267597;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797267589;
 	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
 	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=fELJyI3Ov9TizjP0DjdZj8cMrXfTJ2RDz700vZD7kE8=;
-	b=BkQyx0bcIKH/ReFIYBRj1xyXbANrWb1T7Dnq4U/Dpc4GBdZc7v4oUJw5l83VmdAQH4Rm
-	 6Ibw9WUBN3136FBOCWfkSxV5rcQ6JXIm8DoZTp7U/DEijVLTzj7hTNytzjWoTqlNWC5ZA
-	 U0OOE5l739jaakoRSHrSa7xzqmIkD9HoBw/n/VeZlHA/v5MF1mrHQIDFzMujXbJipzUNR
-	 c98YdRBdCjiCT0gO/0WNnmZTuWUK/zGdpAkmXVKrDojMY++8k9SKMBcud8iuBWewgpRlB
-	 ibi7Qqm7OJreipFJOprpVyE3wT0PY1fske+8A6a1CpQT4RmO/W6jsipUu7g9Qr1ZLfA==
+	bh=Qx2J9QsfFAaC3JIKD4WJ9v5h6ZtW1hQTqtViw5csZdU=;
+	b=A+dtTAg2fTBjXoXvmL823Uydas3MNZPGZcswg0hLiX1QxcowcAtZvrW1POLzv6dovCRV
+	 ItySLkz+clL/q3OLln1DTb8gPSRTONp2nFsL+JKcbrmVaR/WAa1q+4q5JdaJaSqmMt9ip
+	 ChCU8wwo5ZHABNzkiMIo254tFwfsysnl5ENHjXleFUU13fElSBLORyQ6M/Gws6FRxCwvB
+	 si3ddTedusbFD8O+yX2YcUDJbvBgtCPQw1IywPiTtow2W9EtFznmVczNwiTV2mc37xDVH
+	 Iy6EcMqphpi+LX2yi+65faedAtZCuc0uSa8yUFOGK5AEHTM5s+UgYD8D6e8PmVZB2Jg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=oU9fwxLi;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=BDFkSO89;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CA28D606A685;
-	Mon, 14 Dec 2026 16:59:57 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A4AB1606A334;
+	Mon, 14 Dec 2026 16:59:49 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=oU9fwxLi
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 2DB7E1F01564;
-	Mon, 14 Dec 2026 16:59:57 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=BDFkSO89
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id E62791F00936;
+	Mon, 14 Dec 2026 16:59:48 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1797267597;
-	bh=fELJyI3Ov9TizjP0DjdZj8cMrXfTJ2RDz700vZD7kE8=;
+	s=korg; t=1797267589;
+	bh=Qx2J9QsfFAaC3JIKD4WJ9v5h6ZtW1hQTqtViw5csZdU=;
 	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=oU9fwxLixCGxI9UUOuyKyxcmzB+a1+hRNpoJlJ36h7NzrQQxNwF+Ho0y2pdf/JYWm
-	 efDYsqsQHF3KRq0cHV+s0/y7khmCz5T3Y0u+eTqzB1NTOqYVw2xp4nqpN1XLYzuUC0
-	 dVZzffQzcjUSp5TTxIuX69nATogATaWZnBhpAPC0=
-Date: Mon, 14 Dec 2026 17:53:37 +0100
+	b=BDFkSO898eC3DSMRKSJyEpE5i7HQsB2uludeyo2ugeupJvuTr9jQn2OD8vMXZkV90
+	 F+T8vTne5ri00Fu+ActuDkOWmLc7CgcjjdNOCR0C+v2xwhZutPiCDwibY0AWg77N8i
+	 2dWntTY5O+Gtr+YROL8aSRRRjsUOifLacHb3UtdQ=
+Date: Mon, 14 Dec 2026 17:48:44 +0100
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
-To: Joseph Telaak <joseph@telaak.dev>
-Cc: Andy Shevchenko <andriy.shevchenko@linux.intel.com>,
-	Jiri Slaby <jirislaby@kernel.org>, linux-kernel@vger.kernel.org,
-	linux-serial@vger.kernel.org
-Subject: Re: [PATCH] serial: 8250: Check THRE in the LSR on polled ports
-Message-ID: <2026121420-ice-parcel-6020@gregkh>
-References: <20261211-serial-8250-polled-thre-v1-1-4ec23e18149f@telaak.dev>
- <ax0FbCZrYomZaZlt@ashevche-desk.local>
- <20261213212818.21672-1-joseph@telaak.dev>
- <ax-ygBnSd5hm7Uy9@ashevche-desk.local>
- <20261214093152.59086-1-joseph@telaak.dev>
+To: James Hilliard <james.hilliard1@gmail.com>
+Cc: Jiri Slaby <jirislaby@kernel.org>,
+	Crescent Hsieh <crescentcy.hsieh@moxa.com>,
+	Ilpo =?iso-8859-1?Q?J=E4rvinen?= <ilpo.jarvinen@linux.intel.com>,
+	Andy Shevchenko <andriy.shevchenko@linux.intel.com>,
+	linux-serial@vger.kernel.org, linux-kernel@vger.kernel.org
+Subject: Re: [PATCH v3] serial: 8250: clear RX trigger callbacks when
+ removing a port
+Message-ID: <2026121429-regulator-greasily-be68@gregkh>
+References: <20261210-submit-serial-8250-rxtrig-lifetime-v1-v3-1-967a51d48f23@gmail.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -60,20 +59,27 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-In-Reply-To: <20261214093152.59086-1-joseph@telaak.dev>
+In-Reply-To: <20261210-submit-serial-8250-rxtrig-lifetime-v1-v3-1-967a51d48f23@gmail.com>
 
-On Mon, Dec 14, 2026 at 04:31:52AM -0500, Joseph Telaak wrote:
-> On Mon, Dec 14, 2026 at 11:10:24AM +0200, Andy Shevchenko wrote:
-> > Wait, it has ACPI tables as well as DT? Or I didn't get the last part in the
-> > parentheses about ACPI.
+On Thu, Dec 10, 2026 at 01:54:39AM -0700, James Hilliard wrote:
+> serial8250_unregister_port() removes the device supplied by a driver and
+> normally re-registers the persistent slot as an unknown legacy port. The
+> slot retains its RX trigger callbacks and sysfs attribute group, so the
+> replacement rx_trig_bytes attribute can still call the removed driver's
+> code. Reading or writing this attribute does not require opening the
+> port. Unloading the driver therefore leaves sysfs able to call into freed
+> module text.
 > 
-> Yes, both. The firmware's DSDT describes the PCI buses but not the
-> UARTs, so the UARTs come from DT, where a serdev device sits on one of
-> them. Their interrupt is a PCI interrupt routed by the DSDT's _PRT, and
-> a DT node can't refer to that, so the ports have no IRQ and are polled.
+> Clear both callbacks after uart_remove_one_port() has drained the old
+> sysfs users and before registering the fallback port. Its RX trigger
+> attribute then uses the generic handlers, which reject a port without
+> FIFO capabilities.
+> 
+> Also copy the callbacks unconditionally during registration. A replacement
+> port without custom handlers must use the generic implementation instead
+> of inheriting callbacks from the previous owner of the slot.
 
-You can't hang platform devices off of a pci device, sorry.  Please fix
-the firmware to be sane.
+"Also" means you need to split this into multiple patches.
 
 thanks,
 
