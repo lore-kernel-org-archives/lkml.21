@@ -1,49 +1,98 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=217.140.110.172
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797240385;
-	b=uETr22yfOY6OwF0Bq6k8x9AuXwLbblAQ3uMb94e4okHO7Set+B1UYvag4njnRWXeR1t5
-	 rBA4enZYO8FklG81HSD+JKU2+8E6+DqI6PylOdlnx91m2GBWL5gXXxyKFasiALdscUEXU
-	 W4HH0MU97slBTPy+d3q+AV8nlGQ2j2IHK5UesA8ThzvoFfxPu+zmt2XfoV/E4j9k2apca
-	 xo3Fp8rW+86thHbYmyxs2mHEiGFO4b4dGRovt7TpNAG4rTUeuTIOaRNKBHDQgKE0FtAJ3
-	 6vVOeox65Ea5FVCmvx0N8dDNhjm4jVu4sDCQBN+8c7WDh3i/W0jy02LqKwtWfyCkKiw==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797240385;
-	h=DMARC-Filter:Received:Received:DKIM-Signature:Message-ID:Date:
-	 MIME-Version:User-Agent:Subject:Content-Language:To:Cc:References:
-	 From:In-Reply-To:Content-Type:Content-Transfer-Encoding;
-	bh=OjCZxh45g5YI5XV+R86+nQ7lNkSKUw0KSStAs0maVxA=;
-	b=jSpmwcCxhx4WdS/Wv8R4ei4x4W+5iIGP8Pf2UnRZEYNETg6N6GDZoNuzS78zVeWw7veF
-	 /U/GdZxOMw4X4Syv6RXKoXSqdU+R9Zlb1hYP/AoVoAj9n/vvus0Ae5cLvw3PbT2zkoX5e
-	 jYXze8NjDA0BCBS0BFbx+c9m0hdVp0Mc74z8/RknEgkVN4MfvHLCq/RKySnDMveALW0Cp
-	 Y6Yi5Dq0b24yzZf4c3F9Ksiaao+mS3qU7jdmh8rxTrYWxGdqwSS+Xu75hYSLrKUKj/DTx
-	 jIM10ZbQJjmji5I2QUbu77KnIdKqCLPxA/rZ5mmuWUtgYgVFNLecr8F8+V0Zum0CmNA==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=arm.com;
-	spf=pass smtp.mailfrom=arm.com;
-	dkim=pass header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=YkwspOFy;
-	arc=none smtp.remote-ip=217.140.110.172
-Received: from foss.arm.com (foss.arm.com [217.140.110.172])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id C9E5C606A31D;
-	Mon, 14 Dec 2026 09:26:23 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C9E5C606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=arm.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=arm.com
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=40.107.162.47
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1797240402;
+	b=WnQcxAS0EwZIKdI6OZC5/8NXEur1WNFgvj/rPl7zrs5QIbGDEryRch/v4X/y9G2SpQcT
+	 jQ/7nUMkuOVaPRrBM5Umg5o1X5Ekctv7NAChwNEFeZ6B6GfO6oS7cu/DjsgMxhI9Qa4kk
+	 CjKsBo3PSYiSk+jFILGCKUUovhA+znEi3nwqdjPb5HI80moQ6rcxLbpDrSkHjRDZCKF0w
+	 kwNECG9QMOx1di5sOkh8h2PoHITyRsWyBp8XU+UA+0fpREvgzU7CxCthnMHNXw476kQ6P
+	 xF/2e61T8vFohn0yP+OE5VPgyOv6BBmUO3OZMYjGDWVtuRijZK/+AhlY6MNPEQ37jDQ==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797240402;
+	h=DMARC-Filter:DKIM-Signature:Received:Received:From:To:Cc:Subject:
+	 Date:Message-ID:X-Mailer:Content-Transfer-Encoding:Content-Type:
+	 X-ClientProxiedBy:MIME-Version:X-MS-TrafficTypeDiagnostic:
+	 X-MS-PublicTrafficType:client-request-id:request-id:
+	 X-MS-Office365-Filtering-Correlation-Id:X-MS-Exchange-SenderADCheck:
+	 X-MS-Exchange-AntiSpam-Relay:X-Microsoft-Antispam:
+	 X-Microsoft-Antispam-Message-Info:X-Forefront-Antispam-Report:
+	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
+	 X-MS-Exchange-AntiSpam-MessageData-0:X-OriginatorOrg:
+	 X-MS-Exchange-CrossTenant-Network-Message-Id:
+	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
+	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
+	 X-MS-Exchange-CrossTenant-FromEntityHeader:
+	 X-MS-Exchange-CrossTenant-Id:X-MS-Exchange-CrossTenant-MailboxType:
+	 X-MS-Exchange-CrossTenant-UserPrincipalName:
+	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
+	bh=+xTwZLKKaDqpn6augKBlIklCp/MI0iMglGUQlHmDgmg=;
+	b=l89WIVFR97XMaR4fd+KBjxHpe9+tXQDtQ+qT4qXvEPwOqcl8xv0TjZpsMTRmVfE18W30
+	 IQ+qZN/rSTdnQDBEfnNnNdxRGYN519D14hJ8w8VLaEp7gfq2D+BF8jb34xau6C90FdU6W
+	 pS7CCmwatc1n3nkCsNkphm8uRuL+7scAjZxQ6/Tu9IqgV4de3Ln/suPS7GB9B67ict2//
+	 U36WTaR69bKJIstknQ6BaSbjm2NaREPLdtsrhev7IYVHyqlBO0hDby+xptAxzE17fwDrB
+	 Vq2TPBFOnHcXuF2QqqqYzJDAl1+8JcBSP0nibvbfWWhxofjPG9tmIFovjT7UAG7JKGQ==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=nxp.com;
+	spf=pass smtp.mailfrom=nxp.com;
+	dkim=pass header.d=nxp.com header.i=@nxp.com header.a=rsa-sha256 header.s=selector1 header.b=FvXTgn6+;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=40.107.162.47
+Received: from PA4PR04CU001.outbound.protection.outlook.com (mail-francecentralazon11013047.outbound.protection.outlook.com [40.107.162.47])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
+	(No client certificate requested)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7615F606A32C;
+	Mon, 14 Dec 2026 09:26:41 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7615F606A32C
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=nxp.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=nxp.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=YkwspOFy
-Received: from usa-sjc-imap-foss1.foss.arm.com (unknown [10.121.207.14])
-	by usa-sjc-mx-foss1.foss.arm.com (Postfix) with ESMTP id F2003143D;
-	Mon, 14 Dec 2026 01:26:19 -0800 (PST)
-Received: from [10.57.35.112] (unknown [10.57.35.112])
-	by usa-sjc-imap-foss1.foss.arm.com (Postfix) with ESMTPSA id 0857C3F632;
-	Mon, 14 Dec 2026 01:26:18 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=simple/simple; d=arm.com; s=foss;
-	t=1797240382; bh=zEfc9RlrcOSTNhJT97ltZWa8/4q7gUx5+Th9VH4xYSE=;
-	h=Date:Subject:To:Cc:References:From:In-Reply-To:From;
-	b=YkwspOFyXHokKhWtKhU2J8qauNWXpOk6FfV34RO8e4U02mWVTrSZdPebq1jAaqlJF
-	 03NV+Ud2G9PuSpfg3aQborB8rFOsxGVBLtfz+eqrDGjqB2ML5F35EHH7SM09TDW5Cn
-	 kRTS9RnrXwLVMSWGt9wrNrJQxf9vrmkA6D/4rJ9Y=
-Message-ID: <cb07883e-3c8e-440c-b27d-3223b730bb01@arm.com>
-Date: Mon, 14 Dec 2026 09:26:17 +0000
+	dkim=pass (2048-bit key, unprotected) header.d=nxp.com header.i=@nxp.com header.a=rsa-sha256 header.s=selector1 header.b=FvXTgn6+
+ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
+ b=gqYIivJ0fk688A93KrQaM66353AWoKrDbo/mbdmSPgCJV3F0BAbS2aLyMIaMcEcGzUg6RCAP/YWiEP5JcN/misdM3cjpeqc8VWfVqeUPwexkqHab4NMClRlCWX4TrunRGX79NsEfFASmNloy940JuQEoaXgvmNKJ1QGcxFIqCLxW6sZ2aEEQxr/VnD7O+xYixctMaTHVzxeGSnWsmCMbsinkWYmtawkfpnvaUSu2JcJf2P320Ki8JgctjK8mlJLpcDLeEQu3gESMr0JGcfx8FQRXwmZWQRDdAOfccUzjOuMsbxB5T4BmCRcOMBQnhvCOs0u2XNUFd52l5NtoSFnHuQ==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
+ s=arcselector10001;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
+ bh=+xTwZLKKaDqpn6augKBlIklCp/MI0iMglGUQlHmDgmg=;
+ b=JbGKdL0d3GFujOwt6DU+rjNBxIGn1k7ej4WekJiwjBuTcxbtMjkNoWlxFP/TV5GXdoKaFOjLnJyFcM8ZbeUqWOvJez+/tL1mB+M8AtyQJAy6ROkAZ3E/yLJy0MPmD+rU/SQs4GhBFoxArTxfFfge3o5Wzh1haBPt2HD5IJdqD007Ywpq8iI/OiCUf6Qk0mwbMXu/0Ala5EwuP8U6ULiUawoiwG2EGRrEVGHzOzTMqWRcd/qXNbl+9KZtjSz4NFma6M/3t0j/RxElMSI5AfB40LsowWO6w1qRi5F14AAqh9twci3K1IkPmGTNdS2c6bwqAwj8x/b4DTvkHlX9iUJDMQ==
+ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
+ smtp.mailfrom=nxp.com; dmarc=pass action=none header.from=nxp.com; dkim=pass
+ header.d=nxp.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=nxp.com; s=selector1;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
+ bh=+xTwZLKKaDqpn6augKBlIklCp/MI0iMglGUQlHmDgmg=;
+ b=FvXTgn6+6dayiEf+BToarCpfUlumELqLROyllgWWK9cBTkyL9sIN4Mfa+qVIX+qnIf1vnxqIp1Rfq0qN7AFMa0++Ccjyr1tV4Z8SDQ1o2WieZuVs/lA+63RO+ERiCjpDXfDVjqyc9SbBzPDYmwwt6wdwnlpDbLhlgmLZL4KlgPwcTGt8HCyisH6riCmBz8ktNlCdQmBt2HJUZDKjgejIgYTxk5FYG1NF8UiweDUNjy3KVA3wxCshRiABe9+RMwFGC1AsgG5m0nsiQHsSFZypyrrtJuECCFHzhR0JHjS/s01FHOXW/XbNULR7MIcdQF5b0zok5UZy3oHG0XQJEAY/ow==
+Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
+ header.d=none;dmarc=none action=none header.from=nxp.com;
+Received: from DB7PR04MB4474.eurprd04.prod.outlook.com (2603:10a6:5:3c::17) by
+ MI7PR04MB524858.eurprd04.prod.outlook.com with HTTP via P2P; Mon, 14 Dec 2026
+ 09:26:36 +0000
+Received: from DB7PR04MB4474.eurprd04.prod.outlook.com
+ ([fe80::c22a:1b5e:12e7:8b3e]) by DB7PR04MB4474.eurprd04.prod.outlook.com
+ ([fe80::c22a:1b5e:12e7:8b3e%4]) with mapi id 15.21.0709.005; Mon, 14 Dec 2026
+ 09:26:36 +0000
+From: Stefan Ghetu <stefan.ghetu@nxp.com>
+To: Wim Van Sebroeck <wim@linux-watchdog.org>,
+	Guenter Roeck <linux@roeck-us.net>
+Cc: Frank Li <Frank.Li@nxp.com>,
+	Sascha Hauer <s.hauer@pengutronix.de>,
+	Pengutronix Kernel Team <kernel@pengutronix.de>,
+	Fabio Estevam <festevam@gmail.com>,
+	Alice Guo <alice.guo@nxp.com>,
+	LnxRevLi@nxp.com,
+	linux-watchdog@vger.kernel.org,
+	imx@lists.linux.dev,
+	linux-arm-kernel@lists.infradead.org,
+	linux-kernel@vger.kernel.org,
+	stable@vger.kernel.org,
+	Stefan Ghetu <stefan.ghetu@nxp.com>
+Subject: [PATCH] watchdog: imx2_wdt: Allow deferred probe
+Date: Mon, 14 Dec 2026 11:26:25 +0200
+Message-ID: <20261214092625.1991339-1-stefan.ghetu@nxp.com>
+X-Mailer: git-send-email 2.53.0
+Content-Transfer-Encoding: 8bit
+Content-Type: text/plain
+X-ClientProxiedBy: AM9P195CA0008.EURP195.PROD.OUTLOOK.COM
+ (2603:10a6:20b:21f::13) To DB7PR04MB4474.eurprd04.prod.outlook.com
+ (2603:10a6:5:3c::17)
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -53,178 +102,114 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v7 06/11] KVM: arm64: CCA: Destroy RTTs
-Content-Language: en-GB
-To: Kohei Enju <enju.kohei@fujitsu.com>, Steven Price <steven.price@arm.com>
-Cc: kvm@vger.kernel.org, kvmarm@lists.linux.dev,
- Catalin Marinas <catalin.marinas@arm.com>, Marc Zyngier <maz@kernel.org>,
- Will Deacon <will@kernel.org>, James Morse <james.morse@arm.com>,
- Oliver Upton <oliver.upton@linux.dev>, Zenghui Yu <yuzenghui@huawei.com>,
- linux-arm-kernel@lists.infradead.org, linux-kernel@vger.kernel.org,
- Joey Gouly <joey.gouly@arm.com>, Alexandru Elisei
- <alexandru.elisei@arm.com>, Christoffer Dall <christoffer.dall@arm.com>,
- Fuad Tabba <tabba@google.com>, linux-coco@lists.linux.dev,
- Ganapatrao Kulkarni <gankulkarni@os.amperecomputing.com>,
- Gavin Shan <gshan@redhat.com>, Shanker Donthineni <sdonthineni@nvidia.com>,
- Alper Gun <alpergun@google.com>, "Aneesh Kumar K . V"
- <aneesh.kumar@kernel.org>, Emi Kisanuki <fj0570is@fujitsu.com>,
- Vishal Annapurve <vannapurve@google.com>, WeiLin.Chang@arm.com,
- Lorenzo Pieralisi <lpieralisi@kernel.org>
-References: <20261210110722.31693-1-steven.price@arm.com>
- <20261210110722.31693-7-steven.price@arm.com>
- <ax9J7bMhlX_y8Mn8@FCCLS0092175.localdomain>
-From: Suzuki K Poulose <suzuki.poulose@arm.com>
-In-Reply-To: <ax9J7bMhlX_y8Mn8@FCCLS0092175.localdomain>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 8bit
+X-MS-TrafficTypeDiagnostic: DB7PR04MB4474:EE_|MI7PR04MB524858:EE_
+X-MS-PublicTrafficType: Email
+client-request-id: 0db1afa3-badb-4804-9267-7c40aadf44e1
+request-id: bb712ac9-c63f-42d5-6796-08df59c45975
+X-MS-Office365-Filtering-Correlation-Id: bb712ac9-c63f-42d5-6796-08df59c45975
+X-MS-Exchange-SenderADCheck: 1
+X-MS-Exchange-AntiSpam-Relay: 0
+X-Microsoft-Antispam:
+	BCL:0;ARA:13230040|19092799006|366016|23010399003|1800799024|376014|7416014|56012099006|11063799006|18002099003|261022075727099003|261026121527099003|261022105027099003|261021123027099003|261028144727099003|261026140227099003|261102123227099003|261009220027099003|261009223027099003|261021121427099003|261009223327099003|261009221727099003|261009221227099003|10067099003;
+X-Microsoft-Antispam-Message-Info:
+	diJdzX6aUBoPEvESLCFUidV2bSmbN4Knl2BcNErCLki+GEiupxiyh7fIviEM1xpiW2yOshwpoEeCEnQ1Jnb8RAr5A/dO2r3XBpaz6/L4cb9iQF5MFODiTtjE8C+T/kOYmIFJM+6wb9iJ9timYA8fvgpilyRYC55z23N98o/EdIYFiiOv4dlAcTpyIrUDgfIJN7d4lxwKVFRN+5+3zPyK40RIEObT7Lomb50er4GUwT144YIQRFWVIWYUGOWmGxe83JkF+NLx8bw2WkqRrZvAiYzOPOJOwNT92T6tGoOb3W/xFTf+2Z7yCh7kR+rxPuRjW1h9xbc2Qd+9vGq5FuqPk3SpzAokk7PMeSmL4Hno+OJmM265zsQc9yyDt9eeQBfRe49ygW6SDDE2PaSRPADp4tT7hgQ1BBIDV9TJ3hYUquwiXxyK0tMKUDdqwFzEGt01K1fBOWVmCM0Swj/JIuPVOdJT6l0apmsuANQ0jIzoy3lbdnoUwWI/9ecxCz1bNxIXCxDg5xuDhouEJzIcFeqVjORuRIJ8q1QpiajsZ1ndD4lpeLBYh4U1WQIC4vzdOhpUC+U8HcS/wWqmR1zjaqjjmUe8YswcFDzcjEVokUlMyEpN0Vl/9+2bFhWxlaohvggwojJtJeLLo2GE4uG9L3R9d90UEU4N3kTKKow3ixU0uUU=
+X-Forefront-Antispam-Report:
+	CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:;PTR:;CAT:NONE;SFS:(13230040)(19092799006)(366016)(23010399003)(1800799024)(376014)(7416014)(56012099006)(11063799006)(18002099003)(261022075727099003)(261026121527099003)(261022105027099003)(261021123027099003)(261028144727099003)(261026140227099003)(261102123227099003)(261009220027099003)(261009223027099003)(261021121427099003)(261009223327099003)(261009221727099003)(261009221227099003)(10067099003);DIR:OUT;SFP:1101;
+X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
+X-MS-Exchange-AntiSpam-MessageData-0:
+	=?us-ascii?Q?aTeHCEYzdSKXgmocUUIyBH0sPB2IQ6vFrF2ikUdnkL8kCVJDl9Jtv+ycusHk?=
+ =?us-ascii?Q?Szw+T2A3wPs523qwpbCSKEAA4qOB5AEUHEuTbezotZHMPkwyWUd+DpBywjtq?=
+ =?us-ascii?Q?L+CygHkV7YSnMuSOtrodL43XGZqf/CmyPjawyWzvBauSwrpMjCf9zt/kw4nI?=
+ =?us-ascii?Q?u5poo+d5iBhLby53dB3kC1V4GEhcX0Plpl/CbRE33n8q1sKFuAMM7v1vElTN?=
+ =?us-ascii?Q?VvN8264lOkvqaqh5WmhESHko48ah55cu7ERtFWAoED8i/6UxchuEmgoHA84m?=
+ =?us-ascii?Q?KkmTlCaW03MGr7ggtwJZOQjSt9Umr9uyo2epcNOFwWXO85t+4JPquAmvkMYf?=
+ =?us-ascii?Q?DrpQA7dFm/lsyYWnN1NY14Pdy8rNQPACrnAGXI2/R0rI5BhWK4xEwTXaDCO6?=
+ =?us-ascii?Q?aaMMRSGi+qEnUXpR7GcifVnsZbCZpWWLb+8SQ1k+31dW1UrvVwwWTE+woxRe?=
+ =?us-ascii?Q?uPG2+IF8OZGDG7OcMYvS1vsE3WZk0M6FvV4+v+BJ1RjgrGx4JuCIN3hqKS3U?=
+ =?us-ascii?Q?gLifhbyJxP+dJv1Gie/GhAvJ5SLI/48Vtb1foxghhgOnXM9AflF3DWHILY5/?=
+ =?us-ascii?Q?gxW0+jSgncUXN3vATD8MfgSoU5U2HozyWcahW3yNQnQdNO909ouXtIbe0Tb7?=
+ =?us-ascii?Q?sq05eg6CGi8Y8NvGX+vuTb10q+Li1Uvkan7z/heCbcQfZj+pHsLiAoLaGqYq?=
+ =?us-ascii?Q?uCnfwPj62Jg9Ai06Ac+wPvH/euSBv3WRztfuK6IWUdwRsokJ9wlf//r9zIl4?=
+ =?us-ascii?Q?RBYfJqid3qIMDwOpeaR7SpvpkFAUXSXKzMXt22Y4OKyTS30CNy9PAOZNBFRs?=
+ =?us-ascii?Q?Mb2z/OdFLNeUM+6qlkkjcsCZlLalr+B7eki2Dl+kpDhD7EpTlK5CsvpAOx4G?=
+ =?us-ascii?Q?zhtGtCaVwQnMK96mo0jvHKHsl2AU0G/x5fRJKwUiN31EE7nUK/uLlb5BNCXU?=
+ =?us-ascii?Q?ZpmvUJr8QcVPvaK86m1TPKrIu9pZQHsAD/2eD6POFQhdBYAO5BoQoXk1adTI?=
+ =?us-ascii?Q?pEEvd/nuzG8tBlp79e1L622aeyaxyq86RcCI5GiJ94/JhZ0Hhk2PcfrAWmM4?=
+ =?us-ascii?Q?8/bpNRKtDItH6vxhV+QSZjzRMsOnEBPVHxkKw7jCrSl8ZGqRVhhqFcmwRc+C?=
+ =?us-ascii?Q?Ym/Tse+Cl/TXb65RZTq+spEkLHtY2o3ZUS4RGILIP5Q6Q4il9KkLSIUDPMYn?=
+ =?us-ascii?Q?tRjNQJoLrKOCV++AqiR7jxqbnxiZyUf/SkMK2EzkZTxp4cVzxuribHaR/E34?=
+ =?us-ascii?Q?jxEwCPMuwRS/Ek3CrKw148FwjjOalMbPu8YgHJjAhjr8L1ws/cLO4H8fgR8T?=
+ =?us-ascii?Q?LN7cBgwxOdAwQZ2I0ooFKs4rZGOHdECCISkNG4LT1Xk1HfZH7/Y+uSMvEFOO?=
+ =?us-ascii?Q?NTl+eTRULILaJ0cLdB1xbJeCUWu1vdtaZ5ahWLULgEDYKckR5/Pr65st/skZ?=
+ =?us-ascii?Q?ibfic3B1OgdgnT7eG1tmTBZ9rVcnbchbF2E7OkcDe6CE8O2iJupK9HZddyLG?=
+ =?us-ascii?Q?na00wKh9jtbOmkx9HMa+yF8fY49wINMT7x5n7XiJdZEHILiV0b7IsPliKxW0?=
+ =?us-ascii?Q?+y4VJ8B/5J5VaVoBXUE/ZXIYF8SYm1AyKXEdbndH2bnV/bwSe6ZumGSS600u?=
+ =?us-ascii?Q?3LQ31MxFEOIS84MADUZ0JOARjeGxMBIk615OW7H0kXVgtM/+OaAiafUPq8bf?=
+ =?us-ascii?Q?m989rNQ0KVrWslm+rPdrQnHNwBlYoMHgsXnbEod2GWdwrY+U3xK0npmLsAhM?=
+ =?us-ascii?Q?c6pLZPIEoQ=3D=3D?=
+X-OriginatorOrg: nxp.com
+X-MS-Exchange-CrossTenant-Network-Message-Id: bb712ac9-c63f-42d5-6796-08df59c45975
+X-MS-Exchange-CrossTenant-AuthSource: DB7PR04MB4474.eurprd04.prod.outlook.com
+X-MS-Exchange-CrossTenant-AuthAs: Internal
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 14 Dec 2026 09:26:36.0539
+ (UTC)
+X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
+X-MS-Exchange-CrossTenant-Id: 686ea1d3-bc2b-4c6f-a92c-d99c5c301635
+X-MS-Exchange-CrossTenant-MailboxType: HOSTED
+X-MS-Exchange-CrossTenant-UserPrincipalName: +FzwTlwLnNS5aX7b9XjM0z4T6UbsmCpmWn7JqvaADHm9T1GQ+xxZ6r6LC7Mpy7ST+5UtuwHYWYjF78k2FGYCQg==
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: MI7PR04MB524858
 
-On 14/12/2026 03:19, Kohei Enju wrote:
-> Hi Steve,
-> 
-> I have some questions on realm_destroy_rtt_level(). I'm still getting
-> familiar with this series, so apologies if I've misunderstood anything.
-> 
-> On 12/10 11:07, Steven Price wrote:
->> [...]
->> +static int realm_destroy_rtt_level(struct realm *realm, int level,
->> +				   unsigned long start, unsigned long end)
->> +{
->> +	ssize_t map_size;
->> +	unsigned long next_addr;
->> +
->> +	if (WARN_ON(level > KVM_PGTABLE_LAST_LEVEL))
->> +		return -EINVAL;
->> +
->> +	map_size = kvm_granule_size(level - 1);
->> +	if (WARN_ON(!IS_ALIGNED(start, map_size)))
->> +		return -EINVAL;
->> +
->> +	for (unsigned long addr = start; addr < end; addr = next_addr) {
->> +		phys_addr_t rtt_granule;
->> +		long ret;
->> +		unsigned long align_addr = ALIGN(addr, map_size);
->> +
->> +		next_addr = ALIGN(addr + 1, map_size);
->> +
->> +		if (next_addr > end || align_addr != addr) {
-> 
-> Can either of these conditions ever be true?
-> 
-> The initial call covers the entire IPA space, and both start and end are
-> aligned to kvm_granule_size(realm->start_level). Recursive calls also
-> cover an entire parent entry, and the top address returned by
-> RMI_RTT_DESTROY should preserve the required alignment.
-> 
-> Could we check that end is aligned as well as start on entry and drop
-> this partial-range handling?
+From: Alice Guo <alice.guo@nxp.com>
 
-That is a good suggestion. I believe this was originally written
-for "unmapping" the shared mappings by destroying the RTTs ;-) and
-thus the checks.
+The driver is registered with module_platform_driver_probe(), which
+tries to probe the device only once at registration time and discards
+the probe function afterwards. If a resource such as the watchdog
+clock is not yet available, devm_clk_get() returns -EPROBE_DEFER and
+the device is never probed again.
 
-> 
->> +			/*
->> +			 * The target range is smaller than what this level
->> +			 * covers, recurse deeper.
->> +			 */
->> +			ret = realm_destroy_rtt_level(realm, level + 1, addr,
->> +						      min(next_addr, end));
->> +			if (ret)
->> +				return ret;
->> +			if (next_addr >= end)
->> +				break;
->> +			continue;
->> +		}
->> +
->> +		ret = realm_rtt_destroy(realm, addr, level,
->> +					&rtt_granule, &next_addr);
->> +		if (ret < 0)
->> +			return ret;
->> +
->> +		switch (RMI_RESULT_STATUS(ret)) {
->> +		case RMI_SUCCESS:
->> +			free_rtt(rtt_granule);
->> +			break;
->> +		case RMI_ERROR_RTT:
->> +			if (next_addr > addr) {
->> +				/* Missing RTT, skip */
->> +				break;
->> +			}
->> +			/*
->> +			 * We destroy the RTT range for the full IPA space,
->> +			 * after everything is unmapped. Also we descend down
->> +			 * only if we cannot destroy a top level RTT. Thus RMM
->> +			 * must be able to walk to the requested level. e.g., a
->> +			 * block mapping exists at L1 or L2.
->> +			 */
->> +			if (WARN_ON(RMI_RESULT_DATA_LEVEL(ret) != level))
->> +				return -EBUSY;
-> 
-> Can a shared block mapping still be present here?
-> kvm_realm_unmap_stage2_all() only unmaps private mappings.
-> 
-> Consider an L2 RTT with an RTTE_MAPPED_NS block entry followed by an
-> RTTE_TABLE pointing to an L3 RTT. The table entry keeps the L2 RTT live,
-> so we recurse to level 3. When we call RMI_RTT_DESTROY at the IPA of the
-> block, the walk finds a block rather than a table at L2.
-> 
-> As I read A5.6.8, RTTE_MAPPED_NS is a live RTTE even though it does
-> not keep the containing RTT live. I would therefore expect RMI_ERROR_RTT
-> with level 2 and top == addr, causing the WARN_ON() above.
-> 
-> Does it make sense to skip such shared block mappings here and continue
-> looking for child RTTs?
+This is seen on i.MX8MQ when the CCM clock driver is probed after the
+watchdog driver, leaving the system without a watchdog.
 
-Good point. That is a valid scenario. But I think, ideally we should
-relax this in the RMM spec for RMI_RTT_DESTROY for "unprotected IPA"
-space, as there is no RTT to be destroyed *and* a MAPPED_NS RTTE doesn't
-contribute to the parent RTT liveness.
+Switch to module_platform_driver() and drop the __init annotation from
+the probe function so that deferred probing works.
 
-YPSLW in RMM-v2.0-beta4:
+Fixes: 1cb9204cc6e2 ("watchdog: convert drivers/watchdog/* to use module_platform_driver_probe")
+Signed-off-by: Alice Guo <alice.guo@nxp.com>
+Signed-off-by: Stefan Ghetu <stefan.ghetu@nxp.com>
+---
+ drivers/watchdog/imx2_wdt.c | 5 +++--
+ 1 file changed, 3 insertions(+), 2 deletions(-)
 
-"An RTT is live if, for any of its entries, the RTTE state is any of the 
-following:
-• RTTE_DATA
-• RTTE_NARCH_DEV
-• RTTE_TABLE
-• VSMMU
-"
-
-That said, we should skip such entries, only for the "unprotected IPA" 
-for now and retain the WARN_ON() for protected entries.
-
-Suzuki
-
-
-> 
-> Thanks,
-> Kohei
-> 
->> +			if (WARN_ON(level == KVM_PGTABLE_LAST_LEVEL))
->> +				return -EBUSY;
->> +
->> +			/*
->> +			 * The table has active entries in it, recurse deeper
->> +			 * and destroy the RTTs.
->> +			 */
->> +			next_addr = ALIGN(addr + 1, map_size);
->> +			ret = realm_destroy_rtt_level(realm, level + 1, addr,
->> +						      next_addr);
->> +			if (ret)
->> +				return ret;
->> +			/*
->> +			 * Now that the child RTTs are destroyed, retry at this
->> +			 * level.
->> +			 */
->> +			next_addr = addr;
->> +			break;
->> +		default:
->> +			WARN_ON(1);
->> +			return -ENXIO;
->> +		}
->> +	}
->> +
->> +	return 0;
->> +}
+diff --git a/drivers/watchdog/imx2_wdt.c b/drivers/watchdog/imx2_wdt.c
+index 4b3a192ee3e82..b26008f13b52d 100644
+--- a/drivers/watchdog/imx2_wdt.c
++++ b/drivers/watchdog/imx2_wdt.c
+@@ -264,7 +264,7 @@ static void imx2_wdt_action(void *data)
+ 	clk_disable_unprepare(data);
+ }
+ 
+-static int __init imx2_wdt_probe(struct platform_device *pdev)
++static int imx2_wdt_probe(struct platform_device *pdev)
+ {
+ 	struct device *dev = &pdev->dev;
+ 	struct imx2_wdt_device *wdev;
+@@ -473,6 +473,7 @@ static const struct of_device_id imx2_wdt_dt_ids[] = {
+ MODULE_DEVICE_TABLE(of, imx2_wdt_dt_ids);
+ 
+ static struct platform_driver imx2_wdt_driver = {
++	.probe		= imx2_wdt_probe,
+ 	.shutdown	= imx2_wdt_shutdown,
+ 	.driver		= {
+ 		.name	= DRIVER_NAME,
+@@ -481,7 +482,7 @@ static struct platform_driver imx2_wdt_driver = {
+ 	},
+ };
+ 
+-module_platform_driver_probe(imx2_wdt_driver, imx2_wdt_probe);
++module_platform_driver(imx2_wdt_driver);
+ 
+ MODULE_AUTHOR("Wolfram Sang");
+ MODULE_DESCRIPTION("Watchdog driver for IMX2 and later");
+-- 
+2.53.0
 
