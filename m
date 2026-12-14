@@ -1,88 +1,57 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.42
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797262146;
-	b=0NB/ucBWqYx2YfsnLBoLlveIgz9xf5mM3NVMwAqg9LTSCM+Os1/VZ960SJphO6SasCc2
-	 U6tRByFKHIUUxGfrtOHUemMgNFNt7T5aSO8gTtK9lTBFpA0H5IbmxKEGpiMxoD0liyw3K
-	 hd/FwRaDERRiWpDnYfCPDW8fmG7yNWcGRpq1E134GA0IV9LS6UD/0aQQjVJrk6qy7nmTE
-	 nBmmq44nyLBqIRAILYQFy+nE6aKzBiYEYTigP7iwKZB2SUKFN3Z/huRGw1geU/7IiXb9t
-	 u+RjRIH7SXu1MdLRJ/T6o+J3LkCH6mPi/6SaLJ8ehiUauBs0zma5d5W2ihCrTiwN8KA==
+	t=1797262166;
+	b=YKUACUTE8niYwYaUzJg7Fgrp2/LqKUkvMtdpjbxLW6eR2Eo9iz6AY10h/yhZVsDIEJf6
+	 YBJVjMKDvaT1WfHUfiS6fLJkvjBdprgDECkxVFRPlrNLFb2ASeQ6T8eR8V4fX70K4bfOr
+	 o1rmkufvBoiu16wjZ0hQC9gK4LydlVDGPd5ReJ7lRmC8Pb1DFmjv4BYRYsxqECQylqmtn
+	 hQGlbheJ3xJpzrVTXfg6bLi2lCK9FOMnXzEH65Y1+zr0//Hed0S7Zw9AJbUfBUcULPyrn
+	 NXcvIfBPM95PAKUvOMWnQ5dUSzsYKW0279xcPz3bJDNFZT3kiDVfbeNtecoCCr0pxyA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797262146;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Message-ID:Date:MIME-Version:User-Agent:Subject:To:Cc:References:
-	 Content-Language:From:In-Reply-To:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=G16HYiXiy13xRhEsLkxNl3cZyAxDm4VoDJBoRNbBl6Y=;
-	b=HWUynZD9CDZUshUOt3SV12du9aIQFm5HH0G/X4O8YzKy2c3sr38QOWSi/9quW98CrOVL
-	 wXq8w78A2ja5Q//RbjliJrKDbJXf6t9LGiKLeAERu2133Pme2SPIFp+xEikSf0bjgxu4U
-	 fI85QD6p9sr2GkNPiA87jLUsW2YQ6gwhNLchpX4sHUQ1nRsqrT+4QoVCbomYRTghb72gG
-	 H2lzI8N+AP4fED8u0WhqbnxHD7x1hf7+yYqAKqRsmoAqdJjSNe2yD4U/FW/3+7rCyu+al
-	 pmFDVX0oBucU194kcz+DobZq90XvbDcKfoPOETLU8hnwEUlVhaRpLrkoYtPjKPp+yaQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797262166;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
+	 MIME-Version:Date;
+	bh=0uCLBXpPcguJCAbh9ay5HZzyWJJW0mjoJkxNYJTXWsE=;
+	b=3+VXVTtUZuJ+cnHEhtrbWzmpDRVf6lr562/uqv34fwHHO76NzyNp1/3uIXY8t3PtFCLE
+	 Gu0yV+0sAC2LRVrkUIith9NDO5AIvUd6TgaJUxvh0ktYuOd8tFx95wXLUXfpqApA2yBtX
+	 PERjOiaP/R1G+Cd4tm6PKlj6fy5Cqi5jIYXvaGEXtgBYlZ5/Ftx7WDh/QuFLXq+q2gGKN
+	 2akugrgBudbOndC5htcHLsLKbaIc5zPwwVLl/sFdhxPxbN/VQUs/acoh/zOTxSJvQ8qml
+	 bbPmEb01uMaHrixqK7seKwaQ+oEHL0EHrGUT99aXSJR2h5xHkWPcz36oByR7NjKpe1Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=sxQcnuFE;
-	arc=none smtp.remote-ip=209.85.221.42
-Received: from mail-wr1-f42.google.com (mail-wr1-f42.google.com [209.85.221.42])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=DL+EZ2ka;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 794B9606A327
-	for <linux-kernel@vger.kernel.org>; Mon, 14 Dec 2026 15:29:06 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 794B9606A327
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7CB21606A31D;
+	Mon, 14 Dec 2026 15:29:26 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=sxQcnuFE
-Received: by mail-wr1-f42.google.com with SMTP id ffacd0b85a97d-48e09aa5264so1954401f8f.2
-        for <linux-kernel@vger.kernel.org>; Mon, 14 Dec 2026 07:29:06 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797262145; x=1797866945; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:in-reply-to:from
-         :content-language:references:cc:to:subject:user-agent:mime-version
-         :date:message-id:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=G16HYiXiy13xRhEsLkxNl3cZyAxDm4VoDJBoRNbBl6Y=;
-        b=sxQcnuFE2KNWU6sfQ7o5VCUNZwEwn3Mf4g7Vgm/yVmrErSzoLk2qNuj0f6EvXSxJSY
-         DX5l3tnpY25dfPfmRdYnr3Kz+fwemS/gGeRiG6Wg3w8jyaWw504RoVsbEt0sfDiBJjQi
-         0opcL/3pCVR10Jl0D23UhnjjRHCnWWH7S91FztXdLqHPqcO++x6Ym8PbxcIxEHQ9aNz9
-         WAyh5vIKlntl1j8XrYiiG80h071dMsw5TXMfartgS4KGT3p//Td0Ssj3iDJ1PpmPejig
-         3MdUWhcyzLM7f983SxDh088YcShDqXc8yCFoJb6fkmquHyk02M9f21LOD1O8URdx7jWc
-         G7mA==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797262145; x=1797866945;
-        h=content-transfer-encoding:content-type:in-reply-to:from
-         :content-language:references:cc:to:subject:user-agent:mime-version
-         :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=G16HYiXiy13xRhEsLkxNl3cZyAxDm4VoDJBoRNbBl6Y=;
-        b=DEbSnYN9zrlrKxJIBSK6/NsMshwkgZLAhtBIzoBoaUWXXsIEbgSNLc/xBT4uZlPzW0
-         t1CQUR85oS7Io9Bsd4Bf8krIRQd2eQi/RUJovshFQv7hx0GHuVG6XZd1oFtPnNVuR5kw
-         ZNcwmbfsSVvQRG3Qex1HbBGXeg0B/87mJa2EVuUnFUdu85rAgur3FNjsmcaj0ZzWt5AV
-         TSVg2whxYN94Q7Mpc7dV6c1Uc/kwW1PVHfAiaJfiI6D5qa5fo4Q/JwibofbIgrQs8ItE
-         no3PcigvCK80EtOG/PsIMCcQvAKA1Lhhf1aXmmGKYyc6qC7DPbjTELR+eS0Wpq/EMonr
-         0xsA==
-X-Forwarded-Encrypted: i=1; AL+hErEevKvMXsOSpJERnGq4YLfCwLa0E8cRc5VqQmiQdYNfDE1x7aGPwoP66E5KJiTuV57ps2IFB6E9HeSeINo=@vger.kernel.org
-X-Gm-Message-State: AB4q+uH7IsNOYrcoxzb06KBdQKuFVb2H1MtQK44NuMoZMvXZL74frB48
-	K8ImfiMENezWrUVLIDMnRzsPI1MbY3FdOPtt3CemS6vG5LtvT3mJH4B1
-X-Gm-Gg: AZFdTZcGBuJTOHc5mdDlzBWhHBiJSDUIqj8IhPk3xL+CXReyLneUnYDb6aoCc24D6lB
-	WOZz6SFahSDhBHHsBbKYeud2xNuAlh4AzyyB9tSPKFfcsmopsq1v+QgKNdp9ehO5Ce5MQfT1WGF
-	CAcpZNpFOaC9lgOrKYdZi/G7a8dv11Lqv6ppyAsiqRjp6ZhIfs3KrxK5+9CYvrgacqEIys3pjEH
-	tvB8Eoshf58iO19d1/Tqu0WECTp/6anQvdwVDLKFzpZlidI5uhxyL043I63in6P6DHD1EudJc/F
-	O7I/nPTuO0Jqgc1AjkaqADN2KIl8WMrUhJjh5FycLeDK1SkEa92t04Jj5ztpDraPxMB3q8cR/48
-	NA+ybiKfZ4tNQhqcZaRCcgGmf+6ltWgaJmvZUUGpqFCr8mWtbr23Q1Nu9feko9A2PCW/qjDC176
-	teh85ArgylYkOS/xciayom0k/F57fRkxtNPKW2NxLbA71jfKHCy8gzbfuhDPxvDWTtxpHRpSrJ9
-	nT2xlsPrXUgdCdNrEVr/8qJ1P4/+xMVufs2yBAlR7wAHDJykONg5wTzwOI8ZITbtKgzBNgYOoB1
-	jM9KW4hFC4I64A7m2vF2/lo1V+n6OpZ1nvFoZXLYaG0gRaUHOMwgvKS2e6NB
-X-Received: by 2002:a05:6000:288a:b0:498:bc2a:8f31 with SMTP id ffacd0b85a97d-4e557c7fbd5mr11186944f8f.19.1797262144772;
-        Mon, 14 Dec 2026 07:29:04 -0800 (PST)
-Received: from [10.25.77.218] ([74.221.138.96])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4e64a152790sm11085183f8f.5.2026.12.14.07.29.03
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Mon, 14 Dec 2026 07:29:04 -0800 (PST)
-Message-ID: <b0a0bb16-e6d7-4916-a958-757ca2bc7d52@gmail.com>
-Date: Mon, 14 Dec 2026 17:29:02 +0200
+	dkim=pass (2048-bit key, unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=DL+EZ2ka
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 1CC841F00936;
+	Mon, 14 Dec 2026 15:29:26 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797262166;
+	bh=0uCLBXpPcguJCAbh9ay5HZzyWJJW0mjoJkxNYJTXWsE=;
+	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+	b=DL+EZ2kaH/Cs05B8DP9hu2khPYmR3rV1QtJAIlur1EVk+Rbh3apjlAJkRVwhFFbkZ
+	 mZF0+pSI5GpRB9WxcT/SrsNBM6zfKjh0nenGB3P0oHV70Q/h5gF3Dt+TCSKexDbkzU
+	 X8oGxgfB9nov/vhHCLvTuBuhFN6celCoa0Y3ieaV10TRinEBxPhlz+u/lKS619xuOE
+	 QNh+1rjWEcpjyK7pjfEDCbWWM5xl++yUvkOvhdbHQC75gNOOm+dqIQ06UdyRYeFbwx
+	 AgoU2pBMbrAbVcAXXNAvCQ7F8TN0AZOH+1NMW/Zhxh1uB0BE3m5uPFzzM/sNygsQ5O
+	 gJIEDwizXASqw==
+Message-ID: <sashiko-outbox-268872@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH v16 12/58] sched/deadline: Keep departing bandwidth
+ across a root domain rebuild
+Reply-To: sashiko-reviews@lists.linux.dev
+To: "Mathieu Desnoyers" <mathieu.desnoyers@efficios.com>
+Cc: linux-rt-devel@lists.linux.dev, tj@kernel.org, hannes@cmpxchg.org, mkoutny@suse.com, linux-kernel@vger.kernel.org
+In-Reply-To: <b17e8d7a15d804119148d5e04c7a7401db5f3150.1797258820.git.mathieu.desnoyers@efficios.com>
+References: <cover.1797258819.git.mathieu.desnoyers@efficios.com>
+ <b17e8d7a15d804119148d5e04c7a7401db5f3150.1797258820.git.mathieu.desnoyers@efficios.com>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -92,62 +61,152 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v2 2/2] ASoC: wm8962: add GPIO interrupt controller
- support
-To: Mark Brown <broonie@kernel.org>,
- Charles Keepax <ckeepax@opensource.cirrus.com>
-Cc: Liam Girdwood <lgirdwood@gmail.com>, Linus Walleij <linusw@kernel.org>,
- Bartosz Golaszewski <brgl@kernel.org>,
- Sebastian Krzyszkowiak <sebastian.krzyszkowiak@puri.sm>, elena.popa@nxp.com,
- cosmin.stoica@nxp.com, patches@opensource.cirrus.com,
- linux-sound@vger.kernel.org, linux-kernel@vger.kernel.org,
- linux-gpio@vger.kernel.org
-References: <20261210135627.1031-1-laurentiumihalcea111@gmail.com>
- <20261210135627.1031-3-laurentiumihalcea111@gmail.com>
- <ayAB3ZP2qu7jsiwW@opensource.cirrus.com>
- <1fe88db1-d9ec-4806-91d9-ddd9ef3b5419@sirena.org.uk>
-Content-Language: en-US
-From: Laurentiu Mihalcea <laurentiumihalcea111@gmail.com>
-In-Reply-To: <1fe88db1-d9ec-4806-91d9-ddd9ef3b5419@sirena.org.uk>
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 7bit
+Date: Mon, 14 Dec 2026 15:29:25 +0000
 
+Thank you for your contribution! Sashiko AI review found 3 potential
+issues to consider:
+- [Medium] sched/deadline: global IRQ-off dl_departed_lock held across
+  rebuild clear
+- [Medium] sched/deadline: global dl_departed_lock wraps dl_b->lock and
+  __dl_update()
+- [Medium] sched/deadline: dl_clear_root_domains() misattributes
+  departed bw on split
+--
 
+commit f81c16fe3133083d0be46c1717ce910d5c3625e8
+Author: Mathieu Desnoyers <mathieu.desnoyers@efficios.com>
 
-On 12/14/2026 5:10 PM, Mark Brown wrote:
-> On Mon, Dec 14, 2026 at 02:49:01PM +0000, Charles Keepax wrote:
->> On Thu, Dec 10, 2026 at 03:56:27PM +0200, Laurentiu Mihalcea wrote:
->>> From: Laurentiu Mihalcea <laurentiu.mihalcea@nxp.com>
-> 
->>> +config SND_SOC_WM8962_IRQ
->>> +	bool "GPIO interrupt support for WM8962"
->>> +	depends on SND_SOC_WM8962 && GPIOLIB
->>> +	select GPIOLIB_IRQCHIP
->>> +	help
->>> +	  Say yes to enable GPIO interrupt support for the WM8962 codec.
-> 
->> Apologies appreciate this is probably mostly my fault but I think
->> it's probably ok to not have an extra Kconfig here. I think the
->> other changes mean this is now basically a no-op if no one
->> requests an IRQ. And probably better to build a couple extra bits
->> in than have to worry about maintaining the driver with and
->> without the IRQ support.
-> 
-> Yes, that's probably sensible - I've already applied this based on your
-> previous review, if someone could send a change to drop this that'd be
-> good.  Not the end of the world if it stays.
+sched/deadline: Keep departing bandwidth across a root domain rebuild
 
-I think we need the Kconfig though
+This commit tracks departing SCHED_DEADLINE tasks on a global
+dl_departed_list with a recorded CPU and rebuild generation counter so their
+bandwidth is preserved across root domain rebuilds and released from the
+original root domain at 0-lag time.
 
-the reason why I added it was because we need to guard the GPIO IRQ code
-for the scenario in which GPIOLIB_IRQCHIP is disabled. If we don't then the
-driver won't compile (because struct gpio_chip doesn't define the "irq" field).
+> diff --git a/kernel/sched/deadline.c b/kernel/sched/deadline.c
+> index be113278fdb79..5805a30492b4d 100644
+> --- a/kernel/sched/deadline.c
+> +++ b/kernel/sched/deadline.c
+[ ... ]
+> @@ -209,6 +215,166 @@ __dl_overflow(struct dl_bw *dl_b, unsigned long cap=
+, u64 old_bw, u64 new_bw)
+[ ... ]
+> +static LIST_HEAD(dl_departed_list);
+> +static DEFINE_RAW_SPINLOCK(dl_departed_lock);
+> +static unsigned int dl_bw_gen;
+[ ... ]
+> +static void dl_task_release_bw(struct task_struct *p, int cpu)
+> +{
+> +	struct sched_dl_entity *dl_se =3D &p->dl;
+> +	struct dl_bw *dl_b;
+> +
+> +	lockdep_assert_irqs_disabled();
+> +	guard(raw_spinlock)(&dl_departed_lock);
+> +	if (dl_se->dl_departed_cpu >=3D 0) {
+> +		cpu =3D dl_se->dl_departed_cpu;
+> +		WRITE_ONCE(dl_se->dl_departed_cpu, -1);
+> +		list_del_init(&dl_se->dl_departed_node);
+> +	}
+> +	if (dl_se->dl_bw_gen =3D=3D dl_bw_gen) {
+> +		dl_b =3D dl_bw_of(cpu);
+> +		raw_spin_lock(&dl_b->lock);
+> +		__dl_sub(dl_b, dl_se->dl_bw, dl_bw_cpus(cpu));
+> +		raw_spin_unlock(&dl_b->lock);
+> +	}
+> +	WRITE_ONCE(dl_se->dl_bw_gen, dl_bw_gen);
+> +}
 
-What I've done initially was use GPIOLIB_IRQCHIP for the guard but then I realized
-GPIOLIB_IRQCHIP is not user selectable so the WM8962 IRQ feature would never be
-enabled unless some other driver would select GPIOLIB_IRQCHIP for us.
+[Severity: Medium]
+Does nesting the global raw_spinlock dl_departed_lock outside every
+per-root-domain dl_b->lock break lock isolation between independent cpuset
+partitions?
 
-Another option was to make SND_SOC_WM8962 select it and drop the guard idea but
-since we didn't do this for the GPIO support I wasn't sure we'd want to go down
-that road
+In dl_task_release_bw(), dl_add_task_root_domain(), and sched_dl_overflow(),
+dl_departed_lock is held across dl_b->lock and __dl_sub()/__dl_add() ->
+__dl_update(), which updates remote rq->dl.extra_bw cachelines across all
+active CPUs in rd->span.
+
+In sched_dl_overflow(), dl_departed_lock is held across that work even when
+old_bw is 0 and then re-acquired in dl_task_release_bw().  dl_task_depart()
+and dl_task_undepart() also take it under rq->__lock with interrupts off
+where no bandwidth lock was taken before.
+
+Because inactive_task_timer() calls dl_task_release_bw() in hardirq context
+with task_rq_lock() held, churn of short-lived or policy-switching
+SCHED_DEADLINE tasks on a large housekeeping root domain can stall unrelated
+isolated RT partitions.
+
+[ ... ]
+
+> @@ -3679,20 +3889,58 @@ void dl_clear_root_domain(struct root_domain *rd)
+[ ... ]
+> +void dl_clear_root_domains(void)
+> +{
+> +	struct sched_dl_entity *dl_se;
+> +	u64 cookie =3D ++dl_cookie;
+> +	struct dl_bw *dl_b;
+> +	int cpu;
+> +
+> +	guard(raw_spinlock_irqsave)(&dl_departed_lock);
+> +	dl_bw_gen++;
+> +	for_each_possible_cpu(cpu) {
+> +		if (!dl_bw_visited(cpu, cookie))
+> +			dl_clear_root_domain(rcu_dereference_root_domain(cpu_rq(cpu)->rd));
+> +	}
+> +	/*
+> +	 * Clear def_root_domain if this rebuild found no CPU in it. The
+> +	 * rebuild attaches CPUs to it for a while, and rq_attach_root()
+> +	 * leaves the bandwidth of their servers there.
+> +	 */
+>  	if (def_root_domain.visit_cookie !=3D cookie)
+>  		dl_clear_root_domain(&def_root_domain);
+
+[Severity: Medium]
+Can holding dl_departed_lock with interrupts disabled across all of
+dl_clear_root_domains() cause long IRQ-off stalls on isolated RT partitions?
+
+Each dl_clear_root_domain() calls dl_server_add_bw() per CPU in rd->span,
+and each __dl_add() runs __dl_update() across all active CPUs in rd->span.
+That causes O(|rd->span|^2) remote rq->dl.extra_bw writes per root domain,
+plus a sweep per departed task, all under one raw_spinlock_irqsave section.
+
+dl_bw_rebuild_begin() also adds a global IRQ-off walk over dl_departed_list.
+During a housekeeping cpuset rebuild or CPU hotplug, hardirq
+inactive_task_timer() on an unrelated isolated partition spins on
+dl_departed_lock with task_rq_lock() held, risking deadline misses.
+
+> +	list_for_each_entry(dl_se, &dl_departed_list, dl_departed_node) {
+> +		cpu =3D dl_se->dl_departed_cpu;
+[ ... ]
+> +		if (!cpu_active(cpu))
+> +			continue;
+> +		dl_b =3D dl_bw_of(cpu);
+> +		raw_spin_lock(&dl_b->lock);
+> +		__dl_add(dl_b, dl_se->dl_bw, dl_bw_cpus(cpu));
+> +		raw_spin_unlock(&dl_b->lock);
+> +		WRITE_ONCE(dl_se->dl_bw_gen, dl_bw_gen);
+> +	}
+>  }
+
+[Severity: Medium]
+Does unconditionally charging dl_se->dl_bw to dl_bw_of(dl_departed_cpu)
+misattribute departed bandwidth and underflow rq->dl.extra_bw when that CPU
+is split into a new cpuset partition?
+
+Suppose two 60% tasks depart on CPU 2 of a 3-CPU root domain, and CPU 2 is
+then split into a new 1-CPU partition root before their inactive timers
+fire.  dl_bw_rebuild_begin() leaves dl_departed_cpu at 2 because CPU 2 is
+active, and dl_clear_root_domains() charges 120% to the new 1-CPU partition.
+
+Until the inactive timers expire, the parent root domain loses that
+bandwidth and can over-admit deadline tasks, while the child partition
+rejects valid admissions with -EBUSY.
+
+In addition, __dl_update() subtracts the excess from unsigned u64
+rq->dl.extra_bw without clamping, wrapping it near U64_MAX so grub_reclaim()
+grants maximum GRUB reclamation to SCHED_FLAG_RECLAIM tasks on an
+overcommitted CPU.
+
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/cover.1797258819.gi=
+t.mathieu.desnoyers@efficios.com?part=3D12
