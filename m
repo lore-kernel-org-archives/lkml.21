@@ -1,57 +1,70 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=90.155.92.199
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797237111;
-	b=MKPDSwaNa6TTZD7nwGXJVGgb17VssrkgsIfgFtDDqdnwTEjY8jsDqozPBrmdrl6agor+
-	 cfFMJ8fs4lVmhmlORu35bDCOO/WH2ER+Tf5Vnk/f8EOzX/h/P6rRlng3ORMC5Da9fvA91
-	 N7bK9n26MM5hhPl7aqXSzYhkcrfaIspBJ9UKBfuVrY8Bl8tMUqpK2UQueMC9dBzI9tubE
-	 y3+yB7w8kZFqZ0MEN8ZiGeLty1+GOg2v0lIHVmvnZHiv2acCh4x0NQnlFaz3VTCOyBvo6
-	 LTieTIGxJxyup8nL0g8uRCGPx6OoTfx6oTcLqPqKXvh/slYkG2pGZoxJW7omvjzkwAw==
+	t=1797237136;
+	b=XX21cnIG9EV5+v5R6gLovhgTQqsEjEDUXvcH+Xfpq8otQmIANpsXh/cHsPYsbNWcn8PW
+	 K/zlAgN96NKzpP2JlqJ3loFgTN8mGKpn50poE9omZ8TltfdhHpwLTDDSfcwmQf10GY5cD
+	 krTWodW4Qsd97RIaRhqz2XuHmpoBnuot0l2Si+G67xfRRSzcKfr5y53IqBL/0Ev9GVcug
+	 nI/FEMLfHSAglirONkhylv0ODxBWdE3JnzgnWy6HNdRcRN5B+GmAlgToTB8WhB67SBYPq
+	 iFwiQQILZcvhy9yvalb9XzZJuoFV9ictE3A3urCxzlE/zvihrjtBdYIwI8m1CGCSstA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797237111;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=qDczyYUMqXCs8jM0KgcRM7ANwEr0CmH4qRv7xxFC45A=;
-	b=HQkuwuxYnEpsmSlbSLcGYCLUQo8Fq7zu4q+eEBOv8YsNiZCLNmkExPgK7NLi0DJZhpu2
-	 M/8nVToVYb6XYY+wqDOHFkMN55gniJLJmbaQifon1WOxzPGxuw1sDSTtboTzckefT3mQC
-	 zdD1BFrBpufU0iCWIcc0s9VzgxljokcGBXnXgUCPF+jc5HEGM9WtZraq4mIcjsQJcgFIQ
-	 TYeW4qkeu6PQyHzTaikoEgAWduQgiNT07kF7t92ZL3IQdhrr2yt4AHWN/JNeas+qTB5zm
-	 G47mL6ka6lmbEzDLfEjq52g7m38q17e3e2C7qMQM0M0uzCn8Gf6kZKp8n+oQRtjK0ig==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797237136;
+	h=DMARC-Filter:DKIM-Signature:Received:Received:Date:From:To:Cc:
+	 Subject:Message-ID:References:MIME-Version:Content-Type:
+	 Content-Disposition:In-Reply-To;
+	bh=0ILwladnmujynTFvC/NVOdKSqee0w96KWV43rN7n5Vw=;
+	b=3QM57AGxPT3MrBn6yFexys9g9+dK88B7u5VFSiJrAA7V6JXgk/3nLvIRNw/dTypqENCT
+	 ucuuzYIYESfxGRv4EKILuL/uKDH/WLoNnV+y6kCQyKTmESR1l8EI4s6cJvgg5mw88aZLQ
+	 b8dF7nqzeF205w3z3ff/fkoganAsk+LNGJScGzhYWvUYOLgtZ8eXf3kU29RFoQDjTFWKD
+	 /VMqbwu+OyYoGve5x/0SJkjko8Iu1q2CkeSQUVzCD5KzWfaCX4ASRoCKZuKAz+8C9UeAV
+	 IWQd3OambN24w/R3d3rZLvf/eCdiW3f/qWrT2oImva939jF/fGJak6D11y2JgHUxkhQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=Ow1VnGbf;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=infradead.org;
+	spf=pass smtp.mailfrom=infradead.org;
+	dkim=pass header.d=infradead.org header.i=@infradead.org header.a=rsa-sha256 header.s=desiato.20200630 header.b=dY8LhZTn;
+	arc=none smtp.remote-ip=90.155.92.199
+Received: from desiato.infradead.org (desiato.infradead.org [90.155.92.199])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 13ED6606A31D;
-	Mon, 14 Dec 2026 08:31:51 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E7274606A31D;
+	Mon, 14 Dec 2026 08:32:15 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E7274606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=infradead.org
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=infradead.org
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=Ow1VnGbf
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 56B5F1F01566;
-	Mon, 14 Dec 2026 08:31:50 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1797237110;
-	bh=qDczyYUMqXCs8jM0KgcRM7ANwEr0CmH4qRv7xxFC45A=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=Ow1VnGbfnz/g5a8UDXz9v5T+DL7Kv1EPp/srHwILcodxtghGKgmDQ8L/LVtYdr0Ba
-	 5s8eqJ6RHu5fKwGmDWSE17POVlamSaCU5JP4ygp8314twZkA/sDTwm+EULMUju1zcU
-	 VUPHrC0mjshwb9JN/BmM+SW3F940F2MWMTGUFtr8=
-Date: Mon, 14 Dec 2026 09:29:27 +0100
-From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
-To: SJ Park <sj@kernel.org>
-Cc: stable@vger.kernel.org, Sasha Levin <sashal@kernel.org>,
-	"Liam R. Howlett" <Liam.Howlett@oracle.com>,
-	Andrew Morton <akpm@linux-foundation.org>,
-	Lorenzo Stoakes <lorenzo.stoakes@oracle.com>,
-	Shakeel Butt <shakeel.butt@linux.dev>,
-	Suren Baghdasaryan <surenb@google.com>,
-	Vlastimil Babka <vbabka@suse.cz>, linux-kernel@vger.kernel.org,
-	linux-mm@kvack.org
-Subject: Re: [PATCH 6.18.y v2] mm/internal: define mmdrop_async() out of
- CONFIG_MMU guard
-Message-ID: <2026121412-degraded-substance-228a@gregkh>
-References: <20261212202418.664587-1-sj@kernel.org>
- <20261213220142.7760-1-sj@kernel.org>
+	dkim=pass (2048-bit key) header.d=infradead.org header.i=@infradead.org header.a=rsa-sha256 header.s=desiato.20200630 header.b=dY8LhZTn
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
+	d=infradead.org; s=desiato.20200630; h=In-Reply-To:Content-Type:MIME-Version:
+	References:Message-ID:Subject:Cc:To:From:Date:Sender:Reply-To:
+	Content-Transfer-Encoding:Content-ID:Content-Description;
+	bh=0ILwladnmujynTFvC/NVOdKSqee0w96KWV43rN7n5Vw=; b=dY8LhZTnSYyVoy8hT9hjLZH8or
+	IHHSwQBmOc+qJJqpHFE+Ak7FfhXIBsYUR87G1XjcQVSxyZH6zpXO7DmKE0/hm49Zj97RjimzhXwNh
+	QqGNIHIsUI1GgnZgfWm/Su+oPdUKQ27u02rLxhxY2rv/5XLVvfKjP6ObClovumBukd3/qZr8w/56e
+	zK4+Vf9f9vRzyEe/XzsxYiczuH5V/NbM0ynnpErcpvW9bT76AmRoljW6ISgLo5G1pfZfLQMqhHbkY
+	KfJoW4NSTAzwtsA69JjN3C9fqtn7ZbiIWSSjmn8kq3LT3CsovfVJwpPL15+3lFobkwXA0UwoTEwl/
+	7v2ofZsQ==;
+Received: from 77-249-17-252.cable.dynamic.v4.ziggo.nl ([77.249.17.252] helo=noisy.programming.kicks-ass.net)
+	by desiato.infradead.org with esmtpsa (Exim 4.100.1 #2 (Red Hat Linux))
+	id 1xd1TY-00000004QNS-1KYu;
+	Mon, 14 Dec 2026 08:32:04 +0000
+Received: by noisy.programming.kicks-ass.net (Postfix, from userid 1000)
+	id 92BE8300462; Mon, 14 Dec 2026 09:32:02 +0100 (CET)
+Date: Mon, 14 Dec 2026 09:32:02 +0100
+From: Peter Zijlstra <peterz@infradead.org>
+To: Qiliang Yuan <qiliang.yuan@linux.dev>
+Cc: Ingo Molnar <mingo@redhat.com>,
+	Arnaldo Carvalho de Melo <acme@kernel.org>,
+	Namhyung Kim <namhyung@kernel.org>,
+	Mark Rutland <mark.rutland@arm.com>,
+	Alexander Shishkin <alexander.shishkin@linux.intel.com>,
+	Jiri Olsa <jolsa@kernel.org>, Ian Rogers <irogers@google.com>,
+	Adrian Hunter <adrian.hunter@intel.com>,
+	James Clark <james.clark@linaro.org>,
+	linux-perf-users@vger.kernel.org, linux-kernel@vger.kernel.org
+Subject: Re: [PATCH] perf/core: Expedite the grace period that enables
+ perf_sched_events
+Message-ID: <20261214083202.GI2668804@noisy.programming.kicks-ass.net>
+References: <20261214-feat-perf-sched-events-expedited-v1-1-77080f702c9e@linux.dev>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -63,23 +76,23 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-In-Reply-To: <20261213220142.7760-1-sj@kernel.org>
+In-Reply-To: <20261214-feat-perf-sched-events-expedited-v1-1-77080f702c9e@linux.dev>
 
-On Sun, Dec 13, 2026 at 02:01:41PM -0800, SJ Park wrote:
-> Commit 05ba2b7861c2 ("mm/vma: drop mm asynchronously in
-> vma_start_read()") on linux-stable-rc.git fails build when CONFIG_MMU is
-> unset, like below:
+On Mon, Dec 14, 2026 at 02:48:01AM -0500, Qiliang Yuan wrote:
+> account_event() enables the perf_sched_events static key when the first
+> event that needs the context switch hooks is created, and waits for an
+> RCU grace period so that every CPU runs the hooks before the event is
+> installed. The key is disabled again one second after the last such
+> event is gone.
 > 
->     kernel/fork.o: In function `__put_task_struct':
->     fork.c:(.text+0x7e2): undefined reference to `mmdrop_async'
+> A perf_event_open() for a task issued after that idle second, as done
+> by every "perf stat <cmd>" run, therefore waits a full grace period of
+> several milliseconds, while an open with the key already enabled takes
+> microseconds.
 > 
-> Fix by putting the definition out of the CONFIG_MMU ifdef scope.
-> 
-> Signed-off-by: SJ Park <sj@kernel.org>
-> ---
->  mm/mmap_lock.c | 2 ++
->  1 file changed, 2 insertions(+)
+> Use synchronize_rcu_expedited(). The key is enabled at most once per
+> idle period, so the extra IPIs are rare.
 
-Thanks, I've reworked the commit log text a bit and applied this now.
-
-greg k-h
+So I loathe the whole expedited crap with a passion. Its just wrong.
+Also nothing here explains why its a problem this first event takes a
+little longer.
