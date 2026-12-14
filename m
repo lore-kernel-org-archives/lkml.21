@@ -1,57 +1,82 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.246.85.4
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797279339;
-	b=TWEIyxXh99UNcvuQyymn9uxUfl1G47qlaOAuCq+6s7mMO3VuzsKIexUWB6OgFRIN1IjU
-	 h73eaa5ToU78Vd9b8oAJDTkxNwJAz76crODjlJ3E1ZHb2bs6mcJGvnYC0B78KDwtgb2/w
-	 k0e0Gk4qyXt5inQObAzRX/K0G14n9ymUqLoqqqpN+rAAkzFpeh+60gwaFw0oVEc+QLfPR
-	 3vYFDnp2hye4t0fqAfUZ4aJafrk04fr41wb9/+rdWRblfu0Q4ZxEiSXDJ1bAGoAhYrRkg
-	 dDn7dMhhXNZ+hXONkGA9882evabhnBcWZVFJGRo5AZ2DdwSY5Xe4in699ewXXtxtN4g==
+	t=1797279343;
+	b=EEoDRRbOwkYKWiJZ/2O/fSspfFhWWzm2xzea/c0Wtzd4uoWouByQZuhgSqmQtVflcHl6
+	 Ip6/ty/TCQdfaMaOVC9z6/6hpkL+nhSNxCeQwfJvTbjKYhYp9Y9ZYEp3EdFFq3L48Uywf
+	 WZakjx6vKHuCk8lhDYnCSd5AVse8mKfhg5Z5DqaTTL2EgqQk/AZRblbVZZvHTY97pxQEJ
+	 OSx2h1rbjo7F0qVwwZDtu4QVsSipUWaEGdZnpbi6BqZBd2PGYsYXh9bjt4NE2WUBl+n+D
+	 YTVxOrW30cyBpLj+DFNeUFwTHd0bYs3xQUbNZC97xmtj5EDg1Luiw0a2deeubNrGvdQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797279339;
-	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
-	 In-Reply-To:References:MIME-Version:X-Developer-Signature:
-	 X-Developer-Key:Content-Transfer-Encoding;
-	bh=pw/kpF0WR4L9WsQgxlLJO0LvFyNxa4fYvlCAk290GTo=;
-	b=c7HvP6pp3JyBbWd9Yhrae1pK7Q/I1lPIE8d/ClVw1jB33sG5Eh8TOF8S1NxxrfZ7u/JC
-	 cRrNySmLWvF3Yl37Qfcs0S3dsTZAi4fvB0OnL069bkBVpTBmbkDz7D/PzqRVgS00YS53x
-	 6hwPlRj+gWUnqrfkEBPlj5j8qWvtpLIHduauFZWuvs8wlH0fq7hmBIiKV615HNYXOvfcs
-	 6I/RUmhihTI/BqLaw5+M/LOTvYzSfduoPzHmT2+RTiOL/ueQq67RBePu8NsEna2TqIddq
-	 4X2le9zautzR0q4MgihGHoa8SXID5hfLxyx8xnx6beTzV84EWbBfpxxwVx0yOWx/Z0g==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797279343;
+	h=DMARC-Filter:Received:Received:Received:DKIM-Signature:Date:From:To:
+	 Cc:Subject:Message-ID:References:MIME-Version:Content-Type:
+	 Content-Disposition:In-Reply-To:X-Last-TLS-Session-Version;
+	bh=0fHI3O/taLLU8cAcc2C52szSuOz6SQhzxYmxcc5/Dlo=;
+	b=pfHi53JNIy4mwHzL8HDXXWqvSdK4DEAbuh4FJfzhXI094ThMkTZ6FTN6h0ZnzQIejRsi
+	 rjJq445zD54J6jjUTyE0GzTQAjd4zE0vdavib0+rYZz9RqZDXbcDpCkd1rlwwdOEgU0gC
+	 WQpao+jV46JytEuWCXkTkuEPOcNVmMt+WVAg+w9zUe0UgEWOd01nqVx2Qd4mSm6ZmjHT/
+	 WlG5dN1hs2UZceRvn78JpiorHh0QFxDk2nOXFPet4u+iSa/98O85gvS/yxSGKaKYH5xiW
+	 1CcmH/8pKNGbBsU5KTZSizOsHR2iSV4/LK4M2LjGmOXeo/V50azleaQ5qDT4R8RVd7g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=bo6qi3Lo;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=bootlin.com;
+	spf=pass smtp.mailfrom=bootlin.com;
+	dkim=pass header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=ucyfvGv1;
+	arc=none smtp.remote-ip=185.246.85.4
+Received: from smtpout-03.galae.net (smtpout-03.galae.net [185.246.85.4])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 178C6606A31D;
-	Mon, 14 Dec 2026 20:15:38 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 92366606A31F
+	for <linux-kernel@vger.kernel.org>; Mon, 14 Dec 2026 20:15:41 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 92366606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=bootlin.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=bootlin.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=bo6qi3Lo
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id EF8781F00936;
-	Mon, 14 Dec 2026 20:15:37 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797279338;
-	bh=pw/kpF0WR4L9WsQgxlLJO0LvFyNxa4fYvlCAk290GTo=;
-	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=bo6qi3LoXwAKXuyJP2TDz3AuVqLp9nk+SCQQG5WmQdJuO2DkEPZ6dkstCzw7nwl5r
-	 Jri1939EEO4n1fAVjIoiLu7Cei20o25gdtNDrzxGL8mG3bNXzqiqfcc/jZ9zoiBzm9
-	 40dlLThMWGkgOqpuvu+qYgOJtqAO7sg90Wwdb5Xc4rTvXwWDg5hRxhh6FbAElyQHiU
-	 gn8Xa5lOtm3IIbBQElrb0Hdx8gm8tlQmOYjy23uAL+fibRnMeh6lRa7PApywaGh3Fc
-	 pQpl+EU8urg7yns/DDE4hObhtEc1IKWWKi1JudxeS2VxXACq/8iIRh9wtQzxUvHaxu
-	 pk52sdfmCIrkw==
-From: William Breathitt Gray <wbg@kernel.org>
-To: contectforbusiness@proton.me
-Cc: William Breathitt Gray <wbg@kernel.org>,
-	"ilpo.jarvinen@linux.intel.com" <ilpo.jarvinen@linux.intel.com>,
-	"linux-iio@vger.kernel.org" <linux-iio@vger.kernel.org>,
+	dkim=pass (2048-bit key) header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=ucyfvGv1
+Received: from smtpout-01.galae.net (smtpout-01.galae.net [212.83.139.233])
+	by smtpout-03.galae.net (Postfix) with ESMTPS id BA5914E419B2;
+	Mon, 14 Dec 2026 20:15:39 +0000 (UTC)
+Received: from mail.galae.net (mail.galae.net [212.83.136.155])
+	by smtpout-01.galae.net (Postfix) with ESMTPS id 8074B60223;
+	Mon, 14 Dec 2026 20:15:39 +0000 (UTC)
+Received: from [127.0.0.1] (localhost [127.0.0.1]) by localhost (Mailerdaemon) with ESMTPSA id 3C5B3103C1A31;
+	Mon, 14 Dec 2026 21:15:28 +0100 (CET)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=bootlin.com; s=dkim;
+	t=1797279334; h=from:subject:date:message-id:to:cc:mime-version:content-type:
+	 in-reply-to:references; bh=0fHI3O/taLLU8cAcc2C52szSuOz6SQhzxYmxcc5/Dlo=;
+	b=ucyfvGv1bUDSYz14ToYiunGXlXdBWdRQcjXVdqV7d5Qmu4LHk/EI15/iB9Ht8UILeWpCaF
+	EDUhw+JKIwtmC23htWYklDL8Z1ZZ3XUk1ZQ+J2aphSp66aJmHlraNkCMUSqdv2fyawEs25
+	r1Qjfb6QfZ5VHu8qnof3BBgn1pV9ht/fjndoHLgTXKDc4GZI3nZzYKpiF6CPn5wjDDTppY
+	AGhTZvPJitraWtu7w6tc3lD2lTu4bZeMwJmxb/CRkE6b3Y3fZvEBOQSFpW1TDhEwIxG6HZ
+	GRE5/AsRpe2xqaRLYTJpWMW6tItD6iCb/RKczq536aa1I5gBGddlpUn+P6qw+Q==
+Date: Mon, 14 Dec 2026 21:15:27 +0100
+From: Alexandre Belloni <alexandre.belloni@bootlin.com>
+To: Frank Li <Frank.li@oss.nxp.com>
+Cc: "Shulzhenko, Oleksandr" <oleksandr.shulzhenko@linux.intel.com>,
+	Billy Tsai <billy_tsai@aspeedtech.com>, Frank Li <Frank.Li@nxp.com>,
+	Rob Herring <robh@kernel.org>,
+	Krzysztof Kozlowski <krzk+dt@kernel.org>,
+	Conor Dooley <conor+dt@kernel.org>, Joel Stanley <joel@jms.id.au>,
+	Andrew Jeffery <andrew@codeconstruct.com.au>,
+	Philipp Zabel <p.zabel@pengutronix.de>,
+	Miquel Raynal <miquel.raynal@bootlin.com>,
+	Ryan Chen <ryan_chen@aspeedtech.com>,
+	"tbevis@amazon.com" <tbevis@amazon.com>,
+	"linux-i3c@lists.infradead.org" <linux-i3c@lists.infradead.org>,
+	"devicetree@vger.kernel.org" <devicetree@vger.kernel.org>,
+	"linux-arm-kernel@lists.infradead.org" <linux-arm-kernel@lists.infradead.org>,
+	"linux-aspeed@lists.ozlabs.org" <linux-aspeed@lists.ozlabs.org>,
 	"linux-kernel@vger.kernel.org" <linux-kernel@vger.kernel.org>
-Subject: Re: [PATCH] counter: intel-qep: reject non-memory BAR 0 in probe
-Date: Mon, 14 Dec 2026 15:15:29 -0500
-Message-ID: <20261214201530.364551-1-wbg@kernel.org>
-X-Mailer: git-send-email 2.56.1
-In-Reply-To: <8oFXYsSVzQsW55G_cQk82UdHJMMjSisJhYI5SsJkSk6K7I87rzc1K3zFvCpG9ntnP2sVWruczWzovF1WxnjLTwFSm0dac2lF20GWIEEclgM=@proton.me>
-References: 
+Subject: Re: =?utf-8?B?5Zue6KaGOiBbUEFUQ0ggdjMgMDEv?= =?utf-8?B?MTBd?=
+ dt-bindings: i3c: Document generic bus timing properties
+Message-ID: <202612142015278a7a867e@mail.local>
+References: <20261203-b4-i3c-hci-ast2700-v3-0-e8b9553560ed@aspeedtech.com>
+ <20261203-b4-i3c-hci-ast2700-v3-1-e8b9553560ed@aspeedtech.com>
+ <c8c02595-f61b-419d-8f71-3f540e3299ee@linux.intel.com>
+ <OSQPR06MB7252AC140445A0B26107E9DF8B532@OSQPR06MB7252.apcprd06.prod.outlook.com>
+ <axxQKtm2ZI6FIpPs@lizhi-Precision-Tower-5810>
+ <ca2801f7-7335-436d-a9e5-f3b53d8b2229@linux.intel.com>
+ <ayBL30oxLQaQpgiw@lizhi-Precision-Tower-5810>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -61,27 +86,44 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-X-Developer-Signature: v=1; a=openpgp-sha256; l=1001; i=wbg@kernel.org; h=from:subject; bh=aaAMfKqReYO/gGq8OmJX3Oqz63O5cAmv7iYefRkCi4U=; b=kA0DAAoWtUhWyr4SIysByyZiAGsgTkah7QqQwLZjmFLvqiS4mOqR5dZT0IJFXfO3OzekSlu49 oh1BAAWCgAdFiEEjTfN3eDSJSj46J+2tUhWyr4SIysFAmsgTkYACgkQtUhWyr4SIytixAD8CFI8 it68FwTz8COYIzyz9acOX9nmaBg/xzODefHFhKkA/2BHAauMpLEAVNRkKCrpZKCh7ikbCwi41Q2 Vzc2ETFcH
-X-Developer-Key: i=wbg@kernel.org; a=openpgp; fpr=8D37CDDDE0D22528F8E89FB6B54856CABE12232B
-Content-Transfer-Encoding: 8bit
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <ayBL30oxLQaQpgiw@lizhi-Precision-Tower-5810>
+X-Last-TLS-Session-Version: TLSv1.3
 
-On Mon, Dec 14, 2026 at 01:27:58PM +0000, contectforbusiness@proton.me wrote:
-> intel_qep_probe() maps BAR 0 with pcim_iomap_region(pci, 0, ...)and then unconditionally calls intel_qep_init(), whose first
-> access is a readl() of QEPCON (offset 0x00) on the resulting
-> cookie. If BAR 0 is an I/O-port BAR, pci_iomap() returns a port
-> cookie rather than an MMIO mapping, and readl() dereferences
-> that tiny cookie instead of issuing port I/O, faulting in
-> probe.
+On 14/12/2026 15:04:47-0500, Frank Li wrote:
+> On Mon, Dec 14, 2026 at 08:48:38AM +0100, Shulzhenko, Oleksandr wrote:
+> > On 12/11/2026 8:34 PM, Frank Li wrote:
+> > > On Fri, Dec 11, 2026 at 10:45:24AM +0000, Billy Tsai wrote:
+> > > > On 12/11/2026, Shulzhenko, Oleksandr wrote:
+> > > > > Hi, would you mind submitting this binding separately?
+> > > >
+> > > > Sure. I'll post it on its own, with Frank's Reviewed-by and the
+> > > > description style fix he asked for, and Cc you. The AST2700 series will
+> > > > then depend on it.
+> > >
+> > > Needn't post it single one if not other person depend on that.
+> > >
+> > > Frank
+> > >
+> >
+> > Hi Frank,
+> >
+> > I would like to submit the patchset for implementing the same properties in
+> > the DW master driver. Since this particular binding was reviewed, and HCI
+> > submission may take more time I asked Billy to submit the binding
+> > separately.
+> >
+> > Would you prefer that the binding remain part of the original HCI patchset,
+> > or is submitting it separately appropriate in this case?
 > 
-> Normal PCI ID matching never binds this driver to such a
-> device, but driver_override can force it: probe ignores the
-> device id, so the dummy override id does not stop it.
+> I think alex can handle it this time. Next time, combined in HCI patch set.
+> Alex can take partial if need.
 
-Driver overriding is disabled in the latest driver-core branch.[^1] The
-intel-eqep driver does not explicitly allow untainted driver_override,
-so this patch no longer appears necessary with the upcoming driver-core
-changes.
+Either are fine, but it is still missing an ack of the DT maintainers.
 
-William Breathitt Gray
 
-[^1]: https://lore.kernel.org/all/cover.1796376468.git.u.kleine-koenig@baylibre.com/
+-- 
+Alexandre Belloni, co-owner and COO, Bootlin
+Embedded Linux and Kernel engineering
+https://bootlin.com
