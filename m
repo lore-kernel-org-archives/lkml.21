@@ -1,90 +1,89 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.45
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.41
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797270304;
-	b=sVpDu2px7n2p/rw3x8bY51DwI7eIF1DA6yIwzy8BjClnUxYQvMbRqlrQurjIf6jbYvWz
-	 BjZ9OyYMsvq9Q8OXD5fWLy1Q60WLwa/zoygPwIGuwrUFV1ovFp5whkJRtAqemnAr+4zfS
-	 8Jynj63iHka1qOP1TytD5OdZWp08UEAu7KwKIqDiKElKGCePltqCzc69SX2A3hjn8uC/1
-	 Jm/Z+MfoZ9n26qUAGKxE2TV8eY89o+WxekiQ3KUXtw+6RhISmszQcTOsxD45c2GQsw/m6
-	 t6TNnuNDyRD4DPR84vHpDpDjQ8XCqQnnV4ImCxIM8z+iq2zibIprf0epHVTZIS9FoBw==
+	t=1797270307;
+	b=kI/IkN+024H64Pzk9qNS9UKuninUWdqDABigEJ6u2OWQ9QGLOtFhGJTTZojN74HjZJGC
+	 qE4xAkglU3UmvNjMReh75gtjLxiO2ZvkiQ0GaJ17KupxYkqtNvJ+d0JmhSFGse6hxyI5g
+	 dBSwLgjWvOWAhn7oABmNFEbbgDUsPqHT4syHn0TF13zn15RXcSinMxfkX4y+eeYbfARBi
+	 tM6r2yvgSNpLnnskmidJxYuDajgO/U/APCAy/RXOCWZTZVCjPPAskTTCgcmeEikKjvA+E
+	 QgLanZNKaPuF5U1CXA6p/JSMfcCWF2RgrspReuBIhgCoGxHQGALTyHPM5fhkT63yqHw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797270304;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797270307;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:Subject:Date:Message-Id:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
+	 From:Date:Subject:MIME-Version:Content-Type:Content-Transfer-Encoding:
+	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
 	 X-Developer-Signature:X-Developer-Key;
-	bh=TFQWoxWnpcCQLizV+cPJdz/JKwYgNgafma2zm3zFOa0=;
-	b=R4XLEWBE68twYiKo2YU8tIGC8Q9lledKQfkOEVzxpcBuV+1/xTfO9xGKsa9veVbvWKo0
-	 D5s9QmqRPT2hz8V3HIExcZfglFxpyO0Gc9KfUpAqcoQ7pOuLr1XLhL3YzP7GHdSlHvNF2
-	 jshhqNfmQUyDsY/cFW507Pjwd4IN4sVrKMoszVNOpSYcDyl62TPpEcfEdXQmAMGDcOtG2
-	 gDUAfglsIfwUREV3rTq37S2GC8DWYz+/lrTFWpu7u+eEDLy72r/hO/4TprUHTSFeB5e+t
-	 ChEhOP/eiL0m11BAkfqd7c6Tx8ar70NdLFxf/P5bIZYhzk475prR+L//Zwd4Xg/9IGQ==
+	bh=G3CM492ALUIvNqvt1TMipWy71ABEgQVMr59OkIe2DP0=;
+	b=viqmtzVxle4hp2JiwxtI92qTxXI8YSiEk6XwMVg1U2k55thWI86sU9FCrzbqZbh98o4J
+	 Qt30Sh6VtZEfZdm9g1krCxmJgENzqMzA57Ir34fuQc5d+AS769omOwn1uu3fKRoUbD9j5
+	 1mnq60CNN+CYlTc13wh1P9FHQZSOfLNL7vHE0vQThMb2/BVl74+R/Tprjq2TOO6IWkN9K
+	 QGqsUg6WIRZvR+Wh8TdDEYFSA40q6D7F2kDd7gcUcYySH7lWiIv8U7/Z29Kg2b43V1zCT
+	 B1sd4fTDvkMYqbU/EuBH4xnYMoPL5Hc1QuGrtx9MGxDh+YdLAMwXmkmfnMS2gW8pSXQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=linaro.org;
 	spf=pass smtp.mailfrom=linaro.org;
-	dkim=pass header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=Up4db46W;
-	arc=none smtp.remote-ip=209.85.221.45
-Received: from mail-wr1-f45.google.com (mail-wr1-f45.google.com [209.85.221.45])
+	dkim=pass header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=AGpNs9Du;
+	arc=none smtp.remote-ip=209.85.221.41
+Received: from mail-wr1-f41.google.com (mail-wr1-f41.google.com [209.85.221.41])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D2DD2606A68A
-	for <linux-kernel@vger.kernel.org>; Mon, 14 Dec 2026 17:45:02 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D2DD2606A68A
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B584A606A31D
+	for <linux-kernel@vger.kernel.org>; Mon, 14 Dec 2026 17:45:03 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B584A606A31D
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linaro.org
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linaro.org
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=Up4db46W
-Received: by mail-wr1-f45.google.com with SMTP id ffacd0b85a97d-4c84abcb7bdso2398472f8f.1
-        for <linux-kernel@vger.kernel.org>; Mon, 14 Dec 2026 09:45:02 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=AGpNs9Du
+Received: by mail-wr1-f41.google.com with SMTP id ffacd0b85a97d-4c8fef0a906so2153354f8f.1
+        for <linux-kernel@vger.kernel.org>; Mon, 14 Dec 2026 09:45:03 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=linaro.org; s=google; t=1797270301; x=1797875101; darn=vger.kernel.org;
-        h=cc:to:content-transfer-encoding:content-type:mime-version
-         :message-id:date:subject:from:from:to:cc:subject:date:message-id
-         :reply-to:content-type;
-        bh=TFQWoxWnpcCQLizV+cPJdz/JKwYgNgafma2zm3zFOa0=;
-        b=Up4db46WY0Zv/zDqIYUQtusHpqF/rG/eAk/blsoDYbHqnPxjpYB3CjR0NOeTmFbPb3
-         r7jvXWO4EN6zGl7OhkzdFhXPeYRK2sieIfn8GrNOTKlDoLmWMgAg6iS8b0dTFHA0y4Gm
-         XBdMD7dylUoRPuuxRHBOji4kiy/Wi8EEX/NMHs+VmMK5s1uS+Hazxlgr/7XjMBYFUWAW
-         ul4S5okXI2mp7H5uVi7YQenZQVcAvQoqPLLKPZcNVrUKSwUIhfzTZ+H7Mbh6ImAYyZhZ
-         mRmTZwkrdUF1ch6E67rrHWnj/KgFEnXisZYG2nDbihvgBKjKmB4jZI0Ftgf5TgA9vxbJ
-         xiZQ==
+        d=linaro.org; s=google; t=1797270302; x=1797875102; darn=vger.kernel.org;
+        h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
+         :content-type:mime-version:subject:date:from:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=G3CM492ALUIvNqvt1TMipWy71ABEgQVMr59OkIe2DP0=;
+        b=AGpNs9DuwHcSndjC0HtVf73XnAyj6FFR2YTIzpp4OKsFKF3k+xJcU36296x8I0+6xD
+         N0hePDdshcMPEJyyb2VfuBX4VTsZsUrhuoe2XrLPhsF8I6CU7mK1Va8wkbkPdA8ALJZi
+         EdX7iDTolAs+7tycTA1W6+NBHe+BhlPbUEi3KkzuNvQt+JntuuFHvKGu27SU6dV0JTWh
+         3q84qV86RpJIHIGvccQAmIe0ZzwKJQvQTbp+YKKjOZ5heATjy/3GUN5AmM9VFbNS4cvX
+         +ihfFcnFEOiWlj40Ne3nb+UZv/29yQGJfuaOpMKnTiTD6pi19coRlZSHVvFmrZ1XDg2V
+         hfkA==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797270301; x=1797875101;
-        h=cc:to:content-transfer-encoding:content-type:mime-version
-         :message-id:date:subject:from:x-gm-gg:x-gm-message-state:from:to:cc
-         :subject:date:message-id:reply-to:content-type;
-        bh=TFQWoxWnpcCQLizV+cPJdz/JKwYgNgafma2zm3zFOa0=;
-        b=lL+9oBEVJytt8dEC+1lyUTxVZpii9Z9bL+2GWhzSn6VGC05g2Vi+t1PMxkFmz8CStQ
-         qEMlC76YEkvLEgixpi9bFDCwzwtx/8Hh/4PSLGVFko5FoVJULoXQdOh7KwbGyVNoPYK2
-         cSlLK0Fy839s2ytGt+4yEAnS5ZIGwo/ppnCrghfauid8QNqQ47+FFcEZqSc/DEQ4qfaf
-         8H1G2sbNlIu9QhXecPmlA+kt0jlj5Ev5hEZAPPCChZ+3P8sIl9mJ3mmRwiF/Id9Kh6VS
-         KT/58frefLIJ9sCmtqNJlLwoF5LhIf8iIxSBK5mGjol3NhkcO9dzt9Vxel6tt2AB1SPH
-         ZXJg==
-X-Forwarded-Encrypted: i=1; AL+hErHK+2W2QDQiZWuFxHmjqQ3lsS1OpJJ00XR1OqTLsb78E5vxYF0Ui1a/uuhDZmTYPVzwFouVmTPUqDJmpLg=@vger.kernel.org
-X-Gm-Message-State: AB4q+uG5v2u076FfUMf9KhaPnmxQZcJHP2x/8nj79guuvN0xhcChlzy5
-	O05ryMyQ3/6us8AFB1TNp0JGBClHkuks1dreYlN8iZlAhnXz5l55hBzcWecR+Jd7zQg=
-X-Gm-Gg: AZFdTZc/rtn2H3Er5VIwob5a8U8aCrUhqgP3yYR90pllRFC4esedqZT6p2Za4ZZUbPc
-	0uT0GgbWWxy4ZtbwWsdaFZf59e+PUwn+gYSISUsFkEjVrXoFwaRek//lTb+V2dxU0ltiCmYFRaw
-	ODNbn+PdgE5MRZRBeQF1YNXioNhyhcR9EnevGWIjmiyIq4m+upGczBSyYBbn/4YCaLdGNcJ5abT
-	azsmfOWXvAwEbfLseoWSKdcOhiaMSFQKU2/mmGeKf9HvXYVbvYyVsE1Z4+20kQI99rXm9hffxd3
-	BBjdz4x5+WY9rlrg/B56YKY5NdCIwkAhH7xJ0EKzowhQfKTmAyROT3pEDNCtghhxCnr0Bkslu20
-	lP5fUBtIOh2ZIjXex5S+I2f/9IxQhX/eU+SOW5xp2LSthH6Htqtdna8FxeYbB8w1gAIiBqHdGk+
-	w7ylWtqfRAzXSV8HylkPO0fZH7K/LH0G1FZTwlEhO/XVrt0lPSKRVimgM3v93+QQaBFIUSUoTH/
-	GcaayWdSCXk5Bj4Htq/DE7I0ny348BFIqQ9ibRQDGZECE9WSp9GKEcYhH3Lqf5YwdRqXCJLCTPU
-	LtEi+karZFySXb5atttTDkBHpb5Fcb1hZYapDqoJUVist5rDyU5uv3//cRpbiMIhD/Z8LOPJMQ=
-	=
-X-Received: by 2002:a05:6000:2482:b0:4b4:510c:519e with SMTP id ffacd0b85a97d-4e55823f432mr11194808f8f.27.1797270300928;
-        Mon, 14 Dec 2026 09:45:00 -0800 (PST)
+        d=1e100.net; s=20260707; t=1797270302; x=1797875102;
+        h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
+         :content-type:mime-version:subject:date:from:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=G3CM492ALUIvNqvt1TMipWy71ABEgQVMr59OkIe2DP0=;
+        b=FIUaMXiyTi3wDc7NosajP52lQcJQuefWJQynnZhxkQ6F3ZnDxzWJ0MLsI4l5ygaJ0c
+         aiu5ySBSSU5/QaZk3Hu1iTQV9dgYwiwWaYXezaxRGy660o6MczNhJ0xbvpaEXBnajg4k
+         jMr0M11EN5hzaD1mCZYcFfUFuQ2rUdnWxudYjFSqaxtluAQ08n/odD5E2p3HlLho4yjK
+         w64bK6+aGF2heWN8G0SK5tlgIP06WHw2h9KtKVx2uQljpcJvxOOf8jahoryi5ywHTFbs
+         WutkNg6HkcECzeTy92pU2r0s/FtgJ/1syAh1bWoXkIPcvAKcxkl9oNFc0TmPE2saTdpa
+         pFyA==
+X-Forwarded-Encrypted: i=1; AL+hErH72akKeM8mrRZOta8266aPjTTHGKf3VjlMJhILtO51QEdugZnGajr7VJKumt50PjzDiE2VOlCXQPZCeG0=@vger.kernel.org
+X-Gm-Message-State: AB4q+uH3xTNrGg0LEBygkt+tcvxlDgcBrBJC14V6hyhJrCNP42mHlJ3Y
+	qYEzUjsBbJ1qneRweYCrVqgZuHCUzbhD6CBAsrb+KAlOi9uv+WLaVx4S+hwQ7ZvYSVc=
+X-Gm-Gg: AZFdTZfSzyrjoX5ZeSxPxbEYWOqy8Lj0vNvB0WjWt8KuNnSap1Q7vAqzhWvihkO4YNS
+	8UivKSqQoGQ+Vs+dKQDzeKa/FCzlkT4xn4AHY++KH2WeY9C5M1c6EZcc3+INMHDP3KkGTNNY6K0
+	Ssj27BJ+Pim2TqYYJvBCM7a9EFFQCs5HUlK3hl5duyHc2EwZjhk3PNTH9GFusji2lcNhjppLTsl
+	ZrkpjySX8mLA9OMqxS3bUg7pseNaiZoYHGfBt31J4P03voW74NIUoGo8HgRGtcurRJp1PO7rbju
+	nU91u9KAcyTI70sVNSujvEzr1VkCRUkaCmcYMRCUSBFJCWW1KIiyhYsWQNoDeSRKIvvxg3/khuh
+	4xq64nrpk59ftq4S1WsNUev/Ml83s9D5HQaWHot7f/nVzTbfFhPZsW/QfepaewHimb5iRBmLtKv
+	lzbkz+z3Zg5H73OfRjZ0BXKnpJK4RUppZldvCK5GOrcGjbbBwTe9vMTDvRY0pFuEmXjlxrMvJTJ
+	ahonN6BR73Sj0NeuH/TRNb6ZzxqKwQD/DEZW7ckxCfV5AtRLjBkQvdAb3zjT+OOXJF07D+JPoQW
+	tzIpAFM5eTtkmd6jjNNmLve/3NAGYHJQH5Zqt/kWLOrCz+J/IocBGczKQAOzRYA8e9sSJ81c
+X-Received: by 2002:a05:6000:4285:b0:488:7496:15b5 with SMTP id ffacd0b85a97d-4e4e837ecc8mr11722087f8f.47.1797270301702;
+        Mon, 14 Dec 2026 09:45:01 -0800 (PST)
 Received: from arrakeen.starnux.net ([2a01:e0a:106d:1080:8261:5fff:fe11:bdda])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4e64cc9ce04sm10631923f8f.40.2026.12.14.09.45.00
+        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4e64cc9ce04sm10631923f8f.40.2026.12.14.09.45.01
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Mon, 14 Dec 2026 09:45:00 -0800 (PST)
+        Mon, 14 Dec 2026 09:45:01 -0800 (PST)
 From: Neil Armstrong <neil.armstrong@linaro.org>
-Subject: [PATCH v5 0/2] clk: qcom: add SM8650 LPASS core & audio clock
- controllers
-Date: Mon, 14 Dec 2026 18:44:56 +0100
-Message-Id: <20261214-topic-sm8650-el2-clks-v5-0-02f2fde714b7@linaro.org>
+Date: Mon, 14 Dec 2026 18:44:57 +0100
+Subject: [PATCH v5 1/2] dt-bindings: clock: qcom: add SM8650 LPASS core &
+ audio clock controllers
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -96,12 +95,9 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-X-B4-Tracking: v=1; b=H4sIABgrIGsC/33OQW7DIBAF0KtErEs1DBhIV71HlQUmQ0LrmAhcl
- Cry3YvTRVNF7vJLf96fKyuUIxX2srmyTDWWmMYWuqcN80c3HojHfcsMAbUQQvIpnaPn5WR1B5w
- G5H74KNxr74JCabwzrN2eM4V4ublvu59cPvt38tOCLY1jLFPKX7fhKpbePxtVcOCdsDJo5/pt8
- K9DHF1Ozykf2OJXvBNQrXxZsTEWrFYKCD1sHxj5yyDYNUY2BlSPIMk52tsHRt0xAtYY1RgdtHH
- kyYExf5h5nr8Br3WY6p0BAAA=
-X-Change-ID: 20261113-topic-sm8650-el2-clks-c6caf4237ca7
+Message-Id: <20261214-topic-sm8650-el2-clks-v5-1-02f2fde714b7@linaro.org>
+References: <20261214-topic-sm8650-el2-clks-v5-0-02f2fde714b7@linaro.org>
+In-Reply-To: <20261214-topic-sm8650-el2-clks-v5-0-02f2fde714b7@linaro.org>
 To: Bjorn Andersson <andersson@kernel.org>, Abel Vesa <abelvesa@kernel.org>, 
  Stephen Boyd <sboyd@kernel.org>, Brian Masney <bmasney+clk@redhat.com>, 
  Jerome Brunet <jbrunet+clk@baylibre.com>, Rob Herring <robh@kernel.org>, 
@@ -111,116 +107,301 @@ To: Bjorn Andersson <andersson@kernel.org>, Abel Vesa <abelvesa@kernel.org>,
 Cc: linux-arm-msm@vger.kernel.org, linux-clk@vger.kernel.org, 
  devicetree@vger.kernel.org, linux-kernel@vger.kernel.org
 X-Mailer: b4 0.15.2
-X-Developer-Signature: v=1; a=openpgp-sha256; l=4312;
+X-Developer-Signature: v=1; a=openpgp-sha256; l=8969;
  i=neil.armstrong@linaro.org; h=from:subject:message-id;
- bh=fbq8zZNKuIztxSWGZRDxpZwamDAlT8PTdAoY4M7ovGQ=;
- b=owEBbQKS/ZANAwAKAXfc29rIyEnRAcsmYgBrICsau+6y4sOM6C/5qWvwIi2N3dxVQVLAWgzpX3ds
- XvdOCp2JAjMEAAEKAB0WIQQ9U8YmyFYF/h30LIt33NvayMhJ0QUCayArGgAKCRB33NvayMhJ0WFaD/
- 9a/HAUI4pyHve2GS2gpUEvN7Lx8lVIwiTpcojdwa3ws6HNBDlyT7PMA7e6xkR3mDaaDdbcLl2WUxaI
- SOrV8Cy+zcPS4iPXhkoY2QYGjniUgmmQJLws18yvZ+ZILY/U6scJO+WKgqB9QNj9iRQn8rEPEVshRm
- k11NZN/Cf77Nwix4EyJvJh39zRVrl51qx9/NISh97FuvblaetkLbPC/yiPEwUDTxpFD1tkff5V6IC8
- 1M5xXKu7KXa7Lxcbe7uzeYzWdlIXxr3SAX1LIqjBvTcmCVOVyfhazVyAvt3BObpjXbyAG/AqIdaFer
- SMbgrBYZaHPH9QCr888YTpraDGm0XCpGIlwrQlvWPjMSj5QKppIs5i5TfIGu+nW6V6tEGZr6I1o8NB
- 1h76DzZJVbFgsfB2Vftyk2WeOzbW81uyMkXClN6AsG7WkF5QuUb0YfU9LydcoV20h4T/9XNhGS3ly9
- gQj7hJdXbv+s4zr80hOjXc8SLIq2GHQsE4G33QMIqoLnBrLOsFbUIal73XrsSOve8jGh9X5Gr1gq2r
- xw5aYcVXkMgQw0koIaqhP6JkjUZukgo0+8vA0ooCPwtqVIuIjEJ8hg4HzhBFXY31+Yd1JbMESNtLgH
- ako77XR5pfoohlKq0tDHsEK3kU5EPOPDgAMiBO8FDgbgLX5nixcmWEyw6WGQ==
+ bh=GIXONok16+G69q9O09PE306Lf8bZFNipBpcREnMRaUQ=;
+ b=owEBbQKS/ZANAwAKAXfc29rIyEnRAcsmYgBrICsbZR10ehxy28kf6cjr5na+YjQS7Sviv8AHJCqy
+ J8GF0O6JAjMEAAEKAB0WIQQ9U8YmyFYF/h30LIt33NvayMhJ0QUCayArGwAKCRB33NvayMhJ0c1vEA
+ CUEdfXYp/SxmOa1JB4endELqb/Jv1gtI8IH0ia3iIWbfGYEzJIFaL+KGzHpvpB0JglD7/5BnFTvfcu
+ zb/UYEi4Kf+IcecMGwlXegFs7zGvs/RNz7NMof1lGkC16YqsdN3eECVygwizbqpJnq2mdk7bh6Q+WB
+ ymy09cvfaeY6I03e/iLHrWblpcU6HBVRKk4bkWLkZg+LEwdGDuwWlvtf8BYPaagC4XwkvLxOnzdWHq
+ iTKvwE/wJsqB5gCJcTI1wTJBnKOpFyhE8hNenxcaLpdkNpHJJLX2+l2wgLqcKxKrrHbvWEcDUT/uyf
+ i+uWLtqCvPUiT5xPygVFlKCMxz1OziGDas41ovnOzg1Lzi3eDCBefDr4wACGmhCTMfFLpaVhQmGP+J
+ 531eT21Cwk+2iU/IG3ouJVh6tUW+tlPOXl9iDTijCl0/ESgCRgabQKBVOwvFQPxN7FWKvTxHW5Y9Ux
+ wOhFfGHiX870jOIWLL/OhmTBOlnRi9OrRT5Q+faRsilBFC8iSBQKJ62Dn51v/ljXaO9YrZYoyMZLtq
+ 0o4TAo4JjeGc2Jh0OCYesXo+hszCBm3PFEVqJrE2FIVN9erBBgTpThwNiIjXW2HLSII+5Z8ZCHBTbD
+ s+cj3NyAxY0/4YKWiIO2EZG5Qkm2xd8b3TF5dpGfEodeNClrsSI1bAvDG/6Q==
 X-Developer-Key: i=neil.armstrong@linaro.org; a=openpgp;
  fpr=89EC3D058446217450F22848169AB7B1A4CFF8AE
 
-This patchset is part of a serie adding the necessary plumbing to
-drive the SM8650 audio interfaces directly from Linux.
-This is required for boards like the Valve Deckard that boot Linux at EL2
-without the ADSP audio firmware, meaning the audio interfaces must be driven
-directly by the application processor through lpass-cpu.
+The SM8650 LPASS HM, core, audio and AON clock controllers need to be
+described to drive audio from Linux without the ADSP firmware.
 
-This patchset is forked from the monoliothic v1 at [1].
-
-Without the ADSP firmware, the LPASS clocks (MI2S bit clocks,
-codec macro MCLKs, LPM memory clocks) must be controlled by Linux.
-
-[1] https://patch.msgid.link/20261113-topic-sm8650-el2-v1-0-5183f6aab9fc@linaro.org
+Document these clock controllers and add their clock & power domain ids.
 
 Signed-off-by: Neil Armstrong <neil.armstrong@linaro.org>
 ---
-Changes in v5:
-- Bindings: move power-domains to the top-level required list
-- Update the copyright, drop unneeded includes
-- Rename the shared pm ops to lpass_cc_sm8650_pm_ops
-- Use platform_register_drivers() and module_init()
-- Depend on PM for pm_clk
-- Link to v4: https://patch.msgid.link/20261210-topic-sm8650-el2-clks-v4-0-6f67aecea077@linaro.org
+ .../bindings/clock/qcom,sm8650-lpasscorecc.yaml    | 170 +++++++++++++++++++++
+ .../dt-bindings/clock/qcom,lpassaudiocc-sm8650.h   |  47 ++++++
+ .../dt-bindings/clock/qcom,lpasscorecc-sm8650.h    |  30 ++++
+ 3 files changed, 247 insertions(+)
 
-Changes in v4:
-- Bindings:
- - drop the clocks descriptions and add minItems/maxItems in the if blocks
- - add the audio CC "tx_mclk" input
- - add power-domains on the AON CC
- - disallow #power-domain-cells for the core & audio CC
- - renumber clock ids from 0 without holes
-- Parent the TX MCLK branches to the AON TX CDIV through the "tx_mclk" DT clock input
-- Parent the codec mem branches to the "iface" DT clock input instead of referencing the AON CC hw
-- Fix the DIG PLL odd post-divider encoding (div - 1)
-- set up pm_clk before runtime PM, propagate iface clock errors
-- Add a TOFIX comment about the prepare_lock vs pm_clk deadlock
-- Now AON CC has a power domain, so enabling the GDSC power the power domain, iface clock is not needed for the GDSC to power up
-- Link to v3: https://patch.msgid.link/20261208-topic-sm8650-el2-clks-v3-0-04b203eaaed8@linaro.org
+diff --git a/Documentation/devicetree/bindings/clock/qcom,sm8650-lpasscorecc.yaml b/Documentation/devicetree/bindings/clock/qcom,sm8650-lpasscorecc.yaml
+new file mode 100644
+index 000000000000..6d8d3f303e2b
+--- /dev/null
++++ b/Documentation/devicetree/bindings/clock/qcom,sm8650-lpasscorecc.yaml
+@@ -0,0 +1,170 @@
++# SPDX-License-Identifier: (GPL-2.0-only OR BSD-2-Clause)
++%YAML 1.2
++---
++$id: http://devicetree.org/schemas/clock/qcom,sm8650-lpasscorecc.yaml#
++$schema: http://devicetree.org/meta-schemas/core.yaml#
++
++title: Qualcomm LPASS Core & Audio Clock Controllers on SM8650
++
++maintainers:
++  - Neil Armstrong <neil.armstrong@linaro.org>
++
++description: |
++  Qualcomm LPASS HM, core, audio and AON clock controllers provide the clocks
++  and power domains of the Low Power Audio SubSystem (LPASS) on SM8650, used
++  when LPASS is driven by Linux instead of the ADSP firmware.
++
++  See also:
++    include/dt-bindings/clock/qcom,lpasscorecc-sm8650.h
++    include/dt-bindings/clock/qcom,lpassaudiocc-sm8650.h
++
++properties:
++  compatible:
++    enum:
++      - qcom,sm8650-lpassaoncc
++      - qcom,sm8650-lpassaudiocc
++      - qcom,sm8650-lpasscorecc
++      - qcom,sm8650-lpasshm
++
++  reg:
++    maxItems: 1
++
++  clocks:
++    minItems: 1
++    maxItems: 3
++
++  clock-names:
++    minItems: 1
++    items:
++      - const: bi_tcxo
++      - const: iface
++      - const: tx_mclk
++
++  power-domains:
++    maxItems: 1
++
++  required-opps:
++    maxItems: 1
++
++  '#clock-cells':
++    const: 1
++
++  '#power-domain-cells':
++    const: 1
++
++required:
++  - compatible
++  - reg
++  - clocks
++  - clock-names
++  - power-domains
++  - '#clock-cells'
++
++allOf:
++  - if:
++      properties:
++        compatible:
++          contains:
++            const: qcom,sm8650-lpasshm
++    then:
++      properties:
++        clocks:
++          maxItems: 1
++        clock-names:
++          maxItems: 1
++      required:
++        - '#power-domain-cells'
++
++  - if:
++      properties:
++        compatible:
++          contains:
++            const: qcom,sm8650-lpasscorecc
++    then:
++      properties:
++        clocks:
++          maxItems: 1
++        clock-names:
++          maxItems: 1
++        required-opps: false
++        '#power-domain-cells': false
++
++  - if:
++      properties:
++        compatible:
++          contains:
++            const: qcom,sm8650-lpassaoncc
++    then:
++      properties:
++        clocks:
++          minItems: 2
++          maxItems: 2
++        clock-names:
++          minItems: 2
++          maxItems: 2
++        required-opps: false
++      required:
++        - '#power-domain-cells'
++
++  - if:
++      properties:
++        compatible:
++          contains:
++            const: qcom,sm8650-lpassaudiocc
++    then:
++      properties:
++        clocks:
++          minItems: 3
++        clock-names:
++          minItems: 3
++        required-opps: false
++        '#power-domain-cells': false
++
++additionalProperties: false
++
++examples:
++  - |
++    #include <dt-bindings/clock/qcom,lpassaudiocc-sm8650.h>
++    #include <dt-bindings/clock/qcom,lpasscorecc-sm8650.h>
++    #include <dt-bindings/power/qcom,rpmhpd.h>
++
++    clock-controller@6bc0000 {
++        compatible = "qcom,sm8650-lpassaudiocc";
++        reg = <0x06bc0000 0x38000>;
++        clocks = <&bi_tcxo_div2>, <&lpass_aon LPASS_AON_CC_MAIN_RCG_CLK_SRC>,
++                 <&lpass_aon LPASS_AON_CC_CDIV_TX_MCLK_DIV_CLK_SRC>;
++        clock-names = "bi_tcxo", "iface", "tx_mclk";
++        power-domains = <&lpass_aon LPASS_AON_CC_LPASS_AUDIO_HM_GDSC>;
++        #clock-cells = <1>;
++    };
++
++    lpass_aon: clock-controller@6e00000 {
++        compatible = "qcom,sm8650-lpassaoncc";
++        reg = <0x06e00000 0x30000>;
++        clocks = <&bi_tcxo_div2>, <&lpass_core LPASS_CORE_CC_CORE_CLK>;
++        clock-names = "bi_tcxo", "iface";
++        power-domains = <&lpass_hm LPASS_CORE_HM_GDSC>;
++        #clock-cells = <1>;
++        #power-domain-cells = <1>;
++    };
++
++    lpass_core: clock-controller@7b00000 {
++        compatible = "qcom,sm8650-lpasscorecc";
++        reg = <0x07b00000 0x58000>;
++        clocks = <&bi_tcxo_div2>;
++        clock-names = "bi_tcxo";
++        power-domains = <&lpass_hm LPASS_CORE_HM_GDSC>;
++        #clock-cells = <1>;
++    };
++
++    lpass_hm: clock-controller@7e00000 {
++        compatible = "qcom,sm8650-lpasshm";
++        reg = <0x07e00000 0xa000>;
++        clocks = <&bi_tcxo_div2>;
++        clock-names = "bi_tcxo";
++        power-domains = <&rpmhpd RPMHPD_LCX>;
++        required-opps = <&rpmhpd_opp_nom>;
++        #clock-cells = <1>;
++        #power-domain-cells = <1>;
++    };
++...
+diff --git a/include/dt-bindings/clock/qcom,lpassaudiocc-sm8650.h b/include/dt-bindings/clock/qcom,lpassaudiocc-sm8650.h
+new file mode 100644
+index 000000000000..1e37ea2cbef9
+--- /dev/null
++++ b/include/dt-bindings/clock/qcom,lpassaudiocc-sm8650.h
+@@ -0,0 +1,47 @@
++/* SPDX-License-Identifier: (GPL-2.0-only OR BSD-2-Clause) */
++/*
++ * Copyright (c) 2021, The Linux Foundation. All rights reserved.
++ */
++
++#ifndef _DT_BINDINGS_CLK_QCOM_LPASS_AUDIO_CC_SM8650_H
++#define _DT_BINDINGS_CLK_QCOM_LPASS_AUDIO_CC_SM8650_H
++
++/* LPASS_AUDIO_CC clocks */
++#define LPASS_AUDIO_CC_CODEC_MEM_CLK			0
++#define LPASS_AUDIO_CC_CODEC_MEM0_CLK			1
++#define LPASS_AUDIO_CC_CODEC_MEM1_CLK			2
++#define LPASS_AUDIO_CC_CODEC_MEM2_CLK			3
++#define LPASS_AUDIO_CC_CODEC_MEM3_CLK			4
++#define LPASS_AUDIO_CC_RX_MCLK_CLK			5
++#define LPASS_AUDIO_CC_RX_MCLK_CLK_SRC			6
++#define LPASS_AUDIO_CC_TX_MCLK_RX_CLK			7
++#define LPASS_AUDIO_CC_WSA_MCLK_CLK_SRC			8
++#define LPASS_AUDIO_CC_WSA_MCLK_CLK			9
++#define LPASS_AUDIO_CC_WSA2_MCLK_CLK			10
++#define LPASS_AUDIO_CC_TX_MCLK_WSA_CLK			11
++#define LPASS_AUDIO_CC_TX_MCLK_WSA2_CLK			12
++#define LPASS_AUDIO_CC_CDIV_RX_MCLK_DIV_CLK_SRC		13
++#define LPASS_AUDIO_CC_CDIV_WSA_MCLK_DIV_CLK_SRC	14
++#define LPASS_AUDIO_CC_EXT_IF1_CLK_SRC			15
++#define LPASS_AUDIO_CC_EXT_IF1_IBIT_CLK			16
++#define LPASS_AUDIO_CC_EXT_IF2_CLK_SRC			17
++#define LPASS_AUDIO_CC_EXT_IF2_IBIT_CLK			18
++#define LPASS_AUDIO_CC_EXT_IF4_CLK_SRC			19
++#define LPASS_AUDIO_CC_EXT_IF4_IBIT_CLK			20
++#define LPASS_AUDIO_CC_EXT_IF5_CLK_SRC			21
++#define LPASS_AUDIO_CC_EXT_IF5_IBIT_CLK			22
++
++/* LPASS_AON_CC clocks */
++#define LPASS_AON_CC_MAIN_RCG_CLK_SRC			0
++#define LPASS_AON_CC_AUDIO_HM_H_CLK			1
++#define LPASS_AON_CC_TX_MCLK_CLK_SRC			2
++#define LPASS_AON_CC_TX_MCLK_CLK			3
++#define LPASS_AON_CC_VA_MEM0_CLK			4
++#define LPASS_AON_CC_CDIV_TX_MCLK_DIV_CLK_SRC		5
++#define LPASS_AON_CC_EXT_IF1_CLK_SRC			6
++#define LPASS_AON_CC_EXT_IF1_IBIT_CLK			7
++
++/* LPASS_AON_CC power domains */
++#define LPASS_AON_CC_LPASS_AUDIO_HM_GDSC		0
++
++#endif
+diff --git a/include/dt-bindings/clock/qcom,lpasscorecc-sm8650.h b/include/dt-bindings/clock/qcom,lpasscorecc-sm8650.h
+new file mode 100644
+index 000000000000..2849729a2e56
+--- /dev/null
++++ b/include/dt-bindings/clock/qcom,lpasscorecc-sm8650.h
+@@ -0,0 +1,30 @@
++/* SPDX-License-Identifier: (GPL-2.0-only OR BSD-2-Clause) */
++/*
++ * Copyright (c) 2021, The Linux Foundation. All rights reserved.
++ */
++
++#ifndef _DT_BINDINGS_CLK_QCOM_LPASS_CORE_CC_SM8650_H
++#define _DT_BINDINGS_CLK_QCOM_LPASS_CORE_CC_SM8650_H
++
++/* LPASS_CORE_CC clocks */
++#define LPASS_CORE_CC_DIG_PLL                           0
++#define LPASS_CORE_CC_DIG_PLL_OUT_MAIN_DIV_CLK_SRC      1
++#define LPASS_CORE_CC_DIG_PLL_OUT_ODD                   2
++#define LPASS_CORE_CC_CORE_CLK                          3
++#define LPASS_CORE_CC_CORE_CLK_SRC                      4
++#define LPASS_CORE_CC_EXT_IF0_CLK_SRC                   5
++#define LPASS_CORE_CC_EXT_IF0_IBIT_CLK                  6
++#define LPASS_CORE_CC_EXT_IF1_CLK_SRC                   7
++#define LPASS_CORE_CC_EXT_IF1_IBIT_CLK                  8
++#define LPASS_CORE_CC_EXT_IF2_CLK_SRC                   9
++#define LPASS_CORE_CC_EXT_IF2_IBIT_CLK                  10
++#define LPASS_CORE_CC_LPM_CORE_CLK                      11
++#define LPASS_CORE_CC_LPM_MEM0_CORE_CLK                 12
++#define LPASS_CORE_CC_SYSNOC_MPORT_CORE_CLK             13
++#define LPASS_CORE_CC_EXT_MCLK0_CLK                     14
++#define LPASS_CORE_CC_EXT_MCLK0_CLK_SRC                 15
++
++/* LPASS Core power domains */
++#define LPASS_CORE_HM_GDSC				0
++
++#endif
 
-Changes in v3:
-- Moved the clk-names and top and only added minItems/maxItems in the if blocks
-- Fixed clk driver commit message
-- Fixed lpass_aon_cc_main_rcg_clk_src table
-- Fixed lpass_audio_cc_tx_mclk_wsa_clk/lpass_audio_cc_tx_mclk_rx_clk/lpass_audio_cc_tx_mclk_wsa2_clk parent
-- Link to v2: https://patch.msgid.link/20261124-topic-sm8650-el2-clks-v2-0-8086440e2c09@linaro.org
-
-Changes in v2:
-- Fix qcom,sm8650-lpasscorecc.yaml example
-- Correct lpass_aon_cc_ext_if1_clk_src parent map
-- Add freq_tbl to lpass_aon_cc_main_rcg_clk_src
-- Drop comments
-- Drop useless lpass_aon_cc_tx_mclk_clk forward declaration
-- Add common probe for  lpass_audio & lpass_aon
-- Use correct PM macro
-- Use pm_ptr()
-- Unregister aon_cc if audio_cc fails to register
-- Fix corecc pll user_ctl_val and ops
-- Fix parent data index
-- Drop pm for lpasscorecc-sm8650
-- Unregister lpass_hm if lpass_core fails to register
-- Link to v1: https://patch.msgid.link/20261113-topic-sm8650-el2-v1-0-5183f6aab9fc@linaro.org
-
-To: Bjorn Andersson <andersson@kernel.org>
-To: Abel Vesa <abelvesa@kernel.org>
-To: Stephen Boyd <sboyd@kernel.org>
-To: Brian Masney <bmasney+clk@redhat.com>
-To: Jerome Brunet <jbrunet+clk@baylibre.com>
-To: Rob Herring <robh@kernel.org>
-To: Krzysztof Kozlowski <krzk+dt@kernel.org>
-To: Conor Dooley <conor+dt@kernel.org>
-To: Neil Armstrong <neil.armstrong@linaro.org>
-Cc: linux-arm-msm@vger.kernel.org
-Cc: linux-clk@vger.kernel.org
-Cc: devicetree@vger.kernel.org
-Cc: linux-kernel@vger.kernel.org
-
----
-Neil Armstrong (2):
-      dt-bindings: clock: qcom: add SM8650 LPASS core & audio clock controllers
-      clk: qcom: add SM8650 LPASS core & audio clock controllers
-
- .../bindings/clock/qcom,sm8650-lpasscorecc.yaml    | 170 +++++
- drivers/clk/qcom/Kconfig                           |  13 +
- drivers/clk/qcom/Makefile                          |   1 +
- drivers/clk/qcom/lpassaudiocc-sm8650.c             | 762 +++++++++++++++++++++
- drivers/clk/qcom/lpasscorecc-sm8650.c              | 504 ++++++++++++++
- .../dt-bindings/clock/qcom,lpassaudiocc-sm8650.h   |  47 ++
- .../dt-bindings/clock/qcom,lpasscorecc-sm8650.h    |  30 +
- 7 files changed, 1527 insertions(+)
----
-base-commit: 0b5bb03d26a268f2606e3f574b277a1105136328
-change-id: 20261113-topic-sm8650-el2-clks-c6caf4237ca7
-
-Best regards,
---  
-Neil Armstrong <neil.armstrong@linaro.org>
+-- 
+2.34.1
 
