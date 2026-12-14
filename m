@@ -1,47 +1,97 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.218.51
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797238265;
-	b=Raa+3M85t1aB9j8sLl8ZtAH7ZdQKsrvSQ/O8kilRbXlZMtuxjdqaSby90nQFlo0MJvXm
-	 j6NB8DlebKRpNWF+9dCgaU4Aqwzlyr3rITpIzAaAMW0i2JGhj/5mHjZdVtDOA5LQ+0H1T
-	 1wclR2Au7RLxZ49Gx4oRrcKBzW286DVVnfxPGWk320L5QUtuE/pNCAuizXwjSk6kaT+0C
-	 lDSh0GAQy+IXzvJfUOKCa4LxcWIrit/wEFCwP/0hlE1vpqtrG3e4UA91SxO4MVaZfYWSS
-	 xrjtPMoAR6SbbNrmWnnHtt0UwQYwqQcW7XYinquQlqOUq3NjcmBr6fVuybU4j24YzQA==
+	t=1797238279;
+	b=5tNs7a8nIP/ZgmqCclvfn2wL6c0Mv+Q8Jn/lXQEliAsDPhqP7oII7PTw9CD/qz8kPZNx
+	 7wnZcqXoNP/stCbz/F4gd4w667/d3kU7IvEXZJf20Ml3r0lZawiuRg3SzE9DQicBFWkVV
+	 LIUHvABTGVO1trzDRcSPYJaePMn32ZG7lMAbZo0nzWrJEfRUyrkuSecmbBn3UONREIru/
+	 UgNFpxahhoXhO1iQ7i8ungX7a8CT68X5FWUK69jNQwSdLUNUOkTyrU66lnWWlJajcq4DS
+	 d3avECL3FL/BvkYqPbyndh9tfkswQm0X66dbJ/hn1aF1ON1w1Axk61HhRP22qHUxvLQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797238265;
-	h=Received:DKIM-Signature:Message-ID:Date:MIME-Version:User-Agent:
-	 Subject:To:Cc:References:From:Content-Language:Autocrypt:In-Reply-To:
-	 Content-Type:Content-Transfer-Encoding;
-	bh=1vir9uL5znIMHl/J18GlQjFom5RXM38c5v8ojQ1okL0=;
-	b=zdz8VWfX5t6uJ5qlGHSxcJ7Mzw6HBjCXz/MJA4xERx2F1y8sYUI1fZtNT1+zWvDUPNUt
-	 IH/GVHv5/1vF5O9jSPe3bDXYnoscmpZmi4t8yjeX1aQTFhYxuZKiuYwheEIWPEI82JKq1
-	 frRRSNorelll2jsy549QUP6JgCKeHIZrX2TKVZPJ5JLyOtcGsD3AK4uTkg3l49+anj2If
-	 84e2LPv99PFhphGBsnoiKfcnm2d8pYhcJ0ojjCKboJtrBHZuDS8Hmav9cuy3PYXoeMLvJ
-	 OBjVMk6tm0BumMT0kPjtdfmk2Baqzx9IAULTUJs76sIQbfcuG015AoVqYBBdt578duQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797238279;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 Date:From:To:Cc:Subject:Message-ID:References:MIME-Version:
+	 Content-Type:Content-Disposition:In-Reply-To;
+	bh=rP+6ZJOKcsNC/7bzR/OUWMXlS4edQVD+TcW4soYy948=;
+	b=DVyaiiPrVGTDJQbbZF6XtKVQKt/D3+bn8w3D7lvK4bDM5FrneBIhPNDZr+q4WLAtKHwd
+	 k86AtwmZpo/430GBhESLJCpUn6GMGkGpD2Gtm/aI8fXFy4N1RXbLANoRdxAtcwmOHPmWZ
+	 9wr9UKVeVsZz0hCtKXNRjdG2D1F32U5nzbK98aDUmutUK6frBAgk0ROg1uoI/I/ABaHDu
+	 8mWz1znF4QMbpgK1XbL0a7/W/NnXEnmQhnd9QoBgOpCERFtejd/Pm3LB2e5b7s9xHJa3T
+	 /i+m7EtLxtZ+HyxjmoLn0u4rrq4nekqIT2USL0Uk3V13VWXtsqvfTE21/ORgxgT4Dqw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=DLrmBIvc;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	dmarc=pass header.from=google.com;
+	spf=pass smtp.mailfrom=google.com;
+	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=YL38dCJx;
+	arc=none smtp.remote-ip=209.85.218.51
+Received: from mail-ej1-f51.google.com (mail-ej1-f51.google.com [209.85.218.51])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8D18C606A31D
-	for <linux-kernel@vger.kernel.org>; Mon, 14 Dec 2026 08:51:05 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 07A39606A31D
+	for <linux-kernel@vger.kernel.org>; Mon, 14 Dec 2026 08:51:18 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 07A39606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=google.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=DLrmBIvc
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 8B7A61F00936;
-	Mon, 14 Dec 2026 08:51:02 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797238265;
-	bh=1vir9uL5znIMHl/J18GlQjFom5RXM38c5v8ojQ1okL0=;
-	h=Date:Subject:To:Cc:References:From:In-Reply-To;
-	b=DLrmBIvcbWAT5ecpPLj3zLy3zhsKtIRDUFCWBN2McFIKr1pm+RnGVbdn8Fds3495P
-	 6aSOrjCI5QnxuKuD2d3wb7L+sIzJTGSewfTqhBKXl5v2Zw9YXLtXh2ki2qgg9rUmbc
-	 af/zt9yUAca8KJqXLAjXrzit8forDpFRgcLgS9LSdDXQuYmo+Gr6ppViDujOO82n9g
-	 zu/1v9HLFjDojOwcWSEvp2ayL6SL9ku/XSlo/bSX3LMO+V6nZL4r34mRlLCM6bYYmF
-	 JNtw3RvGIBzgPFRWpoBCI9nl4Jx2lml2o7e2lTUh4xTbFRKT4m5k1g1MEeubfFxJ9p
-	 cTjXhnUVjuJJA==
-Message-ID: <e6b5e7aa-e09a-4cf6-9e6a-644e76323206@kernel.org>
-Date: Mon, 14 Dec 2026 09:51:00 +0100
+	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=YL38dCJx
+Received: by mail-ej1-f51.google.com with SMTP id a640c23a62f3a-c530a7692bcso412565666b.2
+        for <linux-kernel@vger.kernel.org>; Mon, 14 Dec 2026 00:51:18 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=google.com; s=20260707; t=1797238277; x=1797843077; darn=vger.kernel.org;
+        h=in-reply-to:content-disposition:content-type:mime-version
+         :references:message-id:subject:cc:to:from:date:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=rP+6ZJOKcsNC/7bzR/OUWMXlS4edQVD+TcW4soYy948=;
+        b=YL38dCJx8iseRbn6TaW8fI7Jynde5dckr8ij9IxqvVkYnDQ1b7Z3ee5uEVCo/5JdHq
+         CFgqyorlkMnLlXTXmf520Vg0JrecaNrOwFEgE79D1AYg9+cBh8xwoDt4DzCUpyYf8m7H
+         cPISFqTtMO8yMur90RcElm5Gju0s2BsZR4eaz6U01G+okW448LJvxHMBkJYQeW2xpM4I
+         aV9/RcQJh4fx+6jC1zP4jCDJ2TPuoklYBa6+Pk0O6u67c0KGxzz9U9cpUdT4NmN8T/Tx
+         04ZXqaa01siQteDiThamk7cWjLV1tNKuEr9MpntbDnA02M9mgI/szL09ULF/ufrtGo7W
+         xWFg==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797238277; x=1797843077;
+        h=in-reply-to:content-disposition:content-type:mime-version
+         :references:message-id:subject:cc:to:from:date:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=rP+6ZJOKcsNC/7bzR/OUWMXlS4edQVD+TcW4soYy948=;
+        b=H12nKlE/wb63HAZ0DGWO07GIUW9CLTAE+8dNK+xduKzDJ66r/JE1cvNcbXu6irTsge
+         YHgth7XFobYykaTWMXCNGKaNugZKg3qR+w5ODLO+/HK8nnm5zkcT4ibA4QiN8OktJ1NX
+         yBB/Nir0uj9BPxFIfo49a01BT2SCa6SU1qWEFbO6ARqPW2Vv/JEYuFsE+WuN+bVS5chp
+         ahppigyRiFKEW8tTI/rNBprIxRzCAQccFVbJ5oCUauLjP2SPpu/ycw9vtjX478jsoaAJ
+         ufOPkp6/her9yA/X6UYMcWZG66NJMnqsVSjEYqMfYrUibh67WdlpxfXJ2fkpITCy30nG
+         lkug==
+X-Forwarded-Encrypted: i=1; AL+hErEEYkhkG9q6dg2qolQjmyM/4dXMfF/248K2yHiWRWkhY9tMei2+yUgJLS1x0PIOwnMwnaboGBnNCjQCdfo=@vger.kernel.org
+X-Gm-Message-State: APuU4Z/1h5oea1e3XgE8yQE6xzKvXkdGE1nbAgGvWiuBseunb4B8TNAv
+	0Cxb+iIHrHnE9EPjFjOyYqVSvlssXObPBOKo5N5+PuMfYfEOQs6PC+EfSFDMzVZafw==
+X-Gm-Gg: AZFdTZftEErZjgel07HXk4gHRpCYlhIYAx0Dj7CYtT41ebfNcIzxPmx7YiVjFxU1fuI
+	lh686DFk0Z37bQ3C5/vtSJoaVfJlI69LZk9wOES/LNsDTJXOETTXCkNjpAd6u0RqUhrBVqpFR2+
+	GOd+47VeXzcuxxl6wNXH0PSq0jeN13yRp4ZoDJKplM8d8MHUbr7ZpJaS3uqHkGhNkCyzfDj3mBg
+	gTzQWMQwc586Qm3qpSkdPQreXPeoK7pIy0bVvsYi1m/675exg3bkO1vDptRaeLRXk/9SB9C4JqD
+	9pvLzL6+N+Phnf+hLuzJyuXlGtQUcBENi9fjCrA6t0UDGwoekwAPygeSJI5f92IyVHKYnAtpV76
+	BACyCE5sFedlw2e4iGGPW9mjVDm+tLYbelTgV813w8wYaww5uO+SrTm1l3i5s82Q0I9fvW6bCA+
+	Z/m8M//TzcinROPaLuOUwNHK11a3ySq0a3DMIjMv9baN5KuBysdIycuyyKTKOsWUIWfvJODrHZk
+	kf9lEsrBoeoe+BlSxnmKxrirm++JOrqIVWbUCzAzkHLqQ4Anv5zlgdgBm/PD9m4MJlbN+B2Hejp
+	ThvJJDOER63tD42LMtpWNFoAHVXgHrZSCVvO3K12yGzqRy+jxin6Tc4I5uDH8aQb3VFTFULCw5s
+	P8LmCgckVwg==
+X-Received: by 2002:a17:907:9283:b0:c55:8852:5272 with SMTP id a640c23a62f3a-c55f3c1e250mr311127466b.47.1797238276956;
+        Mon, 14 Dec 2026 00:51:16 -0800 (PST)
+Received: from google.com (202.70.147.34.bc.googleusercontent.com. [34.147.70.202])
+        by smtp.gmail.com with ESMTPSA id a640c23a62f3a-c56017a3cdasm156336966b.41.2026.12.14.00.51.16
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Mon, 14 Dec 2026 00:51:16 -0800 (PST)
+Date: Mon, 14 Dec 2026 09:51:13 +0100
+From: =?utf-8?Q?Pierre-Cl=C3=A9ment?= Tosi <ptosi@google.com>
+To: Will Deacon <will@kernel.org>
+Cc: Catalin Marinas <catalin.marinas@arm.com>, 
+	Mark Rutland <mark.rutland@arm.com>, Vincenzo Frascino <vincenzo.frascino@arm.com>, 
+	linux-arm-kernel@lists.infradead.org, linux-kernel@vger.kernel.org, 
+	Peter Collingbourne <peter@pcc.me.uk>
+Subject: Re: [PATCH 1/8] arm64: Clear PSTATE.TCO when enabling user MTE
+Message-ID: <ax-tl7QWIEF_1otq@google.com>
+References: <20261208-mte-better-tco-v1-0-58c53f87610a@google.com>
+ <20261208-mte-better-tco-v1-1-58c53f87610a@google.com>
+ <ax79WYTauqjMj790@willie-the-truck>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -51,97 +101,18 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v13 1/3] dt-bindings: display/msm: dsi-controller: allow
- runtime reparenting
-To: Yong Zhang <zy349931@163.com>, konradybcio@kernel.org
-Cc: linux-kernel@vger.kernel.org
-References: <20261214-rcg-v7-v13-0-be20967942fe@163.com>
- <20261214-rcg-v7-v13-1-be20967942fe@163.com>
-From: Krzysztof Kozlowski <krzk@kernel.org>
-Content-Language: en-US
-Autocrypt: addr=krzk@kernel.org; keydata=
- xsFNBFVDQq4BEAC6KeLOfFsAvFMBsrCrJ2bCalhPv5+KQF2PS2+iwZI8BpRZoV+Bd5kWvN79
- cFgcqTTuNHjAvxtUG8pQgGTHAObYs6xeYJtjUH0ZX6ndJ33FJYf5V3yXqqjcZ30FgHzJCFUu
- JMp7PSyMPzpUXfU12yfcRYVEMQrmplNZssmYhiTeVicuOOypWugZKVLGNm0IweVCaZ/DJDIH
- gNbpvVwjcKYrx85m9cBVEBUGaQP6AT7qlVCkrf50v8bofSIyVa2xmubbAwwFA1oxoOusjPIE
- J3iadrwpFvsZjF5uHAKS+7wHLoW9hVzOnLbX6ajk5Hf8Pb1m+VH/E8bPBNNYKkfTtypTDUCj
- NYcd27tjnXfG+SDs/EXNUAIRefCyvaRG7oRYF3Ec+2RgQDRnmmjCjoQNbFrJvJkFHlPeHaeS
- BosGY+XWKydnmsfY7SSnjAzLUGAFhLd/XDVpb1Een2XucPpKvt9ORF+48gy12FA5GduRLhQU
- vK4tU7ojoem/G23PcowM1CwPurC8sAVsQb9KmwTGh7rVz3ks3w/zfGBy3+WmLg++C2Wct6nM
- Pd8/6CBVjEWqD06/RjI2AnjIq5fSEH/BIfXXfC68nMp9BZoy3So4ZsbOlBmtAPvMYX6U8VwD
- TNeBxJu5Ex0Izf1NV9CzC3nNaFUYOY8KfN01X5SExAoVTr09ewARAQABzSVLcnp5c3p0b2Yg
- S296bG93c2tpIDxrcnprQGtlcm5lbC5vcmc+wsGPBBMBCgA5AhsDBgsJCAcDAgYVCAIJCgsE
- FgIDAQIeAQIXgBYhBJvQfg4MUfjVlne3VBuTQ307QWKbBQJp2mE8AAoJEBuTQ307QWKbeaIP
- /ihHTkTW4KsN/DQ945JJbyu5tI0J80Wue7QyyLPglyKfhgb5cLLNPpOC8cCIJsc7+W3i2P38
- s2c1cOH6CYGE7E9ur3Vfme8NW2S2I/Z8VC7bZnzyS23wT17LrsdS/qCpx4o8U+pt/xdXDKph
- EGRYrIEmMpUWvyYzyYKGIe25FtaayIIKpq8eZYyFcp2f/sG5IkOW5uZzHPMPdcm87jU7fyuQ
- rAU2vx9r+ulUfQ/q9Z2roC/ode3l7t2pN7BCBCsUDp6JCrUyZrtT1e7EbA0ZRP3aOBNk2P2E
- DQOgJGjGdO5Yx2Y9LFtltu6JbsBJHi1syGRX3AtQYOMc4Y1WGoeZJmMlvKj2ZqqXNkcWi2DS
- IQEWB0uW6CqFsBBIMGDa+6OzdaVO/uAVXWDWml02Men3CILdI1MbVjoh8ECqYUY7OQ+JJvNN
- vnliuq5WM3Ghd3jg/LZZrxXjdIginRHFQCjIJYLKpLZWm1/iDFedcfzqRNYmTtqscdCNHW41
- oT3Z7BmO9xwdjuwBS6nmS6JJwkbf5Ot2QR4pB/DRU7ZwjT1qHe+9r9gF32wXVQatHNGK/VVu
- sfwOnkdxCWkp/qb2gdQRmZh+SedStWshigH6sNfuHBloF/q+hjMRc8b2m326OZdrbSHwY1Sz
- vti8Hn7n8NjdHO9LKB7BIdjkA9DA5WsqOuVCzsFNBFVDXDQBEADNkrQYSREUL4D3Gws46JEo
- Z9HEQOKtkrwjrzlw/tCmqVzERRPvz2Xg8n7+HRCrgqnodIYoUh5WsU84N03KlLueMNsWLJBv
- BaubYN4JuJIdRr4dS4oyF1/fQAQPHh8Thpiz0SAZFx6iWKB7Qrz3OrGCjTPcW6eiOMheesVS
- 5hxietSmlin+SilmIAPZHx7n242u6kdHOh+/SyLImKn/dh9RzatVpUKbv34eP1wAGldWsRxb
- f3WP9pFNObSzI/Bo3kA89Xx2rO2roC+Gq4LeHvo7ptzcLcrqaHUAcZ3CgFG88CnA6z6lBZn0
- WyewEcPOPdcUB2Q7D/NiUY+HDiV99rAYPJztjeTrBSTnHeSBPb+qn5ZZGQwIdUW9YegxWKvX
- XHTwB5eMzo/RB6vffwqcnHDoe0q7VgzRRZJwpi6aMIXLfeWZ5Wrwaw2zldFuO4Dt91pFzBSO
- IpeMtfgb/Pfe/a1WJ/GgaIRIBE+NUqckM+3zJHGmVPqJP/h2Iwv6nw8U+7Yyl6gUBLHFTg2h
- YnLFJI4Xjg+AX1hHFVKmvl3VBHIsBv0oDcsQWXqY+NaFahT0lRPjYtrTa1v3tem/JoFzZ4B0
- p27K+qQCF2R96hVvuEyjzBmdq2esyE6zIqftdo4MOJho8uctOiWbwNNq2U9pPWmu4vXVFBYI
- GmpyNPYzRm0QPwARAQABwsF2BBgBCgAgAhsMFiEEm9B+DgxR+NWWd7dUG5NDfTtBYpsFAmna
- YUkACgkQG5NDfTtBYptX+BAApg32CkxwNucNEi8WfWA8oKkW0y8YDuY6ORMo9FWNGiT/OTy0
- vyJrLocrpn86zwfjVp+eCrssPYh8eqJfnWqmYv6ACQtHPYzPZQ3mSo8H97Z01oUxITzCxpXm
- ZkLgPIqtDPcC2E3dPM/fVxcyowM8XsaMA9wcsaUYrta8toOq2b9tKcjleKMfMrm0gQ9u7wUc
- QbLkwj6TCLOwucb07GXzLTNF9PZmaDUpKAZjMjmrW+le+SFvQbhamx0rxLWPR0NWntXpbCn+
- +ACch03p/JyTBVktxFsFyCt7pTPE1kEaeuXBTe/a2D9iQvRxRW19LvuO2e59/u1wYUiH/orz
- wbIC2S4dBsPAPihL3ztOU1yE86GPyQtSE0kU+/7snnLt4QGi6PChf3t5gnNjAzjUUovO8rgI
- c+5yN5heq5loYHgK6OQ9OlHzsPHO9e9MOQcKlFycs1pyijFGzDwdNUm/SchK8iWT2QApTx4A
- K9bCVaboTA2T77QYkRcRJYSsO1alGX0ome/hMLD1daXlkrNUp1HWa3K4iytLRXjCSIorWiGs
- n+q3krnpXu3TFkA8qtOFZMdnIiFuiq1yLT8hptsV5xh1TA2nsVvSYiaCr3q4s4BKjS/KrLDb
- qoxzw8ISjdUp4pA85vb6YLCmb39NgidD+7PmAr65lBNveIFynTgsja1rRQ4=
-In-Reply-To: <20261214-rcg-v7-v13-1-be20967942fe@163.com>
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 7bit
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <ax79WYTauqjMj790@willie-the-truck>
 
-On 14/12/2026 09:03, Yong Zhang wrote:
-> The DSI hosts on sm8550, sm8650 and sar2130p can take the DISPCC byte and
-> pixel source clocks plus the PHY PLL clocks, and reparent the source
-> clocks once the PHY has been enabled.  Add those clocks as optional
-> clocks for these compatibles.
+On Sun, Dec 13, 2026 at 08:17:29PM +0000, Will Deacon wrote:
+> > Reviewed-by: Catalin Marinas <catalin.marinas@arm.com>
 > 
-> Both forms stay valid: the legacy six-clock form with
-> assigned-clock-parents, and the new ten-clock form which does not need
-> them.  The clocks property accepts exactly one of the two counts, so a
-> partial list is rejected.
-> 
-> The assigned-clocks description still applies to the legacy form, so it
-> is left unchanged.
+> Can you link to that review please? I can't find it in my inbox.
 
-7 patchsets within 8 hours, all incorrectly addressed.
+Sure, note that I have reworked the commit message as suggested:
 
-STOP! Damn STOP!
+  https://lore.kernel.org/linux-arm-kernel/avNjcKtuQkZW0_Sr@arm.com
 
-Please use scripts/get_maintainers.pl to get a list of necessary people
-and lists to CC. It might happen, that command when run on an older
-kernel, gives you outdated entries. Therefore please be sure you base
-your patches on recent Linux kernel.
-
-Tools like b4 or scripts/get_maintainer.pl provide you proper list of
-people, so fix your workflow. Tools might also fail if you work on some
-ancient tree (don't, instead use mainline) or work on fork of kernel
-(don't, instead use mainline). Just use b4 and everything should be
-fine, although remember about `b4 prep --auto-to-cc` if you added new
-patches to the patchset.
-
-You missed at least devicetree list (maybe more), so this won't be
-tested by automated tooling. Performing review on untested code might be
-a waste of time.
-
-Please kindly resend and include all necessary To/Cc entries.
-
-Best regards,
-Krzysztof
+-- 
+Pierre
