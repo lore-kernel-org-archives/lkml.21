@@ -1,68 +1,62 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=117.135.210.3
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797212987;
-	b=Cammd7U8gFFtijF84j87gvNn6CFyjtGdh2YLj6VtKFPVqZrwVaJmIV6mJjkbP2pczeBV
-	 kIPWRKQsp5rr4kuLsVWrtUHlhunFmYwyMFlhecWkOcKSkDBD6G7mehYWNPcQ1rvbxBeST
-	 lKbXCP6XBnaFio0CGSGZLU4KRe/Aq9MynV/Wots3W00JesClxRrVims2TbO+yhKkSMp+D
-	 VUePfbmuT3h4K282W096fx4yY6qLgewzQ1bOHAzIFbpz5Cuc5dIvtW/j1KvQY2+767kT4
-	 Rt7ObD8FybNsZEzkrMe1akjaVs0jQPXW/Bsr9bhkcJXGmhYDxM9x9nktWoDsX3lbgPA==
+	t=1797213024;
+	b=C28mzhutFnBn3QFSXIYGOkD9leTaO70iVezE5R927rh1A7tCj1xL60w5TY4hcVma7fKs
+	 eA03FNzxUEF+KZza+vvnRX42SxVA9T9mB1QKRej2sBCfdDCiZBX8TY/9YstnMtXeT7YIp
+	 sBN8ltBWw0D0JTQZ84Nuc/rlcErTKO+7NLOMhH7SX/+0tnWyuIMo0meLAAQ5YwOZRd6X4
+	 y0wxLKpQZof9mhTN+VEivcgzQVNz7rPSTPeS6HmU9zDZf0wdlwdRVQ44QhuWxOHkD90ko
+	 Z01tp3Pd24/EmQLMF3t1jiq1TceQZN3aq6gfBP70IHP9CEjHiNoV2puh81fVTDls5Fg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797212987;
-	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
-	 Message-Id:X-Mailer:MIME-Version:Content-Transfer-Encoding:
-	 X-CM-TRANSID:X-Coremail-Antispam:X-CM-SenderInfo;
-	bh=lhPzBnAIoen68J+fvvMTU8X010BxX6rRxuG2f1MT/Jw=;
-	b=givioMYADGqWssGM9YluihREmuPzqfRJ2zTfXo3z1zwwoNjW79nlKH00eiF0NB17YblZ
-	 YNCOlfCmlIEPvibYC0GXYU9SkpGV/hRZgmrO/Yi8FZbCmCxhXA+bjcAFU3AAjkRi1/7y6
-	 m+DzPTChKcudpMSbFs1g68n5d4WP9d6S5h35g0ze4VA615krKoaPtjffNfo87F+psI0+A
-	 nDlh5EhAMvETQaAu0QkEeiF1DddoXH+U7etH07frtZP0ATu6TZuDCDAefTbmUsvSVkDeI
-	 AI1Iq2VbDzK1FdI7GniwnSTpf1le6SyAz49LUYZ/2lHFthVOtRnYpF+5BoINPq/EAsA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797213024;
+	h=Received:DKIM-Signature:Received:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To:
+	 X-Cookie;
+	bh=SKInqKg8FL/rDh0W9+J4Xrfe92ZfFq9hEuB0F1B5bdw=;
+	b=T6vwvH29lSTlS+GAii/CT88MgTFHIYfMkPUE2kXmFnUtG2dCH5Uq+mhsshly42F3IVqk
+	 LiMRqJb9LKO9rSev5czaSdG0B0tAL++RrpQcOyoj6TiCaGeHQjffCOHEyGczYaQMcc+XT
+	 1mOw1UHLxzUclkQ6BJHdqHIxWAtSfPSyb/69islAGgO8gFXrrfZz/nyqO/QSrlWsw4YW4
+	 gVZkb66bHI2mQLrZo4Ht8qbT7IuOCmQp3wQPWnIQpwLT0lD3jVP0/xr3l6LEGw6L+paS2
+	 hA4j7MNkhHPdYEa0bjJTszOR7KYUrQm7jvgKE9VXOekqVa2QSUASUHK4ZYJqhf1R+Tw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=163.com;
-	spf=pass smtp.mailfrom=163.com;
-	dkim=pass header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=lxOR2Jzp;
-	arc=none smtp.remote-ip=117.135.210.3
-Received: from m16.mail.163.com (m16.mail.163.com [117.135.210.3])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=FuIKuecX;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C81AC606A31D;
-	Mon, 14 Dec 2026 01:49:43 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C81AC606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=163.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=163.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A09DA606A31D;
+	Mon, 14 Dec 2026 01:50:24 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=lxOR2Jzp
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=163.com;
-	s=s110527; h=From:To:Subject:Date:Message-Id:MIME-Version; bh=lh
-	PzBnAIoen68J+fvvMTU8X010BxX6rRxuG2f1MT/Jw=; b=lxOR2JzpJY38Ejhopw
-	iHlt21QRWq5Wc1I6xzjh+3b8TFGJgRfcXuwzMkk+4YYYMfSxQ3VicxbE7iK4bvd2
-	if16I3ltKtYGwif2YC/RVWbEm9QKd7dDsCw26+BTSbfk5Sh2MDQ2JgLmfoAYkFDo
-	laAbA3/c00G9msjjLiviAoKAY=
-Received: from q.localdomain (unknown [])
-	by gzga-smtp-mtada-g0-2 (Coremail) with SMTP id _____wBnQyAESx9reXhdOg--.39377S2;
-	Mon, 14 Dec 2026 09:48:53 +0800 (CST)
-From: XinCheng Wang <guomin16600@163.com>
-To: Liam Girdwood <lgirdwood@gmail.com>,
-	Peter Ujfalusi <peter.ujfalusi@linux.intel.com>,
-	Bard Liao <yung-chuan.liao@linux.intel.com>,
-	Daniel Baluta <daniel.baluta@nxp.com>
-Cc: Kai Vehmanen <kai.vehmanen@linux.intel.com>,
-	Pierre-Louis Bossart <pierre-louis.bossart@linux.dev>,
-	Vijendar Mukunda <Vijendar.Mukunda@amd.com>,
-	Mark Brown <broonie@kernel.org>,
-	Jaroslav Kysela <perex@perex.cz>,
-	Takashi Iwai <tiwai@suse.com>,
-	sound-open-firmware@alsa-project.org,
-	linux-sound@vger.kernel.org,
-	stable@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
-	Bin Yu <byu@xidian.edu.cn>,
-	Shuo Qin <23159100078@stu.xidian.edu.cn>
-Subject: [PATCH] ASoC: SOF: Intel: Pair platform ops initialization with cleanup
-Date: Mon, 14 Dec 2026 09:48:52 +0800
-Message-Id: <20261214014852.27651-1-guomin16600@163.com>
-X-Mailer: git-send-email 2.34.1
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=FuIKuecX
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 0422A1F00936;
+	Mon, 14 Dec 2026 01:50:24 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797213024;
+	bh=SKInqKg8FL/rDh0W9+J4Xrfe92ZfFq9hEuB0F1B5bdw=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=FuIKuecXd9XTsTjuKwH4hGA+iLOxwYO7UppGsljWRHFC/9d7Q5cjSxwTEVg1byQ/r
+	 eUIeONvi+7FyXvQoLazqHSp6uZ0DAOM4/xJ/YNLJJmS1bxuT473fGYSK6mhGuzQHyv
+	 /aVPov26EUyup6QDupv+lr7821sQlSCARYAnIgAcrhYr3XwZS4e6zKXLKtuU44gad+
+	 bMg7elWUlwRbrl4es1P69BdFbPpZVLpavkfHWX1e1CD3kfngtkrbyc/9EN8Y/43MdO
+	 gXRwznFG7qDRtIozKbAI8EtVmkM/jxuL19pmXnLK/eCcvflfm+CeiBMbGhLGahBRfT
+	 3KG9m6cL5FL8Q==
+Received: by traversing.sirena.org.uk (Postfix, from userid 1000)
+	id 8046C37FF9D7; Mon, 14 Dec 2026 01:50:20 +0000 (GMT)
+Date: Mon, 14 Dec 2026 01:50:20 +0000
+From: Mark Brown <broonie@kernel.org>
+To: Will Deacon <will@kernel.org>
+Cc: Catalin Marinas <catalin.marinas@arm.com>,
+	Shuah Khan <shuah@kernel.org>, mark.rutland@arm.com,
+	kernel-team@android.com, Marc Zyngier <maz@kernel.org>,
+	Oliver Upton <oupton@kernel.org>, Fuad Tabba <fuad.tabba@linux.dev>,
+	Lorenzo Stoakes <ljs@kernel.org>, linux-kernel@vger.kernel.org,
+	linux-arm-kernel@lists.infradead.org,
+	linux-kselftest@vger.kernel.org
+Subject: Re: [PATCH v2 00/11] kselftest/arm64: Add coverage of interactions
+ with KVM to fp-stress
+Message-ID: <6b0178c3-f455-4417-bf55-2a225c7c8788@sirena.org.uk>
+References: <20261105-arm64-fp-stress-kvm-v2-0-81a5172468f0@kernel.org>
+ <179710104258.2795047.9674963313956268958.b4-ty@kernel.org>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -72,88 +66,58 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-X-CM-TRANSID:_____wBnQyAESx9reXhdOg--.39377S2
-X-Coremail-Antispam: 1Uf129KBjvJXoWxXw13Gr43XrWrGr43tw1kZrb_yoW5AFW7pF
-	1DXrn5WrZ8Wr4YkF45J3WUGF1jkF9xCw43Wr98W3sxCF43XrWvga17trWUCFWrGrW8C3WS
-	va4rAay7J398ArDanT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
-	9KBjDUYxBIdaVFxhVjvjDU0xZFpf9x07UiBMNUUUUU=
-X-CM-SenderInfo: 5jxrzxbqrwliqq6rljoofrz/xtbC7AV2PGsfSwVgcQAA3I
+Content-Type: multipart/signed; micalg=pgp-sha512;
+	protocol="application/pgp-signature"; boundary="bSxKquQE6go9uvXZ"
+Content-Disposition: inline
+In-Reply-To: <179710104258.2795047.9674963313956268958.b4-ty@kernel.org>
+X-Cookie: snafu = Situation Normal All F%$*ed up
 
-The LNL, PTL, WCL and NVL descriptors use sof_mtl_set_ops() to
-allocate IPC4 firmware data. Since this allocation is no longer
-device-managed, the driver must free it explicitly. Without an
-ops_free callback, sof_ops_free() leaves the allocation behind on
-probe failure and device removal.
 
-Use hda_ops_free as on MTL. This also covers PTL-H, which shares the
-PTL descriptor, and NVL-S, which has its own descriptor.
+--bSxKquQE6go9uvXZ
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
 
-Fixes: 9b6896538ea7 ("ASoC: SOF: Intel: Do not use resource managed allocation for ipc4_data")
-Cc: stable@vger.kernel.org
-Co-developed-by: Bin Yu <byu@xidian.edu.cn>
-Signed-off-by: Bin Yu <byu@xidian.edu.cn>
-Co-developed-by: Cheng Wen <wencheng@xidian.edu.cn>
-Signed-off-by: Cheng Wen <wencheng@xidian.edu.cn>
-Signed-off-by: XinCheng Wang <guomin16600@163.com>
----
- sound/soc/sof/intel/pci-lnl.c | 1 +
- sound/soc/sof/intel/pci-nvl.c | 2 ++
- sound/soc/sof/intel/pci-ptl.c | 2 ++
- 3 files changed, 5 insertions(+)
+On Sun, Dec 13, 2026 at 01:22:37PM +0000, Will Deacon wrote:
 
-diff --git a/sound/soc/sof/intel/pci-lnl.c b/sound/soc/sof/intel/pci-lnl.c
-index acb4429df9ecf64f26f49d107e88fd4ea94c6c4e..5e212b6b3acd3a7190211cc1bc796353066a7412 100644
---- a/sound/soc/sof/intel/pci-lnl.c
-+++ b/sound/soc/sof/intel/pci-lnl.c
-@@ -56,6 +56,7 @@ static const struct sof_dev_desc lnl_desc = {
- 	.nocodec_tplg_filename = "sof-lnl-nocodec.tplg",
- 	.ops = &sof_lnl_ops,
- 	.ops_init = sof_lnl_ops_init,
-+	.ops_free = hda_ops_free,
- };
- 
- /* PCI IDs */
-diff --git a/sound/soc/sof/intel/pci-nvl.c b/sound/soc/sof/intel/pci-nvl.c
-index bb3c29ef547773a2b598c0f7afb44bc178667212..b292b2568f323ce5fdfbca5a615ecda5610f5e2a 100644
---- a/sound/soc/sof/intel/pci-nvl.c
-+++ b/sound/soc/sof/intel/pci-nvl.c
-@@ -54,6 +54,7 @@ static const struct sof_dev_desc nvl_desc = {
- 	.nocodec_tplg_filename = "sof-nvl-nocodec.tplg",
- 	.ops = &sof_nvl_ops,
- 	.ops_init = sof_nvl_ops_init,
-+	.ops_free = hda_ops_free,
- };
- 
- static const struct sof_dev_desc nvl_s_desc = {
-@@ -84,6 +85,7 @@ static const struct sof_dev_desc nvl_s_desc = {
- 	.nocodec_tplg_filename = "sof-nvl-nocodec.tplg",
- 	.ops = &sof_nvl_ops,
- 	.ops_init = sof_nvl_ops_init,
-+	.ops_free = hda_ops_free,
- };
- 
- /* PCI IDs */
-diff --git a/sound/soc/sof/intel/pci-ptl.c b/sound/soc/sof/intel/pci-ptl.c
-index 9cb785ef763f635ea8508165d0a5a8d8964ac636..ef140f0cec76b0e789103804c11064c5a56b777d 100644
---- a/sound/soc/sof/intel/pci-ptl.c
-+++ b/sound/soc/sof/intel/pci-ptl.c
-@@ -54,6 +54,7 @@ static const struct sof_dev_desc ptl_desc = {
- 	.nocodec_tplg_filename = "sof-ptl-nocodec.tplg",
- 	.ops = &sof_ptl_ops,
- 	.ops_init = sof_ptl_ops_init,
-+	.ops_free = hda_ops_free,
- };
- 
- static const struct sof_dev_desc wcl_desc = {
-@@ -84,6 +85,7 @@ static const struct sof_dev_desc wcl_desc = {
- 	.nocodec_tplg_filename = "sof-ptl-nocodec.tplg",
- 	.ops = &sof_ptl_ops,
- 	.ops_init = sof_ptl_ops_init,
-+	.ops_free = hda_ops_free,
- };
- 
- /* PCI IDs */
--- 
-2.34.1
+> I think kvm already has selftests with a harness for running guest code,
+> so it feels like we should probably leverage that for the actual
+> fp-stress extensions. It would be good to hear from the KVM folks (esp
+> Fuad), either way.
 
+I did consider this, and did actually try that way a while back.  In
+general my experience with selftests referencing code from other
+selftest suites has been that it's a relatively frequent source of
+breakage, the typical pattern is that the tree being referenced will
+make some change and not check their dependencies (or not check them in
+all configurations) leaving things broken for a while and/or making work
+for their dependencies.  That tends to bias me towards wanting a strong
+positive motivation for linking two suites.  The selftests build system
+doesn't provide much support for this either, and KVM builds it's
+selftests in a slightly unusual way too.
+
+In this specific case the actual KVM interfacing is fairly minimal and
+is a bit disjoint from what the KVM tests are trying to accomplish.
+They want to run some guest code embedded in the test program and then
+return to the host, typically with some interaction between VMM code and
+guest.  This wants to run guest code from a separate binary that ideally
+doesn't interact with anything outside itself until the host gets bored
+and kills it.  It felt like it'd be a lot more work to bring the
+fp-stress loads into a model where they play nicely with the KVM
+selftests framework, and I think you'd still end up with something that
+looks a bit weird compared to other users of that library.  There is
+duplication but I'm not sure it's in things that are likely to change
+much, and the effort in bringing the two existing sets of code together
+just didn't seem worth it.
+
+--bSxKquQE6go9uvXZ
+Content-Type: application/pgp-signature; name="signature.asc"
+
+-----BEGIN PGP SIGNATURE-----
+
+iHUEABYKAB0WIQReagvpf3TrrA7BoYYv73Ows9A4iQUCax9LXAAKCRAv73Ows9A4
+icU5AQDCfhpts6EpW0PR6GhV71S3Y3tJR3lbIZ2a3ovcatth2wD/YFbMAEd1mG1M
+BcdCl8rO5Zv3a1UlraTIg7Uz0XifWwk=
+=Y9PU
+-----END PGP SIGNATURE-----
+
+--bSxKquQE6go9uvXZ--
