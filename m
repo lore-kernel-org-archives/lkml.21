@@ -1,101 +1,58 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.48
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=113.46.200.217
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797234429;
-	b=Cw5Q30TG9OpzWqLd1lz7pj1nPMefO9LVcAsFWLOl8NoSxrzbc/u2acefzrateHDc4sy8
-	 ajF2mPGH8Wd3/xbadgp/N3SCvS+NW5N2RSGJXc/8D1GftMGqWFjbNdgq1wAXS1lK4SKZc
-	 /wT0f3oR9fKYmkFB5usngmrWLqhiemdjrmUTytqWzPYVr05Cfr6T3H9ETndlxO1CTzc1f
-	 NEy58krFWvYgBdIo+FCrUAajEubZF+Wm+RiLOuSu0ak+KUEtxxr+w9oxI/awJLrNIhpJf
-	 YTLKsl/d4IsqUwXqTtjzJCT7R0lLWCrAqdefeVBWtXv/lgBNfU0Ysh5pmEKWNtZXxIw==
+	t=1797234432;
+	b=LlpL82RMyRYxOYCiVtwNJEiDlULX0evfIKxN7QbTcQS7W0JIuJ8U35QiUU4w5JWoZetF
+	 0hT4ZwqJgX/0yqOJHDdiIazbuMoDa8/CGr+3mR6WDVKWx4FrDLZBfVNcO0SgNuxDO3AaV
+	 OOEaCLgAVVL3kW3hNPS/t/QbqZueEVCjqHphmoNllHiBrmjIJYemaBoSK/tysppP6oslN
+	 tIregCu0Zi6Lo7D2GQNgwo+EOuM2h/ErU4tTR8WZbhf5WlGPhbr7GQej2UFZdphtmUxC8
+	 af5UWUh/QrSoOKneezNJchO1JO2WfTcI/f7ivZBpa1KDmlzfs4IooOm/YsMcsi2fl6A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797234429;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=cqaVX7a5vBOAV6aP9ELJ6itcztj7RIrLNccWo3YgYyM=;
-	b=zc63gupMYSpwP59phzNZRjMk572V87GwHzW6qpSq3S6xBXASvLFigN75iTq2z3oggwh5
-	 zmxkzGdoL+C6pNgf8Q50sVYfCyYeRuT/u5gD7Xswe0+xOV6x97K/eu6dgOFxjftIu3+LH
-	 RGdPRCnRgd3XOf2PGyKw/e5aszVN9jCAo7j4e3klTqG3RQURrJBrtpu7w3D8Nk7m8Q4ou
-	 3koA/aBBBse3FkQUDFadWmhkL2TP701T5F/TiRU2rf0h0hivlfzvzxPyRizjQC43525cc
-	 xJo8Ba0NHWY8/FgXLxdvpug72JYlwk0/ww7G+Fpvo6Fvfsfk3/YdN5x53V0KyTdaNSQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797234432;
+	h=DMARC-Filter:dkim-signature:Received:Received:Received:Message-ID:
+	 Date:MIME-Version:User-Agent:Subject:To:CC:References:From:
+	 In-Reply-To:Content-Type:Content-Transfer-Encoding:X-Originating-IP:
+	 X-ClientProxiedBy;
+	bh=V6n7Ax5TFQwDipuRoK4hFmbWs+LdmGVxdbimFqntPC8=;
+	b=xOCqKNVqXsNQI/QGHgvcaOocqxkLF3h3ZhZTWwITXVwrUIV/g2D220Kgqnd0QaK5YmUt
+	 OCZvvZ1H5c88vrrAKv7HY36hB5P2Z7ogjbP45VsxvzHHKM4qQ0Jf1rY9euRIV6uWh7ra4
+	 TOpnpu58vVimq5V10ATNwRslPxDdPTPeKxT7oHz7M4veFKCeRht0RPbrNrLZfelyRLexz
+	 UwvpnyJUVHMnpCExH1uM0PbgyBiFkHGyK/jzTegBN5yS5VZKxZ8OXQ/Z30idoPWyWIBam
+	 XXTZvM8O9md4iKrkMujBhXVm+72zXqNPoWl3NG4uKOcdegod1vUDT97ZLUZz2RWg7iQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=IVPnKdFr;
-	arc=none smtp.remote-ip=209.85.221.48
-Received: from mail-wr1-f48.google.com (mail-wr1-f48.google.com [209.85.221.48])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	dmarc=pass header.from=huawei.com;
+	spf=pass smtp.mailfrom=huawei.com;
+	dkim=pass header.d=huawei.com header.i=@huawei.com header.a=rsa-sha256 header.s=dkim header.b=Rrc76Vmh;
+	arc=none smtp.remote-ip=113.46.200.217
+Received: from canpmsgout02.his.huawei.com (canpmsgout02.his.huawei.com [113.46.200.217])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5E60B606A33A
-	for <linux-kernel@vger.kernel.org>; Mon, 14 Dec 2026 07:47:09 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5E60B606A33A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5D437606A33B;
+	Mon, 14 Dec 2026 07:47:11 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5D437606A33B
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=huawei.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=huawei.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=IVPnKdFr
-Received: by mail-wr1-f48.google.com with SMTP id ffacd0b85a97d-4ac08f4a0b2so2057898f8f.3
-        for <linux-kernel@vger.kernel.org>; Sun, 13 Dec 2026 23:47:09 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797234428; x=1797839228; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=cqaVX7a5vBOAV6aP9ELJ6itcztj7RIrLNccWo3YgYyM=;
-        b=IVPnKdFrjiDHzYl/qdw8rA99zcsKX+OlU/OxgJC7N7zsEe9Nsvwn3qhczTUACliUdc
-         OVz9lD0X6acJ1LgYO8j1AkDj2n1CKzPB8Cw2oa1N1G6SrMwLxr9mSKQPmKf1oeGbMQqG
-         HRQCcGIvxGU6X1ERH9X61u5MrbQv8/RJyeosGccYB10m1AvGaP4nTNKnSwjq780mwdgd
-         cwhflvud92MrzIy5Pz1B+3iBRpflAHyx+PvbqZLVpAMTBCHlzw1X5U4drM2Bm4L1n8Cn
-         mSujjVmU6BqsLLx8vxP2PGAK+l5pW95jgo7SMLqeSNPn+jKcn1+nP31d6paEeyFOLZ/u
-         +e7Q==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797234428; x=1797839228;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=cqaVX7a5vBOAV6aP9ELJ6itcztj7RIrLNccWo3YgYyM=;
-        b=0e9dAD322Ey0PFaxc+TKQTxlnziOdN4Qiv3ejBfeunpTKg2XLrA3gxOfrQp2nllb4x
-         ryrHdglTVwAN6nGIXmtDx5d8GcodleOLrRiPVAOF0q5gVXU/VuTGQAJy/RsLeegT+5rP
-         AI4zrO8FaSb8JmJWHkodBCm2EMucCOce071uztdlPCiPuKrlFCDWzfzvn18Cib19FGnz
-         e70mZCN8Osr1uKw5S5tARaHOIXF8BUlt7Xl5VyUgiT/o2jqH8ZxGpBtekkwaIHGCfWwN
-         2ULivhlLQQa+M+snhnlV8MCcFG4+sfCDEcPO6FQHJMiX2OPQ5Q/wiF/i1D4N1+aTZQFP
-         rpnw==
-X-Forwarded-Encrypted: i=1; AL+hErETYoxOVJ6EuN6hQymev0LUu0D+raMEQX+th1gGHLymedeYretgchrl8FrOoB0ZmsK3OSoTVxVGdqKewtU=@vger.kernel.org
-X-Gm-Message-State: APuU4Z8KDQeEBnU1X/61p7NVpFrqV9X5TURQfbp6LeA2amadtLNcqtuH
-	SHHZVzPKyHf+Fql51LXYSDfukGRTON/Xx726F0M36XXp9ps4PfAxiPpB
-X-Gm-Gg: AZFdTZdPTIuD813enABXMV7svjwUEPGWdXgf7aZZtgEiJJrD/AeqDzqxL/QiEsm3tBv
-	i1Vk8evuS2FYHSR+HgnnCY/AUqWMLJZ9rmOTqAC6vrCdlnODheOM/sxHcaKgncps+PcWnmmvJD5
-	0xwMHthPGiTP+kSxSZZcb6ZKqJANBNYLfPanq8OmdC4jxHdPFOAyeIzh3yTBGCc7SzK+chIZ8s7
-	v10F8zHH9s0CQxm0Jw2FnbSP8vJhFJz/ff9l99z3LXs+c3nUxIIdX/zuinHJNuDHDkYLCZkq31X
-	yDXhIL5uxy7QzaKG409Z3sByBmSSYqhp2Ul2Z/CtdpIWVXBlmhkxmL2gZGYJ9KcgSEJtaZbzNWE
-	LpluLALdDLjE4LMOK/f+gHe5P8hi3gzA5Z8spw5HY532ACuxhXxfW+2gKbkb/oxxxax8bZzhpSX
-	WJhWUVNtzxNks7MO3HYYxbWLpj4sxDLd7SNAoEnxgf3+Pgi2KDuT4rINu7xoKbydImEITKOKCzo
-	g8f9q2lXTtBAcjhfFS2borgsn6wVLp0ErpQYr0nUJDuqG0D4DmblLbe3seYLtKCWXMsQ7jN+ZnF
-	ecBxvDHGnNCXQhTodGa7vWVzrsyDsmIeUnl0CaA9zLlroLUjSNqIDWFWqOXQQ1whwJ1IRHg0jyc
-	1CGoVwdwn5lmAX6ky4fO8i6OFC9I39EuYqWcL7VkBEbFHK8C0nDueZpfltFKPcfoEhq2Cr4x+yb
-	kBIhmJVnuq6V+M/+3D
-X-Received: by 2002:a05:600c:4e89:b0:4b7:6942:39bf with SMTP id 5b1f17b1804b1-4bc368a6145mr93517895e9.28.1797234427681;
-        Sun, 13 Dec 2026 23:47:07 -0800 (PST)
-Received: from navid-pc ([2a01:4b00:a856:6220::a10])
-        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bc2a4d8dacsm220062245e9.15.2026.12.13.23.47.07
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sun, 13 Dec 2026 23:47:07 -0800 (PST)
-From: Navid Ghahremani <ghahramani.navid@gmail.com>
-To: Linus Walleij <linusw@kernel.org>
-Cc: =?utf-8?q?Stefan_D=C3=B6singer?= <stefandoesinger@gmail.com>,
-	linux-arm-kernel@lists.infradead.org,
-	devicetree@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
-	arnd@arndb.de,
-	linux@armlinux.org.uk,
-	robh@kernel.org,
-	krzk@kernel.org
-Subject: Re: [PATCH 09/24] gpio: Add ZTE ZX279128S GPIO driver
-Date: Mon, 14 Dec 2026 07:47:06 +0000
-Message-ID: <20261214074706.1277649-1-ghahramani.navid@gmail.com>
-X-Mailer: git-send-email 2.56.1
-In-Reply-To: <CAD++jL=TeOkPDq+xwGdUHdvJx31VtvGR9X53wJS0r0J9s2yLqw@mail.gmail.com>
-References: <20261010130024.177503-1-ghahramani.navid@gmail.com> <20261010130024.177503-10-ghahramani.navid@gmail.com> <aV_PM_GzRW6aLmK6NF7ttw@gmail.com> <CAD++jL=TeOkPDq+xwGdUHdvJx31VtvGR9X53wJS0r0J9s2yLqw@mail.gmail.com>
+	dkim=pass (1024-bit key) header.d=huawei.com header.i=@huawei.com header.a=rsa-sha256 header.s=dkim header.b=Rrc76Vmh
+dkim-signature: v=1; a=rsa-sha256; d=huawei.com; s=dkim;
+	c=relaxed/relaxed; q=dns/txt;
+	h=From;
+	bh=V6n7Ax5TFQwDipuRoK4hFmbWs+LdmGVxdbimFqntPC8=;
+	b=Rrc76VmhNO8GXzxZl6PM8B4TUpwyeBD/ClIUAohRt25kXbwsUCNVLpAX++L57Hk5wzK6zz3iH
+	Zrvo+kFcy3toF9bE7ZxgPNSoZzBNkI0uadK1XivSZHnyA+5JaVXxdTztGEohK70loZ8SbJKV8QY
+	BlBOpo3qHfmznXjyilCNpYk=
+Received: from mail.maildlp.com (unknown [172.19.162.197])
+	by canpmsgout02.his.huawei.com (SkyGuard) with ESMTPS id 4jnsfW1ByGzcb1P;
+	Mon, 14 Dec 2026 15:45:23 +0800 (CST)
+Received: from kwepemk200008.china.huawei.com (unknown [7.202.194.74])
+	by mail.maildlp.com (Postfix) with ESMTPS id 82C1E4057D;
+	Mon, 14 Dec 2026 15:47:03 +0800 (CST)
+Received: from [10.67.110.68] (10.67.110.68) by kwepemk200008.china.huawei.com
+ (7.202.194.74) with Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.2.2562.56; Mon, 14 Dec
+ 2026 15:46:59 +0800
+Message-ID: <e49c49f1-c63d-4c93-b19f-5a93e96b7b45@huawei.com>
+Date: Mon, 14 Dec 2026 15:46:58 +0800
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -105,29 +62,96 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH v9 00/11] kexec: Rework segment loading and fix CMA
+ retries
+To: Mike Rapoport <rppt@kernel.org>
+CC: <catalin.marinas@arm.com>, <will@kernel.org>, <mark.rutland@arm.com>,
+	<chenhuacai@kernel.org>, <kernel@xen0n.name>, <maddy@linux.ibm.com>,
+	<mpe@ellerman.id.au>, <npiggin@gmail.com>, <chleroy@kernel.org>,
+	<ritesh.list@gmail.com>, <sshegde@linux.ibm.com>, <pjw@kernel.org>,
+	<palmer@dabbelt.com>, <aou@eecs.berkeley.edu>, <alex@ghiti.fr>,
+	<tglx@kernel.org>, <mingo@redhat.com>, <bp@alien8.de>,
+	<dave.hansen@linux.intel.com>, <hpa@zytor.com>, <robh@kernel.org>,
+	<saravanak@kernel.org>, <akpm@linux-foundation.org>, <baoquan.he@linux.dev>,
+	<pasha.tatashin@soleen.com>, <pratyush@kernel.org>, <ben@cressey.dev>,
+	<leitao@debian.org>, <mpilaniy@redhat.com>, <yeoreum.yun@arm.com>,
+	<coiby.xu@gmail.com>, <Yeking@Red54.com>, <prudo@redhat.com>,
+	<bradley.morgan@linux.dev>, <sourabhjain@linux.ibm.com>, <blum@kernel.org>,
+	<hbathini@linux.ibm.com>, <qirui.001@bytedance.com>,
+	<hui.wang@canonical.com>, <sohammetha01@gmail.com>, <guoren@kernel.org>,
+	<gaohan@iscas.ac.cn>, <ionut.nechita@windriver.com>,
+	<vishal.l.verma@intel.com>, <seanjc@google.com>, <ardb@kernel.org>,
+	<arnd@arndb.de>, <tzimmermann@suse.de>, <kas@kernel.org>,
+	<rick.p.edgecombe@intel.com>, <mhklinux@outlook.com>, <piliu@redhat.com>,
+	<shradhagupta@linux.microsoft.com>, <thuth@redhat.com>,
+	<ebiggers@kernel.org>, <me@linux.beauty>, <mclapinski@google.com>,
+	<graf@amazon.com>, <tangyouling@kylinos.cn>, <x86@kernel.org>,
+	<linux-arm-kernel@lists.infradead.org>, <loongarch@lists.linux.dev>,
+	<linuxppc-dev@lists.ozlabs.org>, <linux-riscv@lists.infradead.org>,
+	<linux-kernel@vger.kernel.org>, <devicetree@vger.kernel.org>,
+	<kexec@lists.infradead.org>
+References: <20261127100925.3019877-1-ruanjinjie@huawei.com>
+ <179717188470.3624414.12619726060857444333.b4-review@b4>
+From: Jinjie Ruan <ruanjinjie@huawei.com>
+In-Reply-To: <179717188470.3624414.12619726060857444333.b4-review@b4>
+Content-Type: text/plain; charset="UTF-8"
 Content-Transfer-Encoding: 8bit
+X-ClientProxiedBy: kwepems100002.china.huawei.com (7.221.188.206) To
+ kwepemk200008.china.huawei.com (7.202.194.74)
 
-Hi Linus, Stefan,
 
-The interrupt registers of the old zx GPIO driver work on the
-zx279128s. I tested it on my H3600 on v7.4-rc1, booted from RAM.
 
-First by hand on all banks. With a level interrupt armed that matches
-the current level of a line, its bit shows up in MIS at 0x30 and the
-GIC sees the bank's interrupt pending. Banks 0 to 3 are GIC SPI 14 to
-17, one interrupt per bank. Writing the bit to IC at 0x34 clears both.
-Banks 4 and 5 read as zero and ignore writes, so they do not seem to
-exist on this chip.
+在 2026/12/13 22:24, Mike Rapoport 写道:
+> Hi Jinjie,
 
-Then I ported the irq_chip part of gpio-zx.c onto the gpio-generic
-based driver, as an immutable irq_chip with the interrupt optional in
-the binding. With gpio-keys on interrupts instead of polling, the WPS
-and LED buttons on bank 0 and the Wi-Fi button on bank 3 each gave one
-press and one release event.
+Hi Mike,
 
-That will be in the GPIO series after the base series, so the next
-version of the GPIO driver keeps gpio-generic and adds the interrupts
-on top.
+> 
+>> ARM64, LoongArch, RISC-V, x86 and Powerpc build the elf core header
+>> and place it together with the initrd and the DTB with almost identical
+>> code.
+>>
+>> This series reworks that path into common helpers that the architectures
+>> reuse, and fixes the CMA page and elf core header leaks in the arm64
+>> and LoongArch placement retry loops.
+>>
+>> The patch organization is as follows:
+>>
+>> - Patch 1 moves the release of the elf core header into the generic
+>>   post-load cleanup, so that the architectures no longer free it
+>>   themselves.
+>>
+>> - Patch 2 adds the common helpers for reuse.
+>>
+>> - Patches 3-7 convert arm64, LoongArch, RISC-V, X86 and Powerpc to
+>>   reuse the common helpers
+>>
+>> - Patches 8-11 fix the CMA pages leaked by the retry loops and
+>>   the loop that makes no progress
+>>
+>> Tested with kexec_file_load() on arm64, LoongArch, RISC-V, X86 and
+>> Powerpc under QEMU, including the CMA retry paths, loading a crash
+>> kernel and booting the second kernel, with the agent help.
+>>
+>> This series is also available at:
+>>         https://github.com/ruanjinjie-eng/linux/tree/kexec_rework_cma_bugfx_v9
+> 
+> I didn't dig into all the details yet, but the approach seems good to
+> me.
+> 
+> There are a few nits in some patches and they are still missing acks
+> from arch maintainers.
 
-Best regards,
-Navid
+In my opinion, the main issue is the inaccurate bugfix no_cma comments.
+The discussion in v8 has determined that the elf core header reservation
+keeps in architecture (generalize it when do ARM64 crash hotplug). I
+will chase the arch maintainer to give some acks.
+
+Link: https://lore.kernel.org/all/awgmlnibFRpjgG2a@kernel.org/
+
+Thanks,
+Jinjie
+
+> 
+
