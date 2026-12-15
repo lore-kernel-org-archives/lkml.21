@@ -1,100 +1,96 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=195.135.223.131
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797346587;
-	b=cy73XRjigFb5GB4pBjVPfM1ShqEoM1Cos9ClF6tDECNw8wL96jQjj40/0vv2p/s4Nlgf
-	 YNvfQzQaprAaBIXmmNjFA701/4q26OuZjmjvj9dHrPd5xcJqCSnqqoXtEPSqfYI5RQEvb
-	 Z8R3eommAcmSRz2TZrtAQGQfcMvjzjkEwUWcfqSCRZs2CyGH7LM6Uy4ZqEa4xATiLhBMV
-	 Ixj5/oAt1317uY/3hj+CQlRP2razBP+VLWDY2Oveqs9ZvWu79n0y7pJ0IhB9opDVqdGMp
-	 Y3MgQfiioKdBm8BiOEFkJJrrB1EzYzGNYCJDRp2Yj9NE0hzwztD0iUeCof8grPiuvlQ==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797346587;
-	h=DMARC-Filter:Received:DKIM-Signature:DKIM-Signature:Received:
-	 Received:From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:
-	 References:MIME-Version:Content-Transfer-Encoding:X-Spam-Flag:
-	 X-Spam-Score:X-Spamd-Result:X-Spam-Level;
-	bh=2ybR/tYPBApeAVhnrByP/uLyvMT09WYtn1J0E6eR8Qg=;
-	b=3v9aLa/oBsh5jKr8v1P2HY8uRRpxnsDLKZj5jCZOmdhyQhZ7KSIN/Sxmnrw9AgzO8H+u
-	 OLLiCcgDOrM2Ger6EFKmz0V5tznS1CWOhdmEL0XQGKKKwacbvEGBFeDj8K+Pbln9jCwB4
-	 KNTK5fVKqaWb6oiINXTtINzmWFn3wShrq0+WQfWzz4ojqPDG0BJB4IaR3c0Q7JZWHkgPQ
-	 Qj6tZf2EP2iYLQ3hkYP4/+zaGzkUMXTSmrSNkTfwylPz+XZg60f054tO096lZtr2BQ/E0
-	 qvBgvAQZJov8uMoqbFaapUniRfcJoSTH25unuGAVJ/cYnAj3RiZz0k8U4o+fnqdxKEw==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=suse.com;
-	spf=pass smtp.mailfrom=suse.com;
-	dkim=pass header.d=suse.com header.i=@suse.com header.a=rsa-sha256 header.s=susede1 header.b=e2PV7S2T;
-	dkim=pass header.d=suse.com header.i=@suse.com header.a=rsa-sha256 header.s=susede1 header.b=K1fcwgSf;
-	arc=none smtp.remote-ip=195.135.223.131
-Received: from smtp-out2.suse.de (smtp-out2.suse.de [195.135.223.131])
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.83.14
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1797346626;
+	b=B2ZJ0JTbA7CO7KaRCm3JIObllvjutD0OVPXlGDfAsu1u1Fo02dD76TT88SJNu9hD5Ir8
+	 eBzvA60WAzchhZFW6RXg3xJCxbeLMwBYiEHcabc8CN3UtLpii834AmyEfjcBaejyDMdJh
+	 QCQfI91srhOqGP7GQaYB9BIom+DTQDGHpTRE38ctLs3AiyaFq2ptrharDXUsyLf3KbfOb
+	 Pdxti5dO2YCc4AJD49Ms90CeSs9fdOK3HCuyu9qOTiwVvPwqjouc8f+B2g/XowPCiI3bE
+	 kQ4ALyKRYn4VV9B6L+MyZV0gNTr2JxfYGbI/vwRh/vPAAKEt9ZGcqBo7+Cov7IHf0Qg==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797346626;
+	h=DMARC-Filter:DKIM-Signature:Received:Received:Date:From:To:Cc:
+	 Subject:Message-ID:References:Content-Type:Content-Disposition:
+	 In-Reply-To:X-ClientProxiedBy:MIME-Version:X-MS-TrafficTypeDiagnostic:
+	 X-MS-PublicTrafficType:client-request-id:request-id:
+	 X-MS-Office365-Filtering-Correlation-Id:X-MS-Exchange-SenderADCheck:
+	 X-MS-Exchange-AntiSpam-Relay:X-Microsoft-Antispam:
+	 X-Microsoft-Antispam-Message-Info:X-Forefront-Antispam-Report:
+	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
+	 X-MS-Exchange-AntiSpam-MessageData-0:X-OriginatorOrg:
+	 X-MS-Exchange-CrossTenant-Network-Message-Id:
+	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
+	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
+	 X-MS-Exchange-CrossTenant-FromEntityHeader:
+	 X-MS-Exchange-CrossTenant-Id:X-MS-Exchange-CrossTenant-MailboxType:
+	 X-MS-Exchange-CrossTenant-UserPrincipalName:
+	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
+	bh=urIAySZJ5xp1RNIrQXrZlkDCS8VKq/NW5rOWazV6DV0=;
+	b=bPZrR91BOHOibxloLjseBTQWhPTl6uJfrk7NgxvCb8zunTAcZw3jayZIAd7TLC4CBpii
+	 4yYDiWnA28QrxhmR/FEINJw/Mz4vPEsKS+pgZc9j3vr4bd5Qr26rdGPzM1THxBAZV7Yqw
+	 b5qXW/EO0GzlCG+q78Y6YhPhwUiGyYJML9OXcbiJoNhMhafbBs6OLigByudSBEq0TitwQ
+	 MuweFCIg3m1lNHG/7ZqvVZz+ZYrxtQX1TaHKKVa8iOWVAwzu8JNxAUKz+wB1tWoXCdaL8
+	 sSdaQc//Xq79UXkcrOxvHN8JtRCISYEX0hQ1b4TT26bUllRbGTqV8D9EDFiJz8GG8Zw==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=oss.nxp.com;
+	spf=pass smtp.mailfrom=oss.nxp.com;
+	dkim=pass header.d=NXP1.onmicrosoft.com header.i=@NXP1.onmicrosoft.com header.a=rsa-sha256 header.s=selector1-NXP1-onmicrosoft-com header.b=gBIwxq1S;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.83.14
+Received: from GVXPR05CU001.outbound.protection.outlook.com (mail-swedencentralazon11013014.outbound.protection.outlook.com [52.101.83.14])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2EA77606A31D;
-	Tue, 15 Dec 2026 14:56:26 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2EA77606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=suse.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=suse.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0672E606A31D;
+	Tue, 15 Dec 2026 14:57:05 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0672E606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.nxp.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oss.nxp.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=suse.com header.i=@suse.com header.a=rsa-sha256 header.s=susede1 header.b=e2PV7S2T;
-	dkim=pass (1024-bit key) header.d=suse.com header.i=@suse.com header.a=rsa-sha256 header.s=susede1 header.b=K1fcwgSf
-Received: from imap1.dmz-prg2.suse.org (unknown [10.150.64.97])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature RSA-PSS (4096 bits) server-digest SHA256)
-	(No client certificate requested)
-	by smtp-out2.suse.de (Postfix) with ESMTPS id 5FFFE1F7F7;
-	Tue, 15 Dec 2026 14:56:18 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=suse.com; s=susede1;
-	t=1797346579; h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
-	 mime-version:mime-version:
-	 content-transfer-encoding:content-transfer-encoding:
-	 in-reply-to:in-reply-to:references:references;
-	bh=2ybR/tYPBApeAVhnrByP/uLyvMT09WYtn1J0E6eR8Qg=;
-	b=e2PV7S2Tlbf/8g7J75JunIjaio5QBsjcmV+1KUgRkQwYcQETR62HnQ6G0+/QqWAKccIHuc
-	Ni5M4dJz2nG7Hi52tYTKEM/zYivi+aTnuljMGft5Fu19IUeDuZBSFBNADFrm1dm4oZgO++
-	lFkT67R078C+0DeEzPRN3w4ekxBg4E0=
-Authentication-Results: smtp-out2.suse.de;
-	none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=suse.com; s=susede1;
-	t=1797346578; h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
-	 mime-version:mime-version:
-	 content-transfer-encoding:content-transfer-encoding:
-	 in-reply-to:in-reply-to:references:references;
-	bh=2ybR/tYPBApeAVhnrByP/uLyvMT09WYtn1J0E6eR8Qg=;
-	b=K1fcwgSfhGbvBzTwQ4I14hXutWYgrH2b4c+pEg56WuBJNgnUB4yOd3NfneX5wiOBOPOlwE
-	gHo1lVYbpGkjOqm4NH6pFi/S44PPLiZnm/sAa/nToDQITyC29OVctmShreCebN2qmjSaNO
-	Ld54Wz31SjKyFVbOVUkMlkD2BpFYXeA=
-Received: from imap1.dmz-prg2.suse.org (localhost [127.0.0.1])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature RSA-PSS (4096 bits) server-digest SHA256)
-	(No client certificate requested)
-	by imap1.dmz-prg2.suse.org (Postfix) with ESMTPS id 20AD213408;
-	Tue, 15 Dec 2026 14:56:18 +0000 (UTC)
-Received: from dovecot-director2.suse.de ([2a07:de40:b281:106:10:150:64:167])
-	by imap1.dmz-prg2.suse.org with ESMTPSA
-	id mJ24AhJVIWsqegAAD6G6ig
-	(envelope-from <neelx@suse.com>); Tue, 15 Dec 2026 14:56:18 +0000
-From: Daniel Vacek <neelx@suse.com>
-To: gregkh@linuxfoundation.org,
-	Chris Mason <clm@fb.com>,
-	Josef Bacik <josef@toxicpanda.com>,
-	David Sterba <dsterba@suse.com>,
-	Sebastian Andrzej Siewior <bigeasy@linutronix.de>,
-	Clark Williams <clrkwllms@kernel.org>,
-	Steven Rostedt <rostedt@goodmis.org>,
-	Filipe Manana <fdmanana@suse.com>,
-	Omar Sandoval <osandov@fb.com>
-Cc: PeterNaulls@eaton.com,
-	neelx@suse.com,
-	stable@vger.kernel.org,
-	wqu@suse.com,
-	linux-btrfs@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
-	linux-rt-devel@lists.linux.dev
-Subject: [PATCH] btrfs: fix a livelock in wait_for_commit() on PREEMPT_RT
-Date: Tue, 15 Dec 2026 15:56:11 +0100
-Message-ID: <20261215145612.1295861-1-neelx@suse.com>
-X-Mailer: git-send-email 2.53.0
-In-Reply-To: <2026121513-creative-circus-9015@gregkh>
-References: <2026121513-creative-circus-9015@gregkh>
+	dkim=pass (2048-bit key) header.d=NXP1.onmicrosoft.com header.i=@NXP1.onmicrosoft.com header.a=rsa-sha256 header.s=selector1-NXP1-onmicrosoft-com header.b=gBIwxq1S
+ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
+ b=H7H6di4E3xaa4u5tmVjufMZAY3VjBBRuIuXxwSwzRbZD9zlas0WC5uxT2pNSad7uIQiQMi2V4be80kKRF49Ebr+BQIfum0INcCf/BeVqQ6Ax05P8Dcf2zTHrSC738s8OpVWscjl1+h2gw4VLjDv4kbVYUhOuf8cugaOY2hCtccHlEG1xvsnedq0iRmdmyrWvfSdNrGlxC8BwuLHmwGqH9rpcrcpwCx494soE13Y+jso9D75m2+3Zf2k7c46FlTyLAdK40pbZ5Muk/yrPz/h0Grvk7qe65vBsZIlsgqjsfQexadfMdJXC2jWqBZLM33KIhqe/hSJJYFdZYNZ6kAPd6A==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
+ s=arcselector10001;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
+ bh=urIAySZJ5xp1RNIrQXrZlkDCS8VKq/NW5rOWazV6DV0=;
+ b=dv0SeohMD5TVGoWWL1BPAGg31OR8NXAg+Oetz79A0wWK9ThJpEXAg8jcTMNMhWeXPN8SeHQwA6H10A6BF2yLMSS6Z7ELazQrqGxXpt9OsvCjBqBvwldmiB1Wbojqf3lJLjKdXsgm8d9nTvC/kxN5R/mr4XW11mDYtD0412aAGTRW4ZAp38bzlgAhfOKWuaqc0bCpnkcItl/lcHRyVnFzfNJzNhPppJgXpQweUmdesQ3FK3vAuJJZgVk6SvhHGoFWEGoxPgQpDtZiSTIEthYgfuN8+bhrhbbrhbuQsWq1lT4GFwcf9SeTQ5aa6i+D9bX1fmwVQty0JCjJtIOZ//0WWA==
+ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
+ smtp.mailfrom=oss.nxp.com; dmarc=pass action=none header.from=oss.nxp.com;
+ dkim=pass header.d=oss.nxp.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=NXP1.onmicrosoft.com;
+ s=selector1-NXP1-onmicrosoft-com;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
+ bh=urIAySZJ5xp1RNIrQXrZlkDCS8VKq/NW5rOWazV6DV0=;
+ b=gBIwxq1SIUCIf7e618BxnMNP2hGLdX+Wrur86Qxx1AA/TRhWZh2K4AGitlH0GcF+vm/H2/WYOpicj2rBssWVlcN220PI4XOV5VH6fAKEZWWFxiV4SFKL4JO0VeX2grHNnNNJsDk9zq6E4MkY5KjUFYxRVL1mDQ/RNGVtWHR4wgyLkG0nzc+3+opOZOVWH7XmQt7/iaj5FBy0gHtxoAJ0g2ICblOrxCCyla8Dk4GTYqrpaYzPPl2rndixPYp32prdl7gd4Lywp+Yn2yO41+nGvQPwbXEohY5dafF8VeWar6thte21KtYBgFiiIsjDdfUk3Kx4O0wjiuSm3VZ7Ak45VQ==
+Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
+ header.d=none;dmarc=none action=none header.from=oss.nxp.com;
+Received: from MI3PR04MB12438.eurprd04.prod.outlook.com (2603:10a6:290:76::14)
+ by PAXPR04MB8109.eurprd04.prod.outlook.com with HTTP via P2P; Tue, 15 Dec
+ 2026 14:57:01 +0000
+Received: from MI3PR04MB12438.eurprd04.prod.outlook.com
+ ([fe80::c715:c32:8bb1:b70b]) by MI3PR04MB12438.eurprd04.prod.outlook.com
+ ([fe80::c715:c32:8bb1:b70b%4]) with mapi id 15.21.0709.014; Tue, 15 Dec 2026
+ 14:57:01 +0000
+Date: Tue, 15 Dec 2026 08:56:53 -0600
+From: Frank Li <Frank.li@oss.nxp.com>
+To: Stefan Ghetu <stefan.ghetu@nxp.com>
+Cc: Wim Van Sebroeck <wim@linux-watchdog.org>,
+	Guenter Roeck <linux@roeck-us.net>, Frank Li <Frank.Li@nxp.com>,
+	Frank.Li@kernel.org, Sascha Hauer <s.hauer@pengutronix.de>,
+	Pengutronix Kernel Team <kernel@pengutronix.de>,
+	Fabio Estevam <festevam@gmail.com>, Alice Guo <alice.guo@nxp.com>,
+	LnxRevLi@nxp.com, linux-watchdog@vger.kernel.org,
+	imx@lists.linux.dev, linux-arm-kernel@lists.infradead.org,
+	linux-kernel@vger.kernel.org, stable@vger.kernel.org
+Subject: Re: [PATCH v3 3/3] watchdog: imx2_wdt: Allow deferred probe
+Message-ID: <ayFVNcz_p67HcmUE@SMW015318>
+References: <20261215125024.2253228-1-stefan.ghetu@nxp.com>
+ <20261215125024.2253228-4-stefan.ghetu@nxp.com>
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261215125024.2253228-4-stefan.ghetu@nxp.com>
+X-ClientProxiedBy: CPH2EPF00000133.DNKP307.PROD.OUTLOOK.COM
+ (2603:10a6:388::612) To MI3PR04MB12438.eurprd04.prod.outlook.com
+ (2603:10a6:290:76::14)
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -104,160 +100,133 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-X-Spam-Flag: NO
-X-Spam-Score: -11.80
-X-Spamd-Result: default: False [-11.80 / 50.00];
-	SUSE_INTERNAL_BYPASS(-9.00)[];
-	BAYES_HAM(-3.00)[100.00%];
-	MID_CONTAINS_FROM(1.00)[];
-	NEURAL_HAM_LONG(-1.00)[-1.000];
-	R_MISSING_CHARSET(0.50)[];
-	NEURAL_HAM_SHORT(-0.20)[-1.000];
-	MIME_GOOD(-0.10)[text/plain];
-	MIME_TRACE(0.00)[0:+];
-	RCVD_VIA_SMTP_AUTH(0.00)[];
-	RCPT_COUNT_TWELVE(0.00)[16];
-	ARC_NA(0.00)[];
-	DKIM_SIGNED(0.00)[suse.com:s=susede1];
-	URIBL_BLOCKED(0.00)[suse.com:email,eaton.com:email];
-	FROM_EQ_ENVFROM(0.00)[];
-	FROM_HAS_DN(0.00)[];
-	TO_DN_SOME(0.00)[];
-	RCVD_COUNT_TWO(0.00)[2];
-	TO_MATCH_ENVRCPT_ALL(0.00)[];
-	DBL_BLOCKED_OPENRESOLVER(0.00)[imap1.dmz-prg2.suse.org:helo,suse.com:email,eaton.com:email];
-	RCVD_TLS_ALL(0.00)[]
-X-Spam-Level: 
+X-MS-TrafficTypeDiagnostic: MI3PR04MB12438:EE_|PAXPR04MB8109:EE_
+X-MS-PublicTrafficType: Email
+client-request-id: 42bc215b-f494-4f40-b33d-bb086572ee96
+request-id: f15fe68f-fae3-403e-d3d2-08df5abbac95
+X-MS-Office365-Filtering-Correlation-Id: f15fe68f-fae3-403e-d3d2-08df5abbac95
+X-MS-Exchange-SenderADCheck: 1
+X-MS-Exchange-AntiSpam-Relay: 0
+X-Microsoft-Antispam:
+	BCL:0;ARA:13230040|7416014|376014|1800799024|23010399003|366016|19092799006|18002099003|22082099003|10067099003|261026140227099003|261021123027099003|261022105027099003|261022075727099003|261021121427099003|261102123227099003|261026121527099003|261028144727099003|261009221727099003|261009223027099003|261009223327099003|261009220027099003|11063799006|4143699003|56012099006|261009221227099003;
+X-Microsoft-Antispam-Message-Info:
+	lam6sVUM7G0nkd1zx5aHDkVPmwYKkdXgydCPYXtgb5llVBfsNjguJL4JDJl50lXun60HPl+GMzj+Xs3UJysIuebDPcI6u5ACMkL9CbGHYeYILz4Z3Ezc0EqYCnowMPnOXPUC/MMIFHwYu6jky2sFdAMomEvRrhKka9CR29oELE1emac5h4GFdKrqPWbhATLl6mBcN+/s3YQCyIpMgean9Ai041RV9sp5mFiwseGVrlJHpzkijtLYT7byLCM8+BIBHZRxG+h+YP+rJ/9zX2pQRbvXT0zRhXkv60LwUNDMrmS/WF+tDpgbRCpwvOERT4clTC7n4b3nd29PPGsg04r6C4+Ot8mp1iriG7FMaBQClsVkqjSnxcetqFfE7hsprvBXYjIb2OESPk7yE8av2sg5fWbLD0TaHMZ2rwKqBU0E6gzBakFtIwHMTKI0ks4FtFULzekA4fBf/eYNU6Uu06e7JlP6AIfaCMCuPt8fIsDkdLdzAiu/SP5DJ9trHc/T3W1I2LjDpx3RmOpBW2oBAQJFy30HzlSOLkl5ND+fkd3kbsdbrKqc1LRpbEBt65Sxxb2ReU5677RWGoAOp7zUol0vAJoqfSgdJzXwcDuMXK+u6aq8BdOMRIUhSLA4j1GH6pqo8fAepLBji3oksU4ojvRutiLan/90gB8R5gK+Ou29PH0=
+X-Forefront-Antispam-Report:
+	CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:;PTR:;CAT:NONE;SFS:(13230040)(7416014)(376014)(1800799024)(23010399003)(366016)(19092799006)(18002099003)(22082099003)(10067099003)(261026140227099003)(261021123027099003)(261022105027099003)(261022075727099003)(261021121427099003)(261102123227099003)(261026121527099003)(261028144727099003)(261009221727099003)(261009223027099003)(261009223327099003)(261009220027099003)(11063799006)(4143699003)(56012099006)(261009221227099003);DIR:OUT;SFP:1101;
+X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
+X-MS-Exchange-AntiSpam-MessageData-0:
+	=?us-ascii?Q?ROxf9pJ0JF5JIk3cJri2CwkXk7OLkHfJurap5O2Y7c/nRQ5557ohruAIG2R3?=
+ =?us-ascii?Q?JcAUwVIw3O13dLBiKE/c0Ff1q9j03YkU4K3Irdz+blRHlQMX3ioEdPdnfxVM?=
+ =?us-ascii?Q?lQF5MIU4sEY3fnRmC4sFNmKJYa2tX1aMHMlLlD0XslsoYS3KTzScTeeVrvth?=
+ =?us-ascii?Q?OFbXjBvOm4hJyYgFu8hExdhSvOtibVVoJaxheAYauEI8EsMRwNnClWymjiKi?=
+ =?us-ascii?Q?vDvyJL1EAykws0Ydw+aPDlPynmwKwR9CKdVJQ4CYGBMpZKwLloFY2rhAy8Rx?=
+ =?us-ascii?Q?Tqnm2q4NPOlXRpTjYFyw/9ewtUGdr+Xn4eb0IqAjx98SAoFkC+BykAw004G/?=
+ =?us-ascii?Q?ZC9l88PoWCDVXEvgHBBcviwtI7RMaX04Rabr/sjuoZrDCZFUlWtQFQAK7Ur2?=
+ =?us-ascii?Q?PMQIpBmmnUUE/7gVnDcMhQypWU3I1g18lh+LZnLwPcyOHU/whQ/0R/bFLNL7?=
+ =?us-ascii?Q?Ybx+gcWbS9VfgDkhxLLS81sEgLOI2MXS52LIDID5p0+gkM8+aIDgKbS7hve5?=
+ =?us-ascii?Q?p4OyZhpNgvrMtq6YBxUpfLB2G5wDTiH0/U1KKkMXM9mqQv1oS9vSWfujtkt3?=
+ =?us-ascii?Q?7Mb+ArKJy2MZrHjjB/ubPccNTNvDUdA8aDXjTJpV+/dtaoVsi+RYKNNe95Z0?=
+ =?us-ascii?Q?LqlYV6VVpidgk+mKUm6mASYOXV0gpnz7281HjBpzrKnGiEn/m5JFpChuiQuy?=
+ =?us-ascii?Q?sIrZwT1lUwAPq8DmC83UTQ3ja08OCb/TjMvl+RIQmdBeNaxeXuBpdOTRwi0+?=
+ =?us-ascii?Q?x+ufWHk0qAhZw2pXhGqLe7ZkllEJsUU/ksgEZj/YogAy2EhTDyP+G6oZIz71?=
+ =?us-ascii?Q?XBPv7qqlY8OnAojd7XAoCY9goz4UiHHYNteRoq2eojxko8UkXMz7KerAoz4r?=
+ =?us-ascii?Q?t0fCykrFmDB4Kg7lv/FWq+0yns5ns5IXoKdfwSkKLYAq3GBBzEiaJjbLp7CP?=
+ =?us-ascii?Q?A33A6p00U6Do1dMcqw9Ioi3TlSGHZDoXGx0GD1hDQDXV4pgec26FOam7wJzh?=
+ =?us-ascii?Q?VxfITKetbHStl2AIxGH6wwM9dOnGHf8iu9D04+IJ02DmC00Xr+xqamPWap37?=
+ =?us-ascii?Q?UeeaSDvlhlcq6W0QU5/mdGC1VhBb4C0mUlHTDytv0iaN/ytGGhZZ88LnmUVB?=
+ =?us-ascii?Q?R7p8ZQ+H1eg/WUbRK1zgP/XakdLYqgtCmsiwha0cW4f0BXrmpF1VzmnZiHuo?=
+ =?us-ascii?Q?SYTnE6dgncZEqP87B3bBID1CXmtdEpHizAf4cY1I7T5GOOGooMO0K/pGUmay?=
+ =?us-ascii?Q?X3ANt3w+znQLUcVNqfzyrrszqC7g76S10IuY3RelYR9x5IKFNf4yqQ5FX8AB?=
+ =?us-ascii?Q?RS6H1ZAxTwUOzvqyXcQ3h3y6Vw0ivh4usnI8LGFf7rKMI19FGQxvRVpbVnEa?=
+ =?us-ascii?Q?jwFy2omBzShT6PWqGmsed6L2x9G2fQa8YRiqqzFjim6r/IzPQxHkl8vnaA3D?=
+ =?us-ascii?Q?dPhWxYQP8Dxi146SVqGn1IIo9581MARzFxAmIqvsPKfwGwUHAWyXjz/qyNzy?=
+ =?us-ascii?Q?5UzZy8KtFXbARFsKaeBkOjhYTritP4mnyn+fOJbU7JONwiRlYWJCax9/6ufZ?=
+ =?us-ascii?Q?fXafsLJ6nU999BxY5QDUUn3Z9xOGGKFJ/tNwxj6BvJG0T9vqltFDcSDJE84F?=
+ =?us-ascii?Q?oOL0RzLX6WTs72rBQCiX6wCWySzTUXKftyW5xnljU7fhMygYn+H+rVad41iU?=
+ =?us-ascii?Q?zzG5Aw+Z0P1ndU1Uwd0o6RoM+oVPCyGpw9/GvcJ0+5UKUoH0vgCL+nJFdj7E?=
+ =?us-ascii?Q?qf+C3NSdEF+GG1snQpRcHwljIWktPvtIVpd21KcDdlOnTJkuzPJU?=
+X-OriginatorOrg: oss.nxp.com
+X-MS-Exchange-CrossTenant-Network-Message-Id: f15fe68f-fae3-403e-d3d2-08df5abbac95
+X-MS-Exchange-CrossTenant-AuthSource: MI3PR04MB12438.eurprd04.prod.outlook.com
+X-MS-Exchange-CrossTenant-AuthAs: Internal
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 15 Dec 2026 14:57:01.3104
+ (UTC)
+X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
+X-MS-Exchange-CrossTenant-Id: 686ea1d3-bc2b-4c6f-a92c-d99c5c301635
+X-MS-Exchange-CrossTenant-MailboxType: HOSTED
+X-MS-Exchange-CrossTenant-UserPrincipalName: MeEwOGmxcC4UHldtmSSLZ4vC/Gslgmg/f5Iv6c3+k+Bnx+kKhpf6kkHS25aOFMa3lhv+7Bk+Sg0TNZB9MAIv3Tf/OcE0N0DZx5Kia4aw3IbYeoLAjNjMJM4kw9o/DJCc
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: PAXPR04MB8109
 
-Peter reported [1] that running multiple RR tasks doing sync() on fully
-preemptible kernel may starve other/normal sync() tasks due to
-fs_info::trans_lock turned into rt_mutex.
+On Tue, Dec 15, 2026 at 02:50:24PM +0200, Stefan Ghetu wrote:
+> From: Alice Guo <alice.guo@nxp.com>
+>
+> The driver is registered with module_platform_driver_probe(), which
+> tries to probe the device only once at registration time and discards
+> the probe function afterwards. If a resource such as the watchdog
+> clock is not yet available, devm_clk_get() returns -EPROBE_DEFER and
+> the device is never probed again.
+>
+> This is seen on i.MX8MQ when the CCM clock driver is probed after the
+> watchdog driver, leaving the system without a watchdog.
+>
+> Switch to module_platform_driver() and drop the __init annotation from
+> the probe function so that deferred probing works.
+>
+> module_platform_driver_probe() also set suppress_bind_attrs, which
+> prevented unbinding the device through sysfs. The hardware watchdog
+> cannot be stopped once started, and unbinding it while running would
+> leave it unserviced and leak the watchdog core references. Keep
+> suppress_bind_attrs set to preserve the current behaviour.
+>
+> Fixes: bb2fd8a844d3 ("watchdog: Driver for the watchdog timer on Freescale IMX2 (and later) processors.")
+> Signed-off-by: Alice Guo <alice.guo@nxp.com>
+> Signed-off-by: Stefan Ghetu <stefan.ghetu@nxp.com>
+> ---
 
-This is caused by RR tasks contending over the mutex with priority over
-other tasks, which in turn lack progress and they are no longer able to
-remove TRANS_STATE_COMPLETED transactions from the fs_info::trans_list.
+Reviewed-by: Frank Li <Frank.Li@nxp.com>
 
-The offenders start looping in wait_for_commit() expecting the completed
-transactions to get off the trans_list but since they're bouncing the
-trans_lock the tasks with other/normal priority which are about to delist
-such transactions never get a chance to do so due to lower priority.
-
-A simple reproducer can be found in the mentioned email thread [1].
-
-The situation can be resolved by boosting the priority of the starved
-tasks or dropping priority of the offenders. Thought this fix prevents
-the situation from happening in the first place. We simply delist the
-transactions before changing them to completed state. That breaks the
-loop condition.
-
-[1] https://lore.kernel.org/linux-btrfs/SJ0PR17MB4288C46458DCE2C015839D0FBB9E2@SJ0PR17MB4288.namprd17.prod.outlook.com/
-
-Reported-by: Naulls, Peter <PeterNaulls@eaton.com>
-Fixes: 5fd76bf31ccfe ("btrfs: fix relocation crash due to premature return from btrfs_commit_transaction()")
-CC: stable@vger.kernel.org # 5.15+
-Tested-by: Naulls, Peter <PeterNaulls@eaton.com>
-Reviewed-by: Qu Wenruo <wqu@suse.com>
-Signed-off-by: Daniel Vacek <neelx@suse.com>
-Signed-off-by: David Sterba <dsterba@suse.com>
-(cherry picked from commit 6b456f4640f5319f1f3223cba5faddb5970ae809)
-Signed-off-by: Daniel Vacek <neelx@suse.com>
----
-cherry-pick: A simple prototype change:
-
---	btrfs_cleanup_one_transaction(trans->transaction);
-+-	btrfs_cleanup_one_transaction(trans->transaction, fs_info);
--+	btrfs_cleanup_one_transaction(cur_trans);
-++	btrfs_cleanup_one_transaction(cur_trans, fs_info);
-
----
- fs/btrfs/disk-io.c     | 18 +++++++-----------
- fs/btrfs/transaction.c | 15 +++++----------
- 2 files changed, 12 insertions(+), 21 deletions(-)
-
-diff --git a/fs/btrfs/disk-io.c b/fs/btrfs/disk-io.c
-index c6b43e61460f..b5781ff4c813 100644
---- a/fs/btrfs/disk-io.c
-+++ b/fs/btrfs/disk-io.c
-@@ -4178,10 +4178,6 @@ static void warn_about_uncommitted_trans(struct btrfs_fs_info *fs_info)
- 			   trans->transid, dirty_bytes);
- 		btrfs_cleanup_one_transaction(trans, fs_info);
- 
--		if (trans == fs_info->running_transaction)
--			fs_info->running_transaction = NULL;
--		list_del_init(&trans->list);
--
- 		btrfs_put_transaction(trans);
- 		trace_btrfs_transaction_commit(fs_info);
- 	}
-@@ -4848,7 +4844,13 @@ void btrfs_cleanup_one_transaction(struct btrfs_transaction *cur_trans,
- 				     EXTENT_DIRTY);
- 	btrfs_destroy_pinned_extent(fs_info, &cur_trans->pinned_extents);
- 
--	cur_trans->state =TRANS_STATE_COMPLETED;
-+	spin_lock(&fs_info->trans_lock);
-+	if (cur_trans == fs_info->running_transaction)
-+		fs_info->running_transaction = NULL;
-+	list_del_init(&cur_trans->list);
-+	spin_unlock(&fs_info->trans_lock);
-+
-+	cur_trans->state = TRANS_STATE_COMPLETED;
- 	wake_up(&cur_trans->commit_wait);
- }
- 
-@@ -4884,12 +4886,6 @@ static int btrfs_cleanup_transaction(struct btrfs_fs_info *fs_info)
- 		}
- 		btrfs_cleanup_one_transaction(t, fs_info);
- 
--		spin_lock(&fs_info->trans_lock);
--		if (t == fs_info->running_transaction)
--			fs_info->running_transaction = NULL;
--		list_del_init(&t->list);
--		spin_unlock(&fs_info->trans_lock);
--
- 		btrfs_put_transaction(t);
- 		trace_btrfs_transaction_commit(fs_info);
- 		spin_lock(&fs_info->trans_lock);
-diff --git a/fs/btrfs/transaction.c b/fs/btrfs/transaction.c
-index ea0382b1a8b3..c430f70799f6 100644
---- a/fs/btrfs/transaction.c
-+++ b/fs/btrfs/transaction.c
-@@ -2091,12 +2091,7 @@ static void cleanup_transaction(struct btrfs_trans_handle *trans, int err)
- 
- 	spin_unlock(&fs_info->trans_lock);
- 
--	btrfs_cleanup_one_transaction(trans->transaction, fs_info);
--
--	spin_lock(&fs_info->trans_lock);
--	if (cur_trans == fs_info->running_transaction)
--		fs_info->running_transaction = NULL;
--	spin_unlock(&fs_info->trans_lock);
-+	btrfs_cleanup_one_transaction(cur_trans, fs_info);
- 
- 	if (trans->type & __TRANS_FREEZABLE)
- 		sb_end_intwrite(fs_info->sb);
-@@ -2588,6 +2583,10 @@ int btrfs_commit_transaction(struct btrfs_trans_handle *trans)
- 		btrfs_clear_space_info_full(fs_info);
- 
- 	btrfs_set_last_trans_committed(fs_info, cur_trans->transid);
-+
-+	spin_lock(&fs_info->trans_lock);
-+	list_del_init(&cur_trans->list);
-+	spin_unlock(&fs_info->trans_lock);
- 	/*
- 	 * We needn't acquire the lock here because there is no other task
- 	 * which can change it.
-@@ -2596,10 +2595,6 @@ int btrfs_commit_transaction(struct btrfs_trans_handle *trans)
- 	wake_up(&cur_trans->commit_wait);
- 	btrfs_trans_state_lockdep_release(fs_info, BTRFS_LOCKDEP_TRANS_COMPLETED);
- 
--	spin_lock(&fs_info->trans_lock);
--	list_del_init(&cur_trans->list);
--	spin_unlock(&fs_info->trans_lock);
--
- 	btrfs_put_transaction(cur_trans);
- 	btrfs_put_transaction(cur_trans);
- 
--- 
-2.53.0
-
+> Changes in v3:
+> - Keep .suppress_bind_attrs = true, previously set implicitly by
+>   module_platform_driver_probe() (Sashiko).
+>
+> Changes in v2:
+> - Fix the Fixes tag to point to bb2fd8a844d3 (Sashiko, Guenter).
+>
+>  drivers/watchdog/imx2_wdt.c | 6 ++++--
+>  1 file changed, 4 insertions(+), 2 deletions(-)
+>
+> diff --git a/drivers/watchdog/imx2_wdt.c b/drivers/watchdog/imx2_wdt.c
+> index 1ffe693f832b6..2cd34810ea485 100644
+> --- a/drivers/watchdog/imx2_wdt.c
+> +++ b/drivers/watchdog/imx2_wdt.c
+> @@ -264,7 +264,7 @@ static void imx2_wdt_action(void *data)
+>  	clk_disable_unprepare(data);
+>  }
+>
+> -static int __init imx2_wdt_probe(struct platform_device *pdev)
+> +static int imx2_wdt_probe(struct platform_device *pdev)
+>  {
+>  	struct device *dev = &pdev->dev;
+>  	struct imx2_wdt_device *wdev;
+> @@ -476,15 +476,17 @@ static const struct of_device_id imx2_wdt_dt_ids[] = {
+>  MODULE_DEVICE_TABLE(of, imx2_wdt_dt_ids);
+>
+>  static struct platform_driver imx2_wdt_driver = {
+> +	.probe		= imx2_wdt_probe,
+>  	.shutdown	= imx2_wdt_shutdown,
+>  	.driver		= {
+>  		.name	= DRIVER_NAME,
+>  		.pm     = pm_sleep_ptr(&imx2_wdt_pm_ops),
+>  		.of_match_table = imx2_wdt_dt_ids,
+> +		.suppress_bind_attrs = true,
+>  	},
+>  };
+>
+> -module_platform_driver_probe(imx2_wdt_driver, imx2_wdt_probe);
+> +module_platform_driver(imx2_wdt_driver);
+>
+>  MODULE_AUTHOR("Wolfram Sang");
+>  MODULE_DESCRIPTION("Watchdog driver for IMX2 and later");
+> --
+> 2.53.0
+>
