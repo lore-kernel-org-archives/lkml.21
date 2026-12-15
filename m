@@ -1,102 +1,145 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.160.176
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797378102;
-	b=qjo4FdWWueITnQxqsZh0vFIiWdxhQc+ULWN6NrNPZy498ttSTMW0oC2QSDofTw7S+SmA
-	 uxZWAAn4sfXezK9WNwAPO1s/YV672mhzMe1qyuLppfCc17SlQiekjv6Sy7dvNWcpqgoVH
-	 MmLidVeED8SejRmsrfsdphNHZO71GhzCz1vrwk6M5j+Gjlv5NyuZtJ9Sc1OK2fuJDlRCI
-	 7Li9JMNCVXHQ3uW9D0udnHxWDFPakn7wsKtvdVpU+gaNL9pWsa7IRTX16yZX52Dkj1OxD
-	 qDN7Bl1rBABQi1YjA4Ze6nAbQcmppWmqvamEwSc4DU+nfjX1ielwJGOlnffn9uCj3LQ==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797378102;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=HOC56KAC45YHMW57R3rMzc/c+PdLeXd8Ofg2i3Dq9TM=;
-	b=vzSKk159o6DfsMXnR5eTBF/uYPXopc1doGgOreQSEDWkxB+eQyo/HVbWF3A3g7rBGQxt
-	 eZnXCLFKVREPNO+t1fOgkjpayLKh6nQs8lj9B0qW/NzQ4VhVtYNc76b6ZTouy+TULP6UM
-	 3ExOlaTEA+8bc1TJi7WX6y7eMMni6z2v4doV4EdmsSH8jwju2yQem96OkFi2xRzxy17H8
-	 O7TR2VPSPFfEEKepXtUuJgrQ9prEaKKnWC+fT7r4BRR2DXRp+COL+3Qoslln+mwSumKk1
-	 7/S3taIDUKIswr7NtxK4IE438g6vVsTG8/kwoEv25rMpTArqPy9wOGzy5DhsYg/hGYA==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=EePd3H+5;
-	arc=none smtp.remote-ip=209.85.160.176
-Received: from mail-qt1-f176.google.com (mail-qt1-f176.google.com [209.85.160.176])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.201.12
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1797378098;
+	b=n7W9lnATJbuDSj4KdCPfsl5oJ0fJnQztVU8WuLxdjjjjeQaUlENzErJD2YaLaDNHAY3b
+	 YKPmqUVoMX+hY4xqt9y/tYjOgjPkgAwyxn02hJcsvxDyewHB1f5BUPnWzCGnh2KZ9f4LZ
+	 6mheSetfs5GqWV8hHr6//XZjnRHVuHOGj5em5OyuiuCYu8Jv7MThPBywcU8Z/LmNrzOP9
+	 M+LEEUFtRAxEHDRO5/G4ddg3B0DjFAYcN6+qRfQErOe/J+FINKgbJu1rXx/O08EZZxKZz
+	 JRsG8ealmS2APLPllVeaWAIhe7uEb+c1HvnQaCM2BfR8GxVFvvEYniUXqMCFRox0u3A==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797378098;
+	h=DMARC-Filter:DKIM-Signature:Received:Received:From:To:CC:Subject:
+	 Thread-Topic:Thread-Index:Date:Message-ID:References:In-Reply-To:
+	 Accept-Language:Content-Language:X-MS-Has-Attach:X-MS-TNEF-Correlator:
+	 x-ms-publictraffictype:x-ms-traffictypediagnostic:
+	 x-ms-office365-filtering-correlation-id:x-ms-exchange-senderadcheck:
+	 x-ms-exchange-antispam-relay:x-microsoft-antispam:
+	 x-microsoft-antispam-message-info:x-forefront-antispam-report:
+	 x-ms-exchange-antispam-messagedata-chunkcount:
+	 x-ms-exchange-antispam-messagedata-0:Content-Type:
+	 Content-Transfer-Encoding:MIME-Version:X-OriginatorOrg:
+	 X-MS-Exchange-CrossTenant-AuthAs:X-MS-Exchange-CrossTenant-AuthSource:
+	 X-MS-Exchange-CrossTenant-Network-Message-Id:
+	 X-MS-Exchange-CrossTenant-originalarrivaltime:
+	 X-MS-Exchange-CrossTenant-fromentityheader:
+	 X-MS-Exchange-CrossTenant-id:X-MS-Exchange-CrossTenant-mailboxtype:
+	 X-MS-Exchange-CrossTenant-userprincipalname:
+	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
+	bh=p+QYLymi47Zuva3N5Ovwz96bb7oxAaluMZeh0ocRoAc=;
+	b=IBhe4Kznbj9pmG6yet+Ck1gzdBxgczOQRs1nE/nQU61QKDtZeTwmFTF69I0L67gmlHE6
+	 cSW7TkwzOCLkzpprSdz8C7ufGcTR0SpsE+qSlDfCev5POUk2M7HOQXVxyie5AZ1K37z1i
+	 YGmVC4DRVzDCXjZBvcwdjRgFqxyHadEawwdsxIaBQNfuHfAi3/2FFzrwZnDHJ7lQdd7pY
+	 ezpbcHoLb82tH2e23xPtADEgOFGAgaqE2nXtphs3kaQrAq0SS0jx3h8aaefh5woq0Hv/w
+	 Tk8RVgTJEP75PsobZoDEMaqxV/WZhr0qs2FyUlckP0Xf88kX1e7oCoAxjnh9E3WknJg==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=microchip.com;
+	spf=pass smtp.mailfrom=microchip.com;
+	dkim=pass header.d=microchip.com header.i=@microchip.com header.a=rsa-sha256 header.s=selector1 header.b=YejHd3QN;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.201.12
+Received: from PH7PR06CU001.outbound.protection.outlook.com (mail-westus3azon11010012.outbound.protection.outlook.com [52.101.201.12])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 979EC606A33E
-	for <linux-kernel@vger.kernel.org>; Tue, 15 Dec 2026 23:41:41 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 979EC606A33E
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B42BE606A31D;
+	Tue, 15 Dec 2026 23:41:37 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B42BE606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=microchip.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=microchip.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=EePd3H+5
-Received: by mail-qt1-f176.google.com with SMTP id d75a77b69052e-560211b9935so13194411cf.2
-        for <linux-kernel@vger.kernel.org>; Tue, 15 Dec 2026 15:41:41 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797378100; x=1797982900; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=HOC56KAC45YHMW57R3rMzc/c+PdLeXd8Ofg2i3Dq9TM=;
-        b=EePd3H+5iCF3HLJnxbnFA0xd7RjfiwBRT01HdBKaNFw7jdNEmk6Y4+7Xwm+WDTGMxF
-         7xepYgPZLbenl6ce2zd8j5G2XtkZg5c3IIA+uevn6ONwO2nteHA9Kcfv/UHFVmkzonHa
-         NmXIvhhg+QQfJLYEf9sJ4l5I5UJpunB9jjhtKfKsUrOWSGLbdEAf8j675X5AyAWYHdu4
-         Niqw8ohaIBC9yL+nIjQ9Jpeihf+v+MMIg0VdeX54Zbhy36GKLBVkkTfcFXsoPGAqMOG9
-         zA0AS0qCug3AnGTYpJ4GRpxZuGFz0vrYU0RzdBd4kDXyESjjRbhpowWd0SVl5a4/Af7x
-         0dSQ==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797378100; x=1797982900;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=HOC56KAC45YHMW57R3rMzc/c+PdLeXd8Ofg2i3Dq9TM=;
-        b=BWF3+2jGm1SVlWiVeNyVzUVHiRRIE6sAv6+jX02NTWHxyrER6Xu3laX0Lb4wbxXt7u
-         a9fn+nAtkWX6ur3VurgzRKEY4MkGODSc5ghQsFmZjf0R6R+A5hlimxpW2RQP6xGZfqVV
-         LN9i4bqSKHuF2MpAFNXH1ijphAKhmpXnF/fD0+SBMnlwswaOM9TBLdt2HusciVS5Dn3y
-         esheNsrtGju8hPDKanCS6Vx37HJ3AeEAZH6Nzfi0AbCVXQ8+G4P51TvOx9iT28QOK+m7
-         /4pgHkgcEguhFV9lX5q1bmTMNj4XNLHkkG8zxdvro2AyjqmJM0tM+LSOse5k90teqa7O
-         s/KQ==
-X-Forwarded-Encrypted: i=1; AL+hErGdrg3bgP3s45k5FCresdOk9U4JD5tV7W0AWlJ1PHzl886s0qQixalS+VXNEXxpTVV3QptJRqHciYjtOTo=@vger.kernel.org
-X-Gm-Message-State: AB4q+uGKE35STkKcMmbZcc29d2ZlhhdsEAtnCsU0JV3kalHqhLXM0BF0
-	Sl+rBoLTxj9405+eHVzj3dztPv0oQfXVv+BXvWG8f/Qx4exkURtsICNC
-X-Gm-Gg: AZFdTZfWxjg78kGUWZZb4mJANm2ewocgW9YtzSVLzCuyvJRuT5MA4RqZm4T9IvYB96l
-	XPTYfW7AEDoT6l/5kqpzRrsNAewilQbQVYmFhgTQWW1OE8b/avuM4EuClR9OLCPHXmhZnW777ss
-	iCmNNQUyukIOnWoqyu+xAadbOeV46bowcKsN43T8+igR09aDVbLtELdxjWhTEGC5gKL1a++WrPF
-	giKOqZhL7i/WqCgXoaP4gqUSr32CxRaRXt1BuuHwOu1PR1yeKW8RsHSgrEX5fSQavRwJNtBETQs
-	Om3UEDxLSHoXPlD7WzX0Jt2n4C6gYGpvQ2WnTvcKHa4N6i4XeWEzZJ62zM0dur8yOmlxtlnHijC
-	wVlmlpg+OWRJ4Zf099+NqCRjUXjGgw7dHBqjZitOUDcv4+nrRcC15USFzCk6hlRw5mg4amzcfA2
-	ByQSCkSaS/NS89cZa/A/NJHLZZoP9D+s7+q/PWoA+nWxMIjMarlpc04lF6IQ4NIxibebb8sBiyg
-	QakbfLtbuiEd0ulQ5hxmVgo9XOBPZ0P1UGAi198OYHKziKynOUuoNJfmQNgUcatXGITXFBgMBqV
-	Fw5vAzFJLSsXanglEhCc+QuQDmQ=
-X-Received: by 2002:a05:622a:8595:b0:560:22c8:a175 with SMTP id d75a77b69052e-5603da88c84mr17508551cf.9.1797378100496;
-        Tue, 15 Dec 2026 15:41:40 -0800 (PST)
-Received: from localhost ([2a03:2880:31ff:1f::])
-        by smtp.gmail.com with ESMTPSA id d75a77b69052e-5603dfd83f4sm6455431cf.1.2026.12.15.15.41.39
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Tue, 15 Dec 2026 15:41:40 -0800 (PST)
-From: Mohsin Bashir <mohsin.bashr@gmail.com>
-To: netdev@vger.kernel.org
-Cc: andrew+netdev@lunn.ch,
-	davem@davemloft.net,
-	edumazet@kernel.org,
-	kuba@kernel.org,
-	pabeni@redhat.com,
-	shuah@kernel.org,
-	juanlu@fastmail.com,
-	bobbyeshleman@meta.com,
-	dw@davidwei.uk,
-	linux-kselftest@vger.kernel.org,
-	linux-kernel@vger.kernel.org
-Subject: [PATCH net-next v3 01/11] selftests: drv-net: Iperf3Runner: Support UDP and server side results
-Date: Tue, 15 Dec 2026 15:41:26 -0800
-Message-ID: <20261215234136.574254-2-mohsin.bashr@gmail.com>
-X-Mailer: git-send-email 2.53.1
-In-Reply-To: <20261215234136.574254-1-mohsin.bashr@gmail.com>
-References: <20261215234136.574254-1-mohsin.bashr@gmail.com>
+	dkim=pass (2048-bit key, unprotected) header.d=microchip.com header.i=@microchip.com header.a=rsa-sha256 header.s=selector1 header.b=YejHd3QN
+ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
+ b=IUmPDmDxIji2/NXwouNRPtmF08JP+UOA/ASEsmi1gq6EAx64IMlwLenq4ZLb4rFk/yVSJ/31gaFxT/kC2Daq4UxNsaE7BLEybpSow8pyIhNw5UUqAySdFfZdlpwzLUp55uxoFKVf9M4UCrvKyoUVyE5Q8NxzsV+9/fuY1C4SZnoLOLVwVViRnfPaDfBmj+Sjm7pmg7FhkW5KP8PHE+gwWaIDXa83ncGFMGvflLjMhLxGKBTJgnL0COXTY+fKOuQeiviOb4boPR4pZcF0xiNHqTuTK1UA+Bdaup7whK0rgmuWYlpTIwQI1x9nvIB2QkEMYPoePlpqKzW5lf0XMUyUaw==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
+ s=arcselector10001;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
+ bh=p+QYLymi47Zuva3N5Ovwz96bb7oxAaluMZeh0ocRoAc=;
+ b=tvd9s2QODMRAvcdwz3e1/Y/L4QvgegkzAsLANRJE7541xlA6m7ipuciNPGy1fhjdG/1O5DpFKe7AK7HMSv8U8og17DGFk6n2GDEn7e6Lb7pXqeNhyW2SirNsLLUoPOrj6bLKM9XzbUFROEs7FCbM4NK+mUrkBkJflNRZHrNYGYPp1D2eUoOMeCk6jv32fQS8IHCvpSPcTgoWF773DlLVBC19fuZs5LYAbrLY2Rs9zQjf5REaVWkDx4q0qpsnQ1rts5Yoc2dII5RxQ9fSVn8uOiNbN8dXpezVGOrm/rKsVzfOKCFSVSrGkF1YIXQI2GFJmXRT1qDV7K0NNkHSBDKNLw==
+ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
+ smtp.mailfrom=microchip.com; dmarc=pass action=none
+ header.from=microchip.com; dkim=pass header.d=microchip.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=microchip.com;
+ s=selector1;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
+ bh=p+QYLymi47Zuva3N5Ovwz96bb7oxAaluMZeh0ocRoAc=;
+ b=YejHd3QNfyJOD5m99yX5A/cVoT2A9HJQ/6TIomWh3O0G5DfY6vMKRYMGO+kdG/XNUJtAepPvZvBaJRpNUawtpc6wwXXiCyvxhC9O+e17oUsVX8nGQ+KFjJRxv/jePr2ZOA1BeKariu0Ze5sLNqM24QFhuCkubTdRvF0+ZkGxzaLDxHJaKmpTSCvNWaEyTw3NlMFHGebOZ3JbfoejnpEdqGOdPk/hWXjC5NnsSuqb7KtzvVnrItQa3YF9ONc9k5Cn0qdfaR/ZeypDd4AcVbeSbG5/CzQ4s7sJCZ2HOX4MevtdvhH8P3oyAfVUinhRBHvkmLAMBCZ1SvftMlzuwmmAJg==
+Received: from DM3PR11MB8736.namprd11.prod.outlook.com (2603:10b6:0:47::9) by
+ LV1PR11MB8790.namprd11.prod.outlook.com (2603:10b6:408:2b1::16) with
+ Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.709.18; Tue, 15 Dec
+ 2026 23:41:34 +0000
+Received: from DM3PR11MB8736.namprd11.prod.outlook.com
+ ([fe80::caa6:2f2c:cd5f:90d9]) by DM3PR11MB8736.namprd11.prod.outlook.com
+ ([fe80::caa6:2f2c:cd5f:90d9%5]) with mapi id 15.21.0709.015; Tue, 15 Dec 2026
+ 23:41:34 +0000
+From: <Tristram.Ha@microchip.com>
+To: <nb@tipi-net.de>
+CC: <theo.lebrun@bootlin.com>, <Conor.Dooley@microchip.com>,
+	<andrew+netdev@lunn.ch>, <davem@davemloft.net>, <edumazet@kernel.org>,
+	<kuba@kernel.org>, <pabeni@redhat.com>, <UNGLinuxDriver@microchip.com>,
+	<netdev@vger.kernel.org>, <linux-kernel@vger.kernel.org>
+Subject: RE: [PATCH net] net: macb: Fix MAC phylink capabilities so that it
+ can activate rx flow control
+Thread-Topic: [PATCH net] net: macb: Fix MAC phylink capabilities so that it
+ can activate rx flow control
+Thread-Index: AQHdiRo+INLA8p3KJUaCR/pn1i5qgrdXfSIAgAdJAsA=
+Date: Tue, 15 Dec 2026 23:41:34 +0000
+Message-ID:
+ <DM3PR11MB8736BFA85DFEF3A985317775EC5F2@DM3PR11MB8736.namprd11.prod.outlook.com>
+References: <20261211025047.12777-1-Tristram.Ha@microchip.com>
+ <89c5557aa4c073cb7d2c9d641c3bbba1@tipi-net.de>
+In-Reply-To: <89c5557aa4c073cb7d2c9d641c3bbba1@tipi-net.de>
+Accept-Language: en-US
+Content-Language: en-US
+X-MS-Has-Attach:
+X-MS-TNEF-Correlator:
+authentication-results: mx.microsoft.com 1; dkim=none (message not signed)
+ header.d=none;dmarc=none action=none header.from=microchip.com;
+x-ms-publictraffictype: Email
+x-ms-traffictypediagnostic: DM3PR11MB8736:EE_|LV1PR11MB8790:EE_
+x-ms-office365-filtering-correlation-id: 23c69072-8a76-40ca-6a32-08df5b04f402
+x-ms-exchange-senderadcheck: 1
+x-ms-exchange-antispam-relay: 0
+x-microsoft-antispam:
+ BCL:0;ARA:13230040|23010399003|366016|1800799024|376014|18002099003|22082099003|38070700021|10067099003|261009223027099003|261021123027099003|261102123227099003|261026140227099003|261022105027099003|261026121527099003|261021121427099003|261028144727099003|6133799003|11063799006|4143699003|56012099006;
+x-microsoft-antispam-message-info:
+ zqtjsyY15KahyJ/5akdlfbr4f2Vi+sJy4UYGi+Jh2IixvoaULW90dUezyM+/L3O2Ps8A42M3D3LsD98+XNQYE1CC3ch6lNC0ZIBBC9G0fmodtDFGw7SQSyWbJIRmnUGRFREd9ZGlnIGTdC0/F+t3MNdOA7GnrkPLhh4lwJuHJCLYOnkDgGlSQARWOiHJHp+Y59dsI6n6zMFUJzGO2NX1DuxKUwVYDpRgdaT8uJEfmpNMxfeMyShzXDQqXsKG/Wj1FztkxTpgwvB6cdMvXcKEUdXjXDlUwWY5T1adwVHzqMgrrcUuFBas6qoT0z0B7Os/TkmqE+lUcsOhUO0IXKj67ypvhEusRoFqyRjcw5eTy5RUezXjC7KS+/yLwGmNa39wxyVl8Bi0s12VcoiP37mS+bZl7Kvf4aZIh96C80zdXT/886bqB/8vxM17cr0nNmsQylNc73TmyPg2r9kvJgkruT/eDO6oGJX6Hw2kxuD6jwPEwXVZSca79CZPfq8DKfou0YOVniE+OSvqkkQI4I6cFFH5ycLqA/nG3VqZWtQu8glK1o7xPkDb0Uk8sRHkA7Gv2uGmBb14iSWfOJmr8Mr6IVl5+i5+6B0zAmTxlRRIhUwwInifQk9pVfMCT6NhZyW5/uhhwg1Udepc1EEdwGkTfnTTSu4Wxu8Gkq63/Ai1/XptkNnbgHix8tu6i1yfehSc9j5nZKX2qL60rvQ84njKJPeF4e4Wdtm0w8jtlsoFA3M=
+x-forefront-antispam-report:
+ CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:DM3PR11MB8736.namprd11.prod.outlook.com;PTR:;CAT:NONE;SFS:(13230040)(23010399003)(366016)(1800799024)(376014)(18002099003)(22082099003)(38070700021)(10067099003)(261009223027099003)(261021123027099003)(261102123227099003)(261026140227099003)(261022105027099003)(261026121527099003)(261021121427099003)(261028144727099003)(6133799003)(11063799006)(4143699003)(56012099006);DIR:OUT;SFP:1101;
+x-ms-exchange-antispam-messagedata-chunkcount: 1
+x-ms-exchange-antispam-messagedata-0:
+ =?iso-8859-1?Q?IDSnwEXrn643eCDX6dHae2gGJ/peUYEyzTLDw3/kqb5MAffQ72H86Q1HiX?=
+ =?iso-8859-1?Q?bZJZ/H3WkdlGCwYAHUk0/5c9hwfoWAkBD0usECQULqpfRDJr6DiFVsWpDH?=
+ =?iso-8859-1?Q?eV/i7oP6XJ5ltQmtdvzxA93+51Xgmno1IGfuHlltc6kO0mGvWpKFFAk7cM?=
+ =?iso-8859-1?Q?NFWBze8L+iNfRDDVJPro6D8RRFiP0FaX2ljuLnEFPNmmb34BUi0ISBVukB?=
+ =?iso-8859-1?Q?EO6evSaiTd+jVkn9UpGgvARQq5RJfiHzW9fdBSgJRkMUjjWahPMJhHxyRw?=
+ =?iso-8859-1?Q?5tAixpFJPUsRGjB3Za+Lyrz+9kE3lTRhSZhtO8VwHfJcOYDFKgFjH+KKLj?=
+ =?iso-8859-1?Q?jeBDJnU/yDfcQwhBGTkf/cqGVQOBEHbLhJcZSqMlXDzDXRexsBunxzYOFa?=
+ =?iso-8859-1?Q?DUsHXapX/g/Ww3f0WCAIx6+xbzRDiZpA2+LcG9OCxrHtPlLBB1rqpmIiCs?=
+ =?iso-8859-1?Q?pjiaNrPD+z8WuwgIaGv+qRm/4qESMp+zkJhBkog593kDdEWwllXudfmBf5?=
+ =?iso-8859-1?Q?l4clwUbOJGE6jUbnKZgWv1AEcjQvzJoV95ajyY71RwWaMjefNHJnr5GLqM?=
+ =?iso-8859-1?Q?XxPckH3V0JD1IUIkYdV7YLB+U+AAKQLx9Ug7z8UWN4X55EApMY4DV9RfQA?=
+ =?iso-8859-1?Q?H+ig41V9BcquxCWJhWssSX/z5YBJwEBgBnuFyVXsTarawWVZf6ipVfXp50?=
+ =?iso-8859-1?Q?AQevAl8hfgLysO2G33FPucFAqPiyKDJwAYraOPGD8kPrWDGxfjXTy9Vc+z?=
+ =?iso-8859-1?Q?O4JNlWQ6HpU3uxdd+I2us09KNeoXoJkO2r7F9Rt8ngwUcw4KJ+mrM3Dn1s?=
+ =?iso-8859-1?Q?Fh+wMYHxNnKoOETkrD+H8hHGVz6DAu8hlD53+JkmPSUqO2MCtYkxKPjClK?=
+ =?iso-8859-1?Q?vmlN4FuxOrFQBPPP1B2JARX0IObksxVR542hMxirF0bvWyk80CDbHvkJvP?=
+ =?iso-8859-1?Q?Opgv+CkgcHjfm/nYYaKHsfwkNpF7QZjuQBD3X+o/TT7vjIHeWuReMJMBp4?=
+ =?iso-8859-1?Q?5mrJA56Lq1f9+Zv2qZePb4N7Bal5rmBZ8V/Ss+ZKfpAS6TQMzHwzta2HQA?=
+ =?iso-8859-1?Q?QAt8xkl4IYS30qbyX2XVmNWvt0M/Dv1Dap+MOXfVrRXVJ/JL+TH/KM6n/2?=
+ =?iso-8859-1?Q?RnCG0bCqywuG49jx4LwPl92fuhKSsxhi8jhgsnpOaV+l6V8aE85mRy6I7v?=
+ =?iso-8859-1?Q?2aqyh3Zv4hdEqjxUlnBOKvNi02EaVemLJ2GJJ8DesK/l3ZeOLSzE6jmsUW?=
+ =?iso-8859-1?Q?GVtDmkuct33SsGBB2a4t/xZOQbN4LZK+pbdJdVLvOEYT6yRtGbcXMP5PT/?=
+ =?iso-8859-1?Q?XqN33HD4tDvKGHxIYxjNs95j5jhPDEmqFzyy9Jgz0KEtT4Qiyh5xWBkScX?=
+ =?iso-8859-1?Q?UOKz0IRyMGSDtl5QnPEByPsnzKCfbd1xctiEoS4RRU5D+zH8lSVDtR1wcI?=
+ =?iso-8859-1?Q?aajSrcSMTwr1MxqeOigDxXQ97Imx5WgMb9RM+DhtDNSj0SbLUTrZ3tzMfn?=
+ =?iso-8859-1?Q?OMqNJA4+aUSmNB1fuICojf2l5d/UA8Bs2oTxJOS5LnHUqTXuS+YtXRK1Sr?=
+ =?iso-8859-1?Q?8GZjhajqyNZ1jC+lYUoiCyR7othElduvoWU+wf6DIfAg9HZlp1PWpM9Dkx?=
+ =?iso-8859-1?Q?LhycRMrzLQs0ug08vATq0N9nm53V/7SEE6e2Eid4XP3FopxCTJfMKEL/V9?=
+ =?iso-8859-1?Q?9+vfoskth2uxBORRLVtfgst2ly/n22QF1B8A/U2tfMfVH9LXkwrUaom0Tn?=
+ =?iso-8859-1?Q?y5v62XkYifqfNJDhR7vMrHV7t8itggJY/0xMeZeUPPNCsMU57zegZCfsxm?=
+ =?iso-8859-1?Q?krpXCOUmTw=3D=3D?=
+Content-Type: text/plain; charset="iso-8859-1"
+Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -106,121 +149,75 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+X-OriginatorOrg: microchip.com
+X-MS-Exchange-CrossTenant-AuthAs: Internal
+X-MS-Exchange-CrossTenant-AuthSource: DM3PR11MB8736.namprd11.prod.outlook.com
+X-MS-Exchange-CrossTenant-Network-Message-Id: 23c69072-8a76-40ca-6a32-08df5b04f402
+X-MS-Exchange-CrossTenant-originalarrivaltime: 15 Dec 2026 23:41:34.1485
+ (UTC)
+X-MS-Exchange-CrossTenant-fromentityheader: Hosted
+X-MS-Exchange-CrossTenant-id: 3f4057f3-b418-4d4e-ba84-d55b4e897d88
+X-MS-Exchange-CrossTenant-mailboxtype: HOSTED
+X-MS-Exchange-CrossTenant-userprincipalname: riME6yKkF0Qfji1K79DNfzPR1jew9DLIdx0zKyXzSj9k0Oo9DiO7CN+sEtIZt1iGapPYgGucyl3TDttrdyK0K9kf0afGXGUa+EKx9UOMuuQ=
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: LV1PR11MB8790
 
-From: Mohsin Bashir <hmohsin@meta.com>
+> Subject: Re: [PATCH net] net: macb: Fix MAC phylink capabilities so that =
+it can
+> activate rx flow control
+>=20
+> EXTERNAL EMAIL: Do not click links or open attachments unless you know th=
+e
+> content is safe
+>=20
+> Hi Tristram
+>=20
+> On 11.12.2026 03:50, Tristram.Ha@microchip.com wrote:
+>=20
+> > [...]
+>=20
+> > Fixes: cc0a75eb0375 ("net: macb: convert to
+> > phylink_generic_validate()")
+>=20
+> Shouldn't this be d7739b0b6d15 ("net: macb: fix for pause frame receive
+> enable bit")? That one moved PAE to rx_pause.
 
-Iperf3Runner only runs TCP and reports results on the client. Tests that
-rate limit traffic on the receive side need to send UDP at a given rate and
-read the per-interval results on the server. Add a json option to
-start_server() and udp_mbit, length and omit options to start_client().
+The mentioned commit is the one that mac_capabilities was set when the
+phylink model was used.  The macb_mac_link_up() where rx_pause is used has
+no problem.  The issue here is rx_pause is not set because of the wrong
+mac_capabilities.  I have not verified that commit d7739b0b6d15 worked
+correctly, but previous versions before phylink change did not have this
+issue.
 
-The defaults keep the current command lines, so existing users are not
-affected. start_server() now also stops the server if it does not start
-listening in time.
+> > [...]
+>=20
+> > @@ -1122,7 +1122,10 @@ static int macb_mii_probe(struct net_device
+> > *netdev)
+> >               bp->phylink_config.default_an_inband =3D true;
+> >       }
+> >
+> > -     bp->phylink_config.mac_capabilities =3D MAC_ASYM_PAUSE |
+> > +     /* MAC cannot send PAUSE frames so the correct advertisement is
+>=20
+> It can, via NCR TPF. The driver just doesn't use it?
+>=20
 
-Signed-off-by: Mohsin Bashir <hmohsin@meta.com>
----
- .../selftests/drivers/net/lib/py/load.py      | 49 ++++++++++++++-----
- 1 file changed, 36 insertions(+), 13 deletions(-)
+I am not sure what you meant about able to send PAUSE frames as rx_pause
+is only used and tx_pause is ignored in macb_mac_link_up() because the
+hardware cannot send PAUSE frames.
 
-diff --git a/tools/testing/selftests/drivers/net/lib/py/load.py b/tools/testing/selftests/drivers/net/lib/py/load.py
-index f337b576c4b4..97d91f55e11f 100644
---- a/tools/testing/selftests/drivers/net/lib/py/load.py
-+++ b/tools/testing/selftests/drivers/net/lib/py/load.py
-@@ -2,7 +2,7 @@
- 
- import re
- import time
--import json
-+import json as _json
- from dataclasses import dataclass
- 
- from lib.py import ksft_pr, cmd, ip, rand_port, wait_port_listen
-@@ -26,39 +26,62 @@ class Iperf3Runner:
-         self.server_ip = server_ip
-         self.client_ip = client_ip
- 
--    def _build_server(self):
-+    def _build_server(self, json):
-         cmdline = f"iperf3 -s -1 -p {self.port}"
-         if self.server_ip:
-             cmdline += f" -B {self.server_ip}"
-+        if json:
-+            cmdline += " -J"
-         return cmdline
- 
--    def _build_client(self, streams, duration, reverse):
-+    def _build_client(self, streams, duration, reverse, udp_mbit, length,
-+                      omit):
-         host = self.env.addr if self.server_ip is None else self.server_ip
-         cmdline = f"iperf3 -c {host} -p {self.port} -P {streams} -t {duration} -J"
-         if self.client_ip:
-             cmdline += f" -B {self.client_ip}"
-         if reverse:
-             cmdline += " --reverse"
-+        if udp_mbit is not None:
-+            cmdline += f" -u -b {udp_mbit}M"
-+        if length is not None:
-+            cmdline += f" -l {length}"
-+        if omit:
-+            cmdline += f" -O {omit}"
-         return cmdline
- 
--    def start_server(self):
-+    def start_server(self, json=None):
-         """
--        Starts an iperf3 server with optional bind IP.
-+        Starts an iperf3 server with optional bind IP. With @json the
-+        server prints its results as JSON when the client is done,
-+        including the bytes it received in each interval, or sent if the
-+        client runs with @reverse.
-         """
--        cmdline = self._build_server()
-+        cmdline = self._build_server(json)
-         proc = cmd(cmdline, background=True)
--        wait_port_listen(self.port)
-+        try:
-+            wait_port_listen(self.port)
-+        except Exception:
-+            # Do not leave a server behind that waits for a client
-+            proc.process(terminate=True, fail=False)
-+            raise
-         time.sleep(0.1)
-         return proc
- 
--    def start_client(self, background=False, streams=1, duration=10, reverse=False):
-+    def start_client(self, background=False, streams=1, duration=10, reverse=False,
-+                     udp_mbit=None, length=None, omit=0):
-         """
--        Starts the iperf3 client with the configured options.
-+        Starts the iperf3 client with the configured options. TCP is used
-+        unless @udp_mbit gives the UDP rate to send at, in Mbit/s. The
-+        rate applies to each of the @streams. @length is the read/write
-+        buffer size (the UDP payload size) and @omit the number of seconds
-+        to run before measuring.
-         """
--        cmdline = self._build_client(streams, duration, reverse)
-+        cmdline = self._build_client(streams, duration, reverse, udp_mbit,
-+                                     length, omit)
-         kwargs = {"background": background, "host": self.env.remote}
-         if not background:
--            kwargs["timeout"] = duration + 5
-+            kwargs["timeout"] = duration + omit + 5
-         return cmd(cmdline, **kwargs)
- 
-     def measure(self, reverse=False):
-@@ -73,8 +96,8 @@ class Iperf3Runner:
-         if result.ret != 0:
-             raise RuntimeError("iperf3 failed to run successfully")
-         try:
--            out = json.loads(result.stdout)
--        except json.JSONDecodeError as exc:
-+            out = _json.loads(result.stdout)
-+        except _json.JSONDecodeError as exc:
-             raise ValueError("Failed to parse iperf3 JSON output") from exc
- 
-         intervals = out.get("intervals", [])
--- 
-2.53.1-Meta
+In my hardware version that never works, and the datasheet does not
+mention that capability.  If you can make it work maybe you can submit the
+new code?  Then maybe this change needs to be conditionally set depending
+on macb_config.
+
+> > +      * MAC_SYM_PAUSE | MAC_ASYM_PAUSE.
+> > +      */
+> > +     bp->phylink_config.mac_capabilities =3D MAC_ASYM_PAUSE |
+> MAC_SYM_PAUSE
+> > |
+>=20
+> EMAC never sets PAE. So I'd make this conditional
+>=20
+> > [...]
+
 
