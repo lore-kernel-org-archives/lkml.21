@@ -1,103 +1,69 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.181
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797294407;
-	b=NOy9JFo1mX/DkTiBY5iGfIn5Cmnxwe+v1qcxc/kInn0VhNA4fyqYN01xTLoWybB1ahKK
-	 w3Os9eYfVBDfg5hKga4GbAMGiWfWQ76RXj9ZHoepaXVn0PziGCTJmGzZDMWhBTxlgevEX
-	 B21OSNQDwhfHIhlKWztgHDl9R3MNSaQxVqMmQHI1be65ApzX4RlDsV0KszY6muKBCaN4o
-	 sp7xbu6JZRTtReeDyh6MryvlxTyobOb1sa6yQqVLJS1nNuV/VVoqNW6zhNV+P/WIKdsvb
-	 36aHGs6FGE8TB8bfkkV4UOB+tKM985DSbyMHdZUfIqbMUZ4BOAmygSO1NLgFBOFQcIg==
+	t=1797294425;
+	b=qD2ODKHnashq8cosH2dHFOL84K0FDi1B8G/RJFCzMw6XTV9wIqegk2Ko5mxY0WgfzBK6
+	 9ZC6iLWc2XE6a8eBYi1JG1HLqF0Qtj4X1veN9wnmAhaOxLfYhNRL5mCN3BxzoyBzB8QVY
+	 JCmY5jN+1K7ReqMqufP7H+WhKEDRbkampbmveDaz95ojsqLSVfBiAA+hoDF/Lh7CB2uTC
+	 /lH/mkrASQGWdWS+kXChSqlpZaOq7ikX68yffDFpM8UAJ3frl2GU3C2hddJMX2VPo0Fl4
+	 74LGaf+ekxa5NhB3kIc2ZdhqvpAy5owAAX1WcRIo6Yini4Ch2VROIyHs1hF4wA9dR+g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797294407;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:X-Google-Original-From:Date:To:Cc:Subject:Message-ID:References:
-	 MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=Vv6YiN3JtQieUsMhoHSw/mYZDurOIztHYrxfv7cbQGw=;
-	b=g1846tw/QtSWzKvX/1v/KQ1pzu7ZdwN5PjZtrBnLMQZBctfQWpo1LXK3e7HKauLT1RP0
-	 EsKkuDYRGwXXCXPp8ho2Srxp0CZIpuCIgfLet3nRC2bh72C34P8LbORgPaZcvBURrToTG
-	 +GF6TscMsb9rxYV0fUR9XNxzLdpK4e9ck9OShEdKWFS/jLckVhWWfQPgou6FAs3wwQGbe
-	 vFgoN60vdwwmH7IuN4ibYaC8IrVayTQtJY1WM3241cK83bMX2O/R7T/bJvhaGpUk/GnFI
-	 2pq0v9z+jMSh2A1eW39cfh/J4YRDfJbruprmFjNAl30EQVuNL4taWqiDF+o4diog+Tw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797294425;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=PZy3AP1ToDB5YVHJ72fAMocBe6oX8cBX7FQ7RIQZePg=;
+	b=GUhBMRbkt4qS8+mXPWltPDpHzLUYT0JSbLXbTkPGUpH9s5htdI27YaXC3nf91zMpJ/2p
+	 H8EzB7bF5b8jHpbasW07DGVROhtH9AyxwLJW/BAOMwk0A5/+5tMjI3kuE+uIMIeZRn+oQ
+	 S234a2PpMpPmsaq9np+W0XEqjL5Us4cj19QD/j2uHXzW5i6Zclh3xQEe/Nl48VhBjlqI4
+	 Mn+UbT3dtCyiu+J6V9vGVD49QUlB+F0nr/njxEsepd12x2dcxbnkU50z896NCZyxjysVP
+	 GSWCFEIDNWTzN0G9bXuiEy7zUl/YiOrJrhCatk7k8aYBzqC//yLl+EYjBQh6YDuTmCA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=eJv9DfFm;
-	arc=none smtp.remote-ip=74.125.82.181
-Received: from mail-dy1-f181.google.com (mail-dy1-f181.google.com [74.125.82.181])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=TDkVJ0gn;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E5E32606A31D
-	for <linux-kernel@vger.kernel.org>; Tue, 15 Dec 2026 00:26:46 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E5E32606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9A010606A31F;
+	Tue, 15 Dec 2026 00:27:05 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=eJv9DfFm
-Received: by mail-dy1-f181.google.com with SMTP id 5a478bee46e88-3874cf7625cso183162eec.0
-        for <linux-kernel@vger.kernel.org>; Mon, 14 Dec 2026 16:26:46 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797294406; x=1797899206; darn=vger.kernel.org;
-        h=in-reply-to:content-disposition:content-type:mime-version
-         :references:message-id:subject:cc:to:date:from:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=Vv6YiN3JtQieUsMhoHSw/mYZDurOIztHYrxfv7cbQGw=;
-        b=eJv9DfFmqYPTusicYoo/9RzBbt9BXGSSEbW1L8sbSgjdj5vKpmsjx8O29KcYLHjp6Y
-         VShRERV7iZooozacnMHwbETEfnDXqL3vx1/Cck/wjf2oVy3MQkT7dVaaq4fY/YX5jt5Q
-         f9oqr19/NZuuM19e1pK1AlZL3McJTdxvvwYt0G4JYMX2C8iinZ5cm8xGMqIrjOE1ZVR7
-         zfyA0qAPxYAD5SItUguthq+2QU5ZfQADvYknFOThtByg+WuomB3bTrLxVyFTq8crYvqR
-         0CFsGDWoogAY6jHVWke+zi5w8UODv3eHPcWltXlpMIzrfTNCC5q6N3O/oMYRpDRwOQds
-         W1kA==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797294406; x=1797899206;
-        h=in-reply-to:content-disposition:content-type:mime-version
-         :references:message-id:subject:cc:to:date:from:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=Vv6YiN3JtQieUsMhoHSw/mYZDurOIztHYrxfv7cbQGw=;
-        b=dELhIBW1R6b3EzvlJyjFnaOlKzle/lHzaT6FRjDnR8aa+bjWN54Rznt5oJkvKAfH6P
-         JCCWxTXwMVkZY3Rt/pudQikrcH91v/BCqwY/EgROHisHGzzAdjKhgxpZWO5QzSJluXuz
-         sur+HiBFNVRCFha9C+l5m8RukjShRlbE8EL0Yfs3JxaT72Tu412w4tRYdVYRbw8yiMyx
-         YX0RvW1tT7O0zzI1EFTBN6FdST8O2wqRAvgx30JUaZ7Yu27DYvLbQjDIaT82y9/lHe6x
-         rDjMKuuy4grRbX6BdAdRTOWOshdrWxr9sRbeTXItPmqdqkLRdUH8VaJQRjiQ6v3iTyJL
-         SPCw==
-X-Forwarded-Encrypted: i=1; AL+hErEiTEZZLP7ITd9y7vXJ+OtQLNqtbY2co5gnejgQxcD+RB7KEjZSW01m7PK+OQFBz10325gCA0mrJmjfIfw=@vger.kernel.org
-X-Gm-Message-State: APuU4Z+NE9WbRO0P8atuKbI7UUXlbBRt/OzKdXENqYlDxFSNZz5elVYr
-	BC69C/pkYZI23C9rFhJB4xRHPmGExPp2hVWgyyLxcGrG7HMMU/rMYFVo
-X-Gm-Gg: AZFdTZe2BbjEHXRJH51MBXNrPfq1y7rUU09Wj2e4f/mOhacC7BKr9siq6LJbEt8E8KE
-	pnmRrKl5ZLCx1fU56G9YZEJJqSs//EGs3/t0HfR8x5awl51r+lx3/YuI22JHJ1jyaskjCVuw9NS
-	3Q5i0IYH8zN/GQEuNCP0j8cItz1CSLi1PqSoWzVswjR9vG96LAwuX/URxDinj9L0E7S5u0oZw4K
-	ETNH3WszI2vbr4W3NVqCbeRfYsLdABMN+N1sSOhGV/3udsNtsRfUAGxsa4bpgnejWFyTPbcLTSp
-	GczMIp9yyRgdei8s3bPwUtLCMQI5hgyHUMnl3bgw/VW/vSwgThqZENHXYqJ4m+6xr5IgRYqlXlA
-	0ZMbQMV+S0uQ1Jz+iUu8vH0OdwA9B4kmaCm8k0iqEDkxY2utH2WeonE0pMhcL/zWIA0k1HqmZil
-	GZJtpNpePiYmpqbfv0wa0DPSqzESGuUlFqpgdS1digHaIZZ9SXgr+jN+QSfwB8H+nLnP+SlVvJ0
-	92I/0ON6Y1QWzQrE4VUWyR5FN9nSVx5tNY40KpDtao1IyXX8yQzT9NCTaUvBm15M8qykM7wAwNe
-	1ohGTPFdSFpBJ5dsq8i2VgM4U7BOCNWHOAWW7vHXyXqCYElUxFT/mjBr3Gc=
-X-Received: by 2002:a05:7300:7304:b0:383:1bfc:f1c0 with SMTP id 5a478bee46e88-389fc98423fmr8821292eec.32.1797294405857;
-        Mon, 14 Dec 2026 16:26:45 -0800 (PST)
-Received: from cxlqual ([220.120.90.131])
-        by smtp.gmail.com with ESMTPSA id a92af1059eb24-1b783dc76c5sm486546c88.0.2026.12.14.16.26.42
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Mon, 14 Dec 2026 16:26:45 -0800 (PST)
-From: Anisa Su <anisa.su887@gmail.com>
-X-Google-Original-From: Anisa Su <anisa.su@samsung.com>
-Date: Tue, 15 Dec 2026 09:28:21 +0900
-To: Alison Schofield <alison.schofield@intel.com>
-Cc: Anisa Su <anisa.su887@gmail.com>, linux-cxl@vger.kernel.org,
-	nvdimm@lists.linux.dev, linux-kernel@vger.kernel.org,
-	Dave Jiang <dave.jiang@intel.com>,
-	Jonathan Cameron <jic23@kernel.org>,
-	Davidlohr Bueso <dave@stgolabs.net>, Ira Weiny <iweiny@kernel.org>,
-	Vishal Verma <vishal.l.verma@intel.com>,
-	Fan Ni <nifan.cxl@gmail.com>, Li Ming <ming.li@zohomail.com>,
-	Benjamin Cheatham <benjamin.cheatham@amd.com>,
-	Gregory Price <gourry@gourry.net>,
-	Richard Cheng <icheng@nvidia.com>
-Subject: Re: [PATCH v1 13/14] cxl/mem: Trace Dynamic capacity Event Record
-Message-ID: <ayCJpf6meayotYjQ@cxlqual>
-References: <20261104230445.66625-1-anisa.su@samsung.com>
- <20261104230445.66625-14-anisa.su@samsung.com>
- <aw340jP4CUdEWisT@aschofie-mobl2.lan>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=TDkVJ0gn
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id B5ACC1F00936;
+	Tue, 15 Dec 2026 00:27:01 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797294425;
+	bh=PZy3AP1ToDB5YVHJ72fAMocBe6oX8cBX7FQ7RIQZePg=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=TDkVJ0gnYUUBvhqwD2oV8uWxWq1Otnky2HG2iiLp3E5CDHrFsbAQ8IlhFO3xu6Keu
+	 yWvbHdJMRInoOeBYQ1zQYhCZNclHEJCY6UE22sWIK2gYI7Hbkz202Da7ryjqx8veHl
+	 o8gfTG5M7BzZBe9LsNunbXRTsCn7rPp8lO6XgUUS5lF9mHZ6ivXuqefppFwUTvoSUz
+	 EdCsb5q6/JZ2ovYgZNjhOYhTW3j6tM0cNS4XbQ7Xntmux2XKlFqtKyehIPY/6LSTJQ
+	 4DrqQxwRwVcAIW3CHkm0wX608gr3pTxpilbOSOwjElOazV9dANyTlm1odIgOd4Obn1
+	 5zKoT0Ap/ZUxA==
+Date: Tue, 15 Dec 2026 00:26:59 +0000
+From: Conor Dooley <conor@kernel.org>
+To: Xianwei Zhao <xianwei.zhao@amlogic.com>
+Cc: Guillaume La Roque <glaroque@baylibre.com>,
+	"Rafael J. Wysocki" <rafael@kernel.org>,
+	Zhang Rui <rui.zhang@intel.com>, Lukasz Luba <lukasz.luba@arm.com>,
+	Rob Herring <robh@kernel.org>,
+	Krzysztof Kozlowski <krzk+dt@kernel.org>,
+	Conor Dooley <conor+dt@kernel.org>,
+	Neil Armstrong <neil.armstrong@linaro.org>,
+	Kevin Hilman <khilman@baylibre.com>,
+	Jerome Brunet <jbrunet@baylibre.com>,
+	Martin Blumenstingl <martin.blumenstingl@googlemail.com>,
+	Daniel Lezcano <daniel.lezcano@kernel.org>,
+	linux-pm@vger.kernel.org, linux-amlogic@lists.infradead.org,
+	devicetree@vger.kernel.org, linux-kernel@vger.kernel.org,
+	linux-arm-kernel@lists.infradead.org,
+	Liming Xue <liming.xue@amlogic.com>
+Subject: Re: [PATCH v4 1/2] dt-bindings: thermal: amlogic: Add C3 CPU thermal
+ compatible
+Message-ID: <20261215-spousal-shucking-a631a800c8d3@spud>
+References: <20261210-c3-thermal-v4-0-ed58dd074bd0@amlogic.com>
+ <20261210-c3-thermal-v4-1-ed58dd074bd0@amlogic.com>
+ <20261210-transpose-preachy-279a708743c6@spud>
+ <2dae9610-0b8b-402d-b7d5-bba9598ed906@amlogic.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -107,200 +73,108 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+Content-Type: multipart/signed; micalg=pgp-sha512;
+	protocol="application/pgp-signature"; boundary="V3WJndeXco59GnAt"
+Content-Disposition: inline
+In-Reply-To: <2dae9610-0b8b-402d-b7d5-bba9598ed906@amlogic.com>
+
+--V3WJndeXco59GnAt
 Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-In-Reply-To: <aw340jP4CUdEWisT@aschofie-mobl2.lan>
+Content-Transfer-Encoding: quoted-printable
 
-On Mon, Nov 30, 2026 at 02:29:38PM -0800, Alison Schofield wrote:
-> On Thu, Nov 05, 2026 at 08:02:37AM +0900, Anisa Su wrote:
-> > From: Ira Weiny <iweiny@kernel.org>
-> > 
-> > CXL r4.0 section 8.2.10.2.1.6 defines the Dynamic Capacity Event Record.
-> > User space can use trace events for debugging of DC capacity changes.
-> 
-> 'DC capacity' expands to 'Dynamic Capacity capacity', just write
-> dynamic capacity changes.
-> 
-oopsie, changed to "dynamic capacity changes"
+On Fri, Dec 11, 2026 at 11:37:43AM +0800, Xianwei Zhao wrote:
+> Hi Conor,
+>    Thanks for your review.
+>=20
+> On 2026/12/11 02:57, Conor Dooley wrote:
+> > Subject:
+> > Re: [PATCH v4 1/2] dt-bindings: thermal: amlogic: Add C3 CPU thermal
+> > compatible
+> > From:
+> > Conor Dooley <conor@kernel.org>
+> > Date:
+> > 2026/12/11 02:57
+> >=20
+> > To:
+> > xianwei.zhao@amlogic.com
+> > CC:
+> > Guillaume La Roque <glaroque@baylibre.com>, "Rafael J. Wysocki"
+> > <rafael@kernel.org>, Zhang Rui <rui.zhang@intel.com>, Lukasz Luba
+> > <lukasz.luba@arm.com>, Rob Herring <robh@kernel.org>, Krzysztof
+> > Kozlowski <krzk+dt@kernel.org>, Conor Dooley <conor+dt@kernel.org>, Neil
+> > Armstrong <neil.armstrong@linaro.org>, Kevin Hilman
+> > <khilman@baylibre.com>, Jerome Brunet <jbrunet@baylibre.com>, Martin
+> > Blumenstingl <martin.blumenstingl@googlemail.com>, Daniel Lezcano
+> > <daniel.lezcano@kernel.org>, linux-pm@vger.kernel.org,
+> > linux-amlogic@lists.infradead.org, devicetree@vger.kernel.org,
+> > linux-kernel@vger.kernel.org, linux-arm-kernel@lists.infradead.org,
+> > Liming Xue <liming.xue@amlogic.com>
+> >=20
+> >=20
+> > On Thu, Dec 10, 2026 at 05:59:49AM +0000, Xianwei Zhao via B4 Relay wro=
+te:
+> > > From: Xianwei Zhao<xianwei.zhao@amlogic.com>
+> > >=20
+> > > Add amlogic,c3-cpu-thermal as a variant of amlogic,t7-thermal in the
+> > > thermal binding.
+> > >=20
+> > > C3 follows the same thermal data access method as T7, allowing it to =
+reuse
+> > > the existing driver implementation without additional driver changes.
+> > >=20
+> > > Signed-off-by: Liming Xue<liming.xue@amlogic.com>
+> > What did Liming Xue do? You're submitter and author, are you missing a
+> > co-developed-by?
+> >=20
+>=20
+> Will add co-developed-by.
+>=20
+> > > Signed-off-by: Xianwei Zhao<xianwei.zhao@amlogic.com>
+> > > ---
+> > >   Documentation/devicetree/bindings/thermal/amlogic,thermal.yaml | 4 =
+++++
+> > >   1 file changed, 4 insertions(+)
+> > >=20
+> > > diff --git a/Documentation/devicetree/bindings/thermal/amlogic,therma=
+l.yaml b/Documentation/devicetree/bindings/thermal/amlogic,thermal.yaml
+> > > index e72cb39ac635..d125e92742a0 100644
+> > > --- a/Documentation/devicetree/bindings/thermal/amlogic,thermal.yaml
+> > > +++ b/Documentation/devicetree/bindings/thermal/amlogic,thermal.yaml
+> > > @@ -21,6 +21,10 @@ properties:
+> > >                 - amlogic,g12a-cpu-thermal
+> > >                 - amlogic,g12a-ddr-thermal
+> > >             - const: amlogic,g12a-thermal
+> > > +      - items:
+> > > +          - enum:
+> > > +              - amlogic,c3-cpu-thermal
+> > > +          - const: amlogic,t7-thermal
+> > >         - enum:
+> > >             - amlogic,a1-cpu-thermal
+> > >             - amlogic,t7-thermal
+> > The a1 falls back to t7 too, so please combine the entries.
+> >=20
+>=20
+> A1 cannot obtain the temperature value via SMC. A1 is an earlier chip, and
+> BL31 does not implement this functionality, so the temperature value can
+> only be obtained via registers. Therefore, it cannot fall back to T7 here
+> and must remain as is.
 
-> snip
-> 
-> 
-> > 
-> > Add DC trace points to the trace log.
-> > 
-> > Based on an original patch by Navneet Singh.
-> > 
-> > Signed-off-by: Ira Weiny <iweiny@kernel.org>
-> > Co-developed-by: Anisa Su <anisa.su@samsung.com>
-> > Signed-off-by: Anisa Su <anisa.su@samsung.com>
-> > Tested-by: Wonjae Lee <wj28.lee@samsung.com>
-> > Tested-by: Junhee Park <jh9934.park@samsung.com>
-> > Tested-by: Heesoo Kim <habil.kim@samsung.com>
-> > ---
-> >  drivers/cxl/core/mbox.c  |  4 +++
-> >  drivers/cxl/core/trace.h | 76 ++++++++++++++++++++++++++++++++++++++++
-> >  2 files changed, 80 insertions(+)
-> > 
-> > diff --git a/drivers/cxl/core/mbox.c b/drivers/cxl/core/mbox.c
-> > index a18b41ff5d23..c60c10d7bd31 100644
-> > --- a/drivers/cxl/core/mbox.c
-> > +++ b/drivers/cxl/core/mbox.c
-> > @@ -1041,6 +1041,10 @@ static void __cxl_event_trace_record(struct cxl_memdev *cxlmd,
-> >  		ev_type = CXL_CPER_EVENT_MEM_MODULE;
-> >  	else if (uuid_equal(uuid, &CXL_EVENT_MEM_SPARING_UUID))
-> >  		ev_type = CXL_CPER_EVENT_MEM_SPARING;
-> > +	else if (uuid_equal(uuid, &CXL_EVENT_DC_EVENT_UUID)) {
-> > +		trace_cxl_dynamic_capacity(cxlmd, type, &record->event.dcd);
-> > +		return;
-> > +	}
-> >  
-> >  	cxl_event_trace_record(cxlmd, type, ev_type, uuid, &record->event);
-> >  }
-> > diff --git a/drivers/cxl/core/trace.h b/drivers/cxl/core/trace.h
-> > index 64c6ce0878e2..d7b237203bb5 100644
-> > --- a/drivers/cxl/core/trace.h
-> > +++ b/drivers/cxl/core/trace.h
-> > @@ -1108,6 +1108,82 @@ TRACE_EVENT(cxl_poison,
-> >  	)
-> >  );
-> >  
-> > +/*
-> > + * Dynamic Capacity Event Record - DER
-> 
-> 
-> "DER" in this comment is the DRAM Event Record's acronym; the other
-> records use their own initials (GMER, MMER, MSER).  DCER?
-> 
-Applied "DCER"
+Oh I screwed up here sorry. Obviously the enum is not something this can
+be folded into, I am not sure why I thought it could.
 
-> 
-> > + *
-> > + * CXL r4.0 section 8.2.10.2.1.6 Table 8-229
-> > + */
-> > +
-> > +TRACE_DEFINE_ENUM(DCD_ADD_CAPACITY);
-> > +TRACE_DEFINE_ENUM(DCD_RELEASE_CAPACITY);
-> > +TRACE_DEFINE_ENUM(DCD_FORCED_CAPACITY_RELEASE);
-> > +TRACE_DEFINE_ENUM(DCD_REGION_CONFIGURATION_UPDATED);
-> > +
-> > +#define show_dc_evt_type(type)	__print_symbolic(type,				\
-> > +	{ DCD_ADD_CAPACITY,			"Add capacity" },		\
-> > +	{ DCD_RELEASE_CAPACITY,			"Release capacity" },		\
-> > +	{ DCD_FORCED_CAPACITY_RELEASE,		"Forced capacity release" },	\
-> > +	{ DCD_REGION_CONFIGURATION_UPDATED,	"Region Configuration Updated" } \
-> > +)
-> 
-> Inconsistent strings, suggest
-> s/Region Configuration Updated/Region configuration updated
-> 
-Changed to "Region configuration updated"
+Sorry,
+Conor.
 
-> 
-> > +
-> > +TRACE_EVENT(cxl_dynamic_capacity,
-> > +
-> > +	TP_PROTO(const struct cxl_memdev *cxlmd, enum cxl_event_log_type log,
-> > +		 struct cxl_event_dcd *rec),
-> > +
-> > +	TP_ARGS(cxlmd, log, rec),
-> > +
-> > +	TP_STRUCT__entry(
-> > +		CXL_EVT_TP_entry
-> > +
-> > +		/* Dynamic capacity Event */
-> > +		__field(u8, event_type)
-> > +		__field(u16, hostid)
-> 
-> Is Host ID ever valid in any record the host receives. Table 8-229
-> defines it only for Add Capacity Response and Capacity Released, and
-> those are reported only to the FM. Drop field?
-> 
-Thanks for catching. Those 2 bytes are now reserved_1 in struct
-cxl_event_dcd:
+--V3WJndeXco59GnAt
+Content-Type: application/pgp-signature; name=signature.asc
 
-struct cxl_event_dcd {
-	struct cxl_event_record_hdr hdr;
-	u8 event_type;
-	u8 validity_flags;
-	__le16 host_id;
-	u8 updated_region_index;
-	u8 flags;
-	u8 reserved1[0x2];
-	struct cxl_extent extent;
-	u8 reserved2[0x18];
-	__le32 num_avail_extents;
-	__le32 num_avail_tags;
-} __packed;
+-----BEGIN PGP SIGNATURE-----
 
-And not copied by trace
+iHUEABYKAB0WIQRh246EGq/8RLhDjO14tDGHoIJi0gUCayCJUwAKCRB4tDGHoIJi
+0iSYAP4iYkMKy2SF5TkB9sXNzHBDL8GuNdt8yo4VFN3mUfwE1QEAgIBMIsgqkThj
+TeMpMkdTrzrCUojWZfxhAX9VqdoQUAY=
+=eIAW
+-----END PGP SIGNATURE-----
 
-> > +		__field(u8, updated_region_index)
-> > +		__field(u64, dpa_start)
-> > +		__field(u64, length)
-> > +		__array(u8, uuid, UUID_SIZE)
-> > +		__field(u16, sh_extent_seq)
-> > +	),
-> 
-> 
-> flags byte is missing above. That's where MORE bit is.
-> Other record tracepoints in this file record validity_flags.
-> 
-Oopsie. Flag added to trace
-> 
-> > +
-> > +	TP_fast_assign(
-> > +		CXL_EVT_TP_fast_assign(cxlmd, log, rec->hdr);
-> > +		__entry->hdr_uuid = CXL_EVENT_DC_EVENT_UUID;
-> > +
-> > +		/* Dynamic_capacity Event */
-> > +		__entry->event_type = rec->event_type;
-> > +
-> > +		/* DCD event record data */
-> > +		__entry->hostid = le16_to_cpu(rec->host_id);
-> > +		/*
-> > +		 * The Updated Region Index is only defined for Region
-> > +		 * Configuration Updated events (Table 8-229); report U8_MAX
-> > +		 * (not a valid index) for other event types where the field
-> > +		 * is reserved.
-> > +		 */
-> > +		if (rec->event_type == DCD_REGION_CONFIGURATION_UPDATED)
-> > +			__entry->updated_region_index = rec->updated_region_index;
-> > +		else
-> > +			__entry->updated_region_index = U8_MAX;
-> > +		__entry->dpa_start = le64_to_cpu(rec->extent.start_dpa);
-> > +		__entry->length = le64_to_cpu(rec->extent.length);
-> > +		memcpy(__entry->uuid, &rec->extent.uuid, UUID_SIZE);
-> > +		__entry->sh_extent_seq = le16_to_cpu(rec->extent.shared_extn_seq);
-> > +	),
-> > +
-> > +	CXL_EVT_TP_printk("event_type='%s' host_id='%d' updated_region_index='%d' " \
-> > +		"starting_dpa=%llx length=%llx tag=%pU " \
-> > +		"shared_extent_sequence=%d",
-> > +		show_dc_evt_type(__entry->event_type),
-> > +		__entry->hostid,
-> > +		__entry->updated_region_index,
-> > +		__entry->dpa_start,
-> > +		__entry->length,
-> > +		__entry->uuid,
-> > +		__entry->sh_extent_seq
-> > +	)
-> 
-> Tidy up namings...
-> sh_extent_seq in the entry, shared_extent_sequence in the output and
-> shared_extn_seq in struct cxl_extent. Make the entry fields match the
-> record fields?
-> 
-It should say "shared_extn_seq" everywhere now
-
-Thanks,
-Anisa
-> 
-> > +);
-> > +
-> >  #endif /* _CXL_EVENTS_H */
-> >  
-> >  #define TRACE_INCLUDE_FILE trace
-> > -- 
-> > 2.43.0
-> > 
+--V3WJndeXco59GnAt--
