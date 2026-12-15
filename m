@@ -1,87 +1,72 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=185.203.200.13
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797333761;
-	b=ICXldUP3FS72L9IQ49qa4bgpf609/T7pGcawSUhWYzdaqMabiHheM8uvPUJ0aOaXffW8
-	 6vbE20gzlqrNkRthuzr3mWe3vLmLy8ki18JG1CRTljCKIBdylCOq69DMGZlH1XtGNcANo
-	 mYAya4rER+6eHOUa+AqrFnKli6DcpxouigQGhgXJtTlA83GCKFi6xugkb0MijdqRK5uUE
-	 5NBZN4Wga9W4mezKWLuh0nkuu/YectbTwXhdzSBah3w9kMDmy60iSYW0g5mnkMhG9tUw7
-	 EwqMA4WUgqQ0M6in4LivxzOA6h03b7SRy4MV54G8z70Gkyhr97Qv3BCWPMQxxq6O0ag==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797333761;
-	h=DMARC-Filter:Received:DKIM-Signature:From:To:Cc:Subject:In-Reply-To:
-	 References:Date:Message-ID:MIME-Version:Content-Type;
-	bh=KVHQr3ejAxd8BZxTyCfBsKTivQsVEQCukedPezLIdNw=;
-	b=3wF89ynk8f5Q0nHhWz0ZO6uo+zfjxcIqacc83wGHKQmHVnL+yPCQ5hP3REkFOBzRcmf1
-	 sk/D8OJfgyhXWtVaLfEDQv3VPa2DGqcjIILr5oykccfXqgpxcsRO99OaxyJesNZe7KYZM
-	 F427IfD3ZL5/vRs36nWLTgsMYzeJbWdRZznK53i53tRPfNoFymIyup0EYgD5QiksQ++4R
-	 cBOVMpL/dw1NKgAeD5lAHZgrBJx1JU/ISsE2qxcafDUn/LUgI3qaJOd4ny0e6C1QtSziF
-	 ToJwszXvyYYOa6ZHIBv3GxB5e4bDe3xfyTidxpCXj+xwFNmTsogDe0yu4GzsGbfYsfg==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=none header.from=pengutronix.de;
-	spf=pass smtp.mailfrom=pengutronix.de;
-	dkim=pass header.d=pengutronix.de header.i=@pengutronix.de header.a=rsa-sha256 header.s=20260414 header.b=Wgb5kwkj;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=185.203.200.13
-Received: from mx1.white.stw.pengutronix.de (mx1.white.stw.pengutronix.de [185.203.200.13])
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=90.155.92.199
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1797333767;
+	b=rXroXKI3UYKe5CJfQQ/fd7vYJrZRM4itabbvVVmfnCrBmYuGEVSx029lLV/qIf+YpDIe
+	 EOKRJMfvc4VQyeHpr1l5y8hnVc+yFuIZeyMiLcaJmuzYYA4NxmnISc8bLEWl1Ur1LDDPq
+	 eta4Rs9fNA96xbnba4nQHIoo/7Ew9nfRtS1pS5g5Fi7jSpH5/qhpxzT4n8vmfnZLaLWjf
+	 zOaornL0QRiivUsNAtIrrOCVy1H73xWyU1L9nQV1CtwX+eSrhEhSBXfZ94CcPUDFbMCNa
+	 tB4ZO0TGEPAgJQ+Y6WzXwKKpwVdAkDtdD8kA9Vztg/Agl3exRlWQfQhRhn5FJb9nlAA==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797333767;
+	h=DMARC-Filter:DKIM-Signature:Received:Received:Date:From:To:Cc:
+	 Subject:Message-ID:References:MIME-Version:Content-Type:
+	 Content-Disposition:In-Reply-To;
+	bh=rjs4F7AMTXMUE3TezGrd49wTvgsy9+l9zCTBlnkSVWM=;
+	b=L6akufkFRyXyEUnhbBNBn0VQKyVJAgu0NsD0f4w27CW6BiW5hj0lwLzyMdMFhA8bhNbm
+	 ewVQNCywTzxZGQx0L6STLYXpjFpWERE3FDDh2mHNX4+WUlaUXt3Akehl/LgeR7HMUgFox
+	 hAPHeVBD46jA5FNv3wh3FET3H/PwVetNlQw7PFxCsa3LQNX5I1JsO3sfOIueis3xW0NkG
+	 tBYitE44JxZE1n3UYnQJVEtMayVHC/bJttG75WqzbmFHk91AzUZlQYhtBUFY/xFxhhpqo
+	 R2Ga0BH0EI5L7gMPj49BzsW3imvpdcpDsT1n70tmbKYJQYnl3XD+DwP2Tm7w8Znn5GA==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=infradead.org;
+	spf=pass smtp.mailfrom=infradead.org;
+	dkim=pass header.d=infradead.org header.i=@infradead.org header.a=rsa-sha256 header.s=desiato.20200630 header.b="aBg/hFJP";
+	arc=none smtp.remote-ip=90.155.92.199
+Received: from desiato.infradead.org (desiato.infradead.org [90.155.92.199])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2D89D606A31D;
-	Tue, 15 Dec 2026 11:22:39 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2D89D606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=pengutronix.de
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=pengutronix.de
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0B54A606A327;
+	Tue, 15 Dec 2026 11:22:46 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0B54A606A327
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=infradead.org
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=infradead.org
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=pengutronix.de header.i=@pengutronix.de header.a=rsa-sha256 header.s=20260414 header.b=Wgb5kwkj
-Received: from localhost (unknown [IPv6:2a0a:edc0:0:701:a561:f886:2c7b:94d8])
-	(Authenticated sender: fdi@pengutronix.de)
-	by mx1.white.stw.pengutronix.de (Postfix) with ESMTPSA id D0BDF201E6E;
-	Tue, 15 Dec 2026 12:22:37 +0100 (CET)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=pengutronix.de;
-	s=20260414; t=1797333757;
-	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
-	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
-	 in-reply-to:in-reply-to:references:references;
-	bh=KVHQr3ejAxd8BZxTyCfBsKTivQsVEQCukedPezLIdNw=;
-	b=Wgb5kwkjM63mOEGHm/Hh7JtZeLAs0pCYj0VfmFtjaYtXSE56J6uMGGa/0Fn2+UqwopYDkI
-	AbJUujDz/r7tQ8AllAmqy0aBqy99ShjFTzME/TLSBz2jvMM3xWAvmpiLgjDhsFnYSmOGKM
-	faEUdbU1Vnn6b1CJIQQg1nrmKO8H4YcHJ/5D8l444kF11RS4RENu/FukynNHCDWyV9wosa
-	9DZoqp7Zs+KVwGwNV7wr/6SevvQngUu7N02VtZE912jQRCGGhcLOSqF857n+9j7Z1+Epcd
-	p0m9FozOXcitCIgw73lHBxvoX55fmxuDAY2ucOTLDrrVttxZTCDbRQqr5Wuteg==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=pengutronix.de;
-	s=20260414; t=1797333757;
-	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
-	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
-	 in-reply-to:in-reply-to:references:references;
-	bh=KVHQr3ejAxd8BZxTyCfBsKTivQsVEQCukedPezLIdNw=;
-	b=EAeakhtbaeUM06uzfCAsxQfqaDUXVry43jgaPr6wj155aCHIfs/AU7PEPLvU0dAzWgWvSi
-	rnK+dNlIb+gfaq8XpYcvXAAc3DcHofRFunE9B9nqdF+twSQ1meijrRggRsRL2YQ2nPrRjW
-	mlzSUsHr/DZm60gVMlTCyzQp6jQjeUimaVaUTdRiIZhcMjSHbQWk7QaccfzQrYkmb40rhk
-	b8qxkC3RqvXB4yyPgi3Vl7X50EjqXjso5UQUPvnzfZZr/qL5mzALDCc/Io1osZO/KsoUVe
-	Tb1sP1PRhaptMLt8vJecUXHwcuHO2wV9ntBGCjImoXa3TpnaKU8dvLUC2d6oEQ==
-ARC-Authentication-Results: i=1;
-	ORIGINATING;
-	auth=pass smtp.auth=fdi@pengutronix.de smtp.mailfrom=f.diener@pengutronix.de
-ARC-Seal: i=1; s=20260414; d=pengutronix.de; t=1797333757; a=rsa-sha256;
-	cv=none;
-	b=KI9QWzcK2HEPZKGlQzkAQCPdtwtKEWCdAcz6kp6r17cspl38+viZbA4rJ2WNTSBjICPHJP
-	BgDbXY9mSzudz8tf1Uvvdkz1uwOAGDZuEBXjjOq/sg9fqMGDGwj1rnuSiFct2t+JCt1PUj
-	8aDP1i5th4c5O2ZXYtWv9L2lDGJpLqmTvFXrTPC90MY7VHtvjKx6r3LI833MXWhbb7YERw
-	Osr/k0S4rt/Gzzy2jDrM2SRsS9rJPUvqXT1Xq/A38q/sMf+HnMzEWar4sE5VZ+O+OZpC1l
-	ib9AQVJecsmz/DWu8s2q5W0qgMYukGSr561dBrONpUV95+rsHxo5Sgpgjaaqhw==
-From: Freimut Diener <f.diener@pengutronix.de>
-To: Andy Shevchenko <andriy.shevchenko@linux.intel.com>
-Cc: Ilpo =?utf-8?Q?J=C3=A4rvinen?= <ilpo.jarvinen@linux.intel.com>, Greg
- Kroah-Hartman
- <gregkh@linuxfoundation.org>, Jiri Slaby <jirislaby@kernel.org>,
- Pengutronix Kernel Team <kernel@pengutronix.de>,
- linux-kernel@vger.kernel.org, linux-serial@vger.kernel.org
-Subject: Re: [PATCH] serial: 8250_dw: Skip DMA setup when no DMA resources
- are described
-In-Reply-To: <ax_QfJm-gOeSOhCJ@ashevche-desk.local>
-References: <20261214-8250_dw-skip-undescribed-dma-v1-1-6557b6dd6617@pengutronix.de>
- <ax_QfJm-gOeSOhCJ@ashevche-desk.local>
-Date: Tue, 15 Dec 2026 12:22:37 +0100
-Message-ID: <87mrq6u6te.fsf@theta.mail-host-address-is-not-set>
+	dkim=pass (2048-bit key) header.d=infradead.org header.i=@infradead.org header.a=rsa-sha256 header.s=desiato.20200630 header.b=aBg/hFJP
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
+	d=infradead.org; s=desiato.20200630; h=In-Reply-To:Content-Type:MIME-Version:
+	References:Message-ID:Subject:Cc:To:From:Date:Sender:Reply-To:
+	Content-Transfer-Encoding:Content-ID:Content-Description;
+	bh=rjs4F7AMTXMUE3TezGrd49wTvgsy9+l9zCTBlnkSVWM=; b=aBg/hFJP5Ct5GA52ONAE/M3KcB
+	9aP9iKetPPlVChxskpuyEANGzclrNQ2CX3MFuyj+TebjTnPZ0KnpK4AkwtpxE3ufHGHSuGbB65g4Z
+	gqpxiLNoZlFCpU2KktIdWTSpKDJUSd2bfQOkqLtCGCKgcNXDiZDI37uVONcPlygXkJkkJrGhtLDzX
+	hNDICsYV8ezmsgoFrsvMyg0jYgZ+52WAxqpEzzPr5jsTZNjtkzHdBTVrLhMr2ek/H6fz2sUGMn9aj
+	Erm1Yv9B1iuimIp/OgrhH4OKnmI1HZLPMnp8KJT3Bhy1tDtjkRrPnyaV4wlDmW6woYYadAmXrl/rL
+	KQpTiIMA==;
+Received: from 77-249-17-252.cable.dynamic.v4.ziggo.nl ([77.249.17.252] helo=noisy.programming.kicks-ass.net)
+	by desiato.infradead.org with esmtpsa (Exim 4.100.1 #2 (Red Hat Linux))
+	id 1xdQc5-00000005XdI-0b6M;
+	Tue, 15 Dec 2026 11:22:33 +0000
+Received: by noisy.programming.kicks-ass.net (Postfix, from userid 1000)
+	id 5F2A73007B5; Tue, 15 Dec 2026 12:22:31 +0100 (CET)
+Date: Tue, 15 Dec 2026 12:22:31 +0100
+From: Peter Zijlstra <peterz@infradead.org>
+To: Vincent Guittot <vincent.guittot@linaro.org>
+Cc: mingo@redhat.com, juri.lelli@redhat.com, dietmar.eggemann@arm.com,
+	rostedt@goodmis.org, bsegall@google.com, mgorman@suse.de,
+	vschneid@redhat.com, kprateek.nayak@amd.com,
+	linux-kernel@vger.kernel.org, lukasz.luba@arm.com,
+	rafael@kernel.org, linux-pm@vger.kernel.org, tj@kernel.org,
+	void@manifault.com, arighi@nvidia.com, changwoo@igalia.com,
+	sched-ext@lists.linux.dev, qyousef@layalina.io,
+	christian.loehle@arm.com, pierre.gondois@arm.com,
+	sshegde@linux.ibm.com, kayracizmeci@gmail.com,
+	tim.c.chen@linux.intel.com, elif.topuz@arm.com,
+	qiliang.yuan@linux.dev
+Subject: Re: [PATCH 11/20 v4] sched/fair: Add push task mechanism for fair
+Message-ID: <20261215112231.GD1925483@noisy.programming.kicks-ass.net>
+References: <20261211141119.1442608-1-vincent.guittot@linaro.org>
+ <20261211141119.1442608-12-vincent.guittot@linaro.org>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -91,48 +76,68 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261211141119.1442608-12-vincent.guittot@linaro.org>
 
-Hi Andy,
+On Fri, Dec 11, 2026 at 03:11:09PM +0100, Vincent Guittot wrote:
 
-Thanks for the review.
+> +/*
+> + * See if the non running fair tasks on this rq can be sent on other CPUs
+> + * that fits better with their profile.
+> + */
+> +static void fair_push_task(struct rq *rq, struct task_struct *next_task)
+> +	__must_hold(__rq_lockp(rq))
+> +{
+> +	int prev_cpu, new_cpu;
+> +	struct rq_flags rf;
+> +	struct rq *cur_rq;
+> +
+> +	/* We might release rq lock */
+> +	get_task_struct(next_task);
+> +
+> +	prev_cpu = rq->cpu;
+> +
+> +	/*
+> +	 * We need to release rq lock and take both task and rq w/o
+> +	 * triggering a deadlock.
+> +	 */
+> +	raw_spin_rq_unlock(rq);
 
-Andy Shevchenko <andriy.shevchenko@linux.intel.com> writes:
-> On Mon, Dec 14, 2026 at 11:05:07AM +0100, Freimut Diener wrote:
->> The change also allows DMA setup for kernel console ports to be
->> skipped by omitting/deleting the DMA properties from their device
->> tree nodes, avoiding the following warning:
->> 
->>   dw-apb-uart feb50000.serial: forbid DMA for kernel console
->
-> No, this should stay as it deliberate action that user needs to be informed of.
+Why exactly is this? Is this because of select_task_rq() doing
+lockdep_assert_held(&p->pi_lock) ?
 
-This patch leaves the warning unchanged for console ports with DMA
-resources described.
+That is more an encoding of sufficient (for the usage sites of the time)
+rather than the full requirement. As the comment alludes to, what we
+want is ->cpus_ptr to be stable. And that is when 'p->pi_lock ||
+rq->lock'. Lockdep just sucks at expressing that.
 
-I've submitted an RFC to discuss whether omitting the DMA properties
-at board level is appropriate for the designated serial console:
+	lockdep_assert(lockdep_is_held(&p->pi_lock) ||
+		       lockdep_is_held(__rq_lockp(rq)));
 
-  https://lore.kernel.org/r/20261215-rock5x-remove-uart-from-console-v1-1-944c7d6df7e9@pengutronix.de
+As we have in set_task_cpu(). We could make a nice helper of that I
+suppose.
 
->> -	/* If we have a valid fifosize, try hooking up DMA */
->> -	if (p->fifosize) {
->> +	/* Skip DMA setup for DT devices without DMA resources */
->> +	if (p->fifosize && (!dev->of_node || device_property_present(dev, "dmas"))) {
->
-> This looks like a hack. Can we avoid using specific firmware node type and
-> property?
-
-The DT-specific check was intended to respect the absence of the
-optional dmas property without changing behaviour on other platforms.
-
-I see the point about avoiding firmware-specific checks in the driver.
-Looking at include/linux/dmaengine.h and the implementation of
-dma_request_chan(), I could not find a generic API to check whether
-DMA resources are described without requesting the channels.
-
-Would you prefer extending the DMAengine API for this purpose,
-or did you have a different approach in mind?
-
-Best,
-Freimut
+> +
+> +	cur_rq = task_rq_lock(next_task, &rf);
+> +
+> +	/* Task already migrated */
+> +	if (cur_rq->cpu != prev_cpu)
+> +		goto skip_push;
+> +
+> +	new_cpu = select_task_rq_fair(next_task, prev_cpu, 0);
+> +
+> +	/* Task doesn't need to migrate */
+> +	if (new_cpu == prev_cpu)
+> +		goto skip_push;
+> +
+> +	update_rq_clock(cur_rq);
+> +	cur_rq = move_queued_task(cur_rq, &rf, next_task, new_cpu);
+> +
+> +skip_push:
+> +	task_rq_unlock(cur_rq, next_task, &rf);
+> +
+> +	/* Restore rq state */
+> +	raw_spin_rq_lock(rq);
+> +	put_task_struct(next_task);
+> +}
