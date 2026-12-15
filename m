@@ -1,100 +1,61 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.208.46
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797340627;
-	b=ap8bAUZKaI2PUP3Nr2zXcgYqHtgVeHl0sF/GnkwDQPmNFQXvF70Q/IGCF2XdOfsM4oRg
-	 rH6nDt+HHfRM/kRFQrLyTciEfb4QJ6dCUoXVorIYzhBap7EPkEXiNRPj7rTSLpUDzbjzz
-	 4jS2nGBXbjdLenK005T8nhApetZ1ecf9nXA4OUtoatQpo7QJQfkHY7Y/QRkuHr4rLZN8Z
-	 Qz6+2Y3mz51XJnp0rcN5L9nUdQDGE2OAV6sBQP1W/p0Q3a5jmYC72/kMyiwguVvoqBKfb
-	 xhW4lLpm7VPg89p99Zu9abW3RsSXNQNXm1DQKYc2Dcm/DnfA7Gb62dh9cscHY8VYqig==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797340627;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
-	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
-	 Message-ID:Subject:To:Cc:Content-Type;
-	bh=+/6Xhc2c/Z4TiCloDVMterLRTcoOS1lviuxqAt8fJOA=;
-	b=1QbLIunk79Cq1TrUe913K4NCQzoK+AmU/QpxLaQK5b7F8HNS9QpIkPS2TEmEGttRENJi
-	 wT5kyPkVX0zuJDTiKUv+JlVl0IapyngbKR3LR/8DutkUGsp62yuJEaOxfyN+MSJDxfgks
-	 5zQnJKpp4Nt0IWvwVJxoVD3SFr9EdYiVeeRzBcVwMf611+MR8vYJo+go8Eea1SFQKA2gn
-	 utMz/XY//IyC45FKvn39SyPbvWiUWs+cAQi0HeOeHpe+pZxwtCQgcGJhuc2v2jRUxXRu6
-	 BOQWH1rt/8WIhCGeEUWdN4dCAZVK68HLzcFNLTqRuqDnjm6rTse/l1/a4wp3fMC8nPA==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linaro.org;
-	spf=pass smtp.mailfrom=linaro.org;
-	dkim=pass header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b="CaGl/gyZ";
-	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.208.46
-Received: from mail-ed1-f46.google.com (mail-ed1-f46.google.com [209.85.208.46])
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.127.230.115
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1797340631;
+	b=Wc+Q0iGTolpAfY1eO8xtACn6hrwCXXbK2nIy7UauRFxRr/wtvL7fRPxemw+Xch2nH3OP
+	 mxVVAMMzlJF3UNquM53uDPt6Xg+I/828BL+W0eMSShvNZXzdTXMnqap/lEYBtSsau46d3
+	 prlrRulZV8MMyZu+yvSCdI5X2GBgAGWcEwBag6Cn5l8hpk40nZCHOc/vI2jMqEwcp57ex
+	 ugLziDBbMdTXiQ70gcjz0e89YE/KDCmUQfbvpF/qZFUVOTcqg56oOoHSyM9xBA/qpWibV
+	 P7tWP48fajra/cSFKnFaTr4JNV0pf3m7BYeL4hfeIHnhbI3Nf3W6Lo/DAJQh2z91tYw==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797340631;
+	h=DMARC-Filter:DKIM-Signature:Subject:Message-Id:X-Mailer:Cc:
+	 Mime-Version:References:X-Lms-Return-Path:Content-Type:
+	 X-Original-From:In-Reply-To:To:From:Date:Content-Transfer-Encoding;
+	bh=7uZspwX5h6TP13/v39SdM3Jpfa2uoJKQ48qBqQg+kUw=;
+	b=HILvOWET2+2K0ohIi4uleAngI/EkVWBeRUicwAQNM0OYTHr1tzk3S9+yfyy1bvwKkHM4
+	 nbxjEPbqyPZpeIdxutslnfKJVfmQtvm8kNKsbAHuR1MDf5jcBnO9s4CNWJu4c0QF09/1g
+	 a0Wx0BEEd/mVai92E8IhB7LU7MT/n/VrPE/bKXxqLIotBeYQ2mP1ohb6mLzxxcQm+Yx6r
+	 yrnP19126HuXfGkJ1pqRnQSy6YEgd7xfauI9l9YZcNX+ipi+70cB4/3BKNF4hiMqqymUj
+	 Jx5LoBFlvPopUX9gI/ycY0RsmbvEgDZMvI/33Z5MLIJQcOUewSM47H+0IHVwzvxmYWg==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=bytedance.com;
+	spf=pass smtp.mailfrom=bytedance.com;
+	dkim=pass header.d=bytedance.com header.i=@bytedance.com header.a=rsa-sha256 header.s=2212171451 header.b=l8pgEz66;
+	arc=none smtp.remote-ip=209.127.230.115
+Received: from va-1-115.ptr.blmpb.com (va-1-115.ptr.blmpb.com [209.127.230.115])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 06BDD606A331
-	for <linux-kernel@vger.kernel.org>; Tue, 15 Dec 2026 13:17:06 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 06BDD606A331
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linaro.org
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linaro.org
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 59B8C606A321
+	for <linux-kernel@vger.kernel.org>; Tue, 15 Dec 2026 13:17:10 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 59B8C606A321
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=bytedance.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=bytedance.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=CaGl/gyZ
-Received: by mail-ed1-f46.google.com with SMTP id 4fb4d7f45d1cf-6b87a92c17eso790611a12.3
-        for <linux-kernel@vger.kernel.org>; Tue, 15 Dec 2026 05:17:06 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1797340625; cv=none;
-        d=google.com; s=arc-20260327;
-        b=l2uqEEyiMBbpQPcNd6WQ76RlMvlM40eH3q4kQXy95R7q/c4iXtbbWfAZX/xz4gMxE9
-         ZOyGHeZLJS4SODov4oBMTnsQxpn0ks7PYvZ/KbtND+yszaQzbhtBhbJQ7NaeWNL5ZtHV
-         jfcJIx8WHe4uNHBFBz9hhxUmR9IJmlQy8VIy4Zt+PgCYGwyjRAgIsVh8rSCA3m4iHhVF
-         eEBPhUgiEYCH3T6Mtx88nNbf5u9ussEJXsvFd+L44gk/UisOTqLmm0IiURQSnEUyq9Ui
-         Fiqxz4PJ0H1gzDPDiBXyhRYIHjReRnv0XSOhQzA5lswDFRgd2WrHHFbDQcuLvNFolcVY
-         UywA==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=cc:to:subject:message-id:date:from:in-reply-to:references
-         :mime-version:dkim-signature;
-        bh=+/6Xhc2c/Z4TiCloDVMterLRTcoOS1lviuxqAt8fJOA=;
-        fh=fGlEkJHs+tpJjowN2Azubg9RltyTvMKf4ndVkom01hs=;
-        b=qKRlvvY+4W6ytL7Gb1Bj9AIHKl834gSbfAjSwljNm640hTCsGaNDACKvIqC7lErt37
-         09jhWQ4DrFPxzCd6VgH6b+uct+D+ybJabvj9e8CoD33+DFyyshBkbbrmazQirEnuFDC8
-         vHysFNMCIF36JKDhY4ccEyjHJqrNZU002tL8+IdOosrflSm+h+mzdhgiY5NvhQNcCag4
-         qXf80cOj2BuJj4q/NCTF+gXCcQEysbZ2Naz2rkbf5CP1UuG/JO9PNsXhmlB+olX2mYbH
-         OcSJ7dFmNG/Xj3JLosv3JEs9k8+yWkL/hz3C7vBkAmj08l2UdkxaSGGVRK8WEHap1KqJ
-         C2NQ==;
-        darn=vger.kernel.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=linaro.org; s=google; t=1797340625; x=1797945425; darn=vger.kernel.org;
-        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
-         :references:mime-version:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=+/6Xhc2c/Z4TiCloDVMterLRTcoOS1lviuxqAt8fJOA=;
-        b=CaGl/gyZxTfZwp50PYNyxf5n6925KOnVrlu3djRrwBs5gDG4zfpsOa4kO/anvWPu0z
-         fXsEr04gGDS6a9f5yce24REc55xNB3z36WfcRznZrVRj8AHCQpK3Ytfa6m0cdaQXI11o
-         A5ggKO9jIZqWzgO1AA95hv5+amkXoqX9qmRvAnYFFKoOY2pSmTaLdmkkZ6h9L1neyBnZ
-         9T9dgg/ohwFOG1wFJouuBgZIu+dQu5I8+az4qlHmDfnLgzxJBxqeztm2VY6bkYBtYQ54
-         IvAd96QlqBT88MUpBwPtgPqU7rys2d3Yjz2h5E/AJlSKLbMiJnb+fIq8SL38wPnyiWsp
-         4XbQ==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797340625; x=1797945425;
-        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
-         :references:mime-version:x-gm-gg:x-gm-message-state:from:to:cc
-         :subject:date:message-id:reply-to:content-type;
-        bh=+/6Xhc2c/Z4TiCloDVMterLRTcoOS1lviuxqAt8fJOA=;
-        b=CX9EaDDqoJuOailbXZq8rG2kdIrq6V2vlutemmyqESkvWCNRvspfJPJIIQLUoULvK5
-         GrNgxgBKyh5tehu3D/fV017VgooCMSPscq0Q+Z/mokMA6ZyU9GiyrU+ainDK8qQ3p5dH
-         cNasjCEEntCS9ADNCzKtFnZJIKR3Q1Oj7DzfvMvEyLkg8ovvF2/w7t29loeTvEMJiOfK
-         I4jpkz9ijpQm9r3vu6Mb5peOHxJ3XriGM9kUcG19dtL393Kup8wbGP1jlxnQJGbdfK5j
-         ZGSFMD3O6zGAU7zLerT5vE0OpHd78wPKQjnVr+/gaFL2+NTJZKoCr3VZTLE/q1EX1y0q
-         NNGw==
-X-Forwarded-Encrypted: i=1; AL+hErGqbnWfmmk3dXY2UMtPHj/OA/vf1Z2mtoRP5JNi549jsHJE6lb8ATDP528GQJLu2slRawACfnwLkQ6OpR4=@vger.kernel.org
-X-Gm-Message-State: AB4q+uFhPQN1R9nv29+ttgCTylkHxAM0rxaX5XIoDXGK8KlnKX16n0uM
-	1tmMnP0cU3INlY8zECfHo/2OQ+UUhPr6ZfeRWiShjf1Amc7unU4qtJ/SZMGLhJGmAAEhw/wSp8E
-	OYYLmYsWD61lCsIc1ACahfL09UbA9uTuqvn9j+REzEg==
-X-Gm-Gg: AZFdTZcInd/lFjs8JkaN8/si7qq16S2qg3svZNMnP/aP1QeMut8LWPYF6jF4CTtSdv/
-	qMTADpzEQbTMrqJ7F5iJsOF7Htw+DmU02cU2HIA4SCrGsGmaUn6306qc0qfS96HiXniFfDNS7G9
-	bF0R3KuEI/s++wzi5lRq1uKdwMsDke4kG1MPnqi09JkM43OqfAEpmBh5cloXdBb11yIecVIT5mv
-	+q+f0Vr1MGYDzx3PmQf3VxmWzZEMl4MU/CmBvlT/VCaD/7f6ZAoCRIgEzj8xKhkPo5TTgEgwOp5
-	nJXW6nAGeIMpFZSieCsheZsPUv6DTmpiJPL2pU7qZf8HlFM26fHJvEiAhTvhprXhnz5J35kjEht
-	OZODDO0uuiEbYDJ3LitKYzvF0hB5ZgcsGZ1BDbu+OmB/UIB3SudRDO+EPB8WHuZzM8f5tcw3y0B
-	9t30ecofZByQYrOA==
-X-Received: by 2002:a05:6402:84c:b0:6c5:dff7:4f2b with SMTP id
- 4fb4d7f45d1cf-6c5dff75361mr4000084a12.11.1797340625266; Tue, 15 Dec 2026
- 05:17:05 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=bytedance.com header.i=@bytedance.com header.a=rsa-sha256 header.s=2212171451 header.b=l8pgEz66
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
+ s=2212171451; d=bytedance.com; t=1797340625; h=from:subject:
+ mime-version:from:date:message-id:subject:to:cc:reply-to:content-type:
+ mime-version:in-reply-to:message-id;
+ bh=7uZspwX5h6TP13/v39SdM3Jpfa2uoJKQ48qBqQg+kUw=;
+ b=l8pgEz66AnsZrXhJsGrJeTjbMIACT4LCPbChkHjKpFguJOD8bBcp29Tf+fdvaB6Za+spzg
+ /4Il5+KVRKAMS4CuuL/cS7dS4QigMKr4WK5vVyzDWwzYVq8pI2vaFo1HKF4gO8JvvFyiux
+ dicWl9gxLiORjLq0h95K0rAW92w2/9Ff81V7sWZuixsYGLKB472Dy+jyvT6j1+MZcD3zNY
+ h6YExR6cqJ0rcbfOBIs4Kfyze9vtDCeDpiHMOFlv4V/AD3ZRFEwNm2bJ+JcqO3OQRt360t
+ yBkKy4DThjZoeFEJV/m3Qpse4n3C7TaCnfl7vVIx43mGAc7LYrjkbDvncsa7OA==
+Subject: [PATCH v2 3/3] mm/mglru: cap priority in lruvec_is_reclaimable()
+Message-Id: <20261215131554.799168-4-liuxiang.277@bytedance.com>
+X-Mailer: git-send-email 2.20.1
+Cc: "Johannes Weiner" <hannes@cmpxchg.org>, 
+	"Michal Hocko" <mhocko@kernel.org>, "Qi Zheng" <qi.zheng@linux.dev>, 
+	"Shakeel Butt" <shakeel.butt@linux.dev>, 
+	"Axel Rasmussen" <axelrasmussen@google.com>, 
+	"Yuanchu Xie" <yuanchu@google.com>, "Wei Xu" <weixugc@google.com>, 
+	"Baoquan He" <baoquan.he@linux.dev>, 
+	"Baolin Wang" <baolin.wang@linux.alibaba.com>, 
+	"Yu Zhao" <yuzhao@google.com>, "wang lian" <lianux.mm@gmail.com>, 
+	<linux-mm@kvack.org>, <linux-kernel@vger.kernel.org>, 
+	"Sashiko" <sashiko-bot@kernel.org>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -103,69 +64,135 @@ List-Subscribe: <mailto:linux-kernel+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
-References: <20261211141119.1442608-1-vincent.guittot@linaro.org>
- <20261211141119.1442608-14-vincent.guittot@linaro.org> <20261215112644.GF1925483@noisy.programming.kicks-ass.net>
-In-Reply-To: <20261215112644.GF1925483@noisy.programming.kicks-ass.net>
-From: Vincent Guittot <vincent.guittot@linaro.org>
-Date: Tue, 15 Dec 2026 14:16:53 +0100
-X-Gm-Features: Aa3M54qicmsWtY9j3fdeU4zqGf7vsIonkrWfDRKPfGOxgOmFjZcOLo5ChtSQHpY
-Message-ID: <CAKfTPtAZSt7LE3H_Es-0pVM6LhnUuKv3+shPBrv8LAm9n=VC3w@mail.gmail.com>
-Subject: Re: [PATCH 13/20 v4] sched/eevdf: Try to push short slice task on a
- better CPU
-To: Peter Zijlstra <peterz@infradead.org>
-Cc: mingo@redhat.com, juri.lelli@redhat.com, dietmar.eggemann@arm.com, 
-	rostedt@goodmis.org, bsegall@google.com, mgorman@suse.de, vschneid@redhat.com, 
-	kprateek.nayak@amd.com, linux-kernel@vger.kernel.org, lukasz.luba@arm.com, 
-	rafael@kernel.org, linux-pm@vger.kernel.org, tj@kernel.org, 
-	void@manifault.com, arighi@nvidia.com, changwoo@igalia.com, 
-	sched-ext@lists.linux.dev, qyousef@layalina.io, christian.loehle@arm.com, 
-	pierre.gondois@arm.com, sshegde@linux.ibm.com, kayracizmeci@gmail.com, 
-	tim.c.chen@linux.intel.com, elif.topuz@arm.com, qiliang.yuan@linux.dev
-Content-Type: text/plain; charset="UTF-8"
+Mime-Version: 1.0
+References: <20261215131554.799168-1-liuxiang.277@bytedance.com>
+X-Lms-Return-Path: <lba+26b213dcf+d005c6+vger.kernel.org+liuxiang.277@bytedance.com>
+Content-Type: text/plain; charset=UTF-8
+X-Original-From: Xiang Liu <liuxiang.277@bytedance.com>
+In-Reply-To: <20261215131554.799168-1-liuxiang.277@bytedance.com>
+To: "Andrew Morton" <akpm@linux-foundation.org>, 
+	"Kairui Song" <kasong@tencent.com>, "Barry Song" <baohua@kernel.org>, 
+	"Bo Zhang" <zhangbo56@xiaomi.com>
+From: "Xiang Liu" <liuxiang.277@bytedance.com>
+Date: Tue, 15 Dec 2026 21:15:54 +0800
+Content-Transfer-Encoding: 7bit
 
-On Tue, 15 Dec 2026 at 12:26, Peter Zijlstra <peterz@infradead.org> wrote:
->
-> On Fri, Dec 11, 2026 at 03:11:11PM +0100, Vincent Guittot wrote:
-> > When a task is put back in the runnable list, we check if we should try to
-> > push it on a better CPU, i.e. when fair is preempted by a higher class or
-> > the task is preempted by another fair task.
-> >
-> > Signed-off-by: Vincent Guittot <vincent.guittot@linaro.org>
-> > ---
-> >  kernel/sched/fair.c | 20 ++++++++++++++++++++
-> >  1 file changed, 20 insertions(+)
-> >
-> > diff --git a/kernel/sched/fair.c b/kernel/sched/fair.c
-> > index cd29f0dc9be1..94f43faefee6 100644
-> > --- a/kernel/sched/fair.c
-> > +++ b/kernel/sched/fair.c
-> > @@ -10163,8 +10163,28 @@ static inline bool  __check_pushable_fair_task(struct rq *rq, struct task_struct
-> >       return true;
-> >  }
-> >
-> > +static inline bool check_pushable_short_task(struct rq *rq, struct task_struct *p)
-> > +{
-> > +     struct sched_entity *pse = &p->se;
-> > +     struct cfs_rq *cfs_rq = &rq->cfs;
-> > +
-> > +     if (cfs_rq->h_nr_runnable <= 1)
-> > +             return false;
-> > +
-> > +     if (!entity_eligible(cfs_rq, pse))
-> > +             return false;
-> > +
-> > +     if (pse->slice < cfs_rq_max_slice(cfs_rq))
-> > +             return true;
-> > +
-> > +     return false;
-> > +}
->
-> nit:
->
->         return pse->slice < cfs_rq_max_slice(cfs_rq);
+lruvec_is_reclaimable() currently evaluates lruvec_is_sizable() using
+total >> sc->priority.  On the first pass, sc->priority is DEF_PRIORITY
+(12), which requires a single memcg to hold at least 4,096 evictable
+pages (16 MiB with 4 KiB pages) to be considered sizable.
 
-Yes
+While per-memcg (total >> sc->priority) works progressively in
+shrink_one() -- skipping small memcgs first and scanning them later as
+balance_pgdat() lowers sc->priority -- reusing it at DEF_PRIORITY in
+lru_gen_age_node() turns it into an irreversible first-pass OOM gate.
+On a system with many small memcgs (for example, 100 memcgs each
+holding fewer than 16 MiB of expired cold page cache), every memcg
+fails lruvec_is_sizable() on the first pass and kswapd triggers a
+premature OOM even though hundreds of megabytes of expired cache are
+available to reclaim.
 
->
->
+Pass an explicit priority parameter to lruvec_is_sizable(), and cap it
+in lruvec_is_reclaimable() at DEF_PRIORITY / 2 (6, matching the lower
+bound of set_initial_priority()).  This provides three benefits while
+preserving the existing loose min_ttl semantics:
+
+- For sc->priority in [DEF_PRIORITY / 2, DEF_PRIORITY], each memcg only
+  needs at least 64 evictable pages (256 KiB) to defer OOM, avoiding
+  premature OOM across many small memcgs without being affected by
+  set_initial_priority().
+- Empty memcgs (whose timestamps are never aged) and tiny idle system
+  cgroups (< 256 KiB) still evaluate to 0 and cannot aggregate to
+  suppress min_ttl OOM while shrink_one() does not enforce per-memcg
+  min_ttl.
+- Below DEF_PRIORITY / 2, it continues to track balance_pgdat()'s
+  priority decay down to sc->priority == 1, where 1-page residual
+  memcgs still evaluate to 1 >> 1 == 0 and cannot permanently suppress
+  OOM.
+
+Verified in a 512 MiB QEMU VM with MGLRU enabled:
+- Many small memcgs (72 prefilled + up to 176 total memcgs, <= 4 MiB
+  clean ext4 file cache each, min_ttl_ms=1000): baseline OOM-killed the
+  reader at group 110 (oom_kill=1), while patched completed all 176
+  groups and reclaimed 62,150 pages via kswapd (oom_kill=0).
+- Protected memcg (one memcg holding 160 MiB of expired file cache below
+  memory.min=220M, alongside an unprotected young pressure memcg,
+  min_ttl_ms=20000): kswapd OOM-killed the unprotected memcg while
+  keeping the 160 MiB protected cache completely intact.
+- 70 x 1-page expired memcgs (70 expired memcgs holding 1 file page
+  each -- 70 pages total >= MIN_LRU_BATCH, each below the 64-page
+  per-memcg floor -- alongside a young pressure memcg allocating anon
+  memory, min_ttl_ms=10000): kswapd still triggered OOM on the young
+  pressure memcg, confirming 1-page and sub-256 KiB expired memcgs
+  cannot aggregate to suppress min_ttl OOM.
+- Empty/tiny expired memcgs (20 expired memcgs totaling 11 file pages,
+  or 20 empty expired memcgs, alongside a young pressure memcg,
+  min_ttl_ms=10000): kswapd triggered OOM as expected.
+
+Fixes: 7348cc91821b ("mm: multi-gen LRU: remove aging fairness safeguard")
+Reported-by: Barry Song <baohua@kernel.org>
+Closes: https://patch.msgid.link/20261114200803.23129-13-baohua@kernel.org
+Reported-by: Sashiko <sashiko-bot@kernel.org>
+Closes: https://sashiko.dev/#/bug/linux-bb7f3c07-5870-4b5b-b75a-4316b8d441a0
+Suggested-by: Barry Song <baohua@kernel.org>
+Link: https://lore.kernel.org/linux-mm/20261203160122.1562883-1-liuxiang.277@bytedance.com/
+Signed-off-by: Xiang Liu <liuxiang.277@bytedance.com>
+---
+ mm/vmscan.c | 16 ++++++++++------
+ 1 file changed, 10 insertions(+), 6 deletions(-)
+
+diff --git a/mm/vmscan.c b/mm/vmscan.c
+index 79cd1f5ab723..6bc40a3c8ce6 100644
+--- a/mm/vmscan.c
++++ b/mm/vmscan.c
+@@ -4512,7 +4512,7 @@ static void lruvec_evictable_size(struct lruvec *lruvec, struct scan_control *sc
+ }
+ 
+ static bool lruvec_is_sizable(struct lruvec *lruvec, struct scan_control *sc,
+-		int max_zone)
++			      int max_zone, int priority)
+ {
+ 	unsigned long total, sizes[ANON_AND_FILE];
+ 	int swappiness = get_swappiness(lruvec, sc);
+@@ -4521,13 +4521,13 @@ static bool lruvec_is_sizable(struct lruvec *lruvec, struct scan_control *sc,
+ 	total = sizes[LRU_GEN_ANON] + sizes[LRU_GEN_FILE];
+ 
+ 	/* whether the size is big enough to be helpful */
+-	return total >> sc->priority;
++	return total >> priority;
+ }
+ 
+ static bool lruvec_is_reclaimable(struct lruvec *lruvec, struct scan_control *sc,
+ 				  unsigned long min_ttl)
+ {
+-	int gen;
++	int gen, priority;
+ 	unsigned long birth;
+ 	int swappiness = get_swappiness(lruvec, sc);
+ 	struct mem_cgroup *memcg = lruvec_memcg(lruvec);
+@@ -4536,8 +4536,12 @@ static bool lruvec_is_reclaimable(struct lruvec *lruvec, struct scan_control *sc
+ 	if (mem_cgroup_below_min(NULL, memcg))
+ 		return false;
+ 
+-	/* counting all zones to avoid premature OOM */
+-	if (!lruvec_is_sizable(lruvec, sc, MAX_NR_ZONES))
++	/*
++	 * Count all zones and cap the priority to avoid premature OOM
++	 * when small memcgs have a zero scan budget at high priorities.
++	 */
++	priority = min(sc->priority, DEF_PRIORITY / 2);
++	if (!lruvec_is_sizable(lruvec, sc, MAX_NR_ZONES, priority))
+ 		return false;
+ 
+ 	gen = lru_gen_from_seq(evictable_min_seq(min_seq, swappiness));
+@@ -5674,7 +5678,7 @@ static int shrink_one(struct lruvec *lruvec, struct scan_control *sc)
+ 	if (need_rotate)
+ 		return MEMCG_LRU_YOUNG;
+ 
+-	if (lruvec_is_sizable(lruvec, sc, sc->reclaim_idx + 1))
++	if (lruvec_is_sizable(lruvec, sc, sc->reclaim_idx + 1, sc->priority))
+ 		return 0;
+ 
+ 	/* one retry if too small */
+-- 
+2.20.1
