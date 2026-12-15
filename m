@@ -1,50 +1,69 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=114.242.206.163
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=160.30.148.34
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797318388;
-	b=LXBocYwn8du8zwEmCUJJfIBuDQz8WN+RB/IekPyApjfFyd8PRlmcYARexVacjnGL8Vk0
-	 MaJi4rPJSpUd2ld4ipEWU/tYmfxWsZGrnfj9qilZlosXQeh7zRwoTWrQneba1OP128yVe
-	 TTh8aLbd89tJrO3vCznBhjkM8I/yO2JaKWuqfiNzzK6PsoAOJzhDiCXXUISuuCvDQOkXR
-	 +Y50Gj52Ru8GlOZg8rOROJsCcspFZe7hYgNCifrtT6bhuP1c+4PYLuvW2tcUqlH7095V3
-	 FH8uEVQ08JT88QJKWi5W+IWATkN9ts3NVQeu/pUYr+lzbxbFhLnd8qVLkMn2JQO9KfA==
+	t=1797318413;
+	b=tiq81tnY89m4DBPVuEKsL3d8kd91lgv+4f+AWGCFvBcUujFBz7q0xatnjxUCxIsygNo4
+	 JrULLs7AxgzeJ/2/ciBm+kCVoe1kp6Q9mQDsfMDOB+Ssa8HCEdLaJv2w7djYWd1IwEF5Z
+	 OVl57WllKHSe0rip6rVEzdGPMutAJkFl8tqpE2ICGiD+BcqQVetTs2zoyhjHmmGkLp/mu
+	 RGCWtn4hqkZ+FlmpghMgpDOGgamRDS7WJccJA89e1tVsQj5u2RdoED3LXS38oDWJwIIK0
+	 79v9SnVo1ZnDMQOWbNQPDzuj3RwPP8peJa4Ih92A0y4pF4z/1s5N+k1qJgyX7Wi7S2w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797318388;
-	h=DMARC-Filter:Received:Received:From:To:Cc:Subject:Date:Message-ID:
-	 X-Mailer:In-Reply-To:References:MIME-Version:
-	 Content-Transfer-Encoding:X-CM-TRANSID:X-CM-SenderInfo:
-	 X-Coremail-Antispam;
-	bh=BAbukoo/nRrdeftUZd8Mf96ZaKKj3r5JCLp5Oor8l3g=;
-	b=0DLzNJHiRd6hmqqYkH03dpTUIIKztqx3Ug7UQ+QG+ZlJ11cy/87VuAGXi7dU5Ta+UhBP
-	 9pLJhNua3VyfD2IFlePnnF2lFr6k/FaXopl1kMRhjCWO68lkv1v8vAIaWiwCnOtttVeMS
-	 /EMNUsZszVFh/PHzipcq6Z20cNxcjBG3EcYY5lIvjyXU5Gi327Wm+uwY/pjyg1e4rqsss
-	 ci4UFRCqvkJFIcqrfp0Gr2uKVwbWQifQBlF+pobd8emkMYbUjrg8gRfyRHhzhTN1ORpoU
-	 E0LUrBwYBQZqQc46Jn4rK3m2XQBBITzaDuiqrSBEjifktxTK1TGZU4P77Mey2iJrWTw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797318413;
+	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:
+	 X-Zmail-TransId:X-Mailer:Message-ID:In-Reply-To:References:Date:
+	 Mime-Version:From:To:Cc:Subject:Content-Type:X-MAIL:X-TLS:
+	 X-ENVELOPE-SENDER:X-SOURCE-IP:X-CLEAN:X-Fangmail-Anti-Spam-Filtered:
+	 X-Fangmail-MID-QID;
+	bh=o738OrGlV4MR2zio+ujcHZKijAkgXGX3Cq7yozehOt8=;
+	b=vIVFbid6gs3W2UPAJhyk3dOqtQVxt3KWN/Y9kF4+7vZ84rD28S0wkwaDDcjuuihr7lH/
+	 aeFokVYydDBq5KmM/2kmwa2VnBW3a0gdu7+zEetqSmZyO/ao/HT/CrTaXJ5NzamwhKsgu
+	 xbWHVvIPkzGaciPmgA+/1hBUJmh3u8TFCmHMzBACoQcw5i5saUmfjiDiIAhktiv1BQ2PC
+	 4nygGb3Wn07bSojXS/6BrmldUhOgh0fhVUuO3g6XQftS4Bub7UdRdkzhY4iwhqb8+XuKS
+	 2wUf89O7jap3I52bqIFkQHZbKG3thPFP7euXrqBT/jsayLO2Ri5byfrI9mJCNQUS7IA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=none header.from=loongson.cn;
-	spf=pass smtp.mailfrom=loongson.cn;
-	arc=none smtp.remote-ip=114.242.206.163
-Received: from mail.loongson.cn (mail.loongson.cn [114.242.206.163])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 4FD12606A32F
-	for <linux-kernel@vger.kernel.org>; Tue, 15 Dec 2026 07:06:26 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4FD12606A32F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=loongson.cn
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=loongson.cn
-Received: from loongson.cn (unknown [123.138.236.242])
-	by gateway (Coremail) with SMTP id _____8Cx_9Lr5iBr6KQoAA--.5983S3;
-	Tue, 15 Dec 2026 15:06:19 +0800 (CST)
-Received: from linux.localdomain (unknown [123.138.236.242])
-	by front1 (Coremail) with SMTP id qMiowJDxg8zg5iBr0yA9AA--.26215S4;
-	Tue, 15 Dec 2026 15:06:16 +0800 (CST)
-From: Tiezhu Yang <yangtiezhu@loongson.cn>
-To: Huacai Chen <chenhuacai@kernel.org>
-Cc: George Guo <guodongtai@kylinos.cn>,
-	loongarch@lists.linux.dev,
-	linux-kernel@vger.kernel.org
-Subject: [PATCH v4 2/2] LoongArch: Only send SIGTRAP signal for ptrace single-step in do_watch()
-Date: Tue, 15 Dec 2026 15:06:07 +0800
-Message-ID: <20261215070607.28522-3-yangtiezhu@loongson.cn>
-X-Mailer: git-send-email 2.42.0
-In-Reply-To: <20261215070607.28522-1-yangtiezhu@loongson.cn>
-References: <20261215070607.28522-1-yangtiezhu@loongson.cn>
+	dmarc=pass header.from=zte.com.cn;
+	spf=pass smtp.mailfrom=zte.com.cn;
+	dkim=pass header.d=zte.com.cn header.i=@zte.com.cn header.a=rsa-sha256 header.s=z202610 header.b=UqkNhH0P;
+	arc=none smtp.remote-ip=160.30.148.34
+Received: from mxhk.zte.com.cn (mxhk.zte.com.cn [160.30.148.34])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	(No client certificate requested)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 82D5F606A31D;
+	Tue, 15 Dec 2026 07:06:52 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 82D5F606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=zte.com.cn
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=zte.com.cn
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key, unprotected) header.d=zte.com.cn header.i=@zte.com.cn header.a=rsa-sha256 header.s=z202610 header.b=UqkNhH0P
+Received: from mse-fl1.zte.com.cn (unknown [10.5.228.132])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange x25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
+	(No client certificate requested)
+	by mxhk.zte.com.cn (FangMail) with ESMTPS id 4jpSlT0V7Wz5HKfn;
+	Tue, 15 Dec 2026 15:06:45 +0800 (CST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=zte.com.cn;
+	s=z202610; t=1797318405;
+	bh=E+8MNW5umGQlTksAQz744Aj/c8IZdN7ipY/JJFQFuag=;
+	h=In-Reply-To:References:Date:From:To:Cc:Subject;
+	b=UqkNhH0PRRHBZtD+Aex2MMo57C7WdCD8ID1ySRaBE/bFF9lhutV84yzMcsoFWjrp9
+	 edRhyaDzWUp+SJDJyl3pzc/6c6UcYjcryZFXTsqXpGtnWKqA0Z0b6aJDt3uzMPKM6N
+	 p99j4IzeSIMBsbOqOuVpsxb1WNA4PNYT7gm3ZjWZh+QHusI6XTtZQ7ACCqA8RGQdQi
+	 cv8IdZ05yC/6XLORb+o3Xxk2yyYBoTUWd0v0wQPSthVx9l8I03PYlacK/YukzAvvL5
+	 yX1JZ1aaIUzA0DgKlorGjRb2Ae4JX9UkKFbvxKEMhOXmgXC5z875wGNelWGX77APko
+	 avb7umOb3VYmw==
+Received: from xaxapp01.zte.com.cn ([10.88.99.176])
+	by mse-fl1.zte.com.cn with SMTP id 6BF76d1O090929;
+	Tue, 15 Dec 2026 15:06:39 +0800 (+08)
+	(envelope-from shao.mingyin@zte.com.cn)
+Received: from mapi (xaxapp05[null])
+	by mapi (Zmail) with MAPI id mid32;
+	Tue, 15 Dec 2026 15:06:41 +0800 (CST)
+X-Zmail-TransId: 2afc6b20e7018ed-395f3
+X-Mailer: Zmail v1.0
+Message-ID: <20261215150641083TjMdTGpzBPsy1lc5i1-Fs@zte.com.cn>
+In-Reply-To: <202612151506363504N2QOwB5zywEb4ibd879G@zte.com.cn>
+References: 202612151506363504N2QOwB5zywEb4ibd879G@zte.com.cn
+Date: Tue, 15 Dec 2026 15:06:41 +0800 (CST)
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -53,194 +72,366 @@ List-Subscribe: <mailto:linux-kernel+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-X-CM-TRANSID:qMiowJDxg8zg5iBr0yA9AA--.26215S4
-X-CM-SenderInfo: p1dqw3xlh2x3gn0dqz5rrqw2lrqou0/
-X-Coremail-Antispam: 1Uk129KBj93XoW3AF1xJrykWw17WFykXF4xAFc_yoW7CryfpF
-	ZxZrn7KrWkGr1DW3W3Gw1UAa13tr9Y9w47W3y0y34Fvws0grWFqrn2ywnFqFW5K3s8XFyS
-	qr1Fv3WS9F45J3XCm3ZEXasCq-sJn29KB7ZKAUJUUUUr529EdanIXcx71UUUUU7KY7ZEXa
-	sCq-sGcSsGvfJ3Ic02F40EFcxC0VAKzVAqx4xG6I80ebIjqfuFe4nvWSU5nxnvy29KBjDU
-	0xBIdaVrnRJUUU9Yb4IE77IF4wAFF20E14v26r1j6r4UM7CY07I20VC2zVCF04k26cxKx2
-	IYs7xG6rWj6s0DM7CIcVAFz4kK6r1Y6r17M28lY4IEw2IIxxk0rwA2F7IY1VAKz4vEj48v
-	e4kI8wA2z4x0Y4vE2Ix0cI8IcVAFwI0_Gr0_Xr1l84ACjcxK6xIIjxv20xvEc7CjxVAFwI
-	0_Gr0_Cr1l84ACjcxK6I8E87Iv67AKxVWxJVW8Jr1l84ACjcxK6I8E87Iv6xkF7I0E14v2
-	6r4UJVWxJr1ln4kS14v26r1Y6r17M2AIxVAIcxkEcVAq07x20xvEncxIr21l57IF6xkI12
-	xvs2x26I8E6xACxx1l5I8CrVACY4xI64kE6c02F40Ex7xfMcIj6xIIjxv20xvE14v26r1q
-	6rW5McIj6I8E87Iv67AKxVW8JVWxJwAm72CE4IkC6x0Yz7v_Jr0_Gr1lF7xvr2IYc2Ij64
-	vIr41l42xK82IYc2Ij64vIr41l4I8I3I0E4IkC6x0Yz7v_Jr0_Gr1l4IxYO2xFxVAFwI0_
-	Jrv_JF1lx2IqxVAqx4xG67AKxVWUJVWUGwC20s026x8GjcxK67AKxVWUGVWUWwC2zVAF1V
-	AY17CE14v26r126r1DMIIYrxkI7VAKI48JMIIF0xvE2Ix0cI8IcVAFwI0_Gr0_Xr1lIxAI
-	cVC0I7IYx2IY6xkF7I0E14v26r4j6F4UMIIF0xvE42xK8VAvwI8IcIk0rVWUJVWUCwCI42
-	IY6I8E87Iv67AKxVW8JVWxJwCI42IY6I8E87Iv6xkF7I0E14v26r4j6r4UJbIYCTnIWIev
-	Ja73UjIFyTuYvjxU4AhLUUUUU
+Mime-Version: 1.0
+From: <shao.mingyin@zte.com.cn>
+To: <tom.leiming@gmail.com>, <axboe@kernel.dk>
+Cc: <linux-block@vger.kernel.org>, <shuah@kernel.org>,
+        <linux-kselftest@vger.kernel.org>, <linux-kernel@vger.kernel.org>
+Subject: =?UTF-8?B?W1BBVENIIDIvMl0gc2VsZnRlc3RzOiB1YmxrOiBleGVyY2lzZSBjYW5jZWxsYXRpb24gZHVyaW5nIHJlY292ZXJ5?=
+Content-Type: text/plain;
+	charset="UTF-8"
+X-MAIL:mse-fl1.zte.com.cn 6BF76d1O090929
+X-TLS: YES
+X-ENVELOPE-SENDER: shao.mingyin@zte.com.cn
+X-SOURCE-IP: 10.5.228.132 unknown Tue, 15 Dec 2026 15:06:45 +0800
+X-CLEAN: YES
+X-Fangmail-Anti-Spam-Filtered: true
+X-Fangmail-MID-QID: 6B20E705.000/4jpSlT0V7Wz5HKfn
 
-This partially reverts commit f087903018e3 ("LoongArch: Only send
-SIGTRAP signal if necessary in do_watch()"), removing the redundant
-need_sigtrap variable and moving the ptrace SIGTRAP delivery into
-the TIF_SINGLESTEP branch where it is actually needed to notify the
-debugger after a single-step exception.
+From: Shao Mingyin <shao.mingyin@zte.com.cn>
 
-Previously, the main aim of adding attr.sigtrap checks was to avoid
-forcing a SIGTRAP signal when attr.sigtrap is 0 so that normal perf
-tests could run properly.
+Exercise three ways a server command can be left behind by the quiesce
+cancellation scan. Delay a direct write with the fault_inject target
+and quiesce while the request is in flight. Then submit a
+NEED_GET_DATA whose buffer cannot be mapped and a COMMIT that still
+holds a registered request buffer when quiesce starts.
 
-However, it mistakenly assumed that perf_bp_event() would not send
-a signal when attr.sigtrap is 1, which led to adding the redundant
-checks in breakpoint_handler() and watchpoint_handler().
+Require an ABORT for every tag in the two command tests, and require
+the device to reach QUIESCED before a cleanup scan can change the
+result. Submit writes on a separate io_uring instance so the state
+assertions do not depend on the server ring retaining the block file.
 
-The signals are already properly delivered through the functions
-{breakpoint,watchpoint}_handler() -> perf_bp_event() in the else
-branch (which handles hardware breakpoints and watchpoints):
+The delayed COMMIT already passes after b79225a8965f. On that code the
+other two scenarios abort only three of four commands. All three pass
+with the accompanying driver change.
 
-(1) For ptrace breakpoints and watchpoints, ptrace_hbptriggered()
-calls force_sig_ptrace_errno_trap() to send SIGTRAP with si_code
-TRAP_HWBKPT.
-(2) For perf events with attr.sigtrap set, send_sig_perf() sends
-SIGTRAP with si_code TRAP_PERF.
-
-Sending an extra SIGTRAP with si_code SI_KERNEL in do_watch() for
-the else branch is redundant, and breaks perf_event semantics by
-delivering unexpected si_code SI_KERNEL instead of TRAP_PERF,
-causing the BPF selftest "perf_skip" to fail.
-
-Remove the redundant attr.sigtrap handling, and only send SIGTRAP
-for ptrace single-step in do_watch().
-
-Before:
-  $ sudo ./test_progs -t perf_skip
-  ...
-  handle_sigtrap:FAIL:si_code unexpected si_code: actual 128 != expected 6
-  ...
-  Summary: 0/0 PASSED, 0 SKIPPED, 1/0 FAILED
-
-After:
-  $ sudo ./test_progs -t perf_skip
-  ...
-  Summary: 1/0 PASSED, 0 SKIPPED, 0/0 FAILED
-
-Cc: stable@vger.kernel.org
-Fixes: f087903018e3 ("LoongArch: Only send SIGTRAP signal if necessary in do_watch()")
-Signed-off-by: Tiezhu Yang <yangtiezhu@loongson.cn>
+Suggested-by: Ming Lei <tom.leiming@gmail.com>
+Link: https://lore.kernel.org/r/avkYMF-_bBaIfBly@fedora-laptop
+Signed-off-by: Shao Mingyin <shao.mingyin@zte.com.cn>
 ---
- arch/loongarch/include/asm/hw_breakpoint.h |  4 ++--
- arch/loongarch/kernel/hw_breakpoint.c      | 18 ++----------------
- arch/loongarch/kernel/traps.c              | 12 +++++-------
- 3 files changed, 9 insertions(+), 25 deletions(-)
+This is the companion selftest of the two-patch follow-up on top of
+b79225a8965f.  It was built and run on 29beb21 (next-20261204) in a
+4-vCPU QEMU/TCG guest.  unpatched is that tree with only b79225a8965f;
+patched adds the companion driver change.  Both kernels use the same
+initramfs and no kernel hook.
 
-diff --git a/arch/loongarch/include/asm/hw_breakpoint.h b/arch/loongarch/include/asm/hw_breakpoint.h
-index f4478936787d..c8a9aa264080 100644
---- a/arch/loongarch/include/asm/hw_breakpoint.h
-+++ b/arch/loongarch/include/asm/hw_breakpoint.h
-@@ -116,8 +116,8 @@ extern void arch_uninstall_hw_breakpoint(struct perf_event *bp);
- extern int hw_breakpoint_slots(int type);
- extern void hw_breakpoint_pmu_read(struct perf_event *bp);
- 
--bool breakpoint_handler(struct pt_regs *regs);
--bool watchpoint_handler(struct pt_regs *regs);
-+void breakpoint_handler(struct pt_regs *regs);
-+void watchpoint_handler(struct pt_regs *regs);
- 
- #ifdef CONFIG_HAVE_HW_BREAKPOINT
- extern void ptrace_hw_copy_thread(struct task_struct *task);
-diff --git a/arch/loongarch/kernel/hw_breakpoint.c b/arch/loongarch/kernel/hw_breakpoint.c
-index df149ff06dd5..ad677c985a38 100644
---- a/arch/loongarch/kernel/hw_breakpoint.c
-+++ b/arch/loongarch/kernel/hw_breakpoint.c
-@@ -485,11 +485,10 @@ NOKPROBE_SYMBOL(update_bp_registers);
- /*
-  * Debug exception handlers.
-  */
--bool breakpoint_handler(struct pt_regs *regs)
-+void breakpoint_handler(struct pt_regs *regs)
- {
- 	int i;
- 	unsigned int clear_mask = 0;
--	bool need_sigtrap = false;
- 	struct perf_event *bp, **slots;
- 
- 	slots = this_cpu_ptr(bp_on_reg);
-@@ -499,27 +498,20 @@ bool breakpoint_handler(struct pt_regs *regs)
- 			bp = slots[i];
- 			if (bp == NULL)
- 				continue;
--
- 			perf_bp_event(bp, regs);
--			if (bp->attr.sigtrap)
--				need_sigtrap = true;
--
- 			clear_mask |= (0x1 << i);
- 		}
- 	}
- 
- 	if (clear_mask)
- 		csr_write32(clear_mask | CSR_FWPS_SKIP, LOONGARCH_CSR_FWPS);
--
--	return need_sigtrap;
- }
- NOKPROBE_SYMBOL(breakpoint_handler);
- 
--bool watchpoint_handler(struct pt_regs *regs)
-+void watchpoint_handler(struct pt_regs *regs)
- {
- 	int i;
- 	unsigned int clear_mask = 0;
--	bool need_sigtrap = false;
- 	struct perf_event *wp, **slots;
- 
- 	slots = this_cpu_ptr(wp_on_reg);
-@@ -529,19 +521,13 @@ bool watchpoint_handler(struct pt_regs *regs)
- 			wp = slots[i];
- 			if (wp == NULL)
- 				continue;
--
- 			perf_bp_event(wp, regs);
--			if (wp->attr.sigtrap)
--				need_sigtrap = true;
--
- 			clear_mask |= (0x1 << i);
- 		}
- 	}
- 
- 	if (clear_mask)
- 		csr_write32(clear_mask | CSR_MWPS_SKIP, LOONGARCH_CSR_MWPS);
--
--	return need_sigtrap;
- }
- NOKPROBE_SYMBOL(watchpoint_handler);
- 
-diff --git a/arch/loongarch/kernel/traps.c b/arch/loongarch/kernel/traps.c
-index 20ce2c8d77a1..f79e13706456 100644
---- a/arch/loongarch/kernel/traps.c
-+++ b/arch/loongarch/kernel/traps.c
-@@ -815,8 +815,6 @@ asmlinkage void noinstr do_watch(struct pt_regs *regs)
- #ifndef CONFIG_HAVE_HW_BREAKPOINT
- 	pr_warn("Hardware watch point handler not implemented!\n");
- #else
--	bool need_sigtrap = !!current->ptrace;
--
- 	if (kgdb_breakpoint_handler(regs))
- 		goto out;
- 
-@@ -852,13 +850,13 @@ asmlinkage void noinstr do_watch(struct pt_regs *regs)
- 				goto out;
- 			}
- 		}
+                            unpatched              patched
+  delayed COMMIT            write done, QUIESCED   write done, QUIESCED
+  late NEED_GET_DATA        3/4 ABORT             4/4 ABORT
+  held COMMIT               3/4 ABORT             4/4 ABORT
+  stop_restart              8/8 reads             8/8 reads
+  stop_live_restart         8/8 reads             8/8 reads
+
+On patched both command scenarios reach QUIESCED and the held COMMIT
+write completes.  On unpatched the fourth tag in each returns no ABORT
+within the 3 s wait, so the two command tests fail there.  The test
+ran twice per kernel with the same results.  It covers these three
+arrival patterns only; concurrent buffer registration and
+unregistration, other buffer modes, and weak-memory architectures were
+not exercised.
+
+ tools/testing/selftests/ublk/Makefile         |   1 +
+ .../testing/selftests/ublk/test_recover_05.sh |  71 +++++++
+ .../selftests/ublk/ublk_cancel_ready.c        | 176 +++++++++++++++++-
+ 3 files changed, 246 insertions(+), 2 deletions(-)
+ create mode 100755 tools/testing/selftests/ublk/test_recover_05.sh
+
+diff --git a/tools/testing/selftests/ublk/Makefile b/tools/testing/selftests/ublk/Makefile
+index 8fc3291eaed947b67181c98a960cdc54ac90d5e7..ab0f1f3009e53c6cbece945a2b541a775a4d0622 100644
+--- a/tools/testing/selftests/ublk/Makefile
++++ b/tools/testing/selftests/ublk/Makefile
+@@ -47,6 +47,7 @@ TEST_PROGS += test_recover_01.sh
+ TEST_PROGS += test_recover_02.sh
+ TEST_PROGS += test_recover_03.sh
+ TEST_PROGS += test_recover_04.sh
++TEST_PROGS += test_recover_05.sh
+ TEST_PROGS += test_stripe_01.sh
+ TEST_PROGS += test_stripe_02.sh
+ TEST_PROGS += test_stripe_03.sh
+diff --git a/tools/testing/selftests/ublk/test_recover_05.sh b/tools/testing/selftests/ublk/test_recover_05.sh
+new file mode 100755
+index 0000000000000000000000000000000000000000..8f3ca692176f817635d451afe8b8edbef60059d5
+--- /dev/null
++++ b/tools/testing/selftests/ublk/test_recover_05.sh
+@@ -0,0 +1,71 @@
++#!/bin/bash
++# SPDX-License-Identifier: GPL-2.0
 +
-+		if (current->ptrace)
-+			force_sig(SIGTRAP);
- 	} else {
--		need_sigtrap |= breakpoint_handler(regs);
--		need_sigtrap |= watchpoint_handler(regs);
-+		breakpoint_handler(regs);
-+		watchpoint_handler(regs);
- 	}
--
--	if (need_sigtrap)
--		force_sig(SIGTRAP);
- out:
- #endif
- 	irqentry_exit(regs, state);
++. "$(cd "$(dirname "$0")" && pwd)"/test_common.sh
++
++ERR_CODE=0
++CANCEL_PROG="$(_ublk_test_top_dir)/ublk_cancel_ready"
++
++if ! _have_feature "QUIESCE"; then
++	exit "$UBLK_SKIP_CODE"
++fi
++
++_prep_test "recover" "cancel commands arriving after the quiesce scan"
++
++late_commit()
++{
++	local id pid state busy i ret=255
++
++	id=$(_add_ublk_dev -t fault_inject -q 1 -d 2 -r 1 \
++		--no_auto_part_scan --delay_us 3000000) || return $?
++	# One busy tag and one idle FETCH let QUIESCE_DEV finish its scan
++	# while fault_inject is still delaying the first I/O's COMMIT.
++	timeout 15 dd if=/dev/zero of="/dev/ublkb$id" oflag=direct \
++		bs=4k count=1 > "$UBLK_TMP" 2>&1 &
++	pid=$!
++	for ((i = 0; i < 40; i++)); do
++		busy=$(awk '{ print $1 + $2 }' "/sys/block/ublkb$id/inflight")
++		[ "$busy" -gt 0 ] && break
++		kill -0 "$pid" 2>/dev/null || break
++		sleep 0.05
++	done
++	if [ "$busy" -gt 0 ] && kill -0 "$pid" 2>/dev/null && \
++		"$UBLK_PROG" quiesce -n "$id"; then
++		if wait "$pid"; then
++			pid=""
++			for ((i = 0; i < 50; i++)); do
++				state=$(_get_ublk_dev_state "$id")
++				[ "$state" = "QUIESCED" ] && break
++				sleep 0.1
++			done
++			if [ "$state" = "QUIESCED" ]; then
++				echo "delayed COMMIT: write completed, device QUIESCED"
++				ret=0
++			else
++				echo "delayed COMMIT left device $state"
++			fi
++		fi
++	else
++		echo "could not quiesce while the delayed write was in flight"
++	fi
++	if [ -n "$pid" ]; then
++		kill "$pid" 2>/dev/null
++		wait "$pid" 2>/dev/null
++	fi
++	[ "$ret" -eq 0 ] || cat "$UBLK_TMP"
++	# Do not let cleanup's second cancel scan satisfy the assertion above.
++	"$UBLK_PROG" del -n "$id" >/dev/null 2>&1
++	return "$ret"
++}
++
++late_commit || ERR_CODE=255
++if _have_feature "NEED_GET_DATA"; then
++	timeout 20 "$CANCEL_PROG" late_get_data || ERR_CODE=255
++fi
++
++if _have_feature "ZERO_COPY"; then
++	timeout 20 "$CANCEL_PROG" held_commit || ERR_CODE=255
++fi
++
++_cleanup_test
++_show_result "$TID" "$ERR_CODE"
+diff --git a/tools/testing/selftests/ublk/ublk_cancel_ready.c b/tools/testing/selftests/ublk/ublk_cancel_ready.c
+index 23071babc0e4c52e5ed27b90b8a1522a045065ac..8dc87e8f3c2fdbd67ced38b31fd76f86c4e976ef 100644
+--- a/tools/testing/selftests/ublk/ublk_cancel_ready.c
++++ b/tools/testing/selftests/ublk/ublk_cancel_ready.c
+@@ -236,8 +236,8 @@ static void cleanup(void)
+ /* race_async_fetch sets IOSQE_ASYNC on the io commands */
+ static int io_cmd_sqe_flags;
+ 
+-static void queue_io_cmd(struct io_uring *ring, __u32 op, int q, int tag,
+-			 int res)
++static struct io_uring_sqe *
++queue_io_cmd(struct io_uring *ring, __u32 op, int q, int tag, int res)
+ {
+ 	struct io_uring_sqe *sqe = get_sqe(ring);
+ 	struct ublksrv_io_cmd *cmd = (struct ublksrv_io_cmd *)sqe->cmd;
+@@ -252,6 +252,7 @@ static void queue_io_cmd(struct io_uring *ring, __u32 op, int q, int tag,
+ 	cmd->result = res;
+ 	cmd->addr = (__u64)(uintptr_t)bufs[q][tag];
+ 	io_uring_sqe_set_data64(sqe, (q << 16) | tag);
++	return sqe;
+ }
+ 
+ struct async_arg {
+@@ -911,6 +912,175 @@ static int test_recovery(void)
+ 	return ret;
+ }
+ 
++/* Exercise late publication and a committed request retaining a buffer. */
++static int test_late_command(bool hold_buffer)
++{
++	const __u64 write_cookie = ~0ULL;
++	struct __kernel_timespec ts = { .tv_sec = 3 };
++	struct io_uring_sqe *sqe;
++	struct io_uring_cqe *cqe;
++	struct ublksrv_io_cmd *cmd;
++	struct io_uring ring, writes;
++	unsigned int aborted_tags = 0;
++	bool ring_live = true, writes_live = false;
++	void *buf = NULL;
++	char path[64];
++	int fd = -1, tag, state = -1, aborted = 0, ret = KSFT_FAIL;
++
++	if (add_dev(1, UBLK_F_QUIESCE | UBLK_F_USER_RECOVERY |
++		    UBLK_F_USER_RECOVERY_REISSUE |
++		    (hold_buffer ? UBLK_F_SUPPORT_ZERO_COPY : UBLK_F_NEED_GET_DATA)))
++		return KSFT_FAIL;
++	if (io_uring_queue_init(DEPTH + 4, &ring, 0))
++		return KSFT_FAIL;
++
++	if (hold_buffer && io_uring_register_buffers_sparse(&ring, 1))
++		goto out;
++	for (tag = 0; tag < DEPTH; tag++) {
++		sqe = queue_io_cmd(&ring, UBLK_U_IO_FETCH_REQ, 0, tag, 0);
++		if (hold_buffer) {
++			cmd = (struct ublksrv_io_cmd *)sqe->cmd;
++			cmd->addr = 0;
++		}
++	}
++	if (io_uring_submit(&ring) != DEPTH || start_dev())
++		goto out;
++
++	snprintf(path, sizeof(path), "/dev/ublkb%d", dev_id);
++	fd = open(path, O_RDWR | O_DIRECT);
++	if (fd < 0 || posix_memalign(&buf, getpagesize(), 4096))
++		goto out;
++	memset(buf, 0, 4096);
++	if (io_uring_queue_init(2, &writes, 0))
++		goto out;
++	writes_live = true;
++	sqe = get_sqe(&writes);
++	io_uring_prep_write(sqe, fd, buf, 4096, 0);
++	io_uring_sqe_set_data64(sqe, write_cookie);
++	if (io_uring_submit(&writes) != 1 ||
++	    io_uring_wait_cqe_timeout(&ring, &cqe, &ts))
++		goto out;
++	if (cqe->user_data >= DEPTH ||
++	    cqe->res != (hold_buffer ? UBLK_IO_RES_OK : UBLK_IO_RES_NEED_GET_DATA)) {
++		fprintf(stderr, "unexpected FETCH result %d\n", cqe->res);
++		io_uring_cqe_seen(&ring, cqe);
++		goto out;
++	}
++	tag = cqe->user_data;
++	io_uring_cqe_seen(&ring, cqe);
++
++	if (hold_buffer) {
++		sqe = queue_io_cmd(&ring, UBLK_U_IO_REGISTER_IO_BUF, 0, tag, 0);
++		cmd = (struct ublksrv_io_cmd *)sqe->cmd;
++		cmd->addr = 0;	/* index in the sparse buffer table */
++		if (io_uring_submit(&ring) != 1 ||
++		    io_uring_wait_cqe_timeout(&ring, &cqe, &ts))
++			goto out;
++		if (cqe->res || cqe->user_data != tag) {
++			fprintf(stderr, "buffer registration failed: %d\n", cqe->res);
++			io_uring_cqe_seen(&ring, cqe);
++			goto out;
++		}
++		io_uring_cqe_seen(&ring, cqe);
++		sqe = queue_io_cmd(&ring, UBLK_U_IO_COMMIT_AND_FETCH_REQ, 0, tag, 4096);
++		cmd = (struct ublksrv_io_cmd *)sqe->cmd;
++		cmd->addr = 0;
++		if (io_uring_submit(&ring) != 1)
++			goto out;
++		/* COMMIT has run, but the registered buffer keeps its write alive. */
++		if (io_uring_peek_cqe(&writes, &cqe) != -EAGAIN) {
++			fprintf(stderr, "write did not retain its buffer reference\n");
++			goto out;
++		}
++	}
++	/* The other tags are idle, so the control scan can finish now. */
++	if (ublk_ctrl_quiesce_dev(ctrl(), 1000))
++		goto out;
++	if (!hold_buffer) {
++		sqe = queue_io_cmd(&ring, UBLK_U_IO_NEED_GET_DATA, 0, tag, 0);
++		cmd = (struct ublksrv_io_cmd *)sqe->cmd;
++		/* No mapped buffer: ublk_start_io() must requeue the write. */
++		cmd->addr = ~0ULL;
++		if (io_uring_submit(&ring) != 1)
++			goto out;
++	}
++
++	while (aborted < DEPTH) {
++		if (io_uring_wait_cqe_timeout(&ring, &cqe, &ts)) {
++			fprintf(stderr, "%sonly %d/%d commands aborted\n",
++				hold_buffer ? "held COMMIT: " : "", aborted, DEPTH);
++			goto out;
++		}
++		if (cqe->user_data >= DEPTH || cqe->res != UBLK_IO_RES_ABORT) {
++			fprintf(stderr, "unexpected completion %llu: %d\n",
++				(unsigned long long)cqe->user_data, cqe->res);
++			io_uring_cqe_seen(&ring, cqe);
++			goto out;
++		}
++		if (aborted_tags & (1U << cqe->user_data)) {
++			fprintf(stderr, "duplicate ABORT completion\n");
++			io_uring_cqe_seen(&ring, cqe);
++			goto out;
++		}
++		aborted_tags |= 1U << cqe->user_data;
++		aborted++;
++		io_uring_cqe_seen(&ring, cqe);
++	}
++	/* Release the server ring's file references before closing /dev/ublkcN. */
++	io_uring_queue_exit(&ring);
++	ring_live = false;
++	close_cdev();
++	for (int i = 0; i < 30; i++) {
++		state = dev_state();
++		if (state == UBLK_S_DEV_QUIESCED)
++			break;
++		usleep(100000);
++	}
++	if (state != UBLK_S_DEV_QUIESCED) {
++		fprintf(stderr, "device did not quiesce after command cancellation\n");
++		goto out;
++	}
++	if (hold_buffer) {
++		if (io_uring_wait_cqe_timeout(&writes, &cqe, &ts))
++			goto out;
++		if (cqe->user_data != write_cookie || cqe->res != 4096) {
++			fprintf(stderr, "committed write failed: %d\n", cqe->res);
++			io_uring_cqe_seen(&writes, cqe);
++			goto out;
++		}
++		io_uring_cqe_seen(&writes, cqe);
++		printf("held COMMIT: %d aborts, write completed, device QUIESCED\n",
++		       aborted);
++	} else {
++		printf("late NEED_GET_DATA: %d aborts, device QUIESCED\n", aborted);
++	}
++	ret = KSFT_PASS;
++out:
++	/* A second scan is cleanup only, never part of the success condition. */
++	if (hold_buffer && ring_live)
++		io_uring_unregister_buffers(&ring);
++	ublk_ctrl_stop_dev(ctrl());
++	close_cdev();
++	if (ring_live)
++		io_uring_queue_exit(&ring);
++	if (writes_live)
++		io_uring_queue_exit(&writes);
++	if (fd >= 0)
++		close(fd);
++	free(buf);
++	return ret;
++}
++
++static int test_late_get_data(void)
++{
++	return test_late_command(false);
++}
++
++static int test_held_commit(void)
++{
++	return test_late_command(true);
++}
++
+ static const struct {
+ 	const char *name;
+ 	int (*fn)(void);
+@@ -924,6 +1094,8 @@ static const struct {
+ 	{ "race_async_fetch",	test_race_async_fetch },
+ 	{ "stop_attached",	test_stop_attached },
+ 	{ "stop_live_restart",	test_stop_live_restart },
++	{ "late_get_data",	test_late_get_data },
++	{ "held_commit",		test_held_commit },
+ };
+ 
+ int main(int argc, char **argv)
 -- 
-2.42.0
-
+2.43.0
