@@ -1,98 +1,98 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.41
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.54
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797376952;
-	b=xUY6luiON/7KX/cREcobdSbITfkbpafQMCe2G+PTK42H3coW1kztk7nf8yGVY0EQMK6a
-	 XYCKlYRw6kZJ3/PfOvWP5dwIvYCHH+YnvPquYSJEARAqLvUthsJg2j2cRJvsTHS+VFfqE
-	 Uf0ZmHg1aCJLhpZGNk48fd/sQdui1vTkWRvQlCatEYE4WsQA8L4DnE4SCMGW2kjs1vec1
-	 S+OMzRv/ob7V8SKZJy7AIyXZclGYqO733RT0dB+JbDFW0PMWNgebZLjq3jbGTrl+fI7Ti
-	 OqqSUONb1ETrsFYGYJ1UE1XsY8cUkKoERgkwCyC3QlQD73YZL9/tfdedMmeWbbCe/eQ==
+	t=1797377027;
+	b=xuA2x/NtfARB0AYcHdzMfbxVLID5wb7aoRFMNUpwUFkkYjfSbS6CbzrBvn8GZfT6h6mM
+	 /b9jFPULuzHaZA6JDwG2FFONYOFwTNnIkvqxpLF2/EDo0cWG91YLvXrNKDameTc8fCKlS
+	 5dXoZv08UBskhVZKsSCEq7X8U2kDWaIhxECgTg6XMy+Kbt3LGfvpNuvkUcujIS6K5FWVV
+	 UaMgrAfQVEFY05MmY41HrYeUG3nAQzoRDlKuzI9+1DR6HxX2Ck5lQoMhVo8h0dJEHItvj
+	 RmHvgZlZKAIDnP4FWaciBsFDDHLCPQtPJoKuilpzTEp2US9ydLPD7YSAAUax9W7eOLg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797376952;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797377027;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
 	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:Content-Type:
 	 Content-Transfer-Encoding;
-	bh=lqkFkDfOugtiLBdmheR2PDKYJWn88ZecZcPF37hJ8Yc=;
-	b=GgolkoSutUcYYZTVQwJZDX/NEwkFtpakFO1pBL1ye+a6NtvPS6deyYMYEohTEWjMO1Wo
-	 4rIPQrpwiaRp/pHsun9uxC34z4VYnRFn2KSUylwJle91aXgZz9jqfUwN/eI1oxuRwylY+
-	 u+ygDx78rrGXOLrh3KlIgWKl+s6PapsYbfiLTvk6JZDGXZzlI5kzRsBz2Z9anOEvBTztv
-	 gXqrMa1KiOnaiQ6jKKiKeh1UWPRRVMLtY5ZLM8YMORLSdaxECcwhlj3lzjg+oBloqIPMT
-	 Dr3KDHOOfDILdLnbE/zoEcoZq3X6umtoL7PlLjNFAQKcPaVu4uykBTMZ8rxzvN0e9mw==
+	bh=CGiwTno9A8bLglwLcWtSpLwssp83Icw8DIyAaXb9oBo=;
+	b=PQ3vfbIq5BBIVR08ZlRe1YXgTcg+TxahjMjjMDGRlyPh40/ZgC8OMFcmpqYB8oI3+YMW
+	 Sr4C9h4AUY6pbXl33y/6Vfvf4+crHEt4DWpf45Wp7tNpXfmnchcfBfFChIecweiKy9DIf
+	 FWLfg0rO2aufSnkuwjVl7Ksazpob1fSXlmEtzHBzCVDrawnAHlqYjbxAvEKyMoCDac46c
+	 Li1L1hqE2mtNnh8p0qvkRTw9ZTrY1mqdEYBrhhUqgBrz1KzSlMNNUrvY7DoV+ln6kqYTq
+	 BRcqMKDCmZtFobTLViPtWT88qtomW/tn5+cB8OrtZyueRqdUwxHXIOPRbngJXI3bMAw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=S8e4XMrn;
-	arc=none smtp.remote-ip=209.85.221.41
-Received: from mail-wr1-f41.google.com (mail-wr1-f41.google.com [209.85.221.41])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=kIbaNKER;
+	arc=none smtp.remote-ip=209.85.128.54
+Received: from mail-wm1-f54.google.com (mail-wm1-f54.google.com [209.85.128.54])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 357D3606A31F
-	for <linux-kernel@vger.kernel.org>; Tue, 15 Dec 2026 23:22:32 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 357D3606A31F
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EBBAD606A31F
+	for <linux-kernel@vger.kernel.org>; Tue, 15 Dec 2026 23:23:45 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org EBBAD606A31F
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=S8e4XMrn
-Received: by mail-wr1-f41.google.com with SMTP id ffacd0b85a97d-4a34ffd3e39so847093f8f.0
-        for <linux-kernel@vger.kernel.org>; Tue, 15 Dec 2026 15:22:32 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=kIbaNKER
+Received: by mail-wm1-f54.google.com with SMTP id 5b1f17b1804b1-4bd8159a322so11380375e9.1
+        for <linux-kernel@vger.kernel.org>; Tue, 15 Dec 2026 15:23:45 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797376950; x=1797981750; darn=vger.kernel.org;
+        d=gmail.com; s=20260707; t=1797377024; x=1797981824; darn=vger.kernel.org;
         h=content-transfer-encoding:content-type:mime-version:message-id:date
          :subject:cc:to:from:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=lqkFkDfOugtiLBdmheR2PDKYJWn88ZecZcPF37hJ8Yc=;
-        b=S8e4XMrnQvQvaJNt708EDS5SpjNNwFeiEFsZ3FvjZhq2X5qMPwSrLYm5FoYy4Eez+H
-         GkRJqjUMVRAPCEdnd77vEfiSpjTIiS1+SYkCSSXCJNvpil57P30DQ5brltAwKbPAXxNp
-         46SHDyXhqmIWW88Sj450ma0FBZnMY44F8CUUcWy0tyNWibUTGnjW8KA7RP0raOTs6Y4j
-         FpCvNU4RyQTa84640QYyhbt4Fo0TSwjm8jj9tbSyfMRIrMRvKYTXEtvuob2NzRCnPXKQ
-         DsUynjuHCE4AHEDRJuOWMUpvljKSahHuTnwkwBhpshyGAt18+v/58ENn8jVVALGQtesE
-         tEOg==
+        bh=CGiwTno9A8bLglwLcWtSpLwssp83Icw8DIyAaXb9oBo=;
+        b=kIbaNKERQFFry90DDQ0Lf41d4fXK7XXBsu2m+b4m/eXXuTKXuLSmSWfnApnzO577fF
+         +9MjQl4JhnD4jGHRTcAqRK/hmZGSQzeUNiB6bXoZofZ0rq1PefmY6TGDL4ebwRoGvx8a
+         BL5E7PV4C1IEyjCr7LaSL0ZBYmSo/ASBwLfss6SNPdDdpau+jHxpJdzvppOTjvKdH7y2
+         TIQRhuO/zEP8F9OqDehaKea2HlxSKwgkfgk5bZ2QmQ3SBnm5UUH9SupFhaDW3iEWmEUh
+         iG394ZqIxLIDsNl++mifm7RL/3KXAoPrsm+7dM0fY4jD0uLWt3ayI61SN7hgYAxwfAXd
+         Udcw==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797376950; x=1797981750;
+        d=1e100.net; s=20260707; t=1797377024; x=1797981824;
         h=content-transfer-encoding:content-type:mime-version:message-id:date
          :subject:cc:to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject
          :date:message-id:reply-to:content-type;
-        bh=lqkFkDfOugtiLBdmheR2PDKYJWn88ZecZcPF37hJ8Yc=;
-        b=CPkwzV3OwtbT6KM994etbN6bZeDVXQSQBeM9fIBR8Onz58gigaz3WKntbeHJGoe1ir
-         LBT1JTIXK+15q7kvkQ398EpvYEnuGrWEEV9TZ7+lXkfHmof59e5l5sGXozoyidvBAOnM
-         twbEBb4sc+YvI9aNCBafOFnFeXM4qJ8mhXv6kabAP3X9Be3OxU6G69c066FokVeVNt1u
-         jeL4FB1BcXCrQnbPABMDl9m0dsRP3zV8LoUiY4bZerG99weI7FuG1hbPVUO+dqbZhXzS
-         f9sOa9OXCM3SD+qDA8YFiqouwqCv4Qc2FzU1jMxrOmyTZkILEzzwU9N+j4DPuZb+fVNk
-         JQGA==
-X-Forwarded-Encrypted: i=1; AL+hErE6oj26qNvIVrjUnLkSGBPLz/4RuQ/4XSLOqvGxjuTERr4SgJ+gpCDtrsS03GFaQUtMh4XM4PRrHfXMR30=@vger.kernel.org
-X-Gm-Message-State: AB4q+uGnIgxXE9B2AajOYFsrsuZnBQ2Y9kPAUW83bjb+oScqmrOatVGU
-	/a5GBBGEhZlGaUUmK8ZrBnPBxb6RSnWFXzP4AULPKcBmVNRarzBEWGpH
-X-Gm-Gg: AZFdTZfuKLfS7FI1MT2XPmJrWVXca3xKuK4UpeT4F6S+Blp50w2qX4tAChIC+XtIAJ3
-	9iX962SWjPNTLS9yjgJJaWhZO2gzf/k6eFxk+5roCTMeYo/Krhp0Ac68D41/Qpj1M4pT4JnLC9A
-	i4cZjeEWtjj/8o8EqS7YlRUSQz37elwszsjxk6qgp6qkrVfot2qU3bnzKnM7Gv7tzRdsjuY/pWb
-	3Ov0slahKTmIbakvSGubCYFSiVc/7QAoRFNszzVmkVW990vRJgXOBZupF75CJmfdguc0nLXKjQH
-	nHxo66AgBM6ePb0EyGXetUCy9+dxvb7NCQV7hAX+G/cP3W5viu0Ct++SzVJsAyFt92wIOFgAR+w
-	w+2UpBAcmiGtZk0gQ0K4JR6ULra5+4ga0bRlUrPcxcacBwixZ3xu24WNdKDMt16FVUlmsK8LEtf
-	biDblHYpa2yKsQjE6u0AG0uRgkd4/HMvyJ4U5cs4pPy9YGigTDraGlI8nq6QwIH6SbNed7NQgwq
-	xI4kJUgxaMnMNTwtbV7qPqAk+lV8dvd5iSf22DUvb9ThjBsmN9sV8RB39Q0Jmk0uGHwv4urxsUn
-	CZCb8Q/Ij4aamkVaARke/aEp2eNRP/WkTmarY8t79/g00dKyEjRKuXEeQg3qYIcubilS3M0oJOt
-	/Qjd7fU7J0HlZF5sLDaM0/tahvWrpP8wer9SrQuJmtuloLnCQdpEkUAppWaLb2ELxuTSD643WFJ
-	uCyV0e7Jik/wfVRtfvkhkXqnbz
-X-Received: by 2002:a05:6000:1445:b0:4a6:5a2a:f5a3 with SMTP id ffacd0b85a97d-4ea7ad5e69amr745351f8f.3.1797376950488;
-        Tue, 15 Dec 2026 15:22:30 -0800 (PST)
+        bh=CGiwTno9A8bLglwLcWtSpLwssp83Icw8DIyAaXb9oBo=;
+        b=mt4OdguRlG3IZ7pyikp2DmB1bqb4XMw9LGW5FBhCmdevpQSWGXw34943LjpsAKq8xR
+         Ai0e6QY5SdCGmlObiWQT2ylh/QQnIwqOaXMX2K5HZzO0BM4Y+oebduPmCWV62+m/mgsk
+         pJVrF/xArAba9pqf2KITaeBvcp9Ugz3RNgO7j4mzl++D3YkZap6CrYs/KAH5vbEfO+aT
+         CeRhO6hJA3RLXGU5frTuutF7yb09VxAcNPgITwA9AUZZFXEXHfHZGDAcJS3MkmlrmU9u
+         NN3/FKfyW/oRJdbG+6Cp40h/F10aifsek8sUpEYAHW403v5LCAZh2ReLZ0WmMhBb9pae
+         hMMw==
+X-Forwarded-Encrypted: i=1; AL+hErHKitp98XmhrsIsm+Bk0Y5Em2z6YoHRDQ6SKYs/FQVuy10AcohTcl9ISlNJD+wL6q7LOyv4Bde0F40Awcc=@vger.kernel.org
+X-Gm-Message-State: AB4q+uGL1/bGuz7SchNmcZapluxhOUNUsxpIuFEyZjTQ8l7UURrQJ4V4
+	7i37IgUrOenun8G7L4m71g1XTgHFtG5l/WHelINU/egy+RQ0ZGXkTuzh
+X-Gm-Gg: AZFdTZdUlc4AUN2TR/q80rmc8iwrUvNFgDnBksDT8wfCuhEocCRlUzeSG9ANsPIk8zf
+	R43UavukYTBB6lb8biqI8iNYjUcPfrWaCOw9pSV7bI+0pq8U+5WKfCh58k6tGGwDb3dtwQYIqVE
+	zwZJbHCyzN9Qxe3go15shuUqRaZmZzZWyNaX7TzjEowORnxVJxfSPHfNINkacgxtcWW8K2mqf8E
+	qPpFZAA5zIAkxYTCNK7mWbZ4lOPBYWKKuTCtHzOWBSie56YCaD8Y3NOn2A1vh+FbKhhy24YpsVk
+	MKgLoSgla/ugtS3MwIlj057vvsx3xEUmULze6p7ARCwnTNvrX9gATJPkGCiKZuMi4Pf4uJHIuYs
+	6vJPnrVGbmoI7n4sG3lR3K4HOkL7suCoArQoPPBMZv4pQV05VHLWKVEsIVELQ0Zz/j7ihupmw9D
+	zrd7t9vl8UvXFBxIvXz+YdHwvIn9fWA3MPZI3bWPHeNDGnaqgm3M+yVYjuLqFNB4n1A+kipPo3Y
+	LW2D2XuS/m2YryGtkzmkGP6uvQzJWHB6zUhFqSINsgm1LeBqFrMfAGvU5RJ+EP60FCc2V3xuUx/
+	5YXyxGPPV7+y0D1mkNjk8elqYLIexvl68AzVyeRgEtqmQxn6cXgRHQs2dI5zSmt+iR7AljYCePL
+	I0S7PyXhbsZTNi+iEPdJOnAkOu0zDaCzFiQSCiCr+2wJ9hJr7+7l1yeAbVlATyPf8qnWTGTjnCn
+	eLIg52RqOBT5AUfLJhhu/YSSqz
+X-Received: by 2002:a05:600c:34cd:b0:4bc:450:d973 with SMTP id 5b1f17b1804b1-4bd936c6c12mr8453865e9.13.1797377024279;
+        Tue, 15 Dec 2026 15:23:44 -0800 (PST)
 Received: from fw13.fritz.box (62-178-148-172.cable.dynamic.surfer.at. [62.178.148.172])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4ea5c3280b0sm1559812f8f.39.2026.12.15.15.22.29
+        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bd897a1a2csm119698655e9.10.2026.12.15.15.23.43
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Tue, 15 Dec 2026 15:22:30 -0800 (PST)
+        Tue, 15 Dec 2026 15:23:43 -0800 (PST)
 From: =?UTF-8?q?Christoph=20M=C3=BCllner?= <christophm30@gmail.com>
-To: Mark Brown <broonie@kernel.org>,
-	Andy Shevchenko <andriy.shevchenko@linux.intel.com>
-Cc: Daniel Mack <daniel@zonque.org>,
-	Haojian Zhuang <haojian.zhuang@gmail.com>,
-	Robert Jarzmik <robert.jarzmik@free.fr>,
-	linux-spi@vger.kernel.org,
-	linux-arm-kernel@lists.infradead.org,
+To: Hans de Goede <hansg@kernel.org>,
+	=?UTF-8?q?Ilpo=20J=C3=A4rvinen?= <ilpo.jarvinen@linux.intel.com>
+Cc: Ayman Bagabas <ayman.bagabas@gmail.com>,
+	Andy Shevchenko <andriy.shevchenko@linux.intel.com>,
+	Guenter Roeck <linux@roeck-us.net>,
+	platform-driver-x86@vger.kernel.org,
+	linux-hwmon@vger.kernel.org,
 	linux-kernel@vger.kernel.org,
 	=?UTF-8?q?Christoph=20M=C3=BCllner?= <christophm30@gmail.com>
-Subject: [PATCH] spi: pxa2xx: Load idma64 before the platform driver
-Date: Wed, 16 Dec 2026 00:22:27 +0100
-Message-ID: <20261215232227.2415847-1-christophm30@gmail.com>
+Subject: [PATCH 0/5] platform/x86: huawei-wmi: Improve support for the MateBook 16s
+Date: Wed, 16 Dec 2026 00:23:36 +0100
+Message-ID: <20261215232341.2420890-1-christophm30@gmail.com>
 X-Mailer: git-send-email 2.56.1
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
@@ -106,63 +106,34 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-On Intel LPSS, the DMA channels of the SPI controller come from idma64.
-If both drivers are modules, spi-pxa2xx-platform may probe the controller
-before idma64 is loaded. As it requests the DMA channels only when it
-probes, the controller then stays in PIO mode:
+The first patch fixes the charge thresholds that the huawei-wmi driver
+reports on the Huawei MateBook 16s (CREF-XX) after the battery protection
+has been turned off. The other patches add the missing EC features of this
+model: the keyboard backlight, the speeds of both fans and the turbo mode.
+The last one silences unknown EC events.
 
-  pxa2xx-spi pxa2xx-spi.5: no DMA channels available, using PIO
+Everything is enabled by a DMI quirk for this model only, as I can't test
+on others.
 
-This happens on every boot of a Huawei MateBook 16s (CREF-XX) with the
-Fedora kernel: spi-pxa2xx-platform is loaded from the initramfs, and
-idma64 about three seconds later from the root file system.
+The series was tested with 7.4.0-rc5 on a MateBook 16s with an i7-12700H
+and BIOS 1.25: on AC and on battery, after suspend (s2idle) and power-off,
+and with unbinding and binding the driver.
 
-In PIO mode the interrupt handler can't keep the Tx FIFO filled. On this
-machine a loopback transfer takes about 4.5 us per byte at 5 MHz as well
-as at 10 MHz, so at 10 MHz the clock is stopped for most of the time. With
-DMA it takes 0.8 us per byte at 10 MHz, which is the time on the wire.
+Christoph Müllner (5):
+  platform/x86: huawei-wmi: Fix stale charge thresholds on MateBook 16s
+  platform/x86: huawei-wmi: Add keyboard backlight support for MateBook
+    16s
+  platform/x86: huawei-wmi: Add fan speed support for MateBook 16s
+  platform/x86: huawei-wmi: Add platform profile support for MateBook
+    16s
+  platform/x86: huawei-wmi: Ignore EC events 0x380-0x385 on MateBook 16s
 
-The fingerprint reader of this laptop (Goodix GDIX51C0) needs the DMA
-mode: it drops the end of a reply that is read with pauses or at less
-than about 4 MHz.
+ drivers/platform/x86/Kconfig      |   6 +-
+ drivers/platform/x86/huawei-wmi.c | 372 +++++++++++++++++++++++++++++-
+ 2 files changed, 372 insertions(+), 6 deletions(-)
 
-intel-lpss has a soft dependency on idma64, but this has no effect if
-intel-lpss is built-in, as e.g. in the Fedora kernel. So other machines
-with an LPSS SPI controller are probably affected, too.
 
-Add idma64 to the soft dependencies of spi-pxa2xx-platform, so that it is
-loaded first and gets added to the initramfs, too.
-
-Signed-off-by: Christoph Müllner <christophm30@gmail.com>
----
-Tested with 7.4-rc5 and the Fedora config on a MateBook 16s: no PIO
-message any more, and the reader works.
-
-The times per byte were measured with spidev and SPI_LOOP, 4000 bytes per
-transfer (PIO forced by binding pxa2xx-spi.5 while idma64.5 was unbound):
-
-          DMA      PIO
- 1 MHz   8.06 us  8.02 us
- 5 MHz   1.63 us  4.52 us
-10 MHz   0.80 us  4.47 us
-
-The data was correct in all cases.
-
- drivers/spi/spi-pxa2xx-platform.c | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
-
-diff --git a/drivers/spi/spi-pxa2xx-platform.c b/drivers/spi/spi-pxa2xx-platform.c
-index f59079824520..f58c67b8d047 100644
---- a/drivers/spi/spi-pxa2xx-platform.c
-+++ b/drivers/spi/spi-pxa2xx-platform.c
-@@ -215,4 +215,4 @@ MODULE_DESCRIPTION("PXA2xx SSP SPI Controller platform driver");
- MODULE_LICENSE("GPL");
- MODULE_IMPORT_NS("SPI_PXA2xx");
- MODULE_ALIAS("platform:pxa2xx-spi");
--MODULE_SOFTDEP("pre: dw_dmac");
-+MODULE_SOFTDEP("pre: dw_dmac idma64");
-
-base-commit: 10eb184050eeae1661a69eb59b8094633d1a9e94
+base-commit: 651456dcd86b1c066076ab895490e8557e2dcf9e
 -- 
 2.56.1
 
