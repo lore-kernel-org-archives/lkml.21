@@ -1,74 +1,74 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.167.197
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.210.70
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797354461;
-	b=tRlvz7mW6XGSiFh3obYCYT8NLOphFHRPtvQjb6UmNIi2HnjDDnj+UQec3GiS8d2lxQ4j
-	 nm7uH3FPiV1LvmJSB7QeY6GWve0Nm9liHgAfm/kT0GHSemdDq3Q/S/gmliBJGldFNsV2S
-	 gpJMVpTGgwbt952dsdGaFjnIDkCgpUDRxix4HKLyXsrpoDQRzH16r2kOUx3ruo0A5p9Ys
-	 p5MphjSfLRgoPj9ti42g3Jwugv/TgZGoLqCO/wPRKUgv6Adb2p/FXoDVpswCTIG3vwWAD
-	 brET1iFz4tWTluqNdJp5DODrOOog0tR0sL00n1qKhK6OLFfyM0gQoilTXQ4tKYStD1g==
+	t=1797354464;
+	b=XVRF23uHR4vPAr6sZg7a94bXLRt/FsokQRchQ/2nV9dAtelzVm/JHBiMueHh1Mm8tzMR
+	 Q1BRyfYhs/A4L436mXlqxsXUDY2/hPrfUup3Uihx3BFSvAlFbNyHc9RiTvrZv/EfdBBv0
+	 nMKpPMql5gtrSUh6ZEf5w029P2YJPIkLjiaOqw8zXzfGt1+xCrgqaBQaxgxxaw7ESYpFq
+	 73/b2MUwtAOhAwi60SDjIn6zrlmuzrVevfvu3Tyx3mG2GPeCqcnG4isWSJueuJFpinSLK
+	 RbFt2InttCjpXEKwYSsRjJCQejzR+MWS1tFJSX1SGx7DPKYbbpWF0THAWXrgUR84drA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797354461;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797354464;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Received:Date:In-Reply-To:
 	 Mime-Version:References:X-Mailer:Message-ID:Subject:From:To:Cc:
 	 Content-Type;
-	bh=49bYqyVkMmPKMApbjuj2EAgtB/o3wduvYU4L5nlTajw=;
-	b=H92R9QPLH/ZAJqnuk2M65PuEXXVgNv7mLMB2WhbnONPuT4bGkMtvHVAc/ZmAILw4oMqh
-	 PxrSTET1jHrCOLZFRRO0Eyt7nhbDrNJf9k+w4J9S6b2JM97xHyIyn+zU524Nih14iEbHS
-	 mMPtO6RdgNJM4Omnl4Fsuq93bv+LkEIIUDTDlOCGy6DSmW3wQx5+sB1vKvBpnsdbJxR5Z
-	 XPNRtNbZThxUyaXENcBQVhp8fxcbo5UlrWj+I+OGy8GWqKV8W+kw9s3yZomTF4MCyMfY+
-	 VneRchO++zmuHvMkkB4csYwxxlkmss1117flUSUNEyUvAASwmnyGoIOJ1elAhFaY02w==
+	bh=U1mTYeRgUIXH04iV1ICOwP9RAsqZPEkG7zbbAutmVbs=;
+	b=e0xcCWTCTySHSE1mIQkvoBXGWsoLgUGd0Yc3GmguwGFc1wWkxvUmdU9uoG5RDero5tB0
+	 76h9fdX62iHOmjR+ZnrpFYXak4UlmduazB5NwzVWwad4cSTi2c86HuJ6s9jhNZzrJe+S0
+	 8IJrY5l3wZ9kC3yPFgpFJXeeQ00jNPXiGnW9j1ykDJo7njY+gDDd4cpe3OP6qNp2ZrQjH
+	 v4h10AgQJb4NJP6dVsTLvYiayjxEYUhOU+g+1yn3iUGaBfmZfhnB9zmXB+f5moWhBNBJC
+	 yjzkmDinjlDdI9/oqkm6wJ5cenu6I8w8NfnaSfIiPcVUq4HvZr+IEqrOFFQYtFNjswg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=google.com;
 	spf=pass smtp.mailfrom=flex--asemjonovs.bounces.google.com;
-	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=d8zp6gE+;
-	arc=none smtp.remote-ip=209.85.167.197
-Received: from mail-oi1-f197.google.com (mail-oi1-f197.google.com [209.85.167.197])
+	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=PkvPrXim;
+	arc=none smtp.remote-ip=209.85.210.70
+Received: from mail-ot1-f70.google.com (mail-ot1-f70.google.com [209.85.210.70])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 92F45606A31D
-	for <linux-kernel@vger.kernel.org>; Tue, 15 Dec 2026 17:07:41 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 92F45606A31D
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EBA5E606A32D
+	for <linux-kernel@vger.kernel.org>; Tue, 15 Dec 2026 17:07:43 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org EBA5E606A32D
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=flex--asemjonovs.bounces.google.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=d8zp6gE+
-Received: by mail-oi1-f197.google.com with SMTP id 5614622812f47-4a41f46d629so982771b6e.3
-        for <linux-kernel@vger.kernel.org>; Tue, 15 Dec 2026 09:07:41 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=PkvPrXim
+Received: by mail-ot1-f70.google.com with SMTP id 46e09a7af769-86452e0ce56so1085003a34.0
+        for <linux-kernel@vger.kernel.org>; Tue, 15 Dec 2026 09:07:43 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=google.com; s=20260707; t=1797354460; x=1797959260; darn=vger.kernel.org;
+        d=google.com; s=20260707; t=1797354463; x=1797959263; darn=vger.kernel.org;
         h=content-type:cc:to:from:subject:message-id:references:mime-version
          :in-reply-to:date:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=49bYqyVkMmPKMApbjuj2EAgtB/o3wduvYU4L5nlTajw=;
-        b=d8zp6gE+VphhjOomQSrVlof8qOfUk27QyDxZ6BKZW5xaFA3E70vwqg8f69yUhhFCzZ
-         3ymF02/nVkZlqEPEO5HsNwaDAYRAIQmEZJAFW7Ozfs3HmkYyk5LtgN96g0hGVPBA9HE/
-         Qo4uHkn15rzsrmevuj4k2w5HDdWZJxysvkQUH/3J1T9KO93PsKNpBL93Ab+Lj6K618Pm
-         XXqZtVNhwJHdlt8dXlcufHsCIwuKg6n/LVPedtEVVjQEV009kEGCNq/7TYjPfRe9TKjp
-         9jkPaQKmXqMU7ttnTHcazQW/0ITpllCFaX9Oci0N6gDpVEcLDiifsNFKcRDqB2RktBLJ
-         X/lQ==
+        bh=U1mTYeRgUIXH04iV1ICOwP9RAsqZPEkG7zbbAutmVbs=;
+        b=PkvPrXimb/CYkZxDEBCBQ4JjMmWYPXZT5P4BUyHVxhPI0SDgR8ouJa4EoHYXBX4z9R
+         s9IV4Fc69w6bdXyGylBFFeBNWOoSKOtAhNRK3QPOaVE0qntiRy+8n+YtNOdgQ4a84ifT
+         NLToHb8zZYC5FGMrjRkfZELWw6UcYIHwZgUvz4UMLmn9lnUrE1/UzSBNoco0fJvAahYE
+         sdNHri+BQ0MwuAU+R+aY8stXq9qvEJGtt4F6cRy3u09yqI8u5THtlFqTNlg/KPdRNwt5
+         Rm1KvYnNT9cl1MsmAaWlUKSNyFy2OSIT1JS7Gh8hnnflYN2tEwG7MLvQUbII1OTNTsU/
+         SiTw==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797354460; x=1797959260;
+        d=1e100.net; s=20260707; t=1797354463; x=1797959263;
         h=content-type:cc:to:from:subject:message-id:references:mime-version
          :in-reply-to:date:x-gm-message-state:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=49bYqyVkMmPKMApbjuj2EAgtB/o3wduvYU4L5nlTajw=;
-        b=Zpusjpey+RrVibzmJ7QMgWOS0h9lUxywuTMcklWGpo5xx0StrDEprXUTqg28tHl32i
-         GTLvzItA8Hg1d1J5lfSj0zMejxMkyaav1pzwdws4SRJMQNQDxpS3H8alqTnQhDEgSlfh
-         aeB58awQeRb0XCW6svvcpgdLwQTvEwbMGXnlGrXbFk1QnazdldO2rH2tBzFBuLtiHQCW
-         Bmuv81usSD4I6vZWzQ8iQWgpLXELSxPRpXmR/K8xWhdi5MpS8rJRCwNWfpa5FdX4r/ER
-         lLeD8LZ+HPEwQebSS+dSsjGcqkpSu1ZWb/8scy8sjMQxfT/PXbGDOlOQI2oI7hormMCv
-         EFtg==
-X-Forwarded-Encrypted: i=1; AL+hErF+pab3nwe6ZcNYVkc/AFHAlqrebE0LV5yBt6WXLyyOZRflXjkDUHYbZAtg2d0vX9uZRyP9NVh1kwoIsQU=@vger.kernel.org
-X-Gm-Message-State: APuU4Z8+LQTKQgpX8hLBjDiJ97hNI/KHzlqZsNuw208eAV8TnGgne9cv
-	etfT+09gwaxCM/cF4nWDUkDZo9x3BqcYlPuiihULIaGb2G7bm22FHHpQpPcvRc91rtIwgTwW98G
-	sL6hwyHLo299A+Ld/TCkz+g==
-X-Received: from oicub1-n2.prod.google.com ([2002:a05:6809:881:20b0:535:ea48:225c])
+        bh=U1mTYeRgUIXH04iV1ICOwP9RAsqZPEkG7zbbAutmVbs=;
+        b=pH9ciXmzSNM8OWzKdWkbqWDq+XFO1pvw2ohPmF/5EBOD+aV36v3bEwH6egUwVWWLnu
+         IX/lrdLNIg8H1ZMhQDlDjekXyvjHmJL775qYaEkMg1jtn0ppujf4UH9u8ibLXJfiVTyA
+         p0kq5A1UM+liiN5qgfWCMBea8UYA5vekIhfNzYqnzNn5GEbz0N0Y7lt3xgwKB1WYZxQS
+         d7fLkYl4JJjGCQMyyEq+dnUNvqh40k3RoNgzRC1qwe65KnoMYUQZVkgovES+LzhcxA/S
+         mekWrLXNJCwajAmcJhJvPMRMVqe9KZneBBVOyc/FDhATDa3lXIu1x3m/nlgFcoRFtzfN
+         GSKg==
+X-Forwarded-Encrypted: i=1; AL+hErHAL9mLVm8Z+ZYnJCAwOBkzALIFSyg4x/fMdYQCm8joUcC78Z9UyjhG+Oh2j++i875mrdVoYXsWnTK7mcs=@vger.kernel.org
+X-Gm-Message-State: AB4q+uEYdzLrYPPJJXq/7EhhJgziE4HhXHcok2z99sQd51zchFf6qHrw
+	HRt/q1M1MNw2Gk7w0HgZ/1khuH9g3Xj74FS3Hgx/v4NF/tNo+gu3S1MKfekYsc30RfQBEjNusfC
+	6WwWiq51cb8msNwHDUDXd3w==
+X-Received: from iohk18-n2.prod.google.com ([2002:a05:6602:a612:20b0:9eb:4f60:764b])
  (user=asemjonovs job=prod-delivery.src-stubby-dispatcher) by
- 2002:a05:6808:c165:b0:55c:856:8216 with SMTP id 5614622812f47-581e54c6265mr194974b6e.37.1797354459907;
- Tue, 15 Dec 2026 09:07:39 -0800 (PST)
-Date: Tue, 15 Dec 2026 10:07:29 -0700
+ 2002:a05:6820:2087:b0:71b:815c:f8c2 with SMTP id 006d021491bc7-71c625060cemr8850596eaf.89.1797354462673;
+ Tue, 15 Dec 2026 09:07:42 -0800 (PST)
+Date: Tue, 15 Dec 2026 10:07:30 -0700
 In-Reply-To: <20261215170731.1515649-1-asemjonovs@google.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
@@ -81,8 +81,8 @@ Precedence: list
 Mime-Version: 1.0
 References: <20261215170731.1515649-1-asemjonovs@google.com>
 X-Mailer: git-send-email 2.56.1.987.g2ec0ab4260-goog
-Message-ID: <20261215170731.1515649-2-asemjonovs@google.com>
-Subject: [PATCH 1/3] ACPI: EC: Add acpi_ec_drain_work() helper
+Message-ID: <20261215170731.1515649-3-asemjonovs@google.com>
+Subject: [PATCH 2/3] platform/chrome: cros_ec_lpc: Drain ACPI EC work on S0ix resume
 From: Al Semjonovs <asemjonovs@google.com>
 To: rafael@kernel.org, lenb@kernel.org, bleung@chromium.org, 
 	tzungbi@kernel.org
@@ -91,78 +91,46 @@ Cc: groeck@chromium.org, linux-acpi@vger.kernel.org,
 	Al Semjonovs <asemjonovs@google.com>
 Content-Type: text/plain; charset="UTF-8"
 
-Export acpi_ec_drain_work() so platform drivers that unmask EC SCI
-events during late/complete resume (after acpi_s2idle_restore() has
-already run) can synchronously drain pending EC events and queries.
+On x86 ChromeOS platforms, the EC masks LPC_HOST_EVENT_SCI during S0ix
+and only restores it when cros_ec_lpc_complete() sends
+HOST_SLEEP_EVENT_S0IX_RESUME at the end of dpm_complete(). Because
+acpi_s2idle_restore() has already run earlier in the resume path, any
+EC-backed ACPI wake events (such as _Q1D for tablet mode or _Q02 for lid
+open) are dispatched asynchronously to ec_wq/ec_query_wq/kacpi_notify_wq
+with no subsequent flush before userspace is thawed.
 
-Kick advance_transaction(first_ec, false) under first_ec->lock to
-immediately detect any pending ACPI_EC_FLAG_SCI without waiting on GPE
-IRQ delivery, then loop __acpi_ec_flush_work() until events_in_progress
-+ queries_in_progress reaches zero, bounded by ACPI_EC_CLEAR_MAX.
+As a result, userspace powerd can read sysfs wakeup_source event counts
+before the corresponding ACPI Notify() handler calls
+acpi_pm_wakeup_event(), misclassifying user-triggered wakes as dark
+resumes.
+
+Mirror acpi_s2idle_restore() in cros_ec_lpc_complete() on non-firmware-
+assisted (!pm_suspend_via_firmware()) resume immediately after
+cros_ec_resume_complete() unmasks EC SCIs.
 
 Signed-off-by: Al Semjonovs <asemjonovs@google.com>
 ---
- drivers/acpi/ec.c    | 26 ++++++++++++++++++++++++++
- include/linux/acpi.h |  2 ++
- 2 files changed, 28 insertions(+)
+ drivers/platform/chrome/cros_ec_lpc.c | 6 ++++++
+ 1 file changed, 6 insertions(+)
 
-diff --git a/drivers/acpi/ec.c b/drivers/acpi/ec.c
-index 25399f6dde7e2..e08c1106b236b 100644
---- a/drivers/acpi/ec.c
-+++ b/drivers/acpi/ec.c
-@@ -2139,6 +2139,32 @@ static bool acpi_ec_work_in_progress(struct acpi_ec *ec)
- 	return ec->events_in_progress + ec->queries_in_progress > 0;
+diff --git a/drivers/platform/chrome/cros_ec_lpc.c b/drivers/platform/chrome/cros_ec_lpc.c
+index c784119ab5dc0..73649069edc0f 100644
+--- a/drivers/platform/chrome/cros_ec_lpc.c
++++ b/drivers/platform/chrome/cros_ec_lpc.c
+@@ -744,7 +744,13 @@ static int cros_ec_lpc_prepare(struct device *dev)
+ static void cros_ec_lpc_complete(struct device *dev)
+ {
+ 	struct cros_ec_device *ec_dev = dev_get_drvdata(dev);
++
+ 	cros_ec_resume_complete(ec_dev);
++	if (!pm_suspend_via_firmware()) {
++		acpi_os_wait_events_complete();
++		acpi_ec_drain_work();
++		acpi_os_wait_events_complete();
++	}
  }
  
-+void acpi_ec_drain_work(void)
-+{
-+	bool work_in_progress;
-+	int i;
-+
-+	if (!first_ec || !ec_wq)
-+		return;
-+
-+	spin_lock_irq(&first_ec->lock);
-+	advance_transaction(first_ec, false);
-+	work_in_progress = acpi_ec_work_in_progress(first_ec);
-+	spin_unlock_irq(&first_ec->lock);
-+
-+	for (i = 0; work_in_progress && i < ACPI_EC_CLEAR_MAX; i++) {
-+		__acpi_ec_flush_work();
-+
-+		spin_lock_irq(&first_ec->lock);
-+		work_in_progress = acpi_ec_work_in_progress(first_ec);
-+		spin_unlock_irq(&first_ec->lock);
-+	}
-+
-+	if (unlikely(work_in_progress))
-+		pr_warn("Warning: Maximum of %d EC events drained\n", i);
-+}
-+EXPORT_SYMBOL_GPL(acpi_ec_drain_work);
-+
- bool acpi_ec_dispatch_gpe(void)
- {
- 	bool work_in_progress = false;
-diff --git a/include/linux/acpi.h b/include/linux/acpi.h
-index 4d5ee84c468ba..9a78bb54e964c 100644
---- a/include/linux/acpi.h
-+++ b/include/linux/acpi.h
-@@ -1166,6 +1166,7 @@ int acpi_subsys_freeze(struct device *dev);
- int acpi_subsys_poweroff(struct device *dev);
- void acpi_ec_mark_gpe_for_wake(void);
- void acpi_ec_set_gpe_wake_mask(u8 action);
-+void acpi_ec_drain_work(void);
- int acpi_subsys_restore_early(struct device *dev);
- #else
- static inline int acpi_subsys_prepare(struct device *dev) { return 0; }
-@@ -1178,6 +1179,7 @@ static inline int acpi_subsys_poweroff(struct device *dev) { return 0; }
- static inline int acpi_subsys_restore_early(struct device *dev) { return 0; }
- static inline void acpi_ec_mark_gpe_for_wake(void) {}
- static inline void acpi_ec_set_gpe_wake_mask(u8 action) {}
-+static inline void acpi_ec_drain_work(void) {}
- #endif
- 
- #ifdef CONFIG_ACPI
+ static int cros_ec_lpc_suspend_late(struct device *dev)
 -- 
 2.56.1.987.g2ec0ab4260-goog
 
