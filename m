@@ -1,67 +1,87 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=91.218.175.74
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.219.54
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797333675;
-	b=auxBYua3YodCCA0z0Ya1rzVWrQa2kCOzj1s3Kx+uJlAXCN7cJGYADb8UCTbrJLRYnNam
-	 dblcb/YKPRuIFhJ4GUfWHkuzWCWMzt6IfMScBccp3bDDy9bD7sHMhnYi2sDspJFN5jnPJ
-	 XYRFPZ0xtpaSo4PoXsz476NfVeUKFtYFtTWzmGuhgR0L7TxJKGkgwtqjEzo9QTbUVQSyK
-	 vIXsYJ7Ni0lZHQUfF4NG7N2E9ap7nTtgTZd7dbHQVandjlxpN7iutlH7fdVzm+VCZ0BLV
-	 wTsCobyKHtZDrVxej+xdTHU4IgSOdLHqcensxoz7HqZcc1tsA0beawxDrtLHMRIufDg==
+	t=1797333678;
+	b=PG9JHufyNbD4wAJh66VLoTYP9Qs8SntyuxAyzK5HZAEt0FHvD9q2matdC/Qu1R6yUXnD
+	 S5Uk6zBNdkkfqRQTaIKBRR2JJSGcdOhXJW6jsE5RIH56mT9tHxo87pXPtqVrrI3YkLLJT
+	 m5zd77qNdYLvwAy93rOGgXAAtRN7FVrbJDxHey3qlcZ6YmZOQulRZCx8h5qSY26ycS6gc
+	 f32GXQIpR+e6Ti9lszRFXdPhBnSr2J98cK3ZIO4xT+NK/2zPHWQpLC+cQwo3EH7FpTSLo
+	 yv1IBah40ShpBwYQCZI+myK1HZKZIAjTFCPRA1efA8VioZt1+ZlDqrezH2zKEgmHkJQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797333675;
-	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
-	 X-Mizu-Trace-ID:X-Migadu-Flow:From:To:Cc:Subject:Date:Message-ID:
-	 X-Mailer:MIME-Version:Content-Transfer-Encoding;
-	bh=fPm8A5Gw4cwSY45Hhpv7qy4IIhN+HxNCq4bD2TRj5Zc=;
-	b=QyakaAXDXoZJp73QfXEMBAG7QFMjqySTQ4IzwDbXNR28lcRoDnjqCwu3pfL2DEKgSJt5
-	 aMBnD+s6OoIlgaRVaNZV+SA+U8QlKAIu8i8RscrvWmAz1Njh8Ol/fXqD5Ap0qmLewiuAi
-	 ijyj89TDYODcGaWMHns2Ca9Fhw7MJzNJ1BKCzyLt59H/gN2V/gUrJVw6dIjOMrXcUs+i9
-	 CyH6QjcS6yNYwjXahNekTOrg94CNz2AzlRE0wHQAmHaXDIwr1MdA+mfdTtCGKFTE2QBZE
-	 5dZlxMVJ3UVoUFLD5f1KLfSmiQHbx1DJrIgEnBhdueCO8PNgsp+uqqdaRfVhC2AXNTQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797333678;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:Date:Subject:
+	 MIME-Version:Content-Type:Content-Transfer-Encoding:Message-Id:
+	 References:In-Reply-To:To:Cc:X-Mailer;
+	bh=IC8u0seUfyB70oLrUu3WHh+YXS033OLpuQJVj4NPjUc=;
+	b=Bu1O0jUNGkJWPiPhPdW2dqaTDXuTXmf5KAaI6HUiZ0fCpc7eoRB6sJo4tnWOZDeNDl4Y
+	 RZLaJ03hhHyQUvsE0GNrbCIj/xtRvKc0FJENHKWSmRfH1t/GKBxEJJ779vW+xwi89SrOM
+	 qQgbRLyna0veKXzepFtTCfdAqtMlxgGOyWIhlvf+TS4WYz6wbdo4/AIs8sowSmZ8PMwVI
+	 0ZeQ9UKu6xLLZ1ony/I9JHRLNWbMQkUumQdAo0MEjsuFuebty+HbCP2s9TbVXG+4Vvvgj
+	 E35Pgiu+a0vDTlcu0AkHK2CJAxm04SCGZ14fLKX/b1ZFSSqWHqAhuYWO7b6SHQ+NaBQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.dev;
-	spf=pass smtp.mailfrom=linux.dev;
-	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=r7MKmNF4;
-	arc=none smtp.remote-ip=91.218.175.74
-Received: from mta0.migadu.com (out-74.mta0.migadu.com [91.218.175.74])
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=FbOpGL7C;
+	arc=none smtp.remote-ip=209.85.219.54
+Received: from mail-qv1-f54.google.com (mail-qv1-f54.google.com [209.85.219.54])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8C192606A69B
-	for <linux-kernel@vger.kernel.org>; Tue, 15 Dec 2026 11:21:13 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8C192606A69B
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0026B606A6BF
+	for <linux-kernel@vger.kernel.org>; Tue, 15 Dec 2026 11:21:16 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0026B606A6BF
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=r7MKmNF4
-X-Envelope-To: linux-kernel@vger.kernel.org
-DKIM-Signature: a=rsa-sha256; bh=FU9japItzURIOH5Xu9AAqs5AXaBl6drDlDfPRHCoFXU=;
- c=simple/simple; d=linux.dev;
- h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
- t=1797333671; v=1; x=1797938471;
- b=r7MKmNF4XSsGY5pcBwiqt5lMhphQ1vdAL7+at5hGY0zx7TsYtBHYTACqzS5CGjeANdmymTQd
- Obs5lU7xTD1GRPQICmTwDnrbRqOd2OOeZGYGNHs/EXzLy8anjiEpCmfM+zpE97X/3BdewF8mqHL
- m9c4h2hyI87TByDuhO9H6nA8=
-X-Envelope-To: linux-kernel@vger.kernel.org
-Received: by mta12.migadu.com with ESMTPS id 04c9716dcc03a873;
-	Tue, 15 Dec 2026 11:21:11 +0000
-X-Mizu-Trace-ID: 04c9716dcc03a873
-X-Migadu-Flow: FLOW_OUT
-From: Bradley Morgan <bradley.morgan@linux.dev>
-To: Andrew Morton <akpm@linux-foundation.org>
-Cc: linux-kernel@vger.kernel.org,
-	linux-mm@kvack.org,
-	linux-kselftest@vger.kernel.org,
-	Balbir Singh <balbirs@nvidia.com>,
-	Balbir Singh <bsingharora@gmail.com>,
-	Oleg Nesterov <oleg@redhat.com>,
-	Yiyang Chen <cyyzero16@gmail.com>,
-	"Dr . Thomas Orgis" <thomas.orgis@uni-hamburg.de>,
-	Shuah Khan <shuah@kernel.org>,
-	Bradley Morgan <bradley.morgan@linux.dev>
-Subject: [RFC PATCH v2 0/3] taskstats: complete TGID accounting and a lifetime task counter, v18
-Date: Tue, 15 Dec 2026 11:21:06 +0000
-Message-ID: <20261215112109.2101048-1-bradley.morgan@linux.dev>
-X-Mailer: git-send-email 2.53.0
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=FbOpGL7C
+Received: by mail-qv1-f54.google.com with SMTP id 6a1803df08f44-923f5ac8741so5936956d6.0
+        for <linux-kernel@vger.kernel.org>; Tue, 15 Dec 2026 03:21:16 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1797333676; x=1797938476; darn=vger.kernel.org;
+        h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
+         :content-type:mime-version:subject:date:from:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=IC8u0seUfyB70oLrUu3WHh+YXS033OLpuQJVj4NPjUc=;
+        b=FbOpGL7CQ7Y02OKeSYvYDRm++3v8HDRBJvmlaaC8qzYyd1abetlUZk80uQOR7C2LC0
+         XNM3vFGk/L0OpNMpOyCrvGwabq4vp88tFVITw6ifQ0/Vtsaur6yrTHFYraXisPrfuujR
+         DXFKObvMYXbPIVml1dabXfByCOJAtafSCY+O5sTOdLnoBpahs8t3mfT7tu6pPwNt94L0
+         d7vPtpkmr/NG1GGpuInrE/nEWOIC0pa36EOfoICXi3fuERzshiEF3qG+KDLx5oFZN9Lu
+         eoyJ6SjJntaQzPOu9caGYM1L4KNK78/I+AfR1wlDawWFarB+LhtGltXIqNuWATwRXyhD
+         1mGQ==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797333676; x=1797938476;
+        h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
+         :content-type:mime-version:subject:date:from:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=IC8u0seUfyB70oLrUu3WHh+YXS033OLpuQJVj4NPjUc=;
+        b=urHsC6tKoMfLm/AOVe5j+5wFG07FmVURxCSvV8O1Z6Lj9tf7n3XghUts3MSBgZQYJc
+         wtLpFRLZY0E02iCuxXwyT/7skyXUsnz9HHzng/DE2c1anZLlYDJAmHLlPW9cY39Ms3ws
+         xhE1gTLJedb2BU89NFjav+kwNiAooZNIUWN6Mvc2p9MVJIW5n6554qLFVD+vtZmG0Wox
+         kLNv/bUOGfUEJG3OjgM+PGkR9sEyIdniPs0XAgzy9cPeN2tYf/HvNELOVxxbF6QrUwon
+         aTUdDXhyWfXmfbAPsT0S2n59ahZtjeY6Mfxf3Cse7wP0NgmgwqWb9I43Ch6yC60w9Crx
+         7+6g==
+X-Gm-Message-State: AB4q+uFZ/QAn0V1oy0bBmqlcREO+24YVpPIY6SsatIrn+bMDeJaSFWZa
+	62K2QHnsc/8bWyJexcATnERHS/99eQIKc41a15COkoVtNfGNYUOkfn6sH/q2kWwj
+X-Gm-Gg: AZFdTZfMm3wciS/jktwQNMI+/8+XVfyvCiLhDvtndt8l/w2KX+Dep6eRY4zuUIZXkS+
+	cs0pJjqq2uktprnWMnVxIs21POX+OBiiC9lEe7JDfJ+7plIZdO1SCSkbEIuFNZSjUbZ/GWDeD3X
+	w4vCN93TsC7h5I5u/C8dPp3Y08YtRcG9Y594MhnZesADr5qphtE/hDLO4fEfGi1+sfI+/JdaNEJ
+	fkFjlwfIFv+RHx6yknHlHNMa5bh6fGtP4qz6TrnPULNoNhkMqAIjLT5sSa0p/lBYu4ri6fsIF3M
+	RzGUYfrDb+mFVpkrzHerv6vZLGdjsWHux0z9YB+oR5ZwlTlEMcIcEz7ae0Iw3MAYg/MPxd+ITgX
+	qgzF/XU+KTnnmTcyAV/F0dMhL9kf01B4P0w+4Rjm9GVAE/NarKYnpkxVYxmNB/DLINkn60XZhlK
+	SRB7lJIPMbP0ux0rrr3CIzIioUOCid4uJdCjtQ16y0s2pJW6M2cF/tFcjQx+QK3PH+/a1tneg6C
+	P1Ihrx+BHfkRUrb9k0S/9mpqU5uBg3pyvHeauaKiwnWrUlNXhez5Iq1PYHvGToaV6plxj8TF/uH
+	LtCdxa6HJLaVrVdV+c6suagy8XHKeG9KYJfXcBftOPjJqEs=
+X-Received: by 2002:a05:620a:19aa:b0:942:a42a:78a2 with SMTP id af79cd13be357-94caea41c9amr332369685a.31.1797333675752;
+        Tue, 15 Dec 2026 03:21:15 -0800 (PST)
+Received: from localhost ([2a03:2880:30ff:2::])
+        by smtp.gmail.com with ESMTPSA id af79cd13be357-94cb2ee068bsm93153085a.13.2026.12.15.03.21.15
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Tue, 15 Dec 2026 03:21:15 -0800 (PST)
+From: Daniel Zahka <daniel.zahka@gmail.com>
+Date: Tue, 15 Dec 2026 03:21:03 -0800
+Subject: [PATCH net-next v2 4/4] eth: mpnic: support configuring the RSS
+ hash fields
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -71,59 +91,173 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+Message-Id: <20261215-mpnic-rss-v2-4-3cf8fa0481f4@gmail.com>
+References: <20261215-mpnic-rss-v2-0-3cf8fa0481f4@gmail.com>
+In-Reply-To: <20261215-mpnic-rss-v2-0-3cf8fa0481f4@gmail.com>
+To: Alexander Duyck <alexanderduyck@fb.com>, 
+ Jakub Kicinski <kuba@kernel.org>, kernel-team@meta.com, 
+ Andrew Lunn <andrew+netdev@lunn.ch>, 
+ "David S. Miller" <davem@davemloft.net>, Paolo Abeni <pabeni@redhat.com>, 
+ Alexei Starovoitov <ast@kernel.org>, Daniel Borkmann <daniel@iogearbox.net>, 
+ Jesper Dangaard Brouer <hawk@kernel.org>, 
+ John Fastabend <john.fastabend@gmail.com>, 
+ Stanislav Fomichev <sdf@fomichev.me>, 
+ Dimitri Daskalakis <dimitri.daskalakis1@gmail.com>, 
+ Mohsin Bashir <mohsin.bashr@gmail.com>, Eric Dumazet <edumazet@kernel.org>
+Cc: linux-kernel@vger.kernel.org, netdev@vger.kernel.org, 
+ bpf@vger.kernel.org, Dimitri Daskalakis <daskald@meta.com>
+X-Mailer: b4 0.13.0
 
-akpm, Balbir, Yiyang,
+From: Dimitri Daskalakis <daskald@meta.com>
 
-V2, accounting for the review on V1.
+Let the user pick which header fields feed the RSS hash per flow type
+with ethtool -N rx-flow-hash. TCP and UDP over IPv4 and IPv6 each have
+their own field set; every other IP protocol shares the IPv4 or IPv6
+set, and non-IP frames can only be hashed on the destination MAC.
 
-Balbir asked how threads that already exited the group get
-accounted in the remaining _tgid fields. Dead threads are counted
-once at exit into signal stats, live threads are added on query
-into a copy, the live scan is never written back. So nothing is
-counted twice and nothing dead goes missing, same shape as the
-CPU fields already there. Counter is threads ever created, not
-threads exited, thats the number Thomas asked for. Hiwater is a
-max across the group, coremem, virtmem and the IO stats are sums,
-group walltime in ac_tgetime is set from the leader, not summed.
+The device has separate enables for the flow label of an outer and an
+inner IPv6 header. Both are set when the user asks for the flow label,
+meaning the lone flow label is used for IPv6 and two flow labels are
+used for IPv6-in-IPv6.
 
-Yiyang and sashiko both flagged the mm reads in V1. Every thread
-shares one mm, so sampling hiwater and exe per thread under
-siglock was wrong twice over, it bounces mm_users for the same
-numbers and get_task_mm() takes alloc_lock with IRQs off,
-mmput() can sleep in there. V2 samples once per group outside
-the lock. Query path picks one live thread, drops the sighand
-lock, samples that. Exit path samples the exiting thread before
-siglock, taskstats runs before exit_mm() so the mm is still
-there. A failed sample leaves the stored exe alone, V1 could
-clobber it with zeroes when the leader was already going away.
-
-Selftest fixes too, Makefile header includes folded in so it
-builds against the tree headers, memcpy clamped to the attribute
-length, plan set after the skip checks, counter check polls
-after join instead of flaking on exit timing.
-
-Identity fields still left out on purpose, ac_uid, ac_gid,
-ac_pid, ac_ppid, ac_comm, ac_btime. If you want any of those in
-the TGID record too, say so and I will add them.
-
-Bradley Morgan (3):
-  taskstats: add TGID lifetime task counter, version 18
-  taskstats: fill missing fields in TGID accounting
-  selftests/acct: cover TGID v18 fields in the retention test
-
- include/linux/tsacct_kern.h                   |  3 +
- include/uapi/linux/taskstats.h                |  5 +-
- kernel/taskstats.c                            | 92 ++++++++++++++++++-
- kernel/tsacct.c                               | 23 +++++
- tools/include/uapi/linux/taskstats.h          |  5 +-
- tools/testing/selftests/acct/Makefile         |  2 +
- .../acct/taskstats_fill_stats_tgid.c          | 42 +++++++--
- 7 files changed, 158 insertions(+), 14 deletions(-)
-
+Signed-off-by: Dimitri Daskalakis <daskald@meta.com>
+Signed-off-by: Daniel Zahka <daniel.zahka@gmail.com>
 ---
-Thanks!
+ drivers/net/ethernet/meta/mpnic/mpnic_csr.h     |  2 +
+ drivers/net/ethernet/meta/mpnic/mpnic_ethtool.c | 84 +++++++++++++++++++++++++
+ drivers/net/ethernet/meta/mpnic/mpnic_rpc.c     |  2 +
+ 3 files changed, 88 insertions(+)
+
+diff --git a/drivers/net/ethernet/meta/mpnic/mpnic_csr.h b/drivers/net/ethernet/meta/mpnic/mpnic_csr.h
+index d7e874e07c46..0f6172cea1cf 100644
+--- a/drivers/net/ethernet/meta/mpnic/mpnic_csr.h
++++ b/drivers/net/ethernet/meta/mpnic/mpnic_csr.h
+@@ -384,6 +384,8 @@ enum {
+ #define MPNIC_RSS_ENA_L4_SRC			CSR_BIT(2)
+ #define MPNIC_RSS_ENA_L4_DST			CSR_BIT(3)
+ #define MPNIC_RSS_ENA_L2_DA			CSR_BIT(4)
++#define MPNIC_RSS_ENA_IV6_FL_LBL		CSR_BIT(6)
++#define MPNIC_RSS_ENA_OV6_FL_LBL		CSR_BIT(7)
+ #define MPNIC_ACT_STG_EN_PKT		0x7800c0		/* 0x1e00300 */
+ #define MPNIC_ACT_STG_EN_RSS_FIELD_SEL		CSR_BIT(23)
+ #define MPNIC_RPC_MEM_INIT_REQ		0x780440		/* 0x1e01100 */
+diff --git a/drivers/net/ethernet/meta/mpnic/mpnic_ethtool.c b/drivers/net/ethernet/meta/mpnic/mpnic_ethtool.c
+index a299dd785f12..a4ea32c8b492 100644
+--- a/drivers/net/ethernet/meta/mpnic/mpnic_ethtool.c
++++ b/drivers/net/ethernet/meta/mpnic/mpnic_ethtool.c
+@@ -69,12 +69,96 @@ static int mpnic_set_rxfh(struct net_device *netdev,
+ 	return 0;
+ }
+ 
++static int mpnic_rss_hash_opt(u32 flow_type)
++{
++	switch (flow_type) {
++	case TCP_V4_FLOW:
++		return MPNIC_TCP4_HASH_OPT;
++	case TCP_V6_FLOW:
++		return MPNIC_TCP6_HASH_OPT;
++	case UDP_V4_FLOW:
++		return MPNIC_UDP4_HASH_OPT;
++	case UDP_V6_FLOW:
++		return MPNIC_UDP6_HASH_OPT;
++	case AH_V4_FLOW:
++	case ESP_V4_FLOW:
++	case AH_ESP_V4_FLOW:
++	case SCTP_V4_FLOW:
++	case IPV4_FLOW:
++		return MPNIC_IPV4_HASH_OPT;
++	case AH_V6_FLOW:
++	case ESP_V6_FLOW:
++	case AH_ESP_V6_FLOW:
++	case SCTP_V6_FLOW:
++	case IPV6_FLOW:
++		return MPNIC_IPV6_HASH_OPT;
++	case ETHER_FLOW:
++		return MPNIC_ETHER_HASH_OPT;
++	}
++
++	return -1;
++}
++
++static u32 mpnic_rss_hash_opt_fields(int opt)
++{
++	u32 fields = RXH_L2DA;
++
++	if (opt == MPNIC_ETHER_HASH_OPT)
++		return fields;
++
++	fields |= RXH_IP_SRC | RXH_IP_DST | RXH_IP6_FL;
++	if (opt >= MPNIC_TCP4_HASH_OPT)
++		fields |= RXH_L4_B_0_1 | RXH_L4_B_2_3;
++
++	return fields;
++}
++
++static int mpnic_get_rxfh_fields(struct net_device *netdev,
++				 struct ethtool_rxfh_fields *cmd)
++{
++	struct mpnic_net *mpn = netdev_priv(netdev);
++	int opt = mpnic_rss_hash_opt(cmd->flow_type);
++
++	if (opt < 0)
++		return -EOPNOTSUPP;
++
++	cmd->data = mpn->rss_flow_hash[opt];
++
++	return 0;
++}
++
++static int mpnic_set_rxfh_fields(struct net_device *netdev,
++				 const struct ethtool_rxfh_fields *cmd,
++				 struct netlink_ext_ack *extack)
++{
++	struct mpnic_net *mpn = netdev_priv(netdev);
++	int opt = mpnic_rss_hash_opt(cmd->flow_type);
++
++	if (opt < 0) {
++		NL_SET_ERR_MSG_MOD(extack, "Unsupported flow type");
++		return -EOPNOTSUPP;
++	}
++	if (!cmd->data || cmd->data & ~mpnic_rss_hash_opt_fields(opt)) {
++		NL_SET_ERR_MSG_MOD(extack, "Unsupported hash fields for flow type");
++		return -EINVAL;
++	}
++
++	mpn->rss_flow_hash[opt] = cmd->data;
++
++	if (netif_running(netdev))
++		mpnic_rss_write(mpn);
++
++	return 0;
++}
++
+ static const struct ethtool_ops mpnic_ethtool_ops = {
+ 	.get_rx_ring_count	= mpnic_get_rx_ring_count,
+ 	.get_rxfh_key_size	= mpnic_get_rxfh_key_size,
+ 	.get_rxfh_indir_size	= mpnic_get_rxfh_indir_size,
+ 	.get_rxfh		= mpnic_get_rxfh,
+ 	.set_rxfh		= mpnic_set_rxfh,
++	.get_rxfh_fields	= mpnic_get_rxfh_fields,
++	.set_rxfh_fields	= mpnic_set_rxfh_fields,
+ };
+ 
+ void mpnic_set_ethtool_ops(struct net_device *dev)
+diff --git a/drivers/net/ethernet/meta/mpnic/mpnic_rpc.c b/drivers/net/ethernet/meta/mpnic/mpnic_rpc.c
+index 97e9ec8cf55d..3b437121f262 100644
+--- a/drivers/net/ethernet/meta/mpnic/mpnic_rpc.c
++++ b/drivers/net/ethernet/meta/mpnic/mpnic_rpc.c
+@@ -172,6 +172,8 @@ static u64 mpnic_flow_hash_to_rss_en(u32 flow_hash)
+ 		en |= MPNIC_RSS_ENA_L4_SRC;
+ 	if (flow_hash & RXH_L4_B_2_3)
+ 		en |= MPNIC_RSS_ENA_L4_DST;
++	if (flow_hash & RXH_IP6_FL)
++		en |= MPNIC_RSS_ENA_IV6_FL_LBL | MPNIC_RSS_ENA_OV6_FL_LBL;
+ 
+ 	return en;
+ }
 
 -- 
-2.43.0
+2.52.1
 
