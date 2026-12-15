@@ -1,78 +1,79 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797327127;
-	b=0O1dpBxEos38n0K8F3GP4owm1PAEeVQzowMpAq+CqXD9rH2xEfVX3iDzPeulJOim0+Ik
-	 XybpEpRY5KWk1f9q+12rJ1nXIbFGk2H1syMVFMFPixXrE9Ohh3FUHsA0NDZ8YvEY/2NZX
-	 lgObq+APJxLUXUvUSgSu1T+0ZOkus0gT9/x6QijABUacaxNjj52o6irVWZpcMTcLaoK5J
-	 gb7SW0k50uE+KojAT6nGA1HFBfjr4c+ipsC8ezLPaF80FNiA4pUs69qNvwgHxKYB/zqeI
-	 xvo94f0kJot8xbkWUUyl9EXcwEVFaaDgwTBpUlJKCnvwUu1Bhj3pS/79G3HYOCpQUaw==
+	t=1797327128;
+	b=JnIa03oG3moKNgV8mJXnRiV/1DJy9alOQv1OUzwb8kaTUiwHhSdn4lyIb396aLuP+prl
+	 fxJWfwjG6x2XHiHkoXN6aZqfB+W0NGhlQ4s89tUv6Sx7gJ49NGB52pPX5HOhq80RuvQX/
+	 JNkIi+adTE7yGL2kVBPphc81plTsvzSmPfa1zsFH7Y6xnAlYhpodEjilIIxd8zjaMWCJH
+	 4Nt8I3wX/hOcGPV9DX7aQl0XPuYkcogD3JZL6mkWyBpu86KUoC4Q3iDA+cjWvBYzxsHNY
+	 t5WDFHFmSheQg5jRFxoYVvTfOZWzZHbIsKNd7tYUzyofaHdR28M+eTAXHEeJimcI3oQ==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797327127;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797327128;
 	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
 	 Content-Type:Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
 	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
 	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=jBujhZhCIcNqBSyV3vEQRRqA6jaFoOtzv5mTrWJbgh0=;
-	b=iWpradIJHVCYxkcK2v98UmhchDSowB2xSSn/dLe0N1B8nWd1Pdxy/05q1Wt+gc7/Rpnl
-	 Hlif8G/8Oga6DG/1pIUGiVxQDNCaLDdjJsyMn9eECCQeeFrQbgTCPev0+5y7Ak/8+tMBa
-	 PDnbA7VmxTstFHTLjgliGQ1RIQeDi3mMIHpgp2Rq7N0oDxv2e56gjwH4w89REd/VlsOpz
-	 6kx+FX3nIaEU6TWdWIaZcz+BZtOBgnZ90Dub8og30NcUb/kn7Xuy9sfZs7T5VmD35kdil
-	 nIAAWNVnFe6tg5g59YWoKvx0gA0et0X4jvD7MJ253N/pagTDThuRvyFD+xgBegC/szw==
+	bh=CYARxRdgjyRx24H+tS4+R+9s4RuTfMVDbwTiML0gNQQ=;
+	b=AL4m6npyrumH1sDmhxDUb0YzXRFF+tiUdT+xvJORl5lBQHfKHs4Wr0NjNzfX4P+/Wpw8
+	 DF4ho/L1MEaOwLP3WVKB7SO+PyJykdjBcdAX8zVpfA2bJBQgmPMBCBup6duqpPqBo9lro
+	 j2LW/L/BXWDRZlBLj6QTM50RbvFE/XJ4X2mxWIVOuiVqeKfwYQyxOBcqmktfcv14OhUJz
+	 V8F0fPqoYK5Ss+SrN59b6VLm9liWOphtqQqHfxPyijTijINbsJy7A8M3ilPf5EQSlyRYW
+	 2K2QDVLX15aF5paX+NF+vicb91qT2nkvRNTeQB3iiD31yqOsl9xxoPypCtb7CfYaH8w==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=WHx25K81;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ko4ZQW7X;
 	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6C629606A332
-	for <linux-kernel@vger.kernel.org>; Tue, 15 Dec 2026 09:32:07 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2626F606A33B
+	for <linux-kernel@vger.kernel.org>; Tue, 15 Dec 2026 09:32:08 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=WHx25K81
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ko4ZQW7X
 Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
 ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1797327127;
-	b=twB89os2xqgB6IsHVMDw+oAZ1uj/fl1z0mPbZ+mDZwMY2l58XeRjxtGxPS2YF35bwhvz
-	 /0efQFr10fbneZ9GbVDjcNuUG54xej3xVCOL+fnk73XkDiXjqeAHfUkVbhT1IXnDOFJRX
-	 WVerf02p5epjd1OMH9Vbnn8n2REW8cO5uZlxm4gM0NE5Lp0jPXvIlHQ4nDiecEnadaUce
-	 OyusI1hKJkgCY/8EnEz1pghgXugMLPYaUQC2BEAASpcetrG4Jk65scSWidZHcX3jVnx/f
-	 d9HkpDOdy9FUU3Y8GG3JLjfie6lDpuxnUdsrD2cu+WymLOvka4zH/YNJt1X+s3yKCrQ==
+	t=1797327128;
+	b=d+b4Rss7i7gsN1YF1kH8lygyyfVmp4KhSUMNeaM5udV8/rzBAmW63Ckif7pUoQUBCRvl
+	 +0zXCEX+xnlXNkHFNm6X11CZIbKtSsKZBV9HAWeIYNcDXO9jpV1fiGcKrviD1VELn91yx
+	 dxEXA08NlYNiGgHuZq6YP58mnPrAbu8WQNHr4bmGFJ8YgNA47BGFnXt+DYul9+KFftM0L
+	 bi29QvIcrcR1tcH4pNWhb/nvkerBqfU8Pqy3WNwjOjLxDWnzpHTzYEWp1yF5NvIa6Mr2H
+	 hZHRuIVgZXEnMd2TxHodztO/aJuu4qBhrqZdiNPWGX+4BTuarcpFbeXutKsVN60nX+Q==
 ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1797327127;
+	c=relaxed/relaxed; t=1797327128;
 	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
 	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
 	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
 	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=jBujhZhCIcNqBSyV3vEQRRqA6jaFoOtzv5mTrWJbgh0=;
-	b=Nx0+b/i25+X8/v4g7owNFIQgo2DaT1DcZw6HKXcMY3oyVYceFqnN3qNTXJv9waUWNQJL
-	 HyLLICxA8T4p5EuUsE5nWBY2RpUFipREsXE3FMq7p7Mg+y6BYcjIDtxUY86GftOMaAYLH
-	 IftWcYXkvZFdrohlHB/jPmyjhpGH9wH/wPXit+QYD4FQRQz8YYHZQokXrKM4+1zAYW3pq
-	 eOCMdlTKAyw16zUQoQTVsBCes1paSaBWdCzWLzjgJbEdAYk0rRNdQD5Hoqs8zVDQncSNY
-	 IdJYWwb6sqPW0QoedlLsbkuYeneI3kjbgd0w3Cko20BKsMjffsugH2iqyPHInSYzgwA==
+	bh=CYARxRdgjyRx24H+tS4+R+9s4RuTfMVDbwTiML0gNQQ=;
+	b=dMHX/5opFKcMR0oj8BOhrFU3vWpNvcgC/AG8yrQ5O52Lz4btzCrN9wpWQm1az38DjXRx
+	 n1SWrczw38nR2d7v3kBbQiNuycHLh/iniolQttXdw2ekektGYrs3eXrn+TkIn8OzbaF++
+	 QLnE9q9lTdHr9x2aP4rzMgW8yTW0cliHj/Z3XPEhbVBOAPR85joN1GxKwak4UgEteWwdg
+	 mkzinpxJh2TC60mkKuzkpGwxpOK6V/fWAZtdb1zMAJAH1cSbq+TVEjqGH97cpv+noWi5e
+	 4KBx4T6OHMC8RHHTqXm16rPyNUA707AHmsvwjLnhJ9BwIwI6O+iX3iD3DQ9i8vbWu6A==
 ARC-Authentication-Results: i=1; smtp.kernel.org; 
 	arc=none smtp.remote-ip=100.80.115.77
 Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id 7588D1F01565;
-	Tue, 15 Dec 2026 09:32:06 +0000 (UTC)
+	by smtp.kernel.org (Postfix) with ESMTPS id 40C371F01569;
+	Tue, 15 Dec 2026 09:32:07 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
 	s=k20260515; t=1797327127;
-	bh=jBujhZhCIcNqBSyV3vEQRRqA6jaFoOtzv5mTrWJbgh0=;
+	bh=CYARxRdgjyRx24H+tS4+R+9s4RuTfMVDbwTiML0gNQQ=;
 	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
-	b=WHx25K81Z2qTFVbQLfTQxLWTKta13ZE8t2GyQSiow/mWIlA9aeKb3qVFOe8+hDxos
-	 /f8y5AwzLbwWp0V1RqaP1DWmEYK4nEt2vto1grE3bJgRor2Y8mUHmJL5JVQa+LWXTs
-	 N0Akhts2wIa0NismP6YC74AJErv+RPtc2UjCq9dGqibDbP/lL8LSverXiGXYqCCa1m
-	 x3MwKrUV+3iaTLJiTz02C9SmkJ9dCffIm+Cr//ATTMKv5wPHGckIF9e2/1mXzu+RDR
-	 /a+qtGGgpSywd/1SuZdH1yMFtwmRm5UmErfgd3YletuPAMtgJ3p8w12qGnBgzkIwn+
-	 fMMtc0M9yJ4hw==
+	b=ko4ZQW7XGhIW+yc+0LHJDcyev6vmWWIPuSV6R6AbeJUpAuu9rrnNQjpQfV1xnQKBE
+	 7jDMyXCxBmSaJ2g20oUcdNnKXV3dFV/23js4oMKIt9yPwljv6CB16TQv9QTPLNfUGO
+	 EZItyIxO/4PrGK5rm0YXQLQ4hVXmXs/bh31R0dXKL57MSre+oQx+asq4JzmpAWqLHI
+	 +AbJMXWUvyAHkWO11K/WVHIgq9qPW9tslKcK17JpzD/0F7kD+w+8UQkyGA7cF5OPQi
+	 2iwtEXK/FL9hJ3z153ljo/znxbhm9nrA3eOq3uUCf+MjiTXrtG7EvCrpQquwzTOI+1
+	 VKW0m2ynR+uMg==
 Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id 05E495407C;
+	by lkml.kernel.org (Postfix) with ESMTP id C12D55408F;
 	Tue, 15 Dec 2026 09:32:06 +0000 (UTC)
 From: Joshua Horne via B4 Relay <devnull+hornejd.etsu.edu@kernel.org>
-Date: Tue, 15 Dec 2026 04:30:43 -0500
-Subject: [PATCH v5 1/5] drm/amd/pm: check the smu8 clock divider lookups
+Date: Tue, 15 Dec 2026 04:30:47 -0500
+Subject: [PATCH v5 5/5] drm/amd/pm: stop disabling overdrive on Carrizo and
+ Stoney
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -83,7 +84,7 @@ List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261215-smu8-overdrive-v5-1-e67f37990220@etsu.edu>
+Message-Id: <20261215-smu8-overdrive-v5-5-e67f37990220@etsu.edu>
 References: <20261215-smu8-overdrive-v5-0-e67f37990220@etsu.edu>
 In-Reply-To: <20261215-smu8-overdrive-v5-0-e67f37990220@etsu.edu>
 To: Alex Deucher <alexander.deucher@amd.com>, 
@@ -95,11 +96,11 @@ Cc: =?utf-8?q?Christian_K=C3=B6nig?= <christian.koenig@amd.com>,
  amd-gfx@lists.freedesktop.org, dri-devel@lists.freedesktop.org, 
  linux-kernel@vger.kernel.org, Joshua Horne <hornejd@etsu.edu>
 X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1797327123; l=4693;
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1797327124; l=1929;
  i=hornejd@etsu.edu; s=20261109; h=from:subject:message-id;
- bh=yKtnbw60seqnxW0S0GjIVD3MqFUhY6lVw9Q+dH8+z8Y=;
- b=z9JrHhKddlmm9CgxWMKYzmQqwJRFkG7tqdJJr8nFIXSed5ZtFT086hzZQei2lFbQ0Mc6trob8
- ffo2Oiaczf3ADwQEM43w7Y35x5lZxorM8JLUBEW2D/Y8fIeUXzUvl1X
+ bh=Zf0jn86JKDO6GCBscdwCMG/0Y1fKqx0BwqtPwHnywDo=;
+ b=EwTvBdpfgjUpG1zuRxaNulaEEc7ZRDL4dxV3UXfwmcHOJ2EhOX2wCD0qemLsxgTaNcey1Eqi/
+ W51kQFn46KwA/F1bkPWExNk+xIEoMh4a+CtaKSFRI3OWNYLfPgItoiD
 X-Developer-Key: i=hornejd@etsu.edu; a=ed25519;
  pk=HNOtiwerBbrJhfhzLHLxj3GDsUH9udRXflqnaI8sQmQ=
 X-Endpoint-Received: by B4 Relay for hornejd@etsu.edu/20261109 with
@@ -110,101 +111,49 @@ Content-Transfer-Encoding: 7bit
 
 From: Joshua Horne <hornejd@etsu.edu>
 
-smu8_upload_pptable_to_smu() looks up the PLL post divider of every
-sclk, aclk, vclk, dclk and eclk level with
-atomctrl_get_engine_pll_dividers_kong() and ignores the result. That
-function writes the dividers only when the ComputeMemoryEnginePLL table
-succeeds, so after a failed lookup the clock table sent to the SMU gets
-the divider of the previous lookup, or uninitialized stack data for the
-first one. A failing lookup has not been seen, and what the SMU does with
-a wrong divider is not known.
+Commit b7e919b9403f ("drm/amd/pp: Disable OD feature on APU/Iceland")
+disabled overdrive on these APUs, which the smu8 backend did not
+implement then. Now that it does, let the PP_OVERDRIVE_MASK bit of
+amdgpu.ppfeaturemask decide.
 
-Return the error instead, as ci_smumgr.c, fiji_smumgr.c and
-tonga_smumgr.c do for their divider lookups. The lookups also cover the
-unused entries of each table, at 0 MHz, and run again on every resume,
-so a failing lookup now stops both driver load and resume. On an
-A10-8700P all of them succeed.
+Document the pp_od_clk_voltage format for Carrizo and Stoney.
 
-Fixes: 9c0bad907413 ("drm/amd/powerplay: implement smc state upload for CZ")
 Signed-off-by: Joshua Horne <hornejd@etsu.edu>
 ---
- .../gpu/drm/amd/pm/powerplay/hwmgr/smu8_hwmgr.c    | 35 ++++++++++++----------
- 1 file changed, 20 insertions(+), 15 deletions(-)
+ drivers/gpu/drm/amd/pm/amdgpu_pm.c             | 7 +++++++
+ drivers/gpu/drm/amd/pm/powerplay/hwmgr/hwmgr.c | 1 -
+ 2 files changed, 7 insertions(+), 1 deletion(-)
 
-diff --git a/drivers/gpu/drm/amd/pm/powerplay/hwmgr/smu8_hwmgr.c b/drivers/gpu/drm/amd/pm/powerplay/hwmgr/smu8_hwmgr.c
-index 5f0e79b32dfc..4fe4dd4ee007 100644
---- a/drivers/gpu/drm/amd/pm/powerplay/hwmgr/smu8_hwmgr.c
-+++ b/drivers/gpu/drm/amd/pm/powerplay/hwmgr/smu8_hwmgr.c
-@@ -442,9 +442,10 @@ static int smu8_upload_pptable_to_smu(struct pp_hwmgr *hwmgr)
- 		clock_table->SclkBreakdownTable.ClkLevel[i].Frequency =
- 			(i < vddc_table->count) ? vddc_table->entries[i].clk : 0;
- 
--		atomctrl_get_engine_pll_dividers_kong(hwmgr,
--						      clock_table->SclkBreakdownTable.ClkLevel[i].Frequency,
--						      &dividers);
-+		ret = atomctrl_get_engine_pll_dividers_kong(hwmgr,
-+				clock_table->SclkBreakdownTable.ClkLevel[i].Frequency,
-+				&dividers);
-+		PP_ASSERT_WITH_CODE(!ret, "Fail to get clock dividers from VBIOS!", return ret;);
- 
- 		clock_table->SclkBreakdownTable.ClkLevel[i].DfsDid =
- 			(uint8_t)dividers.pll_post_divider;
-@@ -459,9 +460,10 @@ static int smu8_upload_pptable_to_smu(struct pp_hwmgr *hwmgr)
- 		clock_table->AclkBreakdownTable.ClkLevel[i].Frequency =
- 			(i < acp_table->count) ? acp_table->entries[i].acpclk : 0;
- 
--		atomctrl_get_engine_pll_dividers_kong(hwmgr,
--						      clock_table->AclkBreakdownTable.ClkLevel[i].Frequency,
--						      &dividers);
-+		ret = atomctrl_get_engine_pll_dividers_kong(hwmgr,
-+				clock_table->AclkBreakdownTable.ClkLevel[i].Frequency,
-+				&dividers);
-+		PP_ASSERT_WITH_CODE(!ret, "Fail to get clock dividers from VBIOS!", return ret;);
- 
- 		clock_table->AclkBreakdownTable.ClkLevel[i].DfsDid =
- 			(uint8_t)dividers.pll_post_divider;
-@@ -473,9 +475,10 @@ static int smu8_upload_pptable_to_smu(struct pp_hwmgr *hwmgr)
- 		clock_table->VclkBreakdownTable.ClkLevel[i].Frequency =
- 			(i < uvd_table->count) ? uvd_table->entries[i].vclk : 0;
- 
--		atomctrl_get_engine_pll_dividers_kong(hwmgr,
--						      clock_table->VclkBreakdownTable.ClkLevel[i].Frequency,
--						      &dividers);
-+		ret = atomctrl_get_engine_pll_dividers_kong(hwmgr,
-+				clock_table->VclkBreakdownTable.ClkLevel[i].Frequency,
-+				&dividers);
-+		PP_ASSERT_WITH_CODE(!ret, "Fail to get clock dividers from VBIOS!", return ret;);
- 
- 		clock_table->VclkBreakdownTable.ClkLevel[i].DfsDid =
- 			(uint8_t)dividers.pll_post_divider;
-@@ -485,9 +488,10 @@ static int smu8_upload_pptable_to_smu(struct pp_hwmgr *hwmgr)
- 		clock_table->DclkBreakdownTable.ClkLevel[i].Frequency =
- 			(i < uvd_table->count) ? uvd_table->entries[i].dclk : 0;
- 
--		atomctrl_get_engine_pll_dividers_kong(hwmgr,
--						      clock_table->DclkBreakdownTable.ClkLevel[i].Frequency,
--						      &dividers);
-+		ret = atomctrl_get_engine_pll_dividers_kong(hwmgr,
-+				clock_table->DclkBreakdownTable.ClkLevel[i].Frequency,
-+				&dividers);
-+		PP_ASSERT_WITH_CODE(!ret, "Fail to get clock dividers from VBIOS!", return ret;);
- 
- 		clock_table->DclkBreakdownTable.ClkLevel[i].DfsDid =
- 			(uint8_t)dividers.pll_post_divider;
-@@ -499,9 +503,10 @@ static int smu8_upload_pptable_to_smu(struct pp_hwmgr *hwmgr)
- 			(i < vce_table->count) ? vce_table->entries[i].ecclk : 0;
- 
- 
--		atomctrl_get_engine_pll_dividers_kong(hwmgr,
--						      clock_table->EclkBreakdownTable.ClkLevel[i].Frequency,
--						      &dividers);
-+		ret = atomctrl_get_engine_pll_dividers_kong(hwmgr,
-+				clock_table->EclkBreakdownTable.ClkLevel[i].Frequency,
-+				&dividers);
-+		PP_ASSERT_WITH_CODE(!ret, "Fail to get clock dividers from VBIOS!", return ret;);
- 
- 		clock_table->EclkBreakdownTable.ClkLevel[i].DfsDid =
- 			(uint8_t)dividers.pll_post_divider;
+diff --git a/drivers/gpu/drm/amd/pm/amdgpu_pm.c b/drivers/gpu/drm/amd/pm/amdgpu_pm.c
+index 48c52ac0fc77..12d178591c4b 100644
+--- a/drivers/gpu/drm/amd/pm/amdgpu_pm.c
++++ b/drivers/gpu/drm/amd/pm/amdgpu_pm.c
+@@ -705,6 +705,13 @@ static ssize_t amdgpu_set_pp_table(struct device *dev,
+  * "c" (commit) to the file to commit your changes.  If you want to reset to the
+  * default power levels, write "r" (reset) to the file to reset them.
+  *
++ * < For Carrizo and Stoney APUs >
++ *
++ * As for Vega10 and previous ASICs, for the engine clock only: there is
++ * no OD_MCLK, no mclk range in OD_RANGE and no "m" command. The voltages
++ * are those of the graphics (VDDGFX) rail. A clock is rounded down to one
++ * the hardware can generate; OD_SCLK shows the result.
++ *
+  *
+  * < For Vega20 and newer ASICs >
+  *
+diff --git a/drivers/gpu/drm/amd/pm/powerplay/hwmgr/hwmgr.c b/drivers/gpu/drm/amd/pm/powerplay/hwmgr/hwmgr.c
+index 4d553be56396..1567b8fa2a6b 100644
+--- a/drivers/gpu/drm/amd/pm/powerplay/hwmgr/hwmgr.c
++++ b/drivers/gpu/drm/amd/pm/powerplay/hwmgr/hwmgr.c
+@@ -120,7 +120,6 @@ int hwmgr_early_init(struct pp_hwmgr *hwmgr)
+ 		break;
+ 	case AMDGPU_FAMILY_CZ:
+ 		adev->pm.pp_feature &= ~PP_GFXOFF_MASK;
+-		hwmgr->od_enabled = false;
+ 		hwmgr->smumgr_funcs = &smu8_smu_funcs;
+ 		hwmgr->feature_mask &= ~PP_GFXOFF_MASK;
+ 		smu8_init_function_pointers(hwmgr);
 
 -- 
 2.56.1
