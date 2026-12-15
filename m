@@ -1,72 +1,72 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.70
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.215.198
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797374456;
-	b=R73w15BR8i0plPGMT7OSq0/vQ6xFlvrDLMhyR4fL9UdNelCQ3ukpQYf+1qGFwKu4SQD4
-	 HP5yITJgvHrKcoI1+uIREkkQQeohHUISO5IJdwiV4B5IdY/hup4raTAB/S+/j2Lisnoyp
-	 fJxK7AAhnUVZvfn2rx0O3KVeNagWWM2Hty1XDu8BkhiRHOuMyi54u2jfuRAZ87hzksOGn
-	 AfJEwKpprgdqSv03brR0KjPAedDgsxjfZ2vIHkLRMO1StTXItspOWYrJf9675A9g3nv7L
-	 nYUCs0Nu39KfiSsW0oPkdwqkPkronI/Izk7HUT5a5KLhjMUzl+G5ggY35Gqrb1Oqy5g==
+	t=1797374463;
+	b=SQt6hw88RaFTTJCOwVDJy+7vWXBQpGKwaBJXpSIi8EwL8Ks1xcAxg/96UqDOjp6NFn5Z
+	 OLeZi0yV5BKguP9uR2wAk+ME35JoY1+9Fp70ZqjeLYrTgGRe4fEk5qND0YU/Ij2WfEDIV
+	 Y4ftN2f47uOf7dN0CW2FqZbp8VDwocIrkhU/f5hXeFbKzSQGDoNvmUqfpfmCUF+3hank3
+	 TldIV+8GUgTKKcBh8UjcRc299ku/HEOqHZwAy1AwJQMgVwcWbKpvvvYoCDedcWf56zXRY
+	 pxBRm/e21DgYsuGq+Or0Y63UOf6bKklDt/j1AzG8WXPMGhjM+jSQSW4VOjj2ltWsKEA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797374456;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797374463;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Received:Date:Mime-Version:
 	 X-Mailer:Message-ID:Subject:From:To:Cc:Content-Type;
-	bh=54LgmuyRp1qNf6ynYzBzLedGKmy32YS95DdOIYchk8M=;
-	b=1sQeNS7P2QydkekADv8v1v6kSO1dBbvXt8+Oa875ccCDMRoHpx0E+kk2+3/VEs+1HcXu
-	 KwIE/hdvjGQRfNOkVDLsmQ2ceFbR25Iugxq5yh23YMrrhbb0rnYNecVFy6aYsvrSrFiCU
-	 ZBxutgwDJ2Ry5wOBxatt6qfNXLyba/7yDThTO5fNH4TeBNLtgGUSK5FewjHfEAEcO+tde
-	 nM7GYGPswjw4sAtDcLo/D0rvQx6cZQjIGKKSnlMHlPem4E6aiA3h3jD5boJTwNVcSrXwb
-	 fDvjYx4B2JzUYPF3T+89mc9W9QKEknNW726pNYGZO8EnWPS2Yte4IXANu+l4P83HRAw==
+	bh=yu8EfKT1STHh2Qft22sbzt9tg9WJgez5Iba3L7S1TM4=;
+	b=Qn2iTZ1FTWn3gMBH+Yz9csx+YbPVLIcKx38oJazcIFszUMdHTCXymmjlzhhaeUOVzR8C
+	 vHspA+7sGoIEtkOLEtlLWwErNqQcEqsAtp09PAqDxD4luTjU94R8BoCtSEbPo0MRHsMZv
+	 aSmbpOmGMnIU8A+7uecJNrVTJmi30S2rVk0XX96cJDjhwo2gB0j8lhYszp90ZPDMRmB8R
+	 JEKFjMkO/E829+PlMsNnGVHRbTm+qk2Tj4dtLs64iX34MpGeOgXcvReCnw91x71yjmmw3
+	 Qy9fE0coreKP9dZOOQI392V9tlG9SdrT45zkZLDDehlXeuxinhamGNUf8Jk+/nsqqkg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=google.com;
 	spf=pass smtp.mailfrom=flex--irogers.bounces.google.com;
-	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=K0N8fuCJ;
-	arc=none smtp.remote-ip=74.125.82.70
-Received: from mail-dl1-f70.google.com (mail-dl1-f70.google.com [74.125.82.70])
+	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=UD6Y3m6S;
+	arc=none smtp.remote-ip=209.85.215.198
+Received: from mail-pg1-f198.google.com (mail-pg1-f198.google.com [209.85.215.198])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D501A606A682
-	for <linux-kernel@vger.kernel.org>; Tue, 15 Dec 2026 22:40:55 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D501A606A682
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 298A7606A684
+	for <linux-kernel@vger.kernel.org>; Tue, 15 Dec 2026 22:41:02 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 298A7606A684
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=flex--irogers.bounces.google.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=K0N8fuCJ
-Received: by mail-dl1-f70.google.com with SMTP id a92af1059eb24-1b620482f57so1067089c88.1
-        for <linux-kernel@vger.kernel.org>; Tue, 15 Dec 2026 14:40:55 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=UD6Y3m6S
+Received: by mail-pg1-f198.google.com with SMTP id 41be03b00d2f7-cd60e4e8bc3so1020815a12.1
+        for <linux-kernel@vger.kernel.org>; Tue, 15 Dec 2026 14:41:02 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=google.com; s=20260707; t=1797374455; x=1797979255; darn=vger.kernel.org;
+        d=google.com; s=20260707; t=1797374461; x=1797979261; darn=vger.kernel.org;
         h=content-type:cc:to:from:subject:message-id:mime-version:date:from
          :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=54LgmuyRp1qNf6ynYzBzLedGKmy32YS95DdOIYchk8M=;
-        b=K0N8fuCJsnmJVO7szSiCrDnXlom4UGik06Kl106uKrYPBH98aF8teNjVAyD2HUzJa3
-         FveXlz8xDYRY/NBCH2iIO5QOCUWGdaFuSbQSOznlds2gv2JL56qHSPETtf0YxDjp/Vko
-         VBLRHiatcZoLI0ri/gh/ns9+uO7rjRxX+dHu7tGacbTWRX/LZ8J9TgnC/54oP+76zG7n
-         +uadN589h4ehQ9SUiQwl5wPJ8jMJ+mbR2FBFgNXEb5lgaAVYz6PyTpzcWZ2SEJnf3zmy
-         xHhVBn57GWkknYhqCUBwa8JmuFrFkI3wKsonhnmEMlJE8Oyw9qafO5re3T2AX/DswZJY
-         wDXw==
+        bh=yu8EfKT1STHh2Qft22sbzt9tg9WJgez5Iba3L7S1TM4=;
+        b=UD6Y3m6S4qFll6RTYY1gsMS42pfAc5FHmesOzNuZbWv/gVOkzuilVBHoI5IO1LD2wl
+         dZ5pWc0Mvt6tiOke195+ikycJWISAdu6VgwvF72C0S9UxAt0w03a699Obb3PvrpkRDyT
+         uAQWwIdZxVhhrSg602Dghx/3qMKonErC2oHnDqngN8+l3O6HNUA/eeUkwvJrcJxWesGq
+         tEMmLEA/2h/kwRFqbcGkPudzS+fZbuoxEvVXYWAibnBgSHwrpelZsMk6+Bw23Efn8J+r
+         3eT155o8wc1O7wbWWQhvMRPe8wY3+SNVwtKqI/nNnY9KeTOqq9ziyDwo4nVuxrjSq74n
+         Hxug==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797374455; x=1797979255;
+        d=1e100.net; s=20260707; t=1797374461; x=1797979261;
         h=content-type:cc:to:from:subject:message-id:mime-version:date
          :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=54LgmuyRp1qNf6ynYzBzLedGKmy32YS95DdOIYchk8M=;
-        b=enGpVI1NjiaP5MkysyLPTpzBBLsCgPe5K/PExB7qRldage1L0TLwccCsg1w22ABJd3
-         DnQLjyw3kx02isuz6wsWcCQ6X8/1XuizkpTfM3YFANoxgabJbFPNRUbyvLsk1VUj0P0c
-         i2kf9lbwNtdIgTsg6c8T7eVP80H065JIjg7qay3/TPkbEmaxJZFZ/rvYxSrWxixRtIQE
-         GL3P2ipM5X7MMClNazMmfT/N1wCrfhU6UJH34un22eOsztJ1RILoHE1eMNs8lhrz9Vv+
-         Y77CSzsiBV/KoGVkB7OA8T3ZvA353MkMjAyUgw+Yhb9HIXtPZ8cYi4giHB/R/Yrzl4I6
-         +IuA==
-X-Forwarded-Encrypted: i=1; AL+hErHkHuX9ymCrkN+Xwm0ZcqBIuCa1uA95TVd1Zj+bReJMEp7t/iAG3m2EH1uzXQGn0E99Jwl9XSmlcKIYMVk=@vger.kernel.org
-X-Gm-Message-State: AB4q+uF1S+Kb8SOuwtnWYIsDI8wpXNk0PGFXoKpm5J8h6qBZUXZTeLj7
-	uLstg6WqKuiHOx8AI3RtV3WmaN/LW/hM9lvmpg2hYfekPF1iy0WYKSx8HTIysrct0GVNRni1pVb
-	oYHS3DSF8qg==
-X-Received: from dlgt2-n2.prod.google.com ([2002:a05:701a:cbc2:20b0:1b6:1b93:182a])
- (user=irogers job=prod-delivery.src-stubby-dispatcher) by 2002:a05:701a:cb88:20b0:1b7:732f:f18
- with SMTP id a92af1059eb24-1b8ebfe4908mr214978c88.11.1797374454683; Tue, 15
- Dec 2026 14:40:54 -0800 (PST)
-Date: Tue, 15 Dec 2026 14:40:51 -0800
+        bh=yu8EfKT1STHh2Qft22sbzt9tg9WJgez5Iba3L7S1TM4=;
+        b=MfT9Se7PDDnQJvgnX3c54w73QfwQ8AjXei1lTVMu1YchN7bPYFzfgmPE/mhzAC+6z2
+         en99tRRVY5bXoFTdzW2ue9ZwoigUIbEZq8S0IcbqJP0NALZ8eldc+t7hwiU1gkMFqfzb
+         hwq9jHRlUxj0J4qq5/v1qx8DMcTUV/DyUFJyvdpg5+Stp3UdMwgqSTkgpTZhucli2plZ
+         5FKNVTMYzbNBGWLPJtcDvGaLMlXiCrgiPQ97P26zZtNLy9OMyieM13MZDwAP1hUQieXP
+         EN8qagXCN5F5uk5WFG6QmLOwBQJxgAPHjBPWqlDB2QhPq0zMrulKg3Pc++YTs8G2paXo
+         81ZQ==
+X-Forwarded-Encrypted: i=1; AL+hErGcqRSEw25Oyrhh5siyQiEV+aBx3cxRgO6idQxvAy0fXCLq6UmHfT3ArlxmuBXq1t0J21NRjHhgvEMp7qg=@vger.kernel.org
+X-Gm-Message-State: AB4q+uE50jlaORaGaXnYZ7PHGmNnNmUT4nNiNV6bb9RA2dLfOm7fkbqs
+	uZBF6Z+u5G8i5BuywJSeO4UsSI+F/TrfzK4U5jHFWKmIhgdpfmULb6h1+AlyKeGd+n106NYd3U2
+	K7q+UpBRh+A==
+X-Received: from pgbfm2.prod.google.com ([2002:a05:6a02:4982:b0:ce1:5510:6786])
+ (user=irogers job=prod-delivery.src-stubby-dispatcher) by 2002:a05:6a20:7f96:b0:3f9:a6b6:e16f
+ with SMTP id adf61e73a8af0-428610c3de4mr271319637.65.1797374461115; Tue, 15
+ Dec 2026 14:41:01 -0800 (PST)
+Date: Tue, 15 Dec 2026 14:40:53 -0800
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -77,46 +77,38 @@ List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 Mime-Version: 1.0
 X-Mailer: git-send-email 2.98.0.rc1.278.g4ba0cf19fe-goog
-Message-ID: <20261215224051.2181247-1-irogers@google.com>
-Subject: [PATCH] ASoC: rockchip: rk3288-hdmi-analog: Set .owner = THIS_MODULE
- in snd_soc_card
+Message-ID: <20261215224055.2181602-1-irogers@google.com>
+Subject: [PATCH 0/2] perf: Add and apply __must_init in tools
 From: Ian Rogers <irogers@google.com>
-To: Mark Brown <broonie@kernel.org>, Liam Girdwood <lgirdwood@gmail.com>
-Cc: Jaroslav Kysela <perex@perex.cz>, Takashi Iwai <tiwai@suse.com>, Heiko Stuebner <heiko@sntech.de>, 
-	Romain Perier <romain.perier@collabora.com>, linux-sound@vger.kernel.org, 
-	linux-arm-kernel@lists.infradead.org, linux-rockchip@lists.infradead.org, 
+To: Arnaldo Carvalho de Melo <acme@kernel.org>, Namhyung Kim <namhyung@kernel.org>
+Cc: Peter Zijlstra <peterz@infradead.org>, Ingo Molnar <mingo@redhat.com>, 
+	Mark Rutland <mark.rutland@arm.com>, 
+	Alexander Shishkin <alexander.shishkin@linux.intel.com>, Jiri Olsa <jolsa@kernel.org>, 
+	Adrian Hunter <adrian.hunter@intel.com>, James Clark <james.clark@linaro.org>, 
+	Nathan Chancellor <nathan@kernel.org>, Nick Desaulniers <ndesaulniers@google.com>, 
+	Bill Wendling <morbo@google.com>, Justin Stitt <justinstitt@google.com>, 
+	linux-perf-users@vger.kernel.org, llvm@lists.linux.dev, 
 	linux-kernel@vger.kernel.org, Ian Rogers <irogers@google.com>
 Content-Type: text/plain; charset="UTF-8"
 
-snd_soc_bind_card() passes card->owner to snd_card_new(), which
-triggers WARN_ON(IS_MODULE(CONFIG_SND) && !module) and stores NULL in
-card->module. Subsequent control and PCM open paths call
-try_module_get(card->module), failing to pin the modular machine driver
-while audio devices are open.
+Mirror the kernel's __must_init macro (backed by Clang's
+require_explicit_initialization attribute) into
+tools/include/linux/compiler.h and annotate mandatory fields in perf's
+struct cmd_struct, struct test_suite, and struct test_workload.
 
-Set .owner = THIS_MODULE in snd_soc_card_rk to match the other Rockchip
-ASoC machine drivers.
+Built with Clang (LLVM=1).
 
-Fixes: eaae2ea73593 ("ASoC: rockchip: Add machine driver for RK3288 boards that use analog/HDMI")
-Signed-off-by: Ian Rogers <irogers@google.com>
----
- sound/soc/rockchip/rk3288_hdmi_analog.c | 1 +
- 1 file changed, 1 insertion(+)
+Ian Rogers (2):
+  tools/compiler.h: Add __must_init
+  perf: Annotate command and test structs with __must_init
 
-diff --git a/sound/soc/rockchip/rk3288_hdmi_analog.c b/sound/soc/rockchip/rk3288_hdmi_analog.c
-index c6b0218a6b6a..036bb958acd2 100644
---- a/sound/soc/rockchip/rk3288_hdmi_analog.c
-+++ b/sound/soc/rockchip/rk3288_hdmi_analog.c
-@@ -155,6 +155,7 @@ static struct snd_soc_dai_link rk_dailink = {
- 
- static struct snd_soc_card snd_soc_card_rk = {
- 	.name = "ROCKCHIP-I2S",
-+	.owner = THIS_MODULE,
- 	.dai_link = &rk_dailink,
- 	.num_links = 1,
- 	.num_aux_devs = 0,
+ tools/include/linux/compiler.h | 8 ++++++++
+ tools/perf/perf.c              | 4 ++--
+ tools/perf/tests/tests.h       | 9 +++++----
+ 3 files changed, 15 insertions(+), 6 deletions(-)
 
-base-commit: 0c2bc7e77f8a46125d6da37a048612fe7dd4be24
+
+base-commit: a62bbc1d27d5a2c0a6814307f55ee82a865c416f
 -- 
 2.98.0.rc1.278.g4ba0cf19fe-goog
 
