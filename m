@@ -1,88 +1,93 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.41
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.214.169
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797343037;
-	b=r3J2SNkCIrmOe0cc5youMly4VY4btrjzBvb/FuUc847xcWOSwJgRBtAJza9x11ldC0OK
-	 PNrsxpC5m/86z1cggkj85MVHRKfBCovyRMwUM3f1vYoyYttkC6xVHk2FGj0YOUm4rFRco
-	 UKwJaDfaB2hwDR63k2SFSZhEyJWJSRQmDzAQwzcm5yHkKdxqvyqzIXWEqu3ogLxnEdoYW
-	 dn9HPFZcTumTQ4eQ7wWXhp5H12B2l3BjUscQhANMvtYy4I464yco29R8TQDZBPMUjMSH2
-	 oTwhdbusflyL3aNkHu54xekz5KfOjYCe3UuvQ8y7eCgPc17NcyDw0SsC3Td7Jhssx8g==
+	t=1797343048;
+	b=pVVO0PX2dlsEQT11bwlkEstwDWLgMNHSq8nCBhQimm4HI1krJ7B9QXvSRBkRgfJ1T12y
+	 OjrxkIqtj8gOaLa5KacvSMD97U5UDzQipRDMYXMJvyee584zYdL+STZnCEZF1Ft2/zvlo
+	 QrWMBKNAivVp0c5bcTZdI1ngP5pR9x3IVzACDgd9RDf9Fnw9SvhC0u6BgsaoDo1L6AE1Y
+	 l4gUmqnHFRYQ9Cz1BLhO0VcgfbtyHgg+VFV3xsIoWM1CQgoCBRioSlcW+lVXHIA7/4wb3
+	 o+bwgVLSNqwOgedHraHsGTb+Xqslnbg2B2HUtuaaPWLNfjXujDAKvQPKLDqI+pYfrJw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797343037;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797343048;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:Date:Subject:MIME-Version:Content-Type:Content-Transfer-Encoding:
-	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key;
-	bh=DT+qD6oxU62ZR2xXN6gp1qYTphGtX22GnTvPdz1QspU=;
-	b=clyNl4wAi0Z4NUjYsIc4oT1voTvwaBa+URo5ZyG7Fs0cKlhtOhGlxnKC2GeLjpa8WTPS
-	 UuK/wvdQFvKIVrKlzO2SxBHLkymYibHnYlMFQtTcRWt7bdC4rceEAiYtYngX/qwOIdFWb
-	 5yygcmLo2KIForZDOP2F/lJGlWtgT30QxXQu9k9xB04hC+IVNrLKiZ0dnjEkrVKlDSnzF
-	 mWlaQfbyGF+Se7N7xv2Gg5L/wYgHvIDyDkzrWXEd5rb61qIlsaXhZbYk1FIqMTCNOk1bm
-	 Ch0tdzSwwiBl1+cB+D+Nd5u1tpb22aGLvcxGH0gKT1d6X5T2hrrENb1q8Kb8vBAZMZQ==
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=kHaMQNN3NSsTcc6m/vdsw2p7VjMruxw32aR9Z/MyFCM=;
+	b=y+PAGqab6vLJnwwkNtgh7n9bEMoIEVONEHw9sKVcXG3fADmxkfXnOsmlYN2/cJnqr4t0
+	 /S7CqswKEKfRQyF36GuUxmkIkLj4/Jm9l0P336ZI8dfDvbBoW15xSSy9WejKC1e8UffGC
+	 Outu0GR/PjvDc0Gw+1hFkqCf30v8Juhb/XNgmAx/x3JgoZ7prgE656VIiLXCAjhYkCF6w
+	 iUv29nHxM3yjXc+iykx+1KzTAPEEEn2P14/ym/CKtRrlNowEuuiRhO674vq6dJF09Qd1g
+	 CALIR9agxgM8cKKf83xa8ggLVQbJYgHzwWwn+XyEQPa0K6eo4d2CrlUmeiB2mOpFC7w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=9elements.com;
-	spf=pass smtp.mailfrom=9elements.com;
-	dkim=pass header.d=9elements.com header.i=@9elements.com header.a=rsa-sha256 header.s=google header.b=JjcfiiCl;
-	arc=none smtp.remote-ip=209.85.128.41
-Received: from mail-wm1-f41.google.com (mail-wm1-f41.google.com [209.85.128.41])
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=uo5z9qg6;
+	arc=none smtp.remote-ip=209.85.214.169
+Received: from mail-pl1-f169.google.com (mail-pl1-f169.google.com [209.85.214.169])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 61314606A687
-	for <linux-kernel@vger.kernel.org>; Tue, 15 Dec 2026 13:57:17 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 61314606A687
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=9elements.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=9elements.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DF5B0606A321
+	for <linux-kernel@vger.kernel.org>; Tue, 15 Dec 2026 13:57:27 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org DF5B0606A321
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=9elements.com header.i=@9elements.com header.a=rsa-sha256 header.s=google header.b=JjcfiiCl
-Received: by mail-wm1-f41.google.com with SMTP id 5b1f17b1804b1-4bd88ecdb6cso7458165e9.0
-        for <linux-kernel@vger.kernel.org>; Tue, 15 Dec 2026 05:57:17 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=uo5z9qg6
+Received: by mail-pl1-f169.google.com with SMTP id d9443c01a7336-2f066274caeso5408645ad.2
+        for <linux-kernel@vger.kernel.org>; Tue, 15 Dec 2026 05:57:27 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=9elements.com; s=google; t=1797343036; x=1797947836; darn=vger.kernel.org;
-        h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
-         :content-type:mime-version:subject:date:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=DT+qD6oxU62ZR2xXN6gp1qYTphGtX22GnTvPdz1QspU=;
-        b=JjcfiiCl4DBFVKVHJteqPoe0eOSDrxMIRY3K8hy9EOAxa14YE2DczJgrP2g+O2eOhX
-         HemsUTi3qxjR+xdWjoS3SVu9LNr+R2nwarOeEyMHmIzIRRreVFUqmOjPYPlVdrm9V881
-         X7PpuYNCCcpy4KuRlgK+79dSjHNakORXXBTbmzKcZWHodfNKUiypFoC8bNIL045GQ+Md
-         BaPaHQx7Fkm19h72ZAY/3SQNVfg70ZHXp/MS2fQuhjkxNN8lVP1gT+kXWm4OoMHbQhCB
-         VfIGGn3gXdq2X8td23F1qVGJIeq8kKPmMSrmu3All13sZBSkEGepzjSmeSVSDRZG2qIR
-         yoJw==
+        d=gmail.com; s=20260707; t=1797343047; x=1797947847; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=kHaMQNN3NSsTcc6m/vdsw2p7VjMruxw32aR9Z/MyFCM=;
+        b=uo5z9qg6+/PuFm+ZiEx+itq+lp+yErDcZ+ayAsjn5QKRcge/588v1CmwGvL6WRxAkp
+         wCH57zJ0wQtiOcjFhoi49MqSvoMD6kwYYuFbsRXfmbGdQSKbskYQe29knLS0UpZ5JZed
+         Q5bb0oPTUt9q2ejVtlZqCVQ1+sEO4m4YsU3aIIfD3phKYkcvKmswl0/KAQ7SRS1jvzWh
+         DjYoYYeCYC/nT7Aq4+4EYW3dlU1ErETJnhcfALU1JbJkPTBhzmQyy9W63a4v5kpWxOe3
+         FnwVBg2lRRAIj1fjsPZgITy6xyx4Z3wl0l1Jkxyd2x7nWw7juRXqkUyg6BY7zpg8t06d
+         EtBA==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797343036; x=1797947836;
-        h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
-         :content-type:mime-version:subject:date:from:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=DT+qD6oxU62ZR2xXN6gp1qYTphGtX22GnTvPdz1QspU=;
-        b=0fWabkGKcgfS4n3wb2TCOBF3ckqimhx94wL9PavK/8bOlahK+KYi2tkadMigQM+Yph
-         XBFYbD9w6l6z3qs2OTSIoQyTpQ//V/t+vd/kWymMInzynpN9lroL25NtTTNIi0cG0BeA
-         A4zKRT+s77nI6uDNFhK3NA90uhdPwpMxywnCRq1TDwWKrDks67aNbsqY7mIeasXcw8HZ
-         uddzRJpJ+s+v3GOaheO2oN7tT2oxMVNEAos+ST+rP9QzeSjx69tGX41L6yCZulpaAOGd
-         hMVroakB7/0RGKjDa2uRzTm7eFOilQ/cluA+9uWc7w4ewhVmHYQ2w8SjASttZIeoeFee
-         5vNA==
-X-Forwarded-Encrypted: i=1; AL+hErHa95WBwZO3IE80iohbL/i3gCuZhiCldboepaZUInunrSl9nQa9cC2r9kpdpWuRIaRqAURBr08cM4E3i1A=@vger.kernel.org
-X-Gm-Message-State: AB4q+uHcvJPTU/e5O7TQC/HaXhMSLXibi1w1JChKOkXLZvpBf6MiMQml
-	/AmPA/h4sYXYwpEBP5ABymagYwTKFThqvBnEoZYNvwYZ/1hU1i36WQxi8Wye63Qghw==
-X-Gm-Gg: AZFdTZdE5d8buAH5R7ILZuTQiLcGQ/wLgaDAiAz5jG9Na3uQ0Bk0petlzmE6PZSZUCy
-	hQJt/wTMmLHY0W+GbQJmUd5BFNuOS0TPCd8629RbgfsUMCr9AsYTifM49x7OlJ257qRhQMxJipX
-	R9Hn7u8g/LhTVq+SCR80rBVD3Ka9WWWdnrZLRQ9fP9ZZdhmBBiD+LeFTBj8LZp81e6uBzplAlvz
-	XdKOmJsy3aOGN/O6HJreRXxWUd5A14aRM3VI8S1u/T1KTX7IxB1rNEWiZfs1vf7n+dVG0GMR57m
-	EPOwH5ktihFEIsLn1JVqRAa9/rfwdR3n3ISABNifUblFsyEXep367rzCIX+8ojBDrHHsaPLDyXE
-	Fkvp2Dzz+qt1M06Z6ioYtT1usSKZWw9E64fEgfvsq05UYyq4caydeGmRN8nmZtebO5IbOWoeRmB
-	aUDT+eQ/RwdHmUioPkmlGnQqUCQB+MceIIRcUFp4zXrquI0Ry6rxJCsHL2zYG49ACsSfX3Kc7gB
-	t9DEs3xlsIfZSobypUe5FmLBlnFK3FriDtf04nLxc64XoLTVskCxyjx3fXWsfPuuni0r7qz/04a
-	uUJLKdoFMBRqIwPbgdUoZw7xdbNvNxAN1ofvlvo8zvD+ps1kfMPEN+3iFw==
-X-Received: by 2002:a05:600c:a46:b0:4bd:8348:62b2 with SMTP id 5b1f17b1804b1-4bd834864cdmr111465875e9.29.1797343035855;
-        Tue, 15 Dec 2026 05:57:15 -0800 (PST)
-Received: from [127.0.0.2] ([188.111.3.154])
-        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bd8970ebdesm69309285e9.2.2026.12.15.05.57.11
+        d=1e100.net; s=20260707; t=1797343047; x=1797947847;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=kHaMQNN3NSsTcc6m/vdsw2p7VjMruxw32aR9Z/MyFCM=;
+        b=H46OPMjHtV0l5K9Hq0dwqYbIsY5GPjVVVZ0eIFAwOsTKvVZeCs+vW4q5vShRMgHIgs
+         vnq+ec0TRuYIZxGaFMKmT/pPSFBdMMAQGTL+KMA1t8BfD6e0xcwoepq0qpFH4sg8h2yH
+         b8xFCun4KSW4RG6ajjo1v06+ZyOsxYhdsV8C4hCjAEF3u4a7mgoulJtqobOk3mkbq0ro
+         wRZ+dWGDvD3QdDauba4zMq/Znr+bVJiISu+js2uj6PkA71eIImoZt3PbwwBdv/sX5MQC
+         6n8zgg/sChB7W19UYd2kTY83loZcA+oeyrWy2vAa3KtcvWoyC5RssDxiLeQVb+Gbz2gf
+         LijA==
+X-Forwarded-Encrypted: i=1; AL+hErEy+0cRmia9XTdRxe1tKJMODyQtqh+y4gEYdnZ4m7pu+qJS241DbOEX7y0rI9vAs+s0TdlP7L3Dp2Hxsi0=@vger.kernel.org
+X-Gm-Message-State: AB4q+uFZ/Qp11xkTfx3SKhzU08X7DqmaE5PVZ0IZkTPGgfTmx48qsLNJ
+	3+g9ouXk/LDWAw0aAGEYGkJ2z0pspX/QM3Jjmp3/hJKX3dWDkry/ezUr
+X-Gm-Gg: AZFdTZd1vfKxIhqEvAyIyzu7gEAYJcIj7yORdyyjv6DzmmPx/FH0JYwOA6rlaKnGRgF
+	9wKliUozUJhSvWLvY8mTaauPjNPL6Xtmi4gbvXaqG5AhTzkYvFq/MRLgRdHav4i+HcLS3uagaTQ
+	Ic1uROSLuDmEF0t7cb+3U43DnYSBB88qq/yuKIf6DYwBWJlfWSKrNuVH31Fwklu3NANgshNqPUo
+	S9iKZIUPsSsT3HkdQYwQcK8gsCbzYUfZU5HOJJtf92tOF//hDKlBgOHE+KSMS817xTwJ8531Ye9
+	V9WHhGLgw4zjsDmy1ab1JJIrY4woh12czcKdxOIiDn83LHko/EFHar3fsD9zuDr4urwVOZIZ8gC
+	56NF3GeEqftq9L0HyWxmtXOA/za0nh0dGRIFAjP1yxOXkOTfhAzH52Acwk6WZEvYkXpzex8N7CU
+	nh4d81j6FD3o4Qpur3LsdzicencyhiJMtRsrBp3KVPvdj5C/nA4nf0Pyb0HIC06UNP7UA9ffRi3
+	sOlG4LUD5JK1PCCeqVgM5zIetXFaqckA9WwWozypTeZGC91Jw/O2vHqNKi2WXoZLRuuwM96iigQ
+	W80l353IUlexgNYAwe4PGNy8TsAKMTtiRHtp/Q7yPnmgdApHYCwE0PR1uQPDqSPzY7Qn8nTKFeV
+	aGxPT9g==
+X-Received: by 2002:a17:902:da86:b0:2f0:943:118c with SMTP id d9443c01a7336-2f4a92cb9a6mr84066185ad.25.1797343047217;
+        Tue, 15 Dec 2026 05:57:27 -0800 (PST)
+Received: from machine ([182.69.180.72])
+        by smtp.gmail.com with ESMTPSA id d9443c01a7336-2f509cf9fafsm20168165ad.70.2026.12.15.05.57.24
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Tue, 15 Dec 2026 05:57:15 -0800 (PST)
-From: Michal Gorlas <michal.gorlas@9elements.com>
-Date: Tue, 15 Dec 2026 14:56:08 +0100
-Subject: [PATCH net-next v3 5/5] MAINTAINERS: Add HPE GXP UMAC entry
+        Tue, 15 Dec 2026 05:57:26 -0800 (PST)
+From: Kartik Panesar <kartikpanesar@gmail.com>
+To: Bjorn Helgaas <bhelgaas@google.com>
+Cc: Logan Odell <loganodell@google.com>,
+	linux-pci@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	Kartik Panesar <kartikpanesar@gmail.com>
+Subject: [PATCH] PCI: Fix unused variable warning in pci_class() with CONFIG_PCI_IOV=n
+Date: Tue, 15 Dec 2026 19:26:26 +0530
+Message-ID: <20261215135626.83592-1-kartikpanesar@gmail.com>
+X-Mailer: git-send-email 2.56.1
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -92,69 +97,39 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-Message-Id: <20261215-umac-v3-5-8197af91cffb@9elements.com>
-References: <20261215-umac-v3-0-8197af91cffb@9elements.com>
-In-Reply-To: <20261215-umac-v3-0-8197af91cffb@9elements.com>
-To: Jean-Marie Verdun <verdun@hpe.com>, Nick Hawkins <nick.hawkins@hpe.com>, 
- Philipp Zabel <p.zabel@pengutronix.de>, Rob Herring <robh@kernel.org>, 
- Krzysztof Kozlowski <krzk+dt@kernel.org>, 
- Conor Dooley <conor+dt@kernel.org>, Andrew Lunn <andrew+netdev@lunn.ch>, 
- "David S. Miller" <davem@davemloft.net>, Eric Dumazet <edumazet@kernel.org>, 
- Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>, 
- Heiner Kallweit <hkallweit1@gmail.com>, 
- Marcello Sylvester Bauer <marcello.bauer@9elements.com>, 
- Russell King <linux@armlinux.org.uk>
-Cc: Tan Siewert <tan.siewert@9elements.com>, devicetree@vger.kernel.org, 
- linux-kernel@vger.kernel.org, netdev@vger.kernel.org
-X-Mailer: b4 0.15.2
-X-Developer-Signature: v=1; a=openpgp-sha256; l=860;
- i=michal.gorlas@9elements.com; h=from:subject:message-id;
- bh=MNbD0XF20lzvtk9lTA/WVONPqwIrnVcmdwP3Wjevj3s=;
- b=owEBbQKS/ZANAwAKAWKaksyA3pPLAcsmYgBrIUcWg2VrwzGZTOfLEeenBewdsJDx6Ao2PMFmA
- JFMTK5paWiJAjMEAAEKAB0WIQTgoC0bQQLz7jVH2W9impLMgN6TywUCayFHFgAKCRBimpLMgN6T
- y0PyD/sFgC2UBYsdNwJnBmM96la++kfTXoRzvs07KgJaCGNbVQcZRFhBCGkBGOgPcwdESCWz0zh
- I/nBkTPiYv5n3lLFL74gQrrZ4I1D5fSo84FkxhXNLbBiSxfGt4iy2aBCspakz7jdOaZxn2thsUP
- WS7UOP+y42V9gQYOvVoHjkxhk2CUqmBP5m5a8lW0dk/x0Xanx+PrWMGMcrsTSmtE2LoD4NmaWvt
- fZHqqyvTiqsAvmBP9+ynIyF9J95uG4ACxm9d3aB1+IeM+ad9PSi28lllemrTj9xeO3P1Qyle9NY
- TSBTw7Pga1yCtwHnmjjJ53guZ9ato+9iOqa9/BZGdEt1N1AtYmLhoHE7QFI/kpsjd4v1e6J2U8K
- uhhqCt/Lf+JWDQzYTsNFxne9AP0XI9iFxkFCSwocm56IlbT2chpTtPSidHnIUnxbLSq1DQl56Wp
- T6mdeTpyDjnCBo2vCUDp6o579VqoxmGCIqBbQiaNqjNHdZGWdtC3bIDGg6edWoa7PbwG2OAk9Vt
- 1odpa9nv0c6cShSJ8FobDQWUBZ0ii2y7oAcQrqstf9H8x1IPBptDbiXPKFdYNNhOoPy8p247oJh
- oyiRd7QVpkjFtNArGjaK54+wmjBq88TpazPiqHL/im7DuLm7SRMjWM5ZMhJpQ182y3KmjR8rsX6
- I6p1LAXFlSbOJDQ==
-X-Developer-Key: i=michal.gorlas@9elements.com; a=openpgp;
- fpr=B4EB74EA41969D1140A4D1791596726986433F8C
+Content-Transfer-Encoding: 8bit
 
-Create a section for HPE GXP UMAC.
+Commit <ae43799529c4> ("PCI/IOV: Read VF config values that need not
+match PF") added a 'rev' variable in function scope in pci_class(), but
+it is only used inside the CONFIG_PCI_IOV block. Witch CONFIG_PCI_IOV
+disabled, this triggers -Wunused-variable, which fails the build when
+CONFIG_WERROR=y.
 
-Signed-off-by: Michal Gorlas <michal.gorlas@9elements.com>
+Move the decleration into the block that uses it.
+
+Fixes: ae43799529c4 ("PCI/IOV: Read VF config values that need not match PF")
+Signed-off-by: Kartik Panesar <kartikpanesar@gmail.com>
 ---
- MAINTAINERS | 9 +++++++++
- 1 file changed, 9 insertions(+)
+ drivers/pci/probe.c | 3 ++-
+ 1 file changed, 2 insertions(+), 1 deletion(-)
 
-diff --git a/MAINTAINERS b/MAINTAINERS
-index 0675dbf094ac..d0dceeccb91e 100644
---- a/MAINTAINERS
-+++ b/MAINTAINERS
-@@ -12281,6 +12281,15 @@ S:	Maintained
- F:	Documentation/hwmon/hp-wmi-sensors.rst
- F:	drivers/hwmon/hp-wmi-sensors.c
+diff --git a/drivers/pci/probe.c b/drivers/pci/probe.c
+index 833ce364f880..ee35d83bba6f 100644
+--- a/drivers/pci/probe.c
++++ b/drivers/pci/probe.c
+@@ -1899,10 +1899,11 @@ int pci_cfg_space_size(struct pci_dev *dev)
+ static u32 pci_class(struct pci_dev *dev)
+ {
+ 	u32 class;
+-	u8 rev;
  
-+HPE GXP UMAC DRIVER
-+M:	Michal Gorlas <michal.gorlas@9elements.com>
-+M:	Marcello Sylvester Bauer <marcello.bauer@9elements.com>
-+L:	netdev@vger.kernel.org
-+S:	Maintained
-+F:	Documentation/devicetree/bindings/net/hpe,gxp-umac.yaml
-+F:	Documentation/devicetree/bindings/reset/hpe,gxp-reset.yaml
-+F:	drivers/net/ethernet/hpe/
+ #ifdef CONFIG_PCI_IOV
+ 	if (dev->is_virtfn) {
++		u8 rev;
 +
- HPET:	High Precision Event Timers driver
- M:	Clemens Ladisch <clemens@ladisch.de>
- S:	Maintained
-
+ 		if (pci_read_config_byte(dev, PCI_REVISION_ID, &rev))
+ 			rev = 0;
+ 		return (dev->physfn->class << 8) | rev;
 -- 
-2.56.0
+2.56.1
 
