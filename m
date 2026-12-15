@@ -1,83 +1,77 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=198.175.65.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.198.163.4
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797331765;
-	b=hLYx3rS85xu1jq+NU321JrpSKxaZGWwfUk1byDn0AbAz4MxBzhWaXBBB4zw8ZaTMAvu5
-	 oMTsWSY21Pwe35mqVVRHnGkDQtVz6ENAOyeVeW8fnzQHf5az9RZZ9eYIVK2+xzvSK3xKY
-	 kqMnom8aVWiJHiK8J4yOB/Yeb2eOJg+dCTriFC5TQ3n2K43J/MfO+J7VxAuY/h7wwfJrr
-	 PAlsLMaN0Mf+WqRqD7RGdP2ROcAn9M+PZ5yVJT6hCB7bHLJIVyKXBckvVoZNlJ43qUNJL
-	 cTk6ejNntPm9rEF2OCcTm90WkGOe9xDjy6mEV0qk0tKhSgkyFVy4I8PkI2HHWe9AvWQ==
+	t=1797331850;
+	b=0YmF5Uk/rkF3fZrMCipbQJfyUwfyTrRArSXMYU9YvMO6rcBrP9DYCSFP+/pa61rvC3p+
+	 R5bZNy/sSpMAv4lk3D72lPv0IYHtfZsfIfThbKPhzdEibWWOI/ZVj0wpe86Lud6zad6Pz
+	 9C0FvZSXHMKpr8Z3RwtK1RHsHbn9zk9vCfbXzBX1J2uKYL/O9HtMpIYb/ytuXeuGETy9Q
+	 nsd/4XNpNss0JCZLMqJHgBV8R0mJrbFY8wTOI9yxFLAdOC9Dw/m+PHflhMQnbDYxRforQ
+	 J4R9509Kutl4osy8rnqOxaHIy3WixDZU8Evv45yNdNKE+xmJr0E6wLxU6EH5AsI405A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797331765;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797331850;
 	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
 	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
-	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Date:From:To:Cc:
-	 Subject:Message-ID:References:MIME-Version:Content-Type:
-	 Content-Disposition:In-Reply-To:Organization;
-	bh=568te08WmPsGHLs/tVvFP01O7iiTLN3FuVzL6p182qs=;
-	b=dCE00/f+ohNudcdUMsm9qGRtQQpUuJ9h3G6NR2SBXe+TeLxQyCajNwf0AzY89xPI5KvP
-	 xywtNFpylie2Luf5RlN0SmUZgIgoTmDTckqJf6hfQs4WYPelPI1WOOUOODVC4E4W3KbO1
-	 xSUmLn05I8rbMFHsyCq9xtJ2MOgWKSKG8yXiGCKaYm2BSB1JCupqH1ogOjIsAIS8MMGc0
-	 QUrq+3yA7/GtjRyofQdBtXVbFj9ELabbmUW0oHLJ4ZBzIwYAVWIGOsEDzsbnPgxDDDvrK
-	 5hv4K87djYLuDRYenlYt8nfl3sbecePEaIwGTBYfPn37Ga10kCKA3lg++UGkiI34rIg==
+	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Received:Date:From:To:
+	 Cc:Subject:Message-ID:User-Agent;
+	bh=wFeDpuIuMozsNOiMzIjIm+Ckutvx3CaQf+gSpYTy3Vo=;
+	b=wT+9lcYtif4TA7msTr9kBSSIXfWG2mMFiewmpIhx/SWuf3UsMH5tAt2OwVC9IMXe2gg1
+	 j3StXGN6IYwO7BssvUQicIvx8daWHK6kUiA8w8epJlopJAwvee0i/+ns54WblPLLR1gss
+	 48WRJO5/xe8cQ6bVz2Ao3frovThxYActHz1AxHxUtu6+FAipisHF2t7woVV/7DIJnv/1b
+	 uFcH08/ad2oRnSZtf35GTxFwOQfX6QvnrCXhWL8wl+qMgdL0FBYbThETP9l3EfuWJJgaY
+	 nxN1texTdEexP0Ffe+WRZoCy0oJ6G9M/BHaSu0wR2RLyZIuLxAe1FmWMTwYQnKuPjlQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=intel.com;
 	spf=pass smtp.mailfrom=intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=Q0g6IO3K;
-	arc=none smtp.remote-ip=198.175.65.18
-Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.18])
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=YImXGNlt;
+	arc=none smtp.remote-ip=192.198.163.4
+Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.4])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EBB37606A31D;
-	Tue, 15 Dec 2026 10:49:24 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org EBB37606A31D
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3CB83606A31F
+	for <linux-kernel@vger.kernel.org>; Tue, 15 Dec 2026 10:50:48 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3CB83606A31F
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=Q0g6IO3K
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=YImXGNlt
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple;
   d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1797331765; x=1828867765;
-  h=date:from:to:cc:subject:message-id:references:
-   mime-version:in-reply-to;
-  bh=568te08WmPsGHLs/tVvFP01O7iiTLN3FuVzL6p182qs=;
-  b=Q0g6IO3KOI6JjuYXystPyBxqeRD+HM8ZS6tJTa4ey16GpjWAvnBDXW+a
-   KF7iF4yQTEUfo6qtpBQkYpbuZR4XgDRkH7rKolJ+9kEMhGGYEF7fkOMst
-   61ZKDX4gxaOr3JLVimi+Ay2qEO9WRT+x1Ye0R0foKQWTMTIej8R/8OB9s
-   TXfrOEhd/Lv4cEhI/QG2Afh3M12432WyF9/s+BbTziyznp7LtB9zZpzsw
-   pVSbtVQcjfsoKIShmfZlXDl0O8hvdSO4UtsOxamuBJBfV6ZiKNgbCGwhU
-   aIHyC1Gm0e/cG6Kg99xHRFq2RDsNyWpL/mzdFQPZECFfzbqYAYTCGeaDm
-   w==;
-X-CSE-ConnectionGUID: jZfOjLAkRd+QpJW29vhTQg==
-X-CSE-MsgGUID: d667qMnFRX+E97Y2Tb16Hw==
-X-IronPort-AV: E=McAfee;i="6800,10657,11996"; a="6403802"
+  t=1797331850; x=1828867850;
+  h=date:from:to:cc:subject:message-id;
+  bh=UJH7NlKj6zLIkh6cKE/iGhd9ZZkAnrrvFrxh82dXPe8=;
+  b=YImXGNltFW1NC+hikceN4uH8PG4GM8Pqf168ICcQoxBeCwbLxEmBKvvy
+   WZHPFJlevbeN5kBGnGs6e9vYAqFBMASmoW15seirS2jIBNoGIj897glEc
+   kx325UqIxoz/VPM8KM4IpdA/3hDDPZBIIHKbnljmzUxLA7s4y9E8J3WhR
+   O7n7CbU8v2qe9IwJM8oyeD5tHsYTwJYPNeha/e52/vui75wPUiC0TXJkc
+   oyiYc6ItGwpJUUKDJdG2qBmfb1iGt5dOPMvrdYBBWxNEejqrE9X/UBGYB
+   Xl3PWx7Qjqz/9haTMWXy0tpM70ycRZT9w1ffHEIxqyFWpfE5/45eyznDP
+   A==;
+X-CSE-ConnectionGUID: tf5YCPeCQdOKjuWYouFrJA==
+X-CSE-MsgGUID: YF3qOfCTRNiAQCGjUJyMIA==
+X-IronPort-AV: E=McAfee;i="6800,10657,11996"; a="1142206"
 X-IronPort-AV: E=Sophos;i="6.29,103,1794902400"; 
-   d="scan'208";a="6403802"
-Received: from orviesa005.jf.intel.com ([10.64.159.145])
-  by orvoesa110.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 15 Dec 2026 02:49:24 -0800
-X-CSE-ConnectionGUID: FQT0Adq9Rre198GERQHNIg==
-X-CSE-MsgGUID: Hj1q7zS4RaeTq1qBanGNsQ==
+   d="scan'208";a="1142206"
+Received: from fmviesa011.fm.intel.com ([10.60.135.151])
+  by fmvoesa114.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 15 Dec 2026 02:50:49 -0800
+X-CSE-ConnectionGUID: k7lbfZuPTEGE1/yAWMpcrQ==
+X-CSE-MsgGUID: NoVcRdaPRqaob4Wuc0b/qQ==
 X-ExtLoop1: 1
 X-IronPort-AV: E=Sophos;i="6.29,103,1794902400"; 
-   d="scan'208";a="16775081"
-Received: from ettammin-mobl2.ger.corp.intel.com (HELO localhost) ([10.245.244.129])
-  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 15 Dec 2026 02:49:22 -0800
-Date: Tue, 15 Dec 2026 12:49:19 +0200
-From: Andy Shevchenko <andriy.shevchenko@intel.com>
-To: Ashmit Kumar <work.ashmitkumar@gmail.com>
-Cc: Jonathan Cameron <jic23@kernel.org>,
-	Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
-	Nuno =?iso-8859-1?Q?S=E1?= <nuno.sa@analog.com>,
-	Michael Hennerich <Michael.Hennerich@analog.com>,
-	Andy Shevchenko <andy@kernel.org>,
-	David Lechner <dlechner@baylibre.com>,
-	Dan Carpenter <error27@gmail.com>, Mark Brown <broonie@kernel.org>,
-	linux@analog.com, linux-iio@vger.kernel.org,
-	linux-staging@lists.linux.dev, linux-kernel@vger.kernel.org
-Subject: Re: [PATCH v2] staging: iio: addac: adt7316-spi: Fix DMA-unsafe
- stack buffers in SPI transfers
-Message-ID: <ayEbL7YFWf-7Ui_B@ashevche-desk.local>
-References: <20261212120144.6836-1-work.ashmitkumar@gmail.com>
- <20261214210039.6309-1-work.ashmitkumar@gmail.com>
+   d="scan'208";a="18710406"
+Received: from igk-lkp-server01.igk.intel.com (HELO 3f013592f993) ([10.211.93.152])
+  by fmviesa011.fm.intel.com with ESMTP; 15 Dec 2026 02:50:47 -0800
+Received: from kbuild by 3f013592f993 with local (Exim 4.98.2)
+	(envelope-from <lkp@intel.com>)
+	id 1xdQ7I-000000003FB-3ltr;
+	Tue, 15 Dec 2026 10:50:44 +0000
+Date: Tue, 15 Dec 2026 11:49:53 +0100
+From: kernel test robot <lkp@intel.com>
+To: Finn Thain <fthain@linux-m68k.org>
+Cc: oe-kbuild-all@lists.linux.dev, linux-kernel@vger.kernel.org,
+ Jens Axboe <axboe@kernel.dk>
+Subject: drivers/block/swim.c:287:9: sparse: sparse: cast truncates
+ bits from constant value (1f9 becomes f9)
+Message-ID: <20261215114333.vpWUOi0k-lkp@intel.com>
+User-Agent: s-nail v14.9.25
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -86,91 +80,46 @@ List-Subscribe: <mailto:linux-kernel+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261214210039.6309-1-work.ashmitkumar@gmail.com>
-Organization: Intel Finland Oy - BIC 0357606-4 - c/o Alberga Business Park, 6
- krs, Bertel Jungin Aukio 5, 02600 Espoo
 
-On Mon, Dec 14, 2026 at 09:00:39PM +0000, Ashmit Kumar wrote:
-> In adt7316_spi_multi_read() and adt7316_spi_multi_write(), stack-allocated
-> buffers (cmd and buf) are passed directly to spi_write(). Because SPI
-> controllers may perform DMA directly on spi_write() buffers, passing stack
-> memory is not DMA-safe and can trigger DMA-API warnings or corrupt memory
-> when CONFIG_VMAP_STACK is enabled.
-> 
-> Add a per-device struct adt7316_spi_state allocated via devm_kzalloc()
-> with IIO_DMA_MINALIGN-aligned tx_buf and rx_buf buffers, protect buffer
-> accesses with a per-device mutex (devm_mutex_init() and guard(mutex)), and
-> use spi_write() and spi_sync_transfer() instead of spi_write_then_read()
-> to avoid global lock contention.
+tree:   https://git.kernel.org/pub/scm/linux/kernel/git/torvalds/linux.git master
+head:   741be8d29b7ed4f9410ff8e70589e93b816f150a
+commit: adcc410bfb41715fef198a0975db4ed594a49bb7 swim: Assert strobe with stable outputs
+date:   3 months ago
+config: m68k-randconfig-r2310-20261215 (https://download.01.org/0day-ci/archive/20261215/20261215114333.vpWUOi0k-lkp@intel.com/config)
+compiler: m68k-linux-gcc (GCC) 8.5.0
+sparse: v0.6.5-rc1-360-g56b9aef7
+reproduce (this is a W=1 build): (https://download.01.org/0day-ci/archive/20261215/20261215114333.vpWUOi0k-lkp@intel.com/reproduce)
 
-> Suggested-by: Andy Shevchenko <andriy.shevchenko@intel.com>
+If you fix the issue in a separate patch/commit (i.e. not just a new version of
+the same patch/commit), kindly add following tags
+| Fixes: adcc410bfb41 ("swim: Assert strobe with stable outputs")
+| Reported-by: kernel test robot <lkp@intel.com>
+| Closes: https://lore.kernel.org/oe-kbuild-all/20261215114333.vpWUOi0k-lkp@intel.com/
 
-I believe I suggested the idea for only one part of this change. It seems to me
-that you need to split it to two or more logically isolated (to some extent)
-pieces.
+sparse warnings: (new ones prefixed by >>)
+>> drivers/block/swim.c:287:9: sparse: sparse: cast truncates bits from constant value (1f9 becomes f9)
+>> drivers/block/swim.c:289:9: sparse: sparse: cast truncates bits from constant value (1f1 becomes f1)
 
-> ---
-> Changes in v2:
-> - Replace spi_write_then_read() with per-device DMA-aligned tx_buf and
->   rx_buf (IIO_DMA_MINALIGN) in a new struct adt7316_spi_state allocated via
->   devm_kzalloc(), using spi_write() and spi_sync_transfer() instead.
-> - Add a per-device mutex (devm_mutex_init() and guard(mutex)) to serialize
->   access to the shared transfer buffers.
-> - Add Suggested-by tag for Andy Shevchenko.
+vim +287 drivers/block/swim.c
 
-...
-
-> +#include <linux/cleanup.h>
->  #include <linux/device.h>
-> +#include <linux/iio/iio.h>
-
-> +#include <linux/interrupt.h>
->  #include <linux/kernel.h>
->  #include <linux/module.h>
-> -#include <linux/interrupt.h>
-
-This is unrelated to the change. If you want to follow IWYU it has to be
-separate patch(es).
-
-> +#include <linux/mutex.h>
->  #include <linux/spi/spi.h>
-> +#include <linux/string.h>
-
-...
-
-> +struct adt7316_spi_state {
-> +	struct spi_device *spi;
-> +	struct mutex lock; /* serialize SPI transfer buffer access */
-> +	/*
-> +	 * DMA (thus cache coherency maintenance) requires the
-> +	 * transfer buffers to live in their own cache lines.
-> +	 */
-> +	u8 tx_buf[ADT7316_REG_MAX_ADDR + 2] __aligned(IIO_DMA_MINALIGN);
-> +	u8 rx_buf[ADT7316_REG_MAX_ADDR] __aligned(IIO_DMA_MINALIGN);
-
-Why do you need an alignment for the second part?
-
-> +};
-
-...
-
-> +	st = devm_kzalloc(&spi_dev->dev, sizeof(*st), GFP_KERNEL);
-> +	if (!st)
-> +		return -ENOMEM;
-> +
-> +	st->spi = spi_dev;
-
-+ blank line.
-
-> +	ret = devm_mutex_init(&spi_dev->dev, &st->lock);
-> +	if (ret)
-> +		return ret;
+   278	
+   279	static inline void swim_action(struct swim __iomem *base, int action)
+   280	{
+   281		unsigned long flags;
+   282	
+   283		local_irq_save(flags);
+   284	
+   285		swim_select(base, action);
+   286		udelay(1);
+ > 287		swim_write(base, phase, LSTRB | action | PHASE_PIN_DIR);
+   288		udelay(1);
+ > 289		swim_write(base, phase, action | PHASE_PIN_DIR);
+   290		udelay(1);
+   291	
+   292		local_irq_restore(flags);
+   293	}
+   294	
 
 -- 
-With Best Regards,
-Andy Shevchenko
-
-
+0-DAY CI Kernel Test Service
+https://github.com/intel/lkp-tests/wiki
