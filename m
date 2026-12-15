@@ -1,101 +1,110 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.215.171
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797351622;
-	b=oC5ZHUfzA7BPBfsvjbwOJ+qlgS47At4YOkvSYOFPxs7EKgcjV1Bj4hitOdStI4HKpF9+
-	 dLPNEj93gm17P0OBIMHRVcW8NaE6NAjRe28uj0w1dCuNGayErVIJoLg/oFpBAy46IngWm
-	 rTlSEZD5r9DK27X6rdnsrKjrepykLU2lEd80Pfg0FEL+4MyZCEfXhd5N3w8B2GFvw2Dfl
-	 tvunx+Ry+vyVEyxSpyesaA8JK7A401jC0qGm6q/GuD1CzcjM7BZNOZlfs1uPJyKrVhf98
-	 IsKoo35JEHt/G8xcwNExKGaXw/WJ77EzhgbUi9R5WFEXDlcpad2LXIPy+NCfT8P67DA==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797351622;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
-	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
-	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
-	bh=kSoN1SZgmyyMAYckvf5vyfFnjZPMcX5GE8QonztojgM=;
-	b=3lS3BqUxPQFW8RvhkOOpqbAcl68D9FDEMKQtHo6uAt3UJxABmLtUHvpVNCKbKLS1Tg/R
-	 xjHHG9S60ert/4dSxmPyOzfv6Gv2+NWhBNBFNhu2daos/F6BibaP99g6mGfqQwfqYu/kz
-	 Y1h6HC1OdUTai1s/mjfPBmmt5zvQSdS1ta76NQ9PIRXlJIE/gURtV/4DoPeu7cfRiZJE8
-	 l7bgpr2cGVr0cbb2QXaalsHNL80HT0Ju8zBAATiOjrxFiw96VBD0g3UMbjxgpMXGXScdT
-	 DOpD2gD7VHIRFEIqV9ki5XgKATJEO9XvdVWLyZNSfyu1DusfjEfriSUj3wvdKPtR4nA==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=xitWh95g;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.215.171
-Received: from mail-pg1-f171.google.com (mail-pg1-f171.google.com [209.85.215.171])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=205.220.180.131
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1797351636;
+	b=J9O8JaHgWp5b+PuDA3uKJZHwnHMMrvL9XErgslIza2VH7pVPeL7h21puV0kzKQhupbEw
+	 jiFyytUB4sliQv8ZOtrbCECWXF4nzSeXufS/WHhO7vYFVF666riMEinmWzPGDCFyY2wvh
+	 SsHl1kXQSmwApNmItBNy8nGoGycfpJzJBbdhJ28Cjo/+jLgR9YOl61In601oEhgFQh5U+
+	 DnzH3xumyIwHockK7PzgJtChaAAS6Egbl7IbnXHPrF5PW9MkCxv1mPg/zJ6NaGoStLaxs
+	 +6bHU2YI6cpFfbwGYcv0azhQ8gzycGYoCuXCWkJyG43zXTqLcBUI3U+y5tsEJTd2ZxA==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797351636;
+	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:
+	 DKIM-Signature:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:X-Received:Received:From:Date:
+	 Subject:MIME-Version:Content-Type:Content-Transfer-Encoding:
+	 Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Authority-Analysis:
+	 X-Proofpoint-Spam-Details-Enc:X-Proofpoint-Spam-Info:
+	 X-Proofpoint-ORIG-GUID:X-Proofpoint-GUID:X-Proofpoint-Virus-Version:
+	 X-Proofpoint-Spam-Details;
+	bh=ZELR8j0E5DYZg2yX2N2CqaqzlIJNKgn86ixs6zJPbeU=;
+	b=r8Z49lxGjuSelA1y4Eg3NtNnyBvL9DVtM6Ztkbed6HeyR3SLwHP2k7Jyaxd9HWGO3QxV
+	 kcGXGI98BUN/jzLLbEXScdzYphRBTSfiuwHLwjgaDO/5JyATElTQc/e5emrXyPQcsZxuC
+	 pFdOGaCVoji6Ec+cQSp8tyclPswV/ZzCmwAS96m1m3+hYcFiDcmAVTkKNCmhsnNL5h0O8
+	 GWwdX3qkLcQX4Y+XfT+Q00bWLgrDMvjU5p48ILIrvx+ELuIPgRD+ZZOAVxCKccR82+JTO
+	 4op+McMf/o2ylZvEsLNZJ5coK1J9bWI66y+WypQiplTpu1HW2gPrO3ZzMyYNcjCvXow==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=oss.qualcomm.com;
+	spf=pass smtp.mailfrom=oss.qualcomm.com;
+	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=Tfw9Gbl9;
+	dkim=pass header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=B+wVduj6;
+	arc=none smtp.remote-ip=205.220.180.131
+Received: from mx0b-0031df01.pphosted.com (mx0b-0031df01.pphosted.com [205.220.180.131])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 495A2606A31F
-	for <linux-kernel@vger.kernel.org>; Tue, 15 Dec 2026 16:20:22 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 495A2606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 29B07606A321
+	for <linux-kernel@vger.kernel.org>; Tue, 15 Dec 2026 16:20:34 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 29B07606A321
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.qualcomm.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oss.qualcomm.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=xitWh95g
-Received: by mail-pg1-f171.google.com with SMTP id 41be03b00d2f7-ce1ded15e50so83728a12.2
-        for <linux-kernel@vger.kernel.org>; Tue, 15 Dec 2026 08:20:22 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1797351622; cv=none;
-        d=google.com; s=arc-20260327;
-        b=Xa7+/nja2JsyobR3hYFPNU8Fvwb5pUlR0CkGGUNXJh3md2oeNd7G8ztGJUj3TxroYK
-         kTf3LSrE0wPMe5FxgccFSrbe5wxnx4jawxIG9mX2WM/fZh3aNFyLfpYGOBcLuoX5JZGE
-         GC+2wJ1LDtXh2iTkIStNOiK7CqdqVvToDED+vr8ob83FUxadQ4Lx/fEL4b62Xs/zALea
-         /z7twEcMg77s/oO7U8f/PfxIwcak+xjyvLabDdMS+XrIuZL1A5KUNtLhGPO27RnCjUlC
-         apcDgpXZNk0nopukoPgko8J9wvJecj7pd0mJffk0ukgET7y8PAgV8WHE9iiks8xoQb2u
-         ziyA==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=content-transfer-encoding:cc:to:subject:message-id:date:from
-         :in-reply-to:references:mime-version:dkim-signature;
-        bh=kSoN1SZgmyyMAYckvf5vyfFnjZPMcX5GE8QonztojgM=;
-        fh=m3PmdT1GO5hWCUSgm9yY2/ntS1Ek/p+PPKLdNECoK5I=;
-        b=AwzQR15MYXtIaAc4OtxzpBMhlxqmDkBhxyvrMvd2NShW7j4onsRhTr8+MrZMjpa7V5
-         bHHc1PNZFS3CqTDLq70tzb7RuG0nwCgR0tTexTVS6R3/suDD2D6pZjoA2KFzy9G7CRx5
-         0bODkkZjVZUpZbFUoPE8vMQ/Cc93Er13VuBmv1QBHwHzCD2FYFtHXi1cdqE1LyU7Qyap
-         akNeQCKBp21/kLDRgbsqjVdOH+6QIdtb1Tj4QPgnfWnkyCJA+Shvz6VgITNhwwOI0sZN
-         qKbWb0b1KGRa6g0MA8yzmrE2i/wGHsNchs8ZTnuiaxWhOSuZrCKFFE95ONInHRs8OS9u
-         HTyw==;
-        darn=vger.kernel.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
+	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=Tfw9Gbl9;
+	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=B+wVduj6
+Received: from pps.filterd (m0279868.ppops.net [127.0.0.1])
+	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BFD1UlD065260
+	for <linux-kernel@vger.kernel.org>; Tue, 15 Dec 2026 16:20:34 GMT
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
+	cc:content-transfer-encoding:content-type:date:from:message-id
+	:mime-version:subject:to; s=qcppdkim1; bh=ZELR8j0E5DYZg2yX2N2Cqa
+	qzlIJNKgn86ixs6zJPbeU=; b=Tfw9Gbl9uMAQaotdSbCVYQvg/wx1x75L7MRSyU
+	4Z2NrokC1mcgMAfl9ZPLutAZzpzjSXKyuBPavkVgdFZQ4XAkAdnqpeNpLdskSk6A
+	iyadijXMgxMbDqv5OlD47FgA5fj5xFYvAudlBRCyueMKC7N42jWL4J/X5eDowSAw
+	TC9rS5mkVb0px6ayKDiN6SEuYX4HZe5pXX/gUWvcbZigswD2+ofvcwhmZR4BUdJN
+	8bG2ylRNZKgwh2kOtplQfzpA1ywTc1roG8dQfAH243TfwcwHQSwxXzr2xnzCqPmL
+	rVT94ZiETnS137rt6Wj4rnxx+pfh2SR0i4XjZDZulwvehKgQ==
+Received: from mail-dl1-f70.google.com (mail-dl1-f70.google.com [74.125.82.70])
+	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jjwd53982-1
+	(version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
+	for <linux-kernel@vger.kernel.org>; Tue, 15 Dec 2026 16:20:33 +0000 (GMT)
+Received: by mail-dl1-f70.google.com with SMTP id a92af1059eb24-1b5d5e0a8cdso601358c88.0
+        for <linux-kernel@vger.kernel.org>; Tue, 15 Dec 2026 08:20:33 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797351622; x=1797956422; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=kSoN1SZgmyyMAYckvf5vyfFnjZPMcX5GE8QonztojgM=;
-        b=xitWh95g8Xiihid5Y12uj4kB+fAk7FGLKtkKUr6t4HGn9N7OyE8oT+HDWMg2s7sswE
-         Mu4ogjvb60TVi6t3GjBjZI9O0a+zIU57nEfTgd+aStojxz0VgG4xW63gTX441xQ80KoR
-         4plaelCNZyYAFWxzeedZLtlSoa4fJDymcCvdH+s1rZb7lRYq5QEp9eIpiruKorGaKdY/
-         ESYkOj8y1BooDQ8n394LzhUonHEb6EnSdvuuioV/0+dMHSDMU7LVasGss/2WPX0bAH2c
-         U+O6i1mx8q/5CUMUl6Ujrp0YaB2LQLGOs0qThEplObGrWWQEEPqB9QzZ8b854Qf6gDHJ
-         n5Eg==
+        d=oss.qualcomm.com; s=google; t=1797351633; x=1797956433; darn=vger.kernel.org;
+        h=cc:to:message-id:content-transfer-encoding:content-type
+         :mime-version:subject:date:from:from:to:cc:subject:date:message-id
+         :reply-to:content-type;
+        bh=ZELR8j0E5DYZg2yX2N2CqaqzlIJNKgn86ixs6zJPbeU=;
+        b=B+wVduj6gW0s1aozpFyf6tE2HMURVLuaQbp1jTZm0s1KQNOL9/dctxE5pernzAAhRK
+         G1BLH2nI/RC6oS80DetUYSWWXSuO8unsnoo4vBwi91gYIHssIuYEj5Q/NmO9Twn1FNiy
+         Kn8/49Ix5BjH50Vxepc3NLwdXrXCx7dsXJpYgzazlu6ohaLeM4YDztyacwX5pmDqWqjx
+         O6TwlXCsalb1ltDgJj25rLTyM6Ln8JelC8uMCtqvYfYQ8bwGRiERXkIuPj9frEoWc9pA
+         9/zBRLNGzyqvX4ZoYu8+NmtIrcEhsYLh368Wzpa3bc3BziW4eQZVYED3ZlbSl1S9iK1S
+         BfTg==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797351622; x=1797956422;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=kSoN1SZgmyyMAYckvf5vyfFnjZPMcX5GE8QonztojgM=;
-        b=HgDaLCf3RUquOLa43gm2E211YsceI+Dh4ZgEjeAT16IXurzxtQbeWGUxjqHZpwfpha
-         AU+gZ08RArhMN8v3LCKPlXzzRmVZgg7vmOS6fuYN0nS6nIW1pTphm0to8Q6/fcxYGR9A
-         E8JvlZwaMoTGaChMMBoe/4+gwairCTXwBrliv9aQZ/3Y+jhffo8noQXY1nVXjvBAcNqK
-         fbMZCDLWNan6W/aI/C2M30u4PIgT6So7zv15Q3BJaZ6zJ2CVDEhpxVUyLCdHE5686Chm
-         z+3WnKlHT0agC3vkeFYtlxN/U+2JeNUkamgMN8OKxt2FUbXWKIYSSDSGnLo6Eaij5vzc
-         gjOQ==
-X-Forwarded-Encrypted: i=1; AL+hErHr5oVXgYDyo5oDtzbAeBN4zxxJ5/YyAqQoD80GO2tsFKvnZR2Pjs8J/ZWDLh6+x4BvUd5WwE9AaURkSCs=@vger.kernel.org
-X-Gm-Message-State: AB4q+uHdoXZTiIij0JHWW9szWsILVUGH9bB/MKXys4V38/Ej1u8d81DC
-	rexgk7qLWiUXEo6NxbnzuzMS+KJGsqoIEAaLwbHx6eXjQgNyHY4mC3CNCWF9Ui5b7Jhpk5dVven
-	sJREAxklkZ+ydwkVr5JbDBlctUbxm26M=
-X-Gm-Gg: AZFdTZfVafr6vALGorIaf37j8IOnOXRxNko/kWTfQMsOwYSpHT/42BhLsDB1Z/NxAO5
-	UdYfAsGIq26lgzKMu1T4xE4+8i5LXMmGbhQ2wVmGtixlTCTxPOySP7tIYncLjcixxkpK+3xGFbi
-	xD4o0hIT1Dlqf0wKlHESPIe8wYNLorj2zHrGA4pStdwbEsxwAPUq3t8f/l0D2SMykl3zMyxe0ZL
-	EqjE0d5AJZmKbXOLpm6GGiYM1z1rEzz1e3y+V4HwTZgePdrJUECuqjXS6AcxwBO4rZUzz7ArHic
-	ho6E6lFdTqv6NCuBrcfRvu14aDoYcQnE0kXC7JhfGQZcV7T3vjjIHSpuTr9PZmta5CAZ13QW180
-	e7e4Sp6JXDbeCEUfCYtmz+bdhNjBAOmEK/TwJ78hELBoEVwJrsRgN5ylGhNG2sm+T3ugCughKRI
-	eijxAEtJzbRoULPg==
-X-Received: by 2002:a17:90b:4b85:b0:3ab:a188:b898 with SMTP id
- 98e67ed59e1d1-3b945eead11mr15952a91.2.1797351621551; Tue, 15 Dec 2026
- 08:20:21 -0800 (PST)
+        d=1e100.net; s=20260707; t=1797351633; x=1797956433;
+        h=cc:to:message-id:content-transfer-encoding:content-type
+         :mime-version:subject:date:from:x-gm-gg:x-gm-message-state:from:to
+         :cc:subject:date:message-id:reply-to:content-type;
+        bh=ZELR8j0E5DYZg2yX2N2CqaqzlIJNKgn86ixs6zJPbeU=;
+        b=mUmSD+DSX0J5vxA9t2UuUm/wE/ReEi4jLE7Dwlx05sK/9xATL994X/A1EMRv/DCbsB
+         mcjZIt6xUU3TSUJAqfzZRsipvzc54C9JISM2HrRoyTeXbBLMyC9GoBXMJ3moMOI5Qlp5
+         FBxL8flQslY8c64NdX89DC8XomENKEEOw8Ao5Sas9+VtcYlzV32/WEcKIg2pF3fj0c/m
+         o2zRPPF5WNlV3W6Np5yqI4Bg9Bu+HKZ0Wc3MYaDO7zOPm3zGdZQagkbxNo/lDB8pRpIN
+         RM0FPHtrHsUQlF/ulcPa92ZalvI29SgjZtNqruTYz/+e6imiGpSqsG6b4X4xrc4MlNNn
+         ORYA==
+X-Forwarded-Encrypted: i=1; AL+hErEOuNsiC9aDSOOSratSerUf7gbtyYyZ61i+VWwGL2b3e3H3wyg1adzCb4U6Y9uinrmCKjW2ndYT0nT/xNE=@vger.kernel.org
+X-Gm-Message-State: AB4q+uE9sLGPW2DN8K/ikHR01PNhQvyKtetWkcUBtJaz+RMvI6G98/Ig
+	mjk1PZhmwGuAd8D9hM+iUbxgpZ7bEN4YIYuuWUl2KjSRtCGC+q2pHPHEZTtUJH4rQFQz0un4Cu2
+	W7bn/gtgZj/8VQV1MmdcWfScnhylXAix5xouzbtmR0S0KRFzpxrfMYkpxrHYgvvinmbGYf+Z4fk
+	OLyw==
+X-Gm-Gg: AZFdTZcsF1/Jg34KPI0qF+4Bk0NkagRbKxBwBcT1PFeh8BwyxfBoKgm7zN6yHZdH1/z
+	7W05qba8JjZYEA3t6cuSJL7V2aPQ8Lm9eb6vVPRoTySnR8le0z9W1q+nG1gyhd42oGrfKblymCh
+	7DR9V0TcW8LUIxAL4R/KRp4te67VKvH/peIq22pRlOdG4v/7bg0PZwGf44jSovtsD927/v4XmA0
+	GjXEVM+uM4QRi38Fad9FlKA6t8Z+J3LdJX30iszdD3IBGIk52IFPxqPJBJ+u4hGGav0Elp120IU
+	ImChgsR/5kIn/trBnoQvsDFGWinhX2zEPFkEoY+avIuBtqpuJ4K284uvcgJaMXcjl0QzYkB6Luk
+	0jUG6FzGxaLtybWN8bIwhWX96mgkujKcucWNSkQrTU+SxPsYxVnLBfmiehZW1pclDri3rqijm
+X-Received: by 2002:a05:7023:e52:20b0:1a0:b8f5:872d with SMTP id a92af1059eb24-1b855c2697bmr35259c88.4.1797351632381;
+        Tue, 15 Dec 2026 08:20:32 -0800 (PST)
+X-Received: by 2002:a05:7023:e52:20b0:1a0:b8f5:872d with SMTP id a92af1059eb24-1b855c2697bmr35215c88.4.1797351631686;
+        Tue, 15 Dec 2026 08:20:31 -0800 (PST)
+Received: from [192.168.19.100] ([38.129.139.37])
+        by smtp.gmail.com with ESMTPSA id a92af1059eb24-1b7841a6739sm4681676c88.6.2026.12.15.08.20.28
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Tue, 15 Dec 2026 08:20:31 -0800 (PST)
+From: Ze Huang <ze.huang@oss.qualcomm.com>
+Date: Wed, 16 Dec 2026 00:19:45 +0800
+Subject: [PATCH] pinctrl: pinmux: fix GPIO ownership checks in strict mode
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -105,73 +114,245 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <20261210-drm-msm-preempt-counter-v2-1-c4db29e89d2d@gmail.com>
- <6d804e62-fa3e-4fef-89e6-4e8082ef3a5a@oss.qualcomm.com> <CACu1E7Gz5S1wF=S-75iqkwDToYjJq4q4hNknVOhC8Dmb3oSotQ@mail.gmail.com>
- <589d8791-4e48-4299-a9ad-0f16d7b5c867@oss.qualcomm.com>
-In-Reply-To: <589d8791-4e48-4299-a9ad-0f16d7b5c867@oss.qualcomm.com>
-From: Connor Abbott <cwabbott0@gmail.com>
-Date: Tue, 15 Dec 2026 11:20:10 -0500
-X-Gm-Features: Aa3M54oTDrBhTtbV07uKtxE2qAe26lMEDkeXRoCr_-uOFTXZXnakW7AR923SgN4
-Message-ID: <CACu1E7Esd8fXv9dXCwEwPPGOVc19bSt2sweOVkKM3eDb_pjdgg@mail.gmail.com>
-Subject: Re: [PATCH v2] drm/msm/a6xx: Create preemption counter record
-To: Konrad Dybcio <konrad.dybcio@oss.qualcomm.com>
-Cc: Rob Clark <robin.clark@oss.qualcomm.com>, Sean Paul <sean@poorly.run>, 
-	Konrad Dybcio <konradybcio@kernel.org>, Akhil P Oommen <akhilpo@oss.qualcomm.com>, 
-	Dmitry Baryshkov <lumag@kernel.org>, Abhinav Kumar <abhinav.kumar@linux.dev>, 
-	Jessica Zhang <jesszhan0024@gmail.com>, Marijn Suijten <marijn.suijten@somainline.org>, 
-	David Airlie <airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>, 
-	Sharat Masetty <smasetty@codeaurora.org>, Antonino Maniscalco <antomani103@gmail.com>, 
-	linux-arm-msm@vger.kernel.org, dri-devel@lists.freedesktop.org, 
-	freedreno@lists.freedesktop.org, linux-kernel@vger.kernel.org
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+Message-Id: <20261216-zehuang-pinctrl-strict-gpio-ownership-v1-1-e14a4dfb3643@oss.qualcomm.com>
+X-B4-Tracking: v=1; b=H4sIAKBoIWsC/y2OwQ6CMBBEf4Xs2TVtg6j8iuEAdZU10tZtQSPh3
+ 63i8U0mb2aGSMIUoS5mEJo4sncZ9KYA27fuSsjnzGCUqbTRO3xTP+YcAzub5I4xCduE18Ae/dO
+ RxJ4D6kq1yhh1rA4lZFcQuvDrt3NqVo5jdyObvvJ/Q+gx5gNprUHXRkLrh4FTXUz7bYliDTTL8
+ gF8szFotQAAAA==
+X-Change-ID: 20261215-zehuang-pinctrl-strict-gpio-ownership-160a02209684
+To: Linus Walleij <linusw@kernel.org>, Bartosz Golaszewski <brgl@kernel.org>
+Cc: linux-gpio@vger.kernel.org, linux-kernel@vger.kernel.org,
+        stable@vger.kernel.org, Ze Huang <ze.huang@oss.qualcomm.com>
+X-Mailer: b4 0.15.2
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1797351599; l=6708;
+ i=ze.huang@oss.qualcomm.com; s=20260704; h=from:subject:message-id;
+ bh=XwXEYhrHfupWPaB2kGfEvep3OHJlCl/BqEjgOaU6Kt4=;
+ b=n8gmIUzV6hr6q/RTdijdpCzLEIvzgQhB/LJUThmhvDPDvOX8ZxsqU0qMWd14G8nu7+5Haufw6
+ APQhF5SaEcaDuNPCvzTaapcW6HZnOhI7eporAW15qlmAcGHOvP6MD20
+X-Developer-Key: i=ze.huang@oss.qualcomm.com; a=ed25519;
+ pk=pSsISLZF2ubEjJRmslsa6Ps4W3yAuPY7yaircQTlQQU=
+X-Authority-Analysis: v=2.4 cv=I9Xw19gg c=1 sm=1 tr=0 ts=6b2168d1 cx=c_pps
+ a=SvEPeNj+VMjHSW//kvnxuw==:117 a=dv2lm53mTTgya1ymT83kTg==:17
+ a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10 a=s4-Qcg_JpJYA:10
+ a=VkNPw1HP01LnGYTKEx00:22 a=u7WPNUs3qKkmUXheDGA7:22 a=ZpdpYltYx_vBUK5n70dp:22
+ a=VwQbUJbxAAAA:8 a=EUspDBNiAAAA:8 a=GRMscn5DGkBm4xWzlZEA:9 a=QEXdDO2ut3YA:10
+ a=Kq8ClHjjuc5pcCNDwlU0:22
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjE1MDA2NSBTYWx0ZWRfXy3rIZi0FszIT
+ akoXbKxFPmMTrBRDDkLMOjEEM0XzBwPNnF9bos8XEo4KftD2vO1Ad8OACQJJmT9eVdBPBGVH2OF
+ e5dbJ4iAcRvz3Xe9qs5uyCU4qSL3brYVar7jBTIND9l9iXGPWBKLSl7U2zA7LCJcYVKTKSYNw+K
+ qM3XPHJDWFnD26EFqAe0M3/9dh1dRK2sfwVeLEwxXkzOqMqQHy5oX8YqTOgqi7pub4lkyo7BU8e
+ Apra4MJ3ZAe4EvbQMOpNHjxbew8EENDZlZWOYAFFa9v81xLvN6PtDpGyBnQYfpr5Yw88EODM6zB
+ pQgXyxIclZRRKvrdpDi0PCNy0CQSF0Wwo3eNro1l96T3V8/RU0ERPdjZsQWEJygEWWTII2ydqFd
+ BTkcsYNLUUHt/sHAEvLy1oUn8RfE9c1ZgQvwIYAa4kX+XFTNpGTCL3e/ZY75MzpLDSynbBmismS
+ OLuQC3PEHiMmWZqbjQA==
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjE1MDA2NSBTYWx0ZWRfXxur5LV7IfpnW
+ mJ0Er9JTc54QEnzhcaKUTFnGUkWNxrawfLgIUndt3kXA3/BxzajnHD7mXYwb4VqsRGx5VRUZCqx
+ oemZk/N3xzdd0by8N1/lixqRHS34/PA=
+X-Proofpoint-ORIG-GUID: -M3xR1g5YnpPWg96jiJ9PgBubsrV6lgb
+X-Proofpoint-GUID: -M3xR1g5YnpPWg96jiJ9PgBubsrV6lgb
+X-Proofpoint-Virus-Version: vendor=baseguard
+ engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
+ definitions=2026-12-15_02,2026-12-14_01,2025-10-01_01
+X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
+ malwarescore=0 spamscore=0 adultscore=0 bulkscore=0 clxscore=1015
+ impostorscore=0 priorityscore=1501 suspectscore=0 phishscore=0
+ lowpriorityscore=0 classifier=typeunknown authscore=0 authtc= authcc=
+ route=outbound adjust=0 reason=mlx scancount=1 engine=8.22.0-2612040000
+ definitions=main-2612150065
 
-On Tue, Dec 15, 2026 at 11:01=E2=80=AFAM Konrad Dybcio
-<konrad.dybcio@oss.qualcomm.com> wrote:
->
-> On 12/15/26 4:52 PM, Connor Abbott wrote:
-> > On Tue, Dec 15, 2026 at 4:02=E2=80=AFAM Konrad Dybcio
-> > <konrad.dybcio@oss.qualcomm.com> wrote:
-> >>
-> >> On 12/10/26 3:58 PM, Connor Abbott wrote:
-> >>> When we initially brought up preemption, we thought we could skip thi=
-s
-> >>> because we disabled save/restore of performance counters. However it
-> >>> turns out that the counter record is also used to save/restore
-> >>> RBBM_PIPESTAT_* counters, and these do need to be saved/restored. Cre=
-ate
-> >>> the extra preemption record and set its address in CP_SET_PSEUDO_REG.
-> >>> This fixes save/restore of RBBM_PIPESTAT_* on preemption.
-> >>>
-> >>> Fixes: e7ae83da4a28 ("drm/msm/a6xx: Implement preemption for a7xx tar=
-gets")
-> >>> Signed-off-by: Connor Abbott <cwabbott0@gmail.com>
-> >>> ---
-> >>
-> >> [...]
-> >>
-> >>>       ptr =3D msm_gem_kernel_new(gpu->dev,
-> >>> -             PREEMPT_RECORD_SIZE(adreno_gpu),
-> >>> +             PREEMPT_RECORD_SIZE(adreno_gpu) + A6XX_PREEMPT_COUNTER_=
-SIZE,
-> >>
-> >> can/should this be a separate buffer?
-> >>
-> >> Konrad
-> >
-> > It could, but I don't see why. We have to create and destroy it at the
-> > same time, and it needs the same flags, so it would be more code for
-> > no benefit.
->
-> Non-trivial sizes bring about non-trivial bugs.. Hopefully LLMs can
-> watch our hands there.
->
-> I don't _really_ mind either way
->
-> Konrad
+A GPIO request sets gpio_owner without installing a mux setting.
+If mux_setting is NULL, a subsequent mux request causes pin_request()
+to set gpio_ok and skip the GPIO ownership check. Even in strict
+mode, a UART driver can then mux the pin to TX while gpioset still
+holds the line.
 
-More buffers also bring more potential bugs, since there are new
-failure cases when only one allocation fails, more places we need to
-free it, etc. In this case it's simpler just creating one buffer.
+In strict mode, allow GPIO and mux consumers to share a pin only
+when the mux function is a GPIO function. For GPIO requests, check
+the existing mux setting under mux_lock. For mux requests, pass the
+requested mux setting to pin_request() and check it instead.
 
-Connor
+Always reject duplicate GPIO requests and conflicting mux owners,
+regardless of the mux function.
+
+Fixes: 11aa02d6a9c2 ("pinctrl: allow to mark pin functions as requestable GPIOs")
+Cc: stable@vger.kernel.org
+Signed-off-by: Ze Huang <ze.huang@oss.qualcomm.com>
+---
+ drivers/pinctrl/pinmux.c | 86 ++++++++++++++++++++++++++----------------------
+ 1 file changed, 46 insertions(+), 40 deletions(-)
+
+diff --git a/drivers/pinctrl/pinmux.c b/drivers/pinctrl/pinmux.c
+index 3d4d39db51f8..d8d5929c507a 100644
+--- a/drivers/pinctrl/pinmux.c
++++ b/drivers/pinctrl/pinmux.c
+@@ -20,6 +20,7 @@
+ #include <linux/err.h>
+ #include <linux/init.h>
+ #include <linux/list.h>
++#include <linux/lockdep.h>
+ #include <linux/module.h>
+ #include <linux/radix-tree.h>
+ #include <linux/seq_file.h>
+@@ -75,57 +76,69 @@ int pinmux_validate_map(const struct pinctrl_map *map, int i)
+ 	return 0;
+ }
+ 
++static bool pinmux_setting_allows_gpio(struct pinctrl_dev *pctldev,
++				       const struct pinctrl_setting_mux *setting)
++{
++	const struct pinmux_ops *ops = pctldev->desc->pmxops;
++
++	if (!ops->strict)
++		return true;
++
++	/* A mux claim can precede installation of its setting. */
++	return setting && ops->function_is_gpio &&
++	       ops->function_is_gpio(pctldev, setting->func);
++}
++
++/* Return the owner blocking a GPIO request, or NULL if the pin is available. */
++static const char *pinmux_gpio_conflict(struct pin_desc *desc)
++{
++	lockdep_assert_held(&desc->mux_lock);
++
++	if (desc->mux_usecount &&
++	    !pinmux_setting_allows_gpio(desc->pctldev, desc->mux_setting))
++		return desc->mux_owner;
++
++	return desc->gpio_owner;
++}
++
+ /**
+- * pinmux_can_be_used_for_gpio() - check if a specific pin
+- *	is either muxed to a different function or used as gpio.
+- *
++ * pinmux_can_be_used_for_gpio() - check pin availability for GPIO
+  * @pctldev: the associated pin controller device
+  * @pin: the pin number in the global pin space
+  *
+- * Controllers not defined as strict will always return true,
+- * menaning that the gpio can be used.
++ * Non-strict controllers always report the pin as usable.
+  */
+ bool pinmux_can_be_used_for_gpio(struct pinctrl_dev *pctldev, unsigned int pin)
+ {
+ 	struct pin_desc *desc = pin_desc_get(pctldev, pin);
+ 	const struct pinmux_ops *ops = pctldev->desc->pmxops;
+-	const struct pinctrl_setting_mux *mux_setting;
+-	bool func_is_gpio = false;
+ 
+-	/* Can't inspect pin, assume it can be used */
+ 	if (!desc || !ops)
+ 		return true;
+ 
+-	mux_setting = desc->mux_setting;
+-
+ 	guard(mutex)(&desc->mux_lock);
+-	if (mux_setting && ops->function_is_gpio)
+-		func_is_gpio = ops->function_is_gpio(pctldev, mux_setting->func);
+-
+-	if (ops->strict && desc->mux_usecount && !func_is_gpio)
+-		return false;
+ 
+-	return !(ops->strict && !!desc->gpio_owner);
++	return !ops->strict || !pinmux_gpio_conflict(desc);
+ }
+ 
+ /**
+- * pin_request() - request a single pin to be muxed in, typically for GPIO
++ * pin_request() - request a single pin for muxing or GPIO
+  * @pctldev: the associated pin controller device
+  * @pin: the pin number in the global pin space
+  * @owner: a representation of the owner of this pin; typically the device
+  *	name that controls its mux function, or the requested GPIO name
+  * @gpio_range: the range matching the GPIO pin if this is a request for a
+  *	single GPIO pin
++ * @requested_mux: the requested mux setting, or NULL for a GPIO request
+  */
+ static int pin_request(struct pinctrl_dev *pctldev,
+ 		       int pin, const char *owner,
+-		       struct pinctrl_gpio_range *gpio_range)
++		       struct pinctrl_gpio_range *gpio_range,
++		       const struct pinctrl_setting_mux *requested_mux)
+ {
+ 	struct pin_desc *desc;
+ 	const struct pinmux_ops *ops = pctldev->desc->pmxops;
+-	const struct pinctrl_setting_mux *mux_setting;
+ 	int status = -EINVAL;
+-	bool gpio_ok = false;
+ 
+ 	desc = pin_desc_get(pctldev, pin);
+ 	if (desc == NULL) {
+@@ -135,32 +148,24 @@ static int pin_request(struct pinctrl_dev *pctldev,
+ 		goto out;
+ 	}
+ 
+-	mux_setting = desc->mux_setting;
+-
+ 	dev_dbg(pctldev->dev, "request pin %d (%s) for %s\n",
+ 		pin, desc->name, owner);
+ 
+ 	scoped_guard(mutex, &desc->mux_lock) {
+-		if (mux_setting) {
+-			if (ops->function_is_gpio)
+-				gpio_ok = ops->function_is_gpio(pctldev,
+-								mux_setting->func);
+-		} else {
+-			gpio_ok = true;
+-		}
++		const char *conflict = NULL;
+ 
+-		if ((!gpio_range || ops->strict) && !gpio_ok &&
+-		    desc->mux_usecount && strcmp(desc->mux_owner, owner)) {
+-			dev_err(pctldev->dev,
+-				"pin %s already requested by %s; cannot claim for %s\n",
+-				desc->name, desc->mux_owner, owner);
+-			goto out;
+-		}
++		if (gpio_range)
++			conflict = pinmux_gpio_conflict(desc);
++		else if (desc->mux_usecount && strcmp(desc->mux_owner, owner))
++			conflict = desc->mux_owner;
++		else if (desc->gpio_owner &&
++			 !pinmux_setting_allows_gpio(pctldev, requested_mux))
++			conflict = desc->gpio_owner;
+ 
+-		if ((gpio_range || ops->strict) && !gpio_ok && desc->gpio_owner) {
++		if (conflict) {
+ 			dev_err(pctldev->dev,
+ 				"pin %s already requested by %s; cannot claim for %s\n",
+-				desc->name, desc->gpio_owner, owner);
++				desc->name, conflict, owner);
+ 			goto out;
+ 		}
+ 
+@@ -299,7 +304,7 @@ int pinmux_request_gpio(struct pinctrl_dev *pctldev,
+ 	if (!owner)
+ 		return -ENOMEM;
+ 
+-	ret = pin_request(pctldev, pin, owner, range);
++	ret = pin_request(pctldev, pin, owner, range, NULL);
+ 	if (ret < 0)
+ 		kfree(owner);
+ 
+@@ -459,7 +464,8 @@ int pinmux_enable_setting(const struct pinctrl_setting *setting)
+ 
+ 	/* Try to allocate all pins in this group, one by one */
+ 	for (i = 0; i < num_pins; i++) {
+-		ret = pin_request(pctldev, pins[i], setting->dev_name, NULL);
++		ret = pin_request(pctldev, pins[i], setting->dev_name, NULL,
++				  &setting->data.mux);
+ 		if (ret) {
+ 			const char *gname;
+ 			const char *pname;
+
+---
+base-commit: fd9230005e85472b81c1c7c16afe93dd878996b1
+change-id: 20261215-zehuang-pinctrl-strict-gpio-ownership-160a02209684
+
+Best regards,
+--  
+Ze Huang <ze.huang@oss.qualcomm.com>
+
