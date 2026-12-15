@@ -1,49 +1,54 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=217.140.110.172
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797317385;
-	b=G38zpcleSGrSoT3vaiF+vhuEffNNRpGs54aII9eFf5o0KF6ZsuqQfY/PbqgOpioYwF2y
-	 C0Ss6hHuehdDEKvCsC82yoEPr0BTPsQ8W8T0RgvpHWzNiZzCUmeuTmNxeNhaEMLL9PfcI
-	 MI3D3U/aacqHiYC1ansz5ZmdUSljMAqFftS9KDZeXSGlv7L8lSPwRvrg4A/szMqxZqZJv
-	 lcjOt8QoABKgGbx6HkLBFNKAoZLEEYQM+XnHjspOoeyo75i9G+QHJsNcVqu6hphiN+Gmj
-	 eFWmiOz8xsLfcUqPyEbCrR9eRK+mg3wSpBLEBKyBLBK0jGsme2JDk+yVJmAiroOVlsA==
+	t=1797317415;
+	b=P3FRTmfMqHQ8YHWxLWdFiGImw3zbLgZWCVmCAcOq2IwPZrcmScfraXk9kRz6dum9saGD
+	 KEwyRPvjO/yT96lvIZxJW7vuZ0oAMLQV1cP0dN+ZsGagZIpwnh7u8v1fBtGlJsIU+pK6c
+	 VcvD7LzNviSKn/Behs+MsEBKE0KaXjsNZGB54IhI6UpbxArQHlPVY1ZBBi4C4pCX9HisS
+	 4ALvGdYDBog7iuOmqFGDCvXnEseCQ1khKxVHoYveYQo7vp9kZHq6tmneFbgYHn56WdGjM
+	 d/ZZpyVKegEAeR2iX9XAtubQ5ANu3Jd4GdAQtfo21C8IkiBTQEvq1FfMl5tqRqWAKJw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797317385;
-	h=DMARC-Filter:Received:Received:DKIM-Signature:Message-ID:Date:
-	 MIME-Version:User-Agent:Subject:To:Cc:References:Content-Language:
-	 From:In-Reply-To:Content-Type:Content-Transfer-Encoding;
-	bh=aPFg1wJEOFU/RQJRKpG+LCDpBHu0XD7hqzXmwacf8CY=;
-	b=qLvEBv4CqDlXBSystHRGzEAvh7J/66Co+Z3PFw/15RxOoQPucMdvFCqc9ZIPEmgzRpim
-	 eotfxPfRCebs5wKJzjTJMy/Gw1q4gemD/u3QE1MqwOSOCSPAuiHYDpGQU8+NcHk2s1CY9
-	 2rP9RfCRzUwrjxtRX0QgGpbT+CZ+HI+D1g/Xym6bZ7lh5qopYVuVk/9GpRtMTFtTOhpU7
-	 jSDDPVnK9WC4Un4aUElBAhJsN0/Khk26ripZb6S3L+RV3AXQ0pMD5QnKtcmICRyeyVoKO
-	 YmRs+3iQZ34eTUFZMhkfkhOuyE3AdkUePUgpabSHhBcAVByYJEJ8wSk0eZshMb003Zw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797317415;
+	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
+	 MIME-Version:Content-Type:Content-Transfer-Encoding;
+	bh=RSB9gmPtammRLjx04eydoVu6+9sBHxDOPmVFXmZ5U+I=;
+	b=MiubOpHgpS21kY8Yg+4Ol98vNIAAfcj+V7IrzofAyAjhu2gjritsnYeeS+59aHflPriH
+	 gALjRbVSV7iZi/MuohzThLIyyGmbW/qghbBwuM2q2MetN0shV1/tfmokZYdInZUMAPfq7
+	 kPTeOaKXQO96KlQmPIgwnHqsdGUClbQ5RT+oRCMQyIKIJzsjD8OUWX58/Epu3XXOc+CvW
+	 ZUpKLRCZ6ArCz1Pb2DvWbPn2xTzdvqR4+viB77phoKa6i8uaIEIqYVpaMJpgEsuBocFDU
+	 1bl5tABABE5wzzDuftZ2Ck5+VyH9fzUXM8a/7oFEsQZVQPnQhIW2vxEJ7tEps3JkQig==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=arm.com;
-	spf=pass smtp.mailfrom=arm.com;
-	dkim=pass header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=IhY9eDaW;
-	arc=none smtp.remote-ip=217.140.110.172
-Received: from foss.arm.com (foss.arm.com [217.140.110.172])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 334F2606A31D;
-	Tue, 15 Dec 2026 06:49:44 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 334F2606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=arm.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=arm.com
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="BbCo/rpD";
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	(No client certificate requested)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5B144606A31D;
+	Tue, 15 Dec 2026 06:50:15 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=IhY9eDaW
-Received: from usa-sjc-imap-foss1.foss.arm.com (unknown [10.121.207.14])
-	by usa-sjc-mx-foss1.foss.arm.com (Postfix) with ESMTP id 7685A1477;
-	Mon, 14 Dec 2026 22:49:41 -0800 (PST)
-Received: from [10.164.19.84] (a081061.arm.com [10.164.19.84])
-	by usa-sjc-imap-foss1.foss.arm.com (Postfix) with ESMTPSA id CC0493F86F;
-	Mon, 14 Dec 2026 22:49:39 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=simple/simple; d=arm.com; s=foss;
-	t=1797317384; bh=9nFD/uLT8QMrlf+tZpUf1H0E2Dpd3bWd9db3qK2vZWE=;
-	h=Date:Subject:To:Cc:References:From:In-Reply-To:From;
-	b=IhY9eDaW4KafiuLCqMpIhutu67ueYAZyXuILc3Msuvj/ubXHRD/HJdiBC+MpkZG7x
-	 RgdEWfkEvv08Alt85B94Ym1aSOdOSqaQoQKw8LKXg1Nbjqx2dzsnZgKiqqClBiMewN
-	 uvpiCWpXtuFnN/2U2z3d21BbrR/6+B1MlQLHlohg=
-Message-ID: <033d6ab1-3dc7-4f82-911f-3fd8c38e0962@arm.com>
-Date: Tue, 15 Dec 2026 12:19:37 +0530
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=BbCo/rpD
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id B7B1D1F01564;
+	Tue, 15 Dec 2026 06:50:14 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797317414;
+	bh=RSB9gmPtammRLjx04eydoVu6+9sBHxDOPmVFXmZ5U+I=;
+	h=From:To:Cc:Subject:Date;
+	b=BbCo/rpDjXmvvMIYc6rYCZvDmW/IcWwMRCy/yJLPlQ0Z6gEmBflSWSmm9bFwIasBr
+	 AKB7BcVmhQpXlZa8oeF+BvNdTSjQ+pCAi/02jrLPK8XW5h3gyzFVqwYZqD5cW5QKvi
+	 KX96dyhD8LDpxKYzLSnAM0RBPOtWkuFHz/IngwqdyMIrk4lgjG1AjQVMbjZ3BDO+XG
+	 akpPOS3rCuvq+cFi5Sw8Ca7jQI2KTKZM3zrE6mAf3/t5E6DgTzf+TSoY6aBOCv4h3X
+	 mD8Yo/gEK7z1ftq+4fM3tBjgJrkVgzip8CAJapOOqFTJoWxjL01E2lRfviXkEB2QGi
+	 en3Oij6PkppkQ==
+From: Eric Biggers <ebiggers@kernel.org>
+To: linux-crypto@vger.kernel.org
+Cc: linux-kernel@vger.kernel.org,
+	x86@kernel.org,
+	Lukas Beckmann <lbckmnn@mailbox.org>,
+	Eric Biggers <ebiggers@kernel.org>
+Subject: [PATCH] lib/crc: x86: Yield kernel-mode FPU section occasionally
+Date: Mon, 14 Dec 2026 22:49:44 -0800
+Message-ID: <20261215064944.567323-1-ebiggers@kernel.org>
+X-Mailer: git-send-email 2.56.1
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -53,48 +58,126 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH RESEND v2 05/12] selftests/mm: mremap_test: skip test when
- userfaultfd is unavailable
-To: ndokutovich@gmail.com
-Cc: Andrew Morton <akpm@linux-foundation.org>,
- David Hildenbrand <david@kernel.org>, Lorenzo Stoakes <ljs@kernel.org>,
- "Liam R. Howlett" <liam@infradead.org>, Vlastimil Babka <vbabka@suse.com>,
- Mike Rapoport <rppt@kernel.org>, Suren Baghdasaryan <surenb@google.com>,
- Michal Hocko <mhocko@suse.com>, Shuah Khan <shuah@kernel.org>,
- John Hubbard <jhubbard@nvidia.com>, Kalesh Singh <kaleshsingh@google.com>,
- Anshuman Khandual <anshuman.khandual@arm.com>, Park Tae-sun
- <ts930@dgu.ac.kr>, linux-mm@kvack.org, linux-kselftest@vger.kernel.org,
- linux-kernel@vger.kernel.org
-References: <20261102100211.141831-1-sarthak.sharma@arm.com>
- <20261102100211.141831-6-sarthak.sharma@arm.com>
- <db0b648f5fdd7fd798ee9fc6338b3cde.ndokutovich@gmail.com>
-Content-Language: en-US
-From: Sarthak Sharma <sarthak.sharma@arm.com>
-In-Reply-To: <db0b648f5fdd7fd798ee9fc6338b3cde.ndokutovich@gmail.com>
 Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 7bit
+Content-Transfer-Encoding: 8bit
 
-Hi Nikolai!
+Since x86 kernel-mode FPU sections are non-preemptible (and also disable
+softirqs), limit kernel-mode FPU sections in the CRC library to 32 KiB.
 
-On 12/13/26 12:56 AM, ndokutovich@gmail.com wrote:
-> Hi Sarthak,
-> 
-> I applied the 12-patch series on 4ec72f133408 (mainline, after
-> v7.4-rc6) and tested mremap_test on a kernel with
-> CONFIG_USERFAULTFD=n, in a 4 GiB guest:
-> 
->   mainline:            not ok 26 mremap move multiple invalid vmas
->   with the series:     ok 26 # SKIP mremap move multiple invalid vmas - missing uffd
-> 
-> That is the only behavior change I observed.
+The choice of 32 KiB stays under 20 μs (the target requested at
+https://lore.kernel.org/r/ax-nJgz1ks7sE82U@lukas-arch/) as long as
+throughput is at least ~1.6 GB/s, which for CRCs is quite conservative.
 
-Thanks for testing. Do you want me to add a Tested-by tag here from your
-side or not, since you haven't added one?
+Modern x86 CPUs achieve at least ~4 bytes per cycle, now reaching up to
+~15 bytes per cycle with 512-bit VPCLMULQDQ.  Based on published
+instruction timings, the worst cases are old CPUs such as Intel
+Silvermont, Westmere, Sandy Bridge, and Ivy Bridge, and AMD Bulldozer,
+Piledriver, and Steamroller, which are limited to roughly 0.8-1.1 bytes
+per cycle for PCLMULQDQ-based CRCs.  Even on those CPUs at low clock
+speeds, 32 KiB should stay near or only modestly above the 20 μs target.
 
-> 
-> I see 05/12 already carries David's Acked-by, so the only thing this
-> adds is the before/after on a kernel without userfaultfd.
-> 
-> Thanks,
-> Nikolai Dokutovich
+Signed-off-by: Eric Biggers <ebiggers@kernel.org>
+---
+ lib/crc/x86/crc-pclmul-template.h | 28 ++++++++++++++++++++++------
+ lib/crc/x86/crc32.h               | 31 ++++++++++++++++++++++++-------
+ 2 files changed, 46 insertions(+), 13 deletions(-)
+
+diff --git a/lib/crc/x86/crc-pclmul-template.h b/lib/crc/x86/crc-pclmul-template.h
+index 124946f441a97..3f9964c66e8ba 100644
+--- a/lib/crc/x86/crc-pclmul-template.h
++++ b/lib/crc/x86/crc-pclmul-template.h
+@@ -12,6 +12,7 @@
+ 
+ #include <asm/cpufeatures.h>
+ #include <asm/simd.h>
++#include <linux/sizes.h>
+ #include <linux/static_call.h>
+ #include "crc-pclmul-consts.h"
+ 
+@@ -50,18 +51,33 @@ static inline bool have_avx512(void)
+  * to userspace, since the XSAVE and XRSTOR occur only once.  Considering that
+  * and the fact that the [V]PCLMULQDQ code is lighter on the dcache than the
+  * table-based code is, a 16-byte cutoff seems to work well.
++ *
++ * Limit each kernel-mode FPU section to 32 KiB.  However, don't split off a
++ * tail of 128 bytes or fewer, as that would be inefficient; this also keeps
++ * every chunk at least 16 bytes long, as the [V]PCLMULQDQ functions require.
+  */
+ #define CRC_PCLMUL(crc, p, len, prefix, consts, have_pclmulqdq)		\
+ do {									\
+ 	if ((len) >= 16 && static_branch_likely(&(have_pclmulqdq)) &&	\
+ 	    likely(irq_fpu_usable())) {					\
+-		const void *consts_ptr;					\
++		const void *_consts_ptr;				\
++		const u8 *_data = (p);					\
++		size_t _remaining = (len);				\
++									\
++		_consts_ptr = (consts).fold_across_128_bits_consts;	\
++		do {							\
++			size_t _chunk_len = _remaining;			\
++									\
++			if (_chunk_len > SZ_32K + 128)			\
++				_chunk_len = SZ_32K;			\
+ 									\
+-		consts_ptr = (consts).fold_across_128_bits_consts;	\
+-		kernel_fpu_begin_mask(0);				\
+-		crc = static_call(prefix##_pclmul)((crc), (p), (len),	\
+-						   consts_ptr);		\
+-		kernel_fpu_end();					\
++			kernel_fpu_begin_mask(0);			\
++			crc = static_call(prefix##_pclmul)(		\
++				(crc), _data, _chunk_len, _consts_ptr);	\
++			kernel_fpu_end();				\
++			_data += _chunk_len;				\
++			_remaining -= _chunk_len;			\
++		} while (_remaining);					\
+ 		return crc;						\
+ 	}								\
+ } while (0)
+diff --git a/lib/crc/x86/crc32.h b/lib/crc/x86/crc32.h
+index fb07ed449ae4e..52c6ad5edf2c6 100644
+--- a/lib/crc/x86/crc32.h
++++ b/lib/crc/x86/crc32.h
+@@ -67,13 +67,30 @@ static inline u32 crc32c_arch(u32 crc, const u8 *p, size_t len)
+ 		 * crc32c_x86_3way() and crc32_lsb_vpclmul_avx512().  The latter
+ 		 * is needed anyway for crc32_le(), so we just reuse it here.
+ 		 */
+-		kernel_fpu_begin_mask(0);
+-		if (static_branch_likely(&have_vpclmul_avx512))
+-			crc = crc32_lsb_vpclmul_avx512(crc, p, len,
+-				       crc32_lsb_0x82f63b78_consts.fold_across_128_bits_consts);
+-		else
+-			crc = crc32c_x86_3way(crc, p, len);
+-		kernel_fpu_end();
++		do {
++			size_t chunk_len = len;
++
++			/*
++			 * Limit kernel-mode FPU to 32 KiB, but don't split off
++			 * a tail of CRC32C_PCLMUL_BREAKEVEN or shorter.
++			 */
++			if (chunk_len > SZ_32K + CRC32C_PCLMUL_BREAKEVEN)
++				chunk_len = SZ_32K;
++
++			kernel_fpu_begin_mask(0);
++			if (static_branch_likely(&have_vpclmul_avx512)) {
++				const void *consts_ptr =
++					crc32_lsb_0x82f63b78_consts.fold_across_128_bits_consts;
++
++				crc = crc32_lsb_vpclmul_avx512(
++					crc, p, chunk_len, consts_ptr);
++			} else {
++				crc = crc32c_x86_3way(crc, p, chunk_len);
++			}
++			kernel_fpu_end();
++			p += chunk_len;
++			len -= chunk_len;
++		} while (len);
+ 		return crc;
+ 	}
+ 
+
+base-commit: 798bb7cc5b1fadd8fbc08e218a509c04ff53d952
+-- 
+2.56.1
+
