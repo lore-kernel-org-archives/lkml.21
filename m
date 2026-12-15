@@ -1,84 +1,96 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.53
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.47
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797368427;
-	b=oFWgjlBxksZuE3cxYZr2KsLXQ02XCFJPh01+8NkP4UEPWbds8r1qgwztZB1lgmXlTAvc
-	 d+hcZ7qI7rtSDDikKNlhP+SZ/rmJQNicC6ccD6q4cuxUfcQSppS68JXcO3sFiQotjqWDQ
-	 dSz+3M38bwwlgKACLKje7QiUIszZnGR4JWEcy2/8U0JqUrFbm4eziCnUtufs82HodW8L8
-	 ZFRIX6bWIU64BEoZ1WTmRyfJvU4vO4kc6BmNPApfBzIq5hq9PqHrJBI5G5YiYd/Q3/QKm
-	 xffER1E9EM1ZivtVS1SZ92u5jtIzxjWTULqeN8vaZuJWpO1VFmwZUho/RmWsPeBDEzw==
+	t=1797368463;
+	b=OpQT6oMm6dR4ohrINeNf4+XPM2sMbb/vDMFfZVmdcQymNKVoX4PZ6HSE7BRruE29vMAm
+	 WVEbcvMWV9aor4jNNNdNHD0ZjbRxdtCtgB6F1Y+MGSiQW2B+vLPMovQWtB1Qm3hs9M0Vy
+	 85mW3JQWghvJ61EUzXF0gzt2etiToZ7mRZQhpF25EKbaB9D2j8pwr0TlqnTr7s+bZeW1/
+	 c94zlhk3htpDKP0nYFgF2PpvjFNNsV5aJt3AdPOnxEcKeU87Zqk4bA1CsMJlM1ACWlUga
+	 Ep5jh1wlUtayGzJ2v/wfG2J6V0vd6k+kVxQX+2b5hmiNNioSkQP/stnpQ6uEcIfit2A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797368427;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797368463;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Mime-Version:Content-Transfer-Encoding:Content-Type:Date:Message-Id:
-	 Cc:Subject:From:To:X-Mailer:References:In-Reply-To;
-	bh=kvjBOnauAeSfp5WZjupik8G69MPXuusNOnDp197b6MA=;
-	b=2m9t/gJUwKhnuvYSpW5pfSIjJS2oXzHImTqg8xtAekF66d5dXPCAOkrhe14MyTOQV7/l
-	 tbiDLgGYCrrwFbisXMAgLiIWe6wezRRe97FLj4gGcA02W25MG7KjRcKmkXauW4Ghoi5Dd
-	 6nBjDPKKmmO6K3u88WOW2lhQrdVH2tNOZLuxK7hc0InmsO7FbvAEpAnfrikKJJ9cHFGoG
-	 DQM6beEpPt/NidnFGrLkuX0tk1qYrbubr/H6B7K7ZWAQ99qzl7YHOyHyM//TUOCxAipFR
-	 RSSqZMzpxCe/uluSySesD35rmTvrbzHdz0Y4C2Bl20SrPggcnLSqhzz8IRyteCg/HCA==
+	 From:To:Cc:Subject:Date:Message-Id:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=SyjjKlQUakWjRcqbfkBssujwOKX1++iwdRv0QjvJaE4=;
+	b=z+hdUKvvuhvBwuDfkaiuy+BNsUCXLozi828L9mMHHzuxXgHeGzrK9rqEOHDUtK0D77V2
+	 VLfvxv7HKZVoEhcf+iqhrXgG9jjkwOLouCn4F2JpaIZ3BdZaGTY3eXhXrRBXydQ41KhjD
+	 uQCkkXoX1+sOq09UT4HeXSThPNqaQcTX9ntlUhnizFah1S7lGCWr2J8atp3yPIHj8UXN4
+	 cZz9KR6Ken7QA0ejeF7TDfDWb6pn1vmUJA8zdN1UgFRQFIBiQt5XPoCsKA2c5lSK260r9
+	 E1KDcvrqtCex4CiTx4BKkd+3Djk51RCiKNLshJK4dNsQD54YRh/1KxDF3TUyYB7ixwg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=9elements.com;
-	spf=pass smtp.mailfrom=9elements.com;
-	dkim=pass header.d=9elements.com header.i=@9elements.com header.a=rsa-sha256 header.s=google header.b=Bhgk0HJy;
-	arc=none smtp.remote-ip=209.85.221.53
-Received: from mail-wr1-f53.google.com (mail-wr1-f53.google.com [209.85.221.53])
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=KfZkb9CU;
+	arc=none smtp.remote-ip=74.125.82.47
+Received: from mail-dl1-f47.google.com (mail-dl1-f47.google.com [74.125.82.47])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 00D3B606A339
-	for <linux-kernel@vger.kernel.org>; Tue, 15 Dec 2026 21:00:26 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 00D3B606A339
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=9elements.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=9elements.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 53046606A33F
+	for <linux-kernel@vger.kernel.org>; Tue, 15 Dec 2026 21:01:01 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 53046606A33F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=9elements.com header.i=@9elements.com header.a=rsa-sha256 header.s=google header.b=Bhgk0HJy
-Received: by mail-wr1-f53.google.com with SMTP id ffacd0b85a97d-48dee593f18so962816f8f.3
-        for <linux-kernel@vger.kernel.org>; Tue, 15 Dec 2026 13:00:26 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=KfZkb9CU
+Received: by mail-dl1-f47.google.com with SMTP id a92af1059eb24-1b5d5fdefe2so1627649c88.1
+        for <linux-kernel@vger.kernel.org>; Tue, 15 Dec 2026 13:01:01 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=9elements.com; s=google; t=1797368425; x=1797973225; darn=vger.kernel.org;
-        h=in-reply-to:references:to:from:subject:cc:message-id:date
-         :content-type:content-transfer-encoding:mime-version:from:to:cc
-         :subject:date:message-id:reply-to:content-type;
-        bh=kvjBOnauAeSfp5WZjupik8G69MPXuusNOnDp197b6MA=;
-        b=Bhgk0HJyG2i0amyYpnsyJ2ZYHRjxZH5h5VI0zb/RynIJLU1mqdQJUZQbu+2YrCKVlJ
-         j09winCQKoC9plw5hLhB7Ww0pTyYvwL8maXywXZqLCeKaqF2ANOqAYlQU5c46vj9BIgY
-         AWrAFid/EUcwgJhIHGeUB42Zdkr2bIVuqgJc/4zmG04g6FDblliXXxAO2jFYBmEGmVdK
-         TmRTpHcWNAV7ynarJZHWWFsP7lLG4GX4mgObbXdx4kaXDmzl7vGtlWq8hBPGuMg2hHz2
-         FUUMrE1LD3We3FMf6bNsxPxGAzLbgb4dAPt5ZUKDW9/1ZDsCWL2foOs4AVbM+InhF+3m
-         32Yg==
+        d=gmail.com; s=20260707; t=1797368461; x=1797973261; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=SyjjKlQUakWjRcqbfkBssujwOKX1++iwdRv0QjvJaE4=;
+        b=KfZkb9CUj5B/qbxUf3t9d8ASKgZHd+cDQotKryd2DVe66GirT9m+f2BuQZC8Poly68
+         XrVjs7wt7Npv9puAegJeEOOhm+NaKRtCMdZzYUS3KrAVf4fb0zV3JNz6AbCAYyNVR+j7
+         gexldSGSgk/lbD8/80CMGmUfELUvMUjAWj29QBqWVh12NvruMlXYDNpryFBqikVn3yPv
+         TJ7/OM/qvmazj+XE2+5NL/gi6LKy9bd5LjGRuySyjMEBY9oP4MvT8lHG35y7g6PtBd6u
+         1Zq6VQEKQo0/oxDzGruXzt0/noEupUlxw6DkSL00KR8Z/GRE34F5bp8/o9u41nAhSzz3
+         XPIg==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797368425; x=1797973225;
-        h=in-reply-to:references:to:from:subject:cc:message-id:date
-         :content-type:content-transfer-encoding:mime-version:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=kvjBOnauAeSfp5WZjupik8G69MPXuusNOnDp197b6MA=;
-        b=sTpGRD/iQT/LMxlJWqx+qAy7kV44Qph+t/0vCitYfewlNM0VQUYbmMfNzIT6aVteyk
-         hR5T5C5XU7wOuhJ0my1MCJ+jCtH5erUBS4Y9IeBuHhybZbec9NC7Sw9gNK7PJAWrXdSt
-         SR8h40hv86YkBTII7JpEUso8CZvSijEZ/TYWcYH6481D7KmWanjeXuUIWNNIQohaxMWb
-         kNe09O4ZjgM9X74MlTDDdLtzRKIRfEEYN72Jm8x4/Dtl7OrU8KPwrMuaNhd90x1Cb8fy
-         ceW7DlJ90e9ulBs5ronRuEAoofjU7CZfOsKs6pqzvch5pz4bU9qcYgJpfdmwv1kBnK6S
-         ARQA==
-X-Forwarded-Encrypted: i=1; AL+hErGDUcjijoy8uMmubaZD07EfsWCyUt0x/T39/l0gjAfBNb0XVNN2cWBjVVxOiL1RVEkg/nExJkEfazSzXDY=@vger.kernel.org
-X-Gm-Message-State: AB4q+uFSJX1ygXmsHtIvnXDjlEYJH8C9/iay1iIEsHQtoKhgMRxL6B9R
-	98GxN9vJ33jQM3QGzLRGHRi9JVxX/Iw4brVof+LiVXrM9sSxaGeYHKgwDiIxNgVrVQ==
-X-Gm-Gg: AZFdTZdmjfOGsY1T/1GAx5ZRAO/P7F2OyJ3vT+5n76jT/ozllJMVH2n/05tYwroiQmF
-	ZF3EDHt8XwWVdsP2vPflqOa9b0XC+6I3V8Z4BZwZbwT0+GX0GyR5VH0V+tHyPKs324SiNQCsJ4P
-	qQTAA8X9lolHpImKrHhBB+M6vaUDzen6giSdFdi3ygpJEcr5Z0DiUL5QRWLZRlyLvZdjeEWkfqK
-	5cTD1LBvzHi8LDSC5Nxx3p9aEzkFRSOzn2goqM5XMQ2uwvOBbW+/kDkvuJL1pZ8n4gBvmJ/gdjg
-	LM05YOLLMF+/y0fo9JC/ccp7iRM15FhiN9K7xYPmZf/kbcR+44UWWKukFaEtmiJkxze882hHrl0
-	o10MyeXXW8GJT6OB4m3geEb+T0q4Gyzws0szZLtS+SLu7WfAYr3RnoTAondwckbaQHXEdV4sJuF
-	ZfVFJr8dmSyejIvqy15ieM/EPrSPcLur+tWReGP7csqN9ioTVSW1u6tO/amEzASnmt+DMs1GiPx
-	CAUVEX//NIQpd/cXbTkf10ZVO5CtjhQ2nAkVOGIM2lNjh73PoQQOuEzw52RZSDCohAkEkgbDWeC
-	3dInifvFwLVEVvM+WHarKlzPW/TIz0ddNNoyLNf04wBEM3/1ndLvrg9XybQ=
-X-Received: by 2002:a05:6000:250e:b0:4aa:2afc:e63c with SMTP id ffacd0b85a97d-4ea7eebc515mr116969f8f.38.1797368425218;
-        Tue, 15 Dec 2026 13:00:25 -0800 (PST)
-Received: from localhost ([2a02:908:1578:7a40:3fc3:ae4:1500:f645])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4ea5b89efe9sm816398f8f.20.2026.12.15.13.00.23
-        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
-        Tue, 15 Dec 2026 13:00:24 -0800 (PST)
+        d=1e100.net; s=20260707; t=1797368461; x=1797973261;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=SyjjKlQUakWjRcqbfkBssujwOKX1++iwdRv0QjvJaE4=;
+        b=ow9ufP119lvxKGkPzqacL4VGiUAPY0x+5A8g3zS7fiTJsp3SsOdAi1Sie1d9ghJ/Cf
+         YFjOGmpxC+kyw1JOcRA29e5HIpyt+rQA0U33wm8bw3tHutteX+heKehSIK0CuX4megvt
+         OLN8HokCHWu4tsRP8tjNbSBGPVyCqsFURp8omDLBtkNo9Or8wRYGad46Fp9a/JAQi/Sm
+         gEpGWx3HV3QlBb7AvuJpV/RiKjcwluGOyqlZyjyHpn2NuqG5SXDbe21va0+OyreLQTRv
+         CBbULjedK2A15bpX8OZWIL3+j4EdDDqRCMq+2o4PMZaNYkpw0hOcuO4yIL0S9BFvZ+9q
+         YG9Q==
+X-Forwarded-Encrypted: i=1; AL+hErEtVcc5btqAzQjaTMDvEu5Fxbr+56w6Rh2afhMYxEpYm6CNJX370G4lzbu5dYqY1Zxye4NsRRq3irP8/B4=@vger.kernel.org
+X-Gm-Message-State: AB4q+uEMSM6kFn6Uqr0IeBzunkzUjXJnUpyvyIlF2Afe1xgW7/gGRR1U
+	vFUkt+A3lTM7OeLfXhUTmK5CwbXu5p9NqNFApz9/KPC6kkWbVDtYnQLe
+X-Gm-Gg: AZFdTZdmBUlKpD4o0uQTA74lg9Pm7doFxXGm96hANrxaI9TULz2KK1vTUmXOyKRTTCW
+	PUHqttKRCaw7Pv1aaI9IxbECdSJdOyNZIGYf2bAFfyKhQsJCaFOu6BBwfAS/DQxclzuB1eVx/dq
+	Bz7KLl19vrrH33OCPfDTIlPmIwf15+D767iJUewW6UoQLOgaxCIzS30lgdXs+3RBEijkPrD5O44
+	w/UuoR93picFrtqQiaf9JOjDRcVUNqhsHoJOcSu/OfiNXKr7tcoZbckWznKiDPdY5Qqqd9GNiCZ
+	0VylQi24Cq9sFJbQICp3b0kPTjo/tTNuQcRPBj9Xlwgu1UwYDpB9EveDlxVTV8/HY5NP0gzazhd
+	VYAMuVrhxIBurnfaiQL17MX+rqYRolIyGwslH+vW5b2TZOzBNKxMXOZjcNZN0sQKmlqHPRvd+OG
+	Qlk1Lm/HpjS0RSqrk5qKNzuHtWd6qsaoymxhxNEDQCJVTnJDhaldqVlqVpNMoqD1GKWncmtOCvM
+	8uq8WrBuWZYwXh+naAkbCe2bIMDFZ+GzDxydhl+JhHkBIClk7ZlborT6PUv6VxEnyyU778azIbg
+	O7Ic9EoqtHabTfY9mD1lvOdUUNi5PDluIN9nhgVVkkVbKLpOwZMXrHPxd4WdMk8QdgK9ddI2QV7
+	m78OkVyevreVx0pj6LkQtgq+2xdUZrsf6VHVE6w==
+X-Received: by 2002:a05:7300:f691:b0:386:9f89:aa80 with SMTP id 5a478bee46e88-38a53be53a2mr903769eec.0.1797368460672;
+        Tue, 15 Dec 2026 13:01:00 -0800 (PST)
+Received: from FKXX2DL94F.bytedance.net ([72.29.204.230])
+        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-38a51211590sm1892573eec.19.2026.12.15.13.00.59
+        (version=TLS1_3 cipher=TLS_CHACHA20_POLY1305_SHA256 bits=256/256);
+        Tue, 15 Dec 2026 13:01:00 -0800 (PST)
+From: Yifan Feng <evanfengff@gmail.com>
+To: Namjae Jeon <linkinjeon@kernel.org>,
+	Hyunchul Lee <hyc.lee@gmail.com>
+Cc: DaeMyung Kang <charsyam@gmail.com>,
+	Baolin Liu <liubaolin12138@163.com>,
+	ntfs@lists.linux.dev,
+	linux-fsdevel@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	Yifan Feng <evanfengff@gmail.com>
+Subject: [PATCH v2] ntfs: apply the mount options of a remount
+Date: Tue, 15 Dec 2026 13:00:57 -0800
+Message-Id: <20261215210057.38494-1-evanfengff@gmail.com>
+X-Mailer: git-send-email 2.39.3 (Apple Git-146)
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -87,158 +99,180 @@ List-Subscribe: <mailto:linux-kernel+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
-Mime-Version: 1.0
-Content-Transfer-Encoding: quoted-printable
-Content-Type: text/plain; charset=UTF-8
-Date: Tue, 15 Dec 2026 22:00:23 +0100
-Message-Id: <DNLLXIO2T1YG.3EABOPVNM1PWZ@9elements.com>
-Cc: "Jean-Marie Verdun" <verdun@hpe.com>, "Nick Hawkins"
- <nick.hawkins@hpe.com>, "Philipp Zabel" <p.zabel@pengutronix.de>, "Rob
- Herring" <robh@kernel.org>, "Krzysztof Kozlowski" <krzk+dt@kernel.org>,
- "Conor Dooley" <conor+dt@kernel.org>, "Andrew Lunn"
- <andrew+netdev@lunn.ch>, "David S. Miller" <davem@davemloft.net>, "Eric
- Dumazet" <edumazet@kernel.org>, "Jakub Kicinski" <kuba@kernel.org>, "Paolo
- Abeni" <pabeni@redhat.com>, "Heiner Kallweit" <hkallweit1@gmail.com>,
- "Marcello Sylvester Bauer" <marcello.bauer@9elements.com>, "Russell King"
- <linux@armlinux.org.uk>, "Tan Siewert" <tan.siewert@9elements.com>,
- <devicetree@vger.kernel.org>, <linux-kernel@vger.kernel.org>,
- <netdev@vger.kernel.org>
-Subject: Re: [PATCH net-next v3 3/5] dt-bindings: net: add HPE GXP UMAC
- Ethernet controller
-From: "Michal Gorlas" <michal.gorlas@9elements.com>
-To: "Conor Dooley" <conor@kernel.org>
-X-Mailer: aerc 0.22.0
-References: <20261215-umac-v3-0-8197af91cffb@9elements.com>
- <20261215-umac-v3-3-8197af91cffb@9elements.com>
- <20261215-hardened-wilt-936ef44e4a49@spud>
-In-Reply-To: <20261215-hardened-wilt-936ef44e4a49@spud>
+MIME-Version: 1.0
+Content-Transfer-Encoding: 8bit
 
-On Tue Dec 15, 2026 at 8:20 PM CET, Conor Dooley wrote:
-> On Tue, Dec 15, 2026 at 02:56:06PM +0100, Michal Gorlas wrote:
->> From: Marcello Sylvester Bauer <marcello.bauer@9elements.com>
->>=20
->> Add device tree bindings for the HPE GXP UMAC Ethernet controller and
->> its associated MDIO bus. The GXP SoC is used as the BMC in HPE ProLiant
->> Gen10 and Gen11 servers.
->>=20
->> The GXP includes two UMAC Ethernet controllers:
->> - One connected to an external PHY for dedicated BMC management
->> - One using NC-SI for sideband communication with the host NIC
->>=20
->> The UMAC reaches an external SGMII PHY through an internal SGMII PCS,
->> accessed through a Clause 22 register on a UMAC MDIO bus.
->>=20
->> The PCS sits on the NC-SI UMAC's MDIO bus, which shares that UMAC's rese=
-t.
->>=20
->> Signed-off-by: Marcello Sylvester Bauer <marcello.bauer@9elements.com>
->> Co-developed-by: Michal Gorlas <michal.gorlas@9elements.com>
->> Signed-off-by: Michal Gorlas <michal.gorlas@9elements.com>
->> ---
->>  .../devicetree/bindings/net/hpe,gxp-umac.yaml      | 156 ++++++++++++++=
-+++++++
->>  1 file changed, 156 insertions(+)
->>=20
->> diff --git a/Documentation/devicetree/bindings/net/hpe,gxp-umac.yaml b/D=
-ocumentation/devicetree/bindings/net/hpe,gxp-umac.yaml
->> new file mode 100644
->> index 000000000000..9cde099faaea
->> --- /dev/null
->> +++ b/Documentation/devicetree/bindings/net/hpe,gxp-umac.yaml
->> @@ -0,0 +1,156 @@
->> +# SPDX-License-Identifier: (GPL-2.0-only OR BSD-2-Clause)
->> +%YAML 1.2
->> +---
->> +$id: http://devicetree.org/schemas/net/hpe,gxp-umac.yaml#
->> +$schema: http://devicetree.org/meta-schemas/core.yaml#
->> +
->> +title: HPE GXP UMAC Ethernet Controller
->> +
->> +maintainers:
->> +  - Marcello Sylvester Bauer <marcello.bauer@9elements.com>
->> +
->> +description:
->> +  The HPE GXP SoC includes two UMAC ethernet controllers for BMC
->> +  network connectivity. One is typically connected to an external
->> +  Marvell PHY for dedicated management and the other uses NCSI
->> +  for sideband communication with the host NIC.
->> +
->> +allOf:
->> +  - $ref: ethernet-controller.yaml#
->> +  - if:
->> +      required:
->> +        - use-ncsi
->> +    then:
->> +      properties:
->> +        phy-mode: false
->> +        phy-handle: false
->> +        pcs-handle: false
->> +    else:
->> +      required:
->> +        - phy-mode
->> +        - phy-handle
->> +        - pcs-handle
->
-> Please move this allOf down the bottom, before the example. Only when
-> something is just doing an include does the allOf appear at the top of
-> the file.
->
+A remount parses its options into a new struct ntfs_volume, which
+ntfs_reconfigure() never reads.  So a remount accepts every option and
+applies none of them:
 
-Will do.
+  # mount -t ntfs /dev/vda /mnt
+  # mount -o remount,uid=1000,windows_names /dev/vda /mnt
+  # grep -c 'uid=1000.*windows_names' /proc/mounts
+  0
+  # touch /mnt/PRN
+  # ls /mnt
+  PRN
 
->> +
->> +properties:
->> +  compatible:
->> +    const: hpe,gxp-umac
->> +
->> +  reg:
->> +    maxItems: 1
->> +
->> +  interrupts:
->> +    maxItems: 1
->> +
->> +  resets:
->
-> No clocks?
->
+Record which options a remount names and copy those to the volume at
+the end of ntfs_reconfigure().  The other options keep their value.
+uid, gid and the masks then apply to the inodes that are read after
+the remount.
 
-No. The only clock (TX clock selection) is handled through UMAC's
-config register (UMAC_CFG_GTX_CLK_EN/UMAC_CFG_TX_CLK_EN).
+The character set and the case sensitivity cannot change while the
+volume is mounted.  Accept them with the value in use, which mount(8)
+passes on every remount, and refuse another value, as
+streams_interface and mft_zone_multiplier do.
 
->> +    maxItems: 1
->> +    description:
->> +      Reset line of the UMAC block. The line also includes UMAC's MDIO =
-controller.
->> +
->> +  phy-handle:
->> +    description: Reference to the external PHY
->> +
->> +  phy-mode:
->> +    const: sgmii
->> +
->> +  phy-connection-type: false
->> +
->> +  fixed-link: false
->> +
->> +  managed: false
->> +
->> +  pcs-handle:
->> +    maxItems: 1
->> +    description: Phandle to the internal SGMII PCS
->> +
->> +  use-ncsi:
->
-> Missing a vendor prefix.
+Fixes: 6251f0b0de7d ("ntfs: update super block operations")
+Signed-off-by: Yifan Feng <evanfengff@gmail.com>
+---
+v2: apply only the options that the remount names, as ext4 does. v1
+copied the options of the volume into the context when it was created
+and installed all of them, so a context made with fspick() before
+another remount undid that remount (found by DaeMyung Kang).
+v1: https://lore.kernel.org/r/20261214223409.44282-1-evanfengff@gmail.com
 
-Will move it up to the ethernet-controller.yaml as a separate
-patch.
+On ntfs-next (edf49e2d1190). Tested in QEMU (arm64) as v1 was, with the
+same results, and with the case of the review for 15 options: the
+option of the other remount stays (with v1 it was lost). Also on a
+kernel with KASAN and lockdep: no report.
+Found and written with the help of an AI coding assistant.
 
->
-> pw-bot: changes-requested
->
-> Cheers,
-> Conor.
->
+ fs/ntfs/super.c  | 70 ++++++++++++++++++++++++++++++++++++++++++++++++
+ fs/ntfs/volume.h |  2 ++
+ 2 files changed, 72 insertions(+)
 
-Best,
-Michal
+diff --git a/fs/ntfs/super.c b/fs/ntfs/super.c
+index 1e60d68e376d..f482a492c655 100644
+--- a/fs/ntfs/super.c
++++ b/fs/ntfs/super.c
+@@ -168,6 +168,14 @@ static int ntfs_parse_param(struct fs_context *fc, struct fs_parameter *param)
+ 		break;
+ 	case Opt_nls:
+ 	case Opt_charset:
++		if (fc->purpose == FS_CONTEXT_FOR_RECONFIGURE) {
++			if (!strcmp(param->string,
++				    NTFS_SB(fc->root->d_sb)->nls_map->charset))
++				break;
++			ntfs_warning(fc->root->d_sb,
++				     "Cannot change iocharset on remount.");
++			return -EINVAL;
++		}
+ 		if (vol->nls_map)
+ 			unload_nls(vol->nls_map);
+ 		vol->nls_map = load_nls(param->string);
+@@ -292,19 +300,70 @@ static int ntfs_parse_param(struct fs_context *fc, struct fs_parameter *param)
+ 		return -EINVAL;
+ 	}
+ 
++	if (fc->purpose == FS_CONTEXT_FOR_RECONFIGURE)
++		__set_bit(opt, &vol->remount_opts);
+ 	return 0;
+ }
+ 
++static const struct {
++	u8 opt;
++	u8 flag;
++} ntfs_flag_options[] = {
++	{ Opt_show_sys_files, NV_ShowSystemFiles },
++	{ Opt_show_meta, NV_ShowSystemFiles },
++	{ Opt_sys_immutable, NV_SysImmutable },
++	{ Opt_nohidden, NV_ShowHiddenFiles },
++	{ Opt_hide_dot_files, NV_HideDotFiles },
++	{ Opt_check_windows_names, NV_CheckWindowsNames },
++	{ Opt_discard, NV_Discard },
++	{ Opt_disable_sparse, NV_DisableSparse },
++	{ Opt_native_symlink, NV_NativeSymlinkRel },
++	{ Opt_symlink, NV_SymlinkNative },
++};
++
++static void ntfs_apply_options(struct ntfs_volume *vol,
++			       const struct ntfs_volume *new)
++{
++	unsigned long opts = new->remount_opts;
++	int i;
++
++	if (opts & BIT(Opt_uid))
++		vol->uid = new->uid;
++	if (opts & BIT(Opt_gid))
++		vol->gid = new->gid;
++	if (opts & (BIT(Opt_umask) | BIT(Opt_fmask)))
++		vol->fmask = new->fmask;
++	if (opts & (BIT(Opt_umask) | BIT(Opt_dmask)))
++		vol->dmask = new->dmask;
++	if (opts & BIT(Opt_errors))
++		vol->on_errors = new->on_errors;
++	if (opts & BIT(Opt_preallocated_size))
++		vol->preallocated_size = new->preallocated_size;
++	for (i = 0; i < ARRAY_SIZE(ntfs_flag_options); i++) {
++		if (opts & BIT(ntfs_flag_options[i].opt))
++			assign_bit(ntfs_flag_options[i].flag, &vol->flags,
++				   test_bit(ntfs_flag_options[i].flag,
++					    &new->flags));
++	}
++}
++
+ static int ntfs_sync_volume_dirty_state(struct ntfs_volume *vol);
+ 
+ static int ntfs_reconfigure(struct fs_context *fc)
+ {
+ 	struct super_block *sb = fc->root->d_sb;
+ 	struct ntfs_volume *vol = NTFS_SB(sb);
++	struct ntfs_volume *new = fc->s_fs_info;
+ 	int err;
+ 
+ 	ntfs_debug("Entering with remount");
+ 
++	if (new->remount_opts & (BIT(Opt_case_sensitive) | BIT(Opt_nocase)) &&
++	    NVolCaseSensitive(new) != NVolCaseSensitive(vol)) {
++		ntfs_warning(sb, "Cannot change case sensitivity on remount.");
++		return -EINVAL;
++	}
++
+ 	err = sync_filesystem(sb);
+ 	if (err) {
+ 		ntfs_warning(sb, "Failed to sync the filesystem.");
+@@ -415,6 +474,17 @@ static int ntfs_reconfigure(struct fs_context *fc)
+ 		}
+ 	}
+ 
++	ntfs_apply_options(vol, new);
++	if (fc->sb_flags & SB_POSIXACL)
++		sb->s_flags |= SB_POSIXACL;
++	if (NVolDisableSparse(vol))
++		vol->preallocated_size = 0;
++	if (NVolDiscard(vol) && !bdev_max_discard_sectors(sb->s_bdev)) {
++		ntfs_warning(sb,
++			"Discard requested but device does not support discard.  Discard disabled.");
++		NVolClearDiscard(vol);
++	}
++
+ 	ntfs_debug("Done.");
+ 	return 0;
+ }
+diff --git a/fs/ntfs/volume.h b/fs/ntfs/volume.h
+index ed5c0ccb9cd9..6374c0b37820 100644
+--- a/fs/ntfs/volume.h
++++ b/fs/ntfs/volume.h
+@@ -93,6 +93,7 @@
+  * @lcn_empty_bits_per_page: Number of empty bits per page in the LCN bitmap.
+  * @precalc_work: Work structure for background pre-calculation tasks.
+  * @preallocated_size: reallocation size (in bytes).
++ * @remount_opts: Options named by a remount, one bit for each Opt_* value.
+  */
+ struct ntfs_volume {
+ 	struct super_block *sb;
+@@ -167,6 +168,7 @@ struct ntfs_volume {
+ 	unsigned int *lcn_empty_bits_per_page;
+ 	struct work_struct precalc_work;
+ 	loff_t preallocated_size;
++	unsigned long remount_opts;
+ };
+ 
+ /*
+
+base-commit: edf49e2d1190c50c0a1315cc1fc8171fee415648
+-- 
+2.39.3 (Apple Git-146)
+
