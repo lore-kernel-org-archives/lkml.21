@@ -1,92 +1,89 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=148.163.156.1
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.177
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797358143;
-	b=JLIdxUgic5bSk4rZpxLX9/iEquMod13yc/6zQVZL+W9juxNyaulRx8pAiaN2hq+xr8BO
-	 KY/yXaKU+AsZxKShsCbaBCyJ8J8FNn9N0OQ8xvuCsb7wFmVkZHLu4SV1VD3tbWjFTFKVb
-	 N6JoFLoL/Frv/H3UWkFx3s1fpnO1KBZ8DZirW4dZ1X9WSsqU+5RO0qh4GbTMEy97QO748
-	 G/i9HxuPJoTurDeHqqV0qWJQnD6si/bkh2Nck59TW4BtoOiP9MIfsvEqUZYzgNvk+JEHA
-	 Z50cBXv9GHvFbldOogrR1H2BDlRULir2KmtEVevZ1rfqcKKJJzLSXW95ExEUPeJ7C+A==
+	t=1797358164;
+	b=mQc7Ig9F5fuM2AtjR3hgHuyGGXqWbIB2B1zgrqbUN+cSWYl5Dy2w6qy7m603lBmwR7F4
+	 5EruiIZFFk4ntSvQgeCD0TL5a5qQrasIWlMFINnWNkDPov0GeAmFe8LB5SIAtICoZ2g4S
+	 /NtEi+Y7bgbvlcyDbfR5FYn2y3cXNe0wLLMrWmO4cnuuLE6i09EemLLz86NgJwbBYCYgY
+	 rdsR97WkKDg4NM2dFiIfJQ2zMWBS0Gqw/wgM/GdssxexWFlyJ8OJYI7EqNB+ASApedEMD
+	 99Yi3HyoiAdfydeDC5gOA5sg4RE/84nzZcSkhGnoWNyQCQq/6pfbhtGn0f9rVXLw5VA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797358143;
-	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:Received:
-	 Received:Received:Received:Received:From:To:Cc:Subject:Date:
-	 Message-Id:X-Mailer:MIME-Version:Content-Transfer-Encoding:
-	 X-TM-AS-GCONF:X-Proofpoint-Reinject:X-Proofpoint-Spam-Info:
-	 X-Proofpoint-GUID:X-Authority-Analysis:X-Proofpoint-ORIG-GUID:
-	 X-Proofpoint-Spam-Details-Enc:X-Proofpoint-Virus-Version:
-	 X-Proofpoint-Spam-Details;
-	bh=MkiIZ3P6yJ5XxU9D6EDsTnvi1MycFyosArf8jaPgL0A=;
-	b=sMY1pU0BsLQXxJi4Qoz55HK/m8k8E8nvBMOxtgTZYFE2ezACieDD5xB2SWE1F/jPbi3y
-	 YMJUUWum5XaV9glOFFDljumrYvxreKlz8NVdVtJFdKLl8dQMMLaRYwHKNlbnEMEb9iTN1
-	 25OpmEpiLGhnLwKwxBUB8iAb/pHEzRfVd7W9hF1i76pC/Gy1e11out5RuebjsHmQa61qj
-	 kPpEzRrT8wWN2FtToMjdAFVIejhvI4EZPsI15l3kNXeY7gnZgrUxz78tALqpkybW4RECc
-	 v2/Yz3q3+SJACG6kIi7oGSXt3KwPNgZjLYvkwhy+tXXl51sQ74ytfdICUovUme+XGTQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797358164;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:Subject:Date:Message-Id:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key;
+	bh=bfyF2qYg6Xi7SZrc6peuIAn/h7/o1iTlAXD0m4mHbeI=;
+	b=UmcG/wKLIl/2uhIUKDQ1X+6Zx/TV7VZGuPxV+W1sQ5IFR7rCoPopFeWvxYPxNQ5PZ1n1
+	 xRj6Be+QWJa3G4WHhXjKjoCuptOOKxMjCpSCKPBzIdK5Pz6MYeBwCF8ESRj8/OOH3DXtP
+	 DQQm6leHl3m9FaZMfMmw3NMK+NGl9S07DLrVTbUjkUHv5QYgzlDtAXXlsl3F516J9ZFdx
+	 Y3zkM9mDqh+kEPAbld6krM+M0nQhyxyRuecI/D9mDfzd6kODPyEtR7ycqDmkHyQ96F80Q
+	 HTBGQBnIK5iPfvIZFxaezT2njzaJEYVRAfAiUVbXCOiNh25gaXi2p9J7P6aZ9bYUA2g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.ibm.com;
-	spf=pass smtp.mailfrom=linux.ibm.com;
-	dkim=pass header.d=ibm.com header.i=@ibm.com header.a=rsa-sha256 header.s=pp1 header.b="pFI/hxkX";
-	arc=none smtp.remote-ip=148.163.156.1
-Received: from mx0a-001b2d01.pphosted.com (mx0a-001b2d01.pphosted.com [148.163.156.1])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b="h+J3le/i";
+	arc=none smtp.remote-ip=209.85.128.177
+Received: from mail-yw1-f177.google.com (mail-yw1-f177.google.com [209.85.128.177])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E6F3A606A31F;
-	Tue, 15 Dec 2026 18:09:02 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E6F3A606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.ibm.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.ibm.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3E0A6606A31F
+	for <linux-kernel@vger.kernel.org>; Tue, 15 Dec 2026 18:09:23 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3E0A6606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=ibm.com header.i=@ibm.com header.a=rsa-sha256 header.s=pp1 header.b=pFI/hxkX
-Received: from pps.filterd (m0353729.ppops.net [127.0.0.1])
-	by mx0a-001b2d01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BFH0TKn3677581;
-	Tue, 15 Dec 2026 18:08:40 GMT
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=ibm.com; h=cc
-	:content-transfer-encoding:date:from:message-id:mime-version
-	:subject:to; s=pp1; bh=MkiIZ3P6yJ5XxU9D6EDsTnvi1MycFyosArf8jaPgL
-	0A=; b=pFI/hxkXcYLsfbzk8Z7mf0RDs9XDSUrSWpva4cNq4VI44rp1KcCZ/P1HK
-	Fb78RiyivLPpewDRdkErWZ0HHcbsS8QJV65OpyTIpW4kWvbcO76wXWR1f3TRJ2EZ
-	g0DourLe2kVqsZIP2yaHCRnTpv2rneFmBUOQKANO/Ju0UBCFTJ6cA5ruVk0RJ0sq
-	czO1AmSETGU7KSUaa5em5t9wZ/MEs/4xpeu4egB21NfV3w9220giyX3F7EwB1waV
-	GHJpN4dXXhDcNW3Si/gm4DMIjl27T/PGyAEzvpS5CfWiBRrs4HyLeh3hlEjkaCVL
-	0h8FMhHrmwxMhiPi7sGbBZNcdJ9TQ==
-Received: from ppma23.wdc07v.mail.ibm.com (5d.69.3da9.ip4.static.sl-reverse.com [169.61.105.93])
-	by mx0a-001b2d01.pphosted.com (PPS) with ESMTPS id 4jgyemh7q5-1
-	(version=TLSv1.3 cipher=TLS_AES_256_GCM_SHA384 bits=256 verify=NOT);
-	Tue, 15 Dec 2026 18:08:39 +0000 (GMT)
-Received: from pps.filterd (ppma23.wdc07v.mail.ibm.com [127.0.0.1])
-	by ppma23.wdc07v.mail.ibm.com (8.18.1.11/8.18.1.11) with ESMTP id 6BFH4eCI3889765;
-	Tue, 15 Dec 2026 18:08:38 GMT
-Received: from smtprelay04.wdc07v.mail.ibm.com ([172.16.1.71])
-	by ppma23.wdc07v.mail.ibm.com (PPS) with ESMTPS id 4jhj3h2qgf-1
-	(version=TLSv1.2 cipher=ECDHE-RSA-AES256-GCM-SHA384 bits=256 verify=NOT);
-	Tue, 15 Dec 2026 18:08:38 +0000 (GMT)
-Received: from smtpav03.wdc07v.mail.ibm.com (smtpav03.wdc07v.mail.ibm.com [10.39.53.230])
-	by smtprelay04.wdc07v.mail.ibm.com (8.14.9/8.14.9/NCO v10.0) with ESMTP id 6BFI8bXW41746924
-	(version=TLSv1/SSLv3 cipher=DHE-RSA-AES256-GCM-SHA384 bits=256 verify=OK);
-	Tue, 15 Dec 2026 18:08:37 GMT
-Received: from smtpav03.wdc07v.mail.ibm.com (unknown [127.0.0.1])
-	by IMSVA (Postfix) with ESMTP id 7372F5805F;
-	Tue, 15 Dec 2026 18:08:37 +0000 (GMT)
-Received: from smtpav03.wdc07v.mail.ibm.com (unknown [127.0.0.1])
-	by IMSVA (Postfix) with ESMTP id 6226B5805C;
-	Tue, 15 Dec 2026 18:08:28 +0000 (GMT)
-Received: from localhost.localdomain (unknown [9.124.220.75])
-	by smtpav03.wdc07v.mail.ibm.com (Postfix) with ESMTP;
-	Tue, 15 Dec 2026 18:08:28 +0000 (GMT)
-From: Athira Rajeev <atrajeev@linux.ibm.com>
-To: peterz@infradead.org, mingo@redhat.com, acme@kernel.org, jolsa@kernel.org,
-        adrian.hunter@intel.com, james.clark@linaro.org, tmricht@linux.ibm.com,
-        maddy@linux.ibm.com, irogers@google.com, namhyung@kernel.org,
-        leo.yan@arm.com, kan.liang@linux.intel.com, ravi.bangoria@amd.com,
-        mark.rutland@arm.com
-Cc: linux-kernel@vger.kernel.org, linux-perf-users@vger.kernel.org,
-        linuxppc-dev@lists.ozlabs.org, atrajeev@linux.ibm.com,
-        hbathini@linux.vnet.ibm.com, tejas05@linux.ibm.com,
-        tshah@linux.ibm.com
-Subject: [RFD] powerpc/perf: saving the PowerVM hypervisor hardware trace into perf.data with an AUX area PMU ("hvtrace")
-Date: Tue, 15 Dec 2026 23:36:30 +0530
-Message-Id: <20261215180630.85159-1-atrajeev@linux.ibm.com>
-X-Mailer: git-send-email 2.39.5 (Apple Git-154)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=h+J3le/i
+Received: by mail-yw1-f177.google.com with SMTP id 00721157ae682-8b2d14968c9so12165737b3.0
+        for <linux-kernel@vger.kernel.org>; Tue, 15 Dec 2026 10:09:22 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1797358162; x=1797962962; darn=vger.kernel.org;
+        h=cc:to:content-transfer-encoding:content-type:mime-version
+         :message-id:date:subject:from:from:to:cc:subject:date:message-id
+         :reply-to:content-type;
+        bh=bfyF2qYg6Xi7SZrc6peuIAn/h7/o1iTlAXD0m4mHbeI=;
+        b=h+J3le/iO8wT/iFjd4GgcsyFstyy5BOU91Zp487ZkLYfl5Dl9xkf5XwkFVViJo3LfL
+         wR4raD11ccOSJKVIcbO56lqYOG7aWXtpLQ7ukNCY/wmaHNnS2X3lyeEyXaAUFEdZinAF
+         rARb2jEjSLh9xYevQi1FxOJN1QI6EDbGcqRn2BbqFyi0nnd/BX3MGswtz6bbEZrQPKvL
+         JAxQwYc8njdOsDwv75ZeNppWH+c/A0jOfRvJUKCUfnTBbAyMIN2Pe6GBjjGb4NALS9dY
+         pBcK5pkOq5D6MMlQvp4lw4STsCaPpm2mkiSmGCDfL5BU26R6cAVqdEbLOz5TS3sJ8XlR
+         +V2g==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797358162; x=1797962962;
+        h=cc:to:content-transfer-encoding:content-type:mime-version
+         :message-id:date:subject:from:x-gm-gg:x-gm-message-state:from:to:cc
+         :subject:date:message-id:reply-to:content-type;
+        bh=bfyF2qYg6Xi7SZrc6peuIAn/h7/o1iTlAXD0m4mHbeI=;
+        b=TWnvUDn1Ue0GdBd0fvCCSWKs+OHbm8JN/lKGNiR9tV29pWitFsrxKDbnEk1ALXynS7
+         rDTGF4T8zOcRCqK9dRKXiW1p+4oVsHL8P2tqIPMNWR+bNdF6fQYwNzQWgb85Q8umk1Gr
+         ZOPkdqo19uyDjx8fDB70derzGdIPnZgJyRM1A1rgU2L/JE9BWQQSoBnaxtLodFO2YQuJ
+         eRuzvgBJ0RrlOt0OpIVYeJ0RnugjXBRsn0bqz1nWFAfS1d1AQW5c8vbZ5s2xMSE3dOlK
+         gbrZWTiq+Uij43y3e37k4OwEmcaSCm7R8SdxT2LeC9MED3W/JZ4yBsIRj4qoc0j6mSko
+         lUsw==
+X-Forwarded-Encrypted: i=1; AL+hErEs5wdjgIP1x9+CAryPPUpcANSbvseYhwtyfYcX7tWlhAE3oGHWlxM5856a9yUAKIl2lQbgabmr8BPOFIs=@vger.kernel.org
+X-Gm-Message-State: AB4q+uHML00qpnltuYN33EpBCvHTw/sUK23D+Dtu/LsShKPBXDwHFuzU
+	LCuWWDcjEvUVrMtV1SQ3dplaoQbKZWZFXVJMt34LwNhQFdSnwzn94PVv
+X-Gm-Gg: AZFdTZc4gBMewV18AIwI8aczpncojJ7nokgjYv4kJN+FPAt93fDfcHTYqIiIKmOKkcV
+	vXKwbzg5XiTGIvgo4TpJ+os7qJ1qdfJjKpmwYaVQUqIBXbRAVXiSq1SCi0jR2F1uYa9IND5xm5b
+	7HEqafasJsWtEysbORa55vGNXEJe0ixVuN2GaC0RV+XrLfJ7tpyVXLzRhfuw6Tj8tcflmZxs56z
+	iHoz6r4A3duhqfh1r1DUPfCUQazO/NDAYaqWScK6Q7tn6Pif0YcmjNTfyLuPgXnl9hajn6v4jzT
+	o/UyoGzeu8BGRXBxloqGeEGRtEpgjkjz10hJlnoPBgiwjOpDpUEK0GmukO2yzZ/EEbarhgIltxf
+	WryCKVSqbxtI84B8BZoWhMeC3zY4Axxn3AJF2meu8UHEgT5gCpbWol6qD5ih9DT8D6oUE9cw29Q
+	4E1QyBwjV0L0PUc1qAB156TpzdLsYk70FwQSY6MFIpPZmgKIKzXsOnu++Bk/mIn7v3HB7IyChK9
+	pNNowNgyJmAHfip/g312+p0Kv3vfQsohMZAnzAezud1r0ME3/qUFAmFfJD/oZsbVSCoEBiJYfF7
+	aH77vDfFJNTGVUzNuthTg1Uxwqr2zG9UWyLWeW+3ejwvG0jcf0lmsiGntZ75973FygRxEavDflS
+	7rrhBeDQ8f8FQUN1jErnY6Q9p1evZUP82rAgFBOsurGurCqMfkUbUeTeM/JWmQyc=
+X-Received: by 2002:a05:690c:39a:b0:8ac:b167:4877 with SMTP id 00721157ae682-8b7775d43aamr38116167b3.36.1797358161800;
+        Tue, 15 Dec 2026 10:09:21 -0800 (PST)
+Received: from localhost ([2600:1702:7a90:6f9f:66f3:d5d6:2d12:d460])
+        by smtp.gmail.com with ESMTPSA id 00721157ae682-8b7a81b5460sm12660917b3.0.2026.12.15.10.09.20
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Tue, 15 Dec 2026 10:09:20 -0800 (PST)
+From: Matt Turner <mattst88@gmail.com>
+Subject: [PATCH v6 0/5] drm/amdgpu: devcoredump and reset fixes
+Date: Tue, 15 Dec 2026 13:09:19 -0500
+Message-Id: <20261215-amdgpu-devcoredump-fixes-v6-0-c26b64697cb3@gmail.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -96,432 +93,197 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 8bit
-X-TM-AS-GCONF: 00
-X-Proofpoint-Reinject: loops=2 maxloops=12
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjE1MDA3MSBTYWx0ZWRfXxIhlHdLmG1K1
- dCT0wCPRP6syF8L8zXpu/1ilzvn4mhARtaAgkALcUQxE9tanfWO+f7B+9dcs+Q7RRc8q/3upDAg
- wHmnpf/RPuW2TOoSDhhXBLwP8bOT1xY=
-X-Proofpoint-GUID: LnJCQ8xtVQdT8J2_eghi-Q0dqIm0fdQo
-X-Authority-Analysis: v=2.4 cv=Z4N5j3RA c=1 sm=1 tr=0 ts=6b218228 cx=c_pps
- a=3Bg1Hr4SwmMryq2xdFQyZA==:117 a=3Bg1Hr4SwmMryq2xdFQyZA==:17
- a=pUM-KoujPXoA:10 a=VkNPw1HP01LnGYTKEx00:22 a=RnoormkPH1_aCDwRdu11:22
- a=uAbxVGIbfxUO_5tXvNgY:22 a=VwQbUJbxAAAA:8 a=VnNF1IyMAAAA:8 a=NEAV23lmAAAA:8
- a=pVIXnU3BdFjo8-3jfroA:9
-X-Proofpoint-ORIG-GUID: AGHI5M7gv9phqlgYSIeW3PkcRiwU1f2y
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjE1MDA3MSBTYWx0ZWRfXxufN+QQ+KBvn
- wyQBZHOwI8JhkrDd7sgoPwhYNZvYKKq+T+85BPVwp5g5IUGDS8LnyeHA8/21aTeQ7H10TS047mG
- anchHSmzFBZQUtaB99BT9RjellFDugoWDu7Yp4SkDY7CIxha9mYV7biBc29QG9RjFsEWVA6HOPl
- GeWf10/iT3NGDyZlcgyahMfK2x2r4QitAhnULS3upzIAtSyubVH10FvBCjjlcmXtaXmfvvBgt6P
- r679J6dgAYEtxhFwgtNnMXh/M8AMYTMfz0MO2CNSvTNlt7NWAP6tX+FyEgleZqWZNF1nI87i8sM
- 6psfUpuphO//LFfnfoMB1dgnoJYCFl1lJpBk1Qqc3+k12AozA9w+5z0Q7oSt2ZFIv79cE47Ukt4
- KDGNlJec6s1/KuMTQKSRKba0E407DllLkYVqOY2wMknajpp9yRJXADavlZuoR8cvkHKiyh6A21z
- AIb5Li2aCZG2pTaLGdw==
-X-Proofpoint-Virus-Version: vendor=baseguard
- engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
- definitions=2026-12-15_03,2026-12-14_01,2025-10-01_01
-X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
- lowpriorityscore=0 clxscore=1011 malwarescore=0 phishscore=0 adultscore=0
- suspectscore=0 impostorscore=0 priorityscore=1501 spamscore=0 bulkscore=0
- classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
- reason=mlx scancount=1 engine=8.22.0-2612040000 definitions=main-2612150071
-
-RFD: saving the PowerVM hypervisor hardware trace into perf.data
-     with an AUX area PMU ("hvtrace")
-================================================================
-
-Date:  2026-12-15
-State: discussion
-
-Sorry for the long mail. I had already posted this work as a series that
-went up to V5, and the review of V5 raised valid design concerns
-(section 3). I followed up on those points in the V5 thread, but the
-discussion did not move forward from there. Looking at it again, I felt
-that the context is hard to follow from the V5 thread alone, and that a
-V6 on top of it would not make that easier. So instead of posting a V6,
-I thought it would be better to summarise the design with an RFD, and to
-explain the details in one place: the problem, what review said, the
-proposed design, and the feedback I am requesting.
-
-1. Summary
-==========
-
-On powerpc, the hypervisor keeps a hardware trace (HTM) per nest target
-(node, chip) and per core target (node, chip, core). The only way to read
-it is the H_HTM hcall, and only after the trace has been stopped. Today a
-user does this by hand through the htmdump debugfs files, one target at a
-time, and gets one raw file per target.
-
-This RFD asks whether the following design is acceptable, and for
-agreement on its user-visible interface, before the ABI is submitted: a
-perf PMU, "hvtrace", that runs the whole sequence (configure, start,
-stop, dump, deconfigure) for several targets from one "perf record"
-session, and writes the dumped data into the AUX area, so that it ends
-up in perf.data.
-
-A session is one event group. perf adds a "session event" as the group
-leader; it owns the AUX area. Every other member names one target.
-
-Example usage would be:
-
-  perf record -a \
-     -e hvtrace/htm_type=1,nodeindex=0,nodalchipindex=0/ \
-     -e hvtrace/htm_type=2,nodeindex=0,nodalchipindex=0,coreindexonchip=3/ \
-     -- ./workload
-  [ hvtrace: trace stopped, saving it ]
-  [ hvtrace: 2 of 2 targets saved, 536870912 bytes ]
-
-Two series will follow after this discussion: the kernel side
-(arch/powerpc only) and the perf tools side. The tools series changes
-generic perf record code, so that part needs review from the perf
-maintainers.
-
-2. Background and the problem
-=============================
-
-H_HTM has five operations, used in this order for each target:
-
-  1. CONFIGURE the target.
-  2. START tracing.
-  3. STOP tracing (after the workload of interest).
-  4. DUMP_DATA, repeatedly: each call copies one chunk (offset, physical
-     address, size) and returns H_PARTIAL while more remains, H_SUCCESS
-     for the last chunk. The hcall does not say how much of the last chunk
-     is valid.
-  5. DECONFIGURE.
-
-The hypervisor keeps the hardware trace in a private region of 32 MB to
-8 GB per target, and the only way to read it is the hcall. The partition
-cannot map the trace region, so the data has to be copied out and stored.
-The targets are hardware units, not CPUs. The aim is the normal perf
-workflow: one "perf record" starts the trace, waits for a workload, stops
-the trace and saves every target's data in one perf.data.
-
-What needs to be handled via perf:
-
-  - perf events are scheduled per CPU; the traced units are not CPUs.
-  - The data only exists after the trace has stopped, but "perf record"
-    ends by disabling its events, and a PMU can write AUX data only while
-    its event is enabled. So the data has to be written after the trace
-    window is over and while an AUX event is still enabled.
-  - Each target has its own hardware buffer; a reader must tell them
-    apart in one stream.
-  - The hcalls sleep and may be busy for a period of time, and PMU
-    callbacks run with interrupts off.
-
-3. Earlier attempt, and what review said
-========================================
-
-An earlier series (V5) attempted to manage the hypervisor trace directly
-through existing PMU callbacks and perf counter interfaces:
-
-  - It invoked H_HTM hcalls directly inside PMU callbacks (such as
-    pmu->start(), pmu->stop() and pmu->read()).
-  - It used pmu->read() to stop hardware tracing on its first call and
-    used event->count as a flow-control flag to signal completion to
-    userspace.
-  - It mapped one target per CPU to schedule trace collection.
-  - It dumped trace chunks directly from the hardware allocated trace
-    buffer to the AUX buffer, without zeroed bounce buffers or stream
-    framing.
-
-  time --->
-
-  perf_event_open   pmu->start()           pmu->read() polling loop
-  (CONFIGURE)       (START hcall)          - 1st call: issues STOP hcall
-                    [Atomic / IRQs off!]   - loops DUMP_DATA hcall into AUX
-                                           - sets event->count as done flag
-                                           [Sleeping hcalls in atomic ctx!]
-      |                  |                              |
-      v                  v                              v
-  ----+------------------+==============================+------------->
-                         |          tracing             |
-                                                        ^
-                                              pmu->read() drains &
-                                              signals via event->count
-
-Review feedback and analysis highlighted architectural issues:
-
-  - Breaking perf semantics: using pmu->read() to copy the trace data to
-    the AUX buffer, and event->count for flow control (rather than a real
-    counter) and trace draining, is not the standard perf ABI.
-  - Misuse of PMU callbacks: PMU callbacks run in atomic context with
-    interrupts disabled, whereas H_HTM hcalls can sleep or return busy
-    statuses requiring sleep-and-retry delays.
-  - CPU scaling limits: tying one target per CPU limits the number of
-    traced targets to the system CPU count.
-
-The V5 threads:
-
-  kernel series, cover letter and automated review:
-    https://lore.kernel.org/linux-perf-users/20260807143734.1224-1-atrajeev@linux.ibm.com/
-  tools series, review by Adrian Hunter:
-    https://lore.kernel.org/linux-perf-users/E6D386A3-2F22-44F3-A17D-600CD9379361@linux.ibm.com/
-
-4. The proposed design
-======================
-
-To address the review feedback, the proposed design restructures the PMU
-and tools around the standard perf AUX architecture:
-
-  1. Groups and AUX area: A synthetic "session event" acts as the group
-     leader and owns the AUX buffer, while member events specify the
-     hardware trace targets (up to 256 per session).
-  2. Asynchronous drain: All H_HTM hcalls are moved out of atomic PMU
-     callbacks into a dedicated workqueue item executing in process
-     context.
-  3. Standard AUX output and completion: AUX buffer writes happen from
-     the work item rather than inside pmu->read(), and completion is
-     signaled via in-band stream records instead of event->count flags.
-  4. Coordinated tools lifecycle: When recording stops, perf disables only
-     the target events while keeping the session event active; this
-     ensures the AUX-owning event remains enabled while the PMU drains
-     and writes trace data into the AUX buffer.
-  5. Framed stream format: Dumps are framed into self-describing records
-     with sequence numbers, lengths and CRC-32C checksums for integrity.
-
-  perf record (userspace)               hvtrace driver (kernel)
-  -----------------------               -----------------------
-
-  1. Setup
-     - Open session leader (AUX sink) -> Allocates session & bounce buffer
-     - Open target events (1..N)      -> Issues H_HTM(CONFIGURE) per target
-
-  2. Trace Window
-     - Enable event group             -> pmu->start() marks session running
-                                         Worker issues H_HTM(START)
-     - Workload runs...                  (Hypervisor traces hardware)
-
-  3. Stop & Drain
-     - Workload ends (or duration_ms)
-     - stop_trace() disables targets  -> Worker detects targets stopped:
-       (Session leader stays enabled)      Issues H_HTM(STOP) per target
-     - Polls AUX ring (drain_status)  -> Worker loops H_HTM(DUMP_DATA):
-                                           Frames DATA/END records
-                                           Pushes slices to AUX ring
-                                           Issues H_HTM(DECONFIGURE)
-                                         Worker writes SESSION_END
-     - Drains AUX data to perf.data
-     - Disables session leader        -> Closes session & frees buffers
-
-4.1 Events
-
-  config:0-7     htm_type         [ 0 session, 1 nest, 2 core ]
-  config:8-23    nodeindex
-  config:24-39   nodalchipindex
-  config:40-55   coreindexonchip  [ core targets only ]
-  config1:0-31   duration_ms      [ session event only, 0 = no limit ]
-  config1:32     nowrap           [ session event only ]
-
-event_init() rules: every event is opened on the CPU named in the PMU's
-cpumask attribute, with no task; frequency mode and inherit are refused;
-the caller must be perfmon_capable(). The session event must be a group
-leader, a target event a member of that group, opened before the group
-is first enabled. One session at a time (-EBUSY), at most 256 targets
-(-E2BIG), no target twice (-EEXIST).
-
-CONFIGURE is issued when a target event is opened, so a target that does
-not exist or is in use (for instance by htmdump) makes perf_event_open()
-fail, with an errno derived from the hcall status (H_STATE/H_BUSY ->
-EBUSY, H_PARAMETER/H_Pn -> EINVAL, H_AUTHORITY -> EPERM, H_FUNCTION and
-H_NOT_AVAILABLE -> EOPNOTSUPP).
-
-4.2 Trace window and workqueue lifecycle
-
-All sleeping H_HTM operations (START, STOP, DUMP_DATA, DECONFIGURE) run
-asynchronously in a per-CPU work item (system_percpu_wq) in process
-context. The PMU callbacks only update state flags and trigger the worker:
-
-  - Starting the trace: When the session event is scheduled in,
-    pmu->start() marks the session as running and queues the work item
-    via irq_work. The work item then issues the START hcall on every
-    configured target.
-  - Stopping the trace: When perf finishes recording (or when duration_ms
-    expires), perf disables the target events. The worker detects that
-    target events are disabled (event->state < INACTIVE) and issues the
-    STOP hcall for each target.
-  - Merely scheduled out: An event being temporarily scheduled out leaves
-    event->state as INACTIVE (not disabled), so the worker does not stop
-    tracing.
-  - Transition to drain: Once all targets are stopped, the worker
-    advances the session state to the DRAIN phase.
-
-4.3 Drain
-
-When every target has stopped, a work item bound to the session CPU dumps
-the targets one after the other:
-
-  for each target:
-      repeat:
-          zero the bounce buffer                (1 MB by default)
-          dump_data(bounce, size, offset)       may sleep
-          build a DATA record header, CRC the payload
-          copy header and payload into the AUX area, in transactions
-          of at most 256 KB, IRQs off, under a raw spinlock
-      until H_SUCCESS or an error
-      write the END record; DECONFIGURE the target
-  write the SESSION_END record
-
-Why the workqueue copies in short slices under a lock: The work item
-writes to the AUX buffer in transactions of at most 256 KB under aux_lock
-with IRQs disabled. If the perf core disables the session event,
-pmu->stop() runs asynchronously and must ensure that no AUX transaction
-remains open before the AUX buffer is freed. pmu->stop() only acquires
-aux_lock, clears the running flag, and returns. By having the workqueue
-copy in small 256 KB slices, pmu->stop() is held up for at most one
-slice, and subsequent copies are stopped immediately. The sleeping
-DUMP_DATA hcall executes outside the lock.
-
-Why the work runs on the session CPU: perf_aux_output_end() writes a
-PERF_RECORD_AUX to the session event's main ring buffer, which has one
-writer CPU.
-
-A ring that is never completely full: perf_aux_output_begin() disables
-the event if it finds no room. The driver writes only while more than a
-page is free, in units of 128 bytes, and otherwise looks again 1 ms later.
-
-5. The AUX stream format
-========================
-
-The AUX area contains a framed stream of records:
-
-  DATA..DATA END(t0)  DATA..DATA END(t1)  ...  END(tN-1)  SESSION_END
-
-  - DATA: Contains a 128-byte header (target index, offset, payload
-    length, sequence number, CRC-32C) followed by the raw trace payload.
-  - END: Marks completion of a target with its total byte count and
-    status.
-  - SESSION_END: Final record confirming all targets finished, carrying
-    session-wide record and byte totals.
-
-The stream is complete when a valid SESSION_END record is read matching
-the preceding totals. A truncated or corrupted stream is detected by
-header and payload CRCs. The raw trace data is saved in hardware format;
-decoding the hardware trace format itself is left to post-processing
-tools.
-
-6. perf tools side
-==================
-
-Three optional callbacks in struct auxtrace_record. A PMU without them
-sees no change:
-
-  int  (*stop_trace)(itr)     end the trace without disabling the AUX
-                              area event; 1 = data still to come
-  void (*aux_saved)(itr, cpu, data, len)
-                              called with each piece of AUX data after
-                              perf has written it to the output
-  enum auxtrace_drain (*drain_status)(itr)
-                              NONE, PENDING, DONE or FAILED
-
-"perf record", when told to stop, calls stop_trace(). For hvtrace,
-stop_trace() disables all target member events while keeping the AUX
-session leader event enabled. If data is still to come, perf record
-continues reading the ring buffers with a 100 ms poll timeout until
-drain_status() reports DONE or FAILED (or the user signals stop again),
-and only then disables the session leader event. During that time it
-reads the eventfd written by the signal handler so the poll does not
-return immediately. With no workload, a DONE before any stop signal
-(duration_ms) ends the recording; with a workload, perf stops it with
-SIGTERM without reporting SIGTERM as its own exit signal. If the trace
-data was not fully saved, perf record exits non-zero.
-
-The hvtrace support planned (tools/perf/arch/powerpc/util/hvtrace.c):
-
-  - system-wide only; no snapshot, sample or --threads mode
-  - adds hvtrace/htm_type=0/ unless the user gave one, makes it the group
-    leader and first in the list (the AUX area is mapped on the first
-    event of a CPU), pins it, sets aux_watermark to a quarter of the area
-  - default AUX area 64 MB, at least 4 pages
-  - sets freq=0 and sample_period=1 on every hvtrace event (avoids
-    per-tick frequency adjustment restarting the session event)
-  - stop_trace disables only the target events; aux_saved feeds the
-    stream parser; drain_status is DONE at a valid SESSION_END, FAILED
-    on a bad stream or after hvtrace.timeout seconds (perf config,
-    default 60) without data
-
-Which CPU: the PMU has a cpumask, so with -a the events open on that CPU
-only, and with -C on another CPU event_init() returns EINVAL.
-
-7. Design in one picture
-========================
-
-  perf record -a \
-      -e hvtrace/htm_type=1,nodeindex=0,nodalchipindex=0/ \
-      -e hvtrace/htm_type=2,nodeindex=0,nodalchipindex=0,coreindexonchip=3/
-
-  one group, opened on the CPU in
-  /sys/bus/event_source/devices/hvtrace/cpumask
-
-  +-------------------------------------------+
-  | session event  hvtrace/htm_type=0/        |  leader, pinned,
-  |   owns the AUX area                       |  added by perf
-  +-------------------------------------------+
-  | target event   nest node 0 chip 0         |  member
-  | target event   core node 0 chip 0 core 3  |  member
-  +-------------------------------------------+
-
-  time --->
-
-  perf_event_open   enable          perf told        SESSION_END    close
-  (CONFIGURE)       (START)         to stop          read
-      |               |                |                |             |
-      v               v                v                v             v
-  ----+---------------+================+----------------+-------------+--
-                      |   tracing      | DUMP into AUX  |             |
-                      |                | DECONFIGURE    |             |
-                                       ^                ^
-                         perf disables the     perf disables the
-                         target events only    session event, closes
-
-  The session event stays enabled after the trace has stopped, so the
-  driver can still write the dump into its AUX area. perf disables it once
-  the stream says it is complete.
-
-A working implementation of both sides, to look at while reading this, is
-in these branches (5 patches each, not yet posted as patches):
-
-  kernel: https://github.com/atrajeev/linux/tree/hvtrace_pmu_kernel
-  tools:  https://github.com/atrajeev/linux/tree/hvtrace_pmu_tools
-
-8. Alternatives considered
-==========================
-
-  - One event per CPU: a target is a node, chip or core, not a CPU. This
-    is what V5 did.
-  - Dumping straight into the AUX pages without a bounce buffer: the
-    length is unknown until H_SUCCESS, so a header could not precede
-    page-aligned payload and framing would be probabilistic.
-  - read() or a counter as the completion signal: rejected, completion is
-    in the stream.
-  - A sysfs status file with sysfs_notify(): new ABI, and no PMU in the
-    tree has a live status file.
-  - A new PERF_RECORD_AUX flag for "no more data": a uAPI change for one
-    PMU, and perf record does not read main-ring records while recording.
-  - Reusing PERF_AUX_FLAG_TRUNCATED as the end marker: every tool would
-    report lost AUX data.
-  - perf disabling all events and then enabling the session event again:
-    the data must come while the event is still enabled.
-  - Task mode, node or chip masks, a driver-side target list: the units
-    are hardware, and the command line should define the session.
-
-9. What I am seeking feedback on
-================================
-
-I am seeking feedback on the redesigned architecture before posting the
-series for review:
-
-  - Workqueue approach: Is using a dedicated per-CPU work item in process
-    context to execute sleeping H_HTM hcalls (START, STOP, DUMP_DATA) and
-    stream data into the AUX buffer the right approach for this PMU?
-  - PMU group structure: Is the split into a synthetic "session event"
-    leader owning the AUX area plus target member events the right model?
-  - Selective disable: Is it acceptable that perf disables only the target
-    events to stop tracing, while keeping the session leader enabled to
-    receive the AUX data from the work item?
-  - Generic perf record changes: Are the three auxtrace_record callbacks
-    and the perf-added pinned session event acceptable additions to
-    generic "perf record"?
-
-Thanks
-Athira
+X-B4-Tracking: v=1; b=H4sIAAAAAAAC/43Py2rDMBAF0F8JWletNLbkKqv+R8lCj5EtqB9Ii
+ UkI/veOUwqpoSEbwUXcMzNXVjAnLGy/u7KMcyppHCjolx3znR1a5ClQZiBASynfue1DO514wNm
+ PGcOpn3hMZyxcVFFUNQQvLDCqTxlvH9T+PFB2tiB32Q6+W0Fy3kLuf70Bz8e11aVyHPPlts8s1
+ +7PaHr+Hz1LLrgyUQNYMI02H21v09erH3u2jp7hDpLiAQQESQzKV4ih0W4LVfdQ/QCqCILGBad
+ k8MrGLVQ/C9UEIZ2GEJWyQm8h9Syk1o0EOlkbE4X4c9qyLN9Wzv47CgIAAA==
+X-Change-ID: 20261118-amdgpu-devcoredump-fixes-03f0342dc0a2
+To: Alex Deucher <alexander.deucher@amd.com>, 
+ =?utf-8?q?Christian_K=C3=B6nig?= <christian.koenig@amd.com>, 
+ David Airlie <airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>, 
+ Pierre-Eric Pelloux-Prayer <pierre-eric.pelloux-prayer@amd.com>, 
+ Le Ma <le.ma@amd.com>, Lijo Lazar <lijo.lazar@amd.com>, 
+ Sumit Semwal <sumit.semwal@linaro.org>, Philipp Stanner <phasta@kernel.org>, 
+ Hawking Zhang <Hawking.Zhang@amd.com>, Jack Xiao <Jack.Xiao@amd.com>
+Cc: amd-gfx@lists.freedesktop.org, dri-devel@lists.freedesktop.org, 
+ linux-kernel@vger.kernel.org, Matt Turner <mattst88@gmail.com>, 
+ linux-media@vger.kernel.org, linaro-mm-sig@lists.linaro.org, 
+ Gregoire Pean <gpean@netflix.com>, Jatin Kataria <jkataria@netflix.com>
+X-Mailer: b4 0.15.2
+X-Developer-Signature: v=1; a=openpgp-sha256; l=8320; i=mattst88@gmail.com;
+ h=from:subject:message-id; bh=mPwH6GnXSjQYUS6VxT47JKxDNNRu6ZRLsdhEitU4ldA=;
+ b=owGbwMvMwCW25rVmCc8sv+mMp9WSGLIVm/xnrddNrr+z1Vdj+tqFy2s0tjswLzZ2P/kr+NBJj
+ oZ3gaFbOj6yMIhxMcwUU2SJW6/IMqttx1Kf09K/YOawMoEMkRZpYAACFga+3MS8UiMdIz1TbUM9
+ QyBDxygeIqfHoJFZXFyaWqSbVlDkkJdfkliSmZ9XrJdfkJpXkF6gl5aZVpKRkV9UnAo0Qi8vtcT
+ U1dHNyNDAxNLRwszJwtHUxNnZydDJzdHR2dXJyNLcxMDZ0tHE1dKcgYtTAOaaPS8ZGb47qgQaiT
+ 4t+6Xwd09T0cSItsCVrxIs3OoPM7GtcHkZsp/hn+nj1J/nZiaJfq0p43+1uvqDZMKem94PhXe2+
+ 8yfdPL0Tm4A
+X-Developer-Key: i=mattst88@gmail.com; a=openpgp;
+ fpr=3BB639E56F861FA2E86505690FDD682D974CA72A
+
+Five fixes found while working on the amdgpu devcoredump.
+
+Patch 1 fixes reading the IB contents into the devcoredump: a NULL
+dereference for PRT mappings and purged BOs, a wrong offset for
+mappings that don't start at the beginning of their BO, no bounds
+check of the IB against its mapping, clobbering abo->kmap, dumping
+uninitialized memory for an IB address that isn't dword aligned,
+reading VRAM of another device in an XGMI hive through the wrong
+device, mapping placements with no CPU view or that are registers,
+keeping interrupts disabled while reading a large IB from CPU
+invisible VRAM, dumping IBs read through MM_DATA byte swapped on
+big-endian hosts, and reading VRAM of a runtime suspended device.
+
+Patch 2 queues the devcoredump worker, which reads the IBs of the hung
+job from the GPU, once the recovery from the hang is done, rather than
+from the job timeout handler before any recovery is tried, and doesn't
+read VRAM if that recovery failed or was left to RAS.
+
+Patch 3 makes the devcoredump worker trylock the reservations it takes,
+since amdgpu_pci_remove() flushes it with the device lock held.
+
+Patch 4 skips reading the IBs from VRAM if another reset has started
+since then, or a reset lost the VRAM holding them, and holds the reset
+domain lock for read across all the reads.
+
+Patch 5 skips the MES legacy queue unmap during a GPU reset, as the
+KIQ path already does, so a hung MES doesn't add about 2.1 seconds per
+queue to recovery.
+
+Signed-off-by: Matt Turner <mattst88@gmail.com>
+---
+Changes in v6:
+- Patch 1: the CP and SDMA swap IB dwords on big-endian hosts, so IBs
+  are stored in host byte order. Swap only what MM_DATA returns, not
+  the aperture and system memory copies (Sashiko).
+- Patch 1: only read VRAM if the device is runtime active, holding a
+  runtime PM reference meanwhile (Sashiko).
+- Patch 1: drop Pierre-Eric's Acked-by, since the patch changed.
+- Patch 2: don't read VRAM if the last reset failed or a RAS error is
+  pending, as amdgpu_device_gpu_recover() then returns without a reset
+  (Sashiko).
+- Patch 2: take the coredump with xchg() in the worker, so queueing it
+  twice is harmless (Sashiko).
+- Patch 2: free a coredump that was never queued at teardown instead of
+  formatting it, and don't capture or queue one once the device is
+  unplugged (Sashiko).
+- New patch 3: trylock the VM root PD and the IB BOs in the worker
+  instead of waiting for them with drm_exec, since amdgpu_pci_remove()
+  flushes it with the device lock held (Christian).
+- Patch 4 (patch 3 in v5): check that an IB can be read before
+  allocating its buffer, and leave out the IBs that would no longer
+  fit in the dump (Sashiko).
+- Patch 4: stop reading VRAM if a reset is waiting for the reset domain
+  lock (Sashiko).
+- Patch 4: size the XGMI peer array from the hive's device list rather
+  than number_devices (Sashiko).
+- Patch 4: skip IBs in the VRAM of a device outside the locked reset
+  domain, as SR-IOV VFs in a hive don't share it (Sashiko).
+- Patch 4: still print the IB headers if allocating the IB array
+  fails (Sashiko).
+- Link to v5: https://lore.kernel.org/r/20261214-amdgpu-devcoredump-fixes-v5-0-20eb1499f00b@gmail.com
+
+Changes in v5:
+- Patch 1: return the IBs read from VRAM in host byte order, and swap
+  those copied from system memory as well, so the dump is not byte
+  swapped on big-endian hosts (Sashiko).
+- New patch 2: queue the coredump worker once the recovery is done,
+  instead of from the job timeout handler before any recovery is tried
+  (Christian).
+- Patch 3 (patch 2 in v4): don't wait for the reset in the worker, which
+  is now queued after it. Hold the reset domain lock for read across all
+  the VRAM reads rather than per IB (Christian), taken with a trylock
+  after the reservations, since a blocking down_read() can deadlock with
+  amdgpu_pci_remove() (Sashiko). Record the VRAM lost counter of every
+  device in the XGMI hive, which can lose its VRAM independently of the
+  hung device (Sashiko).
+- Patch 4 (patch 3 in v4): unmap all the temporary gfx rings through MES
+  in gfx_v11_0_cp_resume(), not only the first one (Sashiko).
+- Link to v4: https://lore.kernel.org/r/20261214-amdgpu-devcoredump-fixes-v4-0-e9f6e2f55a06@gmail.com
+
+Changes in v4:
+- Patch 1: read VRAM 4 KiB at a time, since the MM_INDEX/MM_DATA
+  fallback keeps interrupts disabled for the whole call, and within
+  drm_dev_enter() of the device the BO belongs to (Sashiko).
+- New patch 2: wait for the reset to finish before reading VRAM for the
+  devcoredump, skip the read if another reset started or VRAM was lost
+  since the hang (Sashiko).
+- Patch 3: drop the enable_mes check in gfx_v11_0_cp_resume(), since
+  gfx11 always uses MES (Alex).
+- Not changed: Sashiko's comment on the byte order of the dumped IB on
+  big-endian hosts, which comes from amdgpu_device_vram_access()
+  returning aperture reads as raw bytes and MM_INDEX/MM_DATA reads in
+  host order, and affects all its callers.
+- Link to v3: https://lore.kernel.org/r/20261214-amdgpu-devcoredump-fixes-v3-0-27bdb51dc5af@gmail.com
+
+Changes in v3:
+- Patch 1: read VRAM through the device the BO belongs to, which can be
+  another device in the XGMI hive (Sashiko).
+- Patch 1: only kmap GTT and preemptible BOs, and system memory BOs
+  whose pages are already allocated. Skip GDS, GWS, OA, doorbell and
+  MMIO remap BOs, which v2 kmapped once the NO_CPU_ACCESS check was gone
+  (Sashiko).
+- Patch 1: drop the memcpy_fromio() path, which none of the remaining
+  placements needs, and with it the __iomem cast without __force
+  (Sashiko).
+- Patch 2: point Fixes at f7fb9d677faf, which added the MES branch, and
+  credit 11815bb0e309 for the amdgpu_gfx_disable_kgq() reset check
+  (Sashiko).
+- Link to v2: https://lore.kernel.org/r/20261210-amdgpu-devcoredump-fixes-v2-0-1ed5c3eed76b@gmail.com
+
+Changes in v2:
+- Drop "drm/amdgpu: clear stale JPEG and VCN1 IP dump pointers", which
+  Alex applied.
+- Patch 1: skip IBs that aren't dword aligned and zero the IB buffer,
+  since amdgpu_device_vram_access() can fail without reporting it and
+  the uninitialized buffer was dumped (Sashiko).
+- Patch 2: gfx_v11_0_cp_resume() also runs after a reset, so unmap its
+  temporary gfx ring through MES directly instead of through
+  amdgpu_gfx_disable_kgq(), which now skips the unmap during a reset
+  and left the ring on an HQD meant for user queues (Sashiko).
+- Add Pierre-Eric's Acked-by, which was given for v1.
+- Link to v1: https://lore.kernel.org/r/20261202-amdgpu-devcoredump-fixes-v1-0-59f622a29769@gmail.com
+
+To: Alex Deucher <alexander.deucher@amd.com>
+To: Christian König <christian.koenig@amd.com>
+To: David Airlie <airlied@gmail.com>
+To: Simona Vetter <simona@ffwll.ch>
+To: Pierre-Eric Pelloux-Prayer <pierre-eric.pelloux-prayer@amd.com>
+To: Sumit Semwal <sumit.semwal@linaro.org>
+To: Philipp Stanner <phasta@kernel.org>
+To: Hawking Zhang <Hawking.Zhang@amd.com>
+To: Jack Xiao <Jack.Xiao@amd.com>
+Cc: amd-gfx@lists.freedesktop.org
+Cc: dri-devel@lists.freedesktop.org
+Cc: linux-kernel@vger.kernel.org
+Cc: linux-media@vger.kernel.org
+Cc: linaro-mm-sig@lists.linaro.org
+
+---
+Matt Turner (5):
+      drm/amdgpu: fix IB content read in the devcoredump
+      drm/amdgpu: queue the devcoredump worker once the recovery is done
+      drm/amdgpu: don't wait for reservations in the devcoredump worker
+      drm/amdgpu: don't read VRAM for the devcoredump during a reset
+      drm/amdgpu: don't unmap legacy queues through MES during reset
+
+ drivers/gpu/drm/amd/amdgpu/amdgpu_dev_coredump.c | 543 +++++++++++++++++++----
+ drivers/gpu/drm/amd/amdgpu/amdgpu_dev_coredump.h |  11 +
+ drivers/gpu/drm/amd/amdgpu/amdgpu_device.c       |  12 +-
+ drivers/gpu/drm/amd/amdgpu/amdgpu_gfx.c          |   8 +
+ drivers/gpu/drm/amd/amdgpu/amdgpu_job.c          |  24 +-
+ drivers/gpu/drm/amd/amdgpu/amdgpu_vm.c           |  36 ++
+ drivers/gpu/drm/amd/amdgpu/amdgpu_vm.h           |   2 +
+ drivers/gpu/drm/amd/amdgpu/gfx_v11_0.c           |  10 +-
+ 8 files changed, 552 insertions(+), 94 deletions(-)
+---
+base-commit: a69db917063c539fa09325ea22f3ff7b0626b478
+change-id: 20261118-amdgpu-devcoredump-fixes-03f0342dc0a2
+
+Best regards,
+--  
+Matt Turner <mattst88@gmail.com>
+
