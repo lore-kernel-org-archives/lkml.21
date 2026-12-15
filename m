@@ -1,101 +1,114 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.52.44
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797328461;
-	b=EtAWZORTkJ4qxxfdCjtJGUQjCcYMxRaCWl8GSD/ccVGbwxxF3PH3d4fOL24tnhhW7R4D
-	 V8K8XRLDdXt8zvXNQ5UJE5hSSbOtcrFJbyO4h6iqYIA/PyJl/fVfDsrLnQetXG6yT3Jwn
-	 Y/jpFnczv8fskysFFJbblZ8sszEjt66dblSKqk/ye9JOrvyaYrhyUzCy26+cpmnmAw4sZ
-	 B50nKYnqmjinpeh3lqE4w705c4lDM6P4BwYn3uZA7pa4odxuxCPc0jlh5OUAzKA8EfU+r
-	 0TVIDak2Jnm+vw/qG8bUTu3Mevjry+O/IECOahmptx+S0Nn9j+9jXR9QASIclX0tXSA==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797328461;
-	h=DMARC-Filter:DKIM-Signature:Received:Received:Message-ID:Date:
-	 User-Agent:Subject:To:Cc:References:Content-Language:From:In-Reply-To:
-	 Content-Type:Content-Transfer-Encoding:X-ClientProxiedBy:MIME-Version:
-	 X-MS-PublicTrafficType:X-MS-TrafficTypeDiagnostic:
-	 X-MS-Office365-Filtering-Correlation-Id:X-MS-Exchange-SenderADCheck:
-	 X-MS-Exchange-AntiSpam-Relay:X-Microsoft-Antispam:
-	 X-Microsoft-Antispam-Message-Info:X-Forefront-Antispam-Report:
-	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
-	 X-MS-Exchange-AntiSpam-MessageData-0:X-OriginatorOrg:
-	 X-MS-Exchange-CrossTenant-Network-Message-Id:
-	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
-	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
-	 X-MS-Exchange-CrossTenant-FromEntityHeader:
-	 X-MS-Exchange-CrossTenant-Id:X-MS-Exchange-CrossTenant-MailboxType:
-	 X-MS-Exchange-CrossTenant-UserPrincipalName:
-	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
-	bh=ZL/9p9mtTB2pATG79exMgX6k1Svi8VUczJrGqAkxHHQ=;
-	b=4vvOpLj1E3Ivm8+UU4QI+ZZsePPV/wfI6q9L5kp0mXTdsXq2ytu+1XP/ZslAfRczXZBr
-	 V4Php4Ml92n/MwLY17F621RsSto2VOzpN1OYTFYXLsXuf6JoN69FqyZN0EaK5OKaOcIZa
-	 Y4ZXrHpLrL3OtWH5cP9gXpJyMpV6ooGJgedXNnp4av0W9+eQlRVzm6Uh2sWlgwphpZUY6
-	 2bjNbuRPGnFnQpJdxzC83zqWYzwrsMaAOksfji1SmQ18jJwT9/E5O2tjXXtBa9c21bpjm
-	 Qtt54GuI0cDmgobxQ1Y9nHj+8pCnCPrnZZ9ZZ1W328L2xevrSRw/dj7p5IyBa+7gRGg==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=amd.com;
-	spf=fail smtp.mailfrom=amd.com;
-	dkim=pass header.d=amd.com header.i=@amd.com header.a=rsa-sha256 header.s=selector1 header.b=TfkttclT;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.52.44
-Received: from BL2PR02CU003.outbound.protection.outlook.com (mail-eastusazon11011044.outbound.protection.outlook.com [52.101.52.44])
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=195.135.223.131
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1797328517;
+	b=W+tl6iEGkKFr9Ri02Fbr22zbA56eSv/B0NYp44pM7W/jy1I1oDS55P/i3s7UI15UMEph
+	 n6E9owULKMSi4VV10GogMY15mlHIQzNSYAkr9Bk8uZxT7zdLYJAWmlsZnOWhBhGHboiZy
+	 ZArFn1t+saDqtBHsYuGJ5aBFq7qXbWfSnXgFOUzO32jK7021dQby3p1aFoUZTLBS4mibP
+	 Ozw8rSAy83WH9PnQc2eZg1VfGiDjbhNbDvm8Yg6yl4PppxqyAMXb8Voyh9IFOnKeeaA+c
+	 ud7xo0FQWat3c/zD9M/TSc3ZTuIVqx+4BvW8AlM5F6SO4UOIlDRBgr+bxcFrulSnlVQ==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797328517;
+	h=DMARC-Filter:Received:DKIM-Signature:DKIM-Signature:DKIM-Signature:
+	 DKIM-Signature:Received:Received:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To:
+	 X-Rspamd-Queue-Id:X-Rspamd-Action:X-Spam-Flag:X-Rspamd-Server:
+	 X-Spamd-Result:X-Spam-Level:X-Spam-Score;
+	bh=ALGHt4ITRXY/R8lIDMhOb2/2yI0RnWg+oJQ0oVs/0Wg=;
+	b=iJMe72s8RebJ+M+9PKi0FRzscoWXOKEGu/ZW+nLP+fopWKhXnAQKR/9u6kF29UFw900q
+	 IrpAvt6IycL5CWkoixcgnZxSJE8ufCF3/x2aE8AJ7jcD2xbJYq+GlfvKA4oT784FGAKJe
+	 vJEv0mOlE0sIMrup8fDXTdrwSP8XQ2jySDCA9X/ASidcZWIidZ2Eni8xVokKl1cGjYaVA
+	 xKu2BaTXXaGaJnLlcZCacmN8D49CvMUkM1JVMIXV+J0r9QUXdDQbV0MpDweC2qZ4PoETD
+	 GQYU/+V0miQ8to1XOooJEU7mNL11aKITZ4IwFDqIZALuDn43t3w3gsIPtO5KzBetPAA==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=suse.de;
+	spf=pass smtp.mailfrom=suse.de;
+	dkim=pass header.d=suse.de header.i=@suse.de header.a=rsa-sha256 header.s=susede2_rsa header.b=xksm7Fur;
+	dkim=pass header.d=suse.de header.i=@suse.de header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=pIrVqr5D;
+	dkim=pass header.d=suse.de header.i=@suse.de header.a=rsa-sha256 header.s=susede2_rsa header.b=xksm7Fur;
+	dkim=neutral header.d=suse.de header.i=@suse.de header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=pIrVqr5D;
+	arc=none smtp.remote-ip=195.135.223.131
+Received: from smtp-out2.suse.de (smtp-out2.suse.de [195.135.223.131])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 51000606A31D
-	for <linux-kernel@vger.kernel.org>; Tue, 15 Dec 2026 09:54:21 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 51000606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=amd.com
-Authentication-Results: smtp.subspace.kernel.org; spf=fail smtp.mailfrom=amd.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F2DAA606A33C;
+	Tue, 15 Dec 2026 09:55:16 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org F2DAA606A33C
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=suse.de
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=suse.de
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=amd.com header.i=@amd.com header.a=rsa-sha256 header.s=selector1 header.b=TfkttclT
-ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=ALdJGQU9PHvJDh8NFAejn+TLI4ykkKQb3S734ssKABEdSyDKCzAcA05qLq1ilwR14ljb9ejqM6XBoojSA0nQH11sdhtM+TlxEkC8I4faqVBCM0yswxQBhzXoKXd4uOsBLyVSmQmmSBmGA9zbVPUU3e1ns4NtcYOyV9gvoHBFDW1HqLWRXTIdl9JKwXlniYJlYnlo/yvSIKE933z34kjrDp7W+9EFOu+aAfQq26FuZu00qlEa1a91gH2RZT69nbpvf8/T/DgPkZQe9E4drWcBlLXzWf2Sjc5EkSXZrtjhWcIeLjzi+XczY8kgVQBDvYS+ZI3bMPoe9On2PFQm6dOgQA==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
- s=arcselector10001;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=ZL/9p9mtTB2pATG79exMgX6k1Svi8VUczJrGqAkxHHQ=;
- b=uCTWI2N6KDTeWVabef6rTQApLqMybl2GrptYeoDm0+c7rpYqRojEh6VnFWT+Q1b/VC0jy9zoY2mdqfzBudyNSKHHk2kyDwwJygvtYb18FerT5RXeN0THtSUNVCUqBq+IZ3yj6IaxhkSfNy2OpQOjxxR+Z5Y2Pf/h5UTw7lnCe+qTruVJviaNdXFEtGPBeZY7RfwrGjviVBcuKoNQ3wyPU/oRq6DsAXuarctGbyLTdglvvxc+DaCJ1qHg/L7gZZyv8fkIjuKmk3GfAFDV+MLosuQMsYafYfhYti/v5GFDJdh2m0O9thslSzYggL9Zd4G3PG90FluorchMCoImv7VCXg==
-ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
- smtp.mailfrom=amd.com; dmarc=pass action=none header.from=amd.com; dkim=pass
- header.d=amd.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=amd.com; s=selector1;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=ZL/9p9mtTB2pATG79exMgX6k1Svi8VUczJrGqAkxHHQ=;
- b=TfkttclTgc11uwSikl/K+HWLrQacv25TnMM6fEu5JOMXg5w96auWJ9oQkWbQePaJy5nbAwl6tElyBMPvGVWa7nox0LK6jzYEEjg2SxlQR2iL/dpBS0acfm/fF5t09law15YeWTsoluhy5XTzV5pVnuDkGJCe6BposIRewulfHdw=
-Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
- header.d=none;dmarc=none action=none header.from=amd.com;
-Received: from PH7PR12MB5685.namprd12.prod.outlook.com (2603:10b6:510:13c::22)
- by BL3PR12MB9049.namprd12.prod.outlook.com (2603:10b6:208:3b8::21) with
- Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.688.18; Tue, 15 Dec
- 2026 09:54:18 +0000
-Received: from PH7PR12MB5685.namprd12.prod.outlook.com
- ([fe80::ce69:cfae:774d:a65c]) by PH7PR12MB5685.namprd12.prod.outlook.com
- ([fe80::ce69:cfae:774d:a65c%5]) with mapi id 15.21.0688.015; Tue, 15 Dec 2026
- 09:54:18 +0000
-Message-ID: <a38323a3-dfcd-4e12-b482-a777bc325cd2@amd.com>
-Date: Tue, 15 Dec 2026 10:54:13 +0100
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v4 2/3] drm/amdgpu: don't read VRAM for the devcoredump
- during a reset
-To: Matt Turner <mattst88@gmail.com>
-Cc: Alex Deucher <alexander.deucher@amd.com>, David Airlie
- <airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>,
- Pierre-Eric Pelloux-Prayer <pierre-eric.pelloux-prayer@amd.com>,
- Le Ma <le.ma@amd.com>, Lijo Lazar <lijo.lazar@amd.com>,
- Hawking Zhang <Hawking.Zhang@amd.com>, Jack Xiao <Jack.Xiao@amd.com>,
- amd-gfx@lists.freedesktop.org, dri-devel@lists.freedesktop.org,
- linux-kernel@vger.kernel.org
-References: <20261214-amdgpu-devcoredump-fixes-v4-0-e9f6e2f55a06@gmail.com>
- <20261214-amdgpu-devcoredump-fixes-v4-2-e9f6e2f55a06@gmail.com>
- <c29076b6-0375-4c03-a361-45d4d4078956@amd.com>
- <CAEdQ38FZ_67DXCL5PwchAru3_OgJtxZQO9UPuA4giY2z5T4iWw@mail.gmail.com>
-Content-Language: en-US
-From: =?UTF-8?Q?Christian_K=C3=B6nig?= <christian.koenig@amd.com>
-In-Reply-To: <CAEdQ38FZ_67DXCL5PwchAru3_OgJtxZQO9UPuA4giY2z5T4iWw@mail.gmail.com>
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 8bit
-X-ClientProxiedBy: FR2P281CA0060.DEUP281.PROD.OUTLOOK.COM
- (2603:10a6:d10:93::16) To PH7PR12MB5685.namprd12.prod.outlook.com
- (2603:10b6:510:13c::22)
+	dkim=pass (1024-bit key) header.d=suse.de header.i=@suse.de header.a=rsa-sha256 header.s=susede2_rsa header.b=xksm7Fur;
+	dkim=pass header.d=suse.de header.i=@suse.de header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=pIrVqr5D;
+	dkim=pass (1024-bit key) header.d=suse.de header.i=@suse.de header.a=rsa-sha256 header.s=susede2_rsa header.b=xksm7Fur;
+	dkim=neutral header.d=suse.de header.i=@suse.de header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=pIrVqr5D
+Received: from imap1.dmz-prg2.suse.org (imap1.dmz-prg2.suse.org [IPv6:2a07:de40:b281:104:10:150:64:97])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature RSA-PSS (4096 bits) server-digest SHA256)
+	(No client certificate requested)
+	by smtp-out2.suse.de (Postfix) with ESMTPS id 34E671F799;
+	Tue, 15 Dec 2026 09:55:15 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=suse.de; s=susede2_rsa;
+	t=1797328515; h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
+	 mime-version:mime-version:content-type:content-type:
+	 in-reply-to:in-reply-to:references:references;
+	bh=ALGHt4ITRXY/R8lIDMhOb2/2yI0RnWg+oJQ0oVs/0Wg=;
+	b=xksm7FurW7NTJwUGBer9UzN62OGOjZFlNu58bNv8U3InrbYr2S+3w8A5uwMiPH5bVNfCms
+	H0LGM42djMaFrtg/EKT7ZmYgwMybgHwEKD59+doXUWNbW4u49aluZPGJJFg4UPerB/M/zC
+	94gry+Sv6S8w/IYHWRssR/31NkGmS2I=
+DKIM-Signature: v=1; a=ed25519-sha256; c=relaxed/relaxed; d=suse.de;
+	s=susede2_ed25519; t=1797328515;
+	h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
+	 mime-version:mime-version:content-type:content-type:
+	 in-reply-to:in-reply-to:references:references;
+	bh=ALGHt4ITRXY/R8lIDMhOb2/2yI0RnWg+oJQ0oVs/0Wg=;
+	b=pIrVqr5DjSt8EM8mJfh2tN2gftlW074J/xXIvmp97k2z+3TakfNZc/d2zeosgOy1QqqI6F
+	T4+An4CQ1snp+YBQ==
+Authentication-Results: smtp-out2.suse.de;
+	dkim=pass header.d=suse.de header.s=susede2_rsa header.b=xksm7Fur;
+	dkim=pass header.d=suse.de header.s=susede2_ed25519 header.b=pIrVqr5D
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=suse.de; s=susede2_rsa;
+	t=1797328515; h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
+	 mime-version:mime-version:content-type:content-type:
+	 in-reply-to:in-reply-to:references:references;
+	bh=ALGHt4ITRXY/R8lIDMhOb2/2yI0RnWg+oJQ0oVs/0Wg=;
+	b=xksm7FurW7NTJwUGBer9UzN62OGOjZFlNu58bNv8U3InrbYr2S+3w8A5uwMiPH5bVNfCms
+	H0LGM42djMaFrtg/EKT7ZmYgwMybgHwEKD59+doXUWNbW4u49aluZPGJJFg4UPerB/M/zC
+	94gry+Sv6S8w/IYHWRssR/31NkGmS2I=
+DKIM-Signature: v=1; a=ed25519-sha256; c=relaxed/relaxed; d=suse.de;
+	s=susede2_ed25519; t=1797328515;
+	h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
+	 mime-version:mime-version:content-type:content-type:
+	 in-reply-to:in-reply-to:references:references;
+	bh=ALGHt4ITRXY/R8lIDMhOb2/2yI0RnWg+oJQ0oVs/0Wg=;
+	b=pIrVqr5DjSt8EM8mJfh2tN2gftlW074J/xXIvmp97k2z+3TakfNZc/d2zeosgOy1QqqI6F
+	T4+An4CQ1snp+YBQ==
+Received: from imap1.dmz-prg2.suse.org (localhost [127.0.0.1])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature RSA-PSS (4096 bits) server-digest SHA256)
+	(No client certificate requested)
+	by imap1.dmz-prg2.suse.org (Postfix) with ESMTPS id 1B3F813408;
+	Tue, 15 Dec 2026 09:55:13 +0000 (UTC)
+Received: from dovecot-director2.suse.de ([2a07:de40:b281:106:10:150:64:167])
+	by imap1.dmz-prg2.suse.org with ESMTPSA
+	id OcEDAIEOIWsRQAAAD6G6ig
+	(envelope-from <pfalcato@suse.de>); Tue, 15 Dec 2026 09:55:13 +0000
+Date: Tue, 15 Dec 2026 09:55:11 +0000
+From: Pedro Falcato <pfalcato@suse.de>
+To: Kees Cook <kees@kernel.org>
+Cc: Chris Mason <mason@kernel.org>, akpm@linux-foundation.org, 
+	david@kernel.org, ljs@kernel.org, linux-mm@kvack.org, liam@infradead.org, 
+	vbabka@kernel.org, rppt@kernel.org, surenb@google.com, mhocko@suse.com, 
+	jannh@google.com, shakeel.butt@linux.dev, oleg@redhat.com, peterz@infradead.org, 
+	mingo@redhat.com, juri.lelli@redhat.com, vincent.guittot@linaro.org, 
+	dietmar.eggemann@arm.com, rostedt@goodmis.org, bsegall@google.com, mgorman@suse.de, 
+	vschneid@redhat.com, kprateek.nayak@amd.com, tglx@kernel.org, bp@alien8.de, 
+	dave.hansen@linux.intel.com, x86@kernel.org, hpa@zytor.com, ning.sun@intel.com, 
+	ardb@kernel.org, ilias.apalodimas@linaro.org, tboot-devel@lists.sourceforge.net, 
+	linux-efi@vger.kernel.org, linux-fsdevel@vger.kernel.org, linux-kernel@vger.kernel.org
+Subject: Re: [PATCH] mm: make mm_count an atomic_long_t
+Message-ID: <ayEOMdGBVMyJO97P@pedro-suse.tail5790ac.ts.net>
+References: <20261209214808.21440-1-mason@kernel.org>
+ <202612142045.45B97A1B0@keescook>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -105,117 +118,63 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-X-MS-PublicTrafficType: Email
-X-MS-TrafficTypeDiagnostic: PH7PR12MB5685:EE_|BL3PR12MB9049:EE_
-X-MS-Office365-Filtering-Correlation-Id: e3046ba9-50d8-4f6c-13d7-08df5a916289
-X-MS-Exchange-SenderADCheck: 1
-X-MS-Exchange-AntiSpam-Relay: 0
-X-Microsoft-Antispam:
-	BCL:0;ARA:13230040|366016|23010399003|376014|1800799024|18002099003|22082099003|10067099003|261022075727099003|261021121427099003|261021123027099003|261022105027099003|261026121527099003|261028144727099003|261102123227099003|261026140227099003|6133799003|56012099006|11063799006|4143699003|261009223027099003;
-X-Microsoft-Antispam-Message-Info:
-	nI3XXHrdyRLC1EkA+ebTYyccZYQl8ThgtvHMQVVmmbGJxJEcI2XwC98VZTFC1UqEEq0tNKiAl7X2NydB9rqYrDI+Q0HjK5v+UaSkhv09KAVDA2ln7Q6my9n3eXYGtrSLhL51KAjm13FVvaCzmRWB+/Jj/1RENuGR/rXHADLasr1OQFUcjKwsxSSSeBfhZZcW8BQuY+KumrMZTqV8RnsgkR5PFBbz+UZF9rzueYs7Z3Iz1HtxhfD9eEsntw97Wl0IxYAXSWqwiCvzRs+wqZnEagTSs29CXwOh+90jusk21Blcu4IYSEqNHlRcY2b4XVuZtjNPYFZPpEuURBgva9VeAEYugmjweaDUQHxJ+ft099WoHwvPydsqa3kdxOeuxDRetLChMk6oICvezw0znTpnfwlGACvwPR7h6oqJN6q26IDlYzIq05LDUdbrAw4TDKwNqlItseMma8TzoE+ttEelVGmHSiIM/BTqR/I35MSlcGvcGeEqTiOm+Z2nk4mT4UwNeVnFkdJTnk/luNTupoq2NGiilgWm9dWZC/XScWlgLomGs9Q6T1uFefJL5uc1s87dx/CZB5kp7abKtfuQ2RfYjU/DYTa+JaXWXbHnNLqfUZQyS/eX12HUA+4caNw4OxRZWniRuYex5Ir6DAHIqSz4vjNIeC56HP6zNbA5BJ4/Yvc=
-X-Forefront-Antispam-Report:
-	CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:PH7PR12MB5685.namprd12.prod.outlook.com;PTR:;CAT:NONE;SFS:(13230040)(366016)(23010399003)(376014)(1800799024)(18002099003)(22082099003)(10067099003)(261022075727099003)(261021121427099003)(261021123027099003)(261022105027099003)(261026121527099003)(261028144727099003)(261102123227099003)(261026140227099003)(6133799003)(56012099006)(11063799006)(4143699003)(261009223027099003);DIR:OUT;SFP:1101;
-X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
-X-MS-Exchange-AntiSpam-MessageData-0:
-	=?utf-8?B?dyt1RjJwOGFHYXY1NjlGdnBjb3dBK0xlZVVLdzNzaVdWQkcyUDFyaW9YaTBV?=
- =?utf-8?B?SWhOS1U3L0hTRDQxdnNSL09CbzdGYmVwejBvb1FyYW1xMXArWTBKS2JCRWFY?=
- =?utf-8?B?WUtrbTByeEo4U2hqcEVYMTNyeGRoSGNMYnA0cjdJSmtueCs2L3Y4ZExSKzYv?=
- =?utf-8?B?dU5XTzVRZ1dxTzhBS25ScDgvYzBJMW5NNXFaN0p0clNCQXBLZW1Ic0xnNTcz?=
- =?utf-8?B?UDJ2a2ZtVHk4bHlrU29IcU9MMUZQWnY1SWxNdVJ0ajU0TG9OUXdMcDlsQVIz?=
- =?utf-8?B?ZitsNDNoREVDeU9xN3lUbFV3SSthWEZNc01kTzM0QzJZYkRoNFZaZm1FdEhR?=
- =?utf-8?B?REZsTWNRYnZ4UW95RkV6UGIxYU94N1BVRFZ4UFRNWXIyN1JmM0daOXZIa2xU?=
- =?utf-8?B?QlAreXdHWjRobGR1N0dZZFBJUHE0c1A4blhpVW51YWhRSk5uYnNYNFNuckgz?=
- =?utf-8?B?bU5EOWV0cmhocDBDZDJseHFnNHBiVDJ3Y1lNemxKd2ZxanhuWXpmZ0dCNWpN?=
- =?utf-8?B?ZzNPQVVLeEpvK2l1TlRPdWJCM2s1SjdhZFhmYTErTTZLRk1kblJDQ2gvR3BF?=
- =?utf-8?B?M1VFbmQxV0U0Rk14clVoakhYK1N3ZGlMUDFIQ0lPc3RrbE5xNnJYVFdDTmZV?=
- =?utf-8?B?dCt3RVF4TXNsNDIyVU9oY1NjeDZGK2tRdHR1ZEg2Y2QwU25UNVkwZlZ5RVor?=
- =?utf-8?B?Y1U3ZzFQMy9UOFgwS3VsV2RNSzJsRUdnMEt2ZExhZ1ZackpWemNjaWhWc0d4?=
- =?utf-8?B?eml3QnV2ZjlaWUNsTzEwTURpV1c1Rkl1Y2huYzNjQ3ZOL0ZaWEk4QSs5UmRP?=
- =?utf-8?B?M0lMTDZ5Y0pDSVZrLzIvSGU2cm1YcmNQb2RPRGJUckZrV3hESU5McnRQbUk4?=
- =?utf-8?B?UjV1YUtYeHFVeE5aRTdPbG1saDdvYWxiUkc4TU0xTkJ4RXdnWHZCZlk3U3lK?=
- =?utf-8?B?SWFqMjF1NlFYMkkvL0EyU01PZ3ZnYjVuK2pOMW8wQlpEeXhtSDRoVXFFSzFw?=
- =?utf-8?B?bi91RG5XSTNEdjlQVlhsUnFka3hXWmlyNlg4Z2l1ekVsNTJNeElZUGxaM1hy?=
- =?utf-8?B?aEdYazJNVEpMcnNxQ0gvVDF1ZDlMdEFkSjNQS1J1bjA1U2hTSHpOWEpkVHU4?=
- =?utf-8?B?N0x2Tyt2T09xYTlqNjZDYThpeTRSQS96cXhQckFVZWRYeGNvKzFGd0d1eVdr?=
- =?utf-8?B?TzlPRkFET2tnRFpuUlArOEt0dWFXUUJuZTdqcVFsdnFaa0NaV0dLRUltb1d0?=
- =?utf-8?B?Z0N3dzUyTUU1RFlYeERrWmdxQStUR1pRb1p1VjM3VHlyWVYvZnVQUDRhL1F5?=
- =?utf-8?B?c1h1azN0TjZ4UFJMZUdRaEk1ekRUcS9IWVF2SEhzbUp1OVR0UDA3dDljQW5v?=
- =?utf-8?B?UXRJd25VVVY0bWNtRjNXYWF5TzhrNjB4Nk4wMXZYamN1bmNuOHR5R2xYVEkr?=
- =?utf-8?B?cTdIeTBxMmRtN2lxREpweE1ZUGErNFhnYkQ3di96WlZMQXJvUEVVNnVaRy9F?=
- =?utf-8?B?bUdsTGFudEZkZHpVbGlscXJLV2RHVEFPSHh0b2NPbVdrVGJnU1NzRUhqcFRS?=
- =?utf-8?B?c1NnUDhGdzFnMzNCenY5UnpqUjBDZ2JFZHdUUjlMZkREMitLelpSQ2tNOVVr?=
- =?utf-8?B?UUFIU29ucmpTVWdBOFR1Z2x6Q1JLUWtjTU9FV2ljVnk2OWZQL2ZVMDBvYUxV?=
- =?utf-8?B?S2pKUTZwRWg0Mlk1YnRTWW9QSFZjTXZPcHpJNUR5L2J3TTVZRzNEeDNCU2J3?=
- =?utf-8?B?enhhWmM3aEJjaFB1bFJVMjFabWZTdEtQc2svd3lNSmFPWGg2MnM4Sko2cytl?=
- =?utf-8?B?L1BqNSs1a25mMXNES2JWYkZsdE90SmhuQ3licDlVS3RMR2x6dDF3bjh5Snov?=
- =?utf-8?B?dVhSb0lsK2FzWmkrMGtvZ1AzWlVhbzNGSSsvWDJQVFV1U0M5eXZGNVBRZ01S?=
- =?utf-8?B?QlF5YVdBVkhNK2w5dU1zSVFLVjhHZUxNYmVVZWdQb3pqU2xOSjVhVDByMU9r?=
- =?utf-8?B?clJCMnlUaVh1NGJtSkJXRnYvREZHRThCWmZZVHBpVEtwVXh1VWdQd0FYa01L?=
- =?utf-8?B?empLdlpFdnExL3REQ05lQ2RubThLY3VLMDdtWG5XN3FNZktGYlBoZHJPeTQv?=
- =?utf-8?B?dmxnT0xFNGlhMTFvWUQ2MGdLZndpSTdma0ZCS05KclVLTTYyM1VQM1AwUWxt?=
- =?utf-8?B?WkhVN2hERUJmTWloSHlxOFd1d1pkM1cxNWxoa21NSGVZUitBTkYzSFNnM1hi?=
- =?utf-8?B?ZTMyaW1KbE4wYk5hRHY3MlJIUEs2eWIvbmM2N0EycVBEc1ROTHEydnduNnVX?=
- =?utf-8?Q?CU/A/ri5e6avA9GMD6?=
-X-OriginatorOrg: amd.com
-X-MS-Exchange-CrossTenant-Network-Message-Id: e3046ba9-50d8-4f6c-13d7-08df5a916289
-X-MS-Exchange-CrossTenant-AuthSource: PH7PR12MB5685.namprd12.prod.outlook.com
-X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 15 Dec 2026 09:54:18.2568
- (UTC)
-X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
-X-MS-Exchange-CrossTenant-Id: 3dd8961f-e488-4e60-8e11-a82d994e183d
-X-MS-Exchange-CrossTenant-MailboxType: HOSTED
-X-MS-Exchange-CrossTenant-UserPrincipalName: 9mrJ7vJ+N2Aek7rFBzfR1R4lEojqWYvqaBOiGUEawkQ7cy8Qvddv831mxOhOgzKu
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: BL3PR12MB9049
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <202612142045.45B97A1B0@keescook>
+X-Rspamd-Queue-Id: 34E671F799
+X-Rspamd-Action: no action
+X-Spam-Flag: NO
+X-Rspamd-Server: rspamd1.dmz-prg2.suse.org
+X-Spamd-Result: default: False [-13.51 / 50.00];
+	SUSE_INTERNAL_BYPASS(-9.00)[];
+	BAYES_HAM(-3.00)[100.00%];
+	NEURAL_HAM_LONG(-1.00)[-1.000];
+	R_DKIM_ALLOW(-0.20)[suse.de:s=susede2_rsa,suse.de:s=susede2_ed25519];
+	NEURAL_HAM_SHORT(-0.20)[-1.000];
+	MIME_GOOD(-0.10)[text/plain];
+	MX_GOOD(-0.01)[];
+	RCVD_VIA_SMTP_AUTH(0.00)[];
+	MIME_TRACE(0.00)[0:+];
+	TO_DN_SOME(0.00)[];
+	RCPT_COUNT_TWELVE(0.00)[36];
+	MISSING_XM_UA(0.00)[];
+	ARC_NA(0.00)[];
+	RCVD_TLS_ALL(0.00)[];
+	DKIM_SIGNED(0.00)[suse.de:s=susede2_rsa,suse.de:s=susede2_ed25519];
+	FROM_EQ_ENVFROM(0.00)[];
+	FROM_HAS_DN(0.00)[];
+	R_RATELIMIT(0.00)[to_ip_from(RLziudqfrzo6b7hzgpxksh1d9i)];
+	SPAMHAUS_XBL(0.00)[2a07:de40:b281:104:10:150:64:97:from];
+	DBL_BLOCKED_OPENRESOLVER(0.00)[imap1.dmz-prg2.suse.org:helo,imap1.dmz-prg2.suse.org:rdns,suse.de:dkim];
+	RCVD_COUNT_TWO(0.00)[2];
+	TO_MATCH_ENVRCPT_ALL(0.00)[];
+	DKIM_TRACE(0.00)[suse.de:+]
+X-Spam-Level: 
+X-Spam-Score: -13.51
 
-On 12/14/26 22:09, Matt Turner wrote:
-> On Mon, Dec 14, 2026 at 1:48 PM Christian König
-> <christian.koenig@amd.com> wrote:
->> First of all the worker must only be sheduled after the reset is
->> completed, if that isn't done then that is clearly a bug.
+On Mon, Dec 14, 2026 at 08:46:51PM -0800, Kees Cook wrote:
+> On Wed, Dec 09, 2026 at 05:00:14PM -0500, Chris Mason wrote:
+> > Once an mm_struct has more than 2^32 references, mmdrop() frees it
+> > while it's still in use.
+> > 
+> > mm_count is a 32-bit atomic_t that mmgrab() doesn't check for overflow.
+> > Files like /proc/<pid>/mem hold a reference to the mm while open:
+> > 
+> >     open 2^32 such files
+> >       proc_mem_open()
+> >         mmgrab()               /* mm_count wraps back to 1 */
+> >     close one of them
+> >       mem_release()
+> >         mmdrop()               /* mm_count drops to 0 */
+> >           __mmdrop()           /* frees the mm while it's in use */
+> > 
+> > The fix used here is to widen mm_count to 64 bits on 64-bit kernels.
 > 
-> Right, amdgpu_coredump() queues it from the timeout handler before any
-> recovery has been tried. In v5 a separate patch fixes that:
-> amdgpu_coredump() only captures the state, and the worker is queued at
-> the end of amdgpu_job_timedout(), or at the end of
-> amdgpu_device_gpu_recover() for dumps taken during the reset.
+> If we gain another such 64-bit user, perhaps we need refcount_long_t?
 
-Thanks, that sounds reasonable.
+At what point do we just saturate refcounts? refcount_t should already handle
+this correctly, and take it from a UAF to just a simple DoS by memory
+exhaustion (eventually).
 
->> Then it is correct that we should hold the read lock, but we shouldn't
->> drop that until all VRAM reads are done.
->>
->> Otherwise it is possible that a new reset starts while we are still
->> trying to dump VRAM.
-> 
-> v4 held it across the reads of each IB but dropped it in between. v5
-> takes it once and holds it until all the VRAM reads are done.
-> 
-> It still has to be taken after the VM and IB BOs are reserved, and as a
-> trylock. amdgpu_userq_vm_validate_and_restore_queue() reserves the root
-> PD and then takes reset_domain->sem for read in
-> amdgpu_userq_map_helper(). If the coredump worker took the semaphore
-> first and then waited for the same root PD while a reset was waiting
-> for the write lock, they'd deadlock.
-> 
-> A blocking down_read() can deadlock as well: amdgpu_pci_remove()
-> flushes the coredump worker with the device lock held, and a PCI reset
-> takes the device lock while holding the semaphore for write. If the
-> trylock fails, a new reset has started and the dump just has no IB
-> contents.
-
-Uff, that won't work like this.
-
-We can't wait for a worker which holds resource locks with the device lock held even when you convert the down_read() into a trylock.
-
-That is just fundamental broken as far as I can see.
-
-Is amdgpu_pci_remove() already called with the device lock held?
-
-Thanks for taking a look,
-Christian.
-
-> 
-> Matt
-
+-- 
+Pedro
