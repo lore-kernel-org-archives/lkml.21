@@ -1,103 +1,100 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.171
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797366456;
-	b=uwhzUZGgnpsscn2c+pUK02LGzPzCw/ZJqEeG1GS9reHxJw4pCo6v/AqpENqdGL3/1db9
-	 Iaes7RQEY5V2gf4P1eR4hzTwi2XRoSK84TNCiXuFm+J9XAoGiMexsSnuHbRlgpw2Cge9I
-	 SLMCEFQX0WNVofLODu/2DuOSPZfxu86SBDPfV+HGrjqEPLByvOWLp+3zym6SwIlcoWRuA
-	 MPkRljgiim2Qrw0bl5SyM0ti5barH2mqw4E1Tf+dg7pWtTeJ2tlObTF+34T+31OCYq9A1
-	 zKNrykOQ4KP08k+01Uk/ygeRwod1+Xl68QvwJmtlQWc+JKzieoVQSzYsJzFz0NnpZyg==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797366456;
+Authentication-Results: smtp.subspace.kernel.org; arc=fail smtp.remote-ip=209.85.167.169
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=fail;
+	t=1797366445;
+	b=T2Rsg5Z3ODeZ66TDtUwGsxGoDA27GQYga6+I8WE1oXJlRdyW7KRaKHRzQooU/ybUWwQK
+	 mXgrct/YgCoXo58a67X3EwGoNumGdThbllaLBLMM/1xIxA9riV4zY93aehMB5kagUQf89
+	 nHl4AR9nO+pYAZsuW0eRY6bVGe4vsWYAUsPxDJK3jk0PrRAAk+vyyqUzKOwpFjokh8iWH
+	 0FwHNxGesVVHliCLtlx6hcYpNB5I0Pluc740VejtVDgj8/rk8aW0iE7Qu3zHu2BQGb//u
+	 V6KeP5O45NdSI71eJF1SQPcwLsGxerGae9hF7Rw9PrM0IPLLkqONQiX8Xnrs7nX6Z3Q==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797366445;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=3nR7wisWLzYmS+jwl01BC1+1iceOm47NFwTZkLUrVsk=;
-	b=VfKeLN2S3iY2t2UyHHxkpN6hOxlnkwlyeb7FaGD7AYI1nk1baU4HuLGQqojYq+wsStAy
-	 DY5sS4ei0PIETwoc83GxSNSlNP7DLSokA3xILrnzC41VDVFYS0KW2eBA8FAZK3PDSmA+j
-	 QoTYmmFp04G0UV8wmJX1Mo5nSaq4EJanCeGF2P4zfWLTKiJVu5GL15Yl0v4/HypQ5qY8+
-	 8d6bAjM0jgvpSyZjV9/jFyk0WjgztLhcWWWjpez3UpdsLyRpH1FiepUShrHJhdA2GpoJH
-	 Ff7QCE2FxdBOwaszyyIKcObkkt2lpLxqOcIcqARcPniyl0BT311uuIsu/xBNXmwf+iQ==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
+	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
+	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
+	bh=3GMpgr+p5x0x1LLFY/NqEzSNNnmrVQc+AO27BPnRKr0=;
+	b=Ngcfm/UlFPMrS7bXh45R+U6EVP4MFIuST+iI9Rzd6ZI14al6G0cFx6/BHbrnNMomxRLT
+	 G/pjYHYzJI1XG0VQ7o+h1pwXa8PvOX1phNrs6bXNXyuKirxhE4oMFAvxWfbbQxNd26Mx6
+	 ic9+b514/rQ02726rVyuSFiCxTwkqd+JLDFfUj5ohkhEoU3H+2XNK6Z4O/hDMhP17ThGk
+	 PxE1HJCcAP2P9Nj3XqSyljs4Kn7w8Oapp7YkCraERHH1u+Twc2wU09wbciYWE3SmlJH8r
+	 Wmv6GbYb3lezN4s+cRmNJPiIFxXt/IoUFMfcSNWesKWp7TUsTGhDfAJ9YSLdxCMU0qA==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Nd9uH2ce;
-	arc=none smtp.remote-ip=74.125.82.171
-Received: from mail-dy1-f171.google.com (mail-dy1-f171.google.com [74.125.82.171])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=VLBjQ6eB;
+	arc=fail smtp.remote-ip=209.85.167.169
+Received: from mail-oi1-f169.google.com (mail-oi1-f169.google.com [209.85.167.169])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CE63C606A32E
-	for <linux-kernel@vger.kernel.org>; Tue, 15 Dec 2026 20:27:35 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org CE63C606A32E
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B4FAD606A31D
+	for <linux-kernel@vger.kernel.org>; Tue, 15 Dec 2026 20:27:24 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B4FAD606A31D
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Nd9uH2ce
-Received: by mail-dy1-f171.google.com with SMTP id 5a478bee46e88-386d1859e1cso953239eec.0
-        for <linux-kernel@vger.kernel.org>; Tue, 15 Dec 2026 12:27:35 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=VLBjQ6eB
+Received: by mail-oi1-f169.google.com with SMTP id 5614622812f47-55650fe1f0dso728975b6e.2
+        for <linux-kernel@vger.kernel.org>; Tue, 15 Dec 2026 12:27:24 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1797366444; cv=none;
+        d=google.com; s=arc-20260327;
+        b=UoauZxMdd86Pui1tFr/V3pyYkiNIjNtPO4TSNp76IKIXvXkknjO7yTKyjZWEmjtqOg
+         dXXpLSmTnBhsgJAOUdrl+f8x6wFsMQB5fzo+XfwZNvkXh7baMss3WzH2Dbuafuw+/Dvn
+         ddEEEBb1XWKJ164N8IVO1uodOzFDThYHwOPCl6KCm2DPYuBhHAW9aoCGdvqfyXvsuIbQ
+         bPvhPrP2m7aATu+Xo4QWOG4ICViD4al3jWGvNypxzy5gH/0lN23vzUzYN/0UToXJzmW4
+         hj+y75q88vKMMlPJ4wjkeHUKWLo3zc8YyI9A6zwG+pDGVXtVU3ECWnw+fKppzrSo+uJ5
+         2Xdw==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=content-transfer-encoding:cc:to:subject:message-id:date:from
+         :in-reply-to:references:mime-version:dkim-signature;
+        bh=3GMpgr+p5x0x1LLFY/NqEzSNNnmrVQc+AO27BPnRKr0=;
+        fh=OPQzRVWn7Pu7md6K5kdP5VbZCa3w/4yxFk4tsJ2spvs=;
+        b=pIlriX5Frqh7RiS8eTFIOufp7hlM5wYEkGNsd70c5zWP0e0h/v9QFdsYeCWaJwNcqL
+         DXqH+Fc7nMlsnS7yiwbakSfN74eW59Y3W74WL8FMZhoNjKkRsenGHaSSaTq72AlnaLXu
+         fejF3R0iJKDk/8KiGnFiYX6p/8azRSdiY9BqAf9s1eNrUZ72fnVn6bvXmBmVlDaML43f
+         pR+VRDQuG4yMEoMA+rOYiN4gtWPHzfk/xUyg8EHQwiXG01tAgt97xHZXJ2d3TUQLa+AL
+         X4GJxT8TjK+xtLO9JOKh2TFhKLGcMVJZ3xaT35V0mEBVmiV6cilcb7++aTNuMR2rpsGS
+         Ggow==;
+        darn=vger.kernel.org
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797366455; x=1797971255; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=3nR7wisWLzYmS+jwl01BC1+1iceOm47NFwTZkLUrVsk=;
-        b=Nd9uH2ceqLCWU1JwpmXGza2zYP23qKv7UMawsK4q6oVcyF9Tod4oT1n6IrZ49R54lU
-         TBQPgGm/AMXgWsX9tD9YcOiNaQfXko6FsCrsKMPor9EP92Zm2KZ/3YZmIDYGt+uUtByJ
-         gfp59SkavtddAVgMdPCAy6/3VLPfvO+Cvi42P6ECuqOkDbtGoG5LXfqDTU3KP5MuD+p8
-         zBEBrauaIToGwi0392+fNbpKVhiFodcwkh2Uo8LDchZ/w3m00tL/nIiPMCf3Blper2Tz
-         EDiwpAbd1myf9WvO9l1BBWQP9D5VULew0QKJTeo2VEPRk8zO4j/CxRbjhbYHXrsQp51v
-         gxJg==
+        d=gmail.com; s=20260707; t=1797366444; x=1797971244; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=3GMpgr+p5x0x1LLFY/NqEzSNNnmrVQc+AO27BPnRKr0=;
+        b=VLBjQ6eBjdm3m698p+l4D/FYCmx8JK0jaq+IgVSt419efZcajOFnn7Gm3kjjUD0YL7
+         MPcwbBZWIBtbaVGg+HGEnovasBqR4OoTtuqcUJuLh82TEL+v797y0pKO8Aog4lcjhWKP
+         zR61Iea9igI1QKSnFW2i2vQT1KEIJb5UZdaoO3rzMIKwD0rbcazT2boFfqf37Quodo3b
+         rFhGoU6lQeTv+1OpBzdo1BPzBNvO+grqgyFLFJFn02Lz9pRuFhU+DOmyMUzv/9xXd21F
+         fPlJUolUThhf7dHqThbwlab0K9FM/qCDtmxGThiGqMROO4yfY84D+oz8HvkqlHaG4Tet
+         LYPg==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797366455; x=1797971255;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=3nR7wisWLzYmS+jwl01BC1+1iceOm47NFwTZkLUrVsk=;
-        b=D45G+H00/SK2nxeXnlKxVeebft5SNp770sMwB4nEKTN89zdEdCw3zVz3e630KGYAIA
-         PoC92jb9AOQ9jE5mab3ZrZaBUhdiieqtbuMJ4jdQXB3cyiIpDJ9XB25KBvT5mNbro820
-         +Ecx11eg2DMN6rsRO3LjW64ZMeGWcHFdYCyoacP7b9FWf71tDfcrCgL3t5Z7SoIsmpgF
-         WcHGWYIYHOtTt5rXmRB5jeI5FLuoUq7IP2IZlApH6W7832gJ014NCYVE2DGffob8l4Ns
-         L17vlfOEMtw1nDbQDMN04iOXFpV0LIkrV2acjigWSy6YgAG0LjCeSixL7f5Jlyr1wxVL
-         eqfQ==
-X-Forwarded-Encrypted: i=1; AL+hErEIMsBg8iWO3nFcphFdEwmCgSxhTicHZJ8hEwmChlUFLwb8pTSHrK9Q7guNFc4dF85/EyZ8XAu9CXtdyJQ=@vger.kernel.org
-X-Gm-Message-State: AB4q+uF8RsEphdcMpFyRzkbt4t11Cd7d6Dy+LABDUfRu48+6Cz1dZVHF
-	BWmMCaIIORwZztoOiIgEtoYMxT5/UHRG2nqmrmENsHbIJura4XA2+1+ufNiYOP2M
-X-Gm-Gg: AZFdTZfXh80HAk+xKgSJOhAdKl1zWTCcybfB4J+drRKr4TIDvGk+UIVmZ9xX/AftywL
-	EpnIKAA1SJzZQpT7ks3ki3sf+bybchLG7vLX7h6PnX5hQ0Had0w5xrPhW6uC/f9Lt21BRb0eZsu
-	rkDgkzxNr92uO4S3vxcZi1rLQcJ4otLWkktbDzKQSMezOsEKF5kQG7ShaUEDafSa25220M5I2LP
-	L0qoKALlKHbGTWJN6ZnRTgcuOse0MnP2HIMBv9VqirjeyofcdJ2VUBqh8NndeTUXuK2Pc2whoaP
-	52b+k+HehnrQhKwF+vSwKXT1ZJsY1dr/728KWBHiyLeVw1JRQAjqyBa9DhqcrJK4JZ1xjZ4H1rz
-	10jdtz4HkBNw7Sl1APC21jthQ/B2YoDJqIvsxELqYpfeI9rwK5a4cR2fhMlyVNMWdZljs/i4Jjg
-	YrDHvs8rcq/WMlWCDqpWjUHGUGThamkqEOJqVOULf2IWqmzb0ZMvnu1zPV5032W3CdJubLK5o9g
-	p5TbmbcyTvn7pnv+xcm628TtOAXZiH/8xnKwz1iW0oywqhxpXEutD5aCfoikzKG+NkuUU/lLbG4
-	3WxpkuE4Q346KIi1dGg6daOD1BdaeCUFDxFITJwxDFyX4NsRAIILPlyVRQ==
-X-Received: by 2002:a05:7300:220f:b0:386:9ff1:7f7d with SMTP id 5a478bee46e88-38a53f8d351mr891430eec.4.1797366454661;
-        Tue, 15 Dec 2026 12:27:34 -0800 (PST)
-Received: from cachybull ([2806:267:6409:13ca:7981:528e:5d0d:27ba])
-        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-38a419ffe03sm7395183eec.13.2026.12.15.12.27.33
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Tue, 15 Dec 2026 12:27:34 -0800 (PST)
-From: Cesar Cibrian <cesarcibrian.ai@gmail.com>
-To: Lee Jones <lee@kernel.org>,
-	Danilo Krummrich <dakr@kernel.org>,
-	Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
-	"Rafael J . Wysocki" <rafael@kernel.org>,
-	Johan Hovold <johan@kernel.org>
-Cc: Dmitry Torokhov <dmitry.torokhov@gmail.com>,
-	Andy Shevchenko <andriy.shevchenko@linux.intel.com>,
-	Bartosz Golaszewski <bartosz.golaszewski@oss.qualcomm.com>,
-	Heikki Krogerus <heikki.krogerus@linux.intel.com>,
-	Sakari Ailus <sakari.ailus@linux.intel.com>,
-	Daniel Scally <djrscally@gmail.com>,
-	mfd@lists.linux.dev,
-	driver-core@lists.linux.dev,
-	linux-i2c@vger.kernel.org,
-	linux-acpi@vger.kernel.org,
-	linux-kernel@vger.kernel.org
-Subject: [PATCH v3] mfd: core: Remove software node after unregistering platform device
-Date: Tue, 15 Dec 2026 12:27:13 -0800
-Message-ID: <20261215202713.162354-1-cesarcibrian.ai@gmail.com>
-X-Mailer: git-send-email 2.56.1
+        d=1e100.net; s=20260707; t=1797366444; x=1797971244;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=3GMpgr+p5x0x1LLFY/NqEzSNNnmrVQc+AO27BPnRKr0=;
+        b=Ay+35pidNjgIw/SihIP6QqdAU/3p6XMq2C/vTyNqX8rNRs/0N0+cK9hgRaoMHv4VJv
+         gUrkAvczoWGujJ9fvjbNjQMvVWX90/oq6q/HrZpfcljAzf3UYbwwBkKtrTtZE2oyu+CW
+         FiDSH4qz13xvUXd7d0r3jVWLtPBjvG8v/tTa7SjlpuIN2jHTux2TG+MoKCBFVcCYUaCv
+         rlQc+M+mK+BYM5FjG4DY7hkNt7sHWP2c4FBVZ4B6DwCIpVotCOgBxlKeCFTxEXdvef6m
+         ZtbtX73tOT/AbRmHLi+lMTqqTwLYWfLnyXygLt8Ao4CIiwNEMUxHZZDBTTed9c1utxKv
+         UuNA==
+X-Forwarded-Encrypted: i=1; AL+hErGXEasChfnlU+dNUegKPMRB1p6fVQibrjtHCpXeLCviS/quMP1u1H5wiF+rwcKW91K34HohFNeDqCVqFFM=@vger.kernel.org
+X-Gm-Message-State: AB4q+uGuu5FyQwkyxO4oO2QCr07rRZ41SVeFL7pqBcFGVVE9126RZzsQ
+	9rgzcQC/oUZDaMs4s31HaN5XKOQc8jpDJGUNUKirLV5w9d+VC4Mg6cPCGVUm0KePt/UZG0BAXW/
+	332XcJ9jLxfPg9Z/JYKAcCc34ztnMY5Q=
+X-Gm-Gg: AZFdTZfmx5/j0XvJDZfteKK6XIQNaVmNHcnDUawEaXNsL9V90k5eMStiZEN0enk8a8G
+	SYwKYNGhGdSz9ftcBdLZVqhmMzGGbQg4zz9b5IeqYlXCoRs2oNvXOdSlQkFebIlsJZ8t2Nw8z2v
+	cBEy3T9I7YgO0vnCwnDcK3YNLJFKEJMKpLxJegw9UabqxFfN/Qyzpj5MxgBOSVryTJ8gP5mMISD
+	93Zov4D+x9W2xbsTbmxmWudvoN5LVXf40Nf7cmU9RyX8JqC23u7GdXRj1c2bJG/6dhAq7HEuFOe
+	U1grFNZCJngO5OKRJiWzBcyYUWamRjBIVuKkTyCcDKVV/xCYEUsP8zngm4F3JFAwvXpk/E0BAMH
+	fb2h6K90d/MSL6Lh4vbSx/A8o7IKp1IInXpCsq2MDxe+uI0q5QUF6XZxcA7wHrH7NZCt5rZl5
+X-Received: by 2002:a05:6808:320c:b0:580:3763:b385 with SMTP id
+ 5614622812f47-581f2248550mr769529b6e.63.1797366443656; Tue, 15 Dec 2026
+ 12:27:23 -0800 (PST)
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -107,112 +104,85 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+References: <20261204111504.3362889-1-anup.patel@oss.qualcomm.com> <CAAhSdy2je4-1+9dyv3CtUjURFXxJbNDmBZAA9j+PkztGDmZ+nw@mail.gmail.com>
+In-Reply-To: <CAAhSdy2je4-1+9dyv3CtUjURFXxJbNDmBZAA9j+PkztGDmZ+nw@mail.gmail.com>
+From: Jassi Brar <jassisinghbrar@gmail.com>
+Date: Tue, 15 Dec 2026 15:27:11 -0500
+X-Gm-Features: Aa3M54qXqiR9U4HnGtvCM-wzCNmTrkQrLm2HcBvpEz51qsI3VpQExQGvgXsrYAw
+Message-ID: <CABb+yY3z4EcZn8vf5aDNtoOUH-8xmNgg4dhFktDdxdGB99+2UA@mail.gmail.com>
+Subject: Re: [PATCH v3 0/5] Parallel message send using SBI MPXY
+To: Anup Patel <anup@brainfault.org>
+Cc: Palmer Dabbelt <palmer@dabbelt.com>, Paul Walmsley <pjw@kernel.org>, 
+	Rahul Pathak <rahul@summations.net>, Stephen Boyd <sboyd@kernel.org>, 
+	Brian Masney <bmasney+clk@redhat.com>, Jerome Brunet <jbrunet+clk@baylibre.com>, 
+	Thomas Gleixner <tglx@kernel.org>, Radu Rendec <radu@rendec.net>, Sunil V L <sunilvl@oss.qualcomm.com>, 
+	Himanshu Chauhan <himanshu.chauhan@oss.qualcomm.com>, Atish Patra <atish.patra@linux.dev>, 
+	Amirreza Zarrabi <amirreza.zarrabi@oss.qualcomm.com>, linux-riscv@lists.infradead.org, 
+	linux-kernel@vger.kernel.org, linux-clk@vger.kernel.org, 
+	Anup Patel <anup.patel@oss.qualcomm.com>
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
 
-mfd_add_device() attaches cell->swnode before calling
-platform_device_add(), but mfd_remove_devices_fn() calls
-device_remove_software_node() before platform_device_unregister().
+On Tue, Dec 15, 2026 at 8:16=E2=80=AFAM Anup Patel <anup@brainfault.org> wr=
+ote:
+>
+> Hi Jassi,
+>
+> On Fri, Dec 4, 2026 at 4:45=E2=80=AFPM Anup Patel <anup.patel@oss.qualcom=
+m.com> wrote:
+> >
+> > This series primarily extends mailbox framework and SBI MPXY mailbox
+> > driver to allow sending messages in-parallel from multiple CPUs. It
+> > also serves as perparatory series for the upcoming RISC-V ACPI EINJ
+> > support and RISC-V TEE support.
+> >
+> > These patches can also be found in the riscv_mpxy_imp_v3 branch at:
+> > https://github.com/avpatel/linux.git
+> >
+> > Changes since v2:
+> >  - Rebase on Linux-7.4-rc5
+> >  - Added tx_len checks in sbi_mpxy_send_message_with_resp() and
+> >    sbi_mpxy_send_message_without_resp() for PATCH1
+> >  - Dropped last paragraph in Documentation/driver-api/mailbox.rst
+> >    added by PATCH4 since it was citing a non-existent source file.
+> >
+> > Changes since v1:
+> >  - Rebase on Linux-7.4-rc2
+> >  - Replace PATCH2 to factor-out per-hart MPXY shared-memory acquisition
+> >    with a new patch to Use irqsave to prevent interrupt when accessing
+> >    MPXY shared memory
+> >  - Adopt Jassi's implementation of mbox_send_message_sync() from:
+> >    https://git.kernel.org/pub/scm/linux/kernel/git/jassibrar/mailbox.gi=
+t/log/?h=3Djsb/rfc-synch-xfer
+> >
+> > Anup Patel (2):
+> >   RISC-V: Move common MPXY helper routines to arch/riscv
+> >   RISC-V: Prevent interrupt when accessing MPXY shared memory
+> >
+> > Jassi Brar (3):
+> >   mailbox: add direct synchronous transmit API
+> >   mailbox: document direct synchronous transmit
+> >   mailbox: convert RISC-V SBI MPXY to direct transmit
+> >
+> >  Documentation/driver-api/mailbox.rst          | 346 ++++++++++++++-
+> >  arch/riscv/include/asm/sbi.h                  |  86 +++-
+> >  arch/riscv/kernel/Makefile                    |   2 +-
+> >  arch/riscv/kernel/sbi_mpxy.c                  | 344 +++++++++++++++
+> >  drivers/clk/clk-rpmi.c                        |   3 -
+> >  drivers/irqchip/irq-riscv-rpmi-sysmsi.c       |   3 -
+> >  drivers/mailbox/mailbox.c                     | 144 +++++-
+> >  drivers/mailbox/riscv-sbi-mpxy-mbox.c         | 415 +++---------------
+> >  .../pmdomain/riscv/riscv-rpmi-device-power.c  |   3 -
+> >  include/linux/mailbox/riscv-rpmi-message.h    |  17 +-
+> >  include/linux/mailbox_client.h                |   9 +-
+> >  include/linux/mailbox_controller.h            |  38 ++
+> >  12 files changed, 1006 insertions(+), 404 deletions(-)
+> >  create mode 100644 arch/riscv/kernel/sbi_mpxy.c
+> >
+>
+> Can this series be considered for Linux-7.5 ?
+>
+I will pick p3 and p4, while the p5 goes via risc-v.  ok?
 
-If the child driver propagates dev_fwnode() to a sub-device (for
-example, i2c-designware sharing its fwnode with the i2c_adapter
-device on Intel LPSS), removing the software node first clears
-fwnode->secondary while the sub-device is still registered. When
-platform_device_unregister() subsequently tears down the child,
-software_node_notify_remove() sees dev_to_swnode() == NULL on the
-sub-device and skips cleanup, leaking a swnode reference and
-leaving a stale sysfs symlink that triggers a warning on rebind:
-
-sysfs: cannot create duplicate filename '/kernel/software_nodes/node0/i2c-0'
-
-Move device_remove_software_node() after platform_device_unregister()
-so the secondary software node link stays intact until the child
-driver and any sub-devices have been torn down, while still detaching
-cell->swnode synchronously before mfd_remove_devices() returns rather
-than deferring to platform_device_release().
-
-With DEV_FLAG_SWNODE_ADDED, set_primary_fwnode(dev, NULL) called from
-acpi_unbind_one() moves the secondary node attached by this device
-onto dev->fwnode and clears the shared fn->secondary, so the
-subsequent device_remove_software_node() drops the reference taken in
-mfd_add_device(). Without ACPI, dev->fwnode is not detached on unbind,
-so device_remove_software_node() clears the secondary node directly.
-
-Fixes: 42e59982917a ("mfd: core: Add support for software nodes")
-Signed-off-by: Cesar Cibrian <cesarcibrian.ai@gmail.com>
-Reviewed-by: Andy Shevchenko <andriy.shevchenko@linux.intel.com>
-Reviewed-by: Bartosz Golaszewski <bartosz.golaszewski@oss.qualcomm.com>
----
-Note on dependency and merge path:
-This change strictly depends on "driver core: swnode: only release
-owned secondary software nodes" from Dmitry Torokhov's series [1];
-without it, reordering leaves a shared ACPI primary node with a
-dangling fn->secondary (use-after-free on rebind). Danilo offered to
-take this patch through the driver-core tree on top of Dmitry's series
-if Lee is fine with providing an Acked-by [2].
-
-Changes in v3:
-- Moved the dependency note out of the commit message to below '---'
-  as requested by Andy and Lee.
-- Collected Reviewed-by tags from Andy Shevchenko and Bartosz
-  Golaszewski.
-
-Changes in v2:
-- Rebased on top of Dmitry Torokhov's series "driver core: swnode: fix
-  release with shared primary fwnode" [1], which tracks secondary
-  software node ownership via DEV_FLAG_SWNODE_ADDED and handles
-  detaching shared primary fwnodes automatically in set_primary_fwnode().
-- Dropped the shared_fwnode / set_secondary_fwnode(dev->parent, NULL)
-  workaround from v1, which leaked cell->swnode on non-ACPI shared
-  primary fwnodes.
-- Documented why the reorder is safe with DEV_FLAG_SWNODE_ADDED in the
-  commit message and added an inline comment in mfd_remove_devices_fn().
-- Tested on Lenovo IdeaPad Slim 5 16IRL8 (Intel LPSS / i2c-designware,
-  ELAN06FA:00 touchpad: 10 intel-lpss + 3 i2c_designware unbind/bind
-  cycles) and KUnit (platform-device-swnode, property-entry,
-  software-node-links).
-
-v2: https://lore.kernel.org/r/20261206005755.27703-1-cesarcibrian.ai@gmail.com
-v1: https://lore.kernel.org/r/20261204181605.22364-1-cesarcibrian.ai@gmail.com
-[1] https://lore.kernel.org/r/20261202-swnode-shared-primary-fix-v1-0-7ff23caaa1ed@gmail.com
-[2] https://lore.kernel.org/r/DND6CYGDKSSC.1ZXTPX17DK3GF@kernel.org
-
- drivers/mfd/mfd-core.c | 11 ++++++++---
- 1 file changed, 8 insertions(+), 3 deletions(-)
-
-diff --git a/drivers/mfd/mfd-core.c b/drivers/mfd/mfd-core.c
-index 16ad4fd26..c425efce7 100644
---- a/drivers/mfd/mfd-core.c
-+++ b/drivers/mfd/mfd-core.c
-@@ -368,9 +368,6 @@ static int mfd_remove_devices_fn(struct device *dev, void *data)
- 	if (level && cell->level > *level)
- 		return 0;
- 
--	if (cell->swnode)
--		device_remove_software_node(&pdev->dev);
--
- 	scoped_guard(mutex, &mfd_of_node_mutex) {
- 		list_for_each_entry_safe(of_entry, tmp, &mfd_of_node_list, list)
- 			if (of_entry->dev == &pdev->dev) {
-@@ -383,6 +380,14 @@ static int mfd_remove_devices_fn(struct device *dev, void *data)
- 					       cell->num_parent_supplies);
- 
- 	platform_device_unregister(pdev);
-+
-+	/*
-+	 * Sub-devices may share our fwnode; drop the software node only after
-+	 * they are gone (device_for_each_child_reverse() holds a ref on dev).
-+	 */
-+	if (cell->swnode)
-+		device_remove_software_node(&pdev->dev);
-+
- 	return 0;
- }
- 
-
-base-commit: 253f86660c1f882fbf554db5eaa34bc5d66dc7e8
-prerequisite-patch-id: ed0efd312ca226c19c3c6916586712f824a1b169
-prerequisite-patch-id: 81bc64d09d9fff08f990ad2644078b100f3ee30d
-prerequisite-patch-id: 411121a99a0e343557184b4b20615ca0b5ceab02
--- 
-2.56.1
-
+Regards
+Jassi
