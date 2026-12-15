@@ -1,98 +1,100 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=74.125.82.44
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797346540;
-	b=UKCkvUGnQONWddXDHP/Ycq7vCl9cvG+8hvMA4PULw1aCBlMnMe9T0xJzNKiTlsbGj46N
-	 Us0TOOopkmtx1FHQavql2SkwjKuNV2VOxCXHBiK5a/kS5/c9XLpeKl6f3FFmyBvBypRcs
-	 x/4o+WX4ZM5TA+Gzt7qoW9s9+FmHqpI1jWxJ0X9GxXNUvsqQ9tMXELV8p7+hl15gE2+fP
-	 rYcbSi5ar/tG7606mtAmTNS8UR5Lg6PHbJj72+VxikE1v8ZCQ+qGNtolulMMmtnKOUCXI
-	 aod0xLWhtaUE6j9WGH2f7pAdCvQdNdy+L8o4poLWSY6ryBXiRPTEaxdZKkE+/JztwsA==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797346540;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
-	 MIME-Version:From:Date:X-Gm-Features:Message-ID:Subject:To:Cc:
-	 Content-Type;
-	bh=uKBuKEVEw7EmA6eFzVJTfXZKXvrbTmZEm4dMoOOzodA=;
-	b=QuVunCdiVDi/AmQMGr6PWQxROJVnuDXInvs9+EvbkHVi7jWA1txbNph99DPgK1PpgqnZ
-	 2xC0kauFTg0b0QXwoMGbs+OA4V/BTuRZsHPTcKGXPc97i+ILCPewk33U1oRcuQTzHxAax
-	 2t6BTB3rN7+uPfzBZBOPpJQ+Q2z+0/qrwAwCzc0qEjFAabEl11uODmvAqkTIopvePsjCy
-	 873KaBv9NRmjAeIJxJ2w1kWR8KYzoUqM3o3J2pLm5T0KMj4N8JCVRRUjReUkeyEHv6hM7
-	 tpcQk4j0nmOw+g1l7M1dGbBAP+psiP2rFpdg2OjQRhqq1H6VfucSMdO5l+mp/UGfkLQ==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=mechasystems.com;
-	spf=pass smtp.mailfrom=mechasystems.com;
-	dkim=pass header.d=mechasystems.com header.i=@mechasystems.com header.a=rsa-sha256 header.s=google header.b=EO2qxLXN;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=74.125.82.44
-Received: from mail-dl1-f44.google.com (mail-dl1-f44.google.com [74.125.82.44])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=195.135.223.131
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1797346587;
+	b=cy73XRjigFb5GB4pBjVPfM1ShqEoM1Cos9ClF6tDECNw8wL96jQjj40/0vv2p/s4Nlgf
+	 YNvfQzQaprAaBIXmmNjFA701/4q26OuZjmjvj9dHrPd5xcJqCSnqqoXtEPSqfYI5RQEvb
+	 Z8R3eommAcmSRz2TZrtAQGQfcMvjzjkEwUWcfqSCRZs2CyGH7LM6Uy4ZqEa4xATiLhBMV
+	 Ixj5/oAt1317uY/3hj+CQlRP2razBP+VLWDY2Oveqs9ZvWu79n0y7pJ0IhB9opDVqdGMp
+	 Y3MgQfiioKdBm8BiOEFkJJrrB1EzYzGNYCJDRp2Yj9NE0hzwztD0iUeCof8grPiuvlQ==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797346587;
+	h=DMARC-Filter:Received:DKIM-Signature:DKIM-Signature:Received:
+	 Received:From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:
+	 References:MIME-Version:Content-Transfer-Encoding:X-Spam-Flag:
+	 X-Spam-Score:X-Spamd-Result:X-Spam-Level;
+	bh=2ybR/tYPBApeAVhnrByP/uLyvMT09WYtn1J0E6eR8Qg=;
+	b=3v9aLa/oBsh5jKr8v1P2HY8uRRpxnsDLKZj5jCZOmdhyQhZ7KSIN/Sxmnrw9AgzO8H+u
+	 OLLiCcgDOrM2Ger6EFKmz0V5tznS1CWOhdmEL0XQGKKKwacbvEGBFeDj8K+Pbln9jCwB4
+	 KNTK5fVKqaWb6oiINXTtINzmWFn3wShrq0+WQfWzz4ojqPDG0BJB4IaR3c0Q7JZWHkgPQ
+	 Qj6tZf2EP2iYLQ3hkYP4/+zaGzkUMXTSmrSNkTfwylPz+XZg60f054tO096lZtr2BQ/E0
+	 qvBgvAQZJov8uMoqbFaapUniRfcJoSTH25unuGAVJ/cYnAj3RiZz0k8U4o+fnqdxKEw==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=suse.com;
+	spf=pass smtp.mailfrom=suse.com;
+	dkim=pass header.d=suse.com header.i=@suse.com header.a=rsa-sha256 header.s=susede1 header.b=e2PV7S2T;
+	dkim=pass header.d=suse.com header.i=@suse.com header.a=rsa-sha256 header.s=susede1 header.b=K1fcwgSf;
+	arc=none smtp.remote-ip=195.135.223.131
+Received: from smtp-out2.suse.de (smtp-out2.suse.de [195.135.223.131])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7E5C1606A680
-	for <linux-kernel@vger.kernel.org>; Tue, 15 Dec 2026 14:55:39 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7E5C1606A680
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=mechasystems.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=mechasystems.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2EA77606A31D;
+	Tue, 15 Dec 2026 14:56:26 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2EA77606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=suse.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=suse.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=mechasystems.com header.i=@mechasystems.com header.a=rsa-sha256 header.s=google header.b=EO2qxLXN
-Received: by mail-dl1-f44.google.com with SMTP id a92af1059eb24-1a3c08d6928so1322677c88.0
-        for <linux-kernel@vger.kernel.org>; Tue, 15 Dec 2026 06:55:39 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1797346538; cv=none;
-        d=google.com; s=arc-20260327;
-        b=W13wD51K3+mzjoj0gxz57Jd6m32uFqDbLsG1f+5718VHkAh+hu3uAuE0NSBg0I3JHn
-         ez+5EMrwmSWUU4CvsoRQ9kkicZiVAadZoDxMZWtiYvP60wn/pWKWcCivcEtPkn5lbRHA
-         0zuuOoOUSpi3Np+yOlFUT4QrsIcLLPLo1f3cRKBNFzhG7/ggj37KEhyI22kTbYldVClo
-         Nx/zLHAwRtgeYGLdIv4NyDxq7zKaxzOixRO6ffiH2ks2IIJUj+/qU4LD/mHLR2p/6HQZ
-         YAlErqYAxTAD3gX2nc/mf98i99RBlk8+3glh/0kHLKFWPIzclnbx+CLQAp/Wy/QFBL9W
-         JMrA==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=cc:to:subject:message-id:date:from:mime-version:dkim-signature;
-        bh=uKBuKEVEw7EmA6eFzVJTfXZKXvrbTmZEm4dMoOOzodA=;
-        fh=XsZ1DSpFTS1HhoQ6iZbQ+defBxdI38J4RvSElgcpj0M=;
-        b=qde7UluVdJJuNxQn5/2QrFtTcGXILOPTdHQlM4SUUz1L+Cx8VsSyTao198A0l3TjR1
-         XJXuwvLE2doN55xfPgrKQ6V8oojt8mFW/Mbpz0FueEQ8AUJ0v1G/XsgxDCzIJSg/dfKL
-         Wh6X2pmsoqW+ChBVWj64RanhcdwtR/3N4DVdRgP8Zlo3jrH8LlF7H9yn1LCnlb7qo8Mi
-         jzY/DFg9Z10sKy+LIzY1cNeJkP4i9XKKyJ3dGYbUOA6sejYC+RXVHsVgoxvTHdVfWj+V
-         TspHWk6vtzqmAbBLLq9uY5GKfdapgvSLgswlUGN4LQQEMjZs+vUFStuPCbLrvB8M+Rgn
-         K0Sw==;
-        darn=vger.kernel.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=mechasystems.com; s=google; t=1797346538; x=1797951338; darn=vger.kernel.org;
-        h=content-type:cc:to:subject:message-id:date:from:mime-version:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=uKBuKEVEw7EmA6eFzVJTfXZKXvrbTmZEm4dMoOOzodA=;
-        b=EO2qxLXNu0ZHedDnHGZGrp2sK5k8dN1zpZxBMvo8FDIqLTL52jJ/B9pdmFsrsuAD1o
-         26WuaJIhRb85l3iYbeK/qIBce+8HEgrJXNch/Lk9+Icxxz778VWX5DrJmPukg3z3vGQZ
-         VDSiG0m3kMtPP7NcfcuVv7iBayz7BmKKpT15UYkMZ5qZHhGpTm4WHX++yZ/ILE4JunJH
-         +HXoWcyeo1Q9dKVyg9a6WwXOli9yyQ5icCzV8+g0ispY3u+TubQVFp+w3UzINXU3+z46
-         k2Zxoq8vvGFP8tkN64QAODxchGpHtCIt51AJw9NkJgwz+f8oF6JpZc3zapgiSspkS4cD
-         LDHw==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797346538; x=1797951338;
-        h=content-type:cc:to:subject:message-id:date:from:mime-version
-         :x-gm-gg:x-gm-message-state:from:to:cc:subject:date:message-id
-         :reply-to:content-type;
-        bh=uKBuKEVEw7EmA6eFzVJTfXZKXvrbTmZEm4dMoOOzodA=;
-        b=f0G/11gjvqEaXEd/OuWfx73m+KVe96fCoMEGJ7nBJi5Kj+s0pnBy6LSBcX2fp8V6+h
-         Q0VE3Ic1r1Hy2+YkPdgrHkTg3C55LcjBAoCt+fVwBS0cgQY2KUmfbAQYgLgngkEzTNhQ
-         y1y6R7pOmC650jdDFvq286ykQTzje+ZMtIkN1Qrto9lHpK9PogxguCVUXRrB5+K4O/BC
-         B/YZOL48BxOgs0PSpLTTXHyN2SKzjTuXDIwV4pQF9YM87+BtAnBU168XiYFxI7s8q90w
-         WpH4oaUz8/lnRm7xSClzd4LBYkKjx53VgMR/oPyahEYro3ErabGAsMpV0hzRLPsEECgW
-         L6Ng==
-X-Forwarded-Encrypted: i=1; AL+hErE+rFw8jLpZvrgsPc31Hrz4eKfaWuzSGHNq7rqFB+52yElffdiwc88jXldFAHAYbgmDyaZaHFTetK/1ByI=@vger.kernel.org
-X-Gm-Message-State: AB4q+uEdrHjIdnBRAHUxxZWXayZ+Z1A15Tz+iJVcW2qYHbYvpBiDQgVw
-	D1T121INLMR/hVTTe3VuxAAo/sNjlbAZonE84bd48kBIc8eRpVqt1alcpov9VqBMInzAWxzEjtA
-	vuSvSxhGVlDxQ5SGmKtRcWsRcG93DDNxditDBhKRpoRBGjGQ6t6a/X9g=
-X-Gm-Gg: AZFdTZe3tKku83bhEW/l5Ceyo9mZ2sbRH8j273AJ5RsCqEf48UXIhvaNXRiExxTSlW9
-	jKTjOPxvIZmNF7A2i0zVGKJELqB4CUB1tPcgrdkgEqRWcGBC9/lJwAdHfxeTuWC0letJCClewxs
-	DibOKcYL1nxqnZNIq3aVWhYUQt90hO3KuUqjnoNoScnxwuP+/17OCxdwRZO2819TqO+xSaufuKe
-	ej6LxnzO4VwlGkpL21LZcI/8A/xASIoh7yeJk6Y8SQp6smQrornzq4DBodDzWoGR4LOcInwAi8W
-	F/J4pf06SeeLpW5bOUYQcSm2kskf/hHPpI4b1UEwEQP0QPo/bWNCpelAzi1QvUSksiLDTq+iLhk
-	hiJ6rtb+95GbSIDSSr541Pkufp7x+5/4EO8LfElUcGTIxcXMVgNfadO5UQx7lM4zB5wT6yfqOCF
-	6KlnM=
-X-Received: by 2002:a05:701a:cbd2:10b0:1b7:7922:68b8 with SMTP id
- a92af1059eb24-1b783b10614mr1935027c88.5.1797346538277; Tue, 15 Dec 2026
- 06:55:38 -0800 (PST)
+	dkim=pass (1024-bit key) header.d=suse.com header.i=@suse.com header.a=rsa-sha256 header.s=susede1 header.b=e2PV7S2T;
+	dkim=pass (1024-bit key) header.d=suse.com header.i=@suse.com header.a=rsa-sha256 header.s=susede1 header.b=K1fcwgSf
+Received: from imap1.dmz-prg2.suse.org (unknown [10.150.64.97])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature RSA-PSS (4096 bits) server-digest SHA256)
+	(No client certificate requested)
+	by smtp-out2.suse.de (Postfix) with ESMTPS id 5FFFE1F7F7;
+	Tue, 15 Dec 2026 14:56:18 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=suse.com; s=susede1;
+	t=1797346579; h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
+	 mime-version:mime-version:
+	 content-transfer-encoding:content-transfer-encoding:
+	 in-reply-to:in-reply-to:references:references;
+	bh=2ybR/tYPBApeAVhnrByP/uLyvMT09WYtn1J0E6eR8Qg=;
+	b=e2PV7S2Tlbf/8g7J75JunIjaio5QBsjcmV+1KUgRkQwYcQETR62HnQ6G0+/QqWAKccIHuc
+	Ni5M4dJz2nG7Hi52tYTKEM/zYivi+aTnuljMGft5Fu19IUeDuZBSFBNADFrm1dm4oZgO++
+	lFkT67R078C+0DeEzPRN3w4ekxBg4E0=
+Authentication-Results: smtp-out2.suse.de;
+	none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=suse.com; s=susede1;
+	t=1797346578; h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
+	 mime-version:mime-version:
+	 content-transfer-encoding:content-transfer-encoding:
+	 in-reply-to:in-reply-to:references:references;
+	bh=2ybR/tYPBApeAVhnrByP/uLyvMT09WYtn1J0E6eR8Qg=;
+	b=K1fcwgSfhGbvBzTwQ4I14hXutWYgrH2b4c+pEg56WuBJNgnUB4yOd3NfneX5wiOBOPOlwE
+	gHo1lVYbpGkjOqm4NH6pFi/S44PPLiZnm/sAa/nToDQITyC29OVctmShreCebN2qmjSaNO
+	Ld54Wz31SjKyFVbOVUkMlkD2BpFYXeA=
+Received: from imap1.dmz-prg2.suse.org (localhost [127.0.0.1])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature RSA-PSS (4096 bits) server-digest SHA256)
+	(No client certificate requested)
+	by imap1.dmz-prg2.suse.org (Postfix) with ESMTPS id 20AD213408;
+	Tue, 15 Dec 2026 14:56:18 +0000 (UTC)
+Received: from dovecot-director2.suse.de ([2a07:de40:b281:106:10:150:64:167])
+	by imap1.dmz-prg2.suse.org with ESMTPSA
+	id mJ24AhJVIWsqegAAD6G6ig
+	(envelope-from <neelx@suse.com>); Tue, 15 Dec 2026 14:56:18 +0000
+From: Daniel Vacek <neelx@suse.com>
+To: gregkh@linuxfoundation.org,
+	Chris Mason <clm@fb.com>,
+	Josef Bacik <josef@toxicpanda.com>,
+	David Sterba <dsterba@suse.com>,
+	Sebastian Andrzej Siewior <bigeasy@linutronix.de>,
+	Clark Williams <clrkwllms@kernel.org>,
+	Steven Rostedt <rostedt@goodmis.org>,
+	Filipe Manana <fdmanana@suse.com>,
+	Omar Sandoval <osandov@fb.com>
+Cc: PeterNaulls@eaton.com,
+	neelx@suse.com,
+	stable@vger.kernel.org,
+	wqu@suse.com,
+	linux-btrfs@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	linux-rt-devel@lists.linux.dev
+Subject: [PATCH] btrfs: fix a livelock in wait_for_commit() on PREEMPT_RT
+Date: Tue, 15 Dec 2026 15:56:11 +0100
+Message-ID: <20261215145612.1295861-1-neelx@suse.com>
+X-Mailer: git-send-email 2.53.0
+In-Reply-To: <2026121513-creative-circus-9015@gregkh>
+References: <2026121513-creative-circus-9015@gregkh>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -102,54 +104,160 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-From: Advait Dhamorikar <advaitd@mechasystems.com>
-Date: Tue, 15 Dec 2026 20:25:27 +0530
-X-Gm-Features: Aa3M54oL0as73XoxVugcYbrBzq7RUzSORc-K7BED7Jiqp9sJfaXCj4PpRyJGxKA
-Message-ID: <CAAPs2HRD0tdyT8sz2phFUQhkSPQ_nx7+GSA=OimAqV4kxcyoeg@mail.gmail.com>
-Subject: usb: dwc3: imx8mp: avoiding xHCI reinit on resume without USB wakeup
-To: linux-usb@vger.kernel.org, linux-pm@vger.kernel.org, imx@lists.linux.dev, 
-	linux-kernel@vger.kernel.org
-Cc: Thinh Nguyen <Thinh.Nguyen@synopsys.com>, Ulf Hansson <ulfh@kernel.org>, 
-	Frank Li <Frank.Li@nxp.com>, Sascha Hauer <s.hauer@pengutronix.de>, 
-	Greg Kroah-Hartman <gregkh@linuxfoundation.org>, Xu Yang <xu.yang_2@nxp.com>
-Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: 8bit
+X-Spam-Flag: NO
+X-Spam-Score: -11.80
+X-Spamd-Result: default: False [-11.80 / 50.00];
+	SUSE_INTERNAL_BYPASS(-9.00)[];
+	BAYES_HAM(-3.00)[100.00%];
+	MID_CONTAINS_FROM(1.00)[];
+	NEURAL_HAM_LONG(-1.00)[-1.000];
+	R_MISSING_CHARSET(0.50)[];
+	NEURAL_HAM_SHORT(-0.20)[-1.000];
+	MIME_GOOD(-0.10)[text/plain];
+	MIME_TRACE(0.00)[0:+];
+	RCVD_VIA_SMTP_AUTH(0.00)[];
+	RCPT_COUNT_TWELVE(0.00)[16];
+	ARC_NA(0.00)[];
+	DKIM_SIGNED(0.00)[suse.com:s=susede1];
+	URIBL_BLOCKED(0.00)[suse.com:email,eaton.com:email];
+	FROM_EQ_ENVFROM(0.00)[];
+	FROM_HAS_DN(0.00)[];
+	TO_DN_SOME(0.00)[];
+	RCVD_COUNT_TWO(0.00)[2];
+	TO_MATCH_ENVRCPT_ALL(0.00)[];
+	DBL_BLOCKED_OPENRESOLVER(0.00)[imap1.dmz-prg2.suse.org:helo,suse.com:email,eaton.com:email];
+	RCVD_TLS_ALL(0.00)[]
+X-Spam-Level: 
 
-Hi all,
+Peter reported [1] that running multiple RR tasks doing sync() on fully
+preemptible kernel may starve other/normal sync() tasks due to
+fs_info::trans_lock turned into rt_mutex.
 
-On i.MX8MP (Mecha Comet, dwc3-imx8mp in host mode with an onboard
-GL3523 hub), USB is not configured as a wakeup source (explained later).
-So, the glue's power/wakeup is disabled, and the dwc3 core child is never made
-wakeup capable, dwc3_suspend_common() always takes the dwc3_core_exit()
-path in system suspend, and genpd then powers off the HSIO USB domain.
-Every resume ends with "xHC error in resume, USBSTS 0x411, Reinit", "root hub
-lost power", and port resets on both halves of the hub, costing about
-~2 s on device resume due to the reinit. I am trying to bring total resume time
-down and this seems to be the largest cost.
+This is caused by RR tasks contending over the mutex with priority over
+other tasks, which in turn lack progress and they are no longer able to
+remove TRANS_STATE_COMPLETED transactions from the fs_info::trans_list.
 
-Making USB a wakeup source doesn't seem to be an option: with wakeup
-enabled on the glue, dwc3-imx8mp arms USB_WAKEUP_DPDM_EN and the
-wakeup IRQ, and the system wakes up immediately after entering suspend.
-I don't need USB wakeup, only for the controller to keep its state.
+The offenders start looping in wait_for_commit() expecting the completed
+transactions to get off the trans_list but since they're bouncing the
+trans_lock the tasks with other/normal priority which are about to delist
+such transactions never get a chance to do so due to lower priority.
 
-To avoid the reinit, I kept the controller and PHYs powered:
-- set GENPD_FLAG_ACTIVE_WAKEUP on the HSIO USB domain in
-  imx8mp-blk-ctrl (the USB PHY domains already have it);
-- in dwc3-imx8mp, behind a `keep-power-in-suspend` DT property, enabled
-  wakeup on the dwc3 core child only (so the core is kept instead of
-  dwc3_core_exit(), with no wakeup armed on the glue), kept the
-  suspend clock on, and set the awake path on the glue and PHY providers.
+A simple reproducer can be found in the mentioned email thread [1].
 
-With this, xHCI resumes with its state intact, the USB2 side of the
-hub no longer resets, and device resume drops to ~0.5 s. The
-SuperSpeed side still resets, which I am investigating. Suspend
-current goes from 0.029 A to 0.036 A.
+The situation can be resolved by boosting the priority of the starved
+tasks or dropping priority of the offenders. Thought this fix prevents
+the situation from happening in the first place. We simply delist the
+transactions before changing them to completed state. That breaks the
+loop condition.
 
-How should I upstream this cleanly?
-- Would dwc3 accept keeping the core powered when USB is not a wakeup
-  source?
-- Is a DT property acceptable for this, or should it be runtime policy?
+[1] https://lore.kernel.org/linux-btrfs/SJ0PR17MB4288C46458DCE2C015839D0FBB9E2@SJ0PR17MB4288.namprd17.prod.outlook.com/
 
-Happy to send a series once I have some clarity.
+Reported-by: Naulls, Peter <PeterNaulls@eaton.com>
+Fixes: 5fd76bf31ccfe ("btrfs: fix relocation crash due to premature return from btrfs_commit_transaction()")
+CC: stable@vger.kernel.org # 5.15+
+Tested-by: Naulls, Peter <PeterNaulls@eaton.com>
+Reviewed-by: Qu Wenruo <wqu@suse.com>
+Signed-off-by: Daniel Vacek <neelx@suse.com>
+Signed-off-by: David Sterba <dsterba@suse.com>
+(cherry picked from commit 6b456f4640f5319f1f3223cba5faddb5970ae809)
+Signed-off-by: Daniel Vacek <neelx@suse.com>
+---
+cherry-pick: A simple prototype change:
 
-Best regards,
-Advait
+--	btrfs_cleanup_one_transaction(trans->transaction);
++-	btrfs_cleanup_one_transaction(trans->transaction, fs_info);
+-+	btrfs_cleanup_one_transaction(cur_trans);
+++	btrfs_cleanup_one_transaction(cur_trans, fs_info);
+
+---
+ fs/btrfs/disk-io.c     | 18 +++++++-----------
+ fs/btrfs/transaction.c | 15 +++++----------
+ 2 files changed, 12 insertions(+), 21 deletions(-)
+
+diff --git a/fs/btrfs/disk-io.c b/fs/btrfs/disk-io.c
+index c6b43e61460f..b5781ff4c813 100644
+--- a/fs/btrfs/disk-io.c
++++ b/fs/btrfs/disk-io.c
+@@ -4178,10 +4178,6 @@ static void warn_about_uncommitted_trans(struct btrfs_fs_info *fs_info)
+ 			   trans->transid, dirty_bytes);
+ 		btrfs_cleanup_one_transaction(trans, fs_info);
+ 
+-		if (trans == fs_info->running_transaction)
+-			fs_info->running_transaction = NULL;
+-		list_del_init(&trans->list);
+-
+ 		btrfs_put_transaction(trans);
+ 		trace_btrfs_transaction_commit(fs_info);
+ 	}
+@@ -4848,7 +4844,13 @@ void btrfs_cleanup_one_transaction(struct btrfs_transaction *cur_trans,
+ 				     EXTENT_DIRTY);
+ 	btrfs_destroy_pinned_extent(fs_info, &cur_trans->pinned_extents);
+ 
+-	cur_trans->state =TRANS_STATE_COMPLETED;
++	spin_lock(&fs_info->trans_lock);
++	if (cur_trans == fs_info->running_transaction)
++		fs_info->running_transaction = NULL;
++	list_del_init(&cur_trans->list);
++	spin_unlock(&fs_info->trans_lock);
++
++	cur_trans->state = TRANS_STATE_COMPLETED;
+ 	wake_up(&cur_trans->commit_wait);
+ }
+ 
+@@ -4884,12 +4886,6 @@ static int btrfs_cleanup_transaction(struct btrfs_fs_info *fs_info)
+ 		}
+ 		btrfs_cleanup_one_transaction(t, fs_info);
+ 
+-		spin_lock(&fs_info->trans_lock);
+-		if (t == fs_info->running_transaction)
+-			fs_info->running_transaction = NULL;
+-		list_del_init(&t->list);
+-		spin_unlock(&fs_info->trans_lock);
+-
+ 		btrfs_put_transaction(t);
+ 		trace_btrfs_transaction_commit(fs_info);
+ 		spin_lock(&fs_info->trans_lock);
+diff --git a/fs/btrfs/transaction.c b/fs/btrfs/transaction.c
+index ea0382b1a8b3..c430f70799f6 100644
+--- a/fs/btrfs/transaction.c
++++ b/fs/btrfs/transaction.c
+@@ -2091,12 +2091,7 @@ static void cleanup_transaction(struct btrfs_trans_handle *trans, int err)
+ 
+ 	spin_unlock(&fs_info->trans_lock);
+ 
+-	btrfs_cleanup_one_transaction(trans->transaction, fs_info);
+-
+-	spin_lock(&fs_info->trans_lock);
+-	if (cur_trans == fs_info->running_transaction)
+-		fs_info->running_transaction = NULL;
+-	spin_unlock(&fs_info->trans_lock);
++	btrfs_cleanup_one_transaction(cur_trans, fs_info);
+ 
+ 	if (trans->type & __TRANS_FREEZABLE)
+ 		sb_end_intwrite(fs_info->sb);
+@@ -2588,6 +2583,10 @@ int btrfs_commit_transaction(struct btrfs_trans_handle *trans)
+ 		btrfs_clear_space_info_full(fs_info);
+ 
+ 	btrfs_set_last_trans_committed(fs_info, cur_trans->transid);
++
++	spin_lock(&fs_info->trans_lock);
++	list_del_init(&cur_trans->list);
++	spin_unlock(&fs_info->trans_lock);
+ 	/*
+ 	 * We needn't acquire the lock here because there is no other task
+ 	 * which can change it.
+@@ -2596,10 +2595,6 @@ int btrfs_commit_transaction(struct btrfs_trans_handle *trans)
+ 	wake_up(&cur_trans->commit_wait);
+ 	btrfs_trans_state_lockdep_release(fs_info, BTRFS_LOCKDEP_TRANS_COMPLETED);
+ 
+-	spin_lock(&fs_info->trans_lock);
+-	list_del_init(&cur_trans->list);
+-	spin_unlock(&fs_info->trans_lock);
+-
+ 	btrfs_put_transaction(cur_trans);
+ 	btrfs_put_transaction(cur_trans);
+ 
+-- 
+2.53.0
+
