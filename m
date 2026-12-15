@@ -1,59 +1,65 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797326229;
-	b=HgOpQwlfB8qG5oAqLegb0r33sGiPMZapO6kq5wsEiDaKHYMz2E1HnhSdEZVdeOM2sAQn
-	 qDk+7Jmg/xrTy1M036E9X/1OkmbJoQWV0KU+vtc2Y45LA5dH7PwX6MZnh17FViAubVh6s
-	 x/f/r+gKSu0VQw1zyU+UJMQM5hPdxFrktApBS4hQLhG4rYT2DMunGKsknFuQgjrskfy+d
-	 Pj21hHl92hJ/r8SVY80Z3dhueXlIkO0WctDSuQI1djjT1zL4k/90ABRTefxo1yXkR7umO
-	 EjYpmi+ZQLruxiHA7ZuZwj+eDpJiTgvY/Bg8v1dwHeEAedtYPrdyOuGUSOZtYAyGTdA==
+	t=1797326399;
+	b=2dXmLsa2D13fUGSpfix0IAAx60mfNfhPmzKLrpDack+yk3rVlWJ97BARXf6V3eRCGk7S
+	 l5VIAKH+dyj14OvABCdU5EeuOrAiZstiFqNT8o2W2D2YWjLcIp8e+WLEEoVWEJh7yek+d
+	 BVJ1/Tp7YBpRz0676RBs5V8lkAqxTfGMlFyf2ek+ciZWSMv+ZAM6HHYz6s6soy2PsosP1
+	 TEpKZdskxdau6b8TAPEU+aE55uY8nVH8S1clRMh4uCP9ZWjxTgv0tIGaRW0uL/EgtEml8
+	 m8Nvr3t/RWalOJ0yvHaaJJA7DBPQDLhGadOcT/j+LDiF18ILglZTDXLk+MH1gU+hjOA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797326229;
-	h=Received:DKIM-Signature:Received:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=h9aIBuCP15DWbAfuFfeQ9ACOo2k3e8LW1PP2ar5ao64=;
-	b=WwnwwhpVSBbKAtc1cOA3FrJd/jk+RQHW6NEwOeX7AArOWT21CL1xVW88nr4+dLUfQ35j
-	 0Gw5A6v0KNMVisEvJKC53Q/J4TUjiux8y5yh/EV2gtjCXM4qZxOS/SoJt1TlUUDxrywFP
-	 h85p/dxVSVR3IRVSWnHZ/1wr5bgST2u4ZbNdsd9AwKqca43zEeSSRR5HPqGnz/Y7OGGF9
-	 CM3QwOsg2vuFG8vxdPSq0La6ySo7COpExswoKI8jaU/mGLAt8WCFDhVdegQiuRn6rPlSA
-	 OEn4lilD6fUKSCs9lZr9BkQym/C2N+UgeuCkLQ/Q52IVPW7t9tHKLlvK4Q8geAXr6ew==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797326399;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:
+	 Content-Transfer-Encoding:In-Reply-To;
+	bh=V3nwOqIUfAXNWirtZhJa1dQ9E7mh87hVJEYiS/HbQCA=;
+	b=tJlgPsIULgs9rHayE9xNopN5uMVzkQcd8Q+uM6u+PRxxoH3mPkC4w9AbgAipyPnLSEH2
+	 ctdTkzRjPu9EbUgFQ7jix5RL+n31cj7wej/nBVkiDX2dsAPX/DmMbYnB2j/gPgZnGlXiC
+	 EVmCi6ZhOOEDczXJmgE6Ofvn0NilJUrcxIPeGdXQg+dJWbAU1VvCQkfF9pA1WUU1ho0LE
+	 5cJeLnTZNwtscEHpKZ0KDEgpLaQykgJH5DyO0a2YKvwD/BZinmZ8hb0JqfPaWUTzEcfE5
+	 csceNC/mSFHuDiFyb7fNvFL6N2V1Owe5gh83mplVHinMevMcT7kuFN0L5C1SL0Wgt/Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=bc0XwQTe;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=l9wVMvIJ;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D5841606A322;
-	Tue, 15 Dec 2026 09:17:09 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 68F8C606A322;
+	Tue, 15 Dec 2026 09:19:59 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=bc0XwQTe
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id A34191F00936;
-	Tue, 15 Dec 2026 09:17:09 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=l9wVMvIJ
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id C241D1F00936;
+	Tue, 15 Dec 2026 09:19:56 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797326229;
-	bh=h9aIBuCP15DWbAfuFfeQ9ACOo2k3e8LW1PP2ar5ao64=;
+	s=k20260515; t=1797326399;
+	bh=V3nwOqIUfAXNWirtZhJa1dQ9E7mh87hVJEYiS/HbQCA=;
 	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=bc0XwQTeDrFLhLnc6TbgrRAfBY386EHsBqzrCpBdKLvFTKye9noK0dd3Hohw8N+Kc
-	 QorrulC1n8zUt2c8gWwcrevlBHPhoFoYTxcZXaAsf791w3x2bj/ukoEm6MNf9EDBKG
-	 LDeoa3YAU0DleQqOYMw62jT6SPY6m8ttTDtF+lsbmNY4OEgE+SMZQlm92tDfA5N3D4
-	 rFIFrJt06xxXMKieGNvMja7KsGExsl/CDhnxpzqJ7GbaOyd2do3rsZOMuxuKDCmyCW
-	 IW/G6JIjSrN0EIAH3t+jiNjxQEc3Px4ypkMx3ZHXiLMMlg3zXCgQenu+Aye3p1gT9B
-	 nOHRs8BAV5Jnw==
-Received: from johan by xi.lan with local (Exim 4.100.2)
-	(envelope-from <johan@kernel.org>)
-	id 1xdOeh-0000000C7oq-1zH9;
-	Tue, 15 Dec 2026 10:17:07 +0100
-Date: Tue, 15 Dec 2026 10:17:07 +0100
-From: Johan Hovold <johan@kernel.org>
-To: YuanZhe Liu <25031212351@stu.xidian.edu.cn>
-Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
-	linux-usb@vger.kernel.org, linux-kernel@vger.kernel.org,
-	stable@vger.kernel.org, Bin Yu <byu@xidian.edu.cn>,
-	Cheng Wen <wencheng@xidian.edu.cn>
-Subject: Re: [PATCH] USB: serial: ti_usb_3410_5052: fix read urb resubmission
- at open
-Message-ID: <ayEFk0OAXKOP8Mgo@hovoldconsulting.com>
-References: <20261130150117.7301-1-25031212351@stu.xidian.edu.cn>
+	b=l9wVMvIJgQfZ3VB1/6ZrINRNLj9XkDvR3vHuQ57CHAqnoRAOlodacr09sbwd87OeX
+	 so0D2QEP83klTdnTbZPVL0fXEGh/KjjQngriGUJ52yKDk3b7aRa8YhxX8hnjV7dUwW
+	 AC+W3LDWwRpqTQobGSBRyyCQTn4tZiYdtSr4iNdLLUIXx8PDPLOqdkoCBHK7SP5erK
+	 O4iYZeaVxBrNaRXLEQ/4wu4PpgyGloaweCq+971tClD3Q2Ugb1P0ysq/dSD6G1Z0W6
+	 OJj5VYI1oCId7QWPsbCvSTPsTFZEUUs7auLU3D3Yw7nWSoSUU/SZUCmG7SVyW3655x
+	 M5PW/58zBGMCg==
+Date: Tue, 15 Dec 2026 09:19:54 +0000
+From: Sudeep Holla <sudeep.holla@kernel.org>
+To: Adam Young <admiyo@amperemail.onmicrosoft.com>
+Cc: Adam Young <admiyo@os.amperecomputing.com>,
+	Jassi Brar <jassisinghbrar@gmail.com>, linux-kernel@vger.kernel.org,
+	linux-hwmon@vger.kernel.org,
+	"Rafael J . Wysocki" <rafael@kernel.org>,
+	Sudeep Holla <sudeep.holla@kernel.org>, Len Brown <lenb@kernel.org>,
+	linux-acpi@vger.kernel.org, Andi Shyti <andi.shyti@kernel.org>,
+	Guenter Roeck <linux@roeck-us.net>,
+	Huisong Li <lihuisong@huawei.com>,
+	MyungJoo Ham <myungjoo.ham@samsung.com>,
+	Kyungmin Park <kyungmin.park@samsung.com>,
+	Chanwoo Choi <cw00.choi@samsung.com>,
+	linux-arm-kernel@lists.infradead.org
+Subject: Re: [PATCH v3] mailbox/pcc.c: ignore errors on type 4 channels.
+Message-ID: <20261215-hopping-fearless-impala-2f5d74@sudeepholla>
+References: <20261214160709.1203742-1-admiyo@os.amperecomputing.com>
+ <20261214-ingenious-sparrow-of-energy-ec57b2@sudeepholla>
+ <c090aded-dd48-4a29-888a-e0ce6c2d3ea9@amperemail.onmicrosoft.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -63,63 +69,83 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
+Content-Type: text/plain; charset=iso-8859-1
 Content-Disposition: inline
-In-Reply-To: <20261130150117.7301-1-25031212351@stu.xidian.edu.cn>
+Content-Transfer-Encoding: 8bit
+In-Reply-To: <c090aded-dd48-4a29-888a-e0ce6c2d3ea9@amperemail.onmicrosoft.com>
 
-On Mon, Nov 30, 2026 at 11:01:17PM +0800, YuanZhe Liu wrote:
-> A port that has been throttled keeps TI_READ_URB_STOPPED across close as
-> the read urb state is never reset.
+On Mon, Dec 14, 2026 at 03:08:18PM -0500, Adam Young wrote:
 > 
-> During the next open(), ti_set_termios() is called before the port has
-> been started and would therefore restart the read urb, which is then
-> submitted a second time at the end of open():
+> On 12/14/26 12:59, Sudeep Holla wrote:
+> > Hi Adam,
+> > 
+> > Please follow patch submission process.
+> > 
+> > 1. Where can I find v1 and v2 as this is marked v3 ? It is better to
+> >     point to last 3-4 versions atleast if vN becomes too big to list all
+> >     N-1 versions.
 > 
-> 	URB 00000000b0fe02b4 submitted while active
-> 	WARNING: CPU: 0 PID: 1840 at drivers/usb/core/urb.c:379 usb_submit_urb+0x14c5/0x1790
-> 	ti_usb_3410_5052_2 ttyUSB0: ti_open - submit read urb failed, -16
+> Will do.  However, the change is identical to previous versions. I did not
+> understand the reason for not accepting it before.   I appreciate this
+> feedback, as I now know what I need to clean up.
 > 
-> The failed submit also leaves the read urb running after open() returns
-> and, as the port is never marked initialized, close() will not kill it.
+
+If there are no changes between versions, you can mention that. I can't go
+dig for v1 and v2 without the references. I don't remember seeing it, sorry.
+
+> > 2. Most of the submissions have followed "mailbox: pcc: ...."
+> >     Yours seem to change that pattern, not a must but good to have.
 > 
-> Fix this by resetting the read urb state before termios is applied so
-> that the read urb is only submitted once, after the port has been
-> started.
-
-This looks correct, but again, you need to mention how this issue was
-found and fixed, and whether the patch has been tested at all.
-
-If you using an LLM to generate patches, this needs to be mentioned too.
-
-> Fixes: 1da177e4c3f4 ("Linux-2.6.12-rc2")
-> Cc: stable@vger.kernel.org	# 2.6.12
-> Co-developed-by: Bin Yu <byu@xidian.edu.cn>
-> Signed-off-by: Bin Yu <byu@xidian.edu.cn>
-> Co-developed-by: Cheng Wen <wencheng@xidian.edu.cn>
-> Signed-off-by: Cheng Wen <wencheng@xidian.edu.cn>
-> Signed-off-by: YuanZhe Liu <25031212351@stu.xidian.edu.cn>
-> ---
->  drivers/usb/serial/ti_usb_3410_5052.c | 6 ++++++
->  1 file changed, 6 insertions(+)
+> I had  not noticed that.  I will correct in V4
 > 
-> diff --git a/drivers/usb/serial/ti_usb_3410_5052.c b/drivers/usb/serial/ti_usb_3410_5052.c
-> index b3f00e315815..c71f1feac588 100644
-> --- a/drivers/usb/serial/ti_usb_3410_5052.c
-> +++ b/drivers/usb/serial/ti_usb_3410_5052.c
-> @@ -653,6 +653,12 @@ static int ti_open(struct tty_struct *tty, struct usb_serial_port *port)
->  	if (mutex_lock_interruptible(&tdev->td_open_close_lock))
->  		return -ERESTARTSYS;
->  
-> +	/*
-> +	 * The read urb is only submitted after the port has been started;
-> +	 * make sure termios processing below does not restart it.
 
-s/./if the port was closed when throttled./
+Simple git log on the files you are touching will tell you lot on how
+the commit messages are written and what is the maintainers general
+expectation in that regards.
 
-> +	 */
-> +	tport->tp_read_urb_state = TI_READ_URB_RUNNING;
-> +
->  	tport->tp_msr = 0;
->  	tport->tp_shadow_mcr |= (TI_MCR_RTS | TI_MCR_DTR);
+> > You have been posting patches for a while now and you must take care of
+> > some of these basic things by default by now and not expect to be pointed
+> > out by the maintainers/reviewers.
+> 
+> Heh.  Obvious to you, not so obvious to someone new to this. Thanks for
+> being explicit.
+> 
 
-Johan
+No, such simple things are not rocket science. As I mentioned, just a brief
+look at the history of the files you are touch gives you lot of such info
+and I repeat you have been posting patches on this mailbox and PCC for quite
+a while now. So, you must also follow other changes in that area more carefully
+and understand some of the basic expectations. I have pointed some of these
+in the past as well. That is one of the reason you patches may get ignored
+as you ignore the comments given to you.
+
+> > 
+> > On Mon, Dec 14, 2026 at 11:07:09AM -0500, Adam Young wrote:
+> > > THE ACPI spec states:
+> > > 
+> > > "[The Error status register] Contains the processor relative address,
+> > > represented in Generic Address Structure (GAS) format, of the Error status
+> > > register. This field is ignored by the OSPM on slave channels"
+> > > 
+> > > Referring to type 4 channels.
+> > > 
+> > > https://uefi.org/htmlspecs/ACPI_Spec_6_4_html/14_Platform_Communications_Channel/Platform_Comm_Channel.html#hw-registers-based-communications-subspace-structure-type-5
+> > > 
+> > Can you just refer the section by name as this seems too big and the link
+> > is truncated. It is wrong as well as it is pointing to type 5 which is not
+> > supported yet by the driver.
+> 
+> > 
+> > You can add what change does, you just seem to state what specification is
+> > saying but not what this change does.
+> It is summed up in the title of the patch:  "Ignore errors on type 4
+> channels."  I can try to make it more explicit.
+
+Not just try, please be more explicit as why you need to ignore. Is it
+causing any issue on you platform or are just being cautious and aligning
+to the spec. All those info helps the reviewer and future readers of this
+change.
+
+-- 
+Regards,
+Sudeep
