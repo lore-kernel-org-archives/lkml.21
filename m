@@ -1,61 +1,74 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.160.199
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797308065;
-	b=eiBK8drxOxysTqg2Cw0XoIg1GmxRUx+rbpaLv0cOm9in4Bk57Iud+aIND6cbQs6MWo3h
-	 agSBHWM2rf9Cs9a6k838EXixaXhsly4EM/q1pBYSY11db9tDYbZ30etFsdZdxzC3uFhdp
-	 mt6dJXhad8pD6ihm/VxRq8+m16AX0r2BUWUyrP5uFYVjWjZbpO3LBgGKMWlKxte0I1Z9H
-	 e23wboDkcD35xQ9dx8T6dcJMKW14fJ3tY2arRGs/Q3Oo73VJUEnkzx41W8FKLCPryRZNO
-	 7E1dydyoTP5rZ8Cv1Esfypo0NWLdb0nceNIBqxEHDtWidwRDQMsm5Q/2/deuuuDTAGw==
+	t=1797308170;
+	b=ey/ugd3/837tw4HMiDsKCAxdNdLXcllXJg16p50GdszRCuSd8I3lVlmzucjIA3Qn3gF3
+	 Hg83IiV6hPrDFEidmQowNjwPzGTQm3cynCctaIXlhgKaONl/y7SqSunfgv3zfW1ot6mAY
+	 vcbZcWZsTNmQSRskO666V4NOIEHzOhWp5ogs1F8XkCiO6VhESyjhvZILpeNCBPAfLM8Tn
+	 vrCCtsxl6XX1/5rxmYAUPqNNfH8/tgTxl8CGvpWRKQm3XSRaxWob7th6wLcIws1Btlfek
+	 4Xbe1IYx88uCodtnpxGt4dPDDgRhNbYrVcuRhQspN8xSTSe0iuYFJ5UNrDV2n9j3zWQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797308065;
-	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
-	 In-Reply-To:References:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=x+1RpVdsvnlLDwOuPgWhUVrMKD6igUi3AwvnTs17YXo=;
-	b=vgFtHPMSy7LnrX2pVSqlGDzJoaZk7zQ/PTc6CSPTPfbm/3/rl2lPuJZMBk2sVAaIfuVP
-	 grrxFRYx8SPbJN2IJ3LXNjLd3Glkeh2Evl8kQkb70UySJznieuBZMxrNLiKvQeCbzaWf+
-	 C86/m/L3dfIfjrqDuIHw0a89JSBWocsah9a/pfTyBJaTGZZss4dM3khXMFSFKfPs75FSb
-	 SiYClakBcrv2I7ZV4Tuh9622xWReT3Jq7N3o5JqjUgvCGXChg0I7sMa4DUfe78NuHdJy3
-	 NTUZ8k8DGnVnVpKHY69N4Fp11iyQ8SXjDgnAB7/qrn5qV8qpOQ7MNnVoqnlkKgYlozQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797308170;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Received:Date:In-Reply-To:
+	 Mime-Version:References:Message-ID:Subject:From:To:Content-Type;
+	bh=cdQgLkvE34wViO1IYEMaU7ijw2tXebn3I9qKg6i2LTU=;
+	b=M5Jdmn9AqLAMPMje1zJ4SbklFVOMOUCklK+EjdsDYw58M0iGYqLI5PDNl7VKki1VGrDL
+	 gddPRyqZ1xXT/onW1+v49g/oy/X1hzRhlSUMiKUX8xzOxxWvRnoHd/uZiCIrx+nMIW/cy
+	 D1wWw18E/4GHpoMn91sUXn1mmUmctzVP8Uuks/0PXZo1W8vQ98goUPspyQLwWO97jboMl
+	 YWTBObBEXBi8sMsOvxtUOjwZn+BaNwqY4x4mxTxccOJ3QpIeZaPSx+OUL6LNtn818iz9x
+	 93gljlH9CBIjhbr8P+w3IjnCFNbBZa4D7TDkjVWcyk3QqtPY0zl+wqce1AM6tqhhHuA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=dMnlUKeK;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=google.com;
+	spf=pass smtp.mailfrom=flex--willemb.bounces.google.com;
+	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=kCc5xWf1;
+	arc=none smtp.remote-ip=209.85.160.199
+Received: from mail-qt1-f199.google.com (mail-qt1-f199.google.com [209.85.160.199])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 019B9606A6B4;
-	Tue, 15 Dec 2026 04:14:24 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 08CD2606A31F
+	for <linux-kernel@vger.kernel.org>; Tue, 15 Dec 2026 04:16:09 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 08CD2606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=flex--willemb.bounces.google.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=dMnlUKeK
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 79D0F1F0156A;
-	Tue, 15 Dec 2026 04:14:23 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797308064;
-	bh=x+1RpVdsvnlLDwOuPgWhUVrMKD6igUi3AwvnTs17YXo=;
-	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=dMnlUKeKDAA6bNQpHCm1FRtPwP9YM5p0/TXU7uHE0xgSRK4fYoeTZvFbw3zMN67X3
-	 OT3vcCkRAkbkTjE+LkNCHMu89DTyk9n+RZBce5a8v9FOZGEFyhb18CUmGCALV4Odc3
-	 7UQ613gDW7BxjcSchUghMM2luKauNCTI/nBk5pIGYWx1gZREeE9Qm+jGhyf0fCQ0Vv
-	 HVIz+jNmmVDwRRG/xqwC1pGL+zlMLJHYzb+sqpVpoDpBdYvZrcoJ9FlewWkFZME5C5
-	 uAxl38n2lc0a9NGMNsjNWlp/KFBXp3xRzXXyU7f2j/W7CXX1nWAQXL3V/qDK3kHJ7I
-	 s1ldWjCzznIPA==
-From: "Martin K. Petersen (Oracle)" <mkp@kernel.org>
-To: jgross@suse.com,
-	Yehyeong Lee <yhlee@isslab.korea.ac.kr>
-Cc: "Martin K . Petersen" <mkp@kernel.org>,
-	sstabellini@kernel.org,
-	oleksandr_tyshchenko@epam.com,
-	xen-devel@lists.xenproject.org,
-	linux-scsi@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
-	stable@vger.kernel.org
-Subject: Re: [PATCH v2] xen/scsiback: disable the IRQ before draining in-flight requests
-Date: Mon, 14 Dec 2026 23:14:01 -0500
-Message-ID: <179730176510.1442515.15543527842933016437.b4-ty@b4>
-X-Mailer: git-send-email 2.56.1
-In-Reply-To: <20261113110036.146860-1-yhlee@isslab.korea.ac.kr>
-References: <20261113110036.146860-1-yhlee@isslab.korea.ac.kr>
+	dkim=pass (2048-bit key, unprotected) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=kCc5xWf1
+Received: by mail-qt1-f199.google.com with SMTP id d75a77b69052e-55eac9b7e31so3387971cf.3
+        for <linux-kernel@vger.kernel.org>; Mon, 14 Dec 2026 20:16:09 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=google.com; s=20260707; t=1797308169; x=1797912969; darn=vger.kernel.org;
+        h=content-type:to:from:subject:message-id:references:mime-version
+         :in-reply-to:date:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=cdQgLkvE34wViO1IYEMaU7ijw2tXebn3I9qKg6i2LTU=;
+        b=kCc5xWf1pX+ng2KmOohbFU/VTSt393+mRrp5PlNcRYrSEw2jkyEbI/g8wv4YpB2eoG
+         TFn14EHa8wXXNPJNPCmjJoFT1HqJSOVWI1SXkoFoatvFOn0xgiLEsCHDRXRnZmxptRAI
+         fA6SflJ2kZmLLfCDf0Siz2oveBJxYljxtmqoh8Ov/ypGXhlrl6mheesnXqPY9neqHn/U
+         Jda0xuO8lvZuGh/vLetcFISmW7GUekuTkat/WYPyArnyMRN+6FLrW7XcyycT5eVqPNVJ
+         YfBLCV/proCOq7Lc+9cEia+1DcJ0MtGsIt4g9l8+TSPS+A07+E1UcC5MRnKmhTEl+ihF
+         JnYQ==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797308169; x=1797912969;
+        h=content-type:to:from:subject:message-id:references:mime-version
+         :in-reply-to:date:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=cdQgLkvE34wViO1IYEMaU7ijw2tXebn3I9qKg6i2LTU=;
+        b=jgtJpRw4mjrlzAR7l2DqjUIDzSZV3f/N9W5PsQFYqFrG7He2w8rvs7Pkv6VsV7T23w
+         5DkKeZC4F0FHkIGs+n3LMeB0DNcVEubnaCVlUbgL6oRVh+ACG5bZ/+OpV98uDStW5ERp
+         dG3LHfJTaIN1R6kDGMl+KQSTq7V9OsqOV4yycZoW9r0+U6esa2qQ3sHm6IVNaDVZ33dl
+         NkPLAo8Mfp3SABjYd1QwwcJQ9KXq+Oye7iZ+0QHq39u8+Ii4chZgyHLEJm3d8dqUnz7K
+         S+/wVD4P/S5mHLW2Gr0h/yIvlUYH3lB130YQBqLURIE9BDoH217q0LhdpG4fjabV3KmL
+         TcjQ==
+X-Forwarded-Encrypted: i=1; AL+hErEwHkR9379Ku2bvqVztPYL9b0D51YAl/Ue8OJONb/CNdXRE+9PgooRrke7HO1dIuWBKenNIzKkH2xaw4jA=@vger.kernel.org
+X-Gm-Message-State: APuU4Z/SN0dcTzJpWwgqK5mVNeSxqv/jXPb1lZqUtl0si5L1/lU9kTlu
+	dseFjopvP3y9vnNiZB62fB7YedvuSP4FcEjZLx45/SpwB2PqAXYT3f0vy44MyHq8YeNft6aJmNn
+	cE8oDCw8HpA==
+X-Received: from qvbkk24.prod.google.com ([2002:a05:6214:5098:b0:923:e3c9:120f])
+ (user=willemb job=prod-delivery.src-stubby-dispatcher) by 2002:ac8:5a50:0:b0:55d:bd82:16b3
+ with SMTP id d75a77b69052e-5602ff8f48fmr19424981cf.77.1797308168632; Mon, 14
+ Dec 2026 20:16:08 -0800 (PST)
+Date: Mon, 14 Dec 2026 23:16:08 -0500
+In-Reply-To: <CAMnMt5byqUY0zuyY1kursmMKgqxk5U8WSDb-wVLHbXORuJEK1w@mail.gmail.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -64,25 +77,89 @@ List-Subscribe: <mailto:linux-kernel+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
+Mime-Version: 1.0
+References: <CAMnMt5byqUY0zuyY1kursmMKgqxk5U8WSDb-wVLHbXORuJEK1w@mail.gmail.com>
+Message-ID: <willemb.26689da6b97f@google.com>
+Subject: Re: [PATCH 0/6] netxen_nic: performance optimizations for NX3031 (HP NC375T)
+From: Willem de Bruijn <willemb@google.com>
+To: Herman Semenoff <germanaizek0@gmail.com>, Manish Chopra <manishc@marvell.com>, 
+	Rahul Verma <rahulv@marvell.com>, 
+	"GR-Linux-NIC-Dev@marvell.com" <GR-Linux-NIC-Dev@marvell.com>, Andrew Lunn <andrew+netdev@lunn.ch>, 
+	"David S. Miller" <davem@davemloft.net>, Eric Dumazet <edumazet@google.com>, 
+	Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>, 
+	"netdev@vger.kernel.org" <netdev@vger.kernel.org>, 
+	"linux-kernel@vger.kernel.org" <linux-kernel@vger.kernel.org>
 Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 8bit
 
-On Fri, 13 Nov 2026 20:00:36 +0900, Yehyeong Lee wrote:
-
-> scsiback_disconnect() drains the in-flight count before stopping the only
-> thing that can raise it.  scsiback_cmd_exec() (xen-scsiback.c:426) runs in
-> the backend's threaded IRQ handler, so a request can be admitted just after
-> wait_event() has seen zero, and its response is written later from target
-> core context by scsiback_send_response() (:347) - after the ring has been
-> unmapped, and on the scsiback_remove() path (:1268-1280) after kfree(info).
+Herman Semenoff wrote:
+> From 04c355f15da0f18f5a6a05f66df24aaf9b027cb3 Mon Sep 17 00:00:00 2001
+> From: Herman Semenoff <GermanAizek@yandex.ru>
+> Date: Tue, 8 Dec 2026 20:24:15 +0300
+> Subject: [PATCH 0/6] netxen_nic: performance optimizations for NX3031
+> (HP NC375T)
 > 
-> [...]
+> This independent series optimizes TX/RX datapath CPU overhead, lock
+> contention, and NUMA/cache locality on QLogic/NetXen NX3031 adapters
+> (tested on a quad-port PCIe HP NC375T, PCI IDs 81:00.0-81:00.3,
+> firmware 4.0.596).
+> 
+> Patch breakdown:
+> 1. Use RX-only NAPI poll for secondary MSI-X rings (sds_rings[1..]),
+>    eliminating cross-CPU tx_clean_lock contention on TX completions.
+> 2. Allocate ring structs and buffer tracking arrays on the PCI device's
+>    local NUMA node (dev_to_node, kzalloc_node, kcalloc_node,
+>    vzalloc_node).
+> 3. Inline P3 MMIO doorbell and status consumer/mask accesses
+>    (NXRDIO/NXWRIO) instead of indirect function pointer calls.
+> 4. Coalesce rds_ring->lock acquisition with buffer posting, skip idle
+>    RDS rings via list_empty_careful(), and skip tx_clean_lock when
+>    no TX completions exist.
+> 5. Fuse TX DMA mapping and hardware descriptor population into a single
+>    pass, and stop zeroing frag->dma on every TX completion by gating
+>    netxen_release_tx_buffers() on cmd_buf->skb.
+> 6. Batch RX free-list removal via INIT_LIST_HEAD()/list_cut_before()
+>    under rds_ring->lock instead of per-buffer list_del().
+> 
+> Live testbed (eth2 192.168.5.244, 1000Mb/s Full -> OpenWrt 24.10.5
+> MIR3G MT7621 at 192.168.5.1):
+> 
+>   Test (eth2 -> 192.168.5.1)    Stock      P1-P4      P1-P6 (Final)
+>   ------------------------------ ---------- ---------- -------------
+>   iperf3 TX 4 streams -P 4 (10s) 904 Mbps   914 Mbps   934 Mbps
+>   TX4 TCP retransmits (10s)      391        442        2
+>   iperf3 RX 4 streams -R -P 4    696 Mbps*  655 Mbps   673 Mbps
+>   ping -c 40 -i 0.1 mdev jitter  0.041 ms   0.050 ms   0.037 ms
+> 
+> * Step-by-step A/B measurements also showed strong single-stream and
+>   latency gains on individual stages (Patch 5: ping avg 0.553 -> 0.396
+>   ms, TX1 628 -> 722 Mbps, RX1 389 -> 615 Mbps; Patch 6: TX1 725 -> 749
+>   Mbps, RX1 423 -> 604 Mbps, RX4 664 -> 667 Mbps). Candidates that
+>   regressed in live testing were discarded before final formatting.
+> 
+> Herman Semenoff (6):
+>   netxen_nic: use RX-only NAPI poll for secondary MSI-X rings
+>   netxen_nic: allocate ring structures and buffer arrays on device NUMA
+>     node
+>   netxen_nic: inline P3 MMIO doorbell and status register accesses
+>   netxen_nic: coalesce RDS ring locking and skip idle ring cleanups
+>   netxen_nic: fuse TX DMA mapping and descriptor fill into a single pass
+>   netxen_nic: batch RX free-list removal under rds_ring lock
+> 
+>  .../net/ethernet/qlogic/netxen/netxen_nic.h   |  19 +-
+>  .../ethernet/qlogic/netxen/netxen_nic_init.c  | 174 ++++++++----------
+>  .../ethernet/qlogic/netxen/netxen_nic_main.c  | 140 +++++++-------
+>  3 files changed, 163 insertions(+), 170 deletions(-)
+> 
+> -- 
+> 2.55.0
 
-Applied to 7.5/scsi-queue, thanks!
+Please repost this 6-patch series with an explicit [PATCH net-next]
+subject prefix so NIPA presubmit checks run, and clarify whether this
+supersedes your earlier netxen_nic series (PW #1235074).
 
-[1/1] xen/scsiback: disable the IRQ before draining in-flight requests
-      https://git.kernel.org/mkp/scsi/c/be5dc10c36f4
+Also, the patches did not show up in a single thread (see e.g.,
+lore.kernel.org)
 
--- 
-Martin K. Petersen
+pw-bot: cr
+
+
