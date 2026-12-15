@@ -1,109 +1,98 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=40.93.196.35
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797328614;
-	b=nBHnxbug/ITqIQROQXN+NQteNDdnM2hvAf1M9FgeBX4cfL955JOBhr9wwpL2ZsJl//5O
-	 /oT8OchIiHIG3HN2tfRdHj+VcFMuuff3D2c9ZrIVwYHnSQPU//LA1mVQL7qWGiLUQjJnX
-	 KqV3dd+073wRiCoa2UTg/oFmrfa2SkpE9WwLNw41z6Q/EAeAfR2FkhuEjhVviYSDmqmEs
-	 5kw54tINrfXU9gKhGyYIEtCP2oQIlrIBtXKnTwexH+dQ0Y0xa0p67VmmNH+4JCY/OAU6+
-	 VQT2EVuGgSjt0CtT+iORdPitIU5vvEF4lmoy8EPAWyotN2qtzV/klXftDFW9J/OSa3w==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797328614;
-	h=DMARC-Filter:DKIM-Signature:Received:Received:From:To:Cc:Subject:
-	 Date:Message-ID:X-Mailer:In-Reply-To:References:
-	 Content-Transfer-Encoding:Content-Type:X-ClientProxiedBy:MIME-Version:
-	 X-MS-PublicTrafficType:X-MS-TrafficTypeDiagnostic:
-	 X-MS-Office365-Filtering-Correlation-Id:X-MS-Exchange-SenderADCheck:
-	 X-MS-Exchange-AntiSpam-Relay:X-Microsoft-Antispam:
-	 X-Microsoft-Antispam-Message-Info:X-Forefront-Antispam-Report:
-	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
-	 X-MS-Exchange-AntiSpam-MessageData-0:X-OriginatorOrg:
-	 X-MS-Exchange-CrossTenant-Network-Message-Id:
-	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
-	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
-	 X-MS-Exchange-CrossTenant-FromEntityHeader:
-	 X-MS-Exchange-CrossTenant-Id:X-MS-Exchange-CrossTenant-MailboxType:
-	 X-MS-Exchange-CrossTenant-UserPrincipalName:
-	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
-	bh=BUFw6J0FA6DnDs0ZSe+A4uAf+hxAuMt+R/XPhaimRJ8=;
-	b=Ed6uz8BkWx9hox8FM5rslT1SbtvX4lRBbSb8YV6NWJjkRVb4Sbu66OCl9B93ISU5OSVd
-	 rnwGYqDdaClaLJd1XYo/cV2SEo9cnMJUoDDLhQXnew/RsU+ZYRdi46LXha6z9dcUkHQx+
-	 brDEOu3sSxVMaXIgwUS+VDypu5IAt3KM4jc4jYFJWnao1KczKvOHhg9JYUsnvcHQ4MVXK
-	 9/TSROLRUSw2DbINDIcddvdSZ+DaZKM3wgK9sHoX4dF5javpKnHjDBcw3/J5/dr9laZh4
-	 O9SD9IPa5/BXawLRmKZhUXdB13rIYESMecJRsFbjPtoxTuiW1IWNot6eC1J7S2JK+PA==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=nvidia.com;
-	spf=fail smtp.mailfrom=nvidia.com;
-	dkim=pass header.d=Nvidia.com header.i=@Nvidia.com header.a=rsa-sha256 header.s=selector2 header.b=U005cDnE;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=40.93.196.35
-Received: from SA9PR02CU001.outbound.protection.outlook.com (mail-southcentralusazon11013035.outbound.protection.outlook.com [40.93.196.35])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.208.179
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1797328621;
+	b=gWWgvY790Srjx+hspNtMoTBW3uBz6JMA34fkFD9ox6EORwUzYlhX28jFc17edkytGRGb
+	 ykH8LQi6md9UgFlORcoa7ZfjJe1wIqoSOP3GO8pjzIdNlHt29//BXzHkjRBsWM3q2rc4f
+	 9XUOx47M2e/G2MCkb1a1xwXCzH42oXGWYY78o3jEq88eoYwJ+QeX8w73Ba1nGote4ZEyv
+	 vGNOuuReBcRqb7GtoDFVSkHe6Vw/ES1EnD/HsZINLRynuReESFN2whHt/nb2d3E6tzFuA
+	 vDFJeHaRvR1u9h2nOdRMhJhWg+5/dCHAzVtSB6MLE4OpkOJAcW8DEnAzLv2jmUMlI3A==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797328621;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 Date:From:To:Cc:Subject:Message-ID:In-Reply-To:References:X-Mailer:
+	 MIME-Version:Content-Type:Content-Transfer-Encoding;
+	bh=bpyKHk3zy7fkvImwcTop2S7F5STHJX0Sw9+kIGh6JvQ=;
+	b=beTP9nOck8hLdFd8ocdCsAAR7Tavj2ys67C49B9ORdZ6aBbhlK6PMSQmyKuqW5Zbxl74
+	 JfoGBMHw9EfC57srKh2EG4uEsjSj9waiAAYPaxiyFqypmUPD72ezrWkLDQu96eN7WIwpS
+	 jjzsr6rQRPU5Y0wECMXJ+RHE+P8HYNd8bY+58betA0R5p4dwXsUS0gDXr+JQNWAfxe1aH
+	 jK70Dx8292CIcBxbWIBx+Tp4yI0OCa5j70xr2AZiKi6Oe0dRWbU7425nO1/NLkluO2VsY
+	 2EcbSlVmt6QfOFYn3RBUZLCf+c4DlWxzAV47eHtFMtb5/Zos4bOzo4UQTWXwg3UEcNg==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=d0u7y5zr;
+	arc=none smtp.remote-ip=209.85.208.179
+Received: from mail-lj1-f179.google.com (mail-lj1-f179.google.com [209.85.208.179])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C0604606A326;
-	Tue, 15 Dec 2026 09:56:53 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C0604606A326
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=nvidia.com
-Authentication-Results: smtp.subspace.kernel.org; spf=fail smtp.mailfrom=nvidia.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3E106606A31F
+	for <linux-kernel@vger.kernel.org>; Tue, 15 Dec 2026 09:57:01 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3E106606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=Nvidia.com header.i=@Nvidia.com header.a=rsa-sha256 header.s=selector2 header.b=U005cDnE
-ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=dRITz9/O3SxvstZm7O/VGs6CZAYKKSZuoTinxHffSFEr7QS74w4iQQ8NMS4DWiZEXngsLN7XbI4X5eNtK3/EIAmF0IXp4WBQ5/+GrxPZV9l/3cBFyOdez3twUf+vo+gDKHBdvT6ssQDG9DiouXcEtPR5dGv8KJXl78DCw1JcPbFWhUvQVthUQ8MMQBBNA6DIR7u9cT8Ee7NOfeM8OgAD81hmKZgHWHUReaMCvkbrH9hiS4JnNh8PYFbpnbB4DR2dEkyhC0Zmjjvsxa8xa7CN8ybHhgLh9zZCjzh42I3BypbUuHK6jTy5K7zRRF0mx0n2o73Rwfsl6voE8nVwZdeqNg==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
- s=arcselector10001;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=BUFw6J0FA6DnDs0ZSe+A4uAf+hxAuMt+R/XPhaimRJ8=;
- b=WAp03aa5jmA/Io4LJB5/uOaici7MtTvcHANCqL5Y1kiZMrwfP+jLqs7m+1bBFxyLYCRc/0n0AoXYrApYAr+56l9z5q0TWQNoauXmG87c4G2jTDK6ESuUHTdeNkzycEkq6Eiz/Q7GgTUyYpsanGfaS1QZ4ZB0K1B3fQNB8kCXz4GqWLNRk805kaL/HeMY9nLmul4Z72me+ELlrBwhkXygbvsbCeoU4Fuc6ZeeZYFmNiHXy+tS+TZwxU8/q2Ra1F5RzwYQNCv137rw5YX7cJzKX5+LESKGoQreArefngZZ2LyNXqEFSkneHCZjs+wySEu56pSU2tj59SxIxEFhSorxTw==
-ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
- smtp.mailfrom=nvidia.com; dmarc=pass action=none header.from=nvidia.com;
- dkim=pass header.d=nvidia.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=Nvidia.com;
- s=selector2;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=BUFw6J0FA6DnDs0ZSe+A4uAf+hxAuMt+R/XPhaimRJ8=;
- b=U005cDnE69966EHVCwQkjooGvtsbXzECFTF2wp3Je28r0mVBy9royFOVE6hxEYQBfRe0JfRE3RGcPYeMTMqt3oAEhkvGYw8CmPRi74ai3UjuAa1TsdJTw1PWaPhbPZRFVt7S8CdfzmDNvfP2qJ+FPB/pavtgK1M/KqP5Ds5ygmKXqx/zTD0wdVs0zWFNmZiT4WFBNRKI92PD3QPacgV3/i1H10CdRaVPiONxvPnHdMfIa1qxxS0u5warLouvYopjHxyO/Gh+DnnxJNMrXI3cxNDNPNOE5C6jRNM7i+xUwBNL5kwL+VYQVcwF1G6i987tc7bMqxWcA/c6ZI4te0mMEA==
-Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
- header.d=none;dmarc=none action=none header.from=nvidia.com;
-Received: from PH7PR12MB5974.namprd12.prod.outlook.com (2603:10b6:510:1d9::19)
- by CY8PR12MB7681.namprd12.prod.outlook.com (2603:10b6:930:84::19) with
- Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.709.15; Tue, 15 Dec
- 2026 09:56:50 +0000
-Received: from PH7PR12MB5974.namprd12.prod.outlook.com
- ([fe80::f5a5:bbc3:e9da:f8a0]) by PH7PR12MB5974.namprd12.prod.outlook.com
- ([fe80::f5a5:bbc3:e9da:f8a0%6]) with mapi id 15.21.0709.015; Tue, 15 Dec 2026
- 09:56:50 +0000
-From: Adrian Ambrozewicz <aambrozewicz@nvidia.com>
-To: Lee Jones <lee@kernel.org>,
-	Pavel Machek <pavel@kernel.org>
-Cc: Griffin Kroah-Hartman <griffin@kroah.com>,
-	Hans de Goede <hansg@kernel.org>,
-	Jiri Kosina <jikos@kernel.org>,
-	Benjamin Tissoires <bentiss@kernel.org>,
-	Corentin Chary <corentin.chary@gmail.com>,
-	"Luke D. Jones" <luke@ljones.dev>,
-	Denis Benato <denis.benato@linux.dev>,
-	=?UTF-8?q?Ilpo=20J=C3=A4rvinen?= <ilpo.jarvinen@linux.intel.com>,
-	David Lee <david.lee@trailofbits.com>,
-	Rong Zhang <i@rong.moe>,
-	James Ye <jye836@gmail.com>,
-	Armin Wolf <W_Armin@gmx.de>,
-	Dominik 'Disconnect3d' Czarnota <dominik.czarnota@trailofbits.com>,
-	linux-input@vger.kernel.org,
-	platform-driver-x86@vger.kernel.org,
-	linux-leds@vger.kernel.org,
-	sashiko-reviews@lists.linux.dev,
-	linux-kernel@vger.kernel.org,
-	stable@vger.kernel.org
-Subject: [PATCH v3 1/5] leds: class: Refuse sysfs writes once unregistration has started
-Date: Tue, 15 Dec 2026 10:56:35 +0100
-Message-ID: <20261215-leds-unregister-v3-1-aambrozewicz@nvidia.com>
-X-Mailer: git-send-email 2.43.0
-In-Reply-To: <20261215-leds-unregister-v3-0-aambrozewicz@nvidia.com>
-References: <20261215-leds-unregister-v3-0-aambrozewicz@nvidia.com>
-Content-Transfer-Encoding: 8bit
-Content-Type: text/plain
-X-ClientProxiedBy: TL2P290CA0020.ISRP290.PROD.OUTLOOK.COM (2603:1096:950:3::9)
- To PH7PR12MB5974.namprd12.prod.outlook.com (2603:10b6:510:1d9::19)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=d0u7y5zr
+Received: by mail-lj1-f179.google.com with SMTP id 38308e7fff4ca-3b04c79c9b6so9653711fa.0
+        for <linux-kernel@vger.kernel.org>; Tue, 15 Dec 2026 01:57:00 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1797328619; x=1797933419; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:mime-version:references
+         :in-reply-to:message-id:subject:cc:to:from:date:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=bpyKHk3zy7fkvImwcTop2S7F5STHJX0Sw9+kIGh6JvQ=;
+        b=d0u7y5zrMwXFWsUJiH4Mwbmwgi43gfvaVIwCiufk728xsle9/95WUEMb/+3ai/PNo+
+         Zi6XyqaIyM37rRcTaTOUI6O6HOufYm3SCJMibP9gPEJVbIJsK8kFZeKaZsZDobn5UqyZ
+         mU73Dy31WGPZBAdFWmfHH9PnOmlqVsXbZ7WB0JgYkIZCMzh5YnDgZp4iN0YiV2PhWXp+
+         0Deg70YLOEYLv9SMWaJ91EznnkyZO9lHTEFzc+fhOyYOnMoA649HIuCV7kUQgB+xIy9M
+         MnTCfdcUF6HuFvbTkfQYSzoMWKLxNip1zAncwj0R1EShdSjwM6TUsIsbgq5cuanUEXa7
+         c3iw==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797328619; x=1797933419;
+        h=content-transfer-encoding:content-type:mime-version:references
+         :in-reply-to:message-id:subject:cc:to:from:date:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=bpyKHk3zy7fkvImwcTop2S7F5STHJX0Sw9+kIGh6JvQ=;
+        b=dkjjS2OnybvsnPA5j27pLUUOXaVNq2gy5Tr+UcmNoaWLw/GCi7lnw5VNzJ/ucmu88R
+         2jKj8rSPMr0wv2A2T+5LRxZVyiODwyqqGyC29Il3PUZIBCROd/TxYcDob//6D3ePd4Sc
+         4ieHw73EBdmEx0y2/V295ZC7kgpWq25QcWEnKAkAb7tSkeM6LyAgX9imdS+9fLzEtfE6
+         bmjaYnI2gwJRNn9ABgg+8hupW5gGOYmVVUULFqrqIr149pO0xXRqLTHQBpQe5HgRxMMY
+         YUjeL97QiS5rSRVVvQmjxZTPtnUTOOhlbS0WGpBzArsVm1xJCoTEW8qqEqNE38Sp96Fv
+         hP4g==
+X-Forwarded-Encrypted: i=1; AL+hErHAtPm6rYlOaIroi587xRfBckSZVQkAhg2SvHYPnCS1IUZiziLa45GoYw7auIdQCvueLJfohiz75N1ZTEc=@vger.kernel.org
+X-Gm-Message-State: AB4q+uEmrBWzEbyxnbGaQwAsPBvLhNKmklUsdMO0FHXEjisF6hUwAfuw
+	Q23qiupHir4mp1NjUANdtweASS3H3zMIHGxloOp0612fKMi7kd+Sd6I7Jd3Rz2s1
+X-Gm-Gg: AZFdTZcZDqcNeE/9sLZ4OHq1c1W2b69RVIAzJ5uQZz6k/nQ5GAsxA1wDCCAVyHBSz/9
+	00+nVShFpazc0DIUHBVghWo6Odk+FyA8R5AM7wN2XAvlu2G3SnVwb/5UCnUaucYhT0AXKihQFa0
+	+67BGK+Kylk3fdFmPASOsBlP2Cx4Px02aSmMxCxJbDybmMo+vs6pPAuzGBKnFPJ/4XmJFSUKwmd
+	QGnIV04/GgRnN14bGJ5KfQZM4N1znYzgxLpfDEvCkmoqeZtAUlZ766/7ZRBi0akdXvqghhwR+OM
+	apk+0UcZZ4yDJH7JHebSLpQvzTJYhl0aYvRqJharG6ehUNl9Zh605xtAVv69E5KhSi9kpQh+t8P
+	uTaSPKJITy37JLQYaXSNkB/Uv0BqXMu9aOdX3gw7RdFH9AoarUHNa3/w6JzYfVx4XhEFoHmmTkU
+	JLu5Q1W8OwClVtxT3qnm/h+JoMlzB85oV89lDzcCGPHT5zE8cogXLjiLfDqsfEMxeYSiOL8FLpg
+	7p6xRmfSI8T6q//UUps8IJEp3WbAreiFGHedELU/Yb+H46GM4pp0UF4KwZSsjdR689IPXzSy+iW
+	1z4bO5bgtwIvZaY9cyWBpYGo8b/OMmDDW0ChF2xk5rLDVcSGU41Wby4pioF8nd3KNw==
+X-Received: by 2002:a05:600c:628e:b0:4bd:84ee:f6d4 with SMTP id 5b1f17b1804b1-4bd8b92dce2mr40367465e9.16.1797328608021;
+        Tue, 15 Dec 2026 01:56:48 -0800 (PST)
+Received: from pumpkin (82-69-66-36.dsl.in-addr.zen.co.uk. [82.69.66.36])
+        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bd89790912sm69113615e9.7.2026.12.15.01.56.47
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Tue, 15 Dec 2026 01:56:47 -0800 (PST)
+Date: Tue, 15 Dec 2026 09:56:46 +0000
+From: David Laight <david.laight.linux@gmail.com>
+To: Julian Braha <julianbraha@gmail.com>
+Cc: Nathan Chancellor <nathan@kernel.org>, Nicolas Schier <nsc@kernel.org>,
+ Sasha Levin <sashal@kernel.org>, Sami Tolvanen <samitolvanen@google.com>,
+ linux-kernel@vger.kernel.org, linux-modules@vger.kernel.org,
+ linux-kbuild@vger.kernel.org, torvalds@linux-foundation.org, ljs@kernel.org
+Subject: Re: [PATCH v2 2/3] scripts: use the high hash bits to select host
+ hash table buckets
+Message-ID: <20261215095646.171df36d@pumpkin>
+In-Reply-To: <20261215-b4-hashtable-fix-v2-2-36e49820a90e@gmail.com>
+References: <20261215-b4-hashtable-fix-v2-0-36e49820a90e@gmail.com>
+	<20261215-b4-hashtable-fix-v2-2-36e49820a90e@gmail.com>
+X-Mailer: Claws Mail 4.1.1 (GTK 3.24.38; arm-unknown-linux-gnueabihf)
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -113,161 +102,142 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-X-MS-PublicTrafficType: Email
-X-MS-TrafficTypeDiagnostic: PH7PR12MB5974:EE_|CY8PR12MB7681:EE_
-X-MS-Office365-Filtering-Correlation-Id: 0c2ff2fc-2d7a-42b2-b515-08df5a91bd4d
-X-MS-Exchange-SenderADCheck: 1
-X-MS-Exchange-AntiSpam-Relay: 0
-X-Microsoft-Antispam:
-	BCL:0;ARA:13230040|376014|7416014|1800799024|23010399003|366016|22082099003|18002099003|261028144727099003|10067099003|261026140227099003|261009223027099003|261022105027099003|261021123027099003|261022075727099003|261026121527099003|261021121427099003|261102123227099003|6133799003|56012099006|11063799006|5023799004;
-X-Microsoft-Antispam-Message-Info:
-	rTTftbKoqUvauxbXFA8tde/t04LVXXWHhmu7akq9Peav4Fqjqk0fjb58R7tQk7xxGuLh1W1X5QqKXLXfL+s2F+G+f3pazVqJmLDQAL/MfsiP7lKvBQ0yJmRsjq6OI7dLbpRf4bFhQI6MkCAfntJxP7JCaMWqScGACqIjEpRoO3JKMS+QFCmz0CYpldHE9eP3gOlaw8rwY/smlvrbLuugIs6+PkxGfCFcwdbP5cvj/rtF3UmtQMJBWMK4mpQ46sVh0sJ8d0FKvkZkmlAUS7J8vlaL89kOlZ1sSWIcy/Yv43xBLbHAVbPNjhXY4OGxfjthkyiMGAaf34brozf5Hi1XTsPJqY/xeOILapjcLO+tt75K+t7fPXKUzMp4N8MC/1b1E1WS+or0uM1mbsyP+bn8ncIhPPC2IQmLiuAkjHUcE/eSkNLi5XSdN+yD1Y/zXGrrph2KO8WYLp3teu8Yt0Pfij7vhedjk2Z6/UNKnNFuIcZEX7rgGaPO8d9XdaCPO6KNui5I5zptpN0ySwfQN90zSQ0neMZyPkLRxTR2ZLrH0ZqnGFuTYMhl4u5/zD3zJt1WgQ+VCs4/vNR3aYzBNJdrp+BgL2aXvRM8WamDGmIy/klrar3+jnVEkm/sGqGHM2kWX2cUL/z8PYKC6/9zdtCG6VJsY9EEZOTdrdhUqxOZW9U=
-X-Forefront-Antispam-Report:
-	CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:PH7PR12MB5974.namprd12.prod.outlook.com;PTR:;CAT:NONE;SFS:(13230040)(376014)(7416014)(1800799024)(23010399003)(366016)(22082099003)(18002099003)(261028144727099003)(10067099003)(261026140227099003)(261009223027099003)(261022105027099003)(261021123027099003)(261022075727099003)(261026121527099003)(261021121427099003)(261102123227099003)(6133799003)(56012099006)(11063799006)(5023799004);DIR:OUT;SFP:1101;
-X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
-X-MS-Exchange-AntiSpam-MessageData-0:
-	=?us-ascii?Q?gnMuiVfJSYBpg5lnIPt9PHnMeNc7U5MWnfA4wRFax1natb+JZLyNkfYzqX/1?=
- =?us-ascii?Q?lXT0viPpjnkxZ5qa1h81k/emlC9iZ83SFc0EL7teOhzKh5yX1M8oXAcbHKqx?=
- =?us-ascii?Q?z7snPMSvWqcVkWQivOmh9/ZOxCnTYxtmrEeBsRBbYHapPPohuD0MHUqJQHWH?=
- =?us-ascii?Q?deaQEvcwtleTKG2vnNztj7rp+WZLd2DdztrQ4jH13XV9aFMLqcRpnKYye2dX?=
- =?us-ascii?Q?14IEh2t98m5Kh46qzeKrQ/HPxpnTHVUNyhWE8MGC+RRcm1IWG1TiIV3VJlLV?=
- =?us-ascii?Q?aHcfHmimO6TADVPP2jVb6S9wBzmZALTsDCjHmItp8VTSiDUgewab67HHhram?=
- =?us-ascii?Q?KPaPgxQKizQDdKuZuMelLo3b9kXHVzzxpcgi6a/NzQ+AUnpL/6guWbufsOKp?=
- =?us-ascii?Q?mG/Jq4kl12wW/3d7X3imntoR+hWgdoADa8QIJ4xF1nOTpxLjZYSoMCQVkijL?=
- =?us-ascii?Q?YJ1VeMTm+MwVMY1b+KZXJOSwwn1QPVPivwdS2o9VpryYcgDcxPCkVkm11KFa?=
- =?us-ascii?Q?l2cNf9dORAblGF0DE8VjvrifL78Pbm6D4ofV0fIjuEKVmnj78br64u2anv6r?=
- =?us-ascii?Q?q6Y1G5kNyeIe4tPyM13Vzg6QHlGs2MtrRKzp0gpSxcwYSRQNHiaf9veNMZq8?=
- =?us-ascii?Q?epFH2CyoBjU/RDmxQBGV4FaS4f51Qb9yOqketlfZyjQ3TMysd0nhDQgJCn67?=
- =?us-ascii?Q?oT9Fktv7pbVFxduINtN4NmXNysELO8e+tLWezSvkYecSWOp0OWW24j78Fheu?=
- =?us-ascii?Q?R9XtgBbxLFYfT33XpzakP8yV7Q/wVNPmKYJRS9sWq8To80PB5JhemP9b4eWI?=
- =?us-ascii?Q?geUnOnKJiNMnPST9aTxm4a373LJANddTieq6JESoJ0Hokd7b4XjSEM5SY6ev?=
- =?us-ascii?Q?b/bZLN1yvYNBKXlmvQV2vIKkpxVBgbkK05vzzsYN814ixo/sDH9LLe3e59c2?=
- =?us-ascii?Q?7CSu4ayIEKrArClqSkTnqfvdOcOJXAY/LYpjHqv+bX6klXM4zVVxRwQhh8YS?=
- =?us-ascii?Q?Y+xDrSyGkuweOyp0mt4vG6PhDUnTzJPWzRL4Mpp6ro5fxX8dCTi5wBCr9MQ/?=
- =?us-ascii?Q?928zQDQr1Gh56mVNsJTqUl/SGrLsRdoTclc71dtiSTeJsDBIJt1OIuK/u5DX?=
- =?us-ascii?Q?1JXtH41HoPDwGTvOJTYYOCB6Gk7UQJQxqFsgmWCA2RwwxemxYM/GJ8lSMibp?=
- =?us-ascii?Q?d+NuUJNzjy1hcaXUpdQyLc/lQ71RH9qZV2XXP44pcaIfVznGGNPxTVn66u/2?=
- =?us-ascii?Q?A+S4BhcxEK1LCAUlTTEyIRJX8Pno64v/xx8tFWCfIaJfp5BGjZbs+Grd1c2l?=
- =?us-ascii?Q?+pqQzlCNNPYhoQE2t52VyzVFq/q2lsvgMrcSM8ZGfoUumKrCB250ZXQu2ErA?=
- =?us-ascii?Q?1AYe2SYQ5Qi+ehJLeNG9FeQwDWJkuGidl0cgilNiJrNcN+hHp+gFTVc2jWQW?=
- =?us-ascii?Q?x/tP2XRB0cIQ5hTwWddI0D2yhiK+PileyvgwE03t6/0cBnvoBCbZ5qQ2VNzX?=
- =?us-ascii?Q?1vhGAkkWZ1XhCimuwgibmSAR64pmzAFqE1evR/l/yFXVvfU66YNuvCuLTY5d?=
- =?us-ascii?Q?454CI0PkuRxw7rNblcpDx30S0Krl1FWQtMAK6l/aaoBFLCRIPMdS45uolObt?=
- =?us-ascii?Q?RslRiQg+HZ17smv+X2W367fQdikqy+8N+hHNP0cii92pMBLIt8mZr5euktUx?=
- =?us-ascii?Q?X/CtQpC6X0/goNr464SAwkPLzcl1FxIHvTHqZvUMn9ka60ZGrXSQQiZ8vxlM?=
- =?us-ascii?Q?Ofx2q4DUbA=3D=3D?=
-X-OriginatorOrg: Nvidia.com
-X-MS-Exchange-CrossTenant-Network-Message-Id: 0c2ff2fc-2d7a-42b2-b515-08df5a91bd4d
-X-MS-Exchange-CrossTenant-AuthSource: PH7PR12MB5974.namprd12.prod.outlook.com
-X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 15 Dec 2026 09:56:50.3549
- (UTC)
-X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
-X-MS-Exchange-CrossTenant-Id: 43083d15-7273-40c1-b7db-39efd9ccc17a
-X-MS-Exchange-CrossTenant-MailboxType: HOSTED
-X-MS-Exchange-CrossTenant-UserPrincipalName: a7BOej96LSyQ2NZsESB1fGDYVGAjXczG2e7iWVklCUb8N8oqem064ZWEbWc4ITN/q3mEkytTxu8SiesWE0rndg==
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: CY8PR12MB7681
+Content-Type: text/plain; charset=US-ASCII
+Content-Transfer-Encoding: 7bit
 
-led_classdev_unregister() removes the trigger and flushes
-set_brightness_work, but sysfs attributes stay writable until
-device_unregister(). Since commit 32360bf6a5d4 ("leds: Introduce ordered
-workqueue for LEDs events instead of system_wq"), brightness_store() does
-not flush the queued work, so work queued in that window outlives the
-LED:
+On Tue, 15 Dec 2026 02:37:13 +0000
+Julian Braha <julianbraha@gmail.com> wrote:
 
-  BUG: KASAN: slab-use-after-free in set_brightness_delayed+0x2e9/0x320
-  Workqueue: leds set_brightness_delayed
-  Freed by task 1:
-   devres_release_all
-   unbind_store
-  Last potentially related work creation:
-   brightness_store
+> As Linus noted when reporting the 'make oldconfig' performance issue,
+> when the kernel's internal hash table implementation was copied over for
+> Kconfig to use, it also passed '(key) % HASH_SIZE(table)' to hash_head()
+> causing it to use the low hash bits to select the bucket.
+> 
+> To keep the hash table interface simplified (since all of the host hash
+> tables have constant sizes), let's keep track of the size within the
+> implementation. To do this efficiently, we make the hash table a union and
+> track the hash table size in the array length of its 'hash_bits' field.
+> 
+> Add HASHTABLE_DEFINE_EXTERN() so Kconfig can define its two tables
+> with the same types as their extern declarations.
+> 
+> With this change, the longest bucket chain is shortened from an average of
+> 631 entries to 35, and the number of occupied buckets also increases from
+> an average of 6,316 to 16,382 out of 16,384. Benchmarks used across 100
+> runs of 'make oldconfig' on x86-64.
+> 
+> Reported-by: Linus Torvalds <torvalds@linux-foundation.org>
+> Closes: https://lore.kernel.org/all/CAHk-=wi_GuySe0L-uCAM2+nScCLYGBp5BLi6UUPR1gALmNM_3w@mail.gmail.com/
+> Suggested-by: Linus Torvalds <torvalds@linux-foundation.org>
+> Acked-by: Linus Torvalds <torvalds@linux-foundation.org>
+> Signed-off-by: Julian Braha <julianbraha@gmail.com>
+> ---
+>  scripts/include/hashtable.h | 29 +++++++++++++++++------------
+>  scripts/kconfig/expr.c      |  2 +-
+>  scripts/kconfig/symbol.c    |  2 +-
+>  3 files changed, 19 insertions(+), 14 deletions(-)
+> 
+> diff --git a/scripts/include/hashtable.h b/scripts/include/hashtable.h
+> index c529caa83775..78d63eb96fc4 100644
+> --- a/scripts/include/hashtable.h
+> +++ b/scripts/include/hashtable.h
+> @@ -5,15 +5,23 @@
+>  #include "array_size.h"
+>  #include "list.h"
+>  
+> -#define HASH_SIZE(name) (ARRAY_SIZE(name))
+> +#define HASHTABLE_DECLARE(name, bits)			\
+> +	union {						\
+> +		struct hlist_head hlist[1 << (bits)];	\
+> +		char hash_bits[bits];			\
+> +	} name
+>  
+> -#define HASHTABLE_DECLARE(name, bits)		struct hlist_head name[1 << (bits)]
+> +#define HASHTABLE_DEFINE(name, bits) \
+> +	HASHTABLE_DECLARE(name, bits) = { { [0 ... ((1 << (bits)) - 1)] = HLIST_HEAD_INIT } }
 
-A trigger write then leaves a trigger attached to the freed LED, since
-commit 14b5d6dd40b3 ("leds: Fix race between LED device uevent and
-actual attributes creation"). David Lee posted an earlier fix [1].
+I'd use the designated initialiser { .hlist = {
+You can also use HASH_SIZE() here (as in HASHTABLE_DEFINE_EXTERN below).
+That also means you can have a common:
+#define HLIST_INIT(name) { .hlist = { [0 ... HASH_SIZE(name) - 1] = HLIST_HEAD_INIT } }
 
-Make led_sysfs_is_disabled() report LED_UNREGISTERING too, and set the
-flag under led_access before removing the trigger: a class store write
-checking it either finished first, with its work drained during
-teardown, or fails with -EBUSY. The trigger core changes led_cdev->flags
-under trigger_lock alone, so take it too. Clear the flag on registration
-so re-registered LEDs accept writes.
+>  
+> -#define HASHTABLE_DEFINE(name, bits)						\
+> -	HASHTABLE_DECLARE(name, bits) =						\
+> -			{ [0 ... ((1 << (bits)) - 1)] = HLIST_HEAD_INIT }
+> +/* Define a table already declared extern with HASHTABLE_DECLARE() */
+> +#define HASHTABLE_DEFINE_EXTERN(name) \
+> +	typeof(name) name = { { [0 ... HASH_SIZE(name) - 1] = HLIST_HEAD_INIT } }
 
-In QEMU on a v7.4-rc1 based tree, a bind/unbind loop on a test driver gave
-724 KASAN reports in 300 iterations under brightness writers and at least
-1587 under trigger writers (log cut); none in 300 with this series.
-Found with an AI coding assistant (Claude).
+That is badly named, it doesn't define an 'extern' of anything.
 
-Fixes: 32360bf6a5d4 ("leds: Introduce ordered workqueue for LEDs events instead of system_wq")
-Fixes: 14b5d6dd40b3 ("leds: Fix race between LED device uevent and actual attributes creation")
-Cc: stable@vger.kernel.org # needs adjustments for <= 7.4
-Link: https://lore.kernel.org/linux-leds/20260709101210.104975-1-david.lee@trailofbits.com/ [1]
-Reviewed-by: Rong Zhang <i@rong.moe>
-Signed-off-by: Adrian Ambrozewicz <aambrozewicz@nvidia.com>
----
- drivers/leds/led-class.c | 14 ++++++++++++--
- include/linux/leds.h     |  5 +++--
- 2 files changed, 15 insertions(+), 4 deletions(-)
+David
 
-diff --git a/drivers/leds/led-class.c b/drivers/leds/led-class.c
-index 7577f0b682e3..4abafcdbde68 100644
---- a/drivers/leds/led-class.c
-+++ b/drivers/leds/led-class.c
-@@ -561,6 +561,7 @@ int led_classdev_init(struct device *parent, struct led_classdev *led_cdev,
- 	init_rwsem(&led_cdev->trigger_lock);
- #endif
- 	mutex_init(&led_cdev->led_access);
-+	led_cdev->flags &= ~LED_UNREGISTERING;
- 	led_cdev->work_flags = 0;
- #ifdef CONFIG_LEDS_BRIGHTNESS_HW_CHANGED
- 	led_cdev->brightness_hw_changed = -1;
-@@ -693,6 +694,17 @@ void led_classdev_unregister(struct led_classdev *led_cdev)
- 	if (IS_ERR_OR_NULL(led_cdev->dev))
- 		return;
- 
-+	/*
-+	 * The attributes stay until device_unregister(): fence writes now.
-+	 * flags is also written under trigger_lock alone.
-+	 */
-+	scoped_guard(mutex, &led_cdev->led_access) {
-+#ifdef CONFIG_LEDS_TRIGGERS
-+		guard(rwsem_write)(&led_cdev->trigger_lock);
-+#endif
-+		led_cdev->flags |= LED_UNREGISTERING;
-+	}
-+
- #ifdef CONFIG_LEDS_TRIGGERS_HW_CHANGED
- 	if (led_cdev->flags & LED_TRIG_HW_CHANGED)
- 		disable_work_sync(&led_cdev->trigger_hw_changed_work);
-@@ -705,8 +717,6 @@ void led_classdev_unregister(struct led_classdev *led_cdev)
- 	up_write(&led_cdev->trigger_lock);
- #endif
- 
--	led_cdev->flags |= LED_UNREGISTERING;
--
- 	/* Stop blinking */
- 	led_stop_software_blink(led_cdev);
- 
-diff --git a/include/linux/leds.h b/include/linux/leds.h
-index a2b5373460e2..2bde5fdd895f 100644
---- a/include/linux/leds.h
-+++ b/include/linux/leds.h
-@@ -468,11 +468,12 @@ const char *led_get_color_name(u8 color_id);
-  * led_sysfs_is_disabled - check if LED sysfs interface is disabled
-  * @led_cdev: the LED to query
-  *
-- * Returns: true if the led_cdev's sysfs interface is disabled.
-+ * Returns: true if the led_cdev's sysfs interface is disabled, or if the
-+ * led_cdev is being unregistered.
-  */
- static inline bool led_sysfs_is_disabled(struct led_classdev *led_cdev)
- {
--	return led_cdev->flags & LED_SYSFS_DISABLE;
-+	return led_cdev->flags & (LED_SYSFS_DISABLE | LED_UNREGISTERING);
- }
- 
- /*
--- 
-2.43.0
+>  
+> -#define hash_head(table, key)		(&(table)[(key) % HASH_SIZE(table)])
+> +#define HASH_BITS(name) (sizeof((name).hash_bits))
+> +#define HASH_SIZE(name) ARRAY_SIZE((name).hlist)
+> +
+> +#define hash_head(table, key)	(&(table).hlist[(unsigned)(key) >> (32-HASH_BITS(table))])
+>  
+>  static inline void __hash_init(struct hlist_head *ht, unsigned int sz)
+>  {
+> @@ -26,11 +34,8 @@ static inline void __hash_init(struct hlist_head *ht, unsigned int sz)
+>  /**
+>   * hash_init - initialize a hash table
+>   * @table: hashtable to be initialized
+> - *
+> - * This has to be a macro since HASH_SIZE() will not work on pointers since
+> - * it calculates the size during preprocessing.
+>   */
+> -#define hash_init(table) __hash_init(table, HASH_SIZE(table))
+> +#define hash_init(table) __hash_init((table).hlist, HASH_SIZE(table))
+>  
+>  /**
+>   * hash_add - add an object to a hashtable
+> @@ -58,7 +63,7 @@ static inline void hash_del(struct hlist_node *node)
+>   */
+>  #define hash_for_each(table, obj, member)				\
+>  	for (int _bkt = 0; _bkt < HASH_SIZE(table); _bkt++)		\
+> -		hlist_for_each_entry(obj, &table[_bkt], member)
+> +		hlist_for_each_entry(obj, &(table).hlist[_bkt], member)
+>  
+>  /**
+>   * hash_for_each_safe - iterate over a hashtable safe against removal of
+> @@ -70,7 +75,7 @@ static inline void hash_del(struct hlist_node *node)
+>   */
+>  #define hash_for_each_safe(table, obj, tmp, member)			\
+>  	for (int _bkt = 0; _bkt < HASH_SIZE(table); _bkt++)		\
+> -		hlist_for_each_entry_safe(obj, tmp, &table[_bkt], member)
+> +		hlist_for_each_entry_safe(obj, tmp, &(table).hlist[_bkt], member)
+>  
+>  /**
+>   * hash_for_each_possible - iterate over all possible objects hashing to the
+> diff --git a/scripts/kconfig/expr.c b/scripts/kconfig/expr.c
+> index 27278830de98..26b0a64b5cb5 100644
+> --- a/scripts/kconfig/expr.c
+> +++ b/scripts/kconfig/expr.c
+> @@ -16,7 +16,7 @@
+>  
+>  #define DEBUG_EXPR	0
+>  
+> -HASHTABLE_DEFINE(expr_hashtable, EXPR_HASH_BITS);
+> +HASHTABLE_DEFINE_EXTERN(expr_hashtable);
+>  
+>  static struct expr *expr_eliminate_yn(struct expr *e);
+>  
+> diff --git a/scripts/kconfig/symbol.c b/scripts/kconfig/symbol.c
+> index 87b88b6feeaa..c20cd000c273 100644
+> --- a/scripts/kconfig/symbol.c
+> +++ b/scripts/kconfig/symbol.c
+> @@ -971,7 +971,7 @@ bool sym_is_choice_value(const struct symbol *sym)
+>  	return !list_empty(&sym->choice_link);
+>  }
+>  
+> -HASHTABLE_DEFINE(sym_hashtable, SYMBOL_HASH_BITS);
+> +HASHTABLE_DEFINE_EXTERN(sym_hashtable);
+>  
+>  struct symbol *sym_lookup(const char *name, int flags)
+>  {
+> 
 
