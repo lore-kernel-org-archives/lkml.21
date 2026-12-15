@@ -1,56 +1,47 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.127.230.112
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797324524;
-	b=AglAFckqFvoHR2O0w26ibzI5mBxG2xvXiExDIeI3EZitDzLrDCgAvb2rA9HtPpJah1br
-	 0sJlekXm/jrOtvFwIcLv6G0oLCqUve8Hb2Umd+wdxPevIg21vN8VN6UG8zhNmtC4uoXc+
-	 sxEIqkbG3kJPfyqoQEB2kYoRLNUUy8NUrvD50lMB49y3+ZJJMuGdy/v4jfzRHDwcjjAhG
-	 PFfnwdalKc9ggMZQ9Y7aIWrsE/4SFF5P37CM4bIYwbCIr8/gAiKVvtkttVHf0+C44wi++
-	 SEa4W0eKLBdfE6a3Yrao77APiee9o4waXAwqmSnU0mPAuMMCvB4jZgtmfjro5ogEdUA==
+	t=1797324525;
+	b=XbIbeNT33YsTd5b4HfCFccgGFEZ3L4Yrpf8uLmyZnfBm8tr7Kev4hbfj3dwKHotJustm
+	 1bLSGpKxaAWs8aKu8CZB4nNhb0Q+SdtDbB/r4Zv3ZvzInePDmKoIbqPNMjfAmq/pLzYNn
+	 HDxJ618f/pXL02bbFO5cxYjYqK2YWD+iJLS7VMVLCHwDIg6a/EXXFlZf0BBar5NPK598V
+	 75b1zM5kswBt+sn9cVDmni96V0hKyYFDwFIxbRXJLM86HvGru1D7b0MZTDGKki4sxeOCy
+	 3EXlcqiFXPYSclBY3AQGqmuAyxpjBif5g/r90ix+NKvlB16jLeDcpGZboE1o8sTpmLg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797324524;
-	h=DMARC-Filter:DKIM-Signature:From:Date:To:X-Lms-Return-Path:
-	 X-Original-From:X-Mailer:Content-Type:Message-Id:Mime-Version:Subject:
-	 Content-Transfer-Encoding:Cc;
-	bh=Ow6f912uUIw4HxY+aR+gjbT9cjJu9+6jB8rF+T6jlAU=;
-	b=l6h59TlA9uusIxBbudw04QWuC1UKqvnQQLVAVsgqU/P4iey/HbVkjC6Q6m4UYKLXEVib
-	 qR1qIUen3O5TbIi55o39uWmtGZEwytIGc0vSvWJCrhmxa63nkrVr1vNcqFktm39+Ev+ri
-	 LpnNb7p1efBul0E+TpukXfGloOjCIaBYSnBj8Hr2QfwH2mpmmbxB3JlhnEAqtD8XvGXa5
-	 cT4f71pOYi/GLwJCUhHBPJ6i+nLivIZJguW8EQ6MT47L/Fw6GA68UlhwmOdOmdaQG8hlM
-	 bfQK3Gum50YCPIKsQFQR1oi2s+ud+U3PaAzJLdQT62x47SCjtoAYgbHlYozUrwRx+mw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797324525;
+	h=Received:DKIM-Signature:Message-ID:Date:MIME-Version:Subject:To:Cc:
+	 References:Content-Language:From:In-Reply-To:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=qE0B3cT3NqQs56TjQ95lY9Fz8JU16LtkMLy8AsScymo=;
+	b=QWys4F8L9H8QprL5cCIQ7VD6hd+vxNNnOJxgJTEkcqOYT+FSBSqPT+Cz82MgPYDCAWXi
+	 sEAnJ6i5E7bkPHZ7Dskax8HOaknKVjz2eely5nix7pYdyCvGQnpKjFwgxsTGIuoCetAUO
+	 ++WMDRnY6Mu2jTSvpOmkcGVQ1XFdFV+0uS+AOsOHfXwZxI3vdPOrfrJ2tsazW/xN33CMv
+	 5yfbYzGuuU4GUC/7REwoD7it5Bx3ko36aHJbKinc6j6yipFOyKZv0988PTD8JobO5ml/H
+	 UQm3hr5AcyolutCJ5rmgiJaaHRG6MD1ZRq/yoT0IS5auByLMgGUh+UhtZys+5VWmkDQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=bytedance.com;
-	spf=pass smtp.mailfrom=bytedance.com;
-	dkim=pass header.d=bytedance.com header.i=@bytedance.com header.a=rsa-sha256 header.s=2212171451 header.b=koWl57ld;
-	arc=none smtp.remote-ip=209.127.230.112
-Received: from va-1-112.ptr.blmpb.com (va-1-112.ptr.blmpb.com [209.127.230.112])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=F5Ekyh1x;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 005DA606A334
-	for <linux-kernel@vger.kernel.org>; Tue, 15 Dec 2026 08:48:41 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 005DA606A334
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=bytedance.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=bytedance.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D3769606A332;
+	Tue, 15 Dec 2026 08:48:45 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=bytedance.com header.i=@bytedance.com header.a=rsa-sha256 header.s=2212171451 header.b=koWl57ld
-DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
- s=2212171451; d=bytedance.com; t=1797324517; h=from:subject:
- mime-version:from:date:message-id:subject:to:cc:reply-to:content-type:
- mime-version:in-reply-to:message-id;
- bh=Ow6f912uUIw4HxY+aR+gjbT9cjJu9+6jB8rF+T6jlAU=;
- b=koWl57ldijggPU4KLCNfPCX+PX+Z2nOFM55MwA6IRb1vtZMpldivb+XRPZJ8ZJfCHKBEm8
- vOUbFw0Lsmylw23fEhgrFeYk2vEKNDFzW7OCtY+pZuAob1Aj2JLLTy5xWF3TwAI/uLV4fG
- NselJORO9gEESdL7aPvigTHyyHSItUM5EdXSYRsGM0IHfJvxOswDIA/pPetrs2H5IpC6Ok
- 7f++jeTZ/fYFDYPF78V3q6iwaymNKIeaz/v9AeosOYrQ0Zfo1/27/PJ6tpXa/nHtrsObZ6
- At5A21nAVwPBD/WKcYY6YT+YWENpRqFnrP5UkU81FFBoW3rvkYFcn6+4QvOskQ==
-From: "Jiacheng Xu" <jiacheng.98@bytedance.com>
-Date: Tue, 15 Dec 2026 16:48:20 +0800
-To: <linux-raid@vger.kernel.org>
-X-Lms-Return-Path: <lba+26b20fee3+c8e7da+vger.kernel.org+jiacheng.98@bytedance.com>
-X-Original-From: Jiacheng Xu <jiacheng.98@bytedance.com>
-X-Mailer: git-send-email 2.39.5 (Apple Git-154)
-Content-Type: text/plain; charset=UTF-8
-Message-Id: <20261215084820.93010-1-jiacheng.98@bytedance.com>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=F5Ekyh1x
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 9E9831F01564;
+	Tue, 15 Dec 2026 08:48:43 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797324525;
+	bh=qE0B3cT3NqQs56TjQ95lY9Fz8JU16LtkMLy8AsScymo=;
+	h=Date:Subject:To:Cc:References:From:In-Reply-To;
+	b=F5Ekyh1xCjhD/ogmNLXT32bix3Bgs3VQbCBuvIs7X0Jg+IAlRjyly0X5WhwnvO4h1
+	 JiJibT05K5ZAuo4zFMT1Z9KloUrRRD7M6VMI27FpzDaChNCHScmjRA2WRALLaPbrHQ
+	 n/LuQ7fVGEnkztGLwIDyIdXarrTZHq8RQax9WRpnj7lAvMcM+QMiNCKWcpiXTtyQA/
+	 EePuzRYSlw1F464vfeFAWTx3/xcGO1Glxg6mUQ4r8Kz0BxoDEHKfsdnHGa+NAWP1yq
+	 5RrIlWX43v33N426QQL/4qYkmYs6/noc6mg4GKqe1nUZlPnVAgQkmk6N/yXquRhEWa
+	 YiIGZDm9ul/xA==
+Message-ID: <a63b21f8-e42a-4240-8632-7fad3ad97d4b@kernel.org>
+Date: Tue, 15 Dec 2026 09:48:39 +0100
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -59,74 +50,51 @@ List-Subscribe: <mailto:linux-kernel+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
-Mime-Version: 1.0
-Subject: [PATCH v3] md: fix NULL pointer dereference in action_store()
+MIME-Version: 1.0
+Subject: Re: [PATCH] iio: pressure: rohm-bm1390: Fix temperature reads
+To: Matti Vaittinen <mazziesaccount@gmail.com>,
+ Matti Vaittinen <matti.vaittinen@fi.rohmeurope.com>,
+ Matti Vaittinen <matti.vaittinen@linux.dev>
+Cc: Jonathan Cameron <jic23@kernel.org>, David Lechner
+ <dlechner@baylibre.com>, =?UTF-8?Q?Nuno_S=C3=A1?= <nuno.sa@analog.com>,
+ Andy Shevchenko <andy@kernel.org>, linux-iio@vger.kernel.org,
+ linux-kernel@vger.kernel.org
+References: <95d8349bc0f3bfc5c07eaeeb20b16e4b759e9e02.1797318760.git.mazziesaccount@gmail.com>
+Content-Language: en-US
+From: Joshua Crofts <crofts@kernel.org>
+In-Reply-To: <95d8349bc0f3bfc5c07eaeeb20b16e4b759e9e02.1797318760.git.mazziesaccount@gmail.com>
+Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 7bit
-Cc: "Jiacheng Xu" <jiacheng.98@bytedance.com>, "Song Liu" <song@kernel.org>, 
-	"Yu Kuai" <yukuai@fygo.io>, <linux-kernel@vger.kernel.org>, 
-	<stable@vger.kernel.org>
 
-Writing "reshape" to /sys/block/mdX/md/sync_action while the array is
-being stopped can dereference a NULL mddev->pers.
+On 15-Dec-26 8:15, Matti Vaittinen wrote:
+> From: Matti Vaittinen <mazziesaccount@gmail.com>
+> 
+> The BM1390 data-sheet says that the temperature value is a signed two's
+> complement in the two consecutive 8-bit registers. This is also what the
+> scan-info in driver shows.
+> 
+> The single-shot raw-read treats the register value as __be16, which is
+> unsigned. This is then byte-swapped to host endianess (if needed), and
+> stored to an int. Storing the unsigned __be16 to a signed int does not
+> do sign extension because __be16 is unsigned, resulting negative
+> temperature values to be returned as large positive values.
+> 
+> This problem is present only for raw_reads of negative temperatures.
+> Buffered reads store data to 16-bit buffer, and correctly mark it
+> signed for the user-space to handle. Also, all positive temperatures
+> from single-shot reads are correctly returned.
+> 
+> Fix the raw-reads of negative temperatures by casting the 16-bit
+> unsigned data to signed before it gets assigned to int.
+> 
+> Fixes: 81ca5979b6ed ("iio: pressure: Support ROHM BU1390")
+> Signed-off-by: Matti Vaittinen <mazziesaccount@gmail.com>
+> 
+> ---
 
-action_store() originally checked mddev->pers before taking reconfig_mutex
-and, for reshape, suspended the array before taking the lock. If
-do_md_stop() gets the lock first, __md_stop() clears mddev->pers before the
-writer acquires the lock. With the default legacy_async_del_gendisk mode,
-MD_DELETED is not set, so mddev_lock() succeeds and mddev_start_reshape()
-dereferences the NULL pointer.
+Reviewed-by: Joshua Crofts <crofts@kernel.org>
 
-A concurrent level_store() can also replace the personality with raid0
-while action_store() waits for reconfig_mutex. In that case, mddev->pers
-remains non-NULL but sync_request is NULL, so action_store() must not
-modify recovery state on the non-redundant array.
+-- 
+Kind regards,
+Joshua Crofts
 
-Re-check mddev->pers and ->sync_request after taking reconfig_mutex and
-return -ENODEV for a stopped array or -EINVAL for an array without sync
-support. Use the existing out path so a reshape operation resumes the
-array before returning.
-
-Fixes: 6791875e2e53 ("md: make reconfig_mutex optional for writes to md sysfs files.")
-Cc: stable@vger.kernel.org
-Signed-off-by: Jiacheng Xu <jiacheng.98@bytedance.com>
----
-Changes in v3:
-- Move the mddev->pers and sync_request checks under reconfig_mutex.
-- Return -ENODEV for a stopped array and -EINVAL without sync support.
-
- drivers/md/md.c | 13 ++++++++++---
- 1 file changed, 10 insertions(+), 3 deletions(-)
-
-diff --git a/drivers/md/md.c b/drivers/md/md.c
-index 680b34a63cb3d..ab734e3a48ce3 100644
---- a/drivers/md/md.c
-+++ b/drivers/md/md.c
-@@ -5272,9 +5272,6 @@ action_store(struct mddev *mddev, const char *page, size_t len)
- 	int ret;
- 	enum sync_action action;
- 
--	if (!mddev->pers || !mddev->pers->sync_request)
--		return -EINVAL;
--
- 	action = md_sync_action_by_name(page);
- 	if (action == ACTION_RESHAPE) {
- 		ret = mddev_suspend(mddev, true);
-@@ -5292,6 +5289,16 @@ retry:
- 		return ret;
- 	}
- 
-+	/*
-+	 * The array can be stopped or taken over while we are waiting for
-+	 * reconfig_mutex. Re-check mddev->pers and ->sync_request after
-+	 * taking the lock so the state is stable for the operation below.
-+	 */
-+	if (!mddev->pers || !mddev->pers->sync_request) {
-+		ret = mddev->pers ? -EINVAL : -ENODEV;
-+		goto out;
-+	}
-+
- 	if (work_busy(&mddev->sync_work)) {
- 		mddev_unlock(mddev);
- 		goto retry;
-
-base-commit: c03c1a14507dfaf8b856c2608f9ac216021fc222
