@@ -1,71 +1,100 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797340625;
-	b=xY7m6XeOttj4rorks510Wuz+VcXSRS296YbCAuuFTW0HGPGO401jMAEg5Jlv8qfE8fpd
-	 OwLid/J0TpQKyDaUDMO1s8GYRV9N+lG5FscD4FzDAHC/YWPL1jSzYsevjUT28dtuL/K93
-	 ce9Zc0vzVb+izSVXdPyaTmzccLqN0r8eMOuxbHNdeMZ6DFw90mgUrKXIzQOxPP1DyvA9L
-	 hCdo2UdRYsDHEiVLJ9jjsMfzxR5ls8uLnb4uM6qC8LJTTQUuP5xd14d8ufV7BoLkk8jKu
-	 1yK1rx287r4dXsq6cQVUqVt8NkyawbYJMDbF7Se5UZ21Hfdx3Jkyw1VU9l+EMks84xw==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797340625;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:
-	 Content-Transfer-Encoding:In-Reply-To;
-	bh=WRbh0o/+UkeB6iUebF3/5nsVK4/Vy5Je7WwwM4/FMQI=;
-	b=HZwpfvviTlM3V8OKE277OQTokFx4OoPf5nceM5tZbmjEePq2rMH+k311j/3YwkCAkibh
-	 om7jkRenaz8puO44rSRfx/rhtpvuoiLjcDXwYKMhlCUX/3A4MkapTZH6MQOFX8R1xYOYS
-	 NaeIs4eKfRl4OJAfQ76+YM1M0vbYbHNHB6qR1DKL+C2dNeI3CutLQaYiJ5W55X/P6NnG8
-	 /lVmynzfCBC/zLTNIFC+FCc1cXFn0CidtPys9n4KGtsxYMvz+NS3sneokQ5FL3YxAwMAf
-	 mQYbjJ6l1jm7APrH7tRUuhmlECwj5afzS6Gp3tISnzK7xHUaThRrKz9V+zsccA6nJ0A==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=HsQGnQx7;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.208.46
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1797340627;
+	b=ap8bAUZKaI2PUP3Nr2zXcgYqHtgVeHl0sF/GnkwDQPmNFQXvF70Q/IGCF2XdOfsM4oRg
+	 rH6nDt+HHfRM/kRFQrLyTciEfb4QJ6dCUoXVorIYzhBap7EPkEXiNRPj7rTSLpUDzbjzz
+	 4jS2nGBXbjdLenK005T8nhApetZ1ecf9nXA4OUtoatQpo7QJQfkHY7Y/QRkuHr4rLZN8Z
+	 Qz6+2Y3mz51XJnp0rcN5L9nUdQDGE2OAV6sBQP1W/p0Q3a5jmYC72/kMyiwguVvoqBKfb
+	 xhW4lLpm7VPg89p99Zu9abW3RsSXNQNXm1DQKYc2Dcm/DnfA7Gb62dh9cscHY8VYqig==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797340627;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
+	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
+	 Message-ID:Subject:To:Cc:Content-Type;
+	bh=+/6Xhc2c/Z4TiCloDVMterLRTcoOS1lviuxqAt8fJOA=;
+	b=1QbLIunk79Cq1TrUe913K4NCQzoK+AmU/QpxLaQK5b7F8HNS9QpIkPS2TEmEGttRENJi
+	 wT5kyPkVX0zuJDTiKUv+JlVl0IapyngbKR3LR/8DutkUGsp62yuJEaOxfyN+MSJDxfgks
+	 5zQnJKpp4Nt0IWvwVJxoVD3SFr9EdYiVeeRzBcVwMf611+MR8vYJo+go8Eea1SFQKA2gn
+	 utMz/XY//IyC45FKvn39SyPbvWiUWs+cAQi0HeOeHpe+pZxwtCQgcGJhuc2v2jRUxXRu6
+	 BOQWH1rt/8WIhCGeEUWdN4dCAZVK68HLzcFNLTqRuqDnjm6rTse/l1/a4wp3fMC8nPA==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=linaro.org;
+	spf=pass smtp.mailfrom=linaro.org;
+	dkim=pass header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b="CaGl/gyZ";
+	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.208.46
+Received: from mail-ed1-f46.google.com (mail-ed1-f46.google.com [209.85.208.46])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A8BED606A31D
-	for <linux-kernel@vger.kernel.org>; Tue, 15 Dec 2026 13:17:05 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 06BDD606A331
+	for <linux-kernel@vger.kernel.org>; Tue, 15 Dec 2026 13:17:06 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 06BDD606A331
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linaro.org
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linaro.org
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=HsQGnQx7
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id EAE3D1F0156C;
-	Tue, 15 Dec 2026 13:17:04 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797340625;
-	bh=WRbh0o/+UkeB6iUebF3/5nsVK4/Vy5Je7WwwM4/FMQI=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=HsQGnQx7PUjQaN8atNzKHvYQT+VvE+N/b2sEckpR5wjHj29gVKjyT38ezJszEd53k
-	 1McpCkm7EGfPcYMtamF6y00xiJe4Gks22DaF+wSgFtUVKI/hfthxSpTmWQaJMMLTiW
-	 YQACYrJTLAzR1q8GPyi3leF0BZiYQVoTJ0DMRVvGW8qaD1xo5Az+r2a+CpbR6UFuZA
-	 NVodCc59cYTJi/AQ4+uhrz4L0nj+ho90nvk8b9oDaziLvdujQPUitjZFmOFRv4x+5k
-	 WAUKKHKQWt2oHk3NtHk8LOlWmEE/iMXVlZy18c4C8WL1UI3EkzLfkX48+EElf4DqpF
-	 WqMieveye2nBg==
-Date: Tue, 15 Dec 2026 14:17:02 +0100
-From: Frederic Weisbecker <frederic@kernel.org>
-To: Keisuke Nishimura <keisuke.nishimura@inria.fr>
-Cc: David Hildenbrand <david@kernel.org>, Lorenzo Stoakes <ljs@kernel.org>,
-	"Liam R. Howlett" <liam@infradead.org>,
-	Vlastimil Babka <vbabka@kernel.org>,
-	Mike Rapoport <rppt@kernel.org>,
-	Suren Baghdasaryan <surenb@google.com>,
-	Michal Hocko <mhocko@suse.com>, Kees Cook <kees@kernel.org>,
-	Ingo Molnar <mingo@redhat.com>,
-	Peter Zijlstra <peterz@infradead.org>,
-	Juri Lelli <juri.lelli@redhat.com>,
-	Vincent Guittot <vincent.guittot@linaro.org>,
-	Dietmar Eggemann <dietmar.eggemann@arm.com>,
-	Steven Rostedt <rostedt@goodmis.org>,
-	Ben Segall <bsegall@google.com>, Mel Gorman <mgorman@suse.de>,
-	Valentin Schneider <vschneid@redhat.com>,
-	K Prateek Nayak <kprateek.nayak@amd.com>,
-	Wanpeng Li <wanpeng.li@hotmail.com>,
-	Thomas Gleixner <tglx@kernel.org>, Rik van Riel <riel@redhat.com>,
-	Frederic Weisbecker <fweisbec@gmail.com>, linux-mm@kvack.org,
-	linux-kernel@vger.kernel.org
-Subject: Re: [PATCH] sched/cputime: Fix leaked and duplicated vtime at switch
- and fork
-Message-ID: <ayE9zh6vO4_Kd-4l@localhost.localdomain>
-References: <20261210144948.361872-1-keisuke.nishimura@inria.fr>
+	dkim=pass (2048-bit key, unprotected) header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=CaGl/gyZ
+Received: by mail-ed1-f46.google.com with SMTP id 4fb4d7f45d1cf-6b87a92c17eso790611a12.3
+        for <linux-kernel@vger.kernel.org>; Tue, 15 Dec 2026 05:17:06 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1797340625; cv=none;
+        d=google.com; s=arc-20260327;
+        b=l2uqEEyiMBbpQPcNd6WQ76RlMvlM40eH3q4kQXy95R7q/c4iXtbbWfAZX/xz4gMxE9
+         ZOyGHeZLJS4SODov4oBMTnsQxpn0ks7PYvZ/KbtND+yszaQzbhtBhbJQ7NaeWNL5ZtHV
+         jfcJIx8WHe4uNHBFBz9hhxUmR9IJmlQy8VIy4Zt+PgCYGwyjRAgIsVh8rSCA3m4iHhVF
+         eEBPhUgiEYCH3T6Mtx88nNbf5u9ussEJXsvFd+L44gk/UisOTqLmm0IiURQSnEUyq9Ui
+         Fiqxz4PJ0H1gzDPDiBXyhRYIHjReRnv0XSOhQzA5lswDFRgd2WrHHFbDQcuLvNFolcVY
+         UywA==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=cc:to:subject:message-id:date:from:in-reply-to:references
+         :mime-version:dkim-signature;
+        bh=+/6Xhc2c/Z4TiCloDVMterLRTcoOS1lviuxqAt8fJOA=;
+        fh=fGlEkJHs+tpJjowN2Azubg9RltyTvMKf4ndVkom01hs=;
+        b=qKRlvvY+4W6ytL7Gb1Bj9AIHKl834gSbfAjSwljNm640hTCsGaNDACKvIqC7lErt37
+         09jhWQ4DrFPxzCd6VgH6b+uct+D+ybJabvj9e8CoD33+DFyyshBkbbrmazQirEnuFDC8
+         vHysFNMCIF36JKDhY4ccEyjHJqrNZU002tL8+IdOosrflSm+h+mzdhgiY5NvhQNcCag4
+         qXf80cOj2BuJj4q/NCTF+gXCcQEysbZ2Naz2rkbf5CP1UuG/JO9PNsXhmlB+olX2mYbH
+         OcSJ7dFmNG/Xj3JLosv3JEs9k8+yWkL/hz3C7vBkAmj08l2UdkxaSGGVRK8WEHap1KqJ
+         C2NQ==;
+        darn=vger.kernel.org
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=linaro.org; s=google; t=1797340625; x=1797945425; darn=vger.kernel.org;
+        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
+         :references:mime-version:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=+/6Xhc2c/Z4TiCloDVMterLRTcoOS1lviuxqAt8fJOA=;
+        b=CaGl/gyZxTfZwp50PYNyxf5n6925KOnVrlu3djRrwBs5gDG4zfpsOa4kO/anvWPu0z
+         fXsEr04gGDS6a9f5yce24REc55xNB3z36WfcRznZrVRj8AHCQpK3Ytfa6m0cdaQXI11o
+         A5ggKO9jIZqWzgO1AA95hv5+amkXoqX9qmRvAnYFFKoOY2pSmTaLdmkkZ6h9L1neyBnZ
+         9T9dgg/ohwFOG1wFJouuBgZIu+dQu5I8+az4qlHmDfnLgzxJBxqeztm2VY6bkYBtYQ54
+         IvAd96QlqBT88MUpBwPtgPqU7rys2d3Yjz2h5E/AJlSKLbMiJnb+fIq8SL38wPnyiWsp
+         4XbQ==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797340625; x=1797945425;
+        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
+         :references:mime-version:x-gm-gg:x-gm-message-state:from:to:cc
+         :subject:date:message-id:reply-to:content-type;
+        bh=+/6Xhc2c/Z4TiCloDVMterLRTcoOS1lviuxqAt8fJOA=;
+        b=CX9EaDDqoJuOailbXZq8rG2kdIrq6V2vlutemmyqESkvWCNRvspfJPJIIQLUoULvK5
+         GrNgxgBKyh5tehu3D/fV017VgooCMSPscq0Q+Z/mokMA6ZyU9GiyrU+ainDK8qQ3p5dH
+         cNasjCEEntCS9ADNCzKtFnZJIKR3Q1Oj7DzfvMvEyLkg8ovvF2/w7t29loeTvEMJiOfK
+         I4jpkz9ijpQm9r3vu6Mb5peOHxJ3XriGM9kUcG19dtL393Kup8wbGP1jlxnQJGbdfK5j
+         ZGSFMD3O6zGAU7zLerT5vE0OpHd78wPKQjnVr+/gaFL2+NTJZKoCr3VZTLE/q1EX1y0q
+         NNGw==
+X-Forwarded-Encrypted: i=1; AL+hErGqbnWfmmk3dXY2UMtPHj/OA/vf1Z2mtoRP5JNi549jsHJE6lb8ATDP528GQJLu2slRawACfnwLkQ6OpR4=@vger.kernel.org
+X-Gm-Message-State: AB4q+uFhPQN1R9nv29+ttgCTylkHxAM0rxaX5XIoDXGK8KlnKX16n0uM
+	1tmMnP0cU3INlY8zECfHo/2OQ+UUhPr6ZfeRWiShjf1Amc7unU4qtJ/SZMGLhJGmAAEhw/wSp8E
+	OYYLmYsWD61lCsIc1ACahfL09UbA9uTuqvn9j+REzEg==
+X-Gm-Gg: AZFdTZcInd/lFjs8JkaN8/si7qq16S2qg3svZNMnP/aP1QeMut8LWPYF6jF4CTtSdv/
+	qMTADpzEQbTMrqJ7F5iJsOF7Htw+DmU02cU2HIA4SCrGsGmaUn6306qc0qfS96HiXniFfDNS7G9
+	bF0R3KuEI/s++wzi5lRq1uKdwMsDke4kG1MPnqi09JkM43OqfAEpmBh5cloXdBb11yIecVIT5mv
+	+q+f0Vr1MGYDzx3PmQf3VxmWzZEMl4MU/CmBvlT/VCaD/7f6ZAoCRIgEzj8xKhkPo5TTgEgwOp5
+	nJXW6nAGeIMpFZSieCsheZsPUv6DTmpiJPL2pU7qZf8HlFM26fHJvEiAhTvhprXhnz5J35kjEht
+	OZODDO0uuiEbYDJ3LitKYzvF0hB5ZgcsGZ1BDbu+OmB/UIB3SudRDO+EPB8WHuZzM8f5tcw3y0B
+	9t30ecofZByQYrOA==
+X-Received: by 2002:a05:6402:84c:b0:6c5:dff7:4f2b with SMTP id
+ 4fb4d7f45d1cf-6c5dff75361mr4000084a12.11.1797340625266; Tue, 15 Dec 2026
+ 05:17:05 -0800 (PST)
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -75,112 +104,68 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=iso-8859-1
-Content-Disposition: inline
-Content-Transfer-Encoding: 8bit
-In-Reply-To: <20261210144948.361872-1-keisuke.nishimura@inria.fr>
+References: <20261211141119.1442608-1-vincent.guittot@linaro.org>
+ <20261211141119.1442608-14-vincent.guittot@linaro.org> <20261215112644.GF1925483@noisy.programming.kicks-ass.net>
+In-Reply-To: <20261215112644.GF1925483@noisy.programming.kicks-ass.net>
+From: Vincent Guittot <vincent.guittot@linaro.org>
+Date: Tue, 15 Dec 2026 14:16:53 +0100
+X-Gm-Features: Aa3M54qicmsWtY9j3fdeU4zqGf7vsIonkrWfDRKPfGOxgOmFjZcOLo5ChtSQHpY
+Message-ID: <CAKfTPtAZSt7LE3H_Es-0pVM6LhnUuKv3+shPBrv8LAm9n=VC3w@mail.gmail.com>
+Subject: Re: [PATCH 13/20 v4] sched/eevdf: Try to push short slice task on a
+ better CPU
+To: Peter Zijlstra <peterz@infradead.org>
+Cc: mingo@redhat.com, juri.lelli@redhat.com, dietmar.eggemann@arm.com, 
+	rostedt@goodmis.org, bsegall@google.com, mgorman@suse.de, vschneid@redhat.com, 
+	kprateek.nayak@amd.com, linux-kernel@vger.kernel.org, lukasz.luba@arm.com, 
+	rafael@kernel.org, linux-pm@vger.kernel.org, tj@kernel.org, 
+	void@manifault.com, arighi@nvidia.com, changwoo@igalia.com, 
+	sched-ext@lists.linux.dev, qyousef@layalina.io, christian.loehle@arm.com, 
+	pierre.gondois@arm.com, sshegde@linux.ibm.com, kayracizmeci@gmail.com, 
+	tim.c.chen@linux.intel.com, elif.topuz@arm.com, qiliang.yuan@linux.dev
+Content-Type: text/plain; charset="UTF-8"
 
-Hi Keisuke,
+On Tue, 15 Dec 2026 at 12:26, Peter Zijlstra <peterz@infradead.org> wrote:
+>
+> On Fri, Dec 11, 2026 at 03:11:11PM +0100, Vincent Guittot wrote:
+> > When a task is put back in the runnable list, we check if we should try to
+> > push it on a better CPU, i.e. when fair is preempted by a higher class or
+> > the task is preempted by another fair task.
+> >
+> > Signed-off-by: Vincent Guittot <vincent.guittot@linaro.org>
+> > ---
+> >  kernel/sched/fair.c | 20 ++++++++++++++++++++
+> >  1 file changed, 20 insertions(+)
+> >
+> > diff --git a/kernel/sched/fair.c b/kernel/sched/fair.c
+> > index cd29f0dc9be1..94f43faefee6 100644
+> > --- a/kernel/sched/fair.c
+> > +++ b/kernel/sched/fair.c
+> > @@ -10163,8 +10163,28 @@ static inline bool  __check_pushable_fair_task(struct rq *rq, struct task_struct
+> >       return true;
+> >  }
+> >
+> > +static inline bool check_pushable_short_task(struct rq *rq, struct task_struct *p)
+> > +{
+> > +     struct sched_entity *pse = &p->se;
+> > +     struct cfs_rq *cfs_rq = &rq->cfs;
+> > +
+> > +     if (cfs_rq->h_nr_runnable <= 1)
+> > +             return false;
+> > +
+> > +     if (!entity_eligible(cfs_rq, pse))
+> > +             return false;
+> > +
+> > +     if (pse->slice < cfs_rq_max_slice(cfs_rq))
+> > +             return true;
+> > +
+> > +     return false;
+> > +}
+>
+> nit:
+>
+>         return pse->slice < cfs_rq_max_slice(cfs_rq);
 
-Le Thu, Dec 10, 2026 at 03:49:49PM +0100, Keisuke Nishimura a écrit :
-> With generic vtime, CPU time below TICK_NSEC stays pending in
-> task_struct->vtime. A forked child inherits the parent's pending vtime,
-> which is then accounted twice. As pointed out in a previous discussion
-> [1], prev's pending vtime is not accounted to the CPU's kcpustat at
-> context switch, and it is discarded at exit. The duplication at fork and
-> the loss at exit have opposite effects and can partly cancel out.
+Yes
 
-Those are two different issues, can you split fork/exit fixes in two patches?
-
-> 
-> If the accounted system time is zero (e.g., the pending vtime was
-> discarded), cputime_adjust() counts all runtime as user time. With many
-> short-lived children, this biases the children's times towards user
-> time.
-> 
-> Flush pending vtime when switching a task out. All CPU time accumulated
-> during its execution is accounted before it becomes inactive. Also,
-> clear the pending vtime of a new task.
-> 
-> To measure the effect, I ran UnixBench (spawn and shell1) and the GNU
-> coreutils 9.5 test suite ("make -j1 check-TESTS") on tmpfs in a QEMU/KVM
-> guest. The workloads ran on a nohz_full vCPU in an isolated cgroup v2
-> cpuset partition. UnixBench throughput is in loops per second (lps) for
-> spawn and loops per minute (lpm) for shell1. For coreutils, the last
-> column is the wall time of the test suite. The table shows the mean of
-> five runs.
-> 
->                     GNU time        cgroup v2 cpu.stat
-> Workload  Kernel    user      sys      user    system   Throughput/Wall
-> spawn     Before  21.30s    8.69s     6.91s    23.09s         12701 lps
->           Patch    6.85s   23.14s     6.84s    23.16s         12391 lps
-> shell1    Before  46.84s   13.15s    30.06s    29.94s         13166 lpm
->           Patch   29.93s   30.06s    29.93s    30.07s         13248 lpm
-> coreutils Before  36.48s   16.72s    24.55s    29.64s            88.22s
->           Patch   24.27s   28.67s    24.66s    29.26s            87.99s
-> 
-> In GNU time, user+sys is about the same on both kernels. Before the
-> patch, much of the system time is counted as user time. With the patch,
-> GNU time matches cgroup v2.
-> 
-> This bug was found with the help of verification and random testing. I
-> used coding agents to help write this patch.
-> 
-> Fixes: 2a42eb9594a1 ("sched/cputime: Accumulate vtime on top of nsec clocksource")
-> Link: https://lore.kernel.org/all/YzQB8afi2rCPvuC1@hirez.programming.kicks-ass.net/ [1]
-> Signed-off-by: Keisuke Nishimura <keisuke.nishimura@inria.fr>
-> ---
->  kernel/fork.c          |  1 +
->  kernel/sched/cputime.c | 12 ++++++++++++
->  2 files changed, 13 insertions(+)
-> 
-> diff --git a/kernel/fork.c b/kernel/fork.c
-> index 5efceb8d58a7..ebf5efa58423 100644
-> --- a/kernel/fork.c
-> +++ b/kernel/fork.c
-> @@ -2229,6 +2229,7 @@ __latent_entropy struct task_struct *copy_process(
->  	seqcount_init(&p->vtime.seqcount);
->  	p->vtime.starttime = 0;
->  	p->vtime.state = VTIME_INACTIVE;
-> +	p->vtime.utime = p->vtime.stime = p->vtime.gtime = 0;
->  #endif
->  
->  #ifdef CONFIG_IO_URING
-> diff --git a/kernel/sched/cputime.c b/kernel/sched/cputime.c
-> index 17f3cbd5d403..035b483d44f7 100644
-> --- a/kernel/sched/cputime.c
-> +++ b/kernel/sched/cputime.c
-> @@ -1001,6 +1001,18 @@ void vtime_task_switch_generic(struct task_struct *prev)
->  		__vtime_account_idle(vtime);
->  	else
->  		__vtime_account_kernel(prev, vtime);
-> +	if (vtime->utime) {
-> +		account_user_time(prev, vtime->utime);
-> +		vtime->utime = 0;
-> +	}
-> +	if (vtime->stime) {
-> +		account_system_index_time(prev, vtime->stime, CPUTIME_SYSTEM);
-> +		vtime->stime = 0;
-> +	}
-> +	if (vtime->gtime) {
-> +		account_guest_time(prev, vtime->gtime);
-> +		vtime->gtime = 0;
-> +	}
-
-task_cputime()/task_gtime() already handles the pending utime/stime/gtime
-that is fed to cputime_adjusted(). It seems that we only lose the pending
-time on exit. So how about doing the above flush only when prev->state ==
-TASK_DEAD ?
-
-Thanks.
-
->  	vtime->state = VTIME_INACTIVE;
->  	vtime->cpu = -1;
->  	write_seqcount_end(&vtime->seqcount);
-> -- 
-> 2.34.1
-> 
-
--- 
-Frederic Weisbecker
-SUSE Labs
+>
+>
