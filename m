@@ -1,57 +1,60 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797417315;
-	b=r3i+teWbcbFiAxy6K4sJx7pb2R/hFGetxuviTpRR/jhO+Rjjig6TEb3Om7IBMkI7HCBU
-	 UZxRHauHpvXLcukn5mwzIkf74TP3TDZw7dEVJUuUpW2RDJKKUBfeJsh6FXnuLw6ohA0Kd
-	 uuZ+sEimzqzddqvrNNl0wnM8JMDmtMnaJB9Twcd61tQL4E2kU7YhulxMndDj8YpN9KNpL
-	 p/Dqo5wRMuO2Xg6LJZ7z+pLbU2LZQC6D7pH3N1yZZ9SEhEjAg6fXSyZj5mWdeuoMemqDF
-	 ESVMzZR3COgOPDZk0G9mfQAw8swFBK+7g5D5h8EW4U3I1Zf/ruapYoM+WxgtonpU+JQ==
+	t=1797417311;
+	b=ZHvyCR0ji7CX0RgGRqPw/nj0n8LDfmTeaxf2fMYso+NaIS/CDVkYNQ2eugG18DtgYjVi
+	 3EtGjJsbNh6bQEpLN3f+Hjkny2KfiyZU9YbAwPJpSd/SW0XzNKatXqJyrJ5UCIq+2wmGt
+	 /Qz/ZesNO6xwFH3XILP4ScOyUd6r1FEunHZVKRqjn4ixZEf+q4dfwdz8kEtQPNQ1QvSJz
+	 WRd2EIKnLT4fHwzz4yoRXvgEQ3QMl7laxMHqMzA1GkZe5JmzH1qZSvZGaznjt9VtryW8N
+	 niKvYesPNQPNcxYQ/SQbozA8r8HIOIDS2YPnubFbDFWtiKfSACGQ3Zpj5r9VX656xhw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797417315;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797417311;
 	h=Received:DKIM-Signature:From:To:Cc:In-Reply-To:References:Subject:
 	 Message-Id:Date:MIME-Version:Content-Type:Content-Transfer-Encoding:
 	 X-Mailer:X-Developer-Signature:X-Developer-Key;
-	bh=Xv/9dUJBkUvs79mBMyezyzwfUYJWfn299OkV8co3mjU=;
-	b=HKAfM9EFGoVZuBrEn3BtBXZGKmf7UjTs3UQgdyymI74PKTBOgZ01p3W70TvvxTnrlNZF
-	 XfVWWoaFd8/xt9aE9X9g6OjdRmIM82eYsphk6rHvZax+p6dNMar7zpACy5Digbt7t0BqR
-	 cD6ccVdZ2om611r9CSlXL3wvBrApHyexm8IiZBLdBi10bg2s/qMfIYIEoKXwBHSMFA23s
-	 MiytF4cAXmdritY0bIOhu2STaU9lScXy+t1haCuZI6qr+7fx36bP8cVT+KgvT81Xe3IQU
-	 puOXdFAQ8bV7p9SRWU2huYkMhT1SAHt389w/VEjropiOQkRwDGzppJpR0JOEAY9kpDA==
+	bh=Yb+PFQPKh1rr7kdnvDQM2Ec+lcXO7aWs3Q2Zwon2ETk=;
+	b=dPUpw/+7QOOqfSnzzbOAOvHC/fuIwF6di8BtpECLupGr39npPaFXyHjVQFG1GH+A/j1S
+	 D1LIU8VyozC2MRAEktuVGeIlR1LwPSjiCBMzuDlHVpA5Tunhegh/oA1C/PktGeY7IbmSq
+	 3iBurTMO+DmtnlxGIQJd8zVb+hHGXkY/8E/38a1N4mmJnNVAPzEzYaF8JjvMGEvgf1wmt
+	 oABCq4I4zZRHHatApMfiqSRvonNahta+dKCrqdWWP7DPWykDSYVqZsd6CrhDfObudb2Y7
+	 plrovg/fplPWGSruvPXTtxTADrceATKTZTEgFkT/2S/j4vl0GnSftLjPzSYPqnDOC/w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=fm2GdcGG;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=iEN3cCay;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9CD66606A321;
-	Wed, 16 Dec 2026 10:35:15 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DD173606A31F;
+	Wed, 16 Dec 2026 10:35:11 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=fm2GdcGG
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 0CFED1F01566;
-	Wed, 16 Dec 2026 10:35:13 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=iEN3cCay
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 2ABC71F01566;
+	Wed, 16 Dec 2026 10:35:09 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797417315;
-	bh=Xv/9dUJBkUvs79mBMyezyzwfUYJWfn299OkV8co3mjU=;
+	s=k20260515; t=1797417311;
+	bh=Yb+PFQPKh1rr7kdnvDQM2Ec+lcXO7aWs3Q2Zwon2ETk=;
 	h=From:To:Cc:In-Reply-To:References:Subject:Date;
-	b=fm2GdcGGdvHqnlrB1QuXtmE+WFIJbLSPis2jXmUMwU6n64excAaawRJOZetRjI1CQ
-	 L6pVBbzyqx+ZYDDvyv8URaKbB9NavTRag+tmCnZtkUjNP/zNie7jUTM8Jv1Vs2eW5H
-	 ZcG6WDfYBuY+FOKdZZNkxiK+dcVaFM98PIF55bNrY/YSMBWMY7roXBDk11KjK3l6nN
-	 jsEu2rZ50K7Ep3hXJwtmcBeexmokVN9OvxNDZVtJhKOi1oh4VGmUZikSgrljrTHHj2
-	 aEi2hITNbEutohbc5P1rXo7YhkH+1+nvUazOuvK6e+PwZsG7SCWg5uwJg7y4ayWgb3
-	 KaTYXNmGKj86A==
+	b=iEN3cCayFoLe8j4EVDH2mupiCXTdQ4bMoY0yUUwyRQ87k91RS/1C9PQhqqTLQvQKw
+	 D8MM7/f+/6RSj2loYgX61SmAReNrqK4c9cYj2NHNWvk9abUlCXEXU59egV9vVo+Irh
+	 by4wuiTSuU3cn4dBsnUPjHGRe1YNjEWRs2gtz8VJKd/832vXAyGaIoGVirhSIdpT0/
+	 LPTsX86uD5ysNFnBG5aLvJqTV7mdsGt28u7c2gq7xZ0gDwI+ufAjxLIF0fzmTpzt82
+	 UMDjX1h9DVxPu1MvN7tSW/ozDHMB95ls+W2CzEya6VOeFtUWCAQl+0jNakcQ81nGHN
+	 aL4/D1DVfXGig==
 From: Mark Brown <broonie@kernel.org>
-To: Liam Girdwood <lgirdwood@gmail.com>, Peng Fan <peng.fan@nxp.com>, 
- Charles Keepax <ckeepax@opensource.cirrus.com>, 
- Jin Park <jinyoungp@nvidia.com>, Samuel Ortiz <sameo@linux.intel.com>, 
- linux-kernel@vger.kernel.org, Lee Jones <lee@kernel.org>
-Cc: stable@vger.kernel.org
-In-Reply-To: <20261213175227.3606620-1-lee@kernel.org>
-References: <20261213175227.3606620-1-lee@kernel.org>
-Subject: Re: [PATCH v3] regulator: aat2870: Duplicate regulator data per
- device
-Message-Id: <179735028596.5619.10823183775407139879.b4-ty@b4>
-Date: Tue, 15 Dec 2026 15:58:05 +0000
+To: Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, 
+ Conor Dooley <conor+dt@kernel.org>, 
+ Matthias Brugger <matthias.bgg@gmail.com>, 
+ AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>, 
+ Leilk Liu <leilk.liu@mediatek.com>, 
+ Venkat Yadlapati <venkat.yadlapati@yahoo.com>
+Cc: linux-spi@vger.kernel.org, devicetree@vger.kernel.org, 
+ linux-kernel@vger.kernel.org, linux-arm-kernel@lists.infradead.org, 
+ linux-mediatek@lists.infradead.org, phone-devel@vger.kernel.org
+In-Reply-To: <20261213-aries-spi-v1-1-24fa14a70412@yahoo.com>
+References: <20261213-aries-spi-v1-1-24fa14a70412@yahoo.com>
+Subject: Re: [PATCH] dt-bindings: spi: mediatek,spi-mt65xx: Add MT6983
+Message-Id: <179735564585.5619.1223643061839135116.b4-ty@b4>
+Date: Tue, 15 Dec 2026 17:27:25 +0000
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -64,26 +67,26 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
 X-Mailer: b4 0.17-dev
-X-Developer-Signature: v=1; a=openpgp-sha256; l=1133; i=broonie@kernel.org;
- h=from:subject:message-id; bh=RjqQU4OS1hmAM77k3+jxElO6lvqxP2CmrBc09BT+/NQ=;
- b=owGbwMvMwCWm/754w+YLFp2Mp9WSGLKVMhPUWfbwr7dx6jQVMO3SmKCbvLviv1H/vpXmhmdkP
- i3mzXDqKGVhEONikBVTZInL4n5ZX/J6Dd/BhW0wc1iZQIYwcHEKwETUGxkZJikvKIw2mLvuvn2R
- 0OO/88/PvGGfN5Xpo8/OOcmWfRaGmxgZ3nyOPhncVjyH66OezumH5ttX3D959kJe7tQVZ35lGVc
- z8gMA
+X-Developer-Signature: v=1; a=openpgp-sha256; l=1116; i=broonie@kernel.org;
+ h=from:subject:message-id; bh=um4j440Fbs71541H+n51yzqj7coc00yW7M3IHoyJ/Xg=;
+ b=owGbwMvMwCWm/754w+YLFp2Mp9WSGLKVMqOl9jM+U2dc3az79GOYzwVe9hPbxDxXhrC1etubn
+ SxPVQjsKGVhEONikBVTZInL4n5ZX/J6Dd/BhW0wc1iZQIYwcHEKwETUfzH8r4/8qXA6l/M7e9fx
+ 8ue10QfZPn53/nPiFeuf6ghZBvb4QoY/fIu3l+6/ytVy1IfLNF3/YkF7U32NXZvtVU+dmS+dbm5
+ kAgA=
 X-Developer-Key: i=broonie@kernel.org; a=openpgp;
  fpr=3F2568AAC26998F9E813A1C5C3F436CA30F5D8EB
 
-On Sun, 13 Dec 2026 17:52:16 +0000, Lee Jones wrote:
-> regulator: aat2870: Duplicate regulator data per device
+On Sun, 13 Dec 2026 14:03:24 +0530, Venkat Yadlapati wrote:
+> dt-bindings: spi: mediatek,spi-mt65xx: Add MT6983
 
 Applied to
 
-   https://git.kernel.org/pub/scm/linux/kernel/git/broonie/regulator.git for-7.5
+   https://git.kernel.org/pub/scm/linux/kernel/git/broonie/spi.git for-7.5
 
 Thanks!
 
-[1/1] regulator: aat2870: Duplicate regulator data per device
-      https://git.kernel.org/broonie/regulator/c/e6581ea5f055
+[1/1] dt-bindings: spi: mediatek,spi-mt65xx: Add MT6983
+      https://git.kernel.org/broonie/spi/c/7abc43161585
 
 All being well this means that it will be integrated into the linux-next
 tree (usually sometime in the next 24 hours) and sent to Linus during
