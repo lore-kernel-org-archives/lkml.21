@@ -1,49 +1,99 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=13.77.154.182
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797329678;
-	b=Rld8RDTDJ4cOiVZ4GcWqSKFfS+Rw0wYzsAUXVHqPEi6ovc9XCMFjbOIQASegp5rJKFaY
-	 FtHamq9tYJuaBOJ5E6luTsWxwt8nvckI4zzPefUlGGCsuTLAqBlZOZXrEc568jasx0uQS
-	 XCDHk0guEVYix8QjmD1MZwnVsLlEszW2MkTPcH7yuGQOHZVGPTXKFnE4KQJgvJg1NylBa
-	 S7opwgmgPJ8d2Tlgva3DEzsjamHhxkDAfjtujjmN5adZXKiygCCxc2dG7/Oc5yp6Gb5Y5
-	 tN11aoRwE8oIP4iIrcv/Gd9HobrZINdDtrJG5S2KZk39sV0rRx0x6NsqWrA8/jBVz6w==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797329678;
-	h=DMARC-Filter:Received:DKIM-Filter:DKIM-Signature:Message-ID:Date:
-	 MIME-Version:User-Agent:Subject:To:Cc:References:Content-Language:
-	 From:In-Reply-To:Content-Type:Content-Transfer-Encoding:X-Spam-Status:
-	 X-Spam-Checker-Version;
-	bh=B6PGnq60R6LnWxetFBGUDRhuDC51+gxF99P2wYj3+Iw=;
-	b=okmZNWo3kc8S13483a7IA11HT3e8gp6wLJLYAO4u+BoYu1toIuv+R1LaiST3YmENtT/z
-	 aUhCZO6twqjYpiNh/pg9QbpZ/QwHJyVk/w5LPZlKJi70EIr8YPhvYGxWLbAeBVC/Kh/VD
-	 RSpBeP27DuLYVM0TOqajMXHVal6a5t15haJdTZFuLUbqlSwEd2BLWuHI7BIM6ZGp62yJR
-	 esx9/1bBZW55XFgRWD3/JVXPGZsKWTohsg88fZPIwsFAooAIPy8Ph1bA3J7O5EGkw21ai
-	 JvNmFc4m1CII9Q1bvDTdrMssCjQeT/wudCM8XQbLeox75FBeyX6wYceHEAXVg29gTog==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.microsoft.com;
-	spf=pass smtp.mailfrom=linux.microsoft.com;
-	dkim=pass header.d=linux.microsoft.com header.i=@linux.microsoft.com header.a=rsa-sha256 header.s=default header.b=mF0srOL1;
-	arc=none smtp.remote-ip=13.77.154.182
-Received: from linux.microsoft.com (linux.microsoft.com [13.77.154.182])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 5B4FE606A336;
-	Tue, 15 Dec 2026 10:14:38 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5B4FE606A336
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.microsoft.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.microsoft.com
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=74.125.82.170
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1797329758;
+	b=hJiYUqpvR/4UIt1ypSy09EPkmcEb2tPWsr5xuP7EIDryP5cZFITHjbut8Jt2jfTOWUyh
+	 +911xRae7dCwUB5x2tG3g8FBYVhEMOPjWClZBTwu6xs0zSbQoF/VdtOWcbiLBV+U6JB/j
+	 NhJvjhcaL0Y595zlTQo6QLeZH2H1Rx/e8ccSRI1HHguFwjQtbUo7hBqS8mozovde721E+
+	 X8jwlaVuqsh6QicGDBfIKLnbodeSsJVPf3e8TPDxi5L+uEsrrDEAcVdMS4rptaK9TkrRu
+	 4RWiNqHzTPY1fTHAg7FT0hhH9Hj2d94CpmXRHHHHUF9d5ZJeTPyg1XxfrF8qXxevrfg==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797329758;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
+	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
+	 Message-ID:Subject:To:Cc:Content-Type;
+	bh=ETunhEPOqgcVneUw3H/yR6AEc385yRnn5oliIiVffgs=;
+	b=DLtxgQ8dnQIojQxLGiJ5niVWJIGYdIbou1IdaVEPYZtWXwfjKhyQzPAOvEr6q84uwxhB
+	 +Ofal23qzEyNt33GAUX+RRcobELgxafvZWCFceDaCNLZWhSAToPT7/QUUQdLJqDARcC6m
+	 /hOisiBVHRUyFyqUeUQ9IvYtCzPgq5fNOJITfz9ItGG6/09Ayy9avB10stXpJG6e9rjO8
+	 K+l8HwN2hupnBlsqKzgbNvRcMJsrjb5V9qpOCslZlOPsj/VW+RJiS2oRX5FLoTZRNEUT/
+	 kKiLBCeAtPPDOl3bErwgdzlqRNvLFDClP6YAIRL5FCFCvyWqEmXrLrAZAzOYoT6OCBA==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=qX5oNVZ0;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=74.125.82.170
+Received: from mail-dy1-f170.google.com (mail-dy1-f170.google.com [74.125.82.170])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	(No client certificate requested)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5E206606A31D
+	for <linux-kernel@vger.kernel.org>; Tue, 15 Dec 2026 10:15:58 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5E206606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linux.microsoft.com header.i=@linux.microsoft.com header.a=rsa-sha256 header.s=default header.b=mF0srOL1
-Received: from [192.168.1.70] (unknown [52.172.102.253])
-	by linux.microsoft.com (Postfix) with ESMTPSA id 20F0020B716D;
-	Tue, 15 Dec 2026 02:14:28 -0800 (PST)
-DKIM-Filter: OpenDKIM Filter v2.11.0 linux.microsoft.com 20F0020B716D
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linux.microsoft.com;
-	s=default; t=1797329671;
-	bh=B6PGnq60R6LnWxetFBGUDRhuDC51+gxF99P2wYj3+Iw=;
-	h=Date:Subject:To:Cc:References:From:In-Reply-To:From;
-	b=mF0srOL1xgoPu5uWCCuOKgL3qCvk/l47idGvZ6ro4wlSknkO3/VUAk73bX7qbD+de
-	 Vi7qlSX1wsIMzyTi9Cg6azskCT19fGDlIjrV2rOirRRFXazyZPDN4xvirCsd8VNq9L
-	 W60TqrpxMFaZUfC6D2bkRxvTsO9Xn0CWfVRzc0v0=
-Message-ID: <85537d84-94c9-4619-b5a6-105654c0a324@linux.microsoft.com>
-Date: Tue, 15 Dec 2026 15:44:29 +0530
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=qX5oNVZ0
+Received: by mail-dy1-f170.google.com with SMTP id 5a478bee46e88-38692f62b22so1055469eec.0
+        for <linux-kernel@vger.kernel.org>; Tue, 15 Dec 2026 02:15:58 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1797329757; cv=none;
+        d=google.com; s=arc-20260327;
+        b=mj8QjffhajpizvikZagnJX3ynlF9IzGWAieC103mXokbyPDAFREKiWspnbEda0+1G5
+         pAYlSl9Zg6JaUpUHkMzMHkKdOncx1NkWHuHJ1bKd8lBeLXGsB6oTqh9yrjoimNdG0RcU
+         H41uYjqQV1A3UgweXcexznKRQg+p50ld79MAdG5BW+awtfCODTHoA4BrNJFjEmi5msOE
+         bTmObMCjTVQ4ShZXzoLGA+FdR9oyblzhJUBrYizXcSWBoTpxn0Xso4QsWYm7YPuMdSPH
+         TnA7pMvL4qm9NJYdMk5f0EEb7eIZ4iUf/jdbabG4aR6pbXH7HXA76Kxejgk7xHFv+0ru
+         Hb3A==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=cc:to:subject:message-id:date:from:in-reply-to:references
+         :mime-version:dkim-signature;
+        bh=ETunhEPOqgcVneUw3H/yR6AEc385yRnn5oliIiVffgs=;
+        fh=PWXXCHThBdpa29EtqiYpmyZW3lYY0PexbbNFMQ/cdSU=;
+        b=gASAc2tUiJMYRcyhEGAIOYurZ+qsbknPMyL4J/9Gvram1wMwONcKUMoeMUen98RR6g
+         7YL+qau0exJJ5kPAUnbshx8P0+oQc5uOINSajgNArYGrfPDWLC7A30eXpgd87kUhgAR0
+         GpLgHEEbeqcYsJH81qO5eG5Dc4q9JRWwzojgc0rgXKqLuYsDpOv4kRedB7F1j6nsf5hd
+         mO/IW4CuvGpdB9B3Faa6SWvGA+aR63cIzublyv/vd4nIK2HWXLf16kouZjwvc8zQXZJM
+         htujfgOeQyvc7zBTB/Ol3Yi1WEzNCC6GZFnDMTUi0WVoTh4x9nmdxe54y55i7IcBMpzL
+         xXzg==;
+        darn=vger.kernel.org
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1797329757; x=1797934557; darn=vger.kernel.org;
+        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
+         :references:mime-version:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=ETunhEPOqgcVneUw3H/yR6AEc385yRnn5oliIiVffgs=;
+        b=qX5oNVZ0GJ6nn5c4fruZr92MoVpeCcOMpkxGs8iUVGYdUp/kj/zDjcxtR8dog4+2xT
+         LYhSxK2al3dxT4pwDbKn9VjJPwqQcPrDEz9AHhN8j8BRRyDYcZbTsdl6RYn4hJyUzI0Q
+         ZWcw2EKgYyq9dRhbZRlb3LFtIlSXwFfsaK4LEZ4gXZqzeAfJLrwcRol2jbei02NFhqFu
+         Yxn2vH5g09mX+HuIviQlC611Nicv0AKNhrHjy/WME4iteBUqDIzlMppOjQO3oHH4GSsv
+         81+DT+ex2voK1flP87i01GfrFToGW66n7iOYlEm7f/5ZpUFRJaoMUyIMWKuk5jzTG8te
+         H4QA==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797329757; x=1797934557;
+        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
+         :references:mime-version:x-gm-gg:x-gm-message-state:from:to:cc
+         :subject:date:message-id:reply-to:content-type;
+        bh=ETunhEPOqgcVneUw3H/yR6AEc385yRnn5oliIiVffgs=;
+        b=xwzRgLdpfmAtCt+RDTc4KHHsqjOawlHquy8CltZoSHlkPq87tkwksUESx3l8jW53S3
+         LhAEZpQaQrrSZagHy9inchIUsq2ZsLCf/eeUnQ5lvTb6yYpbsJOxsiMXAhVxZGX1Jiqc
+         LNuQf3YBHxdGCgWrGSWlYBPFWlAzc9lRn8bAVDpqVa8+BgTr2AunBCJNfgGKOFqTbbGN
+         RN5rHQSxdCwnHchor5UOy/guIM/HYoNLvj7XoZZmAEt9CgwNjU+5RSn3pAvoKsxw1FvK
+         VgUhTZbucyURVO91cqETWNtfuNJGprs9v4UDNDVqY24gMLEXVvwTtQji0M2XoQQVgbsx
+         QPOA==
+X-Forwarded-Encrypted: i=1; AL+hErEc/jj0AoJeTViRaJUHLoFdZwGMRi2KmdbJ2NGMoZ8LA1YNHXeBCLlq9eam5JhsMBoH3jdokNw4J9PpWlo=@vger.kernel.org
+X-Gm-Message-State: AB4q+uE6x2gjChS+ax0k4QMNMrOotPxzv3YU/KttXhmOyGFKV8zdDJvL
+	uhNlMthNBYz/NOn2w6/zF0UDFPGUhuE9JtU7J9X8hsYzr3PRcu0MpsuS0w+A79CzXWJrSzl+6Nq
+	7J0rf1BleTv/wqxrenGSiEmPRCeVMIcs=
+X-Gm-Gg: AZFdTZe4YcZSczdmUwXnThIuz7jlnSQ4zIAlz4/TuSc7xcZpv6k7/h8FYWDkWrBIgdc
+	ErUd5Q2n84CvTGXWmgkwVJ+WrcVSU2WIbaUCXyzUy/b+5m+AmEJvYvwSZPh8dXP4o90TJVNKi8Y
+	wUzvzVp32Ujk0lCOYGXxElMNaan+bfQLLGaiginq+HVH9nWQX0EsRcYd3MMr30NN4T+EPBO7Ab1
+	+41YjhxkbC4itsU0UJL2x8LnNu6q3rXATCewzNUWGAmRpXId9FvKUi87ciKjVgENX6QnapJDv6o
+	HAfY+KxHQ+zt8jZJfuQJeGOQzjKARmDsCMDWASXRNEQ3+9ReHD0EpFaHwhoqE+Gy5Z/m/d1l9hQ
+	stN2laRnn7rm7q5VkKPQDR/lxyCAC2Q1IBIvtPi8dECCLiB0sgr61W6MqTR+5JJYknIc=
+X-Received: by 2002:a05:7300:8182:b0:387:49ca:50e5 with SMTP id
+ 5a478bee46e88-38a40ad6d11mr2438303eec.20.1797329757332; Tue, 15 Dec 2026
+ 02:15:57 -0800 (PST)
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -53,82 +103,44 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH] mshv_vtl: Manage per-CPU register page with its own
- hotplug state
-To: Hardik Garg <hargar@linux.microsoft.com>,
- Haiyang Zhang <haiyangz@microsoft.com>, Wei Liu <wei.liu@kernel.org>,
- Dexuan Cui <decui@microsoft.com>, Michael Kelley <mhklinux@outlook.com>
-Cc: Saurabh Sengar <ssengar@linux.microsoft.com>,
- linux-hyperv@vger.kernel.org, linux-kernel@vger.kernel.org
-References: <20261214213358.547122-1-hargar@linux.microsoft.com>
-Content-Language: en-US
-From: Naman Jain <namjain@linux.microsoft.com>
-In-Reply-To: <20261214213358.547122-1-hargar@linux.microsoft.com>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 7bit
+References: <20261215-mtk-drm-probe-order-v1-0-67d5723e5fba@gmail.com> <003Ve9X5HMqE_QwlbdSQu7CJg4BiNHisQpFIImsuC56JnYdPYm5_dbv3aKjXc6-GFAl1NQwmqyEiUCLSEdjR41R2NWI9CryyEaACcOEqcY8=@protonmail.com>
+In-Reply-To: <003Ve9X5HMqE_QwlbdSQu7CJg4BiNHisQpFIImsuC56JnYdPYm5_dbv3aKjXc6-GFAl1NQwmqyEiUCLSEdjR41R2NWI9CryyEaACcOEqcY8=@protonmail.com>
+From: karpacho o <karpacho8@gmail.com>
+Date: Tue, 15 Dec 2026 13:15:46 +0300
+X-Gm-Features: Aa3M54ojI3tOZQCbO8kcfLd26X8XtjlBogGdbHU_qI-xazH5t1St7GSUe0Y6OAI
+Message-ID: <CADnuhziUd-xozvJ0tf0nRt4pSoi7SNvUAHxjsmBh7X6B8+Kntw@mail.gmail.com>
+Subject: Re: [PATCH 0/2] drm/mediatek: Two fixes for the bind order
+To: Roman Vivchar <rva333@protonmail.com>
+Cc: Chun-Kuang Hu <chunkuang.hu@kernel.org>, Philipp Zabel <p.zabel@pengutronix.de>, 
+	David Airlie <airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>, 
+	Matthias Brugger <matthias.bgg@gmail.com>, 
+	AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>, 
+	Rex-BC Chen <rex-bc.chen@mediatek.com>, dri-devel@lists.freedesktop.org, 
+	linux-mediatek@lists.infradead.org, linux-kernel@vger.kernel.org, 
+	linux-arm-kernel@lists.infradead.org, stable@vger.kernel.org
+Content-Type: text/plain; charset="UTF-8"
 
+On Tue, Dec 15, 2026 at 12:45, Roman Vivchar wrote:
+> There's an active mt6768 effort [1] for more than a year, with initial
+> support already on the list [2], and display support in the fork.
+> Before sending any mt6768 patches, please coordinate with us instead
+> of duplicating work.
+>
+> [1] https://github.com/mt6768-mainline
+> [2] https://lore.kernel.org/linux-mediatek/20261126-6768-init-v1-0-abc364a2447e@protonmail.com/
 
+Hi Roman,
 
-On 12/15/2026 3:03 AM, Hardik Garg wrote:
-> When the hypervisor provides an intercept page, mshv_vtl_alloc_context()
-> sets up a register page on each CPU as it comes online. If allocating or
-> enabling the page fails, it only warns, and the CPU comes online without
-> a register page. The global mshv_has_reg_page is set as soon as setup
-> succeeds on any CPU, and MSHV_CAP_REGISTER_PAGE returns it to user
-> space. One flag cannot describe an operation that can succeed on some
-> CPUs and fail on others. User space checks the capability once and then
-> maps the register page of every CPU, so it gets SIGBUS on a CPU without
-> one. Commit 874194a8de75 ("mshv_vtl: Check per-CPU register page before
-> mmap") turned the NULL pointer dereference on that path into SIGBUS, but
-> the capability still reports a register page that a CPU does not have.
-> 
-> Move register-page setup to its own CPUHP_AP_ONLINE_DYN hotplug state
-> with startup and teardown callbacks, and track each CPU's overlay state
-> (disabled, enabled, or pinned):
-> 
-> - While the driver loads, a hypervisor that provides the intercept page
->    may still reject HV_X64_REGISTER_REG_PAGE, and user space can fall
->    back to hypercalls. If setup fails on any online CPU, the hotplug core
->    rolls back earlier CPUs via teardown, which disables their overlays.
->    Pages whose overlays were disabled are freed while any page whose
->    disable hypercall failed stays pinned, the state is removed, and
->    mshv_has_reg_page stays false. Drop the WARN() calls on setup failure
->    so unsupported hypervisors do not trigger panic_on_warn, and log a
->    single message on fallback.
-> - Only when every online CPU succeeds is mshv_has_reg_page published.
->    After that, the state stays installed, so a CPU brought online later
->    fails to come online if its register page cannot be set up. Reuse
->    per_cpu->run in mshv_vtl_alloc_context() so retrying a failed online
->    does not leak the previously allocated run page.
-> - On CPU offline after enablement, teardown marks the page no longer
->    ready for new faults before disabling the overlay, and retains
->    per_cpu->reg_page so existing user mappings keep their backing page
->    and a CPU coming back online can reuse the same page. When the driver
->    is removed or fails later in init (hv_vtl_remove_synic()), wait for
->    in-flight faults via synchronize_rcu() before freeing disabled pages
->    across all possible CPUs.
-> 
-> In mshv_vtl_fault(), check both mshv_has_reg_page and the per-CPU
-> enabled state (using acquire/release ordering) under an RCU read lock
-> before taking the page reference, and keep the NULL check for the
-> hotplug window.
-> 
-> Fixes: 7bfe3b8ea6e3 ("Drivers: hv: Introduce mshv_vtl driver")
-> Reported-by: Michael Kelley <mhklinux@outlook.com>
-> Closes: https://lore.kernel.org/all/SN6PR02MB4157E82658A24F00691EEC8BD4832@SN6PR02MB4157.namprd02.prod.outlook.com/
-> Link: https://lore.kernel.org/linux-hyperv/SN6PR02MB4157CF364DA2C0CC657A6DCBD450A@SN6PR02MB4157.namprd02.prod.outlook.com/
-> Signed-off-by: Hardik Garg <hargar@linux.microsoft.com>
-> ---
+Thanks for pointing this out. I wasn't aware of your series, and I
+should have searched the list before writing "will come as a separate
+series". I won't send MT6768 SoC patches on my own.
 
-The change broadly looks good to me. This has a lot of bits and pieces
-which I assume were added to address AI reviews on the original code.
-After this change, register page handling is now fatal in cases of
-failure, especially for downstream sidecar features. This is all OK. I
-would want to wait for Michael's review before we pick this up in
-Hyper-V tree.
+What I have is a port for one phone, the Samsung Galaxy A13 (SM-A137F),
+booted by its stock LK, with the SoC parts written for that phone. I'd
+rather build on your work: I'll try your series on the A13, and send
+what this phone needs on top of it, after talking to you.
 
-Acked-by: Naman Jain <namjain@linux.microsoft.com>
+These two patches are about the drm/mediatek core, which is why I sent
+them now. I'll answer the review points in the patch threads.
 
-Regards,
-Naman
+Best regards, Karp Arabachyan
