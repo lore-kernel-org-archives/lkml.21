@@ -1,83 +1,101 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.198.163.18
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797349863;
-	b=A0bi9eDB8hU94cM8TVF3u85Pioq+HSP93YO8AvZZxrZ4UUc6lu4Z1I6jdPDLh0hkX/J4
-	 4YJFrVAcmsXzLYLWM3vzZDe2HOES3TnAaUaIpk7PFEOFL4KyMYWRSEINGlyTuWwlf6+TX
-	 pOY/nvVp7aqkNEQtvmFBBAZva1Ncz4ZbRTePlTmgiN3OXZnC7whYWUJMYjapnZaYYToKt
-	 wxTawMC87cuIWeHHb9XYVcHFQBLFmxlEg7x0ChematCUsqBxBuTrihqzVunaJ8SfSj+0A
-	 6/kxc+b3bdrMYrgkw0spykDqq+koSuZqFbBAP/f0bLStq+O51ByeQBwNaLSqUzvDQaw==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797349863;
-	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
-	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
-	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:From:To:Cc:Subject:
-	 In-Reply-To:Organization:References:Date:Message-ID:MIME-Version:
-	 Content-Type;
-	bh=CvEsjX5/kLp5cKVFD3clwCXYZ0X8tBcaz5r07fliMxY=;
-	b=m5RjYE4Sa3Idje0aQ1JC4hmThajbx5eei+DpZTbAiB8qaOfC3zcokp75vR1OaKjZ3U3W
-	 x/k+uGwcMmyZDLt2LkT2EHkZh1EBH0919T4rBrkIKWNqV0OaFPsBKk7m5aojJg51AhQDG
-	 iLaTqzHOGAoS2ZR1X2S9hIUOL03YaRN3Mby4TUAurcuLmuFQAC3YflBDH8LgaHMZo0RGx
-	 QgMtwpBQE+4rrlcX8DrW/nuETPhcWF+NrOPb4Bvf+AzB7X87DmOcJlXDvvzQYqFY4qSgs
-	 5odLa5/7wG889zVZvX/jffrega9DOHUYGhiZKojFzjIfjrQKi1PyHckURphjbsPFGDA==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.intel.com;
-	spf=pass smtp.mailfrom=intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=BxyyEg4M;
-	arc=none smtp.remote-ip=192.198.163.18
-Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.18])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=40.107.130.9
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1797349884;
+	b=yK5qQ8S3Il73JbRpGsLnRjBSLZoogR184mfRzzH6t6GhM5Smsf3CQvy++msoALEWYewA
+	 VlegvVqtS7qwMm3XEHFYEA2GethdW7lsbYtKnXQg10tpD2UwCrBkDkX2SdDM6RScbSR5n
+	 qOHwhD9jx7RLjVIkQ9ofvzASDlZl1HSaBV2N1zR1ymPdn4FfGQx9BtYOwbDgXso9JkF7R
+	 lV9YNuFocHUrHM8GMRCzwiiWKjo3IJwWCqXks6aqgzCFyi7PvCIJft//EtZA8RCwYlcl/
+	 KFehjuikBDdYH8V0hcQRYBjQ8ZtpElNYdYYSJSiSr/pETCDrxGQfHFdOYcsZ+PvT9sg==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797349884;
+	h=DMARC-Filter:DKIM-Signature:Received:Received:Date:From:To:Cc:
+	 Subject:Message-ID:References:Content-Type:Content-Disposition:
+	 In-Reply-To:X-ClientProxiedBy:MIME-Version:X-MS-TrafficTypeDiagnostic:
+	 X-MS-PublicTrafficType:client-request-id:request-id:
+	 X-MS-Office365-Filtering-Correlation-Id:X-MS-Exchange-SenderADCheck:
+	 X-MS-Exchange-AntiSpam-Relay:X-Microsoft-Antispam:
+	 X-Microsoft-Antispam-Message-Info:X-Forefront-Antispam-Report:
+	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
+	 X-MS-Exchange-AntiSpam-MessageData-0:X-OriginatorOrg:
+	 X-MS-Exchange-CrossTenant-Network-Message-Id:
+	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
+	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
+	 X-MS-Exchange-CrossTenant-FromEntityHeader:
+	 X-MS-Exchange-CrossTenant-Id:X-MS-Exchange-CrossTenant-MailboxType:
+	 X-MS-Exchange-CrossTenant-UserPrincipalName:
+	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
+	bh=kL5C012fSHBtpmpHqvoj0zNRVQJxP+QB0uQBG/EvFS4=;
+	b=HNxDoaN73akucE3JIjC52Di5u91NqDzkEWKSlNSYfqxXbtu683KGTVBqsrVYQkcFmFGj
+	 ziNPYDvJaUmznNr+7jeFQkdl4qTSrQ/Di7x9ATlUOvrRnHpoyiYzj67BteJUFmqf2k4V8
+	 /w77cOsXU864fPJ/3LvkQKLrm/i2AoZNqjUceTHl0p/14nkjcToP6BnxygB2XuSf4msKt
+	 pATXwM4AVwjE0njsRElpMQuMovgQiNqFbAPa8yd2YuXKpqUotV7ykHBNPZJjFm9isTneP
+	 L6oaTKQhPBF6z8w9Fu8Wx60jgigs2ZofauvciQRxDr89iVIvDKaHdvgfUWbfciUNdfQ==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=oss.nxp.com;
+	spf=pass smtp.mailfrom=oss.nxp.com;
+	dkim=pass header.d=NXP1.onmicrosoft.com header.i=@NXP1.onmicrosoft.com header.a=rsa-sha256 header.s=selector1-NXP1-onmicrosoft-com header.b="C7U/E6vA";
+	arc=pass header.oldest-pass=0 smtp.remote-ip=40.107.130.9
+Received: from MRWPR03CU001.outbound.protection.outlook.com (mail-francesouthazon11011009.outbound.protection.outlook.com [40.107.130.9])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 73D2D606A31D
-	for <linux-kernel@vger.kernel.org>; Tue, 15 Dec 2026 15:51:02 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 73D2D606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.intel.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5708B606A31D;
+	Tue, 15 Dec 2026 15:51:23 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5708B606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.nxp.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oss.nxp.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=BxyyEg4M
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1797349862; x=1828885862;
-  h=from:to:cc:subject:in-reply-to:references:date:
-   message-id:mime-version;
-  bh=CvEsjX5/kLp5cKVFD3clwCXYZ0X8tBcaz5r07fliMxY=;
-  b=BxyyEg4MtJ3EBkwRO7xMC7kaawVLaLyD1kGDuvl7aWuOEtfBDL0YAiVP
-   wccAPiNPXhX4byF/mBq4KrTQXmsWtWRucjXE22kQgO0/Kp3MnieQM6DEu
-   XzZpMbeRj289mwTu5TahLI0cZbSMygBsEzzRyiGBthcoCwhTZo8KQODLN
-   Ez/DKkUtqx3/l9brbH+ij0GwzRZs+nj4bwjA7BqkFKuBnqXurFSJSzE2/
-   GMVUEZRJhWhzitysc+k79JwWCl1DCUMTFFccfltS84fejM/8nclFDr08i
-   fl9Si0jg196K841PX4MUI1STucSU3mKkxJ2NGW69vpvp/e0frskv3Zn+I
-   g==;
-X-CSE-ConnectionGUID: A0+5n4KkRmSm3SlTHku58g==
-X-CSE-MsgGUID: 9NZdO7mQQtyx+bNPmHYQgA==
-X-IronPort-AV: E=McAfee;i="6800,10657,11997"; a="6410881"
-X-IronPort-AV: E=Sophos;i="6.29,103,1794902400"; 
-   d="scan'208";a="6410881"
-Received: from orviesa004.jf.intel.com ([10.64.159.144])
-  by fmvoesa112.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 15 Dec 2026 07:51:02 -0800
-X-CSE-ConnectionGUID: HAY4V8YDSj+DglK1sKvkeQ==
-X-CSE-MsgGUID: y94CxlOxR2qgG9dYhqIv/w==
-X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="6.29,103,1794902400"; 
-   d="scan'208";a="16818672"
-Received: from klitkey1-mobl1.ger.corp.intel.com (HELO localhost) ([10.245.244.110])
-  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 15 Dec 2026 07:50:59 -0800
-From: Jani Nikula <jani.nikula@linux.intel.com>
-To: bitey <s.mavlenkov@mail.ru>, intel-gfx@lists.freedesktop.org
-Cc: dri-devel@lists.freedesktop.org, intel-xe@lists.freedesktop.org,
- linux-kernel@vger.kernel.org, Rodrigo Vivi <rodrigo.vivi@intel.com>,
- Joonas Lahtinen <joonas.lahtinen@linux.intel.com>, Tvrtko Ursulin
- <tursulin@ursulin.net>, David Airlie <airlied@gmail.com>, Simona Vetter
- <simona@ffwll.ch>, Patrik Jakobsson <pjakobsson@suse.de>, bitey
- <s.mavlenkov@mail.ru>
-Subject: Re: [PATCH v5] drm/i915/display: Add quirk for unreliable link
- status on CH7511
-In-Reply-To: <20261031182948.5605-1-s.mavlenkov@mail.ru>
-Organization: Intel Finland Oy - BIC 0357606-4 - c/o Alberga Business Park,
- 6 krs Bertel Jungin Aukio 5, 02600 Espoo, Finland
-References: <20261031174518.10004-1-s.mavlenkov@mail.ru>
- <20261031182948.5605-1-s.mavlenkov@mail.ru>
-Date: Tue, 15 Dec 2026 17:50:56 +0200
-Message-ID: <39a667c00770958ca2ddd7ef1b3d94a081f430d8@intel.com>
+	dkim=pass (2048-bit key) header.d=NXP1.onmicrosoft.com header.i=@NXP1.onmicrosoft.com header.a=rsa-sha256 header.s=selector1-NXP1-onmicrosoft-com header.b=C7U/E6vA
+ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
+ b=TthNt85zU67njBvtS/41Me03FruHVjGKSZgGvYw5AJjEBbkab4gSQhNZjkhK4B02Aw/YBONxwXAYqTpYcpOs8PGT1XPIIo90GKhhO/YVIy+6244uJ1MVJTFCcOLjTFDOmiivsZ3GYLSTN213GiVxCBa5osNyygtV3UWJtex0SRwT235FJb60e0ehUyLYAFrnd6oj9nGiwZS+Q1Xuv060KnXQe6nNKBGojrI+B8J+LUceLUnzucKOUYYt/GhatoQ6nwKmIUnFHCvwOsCzlmnyirVB4s4tcIV9XWWtMDtbVSj2XyfYwJB93uNyrlk+c30Aql6QTyfY2iz07b4xdaQ2Fg==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
+ s=arcselector10001;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
+ bh=kL5C012fSHBtpmpHqvoj0zNRVQJxP+QB0uQBG/EvFS4=;
+ b=DLSSsS2HZRX/IYx3PvpplzP/4U47avf0B89qoJV+V0qxyJnO12DKXNoqGrQ4sIKacpeNMgCsymjEkPq9TxX1JMxyteIaCvLYzUIEQqpI5RMjVBp5Yb0IPEBdfoI3z6UE1hJgkXKkVIyW6Nzgk7ZP4X5cxP5mHLNK1WmZ3d5iGk/tTHnJQJcl63ITlGro6vO04Zz0G8+M/S+cMl+uABWzGefSVhryKk7WoafB3sqotWFwTO1E1BoegZNrPtn/ruvniuTzNkq5U92oexhfGCp4Mv1TsDNdC0DeRg9X+xImBXmIG0aJUd4kRYLQS4O0wZtncJXrzB6xlLs/BGSHrbJvpg==
+ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
+ smtp.mailfrom=oss.nxp.com; dmarc=pass action=none header.from=oss.nxp.com;
+ dkim=pass header.d=oss.nxp.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=NXP1.onmicrosoft.com;
+ s=selector1-NXP1-onmicrosoft-com;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
+ bh=kL5C012fSHBtpmpHqvoj0zNRVQJxP+QB0uQBG/EvFS4=;
+ b=C7U/E6vALOlxUzE7FPbbX3YYrMUIZqWT5HSE0Hah4Psdbq3R7md3WcMSOomVMS2fpitj0hvvSlTIkMWZSadIpOsEHhSNlVMFiO9QBjOFDCH4YfoO17p6ND9eCBeH0CHONzg3GDYPKLZucO0Rs9zc+wGX962va4rzU1+pqoHAaKlP6lY7tRoYIjYYZScSVKvYdTHalbPOCH0FYgT2S20GKNjKUTQBE+/nuFD9Nq6jJDJmIeYbDOJz1HOxIQ/EbpSAr1dZnzcUlApG1udvPIAYOhdS9tTOpahhfPdCVphJCWEGWX8yjKB0UeVUptwX6TesfUsgEF9r0m2zgoqLBQBgxg==
+Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
+ header.d=none;dmarc=none action=none header.from=oss.nxp.com;
+Received: from MI3PR04MB12438.eurprd04.prod.outlook.com (2603:10a6:290:76::14)
+ by GV4PR04MB174932.eurprd04.prod.outlook.com with HTTP via P2P; Tue, 15 Dec
+ 2026 15:51:17 +0000
+Received: from MI3PR04MB12438.eurprd04.prod.outlook.com
+ ([fe80::c715:c32:8bb1:b70b]) by MI3PR04MB12438.eurprd04.prod.outlook.com
+ ([fe80::c715:c32:8bb1:b70b%4]) with mapi id 15.21.0709.014; Tue, 15 Dec 2026
+ 15:51:17 +0000
+Date: Tue, 15 Dec 2026 09:51:06 -0600
+From: Frank Li <Frank.li@oss.nxp.com>
+To: Guoniu Zhou <guoniu.zhou@oss.nxp.com>
+Cc: Laurent Pinchart <laurent.pinchart@ideasonboard.com>,
+	Frank Li <Frank.Li@nxp.com>,
+	Mauro Carvalho Chehab <mchehab@kernel.org>,
+	Sascha Hauer <s.hauer@pengutronix.de>,
+	Pengutronix Kernel Team <kernel@pengutronix.de>,
+	Fabio Estevam <festevam@gmail.com>,
+	Christian Hemp <c.hemp@phytec.de>,
+	Guoniu Zhou <guoniu.zhou@nxp.com>, Jacopo Mondi <jacopo@jmondi.org>,
+	Dong Aisheng <aisheng.dong@nxp.com>,
+	Stefan Riedmueller <s.riedmueller@phytec.de>,
+	linux-media@vger.kernel.org, imx@lists.linux.dev,
+	linux-arm-kernel@lists.infradead.org, linux-kernel@vger.kernel.org,
+	stable@vger.kernel.org
+Subject: Re: [PATCH] media: imx8-isi: Fix chroma DMA addresses for discard
+ buffers
+Message-ID: <ayFh6mBuZBf1KA-4@SMW015318>
+References: <20261215-isi_discard_buffer-v1-1-afb861e19c20@oss.nxp.com>
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261215-isi_discard_buffer-v1-1-afb861e19c20@oss.nxp.com>
+X-ClientProxiedBy: PH8PR07CA0023.namprd07.prod.outlook.com
+ (2603:10b6:510:2cd::11) To MI3PR04MB12438.eurprd04.prod.outlook.com
+ (2603:10a6:290:76::14)
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -87,162 +105,176 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain
+X-MS-TrafficTypeDiagnostic: MI3PR04MB12438:EE_|GV4PR04MB174932:EE_
+X-MS-PublicTrafficType: Email
+client-request-id: cee86165-29e3-4503-9061-6de7a277c72a
+request-id: d1b89a19-2704-4d07-dbad-08df5ac34187
+X-MS-Office365-Filtering-Correlation-Id: d1b89a19-2704-4d07-dbad-08df5ac34187
+X-MS-Exchange-SenderADCheck: 1
+X-MS-Exchange-AntiSpam-Relay: 0
+X-Microsoft-Antispam:
+	BCL:0;ARA:13230040|7416014|1800799024|23010399003|376014|366016|19092799006|18002099003|22082099003|10067099003|261022105027099003|261022115727099003|261022075727099003|261021130227099003|261021133027099003|261021123027099003|261021121427099003|261021135927099003|261026135527099003|261028144727099003|261026140227099003|261026130827099003|261026121527099003|261022113327099003|261102123227099003|261009223027099003|56012099006|11063799006;
+X-Microsoft-Antispam-Message-Info:
+	vCqBggALeDR3QApWX+sgBkOiJNk/R5/1Ts06YnJIp6wsL30loIwETk//RuUXHl+HE0t1jdAURMZNkhbhB25aDHP4huc5KxIrHnkz7AgT0Qts1hjhZ5iV9/SEsMLR/Mij+7CHGkXWnDl24pDrIchUBEQcQ7Hvk6qNnkjgstcLqnfoUswtXgiHPEkSPbkl7nFN4YRss5NXDr5YlHmlWNqvk+7D4bRec6n9JYJu44r6VAQFwPZobZrO5zQWUS7JMhbch03Hb9LyHy16jZabwX6dNWT8ZAvmET97wLLQabtYYRAIqkuq2xWfRjSGwuiL1kV0I1kYzJyQJBfaEVJdQQfIa5ijzSiniZh++AEJ5upVhI1uwd7uoYJ1vhdich5WRDISq3jJ80OXzWlmQd3ikqIeaI2wIFNCbGtzJfZNTfFeYumX2GnvCDfiQdIn+1zpqRWJJ2fNQmKRKY3QO6bT+ZZktpAQIQ6fwBVW8Og4ehKznOdsjR56ZOI9OYmH4kjykvX+NUFUcgFBTdR8umgkeprJNAJD+dZJkNorLsKjlWdECZQnMd3uv1KqFW4JnEJ8669jSPMPSazL5+Z9jxPYIkPHOyp2uQlqWHfevKToRZwcCRRWWfc09y5j6lxvdLruok3mSxYVZBHjv1p8G//uvCxFpzwDHh/bQUbii2fL1LXk1lA=
+X-Forefront-Antispam-Report:
+	CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:;PTR:;CAT:NONE;SFS:(13230040)(7416014)(1800799024)(23010399003)(376014)(366016)(19092799006)(18002099003)(22082099003)(10067099003)(261022105027099003)(261022115727099003)(261022075727099003)(261021130227099003)(261021133027099003)(261021123027099003)(261021121427099003)(261021135927099003)(261026135527099003)(261028144727099003)(261026140227099003)(261026130827099003)(261026121527099003)(261022113327099003)(261102123227099003)(261009223027099003)(56012099006)(11063799006);DIR:OUT;SFP:1101;
+X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
+X-MS-Exchange-AntiSpam-MessageData-0:
+	=?us-ascii?Q?P73F2bQQH8WaQCPOqdsLGlkyUAh29hP57uKTw2HleQUkq5gy5QiMHgII2zzb?=
+ =?us-ascii?Q?fZPwU+eEzZyOCU1cgNOTzVv6lH/uioZoWrv/YPnGlGCpwqoL62hUY4esG9BR?=
+ =?us-ascii?Q?RW6oC1D68WaN3L8UFL/9T5uf6lUOY6myLvd12sLYqh3Ppzc/vXpbAfJ2/KbI?=
+ =?us-ascii?Q?LS9/965SBKHb7Rp5P71MIKTPAikX9+kL+rmlbqKzv1dQoX7Ocp8TnYSlVPvV?=
+ =?us-ascii?Q?782fT3TWtlI6ez9QPXPsxi383/Vzr1z6MA2G9ik/J0k1DyjSVe27B18nSDn6?=
+ =?us-ascii?Q?vQ/XXkqhId7bxH+FagGEIib7YQSjI0l5c5Gviv/dubCqJmriZ2v6RAavaRFb?=
+ =?us-ascii?Q?W4egix1tysahBRsT0l2u62ccRzM+G73DHzRtQc6brJAyuIcpW+0W6J7zF70V?=
+ =?us-ascii?Q?03PVty/cbEoi7cgB40eb9mrSDbV4SmlXsEMrD+3WolPQRtZjEDPs/YQ37Vaq?=
+ =?us-ascii?Q?Mib+LXRoZJTtRAAAXErkgwcWeVKDpPImqDzJT56tRPDHLLdkgoZciArJTgyb?=
+ =?us-ascii?Q?lyH3O2GpDCaodbNUlEhDBm+dc6j9UJo2bgXb8iMUDhdTZxKqdtbHil5J3mUK?=
+ =?us-ascii?Q?F3SfkZzG3sbLieZBT/2ovj3BWGtREdcYtJjtAWlU7LwHuqZqk6vv4ZVlvOlS?=
+ =?us-ascii?Q?Aj8HfMYwwl+4wd/2OVQJNpaND1YdL1fhOTStYDPx1Bgydtnb0R4zV7rVaMNO?=
+ =?us-ascii?Q?VQ5Gk5bkmkLbhTsdMTzVeAPIndYjXUuodGJQhh5TYJFfrJ/ETSvecDNWwQh2?=
+ =?us-ascii?Q?DkK+wvNzLXXWUbmF40gTs1t38fFiyPVYDhyRD51mfxYE0loRvsHEoH8y5dQn?=
+ =?us-ascii?Q?jF25zy9ZJ0KYAfE5O9dQkOf+xpHZz6IyRcUercrKnXp4wG+4RXJnDxab99Jz?=
+ =?us-ascii?Q?fXEHqrb/E3KjNmmb5X1gd/h9ouUiH7DWI0vJ55ehHUEF0dt3Tu2NcLQXxuF0?=
+ =?us-ascii?Q?J7/D89IKZ8gFxMY2RGDzfbXETVObAtPldYZEGzgsS8rbstXi2p0RbQ6PPi7z?=
+ =?us-ascii?Q?DLQpyCtAH2nARI0jxATWwBtSMfo+YeiSTGMvzjIjpLHU3whnoJxdzqd4oEqv?=
+ =?us-ascii?Q?52BLyWbETXcE/hHjP36UxfztMtkwWIiKeeyGuBFVXTn98D6ZSxQDSXjz4yG3?=
+ =?us-ascii?Q?eOqdeU71o0fGxZOtqziYe7pzjLowZXZpLehb893cWy1WjjfwFR1Pkk+Rx1IW?=
+ =?us-ascii?Q?0eRMDiVcJDbQVZjjy0C1rY9HC+L2ysbYWVCTUebCmu57PpPAZtceDh34GzQX?=
+ =?us-ascii?Q?H+VBE29Tw39G0IYwG9VdSmDUgWQVgxsQESMJEGBw8OYRfmSmtIzvy/a/+J1m?=
+ =?us-ascii?Q?0iYCqfOJiHj9+E3SJO2M3IixmjLEDU16RVn1R1GUIu/QTG7gL9dWhzLGa4Ua?=
+ =?us-ascii?Q?XrpTHqS/Zb9Z4sIwqGtLrJScICPB/H2ktAIX2cQeYN5Vkj0QXSDa9/MDz4nu?=
+ =?us-ascii?Q?GsEhIodE8WQDuqTCnNd/p9+so1oH720/hlWyqBkJHQEAMJGu85UzKASXS334?=
+ =?us-ascii?Q?qRUV0evwnxLc6zEQczuG5ijEHg5VqzzOzeGtuIBp7RF8O2j2AJFdFlE98EpI?=
+ =?us-ascii?Q?TXe4QswcwSsNSnYH9JdcnurVztTYvkYi2oTsJA+M3wHHtogQOE084+xVAqvV?=
+ =?us-ascii?Q?b5R+PQhyBbIOmIxuoPa5xbVjlGzRjwCgS16u9r2E7pbaAkccfVJtp2UPDK0h?=
+ =?us-ascii?Q?jo7yZPenxJMepo93eXXe4uBgV6knuZNksqRCc6e+qx9hQ+w1SOVk0wsaHxRO?=
+ =?us-ascii?Q?aFgEDNOOpyjL6/sD44155r/7AmohPKCF1658Gg9wQBTdHHj+oGsi?=
+X-OriginatorOrg: oss.nxp.com
+X-MS-Exchange-CrossTenant-Network-Message-Id: d1b89a19-2704-4d07-dbad-08df5ac34187
+X-MS-Exchange-CrossTenant-AuthSource: MI3PR04MB12438.eurprd04.prod.outlook.com
+X-MS-Exchange-CrossTenant-AuthAs: Internal
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 15 Dec 2026 15:51:17.6563
+ (UTC)
+X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
+X-MS-Exchange-CrossTenant-Id: 686ea1d3-bc2b-4c6f-a92c-d99c5c301635
+X-MS-Exchange-CrossTenant-MailboxType: HOSTED
+X-MS-Exchange-CrossTenant-UserPrincipalName: huOHGtxNVFKOZr55ujNrzHoedmbsgsyl178DD9mAqHLzC2H3bYW3R41KZibus+5gPvJrug1sGAxLpy8cd0mFji2epv0lsJ/rDMGDLPmf6jwx092rjmotHqswd8WVGaFi
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: GV4PR04MB174932
 
-On Sat, 31 Oct 2026, bitey <s.mavlenkov@mail.ru> wrote:
-> When disabling pattern training after successful link training the
-> CH7511 bridge incorrectly clears the DPCD link status bits: not only
-> INTERLANE_ALIGN_DONE, but also the per-lane CR_DONE, CHANNEL_EQ_DONE
-> and SYMBOL_LOCKED bits. This is interpreted as a link failure when
-> rechecking the link status and triggers an endless loop of retraining
-> sequences.
+On Tue, Dec 15, 2026 at 03:42:12PM +0800, Guoniu Zhou wrote:
+> The driver allocates and initializes discard buffers at stream-on
+> for use when no vb2 buffer is available.
 >
-> Add a quirk to skip the link status check for sinks with unreliable
-> link status reporting. The quirk is matched on the Chrontel IEEE OUI
-> (F0:02:2B) and the device ID "CH7511" on any platform.
+> For formats such as NV12, where multiple color planes share a single
+> memory plane, the discard path initializes only the luma DMA address.
+> This leaves the chroma DMA address unset, potentially causing the ISI
+> to write chroma data outside the discard buffer and corrupt memory.
 >
-> While at it, clear the DPCD quirks mask before scanning the quirk
-> table, so that quirks of a previously connected sink do not stick to
-> a new sink plugged into the same connector on re-detection.
+> Reuse the existing chroma DMA address calculation for both vb2 and
+> discard buffers.
 >
-> Tested on Ivy Bridge (HD Graphics 2500, device 0152) with a CH7511
-> DP-to-HDMI adapter on kernels 7.1-rc1, drm-tip and 7.3.
->
-> Fixes: 3b3be899fc81 ("drm/i915/dp: Recheck link state after modeset")
-> Closes: https://gitlab.freedesktop.org/drm/i915/kernel/-/work_items/15744
-> Closes: https://gitlab.freedesktop.org/drm/i915/kernel/-/work_items/15994
-> Co-developed-by: Patrik Jakobsson <pjakobsson@suse.de>
-> Signed-off-by: Patrik Jakobsson <pjakobsson@suse.de>
-> Signed-off-by: bitey <s.mavlenkov@mail.ru>
+> Fixes: cf21f328fcaf ("media: nxp: Add i.MX8 ISI driver")
+> Cc: stable@vger.kernel.org
+> Signed-off-by: Guoniu Zhou <guoniu.zhou@oss.nxp.com>
 > ---
-> Changes in v5:
-> - Rename the quirk to QUIRK_DP_LINK_STATUS_UNRELIABLE and drop the
->   commit subject mention of the interlane align bit, since the quirk
->   now covers the whole link status (Sashiko)
-> - Skip the link status check entirely for quirked sinks instead of
->   synthesizing link status bits (Sashiko)
-> - Clear intel_dp->quirks.mask before scanning the quirk table to
->   prevent stale quirks from a previously connected sink and repeated
->   quirk messages on connector re-detection (Sashiko)
-> - Use drm_info_once() for the quirk message (Sashiko)
+
+Reviewed-by: Frank Li <Frank.Li@nxp.com>
+
+>  .../media/platform/nxp/imx8-isi/imx8-isi-video.c   | 48 ++++++++++++++--------
+>  1 file changed, 30 insertions(+), 18 deletions(-)
 >
-> Changes in v4:
-> - Also force the per-lane status bits (CR_DONE / CHANNEL_EQ_DONE /
->   SYMBOL_LOCKED). On Ivy Bridge the CH7511 zeroes the entire lane
->   status registers after training (ln0_1 = ln2_3 = 0x00), so forcing
->   only the INTERLANE_ALIGN_DONE bit is not enough to stop the retrain
->   loop.
-> - Rebased on top of v7.3
->
-> Changes in v3:
-> - Match on all devices with a CH7511, instead of only VLV
-> - Rebased on top of drm-tip
-> - Additional "Closes" tag
-> ---
->  .../drm/i915/display/intel_dp_link_training.c | 12 ++++++++++
->  drivers/gpu/drm/i915/display/intel_quirks.c   | 23 +++++++++++++++++++
->  drivers/gpu/drm/i915/display/intel_quirks.h   |  1 +
->  3 files changed, 36 insertions(+)
->
-> diff --git a/drivers/gpu/drm/i915/display/intel_dp_link_training.c b/drivers/gpu/drm/i915/display/intel_dp_link_training.c
-> index 9a692f4..0fdc5a4 100644
-> --- a/drivers/gpu/drm/i915/display/intel_dp_link_training.c
-> +++ b/drivers/gpu/drm/i915/display/intel_dp_link_training.c
-> @@ -43,6 +43,7 @@
->  #include "intel_hotplug.h"
->  #include "intel_modeset_lock.h"
->  #include "intel_panel.h"
-> +#include "intel_quirks.h"
->  #include "intel_psr.h"
->  
->  /**
-> @@ -2515,6 +2516,17 @@ intel_dp_needs_link_retrain(struct intel_dp *intel_dp)
->  	if (link_recovery_autoretrain_pending(link_training))
->  		return true;
->  
-> +	/*
-> +	 * The Chrontel CH7511 DP-to-LVDS bridge does not maintain the DPCD
-> +	 * link status fields after the training pattern is disabled: the
-> +	 * interlane alignment and per-lane status bits all read back as zero
-> +	 * even though the link is up. Skip the link status check for such
-> +	 * sinks, otherwise the bogus status triggers an endless retrain
-> +	 * loop.
-> +	 */
-> +	if (intel_has_dpcd_quirk(intel_dp, QUIRK_DP_LINK_STATUS_UNRELIABLE))
-> +		return false;
-> +
->  	/* Retrain if link not ok */
->  	return !intel_dp_link_ok(intel_dp, link_status) &&
->  		!intel_psr_link_ok(intel_dp);
-> diff --git a/drivers/gpu/drm/i915/display/intel_quirks.c b/drivers/gpu/drm/i915/display/intel_quirks.c
-> index 7d7db77..27141ad 100644
-> --- a/drivers/gpu/drm/i915/display/intel_quirks.c
-> +++ b/drivers/gpu/drm/i915/display/intel_quirks.c
-> @@ -94,6 +94,14 @@ static void quirk_disable_edp_panel_replay(struct intel_dp *intel_dp)
->  	drm_info(display->drm, "Applying disable Panel Replay quirk\n");
+> diff --git a/drivers/media/platform/nxp/imx8-isi/imx8-isi-video.c b/drivers/media/platform/nxp/imx8-isi/imx8-isi-video.c
+> index af91bd65b2c1..439a16d9eaa7 100644
+> --- a/drivers/media/platform/nxp/imx8-isi/imx8-isi-video.c
+> +++ b/drivers/media/platform/nxp/imx8-isi/imx8-isi-video.c
+> @@ -767,9 +767,30 @@ static void mxc_isi_video_free_discard_buffers(struct mxc_isi_video *video)
+>  	}
 >  }
->  
-> +static void quirk_dp_link_status_unreliable(struct intel_dp *intel_dp)
+>
+> +static void
+> +mxc_isi_video_fill_contiguous_chroma_dma_addrs(const struct mxc_isi_format_info *info,
+> +					       const struct v4l2_pix_format_mplane *pix,
+> +					       dma_addr_t dma_addrs[3])
 > +{
-> +	struct intel_display *display = to_intel_display(intel_dp);
+> +	unsigned int size;
+> +	unsigned int i;
 > +
-> +	intel_set_dpcd_quirk(intel_dp, QUIRK_DP_LINK_STATUS_UNRELIABLE);
-> +	drm_info_once(display->drm, "Applying DP link status unreliable quirk (Chrontel CH7511)\n");
+> +	if (info->color_planes == info->mem_planes)
+> +		return;
+> +
+> +	/* In a single memory plane, the chroma planes follow luma. */
+> +	size = pix->plane_fmt[0].bytesperline * pix->height;
+> +	for (i = 1; i < info->color_planes; ++i) {
+> +		unsigned int vsub = i > 1 ? info->vsub : 1;
+> +
+> +		dma_addrs[i] = dma_addrs[i - 1] + size / vsub;
+> +	}
 > +}
 > +
->  static void quirk_disable_psr2(struct intel_display *display)
+>  static int mxc_isi_video_alloc_discard_buffers(struct mxc_isi_video *video)
 >  {
->  	intel_set_quirk(display, QUIRK_DISABLE_PSR2);
-> @@ -289,6 +297,15 @@ static const struct intel_dpcd_quirk intel_dpcd_quirks[] = {
->  		.sink_oui = SINK_OUI(0x00, 0x22, 0xb9),
->  		.hook = quirk_disable_edp_panel_replay,
->  	},
-> +	/* Chrontel CH7511 DP-to-LVDS bridge */
-> +	{
-> +		.device = DEVICE_ID_ANY,
-> +		.subsystem_vendor = PCI_ANY_ID,
-> +		.subsystem_device = PCI_ANY_ID,
-> +		.sink_oui = SINK_OUI(0x2b, 0x02, 0xf0),
-> +		.sink_device_id = SINK_DEVICE_ID('C', 'H', '7', '5', '1', '1'),
-> +		.hook = quirk_dp_link_status_unreliable,
-> +	},
->  };
->  
->  void intel_init_quirks(struct intel_display *display)
-> @@ -320,6 +337,12 @@ void intel_init_dpcd_quirks(struct intel_dp *intel_dp,
->  	struct pci_dev *d = to_pci_dev(display->drm->dev);
->  	int i;
->  
-> +	/*
-> +	 * Reset the mask so that quirks from a previously connected sink
-> +	 * do not stick to a new sink plugged into the same connector.
-> +	 */
-> +	intel_dp->quirks.mask = 0;
+> -	unsigned int i, j;
+> +	dma_addr_t dma_addrs[3] = { 0 };
+> +	unsigned int i;
+>
+>  	/* Allocate memory for each plane. */
+>  	for (i = 0; i < video->pix.num_planes; i++) {
+> @@ -783,19 +804,22 @@ static int mxc_isi_video_alloc_discard_buffers(struct mxc_isi_video *video)
+>  			return -ENOMEM;
+>  		}
+>
+> +		dma_addrs[i] = buf->dma;
 > +
-
-Please send this hunk as a separate, standalone patch, with an
-appropriate commit message, and the comment above removed. The purpose
-is obvious. It was only lack of the reset that was not obvious, but you
-can't fix that with a comment. ;)
-
-BR,
-Jani.
-
->  	for (i = 0; i < ARRAY_SIZE(intel_dpcd_quirks); i++) {
->  		const struct intel_dpcd_quirk *q = &intel_dpcd_quirks[i];
->  
-> diff --git a/drivers/gpu/drm/i915/display/intel_quirks.h b/drivers/gpu/drm/i915/display/intel_quirks.h
-> index 970a4fe..483aa1f 100644
-> --- a/drivers/gpu/drm/i915/display/intel_quirks.h
-> +++ b/drivers/gpu/drm/i915/display/intel_quirks.h
-> @@ -23,6 +23,7 @@ enum intel_quirk_id {
->  	QUIRK_EDP_LIMIT_RATE_HBR2,
->  	QUIRK_DISABLE_EDP_PANEL_REPLAY,
->  	QUIRK_DISABLE_PSR2,
-> +	QUIRK_DP_LINK_STATUS_UNRELIABLE,
->  };
->  
->  void intel_init_quirks(struct intel_display *display);
-
--- 
-Jani Nikula, Intel
+>  		dev_dbg(video->pipe->isi->dev,
+>  			"discard buffer plane %u: %zu bytes @%pad (CPU address %p)\n",
+>  			i, buf->size, &buf->dma, buf->addr);
+>  	}
+>
+> -	/* Fill the DMA addresses in the discard buffers. */
+> +	mxc_isi_video_fill_contiguous_chroma_dma_addrs(video->fmtinfo,
+> +						       &video->pix, dma_addrs);
+> +
+> +	/* All discard buffers share the same memory. */
+>  	for (i = 0; i < ARRAY_SIZE(video->buf_discard); ++i) {
+>  		struct mxc_isi_buffer *buf = &video->buf_discard[i];
+>
+>  		buf->discard = true;
+> -
+> -		for (j = 0; j < video->pix.num_planes; ++j)
+> -			buf->dma_addrs[j] = video->discard_buffer[j].dma;
+> +		memcpy(buf->dma_addrs, dma_addrs, sizeof(dma_addrs));
+>  	}
+>
+>  	return 0;
+> @@ -946,19 +970,7 @@ void mxc_isi_video_buffer_init(struct vb2_buffer *vb2, dma_addr_t dma_addrs[3],
+>  	for (i = 0; i < info->mem_planes; ++i)
+>  		dma_addrs[i] = vb2_dma_contig_plane_dma_addr(vb2, i);
+>
+> -	/*
+> -	 * For single-planar pixel formats with multiple color planes, split
+> -	 * the buffer into color planes.
+> -	 */
+> -	if (info->color_planes != info->mem_planes) {
+> -		unsigned int size = pix->plane_fmt[0].bytesperline * pix->height;
+> -
+> -		for (i = 1; i < info->color_planes; ++i) {
+> -			unsigned int vsub = i > 1 ? info->vsub : 1;
+> -
+> -			dma_addrs[i] = dma_addrs[i - 1] + size / vsub;
+> -		}
+> -	}
+> +	mxc_isi_video_fill_contiguous_chroma_dma_addrs(info, pix, dma_addrs);
+>  }
+>
+>  int mxc_isi_video_buffer_prepare(struct mxc_isi_dev *isi, struct vb2_buffer *vb2,
+>
+> ---
+> base-commit: fd568e1139cc43b39fad1108463d1f7681d82ce2
+> change-id: 20261215-isi_discard_buffer-61ba310a3766
+>
+> Best regards,
+> --
+> Guoniu Zhou <guoniu.zhou@oss.nxp.com>
+>
+>
