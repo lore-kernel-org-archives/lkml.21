@@ -1,64 +1,70 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=111.22.67.139
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797303170;
-	b=fo6AEb7BpEDFkhwq7BskBGRUUKa1yBo+ly/aTC8/rUEmgAZLkjfkA4/DQ3txgF1rVsb6
-	 Bg379qX/OHWLk4VJHe9czRcDED6+3ot/Y+2PVAlGtRpc23P3HJOcLet1qomJc9TO4AE9/
-	 qwKYLPMVWGOwkiiLgXaJmnfj0IhaFRZpblcGgCSmui/0rzoU5qgijMAQOANBO5KjbyqCU
-	 W0xUlzWNW0DgQSGGHhVUf994CAwGmWt27WCC+ZbvjOQDjQbo7Im1Zo440BlcYOVGSMgO9
-	 g8TNI+/DjLAF/wKKU14b4d843UE3QUiXpXxEQcEOc93n4MfeL5MMc3YvrppN8fo4yNw==
+	t=1797303184;
+	b=KOISO3pYb2sND9Laflt4lMcv6z/E2+Tp8Vq/AJbeLN1Ubec+SOZk8mY+rIFYm5cHi9GI
+	 KxT2sBVT1HWi/jllLWPh/lP6S9AbjedL94cKiv1zWNMHC8ILKE4/+/ggRLOXpoLbfssKl
+	 kwKHdPGwBpqQuTqb+ID5lan9JRqYjoHVj04tymU3sfiX5aKaKHn3Iaihnv7T6TZr/BaF1
+	 C5eRAn+PJ7NaGVT7x7VstgeQTz8E1li1qeNEpNhiZLM5ugke/r0mLohUjdDSr1G7V8LCw
+	 R6Yu2Kdo6SM0+m+4/NavdBvfTVPz0J+OJcqQpdKjNnbLL5Udr+pHx3BS6Bo1DjKo6jQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797303170;
-	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:
-	 In-Reply-To:References:Auto-Submitted:Content-Type:
-	 Content-Transfer-Encoding:MIME-Version;
-	bh=oj2zs7YpNjut+Fle9NDI2/nVbuq1xcuWOh/20pAlrQ0=;
-	b=lnGQ1q3xiHD7u9nAAHtzlQc+Nueo7hcGdnTKiZYrW2tcBpRO6NevhBKChlZGSe6Dbjt6
-	 un/OPIuK+yikMa+9H2BpS4Sr4ZGyFM8DWXc0kdVjly5JzCByrJLDBxQU4RvrgeWow1ltF
-	 QALMNKM5BSz4bA1XeCJIAEQgs56kGdDU2oFSzAEB57QEJPRCqY2pyW7H6kkzFh90eLTt/
-	 ENMYkC4HKXO2agqMctszrzGvcB4EUkUzo+39U53m/uyp5QJSSfIv8yoEV50a2T+raxNlg
-	 ew0KOvgD7ZZk6LaVJvNFJ3Wlg4wX1I2JfPXfmAahze7qrgfyTofYHICepxm2GFiqXeA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797303184;
+	h=DMARC-Filter:DKIM-Signature:X-RM-TagInfo:X-RM-SPAM-FLAG:Received:
+	 X-RM-TRANSID:X-RM-TagInfo:X-RM-SPAM-FLAG:Received:X-RM-TRANSID:From:
+	 To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=cankup6tGnZuenM55AAXDdRK4oTOWw1dbCizjRpkEXc=;
+	b=vnPek/PoOfDNyepejbR2BtPnrtsrmItYufuJngK+LeBpkCjnmjk4qJPPsaaeoEgf/f3s
+	 bj25/qys+0Gf4GOoyQ3rfLYtxBMcr8rfJiCsZIXB2ZpKCNF6OU2itEc2rzcIQt4S9I24D
+	 yyVYwTFahaPkcgRM+q2kea3/FDQpLvB4F/fq8EurG9h2dqhpobjsJmwTNmtLLt7kk+xRj
+	 di+zsjSFcbBE/yEblpj0aBym8Ac5wmB/Po4Ft70sQBKTMU6g1jKqmM8XZzkAWdjqiXpgJ
+	 R0GteNRpIyhy+iiJwx2klgRr1GMNRdVl1+2wsNqQbL22Y6S0cn2lC3qRC2fNoRmOWbg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=MkiNAip8;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
-	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5D72D606A31F;
-	Tue, 15 Dec 2026 02:52:50 +0000 (UTC)
+	dmarc=pass header.from=cmss.chinamobile.com;
+	spf=pass smtp.mailfrom=cmss.chinamobile.com;
+	dkim=pass header.d=cmss.chinamobile.com header.i=@cmss.chinamobile.com header.a=rsa-sha256 header.s=default header.b=J2wqgq93;
+	arc=none smtp.remote-ip=111.22.67.139
+Received: from cmccmta6.chinamobile.com (cmccmta6.chinamobile.com [111.22.67.139])
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id D6083606A32D;
+	Tue, 15 Dec 2026 02:53:01 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D6083606A32D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=cmss.chinamobile.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=cmss.chinamobile.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=MkiNAip8
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 87C181F00936;
-	Tue, 15 Dec 2026 02:52:49 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797303170;
-	bh=oj2zs7YpNjut+Fle9NDI2/nVbuq1xcuWOh/20pAlrQ0=;
-	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=MkiNAip8ZVHc66jttC9pBJ9qaGWmhP1H1+islQDDbL+UtiK5l3byzWqub0Auahbh3
-	 rZxLUQuU+l9zOXtDYtHvZGSq6P3RWWqIlqoCQV+FAZCKUfHBSlleYun+Dc4GtPgH5R
-	 tUA95pqlz+kF4cDjZjjD4BWwYAV7ZMbKCXiIh+BoBbI1Fzz4sT2rX3rV5De6zLBGuR
-	 HpB4wECXCbhBqb+ZvyNxj9q4RVxRhWdx1xKo/Sa7byMC0tqGLTFkpikdOTxmzF2DiD
-	 RwBcLuAJ114mQbLLQng6kO9K5TMZTnEOnrIcV/pCezBDHe8fj1mHB32KTY+3R9CAib
-	 VPQWWGIhHXtzA==
-From: netdev-bot+sinfo@kernel.org
-To: Bobby Eshleman <bobbyeshleman@meta.com>
-Cc: Stefan Hajnoczi <stefanha@redhat.com>,
- Stefano Garzarella <sgarzare@redhat.com>,
- "Michael S. Tsirkin" <mst@redhat.com>, Jason Wang <jasowangio@gmail.com>,
- Eugenio =?utf-8?q?P=C3=A9rez?= <eperezma@redhat.com>,
- "David S. Miller" <davem@davemloft.net>, kvm@vger.kernel.org,
- virtualization@lists.linux.dev, netdev@vger.kernel.org,
- linux-kernel@vger.kernel.org, Eric Dumazet <edumazet@kernel.org>,
- Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>
-Subject: Re: [PATCH net] vhost/vsock: do not use SS_UNCONNECTED for sk_state
- in reset_orphans
-Date: Tue, 15 Dec 2026 02:52:49 +0000
-Message-ID: <179730316909.3294.2093993072176788996@kernel.org>
-In-Reply-To: <20261214-vhost-reset-orphans-state-v1-1-97ceb06b193b@meta.com>
-References: <20261214-vhost-reset-orphans-state-v1-1-97ceb06b193b@meta.com>
-Auto-Submitted: auto-generated
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
+	dkim=pass (1024-bit key) header.d=cmss.chinamobile.com header.i=@cmss.chinamobile.com header.a=rsa-sha256 header.s=default header.b=J2wqgq93
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+	d=cmss.chinamobile.com; s=default; l=0;
+	h=from:subject:message-id:to:cc:mime-version;
+	bh=47DEQpj8HBSa+/TImW+5JCeuQeRkm5NMpJWZG3hSuFU=;
+	b=J2wqgq938mlVSc0TEfcHITG8H/W9deyKb0a7W9LC+bW77WcNjILnU5zl1O88p1hU2MaEeoBeTv7ui
+	 z+/KX8tbTiosw7Pt8RKXjuEdPScofsq30hy0Uk1zjjyrk78aV2xTQTeVh2R5li9Fk8ZtmsKaoRQ3wG
+	 Ef7MfaxCQ2TUUAQY=
+X-RM-TagInfo: emlType=0                                       
+X-RM-SPAM-FLAG:00000000
+Received:from spf.mail.chinamobile.com (unknown[10.188.0.87])
+	by rmmx-syy-dmz-app05-12005 (RichMail) with SMTP id 2ee56b20ab89d50-fe7fe;
+	Tue, 15 Dec 2026 10:52:59 +0800 (CST)
+X-RM-TRANSID:2ee56b20ab89d50-fe7fe
+X-RM-TagInfo: emlType=0                                       
+X-RM-SPAM-FLAG:00000000
+Received:from localhost.localdomain (unknown[10.55.1.72])
+	by rmsmtp-syy-appsvr02-12002 (RichMail) with SMTP id 2ee26b20ab88125-95c07;
+	Tue, 15 Dec 2026 10:52:59 +0800 (CST)
+X-RM-TRANSID:2ee26b20ab88125-95c07
+From: tongzhiwei <tongzhiwei@cmss.chinamobile.com>
+To: Jens Axboe <axboe@kernel.dk>,
+	Alasdair Kergon <agk@redhat.com>,
+	Mike Snitzer <snitzer@kernel.org>
+Cc: tongzhiwei@cmss.chinamobile.com,
+	Mikulas Patocka <mpatocka@redhat.com>,
+	Benjamin Marzinski <bmarzins@redhat.com>,
+	Christoph Hellwig <hch@infradead.org>,
+	dm-devel@lists.linux.dev,
+	linux-block@vger.kernel.org,
+	linux-kernel@vger.kernel.org
+Subject: [PATCH] block: warn about and reject a sub-sector discard granularity
+Date: Tue, 15 Dec 2026 10:52:19 +0800
+Message-ID: <20261215025224.1021-1-tongzhiwei@cmss.chinamobile.com>
+X-Mailer: git-send-email 2.45.0.windows.1
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -68,26 +74,115 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+Content-Transfer-Encoding: 8bit
 
-Hi!
+NOTE: this commit is reviewed and worked by LLM and human.
 
-This is an automated message. This series looks like a fix, but its
-commit messages seem to be missing some information:
+NOTE: verified statically only (git apply, checkpatch.pl on top of
+v7.4-rc6); not built or runtime tested.
 
- - How the issue was discovered, e.g. hit in production, hit during
-   development, syzbot report, manual code inspection, LLM or static
-   analysis tool scan.
+A discard granularity smaller than a sector makes no sense: the
+discard alignment calculation divides by the granularity in
+512-byte sectors, so such a value shifts down to zero.
+blk_validate_limits() silently replaces the value, which hides
+the producer bug, so warn about it before the value is replaced.
 
- - Whether the issue was actually triggered, or is only theoretical
-   (e.g. found by LLM and not proven at runtime). If it was triggered
-   please include the symptoms, like the stack trace or kernel messages.
+blk_stack_limits() has no equivalent check:
+dm_calculate_queue_limits() applies the target's io_hints()
+callback to a temporary queue_limits that has never been
+validated and stacks it directly, and that is how the
+sector-unit chunk size of the since-fixed snapshot_io_hints(),
+commit d7216d7be2bb ("dm snapshot: fix discard_granularity unit
+in snapshot_io_hints"), reached the sector division in
+queue_limit_discard_alignment() and crashed with a divide by
+zero.  The bad value is visible only in the intermediate
+limits: blk_stack_limits() takes the maximum of the two
+granularities, so the error would have to be caught there,
+before the intermediate limits are folded into the table limits
+and the value disappears.
 
-Please do not repost the series just to address the above. Instead,
-reply to this email with the missing information, so that reviewers
-can take it into account.
+When blk_stack_limits() returns -EINVAL, dm_calculate_queue_limits()
+must fail the table load instead of printing a warning and
+loading a table whose limits do not reflect the target.  This
+is not a new error path: it already returns -EINVAL when a
+target's device areas are invalid, and both callers,
+dm_setup_md_queue() and dm_swap_table(), propagate any error
+unchanged, so the error reaches the caller of the DM_TABLE_LOAD
+ioctl or of the resume that swaps the table.
 
-*IMPORTANT*: If you do repost (for other reasons) - please include
-the relevant info in the cover letter or commit messages.
+Link: https://lore.kernel.org/r/20261120103040.610-1-tongzhiwei@cmss.chinamobile.com
+
+Signed-off-by: tongzhiwei <tongzhiwei@cmss.chinamobile.com>
+---
+Thanks to Christoph Hellwig for the review and the encouragement
+to work on this issue.
+
+ block/blk-settings.c  | 11 ++++++++++-
+ drivers/md/dm-table.c |  9 ++++++++-
+ 2 files changed, 18 insertions(+), 2 deletions(-)
+
+diff --git a/block/blk-settings.c b/block/blk-settings.c
+--- a/block/blk-settings.c
++++ b/block/blk-settings.c
+@@ -439,6 +439,9 @@
+ 
+ 	lim->max_discard_sectors =
+ 		min(lim->max_hw_discard_sectors, lim->max_user_discard_sectors);
++	WARN_ON_ONCE(lim->discard_granularity &&
++		     lim->discard_granularity < SECTOR_SIZE);
++
+ 
+ 	/*
+ 	 * When discard is not supported, discard_granularity should be reported
+@@ -783,13 +786,19 @@
+  *    ensure alignment with the bottom device. If no compatible sizes
+  *    and alignments exist, -1 is returned and the resulting top
+  *    queue_limits will have the misaligned flag set to indicate that
+- *    the alignment_offset is undefined.
++ *    the alignment_offset is undefined.  If the bottom limits contain
++ *    a value that is invalid outright, -EINVAL is returned without
++ *    touching the top limits.
+  */
+ int blk_stack_limits(struct queue_limits *t, struct queue_limits *b,
+ 		     sector_t start)
+ {
+ 	unsigned int top, bottom, alignment;
+ 	int ret = 0;
++
++	if (WARN_ON_ONCE(b->discard_granularity &&
++			 b->discard_granularity < SECTOR_SIZE))
++		return -EINVAL;
+ 
+ 	t->features |= (b->features & BLK_FEAT_INHERIT_MASK);
+ 
+diff --git a/drivers/md/dm-table.c b/drivers/md/dm-table.c
+--- a/drivers/md/dm-table.c
++++ b/drivers/md/dm-table.c
+@@ -1781,6 +1781,7 @@
+ 	struct queue_limits ti_limits;
+ 	unsigned int zone_sectors = 0;
+ 	bool zoned = false;
++	int r;
+ 
+ 	dm_set_stacking_limits(limits);
+ 
+@@ -1836,7 +1837,13 @@
+ 		 * Merge this target's queue limits into the overall limits
+ 		 * for the table.
+ 		 */
+-		if (blk_stack_limits(limits, &ti_limits, 0) < 0)
++		r = blk_stack_limits(limits, &ti_limits, 0);
++		if (r == -EINVAL) {
++			DMWARN("%s: target '%s' returned invalid queue limits",
++			       dm_device_name(t->md), ti->type->name);
++			return -EINVAL;
++		}
++		if (r < 0)
+ 			DMWARN("%s: adding target device (start sect %llu len %llu) "
+ 			       "caused an alignment inconsistency",
+ 			       dm_device_name(t->md),
+
 -- 
-The evaluation is done by an LLM so it may be wrong, if you think
-that is the case please reply and explain.
+2.43.0
+
+
