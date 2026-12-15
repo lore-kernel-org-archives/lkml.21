@@ -1,95 +1,99 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.215.171
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797335088;
-	b=yax/68aYiVpE/IUDt3JMpOHl0+iXXrXrvcp2iPvTOdzAF5f0Wm2y3TN0PqlW57+aYqDs
-	 YgK3pj29lOOmiyXKYSNUwvXgaXREWIj/N/eLjDuY1pDe83QrMfn2nDqjeJ/wjpwPUdNs8
-	 aGB/sgraENtsAeYAf3vCPgjr2chRTF6mFoDIzI3vKwFIeaGVG1+5E1qzfjvI10l0rUa6F
-	 3f4UO4yspy3l0b370NGed9iVU3kfzw6DT+8T7xEmBY2Z9wXRRuegsIqojhT2R+/8nQAvk
-	 S96aq4A1YNudI2KYyMU7jYHvQ/d/2EAt6kmmdP61HrARaJmjHQUFsn1a/jP2lBYlaCg==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797335088;
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.222.181
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1797335150;
+	b=vtEho+73OTt+OgU4mmCBo+vacJqDAJhAbAePt3gNu4cDT+E65wKN36xsVEX1PG7ah9p8
+	 YLm6T25+8QmEMgC82kn5ygR1tVKmtJpMnAOhWDfuTVrIIBA6uBNUxdxf9ka0iE9nIhm6k
+	 zV7yCHWGWIKIjwn+l542aWnEg3vHYMg93XVvLHGYD1MfYM7OvyZUwscmuKniWo+XF2dyr
+	 Fy+tvV8sFFQUqs1WfZgw//hSJtCXl1QHSQGQr/SJi7OYEl5+H7iNqfBliXB7aA26ZDBX1
+	 3TIYtU2HTK0wxicXuNfJApjg+K5IMm5mv8C56bBzGZCX00T9oCxAtkfpHr4VYXxrEtw==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797335150;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=13i9beLKU+48REGleN52dPjgKoWBI/qz5EXtxDUoEcc=;
-	b=1MBBYZEYMFwn0mw36GGcv6Hj+McBuw3egyGnF93Hajpm14hqpP5e806H9shvKexu/TLZ
-	 fe4DknjvTC742K4w07mQ0wa8YSNc5pBxnqUOXlAhHt33WSyWAyvozgrQdxh/nFZZHXNs4
-	 VzUgotVZLuB74nmHMQ9yeWXZ1QnPUtqK6YJnIzKfn6rR9NyUW8eTEOLxYUMFugmhA0kxg
-	 qlvwN215R0jbnhzYfiqmqATJ959r7oPpEUsiwkXay8Exw3/dZUqnaqLrRzoKiDlOv4SpU
-	 FfWPVeYSIz3Jq0grFABAf5LnCI1aqu4dDakuzePLSSW8yO6kN52zwssI0AQwdGq76Rw==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
+	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
+	 Message-ID:Subject:To:Cc:Content-Type;
+	bh=o2O/UCl95tEX3g0bYogeUucWv/Kc8LykkzCwVRGyYx8=;
+	b=QUO6Ll2IN7tlOrSHurTnSjAay7X5NdMk8ZVKg18rO3Op9eUQU+AxeyShANwYYk9N2iSe
+	 9FTVJUi7WmxGc9VbseuVgwI/+LnyHAZdb210RFhexSYKlJ5OEWhVZu4dfcJsJV1UvTd00
+	 HR1rSOz/pGXZL7vwbvWJCb6bSjuCFDAY62vCnn5Y8oVvwJ12vIsmOwBM962wAyNMEJSie
+	 axg9G15GklsJJ+VUdaSi+G/NIL2Q5r6YMMxsw3TGNowylkY2d/JUVPZCnwyC4V2T4mBpQ
+	 CE0kBhbVz3SEvDzBsdx4aaxL2YoCrWXOUnESe+H/xoagHPX6fPmuBHnrbAftmVc5UjQ==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=gLFATuXg;
-	arc=none smtp.remote-ip=209.85.215.171
-Received: from mail-pg1-f171.google.com (mail-pg1-f171.google.com [209.85.215.171])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=i5yNM5YO;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.222.181
+Received: from mail-qk1-f181.google.com (mail-qk1-f181.google.com [209.85.222.181])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A118E606A689
-	for <linux-kernel@vger.kernel.org>; Tue, 15 Dec 2026 11:44:47 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A118E606A689
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 41DD9606A31F
+	for <linux-kernel@vger.kernel.org>; Tue, 15 Dec 2026 11:45:50 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 41DD9606A31F
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=gLFATuXg
-Received: by mail-pg1-f171.google.com with SMTP id 41be03b00d2f7-ce14e1622d4so261790a12.1
-        for <linux-kernel@vger.kernel.org>; Tue, 15 Dec 2026 03:44:47 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=i5yNM5YO
+Received: by mail-qk1-f181.google.com with SMTP id af79cd13be357-94caa6bc4d1so93704085a.1
+        for <linux-kernel@vger.kernel.org>; Tue, 15 Dec 2026 03:45:49 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1797335149; cv=none;
+        d=google.com; s=arc-20260327;
+        b=RINTvkyrcCZrLlfd/E2JF20jzNyqXfzVWcdr1nbgvMZ4wQ6OEVav4ilTXEBu3sYEKv
+         73duzUlllZitXcZbxgr7qE+S1BuiNerwZbpR9VghVc9sdPalw3ahsoIGD8UUB3EAyk4B
+         GNKsGNBiXgZu7XYorGhUfXbzQZEijhOrRgXPqYa8E/la8w6cCWiGkSyshS3U3qDQn+5e
+         CiftVtgtCYzquG7SGm9kJZv43OieGlFBo7aLkYFa+spwGxxK2kXDZrkWXxK+gi3yA6px
+         I5SH+cZsXuLNumTVMNJJDA6NPnC9WH16Gr5csKJB3hDrJcaHVl4u11bBmVZdv2BMcqmn
+         ByDA==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=cc:to:subject:message-id:date:from:in-reply-to:references
+         :mime-version:dkim-signature;
+        bh=o2O/UCl95tEX3g0bYogeUucWv/Kc8LykkzCwVRGyYx8=;
+        fh=lu6CGIWWagYoTrGyvclL3tDVMx2ZoRJOeJJjxWezsIc=;
+        b=eRq+etXMJS4qmkbQoRBWw7PJs8xS3QuniACeQNfgLC1bFMx/vIgcia7jkWDUumm67q
+         /UMIAshcZ5pp/um1t2kMqHBsFTYG4djGKT2qjUAck/imGaXIBxx+QOeum3Y5Vyj0WgqF
+         27LzyxNcbYciPiXK2IB1GgzXVbnPddK7Qn13l+Fp5gt1PeeVV/BwslcDSXfxIPdQAQ69
+         CZPG+CUoPHzsVi11Rn2MQeMmvMVeKIeAq+ewXJs+Kx2pJXjDfusTztYIGKjecQD3+r0F
+         Ilc82paaW4D2FnsqKJhHSsOJ+kHmOZlgYxQtZg0Uy2UWj9N51NFJQCFGzDQITDA6D+v2
+         GzEA==;
+        darn=vger.kernel.org
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797335087; x=1797939887; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=13i9beLKU+48REGleN52dPjgKoWBI/qz5EXtxDUoEcc=;
-        b=gLFATuXg6wJgbBkUJTZyJ/4jlHHx45pb30aJnLV0waD5xbkRBwgYz1SfJsnOrESa11
-         ttfgPVdMLwYQ6A2KWrC2i9YSefqxmoklprguboOJpWu4XxUdPz5elwbNRxGuqJY8Cn/a
-         SHgLsdSov9WB59CyhbcZfi9RuGVulbzCUjROz+CQf4RRHbSeXDFfby1ECSsSdjLJ45wq
-         dlCX8LuU8O88F8Rtu3begh+rUMYhdQSthtvPjXN0ygrmtQsJj/lQa6fKK5WMNp0s/GfJ
-         +qCyN0FzVsy54WJX4/wvaSTql1QX2mtrmA9nnOCDc0LY8XiIwsy73IooW+RokvyzVRwC
-         z5ug==
+        d=gmail.com; s=20260707; t=1797335149; x=1797939949; darn=vger.kernel.org;
+        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
+         :references:mime-version:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=o2O/UCl95tEX3g0bYogeUucWv/Kc8LykkzCwVRGyYx8=;
+        b=i5yNM5YOTlMrH6+XWDGNhoUeERaKFs+bfIpAytCq7oEaeFuXudFPmmmmXO3MNKUK5m
+         Tc/Hx4hXhx9URM0mfZo7yMkWyxabyJIDEzSnTPePlVKU/BR0d7wkZtN1dpUkIs/xqQPJ
+         MdAL6miA0nYgOOPl9KUb6wtkko0X/t2S3LI/ULx/0BEsgXPXOyco9tPJLcA45DaXacXn
+         /omV1qfUp/IV4UxvCz+02OF8+s88K25drlp287aQwZcm20cQOfwq1dx574d+LQfuvMYo
+         nSqaBDTd+8VrXyhrD9/oCS+MnNj9qSI24S3StSkusM95eGldhhuViE7bxafZNyBUEr3n
+         uMmg==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797335087; x=1797939887;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=13i9beLKU+48REGleN52dPjgKoWBI/qz5EXtxDUoEcc=;
-        b=1cfU+t6RInsVCnundX9g/pmLXooPQBJ7Ep3riJmojBYqM6618ZZek2X5/5F9/BzKtm
-         CRzl0b7oZijvwMcDnCvUY5G0plHrsg849ho9gnspQ7R7iL7KjBOwGTEaRYJ9v+bk9iis
-         Fg4SF3VLil8yOgYjgcgEinWbabYzF93MygXGr6Kksmv6AkioRUvjJHR+QeQPK8qDpNLF
-         C+tMRsHEv2Jbg/T0Din4GDYPqe9YkRipSHEpVX1lBXRWzxWj6pUQCo6hYyo0uVtTMext
-         IrNamy9kij1etHhWEf4yeAdUl/+2HIOuoYBmKfUJQBhD1NzuY4BShoD+znWq78qjZ/8l
-         VR+g==
-X-Forwarded-Encrypted: i=1; AL+hErHmCE2Brm7HCgYwvO641xqxVW66giNfDyH+nqBWVLqmj0AkArbenGI8/GB2Dy6hb5RbGE7WScPahMGJUnU=@vger.kernel.org
-X-Gm-Message-State: AB4q+uF1Z5X8B2yOyYK3EjVdmtnVXnIJsIIi/3Rfgxq1CqGdK2RCwdz2
-	BxTuz69Z8HGUEct+ziZC6F82tKrQ4e1W16Z2rbWeX+KON2DM6dWjYZac
-X-Gm-Gg: AZFdTZdPn2RU2f4EPe38PeQJsT1haxHpXYa5Bl2SAltwnqOjvnLcZfGeIX22OfQHkiG
-	tmUkp292IHKzgzCDp3GKVmlTso+c3spjHiU75yOX51N9o1Pngz+oATgQlbrdHs+yemV/O8dLeeY
-	oEYls7/+RGAXpnRxEoQFsJVs1RQLPXArZMoGGqImFrENagxt+jDoB+KVXhF7IJokB4AdBMACqLL
-	LvparMREqrDKzt+lcHUlkkh9pW8Efebo9VAXL85m3ysljxtXz9lv/6Sz6aSCOwLMx3X6Abu0sW0
-	YSrWOQCMbvqrzycg1YsJPV01Cqgrc2D7xA7O0VL5SfTovmjACt/7SDbaijwX/ZB2E79j1GJ3FTI
-	aVySaopyT/cSKaXeXY1CB7tYg7fUsPYXcDmJXsASzTWs0wDoAZbdIzJg2olb0Yus9Bc5w5UyBju
-	TKmQDrQoogFVKs6MdKBmdQu0/5UPeyn5Ye4M19rD/aUg21w1cBo41H0KLtbIFTyW0yrFu+0fb6u
-	/Zwmq91+TvMnF9BFdN+GGnpJsSPCzQqDaPBq6XGd9i9yJnXrXxT9gsilqJRo4XRpBQ21aqo7c9b
-	G58gEJF2u7qachJO8g/10lJR6eI+dtZN
-X-Received: by 2002:a17:90b:558b:b0:3ab:413:49b6 with SMTP id 98e67ed59e1d1-3b8ea02d6e2mr7856472a91.41.1797335086865;
-        Tue, 15 Dec 2026 03:44:46 -0800 (PST)
-Received: from omarchy ([122.186.156.30])
-        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b934ba4c75sm4676336a91.9.2026.12.15.03.44.43
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Tue, 15 Dec 2026 03:44:46 -0800 (PST)
-From: Vaibhav Chahar <vaibhav.chahar26@gmail.com>
-To: Marius Cristea <marius.cristea@microchip.com>,
-	Jonathan Cameron <jic23@kernel.org>
-Cc: David Lechner <dlechner@baylibre.com>,
-	=?UTF-8?q?Nuno=20S=C3=A1?= <nuno.sa@analog.com>,
-	Andy Shevchenko <andy@kernel.org>,
-	linux-iio@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
-	Vaibhav Chahar <vaibhav.chahar26@gmail.com>
-Subject: [PATCH] iio: adc: mcp3564: Pass new oversampling index into FIELD_PREP()
-Date: Tue, 15 Dec 2026 17:13:47 +0530
-Message-ID: <20261215114347.137106-1-vaibhav.chahar26@gmail.com>
-X-Mailer: git-send-email 2.56.1
+        d=1e100.net; s=20260707; t=1797335149; x=1797939949;
+        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
+         :references:mime-version:x-gm-gg:x-gm-message-state:from:to:cc
+         :subject:date:message-id:reply-to:content-type;
+        bh=o2O/UCl95tEX3g0bYogeUucWv/Kc8LykkzCwVRGyYx8=;
+        b=DHGkCKpn5g9PtGqMPhR3CcnZ/SdV2QHprcXT78cD2CY76DJhhFc5Mv95/qi2U2olgP
+         pQP6BvOgLDlVBoAgm+pFZXsY6n9E8kwiy2YC9CImuzFSnLqy71hZ6gMeQsrMjETyiLie
+         TUGMWgvOZLuIS6O2ttzeqFxv9UgPnc7bEBGRkc3osnWx8NCka7eM2Y1qQkAjVPcOZitC
+         3JEqfIhf4ZvUuM8mrDIyhnKS90/RS9RWM8h4cWz/UWVEwaOfXhTEuET8/F+gXCc9JS8j
+         ok+E/ej2KY/NTS9IyRs86HaX4c8mgyUERIobtLq79k9cVHnORSTLNkSgqOfKQo2eBCdF
+         2Zow==
+X-Forwarded-Encrypted: i=1; AL+hErFzq1SpPUJnY3ydEu/uh+SNqtuUYjSBtMhtHnlQBpfPadzVyVKwn09HmZoTZly+Ld+2Sk9DTi2hRAlK6S4=@vger.kernel.org
+X-Gm-Message-State: AB4q+uEylboMmONoqP0ZQOr281KGBwygpDFB+t83L10VBcM8mxw5TA0U
+	3cebj3kL0bGfCewmYNRqvzznQAOgfSvbMJN5yXWmmPDGwzilZYxbk4CTnrhgg9ckPPOsPzoq8dA
+	WWJyGPVXIqlcrbSySQll3ZDZVrqyIMjo=
+X-Gm-Gg: AZFdTZcgCO5cWncktkg6Wgz2HqWxIxdscrJ9+S3/9BberN8lIY7Xa68SrYkzdOlTunE
+	MTyVPRdaumd8RALdoUg9W78pWCImJy+8hn/mV++4GIdFkJA6R0MzT+2WvNZEt609juNGquJtQlF
+	D83dGkyjuWFS+GQbjWtNw2aM1Io9UIudvtGLThNKDtM/6nesWWwW9ITf7W80PxxHbPwacQ4r2tT
+	Jf5vlrmCeEj1b4BjHmPuA7uTOFJ5CfzoV9UVliDxZv47yZTWgoxUJjRoVKrW1OkM9EuVIB1Qu1i
+	196fDO+f6GGTt8hAOILQqsumO4c8GgvNk/dAntocMwTmPdKTXj56Z0/lK1kPr9VjAuDRE0i5BJi
+	VN7hcEx42JNjrB1xK4lq59JKEcu2VAa9YaakmLRm1p65mf5lSGacP6XdzWw==
+X-Received: by 2002:a05:620a:2ad8:b0:94b:3ed7:1ffa with SMTP id
+ af79cd13be357-94b3ed72709mr1299208685a.51.1797335147833; Tue, 15 Dec 2026
+ 03:45:47 -0800 (PST)
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -99,42 +103,37 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+References: <20261215022235-mutt-send-email-mst@kernel.org> <20261215102308.1054-1-zhaimingbing@cmss.chinamobile.com>
+In-Reply-To: <20261215102308.1054-1-zhaimingbing@cmss.chinamobile.com>
+From: Jia Jia <physicalmtea@gmail.com>
+Date: Tue, 15 Dec 2026 19:45:11 +0800
+X-Gm-Features: Aa3M54rmW63oZdunxn8_Iqqt8Ut_Yk1QYg8Y2juq0mHY9VXd4JKrVJyjyjEJHXA
+Message-ID: <CAJwVaM+ttQm6uobMYucRbSxAXeT6qWRM8+OX3CWqQW42K3_PVQ@mail.gmail.com>
+Subject: Re: [PATCH v3] virtio_console: treat the ports as unplugged after a
+ failed restore
+To: Mingbing Zhai <zhaimingbing@cmss.chinamobile.com>
+Cc: "Michael S. Tsirkin" <mst@redhat.com>, Amit Shah <amit@kernel.org>, 
+	Stjepan Poljak <stjepan.poljak@gmail.com>, Jiaming Fan <fan.jiaming@hotmail.com>, 
+	Arnd Bergmann <arnd@arndb.de>, Rusty Russell <rusty@rustcorp.com.au>, virtualization@lists.linux.dev, 
+	linux-kernel@vger.kernel.org
+Content-Type: text/plain; charset="UTF-8"
 
-In mcp3564_write_raw(), the IIO_CHAN_INFO_OVERSAMPLING_RATIO case
-calculates the new oversampling index in tmp, but passes the old
-cached value adc->oversampling into FIELD_PREP() when updating
-MCP3564_CONFIG1_REG. On the next line, adc->oversampling is updated to
-tmp, leaving the hardware in the previous state.
+Hi Mingbing,
 
-Pass tmp instead of adc->oversampling to FIELD_PREP() so the hardware
-register matches the cached state.
+>
+> Same bug as Jia Jia's April report and the variants in that thread:
+> freeze frees the virtqueues, and a failed restore or an unbind with a
+> port fd open leaves the ports with dangling pointers while the driver
+> stays bound.  v1 was an independent find -- Jiaming Fan's pointer
+> later in this thread was the first we saw of the April series.  I
+> won't post a v4.
+>
+>
 
-Fixes: 33ec3e5fc1ea ("iio: adc: adding support for MCP3564 ADC")
-Signed-off-by: Vaibhav Chahar <vaibhav.chahar26@gmail.com>
----
-Note: Not hardware tested ( Hardware not available ).
-Verified that every other mcp3564_update_8bits() called in the
-driver passes the newly requested value to FIELD_PREP() before
-updating the cached state.
+I just looked at your v3. It is indeed smaller, but it doesn't seem to
+cover the HVC read path or failures before virtcons_restore() is called.
+I saw Sashiko's reply, and its comments on those two cases make sense
+to me.
 
- drivers/iio/adc/mcp3564.c | 3 +--
- 1 file changed, 1 insertion(+), 2 deletions(-)
-
-diff --git a/drivers/iio/adc/mcp3564.c b/drivers/iio/adc/mcp3564.c
-index 494b5d1c13..79ad4d15a8 100644
---- a/drivers/iio/adc/mcp3564.c
-+++ b/drivers/iio/adc/mcp3564.c
-@@ -950,8 +950,7 @@ static int mcp3564_write_raw(struct iio_dev *indio_dev,
- 		mutex_lock(&adc->lock);
- 		ret = mcp3564_update_8bits(adc, MCP3564_CONFIG1_REG,
- 					   MCP3564_CONFIG1_OVERSPL_RATIO_MASK,
--					   FIELD_PREP(MCP3564_CONFIG1_OVERSPL_RATIO_MASK,
--						      adc->oversampling));
-+					   FIELD_PREP(MCP3564_CONFIG1_OVERSPL_RATIO_MASK, tmp));
- 		if (!ret)
- 			adc->oversampling = tmp;
- 		mutex_unlock(&adc->lock);
--- 
-2.56.1
-
+If you have a simpler solution that covers these cases, I'm happy for
+you to take over the fix and submit it under your name.
