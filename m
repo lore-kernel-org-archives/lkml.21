@@ -1,88 +1,88 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=104.30.16.114
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.48
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797359504;
-	b=lpJwDW1hxbSpGt0iJwKGd7FURXB6tNcc4kiKrXcI3AVaN1ck7PBX379qBBP9RgTlV9J+
-	 iskn80bVn6JkHmNacj6l3/yu3vk8PfDtoMMst7YKLTsSNNgfG4MbFjZDuOBuutK9+nrgS
-	 Z8QwKTtnDFYYwiRK1PaxccmSU09qDzliVOYo1kPZ1bLVF7yC27/SvwDAQZwKXbO3puMdH
-	 In7GrcHdA9qqpe/V+e83/nJE2oLzDYT3womyX5tlOoRkbV8I7tbMIVrHuM77O9jgmvf3N
-	 i+1gpHGuIrFlpZP+ZAO21D97hU9xd/hD/HJIlbPEe+oboSbkA7QNCXlb/kW0f9r81Rw==
+	t=1797359526;
+	b=AlsVv2M7RNoYb/coP5lITu89DHLqUxctT5W/Xwd0WtKmMywLWEs792EvOWL2rqtVSRde
+	 muLvSyqve8cJuYaNvmUdaOcsH2QsSXPCyLILv51ht8kDXPgeoTMbAAHufnS0zWkQNN7f2
+	 lkp5ZS2mfd5QtB4bGOA25jZF25Eum9RRYt3i9CHr1mQQeXSTPkHTkr5QagyVVOVhKzc1n
+	 qjrtnIwfiDz74pFueWSoHg1vnvNRhIUxRBCUxI24IRT5tWDWHJ5Em+TBbqtOaKopF8jkm
+	 1V+vvNZeEgjGlBtm96DRHs5nhaLTyT4gLHCnJ6Lo7ampqXtkN8BagMGC7s8kwCrw+mA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797359504;
-	h=DMARC-Filter:DKIM2-Signature:Message-Instance:DKIM-Signature:
-	 DKIM-Signature:Feedback-ID:Received:Message-ID:Content-Type:Date:
-	 Subject:Cc:From:To:Mime-Version:Content-Transfer-Encoding:X-Mailer:
-	 References:In-Reply-To;
-	bh=gkz8EXOwClCEY5MH6vTJnCbnl8okpUHAdeYhMLuPUo8=;
-	b=kSfVSeGPTiiPhGIp21SRSl6eA+3bkK/+ooC3q9a1B+Qj1LgzNV3NAaSPxZLiodJDX19g
-	 IkY/UJ3bIHwu1wBkXmN+/w2FJcc/gyWMMY3zSxpwUGnrgCoe7GaWgU6OuVPhqJC9c5TwC
-	 R/X1LQXbTKAwvR4WKZ/CcsLceCXfSZe2xmjsiPMHltb4hUR54PeSduL7wquV97jlHVz6w
-	 vM/tDXIDhVEYwUxMvddwG3ohgXpGTxUkr2WTcE6PNH1jIJ2+BTIyJHCtHW3PFtPLLlLy0
-	 fUrulpZjLKDhMkkCNNWowDTNHpuC5Cm05Og9bJeYRBnUFeEIl2VZVGq48WgTGz7UcHg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797359526;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 Message-ID:Date:MIME-Version:User-Agent:Subject:To:Cc:References:
+	 Content-Language:From:In-Reply-To:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=FLgHk1ldtlfzjK0J23PDk8y1uh47IQQP9utn6CqFBQk=;
+	b=pkmTzdJ1iBOIogOmeBEwB++AhfLGxQRMYsqmVVUhZ4+L7+M6vqeL6GMA0PW/OjVyALxa
+	 qmI79qDlkSBcpZ7hQCL2IbDm6yKYNqQlAyXcWWXe2hC5r+birDohnZ/8cRzwtFe0KS8ct
+	 vusLSAkYjBLSi8sDy7IYD/O9O8q1Hs+H+dxM8PFgqSJ/qw6Q9vyn5rgOwMQCMg5+arnFU
+	 /NV2KC6rn0GD6hBEAehoOn/Dj8LXiDBBaw39/wO48hzfSR7cD66wm6QI/D1RLXvBWZHJ1
+	 qxIgQrhwmuhE3Z/rESsMM0bQJek87Oj+kNXrSHr4L/oIST4hSKeDXYh5mRA7yMAW3+Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=shangen.org;
-	spf=pass smtp.mailfrom=cf-bounce.shangen.org;
-	dkim=pass header.d=shangen.org header.i=@shangen.org header.a=rsa-sha256 header.s=cf-bounce header.b=VvEohO77;
-	dkim=pass header.d=cloudflare-smtp.net header.i=@cloudflare-smtp.net header.a=rsa-sha256 header.s=cf2024-1 header.b="JmZ64E/F";
-	arc=none smtp.remote-ip=104.30.16.114
-Received: from bg-bbe.cloudflare-smtp.net (bg-bbe.cloudflare-smtp.net [104.30.16.114])
+	dmarc=pass header.from=linaro.org;
+	spf=pass smtp.mailfrom=linaro.org;
+	dkim=pass header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=FT1O9dhK;
+	arc=none smtp.remote-ip=209.85.221.48
+Received: from mail-wr1-f48.google.com (mail-wr1-f48.google.com [209.85.221.48])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 844E1606A31F
-	for <linux-kernel@vger.kernel.org>; Tue, 15 Dec 2026 18:31:43 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 844E1606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=shangen.org
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=cf-bounce.shangen.org
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5BA17606A321
+	for <linux-kernel@vger.kernel.org>; Tue, 15 Dec 2026 18:32:06 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5BA17606A321
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linaro.org
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linaro.org
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=shangen.org header.i=@shangen.org header.a=rsa-sha256 header.s=cf-bounce header.b=VvEohO77;
-	dkim=pass (2048-bit key) header.d=cloudflare-smtp.net header.i=@cloudflare-smtp.net header.a=rsa-sha256 header.s=cf2024-1 header.b=JmZ64E/F
-DKIM2-Signature: i=1; m=1; t=1797359503; d=shangen.org; mf=PGIxYXVrY3E0bm1i
-	NHhremJ5a3NlN3Y1Z3llYjc3d2E0cndoemlicG9kcDNldjVkYnlldnFAY2YtYm91bmNlLnNo
-	YW5nZW4ub3JnPg==; rt=PGxpbnV4LWtlcm5lbEB2Z2VyLmtlcm5lbC5vcmc+; s=cf-bounce:
-	rsa-sha256:LYE/Zx5WJlTk6aGl+WtB6CsFPCqdQvp2t7Dku3kHj32xNVnlTIjSaimT5Cl3oQ+T
-	oilJsok/mqIrsAmrIXCsyQUe4PLzBCqrWlsNErEE3p4wF+nx7b/QjJ2rUj71PL5yE55dcjDN
-	3bhd7mbSj0kEeaZU3N2oMDLtK21XN3bXDan/hsEkXFumjDY94w0mpUN+JQgONvZSr7d/Nk4Y
-	JQs/IPqVeIqCnynOjHqpFRngZhkwfUN7Pn36AbJbjyYuj3XmNUKLprZ0fp3zAjF31M3rf0fw
-	hNNESj62Eo4j07rq5Wirebz+e/aJ2hnD0D3MfjuYTbq1rDsGI118eBsDgAgJ6g==;
-Message-Instance: m=1; h=sha256:vEEJDkINfth2tYgH0kxOFn8g1nrTM9ZrcEk7s2/b
-	fIU=:gkz8EXOwClCEY5MH6vTJnCbnl8okpUHAdeYhMLuPUo8=;
-DKIM-Signature: v=1; a=rsa-sha256; s=cf-bounce; d=shangen.org; c=relaxed/relaxed;
-	h=In-Reply-To:References:To:From:Cc:Subject:Date:Feedback-ID:from:reply-to
-	:resent-date:resent-from:resent-to:resent-cc:list-id:list-help
-	:list-unsubscribe:list-unsubscribe-post:list-subscribe:list-post
-	:list-owner:list-archive:otp-token:otp-token; t=1797359503; x=1797964303; bh=
-	gkz8EXOwClCEY5MH6vTJnCbnl8okpUHAdeYhMLuPUo8=; b=VvEohO77GOS0748SffuFFYSU7Pc
-	6ZJFk0wVX9vRN0uSpcK83TxNF5OrGVrX4psnXgZwMzbEyDbgWIknd6WpLo23r+OXGAFertIuRD9
-	gdOwFsjbKx1m20+E0NQEeNSEfn4PQCTYk/DOhVhrp6yoiJohtrd2Op4J4z3c6pq7foQM2A5OoQo
-	V2t3pJuWusr7tUmKAOUNrBG+hb3qAPI3dFca/VfKw8xCwPz3Ga1hAs4lUEd+p+yuC+Wk6kRgtby
-	qk2IzLczZmYZODqGV6j54eimmrifg0nOj4hVB6kAlrTBKqP/loi7n/TDVjA0nXpw86uv9qRBI1F
-	htEQnvXpEI4ZBiA==;
-DKIM-Signature: v=1; a=rsa-sha256; s=cf2024-1; d=cloudflare-smtp.net; c=relaxed/relaxed;
-	h=In-Reply-To:References:To:From:Cc:Subject:Date:Feedback-ID:from:reply-to
-	:resent-date:resent-from:resent-to:resent-cc:list-id:list-help
-	:list-unsubscribe:list-unsubscribe-post:list-subscribe:list-post
-	:list-owner:list-archive:otp-token:otp-token; t=1797359503; x=1797964303; bh=
-	gkz8EXOwClCEY5MH6vTJnCbnl8okpUHAdeYhMLuPUo8=; b=JmZ64E/F25+y+zTn/bLc0q4wndN
-	55VCzqKOOs9klJlK4cOAL6FvV5utR9urSDmw5jzqDFPgKT6zh3Won6ifuwJLAV9bsvxIaHh3FK8
-	h8Hm/C4AW5QJlJJsGtRRhMJvGLXL1tcPnCsqu/tPl9j0pYNcknRdwMqYVbTzxqZgApEdtAjoLzJ
-	4WlD0whtEzDGA+ZbojfzOUKWXUeiHIYVtkHxn3NO6irU2Wr7eBepYIzD0w1yvkBKeETPNr87eN8
-	v7O8HufXh3BW2D+bAvbwfP0jPSIdHgH0AZ40s1c44lgDOKqOTbRihuHKAiwA+IZXqPSz1fO7vSB
-	TjHtuZ+9qKQ9JHw==;
-Feedback-ID: shangen.org:5:5:Cloudflare
-Received: from authenticated-submission.invalid
-        by mx.cloudflare.net (Cloudflare Email Submission) with ESMTPSA id utcAvMVVTvXF; Tue, 15 Dec 2026 18:31:33 +0000
-Message-ID: <sGMB4t6AHNdu0KLHFrY0tL3oUq97hQdbXF7I@shangen.org>
-Content-Type: text/plain; charset=UTF-8
-Date: Tue, 15 Dec 2026 12:31:33 -0600
-Subject: Re: [PATCH] platform/x86: hp-wmi: Clamp PWM input before narrowing
-Cc: "Krishna Chomal" <krishna.chomal108@gmail.com>, "Suryansh Singh"
- <technosfan14@gmail.com>, "Emre Cecanpunar" <emreleno@gmail.com>,
- =?utf-8?q?K=C3=BCr=C5=9Fat_Abayl=C4=B1?= <hello@kursatabayli.dev>, "Radhey
- Kalra" <radheykalra901@gmail.com>, <platform-driver-x86@vger.kernel.org>,
- <linux-kernel@vger.kernel.org>
-From: "Shang En Sim" <sim@shangen.org>
-To: "Shang En Sim" <sim@shangen.org>, "Hans de Goede" <hansg@kernel.org>,
- =?utf-8?q?Ilpo_J=C3=A4rvinen?= <ilpo.jarvinen@linux.intel.com>
+	dkim=pass (2048-bit key, unprotected) header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=FT1O9dhK
+Received: by mail-wr1-f48.google.com with SMTP id ffacd0b85a97d-48dfc0421d9so905887f8f.1
+        for <linux-kernel@vger.kernel.org>; Tue, 15 Dec 2026 10:32:06 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=linaro.org; s=google; t=1797359525; x=1797964325; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:in-reply-to:from
+         :content-language:references:cc:to:subject:user-agent:mime-version
+         :date:message-id:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=FLgHk1ldtlfzjK0J23PDk8y1uh47IQQP9utn6CqFBQk=;
+        b=FT1O9dhKKiqnQJq+KVZ5KpguLseZNkxPkvyPDqOZXDDmN6ufadTupOxuX0fsWnRzAB
+         yRgWtPOlsXYr1IRQhXH8Sde64/JiFC9NuF2FP4Uflr96zT+pQwLlKmbeJD7d4B8gkDxO
+         NYlFe21QwBn3YDldRak9sUpNVXTxoleidxJ+pS+Jd4n+hKoEOUW5vAMuLJrikKGyD8im
+         Sft0IYY+HtS8e7bGipSJLEJLpuihM/kQTc7I9RSU1f/G9iq9Wk5Azjk1pUBbPbXipTEN
+         o/YJZcYZXKKPtPkYyDPlhjD50hQrhgvMMOcshyWl7PiW26p0MGa2draI3JcWL9eQ9dxW
+         goug==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797359525; x=1797964325;
+        h=content-transfer-encoding:content-type:in-reply-to:from
+         :content-language:references:cc:to:subject:user-agent:mime-version
+         :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=FLgHk1ldtlfzjK0J23PDk8y1uh47IQQP9utn6CqFBQk=;
+        b=GxA3VoswPNde4UAMCpQj8jjaAvMNLBNszkfn/Cz7+MCbdfy049k6Siabpt9v3CJUDB
+         JMnyGVLBpAWRO+5ydKgz0XSzJg8qwf7mHOTADr1s5eRKKkiHzDRMnxxDh4H4jTnd4LXK
+         0xTs+vFknJ582c8Cir7knI0RephVQkvRMIbT1ZLK7yrG8Zu+lWvkZu156o9TJcei2Im2
+         6Qd/bTEgpdYDGo2jOh383iBnbMsHVEZ0WTMWJhFOkFYfF3U1W20rY6h0hezOWOC+paz/
+         sXZfHlca4IiuKXRNVLF69c1RW3Fq7bHJ2/EqXAPDI61ezIUlaPNsvt8mdmKqUG8BuQl7
+         hlWw==
+X-Forwarded-Encrypted: i=1; AL+hErFJtFjHA39PdWotcXYlWpchpUMwDbyEwLSleFiQN8SBXBML/VlEIO0IBJLseiKThq9oaX3BFscFgSLeBSU=@vger.kernel.org
+X-Gm-Message-State: AB4q+uE5mLhUbo040GBwoayHZXP6KpYtUb30dnucUYhDMQGn6z7txxWt
+	T2yiFz23ZwVOFwPFmeCjiwy5/GsehnhGJtTBocFSoOD3kSZs6hom+REX7BYbglL68bU=
+X-Gm-Gg: AZFdTZcZ4+1arSJ86dY+RVjLg4AaF96bodzddiQQ7/7rw2KlZY9DWTESWUNHsotHgMD
+	ml7iVwQuEJZGHqMoSUQ3RrmpLulLj/RjawwD+B2sT8G+utKgZZhhdWgex/oHTPt385SZhxajNf/
+	a4iqdwf1khhPfDD2Jm1PyPOmx9w4Rm++wry1VkCVf1sOegyehpeJGpjl/B7WxWmHbnpW/aiWcza
+	WZyHfkeH9w5D+Nvimfg42MolKBg05QWAljra244SS7f+u4ayKrjcTq9G5cZAu0kjTM3rexwqjUY
+	84goj/W1POW/h5Xe2iNbZkcJhxf6bNouCj4yqvFj2LKEilv1SA+9F0O73bOUTOY9l8xPNduWDQj
+	6cBrzzr/xBC54R4R2xg5IU9OQcm/n+RJ6Cbx7+OxILf2CCi1/zazsDYM5jqhX+BGX6xaUh2XcYL
+	QLMvuIKq9UX7LTyNxl6PuudRX3aIBhH1RH56Ad4Ted9mTzPWCBZXl9UWAiP5kUd5CmwShbz4TMz
+	cdtKt2Glx2mBYYqs8QWD4kFWdI8PEW0YWE4wcPMr1Lb7AtkUHrU1bOVirMgl0wMfMdsBk4g5EwR
+	m8PlnGjO8O7KqjKcvmsFrYx/fq7GF6av2TpFL0XwNR3Tmu+aRDDTUFvg
+X-Received: by 2002:a05:6000:240f:b0:4e9:94b2:7bf2 with SMTP id ffacd0b85a97d-4ea5d84795cmr134980f8f.35.1797359524819;
+        Tue, 15 Dec 2026 10:32:04 -0800 (PST)
+Received: from [192.168.1.183] ([37.18.141.193])
+        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4ea5c7f25a5sm139938f8f.45.2026.12.15.10.32.03
+        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+        Tue, 15 Dec 2026 10:32:04 -0800 (PST)
+Message-ID: <eef5d48c-c7f8-4c3a-8982-10d8ec854e3d@linaro.org>
+Date: Tue, 15 Dec 2026 18:32:03 +0000
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -91,16 +91,146 @@ List-Subscribe: <mailto:linux-kernel+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
-Mime-Version: 1.0
-Content-Transfer-Encoding: quoted-printable
-X-Mailer: aerc 0.22.1
-References: <20261027233512.211524-1-sim@shangen.org>
-In-Reply-To: <20261027233512.211524-1-sim@shangen.org>
+MIME-Version: 1.0
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH] perf: arm_brbe: Freeze on PMU overflow only when kernel
+ branches are recorded
+To: Puranjay Mohan <puranjay12@gmail.com>
+Cc: Leo Yan <leo.yan@arm.com>, Will Deacon <will@kernel.org>,
+ Mark Rutland <mark.rutland@arm.com>, Rob Herring <robh@kernel.org>,
+ Anshuman Khandual <anshuman.khandual@arm.com>,
+ Kunal Pathak <kupathak@meta.com>, Andrii Nakryiko <andrii@kernel.org>,
+ linux-arm-kernel@lists.infradead.org, linux-perf-users@vger.kernel.org,
+ linux-kernel@vger.kernel.org
+References: <20261214143216.238361-1-puranjay@kernel.org>
+ <20261215160228.GI7232@e132581.arm.com>
+ <d1dcd1d6-bb27-411b-b451-724f545d5cde@linaro.org>
+ <CANk7y0jf4LsnJuiUMDD8A8P_vyen+Dr4TUq8xZp0PahMHqHh0Q@mail.gmail.com>
+Content-Language: en-US
+From: James Clark <james.clark@linaro.org>
+In-Reply-To: <CANk7y0jf4LsnJuiUMDD8A8P_vyen+Dr4TUq8xZp0PahMHqHh0Q@mail.gmail.com>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 8bit
 
-Hi Hans and Ilpo,
 
-Could you take a look at this hp-wmi PWM fix when you have a chance?
-I'm happy to address any feedback.
 
-Thanks,
-Shang En Sim
+On 15/12/2026 16:33, Puranjay Mohan wrote:
+> On Tue, Dec 15, 2026 at 4:13 PM James Clark <james.clark@linaro.org> wrote:
+>>
+>>
+>>
+>> On 15/12/2026 16:02, Leo Yan wrote:
+>>> On Mon, Dec 14, 2026 at 06:32:14AM -0800, Puranjay Mohan wrote:
+>>>> BRBCR_ELx.FZP is set for every branch stack event, so the branch records
+>>>> stop at the counter overflow, while the sampled IP and callchain are
+>>>> taken when the interrupt is taken. Branches in between make the newest
+>>>> branch record disagree with the callchain leaf.
+>>>
+>>>> The freeze keeps the overflow handler's branches out of the records,
+>>>> which only matters when EL1/EL2 branches are recorded. With only EL0
+>>>> recording enabled, neither the handler's branches nor the exception into
+>>>> it and the return from it are recorded, since exception and exception
+>>>> return records are only enabled together with kernel branches.
+>>>>
+>>>> Set FZP only when the merged BRBCR value, which is shared by all events
+>>>> on the CPU, enables EL1/EL2 recording.
+>>>
+>>> I agree this improves user-only profiling. The kernel is a prohibited
+>>> region for BRBE, and the PMUv3 driver already leaves PMCR_EL0.FZO clear,
+>>> so counting can continue after overflow. Leaving FZP clear as well lets
+>>> BRBE record branches up to IRQ entry from EL0, consistent with the
+>>> sampled IP and the FP callchain.
+>>>
+>>
+>> Aren't there use cases where you do want it to stop exactly when the
+>> overflow happens though? I thought the whole point of FZP was that there
+>> was less skid, unlike taking the IP from the interrupt handler.
+> 
+> Right, with FZP the branch records stop at the overflow, so the branch
+> stack has less skid than the IP. But the IP and the callchain are still
+> taken at the interrupt, so the sample describes two different points,
+> which is what llvm-profgen rejects.
+> 
+>>
+>> I'm not sure if we can remove this unconditionally. It also makes the
+>> results inconsistent because sometimes its set if someone else is
+>> running a kernel event, and sometimes not, but with no transparency
+>> about which version you are getting.
+>>
+>> Should we not have some kind of opt in option, which then causes other
+>> incompatible events to be rejected?
+>>
+> 
+> That makes sense. Intel has something similar: it clears
+> FREEZE_LBRS_ON_PMI in call-stack mode (to avoid LBR_TOS corruption
+> rather than for consistency), and events with different LBR filters
+> can't be scheduled together.
+> 
+> For v2 I can add an opt-in format bit that leaves FZP clear. Asking for
+> it together with kernel branches would fail at event init, since the
+> handler's own branches would then be recorded. An event with the bit
+> would not be scheduled together with branch events without it, the same
+> way as differing LBR filters on Intel, and a group mixing the two
+> would be rejected at open. Without the bit nothing changes. Does that
+> sound right?
+> 
+
+I think that sounds ok. The only question then is deciding which way 
+should be default. You could argue that FZP unset is a better default, 
+because it fixes issues like you are having. But you could also say that 
+it would be a breaking change to be default because existing users would 
+expect it to be set.
+
+>>>> With FZP clear, BRBE is no longer
+>>>> already paused when the interrupt handler calls brbe_disable(), but the
+>>>> ISB in the PMCR write that follows it still orders the pause before the
+>>>> records are read, so only the comment needs updating.
+>>>>
+>>>> On a Neoverse V3AE system, with system-wide perf record -e br_retired:u
+>>>> -j any,u --call-graph fp, llvm-profgen rejects 76% of the samples as
+>>>> bogus traces with the freeze, and none without it.
+>>>
+>>> A side topic, could llvm-profgen also check the callers if the leaf
+>>> doesn't match? This might help with kernel profiling, where FZP
+>>> stays set.
+> 
+> I think walking the callers would recover the samples where the program
+> made calls after the overflow, but not the ones where it returned from
+> the function the branch stack ends in. Kunal can say more about the
+> llvm-profgen side.
+> 
+>>>
+>>>> Suggested-by: Kunal Pathak <kupathak@meta.com>
+>>>> Signed-off-by: Puranjay Mohan <puranjay@kernel.org>
+>>>
+>>> Seems it is good to add a Fixed tag, as Sashiko suggested.
+>>>
+>>>> @@ -511,6 +511,10 @@ void brbe_enable(const struct arm_pmu *arm_pmu)
+>>>>               }
+>>>>       }
+>>>>
+>>>> +    /* Freeze only if the overflow handler's branches can be recorded */
+>>>> +    if (brbcr & BRBCR_ELx_ExBRE)
+>>>> +            brbcr |= BRBCR_ELx_FZP;
+>>>
+>>> Could we spell out why leave FZP clear for EL0-only recording?
+>>>
+>>>           /*
+>>>            * Set FZP when recording kernel branches to keep the overflow
+>>>            * handler's branches out of the buffer.
+>>>            *
+>>>            * For userspace only recording, leave FZP clear. The kernel is
+>>>            * a prohibited region for BRBE, so recording stops on IRQ entry
+>>>            * from EL0. This keeps the branch history consistent with the
+>>>            * sampled IP.
+>>
+>> I think this doesn't get to the end conclusion:
+>>
+>> "... consistent with the sampled IP, which is taken later when the
+>> interrupt is handled, not when the overflow happened".
+>>
+> 
+> Will do in v2. The comment will tie FZP being clear to the new bit and
+> include the point that the IP is taken later, when the interrupt is
+> handled.
+
