@@ -1,110 +1,111 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=195.135.223.130
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=205.220.168.131
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797346718;
-	b=qQY6CWNBQo2qbCgTBDeNbTrK3u91ysCr5nif/zKxBrAA/o7eXtEW4jYmfX3T1AioQ0tE
-	 k1IowgMjsI/BYW9OEIwYawC5Kmz+BKlndmcmpnb36S2+VHMiNbgEAjgk19N9Prp0zyMN3
-	 msV2NnebjmT4M24fI3Qzs3UHlC7nYWgWdItAFIoUWkJvzXviFY4en6nIRyjUwoih3mF7N
-	 tJAW8KphvHYsgCrPpid+e9vnPUdg0q+Wqp+PJNDk2TGHDmmxSr0FFg9qxT/H0ZC8die36
-	 a4KzwZ8nJqcU4ZqAx3Hqq6Wyj5WPEOwD35Nx0BiraFgM5NcXPK0frNsGr36/WOmq0fw==
+	t=1797346811;
+	b=VcOTJYYN9A5c3n/5ek5kl7G6IuIRcOVFBgwJpj6FvtydrBbmu2FtlDwl/wVvHpAK9OXQ
+	 Z9aKY7zaK35BZZk8AuuQdaPWhD4fHT54OxKCJRumZ9W+/VVJI6cVRq9Elg+RJ/bpDDDxF
+	 uIC7zAw5dparH3vSKhELk9SHuByNUnYQooo1+bIpar+2qHPiJ1ScwUY8mL5zI30Zq4zA+
+	 +ANoVL6QrJsdZBmOROcL37tOkEsIw6I/qTYYOpx91Ia7K5azEo1Cduj5oW5nbHI4JusKg
+	 P8qHt08eXC+oDR+v9sLN7DK4Z01b480d+WwP56roiyIHCQKWBIvznv4t7Llqe5O3y3g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797346718;
-	h=DMARC-Filter:Received:DKIM-Signature:DKIM-Signature:DKIM-Signature:
-	 DKIM-Signature:Received:Received:Received:Date:From:To:Cc:Subject:
-	 Message-ID:References:MIME-Version:Content-Type:Content-Disposition:
-	 In-Reply-To:X-Spamd-Result:X-Rspamd-Action:X-Rspamd-Server:
-	 X-Spam-Score:X-Spam-Level:X-Rspamd-Queue-Id:X-Spam-Flag;
-	bh=huVWHzTjBMQyL249bnR2ZJNDFGici83gSgLalLbVpRA=;
-	b=Nou3Uwim6uIF5m/NFqH+bqGsrbbMZ0CWSpVR15wgZLvterGP3s52CEfxexdfIlw01Xwe
-	 yC95c8sbHNngckpmH+hAahiobaPVDuCkABlgrYG4WdxiCfAM9DwKBWUXI1Ydsp3qrLAyp
-	 VK59gSSIgbtKL/oAGJclcXxX+BzEEivAynE3oXcIWMdJLg3ZIcz3i2uZ1mGo47yGZ//ig
-	 trZUCsfbuOG35UGuOz4Z0PZygARnFwliDH1rzv3v66S+D552be2HrUFal70mHLB8PuHU0
-	 V0f3HjFAXQkekAEeS8QKN02y7ZtqcGvT0lAW6V5TdBgpYY+wCR9q189H43LgOqrNPtA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797346811;
+	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:
+	 DKIM-Signature:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:X-Received:Received:Message-ID:
+	 Date:MIME-Version:User-Agent:Subject:To:Cc:References:
+	 Content-Language:From:In-Reply-To:Content-Type:
+	 Content-Transfer-Encoding:X-Proofpoint-Spam-Details-Enc:
+	 X-Authority-Analysis:X-Proofpoint-Spam-Info:X-Proofpoint-ORIG-GUID:
+	 X-Proofpoint-GUID:X-Proofpoint-Virus-Version:
+	 X-Proofpoint-Spam-Details;
+	bh=deud6xrYGOZjB4kN/aj8xTu4r+mHzGdLkhJvDdrZMc8=;
+	b=CTZDr+jAGQaPn//UqU3SW6wGn5i/QTu7Bw3sh7GyZxR4TROAW5dB+WMokYl2sJ4fxs19
+	 aNC+2dFaX4em1E+ROZ1eALx7oGZCmBgVxF9XqSrDj5zJsfF7CNeITGDRrc3O2VxgJOWR6
+	 uf2x1NQemSlyJ9w33SM/57a1PKIZ5y1jyEtj4BDcBi6dwQBIOy/f2Glt1N+4nt3P9w7Ev
+	 n3o5XU+3nVm9EHEloHQ3xCfeLjzC26u9G77Q1CDoxpCc9LUOTLzOh5HDdaoVBdeeLcHIq
+	 quGrF0P0/sxJjQzGeh72qTsGNPlmnomdDrWkVkbAexiVCsuCb3BXkLau/dKPFCu52dw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=none header.from=suse.cz;
-	spf=pass smtp.mailfrom=suse.cz;
-	dkim=pass header.d=suse.cz header.i=@suse.cz header.a=rsa-sha256 header.s=susede2_rsa header.b=dJGc07kr;
-	dkim=pass header.d=suse.cz header.i=@suse.cz header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=1T9pSbdE;
-	dkim=pass header.d=suse.cz header.i=@suse.cz header.a=rsa-sha256 header.s=susede2_rsa header.b=aQM6tT+z;
-	dkim=neutral header.d=suse.cz header.i=@suse.cz header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=y6aO3qJq;
-	arc=none smtp.remote-ip=195.135.223.130
-Received: from smtp-out1.suse.de (smtp-out1.suse.de [195.135.223.130])
+	dmarc=pass header.from=oss.qualcomm.com;
+	spf=pass smtp.mailfrom=oss.qualcomm.com;
+	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=dwOORGVS;
+	dkim=pass header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=YfhwmlIJ;
+	arc=none smtp.remote-ip=205.220.168.131
+Received: from mx0a-0031df01.pphosted.com (mx0a-0031df01.pphosted.com [205.220.168.131])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B2FE1606A31F
-	for <linux-kernel@vger.kernel.org>; Tue, 15 Dec 2026 14:58:37 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B2FE1606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=suse.cz
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=suse.cz
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 119E2606A31F
+	for <linux-kernel@vger.kernel.org>; Tue, 15 Dec 2026 15:00:10 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 119E2606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.qualcomm.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oss.qualcomm.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=suse.cz header.i=@suse.cz header.a=rsa-sha256 header.s=susede2_rsa header.b=dJGc07kr;
-	dkim=pass header.d=suse.cz header.i=@suse.cz header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=1T9pSbdE;
-	dkim=pass (1024-bit key) header.d=suse.cz header.i=@suse.cz header.a=rsa-sha256 header.s=susede2_rsa header.b=aQM6tT+z;
-	dkim=neutral header.d=suse.cz header.i=@suse.cz header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=y6aO3qJq
-Received: from imap1.dmz-prg2.suse.org (imap1.dmz-prg2.suse.org [IPv6:2a07:de40:b281:104:10:150:64:97])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature RSA-PSS (4096 bits) server-digest SHA256)
-	(No client certificate requested)
-	by smtp-out1.suse.de (Postfix) with ESMTPS id DEC5A22764;
-	Tue, 15 Dec 2026 14:58:26 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=suse.cz; s=susede2_rsa;
-	t=1797346707; h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
-	 mime-version:mime-version:content-type:content-type:
-	 in-reply-to:in-reply-to:references:references;
-	bh=huVWHzTjBMQyL249bnR2ZJNDFGici83gSgLalLbVpRA=;
-	b=dJGc07krHvRWjYh0Cwfa41z/2z133uNmI5EmQCz4VCgaFihtGUqkCZKtUphnidHTOJDNkf
-	QXsFNXgYcKCMo69cz6TrlaefdDkyim76arKqHJyJqiMUM2t7pPAJ3xDJVYIueIoR+KNS79
-	kW6aomWN3ZOhZkpc7JOKeFAwIfpoEUA=
-DKIM-Signature: v=1; a=ed25519-sha256; c=relaxed/relaxed; d=suse.cz;
-	s=susede2_ed25519; t=1797346707;
-	h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
-	 mime-version:mime-version:content-type:content-type:
-	 in-reply-to:in-reply-to:references:references;
-	bh=huVWHzTjBMQyL249bnR2ZJNDFGici83gSgLalLbVpRA=;
-	b=1T9pSbdE8nivV1wqxkkucFahTLfxCwqJ4sMJpwbI3WSUXYwXu6BiAsbzsmkQtwX8l1DR1m
-	0UvGcdazi5ItZvCw==
-Authentication-Results: smtp-out1.suse.de;
-	dkim=pass header.d=suse.cz header.s=susede2_rsa header.b=aQM6tT+z;
-	dkim=pass header.d=suse.cz header.s=susede2_ed25519 header.b=y6aO3qJq
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=suse.cz; s=susede2_rsa;
-	t=1797346706; h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
-	 mime-version:mime-version:content-type:content-type:
-	 in-reply-to:in-reply-to:references:references;
-	bh=huVWHzTjBMQyL249bnR2ZJNDFGici83gSgLalLbVpRA=;
-	b=aQM6tT+zEzCZ7rlpGUtFQRXKZ89Lpt8fR6tpCtzEFvGXJiVeufB943v67K6q0YQPmDOi4x
-	nnV0dY45kgZhw83+poVhsFE994BTCUdlZsLEXQVIMB8CzAz0LqTaMp3YXX2odFrKyF17Dl
-	Dkoq3j0BZQOXi22z2yURrV6D0gQqoNQ=
-DKIM-Signature: v=1; a=ed25519-sha256; c=relaxed/relaxed; d=suse.cz;
-	s=susede2_ed25519; t=1797346706;
-	h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
-	 mime-version:mime-version:content-type:content-type:
-	 in-reply-to:in-reply-to:references:references;
-	bh=huVWHzTjBMQyL249bnR2ZJNDFGici83gSgLalLbVpRA=;
-	b=y6aO3qJqoYqwn8Uj2G2O0YNNyXLNDBa1m2pZNjAUjSsZHz8iXos61WzZzQ+xjOqM4unzB0
-	LY7EgJnOGM1jayAA==
-Received: from imap1.dmz-prg2.suse.org (localhost [127.0.0.1])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature RSA-PSS (4096 bits) server-digest SHA256)
-	(No client certificate requested)
-	by imap1.dmz-prg2.suse.org (Postfix) with ESMTPS id A3F9013408;
-	Tue, 15 Dec 2026 14:58:26 +0000 (UTC)
-Received: from dovecot-director2.suse.de ([2a07:de40:b281:106:10:150:64:167])
-	by imap1.dmz-prg2.suse.org with ESMTPSA
-	id Iw0gJJJVIWtvfAAAD6G6ig
-	(envelope-from <jack@suse.cz>); Tue, 15 Dec 2026 14:58:26 +0000
-Received: by quack.suse.cz (Postfix, from userid 1000)
-	id 3E8BC11EA37; Tue, 15 Dec 2026 15:58:26 +0100 (CET)
-Date: Tue, 15 Dec 2026 15:58:26 +0100
-From: Jan Kara <jack@suse.cz>
-To: pavee.zheng@gmail.com
-Cc: Alexander Viro <viro@zeniv.linux.org.uk>, 
-	Christian Brauner <brauner@kernel.org>, Jan Kara <jack@suse.cz>, Tejun Heo <tj@kernel.org>, 
-	Baokun Li <libaokun@linux.alibaba.com>, Liz Fong-Jones <lizf@honeycomb.io>, 
-	linux-fsdevel@vger.kernel.org, cgroups@vger.kernel.org, linux-kernel@vger.kernel.org
-Subject: Re: [PATCH] writeback: pin bdi in inode_switch_wbs_work_fn() for
- root wb
-Message-ID: <vvijyq5e45g5bpljsxq3bpgx7mlcwmgyohrqurcw3b57ucjd76@f3mwcnxd2fj3>
-References: <20261212-writeback-pin-bdi-root-wb-v1-1-7d677ac2f421@gmail.com>
+	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=dwOORGVS;
+	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=YfhwmlIJ
+Received: from pps.filterd (m0279865.ppops.net [127.0.0.1])
+	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BFD1fvP867153
+	for <linux-kernel@vger.kernel.org>; Tue, 15 Dec 2026 15:00:10 GMT
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
+	cc:content-transfer-encoding:content-type:date:from:in-reply-to
+	:message-id:mime-version:references:subject:to; s=qcppdkim1; bh=
+	deud6xrYGOZjB4kN/aj8xTu4r+mHzGdLkhJvDdrZMc8=; b=dwOORGVSb3IXij6g
+	eHSXoShHJQPzWs+pCqy2UjXelNcX63NgrvOhxTlQUKb/Al7cWgGQGZmkcyFz7Oqq
+	PTcR8+xHuBy0BkecB1Cfm3AbcwDhG01UUa1KrPM9MskJS+AfK5oG3WBr9J3kR3lF
+	vE/R/z4DndvcRJ+X8Pdk+nmaqTThJOJ2RyvqVRzKADElSxm/JFWzNPGyX01QITqm
+	l7xzq5S8chwTPPSO/on7RlHoDIiKlqwXjGihKmWpN0PCrvH10Yy7FhBwhH+pyAde
+	ULeatXmknhM9/EE9l+wqnd/whAbI0DwonGbCTCIe5j2ICiP3OZUcz9V8o8nG9qiz
+	tQJw0A==
+Received: from mail-qt1-f200.google.com (mail-qt1-f200.google.com [209.85.160.200])
+	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jjyh0aefc-1
+	(version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
+	for <linux-kernel@vger.kernel.org>; Tue, 15 Dec 2026 15:00:10 +0000 (GMT)
+Received: by mail-qt1-f200.google.com with SMTP id d75a77b69052e-55ece5baa1eso1002341cf.1
+        for <linux-kernel@vger.kernel.org>; Tue, 15 Dec 2026 07:00:10 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=oss.qualcomm.com; s=google; t=1797346809; x=1797951609; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:in-reply-to:from
+         :content-language:references:cc:to:subject:user-agent:mime-version
+         :date:message-id:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=deud6xrYGOZjB4kN/aj8xTu4r+mHzGdLkhJvDdrZMc8=;
+        b=YfhwmlIJrdEfspGg48kIvmUoDBcxV/Zp4rSyxoMhKkN7v13Quro07jZUAwSBy3IYZi
+         xZWQ/4kV9xNnJ+Gazdp/JZSnflIBuipXr8jLcn6gxHIYyVSJpxRR3Q9tH1O/H6zfofsA
+         LYsQtB9rVyxWgADAUuExY362gLeamLi7HXp+wNEnxn6JZFW9r1AFbPYBX4m4Ku+oahDw
+         6jf1psm98Yr1OBqNDwUf6O1FfQkkdFI+jTlFS7xn77+alD77fn5wao2fGPxA6g5Y/xb6
+         +vX5K24LyZGx5RjT+sFf39YQNKilt15hVVEgKm6A95jhH4c/Hpk1ItFWi9QKI2kYDUKG
+         iEew==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797346809; x=1797951609;
+        h=content-transfer-encoding:content-type:in-reply-to:from
+         :content-language:references:cc:to:subject:user-agent:mime-version
+         :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=deud6xrYGOZjB4kN/aj8xTu4r+mHzGdLkhJvDdrZMc8=;
+        b=J7tm6w9ITM60dc8jeH8LLbBqvTawq17a/Pdxs0R/GumiG2sKIOcjD5MWa6/g5R6Wk0
+         vM9E3V+1ZywPdn0fC303endbxOwUptOPocPep2zUEXzr7ArRXDGDUbButpTxZNQVS3sF
+         jCjLb3F52zTBqNbW6q+lWWppbvKIlIY+84j34+LWmUqgzcxDQ5XpwZd0DRbM8jCbxnG6
+         D+ULbeBaUXxrx7pTIsgDR5vWN8o2nd0vbdWN32W+4EEbg2bzqDuMIgkOBn3Z4HYlqf/7
+         O2TeNVaAd7+iqivWP6eprSf1oT/zUWfvWoxScl3d5cBj6ogJXcHLuUfliQYjiSGVQyFx
+         tWKA==
+X-Forwarded-Encrypted: i=1; AL+hErGG0spSK/29DfK3Uaj2SUfGouCCu4XBRizF2mdgJ8YCj8VIcSlSOTNzwBP9UsftFMQQbw2voAdWef2zVpc=@vger.kernel.org
+X-Gm-Message-State: AB4q+uGgz6Wj5wWmVUcCt6G4RFgJprc/AadgYdBg9G77Rhmg0ZkBgo4o
+	mrhtlkQSUAb3cdun8rf3H4JIIHvEfYLqwiE6fxt/4wFInvIQ0L4CEc79X2akqAR81PPVLSDpvSm
+	4OK+sXbYK4bUZiHXxQeFuL1ED69eYjLyHnpj7XfJsklLjdmhHvGG2aRUADajH193GXqk=
+X-Gm-Gg: AZFdTZeqRaCXrjwiVcYDknlc35bMIyPd6Koq86eJSXdXtg10bgi6zOXt+gtcvNk4dEh
+	yMiMuzO0LyIsyY4eTPBkWw2pPVGcy3iUBRt89ibbc0iPQfosckCCdBJ/nGK7+FiNoSwD2lutM4f
+	b2P5Ex8YrXjps4xAZOPDZbRxtrQTF7u/j69qI5Kqfrw17XoBNnFwZcEo+UFOuncWvp+pzRAOnrn
+	1ZQpQ6dGYZ0DO8yC1VJD/61iGAYO4uCUdL8MP5QZ6oD/5kdbk4ektaCNI09ldrOgnGrzSQJ/YtC
+	MO/XQbN84QyhDdgQ6l4oc4A85KkGwTpn1lW1OxPYGipIUJKJ7EG3Glaq4xS5RaMw5s2TaoV1Psc
+	199iuSEWeI5wzafC+bqMrBnLohLJtCA40GfQhH56S4HpEWvuEw+YScTH/6+49YqyZWKSbnTQ=
+X-Received: by 2002:a05:622a:a982:20b0:55c:c4:1f20 with SMTP id d75a77b69052e-55e9fd0e90bmr240267571cf.4.1797346808841;
+        Tue, 15 Dec 2026 07:00:08 -0800 (PST)
+X-Received: by 2002:a05:622a:a982:20b0:55c:c4:1f20 with SMTP id d75a77b69052e-55e9fd0e90bmr240266021cf.4.1797346808054;
+        Tue, 15 Dec 2026 07:00:08 -0800 (PST)
+Received: from [192.168.226.72] ([178.235.128.140])
+        by smtp.gmail.com with ESMTPSA id 4fb4d7f45d1cf-6c8064d77c4sm756132a12.30.2026.12.15.07.00.03
+        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+        Tue, 15 Dec 2026 07:00:07 -0800 (PST)
+Message-ID: <bf747ea2-a53e-43ec-95bb-a0fe7791fdc6@oss.qualcomm.com>
+Date: Tue, 15 Dec 2026 16:00:02 +0100
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -114,156 +115,77 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261212-writeback-pin-bdi-root-wb-v1-1-7d677ac2f421@gmail.com>
-X-Spamd-Result: default: False [-11.51 / 50.00];
-	SUSE_INTERNAL_BYPASS(-9.00)[];
-	BAYES_HAM(-3.00)[100.00%];
-	SUSPICIOUS_RECIPS(1.50)[];
-	NEURAL_HAM_LONG(-1.00)[-1.000];
-	MID_RHS_NOT_FQDN(0.50)[];
-	NEURAL_HAM_SHORT(-0.20)[-1.000];
-	R_DKIM_ALLOW(-0.20)[suse.cz:s=susede2_rsa,suse.cz:s=susede2_ed25519];
-	MIME_GOOD(-0.10)[text/plain];
-	MX_GOOD(-0.01)[];
-	RCVD_TLS_LAST(0.00)[];
-	DKIM_SIGNED(0.00)[suse.cz:s=susede2_rsa,suse.cz:s=susede2_ed25519];
-	RCVD_COUNT_THREE(0.00)[3];
-	RBL_SPAMHAUS_BLOCKED_OPENRESOLVER(0.00)[2a07:de40:b281:104:10:150:64:97:from];
-	FREEMAIL_TO(0.00)[gmail.com];
-	MIME_TRACE(0.00)[0:+];
-	ARC_NA(0.00)[];
-	TO_MATCH_ENVRCPT_ALL(0.00)[];
-	FREEMAIL_ENVRCPT(0.00)[gmail.com];
-	DKIM_TRACE(0.00)[suse.cz:+];
-	DNSWL_BLOCKED(0.00)[2a07:de40:b281:104:10:150:64:97:from];
-	FROM_EQ_ENVFROM(0.00)[];
-	FROM_HAS_DN(0.00)[];
-	TO_DN_SOME(0.00)[];
-	RCPT_COUNT_SEVEN(0.00)[10];
-	TAGGED_RCPT(0.00)[];
-	RECEIVED_SPAMHAUS_BLOCKED_OPENRESOLVER(0.00)[2a07:de40:b281:106:10:150:64:167:received];
-	MISSING_XM_UA(0.00)[];
-	RCVD_VIA_SMTP_AUTH(0.00)[];
-	DBL_BLOCKED_OPENRESOLVER(0.00)[suse.com:email,imap1.dmz-prg2.suse.org:helo,imap1.dmz-prg2.suse.org:rdns,suse.cz:dkim]
-X-Rspamd-Action: no action
-X-Rspamd-Server: rspamd2.dmz-prg2.suse.org
-X-Spam-Score: -11.51
-X-Spam-Level: 
-X-Rspamd-Queue-Id: DEC5A22764
-X-Spam-Flag: NO
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH v2 05/17] drm/msm/a6xx: Clarify RPMH dependency vote
+ variable names
+To: Akhil P Oommen <akhilpo@oss.qualcomm.com>,
+        Rob Clark <robin.clark@oss.qualcomm.com>, Sean Paul <sean@poorly.run>,
+        Konrad Dybcio <konradybcio@kernel.org>,
+        Dmitry Baryshkov <lumag@kernel.org>,
+        Abhinav Kumar <abhinav.kumar@linux.dev>,
+        Jessica Zhang <jesszhan0024@gmail.com>,
+        Marijn Suijten <marijn.suijten@somainline.org>,
+        David Airlie <airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>,
+        Jordan Crouse <jordan@cosmicpenguin.net>,
+        Maarten Lankhorst <maarten.lankhorst@linux.intel.com>,
+        Maxime Ripard <mripard@kernel.org>,
+        Thomas Zimmermann <tzimmermann@suse.de>, Rob Herring <robh@kernel.org>,
+        Krzysztof Kozlowski <krzk+dt@kernel.org>,
+        Conor Dooley <conor+dt@kernel.org>,
+        Bjorn Andersson <andersson@kernel.org>,
+        Abel Vesa <abelvesa@kernel.org>, Stephen Boyd <sboyd@kernel.org>,
+        Brian Masney <bmasney+clk@redhat.com>,
+        Jerome Brunet <jbrunet+clk@baylibre.com>,
+        Taniya Das <taniya.das@oss.qualcomm.com>,
+        Dongfang Zhao <dongfang.zhao@oss.qualcomm.com>,
+        Mukesh Ojha <mukesh.ojha@oss.qualcomm.com>
+Cc: linux-arm-msm@vger.kernel.org, dri-devel@lists.freedesktop.org,
+        freedreno@lists.freedesktop.org, linux-kernel@vger.kernel.org,
+        devicetree@vger.kernel.org, linux-clk@vger.kernel.org,
+        Bjorn Andersson <bjorn.andersson@oss.qualcomm.com>
+References: <20261215-hawi-gpu-v2-0-25da554ab8bb@oss.qualcomm.com>
+ <20261215-hawi-gpu-v2-5-25da554ab8bb@oss.qualcomm.com>
+Content-Language: en-US
+From: Konrad Dybcio <konrad.dybcio@oss.qualcomm.com>
+In-Reply-To: <20261215-hawi-gpu-v2-5-25da554ab8bb@oss.qualcomm.com>
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 7bit
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjE1MDA1OSBTYWx0ZWRfX1oYpt2iEAew9
+ UKnCxsMdtSf6ulfalVhPTJGcM4rLeUVohzLnxNOUGSlsLaMve1/JqzliwC+Q0HHVRnF+4S4uoIS
+ 0TLhnCD6nISqT0YkkmpqeJY79O9M1jWk1OPFv/kgjqAu3lYx5MzbsIzK02woZxD3pJlAP6XRmg1
+ pE42p1lXdSncufeogThPgAPltczOI3LQfXjnjog9yP0WzkM0c1/RoaIc/xyu7Pm8pTdiT2ntFs5
+ o4P+ANs2QNtkOYwiCG5rZ53lYBKmMHBM79gKx0HoRHxWsCHi+cMv1G9RWqkBq0Lgx9umHs6DPUJ
+ h/DV4WcTOrptnLMRTalsM2+58lyyatpzowKnvTq1pqtnN/se7L7JzAkz/gfdGivY4IhXZ7cr8iM
+ +g30BNAjNBMvvNrhgVLtb9JmJ7m8ofTKex5+cu+v6V+Xv/Yy7gWymbZjpnGDfp0ckYmrU9DU3D1
+ oC/twPYSaajIdjCh0HQ==
+X-Authority-Analysis: v=2.4 cv=TdwDJhQh c=1 sm=1 tr=0 ts=6b2155fa cx=c_pps
+ a=JbAStetqSzwMeJznSMzCyw==:117 a=PRfkaYvzSr8QmIIGAkY2Sg==:17
+ a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10 a=s4-Qcg_JpJYA:10
+ a=VkNPw1HP01LnGYTKEx00:22 a=u7WPNUs3qKkmUXheDGA7:22 a=Um2Pa8k9VHT-vaBCBUpS:22
+ a=EUspDBNiAAAA:8 a=HSqLHJRYVueDq9Qs-28A:9 a=QEXdDO2ut3YA:10
+ a=uxP6HrT_eTzRwkO_Te1X:22
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjE1MDA1OSBTYWx0ZWRfX7j1BceYzq8Je
+ xzV1+wAfPoKaUPylLj5Pak33vNMtRfunR1MfyxnSYi+hMlfKdIAgR8w9HF9UypGUYAsUtVKBK+r
+ roggmxKAVsBy8XVcgoKb4hwPzFpaVKM=
+X-Proofpoint-ORIG-GUID: Tvb6MwG-GAYkU6Hku-bO2TZMupLf77sk
+X-Proofpoint-GUID: Tvb6MwG-GAYkU6Hku-bO2TZMupLf77sk
+X-Proofpoint-Virus-Version: vendor=baseguard
+ engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
+ definitions=2026-12-15_02,2026-12-14_01,2025-10-01_01
+X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
+ malwarescore=0 priorityscore=1501 adultscore=0 spamscore=0 bulkscore=0
+ impostorscore=0 clxscore=1015 phishscore=0 suspectscore=0 lowpriorityscore=0
+ classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
+ reason=mlx scancount=1 engine=8.22.0-2612040000 definitions=main-2612150059
 
-On Sat 12-12-26 23:08:06, Pavee Zheng via B4 Relay wrote:
-> From: Pavee Zheng <pavee.zheng@gmail.com>
+On 12/15/26 2:30 PM, Akhil P Oommen wrote:
+> Use mx_count, mx_index, gx_index and bx_index to make each rail's table
+> entry count and corner index explicit when building dependency votes.
+> This makes the complex dependency vote logic easier to follow.
 > 
-> Commit 31c1d19ead2c ("writeback: use a per-sb counter to drain inode wb
-> switches at umount") replaced flush_workqueue(isw_wq) in
-> cgroup_writeback_umount() with a per-sb counter drained via
-> cgroup_writeback_unpin(sb).  However, process_inode_switch_wbs() calls
-> cgroup_writeback_unpin(sb) before calling wb_put(new_wb), and
-> inode_switch_wbs_work_fn() subsequently calls wb_put(new_wb).
-> 
-> For non-root cgwbs, inode_switch_wbs_work_fn() grabs a percpu_ref on
-> new_wb via wb_get(new_wb), which pins new_wb->bdi until
-> cgwb_release_workfn() drops it.  For the root writeback (&bdi->wb),
-> wb->refcnt is unused, so wb_get() and wb_put() do not keep bdi alive
-> (while wb_put() still dereferences wb->bdi).  Once
-> cgroup_writeback_unpin(sb) wakes umount, generic_shutdown_super() can
-> unregister and free bdi via bdi_put(sb->s_bdi) -> release_bdi() ->
-> kfree(bdi) before process_inode_switch_wbs() and
-> inode_switch_wbs_work_fn() finish accessing &bdi->wb:
-> 
->   BUG: KASAN: slab-use-after-free in inode_switch_wbs_work_fn+0xf9c/0x1330
->   Read of size 8 at addr ffff00000c632068 by task kworker/0:2/67
->   Workqueue: inode_switch_wbs inode_switch_wbs_work_fn
->   Call trace:
->    __asan_load8
->    inode_switch_wbs_work_fn
->    process_one_work
->   Freed by task 93:
->    kfree
->    release_bdi
->    bdi_put
->    generic_shutdown_super
->    kill_anon_super
->    btrfs_kill_super
-> 
-> In inode_switch_wbs_work_fn(), when new_wb is &bdi->wb and list is
-> non-empty (at which point every queued isw still holds
-> cgroup_writeback_pin(sb) and pinned inodes referencing a non-root
-> old_wb, keeping bdi alive), pin bdi directly with bdi_get() instead of
-> wb_get(), and drop it with bdi_put() after processing all items.
-> 
-> Fixes: 31c1d19ead2c ("writeback: use a per-sb counter to drain inode wb switches at umount")
-> Cc: stable@vger.kernel.org
-> Signed-off-by: Pavee Zheng <pavee.zheng@gmail.com>
-
-Ho, hum, ok. I was thinking about it and yes, I think grabbing the bdi ref
-is the cleanest way out of this. But I just wouldn't bother with the
-conditional and do bdi_get() / bdi_put() unconditionally with a comment
-that this keeps root wb alive as well.
-
-								Honza
-
-> diff --git a/fs/fs-writeback.c b/fs/fs-writeback.c
-> index 15260cf2a29b..af2e2bf3e0d3 100644
-> --- a/fs/fs-writeback.c
-> +++ b/fs/fs-writeback.c
-> @@ -593,7 +593,9 @@ void inode_switch_wbs_work_fn(struct work_struct *work)
->  	struct bdi_writeback *new_wb = container_of(work, struct bdi_writeback,
->  						    switch_work);
->  	struct inode_switch_wbs_context *isw, *next_isw;
-> +	struct backing_dev_info *bdi;
->  	struct llist_node *list;
-> +	bool is_root;
->  
->  	list = llist_del_all(&new_wb->switch_wbs_ctxs);
->  	/*
-> @@ -603,11 +605,18 @@ void inode_switch_wbs_work_fn(struct work_struct *work)
->  	if (WARN_ON_ONCE(!list))
->  		return;
->  
-> +	bdi = new_wb->bdi;
-> +	is_root = (new_wb == &bdi->wb);
-> +
->  	/*
->  	 * Grab our reference to wb so that it cannot get freed under us
-> -	 * after we process all the isw items.
-> +	 * after we process all the isw items.  For the root wb, wb_get()
-> +	 * is a no-op, so pin its parent bdi directly instead.
->  	 */
-> -	wb_get(new_wb);
-> +	if (is_root)
-> +		bdi_get(bdi);
-> +	else
-> +		wb_get(new_wb);
->  	/*
->  	 * In addition to synchronizing among switchers, I_WB_SWITCH
->  	 * tells the RCU protected stat update paths to grab the i_page
-> @@ -619,7 +628,11 @@ void inode_switch_wbs_work_fn(struct work_struct *work)
->  
->  	llist_for_each_entry_safe(isw, next_isw, list, list)
->  		process_inode_switch_wbs(new_wb, isw);
-> -	wb_put(new_wb);
-> +
-> +	if (is_root)
-> +		bdi_put(bdi);
-> +	else
-> +		wb_put(new_wb);
->  }
->  
->  static bool inode_prepare_wbs_switch(struct inode *inode,
-> 
+> Signed-off-by: Akhil P Oommen <akhilpo@oss.qualcomm.com>
 > ---
-> base-commit: 0ca54c94c5b1c4280fe344ac848faec1e425f095
-> change-id: 20261212-writeback-pin-bdi-root-wb-14e1e7fe5f30
-> 
-> Best regards,
-> --  
-> Pavee Zheng <pavee.zheng@gmail.com>
-> 
-> 
--- 
-Jan Kara <jack@suse.com>
-SUSE Labs, CR
+
+Reviewed-by: Konrad Dybcio <konrad.dybcio@oss.qualcomm.com>
+
+Konrad
