@@ -1,75 +1,71 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.198.163.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=194.117.254.33
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797345236;
-	b=Skfm3mrULRMu0RR6XkDlaM3NMCy/37kgbipL8T5OpdaNoGqNWYkWjZ5oCyqbzfsQZeLy
-	 fEOsVLyX2/gtNcHIt3KG+0yn+Y58GxsZ6W5nXTEbD7mLi2UN7y9Pw/XNnXWVZLdG9nsOx
-	 cPF+R3PKwpuD1A2BzpBCv/znOnd23WluKeeK1C/FQ1ClAR2CbXBZcJwOy2zhxOuhf5W7r
-	 LqblkQQnb4KKI+5dfp33zuWdafsK1YVeCJA2uyU6WEzrUv+0Kza9AOWAPzMkiYMFkrLkC
-	 VcaMTXHCoYulTxTNQYk4Lv1CLZiHdb0RHoa1JK2566zCWXpCR7q+QAZLTejrJAYYmLA==
+	t=1797345268;
+	b=gt73WM6RbNkgo54MgjxPCjO3K7ZLiOULmFlUYgtoz+hJCczZdJUtrlkFqfzznP06gez0
+	 3+wNVVNv7YV4yBum5t2sm5ppRid//miU0rFpx84MUR3qF+2/SyLOxeTf9XfZgcwd0xPrF
+	 zP+EAbRuTfyDKT5peOegwKQsFMwJ8SFO7qNkPeUO6M4YCkLasR+nMoMhfUkccRRKVhHGl
+	 kk9wvAjDnCBZMCP5MfP7ru/QkwQTL7jZTX4170UPvpTqQu3KKoT+pMZIw6wPRq3ZxBqTD
+	 fNhVy4Qay8QzFjX+n+KKC+4+GApiMMxwnaDAYBRnasK1nZGOHGzFBtzs3yu4YZuCJuA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797345236;
-	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
-	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
-	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Received:Message-ID:
-	 Date:MIME-Version:User-Agent:Subject:To:Cc:References:
-	 Content-Language:From:In-Reply-To:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=9va1hIgvhQWb/8JYt3fc1jnZy3CA8ZaNvDtEYO2an5M=;
-	b=q170o0eLG/1pomT4/adABB3TNcG8yr2hlAAGvxYZ9rgBN9HovFVFIQBuXJTAYj1Vzy79
-	 9DyOWEOg3evDuj9IRw+h0fHx/iH6MPkJ4CH9jOQv7UTrbfFmalQo+5/1rxo0i9OKxojpE
-	 p7cp2xQQxf0mz2lfdmj1YkohA+71LpyWS81fHLMMcZAdxmaKisYh4Jj2p42m9JyqEDu23
-	 ufOYU8w5QKm4Gw8MyYsNwZA73RN58m9DLs5rTbP3TtERgv7jdEkruJEkXwqICdPyTxyDR
-	 1MjEHXflx9EGdkgVYh+nZ2VzVVrmhPUmg1Ic/EZRj9bGWMZKX9KsA+eWmtSIwnrvOPg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797345268;
+	h=DMARC-Filter:DKIM-Signature:Received:Received:X-UD-Smtp-Session:Date:
+	 From:To:Cc:Subject:Message-ID:References:MIME-Version:Content-Type:
+	 Content-Disposition:In-Reply-To;
+	bh=djdjWSAvLjA0WgKv16PC3qhSRPsVMqCfErgHoxN9sE4=;
+	b=m6d/CioUxFHXn7Xet8rW1bT+xY7Eb77xgjucUf5i/Z7iY26SuqDk9rEd8l8eZepy5nAF
+	 uN+v8ZRRQaqZ3w7FwHFigrzjJarVpsRvJsuwhPl1VN3LUCYTAEF16T/Yg5X0Mw0EKZfgG
+	 QcT3nOiSa1xfgpzopXujhnjW/BeThClDkSdo4TWFK6Frkg7TyrUYSeI4pUxN6A2vt3li4
+	 bvhvd54RZwQiO9aXbD7B6JdrpU4p9ZXdTBxJHLvzoW1VYzueYvXBOwBBWZihjcPCN0nVv
+	 frK0kvAHy/0nAaby5S98YV5lUHi6xoOEEBR1oU7zWekoBw/9h3TlePx0KFJ/Q/XunxQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.intel.com;
-	spf=pass smtp.mailfrom=linux.intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=LtlfMh+B;
-	arc=none smtp.remote-ip=192.198.163.18
-Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.18])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+	dmarc=none header.from=sang-engineering.com;
+	spf=pass smtp.mailfrom=sang-engineering.com;
+	arc=none smtp.remote-ip=194.117.254.33
+Received: from mail.zeus03.de (zeus03.de [194.117.254.33])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 98476606A31D
-	for <linux-kernel@vger.kernel.org>; Tue, 15 Dec 2026 14:33:55 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 98476606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.intel.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.intel.com
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=LtlfMh+B
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1797345236; x=1828881236;
-  h=message-id:date:mime-version:subject:to:cc:references:
-   from:in-reply-to:content-transfer-encoding;
-  bh=9va1hIgvhQWb/8JYt3fc1jnZy3CA8ZaNvDtEYO2an5M=;
-  b=LtlfMh+B7WEm2H0bX34URdjkRSfRWS6vuMuK92+VafOcucN0dlHUY1QT
-   CKUry51sdLpKlDScrtgfsaM+Prn5ZU9lxUrXnr2IRBIf7ckDwkGHGVo15
-   mHvZWNjUKON1nHYON321vU374yChmefEOkwFMo0pa4pjLy0Kqe7PHfeub
-   fLehk4T3IaU7G7sUO6pPRZjFmn4diFeeP9o+DhZ7vwetZXUeFiHEnv+hW
-   1+nW1y6rJ2PSu8ZbF2Hq/VQ7b/pZhm6q30K+3AmigZ7bG8n7f15lf8PLz
-   adewAMzJxbPFOSe2+XkELhLTGQJPbdGRjrwGIm2BnrfO8P76NafQqhxkF
-   A==;
-X-CSE-ConnectionGUID: fH464CZfTVq57s7Jjweuhg==
-X-CSE-MsgGUID: 9VelGyNhQTKgbzHd8OFIow==
-X-IronPort-AV: E=McAfee;i="6800,10657,11997"; a="6401125"
-X-IronPort-AV: E=Sophos;i="6.29,103,1794902400"; 
-   d="scan'208";a="6401125"
-Received: from fmviesa006.fm.intel.com ([10.60.135.146])
-  by fmvoesa112.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 15 Dec 2026 06:33:55 -0800
-X-CSE-ConnectionGUID: tVCFEZd9Ry2KltD+5DikEg==
-X-CSE-MsgGUID: gKMNoIsVQPGFgxDQSyOOCw==
-X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="6.29,103,1794902400"; 
-   d="scan'208";a="17518609"
-Received: from linux.intel.com ([10.54.29.200])
-  by fmviesa006.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 15 Dec 2026 06:33:55 -0800
-Received: from [10.125.160.226] (unknown [10.125.160.226])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature RSA-PSS (4096 bits) server-digest SHA256)
-	(No client certificate requested)
-	by linux.intel.com (Postfix) with ESMTPS id 8956720B8CD1;
-	Tue, 15 Dec 2026 06:33:51 -0800 (PST)
-Message-ID: <d8833a7e-88ac-4605-9771-8f1c32251afe@linux.intel.com>
-Date: Tue, 15 Dec 2026 06:33:49 -0800
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7A0F3606A322
+	for <linux-kernel@vger.kernel.org>; Tue, 15 Dec 2026 14:34:27 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7A0F3606A322
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=sang-engineering.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=sang-engineering.com
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=
+	sang-engineering.com; h=date:from:to:cc:subject:message-id
+	:references:mime-version:content-type:in-reply-to; s=k1; bh=djdj
+	WSAvLjA0WgKv16PC3qhSRPsVMqCfErgHoxN9sE4=; b=jA+ZV51TfLpv1eiSSgMf
+	vCnuaB2gSoljBFihpJuvajlVakE09fW2cInKkw9YSz8DFmnBd++YK8+9PT6PRX4W
+	u2Ops7izx/1ROPWj8wKaO/xGTTWsWyXK/Nyw17/+AZTTmz82UyS3lkQNiqX0JQ5v
+	07vvblU/IIsrcTCcJ8olD/3cQC9N06okg7Z4FOABn+vTGPjnmmjDV050VSsNf6Z9
+	UUt6yNby4hyT3S8fMRj7mipp/HABnPUtXxWZVHog6o+ls1HyFLiiYOthkkOYMsW/
+	kEiIVUTKNz+NckxCVkvnrWIPNbX1E1Pr3gbCEGurg/lt5K0atMLpTswKqnavNK4/
+	9A==
+Received: (qmail 665010 invoked from network); 15 Dec 2026 15:34:25 +0100
+Received: by mail.zeus03.de with ESMTPSA (TLS_AES_256_GCM_SHA384 encrypted, authenticated); 15 Dec 2026 15:34:25 +0100
+X-UD-Smtp-Session: l3s3148p1@RpYMDq1iFrAujnuH
+Date: Tue, 15 Dec 2026 15:34:24 +0100
+From: Wolfram Sang <wsa+renesas@sang-engineering.com>
+To: Herve Codina <herve.codina@bootlin.com>
+Cc: Andrew Lunn <andrew@lunn.ch>, Rob Herring <robh@kernel.org>,
+	Saravana Kannan <saravanak@kernel.org>,
+	Tomi Valkeinen <tomi.valkeinen@ideasonboard.com>,
+	Luca Ceresoli <luca.ceresoli@bootlin.com>,
+	Andi Shyti <andi.shyti@kernel.org>,
+	Peter Rosin <peda@lysator.liu.se>,
+	Mauro Carvalho Chehab <mchehab@kernel.org>,
+	linux-i2c@vger.kernel.org, linux-kernel@vger.kernel.org,
+	linux-media@vger.kernel.org,
+	Allan Nielsen <allan.nielsen@microchip.com>,
+	Horatiu Vultur <horatiu.vultur@microchip.com>,
+	Daniel Machon <daniel.machon@microchip.com>,
+	Steen Hegelund <steen.hegelund@microchip.com>,
+	Thomas Petazzoni <thomas.petazzoni@bootlin.com>
+Subject: Re: [PATCH v10 2/6] i2c: core: Introduce i2c_get_adapter_physdev()
+Message-ID: <ayFP7Dn3EsP4KwHF@shikoro>
+References: <20261118133927.366482-1-herve.codina@bootlin.com>
+ <20261118133927.366482-3-herve.codina@bootlin.com>
+ <axslCCxj-DavQg63@shikoro>
+ <20261211093557.6321e654@bootlin.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -79,33 +75,42 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH] x86/mm: Allow clflush_cache_range() to flush large ranges
-To: Wencheng Yang <east.moutain.yang@gmail.com>
-Cc: Dave Hansen <dave.hansen@intel.com>, x86@kernel.org,
- Thomas Gleixner <tglx@kernel.org>, Ingo Molnar <mingo@redhat.com>,
- Borislav Petkov <bp@alien8.de>, Dave Hansen <dave.hansen@linux.intel.com>,
- "H. Peter Anvin" <hpa@zytor.com>, Andy Lutomirski <luto@kernel.org>,
- Peter Zijlstra <peterz@infradead.org>,
- "Mike Rapoport (Microsoft)" <rppt@kernel.org>,
- Vishal Moola <vishal.moola@gmail.com>, "Lorenzo Stoakes (ARM)"
- <ljs@kernel.org>, Coiby Xu <coiby.xu@gmail.com>, linux-kernel@vger.kernel.org
-References: <20261130065719.174405-1-east.moutain.yang@gmail.com>
- <878a4116-b723-44a0-b73d-4e0b42656427@intel.com>
- <CALrP2iWN2rLSOvJjAnOHvnzF0RvDqmWOKEFiOsKUaCin+s0SHQ@mail.gmail.com>
- <ca62f487-86d7-4f0e-a2e8-f9ec0fda6cda@linux.intel.com>
- <CALrP2iWHATw4FKymPzcMBBym2jv23irVrYUownhxN+akMQiBPA@mail.gmail.com>
-Content-Language: en-US
-From: Arjan van de Ven <arjan@linux.intel.com>
-In-Reply-To: <CALrP2iWHATw4FKymPzcMBBym2jv23irVrYUownhxN+akMQiBPA@mail.gmail.com>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 7bit
+Content-Type: multipart/signed; micalg=pgp-sha512;
+	protocol="application/pgp-signature"; boundary="Aqu003UkcnQkhV9Q"
+Content-Disposition: inline
+In-Reply-To: <20261211093557.6321e654@bootlin.com>
+
+--Aqu003UkcnQkhV9Q
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
 
 
-On 12/10/2026 11:37 PM, Wencheng Yang wrote:
-> Sorry, my driver hasn't been published to open source.
+> i2c_get_adapter_physdev() wants to get the &pdev->dev device (i.e. the
+> physical device handling the mux). Without the physdev field, IMHO, there
+> is no way to get it.
+
+Okay! Makes sense from a high level point of view and I trust you with
+the details. Thanks for the heads up!
 
 
-it's generally seen as rather rude to ask for kernel changes for 
-non-open drivers
+--Aqu003UkcnQkhV9Q
+Content-Type: application/pgp-signature; name=signature.asc
 
+-----BEGIN PGP SIGNATURE-----
+
+iQIzBAABCgAdFiEEOZGx6rniZ1Gk92RdFA3kzBSgKbYFAmshT+0ACgkQFA3kzBSg
+KbatUQ/9Fv/nP5dJINb76Z4FQaxVwa2HWZSp3KeTKwIMezyE32+aNd7ZnD+c6Qm1
+0ZU2lwa00Ockd5I6ZzxLFgoEYBff4e5RsBrBNOaEg46Wlo2Cpd4A1Olmj33SBU7T
+QDUdTP+Bgf39hE10Qmw0KhG4GdxJoRJkI828dSHp8zBgrImJyKDB8NqiL3hz8SX3
+zQcCnQIadrYZHRtglHTrkKJ0kwI6bTA8T4IBlGPR+RN73NOFPlUy1c8po3sW6LCF
+/jbSMef+kYtnW1Jha263SBQ/z+qy7LULdcFPVqhdD3A12aB6mG37lCDpXyEytH1F
+teywrwbdYFqoi83GgQPzO26CEf/0lfWjdYQxwSTZwp2NtLKlAZYQ3VGhxEk4PK9N
+XnkMHRaa3AqnglMYOZsEK8BC3Dh/yBieMLxK79L18aBIluAT9sBOfwBiOZbmuHxZ
+Jbhz0V+LBR/Bk6SZYtQD5FHj3m11zl5RzHJy+xYlP4OF+12fj4x/IbQBl2TEgylb
+/tdG7C81LrKeK6mLTVWfRc3kOiPA0j86kMBuf83Ybvxj/NUddMtgRj4R+1bETQ1A
+g+GP1dqDWWMNeagT1LXiYndnoFVqXVV+Yk89hxwDRf5dasN9tZVxfuKZgiN88wXL
+au9+HQiaw8PZUoWKIKiodCWuDFDOSVejrGtVAuvysJAD12w72fI=
+=lXv+
+-----END PGP SIGNATURE-----
+
+--Aqu003UkcnQkhV9Q--
