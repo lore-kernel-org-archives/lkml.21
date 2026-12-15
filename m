@@ -1,94 +1,64 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.216.43
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=217.140.110.172
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797338931;
-	b=J79+GVM3bx3yVdFAbRU7mHLoaAJbefeNLM+FvdaJTMjWAvFmVBjDGSv07ZEQvP2lqn86
-	 bCzhkWg1/ACZTOTWS28HmD36b7JuaJ7l5xkX/vEG1GOV6qbKh0ksG2dc3xbqp/3x8yQVZ
-	 0Ad50topV1dyuuWojKc6NHdt5VO7fhhsKZp5jUyFVOSaEeW9zqzsPgUfS7Lr8CiX/uGIv
-	 pQBHsBNX4QZoH9owOsyWFHQKAnmvcchZbWN2usu09gx5pKoncyRBTio8UPt2JVMluSLFh
-	 niMGUXVZOLaZxqrv/43SQ5w/K/Nvg3LSszeuDXxDzQ5SgTNHJUXDOuLAUboDC40Ndgw==
+	t=1797339038;
+	b=BsBRW8CDF+rS0pY5HUPVpwWNLOBottFQwU2KFVtuT37HnekcBwwKS8TTz/1PMJM9RYXu
+	 wLNGDZ9GjSS9pXTcbKonx2qsTYT/5TOVFmTQmX3gSSFXqkqqAnkDOkde+I4li/t2oX2Qt
+	 bqyhfDuSvzb47I6tqT3MztHxIIu1NDn2kSg78z42o/LLFHMj8jj89Sjq6b/tiC0DJL/Ql
+	 CKxtHIVluUOX45lcIBRWJjPRCAzRdW/9cVSMJS87mrlYygSwG8kf1B6pw4ewtZvG2VXh4
+	 NPT+QrvE1QIihkumYJiU++kJEwvW7iBmOHNxVl6WvyXBsM7PYiKkjDY4exmKQSncrEA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797338931;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
-	 Date:Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding;
-	bh=KNOm/qR86K/FA+ipy6HnaDJdJgtDS4qx6AD3f6d9byE=;
-	b=l5Hims4UsBuHj31LxSUSOhWYzpeBlyIxkQD8f8YvWSxUbPDBC/xoV8YkgCygRH0ADmuA
-	 xefes+cqH3tU9ZQO0LMnVQhqeAHsJktgeCIfasybujgCgNflp1lyVky2O0E9WgAnNPD/v
-	 48OUMNiDoATH1pdR8a1jvq/nQHn4Oqo6c6+yaa97tRPpS5ITil7aTrj7gVN/b9oGZDqwT
-	 c5aIHdHN79UuCPNz5TrU24wcyoh/3NJsOZLjfv+hlFCavYFZIyMDNd904cL/3XD44VQaT
-	 Omxp64ne/jmfo4S1l4KJd76Ua85LFQjGrJiPJp3RPLHm/BAQ1yeD5tPgn595ewpIh7g==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797339038;
+	h=DMARC-Filter:Received:Received:DKIM-Signature:Date:From:To:Cc:
+	 Subject:Message-ID:References:MIME-Version:Content-Type:
+	 Content-Disposition:In-Reply-To;
+	bh=hQxuoVKoi4NgnUAycerWZOPOKVliFssCF/hGcOO4tic=;
+	b=By7A/m5yiM5hSVfKBl94ao03yCOfjWDKWkVrTZKdYeCVY7C0rHolw1jwR1yUepWOfR3p
+	 HCvmB8NXhCibvSTUUMwkFUvXfU36+KLL/Aiii1ClvUimzLdJyQ34N6MM13CJDuayZDDEF
+	 +spVe69Wk0uo96C57j9esC+nCREs3KPObmVVeF44VsNopi7Oc9v4tZMXAnSqDlrFjWPeh
+	 DRZHCLwzGg1fgjHZpGmstLNyUGrMH+rYj4A+zTjx1juIrY/N5q5YmkQlxsju9K3mVBveg
+	 goG2B6xcHaar22JSGc+AcSriHtkJ2FdG30EbA6Y3OtlQwlL1u3QB3qBd3h5jJ07hhVg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=iHnqh1Xq;
-	arc=none smtp.remote-ip=209.85.216.43
-Received: from mail-pj1-f43.google.com (mail-pj1-f43.google.com [209.85.216.43])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
-	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0DCA9606A326
-	for <linux-kernel@vger.kernel.org>; Tue, 15 Dec 2026 12:48:50 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0DCA9606A326
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	dmarc=pass header.from=arm.com;
+	spf=pass smtp.mailfrom=arm.com;
+	dkim=pass header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=Fyysh9Pg;
+	arc=none smtp.remote-ip=217.140.110.172
+Received: from foss.arm.com (foss.arm.com [217.140.110.172])
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 497D6606A31D
+	for <linux-kernel@vger.kernel.org>; Tue, 15 Dec 2026 12:50:38 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 497D6606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=arm.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=arm.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=iHnqh1Xq
-Received: by mail-pj1-f43.google.com with SMTP id 98e67ed59e1d1-3b54096b2d0so508860a91.1
-        for <linux-kernel@vger.kernel.org>; Tue, 15 Dec 2026 04:48:50 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797338930; x=1797943730; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=KNOm/qR86K/FA+ipy6HnaDJdJgtDS4qx6AD3f6d9byE=;
-        b=iHnqh1Xq7fues8v4UWkmOyJYsAWUbNzc8kF0cTkT7TjE0Nl9cYy8E00bZZSoI8JLGm
-         tlgwJI7INoITr6cqYO5a153eIckI08cfCk5qsSUW+AEjTgl7IVlqUbc+KIsbVaONneIq
-         UKxGjSIVfqyXtWSv344bmp07aVHyVEVWUFc0e5wPgJHfMnHeuhP86e7gh6FTa9VuGrG+
-         wL2VKKrQefzz0QT61GoV2Kz8+KveL5SSrOQWbpnFozNNDKX78AE5joeIzEr0C8fjFAZG
-         +fIlWIjct6faXt6TyaXfTi7tIkoeizI81ICbaY01rvQYeBmsqnGUVOK7lABmueqmXshZ
-         IRFA==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797338930; x=1797943730;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=KNOm/qR86K/FA+ipy6HnaDJdJgtDS4qx6AD3f6d9byE=;
-        b=gAezVAFBw3rYnJXXJ3tO0wpShWx3AYXB07Smvcc3e9RIydZzhUNPPDsDsJJivw8hav
-         DCeleIqN//vxjSoTmcAhePH5rbf8SrvazqIV+CBmhqrx1+VD/RRlzdofraQIR0pRs7bz
-         lL/fGCV8+VOwwYuol7jPC8VD65XqSYAENMjPuBSGX5nfa7++nUg84FpWJSSz1iThe50g
-         KRdh4rAJPHL14mHrrsinUN7qgpqdXy8TUoKuF9qzRLK/3JbJMDclUskcRb/XLBylykC0
-         PyPqT+rJfIVUKgAU+1FrRMlrld6OKXB69OLlAPsGCOzcMBGtwmu2oWbUZs282gHGIF4I
-         3etQ==
-X-Gm-Message-State: AB4q+uFSNv6C73qsSEUVzVC74ijxlEpPBNyVdb3gI83Vq9N08N35CHLX
-	r5yUIXGEBemIy4aGHyGBky7c6in/Q3+xD+6/jZksmIcvknqq5GY1wtO2
-X-Gm-Gg: AZFdTZfDLpBoszXcnkQpBlxWjjqHwCmivkaxk7cHYhN+dSMCuApF8TbCnmf0WYO3Deg
-	U4XBR/DpCpPp9ih63WAd3E+VG3/2yIHdQ38fSD03x9u6+xjFZncTN3Oav5TBXNmZBB441AXGwdw
-	/RtfKb5eU1GvZMeBPPlZ/IjbsK48zi8uUWY+rEFE8woQ7rZ2tiGAPFNeRpkZriJ5i05cko5UaY7
-	QoEsV40X6yftebUpLMri+K2xBbmW53ykpbjEDCzO4aecNIjVy2QNxJy7hpbWUrDJsUGDrIx+TJD
-	EJcEo6pEalJG1uUdWT/2KGI2FxhzESdbCpYnOz5pGhM7IJbo+rHsOyXFwnk6My2uXLL1M7wcrBW
-	ooS6txiO1H4bCDk3rPA2ySBPy3Ko20NSZkpG9r8LIxb6BBeoDK+takJ83BMcvjzO7Ab6folyFQm
-	vPRguraQlxe2kjfJdcFfcEc+UH2n5kGlHFBYrJ1PZxpI0ziE9sTRB+nw3aYl4rxtCc3YMWDhEX3
-	aeSq80Wdtod6/skKno4mT3t0dc8+McI4ZsvVoiUz9neS42Cn5N5KSmrMqIwYqAiSs4heBDnNnF0
-	1n48r9LFZ6+kqwXMmgjONECxbpAlOkU=
-X-Received: by 2002:a17:90b:5583:b0:3ac:6fcf:91d2 with SMTP id 98e67ed59e1d1-3b8e9fdd183mr7665746a91.19.1797338930359;
-        Tue, 15 Dec 2026 04:48:50 -0800 (PST)
-Received: from operator.. ([59.152.121.5])
-        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b8b90e89a9sm13917395a91.0.2026.12.15.04.48.46
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Tue, 15 Dec 2026 04:48:49 -0800 (PST)
-From: Ashutosh Yadav <yadavxashutosh@gmail.com>
-To: Andy Shevchenko <andy@kernel.org>,
-	Hans de Goede <hansg@kernel.org>,
-	Mauro Carvalho Chehab <mchehab@kernel.org>,
-	Sakari Ailus <sakari.ailus@linux.intel.com>,
-	Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
-	Matt Wardle <matt@mattwardle.net>
-Cc: linux-kernel@vger.kernel.org,
-	linux-media@vger.kernel.org,
-	linux-staging@lists.linux.dev
-Subject: [PATCH] staging: media: atomisp: put trailing statements on next line
-Date: Tue, 15 Dec 2026 18:16:37 +0530
-Message-ID: <20261215124644.41395-1-yadavxashutosh@gmail.com>
-X-Mailer: git-send-email 2.43.0
+	dkim=pass (1024-bit key) header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=Fyysh9Pg
+Received: from usa-sjc-imap-foss1.foss.arm.com (unknown [10.121.207.14])
+	by usa-sjc-mx-foss1.foss.arm.com (Postfix) with ESMTP id F289F143D;
+	Tue, 15 Dec 2026 04:50:34 -0800 (PST)
+Received: from localhost (a079125.arm.com [10.164.21.43])
+	by usa-sjc-imap-foss1.foss.arm.com (Postfix) with ESMTPSA id E2A353F86F;
+	Tue, 15 Dec 2026 04:50:36 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=simple/simple; d=arm.com; s=foss;
+	t=1797339037; bh=KUjcyIxup2UuR9wjmF4cGKaMGbwxKpgeLB7z772Oo0I=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To:From;
+	b=Fyysh9Pgmrbx20zpfcJlNfbYXSiNeUhLs1G9wN1KqkuaN9VzZ+c8/d0eox/4WcxSU
+	 iwHKui/PBqi+hIAFWymaHbda+4s8MgAmdKrXMsmXYgwyKmXPir89VHAjV1+7wrbJrf
+	 gW9iuMiBtfA1qzlA2jNuFUNhk9VUdBk47bCI/vAg=
+Date: Tue, 15 Dec 2026 18:20:33 +0530
+From: Linu Cherian <linu.cherian@arm.com>
+To: "David Hildenbrand (Arm)" <david@kernel.org>
+Cc: Andrew Morton <akpm@linux-foundation.org>, 
+	Catalin Marinas <catalin.marinas@arm.com>, Will Deacon <will@kernel.org>, 
+	Mark Rutland <mark.rutland@arm.com>, Ryan Roberts <ryan.roberts@arm.com>, 
+	Kevin Brodsky <kevin.brodsky@arm.com>, Vlastimil Babka <vbabka@kernel.org>, 
+	"Liam R. Howlett" <liam@infradead.org>, Mike Rapoport <rppt@kernel.org>, Michal Hocko <mhocko@suse.com>, 
+	"Jose A. Perez de Azpillaga" <azpijr@gmail.com>, Zi Yan <ziy@nvidia.com>, 
+	Cenk =?utf-8?Q?Y=C4=B1lmaz?= <cenk@deepfinresearch.com>, linux-mm@kvack.org, linux-arm-kernel@lists.infradead.org, 
+	linux-kernel@vger.kernel.org
+Subject: Re: [PATCH 2/2] mm/memory: Flush stale TLB entries before installing
+ file folios
+Message-ID: <gzcfimt57nzzdtqioyfdt6vf55morusb7eigbb4bdrmv7qxn7r@xntezyvvhwns>
+References: <20261215065636.3559103-1-linu.cherian@arm.com>
+ <20261215065636.3559103-3-linu.cherian@arm.com>
+ <1df9aa0e-46c2-4c2e-a465-d0835d55bf0a@kernel.org>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -98,30 +68,67 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <1df9aa0e-46c2-4c2e-a465-d0835d55bf0a@kernel.org>
 
-Move trailing return statements after if conditions onto their own
-indented lines to comply with kernel coding style.
+On Tue, Dec 15, 2026 at 01:08:48PM +0100, David Hildenbrand (Arm) wrote:
+> On 12/15/26 07:56, Linu Cherian wrote:
+> > A file fault racing with an invalidate would normally find the
+> > folio in page cache. But then, an overlapping invalidate could
+> > remove the now-unmapped folio from the page cache while the
+> > first invalidation's TLB flush is still pending. A fault can then
+> > install a new folio before the pending TLB flush gets completed.
+> 
+> Isn't this the problem I reported in my series?
+> 
+> https://lore.kernel.org/r/20261201-file_folio_flush-v2-0-994d587aec8e@kernel.org
 
-Signed-off-by: Ashutosh Yadav <yadavxashutosh@gmail.com>
----
- .../media/atomisp/pci/hive_isp_css_common/host/input_system.c  | 3 ++-
- 1 file changed, 2 insertions(+), 1 deletion(-)
+Yes, it's the same issue.  I missed it. Thanks for pointing out.
 
-diff --git a/drivers/staging/media/atomisp/pci/hive_isp_css_common/host/input_system.c b/drivers/staging/media/atomisp/pci/hive_isp_css_common/host/input_system.c
-index 68b0ad27615d..a9b493fb8ced 100644
---- a/drivers/staging/media/atomisp/pci/hive_isp_css_common/host/input_system.c
-+++ b/drivers/staging/media/atomisp/pci/hive_isp_css_common/host/input_system.c
-@@ -421,7 +421,8 @@ static input_system_err_t input_system_configure_channel(
- 			return INPUT_SYSTEM_ERR_PARAMETER_NOT_SUPPORTED;
- 		}
- 
--		if (error != INPUT_SYSTEM_ERR_NO_ERROR) return error;
-+		if (error != INPUT_SYSTEM_ERR_NO_ERROR)
-+			return error;
- 		// Input switch channel configurations must be combined in united config.
- 		config.input_switch_cfg.hsync_data_reg[channel.source_cfg.csi_cfg.csi_port * 2]
- 		    =
--- 
-2.43.0
+> 
+> "
+> Remaining Problem
+> -----------------
+> 
+> There is one remaining known problem that is not handled by this
+> series:
+> 
+> Zapping (e.g., unmap_mapping_range()) removes the rmap of clean
+> page-cache folios before performing the deferred TLB flush. If the
+> mapcount drops to 0, a concurrent invalidation (e.g.,
+> invalidate_inode_pages2_range()) will skip the unmapped folio and can
+> remove it from the page-cache before the pending TLB flush.
+> 
+> A page fault (except a CoW fault, see patch #1) can then map a new folio,
+> or write() can modify it, while other CPUs still read the old folio through
+> stale TLB entries.
+> 
+> I think that this is low priority: it requires two concurrent invalidations
+> of the same file range while another process has the file mapped, and CPUs
+> can only read stale data until the zapper flushes the TLB; writes are never
+> lost.
+> 
+> It could maybe be fixed in the invalidation code? unmap_mapping_*() holds
+> the i_mmap_rwsem in read mode until it flushed the TLB, so
+> folio_unmap_invalidate() could briefly take it in write mode iff the folio
+> has unexpected references. But dropbehind (RWF_DONTCACHE) invalidates
+> folios on writeback completion while holding an additional reference, where
+> we must not sleep on the i_mmap_rwsem, so that would need some care.
+> 
+> Something for the future :)
+> "
+> 
+> I don't want us to flush in random hot paths simply because of some corner case
+> thing that never happens in practice.
+> 
+> There must be a better way than this.
+
+Ack.
+
+> 
+> -- 
+> Cheers,
+> 
+> David
 
