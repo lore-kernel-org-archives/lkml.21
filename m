@@ -1,55 +1,71 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=35.89.44.37
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797298492;
-	b=jzZmmqv8BNsfz8Uzwv+nCTR/VWqDNBNo46NrUfBjBtFtSBPJuwbVIrBIey0QssTHLTPi
-	 1xlrVpaWgoRsGA8O51/m9N7cWWC1RtoE+5uQQ8A8czdZWhs6tu1rrwkTOP8zz8SpwgSeT
-	 iKPvoWbz8v5gRPLJRrMJTKlXN0Nyg9aezoV7iw7QUlPi8DCnNSaDaTPB1/REwXL2ZbYar
-	 mc9/gWhJ2Sl05B6UbBn5wuL+ly1BUAlUeJQnMQdRKCJ6qfw/K0HzUhWteJsM2fTSKlmHs
-	 ct4znWEyTb+Ww1zWbSYvLgvI58DmteoGFdS6vC9iUsTGy9O8p7q800Kw7bXstZCr2bQ==
+	t=1797298825;
+	b=0RYBFAGMIbSqP2lRW9Af7YTl7Rg9N0T3IGooQZYqN02y9z5cRn8xwhUDY71ih6NZDHqf
+	 UuZ6uCTK6wytJZ7RDOVvGQghK7QJHd3I7ztPsdiafOwqTlLOkgmLyw2YrnNaC9ZRcYdra
+	 OdiOYQK4OGqpQ2hh7FRzEUoiPunTGvvW1GAp3jW4IADY2F3nhPEzhfswNWi/VXj6b4LWH
+	 DwdO20d7NL6rXuWEZ1/rXJaxXtYLGg71eODqe1yDp3sx4iWA7mQCjPyftvsO1/cimM3FF
+	 j/VlhflCHtpvWImoWm/X4stxPjx3vP1gyx99ZzFAOPC1ERN0hsW7piGdIrh4yJGHNjQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797298492;
-	h=Received:DKIM-Signature:Received:X-Forwarded-Encrypted:
-	 X-Gm-Message-State:X-Received:MIME-Version:References:In-Reply-To:
-	 From:Date:X-Gmail-Original-Message-ID:X-Gm-Features:Message-ID:
-	 Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
-	bh=AkhkHIoN6Ls9w8wYXIKj1M6soCdpXJJlKW0Gc3OflvI=;
-	b=MDHyDLhh6/Dslm9e7HSwXr7D97F97lqAYPvaXIBA1Di4JeTijfX6b3q07ds22JxYVNOL
-	 W6MADQvIuuH0MvRheANsfG/dOBvtXf1N0bvpejtR5AmC8xC/5ogzP+KXjvdjdERzRVR14
-	 AAfMBVtZEImzt0bTmwIYVGW14mQQHxKOjkyW1w6yBgqsqLrOtfme9Dn+sQn5m5MsvsU6j
-	 xrcJVzUtChop6c3SNw2UEp/8voJTIgHAzpa5YIc+MrU7+MbeTG6LvWKa5l7CsG88jshls
-	 5z/nuvjvwdc5r/6rXOjIEwb0qUqsiNbGlSpxo+sDwougY6fkBGo1eXhnR/uyYnrqisQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797298825;
+	h=DMARC-Filter:Received:Received:X-Authority-Analysis:DKIM-Signature:
+	 Received:Message-ID:Date:MIME-Version:User-Agent:Subject:To:Cc:
+	 References:Content-Language:From:Autocrypt:In-Reply-To:Content-Type:
+	 Content-Transfer-Encoding:X-AntiAbuse:X-AntiAbuse:X-AntiAbuse:
+	 X-AntiAbuse:X-AntiAbuse:X-BWhitelist:X-Source-IP:X-Source-L:X-Exim-ID:
+	 X-Source:X-Source-Args:X-Source-Dir:X-Source-Sender:X-Source-Auth:
+	 X-Email-Count:X-Org:X-Source-Cap:X-Local-Domain:X-CMAE-Envelope;
+	bh=ivKmLKWtQSuDQo0LfGNudbhMXcTVgeIXhBQON0GfRFM=;
+	b=OcGnZMVVsy4kVeNYODlrXfs908qvMAV8aAUTLVUG1u3EddMVjvxSWctt95FB48+3WT4f
+	 HJrZNLLPxIHPQg7WEmzFkDSOSFAAnnP4MhfHRvChY8ASJxPNIxt1/tZE2wDttpmEYfnqm
+	 vHCtLKjk/l+2hRAFmJ78Nj2YS5VFAKUip80d0d2ej9RNzMlOpCc/nc6jBfa/0zUVQP3zl
+	 fZ1a4ldf+lidsRSEqS0KaLFZ/oSJlM8psSpIJs8xUF9Al4eItt1vw6cYRsnGLGVoMRKta
+	 sUvSbIaGysKPL7YPzZs7cwtQwfEV8ftM22Qk8Cq7IkZjt1DZitANndPpWoDDMiwnZ6Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=mQc7HmJ+;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=none header.from=roeck-us.net;
+	spf=fail smtp.mailfrom=roeck-us.net;
+	dkim=pass header.d=roeck-us.net header.i=@roeck-us.net header.a=rsa-sha256 header.s=default header.b=Pb1LDTPc;
+	arc=none smtp.remote-ip=35.89.44.37
+Received: from omta38.uswest2.a.cloudfilter.net (omta38.uswest2.a.cloudfilter.net [35.89.44.37])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CE7E2606A31D
-	for <linux-kernel@vger.kernel.org>; Tue, 15 Dec 2026 01:34:52 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E7A31606A321
+	for <linux-kernel@vger.kernel.org>; Tue, 15 Dec 2026 01:40:24 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E7A31606A321
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=roeck-us.net
+Authentication-Results: smtp.subspace.kernel.org; spf=fail smtp.mailfrom=roeck-us.net
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=mQc7HmJ+
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 951211F01565
-	for <linux-kernel@vger.kernel.org>; Tue, 15 Dec 2026 01:34:52 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797298492;
-	bh=AkhkHIoN6Ls9w8wYXIKj1M6soCdpXJJlKW0Gc3OflvI=;
-	h=References:In-Reply-To:From:Date:Subject:To:Cc;
-	b=mQc7HmJ+iA9CnIGDc9DikkT0iQVkYfgrau+H2caoDJRKwQvtoqRPTnmUpJotK8a/I
-	 3V8FaotGNwAnr6v9FSSOIlf31iIfq/9qne2XAjna0x5NEbivpVEfhTyD4Q+0WtStbn
-	 yd3B9kaRYVC9aV8fI+bxqaDeWyF9eXnZecjCOCluj13l02rN19ew5egCfo4/aq8rc5
-	 ry7SiFaLyxW9oLX6uf+Kgb/rZRiW/mlaDK2DzVMlLE9z8c5vdipZBIah1XN6+GrVQu
-	 p2bDnxH4BUhMpWcJc1kEe8L5CSzkdxm65RiHIODUz7diBHPJKUb7xLJM7J5LBoNAK4
-	 nwk4JWd10hgaA==
-Received: by mail-qv1-f46.google.com with SMTP id 6a1803df08f44-9213f004a14so1493386d6.3
-        for <linux-kernel@vger.kernel.org>; Mon, 14 Dec 2026 17:34:52 -0800 (PST)
-X-Forwarded-Encrypted: i=1; AL+hErFGE7dhTk0lgM2hOVFJ8AEbTpvtA1GQiE54yhJFChrncNegBaQ3ExedQLEqVEvBORDAoz3CUMVpgNnKdzA=@vger.kernel.org
-X-Gm-Message-State: APuU4Z8evL9yO9LQTW5UJfR6tbGnAEPCFSE8DehVkH1CvkTXMouCtyMY
-	saabL0+1XJdZkneZUIS0WGbQS4PwyE+81clG3JVM1kkffLK2j/vXhrgig/o9XvesUli2/eTFAsj
-	Y368YFn4/Fh06mGUg7mUORr5rHxthKmI=
-X-Received: by 2002:a05:620a:4052:b0:94a:82fb:2cfd with SMTP id
- af79cd13be357-94b00424ce0mr1497010585a.71.1797298491642; Mon, 14 Dec 2026
- 17:34:51 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=roeck-us.net header.i=@roeck-us.net header.a=rsa-sha256 header.s=default header.b=Pb1LDTPc
+Received: from eig-obgw-5001b.ext.cloudfilter.net ([10.0.29.181])
+	by cmsmtp with ESMTPS
+	id dBQ5xmj9WVK9UdHWixqnKe; Tue, 15 Dec 2026 01:40:24 +0000
+Received: from 162-215-252-36.unifiedlayer.com ([208.91.199.152])
+	by cmsmtp with ESMTPS
+	id dHWhxSv1ukya2dHWixHbNw; Tue, 15 Dec 2026 01:40:24 +0000
+X-Authority-Analysis: v=2.4 cv=IqQecK/g c=1 sm=1 tr=0 ts=6b209a88
+ a=QNED+QcLUkoL9qulTODnwA==:117 a=2cfIYNtKkjgZNaOwnGXpGw==:17
+ a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10 a=M0FbrtG7MMAA:10 a=UqCG9HQmAAAA:8
+ a=O5vCkt-R7NY1GjMfexMA:9 a=QEXdDO2ut3YA:10 a=KPbNTLLc3YvdawN95zVk:22
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
+	d=roeck-us.net; s=default; h=Content-Transfer-Encoding:Content-Type:
+	In-Reply-To:From:References:Cc:To:Subject:MIME-Version:Date:Message-ID:Sender
+	:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
+	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Id:List-Help:
+	List-Unsubscribe:List-Unsubscribe-Post:List-Subscribe:List-Post:List-Owner:
+	List-Archive; bh=ivKmLKWtQSuDQo0LfGNudbhMXcTVgeIXhBQON0GfRFM=; b=Pb1LDTPcO1XV
+	Bytph2iFhybrya/L0iuh4GABZf1imYnnVrFVln5rVkj4t4yrL7dwv2+oNguEwKdr7JuLX68Qsih4r
+	pvBV44ihIQ7W8afsbCsne6qXWN4MAWrKFSkROHFPoiobhQUqpwhRWtcKeC0fjL8tbmk2RV/GWa4Gq
+	6R9tpYgHC5f1vmD6BSEpJrz2jRDyu4HwLcl5/8f9rtPLjebW05MwSQK9WfOIgd0fz6TvdIBZ6sxGD
+	zlxCi4kmX4v9Bsxb7B74X1A1EfjTTne6WBClO7p+RWVqvFqTfMr2Vfot17KhyJcY7ycw/mx0fUwj0
+	sw1hwWuFPD4QxrXAdInSDQ==;
+Received: from 108-223-40-66.lightspeed.sntcca.sbcglobal.net ([108.223.40.66]:51856)
+	by bh-25.webhostbox.net with esmtpsa  (TLS1.2) tls TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384
+	(Exim 4.100.3)
+	(envelope-from <linux@roeck-us.net>)
+	id 1xdHWh-00000002HHp-0YoW;
+	Tue, 15 Dec 2026 07:10:23 +0530
+Message-ID: <96652241-4113-4cb9-b373-9afda15da115@roeck-us.net>
+Date: Mon, 14 Dec 2026 17:40:21 -0800
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -59,62 +75,154 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <20261211073611.3162162-1-ridong.chen@linux.dev>
-In-Reply-To: <20261211073611.3162162-1-ridong.chen@linux.dev>
-From: Barry Song <baohua@kernel.org>
-Date: Tue, 15 Dec 2026 09:34:40 +0800
-X-Gmail-Original-Message-ID: <CAGsJ_4yd67VfX+TwhHajo=ME_sGRjY9z4C7a25fbpov3AL5AEQ@mail.gmail.com>
-X-Gm-Features: Aa3M54r4-7WCPslJa1HqUw4aQrIAyg8lxhvqIf-2H-cKm53kVEc6sZxkJSkTR8c
-Message-ID: <CAGsJ_4yd67VfX+TwhHajo=ME_sGRjY9z4C7a25fbpov3AL5AEQ@mail.gmail.com>
-Subject: Re: [PATCH] mm/mglru: account refaults regardless of the evicting memcg
-To: Ridong Chen <ridong.chen@linux.dev>
-Cc: Andrew Morton <akpm@linux-foundation.org>, Johannes Weiner <hannes@cmpxchg.org>, 
-	Kairui Song <kasong@tencent.com>, Michal Hocko <mhocko@kernel.org>, 
-	David Hildenbrand <david@kernel.org>, Lorenzo Stoakes <ljs@kernel.org>, Shakeel Butt <shakeel.butt@linux.dev>, 
-	Qi Zheng <qi.zheng@linux.dev>, Axel Rasmussen <axelrasmussen@google.com>, 
-	Yuanchu Xie <yuanchu@google.com>, Wei Xu <weixugc@google.com>, 
-	Baoquan He <baoquan.he@linux.dev>, Baolin Wang <baolin.wang@linux.alibaba.com>, 
-	Yu Zhao <yuzhao@google.com>, Kalesh Singh <kaleshsingh@google.com>, 
-	Suren Baghdasaryan <surenb@google.com>, Charan Teja Kalla <quic_charante@quicinc.com>, linux-mm@kvack.org, 
-	linux-kernel@vger.kernel.org, Ridong Chen <chenridong@xiaomi.com>
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH 01/10] hid: increase the init priority of the HID bus
+To: Victor Chernyakin <chernyakin.victor.j@outlook.com>,
+ Jiri Kosina <jikos@kernel.org>, Benjamin Tissoires <bentiss@kernel.org>,
+ Aleksa Savic <savicaleksa83@gmail.com>, Jack Doan <me@jackdoan.com>,
+ Marius Zachmann <mail@mariuszachmann.de>,
+ Wilken Gottwalt <wilken.gottwalt@posteo.net>,
+ Jonas Malaco <jonas@protocubo.io>
+Cc: linux-input@vger.kernel.org, linux-hwmon@vger.kernel.org,
+ linux-kernel@vger.kernel.org
+References: <SN1PR12MB2528477FB56F241E10893D71A55F2@SN1PR12MB2528.namprd12.prod.outlook.com>
+ <SN1PR12MB252881A984AC427E1245DBF8A55F2@SN1PR12MB2528.namprd12.prod.outlook.com>
+Content-Language: en-US
+From: Guenter Roeck <linux@roeck-us.net>
+Autocrypt: addr=linux@roeck-us.net; keydata=
+ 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
+ np3900V20aS7eD9K8GTU0TGC1pyz6IVJwIE=
+In-Reply-To: <SN1PR12MB252881A984AC427E1245DBF8A55F2@SN1PR12MB2528.namprd12.prod.outlook.com>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 7bit
+X-AntiAbuse: This header was added to track abuse, please include it with any abuse report
+X-AntiAbuse: Primary Hostname - bh-25.webhostbox.net
+X-AntiAbuse: Original Domain - vger.kernel.org
+X-AntiAbuse: Originator/Caller UID/GID - [47 12] / [47 12]
+X-AntiAbuse: Sender Address Domain - roeck-us.net
+X-BWhitelist: no
+X-Source-IP: 108.223.40.66
+X-Source-L: No
+X-Exim-ID: 1xdHWh-00000002HHp-0YoW
+X-Source: 
+X-Source-Args: 
+X-Source-Dir: 
+X-Source-Sender: 108-223-40-66.lightspeed.sntcca.sbcglobal.net [108.223.40.66]:51856
+X-Source-Auth: guenter@roeck-us.net
+X-Email-Count: 1
+X-Org: HG=direseller_whb_net_legacy;ORG=directi;
+X-Source-Cap: cm9lY2s7YWN0aXZzdG07YmgtMjUud2ViaG9zdGJveC5uZXQ=
+X-Local-Domain: yes
+X-CMAE-Envelope: MS4xfKgVv1pYQXB5UKVFhm5l/opZqUhELjXazaOP4vBRFKPU/BegJJfiT5C7TpvDQV2RsUBU3bLhfBcc1OrPU0ASush/1sLVSj/1TcSwdRr9brXoaGfIZsX6
+ eVx3b+nVLPRQp6D4/gcuNOYZv8UmOstXfZEQvTUDAe07bNqNqxOraWvCMEZtwJghpBgoONaFPhUtuOD1vQWDg+2bd8CPlk6yK8vp8z5I8AI8B5RbKLzUMmCM
 
-On Fri, Dec 11, 2026 at 3:36=E2=80=AFPM Ridong Chen <ridong.chen@linux.dev>=
- wrote:
->
-> From: Ridong Chen <chenridong@xiaomi.com>
->
-> lru_gen_refault() only counts WORKINGSET_REFAULT when the lruvec
-> decoded from the shadow entry matches the lruvec of the refaulting
-> folio.  When a folio is evicted from one memcg and faulted back in from
-> another, the refault is dropped from the statistics entirely.  This
-> happens whenever file pages are shared between memcgs, and also when
-> the evicting memcg has been removed in the meantime: its private ID is
-> gone, so the shadow resolves to the root lruvec.
->
-> The classic LRU accounts the refault to the memcg that owns the folio
-> now and only uses the shadow's memcg for the activation decision.
-> Reading a 200M file in memcg A, reclaiming it, then reading it again
-> from a sibling memcg B gives:
->
->                               workingset_refault_file
->                            classic   MGLRU   MGLRU, patched
->   A kept                    +48648      +0          +48643
->   A removed                 +48648      +0          +48643
->   read back in A            +48648  +48643          +48643
->
-> Userspace that watches refaults to detect thrashing, such as Android's
-> LMKD, does not see these refaults.
->
-> Account the refault to the folio's lruvec before looking at the shadow,
-> like workingset_refault() does.  The per-tier refault stats and the
-> workingset handling still require the lruvec the folio was evicted
-> from, since they feed that lruvec's PID controller together with its
-> eviction stats.
->
-> Fixes: 3af0191a594d ("Multi-gen LRU: fix workingset accounting")
-> Signed-off-by: Ridong Chen <chenridong@xiaomi.com>
+On 12/14/26 16:52, Victor Chernyakin wrote:
+> In hid/hid-core.c, the HID bus is currently initialized with
+> module_init(hid_init), which translates into the "device_initcall"
+> init priority. This is the same init priority as a driver gets when
+> it uses module_hid_driver(). This means that, when built into
+> the kernel, the only thing ensuring the HID bus is initialized before
+> any HID driver that needs it is link order.
+> 
+> This isn't a problem for drivers in hid/, but there are also HID
+> drivers in hwmon/, and hwmon is linked before HID in drivers/Makefile.
+> This means any hwmon drivers that use module_hid_driver() fail to
+> initialize at boot time.
+> 
+> To work around this, hwmon drivers avoid module_hid_driver() and
+> instead use this pattern:
+> 
+> 	static int __init foo_init(void)
+> 	{
+> 		return hid_register_driver(&foo_driver);
+> 	}
+> 
+> 	static void __exit foo_exit(void)
+> 	{
+> 		hid_unregister_driver(&foo_driver);
+> 	}
+> 
+> 	late_initcall(foo_init); /* Lower priority than device_initcall */
+> 	module_exit(foo_exit);
+> 
+> (Actually, one driver (arctic_fan_controller.c) does currently use
+> module_hid_driver(), and that's a bug.)
+> 
+> This pattern is verbose and nonobvious. Make it unnecessary
+> by bumping up the init priority of the HID bus.
+> 
+> Signed-off-by: Victor Chernyakin <chernyakin.victor.j@outlook.com>
 > ---
+> 
+> An alternate solution would be to just put HID before hwmon
+> in drivers/Makefile, but that seems less future-proof.
+> 
 
-Reviewed-by: Barry Song <baohua@kernel.org>
+That would be fragile.
+
+Thanks,
+Guenter
+
+> To test, I compiled with HID and a hwmon driver built into the kernel,
+> and got the expected "Driver was unable to register with bus_type 'hid'
+> because the bus was not initialized" error in dmesg. Then I applied this
+> patch, rebuilt, and the error was gone.
+> 
+> ---
+>   drivers/hid/hid-core.c | 2 +-
+>   1 file changed, 1 insertion(+), 1 deletion(-)
+> 
+> diff --git a/drivers/hid/hid-core.c b/drivers/hid/hid-core.c
+> index a3ff0514f9cd..828d3812b764 100644
+> --- a/drivers/hid/hid-core.c
+> +++ b/drivers/hid/hid-core.c
+> @@ -3280,7 +3280,7 @@ static void __exit hid_exit(void)
+>   	hid_quirks_exit(HID_BUS_ANY);
+>   }
+>   
+> -module_init(hid_init);
+> +subsys_initcall(hid_init);
+>   module_exit(hid_exit);
+>   
+>   MODULE_AUTHOR("Andreas Gal");
+
