@@ -1,95 +1,100 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.214.170
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=198.175.65.15
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
 	t=1797324221;
-	b=Dd23udH4/G7d31NPnSKn1T3fiMiVXQwVTxLhptRUn35G2Z+m0LWDSRmv+ED7/RZ0CC6Q
-	 SFRr0kHerkTyk2VqxTH4LilDz/JmZxPVPZsnEPx8GJcLBZdcd1Y/t1xRL5oLkXrECQqje
-	 d6cUeLx3IyQrDT5/CM5UL0SVFB5pKKY4DqfykiFeHaUQ67OoRLNZA0Y2jcnWzqp144N9p
-	 LEh9Nrsk1o/5S7U/JH/dXft0Gp9JaQScay8Ze71BZdLxoVA0hlE+YwOauzjd/NEIDYI5b
-	 8UdWF818oJpTDMy63zyk29H3Mb6f3R3a4cJvB4o2coy4tehVzhJt9AZVuguiJf5rohg==
+	b=ar4se0VdyCT5WBnvDtIUHW0xTT3Akvnhq6NwNpsraOoSEDoLIezDhy+u2RqePP5XpvD6
+	 Dno3WLELsrCEc2QMIZ/1gW9XclDa9Mg/2HAFkm5tZeKDGz/BDsxnoGFBnzIqzU4MxvaGg
+	 QYzxkN4bZ35vNjW0GUgpQQPFW+Lxz9VYdjt0K/ccDp1DLZANumNPwjkvy53IvGYwZc8mD
+	 Y1jKMaNWkYn4XmzWdHdel70V7he3IA1ygyhrk+W9dNIxiVVmDI0T99m9KBZJehVA2jZ5Q
+	 /Sejn+oUzjccxTCRegQsGcmbIdwpCaM0x13JTaTW0ZrDiF8rkCZL5hBQJTu7RuicTQg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
 	a=rsa-sha256; c=relaxed/relaxed; t=1797324221;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Date:From:To:Cc:Subject:Message-ID:References:MIME-Version:
-	 Content-Type:Content-Disposition:In-Reply-To;
-	bh=HNydJ9vvpgWCAzo4tKP5vXohmqCjKvYdQRsaiZQUrRI=;
-	b=Wcd2NiQlQbbCTQqmcWDP3Q1NCH31+5XApJJ0yCJRiuKT46xiRsUx5PM6IzHsLZbCB1bC
-	 4rjHZ88fNB6goE+uR6iAgvfkbVgOT2N9nK1qBdCqd5ez5Q6iu6HqATA4ml3Wq52RtJ4Ud
-	 JszfrKlyl2ZElhqrKXOSfwO0kAMm6TBZpn36kW1yi5UzyAvgeSOc/c+H1FXZkA8+k/pJZ
-	 0FWrv4lwLTZSI48gVsg6INF2G8Rx16mtjVEmX62Bf8g/KywlvNCypzt/LY08KYMC6FfX5
-	 LH1HYv91db4BK8g2EBtoV4rnneHjkszPD5T8+dLXOOPmrtceGYJ7b5K6/H4pKw1J7Ww==
+	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
+	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
+	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:From:To:Cc:Subject:
+	 Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=lDKjOP1PEkTi8HkDnbBjQE8cB40qqnS9vDJWVEFOJM8=;
+	b=Vf0r/X9gGdJjh+xJlfn6J7KM56w3GD9NuK2PC847kh5J+TvDpSRASGIu3ze1ryPxTAD4
+	 wx77hHhPIOHxN5jGD1SJKjlmZagT7K0PkiH3aHHKpLATAEHOYCiA6DU7w+edk9+3G4x5p
+	 kwZa0ceu/lOpFL7EF4A92OsarO3+I2zQ8QglRO4DwGkCebBF5utqjyaaDcqj66ssvU9sw
+	 Nx9WAZpHhgav1oAc3hNzWWd3NA3zn9zgYWF3x73VS+UAtJ93ZDEwsxW6FBzb7ReEFrD/c
+	 qxJL7Kj8qnINEDU4CC4NrEDjfzbZe4tXZjhmweJkuUiqhVs+12Cz8IP/UyjibVDDrAw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=iPdOpD1t;
-	arc=none smtp.remote-ip=209.85.214.170
-Received: from mail-pl1-f170.google.com (mail-pl1-f170.google.com [209.85.214.170])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dmarc=pass header.from=intel.com;
+	spf=pass smtp.mailfrom=intel.com;
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=BCVAJqYY;
+	arc=none smtp.remote-ip=198.175.65.15
+Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.15])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C29BB606A31D
-	for <linux-kernel@vger.kernel.org>; Tue, 15 Dec 2026 08:43:40 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C29BB606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 13C5F606A31F;
+	Tue, 15 Dec 2026 08:43:40 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 13C5F606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=iPdOpD1t
-Received: by mail-pl1-f170.google.com with SMTP id d9443c01a7336-2f02b9c1f6fso3815435ad.0
-        for <linux-kernel@vger.kernel.org>; Tue, 15 Dec 2026 00:43:40 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=BCVAJqYY
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797324220; x=1797929020; darn=vger.kernel.org;
-        h=in-reply-to:content-disposition:content-type:mime-version
-         :references:message-id:subject:cc:to:from:date:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=HNydJ9vvpgWCAzo4tKP5vXohmqCjKvYdQRsaiZQUrRI=;
-        b=iPdOpD1tomexJfhl/HaEb7dBOOuqDhB3s6P3z6d48gYj/pAMdyFK0pY/NvaY4I8tn3
-         ELLVMlWo8H9YiToMreKYuYt39CiaYfgPbYf327jZOD9oddLqiGS5DaKC0NH3n7e5ghIo
-         HKwpNRODd/Bp+Ndao87dyBvHpMxzqPtGCt3/gsrNQAuHYNeu5ZSEnvTU50JiJqauY0Gw
-         DWyYT+yEWsh7nBzgT4LcKqnG9uC4CJmLbo4BEXDoWqja+XuYULA9bTAxTx/m4pN+U0Fl
-         bpTRTWZh61eQ+6LjFBxlNf3yUUWuYAXGCWourkZxvhJ/AndeyOnhyr71dV5clTOMVTbo
-         tStA==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797324220; x=1797929020;
-        h=in-reply-to:content-disposition:content-type:mime-version
-         :references:message-id:subject:cc:to:from:date:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=HNydJ9vvpgWCAzo4tKP5vXohmqCjKvYdQRsaiZQUrRI=;
-        b=ywrDKZQ5k1KEWz4kinbCocz+pa0mPoqmAnvDO5iVu8MoJHwlX7rxHQGey/VkMoZu39
-         ak2jE+MfTjkv4yi29EbTb67+/Lv+U6rKOK5YLdbf6cByU+c3vEcLGlHs1rBcqMBUNxg3
-         dbjNpaZ0q5i9EfYYVJWT0urz5SqNmAvYSr3ov6Lu4bsiQiM1mzG/f4fxpNiMbof9arQ9
-         1OxbA9sS7xXYUo9y5SNuua2QzDMlvnZ1SeFI88VKRhDKcXpn6WH5dElhazyjte9CfIgu
-         Om7tC4mDNyzPl05sQx03W+K2YTFwEdIxYXEcjel5hiBYqzMsGrRnt5vo/Efs6PVCWZjE
-         Wn8w==
-X-Forwarded-Encrypted: i=1; AL+hErF9yLNhBCqhKAFf4bXzw8P5X0wkf8SD0ct0gMnaju9gMzGG3Bymb79JGd9RkD37oVMtLTWBhLoaxiiOokw=@vger.kernel.org
-X-Gm-Message-State: AB4q+uGluz3yAc/xHxzQY+O1uOzlM4NA2NKiT+U2+BhVQjLGLUhRE+rw
-	r8SZnK6ZAbvx6yjaMzcS0mBbGGLeNQcIwUkN6PgrO0lu6PiN870rBS5I
-X-Gm-Gg: AZFdTZcnb4mjkvE/rCB4l9UsV4bFnIiI4uB/QYdl88EKGOPeSHmmaaEqUXfMkcLgeW4
-	g0AuXTCN2uqs689xa1XMdJGeuECwGkd9vOcxHeWVLpQLmUBFKzDsFykvFXM9ZYLP5cTu8xd1f3K
-	S+uXAErLO1VCgqZSAxdkOBBY6kXwHuYxB001TPa8Fz8WbjYz+yrtB8E1RGfJVWsmVbWZpThO4ho
-	RRRNhQE35Yhc+L3B/3OXug8jGY9cL3Wg3QKZkXfyan+7tckj43B0KdHGuLD+P3zomLa3XGo1X7X
-	1zxYi1lkaMEKuX3E7KX4zP+0/Nmbzl9wMcVJENRwI/SHAzoS1mJwuhGI1DGQwfsmoBOdjYLkQAf
-	rYQzDFpnM6SHeQ2CKvD+tFfx1PYnbkCNo/qzKjMveYHDKuehmxYkmwgbHJ9X72CmpZ+NL4luqWh
-	vUTtjhSgCKx7ms7K1+Wdqm534Y/KBLb/bgyerCzYI3U56O2VkgXu6vVYRoIFHopj1XUOAGGQH/C
-	tZmA57vMqMHNjEY8RlTFfg1i6YSjc4dXBcYwXogxcQOy8zsY/lN/x5wLijjt2Zr4HCToh+9c1kv
-	/iLYRKAAUfwRIrtg32RSTe+UBGcp4c26KxM=
-X-Received: by 2002:a17:903:388f:b0:2ed:1fba:e5eb with SMTP id d9443c01a7336-2f504168c3emr11259225ad.27.1797324219994;
-        Tue, 15 Dec 2026 00:43:39 -0800 (PST)
-Received: from gigadevice ([218.17.198.186])
-        by smtp.gmail.com with ESMTPSA id d9443c01a7336-2f509cc41f3sm11841575ad.59.2026.12.15.00.43.37
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Tue, 15 Dec 2026 00:43:39 -0800 (PST)
-Date: Tue, 15 Dec 2026 16:43:34 +0800
-From: Teng Wu <gigadevice2025@gmail.com>
-To: Miquel Raynal <miquel.raynal@bootlin.com>,
-	Richard Weinberger <richard@nod.at>,
-	Vignesh Raghavendra <vigneshr@ti.com>
-Cc: linux-mtd@lists.infradead.org, linux-kernel@vger.kernel.org,
-	Tudor Ambarus <tudor.ambarus@linaro.org>, teng.wu@gigadevice.com
-Subject: [PATCH 2/3] mtd: spinand: gigadevice: add continuous read op
- variants for GD5F1GM9
-Message-ID: <ayD9ts3u/ake83gl@gigadevice>
-References: <919d62a832ad49a38ebc6bff4fb469e0@gmail.com>
+  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
+  t=1797324221; x=1828860221;
+  h=from:to:cc:subject:date:message-id:in-reply-to:
+   references:mime-version:content-transfer-encoding;
+  bh=lDKjOP1PEkTi8HkDnbBjQE8cB40qqnS9vDJWVEFOJM8=;
+  b=BCVAJqYYuTl96CfoX2YLV2efa/VXMQPhUT+DmwbxPLahF5B5jW+crTQ6
+   X0j3uEKgJKRTotyWpI9Dw4GO3IkXl0OqMzNGSFB8V2SPLqilGhcWdeuIW
+   p2yroOolnbxPx7h7QBP5UpLIXFNHzvHaUKrMRVoSf6ynno2OmIjKwA4J8
+   IEA7/VTKJnfyTgr80Az3t3RLZctApFJntaK9gTiBcphq0hLhio2jkh0x3
+   e7VZQzzFG324yrLywbrRvn9Ac3LKLNMInEkZ5IQdqwsf7/osRqt3XX92a
+   1xIAS6EstEVQTgShNKoTSFcrcvAhgXZI65LOacm/tyLl7YyYob3BV35IK
+   g==;
+X-CSE-ConnectionGUID: C33bniXrRLuNEW1wSZROpw==
+X-CSE-MsgGUID: 3/1Qdx3ERSanVDjGz80GtQ==
+X-IronPort-AV: E=McAfee;i="6800,10657,11996"; a="6383013"
+X-IronPort-AV: E=Sophos;i="6.29,103,1794902400"; 
+   d="scan'208";a="6383013"
+Received: from orviesa008.jf.intel.com ([10.64.159.148])
+  by orvoesa107.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 15 Dec 2026 00:43:40 -0800
+X-CSE-ConnectionGUID: zwZygAXzQrqhQR2zR08c7A==
+X-CSE-MsgGUID: YyEKHE+CTH+OUGGohuFV6A==
+X-ExtLoop1: 1
+X-IronPort-AV: E=Sophos;i="6.29,103,1794902400"; 
+   d="scan'208";a="16716131"
+Received: from yzhao56-desk.sh.intel.com ([10.239.47.61])
+  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 15 Dec 2026 00:43:35 -0800
+From: Yan Zhao <yan.y.zhao@intel.com>
+To: seanjc@google.com,
+	pbonzini@redhat.com,
+	david@kernel.org
+Cc: kvm@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	x86@kernel.org,
+	rick.p.edgecombe@intel.com,
+	dave.hansen@intel.com,
+	kas@kernel.org,
+	ackerleytng@google.com,
+	michael.roth@amd.com,
+	tabba@google.com,
+	vannapurve@google.com,
+	sagis@google.com,
+	vbabka@suse.cz,
+	thomas.lendacky@amd.com,
+	nik.borisov@suse.com,
+	pgonda@google.com,
+	fan.du@intel.com,
+	jun.miao@intel.com,
+	francescolavra.fl@gmail.com,
+	jgross@suse.com,
+	xiaoyao.li@intel.com,
+	binbin.wu@linux.intel.com,
+	chao.p.peng@intel.com,
+	chao.gao@intel.com,
+	yan.y.zhao@intel.com
+Subject: [RFC PATCH 7/7] [WORKAROUND] KVM: guest_memfd: Allow out-of-place conversion for gmem buddy testing
+Date: Tue, 15 Dec 2026 16:01:37 +0800
+Message-ID: <20261215080137.737613-1-yan.y.zhao@intel.com>
+X-Mailer: git-send-email 2.50.1
+In-Reply-To: <20261215075803.737250-1-yan.y.zhao@intel.com>
+References: <20261215075803.737250-1-yan.y.zhao@intel.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -99,144 +104,71 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
-Content-Disposition: inline
-In-Reply-To: <919d62a832ad49a38ebc6bff4fb469e0@gmail.com>
+Content-Transfer-Encoding: 8bit
 
-In Continuous Read Mode 1 (NR=0, CRDC=0, default), GD5F1GM9 drops the
-column address and requires extra dummy cycles compared to normal read
-(3 bytes for 0x03, 4 bytes for 0x0b/0x3b/0x6b/0xbb, 6 bytes for 0xeb).
-Reusing the normal read template sent only 8 clocks for 0xeb instead of
-12, causing a 2-byte data shift during quad continuous reads.
+Do not add the flag KVM_MEMSLOT_GMEM_ONLY to a gmem slot when both
+gmem_in_place_conversion and gmem_huge_private_mem_from_buddy are true.
+This allows the gmem_huge_private_mem_from_buddy mode to allocate shared
+memory from a different backend even though gmem_in_place_conversion is
+true.
 
-Add dedicated Mode 1 continuous read cache op variants (keeping a 1-byte
-zero address and reducing the dummy byte count by 1 for SPI controller
-dirmap compatibility), wire them via SPINAND_INFO_OP_VARIANTS_WITH_CONT(),
-and drop the unused GD_FEATURE_CRDC macro.
+Commit 2e646bcfcf90 ("KVM: guest_memfd: Always fault from guest_memfd if
+in-place conversion is enabled") enforces in-place conversion when
+gmem_in_place_conversion is true by disallowing allocating shared memory
+through the specified HVA in a slot that has gmem.
 
-Fixes: 49b925421704 ("mtd: spinand: gigadevice: Add continuous read support")
-Signed-off-by: Teng Wu <gigadevice2025@gmail.com>
+For testing purposes only, the TDX huge page series uses the
+gmem_huge_private_mem_from_buddy mode to serve as the gmem huge page
+allocator.
+
+The gmem_huge_private_mem_from_buddy mode is only enabled when
+gmem_in_place_conversion is true. For simplicity, this mode does not split
+huge folios upon private-to-shared conversions. Instead, huge private
+folios are always retained in the gmem inode filemap cache without
+splitting, even when parts of them are not mapped as private memory. Shared
+memory is allocated through HVA from a different backend. That is, when
+gmem_in_place_conversion is true, the gmem_huge_private_mem_from_buddy mode
+can be enabled to leverage per-gmem memory attributes while still using
+out-of-place conversions.
+
+Signed-off-by: Yan Zhao <yan.y.zhao@intel.com>
 ---
- drivers/mtd/nand/spi/gigadevice.c | 75 +++++++++++++++++++++++++++----
- 1 file changed, 66 insertions(+), 9 deletions(-)
+This workaround can be dropped once the final hugetlb-based gmem is
+available, or once the gmem huge buddy testing code supports huge folio
+splitting for private-to-shared conversions.
+---
+ Documentation/virt/kvm/api.rst | 3 ++-
+ virt/kvm/guest_memfd.c         | 3 ++-
+ 2 files changed, 4 insertions(+), 2 deletions(-)
 
-diff --git a/drivers/mtd/nand/spi/gigadevice.c b/drivers/mtd/nand/spi/gigadevice.c
-index ed0243abac98..b6c1590eb80f 100644
---- a/drivers/mtd/nand/spi/gigadevice.c
-+++ b/drivers/mtd/nand/spi/gigadevice.c
-@@ -26,7 +26,6 @@
+diff --git a/Documentation/virt/kvm/api.rst b/Documentation/virt/kvm/api.rst
+index 03d5e1241196..f02e043f6c7d 100644
+--- a/Documentation/virt/kvm/api.rst
++++ b/Documentation/virt/kvm/api.rst
+@@ -6533,7 +6533,8 @@ specified via KVM_CREATE_GUEST_MEMFD.  Currently defined flags:
+ When the KVM MMU performs a PFN lookup to service a guest fault, the fault will
+ always be consumed from guest_memfd, regardless of whether it is a shared or a
+ private fault (unless in-place conversion is disabled and the backing
+-guest_memfd does not have the GUEST_MEMFD_FLAG_MMAP flag set).
++guest_memfd does not have the GUEST_MEMFD_FLAG_MMAP flag set or if the
++kvm.gmem_2MB_private_mem_from_buddy_for_testing is on).
  
- /* Feature bit definitions */
- #define GD_FEATURE_NR	BIT(3)	/* Normal Read(1=normal,0=continuous) */
--#define GD_FEATURE_CRDC	BIT(2)	/* Continuous Read Dummy */
+ See KVM_SET_USER_MEMORY_REGION2 for additional details.
  
- /* ECC status extraction helpers */
- #define GD_ECCSR_LAST_PAGE(eccsr)	FIELD_GET(GENMASK(3, 0), eccsr)
-@@ -38,6 +37,54 @@
- #define GD_ECCSR_UNCOR_ERROR		2
- #define GD_ECCSR_8_BITFLIPS		3
+diff --git a/virt/kvm/guest_memfd.c b/virt/kvm/guest_memfd.c
+index 5cec6cc1544f..c0712070d66f 100644
+--- a/virt/kvm/guest_memfd.c
++++ b/virt/kvm/guest_memfd.c
+@@ -1127,7 +1127,8 @@ int kvm_gmem_prepare_memory_region(struct kvm *kvm, struct kvm_memory_slot *slot
+ 	 */
+ 	slot->gmem.file = file;
+ 	slot->gmem.pgoff = offset >> PAGE_SHIFT;
+-	if (gmem_in_place_conversion || kvm_gmem_supports_mmap(inode))
++	if ((gmem_in_place_conversion && !gmem_huge_private_mem_from_buddy) ||
++	    kvm_gmem_supports_mmap(inode))
+ 		slot->flags |= KVM_MEMSLOT_GMEM_ONLY;
  
-+/*
-+ * In Continuous Read Mode 1 (NR=0, CRDC=0), GD5F1GM9 ignores the column
-+ * address and treats all bytes after the opcode as dummy cycles. Keep a
-+ * 1-byte zero address and reduce the dummy byte count by 1 so SPI controllers
-+ * that require an address phase in dirmap ops can still issue the transfer.
-+ */
-+#define GD_CONT_READ_FROM_CACHE_1S_1S_1S_OP(ndummy, buf, len, freq)	\
-+	SPI_MEM_OP(SPI_MEM_OP_CMD(0x03, 1),				\
-+		   SPI_MEM_OP_ADDR(1, 0, 1),				\
-+		   SPI_MEM_OP_DUMMY((ndummy) - 1, 1),			\
-+		   SPI_MEM_OP_DATA_IN(len, buf, 1),			\
-+		   SPI_MEM_OP_MAX_FREQ(freq))
-+
-+#define GD_CONT_READ_FROM_CACHE_FAST_1S_1S_1S_OP(ndummy, buf, len, freq) \
-+	SPI_MEM_OP(SPI_MEM_OP_CMD(0x0b, 1),				\
-+		   SPI_MEM_OP_ADDR(1, 0, 1),				\
-+		   SPI_MEM_OP_DUMMY((ndummy) - 1, 1),			\
-+		   SPI_MEM_OP_DATA_IN(len, buf, 1),			\
-+		   SPI_MEM_OP_MAX_FREQ(freq))
-+
-+#define GD_CONT_READ_FROM_CACHE_1S_1S_2S_OP(ndummy, buf, len, freq)	\
-+	SPI_MEM_OP(SPI_MEM_OP_CMD(0x3b, 1),				\
-+		   SPI_MEM_OP_ADDR(1, 0, 1),				\
-+		   SPI_MEM_OP_DUMMY((ndummy) - 1, 1),			\
-+		   SPI_MEM_OP_DATA_IN(len, buf, 2),			\
-+		   SPI_MEM_OP_MAX_FREQ(freq))
-+
-+#define GD_CONT_READ_FROM_CACHE_1S_2S_2S_OP(ndummy, buf, len, freq)	\
-+	SPI_MEM_OP(SPI_MEM_OP_CMD(0xbb, 1),				\
-+		   SPI_MEM_OP_ADDR(1, 0, 2),				\
-+		   SPI_MEM_OP_DUMMY((ndummy) - 1, 2),			\
-+		   SPI_MEM_OP_DATA_IN(len, buf, 2),			\
-+		   SPI_MEM_OP_MAX_FREQ(freq))
-+
-+#define GD_CONT_READ_FROM_CACHE_1S_1S_4S_OP(ndummy, buf, len, freq)	\
-+	SPI_MEM_OP(SPI_MEM_OP_CMD(0x6b, 1),				\
-+		   SPI_MEM_OP_ADDR(1, 0, 1),				\
-+		   SPI_MEM_OP_DUMMY((ndummy) - 1, 1),			\
-+		   SPI_MEM_OP_DATA_IN(len, buf, 4),			\
-+		   SPI_MEM_OP_MAX_FREQ(freq))
-+
-+#define GD_CONT_READ_FROM_CACHE_1S_4S_4S_OP(ndummy, buf, len, freq)	\
-+	SPI_MEM_OP(SPI_MEM_OP_CMD(0xeb, 1),				\
-+		   SPI_MEM_OP_ADDR(1, 0, 4),				\
-+		   SPI_MEM_OP_DUMMY((ndummy) - 1, 4),			\
-+		   SPI_MEM_OP_DATA_IN(len, buf, 4),			\
-+		   SPI_MEM_OP_MAX_FREQ(freq))
-+
- struct gigadevice_priv {
- 	bool continuous_read;
- };
-@@ -74,6 +121,14 @@ static SPINAND_OP_VARIANTS(read_cache_variants_2gq5,
- 		SPINAND_PAGE_READ_FROM_CACHE_FAST_1S_1S_1S_OP(0, 1, NULL, 0, 0),
- 		SPINAND_PAGE_READ_FROM_CACHE_1S_1S_1S_OP(0, 1, NULL, 0, 0));
- 
-+static SPINAND_OP_VARIANTS(cont_read_cache_variants_gm9,
-+		GD_CONT_READ_FROM_CACHE_1S_4S_4S_OP(6, NULL, 0, 0),
-+		GD_CONT_READ_FROM_CACHE_1S_1S_4S_OP(4, NULL, 0, 0),
-+		GD_CONT_READ_FROM_CACHE_1S_2S_2S_OP(4, NULL, 0, 0),
-+		GD_CONT_READ_FROM_CACHE_1S_1S_2S_OP(4, NULL, 0, 0),
-+		GD_CONT_READ_FROM_CACHE_FAST_1S_1S_1S_OP(4, NULL, 0, 0),
-+		GD_CONT_READ_FROM_CACHE_1S_1S_1S_OP(3, NULL, 0, 0));
-+
- static SPINAND_OP_VARIANTS(write_cache_variants,
- 		SPINAND_PROG_LOAD_1S_1S_4S_OP(true, 0, NULL, 0),
- 		SPINAND_PROG_LOAD_1S_1S_1S_OP(true, 0, NULL, 0));
-@@ -666,24 +721,26 @@ static const struct spinand_info gigadevice_spinand_table[] = {
- 		     SPINAND_ID(SPINAND_READID_METHOD_OPCODE_DUMMY, 0x91, 0x01),
- 		     NAND_MEMORG(1, 2048, 128, 64, 1024, 20, 1, 1, 1),
- 		     NAND_ECCREQ(8, 512),
--		     SPINAND_INFO_OP_VARIANTS(&read_cache_variants_1gq5,
--					      &write_cache_variants,
--					      &update_cache_variants),
-+		     SPINAND_INFO_OP_VARIANTS_WITH_CONT(&read_cache_variants_1gq5,
-+							&write_cache_variants,
-+							&update_cache_variants,
-+							&cont_read_cache_variants_gm9),
- 		     SPINAND_HAS_QE_BIT,
- 		     SPINAND_ECCINFO(&gd5fxgqx_variant2_ooblayout,
- 				     gd5fxgm9_ecc_get_status),
--			SPINAND_CONT_READ(gd5fxgm9_set_continuous_read)),
-+		     SPINAND_CONT_READ(gd5fxgm9_set_continuous_read)),
- 	SPINAND_INFO("GD5F1GM9RExxG",
- 		     SPINAND_ID(SPINAND_READID_METHOD_OPCODE_DUMMY, 0x81, 0x01),
- 		     NAND_MEMORG(1, 2048, 128, 64, 1024, 20, 1, 1, 1),
- 		     NAND_ECCREQ(8, 512),
--		     SPINAND_INFO_OP_VARIANTS(&read_cache_variants_1gq5,
--					      &write_cache_variants,
--					      &update_cache_variants),
-+		     SPINAND_INFO_OP_VARIANTS_WITH_CONT(&read_cache_variants_1gq5,
-+							&write_cache_variants,
-+							&update_cache_variants,
-+							&cont_read_cache_variants_gm9),
- 		     SPINAND_HAS_QE_BIT,
- 		     SPINAND_ECCINFO(&gd5fxgqx_variant2_ooblayout,
- 				     gd5fxgm9_ecc_get_status),
--			SPINAND_CONT_READ(gd5fxgm9_set_continuous_read)),
-+		     SPINAND_CONT_READ(gd5fxgm9_set_continuous_read)),
- };
- 
- static int gd5fxgm9_spinand_init(struct spinand_device *spinand)
+ 	/*
 -- 
-2.34.1
+2.50.1
 
