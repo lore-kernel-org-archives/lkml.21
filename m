@@ -1,113 +1,67 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=195.135.223.130
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=202.38.64.46
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797328201;
-	b=fRZsuEA7gZhrcErD+uEu96PfzmFvU9c9oXMumkqAOZFiEk1jIAoCrPaQL64C2pIxj865
-	 eNsT/77R6UDXWTPL+n3sfeAqUD5XiCgWPoZN+5QARXEMtQ5Bx7w3I/pCgB4r8oXdt3qni
-	 nf/v8NKxMK6VPT/lcnt855/bRTy6tUUJpMKtQIMwWkfNS1kPSDcTKLO3OZ28BMVnaNZts
-	 d/MsWq0HSR3lJB+NBcOENaaONf1LteYFsqnrBJP7Eru7M3CkJfKJpWMDaFr9IImp2gYZB
-	 +g76e50PYnICJ3WOAQhY1dN1YMX9z4ElGwFR9n9DjLjFUB/+y9Jn2DRLfnhGnsypsSA==
+	t=1797328209;
+	b=HZG2+P5FKnX+Bp53eR8aIQQ+EQpmqE5ZTCruCSloKcFPhzi/3ljOve11Bb01OaCwoaYm
+	 hlTFZ6KdpORFxxHD/CnYRZOCMCRyrhyw4ztsmqqDonSY94gzdoR7Ger3XYz5ydPi02nq5
+	 fBjaoiBBI4/zfIRbKEccSQY0G55YrRr8evo5Be5mtyJU99ccl0MEPCYxaEOGIACvECsOc
+	 HmspX35BlOa6jpuqMm+zbiYqYdLLxWiMeXJMo5kn9489k657VznK9Iwk+gX/UgudQYvBg
+	 Do12okrRbI0YF1/BSoOQSXQEswQ+hE5LSNCYG0ZifBeXHSDt9rhg46wICsHQniQD2NA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797328201;
-	h=DMARC-Filter:Received:DKIM-Signature:DKIM-Signature:DKIM-Signature:
-	 DKIM-Signature:Received:Received:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To:
-	 X-Spamd-Result:X-Rspamd-Action:X-Rspamd-Server:X-Spam-Score:
-	 X-Spam-Level:X-Rspamd-Queue-Id:X-Spam-Flag;
-	bh=sybCXrINeWrZCVPR8bVpBbt0xS/y9MFUm11Dpf8odr4=;
-	b=Y6w2/R7E5oyPGWebZft0dRWIbdvdsm0stRL76zkQ6HURZ4dt3ImX/r8oHoBhwArKGS/O
-	 Bap4pHBLXLkxl571LX6bGV5pN2k4rxEEnMHmKq5oErn71PEmjqRy2ESy7PHB9mdyYTiQ+
-	 2FqB+H+mNcadB8dvJr9K7PIJ7Nw1ayzUZ5McmaHgvQMzK7/Be7bWhMehWD9uJdNgLb0y1
-	 ic0mzz2ykYpPpCCKtbRO4esgv2nzRfrJpvVeMIJZfLCj1KJRYEW58nfB9peGRuCHmtuus
-	 au8H/oaM0shaSOf1FW6mUXxIRur3g/dEydGPMA1hFYvbxUFJIxrX14uOd5wyVn3jFGQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797328209;
+	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
+	 Message-ID:In-Reply-To:References:Content-Type:
+	 Content-Transfer-Encoding:MIME-Version:X-CM-TRANSID:
+	 X-Coremail-Antispam:X-CM-SenderInfo;
+	bh=AD2j0Ao6Od820cfdxRUKu4737+P5OvIZI4LU9MoYkhk=;
+	b=HkejIK14d5pwn5ZjKSDy3x4ck1X+jm4mvITZi2WTDjOgWKflunShdmOXRTTTMV6hqSrL
+	 njJ2bc09sCrKpod3MBJsuekLpgEWm2xxySl07BjMzfdh2zaOvOv5XL4zxTXFBbckpFTNz
+	 VzGCfI+TNh1Q1iPOe/n259mut/eC572nCUrXER+LRiOwWj7IyDg9YIrE5M91WqH5MgGdl
+	 5lbzAU1nBRsVZeBCJu7xu/Y7Eb/P9EyZHFmHo2tjONZCXL/53/IwCu4BMtAluv/QrD1PT
+	 K0LdX4hhbx8uZ7xnZeCOCCMvgQMo/ZNGCBYeueakF71S+enjT5qzp81JXcYMF06EImg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=suse.de;
-	spf=pass smtp.mailfrom=suse.de;
-	dkim=pass header.d=suse.de header.i=@suse.de header.a=rsa-sha256 header.s=susede2_rsa header.b=BNgUEzEt;
-	dkim=pass header.d=suse.de header.i=@suse.de header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=RnNz7oBX;
-	dkim=pass header.d=suse.de header.i=@suse.de header.a=rsa-sha256 header.s=susede2_rsa header.b=BNgUEzEt;
-	dkim=neutral header.d=suse.de header.i=@suse.de header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=RnNz7oBX;
-	arc=none smtp.remote-ip=195.135.223.130
-Received: from smtp-out1.suse.de (smtp-out1.suse.de [195.135.223.130])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
-	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 83459606A31D;
-	Tue, 15 Dec 2026 09:50:00 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 83459606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=suse.de
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=suse.de
+	dmarc=pass header.from=mail.ustc.edu.cn;
+	spf=pass smtp.mailfrom=mail.ustc.edu.cn;
+	dkim=pass header.d=mail.ustc.edu.cn header.i=@mail.ustc.edu.cn header.a=rsa-sha256 header.s=dkim header.b=EpSfDfWz;
+	arc=none smtp.remote-ip=202.38.64.46
+Received: from ustc.edu.cn (smtp.ustc.edu.cn [202.38.64.46])
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 4BCE2606A32F;
+	Tue, 15 Dec 2026 09:50:06 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4BCE2606A32F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=mail.ustc.edu.cn
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=mail.ustc.edu.cn
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=suse.de header.i=@suse.de header.a=rsa-sha256 header.s=susede2_rsa header.b=BNgUEzEt;
-	dkim=pass header.d=suse.de header.i=@suse.de header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=RnNz7oBX;
-	dkim=pass (1024-bit key) header.d=suse.de header.i=@suse.de header.a=rsa-sha256 header.s=susede2_rsa header.b=BNgUEzEt;
-	dkim=neutral header.d=suse.de header.i=@suse.de header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=RnNz7oBX
-Received: from imap1.dmz-prg2.suse.org (imap1.dmz-prg2.suse.org [IPv6:2a07:de40:b281:104:10:150:64:97])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature RSA-PSS (4096 bits) server-digest SHA256)
-	(No client certificate requested)
-	by smtp-out1.suse.de (Postfix) with ESMTPS id 2ACF3223D2;
-	Tue, 15 Dec 2026 09:49:58 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=suse.de; s=susede2_rsa;
-	t=1797328198; h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
-	 mime-version:mime-version:content-type:content-type:
-	 in-reply-to:in-reply-to:references:references;
-	bh=sybCXrINeWrZCVPR8bVpBbt0xS/y9MFUm11Dpf8odr4=;
-	b=BNgUEzEttpxtZgtyp26vR6Akrmco0atLNWCrnNApW0Akm1JmiPOyBIAAbf+8bh7JCuiFBu
-	hRKFjLnOWt6sa63SsCpgG53dZFWloXE9ZJoMBRJxpwQirWSHS/eWLKU8gtueKg1UUe3Meg
-	csNrZtoL7E5fGAVG3OkYYnMTxjMXTMg=
-DKIM-Signature: v=1; a=ed25519-sha256; c=relaxed/relaxed; d=suse.de;
-	s=susede2_ed25519; t=1797328198;
-	h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
-	 mime-version:mime-version:content-type:content-type:
-	 in-reply-to:in-reply-to:references:references;
-	bh=sybCXrINeWrZCVPR8bVpBbt0xS/y9MFUm11Dpf8odr4=;
-	b=RnNz7oBXIv78v+teqcwaqOy6vg/+1Cn83DsV+3O6ixKVaebgnAMfqWsgIW2FVV7NQ14f7B
-	uvsv9r72s2ohJOBg==
-Authentication-Results: smtp-out1.suse.de;
-	dkim=pass header.d=suse.de header.s=susede2_rsa header.b=BNgUEzEt;
-	dkim=pass header.d=suse.de header.s=susede2_ed25519 header.b=RnNz7oBX
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=suse.de; s=susede2_rsa;
-	t=1797328198; h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
-	 mime-version:mime-version:content-type:content-type:
-	 in-reply-to:in-reply-to:references:references;
-	bh=sybCXrINeWrZCVPR8bVpBbt0xS/y9MFUm11Dpf8odr4=;
-	b=BNgUEzEttpxtZgtyp26vR6Akrmco0atLNWCrnNApW0Akm1JmiPOyBIAAbf+8bh7JCuiFBu
-	hRKFjLnOWt6sa63SsCpgG53dZFWloXE9ZJoMBRJxpwQirWSHS/eWLKU8gtueKg1UUe3Meg
-	csNrZtoL7E5fGAVG3OkYYnMTxjMXTMg=
-DKIM-Signature: v=1; a=ed25519-sha256; c=relaxed/relaxed; d=suse.de;
-	s=susede2_ed25519; t=1797328198;
-	h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
-	 mime-version:mime-version:content-type:content-type:
-	 in-reply-to:in-reply-to:references:references;
-	bh=sybCXrINeWrZCVPR8bVpBbt0xS/y9MFUm11Dpf8odr4=;
-	b=RnNz7oBXIv78v+teqcwaqOy6vg/+1Cn83DsV+3O6ixKVaebgnAMfqWsgIW2FVV7NQ14f7B
-	uvsv9r72s2ohJOBg==
-Received: from imap1.dmz-prg2.suse.org (localhost [127.0.0.1])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature RSA-PSS (4096 bits) server-digest SHA256)
-	(No client certificate requested)
-	by imap1.dmz-prg2.suse.org (Postfix) with ESMTPS id CF0CE13408;
-	Tue, 15 Dec 2026 09:49:55 +0000 (UTC)
-Received: from dovecot-director2.suse.de ([2a07:de40:b281:106:10:150:64:167])
-	by imap1.dmz-prg2.suse.org with ESMTPSA
-	id H6EGLEMNIWuFOgAAD6G6ig
-	(envelope-from <pfalcato@suse.de>); Tue, 15 Dec 2026 09:49:55 +0000
-Date: Tue, 15 Dec 2026 09:49:54 +0000
-From: Pedro Falcato <pfalcato@suse.de>
-To: Chris Mason <mason@kernel.org>
-Cc: akpm@linux-foundation.org, david@kernel.org, ljs@kernel.org, 
-	linux-mm@kvack.org, liam@infradead.org, vbabka@kernel.org, rppt@kernel.org, 
-	surenb@google.com, mhocko@suse.com, jannh@google.com, shakeel.butt@linux.dev, 
-	oleg@redhat.com, kees@kernel.org, peterz@infradead.org, mingo@redhat.com, 
-	juri.lelli@redhat.com, vincent.guittot@linaro.org, dietmar.eggemann@arm.com, 
-	rostedt@goodmis.org, bsegall@google.com, mgorman@suse.de, vschneid@redhat.com, 
-	kprateek.nayak@amd.com, tglx@kernel.org, bp@alien8.de, dave.hansen@linux.intel.com, 
-	x86@kernel.org, hpa@zytor.com, ning.sun@intel.com, ardb@kernel.org, 
-	ilias.apalodimas@linaro.org, tboot-devel@lists.sourceforge.net, linux-efi@vger.kernel.org, 
-	linux-fsdevel@vger.kernel.org, linux-kernel@vger.kernel.org
-Subject: Re: [PATCH] mm: make mm_count an atomic_long_t
-Message-ID: <ayEM5LvknRG3IQ9k@pedro-suse.tail5790ac.ts.net>
-References: <20261209214808.21440-1-mason@kernel.org>
+	dkim=pass (1024-bit key, unprotected) header.d=mail.ustc.edu.cn header.i=@mail.ustc.edu.cn header.a=rsa-sha256 header.s=dkim header.b=EpSfDfWz
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+	d=mail.ustc.edu.cn; s=dkim; h=Received:From:To:Cc:Subject:Date:
+	Message-ID:In-Reply-To:References:Content-Type:
+	Content-Transfer-Encoding:MIME-Version; bh=AD2j0Ao6Od820cfdxRUKu
+	4737+P5OvIZI4LU9MoYkhk=; b=EpSfDfWzuEfPca2ViLhcyeRE0Jyu57htvHfWr
+	0OABvlrapbVAjixhQ0YqLkK8RV0fxCf5vff4p3y7XgUN0gfkbSlxc6URlN9/DJIH
+	BJBu4pXi4ToLvZuh5bW8TlwTTMDGvvZ5y6WRd8pKEodOrAeQUmJieAHVw5EenQOZ
+	+xC5zU=
+Received: from [127.0.1.1] (unknown [114.214.190.185])
+	by mailimap2024 (Coremail) with SMTP id 3pYKCgD3bzQ+DSFrCX1mAQ--.583S2;
+	Tue, 15 Dec 2026 17:49:50 +0800 (CST)
+From: Qianhui Xu <xiaqinghuan@mail.ustc.edu.cn>
+To: Gjorgji Rosikopulos <gjorgji.rosikopulos@oss.qualcomm.com>,
+ Vijay Kumar Tumati <vijay.tumati@oss.qualcomm.com>,
+ Bryan O'Donoghue <bryan.odonoghue@linaro.org>, linux-media@vger.kernel.org
+Cc: Loic Poulain <loic.poulain@oss.qualcomm.com>,
+ Vladimir Zapolskiy <vladimir.zapolskiy@linaro.org>,
+ linux-arm-msm@vger.kernel.org, linux-kernel@vger.kernel.org
+Subject: Re: [PATCH v2 2/2] media: camss: video: factor pipeline stream on/off
+ into a helper
+Date: Tue, 15 Dec 2026 17:49:49 +0800
+Message-ID: <179732818987.2283109.9290228283533765433@mail.ustc.edu.cn>
+In-Reply-To: <16b8daf4-577d-48bc-97fc-80d46a31422a@oss.qualcomm.com>
+References: <20261029123107.28705-1-xiaqinghuan@mail.ustc.edu.cn>    
+ <20261031041154.308030-1-xiaqinghuan@mail.ustc.edu.cn>    
+ <20261031041154.308030-3-xiaqinghuan@mail.ustc.edu.cn>    
+ <2390bf61-4e0a-4316-b147-18beac2b87b3@oss.qualcomm.com>    
+ <179730876205.3750818.10757791282486815026@mail.ustc.edu.cn>    
+ <16b8daf4-577d-48bc-97fc-80d46a31422a@oss.qualcomm.com>
+Content-Type: text/plain; charset="us-ascii"
+Content-Transfer-Encoding: 7bit
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -117,67 +71,49 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261209214808.21440-1-mason@kernel.org>
-X-Spamd-Result: default: False [-13.51 / 50.00];
-	SUSE_INTERNAL_BYPASS(-9.00)[];
-	BAYES_HAM(-3.00)[100.00%];
-	NEURAL_HAM_LONG(-1.00)[-1.000];
-	R_DKIM_ALLOW(-0.20)[suse.de:s=susede2_rsa,suse.de:s=susede2_ed25519];
-	NEURAL_HAM_SHORT(-0.20)[-1.000];
-	MIME_GOOD(-0.10)[text/plain];
-	MX_GOOD(-0.01)[];
-	RCVD_VIA_SMTP_AUTH(0.00)[];
-	ARC_NA(0.00)[];
-	RCPT_COUNT_TWELVE(0.00)[36];
-	RBL_SPAMHAUS_BLOCKED_OPENRESOLVER(0.00)[2a07:de40:b281:104:10:150:64:97:from];
-	TO_DN_SOME(0.00)[];
-	MIME_TRACE(0.00)[0:+];
-	MISSING_XM_UA(0.00)[];
-	RCVD_TLS_ALL(0.00)[];
-	R_RATELIMIT(0.00)[to_ip_from(RLziudqfrzo6b7hzgpxksh1d9i)];
-	RCVD_COUNT_TWO(0.00)[2];
-	FROM_EQ_ENVFROM(0.00)[];
-	FROM_HAS_DN(0.00)[];
-	RECEIVED_SPAMHAUS_BLOCKED_OPENRESOLVER(0.00)[2a07:de40:b281:106:10:150:64:167:received];
-	DBL_BLOCKED_OPENRESOLVER(0.00)[suse.de:dkim,suse.de:email,imap1.dmz-prg2.suse.org:helo,imap1.dmz-prg2.suse.org:rdns];
-	DKIM_SIGNED(0.00)[suse.de:s=susede2_rsa,suse.de:s=susede2_ed25519];
-	TO_MATCH_ENVRCPT_ALL(0.00)[];
-	DWL_DNSWL_BLOCKED(0.00)[suse.de:dkim];
-	DKIM_TRACE(0.00)[suse.de:+]
-X-Rspamd-Action: no action
-X-Rspamd-Server: rspamd2.dmz-prg2.suse.org
-X-Spam-Score: -13.51
-X-Spam-Level: 
-X-Rspamd-Queue-Id: 2ACF3223D2
-X-Spam-Flag: NO
+X-CM-TRANSID:3pYKCgD3bzQ+DSFrCX1mAQ--.583S2
+X-Coremail-Antispam: 1UD129KBjvJXoW7tF4fJrWkKF1fAFy5Xw45Awb_yoW8GF4UpF
+	4Ygw40krsrXFy2k39rZ3WSvry5Xa1fWwnrtr43Cas7urs8tr4qyFWfKFWI9Fy8AFZY9F17
+	Kr4DG3s5AFy5t3DanT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
+	9KBjDU0xBIdaVrnRJUUUvYb7Iv0xC_KF4lb4IE77IF4wAFF20E14v26r4j6ryUM7CY07I2
+	0VC2zVCF04k26cxKx2IYs7xG6rWj6s0DM7CIcVAFz4kK6r1j6r18M28lY4IEw2IIxxk0rw
+	A2F7IY1VAKz4vEj48ve4kI8wA2z4x0Y4vE2Ix0cI8IcVAFwI0_tr0E3s1l84ACjcxK6xII
+	jxv20xvEc7CjxVAFwI0_Gr1j6F4UJwA2z4x0Y4vEx4A2jsIE14v26rxl6s0DM28EF7xvwV
+	C2z280aVCY1x0267AKxVW0oVCq3wAS0I0E0xvYzxvE52x082IY62kv0487Mc02F40EFcxC
+	0VAKzVAqx4xG6I80ewAv7VC0I7IYx2IY67AKxVWUJVWUGwAv7VC2z280aVAFwI0_Jr0_Gr
+	1lOx8S6xCaFVCjc4AY6r1j6r4UM4x0Y48IcVAKI48JMxkF7I0En4kS14v26r126r1DMxkI
+	ecxEwVAFwVW8uwCF04k20xvY0x0EwIxGrwCFx2IqxVCFs4IE7xkEbVWUJVW8JwC20s026c
+	02F40E14v26r1j6r18MI8I3I0E7480Y4vE14v26r106r1rMI8E67AF67kF1VAFwI0_Jw0_
+	GFylIxkGc2Ij64vIr41lIxAIcVC0I7IYx2IY67AKxVWUJVWUCwCI42IY6xIIjxv20xvEc7
+	CjxVAFwI0_Jr0_Gr1lIxAIcVCF04k26cxKx2IYs7xG6r1j6r1xMIIF0xvEx4A2jsIE14v2
+	6r1j6r4UMIIF0xvEx4A2jsIEc7CjxVAFwI0_Gr0_Gr1UYxBIdaVFxhVjvjDU0xZFpf9x07
+	jwZ23UUUUU=
+X-CM-SenderInfo: 50ld1x5qjk3t3q6ptxnoox23vfohv3gofq/1tbiARECB2sgfCU-hwAtsS
 
-On Wed, Dec 09, 2026 at 05:00:14PM -0500, Chris Mason wrote:
-> Once an mm_struct has more than 2^32 references, mmdrop() frees it
-> while it's still in use.
-> 
-> mm_count is a 32-bit atomic_t that mmgrab() doesn't check for overflow.
-> Files like /proc/<pid>/mem hold a reference to the mm while open:
-> 
->     open 2^32 such files
->       proc_mem_open()
->         mmgrab()               /* mm_count wraps back to 1 */
->     close one of them
->       mem_release()
->         mmdrop()               /* mm_count drops to 0 */
->           __mmdrop()           /* frees the mm while it's in use */
-> 
-> The fix used here is to widen mm_count to 64 bits on 64-bit kernels.
-> 
-> Fixes: 6d08f2c71397 ("proc: make sure mem_open() doesn't pin the target's memory")
-> Signed-off-by: Chris Mason <mason@kernel.org>
+> Stream stream api support address this issue. And i think is proper way to
+> move forward. I plan to remove legacy support and enable stream api in
+> all the targets.
 
-Reviewed-by: Pedro Falcato <pfalcato@suse.de>
+The 06/12 CSID accounting covers both halves: with RDI0 running, RDI1
+propagates nothing upstream; a stop reaches CSIPHY only when no source
+pad still uses the sink stream.  08/12 and 04/12 undo on next-hop failure.
 
-This looks largely ok to me (particularly as mm_struct is already gigantic,
-4 bytes won't matter). But I don't think this strategy scales for most other
-kernel structs.
+> Please check my patchseries, the v3 will be posted soon:
+> https://lore.kernel.org/all/20261125182326.2767771-1-gjorgji.rosikopulos@oss.qualcomm.com/
 
--- 
-Pedro
+That link is [PATCH RESEND v2 00/12] from 2026-11-25; no v3 on lore as of
+today, and v2 only turns the streams path on for SM8250, SA8775P, SC7280.
+
+> Concurrent streaming and routing on one CSID with multiple VC was tested and verified.
+
+How did your test pass v4l2_subdev_enable_streams_api?  It is still a
+static bool, false, in v7.4-rc6 (v4l2-subdev.c:59): S_ROUTING returns
+-ENOIOCTLCMD (1073, 1097), QUERYCAP drops STREAMS (717).  Does v3 set it?
+
+Your 09/12 rewrites the same two camss-video.c functions, on the same
+pre-image (0852eb6f1315), as my pending v3 2/2.  I will hold that patch;
+my v3 becomes the csid_set_power() leak alone (parent_dev_ops->get() not
+dropped when pm_runtime_resume_and_get() fails, v7.4-rc6 camss-csid.c:697).
+---
+Prepared with AI assistance (pi coding agent); reviewed and edited by me.
+
