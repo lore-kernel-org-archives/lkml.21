@@ -1,105 +1,125 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=148.163.156.1
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=170.10.133.124
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797353195;
-	b=IpOmAcI3oGO+eBUIAoQCTeMKRpQ4lzRq9Bf8FrbwMs9lG5sxXFHeY2TzvAUD1hnqxsjr
-	 yQC1JEpxNhW7n/HE4ckBhMRH7K2OK/3W5/6w0ANMutLvGBihAIB4GmCYUuj012nAWBPwO
-	 BWGj5OWlS5+0YnoUs5RwsbEOtu7AU9IOTNsR4ReETqMUK3LXm9vdYt49wKpbzzkpIbu/1
-	 4+5E7RmqxwKhAMzFZUpxuY2fozXe6hjf+7bx4g8gk8YGEIA+G0OFD8e4shNrvl1trwgZk
-	 2W8Ta7FuxlyPYfSp7bIw3flY/dBCg4vVQtR05/vVPNqlKfSHqsT4N1kiFFzwjSTYrhw==
+	t=1797353249;
+	b=kGTgEh4AePFYKxA/u4T5DQ733A4V5YTlgFzP3E+D3RZZi6twMfO3Exl2IwZUF9l2VsH8
+	 pH78zcgrDtuL/2T73sP1IbN76O1ko/nvFy+yI1l1M17Kt6b8QITwpnNNEAlkwHgPdJfJM
+	 PugfP+qfT5s3mFBPIIqNT/3ezEfD4iPMo45HXFPoC8DW3NOZCuo1GRBTjFLBr5gD63Zkd
+	 o4+Djpk5sRzMcO7EaDF0xNklIvqX4YuLgnX0lGBd64rfLvjJyFs7+WMaMd10V/23t+y1M
+	 J1gcNMZqhhfmmeI87ltSmLFboeQrvzf9QpNElgPFsKCsiGYLQ/CfE2D4Vlkfa0nYMYQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797353195;
-	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:Received:
-	 Received:Received:Received:Received:Message-ID:Subject:From:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:Date:
-	 MIME-Version:User-Agent:X-TM-AS-GCONF:X-Proofpoint-Reinject:
-	 X-Proofpoint-GUID:X-Authority-Analysis:X-Proofpoint-Spam-Info:
-	 X-Proofpoint-ORIG-GUID:X-Proofpoint-Spam-Details-Enc:
-	 X-Proofpoint-Virus-Version:X-Proofpoint-Spam-Details;
-	bh=XJlgNo/8KEB8F0Wxh0TR5EFBVNfSilA4W3kd5EZwJsg=;
-	b=HVPmT1fTYl8yGYd9v0vPaMgoRlSuRgIgGLo0HrP8PoyXbXNGArVBWhQTwEig2v0icuZa
-	 vCtaIOGb65NvCBcEdQuU5e57PK84aq/cDIakBGna5j2z0XfqrxFaexdTFpnYHj1YC42aD
-	 yYcbXXOPdQgogkeVfb401CghDckz8OlIxgvwZPf7yWRv0Bgeewcd48FBjhijM5B5dpiIt
-	 bUsXgYwbi3PZ2p+KSlR0TUtfeXakIJLikcfI6npIdGtVw6V3xa9S5LAQ5JuYufcIYn8ic
-	 QJj98vWx8d93ABk08jzwuBsDNbJNepy5fU+Q39IyoUectaBC9XnAiz0+4HNsR0l5M4w==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797353249;
+	h=DMARC-Filter:DKIM-Signature:Received:X-MC-Unique:
+	 X-Mimecast-MFC-AGG-ID:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
+	 X-Received:Received:Date:From:To:Cc:Subject:Message-ID:References:
+	 MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=+YfzhdD8jOxr5VZAc4joV4hPz18KTvEK5qTZocMxNvA=;
+	b=ENzq3CyhZdx91PStJ4XrMtYtubecpItGwOoiTQnKIGzPzl1mXhEhDDqbiDqjiwH4J5S+
+	 Y/hGHna+LPC5zKIM7VY5Vk1dF4MhIKaCnJgNn/u9jCAa1BkC0xZ7IM/RI1B43bMeLW0Es
+	 7GmjxZJuZNJazPVXOArJyPDGsrgrlUYF+UN8HlTNv8Qy5WA62NHOD906kfc8IUGIHVXdK
+	 T/t3VDYLvCMxF5VWMF/80NneIKOsDRMlOKHFziPODZNFxXtX7KqWTiLtyBMV7J6q1O1aa
+	 hMkL5AK95R2rppjMQuQzMgbKjmr9KZCBhnKOrGwFoM179dXY/yI5bpM4Pv4rZMT6EsA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.ibm.com;
-	spf=pass smtp.mailfrom=linux.ibm.com;
-	dkim=pass header.d=ibm.com header.i=@ibm.com header.a=rsa-sha256 header.s=pp1 header.b=hC0VyLr3;
-	arc=none smtp.remote-ip=148.163.156.1
-Received: from mx0a-001b2d01.pphosted.com (mx0a-001b2d01.pphosted.com [148.163.156.1])
+	dmarc=pass header.from=redhat.com;
+	spf=pass smtp.mailfrom=redhat.com;
+	dkim=pass header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=X84WRtvL;
+	dkim=pass header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=google header.b=pGVoEFV1;
+	arc=none smtp.remote-ip=170.10.133.124
+Received: from us-smtp-delivery-124.mimecast.com (us-smtp-delivery-124.mimecast.com [170.10.133.124])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B1545606A31D;
-	Tue, 15 Dec 2026 16:46:34 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B1545606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.ibm.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.ibm.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 92214606A31D
+	for <linux-kernel@vger.kernel.org>; Tue, 15 Dec 2026 16:47:27 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 92214606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=redhat.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=redhat.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=ibm.com header.i=@ibm.com header.a=rsa-sha256 header.s=pp1 header.b=hC0VyLr3
-Received: from pps.filterd (m0360083.ppops.net [127.0.0.1])
-	by mx0a-001b2d01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BFD0DpP747288;
-	Tue, 15 Dec 2026 16:46:03 GMT
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=ibm.com; h=cc
-	:content-transfer-encoding:content-type:date:from:in-reply-to
-	:message-id:mime-version:references:subject:to; s=pp1; bh=XJlgNo
-	/8KEB8F0Wxh0TR5EFBVNfSilA4W3kd5EZwJsg=; b=hC0VyLr3I1TY1ig74PNSHW
-	C1Veo1TXwv1S8Qmaj1XgLYD863xoQfgJci4/GYpN+HA3NbBMvZIxPdX+dV7Hai11
-	YyhwycC81G0vAUoRrfFPxEJBPWXrSUQ7bZt/Piq92YZDN/YO7mi2JE0g3/mbNfWv
-	8sx0kxYVYxM57mFLCt8tNmni6asF2zajjeHIwb3/ygLTENIxPrW+dWJGHuGXANiv
-	7DytJ710oWlzMdwpNohXi9iwgcvWkR1XLg0uMdmnQd/w2sywnasij60qxfcLILN3
-	2S2LVRYIgYXc4HTIsHLIGgXAjB+BK5JTErEmZqXjnmmQ9NGCP/JCgDv+ZiiosTIg
-	==
-Received: from ppma13.dal12v.mail.ibm.com (dd.9e.1632.ip4.static.sl-reverse.com [50.22.158.221])
-	by mx0a-001b2d01.pphosted.com (PPS) with ESMTPS id 4jhhjpn3em-1
-	(version=TLSv1.3 cipher=TLS_AES_256_GCM_SHA384 bits=256 verify=NOT);
-	Tue, 15 Dec 2026 16:46:02 +0000 (GMT)
-Received: from pps.filterd (ppma13.dal12v.mail.ibm.com [127.0.0.1])
-	by ppma13.dal12v.mail.ibm.com (8.18.1.11/8.18.1.11) with ESMTP id 6BFD4PPi1379098;
-	Tue, 15 Dec 2026 16:46:02 GMT
-Received: from smtprelay02.wdc07v.mail.ibm.com ([172.16.1.69])
-	by ppma13.dal12v.mail.ibm.com (PPS) with ESMTPS id 4jhjtgj3ud-1
-	(version=TLSv1.2 cipher=ECDHE-RSA-AES256-GCM-SHA384 bits=256 verify=NOT);
-	Tue, 15 Dec 2026 16:46:02 +0000 (GMT)
-Received: from smtpav04.wdc07v.mail.ibm.com (smtpav04.wdc07v.mail.ibm.com [10.39.53.231])
-	by smtprelay02.wdc07v.mail.ibm.com (8.14.9/8.14.9/NCO v10.0) with ESMTP id 6BFGk1GJ11666114
-	(version=TLSv1/SSLv3 cipher=DHE-RSA-AES256-GCM-SHA384 bits=256 verify=OK);
-	Tue, 15 Dec 2026 16:46:01 GMT
-Received: from smtpav04.wdc07v.mail.ibm.com (unknown [127.0.0.1])
-	by IMSVA (Postfix) with ESMTP id 335E658045;
-	Tue, 15 Dec 2026 16:46:01 +0000 (GMT)
-Received: from smtpav04.wdc07v.mail.ibm.com (unknown [127.0.0.1])
-	by IMSVA (Postfix) with ESMTP id AC75458050;
-	Tue, 15 Dec 2026 16:45:59 +0000 (GMT)
-Received: from li-43857255-d5e6-4659-90f1-fc5cee4750ad.ibm.com (unknown [9.61.180.181])
-	by smtpav04.wdc07v.mail.ibm.com (Postfix) with ESMTP;
-	Tue, 15 Dec 2026 16:45:59 +0000 (GMT)
-Message-ID: <124f6dc00d17882aaeecbd85cf068e159d371286.camel@linux.ibm.com>
-Subject: Re: [PATCH v4] ima: fix races when deleting measurement list
- records
-From: Mimi Zohar <zohar@linux.ibm.com>
-To: Roberto Sassu <roberto.sassu@huaweicloud.com>,
-        Weibin Liu
-	 <liuwb@xiaopeng.com>, linux-integrity@vger.kernel.org
-Cc: linux-security-module@vger.kernel.org, linux-kernel@vger.kernel.org,
-        Roberto Sassu <roberto.sassu@huawei.com>,
-        Dmitry Kasatkin
- <dmitry.kasatkin@gmail.com>,
-        Eric Snowberg	 <eric.snowberg@oracle.com>,
-        Paul Moore <paul@paul-moore.com>, James Morris	 <jmorris@namei.org>,
-        "Serge
- E. Hallyn" <serge@hallyn.com>,
-        Steven Chen	 <chenste@linux.microsoft.com>, stable@vger.kernel.org,
-        Zhu Guanglei	 <zhugl3@xiaopeng.com>, Lin Qiaojie
- <linqj@xiaopeng.com>
-In-Reply-To: <c1c13dec-5234-4df9-ab88-3317f5483485@huaweicloud.com>
-References: <20261113145610.1826692-1-liuwb@xiaopeng.com>
-	 <7d0ec1b06038d1a6f3279e28447602342835c1e3.camel@huaweicloud.com>
-	 <09e4d8ab77804ed42709f0c59778f988e450656a.camel@linux.ibm.com>
-	 <c1c13dec-5234-4df9-ab88-3317f5483485@huaweicloud.com>
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
-Date: Tue, 15 Dec 2026 11:45:59 -0500
+	dkim=pass (1024-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=X84WRtvL;
+	dkim=pass (2048-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=google header.b=pGVoEFV1
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=redhat.com;
+	s=mimecast20190719; t=1797353247;
+	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
+	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
+	 in-reply-to:in-reply-to:references:references;
+	bh=+YfzhdD8jOxr5VZAc4joV4hPz18KTvEK5qTZocMxNvA=;
+	b=X84WRtvLljXVH6VZIBZoV0ckmKsIkPRw/K47X+3sJyI0Vmbfh6X17e0kB+R5zq01w+kBvD
+	EwRiJbEgGdWXwhk/eiVkjfI3k8d9H0sFV7miFueMVpx9y2g4BQJu8uQKAegglHw8Dgwvuo
+	ivCZ38YONo7gwEQDwJnJuqU5kMjc8FI=
+Received: from mail-wr1-f72.google.com (mail-wr1-f72.google.com
+ [209.85.221.72]) by relay.mimecast.com with ESMTP with STARTTLS
+ (version=TLSv1.3, cipher=TLS_AES_256_GCM_SHA384) id
+ us-mta-450-4riF418-PM6UP9wuRi5p1w-1; Tue, 15 Dec 2026 16:47:25 +0000
+X-MC-Unique: 4riF418-PM6UP9wuRi5p1w-1
+X-Mimecast-MFC-AGG-ID: 4riF418-PM6UP9wuRi5p1w_1797353244
+Received: by mail-wr1-f72.google.com with SMTP id ffacd0b85a97d-4c6ed3aad4cso562853f8f.1
+        for <linux-kernel@vger.kernel.org>; Tue, 15 Dec 2026 08:47:25 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=redhat.com; s=google; t=1797353244; x=1797958044; darn=vger.kernel.org;
+        h=in-reply-to:content-disposition:content-type:mime-version
+         :references:message-id:subject:cc:to:from:date:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=+YfzhdD8jOxr5VZAc4joV4hPz18KTvEK5qTZocMxNvA=;
+        b=pGVoEFV1YZZ2PlJ++4GKYZ9h5CEDMvkBmvf8EtxnvsC49UREHeFx2WDGwT7/FI2uxT
+         n5k7B/PHBDZ2pKYJQnAZXfRtkeoJO12OTREH0XXAPsMZxoz3iWbgdZhanxd1FJG66CQL
+         7C0XYemr5CrPPgN01uLa3owFo0UNha8hstJ7AJz1nNQgE02L+WjRep0C+rIP/fE9f0YM
+         5nfrRodtH/ELsDCX3nJd0nbzNbmc7NsrscrWTnTaTRoigGKWhbMXxfi1Ti4JctUlAHPA
+         Fhs9KM/r7YqQ91pXl23q0qm85+RtKUaxP0AWAsceB6ZOCX+N2tb7OHBjigvxvXM6279x
+         C9Xg==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797353244; x=1797958044;
+        h=in-reply-to:content-disposition:content-type:mime-version
+         :references:message-id:subject:cc:to:from:date:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=+YfzhdD8jOxr5VZAc4joV4hPz18KTvEK5qTZocMxNvA=;
+        b=n8bn94Xx3D8Dm81zCp63pn4/Tf4LFvFD12SVZjdyvn8b/yIphFGJtrcDvWlFBmw3wo
+         VZaonP94wl6CQNppDeKoUrsdQAiiijO3VQQBHBwJiWLVhigCanjyPQDE28MpcXXSAUHS
+         x/JyKfw/2X2TigmW/FJGuJAHVEfDS7HdzZqCYecbU8nhcmKka9tfcQfJt2SYtIK42p6R
+         tRUpGyqwlCIn0M5JJL4I1bWr9aE0Tv6cBUOwjzOipvSbICiE6RbjJ/NA08waZ3b0971J
+         NchvFgikU6hDisyC73Eaz2j8foxFIFWu6Ej6rR9esMJ9P4PlQHNx1c4vjUitHJZfwo4G
+         120g==
+X-Forwarded-Encrypted: i=1; AL+hErHFziVDu2iGybSoTHraRbiq8hEJraCRYcjrEH90sheASc8Fg2EBhQmMk3hGH68NfJvh6TBHXas0VObg8sg=@vger.kernel.org
+X-Gm-Message-State: AB4q+uFwt87eq0Y8FCk0DwAqsS/v++Fq3Try+ixqviU3bf+Xqj7BJb9g
+	2fB3nZhBuSILrD6Y4ysHInIPYNDCTPLOe//fyaZCJA1XEHGY81/y7JReIL2y9tt9PSrmLwyoo38
+	oDsfpBEPj3ZGXPexEGmc+rPB1zonsvVwqPZrEs6F+VJJT9+hXM6xSGL9FGFhsU6rPzQ==
+X-Gm-Gg: AZFdTZe8sqkZa/2e2FCecgsiXEdRaTLM1AcuKCJke4JMXmmxIW3OlUKs83fyx6/LT8E
+	0gVQr5f2WRlOLwazXuiFnnKbktpSz6uEt5CDqxh0rPZ2rjLHELqDH9BmpXMnqc5o37QwIcNcjDE
+	kUzkmxjqM55DH9zisqG2QOBww3YAG2bmwEjqnEokJP4+TEaRlEiMjcCnHC/bWtvQHUw1BbmNOzy
+	WcCcI0Z208TZ2j9NQ38rZEIvfqltCQFjDfYF2b/tCqkV5VUcDbOHhqea6/QTHzwFomJu9jE5khm
+	r+hN9FnnlsgbWaUqnoB2oaSJfsup0wegNWTro2lVGYUuBQssJzOlJJp15fFFm358IobzbGDCQoj
+	UdC99i4C3EivwDi9DqLtw5g1kVy7Pl9KpIYkt1FDrXr3acogexXnJ3ZBpQEW4xm78RqlHhwv0s1
+	DqpvH5Qh07Gq9DUA==
+X-Received: by 2002:a05:6000:22c1:b0:4d1:6718:fe0 with SMTP id ffacd0b85a97d-4e5594a510bmr17186548f8f.12.1797353243902;
+        Tue, 15 Dec 2026 08:47:23 -0800 (PST)
+X-Received: by 2002:a05:6000:22c1:b0:4d1:6718:fe0 with SMTP id ffacd0b85a97d-4e5594a510bmr17186466f8f.12.1797353243409;
+        Tue, 15 Dec 2026 08:47:23 -0800 (PST)
+Received: from jlelli-thinkpadt14gen4.remote.csb ([151.29.61.168])
+        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4e95edca3b5sm4607706f8f.44.2026.12.15.08.47.21
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Tue, 15 Dec 2026 08:47:22 -0800 (PST)
+Date: Tue, 15 Dec 2026 17:47:19 +0100
+From: Juri Lelli <juri.lelli@redhat.com>
+To: Mathieu Desnoyers <mathieu.desnoyers@efficios.com>
+Cc: peterz@infradead.org, mingo@redhat.com, vincent.guittot@linaro.org,
+	tglx@kernel.org, anna-maria@linutronix.de, frederic@kernel.org,
+	will@kernel.org, boqun@kernel.org, dietmar.eggemann@arm.com,
+	rostedt@goodmis.org, bsegall@google.com, mgorman@suse.de,
+	vschneid@redhat.com, kprateek.nayak@amd.com,
+	luca.abeni@santannapisa.it, tommaso.cucinotta@gmail.com,
+	mathieu.poirier@linaro.org, longman@redhat.com,
+	ridong.chen@linux.dev, tj@kernel.org, hannes@cmpxchg.org,
+	mkoutny@suse.com, shuah@kernel.org, bigeasy@linutronix.de,
+	clrkwllms@kernel.org, parri.andrea@gmail.com,
+	m.szyprowski@samsung.com, kayracizmeci@gmail.com,
+	weihengqiuu@gmail.com, linux-kernel@vger.kernel.org,
+	cgroups@vger.kernel.org, linux-kselftest@vger.kernel.org,
+	linux-rt-devel@lists.linux.dev, oleg@redhat.com, brauner@kernel.org
+Subject: Re: [PATCH v16 03/58] sched/deadline: Replenish a throttled task
+ boosted while asleep
+Message-ID: <ayFvF3WjBrPnx2mo@jlelli-thinkpadt14gen4.remote.csb>
+References: <cover.1797258819.git.mathieu.desnoyers@efficios.com>
+ <c6ffd05c6ca4b6bff30d147de25b0b923be7efa5.1797258820.git.mathieu.desnoyers@efficios.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -109,182 +129,68 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Evolution 3.62.2 (3.62.2-1.fc45) 
-X-TM-AS-GCONF: 00
-X-Proofpoint-Reinject: loops=2 maxloops=12
-X-Proofpoint-GUID: 1xFT_MNQjJRFh3FGABojt5ImEdOEsRuy
-X-Authority-Analysis: v=2.4 cv=cZZHPXDM c=1 sm=1 tr=0 ts=6b216ecb cx=c_pps
- a=AfN7/Ok6k8XGzOShvHwTGQ==:117 a=AfN7/Ok6k8XGzOShvHwTGQ==:17
- a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10 a=VkNPw1HP01LnGYTKEx00:22
- a=RnoormkPH1_aCDwRdu11:22 a=iQ6ETzBq9ecOQQE5vZCe:22 a=i0EeH86SAAAA:8
- a=VwQbUJbxAAAA:8 a=EgahoUkMAAAA:8 a=-0j4kb2h9bcxCFmbAkIA:9 a=QEXdDO2ut3YA:10
- a=D2SkTF70-_n5gOfERQdM:22
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjE1MDA2NSBTYWx0ZWRfX01lSf7lCwUEF
- hPDl1iEvPsJougLERncFBFaduHsLqcerlWAQEIyWUkUqULuv5AcNrtY5pDzprvmX52dWQ/6wQJK
- 423R4Abj2qhic5pYKQUiA/JUXKwDrL0=
-X-Proofpoint-ORIG-GUID: YGJXqYalpoJE0-n8xWujQV2eDrO-lLhM
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjE1MDA2NSBTYWx0ZWRfXwbXzbjxlIuvL
- afKG7/LdSWxNwqBmk/29bx4BQRFjTAZSiHZ9Z8lI4S3cSdZZP7V3PKHEHouBFGK63st3QZIJ+Zf
- T3JbxZgKQKyT3kxKofY0RUb+ZEOq73/vZAxK23sCyvgfwoDoUEXKrmqldEmBaD3p0zFyBEdZjGb
- pTw/LoiFZ5ht5nSVrvtIcOQscQ19bxbLqC/NG4rSi/B2mLXeyHDCROpV48J7F3UtKxDp1DAqI0i
- tomf2j6Tyuj0444i0uErdTuSh8O+FF17ZjTG67E1Lp8U3yBOVqTyNmXKmgjJP/9kHWOzT3cuCIb
- MSe31OL8ZD5ix9RfpFwctkH9GRDG2bpdBRZOr+SrdeoM0dZnq4jgfh1cjkGM0kJJ48X8dXNjs5+
- JxFNxMSXjS6LG4hLLWBV9zrWn3Pxx+rKXEwf3YPu/t7au+oOd8YIJlUyvnV0T9F0SNQ5Rxy1n6r
- SsMRK4vvMQfq8A8httw==
-X-Proofpoint-Virus-Version: vendor=baseguard
- engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
- definitions=2026-12-15_02,2026-12-14_01,2025-10-01_01
-X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
- clxscore=1015 lowpriorityscore=0 phishscore=0 priorityscore=1501 adultscore=0
- spamscore=0 impostorscore=0 bulkscore=0 suspectscore=0 malwarescore=0
- classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
- reason=mlx scancount=1 engine=8.22.0-2612040000 definitions=main-2612150065
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <c6ffd05c6ca4b6bff30d147de25b0b923be7efa5.1797258820.git.mathieu.desnoyers@efficios.com>
 
-Hi Weibin, Roberto,
+Hello,
 
-The patch description is really long and could be cleaned up a bit.  It
-definitely shouldn't start "Without this patch".  I could just remove that
-phrase, or we could replace it with Claude's cleanup below.  I'm fine eithe=
-r
-way.  What do you think?  No need to repost the patch.
+On 14/12/26 09:44, Mathieu Desnoyers wrote:
 
-ima_queue_delete_partial() looks up the queue entry at which the
-measurement list is cut without holding ima_extend_list_mutex, relying
-on ima_fs.c's "single-writer exclusion".  That exclusion is only
-enforced at open()/release() time, and the same task may open the file
-several times.  Each open() creates its own struct file, so f_pos_lock
-serializes neither those writers nor their readers.
+...
 
-Two racing writers can resolve the same or overlapping trim position;
-the second then dereferences an entry the first has already detached.
-Depending on timing this corrupts the list, reads freed memory in
-__list_cut_position(), or double-frees the entry.  A concurrent reader
-thread can also race with deletion, since seq_read()/seq_lseek() walk
-the list without ima_extend_list_mutex.
+> @@ -1346,6 +1346,14 @@ static enum hrtimer_restart dl_task_timer(struct hrtimer *timer)
+>  	p = dl_task_of(dl_se);
+>  	rq = task_rq_lock(p, &rf);
+>  
+> +	/*
+> +	 * The timer was armed again while this handler waited for the rq
+> +	 * lock: the task ran and was throttled again. A refill now would come
+> +	 * before its next period. Leave the task to the new expiry.
+> +	 */
+> +	if (hrtimer_is_queued(timer))
+> +		goto unlock;
+> +
 
-Reproducer: generate tens of thousands of records, open the
-measurement list for writing several times from one task, and write
-"20000\n" from as many threads.  KASAN reports a stack-out-of-bounds
-access in ima_queue_delete(); adding a reader thread triggers a GPF in
-ima_measurements_show().
+This looks right, but the race seems possible on tip already: a
+boosted wakeup lifts the throttle while the handler waits for the rq
+lock, then a deboost and a new throttle re-arm the timer, and the
+handler refills the task early. Maybe a separate patch with its own
+Fixes?
 
-Add ima_measure_rwsem at the file-operation layer: writers take it with
-down_write_killable() around _ima_measurements_write(), readers with
-down_read_killable() around seq_read() and seq_lseek().  A fatal signal
-while waiting returns -EINTR.  This covers the binary/ASCII and
-current/staged file operations.  The existing open-time exclusion is
-unchanged.
+...
 
-thanks,
+> @@ -1363,10 +1371,12 @@ static enum hrtimer_restart dl_task_timer(struct hrtimer *timer)
+>  	}
+>  
+>  	/*
+> -	 * The task might have been boosted by someone else and might be in the
+> -	 * boosting/deboosting path, its not throttled.
+> +	 * A boost overrides the throttle. enqueue_task_dl() lifts it when a
+> +	 * boosted task is enqueued, so a queued task needs nothing here. A
+> +	 * sleeping task can be boosted and deboosted before it wakes up.
+> +	 * Nothing would lift its throttle then, so replenish it below.
+>  	 */
+> -	if (is_dl_boosted(dl_se))
+> +	if (is_dl_boosted(dl_se) && task_on_rq_queued(p))
+>  		goto unlock;
 
-Mimi
+I wonder if we need a refill here. For a queued task, enqueue_task_dl()
+handles the boost by lifting the throttle, nothing else. Could we do the
+same for a sleeping one?
 
-On Thu, 2026-12-10 at 08:43 +0100, Roberto Sassu wrote:
->=20
-> On 12/9/2026 9:02 PM, Mimi Zohar wrote:
-> > On Wed, 2026-11-18 at 10:21 +0100, Roberto Sassu wrote:
-> > > On Fri, 2026-11-13 at 22:56 +0800, Weibin Liu wrote:
-> > > > Without this patch, ima_queue_delete_partial() looks up the queue e=
-ntry
-> > > > at which the measurement list has to be cut without holding
-> > > > ima_extend_list_mutex, and only takes the mutex afterwards for
-> > > > __list_cut_position().  The comment above the cut justifies this wi=
-th
-> > > > "ima_fs.c enforces single-writer exclusion".
-> > > >=20
-> > > > That exclusion only covers cross-process opens and is only enforced=
- at
-> > > > open() and release() time.  ima_measure_lock() registers measure_wr=
-iter
-> > > > at open() time and even lets the same task open the file again by
-> > > > incrementing measure_writer_extra_writes, while
-> > > > _ima_measurements_write() never checks the caller's identity.  A
-> > > > privileged task can therefore open several descriptors for the
-> > > > measurement list and use them concurrently from its own threads.  E=
-ach
-> > > > open() creates a separate struct file, so the f_pos_lock taken by
-> > > > fdget_pos() serializes neither these writers nor their readers.
-> > > >=20
-> > > > Two racing writers can then resolve the same, or an overlapping, tr=
-im
-> > > > position, and the second one dereferences a queue entry that the fi=
-rst
-> > > > one has already detached and handed to ima_queue_delete().  Dependi=
-ng
-> > > > on the interleaving this corrupts the measurement list, reads freed
-> > > > memory in __list_cut_position(), or frees the same entry twice.
-> > > >=20
-> > > > Reproducer: generate some tens of thousands of measurement records,
-> > > > open() the measurement list for writing several times from one task=
-,
-> > > > then write "20000\n" from that many threads using one descriptor ea=
-ch.
-> > > > KASAN reports a stack-out-of-bounds access in ima_queue_delete(),
-> > > > called from ima_queue_delete_partial().
-> > > >=20
-> > > > The extend mutex alone cannot protect readers: the binary and ASCII
-> > > > file operations call seq_read()/seq_lseek(), which traverse the lis=
-t
-> > > > without taking ima_extend_list_mutex.  Readers from other processes
-> > > > are already excluded at open time, but an independent O_RDWR descri=
-ptor
-> > > > lets a reader thread of the writer process race with deletion from
-> > > > another thread.  Adding a concurrent reader to the writer reproduce=
-r
-> > > > triggers a general protection fault in ima_measurements_show(), rea=
-ched
-> > > > from seq_read().
-> > > >=20
-> > > > Introduce ima_measure_rwsem at the file-operation layer.  Writers u=
-se
-> > > > down_write_killable() around _ima_measurements_write(); readers use
-> > > > down_read_killable() around seq_read() and seq_lseek().  If a fatal
-> > > > signal interrupts lock acquisition, return -EINTR without entering =
-the
-> > > > protected operation.  Cover the binary/ASCII and current/staged fil=
-e
-> > > > operations, since they all expose the same list traversal and delet=
-ion
-> > > > commands.  The resulting lock order is rwsem followed by seq_file's
-> > > > lock on the read side, or ima_extend_list_mutex on the write side.
-> > > > Freeing the private trimmed list remains outside the extend mutex b=
-ut
-> > > > inside the rwsem write-side critical section.  The existing open-ti=
-me
-> > > > exclusion remains unchanged, so one task cannot delete a staged lis=
-t
-> > > > belonging to another.
-> > > >=20
-> > > > Keep the existing list_for_each_entry_rcu() traversal outside
-> > > > ima_extend_list_mutex.  The rwsem serializes staging/delete writers=
-, so
-> > > > only ima_add_template_entry() can race with the traversal by append=
-ing
-> > > > an entry.  The selected entry stays valid until the cut.  Take the
-> > > > extend mutex only for the suspended check, the cut and the accounti=
-ng
-> > > > updates.  Preserve the error precedence: a short list returns -ENOE=
-NT
-> > > > before the suspended check.
-> > > >=20
-> > > > Suggested-by: Roberto Sassu <roberto.sassu@huawei.com>
-> > > > Fixes: e9b491e27bf6 ("ima: Add support for staging measurements wit=
-h prompt")
-> > > > Fixes: fcb0318a2969 ("ima: Support staging and deleting N measureme=
-nts records")
-> > > > Cc: stable@vger.kernel.org # v7.2+
-> > > > Reviewed-by: Lin Qiaojie <linqj@xiaopeng.com>
-> > > > Signed-off-by: Weibin Liu <liuwb@xiaopeng.com>
-> > >=20
-> > > Reviewed-by: Roberto Sassu <roberto.sassu@huawei.com>
-> >=20
-> > Can your Reviewed-by tag be converted to either a Reviewed-and-tested-b=
-y or
-> > Acked-by tag?
->=20
-> Sure:
->=20
-> Acked-by: Roberto Sassu <roberto.sassu@huawei.com>
->=20
-> Roberto
->=20
+	if (is_dl_boosted(dl_se)) {
+		if (!task_on_rq_queued(p))
+			dl_se->dl_throttled = 0;
+		goto unlock;
+	}
+
+The timer fires at the start of the next period, so the deadline has
+passed by then. Whenever the task wakes up, boosted or not,
+update_dl_entity() starts a new period with the right parameters, as
+for any late wakeup. No refill from the donor's parameters while
+asleep, so it would also take care of the overrun point already raised
+on this patch?
+
+Thanks,
+Juri
