@@ -1,112 +1,132 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=205.220.180.131
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=103.168.172.150
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797346983;
-	b=lEi1ycjgisilmkhWEc2Y/2zaAAghq9hbDpbX2fFPrnWh2AsdKjv/SMZnBlVxn0XWF4y2
-	 /eW0TGcFTUEVqvxxdGKJg6uHKhsLNw7MNkOMRKCCT9cv+t6DLAR3fUh/Uz7/odW6nbL48
-	 YTD+MAIqCVjSo/IaRWI4k6TYmYJhABOpAUtU6o34cQepGAzXA6FdUkfoqSwmatwQ5fkOm
-	 YnLaZZuzDKqJRIMTpkhOrBSkaba92yW5+G4NV+Q48GbN4Fod2f9BIBVcZ3CTnrY2+EWip
-	 KUq9XzKelmbc6kjjX9xtIgqYqTHFdOZGACsuhv8ee+8RX1pWd6oFaxfmHZ5fAh+Rmtw==
+	t=1797346991;
+	b=ux22g6vBTHIF44+LsjgBbApgij8sErPwVj67Ty5qYyYRJ92lw05X3iazPLZ0PKD0DE5d
+	 SdC7afke3uYqMk8xO79MEDgSr2kKPO02rTRft16BhiYy8w9ZcY429eef9hcOGrkLluAwt
+	 d4FGLqfJnCQQ6wBfKM8c98OjX5wF2GuY/0Kag0j4HddmBR4EFjpRWb52Ov7T9osIPugH8
+	 ay34Y3nU7VUOQF5+X3eLuCYOn345xwbTSGi5LtETcrKexaepU5pXQ9dnax0YuUxjODSum
+	 6GaX0YROy9O6Jlbpoe3nD420r4NwjY4MrLhpq/mwH9oavHnPZHSB8XsBNJJW+RpceIA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797346983;
-	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:
-	 DKIM-Signature:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:X-Received:Received:Message-ID:
-	 Date:MIME-Version:User-Agent:Subject:To:Cc:References:
-	 Content-Language:From:In-Reply-To:Content-Type:
-	 Content-Transfer-Encoding:X-Proofpoint-GUID:X-Proofpoint-Spam-Info:
-	 X-Authority-Analysis:X-Proofpoint-Spam-Details-Enc:
-	 X-Proofpoint-ORIG-GUID:X-Proofpoint-Virus-Version:
-	 X-Proofpoint-Spam-Details;
-	bh=nc6dfUphQWtHoj8hBTP9wJ9FOaz8CDhYonZmhnZ2EnA=;
-	b=BonGxCR5BimKuF3ZIg/NwAmgrHXisS3To8XOIG2ALkT82JD2kcVZLlD69SkVdOUwWtDB
-	 RdHWR1p5cHPXEaXAbEz4Cg+jnNivqHv7s0G2/Xeo9yNPPAHrnwTAwYQCXpxNt0hGH0mGx
-	 JW1NoAlltqOCr7ZwBehyFqZqGoaOt9jZ2UiyRC9zmTwcc9GptgaptjjVwrUEh3RBDRhr0
-	 6YuqU+EnvZIUQoJiwgfGzFrdQSUcgrOx8aY7ylSmFym5LYE0A3pmxQpSrisyLb0NLc1t+
-	 O9FbWQvxn8b0985yRmPnaKymCp4QsRNsJpULJoX3mzTiOfBfGK4E0Fe8DNFNjJU70aQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797346991;
+	h=DMARC-Filter:Received:Received:DKIM-Signature:DKIM-Signature:
+	 X-DKIM2-Info:DKIM2-Signature:X-DKIM2-Info:Message-Instance:
+	 X-ME-Sender:X-ME-Received:X-ME-Proxy-Cause:X-ME-Proxy:Feedback-ID:
+	 Received:Date:From:To:Cc:Subject:Message-ID:References:MIME-Version:
+	 Content-Type:Content-Disposition:Content-Transfer-Encoding:
+	 In-Reply-To;
+	bh=FGhxLcaC7D33ro3QPpRvSmCaSSLt1OWgRqVqJYxjDvA=;
+	b=x725auLKNmK+smuhRWRF++0DQg37+OLqhEcpliuVpv/uUJA9zca50OVodCcNwHVbjLfQ
+	 MZ8xm9abydaju5audiyRp62Lwu9/Zjf6RxoDoftNyPXZX8iIPHK7sBNYGAjh9rGEFATcI
+	 7oO1JomcOD4TBdNRj8vewgpeBOHTR6Khgk+ZkjY6MBr9mj4PzMaXqu8dEdt30q5Z1ru2H
+	 kQgl4k20hKOhYjjOA18Qc6uVsxchwVtopLQ71tEwZACdUwPD9FjHXiCToiyyC0ceDELa0
+	 ehZ79cG1QDIXAOk1iSt5HrhuYEuaDgNX8XQzyylpWHUTwsxUvzYzfeZPALI6ej/ljqQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=oss.qualcomm.com;
-	spf=pass smtp.mailfrom=oss.qualcomm.com;
-	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=j8q5++13;
-	dkim=pass header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=cU8SDqrO;
-	arc=none smtp.remote-ip=205.220.180.131
-Received: from mx0b-0031df01.pphosted.com (mx0b-0031df01.pphosted.com [205.220.180.131])
+	dmarc=none header.from=queasysnail.net;
+	spf=pass smtp.mailfrom=queasysnail.net;
+	dkim=pass header.d=queasysnail.net header.i=@queasysnail.net header.a=rsa-sha256 header.s=fm2 header.b=gFdOXIuP;
+	dkim=pass header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=MMoUjlus;
+	arc=none smtp.remote-ip=103.168.172.150
+Received: from fout-a7-smtp.messagingengine.com (fout-a7-smtp.messagingengine.com [103.168.172.150])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F088D606A327
-	for <linux-kernel@vger.kernel.org>; Tue, 15 Dec 2026 15:03:02 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org F088D606A327
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.qualcomm.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oss.qualcomm.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 25D63606A31D
+	for <linux-kernel@vger.kernel.org>; Tue, 15 Dec 2026 15:03:10 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 25D63606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=queasysnail.net
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=queasysnail.net
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=j8q5++13;
-	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=cU8SDqrO
-Received: from pps.filterd (m0279870.ppops.net [127.0.0.1])
-	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BFD1p5i469213
-	for <linux-kernel@vger.kernel.org>; Tue, 15 Dec 2026 15:03:02 GMT
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
-	cc:content-transfer-encoding:content-type:date:from:in-reply-to
-	:message-id:mime-version:references:subject:to; s=qcppdkim1; bh=
-	nc6dfUphQWtHoj8hBTP9wJ9FOaz8CDhYonZmhnZ2EnA=; b=j8q5++1379I6sIpi
-	rbBm646YYAsIoT4lCZtFtKxK76Fgjj/YN90DYbe14VbuRVBVpXdkeLmZUsQJ9V5Z
-	acU1bDaRj8X/5Q+hB7A0H73TKGT2ZnW5DLguwQHa1DXApgR+XbKDkTmDnWVb6klI
-	2f3/+maqZ+/ta4NSb0OTrm1Ed204B8PF6nE7FCToOmXubsnj2GXlAwVY95KcAD/f
-	L+LCRFCCNDUmbG5sLkt6IkwvIsjJTn7QPhrdQ8V5y75RpoRAbu6HdLXCoxMjVvxq
-	0x6sFXy83ihhERq6hVXUK0h0I6FHFzMdzdtbWsTWMTqDaPUREAiGwRFvTXPz53Tf
-	WQYhGQ==
-Received: from mail-pf1-f200.google.com (mail-pf1-f200.google.com [209.85.210.200])
-	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jk1bgsyps-1
-	(version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
-	for <linux-kernel@vger.kernel.org>; Tue, 15 Dec 2026 15:03:01 +0000 (GMT)
-Received: by mail-pf1-f200.google.com with SMTP id d2e1a72fcca58-8e2c860dbd2so911648b3a.1
-        for <linux-kernel@vger.kernel.org>; Tue, 15 Dec 2026 07:03:01 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=oss.qualcomm.com; s=google; t=1797346981; x=1797951781; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:in-reply-to:from
-         :content-language:references:cc:to:subject:user-agent:mime-version
-         :date:message-id:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=nc6dfUphQWtHoj8hBTP9wJ9FOaz8CDhYonZmhnZ2EnA=;
-        b=cU8SDqrOuycm3VRqSh1dJH6u5u5IL4bMhkSv8JXTD4RU2Q6cUXb7VZRmCF6l82zcu8
-         NXIWSgXqt5DGh8B5g+cyx/oCv8NEPSGpHySvJgxzCwe+NtymjbVXxAQiuT4ssTxQb26K
-         2Urhqh+yxg3RxaKKok/W4H/pLZw1707DwyvLodcq7qMjQB1xNuK9iky79UjlW9ysmvHs
-         NhcG6QaF0DWs2aDCNQrRrxdBOz2EmvpqWYyB/D+hk4uiK11XB2XanaMJwpLaETkvqjRW
-         QhhL8aUPFlsj9Gi8mqsUGUFLLwh6Hqye1FTDgP54RNmW8QRn5pGX7Vly9DXe5I00smhU
-         egBA==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797346981; x=1797951781;
-        h=content-transfer-encoding:content-type:in-reply-to:from
-         :content-language:references:cc:to:subject:user-agent:mime-version
-         :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=nc6dfUphQWtHoj8hBTP9wJ9FOaz8CDhYonZmhnZ2EnA=;
-        b=rSE+97G71UPckbQu6Gz5pDvyLRWOuGQRi0pgdIwjuk3+BQY+KGoszHQJ3SZ+oPd/MS
-         TWc+UUoEvJpsGxjPEDcPbjYaBF2c7iZZYs+6HKozZiBHnkK5KKj6Uu1lfZNQRNnPUm+I
-         dBXbfxGwEf9162bESzDj4CFBh0GKzh9Q6UYTJ5pww6FufQbvOCLke8Hq3E6zrraN4rXM
-         mmkSOVhJZ++bxFuDVSmTeb33SN9ZN07FpqCNJSsMDKXyjahzkPc3pGFRat7/Da9A588/
-         Dwcr/Is7b9WUQy/UhgOEJePebT6u1nd50iDyESjrYlFrubHfthOreTfyrYvMGHvXbQQy
-         rK4g==
-X-Forwarded-Encrypted: i=1; AL+hErF5OTsVqRNUeIIYuQWvss4j2Ln1zPbzWtcGZmCykBt4z+XQ6iezNXxP1drtFfFMAGlsHFQuDyJ2NREbrmI=@vger.kernel.org
-X-Gm-Message-State: AB4q+uGBQrcC48e8RwrP12zHJmnuasTsxjiZ3MHwedZCqrEOKsK3vamc
-	2d2WWNpScT/bD6IzBqsG2n24APB7kUtpoWH3xNJv74pVIYNEmneOuV3wLMy2QZjSmJBQnsf96/J
-	TpUZw0xcIgUXeV6kY/zUsyXhi2t4o4MsIFgRWL8DHwhcTn3NzkvhOVn3V3Q33rQ/zPuc=
-X-Gm-Gg: AZFdTZeN6DY8rrPNhlH2+eu+oh1n0fuQuW5AZwDXxhhYWG4IgT2pVAlNZN027O1H1vr
-	HoW7VyguA9F+1wsLeUpYUKz/ObHfpM97BJjyzYJRmj65/RJeiZVzqTESFYZF+Dg1Raqn0O66r8P
-	pALEFo8uffYfkl8C8V4RpiWEB1y+bNB3GovfmgQ77QzhO+FWCoFKiRfUehDgA1iocJ2AbPxF6Xs
-	5KpAieH8ojVDBO2PAG4RLguMi/t7K2GE0NUbc63o6XkFSm3A1twPMU07OsJkRTCWwvS6SgCbs5J
-	xUIjmeywb2AYhZ9Xmay7PDaitCYVhWkulCM2q9xCCrWISJvSLeBGR4AHEtJ1LcwvR2z7iYPYVYq
-	W7c9e4GqSACKvrvHBwg6+9aVmtGm8jd1a840GDhxIfYKlfQtTByLRDjo4PpCc+3WJQDt8vtLAI9
-	H8eQLVAA==
-X-Received: by 2002:a05:6a00:1d8e:b0:8b7:a925:6f with SMTP id d2e1a72fcca58-8ef3c886104mr1743274b3a.15.1797346979544;
-        Tue, 15 Dec 2026 07:02:59 -0800 (PST)
-X-Received: by 2002:a05:6a00:1d8e:b0:8b7:a925:6f with SMTP id d2e1a72fcca58-8ef3c886104mr1743163b3a.15.1797346977111;
-        Tue, 15 Dec 2026 07:02:57 -0800 (PST)
-Received: from [10.218.37.21] ([202.46.22.19])
-        by smtp.gmail.com with ESMTPSA id d2e1a72fcca58-8f03e7d273esm221175b3a.52.2026.12.15.07.02.52
-        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
-        Tue, 15 Dec 2026 07:02:56 -0800 (PST)
-Message-ID: <029226b5-2df3-4b77-81da-0ee5aefdab3d@oss.qualcomm.com>
-Date: Tue, 15 Dec 2026 20:32:51 +0530
+	dkim=pass (2048-bit key, unprotected) header.d=queasysnail.net header.i=@queasysnail.net header.a=rsa-sha256 header.s=fm2 header.b=gFdOXIuP;
+	dkim=pass (2048-bit key, unprotected) header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=MMoUjlus
+Received: from phl-compute-04.internal (phl-compute-04.internal [10.202.2.44])
+	by mailfout.phl.internal (Postfix) with ESMTP id 4D070EC02C6
+	for <linux-kernel@vger.kernel.org>; Tue, 15 Dec 2026 10:03:10 -0500 (EST)
+Received: from phl-frontend-04 ([10.202.2.163])
+  by phl-compute-04.internal (MEProxy); Tue, 15 Dec 2026 10:03:10 -0500
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=queasysnail.net;
+	 h=cc:cc:content-transfer-encoding:content-type:content-type
+	:date:date:from:from:in-reply-to:in-reply-to:message-id
+	:mime-version:references:reply-to:subject:subject:to:to; s=fm2;
+	 t=1797346990; x=1797433390; bh=FGhxLcaC7D33ro3QPpRvSmCaSSLt1OWg
+	RqVqJYxjDvA=; b=gFdOXIuPBwUIB9CKbuNm2mr+/05xc8FD/rsg5LCJBfSTu+g7
+	5vTUeGvOSYU3KYaXkMkJHscpw524icru8ZTInCvT57HkBKyA0z7kbOfB7HwZvnd8
+	rJZdmzAzKxuvpduqd99xmbLt5gECTX5PhNss8qLD5HqmELHIQDsVYSW09cy/353t
+	u68hwWq+mcWpaZ70hHkW3FLTOr8la/Jy1TMs/hBEYn/l3o2A02+cyKE4YyRtxXGI
+	qV2hzZzg4GZNM8lBkdB6O6yAy9ZXyHiBZztRj5jCrcD5nDE96DLEUEnT1lHH7oXe
+	rGj+5tLwaWzYSK1LwM1UEmJRL+EMCCFjX27kZQ==
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=
+	messagingengine.com; h=cc:cc:content-transfer-encoding
+	:content-type:content-type:date:date:feedback-id:feedback-id
+	:from:from:in-reply-to:in-reply-to:message-id:mime-version
+	:references:reply-to:subject:subject:to:to:x-me-proxy
+	:x-me-sender:x-me-sender:x-sasl-enc; s=fm1; t=1797346990; x=
+	1797433390; bh=FGhxLcaC7D33ro3QPpRvSmCaSSLt1OWgRqVqJYxjDvA=; b=M
+	MoUjlusUg20eSTdcqBV4ayuWse/2dqa5oqz0ekv0Aa0AHhT2WR1ZlMVcYe38xTd3
+	nB3hvpU+uLl5ryeTKHGH94CowNs4crqRavbcTC+D9mbASL25DWV4XJa45t+PkSg0
+	FEaMew3cglRFhOUChqMkXodjoTuPwC6vDAxikl0GygbCXhfk4igEEucuKgRvTqQI
+	E58zcc2Xaxa1gFlz5uCWZIM+Ad1GZj0dsnYvty99kB4sd06ALQP3ol48mOHBQf3D
+	t/HYhH2Hki3QSicJIYnYDiaixcov6EwrX9exw1Y8ZvavYgt1AruBXqX/gKcfXlmA
+	j1xKp18a2k7b5dJK4OUBA==
+X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
+	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
+	action=sign d=queasysnail.net a=rsa-sha256;
+DKIM2-Signature: i=1; m=1; t=1797346990; d=queasysnail.net;
+	mf=PHNkQHF1ZWFzeXNuYWlsLm5ldD4=;
+	rt=PGxpbnV4LWtlcm5lbEB2Z2VyLmtlcm5lbC5vcmc+;
+	s=fm2:rsa-sha256:uLTpXalZUaiW99GNS95XjgWHQmpZ9l2x7p7CmE7TOHgKPSr
+	Hlhqx2MsRHMH2o82BKFwgJ4Ebuxv5aZFSvB0YsJDDSiFALhcEieZmkmE7gdZi+P/
+	nC4rAQOWxkSTJi7A88wwQlSe2H56buxc/IQsMLM73fMQt5lxK90YXkzLTaHmb6qC
+	njix3hVCpviwnntq2Ht0ZW5FnpDp2xO53rsJPeN2oCQTznL0PckXfnQkAoOIKsXA
+	m93JLtdDbSEDzzNGUdlT3MmY4KnByzdtPRx3P9o6JMKDtsJCdN0NBYYy7RY7xUJF
+	WR/f4JSpj/wD2X/CJRDqrJPRm+AHEXJILGbuv1A==;
+X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
+	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
+	action=mi-m=1; hc=13;
+	hn=cc,content-disposition,content-transfer-encoding,
+	content-type,date,feedback-id,from,in-reply-to,message-id,
+	mime-version,references,subject,to;
+Message-Instance: m=1; h=sha256:SGj6K1ONNi3A2bwO6AJicQ9j/oNr1ETSJ/FwT/WDEXI=:2//ayNO96kSiLrZp3PxsJXUAjFrtIjOrAhbpkOoT1/8=;
+X-ME-Sender: <xms:rFYha-PZB-jqYrQ5nP8drMsXG3Rwe91DqWVDMFUx-AzK7NHr1InYQw>
+    <xme:rFYha941lsybUhtD0Rb7O9FkN7vEdzE7JG3S_HrrLXikx3IFnUG1niAjbr967SjvK
+    PG3FzbnXI000C2otTjD2OTjudxMNCnBS673vKlb2mR4isV9g3N8qydW>
+X-ME-Received: <xmr:rFYha1lprxtzdIGP-Xahwg1H-7UAAddRMKp7-KgdqTR75VpzXjqdyKAp9jU>
+X-ME-Proxy-Cause: dmFkZTFDaLRA61/Mdi/zhdLIlTCzfNz2EKHHYLJLyIaM5yw284wuwVIGjmRxLO7wLzyZfY
+    qHfNVK/NrkYQwyJ/fPXFeOxeTZWM7ykv3HGkkl0yHCCkUJ1jzd02hiUY30SOaFYOu8kUMC
+    Qf+Ofbb1YClpexvEf8BkeOqSygNS+2rCTWvhx9dxCHpD4oITN1vL5tGm00LpFA5utl6DOP
+    Mtlcr3L/2irc3nYPbjvmPH3WYKvMMITHTYDosKJj78Jkkjp3KhTZuwn5ucU9xBM31M0Pwz
+    foZnoJ2sJ25IKSh5cINJPhs2bu+LAzOxyFEecx/xN3W5gNEFrw5wLyMHe2gHy7/L/sJQXS
+    XhHCG4P9ECEgp8MGrvMtf+dStZPTOu2n2lzM5UA4RTaj7JjQbGIV8vEEymb4YrqEZF/FzF
+    r7RNyhU72yJxkNgEzRDa81cd645wusTj6aq+vPn+qux8o/WGwltTslSvr2huRxcmB33inl
+    j1Z+seoYcVGWqDmozukFdAR/ZuXZlY+MVKgXgyY1wKli9lzqX9SPmSTPOZwfGvoZzKDRC3
+    hlGNbI1Mn2lwoBhJ/evrqhHFQczgAAPQsazlL4bwfC1Z0EZW0zQEGrjh5vSi6SlYBGLkw7
+    N0ZyhfzAAXaTqBE9WMOR9OV/Tts4w46+Q9AsVEjcW7I6yKiaz20lF0PaEVqA
+X-ME-Proxy: <xmx:rFYha9Ka41uRlWda43tJpsgeeKHzfcfgT4bmzAvqcvLgbcLZS0EruA>
+    <xmx:rFYha9Q5jyxjMJVFgW9SOT2WSyDNLhz3s55gwSdzPKhKWdml8k9A7A>
+    <xmx:rFYhayvWpBdzAmOUY2JT4g8rbqSugVN8xivFmJ2H3jlXD-Mbgky-IQ>
+    <xmx:rFYha49uH6ar6qsBDeA-ebItAjv4k5Q6Qd2PXJqE0zm3ukaZCfUmCQ>
+    <xmx:rlYha_ilr98zwJl5UfnE_bj_Hgj1-zmiCLo2lrrJ6-c6UH1Ydv9_TR1h>
+Feedback-ID: i934648bf:Fastmail
+Received: by mail.messagingengine.com (Postfix) with ESMTPA; Tue,
+ 15 Dec 2026 10:03:07 -0500 (EST)
+Date: Tue, 15 Dec 2026 16:03:05 +0100
+From: Sabrina Dubroca <sd@queasysnail.net>
+To: Ralf Lici <ralf@mandelbit.com>
+Cc: Steffen Klassert <steffen.klassert@secunet.com>,
+	Herbert Xu <herbert@gondor.apana.org.au>,
+	"David S. Miller" <davem@davemloft.net>,
+	Eric Dumazet <edumazet@kernel.org>,
+	Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>,
+	Willem de Bruijn <willemb@google.com>,
+	Simon Horman <horms@kernel.org>, Shuah Khan <shuah@kernel.org>,
+	Nicolas Dichtel <nicolas.dichtel@6wind.com>, netdev@vger.kernel.org,
+	ipsec@lists.linux.dev, linux-kselftest@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	Antonio Quartulli <antonio@mandelbit.com>
+Subject: Re: [PATCH ipsec v4 1/2] xfrm: advance the route generation when
+ policies are removed
+Message-ID: <ayFWqb2CbFa7azzv@krikkit>
+References: <cover.1796810617.git.ralf@mandelbit.com>
+ <6e2fa09f775662abfd36f301c1946fd8dba1ad61.1796810617.git.ralf@mandelbit.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -116,110 +136,86 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v5 0/3] Add Qualcomm SPEL powercap driver
-To: Abel Vesa <abel.vesa@oss.qualcomm.com>
-Cc: Bjorn Andersson <andersson@kernel.org>,
-        Konrad Dybcio <konradybcio@kernel.org>,
-        Abel Vesa <abelvesa@kernel.org>, Rob Herring <robh@kernel.org>,
-        Krzysztof Kozlowski <krzk+dt@kernel.org>,
-        Conor Dooley <conor+dt@kernel.org>,
-        "Rafael J. Wysocki" <rafael@kernel.org>,
-        Daniel Lezcano <daniel.lezcano@oss.qualcomm.com>,
-        linux-arm-msm@vger.kernel.org, devicetree@vger.kernel.org,
-        linux-kernel@vger.kernel.org, linux-pm@vger.kernel.org,
-        Krzysztof Kozlowski <krzysztof.kozlowski@oss.qualcomm.com>
-References: <20261211-qcom_spel_driver_upstream-v5-0-0224cd457550@oss.qualcomm.com>
- <ob3igj6zwau4ktbae5sdmxb5b4rx73bdhbafevaeovfd5vs6tc@e7npn6muwroh>
-Content-Language: en-US
-From: Manaf Meethalavalappu Pallikunhi <manaf.pallikunhi@oss.qualcomm.com>
-In-Reply-To: <ob3igj6zwau4ktbae5sdmxb5b4rx73bdhbafevaeovfd5vs6tc@e7npn6muwroh>
-Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Type: text/plain; charset=utf-8
+Content-Disposition: inline
 Content-Transfer-Encoding: 8bit
-X-Proofpoint-GUID: Wau29hcwefdFIq5sV2vhZjJxpJKq9UV4
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjE1MDA1OSBTYWx0ZWRfX01Y0NK44FhaF
- 30VzQmyqb8btFzNi9ZPudlN56cphpicM6zPi5rb8oo3R9ocsd18LADWvcb8x1Ug1dPAT96nFFS+
- a4gQWRLAYBA7ofgdWYq2Mp5m/gYgAwQ=
-X-Authority-Analysis: v=2.4 cv=X7XHu2Te c=1 sm=1 tr=0 ts=6b2156a6 cx=c_pps
- a=mDZGXZTwRPZaeRUbqKGCBw==:117 a=fChuTYTh2wq5r3m49p7fHw==:17
- a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10 a=s4-Qcg_JpJYA:10
- a=VkNPw1HP01LnGYTKEx00:22 a=u7WPNUs3qKkmUXheDGA7:22 a=gowsoOTTUOVcmtlkKump:22
- a=VwQbUJbxAAAA:8 a=EUspDBNiAAAA:8 a=KEZy3PHDGEmtLbLSZy4A:9 a=3ZKOabzyN94A:10
- a=QEXdDO2ut3YA:10 a=zc0IvFSfCIW2DFIPzwfm:22
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjE1MDA1OSBTYWx0ZWRfX62+OkWXJXeCd
- DNj52/WF8MRe1l4l1Y+0U3cx3GVD9UQD7JENY4e+3PmLJBWeWa1UAwkZXmCp39xwqAVT/IvIEaX
- cC5U2lmvwe2W+eEd7uydvie8uBPoDEb7Qegn+IVQZOhHqpu1LEz1jCDrua/gvpq8L/fzL9CKRzq
- xbJbVMpWaLTMI8x99E90LjguyLITUWbFTm5TnHmLFeIyimFq+Lmy1VavBzoY47m/QpaIjz6reXF
- hHd0PWUET47b/UlBTblp4oc5KIBUBVMozaia7QaEVufP245454FNX8yypDaD4hYpQZ+9KkH8aig
- ftuMNTF+IGHCGadz2lCOrYQ00P3JTGcdsOCmFYJCTH4el/ao/NMR9vIlRF012GWeq4FbnQ/y0QY
- +2wuL9XTcFKEnYDiYeNg2y3qxCWbl2sJ7j+KlAUbUyLpUzyhNHB0k/wB4OlZlsqN6VsNV+XaxQQ
- V3WrM2FlzJK6CP0YRKA==
-X-Proofpoint-ORIG-GUID: Wau29hcwefdFIq5sV2vhZjJxpJKq9UV4
-X-Proofpoint-Virus-Version: vendor=baseguard
- engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
- definitions=2026-12-15_02,2026-12-14_01,2025-10-01_01
-X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
- malwarescore=0 phishscore=0 adultscore=0 bulkscore=0 impostorscore=0
- clxscore=1015 priorityscore=1501 lowpriorityscore=0 spamscore=0
- suspectscore=0 classifier=typeunknown authscore=0 authtc= authcc=
- route=outbound adjust=0 reason=mlx scancount=1 engine=8.22.0-2612040000
- definitions=main-2612150059
+In-Reply-To: <6e2fa09f775662abfd36f301c1946fd8dba1ad61.1796810617.git.ralf@mandelbit.com>
 
-Hi Abel,
-
-
-On 12/14/2026 6:20 PM, Abel Vesa wrote:
-> On 26-12-11 19:48:46, Manaf Meethalavalappu Pallikunhi wrote:
->> This patch series introduces support for Qualcomm's SPEL (SoC Power
->> and Electrical Limits) hardware, which provides power monitoring and
->> limiting capabilities for various power domains in Qualcomm SoCs.
->>
->> The SPEL hardware enables:
->> - Real-time energy consumption monitoring across multiple power domains
->> - Hardware-enforced power limits with configurable time windows
->> - Support for up to 4 power limits (PL1-PL4) per domain
->> - Hierarchical power domain organization (SYS -> SOC -> subsystems)
->>
->> The driver integrates with the Linux powercap framework, exposing SPEL
->> capabilities through standard sysfs interfaces. This allows userspace
->> applications and thermal management daemons to monitor energy consumption
->> and configure power limits for optimal power/performance balance.
->>
->> This series is based on top of the powercap hierarchy patchset [1], which
->> is already part of linux-next.
->>
->> [1] https://lore.kernel.org/all/cover.1793666444.git.daniel.lezcano@oss.qualcomm.com
->>
->> Signed-off-by: Manaf Meethalavalappu Pallikunhi <manaf.pallikunhi@oss.qualcomm.com>
+2026-12-09, 11:37:52 +0100, Ralf Lici wrote:
+> Only xfrm_policy_insert and xfrm_set_default advance the IPv4 and IPv6
+> route generations. Deleting, flushing or expiring a policy does not, so
+> a route that a socket cached while an allow policy without templates
+> matched its flow keeps validating after that policy is removed, and the
+> socket keeps sending in plaintext although a policy requiring IPsec now
+> matches. xfrm_policy_insert also advances the generation before
+> unlinking the policy that the new one replaces, which can still be
+> matched until then, since the new policy can be linked behind it.
 > 
-> Tested on Lenovo ThinkPad T14s Gen 7 (X2 Elite, Mahua, 22A8S0070W), v7.4-rc6 based, SPEL as
-> module. All 13 zones register and read fine; cl2/nsp/mdm/dgpu read 0 as expected on Mahua.
-> 
-> Same wlan observation as Troels/Daniel, idle, Wi-Fi associated @5.5 GHz (10x 1 s averages):
-> 
-> ┌──────┬───────┬─────────┐
-> │      │ AC    │ battery │
-> ├──────┼───────┼─────────┤
-> │ sys  │ 9.7 W │ 6.7 W   │
-> ├──────┼───────┼─────────┤
-> │ soc  │ 2.2 W │ 1.4 W   │
-> ├──────┼───────┼─────────┤
-> │ wlan │ 5.0 W │ 3.4 W   │
-> └──────┴───────┴─────────┘
-> 
-> On battery, qcom-battmgr power_now reports 5.8–6.1 W for the whole laptop (display included),
-> which is less than SPEL's sys alone, so the wlan (and sys) energy looks overestimated rather
-> than real WCN785x consumption.
-> 
-> Also: max_energy_range_uj reads -1 on all zones, and reading wlan's constraint_0_power_limit_uw
-> returns -ENODATA.
+> Advance the generation once a policy is unlinked by a delete, once after
+> all policies are unlinked by a flush, and after the replaced policy is
+> unlinked by an insert. xfrm_policy_delete also runs from the policy
+> timer, in softirq context, where the IPv6 bump, a walk of the FIB, would
+> run once for each expiring policy, so leave it to a work item, which
+> coalesces the expiries into one walk in process context. Until the work
+> runs, an IPv6 socket can still send through a route cached while the
+> policy was in place. This also applies to a hard XFRM_MSG_POLEXPIRE,
+> which goes through xfrm_policy_delete as well. The IPv4 bump is a plain
+> atomic_inc, so order the unlink before it. Socket policies
+> only apply to their own socket and are left out.
 
-Thanks for testing it, looks like these issues are in older version of 
-series. It is already fixed in V5.
+This looks correct, but some comments:
 
-Thanks,
-Manaf
 
-> 
-> Tested-by: Abel Vesa abel.vesa@oss.qualcomm.com # ThinkPad T14s Gen 7
+> @@ -1589,16 +1608,13 @@ int xfrm_policy_insert(int dir, struct xfrm_policy *policy, int excl)
+>  
+>  	__xfrm_policy_link(policy, dir);
+>  
+> -	/* After previous checking, family can either be AF_INET or AF_INET6 */
+> -	if (policy->family == AF_INET)
+> -		rt_genid_bump_ipv4(net);
+> -	else
+> -		rt_genid_bump_ipv6(net);
+> -
+>  	if (delpol) {
+>  		xfrm_policy_requeue(delpol, policy);
+>  		__xfrm_policy_unlink(delpol, dir);
+>  	}
+> +
+> +	/* Advance the route generation only once the replaced policy is gone */
+> +	xfrm_policy_bump_rt_genid(net, policy->family);
+>  	policy->index = delpol ? delpol->index : xfrm_gen_index(net, dir, policy->index);
+>  	hlist_add_head(&policy->byidx, net->xfrm.policy_byidx+idx_hash(net, policy->index));
+>  	policy->curlft.add_time = ktime_get_real_seconds();
+> @@ -1695,6 +1711,7 @@ xfrm_policy_bysel_ctx(struct net *net, const struct xfrm_mark *mark, u32 if_id,
+>  				return pol;
+>  			}
+>  			__xfrm_policy_unlink(pol, dir);
+> +			xfrm_policy_bump_rt_genid(net, pol->family);
 
+Depending on developers to add this every time they unlink a policy is
+pretty fragile. We can't simply move it inside __xfrm_policy_unlink
+(at least not in its current form), but we at least need something to
+prevent us from re-introducing the bug because "oops I forgot" (yeah,
+sashiko would probably catch it, but ¯\_(ツ)_/¯).
+
+It can be in a separate patch, but then there's a 50/50 chance that it
+never gets done.
+
+
+> @@ -4318,6 +4352,10 @@ static void __net_exit xfrm_net_pre_exit(struct net *net)
+>  	xfrm_policy_flush(net, XFRM_POLICY_TYPE_SUB, false);
+>  #endif
+>  	xfrm_policy_flush(net, XFRM_POLICY_TYPE_MAIN, false);
+> +	/* Before IPv6 goes away. A policy deleted by its timer before the
+
+I'm not sure what "before IPv6 goes away" means, and why we should
+care here. It's pretty obvious that we need to disable the work when
+we kill the netns, but this comment is just confusing.
+
+> +	 * flush queued the work under the policy lock.
+> +	 */
+> +	disable_work_sync(&net->xfrm.policy_genid_ipv6_work);
+>  }
+
+-- 
+Sabrina
