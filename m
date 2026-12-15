@@ -1,65 +1,79 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797372184;
-	b=BqyGQBG5vB7H4XByEMHeC4yo8iOf5kkdhBZx5B+od6VpmwEFkRYv9un9qAm2RFce3wp0
-	 mgsIyebH4pomErNAgOzPVvk26GOZyRMWEPGnNVVM6d3CuMHwomjUCfkZW4oTZj4SnWKO+
-	 YZ9WwYLdAmyzjguRy0fbDYvauKWfM1QTRiawGcZ20axHL4RSQwAR2c8vj3v8lB5t/kqCm
-	 6tafejbb6cJE1pDCTLKtjqZ2pqZ3O4Acl2NCrvBlziR0eeVMmf2NUW4SLI1hmCzuSl7RO
-	 mwumGNx4YyJJBzC7fF0Yd2yg6RD1kZdjVXg0Hs+E7O369qJn+Cpw9bd5gFmFs61/kpA==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797372184;
-	h=Received:DKIM-Signature:Received:Date:From:To:Cc:Subject:Message-ID:
-	 Reply-To:References:MIME-Version:Content-Type:Content-Disposition:
-	 In-Reply-To;
-	bh=KVbUV/Z6SpQ/c7O8Ne7m/9UKJnfwQwsQtvQzTIogHS0=;
-	b=L72gPHV8V4+FrAfWkhiKHWQkfkCVEVCRK3kgGTK0OPju6890rR0pQgUXXyD5CJodshT6
-	 D9KezwuSfsk/QidjwX1bFOft82vvFjx7TIa9JyjyNVDZq13ZOTHKXnYoyZaHyCj2j3vLh
-	 l+9PBqTiGlo16cgpjxCgGk4AYO0shnrFLRvEX/akxWs5ad7NfPbHDUscQfh6c1ri3/hsQ
-	 t7fTirrjM0M8kJT3aFr0iWUFwx3EOp1beih9hTKbx9F6FxZgLG5QYiwfsIM/d2FLkImMA
-	 lB3VlpQFczJ+uhGVr4u6L8mUz+ZC2v0IWrV/1lxMaOD0i+H2q9bp9gcSbrgOtOpYOCQ==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=SzwVetRJ;
-	arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1797372196;
+	b=khfgyElyXkDxl7HxXteZpRPFt7pvCU86HPsgq03yd4Y5PwEYEWCJtHM06rzGthV/EXC0
+	 wuIe8fxOWo0uzdbOINKlqGkz5uW0063hvIut9DhLVj5ip1CpL+zrOphHXVXN2n6EDq5/w
+	 7hF0KdhDk4tTeozFgSr9nJiuQiRKRRFvE/s9Ee2IrVUITkRjJuuiHJfjwV2bu9DFnTP9q
+	 Rjyw8E8JOBDT6dtkndExQTymgFSVdM5UA72SfKq93x9KoIqoO+VzoM6O6+8M3CEjN/cHJ
+	 nrFS7lLOYVDTck3qs8J5gJIBz+9WUlISkFS8cWfU1NXwWTHdauhF8Ylml6D7vPJ8g+w==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797372196;
+	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
+	 Content-Type:Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=UqSQZ87FNkS7SAok78pdwYjfc1TB0YF/bsbqMjHh078=;
+	b=roa71URHJD1DeBggsKgw5Dmimuw3IcuKgOiI1ZxhtYePL/mFJsoAz7v+IERwu1yOQDZP
+	 jEio9qZzyJijvj28IzHye/MHR4gRzY7u2xuABBqWIJ49H1WLu0KFYRxW/esD7zS1DL8jt
+	 k5h6EhJjH2VXtKV7KaJRDdpZJ0kFZcYugm/x8tFuJsXFzMqk7RpTel6WdFVyOGZlQqyde
+	 QIVIzxtui5GbVBltHc6yepHJldySPlm9rUX77WtCkvhy2Exsaqbp2aLJBfhMOclqgCJPe
+	 SYXYi2YC46/TXALC8J55QwCruOTVwtYtPlGXfr2OUVdb/0SHFZ/7a+do9vGgeUFklUw==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=og6U16MH;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4614D606A31D
-	for <linux-kernel@vger.kernel.org>; Tue, 15 Dec 2026 22:03:04 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E450A606A31D;
+	Tue, 15 Dec 2026 22:03:15 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=SzwVetRJ
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id CAF781F01564;
-	Tue, 15 Dec 2026 22:03:03 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=og6U16MH
+Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
+ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
+	t=1797372195;
+	b=mD+t6eXXC/xfEPEn0AAtRgn2NllEPsrMH+23WWWnaVIyo2iDPy7jqjGkEb2yriD0E+hE
+	 f3RZLXYvvvbQSZmxx7YX56K3uJtiJ/9ScDQcbAXpARJsrrnZ+jvpNKgn9fLKRfKbv+69V
+	 YyquoZulqIdHoVouad3tG0SdLpObSXhOxJA8+42GEs/TdswLvvG1XAFvXTTYiYP4/IVj4
+	 aAOJ4BebRod+qjjtZp876pxYUsTTbMnKucxAIIK9KqQBwu9Dh2NyEHAtLMYuksFqx79Yu
+	 H6/rfV1NpQ0I+KqKeciSD6dngh8CUsqsDw6KIp/VqBnzeWGhmhs4IoTIk1SSTuU13/w==
+ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
+	c=relaxed/relaxed; t=1797372195;
+	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
+	 Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=UqSQZ87FNkS7SAok78pdwYjfc1TB0YF/bsbqMjHh078=;
+	b=fZ0hIC+u0S0fwrtDNjArehRJdBrwqZgb3fMeUzCcwipZG9lCfLk+4fUfb1ZaZHUU9zIy
+	 MvYdIGp810G6EuivlUaudiiMsjHKeOVD+ng8rYYqpwS4qlHKGZtKJRBp3j171baJ8Mico
+	 W85ibtCgLycckTvRdNqANuXw/0kFeP6HunH7uEhEFKBxvRLDwP/II6lrjGhpgEKAjba/t
+	 4GtqdbOp/TbEdLCsph/07FFh1GOESoPRHYJmo/K/tTzef1mX9KSl2vQrehsPysRjJOJdB
+	 SwylQxlyhHoF+RTePkhuRwS4is760KMPsrNN0fZWfDIBukcrQu0E9Th4HiV3BBX7oyg==
+ARC-Authentication-Results: i=1; smtp.kernel.org; 
+	arc=none smtp.remote-ip=100.80.115.77
+Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	(No client certificate requested)
+	by smtp.kernel.org (Postfix) with ESMTPS id 3BB661F00936;
+	Tue, 15 Dec 2026 22:03:15 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797372183;
-	bh=KVbUV/Z6SpQ/c7O8Ne7m/9UKJnfwQwsQtvQzTIogHS0=;
-	h=Date:From:To:Cc:Subject:Reply-To:References:In-Reply-To;
-	b=SzwVetRJ93p7kUHwLDBSAqN3qS354xfkGNK03bKGyr3mIA9voFsXJPD2BJwk6/sZ7
-	 Cc1CvKTAyDHb0XaUnumaN6YHZfarSq5In64MdSPW7nkpe+FjKNX32QTtQrLOxFiXP3
-	 yRYHGTV38U11l2u2iRGR94iMloHqI+ktwbanYp9c4f6Xuu4czwdd2Id6gliCK7U8Le
-	 5o8f80J76nXyphRFkppPI6LWkSmHnYiN7/Jy52JA419X5H3ZvQKzNKb44SH3JVsdXQ
-	 q5QUISP0sf3qsE5D4UVp9OsJ+0g8iNetTuhKcsv8dzf7seM73mAQBQr2lJGch0D9Cb
-	 mTjhahDMBAB2w==
-Received: by paulmck-ThinkPad-P17-Gen-1.home (Postfix, from userid 1000)
-	id 873F7CE09D8; Tue, 15 Dec 2026 14:03:03 -0800 (PST)
-Date: Tue, 15 Dec 2026 14:03:03 -0800
-From: "Paul E. McKenney" <paulmck@kernel.org>
-To: Borislav Petkov <bp@alien8.de>
-Cc: Thomas Gleixner <tglx@kernel.org>, Ingo Molnar <mingo@redhat.com>,
-	Dave Hansen <dave.hansen@linux.intel.com>,
-	"H. Peter Anvin" <hpa@zytor.com>, x86@kernel.org,
-	linux-kernel@vger.kernel.org, kernel-team@meta.com
-Subject: Re: [PATCH v3] x86/nmi: Enable panic() when NMI handler runs too long
-Message-ID: <10c454be-079f-4c57-8b83-97b981c25f64@paulmck-laptop>
-Reply-To: paulmck@kernel.org
-References: <12a8439a-c11c-4f18-82b0-f154914c8151@paulmck-laptop>
- <20261210015005.GFaxoFTeSfNEHX_YDb@fat_crate.local>
- <9d803ea9-e251-4af5-88df-251d88493aa5@paulmck-laptop>
- <20261211023816.GEaxtiGMTH0ij_CzXN@fat_crate.local>
- <c0995921-0f1f-466c-a163-3959eed8a978@paulmck-laptop>
- <20261211213013.GCaxxrZRRza8QUy520@fat_crate.local>
- <8dbd0eb3-8e51-4097-979d-52039a4ce10f@paulmck-laptop>
- <20261215172239.GBayF3X4N_D-2d8UmH@fat_crate.local>
+	s=k20260515; t=1797372195;
+	bh=UqSQZ87FNkS7SAok78pdwYjfc1TB0YF/bsbqMjHh078=;
+	h=From:Date:Subject:To:Cc:Reply-To;
+	b=og6U16MHEwIHm3OXgYi8c4KSQmM+b8TcyB7qOjU3Zx7e/10tcxjx2h3REPaFcWfiV
+	 P9RUA2QfG5K3YSi6YMhgqUuhaWMSgAoapEgfbGnULsjusqdq0aqFmzSiLAY/Kn433r
+	 g0w874qlCTHg6eRM/lDIrOR+sSVOWXCJMQ4WuIs1HGDFRrs0BANKErtclk+HzgMQs3
+	 5dwOxjCuEDbj10M64rGPIKiaobFIFuT7xga7AQOl2FhMpPMMx5VVzq4qm+6vsa9qsb
+	 EjKPNofWVUOrChrXrYc81DrDHP2l8wMBBl9Z5Fsd5kpAsqh3FI0f7u2MmYvP9LHZ4g
+	 rDLN6Y1XKA0JQ==
+Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
+	by lkml.kernel.org (Postfix) with ESMTP id BFC0F54371;
+	Tue, 15 Dec 2026 22:03:14 +0000 (UTC)
+From: Zijie Zhao via B4 Relay <devnull+zzjas98.gmail.com@kernel.org>
+Date: Tue, 15 Dec 2026 16:03:15 -0600
+Subject: [PATCH] perf intel-pt: Fix off-by-one in AUX output hardware ID
+ check
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -69,85 +83,81 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261215172239.GBayF3X4N_D-2d8UmH@fat_crate.local>
+Content-Type: text/plain; charset="utf-8"
+Message-Id: <20261215-kbug-l2919-v1-1-c63aca5a7614@gmail.com>
+X-B4-Tracking: v=1; b=H4sIACK5IWsC/yXMTQ5AMBBA4avIrDXp1F+4ilhUDQZBWkQi7q5Yf
+ ov3LnBkmRwUwQWWDna8zB4YBmB6PXckuPEGJVWKChMx1nsnJpVjLpCMNjJrEhnF4IPVUsvnNyu
+ r326vBzLbe4D7fgB08CVBbgAAAA==
+X-Change-ID: 20261215-kbug-l2919-1ecac07d5034
+To: Arnaldo Carvalho de Melo <acme@kernel.org>, 
+ Namhyung Kim <namhyung@kernel.org>
+Cc: Adrian Hunter <adrian.hunter@intel.com>, 
+ Peter Zijlstra <peterz@infradead.org>, Ingo Molnar <mingo@redhat.com>, 
+ Mark Rutland <mark.rutland@arm.com>, 
+ Alexander Shishkin <alexander.shishkin@linux.intel.com>, 
+ Jiri Olsa <jolsa@kernel.org>, Ian Rogers <irogers@google.com>, 
+ James Clark <james.clark@linaro.org>, Andi Kleen <ak@linux.intel.com>, 
+ linux-perf-users@vger.kernel.org, linux-kernel@vger.kernel.org, 
+ Zijie Zhao <zzjas98@gmail.com>
+X-Mailer: b4 0.16.0
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1797372194; l=1670;
+ i=zzjas98@gmail.com; s=20261209; h=from:subject:message-id;
+ bh=oLfQl/puu1QcZW75taVF42jSEpxNrmqJTVf2DI9yRjs=;
+ b=J0y+11njjwZ+J4m05+Eyoc6g290puaX4/XhWTSEJoM3fUvCGhPha228pLaY8sM5JFoc2F9Wx7
+ L6qDN6EmreoB8Q5n1TFzWWfBwGusaydfdSyl9CllgR8t+aEUR32ppcQ
+X-Developer-Key: i=zzjas98@gmail.com; a=ed25519;
+ pk=HjBxYGLAafapgD/ZkFAPuZPQft4Em3KsG+24pbfhdm4=
+X-Endpoint-Received: by B4 Relay for zzjas98@gmail.com/20261209 with
+ auth_id=1816
+X-Original-From: Zijie Zhao <zzjas98@gmail.com>
+Reply-To: zzjas98@gmail.com
+Content-Transfer-Encoding: 7bit
 
-On Tue, Dec 15, 2026 at 09:22:39AM -0800, Borislav Petkov wrote:
-> On Fri, Dec 11, 2026 at 02:18:28PM -0800, Paul E. McKenney wrote:
-> > Yes, plus correlations.  If we have (say) 1000 systems, and we are getting
-> > too-long NMI handlers on at least one of those systems every day, then
-> > after a few days, we can look and see if there is a pattern vs. revisions
-> > of whatever hardware, firmware, or software components those systems have.
-> > That can give us a clue that we might be able to dig into dmesg/kdump for.
-> 
-> At scale, statistical debugging. :-P
+From: Zijie Zhao <zzjas98@gmail.com>
 
-I have been doing statistical debugging for more than 35 years, and at
-scale for the past seven.  So much so that statistics was one of the
-most useful classes I took back in the day.  ;-)
+intel_pt_process_aux_output_hw_id() rejects only hw_id values greater
+than INTEL_PT_MAX_PEBS, but ptq->pebs[] has INTEL_PT_MAX_PEBS entries.
+A PERF_RECORD_AUX_OUTPUT_HW_ID record with hw_id equal to
+INTEL_PT_MAX_PEBS writes past the end of the heap-allocated
+intel_pt_queue. Reject it too.
 
-> > Fair enough, and I am buying.  The full-house remodel should be done in
-> > a few months, at which point I can resume travel.
-> 
-> Niiice.
-> 
-> > I cannot say I love that boot parameter, but I am forced into a love-hate
-> > relationship with it.  On the hate side, someone somewhere is going to
-> > set it too low and report a non-bug.  Maybe we require that it be either
-> > zero (to disable) or at least 100 (milliseconds)?  On the love side, here
-> > at Meta we can push a kernel boot parameter change out to 1,000 systems
-> > (to say nothing of 100,000 of them) *way* faster than we can ship new
-> > kernels to them.  Of course, making this setting available via sysfs would
-> > allow even faster changes, but I am not that brave.  Not yet, anyway.
-> > 
-> > Also on the love side, the too-long NMI handlers can trigger other stall
-> > warnings and have the not-too-long NMI handlers can have different
-> > values of max_duration.  The ability to tune the cutoff allows us to
-> > trade off false positives on the one hand against confusion from the
-> > other stall-warning mechanisms (CSD lock, RCU, lockup, ...) on the other.
-> > 
-> > Thoughts?
-> 
-> Well, 10 seconds duration is too long no matter from which way you look at it.
+Found by a static analysis tool.
 
-Agreed.
+Fixes: dedcc0ea6ddc ("perf intel-pt: Add support for PERF_RECORD_AUX_OUTPUT_HW_ID")
+Signed-off-by: Zijie Zhao <zzjas98@gmail.com>
+---
+Compiled tools/perf/util/intel-pt.o with the perf build system.
+Not run against a crafted perf.data file.
 
-> then, when you give users a parameter and you already limit it from the getgo
-> because they should not set it below a certain threshold, it already tells me
-> that parameter is not that useful.
+The fix and the changelog were drafted with AI assistance (Claude Code,
+with a second review by OpenAI Codex), then reviewed by the submitter.
 
-I currently do not limit it.  I was instead offering to.  I am happy
-to leave it unlimited if that works better for you.
+Testing:
+- checkpatch.pl --strict: no errors or warnings.
+---
+ tools/perf/util/intel-pt.c | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-> And it sounds to me like outside of Meta it will have almost no use.
+diff --git a/tools/perf/util/intel-pt.c b/tools/perf/util/intel-pt.c
+index 9b7d315ca391..7a51ab1c08a7 100644
+--- a/tools/perf/util/intel-pt.c
++++ b/tools/perf/util/intel-pt.c
+@@ -3661,7 +3661,7 @@ static int intel_pt_process_aux_output_hw_id(struct intel_pt *pt,
+ 
+ 	queue = auxtrace_queues__sample_queue(&pt->queues, sample, pt->session);
+ 	evsel = evlist__id2evsel_strict(pt->session->evlist, sample->id);
+-	if (!queue || !queue->priv || !evsel || hw_id > INTEL_PT_MAX_PEBS) {
++	if (!queue || !queue->priv || !evsel || hw_id >= INTEL_PT_MAX_PEBS) {
+ 		pr_err("Bad AUX output hardware ID\n");
+ 		return -EINVAL;
+ 	}
 
-Meta is far from the only hyperscaler.  And lots of organizations have
-or rent well in excess of 1000 servers.  So its usefulness is unlikely
-to be restricted to Meta.
+---
+base-commit: a62bbc1d27d5a2c0a6814307f55ee82a865c416f
+change-id: 20261215-kbug-l2919-1ecac07d5034
 
-> And this parameter is for some stupid BIOS bug which probably will happen
-> again only in 10 years time or so but what do I know.
+Best regards,
+--  
+Zijie Zhao <zzjas98@gmail.com>
 
-Your experience with firmware must be much less "interesting" than mine
-has been.
 
-> So I still don't see the usefulness for the broad audience...
-
-I *can* see how it might be annoying to firmware developers.  But how
-they feel about it is their choice.
-
-Look, this patch finds issues that either require long-duration CPU-bound
-testing or inspection of firmware source, the latter not being generally
-available.  Being able to detect these issues while running production
-workloads will make the world better for everyone.
-
-							Thanx, Paul
-
-> Hmm.
-> 
-> -- 
-> Regards/Gruss,
->     Boris.
-> 
-> https://people.kernel.org/tglx/notes-about-netiquette
