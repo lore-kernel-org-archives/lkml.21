@@ -1,63 +1,70 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=217.70.190.124
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797338398;
-	b=0TzezzGSDlAO+J1SqhM/tRspXz+nlMklmQu4B13nTk6hqIud4JiSGHhfaTtejIbGIv42
-	 2wTj0TX0PSKXTUmxdHvmj9KEMpJfvQu7M39yso4b5hkFFowS+9HKx53vVILQFEXwUTOSz
-	 Gvfkj5IMAwnGq4rVP5/2ErFMDUdbWh2iR6+30RzdCEYBMlNsOPNj9NzkJu4PaMPQXrGjf
-	 1/H2m6xGf2W9SvGwJeMIyLLUIr+Qyt5t3DlAQfR8xtToLx4qnuxTfBM4OdQfhzaRcOyW0
-	 Vx/lOqTzEhiTaTAds+YWtNfS3Q4DYW8iucDZtG56DDBtLmAQUk2RDgZPax0r1x59gVQ==
+	t=1797338453;
+	b=FTVyG7Hzr9NwAgrkfaiNtbGTjK9eL2+I39ZO+5hkqHzkOtLvDhfUNiWtqMUqF4hC7AQF
+	 Qx1Xnuso4ATPBhshhIfIYybaKAFqBxPbWDNriPHz0+qWwO9wk9ByG7hvz25iQyW+v7aDo
+	 G8iKzIMDXeOOXU3Arv375o86zS3jt1LPccXUNALvansCl0MsCL6kV7p86lsidQSpYfRaU
+	 JdEMNScynm/vL4LqsLaoRWNgxzCZeP4+gQSWD2eIRER4TkBuVelSlriTsHiOn20zuE/iY
+	 6jU5EUEl7++B5rnPJM4snvuDzUTOXQa+SW/lPQ7C8eQOjh7w3rv8Rd6NRHJU2jD+pDA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797338398;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=ezQrKTt+NvXY7+ZXGwRZrrJr4psfS9VkXwpt5yKo6dM=;
-	b=R5RTkpZ6bhrCib+SCO59TDDvVAh1lDm8RwyizUwL89wz4otVqlxcpfgh2dOpDnHwSzxf
-	 Kp9zLPg/sbZP7+Xv1KmNZtA1WRvx8Up904K7D/DUcK1OoVxCEK8tbMrhJJ4J+j8Sx7eUW
-	 H+PN0wSo0/HvVrTZwbT1x+F0ecWOQuM5L+lYzAXsDycE4NFXEakd6BUc6+LlShBD6/lEF
-	 bCZO2a7we/RJ8M2CPZDwzgMBLN4+c1nz5gNGnOUljTqXhMVh3Gt1BaIgMtDmkz/hxf7VL
-	 hg79PArMXol+An1Ow7ZHt52GkM+NHz9sscm9WuqSmQ4yI9MvX1rd0Hid79+U3rJt82A==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797338453;
+	h=DMARC-Filter:DKIM-Signature:Received:Date:From:To:Cc:Subject:
+	 Message-ID:References:MIME-Version:Content-Type:Content-Disposition:
+	 In-Reply-To:X-Spam-Status:X-Spam-Checker-Version;
+	bh=S/B8ah76mSLbJPCgU4pYVIANEWQrtl5LhPWEQH7id3A=;
+	b=jI4QtupT36//Ld3p0HwsAK6ckAKv9DjSOH7Tc924V8/Wdz4HN3E0K2SCzImVVFsSHdxZ
+	 3cvp0J0JBze8niwHGazNQ8juq7oKr5wIQQiBsx+fi8ZoGbjjHYYh7LgPfHOI7qOH+I5eO
+	 KVjk/5jAkXHL5zoL1jcg25G8cWd55eHlPG0GnE2S5Anz+cgP6l1jTljkwPBiRixHVkXNT
+	 e+bykkwcPkjuDOO3VE9zesHH31uUo5qh5bthIj346QaimJH5xI3nR+VIyKpmvxajB4Pni
+	 1epQ2GacC45woRIx9Xo2hz+vz3UY0HrDaSaO8hZhhea4F5pngL2ymhJL8C+nSaCUT3Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=MoCvsQ87;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=none header.from=netfilter.org;
+	spf=pass smtp.mailfrom=netfilter.org;
+	dkim=pass header.d=netfilter.org header.i=@netfilter.org header.a=rsa-sha256 header.s=2025 header.b=WNcsC5fJ;
+	arc=none smtp.remote-ip=217.70.190.124
+Received: from mail.netfilter.org (mail.netfilter.org [217.70.190.124])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 41B6F606A31D;
-	Tue, 15 Dec 2026 12:39:58 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with UTF8SMTPS id 344C1606A31D;
+	Tue, 15 Dec 2026 12:40:52 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 344C1606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=netfilter.org
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=netfilter.org
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=MoCvsQ87
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 1DC571F00936;
-	Tue, 15 Dec 2026 12:39:57 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1797338398;
-	bh=ezQrKTt+NvXY7+ZXGwRZrrJr4psfS9VkXwpt5yKo6dM=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=MoCvsQ87ObUpQqaUiDoiyR8Z6kGCwcy32VNZMNKf9ZlHno0Qnz33ZP/udTVgddcCf
-	 M4CZy8metcS5xobVXMhOW8RI7He5s635PMJQQHp6wQ9HFita4ApNNXdpYfywzkbpxO
-	 BYRWhtFvDsy3bkFVfKtKmNzAe2LVNu1ICs834owA=
-Date: Tue, 15 Dec 2026 13:29:45 +0100
-From: Greg KH <gregkh@linuxfoundation.org>
-To: Andre Przywara <andre.przywara@arm.com>
-Cc: Salman Nabi <salman.nabi@arm.com>,
-	Vedashree Vidwans <vvidwans@nvidia.com>,
-	Trilok Soni <trilokkumar.soni@oss.qualcomm.com>,
-	Nirmoy Das <nirmoyd@nvidia.com>, vsethi@nvidia.com,
-	Varun Wadekar <vwadekar@nvidia.com>,
-	Jiangtian Feng <jiangtianfeng@linux.alibaba.com>,
-	linux-arm-kernel@lists.infradead.org, linux-kernel@vger.kernel.org,
-	Rob Herring <robh@kernel.org>,
-	Krzysztof Kozlowski <krzk+dt@kernel.org>,
-	Conor Dooley <conor+dt@kernel.org>, devicetree@vger.kernel.org,
-	Mark Rutland <mark.rutland@arm.com>,
-	Lorenzo Pieralisi <lpieralisi@kernel.org>,
-	Sudeep Holla <sudeep.holla@kernel.org>
-Subject: Re: [PATCH v6 2/6] firmware: smccc: Add support for Live Firmware
- Activation (LFA)
-Message-ID: <2026121506-state-pelvis-bf9d@gregkh>
-References: <20261214150734.984329-1-andre.przywara@arm.com>
- <20261214150734.984329-3-andre.przywara@arm.com>
- <dc3ee02d-b6ba-47dd-975d-bbabd0ff690f@arm.com>
+	dkim=pass (2048-bit key) header.d=netfilter.org header.i=@netfilter.org header.a=rsa-sha256 header.s=2025 header.b=WNcsC5fJ
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=netfilter.org;
+	s=2025; t=1797338449;
+	bh=S/B8ah76mSLbJPCgU4pYVIANEWQrtl5LhPWEQH7id3A=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To:From;
+	b=WNcsC5fJq21jGa2zG7R0Sq2p5Gc/A0xE9Dcn+gB7ElqzboFoqGAyuTVikpYMgtQED
+	 z+lhnAlzztLBDX/D7FpyFyLGddW8ftV+6VqubPnITfaQATxjr+hcTM1x3ABXRggkRT
+	 1DElGkP/rBNpMzJnpjZ9j24JXYYQna+vgoyv+1aKhv3plerq+ns386S5pr+8JAre1g
+	 KwBkrfwEiJoLbAUcjx49jyhbendJKtjFDthhykEWqXfF1Y15GxCtFiBHoLLCN9ceuv
+	 2O9/JQRo1mwZbNUP+02Tuj48p8RleipKD4W46ZkRWQJa63/1+rk8s7oVrtC5tNP4wY
+	 uhVef45a6Fxdg==
+Received: from netfilter.org (mail-agni [217.70.190.124])
+	by mail.netfilter.org (Postfix) with UTF8SMTPSA id 6F45860074;
+	Tue, 15 Dec 2026 13:40:49 +0100 (CET)
+Date: Tue, 15 Dec 2026 13:40:46 +0100
+From: Pablo Neira Ayuso <pablo@netfilter.org>
+To: Christian Brauner <brauner@kernel.org>
+Cc: Usama Arif <usama.arif@linux.dev>, Al Viro <viro@zeniv.linux.org.uk>,
+	jack@suse.cz, gregkh@linuxfoundation.org, rafael@kernel.org,
+	dakr@kernel.org, johan@kernel.org, fw@strlen.de, phil@nwl.cc,
+	davem@davemloft.net, edumazet@kernel.org, kuba@kernel.org,
+	pabeni@redhat.com, willemb@google.com, horms@kernel.org,
+	hawk@kernel.org, linux-fsdevel@vger.kernel.org,
+	driver-core@lists.linux.dev, netfilter-devel@vger.kernel.org,
+	coreteam@netfilter.org, netdev@vger.kernel.org,
+	linux-kernel@vger.kernel.org, riel@surriel.com,
+	shakeel.butt@linux.dev, kernel-team@meta.com, kas@kernel.org,
+	harry@kernel.org
+Subject: Re: [PATCH 0/3] seq_file: start with a 4K buffer regardless of
+ PAGE_SIZE
+Message-ID: <ayE1TgVDXfZbfGkv@chamomile>
+References: <20261208222408.67218-1-usama.arif@linux.dev>
+ <20261215-auspacken-wenden-teppich-bc6ae50a2770@brauner>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -67,37 +74,30 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
+Content-Type: text/plain; charset=utf-8
 Content-Disposition: inline
-In-Reply-To: <dc3ee02d-b6ba-47dd-975d-bbabd0ff690f@arm.com>
+In-Reply-To: <20261215-auspacken-wenden-teppich-bc6ae50a2770@brauner>
 
-On Tue, Dec 15, 2026 at 01:16:07PM +0100, Andre Przywara wrote:
-> Hi Greg,
+On Tue, Dec 15, 2026 at 01:30:21PM +0100, Christian Brauner wrote:
+> On Tue, Dec 08, 2026 at 02:23:31PM -0800, Usama Arif wrote:
+> > Patch 1 fixes xt_hashlimit, whose ->show() fails reads with EPERM
+> > instead of letting the buffer grow once a hash bucket prints more than
+> > the first buffer.  That already happens at 4K with 4K pages, and would
+> > happen at 4K everywhere after patch 3.  It can go through the netfilter
+> > tree, as long as it lands before patch 3.
 > 
-> can I pique your interest in this new sysfs interface I am proposing, under
-> /sys/firmware? That's about an interface to trigger firmware updates without
-> a reboot, described in an Arm spec called "Live Firmware Activation" [1].
-> All we bascially need is a way for userland to trigger SMC calls to the
-> platform firmware, which handles the magic.
+> I think 1/3 could go through netfilter right away? That seems like a bug that
+> should be fixed.
+
+I guess this is a LLM finding, ie, noone has hit in production is spurious
+EPERM, then I'm inclined to follow nf-next for this patch.
+
+> > Patch 2 lets the opener choose the first buffer size and has sysfs ask
+> > for PAGE_SIZE, which sysfs_kf_seq_show() needs.  Patch 3 makes 4K the
+> > default first buffer for the rest, as kernels with 4K pages already do;
+> > larger records grow the buffer by doubling, as they do there.  Patches 2
+> > and 3 are for the VFS tree; patch 2 also covers the SYSFS_NO_SPLICE ops
+> > from vfs-7.5.kernfs.
 > 
-> I am mostly interested in a high level view whether this interface makes
-> sense, or if there is a better way to address this.
-> Some overview is in the commit message below here, also in the top comment
-> in the actual code, just a bit more below.
-> 
-> Link for the whole series:
-> https://lore.kernel.org/linux-arm-kernel/20261214150734.984329-1-andre.przywara@arm.com/
-> [1] Spec: https://support.arm.com/documentation/den0147/latest/
-
-Top posting?  Ick.
-
-ANyway, no, I'm not looking at any new features until the new year, just
-resend it then please.
-
-And userspace shouldn't be triggering firmware loading, that way lies
-deadlocks and other nightmares, you need to prove our existing api and
-interface doesn't work properly for you today, in great detail why.
-
-good luck!
-
-greg k-h
+> It's pretty late in the cycle so I'm going to put this onto vfs-7.6.seqfile.
+> You don't need to resend unless there's any big disagreement.
