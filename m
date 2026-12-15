@@ -1,56 +1,82 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=91.218.175.75
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=104.30.16.79
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797314853;
-	b=CQ6MpzDG5ulaU8ngiUO0Uz08gtfuqRu1YDzHcTAbLDBCC1kaVR8zfON2IvBp5VzEE77i
-	 PWfxVbeDK7gjLp7Cpwgod5j3gSyE2/zUS91/Vq7CLyM25NSTJeKA03XdIfpeCuLD/TgN4
-	 mZF8wH8Dih+FeXrGKL1qcELlpUCQmeKD+YOV21NO6QOPQqssrnyxFPFzP3QvZ3ok0fZ0f
-	 I0Em4aSJ6NJ+wumMpr+anwt6f57Wm1SAJvZV6xg2ThJ4eIdS4ay3wPshjumxrnIVghneq
-	 q6eeZ8RPyk2arxDnKfJmplKQc9XR8Bwtc79G+S46DvwmcP68rBU0WWLpjU7eToG5qOg==
+	t=1797314856;
+	b=HJU8eY0yS2RK3+DRQwe7Y9M2pUjLzWTMF2JLyxIyXKUIRX0I782OH32nXa3oPY9mlv+h
+	 FW6iYUbnmc0s6J3VjN8huhzZVP7MCyr48CzDrK3uRbYptJgMLQ7hRRO/pFxWnQip5VQKC
+	 xocsuiFlKtpFbE/7JHlXCZH5Id1zvz6VEKDME6gP/Fnhqeiked9bumyA6Wzw5VYTZXxKU
+	 ARi/j8LWiElK98nsisv51gHtzKdTADWnyzERr9qqYdqLY1U8PHI9CGF7T+v4EPYNt0lkg
+	 HlrlR6mzMHwa39rWfOC8WTFUNiDC7F/Wlh5H4qv+iQD6CW2576JZgF1dN30nPpuCjfQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797314853;
-	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
-	 X-Mizu-Trace-ID:X-Migadu-Flow:From:Date:Subject:MIME-Version:
-	 Content-Type:Content-Transfer-Encoding:Message-Id:References:
-	 In-Reply-To:To:Cc:X-Mailer;
-	bh=CZWCXlqELV51td2fTh1MSzV9M9wkUe2O5Js/MKHdHFE=;
-	b=b+4xIE9v7QXYXbQbaxdsZVueSRuUY3wLROoIYvMS+euqA29JWlHcBTJDebESyCjDemuo
-	 Rh6cLy7qquinrYWb2Tht0ZctBK7WnH+d48OJx4uHI+wD/oZ8tr8Vc16wYS1fW5Yo+mGwa
-	 KQljTmdUz2j67vP6OtmckaB+OFHXDSsHeyUOTeepFDE6wYII/oOff+PcUtBDrDnsbCaDz
-	 bagqYf62649xNWYoQ7KlA1Se7RY0MrZKcW2VooDejbzy6AffUSBIJ9N8e8z3E6Ovb3bXU
-	 pk//GPSj7hVROblRSHQ1gCfavJnBRBk1fe8EoPiwpb4dTxsSJ6QqONksfUJCsVbHS+w==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797314856;
+	h=DMARC-Filter:DKIM2-Signature:Message-Instance:DKIM-Signature:
+	 DKIM-Signature:Feedback-ID:Received:Message-ID:From:Date:Subject:
+	 MIME-Version:Content-Type:Content-Transfer-Encoding:X-B4-Tracking:
+	 X-Change-ID:To:Cc:X-Mailer:X-Developer-Signature:X-Developer-Key;
+	bh=tPjloBAZwfUw811qhA7yv7jxwARpGCx1PPd121Dne4s=;
+	b=J6jIEC63czKSJ0C2h4hC0e+8vjzu+OtHmnnkPkB3GWAGLu+JKSPTodKVYCdT5+G9Bvr9
+	 cZlAgfYHF92KML/zDkesALMhKjJd6QTADhUy6sYfeSrZsEgf/rkqMiEe0VbV74QNcHqtN
+	 OMckMzou6Me32ZMyXdPAEZms1Ik/BWa6mdH9LZtzZhwGfXVS+1+umuAR4xHQnX0vB+z+j
+	 +ECJJ2S+dLMw0RzTsNyyts8OyA+H/38WShnAOcVXmcdPiCRqn/VECpLIy4UkezBXSbWU4
+	 mGdmmfwTnycISyn71HBIc9ykRkLpif20TpGeMi+jwnNXcZqahTFnNrvZA+icUVId7Lg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.dev;
-	spf=pass smtp.mailfrom=linux.dev;
-	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=Vy6ip+lR;
-	arc=none smtp.remote-ip=91.218.175.75
-Received: from mta0.migadu.com (out-75.mta0.migadu.com [91.218.175.75])
+	dmarc=pass header.from=devguards.com;
+	spf=pass smtp.mailfrom=cf-bounce.devguards.com;
+	dkim=pass header.d=devguards.com header.i=@devguards.com header.a=rsa-sha256 header.s=cf-bounce header.b=GHiqoxna;
+	dkim=pass header.d=cloudflare-smtp.net header.i=@cloudflare-smtp.net header.a=rsa-sha256 header.s=cf2024-1 header.b=Ii0R2VdO;
+	arc=none smtp.remote-ip=104.30.16.79
+Received: from bg-hj.cloudflare-smtp.net (bg-hj.cloudflare-smtp.net [104.30.16.79])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A517D606A321
-	for <linux-kernel@vger.kernel.org>; Tue, 15 Dec 2026 06:07:32 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A517D606A321
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DBDC7606A680
+	for <linux-kernel@vger.kernel.org>; Tue, 15 Dec 2026 06:07:34 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org DBDC7606A680
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=devguards.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=cf-bounce.devguards.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=Vy6ip+lR
-X-Envelope-To: linux-kernel@vger.kernel.org
-DKIM-Signature: a=rsa-sha256; bh=faud6qd1F99TW53m+Ad4eQFIrplhsTgp3XdA98lL9EM=;
- c=simple/simple; d=linux.dev;
- h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
- t=1797314850; v=1; x=1797919650;
- b=Vy6ip+lRdWn5957FfeNhzjJ3t+HUjXah6nmfMLqq3Unz9PUi7dDaVLArsRPkffPgbtQmS+0E
- eMjf1dSFhVyk2B8AUY1b9gfxPJLbWZlc2vsJ0W314pd0feV46iKX059L/OvV0xO+MuXz0wv9YDO
- +gH1bD9sKJbdBzYwNLJVix/8=
-X-Envelope-To: linux-kernel@vger.kernel.org
-Received: by mta10.migadu.com with ESMTPS id 77dccc3e1341abb6;
-	Tue, 15 Dec 2026 06:07:30 +0000
-X-Mizu-Trace-ID: 77dccc3e1341abb6
-X-Migadu-Flow: FLOW_OUT
-From: Hangbin Liu <hangbin.liu@linux.dev>
-Date: Tue, 15 Dec 2026 14:06:40 +0800
-Subject: [PATCH net-next 2/3] selftests: bonding: test recovery updelay for
- all bonding modes
+	dkim=pass (2048-bit key) header.d=devguards.com header.i=@devguards.com header.a=rsa-sha256 header.s=cf-bounce header.b=GHiqoxna;
+	dkim=pass (2048-bit key) header.d=cloudflare-smtp.net header.i=@cloudflare-smtp.net header.a=rsa-sha256 header.s=cf2024-1 header.b=Ii0R2VdO
+DKIM2-Signature: i=1; m=1; t=1797314855; d=devguards.com; mf=PGIxYXVrY3Fh
+	cTZxenFzNHdtemlxaWo0NWhubXQ0enFld3IzbXFzYmlwd2RyaGlzZ210eHFAY2YtYm91bmNl
+	LmRldmd1YXJkcy5jb20+; rt=PGxpbnV4LWtlcm5lbEB2Z2VyLmtlcm5lbC5vcmc+; s=
+	cf-bounce:rsa-sha256:eYApg0SdB3CfgER+18zEPFY3zitcMSASdF6v1y+7b+mdaq4xqzMa
+	gsUItsLp/WmOesXI128mDkDbpK+FhvLVtk2Rk9Ym9yj8XBMdIENkTtG2HvtXCVz9vjx3nF0v
+	eCp6SkEG+kLvukKbNIpkJ5W8b5AfQVrm3o7J0IbfkfWtTXlsLElKmbpqxI5DH5a1cDm+FkCh
+	HOBg5HoYO21/wnwWgauIu8ca/xrCf6+wfWl7G2zd/MMi3njgY5liCc0l69xgrz/AEdZLV4jD
+	k47dbjCd/lSCrIyq/W3e+qtlwiZDNfKLI+xxsRJ/9bAuH/i4MCTzqE7vZscOR9x+v7Frs0u4
+	SQ==;
+Message-Instance: m=1; h=sha256:e6nLH3mXvi6/XZ/V97jLf9BMt0/fGVsUbWxkXl0q
+	zD0=:ft/PcEV+UK/Ur20iExT0QMGOInZyidG8x++B23adwXQ=;
+DKIM-Signature: v=1; a=rsa-sha256; s=cf-bounce; d=devguards.com; c=relaxed/relaxed;
+	h=Cc:To:Subject:Date:From:Feedback-ID:from:reply-to:resent-date
+	:resent-from:resent-to:resent-cc:in-reply-to:references:list-id:list-help
+	:list-unsubscribe:list-unsubscribe-post:list-subscribe:list-post
+	:list-owner:list-archive:otp-token:otp-token; t=1797314855; x=1797919655; bh=
+	tPjloBAZwfUw811qhA7yv7jxwARpGCx1PPd121Dne4s=; b=GHiqoxna62r9IqndKPhoIJGneM1
+	ie1iJLXCqerP7V3ejXHfSVhjHnQFVuO82L8YqJCdWQgoMyE57jSsl7zipLmBFw++iWsopnYoPzV
+	IIL/oOl39RxvnEBZSc4BYRBbyAvn/uoR1u86ZQ2SJifXmamYg3Ikx1Y8MvULKlbqa51EF0H4pMY
+	TX496WeGfpY05DEkUf8OgeDyXavxlTm2HW4pu+ORDBZmzBHpyVDsaXYw0g3ANWmHOuPcxfJw6Mm
+	KTEc96SR1ZuphalTLkxeSudtHSrJY6SlZhvii9y+kvHGaRyS4tOlAR27VS5+9JpKy+AogssQZY3
+	9MWveThw4scLc9Q==;
+DKIM-Signature: v=1; a=rsa-sha256; s=cf2024-1; d=cloudflare-smtp.net; c=relaxed/relaxed;
+	h=Cc:To:Subject:Date:From:Feedback-ID:from:reply-to:resent-date
+	:resent-from:resent-to:resent-cc:in-reply-to:references:list-id:list-help
+	:list-unsubscribe:list-unsubscribe-post:list-subscribe:list-post
+	:list-owner:list-archive:otp-token:otp-token; t=1797314855; x=1797919655; bh=
+	tPjloBAZwfUw811qhA7yv7jxwARpGCx1PPd121Dne4s=; b=Ii0R2VdOP9+9CwTSSzJ1/ABpreN
+	i25KbipjiQrlaF99DRY/x+vblNAraiyQJzEt5+Dc0oAxrY3tdPjmxRP8g5o7n8FJfNIsw5VmqVB
+	DjE7abb5Njtt8xl04G6MURS4BzcPEeVfxFdg/A5HpKHgukNICNr+nt4L7IYV7ce8S6DrVH+1ISv
+	XgfhC/LcHdUZr8I4btbQXAOO0c4JtEXqr3VfmU15QgGXADZ6TgekeRI+G0HnlRoJMThKhJ7w2Ab
+	RhFCdDF2fUFef3x4OMdee/xy8SOP231iW1lyClfpjavtyONuZX0vJA5cjZCCusVZRO8WlSuuVHE
+	SOhmutXz6WMEmHg==;
+Feedback-ID: devguards.com:5:5:Cloudflare
+Received: from authenticated-submission.invalid
+        by mx.cloudflare.net (Cloudflare Email Submission) with ESMTPSA id m08E4kjDeRTt; Tue, 15 Dec 2026 06:07:23 +0000
+Message-ID: <Eq05cu9EzQ3dZTBObjuspshYMltxDEZU6M9Q@devguards.com>
+From: =?utf-8?q?Nguy=E1=BB=85n_V=C4=83n_Cao_Nguy=C3=AAn?= <nguyen@devguards.com>
+Date: Tue, 15 Dec 2026 13:07:11 +0700
+Subject: [PATCH] fuse: drop stale page cache refilled during a
+ write-through write
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -61,133 +87,189 @@ List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-Message-Id: <20261215-bond_balance_rr-v1-2-9a19f8aedac3@kylinos.cn>
-References: <20261215-bond_balance_rr-v1-0-9a19f8aedac3@kylinos.cn>
-In-Reply-To: <20261215-bond_balance_rr-v1-0-9a19f8aedac3@kylinos.cn>
-To: Jay Vosburgh <jv@jvosburgh.net>, Andrew Lunn <andrew+netdev@lunn.ch>, 
- "David S. Miller" <davem@davemloft.net>, Eric Dumazet <edumazet@kernel.org>, 
- Jakub Kicinski <kuba@kernel.org>, Willem de Bruijn <willemb@google.com>, 
- Paolo Abeni <pabeni@redhat.com>, 
- Jonathan Toppins <jon.toppins+linux@gmail.com>, 
- Shuah Khan <shuah@kernel.org>
-Cc: Hangbin Liu <hangbin.liu@linux.dev>, 
- Jay Vosburgh <jay.vosburgh@canonical.com>, netdev@vger.kernel.org, 
- linux-kernel@vger.kernel.org, linux-kselftest@vger.kernel.org, 
- Hangbin Liu <hangbin.liu@linux.dev>
+Content-Transfer-Encoding: 8bit
+X-B4-Tracking: v=1; b=H4sIAA/ZIGsC/6tWKk4tykwtVrJSqFYqSi3LLM7MzwNyDHUUlJIzE
+ vPSU3UzU4B8JSMDIzNDI0NT3bTS4lTd8hLd4pLEnFRdC0OLFAtjw6TURKMkJaCegqLUtMwKsHn
+ RsRB+cWlSVmpyCcgQpdpaAPURXkVxAAAA
+X-Change-ID: 20261215-fuse-wt-stale-818d831bea2b
+To: Miklos Szeredi <miklos@szeredi.hu>
+Cc: fuse-devel@lists.linux.dev, linux-fsdevel@vger.kernel.org, 
+ linux-kernel@vger.kernel.org, Joanne Koong <joannelkoong@gmail.com>, 
+ Bernd Schubert <bernd@bsbernd.com>, Brian Foster <bfoster@redhat.com>, 
+ "guangming.zhao" <giveme.gulu@gmail.com>, stable@vger.kernel.org, 
+ =?utf-8?q?Nguy=E1=BB=85n_V=C4=83n_Cao_Nguy=C3=AAn?= <nguyen@devguards.com>
 X-Mailer: b4 0.16.0
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1797314844; l=7303;
+ i=nguyen@devguards.com; s=devguards; h=from:subject:message-id;
+ bh=ft/PcEV+UK/Ur20iExT0QMGOInZyidG8x++B23adwXQ=;
+ b=XS6zJk/KWjcCnYAPfJGcSAPMcbJTKrcLhqpkYyLQ2VqofIDC5RDTH8NBpXlkTuROU0ObPcTip
+ dqUIbUp+2DrBTgib9XziTo7bnkAkpjZHnBRxaikl+MILtXkab/ar5Vc
+X-Developer-Key: i=nguyen@devguards.com; a=ed25519;
+ pk=y5Fkhea3liJ/OQ6F8DLh+Sbuelkfn5xtJBzBE1yfkEQ=
 
-From: Hangbin Liu <liuhangbin@kylinos.cn>
+In write-through mode fuse_fill_write_pages() unlocks every uptodate
+folio before fuse_send_write_pages() sends the WRITE (commit 4f06dd92b5d0
+("fuse: fix write deadlock")).  If the folio is invalidated in that
+window, by an open answered without FOPEN_KEEP_CACHE or by an
+auto_inval_data mtime change, invalidate_inode_pages2() removes it even
+though the writer holds a reference.  A concurrent read then fetches the
+old data from the server, which does not have the WRITE yet, and caches
+it as uptodate.  It stays cached after write() returns, so later reads,
+through read() or a mapping, return data older than a completed write.
 
-The updelay recovery tests only covered active-backup and balance-xor.
-bonding.rst 13.1 applies to every mode: when the bond has no active
-links, the first link that comes up must be reused immediately even
-if updelay is configured.
+Once the WRITE has completed, invalidate its range again if any of its
+folios left the page cache meanwhile, as generic_file_direct_write() and
+fuse_direct_write_iter() do for read-ahead that raced with a write.  The
+common path costs one comparison per folio, and readers never wait for
+writers.
 
-Merge mode-1-recovery-updelay.sh and mode-2-recovery-updelay.sh into
-a single recovery-updelay.sh that loops over all bonding modes (0-6)
-and the same set of updelay values.
+Written and tested with Claude Opus 5.5 (Anthropic).
 
-Signed-off-by: Hangbin Liu <liuhangbin@kylinos.cn>
+Reported-by: guangming.zhao <giveme.gulu@gmail.com>
+Closes: https://lore.kernel.org/all/20251009110623.3115511-1-giveme.gulu@gmail.com/
+Fixes: 4f06dd92b5d0 ("fuse: fix write deadlock")
+Cc: stable@vger.kernel.org
+Signed-off-by: Nguyễn Văn Cao Nguyên <nguyen@devguards.com>
 ---
- .../testing/selftests/drivers/net/bonding/Makefile |  3 +-
- .../drivers/net/bonding/mode-2-recovery-updelay.sh | 45 ----------------------
- ...e-1-recovery-updelay.sh => recovery-updelay.sh} | 13 +++----
- 3 files changed, 7 insertions(+), 54 deletions(-)
+This fixes the race of the October 2025 thread [1], which was discussed
+but not fixed: v7.4-rc7, fuse.git for-next and linux-next still have it.
 
-diff --git a/tools/testing/selftests/drivers/net/bonding/Makefile b/tools/testing/selftests/drivers/net/bonding/Makefile
-index 46d9fede5918..c7be353ead23 100644
---- a/tools/testing/selftests/drivers/net/bonding/Makefile
-+++ b/tools/testing/selftests/drivers/net/bonding/Makefile
-@@ -16,9 +16,8 @@ TEST_PROGS := \
- 	bond_stacked_header_parse.sh \
- 	bond_vlan_real_dev.sh \
- 	dev_addr_lists.sh \
--	mode-1-recovery-updelay.sh \
--	mode-2-recovery-updelay.sh \
- 	netcons_over_bonding.sh \
-+	recovery-updelay.sh \
- # end of TEST_PROGS
+Why not the approaches from the thread:
+
+- Keeping the folios locked until the reply (the original patch): the
+  deadlock commit 4f06dd92b5d0 fixed, as Joanne pointed out.
+
+- FUSE_I_MTIME_UNSTABLE, or a GETATTR reply flag saying whether to
+  invalidate (Miklos, 10 and 13 Oct): both remove the auto_inval_data
+  trigger only.  An open without FOPEN_KEEP_CACHE drops the folio in the
+  same window and is the default of libfuse's passthrough_ll: with
+  auto_inval_data off, opens alone give tens of thousands of stale reads
+  in 30 s (case D below).  The reply flag also needs read/write
+  exclusion, as noted in the thread, and is a protocol change every
+  server has to adopt, so it cannot go to stable.  Not invalidating on
+  our own mtime changes is still worth doing for performance, as a
+  separate change.
+
+- Marking the folios writeback across the request (Miklos's test patch
+  of 14/15 Oct): it fixes the race too, but every invalidation of the
+  file then waits for the WRITE in flight.  In single 30 s runs of the
+  reproducer, its readers of case A did 29% fewer read() calls and 90%
+  fewer reads of the mapping than with this patch, and its openers of
+  case B 32% fewer opens (B's readers did 34% more reads); under fio
+  below it completed 6 to 11% fewer writes in each of five interleaved
+  rounds.  It also sets writeback state on folios that were never dirty,
+  which needs inode_attach_wb() and the writeback-may-deadlock-on-reclaim
+  flag on every fuse mapping.
+
+- Tracking the ranges of writes in flight and holding READs that overlap
+  them (the reporter, 10 Oct): the read/write exclusion above, with a
+  new structure to maintain.
+
+Testing
+
+Reproducer: a C program (writer, pread() readers, a reader of a shared
+mapping, threads that open and close the file) against libfuse 3.18.3's
+unmodified example/passthrough (A: attr_timeout=0, auto_inval_data) and
+example/passthrough_ll (B: default cache mode, opens without
+FOPEN_KEEP_CACHE; C: -o writeback, the control; D: as B with one line in
+lo_init() turning auto_inval_data off, so opens are the only trigger).
+A read is stale when it returns data older than a write that returned
+before the read started.  arm64 VM, 8 vCPUs, one 30 s run per case;
+0.6 to 136 million reads of each kind per case.
+
+Stale read() / stale reads of the mapping:
+
+  case                   v7.4-rc7      +patch  +writeback marking
+  A passthrough          288 / 12496   0 / 0   0 / 0
+  B passthrough_ll       596 / 1354    0 / 0   0 / 0
+  C passthrough_ll -o wb 0 / 0         0 / 0   0 / 0
+  D B w/o auto_inval    65387 / 21446 0 / 0   (not run)
+
+  case                   v6.12.122      +patch
+  A passthrough          2486 / 53465   0 / 0
+  B passthrough_ll       206417 / 90392 0 / 0
+  C passthrough_ll -o wb 0 / 0          0 / 0
+  D B w/o auto_inval    158498 / 59789 0 / 0
+
+The patched v7.4-rc7 also ran A and B for 120 s each: no stale read in
+11.0 million read() calls and 8.5 million reads of the mapping.
+
+fstests: a new generic test (sent separately to fstests@) runs the same
+program; it fails on v7.4-rc7 and v6.12.122 and passes with the patch.
+The quick group on FSTYP=fuse with passthrough_ll gives the same results
+with and without the patch: 22 failures of 652 on v7.4-rc7, 21 on
+v6.12.122.
+
+Cost (fio, passthrough_ll, one job doing 4 KiB random writes and four
+doing 4 KiB random reads of one 64 MiB file, 20 s, 5 interleaved runs,
+medians):
+
+  v7.4-rc7             write IOPS  read IOPS  write p50  read p50
+  stock                21086       35425      41 us      86 us
+  +patch               21626       36347      42 us      87 us
+  +writeback marking   19865       36900      46 us      84 us
+
+The patch costs nothing measurable here (run-to-run spread up to 15%).
+
+Not tested: x86 (arm64 only), lockdep, writeback_cache beyond the
+control (case C), virtiofs, DAX.
+
+Not covered: a refilled folio that a shared writable mapping dirtied
+before the new invalidation is laundered to the server, old bytes
+included, before it is dropped, and a launder failure or -EBUSY is
+ignored, as after a direct write.
+
+Found while testing a FUSE daemon against a simulated fs/fuse.  The
+reproducer and the fstests test:
+https://github.com/nvcnvn/rock-solid/tree/main/spikes/fuse-notify-thread/upstream
+
+[1] https://lore.kernel.org/all/20251009110623.3115511-1-giveme.gulu@gmail.com/
+---
+ fs/fuse/file.c | 13 +++++++++++++
+ 1 file changed, 13 insertions(+)
+
+diff --git a/fs/fuse/file.c b/fs/fuse/file.c
+index c64b2a8b5..95b6bb8f4 100644
+--- a/fs/fuse/file.c
++++ b/fs/fuse/file.c
+@@ -1272,6 +1272,7 @@ static ssize_t fuse_send_write_pages(struct fuse_io_args *ia,
+ 	struct file *file = iocb->ki_filp;
+ 	struct fuse_file *ff = file->private_data;
+ 	struct fuse_mount *fm = ff->fm;
++	bool dropped = false;
+ 	unsigned int i;
+ 	int err;
  
- TEST_FILES := \
-diff --git a/tools/testing/selftests/drivers/net/bonding/mode-2-recovery-updelay.sh b/tools/testing/selftests/drivers/net/bonding/mode-2-recovery-updelay.sh
-deleted file mode 100755
-index 2d275b3e47dd..000000000000
---- a/tools/testing/selftests/drivers/net/bonding/mode-2-recovery-updelay.sh
-+++ /dev/null
-@@ -1,45 +0,0 @@
--#!/bin/bash
--# SPDX-License-Identifier: GPL-2.0
--
--# Regression Test:
--#  When the bond is configured with down/updelay and the link state of
--#  slave members flaps if there are no remaining members up the bond
--#  should immediately select a member to bring up. (from bonding.txt
--#  section 13.1 paragraph 4)
--#
--#  +-------------+       +-----------+
--#  | client      |       | switch    |
--#  |             |       |           |
--#  |    +--------| link1 |-----+     |
--#  |    |        +-------+     |     |
--#  |    |        |       |     |     |
--#  |    |        +-------+     |     |
--#  |    | bond   | link2 | Br0 |     |
--#  +-------------+       +-----------+
--#     172.20.2.1           172.20.2.2
--
--
--REQUIRE_MZ=no
--REQUIRE_JQ=no
--NUM_NETIFS=0
--lib_dir=$(dirname "$0")
--source "$lib_dir"/../../../net/forwarding/lib.sh
--source "$lib_dir"/lag_lib.sh
--
--cleanup()
--{
--	lag_cleanup
--}
--
--trap cleanup 0 1 2
--
--lag_setup_network
--test_bond_recovery mode 2 miimon 100 updelay 0
--test_bond_recovery mode 2 miimon 100 updelay 200
--test_bond_recovery mode 2 miimon 100 updelay 500
--test_bond_recovery mode 2 miimon 100 updelay 1000
--test_bond_recovery mode 2 miimon 100 updelay 2000
--test_bond_recovery mode 2 miimon 100 updelay 5000
--test_bond_recovery mode 2 miimon 100 updelay 10000
--
--exit "$EXIT_STATUS"
-diff --git a/tools/testing/selftests/drivers/net/bonding/mode-1-recovery-updelay.sh b/tools/testing/selftests/drivers/net/bonding/recovery-updelay.sh
-similarity index 72%
-rename from tools/testing/selftests/drivers/net/bonding/mode-1-recovery-updelay.sh
-rename to tools/testing/selftests/drivers/net/bonding/recovery-updelay.sh
-index 9d26ab4cad0b..6b2e2f2ed889 100755
---- a/tools/testing/selftests/drivers/net/bonding/mode-1-recovery-updelay.sh
-+++ b/tools/testing/selftests/drivers/net/bonding/recovery-updelay.sh
-@@ -34,12 +34,11 @@ cleanup()
- trap cleanup 0 1 2
+@@ -1290,11 +1291,23 @@ static ssize_t fuse_send_write_pages(struct fuse_io_args *ia,
+ 	for (i = 0; i < ap->num_folios; i++) {
+ 		struct folio *folio = ap->folios[i];
  
- lag_setup_network
--test_bond_recovery mode 1 miimon 100 updelay 0
--test_bond_recovery mode 1 miimon 100 updelay 200
--test_bond_recovery mode 1 miimon 100 updelay 500
--test_bond_recovery mode 1 miimon 100 updelay 1000
--test_bond_recovery mode 1 miimon 100 updelay 2000
--test_bond_recovery mode 1 miimon 100 updelay 5000
--test_bond_recovery mode 1 miimon 100 updelay 10000
++		if (READ_ONCE(folio->mapping) != inode->i_mapping)
++			dropped = true;
+ 		if (ia->write.folio_locked && (i == ap->num_folios - 1))
+ 			folio_unlock(folio);
+ 		folio_put(folio);
+ 	}
+ 
++	/*
++	 * fuse_fill_write_pages() left the uptodate folios unlocked.  If one
++	 * was invalidated before the server had the new data, a read may have
++	 * cached the old data in its place: invalidate the range again, as
++	 * after a direct write.
++	 */
++	if (dropped)
++		invalidate_inode_pages2_range(inode->i_mapping, pos >> PAGE_SHIFT,
++					      (pos + count - 1) >> PAGE_SHIFT);
 +
-+for mode in 0 1 2 3 4 5 6; do
-+	for delay in 0 200 500 1000 2000 5000 10000; do
-+		test_bond_recovery mode "${mode}" miimon 100 updelay "${delay}"
-+	done
-+done
+ 	return err;
+ }
  
- exit "$EXIT_STATUS"
 
--- 
-2.56.0
+---
+base-commit: 0c2bc7e77f8a46125d6da37a048612fe7dd4be24
+change-id: 20261215-fuse-wt-stale-818d831bea2b
+
+Best regards,
+--  
+Nguyễn Văn Cao Nguyên <nguyen@devguards.com>
 
