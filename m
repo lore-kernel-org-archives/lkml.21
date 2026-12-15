@@ -1,87 +1,73 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.41
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797346247;
-	b=lMJb/bDZnzSz5tAjLO7RxRc8zUhIGODTcWU6m5ZlV6FjhcyLmNvVpgfCxBbe3LqLbDUC
-	 3mXqHoXTAVvy0h4rXc5zhKSnF2p7f3DCbwHYIqQ8Qx2uTj1PKU/gvALcZamn669t2jqkA
-	 ZwmYIGZfUlQkGf0N7RXvFDBcju/hx9ziw/7KDbUwzb8Zsekuwd/JAOiiOO2bRvsmMVkzB
-	 hU9iJuHRd3cw3cmq4XutsG0s2lc1MPoHNAB4W/7ZlIVQmYc9+fqqDzFn9KzQR7WU51UN7
-	 d7pelvE+BF1LlKqwamTyOEZ2zMV0ZygKGy6aJxbcV3BFW0eEzTqW4tz7lCa7XKkF12w==
+	t=1797346252;
+	b=HZAR5K4AfvFZ2X//EPKBWv5oP3crvTr+4p32X2AmMbhFN+cIptzhbL88z5uFbtd3U+F/
+	 6kUT5bPWUMKr4vNIV+FwXlU4gBck1NuXiR1yX7oS9uGSXTymTu5Ec8ltLkJpvwkmlNLQE
+	 ptJCqUYO7l268tKWjvm+n06yhoSDtQCXCRsbm6USp0fsRG3OJPc9p+YkLlEvmK0Mlc2mE
+	 L/eqeDe5T03bM4WItgzMhMt7/9rGBMb20xjhvt+/Aa9Jf/fNny0aRh1eia/vxtBtmBALx
+	 kYvfevgPRa2s8g2haQt77UyEjOHuM7+R1qQV9F3t68Y22BeiEo6gQyEVyVjl9ixB2FQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797346247;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Message-ID:Date:MIME-Version:User-Agent:Subject:To:Cc:References:From:
-	 Content-Language:In-Reply-To:Content-Type:Content-Transfer-Encoding;
-	bh=0v/8WdDJ3W9yJ7wV9G4Q9SXqFdKYrvEhx621R0T7J2s=;
-	b=WwZdUgT/LMUp2DDI/oRgsfOsOOcPZMoME+Ir/89NmBjLlP0sBtvXva7KdTPSpolEVVnx
-	 mw0F513LsTjK8oLiqZth1VvNYS51qn9xR7AUBvt3bC+3H8OBShwN7AIQd8AYNarr0ktKv
-	 1rR0tAGMq4kZHRDJjOCURGKjdwzk8HVseKF9EI4qVfyb0jt04T2rmvUexkOYwW3MH90fG
-	 4pXH8nSQdtMiJPzLyCuDi5KPglgdjZkVKjEh0t8o6+dhAMfxxL8/Pi5B+xODs+yNrmyRb
-	 xLzphVxN0jAFOVT1mj+Q+21jrbhxBrLK/2TSl4pktTDtQtr6ZRyxQ3BwbxpLHja6JxQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797346252;
+	h=Received:DKIM-Signature:Received:Received:X-ME-Sender:
+	 X-ME-Proxy-Cause:X-ME-Proxy:Feedback-ID:Received:X-Mailer:
+	 MIME-Version:X-ThreadId:Date:From:To:Cc:Message-Id:Subject:
+	 Content-Type:Content-Transfer-Encoding;
+	bh=4QKY80qeExuJcvho5IBHtjliRgOHTfnjLdII5XcM7d8=;
+	b=3u6vzCfLp8fDZTJ8n9XybGdTk+UkojOSftlaOQGkrFu9C1G3Hv1OGAf3sU7/AQ0z4fcN
+	 RcvgrbpLEuVbRlZk7QnMMMbvr6ESXOCzxHhtO+5d3v/1RQJczHDdbi+Cr1S3iBbbA4Cwr
+	 YV5wsQSVVpfZGTNGWKrjPkQCg+dlzmA+pRz/24ZlG+svm7V7uFLly3vRALBH6j0F0mb6T
+	 8jDKuO5okIVxgLsbHM4E1vKnjgZQFOacqvd5rwk9u07D6Z3LvcGPd4E9Ix3yBBXKyy8iI
+	 RJXK/Kydxd2nSb6TboEVVp9N0LVc7m4ChoaWtYq8x52V09GJ6qVGQMDEhax22OOSMNw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linaro.org;
-	spf=pass smtp.mailfrom=linaro.org;
-	dkim=pass header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=vj8VR+Dl;
-	arc=none smtp.remote-ip=209.85.128.41
-Received: from mail-wm1-f41.google.com (mail-wm1-f41.google.com [209.85.128.41])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=LJyFi+q9;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6D1D4606A31F
-	for <linux-kernel@vger.kernel.org>; Tue, 15 Dec 2026 14:50:47 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6D1D4606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linaro.org
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linaro.org
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B26E4606A31F
+	for <linux-kernel@vger.kernel.org>; Tue, 15 Dec 2026 14:50:52 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=vj8VR+Dl
-Received: by mail-wm1-f41.google.com with SMTP id 5b1f17b1804b1-4ba013938d7so7931665e9.2
-        for <linux-kernel@vger.kernel.org>; Tue, 15 Dec 2026 06:50:47 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=linaro.org; s=google; t=1797346246; x=1797951046; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:in-reply-to:content-language
-         :from:references:cc:to:subject:user-agent:mime-version:date
-         :message-id:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=0v/8WdDJ3W9yJ7wV9G4Q9SXqFdKYrvEhx621R0T7J2s=;
-        b=vj8VR+DlHLXfed8LFR035jDOQaW76O0wxg3yrRmyLEf2Hbvpl4sRj/uuYYg98LNcbT
-         iu8IhYPwjFGkvnCE1elQjc+UkGrhzJo2JGMXT3c3Ndp+khO5l3ufq3QCqfUkmpBMwvAS
-         E6Oy1ljHmFZqos70vHoqODh1to1r9dImUrp/4iYlDb8EYkqvtIv66Y4tupjV1QmKTcNk
-         ytg0GGsAoiIMOywoerAKtRp9jact4qOhzWt+EB275RJRD86FD0JKbn2gBMLTb7Sfof0B
-         FUKP97qa6/P4OE7YDKPl8uiGW31hT2nLxZ1Z9B7r79MXkMqKDLJ2OWknjzAcMUJGXNVW
-         CttQ==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797346246; x=1797951046;
-        h=content-transfer-encoding:content-type:in-reply-to:content-language
-         :from:references:cc:to:subject:user-agent:mime-version:date
-         :message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=0v/8WdDJ3W9yJ7wV9G4Q9SXqFdKYrvEhx621R0T7J2s=;
-        b=Kys5AKe7o/bfJGgiJLUGUwHC/0sgBURUohsAYJujZbyXlvtjlZItNRsbVKDVK8sSBx
-         +HYDvF8iyOF4pe/qEhJ/9avD9PPR4JuGtqlcIjuDt5vJ3Dpc3pi+EfpADpAaGYJ2JjNa
-         lkr9VANnhsp05xSpQHbrI6DrzQ6XWD+mSvPAxYi0pV/qUzbVuRcaelEdC25jethpwrbQ
-         qarmTB/Idr5gDgrZtXQyK9lyDUkZgtimGj15grAMB4HYtRUq/PjI/Pj000sQVXfDLy++
-         e1NdETiOJtDIPxHdw3chKvOmu4vQIl04VFPnNItXUuHdRLSMJc7KeYDtQ5feiU+a02fc
-         wm6g==
-X-Forwarded-Encrypted: i=1; AL+hErEgg+x9aLde8es9QWCgHFCFV9AclkpOBleKGD3QBc9iOwcH6VffGIFKRQ6wkb9Ah8qRxqV/KZnPhh2EXDk=@vger.kernel.org
-X-Gm-Message-State: AB4q+uHwHYoMI7rVlAjGcN8OqCWBehEjSS/ikst/s+2PI0nyEH5/GpQs
-	p+P91nyXURKbdk/rTwnBH/bqkRkl6SLPWZPPAjO5R2aB9LgEal09dabDaiPWb8zBZk8=
-X-Gm-Gg: AZFdTZd5DURsVKcUqLuEDc0cqLzUQNvdKl3zEMjlyNxJ3FB3TnTo8hbhAtdFn4PTH3Q
-	eVtcVkbILKPKZF5JSamfRShGgxxjAh36ff1OnyP3QauWX8IhCYQP6j3i3KvxP+Y6s3AR8m5AEqz
-	uM8w9bcubWT7dr0Kw2hgqe/ufjqN3h4wnpoZxoWAo+/BpyWZ9XaYjPDEH6yoGihsV97ZvcFb+EA
-	aca2Sd4YTkuOk2IT8Yc6EFiQsKAzJ1cR6tA14Xa5vygwnuSUf0PGqNXgak6/trCBFU7GyQhdz59
-	QXSfACx7iCtfj6RuRfWN2l5rkNhFWSBRzK/+Svoj1n4NvQ+GC3R9xhjf5m5Ua3RLaWA9XZrZWGz
-	zNzSAyr6Y4Iksq7y2SrtU7w3kdDRn6m4vWTxfDr3qy5IQFIFZzDA4KtTJMfTga28zh2cCr/v8Gd
-	KXubHt9/LjLYeP99dpNrKkii1XsNQegzwt0FjeOTdya3WOYSk1hERWjKEja0BZsi7dTp16hWMNb
-	YAOu9joMaLh+jW356/ooUHUA6FN2Fyb/D66UGuOLpGolQGLQ+4wY984a7DOIfhTRSBLo/8wBuwF
-	Ovi7x/2d1Ei403TvWUJE2ZXGxYxH2za0+1pJcEIdiWe6AKZd7THkfGSXp/hrpi5aniMdEkrrdNJ
-	yT1lIlutes3o=
-X-Received: by 2002:a05:600c:83c7:b0:4bb:8711:fcb9 with SMTP id 5b1f17b1804b1-4bc368cadf5mr163445505e9.33.1797346245822;
-        Tue, 15 Dec 2026 06:50:45 -0800 (PST)
-Received: from [192.168.0.167] ([109.77.132.124])
-        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bd8bfd2b3dsm60265015e9.13.2026.12.15.06.50.45
-        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
-        Tue, 15 Dec 2026 06:50:45 -0800 (PST)
-Message-ID: <741b68cb-2c25-41de-9b82-c7392f4dd350@linaro.org>
-Date: Tue, 15 Dec 2026 14:50:44 +0000
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=LJyFi+q9
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 3C0C91F01568;
+	Tue, 15 Dec 2026 14:50:52 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797346252;
+	bh=4QKY80qeExuJcvho5IBHtjliRgOHTfnjLdII5XcM7d8=;
+	h=Date:From:To:Cc:Subject;
+	b=LJyFi+q9c48XjH/IIO4Yn+UaUk2ZX8SNHp5zpCrRDfr7WTCxq1nuh3bbEemtIbARP
+	 OOjmSKwkR++OqsNjIYIt3Q9Y/lF4aPisXftczTGAy649egBZGdKCknjNNglNSOMXmL
+	 mIB5rtjVAqUlPerRfjvV+K6ucF70C3KB+VSRoaULTGsW2wOGX2zsSpFXqwM6QeqqPc
+	 fR0xOpGOH0BZyKQjOC9NJb5b9ANBZeo5nA4CMnGrEe4A3to93un+YsKzjPJwVIMdum
+	 yewWMB9FLkDHmSjHIJpghjFfcJuexXKV3oFSdYGC+DCh/T+Duev8paD9fFrBhcHDNk
+	 TO6AYYx3m1aGA==
+Received: from stl-compute-04.internal (stl-compute-04.internal [10.204.2.64])
+	by mailfauth.stl.internal (Postfix) with ESMTP id A448B780043;
+	Tue, 15 Dec 2026 09:50:51 -0500 (EST)
+Received: from stl-imap-13 ([10.204.2.104])
+  by stl-compute-04.internal (MEProxy); Tue, 15 Dec 2026 09:50:51 -0500
+X-ME-Sender: <xms:y1Mha2ykZVSeiWNqlMmK7YG6pZKFv1WOQk3Q5C7OPcUJrtpOmGtsFg>
+    <xme:y1Mha9HdHlg42XMvKPxAUTyoVm5vJyWipvno7gQ15HxY2LsRKGaneEOzbANLGfS6k
+    p-y_WFTlyjNk2CR92Df8KDuwp9UHBtWqRVyHKpyh90csyRcXnf5nA>
+X-ME-Proxy-Cause: dmFkZTGPwmWA/2b+nkJsbll+FJZvNL+FOcYDHJBnVm/NeJEeoersBS904mFd79f5kLS0dE
+    MRcS0kMhUYu8D9FuC7BinwJjJrKJFwjoYCPjvwqSRiiD5I9YH7NMzYzudUePtTkZRF/tdE
+    TO8BJIfNjht/khWzHzc1Bt54JADMf/4Yt3kYkXrKJczYhVSvnsoKTNnDm9ZHnbn+Rax4je
+    a8OAiSokbj28tGRGimiFLXN7wd3wxkoIr79/qz9eA02wIYRfttAJBy+ECd/2HomiC8he6Z
+    UrhJaRBS42frclio15QXRFB0836+4QUmp4w+nHBIsVu2MFOaeeP++XCkIM4KN/rv7KRCkH
+    QdhovnM4O/XzSXIaWyAsP1Irzawol6rpJ4DJxs4UChi79dvlb7QIkr4AA3Y/tw3wYzBlRv
+    qH9ejAZyus1auWTSSHUOac1aRZ8e9O1VOzkdz1B74naCYPnRCLfWCBb0reVJ3XBWcjfTJi
+    lyZIXCVP6PqdgJeYSlhdjuNrlUdOkps7qBtZD0uogrkb/o5q8Bost8D2U87mAybvG0xgc2
+    sSF3tfipK7CiaFB62179WQswio8zZP/s1YQdwWaXdyONzk/qmCMhzyN7HlxiyF2wiJVXQx
+    doGYMgFTD0fY+XY43poqqyZUYHTOweHj9P08tdVli7lUnL8qXzTumM5UPopg
+X-ME-Proxy: <xmx:y1Mhazkom6XFp4J9PT9o2lM2276qE2C9TF_ZkwTOhsp3O7fTAM0bRw>
+    <xmx:y1MhaziiaXm0d8y90TADtwj8W8zrYBWxmMVvWKiUEjxiIpIA1HlOug>
+    <xmx:y1Mha9hERi9lUoG0jAuWpeeJC_J2bsiEGPmnqdHImf9V6y5boHsGQg>
+    <xmx:y1Mha1tTq6cEv6PQg885MokYcHpR_oGPWXF9bqdr4VMQS5MOyuTKOQ>
+    <xmx:y1Mha1uNMdrmXlYcFfBlBjhDb_Z9sqnx0CSBi-NNCTOLtUrVJJOgGL6->
+Feedback-ID: iccae4b50:Fastmail
+Received: by mailuser.stl.internal (Postfix, from userid 501)
+	id 60F73F6008E; Tue, 15 Dec 2026 09:50:51 -0500 (EST)
+X-Mailer: MessagingEngine.com Webmail Interface
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -91,36 +77,99 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH 2/2] media: qcom: camss: Suspend PM clocks on runtime
- resume failure
-To: gollusciolorenzo@gmail.com,
- Vladimir Zapolskiy <vladimir.zapolskiy@linaro.org>,
- Loic Poulain <loic.poulain@oss.qualcomm.com>,
- Mauro Carvalho Chehab <mchehab@kernel.org>
-Cc: linux-media@vger.kernel.org, linux-arm-msm@vger.kernel.org,
- linux-kernel@vger.kernel.org
-References: <20261215-camss-runtime-resume-cleanup-v1-0-5a262995f188@gmail.com>
- <20261215-camss-runtime-resume-cleanup-v1-2-5a262995f188@gmail.com>
-From: Bryan O'Donoghue <bryan.odonoghue@linaro.org>
-Content-Language: en-GB
-In-Reply-To: <20261215-camss-runtime-resume-cleanup-v1-2-5a262995f188@gmail.com>
-Content-Type: text/plain; charset=UTF-8; format=flowed
+X-ThreadId: A59Lru3cptsw
+Date: Tue, 15 Dec 2026 09:50:31 -0500
+From: "Chris Mason" <mason@kernel.org>
+To: "David Hildenbrand" <david@kernel.org>,
+ "Andrew Morton" <akpm@linux-foundation.org>, linux-mm@kvack.org
+Cc: "Kairui Song" <kasong@tencent.com>, "Zi Yan" <ziy@nvidia.com>,
+ "Yeoreum Yun" <yeoreum.yun@arm.com>,
+ "Matthew Brost" <matthew.brost@intel.com>,
+ "Joshua Hahn" <joshua.hahnjy@gmail.com>, "Byungchul Park" <byungchul@sk.com>,
+ "Gregory Price" <gourry@gourry.net>,
+ "Ying Huang" <ying.huang@linux.alibaba.com>,
+ "Alistair Popple" <apopple@nvidia.com>, linux-kernel@vger.kernel.org
+Message-Id: <20261215141331.35341-1-mason@kernel.org>
+Subject: [PATCH] mm/migrate: unqueue a freed THP before dropping it
+Content-Type: text/plain
 Content-Transfer-Encoding: 7bit
 
-On 15/12/2026 13:12, Lorenzo Golluscio via B4 Relay wrote:
-> From: Lorenzo Golluscio <gollusciolorenzo@gmail.com>
-> 
-> camss_runtime_resume() enables the shared PM clocks with pm_clk_resume()
-> before voting on interconnect bandwidth. When icc_set_bw() fails, it
-> returns without calling pm_clk_suspend(), leaving those clocks enabled
-> on a runtime-suspended device.
-> 
-> Call pm_clk_suspend() on the error path under CONFIG_PM_CLK.
-> 
-> Fixes: e4a73365ec8c ("media: qcom: camss: Add PM clock support and integrate with runtime PM")
+The deferred split shrinker oopses if it races with the migration of an
+unmapped anonymous THP.
 
-Not the correct Fixes:
+A THP stays on the deferred split queue when it's isolated, unless
+migration manages to split it. If the process races in with an unmap,
+migration sees a refcount of 1, and drops the THP without putting it
+back on the LRU. A shrinker that grabs the THP in between is left
+with the last reference, and splits the THP as if it were on the LRU:
 
+  migrate_pages_batch()         deferred_split_scan()
+    folio_ref_count() == 1
+                                  folio_try_get()
+    list_del(&folio->lru)
+    migrate_folio_done()
+      folio_put() // 2 -> 1
+                                  split_folio()
+                                    folio_ref_freeze() // succeeds
+                                    lru_add_split_folio()
+                                      // oops on poisoned folio->lru
+
+This race was harmless until commit fea0f0ed65e8 ("mm/huge_memory: move
+anon_vma handling into the anon split helper") allowed splitting an
+unmapped anonymous THP.
+
+The fix used here is to test a large folio's refcount by freezing it,
+and to take the folio off the deferred split queue while it is frozen.
+
+Fixes: fea0f0ed65e8 ("mm/huge_memory: move anon_vma handling into the anon split helper")
+Signed-off-by: Chris Mason <mason@kernel.org>
 ---
-bod
+This is an AI generated fix for a regression in v7.4-rc1.
+
+I do have a repro for this one, happy to send if needed.
+
+ mm/migrate.c | 22 +++++++++++++++++++++-
+ 1 file changed, 21 insertions(+), 1 deletion(-)
+
+diff --git a/mm/migrate.c b/mm/migrate.c
+index 7841968dd1f52..7a6d2115b1c53 100644
+--- a/mm/migrate.c
++++ b/mm/migrate.c
+@@ -1829,6 +1829,26 @@ static void migrate_folios_undo_unused(struct list_head *pending_folios,
+ 	list_splice(pending_folios, from);
+ }
+ 
++/*
++ * Returns true if we hold the last reference to an isolated folio, and may
++ * drop it without putting the folio back on the LRU.
++ *
++ * A large folio has to leave the deferred split queue for that. Otherwise
++ * deferred_split_scan() could still take a reference, and split the folio as
++ * if it were on the LRU.
++ */
++static bool folio_unqueue_if_last_ref(struct folio *folio)
++{
++	if (!folio_test_large(folio))
++		return folio_ref_count(folio) == 1;
++
++	if (!folio_ref_freeze(folio, 1))
++		return false;
++	folio_unqueue_deferred_split(folio);
++	folio_ref_unfreeze(folio, 1);
++	return true;
++}
++
+ /*
+  * migrate_pages_batch() first unmaps folios in the from list as many as
+  * possible, then move the unmapped folios.
+@@ -1943,7 +1963,7 @@ static int migrate_pages_batch(struct list_head *from,
+ 			 * was freed from under us, so just drop our reference.
+ 			 */
+ 			if (likely(!page_has_movable_ops(&folio->page)) &&
+-			    folio_ref_count(folio) == 1) {
++			    folio_unqueue_if_last_ref(folio)) {
+ 				folio_clear_active(folio);
+ 				folio_clear_unevictable(folio);
+ 				list_del(&folio->lru);
+
+base-commit: 741be8d29b7ed4f9410ff8e70589e93b816f150a
